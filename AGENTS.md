@@ -34,9 +34,10 @@
 | 테스트·검증 | [테스트 작업](Assets/docs/guide/TEST_VALIDATION_GUIDE.md) | 상단 사용자 직접 테스트 운영이 하단 Player 표보다 우선 |
 | Unity MCP로 C# 수정·컴파일 | [Hot Reload 운영](Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md), [MCP 연동·복구 설계](Assets/docs/design/dev-tools/UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md) | 지원 변경은 Hot Reload 우선. 차단은 원인 분류 후 도구 결함 수정·동일 작업 재검증. 미지원은 정상 컴파일, 재시작을 기본 해법으로 쓰지 않음 |
 | 전투(BT·Ability·MotionSet) | [전투 시스템](Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md), [Ability 상세](.claude/rules/gameplay-ability.md) | 판단=BT / 수치=GAS / 타이밍=MotionSet. `generate-gas-ability`·`generate-bt-json` 스킬 사용. 모션 미확정 공격은 보류 표시 |
+| Blender 궁극기 클립 편집·합성 | [궁극기 애니메이션 스킬](.claude/skills/uplayground-ultimate-animation/SKILL.md) | 구매 모캡·기존 클립 기반 편집, 실제 무기 궤적과 30fps 연속 영상 확인 |
 | 무기 모션 이식 | [무기 모션 리타게팅](Assets/docs/guide/WEAPON_MOTION_RETARGETING_GUIDE.md) | 원본 리그·대상 모델·클립별 보정 분리. Constraint 오차만으로 정렬 완료 판정 금지 |
 | UI(HUD·Scene·Popup·WorldSpace) | [UI/UX 저작](Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md) | 모든 UI 트윈 `SetUpdate(true)`. 이미지는 `Assets/04.Images/`·`Assets/ExternalAssets/UI/`에서 조달. 게임패드 포커스·`Cancel` 탈출 |
-| 스토리 플롯 | [스토리 플롯](Assets/docs/guide/STORY_PLOT_AUTHORING_GUIDE.md) | 이해·공감·몰입 3원칙과 최종 체크리스트 |
+| 스토리 플롯 | [게임 스토리 작성 스킬](.claude/skills/uplayground-story-writing/SKILL.md), [스토리 플롯](Assets/docs/guide/STORY_PLOT_AUTHORING_GUIDE.md) | 이해·공감·몰입 3원칙. 장면별 플레이어 행동·발견 순서 확인 |
 | 대사(스토리·퀘스트·NPC) | [자연스러운 한국어 대사](Assets/docs/guide/game_dialogue_natural_korean_guide.md) | 구어체. Voice Profile·관계·발화 동기 먼저. 보이는 것 설명·억지 질문·앵무새 대꾸 금지 |
 | 컨텐츠(퀘스트·대화·아이템·제작·트리거·FlowGraph) | [컨텐츠 시스템](Assets/docs/guide/CONTENT_SYSTEM_AUTHORING_GUIDE.md) | 기존 ID·GUID 보존. 예상 밖 진행 순서와 저장/로드에서 진행 불능 방지 |
 | 오픈월드 맵·POI·지형·환경 배치 | [오픈월드 맵](Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md), [환경 배치 검수 기준](Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md#환경-배치-검수-기준), [배치 도구](Assets/docs/guide/MAP_PLACEMENT_TOOL_GUIDE.md), [지형·물 교훈](Assets/docs/guide/TERRAIN_WATER_ART_LESSONS.md) | 블록아웃 검증 후 아트 패스. 예시 수치는 프로젝트에서 직접 측정. 중첩·경사면 접지·건물 반복을 검수하고 도로는 전용 지침을 따름 |

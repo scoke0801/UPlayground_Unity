@@ -1,0 +1,343 @@
+// 저장된 가판대와 농막을 순환로 방향으로 열고, 지형에 닿는 기단과 진입 디딤면을 만든다.
+const string mode = "plan";
+const string destination = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinCitadelFrontages.asset";
+const string reportFolder = "output/central-citadel";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+if (AssetDatabase.LoadMainAssetAtPath(destination) != null)
+    throw new InvalidOperationException("기존 진입부 에셋을 확인하세요.");
+
+var center = new Vector3(2300, 0, 2108);
+var targets = scene.GetRootGameObjects().Where(g => g.name == "성채 삼중 성곽" || g.name == "RiverBasin · 길과 생활 흔적")
+    .SelectMany(g => g.GetComponentsInChildren<Transform>())
+    .Where(t => t.name == "RB_Stonegate_TeaBooth" || t.name == "RB_Stonegate_CeramicsBooth" || t.name == "RB_Stonegate_CropShelter")
+    .ToArray();
+if (targets.Length != 31) throw new InvalidOperationException("중앙 성채 가판대와 농막 수가 바뀌었습니다.");
+var terrains = Terrain.activeTerrains.ToDictionary(t => new Vector2Int(Mathf.FloorToInt(t.transform.position.x / 512f),
+    Mathf.FloorToInt(t.transform.position.z / 512f)));
+Func<Vector3, float> height = p => {
+    var t = terrains[new Vector2Int(Mathf.FloorToInt(p.x / 512f), Mathf.FloorToInt(p.z / 512f))];
+    return t.SampleHeight(p) + t.transform.position.y;
+};
+Func<Vector3, Vector3> horizontal = p => new Vector3(p.x, 0, p.z);
+var rows = new System.Collections.Generic.List<string>();
+var placements = new System.Collections.Generic.List<System.Tuple<Transform, Vector3, Quaternion, float, float, float>>();
+var hitBuffer = new Collider[64];
+float[] shifts = { 0, 1.1f, -1.1f, 2.2f, -2.2f, 3.3f, -3.3f, 4.4f, -4.4f };
+float[] radials = { 0, 1.0f, -1.0f, 2.0f, -2.0f, 3.0f, -3.0f };
+float[] angles = { 0, -10, 10, -20, 20, -30, 30 };
+Physics.SyncTransforms();
+foreach (var t in targets)
+{
+    bool shelter = t.name.EndsWith("CropShelter");
+    var origin = t.position;
+    var delta = horizontal(origin - center);
+    var radial = delta.normalized;
+    var tangent = Vector3.Cross(Vector3.up, radial);
+    float radius = delta.magnitude;
+    bool innerMarket = radius < 43;
+    float ring = shelter ? 101.5f : 66.8f;
+    bool outside = !shelter && radius >= ring;
+    var preferred = innerMarket ? Vector3.forward : outside ? -radial : radial;
+    float footX = (shelter ? 1.57f : 1.833f) * t.lossyScale.x;
+    float footZ = 1.19f * t.lossyScale.z;
+    float floorOffset = (shelter ? .117f : .079f) * t.lossyScale.y;
+    float bestScore = float.PositiveInfinity;
+    Vector3 bestPos = origin;
+    Quaternion bestYaw = t.rotation;
+    float bestRun = 0, bestWidth = 0, bestGrade = 0;
+    var nearbyHouses = t.parent.Cast<Transform>()
+        .Where(h => h.name.StartsWith("RB_Stonegate_") && !targets.Contains(h)
+            && horizontal(h.position - origin).sqrMagnitude < 180f).ToArray();
+    foreach (float along in shifts)
+    foreach (float across in radials)
+    foreach (float angle in angles)
+    {
+        var pos = origin + tangent * along + radial * across;
+        float candidateRadius = horizontal(pos - center).magnitude;
+        if (outside && candidateRadius < ring + 3.65f) continue;
+        if (!outside && !shelter && !innerMarket && candidateRadius > ring - 3.35f) continue;
+        var front = Quaternion.AngleAxis(angle, Vector3.up) * preferred;
+        var rotation = Quaternion.LookRotation(-front, Vector3.up);
+        var right = rotation * Vector3.right;
+        float maxY = float.NegativeInfinity;
+        float minY = float.PositiveInfinity;
+        for (int iz = -1; iz <= 1; iz++)
+        for (int ix = -2; ix <= 2; ix++)
+        {
+            float y = height(pos + right * (ix * footX * .5f) + front * (iz * footZ));
+            maxY = Mathf.Max(maxY, y);
+            minY = Mathf.Min(minY, y);
+        }
+        pos.y = maxY + .04f - floorOffset;
+        float floor = pos.y + floorOffset;
+        Func<Vector3, Vector3, bool> blocked = (q, extent) => {
+            int count = Physics.OverlapBoxNonAlloc(q, extent, hitBuffer, rotation, ~0, QueryTriggerInteraction.Ignore);
+            if (count == hitBuffer.Length) throw new InvalidOperationException("접근부 충돌 검사 버퍼 초과");
+            for (int a = 0; a < count; a++)
+            {
+                var c = hitBuffer[a];
+                if (c is TerrainCollider || c.transform.IsChildOf(t)) continue;
+                if (c.bounds.max.y < q.y - extent.y + .04f) continue;
+                return true;
+            }
+            return false;
+        };
+        if (blocked(pos + Vector3.up * 1.25f, new Vector3(footX + .19f, 1.12f, footZ + .20f))) continue;
+        bool inHouseDoor = false;
+        foreach (var house in nearbyHouses)
+        {
+            var local = house.InverseTransformPoint(pos);
+            if (Mathf.Abs(local.x) < footX + 1.15f && Mathf.Abs(local.z) < 8.0f)
+                inHouseDoor = true;
+        }
+        if (inHouseDoor && outside) continue;
+
+        float run = 0, grade = 0;
+        const float halfWidth = .96f;
+        float lip = footZ - .035f;
+        for (float length = .85f; length <= 3.75f; length += .25f)
+        {
+            var end = pos + front * (lip + length);
+            float left = height(end - right * halfWidth);
+            float middle = height(end);
+            float rightY = height(end + right * halfWidth);
+            float difference = Mathf.Max(Mathf.Abs(floor - left), Mathf.Abs(floor - rightY), Mathf.Abs(floor - middle));
+            float slope = difference / length;
+            if (slope > .59f || Mathf.Abs(left - rightY) > .53f) continue;
+            bool obstructed = false;
+            for (float d = .30f; d <= length + 1.20f; d += .45f)
+            {
+                var q = pos + front * (lip + d);
+                float y = d < length ? Mathf.Lerp(floor, middle, d / length) : height(q);
+                if (blocked(new Vector3(q.x, y + .95f, q.z), new Vector3(halfWidth + .07f, .79f, .30f)))
+                {
+                    obstructed = true;
+                    break;
+                }
+            }
+            if (obstructed) continue;
+            run = length;
+            grade = slope;
+            break;
+        }
+        if (run == 0) continue;
+        var landing = pos + front * (lip + run);
+        float roadDistance = innerMarket ? 0 : Mathf.Abs(horizontal(landing - center).magnitude - ring);
+        float score = (pos - origin).magnitude + (maxY - minY) * 2.7f + run * .75f +
+            Mathf.Abs(angle) * .045f + roadDistance * .25f + grade * .9f;
+        if (score >= bestScore) continue;
+        bestScore = score;
+        bestPos = pos;
+        bestYaw = rotation;
+        bestRun = run;
+        bestWidth = halfWidth;
+        bestGrade = grade;
+    }
+    string label = t.name + " " + origin.ToString("F2");
+    if (bestRun == 0)
+    {
+        rows.Add("미해결 " + label);
+        continue;
+    }
+    placements.Add(System.Tuple.Create(t, bestPos, bestYaw, bestRun, bestWidth, bestGrade));
+    rows.Add(label + " → " + bestPos.ToString("F2") + " yaw " + bestYaw.eulerAngles.y.ToString("F1")
+        + " 진입 " + bestRun.ToString("F2") + "m " + (Mathf.Atan(bestGrade) * Mathf.Rad2Deg).ToString("F1") + "°");
+}
+System.IO.Directory.CreateDirectory(reportFolder);
+System.IO.File.WriteAllLines(reportFolder + "/frontage-plan.txt", rows);
+if (mode == "plan" || placements.Count != targets.Length)
+    return "검증 후보 " + placements.Count + "/" + targets.Length + "\n" +
+        string.Join("\n", rows.Where(row => row.StartsWith("미해결")));
+
+var generated = new System.Collections.Generic.List<Mesh>();
+Undo.IncrementCurrentGroup();
+int undo = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("중앙 성채 가판대와 농막 진입부");
+try
+{
+    foreach (var placement in placements)
+    {
+        var t = placement.Item1;
+        var walk = t.Cast<Transform>().Single(c => c.name.StartsWith("RB_Stonegate_Walk_"));
+        var filter = walk.GetComponent<MeshFilter>();
+        var original = filter.sharedMesh;
+        var vertices = original.vertices;
+        var bounds = new Bounds(vertices[0], Vector3.zero);
+        for (int i = 1; i < 24; i++) bounds.Encapsulate(vertices[i]);
+        bool shelter = t.name.EndsWith("CropShelter");
+        float floorY = shelter ? .117f : .079f;
+        if (original.subMeshCount != 1 || bounds.min.y > -.65f || bounds.extents.x < 1.5f)
+            throw new InvalidOperationException("기단 원본 구조가 바뀌었습니다. " + t.name);
+
+        Undo.RecordObject(t, "사용 동선에 맞춰 가판대 회전");
+        t.SetPositionAndRotation(placement.Item2, placement.Item3);
+        float lower = bounds.min.y;
+        for (int x = -2; x <= 2; x++)
+        for (int z = -2; z <= 2; z++)
+        {
+            var sample = walk.TransformPoint(new Vector3(bounds.extents.x * x * .5f, 0, bounds.extents.z * z * .5f));
+            sample.y = height(sample) - .16f;
+            lower = Mathf.Min(lower, walk.InverseTransformPoint(sample).y);
+        }
+        for (int i = 0; i < 24; i++)
+            if (Mathf.Abs(vertices[i].y - bounds.min.y) < .002f)
+                vertices[i].y = lower;
+
+        var baseMesh = UnityEngine.Object.Instantiate(original);
+        baseMesh.name = t.name + " · 지형 접지";
+        baseMesh.vertices = vertices;
+        if (shelter)
+        {
+            var oldIndices = original.GetTriangles(0);
+            var keep = new System.Collections.Generic.List<int>();
+            for (int i = 0; i < oldIndices.Length; i += 3)
+            {
+                if (vertices[oldIndices[i]].z < -1.19f || vertices[oldIndices[i + 1]].z < -1.19f ||
+                    vertices[oldIndices[i + 2]].z < -1.19f) continue;
+                keep.Add(oldIndices[i]); keep.Add(oldIndices[i + 1]); keep.Add(oldIndices[i + 2]);
+            }
+            baseMesh.SetTriangles(keep, 0);
+        }
+        baseMesh.RecalculateBounds();
+        generated.Add(baseMesh);
+        Undo.RecordObject(filter, "경사면 돌기단 연결");
+        filter.sharedMesh = baseMesh;
+
+        var boxes = walk.GetComponents<BoxCollider>();
+        var baseBox = boxes.Where(b => Mathf.Abs(b.center.z) < .2f).OrderBy(b => b.center.y).First();
+        Undo.RecordObject(baseBox, "돌기단 충돌면 연장");
+        float top = baseBox.center.y + baseBox.size.y * .5f;
+        var baseCenter = baseBox.center;
+        var baseSize = baseBox.size;
+        baseCenter.y = (top + lower) * .5f;
+        baseSize.y = top - lower;
+        baseBox.center = baseCenter;
+        baseBox.size = baseSize;
+        foreach (var box in boxes.Where(b => b.center.z < -1.2f))
+        {
+            Undo.RecordObject(box, "기존 계단 충돌을 진입면에 통합");
+            box.enabled = false;
+        }
+        foreach (Transform child in walk)
+        {
+            if (!new[] {"RB_Stonegate_Walk_Landing","RB_Stonegate_Walk_ShelterFoot","RB_Stonegate_Walk_ShelterStep"}.Contains(child.name))
+                continue;
+            Undo.RecordObject(child.gameObject, "기존 개별 디딤판을 진입면에 통합");
+            child.gameObject.SetActive(false);
+        }
+
+        var ramp = new GameObject("RB_Stonegate_Walk_StreetApproach");
+        Undo.RegisterCreatedObjectUndo(ramp, "도로 진입 디딤면");
+        ramp.transform.SetParent(walk, false);
+        ramp.layer = walk.gameObject.layer;
+        GameObjectUtility.SetStaticEditorFlags(ramp, GameObjectUtility.GetStaticEditorFlags(walk.gameObject));
+        float half = placement.Item5 / walk.lossyScale.x;
+        float run = placement.Item4 / walk.lossyScale.z;
+        float frontZ = bounds.min.z + .025f;
+        var rv = new System.Collections.Generic.List<Vector3>();
+        var uv = new System.Collections.Generic.List<Vector2>();
+        var ix = new System.Collections.Generic.List<int>();
+        var startL = new Vector3(-half, floorY, frontZ);
+        var startR = new Vector3(half, floorY, frontZ);
+        var endL = startL + Vector3.back * run;
+        var endR = startR + Vector3.back * run;
+        Func<Vector3, float, Vector3> onGround = (p, lift) => {
+            var w = walk.TransformPoint(p);
+            w.y = height(w) + lift;
+            return walk.InverseTransformPoint(w);
+        };
+        endL = onGround(endL, -.018f);
+        endR = onGround(endR, -.018f);
+        Action<Vector3, Vector3, Vector3, Vector3> quad = (a, b, c, d) => {
+            int v = rv.Count;
+            rv.AddRange(new[] {a,b,c,d});
+            uv.AddRange(new[] {new Vector2(.008f,.51f),new Vector2(.24f,.51f),
+                new Vector2(.24f,.99f),new Vector2(.008f,.99f)});
+            ix.AddRange(new[] {v,v+1,v+2,v,v+2,v+3});
+        };
+        int segmentCount = Mathf.CeilToInt(placement.Item4 / .30f);
+        for (int i = 0; i < segmentCount; i++)
+        {
+            float u = i / (float)segmentCount, v = (i + 1f) / segmentCount;
+            var nearL = Vector3.Lerp(startL, endL, u);
+            var nearR = Vector3.Lerp(startR, endR, u);
+            var farL = Vector3.Lerp(startL, endL, v);
+            var farR = Vector3.Lerp(startR, endR, v);
+            quad(nearL, nearR, farR, farL);
+            quad(nearL, farL, onGround(farL, -.16f), onGround(nearL, -.16f));
+            quad(farR, nearR, onGround(nearR, -.16f), onGround(farR, -.16f));
+        }
+        for (int i = 0; i < segmentCount; ++i)
+        {
+            int start = i * 12;
+            for (int j = 0; j < 4; j++)
+            {
+                float u = (i + (j < 2 ? 0f : 1f)) / segmentCount;
+                uv[start + j] = new Vector2(j == 0 || j == 3 ? .008f : .24f, Mathf.Lerp(.51f, .99f, u));
+            }
+        }
+        var rampMesh = new Mesh { name = t.name + " · 경사 진입" };
+        rampMesh.SetVertices(rv); rampMesh.SetUVs(0, uv); rampMesh.SetTriangles(ix, 0);
+        rampMesh.RecalculateNormals(); rampMesh.RecalculateBounds();
+        generated.Add(rampMesh);
+        ramp.AddComponent<MeshFilter>().sharedMesh = rampMesh;
+        ramp.AddComponent<MeshRenderer>().sharedMaterial = walk.GetComponent<MeshRenderer>().sharedMaterial;
+        ramp.AddComponent<MeshCollider>().sharedMesh = rampMesh;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(t);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(filter);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(baseBox);
+        foreach (var box in boxes.Where(b => !b.enabled)) PrefabUtility.RecordPrefabInstancePropertyModifications(box);
+    }
+
+    Physics.SyncTransforms();
+    int samples = 0;
+    var failures = new System.Collections.Generic.List<string>();
+    foreach (var placement in placements)
+    {
+        var t = placement.Item1;
+        var ramp = t.GetComponentsInChildren<MeshCollider>().Single(c => c.name == "RB_Stonegate_Walk_StreetApproach");
+        var floor = ramp.transform.parent;
+        float frontZ = Mathf.Max(-1.189f, ramp.sharedMesh.bounds.max.z);
+        float floorY = t.name.EndsWith("CropShelter") ? .117f : .079f;
+        float length = placement.Item4;
+        float width = placement.Item5;
+        for (float d = -.30f; d <= length + .6f; d += .20f)
+        for (int lateral = -2; lateral <= 2; lateral++)
+        {
+            var p = floor.TransformPoint(new Vector3(lateral * width * .22f / floor.lossyScale.x, floorY,
+                frontZ - d / floor.lossyScale.z));
+            RaycastHit hit;
+            bool found = Physics.Raycast(p + Vector3.up * 1.15f, Vector3.down, out hit, 5f, ~0, QueryTriggerInteraction.Ignore);
+            samples++;
+            if (!found || (Vector3.Angle(Vector3.up, hit.normal) > 42f) ||
+                Physics.OverlapCapsule(hit.point + Vector3.up * .38f, hit.point + Vector3.up * 1.47f, .30f, ~0,
+                    QueryTriggerInteraction.Ignore).Any(c => !(c is TerrainCollider) && !c.transform.IsChildOf(t)))
+                failures.Add(t.name + " " + p.ToString("F2") + " " + (found ? hit.collider.name : "지면 없음"));
+        }
+    }
+    rows.Add("진입 바닥·캡슐 " + samples + "개 / 위반 " + failures.Count + "개");
+    rows.AddRange(failures);
+    System.IO.File.WriteAllLines(reportFolder + "/frontage-plan.txt", rows);
+    if (failures.Count != 0)
+        throw new InvalidOperationException("진입부 검사 위반 " + failures.Count + "개. " + string.Join("; ", failures.Take(5)));
+    if (mode == "save")
+    {
+        AssetDatabase.CreateAsset(generated[0], destination);
+        foreach (var mesh in generated.Skip(1)) AssetDatabase.AddObjectToAsset(mesh, generated[0]);
+        AssetDatabase.SaveAssets();
+        Undo.FlushUndoRecordObjects();
+        if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
+            throw new InvalidOperationException("진입부 프리뷰 저장 실패");
+    }
+    Undo.CollapseUndoOperations(undo);
+    return "기단과 진입부 " + placements.Count + "개, 바닥·캡슐 " + samples + "개, Undo " + undo;
+}
+catch
+{
+    Undo.RevertAllDownToGroup(undo);
+    if (AssetDatabase.LoadMainAssetAtPath(destination) == generated.FirstOrDefault())
+        Debug.LogError("새 생성 에셋 정리가 필요합니다: " + destination);
+    throw;
+}

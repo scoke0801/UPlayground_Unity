@@ -1,0 +1,295 @@
+// Unity MCP execute_code에서 실행한다. validate는 에셋과 씬을 변경하지 않는다.
+const string action = "validate";
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string output = world + "/Production/RegionArt/RiverBasinR3Road.asset";
+const string sourceGuid = "1417eb2a2b8955a4d89afa4ea82388bd";
+const long sourceId = -5892717890720076881;
+const int across = 12;
+const int columns = across + 1;
+const float shoulderHalfWidth = 3.6f;
+if (action != "validate" && action != "apply" && action != "verify")
+    throw new ArgumentException("지원하지 않는 작업 " + action);
+
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != world + "/Preview/RiverBasin4km.unity" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+var road = scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<MeshFilter>(true))
+    .Single(o => o.name == "WB_P04_Road_R3");
+var renderer = road.GetComponent<MeshRenderer>();
+var source = AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GUIDToAssetPath(sourceGuid)).OfType<Mesh>().Single(m =>
+{
+    string guid;
+    long id;
+    return AssetDatabase.TryGetGUIDAndLocalFileIdentifier(m, out guid, out id) && id == sourceId;
+});
+if (source.vertexCount != 9175 || source.triangles.Length != 44016 || road.GetComponent<Collider>() != null ||
+    renderer.sharedMaterial.shader.name != "UPlayground/Environment/River Basin Trail")
+    throw new InvalidOperationException("R3 원본 메시 또는 표면 구성이 달라졌습니다.");
+var sourceMaterial = AssetDatabase.LoadAllAssetsAtPath(AssetDatabase.GUIDToAssetPath(sourceGuid)).OfType<Material>()
+    .Single(m => m.name == "사막 · 단단한 모랫길");
+var input = source.vertices.Where((p, i) => i % 5 == 2).Select(road.transform.TransformPoint)
+    .Select(p => new Vector2(p.x, p.z)).ToArray();
+var arc = new float[input.Length];
+for (int i = 1; i < input.Length; i++) arc[i] = arc[i - 1] + Vector2.Distance(input[i - 1], input[i]);
+var terrainByTile = Terrain.activeTerrains.Where(t => t.gameObject.scene == scene)
+    .ToDictionary(t => new Vector2Int(Mathf.FloorToInt(t.transform.position.x / 512), Mathf.FloorToInt(t.transform.position.z / 512)));
+Func<Vector2, Terrain> tileAt = p => terrainByTile[new Vector2Int(Mathf.FloorToInt(p.x / 512), Mathf.FloorToInt(p.y / 512))];
+Func<Vector2, float> height = p =>
+{
+    var tile = tileAt(p);
+    return tile.SampleHeight(new Vector3(p.x, 0f, p.y)) + tile.transform.position.y;
+};
+var sign = scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<BoxCollider>(true))
+    .Single(o => o.name == "성채 오르막 방향 나무 표지");
+bool isSaved = AssetDatabase.GetAssetPath(road.sharedMesh) == output;
+var signPosition = sign.transform.position;
+var signTarget = new Vector3(signPosition.x, signPosition.y, 1988.66f);
+var signSource2D = new Vector2(signPosition.x, signPosition.z);
+var signTarget2D = new Vector2(signTarget.x, signTarget.z);
+signTarget.y += height(signTarget2D) - height(signSource2D);
+var signBounds = sign.bounds;
+if (Mathf.Abs(signPosition.z - (isSaved ? signTarget.z : 1991.46f)) > .02f)
+    throw new InvalidOperationException("표지 위치가 변경되었습니다.");
+var signDestinationContacts = Physics.OverlapBox(signBounds.center + signTarget - signPosition, signBounds.extents,
+    Quaternion.identity, ~0, QueryTriggerInteraction.Ignore)
+    .Where(c => c != sign && !(c is TerrainCollider)).Select(c => c.name).ToArray();
+Func<float, float> smooth = t => Mathf.SmoothStep(0f, 1f, t);
+Func<Vector2, float> widthAt = p => Mathf.Lerp(1.55f, shoulderHalfWidth,
+    smooth((Vector2.Distance(p, input[0]) - 13f) / 37f) * smooth((Vector2.Distance(p, input.Last()) - 12f) / 35f));
+Func<float, Vector2[]> round = meters =>
+{
+    var result = new Vector2[input.Length];
+    for (int i = 0, first = 0; i < input.Length; i++)
+    {
+        float edge = Mathf.Min(arc[i], arc.Last() - arc[i]);
+        float blend = smooth((edge - 12f) / 52f);
+        if (blend == 0f)
+        {
+            result[i] = input[i];
+            continue;
+        }
+        float reach = meters * 3f;
+        while (arc[first] < arc[i] - reach) first++;
+        Vector2 sum = Vector2.zero;
+        float total = 0f;
+        for (int j = first; j < input.Length && arc[j] <= arc[i] + reach; j++)
+        {
+            float t = (arc[j] - arc[i]) / meters;
+            float weight = Mathf.Exp(-.5f * t * t);
+            sum += (input[j] - input[i]) * weight;
+            total += weight;
+        }
+        result[i] = input[i] + sum * (blend / total);
+    }
+    return result;
+};
+Func<Vector2[], Vector2[]> resample = points =>
+{
+    var distances = new float[points.Length];
+    for (int i = 1; i < points.Length; i++)
+        distances[i] = distances[i - 1] + Vector2.Distance(points[i - 1], points[i]);
+    float length = distances.Last();
+    var result = new Vector2[Mathf.CeilToInt(length / .5f) + 1];
+    for (int i = 0, j = 1; i < result.Length; i++)
+    {
+        float d = length * i / (result.Length - 1);
+        while (j < points.Length - 1 && distances[j] < d) j++;
+        result[i] = Vector2.Lerp(points[j - 1], points[j], Mathf.InverseLerp(distances[j - 1], distances[j], d));
+    }
+    return result;
+};
+var blockers = new Collider[48];
+Physics.SyncTransforms();
+Func<Vector2[], bool, object[]> measure = (path, useSignTarget) =>
+{
+    float radius = float.PositiveInfinity, grade = 0f, cross = 0f, length = 0f;
+    int holes = 0, contacts = 0;
+    Vector2 gradeAt = Vector2.zero, crossAt = Vector2.zero, radiusAt = Vector2.zero;
+    var names = new System.Collections.Generic.Dictionary<string, string>();
+    var previous = new Vector3[columns];
+    for (int i = 0; i < path.Length; i++)
+    {
+        var p = path[i];
+        float width = widthAt(p);
+        var side = path[Mathf.Min(i + 2, path.Length - 1)] - path[Mathf.Max(0, i - 2)];
+        side = new Vector2(-side.y, side.x).normalized;
+        if (i > 0) length += Vector2.Distance(p, path[i - 1]);
+        // 4m 현을 써서 월드 좌표 부동소수점 오차와 미세 요철이 반경 판정을 좌우하지 않게 한다.
+        if (i >= 8 && i + 8 < path.Length)
+        {
+            var a = p - path[i - 8];
+            var b = path[i + 8] - p;
+            float area2 = Mathf.Abs(a.x * b.y - a.y * b.x);
+            float r = area2 > .0001f ? a.magnitude * b.magnitude * (a + b).magnitude / (2f * area2) : float.PositiveInfinity;
+            if (r < radius) { radius = r; radiusAt = p; }
+        }
+        var left = Vector3.zero;
+        for (int j = 0; j < columns; j++)
+        {
+            var q = p + side * Mathf.Lerp(-width, width, j / (float)across);
+            var tile = tileAt(q);
+            var uv = q - new Vector2(tile.transform.position.x, tile.transform.position.z);
+            int resolution = tile.terrainData.holesResolution;
+            if (tile.terrainData.IsHole(Mathf.FloorToInt(uv.x * resolution / 512f), Mathf.FloorToInt(uv.y * resolution / 512f))) holes++;
+            var foot = new Vector3(q.x, height(q), q.y);
+            if (i > 0)
+            {
+                var delta = foot - previous[j];
+                float angle = Mathf.Atan2(Mathf.Abs(delta.y), new Vector2(delta.x, delta.z).magnitude) * Mathf.Rad2Deg;
+                if (angle > grade) { grade = angle; gradeAt = q; }
+            }
+            if (j > 0)
+            {
+                float angle = Mathf.Atan2(Mathf.Abs(foot.y - left.y), width * 2f / across) * Mathf.Rad2Deg;
+                if (angle > cross) { cross = angle; crossAt = q; }
+            }
+            previous[j] = left = foot;
+            int count = Physics.OverlapCapsuleNonAlloc(foot + Vector3.up * .40f, foot + Vector3.up * 1.55f,
+                .32f, blockers, ~0, QueryTriggerInteraction.Ignore);
+            if (count == blockers.Length) throw new InvalidOperationException("충돌 검사 버퍼 초과 " + q);
+            for (int hit = 0; hit < count; hit++)
+            {
+                if (blockers[hit] is TerrainCollider || (useSignTarget && blockers[hit] == sign)) continue;
+                contacts++;
+                var key = blockers[hit].name;
+                if (!names.ContainsKey(key)) names.Add(key, foot.ToString());
+            }
+            // 저장 전에는 옮길 표지의 월드 경계로 통행 캡슐의 여유를 보수적으로 검사한다.
+            if (useSignTarget)
+            {
+                Vector3 newCenter = signBounds.center + signTarget - signPosition;
+                Vector3 extents = signBounds.extents + Vector3.one * .32f;
+                if (Mathf.Abs(foot.x - newCenter.x) < extents.x && Mathf.Abs(foot.z - newCenter.z) < extents.z &&
+                    foot.y + 1.55f > newCenter.y - extents.y && foot.y + .40f < newCenter.y + extents.y)
+                    contacts++;
+            }
+        }
+    }
+    return new object[] { length, radius, radiusAt.ToString(), grade, gradeAt.ToString(), cross, crossAt.ToString(), holes, contacts, names, path.Length * columns };
+};
+var line = round(32f);
+// 모래턱을 넘는 굽이에서 사면의 어느 쪽이 더 완만한지 실제 지형으로 비교한다.
+var variants = new[] { -10f, 0f, 10f }.Select(offset =>
+    resample(line.Select(p =>
+    {
+        float distance = Vector2.Distance(p, new Vector2(3035f, 1917f));
+        return p + Vector2.up * (offset * (1f - smooth(distance / 90f)));
+    }).ToArray())).ToArray();
+var baseline = measure(resample(input), false);
+var candidates = variants.Select(path => measure(path, !isSaved)).ToArray();
+var eligible = Enumerable.Range(0, candidates.Length).Where(i =>
+    (float)candidates[i][1] >= 15f && (float)candidates[i][3] <= 25f && (float)candidates[i][5] <= 25f
+    && (int)candidates[i][7] == 0 && (int)candidates[i][8] == 0).ToArray();
+if (action == "validate") return new { baseline, candidates, eligible, signDestinationContacts };
+if (signDestinationContacts.Length > 0)
+    throw new InvalidOperationException("표지 이동 위치에 장애물이 있습니다. " + string.Join(", ", signDestinationContacts));
+if (eligible.Length == 0) throw new InvalidOperationException("전체 노견 검사에서 통과한 R3 후보가 없습니다.");
+int chosen = eligible.OrderBy(i => Mathf.Max((float)candidates[i][3], (float)candidates[i][5])).First();
+var center = variants[chosen];
+var vertices = new Vector3[center.Length * columns];
+var normals = new Vector3[vertices.Length];
+var colors = new Color32[vertices.Length];
+var faces = new int[(center.Length - 1) * across * 6];
+const float skinOffset = .06f;
+for (int i = 0; i < center.Length; i++)
+{
+    var p = center[i];
+    var direction = (center[Mathf.Min(i + 2, center.Length - 1)] - center[Mathf.Max(0, i - 2)]).normalized;
+    var side = new Vector2(-direction.y, direction.x);
+    float width = widthAt(p);
+    float slow = Mathf.PerlinNoise(p.x * .047f, p.y * .047f);
+    float trailCore = width * Mathf.Lerp(.40f, .53f, slow);
+    float drift = (Mathf.PerlinNoise(p.x * .087f, p.y * .078f) - .5f) * width * .20f;
+    float joint = 1f - smooth((Mathf.Min(Vector2.Distance(p, input[0]), Vector2.Distance(p, input.Last())) - 1f) / 11f);
+    for (int j = 0; j < columns; j++)
+    {
+        int v = i * columns + j;
+        float offset = Mathf.Lerp(-width, width, j / (float)across);
+        var q = p + side * offset;
+        var tile = tileAt(q);
+        var local = q - new Vector2(tile.transform.position.x, tile.transform.position.z);
+        vertices[v] = road.transform.InverseTransformPoint(new Vector3(q.x, height(q) + skinOffset, q.y));
+        normals[v] = road.transform.InverseTransformDirection(tile.terrainData.GetInterpolatedNormal(local.x / 512f, local.y / 512f));
+        float erosion = Mathf.PerlinNoise(q.x * .24f + q.y * .10f, q.y * .26f);
+        float grit = Mathf.PerlinNoise(q.x * 1.06f, q.y * .93f);
+        float lateral = Mathf.Abs(offset + drift);
+        float core = 1f - smooth((lateral - trailCore * .52f) / (trailCore * .90f));
+        float shoulder = 1f - smooth((lateral - trailCore + (erosion - .5f) * .52f) / (width - trailCore));
+        float deposit = shoulder * (1f - core) * Mathf.Lerp(.24f, .74f, erosion);
+        float coverage = Mathf.Lerp(shoulder * Mathf.Lerp(.16f, .43f, erosion), Mathf.Lerp(.66f, .84f, grit), core);
+        float originalCoverage = 1f - smooth(Mathf.Abs(offset) / width);
+        coverage = Mathf.Lerp(coverage, originalCoverage * .90f, joint);
+        if (j == 0 || j == across) coverage = 0f;
+        colors[v] = (Color32)new Color(core, deposit, Mathf.Lerp(.59f, .94f, erosion), coverage);
+        if (i == 0 || j == 0) continue;
+        int f = ((i - 1) * across + j - 1) * 6;
+        faces[f] = v - columns - 1; faces[f + 1] = v - columns; faces[f + 2] = v - 1;
+        faces[f + 3] = v - 1; faces[f + 4] = v - columns; faces[f + 5] = v;
+    }
+}
+float minClearance = float.PositiveInfinity, maxClearance = 0f;
+for (int i = 0; i < faces.Length; i += 3)
+{
+    // 정점 사이에서도 표면이 지형 아래로 내려가지 않는지 검사한다.
+    var a = vertices[faces[i]];
+    var b = vertices[faces[i + 1]];
+    var c = vertices[faces[i + 2]];
+    var p = road.transform.TransformPoint((a + b + c) / 3f);
+    float clearance = p.y - height(new Vector2(p.x, p.z));
+    minClearance = Mathf.Min(minClearance, clearance);
+    maxClearance = Mathf.Max(maxClearance, clearance);
+}
+if (minClearance < .01f || maxClearance > .11f)
+    throw new InvalidOperationException("도로 메시 접지 범위 위반 " + minClearance + " ~ " + maxClearance);
+var mesh = new Mesh { name = "RiverBasinR3Road", vertices = vertices, normals = normals, colors32 = colors, triangles = faces };
+var material = new Material(sourceMaterial) { name = "R3 · 풍화된 흙과 모래", enableInstancing = sourceMaterial.enableInstancing };
+material.SetFloat("_VertexSurface", .72f);
+var report = new { baseline, candidates, chosen, minClearance, maxClearance, triangles = faces.Length / 3,
+    start = center[0].ToString(), end = center.Last().ToString(), sign = signTarget.ToString() };
+if (action == "verify")
+{
+    var saved = road.sharedMesh;
+    bool geometryMatches = isSaved && saved.vertices.SequenceEqual(vertices) && saved.colors32.SequenceEqual(colors)
+        && saved.normals.SequenceEqual(normals) && saved.triangles.SequenceEqual(faces);
+    UnityEngine.Object.DestroyImmediate(mesh);
+    UnityEngine.Object.DestroyImmediate(material);
+    if (!geometryMatches || AssetDatabase.GetAssetPath(renderer.sharedMaterial) != output ||
+        !Mathf.Approximately(renderer.sharedMaterial.GetFloat("_VertexSurface"), .72f) ||
+        Vector3.Distance(sign.transform.position, signTarget) > .005f)
+        throw new InvalidOperationException("저장된 R3 메시·재질·표지 참조가 생성 결과와 일치하지 않습니다.");
+    return report;
+}
+if (road.sharedMesh != source || renderer.sharedMaterial != sourceMaterial || AssetDatabase.LoadMainAssetAtPath(output) != null)
+    throw new InvalidOperationException("R3 입력 참조 또는 출력 위치가 변경되었습니다.");
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("R3 초지와 사막 연결 본선");
+try
+{
+    AssetDatabase.CreateAsset(mesh, output);
+    AssetDatabase.AddObjectToAsset(material, mesh);
+    EditorUtility.SetDirty(mesh);
+    EditorUtility.SetDirty(material);
+    AssetDatabase.SaveAssetIfDirty(mesh);
+    Undo.RecordObjects(new UnityEngine.Object[] { road, renderer, sign.transform }, "R3 연결 도로 적용");
+    road.sharedMesh = mesh;
+    renderer.sharedMaterial = material;
+    sign.transform.position = signTarget;
+    PrefabUtility.RecordPrefabInstancePropertyModifications(sign.transform);
+    Physics.SyncTransforms();
+    var applied = measure(center, false);
+    if ((int)applied[7] != 0 || (int)applied[8] != 0)
+        throw new InvalidOperationException("적용한 R3에 지면 누락 또는 통행 장애물이 있습니다.");
+    Undo.FlushUndoRecordObjects();
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
+        throw new InvalidOperationException("R3 씬 저장에 실패했습니다.");
+    Undo.CollapseUndoOperations(group);
+}
+catch
+{
+    Undo.FlushUndoRecordObjects();
+    Undo.RevertAllDownToGroup(group);
+    if (AssetDatabase.GetAssetPath(mesh) == output) AssetDatabase.DeleteAsset(output);
+    throw;
+}
+return report;

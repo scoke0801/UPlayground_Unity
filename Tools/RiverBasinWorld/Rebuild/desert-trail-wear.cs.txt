@@ -1,0 +1,123 @@
+// Unity MCP에서 validate, pilot, apply, verify 중 하나로 실행한다.
+const string action = "validate";
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string output = world + "/Production/RegionArt/RiverBasinDesertTrailWear.asset";
+var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(world + "/Preview/RiverBasin4km.unity");
+if (!scene.isLoaded || (action!="verify" && scene.isDirty) || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+var names = new[] {"WB_P04_Road_R5","WB_P04_Road_R4a","WB_P04_Road_R3","해안 전망대 샛길"};
+if (action == "pilot") names = names.Take(1).ToArray();
+var filters = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MeshFilter>(true)).ToArray();
+var tiles = Terrain.activeTerrains.Where(t=>t.gameObject.scene==scene)
+    .ToDictionary(t=>new Vector2Int(Mathf.RoundToInt(t.transform.position.x/512),Mathf.RoundToInt(t.transform.position.z/512)));
+var sandLayer = tiles.Values.ToDictionary(t=>t,t=>Array.FindIndex(t.terrainData.terrainLayers,l=>l && l.name=="FineDesertSand"));
+var meshAsset = AssetDatabase.LoadAssetAtPath<Mesh>(output);
+var sandByCell = new System.Collections.Generic.Dictionary<Vector2Int,float>();
+Func<Vector3,float> sandAt = p => {
+    var cell = new Vector2Int(Mathf.FloorToInt(p.x/3),Mathf.FloorToInt(p.z/3));
+    float sand;
+    if (sandByCell.TryGetValue(cell,out sand)) return sand;
+    Terrain tile;
+    if (tiles.TryGetValue(new Vector2Int(Mathf.FloorToInt(p.x/512),Mathf.FloorToInt(p.z/512)),out tile) && sandLayer[tile]>=0) {
+        var data=tile.terrainData;
+        int x=Mathf.Clamp(Mathf.FloorToInt((p.x-tile.transform.position.x)*data.alphamapWidth/512),0,data.alphamapWidth-1);
+        int z=Mathf.Clamp(Mathf.FloorToInt((p.z-tile.transform.position.z)*data.alphamapHeight/512),0,data.alphamapHeight-1);
+        sand=data.GetAlphamaps(x,z,1,1)[0,0,sandLayer[tile]];
+    }
+    sandByCell.Add(cell,sand);
+    return sand;
+};
+var log = new System.Collections.Generic.List<string>();
+var updates = new System.Collections.Generic.List<System.Tuple<MeshFilter,Color32[]>>();
+foreach (var name in names) {
+    var filter=filters.Single(f=>f.name==name);
+    var mesh=filter.sharedMesh;
+    var renderer=filter.GetComponent<MeshRenderer>();
+    if (!mesh || renderer.sharedMaterial.shader.name!="UPlayground/Environment/River Basin Trail" || filter.GetComponent<Collider>())
+        throw new InvalidOperationException(name+" 도로 메시 계약 변경");
+    bool applied=AssetDatabase.GetAssetPath(mesh)==output;
+    var colors=mesh.colors32;
+    var positions=mesh.vertices;
+    if (colors.Length!=positions.Length) throw new InvalidOperationException(name+" 피복 정점 누락");
+    if(action=="verify" && applied){
+        string sourceAsset=name=="WB_P04_Road_R3"?"RiverBasinR3Road":name=="WB_P04_Road_R4a"?"RiverBasinTrailSurfaces":name=="WB_P04_Road_R5"?"RiverBasinLookoutRoadR2":"RiverBasinR5Fork";
+        string sourceName=name=="WB_P04_Road_R3"?"RiverBasinR3Road":name=="WB_P04_Road_R4a"?"WB_P04_Road_R4a_Surface":name=="WB_P04_Road_R5"?"R5 원본 이음새":"RiverBasinR5Fork";
+        var original=AssetDatabase.LoadAllAssetsAtPath(world+"/Production/RegionArt/"+sourceAsset+".asset").OfType<Mesh>().Single(m=>m.name==sourceName);
+        var originalColors=original.colors32;
+        if(!original.vertices.SequenceEqual(positions)||!original.triangles.SequenceEqual(mesh.triangles)||
+            !original.normals.SequenceEqual(mesh.normals)||originalColors.Length!=colors.Length||
+            originalColors.Where((c,i)=>c.r!=colors[i].r||c.g!=colors[i].g||c.b!=colors[i].b||c.a<colors[i].a).Any())
+            throw new InvalidOperationException(name+" 원본 노면 형상·재질 채널 변경");
+        log.Add(name+" | 원본 좌표·삼각형·법선·RGB 일치 | 피복 변경 "+originalColors.Where((c,i)=>c.a!=colors[i].a).Count());
+    }
+    int changed=0, sandCount=0, unsupported=0, tested=0;
+    float before=0,after=0;
+    for (int i=0;i<colors.Length;i++) {
+        var p=filter.transform.TransformPoint(positions[i]);
+        float sand=name=="WB_P04_Road_R3" && p.x<2850 ? 0 : sandAt(p);
+        float blend=Mathf.SmoothStep(0,1,Mathf.InverseLerp(.28f,.78f,sand));
+        if (blend<.001f) continue;
+        var c=colors[i];
+        float broad=Mathf.PerlinNoise(p.x*.033f+p.z*.010f,p.z*.041f-p.x*.015f);
+        float drifts=Mathf.PerlinNoise(p.x*.12f+p.z*.075f,p.z*.061f-p.x*.030f);
+        float wind=Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(.20f,.74f,broad*.64f+drifts*.36f));
+        float strength=Mathf.Lerp(.24f,.63f,wind);
+        if (name=="WB_P04_Road_R5") {
+            // 가파른 굽이의 기존 노면 하단은 모래 퇴적을 더 두껍게 읽히게 한다.
+            float ridge=Mathf.SmoothStep(0,1,Mathf.InverseLerp(114f,166f,p.y));
+            strength*=Mathf.Lerp(1,.60f,ridge);
+        }
+        if (name=="해안 전망대 샛길") strength=Mathf.Lerp(strength,.75f,.24f);
+        if (c.a>0) {sandCount++;before+=c.a;}
+        if (!applied) {
+            float edge=Mathf.SmoothStep(.52f,1f,c.a/255f);
+            c.a=(byte)Mathf.RoundToInt(c.a*Mathf.Lerp(1,strength*edge,blend));
+            if (colors[i].a!=c.a) changed++;
+            colors[i]=c;
+        }
+        after+=c.a;
+        if (name=="WB_P04_Road_R5" && p.x>3465 && p.x<3660 && p.z>1790 && p.z<1860) {
+            Terrain tile;
+            if (!tiles.TryGetValue(new Vector2Int(Mathf.FloorToInt(p.x/512),Mathf.FloorToInt(p.z/512)),out tile)) { unsupported++; continue; }
+            int resolution=tile.terrainData.holesResolution;
+            int x=Mathf.FloorToInt((p.x-tile.transform.position.x)*resolution/512);
+            int z=Mathf.FloorToInt((p.z-tile.transform.position.z)*resolution/512);
+            if (tile.terrainData.IsHole(x,z)) unsupported++;
+            tested++;
+        }
+    }
+    if (action=="verify" && !applied && changed>0) throw new InvalidOperationException(name+" 저장 메시 누락");
+    if (unsupported!=0) throw new InvalidOperationException(name+" 표면 표본 실패 "+unsupported+"/"+tested);
+    if (!applied && changed>0) updates.Add(Tuple.Create(filter,colors));
+    log.Add(name+" | 변경 "+changed+" | 모래 표본 "+sandCount+" | 평균 피복 "+(before/Mathf.Max(1,sandCount)).ToString("F1")+" → "+(after/Mathf.Max(1,sandCount)).ToString("F1")+" | P0 노면 폭 구멍 "+unsupported+"/"+tested);
+}
+if (action=="pilot" || action=="apply") {
+    Undo.IncrementCurrentGroup();
+    int group=Undo.GetCurrentGroup();
+    bool newAsset=!meshAsset;
+    var created=new System.Collections.Generic.List<Mesh>();
+    try {
+        foreach(var update in updates){
+            var filter=update.Item1;
+            var mesh=UnityEngine.Object.Instantiate(filter.sharedMesh);
+            mesh.name=filter.name+" · 바람에 덮인 노면";
+            mesh.colors32=update.Item2;
+            if(!meshAsset){AssetDatabase.CreateAsset(mesh,output);meshAsset=mesh;}
+            else AssetDatabase.AddObjectToAsset(mesh,output);
+            created.Add(mesh);
+            Undo.RecordObject(filter,"사막 노면 모래 퇴적");
+            filter.sharedMesh=mesh;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(filter);
+        }
+        AssetDatabase.SaveAssetIfDirty(meshAsset);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+        if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("씬 저장 실패");
+        Undo.CollapseUndoOperations(group);
+    } catch {
+        Undo.RevertAllDownToGroup(group);
+        if (newAsset) AssetDatabase.DeleteAsset(output);
+        else {foreach(var mesh in created) UnityEngine.Object.DestroyImmediate(mesh,true);AssetDatabase.SaveAssetIfDirty(meshAsset);}
+        throw;
+    }
+}
+return log;

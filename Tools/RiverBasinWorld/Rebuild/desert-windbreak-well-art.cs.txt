@@ -1,0 +1,142 @@
+// 사막 탐험 거점 배치 후 남쪽 사구 우물 쉼터의 시각 에셋을 연결한다.
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string art = world + "/Authoring/DesertWellRefinement/";
+const string porter = world + "/Authoring/DesertPorterRefinement/";
+var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(world + "/Preview/RiverBasin4km.unity");
+if (!scene.isLoaded || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 프리뷰를 편집 모드로 열어야 합니다.");
+var desert = System.Linq.Enumerable.Single(scene.GetRootGameObjects(), go => go.name == "RiverBasin · 사막 물길과 해안 전망대").transform;
+var shelter = desert.Find("사막 · 망루 취락과 모래길 쉼터/남쪽 사구 · 바람그늘 우물 쉼터");
+if (!shelter) throw new InvalidOperationException("바람그늘 우물 쉼터가 없습니다.");
+
+var assets = new System.Collections.Generic.Dictionary<string, Mesh>(StringComparer.Ordinal);
+foreach (var folder in new[] { art, porter })
+{
+    foreach (var file in System.IO.Directory.GetFiles(folder, "*.fbx"))
+    {
+        var path = file.Replace('\\', '/');
+        foreach (var item in AssetDatabase.LoadAllAssetsAtPath(path))
+        {
+            var mesh = item as Mesh;
+            if (mesh) assets.Add(mesh.name, mesh);
+        }
+    }
+}
+var common = AssetDatabase.LoadAssetAtPath<Material>(porter + "PorterWoodClothStone.mat");
+var adobe = AssetDatabase.LoadAssetAtPath<Material>(porter + "PorterAnnexWeather.mat");
+var rock = AssetDatabase.LoadAssetAtPath<Material>(porter + "PorterBoulder.mat");
+var atlas = AssetDatabase.LoadAssetAtPath<Texture2D>(art + "DesertWellAlbedo.png");
+if (!common || !adobe || !rock || !atlas)
+    throw new InvalidOperationException("우물 쉼터의 재질 또는 알베도가 누락됐습니다.");
+
+var modelNames = new System.Collections.Generic.Dictionary<string,string>
+{
+    { "RB_AdobeHouseA", "RB_WellHouseA" }, { "RB_AdobeHouseB", "RB_WellHouseB" },
+    { "RB_AdobeAnnex", "RB_PorterAnnex" }, { "RB_DesertStonework_흙집 기단", "RB_WellFoundation" },
+    { "Prop_Well", "RB_WellCanopy" }, { "MarketStall", "RB_WellStallSlope" },
+    { "CargoCrate", "RB_PorterCrate" }, { "CargoBarrel", "RB_PorterBarrel" },
+    { "PalmTree_1", "RB_WellPalm1" }, { "PalmTree_3", "RB_WellPalm3" },
+    { "RB_DesertStonework_낮은 무너진 돌담", "RB_PorterWall" }, { "RB_DesertStonework_돌담 윗단", "RB_PorterWallCap" }
+};
+var targets = new System.Collections.Generic.Dictionary<MeshFilter,string>();
+var originals = new System.Collections.Generic.Dictionary<string,int>();
+foreach (Transform node in shelter)
+{
+    string model;
+    if (modelNames.TryGetValue(node.name, out model))
+    {
+        int index;
+        originals.TryGetValue(model,out index);
+        originals[model] = index + 1;
+        if (model == "RB_PorterWall" || model == "RB_PorterWallCap")
+            model += ((index * 3 + index / 4) % 4).ToString();
+        targets.Add(node.GetComponent<MeshFilter>(),model);
+        continue;
+    }
+    if (!node.name.StartsWith("PF_EastLands_", StringComparison.Ordinal)) continue;
+    foreach (var filter in node.GetComponentsInChildren<MeshFilter>(true))
+    {
+        const string prefix = "SM_EastLands_";
+        if (filter.name.StartsWith(prefix, StringComparison.Ordinal))
+            targets.Add(filter,"RB_Porter" + filter.name.Substring(prefix.Length));
+    }
+}
+if (originals.Count != modelNames.Count || originals["RB_WellCanopy"] != 1 ||
+    originals["RB_WellHouseA"] + originals["RB_WellHouseB"] + originals["RB_PorterAnnex"] != 6)
+    throw new InvalidOperationException("대상 배치가 확인한 우물 쉼터와 다릅니다.");
+
+foreach (var pair in targets)
+{
+    Mesh next;
+    var filter = pair.Key;
+    if (!filter || !filter.GetComponent<MeshRenderer>() || !filter.sharedMesh ||
+        !assets.TryGetValue(pair.Value,out next) || next.subMeshCount != 1)
+        throw new InvalidOperationException("누락된 메시 또는 렌더러 " + pair.Value);
+    var old = filter.sharedMesh.bounds;
+    var shape = next.bounds;
+    if (pair.Value.StartsWith("RB_WellPalm", StringComparison.Ordinal))
+    {
+        if (shape.max.z < .035f || shape.max.z > .065f || shape.min.z < -.005f ||
+            Mathf.Abs(old.max.z - shape.max.z) > .009f)
+            throw new InvalidOperationException("야자 로컬 축 또는 치수 오차 " + pair.Value + " " + shape);
+        continue;
+    }
+    float sizeTolerance = pair.Value == "RB_WellStallSlope" ? .33f : .28f;
+    if ((old.center - shape.center).magnitude > .16f || (old.size - shape.size).magnitude > sizeTolerance)
+        throw new InvalidOperationException("원본 메시 치수와 차이 " + pair.Value + " " + old + " → " + shape);
+}
+
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("남쪽 사구 우물 쉼터 아트 교체");
+try
+{
+    Func<string,bool,Material> localSurface = (name, twoSided) =>
+    {
+        string path = art + name + ".mat";
+        var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (!mat)
+        {
+            mat = new Material(common.shader) { name = name };
+            AssetDatabase.CreateAsset(mat,path);
+            Undo.RegisterCreatedObjectUndo(mat,"우물 쉼터 재질 생성");
+        }
+        Undo.RecordObject(mat,"우물 쉼터 아틀라스 연결");
+        mat.SetTexture("_BaseMap",atlas);
+        mat.SetTexture("_MainTex",atlas);
+        mat.SetColor("_BaseColor",Color.white);
+        mat.SetFloat("_Smoothness",twoSided ? .24f : .14f);
+        mat.SetFloat("_Cull",twoSided ? 0f : 2f);
+        mat.doubleSidedGI = twoSided;
+        EditorUtility.SetDirty(mat);
+        AssetDatabase.SaveAssetIfDirty(mat);
+        return mat;
+    };
+    var well = localSurface("WindbreakWellSurface",false);
+    var palm = localSurface("WindbreakPalmSurface",true);
+    foreach (var pair in targets)
+    {
+        var renderer = pair.Key.GetComponent<MeshRenderer>();
+        string model = pair.Value;
+        var surface = common;
+        if (model == "RB_WellCanopy") surface = well;
+        else if (model.StartsWith("RB_WellPalm",StringComparison.Ordinal)) surface = palm;
+        else if (model.StartsWith("RB_WellHouse",StringComparison.Ordinal) || model == "RB_PorterAnnex") surface = adobe;
+        else if (model.Contains("_LOD")) surface = rock;
+        Undo.RecordObjects(new UnityEngine.Object[]{pair.Key,renderer},"우물 쉼터 시각 메시 교체");
+        pair.Key.sharedMesh = assets[model];
+        renderer.sharedMaterials = new[] { surface };
+        PrefabUtility.RecordPrefabInstancePropertyModifications(pair.Key);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+    }
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
+        throw new InvalidOperationException("우물 쉼터 씬 저장 실패");
+    Undo.CollapseUndoOperations(group);
+    return new { renderers=targets.Count, originals, lodRenderers=targets.Count-System.Linq.Enumerable.Sum(originals.Values) };
+}
+catch
+{
+    Undo.RevertAllDownToGroup(group);
+    throw;
+}

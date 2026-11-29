@@ -1,0 +1,361 @@
+// Unity MCP에서 validate, apply, verify 중 하나로 실행한다.
+const string action = "validate";
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string output = world + "/Production/RegionArt/RiverBasinDesertDiscovery.asset";
+const string rootName = "사막 · 망루 취락과 모래길 쉼터";
+var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(world+"/Preview/RiverBasin4km.unity");
+if(!scene.isLoaded || (action=="apply" && scene.isDirty) || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+var roots=scene.GetRootGameObjects();
+var desert=roots.Single(g=>g.name=="RiverBasin · 사막 물길과 해안 전망대").transform;
+var old=desert.Find(rootName);
+if((action=="verify")!=!!old) throw new InvalidOperationException("기존 배치 여부 확인 "+rootName);
+
+var tiles=Terrain.activeTerrains.Where(t=>t.gameObject.scene==scene)
+    .ToDictionary(t=>new Vector2Int(Mathf.RoundToInt(t.transform.position.x/512),Mathf.RoundToInt(t.transform.position.z/512)));
+Func<Vector2,Terrain> tileAt=p=>tiles[new Vector2Int(Mathf.FloorToInt(p.x/512),Mathf.FloorToInt(p.y/512))];
+Func<Vector2,float> h=p=>{var t=tileAt(p);return t.SampleHeight(new Vector3(p.x,0,p.y))+t.transform.position.y;};
+Func<Vector2,Vector3> ground=p=>new Vector3(p.x,h(p),p.y);
+Func<float,float,Vector2> pt=(x,z)=>new Vector2(x,z);
+var templates=desert.GetComponentsInChildren<MeshRenderer>(false);
+var houseNames=new[]{"RB_AdobeHouseA","RB_AdobeHouseB","RB_AdobeAnnex"};
+var models=houseNames.Select(n=>AssetDatabase.LoadAssetAtPath<GameObject>(world+"/Authoring/DesertArchitecture/"+n+".fbx")).ToArray();
+var templateMaterials=houseNames.Select(n=>templates.First(r=>r.name==n).sharedMaterials).ToArray();
+var stone=AssetDatabase.LoadAllAssetsAtPath(world+"/Production/RegionArt/RiverBasinDesertArchitecture.asset")
+    .OfType<Material>().First(m=>m.name=="RiverBasinDesertArchitecture");
+var trail=templates.Single(r=>r.name=="북쪽 등고선 순환길").sharedMaterial;
+var rockRoot=roots.Single(g=>g.name=="동부 사암 사막").transform;
+var rockMaterials=AssetDatabase.LoadAllAssetsAtPath(world+"/Production/RegionArt/RiverBasinDesertWaterworks.asset")
+    .OfType<Material>().Where(m=>m.name.EndsWith("_RedRavine")).ToDictionary(m=>m.name.Replace("_RedRavine",""));
+var log=new System.Collections.Generic.List<string>();
+var zoneNames=new[]{"해풍 망루 취락","낮은 암벽 · 짐꾼 그늘터","긴 단애 · 채석 흔적과 물길","남쪽 사구 · 바람그늘 우물 쉼터"};
+var routes=new[]{
+    new[]{pt(3895,1774),pt(3891,1784),pt(3891,1795),pt(3894,1805),pt(3912,1815),pt(3924,1811),pt(3934,1812),pt(3942,1809),pt(3944,1796),pt(3945,1780)},
+    new[]{pt(3676,1474),pt(3685,1462),pt(3693,1446),pt(3696,1425),pt(3701,1406),pt(3714,1394),pt(3724,1397),pt(3743,1402),pt(3756,1394)},
+    new[]{pt(3839,1153),pt(3850,1168),pt(3865,1172),pt(3891,1180),pt(3913,1224),pt(3933,1264),pt(3948,1304),pt(3968,1343),pt(3984,1371),pt(4003,1408),pt(4006,1441)},
+    new[]{pt(3796,1147),pt(3784,1123),pt(3755,1103),pt(3746,1074),pt(3738,1041),pt(3723,1000),pt(3720,974),pt(3705,950),pt(3706,925),pt(3721,908)},
+    new[]{pt(3706,925),pt(3692,912),pt(3697,896),pt(3719,889),pt(3737,898),pt(3721,908)}
+};
+var paths=routes.Select(route=>{
+    var result=new System.Collections.Generic.List<Vector2>();
+    for(int i=0;i<route.Length-1;i++){
+        int count=Mathf.CeilToInt(Vector2.Distance(route[i],route[i+1])/.7f);
+        var a=route[Mathf.Max(0,i-1)];var b=route[i];var c=route[i+1];var d=route[Mathf.Min(route.Length-1,i+2)];
+        for(int j=0;j<count;j++){
+            float t=j/(float)count;
+            result.Add(.5f*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t*t*t));
+        }
+    }
+    result.Add(route.Last());
+    return result.ToArray();
+}).ToArray();
+var contacts=new Collider[48];
+Action<bool> inspectRoutes=mustPass=>{
+    Physics.SyncTransforms();
+    bool failed=false;
+    for(int r=0;r<paths.Length;r++){
+        var path=paths[r];
+        float maxGrade=0,maxCross=0;
+        int holes=0, hits=0, tests=0;
+        var first=new System.Collections.Generic.Dictionary<string,Vector2>();
+        var prev=new Vector3[7];
+        for(int i=0;i<path.Length;i++){
+            var v=(path[Mathf.Min(i+1,path.Length-1)]-path[Mathf.Max(0,i-1)]).normalized;
+            var side=new Vector2(-v.y,v.x);
+            var left=Vector3.zero;
+            for(int j=0;j<7;j++){
+                var p=path[i]+side*((j-3)*.55f);
+                var tile=tileAt(p);int res=tile.terrainData.holesResolution;
+                if(tile.terrainData.IsHole(Mathf.FloorToInt((p.x-tile.transform.position.x)*res/512),
+                    Mathf.FloorToInt((p.y-tile.transform.position.z)*res/512))) holes++;
+                var foot=ground(p);
+                if(i>0)maxGrade=Mathf.Max(maxGrade,Vector3.Angle(Vector3.ProjectOnPlane(foot-prev[j],Vector3.up),foot-prev[j]));
+                if(j>0)maxCross=Mathf.Max(maxCross,Vector3.Angle(Vector3.ProjectOnPlane(foot-left,Vector3.up),foot-left));
+                prev[j]=left=foot;
+                int n=Physics.OverlapCapsuleNonAlloc(foot+Vector3.up*.40f,foot+Vector3.up*1.55f,.31f,contacts,~0,QueryTriggerInteraction.Ignore);
+                if(n==contacts.Length) throw new InvalidOperationException("충돌 검사 버퍼 초과 "+p);
+                tests++;
+                for(int k=0;k<n;k++) if(!(contacts[k] is TerrainCollider)&&contacts[k].gameObject.scene==scene){
+                    hits++;
+                    if(!first.ContainsKey(contacts[k].name)) first.Add(contacts[k].name,p);
+                }
+            }
+        }
+        log.Add("경로 "+r+" | "+tests+" 표본 | 구멍 "+holes+" | 겹침 "+hits+" | 종단/횡단 "+maxGrade.ToString("F1")+"/"+maxCross.ToString("F1")+" | "+string.Join(", ",first.Take(12).Select(k=>k.Key+" "+k.Value.ToString("F1")).ToArray()));
+        if(holes!=0||hits!=0||maxGrade>39||maxCross>39)failed=true;
+    }
+    if(mustPass&&failed)throw new InvalidOperationException(string.Join("\n",log.ToArray()));
+};
+if(action=="validate"){
+    inspectRoutes(false);
+    return log;
+}
+
+var generated=new System.Collections.Generic.List<Mesh>();
+var zones=new Transform[zoneNames.Length];
+var groundLayer=LayerMask.NameToLayer("Ground");
+var stamp=new System.Collections.Generic.List<GameObject>();
+Func<Transform,string,GameObject> child=(parent,name)=>{
+    var go=new GameObject(name);
+    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,scene);
+    go.transform.SetParent(parent,false);
+    go.isStatic=true;
+    return go;
+};
+Func<Transform,string,Vector3,Quaternion,Vector3,GameObject> stoneBlock=(parent,name,position,rotation,size)=>{
+    var block=GameObject.CreatePrimitive(PrimitiveType.Cube);
+    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(block,scene);
+    block.name="RB_DesertStonework_"+name;
+    block.layer=groundLayer;
+    block.transform.SetParent(parent,false);
+    block.transform.SetPositionAndRotation(position,rotation);
+    block.transform.localScale=size;
+    block.GetComponent<MeshRenderer>().sharedMaterial=stone;
+    block.isStatic=true;
+    return block;
+};
+Action<int,int,float,float,float,float> house=(zone,id,x,z,yaw,scale)=>{
+    var parent=zones[zone];
+    var rotation=Quaternion.Euler(0,yaw,0);
+    var model=(GameObject)PrefabUtility.InstantiatePrefab(models[id],parent);
+    model.transform.localScale*=scale;
+    var renderer=model.GetComponentInChildren<MeshRenderer>();
+    renderer.sharedMaterials=templateMaterials[id];
+    PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+    var local=renderer.localBounds;
+    var half=local.extents*scale;
+    var center=local.center*scale;
+    float lo=float.PositiveInfinity,hi=float.NegativeInfinity;
+    foreach(float u in new[]{-1f,0f,1f})foreach(float v in new[]{-1f,0f,1f}){
+        var off=rotation*new Vector3(center.x+u*half.x*.96f,0,center.z+v*half.z*.96f);
+        float y=h(pt(x+off.x,z+off.z));lo=Mathf.Min(lo,y);hi=Mathf.Max(hi,y);
+    }
+    if(hi-lo>2.65f) throw new InvalidOperationException(model.name+" 기단 고저차 "+pt(x,z)+" "+(hi-lo));
+    float floor=hi+.04f;
+    var basePoint=new Vector3(x,floor-local.min.y*scale,z);
+    model.transform.SetPositionAndRotation(basePoint,rotation);
+    model.layer=groundLayer;
+    model.isStatic=true;
+    var collider=model.AddComponent<BoxCollider>();
+    float top=(id==2?3.02f:id==1?3.98f:3.63f)*scale;
+    collider.center=new Vector3(local.center.x,local.min.y+top/(2*scale),local.center.z);
+    collider.size=new Vector3(local.size.x*.94f,top/scale,local.size.z*.94f);
+    if(id<2){
+        var upper=child(model.transform,"상층 충돌");
+        upper.layer=groundLayer;
+        var upperBox=upper.AddComponent<BoxCollider>();
+        upperBox.center=new Vector3(local.size.x*(id==0?-.075f:.03f),(local.max.y+local.min.y+top/scale)*.5f,-local.size.z*.12f);
+        upperBox.size=new Vector3(local.size.x*.57f,Mathf.Max(.1f,local.size.y-top/scale),local.size.z*.50f);
+    }
+    var centerOffset=rotation*new Vector3(center.x,0,center.z);
+    stoneBlock(parent,"흙집 기단",new Vector3(x,(floor+lo-.28f)*.5f,z)+centerOffset,rotation,
+        new Vector3(half.x*1.93f,floor-lo+.28f,half.z*1.93f));
+    stamp.Add(model);
+};
+
+Func<int,GameObject,Vector2,float,float,float,GameObject> prop=(zone,source,p,yaw,scale,sink)=>{
+    var go=(GameObject)PrefabUtility.InstantiatePrefab(source,zones[zone]);
+    go.transform.SetPositionAndRotation(ground(p)-Vector3.up*sink,Quaternion.Euler(0,yaw,0)*source.transform.localRotation);
+    go.transform.localScale*=scale;
+    go.isStatic=true;
+    return go;
+};
+Func<string,GameObject> prefab=p=>{
+    var result=AssetDatabase.LoadAssetAtPath<GameObject>(p);
+    if(!result)throw new InvalidOperationException(p);
+    return result;
+};
+var crate=prefab("Assets/03.Prefabs/Environment/WorldCities/CargoCrate.prefab");
+var barrel=prefab("Assets/03.Prefabs/Environment/WorldCities/CargoBarrel.prefab");
+var well=prefab("Assets/03.Prefabs/Environment/PoorVillage/Prop_Well.prefab");
+var stall=prefab("Assets/03.Prefabs/Environment/WorldCities/MarketStall.prefab");
+Action<int,Vector2,float> cargo=(zone,p,yaw)=>{
+    var side=new Vector2(Mathf.Cos(yaw*Mathf.Deg2Rad),Mathf.Sin(yaw*Mathf.Deg2Rad));
+    prop(zone,crate,p,yaw,.69f,.05f);
+    prop(zone,barrel,p+side*1.36f,yaw+34,.82f,.06f);
+    prop(zone,crate,p-side*1.21f,yaw+17,.51f,.05f);
+};
+Action<int,Vector2,int,float> palm=(zone,p,id,scale)=>{
+    var name="PalmTree_"+id;
+    var source=prefab(world+"/Authoring/DesertPalms/"+name+".fbx");
+    var go=prop(zone,source,p,((int)p.x*17)%360,scale,.24f);
+    var rs=go.GetComponentsInChildren<MeshRenderer>();
+    var template=templates.First(t=>t.transform.IsChildOf(desert.Find("붉은 사암골과 옛 취수장/물받이 주변 야자 군락"))&&t.name==name);
+    foreach(var r in rs){
+        r.sharedMaterials=template.sharedMaterials;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+    }
+};
+Action<int,Vector2,string,float,float> rock=(zone,p,name,scale,yaw)=>{
+    var template=rockRoot.Cast<Transform>().First(t=>t.name=="PF_EastLands_"+name);
+    var source=PrefabUtility.GetCorrespondingObjectFromSource(template.gameObject);
+    var go=prop(zone,source,p,yaw,scale,scale*.48f);
+    var oldRs=template.GetComponentsInChildren<MeshRenderer>(true);
+    var newRs=go.GetComponentsInChildren<MeshRenderer>(true);
+    for(int i=0;i<newRs.Length;i++){
+        newRs[i].sharedMaterials=oldRs[i].sharedMaterials.Select(m=>m&&rockMaterials.ContainsKey(m.name)?rockMaterials[m.name]:m).ToArray();
+        PrefabUtility.RecordPrefabInstancePropertyModifications(newRs[i]);
+    }
+};
+Action<int,Vector2,float,float> ruinedWall=(zone,p,length,yaw)=>{
+    var rot=Quaternion.Euler(0,yaw,0);
+    int count=Mathf.CeilToInt(length/1.5f);
+    for(int i=0;i<count;i++){
+        var off=rot*new Vector3((i+.5f)*length/count-length*.5f,0,0);
+        var pos=ground(p+new Vector2(off.x,off.z));
+        float tall=.68f+(i*13%7)*.13f;
+        stoneBlock(zones[zone],"낮은 무너진 돌담",pos+Vector3.up*(tall*.5f-.20f),rot,new Vector3(length/count+.03f,tall+.28f,1.05f+(i%2)*.14f));
+        if(i%4==1)stoneBlock(zones[zone],"돌담 윗단",pos+Vector3.up*(tall+.025f),rot*Quaternion.Euler(0,4,0),new Vector3(1.32f,.49f,.86f));
+    }
+};
+Action<int,Vector2,float,float> gate=(zone,p,yaw,span)=>{
+    var rot=Quaternion.Euler(0,yaw,0);
+    var center=ground(p);
+    var offset=rot*Vector3.right;
+    var tops=new float[2];
+    for(int side=0;side<2;side++){
+        var d=offset*(side==0?-span:span)*.5f;
+        var pos=ground(p+new Vector2(d.x,d.z));
+        float height=4.4f+center.y-pos.y;
+        stoneBlock(zones[zone],"옛 작업장 버팀석",pos+Vector3.up*(height*.5f-.25f),rot,new Vector3(1.74f,height+.30f,1.8f));
+        stoneBlock(zones[zone],"기둥 받침",pos+Vector3.up*.15f,rot,new Vector3(2.3f,.85f,2.28f));
+        tops[side]=pos.y+height;
+    }
+    stoneBlock(zones[zone],"옛 작업장 상인방",new Vector3(p.x,tops.Average()+.25f,p.y),rot,new Vector3(span+2.2f,.94f,1.94f));
+};
+Action<int,int> ribbon=(r,zone)=>{
+    var path=paths[r];
+    const int wide=9;
+    var pivot=ground(path[0]);
+    var vertices=new Vector3[path.Length*wide];var normals=new Vector3[vertices.Length];var rgba=new Color[vertices.Length];
+    var triangles=new int[(path.Length-1)*(wide-1)*6];
+    for(int i=0;i<path.Length;i++){
+        var v=(path[Mathf.Min(i+1,path.Length-1)]-path[Mathf.Max(i-1,0)]).normalized;
+        var side=new Vector2(-v.y,v.x);
+        for(int j=0;j<wide;j++){
+            int k=i*wide+j;
+            float u=j/4f-1f;
+            var p=path[i]+side*u*(2f+Mathf.PerlinNoise(i*.019f,r*4f)*.68f);
+            vertices[k]=ground(p)-pivot+Vector3.up*.065f;
+            var t=tileAt(p);
+            normals[k]=t.terrainData.GetInterpolatedNormal((p.x-t.transform.position.x)/512,(p.y-t.transform.position.z)/512);
+            float wind=Mathf.PerlinNoise(p.x*.068f+p.y*.031f,p.y*.083f);
+            float ends=Mathf.Clamp01(Mathf.Min(i,path.Length-i-1)*.063f);
+            rgba[k]=new Color(.54f,.12f,.82f,Mathf.Pow(1-Mathf.Abs(u),.82f)*Mathf.Lerp(.28f,.51f,wind)*ends);
+        }
+    }
+    int index=0;
+    for(int i=0;i<path.Length-1;i++)for(int j=0;j<wide-1;j++){
+        int k=i*wide+j;
+        triangles[index++]=k;triangles[index++]=k+1;triangles[index++]=k+wide;
+        triangles[index++]=k+1;triangles[index++]=k+wide+1;triangles[index++]=k+wide;
+    }
+    var mesh=new Mesh {name="모래에 묻힌 샛길 "+r,vertices=vertices,normals=normals,colors=rgba,triangles=triangles};
+    var track=child(zones[zone],mesh.name);
+    track.transform.position=pivot;
+    track.AddComponent<MeshFilter>().sharedMesh=mesh;
+    track.AddComponent<MeshRenderer>().sharedMaterial=trail;
+    track.GetComponent<MeshRenderer>().shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+    generated.Add(mesh);
+};
+if(action=="verify"){
+    inspectRoutes(true);
+    var placed=old.GetComponentsInChildren<MeshFilter>(true);
+    int pathAssets=placed.Count(f=>AssetDatabase.GetAssetPath(f.sharedMesh)==output);
+    int houses=old.GetComponentsInChildren<BoxCollider>(true).Count(c=>houseNames.Contains(c.name));
+    if(pathAssets!=5||houses!=14)throw new InvalidOperationException("저장 참조 "+pathAssets+"/"+houses);
+    int roofs=0;
+    foreach(var b in old.GetComponentsInChildren<BoxCollider>(true).Where(c=>houseNames.Contains(c.name))){
+        var p=b.transform.TransformPoint(b.center);
+        RaycastHit hit;
+        if(b.Raycast(new Ray(p+Vector3.up*15f,Vector3.down),out hit,20f)) roofs++;
+    }
+    if(roofs!=houses) throw new InvalidOperationException("지붕 충돌 "+roofs+"/"+houses);
+    log.Add("저장된 샛길 "+pathAssets+", 흙집 지붕 충돌 "+roofs+"/"+houses);
+    return log;
+}
+
+Undo.IncrementCurrentGroup();
+int group=Undo.GetCurrentGroup();
+GameObject root=null;
+bool createdAsset=false;
+try{
+    if(AssetDatabase.LoadMainAssetAtPath(output))throw new InvalidOperationException("기존 생성 에셋 확인 "+output);
+    root=child(desert,rootName);
+    Undo.RegisterCreatedObjectUndo(root,rootName);
+    for(int i=0;i<zoneNames.Length;i++)zones[i]=child(root.transform,zoneNames[i]).transform;
+
+    // 높은 쪽은 생활동, 망루길 쪽은 짐을 푸는 열린 마당이다.
+    house(0,0,3881,1820,132,1.18f);house(0,1,3892,1837,165,1.08f);
+    house(0,2,3906,1830,194,1.06f);house(0,1,3933,1825,208,1.10f);
+    house(0,2,3950,1811,236,.97f);house(0,0,3877,1801,111,1.07f);
+    prop(0,well,pt(3916,1823),20,.85f,.17f);
+    prop(0,stall,pt(3922,1818),197,.91f,.11f);
+    cargo(0,pt(3935,1818),18);cargo(0,pt(3884,1809),125);
+    palm(0,pt(3922,1831),1,.94f);palm(0,pt(3917,1836),3,.90f);
+    ruinedWall(0,pt(3880,1835),15,18);ruinedWall(0,pt(3946,1832),18,63);
+
+    // 낮은 단애 발치를 따라 창고와 짐꾼의 대기 자리를 비워 둔다.
+    house(1,2,3689,1424,92,1.0f);house(1,2,3691,1408,72,.86f);
+    prop(1,stall,pt(3709,1414),248,1.0f,.13f);
+    cargo(1,pt(3703,1429),80);cargo(1,pt(3711,1410),55);
+    ruinedWall(1,pt(3688,1440),14,87);ruinedWall(1,pt(3700,1395),11,14);
+    rock(1,pt(3703,1437),"MedBoulder_05",1.65f,47);
+    rock(1,pt(3712,1442),"FlatStone_03",1.34f,104);
+    rock(1,pt(3684,1388),"SmallBoulder_02",1.35f,17);
+
+    // 긴 단애의 안쪽 사면에 절석 운반 흔적과 통과할 수 있는 상인방을 남긴다.
+    gate(2,pt(3942,1289),22,9.6f);ruinedWall(2,pt(3959,1287),22,72);
+    ruinedWall(2,pt(3974,1327),15,55);ruinedWall(2,pt(3993,1373),12,72);
+    prop(2,stall,pt(3968,1318),225,.95f,.16f);
+    cargo(2,pt(3956,1305),42);cargo(2,pt(4005,1389),110);
+    foreach(var p in new[]{pt(3906,1192),pt(3925,1223),pt(3949,1258),pt(3974,1325),pt(3994,1365),pt(4019,1425)}){
+        rock(2,p,"MedBoulder_05",1.65f,((int)p.x*11)%360);
+        rock(2,p+pt(3.2f,2.8f),"FlatStone_03",1.0f,84);
+        rock(2,p+pt(4.9f,-1.5f),"SmallBoulder_02",.75f,24);
+    }
+
+    // 남쪽 사구는 우물과 그늘 아래 짐을 푸는 작은 순환 마당이다.
+    house(3,0,3682,930,111,1.24f);house(3,2,3682,900,70,1.04f);
+    house(3,1,3703,881,8,1.15f);house(3,2,3736,884,326,1.04f);
+    house(3,1,3751,900,271,1.19f);house(3,0,3727,925,208,1.13f);
+    prop(3,well,pt(3713,902),30,1.18f,.19f);
+    prop(3,stall,pt(3702,905),96,1.1f,.11f);
+    prop(3,stall,pt(3724,898),290,.94f,.11f);
+    cargo(3,pt(3696,903),71);cargo(3,pt(3738,887),13);cargo(3,pt(3729,915),8);
+    palm(3,pt(3710,899),1,.86f);palm(3,pt(3718,899),3,.85f);
+    palm(3,pt(3708,894),3,.80f);palm(3,pt(3719,916),1,.90f);
+    ruinedWall(3,pt(3675,913),22,88);ruinedWall(3,pt(3719,876),23,0);ruinedWall(3,pt(3749,915),18,43);
+    rock(3,pt(3669,938),"BigBoulder_02",2.65f,12);rock(3,pt(3675,934),"MedBoulder_05",1.45f,70);
+    rock(3,pt(3731,958),"MedBoulder_05",1.14f,16);rock(3,pt(3742,1025),"FlatStone_03",1.0f,82);
+    rock(3,pt(3764,1088),"MedBoulder_05",1.35f,42);
+    ruinedWall(1,pt(3693,1368),17,78);
+    ruinedWall(1,pt(3699,1357),12,5);
+    prop(1,stall,pt(3701,1367),32,.84f,.14f);
+    cargo(1,pt(3701,1364),60);
+    rock(1,pt(3685,1354),"MedBoulder_05",1.7f,64);
+    rock(1,pt(3690,1345),"FlatStone_03",1.25f,96);
+    rock(1,pt(3696,1344),"SmallBoulder_02",1.1f,50);
+    ruinedWall(2,pt(3913,1198),11,40);
+    ruinedWall(2,pt(3922,1213),15,77);
+    cargo(2,pt(3921,1202),5);
+    ruinedWall(2,pt(4012,1416),11,39);
+    rock(3,pt(3716,992),"FlatStone_03",1.0f,48);
+    rock(3,pt(3714,974),"SmallBoulder_02",1.0f,22);
+    for(int r=0;r<paths.Length;r++)ribbon(r,Mathf.Min(r,3));
+    inspectRoutes(true);
+    AssetDatabase.CreateAsset(generated[0],output);
+    createdAsset=true;
+    foreach(var mesh in generated.Skip(1))AssetDatabase.AddObjectToAsset(mesh,output);
+    AssetDatabase.SaveAssetIfDirty(generated[0]);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("씬 저장 실패");
+    Undo.CollapseUndoOperations(group);
+    log.Add("흙집 "+stamp.Count+" / 샛길 메시 "+generated.Count);
+}catch{
+    Undo.RevertAllDownToGroup(group);
+    if(root)UnityEngine.Object.DestroyImmediate(root);
+    if(createdAsset)AssetDatabase.DeleteAsset(output);
+    throw;
+}
+return log;

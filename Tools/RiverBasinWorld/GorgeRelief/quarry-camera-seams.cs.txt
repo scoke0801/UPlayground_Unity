@@ -1,0 +1,163 @@
+const string task = "채석 갱도 카메라 틈 보수";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 프리뷰를 편집 모드에서 열어야 합니다.");
+
+var maze = GameObject.Find("개미굴 순환 갱도").transform;
+var mazeRoof = maze.Find("Dng_Roof_QuarryMaze").GetComponent<MeshFilter>();
+var root = GameObject.Find("채석장 지상 순환과 새 갱구").transform;
+var lower = GameObject.Find("채석장 · 첫 시안 배치").transform;
+var branches = new[]
+{
+    lower.Find("A 하층 운반 갱구"),
+    root.Find("B 하단 작업장 갱구"),
+    root.Find("C 상단 적재장 갱구")
+};
+var opening = new[]
+{
+    new Vector3(3206f, 72.8f, 2212f),
+    new Vector3(3238f, 79.6f, 2224f),
+    new Vector3(3240f, 82.4f, 2218f)
+};
+var outward = new[] { Vector3.left, Vector3.right, Vector3.forward };
+var oldPlaneOffset = new[] { -.035f, -.2f, -.2f };
+var changed = new List<Mesh>();
+
+Action<MeshFilter, Action<Mesh>> edit = (filter, apply) =>
+{
+    var collider = filter.GetComponent<MeshCollider>();
+    var mesh = filter.sharedMesh;
+    if (!collider || collider.sharedMesh != mesh || !AssetDatabase.Contains(mesh))
+        throw new InvalidOperationException("저장된 메시와 콜라이더가 일치해야 합니다. " + filter.name);
+    Undo.RegisterCompleteObjectUndo(mesh, task);
+    changed.Add(mesh);
+    apply(mesh);
+    mesh.RecalculateBounds();
+    mesh.RecalculateNormals();
+    mesh.RecalculateTangents();
+    collider.sharedMesh = null;
+    collider.sharedMesh = mesh;
+    EditorUtility.SetDirty(mesh);
+};
+
+Undo.IncrementCurrentGroup();
+int undo = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName(task);
+try
+{
+    for (int i = 0; i < branches.Length; i++)
+    {
+        var branch = branches[i];
+        var floor = branch.Find("Dng_Floor_QuarryMaze").GetComponent<MeshFilter>();
+        var wall = branch.Find(i == 0 ? "Dng_Wall_QuarryLowerBranch" : "Dng_Wall_QuarryBranch").GetComponent<MeshFilter>();
+        var roof = branch.Find("Dng_Roof_QuarryMaze").GetComponent<MeshFilter>();
+        var center = opening[i];
+        var normal = outward[i];
+        var side = Vector3.Cross(Vector3.up, normal);
+        float oldPlane = oldPlaneOffset[i];
+        Func<Vector3, bool> onEnd = p => Mathf.Abs(Vector3.Dot(p - center, normal) - oldPlane) < .003f;
+        var end = new List<Vector3>();
+
+        foreach (var part in new[] {floor, roof, wall})
+        {
+            edit(part, mesh =>
+            {
+                var vertices = mesh.vertices.ToList();
+                for (int j = 0; j < vertices.Count; j++)
+                {
+                    var p = part.transform.TransformPoint(vertices[j]);
+                    if (!onEnd(p)) continue;
+                    float width = Vector3.Dot(p - center, side);
+                    p -= normal * Vector3.Dot(p - center, normal);
+                    if (Mathf.Abs(p.y - center.y) < .004f)
+                        p += side * (Mathf.Sign(width) * 2f - width);
+                    if (!end.Any(q => (q - p).sqrMagnitude < .000001f)) end.Add(p);
+                    vertices[j] = part.transform.InverseTransformPoint(p);
+                }
+                mesh.SetVertices(vertices);
+                if (part != wall) return;
+
+                var ring = end.Where(p => Vector3.Dot(p - center, side) < 0).OrderBy(p => p.y)
+                    .Concat(end.Where(p => Vector3.Dot(p - center, side) > 0).OrderByDescending(p => p.y)).ToList();
+                if (ring.Count != 6) throw new InvalidOperationException(branch.name + " 단면 꼭짓점 수 " + ring.Count);
+                if (ring[0].y > center.y + .01f || ring[5].y > center.y + .01f)
+                    throw new InvalidOperationException(branch.name + " 문턱 위치 확인");
+
+                // 미로의 사각 개구부와 갱도의 아치 단면 사이를 막고 보행 개구부를 유지한다.
+                var outside = new[]
+                {
+                    ring[0],
+                    center - side * 2f + Vector3.up * 3.75f,
+                    ring[2] + Vector3.up * (center.y + 3.75f - ring[2].y),
+                    ring[3] + Vector3.up * (center.y + 3.75f - ring[3].y),
+                    center + side * 2f + Vector3.up * 3.75f,
+                    ring[5]
+                };
+                var uv = mesh.uv.ToList();
+                var indices = mesh.triangles.ToList();
+                Action<Vector3,Vector3,Vector3> triangle = (a,b,c) =>
+                {
+                    float facing = Vector3.Dot(Vector3.Cross(b - a, c - a), -normal);
+                    if (Mathf.Abs(facing) < .0001f) return;
+                    int start = vertices.Count;
+                    foreach (var p in new[] { a, b, c })
+                    {
+                        vertices.Add(part.transform.InverseTransformPoint(p));
+                        uv.Add(new Vector2(Vector3.Dot(p - center, side), p.y - center.y) * .5f);
+                    }
+                    indices.AddRange(facing > 0 ? new[] { start, start + 1, start + 2 } : new[] { start, start + 2, start + 1 });
+                };
+                for (int j = 0; j < ring.Count - 1; j++)
+                {
+                    triangle(ring[j], outside[j], outside[j+1]);
+                    triangle(ring[j], outside[j+1], ring[j+1]);
+                }
+                mesh.SetVertices(vertices);
+                mesh.SetUVs(0,uv);
+                mesh.SetTriangles(indices,0);
+            });
+        }
+    }
+
+    edit(mazeRoof, mesh =>
+    {
+        var vertices = mesh.vertices;
+        // 입구 경사로의 분할된 천장 끝을 다음 방의 직선 경계에 맞춘다.
+        var ends = vertices.Select(v => mazeRoof.transform.TransformPoint(v)).Where(v => Mathf.Abs(v.x - 3230f) < .003f).ToArray();
+        float south = ends.First(v => Mathf.Abs(v.z - 2202f) < .003f).y;
+        float north = ends.First(v => Mathf.Abs(v.z - 2206f) < .003f).y;
+        int adjusted = 0;
+        for (int j = 0; j < vertices.Length; j++)
+        {
+            var world = mazeRoof.transform.TransformPoint(vertices[j]);
+            if (Mathf.Abs(world.x - 3230f) > .003f || Mathf.Abs(world.z - 2204f) > .003f ||
+                Mathf.Abs(world.y - south) > .003f) continue;
+            world.y = (south + north) * .5f;
+            vertices[j] = mazeRoof.transform.InverseTransformPoint(world);
+            adjusted++;
+        }
+        if (adjusted == 0) throw new InvalidOperationException("입구 경사로 천장 이음 위치 확인");
+        mesh.vertices = vertices;
+    });
+
+    Physics.SyncTransforms();
+    int mask = UPlayGround.Data.Config.CameraConfig.GetCollisionLayerMask();
+    for (int i = 0; i < branches.Length; i++)
+    {
+        var direction = outward[i];
+        var rim = opening[i] - direction * .35f;
+        if (!Physics.Raycast(rim + Vector3.up * 3.55f, direction, .65f, mask, QueryTriggerInteraction.Ignore) ||
+            Physics.Raycast(rim + Vector3.up * 1.4f, direction, .65f, mask, QueryTriggerInteraction.Ignore))
+            throw new InvalidOperationException(branches[i].name + " 천장 차폐 또는 보행 개구부 확인");
+    }
+
+    foreach (var mesh in changed) AssetDatabase.SaveAssetIfDirty(mesh);
+    Undo.CollapseUndoOperations(undo);
+    return "A·B·C 갱도 단면과 입구 경사로 천장 이음 보수. 갱신 메시 " + changed.Count;
+}
+catch
+{
+    Undo.RevertAllDownToGroup(undo);
+    foreach (var mesh in changed) AssetDatabase.SaveAssetIfDirty(mesh);
+    throw;
+}

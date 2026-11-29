@@ -1,0 +1,278 @@
+// 사막 탐험 거점 배치 이후 짐꾼 그늘터의 시각 에셋을 연결한다.
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string art = world + "/Authoring/DesertPorterRefinement/";
+var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(world + "/Preview/RiverBasin4km.unity");
+if (!scene.isLoaded || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 프리뷰를 편집 모드로 열어야 합니다.");
+
+var desert = System.Linq.Enumerable.Single(scene.GetRootGameObjects(), g => g.name == "RiverBasin · 사막 물길과 해안 전망대").transform;
+var shelter = desert.Find("사막 · 망루 취락과 모래길 쉼터/낮은 암벽 · 짐꾼 그늘터");
+var ravine = desert.Find("붉은 사암골과 옛 취수장");
+var bluff = ravine.Find("사암 단애와 침식 골짜기/시장 쪽 낮은 암벽 표면").GetComponent<MeshRenderer>();
+var falls = ravine.Find("사암 단애와 침식 골짜기/사암 절벽 아래 박리와 낙석");
+var trail = ravine.Find("모랫길 · 드러난 사암층과 돌 표식");
+var markers = ravine.Find("옛 수로와 길 표식");
+
+var meshByName = new System.Collections.Generic.Dictionary<string, Mesh>(StringComparer.Ordinal);
+foreach (var file in System.IO.Directory.GetFiles(art, "*.fbx"))
+{
+    var path = file.Replace('\\', '/');
+    foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(path))
+    {
+        var mesh = asset as Mesh;
+        if (mesh) meshByName.Add(mesh.name, mesh);
+    }
+}
+var atlas = AssetDatabase.LoadAssetAtPath<Texture2D>(art + "DesertPorterAlbedo.png");
+var strata = AssetDatabase.LoadAssetAtPath<Texture2D>(art + "PorterBluffAlbedo.png");
+var weather = AssetDatabase.LoadAssetAtPath<Material>("Assets/11.Material/LivingWorld/Environment/BuildingWeather/DesertSandstone_Weather.mat");
+if (!atlas || !strata || !weather) throw new InvalidOperationException("짐꾼 그늘터 텍스처 또는 날씨 재질 누락");
+
+var targets = new System.Collections.Generic.Dictionary<MeshFilter, string>();
+var ordinals = new System.Collections.Generic.Dictionary<string, int>();
+var props = new System.Collections.Generic.Dictionary<string, string>
+{
+    { "RB_AdobeAnnex", "Annex" }, { "MarketStall", "Stall" },
+    { "CargoCrate", "Crate" }, { "CargoBarrel", "Barrel" },
+    { "RB_DesertStonework_낮은 무너진 돌담", "Wall" }, { "RB_DesertStonework_돌담 윗단", "WallCap" }
+};
+foreach (Transform node in shelter)
+{
+    string kind;
+    if (!props.TryGetValue(node.name, out kind)) continue;
+    var filter = node.GetComponent<MeshFilter>();
+    if (!filter) throw new InvalidOperationException("메시가 없는 배치 " + node.name);
+    int index;
+    ordinals.TryGetValue(kind, out index);
+    targets.Add(filter, "RB_Porter" + kind + ((kind == "Wall" || kind == "WallCap") ? ((index * 3 + index / 4) % 4).ToString() : ""));
+    ordinals[kind] = index + 1;
+}
+if (ordinals.Count != props.Count || ordinals["Annex"] != 2 || ordinals["Stall"] != 2)
+    throw new InvalidOperationException("그늘터 배치 수가 제작 기준과 다릅니다.");
+
+var families = new[] { "BigBoulder_02", "MedBoulder_03", "MedBoulder_05", "SmallBoulder_02", "FlatStone_03" };
+foreach (var group in new[] { shelter, falls, trail })
+{
+    foreach (Transform node in group)
+    {
+        var pos = node.position;
+        if (group != shelter && (pos.x < 3660f || pos.x > 3737f || pos.z < 1340f || pos.z > 1433f)) continue;
+        foreach (var filter in node.GetComponentsInChildren<MeshFilter>(true))
+        {
+            foreach (var family in families)
+            {
+                var prefix = "SM_EastLands_" + family + "_LOD";
+                if (!filter.name.StartsWith(prefix, StringComparison.Ordinal)) continue;
+                targets.Add(filter, "RB_Porter" + family + "_LOD" + filter.name.Substring(prefix.Length));
+                break;
+            }
+        }
+    }
+}
+
+foreach (var pair in targets)
+{
+    Mesh mesh;
+    if (!meshByName.TryGetValue(pair.Value, out mesh) || mesh.subMeshCount != 1 || !pair.Key.sharedMesh)
+        throw new InvalidOperationException("교체 메시 누락 " + pair.Value);
+    var old = pair.Key.sharedMesh.bounds;
+    var next = mesh.bounds;
+    if ((old.center - next.center).magnitude > .14f || (old.size - next.size).magnitude > .21f)
+        throw new InvalidOperationException("배치 경계 오차 " + pair.Key.name + " " + old + " → " + next);
+}
+
+// 길 표식의 기존 합본에서 포장과 수로 석재의 원래 삼각형을 유지한다.
+var markerFilter = markers.GetComponent<MeshFilter>();
+var markerRenderer = markers.GetComponent<MeshRenderer>();
+var markerColliders = markers.GetComponents<BoxCollider>();
+if (markerColliders.Length != 15) throw new InvalidOperationException("기존 길 표식 수 확인 필요");
+var waterworksAssets = AssetDatabase.LoadAllAssetsAtPath(world + "/Production/RegionArt/RiverBasinDesertWaterworks.asset");
+var previousMarkerMesh = (Mesh)System.Linq.Enumerable.Single(waterworksAssets, a => a is Mesh && a.name == markers.name);
+var markerVertices = new System.Collections.Generic.List<Vector3>(previousMarkerMesh.vertices);
+var markerNormals = new System.Collections.Generic.List<Vector3>(previousMarkerMesh.normals);
+var markerUv = new System.Collections.Generic.List<Vector2>(previousMarkerMesh.uv);
+int oldSlots = previousMarkerMesh.subMeshCount;
+var markerIndices = new System.Collections.Generic.List<int>[oldSlots + 2];
+for (int i = 0; i < markerIndices.Length; i++) markerIndices[i] = new System.Collections.Generic.List<int>();
+var heights = new float[markerColliders.Length];
+var rotations = new Quaternion[markerColliders.Length];
+var foundBases = new bool[markerColliders.Length];
+var bronzeMarks = new bool[markerColliders.Length];
+var removed = new int[markerColliders.Length];
+for (int slot = 0; slot < oldSlots; slot++)
+{
+    var indices = previousMarkerMesh.GetTriangles(slot);
+    for (int i = 0; i < indices.Length; i += 3)
+    {
+        var v = markerVertices[indices[i]];
+        int marker = Array.FindIndex(markerColliders, box => Mathf.Abs(v.x - box.center.x) < .9f && Mathf.Abs(v.z - box.center.z) < .9f);
+        if (marker < 0)
+        {
+            markerIndices[slot].Add(indices[i]);
+            markerIndices[slot].Add(indices[i + 1]);
+            markerIndices[slot].Add(indices[i + 2]);
+            continue;
+        }
+        var b = markerVertices[indices[i + 1]];
+        var c = markerVertices[indices[i + 2]];
+        if (!foundBases[marker] && slot == 1 && Mathf.Abs(v.y - b.y) < .001f && Mathf.Abs(v.y - c.y) < .001f)
+        {
+            rotations[marker] = Quaternion.LookRotation((b - v).normalized);
+            foundBases[marker] = true;
+        }
+        var boxAtMarker = markerColliders[marker];
+        float ground = boxAtMarker.center.y - boxAtMarker.size.y * .48f;
+        heights[marker] = Mathf.Max(heights[marker], Mathf.Max(v.y, Mathf.Max(b.y, c.y)) - ground);
+        bronzeMarks[marker] |= slot == 3;
+        removed[marker]++;
+    }
+}
+for (int i = 0; i < markerColliders.Length; i++)
+{
+    if (!foundBases[i] || removed[i] != (bronzeMarks[i] ? 30 : 20) || heights[i] < .7f)
+        throw new InvalidOperationException("길 표식 정점 경계 확인 필요 " + i + " " + removed[i]);
+    var box = markerColliders[i];
+    var source = meshByName[bronzeMarks[i] ? "RB_PorterWaystoneBronze" : "RB_PorterWaystone"];
+    float heightScale = heights[i] / source.bounds.max.y;
+    var origin = box.center - new Vector3(.06f, box.size.y * .48f, -.02f);
+    var rotation = rotations[i];
+    var scale = new Vector3(1f, heightScale, 1f);
+    var vertices = source.vertices;
+    var normals = source.normals;
+    var uv = source.uv;
+    int offset = markerVertices.Count;
+    for (int v = 0; v < vertices.Length; v++)
+    {
+        markerVertices.Add(origin + rotation * Vector3.Scale(vertices[v], scale));
+        var normal = normals[v];
+        markerNormals.Add((rotation * new Vector3(normal.x, normal.y / heightScale, normal.z)).normalized);
+        markerUv.Add(uv[v]);
+    }
+    var triangles = source.GetTriangles(0);
+    for (int t = 0; t < triangles.Length; t += 3)
+    {
+        var point = uv[triangles[t]];
+        var slot = oldSlots + (bronzeMarks[i] && point.x > .5f && point.y < .5f ? 1 : 0);
+        markerIndices[slot].Add(offset + triangles[t]);
+        markerIndices[slot].Add(offset + triangles[t + 1]);
+        markerIndices[slot].Add(offset + triangles[t + 2]);
+    }
+}
+
+Undo.IncrementCurrentGroup();
+int undoGroup = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("짐꾼 그늘터 아트 교체");
+try
+{
+    Func<string, Material, Texture2D, Color, Material> material = (name, sample, texture, tint) =>
+    {
+        var path = art + name + ".mat";
+        var copy = AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (!copy)
+        {
+            copy = new Material(sample) { name = name };
+            AssetDatabase.CreateAsset(copy, path);
+            Undo.RegisterCreatedObjectUndo(copy, "그늘터 재질 생성");
+        }
+        Undo.RecordObject(copy, "그늘터 재질 변경");
+        copy.SetTexture("_BaseMap", texture);
+        copy.SetTexture("_MainTex", texture);
+        copy.SetColor("_BaseColor", tint);
+        copy.SetFloat("_Smoothness", .19f);
+        EditorUtility.SetDirty(copy);
+        return copy;
+    };
+    var propSample = AssetDatabase.LoadAssetAtPath<Material>("Assets/10.Datas/World/WorldCities/CityAtlas.mat");
+    var propsMaterial = material("PorterWoodClothStone", propSample, atlas, new Color(1.02f, 1.03f, 1.04f));
+    propsMaterial.SetTextureScale("_BaseMap", Vector2.one);
+    propsMaterial.SetTextureOffset("_BaseMap", Vector2.zero);
+    propsMaterial.SetTextureScale("_MainTex", Vector2.one);
+    propsMaterial.SetTextureOffset("_MainTex", Vector2.zero);
+    propsMaterial.SetTexture("_BumpMap", null);
+    propsMaterial.DisableKeyword("_NORMALMAP");
+    var annexMaterial = material("PorterAnnexWeather", weather, atlas, new Color(1.12f, 1.13f, 1.15f));
+    annexMaterial.SetTextureScale("_BaseMap", Vector2.one);
+    annexMaterial.SetTextureOffset("_BaseMap", Vector2.zero);
+    annexMaterial.SetTextureScale("_MainTex", Vector2.one);
+    annexMaterial.SetTextureOffset("_MainTex", Vector2.zero);
+    annexMaterial.SetTexture("_BumpMap", null);
+    annexMaterial.DisableKeyword("_NORMALMAP");
+    var rockMaterial = material("PorterBoulder", propsMaterial, atlas, new Color(.88f, .92f, .95f));
+    var bronze = material("PorterPatinatedBronze", propsMaterial, atlas, new Color(.49f, .96f, .83f));
+    bronze.SetFloat("_Smoothness", .31f);
+    bronze.SetFloat("_Metallic", .19f);
+
+    foreach (var pair in targets)
+    {
+        var filter = pair.Key;
+        var renderer = filter.GetComponent<MeshRenderer>();
+        var surface = pair.Value == "RB_PorterAnnex" ? annexMaterial : pair.Value.Contains("_LOD") ? rockMaterial : propsMaterial;
+        Undo.RecordObjects(new UnityEngine.Object[]{ filter, renderer }, "그늘터 렌더러 교체");
+        filter.sharedMesh = meshByName[pair.Value];
+        renderer.sharedMaterials = new[] { surface };
+        PrefabUtility.RecordPrefabInstancePropertyModifications(filter);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+    }
+
+    var cliffMaterials = bluff.sharedMaterials;
+    var tintByLayer = new[] {
+        new Color(.89f,.81f,.74f), new Color(.95f,.88f,.81f), new Color(.80f,.72f,.65f),
+        new Color(1.04f,.98f,.89f), new Color(.93f,.83f,.73f)
+    };
+    var originalMaterials = AssetDatabase.LoadAllAssetsAtPath(world + "/Production/RegionArt/RiverBasinDesertEscarpment.asset");
+    for (int i = 0; i < tintByLayer.Length; i++)
+    {
+        var slot = cliffMaterials[i];
+        if (AssetDatabase.GetAssetPath(slot).StartsWith(art, StringComparison.Ordinal))
+            slot = (Material)System.Linq.Enumerable.Single(originalMaterials, a => a is Material && a.name == new[] {
+                "RiverBasinDesertEscarpment", "풍화 사암 단면", "철분 층리", "밝은 퇴적층", "갈라진 붉은 사암"
+            }[i]);
+        var copy = material("PorterBluffStratum" + i, slot, strata, tintByLayer[i]);
+        copy.SetFloat("_BumpScale", .28f);
+        cliffMaterials[i] = copy;
+    }
+    Undo.RecordObject(bluff, "낮은 암벽 재질 교체");
+    bluff.sharedMaterials = cliffMaterials;
+
+    var markerPath = art + "PorterWaystonesAndPaving.asset";
+    var derivedMesh = AssetDatabase.LoadAssetAtPath<Mesh>(markerPath);
+    if (!derivedMesh)
+    {
+        derivedMesh = new Mesh { name = "PorterWaystonesAndPaving" };
+        AssetDatabase.CreateAsset(derivedMesh, markerPath);
+        Undo.RegisterCreatedObjectUndo(derivedMesh, "길 표식 파생 메시 생성");
+    }
+    Undo.RecordObject(derivedMesh, "길 표식 파생 메시 갱신");
+    derivedMesh.Clear();
+    derivedMesh.indexFormat = markerVertices.Count > 65535 ? UnityEngine.Rendering.IndexFormat.UInt32 : UnityEngine.Rendering.IndexFormat.UInt16;
+    derivedMesh.SetVertices(markerVertices);
+    derivedMesh.SetNormals(markerNormals);
+    derivedMesh.SetUVs(0, markerUv);
+    derivedMesh.subMeshCount = markerIndices.Length;
+    for (int i = 0; i < markerIndices.Length; i++) derivedMesh.SetTriangles(markerIndices[i], i, false);
+    derivedMesh.RecalculateBounds();
+    derivedMesh.RecalculateTangents();
+    EditorUtility.SetDirty(derivedMesh);
+    AssetDatabase.SaveAssetIfDirty(derivedMesh);
+    Undo.RecordObjects(new UnityEngine.Object[]{markerFilter, markerRenderer}, "길 표식 표시 갱신");
+    markerFilter.sharedMesh = derivedMesh;
+    var markerMaterials = new Material[oldSlots + 2];
+    Array.Copy(markerRenderer.sharedMaterials, markerMaterials, oldSlots);
+    markerMaterials[oldSlots] = propsMaterial;
+    markerMaterials[oldSlots + 1] = bronze;
+    markerRenderer.sharedMaterials = markerMaterials;
+
+    foreach (var asset in AssetDatabase.FindAssets("t:Material", new[] { art.TrimEnd('/') }))
+        AssetDatabase.SaveAssetIfDirty(AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(asset)));
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
+        throw new InvalidOperationException("짐꾼 그늘터 씬 저장 실패");
+    Undo.CollapseUndoOperations(undoGroup);
+    return new { renderers = targets.Count, placedTypes = ordinals, rockLodRenderers = targets.Count - System.Linq.Enumerable.Sum(ordinals.Values),
+        cliffLayers = tintByLayer.Length, waystones = markerColliders.Length, bronzeWaystones = System.Linq.Enumerable.Count(bronzeMarks, value => value) };
+}
+catch
+{
+    Undo.RevertAllDownToGroup(undoGroup);
+    throw;
+}

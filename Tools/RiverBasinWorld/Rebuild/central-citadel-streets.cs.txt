@@ -1,0 +1,306 @@
+// RiverBasin4km 프리뷰의 기존 도로 회랑과 구역별 포석을 합쳐 지형 추종 표면으로 저장한다.
+const string region = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/";
+const string destination = region + "RiverBasinCitadelStreetFinish.asset";
+const string mode = "preview";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+if (AssetDatabase.LoadMainAssetAtPath(destination) != null)
+    throw new InvalidOperationException("기존 결과 에셋을 확인하세요.");
+
+var root = scene.GetRootGameObjects().Single(g => g.name == "성채 삼중 성곽");
+var filters = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<MeshFilter>()).ToArray();
+var streets = filters.Single(f => f.name == "마을 순환 골목과 누각 앞마당");
+var paving = filters.Single(f => f.name == "장터에서 골목까지 이어지는 포석");
+var plots = filters.Single(f => f.name == "밭이랑과 장터 포석");
+var gates = filters.Single(f => f.name == "샛문 연결길");
+var streetRenderer = streets.GetComponent<MeshRenderer>();
+var plotRenderer = plots.GetComponent<MeshRenderer>();
+var oldPaving = paving.GetComponent<MeshRenderer>();
+var oldGates = gates.GetComponent<MeshRenderer>();
+var streetMats = streetRenderer.sharedMaterials;
+var cropSoil = plotRenderer.sharedMaterials[0];
+if (new[] { streets, paving, plots, gates }.Any(f => f.GetComponents<Collider>().Length != 0)
+    || streets.sharedMesh.name != "RiverBasinWalledTownStreets"
+    || plots.sharedMesh.name != "RiverBasinWalledTownPlots")
+    throw new InvalidOperationException("기존 포장 메시와 충돌체 구성을 확인하세요.");
+
+const float step = 0.40f;
+const float minX = 2176f, minZ = 1966f;
+const int width = 680, depth = 680;
+var gravel = new float[width * depth];
+var stones = new float[width * depth];
+var terrainByTile = Terrain.activeTerrains.ToDictionary(t => new Vector2Int(
+    Mathf.FloorToInt(t.transform.position.x / 512f), Mathf.FloorToInt(t.transform.position.z / 512f)));
+Func<float, float, Vector3> point = (x, z) => new Vector3(x, 0, z);
+Func<Vector3, float> height = p => {
+    var t = terrainByTile[new Vector2Int(Mathf.FloorToInt(p.x / 512f), Mathf.FloorToInt(p.z / 512f))];
+    return t.SampleHeight(p) + t.transform.position.y;
+};
+Func<Vector2, Vector2, float> cross = (a, b) => a.x * b.y - a.y * b.x;
+Action<MeshFilter, int, float[], bool> raster = (f, sub, field, isGravel) => {
+    var mesh = f.sharedMesh;
+    var vertices = mesh.vertices.Select(v => f.transform.TransformPoint(v)).ToArray();
+    var colors = mesh.colors;
+    var indices = mesh.GetTriangles(sub);
+    for (int i = 0; i < indices.Length; i += 3)
+    {
+        int ia = indices[i], ib = indices[i + 1], ic = indices[i + 2];
+        var a = new Vector2((vertices[ia].x - minX) / step, (vertices[ia].z - minZ) / step);
+        var b = new Vector2((vertices[ib].x - minX) / step, (vertices[ib].z - minZ) / step);
+        var c = new Vector2((vertices[ic].x - minX) / step, (vertices[ic].z - minZ) / step);
+        float area = cross(b - a, c - a);
+        if (Mathf.Abs(area) < 0.0001f) continue;
+        int x0 = Mathf.Max(0, Mathf.CeilToInt(Mathf.Min(a.x, Mathf.Min(b.x, c.x))));
+        int z0 = Mathf.Max(0, Mathf.CeilToInt(Mathf.Min(a.y, Mathf.Min(b.y, c.y))));
+        int x1 = Mathf.Min(width - 1, Mathf.FloorToInt(Mathf.Max(a.x, Mathf.Max(b.x, c.x))));
+        int z1 = Mathf.Min(depth - 1, Mathf.FloorToInt(Mathf.Max(a.y, Mathf.Max(b.y, c.y))));
+        for (int z = z0; z <= z1; z++)
+        for (int x = x0; x <= x1; x++)
+        {
+            var p = new Vector2(x, z);
+            float wb = cross(p - a, c - a) / area, wc = cross(b - a, p - a) / area;
+            float wa = 1 - wb - wc;
+            if (Mathf.Min(wa, Mathf.Min(wb, wc)) < -0.0001f) continue;
+            float coverage = 1;
+            if (isGravel && colors.Length == vertices.Length)
+                coverage = Mathf.Clamp01((wa * colors[ia].a + wb * colors[ib].a + wc * colors[ic].a) * 1.45f);
+            int cell = z * width + x;
+            field[cell] = Mathf.Max(field[cell], coverage);
+        }
+    }
+};
+raster(streets, 0, gravel, true);
+raster(gates, 0, gravel, true);
+raster(streets, 1, stones, false);
+raster(paving, 0, stones, false);
+raster(plots, 1, stones, false);
+
+// 여러 포장면을 하나의 노견으로 이어 모서리와 중복 렌더링을 줄인다.
+Action<float[], Vector2, Vector2, float, float, float> stamp = (field, a, b, ra, rb, amount) => {
+    var offset = b - a;
+    float extent = Mathf.Max(ra, rb);
+    int firstZ = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.y, b.y) - extent - minZ) / step));
+    int lastZ = Mathf.Min(depth - 1, Mathf.CeilToInt((Mathf.Max(a.y, b.y) + extent - minZ) / step));
+    int firstX = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.x, b.x) - extent - minX) / step));
+    int lastX = Mathf.Min(width - 1, Mathf.CeilToInt((Mathf.Max(a.x, b.x) + extent - minX) / step));
+    for (int z = firstZ; z <= lastZ; z++)
+    for (int x = firstX; x <= lastX; x++)
+    {
+        var p = new Vector2(minX + x * step, minZ + z * step);
+        float t = Mathf.Clamp01(Vector2.Dot(p - a, offset) / offset.sqrMagnitude);
+        if (Vector2.Distance(p, a + offset * t) <= Mathf.Lerp(ra, rb, t))
+            field[z * width + x] = Mathf.Max(field[z * width + x], amount);
+    }
+};
+
+// 북동 문루 진입과 내성 동쪽 포석 사이의 재질 전이를 좁은 곡선으로 잇는다.
+var join = new[] { new Vector2(2323.2f, 2138.5f), new Vector2(2324.1f, 2144.1f),
+    new Vector2(2324.0f, 2150.6f), new Vector2(2324.8f, 2155.5f), new Vector2(2325.4f, 2158.2f) };
+var joinRadii = new[] { 2.55f, 1.75f, 1.30f, 1.65f, 2.05f };
+for (int i = 1; i < join.Length; i++)
+    stamp(stones, join[i - 1], join[i], joinRadii[i - 1], joinRadii[i], 1);
+
+// 기존 회랑에서 접근 가능한 곳만 골라 진입 경사로와 마주 잇는다.
+var frontages = filters.Where(f => f.name == "RB_Stonegate_Walk_StreetApproach"
+    && (f.transform.root == root.transform || f.transform.root.name == "RiverBasin · 길과 생활 흔적")).ToArray();
+if (frontages.Length != 31) throw new InvalidOperationException("저장된 점포 진입부가 필요합니다.");
+var originalGravel = (float[])gravel.Clone();
+var originalStones = (float[])stones.Clone();
+Func<float[], Vector2, float> coverageAt = (field, p) =>
+    field[Mathf.RoundToInt((p.y - minZ) / step) * width + Mathf.RoundToInt((p.x - minX) / step)];
+var checkedShoulders = 0;
+Func<Vector2, Vector2, float, bool> clearShoulders = (a, b, halfWidth) => {
+    var along = b - a;
+    var lateral = new Vector2(along.y, -along.x).normalized;
+    int count = Mathf.Max(2, Mathf.CeilToInt(along.magnitude / .35f));
+    for (int i = 1; i <= count; i++)
+    for (int side = -2; side <= 2; side++)
+    {
+        var p = Vector2.Lerp(a, b, i / (float)count) + lateral * (side * halfWidth * .5f);
+        var q = point(p.x, p.y);
+        q.y = height(q);
+        checkedShoulders++;
+        if (Physics.OverlapCapsule(q + Vector3.up * .38f, q + Vector3.up * 1.45f, .29f, ~0,
+            QueryTriggerInteraction.Ignore).Any(c => !(c is TerrainCollider))) return false;
+    }
+    return true;
+};
+Physics.SyncTransforms();
+int links = 0, existingLinks = 0, localAprons = 0;
+foreach (var f in frontages)
+{
+    var stand = f.transform.parent.parent;
+    var b = f.sharedMesh.bounds;
+    var landing = f.transform.TransformPoint(new Vector3(0, 0, b.min.z));
+    var door = new Vector2(landing.x, landing.z);
+    var outward = new Vector2(-stand.forward.x, -stand.forward.z).normalized;
+    bool farm = stand.name.EndsWith("CropShelter");
+    var field = farm ? gravel : stones;
+    float apronRadius = farm ? 1.35f : 1.47f;
+    if (coverageAt(originalGravel, door + outward * .8f) > .60f ||
+        coverageAt(originalStones, door + outward * .8f) > .72f)
+    {
+        existingLinks++;
+        stamp(field, door - outward * .20f, door + outward * .68f, apronRadius, 1.05f, .85f);
+        continue;
+    }
+    bool linked = false;
+    foreach (float angle in new float[] {0, -15, 15, -28, 28, -42, 42, -58, 58})
+    {
+        float radians = angle * Mathf.Deg2Rad;
+        var direction = new Vector2(outward.x * Mathf.Cos(radians) - outward.y * Mathf.Sin(radians),
+            outward.x * Mathf.Sin(radians) + outward.y * Mathf.Cos(radians));
+        for (float distance = 1.2f; distance <= 9.4f; distance += .40f)
+        {
+            var end = door + direction * distance;
+            if (coverageAt(originalGravel, end) < .66f && coverageAt(originalStones, end) < .76f) continue;
+            if (!clearShoulders(door, end, .82f)) break;
+            stamp(field, door - outward * .16f, end, apronRadius, farm ? 1.0f : 1.50f, farm ? .82f : .91f);
+            linked = true;
+            links++;
+            break;
+        }
+        if (linked) break;
+    }
+    if (linked) continue;
+    stamp(field, door - outward * .12f, door + outward * .66f, apronRadius, .98f, .71f);
+    localAprons++;
+}
+
+// 합류부의 안쪽 모서리와 마감선을 두 방향으로 완화한다.
+Func<float[], int, float[]> soften = (input, radius) => {
+    var horizontal = new float[input.Length];
+    var output = new float[input.Length];
+    float denominator = (radius + 1) * (radius + 1);
+    for (int z = radius; z < depth - radius; z++)
+    for (int x = radius; x < width - radius; x++)
+    {
+        int i = z * width + x;
+        for (int d = -radius; d <= radius; d++)
+            horizontal[i] += input[i + d] * (radius + 1 - Mathf.Abs(d)) / denominator;
+    }
+    for (int z = radius; z < depth - radius; z++)
+    for (int x = radius; x < width - radius; x++)
+    {
+        int i = z * width + x;
+        for (int d = -radius; d <= radius; d++)
+            output[i] += horizontal[i + d * width] * (radius + 1 - Mathf.Abs(d)) / denominator;
+    }
+    return output;
+};
+gravel = soften(gravel, 5);
+stones = soften(stones, 4);
+for (int z = 0; z < depth; z++)
+for (int x = 0; x < width; x++)
+{
+    int i = z * width + x;
+    float wx = minX + x * step, wz = minZ + z * step;
+    float wander = Mathf.PerlinNoise(wx * .19f, wz * .19f) - .5f;
+    float detail = Mathf.PerlinNoise(wx * .68f, wz * .68f) - .5f;
+    gravel[i] = Mathf.Clamp01((gravel[i] - .12f + wander * .25f + detail * .09f) / .67f);
+    float stoneEdge = wander * .24f + detail * .12f;
+    // 순환로에 닿는 입구는 돌 사이로 자갈이 길게 섞인다.
+    float atJunction = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.23f, .82f, gravel[i]));
+    stones[i] = Mathf.Clamp01((stones[i] - .20f + stoneEdge) / (.56f + atJunction * .20f));
+    gravel[i] *= 1f - stones[i] * .32f;
+}
+
+Func<float[], float, string, Mesh> meshFromField = (field, lift, meshName) => {
+    var map = Enumerable.Repeat(-1, field.Length).ToArray();
+    var verts = new System.Collections.Generic.List<Vector3>();
+    var cols = new System.Collections.Generic.List<Color32>();
+    var indices = new System.Collections.Generic.List<int>();
+    Func<int, int> vertex = i => {
+        if (map[i] >= 0) return map[i];
+        var p = point(minX + i % width * step, minZ + i / width * step);
+        p.y = height(p) + lift;
+        map[i] = verts.Count;
+        verts.Add(streets.transform.InverseTransformPoint(p));
+        float noise = Mathf.PerlinNoise(p.x * .34f, p.z * .34f);
+        cols.Add(new Color32((byte)(151 + 66 * field[i]), (byte)(80 + 95 * noise),
+            (byte)(160 + 64 * noise), (byte)Mathf.RoundToInt(255 * field[i])));
+        return map[i];
+    };
+    for (int z = 0; z < depth - 1; z++)
+    for (int x = 0; x < width - 1; x++)
+    {
+        int a = z * width + x, b = a + 1, c = a + width, d = c + 1;
+        if (Mathf.Max(Mathf.Max(field[a], field[b]), Mathf.Max(field[c], field[d])) < .018f) continue;
+        indices.Add(vertex(a)); indices.Add(vertex(c)); indices.Add(vertex(b));
+        indices.Add(vertex(b)); indices.Add(vertex(c)); indices.Add(vertex(d));
+    }
+    var mesh = new Mesh { name = meshName, indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 };
+    mesh.SetVertices(verts); mesh.SetColors(cols); mesh.SetTriangles(indices, 0);
+    mesh.RecalculateNormals(); mesh.RecalculateBounds();
+    return mesh;
+};
+
+var gravelMesh = meshFromField(gravel, .045f, "중앙 성채 · 자갈 순환로");
+var stoneMesh = meshFromField(stones, .064f, "중앙 성채 · 골목과 장터 포석");
+var soilMesh = UnityEngine.Object.Instantiate(plots.sharedMesh);
+soilMesh.name = "중앙 성채 · 외성 밭이랑";
+soilMesh.subMeshCount = 1;
+soilMesh.RecalculateBounds();
+var gravelMat = new Material(streetMats[0]) { name = "중앙 성채 · 다져진 자갈" };
+gravelMat.SetColor("_Tint", gravelMat.GetColor("_Tint") * new Color(1.02f, .97f, .89f, 1));
+gravelMat.SetFloat("_VertexSurface", .45f);
+var stoneMat = new Material(streetMats[0]) { name = "중앙 성채 · 닳은 포석",
+    renderQueue = gravelMat.renderQueue + 1 };
+stoneMat.SetTexture("_Surface", streetMats[1].mainTexture);
+stoneMat.SetTexture("_Gravel", streetMats[1].mainTexture);
+stoneMat.SetFloat("_TileMeters", 3.55f);
+stoneMat.SetFloat("_GravelMix", .03f);
+stoneMat.SetFloat("_Saturation", .83f);
+stoneMat.SetFloat("_VertexSurface", 0f);
+stoneMat.SetColor("_Tint", new Color(.89f, .86f, .80f, 1f));
+
+if (gravelMesh.vertexCount < 8000 || stoneMesh.vertexCount < 3000 ||
+    soilMesh.GetIndexCount(0) != plots.sharedMesh.GetIndexCount(0))
+    throw new InvalidOperationException("자갈·포석 면적과 밭이랑 원본을 확인하세요.");
+Undo.IncrementCurrentGroup();
+int undo = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("중앙 성채 도로 표면 마감");
+const string stoneObjectName = "중앙 성채 · 포석과 합류부";
+try
+{
+    if (mode != "preview")
+    {
+        AssetDatabase.CreateAsset(gravelMesh, destination);
+        foreach (var asset in new UnityEngine.Object[] {stoneMesh, soilMesh, gravelMat, stoneMat})
+            AssetDatabase.AddObjectToAsset(asset, gravelMesh);
+    }
+    var stoneObject = new GameObject(stoneObjectName);
+    Undo.RegisterCreatedObjectUndo(stoneObject, "중앙 성채 포석 생성");
+    stoneObject.transform.SetParent(root.transform, false);
+    stoneObject.transform.SetPositionAndRotation(streets.transform.position, streets.transform.rotation);
+    stoneObject.transform.localScale = streets.transform.localScale;
+    stoneObject.AddComponent<MeshFilter>().sharedMesh = stoneMesh;
+    var stoneRenderer = stoneObject.AddComponent<MeshRenderer>();
+    stoneRenderer.sharedMaterial = stoneMat;
+    stoneRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    Undo.RecordObjects(new UnityEngine.Object[] {streets, streetRenderer, plots, plotRenderer, oldPaving, oldGates}, "도로 표면 연결");
+    streets.sharedMesh = gravelMesh;
+    streetRenderer.sharedMaterials = new[] { gravelMat };
+    plotRenderer.sharedMaterials = new[] { cropSoil };
+    plots.sharedMesh = soilMesh;
+    oldPaving.enabled = false;
+    oldGates.enabled = false;
+    if (mode != "preview")
+    {
+        AssetDatabase.SaveAssets();
+        Undo.FlushUndoRecordObjects();
+        if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
+            throw new InvalidOperationException("프리뷰 저장 실패");
+    }
+    Undo.CollapseUndoOperations(undo);
+}
+catch
+{
+    Undo.RevertAllDownToGroup(undo);
+    if (mode != "preview" && AssetDatabase.LoadMainAssetAtPath(destination) == gravelMesh)
+        Debug.LogError("새 생성 에셋 정리가 필요합니다: " + destination);
+    throw;
+}
+return "자갈 정점 " + gravelMesh.vertexCount + ", 포석 정점 " + stoneMesh.vertexCount + ", 새 연결 " + links +
+    ", 기존 연결 " + existingLinks + ", 입구만 마감 " + localAprons + ", 노견 표본 " + checkedShoulders + ", Undo " + undo;

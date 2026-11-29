@@ -1,0 +1,1 @@
+Old center-line wall collider: True at (2300.000, 99.760, 2105.920)

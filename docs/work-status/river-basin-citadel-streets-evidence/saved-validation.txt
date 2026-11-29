@@ -1,0 +1,6 @@
+저장본 Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity
+도로 연결 메시 3 / 도로 패키지 오브젝트 5 / 진입 메시 62
+가판대·농막 31 / 바닥·캡슐 1725 / 경사로 최대 32.4도
+기단 모서리 124 / 지면 위 틈 상한 0.000m
+북동 문루 연결 전체 폭 441 / 최대 지면 경사 4.4도
+위반 0

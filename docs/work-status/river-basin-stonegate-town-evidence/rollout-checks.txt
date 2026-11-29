@@ -1,0 +1,107 @@
+placements=96, accessible=96, blocked=0, both=62, samples=14694/14694, roof=62/62, references=0, archived=96 dirty=False
+PASS RB_Stonegate_Granary (2189.400, 88.243, 2140.979) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CourtyardFarm (2196.794, 89.862, 2056.984) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Granary (2200.580, 93.153, 2044.874) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CourtyardFarm (2202.822, 99.233, 2168.612) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_RowWorkshops (2212.002, 102.975, 2184.629) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_PorchFarm (2214.532, 96.436, 2027.658) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CourtyardFarm (2220.500, 103.451, 2195.201) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TeaInn (2224.059, 85.992, 2128.022) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Forge (2227.397, 83.319, 2086.771) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Granary (2229.143, 92.402, 2142.528) front 93/93 step=0.170 own=93 | back 93/93 step=0.170 own=93
+PASS RB_Stonegate_ClothShop (2229.650, 86.828, 2073.683) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TeaBooth (2230.875, 86.578, 2123.962) front 93/93 step=0.170 own=75
+PASS RB_Stonegate_TeaBooth (2236.211, 86.832, 2076.884) front 93/93 step=0.219 own=51
+PASS RB_Stonegate_PorchFarm (2236.568, 95.114, 2150.343) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TimberCottage (2238.974, 98.330, 2010.729) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_PorchFarm (2243.582, 92.010, 2052.903) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_PorchFarm (2244.409, 102.752, 2209.343) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TeaBooth (2246.741, 87.561, 2125.305) front 93/93 step=0.229 own=51
+PASS RB_Stonegate_ProduceStall (2248.544, 88.658, 2130.817) front 93/93 step=0.170 own=90
+PASS RB_Stonegate_ProduceStall (2250.811, 88.404, 2080.638) front 93/93 step=0.170 own=65
+PASS RB_Stonegate_ClothShop (2252.344, 99.363, 2166.460) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TeaBooth (2254.127, 89.265, 2075.880) front 93/93 step=0.170 own=69
+PASS RB_Stonegate_RowWorkshops (2254.218, 98.591, 2002.927) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Granary (2255.059, 94.597, 2043.258) front 93/93 step=0.170 own=90 | back 93/93 step=0.038 own=61
+PASS RB_Stonegate_TeaBooth (2256.957, 98.105, 2160.802) front 93/93 step=0.216 own=51
+PASS RB_Stonegate_CeramicsBooth (2261.335, 93.446, 2146.639) front 93/93 step=0.170 own=93
+PASS RB_Stonegate_CeramicsBooth (2264.758, 95.387, 2151.520) front 93/93 step=0.170 own=69
+PASS RB_Stonegate_TimberCottage (2266.482, 97.441, 1995.373) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TeaInn (2268.048, 95.337, 2039.347) front 93/93 step=0.182 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_ProvisionStall (2269.274, 96.498, 2155.159) front 93/93 step=0.159 own=51
+PASS RB_Stonegate_Granary (2269.519, 98.944, 2218.288) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Forge (2269.871, 98.792, 2179.940) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_ProduceStall (2271.129, 91.923, 2055.913) front 93/93 step=0.023 own=51
+PASS RB_Stonegate_TeaBooth (2273.152, 94.209, 2045.367) front 93/93 step=0.062 own=51
+PASS RB_Stonegate_CeramicsBooth (2277.223, 92.623, 2053.642) front 93/93 step=0.060 own=51
+PASS RB_Stonegate_CourtyardFarm (2280.675, 97.213, 2223.068) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_RowWorkshops (2281.436, 96.673, 2184.398) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Granary (2282.984, 89.293, 2102.487) front 93/93 step=0.023 own=75 | back 93/93 step=0.170 own=93
+PASS RB_Stonegate_ClothShop (2284.400, 89.048, 2073.100) front 93/93 step=0.020 own=72 | back 93/93 step=0.170 own=93
+PASS RB_Stonegate_RowWorkshops (2287.707, 95.884, 2030.982) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CeramicsBooth (2288.100, 88.557, 2080.120) front 93/93 step=0.170 own=69
+PASS RB_Stonegate_CeramicsBooth (2293.149, 92.594, 2054.246) front 93/93 step=0.170 own=93
+PASS RB_Stonegate_ProvisionStall (2294.200, 88.887, 2079.600) front 93/93 step=0.170 own=66
+PASS RB_Stonegate_Granary (2295.663, 94.102, 1990.339) front 93/93 step=0.170 own=84 | back 93/93 step=0.173 own=84
+PASS RB_Stonegate_RowWorkshops (2297.700, 89.835, 2071.363) front 93/93 step=0.035 own=72 | back 93/93 step=0.170 own=93
+PASS RB_Stonegate_TeaBooth (2301.216, 92.973, 2177.689) front 93/93 step=0.206 own=51
+PASS RB_Stonegate_ClothShop (2301.344, 93.152, 2184.988) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_ProduceStall (2303.200, 89.338, 2079.300) front 93/93 step=0.170 own=66
+PASS RB_Stonegate_ProduceStall (2304.011, 92.999, 2051.852) front 93/93 step=0.159 own=51
+PASS RB_Stonegate_CourtyardFarm (2306.057, 92.517, 2224.101) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TeaBooth (2309.724, 92.525, 2052.851) front 93/93 step=0.146 own=51
+PASS RB_Stonegate_Forge (2311.744, 94.828, 2030.243) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_ProduceStall (2312.200, 89.526, 2081.000) front 93/93 step=0.147 own=51
+PASS RB_Stonegate_TeaInn (2313.183, 89.965, 2072.593) front 93/93 step=0.098 own=75 | back 93/93 step=0.190 own=93
+PASS RB_Stonegate_TimberCottage (2319.189, 88.941, 2099.100) front 93/93 step=0.170 own=84 | back 93/93 step=0.136 own=75
+PASS RB_Stonegate_PorchFarm (2320.792, 88.868, 2111.326) front 93/93 step=0.160 own=75 | back 93/93 step=0.111 own=75
+PASS RB_Stonegate_DyeHouse (2321.449, 91.134, 1994.979) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CeramicsBooth (2322.295, 92.325, 2042.906) front 93/93 step=0.170 own=75
+PASS RB_Stonegate_ClothShop (2324.660, 92.317, 2036.000) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Granary (2328.011, 90.149, 2072.604) front 93/93 step=0.103 own=75 | back 93/93 step=0.170 own=93
+PASS RB_Stonegate_ProvisionStall (2329.065, 90.596, 2059.792) front 93/93 step=0.218 own=51
+PASS RB_Stonegate_CourtyardFarm (2331.581, 88.282, 1997.764) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Forge (2332.400, 89.649, 2083.100) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TeaBooth (2335.802, 90.018, 2061.176) front 93/93 step=0.170 own=69
+PASS RB_Stonegate_CourtyardFarm (2337.315, 89.345, 2097.605) front 93/93 step=0.170 own=93 | back 93/93 step=0.170 own=83
+PASS RB_Stonegate_PorchFarm (2338.522, 90.024, 2042.848) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CeramicsBooth (2342.550, 90.672, 2160.804) front 93/93 step=0.051 own=51
+PASS RB_Stonegate_CeramicsBooth (2346.916, 90.198, 2145.471) front 93/93 step=0.116 own=51
+PASS RB_Stonegate_TeaInn (2348.977, 90.822, 2165.295) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_ProduceStall (2349.190, 89.910, 2140.955) front 93/93 step=0.125 own=51
+PASS RB_Stonegate_ProduceStall (2349.736, 87.447, 2081.650) front 93/93 step=0.170 own=90
+PASS RB_Stonegate_CeramicsBooth (2351.922, 87.157, 2087.022) front 93/93 step=0.170 own=93
+PASS RB_Stonegate_RowWorkshops (2353.773, 84.387, 2004.090) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CeramicsBooth (2353.831, 88.686, 2123.436) front 93/93 step=0.170 own=92
+PASS RB_Stonegate_ProduceStall (2355.424, 88.171, 2117.859) front 93/93 step=0.170 own=92
+PASS RB_Stonegate_Granary (2357.315, 85.866, 2054.988) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TimberCottage (2361.621, 91.558, 2204.296) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CeramicsBooth (2361.991, 86.332, 2109.005) front 93/93 step=0.011 own=45
+PASS RB_Stonegate_TeaBooth (2362.555, 85.076, 2073.427) front 93/93 step=0.170 own=93
+PASS RB_Stonegate_Granary (2364.513, 88.465, 2150.031) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_TeaInn (2368.069, 83.083, 2067.826) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CeramicsBooth (2368.627, 85.420, 2122.587) front 93/93 step=0.170 own=93
+PASS RB_Stonegate_RowWorkshops (2371.617, 82.436, 2081.519) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_DyeHouse (2373.175, 85.212, 2138.441) front 93/93 step=0.170 own=84 | back 93/93 step=0.171 own=84
+PASS RB_Stonegate_Forge (2374.884, 82.323, 2101.373) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_ClothShop (2375.768, 83.263, 2124.104) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CourtyardFarm (2379.284, 80.406, 2020.792) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_RowWorkshops (2385.865, 86.266, 2185.489) front 93/93 step=0.170 own=84 | back 93/93 step=0.177 own=84
+PASS RB_Stonegate_Granary (2388.204, 78.649, 2033.625) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_DyeHouse (2397.503, 76.078, 2047.745) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_CourtyardFarm (2398.798, 81.207, 2172.730) front 93/93 step=0.170 own=84 | back 93/93 step=0.219 own=84
+PASS RB_Stonegate_PorchFarm (2403.727, 78.579, 2161.085) front 93/93 step=0.170 own=84 | back 93/93 step=0.201 own=84
+PASS RB_Stonegate_TimberCottage (2411.694, 72.254, 2073.178) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_Granary (2411.865, 74.537, 2132.102) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=93
+PASS RB_Stonegate_CourtyardFarm (2415.600, 72.648, 2107.303) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+PASS RB_Stonegate_RowWorkshops (2417.050, 72.316, 2095.234) front 93/93 step=0.170 own=84 | back 93/93 step=0.170 own=84
+
+Route details
+
+Structure penetration checks
+Body boxes 1899 / penetration pairs 0
+
+Relocated jar terraces
+0 jar (2255.189, 94.125, 2046.544) -> (2253.928, 93.623, 2048.143)
+1 jar (2284.200, 88.877, 2098.000) -> (2288.742, 88.686, 2097.875)
+2 jar (2296.400, 88.909, 2078.600) -> (2297.845, 89.137, 2077.903)

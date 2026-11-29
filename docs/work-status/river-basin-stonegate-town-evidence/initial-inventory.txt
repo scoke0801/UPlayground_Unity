@@ -1,0 +1,96 @@
+Prop_Market_Stall_East|성채 장터|(2288.100, 88.343, 2080.120)|349.0|(0.860, 0.860, 0.860)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|성채 장터|(2294.200, 88.748, 2079.600)|180.0|(0.930, 0.930, 0.930)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+MarketStall|성채 장터|(2303.200, 89.209, 2079.300)|188.0|(0.940, 0.940, 0.940)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+MarketStall|성채 장터|(2312.200, 89.401, 2081.000)|177.0|(1.000, 1.000, 1.000)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+House_Shop_B|장터와 우물|(2284.400, 88.607, 2073.100)|0.0|(0.730, 0.730, 0.730)|(0.00, 5.71, 0.00)|(11.81, 11.42, 9.33)|Assets/08.Models/WorldCities/Stonegate/House_Shop_B.fbx|0|Connected
+House_Row_E|장터와 우물|(2297.700, 89.598, 2071.400)|0.0|(0.670, 0.670, 0.670)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+House_Inn_C|장터와 우물|(2310.800, 89.619, 2072.300)|353.0|(0.690, 0.690, 0.690)|(3.48, 6.01, 0.00)|(21.34, 12.02, 9.73)|Assets/08.Models/WorldCities/Stonegate/House_Inn_C.fbx|0|Connected
+House_Tile_A|동쪽 골목과 작업 뜰|(2318.900, 88.941, 2099.100)|90.0|(0.700, 0.700, 0.700)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Tile_D|동쪽 골목과 작업 뜰|(2320.500, 88.868, 2110.100)|95.0|(0.610, 0.610, 0.610)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Smithy|동쪽 골목과 작업 뜰|(2332.400, 89.099, 2083.100)|265.0|(0.780, 0.780, 0.780)|(0.00, 4.39, 0.00)|(11.10, 8.78, 9.00)|Assets/08.Models/WorldCities/Stonegate/House_Smithy.fbx|0|Connected
+House_Tile_A|동쪽 골목과 작업 뜰|(2337.600, 89.163, 2097.600)|271.0|(0.690, 0.690, 0.690)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Warehouse|동쪽 골목과 작업 뜰|(2327.900, 89.978, 2072.300)|20.0|(0.720, 0.720, 0.720)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Warehouse|문루 뒤 단과 민가 기단|(2282.900, 88.708, 2102.800)|165.0|(0.720, 0.720, 0.720)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Shop_B|중성 장터와 공방|(2301.344, 93.152, 2184.988)|355.0|(0.750, 0.750, 0.750)|(0.00, 5.71, 0.00)|(11.81, 11.42, 9.33)|Assets/08.Models/WorldCities/Stonegate/House_Shop_B.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2301.216, 92.766, 2177.689)|175.0|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Inn_C|중성 장터와 공방|(2347.130, 90.822, 2166.488)|32.9|(0.632, 0.632, 0.632)|(3.48, 6.01, 0.00)|(21.34, 12.02, 9.73)|Assets/08.Models/WorldCities/Stonegate/House_Inn_C.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2342.550, 90.648, 2160.804)|212.9|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Warehouse|중성 장터와 공방|(2364.257, 88.465, 2149.864)|56.9|(0.679, 0.679, 0.679)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_D|중성 장터와 공방|(2373.364, 85.212, 2136.927)|74.5|(0.738, 0.738, 0.738)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Shop_B|중성 장터와 공방|(2375.768, 83.263, 2124.104)|72.0|(0.743, 0.743, 0.743)|(0.00, 5.71, 0.00)|(11.81, 11.42, 9.33)|Assets/08.Models/WorldCities/Stonegate/House_Shop_B.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2368.627, 85.108, 2122.587)|252.0|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Smithy|중성 장터와 공방|(2374.884, 82.323, 2101.373)|95.1|(0.687, 0.687, 0.687)|(0.00, 4.39, 0.00)|(11.10, 8.78, 9.00)|Assets/08.Models/WorldCities/Stonegate/House_Smithy.fbx|0|Connected
+House_Row_E|중성 장터와 공방|(2371.648, 82.436, 2081.503)|116.3|(0.634, 0.634, 0.634)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+House_Inn_C|중성 장터와 공방|(2368.944, 83.083, 2069.896)|112.9|(0.646, 0.646, 0.646)|(3.48, 6.01, 0.00)|(21.34, 12.02, 9.73)|Assets/08.Models/WorldCities/Stonegate/House_Inn_C.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2362.555, 84.818, 2073.427)|292.9|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Warehouse|중성 장터와 공방|(2357.081, 85.866, 2055.204)|132.8|(0.708, 0.708, 0.708)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_D|중성 장터와 공방|(2337.027, 90.024, 2042.446)|156.5|(0.749, 0.749, 0.749)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Shop_B|중성 장터와 공방|(2324.660, 92.317, 2036.000)|155.1|(0.723, 0.723, 0.723)|(0.00, 5.71, 0.00)|(11.81, 11.42, 9.33)|Assets/08.Models/WorldCities/Stonegate/House_Shop_B.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2322.295, 92.162, 2042.906)|335.1|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Smithy|중성 장터와 공방|(2311.744, 94.828, 2030.243)|171.4|(0.658, 0.658, 0.658)|(0.00, 4.39, 0.00)|(11.10, 8.78, 9.00)|Assets/08.Models/WorldCities/Stonegate/House_Smithy.fbx|0|Connected
+House_Row_E|중성 장터와 공방|(2287.698, 95.884, 2030.949)|195.1|(0.630, 0.630, 0.630)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+House_Inn_C|중성 장터와 공방|(2270.276, 95.337, 2038.657)|197.2|(0.671, 0.671, 0.671)|(3.48, 6.01, 0.00)|(21.34, 12.02, 9.73)|Assets/08.Models/WorldCities/Stonegate/House_Inn_C.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2273.152, 94.003, 2045.367)|17.2|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Warehouse|중성 장터와 공방|(2255.233, 94.597, 2043.539)|211.8|(0.733, 0.733, 0.733)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_D|중성 장터와 공방|(2242.839, 92.010, 2054.253)|232.8|(0.746, 0.746, 0.746)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Shop_B|중성 장터와 공방|(2229.650, 86.828, 2073.683)|238.0|(0.695, 0.695, 0.695)|(0.00, 5.71, 0.00)|(11.81, 11.42, 9.33)|Assets/08.Models/WorldCities/Stonegate/House_Shop_B.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2236.211, 86.738, 2076.884)|58.0|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Smithy|중성 장터와 공방|(2227.397, 83.319, 2086.771)|253.7|(0.638, 0.638, 0.638)|(0.00, 4.39, 0.00)|(11.10, 8.78, 9.00)|Assets/08.Models/WorldCities/Stonegate/House_Smithy.fbx|0|Connected
+House_Inn_C|중성 장터와 공방|(2223.762, 85.992, 2125.604)|277.0|(0.700, 0.700, 0.700)|(3.48, 6.01, 0.00)|(21.34, 12.02, 9.73)|Assets/08.Models/WorldCities/Stonegate/House_Inn_C.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2230.875, 86.495, 2123.962)|97.0|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Warehouse|중성 장터와 공방|(2229.445, 91.684, 2142.380)|296.0|(0.748, 0.748, 0.748)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_D|중성 장터와 공방|(2237.709, 95.114, 2151.326)|310.8|(0.729, 0.729, 0.729)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Shop_B|중성 장터와 공방|(2252.344, 99.363, 2166.460)|314.8|(0.666, 0.666, 0.666)|(0.00, 5.71, 0.00)|(11.81, 11.42, 9.33)|Assets/08.Models/WorldCities/Stonegate/House_Shop_B.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2256.957, 97.755, 2160.802)|134.8|(0.670, 0.670, 0.670)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Smithy|중성 장터와 공방|(2269.871, 98.792, 2179.940)|337.3|(0.630, 0.630, 0.630)|(0.00, 4.39, 0.00)|(11.10, 8.78, 9.00)|Assets/08.Models/WorldCities/Stonegate/House_Smithy.fbx|0|Connected
+House_Row_E|중성 장터와 공방|(2281.431, 96.673, 2184.435)|352.3|(0.663, 0.663, 0.663)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2361.991, 86.187, 2109.005)|111.0|(0.700, 0.700, 0.700)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2293.149, 92.367, 2054.246)|212.0|(0.700, 0.700, 0.700)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+Prop_Market_Stall_East|중성 장터와 공방|(2261.335, 93.101, 2146.639)|330.0|(0.700, 0.700, 0.700)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2306.071, 92.517, 2223.841)|357.0|(0.630, 0.630, 0.630)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2361.527, 91.558, 2204.107)|26.6|(0.512, 0.512, 0.512)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Row_E|외성 농가와 텃밭|(2385.888, 86.266, 2185.510)|47.9|(0.559, 0.559, 0.559)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2398.571, 81.207, 2172.613)|62.8|(0.618, 0.618, 0.618)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Tile_D|외성 농가와 텃밭|(2404.251, 78.579, 2159.910)|57.5|(0.623, 0.623, 0.623)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Warehouse|외성 농가와 텃밭|(2411.616, 74.537, 2132.048)|77.8|(0.567, 0.567, 0.567)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2415.389, 72.648, 2107.326)|96.3|(0.514, 0.514, 0.514)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Row_E|외성 농가와 텃밭|(2417.079, 72.316, 2095.234)|90.2|(0.526, 0.526, 0.526)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2411.463, 72.254, 2073.250)|107.3|(0.588, 0.588, 0.588)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Tile_D|외성 농가와 텃밭|(2396.555, 76.078, 2046.854)|128.3|(0.629, 0.629, 0.629)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Warehouse|외성 농가와 텃밭|(2387.980, 78.649, 2033.777)|124.2|(0.603, 0.603, 0.603)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2379.135, 80.406, 2020.956)|137.7|(0.538, 0.538, 0.538)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Row_E|외성 농가와 텃밭|(2353.783, 84.387, 2004.064)|158.6|(0.510, 0.510, 0.510)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2331.496, 88.282, 1997.974)|158.0|(0.551, 0.551, 0.551)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Tile_D|외성 농가와 텃밭|(2320.183, 91.134, 1994.941)|169.9|(0.613, 0.613, 0.613)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Warehouse|외성 농가와 텃밭|(2295.703, 94.102, 1990.618)|188.1|(0.626, 0.626, 0.626)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2266.526, 97.441, 1995.606)|190.6|(0.575, 0.575, 0.575)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Row_E|외성 농가와 텃밭|(2254.206, 98.591, 2002.901)|203.5|(0.518, 0.518, 0.518)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2239.106, 98.330, 2010.898)|218.1|(0.521, 0.521, 0.521)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Tile_D|외성 농가와 텃밭|(2213.758, 96.436, 2028.573)|221.4|(0.580, 0.580, 0.580)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Warehouse|외성 농가와 텃밭|(2200.818, 93.153, 2045.026)|237.6|(0.628, 0.628, 0.628)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2197.030, 89.862, 2057.071)|249.7|(0.609, 0.609, 0.609)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Warehouse|외성 농가와 텃밭|(2189.668, 88.243, 2140.928)|280.6|(0.607, 0.607, 0.607)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2203.042, 99.233, 2168.475)|302.0|(0.629, 0.629, 0.629)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Row_E|외성 농가와 텃밭|(2211.980, 102.975, 2184.653)|317.1|(0.583, 0.583, 0.583)|(0.00, 3.59, -0.06)|(18.30, 7.17, 8.11)|Assets/08.Models/WorldCities/Stonegate/House_Row_E.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2220.661, 103.451, 2195.058)|311.7|(0.523, 0.523, 0.523)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+House_Tile_D|외성 농가와 텃밭|(2245.413, 102.752, 2209.704)|331.8|(0.517, 0.517, 0.517)|(-2.04, 4.19, 0.30)|(16.90, 8.37, 10.14)|Assets/08.Models/WorldCities/Stonegate/House_Tile_D.fbx|0|Connected
+House_Warehouse|외성 농가와 텃밭|(2269.562, 98.944, 2218.034)|350.5|(0.572, 0.572, 0.572)|(0.00, 4.24, 0.45)|(10.50, 8.47, 8.90)|Assets/08.Models/WorldCities/Stonegate/House_Warehouse.fbx|0|Connected
+House_Tile_A|외성 농가와 텃밭|(2280.744, 97.213, 2222.820)|344.5|(0.625, 0.625, 0.625)|(0.00, 3.94, 0.41)|(11.30, 7.87, 9.53)|Assets/08.Models/WorldCities/Stonegate/House_Tile_A.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2346.916, 90.174, 2145.471)|218.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2349.190, 89.865, 2140.955)|213.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2353.831, 88.492, 2123.436)|244.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2355.424, 87.972, 2117.859)|239.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2351.922, 87.015, 2087.022)|282.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2349.736, 87.340, 2081.650)|277.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2335.802, 89.946, 2061.176)|313.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2329.065, 90.484, 2059.792)|308.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2309.724, 92.338, 2052.851)|340.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2304.011, 92.813, 2051.852)|335.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2277.223, 92.408, 2053.642)|14.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2271.129, 91.714, 2055.913)|9.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2254.127, 89.254, 2075.880)|45.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2250.811, 87.822, 2080.638)|40.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2246.741, 87.496, 2125.305)|98.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2248.544, 88.386, 2130.817)|93.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected
+Prop_Market_Stall_East|장터 광장과 과수원|(2264.758, 94.693, 2151.520)|131.0|(0.820, 0.820, 0.820)|(0.00, 1.87, 0.00)|(5.80, 3.73, 4.40)|Assets/08.Models/WorldCities/Stonegate/Prop_Market_Stall_East.fbx|0|Connected
+MarketStall|장터 광장과 과수원|(2269.274, 96.150, 2155.159)|126.0|(0.780, 0.780, 0.780)|(0.00, 1.80, 0.00)|(5.12, 3.59, 4.22)|Assets/08.Models/WorldCities/MarketStall.fbx|0|Connected

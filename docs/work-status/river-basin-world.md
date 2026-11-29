@@ -6,6 +6,185 @@
 - 분야 위키: [월드와 아트](../wiki/world-art.md) (표의 「강 유역 월드」 행)
 - 현재 판정은 **성마을 북동 문루 프리뷰 저장 · 사용자 미술 확인 대기 · P5 정규 등록 미제작**이다.
 
+## 4km 지역별 날씨
+
+**구현 반영.** 빌드 설정의 RiverBasin4km에 적용했다. 기존 일일 시간표는 10:00~11:30에 강수가 가장 강하고 12:00에 그친다. 지형 저작 좌표의 설산 남쪽 경계와 사막 서쪽 경계를 사용해 비를 눈과 모래바람으로 바꾼다. 사막에서는 카메라 근처의 먼지 입자가 바람을 타고 흐르며 툰 안개가 짙어진다. 지역이 바뀌면 이전 입자를 걷고, 비가 끊기면 예약된 천둥과 재생 중인 소리를 종료한다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_WORLD_REBUILD_DESIGN.md#지역별-날씨) · [시간표와 경계](../../Assets/10.Datas/Environment/TerrainTreePromotion/RiverBasin4km_Weather.json) · [지형 저작 원본](../../Tools/RiverBasinWorld/Rebuild/marked-biomes.cs.txt)
+
+**검증.** 저장된 씬의 빌드 설정, 시간표 GUID, 비·눈·먼지·천둥 프리팹 연결, 지붕 레이어, 먼지 방출량, 지형 저작 경계를 대조했다. Unity가 생성한 Editor 컴파일 인자로 Roslyn 보조 컴파일을 실행해 런타임·Editor·콘텐츠 테스트 어셈블리 3개 모두 오류 0건을 확인했다. 실제 시간표 계산 코드의 독립 실행에서 세 지역, 경계 양쪽, 12:00 종료, 날짜 순환을 포함한 8/8이 통과했다. 열린 Editor의 Play 세션을 유지해 정상 리로드와 EditMode 테스트 실행은 미수행이다.
+
+**사용자 테스트 대기.** RiverBasin4km Editor Play의 TPS 탐험 상태에서 게임 시간을 10:30으로 맞춘다. 먼저 날씨 미리보기를 끈 상태에서 확인한다. 반복할 때는 툴 런처의 날씨 미리보기에서 ‘뇌우’를 선택하고, 마치면 ‘시간표로 복귀’를 누른다. X/Z는 원본 지도 좌표이며 해당 지면으로 이동한다.
+
+| 항목 | 확인 절차와 기대 결과 |
+|---|---|
+| RBW01 | 중앙 분지 X 1620 / Z 2230의 야외에서 비가 내리고 원거리 번개 뒤 천둥이 들린다. |
+| RBW02 | 북부 설산 X 3350 / Z 3650에서 눈이 내린다. 비와 천둥이 없어야 한다. |
+| RBW03 | 사막 X 3724 / Z 1680에서 모래가 옆으로 흐르고 길이 읽힌다. 비·눈·천둥이 없어야 한다. |
+| RBW04 | 강수 시간에 X 3130 / Z 1620 부근의 사막 경계를 양방향으로 넘는다. 플레이어 위치에서 비와 모래바람이 전환되고, 사막에 들어간 뒤 이전 번개의 천둥이 들리지 않아야 한다. |
+| RBW05 | 눈·비·모래바람이 나오는 곳에서 지붕 안팎을 오가고 12:00까지 시간을 진행한다. 지붕 아래에서는 입자가 멎고, 12:00에는 새 강수와 천둥이 멎어야 한다. |
+
+회신은 `항목 ID / 통과·실패·미수행 / 실제 증상 / 화면·영상 또는 Console` 형식을 사용한다.
+
+## 4km 건물 표면 날씨
+
+**구현 반영.** 중앙 성채 기와 128슬롯에 젖음과 가까운 빗방울 자국을, 동부 사막 흙집·외부 석재 181슬롯에 모래 퇴적을, 설산 성채 지붕 85슬롯에 가변 적설을 연결했다. 원본 재질을 복제해 적용했다. 눈과 모래는 지역 날씨가 끝나는 12:00 이후에도 남으며 시간표에 따라 18:00까지 줄어든다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_WORLD_REBUILD_DESIGN.md#건물-표면-날씨) · [재질](../../Assets/11.Material/LivingWorld/Environment/BuildingWeather) · [시간표](../../Assets/10.Datas/Environment/TerrainTreePromotion/RiverBasin4km_Weather.json)
+
+**검증.** 저장 씬·프리팹의 394슬롯과 복제 재질 8개의 연결을 대조했다. Unity Editor 인자로 실행한 Roslyn 보조 컴파일은 런타임과 콘텐츠 테스트 어셈블리에서 오류 0건이었다. 실제 시간표 코드의 퇴적 시각 검사 7/7이 통과했다. 독립 D3D11 픽셀 셰이더 검사에서 기존 눈·가변 눈·비·모래 경로 4종을 컴파일했다. 비와 모래 계산은 추가 텍스처 샘플이 0회이고, 가변 눈은 기존 눈의 1회를 재사용한다. Editor Play 세션을 유지해 Unity import·EditMode 실행·게임 카메라·GPU 시간 측정은 미수행이다.
+
+**사용자 테스트 대기.** Unity가 새 변경을 불러온 후 RiverBasin4km에서 평소 조명과 TPS 카메라로 확인한다.
+
+| 항목 | 확인 절차와 기대 결과 |
+|---|---|
+| RBW06 | 10:30~11:30에 중앙 성채의 적색·옥색 기와를 가까이 본다. 지붕이 젖고 빗방울 자국이 짧게 퍼져야 한다. 멀어지면 물기만 남는다. |
+| RBW07 | 10:00와 12:00에 설산 성채 지붕을 같은 구도에서 본다. 기존 적설보다 눈의 면적이 넓어지고, 18:00에 기본 적설로 돌아와야 한다. |
+| RBW08 | 11:30~12:00에 사막 흙집과 외부 계단을 본다. 지붕과 계단 디딤면에 모래가 쌓이고 수직 벽은 바탕이 읽혀야 한다. |
+
+회신은 `항목 ID / 통과·실패·미수행 / 실제 증상 / 화면·영상 또는 Console` 형식을 사용한다.
+
+## 4km 빗줄기 사각 테두리
+
+**BUG-RB-RAIN-01 · S3.** 사용자 제보 “버그처럼 보여 개선해줘.” RiverBasin4km 플레이 화면에서 반투명 사각형 안에 빗줄기가 보인다. 기대 결과는 빗줄기의 가장자리가 배경에 자연스럽게 섞이는 것이다. 발생 빈도·회귀 여부·캐릭터·무기·저장 슬롯·입력 장치는 모름.
+
+**구현 반영.** 씬이 사용하는 공용 비 재질에 밝기 기반 투명도를 켰다. Cartoon FX Remaster의 빗줄기 텍스처는 검은 가장자리에도 알파가 1이라, 기존 설정에서는 그 부분이 어두운 사각 띠로 합성됐다. 이제 밝은 빗줄기만 남고 양 끝은 배경에 부드럽게 섞인다. 같은 재질을 참조하는 환경 프리팹에도 적용된다. [비 재질](../../Assets/11.Material/LivingWorld/Environment/Rain.mat)
+
+**Unity 고정 렌더 검증.** 실제 프리팹의 파티클 렌더러로 동일한 입자 12개를 비교했다. 배경보다 어두워진 픽셀은 9,486개에서 0개로 줄었고, 수정 후 밝은 빗줄기 픽셀은 6,374개였다. 셰이더 오류는 없었다. 캡처는 `output/WeatherSky/RiverBasinRainComparison/`에 있다.
+
+**사용자 테스트 대기.** BUG-RB-RAIN-01은 RiverBasin4km 강수 중 야외에서 카메라를 하늘과 나무 쪽으로 돌리며 확인한다. 밝은 하늘과 어두운 수관 앞에서 빗줄기가 보이고, 움직일 때도 사각 테두리나 판 모양 잔상이 없어야 한다. 증상이 남으면 같은 시점의 화면을 첨부한다.
+
+## 중앙 성채 도로와 가판대 배치
+
+**2026-11-28 프리뷰 저장.** 내성 동쪽에서 끊기던 포석을 북동 문루 방향으로 이었다. 중성·외성 순환로와 골목의 T자 접합은 폭이 서서히 바뀌고 포석·자갈·잔디가 섞이도록 다듬었다. 지형을 따라가는 새 표면을 별도 에셋으로 저장했다. 기존 성문·계단 연결, 지형 높이와 밭이랑을 보존했다. [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [도로 에셋](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinCitadelStreetFinish.asset) · [도로 제작 스크립트](../../Tools/RiverBasinWorld/Rebuild/central-citadel-streets.cs.txt)
+
+가판대 22곳과 농막 9곳의 열린 면을 가까운 길과 사람이 서는 쪽으로 돌렸다. 순환로와 점포 출입구 앞에 놓이던 가판대는 옆으로 비켜 두었다. 지형 높이에 맞춰 돌기단과 충돌면을 연장하고 입구에 석재 경사로를 연결했다. 19곳에는 새 노면 연결을 만들었고 11곳은 기존 길에 연결했다. 1곳은 입구 앞만 마감했다. [진입부 에셋](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinCitadelFrontages.asset) · [진입부 제작 스크립트](../../Tools/RiverBasinWorld/Rebuild/central-citadel-frontages.cs.txt) · [개별 위치·방향](river-basin-citadel-streets-evidence/frontage-plan.txt)
+
+| 구도 | 변경 전 | 저장본 |
+|---|---|---|
+| 북동 문루에서 본채 북쪽 계단 | [전](river-basin-citadel-streets-evidence/before-0.jpg) | [후](river-basin-citadel-streets-evidence/after-0.jpg) |
+| 남쪽 장터와 중성 순환로 | [전](river-basin-citadel-streets-evidence/before-1.jpg) | [후](river-basin-citadel-streets-evidence/after-1.jpg) |
+| 동남쪽 농막과 경사 기단 | [전](river-basin-citadel-streets-evidence/before-2.jpg) | [후](river-basin-citadel-streets-evidence/after-2.jpg) |
+| 순환로 옆 가판대와 점포 입구 | [전](river-basin-citadel-streets-evidence/before-3.jpg) | [후](river-basin-citadel-streets-evidence/after-3.jpg) |
+
+**Unity 저장본 검사 통과.** 저장 후 씬을 다시 열어 북동 연결부 전폭 441개 지점, 진입부 바닥·캡슐 1,725개 지점, 기단 모서리 접지 124곳에서 위반 0건을 확인했다. 북동 연결부의 표본 최대 지면 경사는 4.4°, 진입 경사로의 표본 최대 경사는 32.4°다. 검사용으로 만든 임시 NavMesh에서 31곳의 왕복 62/62가 연결됐다. 중앙 성채의 상시 NavMesh 등록과 실제 NPC 보행 검증은 미수행이다. 전후 화면은 Editor 고정 카메라다. [저장본 검사](river-basin-citadel-streets-evidence/saved-validation.txt) · [임시 NavMesh](river-basin-citadel-streets-evidence/navmesh-probe.txt) · [북동 연결부 지상](river-basin-citadel-streets-evidence/after-5.jpg) · [농막 기단 지상](river-basin-citadel-streets-evidence/after-4.jpg)
+
+**사용자 테스트 대기.** RiverBasin4km 프리뷰를 격리 슬롯에서 열고 평소 입력 장치로 걷는다.
+
+| 항목 | 경로와 기대 결과 |
+|---|---|
+| RB-CITADEL-ROAD-01 | X2325/Z2158에서 본채 동쪽을 따라 X2323/Z2138까지 양방향으로 걷는다. 갈래를 쉽게 찾을 수 있고 포석이 문자 그대로 끊겨 보이거나 경계에서 캐릭터가 튀는 구간이 없어야 한다. |
+| RB-CITADEL-STALL-01 | X2298/Z2179 가판대와 옆 점포 입구를 연달아 오간다. 길에서 가판대 열린 면이 보이고, 가판대와 점포의 출입이 서로 막히지 않아야 한다. |
+| RB-CITADEL-SHED-01 | X2382/Z2058 농막과 X2326/Z2016 농막에 길에서 다가가 들어갔다 나온다. 낮은 쪽 기단 모서리 밑으로 틈이 보이거나 문턱에 걸리면 실패다. |
+
+회신은 `항목 ID / 통과·실패·미수행 / 실제 결과 / 화면 또는 로그`로 남긴다. Player·Addressables 빌드와 정규 월드 발행은 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
+## 중앙 본채 상층 천장과 전망실
+
+**전망실 지도대 후속 작업.** 지도대 외형을 재제작하고 조사 시 RiverBasin4km 전체 지도를 공개하도록 연결했다. [적용 화면과 검증](river-basin-lookout-map.md)
+
+**사용자 사진 재현과 수정.** 아래층 외벽보다 바로 위층 바닥이 좁아, 계단 근처에서 천장과 벽 사이의 열린 둘레로 하늘이 보였다. 같은 고정 카메라에서 두 층의 틈을 재현했다. Astra 기반 Blender MCP로 벽 머리까지 이어지는 목재 천장과 계단 개구 안쪽의 마감 부재를 제작하고 프리뷰에 적용했다. [접합 수정 전](river-basin-keep-upper-rooms-evidence/before-0.jpg) · [같은 구도 수정 후](river-basin-keep-upper-rooms-evidence/after-0.jpg) · [위층 접합](river-basin-keep-upper-rooms-evidence/after-1.jpg)
+
+**상층 공간 구성.** 회랑 위 경비실에는 무기걸이와 교대조 탁자를, 다음 기록실에는 책장·책·두루마리와 기록 탁자를 두었다. 최상층은 남향 전망창에서 성마을과 들판을 내려다보고, 지도대에서 북쪽을 위로 맞춘 실제 River Basin 전역 지형을 살펴볼 수 있다. 북서쪽의 탐색 상자는 프로젝트의 기존 보물상자 상호작용과 희귀 회복약 1개를 연결했다. [경비실](river-basin-keep-upper-rooms-evidence/after-7.jpg) · [기록실](river-basin-keep-upper-rooms-evidence/after-8.jpg) · [최상층 전망](river-basin-keep-upper-rooms-evidence/after-5.jpg) · [지도대](river-basin-keep-upper-rooms-evidence/after-6.jpg)
+
+**2026-11-28 저장본 검사.** Blender에서 외부 기와를 제외한 상층 가장자리 5,280개 방향을 검사했다. 외부로 열린 방향은 남향 전망창의 21개였다. Unity 프리뷰를 다시 열어 보행 표본 4,692개에 실패가 없었고, 두 층의 둘레 메시 264/264, 남쪽 전망 시야 5/5, 수정 메시와 재질의 누락 0개를 확인했다. 보상 상자의 고유 씬 ID, 상호작용 데이터와 수량을 확인했다. [Blender 검사](river-basin-keep-upper-rooms-evidence/blender-qa.json) · [Unity 보행 기록](river-basin-keep-upper-rooms-evidence/editor-checks.txt) · [시야와 상자 검사](river-basin-keep-upper-rooms-evidence/visual-and-reward-checks.txt)
+
+**사용자 테스트 대기 (RB-KEEP-ROOMS-01).** RiverBasin4km 프리뷰에서 격리된 슬롯과 평소 입력 장치로 계단을 오른다. 각 방에 들르고, 경비실 및 기록실 계단 옆에서 카메라를 위로 돌려 천장 이음을 확인한다. 최상층으로 올라가 지도대를 보고 남향 창에서 바깥을 살핀 뒤 북서쪽 상자를 연다. 획득·저장 후 다시 불러왔을 때 결과는 플레이 검수 항목이다. [Blender 원본](../../Tools/RiverBasinWorld/Source/RiverBasinCentralKeepUpperRooms.blend) · [Unity 에셋과 meta](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralKeep/UpperRooms) · [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [월드와 아트 위키](../wiki/world-art.md)
+
+## 중앙 본채 북문과 최상층 개방
+
+**2026-11-28 프리뷰 저장.** 북쪽 계단과 본채 중심을 잇는 북문을 만들고 계단 앞 돌난간 중앙 세 칸을 제거했다. 남문과 북문 사이에 전각을 가로지르는 통로가 생겼다. 기단의 바닥·계단 표본 5,185개를 기존 모델과 대조했다. 난간이 차지했던 360개 표본이 보행면 높이로 돌아갔고 다른 4,825개의 높이는 같았다. [북문 이전](river-basin-keep-access-evidence/before-0.jpg) · [북문 이후](river-basin-keep-access-evidence/after-0.jpg) · [기단 검사](river-basin-keep-access-evidence/north-stone-landing.txt)
+
+Astra 기반 Blender MCP 작업으로 의전 단상과 의자, 등불을 재제작해 전각 서쪽에 배치했다. 단상에는 둥근 모서리와 황동 띠, 의자에는 돌림 가공 다리·곡선 팔걸이·직물 좌판과 등판을 넣었다. 등불 네 개는 48분할 몸체에 황동 살과 이중 갓을 달았다. 의전 소품용 1254 × 1254 알베도 두 장을 내장 ImageGen으로 생성하고 Blender 원본과 Unity 재질에 연결했다. [기존 의전석](river-basin-keep-access-evidence/before-1.jpg) · [재제작 의전석](river-basin-keep-access-evidence/after-3.jpg) · [Blender 소품](river-basin-keep-access-evidence/blender-court.png) · [금사 직물](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralKeep/Access/KeepCourtBrocade.png) · [자단](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralKeep/Access/KeepCourtRosewood.png) · [생성 프롬프트](river-basin-keep-access-evidence/imagegen-prompts.md)
+
+기존 회랑부터 세 계단을 이어 본채 원점보다 27.75m 높은 최상층 실내까지 올라간다. 최상층 바닥은 약 6.4 × 6.3m다. 각 층에 계단 개구와 난간을 놓고 회벽, 목재 벽판과 창호를 마감했다. 중층에서 최상층 계단으로 돌 때 여유가 나도록 양쪽 하단 난간의 시작점을 0.59m 뒤로 옮겼다. [Unity 실내 계단](river-basin-keep-access-evidence/after-4.jpg) · [Unity 최상층](river-basin-keep-access-evidence/after-5.jpg) · [Blender 계단 단면](river-basin-keep-access-evidence/blender-access-cutaway.png) · [Blender 최상층](river-basin-keep-access-evidence/blender-crown-interior.png)
+
+**최종 저장본 검사 통과.** Blender에서 원본을 다시 열어 내벽 420개 표본과 계단·입구 경로 8개를 확인했다. Unity 프리뷰를 다시 열어 정문과 북문, 외부 북쪽 계단, 내부 네 계단과 각 층 도착부의 바닥·캡슐 표본 3,252개에서 실패 0개를 확인했다. 모든 층의 카메라 지붕 표본 5/5가 통과했다. 새 계단 디딤판 아래 연속 경사 충돌의 기울기는 27.54°, 40.13°, 41.26°로 배치된 플레이어 KCC의 안정 경사 한도 60° 이내다. [Blender 검사](river-basin-keep-access-evidence/blender-qa.json) · [Unity 검사](river-basin-keep-access-evidence/editor-checks.txt) · [계단 충돌](river-basin-keep-access-evidence/stair-collision.txt)
+
+**사용자 테스트 대기.** RiverBasin4km 프리뷰를 격리 슬롯으로 Editor Play에서 열고 평소 입력 장치로 확인한다. RB-KEEP-ENTER-02는 북쪽 돌계단 시작 X 2300 / Z 2142에서 북문과 남문을 오간다. RB-KEEP-CLIMB-01은 전각 오른쪽 계단부터 최상층까지 오르내리고 중층 회전부와 계단 아래에서 시점을 돌려 본다. 문턱에 걸리거나 카메라가 벽을 넘는 경우 항목 ID와 위치, 화면을 기록한다. Player·Addressables 빌드와 정규 월드 발행은 미수행이다. [Blender 원본](../../Tools/RiverBasinWorld/Source/RiverBasinCentralKeepAccess.blend) · [Unity 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralKeep/Access/RiverBasinCentralKeepOpenTiers.prefab) · [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [월드와 아트 위키](../wiki/world-art.md)
+
+## 중앙 본채 재건축과 실내 개방
+
+**2026-11-28 프리뷰 저장.** 남쪽 돌계단 위에서 막혀 있던 중앙 본채를 재건축했다. Blender에서 청록 기와지붕 네 겹, 금빛 지붕 장식, 붉은 기둥과 격자 창호를 만들었다. 폭 약 4m의 열린 남문으로 약 18 × 17m 전각에 들어가고, 오른쪽 계단으로 높이 4m의 상층 회랑에 올라간다. 전각 안에는 등불, 나무 들보, 단상과 좌석을 배치했다. [Blender 원본](../../Tools/RiverBasinWorld/Source/RiverBasinCentralKeep.blend) · [Blender 외관](river-basin-central-keep-evidence/blender-model.jpg) · [Unity 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralKeep/RiverBasinCentralKeep.prefab) · [FBX·재질·meta](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralKeep) · [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)
+
+기존 돌기단·남북 계단에 맞춰 새 본채를 연결했다. 문등 두 개는 기존 시간대 연동과 발광 참조를 사용하며 새 문기둥으로 옮겼다. 원래 본채 메시와 이전 지붕 장식 에셋은 프로젝트에 보존했다. 실내 이동 범위는 전각과 상층 회랑이다. [이전 외관](river-basin-central-keep-evidence/before-0.jpg) · [재건 외관](river-basin-central-keep-evidence/after-0.jpg) · [정문](river-basin-central-keep-evidence/after-1.jpg) · [실내 전각](river-basin-central-keep-evidence/after-2.jpg) · [상층 회랑](river-basin-central-keep-evidence/after-3.jpg)
+
+**Unity 저장본 검사 통과.** 기존 정문 중심선에서 벽 충돌을 재현했다. 변경본은 정문과 전각 665개, 내부 계단 243개, 상층 회랑 452개의 보행 표본에서 바닥 누락과 캡슐 겹침이 각각 0개였다. 입구 전후 바닥 높이차는 3.5cm, 회랑 난간 차단 30/30, 카메라 실내 판정용 상향 레이 4/4였다. Unity에서 1m 단위와 원점, UV 및 재질 참조를 확인했다. Editor 고정 화면에는 GPU Resident Drawer의 이전 메시 잔상이 생겨 캡처 중에만 렌더 파이프라인 임시 복제본을 사용했다. 원래 프로젝트 설정으로 복귀했다. [기존 문 충돌](river-basin-central-keep-evidence/baseline-door.txt) · [검사 로그](river-basin-central-keep-evidence/editor-checks.txt)
+
+**사용자 테스트 대기 (RB-KEEP-ENTER-01).** RiverBasin4km 프리뷰를 격리 테스트 슬롯으로 Editor Play에서 연다. 장터 쪽 X 2300 / Z 2090의 남쪽 돌계단에서 출발해 정문을 통과한다. 전각 오른쪽 X 2306 / Z 2112의 계단을 올라 회랑을 끝까지 걸은 뒤 같은 경로로 돌아온다. 문턱의 걸림, 계단의 발 위치, 회랑에서 시점을 돌릴 때의 카메라와 조명을 확인한다. 결과는 항목 ID, 입력 장치, 발생 위치와 화면을 함께 남긴다. Player·Addressables 빌드와 정규 월드 발행은 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
+## 중앙 성채 삼중 성곽 건축 재제작
+
+**2026-11-28 프리뷰 저장.** 중앙 도시의 건축 66채를 외성·중성·내성으로 나눠 저작했다. 기존 건물의 출입구와 실내 구조를 기준으로 지붕과 외장을 다시 만들고 같은 필지에 연결했다. 새 건물 그래픽은 기존 아틀라스를 쓰며 세 구역의 파생 FBX와 전용 재질에 저장했다. [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [Unity 에셋과 meta](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralDistricts) · [Blender 원본](../../Tools/RiverBasinWorld/Source/RiverBasinCentralDistricts.blend) · [Blender 저작 모델 비교](river-basin-central-districts-evidence/blender-models.jpg)
+
+| 구역 | 적용 | 형태 |
+|---|---:|---|
+| 외성 | 30채 | 낮은 처마와 소박한 목재 덧창으로 농가와 민가를 구성했다. 기존 탐색용 기와집 한 채도 같은 색조로 맞췄다. |
+| 중성 | 24채 | 청록 기와, 높은 용마루와 채색 처마받침으로 상점·여관·공방을 구분했다. |
+| 내성 | 12채 | 건물 9채와 정자 2채에 겹지붕을 올렸다. 중앙 본채의 지붕 색조를 맞추고 꼭대기에 금빛 장식을 달았다. |
+
+**Blender와 Unity 검사.** Blender에서 FBX 메시 50개의 UV와 면적을 확인했다. 단위는 미터이며 Unity에서 임포트 스케일 1과 모델 회전 0°를 확인했다. 프리뷰를 다시 열어 건물 62채의 지붕과 외장 메시 153개에 누락 참조가 없음을 확인했다. 같은 62채의 콜라이더 ID와 바운드 2,074개가 변경 전후 일치했다. 건물 중앙의 상향 지붕 광선 62/62와 정자 2/2가 맞았다. 전용 기와집과 본채는 렌더 메시를 파생시키고 기존 물리 메시를 사용한다. 표준 건물만 집계한 지붕 꼭대기 평균은 외성 4.52m, 중성 6.12m, 내성 6.99m다. [검사 원본](river-basin-central-districts-evidence/editor-checks.txt) · [위치와 변경 높이](river-basin-central-districts-evidence/placements.txt)
+
+**고정 카메라 확인.** 같은 위치에서 세 구역을 전후 비교했다. 광원과 지형 배치가 포함된 저장본 화면에서 가옥의 지붕 단계와 정자의 상부 처마 접합을 확인했다. [변경 전 조감](river-basin-central-districts-evidence/before-0.jpg) · [변경 후 조감](river-basin-central-districts-evidence/after-0.jpg) · [외성 민가](river-basin-central-districts-evidence/detail-1.jpg) · [중성 여관 처마](river-basin-central-districts-evidence/after-2.jpg) · [내성 정자](river-basin-central-districts-evidence/after-3.jpg)
+
+**사용자 테스트 대기 (RB-TOWN-06).** RiverBasin4km 프리뷰를 Editor Play로 열고 평소 쓰는 입력 장치로 북쪽 외성 농가에서 중성 여관을 거쳐 내성 정자와 본채까지 걸어간다. 민가와 여관의 문턱을 왕복하고 처마 밑과 정자에서 카메라를 돌린다. 이동 중 외성·중성·내성의 차이가 읽히는지, 문턱에서 걸리거나 카메라가 지붕을 통과하는지 확인한다. 결과는 항목 ID, 입력 장치, 위치, 증상과 화면을 함께 남긴다. 런타임 성능 측정과 정규 월드 발행은 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
+## 중앙 성채 실내 확장과 외성 농막
+
+사용자 제보의 작업대와 붉은 판재는 중앙 성채의 `RowWorkshops` 계열이고, 짚지붕 농막은 외성 농경지의 `PF_Shed_Crops`에 포함되어 있었다. `RiverBasin4km`에서 건물 62채를 사용하는 실내 키트 9종을 보강했고, 먼저 제작한 외성 기와집 한 채도 깊이를 10% 늘렸다. [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [파생 메시와 농막 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/StonegateTown/SpacePass) · [Blender 원본](../../Tools/RiverBasinWorld/Source/StonegateTownInteriors.blend)
+
+- 건물의 벽을 처마 안쪽에서 바깥으로 옮기고 문을 넓혔다. 낮은 민가·농가·연립 공방의 천장을 0.22m 높였다. 공방의 기둥을 벽 쪽으로 옮기고 큰 판재형 진열장을 열린 선반으로 바꿨다. 작업대와 벤치는 얕게 만들었고, 항아리와 상자는 벽 쪽 또는 가구 아래에 모았다. [연립 공방 이전](river-basin-stonegate-space-evidence/before-2.jpg) · [연립 공방 이후](river-basin-stonegate-space-evidence/after-2.jpg) · [상점 이전](river-basin-stonegate-space-evidence/before-3.jpg) · [상점 이후](river-basin-stonegate-space-evidence/after-3.jpg) · [민가 이전](river-basin-stonegate-space-evidence/before-4.jpg) · [민가 이후](river-basin-stonegate-space-evidence/after-4.jpg)
+- 농막 9개를 목재 널 지붕, 기둥 받침돌, 판재 바닥으로 재제작했다. 항아리와 상자를 뒤쪽 모서리로 옮기고 갈퀴와 곡식 다발을 걸어 입구와 중앙을 비웠다. 경사에 맞춰 디딤돌 22개를 놓았다. 같은 구도의 Unity 캡처에서 바닥과 지형의 접합을 확인했다. [농막 이전](river-basin-stonegate-space-evidence/before-1.jpg) · [농막 이후](river-basin-stonegate-space-evidence/after-1.jpg)
+
+**저장본 검사.** 기본 축척에서 반지름 0.35m, 높이 1.52m 플레이어 캡슐이 방 중앙에서 도달할 수 있는 바닥 면적을 0.125m 간격으로 비교했다. 9종 모두 약 20~55% 늘었고, 연립 공방은 18.875㎡에서 28.203㎡로 늘었다. 저장본에서 건물·가판대 출입 14,694/14,694, 초기 기와집 909/909, 농막 1,269/1,269와 찻집 계단 72/72가 통과했다. 농막의 최대 디딤 단차는 0.198m다. [검사 로그](river-basin-stonegate-space-evidence/verification.txt)
+
+**사용자 테스트 대기.** 기존 `RB-TOWN-02` 및 `RB-TOWN-03` 동선에서 방향을 돌리거나 가구를 옆으로 돌 때 카메라와 조작의 여유가 생겼는지 확인한다. `RB-TOWN-05`는 외성 농막에서 경사진 진입로, 디딤돌, 작업 공간을 왕복한다. 입구 걸림, 카메라 관통, 화면이 어두워 소품이 읽히지 않는 증상은 항목 ID·좌표·입력 장치와 함께 남긴다.
+
+## 중앙 성채 건물과 장터 가판대 변형
+
+2026-11-28 `RiverBasin4km` 성마을과 삼중 성곽에서 기존 민가·상점·여관·공방·창고 62채, 가판대 34개의 위치와 원본을 조사했다. 내성 남서쪽 포석광장 (2274, 92, 2055)에서 참고 이미지의 두 가판대를 확인했다. [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [기존 배치 조사](river-basin-stonegate-town-evidence/initial-inventory.txt)
+
+- **저장본 반영 6개.** 사진의 두 가판대는 아마색 천 차양의 채소 가판과 기와 도자기 가판으로 교체하고 판매 면을 포석길 쪽으로 열었다. 성문 안 성마을에는 판벽 민가, 옆마루 농가, 상층으로 올라가는 찻집, 석재 화덕 공방을 한 채씩 배치했다. 여섯 기존 인스턴스는 같은 계층에서 비활성화했다. 공방 후문을 막던 기존 항아리 단은 입구 옆으로 옮겼다. [사진 구도 이전](river-basin-stonegate-town-evidence/before-0.jpg) · [사진 구도 이후](river-basin-stonegate-town-evidence/after-0.jpg)
+- **제작 13종.** 팔작·맞배·편경사 지붕과 천 차양을 조합하고, 판벽·회벽과 통풍구·판매대·마루를 용도에 맞췄다. 찻집에는 목계단과 난간, 공방에는 화덕과 작업대, 창고에는 선반과 적재 공간을 넣었다. [전체 외형](river-basin-stonegate-town-evidence/asset-variants.jpg) · [Unity 프리팹과 재질](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/StonegateTown) · [Blender 원본](../../Tools/RiverBasinWorld/Source/StonegateTown.blend)
+- **전체 적용.** 사용자 승인 뒤 남은 건물 58채와 가판대 32개를 교체해 총 건물 62채, 가판대 34개를 저장했다. 기존 인스턴스 96개는 씬에서 비활성화해 원래 배치와 프리팹 참조를 보존했다. 지형 고저차가 있는 출입구에 디딤돌 65개를 맞췄고, 통행을 막은 항아리 단 3개를 옮겼다. 장터 연립 공방의 기존 시각 연동 벽등을 새 외벽에 옮겼고 기존 덧문은 비활성화했다.
+
+**최종 저장본 검사.** 씬을 다시 열어 96개 모두 진입, 건물 62채 양방향 출입, 가판대 34개 전면 접근을 확인했다. 캡슐·지지면 14,694/14,694, 상향 천장 충돌 62/62, 메시·재질 누락 0건이다. 이 검사에서 최대 단차는 0.229m였다. 벽체 및 가판대 구조 충돌 상자 1,899개를 대조해 인접 건물·성벽과 5.6cm를 넘는 관통은 0건이었다. [저장본 검사 로그](river-basin-stonegate-town-evidence/rollout-checks.txt)
+
+[내성 전경](river-basin-stonegate-town-evidence/rollout-inner.jpg) · [중성 장터](river-basin-stonegate-town-evidence/rollout-market.jpg) · [서쪽 진입로](river-basin-stonegate-town-evidence/rollout-west.jpg) · [상가](river-basin-stonegate-town-evidence/rollout-shops.jpg) · [가판대](river-basin-stonegate-town-evidence/rollout-stalls.jpg) · [외성 판벽 민가](river-basin-stonegate-town-evidence/rollout-farms.jpg)
+
+**선행 검증.** 씬 플레이어의 반지름 0.35m, 높이 1.52m 캡슐을 사용했다. 대표 배치 6개와 포석 통로에서 1,404/1,404, 13종 프리팹의 기본 통로·마루·찻집 계단에서 2,019/2,019 표본이 통과했다. 당시 측정한 찻집 상층 계단의 최대 단차는 0.187m였다. [대표 배치와 프리팹 검사](river-basin-stonegate-town-evidence/editor-checks.txt)
+
+새 외벽·천장과 보행면의 이름 분류를 등록했고 `CameraOccluderNameRulesTests` 8/8이 통과했다. [모델 크기·삼각형 수](river-basin-stonegate-town-evidence/asset-checks.txt) · [카메라 분류 에셋](../../Assets/10.Datas/Camera/CameraOccluderNameRules.asset)
+
+[동쪽 골목 이전](river-basin-stonegate-town-evidence/before-3.jpg) · [동쪽 골목 이후](river-basin-stonegate-town-evidence/after-3.jpg) · [판벽 민가 실내](river-basin-stonegate-town-evidence/inside-cottage.jpg) · [측면 마루](river-basin-stonegate-town-evidence/inside-porch.jpg) · [장터 이전](river-basin-stonegate-town-evidence/before-2.jpg) · [장터 이후](river-basin-stonegate-town-evidence/after-2.jpg) · [찻집 계단](river-basin-stonegate-town-evidence/inside-inn.jpg) · [찻집 위층](river-basin-stonegate-town-evidence/inside-inn-gallery.jpg) · [공방 이전](river-basin-stonegate-town-evidence/before-4.jpg) · [공방 이후](river-basin-stonegate-town-evidence/after-4.jpg) · [화덕](river-basin-stonegate-town-evidence/inside-forge.jpg)
+
+**사용자 테스트 대기.** `RiverBasin4km`의 중앙 성채에서 평소 입력 장치와 테스트 슬롯으로 확인한다.
+
+| 항목 | 실행과 기대 결과 |
+|---|---|
+| RB-TOWN-01 | 내성 남서 포석길에서 양쪽 가판대로 들어갔다 나온다. 길을 향해 진열 면이 읽히고 가운데 통행이 열려 있어야 한다. |
+| RB-TOWN-02 | 동쪽 골목의 판벽 민가와 옆마루 농가를 양방향으로 지나고 공방 후문을 통과한다. 문틀과 항아리 단에 걸리지 않고 실내에서 TPS 카메라를 돌릴 수 있어야 한다. |
+| RB-TOWN-03 | 장터 찻집의 양쪽 출입구와 상층 계단을 왕복한다. 뒤뜰 쪽 단차와 위층 계단에서 걸림이나 카메라 관통이 없어야 한다. |
+| RB-TOWN-04 | 중성 장터에서 외성 농가까지 걸으며 창고·가판대·민가에 들어간다. 건물 외형과 쓰임이 구별되고 경사지 문턱에서 걸림이 없어야 한다. |
+
+회신 형식은 `항목 ID / 통과·실패·미수행 / 입력 장치와 시작 상태 / 실제 결과 / 화면 또는 콘솔 로그`다.
+
+## 외성 기와집 실내 탐색
+
+2026-11-28 중앙 성채의 `성채 삼중 성곽 / 외성 농가와 텃밭`에서 참고 이미지와 성벽 경사, 나무, 회색 진입로가 일치하는 `House_Tile_D` 한 채를 교체했다. `RiverBasin4km`에서 위치 (2183.212, 81.519, 2122.283), 회전과 배치 축척 0.543을 유지했다. [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [원본 프리팹](../../Assets/03.Prefabs/Environment/WorldCities/StonegateEast/House_Tile_D.prefab)
+
+기와지붕과 단청을 살리고 실내 너비 약 5.0m, 깊이 약 3.3m의 작업방을 마련했다. 회색 길에서 돌계단을 올라 열린 문으로 들어가면 작업대·선반·항아리·등화가 보인다. 반대쪽 문으로 뒤뜰에 나가거나 옆문을 통해 지붕이 덮인 마루에 갈 수 있다. 문턱과 바닥·난간은 Solid로 분류하고 외벽과 천장 충돌은 기존 `House_Tile_D` 지붕 규칙으로 연결했다. [재제작 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/House_Tile_D_Explore.prefab) · [FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/House_Tile_D_Explore.fbx) · [Blender 원본](../../Tools/RiverBasinWorld/Source/House_Tile_D_Explore.blend) · [카메라 분류 에셋](../../Assets/10.Datas/Camera/CameraOccluderNameRules.asset)
+
+**Unity Editor 검사.** 씬 플레이어의 높이 1.52m, 반지름 0.35m 캡슐로 양쪽 출입구·측면 마루·작업대 접근 동선의 909개 표본을 검사했다. 바닥 지지와 캡슐 여유 909/909, 최대 단차 0.174m, 상향 천장 충돌 본채 2.63m·마루 2.12m, 메시·재질 누락 0건이다. `CameraOccluderNameRulesTests`는 EditMode에서 8/8 통과했다. [저장본 물리 검사](river-basin-tile-house-evidence/editor-checks.txt)
+
+[길 쪽 이전](river-basin-tile-house-evidence/before-0.jpg) · [길 쪽 이후](river-basin-tile-house-evidence/after-0.jpg) · [뒤뜰 이전](river-basin-tile-house-evidence/before-1.jpg) · [뒤뜰 이후](river-basin-tile-house-evidence/after-1.jpg) · [작업방](river-basin-tile-house-evidence/inside-0.jpg) · [측면 마루 연결](river-basin-tile-house-evidence/inside-1.jpg) · [마루에서 본 작업방](river-basin-tile-house-evidence/inside-2.jpg) · [양쪽 문 사이 통로](river-basin-tile-house-evidence/inside-3.jpg)
+
+**사용자 테스트 대기.** Unity에서 `RiverBasin4km`의 `House_Tile_D_Explore`를 찾는다. 테스트 슬롯이나 기존 저장에 영향을 주지 않는 Editor 플레이 상태에서 평소 키보드·마우스 또는 게임패드로 이동한다.
+
+| 항목 | 실행과 기대 결과 |
+|---|---|
+| RB-HOUSE-01 | 회색 진입로에서 계단을 올라 실내 작업대까지 걸은 뒤 뒤뜰 문으로 나가고 되돌아온다. 문틀, 계단, 문턱에서 걸림이나 높이 튐이 없어야 한다. |
+| RB-HOUSE-02 | 실내에서 측면 마루까지 왕복하고 양쪽 문 앞과 작업방 안에서 TPS 시점을 회전한다. 플레이어가 벽에 오래 가려지거나 카메라가 지붕을 뚫지 않아야 한다. 오류 로그는 화면 체감과 별도로 기록한다. |
+| RB-HOUSE-03 | 낮과 저녁에 작업대·선반·마루를 살핀다. 출입구를 알아볼 수 있고 등화·재질이 다른 건물과 자연스럽게 어울리는지 확인한다. |
+
+회신 형식은 `항목 ID / 통과·실패·미수행 / 입력 장치와 시작 상태 / 실제 결과 / 첨부 또는 콘솔 로그`다.
+
 ## 건축 배치 전수 조사
 
 맵 배치 작업에 공통 검수 기준을 연결했다. 중첩, 경사면 접지와 건물 지지대, 동일 건물 반복, 도로 배치에 적용한다. 이번 반영 범위는 문서이며 씬 변경과 Unity 재검증은 미수행이다. [환경 배치 검수 기준](../../Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md#환경-배치-검수-기준)
@@ -85,6 +264,20 @@ R5 망루에서 보행 가능한 절석 난간까지 오솔길을 이어 외해�
 문제가 보이면 항목 ID, 발생 지점과 진행 방향, 입력 장치, 화면을 기록한다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [월드 위키](../wiki/world-art.md)
 
 ## 도로 생성 지침 연결
+
+### R3 초지와 사막 연결 본선
+
+**P0 기준선 · 2026-11-28.** 첨부 화면과 열린 RiverBasin4km의 Scene View 구도가 일치했다. 화면 중앙의 길은 R3 본선이며, 서쪽 호수 순환로와 동쪽 R5를 잇는다. 원본은 약 1m마다 5열로 접지한 별도 메시로, 직선 구간이 짧은 급회전으로 이어지고 사막 경사에서 멀리 보이는 노면이 끊긴다. 원본 인덱스는 모든 행을 참조한다. [첨부 구도 재현](river-basin-road-evidence/r3-baseline-scene.jpg) · [사막 쪽 탑뷰](river-basin-road-evidence/r3-baseline-top.jpg)
+
+미국 산림청 지침에서 지형 굴곡을 따르고 절·성토를 줄이는 원칙을, Galin 외의 연구에서 경사와 곡률을 함께 평가하는 원칙을 채택한다. R3 양 끝 접속점을 고정하고 사면에서 길의 폭과 노견에 걸친 경사·장애물·접지를 검사한다. [USFS 저교통량 도로 지침](https://www.fs.usda.gov/t-d/programs/forest_mgmt/projects/lowvolroads/ch4.pdf) · [Galin 외, Procedural Generation of Roads](https://diglib.eg.org/items/0aba12a9-bdbc-43a2-982c-5d1a9a43a2ba)
+
+**R3 프리뷰 반영 · 2026-11-28.** 급회전을 넓은 곡선으로 바꾸고, 사막 턱을 도는 세 후보 중 전체 폭의 최대 경사가 가장 낮은 선형을 선택했다. 호수 순환로 접속점 X1896/Z1992와 R5 접속점 X3376/Z2016을 유지했다. 중심선은 1,816m에서 1,742m로 짧아졌고 최소 회전 반경은 2.83m에서 25.85m로 커졌다. 다져진 노면에서 모래와 잔돌이 섞인 노견으로 이어지도록 폭과 농도를 달리했다. 표면은 0.5m 이하 간격으로 다시 접지해 사막 사면에서 보이던 단절을 줄였다. 서쪽 진입부의 기존 성채 방향 표지를 남쪽으로 2.8m 옮겨 통행 폭을 확보했다. 지형 높이와 도색, 기존 공유 재질은 유지했다. [저장 씬 조감](river-basin-road-evidence/r3-saved-scene.jpg) · [탑뷰](river-basin-road-evidence/r3-saved-top.jpg) · [초지 진입 전](river-basin-road-evidence/r3-baseline-grass.jpg) · [후](river-basin-road-evidence/r3-checknear-grass.jpg) · [Play Mode TPS](river-basin-road-evidence/r3-tps-dune.jpg)
+
+**Unity 저장본 검사.** 노견을 포함한 45,305개 지점에서 지면 누락 및 통행 캡슐 접촉은 0건이었다. 최대 종단 20.10°, 횡단 20.12°로 작업 차단 기준 25° 이내다. 지침의 초기 권장값 18°/10°는 넘으므로 사막 오르막의 조작감은 남은 확인 항목이다. 저장 메시가 같은 입력으로 재생성한 정점·법선·색·인덱스와 일치하고, 셰이더 진단은 0건이다. 기존 NavMesh 지지점은 원본 11/49, 수정본 11/48이고, 지지된 인접 구간의 양방향 20/20 질의는 통과했다. 기존 AI 지지 공백은 남아 있다. 적용 직전 씬과 대조해 변경된 직렬화 값 네 개가 메시·재질 참조와 표지 높이·위치임을 확인했다. [회랑 계측](river-basin-road-evidence/r3-main-corridor.json) · [제작 스크립트](../../Tools/RiverBasinWorld/Rebuild/desert-r3-road.cs.txt) · [저장 에셋](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinR3Road.asset)
+
+**RB-ROAD-04 · 사용자 테스트 대기.** RiverBasin4km 프리뷰에서 X2526/Z1916 초지 진입부부터 X3035/Z1917 모래턱과 X3276/Z1821 사막 오르막을 거쳐 R5 합류까지 왕복한다. 정면과 역방향에서 다음 굽이가 보이는지, 노견이 각지거나 깜빡이는 곳이 있는지, 경사 전이에서 캐릭터가 튀거나 미끄러지는지 확인한다. Editor Play에서 실제 캐릭터와 카메라로 사막 오르막 한 지점의 화면을 확인했다. 전체 구간 수동 왕복, 월드 전체 확장, NavMesh 재Bake와 Player·Addressables 빌드는 미수행이다. 결과는 `RB-ROAD-04 / 통과·실패·미수행 / 증상·위치 / 화면`으로 기록한다. [R3 반영 후 지도 재촬영](#4km-미니맵-재촬영과-ctrl-이동)
+
+### R5 해안 망루 연결
 
 **R5 분기 지형·방향 표식 · 2026-11-27 · 프리뷰 저장.** X3724/Z1738 분기 전후의 본선과 망루 보급길 첫 굽이에 저폭 절·성토를 적용했다. 본선은 넓은 노면으로 이어지고, 보급길 입구는 폭을 줄여 X3733/Z1747.6 사암 돌무더기가 갈래를 짚는다. 첫 굽이를 넘어 망루까지는 노면이 이어지며, 해안 전망 쪽으로 갈수록 옅어진다. 지형은 별도 TerrainData로 저장하고 렌더러와 TerrainCollider에 함께 연결했다. [탑뷰 전](river-basin-road-evidence/r5-fork-baseline-0.jpg) · [후](river-basin-road-evidence/r5-fork-saved-0.jpg) · [교역소 방향 전](river-basin-road-evidence/r5-fork-baseline-2.jpg) · [후](river-basin-road-evidence/r5-fork-saved-2.jpg) · [망루 방향](river-basin-road-evidence/r5-fork-saved-3.jpg)
 
@@ -335,6 +528,22 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 
 **백업과 Editor 상태.** 작업 전 [디스크 씬](../../output/river-basin-b3-art-20261125/disk-before.unity)과 [열린 씬](../../output/river-basin-b3-art-20261125/open-before.unity)을 각각 백업했다. 새 판재와 길 메시를 권역용 에셋에 저장했다. 기존 씬 인스턴스에만 발판, 이정표, 관목 보정을 적용했다. 작업 중 시작한 Play를 종료했고 종료 전후 Console 오류는 0건이다. Player·Addressables 빌드는 미수행이다. [Editor 종료 상태와 저장 데이터 해시 대조](river-basin-b3-art-evidence/editor-session.txt)
 
+### 호수 마을 남쪽 능선
+
+**2026-11-28 · 구현 반영, 사용자 테스트 대기.** 첨부 구도에서 마을 뒤편에 해당하는 남쪽 초원을 두 겹의 능선으로 조형했다. 북쪽 사면에는 풀과 암반을 섞고, 발치와 완경사에는 기존 Dreamscape East Lands의 강바위, 목서, 관목 프리팹 40개를 배치했다. 마을 안까지 이어지던 회색 해안길은 능선 안에서 끝나도록 전용 메시로 다듬었다. [시작 필드 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#마을-뒤편-경계) · [조감 전](river-basin-starter-ridge-evidence/before-from-north.jpg) · [조감 후](river-basin-starter-ridge-evidence/after-from-north.jpg) · [남쪽 지상 시점](river-basin-starter-ridge-evidence/after-back-east.jpg)
+
+**저장본.** RiverBasin4km 씬에 전용 TerrainData와 동일한 TerrainCollider, 해안길 메시, 재베이크한 B3 NavMesh를 연결했다. 공유 지형과 B3 내비게이션 원본을 보존했다. 작업 전 씬과 지형 사본은 `output/RiverBasinWorld/StarterRidge/backup/`에 보관했다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [지형](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_4_1_StarterRidge.asset) · [해안길](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStarterCoastRoad.asset) · [B3 보행 데이터](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStarterRidgeNav.asset)
+
+**Editor 검증 통과.** 저장본에서 높이 변경은 X2166–2497 / Z810–950 범위였다. 타일 경계와 Z951부터의 지형 높이 변경은 0건이다. X2240–2400의 남북 직진 단면 161개 모두 플레이어의 안정 경사 60도를 넘는 구간이 있었으며, 연속 상승량의 최소치는 7.25m였다. 마을 쪽 보행 구역으로 나온 새 배치물 콜라이더는 0건이다. B3 재베이크 뒤 사면 아래에 남던 보행 표본이 205건에서 0건으로 줄었다. 우물·북서 길목·첫 전투·물가길 입구·B3 교량을 잇는 지정 경로 8개가 연결됐다. [저장본 검사](river-basin-starter-ridge-evidence/editor-checks.json) · [시작 지상 시점](river-basin-starter-ridge-evidence/after-start.jpg) · [북서 큰길 지상 시점](river-basin-starter-ridge-evidence/after-road.jpg)
+
+**사용자 테스트 대기.** RiverBasin4km에서 새 시작 상태로 플레이한다. 사용 중인 키보드·마우스 또는 게임패드로 다음 항목을 확인한다.
+
+- **SR-01 남쪽 직진.** 시작 지점에서 마을 뒤편으로 돌아 걷기·달리기·점프를 시도한다. 옛길이 출구처럼 보이거나 암반을 타고 바로 넘어가면 위치와 조작을 기록한다. 능선 끝을 멀리 돌아가는 우회나 활공은 별도 확인 범위다.
+- **SR-02 출발 흐름.** 우물과 가게를 들른 뒤 북서 길목 주민을 지나 큰길의 첫 조우로 이동하고 마을로 돌아온다. 출구를 쉽게 찾고 충돌과 카메라 걸림 없이 왕복할 수 있는지 본다.
+- **SR-03 물가 샛길.** 우물에서 동북 어구 창고를 지나 호숫가로 걸어갔다가 돌아온다. 길이 계속 읽히고 양방향 통행에 걸림이 없는지 본다.
+
+결과는 `항목 ID / 통과·실패·미수행 / 증상과 위치 / 입력 장치 및 첨부`로 기록한다. Unity 고정 카메라 비교를 수행했다. 실제 TPS 조작, 미니맵 갱신, Player 및 Addressables 빌드는 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
 ### 호수 마을 시작 필드 재설계
 
 **2026-11-27 설계 작성.** 원신 몬드 서장, 젤다 시작의 대지, 명조 1.0 황룡 도입부를 참고했다. 남쪽 출발에서 우물 곁 작업마당으로 시선을 모으고, 동북 방향의 어구 작업길과 서안의 버드나무 섬을 차례로 발견하도록 계획했다. 북서 출구는 B3 본선으로 이어지는 다른 선택으로 두었다. [설계 정본](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md) · [월드와 아트 위키](../wiki/world-art.md)
@@ -364,6 +573,8 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 **시설 검증.** Blender에서 네 모델을 확인했다. Unity에서는 보행 표본 4,321곳에서 새 시설과 겹침 0건을 확인했고, 표지 방향과 등잔 위치를 보정한 뒤 북서길 1,085곳을 다시 검사했다. 차양 장선과 기존 두 기둥의 수평 편차는 각각 5mm이며, 천 전면을 가로대에 맞춰 내려 재임포트했다. Editor Play 12:00에 두 길가 등잔이 꺼지고 22:00에 유리 발광과 점광이 켜졌다. 저장 파일 5개 해시는 일치했다. 기존 `Terrain_0_3` 수목 ID 예외는 다시 확인됐다. [Blender 화면](river-basin-starter-fixtures-evidence/blender-review.png) · [표지판](river-basin-starter-fixtures-evidence/day-signs.jpg) · [목책과 등잔](river-basin-starter-fixtures-evidence/night-fence-lamp.jpg) · [가게 차양](river-basin-starter-fixtures-evidence/day-shop.jpg) · [Play 검사](river-basin-starter-fixtures-evidence/play-checks.txt)
 
 **RB-START-06 · 사용자 테스트 대기.** 기본 TPS에서 우물과 북서 출구를 오가며 표지판이 길 방향과 맞는지, 목책이 중간에서 끊겨 보이지 않는지 확인한다. 22:00에는 북서 출구와 서안 내리막의 등잔빛을 보고, 가게 앞에서는 삼베 차양과 기둥 접합부를 양쪽에서 확인한다.
+
+**2026-11-28 환경 에셋 제작 스킬.** 호수 마을의 조달·재제작·배치·인수 경험을 스킬로 정리했다. 곡면과 무광 재질, 표지 방향·등잔 연동, 차양의 접합, 뿌리 접지, 독립 천 패널과 MagicaCloth2 검증을 항목별 참조에 뒀다. 저장소 정본과 Codex 사용자 설치본의 파일 해시를 대조했다. 이번 단계는 제작 절차를 정리하는 문서 작업이다. [스킬 정본](../../.claude/skills/uplayground-environment-assets/SKILL.md) · [항목별 제작과 인수](../../.claude/skills/uplayground-environment-assets/references/production.md)
 
 **사용자 테스트 대기.** `RiverBasin4km` 프리뷰에서 저장 불러오기 없이 시작한다. 기본 TPS, 지도·마커 숨김, 12:00과 22:00을 각각 사용하고 입력 장치를 기록한다. 실제 수영·미술 인수와 출발 시각별 길 찾기는 이 검증에 남는다.
 
@@ -621,6 +832,8 @@ Play를 종료하고 대상 씬 한 개, 미저장 변경 0건, 기존 저장 �
 
 ### 4km 미니맵 재촬영과 Ctrl 이동
 
+- **2026-11-28 R3 반영 전역 재촬영 · Editor 에셋 확인 통과.** 저장된 RiverBasin4km를 기존 촬영 방식으로 다시 찍었다. 전후 확대에서 초지부터 사막 사면까지 R3의 새 곡선이 들어갔고 이전 꺾은선이 사라진 것을 확인했다. 동일 경로에 적용한 PNG는 Unity에서 4096×4096, BC7, 밉맵 13단계로 확인했다. 기존 GUID, 스프라이트 참조, 중심 (2048, 2048), 범위 4096×4096m와 임포트 설정을 유지했다. 최신 배경을 게임 안에서 열어 보는 확인은 `RB-MAP04` 사용자 테스트 대기다. [갱신된 지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png) · [R3 도로 작업](#r3-초지와-사막-연결-본선)
+
 - **2026-11-27 전역 재촬영 · Editor 에셋 확인 통과.** 저장된 `RiverBasin4km`를 편집 모드에서 정북 기준으로 다시 촬영했다. 설산 성채 도시, 채석장 작업장, 사막 정착지, 항구도시 등 11월 23일 이후 배치가 지도에 반영됐다. 수면은 부모 이름 대신 물 셰이더 3종으로 찾아 렌더러 65개를 촬영 중에만 파랑으로 표시했다. 옛 `quarry` 점선은 재구성한 채석장 작업장을 가로질러 제외했고, 설산 산길 점선은 성벽 안(X 3158~3348 / Z 3168~3392)에서 생략했다. 나머지 탐험로와 B3 본선 점선은 유지했다. 그 밖의 새 길은 씬의 지형·메시로 찍힌 모습이며 점선을 추가하지 않았다. 기존 GUID·4096×4096·BC7·밉맵 13단계·중심 (2048, 2048)를 확인했고, `.meta`와 `MinimapConfig.asset`은 변경이 없으며 촬영 후 씬은 저장 상태다. 직전 지도는 `output/RiverBasinWorld/MapRefresh/20261127-213202/`에 보존했다. [지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png) · [촬영 스크립트](../../Tools/RiverBasinWorld/Rebuild/map-recapture.cs.txt)
 - **RB-MAP03 · 사용자 테스트 대기.** 이 씬을 Play하고 키보드 `M`으로 전체 지도를 연다. 설산 성채, 채석장, 사막 마을, 항구의 모습이 보이고 현재 위치 표시가 주변 지형과 맞으면 통과다. 결과는 `RB-MAP03 / 통과·실패·미수행 / 증상·위치 / 화면`으로 기록한다.
 - **2026-11-23 전역 재촬영.** B3 사면 반영 후 저장된 `RiverBasin4km`의 Terrain 64개를 정북 기준으로 다시 촬영하고, 탐험로와 B3 본선 점선을 원본 경로로 다시 그렸다. 수면과 낙수 렌더러 56개는 촬영 중에만 파랑으로 표시했다. Unity에서 기존 지도 GUID·4096×4096·BC7·밉맵 13단계와 중심 X/Z (2048, 2048)를 확인했다. PNG `.meta` 해시는 동일하고 촬영 후 씬은 저장 상태를 유지했다. 새 배경의 실제 HUD 확인은 `RB-MAP02` 사용자 테스트 대기다. [지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png) · [직전 사면 작업](river-basin-gorge-relief.md#b3에서-호수-마을로-이어지는-사면--2026-11-23)
@@ -688,7 +901,11 @@ Play를 종료하고 대상 씬 한 개, 미저장 변경 0건, 기존 저장 �
 
 **남은 항목.**
 - 사용자 테스트 대기: 실제 입력으로 숲길·공터·연못 조망 확인, 카메라 회전 가림, 수종·색 배합과 길 양옆이 가로수처럼 곧게 늘어서 보이는지에 대한 미술 판단, 밤 장면.
-- 알려진 결함(기존): 파일럿부터 쓰는 `PF_Farm_GenTree_B_Young_01`(새로 445그루)과 `TGV_Beech_Sapling_01A`는 MeshCollider라 TerrainTree 충돌이 생기지 않는다(`TerrainCollider: MeshCollider is not supported` 경고). 어린 활엽수 줄기를 통과할 수 있다. 외부 에셋 원본 대신 캡슐 콜라이더를 둔 프로젝트 복제 프리팹으로 바꾸는 것을 권한다.
+- 해결(2026-11-28): `TerrainCollider: MeshCollider is not supported` 경고. 외부 원본은 두고 [프로젝트 Variant 2종](../../Assets/03.Prefabs/Environment/RiverBasinWorld/TerrainTrees/)을 만들어, 4km 씬이 쓰는 TerrainData 12장의 프로토타입 8·11번만 교체했다. 어린 GenTree는 휘어진 줄기를 따라 루트 캡슐 3개를 두었다. 약 1.8m의 `TGV_Beech_Sapling_01A`는 가는 묘목 군락에서 이동이 걸리지 않도록 충돌을 두지 않았다(기존처럼 통과).
+  - 확인: 임시 평지의 Play Mode 검사에서 캡슐이 인스턴스 회전 90°와 크기 1.5배를 따랐다. Play 중 TerrainData 12장을 임시 생성했을 때와 씬을 다시 열었을 때 해당 경고는 0건이었다(교체 전 상태를 같은 방식으로 돌린 대조 실행은 미수행). HEAD와 비교해 높이·알파·구멍·디테일·나무 인스턴스는 같고 프로토타입 참조만 다르다. 타일 7장은 파일이 약 263KB 줄었다. 이 중 `Terrain_2_3`·`Terrain_0_6`을 새 경로에 첫 임포트해 대조한 결과, 스플랫 서브에셋 4개의 fileID와 픽셀 해시가 같았다(크기 감소의 직렬화상 원인은 특정하지 않음). 수목 승격 표는 갱신할 항목이 없었다.
+  - 공유 범위: 같은 TerrainData를 쓰는 `RiverBasin4kmSnowFortress` 씬에도 교체가 적용된다(해당 씬은 열어 확인하지 않음). Variant 경로는 기존 `.gitignore`의 `/Assets/03.Prefabs/Environment/*` 규칙에 걸려 추적되지 않는다. 같은 지형이 참조하는 VisualR1 수목 프리팹도 같은 상태다. 지형 에셋만 다른 작업 환경에 옮길 때는 이 폴더를 함께 옮긴다.
+  - 사용자 테스트 대기: 어린 GenTree 줄기 충돌감과 주변 길 막힘. NavMesh는 다시 베이크하지 않아 NPC 경로가 새 충돌과 겹치는지는 확인하지 않았다.
+  - 주의: 씬이 쓰지 않는 이전·검토용 TerrainData(`Terrain_2_4.asset`, `ForestReview_Terrain_1_4.asset` 등)는 원본 프리팹을 계속 참조한다. 이것을 복사해 타일을 다시 만들면 Variant로 다시 바꿔야 한다.
 - 미수행: 청크 로드·재진입, Player 계측, 숲 바닥 지표 재질 보정(현재 Meadow·Forest 혼합 유지), 갈대·수생 식물 호안 띠.
 
 #### 지면 식생 자연화 (사용자 제보 · 2026-11-21)
@@ -1271,4 +1488,12 @@ Play Mode에서 실제 플레이어를 남쪽 진입, 회관, 북동·서쪽 수
 
 **Unity Editor 검사 통과.** 실제 천장 50곳에서 표면 1m 아래부터 카메라 암을 1.5m 뻗었다. 변경 전에는 44곳에서 천장을 넘어갔고, 변경 후에는 50곳 모두 천장 앞에서 멈췄다. 이름 규칙 EditMode 테스트 8개도 통과했다.
 
-**사용자 테스트 대기 (QCAM-01).** Unity Editor에서 `RiverBasin4km`를 새 Play 세션으로 시작한다. 평소 쓰는 마우스 또는 게임패드로 제보한 갱구에 진입하고 경사로와 꺾이는 지점에서 카메라를 좌우·상하로 돌린다. 천장이 불투명하게 보이고, 카메라가 천장 아래에서 가까워지며, 벽 뒤 지형·하늘·물색이 드러나지 않아야 한다. 출구로 돌아 나올 때 시야가 다시 넓어지는지도 확인한다. 결과는 `QCAM-01 / 통과·실패·미수행 / 실제 결과`로 기록하고, 실패하면 입구나 분기 위치와 카메라 방향이 보이는 화면을 첨부한다.
+**후속 제보.** “채석장 동굴, 카메라 뚫림 문제 수정 요청.” 첨부 화면의 불투명한 암벽 사이로 지상 작업대와 물이 드러난다. 정확한 갱도 위치, 빈도, 캐릭터·무기, 저장 슬롯과 입력 장치는 미확인이다. 현재 저장 씬의 바닥에서 카메라 암을 뻗어 검사했을 때 갱도 암벽과 천장이 페이드로 무시되는 사례는 나오지 않았다.
+
+**접속부 메시 보수.** 중앙 미로와 A·B·C 갱도의 사각·아치 단면 사이에서 천장 위쪽이 열린 것을 확인했다. 끝단을 같은 평면에 맞추고 아치 밖의 열린 부분을 암벽 면으로 막았다. 입구 경사로 끝의 천장 중앙점도 인접 천장과 맞췄다. 씬이 참조하는 기존 메시 10개를 갱신했다. 같은 메시가 렌더링과 충돌에 쓰이며, 기본 프리뷰와 설산 복제 씬이 에셋을 공유한다. [접속부 보수 소스](../../Tools/RiverBasinWorld/GorgeRelief/quarry-camera-seams.cs.txt)
+
+**Unity Editor 물리 검사.** A·B·C 접속부 상단 중앙의 광선은 변경 전 3곳 모두 통과했으며 저장 후 3곳 모두 차단됐다. 후속 검사에서 아치보다 높은 차폐 표본 153/153, 접속부 바닥 표본 273/273, 보행 캡슐 273/273이 통과했다. 세 접속부에서 렌더와 충돌이 같은 메시를 참조했고, 경사로 끝의 천장 중앙 높이는 인접 변의 중간값인 90.500m다. 저장된 에셋의 오브젝트 ID 집합을 대조해 기존 메시 10개만 바뀐 것을 확인했다.
+
+**EditMode 회귀 검사.** `UPlayGround.CameraOcclusion.Tests` 43/43 통과.
+
+**사용자 테스트 대기 (QCAM-01).** Unity Editor에서 `RiverBasin4km`를 새 Play 세션으로 시작한다. 기본 TPS에서 평소 쓰는 마우스 또는 게임패드로 제보한 갱구의 경사로를 지나 A·B·C 접속부를 양방향으로 걸으며 카메라를 좌우·상하로 돌린다. 천장과 벽 너머로 지상 작업대·하늘·물이 새어 보이지 않고, 좁은 곳에서 가까워진 카메라가 출구에서 다시 넓어져야 한다. 결과는 `QCAM-01 / 통과·실패·미수행 / 실제 결과`로 기록하고, 실패하면 갱구 또는 분기와 카메라 방향이 보이는 화면을 첨부한다.

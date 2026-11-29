@@ -1,0 +1,5 @@
+Saved scene Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity
+Visual mesh perimeter closure 264/264
+Open southern vista 5/5
+Room material references 13 (missing 0)
+Treasure unique scene GUID RB_CentralKeep_Observatory_Treasure; existing DungeonTreasure; rare_hp_potion x1.

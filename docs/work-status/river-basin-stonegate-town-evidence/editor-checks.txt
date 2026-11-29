@@ -1,0 +1,38 @@
+Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity | dirty=False | six representative placements
+RB_Stonegate_CeramicsBooth in scene 117/117 max step 0.062 m
+RB_Stonegate_ProduceStall in scene 117/117 max step 0.031 m
+Photographed paved lane 114/114 max step 0.033 m
+RB_Stonegate_TeaInn scene -1 132/132 max step 0.095 m
+RB_Stonegate_TeaInn scene 1 132/132 max step 0.374 m
+RB_Stonegate_TimberCottage scene -1 132/132 max step 0.170 m
+RB_Stonegate_TimberCottage scene 1 132/132 max step 0.136 m
+RB_Stonegate_PorchFarm scene -1 132/132 max step 0.160 m
+RB_Stonegate_PorchFarm scene 1 132/132 max step 0.111 m
+RB_Stonegate_Forge scene -1 132/132 max step 0.170 m
+RB_Stonegate_Forge scene 1 132/132 max step 0.170 m
+CourtyardFarm prefab 129/129 max step 0.000 m
+CourtyardFarm overhead 2.430 m
+TimberCottage prefab 129/129 max step 0.000 m
+TimberCottage overhead 2.330 m
+PorchFarm prefab 129/129 max step 0.000 m
+PorchFarm overhead 2.420 m
+PorchFarm side deck 135/135 max step 0.000 m
+DyeHouse prefab 129/129 max step 0.000 m
+DyeHouse overhead 2.480 m
+DyeHouse side deck 135/135 max step 0.000 m
+ClothShop prefab 129/129 max step 0.000 m
+ClothShop overhead 3.430 m
+RowWorkshops prefab 129/129 max step 0.000 m
+RowWorkshops overhead 2.410 m
+TeaInn prefab 129/129 max step 0.000 m
+TeaInn overhead 2.590 m
+TeaInn stair 72/72 max step 0.187 m
+Forge prefab 129/129 max step 0.000 m
+Forge overhead 2.860 m
+Granary prefab 129/129 max step 0.000 m
+Granary overhead 2.780 m
+ProduceStall prefab 129/129 max step 0.000 m
+ProvisionStall prefab 129/129 max step 0.000 m
+CeramicsBooth prefab 129/129 max step 0.000 m
+TeaBooth prefab 129/129 max step 0.000 m
+Warnings 0

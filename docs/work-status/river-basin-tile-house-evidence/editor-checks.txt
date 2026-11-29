@@ -1,0 +1,13 @@
+Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity | isDirty=False | (2183.2120, 81.5194, 2122.2830) | (0.5431, 0.5431, 0.5431)
+Approach and both doors 303/303 capsule checks; max step 0.169 m
+Hall to side deck 303/303 capsule checks; max step 0.174 m
+Aisle to work counter 303/303 capsule checks; max step 0.000 m
+Roof (-1.20, 0.90, 0.00) House_Tile_D 2.634m
+Roof (1.10, 0.90, 1.40) House_Tile_D 2.634m
+Roof (-7.50, 1.22, 0.00) House_Tile_D 2.121m
+Missing mesh/material slots 0
+Prefab Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/House_Tile_D_Explore.prefab
+Failures 0
+
+Renderers 5; lights 3; colliders 21
+Shell triangles 6160

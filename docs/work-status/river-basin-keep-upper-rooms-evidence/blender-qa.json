@@ -1,0 +1,172 @@
+{
+  "edgeRays": {
+    "Gallery": {
+      "samples": 196,
+      "before_open": 0,
+      "after_open": 0,
+      "open_samples": []
+    },
+    "Lower": {
+      "samples": 196,
+      "before_open": 0,
+      "after_open": 0,
+      "open_samples": []
+    },
+    "Middle": {
+      "samples": 196,
+      "before_open": 0,
+      "after_open": 0,
+      "open_samples": []
+    },
+    "Crown": {
+      "samples": 196,
+      "before_open": 0,
+      "after_open": 4,
+      "open_samples": [
+        [
+          [
+            2.439,
+            29.27,
+            -2.17
+          ],
+          [
+            0,
+            0.2,
+            -1
+          ]
+        ],
+        [
+          [
+            2.439,
+            29.27,
+            -2.17
+          ],
+          [
+            0,
+            0.5,
+            -1
+          ]
+        ],
+        [
+          [
+            1.7615,
+            29.27,
+            -2.17
+          ],
+          [
+            0,
+            0.2,
+            -1
+          ]
+        ],
+        [
+          [
+            1.7615,
+            29.27,
+            -2.17
+          ],
+          [
+            0,
+            0.5,
+            -1
+          ]
+        ]
+      ]
+    }
+  },
+  "lookout": [
+    {
+      "slope": -0.18,
+      "hits": []
+    },
+    {
+      "slope": -0.08,
+      "hits": []
+    },
+    {
+      "slope": 0,
+      "hits": []
+    },
+    {
+      "slope": 0.07,
+      "hits": []
+    },
+    {
+      "slope": 0.15,
+      "hits": []
+    }
+  ],
+  "replacement": {
+    "KeepAccessUpperWalls": "KeepRoomOuterWindows",
+    "KeepAccessInnerWalls": "KeepRoomInnerWindows"
+  },
+  "routeHeadroom": {
+    "KeepAccessGalleryFlight": [
+      3.81,
+      "KeepAccessSpandrels"
+    ],
+    "KeepAccessMiddleFlight": [
+      4.07,
+      "KeepRoomCofferedCeilings"
+    ],
+    "KeepAccessCrownFlight": [
+      3.213,
+      "KeepAccessSpandrels"
+    ],
+    "NorthGate": [
+      3.235,
+      "KeepAccessGateJoinery"
+    ],
+    "GalleryApproach": [
+      2.51,
+      "KeepAccessHallSoffit"
+    ],
+    "LowerLanding": [
+      3.81,
+      "KeepRoomCofferedCeilings"
+    ],
+    "MiddleLanding": [
+      4.07,
+      "KeepRoomCofferedCeilings"
+    ],
+    "CrownLanding": [
+      3.24,
+      "KeepAccessCrownCeiling"
+    ],
+    "SouthLookout": [
+      3.24,
+      "KeepAccessCrownCeiling"
+    ],
+    "ReliefMap": [
+      3.24,
+      "KeepAccessCrownCeiling"
+    ]
+  },
+  "edgeRaysExcludingRoof": {
+    "Gallery": {
+      "samples": 1320,
+      "open": 0,
+      "intentionalLookout": 0,
+      "unintended": []
+    },
+    "Lower": {
+      "samples": 1320,
+      "open": 0,
+      "intentionalLookout": 0,
+      "unintended": []
+    },
+    "Middle": {
+      "samples": 1320,
+      "open": 0,
+      "intentionalLookout": 0,
+      "unintended": []
+    },
+    "Crown": {
+      "samples": 1320,
+      "open": 21,
+      "intentionalLookout": 21,
+      "unintended": []
+    }
+  },
+  "fbxMatchesManifest": true
+}

@@ -1,0 +1,13 @@
+CourtyardFarm (6.53, 5.46, 5.42) | 7076 triangles | 6 renderers
+TimberCottage (6.66, 5.39, 5.42) | 7296 triangles | 6 renderers
+PorchFarm (9.17, 5.42, 5.72) | 10216 triangles | 6 renderers
+DyeHouse (9.29, 5.32, 5.72) | 9036 triangles | 6 renderers
+ClothShop (8.13, 6.56, 6.43) | 9260 triangles | 5 renderers
+RowWorkshops (10.96, 5.18, 5.55) | 11728 triangles | 5 renderers
+TeaInn (13.82, 8.19, 6.47) | 16520 triangles | 6 renderers
+Forge (7.91, 5.74, 6.12) | 8816 triangles | 5 renderers
+Granary (6.63, 5.93, 5.56) | 8164 triangles | 6 renderers
+ProduceStall (4.00, 3.76, 3.38) | 2764 triangles | 5 renderers
+ProvisionStall (4.16, 4.33, 3.45) | 2484 triangles | 6 renderers
+CeramicsBooth (4.48, 4.36, 3.50) | 5052 triangles | 6 renderers
+TeaBooth (4.61, 4.35, 3.50) | 4364 triangles | 6 renderers

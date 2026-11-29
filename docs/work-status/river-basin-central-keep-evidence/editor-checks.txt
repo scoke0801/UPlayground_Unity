@@ -1,0 +1,7 @@
+Door and main hall: 665 samples
+Interior stair: 243 samples
+Upper gallery: 452 samples
+Entry apron floor delta 0.035 m
+Gallery railing 30/30; interior camera roof probes 4/4
+Missing mesh or material references 0; visual triangles 54880; colliders 90
+Probe failures 0

@@ -1,0 +1,3 @@
+KeepAccessGalleryFlight angle 27.54 (player limit 60)
+KeepAccessMiddleFlight angle 40.13 (player limit 60)
+KeepAccessCrownFlight angle 41.26 (player limit 60)

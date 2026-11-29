@@ -1,0 +1,8 @@
+Outer house count 29 mean peak height 4.52 m
+Middle house count 24 mean peak height 6.12 m
+Inner house count 9 mean peak height 6.99 m
+Updated housing parts 153, missing meshes/materials 0
+Matching production collider IDs and bounds 2074, unchanged True
+Existing building roof ray hits 62/62; pavilion 2/2
+Main keep, 2 courtyard pavilions and additional explorable outer house references verified
+Saved scene reopened, scene dirty False

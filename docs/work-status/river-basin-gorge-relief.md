@@ -2,6 +2,12 @@
 
 [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_GORGE_RELIEF_DESIGN.md) · [월드와 아트 위키](../wiki/world-art.md) · [강 유역 제작 상태](river-basin-world.md)
 
+## B3 현수교 LODGroup 중복 해소 · 2026-11-28
+
+- `WB_P04_Bridge_B3_Suspension` 루트와 중첩 FBX `현수교 렌더링`의 LODGroup이 같은 렌더러 18개를 등록해 `registered with more than one LODGroup` 경고가 났다. 프리팹에서 FBX 쪽 LODGroup을 제거하고(removed component), 루트의 전환값 0.145 / 0.055 / 0.006은 유지했다.
+- 씬을 다시 열었을 때와 Play 중 프리팹을 임시 생성했을 때 경고는 0건이었다. 프리팹을 FBX에서 새로 조립하면 자동 LODGroup이 다시 생기므로 같은 제거가 필요하다.
+- 사용자 테스트 대기: 거리별 LOD 전환 화면.
+
 ## 호수 마을 접근로와 낮은 능선 · 2026-11-23
 
 `GR-평지` 후속 제보는 “길이 너무 인위적이다”, “언덕들 예쁘지 않다. 인위적이다”이다. 전역 지도에서 길의 꺾임이 뚜렷했고, 표시 구간은 독립된 작은 단구들이 길 가까이에 반복되어 보였다. [수정 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_GORGE_RELIEF_DESIGN.md#호수-마을-접근로와-낮은-능선)

@@ -1,0 +1,1 @@
+Northern parapet faces removed 78 / 7530; ground/step probes: 5185, unchanged 4825, obstruction cleared 360; 21 opening floor probes pass, unchanged at local y=10.000.

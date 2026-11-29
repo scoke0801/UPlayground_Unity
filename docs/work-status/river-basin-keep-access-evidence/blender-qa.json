@@ -1,0 +1,120 @@
+{
+  "routes": [
+    {
+      "route": "KeepAccessGalleryFlight",
+      "minimum": [
+        3.81,
+        "KeepAccessSpandrels",
+        [
+          -3.45,
+          18.03,
+          4.65
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "route": "KeepAccessMiddleFlight",
+      "minimum": [
+        4.143,
+        "KeepAccessSpandrels",
+        [
+          -2.9,
+          22.667,
+          -3.252
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "route": "KeepAccessCrownFlight",
+      "minimum": [
+        3.213,
+        "KeepAccessSpandrels",
+        [
+          0.35,
+          23.597,
+          -3.084
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "route": "NorthGate",
+      "minimum": [
+        3.235,
+        "KeepAccessGateJoinery",
+        [
+          0.0,
+          10.03,
+          8.778
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "route": "GalleryApproach",
+      "minimum": [
+        2.51,
+        "KeepAccessHallSoffit",
+        [
+          6.3,
+          14.03,
+          3.45
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "route": "LowerLanding",
+      "minimum": [
+        3.81,
+        "KeepAccessSpandrels",
+        [
+          -4.55,
+          18.03,
+          4.65
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "route": "MiddleLanding",
+      "minimum": [
+        4.304,
+        "KeepAccessTiledRoofs",
+        [
+          -1.73,
+          22.75,
+          -4.45
+        ]
+      ],
+      "blocked": []
+    },
+    {
+      "route": "CrownLanding",
+      "minimum": [
+        3.24,
+        "KeepAccessCrownCeiling",
+        [
+          2.1,
+          27.75,
+          2.44
+        ]
+      ],
+      "blocked": []
+    }
+  ],
+  "materials": [
+    "KeepAtlas",
+    "KeepBrass",
+    "KeepCourtTrim",
+    "KeepCourtWood",
+    "KeepJade",
+    "KeepLacquer",
+    "KeepPaper"
+  ],
+  "missingUV": [],
+  "renderers": 28,
+  "triangles": 105822
+}

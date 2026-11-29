@@ -1,0 +1,81 @@
+{
+  "baseline": {
+    "lengthMeters": 1815.57556,
+    "minimumRadiusMeters": 2.82791734,
+    "minimumRadiusAtXZ": "(3215.99, 1744.01)",
+    "maximumGradeDegrees": 19.8382835,
+    "maximumGradeAtXZ": "(3293.91, 1927.37)",
+    "maximumCrossSlopeDegrees": 24.8898354,
+    "maximumCrossSlopeAtXZ": "(3289.00, 1920.72)",
+    "terrainHoles": 0,
+    "capsuleContacts": 8,
+    "contactObjects": {
+      "성채 오르막 방향 나무 표지": "(1906.43, 60.47, 1990.57)"
+    },
+    "samples": 47242
+  },
+  "candidates": [
+    {
+      "bendOffsetMeters": -10,
+      "lengthMeters": 1733.43176,
+      "minimumRadiusMeters": 25.8430176,
+      "minimumRadiusAtXZ": "(3217.57, 1762.23)",
+      "maximumGradeDegrees": 20.6812229,
+      "maximumGradeAtXZ": "(3030.68, 1911.75)",
+      "maximumCrossSlopeDegrees": 20.11714,
+      "maximumCrossSlopeAtXZ": "(2041.95, 1936.70)",
+      "terrainHoles": 0,
+      "capsuleContacts": 0,
+      "contactObjects": {},
+      "samples": 45084
+    },
+    {
+      "bendOffsetMeters": 0,
+      "lengthMeters": 1741.91272,
+      "minimumRadiusMeters": 25.8451672,
+      "minimumRadiusAtXZ": "(3217.58, 1762.23)",
+      "maximumGradeDegrees": 20.1041985,
+      "maximumGradeAtXZ": "(3033.94, 1915.26)",
+      "maximumCrossSlopeDegrees": 20.116497,
+      "maximumCrossSlopeAtXZ": "(2041.95, 1936.70)",
+      "terrainHoles": 0,
+      "capsuleContacts": 0,
+      "contactObjects": {},
+      "samples": 45305
+    },
+    {
+      "bendOffsetMeters": 10,
+      "lengthMeters": 1752.257,
+      "minimumRadiusMeters": 24.2053928,
+      "minimumRadiusAtXZ": "(3035.89, 1928.52)",
+      "maximumGradeDegrees": 19.9497,
+      "maximumGradeAtXZ": "(3024.93, 1932.38)",
+      "maximumCrossSlopeDegrees": 20.116497,
+      "maximumCrossSlopeAtXZ": "(2041.94, 1936.71)",
+      "terrainHoles": 0,
+      "capsuleContacts": 0,
+      "contactObjects": {},
+      "samples": 45578
+    }
+  ],
+  "selectedCandidate": 1,
+  "mesh": {
+    "triangles": 83616,
+    "minimumTriangleGroundClearanceMeters": 0.0499076843,
+    "maximumTriangleGroundClearanceMeters": 0.07056427
+  },
+  "terrainCollider": {
+    "tested": 45305,
+    "missing": 0,
+    "maximumHeightMismatchMeters": 0.0000176988542
+  },
+  "existingNavMesh": {
+    "baselineSupported": 11,
+    "baselineSamples": 49,
+    "savedSupported": 11,
+    "savedSamples": 48,
+    "bidirectionalNeighborQueries": 20,
+    "bidirectionalNeighborComplete": 20
+  },
+  "shaderDiagnosticCount": 0
+}

@@ -1,0 +1,73 @@
+﻿{
+  "path": "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity",
+  "isDirty": false,
+  "terrain": "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_4_1_StarterRidge.asset",
+  "terrainCollider": true,
+  "road": "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStarterCoastRoad.asset",
+  "nav": "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStarterRidgeNav.asset",
+  "terrainChecks": {
+    "heightSamples": 34889,
+    "x": [
+      2166,
+      2497
+    ],
+    "z": [
+      810,
+      950
+    ],
+    "rise": 30.47061,
+    "edges": 0,
+    "protectedCount": 0,
+    "alphaDiff": 367,
+    "alphaProtected": 0,
+    "columns": 161,
+    "metricMin": 61.5224838,
+    "minimumRise": 7.251417,
+    "weak": 0,
+    "cutoffEmbed": 18.0467644,
+    "coastCutVertices": 10,
+    "newColliderInRoutes": 0,
+    "offTerrain": 0,
+    "decor": 40
+  },
+  "navigationChecks": {
+    "old": {
+      "below": 205,
+      "worst": 20.7797852,
+      "routes": [
+        "0 -> 1 True/True PathComplete",
+        "1 -> 2 True/True PathComplete",
+        "2 -> 0 True/True PathComplete",
+        "0 -> 3 True/True PathComplete",
+        "3 -> 0 True/True PathComplete",
+        "4 -> 5 True/True PathComplete",
+        "5 -> 4 True/True PathComplete",
+        "2 -> 4 True/True PathComplete"
+      ]
+    },
+    "next": {
+      "below": 0,
+      "worst": 0,
+      "routes": [
+        "0 -> 1 True/True PathComplete",
+        "1 -> 2 True/True PathComplete",
+        "2 -> 0 True/True PathComplete",
+        "0 -> 3 True/True PathComplete",
+        "3 -> 0 True/True PathComplete",
+        "4 -> 5 True/True PathComplete",
+        "5 -> 4 True/True PathComplete",
+        "2 -> 4 True/True PathComplete"
+      ]
+    },
+    "bridgeA": "(1599.59, 48.00, 1646.89)",
+    "bridgeB": "(1645.05, 48.00, 1592.35)"
+  },
+  "navigationPoints": {
+    "0": "우물",
+    "1": "북서 길목 주민",
+    "2": "첫 전투 지점",
+    "3": "물가 작업길 보행면",
+    "4": "B3 교량 서쪽",
+    "5": "B3 교량 동쪽"
+  }
+}

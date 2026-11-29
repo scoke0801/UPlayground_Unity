@@ -12,7 +12,7 @@ namespace UPlayGround.Manager
     /// 미니맵 HUD가 숨겨져 있어도 기록이 이어져야 하므로 UI가 아닌 매니저가 기록한다.
     /// </summary>
     public sealed class MapExplorationManager : BaseManager<MapExplorationManager>, IManager, IUpdatableManager,
-        ISaveable, IUIMapExplorationService
+        ISaveable, IUIMapExplorationService, IMapSurveyService
     {
         private const string MapConfigDatabaseKey = "MapConfigDatabase";
         private const string WorldKeyPrefix = "world:";
@@ -159,12 +159,20 @@ namespace UPlayGround.Manager
             layer.Upload();
         }
 
+        bool IMapSurveyService.TryReadSurvey(out bool newlyRevealed)
+            => TryRevealCurrentMap(out _, out newlyRevealed);
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         /// <summary>
         /// 치트: 지금 있는 지도의 촬영 범위를 모두 탐험한 것으로 기록한다. 실제 기록이라 저장에도 남는다.
         /// </summary>
         public bool TryRevealCurrentMap(out string failureReason)
+            => TryRevealCurrentMap(out failureReason, out _);
+#endif
+
+        private bool TryRevealCurrentMap(out string failureReason, out bool newlyRevealed)
         {
+            newlyRevealed = false;
             MapFogSettingsSO settings = _database != null ? _database.FogSettings : null;
             if (settings == null)
             {
@@ -196,7 +204,8 @@ namespace UPlayGround.Manager
 
             ExplorationGrid grid = GetOrCreateGrid(key, settings, GetMapLongSide(_recordConfig));
             RectInt window = MapFogLayer.CalculateWindow(_recordConfig, grid.CellSize);
-            if (grid.RevealRect(window) && _layers.TryGetValue(key, out MapFogLayer layer))
+            newlyRevealed = grid.RevealRect(window);
+            if (newlyRevealed && _layers.TryGetValue(key, out MapFogLayer layer))
             {
                 layer.Paint(window);
                 layer.Upload();
@@ -205,7 +214,6 @@ namespace UPlayGround.Manager
             failureReason = null;
             return true;
         }
-#endif
 
         // ── UI 조회 ────────────────────────────────────────────────
 

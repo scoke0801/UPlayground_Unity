@@ -1,0 +1,87 @@
+// 설아 하늘 사격(화살비) 클립 합성기 (MCP execute_code 본문, 첫 세 줄 주석 제외 그대로 실행). 2026-11-28, 사용자 채택 "F 채택 / 당긴 자세 +0.3초".
+// 원본: RPG Bow_Attack_A_1_All(측면 자세 → 만작 → 해제 → 오른손 팔로스루) 한 개. 만작 유지 원본 1.00~1.17초를 1.00~1.47초로 늘려 +0.3초. 절차 저작은
+// 척추 측굴(조준 상향 52°)·해제 오른손 손가락 열림·시위 본 위치 커브뿐이다. 측굴은 Transform 회전 후 HumanPose로 읽어 근육 커브로 굽는다(왕복 무손실 확인).
+var outPath="Assets/07.Animations/Player/UltimateRedesign/SeolA_SkyShot.anim";
+var refClip=AssetDatabase.LoadAssetAtPath<AnimationClip>("Assets/07.Animations/Player/UltimateRedesign/SeolA_GripRevision.anim");
+System.Func<string,AnimationClip> load=p=>{foreach(var a in AssetDatabase.LoadAllAssetsAtPath(p))if(a is AnimationClip&&!a.name.StartsWith("__"))return (AnimationClip)a;return null;};
+var S=load("Assets/ExternalAssets/AnimationOnly/RPG_Animations_Pack/FBX_Animations/Bow/Attack A/Bow_Attack_A_1_All.fbx");
+const float FPS=30f; float LEN=S.length+0.3f; const float RELEASE=1.4667f; // 원본 해제 1.1667(오른손 속도 급증 직전) + 0.3
+const float TILT=52f; float tIn0=0.55f,tIn1=1.10f,tOut0=1.95f,tOut1=2.55f;
+float[] mo={0f,1.00f,1.4667f,LEN}; float[] ms={0f,1.00f,1.1667f,S.length};
+System.Func<float[],float[],float,float> pw=(xo,xs,t)=>{if(t<=xo[0])return xs[0];for(int i=1;i<xo.Length;i++)if(t<=xo[i]){float u=(t-xo[i-1])/(xo[i]-xo[i-1]);return Mathf.Lerp(xs[i-1],xs[i],u);}return xs[xs.Length-1];};
+System.Func<float,float,float,float> ramp=(a,b,t)=>{float u=Mathf.Clamp01((t-a)/(b-a));return u*u*(3f-2f*u);};
+var prefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_SeolA.prefab");
+var go=(GameObject)UnityEngine.Object.Instantiate(prefab);go.hideFlags=HideFlags.HideAndDontSave;
+var log=new System.Text.StringBuilder();
+try{
+var anim=go.GetComponent<Animator>();anim.enabled=false;
+var handler=new HumanPoseHandler(anim.avatar,anim.transform);
+int M=HumanTrait.MuscleCount;
+var spine=anim.GetBoneTransform(HumanBodyBones.Spine);var chest=anim.GetBoneTransform(HumanBodyBones.Chest);var neck=anim.GetBoneTransform(HumanBodyBones.Neck);
+var rh=anim.GetBoneTransform(HumanBodyBones.RightHand);var lh=anim.GetBoneTransform(HumanBodyBones.LeftHand);var finger=anim.GetBoneTransform(HumanBodyBones.RightMiddleProximal);
+var bow=go.transform.Find("Weapon/Bow");var pc=bow.GetComponent<UnityEngine.Animations.ParentConstraint>();pc.enabled=false;
+var stringBone=bow.Find("Skeleton_P09_Bow/Bow_Root/String");var rest=stringBone.localPosition;
+var stringPath=AnimationUtility.CalculateTransformPath(stringBone,go.transform);
+System.Action placeBow=()=>{var h=pc.GetSource(0).sourceTransform;bow.position=h.TransformPoint(pc.GetTranslationOffset(0));bow.rotation=h.rotation*Quaternion.Euler(pc.GetRotationOffset(0));};
+var axis=Vector3.right; // 원본 조준 수평 방향 +Z 기준 측굴 축
+var isRightFinger=new bool[M];
+for(int i=0;i<M;i++){var n=HumanTrait.MuscleName[i];isRightFinger[i]=n.StartsWith("Right ")&&(n.Contains("Thumb")||n.Contains("Index")||n.Contains("Middle")||n.Contains("Ring")||n.Contains("Little"));}
+int N=Mathf.RoundToInt(LEN*FPS)+1;
+var poses=new HumanPose[N];var fingerLocal=new Vector3[N];var fd=new float[N];
+for(int f=0;f<N;f++){float t=Mathf.Min(f/FPS,LEN);
+ go.transform.position=Vector3.zero;go.transform.rotation=Quaternion.identity;stringBone.localPosition=rest;
+ S.SampleAnimation(go,Mathf.Clamp(pw(mo,ms,t),0f,S.length));
+ float w=ramp(tIn0,tIn1,t)*(1f-ramp(tOut0,tOut1,t));float a=-TILT*w;
+ spine.rotation=Quaternion.AngleAxis(a*0.45f,axis)*spine.rotation;
+ chest.rotation=Quaternion.AngleAxis(a*0.55f,axis)*chest.rotation;
+ neck.rotation=Quaternion.AngleAxis(-a*0.25f,axis)*neck.rotation;
+ var hp=new HumanPose();handler.GetHumanPose(ref hp);poses[f]=hp;
+}
+// 해제 순간 오른손 손가락 열림(해제~+0.05초 열림, 1.75초까지 유지, 2.00초까지 원본 복귀)
+for(int i=0;i<M;i++){var n=HumanTrait.MuscleName[i];if(!isRightFinger[i]||!n.Contains("Stretched"))continue;
+ for(int f=0;f<N;f++){float t=f/FPS;float w=ramp(RELEASE,RELEASE+0.05f,t)*(1f-ramp(1.75f,2.00f,t));if(w>0)poses[f].muscles[i]=Mathf.Lerp(poses[f].muscles[i],0.85f,w);}}
+// 최종 포즈로 손가락-시위 관계 측정
+System.Action<int> apply=f=>{go.transform.position=Vector3.zero;go.transform.rotation=Quaternion.identity;var p=poses[f];handler.SetHumanPose(ref p);placeBow();};
+for(int f=0;f<N;f++){apply(f);fingerLocal[f]=stringBone.parent.InverseTransformPoint(finger.position);fd[f]=Vector3.Distance(fingerLocal[f],rest);}
+// 시위 결합: 0.40~1.00초에서 손가락이 시위에 가장 가까운 프레임(화살 걸기) → 0.10초 동안 결합 → 해제까지 손가락 추종 → 감쇠 반동
+int engageF=Mathf.RoundToInt(0.40f*FPS);for(int f=engageF;f<=Mathf.RoundToInt(1.00f*FPS);f++)if(fd[f]<fd[engageF])engageF=f;
+int relF=Mathf.RoundToInt(RELEASE*FPS);
+var sx=new float[N];var sy=new float[N];var sz=new float[N];Vector3 relOff=Vector3.zero;
+for(int f=0;f<N;f++){Vector3 pos=rest;
+ if(f>=engageF&&f<relF){float e=ramp(engageF/FPS,engageF/FPS+0.10f,f/FPS);var d=Vector3.ClampMagnitude(fingerLocal[f]-rest,0.85f);pos=rest+d*e;relOff=pos-rest;}
+ else if(f>=relF){float tt=(f-relF)/FPS;pos=rest+relOff*Mathf.Exp(-tt*32f)*Mathf.Cos(tt*65f);}
+ sx[f]=pos.x;sy[f]=pos.y;sz[f]=pos.z;}
+log.Append("engage=").Append((engageF/FPS).ToString("F3")).Append(" fd=").Append(fd[engageF].ToString("F3")).Append(" pullAtRelease=").Append(fd[relF-1].ToString("F3")).Append("; ");
+// 커브 이름 대응(손가락 근육은 "RightHand.Index.1 Stretched" 형식)
+var props=new System.Collections.Generic.HashSet<string>();foreach(var b in AnimationUtility.GetCurveBindings(refClip))props.Add(b.propertyName);
+var rx=new System.Text.RegularExpressions.Regex("^(Left|Right) (Thumb|Index|Middle|Ring|Little) (1|2|3|Spread)( Stretched)?$");
+var names=new string[M];var missList=new System.Text.StringBuilder();
+for(int i=0;i<M;i++){var n=HumanTrait.MuscleName[i];var m=rx.Match(n);if(m.Success)n=m.Groups[1].Value+"Hand."+m.Groups[2].Value+"."+m.Groups[3].Value+m.Groups[4].Value;names[i]=n;if(!props.Contains(n))missList.Append(n).Append(",");}
+if(missList.Length>0)log.Append("refMissing(무시: 참조 클립에 없는 근육)=").Append(missList).Append("; ");
+var clip=new AnimationClip();clip.frameRate=FPS;
+var curves=new System.Collections.Generic.List<AnimationCurve>();var binds=new System.Collections.Generic.List<EditorCurveBinding>();
+System.Action<string,System.Type,string,System.Func<int,float>> add=(path,type,name,val)=>{var keys=new Keyframe[N];for(int f=0;f<N;f++)keys[f]=new Keyframe(Mathf.Min(f/FPS,LEN),val(f));var c=new AnimationCurve(keys);for(int f=0;f<N;f++)c.SmoothTangents(f,0f);curves.Add(c);binds.Add(EditorCurveBinding.FloatCurve(path,type,name));};
+for(int f=1;f<N;f++){var qa=poses[f-1].bodyRotation;var qb=poses[f].bodyRotation;if(Quaternion.Dot(qa,qb)<0)poses[f].bodyRotation=new Quaternion(-qb.x,-qb.y,-qb.z,-qb.w);}
+add("",typeof(Animator),"RootT.x",f=>poses[f].bodyPosition.x);add("",typeof(Animator),"RootT.y",f=>poses[f].bodyPosition.y);add("",typeof(Animator),"RootT.z",f=>poses[f].bodyPosition.z);
+add("",typeof(Animator),"RootQ.x",f=>poses[f].bodyRotation.x);add("",typeof(Animator),"RootQ.y",f=>poses[f].bodyRotation.y);add("",typeof(Animator),"RootQ.z",f=>poses[f].bodyRotation.z);add("",typeof(Animator),"RootQ.w",f=>poses[f].bodyRotation.w);
+for(int i=0;i<M;i++){int ii=i;add("",typeof(Animator),names[i],f=>poses[f].muscles[ii]);}
+add(stringPath,typeof(Transform),"m_LocalPosition.x",f=>sx[f]);add(stringPath,typeof(Transform),"m_LocalPosition.y",f=>sy[f]);add(stringPath,typeof(Transform),"m_LocalPosition.z",f=>sz[f]);
+AnimationUtility.SetEditorCurves(clip,binds.ToArray(),curves.ToArray());
+// 루트: 원본처럼 원래 방향 유지(측면 자세를 몸 방향으로 정렬하면 조준이 약 80° 돌아간다). 회전·높이·XZ는 포즈에 굽는다(제자리 동작).
+var st=AnimationUtility.GetAnimationClipSettings(refClip);st.startTime=0;st.stopTime=LEN;st.loopTime=false;
+st.loopBlendOrientation=true;st.keepOriginalOrientation=true;st.loopBlendPositionY=true;st.keepOriginalPositionY=true;st.loopBlendPositionXZ=true;st.keepOriginalPositionXZ=true;st.heightFromFeet=false;
+AnimationUtility.SetAnimationClipSettings(clip,st);
+var existing=AssetDatabase.LoadAssetAtPath<AnimationClip>(outPath);
+if(existing!=null){clip.name=existing.name;EditorUtility.CopySerialized(clip,existing);EditorUtility.SetDirty(existing);AssetDatabase.SaveAssets();}else{clip.name="SeolA_SkyShot";AssetDatabase.CreateAsset(clip,outPath);}
+// 검사: 저장 클립 재샘플 — 해제 순간 조준 피치/방향, 손 속도 최고, 골반 왕복 편차, 시위 커브 존재
+var saved=AssetDatabase.LoadAssetAtPath<AnimationClip>(outPath);float maxDev=0;Vector3 prevH=Vector3.zero;float peakSp=0,peakT=0;var hips=anim.GetBoneTransform(HumanBodyBones.Hips);
+float relPitch=0,relYaw=0;
+for(int f=0;f<N;f++){apply(f);var hA=hips.position;go.transform.position=Vector3.zero;go.transform.rotation=Quaternion.identity;saved.SampleAnimation(go,Mathf.Min(f/FPS,LEN));maxDev=Mathf.Max(maxDev,(hA-hips.position).magnitude);
+ var hp2=rh.position;if(f>0){float sp=(hp2-prevH).magnitude*FPS;float t=f/FPS;if(t>1.2f&&t<1.8f&&sp>peakSp){peakSp=sp;peakT=t;}}prevH=hp2;
+ if(f==relF-1){var av=(lh.position-rh.position).normalized;relPitch=Mathf.Asin(av.y)*Mathf.Rad2Deg;relYaw=Mathf.Atan2(av.x,av.z)*Mathf.Rad2Deg;}}
+log.Append("saved len=").Append(saved.length.ToString("F3")).Append(" curves=").Append(AnimationUtility.GetCurveBindings(saved).Length).Append(" roundTripHipsDevMax=").Append(maxDev.ToString("F4"))
+ .Append(" aimAtRelease pitch=").Append(relPitch.ToString("F1")).Append(" yaw=").Append(relYaw.ToString("F1")).Append(" handPeak=").Append(peakSp.ToString("F1")).Append("m/s@").Append(peakT.ToString("F3"))
+ .Append(" guid=").Append(AssetDatabase.AssetPathToGUID(outPath));
+handler.Dispose();
+}finally{UnityEngine.Object.DestroyImmediate(go);}
+return log.ToString();

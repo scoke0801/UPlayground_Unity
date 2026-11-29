@@ -1,0 +1,119 @@
+// 설아(Bow) 궁극기 후보 연속 영상 프레임 렌더. Unity MCP execute_code(codedom)에 본문으로 전달한다. 자동 실행 코드가 아니다.
+// 실제 PlayerModel_SeolA + Bow(ParentConstraint 오프셋 매 프레임 수동 적용, WeaponGripOffsetEvent 미적용).
+// 프리팹 루트는 비활성 저장이라 루트를 활성화하지 않고, 루트를 제외한 조상 activeSelf로 표시 렌더러를 고른다.
+// 시위: 클립에 String 커브가 있으면(현재본 Z) 그대로 쓴다. 구매 원본은 메모리 안에서만 근사하고 클립에 저장하지 않는다.
+//   오른손 중지 근위지골이 정지 시위 0.15m 안에 오면 결합 → 손가락을 따라감(최대 0.85m)
+//   → 결합 중 당김 0.2m 초과 상태에서 오른손 속도 1.5m/s 초과(손을 놓고 튀는 순간) 또는 당김 최대치에서 0.03m 감소 시 해제 → 감쇠 반동.
+// 측굴 레이어(job[2] 각도, 0이면 원본): 조준 수평(+Z) 기준 축으로 Spine .45 / Chest .55 누적 회전, Neck -.25 되돌림.
+//   가중치 job[3..6] = 진입 시작·완료, 복귀 시작·완료(초), smoothstep. 후보 F 원본 → 런타임/클립 반영 여부는 사용자 판정 뒤 결정.
+// 표시: 1m 바닥선, 전방(+Z) 6m 빨간 원, 시위 결합 중 활 조준선(노랑, 오른손→왼손 방향 4m).
+// 후보 G(A_3_Start→A_3_Aim 0.3초→A_3_End 연결, 측굴 27°)는 이 본문을 변형해 렌더했다: 시간대별로 세 클립을 골라 샘플하고,
+//   speed 규칙이 Start의 당기는 손을 해제로 오인해 해제를 1.333초로 고정했다(output/.../render_log.txt 참조).
+// 30fps, 720x720, 정면 우측 3/4 고정 카메라. FX·KCC·MotionWarp·컷인 미실행. 결과 PNG → ffmpeg로 mp4.
+var outRoot = "output/ultimate-redesign/seola-candidates/";
+var src = "Assets/ExternalAssets/AnimationOnly/RPG_Animations_Pack/FBX_Animations/Bow/";
+var jobs = new System.Collections.Generic.List<string[]> {
+  // 이름, 클립, 측굴각, 진입0, 진입1, 복귀0, 복귀1, 카메라중심z(빈칸=골반경로 자동), 해제규칙(speed=손 속도 급증 포함 / peak=당김 최대치 감소만. 연사 클립은 당기는 손도 빨라 peak)
+  new[]{"A_Skill8", src+"Skill/Bow_Skill_8.fbx", "0","0","0","0","0","","peak"},
+  new[]{"B_Skill6", src+"Skill/Bow_Skill_6.fbx", "0","0","0","0","0","","peak"},
+  new[]{"C_Skill2", src+"Skill/Bow_Skill_2.fbx", "0","0","0","0","0","","peak"},
+  new[]{"D_AttackA1All", src+"Attack A/Bow_Attack_A_1_All.fbx", "0","0","0","0","0","0.4","speed"},
+  new[]{"F_AttackA1All_SkyTilt", src+"Attack A/Bow_Attack_A_1_All.fbx", "52","0.55","1.10","1.65","2.25","0.4","speed"},
+  new[]{"Z_Current", "Assets/07.Animations/Player/UltimateRedesign/SeolA_GripRevision.anim", "0","0","0","0","0","","peak"},
+};
+var only = "A_Skill8,B_Skill6,C_Skill2,F_AttackA1All_SkyTilt"; // 빈 문자열이면 전체
+var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_SeolA.prefab");
+var unlit = Shader.Find("Universal Render Pipeline/Unlit");
+System.Func<Color, Material> mk = (col) => { var m = new Material(unlit); m.SetColor("_BaseColor", col); return m; };
+var matLine = mk(new Color(0.35f, 0.35f, 0.38f)); var matTarget = mk(new Color(0.9f, 0.15f, 0.1f)); var matAim = mk(new Color(1f, 0.85f, 0.1f)); var matGround = mk(new Color(0.72f, 0.74f, 0.76f));
+var cubeGo = GameObject.CreatePrimitive(PrimitiveType.Cube); var cube = cubeGo.GetComponent<MeshFilter>().sharedMesh; UnityEngine.Object.DestroyImmediate(cubeGo);
+var log = new System.Text.StringBuilder();
+var pru = new PreviewRenderUtility();
+var go = (GameObject)UnityEngine.Object.Instantiate(prefab);
+var baked = new System.Collections.Generic.Dictionary<SkinnedMeshRenderer, Mesh>();
+var inv = System.Globalization.CultureInfo.InvariantCulture;
+try {
+  var an = go.GetComponent<Animator>(); an.enabled = false;
+  var bow = go.transform.Find("Weapon/Bow"); var pc = bow.GetComponent<UnityEngine.Animations.ParentConstraint>(); pc.enabled = false;
+  var stringBone = bow.Find("Skeleton_P09_Bow/Bow_Root/String"); var restLocal = stringBone.localPosition;
+  var finger = an.GetBoneTransform(HumanBodyBones.RightMiddleProximal);
+  var rh = an.GetBoneTransform(HumanBodyBones.RightHand); var lh = an.GetBoneTransform(HumanBodyBones.LeftHand); var hips = an.GetBoneTransform(HumanBodyBones.Hips);
+  var spine = an.GetBoneTransform(HumanBodyBones.Spine); var chest = an.GetBoneTransform(HumanBodyBones.Chest); var neck = an.GetBoneTransform(HumanBodyBones.Neck); // UpperChest 없음
+  var smrs = new System.Collections.Generic.List<SkinnedMeshRenderer>();
+  foreach (var r in go.GetComponentsInChildren<SkinnedMeshRenderer>(true)) { var vis = r.enabled; var tr = r.transform; while (vis && tr != null && tr != go.transform) { vis = tr.gameObject.activeSelf; tr = tr.parent; } if (vis) smrs.Add(r); }
+  var stringPath = AnimationUtility.CalculateTransformPath(stringBone, go.transform);
+  pru.camera.fieldOfView = 40; pru.camera.nearClipPlane = 0.05f; pru.camera.farClipPlane = 100; pru.camera.clearFlags = CameraClearFlags.SolidColor; pru.camera.backgroundColor = new Color(0.16f, 0.17f, 0.19f);
+  pru.lights[0].intensity = 1.2f; pru.lights[0].transform.rotation = Quaternion.Euler(45, -30, 0); pru.lights[1].intensity = 0.6f; pru.ambientColor = new Color(0.45f, 0.45f, 0.5f);
+  var axis = Vector3.Cross(Vector3.up, Vector3.forward).normalized;
+  foreach (var job in jobs) {
+    if (only.Length > 0 && ("," + only + ",").IndexOf("," + job[0] + ",") < 0) continue;
+    float tilt = float.Parse(job[2], inv), in0 = float.Parse(job[3], inv), in1 = float.Parse(job[4], inv), out0 = float.Parse(job[5], inv), out1 = float.Parse(job[6], inv);
+    AnimationClip clip = null;
+    foreach (var o in AssetDatabase.LoadAllAssetsAtPath(job[1])) { var c = o as AnimationClip; if (c != null && !c.name.StartsWith("__preview")) clip = c; }
+    bool clipHasString = false; foreach (var b in AnimationUtility.GetCurveBindings(clip)) if (b.path == stringPath) clipHasString = true;
+    var dir = outRoot + job[0] + "/"; System.IO.Directory.CreateDirectory(dir); // 같은 이름 프레임을 덮어쓴다(길이 변경 시 폴더를 비우고 실행)
+    int n = Mathf.CeilToInt(clip.length * 30f);
+    Vector3 center; float radius;
+    if (job[7].Length > 0) { center = new Vector3(0, 1.1f, float.Parse(job[7], inv)); radius = 1.9f; }
+    else {
+      Bounds bb = new Bounds(new Vector3(0, 1, 0), Vector3.one);
+      for (int i = 0; i <= n; i++) { go.transform.position = Vector3.zero; go.transform.rotation = Quaternion.identity; clip.SampleAnimation(go, Mathf.Min(i / 30f, clip.length)); bb.Encapsulate(hips.position); bb.Encapsulate(hips.position + Vector3.up * 1.2f); }
+      center = bb.center; radius = Mathf.Max(bb.extents.z, bb.extents.y, 1.2f) + 0.4f;
+    }
+    var camDir = new Vector3(0.75f, 0.2f, 0.62f).normalized;
+    pru.camera.transform.position = center + camDir * (radius / Mathf.Tan(pru.camera.fieldOfView * 0.5f * Mathf.Deg2Rad));
+    pru.camera.transform.LookAt(center);
+    bool engaged = false; Vector3 releaseOffset = Vector3.zero; int releaseFrame = -999; float maxPull = 0; Vector3 prevRh = Vector3.zero;
+    var events = new System.Text.StringBuilder();
+    for (int i = 0; i <= n; i++) {
+      float t = Mathf.Min(i / 30f, clip.length);
+      go.transform.position = Vector3.zero; go.transform.rotation = Quaternion.identity;
+      stringBone.localPosition = restLocal;
+      clip.SampleAnimation(go, t);
+      if (tilt != 0) {
+        float w = t < in0 ? 0 : t < in1 ? Mathf.SmoothStep(0, 1, (t - in0) / (in1 - in0)) : t < out0 ? 1 : t < out1 ? 1 - Mathf.SmoothStep(0, 1, (t - out0) / (out1 - out0)) : 0;
+        float a = -tilt * w;
+        spine.rotation = Quaternion.AngleAxis(a * 0.45f, axis) * spine.rotation;
+        chest.rotation = Quaternion.AngleAxis(a * 0.55f, axis) * chest.rotation;
+        neck.rotation = Quaternion.AngleAxis(-a * 0.25f, axis) * neck.rotation;
+      }
+      var h = pc.GetSource(0).sourceTransform; bow.position = h.TransformPoint(pc.GetTranslationOffset(0)); bow.rotation = h.rotation * Quaternion.Euler(pc.GetRotationOffset(0));
+      float rhV = i > 0 ? (rh.position - prevRh).magnitude * 30f : 0; prevRh = rh.position;
+      if (!clipHasString) {
+        var restWorld = stringBone.parent.TransformPoint(restLocal);
+        var fLocal = stringBone.parent.InverseTransformPoint(finger.position);
+        float fd = Vector3.Distance(finger.position, restWorld);
+        if (!engaged && fd < 0.15f && i - releaseFrame > 3) { engaged = true; maxPull = 0; events.Append("engage " + t.ToString("F2") + "; "); }
+        if (engaged) {
+          bool rel = (job[8] == "speed" && fd > 0.2f && rhV > 1.5f) || (maxPull > 0.45f && fd < maxPull - 0.03f);
+          if (rel) { engaged = false; releaseFrame = i; var av = (lh.position - rh.position).normalized; events.Append("release " + t.ToString("F2") + " pull" + maxPull.ToString("F2") + " aimPitch" + (Mathf.Asin(av.y) * Mathf.Rad2Deg).ToString("F0") + "; "); }
+          else maxPull = Mathf.Max(maxPull, fd);
+        }
+        if (engaged) { var d = fLocal - restLocal; d = Vector3.ClampMagnitude(d, 0.85f); stringBone.localPosition = restLocal + d; releaseOffset = d; }
+        else if (i - releaseFrame < 30) { var tt = (i - releaseFrame) / 30f; stringBone.localPosition = restLocal + releaseOffset * Mathf.Exp(-tt * 32f) * Mathf.Cos(tt * 65f); }
+      } else { engaged = Vector3.Distance(stringBone.position, stringBone.parent.TransformPoint(restLocal)) > 0.1f; }
+      pru.DrawMesh(cube, Matrix4x4.TRS(new Vector3(0, -0.01f, 0), Quaternion.identity, new Vector3(30, 0.01f, 30)), matGround, 0);
+      for (int k = -12; k <= 12; k++) { pru.DrawMesh(cube, Matrix4x4.TRS(new Vector3(k, 0.001f, 0), Quaternion.identity, new Vector3(0.015f, 0.002f, 24)), matLine, 0); pru.DrawMesh(cube, Matrix4x4.TRS(new Vector3(0, 0.001f, k), Quaternion.identity, new Vector3(24, 0.002f, 0.015f)), matLine, 0); }
+      for (int k = 0; k < 24; k++) { float aa = k * 15f * Mathf.Deg2Rad; var p = new Vector3(Mathf.Sin(aa) * 0.6f, 0.01f, 6 + Mathf.Cos(aa) * 0.6f); pru.DrawMesh(cube, Matrix4x4.TRS(p, Quaternion.Euler(0, k * 15f, 0), new Vector3(0.18f, 0.02f, 0.05f)), matTarget, 0); }
+      if (engaged) { var aim = (lh.position - rh.position).normalized; var mid = lh.position + aim * 2f; pru.DrawMesh(cube, Matrix4x4.TRS(mid, Quaternion.LookRotation(aim), new Vector3(0.02f, 0.02f, 4f)), matAim, 0); }
+      foreach (var r in smrs) {
+        Mesh m; if (!baked.TryGetValue(r, out m)) { m = new Mesh(); baked[r] = m; }
+        r.BakeMesh(m, true);
+        var mats = r.sharedMaterials;
+        for (int s = 0; s < m.subMeshCount && s < mats.Length; s++) if (mats[s] != null) pru.DrawMesh(m, Matrix4x4.TRS(r.transform.position, r.transform.rotation, Vector3.one), mats[s], s);
+      }
+      pru.BeginPreview(new Rect(0, 0, 720, 720), GUIStyle.none);
+      pru.Render(true, true);
+      var rt = (RenderTexture)pru.EndPreview();
+      var prev = RenderTexture.active; RenderTexture.active = rt;
+      var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false); tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0); tex.Apply();
+      RenderTexture.active = prev;
+      System.IO.File.WriteAllBytes(dir + "f_" + i.ToString("D4") + ".png", tex.EncodeToPNG()); UnityEngine.Object.DestroyImmediate(tex);
+    }
+    log.Append(job[0] + " len=" + clip.length.ToString("F3") + " frames=" + (n + 1) + " tilt=" + tilt + " clipString=" + clipHasString + " " + events + "\n");
+  }
+} finally {
+  UnityEngine.Object.DestroyImmediate(go); pru.Cleanup(); foreach (var m in baked.Values) UnityEngine.Object.DestroyImmediate(m);
+}
+System.IO.File.AppendAllText(outRoot + "render_log.txt", log.ToString());
+return log.ToString();

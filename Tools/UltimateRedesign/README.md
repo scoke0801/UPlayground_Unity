@@ -8,6 +8,10 @@
 
 무기 모션 세트 복제·교체 시에는 [전투 저작 지침 6.2](../../Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md#62-런타임-운동-데이터-연결재베이크)의 MotionImpact 연결·전체 재베이크·빌드 전 검증도 수행한다. MotionWarp 통과만으로 다른 빌드 검증까지 통과했다고 판정하지 않는다.
 
+## 캐릭터별 재제작(2026-11-25~)
+
+[캐릭터별 진행](../../docs/work-status/weapon-signature/PER_CHARACTER_REBUILD.md)이 정본이다. `BuildReineLeapThrow.cs.txt`(레이네)와 `BuildSeolASkyShot.cs.txt`(설아 하늘 사격)는 클립 합성기이고, `RenderSeolACandidates.cs.txt`는 설아 후보 연속 영상 렌더러다. 합성기를 다시 실행하면 같은 GUID의 클립을 덮어쓰므로 상태 문서의 백업 경로를 먼저 확인한다.
+
 ## 손·무기 결합과 FX 후속 수정
 
 FX 추가 수정 순서: `RefineWindImpactFx.cs.txt` → `FinalizeWindMaterial.cs.txt` → `CreateWindTexture.cs.txt`. 이미 적용했으며 앞 단계는 충격광 배율을 누적하므로 재실행하지 않는다. 회오리 최종 재질은 자체 생성 텍스처와 URP Particles/Unlit, 메시 리본 폭 0.48을 사용한다. Renderer vertex stream은 Position/Normal/Color/UV다.

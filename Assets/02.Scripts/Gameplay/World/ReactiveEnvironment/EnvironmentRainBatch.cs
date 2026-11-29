@@ -215,9 +215,9 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
         }
 
         /// <summary>같은 스텝의 날씨 값을 공유해 개체마다 Unity 참조 생존을 조회하지 않는다.</summary>
-        internal float GetRain(EnvironmentController weather)
+        internal float GetRain(EnvironmentController weather, Vector3 position)
         {
-            return ReferenceEquals(weather, null) ? 0 : weather.ReadRainForBatch(Epoch);
+            return ReferenceEquals(weather, null) ? 0 : weather.ReadRainForBatch(Epoch, position);
         }
 
         internal Vector2Int RegisterShelterSnapshot(EnvironmentEffects.ShelterVolume[] volumes, int count)

@@ -19,7 +19,7 @@ namespace UPlayGround.Tool.Editor.Map
 
         private void OnGUI()
         {
-            EditorGUILayout.HelpBox("Play Mode에서 월드의 날씨만 미리 봅니다. 창을 닫거나 시간표로 복귀하면 해제됩니다. 밤하늘은 기존 시각 치트로 밤을 선택하세요.", MessageType.Info);
+            EditorGUILayout.HelpBox("Play Mode에서 날씨를 미리 봅니다. 지역별 날씨가 있는 월드에서는 비가 위치에 따라 눈이나 모래바람으로 바뀝니다. 창을 닫거나 시간표로 복귀하면 해제됩니다. 밤하늘은 시각 치트로 확인하세요.", MessageType.Info);
             using (new EditorGUI.DisabledScope(!Application.isPlaying))
             {
                 EditorGUI.BeginChangeCheck();
@@ -49,7 +49,7 @@ namespace UPlayGround.Tool.Editor.Map
             }
             if (_environment != null)
                 EditorGUILayout.LabelField(_hasPreview ? "미리보기 적용 중" : "시간표 사용 중",
-                    $"눈 {_environment.SnowIntensity:F2} / 섬광 {_environment.LightningIntensity:F2}");
+                    $"비 {_environment.RainIntensity:F2} / 눈 {_environment.SnowIntensity:F2} / 모래바람 {_environment.Current.Sandstorm:F2} / 섬광 {_environment.LightningIntensity:F2}");
         }
 
         private void ApplyPreview()

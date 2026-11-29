@@ -15,6 +15,55 @@ namespace UPlayGround.Content.Tests
         private static Type Effects => Type.GetType("UPlayGround.Gameplay.World.LivingWorld.EnvironmentEffects, Assembly-CSharp", true);
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
 
+        [TestCase(1620, 2230, 630, "Rain", 0.4f, 0f, 0f, 0.6f)]
+        [TestCase(3350, 3650, 630, "Snow", 0f, 0.4f, 0f, 0f)]
+        [TestCase(3724, 1680, 630, "Sand", 0f, 0f, 0.4f, 0f)]
+        [TestCase(3724, 1680, 720, "Sand", 0f, 0f, 0f, 0f)]
+        [TestCase(3129, 1620, 630, "Rain", 0.4f, 0f, 0f, 0.6f)]
+        [TestCase(3130, 1620, 630, "Sand", 0f, 0f, 0.4f, 0f)]
+        public void RiverBasin4km_시간표가_위치에_맞는_강수만_생성한다(float x, float z, double minute,
+            string expectedRegion, float rain, float snow, float sandstorm, float storm)
+        {
+            var profile = AssetDatabase.LoadAssetAtPath<TextAsset>(
+                "Assets/10.Datas/Environment/TerrainTreePromotion/RiverBasin4km_Weather.json");
+            Assert.IsNotNull(profile);
+            object schedule = JsonUtility.FromJson(profile.text, Schedule);
+            object[] args = { minute, null };
+            Assert.IsTrue((bool)Schedule.GetMethod("TryEvaluate").Invoke(schedule, args));
+            object region = Schedule.GetMethod("ResolveRegion").Invoke(schedule, new object[] { new Vector3(x, 100, z) });
+            Assert.AreEqual(expectedRegion, region.ToString());
+            object local = Schedule.GetMethod("ApplyRegion").Invoke(null, new[] { args[1], region });
+            Assert.AreEqual(rain, Read(local, "Rain"));
+            Assert.AreEqual(snow, Read(local, "Snow"));
+            Assert.AreEqual(sandstorm, Read(local, "Sandstorm"));
+            Assert.AreEqual(storm, Read(local, "Storm"));
+            if (expectedRegion != "Rain")
+            {
+                Assert.AreEqual(0, Read(local, "Wetness"));
+                Assert.AreEqual(0, Read(local, "RainCloud"));
+            }
+        }
+
+        [Test]
+        public void RiverBasin4km_건물_퇴적은_강수_후에도_남았다가_사라진다()
+        {
+            var profile = AssetDatabase.LoadAssetAtPath<TextAsset>(
+                "Assets/10.Datas/Environment/TerrainTreePromotion/RiverBasin4km_Weather.json");
+            Assert.IsNotNull(profile);
+            object schedule = JsonUtility.FromJson(profile.text, Schedule);
+            var evaluate = Schedule.GetMethod("TryEvaluate");
+            object[] args = { 600d, null };
+            Assert.IsTrue((bool)evaluate.Invoke(schedule, args));
+            float start = Read(args[1], "SurfaceDeposit");
+            args[0] = 720d;
+            Assert.IsTrue((bool)evaluate.Invoke(schedule, args));
+            Assert.AreEqual(0, Read(args[1], "Rain"));
+            Assert.Greater(Read(args[1], "SurfaceDeposit"), start);
+            args[0] = 1080d;
+            Assert.IsTrue((bool)evaluate.Invoke(schedule, args));
+            Assert.AreEqual(0, Read(args[1], "SurfaceDeposit"));
+        }
+
         [Test]
         public void 기존_프로필은_눈과_폭풍이_없고_새_프로필은_재입장해도_같다()
         {
@@ -25,6 +74,7 @@ namespace UPlayGround.Content.Tests
             Assert.IsTrue((bool)Schedule.GetMethod("TryEvaluate").Invoke(old, args));
             Assert.AreEqual(0, Read(args[1], "Snow"));
             Assert.AreEqual(0, Read(args[1], "Storm"));
+            Assert.AreEqual(0, Read(args[1], "SurfaceDeposit"));
             Assert.IsTrue((bool)Schedule.GetMethod("TryEvaluate").Invoke(cold, args));
             Assert.AreEqual(0.85f, Read(args[1], "Snow"));
             Assert.AreEqual(1, Read(args[1], "Storm"));
@@ -69,7 +119,7 @@ namespace UPlayGround.Content.Tests
                 object sample = Activator.CreateInstance(Schedule.GetNestedType("Sample"));
                 sample.GetType().GetField("Snow").SetValue(sample, 1f);
                 Action<bool, bool> apply = (observer, focus) => Effects.GetMethod("Apply").Invoke(effects,
-                    new[] { sample, (object)Vector3.zero, observer, focus });
+                    new[] { sample, (object)Vector3.zero, observer, focus, false });
                 apply(true, false);
                 Assert.AreEqual(0, snow.emission.rateOverTime.constant);
                 Effects.GetMethod("BindShelters").Invoke(effects, new object[] { Array.Empty<BoxCollider>(), (LayerMask)1 });
@@ -112,7 +162,8 @@ namespace UPlayGround.Content.Tests
                 Assert.That(line.GetPosition(0).y, Is.GreaterThan(line.GetPosition(24).y));
                 Assert.That(((Vector3)Effects.GetProperty("LightningDirection").GetValue(effects)).magnitude, Is.EqualTo(1).Within(0.001f));
                 Assert.That((float)Effects.GetField("_thunderCountdown", Private).GetValue(effects), Is.GreaterThan(0));
-                Effects.GetMethod("StopEffects").Invoke(effects, null);
+                var dry = Activator.CreateInstance(Schedule.GetNestedType("Sample"));
+                Effects.GetMethod("Apply").Invoke(effects, new[] { dry, (object)Vector3.zero, true, false, true });
                 Assert.IsFalse(line.enabled);
                 Assert.AreEqual(0, Effects.GetProperty("LightningIntensity").GetValue(effects));
                 Assert.AreEqual(-1, Effects.GetField("_thunderCountdown", Private).GetValue(effects));

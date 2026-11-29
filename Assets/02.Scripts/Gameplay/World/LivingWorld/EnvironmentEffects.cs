@@ -18,6 +18,8 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         [SerializeField, Min(0)] private float _roofProbeDistance = 30;
         [SerializeField, Min(0)] private float _rainRate = 120;
         [SerializeField, Min(0)] private float _dustRate = 8;
+        [SerializeField] private Vector3 _sandstormOffset = new(0, -0.75f, 0);
+        [SerializeField, Min(0)] private float _sandstormWindSpeed = 10;
         [SerializeField, Min(0)] private float _snowRate = 80;
         [SerializeField] private Vector3 _snowOffset = new(0, 8, 0);
         [SerializeField, Min(0)] private float _particleWindSpeed = 2;
@@ -204,7 +206,8 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         }
 
         /// <summary>관측점의 실내 여부와 대화·전투·조사 집중도를 반영한다.</summary>
-        public void Apply(EnvironmentSchedule.Sample sample, Vector3 observer, bool hasObserver, bool hasFocus)
+        public void Apply(EnvironmentSchedule.Sample sample, Vector3 observer, bool hasObserver, bool hasFocus,
+            bool isRegionalWeather = false)
         {
             Initialize();
             bool submerged = hasObserver && FootstepWaterSurface.TryResolveSurface(observer, out _, out Vector3 water) && observer.y < water.y;
@@ -214,21 +217,36 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             float rain = hasObserver && !inside && _roofLayers.value != 0 ? sample.Rain : 0;
             float snow = hasObserver && !inside && _roofLayers.value != 0 ? sample.Snow : 0;
             if (hasObserver && _snow != null) _snow.transform.position = observer + _snowOffset;
-            float dust = hasObserver && !inside
-                ? sample.Wind.magnitude * (1 - sample.Rain) * (1 - sample.Snow) * (1 - sample.Wetness) : 0;
-            SetParticles(_rain, rain * _rainRate * visibility, sample.Wind);
-            SetParticles(_dust, dust * _dustRate * visibility, sample.Wind);
-            SetParticles(_snow, snow * _snowRate * visibility, sample.Wind);
+            float dust = 0;
+            if (hasObserver && !inside)
+            {
+                dust = isRegionalWeather ? sample.Sandstorm
+                    : sample.Wind.magnitude * (1 - sample.Rain) * (1 - sample.Snow) * (1 - sample.Wetness);
+                if (isRegionalWeather && _dust != null) _dust.transform.position = observer + _sandstormOffset;
+            }
+            SetParticles(_rain, rain * _rainRate * visibility, sample.Wind, _particleWindSpeed);
+            SetParticles(_dust, dust * _dustRate * visibility, sample.Wind,
+                isRegionalWeather ? _sandstormWindSpeed : _particleWindSpeed);
+            SetParticles(_snow, snow * _snowRate * visibility, sample.Wind, _particleWindSpeed);
             if (inside && _rain != null) _rain.Clear(withChildren: true);
             if (inside && _snow != null) _snow.Clear(withChildren: true);
-            if (submerged && _dust != null) _dust.Clear(withChildren: true);
+            if ((submerged || inside && isRegionalWeather) && _dust != null) _dust.Clear(withChildren: true);
             float volume = _audioVolume * (inside ? _indoorAudio : 1) * (hasFocus ? _focusAudio : 1);
             SetAudio(_rainAudio, hasObserver ? sample.Rain * volume : 0);
             SetAudio(_windAudio, hasObserver ? sample.Wind.magnitude * volume : 0);
-            ApplyStorm(sample.Storm, observer, hasObserver, hasFocus, volume, inside ? 0 : 1);
+            bool canPresentStorm = hasObserver && (!isRegionalWeather || sample.Rain > 0);
+            ApplyStorm(sample.Storm, observer, canPresentStorm, hasFocus, volume, inside ? 0 : 1);
         }
 
-        private void SetParticles(ParticleSystem particles, float rate, Vector2 wind)
+        /// <summary>지역을 벗어날 때 다른 기후의 입자가 시야에 남지 않게 한다.</summary>
+        public void ClearWeatherParticles()
+        {
+            if (_rain != null) _rain.Clear(withChildren: true);
+            if (_dust != null) _dust.Clear(withChildren: true);
+            if (_snow != null) _snow.Clear(withChildren: true);
+        }
+
+        private static void SetParticles(ParticleSystem particles, float rate, Vector2 wind, float windSpeed)
         {
             if (particles == null || !particles.gameObject.activeInHierarchy) return;
             var emission = particles.emission;
@@ -236,8 +254,8 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             var velocity = particles.velocityOverLifetime;
             velocity.enabled = true;
             velocity.space = ParticleSystemSimulationSpace.World;
-            velocity.x = wind.x * _particleWindSpeed;
-            velocity.z = wind.y * _particleWindSpeed;
+            velocity.x = wind.x * windSpeed;
+            velocity.z = wind.y * windSpeed;
             if (rate > 0 && !particles.isPlaying) particles.Play(withChildren: false);
             if (rate <= 0 && particles.isPlaying) particles.Stop(false, ParticleSystemStopBehavior.StopEmitting);
         }

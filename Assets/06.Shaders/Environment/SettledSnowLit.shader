@@ -134,6 +134,7 @@ Shader "UPlayGround/Environment/Settled Snow Lit"
             #pragma shader_feature_local_fragment _SPECULARHIGHLIGHTS_OFF
             #pragma shader_feature_local_fragment _ENVIRONMENTREFLECTIONS_OFF
             #pragma shader_feature_local_fragment _SPECULAR_SETUP
+            #pragma shader_feature_local_fragment _ _BUILDING_WEATHER_RAIN _BUILDING_WEATHER_SNOW _BUILDING_WEATHER_SAND
 
             // -------------------------------------
             // Universal Pipeline keywords

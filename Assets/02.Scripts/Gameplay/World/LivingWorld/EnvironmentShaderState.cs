@@ -11,6 +11,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         private int _windFrame = -1;
         private Vector4 _currentWind, _previousWind;
         private static readonly int Wetness = Shader.PropertyToID("_LW_Wetness");
+        private static readonly int BuildingWeather = Shader.PropertyToID("_LW_BuildingWeather");
         private static readonly int Direction = Shader.PropertyToID("SICSGlobalWindDirection");
         private static readonly int Strength = Shader.PropertyToID("SICSGlobalWindStrength");
         private static readonly int Speed = Shader.PropertyToID("SICSGlobalWindSpeed");
@@ -29,6 +30,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             Shader.SetGlobalVector(Wind, Vector4.zero);
             Shader.SetGlobalVector(PreviousWind, Vector4.zero);
             Shader.SetGlobalFloat(Wetness, 0);
+            Shader.SetGlobalVector(BuildingWeather, Vector4.zero);
         }
 
         /// <summary>중복 환경 작성자를 거부하고 외부 팩의 기존 값을 보관한다.</summary>
@@ -64,6 +66,13 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             if (noise != null) Shader.SetGlobalTexture(Noise, noise);
         }
 
+        /// <summary>건물에는 관측 지역 적용 전 시간표를 전달해 멀리 보이는 다른 지역의 표면 상태를 유지한다.</summary>
+        public void ApplyBuildingWeather(EnvironmentSchedule.Sample sample)
+        {
+            if (_owner != this) return;
+            Shader.SetGlobalVector(BuildingWeather, new Vector4(sample.Rain, sample.Wetness, sample.SurfaceDeposit, 0));
+        }
+
         /// <summary>지연된 해제가 다음 씬의 값을 덮지 않도록 소유자일 때만 복구한다.</summary>
         public void Release()
         {
@@ -71,6 +80,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             Shader.SetGlobalVector(Wind, Vector4.zero);
             Shader.SetGlobalVector(PreviousWind, Vector4.zero);
             Shader.SetGlobalFloat(Wetness, 0);
+            Shader.SetGlobalVector(BuildingWeather, Vector4.zero);
             Shader.SetGlobalVector(Direction, _direction);
             Shader.SetGlobalFloat(Strength, _strength);
             Shader.SetGlobalFloat(Speed, _speed);

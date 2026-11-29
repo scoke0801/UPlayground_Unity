@@ -15,6 +15,9 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         private EnvironmentSchedule _schedule;
         [SerializeField] private EnvironmentEffects _effects;
         [SerializeField] private Transform _observer;
+        private Transform _regionObserver;
+        private EnvironmentSchedule.PrecipitationRegion _region;
+        private EnvironmentSchedule.Sample _scheduledWeather;
         [SerializeField] private Transform _rainAnchor;
         [SerializeField] private Vector3 _rainOffset = new(0, 6, 0);
         [SerializeField] private Texture _windNoise;
@@ -48,6 +51,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             _weatherPreview.Storm = Mathf.Clamp01(sample.Storm);
             _weatherPreview.Cloud = Mathf.Clamp01(sample.Cloud);
             _weatherPreview.Wetness = Mathf.Clamp01(sample.Wetness);
+            _weatherPreview.SurfaceDeposit = Mathf.Max(_weatherPreview.Rain, _weatherPreview.Snow);
             _weatherPreview.Wind = Vector2.ClampMagnitude(sample.Wind, 1);
             _weatherPreview.RainCloud = Mathf.Max(Mathf.Clamp01(sample.RainCloud),
                 Mathf.SmoothStep(0, 1, Mathf.Clamp01(
@@ -65,6 +69,8 @@ namespace UPlayGround.Gameplay.World.LivingWorld
                 || !Services.TryGet<IEnvironmentLightningService>(out var lightning)
                 || !Services.TryGet<IGameTimeService>(out var time)) return false;
             Vector3 source = WorldCoordinates.ToSource(_mapId, worldPosition);
+            if (HasRegionalPrecipitation && (Current.Rain <= 0
+                || _schedule.ResolveRegion(source) != EnvironmentSchedule.PrecipitationRegion.Rain)) return false;
             for (int i = 0; i < _lightningProfile.areas.Length; i++)
             {
                 var bounds = _lightningProfile.areas[i].sourceBounds;
@@ -101,15 +107,30 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         [NonSerialized] private float _rainBatchValue;
 
         /// <summary>같은 강수 스텝의 날씨는 생산자에서 한 번만 읽는다.</summary>
-        internal float ReadRainForBatch(uint epoch)
+        internal float ReadRainForBatch(uint epoch, Vector3 position)
         {
             if (_rainBatchEpoch != epoch)
             {
-                _rainBatchValue = this != null && IsReady ? Current.Rain : 0;
+                _rainBatchValue = this != null && IsReady ? GetScheduledRain() : 0;
                 _rainBatchEpoch = epoch;
             }
-            return _rainBatchValue;
+            return ResolveRainAt(_rainBatchValue, position);
         }
+
+        private bool HasRegionalPrecipitation => _schedule != null && _schedule.HasRegionalPrecipitation;
+        private float GetScheduledRain() => HasRegionalPrecipitation ? _scheduledWeather.Rain : Current.Rain;
+
+        /// <summary>나무와 지형은 관측자 대신 각 수신 위치의 비를 받는다.</summary>
+        public float GetRainAt(Vector3 position) => IsReady ? ResolveRainAt(GetScheduledRain(), position) : 0;
+
+        private float ResolveRainAt(float rain, Vector3 position)
+        {
+            if (rain <= 0 || !HasRegionalPrecipitation) return rain;
+            return ResolveRegionAt(position) == EnvironmentSchedule.PrecipitationRegion.Rain ? rain : 0;
+        }
+
+        private EnvironmentSchedule.PrecipitationRegion ResolveRegionAt(Vector3 position) =>
+            _schedule.ResolveRegion(WorldCoordinates.ToSource(_mapId, position));
         public float RainIntensity => Current.Rain;
         public float SnowIntensity => Current.Snow;
         public float LightningIntensity => _effects != null && IsReady ? _effects.LightningIntensity : 0;
@@ -167,6 +188,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             }
             if (!EvaluateAt(time.CurrentDay, time.MinuteOfDay)) return;
             bool worldLightning = _lightningProfile != null;
+            worldLightning &= !HasRegionalPrecipitation || Current.Rain > 0;
 #if UNITY_EDITOR
             worldLightning &= !_hasWeatherPreview;
 #endif
@@ -182,7 +204,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             bool hasDialogue = Services.TryGet<IDialogueService>(out var dialogue) && dialogue.IsDialogueActive;
             if (_observer != null && _rainAnchor != null) _rainAnchor.position = _observer.position + _rainOffset;
             if (_effects != null) _effects.Apply(Current, _observer != null ? _observer.position : default,
-                _observer != null, _hasFocus || hasDialogue);
+                _observer != null, _hasFocus || hasDialogue, HasRegionalPrecipitation);
         }
 
         private void LateUpdate()
@@ -192,6 +214,9 @@ namespace UPlayGround.Gameplay.World.LivingWorld
 
         /// <summary>카메라 또는 청취자의 실제 Transform을 I가 재바인딩한다.</summary>
         public void BindObserver(Transform observer) => _observer = observer;
+
+        /// <summary>카메라가 지역 경계를 가로질러도 플레이어 위치를 날씨 기준으로 사용한다.</summary>
+        public void BindRegionObserver(Transform observer) => _regionObserver = observer;
 
         /// <summary>조사·전투 시작과 종료 시 I가 호출한다. 대화는 기존 서비스로 자동 감쇠한다.</summary>
         public void SetFocus(bool hasFocus) => _hasFocus = hasFocus;
@@ -216,17 +241,28 @@ namespace UPlayGround.Gameplay.World.LivingWorld
                 ClearPresentation();
                 return false;
             }
-            Current = sample;
 #if UNITY_EDITOR
-            if (_hasWeatherPreview) Current = _weatherPreview;
-            sample = Current;
+            if (_hasWeatherPreview) sample = _weatherPreview;
 #endif
+            _scheduledWeather = sample;
+            var region = EnvironmentSchedule.PrecipitationRegion.Rain;
+            if (HasRegionalPrecipitation)
+            {
+                _shaderState.ApplyBuildingWeather(sample);
+                var observer = _regionObserver != null ? _regionObserver : _observer;
+                if (observer != null) region = ResolveRegionAt(observer.position);
+                sample = EnvironmentSchedule.ApplyRegion(sample, region);
+            }
+            bool hasRegionChanged = _region != region;
+            if (hasRegionChanged && _effects != null) _effects.ClearWeatherParticles();
+            _region = region;
+            Current = sample;
             _shaderState.Apply(sample, _vegetationStrength, _vegetationSpeed, _vegetationScale, _vegetationJitter, _windNoise);
             _materialWind.Apply(sample.Wind, _materialWindStrength);
             bool wasReady = IsReady;
             IsReady = true;
             long wholeMinute = (long)minute;
-            if (!wasReady || _publishedMinute != wholeMinute)
+            if (!wasReady || _publishedMinute != wholeMinute || hasRegionChanged)
             {
                 _publishedMinute = wholeMinute;
                 Revision++;
@@ -238,6 +274,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         private void ClearPresentation()
         {
             Current = default;
+            if (HasRegionalPrecipitation) _shaderState.ApplyBuildingWeather(default);
             _shaderState.Apply(Current, _vegetationStrength, _vegetationSpeed, _vegetationScale, _vegetationJitter, _windNoise);
             _materialWind.Apply(Vector2.zero, _materialWindStrength);
             if (_effects != null) _effects.StopEffects();

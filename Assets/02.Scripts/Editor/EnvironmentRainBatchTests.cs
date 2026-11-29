@@ -117,20 +117,20 @@ namespace UPlayGround.EditorTools.Tests
             {
                 using (first.Begin())
                 {
-                    Assert.That(read.Invoke(first, new object[] { weather }), Is.EqualTo(0.25f));
+                    Assert.That(read.Invoke(first, new object[] { weather, Origin }), Is.EqualTo(0.25f));
                     current.Invoke(weather, new object[] { new EnvironmentSchedule.Sample { Rain = 0.75f } });
-                    Assert.That(read.Invoke(first, new object[] { weather }), Is.EqualTo(0.25f));
+                    Assert.That(read.Invoke(first, new object[] { weather, Origin }), Is.EqualTo(0.25f));
                     first.Complete();
                 }
                 using (second.Begin())
                 {
-                    Assert.That(read.Invoke(second, new object[] { weather }), Is.EqualTo(0.75f));
+                    Assert.That(read.Invoke(second, new object[] { weather, Origin }), Is.EqualTo(0.75f));
                     second.Complete();
                 }
                 ready.Invoke(weather, new object[] { false });
                 using (first.Begin())
                 {
-                    Assert.That(read.Invoke(first, new object[] { weather }), Is.EqualTo(0));
+                    Assert.That(read.Invoke(first, new object[] { weather, Origin }), Is.EqualTo(0));
                     first.Complete();
                 }
             }

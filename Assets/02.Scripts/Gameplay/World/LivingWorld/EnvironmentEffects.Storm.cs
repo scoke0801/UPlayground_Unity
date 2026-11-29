@@ -86,7 +86,11 @@ namespace UPlayGround.Gameplay.World.LivingWorld
 
         private void ApplyStorm(float storm, Vector3 observer, bool hasObserver, bool hasFocus, float volume, float lightVisibility)
         {
-            if (!hasObserver) { StopStorm(); return; }
+            if (!hasObserver)
+            {
+                if (!float.IsPositiveInfinity(_flashAge)) StopStorm();
+                return;
+            }
             float delta = Time.deltaTime;
             if (delta <= 0) return;
             _flashAge += delta;

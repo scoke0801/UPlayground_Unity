@@ -279,7 +279,7 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
                 if (_batchRainSampleCount > 0) exposure /= _batchRainSampleCount;
                 return;
             }
-            rain = _weather != null && _weather.IsReady ? _weather.Current.Rain : 0;
+            rain = _weather != null ? _weather.GetRainAt(transform.position) : 0;
             exposure = 0;
             if (rain <= 0 || _rainSamples == null) return;
             int count = 0;
@@ -298,7 +298,7 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             _rainEpoch = 0;
             if (_batchRainSamples == null || _rainSamples != null && _batchRainSamples.Length < _rainSamples.Length) return;
             _rainEpoch = batch.Epoch;
-            _batchRain = batch.GetRain(_weather);
+            _batchRain = batch.GetRain(_weather, _rainReceiver.position);
             _batchRainSampleCount = 0;
             if (_batchRain <= 0 || _rainSamples == null) return;
             for (int i = 0; i < _rainSamples.Length; i++)

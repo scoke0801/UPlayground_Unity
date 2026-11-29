@@ -14,6 +14,70 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         [Range(0.01f, 1)] public float rainCloudFullIntensity = 0.3f;
         [Range(0, 1)] public float rainCloudCoverage = 0.98f;
         public Key[] keys = Array.Empty<Key>();
+        public Vector2[] snowSouthBoundary = Array.Empty<Vector2>();
+        public Vector2[] sandWestBoundary = Array.Empty<Vector2>();
+
+        public bool HasRegionalPrecipitation => snowSouthBoundary is { Length: >= 2 }
+            || sandWestBoundary is { Length: >= 2 };
+
+        public enum PrecipitationRegion { Rain, Snow, Sand }
+
+        /// <summary>설산의 남쪽 경계와 사막의 서쪽 경계를 원본 지도 좌표로 조회한다.</summary>
+        public PrecipitationRegion ResolveRegion(Vector3 sourcePosition)
+        {
+            if (IsBeyondBoundary(snowSouthBoundary, sourcePosition.x, sourcePosition.z))
+                return PrecipitationRegion.Snow;
+            return IsBeyondBoundary(sandWestBoundary, sourcePosition.z, sourcePosition.x)
+                ? PrecipitationRegion.Sand : PrecipitationRegion.Rain;
+        }
+
+        private static bool IsBeyondBoundary(Vector2[] boundary, float along, float across)
+        {
+            if (boundary is not { Length: >= 2 } || along < boundary[0].x || along > boundary[^1].x)
+                return false;
+
+            for (int i = 1; i < boundary.Length; i++)
+            {
+                Vector2 next = boundary[i];
+                if (along > next.x) continue;
+                Vector2 current = boundary[i - 1];
+                float blend = Mathf.InverseLerp(current.x, next.x, along);
+                return across >= Mathf.Lerp(current.y, next.y, blend);
+            }
+            return false;
+        }
+
+        private static bool IsValidBoundary(Vector2[] boundary)
+        {
+            if (boundary == null || boundary.Length == 0) return true;
+            if (boundary.Length < 2) return false;
+            for (int i = 0; i < boundary.Length; i++)
+                if (!IsFinite(boundary[i].x) || !IsFinite(boundary[i].y)
+                    || (i > 0 && boundary[i - 1].x >= boundary[i].x)) return false;
+            return true;
+        }
+
+        /// <summary>같은 시간표의 강수를 지역 기후에 맞춰 변환한다.</summary>
+        public static Sample ApplyRegion(Sample sample, PrecipitationRegion region)
+        {
+            if (region == PrecipitationRegion.Rain)
+            {
+                if (sample.Rain <= 0) sample.Storm = 0;
+                return sample;
+            }
+
+            if (region == PrecipitationRegion.Snow)
+                sample.Snow = Mathf.Max(sample.Snow, sample.Rain);
+            else
+            {
+                sample.Sandstorm = sample.Rain;
+                sample.Snow = 0;
+                sample.Wind = Vector2.Lerp(sample.Wind, sample.Wind.normalized, sample.Sandstorm);
+            }
+
+            sample.Rain = sample.RainCloud = sample.Storm = sample.Wetness = 0;
+            return sample;
+        }
 
         /// <summary>게임 시각으로 재입장과 무관한 바람·비·건조 상태를 복원한다.</summary>
         public bool TryEvaluate(double totalMinutes, out Sample sample)
@@ -65,6 +129,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
                 Snow = Mathf.Lerp(current.snow, next.snow, blend),
                 Storm = Mathf.Lerp(current.storm, next.storm, blend),
                 Wetness = Mathf.Lerp(current.wetness, next.wetness, blend),
+                SurfaceDeposit = Mathf.Lerp(current.surfaceDeposit, next.surfaceDeposit, blend),
                 Cloud = Mathf.Lerp(current.cloud, next.cloud, blend)
             };
         }
@@ -76,7 +141,8 @@ namespace UPlayGround.Gameplay.World.LivingWorld
                 || !IsFinite(preRainMinutes) || preRainMinutes < 0
                 || !IsUnit(rainCloudFullIntensity) || rainCloudFullIntensity <= 0 || !IsUnit(rainCloudCoverage))
                 return false;
-            if (keys[0].minute != 0) return false;
+            if (keys[0].minute != 0 || !IsValidBoundary(snowSouthBoundary) || !IsValidBoundary(sandWestBoundary))
+                return false;
             for (int i = 0; i < keys.Length; i++)
             {
                 Key key = keys[i];
@@ -85,7 +151,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
                     || (i > 0 && key.minute <= keys[i - 1].minute)
                     || !IsFinite(key.wind.x) || !IsFinite(key.wind.y) || key.wind.sqrMagnitude > 1.001f
                     || !IsUnit(key.rain) || !IsUnit(key.snow) || !IsUnit(key.storm)
-                    || !IsUnit(key.wetness) || !IsUnit(key.cloud)) return false;
+                    || !IsUnit(key.wetness) || !IsUnit(key.surfaceDeposit) || !IsUnit(key.cloud)) return false;
             }
             return true;
         }
@@ -127,6 +193,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             [Min(0)] public float minute;
             public Vector2 wind;
             [Range(0, 1)] public float rain, wetness, cloud;
+            [Range(0, 1)] public float surfaceDeposit;
             [Range(0, 1)] public float snow, storm;
         }
 
@@ -137,7 +204,8 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             public float PhaseMinute;
             public Vector2 Wind;
             public float Rain, Wetness, Cloud;
-            public float Snow, Storm;
+            public float SurfaceDeposit;
+            public float Snow, Storm, Sandstorm;
             public float RainCloud;
         }
     }

@@ -17,6 +17,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             if (!Services.TryGet<ICameraViewService>(out var view))
             {
                 _environment.BindObserver(null);
+                _environment.BindRegionObserver(null);
                 _skyRendering?.BindSkyObserver(null);
                 _environment.SetFocus(false);
                 return;
@@ -25,7 +26,9 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             var camera = view.GetMainCamera();
             _environment.BindObserver(camera != null ? camera.transform : null);
             _skyRendering?.BindSkyObserver(camera != null ? camera.transform : null);
-            var player = Services.TryGet<IActorQueryService>(out var actors) ? actors.Player as PlayerActor : null;
+            Services.TryGet<IActorQueryService>(out var actors);
+            _environment.BindRegionObserver(actors?.PlayerTransform);
+            var player = actors?.Player as PlayerActor;
             bool inCombat = player != null && player.GetCombat() != null && player.GetCombat().IsInCombat;
             _environment.SetFocus(inCombat || view.CurrentCameraMode != CameraModeType.InGame);
         }
@@ -34,6 +37,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         {
             if (_environment == null) return;
             _environment.BindObserver(null);
+            _environment.BindRegionObserver(null);
             _skyRendering?.BindSkyObserver(null);
             _environment.SetFocus(false);
         }

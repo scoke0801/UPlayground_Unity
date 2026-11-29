@@ -412,7 +412,7 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
                     exposure = rain > 0 && !batch.IsSheltered(_rainSample) ? 1 : 0;
                     return;
                 }
-                rain = _owner._weather.IsReady ? _owner._weather.Current.Rain : 0;
+                rain = _owner._weather.GetRainAt(ReactionPosition);
                 exposure = rain > 0 && !_owner._weather.IsRainSheltered(ReactionPosition, null) ? 1 : 0;
             }
 
@@ -420,7 +420,7 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             public void CollectRainSamples(EnvironmentRainBatch batch)
             {
                 _rainEpoch = batch.Epoch;
-                _batchRain = batch.GetRain(_owner._weather);
+                _batchRain = batch.GetRain(_owner._weather, ReactionPosition);
                 if (_batchRain > 0) _rainSample = _owner._weather.CollectRainSample(batch, ReactionPosition);
             }
             public void ApplySnapshot(EnvironmentReactionState state, EnvironmentDestructionSaveState destruction = null)

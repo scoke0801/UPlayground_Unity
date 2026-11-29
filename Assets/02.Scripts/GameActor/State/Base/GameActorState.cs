@@ -67,6 +67,12 @@ namespace UPlayGround.State
         public virtual bool CanPlayHitReaction(in HitContext hit) => !SuppressesHitReaction;
 
         /// <summary>
+        /// true이면 이 상태에서 받은 타격은 경직치를 쌓지 않는다.
+        /// 경직치 브레이크는 CanPlayHitReaction과 무관하게 상태를 끊으므로, 끊기면 안 되는 상태는 이 값을 써야 한다.
+        /// </summary>
+        public virtual bool IgnoresPoiseDamage => false;
+
+        /// <summary>
         /// true이면 BT가 이 상태를 중간에 다른 판단으로 덮지 않고 상태 자체의 종료 로직을 기다린다.
         /// </summary>
         public virtual bool BlocksBehaviorTree => false;

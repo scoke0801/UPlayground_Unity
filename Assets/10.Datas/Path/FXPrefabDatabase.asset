@@ -73,3 +73,7 @@ MonoBehaviour:
   - key: Signature_SwordShield_Impact
     prefab: {fileID: 5225220227115147446, guid: 475a82de78e5fe14a864acbb711d7080, type: 3}
     description: "\uC2DC\uADF8\uB2C8\uCC98 \uC9C0\uC810 \uCC29\uD0C4"
+  - key: ForestWarden_TelegraphZone
+    prefab: {fileID: 3020592148087261712, guid: 404631bde4689974eb20c7cd52875c34, type: 3}
+    description: "\uC232\uC758 \uC218\uD638\uC790 \uC7A5\uD310 \uD45C\uC2DC(\uBC18\uC9C0\uB984
+      1)"

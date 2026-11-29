@@ -321,6 +321,8 @@ namespace UPlayGround.Components
         private GameplayAbilitySO _lastSelectedAbility;
         private int _consecutiveAbilitySelections;
         private readonly List<TelegraphInstance> _telegraphInstances = new List<TelegraphInstance>();
+        private UPlayGround.Combat.GroundTelegraphZoneView _telegraphZoneView;
+        private int _telegraphActorLayers;
         private readonly List<CombatHit> _detectedMeleeHits = new List<CombatHit>(32);
         private readonly Dictionary<int, Vector3> _telegraphHitPositions = new Dictionary<int, Vector3>();
         private CombatHitboxSet _hitboxSet;
@@ -1512,6 +1514,8 @@ namespace UPlayGround.Components
 
             _telegraphHitPositions[clampedHitPhaseIndex] = position;
             ApplyTelegraphScale(instance, clampedHitPhaseIndex);
+            if (instance.TryGetComponent(out _telegraphZoneView))
+                _telegraphZoneView.Begin(_lastTelegraphDuration);
             RegisterTelegraph(instance, clampedHitPhaseIndex, lockPositionOnStart, position, rotation);
         }
 
@@ -1541,6 +1545,15 @@ namespace UPlayGround.Components
         public void UpdateTelegraphs()
         {
             if (_telegraphInstances.Count == 0) return;
+
+            // 장판 채움은 실제 판정과 같은 모션 타임라인을 읽어 히트스톱·감속에도 어긋나지 않게 한다.
+            if (_telegraphZoneView != null && _ownerActor?.Animator != null)
+            {
+                _telegraphZoneView.SetRemainingTime(
+                    _ownerActor.Animator.TryGetTimeUntilNextEvent<BeginCollisionEvent>(out float remaining)
+                        ? remaining
+                        : 0f);
+            }
 
             for (int i = _telegraphInstances.Count - 1; i >= 0; i--)
             {
@@ -1669,7 +1682,7 @@ namespace UPlayGround.Components
                 if (!_collisionSession.TryBegin(
                         request.ExplicitShape,
                         this,
-                        request.OverrideWorldPosition,
+                        ResolveExplicitWorldPosition(request),
                         request.OverrideAnchor,
                         request.OverrideWorldRotation,
                         out string error))
@@ -1697,6 +1710,8 @@ namespace UPlayGround.Components
 
             _lastCollisionStartTime = Time.time;
             CompleteDangerRing();
+            if (collisionStarted)
+                ShowTelegraphImpactFX(request.HitPhaseIndex);
 
             // duration 0인 폭발도 정확히 한 번 판정되도록 시작 시점에 즉시 검출한다.
             if (collisionStarted
@@ -1836,6 +1851,32 @@ namespace UPlayGround.Components
             }
         }
 
+        /// <summary>
+        /// 장판 위치를 판정에 쓰는 공격은 WorldPosition Anchor의 중심을 예고한 위치로 맞춘다.
+        /// </summary>
+        private Vector3? ResolveExplicitWorldPosition(in CollisionRequest request)
+        {
+            if (request.OverrideWorldPosition.HasValue) return request.OverrideWorldPosition;
+            if (_currentSkill != null
+                && _currentSkill.useTelegraphPositionForHit
+                && request.ExplicitShape != null
+                && request.ExplicitShape.anchor == CollisionAnchorType.WorldPosition
+                && _telegraphHitPositions.TryGetValue(
+                    GetClampedHitPhaseIndex(request.HitPhaseIndex), out Vector3 telegraphPosition))
+            {
+                return telegraphPosition;
+            }
+
+            return null;
+        }
+
+        private void ShowTelegraphImpactFX(int hitPhaseIndex)
+        {
+            if (_currentSkill == null || string.IsNullOrWhiteSpace(_currentSkill.telegraphImpactFXKey)) return;
+            if (_telegraphHitPositions.TryGetValue(GetClampedHitPhaseIndex(hitPhaseIndex), out Vector3 position))
+                ActorSvc.Objects.ShowFX(_currentSkill.telegraphImpactFXKey, position);
+        }
+
         public Vector3 GetCurrentAttackPosition()
         {
             return GetAttackPosition(_currentHitPhaseIndex);
@@ -1938,7 +1979,11 @@ namespace UPlayGround.Components
             Vector3 origin = position + Vector3.up * _telegraphGroundProbeHeight;
             float distance = _telegraphGroundProbeHeight + _telegraphGroundProbeDistance;
 
-            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, distance, _telegraphGroundLayers, QueryTriggerInteraction.Ignore))
+            // 대상 위치 장판은 대상의 몸 위에서 아래로 훑으므로 캐릭터 레이어를 빼야 바닥에 붙는다.
+            if (_telegraphActorLayers == 0)
+                _telegraphActorLayers = LayerMask.GetMask("Player", "Monster", "Enemy");
+            int groundMask = _telegraphGroundLayers & ~_telegraphActorLayers;
+            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, distance, groundMask, QueryTriggerInteraction.Ignore))
             {
                 position.y = hit.point.y + _telegraphGroundYOffset;
                 return position;

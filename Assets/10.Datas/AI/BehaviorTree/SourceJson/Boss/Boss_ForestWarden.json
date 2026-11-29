@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "Boss_ForestWarden",
+  "displayName": "숲의 수호자 (장판 기믹 보스)",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "Assets/10.Datas/Actor/Boss/ForestWarden/BehaviorData_ForestWarden.asset",
+  "blackboard": {
+    "tickInterval": 0.1,
+    "enablePatrol": false,
+    "optimalCombatDistance": 2.3,
+    "minCombatDistance": 1.2,
+    "personalSpaceDistance": 0.9,
+    "preferredRange": 2.3,
+    "aggression": 0.65,
+    "reactionChance": 0.0,
+    "counterChance": 0.0,
+    "guardChance": 0.0,
+    "dodgeChance": 0.0,
+    "retreatChance": 0.0,
+    "maxComboPressureCount": 2
+  },
+  "groups": [
+    {
+      "name": "00 Survival",
+      "priority": 1000,
+      "rules": [
+        { "name": "BlockedStateKeep", "priority": 1000, "when": [{ "condition": "IsBlockedEnemyState" }], "do": [{ "action": "KeepCurrentState" }] },
+        { "name": "NoTargetIdle", "priority": 990, "when": [{ "condition": "HasTarget", "invert": true }], "do": [{ "action": "PatrolOrIdle" }] }
+      ]
+    },
+    {
+      "name": "10 Gimmicks",
+      "priority": 950,
+      "when": [{ "condition": "HasTarget" }, { "condition": "ActionDelayElapsed" }],
+      "rules": [
+        { "name": "RegrowthChannel", "priority": 950, "when": [{ "condition": "IsEnemyPhase", "value": "Desperation" }, { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Counter" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Counter" }] },
+        { "name": "GrandBlast", "priority": 940, "when": [{ "condition": "IsEnemyPhase", "value": "Opening", "invert": true }, { "condition": "DistanceLessOrEqual", "value": "6" }, { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher" }] },
+        { "name": "Eruption", "priority": 930, "when": [{ "condition": "DistanceLessOrEqual", "value": "16" }, { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Signature" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Signature" }] }
+      ]
+    },
+    {
+      "name": "20 Melee",
+      "priority": 900,
+      "when": [{ "condition": "HasTarget" }],
+      "rules": [
+        { "name": "PunishRecoveryStomp", "priority": 900, "when": [{ "condition": "ActionDelayElapsed" }, { "condition": "IsPlayerRecovering" }, { "condition": "DistanceLessOrEqual", "value": "optimalCombatDistance" }, { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Punish" }], "do": [{ "action": "RequestAction", "intent": "Punish", "attackCategory": "Heavy", "abilityRole": "Punish" }] },
+        { "name": "SwingOrStomp", "priority": 890, "when": [{ "condition": "ActionDelayElapsed" }, { "condition": "DistanceLessOrEqual", "value": "optimalCombatDistance" }, { "condition": "CanActivateAbility", "attackCategory": "Basic", "abilityRole": "Opener" }], "select": "WeightedRandom", "choices": [{ "weight": 0.65, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "abilityRole": "Opener" }, { "weight": 0.35, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish" }] },
+        { "name": "StompAfterSwings", "priority": 880, "when": [{ "condition": "ActionDelayElapsed" }, { "condition": "DistanceLessOrEqual", "value": "optimalCombatDistance" }, { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Punish" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish" }] },
+        { "name": "Approach", "priority": 870, "when": [{ "condition": "DistanceGreater", "value": "optimalCombatDistance" }], "do": [{ "action": "RequestAction", "intent": "Chase" }] },
+        { "name": "Hold", "priority": 860, "do": [{ "action": "KeepCurrentState" }] }
+      ]
+    }
+  ]
+}

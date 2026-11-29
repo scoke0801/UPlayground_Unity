@@ -19,6 +19,14 @@ namespace UPlayGround.State
             _hit = hit;
         }
 
+        private readonly float _durationOverride;
+
+        /// <summary>피격 정보 없이 지정한 시간만큼 기절시킨다(시전 저지 등).</summary>
+        public EnemyStunState(ActorMovementController controller, float durationSeconds) : base(controller)
+        {
+            _durationOverride = durationSeconds;
+        }
+
         public override bool CanTransitionState(ActorStateId fromState)
             => fromState is not (ActorStateId.Death
                 or ActorStateId.Grabbed
@@ -28,7 +36,8 @@ namespace UPlayGround.State
         {
             base.OnEnter(fromState);
             controller.MotionWarp?.ClearTarget();
-            _remainingDuration = _hit.ReactionDuration > 0f ? _hit.ReactionDuration : 2.5f;
+            _remainingDuration = _durationOverride > 0f ? _durationOverride
+                : _hit.ReactionDuration > 0f ? _hit.ReactionDuration : 2.5f;
             gameActor.Animator.PlayMotion(GetStunAnimKey(), 0.15f);
         }
 

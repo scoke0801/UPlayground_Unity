@@ -37,6 +37,8 @@ namespace UPlayGround.State
         private bool            _isAttackActive;
         private float _aimCommitTime;
         private bool _hasAuthoredRotation;
+        // 브레이크로 끊을 수 있는 시전 중일 때만 값이 있다.
+        private UPlayGround.Components.MonsterBreakGauge _channelGauge;
         private readonly bool _useTriggeredAbility;
 
         // Motion Warp는 재생 속도를 최저 0.5배까지 낮출 수 있다. 저작 길이의 2배와
@@ -69,9 +71,13 @@ namespace UPlayGround.State
             return true;
         }
 
+        public override bool IgnoresPoiseDamage => _channelGauge != null;
+
         public override bool CanPlayHitReaction(in HitContext hit)
         {
-            return base.CanPlayHitReaction(hit)
+            // 저지 가능한 시전은 브레이크로만 끊는다. 일반 피격 경직이 끊으면 파훼 조건이 무의미해진다.
+            return _channelGauge == null
+                   && base.CanPlayHitReaction(hit)
                    && _combat != null
                    && !_combat.IsPossibleCollide;
         }
@@ -113,6 +119,8 @@ namespace UPlayGround.State
                     : null;
                 if (!_currentSkill.useMotionEventTelegraph)
                     _combat.BeginCurrentSkillTelegraph();
+                if (_currentSkill.interruptibleByBreak && animState != null)
+                    BeginInterruptibleChannel();
 
                 if (animState != null)
                 {
@@ -149,6 +157,7 @@ namespace UPlayGround.State
         {
             base.OnExit(toState);
 
+            _channelGauge = null;
             _motionWarp?.EndTargetLock();
             _motionWarp?.EndMotionWarpForStateExit();
             _motionWarp?.ClearTarget();
@@ -171,6 +180,14 @@ namespace UPlayGround.State
                 return;
 
             if (!_isAttackActive || _currentSkill == null) return;
+
+            // 브레이크 이벤트 안에서 바로 전이하면 같은 타격의 후속 처리와 겹치므로 상태 갱신에서 확인한다.
+            if (_channelGauge != null && _channelGauge.IsExposed)
+            {
+                controller.TransitionToState(
+                    new EnemyStunState(controller, _currentSkill.interruptStunSeconds));
+                return;
+            }
 
             _attackTimer += deltaTime;
             _combat.UpdateTelegraphs();
@@ -202,6 +219,7 @@ namespace UPlayGround.State
 
             if (!_isAttackActive) return;
 
+            ApplyChannelCompleteReward();
             _combat.CompleteCurrentAbility();
             _combat.ClearHitTargets();
             TransitionToNextState();
@@ -210,7 +228,30 @@ namespace UPlayGround.State
         private void ForceCompleteAttack()
         {
             gameActor.Animator.OnMotionSetCompleted -= OnAttackAnimationEnd;
+            // 완료 신호가 없어 강제 종료한 시전에는 완료 보상을 주지 않는다.
+            _channelGauge = null;
             OnAttackAnimationEnd();
+        }
+
+        private void BeginInterruptibleChannel()
+        {
+            var gauge = gameActor.GetComponent<UPlayGround.Components.MonsterBreakGauge>();
+            if (gauge == null || !gauge.TryPrepareInterruptWindow(_currentSkill.interruptGaugeRatio))
+            {
+                Debug.LogWarning(
+                    $"[EnemyAttackState] 저지 가능한 시전이지만 브레이크 게이지를 쓸 수 없습니다. actor={gameActor.name}",
+                    gameActor);
+                return;
+            }
+
+            _channelGauge = gauge;
+        }
+
+        private void ApplyChannelCompleteReward()
+        {
+            if (_channelGauge == null || _currentSkill.channelCompleteHealRatio <= 0f) return;
+            if (gameActor is MonsterActor monster)
+                monster.ApplyHealingEffect(monster.MaxHealth *_currentSkill.channelCompleteHealRatio);
         }
 
         private bool TryTransitionToAirborne(float deltaTime)

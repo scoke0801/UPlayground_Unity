@@ -528,7 +528,7 @@ namespace UPlayGround
             float poiseDamageApplied = 0f;
             float breakDamageApplied = 0f;
             bool poiseBrokenNow = false;
-            if (_poiseStat != null)
+            if (_poiseStat != null && MovementController?.CurrentState?.IgnoresPoiseDamage != true)
             {
                 float previousPoise = _poiseStat.CurrentPoise;
                 poiseBrokenNow = _poiseStat.TakePoiseDamage(hit.PoiseDamage * ResolvePoiseDamageMultiplier(hit));

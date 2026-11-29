@@ -143,6 +143,23 @@ namespace UPlayGround.Components
             return Mathf.Max(0f, previousGauge - _currentGauge);
         }
 
+        /// <summary>
+        /// 저지 가능한 시전의 시작에 게이지를 정해진 양으로 맞춘다.
+        /// 직전 브레이크의 노출·재사용 대기와 무관하게 매 시전의 저지 조건을 같게 만든다.
+        /// </summary>
+        public bool TryPrepareInterruptWindow(float gaugeRatio)
+        {
+            if (!UseBreakGauge) return false;
+            // 이미 얻은 노출은 지우지 않는다. 시전은 곧바로 저지된다.
+            if (_isExposed) return true;
+            if (!_data.allowRepeatBreak && _hasBrokenOnce) return false;
+
+            _repeatCooldownTimer = 0f;
+            _currentGauge = MaxGauge * Mathf.Clamp(gaugeRatio, 0.05f, 1f);
+            RefreshUi();
+            return true;
+        }
+
         public void ConsumeBySpecialAttack()
         {
             RecoverFromExpose(true);

@@ -366,6 +366,18 @@ namespace UPlayGround.Data
         public bool useMotionEventTelegraph;
         public TelegraphAnchorType telegraphAnchorType = TelegraphAnchorType.CasterOffset;
         public bool useTelegraphPositionForHit;
+        [Tooltip("장판이 있는 공격의 판정이 열릴 때 장판 위치에 재생할 FX 키. 비우면 재생하지 않는다.")]
+        public string telegraphImpactFXKey;
+
+        [Header("Channel · 브레이크 저지")]
+        [Tooltip("true면 시전 중 브레이크 게이지를 모두 깎아 이 공격을 끊을 수 있다.")]
+        public bool interruptibleByBreak;
+        [Tooltip("시전 시작 시 브레이크 게이지를 최대치의 이 비율로 맞춘다. 낮을수록 끊기 쉽다.")]
+        [Range(0.05f, 1f)] public float interruptGaugeRatio = 0.5f;
+        [Tooltip("시전이 끊겼을 때의 기절 시간(초).")]
+        [Min(0f)] public float interruptStunSeconds = 4f;
+        [Tooltip("끊기지 않고 시전을 끝냈을 때 회복하는 최대 체력 비율.")]
+        [Range(0f, 1f)] public float channelCompleteHealRatio;
 
         [Header("Danger Ring")]
         public bool useDangerRing;

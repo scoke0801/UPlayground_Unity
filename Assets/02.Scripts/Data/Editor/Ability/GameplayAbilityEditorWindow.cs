@@ -1058,7 +1058,15 @@ namespace UPlayGround.Data.Editor.Ability
                         "useTelegraph", "telegraphShape", "telegraphRadiusScale",
                         "telegraphFXKey", "useMotionEventTelegraph",
                         "telegraphAnchorType", "useTelegraphPositionForHit",
+                        "telegraphImpactFXKey",
                         "useDangerRing", "dangerRingDuration", "dangerRingPrefabKey",
+                    },
+                    false),
+                ("시전 저지 · 브레이크",
+                    new[]
+                    {
+                        "interruptibleByBreak", "interruptGaugeRatio",
+                        "interruptStunSeconds", "channelCompleteHealRatio",
                     },
                     false),
             };

@@ -1,5 +1,7 @@
 # 플레이어와 화면
 
+**전망실 지도대 조사.** RiverBasin4km 중앙 성채 최상층에서 지도대를 조사하면 전체 지도의 안개가 걷힌다. 밝힌 영역은 기존 탐험 기록으로 저장된다. [동작과 검증](../work-status/river-basin-lookout-map.md)
+
 지도 탐험 안개(2026-11-27): [설계](../../Assets/docs/design/ui-player/MAP_EXPLORATION_FOG_DESIGN.md)·[작업 상태](../work-status/map-exploration-fog.md). RiverBasin4km 전체 지도에서 지나간 주변만 드러나고, 마을·포탈·NPC·적 아이콘은 안개 속에서 숨는다(퀘스트·사용자 마커는 유지). 세이브 3.7에 기록하며 이전 저장은 전부 안개다. HUD 미니맵·지역 목록은 레거시라 대상에서 뺐다. Editor·Development 빌드용 치트(지역 이동 탭 `현재 지도 전부 밝히기`, 저장에 남음)를 추가했다. 컴파일·UI EditMode 193/193·Development 설정 스크립트 컴파일·펫 저장 31/31 통과. Play Mode에서 안개 표시와 임시 마커의 표시/숨김을 확인했고 치트의 Play 확인은 미수행이다. 이동·저장·입력·치트와 체감은 MF01~MF10 사용자 테스트 대기다.
 
 퀘스트 길안내 연출(2026-11-22): [설계](../../Assets/docs/design/ui-player/QUEST_PATH_GUIDANCE_DESIGN.md)·[작업 상태](../work-status/quest-path-guidance.md). 미니맵 HUD 없이 키 탭 1회로 목표 방향 길을 나비가 안내하고(가까운 실제 나비 군집 + 경로 전체를 흐르는 빛나는 나비 행렬·잔광, 약 18초), 연출은 인터페이스로 분리해 바람 등으로 교체한다. 경로가 없으면 아무 연출도 하지 않고, 전투 중에는 X가 동작하지 않으며, 퀘스트 UI와 시간·날씨 표시는 평소 숨기고 X 입력 시 퀘스트만 잠시 보인다(시계 HUD 제거). P0~P4를 구현했다(나비·바람 구현체, 미니맵 HUD 기본 비표시, 입력 X / L3+서쪽 버튼). 정상 컴파일·UI·Input EditMode 214/214 통과. 실제 월드 길안내·미관·입력은 GD01~GD07 사용자 테스트 대기다.
@@ -23,11 +25,17 @@
 
 ## 진행 기록
 
+**훈련장 진입 불가 수정(2026-11-28).** `1674cd12`의 씬 목록 정리에서 `CombatTestMap`·`CameraTestMap`이 빌드 설정에서 빠졌다. 그래서 `TrainingGroundTravel.CanEnter`가 거짓이 되어 게임 메뉴의 훈련장 버튼이 숨겨졌다. 두 씬을 다시 등록했고, 설정의 훈련 맵·복귀 지역이 씬 목록에 켜져 있는지 확인하는 EditMode 검사를 추가했다. `BuildProfile_Developement`·`BuildProfile_Release`의 씬 목록은 변경하지 않았다. 두 프로필에는 훈련 맵과 RiverBasin4km이 없으므로 Player 빌드 구성은 별도 결정이 필요하다. 검증: Play Mode에서 스크립트 호출로 RiverBasin4km → `CombatTestMap` 입장, 훈련 세션 등록, 대련 시작, 입장 전 좌표 복귀를 확인했다. 게임 메뉴 버튼을 통한 실제 조작과 카메라 테스트 맵 입장은 사용자 테스트 대기이며, 추가한 EditMode 검사는 미실행이다. 복귀 중 `LayaTrainingHost.OnDestroy` → `ShowSummary`(84행)에서 `NullReferenceException` 1건이 기록됐다(미수정).
+
+**구름의 태양 가림.** Day Sky에서 구름 투과율에 따라 태양 원반을 감쇠한다. 얇은 구름은 빛을 일부 통과시키고 두꺼운 구름은 원반을 가린다. Unity 셰이더 검사, 관련 EditMode 32건, GPU 픽셀 비교를 통과했다. 이동하는 구름을 실제 TPS 카메라에서 보는 검수는 사용자 테스트 대기다. [검증과 확인 절차](../work-status/regional-sky/sun-cloud-occlusion.md)
+
 훈련장 스태미나 후속(2026-11-15): [정정·연결 복구·HUD05](../work-status/hud-pet-effects-gauge.md#훈련장-스태미나-후속). 사용자 정정에 따라 상시 표시를 철회하고 필드와 같은 소비/회복 표시·지연 숨김을 유지한다. HUD보다 늦게 준비되거나 씬 이동으로 바뀐 플레이어의 이벤트·위치 추적 연결 누락을 보완했다. 정상 컴파일·수정 후 스태미나 EditMode 10/10 통과, 실제 훈련장 화면은 사용자 테스트 대기다.
 
 HUD 배치·게이지 후속(2026-11-15): [반영·검증·HUD01~04](../work-status/hud-pet-effects-gauge.md). 펫 대기 표시 숨김·발동 알림 오른쪽 분리, 버프/디버프 행 48px 하향과 게이지 초기화 순서에 따른 이벤트 구독 누락 보완을 반영했다. 11월 20일 필살기 키 안내의 프리팹 참조를 복구해 관련 EditMode 42/42를 통과했다. [HUD06 실물 장치 전환 확인](../work-status/hud-pet-effects-gauge.md#필살기-입력-안내-후속). 실제 훈련장 교체·재진입과 화면 품질은 사용자 테스트 대기다.
 
 펫 V3 P1~P3(2026-11-14): [상태·최종 검증·사용자 테스트](../work-status/pet-system/PET_SYSTEM_V3_STATUS.md). 신호 지원·공용 유대 3원천·두 슬롯·가벼운 손놀림·브레이크 교란과 메뉴/HUD를 반영했다. 전체 구현 후 최종 펫 EditMode72/72·AI 회귀27/27·PlayMode16/16, 펫 GA/GE42개 오류0·경고0 및 UI 연결을 확인했다. 전수 GAS에는 범위 밖 오류7·경고599가 남아 있다. A/B는 Astra 재검토 후 보류 유지. 실제 반응·성장 속도·패드/화면·교란 밸런스는 사용자 테스트 대기다.
+
+공중 비행 버그 수정(2026-11-28): [원인·검증·GF01~GF03](../work-status/gliding-input.md#활공-펫-재탑승스태미나-소모-수정2026-11-28). 이중 점프 뒤 펫이 새 행글라이더에 다시 타지 않던 착지 대기 조건을 보완하고, 활공 순항에 초당 5의 스태미나 소모를 추가했다(가속 중에는 기존 15). 관련 EditMode 115/116 통과, 실패 1건은 수영 회복 규칙과 어긋난 기존 검사다. 실제 비행은 사용자 테스트 대기다.
 
 공중 비행 입력 변경(2026-11-14): [입력 설계](../../Assets/docs/design/ui-player/GLIDING_INPUT_DESIGN.md)·[작업 상태](../work-status/gliding-input.md). 자동 순항·W 상승/S 하강·A/D 선회로 교체하고 카메라 피치 고도 조절과 S 전진 감속을 제거했다. 기존 속도·가속·도약/탑승 연결 범위는 유지한다. 정상 컴파일·관련 EditMode55/55·실행 SO 조회 통과. 실제 조작은 GI01~GI04 사용자 테스트 대기다.
 

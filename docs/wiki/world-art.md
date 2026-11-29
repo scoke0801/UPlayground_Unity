@@ -1,10 +1,44 @@
 # 월드와 아트
 
-**RiverBasin4km 전체 지도 재촬영.** 설산 성채·채석장·사막 마을·항구의 현재 저장 배치를 4096² 지도에 다시 반영했다. 에셋 참조와 임포트 규격을 확인했고, 게임 안 전체 지도 확인은 `RB-MAP03` 사용자 테스트 대기다. [작업 상태와 점선 처리](../work-status/river-basin-world.md#4km-미니맵-재촬영과-ctrl-이동)
+**RiverBasin4km 호수 마을 남쪽 능선.** 마을 뒤편을 풀 사면과 암반으로 감싸고, 옛 해안길의 마을 쪽 연결을 끊었다. 북서 첫 전투 길, 동북 물가 샛길과 B3 보행 연결을 저장본에서 확인했다. 실제 TPS 이동은 사용자 테스트 대기다. [전후 화면과 작업 상태](../work-status/river-basin-world.md#호수-마을-남쪽-능선)
+
+**RiverBasin4km 바람그늘 우물 쉼터.** 남쪽 사구의 우물과 야자 4그루를 새로 조형하고 흙집 6채, 돌담, 차양과 하역 소품, 주변 낙석을 마감했다. Unity 프리뷰에 반영했으며 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다. [전후 화면과 작업 상태](../work-status/river-basin-desert-well-art.md)
+
+**RiverBasin4km 짐꾼 그늘터와 사막길 표식.** 사암 단애 앞의 낮은 돌담, 천 차양, 흙집, 하역 소품과 낙석을 다듬고 옛 수로 주변의 길 표식 15개를 석재 이정표로 바꿨다. 프리뷰 씬에 저장했으며 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다. [전후 화면과 작업 상태](../work-status/river-basin-desert-props.md)
+
+**RiverBasin4km 건물 표면 날씨.** 중앙 성채의 기와에 젖음과 빗방울 자국을, 설산 성채 지붕에 가변 적설을, 사막 흙집과 외부 석재에 모래 퇴적을 연결했다. 기존 표면 패스에서 동작한다. 실제 화면과 GPU 비용은 사용자 테스트 대기다. [적용 범위와 확인 절차](../work-status/river-basin-world.md#4km-건물-표면-날씨)
+
+**RiverBasin4km 지역별 날씨.** 같은 시간표의 강수가 설산에서는 눈, 사막에서는 모래바람으로 바뀐다. 천둥은 비가 이어지는 동안에만 들린다. 저장 씬의 날씨 연결과 지역 경계를 확인했다. 실제 화면과 소리는 사용자 테스트 대기다. [적용 상태와 확인 경로](../work-status/river-basin-world.md#4km-지역별-날씨)
+
+**RiverBasin4km 빗줄기.** 비 재질의 밝기 기반 투명도를 활성화했다. Unity 고정 비교에서 빗줄기를 감싸던 어두운 사각 테두리가 사라졌다. 실제 이동 중 시야는 사용자 테스트 대기다. [원인과 검증](../work-status/river-basin-world.md#4km-빗줄기-사각-테두리)
+
+**RiverBasin4km 사막 모랫길과 탐험 거점.** 네 노면의 사막 구간을 모래에 묻히는 표현으로 바꿨다. 북쪽 망루 취락, 작은 암벽의 짐꾼 그늘터, 긴 단애의 옛 채석 흔적, 남쪽 사구의 우물 쉼터를 프리뷰에 저장했다. 새 길 다섯 곳의 보행 표본 9,870개에서 구멍과 장애물 겹침이 없었다. 실제 TPS 이동·카메라와 미술 인수는 사용자 테스트 대기다. [전후 화면과 확인 경로](../work-status/river-basin-desert-discovery.md)
+
+**RiverBasin4km R3 초지와 사막 연결 본선.** 기존 접속점을 유지하면서 1.74km의 선형을 다듬고 초지와 모래 언덕에 접지한 새 노면과 노견을 저장했다. 저장본의 지면·통행 표본 45,305곳을 확인했고 실제 TPS 카메라로 사막 오르막을 촬영했다. 전체 수동 왕복은 사용자 테스트 대기다. [전후 화면·조사·검증](../work-status/river-basin-world.md#r3-초지와-사막-연결-본선)
+
+**RiverBasin4km 중앙 성채 도로와 가판대 배치.** 내성 동쪽 포석을 북동 문루까지 잇고 중성·외성 순환로의 합류부와 노견을 다듬었다. 가판대 22곳과 농막 9곳의 열린 면, 건물 문 앞 여유, 경사 기단을 정비했다. 저장본의 진입부·노견 검사와 임시 NavMesh 검사가 통과했다. 실제 TPS와 미술 인수는 사용자 테스트 대기다. [씬·전후 화면·확인 경로](../work-status/river-basin-world.md#중앙-성채-도로와-가판대-배치)
+
+**RiverBasin4km 전망실 지도대 재제작.** Astra와 Blender MCP로 목재 몰딩, 황동 장석, 방위반, 지형 부조를 모델링하고 ImageGen 종이결을 실제 지도에 합성했다. 중앙 성채 최상층의 기존 자리에 적용했다. [Unity 적용 화면과 원본](../work-status/river-basin-lookout-map.md)
+
+**RiverBasin4km 본채 상층 천장과 전망실.** 계단실 벽 위로 하늘이 보이던 틈을 막았다. 상층을 경비실·기록실·전망실로 꾸몄고, 최상층에 남향 전망창과 실제 River Basin 지도대, 보상 상자를 놓았다. 저장본에서 천장 둘레 264/264와 보행 표본 4,692개를 확인했다. 실제 TPS와 보상 획득은 사용자 테스트 대기다. [전후 화면과 검사](../work-status/river-basin-world.md#중앙-본채-상층-천장과-전망실)
+
+**RiverBasin4km 본채 북문과 최상층 개방.** 외부 북쪽 계단에서 북문으로 들어갈 수 있게 하고, 기존 회랑에서 최상층까지 세 계단을 연결했다. 의전 단상·의자·등불을 재제작해 ImageGen 직물과 자단을 적용했다. Unity 저장본 보행 표본 3,252개와 실내 지붕 5곳을 확인했다. 실제 TPS 조작은 사용자 테스트 대기다. [작업 상태와 검증](../work-status/river-basin-world.md#중앙-본채-북문과-최상층-개방)
+
+**RiverBasin4km 중앙 본채 재건축.** 기와지붕 네 겹과 열린 남문, 등불을 단 실내 전각, 내부 계단으로 잇는 상층 회랑을 새로 모델링해 프리뷰에 저장했다. Unity Editor에서 정문·전각·계단·회랑의 보행 표본 1,360개를 검사했다. 실제 TPS 조작은 사용자 테스트 대기다. [건축 원본·Unity 화면·검증](../work-status/river-basin-world.md#중앙-본채-재건축과-실내-개방)
+
+**RiverBasin4km 중앙 성채 삼중 성곽 건축 재제작.** 외성 30채는 낮은 처마와 목재 덧창, 중성 24채는 높은 청록 기와와 장식 처마받침, 내성 12채는 겹지붕과 금빛 마감으로 구분했다. 프리뷰 저장본에서 건물 지붕 충돌 62/62와 정자 2/2를 확인했다. 실제 TPS와 미술 인수는 사용자 테스트 대기다. [Unity 전후 화면·Blender 원본·검사 결과](../work-status/river-basin-world.md#중앙-성채-삼중-성곽-건축-재제작)
+
+**RiverBasin4km 중앙 성채 실내와 외성 농막.** 건물 63채의 실내 여유를 보강하고 농막 9개를 교체했다. 연립 공방의 큰 판재형 진열장을 열린 선반으로 바꿨으며, 농막 내부 소품을 벽 쪽으로 모았다. [전후 화면과 검증](../work-status/river-basin-world.md#중앙-성채-실내-확장과-외성-농막)
+
+**RiverBasin4km 중앙 성채 건물과 가판대 변형.** 13종을 사용해 건물 62채와 가판대 34개를 교체했다. 저장본에서 통행 표본 14,694/14,694, 천장 충돌 62/62를 확인했다. 실제 TPS 조작과 미술은 사용자 테스트 대기다. [전후 화면과 확인 절차](../work-status/river-basin-world.md#중앙-성채-건물과-장터-가판대-변형)
+
+**RiverBasin4km 외성 기와집 실내 탐색.** 참고 이미지의 `House_Tile_D` 한 채에 양쪽 출입구, 작업방, 측면 마루를 제작해 씬에 반영했다. Unity Editor 통행 캡슐 909/909와 천장 충돌을 확인했다. TPS 조작·카메라·미술은 사용자 테스트 대기다. [전후 화면과 검증](../work-status/river-basin-world.md#외성-기와집-실내-탐색)
+
+**RiverBasin4km 전체 지도 재촬영.** 11월 28일 저장된 프리뷰를 다시 촬영해 R3 본선의 새 선형을 4096² 지도에 반영했다. 기존 배경 참조와 좌표 규격을 확인했고, 게임 안 전체 지도 확인은 `RB-MAP04` 사용자 테스트 대기다. [작업 상태와 점선 처리](../work-status/river-basin-world.md#4km-미니맵-재촬영과-ctrl-이동)
 
 **RiverBasin4km 설산 서쪽 골목.** 사용자 요청으로 기본 씬의 옛 폐성 벽과 잔해를 제거하고 오르막과 돌 표식을 유지했다. [저장본 확인과 화면](../work-status/snow-fortress.md#서쪽-골목-옛-폐성-제거)
 
-**RiverBasin4km 채석장 갱도 카메라.** 기존 자동 분류에서 천장 50개 중 48개가 페이드 대상이었다. 갱도 천장을 카메라 충돌 대상으로 지정하고 Unity에서 50개 모두 충돌 분류와 지붕 제공 플래그가 적용된 것을 확인했다. 실제 TPS 화면 확인은 사용자 테스트 대기다. [작업 상태와 재현 절차](../work-status/river-basin-world.md#채석장-갱도-카메라-관통과-디더링)
+**RiverBasin4km 채석장 갱도 카메라.** 천장 충돌 규칙을 적용한 뒤에도 외부가 보인다는 제보를 받아 A·B·C 입구와 중앙 미로의 연결부, 입구 경사로의 천장 이음을 보수했다. Unity에서 접속부 상단 3곳의 차폐와 보행 개구부를 확인했다. 실제 TPS 화면은 `QCAM-01` 사용자 테스트 대기다. [작업 상태와 재현 절차](../work-status/river-basin-world.md#채석장-갱도-카메라-관통과-디더링)
 
 **RiverBasin4km 설산 본성 실내.** 중앙 홀의 깃발을 MagicaCloth2로 연결하고 책장·등화대·양쪽 계단을 보강했다. Editor Play에서 깃발 6개의 윗단 고정과 아랫단 움직임, 계단 64개 지지면과 임시 NavMesh 4경로를 확인했다. 실제 조작과 천 움직임의 미술 확인은 사용자 테스트 대기다. [실내 화면과 작업 상태](../work-status/snow-fortress.md#본성-실내-소품과-깃발)
 
@@ -146,6 +180,8 @@
 
 **RiverBasin4km 툰 안개.** Built-in Fog를 끄고 4km 전용 프로필과 기존 날씨 컨트롤러를 연결했다. B1 진입로와 수면 고정 시점에서 수역 합성 경로의 적용을 확인했다. 실제 플레이 가독성과 수면 경계는 사용자 테스트 대기다. [4km 적용 상태](../work-status/toon-fog/TaskStatus.md#riverbasin4km-적용) · [전후 화면](../work-status/toon-fog/Validation.md#riverbasin4km-고정-카메라)
 
+**RiverBasin4km 야간 설산 원경.** 시간대별 안개 밝기를 연결했다. 호수 마을 시작점의 야간 비교에서 눈과 바위 능선이 구분된다. [비교 화면과 검증](../work-status/toon-fog/TaskStatus.md#riverbasin4km-야간-원경)
+
 [오픈월드 맵 제작 가이드](../../Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md)에서 지역의 탐험 목표, 랜드마크, 이동 동선을 정한다. 거점과 주변 동선을 블록아웃으로 주행해 본 뒤 아트와 콘텐츠를 배치한다.
 
 **RiverBasinWorld · 4km 제작용 지형.** 북부 산맥과 동부 협곡을 4km 월드 좌표에서 새로 만들고, 같은 씬에 제작 TerrainData 64장·지형 재질·타일별 수면을 연결했다. Editor 재개방에서 경계 112곳과 콜라이더·수면 참조를 확인했다. [공간 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_WORLD_REBUILD_DESIGN.md) · [4km 씬과 검증](../work-status/river-basin-world.md#4km-제작용-heightmap-적용)
@@ -259,6 +295,10 @@ LakeVillageWorld 대기 프레임 저하(2026-11-14~15): [조사·최종 근거]
 - 캡처 조명은 인게임 낮 시간대(WorldLighting `time01=0.38` 태양·LakeVillageWorld 하늘·LakeAtmosphere 볼륨)를 임시 씬에 복제해 찍었다.
 - 한계: 카테고리는 자동 분류, 캡처는 LOD0·고정 조명이라 실제 플레이 화면과는 다르고 색감은 참고용이다. 44개 제외·7개 빈 캡처가 있다. 미술 품질 판단의 근거로 쓰지 않는다. [범위·한계·검증](../work-status/asset-catalog.md)
 - 팩이 바뀌면 [재생성 절차](../../Tools/AssetCatalog/README.md)로 갱신한다. 결과물은 `docs/asset-catalog/`에 있고 Git 커밋은 하지 않았다.
+
+## 환경 에셋 제작 스킬
+
+2026-11-28. 소품·시설물, 건물·차양, 식생, 천 작업의 Blender 저작과 Unity 배치·검증을 [uplayground-environment-assets](../../.claude/skills/uplayground-environment-assets/SKILL.md)에 정리했다. 호수 마을 사례의 방향 표지·시각 연동 등잔·뿌리 접지·MagicaCloth2 검증을 재사용할 수 있다. [작성 상태와 원래 사례](../work-status/river-basin-world.md#호수-마을-시작-필드-재설계)
 
 ## 유기체 모델링 품질 스킬
 

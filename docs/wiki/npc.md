@@ -4,12 +4,19 @@
 
 - [생활 AI 현재 상태](../work-status/npc-life-ai/STATUS.md), [NPC 외형 저작](../../Assets/docs/guide/NPC_APPEARANCE_AUTHORING_GUIDE.md)
 - [NPC 일상 애니메이션 저작](../../Assets/docs/guide/NPC_DAILY_ANIMATION_AUTHORING_GUIDE.md): 기존 클립 재사용과 실제 접지·접촉·반복·중단 복구 검수 기준. [2026-11-15 재작업 상태](../work-status/npc-daily-animation/STATUS.md).
+- Blender 휴머노이드 클립 저작 절차와 수선 모션 원본이 있다. 2026-11-28 조사에서 설치된 전용 저작 스킬은 확인되지 않았다. [설치 현황과 외부 스킬 비교](../work-status/blender-humanoid-animation-skills.md)
 - [월드·NPC 설계](../world_event_npc_system_design.html), [대사 Bake 설계](../NPC_Dialogue_Bake_Harness_Design.html)
 - Bake의 [계약](../dialogue-bake/CONTRACT.md), [파이프라인](../dialogue-bake/PIPELINE.md), [검수](../dialogue-bake/REVIEW.md), [실제 연결 조사](../dialogue-bake/SOURCE_AUDIT.md)
 
 설계 예시를 정식 세계관 사실이나 구현 완료로 해석하지 않는다. 기존 시간·저장·NpcBrain/NpcRoutine·시뮬레이션 소유권을 먼저 재사용한다.
 
 ## 진행과 차단 항목
+
+- RiverBasin4km 프리뷰의 우물 곁·가게 주민에 출발 대화를 연결하고 북서 길목 주민과 성채 마을 길드 접수원을 배치했다. 저장본의 NPC 화자 연결 4개를 확인했다. 실제 대화와 발급은 사용자 테스트 대기다. [배치와 검증](../work-status/river-basin-story-writing.md#출발-퀘스트와-첫-조우-프리뷰-반영)
+
+- 2026-11-28 RiverBasin4km 시작의 마을 프리뷰에 기존 생활형 NPC 3명을 배치했다. 우물 곁, 가게 앞, 어구 창고 옆의 프리팹 참조와 접지·충돌을 저장본에서 확인했다. 실제 TPS와 대기 동작 재생은 사용자 테스트 대기다. [좌표와 화면](../work-status/river-basin-story-writing.md#시작의-마을-npc-배치)
+
+- 2026-11-28 River Basin 명성 반응 설계 초안. 같은 NPC의 인사·안내·면담 수락이 지역 공적에 따라 달라지는 후보를 정리했다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#재방문에서-체감하는-명성) · [작업 상태](../work-status/river-basin-story-writing.md)
 
 - 2026-11-17 [NPC 정렬 후속 확대](../work-status/npc-work-alignment.md#다른-npc-확대--2026-11-17): 조이·헤이즐·모건 작업점 4곳과 소담 고정 작업에 재생 전 정렬을 연결했다. SO 4개·프리팹 참조 5곳·정규 월드 상속 확인, 관련 테스트 어셈블리까지 보조 C# 컴파일 오류 0. Unity 연결 종료로 확대본 회귀 실행은 미수행이며 연목의 기존 56/56을 승계하지 않는다. 실제 접촉·반복·중단/재개는 사용자 테스트 대기다.
 

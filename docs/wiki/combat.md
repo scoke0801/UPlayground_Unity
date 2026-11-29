@@ -1,5 +1,11 @@
 # 전투와 실행 데이터
 
+- 2026-11-28 [장판 기믹 보스 "숲의 수호자" 1단계](../work-status/forest-warden-boss.md) · [설계](../../Assets/docs/design/combat/monster/FOREST_WARDEN_BOSS_DESIGN.md): 순차 장판·보스 중심 대폭발·브레이크로 끊는 회복 시전을 구현했다. 세 기믹, 장판 표시, 장판 밖 회피를 Play Mode에서 확인했다. 피격 함수 직접 입력으로 저지를 시험하다 **경직치 브레이크가 저지 조건을 우회하는 결함**을 찾아 고쳤다(`IgnoresPoiseDamage`, 필요 게이지 40%). 실제 키 입력 저지와 체감은 `사용자 테스트 대기`다. 기존 장판 FX가 훈련장에서 보이지 않는 문제를 발견해 보스는 전용 장판을 쓴다.
+
+- 2026-11-28 [설아(활) 궁극기 재제작 1차 후보](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md#설아-bow): 화살비 투사체가 비행 없는 지면 장판임을 확인하고, 구매 활 모캡 약 20개를 실제 설아 모델에서 측정했다. 공중·회전 계열(Skill 2/6/8)은 상승탄·조준 정합이 없어 비교용이다. 지상 측면 만작 `Bow_Attack_A_1_All`(해제 1.20초)에 척추 측굴로 발사각 +40°를 더한 F안(리드 권장)과, 높은 조준 모캡 `A_3` 세트에 절반의 측굴을 더한 G안(+34°, 캔트 사격)을 포함해 30fps 영상 7종과 2×3 비교 영상을 만들었다. 측굴 포즈는 Humanoid 근육 왕복에서 손실 없이 보존됨을 확인했다. 사용자 판정 "F 채택 / 당긴 자세 +0.3초"에 따라 `SeolA_SkyShot`(2.633초, 해제 1.467초 조준 +42.8°, 손가락 열림·시위 커브 포함)을 합성해 `SeolA_Ultimate.asset`에 연결했다. 발사·컷인·카메라·캔슬을 재배치하고 파지 보정 이벤트는 제거했다. Ability·피해·비용은 그대로다. MotionWarp·MotionImpact 검증과 EditMode 40/40을 통과했다. **실전 S01~S07은 사용자 확인 대기**다.
+
+- 2026-11-28 [궁극기용 Blender 스킬](../../.claude/skills/uplayground-ultimate-animation/SKILL.md)을 프로젝트 작업 지침에 연결했다. 로컬 Codex에 EL4CTEO 애니메이션·공통 스킬 설치와 Blender 5.2.2의 Action 조회를 확인했다. [설치 버전과 검증 범위](../work-status/blender-humanoid-animation-skills.md#설치와-검증)
+
 - 2026-11-17 [KINEMATION MotionWarping 조사](../work-status/kinemation-motion-warping-investigation.md): 구매 패키지의 다구간 루트 이동 보정·파쿠르 예제·Editor 구조를 조사했다. 현재 전투 실행은 자체 MotionWarpController이며 구매 TwoBoneIk는 무기 파지·조준·글라이더에서 사용 중이다. 구매 실행 컴포넌트의 Rigidbody 위치 인자·빈 구간·상태 복구 위험을 정적으로 확인했다. 구현 변경·Unity 실행 검증은 하지 않았다.
 - 같은 조사 문서의 **KCC 연동 검토**: 목표 자세 평가와 상태의 UpdateVelocity/UpdateRotation 적용 분리로 연동 가능하다. MoveCharacter는 현재 Simulator의 시간 배율 미적용 Phase 1에서 처리되므로 단순 API 교체는 비권장이다. 전투 실행은 유지하고 정적 낮은 턱부터 기존 MotionSet/KCC 경로로 연결하는 안을 제시했다. 구현·실행 검증은 미수행이다.
 

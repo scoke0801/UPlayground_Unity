@@ -160,7 +160,15 @@ namespace UPlayGround.Gameplay.World.ToonFog
             Height.x *= density;
             Colors = _current.Colors;
             HeightTint = _current.HeightTint;
-            EnvironmentTint = _environmentTint;
+            float scattering = 1f;
+            var scatteringCurve = world.profile.timeOfDayScattering;
+            if (input.DayProgress01 is float dayProgress && scatteringCurve != null && scatteringCurve.length > 0)
+            {
+                float value = scatteringCurve.Evaluate(Mathf.Repeat(dayProgress, 1f));
+                if (float.IsFinite(value)) scattering = Mathf.Clamp01(value);
+            }
+            // 야간에는 산란광을 낮추고 안개에 의한 가림 정도는 유지한다.
+            EnvironmentTint = _environmentTint * scattering;
             ResolveLocals(camera, quality, _environmentWind, Height.w * density, delta, reset);
             return true;
         }

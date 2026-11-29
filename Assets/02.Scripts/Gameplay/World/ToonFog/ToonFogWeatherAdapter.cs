@@ -1,6 +1,7 @@
 using UnityEngine;
 using UPlayGround.Data.Combat;
 using UPlayGround.Data.Rendering;
+using UPlayGround.Data.World;
 using UPlayGround.Gameplay.World.LivingWorld;
 using UPlayGround.Manager;
 
@@ -15,10 +16,12 @@ namespace UPlayGround.Gameplay.World.ToonFog
         public bool TryGetInput(Camera camera, out ToonFogEnvironmentInput input)
         {
             input = ToonFogEnvironmentInput.Identity;
+            if (Application.isPlaying && Services.TryGet<IGameTimeService>(out var time))
+                input.DayProgress01 = time.MinuteOfDay / WorldTimeSettingsSO.MinutesPerDay;
             if (_weather != null && _weather.IsReady && _quality != null)
             {
                 input.DensityMultiplier = Mathf.Lerp(1, _quality.rainDensityMultiplier,
-                    Mathf.Max(_weather.Current.Rain, _weather.Current.Storm));
+                    Mathf.Max(Mathf.Max(_weather.Current.Rain, _weather.Current.Storm), _weather.Current.Sandstorm));
                 input.WindVelocityXZ = _weather.Current.Wind * _quality.weatherWindMetersPerSecond;
             }
             if (camera.cameraType == CameraType.Game && Application.isPlaying &&

@@ -9,6 +9,7 @@ namespace UPlayGround.Gameplay.World.ToonFog
     {
         public float DensityMultiplier;
         public Color TintMultiplier;
+        public float? DayProgress01;
         public Vector2 WindVelocityXZ;
         public float CombatWeight;
         public Transform PlayerAnchor;
@@ -24,6 +25,7 @@ namespace UPlayGround.Gameplay.World.ToonFog
             && float.IsFinite(TintMultiplier.r) && float.IsFinite(TintMultiplier.g)
             && float.IsFinite(TintMultiplier.b) && TintMultiplier.r >= 0 && TintMultiplier.g >= 0 && TintMultiplier.b >= 0
             && float.IsFinite(WindVelocityXZ.x) && float.IsFinite(WindVelocityXZ.y)
+            && (!DayProgress01.HasValue || float.IsFinite(DayProgress01.Value))
             && float.IsFinite(CombatWeight);
     }
 

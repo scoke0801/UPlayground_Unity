@@ -22,6 +22,8 @@ namespace UPlayGround.Data.Rendering
         [Header("팔레트")]
         public Gradient distanceGradient = new();
         public Color heightTint = Color.gray;
+        [Tooltip("하루 진행도(자정 0, 정오 0.5)에 따른 안개 산란광 배율. 비워 두면 1이다.")]
+        public AnimationCurve timeOfDayScattering = new();
 
         [Header("가시성")]
         [Min(0)] public float nearClearDistance = 8;

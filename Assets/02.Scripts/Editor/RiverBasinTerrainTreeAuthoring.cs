@@ -49,6 +49,9 @@ namespace UPlayGround.EditorTools
                 var roots = scene.GetRootGameObjects();
                 var terrains = new List<Terrain>();
                 var assets = new List<TerrainTreePromotionTileSO>();
+                var manager = roots.SelectMany(root => root.GetComponentsInChildren<TerrainTreePromotion>(true)).SingleOrDefault();
+                var connected = manager != null ? ReadReferences(manager).ToDictionary(pair => pair.terrain, pair => pair.table)
+                    : new Dictionary<Terrain, TerrainTreePromotionTileSO>();
                 int eligible = 0;
                 foreach (var terrain in roots.SelectMany(root => root.GetComponentsInChildren<Terrain>(true)).OrderBy(value => value.name))
                 {
@@ -56,8 +59,11 @@ namespace UPlayGround.EditorTools
                     var prototypes = data.treePrototypes;
                     var mapped = species.Where(entry => prototypes.Any(prototype => prototype.prefab == entry.source)).ToArray();
                     if (mapped.Length == 0 || data.treeInstanceCount == 0) continue;
-                    string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(data));
-                    var table = LoadOrCreateTable(Data + "/" + guid + ".asset", data, prototypes, mapped, created);
+                    // 지형 에셋이 교체돼도 연결된 표를 이어 써야 저장 ID가 유지된다.
+                    string tablePath = connected.TryGetValue(terrain, out var previous) && previous != null
+                        ? AssetDatabase.GetAssetPath(previous)
+                        : Data + "/" + AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(data)) + ".asset";
+                    var table = LoadOrCreateTable(tablePath, data, prototypes, mapped, created);
                     eligible += table.placements.Count(placement => !string.IsNullOrEmpty(placement.id));
                     terrains.Add(terrain);
                     assets.Add(table);
@@ -66,7 +72,6 @@ namespace UPlayGround.EditorTools
 
                 var weather = roots.SelectMany(root => root.GetComponentsInChildren<EnvironmentController>(true)).SingleOrDefault();
                 var context = roots.SelectMany(root => root.GetComponentsInChildren<SceneContext>(true)).Single();
-                var manager = roots.SelectMany(root => root.GetComponentsInChildren<TerrainTreePromotion>(true)).SingleOrDefault();
                 GameObject node = manager != null ? manager.gameObject : new GameObject("지형 수목 반응");
                 if (manager == null)
                 {
@@ -93,6 +98,76 @@ namespace UPlayGround.EditorTools
             {
                 EditorSceneManager.ClosePreviewScene(preview);
                 if (opened) EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        /// <summary>열린 씬의 지형과 어긋난 ID 표만 제자리에서 갱신한다. 씬은 수정·저장하지 않는다.</summary>
+        [UPlaygroundTool("RiverBasin.RefreshTerrainTreeTables")]
+        public static string RefreshTables()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+                throw new InvalidOperationException("Edit Mode에서 저작하세요.");
+            Scene scene = SceneManager.GetSceneByPath(World + "Preview/RiverBasin4km.unity");
+            if (!scene.isLoaded) throw new InvalidOperationException("RiverBasin4km 씬을 먼저 여세요.");
+            var manager = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<TerrainTreePromotion>(true)).Single();
+            Undo.IncrementCurrentGroup();
+            int group = Undo.GetCurrentGroup();
+            var updated = new List<TerrainTreePromotionTileSO>();
+            var report = new List<string>();
+            try
+            {
+                foreach (var (terrain, table) in ReadReferences(manager))
+                {
+                    var data = terrain.terrainData;
+                    if (table.source == data && MatchesInstances(table, data)) continue;
+                    var prototypes = data.treePrototypes;
+                    if (table.species.Any(entry => prototypes.All(prototype => prototype.prefab != entry.source)))
+                        throw new InvalidOperationException(terrain.name + "에 승격 수종이 없습니다.");
+                    var before = new HashSet<string>(table.placements.Select(placement => placement.id)
+                        .Where(id => !string.IsNullOrEmpty(id)));
+                    LoadOrCreateTable(AssetDatabase.GetAssetPath(table), data, prototypes, table.species, new List<string>());
+                    var after = table.placements.Select(placement => placement.id).Where(id => !string.IsNullOrEmpty(id)).ToArray();
+                    int kept = after.Count(before.Contains);
+                    report.Add($"{terrain.name}: 유지 {kept}, 신규 {after.Length - kept}, 제거 {before.Count - kept}");
+                    updated.Add(table);
+                }
+                foreach (var table in updated) AssetDatabase.SaveAssetIfDirty(table);
+                Undo.CollapseUndoOperations(group);
+                return report.Count == 0 ? "갱신할 표가 없습니다." : string.Join("\n", report);
+            }
+            catch
+            {
+                Undo.RevertAllDownToGroup(group);
+                foreach (var table in updated)
+                {
+                    EditorUtility.SetDirty(table);
+                    AssetDatabase.SaveAssetIfDirty(table);
+                }
+                throw;
+            }
+        }
+
+        private static bool MatchesInstances(TerrainTreePromotionTileSO table, TerrainData data)
+        {
+            var instances = data.treeInstances;
+            if (table.placements.Length != instances.Length) return false;
+            for (int i = 0; i < instances.Length; i++)
+                if (!instances[i].position.Equals(table.placements[i].position)
+                    || instances[i].prototypeIndex != table.placements[i].prototype) return false;
+            return true;
+        }
+
+        private static IEnumerable<(Terrain terrain, TerrainTreePromotionTileSO table)> ReadReferences(TerrainTreePromotion promotion)
+        {
+            var data = new SerializedObject(promotion);
+            var terrainArray = data.FindProperty("_terrains");
+            var tableArray = data.FindProperty("_tiles");
+            for (int i = 0; i < Mathf.Min(terrainArray.arraySize, tableArray.arraySize); i++)
+            {
+                var terrain = terrainArray.GetArrayElementAtIndex(i).objectReferenceValue as Terrain;
+                if (terrain != null)
+                    yield return (terrain, (TerrainTreePromotionTileSO)tableArray.GetArrayElementAtIndex(i).objectReferenceValue);
             }
         }
 
@@ -183,11 +258,12 @@ namespace UPlayGround.EditorTools
             bool isNew = table == null;
             if (isNew) table = ScriptableObject.CreateInstance<TerrainTreePromotionTileSO>();
             else Undo.RecordObject(table, "지형 나무 배치 ID 갱신");
-            var stable = new Dictionary<(GameObject, Vector3), string>();
+            // 지형 높이를 손보면 Y만 바뀌므로 같은 나무인지는 수종과 수평 위치로 판정한다.
+            var stable = new Dictionary<(GameObject, float, float), string>();
             if (table.placements != null)
                 foreach (var previous in table.placements)
                     if (!string.IsNullOrEmpty(previous.id) && previous.sourcePrototype != null)
-                        stable.Add((previous.sourcePrototype, previous.position), previous.id);
+                        stable.Add((previous.sourcePrototype, previous.position.x, previous.position.z), previous.id);
             var speciesSources = new HashSet<GameObject>(species.Select(entry => entry.source));
             var instances = source.treeInstances;
             var placements = new TerrainTreePromotionTileSO.Placement[instances.Length];
@@ -196,7 +272,7 @@ namespace UPlayGround.EditorTools
                 var instance = instances[i];
                 var prototype = prototypes[instance.prototypeIndex].prefab;
                 string id = null;
-                if (speciesSources.Contains(prototype) && !stable.TryGetValue((prototype, instance.position), out id))
+                if (speciesSources.Contains(prototype) && !stable.TryGetValue((prototype, instance.position.x, instance.position.z), out id))
                     id = Guid.NewGuid().ToString("N");
                 placements[i] = new TerrainTreePromotionTileSO.Placement { id = id, position = instance.position,
                     prototype = instance.prototypeIndex, sourcePrototype = id != null ? prototype : null };

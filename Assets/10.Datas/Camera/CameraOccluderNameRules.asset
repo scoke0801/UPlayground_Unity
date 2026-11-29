@@ -610,3 +610,18 @@ MonoBehaviour:
     mode: 0
     coversInterior: 1
     note: "사막 취수장의 외벽과 중앙 통로 천장 충돌."
+  - namePattern: House_Tile_D_Walkable
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "외성 농가의 문턱, 계단, 실내 바닥과 측면 마루."
+  - namePattern: RB_Stonegate_Structure_
+    isPrefix: 1
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채에 재제작한 실내 건축의 벽과 천장."
+  - namePattern: RB_Stonegate_Walk_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 0
+    note: "중앙 성채 건축과 가판대의 보행면, 계단과 진입 단."

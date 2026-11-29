@@ -120,8 +120,9 @@ float EvaluateCloudLight(float3 position, float3 lightDirection, float2 travelUV
 }
 
 half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPalette,
-    float2 travelUV, float clock, float2 pixel)
+    float2 travelUV, float clock, float2 pixel, out float sunTransmission)
 {
+    sunTransmission = 1;
     float angularFootprint = max(length(fwidth(view)), 0.00001);
     float horizonFade = smoothstep(-0.01, 0.025, view.y);
     if (_CloudCoverage <= 0 || horizonFade <= 0) return background;
@@ -151,6 +152,7 @@ half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPa
     half3 lightColor = lerp(lerp(_CloudLightColor.rgb, _RainCloudLightColor.rgb * rainDaylight, _RainCloudIntensity), _NightHorizon.rgb, nightPalette);
     half3 shadowColor = lerp(lerp(_CloudShadowColor.rgb, _RainCloudShadowColor.rgb * rainDaylight, _RainCloudIntensity), _NightZenith.rgb, nightPalette);
     float transmission = 1;
+    const float opaqueTransmission = 0.015;
     half3 radiance = 0;
     float flashDirection = 0.2 + 0.8 * pow(saturate(dot(view, _Lightning.xyz)), 5);
 
@@ -196,13 +198,16 @@ half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPa
             float sampleOpacity = 1 - exp(-extinction);
             radiance += transmission * sampleOpacity * cloudColor;
             transmission *= 1 - sampleOpacity;
-            if (transmission < 0.015) break;
+            if (transmission < opaqueTransmission) break;
         }
         distanceAlongRay += sampleLength;
         if (distanceAlongRay >= end) break;
     }
     half3 color = radiance + background * transmission;
     color += half3(0.63, 0.75, 1) * _Lightning.w * flashDirection * 0.04;
+    // 적분 조기 종료점에서 원반의 잔광을 없애고 얇은 구름은 부드럽게 통과시킨다.
+    float diskTransmission = saturate((transmission - opaqueTransmission) / (1 - opaqueTransmission));
+    sunTransmission = lerp(1, diskTransmission * diskTransmission, horizonFade);
     return lerp(background, color, horizonFade);
 }
 

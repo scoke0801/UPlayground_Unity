@@ -84,4 +84,7 @@
 <p>RegionalSky_LakeReflection은64px/2초의 하늘 전용 프로브다. 수면 Simple/명시 anchor로 연결했고 Unity의 가장 가까운 프로브 검사에서 해당 프로브 하나·가중치1을 확인했다. 실제 드로우 큐브맵·팝·GPU는 미검증이다. 저장 전후 기존 문서104,766개 중 의도한5개 변경·신규6개·삭제0으로 나머지104,761개는 바이트 동일하다.</p>
 <p>최신 Unity Console 오류0, DaySky 셰이더 오류/메시지0, 관련 Missing Script0과 참조 검사를 확인했다. RegionalSkyTests는 총10건 통과(실패/건너뜀0)다. CLI 런타임 오류0/경고11, 테스트 어셈블리 오류0/경고0도 확인했다. 실제 Play·미술·GPU 결과로 대신 표현하지 않는다.</p>
 <p>기준 확보·실제 길의 경계·반사 소비·사용자 테스트 절차는 <a href="../../../../../docs/work-status/regional-sky/REGIONAL_SKY_FOLLOWUP_TEST_SPEC.html">후속 테스트 명세</a>를 따른다. 검사 기록은 <code>output/RegionalSky/Followup/verification.json</code>이다. 변경 전 화면·GPU는 미확보이며 기존 아트리뷰 캡처를 기준으로 가장하지 않았다. 변경 전 본편149MB 백업은 재현과 커밋 전 데이터 보존을 위해 남겼고, 저장 내용 비교용 임시 씬은 삭제했다. Player·Addressables 빌드와 커밋은 하지 않았다.</p>
+<h2>9. 구름에 가려지는 태양 원반</h2>
+<p>태양 원반의 직접광은 기존 구름 적분에서 얻은 시선 투과율로 감쇠한다. 볼륨 적분의 조기 종료 투과율을 원반 기여 0으로 삼고, 맑은 하늘까지의 범위를 정규화해 제곱한다. 얇은 구름에서는 원반이 흐려지고 빽빽한 구름에서는 원반이 사라진다. 평면 구름은 픽셀 불투명도의 여집합을 제곱하고, 고층운은 각 경로의 알파에 따라 빛을 추가로 감쇠한다. 구름의 역광 산란과 가장자리 빛은 기존 조명 계산을 사용한다. <a href="https://www.advances.realtimerendering.com/s2017/Nubis%20-%20Authoring%20Realtime%20Volumetric%20Cloudscapes%20with%20the%20Decima%20Engine%20-%20Final%20.pdf">Guerrilla의 Nubis 발표</a> · <a href="https://sebh.github.io/publications/egsr2020.pdf">Hillaire의 대기 산란 및 원반 합성 연구</a>.</p>
+<p>GPU 확인 결과와 본편 TPS 확인 절차는 <a href="../../../../../docs/work-status/regional-sky/sun-cloud-occlusion.md">태양 가림 작업 상태</a>에 기록한다.</p>
 </body></html>

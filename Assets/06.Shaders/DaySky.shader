@@ -228,9 +228,9 @@ Shader "UPlayGround/Environment/Day Sky"
                 sky += haloColor * pow(sunDot, _HaloPower) * _HaloStrength * visibility;
                 float corona = exp2(-(1 - sunDot) / max(1 - cos(radians(_SunCoronaRadius)), 0.0001));
                 sky += haloColor * corona * _SunCoronaStrength * visibility;
-                sky += _SunColor.rgb * disk * visibility;
                 sky += DrawNight(view, sun);
                 float rainDaylight = lerp(0.06, 1, smoothstep(-0.12, 0.12, sun.y));
+                half3 sunDisk = _SunColor.rgb * disk * visibility * (1 - _RainCloudIntensity * 0.85);
                 sky = lerp(sky, _OvercastSkyColor.rgb * rainDaylight * lerp(1.08, 0.8, height),
                     _RainCloudIntensity * 0.85);
 
@@ -276,7 +276,10 @@ Shader "UPlayGround/Environment/Day Sky"
                     highColor = lerp(highColor, _NightHorizon.rgb, nightPalette);
                     highColor = lerp(highColor, lerp(_HorizonColor.rgb, _NightHorizon.rgb, nightPalette), 0.25);
                     sky = lerp(sky, highColor, highAlpha);
-                    return half4(RenderCloudVolume(view, sun, sky, nightPalette, travelUV, clock, input.positionCS.xy) * _Exposure, 1);
+                    float sunTransmission;
+                    half3 cloudSky = RenderCloudVolume(view, sun, sky, nightPalette, travelUV, clock,
+                        input.positionCS.xy, sunTransmission);
+                    return half4((cloudSky + sunDisk * (1 - highAlpha) * sunTransmission) * _Exposure, 1);
                 }
                 float2 shape = SAMPLE_TEXTURE2D(_CloudMap, sampler_CloudMap, uv).rg;
                 float detail = SAMPLE_TEXTURE2D(_CloudMap, sampler_CloudMap, uv * 2.71 + clock * _CloudEvolution).g;
@@ -309,13 +312,14 @@ Shader "UPlayGround/Environment/Day Sky"
                     float highAlpha = smoothstep(highThreshold, highThreshold + 0.15, highDensity) * fade * 0.35;
                     half3 highColor = lerp(_CloudLightColor.rgb, _NightHorizon.rgb, nightPalette);
                     sky = lerp(sky, highColor, highAlpha);
+                    sunDisk *= 1 - highAlpha;
                 }
-                // 두꺼운 중심의 태양 원반을 더 가리고 얇은 가장자리의 빛을 남긴다.
-                float occlusion = alpha * thickness * _CloudThickness;
-                sky -= _SunColor.rgb * disk * visibility * occlusion;
+                // 평면 구름은 픽셀 불투명도를 태양 원반의 감쇠에도 사용한다.
+                float sunTransmission = 1 - alpha;
                 float flash = _Lightning.w * (0.2 + 0.8 * pow(saturate(dot(view, _Lightning.xyz)), 5));
                 half3 stormLight = half3(0.63, 0.75, 1) * flash;
-                return half4((lerp(sky, cloud, alpha) + stormLight * (0.04 + alpha * 0.2)) * _Exposure, 1);
+                half3 color = lerp(sky, cloud, alpha) + sunDisk * (sunTransmission * sunTransmission);
+                return half4((color + stormLight * (0.04 + alpha * 0.2)) * _Exposure, 1);
             }
             ENDHLSL
         }

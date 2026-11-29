@@ -42,12 +42,27 @@ namespace UPlayGround.FlowGraph.Tests
         }
 
         [Test]
+        public void 새_게임_시작_맵은_지도_설정과_빌드_씬에_등록되어_있다()
+        {
+            var database = AssetDatabase.LoadAssetAtPath<MapConfigDatabaseSO>(DatabasePath);
+            string startMap = database.DefaultStartMapId;
+
+            Assert.That(database.Entries.Count(e => e.mapId == startMap), Is.EqualTo(1), startMap);
+            Assert.That(database.GetConfig(startMap), Is.Not.Null);
+            Assert.That(database.IsRegionListed(startMap), Is.True);
+            Assert.That(EditorBuildSettings.scenes.Count(s =>
+                s.enabled && Path.GetFileNameWithoutExtension(s.path) == startMap), Is.EqualTo(1), startMap);
+        }
+
+        [Test]
         public void 등록된_플레이_씬의_포털_대상은_지역_목록에서_선택할_수_있다()
         {
             var database = AssetDatabase.LoadAssetAtPath<MapConfigDatabaseSO>(DatabasePath);
             Assert.That(database, Is.Not.Null);
             // 통합 월드 씬 이름과 지도에 등록된 논리 지역 ID는 다르다.
             var maps = new HashSet<string>(database.Entries.Select(e => e.mapId)) { database.DefaultStartMapId };
+            // 이전 세이브가 진입하는 옛 호수 월드는 빌드에 남아 있는 동안 지역 간 포털을 계속 검사한다.
+            maps.Add(Path.GetFileNameWithoutExtension(LakeScenePath));
             var errors = new List<string>();
             int count = 0;
             foreach (var buildScene in EditorBuildSettings.scenes.Where(s => s.enabled && maps.Contains(Path.GetFileNameWithoutExtension(s.path))))

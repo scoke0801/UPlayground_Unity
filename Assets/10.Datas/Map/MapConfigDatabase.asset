@@ -37,5 +37,8 @@ MonoBehaviour:
   - mapId: StonegateCitadel
     config: {fileID: 11400000, guid: 8c4c75316b7d19641952cc7899ae93d8, type: 2}
     regionInfo: {fileID: 11400000, guid: 50141df6e723f9646b81c0d2c2bfa732, type: 2}
-  _defaultStartMapId: LakeVillageWorld
+  - mapId: RiverBasin4km
+    config: {fileID: 11400000, guid: e575c1f5e6d9a4441af49c36a204ec98, type: 2}
+    regionInfo: {fileID: 11400000, guid: 46b27ba0e3fbe644d9f29dd0f82887da, type: 2}
+  _defaultStartMapId: RiverBasin4km
   _fogSettings: {fileID: 11400000, guid: c337d6f9417691545b522eb4d0df3a4e, type: 2}

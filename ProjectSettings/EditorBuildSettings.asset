@@ -15,11 +15,20 @@ EditorBuildSettings:
     path: Assets/01.Scenes/GameLogic/Loading.unity
     guid: 0b69a0ee65809dc4290b9bbac999f327
   - enabled: 1
+    path: Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity
+    guid: 2a857c3a0529ef44c961a9d2c630a22f
+  - enabled: 0
     path: Assets/01.Scenes/Scenario/OpenWorld/LakeVillageWorld.unity
     guid: 1e4e737871acd4a468c5917796b2a958
-  - enabled: 1
+  - enabled: 0
     path: Assets/WorldBuilder/Worlds/a808a808a808a808a808a808a808a808/P08Bootstrap.unity
     guid: 1d24770aba890c9409671b8583ce3812
+  - enabled: 1
+    path: Assets/01.Scenes/Test/CombatTestMap.unity
+    guid: 2375cb1b23554396a82982a544037299
+  - enabled: 1
+    path: Assets/01.Scenes/Test/CameraTestMap.unity
+    guid: 1b5994d987356b7419643cbf3ff1e62b
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 0884584a1216f47478d5eea17b69884e, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 4cc2b0777ec6a914f9294f929b183011, type: 3}

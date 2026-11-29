@@ -58,7 +58,20 @@ namespace UPlayGround.UI.Tests
             Assert.That(sceneNames.Count(name => name == config.sceneName), Is.EqualTo(1));
             Assert.That(sceneNames.Count(name => name == config.cameraTestSceneName), Is.EqualTo(1));
             Assert.That(config.cameraTestSceneName, Is.Not.EqualTo(config.sceneName));
-            Assert.That(Application.CanStreamedLevelBeLoaded(config.fallbackReturnScene), Is.True);
+        }
+
+        [Test]
+        public void 훈련_맵과_복귀_지역은_빌드_설정의_씬_목록에_켜져_있다()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<TrainingGroundConfigSO>(ConfigPath);
+            Assert.That(config, Is.Not.Null);
+            // Edit Mode의 CanStreamedLevelBeLoaded는 목록 변경을 바로 반영하지 않아 목록을 직접 확인한다.
+            var enabledScenes = EditorBuildSettings.scenes
+                .Where(scene => scene.enabled)
+                .Select(scene => System.IO.Path.GetFileNameWithoutExtension(scene.path))
+                .ToArray();
+            foreach (string sceneName in new[] { config.sceneName, config.cameraTestSceneName, config.fallbackReturnScene })
+                Assert.That(enabledScenes, Does.Contain(sceneName));
         }
 
         [TestCase(null, null, false)]

@@ -58,7 +58,6 @@ namespace UPlayGround.FlowGraph.Tests
             Assert.That(regionInfo, Is.Not.Null);
             Assert.That(regionInfo.flowGraphs, Is.Empty);
 
-            Assert.That(db.DefaultStartMapId, Is.EqualTo(Path.GetFileNameWithoutExtension(ResidentScenePath)));
             Assert.That(EditorBuildSettings.scenes.Any(s => s.enabled && s.path == ResidentScenePath), Is.True);
             bool resident = mapId == "LakeOfLifeScenario";
             string scenePath = resident ? ResidentScenePath : VillageScenePath;

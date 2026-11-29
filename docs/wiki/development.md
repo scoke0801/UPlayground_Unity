@@ -1,8 +1,8 @@
 # 개발과 검증
 
-## 2026-11-22 코드 관계 그래프
+## 2026-11-28 코드 관계 그래프
 
-`Assets/02.Scripts`의 C# 2,051개를 Graphify로 인덱싱했다. 클래스 그래프는 Roslyn이 바인딩한 18,691개 방향 쌍과 Graphify 및 소스 검토의 추론 후보를 표시한다. 범위 내 asmdef 선언 25개에서 순환 0건을 확인했다. 클래스 수준에서는 몬스터와 전투 컴포넌트, 카메라 매니저와 전투 카메라 라우터의 양방향 참조를 개선 후보로 기록했다. Unity 에셋의 실제 배정과 런타임 콜백 검증은 별도 범위다. [분석 상태와 근거](../work-status/code-graph/GRAPH_REPORT.md) · [그래프](../work-status/code-graph/graph.html)
+`Assets/02.Scripts`의 C# 2,069개를 Graphify로 다시 인덱싱했다(2026-11-22 최초 작성, 기준 커밋 `af80cac1`). 클래스 그래프는 Roslyn이 바인딩한 18,805개 방향 쌍과 Graphify 및 소스 검토의 추론 후보를 표시한다. 범위 내 asmdef 선언 25개에서 순환 0건을 확인했다. 클래스 수준에서는 몬스터와 전투 컴포넌트, 카메라 매니저와 전투 카메라 라우터의 양방향 참조를 개선 후보로 기록했다. Unity 에셋의 실제 배정과 런타임 콜백 검증은 별도 범위다. [분석 상태와 근거](../work-status/code-graph/GRAPH_REPORT.md) · [그래프](../work-status/code-graph/graph.html)
 
 2026-11-14 실제 몬스터 Play 패치에서 Hot Reload Worker의 배열 opcode 변환 누락을 수정했다. Worker 빌드·회귀 2/2·동일 Play 패치 재적용을 확인했다. [도구 상태](../work-status/unity-hot-reload.md) · [실제 작업 근거](../work-status/monster-bt-improvement/MCP_VALIDATION.md).
 

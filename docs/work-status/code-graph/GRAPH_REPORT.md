@@ -1,6 +1,6 @@
 # UPlayground 코드 관계 그래프
 
-2026-11-22 · 기준 커밋 `cc425cb0a59b`와 당시 작업 트리에 저장된 C# 변경을 포함한 스냅샷.
+2026-11-28 갱신 · 기준 커밋 `af80cac1` 스냅샷. 갱신 시점의 `Assets/02.Scripts`에는 미커밋 변경이 없었다. 이전 스냅샷(2026-11-22)은 C# 2,051개, 타입 3,784개, 방향 쌍 18,691개였다.
 
 - [그래프 열기](graph.html) · 클래스 검색, 시스템별 진입점, 방향·관계·근거 필터, 소스 경로와 행 번호.
 - [클래스 그래프 JSON](graph.json) · Graphify 조회 형식. 관계별 발생 건수와 대표 근거 최대 3개, SCC 구성원과 asmdef 목록.
@@ -9,7 +9,7 @@
 
 ## 전체 구조
 
-`Assets/Scripts`에 해당하는 실제 경로 `Assets/02.Scripts`에서 **C# 2,051개**를 먼저 로컬 AST로 인덱싱했다. 상위 폴더는 GameActor 546개, Data 338개, Editor 224개, UI 189개, Tool 183개다. Library, Temp, obj, bin, 빌드 산출물, 패키지 소스, 씬·프리팹·에셋·Markdown은 인덱싱 범위 밖이다. `Editor/P09Builder/Build`처럼 이름에 Build가 들어가도 실제 도구 C#인 파일은 포함했다. 파일에 저장된 생성 C#도 포함했다.
+`Assets/Scripts`에 해당하는 실제 경로 `Assets/02.Scripts`에서 **C# 2,069개**를 먼저 로컬 AST로 인덱싱했다. 상위 폴더는 GameActor 547개, Data 342개, Editor 225개, UI 198개, Tool 183개다. Library, Temp, obj, bin, 빌드 산출물, 패키지 소스, 씬·프리팹·에셋·Markdown은 인덱싱 범위 밖이다. `Editor/P09Builder/Build`처럼 이름에 Build가 들어가도 실제 도구 C#인 파일은 포함했다. 파일에 저장된 생성 C#도 포함했다.
 
 전투의 입력과 AI 판단은 액터와 상태를 통해 실행 경로에 들어온다. 플레이어 쪽은 입력 등록과 상태 전이에서, 적 쪽은 Behavior Tree와 액션 선택에서 시작한다. 전투는 AbilitySet/GAS에서 실행 데이터를 고르고 MotionKey로 모션을 조회한다. 모션 이벤트에는 충돌 창을 `CombatActionRunner`로 보내는 경로가 있다. 타격 결과는 전투 피드백에서 카메라와 입력 진동으로 전달된다. 카메라가 입력·리소스에 접근하는 방향은 자기 모듈의 `ICameraRuntimeAdapter`를 거쳐 호스트로 향한다.
 
@@ -29,9 +29,9 @@
 
 | 범위 | 타입 또는 모듈 | 방향 쌍 | 2개 이상 SCC | 최대 SCC | 양방향 쌍 |
 |---|---:|---:|---:|---:|---:|
-| 전체 C# 타입 관계 | 3,784 | 18,691 | 83 | 241 | 289 |
-| 런타임 후보의 타입 관계 | 2,598 | 12,119 | 61 | 241 | 251 |
-| 런타임 후보의 호출·생성 관계에 등장한 타입 | 1,841 | 4,408 | 35 | 121 | 109 |
+| 전체 C# 타입 관계 | 3,820 | 18,805 | 83 | 241 | 289 |
+| 런타임 후보의 타입 관계 | 2,632 | 12,229 | 61 | 241 | 251 |
+| 런타임 후보의 호출·생성 관계에 등장한 타입 | 1,867 | 4,459 | 35 | 126 | 109 |
 | 범위 내 asmdef 선언 참조 | 25 | 73 | 0 | — | 0 |
 
 - **`MonsterActor ↔ EnemyCombat`**. 액터는 `EnemyCombat.Init`을 호출한다. `EnemyCombat.ShouldShowDangerRing`은 `MonsterActor.IsHostileToActivePlayer`를 호출한다. [MonsterActor.cs](../../../Assets/02.Scripts/GameActor/Object/Monster/MonsterActor.cs#L133) · [EnemyCombat.cs](../../../Assets/02.Scripts/GameActor/Component/Enemy/EnemyCombat.cs#L1495)
@@ -45,12 +45,12 @@
 
 | 타입 | 들어옴 | 나감 | 합계 | 해석 |
 |---|---:|---:|---:|---|
-| `PlayerActor` | 133 | 157 | 290 | 소비자와 의존 대상 모두 많다. 전투·입력·장비·애니메이션 변경의 영향 범위가 넓다. |
+| `PlayerActor` | 135 | 157 | 292 | 소비자와 의존 대상 모두 많다. 전투·입력·장비·애니메이션 변경의 영향 범위가 넓다. |
 | `GameActor` | 233 | 35 | 268 | 기반 타입과 공통 계약 역할의 영향이 크다. |
 | `MonsterActor` | 87 | 117 | 204 | AI·전투·모션 초기화와 피해 처리가 모인다. |
-| `Svc` | 163 | 32 | 195 | 서비스 접근 지점이다. 변경 영향은 각 서비스 계약과 함께 봐야 한다. |
-| `ActorMovementController` | 150 | 24 | 174 | 상태와 액터 컴포넌트가 공유하는 이동 진입점이다. |
-| `PlayerCombat` | 43 | 119 | 162 | 공격·콤보·피니시·타격·피드백 경로의 소비 대상이 많다. |
+| `Svc` | 164 | 32 | 196 | 서비스 접근 지점이다. 변경 영향은 각 서비스 계약과 함께 봐야 한다. |
+| `ActorMovementController` | 151 | 24 | 175 | 상태와 액터 컴포넌트가 공유하는 이동 진입점이다. |
+| `PlayerCombat` | 44 | 119 | 163 | 공격·콤보·피니시·타격·피드백 경로의 소비 대상이 많다. |
 | `ActorAnimator` | 103 | 29 | 132 | 상태·모션·이벤트 진입점으로 널리 쓰인다. |
 | `EnemyCombat` | 40 | 81 | 121 | AI 선택과 모션·판정 사이에 있다. |
 | `CameraManager` | 43 | 60 | 103 | 카메라 공개 API와 내부 조립이 한 타입에 있다. |
@@ -64,11 +64,11 @@
 
 ## 근거 등급과 분석 범위
 
-- **소스 확인 / EXTRACTED.** 파일·행에서 Roslyn이 바인딩한 타입, 멤버, 메서드, 상속과 인터페이스다. 대상이 인터페이스나 가상 메서드면 그 정적 계약을 연결한다. 같은 타입 내부 참조는 클래스 그래프에 포함하지 않았다. partial 선언은 타입 이름으로 통합했고 원본 선언 위치를 JSON에 기록했다. 총 34,851개 관계 행에 소스 확인과 추론이 들어 있다. 양 끝과 관계 종류를 함께 키로 써서 동일 쌍의 호출·상속·멤버 참조를 따로 유지했다.
-- **추론 / INFERRED.** Graphify AST가 추정한 호출·디스패치와 소스 검토에서 도출한 구현 후보다. 예를 들어 `CameraManager → ICameraRuntimeAdapter` 호출과 `GameManager → Configure(new UPlayGroundCameraRuntimeAdapter())`는 직접 확인했다. 관찰된 런타임 호출의 수신자가 `UPlayGroundCameraRuntimeAdapter`라는 경로는 추론으로 표시했다. 570개 방향 쌍에 추론이 있고, 그중 530개는 소스 확인 간선이 없다. [GameManager.cs](../../../Assets/02.Scripts/Manager/GameManager.cs#L97)
-- **심벌 해석 한계.** Roslyn은 선택한 Windows Editor 전처리 분기와 설치된 엔진 API를 사용해 지정 C#을 한 합성 컴파일로 해석했다. Unity 어셈블리별 컴파일, 활성 프로젝트 define 전체, 패키지 생성 코드와 외부 플러그인 내부 실행은 재현하지 않았다. 호출·생성 구문 119,431개 중 5,289개에서 대상 심벌을 확정하지 못했다. 선언 타입에 귀속할 수 없는 튜플 등 402개 소스 후보는 클래스 그래프에서 제외했다.
-- **Graphify 원본 인덱스의 주의점.** 심벌 노드 34,660개와 간선 115,807개를 얻었다. 노드 1,807개에는 소스 파일 위치가 없다. 원본 간선 6,158개는 한쪽 끝의 ID를 찾지 못했다. 진단상 단일 방향쌍으로 접으면 유효 후보 간선 6,566개가 합쳐질 수 있어 원본 간선을 그대로 보관했다. 원본의 `EXTRACTED`는 AST 문법 근거이며 Roslyn 바인딩을 뜻하지 않는다. Graphify가 심벌이 없다고 경고한 파일은 `MotionTags.cs`, `AbilityProductionAssemblyInfo.cs`, `BehaviorTreeAssemblyInfo.cs`다. 클래스 그래프는 Roslyn 소스 확인과 구분된 추론을 사용한다.
-- **군집.** Graphify는 소스 확인 클래스 그래프에서 137개 군집을 만들었다. 상위 군집의 크기와 응집도는 `WorldBuilder · WorldDefinition` 185개 / 0.05952, `GameActor · PlayerActor` 121개 / 0.05427, `Editor · ScenarioResidentAuthoring` 115개 / 0.05873이다. 군집명은 대표 폴더와 연결도 상위 타입을 조합한 탐색용 라벨이다. HTML의 다섯 시스템 필터는 경로 기반으로 분류하며 중첩을 허용한다.
+- **소스 확인 / EXTRACTED.** 파일·행에서 Roslyn이 바인딩한 타입, 멤버, 메서드, 상속과 인터페이스다. 대상이 인터페이스나 가상 메서드면 그 정적 계약을 연결한다. 같은 타입 내부 참조는 클래스 그래프에 포함하지 않았다. partial 선언은 타입 이름으로 통합했고 원본 선언 위치를 JSON에 기록했다. 총 35,083개 관계 행에 소스 확인과 추론이 들어 있다. 양 끝과 관계 종류를 함께 키로 써서 동일 쌍의 호출·상속·멤버 참조를 따로 유지했다.
+- **추론 / INFERRED.** Graphify AST가 추정한 호출·디스패치와 소스 검토에서 도출한 구현 후보다. 예를 들어 `CameraManager → ICameraRuntimeAdapter` 호출과 `GameManager → Configure(new UPlayGroundCameraRuntimeAdapter())`는 직접 확인했다. 관찰된 런타임 호출의 수신자가 `UPlayGroundCameraRuntimeAdapter`라는 경로는 추론으로 표시했다. 578개 방향 쌍에 추론이 있고, 그중 537개는 소스 확인 간선이 없다. [GameManager.cs](../../../Assets/02.Scripts/Manager/GameManager.cs#L97)
+- **심벌 해석 한계.** Roslyn은 선택한 Windows Editor 전처리 분기와 설치된 엔진 API를 사용해 지정 C#을 한 합성 컴파일로 해석했다. Unity 어셈블리별 컴파일, 활성 프로젝트 define 전체, 패키지 생성 코드와 외부 플러그인 내부 실행은 재현하지 않았다. 호출·생성 구문 120,150개 중 5,299개에서 대상 심벌을 확정하지 못했다. 선언 타입에 귀속할 수 없는 튜플 등 402개 소스 후보는 클래스 그래프에서 제외했다.
+- **Graphify 원본 인덱스의 주의점.** 심벌 노드 34,959개와 간선 116,783개를 얻었다. 노드 1,829개에는 소스 파일 위치가 없다. 원본 간선 6,193개는 한쪽 끝의 ID를 찾지 못했다. 진단상 단일 방향쌍으로 접으면 유효 후보 간선 6,614개가 합쳐질 수 있어 원본 간선을 그대로 보관했다. 원본의 `EXTRACTED`는 AST 문법 근거이며 Roslyn 바인딩을 뜻하지 않는다. Graphify가 심벌이 없다고 경고한 파일은 `MotionTags.cs`, `AbilityProductionAssemblyInfo.cs`, `BehaviorTreeAssemblyInfo.cs`다. 클래스 그래프는 Roslyn 소스 확인과 구분된 추론을 사용한다.
+- **군집.** Graphify는 소스 확인 클래스 그래프에서 145개 군집을 만들었다. 상위 군집의 크기와 응집도는 `WorldBuilder · WorldDefinition` 183개 / 0.06029, `Editor · ScenarioResidentAuthoring` 127개 / 0.05424, `Data · InventoryManager` 96개 / 0.05746이다. 군집명은 대표 폴더와 연결도 상위 타입을 조합한 탐색용 라벨이다. HTML의 다섯 시스템 필터는 경로 기반으로 분류하며 중첩을 허용한다.
 
 ## 정적 그래프에서 빠질 수 있는 Unity 연결
 
@@ -82,9 +82,9 @@
 
 ## 검증 및 재조회
 
-- Graphify `0.9.115`의 C# Tree-sitter AST를 외부 모델 없이 실행했다. Graphify 모델 토큰 사용량은 입력 0 / 출력 0이다. Roslyn 2,051개 트리에서 선택한 분기의 파싱 오류는 0개였다.
-- 자동 검사에서 클래스 그래프 34,851개 관계의 끝점, 선언 및 대표 근거 위치, SCC 수, 문서 링크, HTML 내장 데이터 건수를 확인했다. Edge 헤드리스에서 초기 그래프, 시스템과 클래스 검색, 생성 관계와 추론 필터, 소스 링크 및 근거 펼치기를 확인했다.
-- C# 스냅샷 SHA-256은 `ce8723d353e6c63deda50c5de90b3a9eb2df62b9d84822e26bb1f96e8ae0b239`이다. 프로젝트 기준 상대 경로를 순서대로 기록하고 각 파일 바이트의 SHA-256을 결합했다.
+- Graphify `0.9.115`의 C# Tree-sitter AST를 외부 모델 없이 실행했다. Graphify 모델 토큰 사용량은 입력 0 / 출력 0이다. Roslyn 2,069개 트리에서 선택한 분기의 파싱 오류는 0개였다.
+- 자동 검사에서 클래스 그래프 35,083개 관계의 끝점, 선언 및 대표 근거 위치, SCC 수, 문서 링크, HTML 내장 데이터 건수를 확인했다. Edge 헤드리스에서 초기 그래프, 시스템과 클래스 검색, 생성 관계와 추론 필터, 소스 링크 및 근거 펼치기를 확인했다.
+- C# 스냅샷 SHA-256은 `4a10c576062d116ecac4a5e0792f552997df3bc90ad6be8b6dc51afbf7d60684`이다. 프로젝트 기준 상대 경로를 순서대로 기록하고 각 파일 바이트의 SHA-256을 결합했다.
 - HTML은 데이터가 포함된 단일 파일로, 로컬 브라우저에서 열 수 있다. 기본 화면은 `PlayerActor`와 소스 확인 간선이다. 가운데 그림은 최대 24개 이웃을 표시하고 우측 근거 패널에는 필터에 맞는 이웃이 모두 나온다. 위치 링크는 경로와 행을 제공하며 행 이동 지원은 열어 보는 도구에 따라 다르다.
 - 저장소 루트에서 `graphify explain "PlayerCombat" --graph docs/work-status/code-graph/graph.json` 또는 `graphify path "EnemyCombat" "CameraManager" --graph docs/work-status/code-graph/graph.json`으로 다시 조회할 수 있다. 경로 탐색 시 간선의 근거 등급을 확인한다. 이 파일은 시점 스냅샷이며 코드 변경이 자동 반영되지 않는다.
 - Unity 컴파일, Editor/Player 실행, 에셋 로드 및 Player/Addressables 빌드는 미수행이다. 이번 검증 범위는 정적 산출물이다.

@@ -43,7 +43,7 @@ MonoBehaviour:
   navAgentTypeId: 0
   groundMask:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 9
   obstructionMask:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 9

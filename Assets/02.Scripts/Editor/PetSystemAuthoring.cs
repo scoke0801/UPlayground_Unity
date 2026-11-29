@@ -30,6 +30,8 @@ namespace UPlayGround.EditorTools
     public static partial class PetSystemAuthoring
     {
         private const string DataRoot = "Assets/10.Datas/Pet/";
+        // 월드 빌더 맵의 지형·바닥 상당수가 Default 레이어라 추종 지면·KCC 충돌에 함께 포함해야 한다.
+        private static readonly string[] PetSurfaceLayers = { "Default", "Ground" };
         private const string PrefabRoot = "Assets/03.Prefabs/Actor/Pet/";
         private const string MonkeyRoot = "Assets/ExternalAssets/Character/Suriyun/Pspsps/";
         private const string ClipRoot = "Assets/ExternalAssets/Character/Suriyun/Animations/Pspsps Animations/Character Animations/";
@@ -51,8 +53,8 @@ namespace UPlayGround.EditorTools
             s_panel = party.GetComponentsInChildren<Image>(true).First(image => image.sprite != null).sprite;
             int petLayer = EnsurePetLayer();
             var follow = LoadOrCreate<PetFollowProfileSO>(DataRoot + "MonkeyFollow.asset");
-            follow.groundMask = LayerMask.GetMask("Ground");
-            follow.obstructionMask = LayerMask.GetMask("Ground");
+            follow.groundMask = LayerMask.GetMask(PetSurfaceLayers);
+            follow.obstructionMask = follow.groundMask;
             follow.navAgentTypeId = UnityEngine.AI.NavMesh.GetSettingsCount() > 0
                 ? UnityEngine.AI.NavMesh.GetSettingsByIndex(0).agentTypeID : 0;
             var loot = LoadOrCreate<PetLootProfileSO>(DataRoot + "MonkeyLoot.asset");
@@ -288,8 +290,9 @@ namespace UPlayGround.EditorTools
                 if (layer < 0) throw new InvalidOperationException("펫 전용 레이어를 추가할 빈 슬롯이 없습니다.");
                 tags.ApplyModifiedPropertiesWithoutUndo();
             }
+            int surfaceMask = LayerMask.GetMask(PetSurfaceLayers);
             for (int other = 0; other < 32; other++)
-                Physics.IgnoreLayerCollision(layer, other, other != LayerMask.NameToLayer("Ground"));
+                Physics.IgnoreLayerCollision(layer, other, (surfaceMask & (1 << other)) == 0);
             SavePetCollisionSettings(layer);
             return layer;
         }

@@ -154,3 +154,13 @@
 - 공격 보조 경로 보완 후 기존 EnemyAbilitySelectionPolicyTests **27/27** 통과, 최종 펫 PlayMode **16/16** 재통과. 최종 job은 각각 `f4449c21c00747a091fc1d4f596521b4`, `ba84a1d2c00f411f91b6a7f065a82159`이며 [통합 근거](../../../output/harness/pet-v3-p2-p3-20261114/review.md)에 연결했다. 타입·필드 추가는 Hot Reload 미지원이라 기존 단일 Editor 정상 컴파일을 사용했다.
 
 - 정리 결과: 이번 근거 폴더 19개 파일 약55KB를 최종·실패 이력으로 보존했다. 최종 로컬 문서 링크51개는 깨진 대상0개다. 이번 단계에서 생성한 삭제 대상 임시 코드·별도 빌드는 없다. 구매 원본·다른 작업 씬·Library/Temp는 보존했다. 기존30 GA/GE에 자동 재직렬화 diff는 없고, Pickup2종의 기본 필드 재직렬화만 되돌렸다.
+
+## RiverBasin4km 펫 미표시 수정 (2026-11-28)
+
+- 증상: 게임을 시작해도 펫이 보이지 않았다. 액터는 생성됐지만 숨김 상태였고 `HasSafeGround=false`, `SpawnPlacementCount=0`이었다.
+- 원인: 이 맵의 지형 64개가 `Default` 레이어다. 펫의 지면 판정(`MonkeyFollow.groundMask`)과 Pet 레이어 충돌 행렬은 `Ground`만 허용해 첫 배치 지점을 찾지 못했다.
+- 수정: `MonkeyFollow`의 지면·장애물 마스크를 `Default|Ground`로 넓혔다. 충돌 행렬에서 Pet–Default 충돌을 켰다. `PetSystemAuthoring`도 같은 값으로 맞춰 재실행해도 되돌아가지 않는다.
+- 확인(Editor Play Mode): RiverBasin4km에서 `Ready`, 최초 배치 1회, 렌더러 표시, `Terrain_4_1` 위 안정 접지. 플레이어를 10m 옮긴 뒤 걸어서 따라왔다(거리 2.1m, 복귀 순간이동 0회). 맵은 타이틀에서 `LoadScene` 호출로 불러왔다.
+- 자동 검사: 펫 EditMode 74/74 통과. 펫 PlayMode는 테스트 실행기가 180초 안에 시작하지 못해 **미수행**. 기존 `Ground` 맵(CombatTestMap) 재확인도 **미수행**.
+- 남은 확인: 건물 실내·다리·항구의 `Default` 바닥과 소품 주변에서의 추종·끼임은 **사용자 테스트 대기**.
+- 범위 밖(미수정): `GroundDropSettings.groundMask`, `PetSkills.supportObstructionMask`, 발소리 저작 도구의 `groundLayers`도 `Ground` 전용이다. 이 맵의 `Default` 바닥에서 같은 문제가 날 수 있으나 실행 확인은 하지 않았다.

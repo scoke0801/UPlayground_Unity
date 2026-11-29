@@ -10,6 +10,7 @@
 
 - [콘텐츠 저작 규칙](../../Assets/docs/guide/CONTENT_SYSTEM_AUTHORING_GUIDE.md)
 - [스토리 저작](../../Assets/docs/guide/STORY_PLOT_AUTHORING_GUIDE.md), [대사 어투](../../Assets/docs/guide/game_dialogue_natural_korean_guide.md)
+- [게임 스토리 작성 스킬](../../.claude/skills/uplayground-story-writing/SKILL.md) · [River Basin 4km 메인 스토리 줄기](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md)
 - [생명의 호수 내러티브 개편 계획](../../Assets/docs/design/content/lake-of-life/LAKE_OF_LIFE_NARRATIVE_OVERHAUL_PLAN.md)
 - [현행 개편 구현 기록](../reviews/LAKE_NARRATIVE_OVERHAUL_IMPLEMENTATION.md), [개편 대사 원고](../reviews/LAKE_NARRATIVE_OVERHAUL_DIALOGUES.txt)
 - [시나리오 전체 계획](../../Assets/docs/design/content/scenario-gameplay/00_MASTER_PLAN.md), [인수와 추적](../work-status/scenario-gameplay/07_ACCEPTANCE_AND_TRACEABILITY.md)
@@ -17,6 +18,16 @@
 실제 재생 문안과 진행은 Dialogue/Quest/Flow 에셋을 조회한다. 원고나 계획이 실행 데이터를 자동으로 대체하지 않는다. 이번 정리는 플롯·대사·게임 에셋을 수정하지 않았다.
 
 ## 진행 기록
+
+- RiverBasin4km 프리뷰에 「떠날 채비」와 「큰길의 첫 의뢰」를 연결했다. 소꿉친구·가게·길목·길드 NPC가 발급과 수령·보고를 담당하며 북서 큰길에 지정 스켈레톤 1마리가 있다. 저장본 연결 확인과 관련 EditMode 19건 통과. 실제 전투·보고·저장 왕복은 사용자 테스트 대기다. [배치와 검증](../work-status/river-basin-story-writing.md#출발-퀘스트와-첫-조우-프리뷰-반영)
+
+- 2026-11-28 시작의 마을 도입과 첫 퀘스트 「떠날 채비」. 성인식을 마친 주인공이 모험가의 길에 나선다. 마을 NPC에게 첫 행선지를 듣고, 가게에서 기초 장비와 회복약을 받는 흐름이다. 대화와 지급 조건 설계 단계다. [대화와 지급 조건](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-도입과-첫-의뢰) · [작업 상태](../work-status/river-basin-story-writing.md#첫-의뢰-대화-초안)
+
+- 2026-11-28 River Basin 시작의 마을에 배웅 주민, 가게 주민, 어부를 프리뷰 배치했다. 대사와 의뢰 연결은 미수행이다. [배치와 검증](../work-status/river-basin-story-writing.md#시작의-마을-npc-배치)
+
+- 2026-11-28 River Basin 명성 인게임 설계 확장. 공적이 알려지면 같은 경비나 책임자가 먼저 다가오고, 면담과 통행 허가를 주며 후속 의뢰를 맡긴다. 항구 작업 부두, 숲 회관과 샛길, 채석장 적재장, 성채 알현실을 후보로 삼았다. 설계 초안 단계다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#재방문에서-체감하는-명성) · [작업 상태](../work-status/river-basin-story-writing.md)
+
+- 2026-11-28 River Basin 스토리 줄기 초안. 성인이 된 주인공이 시작의 마을을 떠나 지역을 여행하며 명성을 쌓고, 새 의뢰와 인물을 만나 중앙 성채의 왕에게까지 닿는다. 지역별 사건과 첫 알현 내용은 설계 후보다. [작업 상태](../work-status/river-basin-story-writing.md) · [장면별 분기 작성 사례](https://raw.githubusercontent.com/robjsliwa/skills/main/skills/gamedev/beat-grill/SKILL.md) · [비선형 발견 설계 사례](https://github.com/mattstruble/skills/blob/main/game-narrative/SKILL.md) · [출시작 원고 사례](https://github.com/yannlemos/Sky-Caravan-Ink).
 
 몬스터 드랍 후속(2026-11-14): [드랍 밸런스 상태](../work-status/monster-drop-balance.md). 신규 36표·105프로필·108몬스터 정의 연결 반영. 일반 장비15%/정예40%/보스1개+35% 추가, 게이트 재료1~2/3~4/6~8. 실제 SO 36만 회 추첨 오류0·기존 EditMode5/5·재적용 변경0·GUID 거부/중간 실패 롤백 확인. B3 파편 대체·후반 B3 상한은 임시 정책이다. 약체·드랍 null·야생동물은 보존, 플레이 체감/획득·저장 회귀는 사용자 테스트 대기. 신규 표/meta는 Git ignore 대상이므로 전달 시 함께 보존한다.
 

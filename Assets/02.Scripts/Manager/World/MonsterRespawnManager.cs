@@ -379,6 +379,7 @@ namespace UPlayGround.Manager
         public bool TryScheduleRespawn(MonsterActor monster, string mapId, string guid)
         {
             if (monster == null || string.IsNullOrEmpty(mapId)) return false;
+            if (monster.TryGetComponent<Gameplay.Quest.QuestEncounterKillReporter>(out _)) return false;
 
             if (!Settings.IsGradeRespawnable(monster.Grade)) return false;
             if (monster.RecruitableAs != CharacterActorType.None) return false;

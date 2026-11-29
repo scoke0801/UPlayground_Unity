@@ -1,5 +1,6 @@
 using UnityEngine;
 using UPlayGround.Manager;
+using UPlayGround.Data.Quest;
 
 namespace UPlayGround.Dialogue
 {
@@ -8,10 +9,19 @@ namespace UPlayGround.Dialogue
     public sealed class NotifyQuestStoryEventDialogueActionSO : DialogueActionSO
     {
         [SerializeField] private string _eventId;
+        [SerializeField] private string _requiredFlag;
+        [SerializeField] private QuestSO _questToComplete;
 
         public override void Execute()
         {
-            QuestManager.Instance?.NotifyStoryEvent(_eventId);
+            var quests = QuestManager.Instance;
+            if (quests == null) return;
+            if (!string.IsNullOrEmpty(_requiredFlag) && GlobalFlagManager.Instance?.GetFlag(_requiredFlag) != true)
+                return;
+
+            quests.NotifyStoryEvent(_eventId);
+            if (_questToComplete != null)
+                quests.CompleteQuest(_questToComplete.questId);
         }
     }
 }

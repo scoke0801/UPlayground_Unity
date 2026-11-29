@@ -121,3 +121,19 @@ MonoBehaviour:
     actorId: "RedTreeR06_\uC5F0\uD654"
     standInActorId: "RedTreeR06_\uC5F0\uD654"
     character: 7
+  - speakerId: "\uC18C\uAFC9\uCE5C\uAD6C"
+    actorId: RB_Opening_Friend
+    standInActorId: RB_Opening_Friend
+    character: 0
+  - speakerId: "\uAC00\uAC8C \uC8FC\uC778"
+    actorId: RB_Opening_Shop
+    standInActorId: RB_Opening_Shop
+    character: 0
+  - speakerId: "\uAE38\uBAA9 \uC8FC\uBBFC"
+    actorId: RB_Opening_Road
+    standInActorId: RB_Opening_Road
+    character: 0
+  - speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
+    actorId: RB_Opening_Guild
+    standInActorId: RB_Opening_Guild
+    character: 0

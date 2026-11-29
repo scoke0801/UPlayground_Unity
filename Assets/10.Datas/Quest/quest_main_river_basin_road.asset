@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_main_river_basin_road
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_main_river_basin_road
+  questName: "\uD070\uAE38\uC758 \uCCAB \uC758\uB8B0"
+  questType: 0
+  shortSummary: "\uD070\uAE38\uC744 \uC9C0\uB098\uB294 \uC0AC\uB78C\uB4E4\uC744 \uB3D5\uB294\uB2E4."
+  questDescription: "\uD070\uAE38\uC5D0 \uB098\uD0C0\uB09C \uBAAC\uC2A4\uD130\uB97C
+    \uC4F0\uB7EC\uB728\uB9AC\uACE0 \uC131\uCC44 \uB9C8\uC744\uC758 \uAE38\uB4DC\uC5D0
+    \uC54C\uB9AC\uC790."
+  isContentEnabled: 1
+  requiredQuestIds:
+  - quest_main_river_basin_prepare
+  requiredStoryProgress: 0
+  autoAcceptOnNewGame: 0
+  autoAcceptNextQuestIds: []
+  objectives:
+  - objectiveId: clear_road
+    description: "\uD070\uAE38\uC5D0 \uB098\uD0C0\uB09C \uBAAC\uC2A4\uD130 \uC4F0\uB7EC\uB728\uB9AC\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_opening_road_monster_defeated
+    markerLocationId: rb_opening_road_encounter
+    markerIntent: 2
+    requiredCount: 1
+    revealAfterObjectiveIds: []
+  - objectiveId: tell_guild
+    description: "\uC131\uCC44 \uB9C8\uC744\uC758 \uAE38\uB4DC\uC5D0 \uBCF4\uACE0\uD558\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_opening_guild_reported
+    markerLocationId: rb_opening_guild
+    markerIntent: 1
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - clear_road
+  reward:
+    gold: 0
+    exp: 0
+    items: []
+  isRepeatable: 0
+  autoComplete: 0
+  suppressCompletionPresentation: 0

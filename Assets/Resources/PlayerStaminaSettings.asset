@@ -18,5 +18,6 @@ MonoBehaviour:
   dodgeCooldownSeconds: 0.35
   sprintCostPerSecond: 15
   minimumSprintStartStamina: 10
+  glidingCostPerSecond: 5
   recoveryDelaySeconds: 1.2
   recoveryPerSecond: 25

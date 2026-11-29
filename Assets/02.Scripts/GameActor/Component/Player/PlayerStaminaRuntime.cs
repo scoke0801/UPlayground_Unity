@@ -16,6 +16,8 @@ namespace UPlayGround.Components
         RecoveryBlocked = 2,
         /// <summary>머리가 수면 아래. 지속 소모하고 회복하지 않으며, 바닥나면 Tick이 false를 돌려준다.</summary>
         Submerged = 3,
+        /// <summary>가속하지 않는 활공 순항. 지속 소모하고, 바닥나면 Tick이 false를 돌려준다.</summary>
+        Gliding = 4,
     }
 
     /// <summary>플레이어 스태미나의 행동 비용, 지연 회복, HUD 변경 알림을 관리한다.</summary>
@@ -96,7 +98,8 @@ namespace UPlayGround.Components
         /// <summary>현재 행동에 맞춰 달리기 소비, 차지 중 회복 차단, 지연 회복을 진행한다.</summary>
         public bool Tick(float deltaTime, PlayerStaminaActivity activity)
         {
-            bool isDraining = activity is PlayerStaminaActivity.Sprinting or PlayerStaminaActivity.Submerged;
+            bool isDraining = activity is PlayerStaminaActivity.Sprinting or PlayerStaminaActivity.Submerged
+                or PlayerStaminaActivity.Gliding;
             if (deltaTime <= 0f)
                 return !isDraining || Current > 0f;
 
@@ -104,6 +107,8 @@ namespace UPlayGround.Components
                 return Drain(_settings.sprintCostPerSecond, deltaTime);
             if (activity == PlayerStaminaActivity.Submerged)
                 return Drain(_settings.underwaterCostPerSecond, deltaTime);
+            if (activity == PlayerStaminaActivity.Gliding)
+                return Drain(_settings.glidingCostPerSecond, deltaTime);
             if (activity == PlayerStaminaActivity.RecoveryBlocked)
             {
                 DelayRecovery();

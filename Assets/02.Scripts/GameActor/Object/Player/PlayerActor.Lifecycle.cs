@@ -189,6 +189,8 @@ namespace UPlayGround
                 ? PlayerStaminaActivity.Submerged
                 : isSprinting || gliding?.IsBoosting == true
                 ? PlayerStaminaActivity.Sprinting
+                : gliding?.IsGliding == true
+                ? PlayerStaminaActivity.Gliding
                 : PlayerStaminaRuntime.IsRecoveryBlockedState(stateId,
                     MovementController.Motor != null && MovementController.Motor.GroundingStatus.IsStableOnGround)
                     ? PlayerStaminaActivity.RecoveryBlocked

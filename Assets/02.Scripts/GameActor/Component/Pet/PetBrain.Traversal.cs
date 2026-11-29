@@ -27,6 +27,11 @@ namespace UPlayGround.Components.Pet
                 _isSwimming = true; _stableGroundTime = 0f; _recall.ResetContinuity();
                 return true;
             }
+            bool gliding = controller.CurrentState is PlayerSuperJumpGlidingState { IsGliding: true };
+            var view = gliding ? controller.GliderBinding?.ActiveView : null;
+            // 공중 재도약으로 탈것을 다시 펼치면 착지를 기다리지 않고 새 좌석에 탑승한다.
+            if (_awaitingGround && !_isSwimming && view != null && view.PetSeatAnchor != null)
+                _awaitingGround = false;
             if (_isSwimming || _awaitingGround)
             {
                 _stableGroundTime = grounded ? _stableGroundTime + deltaTime : 0f;
@@ -34,8 +39,6 @@ namespace UPlayGround.Components.Pet
                 _isSwimming = false; _awaitingGround = false;
                 if (_hasSpawned) SetHidden(false);
             }
-            bool gliding = controller.CurrentState is PlayerSuperJumpGlidingState { IsGliding: true };
-            var view = gliding ? controller.GliderBinding?.ActiveView : null;
             if (_seatView != null && _seatView != view) LeaveSeat();
             if (!gliding) _attemptedView = null;
             if (gliding)

@@ -222,6 +222,38 @@ namespace UPlayGround.Movement.Tests
         }
 
         [Test]
+        public void 활공순항은_스태미나를_지속소모하고_바닥나면_실패를_알린다()
+        {
+            var root = new GameObject("활공 순항 소모 검사");
+            root.SetActive(false);
+            var settings = ScriptableObject.CreateInstance<UPlayGround.Data.Combat.PlayerStaminaSettingsSO>();
+            UPlayGround.Components.PlayerStaminaRuntime stamina = null;
+            try
+            {
+                settings.glidingCostPerSecond = 5f;
+                var actor = root.AddComponent<PlayerActor>();
+                var ability = root.AddComponent<UPlayGround.Gameplay.Ability.AbilitySystemComponent>();
+                ability.EnsureInitialized();
+                ability.Attributes.SetBase(UPlayGround.Data.Stat.Attributes.Resource.MaxStamina, 100f);
+                ability.Attributes.SetBase(UPlayGround.Data.Stat.Attributes.Resource.Stamina, 12f);
+                stamina = new UPlayGround.Components.PlayerStaminaRuntime(actor, ability, settings);
+
+                Assert.That(stamina.Tick(2f, UPlayGround.Components.PlayerStaminaActivity.Gliding), Is.True);
+                Assert.That(stamina.Current, Is.EqualTo(2f).Within(.001f));
+                Assert.That(stamina.Tick(0f, UPlayGround.Components.PlayerStaminaActivity.Gliding), Is.True);
+                Assert.That(stamina.Current, Is.EqualTo(2f).Within(.001f), "일시정지 중에는 소모하지 않는다.");
+                Assert.That(stamina.Tick(1f, UPlayGround.Components.PlayerStaminaActivity.Gliding), Is.False);
+                Assert.That(stamina.Current, Is.Zero);
+            }
+            finally
+            {
+                stamina?.Dispose();
+                UnityEngine.Object.DestroyImmediate(root);
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
+        [Test]
         public void 활공가속_소진은_가속을멈추고_상승과접촉과활공모두_낙하대상이된다()
         {
             var actorObject = new GameObject("활공 가속 검사");

@@ -47,6 +47,7 @@ namespace UPlayGround.Ability.Tests
             Assert.That(settings.dashCost, Is.GreaterThan(0f));
             Assert.That(settings.dodgeCost, Is.GreaterThan(0f));
             Assert.That(settings.sprintCostPerSecond, Is.GreaterThan(0f));
+            Assert.That(settings.glidingCostPerSecond, Is.GreaterThan(0f));
             Assert.That(settings.recoveryPerSecond, Is.GreaterThan(0f));
         }
 

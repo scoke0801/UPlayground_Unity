@@ -1043,3 +1043,7 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Build.meta
 !/Assets/10.Datas/Build/
 !/Assets/10.Datas/Build/**
+
+# 루트의 임시 작업 폴더와 작업 표식 파일은 추적하지 않는다.
+/scratchpad/
+/texture-scale-pass

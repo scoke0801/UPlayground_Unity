@@ -1,14 +1,20 @@
 # 플레이어와 화면
 
+RiverBasin4km의 두 출발 메인 퀘스트는 수락과 목표 달성 시 기존 퀘스트 HUD를 잠시 표시한다. 퀘스트 에셋의 `showInHudOnUpdate`로 지정한다. [작업 상태](../work-status/river-basin-story-writing.md#촌장과-경비병을-거치는-출발-퀘스트)
+
+RiverBasin4km에서는 플레이를 새로 시작할 때 구름의 시작 배치가 달라진다. 같은 플레이 중 재입장하면 처음 정한 배치를 이어 쓴다. 실제 화면 비교는 사용자 테스트 대기다. [구름 배치 작업 상태](../work-status/river-basin-world.md#플레이마다-달라지는-구름-배치)
+
+RiverBasin4km에 기본 하늘 프로필을 연결해 구름 이동이 세계 시계를 사용하도록 했다. Unity에서 저장 참조를 확인했고 치트 배속에 따른 화면 비교는 사용자 테스트 대기다. [시계 배속과 구름 이동](../work-status/river-basin-world.md#시계-배속과-구름-이동)
+
 **전망실 지도대 조사.** RiverBasin4km 중앙 성채 최상층에서 지도대를 조사하면 전체 지도의 안개가 걷힌다. 밝힌 영역은 기존 탐험 기록으로 저장된다. [동작과 검증](../work-status/river-basin-lookout-map.md)
 
 지도 탐험 안개(2026-11-27): [설계](../../Assets/docs/design/ui-player/MAP_EXPLORATION_FOG_DESIGN.md)·[작업 상태](../work-status/map-exploration-fog.md). RiverBasin4km 전체 지도에서 지나간 주변만 드러나고, 마을·포탈·NPC·적 아이콘은 안개 속에서 숨는다(퀘스트·사용자 마커는 유지). 세이브 3.7에 기록하며 이전 저장은 전부 안개다. HUD 미니맵·지역 목록은 레거시라 대상에서 뺐다. Editor·Development 빌드용 치트(지역 이동 탭 `현재 지도 전부 밝히기`, 저장에 남음)를 추가했다. 컴파일·UI EditMode 193/193·Development 설정 스크립트 컴파일·펫 저장 31/31 통과. Play Mode에서 안개 표시와 임시 마커의 표시/숨김을 확인했고 치트의 Play 확인은 미수행이다. 이동·저장·입력·치트와 체감은 MF01~MF10 사용자 테스트 대기다.
 
-퀘스트 길안내 연출(2026-11-22): [설계](../../Assets/docs/design/ui-player/QUEST_PATH_GUIDANCE_DESIGN.md)·[작업 상태](../work-status/quest-path-guidance.md). 미니맵 HUD 없이 키 탭 1회로 목표 방향 길을 나비가 안내하고(가까운 실제 나비 군집 + 경로 전체를 흐르는 빛나는 나비 행렬·잔광, 약 18초), 연출은 인터페이스로 분리해 바람 등으로 교체한다. 경로가 없으면 아무 연출도 하지 않고, 전투 중에는 X가 동작하지 않으며, 퀘스트 UI와 시간·날씨 표시는 평소 숨기고 X 입력 시 퀘스트만 잠시 보인다(시계 HUD 제거). P0~P4를 구현했다(나비·바람 구현체, 미니맵 HUD 기본 비표시, 입력 X / L3+서쪽 버튼). 정상 컴파일·UI·Input EditMode 214/214 통과. 실제 월드 길안내·미관·입력은 GD01~GD07 사용자 테스트 대기다.
+퀘스트 길안내 연출(2026-11-29). X 또는 L3+서쪽 버튼을 누르면 붉은 나비 6마리가 차례로 날아올라 길을 안내한다. 5초가 지나거나 재생 중 다시 누르면 최대 2.4초 동안 디졸브된다. 실제 월드의 길안내·미관·입력은 사용자 테스트 대기다. [설계](../../Assets/docs/design/ui-player/QUEST_PATH_GUIDANCE_DESIGN.md) · [작업 상태 및 확인 절차](../work-status/quest-path-guidance.md#재입력-디졸브와-붉은-나비-6마리-2026-11-29)
 
 **RiverBasin4km 섬과 보행교 미니맵.** 남부 호수의 섬 8개와 보행교 10개가 들어간 실제 지형을 4096×4096으로 다시 촬영했다. 기존 미니맵 스프라이트 GUID와 좌표를 유지했다. [지도와 검증](../work-status/river-basin-world.md#4km-남부-호수-섬)
 
-**RiverBasin4km 미니맵.** 현재 씬을 4096×4096으로 재촬영해 기존 지도 배경을 갱신했다. Editor Play Mode에서 새 전체 지도 배경과 가상 Ctrl+좌클릭 이동을 확인했다. 물리 키보드·마우스 입력 및 화면 가독성은 사용자 테스트 대기다. [재촬영과 확인 절차](../work-status/river-basin-world.md#4km-미니맵-재촬영과-ctrl-이동)
+**RiverBasin4km 지도 배경.** 11월 29일 재촬영한 4096×4096 지도를 기존 배경 스프라이트에 반영하고 Unity에서 지도 설정 연결을 확인했다. 새 배경의 게임 화면은 `RB-MAP05` 사용자 테스트 대기다. [재촬영과 확인 절차](../work-status/river-basin-world.md#4km-미니맵-재촬영과-ctrl-이동)
 
 미니맵 물 가독성 수정(2026-11-15): 활성 물 표면7개에 밝은 파랑 불투명 재질을 임시 적용해 재촬영·배경 연결했다. 촬영 후 원래 재질7/7 복원 확인, 씬·품질 설정 보존. [현재 지도·검증](../work-status/lake-waterfall.md#폭포-반영-미니맵-재촬영--2026-11-15).
 
@@ -22,6 +28,7 @@
 - [펫 V2 설계](../../Assets/docs/design/ui-player/pet-system/PET_SYSTEM_V2_DESIGN.html), [V2 구현 기록](../work-status/pet-system/PET_SYSTEM_V2_IMPLEMENTATION.html)
 - [펫 V3 설계(전투 지원·성장 고도화)](../../Assets/docs/design/ui-player/pet-system/PET_SYSTEM_V3_DESIGN.html), [V3 상태·P1~P3 검증·사용자 테스트](../work-status/pet-system/PET_SYSTEM_V3_STATUS.md)
 - [지역 하늘 설계](../../Assets/docs/design/world-art/environment/REGIONAL_SKY_ATMOSPHERE_DESIGN.html), [하늘 후속 확인](../work-status/regional-sky/REGIONAL_SKY_FOLLOWUP_TEST_SPEC.html)
+- 날씨 구름량과 먹구름 강도의 시간 보간, 새벽·황혼 볼륨 구름의 태양광·월광 교차 보간을 적용했다. [하늘 전환 검증 상태](../work-status/regional-sky/sky-transitions.md)
 
 ## 진행 기록
 

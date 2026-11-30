@@ -19,9 +19,17 @@
 
 ## 진행 기록
 
-- RiverBasin4km 프리뷰에 「떠날 채비」와 「큰길의 첫 의뢰」를 연결했다. 소꿉친구·가게·길목·길드 NPC가 발급과 수령·보고를 담당하며 북서 큰길에 지정 스켈레톤 1마리가 있다. 저장본 연결 확인과 관련 EditMode 19건 통과. 실제 전투·보고·저장 왕복은 사용자 테스트 대기다. [배치와 검증](../work-status/river-basin-story-writing.md#출발-퀘스트와-첫-조우-프리뷰-반영)
+- River Basin 4KM 새 게임에서 선택한 라온 또는 아린이 궁극기를 배운 상태로 시작하도록 임시 설정했다. 실제 타이틀 진입과 첫 전투는 사용자 테스트 대기다. [임시 설정과 검증](../work-status/river-basin-story-writing.md#새-게임-궁극기-임시-지급)
 
-- 2026-11-28 시작의 마을 도입과 첫 퀘스트 「떠날 채비」. 성인식을 마친 주인공이 모험가의 길에 나선다. 마을 NPC에게 첫 행선지를 듣고, 가게에서 기초 장비와 회복약을 받는 흐름이다. 대화와 지급 조건 설계 단계다. [대화와 지급 조건](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-도입과-첫-의뢰) · [작업 상태](../work-status/river-basin-story-writing.md#첫-의뢰-대화-초안)
+- 「큰길의 첫 의뢰」 첫 굽이에서 확정 드롭인 몬스터정수가 지면 레이어 차이로 표시되지 않던 경로를 수정했다. 첫 전투에서 직접 처치하고 줍는 확인은 사용자 테스트 대기다. [첫 전투의 바닥 드롭](../work-status/river-basin-story-writing.md#첫-전투의-바닥-드롭)
+
+- RiverBasin4km의 성인식부터 길드 보고까지 대사를 개편했다. 촌장은 마을에서 자란 주인공을 배웅하고, 경비병은 통행을 막는 이유를 설명한 뒤 수락과 거절에 각각 답한다. 분기 경로의 정적 검사 통과. 새 게임 재생과 말투는 사용자 테스트 대기다. [도입 설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-도입과-첫-의뢰) · [검증 상태](../work-status/river-basin-story-writing.md#성인식부터-길드까지-대화-개편)
+
+- 2026-11-29 River Basin 퀘스트 창 「수락 가능」에 호수·RedTree 퀘스트가 섞이던 원인을 수정했다. `QuestSO.availableMapIds`로 목록에 노출할 월드를 지정한다(비우면 전체). RedTree 18개는 `LakeOfLifeScenario`, River Basin 2개는 `RiverBasin4km`이다. 호수 월드가 아직 맵 DB와 빌드 씬에 있어 퀘스트를 비활성화하지 않았다. [상태와 검증](../work-status/river-basin-story-writing.md#퀘스트-창의-이전-월드-퀘스트-노출-수정)
+
+- RiverBasin4km 프리뷰에서 성인식 직후 「떠날 채비」가 시작된다. 우물가의 친구, 촌장, 북서 출구, 경비병 순으로 안내한다. 경비의 부탁을 받으면 「큰길의 첫 의뢰」로 이어지고, 지정 Child Leaf 세 마리를 모두 처치하면 성채 마을의 길드 보고가 열린다. HUD는 수락과 목표 달성 때 잠시 표시된다. 저장본의 목표·마커와 NPC 연결을 확인했고 관련 EditMode 33건이 통과했다. 실제 HUD·대화·전투·이어하기는 사용자 테스트 대기다. [도입 설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-도입과-첫-의뢰) · [현재 작업 상태](../work-status/river-basin-story-writing.md#촌장과-경비병을-거치는-출발-퀘스트)
+
+- 시작의 마을 첫 진입에 성인식 삽화를 재생한다. 우물가에는 소꿉친구 한 명이 팔짱을 끼고 웃는다. 라온으로 시작하면 아린이, 아린으로 시작하면 라온이 나온다. Unity에서 두 수정본의 임포트와 연결을 확인했고, 새 게임 화면은 사용자 테스트 대기다. [삽화와 작업 상태](../work-status/river-basin-story-writing.md#성인식-오프닝과-우물가-친구) · [로딩 재검증](../work-status/river-basin-story-writing.md#rb-open-04-재검증)
 
 - 2026-11-28 River Basin 시작의 마을에 배웅 주민, 가게 주민, 어부를 프리뷰 배치했다. 대사와 의뢰 연결은 미수행이다. [배치와 검증](../work-status/river-basin-story-writing.md#시작의-마을-npc-배치)
 

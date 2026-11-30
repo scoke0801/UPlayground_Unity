@@ -5,10 +5,7 @@ using UPlayGround.Data.UI;
 namespace UPlayGround.UI.Guidance
 {
     /// <summary>
-    /// 나비가 플레이어 앞에서 길을 따라 먼저 날며 목표를 알려 주는 연출. 두 층으로 이뤄진다.
-    /// 군집: 실제 나비 프리팹 몇 마리가 경로의 "플레이어 앞쪽 지점"을 따라붙어, 플레이어가 느리면 기다리고 빠르면 앞서 나간다.
-    /// 행렬(<see cref="ButterflyStream"/>): 수십 마리의 가벼운 나비가 플레이어 앞에서 목표 쪽으로 끊임없이 흘러 길의 굽이 전체를 보여 준다.
-    /// 풀링한 개체를 재사용하므로 재생 중·재생 후에 할당이 생기지 않는다.
+    /// 나비가 간격을 두고 경로를 앞서 날며 목표를 알려 준다. 프로필에 따라 행렬과 경로 띠를 추가한다.
     /// </summary>
     public sealed class ButterflyGuideEffect : IGuideEffect
     {
@@ -17,6 +14,8 @@ namespace UPlayGround.UI.Guidance
         private const float MinHeadingSqrSpeed = 0.0004f;
         private const float VerticalFlutterRatio = 0.5f;
         private const float VerticalFlutterFrequencyRatio = 1.7f;
+        private static readonly int DissolveId = Shader.PropertyToID("_GuideDissolve");
+        private static readonly int CutoffId = Shader.PropertyToID("_Cutoff");
 
         private enum Mode
         {
@@ -28,11 +27,13 @@ namespace UPlayGround.UI.Guidance
         {
             public Transform Transform;
             public TrailRenderer Trail;
+            public SkinnedMeshRenderer DissolveRenderer;
             public Vector3 BaseScale;
             public Vector3 Position;
             public Vector3 SpawnPosition;
             public float PathDistance;
             public float LeadOffset;
+            public float ReleaseTime;
             public float Phase;
             public Vector2 Lateral;
         }
@@ -42,6 +43,8 @@ namespace UPlayGround.UI.Guidance
 
         private readonly List<Agent> _pool = new();
         private readonly ButterflyStream _stream = new();
+        private Material[] _dissolveMaterials;
+        private MaterialPropertyBlock _dissolveProperties;
         private LineRenderer _ribbon;
         private Material _ribbonMaterial;
         private float _ribbonBaseWidth;
@@ -54,6 +57,7 @@ namespace UPlayGround.UI.Guidance
         private Mode _mode;
         private float _elapsed;
         private float _totalDuration;
+        private float _endTime;
         private float _projectedDistance;
         private int _activeCount;
 
@@ -70,15 +74,18 @@ namespace UPlayGround.UI.Guidance
             _mode = Mode.Guide;
             _path = context.Path;
             _totalDuration = context.Profile.duration;
+            _endTime = _totalDuration;
             _projectedDistance = 0f;
 
             Vector3 spawnOrigin = ResolveSpawnOrigin();
             for (int i = 0; i < _activeCount; i++)
             {
                 Agent agent = _pool[i];
+                float order = _activeCount > 1 ? i / (float)(_activeCount - 1) : 0.5f;
                 ResetAgent(agent, spawnOrigin);
                 agent.PathDistance = 0f;
-                agent.LeadOffset = UnityEngine.Random.Range(-_profile.leadSpread, _profile.leadSpread);
+                agent.LeadOffset = Mathf.Lerp(_profile.leadSpread, -_profile.leadSpread, order);
+                agent.ReleaseTime = _activeCount > 1 ? _profile.agentReleaseDuration * order : 0f;
                 agent.Lateral = new Vector2(
                     UnityEngine.Random.Range(-_profile.lateralSpread, _profile.lateralSpread),
                     UnityEngine.Random.Range(-_profile.lateralSpread, _profile.lateralSpread) * VerticalFlutterRatio);
@@ -96,7 +103,11 @@ namespace UPlayGround.UI.Guidance
             _path = path;
             _projectedDistance = 0f;
             for (int i = 0; i < _activeCount; i++)
-                _pool[i].PathDistance = path.ProjectDistance(_pool[i].Position, 0f, out _);
+            {
+                Agent agent = _pool[i];
+                if (agent.Transform.gameObject.activeSelf)
+                    agent.PathDistance = path.ProjectDistance(agent.Position, 0f, out _);
+            }
             _stream.ReplacePath(path);
         }
 
@@ -106,7 +117,7 @@ namespace UPlayGround.UI.Guidance
                 return;
 
             _elapsed += deltaTime;
-            if (_elapsed >= _totalDuration)
+            if (_elapsed >= _endTime)
             {
                 Stop(true);
                 return;
@@ -122,9 +133,7 @@ namespace UPlayGround.UI.Guidance
 
             if (!immediate)
             {
-                // 지금부터 페이드아웃 구간으로 건너뛰어 자연스럽게 사라진다.
-                float fadeStart = Mathf.Max(0f, _totalDuration - _profile.fadeOutDuration);
-                _elapsed = Mathf.Max(_elapsed, fadeStart);
+                _endTime = Mathf.Min(_endTime, _elapsed + _profile.fadeOutDuration);
                 return;
             }
 
@@ -152,6 +161,12 @@ namespace UPlayGround.UI.Guidance
             }
 
             _pool.Clear();
+            if (_dissolveMaterials != null)
+            {
+                foreach (Material material in _dissolveMaterials)
+                    UnityEngine.Object.Destroy(material);
+                _dissolveMaterials = null;
+            }
         }
 
         #region 재생
@@ -165,28 +180,47 @@ namespace UPlayGround.UI.Guidance
 
             float leadProgress = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_elapsed / Mathf.Max(0.01f, _totalDuration - _profile.fadeOutDuration)));
             float lead = Mathf.Lerp(_profile.leadDistanceStart, _profile.leadDistanceEnd, leadProgress);
-            float gather = _profile.gatherDuration > 0f
-                ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(_elapsed / _profile.gatherDuration))
-                : 1f;
             float followBlend = 1f - Mathf.Exp(-_profile.followSharpness * deltaTime);
+            float fadeStart = _endTime - _profile.fadeOutDuration;
+            float visibility = ComputeVisibility();
+            if (_dissolveProperties != null)
+                _dissolveProperties.SetFloat(DissolveId, 1f - visibility);
 
             for (int i = 0; i < _activeCount; i++)
             {
                 Agent agent = _pool[i];
-                AdvanceAlongPath(agent, pathLength, lead, deltaTime);
-
-                Vector3 desired = ComputeGuidePosition(agent, pathLength);
-                desired = Vector3.Lerp(agent.SpawnPosition, desired, gather);
-                MoveAgent(agent, Vector3.Lerp(agent.Position, desired, followBlend), deltaTime);
-                ApplyScale(agent);
+                TickAgent(agent, pathLength, lead, followBlend, deltaTime, visibility, fadeStart);
             }
 
             // 페이드아웃 구간에 들어서면 행렬은 새 나비를 띄우지 않고, 날던 나비가 끝까지 흘러가며 사라진다.
-            if (_elapsed >= _totalDuration - _profile.fadeOutDuration)
+            if (_elapsed >= fadeStart)
                 _stream.StopRespawning();
             _stream.Tick(deltaTime, _elapsed, _projectedDistance, ComputePresence());
 
             UpdateRibbon();
+        }
+
+        private void TickAgent(Agent agent, float pathLength, float lead, float followBlend, float deltaTime, float visibility, float fadeStart)
+        {
+            float age = _elapsed - agent.ReleaseTime;
+            if (age < 0f)
+                return;
+
+            if (!agent.Transform.gameObject.activeSelf)
+            {
+                if (_elapsed >= fadeStart)
+                    return;
+                agent.Transform.gameObject.SetActive(true);
+                agent.Trail?.Clear();
+            }
+
+            AdvanceAlongPath(agent, pathLength, lead, deltaTime);
+            float gather = _profile.gatherDuration > 0f
+                ? Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / _profile.gatherDuration))
+                : 1f;
+            Vector3 desired = Vector3.Lerp(agent.SpawnPosition, ComputeGuidePosition(agent, pathLength), gather);
+            MoveAgent(agent, Vector3.Lerp(agent.Position, desired, followBlend), deltaTime);
+            ApplyAppearance(agent, Mathf.Min(age, fadeStart - agent.ReleaseTime), visibility);
         }
 
         #region 경로 띠
@@ -298,19 +332,28 @@ namespace UPlayGround.UI.Guidance
             agent.Transform.rotation = Quaternion.Slerp(agent.Transform.rotation, heading, 1f - Mathf.Exp(-HeadingSharpness * deltaTime));
         }
 
-        // 등장은 짧게 커지며, 끝 구간에서는 작아지며 사라진다(머티리얼 투명도를 건드리지 않아 어떤 프리팹이든 동작).
-        private void ApplyScale(Agent agent)
+        private void ApplyAppearance(Agent agent, float age, float visibility)
         {
-            agent.Transform.localScale = agent.BaseScale * (ComputePresence() * ComputeDistanceBoost(agent));
+            float appear = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(age / AppearDuration));
+            if (agent.DissolveRenderer != null)
+                agent.DissolveRenderer.SetPropertyBlock(_dissolveProperties);
+            else
+                appear = Mathf.Min(appear, visibility);
+            agent.Transform.localScale = agent.BaseScale * (appear * ComputeDistanceBoost(agent));
         }
 
         // 0(보이지 않음)~1(완전히 나타남). 등장은 짧게, 끝 구간에서는 서서히 사라진다.
         private float ComputePresence()
         {
             float appear = Mathf.Clamp01(_elapsed / AppearDuration);
+            return Mathf.Min(Mathf.SmoothStep(0f, 1f, appear), ComputeVisibility());
+        }
+
+        private float ComputeVisibility()
+        {
             float fadeDuration = _profile.fadeOutDuration;
-            float vanish = fadeDuration > 0f ? Mathf.Clamp01((_totalDuration - _elapsed) / fadeDuration) : 1f;
-            return Mathf.SmoothStep(0f, 1f, Mathf.Min(appear, vanish));
+            float remaining = fadeDuration > 0f ? Mathf.Clamp01((_endTime - _elapsed) / fadeDuration) : 1f;
+            return Mathf.SmoothStep(0f, 1f, remaining);
         }
 
         // 멀리 나는 개체가 점처럼 작아져 방향을 알아볼 수 없게 되는 것을 막는다.
@@ -355,8 +398,43 @@ namespace UPlayGround.UI.Guidance
             {
                 Transform = instance.transform,
                 Trail = instance.GetComponentInChildren<TrailRenderer>(true),
+                DissolveRenderer = PrepareDissolveRenderer(instance),
                 BaseScale = instance.transform.localScale,
             };
+        }
+
+        private SkinnedMeshRenderer PrepareDissolveRenderer(GameObject instance)
+        {
+            if (_profile.butterflyDissolveShader == null)
+                return null;
+
+            var renderer = instance.GetComponentInChildren<SkinnedMeshRenderer>(true);
+            if (renderer == null)
+                return null;
+
+            if (_dissolveMaterials == null)
+            {
+                _dissolveMaterials = renderer.sharedMaterials;
+                for (int i = 0; i < _dissolveMaterials.Length; i++)
+                {
+                    Material original = _dissolveMaterials[i];
+                    if (original == null)
+                        continue;
+
+                    var copy = new Material(original)
+                    {
+                        shader = _profile.butterflyDissolveShader,
+                        renderQueue = original.renderQueue
+                    };
+                    if (!original.IsKeywordEnabled("_ALPHATEST_ON"))
+                        copy.SetFloat(CutoffId, 0f);
+                    _dissolveMaterials[i] = copy;
+                }
+                _dissolveProperties = new MaterialPropertyBlock();
+            }
+
+            renderer.sharedMaterials = _dissolveMaterials;
+            return renderer;
         }
 
         private void ResetAgent(Agent agent, Vector3 spawnOrigin)
@@ -366,10 +444,6 @@ namespace UPlayGround.UI.Guidance
             agent.Phase = UnityEngine.Random.value * Mathf.PI * 2f;
             agent.Transform.SetPositionAndRotation(agent.SpawnPosition, Quaternion.LookRotation(PlanarForward(), Vector3.up));
             agent.Transform.localScale = Vector3.zero;
-            agent.Transform.gameObject.SetActive(true);
-            // 풀에서 꺼낸 개체가 이전 위치에서 새 위치까지 꼬리를 길게 끌지 않게 한다.
-            if (agent.Trail != null)
-                agent.Trail.Clear();
         }
 
         // 카메라가 보는 방향 앞에 나타나야 시야 안에서 먼저 눈에 들어온다. 카메라가 없으면 플레이어 정면을 쓴다.

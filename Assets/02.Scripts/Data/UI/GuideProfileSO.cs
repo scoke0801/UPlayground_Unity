@@ -44,8 +44,14 @@ namespace UPlayGround.Data.UI
         public float repathDistance = 8f;
 
         [Header("나비 군집(플레이어 앞에서 기다리는 실제 나비)")]
-        [Range(1, 24), Tooltip("agentPrefab으로 만드는 나비 수. 가까이서 실제 나비로 보이는 역할이며, 길 전체는 아래 행렬이 보여 준다.")]
+        [Tooltip("나비 몸통과 날개의 색과 윤곽을 보존하는 디졸브 셰이더.")]
+        public Shader butterflyDissolveShader;
+
+        [Range(1, 24), Tooltip("agentPrefab으로 만드는 나비 수.")]
         public int agentCount = 8;
+
+        [Min(0f), Tooltip("첫 나비가 출발한 뒤 마지막 나비가 출발하기까지 걸리는 시간(초).")]
+        public float agentReleaseDuration;
 
         [Min(1f), Tooltip("연출 전체 길이(초). 마지막 fadeOutDuration 동안 사라진다.")]
         public float duration = 5f;

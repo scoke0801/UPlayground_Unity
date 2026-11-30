@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.AI;
@@ -156,6 +157,62 @@ namespace UPlayGround.UI.Tests
             Assert.That(effect.IsPlaying, Is.False);
             for (int i = 0; i < root.childCount; i++)
                 Assert.That(root.GetChild(i).gameObject.activeSelf, Is.False);
+        }
+
+        [Test]
+        public void 나비는_차례로_날아올라_경로_앞뒤로_간격을_두고_난다()
+        {
+            GuideProfileSO profile = MakeProfile();
+            profile.agentCount = 6;
+            profile.agentReleaseDuration = 1f;
+            Transform root = MakeTransform("루트");
+            var effect = new ButterflyGuideEffect();
+            effect.Begin(new GuideContext(MakeTransform("플레이어"), root, MakeStraightPath(60f), profile));
+
+            effect.Tick(0.1f);
+            Assert.That(root.GetChild(0).gameObject.activeSelf, Is.True);
+            Assert.That(root.GetChild(1).gameObject.activeSelf, Is.False);
+
+            for (int i = 0; i < 110; i++)
+                effect.Tick(0.02f);
+
+            Assert.That(root.childCount, Is.EqualTo(6));
+            for (int i = 0; i < root.childCount; i++)
+                Assert.That(root.GetChild(i).gameObject.activeSelf, Is.True);
+            Assert.That(root.GetChild(0).position.z - root.GetChild(5).position.z, Is.GreaterThan(2f));
+        }
+
+        [Test]
+        public void 길안내_재입력은_새_나비를_띄우지_않고_진행_중인_종료를_연장하지_않는다()
+        {
+            GuideProfileSO profile = MakeProfile();
+            profile.agentCount = 2;
+            profile.agentReleaseDuration = 0.5f;
+            profile.distanceScaleMax = 1f;
+            Transform root = MakeTransform("루트");
+            var effect = new ButterflyGuideEffect();
+            effect.Begin(new GuideContext(MakeTransform("플레이어"), root, MakeStraightPath(60f), profile));
+            effect.Tick(0.3f);
+
+            var controller = MakeTransform("안내").gameObject.AddComponent<GuidanceController>();
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(GuidanceController).GetField("_profile", fields).SetValue(controller, profile);
+            typeof(GuidanceController).GetField("_effect", fields).SetValue(controller, effect);
+            try
+            {
+                Assert.That(controller.TryRequestGuide(), Is.True);
+                effect.Tick(0.4f);
+                Assert.That(root.GetChild(0).localScale.x, Is.InRange(0.4f, 0.6f));
+                Assert.That(root.GetChild(1).gameObject.activeSelf, Is.False);
+
+                Assert.That(controller.TryRequestGuide(), Is.True);
+                effect.Tick(0.41f);
+                Assert.That(effect.IsPlaying, Is.False);
+            }
+            finally
+            {
+                typeof(GuidanceController).GetField("_effect", fields).SetValue(controller, null);
+            }
         }
 
         [Test]

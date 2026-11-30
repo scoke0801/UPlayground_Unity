@@ -20,18 +20,20 @@ MonoBehaviour:
   navMeshSampleDistance: 3
   smoothSubdivisions: 4
   repathDistance: 8
+  butterflyDissolveShader: {fileID: 4800000, guid: 49da2e21f27a42cc888f198075332a10, type: 3}
   agentCount: 6
-  duration: 18
+  agentReleaseDuration: 1
+  duration: 7.4
   fadeOutDuration: 2.4
   gatherDuration: 0.7
-  spawnForwardDistance: 2.5
-  spawnRadius: 1.2
+  spawnForwardDistance: 3.5
+  spawnRadius: 0.7
   spawnHeight: 1.4
-  leadDistanceStart: 3
+  leadDistanceStart: 7.5
   leadDistanceEnd: 26
-  leadSpread: 2
+  leadSpread: 4.5
   distanceScaleReference: 8
-  distanceScaleMax: 2.6
+  distanceScaleMax: 1.45
   maxSpeed: 11
   catchUpGain: 2.2
   flightHeight: 1.5
@@ -42,11 +44,11 @@ MonoBehaviour:
   arriveOrbitRadius: 1.6
   arriveOrbitSpeed: 1.6
   followSharpness: 7
-  streamPrefab: {fileID: 2186672740711396113, guid: fdd211cf9fd6baf4892fd760bd4836fc, type: 3}
-  afterglowPrefab: {fileID: 3393245424610779134, guid: 56a037f97ee7fa940a4f34b3073b69c5, type: 3}
-  streamCount: 64
+  streamPrefab: {fileID: 0}
+  afterglowPrefab: {fileID: 0}
+  streamCount: 0
   streamLength: 36
-  streamNearOffset: 1
+  streamNearOffset: 3
   streamSpeed: 7
   streamSpeedVariance: 0.3
   streamReleaseDuration: 3
@@ -54,13 +56,13 @@ MonoBehaviour:
   streamLateralSpread: 0.45
   streamHeightSpread: 0.3
   streamFlutterAmplitude: 0.2
-  streamSize: 0.55
-  streamMinScreenFraction: 0.022
+  streamSize: 0.22
+  streamMinScreenFraction: 0.008
   streamFlapFrequency: 6
   streamColors:
     serializedVersion: 2
-    key0: {r: 1, g: 1, b: 0.92, a: 1}
-    key1: {r: 1, g: 0.82, b: 0.45, a: 1}
+    key0: {r: 1, g: 1, b: 0.92, a: 0.84}
+    key1: {r: 1, g: 0.82, b: 0.45, a: 0.75}
     key2: {r: 0, g: 0, b: 0, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
@@ -87,11 +89,11 @@ MonoBehaviour:
     m_ColorSpace: -1
     m_NumColorKeys: 2
     m_NumAlphaKeys: 2
-  afterglowRate: 5
-  afterglowLifetime: 2.4
-  afterglowSizeRatio: 0.5
+  afterglowRate: 0.9
+  afterglowLifetime: 0.75
+  afterglowSizeRatio: 0.55
   afterglowRiseSpeed: 0.15
-  pathRibbonPrefab: {fileID: 8750622642399765720, guid: e0cacee83099f6f47928c05ea5c2e0f7, type: 3}
+  pathRibbonPrefab: {fileID: 0}
   ribbonLength: 36
   ribbonHeight: 0.3
   ribbonScrollSpeed: 1.4

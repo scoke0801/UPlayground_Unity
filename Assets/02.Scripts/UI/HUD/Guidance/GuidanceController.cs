@@ -72,12 +72,18 @@ namespace UPlayGround.UI.Guidance
                    && distance <= threatRadius;
         }
 
-        /// <summary>길안내를 시작한다. 쿨다운·전투·경로 없음 등으로 시작하지 못하면 false. 길이 없으면 아무 연출도 하지 않는다.</summary>
+        /// <summary>길안내를 시작하거나 재생 중인 연출을 서서히 종료한다.</summary>
         public bool TryRequestGuide()
         {
             if (_profile == null || _effect == null || !isActiveAndEnabled)
                 return false;
-            if (_effect.IsPlaying || Time.unscaledTime < _nextAllowedTime)
+            if (_effect.IsPlaying)
+            {
+                _effect.Stop(false);
+                return true;
+            }
+
+            if (Time.unscaledTime < _nextAllowedTime)
                 return false;
 
             PlayerActor player = UISvc.Actors?.Player;
@@ -90,6 +96,7 @@ namespace UPlayGround.UI.Guidance
 
             PlaySfx(_profile.startSfxKey, player.transform.position);
             _effect.Begin(new GuideContext(player.transform, _effectRoot, _activePath, _profile));
+            _wasPlaying = _effect.IsPlaying;
             _isGuiding = true;
             _nextRepathCheckTime = Time.unscaledTime + RepathCheckInterval;
             return true;

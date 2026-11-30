@@ -60,6 +60,7 @@ namespace UPlayGround.Manager
         private readonly Dictionary<CharacterActorType, float> _swapCooldownEndTimes = new();
         // 타이틀 캐릭터 선택 결과. Loading 씬을 지나 실제 PlayerActor가 준비될 때까지 유지한다.
         private CharacterActorType _newGameStartingCharacter = CharacterActorType.None;
+        private IReadOnlyList<string> _newGameStartingSkillNodeIds;
         // 새 게임에서 실제 적용된 캐릭터. 활성 캐릭터 교체와 무관한 서사 시점 식별자다.
         private CharacterActorType _storyProtagonistType = CharacterActorType.None;
         private int _storyProtagonistPresentationHolds;
@@ -265,6 +266,7 @@ namespace UPlayGround.Manager
             _swapCooldownEndTimes.Clear();
             _pendingPartyLoad = null;
             _newGameStartingCharacter = CharacterActorType.None;
+            _newGameStartingSkillNodeIds = null;
             _storyProtagonistType = CharacterActorType.None;
             _hasRuntimePartyComposition = false;
             _skillProgression.OnSkillProgressChanged -= HandleSkillProgressChanged;
@@ -644,9 +646,11 @@ namespace UPlayGround.Manager
         /// 타이틀에서 선택한 캐릭터를 다음 새 게임 파티의 리더로 예약한다.
         /// 실제 PlayerActor 모델 검증과 파티 반영은 게임플레이 씬의 BuildPartyFromScene에서 수행한다.
         /// </summary>
-        public void PrepareNewGameStartingCharacter(CharacterActorType type)
+        public void PrepareNewGameStartingCharacter(
+            CharacterActorType type, IReadOnlyList<string> startingSkillNodeIds = null)
         {
             _newGameStartingCharacter = type;
+            _newGameStartingSkillNodeIds = startingSkillNodeIds;
             if (type != CharacterActorType.None)
                 Debug.Log($"[PartyManager] 새 게임 시작 캐릭터 예약: {type}");
 
@@ -988,6 +992,7 @@ namespace UPlayGround.Manager
         public void ImportSaveData(GameSaveData saveData)
         {
             _newGameStartingCharacter = CharacterActorType.None;
+            _newGameStartingSkillNodeIds = null;
             _hasRuntimePartyComposition = false;
             var party = saveData?.party;
             if (party == null) return;
@@ -1015,6 +1020,7 @@ namespace UPlayGround.Manager
             ResetPlayerCharacterStreamingForNewGame();
             _pendingPartyLoad = null;
             _newGameStartingCharacter = CharacterActorType.None;
+            _newGameStartingSkillNodeIds = null;
             _storyProtagonistType = CharacterActorType.None;
             _hasRuntimePartyComposition = false;
             _roster.Clear();
@@ -1427,6 +1433,11 @@ namespace UPlayGround.Manager
             for (int i = 0; i < take; ++i) _battleOrder.Add(_roster[i]);
 
             ApplyNewGameStartingCharacter();
+            if (_newGameStartingSkillNodeIds != null && _newGameStartingCharacter == CharacterActorType.None)
+            {
+                _skillProgression.GrantStartingNodes(_storyProtagonistType, _newGameStartingSkillNodeIds);
+                _newGameStartingSkillNodeIds = null;
+            }
 
             _activeIndex = 0;
             if (_player != null && _battleOrder.Count > 0)

@@ -22,6 +22,9 @@ namespace UPlayGround.Data.UI
 
             [Tooltip("좌하단 지역 정보 패널 / 상단 브레드크럼에 표시할 지역 메타데이터")]
             public MapRegionInfoSO     regionInfo;
+
+            [Tooltip("이 맵에서 새 게임을 시작할 때 선택 캐릭터에게 기본 지급할 스킬 노드 ID입니다.")]
+            public string[] newGameStartingSkillNodeIds;
         }
 
         [SerializeField] private List<Entry> _entries = new();
@@ -41,6 +44,14 @@ namespace UPlayGround.Data.UI
 
         /// <summary> 새 게임 시작 씬(mapId). 미설정 시 빈 문자열. </summary>
         public string DefaultStartMapId => _defaultStartMapId;
+
+        public IReadOnlyList<string> GetNewGameStartingSkillNodeIds(string mapId)
+        {
+            foreach (var entry in _entries)
+                if (entry.mapId == mapId) return entry.newGameStartingSkillNodeIds;
+
+            return null;
+        }
 
         /// <summary>
         /// mapId 에 해당하는 Config를 반환. 없으면 null.

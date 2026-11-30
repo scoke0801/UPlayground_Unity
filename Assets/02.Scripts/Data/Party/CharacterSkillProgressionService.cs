@@ -88,7 +88,7 @@ namespace UPlayGround.Data.Party
             if (state?.takenNodes == null)
                 return false;
             for (int i = 0; i < state.takenNodes.Count; i++)
-                if (state.takenNodes[i]?.rank > 0)
+                if (state.takenNodes[i] is { } entry && entry.rank > (entry.grantedAtStart ? 1 : 0))
                     return true;
             return false;
         }
@@ -181,11 +181,46 @@ namespace UPlayGround.Data.Party
             CharacterSkillProgressState state = EnsureState(type);
             if (state == null)
                 return false;
-            state.takenNodes.Clear();
+            for (int i = state.takenNodes.Count - 1; i >= 0; i--)
+            {
+                SkillNodeRankEntry entry = state.takenNodes[i];
+                if (entry?.grantedAtStart == true)
+                    entry.rank = 1;
+                else
+                    state.takenNodes.RemoveAt(i);
+            }
             state.spentPoints = 0;
             InvalidateResolvedGrowth(type);
             OnSkillProgressChanged?.Invoke(type);
             return true;
+        }
+
+        /// <summary>새 게임에서 해당 캐릭터 트리에 있는 지정 노드의 첫 랭크를 지급한다.</summary>
+        public void GrantStartingNodes(CharacterActorType type, IReadOnlyList<string> nodeIds)
+        {
+            CharacterSkillTreeSO tree = GetTree(type);
+            if (tree == null)
+                return;
+
+            CharacterSkillProgressState state = EnsureState(type);
+            bool changed = false;
+            for (int i = 0; i < nodeIds.Count; i++)
+            {
+                SkillNodeDefinition node = tree.FindNode(nodeIds[i]);
+                if (node == null || node.IsGrantedByDefault || FindEntry(state, node.NormalizedId) != null)
+                    continue;
+
+                state.takenNodes.Add(new SkillNodeRankEntry
+                {
+                    nodeId = node.NormalizedId,
+                    rank = 1,
+                    grantedAtStart = true,
+                });
+                changed = true;
+            }
+
+            if (changed)
+                InvalidateResolvedGrowth(type);
         }
 
         public void ReconcileLevel(CharacterActorType type, bool notify = true)
@@ -480,7 +515,8 @@ namespace UPlayGround.Data.Party
                     continue;
                 }
                 entry.nodeId = id;
-                entry.rank = Mathf.Clamp(entry.rank, 0, Mathf.Max(1, node?.maxRank ?? entry.rank));
+                int minimumRank = entry.grantedAtStart ? 1 : 0;
+                entry.rank = Mathf.Clamp(entry.rank, minimumRank, Mathf.Max(1, node.maxRank));
             }
         }
 
@@ -495,7 +531,7 @@ namespace UPlayGround.Data.Party
                     SkillNodeRankEntry entry = state.takenNodes[i];
                     SkillNodeDefinition node = tree?.FindNode(entry?.nodeId);
                     if (node != null)
-                        spent += Mathf.Max(0, entry.rank) * Mathf.Max(1, node.cost);
+                        spent += Mathf.Max(0, entry.rank - (entry.grantedAtStart ? 1 : 0)) * Mathf.Max(1, node.cost);
                 }
             }
             state.spentPoints = Mathf.Max(0, spent);
@@ -597,6 +633,7 @@ namespace UPlayGround.Data.Party
                     {
                         nodeId = entry.nodeId,
                         rank = entry.rank,
+                        grantedAtStart = entry.grantedAtStart,
                     });
             }
             return result;

@@ -166,7 +166,8 @@ namespace UPlayGround.UI
             string owner,
             CancellationToken cancellationToken = default);
         void PrefetchCharacterPreviewModels();
-        void PrepareNewGameStartingCharacter(CharacterActorType type);
+        void PrepareNewGameStartingCharacter(
+            CharacterActorType type, IReadOnlyList<string> startingSkillNodeIds = null);
     }
 
     public interface IUIActorRegistryService : IGameService

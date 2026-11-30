@@ -303,5 +303,6 @@ namespace UPlayGround.Data.Party
     {
         public string nodeId;
         public int rank;
+        public bool grantedAtStart;
     }
 }

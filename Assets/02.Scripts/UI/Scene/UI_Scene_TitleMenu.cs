@@ -160,26 +160,19 @@ namespace UPlayGround.UI
                 return;
             }
 
-            UISvc.Save.ResetForNewGame();
-            UISvc.Party.PrepareNewGameStartingCharacter(selectedCharacter);
-            UISvc.UI.HideAllUI();
-            LoadStartScene();
-        }
-
-        /// <summary>
-        /// 새 게임 시작 씬으로 진입한다. 씬 이름은 코드 상수가 아닌
-        /// MapConfigDatabaseSO.DefaultStartMapId(데이터)에서 읽는다.
-        /// </summary>
-        private void LoadStartScene()
-        {
             string startScene = _mapConfigDB != null ? _mapConfigDB.DefaultStartMapId : null;
             if (string.IsNullOrEmpty(startScene))
             {
                 Debug.LogError("[UI_Scene_TitleMenu] 시작 씬이 지정되지 않았습니다. " +
                                "MapConfigDatabaseSO를 할당하고 DefaultStartMapId를 설정하세요.");
+                Show();
                 return;
             }
 
+            UISvc.Save.ResetForNewGame();
+            UISvc.Party.PrepareNewGameStartingCharacter(
+                selectedCharacter, _mapConfigDB.GetNewGameStartingSkillNodeIds(startScene));
+            UISvc.UI.HideAllUI();
             UISvc.Scene.LoadScene(startScene);
         }
 

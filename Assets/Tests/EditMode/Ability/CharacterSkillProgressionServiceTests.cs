@@ -7,6 +7,7 @@ using UPlayGround.Data.Ability;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Party;
 using UPlayGround.Data.Stat;
+using UPlayGround.Data.UI;
 
 namespace UPlayGround.Ability.Tests
 {
@@ -67,6 +68,40 @@ namespace UPlayGround.Ability.Tests
             Assert.That(rule.TotalPointsAtLevel(1), Is.EqualTo(0));
             Assert.That(rule.TotalPointsAtLevel(5), Is.EqualTo(4));
             Assert.That(rule.TotalPointsAtLevel(10), Is.EqualTo(9));
+        }
+
+        [TestCase(CharacterActorType.Raon, "Bokusei.Special.HeavenlyBlade", "Bokusei.Special.ShortBreath")]
+        [TestCase(CharacterActorType.Arin, "Arin.Special.HeavenlyBlade", "Arin.Special.ShortBreath")]
+        public void RiverBasinNewGame_궁극기만_지급하고_저장과_초기화에서_유지한다(
+            CharacterActorType type, string ultimateNodeId, string prerequisiteNodeId)
+        {
+            var maps = AssetDatabase.LoadAssetAtPath<MapConfigDatabaseSO>(
+                "Assets/10.Datas/Map/MapConfigDatabase.asset");
+            var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>(
+                $"{SkillTreeRoot}/CharacterSkillTree_{type}.asset");
+            const string ultimateId = "Player.Katana.Ultimate";
+            var service = CreateService(tree, () => 1);
+
+            Assert.That(maps.GetNewGameStartingSkillNodeIds("LakeOfLifeScenario"), Is.Null.Or.Empty);
+            Assert.That(service.IsAbilityUnlocked(type, ultimateId), Is.False);
+            var startingNodes = maps.GetNewGameStartingSkillNodeIds("RiverBasin4km");
+            service.GrantStartingNodes(type, startingNodes);
+            service.GrantStartingNodes(type, startingNodes);
+
+            var save = service.ExportSaveState(type);
+            Assert.That(save.takenNodes.Count, Is.EqualTo(1));
+            Assert.That(service.IsAbilityUnlocked(type, ultimateId), Is.True);
+            Assert.That(service.GetNodeRank(type, prerequisiteNodeId), Is.Zero);
+            Assert.That(service.HasSpentNodes(type), Is.False);
+
+            service.Clear();
+            Assert.That(service.IsAbilityUnlocked(type, ultimateId), Is.False);
+            service.ImportSaveState(type, save);
+            Assert.That(service.GetState(type).spentPoints, Is.Zero);
+            service.TryRespec(type);
+            Assert.That(service.GetNodeRank(type, ultimateNodeId), Is.EqualTo(1));
+            Assert.That(service.IsAbilityUnlocked(type, ultimateId), Is.True);
+            Assert.That(service.GetAvailablePoints(type), Is.Zero);
         }
 
         [Test]

@@ -9623,6 +9623,137 @@
           "isHeld": false
         }
       ]
+    },
+    {
+      "id": "rb_chief",
+      "direction": "RiverBasin 촌장, 출발 인사 전. 모델·ComingOfAge_Arin.png의 은발·수염 어른. 주인공을 어려서부터 본 사람의 해라체 혼잣말. 다음 목적지를 앞질러 알려 주지 않고 장황한 훈계와 하오체를 피한다.",
+      "lines": [
+        { "id": "rb_chief.0", "topic": "rb.chief.growth", "text": "녀석, 언제 이렇게 컸는지.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief.1", "topic": "rb.chief.memory", "text": "꼬맹이 때가 엊그제 같은데.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief.2", "topic": "rb.chief.ceremony", "text": "성인식도 무사히 치렀고...", "activities": 3, "periods": 15 },
+        { "id": "rb_chief.3", "topic": "rb.chief.quiet", "text": "마을이 한동안 조용하겠구나.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief.4", "topic": "rb.chief.sigh", "text": "허허, 세월 참 빠르다.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_chief_farewell",
+      "direction": "RiverBasin 촌장, 출발 인사를 마친 뒤. 붙잡지 않고 걱정을 짧게 흘리는 해라체. 경비의 의뢰나 전투 결과를 알고 있다고 단정하지 않는다.",
+      "lines": [
+        { "id": "rb_chief_farewell.0", "topic": "rb.chief.meal", "text": "끼니는 거르지 말아야 할 텐데.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief_farewell.1", "topic": "rb.chief.worry", "text": "다치지만 않으면 된다.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief_farewell.2", "topic": "rb.chief.trust", "text": "제 앞가림은 하겠지.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief_farewell.3", "topic": "rb.chief.sendoff", "text": "배웅은 몇 번을 해도 서운하구나.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief_farewell.4", "topic": "rb.chief.advice", "text": "잔소리를 더 할 걸 그랬나.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_chief_after",
+      "direction": "RiverBasin 촌장, 첫 의뢰 보고를 마친 뒤. 한시름 놓은 해라체. 보지 못한 전투 장면은 말하지 않는다.",
+      "lines": [
+        { "id": "rb_chief_after.0", "topic": "rb.chief.relief", "text": "큰길이 열려서 한시름 놨구나.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief_after.1", "topic": "rb.chief.proud", "text": "그 녀석이 제 몫을 했어.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief_after.2", "topic": "rb.chief.growth", "text": "이젠 애 취급도 못 하겠구나.", "activities": 3, "periods": 15 },
+        { "id": "rb_chief_after.3", "topic": "rb.chief.meal", "text": "밥은 잘 먹고 다니는지.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_chief_bumped",
+      "direction": "RiverBasin 촌장이 부딪혔을 때. 어려서부터 본 주인공을 나무라는 짧은 해라체.",
+      "lines": [
+        { "id": "rb_chief_bumped.0", "topic": "bump.short", "text": "어이쿠!", "activities": 16, "periods": 15 },
+        { "id": "rb_chief_bumped.1", "topic": "bump.short", "text": "이 녀석, 앞을 보고 다녀야지.", "activities": 16, "periods": 15 },
+        { "id": "rb_chief_bumped.2", "topic": "bump.short", "text": "허허, 급하기는.", "activities": 16, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_guard",
+      "direction": "RiverBasin 마을 경비병, 기본 근무. 갑옷을 입고 출구를 맡은 사람의 담백한 반말. 군대식 구호와 존칭을 피한다. 조우를 먼저 끝냈을 수 있어 괴물의 현재 수나 위치를 단정하지 않는다.",
+      "lines": [
+        { "id": "rb_guard.0", "topic": "rb.guard.cart", "text": "수레는 당분간 못 보내겠는데.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard.1", "topic": "rb.guard.post", "text": "여길 비울 수도 없고.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard.2", "topic": "rb.guard.detour", "text": "급한 짐도 일단은 기다려야지.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard.3", "topic": "rb.guard.watch", "text": "한눈팔면 안 되지.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard.4", "topic": "rb.guard.safety", "text": "아무나 내보낼 순 없어.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_guard_waiting",
+      "direction": "RiverBasin 마을 경비병, 의뢰 수락 뒤 결과를 모를 때. 자리를 지키며 걱정하는 반말.",
+      "lines": [
+        { "id": "rb_guard_waiting.0", "topic": "rb.guard.worry", "text": "무리하진 말아야 할 텐데.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_waiting.1", "topic": "rb.guard.retreat", "text": "위험하면 바로 빠져야 해.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_waiting.2", "topic": "rb.guard.post", "text": "여긴 내가 지키고 있어야지.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_waiting.3", "topic": "rb.guard.watch", "text": "길 쪽을 잘 봐 둬야겠어.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_guard_cleared",
+      "direction": "RiverBasin 마을 경비병, 지정 괴물을 모두 처치하고 길드 보고가 끝나기 전. 안도하되 수레가 이미 다닌다고 말하지 않는다.",
+      "lines": [
+        { "id": "rb_guard_cleared.0", "topic": "rb.guard.relief", "text": "후, 이제 좀 마음이 놓이네.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_cleared.1", "topic": "rb.guard.report", "text": "길드에도 알려야 하는데.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_cleared.2", "topic": "rb.guard.cart", "text": "곧 수레를 보낼 수 있겠어.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_cleared.3", "topic": "rb.guard.trust", "text": "생각보다 믿음직하네.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_guard_reopened",
+      "direction": "RiverBasin 마을 경비병, 첫 의뢰 완료 뒤. 통행이 돌아온 것으로 고마움을 드러내는 반말.",
+      "lines": [
+        { "id": "rb_guard_reopened.0", "topic": "rb.guard.cart", "text": "수레가 다니니 이제 살 것 같네.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_reopened.1", "topic": "rb.guard.relief", "text": "요 며칠은 정말 답답했지.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_reopened.2", "topic": "rb.guard.watch", "text": "조용할 때일수록 잘 봐야지.", "activities": 3, "periods": 15 },
+        { "id": "rb_guard_reopened.3", "topic": "rb.guard.safety", "text": "다들 별일 없이 다녀야 할 텐데.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_guard_bumped",
+      "direction": "RiverBasin 마을 경비병이 부딪혔을 때의 짧은 반말.",
+      "lines": [
+        { "id": "rb_guard_bumped.0", "topic": "bump.short", "text": "어이, 조심해!", "activities": 16, "periods": 15 },
+        { "id": "rb_guard_bumped.1", "topic": "bump.short", "text": "깜짝이야. 왜 그렇게 급해?", "activities": 16, "periods": 15 },
+        { "id": "rb_guard_bumped.2", "topic": "bump.short", "text": "앞 좀 보고 뛰어.", "activities": 16, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_arin",
+      "direction": "RiverBasin 우물가의 아린, 대화 전. ComingOfAge_Arin.png의 팔짱 낀 눈웃음. 소꿉친구의 편한 반말 혼잣말. 내일쯤 떠날 줄 알았던 서운함을 직접 설명하지 않는다.",
+      "lines": [
+        { "id": "rb_arin.0", "topic": "rb.arin.today", "text": "진짜 오늘 가는구나.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin.1", "topic": "rb.arin.schedule", "text": "난 내일쯤일 줄 알았는데.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin.2", "topic": "rb.arin.luggage", "text": "짐은 제대로 챙겼으려나.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin.3", "topic": "rb.arin.growth", "text": "제법 어른 티를 내네.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin.4", "topic": "rb.arin.quiet", "text": "한동안 심심하겠다.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_arin_chief",
+      "direction": "RiverBasin 아린, 대화를 마치고 촌장 인사가 남은 동안. 놀리듯 챙기는 반말. 작별 대화를 반복하지 않는다.",
+      "lines": [
+        { "id": "rb_arin_chief.0", "topic": "rb.arin.chief", "text": "촌장님 서운하게 하면 안 되는데.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin_chief.1", "topic": "rb.arin.habit", "text": "설마 그냥 가진 않겠지?", "activities": 3, "periods": 15 },
+        { "id": "rb_arin_chief.2", "topic": "rb.arin.nag", "text": "잔소리 좀 듣고 가겠네.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_arin_after",
+      "direction": "RiverBasin 아린, 촌장 인사 이후. 떠나는 친구를 생각하는 편한 반말. 전투 결과나 성채 마을 소식을 이미 들었다고 가정하지 않는다.",
+      "lines": [
+        { "id": "rb_arin_after.0", "topic": "rb.arin.news", "text": "소식은 꼭 주겠지, 뭐.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin_after.1", "topic": "rb.arin.worry", "text": "또 무리하는 건 아니겠지.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin_after.2", "topic": "rb.arin.quiet", "text": "벌써부터 허전하네.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin_after.3", "topic": "rb.arin.promise", "text": "기다리게만 해 봐라.", "activities": 3, "periods": 15 },
+        { "id": "rb_arin_after.4", "topic": "rb.arin.cheer", "text": "뭐, 잘할 거야.", "activities": 3, "periods": 15 }
+      ]
+    },
+    {
+      "id": "rb_arin_bumped",
+      "direction": "RiverBasin 아린이 소꿉친구와 부딪혔을 때의 짧고 편한 반말.",
+      "lines": [
+        { "id": "rb_arin_bumped.0", "topic": "bump.short", "text": "아야! 야, 앞 좀 봐.", "activities": 16, "periods": 15 },
+        { "id": "rb_arin_bumped.1", "topic": "bump.short", "text": "깜짝아. 뭐가 그렇게 급해?", "activities": 16, "periods": 15 },
+        { "id": "rb_arin_bumped.2", "topic": "bump.short", "text": "너 일부러 그랬지?", "activities": 16, "periods": 15 }
+      ]
     }
   ],
   "workingVoiceId": "work",

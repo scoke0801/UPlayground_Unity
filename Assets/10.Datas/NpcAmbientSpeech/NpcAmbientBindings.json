@@ -2235,6 +2235,37 @@
           "questStatus": 0
         }
       ]
+    },
+    {
+      "npcPath": "Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinOpening_Shop.asset",
+      "voiceId": "rb_chief",
+      "requiredFlag": "",
+      "rules": [
+        { "voiceId": "rb_chief_bumped", "activities": 16, "requiredFlag": "", "blockedFlag": "", "questId": "", "questStatus": 0 },
+        { "voiceId": "rb_chief_after", "activities": 11, "requiredFlag": "", "blockedFlag": "", "questId": "quest_main_river_basin_road", "questStatus": 3 },
+        { "voiceId": "rb_chief_farewell", "activities": 11, "requiredFlag": "rb_opening_chief_met", "blockedFlag": "", "questId": "", "questStatus": 0 }
+      ]
+    },
+    {
+      "npcPath": "Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinOpening_Road.asset",
+      "voiceId": "rb_guard",
+      "requiredFlag": "",
+      "rules": [
+        { "voiceId": "rb_guard_bumped", "activities": 16, "requiredFlag": "", "blockedFlag": "", "questId": "", "questStatus": 0 },
+        { "voiceId": "rb_guard_reopened", "activities": 11, "requiredFlag": "", "blockedFlag": "", "questId": "quest_main_river_basin_road", "questStatus": 3 },
+        { "voiceId": "rb_guard_cleared", "activities": 11, "requiredFlag": "rb_opening_road_monster_defeated", "blockedFlag": "", "questId": "", "questStatus": 0 },
+        { "voiceId": "rb_guard_waiting", "activities": 11, "requiredFlag": "", "blockedFlag": "", "questId": "quest_main_river_basin_road", "questStatus": 2 }
+      ]
+    },
+    {
+      "npcPath": "Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinOpening_Friend_Arin.asset",
+      "voiceId": "rb_arin",
+      "requiredFlag": "",
+      "rules": [
+        { "voiceId": "rb_arin_bumped", "activities": 16, "requiredFlag": "", "blockedFlag": "", "questId": "", "questStatus": 0 },
+        { "voiceId": "rb_arin_after", "activities": 11, "requiredFlag": "rb_opening_chief_met", "blockedFlag": "", "questId": "", "questStatus": 0 },
+        { "voiceId": "rb_arin_chief", "activities": 11, "requiredFlag": "rb_opening_friend_met", "blockedFlag": "", "questId": "", "questStatus": 0 }
+      ]
     }
   ]
 }

@@ -12,7 +12,11 @@
 
 ## 진행과 차단 항목
 
-- RiverBasin4km 프리뷰의 우물 곁·가게 주민에 출발 대화를 연결하고 북서 길목 주민과 성채 마을 길드 접수원을 배치했다. 저장본의 NPC 화자 연결 4개를 확인했다. 실제 대화와 발급은 사용자 테스트 대기다. [배치와 검증](../work-status/river-basin-story-writing.md#출발-퀘스트와-첫-조우-프리뷰-반영)
+- 2026-11-29 RiverBasin4km 촌장·마을 경비병·아린의 진행 단계별 말풍선과 밀침 반응 원본을 작성했다. 설정 에셋에 반영했고 NpcAmbientSpeechTests 24/24가 통과했다. 실제 화면과 어투는 사용자 테스트 대기다. [상태와 확인 절차](../work-status/npc-ambient-speech/NPC_AMBIENT_SPEECH_TEST.html)
+
+- 2026-11-29 NPC가 플레이어의 지상 스프린트 충돌에만 반응하도록 조건을 좁혔다. Unity 컴파일과 관련 EditMode 33건이 통과했다. 실제 접촉 반응은 사용자 테스트 대기다. [변경과 확인 절차](../work-status/npc-bump.md)
+
+- RiverBasin4km 출발 퀘스트의 촌장에 장년 주민 모델, 북서 출구 경비병에 갑옷 모델, 성채 마을 길드 접수원에 외투 모델을 연결했다. 우물가에는 시작 캐릭터와 짝이 되는 아린 또는 라온이 등장한다. 저장본에서 모델·화자·대화·마커를 확인했다. 실제 대화 화면과 외형 확인은 사용자 테스트 대기다. [배치와 검증](../work-status/river-basin-story-writing.md#촌장과-경비병을-거치는-출발-퀘스트)
 
 - 2026-11-28 RiverBasin4km 시작의 마을 프리뷰에 기존 생활형 NPC 3명을 배치했다. 우물 곁, 가게 앞, 어구 창고 옆의 프리팹 참조와 접지·충돌을 저장본에서 확인했다. 실제 TPS와 대기 동작 재생은 사용자 테스트 대기다. [좌표와 화면](../work-status/river-basin-story-writing.md#시작의-마을-npc-배치)
 

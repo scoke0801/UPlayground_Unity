@@ -835,6 +835,12 @@ Assets/04.Images/Environment/*
 # 돌등성 고밀도 성의 모델·프리팹·재질과 GUID만 추적한다.
 !/Assets/08.Models/
 /Assets/08.Models/*
+!/Assets/08.Models/Environment.meta
+!/Assets/08.Models/Environment/
+/Assets/08.Models/Environment/*
+!/Assets/08.Models/Environment/WaterkeeperPuzzle.meta
+!/Assets/08.Models/Environment/WaterkeeperPuzzle/
+!/Assets/08.Models/Environment/WaterkeeperPuzzle/**
 !/Assets/08.Models/ReactiveTrees.meta
 !/Assets/08.Models/ReactiveTrees/
 !/Assets/08.Models/ReactiveTrees/**
@@ -1047,3 +1053,11 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 # 루트의 임시 작업 폴더와 작업 표식 파일은 추적하지 않는다.
 /scratchpad/
 /texture-scale-pass
+
+# 시작의 마을 성인식 삽화와 Sprite GUID.
+!/Assets/04.Images/UI/ComingOfAge.png
+!/Assets/04.Images/UI/ComingOfAge.png.meta
+!/Assets/04.Images/UI/ComingOfAge_Raon.png
+!/Assets/04.Images/UI/ComingOfAge_Raon.png.meta
+!/Assets/04.Images/UI/ComingOfAge_Arin.png
+!/Assets/04.Images/UI/ComingOfAge_Arin.png.meta

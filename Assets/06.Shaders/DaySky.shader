@@ -139,9 +139,8 @@ Shader "UPlayGround/Environment/Day Sky"
                 return lerp(lerp(a, b, f.y), lerp(c, d, f.y), f.z);
             }
 
-            half3 DrawNight(float3 view, float3 sun)
+            half3 DrawNight(float3 view, float3 sun, float night)
             {
-                float night = 1 - smoothstep(-0.18, 0.04, sun.y);
                 float horizon = smoothstep(0.01, 0.18, view.y);
                 if (night * horizon <= 0) return 0;
                 // 구름 운송과 분리된 천구 좌표라 이동·지역 진입 때 별이 미끄러지지 않는다.
@@ -219,7 +218,8 @@ Shader "UPlayGround/Environment/Day Sky"
                 sky = lerp(sky, _GroundColor.rgb, smoothstep(0, 0.18, -view.y));
 
                 float3 sun = _SunDirection.w > 0.5 ? normalize(_SunDirection.xyz) : GetMainLight().direction;
-                float nightPalette = (1 - smoothstep(-0.18, 0.04, sun.y)) * (1 - _UseRegionalPalette);
+                float sunWeight = smoothstep(-0.18, 0.04, sun.y);
+                float nightPalette = (1 - sunWeight) * (1 - _UseRegionalPalette);
                 sky = lerp(sky, lerp(_NightHorizon.rgb, _NightZenith.rgb, height), nightPalette);
                 float sunDot = saturate(dot(view, sun));
                 float visibility = saturate(_SunVisibility) * smoothstep(-0.03, 0.03, sun.y);
@@ -228,7 +228,7 @@ Shader "UPlayGround/Environment/Day Sky"
                 sky += haloColor * pow(sunDot, _HaloPower) * _HaloStrength * visibility;
                 float corona = exp2(-(1 - sunDot) / max(1 - cos(radians(_SunCoronaRadius)), 0.0001));
                 sky += haloColor * corona * _SunCoronaStrength * visibility;
-                sky += DrawNight(view, sun);
+                sky += DrawNight(view, sun, 1 - sunWeight);
                 float rainDaylight = lerp(0.06, 1, smoothstep(-0.12, 0.12, sun.y));
                 half3 sunDisk = _SunColor.rgb * disk * visibility * (1 - _RainCloudIntensity * 0.85);
                 sky = lerp(sky, _OvercastSkyColor.rgb * rainDaylight * lerp(1.08, 0.8, height),
@@ -277,7 +277,7 @@ Shader "UPlayGround/Environment/Day Sky"
                     highColor = lerp(highColor, lerp(_HorizonColor.rgb, _NightHorizon.rgb, nightPalette), 0.25);
                     sky = lerp(sky, highColor, highAlpha);
                     float sunTransmission;
-                    half3 cloudSky = RenderCloudVolume(view, sun, sky, nightPalette, travelUV, clock,
+                    half3 cloudSky = RenderCloudVolume(view, sun, sky, nightPalette, sunWeight, travelUV, clock,
                         input.positionCS.xy, sunTransmission);
                     return half4((cloudSky + sunDisk * (1 - highAlpha) * sunTransmission) * _Exposure, 1);
                 }

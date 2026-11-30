@@ -61,12 +61,9 @@ float SampleCloudVolumeDetailed(float3 position, float2 travelUV, float clock, f
         blanket *= lerp(1, 1.5, _RainCloudIntensity);
         if (surfaceDistance < -(_CloudErosion * 1500 + _CloudEdgeWidth)) return blanket;
         float activation = smoothstep(formation.g - 0.08, formation.g + 0.08, coverage * 1.7 + 0.12);
-        // 비활성 형상은 층운만 남으므로 세부 밀도 두 표본을 읽지 않는다.
+        // 비활성 형상도 행진 거리를 유지해 활성화 순간에 표본 위치가 뛰지 않게 한다.
         [branch] if (activation <= 0)
-        {
-            surfaceDistance = -2000;
             return blanket * smoothstep(0, 0.04, coverage);
-        }
         float3 fine = SAMPLE_TEXTURE3D_LOD(_CloudVolume, sampler_CloudVolume,
             volumeUV * 3.1 + 0.17, max(0, lod + 1.63)).gba;
         float detail = dot(fine, float3(0.625, 0.25, 0.125));
@@ -119,7 +116,22 @@ float EvaluateCloudLight(float3 position, float3 lightDirection, float2 travelUV
     return exp(-opticalDepth * GetCloudExtinction() * _CloudLightAbsorption);
 }
 
-half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPalette,
+float CloudDirectionalScattering(float alignment)
+{
+    return 0.65 + pow(alignment, 12) * _CloudForwardScattering
+        + pow(alignment, 24) * _CloudRimStrength * (1 - _RainCloudIntensity * 0.7);
+}
+
+float EvaluateCloudDirectLight(float3 position, float3 lightDirection, float scattering, float2 travelUV, float clock)
+{
+    float lightTransmission = EvaluateCloudLight(position, lightDirection, travelUV, clock);
+    // 감쇠가 약한 산란 차수를 더해 두꺼운 내부에도 빛이 돌아오게 한다.
+    float multipleScattering = _CloudMultipleScattering * (1 - lightTransmission)
+        * (0.6 * pow(lightTransmission, 0.25) + 0.4 * pow(lightTransmission, 0.0625));
+    return lightTransmission * scattering + multipleScattering;
+}
+
+half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPalette, float sunWeight,
     float2 travelUV, float clock, float2 pixel, out float sunTransmission)
 {
     sunTransmission = 1;
@@ -145,9 +157,10 @@ half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPa
     // 프레임 번호를 섞지 않아 시간 재투영 없이도 입자가 반짝이지 않는다.
     float jitter = frac(52.9829189 * frac(dot(pixel, float2(0.06711056, 0.00583715))));
     float distanceAlongRay = start + stride * (0.25 + jitter * 0.5);
-    float3 lightDirection = sun.y < -0.04 ? -sun : sun;
-    float alignment = saturate(dot(view, lightDirection));
-    float scattering = 0.65 + pow(alignment, 12) * _CloudForwardScattering;
+    // 황혼에만 두 광원의 차폐와 산란을 겹쳐 구름의 밝은 면이 점차 바뀌게 한다.
+    float sunAlignment = dot(view, sun);
+    float sunScattering = CloudDirectionalScattering(saturate(sunAlignment));
+    float moonScattering = CloudDirectionalScattering(saturate(-sunAlignment));
     float rainDaylight = lerp(0.06, 1, smoothstep(-0.12, 0.12, sun.y));
     half3 lightColor = lerp(lerp(_CloudLightColor.rgb, _RainCloudLightColor.rgb * rainDaylight, _RainCloudIntensity), _NightHorizon.rgb, nightPalette);
     half3 shadowColor = lerp(lerp(_CloudShadowColor.rgb, _RainCloudShadowColor.rgb * rainDaylight, _RainCloudIntensity), _NightZenith.rgb, nightPalette);
@@ -175,20 +188,18 @@ half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPa
         }
         if (density > 0.001)
         {
-            float lightTransmission = EvaluateCloudLight(position, lightDirection, travelUV, clock);
+            float directLight = 0;
+            [branch] if (sunWeight > 0)
+                directLight += sunWeight * EvaluateCloudDirectLight(position, sun, sunScattering, travelUV, clock);
+            [branch] if (sunWeight < 1)
+                directLight += (1 - sunWeight) * EvaluateCloudDirectLight(position, -sun, moonScattering, travelUV, clock);
             float height = saturate((length(position + float3(0, radius, 0)) - inner) / max(_CloudDepth, 1));
             float skyOcclusion = SampleCloudVolume(position + float3(0, _CloudDepth * 0.12, 0), travelUV, clock, lod)
                 + SampleCloudVolume(position + float3(0, _CloudDepth * 0.4, 0), travelUV, clock, lod + 1);
             float ambientTransmission = exp(-skyOcclusion * _CloudDensity * 2);
             float ambient = _CloudAmbientStrength * lerp(0.55, 1, ambientTransmission) * lerp(0.85, 1, height);
-            // 직접광과 간접광을 더해 중심의 차폐를 보존하고 밝은 윤곽만 빛을 받게 한다.
-            // 감쇠가 약한 산란 차수를 더해 두꺼운 내부에도 부드러운 빛이 돌아오게 한다.
-            float multipleScattering = _CloudMultipleScattering * (1 - lightTransmission)
-                * (0.6 * pow(lightTransmission, 0.25) + 0.4 * pow(lightTransmission, 0.0625));
-            half3 cloudColor = shadowColor * ambient + lightColor * (lightTransmission * scattering + multipleScattering
+            half3 cloudColor = shadowColor * ambient + lightColor * (directLight
                 + _RainCloudIntensity * _CloudAmbientStrength * 0.35);
-            float silver = pow(alignment, 24) * lightTransmission * _CloudRimStrength;
-            cloudColor += lightColor * silver * (1 - _RainCloudIntensity * 0.7);
             cloudColor += half3(0.63, 0.75, 1) * _Lightning.w * flashDirection * 0.25;
             float haze = 1 - exp(-distanceAlongRay / max(_CloudMaxDistance * 0.32, 1));
             half3 atmosphere = lerp(_HorizonColor.rgb, _NightHorizon.rgb, nightPalette);

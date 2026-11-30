@@ -260,14 +260,31 @@ namespace UPlayGround.Content.Tests
                     sampleType.GetField("RainCloud").SetValue(weather, 1f);
                     environmentType.GetField("<Current>k__BackingField", flags).SetValue(environment, weather);
                     var regional = new SkySample { Coverage = 0.3f, OvercastCoverage = 0.8f, Rim = 0.2f };
-                    type.GetMethod("ApplySkySample", flags).Invoke(rendering, new object[] { regional });
+                    var update = type.GetMethod("UpdateSkySample", flags);
+                    var apply = type.GetMethod("ApplySkySample", flags);
+                    void RenderAt(Vector3 position)
+                    {
+                        update.Invoke(rendering, new object[] { regional, position, 1f });
+                        apply.Invoke(rendering, new object[] { regional });
+                    }
+
+                    RenderAt(Vector3.zero);
                     Assert.AreEqual(1, material.GetFloat("_RainCloudIntensity"));
                     Assert.AreEqual(0.98f, material.GetFloat("_CloudCoverage"), 0.0001f);
                     Assert.AreEqual(0.55f, (float)environmentType.GetProperty("LightMultiplier").GetValue(environment), 0.0001f);
                     Assert.AreEqual(-0.25f, (float)environmentType.GetProperty("ExposureOffset").GetValue(environment), 0.0001f);
                     Assert.AreEqual(0, (float)environmentType.GetProperty("RainIntensity").GetValue(environment));
                     environmentType.GetField("<Current>k__BackingField", flags).SetValue(environment, Activator.CreateInstance(sampleType));
-                    type.GetMethod("ApplySkySample", flags).Invoke(rendering, new object[] { regional });
+                    RenderAt(Vector3.right);
+                    float clearing = material.GetFloat("_RainCloudIntensity");
+                    Assert.That(clearing, Is.GreaterThan(0).And.LessThan(1));
+                    Assert.That(material.GetFloat("_CloudCoverage"), Is.GreaterThan(0.3f).And.LessThan(0.98f));
+                    environmentType.GetField("<Current>k__BackingField", flags).SetValue(environment, weather);
+                    RenderAt(Vector3.zero);
+                    Assert.That(material.GetFloat("_RainCloudIntensity"), Is.GreaterThan(clearing).And.LessThan(1));
+
+                    environmentType.GetField("<Current>k__BackingField", flags).SetValue(environment, Activator.CreateInstance(sampleType));
+                    RenderAt(Vector3.right * 200);
                     Assert.AreEqual(0, material.GetFloat("_RainCloudIntensity"));
                     Assert.AreEqual(0.3f, material.GetFloat("_CloudCoverage"), 0.0001f);
                     Assert.AreEqual(0.2f, material.GetFloat("_CloudRimStrength"), 0.0001f);

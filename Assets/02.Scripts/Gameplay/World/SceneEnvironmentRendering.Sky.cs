@@ -17,6 +17,10 @@ namespace UPlayGround.Gameplay.World
         [SerializeField, Min(1)] private float _skyTeleportDistance = 150;
         [Tooltip("기본 게임 속도(1분/실제 초)에서의 바람 이동 m/분. 지역과 무관한 공통 위상이다.")]
         [SerializeField, Min(0)] private float _weatherCloudSpeed = 12;
+        [Tooltip("플레이를 시작할 때마다 구름 군락의 시작 위치를 바꾼다.")]
+        [SerializeField] private bool _randomizeCloudLayout;
+        private static Vector2 _sessionCloudPhase;
+        private Vector2 _cloudLayoutOffset;
         [SerializeField] private bool _applyRegionalFog = true;
         [Tooltip("수면이 사용하는 Realtime / Via Scripting 프로브. 비우면 반사 갱신 비용이 없다.")]
         [SerializeField] private ReflectionProbe _skyReflectionProbe;
@@ -25,6 +29,7 @@ namespace UPlayGround.Gameplay.World
         private float _nextReflectionTime;
         private SkyRegionBinding[] _orderedRegions;
         private SkySample _skySample;
+        private Vector2 _skyWeather;
         private bool _hasSkySample, _hasFogSnapshot;
         private Color _previousFogColor;
         private float _previousFogDensity, _previousFogStart, _previousFogEnd;
@@ -75,6 +80,13 @@ namespace UPlayGround.Gameplay.World
         /// <summary>환경과 하늘이 같은 실제 플레이 카메라를 관측점으로 사용한다.</summary>
         public void BindSkyObserver(Transform observer) => _skyObserver = observer;
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ChooseSessionCloudPhase()
+        {
+            var random = new System.Random(Guid.NewGuid().GetHashCode());
+            _sessionCloudPhase = new Vector2((float)random.NextDouble(), (float)random.NextDouble());
+        }
+
         private void InitializeRegionalSky()
         {
             _orderedRegions = _skyRegions == null ? Array.Empty<SkyRegionBinding>() : (SkyRegionBinding[])_skyRegions.Clone();
@@ -94,6 +106,13 @@ namespace UPlayGround.Gameplay.World
             _skyFrame = -1;
             _reflectionRenderId = -1;
             _nextReflectionTime = 0;
+            _cloudLayoutOffset = Vector2.zero;
+            if (_randomizeCloudLayout && _runtimeSky.HasProperty(FormationScaleId) && _runtimeSky.HasProperty(WindOffsetId))
+            {
+                float scale = _defaultSkyProfile != null ? _defaultSkyProfile.cloudFormationScale : _runtimeSky.GetFloat(FormationScaleId);
+                _cloudLayoutOffset = _sessionCloudPhase * scale;
+                _runtimeSky.SetVector(WindOffsetId, _runtimeSky.GetVector(WindOffsetId) + new Vector4(_cloudLayoutOffset.x, _cloudLayoutOffset.y, 0, 0));
+            }
             if (_runtimeSky != null && _runtimeSky.HasProperty(RegionalPaletteId))
                 _runtimeSky.SetFloat(RegionalPaletteId, _defaultSkyProfile != null ? 1 : 0);
             if (_defaultSkyProfile == null) return;
@@ -143,6 +162,7 @@ namespace UPlayGround.Gameplay.World
             if (_environment != null && _environment.IsReady)
                 _environment.TryGetCloudDisplacement(totalMinutes, out wind);
             wind *= _weatherCloudSpeed;
+            wind += _cloudLayoutOffset;
             _runtimeSky.SetVector(WindOffsetId, new Vector4(wind.x, wind.y, 0, 0));
             RefreshSkyReflection();
         }
@@ -177,6 +197,11 @@ namespace UPlayGround.Gameplay.World
             bool snap = !_hasSkySample || (position - _previousObserver).sqrMagnitude > _skyTeleportDistance * _skyTeleportDistance;
             float blend = snap || _skyTransitionSeconds <= 0 ? 1 : 1 - Mathf.Exp(-deltaTime / _skyTransitionSeconds);
             _skySample = SkySample.Lerp(_skySample, target, blend);
+            // 지역 강수 판정은 경계에서 바뀌므로 하늘에만 같은 전환 시간을 적용한다.
+            Vector2 weather = _environment != null && _environment.IsReady
+                ? new Vector2(_environment.CloudCoverage, _environment.RainCloudIntensity)
+                : Vector2.zero;
+            _skyWeather = Vector2.Lerp(_skyWeather, weather, blend);
             _hasSkySample = true;
             _previousObserver = position;
         }
@@ -194,9 +219,9 @@ namespace UPlayGround.Gameplay.World
 
         private void ApplySkySample(SkySample sample)
         {
-            float weather = _environment != null && _environment.IsReady ? _environment.CloudCoverage : 0;
+            float weather = _skyWeather.x;
             float cloud = sample.EvaluateCloudCoverage(weather);
-            float rainCloud = _environment != null && _environment.IsReady ? _environment.RainCloudIntensity : 0;
+            float rainCloud = _skyWeather.y;
             // 강수 예고가 있는 동안 적운 사이의 낮은 층운도 덮어 파란 틈이 남지 않게 한다.
             cloud = Mathf.Lerp(cloud, Mathf.Max(cloud, weather), rainCloud);
             _runtimeSky.SetFloat(RainCloudId, rainCloud);

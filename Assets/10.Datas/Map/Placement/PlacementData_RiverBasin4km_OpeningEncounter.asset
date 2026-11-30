@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450ff6ab4f565db4e987ce71f2bc3f8c, type: 3}
+  m_Name: PlacementData_RiverBasin4km_OpeningEncounter
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.World.WorldPlacementDataSO
+  _records:
+  - placementGuid: 7f9379c5e8f64bd9b4b5c681118dff33
+    prefabId:
+    sceneEntityGuid: 06822eca35f84196a2dcfb7016a506d1
+    sourceKind: 0
+    actorId: ChildPlant_1
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2254, y: 37.99556, z: 1041}
+    rotation: {x: 0, y: 0.9396926, z: 0, w: 0.34202015}
+    scale: {x: 1, y: 1, z: 1}
+    groupName:
+    groupGuid:
+    groupPresetId:
+    cellId:
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 18
+    monsterDefeatedFlag: rb_opening_road_child_plant_1_defeated
+    monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
+    monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
+  - placementGuid: 51171a8ee60f4bb88b14458ed8b5d126
+    prefabId:
+    sceneEntityGuid: 5149aad3344040bbbca98931aa698596
+    sourceKind: 0
+    actorId: ChildPlant_2
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2244, y: 38.3168, z: 1046}
+    rotation: {x: 0, y: 0.9396926, z: 0, w: 0.34202015}
+    scale: {x: 1, y: 1, z: 1}
+    groupName:
+    groupGuid:
+    groupPresetId:
+    cellId:
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 18
+    monsterDefeatedFlag: rb_opening_road_child_plant_2_defeated
+    monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
+    monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
+  - placementGuid: 946a9573bbca4b6db69016e6c466f29c
+    prefabId:
+    sceneEntityGuid: ce9bf27c51a44e7790f1716a6d6a1072
+    sourceKind: 0
+    actorId: ChildPlant_3
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2262, y: 37.9506, z: 1052}
+    rotation: {x: 0, y: 0.9396926, z: 0, w: 0.34202015}
+    scale: {x: 1, y: 1, z: 1}
+    groupName:
+    groupGuid:
+    groupPresetId:
+    cellId:
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 18
+    monsterDefeatedFlag: rb_opening_road_child_plant_3_defeated
+    monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
+    monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
+  spawnMonstersByProximity: 1
+  monsterSpawnCellSize: 64
+  monsterSpawnDistance: 64
+  monsterSpawnInterval: 0.25
+  monsterSpawnsPerFrame: 1
+  monsterSpawnBudgetMilliseconds: 2
+  _monsterSpawnAreas:
+  - bounds:
+      m_Center: {x: 2253, y: 38.1337, z: 1046.5}
+      m_Extent: {x: 9, y: 0.1831, z: 5.5}
+    recordIndices: 000000000100000002000000

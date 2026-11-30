@@ -18,6 +18,8 @@ MonoBehaviour:
   shortSummary: "\uB5A8\uC5B4\uC9C0\uB294 \uAF43"
   questDescription: "\uB5A8\uC5B4\uC9C0\uB294 \uAF43"
   isContentEnabled: 1
+  availableMapIds:
+  - LakeOfLifeScenario
   requiredQuestIds: []
   requiredStoryProgress: 0
   autoAcceptOnNewGame: 0

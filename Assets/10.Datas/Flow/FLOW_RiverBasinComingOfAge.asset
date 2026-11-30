@@ -1,0 +1,368 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ccde3315391dbd47897c34a4aaef462, type: 3}
+  m_Name: FLOW_RiverBasinComingOfAge
+  m_EditorClassIdentifier: 
+  graphId: flow_river_basin_coming_of_age
+  nodes:
+  - rid: 1
+  - rid: 2
+  - rid: 3
+  - rid: 4
+  - rid: 5
+  - rid: 6
+  - rid: 4777428159900418208
+  - rid: 4777428159900418209
+  - rid: 4777428159900418210
+  - rid: 4777428159900418211
+  - rid: 4777428159900418212
+  - rid: 4777428159900418213
+  - rid: 4777428159900418214
+  - rid: 4777428159900418215
+  connections:
+  - fromNodeId: arrival
+    fromPort: Out
+    toNodeId: wait
+    toPort: In
+  - fromNodeId: wait
+    fromPort: Out
+    toNodeId: unseen
+    toPort: In
+  - fromNodeId: unseen
+    fromPort: True
+    toNodeId: before_departure
+    toPort: In
+  - fromNodeId: before_departure
+    fromPort: True
+    toNodeId: ceremony
+    toPort: In
+  - fromNodeId: ceremony
+    fromPort: Out
+    toNodeId: record
+    toPort: In
+  - fromNodeId: record
+    fromPort: Out
+    toNodeId: ensure_quest
+    toPort: In
+  - fromNodeId: unseen
+    fromPort: False
+    toNodeId: ensure_quest
+    toPort: In
+  - fromNodeId: ensure_quest
+    fromPort: True
+    toNodeId: accept_prepare
+    toPort: In
+  - fromNodeId: accept_prepare
+    fromPort: Out
+    toNodeId: track_prepare
+    toPort: In
+  - fromNodeId: wait
+    fromPort: Out
+    toNodeId: restored_chief
+    toPort: In
+  - fromNodeId: restored_chief
+    fromPort: True
+    toNodeId: active_departure
+    toPort: In
+  - fromNodeId: chief_finished
+    fromPort: Out
+    toNodeId: active_departure
+    toPort: In
+  - fromNodeId: active_departure
+    fromPort: True
+    toNodeId: wait_at_exit
+    toPort: In
+  - fromNodeId: wait_at_exit
+    fromPort: Out
+    toNodeId: record_exit
+    toPort: In
+  editorGroups: []
+  variables: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1
+      type: {class: ManualEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: arrival
+        editorPosition: {x: 0, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB9C8\uC744 \uC9C4\uC785"
+        editorComment: 
+        entryId: Resume
+        repeatPolicy: 5
+        cooldownSeconds: 1
+    - rid: 2
+      type: {class: WaitConditionNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: wait
+        editorPosition: {x: 220, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB85C\uB529 \uC885\uB8CC \uB300\uAE30"
+        editorComment: 
+        condition:
+          rid: 7
+        pollInterval: 0
+    - rid: 3
+      type: {class: CheckFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: unseen
+        editorPosition: {x: 440, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC131\uC778\uC2DD \uBBF8\uC2DC\uCCAD"
+        editorComment: 
+        flagKey: river_basin.opening.coming_of_age_seen
+        expectedValue: 0
+    - rid: 4
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: before_departure
+        editorPosition: {x: 660, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB5A0\uB0A0 \uCC44\uBE44 \uC218\uB77D \uC804"
+        editorComment: 
+        questId: quest_main_river_basin_prepare
+        expectedStatus: 1
+    - rid: 5
+      type: {class: PlayDialogueNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: ceremony
+        editorPosition: {x: 880, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC131\uC778\uC2DD \uC0BD\uD654 \uC7AC\uC0DD"
+        editorComment: 
+        dialogue: {fileID: 11400000, guid: 86c48c5ff95548a589552edc97b9410d, type: 2}
+        continueWhenCancelled: 0
+        partnerActorId: 
+        partnerSpeakerId: 
+    - rid: 6
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: record
+        editorPosition: {x: 1100, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uAC10\uC0C1 \uC644\uB8CC \uAE30\uB85D"
+        editorComment: 
+        flagKey: river_basin.opening.coming_of_age_seen
+        value: 1
+    - rid: 7
+      type: {class: SceneTransitionFinishedCondition, ns: UPlayGround.TriggerSystem, asm: Assembly-CSharp}
+      data: 
+    - rid: 4777428159900418208
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: ensure_quest
+        editorPosition: {x: 1340, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB5A0\uB0A0 \uCC44\uBE44 \uC218\uB77D \uC5EC\uBD80"
+        editorComment: 
+        questId: quest_main_river_basin_prepare
+        expectedStatus: 1
+    - rid: 4777428159900418209
+      type: {class: StartQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: accept_prepare
+        editorPosition: {x: 1580, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB5A0\uB0A0 \uCC44\uBE44 \uC218\uB77D"
+        editorComment: 
+        questId: quest_main_river_basin_prepare
+    - rid: 4777428159900418210
+      type: {class: TrackQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: track_prepare
+        editorPosition: {x: 1820, y: 40}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "HUD\uC5D0\uC11C \uC18C\uAFC9\uCE5C\uAD6C \uC548\uB0B4"
+        editorComment: 
+        questId: quest_main_river_basin_prepare
+    - rid: 4777428159900418211
+      type: {class: CheckFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: restored_chief
+        editorPosition: {x: 440, y: 310}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC800\uC7A5\uB41C \uCD0C\uC7A5 \uB300\uD654 \uD655\uC778"
+        editorComment: 
+        flagKey: rb_opening_chief_met
+        expectedValue: 1
+    - rid: 4777428159900418212
+      type: {class: OnFlagChangedEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: chief_finished
+        editorPosition: {x: 440, y: 540}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uCD0C\uC7A5\uC758 \uBC30\uC6C5 \uC885\uB8CC"
+        editorComment: 
+        entryId: 
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        flagKey: rb_opening_chief_met
+        requiredValue: 1
+    - rid: 4777428159900418213
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: active_departure
+        editorPosition: {x: 700, y: 310}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB5A0\uB0A0 \uCC44\uBE44 \uC9C4\uD589 \uC911"
+        editorComment: 
+        questId: quest_main_river_basin_prepare
+        expectedStatus: 2
+    - rid: 4777428159900418214
+      type: {class: WaitPlayerInVolumeNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: wait_at_exit
+        editorPosition: {x: 940, y: 310}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uBD81\uC11C \uCD9C\uAD6C\uC5D0 \uB3C4\uCC29\uD560 \uB54C\uAE4C\uC9C0
+          \uB300\uAE30"
+        editorComment: 
+        volumeId: rb_opening_exit
+        requireExitBeforeArrival: 0
+        pollSeconds: 0.25
+    - rid: 4777428159900418215
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: record_exit
+        editorPosition: {x: 1180, y: 310}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uCD9C\uAD6C \uB3C4\uCC29 \uAE30\uB85D"
+        editorComment: 
+        eventId: rb_opening_exit_reached

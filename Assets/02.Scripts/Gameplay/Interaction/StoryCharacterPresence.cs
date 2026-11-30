@@ -24,6 +24,7 @@ namespace UPlayGround.Gameplay.Interaction
         private IGlobalFlagService _flags;
         private PartyManager _partyEvents;
         private Coroutine _binding;
+        private Coroutine _rosterRefresh;
 
         private void Awake() => HideAll();
         private void OnEnable() => _binding = StartCoroutine(Bind());
@@ -37,7 +38,7 @@ namespace UPlayGround.Gameplay.Interaction
             {
                 _partyEvents.OnSwapStarted += OnSwapStarted;
                 _partyEvents.OnSwapCompleted += OnSwapCompleted;
-                _partyEvents.OnRosterChanged += Refresh;
+                _partyEvents.OnRosterChanged += RefreshAfterRosterChanged;
             }
             _flags.OnFlagChanged += OnFlagChanged;
             _flags.OnFlagsReloaded += Refresh;
@@ -49,6 +50,19 @@ namespace UPlayGround.Gameplay.Interaction
         private void OnSwapStarted(PlayerActor previous, PlayerActor next) => HideAll();
         private void OnSwapCompleted(PlayerActor actor) => Refresh();
         private void OnFlagChanged(string key, bool value) => Refresh();
+
+        private void RefreshAfterRosterChanged()
+        {
+            _rosterRefresh ??= StartCoroutine(RefreshAfterModelBinding());
+        }
+
+        private IEnumerator RefreshAfterModelBinding()
+        {
+            // 파티 복원은 명단 알림을 보낸 뒤 활성 모델을 적용한다.
+            yield return null;
+            _rosterRefresh = null;
+            Refresh();
+        }
 
         private void Refresh()
         {
@@ -73,7 +87,9 @@ namespace UPlayGround.Gameplay.Interaction
         private void OnDisable()
         {
             if (_binding != null) StopCoroutine(_binding);
+            if (_rosterRefresh != null) StopCoroutine(_rosterRefresh);
             _binding = null;
+            _rosterRefresh = null;
             if (_flags != null)
             {
                 _flags.OnFlagChanged -= OnFlagChanged;
@@ -83,7 +99,7 @@ namespace UPlayGround.Gameplay.Interaction
             {
                 _partyEvents.OnSwapStarted -= OnSwapStarted;
                 _partyEvents.OnSwapCompleted -= OnSwapCompleted;
-                _partyEvents.OnRosterChanged -= Refresh;
+                _partyEvents.OnRosterChanged -= RefreshAfterRosterChanged;
             }
             _flags = null;
             _party = null;

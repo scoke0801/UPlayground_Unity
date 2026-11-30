@@ -9,8 +9,8 @@ using UPlayGround.Manager;
 namespace UPlayGround.UI
 {
     /// <summary>
-    /// HUD 퀘스트 정보 UI. 평소에는 숨기고, <see cref="PeekQuestInfo"/>가 불릴 때(길안내 입력) 표시할 퀘스트가 있으면
-    /// 잠시 보여 준 뒤 부드럽게 숨긴다. 퀘스트 달성 연출 패널은 이 노출과 별개로 항상 동작한다.
+    /// 길안내 입력이나 퀘스트에 설정된 진행 시점에 목표를 잠시 표시한다.
+    /// 퀘스트 달성 연출은 목표 표시와 별도로 동작한다.
     /// 페이드는 트윈 대신 unscaled 시간으로 직접 진행해 히트스톱·일시정지 중에도 멈추지 않는다.
     /// </summary>
     public class UI_HUD_Quest : UI_Base
@@ -44,7 +44,6 @@ namespace UPlayGround.UI
 
         private bool _isSubscribed;
         private bool _isWaitingForDatabaseLoad;
-        private bool _hasQuestToDisplay;
         private bool _isPeeking;
         private bool _isFadingOut;
         private float _peekEndTime;
@@ -135,10 +134,10 @@ namespace UPlayGround.UI
             }
 
             var ev = Svc.Events;
-            ev.Subscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestAccepted, OnQuestStateChanged);
+            ev.Subscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestAccepted, OnQuestRevealRequested);
             ev.Subscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestCompleted, OnQuestCompleted);
             ev.Subscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestFailed, OnQuestStateChanged);
-            ev.Subscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestTracked, OnQuestStateChanged);
+            ev.Subscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestTracked, OnQuestRevealRequested);
             ev.Subscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestUntracked, OnQuestStateChanged);
             ev.Subscribe<QuestEvent, QuestObjectiveEventData>(QuestEvent.QuestObjectiveUpdated, OnQuestObjectiveUpdated);
             _isSubscribed = true;
@@ -153,16 +152,16 @@ namespace UPlayGround.UI
             }
 
             var ev = Svc.Events;
-            ev.Unsubscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestAccepted, OnQuestStateChanged);
+            ev.Unsubscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestAccepted, OnQuestRevealRequested);
             ev.Unsubscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestCompleted, OnQuestCompleted);
             ev.Unsubscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestFailed, OnQuestStateChanged);
-            ev.Unsubscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestTracked, OnQuestStateChanged);
+            ev.Unsubscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestTracked, OnQuestRevealRequested);
             ev.Unsubscribe<QuestEvent, QuestStateEventData>(QuestEvent.QuestUntracked, OnQuestStateChanged);
             ev.Unsubscribe<QuestEvent, QuestObjectiveEventData>(QuestEvent.QuestObjectiveUpdated, OnQuestObjectiveUpdated);
             _isSubscribed = false;
         }
 
-        private void RefreshQuestInfo()
+        private QuestRuntimeData RefreshQuestInfo(string revealQuestId = null)
         {
             CacheTextComponents();
 
@@ -170,9 +169,8 @@ namespace UPlayGround.UI
             if (questManager == null || !questManager.IsDBLoaded)
             {
                 _isWaitingForDatabaseLoad = true;
-                _hasQuestToDisplay = false;
                 HideQuestContent();
-                return;
+                return null;
             }
 
             _isWaitingForDatabaseLoad = false;
@@ -181,7 +179,7 @@ namespace UPlayGround.UI
             if (mainQuest == null)
             {
                 ClearQuestInfo();
-                return;
+                return null;
             }
 
             if (_questTitleText != null)
@@ -194,8 +192,10 @@ namespace UPlayGround.UI
                 _questDescText.text = BuildQuestDescription(mainQuest);
             }
 
-            // 내용 패널은 노출 중일 때만 보인다. 여기서는 텍스트만 갱신하고 표시 여부는 건드리지 않는다.
-            _hasQuestToDisplay = true;
+            if (mainQuest.QuestSO.showInHudOnUpdate && mainQuest.QuestSO.questId == revealQuestId)
+                ShowQuestContentTemporarily();
+
+            return mainQuest;
         }
 
         /// <summary>
@@ -204,17 +204,18 @@ namespace UPlayGround.UI
         /// </summary>
         public bool PeekQuestInfo()
         {
-            RefreshQuestInfo();
-            if (!_hasQuestToDisplay)
-            {
+            if (RefreshQuestInfo() == null)
                 return false;
-            }
 
+            ShowQuestContentTemporarily();
+            return true;
+        }
+
+        private void ShowQuestContentTemporarily()
+        {
             _peekEndTime = Time.unscaledTime + Mathf.Max(0.1f, _peekShowSeconds);
             if (_isPeeking)
-            {
-                return true;
-            }
+                return;
 
             bool wasFadingOut = _isFadingOut;
             _isPeeking = true;
@@ -226,8 +227,6 @@ namespace UPlayGround.UI
             {
                 SetCanvasVisible(false);
             }
-
-            return true;
         }
 
         private void UpdatePeek()
@@ -392,7 +391,6 @@ namespace UPlayGround.UI
                 _questDescText.text = string.Empty;
             }
 
-            _hasQuestToDisplay = false;
             HideQuestContent();
         }
 
@@ -546,6 +544,11 @@ namespace UPlayGround.UI
             RefreshQuestInfo();
         }
 
+        private void OnQuestRevealRequested(QuestStateEventData data)
+        {
+            RefreshQuestInfo(data?.QuestId);
+        }
+
         private void OnQuestCompleted(QuestStateEventData data)
         {
             RefreshQuestInfo();
@@ -558,7 +561,7 @@ namespace UPlayGround.UI
 
         private void OnQuestObjectiveUpdated(QuestObjectiveEventData data)
         {
-            RefreshQuestInfo();
+            RefreshQuestInfo(data != null && data.CurrentCount >= data.RequiredCount ? data.QuestId : null);
         }
     }
 }

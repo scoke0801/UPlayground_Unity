@@ -24,8 +24,17 @@ namespace UPlayGround.Dialogue
             [Min(0f)] public float enterDuration;
         }
 
-        [SerializeField, Tooltip("주인공 전경 뒤에 표시할 오프닝 배경 Sprite.")]
+        [Serializable]
+        private struct CharacterBackground
+        {
+            public CharacterActorType protagonist;
+            public Sprite illustration;
+        }
+
+        [SerializeField, Tooltip("서사 주인공에 맞는 배경이 없을 때 표시할 기본 배경.")]
         private Sprite _backgroundIllustration;
+        [SerializeField, Tooltip("서사 주인공에 따라 선택할 전체 화면 삽화.")]
+        private CharacterBackground[] _backgroundVariants = Array.Empty<CharacterBackground>();
         [SerializeField, Tooltip("선택한 주인공 전경을 함께 표시합니다. 끄면 배경만 표시합니다.")]
         private bool _showProtagonist = true;
         [SerializeField] private CharacterIllustration[] _illustrations = Array.Empty<CharacterIllustration>();
@@ -46,7 +55,11 @@ namespace UPlayGround.Dialogue
 
         public override void Execute()
         {
-            if (_backgroundIllustration == null)
+            CharacterActorType protagonist = _showProtagonist || _backgroundVariants.Length > 0
+                ? Svc.Party?.StoryProtagonistType ?? CharacterActorType.None
+                : CharacterActorType.None;
+            Sprite background = ResolveBackground(protagonist);
+            if (background == null)
             {
                 Debug.LogWarning("[Dialogue] 오프닝 배경 삽화가 비어 있습니다.", this);
                 return;
@@ -56,8 +69,6 @@ namespace UPlayGround.Dialogue
             Sprite foregroundIllustration = null;
             if (_showProtagonist)
             {
-                CharacterActorType protagonist = Svc.Party?.StoryProtagonistType
-                                                   ?? CharacterActorType.None;
                 if (TryResolveIllustration(protagonist, out characterIllustration))
                 {
                     foregroundIllustration = characterIllustration.illustration;
@@ -95,10 +106,21 @@ namespace UPlayGround.Dialogue
                     DialogueIllustrationPresentationMode.CinematicNarration,
                     persistAcrossFollowingLines: true);
             DialogueManager.Instance?.RequestLineIllustration(
-                _backgroundIllustration,
+                background,
                 foregroundIllustration,
                 _tint,
                 presentation);
+        }
+
+        private Sprite ResolveBackground(CharacterActorType protagonist)
+        {
+            foreach (CharacterBackground variant in _backgroundVariants)
+            {
+                if (variant.protagonist == protagonist && variant.illustration != null)
+                    return variant.illustration;
+            }
+
+            return _backgroundIllustration;
         }
 
         private bool TryResolveIllustration(

@@ -20,6 +20,8 @@ MonoBehaviour:
   questDescription: "\uBD09\uD5CC\uC5D0 \uC4F8 \uBB3C\uC790\uC640 \uB9C8\uC2E4 \uBB3C\uC744
     \uC0AC\uB78C\uB4E4\uC5D0\uAC8C \uB3CC\uB9AC\uC790."
   isContentEnabled: 1
+  availableMapIds:
+  - LakeOfLifeScenario
   requiredQuestIds:
   - quest_main_red_tree_s08
   requiredStoryProgress: 0

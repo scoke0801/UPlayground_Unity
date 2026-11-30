@@ -125,5 +125,11 @@ namespace UPlayGround.Data.World
         public bool spawnWhenNearby;
         [Tooltip("음수면 프리팹 기본값 사용. Bake한 개체의 추격 경계를 최초 생성과 재스폰에 유지한다.")]
         public float monsterChaseDistance = -1f;
+        [Tooltip("이미 처치한 퀘스트 조우의 인접 생성을 막고, 처치 시 저장할 플래그.")]
+        public string monsterDefeatedFlag;
+        [Tooltip("퀘스트 조우 처치 시 전달할 스토리 이벤트 ID.")]
+        public string monsterDefeatedQuestEventId;
+        [Tooltip("같은 값을 갖는 조우 개체를 모두 처치하면 설정하는 플래그. 비어 있으면 개별 처치로 완료한다.")]
+        public string monsterEncounterCompletedFlag;
     }
 }

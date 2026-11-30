@@ -12,6 +12,12 @@ namespace UPlayGround
     /// </summary>
     public class LoadingSceneController : MonoBehaviour
     {
+        private static GameObject s_persistentPresentation;
+
+        /// <summary>씬 로드 완료 뒤에도 화면을 덮고 있는 로딩 캔버스가 남았는지 확인한다.</summary>
+        public static bool IsPresentationVisible =>
+            s_persistentPresentation != null && s_persistentPresentation.activeInHierarchy;
+
         [Header("Progress")]
         [SerializeField] private Slider _progressSlider;
 
@@ -105,6 +111,7 @@ namespace UPlayGround
 
             _isPresentationPersistent = true;
             _persistentCanvasRoot = rootCanvas.gameObject;
+            s_persistentPresentation = _persistentCanvasRoot;
             rootCanvas.sortingOrder = short.MaxValue;
             EnsureOpaqueBackground(rootCanvas.transform);
             DontDestroyOnLoad(_persistentCanvasRoot);
@@ -169,8 +176,14 @@ namespace UPlayGround
                 SceneManager.Instance.OnLoadFailed -= HandleLoadFailed;
             }
 
+            if (s_persistentPresentation == _persistentCanvasRoot)
+                s_persistentPresentation = null;
+
             if (_persistentCanvasRoot != null)
+            {
+                _persistentCanvasRoot.SetActive(false);
                 Destroy(_persistentCanvasRoot);
+            }
 
             Destroy(gameObject);
         }

@@ -37,6 +37,8 @@ namespace UPlayGround.Data.Quest
         [Header("콘텐츠 상태")]
         [Tooltip("현재 플레이어 빌드의 QuestDatabase에 포함할지 여부. 미완성·레거시 초안은 에셋과 GUID를 보존한 채 끌 수 있다.")]
         public bool isContentEnabled = true;
+        [Tooltip("퀘스트 창의 '수락 가능' 목록에 노출할 월드의 맵 ID(SceneContext.MapID). 비우면 모든 월드에서 노출한다. 수락·진행·저장은 제한하지 않는다.")]
+        public List<string> availableMapIds = new List<string>();
 
         [Header("선행 조건")]
         [Tooltip("이 퀘스트를 수락하기 위해 완료해야 하는 퀘스트 ID 목록")]
@@ -57,11 +59,17 @@ namespace UPlayGround.Data.Quest
         public QuestRewardData reward = new QuestRewardData();
 
         [Header("설정")]
+        [Tooltip("이 퀘스트를 수락·추적하거나 목표를 달성할 때 HUD에 다음 할 일을 잠시 표시한다.")]
+        public bool showInHudOnUpdate;
         [Tooltip("완료 후 다시 수락할 수 있는 반복 퀘스트")]
         public bool isRepeatable = false;
         [Tooltip("모든 목표 달성 즉시 자동으로 완료 처리")]
         public bool autoComplete = false;
         [Tooltip("연속 퀘스트의 중간 단계처럼 완료 패널과 완료음을 생략해야 할 때 사용")]
         public bool suppressCompletionPresentation = false;
+
+        /// <summary>지정한 월드의 '수락 가능' 목록에 노출할 수 있는지 반환한다.</summary>
+        public bool IsListedInMap(string worldMapId) =>
+            availableMapIds == null || availableMapIds.Count == 0 || availableMapIds.Contains(worldMapId);
     }
 }

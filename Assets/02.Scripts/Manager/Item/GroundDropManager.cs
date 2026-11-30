@@ -14,6 +14,8 @@ namespace UPlayGround.Manager
         IAsyncInitializableManager, IUpdatableManager, ISaveable, IGroundDropService
     {
         public const string SettingsKey = "GroundDropSettings";
+        private const int DefaultLayerMask = 1 << 0;
+        private readonly RaycastHit[] _terrainHits = new RaycastHit[16];
         private readonly GroundDropLedger _ledger = new();
         private readonly Dictionary<string, GroundDropRecord> _records = new();
         private readonly Dictionary<string, Transform> _representations = new();
@@ -222,11 +224,36 @@ namespace UPlayGround.Manager
         private bool TryFindGround(Vector3 origin, out Vector3 position)
         {
             position = origin;
-            if (!Physics.Raycast(origin + Vector3.up * Settings.groundProbeHeight, Vector3.down,
-                out var hit, Settings.groundProbeHeight + Settings.groundProbeDepth,
-                Settings.groundMask, QueryTriggerInteraction.Ignore)) return false;
+            if (!TryProbeGround(origin, out var hit)) return false;
             position = hit.point + Vector3.up * Settings.surfaceOffset;
             return true;
+        }
+
+        private bool TryProbeGround(Vector3 origin, out RaycastHit hit)
+        {
+            var ray = new Ray(origin + Vector3.up * Settings.groundProbeHeight, Vector3.down);
+            float distance = Settings.groundProbeHeight + Settings.groundProbeDepth;
+            if (Physics.Raycast(ray, out hit, distance, Settings.groundMask, QueryTriggerInteraction.Ignore))
+                return true;
+
+            // 생성된 월드 지형은 Default 레이어에 있을 수 있다. 소품의 콜라이더는 착지면 후보에서 제외한다.
+            var hits = _terrainHits;
+            int count = Physics.RaycastNonAlloc(ray, hits, distance, DefaultLayerMask, QueryTriggerInteraction.Ignore);
+            if (count == hits.Length)
+            {
+                hits = Physics.RaycastAll(ray, distance, DefaultLayerMask, QueryTriggerInteraction.Ignore);
+                count = hits.Length;
+            }
+
+            float closest = float.PositiveInfinity;
+            for (int i = 0; i < count; i++)
+            {
+                var candidate = hits[i];
+                if (candidate.distance >= closest || candidate.collider is not TerrainCollider) continue;
+                hit = candidate;
+                closest = candidate.distance;
+            }
+            return closest < float.PositiveInfinity;
         }
 
         private Vector3 FindDropPosition(Vector3 origin, string map, int dropCount)
@@ -256,9 +283,7 @@ namespace UPlayGround.Manager
         private bool TryFindScatterGround(Vector3 center, Vector3 candidate, out Vector3 position)
         {
             position = candidate;
-            if (!Physics.Raycast(candidate + Vector3.up * Settings.groundProbeHeight, Vector3.down,
-                out var hit, Settings.groundProbeHeight + Settings.groundProbeDepth,
-                Settings.groundMask, QueryTriggerInteraction.Ignore)) return false;
+            if (!TryProbeGround(candidate, out var hit)) return false;
             position = hit.point + Vector3.up * Settings.surfaceOffset;
             if (Mathf.Abs(position.y - center.y) > Settings.maximumScatterHeightDifference
                 || Vector3.Angle(hit.normal, Vector3.up) > Settings.maximumScatterSlope) return false;

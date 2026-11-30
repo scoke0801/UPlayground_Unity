@@ -122,6 +122,48 @@ namespace UPlayGround.Content.Tests
         }
     }
 
+    public sealed class QuestMapListingTests
+    {
+        private const string QuestDatabasePath = "Assets/10.Datas/Quest/QuestDatabase.asset";
+
+        [Test]
+        public void 맵_범위가_비어_있으면_모든_월드에_노출한다()
+        {
+            var quest = ScriptableObject.CreateInstance<QuestSO>();
+            try
+            {
+                Assert.IsTrue(quest.IsListedInMap("RiverBasin4km"));
+                Assert.IsTrue(quest.IsListedInMap(null));
+
+                quest.availableMapIds.Add("RiverBasin4km");
+
+                Assert.IsTrue(quest.IsListedInMap("RiverBasin4km"));
+                Assert.IsFalse(quest.IsListedInMap("LakeOfLifeScenario"));
+                Assert.IsFalse(quest.IsListedInMap(null));
+            }
+            finally
+            {
+                Object.DestroyImmediate(quest);
+            }
+        }
+
+        [Test]
+        public void 강유역_수락_목록_후보에는_강유역_퀘스트만_남는다()
+        {
+            QuestDatabase database = AssetDatabase.LoadAssetAtPath<QuestDatabase>(QuestDatabasePath);
+            Assert.IsNotNull(database);
+
+            var listed = new List<string>();
+            foreach (QuestSO quest in database.GetAllQuests())
+                if (quest.IsListedInMap("RiverBasin4km"))
+                    listed.Add(quest.questId);
+
+            CollectionAssert.Contains(listed, "quest_main_river_basin_prepare");
+            Assert.That(listed, Has.All.StartsWith("quest_main_river_basin_"),
+                "다른 월드의 퀘스트가 강유역 목록에 섞였습니다. QuestSO.availableMapIds를 확인하세요.");
+        }
+    }
+
     public sealed class LakeMainQuestLineAssetTests
     {
         private const string QuestDatabasePath = "Assets/10.Datas/Quest/QuestDatabase.asset";

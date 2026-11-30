@@ -343,16 +343,18 @@ namespace UPlayGround.Manager
         public bool IsQuestTracked(string questId) => !string.IsNullOrEmpty(questId) && _trackedQuestId == questId;
 
         /// <summary>
-        /// 수락 가능한 퀘스트 목록 (선행 조건 충족, 완료/진행 중 아닌 것)
+        /// 수락 가능한 퀘스트 목록 (현재 월드 소속, 선행 조건 충족, 완료/진행 중 아닌 것)
         /// </summary>
         public List<QuestSO> GetAvailableQuests()
         {
             if (!IsDBLoaded) return new List<QuestSO>();
 
+            // 걸어서 지역을 넘으면 바뀌는 CurrentMapID 대신, 연속 월드에서도 유지되는 루트 ID로 판정한다.
+            string worldMapId = SceneManager.Instance?.WorldMapRootId;
             var result = new List<QuestSO>();
             foreach (var q in _db.GetAllQuests())
             {
-                if (q == null) continue;
+                if (q == null || !q.IsListedInMap(worldMapId)) continue;
                 if (_activeQuests.ContainsKey(q.questId)) continue;
                 if (!q.isRepeatable && _completedQuestIds.Contains(q.questId)) continue;
                 if (!q.isRepeatable && _failedQuestIds.Contains(q.questId)) continue;

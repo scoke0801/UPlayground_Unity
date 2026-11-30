@@ -140,6 +140,60 @@ namespace UPlayGround.UI.Tests
             Assert.IsTrue(detailPanel.activeSelf);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void 수락한퀘스트의_HUD자동표시설정을적용한다(bool showInHudOnUpdate)
+        {
+            _quest = ScriptableObject.CreateInstance<QuestSO>();
+            _quest.questId = "quest_main_visibility_test";
+            _quest.showInHudOnUpdate = showInHudOnUpdate;
+            _questService.ActiveQuests.Add(new QuestRuntimeData(_quest));
+
+            UI_HUD_Quest hud = CreateHud(out GameObject titlePanel, out GameObject detailPanel);
+            hud.Show();
+            Assert.IsFalse(titlePanel.activeSelf);
+
+            InvokeLifecycle(hud, "OnQuestRevealRequested", new QuestStateEventData { QuestId = _quest.questId });
+
+            Assert.AreEqual(showInHudOnUpdate, titlePanel.activeSelf);
+            Assert.AreEqual(showInHudOnUpdate, detailPanel.activeSelf);
+        }
+
+        [Test]
+        public void 표시중인퀘스트의_목표달성시에만_자동으로안내한다()
+        {
+            _quest = ScriptableObject.CreateInstance<QuestSO>();
+            _quest.questId = "quest_main_visibility_test";
+            _quest.showInHudOnUpdate = true;
+            _questService.ActiveQuests.Add(new QuestRuntimeData(_quest));
+
+            UI_HUD_Quest hud = CreateHud(out GameObject titlePanel, out GameObject detailPanel);
+            hud.Show();
+            InvokeLifecycle(hud, "OnQuestObjectiveUpdated", new QuestObjectiveEventData
+            {
+                QuestId = "quest_sub_other",
+                CurrentCount = 1,
+                RequiredCount = 1
+            });
+            InvokeLifecycle(hud, "OnQuestObjectiveUpdated", new QuestObjectiveEventData
+            {
+                QuestId = _quest.questId,
+                CurrentCount = 1,
+                RequiredCount = 2
+            });
+            Assert.IsFalse(titlePanel.activeSelf);
+            Assert.IsFalse(detailPanel.activeSelf);
+
+            InvokeLifecycle(hud, "OnQuestObjectiveUpdated", new QuestObjectiveEventData
+            {
+                QuestId = _quest.questId,
+                CurrentCount = 2,
+                RequiredCount = 2
+            });
+            Assert.IsTrue(titlePanel.activeSelf);
+            Assert.IsTrue(detailPanel.activeSelf);
+        }
+
         [Test]
         public void 메인분류퀘스트는_레거시서브접두사여도_Peek시_내용패널을표시한다()
         {
@@ -218,10 +272,10 @@ namespace UPlayGround.UI.Tests
             return hud;
         }
 
-        private static void InvokeLifecycle(Component target, string method)
+        private static void InvokeLifecycle(Component target, string method, params object[] arguments)
         {
             target.GetType().GetMethod(method, BindingFlags.Instance | BindingFlags.NonPublic)
-                .Invoke(target, null);
+                .Invoke(target, arguments);
         }
 
         private sealed class FakeQuestService : IUIQuestService

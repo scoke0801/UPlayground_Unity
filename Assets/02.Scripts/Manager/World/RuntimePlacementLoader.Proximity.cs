@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UPlayGround.Data.World;
+using UPlayGround.Dialogue;
 using UnityEngine;
 
 namespace UPlayGround.Manager.World
@@ -22,6 +23,7 @@ namespace UPlayGround.Manager.World
         private MonsterRespawnManager _proximityRespawns;
         private WorldStateManager _proximityWorldState;
         private GameTimeManager _proximityTime;
+        private GlobalFlagManager _proximityFlags;
         private IActorQueryService _proximityActors;
         private string _proximityMapId;
         private float _spawnCellSize;
@@ -48,6 +50,7 @@ namespace UPlayGround.Manager.World
             _proximityRespawns = MonsterRespawnManager.Instance;
             _proximityWorldState = WorldStateManager.Instance;
             _proximityTime = GameTimeManager.Instance;
+            _proximityFlags = GlobalFlagManager.Instance;
             _proximityActors = Svc.ActorQuery;
             if (_proximityRespawns == null || _proximityWorldState == null || _proximityTime == null)
                 throw new InvalidOperationException("인접 몬스터 생성에 필요한 월드 서비스가 준비되지 않았습니다.");
@@ -196,6 +199,8 @@ namespace UPlayGround.Manager.World
         private bool CanSpawnEntry(SpawnEntry entry)
         {
             if (!entry.Record.initiallyActive || (entry.Instance != null && entry.Instance.IsAlive())) return false;
+            if (HasDefeatFlag(entry.Record.monsterDefeatedFlag)
+                || HasDefeatFlag(entry.Record.monsterEncounterCompletedFlag)) return false;
             string guid = GetRecordGuid(entry.Record);
             if (_proximityWorldState.IsPermanentlyKilled(_proximityMapId, guid)) return false;
             if (_proximityWorldState.TryGetRespawnState(_proximityMapId, guid, out var state))
@@ -203,6 +208,9 @@ namespace UPlayGround.Manager.World
             // 사망 처리와 저장 사실 기록 사이에 같은 배치를 다시 만들지 않는다.
             return entry.Instance == null;
         }
+
+        private bool HasDefeatFlag(string flag) =>
+            !string.IsNullOrEmpty(flag) && _proximityFlags != null && _proximityFlags.GetFlag(flag);
 
         private bool TrySpawnProximityEntry(SpawnEntry entry)
         {

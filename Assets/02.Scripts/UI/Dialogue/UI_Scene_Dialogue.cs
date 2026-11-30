@@ -1321,6 +1321,10 @@ namespace UPlayGround.UI
             if (dialogue == null || dialogue.IsPaused)
                 return;
 
+            // 시네마틱 자막이 나타나는 동안에는 전환 직후의 확인 입력을 받지 않는다.
+            if (_isCinematicNarration && _cinematicTextTween?.IsActive() == true)
+                return;
+
             // 같은 확인 키가 DialogueNext와 선택된 진행 버튼의 Submit을 함께 발화한다.
             if (_lastAdvanceFrame == Time.frameCount)
                 return;

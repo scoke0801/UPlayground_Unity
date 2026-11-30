@@ -123,6 +123,50 @@ namespace UPlayGround.Content.Tests
         }
 
         [Test]
+        public void 저장된_조우_처치_플래그가_있으면_월드_처치_기록_없이도_생성하지_않는다()
+        {
+            Type loaderType = RuntimeType("UPlayGround.Manager.World.RuntimePlacementLoader");
+            Component loader = AddComponent(loaderType);
+            Component world = AddComponent(RuntimeType("UPlayGround.Manager.WorldStateManager"));
+            Component flags = AddComponent(RuntimeType("UPlayGround.Dialogue.GlobalFlagManager"));
+            loaderType.GetField("_proximityWorldState", PrivateInstance).SetValue(loader, world);
+            loaderType.GetField("_proximityFlags", PrivateInstance).SetValue(loader, flags);
+            loaderType.GetField("_proximityMapId", PrivateInstance).SetValue(loader, "map");
+
+            Type entryType = loaderType.GetNestedType("SpawnEntry", BindingFlags.NonPublic);
+            object entry = Activator.CreateInstance(entryType, true);
+            var record = Record(0);
+            record.monsterDefeatedFlag = "quest-encounter-defeated";
+            entryType.GetField("Record").SetValue(entry, record);
+            MethodInfo canSpawn = loaderType.GetMethod("CanSpawnEntry", PrivateInstance);
+
+            Assert.That(canSpawn.Invoke(loader, new[] { entry }), Is.True);
+            flags.GetType().GetMethod("SetFlag").Invoke(flags, new object[] { record.monsterDefeatedFlag, true });
+            Assert.That(canSpawn.Invoke(loader, new[] { entry }), Is.False);
+            flags.GetType().GetMethod("SetFlag").Invoke(flags, new object[] { record.monsterDefeatedFlag, false });
+            record.monsterEncounterCompletedFlag = "quest-encounter-completed";
+            flags.GetType().GetMethod("SetFlag").Invoke(flags, new object[] { record.monsterEncounterCompletedFlag, true });
+            Assert.That(canSpawn.Invoke(loader, new[] { entry }), Is.False);
+        }
+
+        [Test]
+        public void 마지막_조우_개체를_처치한_뒤_한_번만_완료한다()
+        {
+            Component flags = AddComponent(RuntimeType("UPlayGround.Dialogue.GlobalFlagManager"));
+            MethodInfo setFlag = flags.GetType().GetMethod("SetFlag");
+            MethodInfo complete = RuntimeType("UPlayGround.Gameplay.Quest.QuestEncounterKillReporter")
+                .GetMethod("TryCompleteEncounter", BindingFlags.NonPublic | BindingFlags.Static);
+            string[] memberFlags = { "first", "second", "third" };
+            object[] completion = { flags, "encounter-completed", memberFlags };
+            setFlag.Invoke(flags, new object[] { memberFlags[1], true });
+            setFlag.Invoke(flags, new object[] { memberFlags[2], true });
+            Assert.That(complete.Invoke(null, completion), Is.False);
+            setFlag.Invoke(flags, new object[] { memberFlags[0], true });
+            Assert.That(complete.Invoke(null, completion), Is.True);
+            Assert.That(complete.Invoke(null, completion), Is.False);
+        }
+
+        [Test]
         public void 로더가_소유한_배치는_시간_리스폰이_직접_생성하지_않는다()
         {
             Type managerType = RuntimeType("UPlayGround.Manager.MonsterRespawnManager");

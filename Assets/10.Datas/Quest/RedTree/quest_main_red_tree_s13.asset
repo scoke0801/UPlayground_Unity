@@ -21,6 +21,8 @@ MonoBehaviour:
     \uB0A8\uC740 \uC77C\uC740 \uB9C8\uC744 \uBC16\uC5D0\uB3C4 \uC548\uC5D0\uB3C4
     \uC788\uB2E4."
   isContentEnabled: 1
+  availableMapIds:
+  - LakeOfLifeScenario
   requiredQuestIds: []
   requiredStoryProgress: 0
   autoAcceptOnNewGame: 0

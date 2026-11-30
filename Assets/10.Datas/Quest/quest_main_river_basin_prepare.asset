@@ -15,27 +15,59 @@ MonoBehaviour:
   questId: quest_main_river_basin_prepare
   questName: "\uB5A0\uB0A0 \uCC44\uBE44"
   questType: 0
-  shortSummary: "\uB9C8\uC744 \uAC00\uAC8C\uC5D0\uC11C \uC5EC\uD589 \uBB3C\uD488\uC744
-    \uBC1B\uB294\uB2E4."
-  questDescription: "\uC131\uC778\uC2DD\uC744 \uB9C8\uCCE4\uB2E4. \uB9C8\uC744 \uAC00\uAC8C\uC5D0
-    \uB4E4\uB7EC \uC7A5\uBE44\uC640 \uD68C\uBCF5\uC57D\uC744 \uCC59\uAE30\uC790."
+  shortSummary: "\uB9C8\uC744 \uC0AC\uB78C\uB4E4\uC5D0\uAC8C \uC778\uC0AC\uB97C \uD558\uACE0 \uC5EC\uD589 \uBB3C\uD488\uC744 \uCC59\uAE30\uC790."
+  questDescription: "\uC131\uC778\uC2DD\uC744 \uB9C8\uCCE4\uB2E4. \uC6B0\uBB3C\uAC00\uC758 \uCE5C\uAD6C\uC640 \uCD0C\uC7A5\uAED8 \uC778\uC0AC\uD558\uACE0, \uBD81\uC11C\uCABD \uCD9C\uAD6C\uC758 \uACBD\uBE44\uBCD1\uC5D0\uAC8C \uB9E1\uACA8 \uB454 \uCE7C\uACFC \uC57D\uC744 \uBC1B\uC790."
   isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
   requiredQuestIds: []
   requiredStoryProgress: 0
   autoAcceptOnNewGame: 0
   autoAcceptNextQuestIds: []
   objectives:
+  - objectiveId: talk_friend
+    description: "\uC6B0\uBB3C\uAC00\uC758 \uC18C\uAFC9\uCE5C\uAD6C\uC640 \uC774\uC57C\uAE30\uD558\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_opening_friend_met
+    markerLocationId: rb_opening_friend
+    markerIntent: 1
+    requiredCount: 1
+    revealAfterObjectiveIds: []
   - objectiveId: collect_supplies
-    description: "\uB9C8\uC744 \uAC00\uAC8C\uC5D0\uC11C \uC5EC\uD589 \uBB3C\uD488
-      \uBC1B\uAE30"
+    description: "\uCD0C\uC7A5\uAED8 \uCD9C\uBC1C \uC778\uC0AC\uD558\uAE30"
     type: 9
     targetId: 0
     npcId: 0
     targetStringId: rb_opening_supplies_taken
-    markerLocationId: rb_opening_shop
+    markerLocationId: rb_opening_chief
     markerIntent: 1
     requiredCount: 1
-    revealAfterObjectiveIds: []
+    revealAfterObjectiveIds:
+    - talk_friend
+  - objectiveId: reach_exit
+    description: "\uB9C8\uC744 \uBD81\uC11C \uCD9C\uAD6C\uB85C \uAC00\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_opening_exit_reached
+    markerLocationId: rb_opening_exit
+    markerIntent: 3
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - collect_supplies
+  - objectiveId: talk_guard
+    description: "\uBD81\uC11C \uCD9C\uAD6C \uACBD\uBE44\uBCD1\uC5D0\uAC8C \uCE7C\uACFC \uC57D \uBC1B\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_opening_guard_met
+    markerLocationId: rb_opening_guard
+    markerIntent: 1
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - reach_exit
   reward:
     gold: 0
     exp: 0
@@ -44,6 +76,7 @@ MonoBehaviour:
       count: 1
     - itemId: 200001
       count: 3
+  showInHudOnUpdate: 1
   isRepeatable: 0
   autoComplete: 0
   suppressCompletionPresentation: 0

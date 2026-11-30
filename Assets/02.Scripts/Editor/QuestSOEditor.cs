@@ -27,12 +27,14 @@ namespace UPlayGround.Editor
         private SerializedProperty _questType;
         private SerializedProperty _shortSummary;
         private SerializedProperty _questDescription;
+        private SerializedProperty _availableMapIds;
         private SerializedProperty _requiredQuestIds;
         private SerializedProperty _requiredStoryProgress;
         private SerializedProperty _autoAcceptOnNewGame;
         private SerializedProperty _autoAcceptNextQuestIds;
         private SerializedProperty _objectives;
         private SerializedProperty _reward;
+        private SerializedProperty _showInHudOnUpdate;
         private SerializedProperty _isRepeatable;
         private SerializedProperty _autoComplete;
         private SerializedProperty _suppressCompletionPresentation;
@@ -88,12 +90,14 @@ namespace UPlayGround.Editor
             _questType             = serializedObject.FindProperty("questType");
             _shortSummary          = serializedObject.FindProperty("shortSummary");
             _questDescription      = serializedObject.FindProperty("questDescription");
+            _availableMapIds       = serializedObject.FindProperty("availableMapIds");
             _requiredQuestIds      = serializedObject.FindProperty("requiredQuestIds");
             _requiredStoryProgress = serializedObject.FindProperty("requiredStoryProgress");
             _autoAcceptOnNewGame   = serializedObject.FindProperty("autoAcceptOnNewGame");
             _autoAcceptNextQuestIds = serializedObject.FindProperty("autoAcceptNextQuestIds");
             _objectives            = serializedObject.FindProperty("objectives");
             _reward                = serializedObject.FindProperty("reward");
+            _showInHudOnUpdate     = serializedObject.FindProperty("showInHudOnUpdate");
             _isRepeatable          = serializedObject.FindProperty("isRepeatable");
             _autoComplete          = serializedObject.FindProperty("autoComplete");
             _suppressCompletionPresentation = serializedObject.FindProperty("suppressCompletionPresentation");
@@ -185,6 +189,7 @@ namespace UPlayGround.Editor
             EditorGUILayout.PropertyField(_questType,        new GUIContent("분류(메인/서브)"));
             EditorGUILayout.PropertyField(_shortSummary,     new GUIContent("짧은 부제"));
             EditorGUILayout.PropertyField(_questDescription, new GUIContent("설명"));
+            EditorGUILayout.PropertyField(_availableMapIds,  new GUIContent("수락 가능 목록 노출 맵 ID (비우면 전체)"));
             EditorGUILayout.EndVertical();
         }
 
@@ -460,6 +465,7 @@ namespace UPlayGround.Editor
         {
             EditorGUILayout.BeginVertical(_sectionStyle);
             EditorGUILayout.LabelField("설정", EditorStyles.boldLabel);
+            EditorGUILayout.PropertyField(_showInHudOnUpdate, new GUIContent("진행 시 HUD에 잠시 표시"));
             EditorGUILayout.PropertyField(_isRepeatable, new GUIContent("반복 퀘스트"));
             EditorGUILayout.PropertyField(_autoComplete, new GUIContent("자동 완료"));
             EditorGUILayout.PropertyField(

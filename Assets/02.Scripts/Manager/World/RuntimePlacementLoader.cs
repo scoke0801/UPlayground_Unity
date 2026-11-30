@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UPlayGround.Components;
 using UPlayGround.Data.World;
+using UPlayGround.Gameplay.Quest;
 using UPlayGround.Group;
 using UnityEngine;
 
@@ -262,6 +263,13 @@ namespace UPlayGround.Manager.World
             {
                 if (record.monsterChaseDistance >= 0f)
                     monster.GetComponent<EnemyDetection>()?.SetChaseDistanceFromAnchor(record.monsterChaseDistance);
+                if (!string.IsNullOrEmpty(record.monsterDefeatedFlag))
+                {
+                    if (!monster.TryGetComponent<QuestEncounterKillReporter>(out var reporter))
+                        reporter = monster.gameObject.AddComponent<QuestEncounterKillReporter>();
+                    reporter.Configure(record.monsterDefeatedFlag, record.monsterDefeatedQuestEventId,
+                        record.monsterEncounterCompletedFlag, GetEncounterMemberFlags(record.monsterEncounterCompletedFlag));
+                }
                 string guid = GetRecordGuid(record);
                 MonsterRespawnManager.Instance?.RegisterRuntimePlacement(
                     monster,
@@ -273,6 +281,17 @@ namespace UPlayGround.Manager.World
             }
 
             return actor != null ? actor.gameObject : null;
+        }
+
+        private List<string> GetEncounterMemberFlags(string completionFlag)
+        {
+            if (string.IsNullOrEmpty(completionFlag)) return null;
+
+            var memberFlags = new List<string>();
+            foreach (var record in _placementData.Records)
+                if (record != null && record.monsterEncounterCompletedFlag == completionFlag)
+                    memberFlags.Add(record.monsterDefeatedFlag);
+            return memberFlags;
         }
 
         private GameObject SpawnViaPrefab(WorldPlacementRecord record)

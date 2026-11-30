@@ -72,6 +72,7 @@ namespace UPlayGround.Editor.Authoring
             AddProperty(basicSection, "questType", "분류(메인/서브)");
             AddProperty(basicSection, "shortSummary", "짧은 부제");
             AddProperty(basicSection, "questDescription", "설명");
+            AddProperty(basicSection, "availableMapIds", "수락 가능 목록 노출 맵 ID (비우면 전체)");
             detail.Add(basicSection);
 
             var prerequisiteSection = MakeSection("선행 조건");
@@ -88,6 +89,7 @@ namespace UPlayGround.Editor.Authoring
             BuildRewardSection(detail, serializedObject, quest);
 
             var settingsSection = MakeSection("설정");
+            AddProperty(settingsSection, "showInHudOnUpdate", "진행 시 HUD에 잠시 표시");
             AddProperty(settingsSection, "isRepeatable", "반복 퀘스트");
             AddProperty(settingsSection, "autoComplete", "자동 완료");
             var autoCompleteInfo = new HelpBox("목표를 모두 달성하면 즉시 자동 완료됩니다.", HelpBoxMessageType.Info);

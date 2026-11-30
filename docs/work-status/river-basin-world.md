@@ -1,5 +1,69 @@
 # RiverBasinWorld — 제작·검증 상태
 
+## B3 C1 폭포와 수영로
+
+2026-11-29 **RiverBasin4km 프리뷰 구현 반영.** 첨부 화면과 열린 Editor의 선택 타일 `Terrain_3_3`을 대조했다. B3 현수교 아래 C1(X 1658 / Z 1659), 현수교 양쪽의 소와 X 1722 / Z 1728에서 B1 합류부로 이어지는 지류를 제작 범위로 삼았다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_WORLD_REBUILD_DESIGN.md#b3-c1-폭포와-수영로) · [적용 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)
+
+- C1 주변 수면 메시의 너비를 구간별 최대 2.56~3.17m 키우고 양쪽 강둑으로 서서히 잇는다. C1 아래 소 중심의 주요 표본 수심은 기존 약 3.6m에서 5.1~5.7m로 깊어졌다. 합류 전 지류 중앙은 4.15~4.75m이며 그 너비는 양안 합계 최대 약 2.2m까지 늘고 기존 B1 접합에 도달하기 전에 원래 단면으로 돌아간다. 낙구 표고를 1.2m 낮춰 낙차를 5m에서 6.2m로 늘리고 물보라와 착수점을 내렸다. [소 변경 전](river-basin-c1-evidence/pool-before.jpg) · [소 변경 후](river-basin-c1-evidence/pool-after.jpg) · [합류 조감](river-basin-c1-evidence/inlet-after.jpg)
+- C1 낙수 가장자리를 돌아 낮은 턱을 오르면 암반 통로가 마른 방으로 꺾인다. 동굴 메시와 충돌체에 같은 형상을 쓰고 카메라 규칙에 Solid를 적용했다. 소의 양쪽에 수심을 확인한 물풀 38군락을 심고 중앙에 순환 경로가 있는 농어 11마리를 배치했다. 구매 모델은 기존 꼬리 애니메이션과 텍스처를 사용하며, 씬에서 파생 URP 재질을 연결했다. [동굴 입구](river-basin-c1-evidence/entrance-after.jpg) · [동굴 내부](river-basin-c1-evidence/chamber-after.jpg) · [수중 화면](river-basin-c1-evidence/underwater-after.jpg)
+- 저작은 [C1 하상·수면·동굴](../../Tools/RiverBasinWorld/GorgeRelief/c1-swim-grotto.cs.txt), [수중 식생·재질](../../Tools/RiverBasinWorld/GorgeRelief/c1-swim-grotto-detail.cs.txt), [상류 합류](../../Tools/RiverBasinWorld/GorgeRelief/c1-inlet-join.cs.txt) 순서다. C1의 파생 TerrainData, 메시, 애니메이션, 재질은 [Production/C1SwimGrotto](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/C1SwimGrotto)에 저장했다. WorldBuilder로 지형이나 수면을 재생성한 뒤에는 이 파생 지형과 수영 판정 참조를 확인한다.
+
+**Editor 검사 통과.** 동굴 바닥과 보행 캡슐 각각 216개, 내부 천장 135개 표본을 통과했다. 기존 C1 상류에서 합류부까지 1m 간격 116개 표본에서 수영 높이를 찾았고 인접 표본의 최대 수위 차는 0.048m였다. 물고기 경로 수중 여유 539개 표본과 순환 클립 11개를 확인했다. 카메라의 수중 광학은 소·상류·합류에서 켜지고 동굴 안에서 꺼졌으며 네 위치의 거절된 영역은 0개였다. 카메라 이름 규칙 EditMode 검사 8개가 통과했다. [검사 기록](river-basin-c1-evidence/editor-checks.txt)
+
+**사용자 테스트 대기.** `RiverBasin4km`를 기본 TPS 캐릭터로 Play한다. 키보드·마우스 또는 게임패드를 사용한다.
+
+| 항목 | 시작 위치와 확인할 동작 | 기대 결과 |
+|---|---|---|
+| C1-01 | B3 현수교 X 1622 / Z 1620 아래의 소에서 입수하고 잠수했다가 재부상한다. | 입수와 잠수 전환이 이어지고 물고기와 양안 물풀이 하상이나 수면을 뚫지 않는다. |
+| C1-02 | C1 낙구 X 1658 / Z 1659에서 바위를 끼고 낙수 옆을 돌아 동굴로 오르고, 방 안에서 카메라를 돌린 뒤 되돌아 나온다. | 수영에서 보행으로 바뀌고 방 안에서는 수중 색이 사라진다. 천장·벽 뒤가 드러나거나 출입이 막히지 않는다. |
+| C1-03 | X 1722 / Z 1728에서 시작해 X 1808 / Z 1796 합류부까지 수면을 따라간다. | 접합에서 수영이 끊기거나 수면이 튀지 않고 B1 수역에 이어진다. |
+
+회신 형식은 `항목 ID / 통과·실패·미수행 / 실제 결과 / 화면 또는 위치`다. 실제 입력과 TPS 시야, 폭포·동굴의 미술 인수는 이 단계에 남아 있다.
+
+## B1 석교 양쪽 수면
+
+기존 수면 검사에서 빠졌던 WorldBuilder 수면 두 조각을 확인했다. 석교 수면의 양 끝 중심은 본류보다 하류 0.08m, 상류 0.31m 높았다. 원본 횡단면 6개를 따라 하나의 시각 메시를 만들고 양쪽 끝의 정점 높이를 본류 삼각형에 맞췄다. 원래의 수영 삼각형 11개와 물리 수계 참조를 유지하고, 카메라 수중 체적과 화면에 그리는 메시의 역할을 분리했다. [저작 원본](../../Tools/RiverBasinWorld/Rebuild/bridge-water-join.cs.txt) · [같은 카메라에서 본 양쪽 접합부](river-basin-water-evidence/b1-bridge-joins.jpg)
+
+수면을 연결한 뒤 남은 직선은 강바닥 재질 급변과 지형 높이 턱에서 생겼다. 양쪽 접합부 주변에서만 강을 따라 도색과 높이를 보간했다. 높이 표본 3,781개와 도색 표본 431개를 처리했고 두 지형 원본을 적용 전에 백업했다. 최대 높이 보정량은 상류 1.270m, 하류 0.730m였다. [부분 보정 원본](../../Tools/RiverBasinWorld/Rebuild/bridge-riverbed-join.cs.txt)
+
+본류와 석교 메시가 함께 덮는 지점 170곳의 수위를 대조했다. 최대 높이 차이는 하류 90곳에서 2.7mm, 상류 80곳에서 8.0mm였다.
+
+지형 보정 뒤 공유 경계 513점에서 높이 차이 0m를 확인했다. 상류 중앙의 3m 구간 높이 차이는 약 1.14m에서 0.44m로 줄었다. 같은 카메라로 양쪽을 비교하고 낮은 시점에서도 하류를 확인했다. 수영 높이장 삼각형 11개와 물리 수계 연결을 확인했다. 실제 플레이에서 양쪽 접합부를 헤엄쳐 통과하는 검수는 사용자 테스트 대기다.
+
+## 4km 수면 이음매
+
+강·호수의 수영 허용 상자가 야외 수면의 그림까지 잘랐고, 연결 타일은 서로 다른 광학 경로에서 물빛과 반사를 계산했다. 같은 수역 프로필로 시각 전용 메시를 등록하고, 수면에서 보이는 하상까지 광학 거리를 계산한다. 수중 카메라의 체적 제한과 수영 높이장은 기존 설정을 사용한다. 저장 씬의 본류 타일 35개, 수영 표면 32개, 수역 연결 62개(시각 전용 30개)의 참조를 검사했다. [재연결 절차](../../Tools/RiverBasinWorld/Rebuild/connect-visible-water.cs.txt)
+
+현재 지형과 수면 삼각형을 1m 격자로 대조해 33개 원본 메시 가장자리의 빈칸 4,258개를 권역별 메시 4장으로 이었다. 낙구·관개 시설의 경계, 다른 수위로 이어지거나 48m 안에서 둑을 찾지 못하는 연결 구역은 자동 확장에서 제외했다. 북부 2단, B3 4단, 세계수 폭포의 재질 3종에 상류·측면·착수부 전이를 적용했다. [격자 검사와 메시 생성](../../Tools/RiverBasinWorld/Rebuild/shoreline-gaps.cs.txt)
+
+Unity 편집 카메라를 활성 수면 60곳에 놓고 렌더 자료를 검사했다. 누락 0건, 예산 탈락 0건, 해당 구도에서 동시 등록 최대 8개였다. 메시 좌표 240건과 폭포 재질 연결 7/7을 확인했다. B3 유입부와 낙구, 북부 폭포는 같은 카메라로 수정 전후를 비교했다. 세계수 강 합류부도 위와 낮은 시점에서 확인했다. [수정 전후 화면](river-basin-water-evidence/shore-joins.jpg) · [세계수 강 합류부](river-basin-water-evidence/world-tree-confluence.jpg)
+
+수면·수중 GPU 계약을 포함한 EditMode 회귀 검사 35개 통과. 직접 플레이에서 수영하며 접합부를 통과할 때의 연속성과 프레임 성능은 사용자 테스트 대기다. 폭포 공용 셰이더와 북부 폭포 재질은 저장소의 기존 Git 제외 경로인 `Assets/10.Datas/World/`에 있다.
+
+## 플레이마다 달라지는 구름 배치
+
+RiverBasin4km에서 플레이를 시작할 때 구름 군락 한 주기 안에서 수평 시작점을 뽑는다. 같은 플레이에서 씬에 다시 들어오면 같은 시작점을 쓴다. [하늘 렌더링 코드](../../Assets/02.Scripts/Gameplay/World/SceneEnvironmentRendering.Sky.cs)
+
+저장 씬의 설정과 DaySky_Clear 재질 참조, 24km 적운 군락 좌표까지 연결을 확인했다. Assembly-CSharp 보조 컴파일 오류 0개, 경고 68개. Unity MCP 연결이 테스트 요청 중 끊겨 EditMode 결과는 미확인이다. 같은 시작 지점에서 Play를 두 번 시작해 같은 방향의 구름 윤곽을 비교하는 화면 검수는 사용자 테스트 대기다.
+
+### 시계 배속과 구름 이동
+
+**BUG-RIVER-BASIN-SKY-01 · S3 · 구현 반영.** 제보는 “치트로 시간 배속해놓고 보는데 구름이 안움직여”다. RiverBasin4km 플레이에서 개발 치트의 시계 배속을 올렸을 때 관찰했다. 정확한 배속, 재현 빈도, 마지막 정상 시점, 캐릭터·무기·저장 슬롯·입력 장치는 미확인이다. 기대 동작은 시계 배속에 따라 구름 이동도 빨라지는 것이다.
+
+4km 씬의 기본 하늘 프로필이 비어 있어 구름 위상에 세계 시각을 적용하는 경로가 건너뛰어졌다. 기존 [Sky_RiverBasin 프로필](../../Assets/10.Datas/World/Sky/Sky_RiverBasin.asset)을 [RiverBasin4km 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)에 연결했다. 열린 Unity에서 저장 씬을 다시 읽어 프로필 참조, DaySky_Clear 재질의 구름 시계 속성, 구름 이동 배율 1, 시작 배치 무작위 활성화를 확인했다.
+
+**사용자 테스트 대기.** 4km 맵에서 맑은 낮에 한 방향을 고정해서 본다. 개발 치트의 시간 탭에서 x1과 x60을 바꿔 같은 구름 윤곽이 지형 실루엣에 대해 얼마나 빨리 이동하는지 비교한다. 정지를 누르면 구름의 위치도 멈춰야 한다. 시계만 빨라지거나 정지 중에도 구름이 흐르면 배속과 HUD 시각을 함께 기록한다.
+
+## 4km 수영과 수중 시점 검토
+
+2026-11-29 저장 프리뷰에서 수영 표면 32개와 수중 프로필 연결 32개를 일대일로 대조하고 소유 오브젝트와 파문 설정 참조를 확인했다. B1은 기존 삼각형 체적을 사용한다. 추가한 야외 수역은 화면에서 가장 가까운 수면 교차점과 카메라 위치로 물속 거리를 추정하며 수역 상자 경계에서 감쇠를 끝낸다. 카메라 수역을 우선 등록하고 수영 판정 전용 합류부에서는 중복 수면을 그리지 않는다. 여러 수면을 한 시선으로 관통하는 원경은 근사 처리다.
+
+공용 수위에 높이 변위를 더하지 않고 입수·수영 접촉 파문을 연결했다. 공통 수영 설정의 이음매 유예는 0.12초다. 수면을 찾지 못해도 잠시 마지막 수위를 유지하며 지면과 폭포 낙하 판정은 즉시 처리한다.
+
+저장 씬의 참조 검사 32/32, 최종 Editor C# 보조 빌드 오류 0개·경고 71개. 야외 수역 경계에서 광학 길이를 검사하는 GPU 회귀 사례 2개를 추가했다. 열린 Unity의 외부 변경 Reload 확인에서 대기 중이라 Test Runner와 GPU 실행 결과는 미확인이다.
+
+사용자 테스트 대기. B1과 남부 호수에서 카메라만 잠그기, 캐릭터만 잠그기, 수중에서 수평 보기와 수면 올려다보기를 비교한다. 호수 타일 경계를 헤엄칠 때 상태 이탈·재진입과 이동 파문을 확인한다.
+
 - 설계 정본: [정규 월드 제작 설계](../../Assets/docs/design/world-art/open-world/REGULAR_WORLD_PRODUCTION_DESIGN.html) (좌표·치수·예산은 블록아웃에서 조정할 시작값이며 구현 완료 수치가 아니다)
 - 저작 지침: [오픈월드 맵](../../Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md), [지형·물 교훈](../../Assets/docs/guide/TERRAIN_WATER_ART_LESSONS.md)
 - 저작 원본·기록 스크립트: [Tools/RiverBasinWorld/README.html](../../Tools/RiverBasinWorld/README.html)
@@ -30,6 +94,8 @@
 
 **검증.** 저장 씬·프리팹의 394슬롯과 복제 재질 8개의 연결을 대조했다. Unity Editor 인자로 실행한 Roslyn 보조 컴파일은 런타임과 콘텐츠 테스트 어셈블리에서 오류 0건이었다. 실제 시간표 코드의 퇴적 시각 검사 7/7이 통과했다. 독립 D3D11 픽셀 셰이더 검사에서 기존 눈·가변 눈·비·모래 경로 4종을 컴파일했다. 비와 모래 계산은 추가 텍스처 샘플이 0회이고, 가변 눈은 기존 눈의 1회를 재사용한다. Editor Play 세션을 유지해 Unity import·EditMode 실행·게임 카메라·GPU 시간 측정은 미수행이다.
 
+**Windows 빌드 지붕 오류 수정 반영.** 설산 성채 지붕·성벽과 중앙 성채 기와가 분홍색으로 보이는 증상이 보고됐다. 2026-11-29 Windows 빌드의 BuildReport와 직렬화된 셰이더에서 공용 셰이더·날씨 복제 재질 8개·비/눈/모래 픽셀 변형의 포함을 확인했다. 해당 빌드의 공용 셰이더는 그림자와 깊이 등 보조 패스를 URP Lit에 대한 참조로 저장했다. 공용 셰이더에 보조 패스 6개를 직접 선언하고, 날씨 셰이더를 사용할 수 없는 경우 URP Lit으로 대체하도록 설정했다. 열린 Unity Editor에서 임포트 메시지 0건, Forward+·DBuffer와 DOTS 인스턴싱을 포함한 D3D11 컴파일 표본 38/38 통과를 확인했다. 런타임에서 분홍색을 유발한 정확한 지점은 미확정이다. 새 Player 빌드와 실행은 미수행이다. [공용 셰이더](../../Assets/06.Shaders/Environment/SettledSnowLit.shader)
+
 **사용자 테스트 대기.** Unity가 새 변경을 불러온 후 RiverBasin4km에서 평소 조명과 TPS 카메라로 확인한다.
 
 | 항목 | 확인 절차와 기대 결과 |
@@ -37,6 +103,7 @@
 | RBW06 | 10:30~11:30에 중앙 성채의 적색·옥색 기와를 가까이 본다. 지붕이 젖고 빗방울 자국이 짧게 퍼져야 한다. 멀어지면 물기만 남는다. |
 | RBW07 | 10:00와 12:00에 설산 성채 지붕을 같은 구도에서 본다. 기존 적설보다 눈의 면적이 넓어지고, 18:00에 기본 적설로 돌아와야 한다. |
 | RBW08 | 11:30~12:00에 사막 흙집과 외부 계단을 본다. 지붕과 계단 디딤면에 모래가 쌓이고 수직 벽은 바탕이 읽혀야 한다. |
+| RBW09 | 새 Windows Development Player에서 설산 성채를 활공 시점과 지상에서 보고 중앙 성채 문루에 접근한다. 지붕·성벽·기와의 분홍색이 사라지고 RBW06~08의 날씨 반응도 보여야 한다. |
 
 회신은 `항목 ID / 통과·실패·미수행 / 실제 증상 / 화면·영상 또는 Console` 형식을 사용한다.
 
@@ -74,6 +141,16 @@
 | RB-CITADEL-SHED-01 | X2382/Z2058 농막과 X2326/Z2016 농막에 길에서 다가가 들어갔다 나온다. 낮은 쪽 기단 모서리 밑으로 틈이 보이거나 문턱에 걸리면 실패다. |
 
 회신은 `항목 ID / 통과·실패·미수행 / 실제 결과 / 화면 또는 로그`로 남긴다. Player·Addressables 빌드와 정규 월드 발행은 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
+## 중앙 성채 실내 카메라 벽 관통
+
+**BUG-RB-KEEP-CAM-01 · S3.** 제보 원문은 “River Basin 4KM 맵의 중앙성채 내부 건물에서 카메라가 벽을 통과하는 문제 수정요청.”이다. `RiverBasin4km`의 본채 중층 계단참에서 창호 쪽으로 시점을 돌리면 외벽이 화면을 채우고 캐릭터가 가려진다. 실행 중이던 씬에서 해당 카메라 방향을 확인했다. 반복 빈도, 회귀 시점, 저장 슬롯, 입력 장치는 미상이다.
+
+**구현 반영.** 중층 재현 방향에서 스피어캐스트가 상층 외벽 `KeepAccessSpandrels`에 4.143m 지점으로 적중했다. 런타임 페이드 분류기가 그 외벽을 충돌에서 제외해 6m 요청 거리가 그대로 허용됐다. 상층 외벽, 본채 전각 외벽, 성채 실내 건물 키트의 구조체를 `Solid`로 지정했다. 농막에는 열린 지붕 구조의 기존 자동 분류가 적용된다. [카메라 이름 규칙](../../Assets/10.Datas/Camera/CameraOccluderNameRules.asset) · [카메라 가림 지침](../../Assets/docs/guide/CAMERA_OCCLUSION_FADE_GUIDE.md)
+
+**자동 검사 통과.** `CameraOccluderNameRulesTests` EditMode 8/8. 저장된 프리뷰 씬과 수정 에셋을 Unity에서 로드해 재현 방향의 허용 거리가 3.993m로 줄어든 것을 확인했다. 본채 상층 세 층에서 네 방향 벽 차단 12/12, 남북 출입문 중심 카메라 경로 각 3m, 실내 건물 9종의 구조 콜라이더 1,552/1,552의 `Solid` 판정을 확인했다. [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)
+
+**사용자 테스트 대기 (RB-KEEP-CAM-01).** `RiverBasin4km`를 Editor Play에서 테스트 슬롯과 평소 입력 장치로 연다. 본채 중층 계단참(X 2295.7 / Z 2118.2)에서 창호 방향으로 카메라를 돌리고, 벽 모서리를 따라 빠르게 회전하며 계단을 오르내린다. 카메라가 벽 앞에서 당겨지고 실내가 보이는지, 계단·출입구를 지날 때 시점이 튀거나 멈추지 않는지 확인한다. 결과는 `RB-KEEP-CAM-01 / 통과·실패·미수행 / 위치·입력 장치·증상 / 화면 또는 로그`로 기록한다. [월드와 아트 위키](../wiki/world-art.md)
 
 ## 중앙 본채 상층 천장과 전망실
 
@@ -528,7 +605,27 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 
 **백업과 Editor 상태.** 작업 전 [디스크 씬](../../output/river-basin-b3-art-20261125/disk-before.unity)과 [열린 씬](../../output/river-basin-b3-art-20261125/open-before.unity)을 각각 백업했다. 새 판재와 길 메시를 권역용 에셋에 저장했다. 기존 씬 인스턴스에만 발판, 이정표, 관목 보정을 적용했다. 작업 중 시작한 Play를 종료했고 종료 전후 Console 오류는 0건이다. Player·Addressables 빌드는 미수행이다. [Editor 종료 상태와 저장 데이터 해시 대조](river-basin-b3-art-evidence/editor-session.txt)
 
+### 시작의 마을 호숫가 능선 연결
+
+**2026-11-29 · 프리뷰 저장, 사용자 테스트 대기.** 마을 뒤쪽 절벽을 첨부 표시선을 따라 섬이 있는 호수까지 연장했다. 이미지에서 지적된 양쪽 물가의 낮은 통로와 기존 절벽 접합부를 다듬었다. 접합부의 정상부를 연결하고, 능선은 폭이 다른 풀 사면과 암반이 번갈아 보이도록 조형했다. Dreamscape East Lands의 암석·목서·관목·억새를 능선과 발치에 배치하고, 높이가 달라진 기존 자연물 9개를 재안착했다. [설계 정본](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#마을-뒤편-경계)
+
+**저장본.** RiverBasin4km에서 `Terrain_{2_1,2_2,3_1,3_2,4_1}_LakesideRidge.asset` 다섯 개를 Terrain과 TerrainCollider에 연결했다. B3 보행 데이터를 다시 베이크해 전용 에셋으로 저장했다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [지형 폴더](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/) · [B3 보행 데이터](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStarterLakesideRidgeNav.asset)
+
+**Editor 저장본 검사.** 1m 격자와 충돌 캡슐로 양쪽 물가와 접합부 3곳의 육상 연결이 끊긴 것을 확인했다. 연장부 182개 단면에서 60도 이상 경사가 3.5m 이상의 높이 차로 이어졌다. 지형 타일 경계 표본 7,695곳의 높이 변경량이 일치했다. 기존 노면 표본 10,773곳의 지형 높이 변경과 새 배치물 콜라이더의 노면 겹침은 각각 0건이다. 우물·북서 길목·첫 전투·물가 샛길·B3의 지정 경로 8개는 연결됐다. [검사 기록](river-basin-starter-ridge-extension-evidence/editor-checks.md)
+
+**고정 카메라 비교.** [조감 전](river-basin-starter-ridge-extension-evidence/before-overview.jpg) · [조감 후](river-basin-starter-ridge-extension-evidence/after-overview.jpg) · [마을 뒤편 전](river-basin-starter-ridge-extension-evidence/before-village.jpg) · [마을 뒤편 후](river-basin-starter-ridge-extension-evidence/after-village.jpg) · [능선 접근 전](river-basin-starter-ridge-extension-evidence/before-approach.jpg) · [능선 접근 후](river-basin-starter-ridge-extension-evidence/after-approach.jpg) · [섬 맞은편 물가 전](river-basin-starter-ridge-extension-evidence/before-lake.jpg) · [섬 맞은편 물가 후](river-basin-starter-ridge-extension-evidence/after-lake.jpg) · [마을 쪽 물가 후](river-basin-starter-ridge-extension-evidence/after-east-shore.jpg)
+
+**사용자 테스트 대기.** RiverBasin4km의 새 시작 상태에서 평소 입력 장치로 확인한다.
+
+- **SR-04 양끝과 접합부.** 마을 쪽 물가, 마을 뒤편의 기존 절벽과 새 능선 접합부, 섬 맞은편 물가에서 달리기·점프·회피로 땅을 따라 넘어가 본다. 올라갈 수 있거나 바위가 계단이 되면 좌표와 사용한 동작을 기록한다.
+- **SR-05 미술.** 마을 뒤편과 큰길에서 능선을 바라본다. 접합부에서 높이가 갑자기 바뀌거나 사면이 같은 높이로 이어져 인공 벽처럼 보이는 지점을 기록한다.
+- **SR-06 기존 출구.** 우물에서 북서 길목을 거쳐 첫 전투 장소로 갔다 돌아온다. 어구 창고 앞 샛길도 왕복해 충돌과 카메라 걸림을 확인한다.
+
+결과는 `항목 ID / 통과·실패·미수행 / 증상과 위치 / 입력 장치 및 첨부`로 기록한다. 수영 우회, 실제 조작, 미니맵 갱신, Player 및 Addressables 빌드는 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
 ### 호수 마을 남쪽 능선
+
+마을 남쪽 능선의 최초 반영 기록이다. 현재 저장본의 범위와 검증은 [시작의 마을 호숫가 능선 연결](#시작의-마을-호숫가-능선-연결)에 있다.
 
 **2026-11-28 · 구현 반영, 사용자 테스트 대기.** 첨부 구도에서 마을 뒤편에 해당하는 남쪽 초원을 두 겹의 능선으로 조형했다. 북쪽 사면에는 풀과 암반을 섞고, 발치와 완경사에는 기존 Dreamscape East Lands의 강바위, 목서, 관목 프리팹 40개를 배치했다. 마을 안까지 이어지던 회색 해안길은 능선 안에서 끝나도록 전용 메시로 다듬었다. [시작 필드 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#마을-뒤편-경계) · [조감 전](river-basin-starter-ridge-evidence/before-from-north.jpg) · [조감 후](river-basin-starter-ridge-evidence/after-from-north.jpg) · [남쪽 지상 시점](river-basin-starter-ridge-evidence/after-back-east.jpg)
 
@@ -543,6 +640,56 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 - **SR-03 물가 샛길.** 우물에서 동북 어구 창고를 지나 호숫가로 걸어갔다가 돌아온다. 길이 계속 읽히고 양방향 통행에 걸림이 없는지 본다.
 
 결과는 `항목 ID / 통과·실패·미수행 / 증상과 위치 / 입력 장치 및 첨부`로 기록한다. Unity 고정 카메라 비교를 수행했다. 실제 TPS 조작, 미니맵 갱신, Player 및 Addressables 빌드는 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
+### 시작 마을 바깥 초지 식생
+
+**2026-11-29 · 프리뷰 씬 저장.** 마을 북서 출구 바깥부터 B3 접근로 사이의 열린 구릉을 대상으로 잡았다. X1800–2350 / Z1038–1490 안에서 초지 비율이 높은 곳을 골라 기존 지표의 색과 암반 비중을 바꾸고, 완경사와 사면에 녹색 풀·마른 풀·억새·들꽃 군락을 나눴다. B3 경로 중심선 10m 이내와 수면 표본은 배치에서 제외하고 외곽 밀도를 서서히 낮췄다. 기존 ForestWest Terrain Detail 프리팹 4종과 RiverBasin 지표 레이어를 재사용했다. [권역별 설계와 원신·명조 사례](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#마을-바깥-초지와-권역-전이) · [저작 작업 파일](../../Tools/RiverBasinWorld/Rebuild/starter-meadow.cs.txt)
+
+**Editor 저장본 검증.** `Terrain_3_2`와 `Terrain_4_2`에 기존 지형의 파생 에셋을 연결했다. 씬을 다시 읽어 초본 33,451개와 지표 가중치가 바뀐 5,451칸을 확인했다. 각 타일의 Terrain과 TerrainCollider가 동일 에셋을 참조하며 지형 높이 전체, 구멍, 수목 인스턴스가 원본과 일치했다. 적용 직전 저장본과 비교한 씬 변경은 두 타일의 Terrain과 TerrainCollider 참조 네 줄이다. 최종 Editor Console 오류는 0건이다. [저장 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [저장본 검사](river-basin-starter-meadow-evidence/editor-checks.txt)
+
+**고정 카메라 비교.** [북서 길 전](river-basin-starter-meadow-evidence/before-0.jpg) · [북서 길 후](river-basin-starter-meadow-evidence/saved-0.jpg) · [초지 근접 전](river-basin-starter-meadow-evidence/before-3.jpg) · [초지 근접 후](river-basin-starter-meadow-evidence/saved-3.jpg) · [조감 전](river-basin-starter-meadow-evidence/before-2.jpg) · [조감 후](river-basin-starter-meadow-evidence/saved-2.jpg)
+
+**RB-MEADOW-01 · 사용자 테스트 대기.** RiverBasin4km의 마을 시작점에서 평소 키보드·마우스나 게임패드로 시작한다. 우물을 지나 북서 출구로 나가 B3 방향의 흙길을 따라가면서 길 좌우의 지표 색이 달라지는지 본다. 초지에서 마을을 향해 돌아오며 풀의 표시 거리가 끊겨 보이거나 길로 삐져나오는 곳, 시야가 답답한 곳을 기록한다. 결과는 `RB-MEADOW-01 / 통과·실패·미수행 / 위치와 실제 결과 / 입력 장치와 첨부`로 남긴다. 플레이 성능 계측은 미수행이다. 호안과 섬, B3 건너편, 성채와 다른 바이옴의 전이는 이후 권역별 적용 범위다. [월드와 아트 위키](../wiki/world-art.md)
+
+### 시작 골짜기 조감 보강
+
+**2026-11-29 · RiverBasin4km 씬 저장.** 사용자 조감에서 근접 풀이 사라지고 마을부터 B3까지 비슷한 초록 면으로 읽혔다. 시작 골짜기 X1710–2740 / Z825–1550 중 일곱 지형 타일의 초지 가중치를 바꿨다. 서쪽은 능선의 암반과 발치 나무, 가운데는 황토빛 마른 초지와 열린 녹색 초지, 오른쪽은 젖은 호안·하안단구 수목으로 구분했다. 물가 전이는 수면 메시를 6m 간격으로 표본화해 정했다. [설계 정본](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#시작-골짜기-조감) · [저작 작업 파일](../../Tools/RiverBasinWorld/Rebuild/starter-valley.cs.txt)
+
+**수목과 조망.** RiverBasinTerrain의 녹색·금색·동색 반응형 목서 프리팹 6종을 재사용해 11개 군락에 175그루를 배치했다. 새 인스턴스의 기존 저해상도 수관 메시를 먼 거리까지 표시해 조감에서도 군락이 남는다. 본선·물가 샛길의 경로 데이터 중심선 24m 이내와 작업마당 반경 105m, 수면 근처, 기존 충돌체 주변은 신규 수목 후보에서 제외했다. [Unity 조감 전](river-basin-starter-valley-evidence/before-overview.jpg) · [Unity 조감 후](river-basin-starter-valley-evidence/saved-overview.jpg) · [기존 Scene 뷰 전](river-basin-starter-valley-evidence/before-scene-view.jpg) · [기존 Scene 뷰 후](river-basin-starter-valley-evidence/saved-scene-view.jpg) · [길 높이 전](river-basin-starter-valley-evidence/before-ground.jpg) · [길 높이 후](river-basin-starter-valley-evidence/saved-ground.jpg)
+
+**Editor 저장본 검증.** 지표 변경 18,528칸을 저장하고 적용 계획과의 레이어 가중치 최대 오차 0.0020을 확인했다. 일곱 타일의 높이·구멍·기존 지형 수목·근접 초본 밀도와 TerrainCollider 연결을 대조했다. 신규 수목 영속 ID 175개 중 누락·중복은 0건이다. 씬의 기존 오브젝트 삭제 0건, 기존 오브젝트 변경은 지형 참조 14줄과 루트 목록 추가 1건이다. Editor Console 오류는 0건이다. [검사 기록](river-basin-starter-valley-evidence/editor-checks.txt) · [저장 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [마른 초지 레이어](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Layers/StarterDryMeadow.terrainlayer)
+
+**RB-VALLEY-01 · 사용자 테스트 대기.** RiverBasin4km 시작 상태에서 마을→북서 출구→B3 본선과 마을→목선 수선터를 각각 왕복한다. 조감에서 능선·초지·호안이 구분되는지, 지상에서 수관이 튀거나 길과 전투 시야를 가리는지 확인한다. 문제가 있으면 `RB-VALLEY-01 / 통과·실패·미수행 / 위치와 실제 결과 / 입력 장치와 첨부`로 남긴다. 실플레이의 벌목·저장 복원과 이동 성능 계측은 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
+### 시작 골짜기 조감 보강
+
+**2026-11-29 · 프리뷰 씬 저장.** 사용자 조감에서 근접 초본이 표시 거리 밖으로 사라져 골짜기가 한 색의 초록 평원으로 읽혔다. 마을·B3 접근로·강변을 포함한 X1710–2740 / Z825–1550 범위에서 지표를 다시 구성했다. 서쪽 능선 사면에는 암반과 수목 발치의 어두운 지표를, 길 양쪽 빈터에는 기존 초지 텍스처에서 파생한 마른 초지를, 수면 가장자리에는 자갈과 젖은 지표를 넣었다. 능선 발치와 하안단구에 목서 175그루를 11개 군락으로 배치했다. B3 길과 물가 샛길, 마을 마당은 중심부를 비웠다. 새 수목의 기존 저해상도 메시 LOD가 조감 거리에서도 유지되게 설정했다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#시작-골짜기-조감) · [저작 작업 파일](../../Tools/RiverBasinWorld/Rebuild/starter-valley.cs.txt)
+
+**Editor 저장본 검증.** TerrainData 파생본 7장에 지표 가중치 18,528칸을 적용했다. 씬을 다시 읽어 지형 높이 전체, 구멍, 기존 수목과 근접 초본 지도, TerrainCollider 참조를 원본과 대조했다. 수목 영속 ID 175개에 누락·중복이 없었고, 최종 Console 오류는 0건이다. 적용 직전 씬과 파일 ID 단위로 비교해 기존 오브젝트 삭제 0개와 새 군락 루트·지형 참조의 변경을 확인했다. [저장 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [지표 레이어](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Layers/StarterDryMeadow.terrainlayer) · [저장본 검사 기록](river-basin-starter-valley-evidence/editor-checks.txt)
+
+**고정 카메라 비교.** [골짜기 조감 전](river-basin-starter-valley-evidence/before-overview.jpg) · [골짜기 조감 후](river-basin-starter-valley-evidence/saved-overview.jpg) · [열린 Scene 뷰 전](river-basin-starter-valley-evidence/before-scene-view.jpg) · [열린 Scene 뷰 후](river-basin-starter-valley-evidence/saved-scene-view.jpg) · [길 높이 전](river-basin-starter-valley-evidence/before-ground.jpg) · [길 높이 후](river-basin-starter-valley-evidence/saved-ground.jpg)
+
+**RB-VALLEY-01 · 사용자 테스트 대기.** RiverBasin4km에서 마을 남쪽 조감으로 능선·열린 초지·강가가 각각 읽히는지 확인한다. 이어서 마을 시작점에서 평소 입력으로 북서 출구를 지나 B3 방향을 왕복하며 길 가림, 수목 근접 접지, 원경 LOD가 한꺼번에 바뀌는 지점을 본다. 결과는 `RB-VALLEY-01 / 통과·실패·미수행 / 위치와 증상 / 입력 장치와 첨부`로 기록한다. 실제 TPS 이동과 원경 수목의 성능 계측은 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
+### 표시한 외곽 평원 식생
+
+**2026-11-29 · 첨부 표시 구역 확장.** 열린 Scene 뷰에서 표시선을 지형에 투영했다. 서쪽 수로 양안과 능선 바깥, B3 접근부의 빈 구릉, 성채 남쪽과 동쪽의 강 건너 완경사를 이어 저작했다. 시작 골짜기의 마른 초지 레이어와 녹색·금색·동색 목서를 재사용했다. 수면 메시의 거리에 따라 젖은 호안을 만들고, 나무는 물에서 조금 물러선 지형에 묶었다. 기존 길 중심선과 실제 노면 메시, 성채 부지와 시작 마을 작업마당을 배치에서 보호했다. [설계 정본](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#수로와-성채-남쪽-평원) · [저작 작업 파일](../../Tools/RiverBasinWorld/Rebuild/starter-valley.cs.txt)
+
+**씬 저장과 Editor 검증.** 14개 지형 타일에 지표 가중치 41,546칸을 반영하고 기존 목서 6종으로 수목 268그루를 22개 군락에 배치했다. 저장본에서 초기 지형과 높이·구멍·근접 초본·기존 수목의 일치 및 TerrainCollider 참조를 확인했다. 신규 수목의 영속 ID 누락·중복과 최종 Editor Console 오류는 각각 0건이다. 기존 Scene 뷰와 양쪽의 길 높이 고정 구도를 비교했다. 실제 TPS 통행과 프레임 비용은 미계측이다. [조감 전](river-basin-marked-fields-evidence/before-scene-view.jpg) · [조감 후](river-basin-marked-fields-evidence/saved-scene-view.jpg) · [서쪽 지상](river-basin-marked-fields-evidence/saved-west-ground.jpg) · [강 건너 지상](river-basin-marked-fields-evidence/saved-east-ground.jpg) · [저장본 검사](river-basin-marked-fields-evidence/editor-checks.txt) · [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)
+
+**RB-MARKED-01 · 사용자 테스트 대기.** RiverBasin4km 시작 상태에서 B3로 이동하고 서쪽 수로와 성채 남쪽 평원이 보이는 지점에서 각각 둘러본다. 높은 시점에서는 군락과 열린 들판, 젖은 호안이 구분되는지 확인한다. 정상 TPS로 도로를 따라가며 수관 가림과 길 가장자리의 통행 여부를 본다. `RB-MARKED-01 / 통과·실패·미수행 / 위치와 실제 결과 / 입력 장치와 첨부`로 기록한다. [월드와 아트 위키](../wiki/world-art.md)
+
+### 시작 마을 주변 반응형 식생
+
+- **BUG-SV-01 · S3 · 사용자 제보.** “시작의 마을 진입 후, 보여지는 식생들이 파괴 가능한 환경 식생이 아니야.” 시작 마을에 들어가 일반 수목과 관목에 접근해 기본 공격했을 때 기존 벌목·환경 파괴가 동작하는 것이 기대 결과다. 사용자 캡처 1건을 받았으며 재현 빈도, 회귀 시점, 사용 무기·저장 슬롯·입력 장치는 미확인이다.
+
+- **구현 반영.** 시작 필드 계층 전체와 마을·서안길 인접 구간(X 2200~2520, Z 875~1125)의 직접 배치 식생을 점검했다. 목서 4종 99그루는 기존 반응형 벌목 프리팹으로 교체했다. 관목 67개와 꽃·갈대·억새 31개는 기존 인스턴스에 환경 반응을 연결했다. 꽃·갈대에 기존 바람·알파 설정을 복사한 반응형 재질 2개를 추가했다. 충돌체가 있는 갈대의 형상은 연료 소진 후에도 유지된다. 같은 구간에 지형 수목 인스턴스는 없었고, 실물 메시가 없는 키 큰 풀 인스턴스 4개는 전환 대상에서 제외했다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [목서 프리팹](../../Assets/03.Prefabs/Environment/ReactiveTrees) · [식생 저작 지침](../../Assets/docs/guide/REACTIVE_ENVIRONMENT_AUTHORING_GUIDE.md)
+- **Editor 구성 검사 통과.** 교체 전후 목서의 월드 변환, LOD 메시와 전환 높이가 일치했다. 저장 후 씬을 다시 열어 대상 197개의 날씨·표면·피격 구성과 씬 배치 ID를 검사했다. 구성 오류와 중복 ID는 0건이었다. [적용 후 Scene View](../../output/harness/20261129-111026-0aec023a/starter-vegetation-scene-view.png)
+- **사용자 테스트 대기.** `SV-01` 테스트 슬롯으로 시작의 마을에 들어가 우물·서안길 목서 줄기를 기본 공격한다. 피격과 벌목이 진행되고 쓰러진 자리와 이동 충돌이 일치하는지 확인한다. `SV-02` 같은 경로에서 관목·갈대에 불과 비가 닿을 때 젖음·연소·그을림을 확인한다. 실패 시 항목 ID, 시작 상태와 입력 장치, 위치, 화면 또는 Console 로그를 남긴다.
+
+- **BUG-SV-01 · 구현 반영.** 기본 시작 맵 RiverBasin4km에서 관목에는 연소·젖음만 연결돼 있었고, 서안의 나무 3그루와 B3 방향 단구의 나무 80그루가 기존 전환 범위에서 빠져 있었다. 해당 나무를 기존 벌목 목서 프리팹으로 교체하고 배치 위치·회전·수관 높이를 맞췄다. 호숫가 큰 나무와 자작나무는 벌목 가능한 목서로 교체되어 외형이 달라진다. 기존 목서 관목 67개와 서안 관목 1개는 원래 외형을 유지하고 내구도가 소진되면 지상부가 사라지도록 연결했다. 기존 관목의 저장 정의 ID와 배치 ID를 유지했다. [시작 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [목서 관목 프로필](../../Assets/10.Datas/Environment/Profiles/BreakableOsmanthusShrub.asset) · [서안 관목 프로필](../../Assets/10.Datas/Environment/Profiles/BreakableValleyShrub.asset)
+- **BUG-SV-01 · Editor 검사 통과.** 수정 대상 151개에서 유효한 파괴 정의와 전투가 조회하는 레이어의 피격 Collider를 확인했다. 저장 YAML에서 기존 배치 ID 663개 유지, 신규 84개, 중복 0개를 확인했다. 격리된 Editor 씬에서 대표 나무 1개와 두 관목 유형에 피해를 주어 등록·내구도 감소·파괴 형상 전환·환경 원장 재반입을 확인했다. 종전 관목 기록을 재반입한 경우에도 젖음 값이 복원되고 파괴가 진행됐다. 이번 작업 전 미커밋 씬 사본 36,192,486바이트는 `output/StarterVegetationBug/RiverBasin4km-before.unity`에 보존했다.
+- **BUG-SV-01 · 사용자 테스트 대기.** Editor의 새 플레이 세션에서 테스트 슬롯으로 시작의 마을에 들어간다. 평소 입력으로 서안 돌담 근처 큰 나무와 관목, B3 방향 단구의 목서 줄기를 기본 공격한다. 나무는 누적 타격 뒤 벌목되고 관목은 파괴 뒤 사라져야 한다. 같은 슬롯을 다시 불러와 파괴 상태를 확인한다. `BUG-SV-01 / 통과·실패·미수행 / 위치와 실제 결과 / 입력 장치와 화면 또는 로그`로 기록한다.
 
 ### 호수 마을 시작 필드 재설계
 
@@ -832,6 +979,9 @@ Play를 종료하고 대상 씬 한 개, 미저장 변경 0건, 기존 저장 �
 
 ### 4km 미니맵 재촬영과 Ctrl 이동
 
+- **2026-11-29 전역 재촬영 · Editor 에셋 확인 통과.** 저장된 RiverBasin4km를 정북 기준으로 재촬영했다. 전후 이미지에서 남부 호수 사이의 초지와 능선, 서쪽 숲의 변화를 확인했다. 수면 렌더러 69개는 촬영 중에만 지도용 파랑을 적용했다. Unity에서 `MapConfigDatabase`의 RiverBasin4km 항목이 새 PNG를 기존 스프라이트 GUID와 파일 ID로 읽으며, 4096×4096 BC7과 밉맵 13단계를 확인했다. 지도 중심 X/Z (2048, 2048)와 범위 4096×4096m를 유지했다. [현재 지도](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png)
+- **RB-MAP05 · 사용자 테스트 대기.** RiverBasin4km를 Play하고 키보드 `M`으로 전체 지도를 연다. 탐험 안개가 걷힌 구간에서 남부 호수 주변 지형이 새 지도에 보이고 현재 위치 표시가 주변 지형과 맞으면 통과다. 결과는 `RB-MAP05 / 통과·실패·미수행 / 증상·위치 / 화면`으로 기록한다.
+
 - **2026-11-28 R3 반영 전역 재촬영 · Editor 에셋 확인 통과.** 저장된 RiverBasin4km를 기존 촬영 방식으로 다시 찍었다. 전후 확대에서 초지부터 사막 사면까지 R3의 새 곡선이 들어갔고 이전 꺾은선이 사라진 것을 확인했다. 동일 경로에 적용한 PNG는 Unity에서 4096×4096, BC7, 밉맵 13단계로 확인했다. 기존 GUID, 스프라이트 참조, 중심 (2048, 2048), 범위 4096×4096m와 임포트 설정을 유지했다. 최신 배경을 게임 안에서 열어 보는 확인은 `RB-MAP04` 사용자 테스트 대기다. [갱신된 지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png) · [R3 도로 작업](#r3-초지와-사막-연결-본선)
 
 - **2026-11-27 전역 재촬영 · Editor 에셋 확인 통과.** 저장된 `RiverBasin4km`를 편집 모드에서 정북 기준으로 다시 촬영했다. 설산 성채 도시, 채석장 작업장, 사막 정착지, 항구도시 등 11월 23일 이후 배치가 지도에 반영됐다. 수면은 부모 이름 대신 물 셰이더 3종으로 찾아 렌더러 65개를 촬영 중에만 파랑으로 표시했다. 옛 `quarry` 점선은 재구성한 채석장 작업장을 가로질러 제외했고, 설산 산길 점선은 성벽 안(X 3158~3348 / Z 3168~3392)에서 생략했다. 나머지 탐험로와 B3 본선 점선은 유지했다. 그 밖의 새 길은 씬의 지형·메시로 찍힌 모습이며 점선을 추가하지 않았다. 기존 GUID·4096×4096·BC7·밉맵 13단계·중심 (2048, 2048)를 확인했고, `.meta`와 `MinimapConfig.asset`은 변경이 없으며 촬영 후 씬은 저장 상태다. 직전 지도는 `output/RiverBasinWorld/MapRefresh/20261127-213202/`에 보존했다. [지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png) · [촬영 스크립트](../../Tools/RiverBasinWorld/Rebuild/map-recapture.cs.txt)
@@ -978,6 +1128,51 @@ Play를 종료하고 대상 씬 한 개, 미저장 변경 0건, 기존 저장 �
 결과는 `항목 ID / 통과·실패·미수행 / 좌표·방향 / 화면 또는 로그`로 남긴다. 실제 퀘스트 진행과 저장·재로드, Terrain Detail 모션 벡터 버퍼의 픽셀 판정은 미수행이다. Player·Addressables 빌드와 Player 성능 계측은 사용자 지시 대기다.
 
 #### 반응형 수목 승격 설계와 Play 실측
+
+##### 벌목 낙하와 장작 드롭
+
+**플레이어 충돌 제외 · 구현 반영.** 사용자 요청에 따라 낙하 방향 탐색과 물리 틱에서 플레이어 레이어를 제외한다. 플레이어가 경로에 머물러도 낙하가 진행된다. 지형·구조물 접촉은 기존 안전 각도에서 정착한다. RB-VEG-06의 플레이어 대기는 이 정책으로 대체했다.
+
+- Unity EditMode **61/61 통과**. 지형 시험은 플레이어가 있는 경우와 없는 경우 모두 지면에 닿기 직전 정착했다. 실제 목서·침엽수 프리팹 4종의 복제본은 지형이 없는 시험 환경에서 플레이어 캡슐이 경로에 남아 있는 동안 각 수종의 목표 각도 85°까지 회전했다. 실제 맵의 플레이어 입력 확인은 사용자 테스트 대기다.
+
+**RB-VEG-06 · S3 · 구현 반영.** 사용자 제보는 “나무가 자기 자신한테 부딪혀서 그런지 넘어가다가 마는데?”였다. RiverBasin4km Play에서 목서 두 그루가 각각 진행도 0.015와 0.052에 `BlockedDuringFall`로 정착한 것을 확인했다. 두 위치를 정착 후 같은 각도로 재검사했을 때 충돌체가 남아 있지 않았다. 나무 자신의 하위 콜라이더는 검사에서 제외된다. 해당 두 건을 멈춘 콜라이더는 기록되지 않았다.
+
+- 플레이어만 낙하 경로를 막으면 SO에 저작된 초기 막힘 시간만큼 마지막 안전 각도에서 기다린다. 그 안에 플레이어가 비키면 같은 방향으로 낙하를 이어가고, 계속 막히면 안전하게 정착한다. 지형·구조물의 정착 판정은 유지한다.
+- Unity EditMode **61/61 통과**. 목서·침엽수 실제 프리팹 4종을 복제해 약 6° 기울었을 때 플레이어 캡슐을 0.2초 동안 넣었다. 네 그루 모두 약 6°를 유지하다가 캡슐을 치운 뒤 약 14.7°까지 낙하를 이어갔다.
+- **사용자 테스트 대기.** 나무가 기울기 시작한 뒤 경로 가장자리에 잠깐 들어갔다가 나온다. 멈췄던 줄기가 이어서 쓰러지고 보상은 정착 뒤에 한 번 나오는지 확인한다.
+
+**RB-VEG-05 · S2 · 구현 반영.** 사용자 제보는 “나무들 파괴가 안되고 있는데? 공격도 안되고”였다. RiverBasin4km Play Console에서 `ReactiveEnvironmentDestruction` 생성 중 `LayerMask.NameToLayer` 호출 예외가 반복됐다. RB-VEG-04에서 추가한 정적 초기화가 원인이었다. 레이어 조회를 컴포넌트의 `Initialize`로 옮겨 인스턴스 생성 중 Unity API 호출을 제거했다. 첨부 화면의 나무 좌표와 무기·입력 장치는 미상이다.
+
+- Play 종료 후 최신 어셈블리가 로드됐으며 해당 타입에 정적 초기화가 없는 것을 확인했다. 실제 목서 2종·침엽수 2종 프리팹 복제본 4개에서 줄기 Collider가 피격 대상으로 연결됐다. `HitRequest` 4회에 내구도가 100→75→50→25→0으로 줄고, 0.6초 후 절단 줄기 회전이 진행됐다. 반응형 환경 EditMode **61/61 통과**.
+- 같은 지형 6타일의 144개 표본에서 가까운 플레이어 때문에 초기 막힘으로 분류되는 수가 23→9로 줄었다. 남은 9개는 플레이어 충돌 범위가 절단점 앞까지 걸친 배치였다. 실제 맵에서 플레이어 입력으로 벌목하는 확인은 사용자 테스트 대기다.
+
+**RB-VEG-04 · S3 · 구현 반영.** 사용자 제보는 “나무 넘어가는 모션이 아예 안나와”였다. 위치와 실행 환경은 미상이다. 실제 지형 6타일의 수목 배치를 복제해 절단점 뒤 0.6m에 플레이어 캡슐을 두자 144그루 중 23그루에서 낙하 대신 대체 잔해가 표시됐다. 해당 23그루는 캡슐을 치우면 쓰러졌다.
+
+- 낙하 방향 반대쪽에 완전히 위치한 플레이어의 충돌 범위가 회전에서 멀어지는 줄기 밑단에 닿는 경우를 제외한다. 플레이어가 절단점 앞에 걸치거나 실제 낙하 경로로 들어오면 각도 검사에서 계속 막힌다.
+- 런타임·Editor 테스트 어셈블리 독립 컴파일을 통과했다. 절단점 뒤 플레이어와 낙하 경로를 막는 플레이어를 기존 회귀 검사에 넣었다. 열린 RiverBasin4km의 Play 세션을 유지했으며, 해당 세션에서 새 코드가 아직 로드되지 않은 것을 확인했다. 수정 후 Unity 테스트와 지형 복제본 재시험은 미수행이다.
+- **사용자 테스트 대기.** RB-VEG-03A에서 줄기에 바짝 붙은 상태로 마지막 타격을 하고 그 자리에서 낙하를 본다. 문제가 남으면 위치, 무기, Editor 또는 exe 여부와 화면을 남긴다.
+
+**RB-VEG-03 · S3 · 구현 반영.** 제보 원문은 “근데, 넘어가는 게 아니라 제자리에서 파괴된 메시가 가라앉은 것 처럼 보이는 나무들이 있어. 이게 아니라 맞은 방향 반대편으로 자연스럽게 넘어가는게 좋아. 개선해”였다. 발생 좌표, 빈도, 무기·슬롯·입력 장치는 미상이다.
+
+- 막힘에 따라 낙목의 세로 배율을 줄이던 처리를 제거했다. 목서와 침엽수에 근접 타격을 하면 공격자 바깥쪽을 우선하며, 장애물이 있으면 그 방향의 좌우로 안전 궤적을 찾는다. 중간에 막힌 줄기는 마지막 안전 각도에 정착한다. 처음부터 낙하가 불가능하면 저작된 짧은 잔해를 사용한다.
+- **자동 검증 통과.** 반응형 환경 EditMode 60/60. 처음부터 막힌 경우의 대체 잔해, 쓰러지던 줄기가 막혔을 때의 각도와 크기, 저장 복원, 장작 1회 지급과 밑동 유지, 지형 접지 검사를 포함한다.
+- **RB-VEG-03A · 사용자 테스트 대기.** RiverBasin4km에서 평지와 경사의 목서·침엽수를 서로 다른 방향에서 벤다. 열린 곳에서 수관이 공격자로부터 멀어지고, 벽이나 이웃 줄기 주변에서는 갈 수 있는 방향으로 기울거나 안전한 각도로 멈추는지 확인한다. 줄기가 세로로 눌리지 않아야 하며 정착 뒤 장작이 한 번 나오고 밑동이 남아야 한다. 증상이 남으면 위치와 무기, 영상을 기록한다.
+
+**RB-VEG-02 · S3 · 구현 반영.** 사용자 재확인에서 “아직 나무가 쓰러지는 연출 없이 사라지는 경우가 있고, 연출 끝나기도전에 사라지는 경우도 빈번함”을 보고했다. 밑동 유지 요청도 반영했다. 캐릭터·무기·슬롯·입력 장치는 미상이다.
+
+- 목서의 지형 원형에 줄기 Collider가 있다. 승격과 파괴가 같은 프레임이면 해당 지형 타일에 원형 숨김을 먼저 반영한 뒤 낙하 경로를 검사한다.
+- 목서 4종과 침엽수 3종은 앞·옆·뒤 낙하 경로를 검사하고 빈 경로가 없으면 안전 각도까지 쓰러진다. 처음부터 막히거나 초반에 멈춘 상부는 현재 위치에서 짧게 주저앉는다. 쓰러짐 또는 붕괴가 끝난 뒤 0.45초의 정착 여운을 거쳐 장작을 판정하고 상부만 소거한다. 공용 수종 프리팹·레시피를 사용하는 지역에도 적용된다.
+- 직접 배치 수목은 원래 밑동을 유지하고 지형 수목은 기존 밑동 프로토타입으로 인계한다. 저장을 다시 불러와도 파괴된 수목의 밑동이 보인다.
+- **자동 검증 통과.** Unity 반응형 환경 EditMode 77/77 통과. 최초 막힘과 낙하 중 막힘 각각에서 붕괴 중 저장 복원, 드롭과 상부 소거 순서, 밑동 유지를 확인했다. 실제 프리팹 16개를 임시 프리뷰 씬에 인스턴스화해 막힌 상부가 움직이고 마지막에 비활성화되며 밑동이 활성으로 남는 것을 검사했다.
+- **사용자 테스트 대기.** RB-VEG-02A는 평지와 경사의 목서·침엽수에 강한 공격을 한 번 가해 낙하와 드롭 순서를 확인한다. RB-VEG-02B는 벽이나 다른 줄기 가까이에서 낙하·붕괴와 상부 소거 사이에 끊김이 있는지 확인한다. RB-VEG-02C는 저장·재진입 후 같은 자리의 밑동과 장작 중복 여부를 확인한다. 문제가 보이면 항목 ID와 위치, 무기, 입력 장치, 화면 또는 Console 로그를 남긴다.
+
+**RB-VEG-01 · S3 · 구현 반영.** 제보 원문은 “현재는 그냥 바로 사라지면서 어색하게 보여”였다. RiverBasin4km에서 반응형 식생을 마지막 타격으로 파괴할 때의 시각 결함이다. 발생 빈도, 회귀 여부, 캐릭터·무기·슬롯·입력 장치는 미상이다.
+
+- 수목은 완전히 비어 있는 낙하 경로를 우선한다. 경로가 지형에 닿으면 가능한 방향으로 쓰러지고 마지막 안전 각도에서 정착한다. 구조물이나 액터로 낙하가 막히면 기존 안전 붕괴를 사용한다.
+- 마을의 파괴 가능 관목 두 정의는 원래 형상을 0.7초 동안 기울인다. 파괴 시 충돌을 해제하고 저장에서 복원할 때 경과 시간에 맞춰 각도를 복원한다.
+- 타격 파괴 보상은 정착 뒤 기존 드롭 원장에서 한 번 처리한다. 목서 4종·침엽수 3종은 기존 장작 수량 범위에 60%, 관목 두 정의는 장작 1개에 25%를 적용한다. 공용 수종 정의를 참조하는 다른 지역도 같은 확률을 사용한다. 화재 보상은 별도 드롭 표를 따른다. 드롭 서비스가 지연되면 저장된 위치로 재시도한다.
+- **자동 검증 통과.** Unity 컴파일 오류 0건, 반응형 환경 통합·연출 EditMode 75/75 통과. 지형 접촉 전 낙하, 관목 중간 각도 복원, 장작 지급과 시각 정리 순서를 자동 검사했다. Unity에서 대상 정의 9개의 레시피 유효성과 장작·확률·수량 참조를 확인했다.
+- **사용자 테스트 대기.** RiverBasin4km Editor Play에서 테스트용 슬롯과 평소 입력 장치를 사용한다. RB-VEG-01A는 연못 동쪽 목서와 깊은 숲 침엽수를 평지와 경사에서 기본 공격으로 파괴한다. 마지막 타격 후 나무가 쓰러지고, 드롭이 나온 경우 정착 뒤 장작이 먼저 나타나며, 수관은 이어서 정리되어야 한다. RB-VEG-01B는 시작 마을의 관목에서 같은 순서를 확인한다. 중복 드롭이나 즉시 소실, Console 오류가 보이면 항목 ID·위치·무기·입력 장치와 화면 또는 로그를 기록한다.
 
 **구현 및 제작 씬 반영.** 4km 씬의 지형 10장에 목서 6종 **6,118그루**를 연결했다. 씬은 RiverBasin 날씨 시간표를 사용한다. 사당 능선 금색·구리색 목서를 위해 기존 씬의 색과 임포스터 텍스처를 반응형 재질 복제본에 옮겼다. 자작나무·너도밤나무·어린 활엽수와 관목은 TerrainTree로 유지한다. [지형 나무 승격 설계](../../Assets/docs/design/world-art/environment/TERRAIN_TREE_PROMOTION_DESIGN.md) · [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)
 
@@ -1497,3 +1692,19 @@ Play Mode에서 실제 플레이어를 남쪽 진입, 회관, 북동·서쪽 수
 **EditMode 회귀 검사.** `UPlayGround.CameraOcclusion.Tests` 43/43 통과.
 
 **사용자 테스트 대기 (QCAM-01).** Unity Editor에서 `RiverBasin4km`를 새 Play 세션으로 시작한다. 기본 TPS에서 평소 쓰는 마우스 또는 게임패드로 제보한 갱구의 경사로를 지나 A·B·C 접속부를 양방향으로 걸으며 카메라를 좌우·상하로 돌린다. 천장과 벽 너머로 지상 작업대·하늘·물이 새어 보이지 않고, 좁은 곳에서 가까워진 카메라가 출구에서 다시 넓어져야 한다. 결과는 `QCAM-01 / 통과·실패·미수행 / 실제 결과`로 기록하고, 실패하면 갱구 또는 분기와 카메라 방향이 보이는 화면을 첨부한다.
+
+## 깊은 숲 수종 교체
+
+시작의 마을은 낮고 둥근 목서 수관을 기준으로 삼았다. 깊은 숲은 세계수 주변 620m의 기존 목서 자리 중 2,435곳을 Dreamscape East Lands의 침엽수로 바꿨다. 바깥 150m에서 교체 비율이 낮아진다. 곧은 줄기 856그루, 굽은 줄기 1,006그루, 여러 줄기 573그루다. 가까운 수관이 희게 뜨는 부분을 전용 잎 재질로 보정했다. [변경 후 Unity 화면](river-basin-world-tree-evidence/forest-conifers.jpg)
+
+프리뷰에서 교체한 나무 전체의 표시 모델, 피격 액터와 파괴 정의, 그루터기, 배치 ID 및 지형 인덱스를 검사해 불일치 0건을 확인했다. 저장 표의 기존 ID 변경은 0건이다. 기존 세이브에서 이미 벤 목서의 상태 복원, 실제 벌목과 TPS 이동 중 경관은 사용자 테스트 대기다.
+
+### 진입로와 세계수 재검수
+
+첫 적용에서 목서 일부와 별도 식재한 자작·너도밤나무가 함께 보였다. 두 번째 적용은 깊은 숲 지형 10장의 기존 수목·관목 자리 18,361곳을 침엽수 3종으로 통일하고 작은 식생에는 낮은 배율을 적용했다. Unity에서 18,361곳의 승격 참조·ID·인덱스 오류 0건을 확인했다. 이후 광장 주변의 수목 8그루와 숲 연못 관목 26곳도 같은 지형 승격 방식으로 옮겨 최종 18,395곳이다. 두 타일 재검사에서 기존 ID 제거 0건이었다. 진입로 너머 능선이 비어 보이는 원경 LOD도 수정했다. [같은 시점 변경 전](river-basin-world-tree-evidence/approach-before.jpg) · [변경 후](river-basin-world-tree-evidence/approach-after.jpg)
+
+세계수는 별도 랜드마크로 두고 잎 LOD 4단계에 근·원경 전용 녹색 재질을 연결했다. 세계수 계층의 파괴 컴포넌트 0개, 지형 파괴 수종은 일반 침엽수 3종임을 확인했다. 벌목 조작·저장 복원과 식생 증가에 따른 플레이 성능은 사용자 테스트 대기다. [마을과 세계수](river-basin-world-tree-evidence/village-canopy-after.jpg)
+
+### 침엽수 군락의 잎 색
+
+곧은 줄기에는 기존 짙은 녹색을 유지하고 굽은 줄기에는 올리브색, 여러 줄기에는 청록색을 조금 더했다. 지형 수목과 벌목용 액터의 LOD0~2 재질 일치를 Unity에서 검사했다. [같은 시점 변경 전](river-basin-world-tree-evidence/palette-before.jpg) · [변경 후](river-basin-world-tree-evidence/palette-after.jpg)

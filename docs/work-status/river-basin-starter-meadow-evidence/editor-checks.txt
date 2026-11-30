@@ -1,0 +1,13 @@
+﻿RiverBasin4km · 시작 마을 바깥 초지
+Unity 6000.3.21f1 Editor
+씬 변경은 Terrain/TerrainCollider의 지형 참조 네 줄이다.
+
+Terrain_3_2 지표 2825 / 초본 9104, 7362, 400, 343 / Unity 인스턴스 17209 / 해상도 512 / InstanceCountMode
+Terrain_4_2 지표 2626 / 초본 9054, 6226, 569, 393 / Unity 인스턴스 16242 / 해상도 512 / InstanceCountMode
+
+Terrain_3_2 / Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_3_2_LakesideRidge_StarterMeadow.asset / 초본 9104, 7362, 400, 343 / Collider 참조 일치 / 지형 높이·구멍·수목 원본 일치
+Terrain_4_2 / Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_4_2_StarterMeadow.asset / 초본 9054, 6226, 569, 393 / Collider 참조 일치 / 지형 높이·구멍·수목 원본 일치
+
+Terrain_3_2 / 원본 대비 초지 가중치 변경(0.01 초과) 2825칸
+Terrain_4_2 / 원본 대비 초지 가중치 변경(0.01 초과) 2626칸
+지표 가중치를 저장한 뒤 두 TerrainData 에셋의 디스크 SHA-256이 각각 바뀌었다.

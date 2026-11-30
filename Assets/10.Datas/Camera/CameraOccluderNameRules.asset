@@ -604,24 +604,68 @@ MonoBehaviour:
     isPrefix: 1
     mode: 0
     coversInterior: 1
-    note: "설산 본성의 외벽과 실내 천장 충돌."
+    note: "\uC124\uC0B0 \uBCF8\uC131\uC758 \uC678\uBCBD\uACFC \uC2E4\uB0B4 \uCC9C\uC7A5
+      \uCDA9\uB3CC."
   - namePattern: RB_DesertWaterworks
     isPrefix: 1
     mode: 0
     coversInterior: 1
-    note: "사막 취수장의 외벽과 중앙 통로 천장 충돌."
+    note: "\uC0AC\uB9C9 \uCDE8\uC218\uC7A5\uC758 \uC678\uBCBD\uACFC \uC911\uC559
+      \uD1B5\uB85C \uCC9C\uC7A5 \uCDA9\uB3CC."
   - namePattern: House_Tile_D_Walkable
     isPrefix: 0
     mode: 1
     coversInterior: 0
-    note: "외성 농가의 문턱, 계단, 실내 바닥과 측면 마루."
-  - namePattern: RB_Stonegate_Structure_
-    isPrefix: 1
+    note: "\uC678\uC131 \uB18D\uAC00\uC758 \uBB38\uD131, \uACC4\uB2E8, \uC2E4\uB0B4
+      \uBC14\uB2E5\uACFC \uCE21\uBA74 \uB9C8\uB8E8."
+  - namePattern: RB_Stonegate_Structure_CropShelter
+    isPrefix: 0
     mode: 0
     coversInterior: 1
-    note: "중앙 성채에 재제작한 실내 건축의 벽과 천장."
+    note: "외성 농막의 열린 기둥과 지붕은 자동 분류를 유지한다."
+  - namePattern: RB_Stonegate_Structure_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 1
+    note: "중앙 성채 실내 건물의 벽과 천장은 카메라를 차단한다."
+  - namePattern: KeepAccessSpandrels
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "중앙 본채 상층의 창호와 회벽을 받치는 연속 외벽."
+  - namePattern: KeepFront
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "중앙 본채 전각의 남쪽 외벽."
+  - namePattern: KeepAccessRear
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "중앙 본채 전각의 북쪽 외벽."
+  - namePattern: KeepEast
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "중앙 본채 전각의 동쪽 외벽."
+  - namePattern: KeepWest
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "중앙 본채 전각의 서쪽 외벽."
   - namePattern: RB_Stonegate_Walk_
     isPrefix: 1
     mode: 1
     coversInterior: 0
-    note: "중앙 성채 건축과 가판대의 보행면, 계단과 진입 단."
+    note: "\uC911\uC559 \uC131\uCC44 \uAC74\uCD95\uACFC \uAC00\uD310\uB300\uC758
+      \uBCF4\uD589\uBA74, \uACC4\uB2E8\uACFC \uC9C4\uC785 \uB2E8."
+  - namePattern: Dng_Wall_C1Grotto
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "C1 \uD3ED\uD3EC \uB4A4 \uB3D9\uAD74 \uB0B4\uBD80 \uC554\uBC18\uACFC \uBCF4\uD589\uBA74"
+  - namePattern: "M1 \uBB3C\uB192\uC774 \uAE30\uB465"
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "12m \uC11D\uC870 \uAD00\uCE21 \uAE30\uB465\uC758 \uC2E4\uCCB4 \uCDA9\uB3CC\uC5D0 \uCE74\uBA54\uB77C\uB97C \uB9DE\uCD98\uB2E4."

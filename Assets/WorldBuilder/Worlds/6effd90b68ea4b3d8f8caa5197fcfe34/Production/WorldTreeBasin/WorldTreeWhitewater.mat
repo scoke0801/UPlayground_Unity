@@ -34,6 +34,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AmbientFloor: 0.52
+    - _BlendWithPool: 1
     - _FlowSpeed: 0.9
     - _FoamAmount: 1.72
     - _FoamStart: 0.025

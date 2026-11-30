@@ -361,6 +361,32 @@ namespace UPlayGround.EditorTools.Tests
             Assert.That(Probe(new Vector3(10f, -1f, 0f), Vector3.down, 2f).r, Is.EqualTo(1f).Within(0.0001f));
         }
 
+        [TestCase(0, 0f)]
+        [TestCase(1, 5f)]
+        public void OpenWater_수중구간만_수역경계까지_감쇠한다(int openBody, float expected)
+        {
+            var body = Body(0, 0f, 0.2f);
+            body.Range.y = 0;
+            Bind(new[] { body }, new WaterGpuRecords.Cell[1], new WaterGpuRecords.DryVolume[1]);
+            _material.SetInt("_ProbeOpenBody", openBody);
+            Color result = Probe(Vector3.down, Vector3.forward, 12f);
+            Assert.That(result.a, Is.EqualTo(expected).Within(0.001f));
+            Assert.That(result.r, Is.EqualTo(Mathf.Exp(-0.2f * expected)).Within(0.001f));
+        }
+
+        [Test]
+        public void OpenWater_수영상자밖의_수면에서_하상까지_연속으로_감쇠한다()
+        {
+            var body = Body(0, 0f, 0.2f);
+            body.Range.y = 0;
+            Bind(new[] { body }, new WaterGpuRecords.Cell[1], new WaterGpuRecords.DryVolume[1]);
+            _material.SetInt("_ProbeOpenBody", 1);
+            _material.SetInt("_ProbeFromVisibleSurface", 1);
+            Color result = Probe(new Vector3(50f, 0f, 0f), Vector3.down, 3f);
+            Assert.That(result.a, Is.EqualTo(3f).Within(0.001f));
+            Assert.That(result.r, Is.EqualTo(Mathf.Exp(-0.6f)).Within(0.001f));
+        }
+
         [Test]
         public void Fog_공기구간과_물구간은_자기길이만_감쇠한다()
         {

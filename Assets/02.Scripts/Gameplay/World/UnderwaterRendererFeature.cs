@@ -60,6 +60,8 @@ namespace UPlayGround.Gameplay.World
 
         private static readonly int ActiveId = Shader.PropertyToID("_WaterSceneActive");
         private static readonly int SubmergedId = Shader.PropertyToID("_WaterCameraSubmerged");
+        private static readonly int OpenBodyId = Shader.PropertyToID("_WaterCameraOpenBody");
+        private static readonly int SurfaceYId = Shader.PropertyToID("_WaterCameraSurfaceY");
         private static readonly int BodiesId = Shader.PropertyToID("_WaterBodies");
         private static readonly int CellsId = Shader.PropertyToID("_WaterCells");
         private static readonly int DryId = Shader.PropertyToID("_WaterDryVolumes");
@@ -132,7 +134,7 @@ namespace UPlayGround.Gameplay.World
                     return;
                 }
                 data.Fog = FogSettings.Capture();
-                data.IsSubmerged = UnderwaterRegion.TryResolve(frameData.Get<UniversalCameraData>().camera.transform.position, out _, out _);
+                data.IsSubmerged = data.Snapshot.CameraSubmerged;
                 data.Bodies = graph.CreateBuffer(new BufferDesc(data.Snapshot.BodyCount, System.Runtime.InteropServices.Marshal.SizeOf<WaterGpuRecords.Body>()) { name = "Water Bodies" });
                 data.Cells = graph.CreateBuffer(new BufferDesc(Mathf.Max(1, data.Snapshot.CellCount), 48) { name = "Water Triangle Prisms" });
                 data.Dry = graph.CreateBuffer(new BufferDesc(Mathf.Max(1, data.Snapshot.DryCount), 32) { name = "Water Dry Volumes" });
@@ -163,6 +165,8 @@ namespace UPlayGround.Gameplay.World
                     command.SetGlobalBuffer(DryId, pass.Dry);
                     command.SetGlobalBuffer(StampsId, pass.Stamps);
                     command.SetGlobalInt(CountId, snapshot.BodyCount);
+                    command.SetGlobalInt(OpenBodyId, snapshot.CameraOpenBody);
+                    command.SetGlobalFloat(SurfaceYId, snapshot.CameraSurfaceY);
                     command.SetGlobalInt(StampCountId, snapshot.StampCount);
                     command.SetGlobalFloat(TimeId, snapshot.Time);
                     command.SetGlobalFloat(ActiveId, 1f);
@@ -244,6 +248,7 @@ namespace UPlayGround.Gameplay.World
                         for (int body = 0; body < snapshot.BodyCount; body++)
                         {
                             Mesh mesh = snapshot.Meshes[body];
+                            if (mesh == null) continue;
                             for (int submesh = 0; submesh < mesh.subMeshCount; submesh++)
                                 context.cmd.DrawMesh(mesh, snapshot.Matrices[body], snapshot.Materials[body], submesh,
                                     snapshot.SurfacePasses[body], snapshot.Properties[body]);

@@ -34,7 +34,7 @@ namespace UPlayGround.EditorTools
                 var surface = region.Surface;
                 if (surface == null || region.Profile == null || surface.surfaceMesh == null)
                 { errors.Add(region.name + ": 수면·프로필·메시 참조 누락"); continue; }
-                if (!surfaces.Add(surface)) errors.Add(region.name + ": 같은 수면에 중복 UnderwaterRegion");
+                if (!region.VisualOnly && !surfaces.Add(surface)) errors.Add(region.name + ": 같은 수면에 중복 UnderwaterRegion");
                 region.RefreshBinding();
                 Renderer renderer = region.SurfaceRenderer;
                 Material material = renderer != null ? renderer.sharedMaterial : null;
@@ -42,6 +42,7 @@ namespace UPlayGround.EditorTools
                     errors.Add(region.name + ": WaterSurfaceInfo 패스 누락");
                 else if (material.GetFloat("_ShoreFade") > 0)
                     warnings.Add(region.name + ": UV 후퇴가 있는 수면은 메시/체적 경계 일치를 별도로 확인해야 합니다.");
+                if (region.VisualOnly) continue;
                 if (Vector3.Dot(surface.surfaceMesh.transform.up, Vector3.up) < 0.9999f)
                     errors.Add(region.name + ": 회전된 로컬 수직축은 기존 CPU 높이장 샘플러 지원 밖");
                 if (region.Profile.extinction.x < 0 || region.Profile.extinction.y < 0 || region.Profile.extinction.z < 0)
@@ -58,8 +59,8 @@ namespace UPlayGround.EditorTools
                 }
                 if (region.rainExposure != null && region.rainExposure.isDataSRGB) errors.Add(region.name + ": 강수 마스크는 선형 데이터여야 합니다.");
             }
-            if (surfaces.Count > WaterGpuRecords.MaxBodies || cells > WaterGpuRecords.MaxCells || dry > WaterGpuRecords.MaxDryVolumes)
-                errors.Add($"수역 예산 초과: Body {surfaces.Count}/16, Cell {cells}/512, Dry {dry}/128");
+            if (regions.Count > WaterGpuRecords.MaxBodies || cells > WaterGpuRecords.MaxCells || dry > WaterGpuRecords.MaxDryVolumes)
+                errors.Add($"수역 예산 초과: Body {regions.Count}/{WaterGpuRecords.MaxBodies}, Cell {cells}/{WaterGpuRecords.MaxCells}, Dry {dry}/{WaterGpuRecords.MaxDryVolumes}");
             var pipeline = new SerializedObject(GraphicsSettings.currentRenderPipeline);
             int rendererIndex = pipeline.FindProperty("m_DefaultRendererIndex").intValue;
             var rendererData = pipeline.FindProperty("m_RendererDataList").GetArrayElementAtIndex(rendererIndex).objectReferenceValue as ScriptableRendererData;

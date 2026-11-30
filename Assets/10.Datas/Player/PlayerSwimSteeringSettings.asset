@@ -18,3 +18,4 @@ MonoBehaviour:
   diveStartPitch: 22
   diveStartHoldTime: 0.1
   verticalDamping: 14
+  surfaceGapGrace: 0.12

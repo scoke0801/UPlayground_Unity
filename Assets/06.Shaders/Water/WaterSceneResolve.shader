@@ -70,6 +70,21 @@ Shader "Hidden/UPlayGround/WaterSceneResolve"
             {
                 float nearest = ray.nearDistance;
                 float4 synthetic = information;
+                if (_WaterCameraOpenBody > 0 && abs(ray.direction.y) > 0.00001)
+                {
+                    float crossing = (_WaterCameraSurfaceY - ray.origin.y) / ray.direction.y;
+                    if (crossing > 0 && crossing < nearest)
+                    {
+                        float3 position = ray.origin + ray.direction * crossing;
+                        WaterBody body = _WaterBodies[_WaterCameraOpenBody - 1];
+                        if (WaterPointInVolume(body, position))
+                        {
+                            nearest = crossing;
+                            synthetic = float4(-TransformWorldToView(position).z, WaterEncodeNormal(float3(0, 1, 0)),
+                                (ray.direction.y < 0 ? 1 : -1) * _WaterCameraOpenBody);
+                        }
+                    }
+                }
                 [loop] for (uint bodyIndex = 0; bodyIndex < (uint)_WaterBodyCount; bodyIndex++)
                 {
                     WaterBody body = _WaterBodies[bodyIndex];
@@ -118,6 +133,7 @@ Shader "Hidden/UPlayGround/WaterSceneResolve"
             {
                 if (bodyIndex == WATER_NO_BODY || sky) return color;
                 WaterBody body = _WaterBodies[bodyIndex];
+                if (body.range.y == 0) return color;
                 float3 dx = ddx(position), dy = ddy(position);
                 float3 normal = normalize(cross(dx, dy));
                 float continuity = 1 - saturate(abs(length(dx) - length(dy)) / max(0.01, min(length(dx), length(dy)) * 4));
@@ -175,7 +191,7 @@ Shader "Hidden/UPlayGround/WaterSceneResolve"
                 WaterAirState air = (WaterAirState)0;
                 if (abs(surface.w) < 0.5 || surfaceDistance >= opaque.distance || surfaceDistance < 0)
                 {
-                    WaterOptics optics = WaterEvaluateMedium(ray.origin, ray.direction, 0, opaque.distance, air, !opaque.sky);
+                    WaterOptics optics = WaterEvaluateMedium(ray.origin, ray.direction, 0, opaque.distance, air, !opaque.sky, 0, WaterCameraMedium());
                     float3 scene = AddWaterCaustics(original.rgb, opaque.position, optics.endBody, opaque.sky);
                     float3 color = WaterApplyOptics(scene, optics);
                     return half4(DebugWater(color, surface, optics), original.a);
@@ -188,6 +204,10 @@ Shader "Hidden/UPlayGround/WaterSceneResolve"
                 bool above = surface.w > 0;
                 float3 normal = above ? outwardNormal : -outwardNormal;
                 float edge = saturate(distance(surfacePosition, opaque.position) / max(body.style2.z, 0.001));
+                // 물가 접촉 폭은 원래 픽셀의 하상으로 정한다. 굴절된 이웃 픽셀의 깊이를 쓰면 낮은 시점에서 둑이 잘린다.
+                float waterDepth = max(0, surfacePosition.y - opaque.position.y);
+                float shore = smoothstep(0, max(body.style2.z, 0.001), waterDepth);
+                if (above) edge *= shore;
                 float2 refractedUV = saturate(uv + TransformWorldToViewDir(normal, true).xy * body.style0.x * edge);
                 WaterRay refractedRay = BuildWaterRay(refractedUV);
                 WaterHit refracted = ReadWaterHit(refractedUV, refractedRay);
@@ -199,11 +219,13 @@ Shader "Hidden/UPlayGround/WaterSceneResolve"
                     refractedUV = uv;
                     refracted = opaque;
                 }
-                WaterOptics front = WaterEvaluateMedium(ray.origin, ray.direction, 0, surfaceDistance, air, true);
+                uint frontBody = !above && body.range.y == 0 ? bodyIndex : WaterCameraMedium();
+                WaterOptics front = WaterEvaluateMedium(ray.origin, ray.direction, 0, surfaceDistance, air, true, 0, frontBody);
                 float3 toBackground = refracted.position - surfacePosition;
                 float backgroundDistance = length(toBackground);
                 WaterOptics back = WaterEvaluateMedium(surfacePosition, toBackground / max(backgroundDistance, 0.00001),
-                    0, backgroundDistance, air, !refracted.sky, surfaceDistance);
+                    0, backgroundDistance, air, !refracted.sky, surfaceDistance, above && body.range.y == 0 ? bodyIndex : WATER_NO_BODY,
+                    above && body.authority.z > 0.5 && !refracted.sky);
                 float3 background = SAMPLE_TEXTURE2D_X_LOD(_BlitTexture, sampler_LinearClamp, refractedUV, 0).rgb;
                 background = AddWaterCaustics(background, refracted.position, back.endBody, refracted.sky);
                 float3 transmitted = WaterApplyOptics(background, back);
@@ -211,7 +233,6 @@ Shader "Hidden/UPlayGround/WaterSceneResolve"
                 Light sun = GetMainLight(TransformWorldToShadowCoord(surfacePosition));
                 float3 light = max(SampleSH(normal), body.style0.w.xxx) + sun.color * saturate(dot(normal, sun.direction)) * sun.shadowAttenuation;
                 // 광학 감쇠와 별개로 기존 재질의 수면 색/불투명도를 유지해 얕은 물도 읽히게 한다.
-                float waterDepth = max(0, surfacePosition.y - refracted.position.y);
                 float depthBlend = 1 - exp2(-waterDepth / max(body.style2.w, 0.001));
                 if (above)
                     transmitted = lerp(transmitted, lerp(body.shallow.rgb, body.deep.rgb, depthBlend) * light,
@@ -248,7 +269,6 @@ Shader "Hidden/UPlayGround/WaterSceneResolve"
                 // 지형과 만나는 끝은 원래 지면색으로 이어져 불투명한 절단선이 남지 않는다.
                 if (above)
                 {
-                    float shore = smoothstep(0, max(body.style2.z, 0.001), waterDepth);
                     float3 shoreBackground = original.rgb;
                     [branch] if (_UPGToonFogEnabled > 0.5 && shore < 1)
                         shoreBackground = ToonFogStraight(shoreBackground, EvaluateToonFog(ray.origin,

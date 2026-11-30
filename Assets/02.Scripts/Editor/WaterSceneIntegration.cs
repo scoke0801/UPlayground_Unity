@@ -34,7 +34,7 @@ namespace UPlayGround.EditorTools
             int changed = 0;
             foreach (var region in UnderwaterRegion.ActiveRegions)
             {
-                if (region == null || region.gameObject.scene != scene || region.Surface == null) continue;
+                if (region == null || region.gameObject.scene != scene || region.Surface == null || region.VisualOnly) continue;
                 region.RefreshBinding();
                 var surface = region.Surface;
                 var filter = surface.surfaceMesh;

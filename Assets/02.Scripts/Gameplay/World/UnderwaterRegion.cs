@@ -11,6 +11,16 @@ namespace UPlayGround.Gameplay.World
     {
         [SerializeField] private FootstepWaterSurface _surface;
         [SerializeField] private UnderwaterProfileSO _profile;
+        [Tooltip("큰 야외 수역은 보이는 수면과 카메라 침수 위치로 광학 구간을 정한다.")]
+        [SerializeField] private bool _openWater;
+        [Tooltip("수영 영역 밖까지 이어지는 시각 전용 수면. 연결한 수역의 파도와 광학 프로필을 공유한다.")]
+        [SerializeField] private MeshFilter _visualOnlyMesh;
+        public bool VisualOnly => _visualOnlyMesh != null;
+        internal MeshFilter RenderMesh => VisualOnly ? _visualOnlyMesh : _surface.surfaceMesh;
+        [Tooltip("별도 수면을 그리지 않는 합류부의 광학 재질.")]
+        [SerializeField] private Material _queryOnlyMaterial;
+        internal Material QueryOnlyMaterial => _queryOnlyMaterial;
+        internal bool UsesVisibleSurface => _openWater && (_surface.dryVolumes == null || _surface.dryVolumes.Length == 0);
         private static readonly List<UnderwaterRegion> Regions = new();
         private Renderer _renderer;
         private FootstepWaterSurface _boundSurface;
@@ -23,7 +33,7 @@ namespace UPlayGround.Gameplay.World
         public UnderwaterProfileSO Profile => _profile;
         public Renderer SurfaceRenderer => _renderer;
         public static IReadOnlyList<UnderwaterRegion> ActiveRegions => Regions;
-        public int PrismTriangleCount => GetPrisms()?.TriangleCount ?? 0;
+        public int PrismTriangleCount => _surface == null || UsesVisibleSurface ? 0 : GetPrisms()?.TriangleCount ?? 0;
         internal WaterPrismGeometry GetPrisms()
         {
             if (_surface == null || _surface.surfaceMesh == null) return null;
@@ -57,13 +67,14 @@ namespace UPlayGround.Gameplay.World
         /// <summary>연결 변경 때만 렌더러를 찾고 원본 머티리얼 대신 인스턴스 표식을 사용한다.</summary>
         public void RefreshBinding()
         {
-            if (_boundSurface == _surface && _renderer != null && _surface != null && _surface.surfaceMesh != null
-                && _renderer.gameObject == _surface.surfaceMesh.gameObject) return;
+            if (_queryOnlyMaterial != null) return;
+            if (_boundSurface == _surface && _renderer != null && _surface != null && RenderMesh != null
+                && _renderer.gameObject == RenderMesh.gameObject) return;
             ReleaseRenderer();
             _boundSurface = _surface;
             _prismRevision = -1;
-            if (_surface == null || _surface.surfaceMesh == null) return;
-            _renderer = _surface.surfaceMesh.GetComponent<Renderer>();
+            if (_surface == null || RenderMesh == null) return;
+            _renderer = RenderMesh.GetComponent<Renderer>();
             if (_renderer == null) return;
             _marker ??= new MaterialPropertyBlock();
             _renderer.GetPropertyBlock(_marker);
@@ -84,7 +95,7 @@ namespace UPlayGround.Gameplay.World
 
         private void OnEnable()
         {
-            if (_surface != null) _surface.RefreshMesh();
+            if (_surface != null && _surface.TriangleCount == 0) _surface.RefreshMesh();
             RefreshBinding();
             if (!Regions.Contains(this)) Regions.Add(this);
         }
@@ -106,7 +117,7 @@ namespace UPlayGround.Gameplay.World
             {
                 var region = Regions[i];
                 if (region == null || !region.isActiveAndEnabled || region._profile == null
-                    || region._surface != surface) continue;
+                    || region.VisualOnly || region._surface != surface) continue;
                 surfaceY = water.y;
                 profile = region._profile;
                 return true;

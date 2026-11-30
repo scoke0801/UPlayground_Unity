@@ -71,6 +71,7 @@ namespace UPlayGround.MovementController
         [Min(0f)] public float SwimLedgeForwardSpeed = 3.5f;
 
         private const float SwimProbeInterval = 0.05f;
+        public float SwimSurfaceGapGrace => SwimSteeringSettings != null ? SwimSteeringSettings.surfaceGapGrace : SwimProbeInterval;
         private float _nextWaterProbeTime;
         private float _swimEntryBlockedUntil;
 

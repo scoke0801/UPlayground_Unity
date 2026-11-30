@@ -23,6 +23,14 @@ StructuredBuffer<WaterCell> _WaterCells;
 StructuredBuffer<WaterDryVolume> _WaterDryVolumes;
 StructuredBuffer<WaterStamp> _WaterStamps;
 int _WaterBodyCount, _WaterStampCount;
+int _WaterCameraOpenBody;
+float _WaterCameraSurfaceY;
+
+uint WaterCameraMedium()
+{
+    if (_WaterCameraOpenBody <= 0 || GetCameraPositionWS().y >= _WaterCameraSurfaceY) return WATER_NO_BODY;
+    return (uint)_WaterCameraOpenBody - 1;
+}
 float _WaterClock, _WaterSceneActive;
 float4 _WaterAirFog, _WaterAirFogColor;
 TEXTURE2D_X_FLOAT(_WaterSurfaceInfo);
@@ -263,7 +271,7 @@ float WaterBodyHeight(WaterBody body, float2 samplePosition)
 }
 
 WaterOptics WaterEvaluateMedium(float3 origin, float3 direction, float minimum, float maximum,
-    inout WaterAirState air, bool applyAirFog, float cameraPathOffset = 0)
+    inout WaterAirState air, bool applyAirFog, float cameraPathOffset = 0, uint openBody = WATER_NO_BODY, bool fromVisibleSurface = false)
 {
     WaterOptics result;
     result.transmission = 1; result.scattering = 0; result.length = 0;
@@ -271,6 +279,19 @@ WaterOptics WaterEvaluateMedium(float3 origin, float3 direction, float minimum, 
     if (maximum <= minimum) return result;
     WaterInterval intervals[WATER_MAX_INTERVALS];
     uint count = WaterCollectIntervals(origin, direction, minimum, maximum, intervals, result.overflow);
+    // 야외 수면의 앞·뒤 구간은 실제 래스터 교차점에서 나뉜다. 수역 상자 밖은 공기로 남긴다.
+    if (openBody != WATER_NO_BODY)
+    {
+        WaterBody body = _WaterBodies[openBody];
+        float start = minimum, end = maximum;
+        float3 local = mul(body.worldToLocal, float4(origin, 1)).xyz;
+        float3 velocity = mul(body.worldToLocal, float4(direction, 0)).xyz;
+        bool hasInterval = true;
+        if (!fromVisibleSurface && body.authority.y >= 0.5)
+            hasInterval = WaterClipBox(local, velocity, body.volumeMin.xyz, body.volumeMax.xyz, start, end);
+        if (hasInterval)
+            WaterPushInterval(start, end, openBody, 0, intervals, count, result.overflow);
+    }
     float cursor = minimum;
     [loop] for (uint stepIndex = 0; stepIndex <= WATER_MAX_INTERVALS * 2; stepIndex++)
     {
@@ -389,7 +410,7 @@ float3 WaterApplyTransparent(float3 position, float3 color, float2 screenUV, out
         ray = direction * distance;
     }
     WaterAirState air = (WaterAirState)0;
-    WaterOptics optics = WaterEvaluateMedium(origin, ray / max(distance, 0.00001), 0, distance, air, true);
+    WaterOptics optics = WaterEvaluateMedium(origin, ray / max(distance, 0.00001), 0, distance, air, true, 0, WaterCameraMedium());
     waterPath = optics.length > 0.00001;
     return WaterApplyOptics(color, optics);
 }

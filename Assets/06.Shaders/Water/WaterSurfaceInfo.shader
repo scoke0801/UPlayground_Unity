@@ -36,7 +36,9 @@ Shader "Hidden/UPlayGround/WaterSurfaceInfo"
                 position.y += WaterHeightOffset(position.xz, _WaterClock, _WaterWave0, _WaterWave1);
                 output.positionCS = TransformWorldToHClip(position);
                 output.positionWS = position;
-                output.baseNormal = TransformObjectToWorldNormal(input.normalOS);
+                // 위치·UV만 저장한 지형 타일에는 월드 수면 법선을 쓴다.
+                output.baseNormal = dot(input.normalOS, input.normalOS) > 0.0001
+                    ? TransformObjectToWorldNormal(input.normalOS) : float3(0, 1, 0);
                 output.uv = input.uv;
                 return output;
             }
@@ -86,7 +88,8 @@ Shader "Hidden/UPlayGround/WaterSurfaceInfo"
             {
                 uint bodyIndex = (uint)_WaterBodyIndex - 1;
                 WaterBody body = _WaterBodies[bodyIndex];
-                if (!WaterPointInVolume(body, input.positionWS)) clip(-1);
+                // 야외 수면의 외곽은 렌더 메시가 정한다. 수영 허용 상자로 타일을 자르지 않는다.
+                if (body.authority.z < 0.5 && !WaterPointInVolume(body, input.positionWS)) clip(-1);
                 if (_ShoreFade > 0)
                 {
                     float shore = 1 - smoothstep(1 - _Recession - _ShoreFade, 1 - _Recession, length(input.uv * 2 - 1));
@@ -101,6 +104,7 @@ Shader "Hidden/UPlayGround/WaterSurfaceInfo"
                 float2 rainGradient = RainGradient(input.positionWS);
                 gradient += WaterStampGradient(input.positionWS, bodyIndex) + rainGradient;
                 float3 normal = input.baseNormal;
+                if (abs(normal.y) < 0.0001) normal = float3(0, 1, 0);
                 if (normal.y < 0) normal = -normal;
                 normal /= max(normal.y, 0.00001);
                 normal = normalize(normal + float3(-gradient.x + (smallA.x + smallB.x) * _WaveStrength,

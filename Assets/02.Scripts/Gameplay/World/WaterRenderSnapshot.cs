@@ -26,6 +26,9 @@ namespace UPlayGround.Gameplay.World
         public readonly int[] SurfacePasses = new int[MaxBodies];
         public int BodyCount, CellCount, DryCount, StampCount, RejectedCount;
         public float Time;
+        public int CameraOpenBody;
+        public float CameraSurfaceY;
+        public bool CameraSubmerged;
         private readonly MaterialPropertyBlock _fallbackProperties = new();
         private static readonly Plane[] FrustumPlanes = new Plane[6];
 
@@ -45,6 +48,7 @@ namespace UPlayGround.Gameplay.World
                 if (region == null || !region.isActiveAndEnabled || region.Surface == null
                     || !region.Surface.isActiveAndEnabled || region.Profile == null) continue;
                 if (!IsVisibleToCamera(region, camera)) continue;
+                if (region.QueryOnlyMaterial != null) return true;
                 region.RefreshBinding();
                 var renderer = region.SurfaceRenderer;
                 if (renderer != null && renderer.enabled && renderer.sharedMaterial != null
@@ -56,36 +60,50 @@ namespace UPlayGround.Gameplay.World
         public void Capture(Camera camera)
         {
             BodyCount = CellCount = DryCount = StampCount = RejectedCount = 0;
+            CameraOpenBody = 0;
+            CameraSubmerged = false;
             if (camera == null) return;
             GeometryUtility.CalculateFrustumPlanes(camera, FrustumPlanes);
             WaterContactEmitter.SampleRegistered();
             Time = FootstepWaterSurface.WaterTime;
             var regions = UnderwaterRegion.ActiveRegions;
+            FootstepWaterSurface.TryResolveSurface(camera.transform.position, out var cameraSurface, out var waterPoint);
+            CameraSurfaceY = waterPoint.y;
+            // 카메라를 포함하는 수역은 원경 수역이 예산을 채우기 전에 등록한다.
+            for (int passIndex = 0; passIndex < 2; passIndex++)
             for (int i = 0; i < regions.Count; i++)
             {
                 var region = regions[i];
                 if (region == null || !region.isActiveAndEnabled || region.Profile == null
                     || region.Surface == null || !region.Surface.isActiveAndEnabled) continue;
+                bool containsCamera = !region.VisualOnly && region.Surface == cameraSurface;
+                if (containsCamera != (passIndex == 0)) continue;
                 if (!IsVisibleToCamera(region, camera)) continue;
                 region.RefreshBinding();
                 var renderer = region.SurfaceRenderer;
                 var surface = region.Surface;
-                if (renderer == null || !renderer.enabled || surface.surfaceMesh == null) continue;
-                Material material = renderer.sharedMaterial;
+                if (region.QueryOnlyMaterial != null && !containsCamera) continue;
+                Material material = region.QueryOnlyMaterial != null ? region.QueryOnlyMaterial : renderer.sharedMaterial;
                 int pass = material != null ? material.FindPass("WaterSurfaceInfo") : -1;
                 if (pass < 0) continue;
-                var prisms = region.GetPrisms();
-                if (prisms == null) continue;
+                bool openWater = region.UsesVisibleSurface;
+                var prisms = openWater ? null : region.GetPrisms();
+                if (!openWater && prisms == null) continue;
                 int dryCount = surface.dryVolumes != null ? surface.dryVolumes.Length : 0;
-                if (BodyCount == MaxBodies || CellCount + prisms.TriangleCount > MaxCells || DryCount + dryCount > MaxDryVolumes)
+                if (BodyCount == MaxBodies || CellCount + (prisms?.TriangleCount ?? 0) > MaxCells || DryCount + dryCount > MaxDryVolumes)
                 {
                     RejectedCount++;
+                    if (renderer == null) continue;
                     renderer.GetPropertyBlock(_fallbackProperties);
                     _fallbackProperties.SetFloat("_WaterManaged", 0f);
                     renderer.SetPropertyBlock(_fallbackProperties);
                     continue;
                 }
-                CaptureBody(region, material, pass, dryCount);
+                if (containsCamera && openWater) CameraOpenBody = BodyCount + 1;
+                int previousCount = BodyCount;
+                CaptureBody(region, material, pass, dryCount, prisms);
+                if (containsCamera && BodyCount > previousCount)
+                    CameraSubmerged = camera.transform.position.y < CameraSurfaceY;
             }
             for (int i = BodyCount; i < MaxBodies; i++)
             {
@@ -100,14 +118,17 @@ namespace UPlayGround.Gameplay.World
         private static bool IsVisibleToCamera(UnderwaterRegion region, Camera camera)
         {
             var surface = region.Surface;
-            if (surface.surfaceMesh == null || (camera.cullingMask & (1 << surface.surfaceMesh.gameObject.layer)) == 0
+            if (region.RenderMesh == null || (camera.cullingMask & (1 << region.RenderMesh.gameObject.layer)) == 0
                 || (camera.scene.IsValid() && camera.scene != region.gameObject.scene)) return false;
+            if (region.QueryOnlyMaterial != null)
+                return surface.TrySampleHeight(camera.transform.position, out _);
             region.RefreshBinding();
             var renderer = region.SurfaceRenderer;
             if (renderer == null || !renderer.enabled || !renderer.gameObject.activeInHierarchy || renderer.forceRenderingOff) return false;
             Bounds bounds = renderer.bounds;
             float waveHeight = surface.dynamics != null ? surface.dynamics.MaximumDisplacement : 0f;
             bounds.Expand(Vector3.up * (waveHeight * 2f));
+            if (region.VisualOnly) return GeometryUtility.TestPlanesAABB(FrustumPlanes, bounds);
             // 수면이 화면 위로 나가도 수중 광학은 필요하므로 수면 대신 전체 체적을 검사한다.
             if (surface.useVolumeBounds)
             {
@@ -129,23 +150,23 @@ namespace UPlayGround.Gameplay.World
             return GeometryUtility.TestPlanesAABB(FrustumPlanes, bounds);
         }
 
-        private void CaptureBody(UnderwaterRegion region, Material material, int pass, int dryCount)
+        private void CaptureBody(UnderwaterRegion region, Material material, int pass, int dryCount, WaterPrismGeometry prisms)
         {
             var surface = region.Surface;
             var profile = region.Profile;
             var dynamics = surface.dynamics;
             int index = BodyCount;
             int start = CellCount;
-            var prisms = region.GetPrisms();
-            Matrix4x4 meshMatrix = surface.surfaceMesh.transform.localToWorldMatrix;
-            for (int t = 0; t < prisms.TriangleCount; t++)
+            Matrix4x4 meshMatrix = region.RenderMesh.transform.localToWorldMatrix;
+            int triangles = prisms?.TriangleCount ?? 0;
+            for (int t = 0; t < triangles; t++)
             {
                 prisms.GetTriangle(t, meshMatrix, out var a, out var b, out var c);
                 // 수직 벽은 높이장이 아니므로 체적 셀로 등록하지 않는다.
                 if (Mathf.Abs(Vector3.Cross(b - a, c - a).y) < 0.000001f) continue;
                 Cells[CellCount++] = new Cell { A = a, B = b, C = c };
             }
-            if (CellCount == start) return;
+            if (prisms != null && CellCount == start) return;
             int dryStart = DryCount;
             for (int i = 0; i < dryCount; i++)
                 DryVolumes[DryCount++] = new DryVolume { Min = surface.dryVolumes[i].min, Max = surface.dryVolumes[i].max };
@@ -171,14 +192,16 @@ namespace UPlayGround.Gameplay.World
                 // 마스크가 없는 수역에서는 비를 만들지 않는다. 실제 노출은 정보 패스에서 샘플한다.
                 Rain = dynamics != null && region.rainExposure != null ? new Vector4(dynamics.rainStrength * region.RainIntensity, dynamics.rainCellSize, dynamics.rainFrequency, 0f) : Vector4.zero,
                 Range = new Vector4(start, CellCount - start, dryStart, DryCount - dryStart),
-                Authority = new Vector4(surface.priority, surface.useVolumeBounds ? 1f : 0f, 0f, 0f),
+                Authority = new Vector4(surface.priority, !region.VisualOnly && surface.useVolumeBounds ? 1f : 0f, region.UsesVisibleSurface && region.QueryOnlyMaterial == null ? 1f : 0f, 0f),
                 Flow = new Vector4(flow.x, flow.y, flow.z, 0f)
             };
             Regions[index] = region;
-            Meshes[index] = surface.surfaceMesh.sharedMesh;
+            Meshes[index] = region.QueryOnlyMaterial != null ? null : region.RenderMesh.sharedMesh;
             Materials[index] = material;
-            Matrices[index] = surface.surfaceMesh.transform.localToWorldMatrix;
+            Matrices[index] = meshMatrix;
             SurfacePasses[index] = pass;
+            BodyCount++;
+            if (Meshes[index] == null) return;
             var properties = Properties[index];
             region.SurfaceRenderer.GetPropertyBlock(properties);
             properties.SetFloat("_WaterManaged", 1f);
@@ -191,7 +214,13 @@ namespace UPlayGround.Gameplay.World
             Bounds bounds = region.SurfaceRenderer.bounds;
             properties.SetVector("_WaterExposureRect", new Vector4(bounds.min.x, bounds.min.z,
                 1f / Mathf.Max(bounds.size.x, 0.001f), 1f / Mathf.Max(bounds.size.z, 0.001f)));
-            BodyCount++;
+        }
+
+        // 판정과 렌더 영역을 따로 등록해도 실제 수영 표면을 그리는 메시만 접촉 파문을 받는다.
+        private bool DrawsSurfaceContacts(int body, FootstepWaterSurface surface)
+        {
+            var region = Regions[body];
+            return Meshes[body] != null && region.Surface == surface && region.RenderMesh == surface.surfaceMesh;
         }
 
         private void CaptureStamps()
@@ -203,7 +232,7 @@ namespace UPlayGround.Gameplay.World
                     || Time - stamp.Time >= stamp.Surface.dynamics.rippleDuration) continue;
                 for (int body = 0; body < BodyCount; body++)
                 {
-                    if (Regions[body].Surface != stamp.Surface) continue;
+                    if (!DrawsSurfaceContacts(body, stamp.Surface)) continue;
                     Stamps[StampCount++] = new Stamp
                     {
                         PositionTime = new Vector4(stamp.Position.x, stamp.Position.y, stamp.Position.z, stamp.Time),
@@ -223,7 +252,7 @@ namespace UPlayGround.Gameplay.World
                 if (link == null || !link.isActiveAndEnabled || link.target == null || link.impact == null) continue;
                 for (int body = 0; body < BodyCount; body++)
                 {
-                    if (Regions[body].Surface != link.target || !link.target.TrySampleHeight(link.impact.position, out var position)) continue;
+                    if (!DrawsSurfaceContacts(body, link.target) || !link.target.TrySampleHeight(link.impact.position, out var position)) continue;
                     float interval = Mathf.Max(0.01f, link.impactInterval);
                     float latest = Mathf.Floor(Time / interval) * interval;
                     for (int ring = 0; ring < 3 && StampCount < Stamps.Length; ring++)

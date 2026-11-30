@@ -18,5 +18,7 @@ namespace UPlayGround.Data.Actor
         public float diveStartHoldTime = 0.1f;
         [Min(0f), Tooltip("수직 속도가 요청에 수렴하는 속도. 커질수록 상승·하강 전환과 정지가 빠르다.")]
         public float verticalDamping = 14f;
+        [Min(0f), Tooltip("지면이 없는 수면 메시 이음매에서 마지막 수위를 유지할 시간(초).")]
+        public float surfaceGapGrace = 0.12f;
     }
 }

@@ -28,6 +28,7 @@ namespace UPlayGround.State
         private readonly RaycastHit[] _ledgeHits = new RaycastHit[8];
         private GameplayTag _playingMotion;
         private float _stayTime;
+        private float _missingSurfaceTime;
         private float _surfaceY;
         private float _depth;
         private bool _wasFootIKDisabled;
@@ -71,6 +72,7 @@ namespace UPlayGround.State
         {
             base.OnEnter(fromState);
             _stayTime = 0f;
+            _missingSurfaceTime = 0f;
             _playingMotion = default;
             _isDiving = false;
             _diveElapsed = 0f;
@@ -126,10 +128,21 @@ namespace UPlayGround.State
 
             if (!playerController.TryGetWaterDepth(out float depth, out float surfaceY))
             {
-                if (HasGroundNearby()) ExitToGround();
-                else ExitToAirborne();
-                return;
+                _missingSurfaceTime += deltaTime;
+                if (HasGroundNearby())
+                {
+                    ExitToGround();
+                    return;
+                }
+                if (_missingSurfaceTime >= playerController.SwimSurfaceGapGrace)
+                {
+                    ExitToAirborne();
+                    return;
+                }
+                surfaceY = _surfaceY;
+                depth = surfaceY - motor.TransientPosition.y;
             }
+            else _missingSurfaceTime = 0f;
 
             _surfaceY = surfaceY;
             _depth = depth;

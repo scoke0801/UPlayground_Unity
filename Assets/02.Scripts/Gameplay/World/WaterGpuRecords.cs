@@ -6,7 +6,7 @@ namespace UPlayGround.Gameplay.World
     /// <summary>셰이더·업로드·GPU 회귀 검사에서 공유하는 16바이트 정렬 레코드다.</summary>
     public static class WaterGpuRecords
     {
-        public const int MaxBodies = 16;
+        public const int MaxBodies = 64;
         public const int MaxCells = 512;
         public const int MaxDryVolumes = 128;
         [StructLayout(LayoutKind.Sequential)]

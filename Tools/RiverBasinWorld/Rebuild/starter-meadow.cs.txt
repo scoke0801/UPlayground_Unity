@@ -1,0 +1,489 @@
+// 시작 마을에서 B3로 나오는 초지의 지표와 풀 군락을 저작하는 Editor 작업 파일.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+internal static class RiverBasinStarterMeadowPass
+{
+    private const string World = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+    private const string ScenePath = World + "/Preview/RiverBasin4km.unity";
+    private const string Output = "output/RiverBasinWorld/StarterMeadow";
+    private const string DetailRoot = "Assets/03.Prefabs/Environment/RiverBasinWorld/ForestWest/";
+    private static readonly string[] DetailNames = {
+        "PF_FW_MediumGrass_02_Lush_Detail", "PF_FW_SmallGrass_03_Dry_Detail",
+        "PF_FW_Silvergrass_03_Detail", "PF_FW_FlowersPatch_01_Detail"
+    };
+
+    [MenuItem("Tools/River Basin Starter Meadow/Preview")]
+    private static void Preview() => Run(false);
+
+    [MenuItem("Tools/River Basin Starter Meadow/Apply")]
+    private static void Apply() => Run(true);
+
+    [MenuItem("Tools/River Basin Starter Meadow/Verify")]
+    private static void Verify()
+    {
+        var scene = EditorSceneManager.OpenPreviewScene(ScenePath);
+        try
+        {
+            const string suffix = "_StarterMeadow.asset";
+            var checks = new List<string>();
+            foreach (var tile in scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Terrain>()))
+            {
+                var path = AssetDatabase.GetAssetPath(tile.terrainData);
+                if (!path.EndsWith(suffix, StringComparison.Ordinal))
+                    continue;
+                var original = AssetDatabase.LoadAssetAtPath<TerrainData>(path.Substring(0, path.Length - suffix.Length) + ".asset");
+                var data = tile.terrainData;
+                int w = data.alphamapWidth, h = data.alphamapHeight, changed = 0;
+                var before = original.GetAlphamaps(0, 0, w, h);
+                var after = data.GetAlphamaps(0, 0, w, h);
+                int meadow = Array.FindIndex(data.terrainLayers, l => l && l.name == "Meadow");
+                for (int z = 0; z < h; z++)
+                for (int x = 0; x < w; x++)
+                    if (Mathf.Abs(before[z, x, meadow] - after[z, x, meadow]) > 0.01f) changed++;
+                if (changed == 0)
+                    throw new InvalidOperationException("저장본에서 지표 변경이 사라졌습니다. " + tile.name);
+                checks.Add(tile.name + " / 원본 대비 초지 가중치 변경(0.01 초과) " + changed + "칸");
+            }
+            if (checks.Count != 2)
+                throw new InvalidOperationException("초지 작업 대상 지형 두 장이 필요합니다.");
+            Capture(scene, scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Terrain>()).ToArray(), "saved");
+            File.WriteAllLines(Output + "/surfaces.txt", checks);
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(scene);
+        }
+    }
+
+    [MenuItem("Tools/River Basin Starter Meadow/Save Surface")]
+    private static void SaveSurface()
+    {
+        var active = SceneManager.GetActiveScene();
+        if (active.path != ScenePath || active.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+        var preview = EditorSceneManager.OpenPreviewScene(ScenePath);
+        var painted = new Dictionary<TerrainData, float[,,]>();
+        try
+        {
+            var roots = preview.GetRootGameObjects();
+            var water = SampleWater(preview, roots);
+            var route = ReadRoute();
+            const string suffix = "_StarterMeadow.asset";
+            foreach (var tile in roots.SelectMany(r => r.GetComponentsInChildren<Terrain>()))
+            {
+                var data = tile.terrainData;
+                var path = AssetDatabase.GetAssetPath(data);
+                if (!path.EndsWith(suffix, StringComparison.Ordinal)) continue;
+                var original = AssetDatabase.LoadAssetAtPath<TerrainData>(path.Substring(0, path.Length - suffix.Length) + ".asset");
+                var alpha = original.GetAlphamaps(0, 0, data.alphamapWidth, data.alphamapHeight);
+                if (Paint(alpha, data, tile.GetPosition(), route, water) == 0)
+                    throw new InvalidOperationException("저장 대상 지표 변경 없음 " + tile.name);
+                painted.Add(data, alpha);
+            }
+            if (painted.Count != 2)
+                throw new InvalidOperationException("저장 대상 지형 두 장이 필요합니다.");
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(preview);
+        }
+        Undo.IncrementCurrentGroup();
+        int group = Undo.GetCurrentGroup();
+        Undo.SetCurrentGroupName("초지 지표 가중치 저장");
+        try
+        {
+            foreach (var entry in painted)
+            {
+                var data = entry.Key;
+                Undo.RegisterCompleteObjectUndo(data, "초지 지표");
+                Undo.RegisterCompleteObjectUndo(data.alphamapTextures, "초지 지표 텍스처");
+                SaveAlpha(data, entry.Value);
+            }
+            Undo.CollapseUndoOperations(group);
+        }
+        catch
+        {
+            Undo.RevertAllDownToGroup(group);
+            foreach (var data in painted.Keys)
+                AssetDatabase.SaveAssetIfDirty(data);
+            throw;
+        }
+        Verify();
+    }
+
+    private static void SaveAlpha(TerrainData data, float[,,] map)
+    {
+        string path = AssetDatabase.GetAssetPath(data);
+        if (data.alphamapTextures.Any(texture => AssetDatabase.GetAssetPath(texture) != path))
+            throw new InvalidOperationException("공유 지표 텍스처를 저장할 수 없습니다. " + path);
+        data.SetAlphamaps(0, 0, map);
+        data.SetBaseMapDirty();
+        foreach (var texture in data.alphamapTextures)
+            EditorUtility.SetDirty(texture);
+        EditorUtility.SetDirty(data);
+        AssetDatabase.SaveAssetIfDirty(data);
+    }
+
+    private static Vector2[] ReadRoute()
+        => File.ReadLines("Tools/RiverBasinWorld/GorgeRelief/natural-corridor-b3.csv").Skip(1)
+            .Select(line => line.Split(',').Select(n => float.Parse(n, CultureInfo.InvariantCulture)).ToArray())
+            .Select(p => new Vector2(p[0], p[1])).ToArray();
+
+    private static (MeshCollider collider, Bounds bounds)[] SampleWater(Scene scene, GameObject[] roots)
+    {
+        var surfaces = roots.Single(r => r.name == "RiverBasin 수면")
+            .GetComponentsInChildren<MeshFilter>().Where(f => f.sharedMesh)
+            .Select(f => {
+                var sample = new GameObject("수면 표본");
+                SceneManager.MoveGameObjectToScene(sample, scene);
+                sample.transform.SetParent(f.transform, false);
+                var collider = sample.AddComponent<MeshCollider>();
+                collider.sharedMesh = f.sharedMesh;
+                return (collider, f.GetComponent<Renderer>().bounds);
+            }).ToArray();
+        Physics.SyncTransforms();
+        return surfaces;
+    }
+
+    private static void Run(bool save)
+    {
+        var active = SceneManager.GetActiveScene();
+        if (active.path != ScenePath || active.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+
+        var route = ReadRoute();
+        var prefabs = DetailNames.Select(name => AssetDatabase.LoadAssetAtPath<GameObject>(DetailRoot + name + ".prefab")).ToArray();
+        if (prefabs.Any(p => !p))
+            throw new InvalidOperationException("기존 식생 프리팹을 찾을 수 없습니다.");
+
+        Directory.CreateDirectory(Output);
+        var scene = EditorSceneManager.OpenPreviewScene(ScenePath);
+        var copies = new Dictionary<string, TerrainData>();
+        var report = new List<string>();
+        try
+        {
+            var roots = scene.GetRootGameObjects();
+            var tiles = roots.SelectMany(r => r.GetComponentsInChildren<Terrain>()).ToArray();
+            var water = SampleWater(scene, roots);
+            Capture(scene, tiles, "before");
+            foreach (var tile in tiles)
+            {
+                var p = tile.GetPosition();
+                var original = tile.terrainData;
+                if (p.x >= 2350 || p.x + original.size.x <= 1800 || p.z >= 1490 || p.z + original.size.z <= 1038)
+                    continue;
+                var oldPath = AssetDatabase.GetAssetPath(original);
+                if (oldPath.EndsWith("_StarterMeadow.asset", StringComparison.Ordinal))
+                    throw new InvalidOperationException("이 지형에는 초지 작업이 이미 적용되어 있습니다.");
+                if (copies.ContainsKey(oldPath))
+                    throw new InvalidOperationException("같은 지형 원본을 여러 타일이 참조합니다.");
+                var copy = UnityEngine.Object.Instantiate(original);
+                var changed = Dress(copy, p, route, water, prefabs);
+                if (changed == null)
+                {
+                    report.Add(tile.name + " 변경 0 / " + original.detailResolution + " 해상도 / " +
+                        string.Join(", ", original.terrainLayers.Select(l => l ? l.name : "-")));
+                    UnityEngine.Object.DestroyImmediate(copy);
+                    continue;
+                }
+                copies.Add(oldPath, copy);
+                tile.terrainData = copy;
+                tile.GetComponent<TerrainCollider>().terrainData = copy;
+                tile.detailObjectDistance = Mathf.Max(tile.detailObjectDistance, 75);
+                tile.Flush();
+                report.Add(tile.name + " " + changed);
+            }
+            if (copies.Count == 0)
+                throw new InvalidOperationException("적용 대상으로 확인된 지형이 없습니다.");
+            Capture(scene, tiles, "after");
+            File.WriteAllLines(Output + "/counts.txt", report);
+
+            if (save)
+                Save(active, copies);
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(scene);
+            foreach (var data in copies.Values.Where(d => !EditorUtility.IsPersistent(d)))
+                UnityEngine.Object.DestroyImmediate(data);
+        }
+    }
+
+    private static string Dress(TerrainData data, Vector3 origin, Vector2[] route,
+        (MeshCollider collider, Bounds bounds)[] water, GameObject[] prefabs)
+    {
+        var tileLayers = data.terrainLayers;
+        int meadow = Array.FindIndex(tileLayers, l => l && l.name == "Meadow");
+        int rock = Array.FindIndex(tileLayers, l => l && (l.name == "WeatheredRock" || l.name == "Rock"));
+        int forest = Array.FindIndex(tileLayers, l => l && l.name == "Forest");
+        if (meadow < 0 || rock < 0 || forest < 0)
+            return null;
+        if (data.detailResolution == 0)
+        {
+            data.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
+            data.SetDetailResolution(512, 16);
+        }
+        var size = data.size;
+        var detail = data.detailPrototypes.ToList();
+        var indices = new int[prefabs.Length];
+        var grass = new int[prefabs.Length][,];
+        var occupiedPatches = new HashSet<Vector3Int>();
+        for (int i = 0; i < prefabs.Length; i++)
+        {
+            indices[i] = detail.FindIndex(d => d.prototype == prefabs[i]);
+            if (indices[i] >= 0)
+            {
+                grass[i] = data.GetDetailLayer(0, 0, data.detailWidth, data.detailHeight, indices[i]);
+                continue;
+            }
+            indices[i] = detail.Count;
+            grass[i] = new int[data.detailHeight, data.detailWidth];
+            detail.Add(new DetailPrototype {
+                prototype = prefabs[i], usePrototypeMesh = true, useInstancing = true,
+                renderMode = DetailRenderMode.VertexLit,
+                minWidth = i == 2 ? 0.36f : 0.55f, maxWidth = i == 2 ? 0.65f : 0.92f,
+                minHeight = i == 2 ? 0.32f : 0.48f, maxHeight = i == 2 ? 0.60f : 0.85f,
+                healthyColor = Color.white, dryColor = Color.white, positionJitter = 0.9f,
+                density = 1, useDensityScaling = true, alignToGround = 0.6f
+            });
+        }
+
+        int w = data.alphamapWidth, h = data.alphamapHeight;
+        var alpha = data.GetAlphamaps(0, 0, w, h);
+        var counts = new int[prefabs.Length];
+        for (int z = 0; z < data.detailHeight; z++)
+        for (int x = 0; x < data.detailWidth; x++)
+        {
+            float u = (x + 0.5f) / data.detailWidth, v = (z + 0.5f) / data.detailHeight;
+            float px = origin.x + u * size.x, pz = origin.z + v * size.z;
+            float mask = Mask(px, pz, origin.y + data.GetInterpolatedHeight(u, v), route, water);
+            if (mask <= 0) continue;
+            float slope = data.GetSteepness(u, v);
+            float baseGrass = alpha[Mathf.Min((int)(v * h), h - 1), Mathf.Min((int)(u * w), w - 1), meadow];
+            if (baseGrass < 0.52f || slope > 29f) continue;
+            float patch = Noise(px, pz, 0.041f, 50f);
+            float turf = 0.76f * Noise(px, pz, 0.18f, 12f) + 0.24f * Noise(px, pz, 0.47f, 34f);
+            int type = slope > 16f || patch < 0.40f ? 1 : patch > 0.71f && turf > 0.60f ? 2 : turf > 0.75f ? 3 : 0;
+            float density = mask * Mathf.SmoothStep(0.02f, 0.88f, Mathf.InverseLerp(0.30f, 0.70f, turf));
+            if (Hash(px, pz) >= density || grass[type][z, x] > 0) continue;
+            grass[type][z, x] = 1;
+            counts[type]++;
+            occupiedPatches.Add(new Vector3Int(x / data.detailResolutionPerPatch, z / data.detailResolutionPerPatch, type));
+        }
+        int painted = Paint(alpha, data, origin, route, water);
+        if (painted == 0 && counts.Sum() == 0) return null;
+        if (painted > 0) data.SetAlphamaps(0, 0, alpha);
+        if (counts.Sum() > 0)
+        {
+            data.detailPrototypes = detail.ToArray();
+            for (int i = 0; i < indices.Length; i++)
+                data.SetDetailLayer(0, 0, indices[i], grass[i]);
+            data.RefreshPrototypes();
+            int instances = occupiedPatches.Sum(p => data.ComputeDetailInstanceTransforms(p.x, p.y, indices[p.z], 1, out _).Length);
+            if (instances == 0)
+                throw new InvalidOperationException("Unity가 초본 인스턴스를 생성하지 못했습니다.");
+            return "지표 " + painted + " / 초본 " + string.Join(", ", counts) + " / Unity 인스턴스 " + instances +
+                " / 해상도 " + data.detailResolution + " / " + data.detailScatterMode;
+        }
+        return "지표 " + painted + " / 초본 0";
+    }
+
+    private static int Paint(float[,,] alpha, TerrainData data, Vector3 origin, Vector2[] route,
+        (MeshCollider collider, Bounds bounds)[] water)
+    {
+        var layers = data.terrainLayers;
+        int meadow = Array.FindIndex(layers, l => l && l.name == "Meadow");
+        int rock = Array.FindIndex(layers, l => l && (l.name == "WeatheredRock" || l.name == "Rock"));
+        int forest = Array.FindIndex(layers, l => l && l.name == "Forest");
+        int w = data.alphamapWidth, h = data.alphamapHeight, painted = 0;
+        var size = data.size;
+        for (int z = 0; z < h; z++)
+        for (int x = 0; x < w; x++)
+        {
+            float u = (x + 0.5f) / w, v = (z + 0.5f) / h;
+            float px = origin.x + u * size.x, pz = origin.z + v * size.z;
+            float mask = Mask(px, pz, origin.y + data.GetInterpolatedHeight(u, v), route, water);
+            if (mask <= 0 || alpha[z, x, meadow] < 0.52f) continue;
+            float slope = data.GetSteepness(u, v);
+            float broad = Noise(px, pz, 0.022f, 29f);
+            float grain = Noise(px, pz, 0.091f, 61f);
+            float stone = mask * 0.34f * Mathf.InverseLerp(12, 35, slope + (grain - 0.5f) * 14f);
+            float ground = mask * 0.66f * Mathf.InverseLerp(0.31f, 0.72f, broad);
+            float weight = Mathf.Min(1, alpha[z, x, meadow] / Mathf.Max(0.001f, stone + ground));
+            stone *= weight;
+            ground *= weight;
+            if (stone + ground < 0.015f) continue;
+            alpha[z, x, meadow] -= stone + ground;
+            alpha[z, x, rock] += stone;
+            alpha[z, x, forest] += ground;
+            painted++;
+        }
+        return painted;
+    }
+
+    private static float Mask(float x, float z, float y, Vector2[] route, (MeshCollider collider, Bounds bounds)[] water)
+    {
+        if (x < 1800 || x >= 2350 || z < 1038 || z >= 1490) return 0;
+        var p = new Vector2(x, z);
+        float road = float.MaxValue;
+        for (int i = 1; i < route.Length; i++)
+        {
+            var delta = route[i] - route[i - 1];
+            var t = Mathf.Clamp01(Vector2.Dot(p - route[i - 1], delta) / delta.sqrMagnitude);
+            road = Mathf.Min(road, (p - route[i - 1] - t * delta).sqrMagnitude);
+        }
+        road = Mathf.Sqrt(road);
+        if (road < 10 || road > 108) return 0;
+        foreach (var surface in water)
+        {
+            var b = surface.bounds;
+            if (x < b.min.x || x > b.max.x || z < b.min.z || z > b.max.z || y > b.max.y + 2)
+                continue;
+            var ray = new Ray(new Vector3(x, b.max.y + 2, z), Vector3.down);
+            if (surface.collider.Raycast(ray, out var hit, b.max.y - b.min.y + 3) && hit.point.y > y - 1)
+                return 0;
+        }
+        float fade = Mathf.Min(x - 1800, 2350 - x, z - 1038, 1490 - z);
+        return Mathf.SmoothStep(0, 1, fade / 32) *
+            Mathf.SmoothStep(0, 1, Mathf.InverseLerp(10, 20, road)) *
+            (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(79, 108, road)));
+    }
+
+    private static float Noise(float x, float z, float frequency, float seed)
+        => Mathf.PerlinNoise(x * frequency + seed, z * frequency + seed * 0.67f);
+
+    private static float Hash(float x, float z)
+    {
+        uint n = (uint)(x * 16) * 374761393u + (uint)(z * 16) * 668265263u;
+        n = (n ^ (n >> 13)) * 1274126177u;
+        return (n & 0xFFFFFF) / 16777216f;
+    }
+
+    private static void Capture(Scene scene, Terrain[] tiles, string label)
+    {
+        var obj = new GameObject("초지 검수 카메라");
+        SceneManager.MoveGameObjectToScene(obj, scene);
+        var camera = obj.AddComponent<Camera>();
+        camera.enabled = false;
+        camera.scene = scene;
+        camera.cameraType = CameraType.Game;
+        camera.nearClipPlane = 0.1f;
+        camera.farClipPlane = 1700;
+        camera.fieldOfView = 56;
+        var poses = new[] {
+            new Vector4(2253, 1062, 2.4f, 322), new Vector4(2110, 1213, 2.4f, 305),
+            new Vector4(2310, 1030, 150, 313), new Vector4(2158, 1220, 1.7f, 305)
+        };
+        var previous = RenderTexture.active;
+        var target = RenderTexture.GetTemporary(1050, 590, 24);
+        var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+        try
+        {
+            camera.targetTexture = target;
+            for (int i = 0; i < poses.Length; i++)
+            {
+                var p = poses[i];
+                var tile = tiles.First(t => p.x >= t.GetPosition().x && p.x < t.GetPosition().x + t.terrainData.size.x &&
+                    p.y >= t.GetPosition().z && p.y < t.GetPosition().z + t.terrainData.size.z);
+                var point = new Vector3(p.x, 0, p.y);
+                point.y = tile.SampleHeight(point) + tile.GetPosition().y + p.z;
+                camera.transform.SetPositionAndRotation(point, Quaternion.Euler(i == 2 ? 38 : 3, p.w, 0));
+                camera.Render();
+                RenderTexture.active = target;
+                pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                pixels.Apply();
+                File.WriteAllBytes(Output + "/" + label + "-" + i + ".jpg", pixels.EncodeToJPG(90));
+            }
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            camera.targetTexture = null;
+            RenderTexture.ReleaseTemporary(target);
+            UnityEngine.Object.DestroyImmediate(pixels);
+            UnityEngine.Object.DestroyImmediate(obj);
+        }
+    }
+
+    private static void Save(Scene scene, Dictionary<string, TerrainData> copies)
+    {
+        var tiles = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Terrain>())
+            .Where(t => copies.ContainsKey(AssetDatabase.GetAssetPath(t.terrainData))).ToArray();
+        var paths = tiles.Select(t => AssetDatabase.GetAssetPath(t.terrainData)).ToArray();
+        var collider = tiles.Select(t => t.GetComponent<TerrainCollider>()).ToArray();
+        if (tiles.Length != copies.Count || tiles.Where((t, i) => !collider[i] || collider[i].terrainData != t.terrainData).Any())
+            throw new InvalidOperationException("열린 씬의 지형과 충돌 원본이 프리뷰와 다릅니다.");
+        File.Copy(ScenePath, Output + "/pre-apply.unity", true);
+        for (int i = 0; i < tiles.Length; i++)
+        {
+            var data = copies[paths[i]];
+            var path = AssetDatabase.GenerateUniqueAssetPath(World + "/Production/Terrain/" + Path.GetFileNameWithoutExtension(paths[i]) + "_StarterMeadow.asset");
+            var alpha = data.GetAlphamaps(0, 0, data.alphamapWidth, data.alphamapHeight);
+            AssetDatabase.CreateAsset(data, path);
+            SaveAlpha(data, alpha);
+        }
+        Undo.IncrementCurrentGroup();
+        int group = Undo.GetCurrentGroup();
+        Undo.SetCurrentGroupName("시작 마을 바깥 초지 식생");
+        try
+        {
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                Undo.RecordObjects(new UnityEngine.Object[] { tiles[i], collider[i] }, "초지 지형 연결");
+                tiles[i].terrainData = copies[paths[i]];
+                collider[i].terrainData = copies[paths[i]];
+                tiles[i].detailObjectDistance = Mathf.Max(tiles[i].detailObjectDistance, 75);
+                tiles[i].Flush();
+            }
+            if (!EditorSceneManager.SaveScene(scene))
+                throw new InvalidOperationException("RiverBasin4km 씬 저장에 실패했습니다.");
+            Undo.CollapseUndoOperations(group);
+        }
+        catch
+        {
+            Undo.RevertAllDownToGroup(group);
+            throw;
+        }
+        var reopened = EditorSceneManager.OpenPreviewScene(ScenePath);
+        try
+        {
+            var savedTiles = reopened.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Terrain>()).ToArray();
+            var results = new List<string>();
+            for (int i = 0; i < tiles.Length; i++)
+            {
+                var original = AssetDatabase.LoadAssetAtPath<TerrainData>(paths[i]);
+                var tile = savedTiles.Single(t => t.name == tiles[i].name);
+                var data = tile.terrainData;
+                if (data != copies[paths[i]] || tile.GetComponent<TerrainCollider>().terrainData != data ||
+                    original.size != data.size || !original.treeInstances.SequenceEqual(data.treeInstances) ||
+                    !original.GetHeights(0, 0, original.heightmapResolution, original.heightmapResolution).Cast<float>()
+                        .SequenceEqual(data.GetHeights(0, 0, data.heightmapResolution, data.heightmapResolution).Cast<float>()) ||
+                    !original.GetHoles(0, 0, original.holesResolution, original.holesResolution).Cast<bool>()
+                        .SequenceEqual(data.GetHoles(0, 0, data.holesResolution, data.holesResolution).Cast<bool>()))
+                    throw new InvalidOperationException("저장 지형의 참조, 높이, 구멍 또는 수목 원본 불일치 " + tile.name);
+                var counts = DetailNames.Select(name => {
+                    int index = Array.FindIndex(data.detailPrototypes, p => p.prototype && p.prototype.name == name);
+                    return data.GetDetailLayer(0, 0, data.detailWidth, data.detailHeight, index).Cast<int>().Sum();
+                }).ToArray();
+                if (counts.Sum() == 0)
+                    throw new InvalidOperationException("저장 뒤 초본 데이터 없음 " + tile.name);
+                results.Add(tile.name + " / " + AssetDatabase.GetAssetPath(data) + " / 초본 " + string.Join(", ", counts) +
+                    " / Collider 참조 일치 / 지형 높이·구멍·수목 원본 일치");
+            }
+            Capture(reopened, savedTiles, "saved");
+            File.WriteAllLines(Output + "/saved.txt", results);
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(reopened);
+        }
+    }
+}

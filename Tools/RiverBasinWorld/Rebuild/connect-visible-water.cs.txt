@@ -1,0 +1,29 @@
+// RiverBasin4km의 야외 수면을 같은 광학 경로에 연결한다. 수영 판정은 기존 컴포넌트가 계속 소유한다.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km" || scene.isDirty || Application.isPlaying)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+var source = GameObject.Find("RiverBasin 수면/Water_1_2").GetComponent<UPlayGround.Gameplay.World.UnderwaterRegion>();
+var renderers = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<MeshRenderer>(true)).ToArray();
+var regions = renderers.Where(r => r.sharedMaterial && r.sharedMaterial.shader.name == "UPlayGround/Environment/Lake Water" && !r.GetComponent<UPlayGround.Gameplay.World.UnderwaterRegion>()).ToArray();
+var falls = renderers.Where(r => r.sharedMaterial && r.sharedMaterial.shader.name == "UPlayGround/Environment/Lake Wide Fall").Select(r => r.sharedMaterial).Distinct().ToArray();
+if (regions.Any(r => !r.GetComponent<MeshFilter>()) || falls.Any(m => !m.HasProperty("_BlendWithPool")))
+    throw new InvalidOperationException("수면 메시와 낙수 셰이더를 확인하세요.");
+foreach (var r in regions)
+{
+    var region = Undo.AddComponent<UPlayGround.Gameplay.World.UnderwaterRegion>(r.gameObject);
+    var data = new SerializedObject(region);
+    data.FindProperty("_visualOnlyMesh").objectReferenceValue = r.GetComponent<MeshFilter>();
+    data.FindProperty("_openWater").boolValue = true;
+    data.ApplyModifiedProperties();
+    region.Bind(source.Surface, source.Profile);
+    EditorUtility.SetDirty(region);
+}
+foreach (var mat in falls)
+{
+    mat.SetFloat("_BlendWithPool", 1f);
+    EditorUtility.SetDirty(mat);
+    AssetDatabase.SaveAssetIfDirty(mat);
+}
+if (regions.Length > 0 && !UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
+    throw new InvalidOperationException("수면 연결 씬 저장 실패");
+return "시각 전용 수면 " + regions.Length + ", 폭포 재질 " + falls.Length;

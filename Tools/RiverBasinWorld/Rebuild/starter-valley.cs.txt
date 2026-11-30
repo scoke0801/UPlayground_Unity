@@ -1,0 +1,667 @@
+// 시작 마을부터 B3 접근부까지 조감용 지표와 수목 군락을 함께 저작한다.
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UPlayGround.Components;
+using Object = UnityEngine.Object;
+
+internal static class RiverBasinStarterValley
+{
+    private const string World = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+    private const string ScenePath = World + "/Preview/RiverBasin4km.unity";
+    private const string DryPath = World + "/Production/Layers/StarterDryMeadow.terrainlayer";
+    private const int WaterStep = 6;
+
+    private sealed class Area
+    {
+        public string Suffix, GroupName;
+        public int MinX, MaxX, MinZ, MaxZ;
+        public Vector4[] Dry, Groves;
+        public int[] GroveSizes;
+        public bool Expanded;
+        public string Output => "output/RiverBasinWorld/" + Suffix;
+    }
+
+    // 왼쪽 능선 아래, 우측 하안단구, 길 사이 빈터의 넓이와 방향을 각각 잡는다.
+    private static readonly Vector4[] DryFields = {
+        new Vector4(2110, 1005, 154, 57), new Vector4(2040, 1140, 135, 60),
+        new Vector4(2295, 1105, 82, 123), new Vector4(2432, 1172, 134, 83),
+        new Vector4(2150, 1345, 131, 96), new Vector4(1845, 1475, 78, 55)
+    };
+    private static readonly Vector4[] Groves = {
+        new Vector4(2159, 921, 55, 27), new Vector4(2104, 1020, 57, 28),
+        new Vector4(2067, 1133, 74, 38), new Vector4(1969, 1229, 52, 34),
+        new Vector4(1872, 1337, 49, 27), new Vector4(1827, 1450, 62, 33),
+        new Vector4(2405, 1004, 49, 24), new Vector4(2479, 1159, 53, 27),
+        new Vector4(2360, 1242, 66, 30), new Vector4(2276, 1350, 46, 27),
+        new Vector4(2156, 1452, 64, 29)
+    };
+    private static readonly Area Valley = new Area {
+        Suffix = "StarterValley", GroupName = "RiverBasin · 시작 골짜기 수목 군락",
+        MinX = 1710, MaxX = 2740, MinZ = 825, MaxZ = 1550,
+        Dry = DryFields, Groves = Groves, GroveSizes = new[] { 18, 15, 24, 17, 14, 13, 13, 20, 22, 16, 12 }
+    };
+    private static readonly Area Marked = new Area {
+        Suffix = "MarkedFields", GroupName = "RiverBasin · 외곽 평원 수목 군락",
+        MinX = 930, MaxX = 3330, MinZ = 790, MaxZ = 2250, Expanded = true,
+        Dry = new[] {
+            new Vector4(1070, 1420, 120, 87), new Vector4(1280, 1190, 140, 97),
+            new Vector4(1525, 1145, 173, 116), new Vector4(1670, 1048, 128, 95),
+            new Vector4(1815, 1135, 130, 91), new Vector4(1910, 1742, 119, 112),
+            new Vector4(2075, 1925, 148, 118), new Vector4(2265, 1795, 185, 96),
+            new Vector4(2515, 1530, 175, 87), new Vector4(2695, 1690, 165, 91),
+            new Vector4(2840, 1505, 153, 98), new Vector4(3085, 1500, 184, 115),
+            new Vector4(1930, 1574, 100, 60), new Vector4(2082, 1504, 101, 67)
+        },
+        Groves = new[] {
+            new Vector4(1113, 1390, 63, 26), new Vector4(1228, 1340, 69, 33),
+            new Vector4(1362, 1229, 61, 39), new Vector4(1469, 1340, 65, 29),
+            new Vector4(1537, 1066, 76, 40), new Vector4(1690, 1038, 69, 29),
+            new Vector4(1738, 1168, 69, 33), new Vector4(1795, 1311, 70, 28),
+            new Vector4(1930, 1991, 64, 30), new Vector4(1910, 1750, 64, 40),
+            new Vector4(2079, 1869, 76, 30), new Vector4(2176, 1632, 64, 35),
+            new Vector4(2303, 1920, 75, 34), new Vector4(2368, 1690, 67, 28),
+            new Vector4(2520, 1650, 80, 34), new Vector4(2620, 1454, 74, 33),
+            new Vector4(2732, 1545, 64, 31), new Vector4(2860, 1418, 79, 29),
+            new Vector4(2970, 1560, 59, 35), new Vector4(3080, 1435, 70, 32),
+            new Vector4(1908, 1580, 57, 29), new Vector4(2082, 1510, 69, 25)
+        },
+        GroveSizes = new[] { 13, 13, 15, 11, 17, 13, 12, 10, 11, 14, 15, 12, 13, 12, 16, 13, 12, 13, 11, 12, 13, 13 }
+    };
+    private static readonly Vector4[] MarkedAreas = {
+        new Vector4(1260, 1300, 330, 221), new Vector4(1640, 1115, 335, 270),
+        new Vector4(1905, 1795, 260, 415), new Vector4(2360, 1790, 515, 340),
+        new Vector4(2860, 1545, 449, 282), new Vector4(3100, 1480, 230, 223)
+    };
+    private static readonly Vector4[] PriorValley = {
+        new Vector4(2200, 1190, 377, 341), new Vector4(2320, 978, 267, 155)
+    };
+    private static readonly Vector4[] Castle = { new Vector4(2314, 2122, 218, 148) };
+
+    private sealed class Patch
+    {
+        public string Original;
+        public TerrainLayer[] Layers;
+        public float[,,] Map;
+        public string Name;
+        public int Pixels;
+        public TerrainData Copy;
+    }
+
+    [MenuItem("Tools/River Basin Starter Valley/Preview")]
+    private static void Preview() => Run(Valley, false);
+
+    [MenuItem("Tools/River Basin Starter Valley/Apply")]
+    private static void Apply() => Run(Valley, true);
+
+    [MenuItem("Tools/River Basin Marked Fields/Preview")]
+    private static void PreviewMarked() => Run(Marked, false);
+
+    [MenuItem("Tools/River Basin Marked Fields/Apply")]
+    private static void ApplyMarked() => Run(Marked, true);
+
+    private static void Run(Area area, bool save)
+    {
+        var active = SceneManager.GetActiveScene();
+        if (active.path != ScenePath || active.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+        var storedDry = AssetDatabase.LoadAssetAtPath<TerrainLayer>(DryPath);
+        if (active.GetRootGameObjects().Any(r => r.name == area.GroupName) || (!area.Expanded && storedDry))
+            throw new InvalidOperationException("시작 골짜기 작업이 이미 반영됐습니다.");
+        if (area.Expanded && !storedDry)
+            throw new InvalidOperationException("시작 골짜기 지표 레이어가 필요합니다.");
+        Directory.CreateDirectory(area.Output);
+        var scene = EditorSceneManager.OpenPreviewScene(ScenePath);
+        var dry = storedDry;
+        if (!dry)
+        {
+            dry = Object.Instantiate(AssetDatabase.LoadAssetAtPath<TerrainLayer>(World + "/Production/Layers/Meadow.terrainlayer"));
+            dry.name = "StarterDryMeadow";
+            dry.diffuseRemapMin = new Vector4(0.145f, 0.075f, 0.021f, 0);
+            dry.diffuseRemapMax = new Vector4(0.67f, 0.48f, 0.28f, 1);
+        }
+        var patches = new List<Patch>();
+        try
+        {
+            var roots = scene.GetRootGameObjects();
+            var tiles = Tiles(scene);
+            var camera = SceneView.lastActiveSceneView?.camera;
+            var viewPos = camera ? camera.transform.position : Vector3.zero;
+            var viewRot = camera ? camera.transform.eulerAngles : Vector3.zero;
+            var viewFov = camera ? camera.fieldOfView : 60;
+            Capture(area, scene, tiles, "before", viewPos, viewRot, viewFov);
+            var path = ReadPath(area);
+            var shore = ShoreDistance(area, scene, roots, tiles);
+            var roads = area.Expanded ? RoadColliders(scene, roots) : Array.Empty<(MeshCollider, Bounds)>();
+            foreach (var tile in tiles)
+            {
+                var patch = Paint(area, tile, dry, path, shore, roads);
+                if (patch == null) continue;
+                patches.Add(patch);
+                patch.Copy = Object.Instantiate(tile.terrainData);
+                SetSurface(patch.Copy, patch);
+                tile.terrainData = patch.Copy;
+                tile.GetComponent<TerrainCollider>().terrainData = patch.Copy;
+                tile.Flush();
+            }
+            GameObject treeRoot = null;
+            SceneEntityId.EditorInitializeNewIds(() => treeRoot = Populate(area, scene, tiles, roots, path, shore, roads));
+            var counts = treeRoot.transform.Cast<Transform>().Select(g => g.childCount).ToArray();
+            if (patches.Count < 3 || counts.Sum() < 40)
+                throw new InvalidOperationException("조감에서 읽힐 지표 또는 수목 군락 수가 부족합니다.");
+            Capture(area, scene, tiles, "after", viewPos, viewRot, viewFov);
+            File.WriteAllLines(area.Output + "/preview.txt", patches.Select(p => $"{p.Name} / 지표 {p.Pixels}칸")
+                .Concat(new[] { "군락별 수목 " + string.Join(", ", counts), $"원래 Scene 뷰 {viewPos} / {viewRot} / FOV {viewFov}" }));
+            if (save)
+                Save(area, active, patches, treeRoot, dry, viewPos, viewRot, viewFov);
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(scene);
+            foreach (var patch in patches)
+                if (patch.Copy) Object.DestroyImmediate(patch.Copy);
+            if (!EditorUtility.IsPersistent(dry)) Object.DestroyImmediate(dry);
+        }
+    }
+
+    private static Terrain[] Tiles(Scene scene)
+        => scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Terrain>()).ToArray();
+
+    private static Vector2[][] ReadPath(Area area)
+    {
+        var main = File.ReadLines("Tools/RiverBasinWorld/GorgeRelief/natural-corridor-b3.csv").Skip(1)
+            .Select(s => s.Split(',').Select(p => float.Parse(p, CultureInfo.InvariantCulture)).ToArray())
+            .Select(p => new Vector2(p[0], p[1])).ToArray();
+        var paths = new List<Vector2[]> { main, new[] {
+            new Vector2(2319, 971), new Vector2(2340, 963), new Vector2(2368, 968),
+            new Vector2(2407, 1001), new Vector2(2456, 1079), new Vector2(2472, 1069)
+        }};
+        if (area.Expanded)
+        {
+            paths.Add(new[] { new Vector2(1654, 1532), new Vector2(1622, 1620), new Vector2(1614, 1730),
+                new Vector2(1740, 1860), new Vector2(1896, 1990), new Vector2(2080, 2100), new Vector2(2300, 2116) });
+            paths.Add(new[] { new Vector2(1030, 1612), new Vector2(1098, 1438), new Vector2(1188, 1330),
+                new Vector2(1246, 1276), new Vector2(1348, 1210), new Vector2(1500, 1184),
+                new Vector2(1672, 1114), new Vector2(1818, 1000), new Vector2(2060, 804) });
+            paths.Add(new[] { new Vector2(1935, 1985), new Vector2(2150, 1910), new Vector2(2440, 1940),
+                new Vector2(2720, 1880), new Vector2(3020, 1870), new Vector2(3320, 1970) });
+        }
+        return paths.ToArray();
+    }
+
+    private static float RouteDistance(Vector2 point, Vector2[][] routes)
+    {
+        float best = float.MaxValue;
+        foreach (var route in routes)
+        for (int i = 1; i < route.Length; i++)
+        {
+            var dir = route[i] - route[i - 1];
+            var offset = point - route[i - 1];
+            best = Mathf.Min(best, (offset - dir * Mathf.Clamp01(Vector2.Dot(offset, dir) / dir.sqrMagnitude)).sqrMagnitude);
+        }
+        return Mathf.Sqrt(best);
+    }
+
+    private static Terrain At(Terrain[] tiles, float x, float z) => tiles.FirstOrDefault(t => {
+        var o = t.GetPosition();
+        return x >= o.x && z >= o.z && x < o.x + t.terrainData.size.x && z < o.z + t.terrainData.size.z;
+    });
+
+    private static float[,] ShoreDistance(Area area, Scene scene, GameObject[] roots, Terrain[] tiles)
+    {
+        var samples = roots.Single(r => r.name == "RiverBasin 수면").GetComponentsInChildren<MeshFilter>()
+            .Where(f => f.sharedMesh && f.TryGetComponent<Renderer>(out _)).Select(f => {
+                var obj = new GameObject("수면 표본");
+                SceneManager.MoveGameObjectToScene(obj, scene);
+                obj.transform.SetParent(f.transform, false);
+                var collider = obj.AddComponent<MeshCollider>();
+                collider.sharedMesh = f.sharedMesh;
+                return (collider, bounds: f.GetComponent<Renderer>().bounds);
+            }).Where(p => p.bounds.max.x >= area.MinX && p.bounds.min.x <= area.MaxX && p.bounds.max.z >= area.MinZ && p.bounds.min.z <= area.MaxZ).ToArray();
+        Physics.SyncTransforms();
+        var d = new float[(area.MaxZ - area.MinZ) / WaterStep + 2, (area.MaxX - area.MinX) / WaterStep + 2];
+        int n = 0;
+        for (int iz = 0; iz < d.GetLength(0); iz++)
+        for (int ix = 0; ix < d.GetLength(1); ix++)
+        {
+            float x = area.MinX + ix * WaterStep, z = area.MinZ + iz * WaterStep;
+            d[iz, ix] = 999;
+            var tile = At(tiles, x, z);
+            if (!tile) continue;
+            float ground = tile.GetPosition().y + tile.SampleHeight(new Vector3(x, 0, z));
+            foreach (var (collider, b) in samples)
+            {
+                if (x < b.min.x || x > b.max.x || z < b.min.z || z > b.max.z || ground > b.max.y + 0.2f)
+                    continue;
+                if (!collider.Raycast(new Ray(new Vector3(x, b.max.y + 2, z), Vector3.down), out var hit, b.size.y + 3) ||
+                    hit.point.y < ground - 0.2f) continue;
+                d[iz, ix] = 0;
+                n++;
+                break;
+            }
+        }
+        if (n < 25) throw new InvalidOperationException("골짜기 수역 표본이 부족합니다.");
+        for (int direction = 1; direction >= -1; direction -= 2)
+        for (int z = direction > 0 ? 0 : d.GetLength(0) - 1; z >= 0 && z < d.GetLength(0); z += direction)
+        for (int x = direction > 0 ? 0 : d.GetLength(1) - 1; x >= 0 && x < d.GetLength(1); x += direction)
+        {
+            int row = z - direction, col = x - direction;
+            if (col >= 0 && col < d.GetLength(1)) d[z, x] = Mathf.Min(d[z, x], d[z, col] + WaterStep);
+            if (row < 0 || row >= d.GetLength(0)) continue;
+            d[z, x] = Mathf.Min(d[z, x], d[row, x] + WaterStep);
+            for (int dx = -1; dx <= 1; dx += 2)
+                if (x + dx >= 0 && x + dx < d.GetLength(1)) d[z, x] = Mathf.Min(d[z, x], d[row, x + dx] + WaterStep * 1.4142f);
+        }
+        return d;
+    }
+
+    private static float WaterDistance(Area area, float[,] d, float x, float z)
+    {
+        float u = (x - area.MinX) / WaterStep, v = (z - area.MinZ) / WaterStep;
+        int ix = Mathf.Clamp((int)u, 0, d.GetLength(1) - 2), iz = Mathf.Clamp((int)v, 0, d.GetLength(0) - 2);
+        return Mathf.Lerp(Mathf.Lerp(d[iz, ix], d[iz, ix + 1], u - ix), Mathf.Lerp(d[iz + 1, ix], d[iz + 1, ix + 1], u - ix), v - iz);
+    }
+
+    private static (MeshCollider collider, Bounds bounds)[] RoadColliders(Scene scene, GameObject[] roots)
+    {
+        var roads = roots.SelectMany(root => root.GetComponentsInChildren<MeshFilter>()).Where(f =>
+            f.sharedMesh && f.TryGetComponent<MeshRenderer>(out var r) && r.enabled &&
+            (f.name.StartsWith("WB_P04_Road", StringComparison.Ordinal) ||
+             f.sharedMesh.name.IndexOf("RoadSurface", StringComparison.OrdinalIgnoreCase) >= 0 ||
+             f.sharedMesh.name.IndexOf("TrailSurface", StringComparison.OrdinalIgnoreCase) >= 0)).Select(f => {
+                var obj = new GameObject("노면 표본");
+                SceneManager.MoveGameObjectToScene(obj, scene);
+                obj.transform.SetParent(f.transform, false);
+                var c = obj.AddComponent<MeshCollider>();
+                c.sharedMesh = f.sharedMesh;
+                return (c, f.GetComponent<MeshRenderer>().bounds);
+            }).ToArray();
+        Physics.SyncTransforms();
+        return roads;
+    }
+
+    private static bool HitsRoad((MeshCollider collider, Bounds bounds)[] roads, float x, float z, float radius)
+    {
+        foreach (var (collider, b) in roads)
+        {
+            if (x < b.min.x - radius || x > b.max.x + radius || z < b.min.z - radius || z > b.max.z + radius) continue;
+            var origin = new Vector3(x, b.max.y + 2, z);
+            if (collider.Raycast(new Ray(origin, Vector3.down), out _, b.size.y + 3)) return true;
+            if (radius > 0)
+                for (int axis = 0; axis < 8; axis++)
+                {
+                    float angle = axis * (Mathf.PI / 4);
+                    var offset = new Vector3(Mathf.Cos(angle) * radius, 0, Mathf.Sin(angle) * radius);
+                    if (collider.Raycast(new Ray(origin + offset, Vector3.down), out _, b.size.y + 3)) return true;
+                }
+        }
+        return false;
+    }
+
+    private static float Ease(float a, float b, float x)
+        => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a, b, x));
+
+    private static float Footprint(Vector4[] shapes, float x, float z)
+    {
+        float best = 0;
+        foreach (var c in shapes)
+        {
+            float dz = z - c.y;
+            float u = (x - c.x + 0.35f * dz) / c.z, v = dz / c.w;
+            best = Mathf.Max(best, 1 - Ease(0.22f, 1.1f, u * u + v * v));
+        }
+        return best;
+    }
+
+    private static float Coverage(Area area, float x, float z)
+    {
+        if (!area.Expanded) return 1;
+        float castle = 1 - Footprint(Castle, x, z);
+        float feather = (Mathf.PerlinNoise(x * 0.012f + 27, z * 0.012f + 3) - 0.5f) * 45;
+        return Footprint(MarkedAreas, x + feather, z - feather) *
+            (1 - Footprint(PriorValley, x, z) * 0.97f) * castle;
+    }
+
+    private static Patch Paint(Area area, Terrain tile, TerrainLayer dry, Vector2[][] path, float[,] shore,
+        (MeshCollider collider, Bounds bounds)[] roads)
+    {
+        var data = tile.terrainData;
+        var o = tile.GetPosition();
+        var size = data.size;
+        if (o.x >= area.MaxX || o.x + size.x <= area.MinX || o.z >= area.MaxZ || o.z + size.z <= area.MinZ) return null;
+        var layers = data.terrainLayers;
+        int meadow = Array.FindIndex(layers, l => l && l.name == "Meadow");
+        int forest = Array.FindIndex(layers, l => l && l.name == "Forest");
+        int bank = Array.FindIndex(layers, l => l && l.name == "Shore");
+        int rock = Array.FindIndex(layers, l => l && l.name == "Rock");
+        if (meadow < 0 || forest < 0 || bank < 0 || rock < 0) return null;
+        int width = data.alphamapWidth, height = data.alphamapHeight;
+        var original = data.GetAlphamaps(0, 0, width, height);
+        int dryLayer = Array.IndexOf(layers, dry);
+        var targetLayers = dryLayer >= 0 ? layers : layers.Concat(new[] { dry }).ToArray();
+        if (dryLayer < 0) dryLayer = layers.Length;
+        var map = new float[height, width, targetLayers.Length];
+        int safety = 0;
+        for (int iz = 0; iz < height; iz++)
+        for (int ix = 0; ix < width; ix++)
+        {
+            for (int l = 0; l < layers.Length; l++) map[iz, ix, l] = original[iz, ix, l];
+            float u = (ix + 0.5f) / width, v = (iz + 0.5f) / height;
+            float x = o.x + u * size.x, z = o.z + v * size.z;
+            if (x < area.MinX || x >= area.MaxX || z < area.MinZ || z >= area.MaxZ || map[iz, ix, meadow] < 0.23f) continue;
+            float coverage = Coverage(area, x, z);
+            if (coverage < 0.025f) continue;
+            var point = new Vector2(x, z);
+            float road = RouteDistance(point, path);
+            if (road <= 9 || (point - new Vector2(2321, 965)).sqrMagnitude < 58 * 58 || HitsRoad(roads, x, z, 0)) continue;
+            float water = WaterDistance(area, shore, x, z);
+            if (water < 3) continue;
+            float boundary = Mathf.Min(Mathf.Min(x - area.MinX, area.MaxX - x), Mathf.Min(z - area.MinZ, area.MaxZ - z));
+            float mask = Ease(0, 55, boundary) * Ease(9, 24, road) * coverage;
+            float broad = Mathf.PerlinNoise(x * 0.014f + 7, z * 0.014f + 11);
+            float grain = Mathf.PerlinNoise(x * 0.044f + 26, z * 0.044f);
+            float wz = z + (broad - 0.5f) * 54;
+            float wx = x + (grain - 0.5f) * 34;
+            float slope = data.GetSteepness(u, v);
+            float moisture = (1 - Ease(12, 47, water + (broad - 0.5f) * 13));
+            float litter = Footprint(area.Groves, wx, wz) * (0.63f + 0.28f * grain);
+            float dryWeight = Footprint(area.Dry, wx, wz) * (0.70f + 0.22f * broad) * (1 - moisture);
+            if (area.Expanded)
+            {
+                litter *= 1.15f;
+                dryWeight *= 1.25f;
+            }
+            float stone = Ease(17, 44, slope + (grain - 0.5f) * 12) * 0.87f;
+            float shoreWeight = (1 - Ease(5, 16, water + (grain - 0.5f) * 5)) * 0.73f;
+            float total = dryWeight + litter + stone + moisture * 0.42f + shoreWeight;
+            if (total * mask < 0.025f) continue;
+            float scale = map[iz, ix, meadow] * mask / Mathf.Max(1, total);
+            map[iz, ix, meadow] -= total * scale;
+            map[iz, ix, dryLayer] += dryWeight * scale;
+            map[iz, ix, forest] += (litter + moisture * 0.42f) * scale;
+            map[iz, ix, bank] += shoreWeight * scale;
+            map[iz, ix, rock] += stone * scale;
+            safety++;
+        }
+        if (safety == 0) return null;
+        return new Patch {
+            Original = AssetDatabase.GetAssetPath(data), Name = tile.name,
+            Layers = targetLayers, Map = map, Pixels = safety
+        };
+    }
+
+    private static void SetSurface(TerrainData data, Patch patch)
+    {
+        data.terrainLayers = patch.Layers;
+        data.SetAlphamaps(0, 0, patch.Map);
+        data.SetBaseMapDirty();
+    }
+
+    private static GameObject Populate(Area area, Scene scene, Terrain[] tiles, GameObject[] roots, Vector2[][] path, float[,] shore,
+        (MeshCollider collider, Bounds bounds)[] roads)
+    {
+        const string prefabs = "Assets/03.Prefabs/Environment/ReactiveTrees/RiverBasinTerrain/PF_Reactive_Osmanthus";
+        var keys = new[] { "Green", "02Green", "03Green", "02Gold", "03Copper", "Gold" };
+        var trees = keys.Select(k => AssetDatabase.LoadAssetAtPath<GameObject>(prefabs + k + ".prefab")).ToArray();
+        if (trees.Any(t => !t)) throw new InvalidOperationException("기존 수목 프리팹을 찾지 못했습니다.");
+        var contacts = roots.SelectMany(r => r.GetComponentsInChildren<Collider>())
+            .Where(c => c.enabled && !c.isTrigger && !(c is TerrainCollider))
+            .Select(c => c.bounds).Where(b => b.min.x <= area.MaxX && b.max.x >= area.MinX && b.min.z <= area.MaxZ && b.max.z >= area.MinZ &&
+                b.size.x < 85 && b.size.z < 85).ToArray();
+        var existing = roots.SelectMany(r => r.GetComponentsInChildren<LODGroup>()).Where(l => l.name.IndexOf("Osmanthus", StringComparison.OrdinalIgnoreCase) >= 0)
+            .Select(l => new Vector2(l.transform.position.x, l.transform.position.z)).ToList();
+        foreach (var tile in tiles)
+        {
+            var o = tile.GetPosition();
+            var size = tile.terrainData.size;
+            if (o.x >= area.MaxX || o.x + size.x <= area.MinX || o.z >= area.MaxZ || o.z + size.z <= area.MinZ) continue;
+            existing.AddRange(tile.terrainData.treeInstances.Select(i => new Vector2(o.x + i.position.x * size.x, o.z + i.position.z * size.z)));
+        }
+        var root = new GameObject(area.GroupName);
+        SceneManager.MoveGameObjectToScene(root, scene);
+        var random = new System.Random(area.Expanded ? 24937 : 78135);
+        for (int g = 0; g < area.Groves.Length; g++)
+        {
+            var c = area.Groves[g];
+            var grove = new GameObject((g < (area.Expanded ? 8 : 6) ? "서쪽 수로와 능선 " : "강 건너 구릉과 하안단구 ") + (g + 1));
+            SceneManager.MoveGameObjectToScene(grove, scene);
+            grove.transform.SetParent(root.transform, false);
+            int target = area.GroveSizes[g];
+            for (int i = 0; i < 180 && grove.transform.childCount < target; i++)
+            {
+                float angle = (float)random.NextDouble() * 2 * Mathf.PI;
+                float radius = Mathf.Sqrt((float)random.NextDouble());
+                float dz = radius * Mathf.Sin(angle) * c.w;
+                float x = c.x + radius * Mathf.Cos(angle) * c.z - 0.35f * dz;
+                float z = c.y + dz;
+                var p = new Vector2(x, z);
+                if (x < area.MinX || x >= area.MaxX || z < area.MinZ || z >= area.MaxZ || RouteDistance(p, path) < 24 ||
+                    Coverage(area, x, z) < 0.28f ||
+                    (p - new Vector2(2321, 965)).sqrMagnitude < 105 * 105 || WaterDistance(area, shore, x, z) < 13 ||
+                    existing.Any(old => (old - p).sqrMagnitude < 8.5f * 8.5f)) continue;
+                var tile = At(tiles, x, z);
+                if (!tile) continue;
+                var origin = tile.GetPosition();
+                var size = tile.terrainData.size;
+                float slope = tile.terrainData.GetSteepness((x - origin.x) / size.x, (z - origin.z) / size.z);
+                if (slope > 24 || HitsRoad(roads, x, z, 8)) continue;
+                float y = origin.y + tile.SampleHeight(new Vector3(x, 0, z));
+                if (contacts.Any(b => x >= b.min.x - 2.5f && x <= b.max.x + 2.5f && z >= b.min.z - 2.5f &&
+                    z <= b.max.z + 2.5f && y + 2 >= b.min.y && y - 1 <= b.max.y)) continue;
+                bool bank = WaterDistance(area, shore, x, z) < 85;
+                int type = (area.Expanded ? bank : g >= 6) || random.NextDouble() < 0.72 ? random.Next(0, 3) : random.Next(3, 6);
+                var obj = (GameObject)PrefabUtility.InstantiatePrefab(trees[type], grove.transform);
+                float scale = Mathf.Lerp(0.68f, area.Expanded ? 1.30f : 1.18f, (float)random.NextDouble());
+                obj.transform.SetPositionAndRotation(new Vector3(x, y - 0.10f, z), Quaternion.Euler(0, random.Next(360), 0));
+                obj.transform.localScale *= scale;
+                ExtendCanopyLod(obj);
+                existing.Add(p);
+            }
+        }
+        return root;
+    }
+
+    private static void ExtendCanopyLod(GameObject tree)
+    {
+        // 원경에서 사라지는 임포스터 대신 기존 최저 메시 LOD를 사용한다.
+        var lod = tree.GetComponentsInChildren<LODGroup>().First(g => g.enabled);
+        var levels = lod.GetLODs();
+        var low = levels.Reverse().Select(l => l.renderers.Where(r => r && r.enabled &&
+            r.TryGetComponent<MeshFilter>(out var filter) && filter.sharedMesh &&
+            r.sharedMaterials.All(m => m && m.shader && m.shader.name.IndexOf("impostor", StringComparison.OrdinalIgnoreCase) < 0) &&
+            r.name.IndexOf("impostor", StringComparison.OrdinalIgnoreCase) < 0).ToArray()).First(r => r.Length > 0);
+        levels[levels.Length - 1] = new LOD(0.004f, low);
+        lod.SetLODs(levels);
+    }
+
+    private static void Capture(Area area, Scene scene, Terrain[] tiles, string label, Vector3 viewPos, Vector3 viewRot, float viewFov)
+    {
+        var obj = new GameObject("시작 골짜기 검수 카메라");
+        SceneManager.MoveGameObjectToScene(obj, scene);
+        var camera = obj.AddComponent<Camera>();
+        camera.enabled = false;
+        camera.scene = scene;
+        camera.nearClipPlane = 0.2f;
+        camera.farClipPlane = 4200;
+        var target = RenderTexture.GetTemporary(1440, 760, 24);
+        var pixels = new Texture2D(target.width, target.height, TextureFormat.RGB24, false);
+        var previous = RenderTexture.active;
+        try
+        {
+            camera.targetTexture = target;
+            void Shot(string name, Vector3 p, Quaternion r, float fov)
+            {
+                camera.fieldOfView = fov;
+                camera.transform.SetPositionAndRotation(p, r);
+                camera.Render();
+                RenderTexture.active = target;
+                pixels.ReadPixels(new Rect(0, 0, target.width, target.height), 0, 0);
+                pixels.Apply();
+                File.WriteAllBytes(area.Output + "/" + label + "-" + name + ".jpg", pixels.EncodeToJPG(91));
+            }
+            if (viewPos.x > 1200 && viewPos.x < 3200 && viewPos.z > 300 && viewPos.z < 1850)
+                Shot("scene-view", viewPos, Quaternion.Euler(viewRot), viewFov);
+            var eye = new Vector3(2435, 288, 690);
+            Shot("overview", eye, Quaternion.LookRotation(new Vector3(2190, 35, 1270) - eye), 54);
+            var low = new Vector3(2246, 0, 1070);
+            var tile = At(tiles, low.x, low.z);
+            low.y = tile.SampleHeight(low) + tile.GetPosition().y + 2.2f;
+            Shot("ground", low, Quaternion.Euler(3, 320, 0), 58);
+            if (area.Expanded)
+            {
+                var west = new Vector3(1528, 0, 1174);
+                var east = new Vector3(2505, 0, 1707);
+                foreach (var point in new[] { west, east })
+                {
+                    var terrain = At(tiles, point.x, point.z);
+                    var ground = point + Vector3.up * (terrain.SampleHeight(point) + terrain.GetPosition().y + 2.2f);
+                    Shot(point == west ? "west-ground" : "east-ground", ground,
+                        Quaternion.Euler(2, point == west ? 195 : 145, 0), 58);
+                }
+            }
+        }
+        finally
+        {
+            RenderTexture.active = previous;
+            camera.targetTexture = null;
+            RenderTexture.ReleaseTemporary(target);
+            Object.DestroyImmediate(pixels);
+            Object.DestroyImmediate(obj);
+        }
+    }
+
+    private static void Save(Area area, Scene scene, List<Patch> patches, GameObject prototypeRoot, TerrainLayer dry,
+        Vector3 viewPos, Vector3 viewRot, float viewFov)
+    {
+        var activeTiles = Tiles(scene);
+        var targets = patches.Select(p => activeTiles.Single(t => t.name == p.Name && AssetDatabase.GetAssetPath(t.terrainData) == p.Original)).ToArray();
+        if (targets.Any(t => !t.TryGetComponent<TerrainCollider>(out var c) || c.terrainData != t.terrainData))
+            throw new InvalidOperationException("열린 씬의 지형과 Collider 참조가 일치하지 않습니다.");
+        File.Copy(ScenePath, area.Output + "/pre-apply.unity");
+        if (!EditorUtility.IsPersistent(dry))
+        {
+            AssetDatabase.CreateAsset(dry, DryPath);
+            AssetDatabase.SaveAssetIfDirty(dry);
+        }
+        var saved = new TerrainData[patches.Count];
+        for (int i = 0; i < patches.Count; i++)
+        {
+            var p = patches[i];
+            var path = World + "/Production/Terrain/" + p.Name + "_" + area.Suffix + ".asset";
+            if (!AssetDatabase.CopyAsset(p.Original, path)) throw new InvalidOperationException("파생 지형 복제 실패 " + path);
+            var data = AssetDatabase.LoadAssetAtPath<TerrainData>(path);
+            if (data.alphamapTextures.Any(t => AssetDatabase.GetAssetPath(t) != path))
+                throw new InvalidOperationException("공유 지표 텍스처가 연결되었습니다. " + path);
+            SetSurface(data, p);
+            foreach (var texture in data.alphamapTextures) EditorUtility.SetDirty(texture);
+            EditorUtility.SetDirty(data);
+            AssetDatabase.SaveAssetIfDirty(data);
+            saved[i] = data;
+        }
+        Undo.IncrementCurrentGroup();
+        int group = Undo.GetCurrentGroup();
+        Undo.SetCurrentGroupName("시작 골짜기 지표와 군락");
+        try
+        {
+            for (int i = 0; i < targets.Length; i++)
+            {
+                var t = targets[i];
+                var c = t.GetComponent<TerrainCollider>();
+                Undo.RecordObjects(new Object[] { t, c }, "시작 골짜기 지형 연결");
+                t.terrainData = saved[i];
+                c.terrainData = saved[i];
+                t.Flush();
+            }
+            var root = new GameObject(area.GroupName);
+            SceneManager.MoveGameObjectToScene(root, scene);
+            Undo.RegisterCreatedObjectUndo(root, "시작 골짜기 수목 군락");
+            SceneEntityId.EditorInitializeNewIds(() =>
+            {
+                foreach (Transform grove in prototypeRoot.transform)
+                {
+                    var unit = new GameObject(grove.name);
+                    unit.transform.SetParent(root.transform, false);
+                    foreach (Transform item in grove)
+                    {
+                        var prefab = PrefabUtility.GetCorrespondingObjectFromSource(item.gameObject);
+                        var placed = (GameObject)PrefabUtility.InstantiatePrefab(prefab, unit.transform);
+                        placed.transform.SetPositionAndRotation(item.position, item.rotation);
+                        placed.transform.localScale = item.localScale;
+                        ExtendCanopyLod(placed);
+                        foreach (var lod in placed.GetComponentsInChildren<LODGroup>())
+                            PrefabUtility.RecordPrefabInstancePropertyModifications(lod);
+                    }
+                }
+            });
+            if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("시작 골짜기 씬 저장 실패");
+            Undo.CollapseUndoOperations(group);
+        }
+        catch
+        {
+            Undo.RevertAllDownToGroup(group);
+            throw;
+        }
+        var check = EditorSceneManager.OpenPreviewScene(ScenePath);
+        try
+        {
+            var tiles = Tiles(check);
+            var result = new List<string>();
+            for (int i = 0; i < patches.Count; i++)
+            {
+                var p = patches[i];
+                var t = tiles.Single(tile => tile.name == p.Name);
+                var data = t.terrainData;
+                var original = AssetDatabase.LoadAssetAtPath<TerrainData>(p.Original);
+                if (data != saved[i] || t.GetComponent<TerrainCollider>().terrainData != data ||
+                    !data.treeInstances.SequenceEqual(original.treeInstances) || data.detailResolution != original.detailResolution ||
+                    !data.GetHeights(0, 0, data.heightmapResolution, data.heightmapResolution).Cast<float>()
+                        .SequenceEqual(original.GetHeights(0, 0, original.heightmapResolution, original.heightmapResolution).Cast<float>()) ||
+                    !data.GetHoles(0, 0, data.holesResolution, data.holesResolution).Cast<bool>()
+                        .SequenceEqual(original.GetHoles(0, 0, original.holesResolution, original.holesResolution).Cast<bool>()))
+                    throw new InvalidOperationException("기존 지형 데이터와 저장본이 일치하지 않습니다. " + p.Name);
+                for (int detail = 0; detail < original.detailPrototypes.Length; detail++)
+                    if (data.detailPrototypes[detail].prototype != original.detailPrototypes[detail].prototype ||
+                        !data.GetDetailLayer(0, 0, data.detailWidth, data.detailHeight, detail).Cast<int>()
+                            .SequenceEqual(original.GetDetailLayer(0, 0, original.detailWidth, original.detailHeight, detail).Cast<int>()))
+                        throw new InvalidOperationException("기존 근접 초본이 변경됐습니다. " + p.Name);
+                var alpha = data.GetAlphamaps(0, 0, data.alphamapWidth, data.alphamapHeight);
+                int last = alpha.GetLength(2) - 1, ink = 0;
+                int dryIndex = Array.IndexOf(data.terrainLayers, dry);
+                if (dryIndex < 0) throw new InvalidOperationException("마른 초지 레이어가 저장되지 않았습니다.");
+                float delta = 0;
+                for (int z = 0; z < alpha.GetLength(0); z++)
+                for (int x = 0; x < alpha.GetLength(1); x++)
+                {
+                    if (alpha[z, x, dryIndex] > 0.01f) ink++;
+                    for (int layer = 0; layer <= last; layer++)
+                        delta = Mathf.Max(delta, Mathf.Abs(alpha[z, x, layer] - p.Map[z, x, layer]));
+                }
+                if (delta > 0.035f)
+                    throw new InvalidOperationException("저장본 지표 레이어 불일치 " + p.Name);
+                result.Add($"{p.Name} / 지표 {p.Pixels}칸 / 마른 초지 {ink}칸 / 지표 오차 {delta:F4} / 높이·구멍·근접 초본·기존 수목·Collider 일치");
+            }
+            var root = check.GetRootGameObjects().Single(g => g.name == area.GroupName);
+            int count = root.transform.Cast<Transform>().Sum(g => g.childCount);
+            if (count != prototypeRoot.transform.Cast<Transform>().Sum(g => g.childCount))
+                throw new InvalidOperationException("저장본 수목 배치 수 불일치");
+            var ids = root.GetComponentsInChildren<SceneEntityId>(true).Select(i => i.Guid).ToArray();
+            var others = new HashSet<string>(check.GetRootGameObjects().Where(r => r != root)
+                .SelectMany(r => r.GetComponentsInChildren<SceneEntityId>(true)).Select(i => i.Guid));
+            if (ids.Length < count || ids.Any(string.IsNullOrEmpty) || ids.Distinct().Count() != ids.Length || ids.Any(others.Contains))
+                throw new InvalidOperationException("새 수목 영속 ID 누락 또는 충돌");
+            result.Add($"수목 {count}그루 / 영속 ID {ids.Length}개 중복·누락 0");
+            Capture(area, check, tiles, "saved", viewPos, viewRot, viewFov);
+            File.WriteAllLines(area.Output + "/saved.txt", result);
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(check);
+        }
+    }
+}

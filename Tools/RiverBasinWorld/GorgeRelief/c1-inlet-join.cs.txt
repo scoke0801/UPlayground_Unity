@@ -1,0 +1,193 @@
+// C1 상류와 B1 합류 전의 물길을 이어 편집한다. APPLY=false는 기존 접합과 실측값만 확인한다.
+const bool apply=APPLY;
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+var root=scene.GetRootGameObjects().Single(g=>g.name=="B3 협곡").transform;
+var main=scene.GetRootGameObjects().Single(g=>g.name=="RiverBasin 수면").transform;
+var tile=Terrain.activeTerrains.Single(t=>t.gameObject.scene==scene && t.name=="Terrain_3_3");
+var data=tile.terrainData;
+if(data.name!="Terrain_3_3_C1SwimGrotto" || root.Find("C1 상류 합류 수영 구간"))
+    throw new InvalidOperationException("C1 기본 하상과 적용 여부를 확인하세요.");
+var surface=root.Find("단계 수면/수면 구간 1").GetComponent<UPlayGround.Components.FootstepWaterSurface>();
+var profile=surface.GetComponent<UPlayGround.Gameplay.World.UnderwaterRegion>().Profile;
+var sourceFilters=new[]{main.Find("Water_3_3").GetComponent<MeshFilter>(),main.Find("Shore_0_0_Surface").GetComponent<MeshFilter>()};
+var bridge=GameObject.Find("WorldBuilder Water").GetComponentsInChildren<MeshFilter>()
+    .Where(f=>f.GetComponent<MeshRenderer>() && f.GetComponent<MeshRenderer>().enabled).ToArray();
+var refStart=new Vector3(1722,0,1728);
+var flow=new Vector3(86,0,68).normalized;
+var normal=Vector3.Cross(flow,Vector3.up);
+Func<Vector3,float> station=p=>Vector3.Dot(p-refStart,flow);
+Func<Vector3,float> lateral=p=>Vector3.Dot(p-refStart,normal);
+Func<float,float,float,float> smooth=(x,a,b)=>Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(a,b,x));
+Func<float,float,float> offset=(s,q)=>{
+    float w=smooth(s,2f,19f)*(1f-smooth(s,60f,78f));
+    float side=smooth(Mathf.Abs(q),4f,15f)*(1f-smooth(Mathf.Abs(q),21f,29f));
+    return Mathf.Sign(q)*1.1f*w*side*(.86f+.14f*Mathf.Sin(s*.11f));
+};
+Func<Vector3,Vector3> expand=p=>p+normal*offset(station(p),lateral(p));
+var copied=new List<Tuple<MeshFilter,Vector3[]>>();
+var bands=Enumerable.Range(0,15).Select(_=>new List<Vector3[]>()).ToArray();
+var triangles=new List<Vector3[]>();
+int bridgeChanges=0;
+foreach(var f in sourceFilters.Concat(bridge))
+{
+    var m=f.sharedMesh;
+    var ls=m.vertices;
+    var ws=ls.Select(v=>f.transform.TransformPoint(v)).ToArray();
+    var expanded=ws.Select(expand).ToArray();
+    int changes=expanded.Where((v,i)=>(v-ws[i]).sqrMagnitude>.000001f).Count();
+    if(sourceFilters.Contains(f) && changes>0)
+        copied.Add(Tuple.Create(f,expanded.Select(p=>f.transform.InverseTransformPoint(p)).ToArray()));
+    if(bridge.Contains(f)) bridgeChanges+=changes;
+    var ix=m.triangles;
+    for(int i=0;i<ix.Length;i+=3)
+    {
+        var tri=new[]{expanded[ix[i]],expanded[ix[i+1]],expanded[ix[i+2]]};
+        var s=tri.Select(station).ToArray();
+        var q=tri.Select(lateral).ToArray();
+        if(s.Max()<-.5f || s.Min()>111f || q.Max()<-27f || q.Min()>27f) continue;
+        triangles.Add(tri);
+        for(int j=Mathf.Clamp(Mathf.FloorToInt((s.Min()+1f)/8f),0,bands.Length-1);
+            j<=Mathf.Clamp(Mathf.FloorToInt((s.Max()+1f)/8f),0,bands.Length-1);j++) bands[j].Add(tri);
+    }
+}
+if(bridgeChanges!=0 || copied.Count==0)
+    throw new InvalidOperationException("B1 교량 수면까지 수정될 수 있습니다. "+bridgeChanges);
+Func<Vector3,float> water=p=>{
+    float y=float.NegativeInfinity;
+    foreach(var tri in bands[Mathf.Clamp(Mathf.FloorToInt((station(p)+1f)/8f),0,bands.Length-1)])
+    {
+        var a=tri[0];var b=tri[1]-a;var c=tri[2]-a;var d=p-a;
+        float det=b.x*c.z-b.z*c.x;
+        if(Mathf.Abs(det)<1e-5f) continue;
+        float u=(d.x*c.z-d.z*c.x)/det,v=(b.x*d.z-b.z*d.x)/det;
+        if(u>=-1e-5f && v>=-1e-5f && u+v<=1.00001f) y=Mathf.Max(y,a.y+u*b.y+v*c.y);
+    }
+    return y;
+};
+Func<Vector3,float> ground=p=>tile.SampleHeight(p)+tile.transform.position.y;
+const int x0=163,z0=168,xCount=144,zCount=118;
+var heights=data.GetHeights(x0,z0,xCount,zCount);
+int carved=0;
+for(int z=0;z<zCount;z++)
+for(int x=0;x<xCount;x++)
+{
+    var p=tile.transform.position+new Vector3(x0+x,0,z0+z);
+    float s=station(p),q=lateral(p);
+    if(s<=0f||s>=108f||Mathf.Abs(q)>=29f) continue;
+    var h=water(p);
+    if(float.IsNegativeInfinity(h)) continue;
+    var from=p;
+    for(int i=0;i<4;i++) from=p-normal*offset(s,lateral(from));
+    float original=ground(p);
+    float widened=ground(from);
+    float shape=smooth(s,0f,22f)*(1f-smooth(s,65f,80f));
+    float channel=(1f-smooth(Mathf.Abs(q-.6f),4.25f,12.5f))*shape;
+    float target=4.45f+Mathf.Sin(s*.072f)*.3f;
+    float next=Mathf.Lerp(widened,Mathf.Min(widened,h-target),channel);
+    if(Mathf.Abs(next-original)<.012f) continue;
+    heights[z,x]=(next-tile.transform.position.y)/data.size.y;
+    carved++;
+}
+if(carved<800 || carved>5200) throw new InvalidOperationException("합류부 하상 편집 범위 "+carved);
+
+// 시각 삼각형을 그대로 잘라 숨은 수영 높이장으로 연결한다.
+Func<List<Vector3>,Func<Vector3,float>,float,bool,List<Vector3>> clip=(poly,axis,limit,above)=>{
+    var result=new List<Vector3>();
+    for(int i=0;i<poly.Count;i++)
+    {
+        var a=poly[i];var b=poly[(i+1)%poly.Count];
+        float da=axis(a)-limit,db=axis(b)-limit;
+        bool inA=above?da>=0:da<=0,inB=above?db>=0:db<=0;
+        if(inA) result.Add(a);
+        if(inA!=inB) result.Add(Vector3.LerpUnclamped(a,b,da/(da-db)));
+    }
+    return result;
+};
+var verts=new List<Vector3>();
+var ixOut=new List<int>();
+foreach(var tri in triangles)
+{
+    var poly=clip(clip(clip(clip(tri.ToList(),station,-.35f,true),station,110f,false),lateral,-24f,true),lateral,24f,false);
+    for(int i=1;i+1<poly.Count;i++)
+    {
+        var a=poly[0];var b=poly[i];var c=poly[i+1];
+        var n=Vector3.Cross(b-a,c-a);
+        if(Mathf.Abs(n.y)<1e-5f) continue;
+        int k=verts.Count;verts.Add(a);verts.Add(b);verts.Add(c);
+        ixOut.AddRange(n.y>0f?new[]{k,k+1,k+2}:new[]{k,k+2,k+1});
+    }
+}
+for(int i=0;i<=110;i++)
+    if(float.IsNegativeInfinity(water(refStart+flow*i)))
+        throw new InvalidOperationException("합류 수면 중심선 단절 "+i);
+string report="시각 수면 "+copied.Count+"개 / 하상 "+carved+" 정점 / 중심선 111개 연속 / 수영 삼각형 "+ixOut.Count/3;
+if(!apply) return report;
+var folder=AssetDatabase.GetAssetPath(data).Replace("/"+data.name+".asset","");
+var created=new List<string>();
+Action<Mesh> save=mesh=>{
+    string path=folder+"/"+mesh.name+".asset";
+    if(AssetDatabase.LoadMainAssetAtPath(path)) throw new InvalidOperationException(path+" 이미 존재");
+    AssetDatabase.CreateAsset(mesh,path);created.Add(path);
+};
+Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("C1 상류와 본류 합류 수영");
+try
+{
+    Undo.RegisterCompleteObjectUndo(data,"C1 합류 하상");
+    data.SetHeights(x0,z0,heights);
+    tile.Flush();
+    foreach(var entry in copied)
+    {
+        var f=entry.Item1;
+        var mesh=UnityEngine.Object.Instantiate(f.sharedMesh);
+        mesh.name="C1_Inlet_"+f.name;
+        mesh.vertices=entry.Item2;
+        mesh.RecalculateBounds();save(mesh);
+        Undo.RecordObject(f,"C1 합류 시각 수면");
+        f.sharedMesh=mesh;
+    }
+    var query=new GameObject("C1 상류 합류 수영 구간");
+    Undo.RegisterCreatedObjectUndo(query,"C1 합류 수영 높이장");
+    query.transform.SetParent(root,false);
+    var filter=query.AddComponent<MeshFilter>();
+    var queryMesh=new Mesh{name="C1_Inlet_Swim"};
+    queryMesh.SetVertices(verts.Select(query.transform.InverseTransformPoint).ToList());
+    queryMesh.SetTriangles(ixOut,0);queryMesh.RecalculateBounds();save(queryMesh);
+    filter.sharedMesh=queryMesh;
+    var ws=query.AddComponent<UPlayGround.Components.FootstepWaterSurface>();
+    ws.surfaceMesh=filter;ws.profile=surface.profile;ws.priority=surface.priority;
+    ws.maximumDepth=surface.maximumDepth;ws.minimumDepth=surface.minimumDepth;
+    ws.currentVelocity=-flow*.36f;ws.dynamics=surface.dynamics;
+    ws.useVolumeBounds=true;
+    var bounds=queryMesh.bounds;bounds.Expand(new Vector3(0,14,0));ws.volumeBounds=bounds;
+    ws.RefreshMesh();
+    var region=query.AddComponent<UPlayGround.Gameplay.World.UnderwaterRegion>();
+    var settings=new SerializedObject(region);
+    settings.FindProperty("_openWater").boolValue=true;
+    settings.FindProperty("_queryOnlyMaterial").objectReferenceValue=sourceFilters[0].GetComponent<MeshRenderer>().sharedMaterial;
+    settings.ApplyModifiedProperties();
+    region.Bind(ws,profile);
+    float shallowest=10f,deepest=0f;
+    for(int i=22;i<=65;i++)
+    {
+        var p=refStart+flow*i;p.y=ground(p);
+        Vector3 wet;
+        if(!ws.TrySampleHeight(p,out wet) || wet.y-p.y<3.75f)
+            throw new InvalidOperationException("합류 전 수영 수심 부족 "+p);
+        shallowest=Mathf.Min(shallowest,wet.y-p.y);deepest=Mathf.Max(deepest,wet.y-p.y);
+    }
+    report+=" / 수심 "+shallowest.ToString("F2")+"~"+deepest.ToString("F2")+"m";
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("합류 씬 저장 실패");
+    AssetDatabase.SaveAssetIfDirty(data);
+    Undo.CollapseUndoOperations(group);
+    return report;
+}
+catch
+{
+    Undo.RevertAllDownToGroup(group);
+    foreach(var path in created.AsEnumerable().Reverse()) AssetDatabase.DeleteAsset(path);
+    throw;
+}

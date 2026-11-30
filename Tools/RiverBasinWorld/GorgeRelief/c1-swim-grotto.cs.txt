@@ -1,0 +1,389 @@
+// 열린 RiverBasin4km 편집 씬에서 실행하는 C1 국소 저작. APPLY=false는 측정만 수행한다.
+const bool apply = APPLY;
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+var root = scene.GetRootGameObjects().Single(g => g.name == "B3 협곡").transform;
+var waterRoot = root.Find("단계 수면");
+var tile = Terrain.activeTerrains.Single(t => t.gameObject.scene == scene && t.name == "Terrain_3_3");
+var baseline = tile.terrainData;
+var fall = root.Find("낙수와 물안개/폭포 C1").GetComponent<UPlayGround.Gameplay.World.WaterfallLink>();
+var origin = fall.impact.position;
+var upstream = new Vector3(.679f, 0f, .734f).normalized;
+var across = Vector3.Cross(upstream, Vector3.up);
+const float drop = 1.2f;
+const string folder = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/C1SwimGrotto";
+if (Mathf.Abs(origin.y - 34.08f) > .03f || AssetDatabase.IsValidFolder(folder) || baseline.heightmapResolution != 513)
+    throw new InvalidOperationException("C1 작업 전 저장본의 낙구·지형을 확인하세요.");
+Func<float,float,float> fade = (value, end) => 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(value / end));
+Func<Vector3,float> station = p => Vector3.Dot(p - origin, upstream);
+Func<float,float> lip = d => drop * fade(Mathf.Max(0f, -d - 4f), 32f);
+Func<float,float,float,Vector3> point = (s, q, y) => {
+    var p = origin + upstream * s + across * q;
+    p.y = y;
+    return p;
+};
+Func<Vector3,float> ground = p => baseline.GetInterpolatedHeight((p.x-tile.transform.position.x)/512f,
+    (p.z-tile.transform.position.z)/512f) + tile.transform.position.y;
+
+var runs = new List<Tuple<UPlayGround.Components.FootstepWaterSurface,Mesh,Vector3[],int>>();
+var report = new List<string>();
+foreach (int id in new[] {1, 3, 4})
+{
+    var surface = waterRoot.Find("수면 구간 " + id).GetComponent<UPlayGround.Components.FootstepWaterSurface>();
+    var source = surface.surfaceMesh.sharedMesh;
+    var vertices = source.vertices;
+    int cols = id == 1 ? 15 : 13;
+    if (surface.queryMesh || surface.waterQuerySource || vertices.Length % cols != 0)
+        throw new InvalidOperationException("B3 수면 격자 구조가 바뀌었습니다.");
+    var copy = (Vector3[])vertices.Clone();
+    float maximum = 0f;
+    for (int row = 0; row < vertices.Length / cols; row++)
+    {
+        int begin = row * cols;
+        var middle = (vertices[begin] + vertices[begin + cols - 1]) * .5f;
+        float d = station(surface.surfaceMesh.transform.TransformPoint(middle));
+        float taper = Mathf.Sin(Mathf.PI * row / (vertices.Length / cols - 1));
+        float width = (id == 1 ? 1.28f : 1.6f) * Mathf.Max(0f, taper) *
+            (.88f + .12f * Mathf.Sin(d * .16f));
+        var lateral = (vertices[begin+cols-1]-vertices[begin]).normalized;
+        for (int column = 0; column < cols; column++)
+        {
+            int index = begin + column;
+            copy[index] += lateral * (width * (2f * column / (cols - 1) - 1f));
+            if (id == 3) copy[index].y -= lip(d);
+        }
+        maximum = Mathf.Max(maximum, width * 2);
+    }
+    if (id == 3)
+    {
+        // 낙수 뒤 수영 진입턱까지 첫 수면 행을 연결한다.
+        for (int column = 0; column < cols; column++)
+            copy[column] += upstream * (1.9f * (1f - Mathf.Abs(2f * column / (cols - 1) - 1f)));
+    }
+    runs.Add(Tuple.Create(surface, source, copy, cols));
+    report.Add(surface.name + " 양안 합계 최대 +" + maximum.ToString("F2") + "m");
+}
+
+// 강에서 바로 보이는 통로는 낮게 시작하고, 물 뒤에서 방향을 틀어 마른 방에 닿는다.
+var path = new[] {
+    point(-4.5f,4.0f,31.6f), point(-1.6f,4.0f,32.05f), point(1.3f,4.65f,32.65f),
+    point(4.1f,5.8f,33.35f), point(6.6f,7.9f,34.05f), point(8.7f,10.6f,34.62f),
+    point(10.1f,13.8f,34.90f), point(10.4f,17.2f,35.0f), point(10.55f,19.7f,35.0f)
+};
+var widths = new[] {1.45f,1.45f,1.53f,1.55f,1.72f,2.13f,3.1f,3.35f,2.42f};
+var normals = new Vector3[path.Length];
+for (int i=0; i<path.Length; i++)
+{
+    var forward = path[Mathf.Min(i+1,path.Length-1)] - path[Mathf.Max(0,i-1)];
+    forward.y=0;
+    normals[i]=Vector3.Cross(Vector3.up,forward.normalized);
+}
+Func<Vector3,Tuple<float,float,float>> caveSection = p =>
+{
+    float best=float.PositiveInfinity, floor=0f, width=0f, step=0f;
+    for (int i=1; i<path.Length; i++)
+    {
+        var v=path[i]-path[i-1];v.y=0;
+        var off=p-path[i-1];off.y=0;
+        float t=Mathf.Clamp01(Vector3.Dot(off,v)/v.sqrMagnitude);
+        float distance=(off-v*t).magnitude;
+        if (distance>=best) continue;
+        best=distance;floor=Mathf.Lerp(path[i-1].y,path[i].y,t);
+        width=Mathf.Lerp(widths[i-1],widths[i],t);step=i-1+t;
+    }
+    return Tuple.Create(best-width,floor,step);
+};
+var sections = new List<Tuple<Vector3,Vector3,float,float,float>>();
+foreach (var run in runs)
+{
+    var tr = run.Item1.surfaceMesh.transform;
+    var old = run.Item2.vertices;
+    var next = run.Item3;
+    int cols = run.Item4;
+    for (int row = 0; row < old.Length/cols-1; row++)
+    {
+        int a = row*cols, b = a+cols;
+        var left = tr.TransformPoint(old[a]);var right = tr.TransformPoint(old[a+cols-1]);
+        var center = (left+right)*.5f;
+        var nextCenter = (tr.TransformPoint(old[b])+tr.TransformPoint(old[b+cols-1]))*.5f;
+        center.y=nextCenter.y=0;
+        sections.Add(Tuple.Create(center,nextCenter,Vector3.Distance(left,right)*.5f,
+            Vector3.Distance(tr.TransformPoint(next[a]),tr.TransformPoint(next[a+cols-1]))*.5f,next[a].y));
+    }
+}
+var boundsOrigin = tile.transform.position;
+const int x0 = 0, z0 = 0, size = 207;
+var heights = baseline.GetHeights(x0,z0,size,size);
+int modified=0;
+for (int z=0; z<size; z++)
+for (int x=0; x<size; x++)
+{
+    var p = boundsOrigin + new Vector3(x0+x, 0, z0+z);
+    p.y=0;
+    float y = ground(p);
+    var nearest = sections[0];
+    Vector3 offset=Vector3.zero;
+    float best=float.PositiveInfinity;
+    foreach(var seg in sections)
+    {
+        var v=seg.Item2-seg.Item1;
+        var delta=p-seg.Item1;
+        var off=delta-v*Mathf.Clamp01(Vector3.Dot(delta,v)/v.sqrMagnitude);
+        if (off.sqrMagnitude>=best) continue;
+        best=off.sqrMagnitude;nearest=seg;offset=off;
+    }
+    var d = station(p);
+    float cross=offset.magnitude, widen=nearest.Item4-nearest.Item3;
+    if (cross < nearest.Item4 + 4f)
+    {
+        var from=p-offset*(widen*fade(cross-nearest.Item4,4f)/Mathf.Max(1f,nearest.Item4));
+        float original=ground(from);
+        float targetDepth=nearest.Item5<36f
+            ? 5.05f + .65f*Mathf.Max(0f,1f-Mathf.Abs(d+14f)/21f)
+            : 4.35f;
+        float thalweg=Mathf.SmoothStep(0f,1f,fade(cross-nearest.Item4*.34f,nearest.Item4*.37f));
+        float lower=nearest.Item5<36f ? lip(d) : 0f;
+        float wetBank=fade(Mathf.Max(0f,cross-nearest.Item4*.62f),nearest.Item4*.38f+1.9f);
+        float longitudinal=1f;
+        if(nearest.Item5>36f) longitudinal=fade(Mathf.Max(0f,d-79f),9f)*fade(Mathf.Max(0f,9f-d),7f);
+        if(nearest.Item5<36f) longitudinal=fade(Mathf.Max(0f,-d-95f),19f);
+        float bed=Mathf.Min(original,nearest.Item5-targetDepth);
+        y=Mathf.Lerp(y,Mathf.Lerp(original-lower*wetBank,bed,thalweg),longitudinal);
+    }
+    var cave = caveSection(p);
+    if (cave.Item1<2.4f && cave.Item3>.01f)
+    {
+        float bed = cave.Item2-.25f;
+        y = Mathf.Min(y, Mathf.Lerp(ground(p),bed,fade(cave.Item1-.75f,1.65f)));
+    }
+    if (Mathf.Abs(y-ground(p))<.009f) continue;
+    heights[z,x]=(y-boundsOrigin.y)/baseline.size.y;
+    modified++;
+}
+report.Add("하상·동굴 지형 정점 " + modified);
+if (modified<500 || modified>7600) throw new InvalidOperationException("C1 편집 범위 이상 " + modified);
+if (!apply) return string.Join("\n",report.ToArray());
+
+var cliff = root.GetComponentsInChildren<MeshRenderer>().First(r=>r.sharedMaterial && r.sharedMaterial.name=="B3_Granite_M_EastLands_Cliff_03").sharedMaterial;
+var fishPath = "Assets/ExternalAssets/Animals/Animal pack deluxe/Prefabs/Perch_fish_prefab.prefab";
+var fishModel = AssetDatabase.LoadAssetAtPath<GameObject>(fishPath);
+if (!cliff || !fishModel) throw new InvalidOperationException("암반·물고기 에셋 누락");
+string backup = "output/RiverBasinWorld/C1SwimGrotto/" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+System.IO.Directory.CreateDirectory(backup);
+System.IO.File.Copy(scene.path,backup+"/RiverBasin4km.unity");
+Undo.IncrementCurrentGroup();
+int group=Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("B3 C1 수영과 낙수 동굴");
+var created = new List<string>();
+Action<UnityEngine.Object,string> save = (asset,name) => {
+    string target=folder+"/"+name;
+    AssetDatabase.CreateAsset(asset,target);
+    created.Add(target);
+};
+try
+{
+    AssetDatabase.CreateFolder(System.IO.Path.GetDirectoryName(folder).Replace('\\','/'),"C1SwimGrotto");
+    var terrain = UnityEngine.Object.Instantiate(baseline);
+    terrain.name="Terrain_3_3_C1SwimGrotto";
+    terrain.SetAlphamaps(0,0,baseline.GetAlphamaps(0,0,baseline.alphamapWidth,baseline.alphamapHeight));
+    terrain.SetHeights(x0,z0,heights);
+    save(terrain,terrain.name+".asset");
+    Undo.RecordObject(tile,"C1 하상 지형");
+    var tileCollider = tile.GetComponent<TerrainCollider>();
+    Undo.RecordObject(tileCollider,"C1 지형 충돌");
+    tile.terrainData=terrain;
+    tileCollider.terrainData=terrain;
+    tile.Flush();
+    foreach (var run in runs)
+    {
+        var surface=run.Item1;
+        var mesh=UnityEngine.Object.Instantiate(run.Item2);
+        mesh.name="C1_"+run.Item2.name;
+        mesh.vertices=run.Item3;
+        mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();
+        save(mesh,mesh.name+".asset");
+        Undo.RecordObject(surface.surfaceMesh,"C1 수면 메시");
+        Undo.RecordObject(surface,"C1 수영 판정");
+        surface.surfaceMesh.sharedMesh=mesh;
+        var bounds=mesh.bounds;bounds.Expand(new Vector3(0f,18f,0f));surface.volumeBounds=bounds;
+        if (surface==fall.source)
+        {
+            // 평탄한 상류 수면의 횡단면 양 끝만 써서 동굴 차폐 체적을 GPU 셀 예산 안에 둔다.
+            var queryVertices=new List<Vector3>();
+            var queryTriangles=new List<int>();
+            for(int row=0;row<run.Item3.Length/run.Item4;row++)
+            {
+                int start=row*run.Item4;
+                int k=queryVertices.Count;
+                queryVertices.Add(run.Item3[start]);queryVertices.Add(run.Item3[start+run.Item4-1]);
+                if(row>0) queryTriangles.AddRange(new[]{k-2,k-1,k,k-1,k+1,k});
+            }
+            var queryMesh=new Mesh{name="C1_HeadPool_Swim"};
+            queryMesh.SetVertices(queryVertices);queryMesh.SetTriangles(queryTriangles,0);queryMesh.RecalculateBounds();
+            save(queryMesh,queryMesh.name+".asset");surface.queryMesh=queryMesh;
+            var dry=new List<Bounds>(surface.dryVolumes);
+            for(int i=3;i<=6;i++)
+            {
+                var p=path[i]+Vector3.up*1.6f;
+                dry.Add(new Bounds(surface.transform.InverseTransformPoint(p),new Vector3(3.2f,3.6f,3.2f)));
+            }
+            surface.dryVolumes=dry.ToArray();
+        }
+        surface.RefreshMesh();
+        surface.GetComponent<UPlayGround.Gameplay.World.UnderwaterRegion>().RefreshBinding();
+    }
+    var fallFilter=fall.GetComponent<MeshFilter>();
+    var curtain=UnityEngine.Object.Instantiate(fallFilter.sharedMesh);
+    curtain.name="C1_Fall";
+    var fallVertices=curtain.vertices;
+    for(int i=0;i<fallVertices.Length;i++)
+    {
+        float fraction=Mathf.InverseLerp(39.04f,33.88f,fallVertices[i].y);
+        fallVertices[i].y-=drop*fraction;
+    }
+    curtain.vertices=fallVertices;curtain.RecalculateNormals();curtain.RecalculateTangents();curtain.RecalculateBounds();
+    save(curtain,curtain.name+".asset");
+    Undo.RecordObject(fallFilter,"C1 낙차");fallFilter.sharedMesh=curtain;
+    foreach(Transform child in fall.transform)
+    {
+        Undo.RecordObject(child,"C1 낮아진 착수점");
+        child.position-=Vector3.up*drop;
+    }
+    var gateRock=root.GetComponentsInChildren<Transform>().Single(t=>t.name=="PF_EastLands_BigBoulder_01"&&Vector3.Distance(t.position,new Vector3(1656.22f,33.5f,1666.92f))<.15f);
+    Undo.RecordObject(gateRock,"C1 동굴 입구 암반");
+    gateRock.position+=across*12f+upstream*1f+Vector3.up*2.6f;
+    PrefabUtility.RecordPrefabInstancePropertyModifications(gateRock);
+
+    var grotto=new GameObject("C1 · 폭포 뒤 동굴과 수중 서식처");
+    Undo.RegisterCreatedObjectUndo(grotto,"C1 동굴과 서식처");
+    grotto.transform.SetParent(root,false);
+    var caveVertices=new List<Vector3>();var caveIndices=new List<int>();var caveUv=new List<Vector2>();
+    Action<Vector3,Vector3,Vector3> triangle=(a,b,c)=>{
+        int i=caveVertices.Count;caveVertices.Add(a);caveVertices.Add(b);caveVertices.Add(c);
+        var n=Vector3.Cross(b-a,c-a);
+        float x=Mathf.Abs(n.x), y=Mathf.Abs(n.y), z=Mathf.Abs(n.z);
+        foreach(var p in new[]{a,b,c})
+        {
+            if(y>=x && y>=z) caveUv.Add(new Vector2(p.x,p.z)*.38f);
+            else if(x>z) caveUv.Add(new Vector2(p.z,p.y)*.38f);
+            else caveUv.Add(new Vector2(p.x,p.y)*.38f);
+        }
+        caveIndices.Add(i);caveIndices.Add(i+1);caveIndices.Add(i+2);
+    };
+    Action<Vector3,Vector3,Vector3,Vector3> quad=(a,b,c,d)=>{triangle(a,b,c);triangle(a,c,d);};
+    const int arch=12;
+    var inner=new Vector3[path.Length,arch+1];var outer=new Vector3[path.Length,arch+1];
+    for(int i=0;i<path.Length;i++)
+    for(int j=0;j<=arch;j++)
+    {
+        float angle=Mathf.PI*j/arch;
+        float magnitude=1f+(Mathf.PerlinNoise(i*.77f,j*.41f)-.5f)*.16f;
+        float q=Mathf.Cos(angle)*widths[i]*magnitude;
+        float y=Mathf.Pow(Mathf.Max(0f,Mathf.Sin(angle)),.66f)*(i<6?3.75f:4.55f)*magnitude;
+        inner[i,j]=path[i]+normals[i]*q+Vector3.up*y;
+        outer[i,j]=inner[i,j]+normals[i]*(Mathf.Cos(angle)*.75f)+Vector3.up*(.57f+Mathf.Sin(angle)*1.24f);
+        if(j==0||j==arch) outer[i,j].y=path[i].y-.65f;
+    }
+    for(int i=1;i<path.Length;i++)
+    {
+        for(int j=0;j<arch;j++)
+        {
+            if(i<3) continue;
+            quad(inner[i-1,j],inner[i,j],inner[i,j+1],inner[i-1,j+1]);
+            quad(outer[i-1,j],outer[i-1,j+1],outer[i,j+1],outer[i,j]);
+            if(i==3) quad(inner[i-1,j],inner[i-1,j+1],outer[i-1,j+1],outer[i-1,j]);
+            if(i==path.Length-1) triangle(inner[i,j+1],inner[i,j],path[i]+Vector3.up*.6f);
+        }
+        quad(inner[i-1,0],inner[i-1,arch],inner[i,arch],inner[i,0]);
+    }
+    var caveMesh=new Mesh{name="C1_Grotto"};
+    if(caveVertices.Any(p=>float.IsNaN(p.y) || float.IsInfinity(p.y)))
+        throw new InvalidOperationException("동굴 메시 정점 이상");
+    caveMesh.SetVertices(caveVertices);caveMesh.SetUVs(0,caveUv);caveMesh.SetTriangles(caveIndices,0);
+    caveMesh.RecalculateNormals();caveMesh.RecalculateTangents();caveMesh.RecalculateBounds();save(caveMesh,caveMesh.name+".asset");
+    var stone=new GameObject("Dng_Wall_C1Grotto");
+    stone.transform.SetParent(grotto.transform,false);
+    stone.AddComponent<MeshFilter>().sharedMesh=caveMesh;
+    stone.AddComponent<MeshRenderer>().sharedMaterial=cliff;
+    stone.AddComponent<MeshCollider>().sharedMesh=caveMesh;
+    var rule=AssetDatabase.LoadMainAssetAtPath("Assets/10.Datas/Camera/CameraOccluderNameRules.asset");
+    Undo.RecordObject(rule,"C1 동굴 카메라 충돌");
+    var rules=new SerializedObject(rule);
+    var elements=rules.FindProperty("_rules");
+    if(elements==null) throw new InvalidOperationException("카메라 이름 규칙 직렬화 필드를 확인하세요.");
+    var element=elements.GetArrayElementAtIndex(elements.arraySize++);
+    element.FindPropertyRelative("namePattern").stringValue=stone.name;
+    element.FindPropertyRelative("isPrefix").boolValue=false;
+    element.FindPropertyRelative("mode").enumValueIndex=1;
+    element.FindPropertyRelative("coversInterior").boolValue=false;
+    element.FindPropertyRelative("note").stringValue="C1 폭포 뒤 동굴 내부 암반과 보행면";
+    rules.ApplyModifiedProperties();
+
+    var rng=new System.Random(6123);
+    Func<float> rand=()=> (float)rng.NextDouble();
+    // 수생 군락과 구매 재질 보정은 c1-swim-grotto-detail.cs.txt에서 적용한다.
+    for(int i=0;i<11;i++)
+    {
+        var swimmer=new GameObject("강 물고기 "+(i+1));
+        swimmer.transform.SetParent(grotto.transform,false);
+        var rig=(GameObject)PrefabUtility.InstantiatePrefab(fishModel,swimmer.transform);
+        rig.transform.localScale*=Mathf.Lerp(.65f,.97f,rand());
+        var animation=swimmer.AddComponent<Animation>();
+        var clip=new AnimationClip{name="C1_PerchRoute_"+(i+1),legacy=true,wrapMode=WrapMode.Loop,frameRate=30};
+        float duration=11f+i*.35f;
+        var curves=Enumerable.Range(0,7).Select(_=>new AnimationCurve()).ToArray();
+        Quaternion previous=Quaternion.identity;
+        for(int k=0;k<=48;k++)
+        {
+            float angle=2f*Mathf.PI*k/48+i*1.73f;
+            float d=(i<6?-17f:-43f)+Mathf.Cos(angle)*(i<6?7.3f:7.8f);
+            float q=Mathf.Sin(angle)*3.65f + (i%3-1)*.85f;
+            float y=34f-lip(d)-1.05f-(i%4)*.48f+Mathf.Sin(angle*2f)*.26f;
+            var p=point(d,q,y);
+            var direction=-upstream*Mathf.Sin(angle)*7.5f+across*Mathf.Cos(angle)*3.65f;
+            var rotation=Quaternion.LookRotation(direction);
+            if(k>0&&Quaternion.Dot(previous,rotation)<0f) rotation=new Quaternion(-rotation.x,-rotation.y,-rotation.z,-rotation.w);
+            previous=rotation;
+            float time=duration*k/48f;
+            float[] values={p.x,p.y,p.z,rotation.x,rotation.y,rotation.z,rotation.w};
+            for(int c=0;c<values.Length;c++) curves[c].AddKey(time,values[c]);
+            if(k==0) swimmer.transform.SetPositionAndRotation(p,rotation);
+            Vector3 surfacePoint;
+            float floor=tile.SampleHeight(p)+tile.transform.position.y;
+            if(!fall.target.TrySampleHeight(p,out surfacePoint)||p.y>surfacePoint.y-.45f||p.y<floor+.48f)
+                throw new InvalidOperationException("물고기 경로 여유 부족 "+i+" / "+k+" "+p+" floor="+floor);
+        }
+        string[] props={"localPosition.x","localPosition.y","localPosition.z","localRotation.x","localRotation.y","localRotation.z","localRotation.w"};
+        for(int c=0;c<props.Length;c++) clip.SetCurve("",typeof(Transform),props[c],curves[c]);
+        clip.EnsureQuaternionContinuity();
+        save(clip,clip.name+".anim");
+        animation.AddClip(clip,clip.name);animation.clip=clip;animation.playAutomatically=true;animation.wrapMode=WrapMode.Loop;
+    }
+    Physics.SyncTransforms();
+    for(int i=1;i<path.Length;i++)
+    for(int step=0;step<=8;step++)
+    {
+        var p=Vector3.Lerp(path[i-1],path[i],step/8f);
+        foreach(float offset in new[]{-.55f,0f,.55f})
+        {
+            var floor=p+normals[i]*offset;
+            if (Physics.CheckCapsule(floor+Vector3.up*.58f,floor+Vector3.up*1.53f,.34f,~0,QueryTriggerInteraction.Ignore))
+                throw new InvalidOperationException("동굴 통로 충돌 "+floor);
+        }
+    }
+    report.Add("동굴 중심·좌우 보행 캡슐 216개 통과");
+    report.Add("물고기 경로 표본 539개 통과");
+    AssetDatabase.SaveAssetIfDirty(rule);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("C1 씬 저장 실패");
+    Undo.CollapseUndoOperations(group);
+    return string.Join("\n",report.ToArray());
+}
+catch
+{
+    Undo.RevertAllDownToGroup(group);
+    foreach(string pathToDelete in created.AsEnumerable().Reverse()) AssetDatabase.DeleteAsset(pathToDelete);
+    if(AssetDatabase.IsValidFolder(folder)) AssetDatabase.DeleteAsset(folder);
+    throw;
+}

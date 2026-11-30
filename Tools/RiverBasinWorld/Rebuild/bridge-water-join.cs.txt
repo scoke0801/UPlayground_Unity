@@ -1,0 +1,94 @@
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km" || Application.isPlaying) throw new Exception("RiverBasin4km 편집 씬 필요");
+var parent=GameObject.Find("WorldBuilder Water");
+var src=parent.GetComponentInChildren<UPlayGround.Components.FootstepWaterSurface>();
+var region=UPlayGround.Gameplay.World.UnderwaterRegion.ActiveRegions.Single(r=>!r.VisualOnly && r.Surface==src);
+var tile=src.surfaceMesh;
+var tiles=parent.GetComponentsInChildren<MeshFilter>();
+var main=GameObject.Find("RiverBasin 수면").GetComponentsInChildren<MeshFilter>().Where(f=>f.name=="Water_3_3" || f.name=="Water_3_4").ToArray();
+var mat=main[0].GetComponent<MeshRenderer>().sharedMaterial;
+string path="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/ShoreJoins/B1_BridgeSurface.asset";
+if(tiles.Length!=2 || main.Length!=2 || AssetDatabase.LoadAssetAtPath<Mesh>(path))throw new Exception("B1 원본 구조 확인 필요");
+// 두 타일에서 경계 분할점을 제외하고 원본 횡단면 양 끝을 복원한다.
+var sections=tiles.SelectMany(f=>f.sharedMesh.vertices.Select(v=>f.transform.TransformPoint(v))).Distinct()
+    .Where(p=>Mathf.Abs(p.z-2048f)>.001f).GroupBy(p=>Mathf.RoundToInt(p.y*1000))
+    .OrderByDescending(g=>g.Key).Select(g=>g.OrderBy(p=>p.x).ToArray()).ToArray();
+if(sections.Any(row=>row.Length!=2) || sections.Length<3)throw new Exception("횡단면 양안 판독 실패");
+var centers=sections.Select(row=>(row[0]+row[1])*.5f).ToArray();
+var lengths=new float[sections.Length];
+for(int i=1;i<lengths.Length;i++) lengths[i]=lengths[i-1]+Vector2.Distance(new Vector2(centers[i].x,centers[i].z),new Vector2(centers[i-1].x,centers[i-1].z));
+float end=lengths.Last();
+var terrains=Terrain.activeTerrains.Where(t=>t.gameObject.scene==scene).ToArray();
+Func<Vector3,float> ground=p=>{var t=terrains.First(ti=>{var o=ti.transform.position;var size=ti.terrainData.size;return p.x>=o.x && p.z>=o.z && p.x<o.x+size.x && p.z<o.z+size.z;});return t.SampleHeight(p)+t.transform.position.y;};
+// 접합부에 걸친 본류 삼각형만 보관해 같은 월드 좌표의 수위를 보간한다.
+var candidates=new List<Vector3[]>();
+foreach(var f in main){var vs=f.sharedMesh.vertices.Select(v=>f.transform.TransformPoint(v)).ToArray();var ix=f.sharedMesh.triangles;
+    for(int j=0;j<ix.Length;j+=3){var a=vs[ix[j]];var b=vs[ix[j+1]];var c=vs[ix[j+2]];
+        if(centers.Any(p=>(p-a).sqrMagnitude<3600))candidates.Add(new[]{a,b,c});}}
+Func<Vector3,float> height=p=>{
+    foreach(var tri in candidates){var a=tri[0];var b=tri[1]-a;var c=tri[2]-a;var d=p-a;
+        float det=b.x*c.z-c.x*b.z;if(Mathf.Abs(det)<.00001f)continue;
+        float u=(d.x*c.z-c.x*d.z)/det,v=(b.x*d.z-d.x*b.z)/det;
+        if(u>=-.00001f && v>=-.00001f && u+v<=1.00001f)return a.y+u*b.y+v*c.y;}
+    return float.NaN;};
+var vertices=new List<Vector3>();var uv=new List<Vector2>();var triIndices=new List<int>();
+const int cols=48;int hits=0;float maxWetEdge=0;
+var stations=new List<float>{-12f};
+for(int k=0;k<lengths.Length-1;k++){int n=Mathf.CeilToInt((lengths[k+1]-lengths[k])/1.5f);
+    for(int j=0;j<n;j++)stations.Add(Mathf.Lerp(lengths[k],lengths[k+1],j/(float)n));}
+stations.Add(end);stations.Add(end+12f);
+// 접합 바깥도 1.5m 간격으로 본류 높이를 따라간다.
+for(int j=1;j<8;j++){stations.Add(-12+j*1.5f);stations.Add(end+j*1.5f);}stations.Sort();
+for(int row=0;row<stations.Count;row++){
+    float s=stations[row];int k=0;while(k<lengths.Length-2 && lengths[k+1]<s)k++;
+    float u=(s-lengths[k])/(lengths[k+1]-lengths[k]);var center=Vector3.LerpUnclamped(centers[k],centers[k+1],u);
+    var axis=Vector3.Lerp(sections[k][1]-sections[k][0],sections[k+1][1]-sections[k+1][0],u);axis.y=0;axis.Normalize();
+    var downstream=(centers[k+1]-centers[k]);downstream.y=0;downstream.Normalize();
+    var distances=new float[2];
+    for(int side=0;side<2;side++){float sign=side==0?-1:1;float dist=Vector3.Distance(sections[k][0],sections[k][1])*.5f;
+        while(dist<50 && ground(center+axis*sign*dist)<center.y+.5f)dist+=.5f;
+        distances[side]=dist+1;}
+    for(int j=0;j<=cols;j++){float q=Mathf.Lerp(-distances[0],distances[1],j/(float)cols);var p=center+axis*q;
+        float toEnd=Mathf.Min(s,end-s);
+        if(toEnd<16){
+            var outDir=s<end*.5f?-downstream:downstream;
+            // 원본의 절단선 안쪽에도 같은 본류 경사를 연장해 수위가 계단으로 바뀌지 않게 한다.
+            float offset=Mathf.Max(0,toEnd+3);var sample=p+outDir*offset;
+            float h=height(sample),h2=height(sample+outDir*2);
+            if(!float.IsNaN(h)){float y=h-(float.IsNaN(h2)?0:(h2-h)*.5f*offset);
+                p.y=Mathf.Lerp(y,p.y,Mathf.SmoothStep(0,1,Mathf.Clamp01(toEnd/16f)));hits++;}
+        }
+        // 절단선 바깥은 본류 삼각형의 높이를 그대로 쓴다. 타일 모서리의 빈 꼭짓점만 바깥 경사로 외삽한다.
+        foreach(int endpoint in new[]{0,sections.Length-1}){
+            var across=sections[endpoint][1]-sections[endpoint][0];
+            var outward=new Vector3(across.z,0,-across.x).normalized*(endpoint==0?-1:1);
+            float d=Vector3.Dot(p-centers[endpoint],outward);
+            if(d<-.5f || d>18f)continue;
+            float y=height(p);
+            for(int distance=1;float.IsNaN(y) && distance<=8;distance++){
+                var probe=p+outward*distance;y=height(probe);
+                float next=height(probe+outward);
+                if(!float.IsNaN(y) && !float.IsNaN(next))y-=(next-y)*distance;
+            }
+            if(!float.IsNaN(y))p.y=y;
+        }
+        vertices.Add(tile.transform.InverseTransformPoint(p));uv.Add(new Vector2(p.x/6,p.z/6));
+        if(row>0 && j>0){int b=vertices.Count-1,a=b-cols-1;triIndices.AddRange(new[]{a-1,b-1,a,a,b-1,b});}
+        if((j==0||j==cols) && toEnd>=0)maxWetEdge=Mathf.Max(maxWetEdge,p.y-ground(p));
+    }
+}
+if(hits==0 || maxWetEdge>.1f)throw new Exception("접합 수위 또는 바깥 물가 확인 실패 "+hits+" "+maxWetEdge);
+if(Vector3.Cross(vertices[triIndices[1]]-vertices[triIndices[0]],vertices[triIndices[2]]-vertices[triIndices[0]]).y<0)triIndices.Reverse();
+var m=new Mesh{name="B1_BridgeSurface"};m.SetVertices(vertices);m.SetUVs(0,uv);m.SetTriangles(triIndices,0);m.RecalculateNormals();m.RecalculateBounds();
+AssetDatabase.CreateAsset(m,path);
+Undo.RecordObject(src,"석교 수영 높이장 보존");if(!src.queryMesh)src.queryMesh=tile.sharedMesh;
+Undo.RecordObject(tile,"석교 수면 접합");tile.sharedMesh=m;src.RefreshMesh();
+foreach(var f in tiles){var r=f.GetComponent<MeshRenderer>();Undo.RecordObject(r,"석교 수면 렌더링");if(f==tile)r.sharedMaterial=mat;else r.enabled=false;EditorUtility.SetDirty(r);}
+var so=new SerializedObject(region);so.FindProperty("_queryOnlyMaterial").objectReferenceValue=mat;so.ApplyModifiedProperties();
+region.Bind(src,region.Profile);
+var visual=Undo.AddComponent<UPlayGround.Gameplay.World.UnderwaterRegion>(tile.gameObject);var visualData=new SerializedObject(visual);
+visualData.FindProperty("_openWater").boolValue=true;visualData.FindProperty("_visualOnlyMesh").objectReferenceValue=tile;visualData.ApplyModifiedProperties();visual.Bind(src,region.Profile);
+EditorUtility.SetDirty(region);EditorUtility.SetDirty(visual);
+EditorUtility.SetDirty(src);EditorUtility.SetDirty(tile);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("저장 실패");
+return "횡단면 "+sections.Length+" / 단면 행 "+stations.Count+" / 접합 정점 "+hits+" / 물가 노출 "+maxWetEdge+" / 수영 삼각형 "+src.TriangleCount;

@@ -1,0 +1,122 @@
+// C1 기본 저작 저장 뒤 실행한다. 구매 에셋에는 씬 인스턴스의 재질만 덮어쓴다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬이 필요합니다.");
+var root=scene.GetRootGameObjects().Single(g=>g.name=="B3 협곡").transform;
+var grotto=root.Find("C1 · 폭포 뒤 동굴과 수중 서식처");
+var tile=Terrain.activeTerrains.Single(t=>t.gameObject.scene==scene && t.name=="Terrain_3_3");
+var link=root.Find("낙수와 물안개/폭포 C1").GetComponent<UPlayGround.Gameplay.World.WaterfallLink>();
+var pools=new[]{link.target,root.Find("단계 수면/수면 구간 4").GetComponent<UPlayGround.Components.FootstepWaterSurface>()};
+var swimmers=grotto.GetComponentsInChildren<SkinnedMeshRenderer>();
+var source=swimmers.Select(x=>x.sharedMaterial).Distinct().Single();
+var shader=Shader.Find("Universal Render Pipeline/Lit");
+string folder=AssetDatabase.GetAssetPath(tile.terrainData).Replace("/"+tile.terrainData.name+".asset","");
+string materialPath=folder+"/C1_Perch.mat";
+if(!shader || swimmers.Length!=11 || AssetDatabase.LoadMainAssetAtPath(materialPath))
+    throw new InvalidOperationException("C1 물고기 또는 생성된 재질을 확인하세요.");
+var reeds = new[] {1,2,3}.Select(i=>AssetDatabase.LoadAssetAtPath<GameObject>(
+    "Assets/03.Prefabs/Environment/RiverBasinWorld/VisualR1/Reeds_0"+i+"_Green_"+(27+i)+".prefab")).ToArray();
+if(reeds.Any(g=>!g)) throw new InvalidOperationException("물풀 원본 누락");
+var rng=new System.Random(2198);
+Func<float> rand=()=> (float)rng.NextDouble();
+Func<Vector3,float> height=p=>tile.SampleHeight(p)+tile.transform.position.y;
+var clusters=new List<Vector3>();
+foreach (var pool in pools)
+{
+    var filter=pool.surfaceMesh;
+    var vertices=filter.sharedMesh.vertices;
+    const int columns=13;
+    for(int row=8;row<vertices.Length/columns-5;row+=4)
+    {
+        int begin=row*columns;
+        var left=filter.transform.TransformPoint(vertices[begin]);
+        var right=filter.transform.TransformPoint(vertices[begin+columns-1]);
+        var center=(left+right)*.5f;
+        foreach(var bank in new[]{left,right})
+        {
+            Vector3 candidate=Vector3.zero;
+            float best=10f;
+            float habitatDepth=Mathf.Lerp(1.25f,2.8f,rand());
+            for(int index=0;index<25;index++)
+            {
+                var p=Vector3.Lerp(center,bank,Mathf.Lerp(.35f,.95f,index/24f));
+                float bed=height(p);
+                float depth=p.y-bed;
+                if(depth<.85f || depth>3.35f || Mathf.Abs(depth-habitatDepth)>=best) continue;
+                if (Mathf.Abs(height(p+Vector3.right*.35f)-height(p-Vector3.right*.35f))>1.1f ||
+                    Mathf.Abs(height(p+Vector3.forward*.35f)-height(p-Vector3.forward*.35f))>1.1f) continue;
+                p.y=bed;
+                candidate=p;
+                best=Mathf.Abs(depth-habitatDepth);
+            }
+            if(candidate!=Vector3.zero) clusters.Add(candidate);
+        }
+    }
+}
+if(clusters.Count<12) throw new InvalidOperationException("물풀 배치 수심 표본 부족 "+clusters.Count);
+Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("C1 수중 생태와 하상 암반");
+try
+{
+    var mat=new Material(shader){name="C1_Perch"};
+    mat.SetTexture("_BaseMap",source.mainTexture);
+    mat.SetColor("_BaseColor",source.HasProperty("_Color")?source.color:Color.white);
+    mat.SetFloat("_Metallic",.05f);
+    mat.SetFloat("_Smoothness",.31f);
+    AssetDatabase.CreateAsset(mat,materialPath);
+    foreach(var renderer in swimmers)
+    {
+        Undo.RecordObject(renderer,"C1 물고기 URP 재질");
+        renderer.sharedMaterial=mat;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+    }
+    for(int i=0;i<clusters.Count;i++)
+    {
+        var p=clusters[i];
+        var plant=(GameObject)PrefabUtility.InstantiatePrefab(reeds[i%reeds.Length],grotto);
+        Undo.RegisterCreatedObjectUndo(plant,"C1 물풀");
+        plant.name="물풀 군락 "+(i+1);
+        plant.transform.position=p-Vector3.up*.06f;
+        plant.transform.rotation=Quaternion.Euler(0f,rand()*360f,0f);
+        plant.transform.localScale*=Mathf.Lerp(.48f,.83f,rand());
+        foreach(var collider in plant.GetComponentsInChildren<Collider>()) collider.enabled=false;
+    }
+    var baseline=AssetDatabase.LoadAssetAtPath<TerrainData>("Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_3_3_Groundwork.asset");
+    foreach(var rock in root.GetComponentsInChildren<Transform>().Where(t=>t.name=="PF_EastLands_RiverRock_Cluster_01" &&
+        Vector2.Distance(new Vector2(t.position.x,t.position.z),new Vector2(1658.23f,1659.13f))<16f))
+    {
+        var p=rock.position-tile.transform.position;
+        float before=baseline.GetInterpolatedHeight(p.x/512f,p.z/512f)+tile.transform.position.y;
+        float delta=height(rock.position)-before;
+        Undo.RecordObject(rock,"C1 강돌 접지");
+        rock.position+=Vector3.up*delta;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(rock);
+    }
+    var cave=grotto.Find("Dng_Wall_C1Grotto").GetComponent<MeshCollider>();
+    var o=link.impact.position;
+    var direction=new Vector3(.679f,0f,.734f).normalized;
+    var across=Vector3.Cross(direction,Vector3.up);
+    int checks=0;
+    Physics.SyncTransforms();
+    foreach(var x in new[]{new Vector3(1.3f,32.65f,4.65f),new Vector3(4.1f,33.35f,5.8f),new Vector3(6.6f,34.05f,7.9f),
+        new Vector3(8.7f,34.62f,10.6f),new Vector3(10.1f,34.90f,13.8f),new Vector3(10.4f,35f,17.2f)})
+    {
+        var p=o+direction*x.x+across*x.z;p.y=x.y;
+        RaycastHit hit;
+        if(!cave.Raycast(new Ray(p+Vector3.up,Vector3.down),out hit,2f)||Mathf.Abs(hit.point.y-p.y)>.15f ||
+           !cave.Raycast(new Ray(p+Vector3.up,Vector3.up),out hit,5f)||hit.distance<1.4f ||
+           Physics.CheckCapsule(p+Vector3.up*.54f,p+Vector3.up*1.51f,.32f,~0,QueryTriggerInteraction.Ignore))
+            throw new InvalidOperationException("동굴 바닥 또는 천장 충돌 검사 실패 "+p);
+        checks++;
+    }
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("C1 저장 실패");
+    Undo.CollapseUndoOperations(group);
+    return "동굴 바닥·천장·중심 캡슐 "+checks+" 지점, 물풀 "+clusters.Count+"군락, URP 물고기 "+swimmers.Length+"마리";
+}
+catch
+{
+    Undo.RevertAllDownToGroup(group);
+    if(AssetDatabase.LoadMainAssetAtPath(materialPath)) AssetDatabase.DeleteAsset(materialPath);
+    throw;
+}

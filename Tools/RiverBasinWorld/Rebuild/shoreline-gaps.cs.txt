@@ -1,0 +1,129 @@
+// 저장 지형과 실제 수면 삼각형을 1m 간격으로 대조해 하상이 드러난 메시 끝을 물가까지 잇는다.
+const bool Apply = false;
+const int N = 4096;
+const int Reach = 48;
+const string Folder = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/ShoreJoins";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km" || Application.isPlaying || (Apply && scene.isDirty)) throw new Exception("저장된 4km 편집 씬 필요");
+var renderers = UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)
+    .Where(r => r.gameObject.scene == scene && r.enabled && r.sharedMaterial).ToArray();
+var water = renderers.Where(r => r.sharedMaterial.shader.name == "UPlayGround/Environment/Lake Water"
+    && !AssetDatabase.GetAssetPath(r.GetComponent<MeshFilter>().sharedMesh).StartsWith(Folder + "/")
+    && (r.bounds.min.y > 0.1f || r.name.StartsWith("Water_"))).OrderBy(r=>r.name).ToArray();
+var terrain = new Terrain[8,8];
+foreach (var t in Terrain.activeTerrains.Where(t=>t.gameObject.scene==scene))
+{
+    var p=t.transform.position;
+    int tx=Mathf.RoundToInt(p.x/512), tz=Mathf.RoundToInt(p.z/512);
+    if(tx>=0 && tx<8 && tz>=0 && tz<8 && t.terrainData.size.x==512) terrain[tx,tz]=t;
+}
+Func<int,int,float> ground=(x,z)=>{
+    var t=terrain[x/512,z/512];
+    return t == null ? float.PositiveInfinity : t.SampleHeight(new Vector3(x+.5f,0,z+.5f))+t.transform.position.y;
+};
+var owner=new byte[N*N];
+var level=new float[N*N];
+var steps=new byte[N*N];
+// 모든 원본을 먼저 래스터화한다. 인접 수역과 이미 덮인 면은 확장하지 않는다.
+for(int id=0;id<water.Length;id++)
+{
+    var f=water[id].GetComponent<MeshFilter>();var m=f.sharedMesh;
+    var vs=m.vertices;var ix=m.triangles;
+    for(int j=0;j<vs.Length;j++) vs[j]=f.transform.TransformPoint(vs[j]);
+    for(int j=0;j<ix.Length;j+=3)
+    {
+        var a=vs[ix[j]];var b=vs[ix[j+1]];var c=vs[ix[j+2]];
+        var u=b-a;var v=c-a;float det=u.x*v.z-u.z*v.x;
+        if(Mathf.Abs(det)<.00001f)continue;
+        int x0=Mathf.Max(0,Mathf.CeilToInt(Mathf.Min(a.x,Mathf.Min(b.x,c.x))-.5f)),x1=Mathf.Min(N-1,Mathf.FloorToInt(Mathf.Max(a.x,Mathf.Max(b.x,c.x))-.5f));
+        int z0=Mathf.Max(0,Mathf.CeilToInt(Mathf.Min(a.z,Mathf.Min(b.z,c.z))-.5f)),z1=Mathf.Min(N-1,Mathf.FloorToInt(Mathf.Max(a.z,Mathf.Max(b.z,c.z))-.5f));
+        for(int z=z0;z<=z1;z++)for(int x=x0;x<=x1;x++){
+            float dx=x+.5f-a.x,dz=z+.5f-a.z;
+            float s=(dx*v.z-dz*v.x)/det,t=(u.x*dz-u.z*dx)/det;
+            if(s<-.00001f || t<-.00001f || s+t>1.00001f)continue;
+            int k=z*N+x;float y=a.y+s*u.y+t*v.y;
+            if(owner[k]!=0 && level[k]>=y)continue;
+            owner[k]=(byte)(id+1);level[k]=y;
+        }
+    }
+}
+// 낙수 단차와 독립 관개 시설은 각각 자체 유입·유출 경계를 가진다.
+foreach(var r in renderers.Where(r=>r.sharedMaterial.shader.name=="UPlayGround/Environment/Lake Wide Fall" || r.sharedMaterial.name=="좁은 관개 수면")){
+    var b=r.bounds;b.Expand(new Vector3(5,0,5));
+    for(int z=Mathf.Max(0,(int)b.min.z);z<=Mathf.Min(N-1,(int)b.max.z);z++)
+    for(int x=Mathf.Max(0,(int)b.min.x);x<=Mathf.Min(N-1,(int)b.max.x);x++) steps[z*N+x]=255;
+}
+var offsets=new[]{1,-1,N,-N};var queue=new Queue<int>();
+for(int z=1;z<N-1;z++)for(int x=1;x<N-1;x++){
+    int k=z*N+x;
+    if(owner[k]==0 || level[k]<.1f || steps[k]!=0)continue;
+    if(owner[k-1]==0 || owner[k+1]==0 || owner[k-N]==0 || owner[k+N]==0)queue.Enqueue(k);
+}
+var added=new List<int>();var spills=new HashSet<int>();int capped=0;
+while(queue.Count>0){
+    int k=queue.Dequeue();
+    foreach(int o in offsets){
+        int n=k+o,x=n%N,z=n/N;
+        if(x<1 || x>=N-1 || z<1 || z>=N-1 || owner[n]!=0 || steps[n]!=0)continue;
+        if(ground(x,z)>=level[k]-.015f)continue;
+        if(steps[k]>=Reach){spills.Add(k);capped++;continue;}
+        owner[n]=owner[k];level[n]=level[k];steps[n]=(byte)(steps[k]+1);added.Add(n);queue.Enqueue(n);
+    }
+}
+// 다른 높이의 하천이나 열린 절벽으로 빠져나가는 영역은 자동으로 범람시키지 않는다.
+var rejected=new HashSet<int>(spills);
+foreach(int k in added) foreach(int o in offsets){
+    int n=k+o;
+    if(steps[n]==255 || owner[n]!=0 && Mathf.Abs(level[n]-level[k])>.65f)rejected.Add(k);
+}
+foreach(int k in rejected)queue.Enqueue(k);
+while(queue.Count>0){
+    int k=queue.Dequeue();
+    foreach(int o in offsets){int n=k+o;
+        if(steps[n]>0 && steps[n]<255 && rejected.Add(n))queue.Enqueue(n);
+    }
+}
+added.RemoveAll(k=>rejected.Contains(k));
+var groups=added.GroupBy(k=>owner[k]-1).OrderBy(g=>g.Key).ToArray();
+string report="추가 격자 "+added.Count+" / 개방·단차 제외 "+rejected.Count+" / 거리 한계 "+capped+" / "+string.Join(", ",groups.Select(g=>water[g.Key].name+"="+g.Count()).ToArray());
+if(!Apply)return report;
+var root=scene.GetRootGameObjects().Single(r=>r.name=="RiverBasin 수면");
+if(AssetDatabase.IsValidFolder(Folder))throw new Exception("이미 저장된 보정 메시가 있습니다.");
+var source=GameObject.Find("RiverBasin 수면/Water_1_2").GetComponent<UPlayGround.Gameplay.World.UnderwaterRegion>();
+AssetDatabase.CreateFolder(System.IO.Path.GetDirectoryName(Folder).Replace((char)92,'/'),"ShoreJoins");
+// 같은 재질의 작은 보정면을 권역별로 묶는다. 원본 메시와 수영 높이장은 그대로 사용한다.
+foreach(var group in added.GroupBy(k=>new { material=water[owner[k]-1].sharedMaterial, x=(k%N)/2048, z=(k/N)/2048 })){
+    var cells=new Dictionary<int,float>();
+    foreach(int k in group)for(int dz=-1;dz<=1;dz++)for(int dx=-1;dx<=1;dx++){
+        int n=k+dz*N+dx;
+        if(steps[n]==255 || rejected.Contains(n) || owner[n]!=0 && Mathf.Abs(level[n]-level[k])>.15f)continue;
+        cells[n]=owner[n]!=0 ? level[n] : level[k];
+    }
+    var corners=new Dictionary<int,int>();var heights=new Dictionary<int,Vector2>();
+    foreach(var p in cells){int x=p.Key%N,z=p.Key/N;for(int dz=0;dz<=1;dz++)for(int dx=0;dx<=1;dx++){
+        int corner=(z+dz)*(N+1)+x+dx;Vector2 sum;heights.TryGetValue(corner,out sum);heights[corner]=sum+new Vector2(p.Value,1);
+    }}
+    var vertices=new List<Vector3>();var uv=new List<Vector2>();var tris=new List<int>();
+    foreach(var p in heights){int x=p.Key%(N+1),z=p.Key/(N+1);corners[p.Key]=vertices.Count;
+        vertices.Add(new Vector3(x,p.Value.x/p.Value.y,z));uv.Add(new Vector2(x/6f,z/6f));
+    }
+    foreach(var p in cells){int a=(p.Key/N)*(N+1)+p.Key%N;
+        tris.AddRange(new[]{corners[a],corners[a+N+1],corners[a+1],corners[a+1],corners[a+N+1],corners[a+N+2]});
+    }
+    var mesh=new Mesh{name="Shore_"+group.Key.x+"_"+group.Key.z+"_"+group.Key.material.name};
+    if(vertices.Count>65535)mesh.indexFormat=UnityEngine.Rendering.IndexFormat.UInt32;
+    mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.SetTriangles(tris,0);mesh.RecalculateBounds();
+    AssetDatabase.CreateAsset(mesh,Folder+"/"+mesh.name+".asset");
+    var go=new GameObject(mesh.name);Undo.RegisterCreatedObjectUndo(go,"물가 보정면 연결");
+    go.transform.SetParent(root.transform,true);
+    var filter=go.AddComponent<MeshFilter>();filter.sharedMesh=mesh;
+    var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=group.Key.material;
+    renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+    var region=go.AddComponent<UPlayGround.Gameplay.World.UnderwaterRegion>();
+    var data=new SerializedObject(region);
+    data.FindProperty("_visualOnlyMesh").objectReferenceValue=filter;
+    data.FindProperty("_openWater").boolValue=true;data.ApplyModifiedProperties();
+    region.Bind(source.Surface,source.Profile);EditorUtility.SetDirty(region);
+}
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("보정 수면 저장 실패");
+return report;

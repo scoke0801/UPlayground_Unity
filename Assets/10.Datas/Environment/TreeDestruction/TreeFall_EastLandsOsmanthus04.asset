@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.ReactiveEnvironment.EnvironmentDestructionRecipeSO
   mode: 1
   completionPolicy: 1
-  settlementSeconds: 0.1
-  blockedCollapseSeconds: 0.35
-  clearingSeconds: 0.45
+  settlementSeconds: 0.45
+  blockedCollapseSeconds: 0.7
+  clearingSeconds: 0.65
   fallSeconds: 2
   fallAcceleration: 2.2
   fallAngle: 85

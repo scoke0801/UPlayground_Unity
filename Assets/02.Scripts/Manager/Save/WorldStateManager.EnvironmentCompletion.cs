@@ -95,7 +95,14 @@ namespace UPlayGround.Manager
             switch (state.phase)
             {
                 case EnvironmentCompletionPhase.Falling:
-                    if (!pose.initialized || pose.isFalling || pose.usedFallback && state.elapsed < recipe.blockedCollapseSeconds) return;
+                    state.elapsed = Mathf.Min(state.elapsed, pose.usedFallback ? recipe.blockedCollapseSeconds : recipe.fallSeconds);
+                    if (!pose.initialized || pose.isFalling) return;
+                    if (pose.usedFallback && state.elapsed < recipe.blockedCollapseSeconds
+                        || recipe.mode == EnvironmentDestructionMode.Swap && recipe.swapCollapseAngle > 0 && state.elapsed < recipe.fallSeconds)
+                    {
+                        if (binding.target is ReactiveEnvironmentObject presenting) presenting.ApplyCompletion(pose, false);
+                        return;
+                    }
                     state.reason = pose.usedFallback ? EnvironmentSettlementReason.BlockedInitially
                         : pose.progress >= 1 || recipe.mode == EnvironmentDestructionMode.Swap
                             ? EnvironmentSettlementReason.Completed : EnvironmentSettlementReason.BlockedDuringFall;

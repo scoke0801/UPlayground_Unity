@@ -45,7 +45,10 @@ namespace UPlayGround.EditorTools
             {
                 EnsureFolder(Data, created);
                 EnsureFolder(Variants, created);
-                var species = Species.Select(entry => CreateSpecies(entry, preview, created)).ToArray();
+                var broadleaves = Species.Select(entry => CreateSpecies(entry, preview, created)).ToArray();
+                var conifers = new[] { "Straight", "Twisted", "Multi01" }
+                    .Select(form => CreateConifer(form, preview, created)).ToArray();
+                var species = broadleaves.Concat(conifers).ToArray();
                 var roots = scene.GetRootGameObjects();
                 var terrains = new List<Terrain>();
                 var assets = new List<TerrainTreePromotionTileSO>();
@@ -56,6 +59,8 @@ namespace UPlayGround.EditorTools
                 foreach (var terrain in roots.SelectMany(root => root.GetComponentsInChildren<Terrain>(true)).OrderBy(value => value.name))
                 {
                     var data = terrain.terrainData;
+                    if (connected.TryGetValue(terrain, out var current) && current != null)
+                        PaintForest(terrain, current, broadleaves, conifers);
                     var prototypes = data.treePrototypes;
                     var mapped = species.Where(entry => prototypes.Any(prototype => prototype.prefab == entry.source)).ToArray();
                     if (mapped.Length == 0 || data.treeInstanceCount == 0) continue;
@@ -83,10 +88,11 @@ namespace UPlayGround.EditorTools
                 WriteReferences(manager, terrains, assets, weather);
 
                 foreach (var table in assets) AssetDatabase.SaveAssetIfDirty(table);
+                foreach (var terrain in terrains) AssetDatabase.SaveAssetIfDirty(terrain.terrainData);
                 EditorSceneManager.MarkSceneDirty(scene);
                 if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("4km 씬 저장에 실패했습니다.");
                 Undo.CollapseUndoOperations(group);
-                return $"타일 {terrains.Count}장, 승격 대상 {eligible}그루, 목서 {species.Length}종";
+                return $"타일 {terrains.Count}장, 승격 대상 {eligible}그루, 수종 {species.Length}종";
             }
             catch
             {
@@ -146,6 +152,126 @@ namespace UPlayGround.EditorTools
                 }
                 throw;
             }
+        }
+
+        private static TerrainTreePromotionTileSO.Species CreateConifer(string form, Scene preview, List<string> created)
+        {
+            var original = Load<GameObject>(Prefabs + "/PF_ReactiveEastLandsConifer" + form + ".prefab");
+            var actor = SavePrefab(Variants + "/PF_Reactive_Conifer" + form + ".prefab", original, preview, created, root =>
+            {
+                foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>(true))
+                {
+                    var materials = renderer.sharedMaterials;
+                    for (int i = 0; i < materials.Length; i++)
+                    {
+                        var leaf = materials[i];
+                        if (!leaf || !leaf.HasProperty("_Foliage_Color_Top")) continue;
+                        string palette = form == "Straight" ? "" : form;
+                        string path = Data + "/ForestConifer" + palette + "_" + leaf.name + ".mat";
+                        var green = AssetDatabase.LoadAssetAtPath<Material>(path);
+                        if (!green)
+                        {
+                            green = new Material(leaf) { enableInstancing = true };
+                            Color top = new Color(.24f, .43f, .27f), bottom = new Color(.085f, .22f, .14f);
+                            if (form == "Twisted")
+                            {
+                                top = new Color(.32f, .46f, .24f);
+                                bottom = new Color(.13f, .24f, .12f);
+                            }
+                            else if (form == "Multi01")
+                            {
+                                top = new Color(.20f, .40f, .32f);
+                                bottom = new Color(.075f, .21f, .17f);
+                            }
+                            green.SetColor("_Foliage_Color_Top", top);
+                            green.SetColor("_Foliage_Color_Bottom", bottom);
+                            if (green.HasProperty("_Always_On_Fresnel_Color"))
+                                green.SetColor("_Always_On_Fresnel_Color", new Color(.12f, .23f, .15f));
+                            SaveAsset(green, path, created);
+                        }
+                        materials[i] = green;
+                    }
+                    renderer.sharedMaterials = materials;
+                }
+            });
+            GameObject Display(Transform model, string suffix) =>
+                SavePrefab(Variants + "/PF_Terrain_Conifer" + form + suffix + ".prefab", model.gameObject, preview, created, root =>
+                {
+                    root.SetActive(true);
+                    root.transform.localPosition = Vector3.zero;
+                    foreach (var collider in root.GetComponentsInChildren<Collider>(true))
+                        UnityEngine.Object.DestroyImmediate(collider);
+                    var group = root.GetComponent<LODGroup>();
+                    if (group && suffix.Length == 0)
+                    {
+                        // 지형 렌더링에서 비는 임포스터 대신 마지막 저해상도 메시로 능선을 잇는다.
+                        var levels = group.GetLODs().Take(3).ToArray();
+                        levels[levels.Length - 1].screenRelativeTransitionHeight = .004f;
+                        group.SetLODs(levels);
+                        group.RecalculateBounds();
+                    }
+                });
+            var intact = actor.transform.Find("Intact");
+            var standing = Display(intact.Cast<Transform>().Single(t => t.GetComponentInChildren<MeshRenderer>(true)), "");
+            var stump = Display(actor.transform.Find("Remnant").Cast<Transform>().Single(t => t.name.EndsWith("_Stump")), "_Stump");
+            var hit = intact.Find("TrunkHit").GetComponent<CapsuleCollider>();
+            return new TerrainTreePromotionTileSO.Species { source = standing, standing = standing, stump = stump,
+                actor = actor.GetComponent<ReactiveEnvironmentObject>(), trunkRadius = hit.radius, trunkHeight = hit.height,
+                trunkCenter = actor.transform.InverseTransformPoint(hit.transform.TransformPoint(hit.center)) };
+        }
+
+        private static void PaintForest(Terrain terrain, TerrainTreePromotionTileSO table,
+            TerrainTreePromotionTileSO.Species[] broadleaves, TerrainTreePromotionTileSO.Species[] conifers)
+        {
+            var data = terrain.terrainData;
+            var prototypes = data.treePrototypes.ToList();
+            var eligible = new HashSet<GameObject>(broadleaves.Select(s => s.source));
+            var instances = data.treeInstances;
+            bool changed = false;
+            for (int i = 0; i < instances.Length; i++)
+            {
+                var tree = instances[i];
+                var source = prototypes[tree.prototypeIndex].prefab;
+                float scale = 1f;
+                if (!eligible.Contains(source))
+                {
+                    // 숲 타일의 하층 식생은 기존 높이 차이를 살려 어린 침엽수로 연결한다.
+                    switch (source.name)
+                    {
+                        case "TGV_Birch_Tree_04B":
+                        case "TGV_Beech_Tree_03B":
+                        case "TGV_Beech_Tree_05A": scale = .65f; break;
+                        case "PF_Terrain_FarmGenTreeYoung":
+                        case "TGV_Birch_Sapling_01B":
+                        case "PF_Terrain_TgvBeechSapling": scale = .30f; break;
+                        case "PF_EastLands_Osmanthus_Bush_01_Copper_23":
+                        case "PF_EastLands_Osmanthus_Bush_03_Green_24":
+                        case "PF_EastLands_Osmanthus_Bush_02_Green_25": scale = .16f; break;
+                        default: continue;
+                    }
+                }
+                var pos = terrain.transform.position + Vector3.Scale(tree.position, data.size);
+                float patch = Mathf.PerlinNoise(pos.x * .019f, pos.z * .019f);
+                var model = conifers[patch < .43f ? 1 : patch > .59f ? 2 : 0].source;
+                if (!changed)
+                {
+                    if (!MatchesInstances(table, data)) throw new InvalidOperationException(terrain.name + " 배치 표 갱신 필요");
+                    Undo.RegisterCompleteObjectUndo(data, "깊은 숲 침엽수 배치");
+                    Undo.RecordObject(table, "수목 ID 유지");
+                    changed = true;
+                }
+                int index = prototypes.FindIndex(p => p.prefab == model);
+                if (index < 0) { index = prototypes.Count; prototypes.Add(new TreePrototype { prefab = model }); }
+                instances[i].prototypeIndex = index;
+                instances[i].heightScale *= scale;
+                instances[i].widthScale *= scale;
+                table.placements[i].sourcePrototype = model;
+            }
+            if (!changed) return;
+            data.treePrototypes = prototypes.ToArray();
+            data.SetTreeInstances(instances, false);
+            terrain.Flush();
+            EditorUtility.SetDirty(data);
         }
 
         private static bool MatchesInstances(TerrainTreePromotionTileSO table, TerrainData data)

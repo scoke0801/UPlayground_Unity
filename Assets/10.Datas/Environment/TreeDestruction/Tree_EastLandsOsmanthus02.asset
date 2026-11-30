@@ -44,7 +44,7 @@ MonoBehaviour:
     externalScorchLimit: 0.35
   impactDrops:
   - itemData: {fileID: 11400000, guid: f50d1b71fd51f0f42897f98f6289d48d, type: 2}
-    rate: 100
+    rate: 60
     minimumDropCount: 1
     maximumDropCount: 4
   fireDrops: []

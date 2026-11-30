@@ -18,6 +18,7 @@ namespace UPlayGround.Data.ReactiveEnvironment
         [Min(0.01f)] public float fallSeconds = 1.2f;
         [Range(1, 4)] public float fallAcceleration = 1;
         [Range(1, 90)] public float fallAngle = 85;
+        [Range(0, 90)] public float swapCollapseAngle;
         [Range(0.5f, 10)] public float sweepStepDegrees = 3;
         [Min(0.01f)] public float trunkLength = 4;
         [Min(0.01f)] public float trunkRadius = 0.2f;
@@ -32,6 +33,9 @@ namespace UPlayGround.Data.ReactiveEnvironment
             && EnvironmentReaction.IsNonNegativeFinite(blockedCollapseSeconds) && blockedCollapseSeconds > 0
             && EnvironmentReaction.IsNonNegativeFinite(clearingSeconds) && clearingSeconds > 0)
             && (mode == EnvironmentDestructionMode.Swap
+                && EnvironmentReaction.IsNonNegativeFinite(swapCollapseAngle) && swapCollapseAngle <= 90
+                && (swapCollapseAngle == 0 || completionPolicy == EnvironmentCompletionPolicy.ClearAfterSettlement
+                    && EnvironmentReaction.IsNonNegativeFinite(fallSeconds) && fallSeconds > 0)
             || mode == EnvironmentDestructionMode.DirectionalFall && EnvironmentReaction.IsNonNegativeFinite(fallSeconds)
             && EnvironmentReaction.IsNonNegativeFinite(fallAcceleration) && fallAcceleration >= 1 && fallAcceleration <= 4
             && fallSeconds > 0 && fallAngle > 0 && fallAngle <= 90 && sweepStepDegrees >= 0.5f && sweepStepDegrees <= 10

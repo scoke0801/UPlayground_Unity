@@ -313,13 +313,23 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
         private void LateUpdate()
         {
             foreach (var tile in _runtimeTiles)
-            {
-                if (!tile.colliderDirty) continue;
-                using var measure = CommitMarker.Auto();
-                if (tile.instancesDirty) tile.data.Runtime.SetTreeInstances(tile.working, false);
-                tile.data.RefreshCollider();
-                tile.colliderDirty = tile.instancesDirty = false;
-            }
+                CommitTile(tile);
+        }
+
+        internal static void CommitStandingRemoval(IDamageable promotedTree)
+        {
+            // 같은 프레임에 승격과 벌목이 일어나면 기존 지형 줄기가 낙하 판정을 막을 수 있다.
+            if (promotedTree is Tree tree && tree.active != null && tree.tile.working[tree.index].heightScale == 0)
+                CommitTile(tree.tile);
+        }
+
+        private static void CommitTile(Tile tile)
+        {
+            if (!tile.colliderDirty) return;
+            using var measure = CommitMarker.Auto();
+            if (tile.instancesDirty) tile.data.Runtime.SetTreeInstances(tile.working, false);
+            tile.data.RefreshCollider();
+            tile.colliderDirty = tile.instancesDirty = false;
         }
 
         private Vector2Int Cell(Vector3 point)

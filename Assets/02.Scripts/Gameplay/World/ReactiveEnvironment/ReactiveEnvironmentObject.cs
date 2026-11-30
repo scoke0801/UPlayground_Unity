@@ -42,6 +42,9 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
                     && _appliedDestruction.completion.phase < EnvironmentCompletionPhase.Cleared);
         private Collider[] _remnantColliders;
         private bool[] _remnantColliderEnabled;
+        private Collider[] _collapseColliders;
+        private bool[] _collapseColliderEnabled;
+        private Quaternion _collapseRotation;
         private EnvironmentCompletionPhase _appliedPhase;
         /// <summary>움직이는 수관 대신 고정 절단점을 보상의 기준으로 사용한다.</summary>
         public Vector3 RewardPosition => _destruction != null ? _destruction.RewardPosition : transform.position;
@@ -163,6 +166,13 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             _remnantColliders = _remnant != null ? _remnant.GetComponentsInChildren<Collider>(true) : System.Array.Empty<Collider>();
             _remnantColliderEnabled = new bool[_remnantColliders.Length];
             for (int i = 0; i < _remnantColliders.Length; i++) _remnantColliderEnabled[i] = _remnantColliders[i].enabled;
+            if (_intact != null && _definition?.destruction != null && _definition.destruction.swapCollapseAngle > 0)
+            {
+                _collapseRotation = _intact.transform.localRotation;
+                _collapseColliders = _intact.GetComponentsInChildren<Collider>(true);
+                _collapseColliderEnabled = new bool[_collapseColliders.Length];
+                for (int i = 0; i < _collapseColliders.Length; i++) _collapseColliderEnabled[i] = _collapseColliders[i].enabled;
+            }
             if (_visualRoot != null) _visualRotation = _visualRoot.localRotation;
             _surfaceProperties = new MaterialPropertyBlock();
             _surfaces ??= System.Array.Empty<Renderer>();
@@ -240,6 +250,8 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             if (_definition.surfaceBackend == EnvironmentSurfaceBackend.ReactiveToon
                 && ReactiveEnvironmentSurface.Validate(transform, GetSurfaceBindings(), _excludedSurfaces) != null) return false;
             if (_definition.destruction != null && (_destruction == null || !_destruction.IsValid(_definition.destruction))) return false;
+            if (_destruction?.RetainedStump != null && (_remnant == null || _destruction.RetainedStump.parent != _remnant.transform))
+                return false;
             return true;
         }
 
@@ -355,11 +367,19 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             }
             if (applyStructure && _definition.reaction.canBreak)
             {
-                _intact.SetActive(!state.isBroken);
+                if (_collapseColliders == null) _intact.SetActive(!state.isBroken);
+                else
+                    for (int i = 0; i < _collapseColliders.Length; i++)
+                        if (_collapseColliders[i] != null)
+                            _collapseColliders[i].enabled = !state.isBroken && _collapseColliderEnabled[i];
                 _remnant.SetActive(state.isBroken);
             }
             if (applyStructure)
+            {
+                if (state.isBroken && destruction is { initialized: false })
+                    TerrainTreePromotion.CommitStandingRemoval(_promotedTree);
                 _destruction?.Apply(_definition.destruction, destruction ?? new EnvironmentDestructionSaveState(), state.isBroken);
+            }
             if (changed && _world != null)
                 _world.NotifyEnvironmentStructureChanged(this, GetReactionBounds());
             if (applyFlame && _flame != null) _flame.SetActive(state.combustion == EnvironmentCombustion.Burning);
@@ -369,7 +389,7 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             if (_definition.surfaceBackend == EnvironmentSurfaceBackend.ReactiveToon)
             {
                 // 액터의 색/피격 표현을 공유하는 모델은 기존 슬롯 갱신 경로를 유지한다.
-                _reactiveSurface ??= new ReactiveEnvironmentSurface(GetSurfaceBindings(), !_hasActorOwner);
+                _reactiveSurface ??= new ReactiveEnvironmentSurface(GetAnimatedSurfaceBindings(), !_hasActorOwner);
                 _reactiveSurface.Apply(state, _definition.reaction.maxDurability, _definition.reaction.initialFuel);
                 ApplyCompletion(destruction, false);
                 if (_impactAnchor != null && _definition.presentation != null)
@@ -404,11 +424,20 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             bool settled = completion.phase >= EnvironmentCompletionPhase.Settled;
             bool ended = completion.phase >= EnvironmentCompletionPhase.Clearing;
             bool cleared = completion.phase == EnvironmentCompletionPhase.Cleared;
+            if (_collapseColliders != null)
+            {
+                var recipe = _definition.destruction;
+                float progress = settled ? 1 : Mathf.Clamp01(completion.elapsed / recipe.fallSeconds);
+                float angle = recipe.swapCollapseAngle * progress * progress;
+                _intact.transform.localRotation = _collapseRotation * Quaternion.AngleAxis(angle, Vector3.right);
+                _intact.SetActive(!cleared);
+            }
             if (_remnantColliders != null)
                 for (int i = 0; i < _remnantColliders.Length; i++)
                     if (_remnantColliders[i] != null) _remnantColliders[i].enabled = !State.isBroken && _remnantColliderEnabled[i];
             _destruction?.ApplyCompletion(settled, cleared);
-            if (_remnant != null) _remnant.SetActive(State.isBroken && !cleared);
+            if (_remnant != null)
+                _remnant.SetActive(State.isBroken && (!cleared || _destruction?.RetainedStump != null));
             if (ended)
             {
                 if (_combustionEffects != null) foreach (var effect in _combustionEffects) effect.Release();
@@ -451,6 +480,13 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             RequestFixedTickIfNeeded();
         }
 
+        private EnvironmentSurfaceBinding[] GetAnimatedSurfaceBindings()
+        {
+            var bindings = GetSurfaceBindings();
+            var stump = _destruction?.RetainedStump;
+            return stump == null ? bindings : System.Array.FindAll(bindings, binding => !binding.renderer.transform.IsChildOf(stump));
+        }
+
         private Bounds GetReactionBounds()
         {
             var bounds = new Bounds(transform.position, Vector3.zero);
@@ -464,7 +500,14 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
         {
             float before = State.durability;
             Vector3 normal = ResolveImpactNormal(request);
-            _destruction?.SetImpactDirection(request.AttackDirection);
+            Vector3 fallDirection = request.AttackDirection;
+            if (_destruction?.RetainedStump != null && !request.IsProjectile && request.Attacker != null)
+            {
+                // 무기의 횡베기 방향 대신 타격을 받은 쪽에서 바깥으로 넘어간다.
+                var away = Vector3.ProjectOnPlane(transform.position - request.Attacker.transform.position, Vector3.up);
+                if (away.sqrMagnitude > 0.001f) fallDirection = away;
+            }
+            _destruction?.SetImpactDirection(fallDirection);
             bool accepted = CanTakeDamage() && _world.ApplyEnvironmentCombatHit(this, request.Damage, request.EnvironmentHit);
             float damage = accepted ? before - State.durability : 0;
             if (damage > 0) PresentImpact(request.HitPoint, request.AttackDirection, normal);

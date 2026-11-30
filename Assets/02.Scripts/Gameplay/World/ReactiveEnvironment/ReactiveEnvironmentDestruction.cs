@@ -8,8 +8,11 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
     /// <summary>사전 파손 형상과 안전한 방향성 낙하를 적용한다. Update와 임의 메시 절단을 사용하지 않는다.</summary>
     public sealed class ReactiveEnvironmentDestruction : MonoBehaviour
     {
+        private enum FallContact { None, Terrain, Obstacle }
+
         [SerializeField] private Transform _fallPivot;
         [SerializeField] private GameObject _blockedFallback;
+        [SerializeField] private Transform _retainedStump;
         [SerializeField] private Collider[] _shelterColliders;
         [SerializeField] private NavMeshObstacle[] _standingObstacles;
         [SerializeField] private NavMeshObstacle[] _remnantObstacles;
@@ -22,7 +25,9 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
         private EnvironmentDestructionRecipeSO _recipe;
         private Vector3 _impactDirection;
         private PhysicsScene _physicsScene;
+        private int _playerLayerMask;
         public Vector3 RewardPosition => _fallPivot != null ? _fallPivot.position : transform.position;
+        internal Transform RetainedStump => _retainedStump;
 
         /// <summary>정착한 잔해는 통행을 막지 않고 단말 포즈는 숨긴다.</summary>
         public void ApplyCompletion(bool settled, bool cleared)
@@ -39,8 +44,11 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
         {
             if (_hasInitialized) return;
             _hasInitialized = true;
+            int playerLayer = LayerMask.NameToLayer("Player");
+            _playerLayerMask = playerLayer >= 0 ? 1 << playerLayer : 0;
             _physicsScene = gameObject.scene.GetPhysicsScene();
-            if (_fallPivot != null) _initialLocalRotation = _fallPivot.localRotation;
+            if (_fallPivot != null)
+                _initialLocalRotation = _fallPivot.localRotation;
             _shelterColliders ??= System.Array.Empty<Collider>();
             _standingObstacles ??= System.Array.Empty<NavMeshObstacle>();
             _remnantObstacles ??= System.Array.Empty<NavMeshObstacle>();
@@ -93,10 +101,11 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             for (int i = 1; i <= samples; i++)
             {
                 float progress = Mathf.Lerp(startAngle, endAngle, (float)i / samples);
-                if (IsBlocked(_state.direction.ToVector3(), progress))
+                var contact = GetFallContact(_state.direction.ToVector3(), progress);
+                if (contact != FallContact.None)
                 {
                     _state.isFalling = false;
-                    // 움직이는 액터를 콜라이더로 밀거나 관통시키지 않고 직전의 안전 포즈에서 멈춘다.
+                    // 지형과 장애물에 닿기 직전의 포즈에서 정착한다.
                     break;
                 }
                 _state.progress = progress;
@@ -115,6 +124,9 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
                 && (_fallPivot == null || _blockedFallback == null || !_fallPivot.IsChildOf(transform)
                     || _fallPivot == transform || !_blockedFallback.transform.IsChildOf(transform)
                     || _blockedFallback == gameObject)) return false;
+            if (_retainedStump != null && (recipe.mode != EnvironmentDestructionMode.DirectionalFall
+                || _retainedStump.parent != _fallPivot.parent || _retainedStump == _fallPivot
+                || _retainedStump == _blockedFallback.transform)) return false;
             foreach (var collider in _shelterColliders)
                 if (collider == null || !collider.transform.IsChildOf(transform)) return false;
             foreach (var obstacle in _standingObstacles)
@@ -130,23 +142,34 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             Vector3 direction = _impactDirection.sqrMagnitude > 0.001f ? _impactDirection.normalized
                 : Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
             if (direction.sqrMagnitude < 0.5f) direction = Vector3.forward;
-            // 충격 방향과 측면을 검사해 길막/액터 겹침이 없는 저작 궤적만 선택한다.
+            Vector3 partialDirection = Vector3.zero;
+            int bestStep = 1;
+            // 빈 경로를 우선하되 그루터기가 있는 나무는 장애물 앞의 안전한 각도까지도 낙하시킨다.
+            int samples = Mathf.CeilToInt(recipe.fallAngle / recipe.sweepStepDegrees);
             for (int candidate = 0; candidate < 5; candidate++)
             {
-                float yaw = candidate == 0 ? 0 : candidate == 1 ? 45 : candidate == 2 ? -45 : candidate == 3 ? 90 : -90;
+                float yaw = ((candidate + 1) / 2) * (candidate % 2 == 0 ? -45 : 45);
                 Vector3 option = Quaternion.AngleAxis(yaw, Vector3.up) * direction;
-                bool blocked = false;
-                int samples = Mathf.CeilToInt(recipe.fallAngle / recipe.sweepStepDegrees);
-                for (int step = 0; step <= samples; step++)
-                    if (IsBlocked(option, (float)step / samples)) { blocked = true; break; }
-                if (!blocked) return option;
+                int step = 0;
+                for (; step <= samples; step++)
+                {
+                    var contact = GetFallContact(option, (float)step / samples);
+                    if (contact == FallContact.None) continue;
+                    if ((contact == FallContact.Terrain || _retainedStump != null) && step > bestStep)
+                    {
+                        partialDirection = option;
+                        bestStep = step;
+                    }
+                    break;
+                }
+                if (step > samples) return option;
             }
-            return Vector3.zero;
+            return partialDirection;
         }
 
-        private bool IsBlocked(Vector3 direction, float progress)
+        private FallContact GetFallContact(Vector3 direction, float progress)
         {
-            if (_fallPivot == null || _recipe == null) return false;
+            if (_fallPivot == null || _recipe == null) return FallContact.None;
             Vector3 axis = Vector3.Cross(Vector3.up, direction).normalized;
             Vector3 scale = _fallPivot.lossyScale;
             float radius = _recipe.trunkRadius * (_recipe.useLocalDimensions ? Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z)) : 1);
@@ -154,12 +177,23 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             Vector3 standingUp = _recipe.useLocalDimensions
                 ? _fallPivot.parent.TransformDirection(_initialLocalRotation * Vector3.up) : Vector3.up;
             Vector3 up = Quaternion.AngleAxis(_recipe.fallAngle * progress, axis) * standingUp;
-            Vector3 start = _fallPivot.position + (_recipe.useLocalDimensions ? up : Vector3.up) * (radius * 1.1f);
-            Vector3 end = _fallPivot.position + up * length;
+            Vector3 pivot = _fallPivot.position;
+            Vector3 start = pivot + (_recipe.useLocalDimensions ? up : Vector3.up) * (radius * 1.1f);
+            // 줄기 밑동을 감싼 캡슐이 회전하며 지면 아래로 내려가는 것을 막는다.
+            start.y = Mathf.Max(start.y, pivot.y + radius * 1.1f);
+            Vector3 end = pivot + up * length;
             int count = _physicsScene.OverlapCapsule(start, end, radius, _overlaps,
-                _recipe.fallBlockerLayers, QueryTriggerInteraction.Ignore);
-            for (int i = 0; i < count; i++) if (!_overlaps[i].transform.IsChildOf(transform)) return true;
-            return count == _overlaps.Length;
+                _recipe.fallBlockerLayers.value & ~_playerLayerMask, QueryTriggerInteraction.Ignore);
+            if (count == _overlaps.Length) return FallContact.Obstacle;
+            bool touchesTerrain = false;
+            for (int i = 0; i < count; i++)
+            {
+                var hit = _overlaps[i];
+                if (hit.transform.IsChildOf(transform)) continue;
+                if (hit is not TerrainCollider) return FallContact.Obstacle;
+                touchesTerrain = true;
+            }
+            return touchesTerrain ? FallContact.Terrain : FallContact.None;
         }
 
         private void ApplyPose()

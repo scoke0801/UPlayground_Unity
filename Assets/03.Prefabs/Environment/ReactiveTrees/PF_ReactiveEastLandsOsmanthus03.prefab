@@ -354,6 +354,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Gameplay.World.ReactiveEnvironment.ReactiveEnvironmentDestruction
   _fallPivot: {fileID: 3260027016505080236}
   _blockedFallback: {fileID: 8595300723284682918}
+  _retainedStump: {fileID: 9158098839584216293}
   _shelterColliders:
   - {fileID: 3063240839858602804}
   _standingObstacles:

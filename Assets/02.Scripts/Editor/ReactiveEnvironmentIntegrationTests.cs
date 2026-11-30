@@ -165,6 +165,171 @@ namespace UPlayGround.EditorTools.Tests
             Assert.That(_target.HasPendingFixedTick, Is.False);
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void BlockedTreeKeepsSafePoseBeforeDroppingAndRetainsStump(bool blockedInitially)
+        {
+            _world.UnregisterEnvironment(_target);
+            _target.transform.position = new Vector3(12000, 4000, 12000);
+            _fixtureRecipe.mode = EnvironmentDestructionMode.DirectionalFall;
+            _fixtureRecipe.completionPolicy = EnvironmentCompletionPolicy.ClearAfterSettlement;
+            _fixtureRecipe.fallSeconds = 2;
+            _fixtureRecipe.blockedCollapseSeconds = 0.7f;
+            _fixtureRecipe.trunkLength = 2;
+            _fixtureRecipe.trunkRadius = 0.1f;
+            _fixtureRecipe.fallBlockerLayers = 1;
+            var remnant = _target.transform.Find("Remnant");
+            var pivot = Create("절단 피벗");
+            var fallback = Create("대체 통나무");
+            var stump = Create("밑동");
+            pivot.transform.SetParent(remnant, false);
+            fallback.transform.SetParent(remnant, false);
+            stump.transform.SetParent(remnant, false);
+            stump.SetActive(true);
+            var destruction = _target.GetComponent<ReactiveEnvironmentDestruction>();
+            Set(destruction, "_fallPivot", pivot.transform);
+            Set(destruction, "_blockedFallback", fallback);
+            Set(destruction, "_retainedStump", stump.transform);
+            Set(destruction, "_hasInitialized", false);
+            Assert.That(_world.RegisterEnvironment(_target), Is.True);
+            destruction.SetImpactDirection(Vector3.right);
+            var blocker = Create("낙하 경로 장애물");
+            blocker.AddComponent<BoxCollider>().size = Vector3.one * 4;
+            blocker.transform.position = _target.transform.position + Vector3.up;
+            blocker.SetActive(blockedInitially);
+            Physics.SyncTransforms();
+
+            Assert.That(_world.ApplyEnvironmentCombatHit(_target, _definition.reaction.maxDurability), Is.True);
+            Assert.That(pivot.activeSelf, Is.EqualTo(!blockedInitially));
+            Assert.That(fallback.activeSelf, Is.EqualTo(blockedInitially));
+            Invoke(_world, "FixedTickEnvironment", blockedInitially ? 0.15f : 0.6f);
+            Quaternion safePose = pivot.transform.localRotation;
+            if (!blockedInitially)
+                Assert.That(pivot.transform.up.x, Is.GreaterThan(0.3f));
+            blocker.SetActive(true);
+            Physics.SyncTransforms();
+            Invoke(_world, "FixedTickEnvironment", 0.2f);
+            var save = SaveCompletion();
+            var pose = save.reactiveEnvironment[0].destruction;
+            Assert.That(pose.usedFallback, Is.EqualTo(blockedInitially));
+            Assert.That(pose.isFalling, Is.False);
+            Assert.That(pose.completion.phase, Is.EqualTo(blockedInitially
+                ? EnvironmentCompletionPhase.Falling : EnvironmentCompletionPhase.Settled));
+            Assert.That(pivot.transform.localScale, Is.EqualTo(Vector3.one));
+            Assert.That(Quaternion.Angle(pivot.transform.localRotation, safePose), Is.LessThan(0.01f));
+            Assert.That(_drops.calls, Is.Zero);
+            Invoke(_world, "ImportEnvironment", save);
+            Assert.That(pivot.transform.localScale, Is.EqualTo(Vector3.one));
+            Assert.That(Quaternion.Angle(pivot.transform.localRotation, safePose), Is.LessThan(0.01f));
+
+            if (blockedInitially) Invoke(_world, "FixedTickEnvironment", 0.7f);
+            Assert.That(SaveCompletion().reactiveEnvironment[0].destruction.completion.phase, Is.EqualTo(EnvironmentCompletionPhase.Settled));
+            Assert.That(_drops.calls, Is.Zero);
+            Invoke(_world, "FixedTickEnvironment", _fixtureRecipe.settlementSeconds);
+            Assert.That(_drops.calls, Is.EqualTo(1));
+            Assert.That(pivot.activeSelf, Is.EqualTo(!blockedInitially));
+            Invoke(_world, "FixedTickEnvironment", _fixtureRecipe.clearingSeconds);
+            Assert.That(pivot.activeSelf, Is.False);
+            Assert.That(fallback.activeSelf, Is.False);
+            Assert.That(remnant.gameObject.activeSelf && stump.activeSelf, Is.True);
+            Invoke(_world, "ImportEnvironment", SaveCompletion());
+            Assert.That(remnant.gameObject.activeSelf && stump.activeSelf, Is.True);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void TreeFallsThroughPlayerUntilTerrainContactBeforeReward(bool playerInFallPath)
+        {
+            _world.UnregisterEnvironment(_target);
+            _fixtureRecipe.mode = EnvironmentDestructionMode.DirectionalFall;
+            _fixtureRecipe.completionPolicy = EnvironmentCompletionPolicy.ClearAfterSettlement;
+            _fixtureRecipe.useLocalDimensions = true;
+            _fixtureRecipe.trunkLength = 2;
+            _fixtureRecipe.trunkRadius = 0.25f;
+            _fixtureRecipe.fallBlockerLayers = 1;
+            var ground = Create("낙목 접지면");
+            ground.transform.position = new Vector3(12000, 4000, 12000);
+            var data = new TerrainData { heightmapResolution = 33, size = new Vector3(10, 1, 10) };
+            try
+            {
+                ground.AddComponent<TerrainCollider>().terrainData = data;
+                ground.SetActive(true);
+                _target.transform.position = ground.transform.position + new Vector3(5, 0, 5);
+                var remnant = _target.transform.Find("Remnant");
+                var pivot = Create("절단 피벗");
+                pivot.transform.SetParent(remnant, false);
+                var fallback = Create("막힘 잔해");
+                fallback.transform.SetParent(remnant, false);
+                var stump = Create("밑동");
+                stump.transform.SetParent(remnant, false);
+                var destruction = _target.GetComponent<ReactiveEnvironmentDestruction>();
+                Set(destruction, "_fallPivot", pivot.transform);
+                Set(destruction, "_blockedFallback", fallback);
+                Set(destruction, "_retainedStump", stump.transform);
+                Set(destruction, "_hasInitialized", false);
+                if (playerInFallPath)
+                {
+                    var player = Create("낙하 경로 안의 플레이어");
+                    player.layer = LayerMask.NameToLayer("Player");
+                    player.transform.position = _target.transform.position + new Vector3(0.25f, 0.9f, 0);
+                    var capsule = player.AddComponent<CapsuleCollider>();
+                    capsule.height = 1.8f;
+                    capsule.radius = 0.22f;
+                    player.SetActive(true);
+                    _fixtureRecipe.fallBlockerLayers |= 1 << player.layer;
+                }
+                Assert.That(_world.RegisterEnvironment(_target), Is.True);
+                destruction.SetImpactDirection(Vector3.right);
+                Physics.SyncTransforms();
+
+                Assert.That(_world.ApplyEnvironmentCombatHit(_target, _definition.reaction.maxDurability), Is.True);
+                Assert.That(fallback.activeSelf, Is.False);
+                Invoke(_world, "FixedTickEnvironment", _fixtureRecipe.fallSeconds);
+                var settled = SaveCompletion().reactiveEnvironment[0].destruction;
+                Assert.That(settled.completion.phase, Is.EqualTo(EnvironmentCompletionPhase.Settled));
+                Assert.That(settled.progress, Is.InRange(0.5f, 0.99f));
+                Assert.That(settled.direction.ToVector3().x, Is.EqualTo(1).Within(0.001f));
+                Assert.That(_drops.calls, Is.Zero);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(ground);
+                UnityEngine.Object.DestroyImmediate(data);
+            }
+        }
+
+        [Test]
+        public void ShrubCollapseRestoresTiltAndDropsBeforeHidingItsVisual()
+        {
+            _world.UnregisterEnvironment(_target);
+            _fixtureRecipe.completionPolicy = EnvironmentCompletionPolicy.ClearAfterSettlement;
+            _fixtureRecipe.swapCollapseAngle = 75;
+            _fixtureRecipe.fallSeconds = 0.7f;
+            var visual = _target.transform.Find("Intact");
+            var collider = visual.gameObject.AddComponent<BoxCollider>();
+            Invoke(_target, "Awake");
+            Assert.That(_world.RegisterEnvironment(_target), Is.True);
+            Assert.That(_world.ApplyEnvironmentCombatHit(_target, _definition.reaction.maxDurability), Is.True);
+            Assert.That(visual.gameObject.activeSelf, Is.True);
+            Assert.That(collider.enabled, Is.False);
+
+            Invoke(_world, "FixedTickEnvironment", 0.35f);
+            var saved = SaveCompletion();
+            Assert.That(saved.reactiveEnvironment[0].destruction.completion.phase, Is.EqualTo(EnvironmentCompletionPhase.Falling));
+            Assert.That(Quaternion.Angle(Quaternion.identity, visual.localRotation), Is.EqualTo(18.75f).Within(0.01f));
+            Assert.That(_drops.calls, Is.Zero);
+            Invoke(_world, "ImportEnvironment", saved);
+            Assert.That(Quaternion.Angle(Quaternion.identity, visual.localRotation), Is.EqualTo(18.75f).Within(0.01f));
+
+            Invoke(_world, "FixedTickEnvironment", 0.35f);
+            Assert.That(_drops.calls, Is.Zero);
+            Invoke(_world, "FixedTickEnvironment", _fixtureRecipe.settlementSeconds);
+            Assert.That(_drops.created, Is.EqualTo(1));
+            Assert.That(visual.gameObject.activeSelf, Is.True);
+            Invoke(_world, "FixedTickEnvironment", _fixtureRecipe.clearingSeconds);
+            Assert.That(visual.gameObject.activeSelf, Is.False);
+        }
+
         [Test]
         public void SpawnExceptionAfterCreationRetriesSameSourceWithoutHoldingRemnant()
         {

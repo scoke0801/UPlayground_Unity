@@ -118,6 +118,8 @@ LakeVillageWorld의 식생 정본은 `Assets/10.Datas/Environment/Vegetation/Cat
 일반 FullTree5종은 `TreeDestruction/TreeFall_*.asset`에 `ClearAfterSettlement`를 명시한다. 기존 소품/채집 wrapper의 기본은 `PersistentRemnant`이며 완료 정책을 자동 확대하지 않는다. [설계 정본](../design/world-art/environment/TREE_DESTRUCTION_COMPLETION_DESIGN.md), [구현·검증](../../../docs/work-status/tree-destruction.md#낙하-완료-수명-구현--2026-11-15)을 따른다.
 
 - 수명 단계·보상 작성자는 기존 `WorldStateManager`다. 낙하/초기 막힘 완료→정착(충돌/Nav 해제)→여운 후 보상 요청/FX/페이드→모든 잔해 숨김을 적용한다. 루트를 Destroy하거나 표현 컴포넌트에서 보상을 생성하지 않는다.
+- 밑동을 남길 수목은 `ReactiveEnvironmentDestruction`의 `_retainedStump`에 낙하 피벗과 같은 잔해 루트 아래의 밑동을 연결한다. 이 밑동을 페이드 대상에서 제외한다. 낙하가 처음부터 막혔을 때는 `_blockedFallback`의 안전한 잔해를 표시하고 `blockedCollapseSeconds`가 지나면 정착한다. 낙하 도중 막힌 줄기는 마지막 안전 각도에서 정착한다.
+- 별도 낙하 메시가 없는 파괴 가능 관목에는 `Swap`과 `ClearAfterSettlement`를 함께 쓰고 `swapCollapseAngle`과 `fallSeconds`를 지정한다. 원형 자식의 충돌을 파괴 즉시 끄고 남은 형상을 정착까지 기울인다. 원형 자식의 피벗은 밑동 높이에 둔다. 수종별 타격 보상 확률은 정의 SO의 `impactDrops`에서 관리한다.
 - `blockedCollapseSeconds`/`settlementSeconds`/`clearingSeconds`와 `EnvironmentPresentationProfileSO.clearingChips/clearingDust/clearingSound/clearingParticles`로 저작한다. 현재 초깃값은0.35/0.10/0.45초이며 최종 체감 확정값이 아니다. 기존 파편·먼지·낙엽과 풀·거리/음향 예산을 재사용한다.
 - 고정 절단 피벗은 보상 앵커다. 정착 때 원본 지역 좌표로 저장하고 드롭/FX 소비 시 현재 월드 좌표로 변환한다. 낙하 수관 끝을 보상 기준으로 쓰지 않는다. 보상 서비스 지연과 소거 수명은 독립이며 같은 sourceId로 재시도한다.
 - 소거량은 공유 표면 버퍼의 `thermal.z`/`_EnvState1.z`다. 연료 coverage와 독립이며 재질을 복제하지 않는다. ShaderGraph의 그림자/깊이 패스에도 실제 픽셀 위치가 필요하다. 생성기의 `EnsureGraphPositions`를 유지하고 피벗 상수로 대체하지 않는다. 큰 좌표에서는 sin 기반 패턴이 붕괴할 수 있어 수명 소거는 bounded frac 해시를 사용한다.

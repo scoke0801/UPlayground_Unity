@@ -27,6 +27,7 @@ namespace UPlayGround.Combat
         private readonly HashSet<IDamageable> _frameDamageables = new();
 
         private ResolvedCollisionShape _shape;
+        private Vector3 _lastSweepCenter;
 
         public bool IsActive { get; private set; }
 
@@ -149,6 +150,9 @@ namespace UPlayGround.Combat
 
             IsActive = true;
             IsConsumed = false;
+            if (data.anchorSampling == CollisionAnchorSampling.SweepDuringWindow
+                && _shape.TryGetWorldShape(out CombatHitboxShape initialShape))
+                _lastSweepCenter = initialShape.Center;
             error = null;
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -191,6 +195,19 @@ namespace UPlayGround.Combat
             bool includeInvincibleTargets)
         {
             _frameDamageables.Clear();
+            CombatHitboxShape? sweptShape = null;
+            if (_shape.Sampling == CollisionAnchorSampling.SweepDuringWindow
+                && _shape.TryGetWorldShape(out CombatHitboxShape current))
+            {
+                Vector3 previousCenter = _lastSweepCenter;
+                _lastSweepCenter = current.Center;
+                if (previousCenter != current.Center)
+                {
+                    sweptShape = CombatHitboxShape.Capsule(
+                        (previousCenter + current.Center) * 0.5f,
+                        previousCenter, current.Center, current.Radius);
+                }
+            }
             int count = CombatHitDetector.DetectExplicitHits(
                 ownerRoot,
                 _shape,
@@ -199,12 +216,13 @@ namespace UPlayGround.Combat
                 ignoredTargets,
                 _frameDamageables,
                 results,
-                includeInvincibleTargets);
+                includeInvincibleTargets,
+                sweptShape);
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (_shape.TryGetWorldShape(out CombatHitboxShape queried))
             {
-                LastQueriedShape = queried;
+                LastQueriedShape = sweptShape ?? queried;
                 HasLastQueriedShape = true;
             }
 #endif

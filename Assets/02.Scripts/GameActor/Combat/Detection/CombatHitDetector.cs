@@ -110,12 +110,19 @@ namespace UPlayGround.Combat
             ISet<IDamageable> ignoredDamageables,
             ISet<IDamageable> collectedDamageables,
             List<CombatHit> results,
-            bool includeInvincibleTargets = false)
+            bool includeInvincibleTargets = false,
+            CombatHitboxShape? sweptShape = null)
         {
             results.Clear();
             if (overlapBuffer == null || overlapBuffer.Length == 0 || collectedDamageables == null)
                 return 0;
-            if (!resolvedShape.TryGetWorldShape(out CombatHitboxShape shape))
+            if (!resolvedShape.IsValid)
+                return 0;
+
+            CombatHitboxShape shape;
+            if (sweptShape.HasValue)
+                shape = sweptShape.Value;
+            else if (!resolvedShape.TryGetWorldShape(out shape))
                 return 0;
 
             CollectShapeHits(

@@ -97,6 +97,24 @@ namespace UPlayGround.State
         private Transform _homingTarget;
         private Transform _dodgeCounterTarget;
         private MotionWarpController _motionWarp;
+        private object _enemyBodyPassThroughSource;
+        private int _enemyBodyLayer;
+
+        internal void SetEnemyBodyPassThrough(object source, bool enabled)
+        {
+            if (enabled)
+            {
+                _enemyBodyLayer = LayerMask.NameToLayer("Enemy");
+                _enemyBodyPassThroughSource = source;
+            }
+            else if (ReferenceEquals(_enemyBodyPassThroughSource, source))
+            {
+                _enemyBodyPassThroughSource = null;
+            }
+        }
+
+        internal bool IgnoresEnemyBody(Collider collider)
+            => _enemyBodyPassThroughSource != null && collider.gameObject.layer == _enemyBodyLayer;
 
         private object _inputMovementSource;
         private float _inputMovementSpeedMultiplier;
@@ -1121,10 +1139,14 @@ namespace UPlayGround.State
                 deltaTime,
                 _combat.EndMotionWarpAction);
 
-            currentVelocity = _motionWarp.ClampApproachVelocity(
-                currentVelocity,
-                motor.TransientPosition,
-                deltaTime);
+            // 적 몸체를 통과하는 동안 락온 대상 앞에서 돌진이 멈추지 않게 한다.
+            if (_enemyBodyPassThroughSource == null)
+            {
+                currentVelocity = _motionWarp.ClampApproachVelocity(
+                    currentVelocity,
+                    motor.TransientPosition,
+                    deltaTime);
+            }
 
             if (!_motionWarp.ShouldOverrideVerticalVelocity)
             {

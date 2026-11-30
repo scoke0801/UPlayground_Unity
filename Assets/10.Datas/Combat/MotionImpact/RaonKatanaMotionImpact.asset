@@ -20,7 +20,7 @@ MonoBehaviour:
     end: 0.42170623
     meanSpeed: 30.703306
     peakSpeed: 42.467686
-    sourceFingerprint: 6e266a3d403d88fbe552a58ec34f1c6b
+    sourceFingerprint: 6642a1964d249c55b854595bdd65b7f5
     samples:
     - time: 0.32667384
       localVelocity: {x: 12.612072, y: -6.6902165, z: 29.033865}
@@ -57,7 +57,7 @@ MonoBehaviour:
     end: 0.28894928
     meanSpeed: 18.73088
     peakSpeed: 35.56039
-    sourceFingerprint: a1c2a1b307ef52ac709c01ecde9130e5
+    sourceFingerprint: b3fae34d9093abf5fa8c833cad268a5f
     samples:
     - time: 0.21588165
       localVelocity: {x: 24.795145, y: 24.816883, z: -5.8193264}
@@ -90,7 +90,7 @@ MonoBehaviour:
     end: 0.24310972
     meanSpeed: 44.45189
     peakSpeed: 51.808365
-    sourceFingerprint: b900753f2b451a1d6303b7ddbec875eb
+    sourceFingerprint: 228d6de8105462612c383c3968fdda16
     samples:
     - time: 0.17160685
       localVelocity: {x: -9.777694, y: -12.998062, z: 41.084793}
@@ -123,7 +123,7 @@ MonoBehaviour:
     end: 0.8506944
     meanSpeed: 2.9028368
     peakSpeed: 28.236925
-    sourceFingerprint: 063ded23f14d8f701c990c3051722df2
+    sourceFingerprint: 5797c2e5f14031c45362b395ff2bc786
     samples:
     - time: 0.38877475
       localVelocity: {x: -12.093799, y: -6.585334, z: 24.474401}

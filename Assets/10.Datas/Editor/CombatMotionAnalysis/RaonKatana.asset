@@ -31,8 +31,8 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-11-25T14:32:59.4141675Z
-      fingerprint: 7b1a7a791ddb01fb898aafd7fd733fed
+      generatedUtc: 2026-11-29T13:54:06.7462137Z
+      fingerprint: 28b10f872d4824f86ae5fe6eadeabe1c
       motionKey: Katana.Light.00
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
       avatar: '{"path":"Assets/ExternalAssets/Character/ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx","guid":"2a0f901f7adbbb64d9fc1f6e96f76d32","localFileId":"9000000","dependencyHash":"4e69c083dfa96c035769ce0ad1dd18c4"}'
@@ -56,7 +56,7 @@ MonoBehaviour:
         path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 29f685aecddc75f248d734484cd1486b
+        dependencyHash: 72fe0b5af27020321115ae3756902ec0
       ability:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_00.asset
         guid: 25b0ae527b0176748958ed66dce05f92
@@ -2872,7 +2872,7 @@ MonoBehaviour:
       - path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 29f685aecddc75f248d734484cd1486b
+        dependencyHash: 72fe0b5af27020321115ae3756902ec0
       - path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Light_00_Flow.asset
         guid: f288f936a9a685c458638da562fd4a5d
         localFileId: 11400000
@@ -6366,8 +6366,8 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-11-25T14:33:01.9071762Z
-      fingerprint: a4103886ace0400d17689dcd9eac0375
+      generatedUtc: 2026-11-29T13:54:07.0423810Z
+      fingerprint: 414f7696b804455ad0c8fe2fe5731d1a
       motionKey: Katana.Light.01
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
       avatar: '{"path":"Assets/ExternalAssets/Character/ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx","guid":"2a0f901f7adbbb64d9fc1f6e96f76d32","localFileId":"9000000","dependencyHash":"4e69c083dfa96c035769ce0ad1dd18c4"}'
@@ -6391,7 +6391,7 @@ MonoBehaviour:
         path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 29f685aecddc75f248d734484cd1486b
+        dependencyHash: 72fe0b5af27020321115ae3756902ec0
       ability:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_01.asset
         guid: 31ea1e739eb089940bfc5ef0d73d450e
@@ -9598,7 +9598,7 @@ MonoBehaviour:
       - path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 29f685aecddc75f248d734484cd1486b
+        dependencyHash: 72fe0b5af27020321115ae3756902ec0
       - path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Light_01_Flow.asset
         guid: 2b3a2e8b88446244c9fd6064adeabed5
         localFileId: 11400000
@@ -13553,8 +13553,8 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-11-25T14:33:02.0361126Z
-      fingerprint: baeb09015183395238e8947df7116e82
+      generatedUtc: 2026-11-29T13:54:07.3866448Z
+      fingerprint: 3294beadc3bcbd696f4b69a45fd011d7
       motionKey: Katana.Light.02
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
       avatar: '{"path":"Assets/ExternalAssets/Character/ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx","guid":"2a0f901f7adbbb64d9fc1f6e96f76d32","localFileId":"9000000","dependencyHash":"4e69c083dfa96c035769ce0ad1dd18c4"}'
@@ -13578,7 +13578,7 @@ MonoBehaviour:
         path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 29f685aecddc75f248d734484cd1486b
+        dependencyHash: 72fe0b5af27020321115ae3756902ec0
       ability:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_02.asset
         guid: f2e5954375cf6494b98c06d088e48d69
@@ -16555,7 +16555,7 @@ MonoBehaviour:
       - path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 29f685aecddc75f248d734484cd1486b
+        dependencyHash: 72fe0b5af27020321115ae3756902ec0
       - path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Light_02_Flow.asset
         guid: 16cd3105f0eb77945a909c7dc4988e17
         localFileId: 11400000
@@ -20357,8 +20357,8 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-11-25T14:33:02.1538381Z
-      fingerprint: f4c9a84cea732103300d16d2455f5d95
+      generatedUtc: 2026-11-29T13:54:07.5409797Z
+      fingerprint: f7cdc170bafcab36267fe68ba25cf680
       motionKey: Katana.Heavy.00
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
       avatar: '{"path":"Assets/ExternalAssets/Character/ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx","guid":"2a0f901f7adbbb64d9fc1f6e96f76d32","localFileId":"9000000","dependencyHash":"4e69c083dfa96c035769ce0ad1dd18c4"}'
@@ -20382,7 +20382,7 @@ MonoBehaviour:
         path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 29f685aecddc75f248d734484cd1486b
+        dependencyHash: 72fe0b5af27020321115ae3756902ec0
       ability:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Heavy_00.asset
         guid: b657ba6c0e911d44aa9cd0260f2ffad6
@@ -24118,7 +24118,7 @@ MonoBehaviour:
       - path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 29f685aecddc75f248d734484cd1486b
+        dependencyHash: 72fe0b5af27020321115ae3756902ec0
       - path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Heavy_00_Flow.asset
         guid: 6427cba828433414b8f5352be2e5f45a
         localFileId: 11400000

@@ -506,6 +506,36 @@ namespace UPlayGround.Combat.Tests
         }
 
         [Test]
+        public void Sweep_윈도우는_두_프레임_사이의_경로에_있는_적을_모두_검출한다()
+        {
+            GameObject owner = NewObject("Owner", Vector3.zero);
+            var anchors = owner.AddComponent<StubAnchorProvider>();
+            NewTarget("Near", new Vector3(0f, 0f, 2f));
+            NewTarget("Far", new Vector3(0f, 0f, 4f));
+            NewTarget("Outside", new Vector3(3f, 0f, 3f));
+
+            var session = new CombatCollisionSession();
+            try
+            {
+                var data = new ExplicitCollisionShapeData
+                {
+                    anchorSampling = CollisionAnchorSampling.SweepDuringWindow,
+                    evaluation = CollisionEvaluationType.Window,
+                    radius = 0.8f,
+                };
+                Assert.IsTrue(session.TryBegin(data, anchors, null, out string error), error);
+
+                owner.transform.position = Vector3.forward * 6f;
+                Assert.AreEqual(2, session.Detect(owner.transform, TargetMask, null, _results, false));
+                Assert.AreEqual(0, session.Detect(owner.transform, TargetMask, null, _results, false));
+            }
+            finally
+            {
+                session.End();
+            }
+        }
+
+        [Test]
         public void Window_세션은_소비_표시와_무관하게_계속_검출한다()
         {
             GameObject owner = NewObject("Owner", Vector3.zero);

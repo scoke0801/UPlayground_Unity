@@ -23,6 +23,9 @@ namespace UPlayGround.Data.Event
         [Min(0f)] public float weaponAimBlendIn = 0.15f;
         [Min(0f)] public float weaponAimBlendOut = 0.12f;
 
+        [Tooltip("플레이어 돌진 중 적의 몸을 통과합니다. 지형 충돌과 공격 판정은 유지합니다.")]
+        public bool passThroughEnemyBodies;
+
         [MotionEventLabel("히트 페이즈 인덱스")]
         [Tooltip("AttackInfoBase.hitPhases의 인덱스. 멀티 히트 시 구간마다 다른 값을 설정한다.")]
         public int hitPhaseIndex = 0;
@@ -85,6 +88,7 @@ namespace UPlayGround.Data.Event
                 return;
 
             GameActor actor = target.GetComponent<GameActor>();
+            UpdateEnemyBodyPassThrough(actor, true);
             HandleActorCombat(actor, true);
         }
 
@@ -94,7 +98,15 @@ namespace UPlayGround.Data.Event
                 return;
 
             GameActor actor = target.GetComponent<GameActor>();
+            UpdateEnemyBodyPassThrough(actor, false);
             HandleActorCombat(actor, false);
+        }
+
+        private void UpdateEnemyBodyPassThrough(GameActor actor, bool enabled)
+        {
+            if (passThroughEnemyBodies && actor is PlayerActor player
+                && player.PlayerController?.CurrentState is UPlayGround.State.PlayerAttackState attack)
+                attack.SetEnemyBodyPassThrough(this, enabled);
         }
 
         private bool HandleMotionEventCombatTarget(GameObject target, bool isCollisionEnable)

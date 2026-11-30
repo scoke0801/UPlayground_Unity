@@ -1,5 +1,13 @@
 # 전투와 실행 데이터
 
+- 2026-11-29 라온 카타나 약공격 3개와 강공격 1개의 MotionImpact 지문 불일치로 Windows Player 빌드가 중단됐다. 4개 타격 구간 재측정 후 Editor의 전체 MotionImpact 빌드 전 검사 통과. Windows Player 재빌드는 사용자 테스트 대기다. [작업 상태](../work-status/motion-impact-build-fix.md#2026-11-29-빌드-차단-재발)
+
+- 2026-11-29 라온 카타나 궁극기에 시전 전 구간 무적, 평지 약 7.2m 직진 돌진, 첫 베기의 이동 경로 전수 판정을 반영했다. 돌진 중에는 적 몸체 충돌과 대상 앞 접근 제한을 건너뛰고, 발도 후에는 도착 지점에서 납도한다. 락온 대상 통과와 다수 적 타격은 사용자 테스트 대기다. [작업 상태](../work-status/raon-katana-ultimate-charge.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#라온-발도-돌진)
+
+- 2026-11-29 [설아 궁극기 화살비 FX 개편](../work-status/seola-arrow-rain-fx.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#설아-화살비-fx). 반복 충격광을 실제 화살, 짧은 잔광, 낮은 착탄 먼지로 교체해 설아 발사 경로에 연결했다. Unity 격리 프리뷰와 EditMode 27개·PlayMode 6개를 확인했다. 실제 전투 화면은 사용자 테스트 대기다.
+
+- 2026-11-29 [화린 그레이트 액스 회전 FX](../work-status/doubleaxe-whirlwind-fx.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#화린-회전-fx). 일반 스킬에 옅은 바람 궤적을 추가하고 궁극기의 반복 불꽃 호를 연속 금빛 회오리로 교체했다. 화린 전용 모션 매핑에 연결했다. Unity 격리 프리뷰 및 EditMode 검사 후 실제 전투 카메라와 중단·재사용은 사용자 테스트 대기다.
+
 - 2026-11-28 [장판 기믹 보스 "숲의 수호자" 1단계](../work-status/forest-warden-boss.md) · [설계](../../Assets/docs/design/combat/monster/FOREST_WARDEN_BOSS_DESIGN.md): 순차 장판·보스 중심 대폭발·브레이크로 끊는 회복 시전을 구현했다. 세 기믹, 장판 표시, 장판 밖 회피를 Play Mode에서 확인했다. 피격 함수 직접 입력으로 저지를 시험하다 **경직치 브레이크가 저지 조건을 우회하는 결함**을 찾아 고쳤다(`IgnoresPoiseDamage`, 필요 게이지 40%). 실제 키 입력 저지와 체감은 `사용자 테스트 대기`다. 기존 장판 FX가 훈련장에서 보이지 않는 문제를 발견해 보스는 전용 장판을 쓴다.
 
 - 2026-11-28 [설아(활) 궁극기 재제작 1차 후보](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md#설아-bow): 화살비 투사체가 비행 없는 지면 장판임을 확인하고, 구매 활 모캡 약 20개를 실제 설아 모델에서 측정했다. 공중·회전 계열(Skill 2/6/8)은 상승탄·조준 정합이 없어 비교용이다. 지상 측면 만작 `Bow_Attack_A_1_All`(해제 1.20초)에 척추 측굴로 발사각 +40°를 더한 F안(리드 권장)과, 높은 조준 모캡 `A_3` 세트에 절반의 측굴을 더한 G안(+34°, 캔트 사격)을 포함해 30fps 영상 7종과 2×3 비교 영상을 만들었다. 측굴 포즈는 Humanoid 근육 왕복에서 손실 없이 보존됨을 확인했다. 사용자 판정 "F 채택 / 당긴 자세 +0.3초"에 따라 `SeolA_SkyShot`(2.633초, 해제 1.467초 조준 +42.8°, 손가락 열림·시위 커브 포함)을 합성해 `SeolA_Ultimate.asset`에 연결했다. 발사·컷인·카메라·캔슬을 재배치하고 파지 보정 이벤트는 제거했다. Ability·피해·비용은 그대로다. MotionWarp·MotionImpact 검증과 EditMode 40/40을 통과했다. **실전 S01~S07은 사용자 확인 대기**다.

@@ -32,7 +32,7 @@ namespace UPlayGround.Combat
         /// <summary>Anchor 포즈(Follow면 현재, 아니면 스냅샷)를 반환한다.</summary>
         public void GetAnchorPose(out Vector3 position, out Quaternion rotation)
         {
-            if (Sampling == CollisionAnchorSampling.FollowDuringWindow && Anchor != null)
+            if (Sampling != CollisionAnchorSampling.SnapshotOnBegin && Anchor != null)
             {
                 position = Anchor.position;
                 rotation = Anchor.rotation;

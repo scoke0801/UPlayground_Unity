@@ -33,6 +33,7 @@ namespace UPlayGround.Combat
     {
         [InspectorName("시작 시 위치 고정")] SnapshotOnBegin,
         [InspectorName("윈도우 동안 따라가기")] FollowDuringWindow,
+        [InspectorName("이동 경로를 이어서 검사")] SweepDuringWindow,
     }
 
     public enum CollisionEvaluationType
@@ -87,6 +88,14 @@ namespace UPlayGround.Combat
         /// <summary>Shape 값 자체의 정합성 검사. 실패 시 <paramref name="error"/>에 사유를 담는다.</summary>
         public bool Validate(out string error)
         {
+            if (anchorSampling == CollisionAnchorSampling.SweepDuringWindow
+                && (shapeType != CollisionShapeType.Sphere || anchor != CollisionAnchorType.ActorRoot
+                    || evaluation != CollisionEvaluationType.Window))
+            {
+                error = "이동 경로 판정은 액터 루트에 연결된 지속 구형 판정에서만 사용할 수 있습니다.";
+                return false;
+            }
+
             switch (shapeType)
             {
                 case CollisionShapeType.Sphere:

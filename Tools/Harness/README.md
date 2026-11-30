@@ -75,6 +75,7 @@
 ## 구매·MCP 제작 아트의 인수 조건
 
 - 작업 목적·원본/구매 출처·제작 파일·Unity 산출물·meta를 명시한다. 구매 원본과 기존 사용자 데이터를 보존한다. Git이 무시하는 산출물도 누락하지 않는다.
+- 신규 3D 오브젝트는 [3D 오브젝트 제작 지침](../../Assets/docs/guide/WORLD_OBJECT_PRODUCTION_GUIDE.md)에 따라 Astra, Blender MCP, ImageGen 제작 근거를 남긴다.
 - 작업에 맞는 기존 environment-artist/UV/LOD/collision/unity-export/QA 스킬을 선택한다. 모든 아트에 모든 검사를 강제하지 않는다.
 - 관련 스케일·피벗·노멀·UV·머티리얼·셰이더·충돌·LOD·Missing 참조를 확인한다. 성능 수치는 대상 씬에서 측정한 경우에만 판정한다.
 - 건물·다리·키트 배치는 카메라 가림 이름 규칙을 확인한다. 맵·지형·물은 해당 저작 가이드를 함께 따른다.

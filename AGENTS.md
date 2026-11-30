@@ -48,6 +48,7 @@
 | NPC 일상 애니메이션 | [NPC 일상 애니메이션](Assets/docs/guide/NPC_DAILY_ANIMATION_AUTHORING_GUIDE.md) | 기존 클립 재사용 우선. Unity 화면 근거 없이 완료 보고 금지 |
 | 월드 이벤트·NPC 생활·대사 Bake | [월드 이벤트 설계](docs/world_event_npc_system_design.html), [Bake 하네스 설계](docs/NPC_Dialogue_Bake_Harness_Design.html), [계약](docs/dialogue-bake/CONTRACT.md), [절차](docs/dialogue-bake/PIPELINE.md) | Phase 단위 구현. 원본·잠금·수동 편집 보존. 사용자 검수 전 배포 금지. 설계 예시를 정식 설정으로 간주하지 않음 |
 | Editor 데이터 도구(SO import, P09 빌더) | [Editor 데이터 도구](.claude/rules/editor-data-tools.md) | GUID→path 순 식별, 실패 시 Undo group 전체 롤백 |
+| 신규 3D 오브젝트 제작 | [3D 오브젝트 제작 지침](Assets/docs/guide/WORLD_OBJECT_PRODUCTION_GUIDE.md) | Astra 아티스트가 Blender MCP로 모델링하고 ImageGen으로 텍스처를 제작. Unity 적용 화면까지 확인 |
 | 구매·MCP 아트 | [공통 하네스 아트 인수 조건](Tools/Harness/README.md) | Blender 확인과 Unity 적용 확인 구분. 미술 품질은 사용자 확인 |
 
 ## 프로젝트 요약

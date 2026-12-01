@@ -1,0 +1,499 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ccde3315391dbd47897c34a4aaef462, type: 3}
+  m_Name: FLOW_RiverBasinRoadside
+  m_EditorClassIdentifier: UPlayGround.FlowGraph::UPlayGround.FlowGraph.FlowGraphSO
+  graphId: rb_roadside_quests
+  nodes:
+  - rid: 4777428190779670528
+  - rid: 4777428190779670529
+  - rid: 4777428190779670530
+  - rid: 4777428190779670531
+  - rid: 4777428190779670532
+  - rid: 4777428190779670533
+  - rid: 4777428190779670534
+  - rid: 4777428190779670535
+  - rid: 4777428190779670536
+  - rid: 4777428190779670537
+  - rid: 4777428190779670538
+  - rid: 4777428190779670539
+  - rid: 4777428190779670540
+  - rid: 4777428190779670541
+  - rid: 4777428190779670542
+  - rid: 4777428190779670543
+  - rid: 4777428190779670544
+  - rid: 4777428190779670545
+  - rid: 4777428190779670546
+  - rid: 4777428190779670547
+  connections:
+  - fromNodeId: rb_side_faded_sign
+    fromPort: Out
+    toNodeId: rb_side_faded_sign_available
+    toPort: In
+  - fromNodeId: rb_side_faded_sign_available
+    fromPort: True
+    toNodeId: rb_side_faded_sign_accept
+    toPort: In
+  - fromNodeId: rb_side_faded_sign_available
+    fromPort: False
+    toNodeId: rb_side_faded_sign_active
+    toPort: In
+  - fromNodeId: rb_side_faded_sign_accept
+    fromPort: Out
+    toNodeId: rb_side_faded_sign_active
+    toPort: In
+  - fromNodeId: rb_side_faded_sign_active
+    fromPort: True
+    toNodeId: rb_side_faded_sign_track
+    toPort: In
+  - fromNodeId: rb_side_citadel_sign
+    fromPort: Out
+    toNodeId: rb_side_citadel_sign_record
+    toPort: In
+  - fromNodeId: rb_side_citadel_sign_record
+    fromPort: Out
+    toNodeId: rb_side_citadel_sign_complete
+    toPort: In
+  - fromNodeId: rb_side_citadel_sign_complete
+    fromPort: Out
+    toNodeId: rb_side_citadel_sign_confirmed
+    toPort: In
+  - fromNodeId: rb_side_citadel_sign_confirmed
+    fromPort: True
+    toNodeId: rb_side_citadel_sign_close
+    toPort: In
+  - fromNodeId: rb_side_roadside_crate
+    fromPort: Out
+    toNodeId: rb_side_roadside_crate_available
+    toPort: In
+  - fromNodeId: rb_side_roadside_crate_available
+    fromPort: True
+    toNodeId: rb_side_roadside_crate_accept
+    toPort: In
+  - fromNodeId: rb_side_roadside_crate_available
+    fromPort: False
+    toNodeId: rb_side_roadside_crate_active
+    toPort: In
+  - fromNodeId: rb_side_roadside_crate_accept
+    fromPort: Out
+    toNodeId: rb_side_roadside_crate_active
+    toPort: In
+  - fromNodeId: rb_side_roadside_crate_active
+    fromPort: True
+    toNodeId: rb_side_roadside_crate_track
+    toPort: In
+  - fromNodeId: rb_side_market_crates
+    fromPort: Out
+    toNodeId: rb_side_market_crates_record
+    toPort: In
+  - fromNodeId: rb_side_market_crates_record
+    fromPort: Out
+    toNodeId: rb_side_market_crates_complete
+    toPort: In
+  - fromNodeId: rb_side_market_crates_complete
+    fromPort: Out
+    toNodeId: rb_side_market_crates_confirmed
+    toPort: In
+  - fromNodeId: rb_side_market_crates_confirmed
+    fromPort: True
+    toNodeId: rb_side_market_crates_close
+    toPort: In
+  editorGroups: []
+  variables: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4777428190779670528
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_faded_sign
+        editorPosition: {x: 0, y: 0}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uBE44\uC5D0 \uC9C0\uC6CC\uC9C4 \uAE38\uD45C \uBC1C\uACAC"
+        editorComment: 
+        entryId: 
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_side_faded_sign
+        phase: 0
+    - rid: 4777428190779670529
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_faded_sign_available
+        editorPosition: {x: 270, y: 0}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC218\uB77D \uAC00\uB2A5"
+        editorComment: 
+        questId: quest_sub_river_basin_road_sign
+        expectedStatus: 1
+    - rid: 4777428190779670530
+      type: {class: StartQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_faded_sign_accept
+        editorPosition: {x: 540, y: 0}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC758\uB8B0 \uC2DC\uC791"
+        editorComment: 
+        questId: quest_sub_river_basin_road_sign
+    - rid: 4777428190779670531
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_faded_sign_active
+        editorPosition: {x: 810, y: 0}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC9C4\uD589 \uC911"
+        editorComment: 
+        questId: quest_sub_river_basin_road_sign
+        expectedStatus: 2
+    - rid: 4777428190779670532
+      type: {class: TrackQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_faded_sign_track
+        editorPosition: {x: 1080, y: 0}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB2E4\uC74C \uC870\uC0AC \uC9C0\uC810 \uC548\uB0B4"
+        editorComment: 
+        questId: quest_sub_river_basin_road_sign
+    - rid: 4777428190779670533
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_citadel_sign
+        editorPosition: {x: 0, y: 200}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uBE44\uC5D0 \uC9C0\uC6CC\uC9C4 \uAE38\uD45C \uB9C8\uBB34\uB9AC"
+        editorComment: 
+        entryId: 
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_side_citadel_sign
+        phase: 0
+    - rid: 4777428190779670534
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_citadel_sign_record
+        editorPosition: {x: 270, y: 200}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC870\uC0AC \uACB0\uACFC \uAE30\uB85D"
+        editorComment: 
+        eventId: rb_side_road_sign_checked
+    - rid: 4777428190779670535
+      type: {class: CompleteQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_citadel_sign_complete
+        editorPosition: {x: 540, y: 200}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC644\uB8CC\uC640 \uBCF4\uC0C1"
+        editorComment: 
+        questId: quest_sub_river_basin_road_sign
+    - rid: 4777428190779670536
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_citadel_sign_confirmed
+        editorPosition: {x: 810, y: 200}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uBCF4\uC0C1 \uC9C0\uAE09 \uD655\uC778"
+        editorComment: 
+        questId: quest_sub_river_basin_road_sign
+        expectedStatus: 3
+    - rid: 4777428190779670537
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_citadel_sign_close
+        editorPosition: {x: 1080, y: 200}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC870\uC0AC \uC785\uB825 \uB2EB\uAE30"
+        editorComment: 
+        flagKey: rb_side_road_sign_completed
+        value: 1
+    - rid: 4777428190779670538
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_roadside_crate
+        editorPosition: {x: 0, y: 400}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC8FC\uC778 \uC783\uC740 \uC9D0 \uBC1C\uACAC"
+        editorComment: 
+        entryId: 
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_side_roadside_crate
+        phase: 0
+    - rid: 4777428190779670539
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_roadside_crate_available
+        editorPosition: {x: 270, y: 400}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC218\uB77D \uAC00\uB2A5"
+        editorComment: 
+        questId: quest_sub_river_basin_market_cargo
+        expectedStatus: 1
+    - rid: 4777428190779670540
+      type: {class: StartQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_roadside_crate_accept
+        editorPosition: {x: 540, y: 400}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC758\uB8B0 \uC2DC\uC791"
+        editorComment: 
+        questId: quest_sub_river_basin_market_cargo
+    - rid: 4777428190779670541
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_roadside_crate_active
+        editorPosition: {x: 810, y: 400}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC9C4\uD589 \uC911"
+        editorComment: 
+        questId: quest_sub_river_basin_market_cargo
+        expectedStatus: 2
+    - rid: 4777428190779670542
+      type: {class: TrackQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_roadside_crate_track
+        editorPosition: {x: 1080, y: 400}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB2E4\uC74C \uC870\uC0AC \uC9C0\uC810 \uC548\uB0B4"
+        editorComment: 
+        questId: quest_sub_river_basin_market_cargo
+    - rid: 4777428190779670543
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_market_crates
+        editorPosition: {x: 0, y: 600}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC8FC\uC778 \uC783\uC740 \uC9D0 \uB9C8\uBB34\uB9AC"
+        editorComment: 
+        entryId: 
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_side_market_crates
+        phase: 0
+    - rid: 4777428190779670544
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_market_crates_record
+        editorPosition: {x: 270, y: 600}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC870\uC0AC \uACB0\uACFC \uAE30\uB85D"
+        editorComment: 
+        eventId: rb_side_market_cargo_matched
+    - rid: 4777428190779670545
+      type: {class: CompleteQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_market_crates_complete
+        editorPosition: {x: 540, y: 600}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC644\uB8CC\uC640 \uBCF4\uC0C1"
+        editorComment: 
+        questId: quest_sub_river_basin_market_cargo
+    - rid: 4777428190779670546
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_market_crates_confirmed
+        editorPosition: {x: 810, y: 600}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uBCF4\uC0C1 \uC9C0\uAE09 \uD655\uC778"
+        editorComment: 
+        questId: quest_sub_river_basin_market_cargo
+        expectedStatus: 3
+    - rid: 4777428190779670547
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_side_market_crates_close
+        editorPosition: {x: 1080, y: 600}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC870\uC0AC \uC785\uB825 \uB2EB\uAE30"
+        editorComment: 
+        flagKey: rb_side_market_cargo_completed
+        value: 1

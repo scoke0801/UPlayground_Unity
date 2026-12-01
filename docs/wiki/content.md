@@ -19,6 +19,8 @@
 
 ## 진행 기록
 
+- River Basin 중앙 본선에 선택 의뢰 「비에 지워진 길표」와 「주인 잃은 짐」을 반영했다. 현수교 갈림길의 기울어진 길표와 석교 너머 길가의 상자에서 각각 시작한다. 길드 보고 전후의 실제 진행과 저장 복원은 사용자 테스트 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#길드로-가는-길의-서브-퀘스트) · [배치와 검증](../work-status/river-basin-story-writing.md#길드로-가는-길의-서브-퀘스트)
+
 - River Basin 4KM 새 게임에서 선택한 라온 또는 아린이 궁극기를 배운 상태로 시작하도록 임시 설정했다. 실제 타이틀 진입과 첫 전투는 사용자 테스트 대기다. [임시 설정과 검증](../work-status/river-basin-story-writing.md#새-게임-궁극기-임시-지급)
 
 - 「큰길의 첫 의뢰」 첫 굽이에서 확정 드롭인 몬스터정수가 지면 레이어 차이로 표시되지 않던 경로를 수정했다. 첫 전투에서 직접 처치하고 줍는 확인은 사용자 테스트 대기다. [첫 전투의 바닥 드롭](../work-status/river-basin-story-writing.md#첫-전투의-바닥-드롭)

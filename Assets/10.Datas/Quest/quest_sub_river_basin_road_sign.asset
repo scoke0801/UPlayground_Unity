@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_sub_river_basin_road_sign
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_sub_river_basin_road_sign
+  questName: "\uBE44\uC5D0 \uC9C0\uC6CC\uC9C4 \uAE38\uD45C"
+  questType: 1
+  shortSummary: "\uC11D\uAD50 \uB108\uBA38\uC5D0\uC11C \uC628\uC804\uD55C \uAE38\uD45C\uB97C
+    \uCC3E\uC544\uBCF4\uC790."
+  questDescription: "\uD604\uC218\uAD50 \uC55E \uAE38\uD45C\uB294 \uAE00\uC528\uAC00
+    \uBC88\uC838 \uC77D\uAE30 \uC5B4\uB835\uB2E4. \uB2E4\uB9AC\uB97C \uAC74\uB108
+    \uD070\uAE38\uC744 \uB530\uB77C\uAC00\uBA74 \uC11D\uAD50 \uB108\uBA38 \uC131\uCC44\uAC00
+    \uBCF4\uC774\uB294 \uC624\uB974\uB9C9\uC5D0 \uC628\uC804\uD55C \uAE38\uD45C\uAC00
+    \uC788\uB2E4."
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds: []
+  requiredStoryProgress: 0
+  autoAcceptOnNewGame: 0
+  autoAcceptNextQuestIds: []
+  objectives:
+  - objectiveId: investigate_destination
+    description: "\uC11D\uAD50 \uB108\uBA38 \uC624\uB974\uB9C9\uC758 \uAE38\uD45C
+      \uC0B4\uD3B4\uBCF4\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_side_road_sign_checked
+    markerLocationId: rb_side_citadel_sign
+    markerIntent: 3
+    requiredCount: 1
+    revealAfterObjectiveIds: []
+  reward:
+    gold: 25
+    exp: 0
+    items: []
+  showInHudOnUpdate: 1
+  isRepeatable: 0
+  autoComplete: 0
+  suppressCompletionPresentation: 0

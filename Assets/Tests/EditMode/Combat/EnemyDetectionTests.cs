@@ -45,6 +45,26 @@ namespace UPlayGround.Combat.Tests
             Assert.That(detection.CurrentTarget, Is.EqualTo(player.transform));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void 근접_감지형은_범위_밖_대상을_획득하지_않는다(bool acquiredExternally)
+        {
+            var center = Vector3.one * 20000;
+            var owner = CreateActor(ActorType.Monster, center);
+            var player = CreateActor(ActorType.Player, center + Vector3.forward * 3);
+            var detection = owner.gameObject.AddComponent<EnemyDetection>();
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(EnemyDetection).GetField("_requireLocalDetection", fields).SetValue(detection, true);
+            typeof(EnemyDetection).GetField("_detectionRadius", fields).SetValue(detection, 2.4f);
+
+            detection.AcquireTarget(player.transform, acquiredExternally);
+            Assert.That(detection.HasTarget, Is.False);
+
+            player.transform.position = center + Vector3.forward * 2.2f;
+            detection.AcquireTarget(player.transform, acquiredExternally);
+            Assert.That(detection.CurrentTarget, Is.EqualTo(player.transform));
+        }
+
         private DetectionTestActor CreateActor(ActorType type, Vector3 position)
         {
             var item = new GameObject(type.ToString());

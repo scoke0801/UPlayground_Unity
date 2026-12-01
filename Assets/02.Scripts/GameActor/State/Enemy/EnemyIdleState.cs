@@ -1,8 +1,7 @@
-using System.Collections;
 using UnityEngine;
+using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Components;
-using UPlayGround.Manager;
 using UPlayGround.MovementController;
 
 namespace UPlayGround.State
@@ -13,12 +12,16 @@ namespace UPlayGround.State
     public class EnemyIdleState : EnemyActorState
     {
         public override ActorStateId StateId => ActorStateId.Idle;
-        
-        private PlayerEquipment _equipment;
 
         // 정지형(이동 불가) 액터의 대기 중 조준 회전용. OnEnter에서 1회 캐싱.
         private EnemyAIContext _context;
         private EnemyDetection _detection;
+        private bool _isRevealing;
+        private bool _isDisguised = true;
+
+        public override bool BlocksBehaviorTree => _isRevealing
+            || (_isDisguised && _context?.BehaviorData?.engagementMotion != null
+                && _detection != null && _detection.HasTarget);
 
         internal EnemyIdleState(ActorMovementController controller) : base(controller)
         {
@@ -32,10 +35,19 @@ namespace UPlayGround.State
         public override void OnEnter(GameActorState fromState)
         {
             base.OnEnter(fromState);
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, 0.25f);
-
             _context ??= gameActor.GetComponent<EnemyAIContext>();
             _detection ??= gameActor.GetComponent<EnemyDetection>();
+            if (_detection == null || !_detection.HasTarget)
+                _isDisguised = true;
+            PlayIdle();
+        }
+
+        public override void OnExit(GameActorState toState)
+        {
+            if (_isRevealing)
+                _isDisguised = true;
+            _isRevealing = false;
+            base.OnExit(toState);
         }
 
         public override void UpdateState(float deltaTime)
@@ -48,6 +60,40 @@ namespace UPlayGround.State
                     EnemyAirborneContext.Natural);
                 return;
             }
+
+            var reveal = _context?.BehaviorData?.engagementMotion;
+            if (reveal == null || _detection == null || !_context.isActiveAndEnabled)
+                return;
+
+            if (_isRevealing)
+            {
+                if (gameActor.Animator.CurrentMotionSet == reveal.motionSet)
+                    return;
+                _isRevealing = false;
+                _isDisguised = !_detection.HasTarget;
+                PlayIdle();
+            }
+            else if (_isDisguised && _detection.HasTarget)
+            {
+                _isDisguised = false;
+                _isRevealing = gameActor.Animator.PlayMotion(reveal) != null;
+                if (!_isRevealing)
+                    PlayIdle();
+            }
+            else if (!_isDisguised && !_detection.HasTarget)
+            {
+                _isDisguised = true;
+                PlayIdle();
+            }
+        }
+
+        private void PlayIdle()
+        {
+            var combatIdle = _context?.BehaviorData?.combatIdleMotion;
+            if (!_isDisguised && combatIdle != null)
+                gameActor.Animator.PlayMotion(combatIdle, 0.25f);
+            else
+                gameActor.Animator.PlayMotion(MotionTags.Idle, 0.25f);
         }
         
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)

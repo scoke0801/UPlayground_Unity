@@ -247,6 +247,9 @@ namespace UPlayGround.Components
                 return;
 
             _groupController?.AlertGroup(_detection.CurrentTarget, _monster);
+            if (_movementController.CurrentState?.BlocksBehaviorTree == true)
+                return;
+
             _movementController.TransitionToState(
                 ActorStateId.Chase,
                 EnemyChaseContext.Default);

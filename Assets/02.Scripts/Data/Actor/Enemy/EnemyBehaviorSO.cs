@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UPlayGround.Gameplay.Tag;
 using UPlayGround.Data.EnumType;
+using UPlayGround.Animation;
 
 namespace UPlayGround.Data.Enemy
 {
@@ -15,6 +16,12 @@ namespace UPlayGround.Data.Enemy
         [Header("Behavior Tree")]
         [Tooltip("이 몬스터의 행동을 결정할 BT Asset. EnemyAIController가 런타임에 BehaviorTreeRunner로 주입한다.")]
         public ScriptableObject behaviorTree;
+
+        [Header("위장형 첫 교전")]
+        [Tooltip("대기 중 처음 대상을 발견했을 때 추격과 공격에 앞서 재생하는 공개 모션.")]
+        public MotionSetAsset engagementMotion;
+        [Tooltip("대상이 있을 때 사용하는 별도의 대기 모션.")]
+        public MotionSetAsset combatIdleMotion;
 
         [Header("AI 역할")]
         [Tooltip("Intent 점수 보정에 사용하는 역할. 기본값 Melee는 기존 동작과 최대한 유사한 중립 보정이다.")]

@@ -73,6 +73,8 @@ namespace UPlayGround.Components
         [SerializeField] private float _fieldOfView = 120f;
         [SerializeField] private LayerMask _targetLayer;
         [SerializeField] private LayerMask _obstacleLayer;
+        [Tooltip("대상이 없는 동안에는 현재 감지 범위와 시야를 충족하는 대상만 획득한다.")]
+        [SerializeField] private bool _requireLocalDetection;
 
         [Header("Aggro Release")]
         [Tooltip("타겟이 장애물 뒤로 사라진 뒤 추적을 유지하는 시간(초)")]
@@ -217,6 +219,14 @@ namespace UPlayGround.Components
         {
             if (!TryResolveHostileTarget(target, out GameActor targetActor))
                 return;
+
+            if (_requireLocalDetection && !HasTarget)
+            {
+                Transform candidate = targetActor.transform;
+                if ((candidate.position - transform.position).sqrMagnitude > _detectionRadius * _detectionRadius
+                    || (acquiredExternally && (!IsInFieldOfView(candidate) || IsObstructed(candidate))))
+                    return;
+            }
 
             PruneExpiredThreat();
             int targetId = targetActor.CombatantRuntimeId;

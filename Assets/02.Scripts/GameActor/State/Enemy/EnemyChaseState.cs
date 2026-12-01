@@ -383,7 +383,11 @@ namespace UPlayGround.State
             {
                 if (_lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
                 {
-                    gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, crossfade);
+                    var combatIdle = _context?.BehaviorData?.combatIdleMotion;
+                    if (combatIdle != null && _detection.HasTarget)
+                        gameActor.Animator.PlayMotion(combatIdle, crossfade);
+                    else
+                        gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, crossfade);
                     _lastLocoKey = UPlayGround.Data.Actor.Animation.MotionTags.Idle;
                 }
                 return;

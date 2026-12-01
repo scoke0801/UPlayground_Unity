@@ -1,5 +1,11 @@
 # 월드와 아트
 
+**RiverBasin4km 중앙 성채 배치 설계.** 삼중 성곽의 기존 순환로와 남서쪽 길드 접수 위치를 기준으로 건물·NPC·상호작용 8곳과 첫 의뢰 보고 동선을 ImageGen 개념도로 만들었다. Unity 블록아웃과 TPS 확인은 미수행이다. [배치 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md) · [작업 상태](../work-status/river-basin-world.md#중앙-성채-건물과-npc-배치-설계)
+
+**보물상자 미믹.** ImageGen 시안과 아틀라스를 바탕으로 Blender MCP에서 모델·리그·클립 7종을 제작했다. Blender 재임포트와 Unity Generic 모델 로드를 확인했다. [원본·자세·검증](../work-status/mimic.md)
+
+**RiverBasin4km 꺼진 피난등 설계.** B 구역 물높이 기둥 서쪽에서 시작해 북쪽 턱으로 오르는 위치를 실측했다. HTML 설계서에 배치 지도와 갈림길의 ImageGen 시안을 내장했다. 블록아웃과 실제 플레이는 미수행이다. [HTML 설계서](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_SHELTER_LANTERN_DESIGN.html) · [실측과 다음 검증](../work-status/river-basin-puzzle.md#꺼진-피난등-배치-실측) · [조사와 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_PUZZLE_DESIGN.md#7-공식-사례와-다음-퍼즐-설계)
+
 **RiverBasin4km 빈 공간 퍼즐 · B 구역 구현 및 석조 아트 반영, 사용자 테스트 대기.** 중앙 남부 하천 평원의 세 물돌, 수위 기록, 기둥 새김 자리와 피난 표식을 풍화 석조 모델로 마감했다. Blender FBX 재임포트, Unity 적용 화면과 퍼즐 상태 검증을 기록했다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_PUZZLE_DESIGN.md) · [작업 상태](../work-status/river-basin-puzzle.md) · [기둥 적용 화면](../work-status/river-basin-puzzle-evidence/waterkeeper-unity-pillar.png) · [제안 위치 지도](../work-status/river-basin-puzzle-evidence/puzzle-map-overview.svg) · [후보 B 상세](../work-status/river-basin-puzzle-evidence/puzzle-map-zone-b.svg)
 
 **RiverBasin4km B3 C1 폭포와 수영로.** 현수교 아래 소와 합류부 쪽 상류를 넓히고 깊게 팠다. C1 낙차는 6.2m이며 물 뒤에 수영으로 접근하는 암반 동굴, 소에 물고기 11마리와 물풀 38군락을 배치했다. 저장본에서 수면 연결·수중 광학·동굴 충돌을 검사했다. 실제 수영과 TPS 카메라는 사용자 테스트 대기다. [작업 상태와 화면](../work-status/river-basin-world.md#b3-c1-폭포와-수영로)

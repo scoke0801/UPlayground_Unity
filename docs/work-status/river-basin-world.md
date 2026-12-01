@@ -1,5 +1,47 @@
 # RiverBasinWorld — 제작·검증 상태
 
+## 중앙 성채 건물과 NPC 배치 설계
+
+**배치 개념도 제작.** 기존 삼중 성곽과 순환로, 남서쪽 길드 접수 위치를 기준으로 건물·NPC·상호작용 8곳을 정리했다. 접수원 기준점은 스토리의 기존 보고 위치이며, 장터·공방·농막에 제시한 기준점은 이전에 저장한 배치 기록과 대조했다. 건물 용도와 NPC가 서는 자리 일부는 블록아웃 후보로 제안했다. [최종 ImageGen 배치도](river-basin-citadel-placement.png) · [번호별 배치와 확인 경로](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md)
+
+내장 ImageGen에서 [성곽 탑뷰](river-basin-keep-court-evidence/walled-town-plan.jpg)와 [삼중 성곽 건축 조감](river-basin-central-districts-evidence/after-0.jpg)을 참조했다. 이미지의 삼중 성곽, 번호 8개와 한글 범례를 눈으로 확인했다. 첫 보고는 성문과 길드를 잇는 01 → 02 순서로 표기했다. 구체적인 경로는 기존 성벽 개구부와 순환로를 기준으로 블록아웃에서 확인한다. Unity 씬 배치·NavMesh·TPS 플레이 확인은 미수행이다. [월드와 아트 위키](../wiki/world-art.md)
+
+<details>
+<summary>ImageGen 프롬프트 전문</summary>
+
+처음 생성
+
+```text
+Use case: infographic-diagram. Create a single landscape Korean game level design placement map titled “River Basin 중앙 성채”. This is an actionable bird’s-eye annotated plan for the existing Unity TPS town. Reference 1 is the existing plan silhouette for the three nested irregular oval walls and center keep; reference 2 is the updated Unity style (stone walls, red-brown farm roofs, teal shop roofs, deep blue tiered East Asian tiled palace). Reconstruct a NORTH UP, near-orthographic plan with complete three nested walls visible, +X east/right, +Z north/up, arranged as a roughly circular town (no giant water, no extra districts), gentle lower right roof visible only if it does not obscure ground. Center keep at map center, slightly west; center keep has front steps toward bottom and a paved court. Retain a southern public gate route at approximately 6–7 o'clock and an eastern gate route at approximately 2–3 o'clock. High visual legibility of existing lanes, doors, open-front stalls, and front door aprons. Cream quiet margins, spruce/moss grassy terrain, grey stone, restrained architectural shadows. Format landscape, around 73% map left, 27% clean paper legend right, dark large Korean typography and padding, north arrow at top. There must be exactly 8 ID markers, each exactly once on the map and once in legend. CARVE OUT the roadside space for every NPC, keep the lane centers vacant. Precise positions relative to the plan:
+01 amber at SOUTH public entrance in OUTER wall at bottom slightly left of center, NPC guard on a shoulder inside the gate.
+02 amber just SOUTHWEST of central keep in MIDDLE ring, on the southwest arc of commercial ring around 7 o’clock, significantly inside 01 and outside inner wall. Teal roof Guild’s entrance faces south or southwest, small guild flag, fixed receptionist on the entry apron and external quest board along the wall facing the road. This is the primary arrival destination. Use an AMBER thin dashed path connecting 01 to 02 following existing openings and paths without crossing any wall.
+03 blue slightly EAST of 02 on the same southern arc near central south, open market stalls with canvas facing road, a supply trader and a material trader each standing at their open shop front.
+04 blue on middle ring southeast/east arc next lot beyond market, one workshop courtyard with a crafting bench at side and attendant by door.
+05 blue on middle-ring southwest/west arc, farther along ring from 02, visible inn door with rest interaction at entrance off road.
+06 blue in a small open apron on middle ring southern section close to market, slightly offset from the road, with fountain and side benches, an idle resident and pedestrian.
+07 oxblood on the INNER citadel front steps/courtyard in front of palace south façade, threshold off the main circulation lane with one guard/audience attendant. Connect from public ring using real inner gate in southwest.
+08 blue in OUTER ring southeast between the outer and middle walls, field shed and loading space with porter off the road.
+Distinct ID symbols: amber circle 01 and 02, blue circle 03 through 06 and 08, oxblood circle 07. Each symbol identifies the exact interaction pad on the ground rather than the building roof; use short precise leader lines when needed. Tiny subtle human silhouettes reveal standing positions. Existing ring roads should be easy to read. The dashed amber route should be easy to trace but avoid running through walls, houses, or character dots. Right legend labels in clear clean Hangul, verbatim, exactly these 8 lines in order, no other market labels on map:
+“01 남쪽 성문 · 경비병”
+“02 모험가 길드 · 접수원 · 의뢰판”
+“03 장터 · 보급상 · 재료상”
+“04 공방 · 장인 · 작업대”
+“05 여관 · 휴식”
+“06 분수 쉼터 · 주민”
+“07 중앙 본채 · 알현 안내”
+“08 외성 농막 · 짐꾼”
+Add the small legend text “점선  첫 의뢰 보고 동선” in amber under legend and “배치 개념도” unobtrusively. No scale bar, no extra lettering, no invented POIs. Carefully proofread all IDs and Hangul. Emphasize immediately legible architectural footprint and approach in a polished editorial landscape planning board.
+```
+
+최종 편집
+
+```text
+Use case: precise-object-edit. Create the final version of this supplied River Basin 중앙 성채 placement map with a numbered itinerary instead of a painted travel line. Completely ERASE all yellow dashed road markings and all yellow arrowheads on the left map panel, restoring ordinary uniform gray paving or grass underneath them. The left side must have ZERO painted path lines, ZERO yellow route arrows. Keep the eight round numbered map pins and their fine white pointer lines, including the amber 01 and 02 pins. In the right panel, remove the sample yellow dash stroke and replace its whole caption row with this exact single line of readable Korean text, “첫 의뢰 보고  01 → 02”, in the same warm amber color, centered. Preserve the other eight Korean rows, heading, 01–08 pins, and the map artwork. Embellishments are unnecessary. This is a text-localization and line-removal edit only. Do not move buildings or numbered pins.
+```
+
+</details>
+
+
 ## B3 C1 폭포와 수영로
 
 2026-11-29 **RiverBasin4km 프리뷰 구현 반영.** 첨부 화면과 열린 Editor의 선택 타일 `Terrain_3_3`을 대조했다. B3 현수교 아래 C1(X 1658 / Z 1659), 현수교 양쪽의 소와 X 1722 / Z 1728에서 B1 합류부로 이어지는 지류를 제작 범위로 삼았다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_WORLD_REBUILD_DESIGN.md#b3-c1-폭포와-수영로) · [적용 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)

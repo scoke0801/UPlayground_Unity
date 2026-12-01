@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Mimic_Motions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 0}
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 11400000, guid: 3f9c935a89798ba4099f8a7cb1f7c218, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Mimic.Bite
+      Value: {fileID: 11400000, guid: 2e92707c85afc254a87ceb7fb719391d, type: 2}
+    - Key:
+        value: Mimic.TongueLash
+      Value: {fileID: 11400000, guid: 8829e092804cfaa4f9b44bcadf3c9223, type: 2}
+    - Key:
+        value: Mimic.BodySlam
+      Value: {fileID: 11400000, guid: 5b2f4d004ed9f5645b1a8924758d8290, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: ec79750776607e44a82856d3687c3ce8, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 19d03bbb948d7f64aa35bb0e8ffb6ec4, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 19d03bbb948d7f64aa35bb0e8ffb6ec4, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 19d03bbb948d7f64aa35bb0e8ffb6ec4, type: 2}

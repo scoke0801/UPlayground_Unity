@@ -1,0 +1,32 @@
+준비: 열린 Unity 6000.3.21f1에서 Play Mode, 별도 바닥과 테스트 타깃 사용.
+Title의 일시 정지를 검증 동안 해제하고 종료 시 원래 시간 배율을 복구했다.
+
+근접 감지·공개·도약·몸통박치기·혀 채찍
+0.02@/ ability=-
+0.03@Idle/Mimic_Disguise ability=-
+4.5m target=False displacement=0.010
+2.1m target=True
+0.61@Idle/Mimic_Reveal ability=-
+1.80@Idle/ ability=-
+1.81@Idle/Mimic_CombatIdle ability=-
+2.00@Attack/Mimic_BodySlam ability=Monster.Mimic.BodySlam
+3.34@Idle/Mimic_CombatIdle ability=Monster.Mimic.BodySlam
+3.50@Chase/Mimic_Hop ability=Monster.Mimic.BodySlam
+3.73@Idle/Mimic_CombatIdle ability=Monster.Mimic.BodySlam
+4.95@Attack/Mimic_TongueLash ability=Monster.Mimic.TongueLash
+6.24@Idle/Mimic_CombatIdle ability=Monster.Mimic.TongueLash
+최종 이동 거리=1.884
+
+깨물기·판정 열림
+0.02@/ ability=-
+0.03@Idle/Mimic_Disguise ability=-
+4.5m target=False displacement=0.010
+1.05m target=True
+0.62@Idle/Mimic_Reveal ability=-
+1.79@Idle/ ability=-
+1.80@Idle/Mimic_CombatIdle ability=-
+1.88@Attack/Mimic_Bite ability=Monster.Mimic.Bite
+판정 열림 Mimic_Bite 0.418s
+2.88@Idle/Mimic_CombatIdle ability=Monster.Mimic.Bite
+4.61@Attack/Mimic_Bite ability=Monster.Mimic.Bite
+최종 이동 거리=0.010

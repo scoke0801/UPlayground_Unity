@@ -1,5 +1,7 @@
 # 전투와 실행 데이터
 
+- 2026-11-30 보물상자 미믹을 Unity 프리팹과 액터 데이터베이스에 등록했다. 근접 감지 EditMode 18/18 통과. 격리 Play Mode에서 위장 유지, 공개, 도약 추격과 혀 채찍·깨물기·몸통박치기 진입을 확인했다. 실제 TPS 시점의 미술과 타격 감각은 사용자 테스트 대기다. [미믹 설계](../../Assets/docs/design/combat/monster/MIMIC_DESIGN.md) · [작업 상태](../work-status/mimic.md)
+
 - 2026-11-29 라온 카타나 약공격 3개와 강공격 1개의 MotionImpact 지문 불일치로 Windows Player 빌드가 중단됐다. 4개 타격 구간 재측정 후 Editor의 전체 MotionImpact 빌드 전 검사 통과. Windows Player 재빌드는 사용자 테스트 대기다. [작업 상태](../work-status/motion-impact-build-fix.md#2026-11-29-빌드-차단-재발)
 
 - 2026-11-29 라온 카타나 궁극기에 시전 전 구간 무적, 평지 약 7.2m 직진 돌진, 첫 베기의 이동 경로 전수 판정을 반영했다. 돌진 중에는 적 몸체 충돌과 대상 앞 접근 제한을 건너뛰고, 발도 후에는 도착 지점에서 납도한다. 락온 대상 통과와 다수 적 타격은 사용자 테스트 대기다. [작업 상태](../work-status/raon-katana-ultimate-charge.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#라온-발도-돌진)

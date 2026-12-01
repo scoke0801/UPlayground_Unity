@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "EnemyBehavior_Mimic",
+  "displayName": "미믹 위장과 습격",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "",
+  "blackboard": {
+    "tickInterval": 0.1,
+    "enablePatrol": false,
+    "maxComboPressureCount": 1
+  },
+  "rules": [
+    {
+      "name": "모션 진행 유지",
+      "priority": 1000,
+      "when": [{ "condition": "IsBlockedEnemyState" }],
+      "do": [{ "action": "KeepCurrentState" }]
+    },
+    {
+      "name": "대상 없음",
+      "priority": 900,
+      "when": [{ "condition": "HasTarget", "invert": true }],
+      "do": [{ "action": "Transition", "state": "Idle" }]
+    },
+    {
+      "name": "가까이서 깨물기",
+      "priority": 830,
+      "when": [
+        { "condition": "ActionDelayElapsed" },
+        { "condition": "HasLineOfSight" },
+        { "condition": "CanActivateAbility", "attackCategory": "Basic" }
+      ],
+      "do": [
+        { "action": "RequestAttackSlot" },
+        { "action": "ExecuteAttack", "attackCategory": "Basic" }
+      ]
+    },
+    {
+      "name": "웅크렸다 몸통박치기",
+      "priority": 820,
+      "when": [
+        { "condition": "ActionDelayElapsed" },
+        { "condition": "HasLineOfSight" },
+        { "condition": "CanActivateAbility", "attackCategory": "Heavy" }
+      ],
+      "do": [
+        { "action": "RequestAttackSlot" },
+        { "action": "ExecuteAttack", "attackCategory": "Heavy" }
+      ]
+    },
+    {
+      "name": "혀 채찍",
+      "priority": 810,
+      "when": [
+        { "condition": "ActionDelayElapsed" },
+        { "condition": "HasLineOfSight" },
+        { "condition": "CanActivateAbility", "attackCategory": "Skill" }
+      ],
+      "do": [
+        { "action": "RequestAttackSlot" },
+        { "action": "ExecuteAttack", "attackCategory": "Skill" }
+      ]
+    },
+    {
+      "name": "도약 추격",
+      "priority": 600,
+      "when": [{ "condition": "HasAttackInRange", "invert": true }],
+      "do": [{ "action": "Transition", "state": "Chase" }]
+    },
+    {
+      "name": "전투 대기",
+      "priority": 0,
+      "do": [{ "action": "Transition", "state": "Idle" }]
+    }
+  ]
+}

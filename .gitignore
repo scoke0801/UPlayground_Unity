@@ -1061,3 +1061,19 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/04.Images/UI/ComingOfAge_Raon.png.meta
 !/Assets/04.Images/UI/ComingOfAge_Arin.png
 !/Assets/04.Images/UI/ComingOfAge_Arin.png.meta
+
+# 미믹의 게임용 모델·재질·텍스처와 GUID를 함께 보존한다.
+!/Assets/08.Models/Characters/
+/Assets/08.Models/Characters/*
+!/Assets/08.Models/Characters/Mimic.meta
+!/Assets/08.Models/Characters/Mimic/
+!/Assets/08.Models/Characters/Mimic/**
+!/Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab
+!/Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab.meta
+!/Assets/10.Datas/Actor/Enemy/Mimic.meta
+!/Assets/10.Datas/Actor/Enemy/Mimic/
+!/Assets/10.Datas/Actor/Enemy/Mimic/**
+!/Assets/10.Datas/Actor/DataBase/
+/Assets/10.Datas/Actor/DataBase/*
+!/Assets/10.Datas/Actor/DataBase/Mimic.asset
+!/Assets/10.Datas/Actor/DataBase/Mimic.asset.meta

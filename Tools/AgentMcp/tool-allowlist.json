@@ -1,0 +1,23 @@
+{
+  "_comment": "uplay_tool이 실행할 수 있는 카탈로그 도구. 등록 전에 코드에서 쓰기 범위와 대화상자 유무를 확인한다. effect는 read(변경 없음) 또는 report(보고서 파일만 씀)만 실행된다.",
+  "tools": [
+    {
+      "id": "UPlayGround/검증/스토리 배치 검증",
+      "effect": "report",
+      "output": "Temp/StoryPlacementAudit.json",
+      "note": "편집 모드. 열린 씬 대상"
+    },
+    {
+      "id": "UPlayGround/월드/맵/시나리오 맵 검증",
+      "effect": "report",
+      "output": "output/ScenarioMap/Validation.json",
+      "note": "편집 모드. 시나리오 맵을 먼저 열어야 함. 실패는 예외"
+    },
+    {
+      "id": "UPlayGround/월드/환경 생물/연결 검증",
+      "effect": "report",
+      "output": "output/Wildlife/validation.txt",
+      "note": "생물 프리팹 전체와 열린 씬의 서식지"
+    }
+  ]
+}

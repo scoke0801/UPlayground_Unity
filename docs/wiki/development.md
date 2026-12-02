@@ -1,5 +1,9 @@
 # 개발과 검증
 
+## 2026-12-01 Unity MCP 프로젝트 전용 계층 설계
+
+진입·입력·치트·맵 작업을 플레이어·치트 UI와 같은 경로로 실행하는 `uplay_*` 커스텀 도구를 제안했다. 설계 단계이며 구현·실행·토큰 계측은 하지 않았다. 정적 조사에서 에디터 플레이 진입(`ScenarioMapAuthoring.StartSmoke`)이 타이틀 새 게임과 달리 시작 인벤토리 지급과 맵별 시작 스킬 노드 전달을 거치지 않는 것을 코드로 확인했다(실행 화면 확인 전). 이후 `uplay_*` 도구 6개를 구현했다. 타이틀과 같은 함수를 쓰는 새 게임 진입·시작 지급·저장 격리와 가상 게임패드의 이동→공격→조합 키 회피를 Play에서 확인했고 EditMode 23/23이 통과했다. 치트 실행·이동 거리·불러오기 성공 경로·맵 `validate`는 실행 확인 전이며 타이틀 클릭 경로는 사용자 테스트 대기다. 맵 `plan`/`apply`는 미지원이다. 범위와 발견한 불러오기 결함 후보는 상태 문서를 따른다. [설계](../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md) · [작업 상태](../work-status/unity-mcp-uplay.md).
+
 ## 2026-11-28 코드 관계 그래프
 
 `Assets/02.Scripts`의 C# 2,069개를 Graphify로 다시 인덱싱했다(2026-11-22 최초 작성, 기준 커밋 `af80cac1`). 클래스 그래프는 Roslyn이 바인딩한 18,805개 방향 쌍과 Graphify 및 소스 검토의 추론 후보를 표시한다. 범위 내 asmdef 선언 25개에서 순환 0건을 확인했다. 클래스 수준에서는 몬스터와 전투 컴포넌트, 카메라 매니저와 전투 카메라 라우터의 양방향 참조를 개선 후보로 기록했다. Unity 에셋의 실제 배정과 런타임 콜백 검증은 별도 범위다. [분석 상태와 근거](../work-status/code-graph/GRAPH_REPORT.md) · [그래프](../work-status/code-graph/graph.html)

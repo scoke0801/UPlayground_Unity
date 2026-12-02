@@ -32,6 +32,7 @@
 |---|---|---|
 | C# 코드 작성·구조 변경 | [코드 작성](Assets/docs/guide/CODE_AUTHORING_GUIDE.md), [아키텍처](.claude/rules/architecture.md), [코드 컨벤션](.claude/rules/code-conventions.md) | 핫패스 할당·`GetComponent` 금지, 하위 모듈에서 매니저 싱글톤 신규 참조 금지, 스크립트 이동 시 `.meta` 동반, 사람용 도구만 툴 런처 등록 |
 | 테스트·검증 | [테스트 작업](Assets/docs/guide/TEST_VALIDATION_GUIDE.md) | 상단 사용자 직접 테스트 운영이 하단 Player 표보다 우선 |
+| Unity MCP로 플레이 확인·입력·치트·맵 검증 | [uplay 플레이 검증 스킬](.claude/skills/uplayground-playtest/SKILL.md) | 범용 호출·`execute_code`보다 `uplay_*` 우선. 저장은 격리 세션만. Editor를 다른 작업이 쓰면 Play 진입 보류. 치트를 쓴 실행은 진행 검증 아님 |
 | Unity MCP로 C# 수정·컴파일 | [Hot Reload 운영](Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md), [MCP 연동·복구 설계](Assets/docs/design/dev-tools/UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md) | 지원 변경은 Hot Reload 우선. 차단은 원인 분류 후 도구 결함 수정·동일 작업 재검증. 미지원은 정상 컴파일, 재시작을 기본 해법으로 쓰지 않음 |
 | 전투(BT·Ability·MotionSet) | [전투 시스템](Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md), [Ability 상세](.claude/rules/gameplay-ability.md) | 판단=BT / 수치=GAS / 타이밍=MotionSet. `generate-gas-ability`·`generate-bt-json` 스킬 사용. 모션 미확정 공격은 보류 표시 |
 | Blender 궁극기 클립 편집·합성 | [궁극기 애니메이션 스킬](.claude/skills/uplayground-ultimate-animation/SKILL.md) | 구매 모캡·기존 클립 기반 편집, 실제 무기 궤적과 30fps 연속 영상 확인 |

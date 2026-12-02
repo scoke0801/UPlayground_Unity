@@ -1,0 +1,93 @@
+# Unity MCP 프로젝트 전용 계층(uplay) 작업 상태
+
+- 설계: [UNITY_MCP_PROJECT_PORTING_DESIGN.md](../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md)
+- 코드: `Assets/02.Scripts/Tool/Editor/AgentMcp/` (MCP 어댑터는 하위 `Mcp/`), 공용 시작 순서 `Assets/02.Scripts/UI/Scene/NewGameStartFlow.cs`
+- 사용자 결정(2026-12-01): 설계 8절 권장안 4개를 채택했고 "끝까지 진행" 지시를 받아 0~4단계를 범위로 한다. 5단계는 사용 빈도 확인 뒤다.
+
+## 단계 상태
+
+| 단계 | 상태 | 근거 |
+|---|---|---|
+| 0. 노출 확인 | 구현 반영·확인 | 아래 |
+| 1. `uplay_state`, `uplay_tool` | 구현 반영·확인 | 아래 |
+| 2. 진입 | 구현 반영·새 게임 확인. 불러오기 성공 경로 미검증 | 아래 |
+| 3. 조작·치트 | 입력 구현 반영·확인. **치트 실행, 이동 거리, Play에서의 requestId 재전달은 미수행** | 아래 |
+| 4. 맵 | `uplay_map inspect` 구현 반영·확인. `validate`는 실행 확인 전. `plan`/`apply` 미지원 | 아래 |
+| 도입 문서 | 반영 | AGENTS.md 표, 코드 컨벤션, [uplayground-playtest 스킬](../../.claude/skills/uplayground-playtest/SKILL.md) |
+
+## 0~1단계 (2026-12-01)
+
+- 전송 방식은 **stdio**(`MCPForUnity.UseHttpTransport=false`)다. 커스텀 도구가 컴파일 직후 재연결 없이 `mcp__UnityMCP__uplay_*`로 노출됐고 이후 컴파일 뒤에도 호출됐다. HTTP 전송은 확인하지 않았다.
+- `uplay_tool`: 검색(필터 "검증" 36건 중 5건 반환), `스토리 배치 검증` `INVOKED`(새 오류 0), `BUILD_BLOCKED`, `UNCLASSIFIED` 확인.
+- 허용 목록은 [tool-allowlist.json](../../Tools/AgentMcp/tool-allowlist.json) 3개이며 모두 보고서 파일만 쓴다.
+
+## 2단계: 진입
+
+- 타이틀과 도구가 `NewGameStartFlow.TryStart`를 함께 부른다. 타이틀 프리팹의 `_mapConfigDB`와 Addressables `MapConfigDatabase`는 같은 에셋(GUID `a2af1c6a…`)이다.
+- `uplay_session start Raon`: Boot → 타이틀 → `RiverBasin4km` `READY`. 세 번 실행해 약 73~90초, 새 오류 0.
+- `verify`(2회 실행 동일): 시작 인벤토리 3종 기대 수량 일치, 서사 주인공 Raon의 `Bokusei.Special.HeavenlyBlade` 랭크 1, 다른 트리인 `Arin.…`은 0. 연속 실행의 중복 지급 없음.
+- 재호출 `REUSED`, 게임 카메라 캡처를 열어 시작 지점의 플레이어·NPC·펫을 확인했다(오버레이 UI 제외, 미술 품질 판정 아님).
+- 저장 격리: 격리 폴더 확인 뒤 `SaveGameDetailed(0)`를 실행해 파일이 격리 폴더에만 생겼다. 실제 `saves/` 5개 파일의 이름·크기·수정 시각은 전 구간 동일하다.
+- 종료 뒤 `playModeStartScene`(이전 값 없음)과 저장 위치 지정이 복원됐다.
+- 폴링: stdio에서 첫 호출은 즉시 `PENDING`을 반환했다. `status`를 직접 다시 호출한다. 서버 폴링 미들웨어는 사용·확인하지 않았다.
+- 로딩 중 `Timeout receiving Unity response`, `Connection closed before reading expected bytes`가 여러 번 났다. 잠시 뒤 `status`로 확인하며 부작용 명령을 새 ID로 다시 보내지 않는다.
+- 명령 재전달: `start`를 한 번 호출했는데 3초 전에 만든 작업이 `BUSY`를 돌려줬다. Editor.log에는 `Suppressed duplicate command resent on a new connection; awaiting the in-flight result`가 있다. 패키지는 실행 중인 명령만 억제하므로, 끝난 명령은 uplay의 `requestId`로 막는다. 같은 `start`/`load`는 같은 작업으로 응답하고 `stop`은 `ALREADY_STOPPED`를 반환한다.
+- 격리 폴더: 정상 `stop`이면 삭제하고 실패 세션은 남긴다. 삭제 코드가 생기기 전의 폴더 2개는 부산물로 지웠다.
+
+### 불러오기: 실패 사례와 발견
+
+- `load slot=0`은 실제 슬롯의 복사본을 읽었으나 저장된 씬 `LakeOfLife`가 빌드 씬 목록에 없어 전환이 거부됐다(사용자가 Console 오류를 전달).
+- 슬롯 1은 **추정**이다. 기존 `P04 아린 시작` 검사는 이 슬롯의 씬이 `LakeOfLifeScenario`이길 요구하는데, `EditorBuildSettings.asset`에서 `LakeOfLife*.unity` 항목을 찾지 못했다. 슬롯을 직접 복호화하는 확인은 연결 끊김으로 끝내지 못했다. 따라서 불러오기 성공 경로를 시험할 저장이 없을 수 있다.
+- 도구 결함: `LoadGameToScene`이 `true`여서 시간 초과까지 기다릴 상태였다. `IsLoading` 확인을 추가했다(컴파일 반영, 실행 확인 전).
+- **기존 게임 결함 후보(S2, 미수정):** `LoadGameToScene`은 모든 매니저에 저장 데이터를 적용한 뒤, 씬 전환이 거부돼도 `true`를 반환한다. 타이틀 계속하기와 슬롯 메뉴는 `HideAllUI` 뒤 이 반환만 믿으므로 실제 플레이어가 UI가 닫힌 타이틀에 남을 수 있다. 코드 판독이며 화면 재현은 하지 않았다.
+
+## 3단계: 입력·치트
+
+- `list_actions`: 게임패드 바인딩이 조합 키까지 해석됐다(예: `Dodge` = `leftShoulder+rightShoulder`). 키보드 전용 `CheatPanel`은 해석되지 않는다.
+- 실행 `verify-move-attack-1`: Editor 비포커스 상태에서 이동 → 공격(`state:Attack`) → 조합 키 회피(`state:Dodge`) 8단계 `DONE` 3.7초, 구간 새 오류 0. 이동 거리는 실행 전 위치를 남기지 않아 판정하지 않았다. 이후 결과에 시작·끝 위치와 수평 거리를 기록한다.
+- 외부 종료: 입력 검증 중 uplay `stop` 없이 Play가 종료됐다. 세션은 `STOPPED`, 다음 입력은 `NO_OWNED_SESSION`으로 거부됐다. 가상 패드 0개, 입력 설정 기본값, 저장 위치 지정·시작 씬 복원, 해당 격리 폴더 삭제를 확인했다.
+- 수정: 사전 조건 거부가 `requestId` 캐시에 고정되던 결함을 고쳤다(거부는 저장하지 않음).
+- EditMode `AgentMcpTests`: 최신 코드에서 **23/23 통과**(2026-12-01 22:12, [테스트 코드](../../Assets/02.Scripts/Editor/AgentMcpTests.cs)). 바인딩 해석·재설정·조합 키, 시퀀스 검사, 도구 거부 규칙, 치트 인자, requestId, 맵 프로필 경로를 다룬다. 그 앞의 한 실행은 다른 작업의 컴파일과 겹쳐 초기화 시간 초과로 실패했다.
+
+### 마지막 통합 검증: 중단
+
+치트와 거리 측정을 모은 마지막 Play는 완료하지 못했다. 진입이 평소보다 크게 느렸고, 부팅 `Ready`·`Title` 씬에서 `isCompiling=true`가 이어졌다. 방금 감지된 외부 파일 변경과 같은 시기라 다른 작업의 스크립트 변경이 Play 중 컴파일을 건 것으로 판단한다. 재시도하지 않고 `stop`했다. 이때 `status`에 대기 이유가 없던 결함은 `blockers: compiling` 기록으로 고쳤다(실행 확인 전). 이후 다른 작업의 Play에는 격리 저장 경고가 없었고 실제 `saves/` 5개 파일은 그대로였다.
+
+- `uplay_cheat`의 `args`를 `object`로 바꿔 컴파일한 뒤에도 도구 스키마는 배열이었다. 서버가 처음 스키마를 유지하는 것으로 보여 객체와 객체 하나짜리 배열을 모두 받게 했다.
+
+## 4단계: 맵
+
+- 프로필 데이터 [map-profiles.json](../../Tools/AgentMcp/map-profiles.json): `river-basin`, `lake-scenario`. `inspect river-basin`이 파이프라인·필독 지침·검증 도구를 반환하는 것을 확인했다.
+- `validate`는 `profile`과 `validator`를 받고, 프로필의 씬이 열려 있지 않으면 `TARGET_SCENE_NOT_OPEN`으로 거부한다(EditMode 확인). 검사하지 않은 맵이 통과로 보이던 허점을 막은 것이다. 통과 시에는 `uplay_tool`의 허용 목록 실행 경로를 그대로 쓴다.
+- `plan`/`apply`는 `UNSUPPORTED`다. `WorldBakePipeline`에는 변경 없는 미리보기가 없다. 설계 7절의 4단계 완료 조건(`plan` 무변경·오래된 토큰 거부·실패 시 원상 유지)은 **충족하지 않았다.**
+
+## 알려진 한계
+
+- 입력은 게임패드만 지원한다. F11·마우스·타이틀 화면 조작(`title_ui`)은 5단계다.
+- 맵·캐릭터 외 진입 인자(`mapId`, `arrivalId`)는 지원하지 않는다. 지역 이동은 `travel` 치트다.
+- 설계의 "예상하지 않은 모달이면 입력 중단"은 구현하지 않았다. 중단 조건은 단계 시간 초과·사망·Play 종료·일시정지다.
+- 설계의 응답 약 500토큰 상한과 상세 보고서 파일은 구현하지 않았다.
+- `uplay` 세션은 코드 반영 세대를 재사용 조건에 넣지 않는다.
+- 이미 있던 시나리오 스모크 3종의 리플렉션 저장 우회와 `StartSmoke`의 새 게임 차이는 바꾸지 않았다.
+
+## 비용 계측
+
+- 기존 경로(`execute_code` + 상태·Console 반복 조회)의 같은 조건 기준값은 **미수행**이다. 동시 작업이 Editor를 함께 써 추가 점유를 피했다. **토큰 절감은 주장하지 않는다.**
+- uplay 경로 관찰값: 새 게임 진입은 `start` 1회 + `status` 1~2회(각 응답 약 300바이트, 대기는 별도). 입력 8단계는 `run` 1회 + `status` 1회(결과 약 800바이트). `list_actions` 전체는 약 3.5KB다.
+
+## 동시 작업 주의
+
+- 작업 시간 동안 다른 작업이 같은 저장소와 Editor를 사용했다(하늘·조명 C#, `CameraOccluderNameRules.asset`, `CitadelGuildHall` 프리팹, EditMode 테스트 실행). 이 작업의 컴파일은 그 미커밋 C#을 함께 컴파일했다. 해당 파일은 수정하지 않았다.
+- uplay Play 한 번은 Editor를 2~5분 점유한다. [역할 분담 하네스](../../Tools/Harness/ROLES.md)의 Unity 슬롯 규칙에 따라 한 작업만 써야 한다.
+- 다른 작업의 프리팹에서 `RuntimeNavMeshBuilder: Source mesh COL_* does not allow read access` 7건이 났다(메시지에 따르면 Player에서는 동작하지 않음). 이 작업에서 수정하지 않았다.
+
+## 사용자 테스트 대기
+
+**T1. 타이틀 새 게임 회귀.** 준비: 일반 Play(Boot 씬, `Ctrl+H` 또는 재생). 입력 장치 자유.
+
+1. 타이틀 → 새 게임 → 라온 선택. 기대: `RiverBasin4km`에 도착하고 UI가 정상 표시된다.
+2. 시작 지급품 3종이 있다: `상의_1` 1개(장비라 장착 상태일 수 있음), `저급 회복물약` 5개, `경험의 물약` 1개.
+3. 라온 스킬 트리의 전용 기술 `천검의 경지`가 습득 상태다.
+4. 캐릭터 선택에서 취소하면 타이틀 메뉴가 다시 보인다.
+
+회신: `항목 번호 / 통과·실패·미수행 / 실제 결과`. 새 게임 뒤 저장하면 실제 슬롯을 쓰므로 저장하지 않는다.

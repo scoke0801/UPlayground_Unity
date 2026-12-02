@@ -153,27 +153,18 @@ namespace UPlayGround.UI
         /// </summary>
         private void StartNewGame(CharacterActorType selectedCharacter)
         {
-            if (selectedCharacter == CharacterActorType.None)
+            switch (NewGameStartFlow.TryStart(selectedCharacter, _mapConfigDB))
             {
-                Debug.LogError("[UI_Scene_TitleMenu] 시작 캐릭터가 선택되지 않아 새 게임을 중단합니다.");
-                Show();
-                return;
+                case NewGameStartResult.NoCharacter:
+                    Debug.LogError("[UI_Scene_TitleMenu] 시작 캐릭터가 선택되지 않아 새 게임을 중단합니다.");
+                    Show();
+                    break;
+                case NewGameStartResult.NoStartMap:
+                    Debug.LogError("[UI_Scene_TitleMenu] 시작 씬이 지정되지 않았습니다. " +
+                                   "MapConfigDatabaseSO를 할당하고 DefaultStartMapId를 설정하세요.");
+                    Show();
+                    break;
             }
-
-            string startScene = _mapConfigDB != null ? _mapConfigDB.DefaultStartMapId : null;
-            if (string.IsNullOrEmpty(startScene))
-            {
-                Debug.LogError("[UI_Scene_TitleMenu] 시작 씬이 지정되지 않았습니다. " +
-                               "MapConfigDatabaseSO를 할당하고 DefaultStartMapId를 설정하세요.");
-                Show();
-                return;
-            }
-
-            UISvc.Save.ResetForNewGame();
-            UISvc.Party.PrepareNewGameStartingCharacter(
-                selectedCharacter, _mapConfigDB.GetNewGameStartingSkillNodeIds(startScene));
-            UISvc.UI.HideAllUI();
-            UISvc.Scene.LoadScene(startScene);
         }
 
         private void OnClickOptionButton()

@@ -1,0 +1,32 @@
+{
+  "_comment": "uplay_map inspect가 반환하는 맵별 파이프라인과 필독 지침. 지침 목록은 AGENTS.md의 「작업별 필독 지침」 표를 따른다. validators는 tool-allowlist.json에 있는 ID만 둔다.",
+  "profiles": [
+    {
+      "id": "river-basin",
+      "scenes": [ "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity" ],
+      "pipeline": "WorldBuilder (저작 창 WorldBuilder.Authoring). 기본 새 게임 시작 맵",
+      "guides": [
+        "Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md",
+        "Assets/docs/guide/MAP_PLACEMENT_TOOL_GUIDE.md",
+        "Assets/docs/guide/TERRAIN_WATER_ART_LESSONS.md",
+        "Assets/docs/guide/CAMERA_OCCLUSION_FADE_GUIDE.md",
+        "docs/전달용/world_road/world_road_generation_guidelines.html",
+        "docs/wiki/world-art.md"
+      ],
+      "validators": [ "UPlayGround/검증/스토리 배치 검증", "UPlayGround/월드/환경 생물/연결 검증" ],
+      "note": "건물·구조물 배치는 카메라 가림 이름 규칙 에셋을 확인한다. 도로는 P0 문제 구간부터 검사한다."
+    },
+    {
+      "id": "lake-scenario",
+      "scenes": [ "Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity" ],
+      "pipeline": "ScenarioMapAuthoring",
+      "guides": [
+        "Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md",
+        "Assets/docs/guide/CONTENT_SYSTEM_AUTHORING_GUIDE.md",
+        "docs/wiki/world-art.md"
+      ],
+      "validators": [ "UPlayGround/월드/맵/시나리오 맵 검증", "UPlayGround/검증/스토리 배치 검증" ],
+      "note": "일회성 배치 적용 도구는 uplay로 실행하지 않는다."
+    }
+  ]
+}

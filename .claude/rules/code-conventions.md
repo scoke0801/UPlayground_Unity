@@ -30,6 +30,6 @@ paths:
 사람이 쓰는 도구만 노출한다. 에디터 도구 실행 메서드에는 항상 `[UPlaygroundTool("ID")]`를 붙이고 Unity 상단 메뉴에 올리지 않는다.
 
 - `Assets/02.Scripts/Tool/Editor/UPlaygroundToolsLauncher.cs`의 `s_categories`에 카테고리·요약·상세 설명과 함께 올리는 것은 사람이 반복해서 여는 도구뿐이다 — 편집기·저작 창, 런타임 모니터·디버그 창, 사람이 데이터를 고친 뒤 돌리는 상시 검증·동기화, 플레이 테스트 진입점.
-- **등록하지 않는다:** 씬 제작·배치 적용, 일회성 마이그레이션, 기본 에셋 생성, AI 작업 결과 확인용 검증(Play Mode 자동 검증, 빌드 검증, 조사·감사·검수 촬영), 특정 시나리오·캐릭터 전용 스크립트. 이런 도구는 `UPlaygroundToolCatalog.TryExecute("ID", out string error)`(MCP `execute_code`)나 batchmode로 실행한다.
+- **등록하지 않는다:** 씬 제작·배치 적용, 일회성 마이그레이션, 기본 에셋 생성, AI 작업 결과 확인용 검증(Play Mode 자동 검증, 빌드 검증, 조사·감사·검수 촬영), 특정 시나리오·캐릭터 전용 스크립트. 이런 도구는 `Tools/AgentMcp/tool-allowlist.json`에 분류돼 있으면 MCP `uplay_tool`로, 아니면 `UPlaygroundToolCatalog.TryExecute("ID", out string error)`(MCP `execute_code`)나 batchmode로 실행한다. 허용 목록에는 코드에서 쓰기 범위가 보고서뿐이고 대화상자가 없음을 확인한 도구만 추가한다.
 - 사용자 테스트 명세가 안내하는 일회성 진입점(예: `P04 아린 시작`)은 런처에 올리되 테스트가 끝나면 내린다.
 - `UPlayGround` 최상위 개별 메뉴는 툴 런처와 허용된 예외 외에 새로 추가하지 않는다.

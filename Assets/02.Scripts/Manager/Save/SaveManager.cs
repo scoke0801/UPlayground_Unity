@@ -56,8 +56,29 @@ namespace UPlayGround.Manager
         public void Init()
         {
             ActiveSlot = null;
-            _saveFolder = Path.Combine(Application.persistentDataPath, SAVE_FOLDER);
+            _saveFolder = ResolveSaveFolder();
             Directory.CreateDirectory(_saveFolder);
+        }
+
+#if UNITY_EDITOR
+        /// <summary>
+        /// 자동 검증이 실제 슬롯을 건드리지 않도록 저장 위치를 바꾸는 Editor 전용 SessionState 키.
+        /// 도메인 리로드를 꺼도 다음 사용자 플레이에 남지 않게 설정한 도구가 Play 종료 때 지운다.
+        /// </summary>
+        public const string EditorSaveFolderOverrideKey = "UPlayGround.Editor.SaveFolderOverride";
+#endif
+
+        private static string ResolveSaveFolder()
+        {
+#if UNITY_EDITOR
+            string overridden = UnityEditor.SessionState.GetString(EditorSaveFolderOverrideKey, string.Empty);
+            if (!string.IsNullOrEmpty(overridden))
+            {
+                Debug.LogWarning($"[SaveManager] 격리된 저장 위치를 사용합니다: {overridden}");
+                return Path.GetFullPath(overridden);
+            }
+#endif
+            return Path.Combine(Application.persistentDataPath, SAVE_FOLDER);
         }
 
         public void AfterInit() { }

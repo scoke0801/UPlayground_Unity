@@ -5,6 +5,41 @@
 
 ## 모델·모션
 
+### 동료 구조 연출
+
+구조 대상은 [플레이어 모델 릴리](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Lili.prefab)다. 미믹과 릴리의 움직임을 하나의 타임라인에 담았다. Blender에서 30fps 기준 1–61프레임은 물린 채 발버둥치는 구간, 61–123은 뱉기와 착지, 123–151은 엎드린 기절 자세, 151–211은 팔로 몸을 일으키는 회복 구간이다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Lili_Rescue.blend) · [Unity FBX](../../Assets/08.Models/Characters/Mimic/Mimic_Lili_Rescue.fbx)
+
+River Basin의 구조용 미믹은 접근하면 도움을 청하고, 플레이어가 직접 상호작용할 때 전투를 시작한다. [구조 장면 설계](../../Assets/docs/design/combat/monster/MIMIC_DESIGN.md#동료-구조-연출)
+
+Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`와 `StunnedLoop`는 반복, `SpitOut`은 단발이다. 원본 미믹·릴리의 재질 21개와 GUID가 일치한다. 참고 이미지에 맞춰 릴리의 머리와 손을 입 안으로 접고 허리를 앞턱에 걸쳤다. 첫 프레임에서 좌우 무릎 중심은 바닥 위 9.3cm와 10.4cm, 두 장화 메시의 최저점은 모두 바닥에서 1mm 이내다. [Unity 자세 비교](evidence/mimic/Mimic_Lili_Rescue_Unity.png)
+
+이전 방출·착지 검증 기록. 69프레임부터 미믹이 몸을 움츠렸다가 73프레임에 턱을 튕기고, 75프레임에는 측면에서 두 몸이 분리된다. 릴리의 골반은 시작 높이 0.46m에서 84프레임에 1.66m까지 오른다. 착지 후 멈출 때까지의 수평 변위는 2.82m다. Unity 프리뷰에서 세 클립을 이어 두 각도로 촬영했다. [30fps 영상](evidence/mimic/Mimic_Lili_Rescue_30fps.mp4)
+
+실제 TPS 카메라에서 접근할 때 다리의 실루엣이 보이는지, 뱉기에서 기절 루프로 넘어갈 때 위치가 튀지 않는지는 사용자 테스트 대기다.
+
+공중에서 릴리의 몸이 일자로 굳고 착지 직전부터 누워 보인다는 피드백에 따라 방출 후의 자세를 다시 잡았다. 뒤로 튕겨 날아간 배우가 접촉 뒤에도 다리가 돌아간 경험, 정점에서 앞선 다리와 뒤따르는 다리가 서로 다른 방향으로 움직이는 애니메이터의 분석을 참고했다. [배우 Alex Armbruster 인터뷰](https://matthewtoffolo.com/2017/01/22/interview-with-stunt-performer-alex-armbruster-suicide-squad-x-men-days-of-future-paste/) · [Jason Martinsen의 공중 자세·착지 분석](https://www.animationmentor.com/blog/tutorial-animate-a-jump-and-land/)
+
+81·85프레임에서는 골반이 돌아가며 한쪽 무릎이 몸 앞으로 접힌다. 95–108프레임에는 한쪽 장화가 올라간 채 몸이 옆으로 말렸다가 다리가 차례로 내려온다. 평면 기준 첫 접촉은 99프레임 재킷이다. 장화의 최저점은 이때 바닥 위 7.3cm에서 101프레임 18.7cm로 더 올랐다가 108프레임 4mm로 내려온다. 75–151프레임의 릴리 스킨 메시 정점을 매 프레임 검사해 평면 관통이 없음을 확인했다. 수정 전 사선, 수정 후 사선, 수정 후 측면을 같은 프레임에서 비교했다. [공중·착지 수정 전후 6컷](evidence/mimic/Mimic_Lili_Rescue_Unity.png)
+
+방출할 때 펴진 채 고정되던 양손에 손목과 손가락 마디별 움직임을 추가했다. 104프레임에는 바닥을 짚는 왼손이 펴지고 오른손은 굽힌 채 따라온다. 기절 자세에서는 손가락이 느슨하게 굽는다. Unity에서 5프레임 간격으로 샘플링해 양손의 손가락 본 30개 모두 회전함을 확인했다. [손 확대 영상](evidence/mimic/Mimic_Lili_Rescue_Hands_30fps.mp4) · [손 자세 수정 전후](evidence/mimic/Mimic_Lili_Rescue_Hands.png)
+
+### River Basin 4km 첫 동료 배치
+
+현재 연출은 **엎드린 릴리 발견 → 플레이어가 살핌 → 릴리가 눈을 뜨고 팔로 상체를 일으킴 → 동행 대화 → 첫 동료 안내** 순이다. 기절 루프 끝에서 2초짜리 `Recover`를 시작한다. 몸을 일으킨 뒤에는 마지막 자세를 유지하고, 대화는 릴리의 위치에 둔 배우를 카메라 상대로 사용한다. [기절·회복 두 시점](evidence/mimic/Mimic_Lili_Recover_Unity.png) · [월드의 기절 자세](evidence/mimic/RiverBasin_Lili_Rescue_Prone.png)
+
+이번 수정본의 프리팹 연결 EditMode 검사는 1/1 통과했다(작업 ID `77a3c49a927d47fe89924bbe70a561c5`). 격리된 라온 새 게임에서 두 번째 상호작용으로 회복과 대화를 시작했다. 대화를 취소하고 미영입인 것을 확인한 뒤 다시 말을 걸었다. 네 줄을 끝까지 진행하니 로스터가 라온·릴리가 되고 첫 동료 안내가 한 번 표시됐다. 전투 승리는 테스트용 처치 명령으로 진행했다. 두 번째 격리 세션에서는 이 대화 네 줄의 시선 높이를 0.75m 낮춘 측면 투샷으로 확인했다. 첫 줄과 셋째 줄에서 이름판 위로 릴리 얼굴과 상체, 라온이 함께 보인다. [첫 대사](evidence/mimic/RiverBasin_Lili_Rescue_Dialogue.png) · [동행 요청](evidence/mimic/RiverBasin_Lili_Rescue_Dialogue_Join.png) · [합류 화면](evidence/mimic/RiverBasin_Lili_Rescue_Joined.png)
+
+시작 마을의 북서쪽 큰길에서 첫 굽이를 지난 왼쪽 노견에 배치했다. 위치는 (2231, 38.51212, 1080), 회전은 Y축 45°다. 도로 중심에서 7.6m, 가장 가까운 첫 의뢰 몬스터에서 36.4m 떨어져 있다. 배치 중심의 지형 경사는 0.78°다. 실제 RiverBasin4km 씬의 RuntimePlacementLoader가 읽는 배치 SO에 프리팹 1개를 등록했다. [월드 배치 데이터](../../Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_OpeningEncounter.asset) · [구조 프리팹](../../Assets/03.Prefabs/Story/Story_RiverBasin_LiliMimicRescue.prefab)
+
+라온 또는 아린 한 명으로 출발하면 14m 안에서 릴리의 “도와줘!”가 보인다. 상자에 상호작용하면 도움말이 사라지고, 방출 클립 뒤에 기절한 릴리와 전투용 미믹이 남는다. 미믹이 죽으면 릴리 곁에서 다시 상호작용할 수 있다. 릴리가 회복하고 네 마디 대화가 끝나면 기존 파티 서비스로 영입한다. 대화를 취소하면 다시 말을 걸 수 있고, 승리 후 영입 전 저장을 복원하면 전투를 끝낸 상태에서 릴리를 다시 살필 수 있다. [실제 합류 대화](../../Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasin_LiliMimicRescue.asset) 릴리를 이미 보유한 슬롯에서는 포획 연출을 숨긴다. 방출 중 저장한 슬롯은 접근할 때 전투부터 복원한다. [구조 진행 코드](../../Assets/02.Scripts/Gameplay/Encounter/Recruitment/MimicRescueEncounter.cs)
+
+새 게임 확인은 타이틀에서 시작한다. 월드 씬을 Editor에서 직접 실행할 때는 편의 기능이 전체 캐릭터를 보유 처리해 구조 연출을 숨긴다. 릴리 미보유 상태에서 말풍선과 상호작용을 확인하고, 방출 도중 물러나도 미믹이 플레이어를 노리는지, 릴리는 엎드려 있는지 확인한다. 미믹을 쓰러뜨린 뒤 릴리에게 말을 걸고 상체가 올라가는지, 대화를 취소해도 영입되지 않는지, 끝까지 이야기했을 때 첫 동료 안내와 릴리 교체가 가능한지 확인한다. 완료 후 별도 슬롯으로 저장·재진입해 구조가 반복되지 않는지 확인한다.
+
+대화 추가 전 배치본 검증 이력. Unity EditMode의 배치·감지 검사 20/20 통과(작업 ID `436e50db84824d7e9e207bf5f2130477`). Editor Play Mode에서 타이틀 새 게임 경로로 라온을 생성하고 RiverBasin4km에서 말풍선과 상호작용 가능 상태를 확인했다. 플레이어를 인자로 상호작용 메서드를 호출해 방출, 실제 전투 미믹 1개 생성, 기절 루프와 연출용 미믹 숨김을 확인했다. 생성한 미믹의 사망 처리를 호출하자 릴리 보유와 첫 동료 안내, 세 진행 플래그를 확인했다. 합류 기록이 먼저 복원되고 로스터가 늦게 적용되는 경우에는 기존 영입 API로 보유 상태를 맞춘다. 실물 입력·일반 공격 처치·디스크 저장 왕복은 사용자 테스트 대기다. [실제 월드 화면](evidence/mimic/RiverBasin_Lili_Rescue_World.png)
+
+### 전투용 모델
+
+
 - Astra 아티스트가 Blender MCP 5.2.2로 메시·스킨·7개 클립을 제작했다. 검은 철띠와 판자, 이빨은 메시로 만들고 표면에는 ImageGen 아틀라스를 적용했다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Final.blend) · [텍스처 원본](../../Tools/ArtSource/Mimic/Mimic_Atlas.png)
 - FBX 재임포트에서 35,364삼각형, 본 10개, 30fps 클립 7개를 확인했다. 혀끝은 18프레임에 몸통 중심에서 전방 2.378m, 바닥에서 0.576m에 닿는다. 몸통박치기는 25프레임까지 1.50m 전진한다. [Blender 실측](evidence/mimic/Blender_FBX_QA.json)
 - 자세 확인 [위장](evidence/mimic/Disguise.png) · [공개](evidence/mimic/Reveal.png) · [도약](evidence/mimic/Hop.png) · [혀 채찍](evidence/mimic/TongueLash.png) · [깨물기](evidence/mimic/Bite.png) · [몸통박치기](evidence/mimic/BodySlam.png)

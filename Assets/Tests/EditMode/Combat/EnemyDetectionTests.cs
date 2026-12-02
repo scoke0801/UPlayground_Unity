@@ -65,6 +65,23 @@ namespace UPlayGround.Combat.Tests
             Assert.That(detection.CurrentTarget, Is.EqualTo(player.transform));
         }
 
+        [Test]
+        public void 상호작용으로_시작한_조우는_물러난_플레이어를_전투_대상으로_잡는다()
+        {
+            var center = Vector3.one * 20000;
+            var owner = CreateActor(ActorType.Monster, center);
+            var player = CreateActor(ActorType.Player, center + Vector3.back * 5);
+            var detection = owner.gameObject.AddComponent<EnemyDetection>();
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            typeof(EnemyDetection).GetField("_requireLocalDetection", fields).SetValue(detection, true);
+            typeof(EnemyDetection).GetField("_detectionRadius", fields).SetValue(detection, 2.4f);
+
+            detection.AcquireTarget(player.transform);
+            Assert.That(detection.HasTarget, Is.False);
+            detection.AcquireEncounterTarget(player.transform);
+            Assert.That(detection.CurrentTarget, Is.EqualTo(player.transform));
+        }
+
         private DetectionTestActor CreateActor(ActorType type, Vector3 position)
         {
             var item = new GameObject(type.ToString());

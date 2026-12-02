@@ -209,18 +209,25 @@ namespace UPlayGround.Components
             RegisterThreat(target, acquiredExternally ? 2f : 1f, acquiredExternally);
         }
 
+        /// <summary>플레이어가 직접 개입한 조우는 연출이 끝나는 순간 이미 대상을 목격한 것으로 처리한다.</summary>
+        public void AcquireEncounterTarget(Transform target)
+        {
+            RegisterThreat(target, 2f, true, requireInitialDetection: false);
+        }
+
         /// <summary>피격 피해량을 위협도로 누적하고 현재 대상보다 충분히 높을 때만 전환한다.</summary>
         public void RegisterDamageThreat(Transform target, float damage)
         {
             RegisterThreat(target, Mathf.Max(1f, damage), true);
         }
 
-        private void RegisterThreat(Transform target, float threat, bool acquiredExternally)
+        private void RegisterThreat(Transform target, float threat, bool acquiredExternally,
+            bool requireInitialDetection = true)
         {
             if (!TryResolveHostileTarget(target, out GameActor targetActor))
                 return;
 
-            if (_requireLocalDetection && !HasTarget)
+            if (requireInitialDetection && _requireLocalDetection && !HasTarget)
             {
                 Transform candidate = targetActor.transform;
                 if ((candidate.position - transform.position).sqrMagnitude > _detectionRadius * _detectionRadius

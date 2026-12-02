@@ -1,5 +1,21 @@
 # 월드와 아트
 
+중세 석조 감옥 프리팹을 추가했다. 성인 NPC 크기의 캡슐로 닫힌 철문의 차단과 열린 문의 통행을 확인했다. [배치 방법과 Unity 화면](../work-status/watch-prison.md)
+
+RiverBasin4km 중앙 성채의 03번 장터와 04번 공방 사이에 진입 가능한 잡화상점·무기상점·대장간을 저장했다. 저장 씬의 도로↔접수 왕복 21구간과 상점 사이 9구간이 연결됐다. 실제 TPS 왕복·가림 전환과 하루 거래는 사용자 테스트 대기다. [배치·프리팹·눈높이 화면](../work-status/citadel-shops.md)
+
+건물을 신축·증축할 때는 길드 작업에서 확인한 [건물 제작과 근접 검수](../../.claude/skills/uplayground-environment-assets/references/buildings.md)를 따른다. [길드의 전후 화면과 월드 배치 기록](../work-status/citadel-guild-hall.md)
+
+**RiverBasin4km 원경 식생 전환.** 숲 수목의 표시 한계를 420m로 늘리고 침엽수의 저해상도 메시 전환을 앞당겼다. 숲과 시작 초원의 주요 풀은 지형 표시 경계 전에 서서히 작아진다. 저장값을 확인했고 TPS 화면과 프레임 시간은 사용자 테스트 대기다. [변경 범위와 확인 경로](../work-status/river-basin-world.md#4km-원경-식생-전환)
+
+**RiverBasin4km 활공 시 능선 수관 떨림.** 저해상도 침엽수 잎 재질 3개의 알파 컷오프를 0.17로 내려 원경 수관을 보정했다. Unity 고정 카메라 2곳에서 저장본의 전후 화면을 확인했다. 연속 활공은 사용자 테스트 대기다. [전후 화면과 재현 조건](../work-status/river-basin-world.md#활공-시-능선-수관-떨림)
+
+2층 모험가 길드를 RiverBasin4km 중성 남서쪽 02번 부지에 배치하고 기존 접수원을 1층 카운터 뒤로 옮겼다. 저장 씬에서 순환로·현관·2층 집무실의 경로를 확인했다. [월드 위치와 사진](../work-status/citadel-guild-hall.md#성채-배치도-02번-월드-배치) · [층별 제작 기록](../work-status/citadel-guild-hall.md#길드마스터-집무실-증축)
+
+중앙 성채 배치도 02번 모험가 길드의 현관·지붕·접수대·재질을 재작업했다. Unity에서 눈높이 현판과 실내 근접 화면, 정문과 양측 통로 13구간을 확인했다. 실제 월드의 동시 교행·미술·렌더링 비용은 확인 대기다. [건물·화면·검증 기록](../work-status/citadel-guild-hall.md)
+
+River Basin 4km의 구조된 릴리는 엎드려 있다가 플레이어가 살피면 손으로 땅을 짚고 몸을 일으켜 말을 건넨다. [기절·회복 자세](../work-status/evidence/mimic/Mimic_Lili_Recover_Unity.png) · [월드 위치와 확인 방법](../work-status/mimic.md#river-basin-4km-첫-동료-배치) · [양손 확대 영상](../work-status/evidence/mimic/Mimic_Lili_Rescue_Hands_30fps.mp4) · [전신 영상](../work-status/evidence/mimic/Mimic_Lili_Rescue_30fps.mp4)
+
 **RiverBasin4km 중앙 성채 배치 설계.** 삼중 성곽의 기존 순환로와 남서쪽 길드 접수 위치를 기준으로 건물·NPC·상호작용 8곳과 첫 의뢰 보고 동선을 ImageGen 개념도로 만들었다. Unity 블록아웃과 TPS 확인은 미수행이다. [배치 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md) · [작업 상태](../work-status/river-basin-world.md#중앙-성채-건물과-npc-배치-설계)
 
 **보물상자 미믹.** ImageGen 시안과 아틀라스를 바탕으로 Blender MCP에서 모델·리그·클립 7종을 제작했다. Blender 재임포트와 Unity Generic 모델 로드를 확인했다. [원본·자세·검증](../work-status/mimic.md)
@@ -129,6 +145,16 @@
 **RiverBasin4km 호수 마을 시작 필드 재설계.** 시작점과 우물을 작업마당으로 모으고, 서안길의 어구 창고·목서 군락을 거쳐 버드나무 섬이 드러나게 했다. 배는 서안 수선터에 있다. 기존 북서 B3 출구는 별도 갈래로 이어진다. 프리뷰 저장과 Editor 배치 검사를 마쳤다. 마커 없는 초견과 야간 이동은 사용자 테스트 대기다. [설계 정본](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md) · [전후 화면과 검증](../work-status/river-basin-world.md#호수-마을-시작-필드-재설계)
 
 **RiverBasin4km 시작 마을 바깥 초지.** 마을 북서 출구에서 B3로 나오는 구릉 두 타일에 지표 색과 암반 변화를 넣고 풀·억새·들꽃 군락을 배치했다. 프리뷰 저장본에서 초본 33,451개, 지형 높이·수목·콜라이더 연결을 확인했다. 실제 TPS 이동과 미술은 사용자 테스트 대기다. [권역 전이 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#마을-바깥-초지와-권역-전이) · [저장본 확인과 전후 화면](../work-status/river-basin-world.md#시작-마을-바깥-초지-식생)
+
+**RiverBasin4km 시작 마을 초지 잔디 보정.** 참고 이미지에 맞춰 북서 출구 앞의 낮은 잔디 피복과 지표 팔레트를 다시 작업했다. 밝은 연두와 그늘 녹색이 지표와 잔디에서 함께 이어진다. Unity 저장본에서 지표색 6,948칸, 초본 148,977개와 도로 완충 범위를 확인했다. 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다. [적용 범위와 전후 화면](../work-status/river-basin-world.md#시작-마을-초지-잔디-보정)
+
+**시작 마을 초지 직립 잔디 시험.** Astra의 독립 이미지 검토와 Unity 후보 비교 후 LowPolyFantasyArena2의 `Grass_01_LOD1`을 47×46m 시험 구역에 적용했다. 기존 초본 2,644개를 바꿨으며 저장본에서 지형·충돌과 외곽 배치를 대조했다. 풀잎은 위로 섰고 참고 이미지보다 잎 면과 지면 틈이 선명하다. 실제 TPS와 성능은 사용자 테스트 대기다. [후보 비교](../work-status/river-basin-world.md#기본-잔디-메시-교체-검토) · [시험 적용과 전후 화면](../work-status/river-basin-world.md#직립-잔디-시험-구역)
+
+**시작 마을 초지 잎 재작업.** 창처럼 보이던 직립 잎을 Astra가 제작한 짧고 가늘게 휜 잎으로 시험 구역에서 교체했다. 저장본의 시험 잔디는 3,531개이며 단색 텍스처를 저장해 지표 격자 얼룩도 수정했다. 두 방향의 고정 화면을 확인했다. 실제 TPS와 프레임 비용은 사용자 테스트 대기다. [전후 화면과 저장본 검사](../work-status/river-basin-world.md#가늘고-짧은-잎으로-시험-재작업)
+
+**시작 마을 초지 조감의 색 띠 보정.** 흙길 양옆에 청록색 띠를 만들던 전용 지표는 기존 초지 텍스처를 재사용하고 가중치를 최대 22.7%로 낮췄다. 동일 조감의 두 구도와 저장본 범위를 확인했다. [전후 화면과 검사](../work-status/river-basin-world.md#조감에서-보이는-초지-색-띠-보정)
+
+**시작 마을 초지 탑뷰 보정.** 플레이 제보 위치에서 기존 부채꼴 잎을 재현하고 두 타일의 잔디를 Astra가 제작한 짧은 곡엽으로 교체했다. 95,778개 피복 칸을 유지했고 같은 각도의 저장본에서 흩어진 잎 끝을 확인했다. 실제 플레이 화면과 프레임 비용은 사용자 테스트 대기다. [전후와 저장본 검사](../work-status/river-basin-world.md#플레이-탑뷰의-초지-실루엣-보정)
 
 **RiverBasin4km 시작 골짜기 조감 보강.** 근접 풀이 보이지 않는 거리에서도 능선의 암반, 마른 초지, 강변의 지표와 수관이 구분되도록 지형 7장과 목서 11개 군락을 반영했다. 저장본 재확인과 고정 구도 비교를 수행했다. 실제 TPS 이동과 원경 수목의 성능 계측은 사용자 테스트 대기다. [조감 전후와 검증](../work-status/river-basin-world.md#시작-골짜기-조감-보강)
 
@@ -400,3 +426,6 @@ U04는 Boot에서 새 게임으로 라온을 선택하고, 저장 화면의 빈 
 깊은 숲의 침엽수 세 모델은 줄기 형태에 따라 잎 색도 조금씩 다르다. [군락 색 조정과 비교 화면](../work-status/river-basin-world.md#침엽수-군락의-잎-색)
 
 **RiverBasin4km 벌목 방향과 피격 등록.** 목서·침엽수는 근접 타격을 받은 쪽에서 멀어지는 방향을 우선한다. 플레이어가 낙하 경로에 있어도 넘어가며, 지형과 구조물에는 안전 각도에서 정착한다. [작업 상태와 재확인 절차](../work-status/river-basin-world.md#벌목-낙하와-장작-드롭)
+서부 숲 GPU 비용, 주행 중 긴 프레임, 지형 상주 메모리와 성채 렌더링의 조사 순서는 [심리스 월드 성능 조사](../work-status/river-basin-world.md#심리스-월드-성능-조사)에 기록했다.
+RiverBasin4km에 원경용 0.8 렌더 스케일을 적용했다. [30FPS 목표와 Editor 확인 조건](../work-status/river-basin-world.md#원경-30fps-목표)
+실행 중 전용 프로필 연결을 확인했다. [1440p 공유 세션의 프레임 시간과 1080p 검증 조건](../work-status/river-basin-world.md#원경-30fps-목표)

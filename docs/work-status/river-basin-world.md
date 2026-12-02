@@ -1,5 +1,31 @@
 # RiverBasinWorld — 제작·검증 상태
 
+## 4km 원경 식생 전환
+
+### 활공 시 능선 수관 떨림
+
+> 자글자글한게 버그같음.
+
+- **BUG-RB-VEG-02 · S3 · 사용자 테스트 대기.** 활공 중 멀리 보이는 능선의 수관이 검고 밝은 점들로 갈라져 보인다는 화면 제보다. 정확한 위치·입력 장치·발생 빈도와 회귀 시점은 확인되지 않았다.
+- **진단.** 4km 저장본에서 카메라를 초원 위와 서부 숲 진입부에 각각 고정해 유사 증상을 재현했다. Toon Fog를 끈 비교에도 점무늬가 남았고 Terrain 수목을 숨기면 숲 능선의 점무늬가 사라졌다. 표시 거리와 안티앨리어싱을 바꾼 고정 캡처에서도 수관 안쪽의 점무늬가 남았다. 저해상도 침엽수 잎 재질의 알파 컷오프를 0.29에서 0.17로 낮추자 안개 너머 수관 실루엣이 이어졌다.
+- **구현 반영.** 지형 침엽수 3종에 쓰는 LOD1·LOD2 잎 재질만 수정했다. Unity에서 저장본을 다시 불러와 재질 3개의 0.17 값과 인스턴싱, 타일 10장의 수목 18,395그루를 확인했다. [저해상도 잎 재질](../../Assets/10.Datas/Environment/TerrainTreePromotion/) · [초원 전](river-basin-canopy-evidence/meadow-before.png) · [초원 후](river-basin-canopy-evidence/meadow-after.png) · [숲 전](river-basin-canopy-evidence/forest-before.png) · [숲 후](river-basin-canopy-evidence/forest-after.png)
+- **확인 경로.** Editor 고정 카메라는 1030×580, MSAA 4×, FOV 55°였다. 초원은 X 2317 / Y 97 / Z 1060에서 피치 7°·방위 0°, 숲은 X 1470 / Y 169 / Z 2190에서 피치 8°·방위 270°다. `RB-VEG-04`는 평소 입력 장치로 제보 당시 활공 경로를 다시 지나며, 같은 능선을 향해 이동하고 좌우로 천천히 시선을 돌려 수관이 점처럼 반짝이는지 확인한다. 결과는 `RB-VEG-04 / 통과·실패·미수행 / 위치와 방향 / 영상` 형식으로 남긴다. 연속 활공 화면과 GPU 비용은 미측정이다.
+
+> 현재는 가까이 갈때마다 나무나 식생이 팝하고 튀어나와서 별로야
+
+- **FEEL-RB-VEG-01 · 사용자 테스트 대기.** RiverBasin4km 이동 중 나무와 식생이 갑자기 나타나 원경이 끊겨 보인다는 제보다. 특정 위치, 발생 빈도, 마지막 정상 시점, 입력 장치는 확인되지 않았다. 변경 전 Unity에서 수목 18,395그루가 상주 지형 10장에 있었고 청크 스트리머는 확인되지 않았다. 수목 표시 거리는 340m였으며 지형 수목 전환 폭은 타일별로 5m 또는 14m였다.
+- **수목 구현 반영.** 4km 저장본의 숲 설정 타일 12장에서 수목 표시 거리를 420m, 빌보드 전환 폭을 14m로 맞췄다. 침엽수 3종의 화면 높이 기준을 40%·25%에서 50%·30%로 올려 가까운 구간에서 더 일찍 저해상도 메시로 전환한다. 최원경 렌더러는 기존 LOD2 메시이며 420m Terrain 컷오프와 수종별 종료는 실제 화면에서 확인해야 한다. [4km 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [침엽수 생성 코드](../../Assets/02.Scripts/Editor/RiverBasinTerrainTreeAuthoring.cs)
+- **풀 구현 반영.** 인스턴싱 풀 재질 8개에서 포기 중심을 기준으로 크기를 서서히 줄인다. ForestWest 풀 6개는 58~78m, 시작 초원 초록 풀과 낮은 풀은 50~68m를 사용한다. 풀 표시 한계는 기존 80~90m다. 억새·꽃·낙엽은 각자의 셰이더에서 기존 방식으로 표시된다. ForestWest 재질 6개는 기존 Git 제외 경로에, 시작 초원 재질 2개는 기존 미추적 폴더에 있다. [풀 셰이더](../../Assets/06.Shaders/Foliage/UPG_Grass.shader) · [ForestWest 재질](../../Assets/10.Datas/World/RiverBasinWorld/ForestWest/) · [시작 초원 재질](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/StarterMeadow/)
+- **검증.** Unity Preview Scene에서 저장된 타일 64장과 수목 18,395그루를 확인했다. 수목이 있는 10장 모두 표시 한계 420m, 빌보드 기준 95m, 전환 폭 14m였다. 가져온 침엽수 3종의 LOD와 풀 재질 8개의 인스턴싱·페이드 값을 확인했다. Editor Direct3D11 풀 셰이더 패스 10개를 컴파일해 오류 0건과 기존 GBuffer 사용 중단 예정 경고 1건을 확인했다. 위키 링크와 변경 범위의 diff 검사도 통과했다. TPS 화면과 CPU·GPU p95는 사용자 테스트 대기다. 기존 숲 거리 비교에서는 수목 표시 거리를 바꿀 때 GPU 비용이 달라져 전후 성능은 같은 조건에서 재측정한다. [기존 거리 계측](../../Tools/RiverBasinWorld/Rebuild/ForestWest_BenchTreeDist_PlayMode.txt)
+
+**확인 경로.** 변경본을 반영한 Editor에서 테스트 슬롯과 평소 사용하는 입력 장치로 실행한다.
+
+1. `RB-VEG-01` 시작 마을의 초원 외곽을 숲 쪽으로 달린 뒤 같은 길을 되돌아온다. 평소 TPS 높이에서 풀 포기가 덩어리째 튀지 않고 서서히 밀도가 이어지는지 본다.
+2. `RB-VEG-02` 서부 숲 연못 동쪽에서 반대편 수관을 바라보고 전후로 이동한다. 95m 주변과 먼 능선에서 수관이 줄 단위로 꺼지거나 밝기가 갑자기 바뀌면 위치와 카메라 방향을 남긴다.
+3. `RB-VEG-03` 단풍·침엽수가 함께 보이는 길과 연못 동쪽에서 기존과 동일한 해상도·날씨·카메라 방향으로 CPU/GPU p95를 비교한다. 수목이 더 멀리 보이는 구간의 지속적인 프레임 시간 상승과 경계의 순간 끊김을 따로 본다.
+
+회신은 `항목 ID / 통과·실패·미수행 / 위치와 증상 / 영상 또는 Profiler 캡처` 형식으로 남긴다. [월드와 아트 위키](../wiki/world-art.md)
+
 ## 중앙 성채 건물과 NPC 배치 설계
 
 **배치 개념도 제작.** 기존 삼중 성곽과 순환로, 남서쪽 길드 접수 위치를 기준으로 건물·NPC·상호작용 8곳을 정리했다. 접수원 기준점은 스토리의 기존 보고 위치이며, 장터·공방·농막에 제시한 기준점은 이전에 저장한 배치 기록과 대조했다. 건물 용도와 NPC가 서는 자리 일부는 블록아웃 후보로 제안했다. [최종 ImageGen 배치도](river-basin-citadel-placement.png) · [번호별 배치와 확인 경로](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md)
@@ -692,6 +718,50 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 **고정 카메라 비교.** [북서 길 전](river-basin-starter-meadow-evidence/before-0.jpg) · [북서 길 후](river-basin-starter-meadow-evidence/saved-0.jpg) · [초지 근접 전](river-basin-starter-meadow-evidence/before-3.jpg) · [초지 근접 후](river-basin-starter-meadow-evidence/saved-3.jpg) · [조감 전](river-basin-starter-meadow-evidence/before-2.jpg) · [조감 후](river-basin-starter-meadow-evidence/saved-2.jpg)
 
 **RB-MEADOW-01 · 사용자 테스트 대기.** RiverBasin4km의 마을 시작점에서 평소 키보드·마우스나 게임패드로 시작한다. 우물을 지나 북서 출구로 나가 B3 방향의 흙길을 따라가면서 길 좌우의 지표 색이 달라지는지 본다. 초지에서 마을을 향해 돌아오며 풀의 표시 거리가 끊겨 보이거나 길로 삐져나오는 곳, 시야가 답답한 곳을 기록한다. 결과는 `RB-MEADOW-01 / 통과·실패·미수행 / 위치와 실제 결과 / 입력 장치와 첨부`로 남긴다. 플레이 성능 계측은 미수행이다. 호안과 섬, B3 건너편, 성채와 다른 바이옴의 전이는 이후 권역별 적용 범위다. [월드와 아트 위키](../wiki/world-art.md)
+
+### 시작 마을 초지 잔디 보정
+
+**2026-12-01 · 참고 이미지에 맞춰 재작업하고 RiverBasin4km 지형 에셋에 저장.** 시작 마을 북서 출구에서 B3로 이어지는 초지(X 1800~2350, Z 1038~1490)에서 첫 보정 후에도 어두운 맨땅과 별개로 보이는 풀 포기가 크게 남았다. 낮은 잔디를 초지 전반에 이어 깔고, 밝은 연두와 짙은 녹색을 지표와 풀에 같은 흐름으로 배치했다. 기존 잎 메시를 낮고 넓게 적용하고, 밝은 띠에는 낮은 풀, 그늘 띠에는 조금 더 높은 풀의 비율을 높였다. B3 중심선 기준 10m 안쪽, 수면과 급경사는 새 초지 처리에서 제외했다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md#마을-바깥-초지와-권역-전이) · [재질·프리팹·지표 레이어](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/StarterMeadow)
+
+**Unity 저장본 검사.** 두 타일의 새 지표색 6,948칸과 초본 합계 148,977개를 확인했다. 첫 보정본과 지형 높이·구멍·수목·억새·들꽃을 대조했고 TerrainCollider 참조와 도로 완충 범위를 검사했다. 같은 근접·길가 카메라에서 첫 보정본과 다시 비교했다. 참고 이미지보다 가까운 잎의 폭과 퍼지는 실루엣은 여전히 크게 읽힌다. [첫 보정 근접](river-basin-starter-meadow-evidence/soft-grass-near-after.jpg) · [재작업 근접](river-basin-starter-meadow-evidence/reference-near-after.jpg) · [재작업 지상](river-basin-starter-meadow-evidence/reference-eye-level-after.jpg) · [재작업 길가](river-basin-starter-meadow-evidence/reference-road-after.jpg) · [자동 검사](river-basin-starter-meadow-evidence/reference-checks.txt)
+
+**RB-MEADOW-02 · 사용자 테스트 대기.** 기본 TPS 카메라로 우물에서 북서 출구를 지나 B3 방향 흙길을 걷고, 길 옆 초지로 들어갔다가 마을 쪽으로 돌아온다. 밑동이 지표에 자연스럽게 이어지고 키가 다른 군락과 꽃이 읽히는지, 달리면서 풀 표시가 튀거나 길을 가리는지 확인한다. 결과는 `RB-MEADOW-02 / 통과·실패·미수행 / 위치와 실제 결과 / 입력 장치와 첨부`로 남긴다. 실제 TPS 플레이와 프레임 비용은 미계측이다. [월드와 아트 위키](../wiki/world-art.md)
+
+#### 기본 잔디 메시 교체 검토
+
+현행 두 초지 프리팹은 `SM_Farm_MediumGrass_02_LOD0`를 공유한다. Astra와 첨부 After 및 현행 적용 화면을 대조한 결과, 밑동 한 점에서 방사형으로 눕는 긴 잎이 근접 구도의 주요 차이였다. After에서 찾아볼 실루엣은 발목 부근에 드러나는 가늘고 곧은 잎과, 몇 걸음 앞에서 포기 경계가 사라지는 낮은 바탕이다.
+
+Unity 임시 장면에서 카메라와 배치를 고정해 기존 Farm 계열 네 종, Idyllic 카드와 LowPolyFantasyArena2를 비교했다. Farm 계열과 Idyllic 카드는 포기 윤곽이 반복됐다. LowPolyFantasyArena2의 [Grass_01.fbx](../../Assets/ExternalAssets/Environment/LowPolyFantasyArena2/Models/Nature/Grass_01.fbx)가 비교한 후보 중 세로로 선 잎이 가장 잘 드러났다. 같은 임시 잔디 재질과 높이에서 LOD1은 뾰족한 잎 끝을 유지했고 LOD2는 끝과 폭의 변화가 단순했다. 모델의 삼각형은 LOD0 353개, LOD1 210개, LOD2 90개이며 현행 메시의 84개와 비교했다. [현행 표본](river-basin-starter-meadow-evidence/mesh-review-current.jpg) · [Idyllic 표본](river-basin-starter-meadow-evidence/mesh-review-idyllic.jpg) · [LOD1 표본](river-basin-starter-meadow-evidence/mesh-review-upright-lod1.jpg) · [LOD2 표본](river-basin-starter-meadow-evidence/mesh-review-upright-lod2.jpg)
+
+**판정 · 기본층 교체 권고.** LOD1 형태를 시각 기준으로 삼고 LOD2의 밀도와 비용을 별도 검증한다. 잔디와 지표의 국소 색을 맞춘 뒤 발목부터 몇 걸음 앞까지 풀의 윤곽이 어떻게 이어지는지 확인한다.
+
+#### 직립 잔디 시험 구역
+
+**2026-12-01 · RiverBasin4km 저장본에 시험 적용.** `Terrain_4_2`의 X 2127~2174 / Z 1208~1254 구역에서 기존 잔디 2,644개를 `Grass_01_LOD1`으로 교체했다. 외곽 6m에서 기존 풀과 섞이고 B3 중심선에서 11m 이상 떨어져 있다. 잎 끝과 밑동 톤을 낮추고 시험 구역 안 20칸의 밀도를 조정했다. 타일의 전체 개체 수와 지표 가중치, 높이·구멍, 수목·억새·꽃, 시험 구역 밖 잔디 배치를 Unity에서 대조했다. 시험 프리팹은 로컬 구매 원본의 LOD1 메시를 참조한다. [저장본 검사](river-basin-starter-meadow-evidence/upright-pilot-checks.txt)
+
+**화면 비교.** 가까운 화면에서 옆으로 눕는 부채꼴이 줄고 뾰족하게 선 잎이 보인다. 원본처럼 부드럽게 이어지는 초원에 비해 시험 구역은 넓은 잎 면과 사이사이 지면이 선명하게 드러난다. 조감에서 보이는 격자 얼룩은 시험 전후 화면에 모두 나타난다. [근접 전](river-basin-starter-meadow-evidence/upright-pilot-near-before.jpg) · [근접 후](river-basin-starter-meadow-evidence/upright-pilot-near-after.jpg) · [낮은 카메라 전](river-basin-starter-meadow-evidence/upright-pilot-tps-before.jpg) · [낮은 카메라 후](river-basin-starter-meadow-evidence/upright-pilot-tps-after.jpg) · [조감 전](river-basin-starter-meadow-evidence/upright-pilot-overhead-before.jpg) · [조감 후](river-basin-starter-meadow-evidence/upright-pilot-overhead-after.jpg)
+
+**RB-MEADOW-03 · 사용자 테스트 대기.** 마을에서 B3 방향으로 가다가 X 2158 / Z 1220 부근 초지에 들어가 정지와 달리기로 비교한다. 잎 끝이 가까이서 읽히고 몇 걸음 앞에서는 지표와 이어지는지, 시험 외곽에서 재질과 모양 차이가 튀는지 확인한다. 결과는 `RB-MEADOW-03 / 통과·실패·미수행 / 위치와 실제 결과 / 입력 장치와 첨부`로 남긴다. 실제 TPS 조작·프레임 비용은 미계측이며, 확대 적용 판단은 이 구역의 결과에 따른다. [월드와 아트 위키](../wiki/world-art.md)
+
+#### 가늘고 짧은 잎으로 시험 재작업
+
+사용자 검수에서 `Grass_01_LOD1`의 넓고 뾰족한 잎이 지면에서 솟는 창처럼 보였다. Astra가 뿌리를 분산한 짧은 곡엽 30개로 새 메시를 제작했다. Blender 5.2.2에서 삼각형 210개, 폭과 깊이 각각 0.976m, 최대 높이 0.241m를 확인했다. Blender MCP 연결이 끊겨 Blender 백그라운드 실행으로 저장했다. 현행 잔디 재질을 활용해 형상과 톤을 맞춘다. [Blender 원본](../../Tools/RiverBasinWorld/StarterMeadow/SM_StarterMeadow_SoftBlades.blend) · [Unity용 FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/StarterMeadow/SM_StarterMeadow_SoftBlades.fbx)
+
+기존 조감의 격자 얼룩은 초지 전용 레이어 2종의 흰색 텍스처가 에셋 참조로 저장되지 않아 생겼다. 단색 텍스처를 파일로 저장해 연결한 뒤 레이어 재임포트와 동일 조감에서 사라진 것을 확인했다. [격자 수정 전](river-basin-starter-meadow-evidence/upright-pilot-overhead-after.jpg) · [격자 수정 후](river-basin-starter-meadow-evidence/ground-texture-fixed-overhead.jpg)
+
+**Unity 저장본 반영.** `Terrain_4_2` 시험 구역의 2,644개를 새 메시로 교체하고 기존 시험 칸에만 887개를 추가했다. 고정 카메라 전후와 반대 방향을 비교했다. 넓게 선 잎 면이 가늘고 휜 짧은 잎으로 바뀌었다. 참고 이미지에 비해 낮은 구도 전경의 피복이 성기다. 저장 씬에서 3,531개, 인스턴싱, 메시와 지표 텍스처 참조, 시험 범위, 높이·구멍·지표 가중치·수목·꽃·억새·충돌 연결을 확인했다. 실제 TPS 이동과 프레임 비용은 미계측이다. [같은 지표로 비교한 교체 전](river-basin-starter-meadow-evidence/soft-blade-mesh-before.jpg) · [교체 후](river-basin-starter-meadow-evidence/soft-blade-tps-after.jpg) · [근접](river-basin-starter-meadow-evidence/soft-blade-near-after.jpg) · [반대편](river-basin-starter-meadow-evidence/soft-blade-reverse-after.jpg) · [최종 조감](river-basin-starter-meadow-evidence/soft-blade-overhead-after.jpg) · [저장본 검사](river-basin-starter-meadow-evidence/soft-blade-checks.txt)
+
+#### 조감에서 보이는 초지 색 띠 보정
+
+**2026-12-01 · RiverBasin4km 저장본 반영.** 사용자 캡처에서 흙길 양옆이 연두·청록색 띠로 보였다. 초지 전용 단색 지표의 높은 가중치가 원인이었다. 두 전용 레이어에 기존 `Meadow`의 지표 텍스처를 재사용하고, 이전 가중치의 23%만 남겨 기존 초지·숲바닥·마른 초지 비중을 되돌렸다. 두 타일 6,948칸을 조정했으며 저장본의 전용 레이어 합계는 최대 22.7%다. 시험 잔디의 밑동과 잎끝 색도 지상 구도에서 맞췄다. [같은 조감 수정 전](river-basin-starter-meadow-evidence/ground-blend-overview-before.jpg) · [수정 후](river-basin-starter-meadow-evidence/ground-blend-overview-after.jpg) · [지상](river-basin-starter-meadow-evidence/ground-blend-eye-level-after.jpg)
+
+**저장본 확인.** 두 타일에서 보정 영역 밖 지표 가중치의 차이는 0이다. 높이, 구멍, 수목, 콜라이더와 풀·억새·들꽃 배치를 확인했다. Unity 고정 화면 두 조감에서 띠가 사라졌다. 실제 TPS 이동은 사용자 테스트 대기다. [가까운 조감 전](river-basin-starter-meadow-evidence/ground-blend-detail-before.jpg) · [가까운 조감 후](river-basin-starter-meadow-evidence/ground-blend-detail-after.jpg) · [저장본 검사](river-basin-starter-meadow-evidence/ground-blend-checks.txt)
+
+#### 플레이 탑뷰의 초지 실루엣 보정
+
+플레이 위치 X 2293.3 / Z 1079에서 탑뷰 제보를 재현했다. 앞서 제작한 짧은 곡엽 시험 구역 밖이라 기존 부채꼴 메시가 양쪽 지형에 남아 있었다. 두 타일의 잔디 148,159개를 짧은 잎으로 교체하고 중복을 걷어 잔디가 있던 95,778칸을 유지했다. 첫 고정 탑뷰에서는 직립에 가까운 잎이 너무 적게 보여, Astra가 잎 끝이 옆으로 휘는 180삼각형 변형을 제작했다. 정사영 탑뷰에서 각 잎의 방향이 분산되는 것을 확인했다. Terrain Detail이 직접 참조할 수 있게 FBX를 좌표와 단위가 구워진 상태로 다시 내보냈고 Unity 임포트에서 1.027 × 0.241 × 1.107m를 확인했다. [제보 재현](river-basin-starter-meadow-evidence/top-view-repro-before.jpg) · [짧은 잎의 중간 비교](river-basin-starter-meadow-evidence/top-view-short-blade-intermediate.jpg) · [새 곡엽 Blender 탑뷰](river-basin-starter-meadow-evidence/top-view-canopy-blender.png) · [Blender 원본](../../Tools/RiverBasinWorld/StarterMeadow/SM_StarterMeadow_CurvedCanopy.blend)
+
+**Unity 저장본 반영.** 같은 위치와 각도로 찍은 고정 탑뷰에서 방사형 포기가 줄고 흩어진 잎 끝이 보인다. 시험 구역과 지상 각도도 확인했다. 플레이 타이틀은 유지하고 별도 미리보기 씬에서 촬영했다. 실제 플레이 화면과 조명 상태는 추가 확인이 필요하다. 두 타일에서 기존 피복 칸, 꽃·억새 배치, 지형 높이·구멍, 지표 가중치, 수목과 콜라이더를 대조했다. 실제 TPS 이동과 프레임 비용은 미계측이다. [제보 위치 수정 후](river-basin-starter-meadow-evidence/top-view-repro-after.jpg) · [기존 시험 구역](river-basin-starter-meadow-evidence/top-view-former-pilot-after.jpg) · [지상](river-basin-starter-meadow-evidence/top-view-low-camera-after.jpg) · [조감](river-basin-starter-meadow-evidence/top-view-overview-after.jpg) · [저장본 검사](river-basin-starter-meadow-evidence/top-view-checks.txt)
 
 ### 시작 골짜기 조감 보강
 
@@ -1750,3 +1820,21 @@ Play Mode에서 실제 플레이어를 남쪽 진입, 회관, 북동·서쪽 수
 ### 침엽수 군락의 잎 색
 
 곧은 줄기에는 기존 짙은 녹색을 유지하고 굽은 줄기에는 올리브색, 여러 줄기에는 청록색을 조금 더했다. 지형 수목과 벌목용 액터의 LOD0~2 재질 일치를 Unity에서 검사했다. [같은 시점 변경 전](river-basin-world-tree-evidence/palette-before.jpg) · [변경 후](river-basin-world-tree-evidence/palette-after.jpg)
+
+## 심리스 월드 성능 조사
+
+- 서부 숲 연못 동쪽에서 서쪽을 보는 기존 1080p 계측에서 전체 표시 GPU p50은 21.49·21.30ms, 수목을 끈 조건은 14.93ms였다. 현재 수목 설정에서 원경 수관과 그림자 패스를 개별 비교하고 활공 중 팝인·떨림을 함께 본다. [숲 실측](../../Tools/RiverBasinWorld/Rebuild/ForestWest_Bench_PlayMode.txt)
+- 기존 왕복 복귀 구간의 프레임 시간 p95는 기본 42.00ms, 식생 실험 비활성 41.73ms였다. X1024 경계 통과는 0회다. 첫 진입·재방문과 실제 경계 왕복에서 메인 스레드·GPU·GC·대기 시간을 나눠 기록한다. [기본](../../Tools/RiverBasinWorld/Rebuild/ForestPilot_BenchA_PlayMode.txt) · [비교](../../Tools/RiverBasinWorld/Rebuild/ForestPilot_BenchNoVegetation_PlayMode.txt)
+- Build Settings 활성 4km 프리뷰 씬에서 직접 직렬화된 Terrain·TerrainCollider 각 64개, MeshRenderer 4,515개, LODGroup 392개, PrefabInstance 4,532개를 집계했다. 청크 스트리머 GUID 직접 참조는 없었다. 시작·숲·성채·복귀의 지형·텍스처 상주 메모리를 재고 기존 발행용 스트리머의 활성화 시간과 비교한다. 성채는 전망·골목에서 실제 가시 렌더러와 그림자 드로우를 확인한 뒤 결합 여부를 판단한다.
+- 시작 전투 배치 6건 중 5건은 근접 생성이다. 마을 최초 진입에서 동기 생성 스파이크가 관측될 때 일반 배치의 프레임 분산을 검토한다. 현재 설정의 CPU·GPU p95 및 메모리 최대치는 사용자 테스트 대기다.
+
+### 원경 30FPS 목표
+
+RiverBasin4km의 활성 씬 렌더 설정에 [전용 URP 프로필](../../Assets/Settings/RiverBasin4km_RPAsset.asset)을 연결했다. PC 프로필에서 렌더 스케일을 0.8로 조정했다. 1080p Game View의 내부 3D 해상도는 1536×864이며 FSR 1.0과 MSAA 4×를 쓴다. 원경 수목 표시 거리와 LOD는 보존했다. 프로필 차이·씬 GUID 참조를 확인했다.
+
+Editor Play 실측은 대기 중이다. Boot 편집 상태에서 격리 세션 상태 조회가 연결 종료로 반복 실패했다. 1080p Game View에서 시작 후 숲 연못 동쪽(X1000/Z2450)에서 서쪽을 향해 로딩·셰이더 준비가 끝난 뒤 30초씩 정지·좌우 회전한다. 프레임 간격의 최대값, 33.33ms 초과 횟수, CPU/GPU p95와 능선 수관 반짝임을 기록한다. 목표는 두 구간 모두 초과 0프레임이다.
+
+**동시 작업 중 1440p 참고 관측.** RiverBasin4km Play에서 전용 URP 적용을 확인했다. 카메라 시작 좌표 (2233.47, 40.37, 1080.10), 출력 2560×1440. 다른 세션이 이동·회전하는 동안 처음 5초 제외 후 연속 662프레임을 수집했다. Editor 갱신 간격 중앙값 44.52ms, p95 82.36ms, 최대 259.95ms, 33.33ms 초과 631회. 고유 FrameTiming CPU p95 81.84ms(662개), GPU p95 54.58ms(양수 627개). 실험 중 카메라 방향은 시작점에서 최대 170.3도 변했다. 조건이 달라 1080p 서부 숲 판정에는 포함하지 않는다.
+[1440p 원시 표본 662행](../../Tools/RiverBasinWorld/Rebuild/RiverBasin4km_1440p_SharedObservation.csv). GPU 시간이 0인 행은 GPU 백분위 계산에서 제외했다.
+
+**1080p 재시도.** 유휴 확인 후 격리 세션 20261201_235754_807을 시작하고 Game View의 Full HD 프리셋(index 3)을 확인했다. 월드 진입 뒤 다른 작업의 컴파일과 프리팹 검사가 겹쳤고, 계측 시작 직전 Game View와 메인 카메라가 모두 3840×2160(index 6)으로 바뀌었다. 해상도 검사에서 프로브가 플레이어 이동 전에 종료됐다. 따라서 서부 숲 1080p 유효 표본은 0개다. 다음 비교는 같은 Editor의 다른 작업이 끝난 뒤 수행한다.

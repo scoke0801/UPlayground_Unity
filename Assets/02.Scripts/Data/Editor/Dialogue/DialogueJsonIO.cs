@@ -79,6 +79,7 @@ namespace UPlayGround.Dialogue.Editor
             public string listenerSpeakerId;
             public string reactionSpeakerId;
             public float  shotDistanceOverride;
+            public float  shotLookAtHeightOffset;
 
             // 연출 · 포커스 컷어웨이
             public string focusSpeakerId;
@@ -174,6 +175,7 @@ namespace UPlayGround.Dialogue.Editor
                     listenerSpeakerId    = node.listenerSpeakerId,
                     reactionSpeakerId    = node.reactionSpeakerId,
                     shotDistanceOverride = node.shotDistanceOverride,
+                    shotLookAtHeightOffset = node.shotLookAtHeightOffset,
 
                     focusSpeakerId    = node.focusSpeakerId,
                     focusHoldSeconds  = node.focusHoldSeconds,
@@ -294,6 +296,7 @@ namespace UPlayGround.Dialogue.Editor
                 node.listenerSpeakerId    = n.listenerSpeakerId;
                 node.reactionSpeakerId    = n.reactionSpeakerId;
                 node.shotDistanceOverride = n.shotDistanceOverride;
+                node.shotLookAtHeightOffset = n.shotLookAtHeightOffset;
 
                 node.focusSpeakerId    = n.focusSpeakerId;
                 node.focusHoldSeconds  = n.focusHoldSeconds;

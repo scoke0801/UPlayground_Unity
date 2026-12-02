@@ -121,6 +121,9 @@ namespace UPlayGround.Dialogue
         [Tooltip("0보다 크면 이 라인의 카메라 거리(m)를 프리셋 대신 사용한다.")]
         [Min(0f)] public float shotDistanceOverride = 0f;
 
+        [Tooltip("이 라인의 시선 높이 보정(m). 음수면 낮은 인물을 향하며, 별도 주시 지점이 있으면 해당 지점을 본다.")]
+        public float shotLookAtHeightOffset;
+
         [Header("Camera Focus (Optional)")]
         [Tooltip("이 라인 동안 잠시 잡아 보여줄 인물의 speakerId. " +
                  "\"저기 있는 저 아이\"처럼 대사가 제3의 인물을 가리킬 때 사용한다. " +

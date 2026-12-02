@@ -113,7 +113,7 @@ namespace UPlayGround.CameraSystem
             position = PushOutOfActor(position, anchor, settings);
             Vector3 lookAt = request.HasLookAtTargetOverride
                 ? request.LookAtTarget.position + request.LookAtWorldOffset
-                : framingLookAt;
+                : framingLookAt + Vector3.up * request.LookAtHeightOffset;
             Vector3 toLookAt = lookAt - position;
             Quaternion rotation = toLookAt.sqrMagnitude > 0.0001f
                 ? Quaternion.LookRotation(toLookAt, Vector3.up)

@@ -855,6 +855,7 @@ namespace UPlayGround.Dialogue
                 ShotType = node.shotType,
                 Transition = node.shotTransition,
                 DistanceOverride = node.shotDistanceOverride,
+                LookAtHeightOffset = node.shotLookAtHeightOffset,
                 IsChoicePhase = node.nodeType == NodeType.Choice,
                 LineLength = node.dialogueText != null ? node.dialogueText.Length : 0,
                 SequenceId = NextDialogueShotSequence()

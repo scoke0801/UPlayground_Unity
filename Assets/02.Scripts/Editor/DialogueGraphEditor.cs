@@ -1339,6 +1339,8 @@ namespace UPlayGround.Dialogue.Editor
                     new GUIContent("Reaction Speaker", "비우지 않으면 이 인물의 반응을 잡는 리액션 샷"));
                 EditorGUILayout.PropertyField(so.FindProperty("shotDistanceOverride"),
                     new GUIContent("Distance Override", "0 = 프리셋 거리 사용"));
+                EditorGUILayout.PropertyField(so.FindProperty("shotLookAtHeightOffset"),
+                    new GUIContent("시선 높이 보정 (m)", "음수면 낮게, 양수면 높게 바라봅니다."));
                 EditorGUILayout.PropertyField(so.FindProperty("cameraRecording"),
                     new GUIContent("Recording", "지정 시 자동 구도 대신 사전 녹화 카메라를 화자 기준으로 재생"));
 

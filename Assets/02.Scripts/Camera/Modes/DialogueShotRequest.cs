@@ -36,6 +36,9 @@ namespace UPlayGround.CameraSystem
         /// <summary>0보다 크면 프리셋의 distance를 대체한다.</summary>
         public float DistanceOverride;
 
+        /// <summary>별도 주시 지점이 없는 라인의 최종 시선 높이 보정(m).</summary>
+        public float LookAtHeightOffset;
+
         /// <summary>선택지 제시 노드인지. 투샷 전환 판정에 쓴다.</summary>
         public bool IsChoicePhase;
 
@@ -65,6 +68,7 @@ namespace UPlayGround.CameraSystem
                    && LineLength == other.LineLength
                    && SequenceId == other.SequenceId
                    && Mathf.Approximately(DistanceOverride, other.DistanceOverride)
+                   && Mathf.Approximately(LookAtHeightOffset, other.LookAtHeightOffset)
                    && ShoulderOffsetOverride == other.ShoulderOffsetOverride;
         }
     }

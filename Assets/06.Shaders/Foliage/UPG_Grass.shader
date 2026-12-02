@@ -32,6 +32,7 @@ Shader "UPlayGround/Foliage/Grass"
 		[Toggle(_USEGLOBALSETTING_ON)] _UseGlobalSetting("Use Global Setting?", Float) = 0
 		_DitherBottomLevel("Dither Bottom Level", Range( -10 , 10)) = 0
 		_DitherFade("Dither Fade", Range( 0 , 10)) = 0
+		_DetailDistanceFade("Detail Distance Fade (m)", Vector) = (0, 0, 0, 0)
 		[HideInInspector] _texcoord( "", 2D ) = "white" {}
 
 
@@ -365,6 +366,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -490,6 +492,7 @@ Shader "UPlayGround/Foliage/Grass"
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 				input.normalOS = input.normalOS;
 				input.tangentOS = input.tangentOS;
 
@@ -1057,6 +1060,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -1183,6 +1187,7 @@ Shader "UPlayGround/Foliage/Grass"
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 
@@ -1487,6 +1492,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -1611,6 +1617,7 @@ Shader "UPlayGround/Foliage/Grass"
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 
@@ -1815,6 +1822,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -1891,6 +1899,12 @@ Shader "UPlayGround/Foliage/Grass"
 				float3 previousOS = unity_MotionVectorsParams.x == 1 ? input.previousOS : input.positionOS;
 				float3 previousWS = mul(UNITY_PREV_MATRIX_M, float4(previousOS, 1)).xyz;
 				previousWS += UPG_GrassWindOffsetWS(previousWS, rootMask, _LW_PreviousWind, _LastTimeParameters.x, UNITY_PREV_MATRIX_M) + contactWS;
+
+				float3 originWS = TransformObjectToWorld(float3(0, 0, 0));
+				float3 previousOriginWS = mul(UNITY_PREV_MATRIX_M, float4(0, 0, 0, 1)).xyz;
+				float distanceScale = UPG_GrassDistanceScale(originWS, _DetailDistanceFade.xy);
+				currentWS = lerp(originWS, currentWS, distanceScale);
+				previousWS = lerp(previousOriginWS, previousWS, distanceScale);
 
 				output.positionWS = currentWS;
 				output.positionCS = TransformWorldToHClip(currentWS);
@@ -2029,6 +2043,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -2440,6 +2455,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -2569,6 +2585,7 @@ Shader "UPlayGround/Foliage/Grass"
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 
@@ -2860,6 +2877,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -2983,6 +3001,7 @@ Shader "UPlayGround/Foliage/Grass"
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 				input.tangentOS = input.tangentOS;
@@ -3361,6 +3380,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -3487,6 +3507,7 @@ Shader "UPlayGround/Foliage/Grass"
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 				input.tangentOS = input.tangentOS;
@@ -3909,6 +3930,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -4045,6 +4067,7 @@ Shader "UPlayGround/Foliage/Grass"
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 
@@ -4288,6 +4311,7 @@ Shader "UPlayGround/Foliage/Grass"
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -4424,6 +4448,7 @@ Shader "UPlayGround/Foliage/Grass"
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 

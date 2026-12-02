@@ -206,6 +206,8 @@ namespace UPlayGround.EditorTools
                     {
                         // 지형 렌더링에서 비는 임포스터 대신 마지막 저해상도 메시로 능선을 잇는다.
                         var levels = group.GetLODs().Take(3).ToArray();
+                        levels[0].screenRelativeTransitionHeight = .5f;
+                        levels[1].screenRelativeTransitionHeight = .3f;
                         levels[levels.Length - 1].screenRelativeTransitionHeight = .004f;
                         group.SetLODs(levels);
                         group.RecalculateBounds();

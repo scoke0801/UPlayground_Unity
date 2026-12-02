@@ -47,6 +47,7 @@ Shader "UPlayGround/Environment/Vegetation/4fb6b4160e35c0045b7026aa2ad95152"
 		[Toggle(_USEGLOBALSETTING_ON)] _UseGlobalSetting("Use Global Setting?", Float) = 0
 		_DitherBottomLevel("Dither Bottom Level", Range( -10 , 10)) = 0
 		_DitherFade("Dither Fade", Range( 0 , 10)) = 0
+		_DetailDistanceFade("Detail Distance Fade (m)", Vector) = (0, 0, 0, 0)
 		[HideInInspector] _texcoord( "", 2D ) = "white" {}
 
 
@@ -392,6 +393,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -518,6 +520,7 @@ float _UseEnvironmentCells;
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 				input.normalOS = input.normalOS;
 				input.tangentOS = input.tangentOS;
 
@@ -1099,6 +1102,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -1226,6 +1230,7 @@ float _UseEnvironmentCells;
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 
@@ -1543,6 +1548,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -1668,6 +1674,7 @@ float _UseEnvironmentCells;
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 
@@ -1885,6 +1892,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -1962,6 +1970,12 @@ float _UseEnvironmentCells;
 				float3 previousOS = unity_MotionVectorsParams.x == 1 ? input.previousOS : input.positionOS;
 				float3 previousWS = mul(UNITY_PREV_MATRIX_M, float4(previousOS, 1)).xyz;
 				previousWS += UPG_GrassWindOffsetWS(previousWS, rootMask, _LW_PreviousWind, _LastTimeParameters.x, UNITY_PREV_MATRIX_M) + contactWS;
+
+				float3 originWS = TransformObjectToWorld(float3(0, 0, 0));
+				float3 previousOriginWS = mul(UNITY_PREV_MATRIX_M, float4(0, 0, 0, 1)).xyz;
+				float distanceScale = UPG_GrassDistanceScale(originWS, _DetailDistanceFade.xy);
+				currentWS = lerp(originWS, currentWS, distanceScale);
+				previousWS = lerp(previousOriginWS, previousWS, distanceScale);
 
 				output.positionWS = currentWS;
 				output.positionCS = TransformWorldToHClip(currentWS);
@@ -2113,6 +2127,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -2539,6 +2554,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -2669,6 +2685,7 @@ float _UseEnvironmentCells;
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 
@@ -2973,6 +2990,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -3097,6 +3115,7 @@ float _UseEnvironmentCells;
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 				input.tangentOS = input.tangentOS;
@@ -3488,6 +3507,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -3615,6 +3635,7 @@ float _UseEnvironmentCells;
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 				input.tangentOS = input.tangentOS;
@@ -4051,6 +4072,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -4188,6 +4210,7 @@ float _UseEnvironmentCells;
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 
@@ -4443,6 +4466,7 @@ float _UseEnvironmentCells;
 			float4 _ColorTopVariation;
 			float4 _ColorBottom;
 			float _WindDirectionalBend;
+			float4 _DetailDistanceFade;
 			float _WindNoise01Size;
 			float _DitherBottomLevel;
 			float _FoliageRoughness;
@@ -4580,6 +4604,7 @@ float _UseEnvironmentCells;
 				#else
 					input.positionOS.xyz += vertexValue;
 				#endif
+				input.positionOS.xyz *= UPG_GrassDistanceScale(TransformObjectToWorld(float3(0, 0, 0)), _DetailDistanceFade.xy);
 
 				input.normalOS = input.normalOS;
 

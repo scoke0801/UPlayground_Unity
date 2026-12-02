@@ -11,6 +11,15 @@ float WindNoise01Multiplier;
 float WindNoise02;
 float WindNoise02Multiplier;
 
+float UPG_GrassDistanceScale(float3 originWS, float2 fadeRange)
+{
+    if (fadeRange.y <= fadeRange.x)
+        return 1;
+
+    // 풀 포기와 바람 변형을 뿌리 쪽으로 줄여 패치 컬링 전에 표시를 끝낸다.
+    return 1 - smoothstep(fadeRange.x, fadeRange.y, distance(originWS, GetCameraPositionWS()));
+}
+
 float UPG_GrassRootMask(float uvHeight, float vertexRed)
 {
     #if defined(_USEVERTEXCOLOR_ON)

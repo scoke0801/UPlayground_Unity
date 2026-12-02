@@ -91,7 +91,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _AllowFuelCoverage: 0
-    - _Alpha_Clip: 0.29
+    - _Alpha_Clip: 0.17
     - _Always_On_Fresnel_Intensity: 0.53
     - _Always_On_Fresnel_Pow: 3.64
     - _BUILTIN_QueueControl: 0

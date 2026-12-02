@@ -36,6 +36,13 @@ namespace UPlayGround.Data.World
         [Min(0)] public float cloudFlowMultiplier = 3;
         [Tooltip("기본 하늘 프로필에서만 사용. 주 구름 UV 운송 대비 고층 비율. 재입장 시 적용한다.")]
         [Range(0, 3)] public float highCloudSpeed = 0.45f;
+        [Tooltip("기본 하늘 프로필에서만 사용. 구름의 세부 형태가 변하는 속도.")]
+        [Range(0, 0.01f)] public float cloudEvolution = 0.0005f;
+        [Header("새벽과 황혼")]
+        [Range(0, 1)] public float twilightStrength;
+        public Color twilightWarm = new(1f, 0.36f, 0.14f);
+        public Color twilightCool = new(0.36f, 0.22f, 0.48f);
+        [Header("대기")]
         [Range(0, 1)] public float sphericalProjection = 1;
         [Min(1)] public float planetRadius = 200000;
         [Range(0, 1)] public float haloStrength = 0.16f;
@@ -69,7 +76,8 @@ namespace UPlayGround.Data.World
                 LightMultiplier = lightMultiplier, FogDensity = fogDensity,
                 FogStart = fogStart, FogEnd = Mathf.Max(fogStart + 1, fogEnd),
                 Stars = starIntensity, Galaxy = galaxyIntensity, Moon = moonIntensity,
-                MoonRadius = moonRadius, MoonPhase = moonPhase
+                MoonRadius = moonRadius, MoonPhase = moonPhase,
+                TwilightWarm = twilightWarm * twilightStrength, TwilightCool = twilightCool * twilightStrength
             };
         }
     }
@@ -79,6 +87,7 @@ namespace UPlayGround.Data.World
     public struct SkySample
     {
         public Color Zenith, Middle, Horizon, CloudLight, CloudShadow, Fog;
+        public Color TwilightWarm, TwilightCool;
         public float Coverage, Softness, Height, Scale, HighCoverage, Thickness, Projection, Radius, Halo;
         public float LightMultiplier, FogDensity, FogStart, FogEnd;
         public float Detail, Rim;
@@ -118,7 +127,9 @@ namespace UPlayGround.Data.World
                 FogEnd = Mathf.Lerp(a.FogEnd, b.FogEnd, weight),
                 Stars = Mathf.Lerp(a.Stars, b.Stars, weight), Galaxy = Mathf.Lerp(a.Galaxy, b.Galaxy, weight),
                 Moon = Mathf.Lerp(a.Moon, b.Moon, weight), MoonRadius = Mathf.Lerp(a.MoonRadius, b.MoonRadius, weight),
-                MoonPhase = Mathf.Lerp(a.MoonPhase, b.MoonPhase, weight)
+                MoonPhase = Mathf.Lerp(a.MoonPhase, b.MoonPhase, weight),
+                TwilightWarm = Color.Lerp(a.TwilightWarm, b.TwilightWarm, weight),
+                TwilightCool = Color.Lerp(a.TwilightCool, b.TwilightCool, weight)
             };
         }
     }

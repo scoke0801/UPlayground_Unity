@@ -57,6 +57,9 @@ namespace UPlayGround.Gameplay.World
         private static readonly int DetailId = Shader.PropertyToID("_CloudDetail");
         private static readonly int RimId = Shader.PropertyToID("_CloudRimStrength");
         private static readonly int HighSpeedId = Shader.PropertyToID("_HighCloudSpeed");
+        private static readonly int EvolutionId = Shader.PropertyToID("_CloudEvolution");
+        private static readonly int TwilightWarmId = Shader.PropertyToID("_TwilightWarm");
+        private static readonly int TwilightCoolId = Shader.PropertyToID("_TwilightCool");
         private static readonly int FlowMultiplierId = Shader.PropertyToID("_CloudFlowMultiplier");
         private static readonly int MotionScaleId = Shader.PropertyToID("_CloudMotionScale");
         private static readonly int StarsId = Shader.PropertyToID("_StarIntensity");
@@ -133,6 +136,7 @@ namespace UPlayGround.Gameplay.World
             _runtimeSky.SetFloat(FlowMultiplierId, Mathf.Max(0, _defaultSkyProfile.cloudFlowMultiplier));
             _runtimeSky.SetFloat(MotionScaleId, Mathf.Max(1, _defaultSkyProfile.cloudScale));
             _runtimeSky.SetFloat(HighSpeedId, _defaultSkyProfile.highCloudSpeed);
+            _runtimeSky.SetFloat(EvolutionId, _defaultSkyProfile.cloudEvolution);
         }
 
         private static int ComparePriority(SkyRegionBinding a, SkyRegionBinding b) =>
@@ -230,6 +234,8 @@ namespace UPlayGround.Gameplay.World
             _runtimeSky.SetColor(MiddleId, sample.Middle);
             _runtimeSky.SetColor(HorizonId, sample.Horizon);
             _runtimeSky.SetColor(GroundId, sample.Fog);
+            _runtimeSky.SetColor(TwilightWarmId, sample.TwilightWarm);
+            _runtimeSky.SetColor(TwilightCoolId, sample.TwilightCool);
             _runtimeSky.SetColor(CloudLightId, Color.Lerp(sample.CloudLight, sample.CloudShadow, weather * 0.5f));
             _runtimeSky.SetColor(CloudShadowId, sample.CloudShadow);
             _runtimeSky.SetFloat(CoverageId, cloud);

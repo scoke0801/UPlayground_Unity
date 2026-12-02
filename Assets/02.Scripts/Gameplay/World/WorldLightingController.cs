@@ -30,7 +30,7 @@ namespace UPlayGround.Gameplay.World
         [SerializeField] private LightingKeyframe[] _lightingProfile;
 
         // 태양이 이 값 미만이면 라이트를 꺼서 지평선 아래 역광을 막는다.
-        private const float MinLightIntensity = 0.005f;
+        internal const float MinLightIntensity = 0.005f;
         private const float MoonShadowActivationThreshold = 0.08f;
 
         private ColorAdjustments _colorAdjustments;

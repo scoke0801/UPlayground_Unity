@@ -120,7 +120,9 @@ namespace UPlayGround.Gameplay.World
 
             Vector3 direction = -_boundSun.transform.forward;
             _runtimeSky.SetVector(SunDirectionId, new Vector4(direction.x, direction.y, direction.z, 1f));
-            _runtimeSky.SetFloat(SunVisibilityId, _boundSun.isActiveAndEnabled && _boundSun.intensity > 0f ? 1f : 0f);
+            // 조명 비활성화 임계값에 닿기 전에 원반과 광륜을 먼저 감쇠한다.
+            float visibility = Mathf.InverseLerp(WorldLightingController.MinLightIntensity, 0.08f, _boundSun.intensity);
+            _runtimeSky.SetFloat(SunVisibilityId, _boundSun.isActiveAndEnabled ? Mathf.SmoothStep(0, 1, visibility) : 0);
         }
 
         /// <summary>이 컴포넌트가 소유한 전역 설정만 복원하고 런타임 하늘을 해제한다.</summary>

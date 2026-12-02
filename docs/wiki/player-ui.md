@@ -28,7 +28,8 @@ RiverBasin4km에 기본 하늘 프로필을 연결해 구름 이동이 세계 �
 - [펫 V2 설계](../../Assets/docs/design/ui-player/pet-system/PET_SYSTEM_V2_DESIGN.html), [V2 구현 기록](../work-status/pet-system/PET_SYSTEM_V2_IMPLEMENTATION.html)
 - [펫 V3 설계(전투 지원·성장 고도화)](../../Assets/docs/design/ui-player/pet-system/PET_SYSTEM_V3_DESIGN.html), [V3 상태·P1~P3 검증·사용자 테스트](../work-status/pet-system/PET_SYSTEM_V3_STATUS.md)
 - [지역 하늘 설계](../../Assets/docs/design/world-art/environment/REGIONAL_SKY_ATMOSPHERE_DESIGN.html), [하늘 후속 확인](../work-status/regional-sky/REGIONAL_SKY_FOLLOWUP_TEST_SPEC.html)
-- 날씨 구름량과 먹구름 강도의 시간 보간, 새벽·황혼 볼륨 구름의 태양광·월광 교차 보간을 적용했다. [하늘 전환 검증 상태](../work-status/regional-sky/sky-transitions.md)
+- RiverBasin4km에 태양 방향을 따라 지평선과 구름을 물들이는 황혼 효과를 적용했다. 태양 원반을 점진적으로 감쇠하고 볼륨 구름은 지평선 부근에서 확산광을 거쳐 밝은 면을 바꾼다. 적운과 고층운의 형태가 천천히 변한다. 실제 전환 화면과 구름 흐름은 사용자 테스트 대기다. [하늘 전환 검증 상태](../work-status/regional-sky/sky-transitions.md)
+- 황혼이 끝난 뒤 지평선과 구름에 푸른빛이 남도록 4km 하늘 프로필을 조정했다. [고정 카메라 밝기 비교](../work-status/regional-sky/sky-transitions.md#황혼에서-밤으로-넘어갈-때의-밝기)
 
 ## 진행 기록
 

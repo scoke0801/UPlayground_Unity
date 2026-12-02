@@ -37,6 +37,8 @@ Shader "UPlayGround/Environment/Day Sky"
         _MoonPhase("달 위상 (0=삭, 1=보름)", Range(0, 1)) = 0.85
         _NightZenith("밤 천정 색 (지역 프로필 미사용 시)", Color) = (0.008, 0.018, 0.055, 1)
         _NightHorizon("밤 수평선 색 (지역 프로필 미사용 시)", Color) = (0.055, 0.08, 0.14, 1)
+        [HideInInspector] _TwilightWarm("황혼 지평선 빛", Color) = (0, 0, 0, 0)
+        [HideInInspector] _TwilightCool("황혼 상층 산란", Color) = (0, 0, 0, 0)
         [HideInInspector] _UseRegionalPalette("지역 팔레트 사용", Float) = 0
         [HideInInspector] _CelestialRotation("별 회전 (sin, cos)", Vector) = (0, 1, 0, 0)
         [HideInInspector] _Lightning("번개 방향 / 강도", Vector) = (0, 1, 0, 0)
@@ -111,6 +113,7 @@ Shader "UPlayGround/Environment/Day Sky"
                 float _StarIntensity, _GalaxyIntensity, _MoonIntensity, _MoonRadius, _MoonPhase;
                 float4 _CelestialRotation, _Lightning;
                 half4 _NightZenith, _NightHorizon;
+                half4 _TwilightWarm, _TwilightCool;
                 float _UseRegionalPalette;
                 float _CloudVolumeEnabled, _CloudDepth, _CloudDensity, _CloudErosion;
                 float _CloudRaySteps, _CloudMaxDistance, _CloudForwardScattering;
@@ -222,6 +225,17 @@ Shader "UPlayGround/Environment/Day Sky"
                 float nightPalette = (1 - sunWeight) * (1 - _UseRegionalPalette);
                 sky = lerp(sky, lerp(_NightHorizon.rgb, _NightZenith.rgb, height), nightPalette);
                 float sunDot = saturate(dot(view, sun));
+                // 해가 진 뒤에도 상층에 남은 빛을 지평선과 천정 사이에 나눠 그린다.
+                float twilight = smoothstep(-0.24, -0.055, sun.y) * (1 - smoothstep(0.015, 0.20, sun.y));
+                twilight *= 1 - _RainCloudIntensity * 0.85;
+                float3 sunsetDirection = normalize(float3(sun.x, 0.001, sun.z));
+                float towardSunset = saturate(0.5 + 0.5 * dot(view, sunsetDirection));
+                float warmBand = exp2(-abs(view.y) * 10) * smoothstep(-0.12, 0, view.y);
+                float coolBand = smoothstep(0, 0.20, view.y) * (1 - smoothstep(0.25, 0.85, view.y));
+                half3 warmGlow = _TwilightWarm.rgb * (twilight * towardSunset * towardSunset);
+                half3 coolGlow = _TwilightCool.rgb * twilight;
+                sky += warmGlow * warmBand + coolGlow * coolBand;
+                half3 cloudGlow = warmGlow * 0.30 + coolGlow * 0.10;
                 float visibility = saturate(_SunVisibility) * smoothstep(-0.03, 0.03, sun.y);
                 float disk = smoothstep(cos(radians(_SunRadius + _SunSoftness)), cos(radians(_SunRadius)), sunDot);
                 half3 haloColor = lerp(_HaloColor.rgb, _CloudLightColor.rgb, smoothstep(0.05, 0.35, sun.y));
@@ -263,7 +277,7 @@ Shader "UPlayGround/Environment/Day Sky"
                     float2 highPosition = (_WorldSpaceCameraPos + view * max(0, highHit.y)).xz;
                     float2 highUV = highPosition / spatialScale + travelUV * _HighCloudSpeed;
                     // 적운과 같은 부피 노이즈를 사용해 날카로운 사선 텍스처와의 화풍 차이를 없앤다.
-                    float3 highVolumeUV = float3(highUV.x * 0.45, 0.43, highUV.y * 0.45);
+                    float3 highVolumeUV = float3(highUV.x * 0.45, 0.43 + clock * _CloudEvolution * 0.12, highUV.y * 0.45);
                     float4 highShape = SAMPLE_TEXTURE3D(_CloudVolume, sampler_CloudVolume, highVolumeUV);
                     float wisps = dot(highShape.rg, float2(0.65, 0.35));
                     float patches = SAMPLE_TEXTURE2D(_CloudMap, sampler_CloudMap, highUV * 0.31 + 0.37).r;
@@ -275,9 +289,9 @@ Shader "UPlayGround/Environment/Day Sky"
                     half3 highColor = lerp(_CloudShadowColor.rgb, _CloudLightColor.rgb, highLighting);
                     highColor = lerp(highColor, _NightHorizon.rgb, nightPalette);
                     highColor = lerp(highColor, lerp(_HorizonColor.rgb, _NightHorizon.rgb, nightPalette), 0.25);
-                    sky = lerp(sky, highColor, highAlpha);
+                    sky = lerp(sky, highColor + cloudGlow, highAlpha);
                     float sunTransmission;
-                    half3 cloudSky = RenderCloudVolume(view, sun, sky, nightPalette, sunWeight, travelUV, clock,
+                    half3 cloudSky = RenderCloudVolume(view, sun, sky, nightPalette, cloudGlow, travelUV, clock,
                         input.positionCS.xy, sunTransmission);
                     return half4((cloudSky + sunDisk * (1 - highAlpha) * sunTransmission) * _Exposure, 1);
                 }
@@ -300,7 +314,7 @@ Shader "UPlayGround/Environment/Day Sky"
                     lerp(_CloudLightColor.rgb, _RainCloudLightColor.rgb * rainDaylight, _RainCloudIntensity), lighting);
                 cloud = lerp(cloud, lerp(_NightZenith.rgb, _NightHorizon.rgb, lighting), nightPalette);
                 float rim = (1 - smoothstep(threshold, threshold + softness * 3, density)) * pow(sunDot, 8);
-                cloud += _HaloColor.rgb * rim * _CloudRimStrength * visibility;
+                cloud += cloudGlow * lerp(0.35, 1, lighting) + _HaloColor.rgb * rim * _CloudRimStrength * visibility;
                 // 높은 얇은 구름은 별도 속도로 흘려 주 구름층의 큰 형태를 보존한다.
                 if (_HighCloudCoverage > 0)
                 {
@@ -311,7 +325,7 @@ Shader "UPlayGround/Environment/Day Sky"
                     float highThreshold = lerp(1.05, 0.35, _HighCloudCoverage);
                     float highAlpha = smoothstep(highThreshold, highThreshold + 0.15, highDensity) * fade * 0.35;
                     half3 highColor = lerp(_CloudLightColor.rgb, _NightHorizon.rgb, nightPalette);
-                    sky = lerp(sky, highColor, highAlpha);
+                    sky = lerp(sky, highColor + cloudGlow, highAlpha);
                     sunDisk *= 1 - highAlpha;
                 }
                 // 평면 구름은 픽셀 불투명도를 태양 원반의 감쇠에도 사용한다.

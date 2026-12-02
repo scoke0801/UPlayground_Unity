@@ -37,7 +37,8 @@ float SampleCloudVolumeDetailed(float3 position, float2 travelUV, float clock, f
     float2 warped = uv + (weatherShape - 0.5) * 0.4;
     float3 volumeUV = float3(warped.x * 0.93 + warped.y * 0.27, height * 0.65,
         warped.y * 0.93 - warped.x * 0.27);
-    volumeUV.y += clock * _CloudEvolution * 0.06;
+    // 이동하는 노이즈가 군락의 침식과 밀도를 바꿔 윗면이 서서히 부풀고 풀리게 한다.
+    volumeUV.y += clock * _CloudEvolution * 0.18;
     float4 shape = SAMPLE_TEXTURE3D_LOD(_CloudVolume, sampler_CloudVolume, volumeUV, max(0, lod));
     float coverage = saturate(_CloudCoverage);
     if (_CloudFormationEnabled > 0.5)
@@ -131,7 +132,7 @@ float EvaluateCloudDirectLight(float3 position, float3 lightDirection, float sca
     return lightTransmission * scattering + multipleScattering;
 }
 
-half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPalette, float sunWeight,
+half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPalette, half3 cloudGlow,
     float2 travelUV, float clock, float2 pixel, out float sunTransmission)
 {
     sunTransmission = 1;
@@ -157,10 +158,10 @@ half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPa
     // 프레임 번호를 섞지 않아 시간 재투영 없이도 입자가 반짝이지 않는다.
     float jitter = frac(52.9829189 * frac(dot(pixel, float2(0.06711056, 0.00583715))));
     float distanceAlongRay = start + stride * (0.25 + jitter * 0.5);
-    // 황혼에만 두 광원의 차폐와 산란을 겹쳐 구름의 밝은 면이 점차 바뀌게 한다.
-    float sunAlignment = dot(view, sun);
-    float sunScattering = CloudDirectionalScattering(saturate(sunAlignment));
-    float moonScattering = CloudDirectionalScattering(saturate(-sunAlignment));
+    // 수평선에서 방향광 기여를 확산광으로 넘겨 한 번의 차폐 계산으로 밝은 면을 교대한다.
+    float3 lightDirection = sun.y >= 0 ? sun : -sun;
+    float directionalWeight = smoothstep(0, 0.14, abs(sun.y));
+    float scattering = CloudDirectionalScattering(saturate(dot(view, lightDirection)));
     float rainDaylight = lerp(0.06, 1, smoothstep(-0.12, 0.12, sun.y));
     half3 lightColor = lerp(lerp(_CloudLightColor.rgb, _RainCloudLightColor.rgb * rainDaylight, _RainCloudIntensity), _NightHorizon.rgb, nightPalette);
     half3 shadowColor = lerp(lerp(_CloudShadowColor.rgb, _RainCloudShadowColor.rgb * rainDaylight, _RainCloudIntensity), _NightZenith.rgb, nightPalette);
@@ -188,11 +189,8 @@ half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPa
         }
         if (density > 0.001)
         {
-            float directLight = 0;
-            [branch] if (sunWeight > 0)
-                directLight += sunWeight * EvaluateCloudDirectLight(position, sun, sunScattering, travelUV, clock);
-            [branch] if (sunWeight < 1)
-                directLight += (1 - sunWeight) * EvaluateCloudDirectLight(position, -sun, moonScattering, travelUV, clock);
+            float directLight = lerp(0.35,
+                EvaluateCloudDirectLight(position, lightDirection, scattering, travelUV, clock), directionalWeight);
             float height = saturate((length(position + float3(0, radius, 0)) - inner) / max(_CloudDepth, 1));
             float skyOcclusion = SampleCloudVolume(position + float3(0, _CloudDepth * 0.12, 0), travelUV, clock, lod)
                 + SampleCloudVolume(position + float3(0, _CloudDepth * 0.4, 0), travelUV, clock, lod + 1);
@@ -200,11 +198,12 @@ half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPa
             float ambient = _CloudAmbientStrength * lerp(0.55, 1, ambientTransmission) * lerp(0.85, 1, height);
             half3 cloudColor = shadowColor * ambient + lightColor * (directLight
                 + _RainCloudIntensity * _CloudAmbientStrength * 0.35);
+            cloudColor += cloudGlow * saturate(ambient + directLight);
             cloudColor += half3(0.63, 0.75, 1) * _Lightning.w * flashDirection * 0.25;
             float haze = 1 - exp(-distanceAlongRay / max(_CloudMaxDistance * 0.32, 1));
             half3 atmosphere = lerp(_HorizonColor.rgb, _NightHorizon.rgb, nightPalette);
             atmosphere = lerp(atmosphere, _OvercastSkyColor.rgb * rainDaylight, _RainCloudIntensity);
-            cloudColor = lerp(cloudColor, atmosphere, haze * 0.4);
+            cloudColor = lerp(cloudColor, atmosphere + cloudGlow, haze * 0.4);
             float extinction = density * sampleLength * GetCloudExtinction();
             float sampleOpacity = 1 - exp(-extinction);
             radiance += transmission * sampleOpacity * cloudColor;

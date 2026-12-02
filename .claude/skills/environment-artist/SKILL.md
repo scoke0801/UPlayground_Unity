@@ -83,6 +83,8 @@ Use geometry nodes for scatter; see geometry-nodes skill.
 
 ## Architecture
 
+UPlayground 건물을 신축·증축하거나 근접 품질을 다듬을 때는 [건물 제작과 근접 검수](../uplayground-environment-assets/references/buildings.md)를 적용한다. 아래 치수는 블록아웃의 참고값이며 실제 통행 폭은 캐릭터와 카메라로 확인한다.
+
 **Interior:**
 - Ceiling height: 2.4m–3.5m standard
 - Door: 2.1m × 0.9m

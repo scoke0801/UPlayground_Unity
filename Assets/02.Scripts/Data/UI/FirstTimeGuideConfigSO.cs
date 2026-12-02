@@ -15,12 +15,16 @@ namespace UPlayGround.Data.UI
         [SerializeField] private int _priority;
         [Tooltip("연출이 끝난 위치에서 이 거리만큼 이동한 뒤 안내합니다. 0이면 이동을 요구하지 않습니다.")]
         [SerializeField, Min(0f)] private float _travelDistanceBeforeShow;
+        [SerializeField] private string _worldMapId;
+        [SerializeField, Min(0f)] private float _safeDelaySeconds;
 
         public string GuideId => _guideId?.Trim() ?? string.Empty;
         public GameMilestoneEvent MilestoneEvent => _milestoneEvent;
         public GuidePopupDataSO Popup => _popup;
         public int Priority => _priority;
         public float TravelDistanceBeforeShow => Mathf.Max(0f, _travelDistanceBeforeShow);
+        public string WorldMapId => _worldMapId;
+        public float SafeDelaySeconds => _safeDelaySeconds;
         public bool IsValid => !string.IsNullOrEmpty(GuideId) && _popup != null;
     }
 
@@ -40,27 +44,27 @@ namespace UPlayGround.Data.UI
 
         public bool TryGet(
             GameMilestoneEvent milestoneEvent,
-            out FirstTimeGuideEntry entry)
+            out FirstTimeGuideEntry entry, string worldMapId = null)
         {
-            if (_entries == null)
-            {
-                entry = null;
-                return false;
-            }
+            entry = null;
+            if (_entries == null) return false;
 
             for (int i = 0; i < _entries.Count; i++)
             {
                 FirstTimeGuideEntry candidate = _entries[i];
-                if (candidate?.IsValid == true
-                    && candidate.MilestoneEvent == milestoneEvent)
+                if (candidate?.IsValid != true || candidate.MilestoneEvent != milestoneEvent)
+                    continue;
+
+                if (!string.IsNullOrEmpty(candidate.WorldMapId))
                 {
+                    if (candidate.WorldMapId != worldMapId) continue;
                     entry = candidate;
                     return true;
                 }
+                entry ??= candidate;
             }
 
-            entry = null;
-            return false;
+            return entry != null;
         }
     }
 }

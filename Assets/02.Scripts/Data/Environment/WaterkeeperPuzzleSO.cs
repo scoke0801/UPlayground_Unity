@@ -12,6 +12,7 @@ namespace UPlayGround.Data.WorldPuzzle
         {
             public ItemSO item;
             [Min(1)] public int count;
+            [Min(0)] public int experience;
         }
 
         public float highWaterElevation;

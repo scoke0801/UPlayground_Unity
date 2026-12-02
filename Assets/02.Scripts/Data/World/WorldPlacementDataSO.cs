@@ -131,5 +131,7 @@ namespace UPlayGround.Data.World
         public string monsterDefeatedQuestEventId;
         [Tooltip("같은 값을 갖는 조우 개체를 모두 처치하면 설정하는 플래그. 비어 있으면 개별 처치로 완료한다.")]
         public string monsterEncounterCompletedFlag;
+        [Min(0)] public int monsterEncounterCompletionExp;
+        public bool monsterEncounterTeachesSkillPoints;
     }
 }

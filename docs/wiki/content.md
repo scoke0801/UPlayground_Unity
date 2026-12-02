@@ -1,6 +1,8 @@
-﻿폭포 뒤 보물상자 R4: 내부 중심선으로 이동·접지, 기존 ID와 보상 계약 유지. 개방형 공간의 진입 캡슐27표본과 Nav 경로 통과. 실제 획득·저장 왕복은 사용자 테스트 대기. [작업 상태](../work-status/lake-waterfall.md#r4-표시-결함개방형-공간--반영저장).
+폭포 뒤 보물상자 R4: 내부 중심선으로 이동·접지, 기존 ID와 보상 계약 유지. 개방형 공간의 진입 캡슐27표본과 Nav 경로 통과. 실제 획득·저장 왕복은 사용자 테스트 대기. [작업 상태](../work-status/lake-waterfall.md#r4-표시-결함개방형-공간--반영저장).
 
 # 콘텐츠와 진행
+
+River Basin 4km의 첫 동료 릴리는 마을 북서쪽 큰길의 미믹에게서 구조한다. 전투 뒤 엎드린 릴리를 살피고 동행 대화를 마치면 첫 동료로 합류한다. [위치·저장 복원·검증](../work-status/mimic.md#river-basin-4km-첫-동료-배치)
 
 - 2026-11-15 [폭포 뒤 숨은 보물상자](../work-status/lake-waterfall.md#r3-낙수-수정숨은-동굴--반영검증): 동굴 안 고급 회복물약3개를 기존 DropItemActor·DungeonTreasure·SceneEntityId 계약으로 연결했다. 공유 저장/중복 방지 테스트와 실제 데이터 Ledger 보조 검사 통과. 실제 획득·지역 왕복/저장 복원·발견의 즐거움은 사용자 테스트 대기다.
 
@@ -18,6 +20,8 @@
 실제 재생 문안과 진행은 Dialogue/Quest/Flow 에셋을 조회한다. 원고나 계획이 실행 데이터를 자동으로 대체하지 않는다. 이번 정리는 플롯·대사·게임 에셋을 수정하지 않았다.
 
 ## 진행 기록
+
+- 2026-12-01 River Basin 중앙성채 여정에 기본 공격·포인트 배분 안내, 첫 조우 EXP, 현수교 짐꾼 의뢰, 물길지기 수위 기록 EXP, 석교 너머 선택 전투를 연결했다. 컴파일, 가이드 EditMode 6건, 에셋 정적 검사를 통과했다. 실제 전투·저장·레이아웃은 사용자 테스트 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#성채로-가는-길에서-성장-익히기) · [작업 상태](../work-status/river-basin-story-writing.md#중앙성채-여정과-성장-안내)
 
 - River Basin 중앙 본선에 선택 의뢰 「비에 지워진 길표」와 「주인 잃은 짐」을 반영했다. 현수교 갈림길의 기울어진 길표와 석교 너머 길가의 상자에서 각각 시작한다. 길드 보고 전후의 실제 진행과 저장 복원은 사용자 테스트 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#길드로-가는-길의-서브-퀘스트) · [배치와 검증](../work-status/river-basin-story-writing.md#길드로-가는-길의-서브-퀘스트)
 

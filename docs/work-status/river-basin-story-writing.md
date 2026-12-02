@@ -1,5 +1,24 @@
 # River Basin 4km 스토리 저작 상태
 
+## 중앙성채 여정과 성장 안내
+
+**반영 · 2026-12-01.** 첫 굽이의 기존 개체·퀘스트 ID에 기본 공격 가이드, 마지막 처치의 조우 경험치 67, 안전한 상태에서 표시하는 스킬 포인트 가이드를 연결했다. 기존 개체 보상 33을 합쳐 새 게임 기준 100 EXP를 지급한다. 레벨업 후 스킬 포인트를 이미 썼거나 남은 포인트가 없으면 안내를 마친다. 기존 슬롯에서 조우를 완료한 경우 보상을 새로 소급하지 않는다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#성채로-가는-길에서-성장-익히기) · [전투 배치](../../Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_OpeningEncounter.asset) · [가이드 데이터](../../Assets/10.Datas/Guide/FirstTimeGuideConfig.asset)
+
+**선택 진행.** 현수교 앞에 주민 프리팹을 재사용한 마루와 상자를 배치했다. 의뢰를 수락해 상자를 찾고 마루에게 보고하면 180 EXP와 회복물약 하나를 받는다. 기존 「주인 잃은 짐」과 별도 의뢰다. 물길지기의 수위 기록에는 105 EXP를 추가했다. 재료와 경험치는 각각 수령 여부를 기록한다. 석교 너머에는 저장되는 몬스터 두 마리를 추가했다. 세 활동은 길드 보고의 조건이 아니다. [의뢰](../../Assets/10.Datas/Quest/quest_sub_river_basin_carrier.asset) · [대화](../../Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinOpening_Carrier.asset) · [조사 흐름](../../Assets/10.Datas/Flow/FLOW_RiverBasinRoadside.asset) · [퍼즐 보상](../../Assets/10.Datas/Environment/Waterkeeper/WaterkeeperPuzzle.asset)
+
+**자동 확인.** Unity Bee의 런타임·테스트 어셈블리 컴파일 성공 기록을 확인했다. 씬 로컬 ID 12개, 퀘스트 DB 등록, 대화 노드 참조, 흐름 그래프 간선, 가이드 GUID와 경험치 계산은 정적 검사를 통과했다. `FirstCompanionGuideTests` EditMode 6/6 통과. Unity MCP Test Runner 작업 ID `8bcf3856778344e5b27cee432d0aafe2`.
+
+Unity `AssetDatabase`에서 새 대화 노드 11개와 퀘스트 목표 2개를 확인했고, 길가 의뢰의 `FlowGraphSO.Validate`가 오류 없이 통과했다. 프리뷰 씬의 `Terrain_3_3`이 참조하는 TerrainData를 표본으로 읽어 마루, 상자, 석교 조우 두 곳의 높이를 맞췄다. 네 지점의 지형 경사는 0.42~3.47도였다. 도로·소품과의 충돌 및 실제 시야는 사용자 테스트 대기다.
+
+**사용자 테스트 대기.** Unity Editor의 River Basin 4KM에서 별도 새 슬롯을 사용한다. 라온·아린을 각각 선택하고 평소 쓰는 키보드 또는 게임패드로 다음을 확인한다.
+
+| 항목 | 확인할 결과 |
+|---|---|
+| RB-JOURNEY-01 | 첫 굽이에서 기본 공격 안내만 뜨고, 일반 진행에서 마지막 처치 직후 레벨 2가 된다. 포인트 배분 안내는 교전과 레벨업 연출이 끝난 뒤 뜬다. 안내를 닫고 배분을 미뤄도 이동할 수 있다. |
+| RB-JOURNEY-02 | 마루의 부탁을 거절한 뒤 재수락할 수 있다. 상자를 찾은 뒤 저장·복원하거나 포기하고 재수락해도 보고할 수 있다. 보고로 180 EXP와 물약을 한 번 받는다. |
+| RB-JOURNEY-03 | 물길지기의 들 입구와 돌무더기가 탐색 중 보인다. 기본 공격으로 덮개를 깨고 기록을 조사하면 105 EXP가 한 번 지급된다. 새 게임에서 양쪽 의뢰 보상까지 받으면 레벨 3에 도달한다. |
+| RB-JOURNEY-04 | 석교 너머에서 몬스터가 땅에 붙어 등장하고 길 위에서 다가오는 모습이 보인다. 싸우거나 지나친 뒤 길드에 보고할 수 있다. 배치 접지, 동선, 두 전투의 가독성은 실제 TPS에서 판정한다. |
+
 ## 길드로 가는 길의 서브 퀘스트
 
 **구현 반영.** RiverBasin4km 프리뷰의 중앙 본선에 길표와 상자 조사 지점 4곳을 저장했다. 수락과 추적은 조사 입력으로 처리한다. 각 도착 지점은 해당 의뢰를 진행하는 동안 상호작용할 수 있다. 완료 뒤에는 퀘스트 기록과 완료 플래그가 남는다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#길드로-가는-길의-서브-퀘스트) · [흐름 그래프](../../Assets/10.Datas/Flow/FLOW_RiverBasinRoadside.asset) · [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)

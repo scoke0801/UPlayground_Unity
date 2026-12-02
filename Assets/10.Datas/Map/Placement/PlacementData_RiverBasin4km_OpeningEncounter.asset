@@ -36,6 +36,8 @@ MonoBehaviour:
     monsterDefeatedFlag: rb_opening_road_child_plant_1_defeated
     monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
     monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
+    monsterEncounterCompletionExp: 67
+    monsterEncounterTeachesSkillPoints: 1
   - placementGuid: 51171a8ee60f4bb88b14458ed8b5d126
     prefabId:
     sceneEntityGuid: 5149aad3344040bbbca98931aa698596
@@ -59,6 +61,8 @@ MonoBehaviour:
     monsterDefeatedFlag: rb_opening_road_child_plant_2_defeated
     monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
     monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
+    monsterEncounterCompletionExp: 67
+    monsterEncounterTeachesSkillPoints: 1
   - placementGuid: 946a9573bbca4b6db69016e6c466f29c
     prefabId:
     sceneEntityGuid: ce9bf27c51a44e7790f1716a6d6a1072
@@ -82,6 +86,61 @@ MonoBehaviour:
     monsterDefeatedFlag: rb_opening_road_child_plant_3_defeated
     monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
     monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
+    monsterEncounterCompletionExp: 67
+    monsterEncounterTeachesSkillPoints: 1
+  - placementGuid: 5ed2b881006a41eba54eed46a7a3fba5
+    prefabId:
+    sceneEntityGuid: 06127ba4c2eb49699ed734cb6a6d1e31
+    sourceKind: 0
+    actorId: ChildPlant_2
+    prefab: {fileID: 0}
+    itemCount: 1
+    position: {x: 1904, y: 60.5594, z: 1995}
+    rotation: {x: 0, y: 0.9238795, z: 0, w: 0.3826834}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 14
+    monsterDefeatedFlag: rb_stone_bridge_leaf_2_defeated
+    monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
+  - placementGuid: 2119918ab6274afbb7a0d0e1c76928f0
+    prefabId:
+    sceneEntityGuid: 6308424086024f60b094ab6e6e17167c
+    sourceKind: 0
+    actorId: ChildPlant_3
+    prefab: {fileID: 0}
+    itemCount: 1
+    position: {x: 1910, y: 60.7693, z: 1993.6}
+    rotation: {x: 0, y: 0.9238795, z: 0, w: 0.3826834}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 14
+    monsterDefeatedFlag: rb_stone_bridge_leaf_3_defeated
+    monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
+  - placementGuid: 8c8e31c1472b49a8b82497fa598b9a9c
+    prefabId: Story_RiverBasin_LiliMimicRescue
+    sceneEntityGuid: 3dd730bf14104a00aa73584592544a1d
+    sourceKind: 1
+    actorId:
+    prefab: {fileID: 2759462771117068327, guid: 71fc7ba9a6c7490409f02633ce816255, type: 3}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2231, y: 38.51212, z: 1080}
+    rotation: {x: 0, y: 0.3826835, z: 0, w: 0.9238795}
+    scale: {x: 1, y: 1, z: 1}
+    groupName:
+    groupGuid:
+    groupPresetId:
+    cellId:
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 0
+    monsterChaseDistance: 0
+    monsterDefeatedFlag:
+    monsterDefeatedQuestEventId:
+    monsterEncounterCompletedFlag:
   spawnMonstersByProximity: 1
   monsterSpawnCellSize: 64
   monsterSpawnDistance: 64
@@ -93,3 +152,7 @@ MonoBehaviour:
       m_Center: {x: 2253, y: 38.1337, z: 1046.5}
       m_Extent: {x: 9, y: 0.1831, z: 5.5}
     recordIndices: 000000000100000002000000
+  - bounds:
+      m_Center: {x: 1907, y: 60.66435, z: 1994.3}
+      m_Extent: {x: 3, y: 0.10495, z: 0.7}
+    recordIndices: 0300000004000000

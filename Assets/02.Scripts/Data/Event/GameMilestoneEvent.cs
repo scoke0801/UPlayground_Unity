@@ -10,5 +10,6 @@ namespace UPlayGround.Data.Event
         CharacterUnlocked = 1,
         EquipmentAcquired = 2,
         CityRoadsOpened = 3,
+        FirstSkillPointsReady = 4,
     }
 }

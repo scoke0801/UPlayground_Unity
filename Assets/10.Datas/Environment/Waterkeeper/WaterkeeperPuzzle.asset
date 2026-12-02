@@ -384,6 +384,7 @@ MonoBehaviour:
   floodRecordReward:
     item: {fileID: 11400000, guid: 3c4c73e5a13085d4a9727c73a0d3e515, type: 2}
     count: 2
+    experience: 105
   lookoutReward:
     item: {fileID: 11400000, guid: 426dbc436f8596a4084fb158ff11a548, type: 2}
     count: 1

@@ -13,6 +13,10 @@ MonoBehaviour:
   m_Name: FirstTimeGuideConfig
   m_EditorClassIdentifier: 
   _entries:
+  - _guideId: Guide.RiverBasin.BasicAttack
+    _milestoneEvent: 0
+    _popup: {fileID: 11400000, guid: 5c02085062c54efca986155003a791b3, type: 2}
+    _worldMapId: RiverBasin4km
   - _guideId: Guide.Combat
     _milestoneEvent: 0
     _popup: {fileID: 11400000, guid: c33fce24d8214f67b48f8d0067a33001, type: 2}
@@ -29,3 +33,8 @@ MonoBehaviour:
     _popup: {fileID: 11400000, guid: 69b8d2c372b54ba69d5fba15553e863f, type: 2}
     _priority: 0
     _travelDistanceBeforeShow: 4
+  - _guideId: Guide.RiverBasin.SkillPoints
+    _milestoneEvent: 4
+    _popup: {fileID: 11400000, guid: 284ce6db4f94434e95bbf37083f84ceb, type: 2}
+    _priority: 100
+    _safeDelaySeconds: 3

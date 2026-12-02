@@ -268,7 +268,8 @@ namespace UPlayGround.Manager.World
                     if (!monster.TryGetComponent<QuestEncounterKillReporter>(out var reporter))
                         reporter = monster.gameObject.AddComponent<QuestEncounterKillReporter>();
                     reporter.Configure(record.monsterDefeatedFlag, record.monsterDefeatedQuestEventId,
-                        record.monsterEncounterCompletedFlag, GetEncounterMemberFlags(record.monsterEncounterCompletedFlag));
+                        record.monsterEncounterCompletedFlag, GetEncounterMemberFlags(record.monsterEncounterCompletedFlag),
+                        record.monsterEncounterCompletionExp, record.monsterEncounterTeachesSkillPoints);
                 }
                 string guid = GetRecordGuid(record);
                 MonsterRespawnManager.Instance?.RegisterRuntimePlacement(

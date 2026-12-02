@@ -34,6 +34,9 @@ MonoBehaviour:
   - rid: 4777428190779670545
   - rid: 4777428190779670546
   - rid: 4777428190779670547
+  - rid: 4777428190779670548
+  - rid: 4777428190779670549
+  - rid: 4777428190779670550
   connections:
   - fromNodeId: rb_side_faded_sign
     fromPort: Out
@@ -106,6 +109,14 @@ MonoBehaviour:
   - fromNodeId: rb_side_market_crates_confirmed
     fromPort: True
     toNodeId: rb_side_market_crates_close
+    toPort: In
+  - fromNodeId: rb_carrier_crate
+    fromPort: Out
+    toNodeId: rb_carrier_crate_flag
+    toPort: In
+  - fromNodeId: rb_carrier_crate_flag
+    fromPort: Out
+    toNodeId: rb_carrier_crate_record
     toPort: In
   editorGroups: []
   variables: []
@@ -496,4 +507,29 @@ MonoBehaviour:
         editorLabel: "\uC870\uC0AC \uC785\uB825 \uB2EB\uAE30"
         editorComment: 
         flagKey: rb_side_market_cargo_completed
+        value: 1
+    - rid: 4777428190779670548
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_carrier_crate
+        editorPosition: {x: 0, y: 820}
+        editorLabel: "\uB9C8\uB8E8\uC758 \uC0C1\uC790 \uC870\uC0AC"
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_carrier_crate
+        phase: 0
+    - rid: 4777428190779670549
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_carrier_crate_record
+        editorPosition: {x: 540, y: 820}
+        editorLabel: "\uC0C1\uC790\uB97C \uBC1C\uACAC\uD55C \uC0AC\uC2E4 \uC54C\uB9BC"
+        eventId: rb_carrier_crate_found
+    - rid: 4777428190779670550
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_carrier_crate_flag
+        editorPosition: {x: 270, y: 820}
+        editorLabel: "\uC0C1\uC790 \uC704\uCE58 \uAE30\uB85D"
+        flagKey: rb_carrier_crate_found
         value: 1

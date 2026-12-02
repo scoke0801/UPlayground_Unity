@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_sub_river_basin_carrier
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_sub_river_basin_carrier
+  questName: "\uB2E4\uB9AC \uC55E\uC5D0 \uC3DF\uC544\uC9C4 \uC9D0"
+  questType: 1
+  shortSummary: "\uB2E4\uB9AC \uC55E\uC5D0\uC11C \uC9D0\uC744 \uC783\uC5B4\uBC84\uB9B0 \uB9C8\uB8E8\uB97C \uB3D5\uC790."
+  questDescription: "\uD604\uC218\uAD50 \uC55E\uC5D0 \uC120 \uB9C8\uB8E8\uAC00 \uBC27\uC904\uB85C \uBB36\uC740 \uC0C1\uC790\uB97C \uC783\uC5B4\uBC84\uB838\uB2E4. \uAC08\uB9BC\uAE38 \uADFC\uCC98\uB97C \uC0B4\uD3B4\uBCF4\uC790."
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds: []
+  requiredStoryProgress: 0
+  autoAcceptOnNewGame: 0
+  autoAcceptNextQuestIds: []
+  objectives:
+  - objectiveId: find_crate
+    description: "\uAC08\uB9BC\uAE38\uC5D0\uC11C \uB9C8\uB8E8\uC758 \uC0C1\uC790 \uCC3E\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_carrier_crate_found
+    markerLocationId: rb_carrier_crate
+    markerIntent: 3
+    requiredCount: 1
+    revealAfterObjectiveIds: []
+  - objectiveId: return_carrier
+    description: "\uD604\uC218\uAD50 \uC55E\uC758 \uB9C8\uB8E8\uC5D0\uAC8C \uC54C\uB824 \uC8FC\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_carrier_helped
+    markerLocationId: rb_carrier_npc
+    markerIntent: 1
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - find_crate
+  reward:
+    gold: 0
+    exp: 180
+    items:
+    - itemId: 200001
+      count: 1
+  showInHudOnUpdate: 1
+  isRepeatable: 0
+  autoComplete: 0
+  suppressCompletionPresentation: 0

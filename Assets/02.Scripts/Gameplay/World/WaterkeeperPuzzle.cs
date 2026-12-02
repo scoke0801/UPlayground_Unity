@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UPlayGround.Data.WorldPuzzle;
+using UPlayGround.Data.Reward;
 using UPlayGround.Gameplay.World.ReactiveEnvironment;
 using UPlayGround.Manager;
 using UPlayGround.UI.HUD.Notification;
@@ -160,6 +161,14 @@ namespace UPlayGround.Gameplay.World
         {
             if (!HasFlag(clue))
                 _flags.SetFlag(_flagPrefix + clue, true);
+
+            string experienceFlag = clue + ".Experience";
+            if (reward.experience > 0 && !HasFlag(experienceFlag)
+                && Svc.Reward?.TryGrant(new RewardData { exp = reward.experience }, RewardGrantTarget.BattleParty)
+                    == RewardGrantResult.Success)
+            {
+                _flags.SetFlag(_flagPrefix + experienceFlag, true);
+            }
 
             string rewardFlag = clue + ".Reward";
             if (HasFlag(rewardFlag) || reward.item == null || reward.count <= 0)

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f9c40c0e8720764c94cde209e6da2ad, type: 3}
+  m_Name: GuidePopupData_RiverBasinSkillPoints
+  m_EditorClassIdentifier: 
+  _pages:
+  - _mediaType: 0
+    _image: {fileID: 0}
+    _video: {fileID: 0}
+    _loopVideo: 0
+    _title: "\uC2A4\uD0AC \uD3EC\uC778\uD2B8"
+    _body: "\uBA54\uB274\uC5D0\uC11C \uD30C\uD2F0\uB97C \uC5F4\uACE0, \uC9C0\uAE08 \uC870\uC885\uD558\uB294 \uCE90\uB9AD\uD130\uC758 \uC2A4\uD0AC \uD2B8\uB9AC\uB97C \uC120\uD0DD\uD558\uC138\uC694. \uBC30\uC6B8 \uC218 \uC788\uB294 \uAE30\uC220\uC744 \uC0B4\uD3B4\uBCF4\uACE0 \uC6D0\uD558\uB294 \uACF3\uC5D0 \uD3EC\uC778\uD2B8\uB97C \uC368 \uBCF4\uC138\uC694."

@@ -106,7 +106,7 @@ namespace UPlayGround.Manager
         {
             if (GuidePopupRuntime.IsSuppressed) return;
             if (_config != null
-                && _config.TryGet(eventType, out FirstTimeGuideEntry entry))
+                && _config.TryGet(eventType, out FirstTimeGuideEntry entry, _sceneManager?.WorldMapRootId))
             {
                 EnqueueOnce(entry);
             }
@@ -124,9 +124,23 @@ namespace UPlayGround.Manager
             if (_pendingGuides.Count == 0)
                 return;
 
+            FirstTimeGuideEntry entry = _pendingGuides[0];
+            bool teachesSkillPoints = entry.MilestoneEvent == GameMilestoneEvent.FirstSkillPointsReady;
+            PartyManager party = PartyManager.Instance;
+            if (teachesSkillPoints && (party == null || party.ActiveCharacter == null))
+                return;
+
+            if (teachesSkillPoints && (party.HasSpentSkillNodes(party.ActiveCharacterType)
+                || party.GetAvailableSkillPoints(party.ActiveCharacterType) == 0))
+            {
+                ConsumeGuide(entry);
+                return;
+            }
+
             // 이정표는 대화·연출 도중에도 발행되므로, 연출이 끝날 때까지 출력을 미룬다.
             // (예: 영입 커밋은 필수 대화와 후속 대화 사이에서 CharacterUnlocked를 보낸다)
-            if (IsPresentationBusy())
+            if (IsPresentationBusy() || (teachesSkillPoints &&
+                (party.ActiveCharacter.IsInCombat || !party.ActiveCharacter.IsAlive())))
             {
                 _presentationIdleSeconds = 0f;
                 _isWaitingForPresentation = true;
@@ -134,10 +148,9 @@ namespace UPlayGround.Manager
                 return;
             }
 
-            if (!CanShowAfterPresentation(Time.unscaledDeltaTime))
+            if (!CanShowAfterPresentation(Time.unscaledDeltaTime, entry.SafeDelaySeconds))
                 return;
 
-            FirstTimeGuideEntry entry = _pendingGuides[0];
             if (!CanShowAfterTravel(entry)) return;
             GuidePopupDataSO data = entry?.Popup;
             if (data == null)
@@ -150,18 +163,25 @@ namespace UPlayGround.Manager
             if (GuidePopupRuntime.Open(data) == null)
                 return;
 
+            ConsumeGuide(entry);
+        }
+
+        private void ConsumeGuide(FirstTimeGuideEntry entry)
+        {
             _pendingGuides.RemoveAt(0);
             _shownGuideIds.Add(entry.GuideId);
             _hasGuideTravelOrigin = false;
+            _presentationIdleSeconds = 0f;
         }
 
-        private bool CanShowAfterPresentation(float deltaTime)
+        private bool CanShowAfterPresentation(float deltaTime, float safeDelaySeconds)
         {
-            if (!_isWaitingForPresentation) return true;
+            if (!_isWaitingForPresentation && safeDelaySeconds <= 0f) return true;
 
             // 연속 대화 사이의 빈 프레임만 보호하고, 일반 플레이에서 발생한 안내는 지연시키지 않는다.
             _presentationIdleSeconds += deltaTime;
-            if (_presentationIdleSeconds < SettleSeconds) return false;
+            float delay = _isWaitingForPresentation ? Mathf.Max(SettleSeconds, safeDelaySeconds) : safeDelaySeconds;
+            if (_presentationIdleSeconds < delay) return false;
 
             _isWaitingForPresentation = false;
             return true;

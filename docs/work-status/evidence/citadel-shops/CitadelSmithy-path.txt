@@ -1,0 +1,8 @@
+CitadelSmithy collider sources=179 agent r=0.5 h=2 overhead=2.71
+1 True PathComplete corners=2
+2 True PathComplete corners=2
+3 True PathComplete corners=2
+4 True PathComplete corners=3
+5 True PathComplete corners=2
+6 True PathComplete corners=2
+7 True PathComplete corners=2

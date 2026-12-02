@@ -13,6 +13,26 @@ MonoBehaviour:
   m_Name: CameraOccluderNameRules
   m_EditorClassIdentifier: UPlayGround.Camera::UPlayGround.Data.CameraOccluderNameRulesSO
   _rules:
+  - namePattern: CitadelGeneralStore
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중성 잡화상점 기와 지붕"
+  - namePattern: CitadelWeaponShop
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중성 무기상점 본채와 현관"
+  - namePattern: CitadelSmithy
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중성 대장간 반개방 작업장"
+  - namePattern: CitadelGuildHall
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 길드 본채와 차양의 지붕 충돌"
   - namePattern: Prop_Pavilion
     isPrefix: 0
     mode: 0

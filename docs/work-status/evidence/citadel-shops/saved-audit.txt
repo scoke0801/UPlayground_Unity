@@ -1,0 +1,3 @@
+CitadelGeneralStore source=Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelGeneralStore.prefab groundMaxGap=-0.548 roofUpAtEye=1.77,1.77,1.77 rampToeDelta=0.025 renderers=41 missingMats=0
+CitadelWeaponShop source=Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelWeaponShop.prefab groundMaxGap=-0.423 roofUpAtEye=1.77,1.77,1.77 rampToeDelta=0.025 renderers=53 missingMats=0
+CitadelSmithy source=Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelSmithy.prefab groundMaxGap=-0.275 roofUpAtEye=1.77,1.77,1.77 rampToeDelta=0.025 renderers=40 missingMats=0

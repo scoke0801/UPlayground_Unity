@@ -1,0 +1,5 @@
+CitadelWeaponShop collider sources=206 agent r=0.5 h=2 overhead=2.53
+1 True PathComplete corners=2
+2 True PathComplete corners=2
+3 True PathComplete corners=2
+4 True PathComplete corners=2

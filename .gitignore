@@ -1070,6 +1070,11 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/08.Models/Characters/Mimic/**
 !/Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab
 !/Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab.meta
+!/Assets/03.Prefabs/Story.meta
+!/Assets/03.Prefabs/Story/
+/Assets/03.Prefabs/Story/*
+!/Assets/03.Prefabs/Story/Story_RiverBasin_LiliMimicRescue.prefab
+!/Assets/03.Prefabs/Story/Story_RiverBasin_LiliMimicRescue.prefab.meta
 !/Assets/10.Datas/Actor/Enemy/Mimic.meta
 !/Assets/10.Datas/Actor/Enemy/Mimic/
 !/Assets/10.Datas/Actor/Enemy/Mimic/**
@@ -1077,3 +1082,19 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 /Assets/10.Datas/Actor/DataBase/*
 !/Assets/10.Datas/Actor/DataBase/Mimic.asset
 !/Assets/10.Datas/Actor/DataBase/Mimic.asset.meta
+
+# 중앙 성채 모험가 길드의 배치 프리팹, 모델, 재질과 GUID를 보존한다.
+!/Assets/08.Models/Environment/CitadelGuildHall.meta
+!/Assets/08.Models/Environment/CitadelGuildHall/
+!/Assets/08.Models/Environment/CitadelGuildHall/**
+!/Assets/03.Prefabs/Environment/RiverBasinWorld.meta
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/
+/Assets/03.Prefabs/Environment/RiverBasinWorld/*
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelGuildHall.prefab
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelGuildHall.prefab.meta
+!/Assets/08.Models/Environment/CitadelShops.meta
+!/Assets/08.Models/Environment/CitadelShops/
+!/Assets/08.Models/Environment/CitadelShops/**
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelGeneralStore.prefab*
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelWeaponShop.prefab*
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelSmithy.prefab*

@@ -11,5 +11,6 @@ namespace UPlayGround.Data.Event
         EquipmentAcquired = 2,
         CityRoadsOpened = 3,
         FirstSkillPointsReady = 4,
+        LakesideLifeIntroduced = 5,
     }
 }

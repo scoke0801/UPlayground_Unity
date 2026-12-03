@@ -1,5 +1,26 @@
 # River Basin 4km 스토리 저작 상태
 
+## 시작의 마을 생활 의뢰
+
+**구현 반영 · 2026-12-02.** 「떠날 채비」 완료와 북서 출구 재방문 경로를 선택 의뢰 「호숫가에서 사는 법」에 연결했다. 장작, 약초, 물고기를 하나씩 얻으면 25골드를 지급한다. 먼저 주운 재료도 집계하며 퀘스트를 추적하는 동안 다음 목표의 위치를 표시한다. 안내 3쪽은 기존 최초 가이드 출력과 저장 경로를 사용한다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-생활-의뢰) · [퀘스트](../../Assets/10.Datas/Quest/quest_sub_river_basin_lakeside_life.asset) · [진행 흐름](../../Assets/10.Datas/Flow/FLOW_RiverBasinComingOfAge.asset) · [가이드](../../Assets/10.Datas/Guide/GuidePopupData_RiverBasinLakesideLife.asset)
+
+마을 가장자리 목서 한 그루에 장작 확정 드롭을 적용했다. 어구 창고로 가는 길에 흰 꽃 약초, 서안 목선 옆에 낚시터를 배치했다. 둘 다 소진 후 게임 시간 30분에 재생성된다. 열린 씬에서 지형 높이와 기존 나무·목선 위치를 조회했다. 약초의 흰 꽃 외형은 기존 지형 꽃 프리팹을 재사용했다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [목서](../../Assets/10.Datas/Environment/TreeDestruction/Tree_RiverBasinLakesideOsmanthus.asset) · [약초](../../Assets/10.Datas/Map/RiverBasin4km/GatheringZone_RiverBasinLakesideHerb.asset) · [낚시터](../../Assets/10.Datas/Map/RiverBasin4km/FishingZone_RiverBasinLakeside.asset)
+
+**정적 검사 통과.** 퀘스트 DB 등록, 목표 3개와 아이템·드롭·지도 위치 연결, 흐름 간선, 새 씬 레코드 27개의 로컬 참조와 새 에셋 GUID, 가이드 3쪽을 확인했다.
+
+**보조 컴파일 통과.** Unity 6000.3.21f1의 C# 컴파일러와 기존 Bee 응답 파일로 `UPlayGround.Data`를 별도 경로에 컴파일했다. 열린 Editor에 에셋 갱신과 컴파일을 요청한 뒤 MCP 응답이 끊겼다. Editor 컴파일 완료와 에셋 임포트는 확인하지 못했다. EditMode 검사·플레이·촬영은 미수행이다. 가이드는 목표 표식과 3쪽 텍스트를 사용한다.
+
+**사용자 테스트 대기.** RiverBasin4km Editor Play에서 테스트용 슬롯과 평소 사용하는 입력 장치로 진행한다.
+
+| 항목 | 실행과 기대 결과 |
+|---|---|
+| RB-LIFE-01 | 새 게임에서 북서 출구의 경비병에게 칼을 받는다. 대화가 끝나면 생활 의뢰와 가이드가 한 번 열리고, 가이드를 닫으면 큰길로 곧장 갈 수 있다. |
+| RB-LIFE-02 | 퀘스트를 추적해 목서를 쓰러뜨리고 장작을 줍는다. 흰 꽃 약초를 캐서 줍고, 서안 목선 옆에서 낚시해 물고기를 줍는다. 다음 목표 표식이 차례로 나타나고 마지막 획득 뒤 25골드가 한 번 지급된다. |
+| RB-LIFE-03 | 약초나 물고기를 먼저 챙긴 뒤 장작을 줍고 중간에 저장·복원한다. 먼저 챙긴 목표가 인정되고, 가이드와 보상이 중복되지 않는다. 약초와 낚시터 소진 후 게임 시간 30분이 지나면 다시 이용할 수 있다. |
+| RB-LIFE-04 | 변경 전 이미 「떠날 채비」를 마친 테스트 슬롯으로 북서 출구에 돌아온다. 신규 의뢰를 받고, 기존 큰길 의뢰를 계속 진행할 수 있다. |
+
+표식이 가리키는 길과 화면에서 흰 꽃·상호작용 표시를 찾을 수 있는지 확인한다. 실패 시 항목 ID, 시작 슬롯 상태, 입력 장치, 실제 결과와 화면 또는 Console 로그를 남긴다. 회신 형식은 `항목 ID / 통과·실패·미수행 / 실제 결과 / 근거`다.
+
 ## 중앙성채 여정과 성장 안내
 
 **반영 · 2026-12-01.** 첫 굽이의 기존 개체·퀘스트 ID에 기본 공격 가이드, 마지막 처치의 조우 경험치 67, 안전한 상태에서 표시하는 스킬 포인트 가이드를 연결했다. 기존 개체 보상 33을 합쳐 새 게임 기준 100 EXP를 지급한다. 레벨업 후 스킬 포인트를 이미 썼거나 남은 포인트가 없으면 안내를 마친다. 기존 슬롯에서 조우를 완료한 경우 보상을 새로 소급하지 않는다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#성채로-가는-길에서-성장-익히기) · [전투 배치](../../Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_OpeningEncounter.asset) · [가이드 데이터](../../Assets/10.Datas/Guide/FirstTimeGuideConfig.asset)

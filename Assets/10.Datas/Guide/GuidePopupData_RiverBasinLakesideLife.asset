@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f9c40c0e8720764c94cde209e6da2ad, type: 3}
+  m_Name: GuidePopupData_RiverBasinLakesideLife
+  m_EditorClassIdentifier: 
+  _pages:
+  - _mediaType: 0
+    _image: {fileID: 0}
+    _video: {fileID: 0}
+    _loopVideo: 0
+    _title: "\uc7a5\uc791 \uc90d\uae30"
+    _body: "\ud018\uc2a4\ud2b8 \ubaa9\ub85d\uc5d0\uc11c \u300c\ud638\uc22b\uac00\uc5d0\uc11c \uc0ac\ub294 \ubc95\u300d\uc744 \ucd94\uc801\ud558\uba74 \uac08 \uacf3\uc774 \uc9c0\ub3c4\uc5d0 \ud45c\uc2dc\ub3fc\uc694. \ub9c8\uc744 \uac00\uc7a5\uc790\ub9ac\uc758 \ub098\ubb34\ub97c \uae30\ubcf8 \uacf5\uaca9\uc73c\ub85c \uc5ec\ub7ec \ubc88 \uce58\uc138\uc694. \ub098\ubb34\uac00 \uc4f0\ub7ec\uc9c0\uba74 \uac00\uae4c\uc774 \uac00\uc11c \uc7a5\uc791\uc744 \uc8fc\uc6b0\uc138\uc694."
+  - _mediaType: 0
+    _image: {fileID: 0}
+    _video: {fileID: 0}
+    _loopVideo: 0
+    _title: "\uc57d\ucd08 \uce90\uae30"
+    _body: "\ub3d9\ubd81\ucabd \uc5b4\uad6c \ucc3d\uace0\ub85c \uac00\ub294 \uae38\uc5d0 \ud770 \uaf43\uc774 \ud540 \ubb3c\uac00 \uc57d\ucd08\uac00 \uc788\uc5b4\uc694. \uac00\uae4c\uc774 \uac00\uc11c \uc0c1\ud638\uc791\uc6a9\ud55c \ub4a4 \ub545\uc5d0 \ub5a8\uc5b4\uc9c4 \uc57d\ucd08\ub97c \uc8fc\uc6b0\uc138\uc694."
+  - _mediaType: 0
+    _image: {fileID: 0}
+    _video: {fileID: 0}
+    _loopVideo: 0
+    _title: "\ubb3c\uace0\uae30 \ub09a\uae30"
+    _body: "\uc5b4\uad6c \ucc3d\uace0\ub97c \uc9c0\ub098 \ubaa9\uc120 \uc606 \ub9c8\ub978 \ubb3c\uac00\ub85c \ub0b4\ub824\uac00\uc138\uc694. \uc0c1\ud638\uc791\uc6a9 \ud45c\uc2dc\uac00 \ub728\uba74 \ub09a\uc2ef\uc904\uc744 \ub358\uc9c0\uc138\uc694. \uc7a0\uc2dc \uae30\ub2e4\ub9ac\uba74 \ubb3c\uace0\uae30\ub97c \ub04c\uc5b4\uc62c\ub9ac\uace0, \ub09a\uc2dc\uac00 \ub05d\ub098\uba74 \ubc1c\uce58\uc5d0\uc11c \ubb3c\uace0\uae30\ub97c \uc8fc\uc6b8 \uc218 \uc788\uc5b4\uc694."

@@ -1060503,6 +1060503,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1210787193}
     m_Modifications:
     - target: {fileID: 682814263646343750, guid: e39161630dfc95445af6d71b1384e63d, type: 3}
+      propertyPath: _definition
+      value:
+      objectReference: {fileID: 11400000, guid: cee8b45fbc8e43c5b39fdb7c9969224a, type: 2}
+    - target: {fileID: 682814263646343750, guid: e39161630dfc95445af6d71b1384e63d, type: 3}
       propertyPath: _weather
       value: 
       objectReference: {fileID: 1255261378}
@@ -1115532,6 +1115536,513 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &8609440800
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8609440801}
+  m_Layer: 0
+  m_Name: RiverBasinLakesideLife
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8609440801
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440800}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8609440803}
+  - {fileID: 8609440806}
+  - {fileID: 8609440809}
+  - {fileID: 8609440811}
+  - {fileID: 8609440816}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &8609440802
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8609440803}
+  - component: {fileID: 8609440804}
+  m_Layer: 0
+  m_Name: LakesideLifeMarker_tree
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8609440803
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440802}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2319, y: 36.19, z: 993}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8609440801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8609440804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aedf8fc3d64282f45b1520e8bb606788, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UPlayGround.UI::UPlayGround.UI.MinimapMarkerRegistrar
+  _locationId: rb_lakeside_life_tree
+  _markerType: 0
+--- !u!1 &8609440805
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8609440806}
+  - component: {fileID: 8609440807}
+  m_Layer: 0
+  m_Name: LakesideLifeMarker_herb
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8609440806
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440805}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2348, y: 36.19, z: 993}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8609440801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8609440807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440805}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aedf8fc3d64282f45b1520e8bb606788, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UPlayGround.UI::UPlayGround.UI.MinimapMarkerRegistrar
+  _locationId: rb_lakeside_life_herb
+  _markerType: 0
+--- !u!1 &8609440808
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8609440809}
+  - component: {fileID: 8609440826}
+  m_Layer: 0
+  m_Name: LakesideLifeMarker_fish
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8609440809
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440808}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2466, y: 24.23, z: 1071}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8609440801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8609440826
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aedf8fc3d64282f45b1520e8bb606788, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UPlayGround.UI::UPlayGround.UI.MinimapMarkerRegistrar
+  _locationId: rb_lakeside_life_fish
+  _markerType: 0
+--- !u!1 &8609440810
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8609440811}
+  - component: {fileID: 8609440812}
+  - component: {fileID: 8609440813}
+  - component: {fileID: 8609440814}
+  m_Layer: 9
+  m_Name: LakesideLife_Herb
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8609440811
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440810}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2348, y: 36.19, z: 993}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8609440821}
+  - {fileID: 8609440823}
+  - {fileID: 8609440825}
+  m_Father: {fileID: 8609440801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &8609440812
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440810}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.6, y: 1.65, z: 2.2}
+  m_Center: {x: 0, y: 0.83, z: 0}
+--- !u!114 &8609440813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d1287393c924153b4618ed919f946ad, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.GatheringActor
+  _actorType: 0
+  _characterActorType: 0
+  _definition: {fileID: 0}
+  _actorId:
+  _socketDict:
+    _serializedList: []
+  _interactableData: {fileID: 11400000, guid: 2b4db829dd004d75a7473363489872f2, type: 2}
+  _shakeAmount: 5
+  _shakeDuration: 0.5
+--- !u!114 &8609440814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440810}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0da5891b60c73f4fa221d55aa60c1f2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.SceneEntityId
+  _guid: rb_lakeside_life_herb
+  _ownerKey: GlobalObjectId_V1-2-2a857c3a0529ef44c961a9d2c630a22f-8609440814-0
+--- !u!1 &8609440815
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8609440816}
+  - component: {fileID: 8609440817}
+  - component: {fileID: 8609440818}
+  - component: {fileID: 8609440819}
+  m_Layer: 9
+  m_Name: LakesideLife_Fishing
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8609440816
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440815}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2466, y: 24.23, z: 1071}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8609440801}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &8609440817
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440815}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.6, y: 1.65, z: 2.2}
+  m_Center: {x: 0, y: 0.83, z: 0}
+--- !u!114 &8609440818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d1287393c924153b4618ed919f946ad, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.GatheringActor
+  _actorType: 0
+  _characterActorType: 0
+  _definition: {fileID: 0}
+  _actorId:
+  _socketDict:
+    _serializedList: []
+  _interactableData: {fileID: 11400000, guid: e7fa604a06734468a0652de7df1715a8, type: 2}
+  _shakeAmount: 5
+  _shakeDuration: 0.5
+--- !u!114 &8609440819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8609440815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0da5891b60c73f4fa221d55aa60c1f2, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.SceneEntityId
+  _guid: rb_lakeside_life_fish
+  _ownerKey: GlobalObjectId_V1-2-2a857c3a0529ef44c961a9d2c630a22f-8609440819-0
+--- !u!1001 &8609440820
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8609440811}
+    m_Modifications:
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.2164396
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9762960
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+--- !u!4 &8609440821 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+  m_PrefabInstance: {fileID: 8609440820}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8609440822
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8609440811}
+    m_Modifications:
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.31
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.005
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.92
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.9762960
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.2164396
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+--- !u!4 &8609440823 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+  m_PrefabInstance: {fileID: 8609440822}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8609440824
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8609440811}
+    m_Modifications:
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.013
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.13
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7372773
+      objectReference: {fileID: 0}
+    - target: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.6755902
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+--- !u!4 &8609440825 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2381311791558380277, guid: a1c7636f36cd68248907d3c43ca6dc36, type: 3}
+  m_PrefabInstance: {fileID: 8609440824}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1115646,3 +1116157,4 @@ SceneRoots:
   - {fileID: 411270435}
   - {fileID: 70662520}
   - {fileID: 243704944}
+  - {fileID: 8609440801}

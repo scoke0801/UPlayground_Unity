@@ -28,6 +28,13 @@ MonoBehaviour:
   - rid: 4777428159900418213
   - rid: 4777428159900418214
   - rid: 4777428159900418215
+  - rid: 9001
+  - rid: 9002
+  - rid: 9003
+  - rid: 9004
+  - rid: 9005
+  - rid: 9006
+  - rid: 9007
   connections:
   - fromNodeId: arrival
     fromPort: Out
@@ -84,6 +91,42 @@ MonoBehaviour:
   - fromNodeId: wait_at_exit
     fromPort: Out
     toNodeId: record_exit
+    toPort: In
+  - fromNodeId: lakeside_departure
+    fromPort: Out
+    toNodeId: lakeside_available
+    toPort: In
+  - fromNodeId: lakeside_available
+    fromPort: True
+    toNodeId: lakeside_start
+    toPort: In
+  - fromNodeId: lakeside_available
+    fromPort: False
+    toNodeId: lakeside_active
+    toPort: In
+  - fromNodeId: lakeside_start
+    fromPort: Out
+    toNodeId: lakeside_active
+    toPort: In
+  - fromNodeId: wait
+    fromPort: Out
+    toNodeId: lakeside_resume
+    toPort: In
+  - fromNodeId: lakeside_resume
+    fromPort: True
+    toNodeId: lakeside_return_to_gate
+    toPort: In
+  - fromNodeId: lakeside_resume
+    fromPort: False
+    toNodeId: lakeside_active
+    toPort: In
+  - fromNodeId: lakeside_return_to_gate
+    fromPort: Out
+    toNodeId: lakeside_available
+    toPort: In
+  - fromNodeId: lakeside_active
+    fromPort: True
+    toNodeId: lakeside_guide
     toPort: In
   editorGroups: []
   variables: []
@@ -366,3 +409,138 @@ MonoBehaviour:
         editorLabel: "\uCD9C\uAD6C \uB3C4\uCC29 \uAE30\uB85D"
         editorComment: 
         eventId: rb_opening_exit_reached
+    - rid: 9001
+      type: {class: OnQuestCompletedEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: lakeside_departure
+        editorPosition: {x: 0, y: 540}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable:
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue:
+        editorLabel: "\ub5a0\ub0a0 \ucc44\ube44 \uc644\ub8cc"
+        editorComment:
+        questId: quest_main_river_basin_prepare
+        repeatPolicy: 5
+        cooldownSeconds: 0
+    - rid: 9002
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: lakeside_available
+        editorPosition: {x: 700, y: 540}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable:
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue:
+        editorLabel: "\ud638\uc22b\uac00 \uc758\ub8b0 \uc218\ub77d \uac00\ub2a5"
+        editorComment:
+        questId: quest_sub_river_basin_lakeside_life
+        expectedStatus: 1
+    - rid: 9003
+      type: {class: StartQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: lakeside_start
+        editorPosition: {x: 940, y: 540}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable:
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue:
+        editorLabel: "\ud638\uc22b\uac00 \uc758\ub8b0 \uc218\ub77d"
+        editorComment:
+        questId: quest_sub_river_basin_lakeside_life
+    - rid: 9004
+      type: {class: PublishGameEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: lakeside_guide
+        editorPosition: {x: 1420, y: 540}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable:
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue:
+        editorLabel: "\ud638\uc22b\uac00 \uc0dd\ud65c \uc548\ub0b4"
+        editorComment:
+        gameEvent:
+          enumTypeName: UPlayGround.Data.Event.GameMilestoneEvent
+          valueName: LakesideLifeIntroduced
+    - rid: 9005
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: lakeside_resume
+        editorPosition: {x: 450, y: 680}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable:
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue:
+        editorLabel: "\uc774\uc5b4\ud558\uae30\uc5d0\uc11c \ubbf8\uc218\ub77d \ud655\uc778"
+        editorComment:
+        questId: quest_sub_river_basin_lakeside_life
+        expectedStatus: 1
+    - rid: 9006
+      type: {class: WaitPlayerInVolumeNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: lakeside_return_to_gate
+        editorPosition: {x: 700, y: 680}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable:
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue:
+        editorLabel: "\ubd81\uc11c \ucd9c\uad6c\uc5d0 \ub3cc\uc544\uc62c \ub54c\uae4c\uc9c0 \ub300\uae30"
+        editorComment:
+        volumeId: rb_opening_exit
+        requireExitBeforeArrival: 0
+        pollSeconds: 0.25
+    - rid: 9007
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: lakeside_active
+        editorPosition: {x: 1180, y: 540}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable:
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue:
+        editorLabel: "\uc9c4\ud589 \uc911\uc77c \ub54c \uc548\ub0b4"
+        editorComment:
+        questId: quest_sub_river_basin_lakeside_life
+        expectedStatus: 2

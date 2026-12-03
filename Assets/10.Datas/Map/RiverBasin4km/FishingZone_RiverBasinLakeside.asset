@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffa02a0a6ec976447b7baef83e5c1fcb, type: 3}
+  m_Name: FishingZone_RiverBasinLakeside
+  m_EditorClassIdentifier: 
+  actorName: "\ud638\uc22b\uac00 \ub09a\uc2dc\ud130"
+  description: "\ubb3c\uace0\uae30 \ub5bc\uac00 \ub4dc\ub098\ub4dc\ub294 \uc595\uc740 \ubb3c\uac00"
+  interactionObjectType: 3
+  hp: 100
+  dropItems:
+  - itemData: {fileID: 11400000, guid: 3b554334217eef943a1943760e2e4f6c, type: 2}
+    rate: 100
+    minimumDropCount: 1
+    maximumDropCount: 1
+  showInfoUI: 0
+  showShakeEffect: 0
+  regrowGameMinutes: 30
+  fishingDepleteCatchCount: 1
+  reviveDowned: 0

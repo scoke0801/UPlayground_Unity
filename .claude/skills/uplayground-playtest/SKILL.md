@@ -1,42 +1,33 @@
 ---
 name: uplayground-playtest
-description: UPlayground를 Unity MCP의 uplay_* 도구로 실행·조작·확인한다. 게임을 플레이 모드로 띄워 상태를 보거나, 가상 게임패드로 입력하거나, 치트로 상황을 만들거나, 맵 검증·에디터 검증 도구를 돌릴 때 사용한다. 코드 수정·컴파일만 하는 작업이나 사용자 체감·아트 품질 판정에는 쓰지 않는다.
+description: UPlayground에서 Unity MCP로 격리 Play, 게임 상태·로그 조회, 가상 게임패드 입력, 치트 재현, 맵·Editor 검증 도구 실행과 연결 진단을 할 때 사용한다. 코드 수정·컴파일은 프로젝트 Hot Reload 지침을 따른다.
 ---
 
-# uplay 플레이 검증
+# UPlayground Unity MCP 검증
 
-정본: [설계](../../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md) · [작업 상태(검증 범위와 알려진 한계)](../../../docs/work-status/unity-mcp-uplay.md)
+UPlayground의 `uplay_*`를 우선 사용한다. [프로젝트 설계](../../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md)와 [작업 상태](../../../docs/work-status/unity-mcp-uplay.md)에서 지원 범위와 이전 검증 결과를 확인한다. 일반 MCP 호출, 컴파일·테스트, 연결 복구가 필요하면 [Editor 운영](references/editor.md)을 연다.
 
-## 확인이 안 된 부분과 주의 (2026-12-02)
+## 작업에 맞는 시작점
 
-- `uplay_map validate`는 대상 씬을 연 상태에서 실행해 보지 않았다. 처음 쓸 때 보고서를 확인하고 결과를 작업 상태 문서에 기록한다.
-- `verify`는 수량이 달라도 `OK`다. `expected`와 `actual`을 직접 대조한다.
-- 안내 팝업으로 일시정지돼도 `ready=true`일 수 있다. `paused`와 `ui`를 함께 보고, `{press:'Cancel', map:'UI'}`로 닫는다.
-- `load`는 성공을 확인하지 못했다. 슬롯 0은 빌드 목록에 없는 씬을 가리켜 실패했고 슬롯 1도 같은 상태로 추정한다. 불러올 수 있는 저장이 있는지 모르면 `start`를 쓴다.
+| 목적 | 첫 호출 |
+|---|---|
+| 현재 게임·씬 상태 또는 오류 확인 | `uplay_state snapshot`. 상세 UI·파티가 필요하면 `detailed: true` |
+| 맵 저작 경로·검증 선택 | `uplay_map inspect(profile)`. 프로필은 [map-profiles.json](../../../Tools/AgentMcp/map-profiles.json)에서 확인 |
+| 기존 Editor 검증 찾기 | `uplay_tool search(filter, limit)`. 열린 씬과 `runnable` 확인 |
+| 새 게임·가상 입력·치트 재현 | 아래 격리 Play 절차 |
 
-## Play에 들어가기 전
+## 격리 Play
 
-- `mcpforunity://editor/state`에서 Play·컴파일·테스트가 모두 유휴인지 확인한다.
-- 다른 작업이 같은 Editor를 쓰는 흔적(방금 바뀐 파일, 실행 중 테스트)이 있으면 진입하지 않는다. Play 한 번이 Editor를 몇 분 점유하고, Play 중 스크립트 변경은 컴파일을 걸어 세션을 멈춘다.
-- 코드·데이터 확인만으로 답할 수 있으면 Play를 켜지 않는다.
+1. 코드·데이터 조회로 답할 수 있으면 그 경로에서 끝낸다. Play가 필요하면 `mcpforunity://editor/state`에서 UPlayground 인스턴스, Play 전환·컴파일·에셋 갱신·테스트 유휴를 확인한다. `uplay_state snapshot`의 `dirtyScenes`와 `compileFailed`도 확인한다. 사용자나 다른 작업이 Editor를 쓰고 있으면 조회와 오프라인 검사를 진행한다.
+2. `uplay_session start(character)`로 타이틀과 같은 새 게임 경로를 실행한다. `load(slot)`은 저장 복사본에서 시작하며, 현재 빌드 씬에 연결된 슬롯을 확인했을 때 사용한다. 알려진 불러오기 사례와 한계는 작업 상태를 확인한다. `PENDING`이면 `status`로 이어가고 `READY` 뒤 실제 `mapId`, `player`, `paused`, `ui`를 확인한다. 안내 팝업이 목표 동작을 막고 있다면 `{ "press": "Cancel", "map": "UI" }`로 닫고 해제를 확인한다. 시작 지급을 검사할 때는 `verify`의 `expected`와 `actual`을 직접 비교한다.
+3. `uplay_input list_actions(filter)`로 필요한 게임패드 바인딩을 확인한다. `run(requestId, steps)`에 연속 입력과 `wait`·`until`을 묶고 `status`에서 같은 `runId`의 마지막 결과와 관찰값을 읽는다. 도중에 멈춰야 하면 현재 작업의 입력을 `cancel`한다. 치트가 필요한 재현은 `uplay_cheat list`로 명령과 인자를 확인한 뒤 격리 세션에서 `run(requestId, command, args)`를 실행한다. `args`는 객체로 보낸다.
+4. 확인 전 `snapshot`의 `logMark`를 기록하고, 필요한 시점에 `logs(since, limit)`나 입력 결과의 `logs`로 새 오류를 확인한다. 컴파일·리로드를 지나면 로그 기준점을 다시 잡는다. 화면이 필요하면 `capture`의 이미지 파일을 직접 연다. 게임 카메라 캡처에는 오버레이 UI가 빠진다.
+5. 이번 작업에서 시작한 세션은 성공·실패 모두 `stop`한다. `STOPPING` 뒤 Editor 상태에서 Play 종료와 전환 완료를 확인한다. `REUSED`는 기존 플레이의 위치·진행을 이어받으므로 현재 작업의 새 세션으로 취급하지 않는다. 저장은 uplay의 격리 경로를 사용한다. `PLAY_IN_USE`, `NO_OWNED_SESSION`, `NOT_OWNED`, `DIRTY_SCENES`가 반환되면 해당 상태를 보존하고 범용 Play·강제 저장·런타임 주입으로 우회하지 않는다.
 
-## 순서
+입력·치트 재시도에는 같은 내용과 같은 `requestId`를 쓴다. 응답이 끊기면 먼저 상태를 조회한다. 시작·종료는 `uplay_session status`, 입력은 `uplay_input status`에서 확인한다. 로딩이 진행 중이면 짧게 기다린 뒤 다시 조회한다. `walkTo`는 보조 경로 탐색이다. 치트·보조·주입 여부와 `ledger.canProveProgression`을 확인하고, 개입이 있었던 실행은 상태 재현 근거로 기록한다. 전투 손맛·길 찾기·화면 품질 등은 [사용자 테스트 지침](../../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md)을 따른다.
 
-1. `uplay_state` — 지금 상태를 먼저 본다.
-2. `uplay_session` `start`(character) 또는 `load`(slot). `PENDING`이면 충분히 기다린 뒤 `status`. 기본 시작 맵은 보통 1~4분 걸린다.
-3. 필요하면 `uplay_cheat`로 상황을 만든다. 이후 실행은 진행 검증 근거가 아니다.
-4. `uplay_input` `run` → `status`. 여러 단계를 한 번에 보내고 `wait`/`until`로 결과를 확인한다. 단계마다 호출하지 않는다.
-5. 화면 판단이 필요할 때만 `uplay_state` `capture` 후 이미지를 연다(오버레이 UI 제외).
-6. `uplay_session` `stop`. 확인이 끝나면 바로 종료한다.
+## 맵과 Editor 검증
 
-## 규칙
-
-- `uplay_input run`·`uplay_cheat run`에는 `requestId`를 넣는다. 응답이 끊기면 **같은** ID로 다시 보낸다.
-- `Timeout receiving Unity response`, `Connection closed…`는 로딩 중에 날 수 있다. 30초쯤 뒤 `status`로 확인한다.
-- `PLAY_IN_USE`, `NO_OWNED_SESSION`, `DIRTY_SCENES`는 우회하지 않는다. 사용자의 플레이·씬 변경을 보호하는 거부다.
-- `uplay_cheat`의 `args`는 객체로 보낸다. 클라이언트에 보이는 스키마가 배열이어도 서버는 배열을 거부할 수 있다.
-- `walkTo`는 경로를 도구가 정한다(`assisted`). 길 찾기·학습 경험의 근거로 쓰지 않는다. 전투 반응 타이밍·손맛 판정은 사용자 테스트로 남긴다.
-- 맵 작업은 `uplay_map inspect`가 알려주는 지침을 먼저 읽는다. `validate`는 `profile`을 받고 그 씬이 열려 있을 때만 실행한다. `uplay_tool`로 직접 실행하는 검증은 열린 씬을 검사하므로 씬을 먼저 확인한다.
-- 도구의 인자 형식을 바꾼 뒤에는 `/mcp` 재연결이 필요할 수 있다. MCP 서버가 처음 등록한 스키마를 유지하는 것을 관찰했다.
-- `uplay_tool`의 `INVOKED`는 통과가 아니다. 보고서 파일로 판정한다.
-- 같은 목적의 `execute_code`를 반복해서 쓰게 되면 uplay 도구 추가를 제안한다.
+1. 프로필을 모르면 `uplay_map inspect`를 인자 없이 호출해 `matched`와 `profiles`를 확인한다. `inspect(profile)`의 `readFirst`, `activeScene`, `isTargetSceneOpen`, `validators`를 읽는다. 대상 씬이 활성인 Edit Mode에서 `validate(profile, validator)`에 프로필이 반환한 검증기 ID를 전달한다. `plan`·`apply`는 미지원이므로 저작은 프로필의 파이프라인을 따른다.
+2. 맵 프로필 밖 검증은 `uplay_tool search`로 ID와 조건을 확인한 뒤 `run(id)`를 호출한다. 직접 실행하는 검증도 열린 씬을 대상으로 삼을 수 있으므로 씬 경로와 [허용 목록](../../../Tools/AgentMcp/tool-allowlist.json)의 실행 조건을 확인한다.
+3. `INVOKED`가 오면 `data.output`의 보고서가 이번 호출로 생성·갱신됐는지 확인하고 `data.logs`와 함께 판정한다. 대상 씬에서의 맵 `validate` 성공 경로는 [작업 상태](../../../docs/work-status/unity-mcp-uplay.md)에 첫 실행과 결과를 기록한다.

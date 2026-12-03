@@ -4,6 +4,13 @@
 - 코드: `Assets/02.Scripts/Tool/Editor/AgentMcp/` (MCP 어댑터는 하위 `Mcp/`), 공용 시작 순서 `Assets/02.Scripts/UI/Scene/NewGameStartFlow.cs`
 - 사용자 결정(2026-12-01): 설계 8절 권장안 4개를 채택했고 "끝까지 진행" 지시를 받아 0~4단계를 범위로 한다. 5단계는 사용 빈도 확인 뒤다.
 
+## 스킬 운영 개선 (2026-12-04)
+
+- 기존 [프로젝트 스킬](../../.claude/skills/uplayground-playtest/SKILL.md)에 목적별 첫 호출, 격리 Play의 진입·종료, 끊긴 응답 복구, 검사 보고서 판정을 반영했다. [Editor 운영](../../.claude/skills/uplayground-playtest/references/editor.md)에 인스턴스 확인·배치 결과·컴파일·테스트 작업 진단을 두었다. C# 변경의 적격성과 복구는 기존 Hot Reload 문서를 따른다.
+- 웹 조사 결과를 [패키지 manifest](../../Packages/manifest.json)의 CoplayDev v10.3.0과 현재 도구에 대조했다. Unity Technologies가 교체를 안내한 대상은 자체 `com.unity.ai.assistant`의 Editor 내 서버이며, 공개 문서는 GitHub에서 설치한 제3자 패키지를 영향 범위에서 제외한다. 이 저장소는 현행 CoplayDev 연결을 기준으로 삼았다. [Unity 안내](https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli) · [CoplayDev 저장소](https://github.com/CoplayDev/unity-mcp).
+- 현재 연결의 읽기 전용 확인은 통과했다. `project/info`는 저장소 경로와 Unity 6000.3.21f1, `editor/state`는 UPlayground에서 유휴 상태를 반환했다. `snapshot`은 RiverBasin4km, `session status`는 `NO_SESSION`, `map inspect`는 프로필과 열린 대상 씬, `tool search`는 실행 가능한 스토리 배치 검증을 반환했다. 장면 조회 2건을 묶은 배치는 두 결과가 성공했고, 병렬 요청의 실제 적용은 `false`였다. 현재 치트 인자 스키마는 객체로 노출됐다.
+- 하네스 자체 검사 43건과 변경 문서의 로컬 링크 21개가 통과했다. 스킬 머리말은 PowerShell로 검사했다. 현재 환경에서 Python 실행 경로를 사용할 수 없어 `quick_validate.py`는 미수행이다. Play·맵 `validate`·불러오기·컴파일·테스트 작업과 연결 실패 복구의 실제 실행은 미수행이다. 이전 작업의 실측과 한계는 아래 기록을 따른다.
+
 ## 단계 상태
 
 | 단계 | 상태 | 근거 |

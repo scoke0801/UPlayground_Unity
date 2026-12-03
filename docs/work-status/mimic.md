@@ -25,6 +25,8 @@ Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`�
 
 ### River Basin 4km 첫 동료 배치
 
+현재 배치는 [시작의 마을 동굴](river-basin-starter-cave.md)에 있다. 아래 좌표와 화면은 이전 길가 배치 검증 기록이다.
+
 현재 연출은 **엎드린 릴리 발견 → 플레이어가 살핌 → 릴리가 눈을 뜨고 팔로 상체를 일으킴 → 동행 대화 → 첫 동료 안내** 순이다. 기절 루프 끝에서 2초짜리 `Recover`를 시작한다. 몸을 일으킨 뒤에는 마지막 자세를 유지하고, 대화는 릴리의 위치에 둔 배우를 카메라 상대로 사용한다. [기절·회복 두 시점](evidence/mimic/Mimic_Lili_Recover_Unity.png) · [월드의 기절 자세](evidence/mimic/RiverBasin_Lili_Rescue_Prone.png)
 
 이번 수정본의 프리팹 연결 EditMode 검사는 1/1 통과했다(작업 ID `77a3c49a927d47fe89924bbe70a561c5`). 격리된 라온 새 게임에서 두 번째 상호작용으로 회복과 대화를 시작했다. 대화를 취소하고 미영입인 것을 확인한 뒤 다시 말을 걸었다. 네 줄을 끝까지 진행하니 로스터가 라온·릴리가 되고 첫 동료 안내가 한 번 표시됐다. 전투 승리는 테스트용 처치 명령으로 진행했다. 두 번째 격리 세션에서는 이 대화 네 줄의 시선 높이를 0.75m 낮춘 측면 투샷으로 확인했다. 첫 줄과 셋째 줄에서 이름판 위로 릴리 얼굴과 상체, 라온이 함께 보인다. [첫 대사](evidence/mimic/RiverBasin_Lili_Rescue_Dialogue.png) · [동행 요청](evidence/mimic/RiverBasin_Lili_Rescue_Dialogue_Join.png) · [합류 화면](evidence/mimic/RiverBasin_Lili_Rescue_Joined.png)

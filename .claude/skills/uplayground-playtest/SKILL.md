@@ -7,9 +7,11 @@ description: UPlayground를 Unity MCP의 uplay_* 도구로 실행·조작·확�
 
 정본: [설계](../../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md) · [작업 상태(검증 범위와 알려진 한계)](../../../docs/work-status/unity-mcp-uplay.md)
 
-## 아직 실행 확인이 안 된 부분 (2026-12-01)
+## 확인이 안 된 부분과 주의 (2026-12-02)
 
-- `uplay_cheat run`은 Play에서, `uplay_map validate`는 대상 씬을 연 상태에서 실행해 보지 않았다. 처음 쓸 때 반환 로그와 수량·보고서를 확인하고 결과를 작업 상태 문서에 기록한다.
+- `uplay_map validate`는 대상 씬을 연 상태에서 실행해 보지 않았다. 처음 쓸 때 보고서를 확인하고 결과를 작업 상태 문서에 기록한다.
+- `verify`는 수량이 달라도 `OK`다. `expected`와 `actual`을 직접 대조한다.
+- 안내 팝업으로 일시정지돼도 `ready=true`일 수 있다. `paused`와 `ui`를 함께 보고, `{press:'Cancel', map:'UI'}`로 닫는다.
 - `load`는 성공을 확인하지 못했다. 슬롯 0은 빌드 목록에 없는 씬을 가리켜 실패했고 슬롯 1도 같은 상태로 추정한다. 불러올 수 있는 저장이 있는지 모르면 `start`를 쓴다.
 
 ## Play에 들어가기 전
@@ -32,7 +34,7 @@ description: UPlayground를 Unity MCP의 uplay_* 도구로 실행·조작·확�
 - `uplay_input run`·`uplay_cheat run`에는 `requestId`를 넣는다. 응답이 끊기면 **같은** ID로 다시 보낸다.
 - `Timeout receiving Unity response`, `Connection closed…`는 로딩 중에 날 수 있다. 30초쯤 뒤 `status`로 확인한다.
 - `PLAY_IN_USE`, `NO_OWNED_SESSION`, `DIRTY_SCENES`는 우회하지 않는다. 사용자의 플레이·씬 변경을 보호하는 거부다.
-- `uplay_cheat`의 `args`는 객체다. 도구 스키마가 배열이면 `[{...}]`로 보낸다.
+- `uplay_cheat`의 `args`는 객체로 보낸다. 클라이언트에 보이는 스키마가 배열이어도 서버는 배열을 거부할 수 있다.
 - `walkTo`는 경로를 도구가 정한다(`assisted`). 길 찾기·학습 경험의 근거로 쓰지 않는다. 전투 반응 타이밍·손맛 판정은 사용자 테스트로 남긴다.
 - 맵 작업은 `uplay_map inspect`가 알려주는 지침을 먼저 읽는다. `validate`는 `profile`을 받고 그 씬이 열려 있을 때만 실행한다. `uplay_tool`로 직접 실행하는 검증은 열린 씬을 검사하므로 씬을 먼저 확인한다.
 - 도구의 인자 형식을 바꾼 뒤에는 `/mcp` 재연결이 필요할 수 있다. MCP 서버가 처음 등록한 스키마를 유지하는 것을 관찰했다.

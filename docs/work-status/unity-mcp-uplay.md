@@ -11,7 +11,7 @@
 | 0. 노출 확인 | 구현 반영·확인 | 아래 |
 | 1. `uplay_state`, `uplay_tool` | 구현 반영·확인 | 아래 |
 | 2. 진입 | 구현 반영·새 게임 확인. 불러오기 성공 경로 미검증 | 아래 |
-| 3. 조작·치트 | 입력 구현 반영·확인. **치트 실행, 이동 거리, Play에서의 requestId 재전달은 미수행** | 아래 |
+| 3. 조작·치트 | 입력·치트 구현 반영·확인(2026-12-02 추가 검증). 치트 일부 명령의 한계는 아래 | 아래 |
 | 4. 맵 | `uplay_map inspect` 구현 반영·확인. `validate`는 실행 확인 전. `plan`/`apply` 미지원 | 아래 |
 | 도입 문서 | 반영 | AGENTS.md 표, 코드 컨벤션, [uplayground-playtest 스킬](../../.claude/skills/uplayground-playtest/SKILL.md) |
 
@@ -53,7 +53,34 @@
 
 치트와 거리 측정을 모은 마지막 Play는 완료하지 못했다. 진입이 평소보다 크게 느렸고, 부팅 `Ready`·`Title` 씬에서 `isCompiling=true`가 이어졌다. 방금 감지된 외부 파일 변경과 같은 시기라 다른 작업의 스크립트 변경이 Play 중 컴파일을 건 것으로 판단한다. 재시도하지 않고 `stop`했다. 이때 `status`에 대기 이유가 없던 결함은 `blockers: compiling` 기록으로 고쳤다(실행 확인 전). 이후 다른 작업의 Play에는 격리 저장 경고가 없었고 실제 `saves/` 5개 파일은 그대로였다.
 
-- `uplay_cheat`의 `args`를 `object`로 바꿔 컴파일한 뒤에도 도구 스키마는 배열이었다. 서버가 처음 스키마를 유지하는 것으로 보여 객체와 객체 하나짜리 배열을 모두 받게 했다.
+- `uplay_cheat`의 `args`를 `object`로 바꾼 뒤 클라이언트에 보이는 스키마는 계속 배열이었다. 2026-12-02에는 서버가 `[{...}]`를 Unity에 전달하기 전에 객체가 아니라며 거부했다. 서버는 최신이고 클라이언트 쪽 도구 정보가 오래된 것이다. **객체로 보낸다.**
+
+### 추가 통합 검증 (2026-12-02, Editor 단독 사용)
+
+컴파일 뒤 `AgentMcpTests` 23/23 통과. `uplay_session start Raon`은 48.6초에 `READY`, 새 오류 0.
+
+| 항목 | 결과 |
+|---|---|
+| 이동 | 1.5초 입력으로 수평 8.1m |
+| 입력 `requestId` 재전달 | 같은 `runId` 반환, 다시 실행하지 않음 |
+| 시점 이동 | 카메라 yaw 0 → 101.8 |
+| `walkTo` | 7.8m 보행 후 도착, 원장 `usedAssist`, `canProveProgression=false` |
+| `cancel` | 2회 `CANCELLED`. 두 번째는 `GroundMove` 중이었고 이후 `Idle`로 멈춤 |
+| UI 입력 | `UI/Cancel`로 `UI_Popup_Guide`를 닫아 일시정지 해제 |
+| 치트 `requestId` 재전달 | 회복물약 5 → 7(9가 아님) |
+| 치트 성공 | `grantItem`, `setLevel`, `healParty`, `alwaysParry`, `resetSwapCooldowns`, `revealMap`, `skipToMinute`, `advanceMinutes`, `unlockCharacter`, `spawnActor`+`killNearby`(1마리), `acceptQuest`(수락 가능 목록의 퀘스트) |
+| 치트 거부 | 없는 `actorId`는 `UNKNOWN_ACTOR` |
+| 종료 | 가상 패드 0개, 입력 설정 기본값, 저장 위치 지정·시작 씬 복원, 해당 격리 폴더 삭제, `ProjectSettings` 변경 없음 |
+
+확인된 한계(미수정):
+
+- `verify`는 기대 수량과 달라도(5 대 7) `OK`를 반환한다. 호출한 쪽이 수치를 대조해야 한다.
+- `completeQuest`는 두 번 `CHEAT_FAILED`를 반환했고 로그가 없어 사유를 알 수 없다.
+- `UI_Popup_Guide`로 `paused=true`여도 `ready=true`다. 모달 중단 미구현과 같은 항목이다.
+- `travel CombatTestMap`은 훈련장 UI까지 전환됐으나 30초 뒤 `mapId`가 비고 플레이어 위치가 원점, 일시정지 상태였다. 이동 완료는 확인하지 못했고, 이 상태에서는 `mapId` 대기 사유 때문에 입력이 거부된다.
+- 틀린 `actorId` `Wolf`는 소환 가능 485건 중 후보를 하나도 알려주지 못했다.
+- 여전히 미수행: `compiling` 대기 표시와 불러오기 즉시 실패의 실행 확인, 대상 씬을 연 맵 `validate`, 불러오기 성공.
+- 격리 폴더 `output/AgentMcp/saves/20261201_235754_807`은 이 작업의 실행이 아니어서(생성 시각 기준 추정) 남겨 두었다.
 
 ## 4단계: 맵
 

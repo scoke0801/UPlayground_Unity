@@ -118,19 +118,6 @@ MonoBehaviour:
     monsterChaseDistance: 14
     monsterDefeatedFlag: rb_stone_bridge_leaf_3_defeated
     monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
-  - placementGuid: 5410bc8ba5afb3d8be8ebcf2dbc8f1d2
-    prefabId: RiverBasinStarterCave
-    sceneEntityGuid: e5da3ec93886194f3a0907a923e10b7e
-    sourceKind: 1
-    actorId:
-    prefab: {fileID: 100001, guid: 2274e7a464604b1fb3864889f399344d, type: 3}
-    itemCount: 1
-    position: {x: 2228, y: 41.35, z: 1080}
-    rotation: {x: 0, y: -0.5735764, z: 0, w: 0.819152}
-    scale: {x: 1, y: 1, z: 1}
-    initiallyActive: 1
-    spawnWhenNearby: 0
-    monsterChaseDistance: 0
   - placementGuid: 613867c3c3e6308fcf8363ef3f299693
     prefabId:
     sceneEntityGuid: e3ef66a476408c2fa9b4029590d4ee35
@@ -138,7 +125,7 @@ MonoBehaviour:
     actorId: ChildPlant_1
     prefab: {fileID: 0}
     itemCount: 1
-    position: {x: 2217.5770134, y: 41.39, z: 1080.6011236}
+    position: {x: 2133.577, y: 42.05992, z: 1133.6011}
     rotation: {x: 0, y: 0.819152, z: 0, w: 0.5735764}
     scale: {x: 1, y: 1, z: 1}
     initiallyActive: 1
@@ -151,7 +138,7 @@ MonoBehaviour:
     actorId: ChildPlant_2
     prefab: {fileID: 0}
     itemCount: 1
-    position: {x: 2216.8100564, y: 41.39, z: 1087.2653397}
+    position: {x: 2132.81, y: 42.05992, z: 1140.2654}
     rotation: {x: 0, y: 0.7660444, z: 0, w: 0.6427876}
     scale: {x: 1, y: 1, z: 1}
     initiallyActive: 1
@@ -164,7 +151,7 @@ MonoBehaviour:
     actorId: ChildPlant_3
     prefab: {fileID: 0}
     itemCount: 1
-    position: {x: 2212.0252254, y: 41.39, z: 1085.8143424}
+    position: {x: 2128.0251, y: 42.05992, z: 1138.8143}
     rotation: {x: 0, y: 0.8910065, z: 0, w: 0.4539905}
     scale: {x: 1, y: 1, z: 1}
     initiallyActive: 1
@@ -177,7 +164,7 @@ MonoBehaviour:
     actorId: Mimic
     prefab: {fileID: 0}
     itemCount: 1
-    position: {x: 2201.6505994, y: 41.39, z: 1105.5530641}
+    position: {x: 2117.6506, y: 42.05992, z: 1158.5531}
     rotation: {x: 0, y: 0.819152, z: 0, w: 0.5735764}
     scale: {x: 1, y: 1, z: 1}
     initiallyActive: 1
@@ -193,7 +180,7 @@ MonoBehaviour:
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
     itemCount: 1
-    position: {x: 2178.1962911, y: 41.39, z: 1098.1270676}
+    position: {x: 2094.1963, y: 42.05992, z: 1151.1271}
     rotation: {x: 0, y: 0.819152, z: 0, w: 0.5735764}
     scale: {x: 1, y: 1, z: 1}
     groupName:
@@ -223,10 +210,10 @@ MonoBehaviour:
       m_Extent: {x: 3, y: 0.10495, z: 0.7}
     recordIndices: 0300000004000000
   - bounds:
-      m_Center: {x: 2214.8011194, y: 41.39, z: 1083.9332316}
-      m_Extent: {x: 2.775894, y: 0, z: 3.3321081}
-    recordIndices: 060000000700000008000000
+      m_Center: {x: 2130.8008, y: 42.05992, z: 1136.9332}
+      m_Extent: {x: 2.7757568, y: 0, z: 3.3321533}
+    recordIndices: 050000000600000007000000
   - bounds:
-      m_Center: {x: 2201.6505994, y: 41.39, z: 1105.5530641}
+      m_Center: {x: 2117.6506, y: 42.05992, z: 1158.5531}
       m_Extent: {x: 0, y: 0, z: 0}
-    recordIndices: 09000000
+    recordIndices: 08000000

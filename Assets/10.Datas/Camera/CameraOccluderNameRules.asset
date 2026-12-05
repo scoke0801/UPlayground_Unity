@@ -13,6 +13,46 @@ MonoBehaviour:
   m_Name: CameraOccluderNameRules
   m_EditorClassIdentifier: UPlayGround.Camera::UPlayGround.Data.CameraOccluderNameRulesSO
   _rules:
+  - namePattern: StoneMazeWall_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 0
+    note: "석조 미궁 벽과 기단"
+  - namePattern: StoneMazeFloor_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 0
+    note: "석조 미궁 바닥과 접근판"
+  - namePattern: StoneMazeRoof_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 1
+    note: "석조 미궁 천장과 지붕"
+  - namePattern: StarterCaveBurialShell
+    isPrefix: 0
+    mode: 1
+    coversInterior: 1
+    note: "시작 땅굴 위 언덕 충돌"
+  - namePattern: InteriorR2_Ceiling_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 1
+    note: "시작 땅굴 안쪽 암반 천장"
+  - namePattern: StarterCaveExteriorWall_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 0
+    note: "시작 동굴 외벽과 문루 충돌"
+  - namePattern: StarterCaveRoof_
+    isPrefix: 1
+    mode: 0
+    coversInterior: 1
+    note: "시작 동굴 실내 천장 충돌"
+  - namePattern: StarterCaveExteriorRoof_
+    isPrefix: 1
+    mode: 0
+    coversInterior: 1
+    note: "시작 동굴 외부 박공 지붕 충돌"
   - namePattern: CitadelGeneralStore
     isPrefix: 0
     mode: 0

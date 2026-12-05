@@ -15,8 +15,11 @@ namespace UPlayGround.Gameplay.Encounter
         [SerializeField] private RewardData _reward;
         [SerializeField] private GameObject _closedVisual;
         [SerializeField] private GameObject _openedVisual;
+        [SerializeField] private GameObject _rewardDisplay;
+        [SerializeField, Min(0f)] private float _rewardRevealSeconds;
 
         private IGlobalFlagService _flags;
+        private Coroutine _rewardReveal;
         private bool _claiming;
 
         private System.Collections.IEnumerator Start()
@@ -26,6 +29,16 @@ namespace UPlayGround.Gameplay.Encounter
             RestoreVisual();
         }
 
+        private void OnEnable()
+        {
+            if (_flags != null) RestoreVisual();
+        }
+
+        private void OnDisable()
+        {
+            StopRewardReveal();
+        }
+
         private void OnDestroy()
         {
             if (_flags != null) _flags.OnFlagsReloaded -= RestoreVisual;
@@ -33,9 +46,26 @@ namespace UPlayGround.Gameplay.Encounter
 
         private void RestoreVisual()
         {
+            StopRewardReveal();
             bool opened = _flags.GetFlag(_openedFlag);
             _closedVisual.SetActive(!opened);
             _openedVisual.SetActive(opened);
+            if (_rewardDisplay != null)
+                _rewardDisplay.SetActive(opened && !_flags.GetFlag(_rewardClaimedFlag));
+        }
+
+        private void StopRewardReveal()
+        {
+            if (_rewardReveal == null) return;
+            StopCoroutine(_rewardReveal);
+            _rewardReveal = null;
+        }
+
+        private System.Collections.IEnumerator HideRewardAfterReveal()
+        {
+            yield return new WaitForSeconds(_rewardRevealSeconds);
+            _rewardReveal = null;
+            _rewardDisplay.SetActive(false);
         }
 
         public bool CanInteract() => isActiveAndEnabled && _flags != null && !_claiming
@@ -52,7 +82,16 @@ namespace UPlayGround.Gameplay.Encounter
                 _flags.SetFlag(_openedFlag, true);
                 RestoreVisual();
                 if (Svc.Reward?.TryGrant(_reward, RewardGrantTarget.BattleParty) == RewardGrantResult.Success)
+                {
                     _flags.SetFlag(_rewardClaimedFlag, true);
+                    if (_rewardDisplay != null)
+                    {
+                        if (isActiveAndEnabled && _rewardRevealSeconds > 0f)
+                            _rewardReveal = StartCoroutine(HideRewardAfterReveal());
+                        else
+                            _rewardDisplay.SetActive(false);
+                    }
+                }
             }
             finally
             {

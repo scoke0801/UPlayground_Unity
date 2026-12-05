@@ -1,0 +1,23 @@
+{
+  "success": true,
+  "message": "Code executed successfully.",
+  "data": {
+    "result": {
+      "roofMeshLinked": true,
+      "groundAtOuterWalls": [
+        -2.740219,
+        -0.395721436
+      ],
+      "floorGuid": "d89806f2a2905224a8fdcbdfe44a7441",
+      "arch": "Center: (2229.51, 47.59, 1079.45), Extents: (2.09, 1.77, 3.42)",
+      "wallCount": 53,
+      "portalBoxes": 4,
+      "roofBounds": "Center: (0.00, 9.21, 30.00), Extents: (18.99, 1.80, 30.00)",
+      "badMaterialSlots": 0,
+      "missingScripts": 0,
+      "potions": 3,
+      "rampFloorOverlap": 0.234364346
+    },
+    "compiler": "codedom"
+  }
+}

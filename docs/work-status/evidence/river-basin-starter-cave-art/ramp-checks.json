@@ -1,0 +1,18 @@
+{
+  "success": true,
+  "message": "Code executed successfully.",
+  "data": {
+    "result": {
+      "sampleCount": 153,
+      "exposedUnderDeck": 126,
+      "airGaps": 0,
+      "surfaceIntrusions": 0,
+      "material": "MAT_Vault_BasaltPlinth",
+      "colliderEnabled": true,
+      "navFloorCount": 17,
+      "walkWidth": 4.500001,
+      "worldPosition": "(2228.00, 41.35, 1080.00)"
+    },
+    "compiler": "codedom"
+  }
+}

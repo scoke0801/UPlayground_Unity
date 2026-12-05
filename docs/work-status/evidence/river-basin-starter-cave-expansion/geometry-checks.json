@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "message": "Code executed successfully.",
+  "data": {
+    "result": {
+      "caveClear": 123,
+      "caveBlocked": 0,
+      "caveBlockers": [],
+      "rampGroundIntrusion": 0,
+      "buriedFloorCells": 16,
+      "caveFloorCells": 16,
+      "treesStillBelowHill": 0,
+      "floorCells": 45,
+      "edges": 49,
+      "samples": 552,
+      "missingGround": 0,
+      "blockers": 0,
+      "failures": [],
+      "chestFlag": "river_basin.stone_maze.chest_opened",
+      "chestVisual": true,
+      "materialsMissing": 0
+    },
+    "compiler": "codedom"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "source_counts": [
+    53,
+    16,
+    16
+  ],
+  "wall_setback": [
+    -0.051213285247730785,
+    0.69
+  ],
+  "ceiling_range": [
+    3.18,
+    6.027661176822133
+  ],
+  "floor_range": [
+    -0.01625875052203803,
+    0.09855804721879254
+  ],
+  "walkable_floor_range": [
+    -0.01625875052203803,
+    0.017453378749013444
+  ],
+  "sections": [
+    {
+      "x": 0,
+      "z": 2.5,
+      "eye_wall_span": 3.573,
+      "ceiling": 4.763
+    },
+    {
+      "x": 0,
+      "z": 8,
+      "eye_wall_span": 14.257,
+      "ceiling": 5.669
+    },
+    {
+      "x": 0,
+      "z": 17,
+      "eye_wall_span": 13.895,
+      "ceiling": 5.033
+    },
+    {
+      "x": 0,
+      "z": 22,
+      "eye_wall_span": 24.443,
+      "ceiling": 4.069
+    },
+    {
+      "x": -15,
+      "z": 32.5,
+      "eye_wall_span": 4.177,
+      "ceiling": 4.342
+    },
+    {
+      "x": 15,
+      "z": 32.5,
+      "eye_wall_span": 3.828,
+      "ceiling": 3.844
+    },
+    {
+      "x": 0,
+      "z": 37.4,
+      "eye_wall_span": 4.295,
+      "ceiling": 4.735
+    },
+    {
+      "x": 0,
+      "z": 47.5,
+      "eye_wall_span": 24.399,
+      "ceiling": 4.557
+    },
+    {
+      "x": 0,
+      "z": 52.5,
+      "eye_wall_span": 24.253,
+      "ceiling": 4.914
+    },
+    {
+      "x": 0,
+      "z": 57.5,
+      "eye_wall_span": 13.813,
+      "ceiling": 4.581
+    }
+  ],
+  "triangles": {
+    "InteriorR2_Wall_Entry": 10920,
+    "InteriorR2_Wall_SideGalleries": 19656,
+    "InteriorR2_Wall_GateApproach": 8736,
+    "InteriorR2_Wall_GreatChamber": 18564,
+    "InteriorR2_Ceiling_Entry": 4500,
+    "InteriorR2_Ceiling_GateApproach": 3600,
+    "InteriorR2_Ceiling_SideGalleries": 2700,
+    "InteriorR2_Ceiling_GreatChamber": 7200,
+    "InteriorR2_Floor_Entry": 1280,
+    "InteriorR2_Floor_GateApproach": 1024,
+    "InteriorR2_Floor_SideGalleries": 768,
+    "InteriorR2_Floor_GreatChamber": 2048
+  },
+  "hill_cover": {
+    "vertices": 40604,
+    "outside": 0,
+    "minimum": 1.8641014099121094
+  }
+}

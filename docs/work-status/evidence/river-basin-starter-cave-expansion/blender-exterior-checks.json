@@ -1,0 +1,36 @@
+{
+  "BurialR2_Hillside": {
+    "samples": 3430,
+    "min": [
+      0.4326667785644531,
+      "StarterCaveRoof_10_-2",
+      -4.408333333333334,
+      55.075
+    ],
+    "negative": 0
+  },
+  "COL_BurialR2_Hillside": {
+    "samples": 3430,
+    "min": [
+      0.43383026123046875,
+      "StarterCaveRoof_10_-2",
+      -4.408333333333334,
+      55.075
+    ],
+    "negative": 0
+  },
+  "triangles": {
+    "BurialR2_Hillside": 15128,
+    "COL_BurialR2_Hillside": 6144,
+    "BurialR2_WeatheredBedrock": 1248,
+    "BurialR2_TunnelLining": 936
+  },
+  "passage_width_3_45m": {
+    "ceiling_hits": 368,
+    "lowest": [
+      3.2677853107452393,
+      -1.725,
+      1.5
+    ]
+  }
+}

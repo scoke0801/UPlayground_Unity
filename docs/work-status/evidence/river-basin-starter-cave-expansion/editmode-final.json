@@ -1,0 +1,46 @@
+{
+  "result": {
+    "success": true,
+    "message": "Test job status retrieved.",
+    "error": null,
+    "data": {
+      "job_id": "1bb0f05c43b9414489b0a1689088ec30",
+      "status": "succeeded",
+      "mode": "EditMode",
+      "started_unix_ms": 1796312338896,
+      "finished_unix_ms": 1796312362821,
+      "last_update_unix_ms": 1796312362821,
+      "progress": {
+        "completed": 14,
+        "total": 14,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "UPlayGround.Content.Tests.RiverBasinMimicRescueTests.입구_경사로가_동굴_바닥과_겹쳐_틈이_없다",
+        "last_finished_unix_ms": 1796312362292,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "run_in_background": true,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "EditMode",
+        "summary": {
+          "total": 14,
+          "passed": 14,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 13.0833633,
+          "resultState": "Passed"
+        },
+        "results": []
+      }
+    },
+    "hint": null
+  }
+}

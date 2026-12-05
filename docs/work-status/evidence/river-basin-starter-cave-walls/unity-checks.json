@@ -1,0 +1,39 @@
+{
+  "collisionAndTransforms": {
+    "success": true,
+    "message": "Code executed successfully.",
+    "data": {
+      "result": {
+        "scene": "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity",
+        "cave": "(2144.0000, 42.0199, 1133.0000)",
+        "dirty": true,
+        "enabledNewWalls": 5,
+        "oldDisabled": 5,
+        "preservedSurfaces": 9,
+        "meshesInScope": 5,
+        "colliders": 103,
+        "roofColliders": 4,
+        "blockedEntry": 0,
+        "missingMaterials": 0,
+        "keyTransforms": [
+          {
+            "path": "Walkable/EntranceRamp",
+            "p": "(2150.0940, 40.4095, 1130.7820)",
+            "q": "(-0.0873, -0.5703, -0.0611, 0.8145)"
+          },
+          {
+            "path": "TwoSealPortcullis",
+            "p": "(2108.8550, 42.0199, 1145.7920)",
+            "q": "(0.0000, -0.5736, 0.0000, 0.8192)"
+          },
+          {
+            "path": "TreasureChest",
+            "p": "(2107.3900, 42.0199, 1130.3620)",
+            "q": "(0.0000, 0.8192, 0.0000, 0.5736)"
+          }
+        ]
+      },
+      "compiler": "codedom"
+    }
+  }
+}

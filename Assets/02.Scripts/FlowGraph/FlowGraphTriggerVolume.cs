@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UPlayGround.Data.EnumType;
@@ -54,7 +55,15 @@ namespace UPlayGround.FlowGraph
         [Tooltip("0(None)이면 필터 없음. 지정 시 IWorldActor.ActorType과 겹치는 대상만 발화.")]
         [SerializeField] private ActorType _actorFilter = ActorType.Player;
 
+        [Tooltip("켜면 플레이어 위치를 주기적으로 확인해 진입·이탈을 발화합니다. "
+            + "KCC 플레이어는 물리 진입 콜백이 오지 않으므로 걸어서 닿는 도착 지점에 사용합니다.")]
+        [SerializeField] private bool _tracksPlayerPosition;
+
+        private const float PlayerPollSeconds = 0.25f;
+        private static readonly WaitForSeconds s_playerPollWait = new(PlayerPollSeconds);
+
         private readonly HashSet<Collider> _overlappingColliders = new();
+        private bool _isPlayerInside;
         private bool _isRoutingEnabled = true;
 
         /// <summary>같은 러너의 대기 노드가 맵별 저작 볼륨을 찾는 안정 ID.</summary>
@@ -73,16 +82,41 @@ namespace UPlayGround.FlowGraph
                 _volumeCollider.isTrigger = true;
         }
 
+        private void OnEnable()
+        {
+            if (_tracksPlayerPosition && Application.isPlaying)
+                StartCoroutine(TrackPlayerPosition());
+        }
+
         private void OnDisable()
         {
             _overlappingColliders.Clear();
+            _isPlayerInside = false;
+        }
+
+        // 발화에 실패하면(러너 준비 전, 대화 중) 안쪽에 있는 동안 다시 시도한다.
+        private IEnumerator TrackPlayerPosition()
+        {
+            while (true)
+            {
+                IWorldActor player = Svc.ActorQuery?.Player;
+                bool isInside = player != null && ContainsActor(player);
+                if (isInside && !_isPlayerInside && Svc.Dialogue?.IsDialogueActive != true)
+                    _isPlayerInside = TryRouteActor(player, out _);
+                else if (!isInside && _isPlayerInside)
+                {
+                    _isPlayerInside = false;
+                    if (player != null) TryRouteActor(player, out _, FlowVolumePhase.Exit);
+                }
+                yield return s_playerPollWait;
+            }
         }
 
         private void OnTriggerEnter(Collider other)
         {
             if (other == null || !_overlappingColliders.Add(other))
                 return;
-            if (_suppressPhysicsRouting || !_isRoutingEnabled)
+            if (_suppressPhysicsRouting || _tracksPlayerPosition || !_isRoutingEnabled)
                 return;
 
             Route(other, FlowVolumePhase.Enter);
@@ -92,7 +126,7 @@ namespace UPlayGround.FlowGraph
         {
             if (other == null || !_overlappingColliders.Remove(other))
                 return;
-            if (_suppressPhysicsRouting || !_isRoutingEnabled)
+            if (_suppressPhysicsRouting || _tracksPlayerPosition || !_isRoutingEnabled)
                 return;
 
             Route(other, FlowVolumePhase.Exit);

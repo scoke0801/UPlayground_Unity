@@ -68,7 +68,7 @@ MonoBehaviour:
   autoAdvanceDuration: 0
   textPresentation: 0
   nextNodeId: 
-  trueNextNodeId: chief_visit_check
+  trueNextNodeId: parcel_completed
   falseNextNodeId: offer
   choices: []
   condition: {fileID: -357352342669930520}
@@ -123,7 +123,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uC544\uB9B0"
-  dialogueText: "\uC2DD \uB05D\uB098\uACE0 \uD558\uB8E8\uB294 \uB354 \uC788\uB2E4 \uAC08 \uC904 \uC54C\uC558\uB294\uB370. \uBC8C\uC368 \uC9D0 \uB2E4 \uCC59\uACBC\uC5B4?"
+  dialogueText: "식 끝나고 하루는 더 있다 갈 줄 알았는데. 원숭이는 네가 데려갈 거지?"
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -213,6 +213,15 @@ MonoBehaviour:
   - {fileID: -5390746752822225816}
   - {fileID: 84200111}
   - {fileID: 84200112}
+  - {fileID: 94121011}
+  - {fileID: 94121012}
+  - {fileID: 94121013}
+  - {fileID: 94121014}
+  - {fileID: 94121015}
+  - {fileID: 94121016}
+  - {fileID: 94121017}
+  - {fileID: 94121018}
+  - {fileID: 94121019}
   silentParticipantSpeakerIds: []
 --- !u!114 &3759617328827442105
 MonoBehaviour:
@@ -508,3 +517,277 @@ MonoBehaviour:
   focusDelaySeconds: 0
   focusShotType: 0
   editorPosition: {x: 830, y: -180}
+--- !u!114 &94121011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_completed
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_completed
+  nodeType: 2
+  channel: 0
+  trueNextNodeId: chief_visit_check
+  falseNextNodeId: parcel_active
+  choices: []
+  condition: {fileID: 94121101}
+  eventActions: []
+  editorPosition: {x: 1400, y: 220}
+--- !u!114 &94121012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_active
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_active
+  nodeType: 2
+  channel: 0
+  trueNextNodeId: parcel_have
+  falseNextNodeId: parcel_offer
+  choices: []
+  condition: {fileID: 94121102}
+  eventActions: []
+  editorPosition: {x: 1580, y: 220}
+--- !u!114 &94121013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_have
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_have
+  nodeType: 2
+  channel: 0
+  trueNextNodeId: parcel_thanks
+  falseNextNodeId: parcel_reminder
+  choices: []
+  condition: {fileID: 94121103}
+  eventActions: []
+  editorPosition: {x: 1760, y: 220}
+--- !u!114 &94121014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_offer
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_offer
+  nodeType: 0
+  channel: 0
+  speakerId: 아린
+  dialogueText: "잠깐. 우물 뒤 마당에 내 꾸러미가 떨어졌어. 지나가다 보이면 좀 가져다줄래?"
+  typingSpeed: 0.04
+  nextNodeId: parcel_choice
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 1940, y: 220}
+--- !u!114 &94121015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_choice
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_choice
+  nodeType: 1
+  channel: 0
+  choices:
+  - choiceText: "찾아볼게."
+    nextNodeId: parcel_accept
+    displayCondition: {fileID: 0}
+    isGreyedOut: 0
+  - choiceText: "지금은 가 볼게."
+    nextNodeId: chief_visit_check
+    displayCondition: {fileID: 0}
+    isGreyedOut: 0
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 2120, y: 220}
+--- !u!114 &94121016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_accept
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_accept
+  nodeType: 3
+  channel: 0
+  nextNodeId: bye
+  choices: []
+  condition: {fileID: 0}
+  eventActions:
+  - {fileID: 94121104}
+  editorPosition: {x: 2300, y: 220}
+--- !u!114 &94121017
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_reminder
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_reminder
+  nodeType: 0
+  channel: 0
+  speakerId: 아린
+  dialogueText: "우물 뒤쪽이야. 원숭이가 쉬고 있으면 불러 봐. 손으로 집어 와도 되고."
+  typingSpeed: 0.04
+  nextNodeId: chief_visit_check
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 2480, y: 220}
+--- !u!114 &94121018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_thanks
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_thanks
+  nodeType: 0
+  channel: 0
+  speakerId: 아린
+  dialogueText: "찾았네. 덕분에 다시 싸지 않아도 되겠다. 고마워."
+  typingSpeed: 0.04
+  nextNodeId: parcel_turn_in
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 2660, y: 220}
+--- !u!114 &94121019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: parcel_turn_in
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: parcel_turn_in
+  nodeType: 3
+  channel: 0
+  nextNodeId: bye
+  choices: []
+  condition: {fileID: 0}
+  eventActions:
+  - {fileID: 94121105}
+  editorPosition: {x: 2840, y: 220}
+--- !u!114 &94121101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff6fddf0268a974d89c5668a5ba70ce, type: 3}
+  m_Name: ParcelQuest_3
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.QuestStatusDialogueConditionSO
+  _quest: {fileID: 11400000, guid: 924d761feb6c492ba49ebb423f81155d, type: 2}
+  _expectedStatus: 3
+--- !u!114 &94121102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff6fddf0268a974d89c5668a5ba70ce, type: 3}
+  m_Name: ParcelQuest_2
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.QuestStatusDialogueConditionSO
+  _quest: {fileID: 11400000, guid: 924d761feb6c492ba49ebb423f81155d, type: 2}
+  _expectedStatus: 2
+--- !u!114 &94121103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7230d833de364c6bbcc2afdeac3ee613, type: 3}
+  m_Name: HaveVillageParcel
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.InventoryItemConditionSO
+  _itemId: 250003
+  _requiredCount: 1
+  _expectedHasEnough: 1
+--- !u!114 &94121104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a470e7daae54ef2b4a3155d97420c4d, type: 3}
+  m_Name: StartVillageParcel
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.StartQuestDialogueActionSO
+  _questId: quest_sub_river_basin_pet_parcel
+  _trackOnAccept: 1
+--- !u!114 &94121105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af62d8776914360b92776358ffcf25d, type: 3}
+  m_Name: ReturnVillageParcel
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.TurnInQuestItemsDialogueActionSO
+  _requiredItems:
+  - itemId: 250003
+    count: 1
+  _storyEventId: rb_pet_returned

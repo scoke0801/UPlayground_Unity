@@ -278,6 +278,9 @@ namespace UPlayGround.Editor.Authoring
 
             AddProperty(card, $"{path}.markerLocationId", "마커 위치 ID");
             AddProperty(card, $"{path}.markerIntent", "마커 성격");
+            AddProperty(card, $"{path}.satisfiedByFact", "이미 성립하면 달성");
+            AddProperty(card, $"{path}.factArgument", "상태 대상");
+            AddProperty(card, $"{path}.supersededByObjectiveIds", "대체 달성 목표 ID");
 
             var conditionalFields = new VisualElement();
             card.Add(conditionalFields);
@@ -382,6 +385,9 @@ namespace UPlayGround.Editor.Authoring
             SerializedProperty revealConditions = element.FindPropertyRelative("revealAfterObjectiveIds");
             if (revealConditions != null && revealConditions.isArray)
                 revealConditions.ClearArray();
+            element.FindPropertyRelative("satisfiedByFact").intValue = 0;
+            element.FindPropertyRelative("factArgument").stringValue = string.Empty;
+            element.FindPropertyRelative("supersededByObjectiveIds").ClearArray();
         }
 
         private void BuildRewardSection(

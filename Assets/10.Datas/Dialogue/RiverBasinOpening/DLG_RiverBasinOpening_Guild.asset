@@ -89,6 +89,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -136,7 +137,7 @@ MonoBehaviour:
   autoAdvanceDuration: 0
   textPresentation: 0
   nextNodeId: 
-  trueNextNodeId: offer_report
+  trueNextNodeId: companion
   falseNextNodeId: still_alive
   choices: []
   condition: {fileID: 6659845326694525331}
@@ -170,11 +171,25 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
   focusShotType: 0
   editorPosition: {x: 550, y: 0}
+--- !u!114 &-4745202729443581449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0906b13249e2d1a4db0654c8fc6a7487, type: 3}
+  m_Name: Grant_Glider
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.GrantGliderIfNoneDialogueActionSO
+  _glider: {fileID: 11400000, guid: e13cbae646835a8418a3a996aff745ff, type: 2}
 --- !u!114 &-3888256903578625226
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -191,7 +206,9 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uADF8\uB54C \uD070\uAE38\uC744 \uC5F4\uC5B4 \uC8FC\uC2E0 \uBD84\uC774\uC8E0? \uC218\uB808\uAC00 \uC81C\uC2DC\uAC04\uC5D0 \uB4E4\uC5B4\uC640\uC11C \uD55C\uC228 \uB3CC\uB838\uC5B4\uC694."
+  dialogueText: "\uADF8\uB54C \uD070\uAE38\uC744 \uC5F4\uC5B4 \uC8FC\uC2E0 \uBD84\uC774\uC8E0?
+    \uC218\uB808\uAC00 \uC81C\uC2DC\uAC04\uC5D0 \uB4E4\uC5B4\uC640\uC11C \uD55C\uC228
+    \uB3CC\uB838\uC5B4\uC694."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -236,6 +253,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -286,6 +304,19 @@ MonoBehaviour:
   merchantCatalog: {fileID: 0}
   questMarkerLocationId: rb_opening_guild
   bumpProfile: {fileID: 11400000, guid: 0c6bb3050b943814ead86a4216ca6fdf, type: 2}
+--- !u!114 &-1773390648486386162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efd64280b8ac8c342b2ba7c21fafdcf5, type: 3}
+  m_Name: "companion_\uD569\uB958"
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.CompanionUnlockedConditionSO
+  _companion: 11
 --- !u!114 &-1425615677968991820
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -302,7 +333,9 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uB3CC\uB2F4 \uB108\uBA38 \uCCAB \uAD7D\uC774 \uB9D0\uC500\uC774\uB77C\uBA74, \uCC98\uB9AC\uD558\uACE0 \uB098\uC11C \uB3CC\uC544\uC640 \uC8FC\uC138\uC694. \uADF8\uB54C \uC7A5\uD130\uC5D0 \uC54C\uB9B4\uAC8C\uC694."
+  dialogueText: "\uB3CC\uB2F4 \uB108\uBA38 \uCCAB \uAD7D\uC774 \uB9D0\uC500\uC774\uB77C\uBA74,
+    \uCC98\uB9AC\uD558\uACE0 \uB098\uC11C \uB3CC\uC544\uC640 \uC8FC\uC138\uC694.
+    \uADF8\uB54C \uC7A5\uD130\uC5D0 \uC54C\uB9B4\uAC8C\uC694."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -347,11 +380,82 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
   focusShotType: 0
   editorPosition: {x: 0, y: 210}
+--- !u!114 &-802108858507591042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: need_companion
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: need_companion
+  nodeType: 0
+  channel: 0
+  speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
+  dialogueText: "\uC624\uB2E4\uAC00 \uB3D9\uAD74 \uCABD\uC5D0\uC11C \uC0B4\uB824
+    \uB2EC\uB77C\uB294 \uC18C\uB9AC \uBABB \uB4E4\uC5C8\uC5B4\uC694? \uC544\uAE4C\uBD80\uD130
+    \uC2E0\uACBD\uC774 \uC4F0\uC5EC\uC11C\uC694. \uADF8\uCABD \uBA3C\uC800 \uBD10
+    \uC8FC\uBA74 \uC88B\uACA0\uC5B4\uC694."
+  portrait: {fileID: 0}
+  expressionMode: 0
+  expression: 0
+  applyExpressionToForeground: 0
+  suppressFaceLook: 0
+  suppressFaceBlink: 0
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  textPresentation: 0
+  nextNodeId: bye
+  trueNextNodeId: 
+  falseNextNodeId: 
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  stageBeat:
+    enabled: 0
+    actorSpeakerId: 
+    targetSpeakerId: 
+    useInitialTargetPose: 0
+    localOffset: {x: 0, y: 0, z: 0}
+    move: 0
+    faceMovement: 1
+    holdSeconds: 1
+    speedMultiplier: 0.35
+    stopDistance: 0.2
+    timeoutSeconds: 5
+    timeoutPolicy: 0
+  stageMotion: {fileID: 0}
+  stagePropPrefab: {fileID: 0}
+  stagePropBone: 18
+  stagePropLocalPosition: {x: 0, y: 0, z: 0}
+  stagePropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  stagePropLocalScale: {x: 1, y: 1, z: 1}
+  speakerMotionId: 
+  speakerMotionCategory: 0
+  listenerMotionId: 
+  listenerMotionCategory: 0
+  cameraRecording: {fileID: 0}
+  shotType: 0
+  shotTransition: 0
+  listenerSpeakerId: 
+  reactionSpeakerId: 
+  shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
+  focusSpeakerId: 
+  focusHoldSeconds: 0
+  focusDelaySeconds: 0
+  focusShotType: 0
+  editorPosition: {x: 0, y: 430}
 --- !u!114 &-291936248929959981
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,6 +517,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -434,7 +539,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB2F9\uC2E0"
-  dialogueText: "\uB9C8\uC744 \uACBD\uBE44\uAC00 \uC804\uD574 \uB2EC\uB7AC\uC5B4\uC694. \uB3CC\uB2F4 \uB108\uBA38 \uCCAB \uAD7D\uC774\uC5D0 \uC788\uB358 \uC138 \uB9C8\uB9AC, \uC81C\uAC00 \uB2E4 \uC7A1\uC558\uC5B4\uC694."
+  dialogueText: "마을 경비가 전해 달랬어요. 첫 굽이에 있던 놈들은 다 잡았어요. 아, 오는 길에 릴리도 만났어요. 이제 같이 다녀요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -479,6 +584,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -512,7 +618,76 @@ MonoBehaviour:
   - {fileID: -3888256903578625226}
   - {fileID: 8174387068240204282}
   - {fileID: -291936248929959981}
+  - {fileID: 720903370959544122}
+  - {fileID: -802108858507591042}
   silentParticipantSpeakerIds: []
+--- !u!114 &720903370959544122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: companion
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: companion
+  nodeType: 2
+  channel: 0
+  speakerId: 
+  dialogueText: 
+  portrait: {fileID: 0}
+  expressionMode: 0
+  expression: 0
+  applyExpressionToForeground: 0
+  suppressFaceLook: 0
+  suppressFaceBlink: 0
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  textPresentation: 0
+  nextNodeId: 
+  trueNextNodeId: offer_report
+  falseNextNodeId: need_companion
+  choices: []
+  condition: {fileID: -1773390648486386162}
+  eventActions: []
+  stageBeat:
+    enabled: 0
+    actorSpeakerId: 
+    targetSpeakerId: 
+    useInitialTargetPose: 0
+    localOffset: {x: 0, y: 0, z: 0}
+    move: 0
+    faceMovement: 1
+    holdSeconds: 1
+    speedMultiplier: 0.35
+    stopDistance: 0.2
+    timeoutSeconds: 5
+    timeoutPolicy: 0
+  stageMotion: {fileID: 0}
+  stagePropPrefab: {fileID: 0}
+  stagePropBone: 18
+  stagePropLocalPosition: {x: 0, y: 0, z: 0}
+  stagePropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  stagePropLocalScale: {x: 1, y: 1, z: 1}
+  speakerMotionId: 
+  speakerMotionCategory: 0
+  listenerMotionId: 
+  listenerMotionCategory: 0
+  cameraRecording: {fileID: 0}
+  shotType: 0
+  shotTransition: 0
+  listenerSpeakerId: 
+  reactionSpeakerId: 
+  shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
+  focusSpeakerId: 
+  focusHoldSeconds: 0
+  focusDelaySeconds: 0
+  focusShotType: 0
+  editorPosition: {x: 550, y: 160}
 --- !u!114 &1154969901412622858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -529,7 +704,8 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uB9C8\uC744 \uCABD\uC5D0\uC11C \uC624\uC168\uC5B4\uC694? \uD070\uAE38\uC740 \uC774\uC81C \uC9C0\uB098\uAC08 \uC218 \uC788\uB098\uC694?"
+  dialogueText: "\uB9C8\uC744 \uCABD\uC5D0\uC11C \uC624\uC168\uC5B4\uC694? \uD070\uAE38\uC740
+    \uC774\uC81C \uC9C0\uB098\uAC08 \uC218 \uC788\uB098\uC694?"
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -574,6 +750,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -595,7 +772,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uADF8\uB7FC \uC218\uB808\uB97C \uB2E4\uC2DC \uBCF4\uB0B4\uB3C4 \uB418\uACA0\uB124\uC694. \uC7A5\uD130\uC5D0 \uBC14\uB85C \uC54C\uB824 \uB458\uAC8C\uC694."
+  dialogueText: "그럼 두 분 이름으로 적어 둘게요. 이 신발은 필요한 분이 신어요. 장터에선 수레 지켜 줄 사람을 찾고, 아래 들 물길지기는 수위 잴 일손이 필요하대요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -640,6 +817,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -702,7 +880,9 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uD070\uAE38 \uC0AC\uC815\uC740 \uC2DC\uC791\uC758 \uB9C8\uC744 \uBD81\uC11C \uCD9C\uAD6C \uACBD\uBE44\uAC00 \uC81C\uC77C \uC798 \uC54C\uC544\uC694. \uBA3C\uC800 \uADF8\uCABD\uC5D0 \uB4E4\uB7EC \uBCF4\uC138\uC694."
+  dialogueText: "\uD070\uAE38 \uC0AC\uC815\uC740 \uC2DC\uC791\uC758 \uB9C8\uC744
+    \uBD81\uC11C \uCD9C\uAD6C \uACBD\uBE44\uAC00 \uC81C\uC77C \uC798 \uC54C\uC544\uC694.
+    \uBA3C\uC800 \uADF8\uCABD\uC5D0 \uB4E4\uB7EC \uBCF4\uC138\uC694."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -747,6 +927,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -813,6 +994,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -864,6 +1046,7 @@ MonoBehaviour:
   choices: []
   condition: {fileID: 0}
   eventActions:
+  - {fileID: -4745202729443581449}
   - {fileID: -2499425733866751311}
   - {fileID: -5354144721763093410}
   stageBeat:
@@ -895,6 +1078,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0
@@ -969,6 +1153,7 @@ MonoBehaviour:
   listenerSpeakerId: 
   reactionSpeakerId: 
   shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
   focusSpeakerId: 
   focusHoldSeconds: 0
   focusDelaySeconds: 0

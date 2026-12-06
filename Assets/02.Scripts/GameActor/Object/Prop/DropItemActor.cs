@@ -38,6 +38,7 @@ namespace UPlayGround
         public int Count => Mathf.Max(1, _count);
         public InteractableActorSO InteractionData => _interactionData;
         public bool ShowsAcquisitionUI => _showAcquisitionUI;
+        public bool RequiresSubmergedPickup { get; set; }
 
         protected override void Awake()
         {

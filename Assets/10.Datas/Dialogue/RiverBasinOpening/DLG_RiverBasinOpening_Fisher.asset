@@ -1,0 +1,346 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e98552db7e39234db1344a982e27f02, type: 3}
+  m_Name: DLG_RiverBasinOpening_Fisher
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueGraphSO
+  graphId: DLG_RiverBasinOpening_Fisher
+  graphName: 어구 창고 곁 어부
+  startNodeId: entry
+  nodes:
+  - {fileID: 94123001}
+  - {fileID: 94123002}
+  - {fileID: 94123003}
+  - {fileID: 94123004}
+  - {fileID: 94123005}
+  - {fileID: 94123006}
+  - {fileID: 94123007}
+  - {fileID: 94123008}
+  - {fileID: 94123009}
+  - {fileID: 94123010}
+  - {fileID: 94123011}
+  silentParticipantSpeakerIds: []
+--- !u!114 &94123001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: entry
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: entry
+  nodeType: 2
+  channel: 0
+  trueNextNodeId: done
+  falseNextNodeId: quest_active
+  choices: []
+  condition: {fileID: 94123101}
+  eventActions: []
+  editorPosition: {x: 0, y: 120}
+--- !u!114 &94123002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: quest_active
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: quest_active
+  nodeType: 2
+  channel: 0
+  trueNextNodeId: has_weight
+  falseNextNodeId: offer
+  choices: []
+  condition: {fileID: 94123102}
+  eventActions: []
+  editorPosition: {x: 200, y: 120}
+--- !u!114 &94123003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: has_weight
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: has_weight
+  nodeType: 2
+  channel: 0
+  trueNextNodeId: thank
+  falseNextNodeId: remind
+  choices: []
+  condition: {fileID: 94123103}
+  eventActions: []
+  editorPosition: {x: 400, y: 120}
+--- !u!114 &94123004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: offer
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: offer
+  nodeType: 0
+  channel: 0
+  speakerId: 어부
+  dialogueText: "아까 서쪽 물가에서 그물을 털다가 돌추를 빠뜨렸어. 가까운 부표 너머야. 잠깐 헤엄쳐서 찾아다 줄래?"
+  typingSpeed: 0.04
+  nextNodeId: choice
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 600, y: 120}
+--- !u!114 &94123005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: choice
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: choice
+  nodeType: 1
+  channel: 0
+  choices:
+  - choiceText: "가까운 부표부터 찾아볼게요."
+    nextNodeId: accept
+    displayCondition: {fileID: 0}
+    isGreyedOut: 0
+  - choiceText: "오늘은 어려울 것 같아요."
+    nextNodeId: exit
+    displayCondition: {fileID: 0}
+    isGreyedOut: 0
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 800, y: 120}
+--- !u!114 &94123006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: accept
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: accept
+  nodeType: 3
+  channel: 0
+  nextNodeId: exit
+  choices: []
+  condition: {fileID: 0}
+  eventActions:
+  - {fileID: 94123104}
+  editorPosition: {x: 1000, y: 120}
+--- !u!114 &94123007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: remind
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: remind
+  nodeType: 0
+  channel: 0
+  speakerId: 어부
+  dialogueText: "섬까지 갈 건 없어. 물가에 가까운 부표 지나서 바로 아래를 봐. 숨이 차면 물 밖으로 나와 쉬고."
+  typingSpeed: 0.04
+  nextNodeId: exit
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 1200, y: 120}
+--- !u!114 &94123008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: thank
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: thank
+  nodeType: 0
+  channel: 0
+  speakerId: 어부
+  dialogueText: "그래, 이 돌이야. 덕분에 오늘도 그물을 던지겠네. 고마워."
+  typingSpeed: 0.04
+  nextNodeId: turn_in
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 1400, y: 120}
+--- !u!114 &94123009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: turn_in
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: turn_in
+  nodeType: 3
+  channel: 0
+  nextNodeId: exit
+  choices: []
+  condition: {fileID: 0}
+  eventActions:
+  - {fileID: 94123105}
+  editorPosition: {x: 1600, y: 120}
+--- !u!114 &94123010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: done
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: done
+  nodeType: 0
+  channel: 0
+  speakerId: 어부
+  dialogueText: "그물추는 단단히 묶어 뒀어. 이제 웬만해선 안 빠질 거야."
+  typingSpeed: 0.04
+  nextNodeId: exit
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 1800, y: 120}
+--- !u!114 &94123011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: exit
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: exit
+  nodeType: 4
+  channel: 0
+  choices: []
+  condition: {fileID: 0}
+  eventActions: []
+  editorPosition: {x: 2000, y: 120}
+--- !u!114 &94123101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff6fddf0268a974d89c5668a5ba70ce, type: 3}
+  m_Name: FisherQuest_3
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.QuestStatusDialogueConditionSO
+  _quest: {fileID: 11400000, guid: 674fa73215444bd49a4fbed2dda57750, type: 2}
+  _expectedStatus: 3
+--- !u!114 &94123102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff6fddf0268a974d89c5668a5ba70ce, type: 3}
+  m_Name: FisherQuest_2
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.QuestStatusDialogueConditionSO
+  _quest: {fileID: 11400000, guid: 674fa73215444bd49a4fbed2dda57750, type: 2}
+  _expectedStatus: 2
+--- !u!114 &94123103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7230d833de364c6bbcc2afdeac3ee613, type: 3}
+  m_Name: HaveFisherWeight
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.InventoryItemConditionSO
+  _itemId: 250004
+  _requiredCount: 1
+  _expectedHasEnough: 1
+--- !u!114 &94123104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a470e7daae54ef2b4a3155d97420c4d, type: 3}
+  m_Name: StartFisherSwim
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.StartQuestDialogueActionSO
+  _questId: quest_sub_river_basin_fisher_swim
+  _trackOnAccept: 1
+--- !u!114 &94123105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4af62d8776914360b92776358ffcf25d, type: 3}
+  m_Name: ReturnFisherWeight
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.TurnInQuestItemsDialogueActionSO
+  _requiredItems:
+  - itemId: 250004
+    count: 1
+  _storyEventId: rb_swim_returned

@@ -42,7 +42,7 @@ namespace UPlayGround.Manager
     ///   메뉴: UPlayGround / ID Enum Generator → Quest 행 [생성] 버튼
     ///   또는: Quest Editor 창 툴바 → [Enum 생성] 버튼
     /// </summary>
-    public class QuestManager : BaseManager<QuestManager>, IManager, ISaveable, IAsyncInitializableManager,
+    public partial class QuestManager : BaseManager<QuestManager>, IManager, ISaveable, IAsyncInitializableManager,
         UPlayGround.UI.IUIQuestService,
         IQuestProgressService,
         IQuestFlowService
@@ -62,6 +62,7 @@ namespace UPlayGround.Manager
         private readonly HashSet<string>                      _pendingReachedLocationIds = new();
         private readonly HashSet<string>                      _pendingStoryEventIds = new();
         private string _trackedQuestId;
+        private bool _isTrackingAutoAssigned;
         private bool _isQuestTrackingSuppressed;
 
         // DB 로드 전에 LoadGame()이 호출될 경우 보관
@@ -83,10 +84,11 @@ namespace UPlayGround.Manager
         public UniTask InitializeAsync(CancellationToken cancellationToken) =>
             LoadDatabaseAsync(cancellationToken);
 
-        public void AfterInit() { }
+        public void AfterInit() => SubscribeWorldFacts();
 
         public void Dispose()
         {
+            UnsubscribeWorldFacts();
             _activeQuests.Clear();
             _completedQuestIds.Clear();
             _failedQuestIds.Clear();
@@ -105,6 +107,7 @@ namespace UPlayGround.Manager
         public void OnLateUpdate()  { }
         public void OnSceneChanged(string sceneType)
         {
+            ResolveAllImpliedObjectives();
             TryAutoAcceptNewGameQuests();
         }
 
@@ -316,10 +319,15 @@ namespace UPlayGround.Manager
         }
 
         /// <summary>퀘스트를 HUD 추적 대상으로 지정한다.</summary>
-        public bool TrackQuest(QuestIdType questId) => TrackQuestById(questId.ToQuestId());
+        public bool TrackQuest(QuestIdType questId) => TrackQuest(questId.ToQuestId());
 
         /// <summary>퀘스트를 HUD 추적 대상으로 지정한다.</summary>
-        public bool TrackQuest(string questId) => TrackQuestById(questId);
+        public bool TrackQuest(string questId)
+        {
+            if (!TrackQuestById(questId)) return false;
+            _isTrackingAutoAssigned = false;
+            return true;
+        }
 
         /// <summary>현재 HUD 추적 대상을 해제한다.</summary>
         public bool UntrackQuest()
@@ -445,11 +453,19 @@ namespace UPlayGround.Manager
 
             if (string.IsNullOrEmpty(_trackedQuestId) && !_isQuestTrackingSuppressed)
             {
-                TrackQuestById(questId, false);
+                if (TrackQuestById(questId, false))
+                    _isTrackingAutoAssigned = true;
+            }
+            else if (QuestTrackingRules.ShouldMainTakeTracking(
+                         questSO, GetTrackedQuestRuntime()?.QuestSO, _isTrackingAutoAssigned))
+            {
+                // 같은 대화에서 선택 의뢰가 먼저 자동 추적돼도 이어 받은 본선을 가리지 않게 한다.
+                TrackQuestById(questId);
             }
 
             SendQuestEvent(QuestEvent.QuestAccepted, questId, questSO.questName);
             Debug.Log($"[QuestManager] 퀘스트 수락: {questSO.questName}");
+            ResolveImpliedObjectives(runtime);
             return true;
         }
 
@@ -581,14 +597,15 @@ namespace UPlayGround.Manager
 
         private void TrackFirstActiveQuest(bool sendEvent = true)
         {
+            var activeQuests = new List<QuestSO>(_activeQuests.Count);
             foreach (var runtime in _activeQuests.Values)
-            {
-                if (runtime?.QuestSO == null)
-                {
-                    continue;
-                }
+                activeQuests.Add(runtime?.QuestSO);
 
-                TrackQuestById(runtime.QuestSO.questId, sendEvent);
+            QuestSO next = QuestTrackingRules.SelectFallback(activeQuests);
+            if (next != null)
+            {
+                if (TrackQuestById(next.questId, sendEvent))
+                    _isTrackingAutoAssigned = true;
                 return;
             }
 
@@ -954,6 +971,7 @@ namespace UPlayGround.Manager
         // TryAutoComplete는 string 기반 내부 완료 처리를 호출
         private void TryAutoComplete(QuestRuntimeData runtime)
         {
+            ApplyImpliedObjectives(runtime);
             if (!runtime.QuestSO.autoComplete) return;
             if (!runtime.AreAllObjectivesComplete()) return;
             CompleteQuestById(runtime.QuestSO.questId);
@@ -1163,6 +1181,7 @@ namespace UPlayGround.Manager
             }
 
             _trackedQuestId = null;
+            _isTrackingAutoAssigned = false;
             if (!string.IsNullOrEmpty(data.trackedQuestId) && _activeQuests.ContainsKey(data.trackedQuestId))
             {
                 _trackedQuestId = data.trackedQuestId;
@@ -1177,6 +1196,8 @@ namespace UPlayGround.Manager
                 _isQuestTrackingSuppressed = false;
                 TrackFirstActiveQuest(false);
             }
+
+            ResolveAllImpliedObjectives();
 
             // 같은 씬에서 불러오면 HUD가 유지되므로 복원된 추적·목표를 다시 알린다.
             SendQuestEvent(string.IsNullOrEmpty(_trackedQuestId)

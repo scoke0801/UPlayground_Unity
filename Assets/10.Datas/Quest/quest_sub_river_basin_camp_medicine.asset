@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_sub_river_basin_camp_medicine
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_sub_river_basin_camp_medicine
+  questName: "\uAE38\uC5D0\uC11C \uB2EC\uC774\uB294 \uC57D"
+  questType: 1
+  shortSummary: "\uAE38\uAC00 \uD654\uB355\uC5D0\uC11C \uD68C\uBCF5\uC57D \uD558\uB098\uB97C
+    \uB2EC\uC5EC \uBCF4\uC790."
+  questDescription: "\uAE38\uAC00\uC5D0\uC11C \uC57D\uC744 \uB2EC\uC774\uB358 \uAE38\uC190\uC774
+    \uBD88 \uACC1\uC744 \uB0B4\uC5B4 \uC8FC\uC5C8\uB2E4. \uC78E\uC744 \uD558\uB098
+    \uAD6C\uD574 \uD68C\uBCF5\uC57D\uC744 \uB9CC\uB4E4\uC5B4 \uBCF4\uC790."
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds: []
+  requiredStoryProgress: 0
+  autoAcceptOnNewGame: 0
+  autoAcceptNextQuestIds: []
+  objectives:
+  - objectiveId: gather_leaf
+    description: "\uC57D \uB2EC\uC77C \uC78E \uD558\uB098 \uAD6C\uD558\uAE30"
+    type: 0
+    targetId: 100007
+    npcId: 0
+    targetStringId: 
+    markerLocationId: rb_camp_leaf
+    markerIntent: 3
+    requiredCount: 1
+    revealAfterObjectiveIds: []
+    satisfiedByFact: 0
+    factArgument: 
+    supersededByObjectiveIds:
+    - craft_potion
+  - objectiveId: craft_potion
+    description: "\uC800\uAE09 \uD68C\uBCF5\uBB3C\uC57D \uD558\uB098 \uB9CC\uB4E4\uAE30"
+    type: 5
+    targetId: 1
+    npcId: 0
+    targetStringId: 
+    markerLocationId: rb_camp_fire
+    markerIntent: 0
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - gather_leaf
+    satisfiedByFact: 0
+    factArgument: 
+    supersededByObjectiveIds: []
+  reward:
+    gold: 0
+    exp: 60
+    items: []
+  showInHudOnUpdate: 1
+  isRepeatable: 0
+  autoComplete: 1
+  suppressCompletionPresentation: 0

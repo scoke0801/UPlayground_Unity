@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_sub_river_basin_pet_parcel
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_sub_river_basin_pet_parcel
+  questName: 마당에 떨어진 꾸러미
+  questType: 1
+  shortSummary: 우물 뒤 마당에서 꾸러미를 찾아 친구에게 돌려주자.
+  questDescription: 우물가에서 만난 친구가 마당에 꾸러미를 두고 왔다고 한다.
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds: []
+  requiredStoryProgress: 0
+  autoAcceptOnNewGame: 0
+  autoAcceptNextQuestIds: []
+  objectives:
+  - objectiveId: fetch_parcel
+    description: 우물 뒤 마당에서 꾸러미 찾기
+    type: 0
+    targetId: 250003
+    markerLocationId: rb_pet_yard
+    markerIntent: 3
+    requiredCount: 1
+  - objectiveId: return_parcel
+    description: 우물가 친구에게 꾸러미 돌려주기
+    type: 9
+    targetStringId: rb_pet_returned
+    markerLocationId: rb_opening_friend
+    markerIntent: 1
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - fetch_parcel
+  reward:
+    gold: 0
+    exp: 30
+    items: []
+  showInHudOnUpdate: 1
+  autoComplete: 1
+  isRepeatable: 0

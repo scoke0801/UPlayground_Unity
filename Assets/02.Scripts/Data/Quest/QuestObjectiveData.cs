@@ -38,5 +38,24 @@ namespace UPlayGround.Data.Quest
 
         [Tooltip("이 목표를 표시하기 전에 완료되어야 하는 같은 퀘스트의 목표 ID. 진행 판정은 표시 여부와 무관하게 계속 누적됩니다.")]
         public List<string> revealAfterObjectiveIds = new List<string>();
+
+        [Tooltip("이미 성립해 있으면 바로 달성으로 처리하는 게임 상태. 먼저 해낸 일을 다시 요구해 진행이 막히지 않게 한다.")]
+        public QuestWorldFact satisfiedByFact = QuestWorldFact.None;
+
+        [Tooltip("satisfiedByFact의 대상. CharacterInRoster는 CharacterActorType 이름, GlobalFlagSet은 플래그 키.")]
+        public string factArgument;
+
+        [Tooltip("이 중 하나라도 달성하면 이 목표도 달성으로 처리한다. 건너뛴 앞 단계와 목표가 추가되기 전의 저장이 막히지 않게 한다.")]
+        public List<string> supersededByObjectiveIds = new List<string>();
+    }
+
+    /// <summary>목표 달성을 대신할 수 있는, 지금 상태만으로 판정되는 사실.</summary>
+    public enum QuestWorldFact
+    {
+        None = 0,
+        PartyGliderEquipped = 1,
+        CharacterInRoster = 2,
+        /// <summary>factArgument의 전역 플래그가 켜져 있다. 의뢰 전에 끝낸 조우를 인정한다.</summary>
+        GlobalFlagSet = 3,
     }
 }

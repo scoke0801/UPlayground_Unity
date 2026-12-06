@@ -66,7 +66,7 @@ namespace UPlayGround.Components.Pet
             for (int i = 0; i < drops.Count; i++)
             {
                 var drop = drops[i];
-                if (drop.Transform == null || (drop.Transform.position - player.position).sqrMagnitude
+                if (drop.RequiresSubmergedPickup || drop.Transform == null || (drop.Transform.position - player.position).sqrMagnitude
                     > SearchRadius * SearchRadius) continue;
                 float distance = (drop.Transform.position - _pet.position).sqrMagnitude;
                 if (distance >= nearest || !_follow.CanReach(drop.Transform.position)) continue;

@@ -37,6 +37,16 @@ MonoBehaviour:
   - rid: 4777428190779670548
   - rid: 4777428190779670549
   - rid: 4777428190779670550
+  - rid: 8804563776396853445
+  - rid: 8804563776396853446
+  - rid: 8804563776396853447
+  - rid: 8804563776396853448
+  - rid: 8804563776396853453
+  - rid: 8804563776396853454
+  - rid: 8804563776396853480
+  - rid: 8804563776396853481
+  - rid: 8804563776396853482
+  - rid: 8804563776396853483
   connections:
   - fromNodeId: rb_side_faded_sign
     fromPort: Out
@@ -117,6 +127,34 @@ MonoBehaviour:
   - fromNodeId: rb_carrier_crate_flag
     fromPort: Out
     toNodeId: rb_carrier_crate_record
+    toPort: In
+  - fromNodeId: rb_lookout
+    fromPort: Out
+    toNodeId: rb_lookout_record
+    toPort: In
+  - fromNodeId: rb_ledge
+    fromPort: Out
+    toNodeId: rb_ledge_record
+    toPort: In
+  - fromNodeId: rb_cave_mouth
+    fromPort: Out
+    toNodeId: rb_cave_mouth_record
+    toPort: In
+  - fromNodeId: rb_cave_mouth_record
+    fromPort: Out
+    toNodeId: rb_cave_cry_party_check
+    toPort: In
+  - fromNodeId: rb_cave_cry_party_check
+    fromPort: False
+    toNodeId: rb_cave_cry_seen_check
+    toPort: In
+  - fromNodeId: rb_cave_cry_seen_check
+    fromPort: True
+    toNodeId: rb_cave_cry_show
+    toPort: In
+  - fromNodeId: rb_cave_cry_show
+    fromPort: Out
+    toNodeId: rb_cave_cry_seen_set
     toPort: In
   editorGroups: []
   variables: []
@@ -513,7 +551,19 @@ MonoBehaviour:
       data:
         id: rb_carrier_crate
         editorPosition: {x: 0, y: 820}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
         editorLabel: "\uB9C8\uB8E8\uC758 \uC0C1\uC790 \uC870\uC0AC"
+        editorComment: 
+        entryId: 
         repeatPolicy: 5
         cooldownSeconds: 1
         volumeId: rb_carrier_crate
@@ -523,13 +573,194 @@ MonoBehaviour:
       data:
         id: rb_carrier_crate_record
         editorPosition: {x: 540, y: 820}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
         editorLabel: "\uC0C1\uC790\uB97C \uBC1C\uACAC\uD55C \uC0AC\uC2E4 \uC54C\uB9BC"
+        editorComment: 
         eventId: rb_carrier_crate_found
     - rid: 4777428190779670550
       type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
       data:
         id: rb_carrier_crate_flag
         editorPosition: {x: 270, y: 820}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
         editorLabel: "\uC0C1\uC790 \uC704\uCE58 \uAE30\uB85D"
+        editorComment: 
         flagKey: rb_carrier_crate_found
         value: 1
+    - rid: 8804563776396853445
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_lookout
+        editorPosition: {x: 0, y: 960}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC804\uB9DD \uC790\uB9AC \uB3C4\uCC29"
+        editorComment: 
+        entryId: 
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_lookout
+        phase: 0
+    - rid: 8804563776396853446
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_lookout_record
+        editorPosition: {x: 270, y: 960}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC804\uB9DD \uC790\uB9AC \uB3C4\uCC29 \uC54C\uB9BC"
+        editorComment: 
+        eventId: rb_lookout_reached
+    - rid: 8804563776396853447
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_ledge
+        editorPosition: {x: 0, y: 1100}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC544\uB798 \uB2E8\uAD6C \uB3C4\uCC29"
+        editorComment: 
+        entryId: 
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_ledge
+        phase: 0
+    - rid: 8804563776396853448
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_ledge_record
+        editorPosition: {x: 270, y: 1100}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uC544\uB798 \uB2E8\uAD6C \uB3C4\uCC29 \uC54C\uB9BC"
+        editorComment: 
+        eventId: rb_ledge_reached
+    - rid: 8804563776396853453
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_cave_mouth
+        editorPosition: {x: 0, y: 1240}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB3D9\uAD74 \uC5B4\uADC0 \uB3C4\uCC29"
+        editorComment: 
+        entryId: 
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_cave_mouth
+        phase: 0
+    - rid: 8804563776396853454
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_cave_mouth_record
+        editorPosition: {x: 270, y: 1240}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uB3D9\uAD74 \uC18C\uB9AC \uD655\uC778 \uC54C\uB9BC"
+        editorComment: 
+        eventId: rb_cave_voice_heard
+    - rid: 8804563776396853480
+      type: {class: BranchNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_cave_cry_party_check
+        editorPosition: {x: 540, y: 1240}
+        editorLabel: 릴리 동행 여부
+        condition:
+          rid: 8804563776396853484
+    - rid: 8804563776396853481
+      type: {class: CheckFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_cave_cry_seen_check
+        editorPosition: {x: 810, y: 1240}
+        editorLabel: 동굴의 한마디를 아직 못 들었는지 확인
+        flagKey: rb_opening_cave_cry_presented
+        expectedValue: 0
+    - rid: 8804563776396853482
+      type: {class: PlayDialogueNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_cave_cry_show
+        editorPosition: {x: 1080, y: 1240}
+        editorLabel: 동굴 안의 목소리와 자막
+        dialogue: {fileID: 11400000, guid: 2546e5c10e794e50a5887ffd3fc65e60, type: 2}
+        continueWhenCancelled: 0
+        spatialVoiceKey: Voice_RiverBasin_LiliCaveCry
+        spatialVoiceMapId: RiverBasin4km
+        spatialVoiceSourcePosition: {x: 2139.302, y: 43.5, z: 1134.71}
+    - rid: 8804563776396853483
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_cave_cry_seen_set
+        editorPosition: {x: 1350, y: 1240}
+        editorLabel: 동굴 한마디 표시 완료
+        flagKey: rb_opening_cave_cry_presented
+        value: 1
+    - rid: 8804563776396853484
+      type: {class: PartyCharactersOwnedCondition, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        characters: 0b000000

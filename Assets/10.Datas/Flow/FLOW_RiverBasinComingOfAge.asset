@@ -35,6 +35,7 @@ MonoBehaviour:
   - rid: 9005
   - rid: 9006
   - rid: 9007
+  - rid: 8804563776396853404
   connections:
   - fromNodeId: arrival
     fromPort: Out
@@ -126,6 +127,10 @@ MonoBehaviour:
     toPort: In
   - fromNodeId: lakeside_active
     fromPort: True
+    toNodeId: lakeside_near_tree
+    toPort: In
+  - fromNodeId: lakeside_near_tree
+    fromPort: Out
     toNodeId: lakeside_guide
     toPort: In
   editorGroups: []
@@ -544,3 +549,23 @@ MonoBehaviour:
         editorComment:
         questId: quest_sub_river_basin_lakeside_life
         expectedStatus: 2
+    - rid: 8804563776396853404
+      type: {class: WaitPlayerNearPointNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: lakeside_near_tree
+        editorPosition: {x: 900, y: 680}
+        breakpoint: 0
+        breakpointDisabled: 0
+        breakpointAfterHits: 0
+        breakpointVariable: 
+        breakpointExpected:
+          type: 0
+          boolValue: 0
+          intValue: 0
+          floatValue: 0
+          stringValue: 
+        editorLabel: "\uBAA9\uC11C \uC811\uADFC \uB300\uAE30"
+        editorComment: 
+        position: {x: 2319, y: 36.19, z: 993}
+        radius: 8
+        pollSeconds: 0.25

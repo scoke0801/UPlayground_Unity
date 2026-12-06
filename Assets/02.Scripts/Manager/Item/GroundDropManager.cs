@@ -6,6 +6,7 @@ using UnityEngine;
 using UPlayGround.Data.Item;
 using UPlayGround.Data.Save;
 using UPlayGround.InputDefine;
+using UPlayGround.State;
 
 namespace UPlayGround.Manager
 {
@@ -22,6 +23,7 @@ namespace UPlayGround.Manager
         private readonly HashSet<string> _sources = new(StringComparer.Ordinal);
         private readonly List<GroundDropView> _visible = new();
         private readonly HashSet<string> _placed = new();
+        private readonly HashSet<string> _submergedPlaced = new();
         private readonly Dictionary<string, Vector3> _launchOrigins = new();
         private float _nextRefresh;
         private string _map;
@@ -105,6 +107,8 @@ namespace UPlayGround.Manager
                 }
             }
             _placed.Add(id);
+            if (representation.TryGetComponent<DropItemActor>(out var placed) && placed.RequiresSubmergedPickup)
+                _submergedPlaced.Add(id);
             if (record.collected) { representation.gameObject.SetActive(false); return id; }
             if (_representations.TryGetValue(id, out var old) && old != null && old != representation)
                 Destroy(old.gameObject);
@@ -118,6 +122,7 @@ namespace UPlayGround.Manager
         {
             if (!_ledger.Remove(dropId)) return;
             _records.Remove(dropId); _placed.Remove(dropId); _representations.Remove(dropId);
+            _submergedPlaced.Remove(dropId);
             RebuildVisible();
         }
 
@@ -132,6 +137,9 @@ namespace UPlayGround.Manager
                 || SceneManager.Instance.IsLoading) return false;
             if (!_representations.TryGetValue(id, out var view) || view == null || !view.gameObject.activeInHierarchy)
                 return false;
+            if (_submergedPlaced.Contains(id)
+                && player.PlayerController?.CurrentState is not PlayerSwimState { IsUnderwater: true })
+                return false;
             if (view.TryGetComponent<GroundDropRepresentation>(out var landing) && !landing.IsSettled) return false;
             Vector3 position = view.position;
             return (position - player.transform.position).sqrMagnitude <= Settings.pickupDistance * Settings.pickupDistance
@@ -140,7 +148,8 @@ namespace UPlayGround.Manager
         }
 
         public bool TryPlayerCollect(string id) => CanPlayerCollect(id) && Collect(id, null);
-        public bool TryReserve(string id, object owner, float duration) => _ledger.TryReserve(id, owner, Time.time, duration);
+        public bool TryReserve(string id, object owner, float duration) =>
+            !_submergedPlaced.Contains(id) && _ledger.TryReserve(id, owner, Time.time, duration);
         public void Release(string id, object owner) => _ledger.Release(id, owner);
         public bool TryPetCollect(string id, object owner, Vector3 collectorPosition, float arrivalDistance)
         {
@@ -150,6 +159,8 @@ namespace UPlayGround.Manager
             if (player == null || !player.IsAlive() || Time.timeScale <= 0f || SceneManager.Instance.IsLoading
                 || Svc.Dialogue?.IsDialogueActive == true || Svc.Input.IsPlayerActionInputSuppressed
                 || Svc.Input.CurrentLayer > InputLayer.Level_0) return false;
+            if (_submergedPlaced.Contains(id))
+                return false;
             if (view.TryGetComponent<GroundDropRepresentation>(out var landing) && !landing.IsSettled) return false;
             return (view.position - collectorPosition).sqrMagnitude <= arrivalDistance * arrivalDistance
                 && !Physics.Linecast(collectorPosition + Vector3.up * Settings.surfaceOffset,
@@ -313,7 +324,9 @@ namespace UPlayGround.Manager
             {
                 if (pair.Value == null || !pair.Value.gameObject.activeInHierarchy) continue;
                 var record = _records[pair.Key];
-                if (!record.collected) _visible.Add(new GroundDropView(pair.Key, pair.Value, Svc.Item.GetItemData(record.item.itemId), record.item.count));
+                if (!record.collected)
+                    _visible.Add(new GroundDropView(pair.Key, pair.Value, Svc.Item.GetItemData(record.item.itemId),
+                        record.item.count, _submergedPlaced.Contains(pair.Key)));
             }
         }
 
@@ -322,6 +335,7 @@ namespace UPlayGround.Manager
             foreach (var pair in _representations)
                 if (pair.Value != null && !_placed.Contains(pair.Key)) Destroy(pair.Value.gameObject);
             _representations.Clear(); _visible.Clear(); _placed.Clear(); _launchOrigins.Clear();
+            _submergedPlaced.Clear();
         }
         public void ExportSaveData(GameSaveData data) => data.groundDrops = _ledger.Export();
         public void ImportSaveData(GameSaveData data)

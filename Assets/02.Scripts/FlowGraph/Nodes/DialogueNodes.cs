@@ -26,6 +26,12 @@ namespace UPlayGround.FlowGraph
         public string partnerActorId;
         [Tooltip("파트너 인스턴스를 이 대화 그래프의 어떤 speakerId로 해석할지 지정합니다.")]
         public string partnerSpeakerId;
+        [Tooltip("대화가 시작될 때 함께 재생할 공간 음성의 사운드 키.")]
+        public string spatialVoiceKey;
+        [Tooltip("음성 위치를 저작한 지도 ID.")]
+        public string spatialVoiceMapId;
+        [Tooltip("해당 지도 원본 좌표계의 음성 시작 위치.")]
+        public Vector3 spatialVoiceSourcePosition;
 
         public override string DisplayName =>
             dialogue != null ? $"PlayDialogue [{dialogue.name}]" : "PlayDialogue";
@@ -83,6 +89,10 @@ namespace UPlayGround.FlowGraph
 
             try
             {
+                if (!string.IsNullOrWhiteSpace(spatialVoiceKey))
+                    Svc.Sound?.Play(spatialVoiceKey,
+                        WorldCoordinates.ToWorld(spatialVoiceMapId, spatialVoiceSourcePosition));
+
                 while (!done && !token.Context.Cancelled)
                     yield return null;
             }

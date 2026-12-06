@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.World.WorldPlacementDataSO
   _records:
   - placementGuid: 7f9379c5e8f64bd9b4b5c681118dff33
-    prefabId:
+    prefabId: 
     sceneEntityGuid: 06822eca35f84196a2dcfb7016a506d1
     sourceKind: 0
     actorId: ChildPlant_1
@@ -25,10 +25,10 @@ MonoBehaviour:
     position: {x: 2254, y: 37.99556, z: 1041}
     rotation: {x: 0, y: 0.9396926, z: 0, w: 0.34202015}
     scale: {x: 1, y: 1, z: 1}
-    groupName:
-    groupGuid:
-    groupPresetId:
-    cellId:
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
     randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
@@ -37,9 +37,9 @@ MonoBehaviour:
     monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
     monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
     monsterEncounterCompletionExp: 67
-    monsterEncounterTeachesSkillPoints: 1
+    monsterEncounterTeachesSkillPoints: 0
   - placementGuid: 51171a8ee60f4bb88b14458ed8b5d126
-    prefabId:
+    prefabId: 
     sceneEntityGuid: 5149aad3344040bbbca98931aa698596
     sourceKind: 0
     actorId: ChildPlant_2
@@ -50,10 +50,10 @@ MonoBehaviour:
     position: {x: 2244, y: 38.3168, z: 1046}
     rotation: {x: 0, y: 0.9396926, z: 0, w: 0.34202015}
     scale: {x: 1, y: 1, z: 1}
-    groupName:
-    groupGuid:
-    groupPresetId:
-    cellId:
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
     randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
@@ -62,9 +62,9 @@ MonoBehaviour:
     monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
     monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
     monsterEncounterCompletionExp: 67
-    monsterEncounterTeachesSkillPoints: 1
+    monsterEncounterTeachesSkillPoints: 0
   - placementGuid: 946a9573bbca4b6db69016e6c466f29c
-    prefabId:
+    prefabId: 
     sceneEntityGuid: ce9bf27c51a44e7790f1716a6d6a1072
     sourceKind: 0
     actorId: ChildPlant_3
@@ -75,10 +75,10 @@ MonoBehaviour:
     position: {x: 2262, y: 37.9506, z: 1052}
     rotation: {x: 0, y: 0.9396926, z: 0, w: 0.34202015}
     scale: {x: 1, y: 1, z: 1}
-    groupName:
-    groupGuid:
-    groupPresetId:
-    cellId:
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
     randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
@@ -87,95 +87,162 @@ MonoBehaviour:
     monsterDefeatedQuestEventId: rb_opening_road_monster_defeated
     monsterEncounterCompletedFlag: rb_opening_road_monster_defeated
     monsterEncounterCompletionExp: 67
-    monsterEncounterTeachesSkillPoints: 1
+    monsterEncounterTeachesSkillPoints: 0
   - placementGuid: 5ed2b881006a41eba54eed46a7a3fba5
-    prefabId:
+    prefabId: 
     sceneEntityGuid: 06127ba4c2eb49699ed734cb6a6d1e31
     sourceKind: 0
     actorId: ChildPlant_2
     prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
     itemCount: 1
     position: {x: 1904, y: 60.5594, z: 1995}
     rotation: {x: 0, y: 0.9238795, z: 0, w: 0.3826834}
     scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
     monsterChaseDistance: 14
     monsterDefeatedFlag: rb_stone_bridge_leaf_2_defeated
+    monsterDefeatedQuestEventId: 
     monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 1
   - placementGuid: 2119918ab6274afbb7a0d0e1c76928f0
-    prefabId:
+    prefabId: 
     sceneEntityGuid: 6308424086024f60b094ab6e6e17167c
     sourceKind: 0
     actorId: ChildPlant_3
     prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
     itemCount: 1
     position: {x: 1910, y: 60.7693, z: 1993.6}
     rotation: {x: 0, y: 0.9238795, z: 0, w: 0.3826834}
     scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
     monsterChaseDistance: 14
     monsterDefeatedFlag: rb_stone_bridge_leaf_3_defeated
+    monsterDefeatedQuestEventId: 
     monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 1
   - placementGuid: 613867c3c3e6308fcf8363ef3f299693
-    prefabId:
+    prefabId: 
     sceneEntityGuid: e3ef66a476408c2fa9b4029590d4ee35
     sourceKind: 0
     actorId: ChildPlant_1
     prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
     itemCount: 1
     position: {x: 2133.577, y: 42.05992, z: 1133.6011}
     rotation: {x: 0, y: 0.819152, z: 0, w: 0.5735764}
     scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
     monsterChaseDistance: 10
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
   - placementGuid: 52e2360a07917e1151af2619bb877d52
-    prefabId:
+    prefabId: 
     sceneEntityGuid: 50224faeda1704a9f06a4ddc189c7684
     sourceKind: 0
     actorId: ChildPlant_2
     prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
     itemCount: 1
     position: {x: 2132.81, y: 42.05992, z: 1140.2654}
     rotation: {x: 0, y: 0.7660444, z: 0, w: 0.6427876}
     scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
     monsterChaseDistance: 10
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
   - placementGuid: 4e9be6a74c35242b98095d56f4f5449f
-    prefabId:
+    prefabId: 
     sceneEntityGuid: 07a580551ec6cc46b284b9447ae599eb
     sourceKind: 0
     actorId: ChildPlant_3
     prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
     itemCount: 1
     position: {x: 2128.0251, y: 42.05992, z: 1138.8143}
     rotation: {x: 0, y: 0.8910065, z: 0, w: 0.4539905}
     scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
     monsterChaseDistance: 10
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
   - placementGuid: cd162121c2464481c6c422838ad5a6d0
-    prefabId:
+    prefabId: 
     sceneEntityGuid: 4e9497ca3b081bdad4865c145292f615
     sourceKind: 0
     actorId: Mimic
     prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
     itemCount: 1
     position: {x: 2117.6506, y: 42.05992, z: 1158.5531}
     rotation: {x: 0, y: 0.819152, z: 0, w: 0.5735764}
     scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 1
     monsterChaseDistance: 11
     monsterDefeatedFlag: river_basin.starter_cave.mimic_defeated
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
   - placementGuid: 8c8e31c1472b49a8b82497fa598b9a9c
     prefabId: Story_RiverBasin_LiliMimicRescue
     sceneEntityGuid: 3dd730bf14104a00aa73584592544a1d
     sourceKind: 1
-    actorId:
+    actorId: 
     prefab: {fileID: 2759462771117068327, guid: 71fc7ba9a6c7490409f02633ce816255, type: 3}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -183,17 +250,316 @@ MonoBehaviour:
     position: {x: 2094.1963, y: 42.05992, z: 1151.1271}
     rotation: {x: 0, y: 0.819152, z: 0, w: 0.5735764}
     scale: {x: 1, y: 1, z: 1}
-    groupName:
-    groupGuid:
-    groupPresetId:
-    cellId:
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
     randomSeed: 0
     initiallyActive: 1
     spawnWhenNearby: 0
     monsterChaseDistance: 0
-    monsterDefeatedFlag:
-    monsterDefeatedQuestEventId:
-    monsterEncounterCompletedFlag:
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: ebdd26253bfb4db5885445f16c5f5cbd
+    prefabId: 
+    sceneEntityGuid: ebdd26253bfb4db5885445f16c5f5cbd
+    sourceKind: 1
+    actorId: 
+    prefab: {fileID: 919132149155446097, guid: 5b71f5fc67e37194c90e354c3f49b010, type: 3}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2246, y: 38.438866, z: 1086}
+    rotation: {x: 0, y: 0.9659258, z: 0, w: 0.25881907}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 0
+    monsterChaseDistance: -1
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 37ec17fb9a684f21a445dd049169a76a
+    prefabId: 
+    sceneEntityGuid: 37ec17fb9a684f21a445dd049169a76a
+    sourceKind: 1
+    actorId: 
+    prefab: {fileID: 1150520082560287659, guid: 7fd2ab1b2a6150c4d833d73a7de07617, type: 3}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2257, y: 38.731857, z: 1095}
+    rotation: {x: 0, y: 0.9659258, z: 0, w: 0.25881907}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 0
+    monsterChaseDistance: -1
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 41eb6431453146d2bc8f952abe1cd83d
+    prefabId: 
+    sceneEntityGuid: 41eb6431453146d2bc8f952abe1cd83d
+    sourceKind: 1
+    actorId: 
+    prefab: {fileID: 919132149155446097, guid: 1c36739af4221714081cc0e238d19e98, type: 3}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2268, y: 39.09809, z: 1105}
+    rotation: {x: 0, y: 0.9659258, z: 0, w: 0.25881907}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 0
+    monsterChaseDistance: -1
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: ed1fd76b281948509e339d96f4c34caa
+    prefabId: 
+    sceneEntityGuid: 57b6cbb81ae14705a10aeefc3c0ac48e
+    sourceKind: 0
+    actorId: RootPlant_1
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 1996, y: 41.979126, z: 1233}
+    rotation: {x: 0, y: 0.88294756, z: 0, w: 0.4694716}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 18
+    monsterDefeatedFlag: rb_road_pair_1_defeated
+    monsterDefeatedQuestEventId: rb_road_pair_cleared
+    monsterEncounterCompletedFlag: rb_road_pair_cleared
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 1
+  - placementGuid: 474d03c5a399480098432216a07ea432
+    prefabId: 
+    sceneEntityGuid: d06d0c8a1a694ea2a534ae68d7fd587c
+    sourceKind: 0
+    actorId: RootPlant_2
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2005, y: 42.8825, z: 1237}
+    rotation: {x: 0, y: 0.88294756, z: 0, w: 0.4694716}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 18
+    monsterDefeatedFlag: rb_road_pair_2_defeated
+    monsterDefeatedQuestEventId: rb_road_pair_cleared
+    monsterEncounterCompletedFlag: rb_road_pair_cleared
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 1
+  - placementGuid: 15aa4a59d17c4ec796259135f2db158c
+    prefabId: 
+    sceneEntityGuid: 8e65a81341ad4079af00bb8ce7e71113
+    sourceKind: 0
+    actorId: SpiderMinion_1
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 2000, y: 41.857048, z: 1228}
+    rotation: {x: 0, y: 0.88294756, z: 0, w: 0.4694716}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 18
+    monsterDefeatedFlag: rb_road_pair_3_defeated
+    monsterDefeatedQuestEventId: rb_road_pair_cleared
+    monsterEncounterCompletedFlag: rb_road_pair_cleared
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 1
+  - placementGuid: e93dd2bd38a347f79aca063f3465aa6d
+    prefabId:
+    sceneEntityGuid: 727a13b0f6ea470d83a7457b82ec5162
+    sourceKind: 0
+    actorId: Ent_Normal
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    position: {x: 1907, y: 60.43728, z: 1989}
+    rotation: {x: 0, y: 0.9238795, z: 0, w: 0.3826834}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 14
+    monsterDefeatedFlag: rb_stone_bridge_ent_defeated
+    monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 1
+  - placementGuid: 1890929a21ba417f82c1bcba98dd2260
+    sceneEntityGuid: 3cf976b132124d31b7535f9e7327eec4
+    sourceKind: 3
+    prefab: {fileID: 2228514636571173628, guid: 1b9249fd94c9dc240859ce8366c34ef2, type: 3}
+    itemData: {fileID: 11400000, guid: 17208007bb7b4ab6ada164a475fa910a, type: 2}
+    itemCount: 1
+    questMarkerLocationId: rb_pet_yard
+    position: {x: 2322, y: 35.9729, z: 955}
+    rotation: {x: 0, y: 0.258819, z: 0, w: 0.965926}
+    scale: {x: 0.65, y: 0.65, z: 0.65}
+    initiallyActive: 1
+    spawnWhenNearby: 0
+  - placementGuid: 499afb0a61e44c2eb632349a08e09d78
+    sceneEntityGuid: 3f0d863d8685453f9234fdee6784efeb
+    sourceKind: 1
+    prefab: {fileID: 17843099, guid: f7a8912c2b95416683243f32c20a781e, type: 3}
+    position: {x: 2470, y: 23.5, z: 1073}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: 9057fe0cebfc45c296ef607ca47b564e
+    sceneEntityGuid: b409a590fcc849fc9604b3454736489a
+    sourceKind: 1
+    prefab: {fileID: 17843099, guid: c806ff3a39f343659c94c76fd55e3698, type: 3}
+    position: {x: 2477, y: 23.6, z: 1069.9}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: ebb08d3897f544a188e819a0865a6d20
+    sceneEntityGuid: 73067b80eac045c490efeaa82c2c36bc
+    sourceKind: 1
+    prefab: {fileID: 8802397397135298690, guid: fd0b7b64ec0b6e2428654e037490ca8d, type: 3}
+    position: {x: 2477, y: 23.88, z: 1069.9}
+    rotation: {x: 0, y: 0.258819, z: 0, w: 0.965926}
+    scale: {x: 0.48, y: 0.48, z: 0.48}
+    initiallyActive: 1
+  - placementGuid: d5710d1ec8ce41649fc0244f7644050b
+    sceneEntityGuid: d91a19a3ab164cf883857a86bef6aaea
+    sourceKind: 3
+    prefab: {fileID: 2988794693911666631, guid: 62e87c2d6eb95cb41a7ce82dbcedfde5, type: 3}
+    itemData: {fileID: 11400000, guid: 58227ae9d4ee4825af7fe6adc7fd49e6, type: 2}
+    itemCount: 1
+    questMarkerLocationId: rb_swim_dive
+    requiresSubmergedPickup: 1
+    position: {x: 2483, y: 21.15, z: 1067.3}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 0.85, y: 0.85, z: 0.85}
+    initiallyActive: 1
+  - placementGuid: c6bd98533a4949e68793447ac0d09d5a
+    sceneEntityGuid: d5300f61d302479c8a0ffb32f69b7169
+    sourceKind: 1
+    prefab: {fileID: 919132149155446097, guid: b89b2b5fc14d47a8a395be675af443a7, type: 3}
+    position: {x: 2211.6, y: 38.9351768, z: 1102.8}
+    rotation: {x: -0.00651078159, y: -0.419736445, z: -0.000552807935, w: 0.9076225}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: 02eed675e9a149098d9b59c2c839c628
+    sceneEntityGuid: 6e741ff2b2c54b66b024dae372d7800b
+    sourceKind: 1
+    prefab: {fileID: 919132149155446097, guid: 7a85de9d47be406b9d92be731f9b9b56, type: 3}
+    position: {x: 2209.8, y: 38.9845734, z: 1104.9}
+    rotation: {x: -0.000612936448, y: 0.850619256, z: -0.00679587666, w: 0.525737941}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: d989aea1224d4b93bf8fa3567efda21c
+    sceneEntityGuid: 2359647a3865470a96661e8d7eacf931
+    sourceKind: 1
+    prefab: {fileID: 919132149155446097, guid: 7a85de9d47be406b9d92be731f9b9b56, type: 3}
+    position: {x: 2206.6, y: 39.01143, z: 1106.5}
+    rotation: {x: -0.000141149358, y: 0.8402465, z: -0.00753511256, w: 0.5421523}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: ce5984068be24f459c90df2c64f63efd
+    sceneEntityGuid: a0196937e87f4445ad3a20055e0869b8
+    sourceKind: 1
+    prefab: {fileID: 919132149155446097, guid: 7a85de9d47be406b9d92be731f9b9b56, type: 3}
+    position: {x: 2202.4, y: 39.0700226, z: 1108.4}
+    rotation: {x: -0.0009006885, y: 0.814570844, z: -0.005054079, w: 0.5800412}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: 1943efc3f8a643d0a7656cd51ee41276
+    sceneEntityGuid: bba59759f89c44439820006e91202988
+    sourceKind: 1
+    prefab: {fileID: 919132149155446097, guid: 7a85de9d47be406b9d92be731f9b9b56, type: 3}
+    position: {x: 2192, y: 39.2067566, z: 1112}
+    rotation: {x: 0.00553050544, y: 0.834822536, z: -0.005474264, w: 0.550464153}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: e928f82943a240148cccaf31a7d522a9
+    sceneEntityGuid: fb93646bcd2f42529cd26d09f0b7fa09
+    sourceKind: 1
+    prefab: {fileID: 919132149155446097, guid: 7a85de9d47be406b9d92be731f9b9b56, type: 3}
+    position: {x: 2178, y: 39.3044128, z: 1118}
+    rotation: {x: 0.00378245255, y: 0.836893737, z: 0.002995745, w: 0.5473441}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: 8d82abcced834423b1b9de466d1cc58a
+    sceneEntityGuid: 6a1fd8584b4a464b882f6deb3999a8c7
+    sourceKind: 1
+    prefab: {fileID: 919132149155446097, guid: 7a85de9d47be406b9d92be731f9b9b56, type: 3}
+    position: {x: 2162, y: 39.2067566, z: 1125}
+    rotation: {x: 0.00550186029, y: 0.8320187, z: 0.0055012037, w: 0.5546931}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: c930242a642849c7bd7c0ac81383c205
+    sceneEntityGuid: dc3678d7ef38427684dd5f0dd927c74b
+    sourceKind: 1
+    prefab: {fileID: 919132149155446097, guid: 7a85de9d47be406b9d92be731f9b9b56, type: 3}
+    position: {x: 2156, y: 39.2067566, z: 1127.5}
+    rotation: {x: -0.00105414062, y: 0.841621637, z: -0.000230057034, w: 0.5400666}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
+  - placementGuid: 3b96b5522060f82614e7f15fcb34d47b
+    sceneEntityGuid: 6e113dbfb93143e7ae2671f3b6af737a
+    sourceKind: 1
+    prefab: {fileID: 3936060391816840869, guid: c9c38b602746e454f9aeeaea2b3840dd, type: 3}
+    position: {x: 1677, y: 49.475, z: 1553}
+    rotation: {x: 0, y: 0.9961947, z: 0, w: 0.08715574}
+    scale: {x: 0.72, y: 0.72, z: 0.72}
+    initiallyActive: 1
+  - placementGuid: ceefc43388468d85a8b34a5a1e652c8a
+    sceneEntityGuid: d0df47bbf3afab62d14f98e2126ddd90
+    sourceKind: 1
+    prefab: {fileID: 3936060391816840869, guid: c9c38b602746e454f9aeeaea2b3840dd, type: 3}
+    position: {x: 1667, y: 42.492, z: 1603}
+    rotation: {x: 0, y: 0.9961947, z: 0, w: 0.08715574}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
   spawnMonstersByProximity: 1
   monsterSpawnCellSize: 64
   monsterSpawnDistance: 64
@@ -203,12 +569,12 @@ MonoBehaviour:
   _monsterSpawnAreas:
   - bounds:
       m_Center: {x: 2253, y: 38.1337, z: 1046.5}
-      m_Extent: {x: 9, y: 0.1831, z: 5.5}
+      m_Extent: {x: 9, y: 0.18310165, z: 5.5}
     recordIndices: 000000000100000002000000
   - bounds:
-      m_Center: {x: 1907, y: 60.66435, z: 1994.3}
-      m_Extent: {x: 3, y: 0.10495, z: 0.7}
-    recordIndices: 0300000004000000
+      m_Center: {x: 1907, y: 60.60329, z: 1992}
+      m_Extent: {x: 3, y: 0.16602, z: 3}
+    recordIndices: 030000000400000010000000
   - bounds:
       m_Center: {x: 2130.8008, y: 42.05992, z: 1136.9332}
       m_Extent: {x: 2.7757568, y: 0, z: 3.3321533}
@@ -217,3 +583,7 @@ MonoBehaviour:
       m_Center: {x: 2117.6506, y: 42.05992, z: 1158.5531}
       m_Extent: {x: 0, y: 0, z: 0}
     recordIndices: 08000000
+  - bounds:
+      m_Center: {x: 2000.5, y: 42.369774, z: 1232.5}
+      m_Extent: {x: 4.5, y: 0.51272583, z: 4.5}
+    recordIndices: 0d0000000e0000000f000000

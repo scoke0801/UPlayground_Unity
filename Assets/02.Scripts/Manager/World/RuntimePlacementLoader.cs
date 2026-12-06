@@ -4,6 +4,7 @@ using UPlayGround.Components;
 using UPlayGround.Data.World;
 using UPlayGround.Gameplay.Quest;
 using UPlayGround.Group;
+using UPlayGround.UI;
 using UnityEngine;
 
 namespace UPlayGround.Manager.World
@@ -356,6 +357,9 @@ namespace UPlayGround.Manager.World
                     dropItemActor = instance.AddComponent<DropItemActor>();
 
                 dropItemActor.Init(record.itemData, Mathf.Max(1, record.itemCount), record.interactableData);
+                dropItemActor.RequiresSubmergedPickup = record.requiresSubmergedPickup;
+                if (!string.IsNullOrWhiteSpace(record.questMarkerLocationId))
+                    MinimapMarkerRegistrar.Install(instance, record.questMarkerLocationId, MinimapMarkerType.QuestTarget);
                 InteractionRespawnManager.Instance?.RegisterRuntimePlacement(dropItemActor, guid);
             }
         }

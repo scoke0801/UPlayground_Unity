@@ -355,6 +355,12 @@ namespace UPlayGround.Editor
                 elem.FindPropertyRelative("markerLocationId"), new GUIContent("마커 위치 ID"));
             EditorGUILayout.PropertyField(
                 elem.FindPropertyRelative("markerIntent"), new GUIContent("마커 성격"));
+            EditorGUILayout.PropertyField(
+                elem.FindPropertyRelative("satisfiedByFact"), new GUIContent("이미 성립하면 달성"));
+            EditorGUILayout.PropertyField(
+                elem.FindPropertyRelative("factArgument"), new GUIContent("상태 대상"));
+            EditorGUILayout.PropertyField(
+                elem.FindPropertyRelative("supersededByObjectiveIds"), new GUIContent("대체 달성 목표 ID"), true);
 
             EditorGUI.indentLevel--;
 
@@ -382,6 +388,9 @@ namespace UPlayGround.Editor
             newElem.FindPropertyRelative("npcId").intValue           = 0;
             newElem.FindPropertyRelative("targetStringId").stringValue = "";
             newElem.FindPropertyRelative("requiredCount").intValue   = 1;
+            newElem.FindPropertyRelative("satisfiedByFact").intValue = 0;
+            newElem.FindPropertyRelative("factArgument").stringValue = "";
+            newElem.FindPropertyRelative("supersededByObjectiveIds").ClearArray();
         }
 
         // ── 보상 ─────────────────────────────────────────────────

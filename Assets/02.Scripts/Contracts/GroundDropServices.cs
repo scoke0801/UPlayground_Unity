@@ -12,8 +12,16 @@ namespace UPlayGround.Manager
         public readonly Transform Transform;
         public readonly ItemSO Item;
         public readonly int Count;
-        public GroundDropView(string id, Transform transform, ItemSO item, int count)
-        { Id = id; Transform = transform; Item = item; Count = count; }
+        public readonly bool RequiresSubmergedPickup;
+
+        public GroundDropView(string id, Transform transform, ItemSO item, int count, bool requiresSubmergedPickup = false)
+        {
+            Id = id;
+            Transform = transform;
+            Item = item;
+            Count = count;
+            RequiresSubmergedPickup = requiresSubmergedPickup;
+        }
     }
 
     /// <summary>바닥 보상 생성·예약·획득의 단일 진입점.</summary>

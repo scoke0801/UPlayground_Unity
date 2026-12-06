@@ -15,8 +15,11 @@ MonoBehaviour:
   questId: quest_main_river_basin_road
   questName: "\uD070\uAE38\uC758 \uCCAB \uC758\uB8B0"
   questType: 0
-  shortSummary: "\uB9C9\uD78C \uD070\uAE38\uC744 \uC5F4\uC5B4 \uC218\uB808\uAC00 \uB2E4\uC2DC \uB2E4\uB2D0 \uC218 \uC788\uAC8C \uD558\uC790."
-  questDescription: "\uB3CC\uB2F4\uC744 \uC9C0\uB098 \uCCAB \uAD7D\uC774\uC5D0 \uB098\uD0C0\uB09C \uAD34\uBB3C \uC138 \uB9C8\uB9AC\uB97C \uC4F0\uB7EC\uB728\uB9AC\uACE0, \uC131\uCC44 \uB9C8\uC744 \uAE38\uB4DC\uC5D0 \uD070\uAE38\uC774 \uC5F4\uB838\uB2E4\uACE0 \uC54C\uB9AC\uC790."
+  shortSummary: "\uB9C9\uD78C \uD070\uAE38\uC744 \uC5F4\uC5B4 \uC218\uB808\uAC00
+    \uB2E4\uC2DC \uB2E4\uB2D0 \uC218 \uC788\uAC8C \uD558\uC790."
+  questDescription: "\uB3CC\uB2F4\uC744 \uC9C0\uB098 \uCCAB \uAD7D\uC774\uC5D0 \uB098\uD0C0\uB09C
+    \uAD34\uBB3C \uC138 \uB9C8\uB9AC\uB97C \uC4F0\uB7EC\uB728\uB9AC\uACE0, \uC131\uCC44
+    \uB9C8\uC744 \uAE38\uB4DC\uC5D0 \uD070\uAE38\uC774 \uC5F4\uB838\uB2E4\uACE0 \uC54C\uB9AC\uC790."
   isContentEnabled: 1
   availableMapIds:
   - RiverBasin4km
@@ -27,7 +30,8 @@ MonoBehaviour:
   autoAcceptNextQuestIds: []
   objectives:
   - objectiveId: clear_road
-    description: "\uB3CC\uB2F4 \uB108\uBA38 \uCCAB \uAD7D\uC774\uC758 \uAD34\uBB3C \uC138 \uB9C8\uB9AC \uC4F0\uB7EC\uB728\uB9AC\uAE30"
+    description: "\uB3CC\uB2F4 \uB108\uBA38 \uCCAB \uAD7D\uC774\uC758 \uAD34\uBB3C
+      \uC138 \uB9C8\uB9AC \uC4F0\uB7EC\uB728\uB9AC\uAE30"
     type: 9
     targetId: 0
     npcId: 0
@@ -36,8 +40,59 @@ MonoBehaviour:
     markerIntent: 2
     requiredCount: 1
     revealAfterObjectiveIds: []
+    satisfiedByFact: 0
+    factArgument: 
+    supersededByObjectiveIds: []
+  - objectiveId: cave_voice
+    description: "\uAE38\uAC00 \uB3D9\uAD74\uC5D0\uC11C \uB4E4\uB9AC\uB294 \uC18C\uB9AC
+      \uD655\uC778\uD558\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_cave_voice_heard
+    markerLocationId: rb_cave_mouth
+    markerIntent: 3
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - clear_road
+    satisfiedByFact: 0
+    factArgument: 
+    supersededByObjectiveIds:
+    - cave_rescue
+    - tell_guild
+  - objectiveId: cave_rescue
+    description: "\uB3D9\uAD74\uC5D0 \uAC07\uD78C \uC0AC\uB78C \uAD6C\uD558\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_cave_joined
+    markerLocationId: rb_cave_mouth
+    markerIntent: 3
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - cave_voice
+    satisfiedByFact: 2
+    factArgument: Lili
+    supersededByObjectiveIds:
+    - tell_guild
+  - objectiveId: road_pair
+    description: "\uB3D9\uAD74 \uBC16 \uAE38\uBAA9\uC758 \uAD34\uBB3C \uC815\uB9AC\uD558\uAE30"
+    type: 9
+    targetId: 0
+    npcId: 0
+    targetStringId: rb_road_pair_cleared
+    markerLocationId: rb_road_pair
+    markerIntent: 2
+    requiredCount: 1
+    revealAfterObjectiveIds:
+    - cave_rescue
+    satisfiedByFact: 3
+    factArgument: rb_road_pair_cleared
+    supersededByObjectiveIds:
+    - tell_guild
   - objectiveId: tell_guild
-    description: "\uC131\uCC44 \uB9C8\uC744 \uAE38\uB4DC\uC5D0 \uD070\uAE38\uC774 \uC5F4\uB838\uB2E4\uACE0 \uC54C\uB9AC\uAE30"
+    description: "\uC131\uCC44 \uB9C8\uC744 \uAE38\uB4DC\uC5D0 \uD070\uAE38\uC774
+      \uC5F4\uB838\uB2E4\uACE0 \uC54C\uB9AC\uAE30"
     type: 9
     targetId: 0
     npcId: 0
@@ -46,11 +101,16 @@ MonoBehaviour:
     markerIntent: 1
     requiredCount: 1
     revealAfterObjectiveIds:
-    - clear_road
+    - road_pair
+    satisfiedByFact: 0
+    factArgument: 
+    supersededByObjectiveIds: []
   reward:
     gold: 0
     exp: 0
-    items: []
+    items:
+    - itemId: 501
+      count: 1
   showInHudOnUpdate: 1
   isRepeatable: 0
   autoComplete: 0

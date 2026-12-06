@@ -104,6 +104,10 @@ namespace UPlayGround.Data.World
 
         [Tooltip("DropItem RuntimeData 복원용 아이템 수량.")]
         public int itemCount = 1;
+        [Tooltip("배치한 지면 아이템을 가리킬 퀘스트 표식 ID. 비우면 표식을 추가하지 않는다.")]
+        public string questMarkerLocationId;
+        [Tooltip("수면 아래에서만 플레이어가 지면 아이템을 주울 수 있게 한다.")]
+        public bool requiresSubmergedPickup;
 
         public Vector3 position;
         public Quaternion rotation = Quaternion.identity;

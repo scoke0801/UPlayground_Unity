@@ -1,0 +1,67 @@
+{
+  "sha256": "712f6ee81798c24cedca00db3709aa0ed0573018a503ec195793459dc6fc6fb6",
+  "fps": 30,
+  "bones": 12,
+  "vertices": 9661,
+  "triangles": 19070,
+  "max_weight_sum_error": 2.9802322387695312e-08,
+  "clips": {
+    "Attack01": {
+      "sample_intervals": 33,
+      "duration_seconds": 1.1,
+      "max_vertex_travel_m": 0.67105,
+      "minimum_ground_z_m": 0.0,
+      "max_root_origin_distance_m": 0,
+      "endpoint_delta_m": 0.0
+    },
+    "Attack02": {
+      "sample_intervals": 46,
+      "duration_seconds": 1.5333333333333334,
+      "max_vertex_travel_m": 0.81693,
+      "minimum_ground_z_m": 0.0,
+      "max_root_origin_distance_m": 0,
+      "endpoint_delta_m": 0.0
+    },
+    "Attack03": {
+      "sample_intervals": 38,
+      "duration_seconds": 1.2666666666666666,
+      "max_vertex_travel_m": 0.55045,
+      "minimum_ground_z_m": 0.0,
+      "max_root_origin_distance_m": 0,
+      "endpoint_delta_m": 0.0
+    },
+    "Die": {
+      "sample_intervals": 56,
+      "duration_seconds": 1.8666666666666667,
+      "max_vertex_travel_m": 1.36271,
+      "minimum_ground_z_m": -0.0,
+      "max_root_origin_distance_m": 0,
+      "endpoint_delta_m": 1.292741,
+      "last_ten_intervals_delta_m": 0.0
+    },
+    "Hit": {
+      "sample_intervals": 13,
+      "duration_seconds": 0.43333333333333335,
+      "max_vertex_travel_m": 0.22416,
+      "minimum_ground_z_m": 0.0,
+      "max_root_origin_distance_m": 0,
+      "endpoint_delta_m": 0.0
+    },
+    "Hurt": {
+      "sample_intervals": 32,
+      "duration_seconds": 1.0666666666666667,
+      "max_vertex_travel_m": 0.56891,
+      "minimum_ground_z_m": 0.0,
+      "max_root_origin_distance_m": 0,
+      "endpoint_delta_m": 0.0
+    },
+    "Move": {
+      "sample_intervals": 28,
+      "duration_seconds": 0.9333333333333333,
+      "max_vertex_travel_m": 0.16011,
+      "minimum_ground_z_m": 0.0,
+      "max_root_origin_distance_m": 0,
+      "endpoint_delta_m": 0.0
+    }
+  }
+}

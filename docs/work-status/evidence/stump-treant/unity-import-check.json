@@ -1,0 +1,33 @@
+﻿{
+  "import": {
+    "prefab": "Assets/08.Models/Characters/StumpTreant/StumpTreant_Visual.prefab",
+    "size": [
+      1.18090892,
+      1.04804969,
+      0.5437019
+    ],
+    "minY": 0,
+    "prefabGuid": "7fd2ab1b2a6150c4d833d73a7de07617",
+    "modelGuid": "9f793d9e6b364bb4fa8fb7cb4fdee827",
+    "count": 1,
+    "triangles": 19070,
+    "materials": 7,
+    "shader": "lilToon",
+    "bark": "1024x1024",
+    "cut": "1024x1024",
+    "activeSceneDirty": false
+  },
+  "preview": {
+    "treantH": 1.04804969,
+    "entH": 3.33728027,
+    "comparisonDistance": 6.407578,
+    "activeSceneDirty": false
+  },
+  "finalImportConsole": {
+    "errors": 0,
+    "warnings": 0,
+    "top": [],
+    "omitted": 0
+  },
+  "fbxSha256": "BA08A5459AD3899A864C49C782BD86B23354CC71D1A09CD254BB8243228139BF"
+}

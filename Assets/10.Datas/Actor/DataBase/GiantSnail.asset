@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: GiantSnail
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.ActorDefinitionSO
+  actorId: GiantSnail
+  displayName: "\uAC70\uB300 \uB2EC\uD33D\uC774"
+  description: "\uC0AC\uC554\uCC98\uB7FC \uB2E8\uB2E8\uD55C \uB098\uC120 \uAECD\uB370\uAE30\uB97C
+    \uC9CA\uC5B4\uC9C4 \uAC70\uB300\uD55C \uB2EC\uD33D\uC774."
+  actorType: 18
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 1298057824667352827, guid: 15e1c7d7d3c8f9d409a4b6dd8ceb93ce, type: 3}
+  attributeProfile: {fileID: 11400000, guid: d00c260f0bb50fd4b858fdf86467acf3, type: 2}
+  poiseData: {fileID: 0}
+  monsterProfile: {fileID: 0}
+  breakGaugeData: {fileID: 0}
+  monsterScaling: {fileID: 0}
+  grade: 0
+  level: 1
+  combatElement: 0
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 0}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 0}
+  behaviorData: {fileID: 0}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 0
+  goldReward: 0

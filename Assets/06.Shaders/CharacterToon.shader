@@ -19,6 +19,9 @@ Shader "UPlayground/Character/CharacterToon"
   _InkWidth("안쪽 선 폭",Range(0,2))=1
   _HairWeight("모발 방향광 강도",Range(0,1))=0
   _Gloss("광택 강도",Range(0,1))=0.05
+  _GelFlow("젤 표면 물결 강도",Range(0,1))=0
+  _GelFinish("젤 반사 강도",Range(0,1))=1
+  _GelCore("젤 핵 집광 강도",Range(0,1))=1
   _Power("광택 지수",Range(2,128))=24
   [Toggle(_CHARACTER_RIM)] _UseRim("주광 림라이트",Float)=0
   _RimTint("윤곽 반사색",Color)=(0.85,0.88,1,1)
@@ -74,6 +77,7 @@ Shader "UPlayground/Character/CharacterToon"
   TEXTURE2D(_FabricRegions); SAMPLER(sampler_FabricRegions);
   TEXTURE2D(_DitherTex);
   CBUFFER_START(UnityPerMaterial)
+   float _GelFlow, _GelFinish, _GelCore;
    float4 _BaseMap_ST, _BaseColor, _Shade, _HeadForward, _HeadRight;
    float _FaceWeight, _HairWeight, _Gloss, _Power, _Cutoff, _Cull, _SrcBlend, _DstBlend, _ZWrite;
    float4 _RimTint;
@@ -266,6 +270,34 @@ Shader "UPlayground/Character/CharacterToon"
      color=lerp(color,trim,region.r);
      color+=(1-saturate(region.r+weave))*grazing*half3(0.035,0.019,0.051)*broadLight;
     #endif
+    UNITY_BRANCH if (_GelFlow > 0)
+    {
+     half3 baseLighting = color;
+     // 둘레 UV의 양 끝에서 이어지는 두 파동이 몸체를 따라 흐른다.
+     float around=i.uv.x*6.2831853;
+     float wave=sin(around*2+i.uv.y*10-_Time.y*2.1);
+     float crossWave=cos(around*3-i.uv.y*13+_Time.y*1.45);
+     half3 tangent=SafeNormalize(cross(i.strandWS,n));
+     half3 liquidNormal=normalize(n+_GelFlow*(wave*tangent*0.16+crossWave*cross(n,tangent)*0.10));
+     half grazing=pow(1-saturate(dot(liquidNormal,view)),2.2);
+     half3 surfaceVS=TransformWorldToViewDir(liquidNormal);
+     // 넓은 몸체 위에서 흐르는 두 반사 띠를 곡면을 따라 가늘게 끊는다.
+     half stripe=surfaceVS.y-0.49+0.27*surfaceVS.x+0.09*surfaceVS.x*surfaceVS.x;
+     half streak=(1-smoothstep(0.022,0.085,abs(stripe)))*smoothstep(-0.86,-0.55,surfaceVS.x)*(1-smoothstep(-0.02,0.44,surfaceVS.x));
+     color+=half3(0.47,0.70,0.64)*streak*(indirect+key.color*direct);
+     color=lerp(color,color*0.56+half3(0.09,0.34,0.28)*(indirect+key.color*direct),smoothstep(0.10,0.70,grazing)*0.75);
+     half glint=saturate(dot(liquidNormal,h));
+     half3 reflected=GlossyEnvironmentReflection(reflect(-view,liquidNormal),i.positionWS,0.21,1,inputData.normalizedScreenSpaceUV);
+     half thinLight=smoothstep(-0.35,0.8,dot(-liquidNormal,l))*grazing;
+     color+=reflected*(0.045+0.46*grazing);
+     color+=key.color*direct*(pow(glint,42)*0.31+smoothstep(0.981,0.996,glint)*0.52);
+     color+=half3(0.18,0.64,0.49)*(thinLight*key.color*direct+0.14*grazing);
+     // 호박빛 중심의 경계에 약한 집광 띠가 맺힌다.
+     half core=saturate((c.r-c.b)*3);
+     half ripple=pow(saturate(0.5+0.5*sin(i.uv.y*28+wave*2.1+crossWave+_Time.y*1.35)),5);
+     color+=half3(0.30,0.16,0.045)*core*ripple*_GelCore*_GelFlow*(indirect+key.color*direct);
+     color=lerp(baseLighting,color,_GelFinish);
+    }
     #if defined(_CHARACTER_FRINGE)
      half3 occlusion=SAMPLE_TEXTURE2D(_FringeOcclusion,sampler_FringeOcclusion,i.faceUV).rgb;
      half side=dot(l,_HeadRight.xyz);

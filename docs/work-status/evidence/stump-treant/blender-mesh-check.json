@@ -1,0 +1,33 @@
+{
+  "parts": 63,
+  "tris": 19070,
+  "bounds": [
+    [
+      -0.5891533493995667,
+      0.5917556285858154
+    ],
+    [
+      -0.27923932671546936,
+      0.26446253061294556
+    ],
+    [
+      0.0,
+      1.0480496883392334
+    ]
+  ],
+  "topology_issues": [],
+  "uv_missing": [],
+  "packed_images": [
+    "T_StumpTreant_Bark.png",
+    "T_StumpTreant_Cut.png"
+  ],
+  "materials": [
+    "MAT_StumpTreant_Amber",
+    "MAT_StumpTreant_Bark",
+    "MAT_StumpTreant_Cut",
+    "MAT_StumpTreant_Glint",
+    "MAT_StumpTreant_Leaf",
+    "MAT_StumpTreant_Moss",
+    "MAT_StumpTreant_Shadow"
+  ]
+}

@@ -1,0 +1,8 @@
+Jail (2281.44, 98.41, 2184.40) / 166.3 / 4 / Deco_Jar_Terrace,RB_Stonegate_RowWorkshops,CargoCrate,TGV_Birch_Tree_06A
+Barracks (2302.34, 94.16, 2184.97) / 181.7 / 2 / RB_Stonegate_ClothShop,TGV_Birch_Tree_06A
+Bakehouse (2240.03, 103.83, 2206.94) / 148.8 / 1 / RB_Stonegate_PorchFarm
+CourtHomes (2186.30, 83.59, 2085.00) / 78.6 / 0 / 
+Stable (2254.22, 98.69, 2002.93) / 23.5 / 15 / PF_Farm_Hay_Bale_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,RB_Stonegate_RowWorkshops,TGV_Birch_Tree_06A
+Warehouse (2411.87, 77.24, 2132.10) / 257.8 / 1 / RB_Stonegate_Granary
+WashCourt (2411.69, 73.24, 2073.18) / 287.3 / 1 / RB_Stonegate_TimberCottage
+Granary (2353.77, 85.93, 2004.09) / 332.6 / 6 / RB_Stonegate_RowWorkshops,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,PF_Farm_PumpkinGrown_01,TGV_Birch_Tree_06A

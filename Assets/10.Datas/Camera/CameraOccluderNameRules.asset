@@ -655,6 +655,11 @@ MonoBehaviour:
     coversInterior: 1
     note: "\uD3C9\uC9C0\uBD95 \uC0AC\uC554 \uC8FC\uD0DD\xB7\uB9DD\uB8E8\uC758 \uC9C0\uBD95
       \uCDA9\uB3CC"
+  - namePattern: RB_CitadelFacility_
+    isPrefix: 1
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 감옥과 생활 시설의 지붕·천장"
   - namePattern: RB_DesertStonework_
     isPrefix: 1
     mode: 1

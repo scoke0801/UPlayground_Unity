@@ -26,6 +26,44 @@
 
 회신은 `항목 ID / 통과·실패·미수행 / 위치와 증상 / 영상 또는 Profiler 캡처` 형식으로 남긴다. [월드와 아트 위키](../wiki/world-art.md)
 
+## 중앙 성채 도시 개편 시안
+
+### 중앙 성채 생활 시설 월드 배치
+
+#### 세탁장 수조와 창고 처마
+
+세탁장 수조를 처마 기둥에서 떨어뜨려 두 시설 사이에 바닥이 드러나도록 했다. 수조 턱에 덮개돌과 빨래판을 얹고 전용 수면 재질로 흰 반사광을 줄였다. Unity에서 같은 자리의 [수정 전](evidence/citadel-expansion/wash-before.jpg)과 [수정 후](evidence/citadel-expansion/wash-after.jpg), [수조 옆 눈높이](evidence/citadel-expansion/wash-detail.jpg)를 확인했다.
+
+위 Unity 캡처는 수조를 처음 분리한 판이다. 이때 도로에서 출입구까지 경로가 이어졌으나 수조 옆 뒤뜰 경로는 끊겼다. 최종 FBX는 기단 사이를 2.05m로 넓혔다. Blender에서 통로 9m의 243개 표본을 검사한 결과 중심선과 충돌체 사이의 최소 거리는 0.698m였다. 프로젝트 FBX와 내보낸 원본의 해시가 일치한다. 최종 재임포트 시 Unity MCP 연결이 끊겨 뒤뜰 경로와 최종 Unity 화면은 재검증 대기다. [충돌 실측](../../Tools/Art/CitadelExpansion/Export/wash-fit-audit.json)
+
+창고에서 표시된 파란 지붕 아래는 현행 모델의 목재 벽체가 막고 있다. [동쪽 처마](evidence/citadel-expansion/register-east.jpg)와 [서쪽 처마](evidence/citadel-expansion/register-west.jpg)를 확인했다. 실제 플레이어 이동과 카메라 조작은 사용자 테스트 대기다.
+
+#### 마구간 접지와 처마·울타리 보정
+
+마구간 물통 밑면과 충돌면이 각각 모델 바닥보다 20cm, 20.5cm 높았다. 마구간 앞 판석과 원형 받침을 물통 아래까지 이어 시각·충돌 바닥을 맞췄다. 칸막이에서 28cm 떨어져 있던 가로대는 칸막이 쪽으로 옮기고 자유단에 세로 기둥을 세웠다. 같은 지붕 제작 방식을 사용한 건물 11종은 지붕 곡면 아래에 도리와 서까래를 맞췄다. [물통](evidence/citadel-expansion/fixed-tub.jpg) · [칸막이](evidence/citadel-expansion/fixed-stalls.jpg) · [창고 처마](evidence/citadel-expansion/fixed-warehouse.jpg)
+
+사진에 나온 측면 작업대는 기존 외성 염색집이다. 외성 2곳의 전면 판재를 열린 선반과 천 걸이로 바꾸고 중성 1곳에도 해당 변형에 맞는 선반과 차양 받침을 적용했다. [이전](evidence/citadel-expansion/dye-side-before.jpg) · [수정 후](evidence/citadel-expansion/dye-side-after.jpg)
+
+성채 농가 울타리 9줄의 가로대 18구간을 지면 경사에 맞추고 끝기둥 9개를 보강했다. 세 단계 LOD와 충돌 형상을 함께 수정했다. 중성 남문 앞 두 구간을 길가 쪽으로 2.3m 옮긴 뒤 끝기둥과 문루 통행 중심선 사이의 수평거리는 3.49m였다. 지형·충돌체 기준 임시 NavMesh에서 좌·중·우 세 경로의 성문 통과를 확인했다. 실제 TPS 조작은 사용자 테스트 대기다. [문루 앞 울타리](evidence/citadel-expansion/fixed-fence.jpg) · [경사 실측](evidence/citadel-expansion/fence-fit.txt) · [성문 검사](evidence/citadel-expansion/gate-after-fit.txt) · [시설 출입 검사](evidence/citadel-expansion/nav-after-fit.txt)
+
+건물 프리팹 11개의 이름을 카메라 가림 규칙에 등록했다. Unity EditMode에서 `CameraOccluderNameRulesTests` 8건 통과, 실패·건너뜀 0건을 확인했다. 실제 TPS 카메라의 실내 진입·이탈은 사용자 테스트 대기다.
+
+중성 북쪽에 감옥과 병영, 외성에 공동 빵집·안뜰 주택·마구간·창고·세탁 마당·곡물창고를 배치했다. 각 필지에 실제 지면 모서리 높이에 맞춰 석축과 순환로 쪽 진입 경사로를 만들었다. 서쪽 주택은 기존 필지의 약 6m 높이 차를 피해서 서문 남쪽으로 옮겼다. [부지별 좌표와 비활성화한 기존 배치물](evidence/citadel-expansion/sites.txt) · [편집 원본과 FBX 검사](../../Tools/Art/CitadelExpansion/Export/) · [Unity 프리팹](../../Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelExpansion/)
+
+남문 경비 초소, 우물 장터 점포, 대장간 보조 작업채를 더해 모두 11곳을 저장했다. 기존 여관을 계속 사용한다. 저장 씬을 다시 열어 프리팹 출입 지점 11개와 가시 재질 누락 0개를 확인했다. 지형·충돌체 기반 임시 NavMesh에서 11곳의 경사로 끝→출입구와 감옥의 출입구→경비·수용 마당 경로가 연결됐다. 고정 철창 안쪽 수감자 배치 지점 3곳은 모두 보행면을 찾았고, 외부에서 철창을 통과하는 경로는 끊겼다. 실제 범죄자 NPC 생성, 감방 문 개폐, TPS 이동과 미술 인수는 별도다. 건물에는 별도 원거리 LOD가 없다. [소형 건물 좌표](evidence/citadel-expansion/annex-sites.txt) · [경로 검사](evidence/citadel-expansion/nav.txt)
+
+Unity 고정 화면에서 기존 건물의 GPU Resident Drawer 잔상이 보여 촬영 중에만 해당 기능을 끈 URP 복제본을 사용했다. 촬영 후 기존 설정으로 복귀했다. [배치 전](evidence/citadel-expansion/before.jpg) · [배치 후](evidence/citadel-expansion/after.jpg) · [감옥](evidence/citadel-expansion/jail.jpg) · [수용 마당에서 본 감방](evidence/citadel-expansion/yard.jpg) · [마구간](evidence/citadel-expansion/outer.jpg) · [장터 점포](evidence/citadel-expansion/market.jpg)
+
+**사용자 표시 구역 반영.** 외성의 반복 주택과 빈 띠를 제빵·건조, 주거·세탁, 마구간·수레, 저장·하역 마당으로 나눴다. 중성 북쪽에는 범죄자 NPC가 머무를 감방과 수용 마당을 갖춘 감옥(J), 동쪽에는 별도 병영을 제안했다. 동문 주변은 창고와 생활 마당으로 구분했다. [보강 배치도](evidence/citadel-layout-revision/plan-v2.png) · [감옥과 외성 건물 변형 시트](evidence/citadel-layout-revision/buildings-v2.png) · [배치 범례](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md#개편-시안)
+
+위 내용은 개편 시안 제작 시점의 기록이다. 실제 필지와 저장본 검증은 위 월드 배치 기록을 따른다.
+
+기존 조감에서는 순환로를 따라 고립된 건물과 비슷한 폭의 빈 터가 반복된다. [성곽 탑뷰](river-basin-keep-court-evidence/walled-town-plan.jpg), [상점 배치 후 Unity 조감](evidence/citadel-shops/Overview.jpg), [길드 위치](citadel-guild-hall.md#성채-배치도-02번-월드-배치), [세 상점 필지 실측](citadel-shops.md#필지-실측)을 기준으로 개편안을 만들었다. 장터는 분수 후보 대신 기존 우물을 구심점으로 삼았고, 거리와 경사가 다른 세 상점은 기존 필지를 기준으로 보조 건물과 마당을 배치했다.
+
+**개념 시안 제작 완료.** 내장 ImageGen으로 [도시 배치도](evidence/citadel-layout-revision/plan.png), [건물 시트](evidence/citadel-layout-revision/buildings.png), [길드 앞 눈높이](evidence/citadel-layout-revision/street.png)를 만들었다. [생성 프롬프트와 참조](evidence/citadel-layout-revision/imagegen-prompts.md) · [배치 범례와 제작 후보](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md#개편-시안)
+
+**Unity 블록아웃과 플레이 확인 미수행.** 실제 배치 단계에서 남문→길드 간판→우물 장터→대장간 진입을 눈높이에서 확인하고, 남쪽 점포 앞 경사·기단 및 성문·순환로 연결을 측정한다. 세부 문루 위치와 포석 폭은 씬에서 대조한다.
+
 ## 중앙 성채 건물과 NPC 배치 설계
 
 **배치 개념도 제작.** 기존 삼중 성곽과 순환로, 남서쪽 길드 접수 위치를 기준으로 건물·NPC·상호작용 8곳을 정리했다. 접수원 기준점은 스토리의 기존 보고 위치이며, 장터·공방·농막에 제시한 기준점은 이전에 저장한 배치 기록과 대조했다. 건물 용도와 NPC가 서는 자리 일부는 블록아웃 후보로 제안했다. [최종 ImageGen 배치도](river-basin-citadel-placement.png) · [번호별 배치와 확인 경로](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md)
@@ -672,6 +710,12 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 **RB-B3-ART-01 · 사용자 테스트 대기.** 대상 씬의 기본 TPS로 마을에서 B3 방향을 따라 간다. 지도와 마커를 끄고 갈림길에서 다리와 하강로를 각각 찾는다. 다리 입구와 발판 사이에서 지표가 끊겨 보이거나 조작이 걸리는지 확인한다. E2로 내려갔다가 같은 갈림길로 돌아오며 방향을 놓친 지점을 남긴다. 야간과 안개에서 이정표 및 하강로 가독성은 별도 확인한다. `RB-B3-ART-01 / 시간·구간 / 통과·실패·미수행 / 실제 결과 / 화면`으로 기록한다.
 
 **백업과 Editor 상태.** 작업 전 [디스크 씬](../../output/river-basin-b3-art-20261125/disk-before.unity)과 [열린 씬](../../output/river-basin-b3-art-20261125/open-before.unity)을 각각 백업했다. 새 판재와 길 메시를 권역용 에셋에 저장했다. 기존 씬 인스턴스에만 발판, 이정표, 관목 보정을 적용했다. 작업 중 시작한 Play를 종료했고 종료 전후 Console 오류는 0건이다. Player·Addressables 빌드는 미수행이다. [Editor 종료 상태와 저장 데이터 해시 대조](river-basin-b3-art-evidence/editor-session.txt)
+
+### 시작의 마을 몬스터 외형 테스트 배치
+
+북서 출구 바깥 초지에 강변 슬라임 (2246, 38.439, 1086), 그루터기 트렌트 (2257, 38.732, 1095), 거대 달팽이 (2268, 39.098, 1105)를 한 마리씩 배치했다. 세 모델은 월드 로더가 직접 생성하는 외형 확인용이다. 기존 첫 의뢰 몬스터와는 38~53m 떨어져 있다. [배치 데이터](../../Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_OpeningEncounter.asset)
+
+Unity Editor에서 지형 표면을 측정했고, 저장본을 다시 읽어 격리 프리뷰에 세 모델을 인스턴스화했다. 모델과 재질 참조가 모두 해석됐고 각 모델의 렌더 경계에 겹치는 비지형 콜라이더는 없었다. 열린 월드 씬에 미저장 변경이 있어 Play 검증은 미수행이다. 실제 플레이 화면은 사용자 테스트 대기이며 세 액터의 스폰 프리팹과 전투 연결은 남아 있다.
 
 ### 시작의 마을 호숫가 능선 연결
 
@@ -1838,3 +1882,47 @@ Editor Play 실측은 대기 중이다. Boot 편집 상태에서 격리 세션 �
 [1440p 원시 표본 662행](../../Tools/RiverBasinWorld/Rebuild/RiverBasin4km_1440p_SharedObservation.csv). GPU 시간이 0인 행은 GPU 백분위 계산에서 제외했다.
 
 **1080p 재시도.** 유휴 확인 후 격리 세션 20261201_235754_807을 시작하고 Game View의 Full HD 프리셋(index 3)을 확인했다. 월드 진입 뒤 다른 작업의 컴파일과 프리팹 검사가 겹쳤고, 계측 시작 직전 Game View와 메인 카메라가 모두 3840×2160(index 6)으로 바뀌었다. 해상도 검사에서 프로브가 플레이어 이동 전에 종료됐다. 따라서 서부 숲 1080p 유효 표본은 0개다. 다음 비교는 같은 Editor의 다른 작업이 끝난 뒤 수행한다.
+
+## 깊은 숲 건물 근접 재제작
+
+기존 엘프 건물은 과한 반사와 단순한 형태로 사용자 미술 검수에서 불합격했다. 프리뷰에서 활성인 회관 골조 34개, 주거 벽체 27개, 장터 11개, 염색대 3개가 각각 3단계 LOD를 사용한다. 주거는 골조와 벽체를 조합하므로 모듈 수와 동수가 다르다. 마을 중심·외곽·블록아웃 루트의 충돌체 721개를 교체 전 기준으로 기록했다. [외곽 주거](river-basin-forest-buildings/before-0.jpg) · [수관 회관](river-basin-forest-buildings/before-1.jpg) · [장터와 염색대](river-basin-forest-buildings/before-2.jpg)
+
+**프리뷰 재배치 반영 · 사용자 미술 확인 대기.** 회관은 박공 트러스·목심·서까래, 주거는 측면 창·셔터·창턱·마루, 가판은 천막 가장자리와 진열대, 염색대는 직물 고리와 통의 판재를 다시 제작했다. ImageGen 목리·녹청·직물 텍스처를 사용했고 지붕 재질의 금속성을 0, 매끄러움을 0.24로 낮췄다. 기존 위치·회전·진입 방향에 새 FBX 4종의 LOD 3단계를 연결했다. [Blender 원본과 제작 스크립트](../../Tools/RiverBasinWorld/ElvenVillage/CloseRange/) · [Unity 모델·재질](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/ElvenVillage/CloseRange/) · [외곽 주거](river-basin-forest-buildings/after-0.jpg) · [수관 회관](river-basin-forest-buildings/after-1.jpg) · [장터와 염색대](river-basin-forest-buildings/after-2.jpg)
+
+저장 씬을 다시 열어 225개 렌더러의 LOD 등록, 재질 슬롯 수, 지정 텍스처 연결에서 오류 0건을 확인했다. 교체 전후 충돌체 721개의 경계·활성 상태가 동일했다. 외곽 현관 진입판·계단 중심 175곳 모두 바닥이 검출됐다. 동쪽 작업 마당 디딤단 한 곳(X 1303.11, Z 2304.62)은 인체 여유 검사에서 기존 지형과 겹쳤다. 실제 보행 차단 여부는 미확인이다. 사용자 테스트는 남쪽 진입에서 수관 회관을 거쳐 동쪽 마당으로 걸으며 역광·야간의 반사, 가까운 목재와 천의 질감, 디딤단 통과와 프레임을 확인한다. 정규 월드 Bake 및 Player 빌드는 미수행이다.
+## 중앙 성채 건물 간격과 골목
+
+중성 장터의 가판과 공방, 외성의 주택·창고 등 32동의 위치 또는 방향을 조정했다. 포목점에 붙은 찻집 가판을 옆으로 물리고, 외성 농가와 창고가 마당을 사이에 두도록 틀었다. 성문·길드·감옥 등 고정 시설과 기존 순환로를 기준으로 주변 건물과 성벽, 도로 폭, 경사와 소품을 대조했다. [성채 배치 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md)
+
+Unity에서 활성 건물·성벽 등 260개의 렌더러 경계를 수평면의 볼록 외곽선으로 묶었다. 건물이 포함된 인접 쌍의 외곽선이 겹친 사례는 7쌍에서 0쌍으로, 분리축 기준 간격 2m 미만은 33쌍에서 9쌍으로 줄었다. 남은 9쌍에는 경비초소·감옥과 성벽 사이가 포함된다. 건물 바깥 치수에 관한 수치이며 보행 검사는 별도로 수행한다. 이동 후 경사 진입판 11곳에서 길 쪽 끝을 지면에 맞췄고 보이는 면과 충돌면에 같은 메시를 연결했다. [진입면 메시](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/CitadelRelocatedApproaches.asset)
+
+[재배치 위치도](river-basin-keep-court-evidence/spacing-site-plan.svg) · [재배치 전 성채 전경](river-basin-keep-court-evidence/spacing-city-before.jpg) · [재배치 전 포목점과 가판](river-basin-keep-court-evidence/spacing-market-before.jpg)
+
+독립 검토에서 저장 씬의 31동 이동, 1동 제자리 회전, 전체 12동의 회전 변화와 경사 진입로 31개의 시각·충돌 메시 참조를 대조했다. 이동 대상에 딸린 진입판 17개의 도로 쪽 양끝 34점을 Unity에서 측정한 결과 지형과의 높이 차이는 -2.6~+6.6cm였다. 새 현관과 기존 순환로 사이 14곳에 다진 흙길을 이어 붙였다. 세 골목에서 반경 33cm 캡슐을 9점씩 검사해 창고와 농가 사이에서 장독대가 걸리는 것을 발견했고, 장독대를 옆마당으로 4.47m 옮겼다. 실제 TPS 왕복 이동과 카메라 가림은 사용자 테스트 대기다.
+
+최종 저장 씬을 다시 열어 진입 골목 메시 670정점이 연결된 것을 확인했다. 장독대 이동 후 같은 캡슐로 포목점, 창고·농가, 찻집 옆 골목을 다시 검사해 27개 표본 모두에서 장애물과 겹치지 않았다. [포목점과 가판 사이에서 내려다본 장터](river-basin-keep-court-evidence/spacing-market-eye.jpg)
+
+### 중앙 성채 길드 앞마당 재배치
+
+**구현 반영 · 사용자 테스트 대기.** 길드 현관을 가리던 찻집과 곡물창고를 중성 서쪽 순환로 너머의 빈 필지로 옮겼다. 찻집의 새 월드 좌표는 X 2256 / Y 87.01 / Z 2110, 곡물창고는 X 2261.5 / Y 89.72 / Z 2132다. 두 건물 출입구를 순환로 쪽으로 돌리고 곡물창고 옆에 장독대를 배치했다. 기존 길드와 접수원 위치, 건물 프리팹 참조, 순환로를 유지했다. [성채 배치 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md#모험가-길드의-두-층) · [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)
+
+경사에 맞춘 석축과 경사판 4곳은 시각과 충돌에 같은 메시를 쓴다. 씬을 다시 열어 참조를 대조했고, 경사판 52개 표본과 길드 정면 12m의 17개 표본 모두에서 바닥을 검출했다. 반경 30~32cm 캡슐 검사에서 장애물과 겹친 표본은 0개였다. 스토리 배치 검증 도구는 오류·경고 없이 저장 씬의 배치 목록을 출력했다. 실제 TPS로 순환로에서 길드 정면으로 진입하고, 찻집 정면과 곡물창고 양쪽 문턱을 왕복하는 확인이 남았다. 월드 Bake는 미수행이다. [석축·경사판 메시](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/CitadelGuildCourtFootings.asset)
+
+[조감 전](river-basin-keep-court-evidence/guild-spacing-before-0.jpg) · [조감 후](river-basin-keep-court-evidence/guild-spacing-after-0.jpg) · [눈높이 전](river-basin-keep-court-evidence/guild-spacing-before-1.jpg) · [눈높이 후](river-basin-keep-court-evidence/guild-spacing-after-1.jpg) · [새 필지](river-basin-keep-court-evidence/guild-spacing-relocated-0.jpg) · [찻집](river-basin-keep-court-evidence/guild-spacing-relocated-1.jpg) · [곡물창고](river-basin-keep-court-evidence/guild-spacing-relocated-2.jpg)
+
+기존 사용자 수정이 들어 있는 작업 전 씬 사본은 `output/RiverBasinWorld/GuildSpacing/RiverBasin4km.before.unity`에 보관했다(37,264,187바이트).
+
+## 중앙 성채 외성 호박밭
+
+**경작지와 덩굴 재제작.** 사용자가 지적한 성벽 옆 밭은 X 2406.54 / Z 2152.28이다. 처음 수정한 화면에서도 이랑 사이에 잔디가 남아 흙 세 덩어리처럼 보였다. Astra 아티스트가 Blender로 밭 가장자리부터 세 이랑과 고랑까지 이어지는 단일 표면과, 낮은 줄기에서 넓은 잎 여덟 장과 꽃이 뻗는 호박 덩굴을 제작했다. Blender MCP 연결이 끊긴 뒤 Blender CLI로 FBX 내보내기와 재수입 검증을 마쳤다. [제작 원본](../../Tools/RiverBasinWorld/KitchenGarden/) · [Unity 모델·재질](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/KitchenGarden/)
+
+활성 경작지 6곳의 경사에 맞춰 흙 표면을 구부리고 고랑을 어둡게 채색했다. 맨 가장자리는 기존 잔디로 옅어진다. 43개 식재 위치에 덩굴 72개와 열매 34개를 배치하고 열매 하단을 실제 두둑 높이에 맞췄다. 노출된 두 곳에는 낮은 목책, 수확 바구니와 물뿌리개를 배치했다. 흙은 기존 경작토 텍스처를 썼다. 저장본의 덩굴 LOD 그룹 6개와 식재 렌더러 재질을 확인했으며 누락된 재질은 0개였다.
+
+Unity 편집 모드에서 같은 구도로 전후를 비교하고 지상 1.65m 눈높이와 6곳 전경을 확인했다. 실제 TPS 이동 중 화면과 사용자 미술 검수는 대기 중이다. [재제작 전](river-basin-keep-court-evidence/kitchen-garden-before.jpg) · [재제작 후](river-basin-keep-court-evidence/kitchen-garden-after.jpg) · [눈높이](river-basin-keep-court-evidence/kitchen-garden-eye.jpg) · [6곳 전경](river-basin-keep-court-evidence/kitchen-garden-six.jpg)
+
+### 첫 배치 수정
+
+RiverBasin4km 프리뷰의 외성 텃밭 7곳 중 작물이 보이던 6곳을 수정했다. 같은 모양의 호박 68포기를 성장 단계와 열매 모양이 다른 8종 43포기로 바꿨다. 비활성 배치 16개가 있던 자리에는 새 작물을 심지 않았다. 장터와 밭이 공유하던 메시에서 해당 밭의 표면을 분리해 18개 흙두둑에 기존 경작토 재질을 연결했다.
+
+Unity 편집 모드에서 저장 씬을 다시 열어 활성 작물 수를 확인하고, 동쪽 밭을 같은 위치와 화각으로 촬영했다. 실제 플레이 카메라에서의 이동과 사용자 미술 검수는 대기 중이다. [수정 전](river-basin-keep-court-evidence/pumpkin-before.jpg) · [수정 후](river-basin-keep-court-evidence/pumpkin-after.jpg)
+

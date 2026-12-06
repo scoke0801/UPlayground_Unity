@@ -57,6 +57,7 @@ namespace UPlayGround.Animation
         private int _loopRemainingCount;
         private float _freezeTimer;
         private bool _isFrozen;
+        private bool _externalPoseHold;
         private bool _isInfiniteLooping;
         private float _infiniteLoopElapsed; // InfiniteLoop 진입 후 경과 시간
         private int _infiniteLoopStageIndex = -1; // 현재까지 진입한 InfiniteLoop 순번 (0-based, 미진입 시 -1)
@@ -886,7 +887,11 @@ namespace UPlayGround.Animation
         /// 상체 마스크가 없으면 전신을 덮으므로 재생하지 않는다. 재생했으면 true.
         /// </summary>
         public bool TryPlayUpperBodyFlinch(GameplayTag slot, float fadeDuration = 0.08f)
+            => TryPlayUpperBodyFlinch(slot, out _, fadeDuration);
+
+        internal bool TryPlayUpperBodyFlinch(GameplayTag slot, out float duration, float fadeDuration = 0.08f)
         {
+            duration = 0f;
             if (_upperBodyMask == null || IsExternalPreviewActive || _animator == null)
                 return false;
 
@@ -894,7 +899,8 @@ namespace UPlayGround.Animation
             if (set == null || !set.IsValid() || set.motions == null || set.motions.Count == 0)
                 return false;
 
-            if (PlayUpperBodyOverlay(set, fadeDuration, slot) <= 0f)
+            duration = PlayUpperBodyOverlay(set, fadeDuration, slot);
+            if (duration <= 0f)
                 return false;
 
             AnimancerLayer layer = _animator.Layers[_lastUpperBodyOverlayLayer];
@@ -1287,6 +1293,7 @@ namespace UPlayGround.Animation
                 if (_freezeTimer <= 0f)
                 {
                     _isFrozen = false;
+                    _externalPoseHold = false;
                     // Freeze 해제 시 애니메이션 속도 복원
                     ApplyCurrentPlaybackSpeed();
                     SetPlaybackLayersPaused(false);
@@ -1619,6 +1626,27 @@ namespace UPlayGround.Animation
                 _currentState.Speed = 0f;
         }
 
+        internal bool TryHoldBasePose(float duration)
+        {
+            if (!_isPlayingMotionSet || _currentState == null || _isFrozen || duration <= 0f)
+                return false;
+            _isFrozen = true;
+            _externalPoseHold = true;
+            _freezeTimer = duration;
+            _currentState.Speed = 0f;
+            return true;
+        }
+
+        internal void ReleaseBasePoseHold()
+        {
+            if (!_externalPoseHold) return;
+            _externalPoseHold = false;
+            _isFrozen = false;
+            _freezeTimer = 0f;
+            ApplyCurrentPlaybackSpeed();
+            SetPlaybackLayersPaused(false);
+        }
+
         private void HandleInfiniteLoopMode(LoopEvent loopEvt, float localTime)
         {
             // BreakInfiniteLoop로 명시적으로 해제된 이벤트는 재진입하지 않는다
@@ -1782,6 +1810,7 @@ namespace UPlayGround.Animation
             _loopRemainingCount     = 0;
             _freezeTimer            = 0f;
             _isFrozen               = false;
+            _externalPoseHold       = false;
             _isInfiniteLooping      = false;
             _infiniteLoopElapsed    = 0f;
             _infiniteLoopStageIndex = -1;

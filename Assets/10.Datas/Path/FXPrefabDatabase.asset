@@ -77,3 +77,7 @@ MonoBehaviour:
     prefab: {fileID: 3020592148087261712, guid: 404631bde4689974eb20c7cd52875c34, type: 3}
     description: "\uC232\uC758 \uC218\uD638\uC790 \uC7A5\uD310 \uD45C\uC2DC(\uBC18\uC9C0\uB984
       1)"
+  - key: SandwormBreachWarning
+    prefab: {fileID: 9142655754875214468, guid: 962410ae3d37bbf4db63dd83d5f267ed, type: 3}
+    description: "\uB3CC\uD30C \uACBD\uACC4\uC5D0\uC11C \uBA3C\uC800 \uD769\uB0A0\uB9AC\uB294
+      \uB9C8\uB978 \uBAA8\uB798"

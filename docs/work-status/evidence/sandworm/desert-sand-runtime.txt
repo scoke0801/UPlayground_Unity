@@ -1,0 +1,2 @@
+tell motion=0.4097431 position=(3839.53, 58.48, 1794.55) groundUp=(0.02, 1.00, -0.05) particles=DisplacedSand 1,FallingGrains 12,LowDust 4
+strike motion=1.185153 position=(3839.53, 58.48, 1794.55) groundUp=(0.02, 1.00, -0.05) particles=DisplacedSand 1,FallingGrains 51,LowDust 15

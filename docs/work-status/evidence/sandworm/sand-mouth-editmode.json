@@ -1,0 +1,248 @@
+{
+  "job": "d951a1d0fe24405894b64a4ea73f6bad",
+  "mode": "EditMode",
+  "summary": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 16.643078,
+    "resultState": "Passed"
+  },
+  "results": [
+    {
+      "name": "Counter_AI공격은_Counter_역할을_가진다",
+      "fullName": "UPlayGround.Ability.Tests.MonsterAbilitySetIntegrationTests.Counter_AI공격은_Counter_역할을_가진다",
+      "state": "Passed",
+      "durationSeconds": 0.5702174,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "Lian_몬스터_공격_MotionKey는_채찍_전용_Motion으로_해석된다",
+      "fullName": "UPlayGround.Ability.Tests.MonsterAbilitySetIntegrationTests.Lian_몬스터_공격_MotionKey는_채찍_전용_Motion으로_해석된다",
+      "state": "Passed",
+      "durationSeconds": 1.2244166,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "모든_AI선택_공격은_명시적_카테고리를_가진다",
+      "fullName": "UPlayGround.Ability.Tests.MonsterAbilitySetIntegrationTests.모든_AI선택_공격은_명시적_카테고리를_가진다",
+      "state": "Passed",
+      "durationSeconds": 0.081447,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "모든_몬스터_프로필은_AI_공격_AbilitySet을_가진다",
+      "fullName": "UPlayGround.Ability.Tests.MonsterAbilitySetIntegrationTests.모든_몬스터_프로필은_AI_공격_AbilitySet을_가진다",
+      "state": "Passed",
+      "durationSeconds": 0.5034112,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "몬스터_Ability_Payload는_실행_가능한_공격_정보를_가진다",
+      "fullName": "UPlayGround.Ability.Tests.MonsterAbilitySetIntegrationTests.몬스터_Ability_Payload는_실행_가능한_공격_정보를_가진다",
+      "state": "Passed",
+      "durationSeconds": 4.2256627,
+      "message": null,
+      "stackTrace": null,
+      "output": "모션 콘텐츠 보류 공격 4건 (AI 선택 제외):\nGA_dryad_01_Attack_1 ('dryad.Attack.1.01')\nGA_dryad_02_Attack_2 ('dryad.Attack.2.02')\nGA_dryad_03_Attack_3 ('dryad.Attack.3.03')\nGA_Training_Dummy_01_Attack_1 ('Training.Dummy.Attack.1.01')\r\n"
+    },
+    {
+      "name": "몬스터_ActorDefinition은_프로필과_같은_AbilitySet을_사용한다",
+      "fullName": "UPlayGround.Ability.Tests.MonsterAbilitySetIntegrationTests.몬스터_ActorDefinition은_프로필과_같은_AbilitySet을_사용한다",
+      "state": "Passed",
+      "durationSeconds": 7.8847385,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "몬스터_AI공격_MotionKey는_그_액터의_MotionSet에서_해석된다",
+      "fullName": "UPlayGround.Ability.Tests.MonsterAbilitySetIntegrationTests.몬스터_AI공격_MotionKey는_그_액터의_MotionSet에서_해석된다",
+      "state": "Passed",
+      "durationSeconds": 0.0635985,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "지상_몬스터_프리팹의_AIController는_활성화되어_있다",
+      "fullName": "UPlayGround.Ability.Tests.MonsterAbilitySetIntegrationTests.지상_몬스터_프리팹의_AIController는_활성화되어_있다",
+      "state": "Passed",
+      "durationSeconds": 0.0557684,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "BreachRequiresSupportedClearFootprint(\"평지\",True)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.BreachRequiresSupportedClearFootprint(\"평지\",True)",
+      "state": "Passed",
+      "durationSeconds": 0.1873928,
+      "message": null,
+      "stackTrace": null,
+      "output": "[Services] 등록되지 않은 서비스 계약 요청: UPlayGround.Manager.IActorObjectService\r\n"
+    },
+    {
+      "name": "BreachRequiresSupportedClearFootprint(\"낭떠러지\",False)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.BreachRequiresSupportedClearFootprint(\"낭떠러지\",False)",
+      "state": "Passed",
+      "durationSeconds": 0.0023361,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "BreachRequiresSupportedClearFootprint(\"단차\",False)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.BreachRequiresSupportedClearFootprint(\"단차\",False)",
+      "state": "Passed",
+      "durationSeconds": 0.0023954,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "BreachRequiresSupportedClearFootprint(\"벽\",False)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.BreachRequiresSupportedClearFootprint(\"벽\",False)",
+      "state": "Passed",
+      "durationSeconds": 0.0022615,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "BreachRequiresSupportedClearFootprint(\"경사\",True)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.BreachRequiresSupportedClearFootprint(\"경사\",True)",
+      "state": "Passed",
+      "durationSeconds": 0.0016121,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "DeathVisibilityFollowsSurfaceAtInterruption(0,True)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.DeathVisibilityFollowsSurfaceAtInterruption(0,True)",
+      "state": "Passed",
+      "durationSeconds": 0.0150585,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "DeathVisibilityFollowsSurfaceAtInterruption(5,True)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.DeathVisibilityFollowsSurfaceAtInterruption(5,True)",
+      "state": "Passed",
+      "durationSeconds": 0.0025927,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "DeathVisibilityFollowsSurfaceAtInterruption(6,False)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.DeathVisibilityFollowsSurfaceAtInterruption(6,False)",
+      "state": "Passed",
+      "durationSeconds": 0.0022482,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "DeathVisibilityFollowsSurfaceAtInterruption(20,False)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.DeathVisibilityFollowsSurfaceAtInterruption(20,False)",
+      "state": "Passed",
+      "durationSeconds": 0.0017794,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "DeathVisibilityFollowsSurfaceAtInterruption(60,False)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.DeathVisibilityFollowsSurfaceAtInterruption(60,False)",
+      "state": "Passed",
+      "durationSeconds": 0.0017551,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "InterruptClosesCueAndHurtboxBeforeNextCycle",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.InterruptClosesCueAndHurtboxBeforeNextCycle",
+      "state": "Passed",
+      "durationSeconds": 0.0031167,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "OnlyLateStrongHitHoldsBaseUntilStaggerFinishes(45,True,False)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.OnlyLateStrongHitHoldsBaseUntilStaggerFinishes(45,True,False)",
+      "state": "Passed",
+      "durationSeconds": 0.0529288,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "OnlyLateStrongHitHoldsBaseUntilStaggerFinishes(92,False,False)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.OnlyLateStrongHitHoldsBaseUntilStaggerFinishes(92,False,False)",
+      "state": "Passed",
+      "durationSeconds": 0.0052568,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "OnlyLateStrongHitHoldsBaseUntilStaggerFinishes(92,True,True)",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.OnlyLateStrongHitHoldsBaseUntilStaggerFinishes(92,True,True)",
+      "state": "Passed",
+      "durationSeconds": 0.005235,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "OrdinaryMonsterStillReceivesHitsOnRoot",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.OrdinaryMonsterStillReceivesHitsOnRoot",
+      "state": "Passed",
+      "durationSeconds": 0.0020343,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "PrefabBindsNeckCueAndBody",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.PrefabBindsNeckCueAndBody",
+      "state": "Passed",
+      "durationSeconds": 0.002296,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "RecoveryStartsAt45AndClosesAt93",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.RecoveryStartsAt45AndClosesAt93",
+      "state": "Passed",
+      "durationSeconds": 0.0023621,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    },
+    {
+      "name": "SandStartsBeforeSurfaceAndRestoresAuthoredPoseOnReuse",
+      "fullName": "UPlayGround.Combat.Tests.SandwormExposureTests.SandStartsBeforeSurfaceAndRestoresAuthoredPoseOnReuse",
+      "state": "Passed",
+      "durationSeconds": 0.0040309,
+      "message": null,
+      "stackTrace": null,
+      "output": ""
+    }
+  ]
+}

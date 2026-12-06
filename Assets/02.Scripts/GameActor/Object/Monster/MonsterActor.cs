@@ -24,7 +24,7 @@ using UPlayGround.Data.Reward;
 
 namespace UPlayGround
 {
-    public partial class MonsterActor : GameActor, ICombatResolvable, IDialogueStageActor
+    public partial class MonsterActor : GameActor, ICombatResolvable, IDialogueStageActor, IEnvironmentColliderFilter
     {
         public event System.Action<MonsterActor> OnDied;
         public event System.Action<MonsterActor, CombatKillContext> OnKilled;
@@ -81,6 +81,7 @@ namespace UPlayGround
         private bool _reactionAbilityCoverageWarned;
         private readonly CombatContributionLedger _contributionLedger = new();
         private IMonsterFatalDamagePolicy _fatalDamagePolicy;
+        private BurrowExposure _burrowExposure;
         
         protected IActorHpBarView _uiHpBar;
         private IActorBreakInteractionView _breakInteraction;   // 노출(브레이크 가능) 동안만 존재하는 F키 상호작용 UI
@@ -115,6 +116,7 @@ namespace UPlayGround
         protected override void Awake()
         {
             base.Awake();
+            _burrowExposure = GetComponent<BurrowExposure>();
             _dialogueFace?.Initialize(transform);
             _actorType = ActorType.Monster | ActorType.Combat;
 
@@ -190,6 +192,9 @@ namespace UPlayGround
 
         public bool CanResolveHit(in HitRequest request)
         {
+            if (_burrowExposure != null && !_burrowExposure.IsExposed)
+                return false;
+
             if (request.IsSpecialBreak)
                 return IsAlive() && _breakGauge != null && _breakGauge.IsExposed;
 
@@ -294,7 +299,7 @@ namespace UPlayGround
             // State.Hit 등에서의 중복 리액션은 Ability blockAny가 차단해야
             // 같은 프레임의 두 번째 피격 사건 자체가 유실되지 않는다.
             // 외부 리액션 억제 스코프는 기존 계약대로 사건 발급도 억제한다.
-            bool canIssueHitTrigger = _externalHitReactionSuppressionCount <= 0;
+            bool canIssueHitTrigger = _externalHitReactionSuppressionCount <= 0 && _burrowExposure == null;
             ReactionDecision reactionDecision = OnDamaged(
                 combatResult.Hit,
                 out ResourceChangeSet appliedResources);
@@ -457,7 +462,11 @@ namespace UPlayGround
         
         public bool IsAlive()          => _currentHealth > 0;
         public bool CanTakeDamage()
-            => IsAlive() && !_isInvincible && !(MovementController?.CurrentState?.GrantsInvincibility ?? false);
+            => IsAlive() && !_isInvincible && !(MovementController?.CurrentState?.GrantsInvincibility ?? false)
+                && (_burrowExposure == null || _burrowExposure.IsExposed);
+
+        bool IEnvironmentColliderFilter.CanReceiveCollider(Collider collider)
+            => _burrowExposure == null || _burrowExposure.AllowsCollider(collider);
         public Transform GetTransform() => transform;
 
         public void LockOn()
@@ -539,6 +548,20 @@ namespace UPlayGround
             GetComponent<EnemyTacticalMemory>()?.NotifyTookDamage(hit, isPoiseBroken);
             ResolveOwningGroup()?.Memory?.NotifyMemberTookDamage();
             breakDamageApplied = _breakGauge != null ? _breakGauge.TakeBreakDamage(hit) : 0f;
+
+            if (_burrowExposure != null && _burrowExposure.IsExposed)
+            {
+                // 노출 타이머는 기본 모션에 남기고 목의 피격 자세만 겹친다.
+                if (IsAlive() && _externalHitReactionSuppressionCount == 0 && hit.ReactionType != AttackReactionType.None)
+                {
+                    bool stagger = poiseBrokenNow || hit.IsCounterAttack
+                        || hit.ReactionType is not (AttackReactionType.Light or AttackReactionType.Hit);
+                    _burrowExposure.PlayReaction(stagger);
+                }
+                CombatFeedbackDispatcher.ApplyColorHit(_colorChanger);
+                appliedResources = new ResourceChangeSet(0f, -poiseDamageApplied, -breakDamageApplied);
+                return ReactionDecision.None;
+            }
 
             // 노출(브레이크 가능) 중에도 무방비 경직 없이 정상 리액션한다.
             // 받는 피해 증가(DamageTakenMultiplier)는 TakeDamage 단계에서 이미 적용된다.
@@ -968,6 +991,7 @@ namespace UPlayGround
             if (_isDead) return;
             ClearPetDistraction();
             _isDead = true;
+            _burrowExposure?.HandleDeath();
             Abilities?.HandleOwnerDeath();
 
             RuntimeLog.Trace(
@@ -1204,6 +1228,7 @@ namespace UPlayGround
         /// <summary>저장 복원 또는 조우 단계 전환 시 전투 자원을 초기 상태로 되돌린다.</summary>
         public void RestoreEncounterCombatState()
         {
+            _burrowExposure?.ResetBurrow();
             _isDead = false;
             LastDeathWasSpecialBreak = false;
             LastKillContext = default;

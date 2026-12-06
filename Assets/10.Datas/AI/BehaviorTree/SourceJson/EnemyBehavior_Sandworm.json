@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "id": "EnemyBehavior_Sandworm",
+  "displayName": "샌드웜 잠복과 돌파",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/Sandworm/Sandworm_Behavior.asset",
+  "blackboard": {
+    "tickInterval": 0.08,
+    "enablePatrol": false,
+    "guardChance": 0,
+    "retreatChance": 0,
+    "circleWeight": 0,
+    "maxComboPressureCount": 1
+  },
+  "groups": [
+    {
+      "name": "00 Survival And Interrupt",
+      "priority": 1000,
+      "rules": [
+        {
+          "name": "실행 중 모션 유지",
+          "priority": 1000,
+          "when": [
+            {"condition": "IsBlockedEnemyState"}
+          ],
+          "do": [
+            {"action": "KeepCurrentState"}
+          ]
+        },
+        {
+          "name": "대상 없으면 잠복",
+          "priority": 900,
+          "when": [
+            {"condition": "HasTarget", "invert": true}
+          ],
+          "do": [
+            {"action": "Transition", "state": "Idle"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "40 Execute Selected Intent",
+      "priority": 880,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "반격 기회에 돌파",
+          "priority": 880,
+          "when": [
+            {"condition": "SelectedIntent", "value": "Punish"},
+            {"condition": "ActionDelayElapsed"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "LessOrEqual", "valueKey": "optimalCombatDistance"},
+            {"condition": "HasLineOfSight"},
+            {"condition": "CanActivateAbility", "attackCategory": "Heavy"}
+          ],
+          "do": [
+            {"action": "RequestAttackSlot"},
+            {"action": "ExecuteAttack", "attackCategory": "Heavy"}
+          ]
+        },
+        {
+          "name": "돌파",
+          "priority": 879,
+          "when": [
+            {"condition": "SelectedIntent", "value": "Attack"},
+            {"condition": "ActionDelayElapsed"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "LessOrEqual", "valueKey": "optimalCombatDistance"},
+            {"condition": "HasLineOfSight"},
+            {"condition": "CanActivateAbility", "attackCategory": "Heavy"}
+          ],
+          "do": [
+            {"action": "RequestAttackSlot"},
+            {"action": "ExecuteAttack", "attackCategory": "Heavy"}
+          ]
+        },
+        {
+          "name": "공격 의도에 대응해 돌파",
+          "priority": 878,
+          "when": [
+            {"condition": "SelectedIntent", "value": "Counter"},
+            {"condition": "ActionDelayElapsed"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "LessOrEqual", "valueKey": "optimalCombatDistance"},
+            {"condition": "HasLineOfSight"},
+            {"condition": "CanActivateAbility", "attackCategory": "Heavy"}
+          ],
+          "do": [
+            {"action": "RequestAttackSlot"},
+            {"action": "ExecuteAttack", "attackCategory": "Heavy"}
+          ]
+        },
+        {
+          "name": "잠복 접근으로 압박",
+          "priority": 877,
+          "when": [
+            {"condition": "SelectedIntent", "value": "Pressure"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "Greater", "valueKey": "optimalCombatDistance"}
+          ],
+          "do": [
+            {"action": "Transition", "state": "Chase"}
+          ]
+        },
+        {
+          "name": "잠복 추격",
+          "priority": 876,
+          "when": [
+            {"condition": "SelectedIntent", "value": "Chase"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "Greater", "valueKey": "optimalCombatDistance"}
+          ],
+          "do": [
+            {"action": "Transition", "state": "Chase"}
+          ]
+        },
+        {
+          "name": "거리 유지",
+          "priority": 875,
+          "when": [
+            {"condition": "SelectedIntent", "value": "KeepDistance"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "LessOrEqual", "valueKey": "optimalCombatDistance"},
+            {"condition": "CanActivateAbility", "attackCategory": "Heavy", "invert": true}
+          ],
+          "do": [
+            {"action": "Transition", "state": "Idle"}
+          ]
+        },
+        {
+          "name": "잠복 대기",
+          "priority": 874,
+          "when": [
+            {"condition": "SelectedIntent", "value": "Defend"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "LessOrEqual", "valueKey": "optimalCombatDistance"},
+            {"condition": "CanActivateAbility", "attackCategory": "Heavy", "invert": true}
+          ],
+          "do": [
+            {"action": "Transition", "state": "Idle"}
+          ]
+        },
+        {
+          "name": "공격할 틈을 기다림",
+          "priority": 873,
+          "when": [
+            {"condition": "SelectedIntent", "value": "Retreat"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "LessOrEqual", "valueKey": "optimalCombatDistance"},
+            {"condition": "CanActivateAbility", "attackCategory": "Heavy", "invert": true}
+          ],
+          "do": [
+            {"action": "Transition", "state": "Idle"}
+          ]
+        },
+        {
+          "name": "다음 공격을 기다림",
+          "priority": 872,
+          "when": [
+            {"condition": "SelectedIntent", "value": "Recover"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "LessOrEqual", "valueKey": "optimalCombatDistance"},
+            {"condition": "CanActivateAbility", "attackCategory": "Heavy", "invert": true}
+          ],
+          "do": [
+            {"action": "Transition", "state": "Idle"}
+          ]
+        }
+      ]
+    },
+    {
+      "name": "50 Default Combat Rhythm",
+      "priority": 820,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "공격 거리까지 잠복 이동",
+          "priority": 820,
+          "when": [
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "Greater", "valueKey": "optimalCombatDistance"}
+          ],
+          "do": [
+            {"action": "Transition", "state": "Chase"}
+          ]
+        },
+        {
+          "name": "거리 안에서 돌파 기회 확인",
+          "priority": 810,
+          "when": [
+            {"condition": "ActionDelayElapsed"},
+            {"condition": "BlackboardCompare", "key": "Target.Distance", "op": "LessOrEqual", "valueKey": "optimalCombatDistance"},
+            {"condition": "HasLineOfSight"},
+            {"condition": "CanActivateAbility", "attackCategory": "Heavy"}
+          ],
+          "do": [
+            {"action": "RequestAttackSlot"},
+            {"action": "ExecuteAttack", "attackCategory": "Heavy"}
+          ]
+        },
+        {
+          "name": "근거리 잠복 대기",
+          "priority": 800,
+          "do": [
+            {"action": "Transition", "state": "Idle"}
+          ]
+        }
+      ]
+    }
+  ]
+}

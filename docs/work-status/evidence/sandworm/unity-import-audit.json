@@ -1,0 +1,80 @@
+{
+  "fbx": {
+    "guid": "1560f6d25ad8f34479096206f54e06eb",
+    "globalScale": 1,
+    "meshes": 52,
+    "tri": 25784,
+    "width": 3.339847,
+    "height": 2.814536,
+    "length": 12.0551624,
+    "ground": 0.0299998522,
+    "parts": [
+      {
+        "name": "Jaw_Lower",
+        "x": 0,
+        "y": 0.39,
+        "z": -4.32
+      },
+      {
+        "name": "Jaw_Upper_L",
+        "x": 0.66,
+        "y": 1.71,
+        "z": -4.34
+      },
+      {
+        "name": "Jaw_Upper_R",
+        "x": -0.66,
+        "y": 1.71,
+        "z": -4.34
+      }
+    ],
+    "materials": [
+      {
+        "name": "MAT_Sandworm_Belly",
+        "shader": "Universal Render Pipeline/Lit",
+        "texture": null
+      },
+      {
+        "name": "MAT_Sandworm_Ivory",
+        "shader": "Universal Render Pipeline/Lit",
+        "texture": null
+      },
+      {
+        "name": "MAT_Sandworm_Neck",
+        "shader": "Universal Render Pipeline/Lit",
+        "texture": "T_Sandworm_Neck"
+      },
+      {
+        "name": "MAT_Sandworm_Shell",
+        "shader": "Universal Render Pipeline/Lit",
+        "texture": "T_Sandworm_Shell"
+      },
+      {
+        "name": "MAT_Sandworm_Shovel",
+        "shader": "Universal Render Pipeline/Lit",
+        "texture": null
+      },
+      {
+        "name": "MAT_Sandworm_Throat",
+        "shader": "Universal Render Pipeline/Lit",
+        "texture": null
+      }
+    ]
+  },
+  "prefab": {
+    "path": "Assets/08.Models/Characters/Sandworm/Sandworm_Visual.prefab",
+    "guid": "4291f81f8d0e1b54daede7a8071dd159",
+    "jawFrontZ": 4.32,
+    "groundY": 0,
+    "renderers": 52,
+    "materialCount": 6,
+    "scale": 1,
+    "meshPrefab": "Sandworm"
+  },
+  "editor": {
+    "scene": "RiverBasin4km",
+    "dirty": false,
+    "rootCount": 113,
+    "errorsSinceReload": 0
+  }
+}

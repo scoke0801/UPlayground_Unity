@@ -276,6 +276,7 @@ namespace UPlayGround.Components
         public GameplayAbilitySO TrainingAbility { get; set; }
 
         private MonsterActor _ownerActor;
+        private BurrowExposure _burrowExposure;
         private ActorAbilitySystem _abilitySystem;
         private IDamageable _ownerDamageable;
         private EnemyDetection _detection;
@@ -418,6 +419,7 @@ namespace UPlayGround.Components
             _detection       = GetComponent<EnemyDetection>();
             _aiContext       = GetComponent<EnemyAIContext>();
             _ownerActor      = GetComponent<MonsterActor>();
+            _burrowExposure  = GetComponent<BurrowExposure>();
             _abilitySystem   = _ownerActor?.Abilities;
             if (_ownerActor?.Definition != null)
                 Init(_ownerActor.Definition);
@@ -953,7 +955,14 @@ namespace UPlayGround.Components
             if (UPlayGroundAbilityPayloadResolver.TryResolveAttackInfo(
                     variant,
                     out attackInfo))
+            {
+                if (!HasBreachSpace(attackInfo, false))
+                {
+                    activationResult = AbilityActivationResult.InvalidGroundState;
+                    return false;
+                }
                 return true;
+            }
 
             activationResult = AbilityActivationResult.MissingExecutionData;
             return false;
@@ -983,6 +992,7 @@ namespace UPlayGround.Components
                     UPlayGroundAbilityPayloadResolver.TryResolveAttackInfo(
                         candidateVariant,
                         out resolvedAttackInfo)
+                    && HasBreachSpace(resolvedAttackInfo, true)
                     && ActorAbilityMotionResolver.TryResolve(
                         _ownerActor,
                         resolvedAttackInfo,
@@ -1509,10 +1519,11 @@ namespace UPlayGround.Components
             Quaternion rotation = GetTelegraphRotation();
             string fxKey = GetTelegraphFXKey(_currentSkill);
 
+            // 풀에서 연출을 꺼내지 못해도 월드 판정은 이미 예고한 지점을 사용한다.
+            _telegraphHitPositions[clampedHitPhaseIndex] = position;
             GameObject instance = ActorSvc.Objects.ShowFX(fxKey, position, rotation, null, 0f);
             if (instance == null) return;
 
-            _telegraphHitPositions[clampedHitPhaseIndex] = position;
             ApplyTelegraphScale(instance, clampedHitPhaseIndex);
             if (instance.TryGetComponent(out _telegraphZoneView))
                 _telegraphZoneView.Begin(_lastTelegraphDuration);
@@ -1973,7 +1984,7 @@ namespace UPlayGround.Components
 
         private Vector3 GetTelegraphPosition(int hitPhaseIndex)
         {
-            Vector3 position = GetRawTelegraphPosition(hitPhaseIndex);
+            Vector3 position = GetRawTelegraphPosition(_currentSkill, hitPhaseIndex);
             if (!_alignTelegraphToGround) return position;
 
             Vector3 origin = position + Vector3.up * _telegraphGroundProbeHeight;
@@ -1993,18 +2004,29 @@ namespace UPlayGround.Components
             return position;
         }
 
-        private Vector3 GetRawTelegraphPosition(int hitPhaseIndex)
+        private bool HasBreachSpace(AbilityAttackInfo skill, bool beforeCommit)
         {
-            if (_currentSkill == null) return _attackOrigin.position;
+            if (_burrowExposure == null) return true;
+            if (skill?.baseInfo?.HasHitPhases != true) return false;
+            return _burrowExposure.HasBreachSpace(
+                GetRawTelegraphPosition(skill, 0),
+                skill.baseInfo.GetHitPhase(0).targetingRange * skill.telegraphRadiusScale,
+                _telegraphGroundLayers, _telegraphGroundProbeHeight, _telegraphGroundProbeDistance,
+                beforeCommit);
+        }
 
-            if (_currentSkill.telegraphAnchorType == TelegraphAnchorType.TargetPosition)
+        private Vector3 GetRawTelegraphPosition(AbilityAttackInfo skill, int hitPhaseIndex)
+        {
+            if (skill == null) return _attackOrigin.position;
+
+            if (skill.telegraphAnchorType == TelegraphAnchorType.TargetPosition)
             {
                 Transform target = _detection != null && _detection.HasTarget ? _detection.CurrentTarget : null;
                 if (target != null)
                     return target.position;
             }
 
-            var phase = _currentSkill.baseInfo.GetHitPhase(hitPhaseIndex);
+            var phase = skill.baseInfo.GetHitPhase(hitPhaseIndex);
             return _attackOrigin.position
                 + _attackOrigin.forward * phase.impactOffset.z
                 + _attackOrigin.right   * phase.impactOffset.x

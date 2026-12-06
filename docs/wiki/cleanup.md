@@ -1,5 +1,14 @@
 # 문서와 산출물 정리 기록
 
+## C 드라이브 빌드와 output 선별 정리 (2026-12-05)
+
+- 사용자 지시로 프로젝트 밖 `C:\UsingProject\UnityProject\BuildOutput`을 삭제해 약 10.87GiB를 확보했다. `BuildOuptut_BuildManager`와 프로젝트 내부 `Builds`는 보존했다.
+- 최초 output 조사에서는 보존했으나, 사용자 후속 정리 지시에 따라 P09 Editor 비교 스냅샷 `followup/memory/warm.snap`, `collected.snap`과 `diag-01`, `win64-local-02`의 실행 파일·런타임 DLL·Data·Mono·D3D12·Burst 디버그 산출물을 선별 삭제했다. [삭제 목록](../work-status/output-cleanup-20261205.csv)에 1,028개 파일의 경로·논리 크기·수정 시각을 기록했다.
+- 삭제한 output 파일의 논리 크기는 10.737GiB지만 NTFS 압축이 적용돼 실제 C 드라이브 확보량은 약 3.453GiB였다. 작업 직후 C 드라이브 여유는 약 71.129GiB다. 다른 프로세스의 공간 변동이 있어 이전 턴 여유 공간과의 차이 전체를 이번 정리 효과로 간주하지 않는다.
+- 로그·CSV/JSON 분석 결과·캡처·소형 Player 스냅샷 5개·별도 Addressables와 씬 before/backup·사용자 변경 사본·아트 원본/meta는 보존했다. 주요 분석 결과 4개는 SHA256 일치를 확인했다. 삭제 대상 부재, 유지 빌드와 Addressables 존재를 검증했다.
+- [P09 상태 문서](../work-status/open-world/WORLDBUILDER_P09.md)에 원본 삭제와 재검증 제한을 반영했다. 기존 분석 결과는 역사 기록이며 삭제한 Editor 스냅샷으로 다시 분석할 수 없다. P09 실행 재현은 재빌드가 필요하다.
+- 삭제 전 절대 경로·내부 링크 부재·P09 실행 프로세스 부재를 확인했다. 기존 미커밋 변경을 보존했으며 코드·에셋·Library·Temp는 수정하지 않았다. Unity 컴파일·플레이·빌드는 수행하지 않았다.
+
 ## 수행 범위
 
 2026-11-11 `docs/`와 `output/`을 조사하고, 현행 정본과 실제 작업 기록을 분야별 위키에 연결했다. `Assets/docs`의 저작 원문·상태 문서·현재 코드와 대조했으며 게임 코드·씬·에셋은 수정하지 않았다. 기존 미추적 월드/NPC 설계와 대사 Bake 자료, 사용자 미커밋 변경은 보존했다.
@@ -60,3 +69,4 @@
 - 코드와 가이드가 경로로 적어 둔 `output/...`은 대부분 Editor 도구의 결과 출력 위치다. 도구가 폴더를 직접 생성하는지, 삭제된 폴더를 입력으로 읽는 경우가 있는지는 전수 확인하지 못했다. Unity 컴파일·테스트는 수행하지 않았다.
 
 [위키 시작](README.md)
+

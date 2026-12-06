@@ -1,4 +1,5 @@
 # WorldBuilder P09 인수 검증
+> 2026-12-05 사용자 요청으로 output을 선별 정리했다. 대형 Editor 스냅샷 `followup/memory/warm.snap`, `collected.snap`과 `diag-01`·`win64-local-02`의 실행 파일/빌드 Data를 삭제했다. 로그·분석 결과·캡처·소형 Player 스냅샷·별도 Addressables는 보존했다. 아래 측정은 당시의 역사 기록이며 Editor 스냅샷 재분석은 불가하고 Player 실행 재현은 재빌드가 필요하다. [정리 기록](../../wiki/cleanup.md) · [삭제 목록](../output-cleanup-20261205.csv)
 
 [작업 상태](WORLDBUILDER.md#p09-validation) · [월드 위키](../../wiki/world-art.md) · [수용 명세 20·21장](../../전달용/OpenWorld_HeightMap_Design_Regional_v1_1_Handoff/IMPLEMENTATION_SPEC.md#tests)
 
@@ -153,7 +154,7 @@ Title Play Mode에서 실제 `SceneManager`로 P08Bootstrap에 진입했다. 존
 
 P08 전용 Editor 씬에서 5회 워밍업 뒤 50회 왕복하고, 미사용 에셋 해제와 GC가 끝난 각 시점에 Unity 메모리 스냅샷을 수집했다. 워밍업 후와 왕복 후 씬 10개, 소유 씬 9개, catalog 1개, pin 0개, Unity 객체 16,071개와 소유 Terrain·NavMesh·proxy 10,682,622B가 일치했다. Unity 전체 할당은 1,634,567,367B에서 1,508,461,695B로 126,105,672B 감소했다. Mono 사용량은 1,339,392B 증가했다. 종료 후 활성 씬은 검증 씬 한 개만 남았고 소유 핸들과 지형·NavMesh·proxy, pin은 0이었다. [50회 원본](../../../output/WorldBuilder/P09/followup/memory/runtime-16.log) · [Unity 스냅샷 API](https://docs.unity.com/en-us/engine/6000.0/script-reference/unity/profiling/memory/memoryprofiler/takesnapshot).
 
-스냅샷의 네이티브 루트별 양의 증가분은 Editor `GizmoManager` +229,376B와 `PhysX` +49,748B였다. `Objects` 합계는 8B 감소했고 `AssetChangedNotifier`는 1,572,864B 감소했다. 종료 상태에서 PhysX는 워밍업 대비 9,581,182B 감소했다. GC 핸들은 18,742개에서 18,735개로 감소했다. managed 객체의 전체 수와 참조 경로, 새 Player 측정의 잔여 증가분은 귀속 미확인이다. 두 Editor 비교 스냅샷을 로컬 출력에 보관했다. [네이티브 소유별 차이](../../../output/WorldBuilder/P09/followup/memory/native-owner-delta.csv) · [워밍업 스냅샷](../../../output/WorldBuilder/P09/followup/memory/warm.snap) · [왕복 후 스냅샷](../../../output/WorldBuilder/P09/followup/memory/collected.snap).
+스냅샷의 네이티브 루트별 양의 증가분은 Editor `GizmoManager` +229,376B와 `PhysX` +49,748B였다. `Objects` 합계는 8B 감소했고 `AssetChangedNotifier`는 1,572,864B 감소했다. 종료 상태에서 PhysX는 워밍업 대비 9,581,182B 감소했다. GC 핸들은 18,742개에서 18,735개로 감소했다. managed 객체의 전체 수와 참조 경로, 새 Player 측정의 잔여 증가분은 귀속 미확인이다. 두 Editor 비교 스냅샷은 당시 로컬 출력에 보관했으며 2026-12-05 사용자 요청 정리로 삭제했다. [네이티브 소유별 차이](../../../output/WorldBuilder/P09/followup/memory/native-owner-delta.csv) · 워밍업/왕복 후 Editor 스냅샷 원본: 삭제됨.
 
 기존 Development Player를 격리 복제해 D3D11 1280×720으로 실행했다. P08에서 워밍업과 왕복 후 배치된 Unity 객체 6,216개와 소유 Terrain·NavMesh·proxy 10,599,426B가 같았고 Unity 할당은 2,800,673B 증가했다. 2km 2,034개, 4km 2,796개, P08 4,431개의 프레임 기록에서 `gpuFrameTime > 0`인 표본은 각각 0개였다. NVIDIA PresentMon은 CSV 없이 종료했고, Windows Performance Recorder의 GPU ETW 세션 요청은 Windows 권한 정책 오류 `0xc5585011`로 막혔다. GPU p95/p99는 미수행이다. [P08 Player 원본](../../../output/WorldBuilder/P09/followup/gpu-player/player-p08/runtime-16.log) · [GPU 추적 결과](../../../output/WorldBuilder/P09/followup/gpu-wpr-permission.txt).
 
@@ -339,4 +340,5 @@ LakeOfLifeScenario.unity와 meta는 100MB 제한으로 82274a46에서 추적이 
 메모리를 재측정할 때는 Development Player에 `UPLAYGROUND_P09_MEMORY_OUTPUT`을 새 절대 경로로 지정하고 Editor Profiler 연결 없이 실행한다. [P08 검증 코드](../../../Assets/Tests/WorldBuilder/P09/WorldBuilderP09Probe.cs)는 `warm`, `collected`, `closed`에서 로컬 스냅샷의 완료를 기다린다. GPU 계측 실행에는 이 환경 변수를 비운다.
 
 열린 Editor를 P08Authoring Edit Mode로 돌렸고 Play 시작 씬 지정 없음과 Profiler 원래 상태를 확인했다. 기존 저장 폴더 파일 5개의 수정 시각을 확인했으며 이번 검증 중 변경된 파일은 0개였다. Assets·ProjectSettings의 작업 변경 목록은 GPU 측정 전후 같았고 Addressables 설정 지문은 앞선 보존 기록과 일치했다. 기존 Player와 원본 스냅샷 두 개, 프레임 CSV 및 결과 로그를 보관하고 계측용 Player 복제본과 Profiler 중간 파일, 임시 힙 추출물을 정리했다. [Editor·저장 확인](../../../output/WorldBuilder/P09/followup/recheck/editor-restored.json) · [경로·설정 대조](../../../output/WorldBuilder/P09/followup/recheck/preservation-check.json) · [정리 결과](../../../output/WorldBuilder/P09/followup/recheck/cleanup.json).
+
 

@@ -1,5 +1,25 @@
 # 전투와 실행 데이터
 
+- 강변 슬라임·그루터기 트렌트·거대 달팽이의 액터 정의를 해당 모델의 스폰 프리팹과 연결했다. Unity Editor에서 `Enemy` 레이어 콜라이더, 몸체 중심, 기본 체력을 확인했다. 실제 락온 입력과 카메라 구도는 사용자 테스트 대기다. [락온 연결 및 검증](../work-status/slime.md#몬스터-3종-락온-연결)
+
+- 강변 슬라임의 액터 ID `Slime`을 발급하고 액터 DB에 등록했다. Unity Editor에서 ID 조회를 확인했다. 스폰 프리팹과 스탯 연결은 대기 중이다. [작업 상태](../work-status/slime.md#액터-id-발급)
+
+- 그루터기 트렌트의 액터 ID `StumpTreant`를 발급하고 Unity에서 데이터베이스 조회를 확인했다. 런타임 스폰과 전투 연결은 미수행이다. [액터 ID 발급 기록](../work-status/stump-treant.md#액터-id-발급)
+
+- 거대 달팽이 몬스터의 Actor ID `GiantSnail`을 발급하고 ActorDatabase에 등록했다. 스폰 프리팹과 기본 능력치 프로필 연결이 남아 있다. [발급 내역](../work-status/giant-snail.md#액터-데이터-발급)
+
+- 샌드웜 돌파 예고의 치열을 층별로 세우고 입술 높이와 인두 음영을 조정했다. [Unity 사선·탑뷰 비교](../work-status/evidence/sandworm/unity-raised-fangs.jpg) · [제작 및 검증](../work-status/sandworm.md#상단에서-보이는-구강-깊이)
+
+- 샌드웜 돌파 예고에서 모래가 먼저 부풀고 위를 향한 입만 드러난다. 사구에서 예고와 돌파를 확인했고 EditMode 26건을 통과했다. [사구 예고 화면](../work-status/evidence/sandworm/desert-sand-tell.jpg) · [30fps 모션 영상](../work-status/evidence/sandworm/sand-mouth-and-grains.mp4) · [검증 기록](../work-status/sandworm.md#사구의-돌파-예고)
+
+- 샌드웜 행동 클립 8종과 돌파 연속 클립을 `Sandworm` 액터에 연결했다. Unity EditMode 23건 통과. RiverBasin4km 격리 플레이에서 소환, 잠복 추격, 반복 돌파와 실제 피해·목 노출을 확인했다. 사구 경사면에서 직접 회피하고 반격하는 조작감은 사용자 테스트 대기다. [30fps 영상](../work-status/evidence/sandworm/unity-breach-preview.mp4) · [실제 전투 화면](../work-status/evidence/sandworm/unity-game-breach.jpg) · [검증 기록](../work-status/sandworm.md#실제-전투-확인) · [행동 설계](../../Assets/docs/design/combat/monster/SANDWORM_CONCEPT.md)
+
+- 샌드웜의 세 겹 치열을 굽은 이빨 58개로 다시 조형하고 인두·복부 가죽을 보강했다. [Unity 정면](../work-status/evidence/sandworm/unity-refined-mouth.png) · [전후 비교](../work-status/sandworm.md)
+
+- 그루터기 트렌트에 전용 리그와 이동·피격 2종·사망·공격 3종을 적용했다. Unity에서 일곱 클립의 스킨 변형과 접지, 이동 루프 경계를 확인했다. 실제 전투 타이밍과 TPS 가독성은 사용자 테스트 대기다. [Unity 자세](../work-status/evidence/stump-treant/unity-animation-poses.png) · [클립 영상과 작업 상태](../work-status/stump-treant.md#전용-리그와-애니메이션-7종) · [Ent 크기 비교](../work-status/evidence/stump-treant/unity-ent-comparison.png)
+
+- 2026-12-05 사막 샌드웜 기본 외형을 Blender에서 모델링하고 Unity에서 URP 재질 6종과 접지 피벗을 검증했다. 사막 배치·플레이는 미수행이다. [Unity 전신](../work-status/evidence/sandworm/unity-model-full.png) · [작업 상태와 외형 프리팹](../work-status/sandworm.md#2026-12-05-기본-외형-제작-및-unity-임포트)
+
 - 2026-11-30 보물상자 미믹을 Unity 프리팹과 액터 데이터베이스에 등록했다. 근접 감지 EditMode 18/18 통과. 격리 Play Mode에서 위장 유지, 공개, 도약 추격과 혀 채찍·깨물기·몸통박치기 진입을 확인했다. 실제 TPS 시점의 미술과 타격 감각은 사용자 테스트 대기다. [미믹 설계](../../Assets/docs/design/combat/monster/MIMIC_DESIGN.md) · [작업 상태](../work-status/mimic.md)
 
 - 2026-11-29 라온 카타나 약공격 3개와 강공격 1개의 MotionImpact 지문 불일치로 Windows Player 빌드가 중단됐다. 4개 타격 구간 재측정 후 Editor의 전체 MotionImpact 빌드 전 검사 통과. Windows Player 재빌드는 사용자 테스트 대기다. [작업 상태](../work-status/motion-impact-build-fix.md#2026-11-29-빌드-차단-재발)

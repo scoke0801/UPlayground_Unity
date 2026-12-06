@@ -1,5 +1,7 @@
 # 플레이어와 화면
 
+**행글라이더 장비 기반 반영(2026-12-05).** 파티 공용 칸에 행글라이더를 장착해야 날 수 있고, 4등급의 속도·고도·스태미나는 등급 SO가 정한다. 기존 저장·다른 월드는 3등급을 지급한다. 관련 EditMode 106/107(실패 1건은 기존 수영 회복 검사)과 MCP 격리 Play에서 1·3등급 수치를 확인했다. 강유역 새 게임은 마루 의뢰에서 낡은 행글라이더를 빌리고(MCP 격리 Play에서 장착·비행·보고까지 확인), 2등급 제작을 더했다. 인벤토리 UI 프리팹은 Git 추적 밖이다. 조작감은 사용자 테스트 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_ONBOARDING_FLOW_DESIGN.md#5-활공-장비-신규-시스템-설계) · [비행 입력 계약](../../Assets/docs/design/ui-player/GLIDING_INPUT_DESIGN.md) · [상태](../work-status/river-basin-onboarding-flow.md#구현-2단계--행글라이더-장비-기반--2026-12-05)
+
 RiverBasin4km의 두 출발 메인 퀘스트는 수락과 목표 달성 시 기존 퀘스트 HUD를 잠시 표시한다. 퀘스트 에셋의 `showInHudOnUpdate`로 지정한다. [작업 상태](../work-status/river-basin-story-writing.md#촌장과-경비병을-거치는-출발-퀘스트)
 
 RiverBasin4km에서는 플레이를 새로 시작할 때 구름의 시작 배치가 달라진다. 같은 플레이 중 재입장하면 처음 정한 배치를 이어 쓴다. 실제 화면 비교는 사용자 테스트 대기다. [구름 배치 작업 상태](../work-status/river-basin-world.md#플레이마다-달라지는-구름-배치)

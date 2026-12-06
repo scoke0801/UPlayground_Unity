@@ -1,5 +1,27 @@
 # 월드와 아트
 
+**RiverBasin4km R1 숲길 지면 조형.** 세계수 마을 목교 남쪽의 Terrain 높이맵을 바꿔 길 양쪽에 둔덕과 낮은 골을 만들었다. 길은 완만히 올랐다 내려가며, 도로 표면과 기존 수목이 새 지면에 맞춰진다. 4km 기본 프리뷰에서 확인할 수 있다. [작업 상태와 전후 화면](../work-status/river-basin-r1-relief.md)
+
+**RiverBasin4km 거목 숲길 프리뷰.** R1 세계수 마을 남쪽의 기존 숲길에 44~61m 거목 일곱 그루, 노출 뿌리와 낮은 이끼 암반, 수관 아래에 머무는 안개를 배치했다. 별도 씬을 4km 프리뷰와 함께 열어 검토할 수 있다. 저장본에서 길 폭 6m의 2,197개 표본을 확인했고 새 배치와 겹친 표본은 없었다. [설계와 검증 화면](../work-status/river-basin-giant-grove.md)
+
+River Basin 4km 중앙 성채에서 길드 정문을 가리던 찻집과 곡물창고를 서쪽 순환로 쪽으로 옮겼다. 저장 씬에서 정문 시야와 경사판 충돌을 확인했다. 실제 TPS 이동은 사용자 테스트 대기다. [길드 앞마당 재배치와 검증](../work-status/river-basin-world.md#중앙-성채-길드-앞마당-재배치)
+
+중앙 성채의 장터 가판과 건물 32동을 재배치했다. 포목점 옆 가판을 물리고 농가와 창고 사이에 통로를 냈다. [배치 전후와 검증](../work-status/river-basin-world.md#중앙-성채-건물-간격과-골목)
+
+중앙 성채 외성 호박밭 6곳의 흙바닥과 덩굴을 Blender에서 다시 제작했다. 세 이랑 사이로 고랑이 이어지며 성벽 옆 밭에서는 울타리와 수확 바구니가 보인다. [성벽 옆 전후 화면·눈높이·여섯 밭 검증](../work-status/river-basin-world.md#중앙-성채-외성-호박밭)
+
+거대 달팽이에 강변 슬라임의 젤 반사 효과를 적용했다. 올리브색 몸체와 밝은 발바닥의 반사 강도를 따로 맞추고 Unity 프리뷰에서 확인했다. [달팽이 유체 재질](../work-status/giant-snail.md#몸체-유체-재질)
+
+시작의 마을 북서 출구 바깥에 강변 슬라임·그루터기 트렌트·거대 달팽이의 외형을 한 마리씩 배치했다. Unity Editor에서 세 배치의 모델과 지면 위치를 확인했다. [위치와 검증 상태](../work-status/river-basin-world.md#시작의-마을-몬스터-외형-테스트-배치)
+
+강변 슬라임의 청록색 젤 표면에 흐르는 반사광을 적용하고 피격·공격·사망·이동에 눈 표정을 추가했다. Unity 프리뷰에서 확인했다. [재질과 표정 비교](../work-status/slime.md#젤-표면과-표정)
+
+거대 달팽이 양쪽 눈자루 뿌리를 머리에 이어 붙였다. Unity 근접 화면과 기존 클립 7개의 표본 자세를 확인했다. [접합부 전후](../work-status/giant-snail.md#눈자루-뿌리와-머리-접합)
+
+**강변 슬라임 몬스터.** Blender MCP 외형과 ImageGen 재질에 피격 2종, 사망, 공격 3종, 점프로 이동하는 반복 모션을 제작했다. Unity의 Generic FBX에서 30fps 클립 7개와 이동 루프 경계를 확인했다. 실제 월드에서는 미술 검수와 이동·공격 연결이 남아 있다. [모델과 검수 화면](../work-status/slime.md) · [애니메이션](../work-status/slime.md#애니메이션)
+
+**거대 달팽이 몬스터.** 2차 외형에 이동, 피격 2종, 사망, 공격 3종을 제작했다. Unity Generic FBX에 30fps 클립 7개를 임포트하고 이동 루프와 공격 접촉 자세를 확인했다. [모델·시안](../work-status/giant-snail.md) · [애니메이션과 검수 화면](../work-status/giant-snail.md#애니메이션)
+
 **RiverBasin4km 시작 땅굴과 석조 미궁.** 시작 동굴을 숲 가장자리로 옮기고, 지형과 연결되는 땅굴 입구와 굴곡진 내부 암반으로 재작업했다. 기존 석조 문루는 별도 초지에 확장한 미궁에 썼다. 두 장소를 RiverBasin4km 씬에서 편집할 수 있다. [배치와 검증](../work-status/river-basin-starter-cave.md#시작-땅굴과-북동쪽-석조-미궁)
 
 시작 땅굴의 입구와 실내 벽을 불규칙한 석회암 절리로 다시 제작했다. 승인된 천장을 기준으로 입구와 첫 벽의 접합을 맞추고, 철창 앞의 반복된 수평 돌출을 줄였다. [같은 구도 전후와 검증](../work-status/river-basin-starter-cave.md#입구와-실내-양쪽-벽-재작업)
@@ -20,7 +42,11 @@ RiverBasin4km 중앙 성채의 03번 장터와 04번 공방 사이에 진입 가
 
 River Basin 4km의 구조된 릴리는 엎드려 있다가 플레이어가 살피면 손으로 땅을 짚고 몸을 일으켜 말을 건넨다. [기절·회복 자세](../work-status/evidence/mimic/Mimic_Lili_Recover_Unity.png) · [월드 위치와 확인 방법](../work-status/mimic.md#river-basin-4km-첫-동료-배치) · [양손 확대 영상](../work-status/evidence/mimic/Mimic_Lili_Rescue_Hands_30fps.mp4) · [전신 영상](../work-status/evidence/mimic/Mimic_Lili_Rescue_30fps.mp4)
 
-**RiverBasin4km 중앙 성채 배치 설계.** 삼중 성곽의 기존 순환로와 남서쪽 길드 접수 위치를 기준으로 건물·NPC·상호작용 8곳과 첫 의뢰 보고 동선을 ImageGen 개념도로 만들었다. Unity 블록아웃과 TPS 확인은 미수행이다. [배치 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md) · [작업 상태](../work-status/river-basin-world.md#중앙-성채-건물과-npc-배치-설계)
+**중앙 성채 건물 근접 보정.** 마구간 물통·칸막이 가로대, 창고 등 생활 시설의 처마 받침, 염색집 선반·차양, 성문 앞 경사 울타리를 수정했다. [Unity 근접 화면과 검증](../work-status/river-basin-world.md#마구간-접지와-처마울타리-보정)
+
+세탁장 기둥과 수조를 분리하고 수면 반사를 줄였다. 창고의 파란 지붕 아래는 동서 양쪽에서 벽체가 이어지는지 확인했다. [세탁장·창고 비교 화면](../work-status/river-basin-world.md#세탁장-수조와-창고-처마)
+
+**RiverBasin4km 중앙 성채 생활 시설.** 감옥·병영 등 건물 11종을 제작해 저장 씬에 배치했다. 임시 NavMesh에서 11곳 모두 경사로와 출입구가 연결됐고, 감옥의 경비·수용 마당 접근과 감방 3곳의 차단을 확인했다. 실제 수감자 NPC 배치와 TPS 미술 검수는 대기 중이다. [배치도](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md#개편-시안) · [좌표·화면·검증](../work-status/river-basin-world.md#중앙-성채-생활-시설-월드-배치)
 
 **보물상자 미믹.** ImageGen 시안과 아틀라스를 바탕으로 Blender MCP에서 모델·리그·클립 7종을 제작했다. Blender 재임포트와 Unity Generic 모델 로드를 확인했다. [원본·자세·검증](../work-status/mimic.md)
 
@@ -240,7 +266,7 @@ River Basin 4km의 구조된 릴리는 엎드려 있다가 플레이어가 살�
 
 **RiverBasin4km 툰 안개.** Built-in Fog를 끄고 4km 전용 프로필과 기존 날씨 컨트롤러를 연결했다. B1 진입로와 수면 고정 시점에서 수역 합성 경로의 적용을 확인했다. 실제 플레이 가독성과 수면 경계는 사용자 테스트 대기다. [4km 적용 상태](../work-status/toon-fog/TaskStatus.md#riverbasin4km-적용) · [전후 화면](../work-status/toon-fog/Validation.md#riverbasin4km-고정-카메라)
 
-**RiverBasin4km 야간 설산 원경.** 시간대별 안개 밝기를 연결했다. 호수 마을 시작점의 야간 비교에서 눈과 바위 능선이 구분된다. [비교 화면과 검증](../work-status/toon-fog/TaskStatus.md#riverbasin4km-야간-원경)
+**RiverBasin4km 설산 원경.** 시간대별 안개 밝기에 이어 4km 전용 거리 안개의 색과 불투명도를 조정했다. 호수 마을의 변경 후 오전 화면에서 눈과 암벽의 명암이 드러난다. 흐린 낮과 야간의 실제 화면 품질은 사용자 테스트 대기다. [주간 비교와 재현 위치](../work-status/toon-fog/TaskStatus.md#riverbasin4km-주간-설산-원경) · [야간 비교](../work-status/toon-fog/TaskStatus.md#riverbasin4km-야간-원경)
 
 [오픈월드 맵 제작 가이드](../../Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md)에서 지역의 탐험 목표, 랜드마크, 이동 동선을 정한다. 거점과 주변 동선을 블록아웃으로 주행해 본 뒤 아트와 콘텐츠를 배치한다.
 
@@ -433,3 +459,10 @@ U04는 Boot에서 새 게임으로 라온을 선택하고, 저장 화면의 빈 
 서부 숲 GPU 비용, 주행 중 긴 프레임, 지형 상주 메모리와 성채 렌더링의 조사 순서는 [심리스 월드 성능 조사](../work-status/river-basin-world.md#심리스-월드-성능-조사)에 기록했다.
 RiverBasin4km에 원경용 0.8 렌더 스케일을 적용했다. [30FPS 목표와 Editor 확인 조건](../work-status/river-basin-world.md#원경-30fps-목표)
 실행 중 전용 프로필 연결을 확인했다. [1440p 공유 세션의 프레임 시간과 1080p 검증 조건](../work-status/river-basin-world.md#원경-30fps-목표)
+
+깊은 숲 엘프 건물은 사용자 미술 검수에서 불합격했다. 교체 대상과 근접 화면은 [깊은 숲 건물 근접 재제작](../work-status/river-basin-world.md#깊은-숲-건물-근접-재제작)에 기록한다.
+회관·주거·장터·염색대 4종을 재제작해 프리뷰에 배치했다. 저장본의 LOD·재질 참조 225개를 확인했으며 TPS와 미술 인수는 사용자 테스트 대기다.
+
+**RiverBasin4km 첫 여정의 동굴 흔적.** 갈림길 장화 한 짝과 끌린 자국 일곱 곳을 제작해 배치 데이터에 연결했다. Unity 모델 참조와 도로에서 입구까지의 NavMesh 연결을 확인했다. TPS 가독성은 사용자 테스트 대기다. [배치·검증 상태](../work-status/river-basin-onboarding-flow.md#잔여-작업-3--동굴-갈림길)
+
+**RiverBasin4km 첫 여정의 행글라이더 표지.** 전망 자리와 단구에 양면 천과 국소 바람에 반응하는 깃발을 배치했다. Unity에서 양쪽 면의 프리팹 렌더, 천 시뮬레이션 메시 생성, 배치 지점 장애물 겹침, 전망 자리에서 단구까지의 시선을 확인했다. 실제 천 움직임과 TPS 가독성은 사용자 테스트 대기다. [배치·검증 상태](../work-status/river-basin-onboarding-flow.md#잔여-작업-7--최종-검증-상태)

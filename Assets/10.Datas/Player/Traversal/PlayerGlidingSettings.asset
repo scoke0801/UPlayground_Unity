@@ -21,15 +21,9 @@ MonoBehaviour:
   catchAngle: 25
   catchHandDistance: 0.12
   phaseTimeout: 3
-  cruiseSpeed: 10
   horizontalAcceleration: 8
   horizontalDeceleration: 6
-  turnSpeed: 110
-  descentSpeed: 1.6
-  climbSpeed: 4
-  descentBlendTime: 0.22
   releaseSpeedLimit: 12
-  boostSpeed: 18
   boostAcceleration: 16
   motionBlendTime: 0.12
   turnPoseThreshold: 0.15

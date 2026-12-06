@@ -45,7 +45,11 @@ namespace UPlayGround.EditorTools.Tests
             foreach (var item in equipment)
             {
                 Assert.That(database.AllItems.Contains(item), Is.True, item.name);
-                Assert.That(item.StatModifiers.Any(s => s.AttributeId.IsValid && s.value > 0f), Is.True, item.name);
+                // 행글라이더는 능력치 대신 비행 등급을 가진다.
+                if (item.equipSlot == UPlayGround.Data.EnumType.EquipPosition.Glider)
+                    Assert.That(item.gliderProfile, Is.Not.Null, item.name);
+                else
+                    Assert.That(item.StatModifiers.Any(s => s.AttributeId.IsValid && s.value > 0f), Is.True, item.name);
             }
             foreach (string line in File.ReadAllLines(Csv).Skip(1))
             {

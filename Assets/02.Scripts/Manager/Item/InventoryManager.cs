@@ -299,6 +299,8 @@ namespace UPlayGround.Manager
                 ApplyStartingInventoryForNewGame();
                 _pendingNewGameStartingInventory = false;
             }
+
+            TryGrantFallbackGlider();
         }
 
         public void Dispose()
@@ -775,6 +777,8 @@ namespace UPlayGround.Manager
                         n++;
                 }
             }
+            if (IsInventorySlotKeyForItemId(_partyGliderSlotKey, itemId))
+                n++;
             return n;
         }
 
@@ -782,7 +786,7 @@ namespace UPlayGround.Manager
         public int GetFreeCount(int itemId) => OwnedCount(itemId) - GetEquippedCount(itemId);
 
         public int GetEquippedItem(CharacterActorType c, EquipPosition slot) =>
-            GetOrSeedEntry(c)?.Get(slot) ?? -1;
+            slot == EquipPosition.Glider ? _partyGliderSlotKey : GetOrSeedEntry(c)?.Get(slot) ?? -1;
 
         public ItemInstance GetInventoryItemBySlotKey(int inventorySlotKey)
         {
@@ -836,6 +840,10 @@ namespace UPlayGround.Manager
             foreach (var kv in _equipmentByCharacter)
                 if (kv.Value.CountOf(inventorySlotKey) > 0)
                     list.Add(kv.Key);
+            // 파티 공용 칸은 지금 조작하는 캐릭터의 장착으로 표시한다.
+            if (IsPartyGliderSlot(inventorySlotKey) && ActiveCharacterType != CharacterActorType.None
+                && !list.Contains(ActiveCharacterType))
+                list.Add(ActiveCharacterType);
             return list;
         }
 
@@ -959,6 +967,9 @@ namespace UPlayGround.Manager
 
         public bool IsInventorySlotEquipped(int inventorySlotKey)
         {
+            if (IsPartyGliderSlot(inventorySlotKey))
+                return true;
+
             foreach (var eq in _equipmentByCharacter.Values)
             {
                 if (eq != null && eq.CountOf(inventorySlotKey) > 0)
@@ -1024,6 +1035,8 @@ namespace UPlayGround.Manager
                 return InventoryActionResult.NotEquippable;
             if (!CanEquipItem(c, equipData, targetSlot))
                 return InventoryActionResult.NotEquippable;
+            if (targetSlot == EquipPosition.Glider && IsInventorySlotKeyForItemId(_partyGliderSlotKey, itemId))
+                return InventoryActionResult.Success;
 
             int inventorySlotKey = FindFreeInventorySlotKey(itemId);
             if (inventorySlotKey < 0 && !TransferFromAnotherOwner(itemId, c, out inventorySlotKey))
@@ -1048,6 +1061,9 @@ namespace UPlayGround.Manager
 
             if (!CanEquipItem(c, equipData, targetSlot))
                 return InventoryActionResult.NotEquippable;
+
+            if (targetSlot == EquipPosition.Glider)
+                return EquipPartyGlider(inventorySlotKey);
 
             var eq = GetOrSeedEntry(c);
             EquipPosition slot = targetSlot;
@@ -1075,6 +1091,9 @@ namespace UPlayGround.Manager
 
         public InventoryActionResult TryUnequipItem(CharacterActorType c, EquipPosition slot)
         {
+            if (slot == EquipPosition.Glider)
+                return UnequipPartyGlider();
+
             var eq = GetOrSeedEntry(c);
             if (eq == null || eq.Get(slot) < 0)
                 return InventoryActionResult.Failed;
@@ -1148,6 +1167,8 @@ namespace UPlayGround.Manager
                     // 방어구는 자신의 지정 부위 슬롯에만 장착 가능
                     return equipData.equipSlot == targetSlot &&
                            ToArmorType(targetSlot) != EquipArmorType.None;
+                case EquipPosition.Glider:
+                    return equipData.equipSlot == targetSlot && equipData.gliderProfile != null;
                 default:
                     return false;
             }
@@ -1166,6 +1187,10 @@ namespace UPlayGround.Manager
             if (item == null)
             {
                 return InventoryActionResult.InvalidItem;
+            }
+            if (item.data?.itemType == ItemType.QUEST)
+            {
+                return InventoryActionResult.NotDroppable;
             }
 
             if (GetItemCount(itemId) < count)
@@ -1612,6 +1637,8 @@ namespace UPlayGround.Manager
         public void ExportSaveData(GameSaveData saveData)
         {
             saveData.inventory.gold = Gold;
+            saveData.inventory.partyGliderSlotKey = _partyGliderSlotKey;
+            saveData.inventory.gliderGrantResolved = !_needsFallbackGlider;
             saveData.inventory.items.Clear();
             foreach (var kv in _itemPair)
             {
@@ -1654,6 +1681,7 @@ namespace UPlayGround.Manager
             _pendingNewGameStartingInventory = false;
             RestoreGold(saveData.inventory.gold);
             _pendingLoad = saveData.inventory;
+            _needsFallbackGlider = !saveData.inventory.gliderGrantResolved;
 
             // ItemDatabase가 이미 로드된 경우 즉시 복원
             if (ItemManager.Instance.IsItemDBLoaded)
@@ -1665,6 +1693,8 @@ namespace UPlayGround.Manager
             _pendingLoad = null;
             ClearItems();
             _equipmentByCharacter.Clear();
+            _partyGliderSlotKey = -1;
+            _needsFallbackGlider = false;
             _applyStartingEquipmentOnSeed = true;
             _pendingNewGameStartingInventory = false;
             RestoreGold(0);
@@ -1717,11 +1747,14 @@ namespace UPlayGround.Manager
                 };
             }
 
+            RestorePartyGlider(_pendingLoad.partyGliderSlotKey);
             _pendingLoad = null;
             _applyStartingEquipmentOnSeed = true;
+            TryGrantFallbackGlider();
 
             // 장착 데이터는 레지스트리에만 복원한다. 외형은 캐릭터 모델 기본 장비를 유지한다.
             SyncActiveCharacterVisual(ActiveCharacterType);
+            OnPartyEquipmentChanged?.Invoke();
         }
 
         #endregion

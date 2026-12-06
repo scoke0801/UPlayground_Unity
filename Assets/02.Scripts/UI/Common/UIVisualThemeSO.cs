@@ -18,6 +18,7 @@ namespace UPlayGround.UI
         [SerializeField] private Sprite _tabFocusFrame;
         [SerializeField] private Sprite _cardFrame;
         [SerializeField] private Sprite _slotFocusFrame;
+        [SerializeField] private InputPrompt.InputGlyphDataSO _inputGlyphs;
 
         [Header("표면 색")]
         [SerializeField] private Color _screenDim = new(0.01f, 0.015f, 0.025f, 0.78f);
@@ -52,6 +53,7 @@ namespace UPlayGround.UI
         public Sprite TabFocusFrame => _tabFocusFrame;
         public Sprite CardFrame => _cardFrame;
         public Sprite SlotFocusFrame => _slotFocusFrame;
+        public InputPrompt.InputGlyphDataSO InputGlyphs => _inputGlyphs;
 
         public Color ScreenDim => _screenDim;
         public Color Panel => _panel;

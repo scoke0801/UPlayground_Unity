@@ -4,6 +4,8 @@ using UPlayGround.Animation;
 using UPlayGround.Components;
 using UPlayGround.Data.Actor;
 using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Data.Item;
+using UPlayGround.Data.Event;
 using UPlayGround.Manager;
 using UPlayGround.MovementController;
 using UPlayGround.Gameplay.Tag;
@@ -24,6 +26,7 @@ namespace UPlayGround.State
         private readonly RaycastHit[] _casts = new RaycastHit[CollisionCapacity];
         private PlayerGliderBinding _binding;
         private PlayerGlidingSettingsSO _settings;
+        private GliderGradeProfileSO _glider;
         private PlayerGliderView _view;
         private PlayerEquipment _equipment;
         private MotionSet _phaseMotion;
@@ -51,8 +54,10 @@ namespace UPlayGround.State
         public bool IsActive { get; private set; }
         public bool IsBoosting { get; private set; }
         public bool IsGliding => IsActive && _phase == Phase.Gliding;
-        public float SpeedFeedback => IsGliding && _settings.boostSpeed > _settings.cruiseSpeed
-            ? Mathf.InverseLerp(_settings.cruiseSpeed, _settings.boostSpeed,
+        /// <summary>이번 비행이 시작할 때 고정한 등급. 비행 중 장비를 바꿔도 다음 비행부터 적용한다.</summary>
+        public GliderGradeProfileSO ActiveGlider => IsActive ? _glider : null;
+        public float SpeedFeedback => IsGliding && _glider.canBoost && _glider.boostSpeed > _glider.cruiseSpeed
+            ? Mathf.InverseLerp(_glider.cruiseSpeed, _glider.boostSpeed,
                 Vector3.ProjectOnPlane(motor.Velocity, motor.CharacterUp).magnitude) : 0f;
         public bool ShouldFallFromStaminaExhaustion => IsActive && _hasLaunched
             && playerActor.Stamina is { Current: <= 0f };
@@ -66,7 +71,8 @@ namespace UPlayGround.State
             var binding = playerController.GliderBinding;
             return fromState is (ActorStateId.Idle or ActorStateId.GroundMove or ActorStateId.Stop or ActorStateId.TurnInPlace)
                 && !playerActor.IsInCombat
-                && binding != null && binding.CanUse && motor.GroundingStatus.IsStableOnGround
+                && binding != null && binding.CanUse && playerController.EquippedGlider != null
+                && motor.GroundingStatus.IsStableOnGround
                 && gameActor.Animator.HasMotion(MotionTags.SuperJump)
                 && gameActor.Animator.HasMotion(MotionTags.GliderCatch)
                 && gameActor.Animator.HasMotion(MotionTags.GliderHang)
@@ -85,6 +91,7 @@ namespace UPlayGround.State
             base.OnEnter(fromState);
             _binding = playerController.GliderBinding;
             _settings = _binding.Settings;
+            _glider = playerController.EquippedGlider;
             _equipment = playerActor.GetPlayerEquipment();
             _phase = Phase.Preparation;
             _phaseTimer = 0f;
@@ -132,7 +139,8 @@ namespace UPlayGround.State
                 || _releaseRequested || playerActor.IsInputSuppressed || !playerActor.IsAlive()
                 || playerActor.IsInCombat || _binding == null || !_binding.CanUse
                 || motor.GroundingStatus.IsStableOnGround
-                || playerActor.Stamina?.CanSuperJumpInAir != true)
+                || !_glider.canAirRelaunch
+                || playerActor.Stamina?.CanSpendAirRelaunch(_glider.airRelaunchStaminaCost) != true)
                 return false;
 
             _isAirJumpRequested = true;
@@ -153,7 +161,7 @@ namespace UPlayGround.State
         {
             var stamina = playerActor.Stamina;
             IsBoosting = IsActive && _phase == Phase.Gliding && _isBoostRequested
-                && !_isBoostExhausted && !playerActor.IsInputSuppressed && stamina != null
+                && _glider.canBoost && !_isBoostExhausted && !playerActor.IsInputSuppressed && stamina != null
                 && (IsBoosting ? stamina.Current > 0f : stamina.CanStartSprint);
         }
 
@@ -228,6 +236,7 @@ namespace UPlayGround.State
                 && gameActor.Animator.CurrentEvaluatedMotionSetTime >= _hangTime)
             {
                 _phase = Phase.Gliding;
+                Svc.EventPublisher?.Send(GameMilestoneEvent.FlewWithGlider);
                 PlayPhase(MotionTags.GliderHang);
             }
         }
@@ -287,7 +296,7 @@ namespace UPlayGround.State
             if (_hasUsedAirJump || _releaseRequested || playerActor.IsInputSuppressed || !playerActor.IsAlive()
                 || playerActor.IsInCombat || _binding == null || !_binding.CanUse
                 || motor.GroundingStatus.IsStableOnGround
-                || playerActor.Stamina?.TrySpendSuperJumpInAir() != true)
+                || playerActor.Stamina?.TrySpendAirRelaunch(_glider.airRelaunchStaminaCost) != true)
                 return false;
 
             _hasUsedAirJump = true;
@@ -393,14 +402,14 @@ namespace UPlayGround.State
         {
             Vector2 stick = playerController.GlidingStickInput;
             Vector3 steering = PlayerGlidingMovement.ResolveSteeringInput(_heading, motor.CharacterUp, stick.x);
-            Vector3 next = PlayerGlidingMovement.RotateHeading(_heading, steering, motor.CharacterUp, _settings.turnSpeed, deltaTime);
+            Vector3 next = PlayerGlidingMovement.RotateHeading(_heading, steering, motor.CharacterUp, _glider.turnSpeed, deltaTime);
             float turn = Vector3.SignedAngle(_heading, next, motor.CharacterUp)
-                / (_settings.turnSpeed * deltaTime);
+                / (_glider.turnSpeed * deltaTime);
             _heading = next;
-            _speed = PlayerGlidingMovement.IntegrateCruiseSpeed(_speed, _settings, deltaTime,
+            _speed = PlayerGlidingMovement.IntegrateCruiseSpeed(_speed, _settings, _glider, deltaTime,
                 isBoosting: IsBoosting);
             float vertical = PlayerGlidingMovement.IntegrateVerticalStep(ref _verticalSpeed,
-                playerController.GlidingVerticalCommand, _settings.descentBlendTime, deltaTime);
+                PlayerGlidingMovement.ResolveVerticalCommand(stick.y, _glider), _glider.verticalBlendTime, deltaTime);
             velocity = _heading * _speed + motor.CharacterUp * vertical;
             _visualTurn = PlayerGlidingMovement.SmoothTurn(_visualTurn, turn,
                 _settings.turnPoseBlendTime, deltaTime);

@@ -18,10 +18,6 @@ namespace UPlayGround.Data.Combat
         [Min(0f)] public float sprintCostPerSecond = 15f;
         [Min(0f)] public float minimumSprintStartStamina = 10f;
 
-        [Header("활공")]
-        [Min(0f), Tooltip("활공 순항 중 초당 소모량. 가속 중에는 이 값 대신 달리기 소모량을 쓴다. 0이 되면 낙하한다.")]
-        public float glidingCostPerSecond = 5f;
-
         [Header("잠수")]
         [Min(0f), Tooltip("머리가 수면 아래일 때 초당 소모량. 0이 되면 익사한다.")]
         public float underwaterCostPerSecond = 5f;

@@ -19,3 +19,4 @@ MonoBehaviour:
     count: 5
   - item: {fileID: 11400000, guid: c8c51d319fca4fa28e1ded0bfd1d0a6c, type: 2}
     count: 1
+  fallbackGlider: {fileID: 11400000, guid: 7610cdaa6f150c441b314f65cf430c67, type: 2}

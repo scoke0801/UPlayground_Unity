@@ -1,5 +1,6 @@
 using UnityEngine;
 using UPlayGround.Data.Actor;
+using UPlayGround.Data.Item;
 
 namespace UPlayGround.MovementController
 {
@@ -61,11 +62,16 @@ namespace UPlayGround.MovementController
             return (Quaternion.AngleAxis(step, up) * heading).normalized;
         }
 
-        /// <summary>이동 세로축의 크기를 보존해 위 입력은 상승, 아래 입력은 하강으로 바꾼다.</summary>
-        public static float ResolveVerticalCommand(float verticalInput, PlayerGlidingSettingsSO settings)
+        /// <summary>
+        /// 이동 세로축의 크기를 보존해 목표 수직 속도를 정한다. 무입력은 등급의 가라앉는 속도,
+        /// 위 입력은 상승(못 오르는 등급은 가라앉음 유지), 아래 입력은 하강 속도로 보간한다.
+        /// </summary>
+        public static float ResolveVerticalCommand(float verticalInput, GliderGradeProfileSO glider)
         {
-            float speed = verticalInput >= 0f ? settings.climbSpeed : settings.descentSpeed;
-            return Mathf.Clamp(verticalInput, -1f, 1f) * speed;
+            float input = Mathf.Clamp(verticalInput, -1f, 1f);
+            float idle = -glider.idleSinkSpeed;
+            if (input < 0f) return Mathf.Lerp(idle, -glider.descentSpeed, -input);
+            return Mathf.Lerp(idle, glider.canClimb ? glider.climbSpeed : idle, input);
         }
 
         /// <summary>목표 수직 속도로 부드럽게 수렴하고 구간 평균 속도를 반환해 프레임률에 따른 고도 차이를 줄인다.</summary>
@@ -85,10 +91,10 @@ namespace UPlayGround.MovementController
         }
 
         /// <summary>상승·하강·선회 입력과 독립적으로 자동 순항하고 가속 해제 후 순항 속도로 복귀한다.</summary>
-        public static float IntegrateCruiseSpeed(float speed,
-            PlayerGlidingSettingsSO settings, float deltaTime, bool isBoosting = false)
+        public static float IntegrateCruiseSpeed(float speed, PlayerGlidingSettingsSO settings,
+            GliderGradeProfileSO glider, float deltaTime, bool isBoosting = false)
         {
-            float target = isBoosting ? settings.boostSpeed : settings.cruiseSpeed;
+            float target = isBoosting && glider.canBoost ? glider.boostSpeed : glider.cruiseSpeed;
             float acceleration = isBoosting ? settings.boostAcceleration : settings.horizontalAcceleration;
             float rate = target >= speed ? acceleration : settings.horizontalDeceleration;
             return Mathf.MoveTowards(speed, target, rate * deltaTime);

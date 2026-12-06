@@ -262,6 +262,8 @@ namespace UPlayGround.UI
         bool RemoveItem(int itemId, int count);
         List<CharacterActorType> GetEquippingCharacters(int inventorySlotKey);
         int GetEquippedItem(CharacterActorType type, EquipPosition slot);
+        /// <summary>새 게임 초기화 직후 시작 맵의 행글라이더를 지급·장착한다. null이면 아무것도 지급하지 않는다.</summary>
+        void PrepareNewGameStartingGlider(EquipmentSO glider);
         InventoryActionResult TryUnequipItem(CharacterActorType type, EquipPosition slot);
         bool CanEquipItem(CharacterActorType type, int itemId);
         bool CanEquipItem(CharacterActorType type, EquipmentSO equipment);

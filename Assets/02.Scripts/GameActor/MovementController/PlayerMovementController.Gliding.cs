@@ -1,5 +1,7 @@
 using UnityEngine;
 using UPlayGround.Components;
+using UPlayGround.Data.Item;
+using UPlayGround.Manager;
 using UPlayGround.State;
 
 namespace UPlayGround.MovementController
@@ -13,9 +15,9 @@ namespace UPlayGround.MovementController
         /// <summary>카메라와 무관한 원본 스틱 입력. 가로축은 선회, 세로축은 상승·하강이다.</summary>
         internal Vector2 GlidingStickInput => _inputState.MoveInput;
 
-        /// <summary>W/S와 패드 세로축으로 고도를 조절하며 무입력은 고도를 유지한다.</summary>
-        internal float GlidingVerticalCommand =>
-            PlayerGlidingMovement.ResolveVerticalCommand(_inputState.MoveInput.y, GliderBinding.Settings);
+        /// <summary>파티가 장착한 행글라이더의 비행 성능. 장착하지 않았거나 값이 잘못되면 null.</summary>
+        internal GliderGradeProfileSO EquippedGlider =>
+            Svc.Inventory?.EquippedGliderProfile is { HasValidValues: true } profile ? profile : null;
 
         /// <summary>모델 교체 전에 이전 활공을 정리하고 새 모델의 검수된 바인딩을 받는다.</summary>
         public void SetGliderBinding(PlayerGliderBinding binding)
@@ -34,7 +36,7 @@ namespace UPlayGround.MovementController
                 || Motor == null || !Motor.GroundingStatus.IsStableOnGround
                 || CurrentState?.StateId is not (ActorStateId.Idle or ActorStateId.GroundMove
                     or ActorStateId.Stop or ActorStateId.TurnInPlace)
-                || GliderBinding == null || !GliderBinding.CanUse)
+                || GliderBinding == null || !GliderBinding.CanUse || EquippedGlider == null)
                 return false;
 
             // 이전 도약의 권한은 실제 접지와 조작 가능한 지상 상태가 함께 확인될 때만 회복한다.

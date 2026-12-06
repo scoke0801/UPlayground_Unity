@@ -17,7 +17,7 @@ namespace UPlayGround.UI
     public static class NewGameStartFlow
     {
         /// <summary>
-        /// 진행 상태 초기화 → 시작 캐릭터·시작 스킬 예약 → UI 닫기 → 기본 시작 맵 로드.
+        /// 진행 상태 초기화 → 시작 맵의 행글라이더 지급 → 시작 캐릭터·시작 스킬 예약 → UI 닫기 → 기본 시작 맵 로드.
         /// 시작할 수 없으면 아무 상태도 바꾸지 않는다.
         /// </summary>
         public static NewGameStartResult TryStart(CharacterActorType character, MapConfigDatabaseSO mapConfig)
@@ -30,6 +30,7 @@ namespace UPlayGround.UI
                 return NewGameStartResult.NoStartMap;
 
             UISvc.Save.ResetForNewGame();
+            UISvc.Inventory.PrepareNewGameStartingGlider(mapConfig.GetNewGameStartingGlider(startScene));
             UISvc.Party.PrepareNewGameStartingCharacter(
                 character, mapConfig.GetNewGameStartingSkillNodeIds(startScene));
             UISvc.UI.HideAllUI();

@@ -184,18 +184,21 @@ namespace UPlayGround
             ActorStateId stateId =
                 MovementController.CurrentState?.StateId ?? ActorStateId.None;
             bool isUnderwater = (MovementController.CurrentState as PlayerSwimState)?.IsUnderwater == true;
-            // 활공 가속도 공용 달리기 비용·회복 지연·HUD 알림 경로에서 한 번만 처리한다.
+            // 활공 순항·가속은 비행을 시작한 행글라이더 등급의 비용을 한 번만 낸다.
+            var glider = gliding?.IsGliding == true ? gliding.ActiveGlider : null;
+            float glidingCost = glider == null ? 0f
+                : gliding.IsBoosting ? glider.boostStaminaPerSecond : glider.cruiseStaminaPerSecond;
             PlayerStaminaActivity activity = isUnderwater
                 ? PlayerStaminaActivity.Submerged
-                : isSprinting || gliding?.IsBoosting == true
+                : isSprinting
                 ? PlayerStaminaActivity.Sprinting
-                : gliding?.IsGliding == true
+                : glider != null
                 ? PlayerStaminaActivity.Gliding
                 : PlayerStaminaRuntime.IsRecoveryBlockedState(stateId,
                     MovementController.Motor != null && MovementController.Motor.GroundingStatus.IsStableOnGround)
                     ? PlayerStaminaActivity.RecoveryBlocked
                     : PlayerStaminaActivity.Resting;
-            if (_stamina.Tick(DeltaTime, activity)) return;
+            if (_stamina.Tick(DeltaTime, activity, glidingCost)) return;
             if (isUnderwater)
             {
                 Drown();

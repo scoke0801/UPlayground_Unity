@@ -9,7 +9,7 @@ using UPlayGround.Data.Item;
 namespace UPlayGround.UI
 {
     /// <summary>
-    /// 인벤토리 화면의 캐릭터 장비 슬롯 하나(주/보조 무기 + 방어구 5부위).
+    /// 인벤토리 화면의 캐릭터 장비 슬롯 하나(주/보조 무기 + 방어구 5부위 + 파티 행글라이더).
     /// 장착 아이템 아이콘을 표시하고, 클릭 시 해당 슬롯을 해제하도록 부모에 알린다.
     /// </summary>
     public class UIEquipmentSlot : MonoBehaviour, IPointerClickHandler

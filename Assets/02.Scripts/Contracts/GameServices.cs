@@ -459,6 +459,10 @@ namespace UPlayGround.Manager
             IReadOnlyList<EquipmentSO> startItems);
         List<EquipmentSO> GetEquippedEquipment(CharacterActorType type);
         List<ItemInstance> GetEquippedItemInstances(CharacterActorType type);
+        /// <summary>파티가 장착한 행글라이더의 비행 성능. 장착하지 않았으면 null.</summary>
+        GliderGradeProfileSO EquippedGliderProfile { get; }
+        /// <summary>행글라이더를 하나도 갖지 않았을 때만 지급한다. 지급했으면 true.</summary>
+        bool TryGrantGliderIfNone(EquipmentSO glider);
     }
 
     /// <summary>NPC와 UI가 구체 매니저 없이 상점 세션과 원자적 거래를 사용하게 한다.</summary>

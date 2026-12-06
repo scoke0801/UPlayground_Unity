@@ -1,5 +1,6 @@
 using UnityEngine;
 using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Data.Event;
 using UPlayGround.Gameplay.Tag;
 using UPlayGround.InputDefine;
 using UPlayGround.Manager;
@@ -34,6 +35,7 @@ namespace UPlayGround.State
         private bool _wasFootIKDisabled;
         private bool _hasFastMotion;
         private bool _hasDiveMotion;
+        private bool _reportedFastSwim;
 
         // 잠수 래치: 수면에서 아래를 보고 헤엄치면 켜지고, 위로 헤엄쳐 수면에 닿으면 꺼진다.
         private bool _isDiving;
@@ -45,6 +47,15 @@ namespace UPlayGround.State
 
         /// <summary>잠수 모드인지. 수면 평면 이동과 구분되는 카메라 방향 3D 이동 상태.</summary>
         public bool IsDiving => _isDiving;
+        public bool CanPracticeDive(float waterDepth)
+        {
+            if (_isDiving || !_hasDiveMotion || !CanStartDive()) return false;
+            // 발이 닿는 깊이와 수면부터 바닥까지의 깊이는 서로 다르다.
+            var feet = motor.TransientPosition;
+            var surface = new Vector3(feet.x, _surfaceY, feet.z);
+            return !Physics.Raycast(surface, Vector3.down, waterDepth, motor.CollidableLayers,
+                QueryTriggerInteraction.Ignore);
+        }
 
         /// <summary>머리가 수면 아래인지. 진입 직후 유예 시간에는 낙하 입수 충격을 보호하려고 false다.</summary>
         public bool IsUnderwater =>
@@ -81,6 +92,7 @@ namespace UPlayGround.State
             _diveMoveCommand = Vector3.zero;
             _nextRippleTime = 0f;
             _hasFastMotion = gameActor.Animator.HasMotion(MotionTags.SwimFast);
+            _reportedFastSwim = false;
             _hasDiveMotion = gameActor.Animator.HasMotion(MotionTags.SwimDiveMove)
                              && gameActor.Animator.HasMotion(MotionTags.SwimDiveDescend);
             if (playerController.TryGetWaterDepth(out float depth, out float surfaceY))
@@ -147,6 +159,11 @@ namespace UPlayGround.State
             _surfaceY = surfaceY;
             _depth = depth;
             UpdateDiveState(deltaTime);
+            if (!_reportedFastSwim && IsFastSwimming)
+            {
+                _reportedFastSwim = true;
+                Svc.EventPublisher?.Send(GameMilestoneEvent.SwamFast);
+            }
             EmitSwimRipple();
 
             // 즉시 획득은 수영을 중단하지 않아 부력·잠수·숨 상태를 그대로 유지한다.
@@ -279,6 +296,7 @@ namespace UPlayGround.State
             _isDiving = true;
             _diveElapsed = 0f;
             _diveIntentTime = 0f;
+            Svc.EventPublisher?.Send(GameMilestoneEvent.StartedDive);
         }
 
         private void EndDive()

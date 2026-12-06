@@ -1,7 +1,9 @@
 # 공중 비행 입력 계약
 
-슈퍼 점프 후 탈것에 탑승한 비행은 입력 없이 현재 진행 방향으로 자동 전진한다. W/이동 세로축 양수는 상승, S/음수는 하강이며 키를 놓으면 부드럽게 고도를 유지한다. A/D/가로축은 진행 방향 기준 좌우 선회다. 카메라 회전은 고도·진행 방향을 바꾸지 않는다. 일반 낙하·슈퍼 점프 도약과 접촉 전 이동은 기존 계약을 유지한다.
+슈퍼 점프 후 탈것에 탑승한 비행은 입력 없이 현재 진행 방향으로 자동 전진한다. W/이동 세로축 양수는 상승, S/음수는 하강이며 키를 놓으면 부드럽게 고도를 유지하거나 등급의 가라앉는 속도로 내려간다. A/D/가로축은 진행 방향 기준 좌우 선회다. 카메라 회전은 고도·진행 방향을 바꾸지 않는다. 일반 낙하·슈퍼 점프 도약과 접촉 전 이동은 기존 계약을 유지한다.
 
-세로축은 아날로그 크기를 보존하고±1로 제한한다. 상승 최대 속도는 기존 `PlayerGlidingSettingsSO.climbSpeed`, 하강 최대 속도는 `descentSpeed`이며 수렴 시간은 `descentBlendTime`이다. 전진 속도는 W/S와 독립적으로 `cruiseSpeed`에 수렴하고 기존 가속 요청 중에는 `boostSpeed`에 수렴한다. W/S에 의한 전진 가감속과 카메라 피치 기반 고도 조절 설정은 제거한다. 기존 스태미나·공중 재도약·놓기·충돌·착지 규칙을 유지한다. 활공 순항은 `PlayerStaminaSettingsSO.glidingCostPerSecond`를 지속 소모하고, 가속 중에는 합산 없이 `sprintCostPerSecond`를 쓴다.
+비행은 파티가 행글라이더를 장착해야 시작한다. 속도·상승·하강·가라앉음·선회·가속·재도약 가능 여부와 비행 스태미나 비용은 장착한 장비의 `GliderGradeProfileSO`가 정하고, 도약·접촉·자세·가속도는 모델의 `PlayerGlidingSettingsSO`가 정한다. 등급은 비행을 시작할 때 고정하며 비행 중 장비를 바꾸면 다음 비행부터 적용한다.
 
-구현·자동 검증·사용자 확인은 [작업 상태](../../../../docs/work-status/gliding-input.md)에서 관리한다.
+세로축은 아날로그 크기를 보존하고±1로 제한한다. 무입력 목표는 `-idleSinkSpeed`, 위 입력은 `climbSpeed`(상승 불가 등급은 가라앉음 유지), 아래 입력은 `descentSpeed`로 보간하며 수렴 시간은 `verticalBlendTime`이다. 전진 속도는 W/S와 독립적으로 `cruiseSpeed`에 수렴하고 가속 가능한 등급의 가속 요청 중에는 `boostSpeed`에 수렴한다. 순항은 `cruiseStaminaPerSecond`, 가속 중에는 합산 없이 `boostStaminaPerSecond`를 소모한다. W/S에 의한 전진 가감속과 카메라 피치 기반 고도 조절은 두지 않는다. 놓기·충돌·착지·소진 낙하 규칙은 유지한다.
+
+장비 등급과 지급 규칙은 [첫 여정 플로우 설계](../content/RIVER_BASIN_ONBOARDING_FLOW_DESIGN.md#5-활공-장비-신규-시스템-설계), 구현·자동 검증·사용자 확인은 [작업 상태](../../../../docs/work-status/gliding-input.md)에서 관리한다.

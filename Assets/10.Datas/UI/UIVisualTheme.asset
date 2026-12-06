@@ -17,6 +17,7 @@ MonoBehaviour:
   _tabFocusFrame: {fileID: 21300000, guid: 122c6111ecdc74888bc78f3443751bf8, type: 3}
   _cardFrame: {fileID: 21300000, guid: 3ffa960bcfab44f5badf2564dfcd1953, type: 3}
   _slotFocusFrame: {fileID: 21300000, guid: 056546bf5c218412cb322719482a7500, type: 3}
+  _inputGlyphs: {fileID: 11400000, guid: 691d9e14256363048a460e8354e6bf13, type: 2}
   _screenDim: {r: 0.01, g: 0.015, b: 0.025, a: 0.78}
   _panel: {r: 0.045, g: 0.06, b: 0.08, a: 0.97}
   _surface: {r: 0.08, g: 0.105, b: 0.13, a: 0.96}

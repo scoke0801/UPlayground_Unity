@@ -104,7 +104,7 @@ namespace UPlayGround.UI
         [Header("Party Equipment")]
         [SerializeField] private Transform _partySelectorContainer;                 // 파티원 선택 버튼 컨테이너
         [SerializeField] private UIPartyEquipSelectorEntry _partyEntryPrefab;       // 파티원 선택 버튼 프리팹
-        [SerializeField] private UIEquipmentSlot[] _equipmentSlots;                 // 선택 캐릭터 장비 슬롯(주/보조 무기 + 방어구 5)
+        [SerializeField] private UIEquipmentSlot[] _equipmentSlots;                 // 선택 캐릭터 장비 슬롯(주/보조 무기 + 방어구 5) + 파티 행글라이더
         [SerializeField] private TextMeshProUGUI _selectedCharacterNameText;        // 선택 캐릭터 이름
 
         [Header("Selected Character Summary")]
@@ -467,7 +467,7 @@ namespace UPlayGround.UI
         {
             EquipPosition.RightHand, EquipPosition.LeftHand,
             EquipPosition.Head, EquipPosition.Chest, EquipPosition.Pants,
-            EquipPosition.Shoes, EquipPosition.Gloves
+            EquipPosition.Shoes, EquipPosition.Gloves, EquipPosition.Glider
         };
 
         private void InitPlayerEquipmentSlot()
@@ -621,7 +621,7 @@ namespace UPlayGround.UI
                 ? value
                 : UPlayGroundAttributeDefaults.Get(attributeId);
 
-        // 선택 캐릭터의 7개 장비 슬롯 아이콘을 레지스트리 값대로 갱신한다.
+        // 선택 캐릭터의 장비 슬롯과 파티 행글라이더 칸의 아이콘을 레지스트리 값대로 갱신한다.
         private void RefreshEquipmentPanel()
         {
             if (_equipmentSlots == null) return;
@@ -1517,7 +1517,7 @@ namespace UPlayGround.UI
                               || _selectedCharacter != CharacterActorType.None);
             SetActionButtonActive(_useButton, canUse);
             SetActionButtonActive(_equipButton, canEquip);
-            SetActionButtonActive(_dropButton, hasItem);
+            SetActionButtonActive(_dropButton, hasItem && _selectedItemData.itemType != ItemType.QUEST);
             bool canAssignQuickSlot = hasItem
                                       && _selectedItemData is ConsumableSO
                                       {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UPlayGround.Data.Item;
 
 namespace UPlayGround.Data.UI
 {
@@ -25,6 +26,9 @@ namespace UPlayGround.Data.UI
 
             [Tooltip("이 맵에서 새 게임을 시작할 때 선택 캐릭터에게 기본 지급할 스킬 노드 ID입니다.")]
             public string[] newGameStartingSkillNodeIds;
+
+            [Tooltip("이 맵에서 새 게임을 시작할 때 지급하고 장착할 행글라이더. 비우면 날 수 없는 상태로 시작합니다.")]
+            public EquipmentSO newGameStartingGlider;
         }
 
         [SerializeField] private List<Entry> _entries = new();
@@ -49,6 +53,15 @@ namespace UPlayGround.Data.UI
         {
             foreach (var entry in _entries)
                 if (entry.mapId == mapId) return entry.newGameStartingSkillNodeIds;
+
+            return null;
+        }
+
+        /// <summary>이 맵의 새 게임에서 지급할 행글라이더. 항목이 없거나 비었으면 null.</summary>
+        public EquipmentSO GetNewGameStartingGlider(string mapId)
+        {
+            foreach (var entry in _entries)
+                if (entry.mapId == mapId) return entry.newGameStartingGlider;
 
             return null;
         }

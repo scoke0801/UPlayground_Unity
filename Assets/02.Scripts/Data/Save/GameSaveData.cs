@@ -11,7 +11,7 @@ namespace UPlayGround.Data.Save
     [Serializable]
     public class GameSaveData
     {
-        public string saveVersion = "3.7";
+        public string saveVersion = "3.8";
         public string saveDateTime;
         public InventorySaveData inventory = new InventorySaveData();
         public MerchantSaveData merchant = new MerchantSaveData();
@@ -209,6 +209,12 @@ namespace UPlayGround.Data.Save
 
         /// <summary> 캐릭터별 장착 장비 (활성/벤치 공통). </summary>
         public List<CharacterEquipmentSaveEntry> equipment = new List<CharacterEquipmentSaveEntry>();
+
+        /// <summary>파티가 장착한 행글라이더의 인벤토리 슬롯 키. -1은 장착 안 함.</summary>
+        public int partyGliderSlotKey = -1;
+
+        /// <summary>행글라이더 지급 여부가 정해진 저장. 3.7 이하 저장에는 없어 false로 읽히고 한 번 지급한다.</summary>
+        public bool gliderGrantResolved;
     }
 
     [Serializable]

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Shoes_001
   m_EditorClassIdentifier: 
   itemId: 501
-  itemName: "\uC2E0\uBC1C_1"
+  itemName: 여행자의 신발
   itemDescription: 
   weight: 0
   itemType: 1

@@ -25,6 +25,7 @@ namespace UPlayGround.Tool.Editor.AgentMcp
         {
             Make("grantItem", new[] { "itemId", "count" }, (cheat, args) =>
                 Check(cheat.GrantItem((int)args["itemId"], (int)args["count"]))),
+            Make("equipGlider", new[] { "itemId" }, (cheat, args) => Check(cheat.EquipGlider((int)args["itemId"]))),
             Make("healParty", new[] { "revive" }, (cheat, args) =>
             {
                 cheat.HealParty((bool)args["revive"]);

@@ -7,6 +7,8 @@
 - 컴파일 경로: 정규 LakeVillageWorld Edit Mode, Hot Reload 세션 없음. 시그니처·SO 필드 변경과 allowlist 밖 대상이므로 정상 컴파일로 검증했다. 컴파일 시작·완료와 Domain Reload 후 MCP 복귀, Console 오류0을 확인했다. 앞선 수영 수정과 기존 아트·씬·다른 문서 변경은 보존했다.
 - 구현 범위: `PlayerMovementController.Gliding`가 원본 MoveInput.y를 고도 요청으로 전달하고 `PlayerGlidingMovement`는 세로축±1의 크기에 비례해 상승/하강한다. 상태는 입력과 독립적인 `IntegrateCruiseSpeed`를 사용한다. 사용처 없는 기존 스로틀/입력 크기 속도 계산과 카메라 피치 설정3개·최저 전진 속도를 제거했다. 기존 SO의 상승4·하강1.6·순항10m/s·전환0.22초는 유지한다. 앞선 수영의 카메라 조작은 변경하지 않았다.
 
+> 2026-12-05부터 비행은 행글라이더 장착이 필요하다. 아래 GI·GF 확인은 3등급(바람결 행글라이더)을 장착한 상태로 진행한다. 속도·고도·순항 소모 수치는 [등급 SO](river-basin-onboarding-flow.md#구현-2단계--행글라이더-장비-기반--2026-12-05)로 옮겼다.
+
 ## 자동 검증·보존
 
 - PlayerGlidingMovementTests·PlayerCharacterInputsTests의 Editor EditMode **55/55 통과**, 실패/건너뜀0([MCP 원본](../../output/GlidingInput/editmode.json)). 실제 상태 `UpdateVelocity` 경로에 W/S/무입력을 전달하고 카메라 하향각-30/18/70도에서 같은 자동 전진·상하 방향을 확인했다. 입력 제한·약한 아날로그 값, 가속 해제 후 순항 복귀, 프레임률별 수직 변위, 기존 접촉/선회/스태미나/충돌 검사도 포함한다. 실제 사용자 입력이나 Play Mode 실행으로 표현하지 않는다.

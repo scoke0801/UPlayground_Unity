@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9832c472290891545bc7892c21aeafd6, type: 3}
+  m_Name: GliderGrade_4
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Item.GliderGradeProfileSO
+  cruiseSpeed: 12
+  turnSpeed: 130
+  idleSinkSpeed: 0
+  descentSpeed: 3
+  verticalBlendTime: 0.16
+  canClimb: 1
+  climbSpeed: 5.5
+  canBoost: 1
+  boostSpeed: 22
+  cruiseStaminaPerSecond: 4
+  boostStaminaPerSecond: 12
+  canAirRelaunch: 1
+  airRelaunchStaminaCost: 15

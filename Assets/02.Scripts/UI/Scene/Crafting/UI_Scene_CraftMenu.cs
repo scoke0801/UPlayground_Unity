@@ -532,6 +532,8 @@ namespace UPlayGround.UI
                     return "결과 아이템 없음";
                 case CraftAvailabilityReason.NotEnoughCost:
                     return "골드 부족";
+                case CraftAvailabilityReason.IngredientEquipped:
+                    return "재료로 쓸 장비를 먼저 해제하세요";
                 case CraftAvailabilityReason.NotEnoughIngredients:
                     return "재료 부족";
                 case CraftAvailabilityReason.Locked:

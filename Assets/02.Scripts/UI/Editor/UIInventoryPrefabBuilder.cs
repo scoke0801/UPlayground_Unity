@@ -238,7 +238,7 @@ namespace UPlayGround.UI.Inventory.EditorTools
                 var equipGrid = NewUI("EquipmentSlots", equipmentPanel.transform);
                 AddFlexible(equipGrid, 1);
                 var eGrid = equipGrid.AddComponent<GridLayoutGroup>();
-                eGrid.cellSize = new Vector2(68, 82);
+                eGrid.cellSize = new Vector2(60, 82);
                 eGrid.spacing = new Vector2(7, 0);
                 eGrid.startAxis = GridLayoutGroup.Axis.Horizontal;
                 eGrid.constraint = GridLayoutGroup.Constraint.FixedRowCount;
@@ -249,7 +249,7 @@ namespace UPlayGround.UI.Inventory.EditorTools
                     (EquipPosition.RightHand, "무기"), (EquipPosition.LeftHand, "보조"),
                     (EquipPosition.Head, "머리"),      (EquipPosition.Chest, "상의"),
                     (EquipPosition.Pants, "하의"),     (EquipPosition.Gloves, "장갑"),
-                    (EquipPosition.Shoes, "신발")
+                    (EquipPosition.Shoes, "신발"),     (EquipPosition.Glider, "행글라이더")
                 };
                 var equipSlots = new UIEquipmentSlot[slotDefs.Length];
                 for (int i = 0; i < slotDefs.Length; i++)
@@ -708,6 +708,11 @@ namespace UPlayGround.UI.Inventory.EditorTools
             lrt.anchoredPosition = Vector2.zero;
             var lblText = AddText(lblGo, label, 12, TextSub, TextAlignmentOptions.Center);
             lblText.raycastTarget = false;
+            // 칸 폭이 좁아 긴 부위 이름은 줄바꿈 대신 글자를 줄인다.
+            lblText.textWrappingMode = TextWrappingModes.NoWrap;
+            lblText.enableAutoSizing = true;
+            lblText.fontSizeMin = 8f;
+            lblText.fontSizeMax = lblText.fontSize;
 
             var so = new SerializedObject(comp);
             SetRef(so, "_icon",         icon);

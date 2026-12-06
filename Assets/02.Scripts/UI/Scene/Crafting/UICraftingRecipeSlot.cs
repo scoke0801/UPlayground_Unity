@@ -99,6 +99,8 @@ namespace UPlayGround.UI
                     return "결과 없음";
                 case CraftAvailabilityReason.NotEnoughCost:
                     return "골드 부족";
+                case CraftAvailabilityReason.IngredientEquipped:
+                    return "장착 해제 필요";
                 case CraftAvailabilityReason.NotEnoughIngredients:
                     return "재료 부족";
                 case CraftAvailabilityReason.Locked:

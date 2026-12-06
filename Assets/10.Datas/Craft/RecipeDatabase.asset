@@ -224,6 +224,26 @@ MonoBehaviour:
     castTimeSeconds: 2
     category: 0
     isDebugUnlocked: 0
+  - recipeID: 50
+    recipeName: "튼튼한 행글라이더"
+    description: "낡은 행글라이더의 뼈대를 새로 맞추고 깃털과 가죽을 덧댄다."
+    resultItemID: 602
+    resultQuantity: 1
+    costType: 0
+    costAmount: 0
+    castTimeSeconds: 5
+    category: 1
+    isDebugUnlocked: 0
+  - recipeID: 51
+    recipeName: "약초 생선구이"
+    description: "물가 약초를 얹어 불에 굽는다."
+    resultItemID: 200008
+    resultQuantity: 1
+    costType: 0
+    costAmount: 0
+    castTimeSeconds: 1.5
+    category: 0
+    isDebugUnlocked: 0
   ingredients:
   - recipeID: 1
     ingredientItemID: 100005
@@ -438,6 +458,21 @@ MonoBehaviour:
   - recipeID: 40
     ingredientItemID: 100003
     requiredQuantity: 1
+  - recipeID: 50
+    ingredientItemID: 601
+    requiredQuantity: 1
+  - recipeID: 50
+    ingredientItemID: 100002
+    requiredQuantity: 6
+  - recipeID: 50
+    ingredientItemID: 100004
+    requiredQuantity: 4
+  - recipeID: 51
+    ingredientItemID: 100008
+    requiredQuantity: 1
+  - recipeID: 51
+    ingredientItemID: 100012
+    requiredQuantity: 1
   unlockConditions:
   - recipeID: 1
     conditionType: 0
@@ -540,6 +575,16 @@ MonoBehaviour:
     conditionValue2: 1
     conditionStringValue:
   - recipeID: 40
+    conditionType: 0
+    conditionValue: 0
+    conditionValue2: 0
+    conditionStringValue:
+  - recipeID: 50
+    conditionType: 3
+    conditionValue: 601
+    conditionValue2: 1
+    conditionStringValue:
+  - recipeID: 51
     conditionType: 0
     conditionValue: 0
     conditionValue2: 0

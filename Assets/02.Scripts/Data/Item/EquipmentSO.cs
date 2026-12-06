@@ -41,6 +41,10 @@ namespace UPlayGround.Data.Item
         [Tooltip("고유 무기처럼 캐릭터 모델에 외형과 보조 애니메이터가 포함된 경우 CharacterBuiltIn을 사용한다.")]
         public EquipmentVisualMode visualMode = EquipmentVisualMode.Prefab;
 
+        [Header("Glider")]
+        [Tooltip("equipSlot이 Glider인 장비의 비행 성능. 다른 부위에서는 비워 둔다.")]
+        public GliderGradeProfileSO gliderProfile;
+
         [Header("Equipment Stats")]
         [SerializeField] private System.Collections.Generic.List<EquipmentStatEntry> _statModifiers = new();
 

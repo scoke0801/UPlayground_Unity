@@ -16,7 +16,7 @@ namespace UPlayGround.Components
         RecoveryBlocked = 2,
         /// <summary>머리가 수면 아래. 지속 소모하고 회복하지 않으며, 바닥나면 Tick이 false를 돌려준다.</summary>
         Submerged = 3,
-        /// <summary>가속하지 않는 활공 순항. 지속 소모하고, 바닥나면 Tick이 false를 돌려준다.</summary>
+        /// <summary>활공 순항과 가속. 장착한 등급의 비용을 지속 소모하고, 바닥나면 Tick이 false를 돌려준다.</summary>
         Gliding = 4,
     }
 
@@ -71,7 +71,13 @@ namespace UPlayGround.Components
         /// <summary>대시 1회 비용을 지불한다.</summary>
         public bool TrySpendDash() => TrySpend(_settings.dashCost);
 
-        /// <summary>일반 점프와 슈퍼 점프가 공유하는 공중 재도약 비용을 지불한다.</summary>
+        /// <summary>행글라이더 등급이 정한 비행 중 재도약 비용을 낼 수 있는지 확인한다.</summary>
+        public bool CanSpendAirRelaunch(float cost) => cost > 0f && CanSpend(cost);
+
+        /// <summary>비행 중 재도약 비용을 전액 낼 수 있을 때만 지불한다.</summary>
+        public bool TrySpendAirRelaunch(float cost) => CanSpendAirRelaunch(cost) && TrySpend(cost);
+
+        /// <summary>일반 점프의 공중 재도약 비용을 지불한다.</summary>
         public bool TrySpendSuperJumpInAir() =>
             CanSuperJumpInAir && TrySpend(_settings.superJumpAirCost);
 
@@ -96,7 +102,7 @@ namespace UPlayGround.Components
         }
 
         /// <summary>현재 행동에 맞춰 달리기 소비, 차지 중 회복 차단, 지연 회복을 진행한다.</summary>
-        public bool Tick(float deltaTime, PlayerStaminaActivity activity)
+        public bool Tick(float deltaTime, PlayerStaminaActivity activity, float glidingCostPerSecond = 0f)
         {
             bool isDraining = activity is PlayerStaminaActivity.Sprinting or PlayerStaminaActivity.Submerged
                 or PlayerStaminaActivity.Gliding;
@@ -108,7 +114,7 @@ namespace UPlayGround.Components
             if (activity == PlayerStaminaActivity.Submerged)
                 return Drain(_settings.underwaterCostPerSecond, deltaTime);
             if (activity == PlayerStaminaActivity.Gliding)
-                return Drain(_settings.glidingCostPerSecond, deltaTime);
+                return Drain(glidingCostPerSecond, deltaTime);
             if (activity == PlayerStaminaActivity.RecoveryBlocked)
             {
                 DelayRecovery();

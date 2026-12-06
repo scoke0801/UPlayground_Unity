@@ -230,7 +230,6 @@ namespace UPlayGround.Movement.Tests
             UPlayGround.Components.PlayerStaminaRuntime stamina = null;
             try
             {
-                settings.glidingCostPerSecond = 5f;
                 var actor = root.AddComponent<PlayerActor>();
                 var ability = root.AddComponent<UPlayGround.Gameplay.Ability.AbilitySystemComponent>();
                 ability.EnsureInitialized();
@@ -238,11 +237,11 @@ namespace UPlayGround.Movement.Tests
                 ability.Attributes.SetBase(UPlayGround.Data.Stat.Attributes.Resource.Stamina, 12f);
                 stamina = new UPlayGround.Components.PlayerStaminaRuntime(actor, ability, settings);
 
-                Assert.That(stamina.Tick(2f, UPlayGround.Components.PlayerStaminaActivity.Gliding), Is.True);
+                Assert.That(stamina.Tick(2f, UPlayGround.Components.PlayerStaminaActivity.Gliding, 5f), Is.True);
                 Assert.That(stamina.Current, Is.EqualTo(2f).Within(.001f));
-                Assert.That(stamina.Tick(0f, UPlayGround.Components.PlayerStaminaActivity.Gliding), Is.True);
+                Assert.That(stamina.Tick(0f, UPlayGround.Components.PlayerStaminaActivity.Gliding, 5f), Is.True);
                 Assert.That(stamina.Current, Is.EqualTo(2f).Within(.001f), "일시정지 중에는 소모하지 않는다.");
-                Assert.That(stamina.Tick(1f, UPlayGround.Components.PlayerStaminaActivity.Gliding), Is.False);
+                Assert.That(stamina.Tick(1f, UPlayGround.Components.PlayerStaminaActivity.Gliding, 5f), Is.False);
                 Assert.That(stamina.Current, Is.Zero);
             }
             finally
@@ -260,6 +259,7 @@ namespace UPlayGround.Movement.Tests
             actorObject.SetActive(false);
             var resourceObject = new GameObject("활공 스태미나 검사");
             var settings = ScriptableObject.CreateInstance<UPlayGround.Data.Combat.PlayerStaminaSettingsSO>();
+            var glider = ScriptableObject.CreateInstance<UPlayGround.Data.Item.GliderGradeProfileSO>();
             UPlayGround.Components.PlayerStaminaRuntime stamina = null;
             try
             {
@@ -287,6 +287,7 @@ namespace UPlayGround.Movement.Tests
                     typeof(PlayerSuperJumpGlidingState), flags, null, new object[] { controller }, null);
                 typeof(PlayerActorState).GetField("playerActor", flags).SetValue(state, actor);
                 typeof(PlayerSuperJumpGlidingState).GetProperty("IsActive").SetValue(state, true);
+                typeof(PlayerSuperJumpGlidingState).GetField("_glider", flags).SetValue(state, glider);
                 var phase = typeof(PlayerSuperJumpGlidingState).GetField("_phase", flags);
                 state.RequestBoost(true);
                 state.UpdateBoost();
@@ -294,12 +295,14 @@ namespace UPlayGround.Movement.Tests
                 phase.SetValue(state, System.Enum.Parse(phase.FieldType, "Gliding"));
                 state.UpdateBoost();
                 Assert.That(state.IsBoosting, Is.True);
-                Assert.That(stamina.Tick(1f, UPlayGround.Components.PlayerStaminaActivity.Sprinting), Is.True);
-                Assert.That(stamina.Current, Is.EqualTo(100f - settings.sprintCostPerSecond).Within(.001f));
+                Assert.That(stamina.Tick(1f, UPlayGround.Components.PlayerStaminaActivity.Gliding,
+                    glider.boostStaminaPerSecond), Is.True);
+                Assert.That(stamina.Current, Is.EqualTo(100f - glider.boostStaminaPerSecond).Within(.001f));
                 float beforePause = stamina.Current;
-                stamina.Tick(0f, UPlayGround.Components.PlayerStaminaActivity.Sprinting);
+                stamina.Tick(0f, UPlayGround.Components.PlayerStaminaActivity.Gliding, glider.boostStaminaPerSecond);
                 Assert.That(stamina.Current, Is.EqualTo(beforePause));
-                if (!stamina.Tick(10f, UPlayGround.Components.PlayerStaminaActivity.Sprinting)) state.ExhaustBoost();
+                if (!stamina.Tick(10f, UPlayGround.Components.PlayerStaminaActivity.Gliding,
+                        glider.boostStaminaPerSecond)) state.ExhaustBoost();
                 Assert.That(stamina.Current, Is.Zero);
                 Assert.That(state.IsBoosting, Is.False);
                 Assert.That(state.ShouldFallFromStaminaExhaustion, Is.False, "이륙 전 지상 준비는 낙하 대상이 아니다.");
@@ -339,6 +342,7 @@ namespace UPlayGround.Movement.Tests
                 UnityEngine.Object.DestroyImmediate(actorObject);
                 UnityEngine.Object.DestroyImmediate(resourceObject);
                 UnityEngine.Object.DestroyImmediate(settings);
+                UnityEngine.Object.DestroyImmediate(glider);
             }
         }
 
@@ -348,45 +352,57 @@ namespace UPlayGround.Movement.Tests
         public void 활공가속은_방향입력없이도_목표속도에닿고_해제하면_순항속도로복귀한다(int frameRate)
         {
             var settings = ScriptableObject.CreateInstance<UPlayGround.Data.Actor.PlayerGlidingSettingsSO>();
+            var glider = ScriptableObject.CreateInstance<UPlayGround.Data.Item.GliderGradeProfileSO>();
             try
             {
-                float speed = settings.cruiseSpeed;
+                float speed = glider.cruiseSpeed;
                 float deltaTime = 1f / frameRate;
-                Assert.That(PlayerGlidingMovement.IntegrateCruiseSpeed(speed, settings, 0f,
+                Assert.That(PlayerGlidingMovement.IntegrateCruiseSpeed(speed, settings, glider, 0f,
                     isBoosting: true), Is.EqualTo(speed));
                 for (int i = 0; i < frameRate; i++)
                 {
-                    float next = PlayerGlidingMovement.IntegrateCruiseSpeed(speed, settings, deltaTime,
+                    float next = PlayerGlidingMovement.IntegrateCruiseSpeed(speed, settings, glider, deltaTime,
                         isBoosting: true);
-                    Assert.That(next, Is.InRange(speed, settings.boostSpeed));
+                    Assert.That(next, Is.InRange(speed, glider.boostSpeed));
                     speed = next;
                 }
-                Assert.That(speed, Is.EqualTo(settings.boostSpeed).Within(.001f));
+                Assert.That(speed, Is.EqualTo(glider.boostSpeed).Within(.001f));
                 for (int i = 0; i < frameRate * 2; i++)
                 {
-                    float next = PlayerGlidingMovement.IntegrateCruiseSpeed(speed, settings, deltaTime);
-                    Assert.That(next, Is.InRange(settings.cruiseSpeed, speed));
+                    float next = PlayerGlidingMovement.IntegrateCruiseSpeed(speed, settings, glider, deltaTime);
+                    Assert.That(next, Is.InRange(glider.cruiseSpeed, speed));
                     speed = next;
                 }
-                Assert.That(speed, Is.EqualTo(settings.cruiseSpeed).Within(.001f));
+                Assert.That(speed, Is.EqualTo(glider.cruiseSpeed).Within(.001f));
             }
-            finally { UnityEngine.Object.DestroyImmediate(settings); }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(settings);
+                UnityEngine.Object.DestroyImmediate(glider);
+            }
         }
 
         [Test]
-        public void 활공가속설정은_순항보다느린속도와_가속불가를거부한다()
+        public void 등급설정은_순항보다느린가속을_거부하고_가속불가등급은_허용한다()
         {
             var settings = ScriptableObject.CreateInstance<UPlayGround.Data.Actor.PlayerGlidingSettingsSO>();
+            var glider = ScriptableObject.CreateInstance<UPlayGround.Data.Item.GliderGradeProfileSO>();
             try
             {
+                Assert.That(glider.HasValidValues, Is.True);
+                glider.boostSpeed = glider.cruiseSpeed - 1f;
+                Assert.That(glider.HasValidValues, Is.False);
+                glider.canBoost = false;
+                Assert.That(glider.HasValidValues, Is.True);
                 Assert.That(settings.HasValidValues, Is.True);
-                settings.boostSpeed = settings.cruiseSpeed - 1f;
-                Assert.That(settings.HasValidValues, Is.False);
-                settings.boostSpeed = settings.cruiseSpeed;
                 settings.boostAcceleration = 0f;
                 Assert.That(settings.HasValidValues, Is.False);
             }
-            finally { UnityEngine.Object.DestroyImmediate(settings); }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(settings);
+                UnityEngine.Object.DestroyImmediate(glider);
+            }
         }
 
         [TestCase(30)]
@@ -459,13 +475,13 @@ namespace UPlayGround.Movement.Tests
         [TestCase(-2f, -1.6f)]
         public void 비행세로입력으로_상승_고도유지_하강을_선택한다(float input, float expected)
         {
-            var settings = ScriptableObject.CreateInstance<UPlayGround.Data.Actor.PlayerGlidingSettingsSO>();
+            var glider = ScriptableObject.CreateInstance<UPlayGround.Data.Item.GliderGradeProfileSO>();
             try
             {
-                float command = PlayerGlidingMovement.ResolveVerticalCommand(input, settings);
+                float command = PlayerGlidingMovement.ResolveVerticalCommand(input, glider);
                 Assert.That(command, Is.EqualTo(expected).Within(.0001f));
             }
-            finally { UnityEngine.Object.DestroyImmediate(settings); }
+            finally { UnityEngine.Object.DestroyImmediate(glider); }
         }
 
         [TestCase(-1f)]
@@ -476,6 +492,7 @@ namespace UPlayGround.Movement.Tests
             var root = new GameObject("비행 자동 전진·고도 검사");
             root.SetActive(false);
             var settings = ScriptableObject.CreateInstance<UPlayGround.Data.Actor.PlayerGlidingSettingsSO>();
+            var glider = ScriptableObject.CreateInstance<UPlayGround.Data.Item.GliderGradeProfileSO>();
             try
             {
                 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
@@ -493,6 +510,7 @@ namespace UPlayGround.Movement.Tests
                 type.GetProperty("IsActive").SetValue(state, true);
                 type.GetField("_hasContact", flags).SetValue(state, true);
                 type.GetField("_settings", flags).SetValue(state, settings);
+                type.GetField("_glider", flags).SetValue(state, glider);
                 type.GetField("_view", flags).SetValue(state, root.AddComponent<UPlayGround.Components.PlayerGliderView>());
                 var phase = type.GetField("_phase", flags);
                 phase.SetValue(state, System.Enum.Parse(phase.FieldType, "Gliding"));
@@ -518,6 +536,7 @@ namespace UPlayGround.Movement.Tests
             {
                 UnityEngine.Object.DestroyImmediate(root);
                 UnityEngine.Object.DestroyImmediate(settings);
+                UnityEngine.Object.DestroyImmediate(glider);
             }
         }
 

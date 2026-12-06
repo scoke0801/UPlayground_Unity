@@ -28,7 +28,9 @@
         Chest,
         Pants,
         Shoes,
-        Gloves
+        Gloves,
+        /// <summary>파티가 함께 쓰는 이동 장비 칸. 캐릭터 장비 레지스트리에는 넣지 않는다.</summary>
+        Glider
     }
 
     public enum EquipArmorType
@@ -118,6 +120,7 @@
                 EquipPosition.Pants     => "하의",
                 EquipPosition.Shoes     => "신발",
                 EquipPosition.Gloves    => "장갑",
+                EquipPosition.Glider    => "행글라이더",
                 _                       => "없음"
             };
 

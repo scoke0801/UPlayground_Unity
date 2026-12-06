@@ -103,6 +103,7 @@ namespace UPlayGround.Data.Item.Editor
             { EquipPosition.Pants,  new ItemIdRange(300, 399, "하의 장비", "Assets/10.Datas/Item/Equipment", "Pants") },
             { EquipPosition.Gloves, new ItemIdRange(400, 499, "장갑 장비", "Assets/10.Datas/Item/Equipment", "Gloves") },
             { EquipPosition.Shoes,  new ItemIdRange(500, 599, "신발 장비", "Assets/10.Datas/Item/Equipment", "Shoes") },
+            { EquipPosition.Glider, new ItemIdRange(600, 699, "행글라이더", "Assets/10.Datas/Item/Equipment", "Glider") },
         };
 
         private static readonly Dictionary<WeaponType, ItemIdRange> WeaponRanges = new()

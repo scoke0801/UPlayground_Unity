@@ -159,7 +159,10 @@ namespace UPlayGround.Manager
             if (!IsRecipeUnlocked(recipeID)) return CraftAvailabilityReason.Locked;
             if (IsCrafting()) return CraftAvailabilityReason.AlreadyCrafting;
             if (!HasEnoughCost(recipe, quantity)) return CraftAvailabilityReason.NotEnoughCost;
-            if (!HasEnoughIngredients(recipeID, quantity)) return CraftAvailabilityReason.NotEnoughIngredients;
+            if (!HasEnoughIngredients(recipeID, quantity))
+                return IsBlockedByEquippedIngredient(recipeID, quantity)
+                    ? CraftAvailabilityReason.IngredientEquipped
+                    : CraftAvailabilityReason.NotEnoughIngredients;
 
             return CraftAvailabilityReason.Available;
         }
@@ -181,7 +184,18 @@ namespace UPlayGround.Manager
                 && InventoryManager.Instance.Gold >= totalCost;
         }
 
+        // 장착 중인 장비는 차감할 수 없으므로 재료는 여유분만 센다.
         private bool HasEnoughIngredients(int recipeID, int quantity)
+        {
+            foreach (var pair in BuildIngredientRequirements(recipeID, quantity))
+            {
+                if (InventoryManager.Instance.GetFreeCount(pair.Key) < pair.Value)
+                    return false;
+            }
+            return true;
+        }
+
+        private bool IsBlockedByEquippedIngredient(int recipeID, int quantity)
         {
             foreach (var pair in BuildIngredientRequirements(recipeID, quantity))
             {
@@ -201,7 +215,7 @@ namespace UPlayGround.Manager
 
             foreach (var pair in BuildIngredientRequirements(recipeID, quantity))
             {
-                if (InventoryManager.Instance.GetItemCount(pair.Key) < pair.Value)
+                if (InventoryManager.Instance.GetFreeCount(pair.Key) < pair.Value)
                     missing.Add(pair.Key);
             }
             return missing;
@@ -523,7 +537,7 @@ namespace UPlayGround.Manager
             foreach (var requirement in baseRequirements)
             {
                 if (requirement.Value <= 0) continue;
-                int have = InventoryManager.Instance.GetItemCount(requirement.Key);
+                int have = InventoryManager.Instance.GetFreeCount(requirement.Key);
                 int candidate = Mathf.FloorToInt(
                     have / (requirement.Value * Mathf.Max(0.01f, ingredientMultiplier)));
                 max = Mathf.Min(max, candidate);
@@ -549,7 +563,7 @@ namespace UPlayGround.Manager
             foreach (var requirement in BuildIngredientRequirements(recipeID, quantity))
             {
                 result[requirement.Key] =
-                    InventoryManager.Instance.GetItemCount(requirement.Key) >= requirement.Value;
+                    InventoryManager.Instance.GetFreeCount(requirement.Key) >= requirement.Value;
             }
             return result;
         }

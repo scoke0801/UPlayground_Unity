@@ -1,0 +1,8 @@
+# UPlayground Unity MCP 래퍼 변경 검증
+
+1. 수정 전 [C# MCP 어댑터](../../../../Assets/02.Scripts/Tool/Editor/AgentMcp/Mcp/)의 도구 이름·`Parameters` 선언과 실제 클라이언트의 노출 스키마를 대조한다. 도구 하나가 누락되거나 인자가 다르면 [Editor 운영](editor.md)에 따라 대상 프로젝트와 컴파일 상태를 확인한다. 일반 도구만 누락됐다면 `manage_tools(action="list_groups")`에서 가시성을 확인한다. 이 프로젝트의 `uplay_*`는 표준 도구로 노출된다. 서버 등록은 확인됐는데 클라이언트 스키마가 오래됐다면 클라이언트를 다시 연결하고 해당 도구만 다시 확인한다.
+2. [공통 응답 어댑터](../../../../Assets/02.Scripts/Tool/Editor/AgentMcp/Mcp/AgentMcpAdapter.cs)를 통해 실제 호출자가 받는 모양을 확인한다. `structuredContent`가 있으면 사용하고, 없으면 JSON 텍스트를 읽는다. MCP `isError`와 본문의 `success`를 각각 확인한다. 거부 사유는 `error`, 다음 행동은 `data.next`에 온다. 성공 응답에서 `message`는 코드 또는 안내 문구가 될 수 있으므로, 지연 작업은 `runId`와 `status`, 검증은 실제 결과값과 로그로 판정한다.
+3. 변경한 계약은 [AgentMcpTests](../../../../Assets/02.Scripts/Editor/AgentMcpTests.cs)의 관련 검사와 컴파일 뒤 실제 도구 호출로 확인한다. 등록·전달 경로의 기본 확인은 올바른 프로젝트에서 `uplay_state(action="snapshot")`을 호출한다. 성공·거부 응답을 함께 확인할 때는 `uplay_map(action="inspect", profile="river-basin")`과 존재하지 않는 프로필의 `inspect`를 쓴다. 성공의 `data.id`와 거부의 `success=false`, `error=UNKNOWN_PROFILE`을 확인한다. 이 확인으로 변경한 액션의 실행이나 맵 검증 통과를 판정하지 않는다.
+4. 입력·치트 계약을 바꿀 때는 [요청 캐시](../../../../Assets/02.Scripts/Tool/Editor/AgentMcp/AgentRequestCache.cs)의 공유 키와 보존 범위를 확인한다. 새 명령은 입력과 치트 사이에서도 고유한 `requestId`를 사용한다. 응답이 끊기면 입력 `status` 또는 치트의 관찰 가능한 결과부터 확인한다. 캐시에서 밀려났거나 Editor를 재시작해 처리 여부를 알 수 없다면 상태와 로그를 대조할 때까지 쓰기를 재전송하지 않는다.
+
+참고 자료는 [CoplayDev 스킬](https://github.com/CoplayDev/unity-mcp/blob/beta/unity-mcp-skill/SKILL.md), [Unity Open MCP 스킬 구조](https://github.com/AlexeyPerov/Unity-Open-MCP/blob/master/docs/skills.md), [Unity MCP Efficient의 응답·복구 사례](https://github.com/Vangardo/unity-mcp-efficient#problems-handled-at-the-boundary)다.

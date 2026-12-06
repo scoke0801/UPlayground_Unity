@@ -2,6 +2,8 @@
 
 ## Unity MCP 프로젝트 전용 계층
 
+2026-12-05에 [래퍼 변경 검증](../../.claude/skills/uplayground-playtest/references/wrapper.md)을 기존 스킬에 연결했다. 현재 클라이언트의 도구 스키마, MCP 전달 상태와 응답 본문, 중복 실행 여부를 확인하는 기준을 추가했다. 실제 연결에서 `uplay_*` 6개와 조회 성공·거부를 확인했다. Editor 상태의 부분 응답에는 [Editor 운영](../../.claude/skills/uplayground-playtest/references/editor.md)의 확인 기준을 적용한다. [웹 조사와 실행 기록](../work-status/unity-mcp-uplay.md#래퍼-검증-스킬-개선-2026-12-05).
+
 2026-12-04에 CoplayDev v10.3.0과 현재 연결을 기준으로 [프로젝트 스킬](../../.claude/skills/uplayground-playtest/SKILL.md)을 개선했다. 격리 Play와 맵 검증의 도구 선택·결과 확인은 스킬에서, 연결·컴파일·테스트 진단은 [Editor 운영](../../.claude/skills/uplayground-playtest/references/editor.md)에서 찾는다. Editor 상태와 RiverBasin 프로필·검증기 검색 등 읽기 전용 호출을 확인했다. 맵 검증기 실행과 불러오기 성공 경로는 미검증이다. [조사와 검증 기록](../work-status/unity-mcp-uplay.md#스킬-운영-개선-2026-12-04).
 
 진입·입력·치트·맵 작업을 플레이어·치트 UI와 같은 경로로 실행하는 `uplay_*` 커스텀 도구를 제안했다. 설계 단계이며 구현·실행·토큰 계측은 하지 않았다. 정적 조사에서 에디터 플레이 진입(`ScenarioMapAuthoring.StartSmoke`)이 타이틀 새 게임과 달리 시작 인벤토리 지급과 맵별 시작 스킬 노드 전달을 거치지 않는 것을 코드로 확인했다(실행 화면 확인 전). 이후 `uplay_*` 도구 6개를 구현했다. 타이틀과 같은 함수를 쓰는 새 게임 진입·시작 지급·저장 격리와 가상 게임패드의 이동→공격→조합 키 회피를 Play에서 확인했고 EditMode 23/23이 통과했다. 2026-12-02 추가 검증에서 이동 거리·시점·보행·취소·치트 실행과 같은 `requestId` 재전달 차단을 Play에서 확인했다. 지역 이동 치트의 완료, 불러오기 성공 경로, 맵 `validate`는 확인 전이며 타이틀 클릭 경로는 사용자 테스트 대기다. 맵 `plan`/`apply`는 미지원이다. 범위와 발견한 불러오기 결함 후보는 상태 문서를 따른다. [설계](../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md) · [작업 상태](../work-status/unity-mcp-uplay.md).

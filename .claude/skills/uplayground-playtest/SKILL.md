@@ -1,11 +1,13 @@
 ---
 name: uplayground-playtest
-description: UPlayground에서 Unity MCP로 격리 Play, 게임 상태·로그 조회, 가상 게임패드 입력, 치트 재현, 맵·Editor 검증 도구 실행과 연결 진단을 할 때 사용한다. 코드 수정·컴파일은 프로젝트 Hot Reload 지침을 따른다.
+description: UPlayground에서 Unity MCP 래퍼(uplay_*)의 스키마·응답·등록을 변경하거나 검증할 때, 또는 격리 Play, 상태·로그 조회, 게임패드 입력, 치트 재현, 맵·Editor 검증과 연결 진단을 할 때 사용한다.
 ---
 
 # UPlayground Unity MCP 검증
 
 UPlayground의 `uplay_*`를 우선 사용한다. [프로젝트 설계](../../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md)와 [작업 상태](../../../docs/work-status/unity-mcp-uplay.md)에서 지원 범위와 이전 검증 결과를 확인한다. 일반 MCP 호출, 컴파일·테스트, 연결 복구가 필요하면 [Editor 운영](references/editor.md)을 연다.
+
+래퍼의 도구 이름·인자·응답·등록·재시도 동작을 변경하거나 검증할 때는 [래퍼 변경 검증](references/wrapper.md)을 연다.
 
 ## 작업에 맞는 시작점
 

@@ -1,0 +1,80 @@
+[
+    {
+        "name":  "RB_GuardPost",
+        "tris":  50320,
+        "colliders":  5,
+        "missingUV":  [
+
+                      ],
+        "anchors":  {
+                        "Entry":  [
+                                      -0.5,
+                                      -1.8200000524520874,
+                                      0.019999999552965164
+                                  ]
+                    },
+        "materials":  [
+                          "Guild_Brass",
+                          "Guild_Ink",
+                          "Guild_Light",
+                          "Guild_Linen",
+                          "Guild_Oak",
+                          "Guild_Paper",
+                          "Guild_Plaster",
+                          "Guild_Stone",
+                          "Guild_Timber"
+                      ]
+    },
+    {
+        "name":  "RB_MarketArcade",
+        "tris":  34794,
+        "colliders":  4,
+        "missingUV":  [
+
+                      ],
+        "anchors":  {
+                        "Entry":  [
+                                      0.0,
+                                      -1.6299999952316284,
+                                      0.019999999552965164
+                                  ]
+                    },
+        "materials":  [
+                          "Guild_Brass",
+                          "Guild_Celadon",
+                          "Guild_Cinnabar",
+                          "Guild_Indigo",
+                          "Guild_JadeTile",
+                          "Guild_Linen",
+                          "Guild_Oak",
+                          "Guild_Plaster",
+                          "Guild_Stone",
+                          "Guild_Timber"
+                      ]
+    },
+    {
+        "name":  "RB_WorkShed",
+        "tris":  33204,
+        "colliders":  4,
+        "missingUV":  [
+
+                      ],
+        "anchors":  {
+                        "Entry":  [
+                                      0.25999999046325684,
+                                      -1.4500000476837158,
+                                      0.019999999552965164
+                                  ]
+                    },
+        "materials":  [
+                          "Guild_Brass",
+                          "Guild_Ink",
+                          "Guild_Linen",
+                          "Guild_Oak",
+                          "Guild_Plaster",
+                          "Guild_Stone",
+                          "Guild_Timber",
+                          "Shop_Water"
+                      ]
+    }
+]

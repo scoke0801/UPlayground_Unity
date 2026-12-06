@@ -1,0 +1,452 @@
+[
+  {
+    "fbx": "RB_Bakehouse.fbx",
+    "roof": "Bakery",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_Barracks.fbx",
+    "roof": "GuardHall",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_CourtHomes.fbx",
+    "roof": "TallHome",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_CourtHomes.fbx",
+    "roof": "LowHome",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_Granary.fbx",
+    "roof": "Granary",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_Granary.fbx",
+    "roof": "LoadBay",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_GuardPost.fbx",
+    "roof": "WatchHouse",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_Jail.fbx",
+    "roof": "CellHall",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_MarketArcade.fbx",
+    "roof": "MarketStalls",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_Stable.fbx",
+    "roof": "StableRow",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_Stable.fbx",
+    "roof": "Saddlery",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_Warehouse.fbx",
+    "roof": "Warehouse",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_Warehouse.fbx",
+    "roof": "Register",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_WashCourt.fbx",
+    "roof": "WashShelter",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  },
+  {
+    "fbx": "RB_WorkShed.fbx",
+    "roof": "ServiceShed",
+    "sides": [
+      {
+        "side": "east",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "west",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "north",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      },
+      {
+        "side": "south",
+        "rays": 1215,
+        "failures": 0,
+        "examples": []
+      }
+    ]
+  }
+]

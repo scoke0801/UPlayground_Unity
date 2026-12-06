@@ -1,0 +1,294 @@
+[
+  {
+    "name": "RB_Bakehouse",
+    "tris": 35502,
+    "colliders": 4,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        -1.6299999952316284,
+        -1.940000057220459,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Celadon",
+      "Guild_Cinnabar",
+      "Guild_Indigo",
+      "Guild_Ink",
+      "Guild_JadeTile",
+      "Guild_Light",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber",
+      "Shop_Soot"
+    ]
+  },
+  {
+    "name": "RB_Barracks",
+    "tris": 38776,
+    "colliders": 4,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        0.0,
+        -1.5800000429153442,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Celadon",
+      "Guild_Indigo",
+      "Guild_JadeTile",
+      "Guild_Light",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber"
+    ]
+  },
+  {
+    "name": "RB_CourtHomes",
+    "tris": 69332,
+    "colliders": 5,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        -3.5299999713897705,
+        -2.200000047683716,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Celadon",
+      "Guild_Cinnabar",
+      "Guild_Ink",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber",
+      "Shop_Water"
+    ]
+  },
+  {
+    "name": "RB_Granary",
+    "tris": 78164,
+    "colliders": 5,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        -2.809999942779541,
+        -2.0999999046325684,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Cinnabar",
+      "Guild_Ink",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber"
+    ]
+  },
+  {
+    "name": "RB_GuardPost",
+    "tris": 50320,
+    "colliders": 5,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        -0.5,
+        -1.8200000524520874,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Ink",
+      "Guild_Light",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Paper",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber"
+    ]
+  },
+  {
+    "name": "RB_Jail",
+    "tris": 76562,
+    "colliders": 5,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        0.0,
+        -6.480000019073486,
+        0.019999999552965164
+      ],
+      "GuardPoint": [
+        2.259999990463257,
+        -3.5999999046325684,
+        0.0
+      ],
+      "Prisoner_01": [
+        -4.449999809265137,
+        3.950000047683716,
+        0.07999999821186066
+      ],
+      "Prisoner_02": [
+        0.0,
+        3.950000047683716,
+        0.07999999821186066
+      ],
+      "Prisoner_03": [
+        4.449999809265137,
+        3.950000047683716,
+        0.07999999821186066
+      ],
+      "YardPoint": [
+        -2.0999999046325684,
+        -3.299999952316284,
+        0.0
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Ink",
+      "Guild_Light",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Stone",
+      "Guild_Timber"
+    ]
+  },
+  {
+    "name": "RB_MarketArcade",
+    "tris": 34794,
+    "colliders": 4,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        0.0,
+        -1.6299999952316284,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Celadon",
+      "Guild_Cinnabar",
+      "Guild_Indigo",
+      "Guild_JadeTile",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber"
+    ]
+  },
+  {
+    "name": "RB_Stable",
+    "tris": 74702,
+    "colliders": 6,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        -0.949999988079071,
+        -0.1599999964237213,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Cinnabar",
+      "Guild_Ink",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber",
+      "Shop_Water"
+    ]
+  },
+  {
+    "name": "RB_Warehouse",
+    "tris": 62804,
+    "colliders": 5,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        -2.450000047683716,
+        -1.899999976158142,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Celadon",
+      "Guild_Indigo",
+      "Guild_Ink",
+      "Guild_JadeTile",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber"
+    ]
+  },
+  {
+    "name": "RB_WashCourt",
+    "tris": 37378,
+    "colliders": 3,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        -2.1500000953674316,
+        -1.0199999809265137,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Cinnabar",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber",
+      "Shop_Water"
+    ]
+  },
+  {
+    "name": "RB_WorkShed",
+    "tris": 33204,
+    "colliders": 4,
+    "missingUV": [],
+    "anchors": {
+      "Entry": [
+        0.25999999046325684,
+        -1.4500000476837158,
+        0.019999999552965164
+      ]
+    },
+    "materials": [
+      "Guild_Brass",
+      "Guild_Ink",
+      "Guild_Linen",
+      "Guild_Oak",
+      "Guild_Plaster",
+      "Guild_Stone",
+      "Guild_Timber",
+      "Shop_Water"
+    ]
+  }
+]

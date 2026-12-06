@@ -1,0 +1,29 @@
+{
+  "cloth": [
+    {
+      "height": 1.1361,
+      "sealed": true,
+      "volume": 0.01721
+    },
+    {
+      "height": 0.9279,
+      "sealed": true,
+      "volume": 0.01914
+    },
+    {
+      "height": 0.6759,
+      "sealed": true,
+      "volume": 0.0093
+    }
+  ],
+  "basin_to_eaves_x": 1.5093985795974731,
+  "basin_to_foundations_x": 2.0499997287988663,
+  "entry": [
+    -2.1500000953674316,
+    -1.0199999809265137,
+    0.019999999552965164
+  ],
+  "basin_min_z": -0.5300001502037048,
+  "passage_samples": 243,
+  "centerline_min_collider_distance": 0.6979432106018066
+}

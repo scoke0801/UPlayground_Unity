@@ -1,0 +1,35 @@
+{
+  "OuterDyeHouseDetail": {
+    "matrix_match": true,
+    "original_points": 2048,
+    "removed": 48,
+    "added": 612,
+    "unexpected_removals": 0,
+    "missing_sample": [],
+    "uv": 1,
+    "old_tris": 3140,
+    "new_tris": 4712
+  },
+  "MiddleDyeHouseDetail": {
+    "matrix_match": true,
+    "original_points": 2144,
+    "removed": 0,
+    "added": 612,
+    "unexpected_removals": 0,
+    "missing_sample": [],
+    "uv": 1,
+    "old_tris": 3284,
+    "new_tris": 4928
+  },
+  "DyeHouse_Linen.001": {
+    "matrix_match": true,
+    "original_points": 72,
+    "removed": 0,
+    "added": 70,
+    "unexpected_removals": 0,
+    "missing_sample": [],
+    "uv": 1,
+    "old_tris": 108,
+    "new_tris": 204
+  }
+}

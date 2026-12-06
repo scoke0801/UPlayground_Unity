@@ -1,0 +1,291 @@
+[
+    {
+        "name":  "Jail",
+        "min":  [
+                    -7.630601406097412,
+                    -7.628713130950928,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    7.630601406097412,
+                    6.8237128257751465,
+                    6.386475563049316
+                ],
+        "meshes":  25,
+        "colliders":  5,
+        "roof_checks":  {
+                            "CellHallRoof":  {
+                                                 "samples":  148,
+                                                 "old_gap_min":  0.27598644256591776,
+                                                 "old_gap_max":  0.7500045394897459,
+                                                 "seat_skin_overlap":  0.012
+                                             },
+                            "GateRoof":  {
+                                             "samples":  28,
+                                             "old_gap_min":  0.4281576919555663,
+                                             "old_gap_max":  0.5336388397216796,
+                                             "seat_skin_overlap":  0.012
+                                         }
+                        }
+    },
+    {
+        "name":  "Barracks",
+        "min":  [
+                    -7.430601119995117,
+                    -3.6291372776031494,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    7.430601119995117,
+                    5.023713111877441,
+                    5.727475643157959
+                ],
+        "meshes":  20,
+        "colliders":  4,
+        "roof_checks":  {
+                            "GuardHallRoof":  {
+                                                  "samples":  138,
+                                                  "old_gap_min":  0.28177021026611326,
+                                                  "old_gap_max":  0.7323174285888672,
+                                                  "seat_skin_overlap":  0.012
+                                              }
+                        }
+    },
+    {
+        "name":  "Bakehouse",
+        "min":  [
+                    -6.360601425170898,
+                    -3.690000057220459,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    5.349999904632568,
+                    4.87371301651001,
+                    6.304999828338623
+                ],
+        "meshes":  24,
+        "colliders":  4,
+        "roof_checks":  {
+                            "BakeryRoof":  {
+                                               "samples":  102,
+                                               "old_gap_min":  0.27984157562255874,
+                                               "old_gap_max":  0.7371560668945314,
+                                               "seat_skin_overlap":  0.012
+                                           }
+                        }
+    },
+    {
+        "name":  "CourtHomes",
+        "min":  [
+                    -7.6606011390686035,
+                    -4.929999828338623,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    7.4056010246276855,
+                    4.903712749481201,
+                    7.381475448608398
+                ],
+        "meshes":  31,
+        "colliders":  5,
+        "roof_checks":  {
+                            "TallHomeRoof":  {
+                                                 "samples":  94,
+                                                 "old_gap_min":  0.2779170608520509,
+                                                 "old_gap_max":  0.7406703567504884,
+                                                 "seat_skin_overlap":  0.012
+                                             },
+                            "LowHomeRoof":  {
+                                                "samples":  76,
+                                                "old_gap_min":  0.29121746063232434,
+                                                "old_gap_max":  0.7027393722534181,
+                                                "seat_skin_overlap":  0.012
+                                            }
+                        }
+    },
+    {
+        "name":  "Stable",
+        "min":  [
+                    -8.100601196289062,
+                    -3.819999933242798,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    8.320600509643555,
+                    5.113712787628174,
+                    5.313775539398193
+                ],
+        "meshes":  28,
+        "colliders":  6,
+        "roof_checks":  {
+                            "StableRowRoof":  {
+                                                  "samples":  116,
+                                                  "old_gap_min":  0.29449409484863276,
+                                                  "old_gap_max":  0.6897968673706054,
+                                                  "seat_skin_overlap":  0.012
+                                              },
+                            "SaddleryRoof":  {
+                                                 "samples":  78,
+                                                 "old_gap_min":  0.24957416534423826,
+                                                 "old_gap_max":  0.7094464111328125,
+                                                 "seat_skin_overlap":  0.012
+                                             }
+                        }
+    },
+    {
+        "name":  "Warehouse",
+        "min":  [
+                    -7.9806013107299805,
+                    -3.125,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    7.680601119995117,
+                    4.9537129402160645,
+                    6.942775726318359
+                ],
+        "meshes":  26,
+        "colliders":  5,
+        "roof_checks":  {
+                            "WarehouseRoof":  {
+                                                  "samples":  114,
+                                                  "old_gap_min":  0.27984241485595707,
+                                                  "old_gap_max":  0.7371578598022461,
+                                                  "seat_skin_overlap":  0.012
+                                              },
+                            "RegisterRoof":  {
+                                                 "samples":  62,
+                                                 "old_gap_min":  0.27180011749267585,
+                                                 "old_gap_max":  0.6816883850097657,
+                                                 "seat_skin_overlap":  0.012
+                                             }
+                        }
+    },
+    {
+        "name":  "WashCourt",
+        "min":  [
+                    -5.880601406097412,
+                    -3.9200000762939453,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    5.309999942779541,
+                    4.673713207244873,
+                    5.088475227355957
+                ],
+        "meshes":  16,
+        "colliders":  3,
+        "roof_checks":  {
+                            "WashShelterRoof":  {
+                                                    "samples":  74,
+                                                    "old_gap_min":  0.2904469299316408,
+                                                    "old_gap_max":  0.7066265869140627,
+                                                    "seat_skin_overlap":  0.012
+                                                }
+                        }
+    },
+    {
+        "name":  "Granary",
+        "min":  [
+                    -7.340601444244385,
+                    -4.085000038146973,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    6.4706010818481445,
+                    4.87371301651001,
+                    7.140475273132324
+                ],
+        "meshes":  25,
+        "colliders":  5,
+        "roof_checks":  {
+                            "GranaryRoof":  {
+                                                "samples":  100,
+                                                "old_gap_min":  0.2788771438598632,
+                                                "old_gap_max":  0.7389525222778319,
+                                                "seat_skin_overlap":  0.012
+                                            },
+                            "LoadBayRoof":  {
+                                                "samples":  66,
+                                                "old_gap_min":  0.2782662963867186,
+                                                "old_gap_max":  0.6950858688354491,
+                                                "seat_skin_overlap":  0.012
+                                            }
+                        }
+    },
+    {
+        "name":  "GuardPost",
+        "min":  [
+                    -3.370600938796997,
+                    -2.2737131118774414,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    3.325601100921631,
+                    2.673713207244873,
+                    4.705475330352783
+                ],
+        "meshes":  24,
+        "colliders":  5,
+        "roof_checks":  {
+                            "WatchHouseRoof":  {
+                                                   "samples":  54,
+                                                   "old_gap_min":  0.3029766464233399,
+                                                   "old_gap_max":  0.6587114715576172,
+                                                   "seat_skin_overlap":  0.012
+                                               },
+                            "NoticeEaves":  {
+                                                "samples":  34,
+                                                "old_gap_min":  -0.03923423767089851,
+                                                "old_gap_max":  0.30292503356933587,
+                                                "seat_skin_overlap":  0.012
+                                            }
+                        }
+    },
+    {
+        "name":  "MarketArcade",
+        "min":  [
+                    -4.090601444244385,
+                    -2.120025157928467,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    4.090601444244385,
+                    2.853713274002075,
+                    4.473475456237793
+                ],
+        "meshes":  22,
+        "colliders":  4,
+        "roof_checks":  {
+                            "MarketStallsRoof":  {
+                                                     "samples":  72,
+                                                     "old_gap_min":  0.30490348815917967,
+                                                     "old_gap_max":  0.6500296401977539,
+                                                     "seat_skin_overlap":  0.012
+                                                 }
+                        }
+    },
+    {
+        "name":  "WorkShed",
+        "min":  [
+                    -3.7106010913848877,
+                    -2.2567174434661865,
+                    -0.5600000023841858
+                ],
+        "max":  [
+                    3.7106010913848877,
+                    3.118713140487671,
+                    4.567575454711914
+                ],
+        "meshes":  18,
+        "colliders":  4,
+        "roof_checks":  {
+                            "ServiceShedRoof":  {
+                                                    "samples":  70,
+                                                    "old_gap_min":  0.3028809356689455,
+                                                    "old_gap_max":  0.6589867401123048,
+                                                    "seat_skin_overlap":  0.012
+                                                }
+                        }
+    }
+]

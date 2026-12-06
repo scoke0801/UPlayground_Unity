@@ -1,0 +1,132 @@
+{
+  "RBElf_Ash": {
+    "texture": "AshGrain.png",
+    "tintLinear": [
+      0.91,
+      0.77,
+      0.61,
+      1
+    ],
+    "roughness": 0.8199999928474426
+  },
+  "RBElf_PaleAsh": {
+    "texture": "AshGrain.png",
+    "tintLinear": [
+      1,
+      0.96,
+      0.83,
+      1
+    ],
+    "roughness": 0.8199999928474426
+  },
+  "RBElf_EndGrain": {
+    "texture": "AshGrain.png",
+    "tintLinear": [
+      0.56,
+      0.43,
+      0.32,
+      1
+    ],
+    "roughness": 0.8199999928474426
+  },
+  "RBElf_Verdigris": {
+    "texture": "Copper.png",
+    "tintLinear": [
+      0.85,
+      0.92,
+      0.88,
+      1
+    ],
+    "roughness": 0.6000000238418579
+  },
+  "RBElf_VerdigrisDark": {
+    "texture": "Copper.png",
+    "tintLinear": [
+      0.58,
+      0.7,
+      0.68,
+      1
+    ],
+    "roughness": 0.6000000238418579
+  },
+  "RBElf_VerdigrisLight": {
+    "texture": "Copper.png",
+    "tintLinear": [
+      1,
+      1,
+      0.94,
+      1
+    ],
+    "roughness": 0.6000000238418579
+  },
+  "RBElf_Canvas": {
+    "texture": "OchreLinen.png",
+    "tintLinear": [
+      1.0,
+      1.0,
+      1.0,
+      1
+    ],
+    "roughness": 0.8199999928474426
+  },
+  "RBElf_CanvasRed": {
+    "texture": "RedLinen.png",
+    "tintLinear": [
+      1.0,
+      1.0,
+      1.0,
+      1
+    ],
+    "roughness": 0.8199999928474426
+  },
+  "RBElf_GreenLinen": {
+    "texture": "GreenLinen.png",
+    "tintLinear": [
+      1.0,
+      1.0,
+      1.0,
+      1
+    ],
+    "roughness": 0.8199999928474426
+  },
+  "RBElf_Bronze": {
+    "texture": null,
+    "tintLinear": [
+      0.43,
+      0.25,
+      0.085,
+      1
+    ],
+    "roughness": 0.65
+  },
+  "RBElf_Stone": {
+    "texture": null,
+    "tintLinear": [
+      0.32,
+      0.29,
+      0.22,
+      1
+    ],
+    "roughness": 0.65
+  },
+  "RBElf_Glass": {
+    "texture": null,
+    "tintLinear": [
+      0.93,
+      0.53,
+      0.16,
+      1
+    ],
+    "roughness": 0.65
+  },
+  "RBElf_Shadow": {
+    "texture": null,
+    "tintLinear": [
+      0.16,
+      0.095,
+      0.048,
+      1
+    ],
+    "roughness": 0.65
+  }
+}

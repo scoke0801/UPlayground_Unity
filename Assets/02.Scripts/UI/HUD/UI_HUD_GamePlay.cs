@@ -10,6 +10,7 @@ using UPlayGround.Data.UI;
 using UPlayGround.Manager;
 using UPlayGround.UI.Guidance;
 using UPlayGround.UI.InputPrompt;
+using UPlayGround.Data.Event;
 
 namespace UPlayGround.UI
 {
@@ -33,6 +34,7 @@ namespace UPlayGround.UI
         [SerializeField] private bool _showMinimapHud = false;
 
         private GuidanceController _guidance;
+        private UIGuideHintLine _guideHint;
 
         private IUIInventoryService _quickSlotInventory;
         private PlayerActor _playerActor;
@@ -110,6 +112,7 @@ namespace UPlayGround.UI
 
         protected override void OnHide()
         {
+            SetGuideHint(null);
             if (_quickSlotInventory != null) _quickSlotInventory.OnInventoryChanged -= EnsureQuickSlotAssignment;
             _quickSlotInventory = null;
             var uiManager = UIMgr;
@@ -246,7 +249,16 @@ namespace UPlayGround.UI
                 return;
 
             _hudQuest?.PeekQuestInfo();
-            _guidance.TryRequestGuide();
+            if (_guidance.TryRequestGuide())
+                Svc.EventPublisher?.Send(GameMilestoneEvent.UsedQuestGuidance);
+        }
+
+        internal void SetGuideHint(FirstTimeGuideEntry entry)
+        {
+            if (_guideHint == null && entry != null)
+                _guideHint = UIGuideHintLine.Create(transform, UIVisualThemeProvider.Current?.InputGlyphs);
+            if (_guideHint != null)
+                _guideHint.Set(entry);
         }
 
         private void OnPerformedMap(InputAction.CallbackContext obj)

@@ -387,6 +387,7 @@ namespace UPlayGround.Manager
             RecordSwapCooldown(previousType);
             _isSwapping   = false;
 
+            Svc.EventPublisher?.Send(GameMilestoneEvent.SwappedCharacter);
             NotifyActivePlayerChanged();
             OnSwapCompleted?.Invoke(_player);
 

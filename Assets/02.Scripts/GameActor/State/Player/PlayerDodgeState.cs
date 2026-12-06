@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UPlayGround.Data.Event;
 using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Manager;
@@ -41,6 +42,7 @@ namespace UPlayGround.State
                 return;
             }
             _dodgeStarted = true;
+            Svc.EventPublisher?.Send(GameMilestoneEvent.Dodged);
             playerActor.ComboInputTracker.Push(ComboInputToken.Dodge);
             _invincibilityEndsAt = Time.time + playerActor.CurrentDodgeIFrameSeconds;
 

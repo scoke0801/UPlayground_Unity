@@ -61,6 +61,32 @@ namespace UPlayGround.Content.Tests
             Assert.That(shared.GuideId, Is.EqualTo("Guide.Combat"));
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void 회피를_먼저_해도_대기중_해도_완료한_표시는_저장된다(bool pending)
+        {
+            Type type = Type.GetType("UPlayGround.Manager.GameGuideManager, Assembly-CSharp", true);
+            var owner = new GameObject("HintCompletionTest");
+            owner.SetActive(false);
+            try
+            {
+                const string guideId = "Guide.RiverBasin.Dodge";
+                var manager = owner.AddComponent(type);
+                var config = AssetDatabase.LoadAssetAtPath<FirstTimeGuideConfigSO>(
+                    "Assets/10.Datas/Guide/FirstTimeGuideConfig.asset");
+                type.GetField("_config", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(manager, config);
+                var save = new GameSaveData { firstTimeGuide = new FirstTimeGuideSaveData() };
+                if (pending)
+                    save.firstTimeGuide.pendingGuideIds = new List<string> { guideId };
+                type.GetMethod("ImportSaveData").Invoke(manager, new object[] { save });
+                type.GetMethod("OnEvent").Invoke(manager, new object[] { GameMilestoneEvent.Dodged });
+                type.GetMethod("ExportSaveData").Invoke(manager, new object[] { save });
+                Assert.That(save.firstTimeGuide.pendingGuideIds, Does.Not.Contain(guideId));
+                Assert.That(save.firstTimeGuide.shownGuideIds, Does.Contain(guideId));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(owner); }
+        }
+
         [TestCase(false, 1)]
         [TestCase(true, 0)]
         public void 저장된_대기_안내는_미노출일_때만_복원한다(bool shown, int expectedPending)

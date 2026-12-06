@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UPlayGround;
 using UPlayGround.Data.EnumType;
+using UPlayGround.Data.Event;
 using UPlayGround.Data.Path;
 using UPlayGround.Components;
 using UPlayGround.Data;
@@ -74,6 +75,7 @@ namespace UPlayGround.State
             }
 
             _combat.IsGuarding = true;
+            Svc.EventPublisher?.Send(GameMilestoneEvent.Guarded);
             _combat.OnGuardStart();
             _combat.RefreshCombatState();
 

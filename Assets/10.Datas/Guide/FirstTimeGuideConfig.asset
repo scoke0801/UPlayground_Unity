@@ -16,29 +16,214 @@ MonoBehaviour:
   - _guideId: Guide.RiverBasin.BasicAttack
     _milestoneEvent: 0
     _popup: {fileID: 11400000, guid: 5c02085062c54efca986155003a791b3, type: 2}
+    _priority: 200
+    _travelDistanceBeforeShow: 0
     _worldMapId: RiverBasin4km
+    _safeDelaySeconds: 0
+    _suppressInWorld: 0
+    _ignoresMinimumInterval: 1
   - _guideId: Guide.Combat
     _milestoneEvent: 0
     _popup: {fileID: 11400000, guid: c33fce24d8214f67b48f8d0067a33001, type: 2}
+    _priority: 0
+    _travelDistanceBeforeShow: 0
+    _worldMapId: 
+    _safeDelaySeconds: 0
+    _suppressInWorld: 0
+    _ignoresMinimumInterval: 1
   - _guideId: Guide.Companion
     _milestoneEvent: 1
     _popup: {fileID: 11400000, guid: c33fce24d8214f67b48f8d0067a33002, type: 2}
     _priority: 100
     _travelDistanceBeforeShow: 0
+    _worldMapId: 
+    _safeDelaySeconds: 0
+    _suppressInWorld: 0
+    _ignoresMinimumInterval: 1
   - _guideId: Guide.Equipment
     _milestoneEvent: 2
     _popup: {fileID: 11400000, guid: c33fce24d8214f67b48f8d0067a33003, type: 2}
+    _priority: 0
+    _travelDistanceBeforeShow: 0
+    _worldMapId: 
+    _safeDelaySeconds: 0
+    _suppressInWorld: 0
+    _ignoresMinimumInterval: 0
   - _guideId: Guide.CityRoadsOpened
     _milestoneEvent: 3
     _popup: {fileID: 11400000, guid: 69b8d2c372b54ba69d5fba15553e863f, type: 2}
     _priority: 0
     _travelDistanceBeforeShow: 4
+    _worldMapId: 
+    _safeDelaySeconds: 0
+    _suppressInWorld: 0
+    _ignoresMinimumInterval: 0
   - _guideId: Guide.RiverBasin.SkillPoints
     _milestoneEvent: 4
     _popup: {fileID: 11400000, guid: 284ce6db4f94434e95bbf37083f84ceb, type: 2}
-    _priority: 100
+    _priority: 50
+    _travelDistanceBeforeShow: 0
+    _worldMapId: 
     _safeDelaySeconds: 3
+    _suppressInWorld: 0
+    _ignoresMinimumInterval: 0
   - _guideId: Guide.RiverBasin.LakesideLife
     _milestoneEvent: 5
     _popup: {fileID: 11400000, guid: 6d92a93e4af74191afee170bf7b98ecc, type: 2}
+    _priority: 0
+    _travelDistanceBeforeShow: 0
     _worldMapId: RiverBasin4km
+    _safeDelaySeconds: 0
+    _suppressInWorld: 0
+    _ignoresMinimumInterval: 0
+  - _guideId: Guide.Equipment
+    _milestoneEvent: 2
+    _popup: {fileID: 0}
+    _priority: 0
+    _travelDistanceBeforeShow: 0
+    _worldMapId: RiverBasin4km
+    _safeDelaySeconds: 0
+    _suppressInWorld: 1
+    _ignoresMinimumInterval: 0
+  - _guideId: Guide.RiverBasin.QuestGuidance
+    _milestoneEvent: -1
+    _hintText: 길 보기
+    _hintInputMap: PlayerAction
+    _hintInputAction: Guide
+    _completedBy: 6
+    _priority: 10
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: 5ab132fc9a53ccc4586f3fb30b2c35d7, type: 2}
+    _requiresTracking: 1
+  - _guideId: Guide.RiverBasin.EquipSword
+    _milestoneEvent: -1
+    _hintText: 칼 차기
+    _hintInputMap: UI
+    _hintInputAction: Inventory
+    _completedBy: -1
+    _priority: 20
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: 5ab132fc9a53ccc4586f3fb30b2c35d7, type: 2}
+    _afterQuestCompleted: 1
+    _equipItemId: 1001
+  - _guideId: Guide.RiverBasin.Dodge
+    _milestoneEvent: -1
+    _hintText: 피하기
+    _hintInputMap: PlayerAction
+    _hintInputAction: Dodge
+    _completedBy: 7
+    _allowHintInCombat: 1
+    _priority: 75
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: 2c3b95bfe67c4244580ce7b3966a128f, type: 2}
+    _activeObjective: cave_rescue
+    _nearMarkerId: rb_cave_mouth
+    _nearMarkerRadius: 55
+    _threatMotion:
+      value: Mimic.BodySlam
+    _threatLeadSeconds: 0.7
+  - _guideId: Guide.RiverBasin.Swap
+    _milestoneEvent: -1
+    _hintText: 교대하기
+    _hintInputMap: PlayerAction
+    _hintInputAction: CharacterSwap_2
+    _completedBy: 8
+    _allowHintInCombat: 1
+    _priority: 75
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: 2c3b95bfe67c4244580ce7b3966a128f, type: 2}
+    _activeObjective: road_pair
+    _nearMarkerId: rb_road_pair
+    _nearMarkerRadius: 25
+  - _guideId: Guide.RiverBasin.CraftPotion
+    _milestoneEvent: -1
+    _hintText: 메뉴에서 만들기
+    _hintInputMap: UI
+    _hintInputAction: MenuPanel
+    _completedBy: -1
+    _priority: 25
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: f20948dfa4e4cdd4eaa8eb0194236491, type: 2}
+    _recipeId: 1
+  - _guideId: Guide.RiverBasin.EquipGlider
+    _milestoneEvent: -1
+    _hintText: 행글라이더 달기
+    _hintInputMap: UI
+    _hintInputAction: Inventory
+    _completedBy: -1
+    _priority: 30
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: f0b0fb9aefc24d79965bd7ec5a340da6, type: 2}
+    _activeObjective: equip_glider
+  - _guideId: Guide.RiverBasin.Flight
+    _milestoneEvent: -1
+    _popup: {fileID: 11400000, guid: 5a6a391eeaa043eca73976bf16eb836a, type: 2}
+    _completedBy: 9
+    _priority: 45
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: f0b0fb9aefc24d79965bd7ec5a340da6, type: 2}
+    _activeObjective: reach_ledge
+    _nearMarkerId: rb_lookout
+    _nearMarkerRadius: 8
+  - _guideId: Guide.RiverBasin.BridgeGuard
+    _milestoneEvent: -1
+    _hintText: 막기
+    _hintInputMap: PlayerAction
+    _hintInputAction: Guard
+    _completedBy: 10
+    _allowHintInCombat: 1
+    _priority: 85
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: 2c3b95bfe67c4244580ce7b3966a128f, type: 2}
+    _nearMarkerId: rb_side_citadel_sign
+    _nearMarkerRadius: 28
+    _threatMotion:
+      value: Ent.Attack.1.01
+    _threatLeadSeconds: 0.9
+    _blockedByFlag: rb_stone_bridge_encounter_cleared
+  - _guideId: Guide.RiverBasin.BridgeSwap
+    _milestoneEvent: -1
+    _hintText: 교대하기
+    _hintInputMap: PlayerAction
+    _hintInputAction: CharacterSwap_2
+    _completedBy: 8
+    _allowHintInCombat: 1
+    _priority: 65
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: 2c3b95bfe67c4244580ce7b3966a128f, type: 2}
+    _nearMarkerId: rb_side_citadel_sign
+    _nearMarkerRadius: 24
+    _blockedByFlag: rb_stone_bridge_encounter_cleared
+  - _guideId: Guide.RiverBasin.EquipGuildShoes
+    _milestoneEvent: -1
+    _hintText: 새 신발 신기
+    _hintInputMap: UI
+    _hintInputAction: Inventory
+    _completedBy: -1
+    _priority: 30
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: 2c3b95bfe67c4244580ce7b3966a128f, type: 2}
+    _afterQuestCompleted: 1
+    _equipItemId: 501
+  - _guideId: Guide.RiverBasin.Dive
+    _milestoneEvent: -1
+    _hintText: 아래를 보며 앞으로
+    _completedBy: 11
+    _priority: 30
+    _worldMapId: RiverBasin4km
+    _minimumDiveWaterDepth: 2.2
+  - _guideId: Guide.RiverBasin.FastSwim
+    _milestoneEvent: -1
+    _hintText: 누른 채 빠르게 헤엄치기
+    _hintInputMap: PlayerAction
+    _hintInputAction: Dash
+    _completedBy: 12
+    _priority: 40
+    _worldMapId: RiverBasin4km
+    _quest: {fileID: 11400000, guid: 674fa73215444bd49a4fbed2dda57750, type: 2}
+    _activeObjective: reach_buoy
+    _nearMarkerId: rb_swim_shallow
+    _nearMarkerRadius: 12
+  _presentationSettleSeconds: 0.5
+  _minimumPopupIntervalSeconds: 90
+  _minimumNewHintIntervalSeconds: 25

@@ -6,11 +6,19 @@ namespace UPlayGround.Data.Event
     /// </summary>
     public enum GameMilestoneEvent
     {
+        Unspecified = -1,
         CombatStarted = 0,
         CharacterUnlocked = 1,
         EquipmentAcquired = 2,
         CityRoadsOpened = 3,
         FirstSkillPointsReady = 4,
         LakesideLifeIntroduced = 5,
+        UsedQuestGuidance = 6,
+        Dodged = 7,
+        SwappedCharacter = 8,
+        FlewWithGlider = 9,
+        Guarded = 10,
+        StartedDive = 11,
+        SwamFast = 12,
     }
 }

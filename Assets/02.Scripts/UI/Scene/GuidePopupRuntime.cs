@@ -34,5 +34,13 @@ namespace UPlayGround.UI.Guide
         {
             UISvc.UI?.HideUI(UIKeyType.GuidePopup);
         }
+
+        public static bool SetHint(FirstTimeGuideEntry entry)
+        {
+            var hud = UISvc.UI?.GetUI<UI_HUD_GamePlay>(UIKeyType.GamePlay);
+            if (hud == null || !hud.IsVisible) return false;
+            hud.SetGuideHint(entry);
+            return true;
+        }
     }
 }

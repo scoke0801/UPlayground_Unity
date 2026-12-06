@@ -1068,8 +1068,29 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/08.Models/Characters/Mimic.meta
 !/Assets/08.Models/Characters/Mimic/
 !/Assets/08.Models/Characters/Mimic/**
+!/Assets/08.Models/Characters/StumpTreant.meta
+!/Assets/08.Models/Characters/StumpTreant/
+!/Assets/08.Models/Characters/StumpTreant/**
+!/Assets/08.Models/Characters/Slime.meta
+!/Assets/08.Models/Characters/Slime/
+!/Assets/08.Models/Characters/Slime/Slime_Animation.fbx*
+!/Assets/08.Models/Characters/Slime/Materials.meta
+!/Assets/08.Models/Characters/Slime/Materials/MAT_Slime_Body.mat*
+!/Assets/08.Models/Characters/Slime/Materials/MAT_Slime_Eyes.mat*
+!/Assets/08.Models/Characters/Slime/Textures.meta
+!/Assets/08.Models/Characters/Slime/Textures/Slime_Body_Albedo.png*
+!/Assets/08.Models/Characters/GiantSnail.meta
+!/Assets/08.Models/Characters/GiantSnail/
+!/Assets/08.Models/Characters/GiantSnail/GiantSnail.fbx*
+!/Assets/08.Models/Characters/GiantSnail/MAT_GS_Olive_Wet.mat*
+!/Assets/08.Models/Characters/GiantSnail/MAT_GS_Cream_Wet.mat*
+!/Assets/08.Models/Characters/GiantSnail/Textures.meta
+!/Assets/08.Models/Characters/GiantSnail/Textures/shell_albedo_v2.png*
 !/Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab
 !/Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab.meta
+!/Assets/03.Prefabs/Actor/Monster/Monster_Slime.prefab*
+!/Assets/03.Prefabs/Actor/Monster/Monster_StumpTreant.prefab*
+!/Assets/03.Prefabs/Actor/Monster/Monster_GiantSnail.prefab*
 !/Assets/03.Prefabs/Story.meta
 !/Assets/03.Prefabs/Story/
 /Assets/03.Prefabs/Story/*
@@ -1082,6 +1103,25 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 /Assets/10.Datas/Actor/DataBase/*
 !/Assets/10.Datas/Actor/DataBase/Mimic.asset
 !/Assets/10.Datas/Actor/DataBase/Mimic.asset.meta
+!/Assets/10.Datas/Actor/DataBase/GiantSnail.asset
+!/Assets/10.Datas/Actor/DataBase/GiantSnail.asset.meta
+!/Assets/10.Datas/Actor/DataBase/StumpTreant.asset
+!/Assets/10.Datas/Actor/DataBase/StumpTreant.asset.meta
+!/Assets/10.Datas/Actor/DataBase/Slime.asset
+!/Assets/10.Datas/Actor/DataBase/Slime.asset.meta
+!/Assets/10.Datas/Actor/DataBase/Slime_Attributes.asset*
+!/Assets/10.Datas/Actor/DataBase/StumpTreant_Attributes.asset*
+!/Assets/10.Datas/Actor/DataBase/GiantSnail_Attributes.asset*
+
+# 샌드웜 전투 프리팹이 참조하는 원본과 런타임 데이터.
+!/Assets/08.Models/Characters/Sandworm.meta
+!/Assets/08.Models/Characters/Sandworm/
+!/Assets/08.Models/Characters/Sandworm/**
+!/Assets/03.Prefabs/Actor/Monster/Monster_Sandworm.prefab*
+!/Assets/10.Datas/Actor/Enemy/Sandworm.meta
+!/Assets/10.Datas/Actor/Enemy/Sandworm/
+!/Assets/10.Datas/Actor/Enemy/Sandworm/**
+!/Assets/10.Datas/Actor/DataBase/Sandworm.asset*
 
 # 중앙 성채 모험가 길드의 배치 프리팹, 모델, 재질과 GUID를 보존한다.
 !/Assets/08.Models/Environment/CitadelGuildHall.meta

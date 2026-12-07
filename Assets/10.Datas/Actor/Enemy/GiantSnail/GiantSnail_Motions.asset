@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: GiantSnail_Motions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 0}
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 11400000, guid: b1db415b2d1e1db40a19c1e292853e65, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: GiantSnail.Basic.01
+      Value: {fileID: 11400000, guid: 1a1aac86b29213c49b19463132b2dae9, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: fee9de6421bc06f43baeef8a380b3e23, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: a40e16da0f1bea340b9bfe6ceaedd2f9, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: a40e16da0f1bea340b9bfe6ceaedd2f9, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: a40e16da0f1bea340b9bfe6ceaedd2f9, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: b1425edc0ea5a394fa1069b47af32d85, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 7d116998319175e46b9ed113c22b0156, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.B
+      Value: {fileID: 11400000, guid: 7d116998319175e46b9ed113c22b0156, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.L
+      Value: {fileID: 11400000, guid: 7d116998319175e46b9ed113c22b0156, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.R
+      Value: {fileID: 11400000, guid: 7d116998319175e46b9ed113c22b0156, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Knockback
+      Value: {fileID: 11400000, guid: b0c4de5fa2b49fa4cbc671c3a218d72b, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Stun
+      Value: {fileID: 11400000, guid: b0c4de5fa2b49fa4cbc671c3a218d72b, type: 2}

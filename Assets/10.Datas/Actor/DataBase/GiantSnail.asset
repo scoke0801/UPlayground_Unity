@@ -21,11 +21,11 @@ MonoBehaviour:
   combatFaction: {fileID: 0}
   targetLayerMask:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   prefab: {fileID: 1298057824667352827, guid: 15e1c7d7d3c8f9d409a4b6dd8ceb93ce, type: 3}
   attributeProfile: {fileID: 11400000, guid: d00c260f0bb50fd4b858fdf86467acf3, type: 2}
   poiseData: {fileID: 0}
-  monsterProfile: {fileID: 0}
+  monsterProfile: {fileID: 11400000, guid: dc6d5f3e74c06f0499731c5f08c8d617, type: 2}
   breakGaugeData: {fileID: 0}
   monsterScaling: {fileID: 0}
   grade: 0

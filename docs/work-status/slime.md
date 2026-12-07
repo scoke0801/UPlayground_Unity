@@ -44,6 +44,18 @@ Astra 아티스트가 Blender MCP에서 몸체와 두 눈이 함께 변형되는
 
 강변 슬라임·그루터기 트렌트·거대 달팽이의 정의에 스폰 프리팹과 프로젝트 기본값을 사용하는 능력치 프로필을 연결했다. 각 프리팹 루트의 `MonsterActor`는 해당 정의를 참조한다. `Enemy` 레이어에는 모델 실측 중심에 트리거 캡슐을 배치했다. Unity Editor에서 세 액터의 DB 조회, 정의 연결, 카메라 락온 레이어 마스크 포함 여부, 중심 소켓과 기본 체력 100을 확인했다. 실제 락온 입력과 카메라 구도는 사용자 테스트 대기다. [강변 슬라임 프리팹](../../Assets/03.Prefabs/Actor/Monster/Monster_Slime.prefab) · [그루터기 트렌트 프리팹](../../Assets/03.Prefabs/Actor/Monster/Monster_StumpTreant.prefab) · [거대 달팽이 프리팹](../../Assets/03.Prefabs/Actor/Monster/Monster_GiantSnail.prefab)
 
+## 초반 초지 전투 연결
+
+**RB-OPEN-ACTORS-01 · S2.** RiverBasin4km 실플레이에서 “락온 카메라 고정은 되는데 락온 UI가 안보임. 그리고 안죽음” 제보를 받았다. 화면에서 강변 슬라임 체력은 `0/100`이었다. 행동이 없고, 크기가 작아 플레이어 공격이 잘 닿지 않는다는 제보도 포함됐다. 재현 빈도와 장비는 미확인이다.
+
+세 스폰 프리팹에 기존 락온 표식, KCC 이동 컨트롤러, Animator 및 전투 AI를 연결했다. 강변 슬라임은 몸통박치기, 그루터기 트렌트는 뿌리팔 후려치기, 거대 달팽이는 머리 밀치기를 기본 공격으로 사용한다. 새끼거미의 기본 근접 공격 피해를 초기 기준으로 사용했고 종마다 기존 공격 클립의 접촉 시점에 타격을 연결했다. [공용 행동 규칙](../../Assets/10.Datas/AI/BehaviorTree/SourceJson/EnemyBehavior_RiverBasinOpeningCreatures.json) · [슬라임 공격](../../Assets/10.Datas/Actor/Enemy/Slime/GA_Slime_Basic.asset) · [트렌트 공격](../../Assets/10.Datas/Actor/Enemy/StumpTreant/GA_StumpTreant_Basic.asset) · [달팽이 공격](../../Assets/10.Datas/Actor/Enemy/GiantSnail/GA_GiantSnail_Basic.asset)
+
+슬라임 모델을 1.75배로 키웠다. 몸체 높이는 약 0.55m에서 0.96m가 됐다. 이동 캡슐과 피격 캡슐을 키우고 락온·체력 표시 위치와 박치기 판정을 맞췄다. [슬라임 프리팹](../../Assets/03.Prefabs/Actor/Monster/Monster_Slime.prefab)
+
+**격리 Play 확인 통과.** 새 라온 세션에서 세 액터를 한 종씩 생성하고 게임패드 입력으로 락온했다. 세 표식이 활성화됐고 거대 달팽이의 표식은 게임 화면에서도 확인했다. 확대 후 슬라임은 라온의 일반·강공격으로 HP 0과 사망 상태에 진입했다. 트렌트는 HP가 100에서 약 19.5로 줄고 후속 공격 뒤 사라졌다. 달팽이는 HP 0에서 사망 모션을 재생했다. 교전 중 새 오류는 없었으며, 세션 시작 시 기존 로케일 오류가 다시 기록됐다. [달팽이 락온 화면](evidence/giant-snail/runtime-lock-on.png)
+
+**사용자 테스트 대기.** 북서 출구 실제 배치 지점에서 세 몬스터에 각각 락온하고 기본 공격으로 체력이 줄어드는지, HP가 0이 되면 표식과 체력 표시가 해제되고 사망 처리가 끝나는지 확인한다. 결과는 `RB-OPEN-ACTORS-01 / 통과·실패·미수행 / 몬스터와 실제 증상 / 화면 또는 로그`로 기록한다.
+
 ## 시안 생성 프롬프트
 
 ```text

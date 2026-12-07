@@ -734,3 +734,53 @@ MonoBehaviour:
     mode: 1
     coversInterior: 0
     note: "12m \uC11D\uC870 \uAD00\uCE21 \uAE30\uB465\uC758 \uC2E4\uCCB4 \uCDA9\uB3CC\uC5D0 \uCE74\uBA54\uB77C\uB97C \uB9DE\uCD98\uB2E4."
+  - namePattern: RiverBasinWatermill
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "남서 호숫가 마을 구조물"
+  - namePattern: PlazaTavern
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "남서 호숫가 마을 구조물"
+  - namePattern: Roof_ScallopedClay
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "남서 호숫가 마을 구조물"
+  - namePattern: Tavern_TileRoofs
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "남서 호숫가 마을 구조물"
+  - namePattern: MillHamlet_Cottage
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "남서 호숫가 마을 구조물"
+  - namePattern: MillHamlet_Granary
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "남서 호숫가 마을 구조물"
+  - namePattern: MillHamlet_Farmhouse
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "남서 호숫가 마을 구조물"
+  - namePattern: MillCourtGround
+    isPrefix: 0
+    mode: 1
+    coversInterior: 0
+    note: "남서 호숫가 마을 구조물"
+  - namePattern: SwampSolid_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 0
+    note: "\uAC08\uB300\uBB3C \uB2AA \uD1B5\uD589 \uAD6C\uC870\uC640 \uC11D\uCD95"
+  - namePattern: SwampRoof_
+    isPrefix: 1
+    mode: 0
+    coversInterior: 1
+    note: "\uAC08\uB300\uBB3C \uB2AA \uAD00\uB9AC\uCD08\uC18C \uC9C0\uBD95"

@@ -1,0 +1,2 @@
+RiverBasinWatermill 0/29 blocked
+PlazaTavern 0/29 blocked

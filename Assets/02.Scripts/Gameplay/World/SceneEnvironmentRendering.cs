@@ -2,6 +2,9 @@ using System;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+#if UNITY_EDITOR
+using UnityEngine.Rendering.Universal;
+#endif
 
 namespace UPlayGround.Gameplay.World
 {
@@ -15,11 +18,18 @@ namespace UPlayGround.Gameplay.World
         [Tooltip("하늘의 태양 방향. 비우면 씬의 RenderSettings.sun을 사용한다.")]
         [SerializeField] private Light _sunLight;
 
+#if UNITY_EDITOR
+        [SerializeField, Min(0), Tooltip("에디터 Play의 내부 3D 렌더 높이 상한. 0이면 렌더 프로필을 따른다.")]
+        private int _editorMaxRenderHeight;
+        [NonSerialized] private UniversalRenderPipelineAsset _editorPipeline;
+#endif
+
         private static SceneEnvironmentRendering _owner;
         private static readonly int AtmosphereThicknessId = Shader.PropertyToID("_AtmosphereThickness");
         private static readonly int SunDirectionId = Shader.PropertyToID("_SunDirection");
         private static readonly int SunVisibilityId = Shader.PropertyToID("_SunVisibility");
         [NonSerialized] private RenderPipelineAsset _previousPipeline;
+        [NonSerialized] private RenderPipelineAsset _appliedPipeline;
         [NonSerialized] private Material _previousSky;
         [NonSerialized] private Material _runtimeSky;
         [NonSerialized] private bool _hasOwnership;
@@ -72,8 +82,7 @@ namespace UPlayGround.Gameplay.World
             _hasOwnership = true;
             try
             {
-                if (_renderPipeline != null)
-                    QualitySettings.renderPipeline = _renderPipeline;
+                ApplyRenderPipeline();
                 if (_skySource == null)
                     return;
 
@@ -95,6 +104,41 @@ namespace UPlayGround.Gameplay.World
                 throw;
             }
         }
+
+        private void ApplyRenderPipeline()
+        {
+            if (_renderPipeline == null)
+                return;
+
+            _appliedPipeline = _renderPipeline;
+#if UNITY_EDITOR
+            if (_editorMaxRenderHeight > 0 && _renderPipeline is UniversalRenderPipelineAsset source)
+            {
+                // Game View 크기에 맞춘 스케일을 공유 프로필에 기록하지 않는다.
+                _editorPipeline = Instantiate(source);
+                _editorPipeline.hideFlags = HideFlags.HideAndDontSave;
+                _appliedPipeline = _editorPipeline;
+                UpdateEditorRenderScale();
+            }
+#endif
+            QualitySettings.renderPipeline = _appliedPipeline;
+        }
+
+#if UNITY_EDITOR
+        private void LateUpdate() => UpdateEditorRenderScale();
+
+        private void UpdateEditorRenderScale()
+        {
+            if (_editorPipeline == null || Screen.height <= 0)
+                return;
+
+            var source = (UniversalRenderPipelineAsset)_renderPipeline;
+            float scale = Mathf.Clamp((float)_editorMaxRenderHeight / Screen.height,
+                UniversalRenderPipeline.minRenderScale, source.renderScale);
+            if (!Mathf.Approximately(_editorPipeline.renderScale, scale))
+                _editorPipeline.renderScale = scale;
+        }
+#endif
 
         private void OnBeginCameraRendering(ScriptableRenderContext context, Camera camera)
         {
@@ -135,7 +179,7 @@ namespace UPlayGround.Gameplay.World
             if (_owner == this)
             {
                 RestoreRegionalSky();
-                if (_renderPipeline != null && QualitySettings.renderPipeline == _renderPipeline)
+                if (_appliedPipeline != null && QualitySettings.renderPipeline == _appliedPipeline)
                     QualitySettings.renderPipeline = _previousPipeline;
                 // 씬 전환으로 이미 새 RenderSettings가 설치됐으면 이전 하늘을 덮지 않는다.
                 if (_runtimeSky != null && RenderSettings.skybox == _runtimeSky)
@@ -152,7 +196,18 @@ namespace UPlayGround.Gameplay.World
             }
             _runtimeSky = null;
             _previousSky = null;
+#if UNITY_EDITOR
+            if (_editorPipeline != null)
+            {
+                if (Application.isPlaying)
+                    Destroy(_editorPipeline);
+                else
+                    DestroyImmediate(_editorPipeline);
+                _editorPipeline = null;
+            }
+#endif
             _previousPipeline = null;
+            _appliedPipeline = null;
             _boundSun = null;
             _hasSunParameters = false;
             _hasOwnership = false;

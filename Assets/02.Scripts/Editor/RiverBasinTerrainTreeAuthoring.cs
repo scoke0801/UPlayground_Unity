@@ -208,7 +208,7 @@ namespace UPlayGround.EditorTools
                         var levels = group.GetLODs().Take(3).ToArray();
                         levels[0].screenRelativeTransitionHeight = .5f;
                         levels[1].screenRelativeTransitionHeight = .3f;
-                        levels[levels.Length - 1].screenRelativeTransitionHeight = .004f;
+                        levels[levels.Length - 1].screenRelativeTransitionHeight = .016f;
                         group.SetLODs(levels);
                         group.RecalculateBounds();
                     }

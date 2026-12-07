@@ -1,0 +1,15 @@
+NavMesh 표본 (568.00, 1022.00) True
+NavMesh 표본 (584.00, 987.00) True
+NavMesh 표본 (593.00, 942.00) True
+NavMesh 표본 (556.00, 877.00) True
+NavMesh 표본 (529.00, 912.00) True
+NavMesh (0, 1) True corners=6
+NavMesh (1, 2) True corners=6
+NavMesh (2, 3) True corners=7
+NavMesh (3, 4) True corners=5
+NavMesh (4, 0) True corners=4
+초소 진입 캡슐 13 / 장애물 0; Interactable=True; 상태 ID river_basin.reed_swamp.chest_reward_claimed; 보상 항목 1
+렌더러 1205 / 누락 재질·셰이더 0
+북쪽 타일 이음 오차 6cm 초과 표본 0
+늪지 입구–방앗간 육지 표본 연결 71점 623m
+568/1024 > 632/1056 > 696/1080 > 760/1112 > 824/1168 > 888/1168 > 952/1168 > 1016/1168 > 1080/1168 > 1128/1176

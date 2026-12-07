@@ -260,7 +260,7 @@ namespace UPlayGround.UI
             if (!selectionStillVisible && _spawnedRecipeSlots.Count > 0)
                 OnRecipeSlotClicked(_spawnedRecipeSlots[0].RecipeID);
 
-            RebuildNavigation();
+            RebuildNavigation(resetFocus: true);
         }
 
         private void RefreshAllSlotCraftability()
@@ -295,7 +295,7 @@ namespace UPlayGround.UI
             RefreshCraftButton();
         }
 
-        private void RebuildNavigation()
+        private void RebuildNavigation(bool resetFocus = false)
         {
             var tabs = new List<Selectable>();
             if (_tabGroup != null)
@@ -364,9 +364,8 @@ namespace UPlayGround.UI
                 action.navigation = navigation;
             }
 
-            Selectable initial = firstRecipe
-                ?? (tabs.Count > 0 ? tabs[0] : firstAction);
-            SetDefaultFocus(initial, IsVisible);
+            Selectable initial = selectedRecipe ?? firstRecipe ?? (tabs.Count > 0 ? tabs[0] : firstAction);
+            SetDefaultFocus(initial, resetFocus && IsVisible);
         }
 
         private void ShowRecipeDetail(int recipeID)
@@ -508,20 +507,21 @@ namespace UPlayGround.UI
             {
                 _btnCraft.interactable = false;
                 _txtCraftButton.text   = "레시피 선택";
-                return;
             }
-
-            if (RecipeMgr.IsCrafting())
+            else if (RecipeMgr.IsCrafting())
             {
                 _btnCraft.interactable = true;
                 _txtCraftButton.text   = "취소";
-                return;
+            }
+            else
+            {
+                bool canCraft = RecipeMgr.CanCraft(_selectedRecipeID, _quantity);
+                CraftAvailabilityReason reason = RecipeMgr.GetCraftAvailabilityReason(_selectedRecipeID, _quantity);
+                _btnCraft.interactable = canCraft;
+                _txtCraftButton.text   = canCraft ? "제작" : GetUnavailableLabel(reason);
             }
 
-            bool canCraft = RecipeMgr.CanCraft(_selectedRecipeID, _quantity);
-            CraftAvailabilityReason reason = RecipeMgr.GetCraftAvailabilityReason(_selectedRecipeID, _quantity);
-            _btnCraft.interactable = canCraft;
-            _txtCraftButton.text   = canCraft ? "제작" : GetUnavailableLabel(reason);
+            RebuildNavigation();
         }
 
         private static string GetUnavailableLabel(CraftAvailabilityReason reason)
@@ -573,6 +573,7 @@ namespace UPlayGround.UI
             _txtCraftButton.text       = "취소";
 
             SetCraftingControlsLocked(true);
+            RebuildNavigation();
         }
 
         private void OnCraftingCompleted(int recipeID, int resultCount)
@@ -581,9 +582,8 @@ namespace UPlayGround.UI
             _txtCraftStatus.text       = "제작 완료!";
             SetCraftingControlsLocked(false);
 
-            RefreshRecipeList();
-            RefreshIngredientCounts();
-            RefreshCraftButton();
+            // 새 레시피는 해금 이벤트에서 목록에 반영한다.
+            OnInventoryChanged();
 
             // 완료 메시지 1.5초 후 초기화
             CancelInvoke(nameof(ClearCraftStatus));

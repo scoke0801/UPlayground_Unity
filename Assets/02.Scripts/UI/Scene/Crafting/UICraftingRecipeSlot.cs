@@ -38,6 +38,16 @@ namespace UPlayGround.UI
         public bool SuppressGlobalFocusIndicator => _selectOverlay != null;
         public RectTransform GlobalFocusIndicatorTarget => null;
 
+        private void Awake()
+        {
+            // 기존 슬롯 프리팹도 패드 포커스를 받을 수 있게 한다.
+            if (TryGetComponent(out _selectable))
+                return;
+
+            _selectable = gameObject.AddComponent<Selectable>();
+            _selectable.transition = Selectable.Transition.None;
+        }
+
         // ──────────────────────────────────────────
 
         /// <summary>

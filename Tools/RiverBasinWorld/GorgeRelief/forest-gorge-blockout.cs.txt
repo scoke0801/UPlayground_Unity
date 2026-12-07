@@ -1,0 +1,218 @@
+// 자연 회랑에 남아 있는 길을 기준으로 양쪽 사면만 올린다.
+const string worldFolder = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string planFolder = "Tools/RiverBasinWorld/GorgeRelief";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != worldFolder + "/Preview/RiverBasin4km.unity")
+    throw new InvalidOperationException("RiverBasin4km 씬을 확인하세요.");
+if (Apply && (scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating))
+    throw new InvalidOperationException("저장된 씬을 Edit Mode에서 열어야 합니다.");
+
+var route = System.IO.File.ReadAllLines(planFolder + "/natural-corridor-b3.csv").Skip(2).Take(4)
+    .Select(line => line.Split(',')).Select(parts => new Vector2(int.Parse(parts[0]), int.Parse(parts[1]))).ToArray();
+var stations = new float[route.Length];
+for (int i = 1; i < route.Length; i++)
+    stations[i] = stations[i - 1] + Vector2.Distance(route[i - 1], route[i]);
+float length = stations.Last();
+
+var grid = new Terrain[8, 8];
+foreach (var tile in Terrain.activeTerrains.Where(t => t.gameObject.scene == scene))
+{
+    var origin = tile.transform.position;
+    grid[(int)origin.z / 512, (int)origin.x / 512] = tile;
+}
+if (grid.Cast<Terrain>().Any(t => t == null || t.terrainData.heightmapResolution != 513))
+    throw new InvalidOperationException("1m 간격의 RiverBasin 지형 64장이 필요합니다.");
+
+Func<Vector2, float> ground = p =>
+{
+    var tile = grid[(int)p.y / 512, (int)p.x / 512];
+    return tile.SampleHeight(new Vector3(p.x, 0, p.y)) + tile.transform.position.y;
+};
+Func<float, float, float, float> smooth = (a, b, x) => Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a, b, x));
+Func<Vector2, Tuple<float, float, Vector2>> locate = p =>
+{
+    var closest = route[0];
+    float best = float.PositiveInfinity;
+    float station = 0;
+    float side = 0;
+    for (int i = 1; i < route.Length; i++)
+    {
+        var segment = route[i] - route[i - 1];
+        float t = Mathf.Clamp01(Vector2.Dot(p - route[i - 1], segment) / segment.sqrMagnitude);
+        var point = route[i - 1] + segment * t;
+        var off = p - point;
+        if (off.sqrMagnitude >= best)
+            continue;
+        best = off.sqrMagnitude;
+        station = Mathf.Lerp(stations[i - 1], stations[i], t);
+        side = Mathf.Sign(segment.y * off.x - segment.x * off.y);
+        closest = point;
+    }
+    return Tuple.Create(station, Mathf.Sqrt(best) * side, closest);
+};
+Func<Tuple<float, float, Vector2>, float, float> raise = (sample, oldHeight) =>
+{
+    float s = sample.Item1;
+    float offset = Mathf.Abs(sample.Item2);
+    if (offset <= 7 || offset >= 39 || s <= 0 || s >= length)
+        return 0;
+
+    bool north = sample.Item2 < 0;
+    float faceBase = (north ? 8.4f : 9.7f) + 1.2f * Mathf.Sin(s * .115f + (north ? 0 : 1.7f));
+    float rise = (north ? 13.6f : 11.3f) + 2.3f * Mathf.Sin(s * .061f + (north ? 0 : 3f));
+    float shoulder = (north ? 23 : 20) + 2.4f * Mathf.Sin(s * .068f);
+    float weight = smooth(0, north ? 34 : 44, s) * smooth(0, north ? 43 : 32, length - s);
+    float wall = smooth(faceBase, faceBase + (north ? 5.6f : 5.1f), offset);
+    float backSlope = 1 - smooth(shoulder, north ? 38 : 34, offset);
+    float floor = ground(sample.Item3);
+    return Mathf.Max(0, floor + rise * wall - oldHeight) * wall * backSlope * weight;
+};
+
+var editedTiles = new List<string>();
+var edits = new List<Tuple<Terrain, int, int, float[,]>>();
+var shared = new Dictionary<Vector2Int, float>();
+int samples = 0;
+float maxFill = 0;
+float laneDelta = 0;
+float seamError = 0;
+float minX = route.Min(p => p.x) - 39;
+float maxX = route.Max(p => p.x) + 39;
+float minZ = route.Min(p => p.y) - 39;
+float maxZ = route.Max(p => p.y) + 39;
+foreach (var tile in grid)
+{
+    var origin = tile.transform.position;
+    var data = tile.terrainData;
+    int x0 = Mathf.Max(0, Mathf.FloorToInt(minX - origin.x));
+    int z0 = Mathf.Max(0, Mathf.FloorToInt(minZ - origin.z));
+    int x1 = Mathf.Min(512, Mathf.CeilToInt(maxX - origin.x));
+    int z1 = Mathf.Min(512, Mathf.CeilToInt(maxZ - origin.z));
+    if (x0 > x1 || z0 > z1)
+        continue;
+    var heights = data.GetHeights(x0, z0, x1 - x0 + 1, z1 - z0 + 1);
+    bool changed = false;
+    for (int z = z0; z <= z1; z++)
+    for (int x = x0; x <= x1; x++)
+    {
+        var p = new Vector2(origin.x + x, origin.z + z);
+        float previous = heights[z - z0, x - x0];
+        var sample = locate(p);
+        float delta = raise(sample, origin.y + previous * data.size.y);
+        float next = previous + delta / data.size.y;
+        if (x == 0 || x == 512 || z == 0 || z == 512)
+        {
+            var key = Vector2Int.RoundToInt(p);
+            float neighbor;
+            if (shared.TryGetValue(key, out neighbor))
+                seamError = Mathf.Max(seamError, Mathf.Abs(neighbor - (origin.y + next * data.size.y)));
+            shared[key] = origin.y + next * data.size.y;
+        }
+        if (Mathf.Abs(sample.Item2) <= 6)
+            laneDelta = Mathf.Max(laneDelta, delta);
+        if (delta < .025f)
+            continue;
+        heights[z - z0, x - x0] = next;
+        maxFill = Mathf.Max(maxFill, delta);
+        samples++;
+        changed = true;
+    }
+    if (changed)
+    {
+        editedTiles.Add(tile.name);
+        edits.Add(Tuple.Create(tile, x0, z0, heights));
+    }
+}
+
+var profiles = new List<object>();
+for (int i = 1; i < route.Length; i++)
+{
+    var direction = (route[i] - route[i - 1]).normalized;
+    var across = new Vector2(direction.y, -direction.x);
+    var midpoint = (route[i] + route[i - 1]) * .5f;
+    float floor = ground(midpoint);
+    profiles.Add(new
+    {
+        x = midpoint.x, z = midpoint.y, floor,
+        rimAbovePath = new[] { -18, 18 }.Select(offset =>
+        {
+            var p = midpoint + across * offset;
+            float y = ground(p);
+            return Mathf.Round((y + raise(locate(p), y) - floor) * 10) / 10;
+        }).ToArray()
+    });
+}
+var report = new { length, samples, maxFill, laneDelta, seamError, profiles, tiles = editedTiles.ToArray() };
+if (editedTiles.Count == 0 || laneDelta > 0 || seamError > .005f || maxFill > 17)
+    throw new InvalidOperationException("보행면 또는 높이 경계 검사에 실패했습니다.");
+if (!Apply)
+    return report;
+
+const string terrainFolder = worldFolder + "/Authoring/ForestGorge";
+if (edits.Any(e => System.IO.File.Exists(terrainFolder + "/" + e.Item1.name + "_ForestGorge.asset")))
+    throw new InvalidOperationException("기존 숲 협곡 지형 에셋을 확인하세요.");
+
+const string workFolder = "output/RiverBasinWorld/ForestGorge";
+string backup = workFolder + "/backup-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
+System.IO.Directory.CreateDirectory(backup);
+var terrainPaths = grid.Cast<Terrain>().Where(t => editedTiles.Contains(t.name)).Select(t => AssetDatabase.GetAssetPath(t.terrainData));
+foreach (string asset in new[] { scene.path }.Concat(terrainPaths))
+    System.IO.File.Copy(asset, backup + "/" + System.IO.Path.GetFileName(asset), false);
+var invariant = System.Globalization.CultureInfo.InvariantCulture;
+var contacts = scene.GetRootGameObjects().Where(g => g.name == "B3 협곡" || g.name == "RiverBasin · 시작 골짜기 수목 군락")
+    .SelectMany(g => g.GetComponentsInChildren<Transform>(true))
+    .Where(t => t.position.x >= minX && t.position.x <= maxX && t.position.z >= minZ && t.position.z <= maxZ &&
+        PrefabUtility.IsOutermostPrefabInstanceRoot(t.gameObject))
+    .Select(t =>
+    {
+        var p = t.position;
+        var xz = new Vector2(p.x, p.z);
+        float y = ground(xz);
+        return new { transform = t, y, delta = raise(locate(xz), y) };
+    })
+    .Where(entry => entry.delta > .04f)
+    .Select(entry => GlobalObjectId.GetGlobalObjectIdSlow(entry.transform.gameObject) + " " +
+        entry.y.ToString("R", invariant) + " " + entry.transform.position.y.ToString("R", invariant))
+    .ToArray();
+System.IO.File.WriteAllLines(backup + "/prefab-contact.txt", contacts);
+System.IO.File.WriteAllText(workFolder + "/active-backup.txt", backup);
+
+// 저장 씬은 전역 저작 스택 이후의 지역별 TerrainData를 사용한다. 지역 원본과 다른 권역의 지형을 보존한다.
+if (!AssetDatabase.IsValidFolder(terrainFolder))
+    AssetDatabase.CreateFolder(worldFolder + "/Authoring", "ForestGorge");
+var created = new List<string>();
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("호수 마을 숲 협곡 지형");
+try
+{
+    foreach (var edit in edits)
+    {
+        var tile = edit.Item1;
+        var collider = tile.GetComponent<TerrainCollider>();
+        if (collider == null || collider.terrainData != tile.terrainData)
+            throw new InvalidOperationException("Terrain과 콜라이더가 같은 원본을 참조해야 합니다.");
+        string target = terrainFolder + "/" + tile.name + "_ForestGorge.asset";
+        if (!AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(tile.terrainData), target))
+            throw new InvalidOperationException("협곡 지형 복제에 실패했습니다: " + target);
+        created.Add(target);
+        var data = AssetDatabase.LoadAssetAtPath<TerrainData>(target);
+        data.SetHeights(edit.Item2, edit.Item3, edit.Item4);
+        EditorUtility.SetDirty(data);
+        AssetDatabase.SaveAssetIfDirty(data);
+        Undo.RecordObjects(new UnityEngine.Object[] { tile, collider }, "협곡 TerrainData 연결");
+        tile.terrainData = data;
+        collider.terrainData = data;
+    }
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
+        throw new InvalidOperationException("협곡 지형 연결을 저장하지 못했습니다.");
+    Undo.CollapseUndoOperations(group);
+}
+catch
+{
+    Undo.RevertAllDownToGroup(group);
+    foreach (string asset in created)
+        AssetDatabase.DeleteAsset(asset);
+    throw;
+}
+return new { report, backup, contacts = contacts.Length, assets = created.ToArray() };

@@ -1,0 +1,48 @@
+// 서안의 접근·둘레길에 동료 보행 데이터를 만든다.
+const string AssetPath = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/Swamp/B2FloodplainNavigation.asset";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root = GameObject.Find("RiverBasin 북부 범람원");
+if (!root || scene.name != "RiverBasin4km" || scene.isDirty || EditorApplication.isPlaying)
+    throw new InvalidOperationException("저장된 범람원 편집 씬을 열어야 합니다.");
+
+var center = new Vector3(1998, 83, 2749);
+var bounds = new Bounds(center, new Vector3(174, 45, 151));
+var settings = UnityEngine.AI.NavMesh.GetSettingsByID(0);
+var sources = new List<UnityEngine.AI.NavMeshBuildSource>();
+UnityEngine.AI.NavMeshBuilder.CollectSources(bounds, ~0, UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders,
+    0, new List<UnityEngine.AI.NavMeshBuildMarkup>(), sources);
+sources.RemoveAll(source =>
+{
+    var collider = source.component as Collider;
+    return collider && collider.isTrigger;
+});
+
+var baked = UnityEngine.AI.NavMeshBuilder.BuildNavMeshData(settings, sources, bounds, Vector3.zero, Quaternion.identity);
+if (!baked) throw new InvalidOperationException("범람원 보행 데이터 생성 실패");
+var data = AssetDatabase.LoadAssetAtPath<UnityEngine.AI.NavMeshData>(AssetPath);
+if (data)
+{
+    EditorUtility.CopySerialized(baked, data);
+    UnityEngine.Object.DestroyImmediate(baked);
+}
+else
+{
+    data = baked;
+    AssetDatabase.CreateAsset(data, AssetPath);
+}
+var node = root.transform.Find("서안 보행");
+if (!node)
+{
+    node = new GameObject("서안 보행").transform;
+    node.SetParent(root.transform, false);
+}
+var surface = node.GetComponent<Unity.AI.Navigation.NavMeshSurface>();
+if (!surface) surface = node.gameObject.AddComponent<Unity.AI.Navigation.NavMeshSurface>();
+surface.RemoveData();
+surface.navMeshData = data;
+surface.AddData();
+EditorUtility.SetDirty(data);
+AssetDatabase.SaveAssetIfDirty(data);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("씬 저장 실패");
+return sources.Count;

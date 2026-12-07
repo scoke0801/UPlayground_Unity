@@ -1,0 +1,73 @@
+// B2 범람원 저작이 끝난 저장 씬에서 관리초소와 보관함을 배치한다.
+const string World = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/";
+const string Art = World + "Production/RegionArt/Swamp/";
+const string Village = "Assets/08.Models/LakeVillage/Materials/";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root = GameObject.Find("RiverBasin 북부 범람원");
+if (scene.path != World + "Preview/RiverBasin4km.unity" || scene.isDirty || EditorApplication.isPlaying ||
+    !root || root.transform.Find("수문과 관리초소") || root.transform.Find("관리초소와 보관함"))
+    throw new InvalidOperationException("저작을 마친 범람원 씬을 열어야 합니다.");
+
+var hutAsset = AssetDatabase.LoadAssetAtPath<GameObject>(Art + "SM_SwampWatchHut.fbx");
+var chestPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(World + "Production/RegionArt/RiverBasinStoneMaze.prefab");
+var chestSource = chestPrefab.GetComponentInChildren<UPlayGround.Gameplay.Encounter.DungeonTreasureChest>(true);
+var materials = new Dictionary<string, Material>();
+foreach (var key in new[] { "Foundation_Stone", "Trim_Wood", "Wall_Wood", "Roof_Shingle" })
+{
+    var mat = AssetDatabase.LoadAssetAtPath<Material>(Village + key + ".mat");
+    if (!mat) throw new InvalidOperationException("랜드마크 재질 없음 " + key);
+    materials.Add(key, mat);
+}
+if (!hutAsset || !chestSource) throw new InvalidOperationException("랜드마크 원본 누락");
+
+Func<Vector2, float> elevation = point =>
+{
+    var tile = Terrain.activeTerrains.Single(t =>
+        point.x >= t.transform.position.x && point.x < t.transform.position.x + t.terrainData.size.x &&
+        point.y >= t.transform.position.z && point.y < t.transform.position.z + t.terrainData.size.z);
+    return tile.SampleHeight(new Vector3(point.x, 0, point.y)) + tile.transform.position.y;
+};
+var hutPoint = new Vector2(2008, 2711);
+var hutAnchor = new Vector3(hutPoint.x, elevation(hutPoint) - .08f, hutPoint.y);
+var section = new GameObject("관리초소와 보관함");
+section.transform.SetParent(root.transform, false);
+Undo.RegisterCreatedObjectUndo(section, "범람원의 관리초소와 보관함");
+try
+{
+    Func<GameObject, Vector3, float, GameObject> place = (prefab, position, yaw) =>
+    {
+        var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, section.transform);
+        instance.transform.SetPositionAndRotation(position, Quaternion.Euler(0, yaw, 0));
+        foreach (var renderer in instance.GetComponentsInChildren<MeshRenderer>(true))
+            renderer.sharedMaterials = renderer.sharedMaterials.Select(m => m && materials.ContainsKey(m.name) ? materials[m.name] : m).ToArray();
+        return instance;
+    };
+    Action<GameObject, string, Vector3, Vector3> addCollider = (instance, name, center, size) =>
+    {
+        var child = new GameObject(name);
+        child.transform.SetParent(instance.transform, false);
+        child.transform.localPosition = center;
+        child.AddComponent<BoxCollider>().size = size;
+    };
+    var hut = place(hutAsset, hutAnchor, 8f);
+    addCollider(hut, "SwampSolid_HutLeft", new Vector3(-2.6f, 1.12f, 0), new Vector3(.22f, 2.24f, 3.35f));
+    addCollider(hut, "SwampSolid_HutRight", new Vector3(2.6f, 1.12f, 0), new Vector3(.22f, 2.24f, 3.35f));
+    addCollider(hut, "SwampSolid_HutBack", new Vector3(0, 1.12f, -1.73f), new Vector3(5.3f, 2.24f, .23f));
+    addCollider(hut, "SwampRoof_Hut", new Vector3(0, 2.68f, 0), new Vector3(5.9f, .28f, 4f));
+
+    var chest = UnityEngine.Object.Instantiate(chestSource.gameObject, section.transform);
+    chest.name = "갈대물 늪 보관함";
+    chest.transform.SetPositionAndRotation(hut.transform.TransformPoint(new Vector3(0, .06f, -1.1f)), hut.transform.rotation);
+    var serialized = new SerializedObject(chest.GetComponent<UPlayGround.Gameplay.Encounter.DungeonTreasureChest>());
+    serialized.FindProperty("_openedFlag").stringValue = "river_basin.reed_swamp.chest_opened";
+    serialized.FindProperty("_rewardClaimedFlag").stringValue = "river_basin.reed_swamp.chest_reward_claimed";
+    serialized.ApplyModifiedPropertiesWithoutUndo();
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("씬 저장 실패");
+    return hutAnchor;
+}
+catch
+{
+    Undo.DestroyObjectImmediate(section);
+    throw;
+}

@@ -1,0 +1,104 @@
+var root=GameObject.Find("RiverBasin 북부 범람원");
+if(!root)throw new InvalidOperationException("북부 범람원 원본이 없습니다.");
+var sites=root.GetComponentsInChildren<Transform>().Where(x=>x.name=="잔물못").OrderBy(x=>x.parent.name).ToArray();
+var tiles=Terrain.activeTerrains.ToDictionary(t=>new Vector2Int((int)t.transform.position.x/512,(int)t.transform.position.z/512));
+Func<float,float,float> ground=(x,z)=>{var t=tiles[new Vector2Int((int)x/512,(int)z/512)];return t.SampleHeight(new Vector3(x,0,z))+t.transform.position.y;};
+var pairs=new[]{new[]{0,1},new[]{4,5},new[]{8,9},new[]{9,10},new[]{7,8}};
+Func<int,float,Vector3> point=(k,f)=>{var a=sites[pairs[k][0]].position;var b=sites[pairs[k][1]].position;var dir=(b-a);var side=new Vector3(-dir.z,0,dir.x).normalized;return Vector3.Lerp(a,b,f)+side*(Mathf.Sin(f*6.283f)*.068f+Mathf.Sin(f*3.142f)*.067f)*new Vector2(dir.x,dir.z).magnitude;};
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+const string label="범람원 얕은 샛물길";
+const string meshPath="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/Swamp/NorthFloodplainChannels.asset";
+if(scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlaying||!root||sites.Length!=11)throw new InvalidOperationException("저장된 북부 범람원 편집 씬이 필요합니다.");
+if(root.transform.Find(label))return "이미 적용된 샛물길";
+if(AssetDatabase.LoadMainAssetAtPath(meshPath))throw new InvalidOperationException("기존 메시와 배치를 확인하세요.");
+var centers=new List<Vector3[]>();var widths=new List<float[]>();var segments=new List<Mesh>();
+for(int k=0;k<pairs.Length;k++){
+ var a=sites[pairs[k][0]].GetComponent<UPlayGround.Components.FootstepWaterSurface>();var b=sites[pairs[k][1]].GetComponent<UPlayGround.Components.FootstepWaterSurface>();
+ float start=0,end=1;Vector3 hit;
+ while(start<.8f && a.TrySampleHeight(point(k,start),out hit))start+=.002f;
+ while(end>.2f && b.TrySampleHeight(point(k,end),out hit))end-=.002f;
+ float len=Vector3.Distance(a.transform.position,b.transform.position);start=Mathf.Max(0,start-4/len);end=Mathf.Min(1,end+4/len);
+ int n=Mathf.Max(9,Mathf.CeilToInt((end-start)*len/1.7f));var c=new Vector3[n+1];var w=new float[n+1];var vs=new Vector3[(n+1)*2];var uv=new Vector2[vs.Length];var idx=new int[n*6];
+ for(int j=0;j<=n;j++){
+  float t=j/(float)n,f=Mathf.Lerp(start,end,t);var p=point(k,f);float drop=Mathf.Abs(a.transform.position.y-b.transform.position.y);
+  float level=Mathf.SmoothStep(0,1,t);
+  if(drop>4){float u=level*5,step=Mathf.Floor(u);level=(step+Mathf.SmoothStep(0,1,Mathf.InverseLerp(.40f,.94f,u-step)))/5;}
+  p.y=Mathf.Lerp(a.transform.position.y,b.transform.position.y,level)-.035f;c[j]=p;
+  var tg=point(k,f+.001f)-point(k,f-.001f);var side=new Vector3(-tg.z,0,tg.x).normalized;
+  w[j]=3.5f+1.3f*Mathf.Sin(t*4.5f+k)+1.25f*Mathf.Sin(t*8+k*.8f)+2.3f*Mathf.Pow(Mathf.Abs(2*t-1),3);
+  vs[j*2]=p-side*w[j]-c[0];vs[j*2+1]=p+side*w[j]-c[0];uv[j*2]=new Vector2(t,0);uv[j*2+1]=new Vector2(t,1);
+  if(j==n)continue;int s=j*2;int q=j*6;idx[q]=s;idx[q+1]=s+1;idx[q+2]=s+2;idx[q+3]=s+2;idx[q+4]=s+1;idx[q+5]=s+3;
+ }
+ var mesh=new Mesh{name="FloodplainChannel_"+(k+1),vertices=vs,uv=uv,triangles=idx};mesh.RecalculateBounds();mesh.RecalculateNormals();segments.Add(mesh);centers.Add(c);widths.Add(w);
+}
+var touched=new List<string>();
+// 기존 미커밋 지형을 보존한 뒤 첫 변경을 저장한다.
+string backupDir="output/RiverBasinWorld/WetlandChannels/pre-connect-"+DateTime.UtcNow.ToString("yyyyMMdd-HHmmssfff");
+System.IO.Directory.CreateDirectory(backupDir);
+System.IO.File.Copy(scene.path,System.IO.Path.Combine(backupDir,System.IO.Path.GetFileName(scene.path)));
+foreach(var terrain in tiles.Values){
+ var td=terrain.terrainData;var pos=terrain.transform.position;int n=td.heightmapResolution-1;float dx=td.size.x/n,dz=td.size.z/n;
+ float[,] hm=null;var influence=new Dictionary<int,float>();int count=0;
+ for(int k=0;k<centers.Count;k++){
+  var c=centers[k];var w=widths[k];
+  for(int j=0;j<c.Length-1;j++){
+   var a=c[j];var b=c[j+1];var v=new Vector2(b.x-a.x,b.z-a.z);float reach=Mathf.Max(w[j],w[j+1])+11;
+   int x0=Mathf.Max(0,Mathf.FloorToInt((Mathf.Min(a.x,b.x)-reach-pos.x)/dx)),x1=Mathf.Min(n,Mathf.CeilToInt((Mathf.Max(a.x,b.x)+reach-pos.x)/dx));
+   int z0=Mathf.Max(0,Mathf.FloorToInt((Mathf.Min(a.z,b.z)-reach-pos.z)/dz)),z1=Mathf.Min(n,Mathf.CeilToInt((Mathf.Max(a.z,b.z)+reach-pos.z)/dz));
+   if(x0>x1||z0>z1)continue;if(hm==null)hm=td.GetHeights(0,0,n+1,n+1);
+   for(int z=z0;z<=z1;z++)for(int x=x0;x<=x1;x++){
+    var diff=new Vector2(pos.x+x*dx-a.x,pos.z+z*dz-a.z);float f=Mathf.Clamp01(Vector2.Dot(diff,v)/v.sqrMagnitude),dist=(diff-v*f).magnitude;
+    float width=Mathf.Lerp(w[j],w[j+1],f),edge=dist-width,mix=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(1,10,edge));if(mix<=0)continue;
+    float mouth=Mathf.Min(j+f,c.Length-1-j-f);mix*=Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,3,mouth));
+    int id=z*(n+1)+x;float prev;float weight=mix/(1+dist*.01f);if(influence.TryGetValue(id,out prev)&&weight<=prev)continue;
+    float y=ground(pos.x+x*dx,pos.z+z*dz);
+    float depth=Mathf.Lerp(.43f,.18f,Mathf.Pow(Mathf.Abs(Mathf.Sin((j+f)/(c.Length-1)*Mathf.PI)),8));
+    float target=Mathf.Lerp(a.y,b.y,f)+Mathf.Lerp(-depth,.65f,Mathf.SmoothStep(0,1,Mathf.InverseLerp(-2.5f,2.8f,edge)));
+    hm[z,x]=(Mathf.Lerp(y,target,mix)-pos.y)/td.size.y;influence[id]=weight;count++;
+   }
+  }
+ }
+ if(count>0){var path=AssetDatabase.GetAssetPath(td);System.IO.File.Copy(path,System.IO.Path.Combine(backupDir,System.IO.Path.GetFileName(path)));td.SetHeights(0,0,hm);terrain.Flush();EditorUtility.SetDirty(td);AssetDatabase.SaveAssetIfDirty(td);touched.Add(terrain.name);}
+}
+var parent=new GameObject(label);parent.transform.SetParent(root.transform,false);
+for(int k=0;k<pairs.Length;k++){
+ var source=sites[pairs[k][0]];var c=centers[k];var mesh=segments[k];if(k==0)AssetDatabase.CreateAsset(mesh,meshPath);else AssetDatabase.AddObjectToAsset(mesh,meshPath);
+ var go=new GameObject("샛물길 "+(pairs[k][0]+1)+"-"+(pairs[k][1]+1));go.transform.SetParent(parent.transform,false);go.transform.position=c[0];
+ var mf=go.AddComponent<MeshFilter>();mf.sharedMesh=mesh;var mr=go.AddComponent<MeshRenderer>();mr.sharedMaterial=source.GetComponent<Renderer>().sharedMaterial;mr.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+ var water=go.AddComponent<UPlayGround.Components.FootstepWaterSurface>();water.surfaceMesh=mf;water.profile=source.GetComponent<UPlayGround.Components.FootstepWaterSurface>().profile;water.RefreshMesh();
+ var region=go.AddComponent<UPlayGround.Gameplay.World.UnderwaterRegion>();region.Bind(water,source.GetComponent<UPlayGround.Gameplay.World.UnderwaterRegion>().Profile);
+ var settings=new SerializedObject(region);settings.FindProperty("_openWater").boolValue=true;settings.ApplyModifiedPropertiesWithoutUndo();
+ var film=new GameObject("탄닌과 부평초");film.transform.SetParent(go.transform,false);film.transform.localPosition=Vector3.up*.012f;film.AddComponent<MeshFilter>().sharedMesh=mesh;var tint=film.AddComponent<MeshRenderer>();tint.sharedMaterial=source.Find("탄닌과 부평초").GetComponent<Renderer>().sharedMaterial;tint.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+}
+// 입구에서 원래 못의 둑이 남아도 중앙선에는 최소한의 통수 깊이를 확보한다.
+foreach(Transform channel in parent.transform){
+ var verts=channel.GetComponent<MeshFilter>().sharedMesh.vertices;int n=verts.Length/2;
+ var changes=new Dictionary<Terrain,Dictionary<Vector2Int,float>>();
+ for(int j=0;j<n-1;j++)for(int s=0;s<5;s++){
+  var a=channel.TransformPoint((verts[j*2]+verts[j*2+1])*.5f);var b=channel.TransformPoint((verts[j*2+2]+verts[j*2+3])*.5f);var p=Vector3.Lerp(a,b,s/5f);
+  if(p.y-ground(p.x,p.z)>=.17f)continue;
+  var tile=tiles[new Vector2Int((int)p.x/512,(int)p.z/512)];var td=tile.terrainData;
+  var pos=tile.transform.position;int res=td.heightmapResolution-1;float step=td.size.x/res;
+  var center=new Vector2((p.x-pos.x)/step,(p.z-pos.z)/step);
+  Dictionary<Vector2Int,float> delta;if(!changes.TryGetValue(tile,out delta)){delta=new Dictionary<Vector2Int,float>();changes.Add(tile,delta);}
+  for(int z=Mathf.Max(0,(int)center.y-4);z<=Mathf.Min(res,(int)center.y+4);z++)for(int x=Mathf.Max(0,(int)center.x-4);x<=Mathf.Min(res,(int)center.x+4);x++){
+   float d=Vector2.Distance(center,new Vector2(x,z))*step,mix=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(step*1.5f,step*3.1f,d));if(mix<=0)continue;
+   var key=new Vector2Int(x,z);float y=td.GetHeight(x,z)+pos.y;float v=Mathf.Lerp(y,Mathf.Min(y,p.y-.26f),mix);float prev;
+   if(!delta.TryGetValue(key,out prev)||prev>v)delta[key]=v;
+  }
+ }
+ foreach(var kv in changes){var td=kv.Key.terrainData;var hm=td.GetHeights(0,0,td.heightmapResolution,td.heightmapResolution);
+  foreach(var pt in kv.Value)hm[pt.Key.y,pt.Key.x]=(pt.Value-kv.Key.transform.position.y)/td.size.y;
+  td.SetHeights(0,0,hm);kv.Key.Flush();EditorUtility.SetDirty(td);AssetDatabase.SaveAssetIfDirty(td);}
+}
+// 수로 주변의 기존 버드나무·갈대·고사목은 바뀐 지표에 뿌리를 맞춘다.
+var routePoints=parent.GetComponentsInChildren<UPlayGround.Components.FootstepWaterSurface>().SelectMany(surface=>{var vs=surface.surfaceMesh.sharedMesh.vertices;return Enumerable.Range(0,vs.Length/2).Select(i=>surface.transform.TransformPoint((vs[2*i]+vs[2*i+1])*.5f));}).ToArray();
+int anchored=0;
+foreach(var plant in root.GetComponentsInChildren<Transform>()){
+ if(!(plant.name.StartsWith("WillowTree")||plant.name.StartsWith("SM_SwampReedBed")||plant.name.StartsWith("SM_SwampDeadfall"))||!PrefabUtility.IsOutermostPrefabInstanceRoot(plant.gameObject))continue;
+ var p=plant.position;if(!routePoints.Any(v=>(v.x-p.x)*(v.x-p.x)+(v.z-p.z)*(v.z-p.z)<225))continue;
+ float y=ground(p.x,p.z)-(plant.name.StartsWith("SM_SwampReedBed")?.025f:.08f);if(Mathf.Abs(p.y-y)<.06f)continue;
+ plant.position=new Vector3(p.x,y,p.z);PrefabUtility.RecordPrefabInstancePropertyModifications(plant);anchored++;
+}
+AssetDatabase.SaveAssetIfDirty(segments[0]);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("씬 저장 실패");
+return string.Join(", ",touched.ToArray());

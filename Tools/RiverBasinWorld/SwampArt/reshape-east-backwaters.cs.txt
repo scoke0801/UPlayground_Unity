@@ -1,0 +1,111 @@
+﻿// 동안 배후습지는 양쪽의 독립 웅덩이와 가운데 넓은 범람 흔적으로 만든다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=GameObject.Find("RiverBasin 북부 범람원");
+if(!root||scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("저장된 범람원 편집 씬을 여세요.");
+const string folder="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/Swamp/";
+const string path=folder+"EastFloodplainBackwaters.asset";
+var sites=Enumerable.Range(8,4).Select(i=>root.transform.Find("배후습지 "+i.ToString("00")+"/잔물못")).ToArray();
+if(AssetDatabase.LoadMainAssetAtPath(path))return "동안 배후습지 적용됨";
+var tiles=Terrain.activeTerrains.Where(t=>t.terrainData.name=="Terrain_4_5"||t.terrainData.name=="Terrain_5_5").ToArray();
+if(tiles.Length!=2)throw new InvalidOperationException("대상 지형을 확인하세요.");
+var strips=root.transform.Find("범람원 얕은 샛물길").Cast<Transform>().Where(t=>new[]{"샛물길 8-9","샛물길 9-10","샛물길 10-11"}.Contains(t.name)).ToArray();
+if(strips.Length!=3)throw new InvalidOperationException("예상한 세 수로가 없습니다.");
+string backup="output/RiverBasinWorld/EastFloodplain/pre-"+DateTime.UtcNow.ToString("yyyyMMdd-HHmmssfff")+"/";
+System.IO.Directory.CreateDirectory(backup);
+foreach(var p in tiles.Select(t=>AssetDatabase.GetAssetPath(t.terrainData)).Concat(new[]{scene.path}))System.IO.File.Copy(p,backup+System.IO.Path.GetFileName(p));
+var refs=tiles.ToDictionary(t=>t,t=>UnityEditorInternal.InternalEditorUtility.LoadSerializedFileAndForget("output/RiverBasinSwamp/pre-north-floodplain/"+t.terrainData.name+".asset"));
+var old=new List<Vector3[]>();
+foreach(var s in strips){
+ var vs=s.GetComponent<MeshFilter>().sharedMesh.vertices;
+ old.Add(Enumerable.Range(0,vs.Length/2).Select(i=>{var a=s.TransformPoint(vs[2*i]);var b=s.TransformPoint(vs[2*i+1]);return new Vector3((a.x+b.x)/2,Vector3.Distance(a,b)/2,(a.z+b.z)/2);}).ToArray());
+}
+Func<float,float,float,float> ease=(a,b,v)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,v));
+// 각 단면은 흐름 방향 거리와 좌우 물가 거리다. 침식된 만입과 퇴적된 곶을 서로 다른 위치에 둔다.
+var shapes=new[]{
+ new[]{new Vector3(-43,2,2),new Vector3(-33,7,6),new Vector3(-18,14,8),new Vector3(-5,11,4),new Vector3(6,3,6),new Vector3(17,4,10),new Vector3(29,2,7),new Vector3(38,-1,2)},
+ new[]{new Vector3(-33,1,2),new Vector3(-23,10,4),new Vector3(-8,21,6),new Vector3(10,24,11),new Vector3(25,12,16),new Vector3(40,2,12),new Vector3(55,-3,11),new Vector3(72,4,15),new Vector3(85,17,11),new Vector3(103,23,3),new Vector3(117,11,-1),new Vector3(131,10,6),new Vector3(142,16,8),new Vector3(155,11,5),new Vector3(169,2,2)},
+ new[]{new Vector3(-32,1,2),new Vector3(-22,5,4),new Vector3(-10,10,2),new Vector3(2,12,7),new Vector3(12,8,11),new Vector3(21,2,7),new Vector3(32,-1,3)}
+};
+var origins=new[]{new Vector2(2321,2754),new Vector2(2411,2847),new Vector2(2597,3033)};
+var axes=new[]{new Vector2(.94f,.34f).normalized,new Vector2(.68f,.735f).normalized,new Vector2(.62f,.785f).normalized};
+var levels=new[]{88.7f,97.45f,106.45f};
+Func<int,float,Vector2> banks=(k,u)=>{
+ var keys=shapes[k];int j=0;while(j<keys.Length-2&&u>keys[j+1].x)j++;
+ var a=keys[j];var b=keys[j+1];var pre=keys[Mathf.Max(0,j-1)];var post=keys[Mathf.Min(keys.Length-1,j+2)];
+ float t=Mathf.InverseLerp(a.x,b.x,u),q=t*t,r=q*t;var v=(2*r-3*q+1)*a+(r-2*q+t)*(b-pre)*((b.x-a.x)/(b.x-pre.x))+(-2*r+3*q)*b+(r-q)*(post-a)*((b.x-a.x)/(post.x-a.x));
+ return new Vector2(v.y+.8f*Mathf.Sin(u*.19f+k),v.z+.65f*Mathf.Sin(u*.22f+2*k));
+};
+var oldPools=new[]{new[]{2322f,2754,36,17,5,2},new[]{2416f,2849,28,13,20,4.7f},new[]{2516f,2964,30,13,58,1.7f},new[]{2598f,3034,28,12,24,3.5f}};
+Func<Vector2,float> oldWeight=pt=>{
+ float w=0;
+ foreach(var s in oldPools){float a=s[4]*Mathf.Deg2Rad;var d=pt-new Vector2(s[0],s[1]);float u=(d.x*Mathf.Cos(a)+d.y*Mathf.Sin(a))/s[2],v=(-d.x*Mathf.Sin(a)+d.y*Mathf.Cos(a))/s[3],ang=Mathf.Atan2(v,u);float radius=Mathf.Sqrt(u*u+v*v)/(1+.16f*Mathf.Sin(3*ang+s[5])+.09f*Mathf.Sin(5*ang-s[5])+.07f*Mathf.Cos(2*ang+s[5]));w=Mathf.Max(w,1-ease(1.55f,1.85f,radius));}
+ foreach(var chain in old)foreach(var c in chain){float dist=Vector2.Distance(pt,new Vector2(c.x,c.z))-c.y;w=Mathf.Max(w,1-ease(8,14,dist));}
+ return w;
+};
+// 단면의 양 끝과 둑까지의 부호 있는 거리.
+Func<int,Vector2,float> shore=(k,pt)=>{
+ var d=pt-origins[k];var ax=axes[k];float u=Vector2.Dot(d,ax),v=Vector2.Dot(d,new Vector2(-ax.y,ax.x));var keys=shapes[k];var bank=banks(k,u);
+ return Mathf.Max(Mathf.Max(-v-bank.x,v-bank.y),Mathf.Max(keys[0].x-u,u-keys.Last().x));
+};
+var water=new Dictionary<Vector2Int,List<Vector2>>();
+foreach(var name in new[]{"Water_4_5","Water_5_5","Water_5_6"}){
+ var go=GameObject.Find(name);if(!go)continue;
+ foreach(var v in go.GetComponent<MeshFilter>().sharedMesh.vertices){var p=go.transform.TransformPoint(v);var key=new Vector2Int(Mathf.FloorToInt(p.x/16),Mathf.FloorToInt(p.z/16));List<Vector2> list;if(!water.TryGetValue(key,out list))water[key]=list=new List<Vector2>();list.Add(new Vector2(p.x,p.z));}
+}
+foreach(var t in tiles){
+ var td=t.terrainData;var orig=refs[t].OfType<TerrainData>().Single();var pos=t.transform.position;int n=td.heightmapResolution-1;
+ var h=td.GetHeights(0,0,n+1,n+1);var baseH=orig.GetHeights(0,0,n+1,n+1);
+ for(int j=0;j<=n;j++)for(int i=0;i<=n;i++){
+  var pt=new Vector2(pos.x+i*td.size.x/n,pos.z+j*td.size.z/n);if(pt.x<2250||pt.x>2660||pt.y<2685||pt.y>3090)continue;
+  float w=oldWeight(pt);if(w==0 && shore(0,pt)>25 && shore(1,pt)>25 && shore(2,pt)>25)continue;float y=pos.y+Mathf.Lerp(h[j,i],baseH[j,i],w)*td.size.y;
+  for(int k=0;k<3;k++){float dist=shore(k,pt);if(dist>25)continue;
+   float noise=Mathf.PerlinNoise(pt.x*.071f,pt.y*.071f);float shelf=levels[k]+Mathf.Clamp(dist*.115f,-.86f,1.9f)+(noise-.5f)*Mathf.Lerp(.52f,.10f,1-ease(0,3,Mathf.Abs(dist)));
+   y=Mathf.Lerp(shelf,y,ease(2,25,dist));}
+  var key=new Vector2Int(Mathf.FloorToInt(pt.x/16),Mathf.FloorToInt(pt.y/16));float near=18*18;
+  for(int a=-2;a<=2;a++)for(int b=-2;b<=2;b++){List<Vector2> list;if(!water.TryGetValue(key+new Vector2Int(a,b),out list))continue;foreach(var v in list)near=Mathf.Min(near,(v-pt).sqrMagnitude);}
+  float guard=Mathf.Min(Mathf.SmoothStep(0,1,Mathf.InverseLerp(9,18,Mathf.Sqrt(near))),Mathf.SmoothStep(0,1,Mathf.InverseLerp(0,19,3072-pt.y)));
+  h[j,i]=Mathf.Lerp(h[j,i],(y-pos.y)/td.size.y,guard);
+ }
+ td.SetHeights(0,0,h);t.Flush();EditorUtility.SetDirty(td);AssetDatabase.SaveAssetIfDirty(td);
+}
+var tilesByName=tiles.ToDictionary(t=>t.terrainData.name);
+var westData=tilesByName["Terrain_4_5"].terrainData;
+var eastData=tilesByName["Terrain_5_5"].terrainData;
+int last=westData.heightmapResolution-1;
+var westEdge=westData.GetHeights(last,0,1,last+1);
+var eastEdge=eastData.GetHeights(0,0,1,last+1);
+for(int j=0;j<=last;j++){
+ float z=2560+j*512f/last;if(z<2900||z>3055)continue;
+ westEdge[j,0]=eastEdge[j,0]=(westEdge[j,0]+eastEdge[j,0])*.5f;
+}
+westData.SetHeights(last,0,westEdge);eastData.SetHeights(0,0,eastEdge);
+foreach(var data in new[]{westData,eastData}){EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);}
+var tea=new Material(sites[0].GetChild(0).GetComponent<Renderer>().sharedMaterial){name="동안 얕은 배후습지"};
+tea.SetColor("_Tea",new Color(.39f,.43f,.31f,1));AssetDatabase.CreateAsset(tea,folder+"EastBackwaterFilm.mat");
+for(int k=0;k<3;k++){
+ var source=sites[new[]{0,1,3}[k]];var keys=shapes[k];float lo=keys[0].x,hi=keys.Last().x;int count=Mathf.CeilToInt((hi-lo)/1.8f);
+ var vs=new Vector3[(count+1)*2];var uv=new Vector2[vs.Length];var tri=new int[count*6];var axis=axes[k];var cross=new Vector2(-axis.y,axis.x);
+ source.position=new Vector3(origins[k].x,levels[k],origins[k].y);
+ for(int j=0;j<=count;j++){float f=j/(float)count,u=Mathf.Lerp(lo,hi,f);var b=banks(k,u);for(int side=0;side<2;side++){var p=axis*u+cross*(side==0?-b.x:b.y);vs[2*j+side]=new Vector3(p.x,0,p.y);uv[2*j+side]=new Vector2(f,side);}
+ if(j<count){int q=j*6,i=2*j;tri[q]=i;tri[q+1]=i+1;tri[q+2]=i+2;tri[q+3]=i+2;tri[q+4]=i+1;tri[q+5]=i+3;}}
+ var m=new Mesh{name="동안 배후습지 "+(k+1),vertices=vs,uv=uv,triangles=tri};m.RecalculateNormals();m.RecalculateBounds();if(k==0)AssetDatabase.CreateAsset(m,path);else AssetDatabase.AddObjectToAsset(m,path);
+ source.GetComponent<MeshFilter>().sharedMesh=m;source.GetChild(0).GetComponent<MeshFilter>().sharedMesh=m;source.GetChild(0).GetComponent<Renderer>().sharedMaterial=tea;source.GetComponent<UPlayGround.Components.FootstepWaterSurface>().RefreshMesh();
+}
+foreach(var s in strips)s.gameObject.SetActive(false);sites[2].gameObject.SetActive(false);
+var rng=new System.Random(681);
+for(int j=0;j<4;j++){
+ int k=new[]{0,1,1,2}[j];var group=sites[j].parent.Find("버드나무와 수변 군락");
+ foreach(Transform plant in group){
+ var p=plant.position;var pt=new Vector2(p.x,p.z);float d=shore(k,pt);
+ if(plant.name.StartsWith("LilyPads")&&d>-.6f){var keys=shapes[k];float u=Mathf.Lerp(keys[0].x+4,keys.Last().x-4,(float)rng.NextDouble());var b=banks(k,u);var cross=new Vector2(-axes[k].y,axes[k].x);pt=origins[k]+axes[k]*u+cross*Mathf.Lerp(-b.x+.7f,b.y-.7f,(float)rng.NextDouble());}
+ if(plant.name.StartsWith("Willow")&&d<-.8f){var axis=axes[k];var cross=new Vector2(-axis.y,axis.x);float u=Vector2.Dot(pt-origins[k],axis);var b=banks(k,u);float v=Vector2.Dot(pt-origins[k],cross);pt=origins[k]+axis*u+cross*(v<(b.y-b.x)/2?-b.x-2:b.y+2);}
+ var tile=Terrain.activeTerrains.First(t=>pt.x>=t.transform.position.x&&pt.x<t.transform.position.x+512&&pt.y>=t.transform.position.z&&pt.y<t.transform.position.z+512);
+ float y=tile.SampleHeight(new Vector3(pt.x,0,pt.y))+tile.transform.position.y;
+ plant.position=new Vector3(pt.x,plant.name.StartsWith("LilyPads")?levels[k]+.03f:y-(plant.name.StartsWith("SM_SwampReedBed")?.025f:.08f),pt.y);PrefabUtility.RecordPrefabInstancePropertyModifications(plant);
+ }}
+foreach(var arr in refs.Values)foreach(var obj in arr)if(obj)UnityEngine.Object.DestroyImmediate(obj);
+AssetDatabase.SaveAssetIfDirty(AssetDatabase.LoadMainAssetAtPath(path));UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("씬 저장 실패");
+return backup;
+
+

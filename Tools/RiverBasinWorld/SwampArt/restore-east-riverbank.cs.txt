@@ -1,0 +1,78 @@
+// 배후습지 09를 조형할 때 낮아진 본류 동쪽 둑을 수면 높이와 기존 지형 단면에 맞춰 복원한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km"||EditorApplication.isPlayingOrWillChangePlaymode)throw new InvalidOperationException("RiverBasin4km 편집 씬에서 실행하세요.");
+var tile=Terrain.activeTerrains.Single(t=>t.terrainData.name=="Terrain_4_5");
+var data=tile.terrainData;
+var river=GameObject.Find("Water_4_5").GetComponent<MeshFilter>();
+var join=GameObject.Find("Shore_1_1_Surface").GetComponent<MeshFilter>();
+var verts=river.sharedMesh.vertices.Select(p=>river.transform.TransformPoint(p)).ToArray();
+var indices=river.sharedMesh.triangles;
+var pos=tile.transform.position;
+var n=data.heightmapResolution-1;
+var oldPath="output/RiverBasinSwamp/pre-north-floodplain/Terrain_4_5.asset";
+var refs=UnityEditorInternal.InternalEditorUtility.LoadSerializedFileAndForget(oldPath);
+try{
+ var old=refs.OfType<TerrainData>().Single();
+ var backup="output/RiverBasinWorld/EastFloodplain/shore-side/pre-"+DateTime.UtcNow.ToString("yyyyMMdd-HHmmssfff")+"/";
+ System.IO.Directory.CreateDirectory(backup);
+ foreach(var a in new UnityEngine.Object[]{data,river.sharedMesh,join.sharedMesh}){var p=AssetDatabase.GetAssetPath(a);System.IO.File.Copy(p,backup+System.IO.Path.GetFileName(p));}
+ Func<float,float,float,float> ease=(a,b,v)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,v));
+ int x0=Mathf.FloorToInt((2380-pos.x)*n/data.size.x),z0=Mathf.FloorToInt((2854-pos.z)*n/data.size.z);
+ int w=Mathf.CeilToInt(105*n/data.size.x)+1,h=Mathf.CeilToInt(90*n/data.size.z)+1;
+ var field=data.GetHeights(x0,z0,w,h);int edits=0;float maxLift=0;
+ for(int j=0;j<h;j++){
+  float z=pos.z+(z0+j)*data.size.z/n;
+  float end=ease(2855,2866,z)*(1-ease(2931,2943,z));if(end<=0)continue;
+  // 해당 높이맵 행이 실제 본류 삼각형과 만나는 동안 끝을 찾는다.
+  var east=new Vector3(float.NegativeInfinity,0,z);
+  for(int f=0;f<indices.Length;f+=3)for(int k=0;k<3;k++){
+   var a=verts[indices[f+k]];var b=verts[indices[f+(k+1)%3]];
+   if(z<Mathf.Min(a.z,b.z)||z>Mathf.Max(a.z,b.z))continue;
+   var p=Mathf.Approximately(a.z,b.z)?(a.x>b.x?a:b):Vector3.Lerp(a,b,(z-a.z)/(b.z-a.z));
+   if(p.x>east.x)east=p;
+  }
+  if(float.IsNegativeInfinity(east.x))continue;
+  for(int i=0;i<w;i++){
+   float x=pos.x+(x0+i)*data.size.x/n,dx=x-east.x;
+   float blend=ease(-11,-4,dx)*(1-ease(5,16,dx))*end;if(blend<=0)continue;
+   float original=pos.y+old.GetInterpolatedHeight((x-pos.x)/data.size.x,(z-pos.z)/data.size.z);
+   float cap=east.y+.66f+.08f*Mathf.Sin(z*.19f)+.15f*dx;
+   float crest=Mathf.Max(Mathf.Min(original,east.y+1.4f),Mathf.Min(cap,east.y+1f));
+   float current=pos.y+field[j,i]*data.size.y;
+   float baseline=pos.y+old.GetInterpolatedHeight((east.x-pos.x)/data.size.x,(z-pos.z)/data.size.z);
+   // 담수부는 원 지형의 물속 경사를 따른다. 둑에서 멀어질수록 원 단면으로 돌아간다.
+   float target=Mathf.Lerp(original,crest,ease(-6,-2,dx)*(1-ease(2,9,dx)));
+   target=Mathf.Lerp(original,target,ease(-.7f,.1f,baseline-east.y));
+   float lift=Mathf.Max(0,target-(1-blend)*4f-current);if(lift<data.size.y/32766f)continue;
+   field[j,i]=(current+lift-pos.y)/data.size.y;edits++;maxLift=Mathf.Max(maxLift,lift);
+  }
+ }
+ // 높이가 달라진 물가의 갈대 뿌리와 부유 잎을 실제 지면 및 잔물못 안에 맞춘다.
+ var group=GameObject.Find("RiverBasin 북부 범람원").transform;
+ var plants=group.GetComponentsInChildren<Transform>(true).Where(tr=>tr.parent&&tr.parent.name.Contains("군락")&&tr.position.z>=2855&&tr.position.z<=2943&&tr.position.x>=2380&&tr.position.x<=2485).ToDictionary(tr=>tr,tr=>tile.SampleHeight(tr.position));
+ if(edits!=0){data.SetHeights(x0,z0,field);tile.Flush();EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);}
+ var pond=group.Find("배후습지 09/잔물못");
+ var water=pond.GetComponent<UPlayGround.Components.FootstepWaterSurface>();
+ var moves=new Dictionary<Transform,Vector3>();
+ foreach(var entry in plants){
+  var tr=entry.Key;var p=tr.position;if(tile.SampleHeight(p)<entry.Value+.03f)continue;
+  if(tr.name.StartsWith("SM_SwampReedBed")){
+   float y=tile.SampleHeight(p)+pos.y-.025f;if(y>p.y+.09f)moves.Add(tr,new Vector3(p.x,y,p.z));
+  }else if(tr.name.StartsWith("LilyPads")&&tile.SampleHeight(p)+pos.y>pond.position.y-.04f){
+   bool found=false;
+   for(float dist=.5f;dist<=20f&&!found;dist+=.5f)for(int angle=0;angle<32&&!found;angle++){
+    float rad=angle*2*Mathf.PI/32;var q=p+new Vector3(Mathf.Cos(rad),0,Mathf.Sin(rad))*dist;
+    Vector3 surface;if(!water.TrySampleHeight(q,out surface)||tile.SampleHeight(q)+pos.y>surface.y-.18f)continue;
+    moves.Add(tr,new Vector3(q.x,surface.y+.03f,q.z));found=true;
+   }
+   if(!found)throw new InvalidOperationException("부유 잎을 놓을 수심을 찾을 수 없습니다.");
+  }
+ }
+ if(moves.Count>0){
+  System.IO.File.Copy(scene.path,backup+System.IO.Path.GetFileName(scene.path));
+  foreach(var move in moves){move.Key.position=move.Value;PrefabUtility.RecordPrefabInstancePropertyModifications(move.Key);}
+  UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+  if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("씬을 저장할 수 없습니다.");
+ }
+ return "수정 표본 "+edits+", 식생 "+moves.Count+", 최대 복원 높이 "+maxLift+", 백업 "+backup;
+}finally{foreach(var obj in refs)if(obj)UnityEngine.Object.DestroyImmediate(obj);}

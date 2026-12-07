@@ -1,0 +1,49 @@
+// 북부 범람원의 오래된 물길을 따라 초지의 일부를 숲 흙과 젖은 호안으로 옮긴다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km" || !GameObject.Find("RiverBasin 북부 범람원") || EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("북부 범람원 편집 씬이 필요합니다.");
+var channels=new[]{
+ new[]{new Vector2(1758,2768),new Vector2(1843,2801),new Vector2(1920,2777),new Vector2(1992,2744),new Vector2(2070,2788),new Vector2(2160,2865),new Vector2(2233,2938)},
+ new[]{new Vector2(1850,2824),new Vector2(1880,2872),new Vector2(1936,2938),new Vector2(1900,3030)},
+ new[]{new Vector2(2210,2840),new Vector2(2280,2803),new Vector2(2322,2754),new Vector2(2394,2826),new Vector2(2442,2884),new Vector2(2520,2970),new Vector2(2598,3034)}};
+var results=new List<string>();
+var pending=new List<System.Action>();
+foreach(var t in Terrain.activeTerrains){
+ var p=t.transform.position;var d=t.terrainData;
+ if(p.x>2780 || p.x+512<1580 || p.z>3180 || p.z+512<2570)continue;
+ var layers=d.terrainLayers;
+ int meadow=Array.FindIndex(layers,l=>l.name=="Meadow"),earth=Array.FindIndex(layers,l=>l.name=="Forest"),shore=Array.FindIndex(layers,l=>l.name=="Shore");
+ if(meadow<0||earth<0||shore<0)throw new InvalidOperationException(t.name+" 지형 레이어 확인 필요");
+ if(EditorUtility.IsDirty(d))throw new InvalidOperationException(t.name+" 저장되지 않은 지형");
+ int w=d.alphamapWidth,h=d.alphamapHeight,count=0;var a=d.GetAlphamaps(0,0,w,h);
+ for(int j=0;j<h;j++)for(int i=0;i<w;i++){
+  float x=p.x+(i+.5f)*d.size.x/w,z=p.z+(j+.5f)*d.size.z/h;
+  var warped=new Vector2(x+30*(Mathf.PerlinNoise(x/109,z/109)-.5f),z+44*(Mathf.PerlinNoise(x/133+7,z/133)-.5f));
+  float dist=float.MaxValue;
+  foreach(var path in channels)for(int n=1;n<path.Length;n++){
+   var v=path[n]-path[n-1];var q=path[n-1]+v*Mathf.Clamp01(Vector2.Dot(warped-path[n-1],v)/v.sqrMagnitude);
+   dist=Mathf.Min(dist,Vector2.Distance(warped,q));
+  }
+  float wide=Mathf.PerlinNoise(x/186+18,z/186),patch=Mathf.PerlinNoise(x/49,z/49+3);
+  float core=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(24+37*wide,89+62*wide,dist));
+  float available=a[j,i,meadow]+a[j,i,earth]+a[j,i,shore];
+  float slope=d.GetSteepness((i+.5f)/w,(j+.5f)/h);
+  float dry=Mathf.SmoothStep(0,1,Mathf.InverseLerp(12,36,slope));
+  // 옛 물길 중심에서는 가파른 둑에도 퇴적토가 이어진다. 기존 암반 비율은 보존한다.
+  dry*=Mathf.SmoothStep(0,1,Mathf.InverseLerp(30,82,dist));
+  float target=available*core*(.76f+.20f*wide+.06f*patch)*(1-.58f*dry);
+  float shift=target-a[j,i,earth]-a[j,i,shore];
+  if(shift<=1f/255)continue;
+  float sediment=.14f+.21f*patch+.11f*(1-dry);
+  a[j,i,meadow]-=shift;a[j,i,earth]+=shift*(1-sediment);a[j,i,shore]+=shift*sediment;count++;
+ }
+ if(count==0)continue;
+ var pathOnDisk=AssetDatabase.GetAssetPath(d);
+ var backup="output/RiverBasinWorld/NorthFloodplainBlend/pre-blend/"+System.IO.Path.GetFileName(pathOnDisk);
+ System.IO.Directory.CreateDirectory(System.IO.Path.GetDirectoryName(backup));
+ if(!System.IO.File.Exists(backup))System.IO.File.Copy(pathOnDisk,backup);
+ var terrain=t;var data=d;var map=a;
+ pending.Add(()=>{data.SetAlphamaps(0,0,map);terrain.Flush();EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);});
+ results.Add(t.name+" "+count);
+}
+foreach(var save in pending)save();
+return results.ToArray();

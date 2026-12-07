@@ -1,0 +1,156 @@
+// 저장된 남서 늪지의 식생을 교체하고 수면 가까이에 물안개와 부엽식물을 배치한다.
+const string Area="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/Swamp/";
+const string Folder=Area+"Vegetation/";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=GameObject.Find("RiverBasin 갈대물 늪");
+if(!root||scene.name!="RiverBasin4km"||scene.isDirty||EditorApplication.isPlaying||root.transform.Find("버드나무 늪지"))throw new InvalidOperationException("저장된 초도 늪지 배치를 확인하세요.");
+var terrain=Terrain.activeTerrains.Single(t=>t.name=="Terrain_1_1");
+var data=terrain.terrainData;
+Func<float,float,float> floor=(x,z)=>terrain.SampleHeight(new Vector3(x,0,z))+terrain.transform.position.y;
+var rng=new System.Random(32861);
+Func<float,float,float> range=(a,b)=>Mathf.Lerp(a,b,(float)rng.NextDouble());
+var palette=new Dictionary<string,Material>();
+Func<GameObject,Renderer[]> finishModel=model=>
+{
+    var renderers=model.GetComponentsInChildren<Renderer>(true);
+    foreach(var renderer in renderers)
+    {
+        var materials=renderer.sharedMaterials;
+        for(int i=0;i<materials.Length;i++)
+        {
+            var src=materials[i];
+            Material mat;
+            if(!palette.TryGetValue(src.name,out mat))
+            {
+                string path=Folder+src.name+".mat";
+                mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+                if(!mat)
+                {
+                    mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                    mat.name=src.name;
+                    mat.color=src.HasProperty("_BaseColor")?src.GetColor("_BaseColor"):src.color;
+                    if(src.mainTexture)mat.mainTexture=src.mainTexture;
+                    mat.SetFloat("_Cull",0f);mat.SetFloat("_Smoothness",.13f);
+                    mat.enableInstancing=true;
+                    AssetDatabase.CreateAsset(mat,path);
+                }
+                palette[src.name]=mat;
+            }
+            materials[i]=mat;
+        }
+        renderer.sharedMaterials=materials;
+    }
+    return renderers;
+};
+Func<string,GameObject> species=name=>
+{
+    var holder=new GameObject(name+" 식생");
+    try
+    {
+        var levels=new List<LOD>();
+        foreach(string suffix in new[]{"","_LOD1"})
+        {
+            var source=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+name+suffix+".fbx");
+            if(!source)throw new InvalidOperationException("모델 없음 "+name+suffix);
+            var model=(GameObject)PrefabUtility.InstantiatePrefab(source,holder.transform);
+            var renderers=finishModel(model);
+            foreach(var r in renderers)PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+            levels.Add(new LOD(suffix.Length==0?.12f:.009f,renderers));
+        }
+        var lod=holder.AddComponent<LODGroup>();lod.SetLODs(levels.ToArray());lod.RecalculateBounds();
+        return PrefabUtility.SaveAsPrefabAsset(holder,Folder+name+".prefab");
+    }
+    finally{UnityEngine.Object.DestroyImmediate(holder);}
+};
+var willowsGreen=Enumerable.Range(1,5).Select(i=>AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ExternalAssets/Environment/Idyllic Fantasy Nature/Prefabs/WillowTree_0"+i+"_Green.prefab")).ToArray();
+if(willowsGreen.Any(t=>!t))throw new InvalidOperationException("녹색 버드나무 프리팹 없음");
+var reed=species("SM_SwampReedBed");
+var lilies=Enumerable.Range(1,3).Select(i=>AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ExternalAssets/Environment/Idyllic Fantasy Nature/Prefabs/LilyPads_0"+i+".prefab")).ToArray();
+if(lilies.Any(l=>!l))throw new InvalidOperationException("수련 프리팹 없음");
+var parent=new GameObject("버드나무 늪지");parent.transform.SetParent(root.transform,false);
+Func<GameObject,Vector3,float,float,GameObject> place=(asset,p,yaw,scale)=>
+{
+    var go=(GameObject)PrefabUtility.InstantiatePrefab(asset,parent.transform);
+    go.transform.SetPositionAndRotation(p,Quaternion.Euler(0,yaw,0));go.transform.localScale*=scale;
+    return go;
+};
+var paths=root.transform.Find("목책길과 징검돌").Cast<Transform>().Where(t=>t.name.Contains("SteppingStone")||t.name.Contains("Boardwalk")).Select(t=>new Vector2(t.position.x,t.position.z)).ToArray();
+var planted=new List<Vector2>();
+int willows=0,reeds=0,pads=0;
+foreach(string groupName in new[]{"갈대와 수변 식생","수변 군락"})
+{
+    var group=root.transform.Find(groupName);
+    foreach(Transform plant in group)
+    {
+        var p=plant.position;var xy=new Vector2(p.x,p.z);
+        bool tree=plant.name.Contains("Osmanthus")&&!plant.name.Contains("Bush");
+        if(tree)
+        {
+            if(planted.Any(q=>(q-xy).sqrMagnitude<12f))continue;
+            place(willowsGreen[willows%willowsGreen.Length],new Vector3(p.x,floor(p.x,p.z)-.12f,p.z),range(0,360),range(.9f,1.23f));
+            planted.Add(xy);willows++;
+        }
+        else if((plant.name.Contains("Cattail")||plant.name.Contains("Reeds")||plant.name.Contains("Bush"))&&rng.NextDouble()<.67)
+        {
+            if(paths.Any(q=>(q-xy).sqrMagnitude<6f))continue;
+            place(reed,new Vector3(p.x,floor(p.x,p.z)-.03f,p.z),range(0,360),range(.64f,1.28f));reeds++;
+        }
+    }
+    group.gameObject.SetActive(false);
+}
+foreach(var centre in new[]{new Vector2(554,965),new Vector2(573,953),new Vector2(586,961),new Vector2(563,917),new Vector2(584,905),new Vector2(541,897),new Vector2(595,976),new Vector2(604,934),new Vector2(569,890)})
+{
+    for(int i=0;i<15;i++){
+        float x=centre.x+range(-6.8f,6.8f),z=centre.y+range(-3.1f,3.1f),y=floor(x,z);
+        if(y>=14.95f||y<13.4f||paths.Any(p=>(p-new Vector2(x,z)).sqrMagnitude<4f))continue;
+        var p3=new Vector3(x,15.053f+range(0,.012f),z);
+        place(lilies[rng.Next(lilies.Length)],p3,range(0,360),range(.5f,.98f));pads++;
+    }
+}
+var mat=AssetDatabase.LoadAssetAtPath<Material>(Folder+"Swamp_Lily.mat");
+if(!mat){
+    var original=lilies[0].GetComponentInChildren<Renderer>().sharedMaterial;
+    mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));mat.name="Swamp_Lily";
+    mat.SetTexture("_BaseMap",original.GetTexture("_Texture"));mat.SetColor("_BaseColor",new Color(.34f,.42f,.22f));
+    mat.SetFloat("_Cull",0f);mat.SetFloat("_Smoothness",.29f);mat.SetFloat("_AlphaClip",1);mat.SetFloat("_Cutoff",.25f);mat.EnableKeyword("_ALPHATEST_ON");mat.enableInstancing=true;
+    AssetDatabase.CreateAsset(mat,Folder+"Swamp_Lily.mat");
+}
+foreach(Transform obj in parent.transform){
+    if(!obj.name.StartsWith("LilyPads"))continue;
+    foreach(var r in obj.GetComponentsInChildren<Renderer>(true)){
+        r.sharedMaterial=mat;r.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+    }
+}
+var fallen=AssetDatabase.LoadAssetAtPath<GameObject>(Folder+"SM_SwampDeadfall.fbx");
+foreach(var v in new[]{new Vector3(558,35,960),new Vector3(568,118,920),new Vector3(592,158,969),new Vector3(580,84,898)})
+{
+    var go=place(fallen,new Vector3(v.x,floor(v.x,v.z)-.09f,v.z),v.y,range(.84f,1.18f));
+    foreach(var r in finishModel(go))PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+}
+foreach(var p in new[]{new Vector3(562,15.4f,953),new Vector3(577,15.42f,911),new Vector3(601,15.46f,964)})
+{
+    var go=new GameObject("수면 물안개");go.transform.SetParent(parent.transform,false);go.transform.position=p;go.transform.localScale=new Vector3(19,1.25f,12);
+    var fog=go.AddComponent<UPlayGround.Gameplay.World.ToonFog.ToonFogLocalVolume>();
+    fog.shape=UPlayGround.Gameplay.World.ToonFog.ToonFogShape.Sphere;fog.density=.029f;fog.edgeFeather01=.45f;fog.noiseAmount=.35f;fog.useRegionTint=false;fog.tint=new Color(.49f,.56f,.45f);fog.maxVisibleDistance=140;
+}
+// 지면이 물에 잠기는 구간과 나무 아래에만 습윤 토양과 풀빛을 섞는다.
+var alpha=data.GetAlphamaps(0,83,31,44);
+for(int j=0;j<44;j++)for(int i=0;i<31;i++)
+{
+    float x=512+i*512f/(data.alphamapWidth-1),z=512+(83+j)*512f/(data.alphamapHeight-1);
+    float influence=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(.73f,1f,new Vector2((x-568)/53f,(z-934)/80f).magnitude));
+    float y=floor(x,z);
+    float n=Mathf.PerlinNoise(x*.087f,z*.067f);
+    float mix=influence*Mathf.Lerp(.29f,.65f,n);
+    for(int l=0;l<data.alphamapLayers;l++)alpha[j,i,l]*=1-mix;
+    float grass=Mathf.InverseLerp(14.85f,16.5f,y)*(.2f+.62f*n);
+    alpha[j,i,0]+=mix*grass;alpha[j,i,1]+=mix*(1-grass);
+}
+data.SetAlphamaps(0,83,alpha);EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);
+var surfacePrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Environment/RiverBasinWorld/PF_ReedMarshSurface.prefab");
+var surface=(GameObject)PrefabUtility.InstantiatePrefab(surfacePrefab,root.transform);
+surface.transform.localPosition=new Vector3(568,15.044f,934);
+PrefabUtility.RecordPrefabInstancePropertyModifications(surface.transform);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("씬 저장 실패");
+return "버드나무 "+willows+" / 부들·갈대 "+reeds+" / 수련 "+pads+" / 물안개 3";

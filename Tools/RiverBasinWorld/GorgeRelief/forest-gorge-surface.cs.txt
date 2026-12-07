@@ -1,0 +1,86 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+if (scene.name != "RiverBasin4km" || EditorApplication.isPlayingOrWillChangePlaymode ||
+    EditorApplication.isCompiling || EditorApplication.isUpdating)
+    throw new InvalidOperationException("RiverBasin4km Edit Mode가 필요합니다.");
+var aliases = new[] { "Terrain_3_2", "Terrain_3_3" };
+var tiles = Terrain.activeTerrains.Where(t => t.gameObject.scene == scene).ToDictionary(t => t.name);
+var route = System.IO.File.ReadAllLines("Tools/RiverBasinWorld/GorgeRelief/natural-corridor-b3.csv")
+    .Skip(2).Take(4).Select(line => line.Split(','))
+    .Select(parts => new Vector2(int.Parse(parts[0]), int.Parse(parts[1]))).ToArray();
+Func<Vector2, float> ground = p =>
+{
+    var t = tiles["Terrain_" + ((int)p.x / 512) + "_" + ((int)p.y / 512)];
+    return t.SampleHeight(new Vector3(p.x, 0, p.y)) + t.transform.position.y;
+};
+var edits = new List<Tuple<TerrainData, float[,,], float[,,]>>();
+int painted = 0;
+foreach (string name in aliases)
+{
+    var tile = tiles[name];
+    var data = tile.terrainData;
+    if (AssetDatabase.GetAssetPath(data) != world + "/Authoring/ForestGorge/" + name + "_ForestGorge.asset")
+        throw new InvalidOperationException("숲 협곡 지형 복제본만 도색할 수 있습니다.");
+    var original = AssetDatabase.LoadAssetAtPath<TerrainData>(world + "/Production/Terrain/" + name + "_MarkedFields.asset");
+    if (original == null || original.alphamapResolution != data.alphamapResolution)
+        throw new InvalidOperationException("도색 기준 지형을 확인하세요.");
+    int width = data.alphamapWidth, height = data.alphamapHeight;
+    int rock = Array.FindIndex(data.terrainLayers, layer => layer != null && layer.name == "WeatheredRock");
+    if (rock < 0)
+        throw new InvalidOperationException("풍화암 TerrainLayer가 없습니다.");
+    var current = data.GetAlphamaps(0, 0, width, height);
+    var weights = (float[,,])current.Clone();
+    var basis = original.GetAlphamaps(0, 0, width, height);
+    var o = tile.transform.position;
+    for (int z = 0; z < height; z++)
+    for (int x = 0; x < width; x++)
+    {
+        var p = new Vector2(o.x + x * data.size.x / (width - 1), o.z + z * data.size.z / (height - 1));
+        float distance = float.PositiveInfinity;
+        for (int i = 1; i < route.Length; i++)
+        {
+            var v = route[i] - route[i - 1];
+            var closest = route[i - 1] + v * Mathf.Clamp01(Vector2.Dot(p - route[i - 1], v) / v.sqrMagnitude);
+            distance = Mathf.Min(distance, Vector2.Distance(closest, p));
+        }
+        if (distance <= 8.5f || distance >= 25)
+            continue;
+        float ends = Mathf.Min(Vector2.Distance(p, route[0]), Vector2.Distance(p, route.Last()));
+        float taper = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(22, 40, ends));
+        float dx = (ground(p + Vector2.right) - ground(p - Vector2.right)) * .5f;
+        float dz = (ground(p + Vector2.up) - ground(p - Vector2.up)) * .5f;
+        float incline = Mathf.Sqrt(dx * dx + dz * dz);
+        float slope = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.36f, 1.3f, incline));
+        float mottling = .53f + .42f * Mathf.PerlinNoise(p.x * .141f, p.y * .153f);
+        float blend = taper * slope * mottling * (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(16, 25, distance)));
+        if (blend < .02f)
+            continue;
+        for (int layer = 0; layer < data.alphamapLayers; layer++)
+            weights[z, x, layer] = basis[z, x, layer] * (1 - blend);
+        weights[z, x, rock] += blend;
+        painted++;
+    }
+    edits.Add(Tuple.Create(data, current, weights));
+}
+if (painted == 0)
+    throw new InvalidOperationException("조형한 암벽 표면을 찾지 못했습니다.");
+try
+{
+    foreach (var edit in edits)
+    {
+        var data = edit.Item1;
+        data.SetAlphamaps(0, 0, edit.Item3);
+        EditorUtility.SetDirty(data);
+        AssetDatabase.SaveAssetIfDirty(data);
+    }
+}
+catch
+{
+    foreach (var edit in edits)
+    {
+        edit.Item1.SetAlphamaps(0, 0, edit.Item2);
+        AssetDatabase.SaveAssetIfDirty(edit.Item1);
+    }
+    throw;
+}
+return new { painted, tiles = edits.Count };

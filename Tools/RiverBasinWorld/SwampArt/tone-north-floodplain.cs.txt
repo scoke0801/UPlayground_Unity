@@ -1,0 +1,61 @@
+// 북부 범람원 인스턴스에서만 수관과 갈대의 모든 LOD를 바꾼다.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root = scene.GetRootGameObjects().SingleOrDefault(o => o.name == "RiverBasin 북부 범람원");
+if (!root || scene.name != "RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("저장된 북부 범람원 편집 씬을 열어 주세요.");
+const string vegetation = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/Swamp/Vegetation/";
+const string willow = "Assets/ExternalAssets/Environment/Idyllic Fantasy Nature/Materials/Trees/Willow_Branch_Green.mat";
+var colors = new Dictionary<string,Color> {
+    {willow, new Color(.28f,.39f,.28f)},
+    {vegetation+"Reed_Rush.mat", new Color(.25f,.34f,.28f)},
+    {vegetation+"Reed_Sage.mat", new Color(.34f,.42f,.31f)},
+    {vegetation+"Reed_Straw.mat", new Color(.49f,.46f,.32f)}
+};
+var remap = new Dictionary<Material,Material>();
+foreach (var pair in colors) {
+    var source = AssetDatabase.LoadAssetAtPath<Material>(pair.Key);
+    if (!source) throw new InvalidOperationException("원본 재질 누락 " + pair.Key);
+    string path = vegetation+"NorthFloodplain_"+source.name+".mat";
+    var local = AssetDatabase.LoadAssetAtPath<Material>(path);
+    if (!local) {
+        local = new Material(source);
+        AssetDatabase.CreateAsset(local,path);
+    }
+    if (pair.Key == willow) {
+        local.shader = Shader.Find("Universal Render Pipeline/Lit");
+        local.SetTexture("_BaseMap", source.GetTexture("_Texture"));
+        local.SetFloat("_AlphaClip", 1f);
+        local.EnableKeyword("_ALPHATEST_ON");
+        local.SetFloat("_Cutoff", .50f);
+        local.SetFloat("_Cull", 0f);
+        local.SetFloat("_Smoothness", .08f);
+        local.SetFloat("_SpecularHighlights", 0f);
+        local.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+        local.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest;
+        local.SetOverrideTag("RenderType", "TransparentCutout");
+    }
+    local.SetColor("_BaseColor",pair.Value);
+    EditorUtility.SetDirty(local);
+    AssetDatabase.SaveAssetIfDirty(local);
+    remap.Add(source,local);
+}
+int slots = 0;
+foreach (var renderer in root.GetComponentsInChildren<Renderer>(true)) {
+    var mats = renderer.sharedMaterials;
+    bool changed = false;
+    for (int i=0; i<mats.Length; i++) {
+        Material local;
+        if (!mats[i] || !remap.TryGetValue(mats[i],out local)) continue;
+        mats[i] = local;
+        changed = true;
+        slots++;
+    }
+    if (!changed) continue;
+    renderer.sharedMaterials = mats;
+    PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
+}
+if (slots > 0) {
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException("범람원 씬 저장 실패");
+}
+return "북부 범람원 식생 재질 교체 슬롯 "+slots;

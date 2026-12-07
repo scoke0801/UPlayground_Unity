@@ -1,0 +1,178 @@
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+if (scene.path != world + "/Preview/RiverBasin4km.unity" || scene.isDirty ||
+    EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
+    throw new InvalidOperationException("저장된 RiverBasin4km Edit Mode가 필요합니다.");
+var root = scene.GetRootGameObjects().Single(g => g.name == "B3 협곡").transform;
+if (root.Find("호수 마을 숲 협곡") != null ||
+    Terrain.activeTerrains.Count(t => t.gameObject.scene == scene &&
+        AssetDatabase.GetAssetPath(t.terrainData).StartsWith(world + "/Authoring/ForestGorge/", StringComparison.Ordinal)) != 2)
+    throw new InvalidOperationException("숲 협곡 지형 적용 여부를 확인하세요.");
+
+const string pack = "Assets/ExternalAssets/Environment/PolyartStudio/DreamscapeEastLands/Prefabs/";
+Func<string, GameObject> prefab = p =>
+{
+    var asset = AssetDatabase.LoadAssetAtPath<GameObject>(pack + p + ".prefab");
+    if (asset == null)
+        throw new InvalidOperationException("프리팹 경로를 확인하세요: " + p);
+    return asset;
+};
+var cliffs = Enumerable.Range(1, 3).Select(i => prefab("Stones/Cliffs/PF_EastLands_Cliff_0" + i)).ToArray();
+var trees = Enumerable.Range(1, 3).Select(i => prefab("Foliage/Trees/Osmanthus/PF_EastLands_Osmanthus_0" + i)).ToArray();
+var flowers = Enumerable.Range(1, 3).Select(i => prefab("Foliage/Plants/PF_EastLands_FlowerGroup_0" + i)).ToArray();
+var bush = prefab("Foliage/Trees/Osmanthus/PF_EastLands_Osmanthus_Bush_02");
+var tiles = Terrain.activeTerrains.Where(t => t.gameObject.scene == scene).ToDictionary(t => t.name);
+Func<Vector2, float> ground = p =>
+{
+    var tile = tiles["Terrain_" + ((int)p.x / 512) + "_" + ((int)p.y / 512)];
+    return tile.SampleHeight(new Vector3(p.x, 0, p.y)) + tile.transform.position.y;
+};
+var path = System.IO.File.ReadAllLines("Tools/RiverBasinWorld/GorgeRelief/natural-corridor-b3.csv").Skip(2).Take(4)
+    .Select(line => line.Split(',')).Select(a => new Vector2(int.Parse(a[0]), int.Parse(a[1]))).ToArray();
+var stations = new float[path.Length];
+for (int i = 1; i < path.Length; i++)
+    stations[i] = stations[i - 1] + Vector2.Distance(path[i - 1], path[i]);
+Func<float, Vector2> at = s =>
+{
+    for (int i = 1; i < path.Length; i++)
+        if (s <= stations[i])
+            return Vector2.Lerp(path[i - 1], path[i], Mathf.InverseLerp(stations[i - 1], stations[i], s));
+    return path.Last();
+};
+Func<float, float, Vector2> spot = (s, q) =>
+{
+    var direction = (at(s + 2) - at(s - 2)).normalized;
+    return at(s) + new Vector2(direction.y, -direction.x) * q;
+};
+Func<Vector2, float> distance = p => Enumerable.Range(1, path.Length - 1).Min(i =>
+{
+    var a = path[i - 1];
+    var d = path[i] - a;
+    return Vector2.Distance(a + d * Mathf.Clamp01(Vector2.Dot(p - a, d) / d.sqrMagnitude), p);
+});
+Func<GameObject, Bounds> bounds = g =>
+{
+    var lod = g.GetComponentInChildren<LODGroup>();
+    var renderers = lod != null ? lod.GetLODs()[0].renderers : g.GetComponentsInChildren<Renderer>();
+    var b = renderers[0].bounds;
+    foreach (var r in renderers)
+        b.Encapsulate(r.bounds);
+    return b;
+};
+
+var backup = System.IO.File.ReadAllText("output/RiverBasinWorld/ForestGorge/active-backup.txt");
+var contacts = System.IO.File.ReadAllLines(backup + "/prefab-contact.txt").Select(line => line.Split(' ')).ToArray();
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("호수 마을 숲 협곡 환경 배치");
+int moved = 0;
+var placed = new List<GameObject>();
+var rockColliders = new List<Collider>();
+try
+{
+    foreach (var contact in contacts)
+    {
+        GlobalObjectId objectId;
+        if (!GlobalObjectId.TryParse(contact[0], out objectId))
+            throw new InvalidOperationException("접지 기준의 오브젝트 ID를 확인하세요.");
+        var obj = GlobalObjectId.GlobalObjectIdentifierToObjectSlow(objectId) as GameObject;
+        if (obj == null || obj.scene != scene)
+            throw new InvalidOperationException("접지 기준을 현재 씬에서 다시 수집하세요.");
+        var p = obj.transform.position;
+        var invariant = System.Globalization.CultureInfo.InvariantCulture;
+        float groundBefore = float.Parse(contact[1], invariant);
+        float pivotBefore = float.Parse(contact[2], invariant);
+        float delta = pivotBefore + ground(new Vector2(p.x, p.z)) - groundBefore - p.y;
+        if (Mathf.Abs(delta) < .05f)
+            continue;
+        Undo.RecordObject(obj.transform, "협곡 사면에 접지");
+        obj.transform.position = p + Vector3.up * delta;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(obj.transform);
+        moved++;
+    }
+    var parent = new GameObject("호수 마을 숲 협곡");
+    Undo.RegisterCreatedObjectUndo(parent, "숲 협곡 배치");
+    parent.transform.SetParent(root, false);
+    Func<GameObject, Vector2, float, GameObject> spawn = (asset, p, y) =>
+    {
+        var g = (GameObject)PrefabUtility.InstantiatePrefab(asset, parent.transform);
+        g.transform.SetPositionAndRotation(new Vector3(p.x, y, p.y), Quaternion.identity);
+        placed.Add(g);
+        return g;
+    };
+    var faces = new[]
+    {
+        new Vector4(31,-12.4f,16,4.2f), new Vector4(45,12.7f,18,5.2f),
+        new Vector4(51,-12.6f,20,5.9f), new Vector4(67,12.7f,20,5.9f),
+        new Vector4(76,-12.9f,25,6.4f), new Vector4(89,12.6f,18,4.9f),
+        new Vector4(108,-12.1f,21,5.1f), new Vector4(114,13.7f,24,5.2f),
+        new Vector4(129,-12.6f,20,5.2f), new Vector4(141,13.1f,20,5.6f),
+        new Vector4(151,-12.3f,16,4.5f), new Vector4(164,13.5f,18,5.8f)
+    };
+    for (int i = 0; i < faces.Length; i++)
+    {
+        var face = faces[i];
+        var p = spot(face.x, face.y);
+        var direction = (at(face.x + 5) - at(face.x - 5)).normalized;
+        float toe = ground(spot(face.x, Mathf.Sign(face.y) * 7.5f));
+        float crest = ground(spot(face.x, face.y + Mathf.Sign(face.y) * 4.6f));
+        var g = spawn(cliffs[i % cliffs.Length], p, toe);
+        var b = bounds(g);
+        g.transform.localScale = Vector3.Scale(g.transform.localScale,
+            new Vector3(face.w / b.size.x, Mathf.Max(5, crest - toe + 2.5f) / b.size.y, face.z / b.size.z));
+        g.transform.rotation = Quaternion.Euler(i % 2 == 0 ? -4 : 3, Mathf.Atan2(direction.x, direction.y) * Mathf.Rad2Deg + (face.y < 0 ? 180 : 0), i % 3 * 3 - 3);
+        b = bounds(g);
+        g.transform.position += new Vector3(p.x - b.center.x, toe - .9f - b.min.y, p.y - b.center.z);
+        g.name = "PF_EastLands_Cliff_숲협곡_" + (i + 1).ToString("00");
+        foreach (var collider in g.GetComponentsInChildren<Collider>())
+        {
+            var center = collider.bounds.center;
+            if (distance(new Vector2(center.x, center.z)) < 8)
+                throw new InvalidOperationException("암벽 콜라이더 중앙이 통행 여유 공간에 들어왔습니다.");
+            rockColliders.Add(collider);
+        }
+    }
+    var crowns = new[] { new Vector2(29,16), new Vector2(43,-17), new Vector2(61,16.4f),
+        new Vector2(73,-16), new Vector2(87,17.5f), new Vector2(103,-17),
+        new Vector2(117,16.8f), new Vector2(129,-16.5f), new Vector2(151,16), new Vector2(174,-17) };
+    for (int i = 0; i < crowns.Length; i++)
+    {
+        var crown = crowns[i];
+        var p = spot(crown.x, crown.y);
+        var g = spawn(trees[i % trees.Length], p, ground(p) - .25f);
+        g.transform.rotation = Quaternion.Euler(0, i * 111, Mathf.Sign(crown.y) * (i % 3 == 0 ? 8 : 3));
+        g.transform.localScale *= .94f + (i % 4) * .14f;
+    }
+    for (int i = 0; i < 27; i++)
+    {
+        float s = 19 + 6 * i + 2 * Mathf.Sin(i * 1.7f);
+        float q = (i % 2 == 0 ? 1 : -1) * (7.8f + (i % 3) * .6f);
+        var p = spot(s, q);
+        var g = spawn(i % 5 == 0 ? bush : flowers[i % flowers.Length], p, ground(p) - .04f);
+        g.transform.rotation = Quaternion.Euler(0, i * 93, 0);
+        g.transform.localScale *= .69f + (i % 4) * .18f;
+    }
+    Physics.SyncTransforms();
+    var rocks = new HashSet<Collider>(rockColliders);
+    int clear = 0;
+    for (int s = 1; s < stations.Last(); s++)
+    foreach (int q in new[] { -5, 0, 5 })
+    {
+        var p = spot(s, q);
+        var foot = new Vector3(p.x, ground(p), p.y);
+        var hits = Physics.OverlapCapsule(foot + Vector3.up * .45f, foot + Vector3.up * 2.85f, .36f);
+        if (hits.Any(rocks.Contains))
+            throw new InvalidOperationException("협곡 암반이 통행 여유 공간과 겹칩니다.");
+        clear++;
+    }
+    Undo.CollapseUndoOperations(group);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
+        throw new InvalidOperationException("숲 협곡 씬을 저장하지 못했습니다.");
+    return new { moved, placements = placed.Count, cliffs = rockColliders.Count, clear };
+}
+catch
+{
+    Undo.RevertAllDownToGroup(group);
+    throw;
+}

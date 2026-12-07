@@ -1,0 +1,282 @@
+// RiverBasin4km 서안의 지형 및 배치 저작. Unity MCP execute_code에서 사용한다.
+const string Mode = "MODE_TOKEN";
+const string World = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/";
+const string Art = World+"Production/RegionArt/Swamp/";
+const string Env = "Assets/03.Prefabs/Environment/RiverBasinWorld/VisualR1/";
+const string Village = "Assets/08.Models/LakeVillage/Materials/";
+const string RootName = "RiverBasin 갈대물 늪";
+const float Water = 15.04f;
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != World+"Preview/RiverBasin4km.unity" || scene.isDirty || EditorApplication.isPlaying)
+    throw new InvalidOperationException("저장된 RiverBasin4km 편집 씬에서 실행해야 합니다.");
+var terrain = Terrain.activeTerrains.Single(t => t.name == "Terrain_1_1");
+var data = terrain.terrainData;
+var origin = terrain.transform.position;
+Func<float,float,float> ground = (x,z) => terrain.SampleHeight(new Vector3(x,0,z))+origin.y;
+Func<float,float,float,Vector3> point = (x,z,y) => new Vector3(x,y,z);
+
+var approach = new[] {point(568,1022,16.2f),point(560,1008,16.5f),point(553,989,16.45f),point(554,982,16.15f)};
+var board = new[] {point(554,982,16.15f),point(562,987,16.25f),point(584,987,16.25f),point(596,981,16.2f),point(607,968,16.25f),point(605,950,16.5f),point(593,939,16.45f)};
+var ford = new[] {point(556,976,14.75f),point(569,968,14.75f),point(579,954,14.75f),point(585,944,14.75f)};
+var ridge = new[] {point(593,939,16.45f),point(606,925,16.5f),point(608,910,16.45f),point(598,898,16.35f),point(585,889,16.5f),point(568,879,16.9f),point(557,874,17.25f)};
+var backFord = new[] {point(585,926,14.75f),point(581,916,14.75f),point(574,906,14.75f),point(565,897,14.75f),point(557,886,14.75f)};
+var retreat = new[] {point(549,871,17.45f),point(536,875,17.8f),point(528,890,18.3f),point(529,912,18.55f),point(532,937,18.2f),point(529,960,17.8f),point(535,980,17.35f),point(542,994,17.1f),point(560,1008,16.5f)};
+
+Func<Vector3[],float,float,Vector2> closest = (path,x,z) =>
+{
+    var hit = new Vector2(float.MaxValue,0f);
+    var p = new Vector2(x,z);
+    for(int i=1;i<path.Length;i++)
+    {
+        var a = new Vector2(path[i-1].x,path[i-1].z);
+        var v = new Vector2(path[i].x,path[i].z)-a;
+        float f = Mathf.Clamp01(Vector2.Dot(p-a,v)/v.sqrMagnitude);
+        float d = Vector2.Distance(p,a+v*f);
+        if(d<hit.x) hit=new Vector2(d,Mathf.Lerp(path[i-1].y,path[i].y,f));
+    }
+    return hit;
+};
+Func<float,float,float,float> fade = (d,inner,outer) => 1f-Mathf.SmoothStep(0f,1f,Mathf.InverseLerp(inner,outer,d));
+
+if (Mode == "verify")
+{
+    var rootForTest=GameObject.Find(RootName);
+    if(rootForTest==null) throw new InvalidOperationException("저장 배치가 없습니다.");
+    Physics.SyncTransforms();
+    var notes=new System.Text.StringBuilder();
+    foreach(var entry in new[]{new {label="입구",path=approach},new {label="목책",path=board},new {label="징검",path=ford},new {label="석축",path=ridge},new {label="여울",path=backFord},new {label="복귀",path=retreat}})
+    {
+        int count=0, gaps=0;float minY=float.MaxValue,maxY=float.MinValue,maxSlope=0f,prev=0f;
+        foreach(var segment in Enumerable.Range(1,entry.path.Length-1))
+        {
+            var a=entry.path[segment-1];var b=entry.path[segment];
+            int steps=Mathf.CeilToInt(Vector3.Distance(a,b));
+            for(int i=0;i<=steps;i++)
+            {
+                var p=Vector3.Lerp(a,b,(float)i/steps);
+                if(!Physics.Raycast(new Vector3(p.x,25f,p.z),Vector3.down,out var hit,18f,~0,QueryTriggerInteraction.Ignore)){gaps++;continue;}
+                float h=hit.point.y;
+                if(count>0&&i>0)maxSlope=Mathf.Max(maxSlope,Mathf.Abs(h-prev));
+                minY=Mathf.Min(minY,h);maxY=Mathf.Max(maxY,h);prev=h;count++;
+            }
+        }
+        notes.AppendLine(entry.label+" "+count+"표본 누락 "+gaps+" 높이 "+minY.ToString("F2")+"~"+maxY.ToString("F2")+" 최대 인접 단차 "+maxSlope.ToString("F2"));
+    }
+    float water;
+    foreach(var p in new[]{new Vector3(575,14.82f,960),new Vector3(578,14.82f,912),new Vector3(642,6,906)})
+        notes.AppendLine(p+" 물="+UPlayGround.Components.FootstepWaterSurface.TryGetSurfaceHeight(p,out water)+" Y="+water);
+    return notes+"루트 자식 "+rootForTest.transform.childCount+" 렌더러 "+rootForTest.GetComponentsInChildren<Renderer>(true).Length;
+}
+
+if (Mode != "apply" || GameObject.Find(RootName)!=null)
+    throw new InvalidOperationException("배치 적용 모드 또는 루트 중복을 확인하세요.");
+
+var sluiceAsset=AssetDatabase.LoadAssetAtPath<GameObject>(Art+"SM_SwampSluice.fbx");
+var hutAsset=AssetDatabase.LoadAssetAtPath<GameObject>(Art+"SM_SwampWatchHut.fbx");
+var stone=AssetDatabase.LoadAssetAtPath<Material>(Village+"Foundation_Stone.mat");
+var wood=AssetDatabase.LoadAssetAtPath<Material>(Village+"Trim_Wood.mat");
+var wall=AssetDatabase.LoadAssetAtPath<Material>(Village+"Wall_Wood.mat");
+var roof=AssetDatabase.LoadAssetAtPath<Material>(Village+"Roof_Shingle.mat");
+var reeds=new[] {"Reeds_01_Green_28","Reeds_02_Green_29","Reeds_03_Green_30"}
+    .Select(n=>AssetDatabase.LoadAssetAtPath<GameObject>(Env+n+".prefab")).ToArray();
+var rocks=new[]{"PF_EastLands_RiverRock_01_Gold_17","PF_EastLands_RiverRock_02_Gold_16","PF_EastLands_RiverRock_03_Gold_14","PF_EastLands_RiverRock_04_Gold_15"}
+    .Select(n=>AssetDatabase.LoadAssetAtPath<GameObject>(Env+n+".prefab")).ToArray();
+var trees=new[]{"PF_EastLands_Osmanthus_01_Green_8","PF_EastLands_Osmanthus_02_Green_13"}
+    .Select(n=>AssetDatabase.LoadAssetAtPath<GameObject>(Env+n+".prefab")).ToArray();
+if(!sluiceAsset||!hutAsset||!stone||!wood||!wall||!roof||reeds.Any(a=>!a)||rocks.Any(a=>!a)||trees.Any(a=>!a))
+    throw new InvalidOperationException("FBX 또는 기존 환경 재질·프리팹이 누락되었습니다.");
+var chestSource=AssetDatabase.LoadAssetAtPath<GameObject>(World+"Production/RegionArt/RiverBasinStoneMaze.prefab")
+    .GetComponentInChildren<UPlayGround.Gameplay.Encounter.DungeonTreasureChest>(true);
+if(!chestSource) throw new InvalidOperationException("재사용할 상자 구조를 찾지 못했습니다.");
+
+int firstX=1,firstZ=812-(int)origin.z,width=151,height=211;
+var heights=data.GetHeights(firstX,firstZ,width,height);
+var dryProfiles=new[]{approach,board,ridge,retreat};
+var shelfCore=new Vector2(572,931);
+var skipDeck=new Vector2(573,987);
+for(int j=0;j<height;j++) for(int i=0;i<width;i++)
+{
+    float x=origin.x+firstX+i,z=origin.z+firstZ+j;
+    var p=new Vector2(x,z);
+    float y=heights[j,i]*data.size.y+origin.y;
+    float t=Vector2.Distance(new Vector2((x-shelfCore.x)*1.38f,(z-shelfCore.y)*.73f),Vector2.zero);
+    float rag=(Mathf.PerlinNoise(x*.048f,z*.048f)-.5f)*7f;
+    float shelf=14.35f+(Mathf.PerlinNoise(x*.072f,z*.072f)-.5f)*.36f;
+    float shaped=Mathf.Lerp(y,Mathf.Max(y,shelf),fade(t+rag,47,71));
+    foreach(var route in dryProfiles)
+    {
+        var d=closest(route,x,z);
+        if(route==board&&Mathf.Abs(p.x-skipDeck.x)<10&&Mathf.Abs(p.y-skipDeck.y)<5)continue;
+        shaped=Mathf.Lerp(shaped,d.y,fade(d.x,2.4f,15f));
+    }
+    float sluicePad=fade(Vector2.Distance(p,new Vector2(591,935)),5,15);
+    float hutPad=fade(Vector2.Distance(p,new Vector2(553,872)),5,15);
+    shaped=Mathf.Lerp(shaped,16.45f,sluicePad);
+    shaped=Mathf.Lerp(shaped,17.25f,hutPad);
+    foreach(var route in new[]{ford,backFord})
+    {
+        var d=closest(route,x,z);
+        shaped=Mathf.Lerp(shaped,14.75f,fade(d.x,1.9f,7.5f));
+    }
+    float edge=Mathf.SmoothStep(0,1,Mathf.Min(Mathf.Min(i,width-1-i),Mathf.Min(j,height-1-j))/11f);
+    heights[j,i]=(Mathf.Lerp(y,shaped,edge)-origin.y)/data.size.y;
+}
+
+// 원래 저작 씬, 지형 및 카메라 규칙의 파일 사본은 실행 전에 보존한다.
+var ruleAsset=AssetDatabase.LoadMainAssetAtPath("Assets/10.Datas/Camera/CameraOccluderNameRules.asset");
+var rules=new SerializedObject(ruleAsset);
+var list=rules.FindProperty("_rules");
+int group=Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("갈대물 늪 배치");
+Undo.RegisterCompleteObjectUndo(data,"갈대물 늪 지형");
+Undo.RegisterCompleteObjectUndo(ruleAsset,"갈대물 늪 카메라 규칙");
+GameObject root=null;
+try
+{
+    data.SetHeights(firstX,firstZ,heights);
+    terrain.Flush();
+    int ax=0,az=83,aw=40,ah=45;
+    var alpha=data.GetAlphamaps(ax,az,aw,ah);
+    for(int j=0;j<ah;j++) for(int i=0;i<aw;i++)
+    {
+        float x=origin.x+(ax+i)*data.size.x/(data.alphamapWidth-1);
+        float z=origin.z+(az+j)*data.size.z/(data.alphamapHeight-1);
+        float d=dryProfiles.Select(r=>closest(r,x,z).x).Min();
+        float wet=Mathf.Max(0,Water-ground(x,z));
+        float nearRoutes=dryProfiles.Concat(new[]{ford,backFord}).Select(r=>closest(r,x,z).x).Min();
+        float amount=Mathf.Max(fade(d,1.3f,5.1f)*.73f,fade(nearRoutes,7,23)*fade(wet,.9f,2.6f)*.5f);
+        for(int layer=0;layer<data.alphamapLayers;layer++)alpha[j,i,layer]*=1f-amount;
+        alpha[j,i,5]+=amount;
+    }
+    data.SetAlphamaps(ax,az,alpha);
+    root=new GameObject(RootName);
+    Undo.RegisterCreatedObjectUndo(root,"갈대물 늪 배치");
+    Func<string,Transform> section = name => {var g=new GameObject(name);g.transform.SetParent(root.transform,false);return g.transform;};
+    var landmarks=section("수문과 관리초소");
+    var paths=section("목책길과 징검돌");
+    var foliage=section("갈대와 수변 식생");
+    var destinations=section("탐험 기준점");
+    Func<GameObject,Transform,Vector3,float,GameObject> instance = (asset,parent,p,yaw) =>
+    {
+        var g=(GameObject)PrefabUtility.InstantiatePrefab(asset,parent);
+        g.transform.SetPositionAndRotation(p,Quaternion.Euler(0,yaw,0));
+        return g;
+    };
+    Func<Transform,string,Vector3,Vector3,BoxCollider> collider = (parent,n,center,size) =>
+    {
+        var g=new GameObject(n);g.transform.SetParent(parent,false);g.transform.localPosition=center;
+        var box=g.AddComponent<BoxCollider>();box.size=size;return box;
+    };
+    var sluice=instance(sluiceAsset,landmarks,new Vector3(591,16.12f,935),-140f);
+    var hut=instance(hutAsset,landmarks,new Vector3(553,17.22f,872),30f);
+    foreach(var g in new[]{sluice,hut})
+        foreach(var r in g.GetComponentsInChildren<MeshRenderer>(true))
+            r.sharedMaterials=r.sharedMaterials.Select(m=>m.name=="Foundation_Stone"?stone:m.name=="Trim_Wood"?wood:m.name=="Wall_Wood"?wall:m.name=="Roof_Shingle"?roof:m).ToArray();
+    collider(sluice.transform,"SwampSolid_AbutmentWest",new Vector3(-3.75f,1.25f,0),new Vector3(2.05f,2.7f,2.88f));
+    collider(sluice.transform,"SwampSolid_AbutmentEast",new Vector3(3.75f,1.25f,0),new Vector3(2.05f,2.7f,2.88f));
+    collider(sluice.transform,"SwampSolid_ArchCrown",new Vector3(0,2.57f,0),new Vector3(5.6f,.58f,2.42f));
+    collider(hut.transform,"SwampSolid_HutLeft",new Vector3(-2.6f,1.12f,0),new Vector3(.22f,2.24f,3.35f));
+    collider(hut.transform,"SwampSolid_HutRight",new Vector3(2.6f,1.12f,0),new Vector3(.22f,2.24f,3.35f));
+    collider(hut.transform,"SwampSolid_HutBack",new Vector3(0,1.12f,-1.73f),new Vector3(5.3f,2.24f,.23f));
+    collider(hut.transform,"SwampRoof_Hut",new Vector3(0,2.68f,0),new Vector3(5.9f,.28f,4.0f));
+
+    var bridgePath="Assets/ExternalAssets/Environment/Fantastic Dungeon Pack/prefabs/PROPS/construction/P_PROP_woodbridge_dungeon_01.prefab";
+    var bridgeAsset=AssetDatabase.LoadAssetAtPath<GameObject>(bridgePath);
+    if(!bridgeAsset)throw new InvalidOperationException("목책길 원본을 찾지 못했습니다.");
+    for(int i=0;i<6;i++)
+    {
+        var segment=new GameObject("SwampSolid_Boardwalk_"+i);segment.transform.SetParent(paths,false);
+        segment.transform.position=new Vector3(563+i*3.72f,16.25f,987);
+        var bridge=instance(bridgeAsset,segment.transform,segment.transform.position,0f);
+        foreach(var old in bridge.GetComponentsInChildren<Collider>(true))old.enabled=false;
+        var renders=bridge.GetComponentsInChildren<Renderer>();
+        var bounds=renders[0].bounds;foreach(var r in renders)bounds.Encapsulate(r.bounds);
+        if(bounds.size.z>bounds.size.x)bridge.transform.Rotate(0,90,0);
+        bounds=renders[0].bounds;foreach(var r in renders)bounds.Encapsulate(r.bounds);
+        bridge.transform.localScale=Vector3.Scale(bridge.transform.localScale, bounds.size.x>=bounds.size.z ?
+            (Mathf.Abs(bridge.transform.forward.x)>.5f?new Vector3(2.6f/bounds.size.z,1f,3.66f/bounds.size.x):new Vector3(3.66f/bounds.size.x,1f,2.6f/bounds.size.z)) :
+            Vector3.one);
+        bounds=renders[0].bounds;foreach(var r in renders)bounds.Encapsulate(r.bounds);
+        bridge.transform.position+=new Vector3(segment.transform.position.x-bounds.center.x,16.25f-bounds.max.y,987-bounds.center.z);
+        var deck=collider(segment.transform,"SwampSolid_Deck",new Vector3(0,-.12f,0),new Vector3(3.75f,.24f,2.52f));
+        deck.gameObject.layer=LayerMask.NameToLayer("Ground");
+    }
+
+    var rng=new System.Random(42519);
+    foreach(var route in new[]{ford,backFord})
+        for(int k=1;k<route.Length;k++)
+        {
+            var a=route[k-1];var b=route[k];int count=Mathf.CeilToInt(Vector3.Distance(a,b)/3.0f);
+            for(int i=0;i<count;i++)
+            {
+                var p=Vector3.Lerp(a,b,(i+.35f)/count);
+                var rock=instance(rocks[rng.Next(rocks.Length)],paths,new Vector3(p.x,ground(p.x,p.z),p.z),rng.Next(360));
+                rock.transform.localScale*=.52f+(float)rng.NextDouble()*.18f;
+                foreach(var old in rock.GetComponentsInChildren<Collider>(true))old.enabled=false;
+                var mr=rock.GetComponentsInChildren<Renderer>();var bb=mr[0].bounds;
+                foreach(var r in mr)bb.Encapsulate(r.bounds);
+                float desiredTop=15.11f+(float)rng.NextDouble()*.07f;
+                rock.transform.position+=new Vector3(0,desiredTop-bb.max.y,0);
+                var step=new GameObject("SwampSolid_SteppingStone");step.transform.SetParent(paths,false);
+                step.transform.position=new Vector3(bb.center.x,desiredTop-.14f,bb.center.z);
+                step.AddComponent<BoxCollider>().size=new Vector3(Mathf.Clamp(bb.size.x*.65f,.50f,1.85f),.28f,Mathf.Clamp(bb.size.z*.65f,.55f,1.75f));
+                step.layer=LayerMask.NameToLayer("Ground");
+            }
+        }
+    for(int i=0;i<190;i++)
+    {
+        float x=526+(float)rng.NextDouble()*101,z=850+(float)rng.NextDouble()*155;
+        float y=ground(x,z);
+        if(y<14.40f||y>15.48f||dryProfiles.Concat(new[]{ford,backFord}).Min(r=>closest(r,x,z).x)<3.8f)continue;
+        if(Vector2.Distance(new Vector2(x,z),new Vector2(591,935))<8f)continue;
+        var reed=instance(reeds[rng.Next(reeds.Length)],foliage,new Vector3(x,y,z),rng.Next(360));
+        reed.transform.localScale*=.77f+(float)rng.NextDouble()*.6f;
+        foreach(var col in reed.GetComponentsInChildren<Collider>(true))col.enabled=false;
+    }
+    foreach(var p in new[]{new Vector2(538,990),new Vector2(578,979),new Vector2(618,959),new Vector2(604,888),new Vector2(541,862),new Vector2(539,920),new Vector2(553,942),new Vector2(616,919)})
+    {
+        float y=ground(p.x,p.y);
+        if(y<15.12f)continue;
+        var tree=instance(trees[rng.Next(trees.Length)],foliage,new Vector3(p.x,y,p.y),rng.Next(360));
+        tree.transform.localScale*=.72f+(float)rng.NextDouble()*.25f;
+    }
+
+    var chest=UnityEngine.Object.Instantiate(chestSource.gameObject,landmarks);
+    chest.name="갈대물 늪 보관함";
+    chest.transform.SetPositionAndRotation(hut.transform.TransformPoint(new Vector3(0,.06f,-1.1f)),hut.transform.rotation);
+    var chestData=new SerializedObject(chest.GetComponent<UPlayGround.Gameplay.Encounter.DungeonTreasureChest>());
+    chestData.FindProperty("_openedFlag").stringValue="river_basin.reed_swamp.chest_opened";
+    chestData.FindProperty("_rewardClaimedFlag").stringValue="river_basin.reed_swamp.chest_reward_claimed";
+    chestData.ApplyModifiedPropertiesWithoutUndo();
+
+    foreach(var entry in new[]{"입구/577/1022","갈림길/554/982","수문 조망/590/942","초소/554/877","복귀 둑/529/912"})
+    {
+        var v=entry.Split('/');float x=float.Parse(v[1]),z=float.Parse(v[2]);var g=new GameObject(v[0]);
+        g.transform.SetParent(destinations,false);g.transform.position=new Vector3(x,ground(x,z),z);
+    }
+    foreach(var spec in new[]{new {prefix="SwampSolid_",roof=false},new {prefix="SwampRoof_",roof=true}})
+    {
+        bool exists=Enumerable.Range(0,list.arraySize).Any(i=>list.GetArrayElementAtIndex(i).FindPropertyRelative("namePattern").stringValue==spec.prefix);
+        if(exists)continue;
+        int iNew=list.arraySize;list.InsertArrayElementAtIndex(iNew);var element=list.GetArrayElementAtIndex(iNew);
+        element.FindPropertyRelative("namePattern").stringValue=spec.prefix;
+        element.FindPropertyRelative("isPrefix").boolValue=true;
+        element.FindPropertyRelative("mode").enumValueIndex=spec.roof?0:1;
+        element.FindPropertyRelative("coversInterior").boolValue=spec.roof;
+        element.FindPropertyRelative("note").stringValue=spec.roof?"갈대물 늪 관리초소 지붕":"갈대물 늪 통행 구조와 석축";
+    }
+    rules.ApplyModifiedProperties();
+    EditorUtility.SetDirty(data);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new InvalidOperationException("씬 저장 실패");
+    AssetDatabase.SaveAssetIfDirty(data);
+    AssetDatabase.SaveAssetIfDirty(ruleAsset);
+    Undo.CollapseUndoOperations(group);
+    return "갈대물 늪 저장: "+root.GetComponentsInChildren<Renderer>(true).Length+" 렌더러";
+}
+catch
+{
+    Undo.RevertAllDownToGroup(group);
+    terrain.Flush();
+    throw;
+}

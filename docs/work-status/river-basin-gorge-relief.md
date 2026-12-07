@@ -1,5 +1,16 @@
 # RiverBasin4km 평지 기복·B3 협곡 작업 상태
 
+## 호수 마을과 B3 사이의 숲 협곡
+
+[설계와 예정 동선](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_GORGE_RELIEF_DESIGN.md#호수-마을과-b3-사이의-숲-협곡) · [WorldBuilder 블록아웃 입력](../../Tools/RiverBasinWorld/GorgeRelief/forest-gorge-blockout.cs.txt)
+
+- **지형 시안 계산.** 기존 접근로 좌표에서 길이 198.3m를 골랐다. Unity의 RiverBasin4km Terrain 64장을 읽고 Terrain_3_2와 Terrain_3_3에서 변경 후보 9,917개를 계산했다. 길 중심 양쪽 6m의 표본 변경 0m, 두 타일의 공유 경계 오차 약 0.000004m, 최대 성토량 15.34m다. 두 벽에서 각각 중심선 18m 떨어진 지점의 경로 대비 높이는 X/Z `(1727, 1494)`에서 15.4/8.7m, `(1784, 1455.5)`에서 14.2/11.0m, `(1823.5, 1408)`에서 9.4/12.6m다.
+- **기존 동선과 접지 확인.** 기존 NavMesh에서 인접 기준점 세 구간 모두 완전한 연결 경로가 반환됐다. B3 협곡 프리팹 12개와 시작 골짜기 수목 4개의 접지 보정이 필요하다. 두 타일에는 Terrain 인스턴스 수목이 없으며 길가 쉼터 프리팹은 조형 범위 바깥에 있다. [마을 방향 기존 시야](river-basin-gorge-relief-evidence/forest-gorge-before-2.jpg) · [B3 방향 기존 시야](river-basin-gorge-relief-evidence/forest-gorge-before-1.jpg) · [남쪽 입구](river-basin-gorge-relief-evidence/forest-gorge-before-0.jpg) · [기존 조감](river-basin-gorge-relief-evidence/forest-gorge-before-3.jpg)
+- **씬 반영.** WorldBuilder 적용 기준과 현재 지형이 22개 타일에서 달라 전역 AddDelta 적용이 거부됐다. 현재 씬의 `MarkedFields` 지형 두 장을 복제해 협곡 높이와 풍화암 표면을 저작하고, 씬의 Terrain·TerrainCollider를 같은 복제본으로 연결했다. 원본 두 장과 전역 WorldBuilder 스택은 기존 지형을 보존한다. [저장 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [협곡 TerrainData](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/ForestGorge)
+- **환경 배치.** 기존 Polyart Dreamscape EastLands 프리팹으로 암벽·바위 21개, 나무 19개, 초화·관목 27개를 배치했다. 기존 오브젝트 17개를 변경 높이에 맞췄고, 후속 화면 검수에서 가파른 곳의 암반과 나무 14개를 더 깊이 접지했다. [암벽과 식생 저작](../../Tools/RiverBasinWorld/GorgeRelief/forest-gorge-dress.cs.txt) · [표면 도색](../../Tools/RiverBasinWorld/GorgeRelief/forest-gorge-surface.cs.txt) · [수관과 암벽 발치](../../Tools/RiverBasinWorld/GorgeRelief/forest-gorge-canopy.cs.txt)
+- **Editor 검증.** 보행축 가운데와 좌우 5m에서 검사한 캡슐 600곳은 신규 배치와 충돌 0건, 기존 TerrainData 대비 보행 표본의 높이 차 0m다. 기존 NavMesh 양방향 6/6, 협곡 타일 경계 513개 높이 차 0m, 미연결 TerrainCollider 및 Missing Script 0건이다. 조감과 양방향 보행 높이의 고정 카메라로 시야·암반·수관을 비교했다. [마을 쪽 입구](river-basin-gorge-relief-evidence/forest-gorge-after-0.jpg) · [B3 방향](river-basin-gorge-relief-evidence/forest-gorge-after-1.jpg) · [마을 방향](river-basin-gorge-relief-evidence/forest-gorge-after-2.jpg) · [조감](river-basin-gorge-relief-evidence/forest-gorge-after-3.jpg)
+- **사용자 테스트 대기.** `RiverBasin4km` Editor Play에서 평소 입력 장치로 X/Z `(1840, 1384)`에서 `(1693, 1509)`까지 달리고 역방향으로 돌아온다. 굽이 안팎에서 수관 아래 카메라 거리, 암벽 접지, 밝은 출구와 다음 길의 가독성을 확인한다. 실제 TPS 이동과 시각 품질 인수, 전역 WorldBuilder 재생성 및 Player·Addressables 빌드는 미수행이다.
+
 [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_GORGE_RELIEF_DESIGN.md) · [월드와 아트 위키](../wiki/world-art.md) · [강 유역 제작 상태](river-basin-world.md)
 
 ## B3 현수교 LODGroup 중복 해소 · 2026-11-28

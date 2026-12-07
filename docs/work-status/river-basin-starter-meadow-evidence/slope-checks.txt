@@ -1,0 +1,11 @@
+PF_StarterMeadow_Green_Detail 저장 인스턴스 14264 -> 12897, 변경칸 1367, 1개당 180 tri
+PF_StarterMeadow_Low_Detail 저장 인스턴스 32935 -> 29937, 변경칸 2998, 1개당 180 tri
+PF_FW_Silvergrass_03_Detail 저장 인스턴스 569 -> 569, 변경칸 0, 1개당 478 tri
+PF_FW_FlowersPatch_01_Detail 저장 인스턴스 1019 -> 986, 변경칸 33, 1개당 48 tri
+PF_NorthwestMeadow_OverlappingLeaves 저장 인스턴스 12908 -> 12908, 변경칸 0, 1개당 180 tri
+PF_StarterSlope_SweptLeaves 저장 인스턴스 0 -> 19425, 변경칸 8023, 1개당 108 tri
+PF_FW_FlowersPatch_01_Detail 저장 인스턴스 0 -> 506, 변경칸 506, 1개당 48 tri
+고유 변경칸 8032 / X 2059~2216 Z 1038~1131 / B3 중심선 최소 15.2255m, 저장 수 × 메시 전체 삼각형의 타일 합 차이 1334904 (GPU 실측 아님)
+지표 변경 883칸, 새 층 가중치 0인 지점의 기존 지표 차이 0칸 / 높이 차이 0 / 구멍 차이 0 / 수목 0 대 0 차이 0 / Collider 동일 True / 표시거리 80m
+변경 식생 칸 중심에서 지표 높이 -0.15m 이상 수면 삼각형 교차 0회
+낮은 각도: 실제 SceneView X2151.64 Y51.40 Z1057.16 pitch6.53 yaw295.70에 제보 이미지 크롭 맞춤. 탑뷰: X2146.7 Y59.6 Z1058.4 pitch84 yaw207.3에서 기존 세 꽃 위치 대조. TPS 높이: X2146 Z1059 지상 1.65m pitch10 yaw295.7 고정 카메라. 플레이어 조작 및 GPU 프레임 시간 미계측.

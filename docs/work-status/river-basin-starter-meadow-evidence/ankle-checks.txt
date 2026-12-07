@@ -1,0 +1,15 @@
+Terrain_4_2 Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_4_2_NorthwestMeadow.asset collider 동일 True 거리 80m
+높이 차이 0 / 구멍 차이 0 / 수목 0 대 0, 차이 0
+PF_StarterMeadow_Green_Detail 저장 밀도합 14264 -> 14264, 변경칸 0
+PF_StarterMeadow_Low_Detail 저장 밀도합 32935 -> 32935, 변경칸 0
+PF_FW_Silvergrass_03_Detail 저장 밀도합 569 -> 569, 변경칸 0
+PF_FW_FlowersPatch_01_Detail 저장 밀도합 393 -> 1019, 변경칸 626
+PF_NorthwestMeadow_OverlappingLeaves 저장 밀도합 0 -> 12908, 변경칸 5961
+초본 변경 X 2102~2214 Z 1169~1271, B3 중심선까지 최소 13.32928m, 기존 잔디 없는 칸에 추가 0
+저장된 지표 가중치 변경 430칸
+촬영 정방향 X2156 Z1218 지상 1.55m pitch13 yaw33, 역방향 X2166 Z1231 지상 1.65m pitch13 yaw207, 조감 X2158 Z1220 지상 54m pitch78 yaw10, FOV52. 임시 Editor 카메라. 동적 TPS·FPS/GPU 미계측.
+Water_4_2 Center: (2326.43, 28.89, 1280.00), Extents: (233.57, 4.85, 256.00)
+Shore_1_0_Surface Center: (2716.50, 17.49, 797.50), Extents: (668.50, 17.39, 796.50)
+수면 39개, 변경 사각형 AABB 중첩 2
+Terrain.ComputeDetailInstanceTransforms 전체 타일 · density 1 · 새 잎 12908개 / 꽃 393 -> 1019개
+변경 식생 칸 중심에서 수면 삼각형이 지표 15cm 아래 이상으로 교차한 횟수 0

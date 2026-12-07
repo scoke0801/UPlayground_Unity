@@ -1,0 +1,4 @@
+Terrain_4_2_NorthwestMeadow / 낮은 전경 / Terrain detail 숨긴 화면과 같은 색에 가까운 픽셀 86.6% (RGB 절대차 합 18 이하, 표본 251790)
+Terrain_4_2_NorthwestMeadow / 탑뷰 / Terrain detail 숨긴 화면과 같은 색에 가까운 픽셀 92.0% (RGB 절대차 합 18 이하, 표본 681032)
+Terrain_4_2_StarterSlope / 낮은 전경 / Terrain detail 숨긴 화면과 같은 색에 가까운 픽셀 1.2% (RGB 절대차 합 18 이하, 표본 251790)
+Terrain_4_2_StarterSlope / 탑뷰 / Terrain detail 숨긴 화면과 같은 색에 가까운 픽셀 8.5% (RGB 절대차 합 18 이하, 표본 681032)

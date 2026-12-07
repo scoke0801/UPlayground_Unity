@@ -1099,6 +1099,15 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/Enemy/Mimic.meta
 !/Assets/10.Datas/Actor/Enemy/Mimic/
 !/Assets/10.Datas/Actor/Enemy/Mimic/**
+!/Assets/10.Datas/Actor/Enemy/Slime.meta
+!/Assets/10.Datas/Actor/Enemy/Slime/
+!/Assets/10.Datas/Actor/Enemy/Slime/**
+!/Assets/10.Datas/Actor/Enemy/StumpTreant.meta
+!/Assets/10.Datas/Actor/Enemy/StumpTreant/
+!/Assets/10.Datas/Actor/Enemy/StumpTreant/**
+!/Assets/10.Datas/Actor/Enemy/GiantSnail.meta
+!/Assets/10.Datas/Actor/Enemy/GiantSnail/
+!/Assets/10.Datas/Actor/Enemy/GiantSnail/**
 !/Assets/10.Datas/Actor/DataBase/
 /Assets/10.Datas/Actor/DataBase/*
 !/Assets/10.Datas/Actor/DataBase/Mimic.asset
@@ -1138,3 +1147,6 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelGeneralStore.prefab*
 !/Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelWeaponShop.prefab*
 !/Assets/03.Prefabs/Environment/RiverBasinWorld/CitadelSmithy.prefab*
+
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/PF_ReedMarshSurface.prefab
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/PF_ReedMarshSurface.prefab.meta

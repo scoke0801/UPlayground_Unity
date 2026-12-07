@@ -141,7 +141,15 @@ namespace UPlayGround.Manager
             // 이벤트 발화 전에 상태를 먼저 확정한다 — 구독자가 Refresh에서 GamepadBrand를 다시 읽을 때 최신값을 보도록.
             _activeDevice = candidate;
             if (candidate == ActiveInputDevice.Gamepad)
+            {
                 _gamepadBrand = candidateBrand;
+                _lastUsedGamepad = device as Gamepad;
+            }
+            else
+            {
+                // 키보드·마우스로 조작 전환 시 진행 중인 진동을 즉시 끊는다.
+                StopHaptics();
+            }
             _isGamepadActive = candidate == ActiveInputDevice.Gamepad; // 기존 커서 로직과 동기화
             RefreshCursorState();
 

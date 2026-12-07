@@ -12,6 +12,7 @@ namespace UPlayGround.Manager
     {
         private const float MaxCombatHapticDuration = 0.35f;
 
+        private Gamepad _lastUsedGamepad;
         private Gamepad _hapticGamepad;
         private float _hapticLowFrequency;
         private float _hapticHighFrequency;
@@ -29,7 +30,10 @@ namespace UPlayGround.Manager
             if (_activeDevice != ActiveInputDevice.Gamepad)
                 return;
 
-            Gamepad gamepad = Gamepad.current;
+            // 실제로 조작 중인 패드(마지막 입력 패드)에만 보낸다. 여러 대 연결 시 Gamepad.current와 다를 수 있다.
+            Gamepad gamepad = _lastUsedGamepad != null && _lastUsedGamepad.added
+                ? _lastUsedGamepad
+                : Gamepad.current;
             if (gamepad == null || !gamepad.added)
                 return;
 
@@ -86,7 +90,9 @@ namespace UPlayGround.Manager
             if (_hapticGamepad == null)
                 return;
 
-            if (!_hapticGamepad.added || Time.unscaledTime >= _hapticEndTime)
+            if (_activeDevice != ActiveInputDevice.Gamepad
+                || !_hapticGamepad.added
+                || Time.unscaledTime >= _hapticEndTime)
                 StopHaptics();
         }
     }

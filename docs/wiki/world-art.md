@@ -1,5 +1,19 @@
 # 월드와 아트
 
+**RiverBasin4km 갈대물 늪 물가 접합.** 09번 배후습지 앞 본류의 동안 둑이 수면 외곽을 덮도록 복원했다. 같은 측면 구도와 낮은 시점에서 삼각형 절단선 해소를 확인했다. [작업 상태와 전후 화면](../work-status/river-basin-swamp.md#동안-본류-물가-접합)
+
+**RiverBasin4km 갈대물 늪 동안.** 수위 차가 큰 좁은 수로를 걷고 만입과 낮은 퇴적지가 있는 배후습지로 재조형했다. 저장 씬의 수면 높이와 서안 보행 경로를 확인했다. [작업 기록과 조감 전후](../work-status/river-basin-swamp.md#동안-배후습지-재조형)
+
+**RiverBasin4km 갈대물 늪 샛물길.** 못 8곳을 샛물길 5개로 잇고, 서안 수문을 걷었다. 버드나무와 갈대 잎색을 낮췄으며 저장 씬에서 서안 보행 경로 6/6을 확인했다. [저작 근거와 Unity 비교](../work-status/river-basin-swamp.md#샛물길과-식생-색)
+
+**RiverBasin4km 갈대물 늪 지면.** B2 양안의 낮은 둔치를 따라 젖은 흙이 못 사이를 잇고 외곽에서 초지로 점차 바뀐다. Unity에서 조감과 눈높이 전후를 비교했다. [조감 전후와 검증](../work-status/river-basin-swamp.md#범람원-지면-연결)
+
+**RiverBasin4km 외성 농가 그림자.** 종이등 두 개의 그림자 해상도를 256으로 조정했다. 같은 위치의 Unity 렌더에서 12장이 자동 축소 없이 그려졌다. 실제 플레이와 기존 36장 로그의 발생 위치는 확인 대기다. [작업 상태와 검증](../work-status/river-basin-world.md#외성-농가-종이등-그림자)
+
+**RiverBasin4km 갈대물 늪 이전.** B2 교량 양쪽에 못 11개와 습지 식생을 배치하고, 수문과 관리초소를 서안에 옮겼다. 남서 호안은 이전 사본과 높이·도색의 일치를 확인했다. 서안 NavMesh 6구간 연결을 확인했으며 첫 방문 시간은 사용자 테스트 대기다. [양안 조감](../work-status/river-basin-swamp-evidence/north-after-overview.jpg) · [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_SWAMP_DESIGN.md) · [작업 상태](../work-status/river-basin-swamp.md#b2-범람원-이전)
+
+**RiverBasin4km 남서 호숫가 방앗간 마을.** 좌표 (1135, 17, 1175)에 방앗간·광장 주점·민가·곡물창고·농가를 배치했다. [작업 상태와 Unity 화면](../work-status/river-basin-world.md#남서-호숫가-방앗간-마을)
+
 **RiverBasin4km R1 숲길 지면 조형.** 세계수 마을 목교 남쪽의 Terrain 높이맵을 바꿔 길 양쪽에 둔덕과 낮은 골을 만들었다. 길은 완만히 올랐다 내려가며, 도로 표면과 기존 수목이 새 지면에 맞춰진다. 4km 기본 프리뷰에서 확인할 수 있다. [작업 상태와 전후 화면](../work-status/river-basin-r1-relief.md)
 
 **RiverBasin4km 거목 숲길 프리뷰.** R1 세계수 마을 남쪽의 기존 숲길에 44~61m 거목 일곱 그루, 노출 뿌리와 낮은 이끼 암반, 수관 아래에 머무는 안개를 배치했다. 별도 씬을 4km 프리뷰와 함께 열어 검토할 수 있다. 저장본에서 길 폭 6m의 2,197개 표본을 확인했고 새 배치와 겹친 표본은 없었다. [설계와 검증 화면](../work-status/river-basin-giant-grove.md)
@@ -12,7 +26,7 @@ River Basin 4km 중앙 성채에서 길드 정문을 가리던 찻집과 곡물�
 
 거대 달팽이에 강변 슬라임의 젤 반사 효과를 적용했다. 올리브색 몸체와 밝은 발바닥의 반사 강도를 따로 맞추고 Unity 프리뷰에서 확인했다. [달팽이 유체 재질](../work-status/giant-snail.md#몸체-유체-재질)
 
-시작의 마을 북서 출구 바깥에 강변 슬라임·그루터기 트렌트·거대 달팽이의 외형을 한 마리씩 배치했다. Unity Editor에서 세 배치의 모델과 지면 위치를 확인했다. [위치와 검증 상태](../work-status/river-basin-world.md#시작의-마을-몬스터-외형-테스트-배치)
+시작의 마을 북서 출구 바깥에 있던 외형 확인용 모델을 강변 슬라임·그루터기 트렌트·거대 달팽이 몬스터 액터로 교체했다. Unity Editor에서 세 액터 프리팹의 참조와 인접 스폰 인덱스를 확인했다. 실제 스폰과 락온은 사용자 테스트 대기다. [위치와 검증 상태](../work-status/river-basin-world.md#시작의-마을-몬스터-외형-테스트-배치)
 
 강변 슬라임의 청록색 젤 표면에 흐르는 반사광을 적용하고 피격·공격·사망·이동에 눈 표정을 추가했다. Unity 프리뷰에서 확인했다. [재질과 표정 비교](../work-status/slime.md#젤-표면과-표정)
 
@@ -140,6 +154,33 @@ River Basin 4km의 구조된 릴리는 엎드려 있다가 플레이어가 살�
 
 **RiverBasin4km 산정호와 세계수 마을.** 호수를 43m 높이고 약 39m의 폭포와 엘프 마을 진입 목교를 프리뷰에 저장했다. Blender 세계수를 광장 중심에 심고 네 갈래 길을 이었다. Editor 하천·목교·NavMesh 표본 검사를 통과했고 TPS 플레이·미술 확인은 사용자 테스트 대기다. [Unity 조감](../work-status/river-basin-world-tree-evidence/overview.jpg) · [폭포와 마을 근거 및 작업 상태](../work-status/river-basin-world.md#산정호와-세계수-마을-구현)
 
+**라온 레퍼런스 톤 시안 R.** 실제 모델에는 반영하지 않은 lilToon 복제 시안이다. 복숭아빛 피부 그늘과 명암 경계 띠, 숯빛 머리와 남색 그늘, 노을 윤곽·역광을 적용했다. 대화 리그는 lilToon의 채널별 상한 때문에 키라이트와 환경광의 합을 1 아래로 둬야 피부색이 하얗게 뜨지 않는다. 사용자 미술 판정 대기. [대화 클로즈업](../work-status/raon-toon-reflook-dialogue.png) · [플레이 조건](../work-status/raon-toon-reflook-play.png) · [작업 상태](../work-status/character-toon.md#레퍼런스-톤-시안-r)
+
+**라온 얼굴 입체감 시안 F.** R에서 얼굴만 바꾼 복제 시안이다.
+- 원본 얼굴 재질은 두 번째 그늘색이 거의 흰색이라, 깊은 그늘을 다시 밝혀 얼굴이 평평해 보인다. 이 그늘을 끄고 그림자 경계를 0.5로 올리면 얼굴 옆선과 턱의 입체감이 생긴다.
+- 코 그늘은 노멀 보간으로 일부 생기지만 모양이 고르지 않다. 깔끔하게 하려면 SDF 얼굴 그림자가 필요하다.
+- lilToon은 뒤쪽 점광원을 메인 빛 방향에 섞으므로, 대화 장면 윤곽광을 얼굴 가까이 두면 얼굴 그늘이 뒤집힌다.
+
+**사용자 판정: "재질 + 코·턱 노멀" 조합이 가장 좋다(아래 SDF 시안보다 선호). 실제 모델에는 미반영.**
+- 대화 조명의 머리 뒤 점광원 아래에서는 얼굴 재질에 정면 빛 방향 보정(`_LightDirectionOverride` (0, 0.5, 2, 1))이 필요하다.
+- 낮 플레이에서는 이 보정이 입체감을 줄인다. 대화 중에만 켜야 한다.
+
+[비교](../work-status/raon-toon-facevolume.png) · [대화](../work-status/raon-toon-facevolume-dialogue.png) · [플레이](../work-status/raon-toon-facevolume-play.png) · [작업 상태](../work-status/character-toon.md#얼굴-입체감-시안-f)
+
+**라온 SDF 얼굴 그림자 시안.** F의 얼굴 재질에 lilToon SDF 그림자(`_ShadowMaskType` 2)를 켠 복제 시안이다.
+- Codex CLI가 원본 얼굴 메시에서 SDF 텍스처를 계산해 구웠다.
+- 피부만 SDF를 쓰면 눈 흰자·속눈썹 겹이 노멀 음영으로 남아, 그늘 속에 밝은 사각형이 생긴다. 사용자는 이것을 "버그처럼 보임"으로 판정했다. 정면 기준 그늘 지도 하나를 피부·눈·투명 겹 세 재질에 함께 써야 한다.
+- 작은 코 그림자 섬은 화면에서 분홍 조각으로 보여 뺐다.
+- 빛의 좌우 각도에 따라 그늘 경계가 옆선에서 얼굴 안쪽으로 한 줄로 들어온다. 정확히 90° 옆이나 뒤에서 오는 빛에서는 얼굴 앞면 전체가 그늘이 된다.
+
+사용자 판정: 채택하지 않음(F의 재질 + 코·턱 노멀을 선호). 참고용 에셋으로 보존한다.
+- 대화 조건: 뒤쪽 윤곽광이 있으면 얼굴 전체가 한 번에 그늘이 된다.
+- 낮 플레이: 거의 평평하게 밝아 F보다 못했다.
+
+[비교](../work-status/raon-toon-facesdf.png) · [대화](../work-status/raon-toon-facesdf-dialogue.png) · [플레이](../work-status/raon-toon-facesdf-play.png) · [작업 상태](../work-status/character-toon.md#sdf-얼굴-그림자-시안)
+
+**라온 lilToon 조정 A′.** 원본 A의 복제 재질에서 밝기 하한, 림, 역광만 올렸다. 밤(횃불 없음) 화면의 52%가 바뀌어 얼굴과 옷깃이 읽히고, 노을 역광에서는 어깨에 윤곽이 생긴다. 그림자의 환경광 반영은 민감도 시험에서 효과가 없었다. 후방 TPS의 검은 등판은 재질값으로 개선되지 않았다. 사용자 미술 판정 대기. [A·A′ 비교](../work-status/raon-toon-aprime.png) · [레버 민감도](../work-status/raon-toon-lever-sweep.png) · [작업 상태](../work-status/character-toon.md#원본-a의-liltoon-값-조정-a)
+
 **라온은 원본 A를 유지한다.** G까지 본 사용자가 기존 lilToon을 가장 선호했다. H는 A의 겉옷에만 원본 마스크 기반 환경 반사를 켠 비교용 재질이다. [정면·후면 A/H](../work-status/raon-toon-original-trim.png) · [판정 기록](../work-status/character-toon.md)
 
 **RiverBasin4km 항구 건축과 주변 환경 개선.** Blender 건물 6종으로 기존 외관 37동을 교체하고 시장·어망 건조·하역·텃밭 33곳을 배치했다. 돌계단과 낮은 담, 해안 식생을 추가해 프리뷰에 저장했다. 보행 3,186표본, 지붕 충돌·LOD 37동, NavMesh 3개 경로와 카메라 규칙 검사 8개를 확인했다. 플레이·미술 인수가 남아 있다. [Unity 조감](../work-status/river-basin-harbor-evidence/r2-overview.jpg) · [작업 상태와 근거](../work-status/river-basin-world.md#항구-건축과-주변-환경-개선)
@@ -185,6 +226,10 @@ River Basin 4km의 구조된 릴리는 엎드려 있다가 플레이어가 살�
 **시작 마을 초지 조감의 색 띠 보정.** 흙길 양옆에 청록색 띠를 만들던 전용 지표는 기존 초지 텍스처를 재사용하고 가중치를 최대 22.7%로 낮췄다. 동일 조감의 두 구도와 저장본 범위를 확인했다. [전후 화면과 검사](../work-status/river-basin-world.md#조감에서-보이는-초지-색-띠-보정)
 
 **시작 마을 초지 탑뷰 보정.** 플레이 제보 위치에서 기존 부채꼴 잎을 재현하고 두 타일의 잔디를 Astra가 제작한 짧은 곡엽으로 교체했다. 95,778개 피복 칸을 유지했고 같은 각도의 저장본에서 흩어진 잎 끝을 확인했다. 실제 플레이 화면과 프레임 비용은 사용자 테스트 대기다. [전후와 저장본 검사](../work-status/river-basin-world.md#플레이-탑뷰의-초지-실루엣-보정)
+
+**시작 마을 북서 출구 초지의 지상 피복 보강.** B3 접근로 옆 한 구역에서 Astra가 곡엽의 겹침과 지표색을 맞추고 흰 들꽃 군락을 보탰다. 현행 `Terrain_4_2` 파생 지형을 저장했고, 동일한 낮은 각도의 전후 화면과 도로·수면 이격을 확인했다. 실제 TPS 이동과 프레임 비용은 사용자 테스트 대기다. [작업 상태와 전후 화면](../work-status/river-basin-world.md#북서-출구-초지의-지상-피복-보강)
+
+**시작 마을 북서 출구 남쪽 사면.** 사용자 캡처 위치에 Astra의 층이 다른 곡엽과 작은 꽃 군락을 적용했다. 낮은 구도와 탑뷰에서 지표 노출이 줄었고, 저장본의 지형·수면·도로 이격과 북쪽 기존 보강 구역을 대조했다. 실제 TPS 이동과 프레임 비용은 사용자 테스트 대기다. [작업 상태와 전후 화면](../work-status/river-basin-world.md#북서-출구-남쪽-사면의-잔디-피복-재작업)
 
 **RiverBasin4km 시작 골짜기 조감 보강.** 근접 풀이 보이지 않는 거리에서도 능선의 암반, 마른 초지, 강변의 지표와 수관이 구분되도록 지형 7장과 목서 11개 군락을 반영했다. 저장본 재확인과 고정 구도 비교를 수행했다. 실제 TPS 이동과 원경 수목의 성능 계측은 사용자 테스트 대기다. [조감 전후와 검증](../work-status/river-basin-world.md#시작-골짜기-조감-보강)
 
@@ -239,6 +284,8 @@ River Basin 4km의 구조된 릴리는 엎드려 있다가 플레이어가 살�
 **RiverBasin4km 남부 호수 섬.** 두 호수의 보행교 10개와 남안 B5를 철거하고 수영 판정을 연결했다. 버드나무·바위·갈대 군락으로 섬과 호안을 꾸미고 상륙로를 열었다. 저장본의 입수·상륙 33개 단면 검사 통과, 미니맵 갱신. 수영·비행 조작과 경관은 사용자 테스트 대기다. [전후 화면과 검증](../work-status/river-basin-world.md#4km-남부-호수-섬)
 
 ## 본편 월드 제작 지침
+
+**RiverBasin4km 숲 협곡.** 호수 마을에서 B3로 향하는 기존 길 198m를 암벽과 수관으로 감쌌다. 현재 지형 두 장을 복제해 조형했고 중앙 능선은 길 기준 약 14m와 11m다. 저장 씬에서 통행 표본 600개와 기존 NavMesh의 양방향 연결을 확인했다. 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_GORGE_RELIEF_DESIGN.md#호수-마을과-b3-사이의-숲-협곡) · [전후 화면과 검증](../work-status/river-basin-gorge-relief.md#호수-마을과-b3-사이의-숲-협곡)
 
 신규 3D 오브젝트와 블록아웃 대체 모델은 Astra 아티스트가 Blender MCP로 만들고 ImageGen 텍스처를 연결한다. Blender 원본과 Unity 저장본에서 확인한 결과를 인계한다. [3D 오브젝트 제작 지침](../../Assets/docs/guide/WORLD_OBJECT_PRODUCTION_GUIDE.md)
 
@@ -460,9 +507,17 @@ U04는 Boot에서 새 게임으로 라온을 선택하고, 저장 화면의 빈 
 RiverBasin4km에 원경용 0.8 렌더 스케일을 적용했다. [30FPS 목표와 Editor 확인 조건](../work-status/river-basin-world.md#원경-30fps-목표)
 실행 중 전용 프로필 연결을 확인했다. [1440p 공유 세션의 프레임 시간과 1080p 검증 조건](../work-status/river-basin-world.md#원경-30fps-목표)
 
+RiverBasin4km 전용 URP를 MSAA 2×와 내부 스케일 0.75로 조정하고 지형 침엽수 3종의 가장 먼 LOD를 더 일찍 종료한다. 시작 지역 정지 드로우 콜은 약 2만 9,600개에서 9,700개로 줄었다. 1080p Editor Debug에서 일부 구간의 평균 FPS는 개선됐으나 저장본 반복 계측에서는 30FPS 유지 목표에 미달했다. [성능 조사와 검증 상태](../work-status/river-basin-world.md#원경-30fps-목표)
+
+RiverBasin4km의 판정 해상도를 4K Game View로 변경했다. Editor Play에서 내부 높이를 1080픽셀로 제한하고 기존 FSR로 확대한다. 저장본의 4K Editor Debug 평균은 시작 지역 20~21FPS, 서부 숲 25~26FPS, 성채 24~25FPS로 30FPS 유지 목표에 미달했다. [4K 계측과 렌더 설정](../work-status/river-basin-world.md#4k-editor-후속)
+
 깊은 숲 엘프 건물은 사용자 미술 검수에서 불합격했다. 교체 대상과 근접 화면은 [깊은 숲 건물 근접 재제작](../work-status/river-basin-world.md#깊은-숲-건물-근접-재제작)에 기록한다.
 회관·주거·장터·염색대 4종을 재제작해 프리뷰에 배치했다. 저장본의 LOD·재질 참조 225개를 확인했으며 TPS와 미술 인수는 사용자 테스트 대기다.
 
-**RiverBasin4km 첫 여정의 동굴 흔적.** 갈림길 장화 한 짝과 끌린 자국 일곱 곳을 제작해 배치 데이터에 연결했다. Unity 모델 참조와 도로에서 입구까지의 NavMesh 연결을 확인했다. TPS 가독성은 사용자 테스트 대기다. [배치·검증 상태](../work-status/river-basin-onboarding-flow.md#잔여-작업-3--동굴-갈림길)
+**RiverBasin4km 첫 여정의 동굴 흔적.** 갈림길 장화 한 짝과 끌린 자국 일곱 곳을 제작해 배치 데이터에 연결했다. Unity 모델 참조와 도로에서 입구까지의 NavMesh 연결을 확인했다. 격리 Play의 도로 가장자리 화면에서 장화와 동굴로 향하는 자국을 함께 확인했다. 평소 시선에서의 가독성은 사용자 테스트 대기다. [도로 가장자리 화면](../../output/AgentMcp/captures/river-basin-cave-clues-133700.png) · [배치·검증 상태](../work-status/river-basin-onboarding-flow.md#잔여-작업-3--동굴-갈림길)
 
-**RiverBasin4km 첫 여정의 행글라이더 표지.** 전망 자리와 단구에 양면 천과 국소 바람에 반응하는 깃발을 배치했다. Unity에서 양쪽 면의 프리팹 렌더, 천 시뮬레이션 메시 생성, 배치 지점 장애물 겹침, 전망 자리에서 단구까지의 시선을 확인했다. 실제 천 움직임과 TPS 가독성은 사용자 테스트 대기다. [배치·검증 상태](../work-status/river-basin-onboarding-flow.md#잔여-작업-7--최종-검증-상태)
+**RiverBasin4km 첫 여정의 행글라이더 표지.** 전망 자리와 단구에 양면 천과 국소 바람에 반응하는 깃발을 배치했다. 격리 Play에서 두 깃발 천의 렌더 메시가 변하는 것을 확인했다. 전망 자리와 단구 접근 카메라에서 깃발과 착지점이 보였으며, 다른 접근 각도와 움직임의 자연스러움은 사용자 테스트 대기다. [배치·검증 상태](../work-status/river-basin-onboarding-flow.md#잔여-작업-7--최종-검증-상태)
+
+**RiverBasin4km 서안 수영 부표.** 접근 화면에서 갈대 뒤에 숨었던 나무통 부표와 감지 볼륨을 남쪽으로 1.35m 옮겼다. 새 Play에서 갈대 사이로 보이는 것을 확인했고, 위치 보조 뒤 패드로 부표에 도달해 목표가 바뀌었다. [전후 화면과 검증](../work-status/river-basin-onboarding-flow.md#잔여-작업-6--마을-선택-활동)
+
+**RiverBasin4km 길가 쉼터 조명.** 도로 접근 시 화덕 주변의 강한 노란 빛을 줄였다. 저장된 씬의 낮·밤 카메라에서 불꽃과 길손이 보이는 것을 확인했다. [전후 화면과 검증](../work-status/river-basin-onboarding-flow.md#잔여-작업-7--최종-검증-상태)

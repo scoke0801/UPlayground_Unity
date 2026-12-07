@@ -1,5 +1,25 @@
 # RiverBasinWorld — 제작·검증 상태
 
+## 외성 농가 종이등 그림자
+
+외성 농가의 종이등 Point Light 두 개가 각각 1024 해상도로 그림자 맵 6장을 요청했다. 두 등불의 그림자를 유지하고 프리팹의 해상도 등급을 High에서 Low로 변경했다. PC 프리뷰와 RiverBasin4km 런타임 URP 에셋에서 Low는 256이며, 아틀라스 크기는 2048이다. [농가 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/House_Tile_D_Explore.prefab)
+
+Unity Edit Mode에서 같은 농가를 고정 카메라로 렌더링했다. 변경 전에는 맵 12장을 가로·세로 각각 절반으로 축소한다는 로그가 나왔다. 프리팹 재임포트 후에는 256 해상도의 맵 12장이 그려졌고 축소 로그가 나오지 않았다. 같은 해상도의 임시 Point Light 네 개를 추가한 부하 검사에서도 맵 36장이 모두 256으로 그려졌고 축소 로그가 나오지 않았다. 기존 36장 로그가 발생한 당시의 씬과 조명 구성은 미확인이다.
+
+**사용자 테스트 대기.** RiverBasin4km 플레이에서 성채 외성 농가의 안팎을 오가며 종이등 그림자와 새 축소 로그를 확인한다. 36장 로그가 다시 뜨면 당시 위치와 카메라 방향을 기록한다.
+
+## 남서 호숫가 방앗간 마을
+
+4km 기본 씬의 남서 호숫가 빈 초지에 회벽·목골·붉은 기와로 지은 건물 다섯 채를 배치했다. 북쪽에서 들어오면 민가와 농가 사이로 물레바퀴가 보이고, 광장 서쪽 주점은 처마 아래 카운터를 향해 열려 있다. 농산물 가판, 수레, 꽃과 나무는 기존 에셋을 사용했다. 마을 루트는 (1135, 17, 1175)다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [프리팹과 모델](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/MillHamlet/)
+
+Astra 아티스트가 Blender로 제작하고 ImageGen 목재 텍스처를 사용했다. 편집 원본은 [방앗간](../../ArtSource/RiverBasinWatermill/), [주점](../../ArtSource/PlazaTavern/), [민가·곡물창고·농가](../../ArtSource/MillHamletHouses/)에 있다. 세 부속 건물은 문이 닫힌 외관용 모델이다.
+
+Unity에서 씬 저장본을 다시 읽어 마을 루트 한 개, 렌더러 205개, 충돌체 53개, 누락 재질 0개와 물레바퀴 회전 클립 연결을 확인했다. 두 입구의 중심선 5.6m를 반지름 0.31m 캡슐로 검사했다. 방앗간 문 앞 화분을 옮긴 뒤 방앗간과 주점 각각 29개 지점에서 막힘이 없었다. [씬 검사](evidence/mill-hamlet/scene-check.txt) · [통행 검사](evidence/mill-hamlet/entry-check.txt)
+
+같은 월드 위치의 고정 카메라로 기록했다. 입구 화분의 마지막 위치 조정은 충돌 검사에 반영했다. [배치 전](evidence/mill-hamlet/before.jpg) · [마을 전경](evidence/mill-hamlet/approach.jpg) · [방앗간](evidence/mill-hamlet/mill.jpg) · [주점](evidence/mill-hamlet/tavern.jpg)
+
+**사용자 테스트 대기.** 북쪽 돌길에서 광장으로 걸어 내려와 방앗간 현관과 주점 카운터까지 들어간다. 경사면 보행, 처마 아래 카메라 가림, 움직이는 바퀴와 월드 조명에서의 재질은 실제 TPS로 확인한다.
+
 ## 4km 원경 식생 전환
 
 ### 활공 시 능선 수관 떨림
@@ -713,9 +733,11 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 
 ### 시작의 마을 몬스터 외형 테스트 배치
 
-북서 출구 바깥 초지에 강변 슬라임 (2246, 38.439, 1086), 그루터기 트렌트 (2257, 38.732, 1095), 거대 달팽이 (2268, 39.098, 1105)를 한 마리씩 배치했다. 세 모델은 월드 로더가 직접 생성하는 외형 확인용이다. 기존 첫 의뢰 몬스터와는 38~53m 떨어져 있다. [배치 데이터](../../Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_OpeningEncounter.asset)
+**구현 반영.** 시작의 마을 북서 출구 바깥 초지에 있던 외형 확인용 모델 3개를 인접 스폰 몬스터 액터로 교체했다. 강변 슬라임 (2246, 38.439, 1086), 그루터기 트렌트 (2257, 38.732, 1095), 거대 달팽이 (2268, 39.098, 1105)의 위치·회전·배치 GUID를 유지했다. 이 세 배치에는 의뢰 처치 플래그가 비어 있다. [배치 데이터](../../Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_OpeningEncounter.asset)
 
-Unity Editor에서 지형 표면을 측정했고, 저장본을 다시 읽어 격리 프리뷰에 세 모델을 인스턴스화했다. 모델과 재질 참조가 모두 해석됐고 각 모델의 렌더 경계에 겹치는 비지형 콜라이더는 없었다. 열린 월드 씬에 미저장 변경이 있어 Play 검증은 미수행이다. 실제 플레이 화면은 사용자 테스트 대기이며 세 액터의 스폰 프리팹과 전투 연결은 남아 있다.
+**Unity Editor 데이터 검사 통과.** 재가져온 배치 에셋에서 세 액터 ID가 각각 한 건이며, 액터 DB에서 각 `MonsterActor` 프리팹과 능력치 프로필을 찾았다. 인접 스폰 인덱스 16건의 중복·누락 여부와 구역 경계를 확인했다. 이후 사용자 제보에 따라 세 액터의 락온 표식·이동·전투·사망 구성을 연결했다. [전투 연결과 재검증](slime.md#초반-초지-전투-연결)
+
+**사용자 테스트 대기.** RiverBasin4km의 새 시작 상태에서 평소 입력 장치로 북서 출구 밖 초지에 접근한다. `RB-OPEN-ACTORS`에서 세 종류가 한 마리씩 보이는지, 각각 락온되는지, 첫 의뢰 처치 목표가 이 배치와 독립적인지 확인한다. 누락·중복·락온 실패·의뢰 카운트 변경이 있으면 해당 몬스터와 화면 또는 로그를 기록한다. 결과 형식은 `RB-OPEN-ACTORS / 통과·실패·미수행 / 실제 결과 / 첨부 또는 로그`다.
 
 ### 시작의 마을 호숫가 능선 연결
 
@@ -806,6 +828,24 @@ Unity 임시 장면에서 카메라와 배치를 고정해 기존 Farm 계열 �
 플레이 위치 X 2293.3 / Z 1079에서 탑뷰 제보를 재현했다. 앞서 제작한 짧은 곡엽 시험 구역 밖이라 기존 부채꼴 메시가 양쪽 지형에 남아 있었다. 두 타일의 잔디 148,159개를 짧은 잎으로 교체하고 중복을 걷어 잔디가 있던 95,778칸을 유지했다. 첫 고정 탑뷰에서는 직립에 가까운 잎이 너무 적게 보여, Astra가 잎 끝이 옆으로 휘는 180삼각형 변형을 제작했다. 정사영 탑뷰에서 각 잎의 방향이 분산되는 것을 확인했다. Terrain Detail이 직접 참조할 수 있게 FBX를 좌표와 단위가 구워진 상태로 다시 내보냈고 Unity 임포트에서 1.027 × 0.241 × 1.107m를 확인했다. [제보 재현](river-basin-starter-meadow-evidence/top-view-repro-before.jpg) · [짧은 잎의 중간 비교](river-basin-starter-meadow-evidence/top-view-short-blade-intermediate.jpg) · [새 곡엽 Blender 탑뷰](river-basin-starter-meadow-evidence/top-view-canopy-blender.png) · [Blender 원본](../../Tools/RiverBasinWorld/StarterMeadow/SM_StarterMeadow_CurvedCanopy.blend)
 
 **Unity 저장본 반영.** 같은 위치와 각도로 찍은 고정 탑뷰에서 방사형 포기가 줄고 흩어진 잎 끝이 보인다. 시험 구역과 지상 각도도 확인했다. 플레이 타이틀은 유지하고 별도 미리보기 씬에서 촬영했다. 실제 플레이 화면과 조명 상태는 추가 확인이 필요하다. 두 타일에서 기존 피복 칸, 꽃·억새 배치, 지형 높이·구멍, 지표 가중치, 수목과 콜라이더를 대조했다. 실제 TPS 이동과 프레임 비용은 미계측이다. [제보 위치 수정 후](river-basin-starter-meadow-evidence/top-view-repro-after.jpg) · [기존 시험 구역](river-basin-starter-meadow-evidence/top-view-former-pilot-after.jpg) · [지상](river-basin-starter-meadow-evidence/top-view-low-camera-after.jpg) · [조감](river-basin-starter-meadow-evidence/top-view-overview-after.jpg) · [저장본 검사](river-basin-starter-meadow-evidence/top-view-checks.txt)
+
+#### 북서 출구 초지의 지상 피복 보강
+
+**2026-12-06 · RiverBasin4km 저장본 반영.** Astra가 B3 접근로 옆 `Terrain_4_2`의 X 2102~2214 / Z 1169~1271 초지를 보강했다. 기존 곡엽 메시(포기당 180삼각형)를 재사용해 더 높고 폭이 넓은 잎이 겹쳐 보이도록 배치했다. 잎끝 명도와 밑동 색을 지표에 맞추고, 기존 백색 들꽃을 군락으로 보탰다. 추가 잔디와 꽃은 기존 잔디가 있던 범위 안에서 바깥으로 갈수록 성기게 배치했다. [잔디 프리팹·재질](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/StarterMeadow/) · [파생 지형](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_4_2_NorthwestMeadow.asset)
+
+저장 씬의 Terrain과 TerrainCollider가 같은 파생 지형을 참조한다. Unity 재로드에서 곡엽 12,908개와 꽃 배치값 626개가 추가되고 지표 가중치 430칸이 바뀐 것을 확인했다. 기존 잔디·억새 배열, 높이·구멍·수목은 일치했다. 변경된 식생 칸 중심은 B3 본선 중심선에서 최소 13.33m 떨어져 있고, 수면 삼각형과 교차한 칸 중심은 0개다. 같은 낮은 카메라의 전후 화면에서 노출 지표가 줄고 꽃 군락이 보인다. [전](river-basin-starter-meadow-evidence/ankle-before-0.jpg) · [후](river-basin-starter-meadow-evidence/ankle-after-0.jpg) · [역방향](river-basin-starter-meadow-evidence/ankle-after-1.jpg) · [탑뷰](river-basin-starter-meadow-evidence/ankle-after-2.jpg) · [경계 조감](river-basin-starter-meadow-evidence/ankle-edge-after-2.jpg) · [저장본 검사](river-basin-starter-meadow-evidence/ankle-checks.txt)
+
+**RB-MEADOW-01 · 사용자 테스트 대기.** RiverBasin4km 시작 마을에서 평소 입력 장치로 북서 출구를 나와 B3 본선을 따라간다. 초지 중심 X 2158 / Z 1220 부근으로 들어갔다가 길로 복귀하며, 발밑에 잎이 겹쳐 읽히고 꽃이 무리로 보이는지 확인한다. 시선을 낮추고 경계를 왕복할 때 색 띠, 갑자기 나타나는 포기, 길을 가리는 잎이 보이면 위치와 화면을 남긴다. 실제 TPS 이동과 CPU·GPU 프레임 비용은 미계측이다. 회신 형식은 `RB-MEADOW-01 / 통과·실패·미수행 / 위치와 실제 결과 / 화면 또는 영상`이다.
+
+#### 북서 출구 남쪽 사면의 잔디 피복 재작업
+
+사용자 캡처에서 탑뷰의 잎은 가는 선으로 흩어지고, 낮은 구도에서는 황록색 지표가 잎 사이로 넓게 드러났다. Unity Scene 뷰의 X 2151.64 / Z 1057.16에서 왼쪽 노란 나무, 뒤쪽 절벽, 오른쪽 둔덕과 전경의 꽃 세 묶음을 대조해 촬영 사면을 찾았다. 앞서 보강한 북쪽 초지에서 약 163m 떨어진 `Terrain_4_2` 구간이다. 탑뷰는 같은 사면에서 꽃 위치를 기준으로 재구성했다. [낮은 구도 기준 화면](river-basin-starter-meadow-evidence/slope-before-0.jpg) · [탑뷰 기준 화면](river-basin-starter-meadow-evidence/slope-before-1.jpg)
+
+**2026-12-06 · RiverBasin4km 저장본 반영.** Astra가 휘어진 잎 36가닥을 묶은 피복용 메시를 만들었다. 포기당 108삼각형이며, 잎은 낮게 휘는 형태와 위로 서는 형태를 섞었다. 사면의 기존 상층 잔디 4,365개를 걷고 새 잎 포기 19,425개를 배치했다. 작은 꽃 군락 506개를 보태고 큰 꽃 배치 33개를 줄였다. 새 지표 레이어는 기존 초지 텍스처를 재사용하고 잎 밑동과 색을 맞췄다. Blender 라이브 연결이 끊긴 뒤 별도 백그라운드 실행에서 원본 저장과 FBX 내보내기를 마쳤다. Terrain Detail이 읽는 메시 좌표에 축과 미터 단위를 적용하고 Unity 가져오기와 저장 화면을 확인했다. [Blender 원본](../../Tools/RiverBasinWorld/StarterMeadow/SM_StarterSlope_SweptLeaves.blend) · [Unity 메시](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/StarterMeadow/SM_StarterSlope_SweptLeaves.fbx) · [파생 지형](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_4_2_StarterSlope.asset)
+
+**저장본 확인.** 작업 범위 X 2059~2216 / Z 1038~1131 안에서 식생 8,032칸, 지표 883칸이 바뀌었다. 변경 식생 칸 중심과 B3 중심선은 최소 15.23m 떨어져 있고 수면과 교차한 칸 중심은 0개다. 지형 높이·구멍·수목과 콜라이더 연결, 북쪽 기존 보강 잔디 12,908개의 배열을 대조했다. 저장 씬에서 새 지형 참조 두 곳을 이전 GUID로 돌려 계산한 SHA-256은 작업 직전 해시와 일치했다. 동일 구도에서 식생을 숨긴 화면과 색이 유사한 픽셀의 비율은 낮은 전경 86.6% → 1.2%, 탑뷰 92.0% → 8.5%로 줄었다. 동일 카메라에서 얻은 색 비교 지표다. [낮은 구도 후](river-basin-starter-meadow-evidence/slope-after-0.jpg) · [탑뷰 후](river-basin-starter-meadow-evidence/slope-after-1.jpg) · [TPS 높이 고정 카메라](river-basin-starter-meadow-evidence/slope-after-2.jpg) · [도로와 경계](river-basin-starter-meadow-evidence/slope-edge.jpg) · [저장본 검사](river-basin-starter-meadow-evidence/slope-checks.txt) · [화면 차이 측정](river-basin-starter-meadow-evidence/slope-cover.txt)
+
+**RB-MEADOW-02 · 사용자 테스트 대기.** RiverBasin4km 시작 마을 북서 출구에서 X 2152 / Z 1057 사면을 지나고 반대 방향으로 돌아온다. 평소 입력 장치로 시선을 낮췄다 높이며 전경과 중경의 잎이 이어지는지, 경계에서 잎과 색이 갑자기 끊기는지, 달리는 동안 프레임이 끊기는지 확인한다. 타일에 저장된 배치값과 메시로 계산한 전체 삼각형은 약 133만 개 늘었다. 실제 렌더링 삼각형과 CPU·GPU 프레임 시간은 미계측이다. 회신 형식은 `RB-MEADOW-02 / 통과·실패·미수행 / 위치와 실제 결과 / 화면 또는 영상`이다.
 
 ### 시작 골짜기 조감 보강
 
@@ -1867,6 +1907,12 @@ Play Mode에서 실제 플레이어를 남쪽 진입, 회관, 북동·서쪽 수
 
 ## 심리스 월드 성능 조사
 
+2026-12-06 Editor Debug, RTX 3060 Ti, 1080p Game View에서 격리 새 게임으로 서부 숲 연못 동쪽(X1000/Z2450)을 측정했다. 기존 프로필의 4× MSAA에서 정지·회전 프레임 p95는 30.60/29.29ms였고 333개 중 8개가 33.33ms를 넘었다. 시험용 2×에서는 p95 26.46/26.35ms, 344개 중 초과 0개였다. 4× 반복에서 1.35초 CPU 지연 1회가 관측됐다. 1캐스케이드와 렌더 스케일 0.7까지 낮춘 조건에서는 일관된 추가 개선이 확인되지 않았다. 각 설정의 정지·회전 표본은 약 4초이며, 단일 비교만으로 목표 달성을 판정하지 않는다.
+
+세 지점에서 반복 비교했다. 서부 숲은 정지·회전 p95 28.31/28.47ms에서 27.40/27.00ms로 줄었다. 시작 지역(X2317/Z959)은 47.18/46.22ms에서 42.78/45.91ms로 줄었으나 평균 27.35/27.40FPS에 머물렀다. 성채 길드 앞(X2256/Z2110)은 두 조건 모두 평균 38FPS 이상이고 p95 29ms 이하였다. 4× 회전에서 212ms, 2× 정지에서 255ms 지연이 각 한 번 있었다. 시작 지역의 남은 병목을 우선 확인한다.
+
+시작 지점에서 지형 수목 표시를 끄면 정지 드로우 콜 중앙값이 29,549에서 9,125로, 프레임 p95가 48.56ms에서 33.91ms로 줄었다. 지형의 수목 표시 한계 200~300m, 빌보드 전환 35m, 완전 LOD 수 상한 16의 영향은 작았다. 지형 정밀도와 풀, 그림자, 해상도도 개별 비교했다. 카메라 원경을 1,800m로 제한하거나 SSAO와 DBuffer를 함께 끄는 시험에서는 평균이 30FPS 전후였지만 회전 중 33.33ms 초과가 남았다. 해당 시험 변경은 복원했다.
+
 - 서부 숲 연못 동쪽에서 서쪽을 보는 기존 1080p 계측에서 전체 표시 GPU p50은 21.49·21.30ms, 수목을 끈 조건은 14.93ms였다. 현재 수목 설정에서 원경 수관과 그림자 패스를 개별 비교하고 활공 중 팝인·떨림을 함께 본다. [숲 실측](../../Tools/RiverBasinWorld/Rebuild/ForestWest_Bench_PlayMode.txt)
 - 기존 왕복 복귀 구간의 프레임 시간 p95는 기본 42.00ms, 식생 실험 비활성 41.73ms였다. X1024 경계 통과는 0회다. 첫 진입·재방문과 실제 경계 왕복에서 메인 스레드·GPU·GC·대기 시간을 나눠 기록한다. [기본](../../Tools/RiverBasinWorld/Rebuild/ForestPilot_BenchA_PlayMode.txt) · [비교](../../Tools/RiverBasinWorld/Rebuild/ForestPilot_BenchNoVegetation_PlayMode.txt)
 - Build Settings 활성 4km 프리뷰 씬에서 직접 직렬화된 Terrain·TerrainCollider 각 64개, MeshRenderer 4,515개, LODGroup 392개, PrefabInstance 4,532개를 집계했다. 청크 스트리머 GUID 직접 참조는 없었다. 시작·숲·성채·복귀의 지형·텍스처 상주 메모리를 재고 기존 발행용 스트리머의 활성화 시간과 비교한다. 성채는 전망·골목에서 실제 가시 렌더러와 그림자 드로우를 확인한 뒤 결합 여부를 판단한다.
@@ -1874,7 +1920,58 @@ Play Mode에서 실제 플레이어를 남쪽 진입, 회관, 북동·서쪽 수
 
 ### 원경 30FPS 목표
 
-RiverBasin4km의 활성 씬 렌더 설정에 [전용 URP 프로필](../../Assets/Settings/RiverBasin4km_RPAsset.asset)을 연결했다. PC 프로필에서 렌더 스케일을 0.8로 조정했다. 1080p Game View의 내부 3D 해상도는 1536×864이며 FSR 1.0과 MSAA 4×를 쓴다. 원경 수목 표시 거리와 LOD는 보존했다. 프로필 차이·씬 GUID 참조를 확인했다.
+#### 4K Editor 후속
+
+사용자가 Game View 3840×2160을 판정 해상도로 지정했다. RTX 3060 Ti/D3D11, Editor Debug 격리 Play에서 시작 지역의 4K 출력과 실제 카메라 크기를 확인했다. 스케일 0.75(2880×1620 내부)는 정지 평균 16.63FPS였다. 0.50(1920×1080 내부)의 첫 정지/회전은 19.88/18.92FPS였고 반복은 11.44/13.96FPS였다. 0.45 이하에서도 30FPS에 도달하지 않았다. 짧은 CPU Profiler 표본에서 불투명 패스의 SRP Batcher 셰이더 적용 자체 시간이 프레임당 5.6~8.1ms였고, Depth Normal 사전 패스와 ReactiveEnvironment 갱신 비용도 관측됐다.
+
+스케일 0.50에서 SSAO와 DBuffer를 잠시 끄자 시작 지역 정지 드로우 콜은 약 9,700개에서 6,460개로 줄었고 평균 FPS는 21.59에서 21.40이었다. LOD Bias 완화와 원경 제한을 더해도 기준을 충족하지 못했다. 씬 데이터 수정을 뒷받침할 일관된 이득이 없는 시험 설정은 복원했다.
+
+RiverBasin4km 씬의 Editor Play에 내부 렌더 높이 1080픽셀 상한을 지정했다. 3840×2160 출력에서 기존 FSR로 1920×1080 내부 영상을 확대한다. 출력이 낮아지면 기존 프로필의 최대 스케일 0.75 범위에서 다시 계산한다. 설정은 씬 소유권으로 관리하는 URP 복제본에 적용하며, Play 종료와 씬 전환은 기존 복원 경로를 따르게 했다. [씬 렌더 설정 코드](../../Assets/02.Scripts/Gameplay/World/SceneEnvironmentRendering.cs) · [4km 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)
+
+**4K 30FPS 목표 미달.** 최종 저장본은 3840×2160 출력, 1920×1080 내부, MSAA 2×, VSync 1로 적용됐다. 6초 예열 뒤 각 위치에서 정지 10초와 좌우 회전 12초를 측정했다. 문서의 이전 1080p 수치는 이번 판정에 합산하지 않는다.
+
+| 위치 | 평균 FPS 정지/회전 | 프레임 p95 정지/회전 |
+|---|---:|---:|
+| 시작 지역 | 20.06 / 20.78 | 61.34 / 56.71ms |
+| 서부 숲 연못 | 24.58 / 25.91 | 51.12 / 50.49ms |
+| 중앙 성채 길드 앞 | 24.38 / 24.82 | 51.26 / 50.71ms |
+
+정상 컴파일과 도메인 리로드를 확인했다. Game View를 4K→1080p→4K로 바꿨을 때 에디터 복제본의 스케일은 0.50→0.75→0.50이었고 원본 URP는 세 번 모두 0.75였다. 원시 기록은 `output/RiverBasinWorld/Editor4K/`에 보존한다.
+
+병목 분리를 위해 시작 지역에서 카메라의 월드 지오메트리만 잠시 숨긴 시험은 정지/회전 평균 34.66/39.00FPS였다. 같은 시험의 전체 월드 표본은 19.73/16.86FPS였다. 카메라 설정은 복원했다. GPU 비용을 더 줄이려면 월드 지오메트리의 불투명 패스 제출량을 낮추는 변경을 측정해야 한다.
+
+격리 Play를 종료했고 Edit Mode의 PC_RPAsset 복원, 원본 프로필 스케일 0.75와 Dirty 해제, Game View 3840×2160을 확인했다. 종료 중 에셋 가져오기와 MCP 응답 지연이 있었다. 이후 다른 아트 에셋의 가져오기 로그가 확인되어 추가 Play는 보류했다. 실제 이동·활공과 4K FSR 미술 품질은 사용자 테스트 대기다.
+
+#### 1080p 적용과 이전 계측
+
+**2026-12-06 저장본 반영.** RiverBasin4km 전용 URP 프로필의 MSAA를 4×에서 2×로 낮췄다. 지형용 침엽수 3종의 마지막 LOD 종료 기준을 화면 높이 0.4%에서 1.6%로 높였고, 같은 값을 신규 프리팹 생성 경로에도 반영했다. 실제 지형 수목 데이터와 상호작용용 프리팹은 그대로다. 시작 지역의 고정 야간 TPS 전후 화면에서 근경 수목과 설산 실루엣을 확인했다. 멀리서 작게 보이는 침엽수는 더 일찍 사라지므로 활공 중 전환은 사용자 테스트 대기다. [전용 URP 프로필](../../Assets/Settings/RiverBasin4km_RPAsset.asset) · [침엽수 프리팹](../../Assets/03.Prefabs/Environment/ReactiveTrees/RiverBasinTerrain/) · [침엽수 생성 코드](../../Assets/02.Scripts/Editor/RiverBasinTerrainTreeAuthoring.cs)
+
+시작 지역의 런타임 LOD 비교에서 MSAA 2×로 고정한 뒤 마지막 LOD를 0.4%에서 1.6%로 조정하자 정지 드로우 콜 중앙값이 29,614에서 9,732로 줄었다. 평균 정지·회전 FPS는 26.37/27.17에서 32.30/32.92로 올랐다. 짧은 반복에서 프레임 시간이 달라져 저장본 재진입 계측으로 최종 판정한다. 내부 렌더 스케일 0.8과 그림자 설정을 유지했다.
+
+**저장본 재진입 계측.** 정상 재컴파일 뒤 격리 새 게임에서 런타임 침엽수 프리팹 3종의 최종 LOD 1.6%, 지형 수목 18,395그루, 전용 URP의 2× MSAA와 스케일 0.8을 읽었다. 환경은 Unity 6000.3.21f1, Editor Debug, RTX 3060 Ti/D3D11, 1920×1080 Game View, VSync 1이다. 각 지점에서 6초 안정화 뒤 정지와 좌우 약 22도 회전을 각 15초 측정했다. 가장 느린 0.5초 구간과 프레임 p95는 별도 지표다.
+
+| 위치 | 평균 FPS 정지/회전 | 가장 느린 0.5초 구간 FPS 정지/회전 | 프레임 p95 정지/회전 | 33.33ms 초과 정지/회전 |
+|---|---:|---:|---:|---:|
+| 시작 지역 | 34.06 / 33.34 | 30.98 / 26.50 | 32.24 / 34.16ms | 15/511 · 32/500 |
+| 서부 숲 연못 | 45.72 / 44.82 | 37.07 / 33.43 | 24.64 / 26.63ms | 1/685 · 1/673 |
+| 중앙 성채 길드 앞 | 40.89 / 40.76 | 39.17 / 35.79 | 27.26 / 28.09ms | 0/613 · 4/612 |
+
+프레임 CSV와 고정 화면은 `output/RiverBasinWorld/Editor30/`에 보관한다. 시작 지역 회전의 짧은 구간 저하와 세 지점의 개별 프레임 초과가 남아 있다. 일반 입력으로 시작 지역에서 바깥길을 달린 뒤 되돌아오고, 연못 동쪽에서 회전하거나 활공해 수관이 한꺼번에 끊겨 보이는지 확인하는 검증은 사용자 테스트 대기다.
+
+**최종 내부 해상도 조정.** 0.8에서 0.75로 낮춰 1080p 출력의 내부 3D 해상도를 1440×810으로 설정했다. 시작 지역 회전 비교에서 GPU p95가 34.84ms에서 31.38ms로 줄었고 0.5초 최저 구간은 25.03FPS에서 30.48FPS로 올랐다. 0.7 반복 측정은 1.32초 CPU 지연을 포함해 변동이 컸다. 0.75의 고정 화면에서 시작 지역 근경과 능선 실루엣을 확인한 뒤 최종 저장 설정으로 선택했다.
+
+**30FPS 유지 목표 미달.** 스케일 0.75 저장본 재진입에서 시작 지역 평균 정지/회전 16.72/28.92FPS, 서부 숲 42.86/39.47FPS, 성채 35.04/34.34FPS였다. 정지 10초와 회전 12초 표본이다. 같은 세션에서 안정화 후 다시 측정했을 때도 시작 지역 14.31/15.66FPS, 서부 숲 23.92/26.02FPS, 성채 23.94/23.32FPS였다. 반복 구간은 정지 8초와 회전 10초였다. 수목 18,395그루와 시작 지점 드로우 콜 약 9,700개가 유지됐으나 CPU와 GPU 프레임 시간이 함께 늘었다. Debug, VSync 1, Game View 1080p, Profiler 비활성, 셰이더 컴파일 유휴를 확인했다. 반복 성능 저하 원인은 미확인이다.
+
+느려진 세션에서 0.75→0.8→0.75를 다시 비교했다. 시작 지역 정지 GPU p95는 50.45→64.03→50.54ms였고 평균 FPS는 19.96→17.31→19.90이었다. 0.75의 정지 비용 감소가 반복돼 설정을 유지한다. 정지·회전 모두 30FPS 목표에는 미달했다. 격리 Play를 종료하고 Game View를 이전 3840×2160으로 복원했다. 이번 판정 해상도는 1920×1080이다. Play 종료 시 `No Locale could be selected` 로그가 1건 기록됐다.
+
+**사용자 테스트 대기.** Editor Debug에서 Game View를 Full HD로 맞추고 별도 테스트 슬롯과 평소 입력 장치로 진행한다.
+
+- `RB-PERF-01` 시작 지역 우물 앞에서 북쪽과 북서쪽을 번갈아 보고 바깥길을 달려 왕복한다. 로딩이 끝난 평상시 0.5초 FPS 표시가 30 아래로 반복 하락하거나 조작 중 끊김이 있으면 발생 시점과 방향을 남긴다.
+- `RB-PERF-02` 서부 숲 연못 동쪽에서 반대편 능선을 보고 낮게 이동한 뒤 활공한다. 수관이 덩어리째 사라지거나 밝기가 떨리면 위치와 방향, 가능하면 화면을 남긴다.
+
+회신 형식은 `항목 ID / 통과·실패·미수행 / 해상도 및 화면에 표시된 FPS / 위치와 증상`이다.
+
+**2026-12-01 적용 이력.** RiverBasin4km의 활성 씬 렌더 설정에 [전용 URP 프로필](../../Assets/Settings/RiverBasin4km_RPAsset.asset)을 연결했다. PC 프로필에서 렌더 스케일을 0.8로 조정했다. 당시 1080p Game View의 내부 3D 해상도는 1536×864였고 FSR 1.0과 MSAA 4×를 썼다. 프로필 차이·씬 GUID 참조를 확인했다.
 
 Editor Play 실측은 대기 중이다. Boot 편집 상태에서 격리 세션 상태 조회가 연결 종료로 반복 실패했다. 1080p Game View에서 시작 후 숲 연못 동쪽(X1000/Z2450)에서 서쪽을 향해 로딩·셰이더 준비가 끝난 뒤 30초씩 정지·좌우 회전한다. 프레임 간격의 최대값, 33.33ms 초과 횟수, CPU/GPU p95와 능선 수관 반짝임을 기록한다. 목표는 두 구간 모두 초과 0프레임이다.
 

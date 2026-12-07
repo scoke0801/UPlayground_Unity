@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ccde3315391dbd47897c34a4aaef462, type: 3}
+  m_Name: FLOW_RiverBasinBridge
+  m_EditorClassIdentifier: UPlayGround.FlowGraph::UPlayGround.FlowGraph.FlowGraphSO
+  graphId: rb_stone_bridge
+  nodes:
+  - rid: 635101
+  - rid: 635102
+  - rid: 635103
+  connections:
+  - fromNodeId: rb_bridge_fight_enter
+    fromPort: Out
+    toNodeId: rb_bridge_available
+    toPort: In
+  - fromNodeId: rb_bridge_available
+    fromPort: True
+    toNodeId: rb_bridge_accept
+    toPort: In
+  editorGroups: []
+  variables: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 635101
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_bridge_fight_enter
+        editorPosition: {x: 0, y: 0}
+        editorLabel: 석교 조우 접근
+        repeatPolicy: 5
+        cooldownSeconds: 1
+        volumeId: rb_bridge_fight
+        phase: 0
+    - rid: 635102
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_bridge_available
+        editorPosition: {x: 270, y: 0}
+        editorLabel: 석교 의뢰 수락 가능
+        questId: quest_sub_river_basin_bridge
+        expectedStatus: 1
+    - rid: 635103
+      type: {class: StartQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_bridge_accept
+        editorPosition: {x: 540, y: 0}
+        editorLabel: 석교의 큰 놈
+        questId: quest_sub_river_basin_bridge

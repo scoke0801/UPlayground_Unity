@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_sub_river_basin_bridge
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_sub_river_basin_bridge
+  questName: 석교의 큰 놈
+  questType: 1
+  shortSummary: 석교 너머 길에 버티고 선 괴물들을 물리치자.
+  questDescription: 석교를 건너자 커다란 나무 괴물과 어린잎 두 마리가 길을 막고 있다.
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds: []
+  requiredStoryProgress: 0
+  autoAcceptOnNewGame: 0
+  autoAcceptNextQuestIds: []
+  objectives:
+  - objectiveId: clear_bridge
+    description: 석교 너머의 괴물 세 마리 쓰러뜨리기
+    type: 9
+    targetStringId: rb_bridge_cleared
+    markerLocationId: rb_bridge_fight
+    markerIntent: 2
+    requiredCount: 1
+    satisfiedByFact: 3
+    factArgument: rb_stone_bridge_encounter_cleared
+  reward:
+    gold: 0
+    exp: 0
+    items: []
+  showInHudOnUpdate: 1
+  autoComplete: 1
+  isRepeatable: 0

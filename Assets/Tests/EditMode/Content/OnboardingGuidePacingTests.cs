@@ -4,7 +4,11 @@ using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Event;
+using UPlayGround.Data.Item;
+using UPlayGround.Data.Party;
+using UPlayGround.Data.Path;
 using UPlayGround.Data.Quest;
 using UPlayGround.Data.Save;
 using UPlayGround.Data.UI;
@@ -16,6 +20,29 @@ namespace UPlayGround.Content.Tests
     {
         private const string ConfigPath = "Assets/10.Datas/Guide/FirstTimeGuideConfig.asset";
         private const BindingFlags Private = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        [TestCase("Raon")]
+        [TestCase("Arin")]
+        public void 첫_무기_보상과_착용_안내가_시작_캐릭터의_무기에_맞는다(string characterName)
+        {
+            var config = AssetDatabase.LoadAssetAtPath<FirstTimeGuideConfigSO>(ConfigPath);
+            var guide = new List<FirstTimeGuideEntry>(config.Entries)
+                .Find(entry => entry.GuideId == "Guide.RiverBasin.EquipSword");
+            var quest = AssetDatabase.LoadAssetAtPath<QuestSO>(
+                "Assets/10.Datas/Quest/quest_main_river_basin_prepare.asset");
+            var database = AssetDatabase.LoadAssetAtPath<ItemDatabase>("Assets/10.Datas/Path/ItemDatabase.asset");
+            var character = AssetDatabase.LoadAssetAtPath<PlayerCharacterDefinitionSO>(
+                $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{characterName}.asset");
+
+            Assert.That(guide, Is.Not.Null);
+            Assert.That(guide.Quest, Is.SameAs(quest));
+            Assert.That(quest.reward.items.Exists(item => item.itemId == guide.EquipItemId && item.count == 1), Is.True);
+            Assert.That(database.GetItemById(guide.EquipItemId), Is.TypeOf<EquipmentSO>());
+            var weapon = (EquipmentSO)database.GetItemById(guide.EquipItemId);
+            Assert.That(weapon.equipSlot, Is.EqualTo(EquipPosition.RightHand));
+            Assert.That(weapon.HasUsableWeaponVisual, Is.True);
+            Assert.That(character.defaultWeaponType.AcceptsMainWeaponItem(weapon.weaponType), Is.True);
+        }
 
         [Test]
         public void 강유역은_장비_안내를_띄우지_않고_다른_월드는_공용_안내를_쓴다()
@@ -72,6 +99,32 @@ namespace UPlayGround.Content.Tests
                 type.GetField("_hasShownPopup", Private).SetValue(manager, true);
                 int index = (int)find.Invoke(manager, null);
                 Assert.That(Pending(type, manager)[index], Is.EqualTo("Guide.Combat"));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(owner); }
+        }
+
+        [Test]
+        public void 교대를_안내한_직후에도_석교_공격의_막기를_안내한다()
+        {
+            Type type = Type.GetType("UPlayGround.Manager.GameGuideManager, Assembly-CSharp", true);
+            var owner = new GameObject("BridgeHintIntervalTest");
+            owner.SetActive(false);
+            try
+            {
+                var manager = owner.AddComponent(type);
+                var config = AssetDatabase.LoadAssetAtPath<FirstTimeGuideConfigSO>(ConfigPath);
+                type.GetField("_config", Private).SetValue(manager, config);
+                var entryList = new List<FirstTimeGuideEntry>(config.Entries);
+                var swap = entryList.Find(entry => entry.GuideId == "Guide.RiverBasin.BridgeSwap");
+                var guard = entryList.Find(entry => entry.GuideId == "Guide.RiverBasin.BridgeGuard");
+                var sword = entryList.Find(entry => entry.GuideId == "Guide.RiverBasin.EquipSword");
+                Assert.That(swap, Is.Not.Null);
+                Assert.That(guard, Is.Not.Null);
+                Assert.That(sword, Is.Not.Null);
+                type.GetField("_lastShownHint", Private).SetValue(manager, swap);
+                var canShow = type.GetMethod("CanShowHintAtInterval", Private);
+                Assert.That((bool)canShow.Invoke(manager, new object[] { guard }), Is.True);
+                Assert.That((bool)canShow.Invoke(manager, new object[] { sword }), Is.False);
             }
             finally { UnityEngine.Object.DestroyImmediate(owner); }
         }

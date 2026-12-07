@@ -109,7 +109,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterChaseDistance: 14
     monsterDefeatedFlag: rb_stone_bridge_leaf_2_defeated
-    monsterDefeatedQuestEventId: 
+    monsterDefeatedQuestEventId: rb_bridge_cleared
     monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 1
@@ -134,7 +134,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterChaseDistance: 14
     monsterDefeatedFlag: rb_stone_bridge_leaf_3_defeated
-    monsterDefeatedQuestEventId: 
+    monsterDefeatedQuestEventId: rb_bridge_cleared
     monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 1
@@ -266,9 +266,9 @@ MonoBehaviour:
   - placementGuid: ebdd26253bfb4db5885445f16c5f5cbd
     prefabId: 
     sceneEntityGuid: ebdd26253bfb4db5885445f16c5f5cbd
-    sourceKind: 1
-    actorId: 
-    prefab: {fileID: 919132149155446097, guid: 5b71f5fc67e37194c90e354c3f49b010, type: 3}
+    sourceKind: 0
+    actorId: Slime
+    prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
     itemCount: 1
@@ -281,7 +281,7 @@ MonoBehaviour:
     cellId: 
     randomSeed: 0
     initiallyActive: 1
-    spawnWhenNearby: 0
+    spawnWhenNearby: 1
     monsterChaseDistance: -1
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -291,9 +291,9 @@ MonoBehaviour:
   - placementGuid: 37ec17fb9a684f21a445dd049169a76a
     prefabId: 
     sceneEntityGuid: 37ec17fb9a684f21a445dd049169a76a
-    sourceKind: 1
-    actorId: 
-    prefab: {fileID: 1150520082560287659, guid: 7fd2ab1b2a6150c4d833d73a7de07617, type: 3}
+    sourceKind: 0
+    actorId: StumpTreant
+    prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
     itemCount: 1
@@ -306,7 +306,7 @@ MonoBehaviour:
     cellId: 
     randomSeed: 0
     initiallyActive: 1
-    spawnWhenNearby: 0
+    spawnWhenNearby: 1
     monsterChaseDistance: -1
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -316,9 +316,9 @@ MonoBehaviour:
   - placementGuid: 41eb6431453146d2bc8f952abe1cd83d
     prefabId: 
     sceneEntityGuid: 41eb6431453146d2bc8f952abe1cd83d
-    sourceKind: 1
-    actorId: 
-    prefab: {fileID: 919132149155446097, guid: 1c36739af4221714081cc0e238d19e98, type: 3}
+    sourceKind: 0
+    actorId: GiantSnail
+    prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
     itemCount: 1
@@ -331,7 +331,7 @@ MonoBehaviour:
     cellId: 
     randomSeed: 0
     initiallyActive: 1
-    spawnWhenNearby: 0
+    spawnWhenNearby: 1
     monsterChaseDistance: -1
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -429,6 +429,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterChaseDistance: 14
     monsterDefeatedFlag: rb_stone_bridge_ent_defeated
+    monsterDefeatedQuestEventId: rb_bridge_cleared
     monsterEncounterCompletedFlag: rb_stone_bridge_encounter_cleared
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 1
@@ -456,7 +457,7 @@ MonoBehaviour:
     sceneEntityGuid: b409a590fcc849fc9604b3454736489a
     sourceKind: 1
     prefab: {fileID: 17843099, guid: c806ff3a39f343659c94c76fd55e3698, type: 3}
-    position: {x: 2477, y: 23.6, z: 1069.9}
+    position: {x: 2477, y: 23.6, z: 1068.55}
     rotation: {x: 0, y: 0, z: 0, w: 1}
     scale: {x: 1, y: 1, z: 1}
     initiallyActive: 1
@@ -464,7 +465,7 @@ MonoBehaviour:
     sceneEntityGuid: 73067b80eac045c490efeaa82c2c36bc
     sourceKind: 1
     prefab: {fileID: 8802397397135298690, guid: fd0b7b64ec0b6e2428654e037490ca8d, type: 3}
-    position: {x: 2477, y: 23.88, z: 1069.9}
+    position: {x: 2477, y: 23.88, z: 1068.55}
     rotation: {x: 0, y: 0.258819, z: 0, w: 0.965926}
     scale: {x: 0.48, y: 0.48, z: 0.48}
     initiallyActive: 1
@@ -560,6 +561,14 @@ MonoBehaviour:
     rotation: {x: 0, y: 0.9961947, z: 0, w: 0.08715574}
     scale: {x: 1, y: 1, z: 1}
     initiallyActive: 1
+  - placementGuid: e6d665609d5a404b8fe11647f8c11511
+    sceneEntityGuid: d11012ea9dfd4a3395f4d34fa09d4580
+    sourceKind: 1
+    prefab: {fileID: 17843099, guid: 8daf235835884213987afbf1214bedd1, type: 3}
+    position: {x: 1909.5, y: 60.755, z: 1994}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    initiallyActive: 1
   spawnMonstersByProximity: 1
   monsterSpawnCellSize: 64
   monsterSpawnDistance: 64
@@ -568,9 +577,9 @@ MonoBehaviour:
   monsterSpawnBudgetMilliseconds: 2
   _monsterSpawnAreas:
   - bounds:
-      m_Center: {x: 2253, y: 38.1337, z: 1046.5}
-      m_Extent: {x: 9, y: 0.18310165, z: 5.5}
-    recordIndices: 000000000100000002000000
+      m_Center: {x: 2253, y: 38.194733, z: 1063.5}
+      m_Extent: {x: 9, y: 0.244133, z: 22.5}
+    recordIndices: 0000000001000000020000000a000000
   - bounds:
       m_Center: {x: 1907, y: 60.60329, z: 1992}
       m_Extent: {x: 3, y: 0.16602, z: 3}
@@ -583,6 +592,10 @@ MonoBehaviour:
       m_Center: {x: 2117.6506, y: 42.05992, z: 1158.5531}
       m_Extent: {x: 0, y: 0, z: 0}
     recordIndices: 08000000
+  - bounds:
+      m_Center: {x: 2262.5, y: 38.914974, z: 1100}
+      m_Extent: {x: 5.5, y: 0.18311691, z: 5}
+    recordIndices: 0b0000000c000000
   - bounds:
       m_Center: {x: 2000.5, y: 42.369774, z: 1232.5}
       m_Extent: {x: 4.5, y: 0.51272583, z: 4.5}

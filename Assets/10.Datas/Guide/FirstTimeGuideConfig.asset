@@ -85,27 +85,18 @@ MonoBehaviour:
     _safeDelaySeconds: 0
     _suppressInWorld: 1
     _ignoresMinimumInterval: 0
-  - _guideId: Guide.RiverBasin.QuestGuidance
-    _milestoneEvent: -1
-    _hintText: 길 보기
-    _hintInputMap: PlayerAction
-    _hintInputAction: Guide
-    _completedBy: 6
-    _priority: 10
-    _worldMapId: RiverBasin4km
-    _quest: {fileID: 11400000, guid: 5ab132fc9a53ccc4586f3fb30b2c35d7, type: 2}
-    _requiresTracking: 1
   - _guideId: Guide.RiverBasin.EquipSword
     _milestoneEvent: -1
     _hintText: 칼 차기
     _hintInputMap: UI
     _hintInputAction: Inventory
+    _hintFallbackInputAction: MenuPanel
     _completedBy: -1
     _priority: 20
     _worldMapId: RiverBasin4km
     _quest: {fileID: 11400000, guid: 5ab132fc9a53ccc4586f3fb30b2c35d7, type: 2}
     _afterQuestCompleted: 1
-    _equipItemId: 1001
+    _equipItemId: 7001
   - _guideId: Guide.RiverBasin.Dodge
     _milestoneEvent: -1
     _hintText: 피하기
@@ -150,6 +141,7 @@ MonoBehaviour:
     _hintText: 행글라이더 달기
     _hintInputMap: UI
     _hintInputAction: Inventory
+    _hintFallbackInputAction: MenuPanel
     _completedBy: -1
     _priority: 30
     _worldMapId: RiverBasin4km
@@ -174,8 +166,8 @@ MonoBehaviour:
     _allowHintInCombat: 1
     _priority: 85
     _worldMapId: RiverBasin4km
-    _quest: {fileID: 11400000, guid: 2c3b95bfe67c4244580ce7b3966a128f, type: 2}
-    _nearMarkerId: rb_side_citadel_sign
+    _quest: {fileID: 11400000, guid: 79366378853743c49ff5642f8bf178a3, type: 2}
+    _nearMarkerId: rb_bridge_fight
     _nearMarkerRadius: 28
     _threatMotion:
       value: Ent.Attack.1.01
@@ -190,8 +182,8 @@ MonoBehaviour:
     _allowHintInCombat: 1
     _priority: 65
     _worldMapId: RiverBasin4km
-    _quest: {fileID: 11400000, guid: 2c3b95bfe67c4244580ce7b3966a128f, type: 2}
-    _nearMarkerId: rb_side_citadel_sign
+    _quest: {fileID: 11400000, guid: 79366378853743c49ff5642f8bf178a3, type: 2}
+    _nearMarkerId: rb_bridge_fight
     _nearMarkerRadius: 24
     _blockedByFlag: rb_stone_bridge_encounter_cleared
   - _guideId: Guide.RiverBasin.EquipGuildShoes
@@ -199,6 +191,7 @@ MonoBehaviour:
     _hintText: 새 신발 신기
     _hintInputMap: UI
     _hintInputAction: Inventory
+    _hintFallbackInputAction: MenuPanel
     _completedBy: -1
     _priority: 30
     _worldMapId: RiverBasin4km

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using UPlayGround.Combat;
-using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Data.EnumType;
 using UnityEngine;
 using UPlayGround.Data.Event;
@@ -318,7 +317,7 @@ namespace UPlayGround.Manager
             if (entry.ThreatMotion.IsValid && !HasApproachingAttack(entry, playerPosition))
                 return false;
             if (entry.CompletedBy == GameMilestoneEvent.Guarded
-                && _party?.ActiveCharacter?.Animator?.HasMotion(MotionTags.Guard, true) != true)
+                && _party?.ActiveCharacter?.CanPlayGuardMotion() != true)
                 return false;
             if (entry.CompletedBy == GameMilestoneEvent.SwappedCharacter && _party?.BattleOrder?.Count < 2)
                 return false;
@@ -394,8 +393,7 @@ namespace UPlayGround.Manager
                 var entry = _pendingGuides[i];
                 if (!entry.IsHint || !MatchesWorld(entry) || (player.IsInCombat && !entry.AllowHintInCombat))
                     continue;
-                if (_lastShownHint != null && !ReferenceEquals(entry, _lastShownHint)
-                    && _secondsSinceLastHint < _config.MinimumNewHintIntervalSeconds)
+                if (!CanShowHintAtInterval(entry))
                     continue;
 
                 if (!ReferenceEquals(entry, _hintCandidate))
@@ -420,6 +418,11 @@ namespace UPlayGround.Manager
             }
             ResetHint();
         }
+
+        private bool CanShowHintAtInterval(FirstTimeGuideEntry entry) =>
+            _lastShownHint == null || ReferenceEquals(entry, _lastShownHint)
+            || _secondsSinceLastHint >= _config.MinimumNewHintIntervalSeconds
+            || (entry.ThreatMotion.IsValid && entry.Priority > _lastShownHint.Priority);
 
         private void AdvanceHintInterval(float deltaTime)
         {

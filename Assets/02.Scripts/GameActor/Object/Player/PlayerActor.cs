@@ -178,6 +178,18 @@ namespace UPlayGround
         public bool                        IsSwapEvadeCounterAvailable => ActorTime <= _swapEvadeCounterInputEndTime;
         public bool                        IsStaggerImmune       => ActorTime <= _staggerImmuneEndTime;
 
+        /// <summary>현재 자세나 발도 후에 막기 모션을 재생할 수 있는지 확인한다.</summary>
+        public bool CanPlayGuardMotion()
+        {
+            var guard = UPlayGround.Data.Actor.Animation.MotionTags.Guard;
+            if (_playerActorAnimator?.HasMotion(guard) == true)
+                return true;
+
+            var motionSet = _playerActorAnimator?.PlayerMotionSet;
+            return motionSet != null && _equipment?.CanToggleMainWeapon() == true
+                && _playerActorAnimator.HasMotion(motionSet.GetMotionSetAsset(_equipment.GetMainWeaponType(), guard));
+        }
+
         /// <summary>
         /// 현재 활성 플레이어가 Drink 모션을 시작할 수 있는지 확인한다.
         /// 소모품 사용 가능 여부와는 별개이며, 비전투 Idle 상태이고 Drink MotionSet이 있을 때만 true다.

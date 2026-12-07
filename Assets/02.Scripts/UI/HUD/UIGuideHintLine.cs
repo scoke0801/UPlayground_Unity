@@ -22,7 +22,7 @@ namespace UPlayGround.UI
         public static UIGuideHintLine Create(Transform parent, InputGlyphDataSO glyphs)
         {
             var root = new GameObject("GuideHint", typeof(RectTransform), typeof(CanvasGroup),
-                typeof(Image), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter), typeof(UIGuideHintLine));
+                typeof(Image), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
             root.SetActive(false);
             var rect = (RectTransform)root.transform;
             rect.SetParent(parent, false);
@@ -40,7 +40,7 @@ namespace UPlayGround.UI
             var fit = root.GetComponent<ContentSizeFitter>();
             fit.horizontalFit = fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            var view = root.GetComponent<UIGuideHintLine>();
+            var view = root.AddComponent<UIGuideHintLine>();
             view._glyphs = glyphs;
             var keysObject = new GameObject("Keys", typeof(RectTransform), typeof(HorizontalLayoutGroup));
             view._keys = (RectTransform)keysObject.transform;
@@ -92,6 +92,10 @@ namespace UPlayGround.UI
                 ? InputGlyphResolver.Resolve(_entry.HintInputMap, _entry.HintInputAction,
                     _input.ActiveDevice, _input.GamepadBrand, _glyphs)
                 : default;
+            if (!glyphs.IsValid && _entry != null && _input != null
+                && !string.IsNullOrEmpty(_entry.HintFallbackInputAction))
+                glyphs = InputGlyphResolver.Resolve(_entry.HintInputMap, _entry.HintFallbackInputAction,
+                    _input.ActiveDevice, _input.GamepadBrand, _glyphs);
             int count = glyphs.IsValid ? glyphs.Count : 0;
             _keys.gameObject.SetActive(count > 0);
             for (int i = 0; i < count; i++)

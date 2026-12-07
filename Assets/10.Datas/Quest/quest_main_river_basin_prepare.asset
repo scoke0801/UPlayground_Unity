@@ -72,7 +72,7 @@ MonoBehaviour:
     gold: 0
     exp: 0
     items:
-    - itemId: 1001
+    - itemId: 7001
       count: 1
     - itemId: 200001
       count: 3

@@ -54,7 +54,7 @@ namespace UPlayGround.State
                 RuntimeLogCategory.Combat | RuntimeLogCategory.Player,
                 "[PlayerGuardState] 방어 시작",
                 playerActor);
-            if (playerActor.Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Guard, true) == false)
+            if (!playerActor.CanPlayGuardMotion())
             {
                 TransitionToIdleOrMove();
                 return;
@@ -75,7 +75,6 @@ namespace UPlayGround.State
             }
 
             _combat.IsGuarding = true;
-            Svc.EventPublisher?.Send(GameMilestoneEvent.Guarded);
             _combat.OnGuardStart();
             _combat.RefreshCombatState();
 
@@ -207,6 +206,7 @@ namespace UPlayGround.State
                 return;
             }
 
+            Svc.EventPublisher?.Send(GameMilestoneEvent.Guarded);
             bool isPerfectGuard = outcome == DefenseOutcome.PerfectGuard;
             
             // Block 모션이 없는 무기(예: Whip)면 재생 결과가 null이므로 그대로 가드 루프를 유지한다.
@@ -250,9 +250,13 @@ namespace UPlayGround.State
             }
             else
             {
-                var socketTM = playerActor.GetSocket(ActorSocketType.GuardPosition);
-                ActorSvc.Objects.ShowFX(FXKeyType.playerGuardFX, socketTM.position);
-                Svc.Sound?.PlaySfx(GameSoundKey.CombatGuard, socketTM.position);
+                var feedbackSocket = playerActor.GetSocket(ActorSocketType.GuardPosition);
+                if (feedbackSocket == null)
+                    feedbackSocket = playerActor.GetSocket(ActorSocketType.Center);
+
+                Vector3 feedbackPosition = feedbackSocket != null ? feedbackSocket.position : playerActor.transform.position;
+                ActorSvc.Objects?.ShowFX(FXKeyType.playerGuardFX, feedbackPosition);
+                Svc.Sound?.PlaySfx(GameSoundKey.CombatGuard, feedbackPosition);
             }
         }
 

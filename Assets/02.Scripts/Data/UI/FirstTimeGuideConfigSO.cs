@@ -16,6 +16,8 @@ namespace UPlayGround.Data.UI
         [SerializeField] private string _hintText;
         [SerializeField] private string _hintInputMap;
         [SerializeField] private string _hintInputAction;
+        [Tooltip("현재 장치에 기본 동작이 연결되지 않았을 때 표시할 같은 입력 맵의 동작.")]
+        [SerializeField] private string _hintFallbackInputAction;
         [SerializeField] private GameMilestoneEvent _completedBy = GameMilestoneEvent.Unspecified;
         [SerializeField] private bool _allowHintInCombat;
         [SerializeField] private QuestSO _quest;
@@ -48,6 +50,7 @@ namespace UPlayGround.Data.UI
         public string HintText => _hintText;
         public string HintInputMap => _hintInputMap;
         public string HintInputAction => _hintInputAction;
+        public string HintFallbackInputAction => _hintFallbackInputAction;
         public GameMilestoneEvent CompletedBy => _completedBy;
         public bool AllowHintInCombat => _allowHintInCombat;
         public QuestSO Quest => _quest;

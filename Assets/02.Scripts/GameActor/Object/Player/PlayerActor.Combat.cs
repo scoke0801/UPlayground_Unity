@@ -222,7 +222,11 @@ namespace UPlayGround
                 return;
             }
             _combat.NotifyDefenseSucceeded(result.DefenseOutcome);
-            if (guard) NotifyPassiveActivation(PassiveActivationType.PerfectGuard);
+            if (guard)
+            {
+                Svc.EventPublisher?.Send(GameMilestoneEvent.Guarded);
+                NotifyPassiveActivation(PassiveActivationType.PerfectGuard);
+            }
             GameCombatMgr?.PlayDefenseSuccess(result.DefenseOutcome, this, null, attack, result.Hit.HitPoint, _parryFxName);
         }
 

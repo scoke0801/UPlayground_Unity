@@ -6,8 +6,10 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UPlayGround.Data.Crafting;
 using UPlayGround.Data.Ability;
+using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Item;
 using UPlayGround.Data.Path;
+using UPlayGround.Data.Quest;
 using UPlayGround.Data.Save;
 
 namespace UPlayGround.Manager
@@ -39,7 +41,8 @@ namespace UPlayGround.Manager
         private readonly Dictionary<int, int>  _itemCollectCounts = new Dictionary<int, int>();
 
         // DB 로드 전에 LoadGame()이 호출될 경우 pending 보관
-        private RecipeSaveData _pendingLoad;
+        private GameSaveData _pendingLoad;
+        private IDisposable _questCompletionSubscription;
 
         private int   _craftingRecipeID  = -1;
         private int   _craftingQuantity  = 1;
@@ -73,9 +76,16 @@ namespace UPlayGround.Manager
         public UniTask InitializeAsync(CancellationToken cancellationToken) =>
             LoadDatabaseAsync(cancellationToken);
 
-        public void AfterInit() { }
+        public void AfterInit()
+        {
+            _questCompletionSubscription = Svc.Events?.Subscribe<QuestEvent, QuestStateEventData>(
+                QuestEvent.QuestCompleted, OnQuestCompleted, EventSubscriptionScope.Global);
+        }
+
         public void Dispose()
         {
+            _questCompletionSubscription?.Dispose();
+            _questCompletionSubscription = null;
             _db = null;
             IsDBLoaded = false;
         }
@@ -378,7 +388,9 @@ namespace UPlayGround.Manager
         /// 몬스터 처치, 아이템 수집 등 외부 이벤트 발생 후 호출하거나,
         /// 자동으로 OnCraftingCompleted 이후에 호출된다.
         /// </summary>
-        public void CheckUnlockConditions()
+        public void CheckUnlockConditions() => CheckUnlockConditions(null);
+
+        private void CheckUnlockConditions(Predicate<string> isQuestCompleted)
         {
             if (!IsDBLoaded) return;
 
@@ -388,12 +400,12 @@ namespace UPlayGround.Manager
 
                 var cond = _db.GetUnlockCondition(id);
                 // 조건이 없거나 None이면 즉시 언락
-                if (cond == null || EvaluateCondition(cond))
+                if (cond == null || EvaluateCondition(cond, isQuestCompleted))
                     UnlockRecipe(id);
             }
         }
 
-        private bool EvaluateCondition(RecipeUnlockCondition cond)
+        private bool EvaluateCondition(RecipeUnlockCondition cond, Predicate<string> isQuestCompleted)
         {
             return cond.conditionType switch
             {
@@ -413,8 +425,18 @@ namespace UPlayGround.Manager
                     _craftCounts.TryGetValue(cond.conditionValue, out var cnt)
                     && cnt >= Mathf.Max(1, cond.conditionValue2),
 
+                UnlockConditionType.QuestCompleted =>
+                    !string.IsNullOrEmpty(cond.conditionStringValue)
+                    && isQuestCompleted?.Invoke(cond.conditionStringValue) == true,
+
                 _ => false
             };
+        }
+
+        private void OnQuestCompleted(QuestStateEventData data)
+        {
+            if (!string.IsNullOrEmpty(data?.QuestId))
+                CheckUnlockConditions(questId => questId == data.QuestId);
         }
 
         #endregion
@@ -626,7 +648,7 @@ namespace UPlayGround.Manager
 
         public void ImportSaveData(GameSaveData saveData)
         {
-            _pendingLoad = saveData.recipe;
+            _pendingLoad = saveData;
 
             // DB가 이미 로드된 경우 즉시 복원
             if (IsDBLoaded)
@@ -657,7 +679,8 @@ namespace UPlayGround.Manager
 
         private void ApplyPendingLoad()
         {
-            var data = _pendingLoad;
+            var saved = _pendingLoad;
+            var data = saved.recipe ?? new RecipeSaveData();
             _pendingLoad = null;
 
             // 전체 초기화 후 저장된 언락 상태 복원
@@ -688,7 +711,9 @@ namespace UPlayGround.Manager
             foreach (var kv in data.itemCollectCounts ?? new Dictionary<int, int>())
                 _itemCollectCounts[kv.Key] = kv.Value;
 
-            CheckUnlockConditions();
+            // 퀘스트 매니저가 아직 복원되기 전에도 같은 저장의 완료 기록을 읽는다.
+            var completedQuestIds = saved.quest?.completedQuestIds;
+            CheckUnlockConditions(completedQuestIds == null ? null : completedQuestIds.Contains);
         }
 
         #endregion

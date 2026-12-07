@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
+using UPlayGround.Data.Crafting;
+using UPlayGround.Data.Path;
 using UPlayGround.Data.Quest;
 
 namespace UPlayGround.Content.Tests
@@ -9,6 +11,18 @@ namespace UPlayGround.Content.Tests
     /// <summary>마루 의뢰의 행글라이더 단계가 이미 해낸 일과 이전 저장에서 막히지 않는지 확인한다.</summary>
     public sealed class CarrierGliderQuestTests
     {
+        [Test]
+        public void 튼튼한_행글라이더_제작은_길드_보고를_마친_뒤_열린다()
+        {
+            var database = AssetDatabase.LoadAssetAtPath<RecipeDatabase>("Assets/10.Datas/Craft/RecipeDatabase.asset");
+            var road = AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/10.Datas/Quest/quest_main_river_basin_road.asset");
+
+            var condition = database.AllUnlockConditions.Single(entry => entry.recipeID == 50);
+            Assert.That(condition.conditionType, Is.EqualTo(UnlockConditionType.QuestCompleted));
+            Assert.That(condition.conditionStringValue, Is.EqualTo(road.questId));
+            Assert.That(database.AllIngredients.Any(entry => entry.recipeID == 50 && entry.ingredientItemID == 601), Is.True);
+        }
+
         private static QuestRuntimeData Load(params string[] completed)
         {
             var quest = AssetDatabase.LoadAssetAtPath<QuestSO>("Assets/10.Datas/Quest/quest_sub_river_basin_carrier.asset");

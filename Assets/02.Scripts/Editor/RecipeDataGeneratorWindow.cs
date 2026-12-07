@@ -737,6 +737,13 @@ namespace UPlayGround.Data.Crafting.Editor
                     section.Add(MakeMinClampedIntField("조건 레시피 ID", _unlockConditionValue, 1, v => _unlockConditionValue = v));
                     section.Add(MakeMinClampedIntField("제작 횟수", _unlockConditionValue2, 1, v => _unlockConditionValue2 = v));
                     break;
+                case UnlockConditionType.QuestCompleted:
+                {
+                    var questField = new TextField("완료할 퀘스트 ID") { value = _unlockConditionStringValue };
+                    questField.RegisterValueChangedCallback(evt => _unlockConditionStringValue = evt.newValue.Trim());
+                    section.Add(questField);
+                    break;
+                }
                 case UnlockConditionType.MonsterKill:
                 {
                     var actorField = new TextField("Actor ID") { value = _unlockConditionStringValue };
@@ -899,7 +906,7 @@ namespace UPlayGround.Data.Crafting.Editor
                     conditionType = _unlockConditionType,
                     conditionValue = _unlockConditionValue,
                     conditionValue2 = _unlockConditionValue2,
-                    conditionStringValue = _unlockConditionType == UnlockConditionType.MonsterKill
+                    conditionStringValue = _unlockConditionType is UnlockConditionType.MonsterKill or UnlockConditionType.QuestCompleted
                         ? _unlockConditionStringValue
                         : string.Empty,
                 });

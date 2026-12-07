@@ -580,10 +580,10 @@ MonoBehaviour:
     conditionValue2: 0
     conditionStringValue:
   - recipeID: 50
-    conditionType: 3
-    conditionValue: 601
-    conditionValue2: 1
-    conditionStringValue:
+    conditionType: 5
+    conditionValue: 0
+    conditionValue2: 0
+    conditionStringValue: quest_main_river_basin_road
   - recipeID: 51
     conditionType: 0
     conditionValue: 0

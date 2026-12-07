@@ -170,6 +170,9 @@ namespace UPlayGround.Tool.Editor.Validation
                     if (condition.conditionType == UnlockConditionType.MonsterKill
                         && string.IsNullOrWhiteSpace(condition.conditionStringValue) && condition.conditionValue <= 0)
                         Add(issues, EditorValidationSeverity.Warning, "Recipe", path, database, "conditionStringValue", $"MonsterKill 언락 조건의 Actor ID가 비어 있습니다: {condition.recipeID}", "MonsterActor.ActorId를 conditionStringValue에 지정하세요. 기존 숫자 ID 데이터는 conditionValue로도 동작합니다.");
+                    if (condition.conditionType == UnlockConditionType.QuestCompleted
+                        && string.IsNullOrWhiteSpace(condition.conditionStringValue))
+                        Add(issues, EditorValidationSeverity.Error, "Recipe", path, database, "conditionStringValue", $"해금에 필요한 퀘스트 ID가 비어 있습니다: {condition.recipeID}", "완료할 QuestSO의 questId를 지정하세요.");
                     if (condition.conditionType != UnlockConditionType.None && condition.conditionValue2 < 0)
                         Add(issues, EditorValidationSeverity.Warning, "Recipe", path, database, "conditionValue2", $"언락 조건 수량/횟수가 음수입니다: {condition.recipeID}", "0 이상 값을 사용하세요.");
                 }

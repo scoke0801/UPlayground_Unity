@@ -244,6 +244,18 @@ namespace UPlayGround.Data.Editor.Authoring
             });
             section.Add(typeField);
 
+            if (condition.conditionType == UnlockConditionType.QuestCompleted)
+            {
+                var questId = new TextField("완료할 퀘스트 ID") { value = condition.conditionStringValue ?? string.Empty };
+                questId.RegisterValueChangedCallback(evt =>
+                {
+                    condition.conditionStringValue = evt.newValue.Trim();
+                    MarkDirty(recipe);
+                });
+                section.Add(questId);
+                return;
+            }
+
             if (condition.conditionType == UnlockConditionType.ItemCollect
                 || condition.conditionType == UnlockConditionType.ItemHave)
             {

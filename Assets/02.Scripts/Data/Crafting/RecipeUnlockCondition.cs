@@ -21,7 +21,7 @@ namespace UPlayGround.Data.Crafting
         [Tooltip("조건 값 2 (수량, 횟수 등)")]
         public int conditionValue2;
 
-        [Tooltip("MonsterKill 목표의 MonsterActor.ActorId. 지정 시 conditionValue보다 우선한다.")]
+        [Tooltip("MonsterKill의 ActorId 또는 QuestCompleted의 퀘스트 ID.")]
         public string conditionStringValue;
     }
 
@@ -32,6 +32,7 @@ namespace UPlayGround.Data.Crafting
     ///   ItemCollect — value=아이템ID, value2=수집 수량
     ///   ItemHave    — value=아이템ID, value2=소지 수량
     ///   RecipeCraft — value=레시피ID, value2=제작 횟수
+    ///   QuestCompleted — stringValue=완료할 퀘스트 ID
     /// </summary>
     public enum UnlockConditionType
     {
@@ -40,5 +41,6 @@ namespace UPlayGround.Data.Crafting
         ItemCollect = 2,
         ItemHave    = 3,
         RecipeCraft = 4,
+        QuestCompleted = 5,
     }
 }

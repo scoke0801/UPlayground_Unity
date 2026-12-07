@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Mimic_Hurt
+  m_Mask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 0
+  - m_Path: Mimic_Surface
+    m_Weight: 0
+  - m_Path: MimicRig
+    m_Weight: 0
+  - m_Path: MimicRig/MimicRoot
+    m_Weight: 0
+  - m_Path: MimicRig/MimicRoot/Body
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Lid
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue01
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue01/TongueHitbox1
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue02
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue02/TongueHitbox2
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue03
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue03/TongueHitbox3
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue04
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue04/TongueHitbox4
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue05
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue05/TongueHitbox5
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue06
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue06/TongueHitbox6
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/Tongue07
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/BiteHitbox
+    m_Weight: 1
+  - m_Path: MimicRig/MimicRoot/Body/BodySlamHitbox
+    m_Weight: 1
+  - m_Path: Center
+    m_Weight: 0
+  - m_Path: HPBar
+    m_Weight: 0

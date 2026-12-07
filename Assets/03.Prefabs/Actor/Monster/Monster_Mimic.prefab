@@ -1045,7 +1045,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Animation.ActorAnimator
   _motionSet: {fileID: 11400000, guid: 0e26cf39b1db5c84fb8ccc05085e0211, type: 2}
-  _upperBodyMask: {fileID: 0}
+  _upperBodyMask: {fileID: 31900000, guid: 176906ff6bb93fa489492ceb6dfb24e9, type: 2}
   _upperBodyLayerIndex: 1
   _subAnimator: {fileID: 0}
   _eventExecutor: {fileID: 0}

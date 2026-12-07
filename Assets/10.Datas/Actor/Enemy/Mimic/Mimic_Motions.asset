@@ -41,3 +41,21 @@ MonoBehaviour:
     - Key:
         _tagName: Motion.Locomotion.Sprint
       Value: {fileID: 11400000, guid: 19d03bbb948d7f64aa35bb0e8ffb6ec4, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 19cd2b8e7c00d374a8d5a2446d0ad2e8, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.B
+      Value: {fileID: 11400000, guid: 19cd2b8e7c00d374a8d5a2446d0ad2e8, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.L
+      Value: {fileID: 11400000, guid: 19cd2b8e7c00d374a8d5a2446d0ad2e8, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.R
+      Value: {fileID: 11400000, guid: 19cd2b8e7c00d374a8d5a2446d0ad2e8, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Knockback
+      Value: {fileID: 11400000, guid: 19cd2b8e7c00d374a8d5a2446d0ad2e8, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 61850df6f7e9fce4c955996beae04043, type: 2}

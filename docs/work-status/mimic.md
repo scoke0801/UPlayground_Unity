@@ -51,10 +51,18 @@ Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`�
 ## Unity 전투 연결
 
 - 액터 ID `Mimic`을 기존 ActorDatabase에 등록했다. 저장된 프리팹·정의·BT를 Unity에서 다시 로드해 참조, Missing Script 0개, 3종 Ability와 본 부착 판정 8개를 확인했다. Rules JSON의 최종 수정본을 재임포트하며 BT의 GUID를 유지했다. [프리팹](../../Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab) · [액터 정의](../../Assets/10.Datas/Actor/DataBase/Mimic.asset) · [BT 원본](../../Assets/10.Datas/AI/BehaviorTree/SourceJson/EnemyBehavior_Mimic.json)
-- 순찰하지 않으며 시야가 열리고 2.4m 안으로 들어온 대상을 탐지한다. 위장용 Idle, 공개용 Reveal, 전투 대기와 도약은 각각 전용 클립이다. 깨물기 12–15프레임, 혀 채찍 16–20프레임, 몸통박치기 20–25프레임에 각 공격의 판정 볼륨을 연다. 피격·사망은 기존 상태의 대체 동작을 사용한다.
+- 순찰하지 않으며 시야가 열리고 2.4m 안으로 들어온 대상을 탐지한다. 위장용 Idle, 공개용 Reveal, 전투 대기와 도약은 각각 전용 클립이다. 깨물기 12–15프레임, 혀 채찍 16–20프레임, 몸통박치기 20–25프레임에 각 공격의 판정 볼륨을 연다.
 - Unity 컴파일 후 생성 도구를 실행했다. BT JSON strict 오류·경고 0개, EditMode `EnemyDetectionTests` 18/18 통과. 해당 검사에 일반 감지와 외부 어그로 모두에 대해 범위 밖을 거절하고 가까운 대상은 획득하는 새 사례가 포함된다.
 - 격리 Editor Play Mode에서 4.5m 외부 어그로 거절과 정지, 2.1m 감지, 공개 모션 약 1.17초, 전투 대기, 도약 추격과 3종 공격 진입을 확인했다. 1.05m 시나리오에서 깨물기 판정이 0.418초에 열린 프레임을 기록했다. 실제 플레이어의 피해 타이밍과 TPS 전투 감각은 사용자 테스트 대기다. [Play Mode 기록](evidence/mimic/Unity_RuntimeSmoke.txt)
 - 제작 중간 FBX와 초기 Blender 사본은 최종 에셋 검증 후 정리했다. 편집용 최종 Blender 원본, ImageGen 원본, Unity 임포트 파일과 각 메타를 보존했다.
+
+## 전용 피격·사망 모션
+
+- Astra가 Blender MCP에서 기존 리그를 복제해 `Mimic_Hurt`와 `Mimic_Die`를 저작했다. 격리 MCP 내보내기 응답이 시간 초과되어 복제본을 Blender에서 별도로 내보냈다. 원본 전투용 Blender·FBX·메타의 SHA-256은 작업 전과 일치한다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Reactions.blend) · [Unity 임포트 FBX](../../Assets/08.Models/Characters/Mimic/Mimic_Reactions.fbx)
+- Hurt는 30fps 기준 4프레임에 몸통·뚜껑의 반동이 가장 크고 16프레임(0.533초)에 전투 대기 자세로 돌아온다. Die는 21프레임에 상자 옆면이 바닥에 닿고 40–46프레임에 멎는다. 전체 길이는 1.533초다. [피격 정점](evidence/mimic/Blender_Mimic_Hurt_4.png) · [사망 접지](evidence/mimic/Blender_Mimic_Die_21.png) · [사망 최종 자세](evidence/mimic/Blender_Mimic_Die_46.png)
+- `Mimic_Motions`의 전후좌우 피격과 넉백 슬롯에 Hurt를, 사망 슬롯에 Die를 연결했다. 일반 피격 오버레이는 프리팹 마스크를 통해 몸통·뚜껑·혀에 적용된다. 두 모션 모두 한 번 재생하고 기존 상태 종료 처리를 따른다. [상태 모션 매핑](../../Assets/10.Datas/Actor/Enemy/Mimic/Mimic_Motions.asset) · [프리팹](../../Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab) · [피격 마스크](../../Assets/10.Datas/Actor/Enemy/Mimic/Mimic_Hurt.mask)
+- Unity Editor에서 액터 정의 → 전투 프리팹 → 모션 슬롯과 두 클립을 다시 로드했다. 격리 프리뷰에서 실제 프리팹의 두 클립을 30fps로 샘플링했다. 두 클립의 액터 루트 이동·회전은 0이며 스킨 메시의 최저점은 지면 위 3mm였다. 몸통 회전 변화는 Hurt 15.3°, Die 87.1°였다. [Unity 피격 프리뷰](evidence/mimic/Unity_Mimic_Hurt.png)
+- 연결과 프리뷰 검증 뒤 Unity Editor에서 다른 작업의 Play 세션이 실행 중이었다. 이번 작업의 Editor Play Mode 전투 검증은 미수행이며 실제 TPS 시점의 확인은 사용자 테스트 대기다. 평지에서 기본 공격과 마무리 일격으로 MI04–MI05를 확인한다.
 
 ## 사용자 플레이 검증
 
@@ -65,5 +73,7 @@ Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`�
 | MI01 위장·공개 | 3m 밖에서 정면과 후면에 잠시 서면 닫힌 상자가 가만히 있다. 2.4m 안으로 들어가면 입을 여는 동작이 한 번 재생된다. 약 1.17초간 공개가 끝날 때까지 추격·공격이 시작되지 않는다. |
 | MI02 벽과 추격 | 얇은 벽으로 사이를 가리고 접근한다. 직접 시야가 열릴 때까지 위장한다. 공개 뒤 거리를 벌리면 도약으로 따라오고, 착지할 때 땅을 지나치게 미끄러지거나 파고들지 않는다. |
 | MI03 공격 | 가까운 거리의 깨물기, 중거리의 혀 채찍과 몸통박치기를 각각 확인한다. 입·혀·몸이 닿는 순간과 피해 시점이 일치하며 한 공격에 피해가 중복되지 않는다. 몸통박치기는 예비 동작 후 앞쪽으로 나와 착지한다. |
+| MI04 피격 | 위장이 풀린 미믹에게 치명타가 아닌 기본 공격을 한 번 맞힌다. 상자와 뚜껑이 짧게 반동하고 혀가 뒤따른다. 반동 후 미믹의 대기·이동이 이어지며 상자가 순간이동하거나 지면에 파묻히지 않는다. |
+| MI05 사망 | 같은 미믹에게 마무리 일격을 가한다. 사망 모션이 한 번 재생되어 옆면으로 쓰러지고, 자세가 멎은 뒤 정리된다. 연속 피격 직후에도 피격 자세에서 사망으로 전환되며 되돌아 서거나 반복하지 않는다. |
 
 `항목 ID / 통과·실패·미수행 / 실제 결과 / 화면 또는 로그` 형식으로 기록한다. 실제 TPS 시점의 미술과 공격 예비 동작 판정은 사용자 테스트 대기다.

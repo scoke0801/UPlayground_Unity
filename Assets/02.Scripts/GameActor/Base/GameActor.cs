@@ -411,7 +411,7 @@ namespace UPlayGround
         /// 소멸 디졸브 후 파괴. 디졸브 도중 이동으로 밀리지 않게 KCC 권위를 먼저 끊는다.
         /// 디졸브 컨트롤러가 없으면 즉시 파괴한다 — 호출부가 "사라짐"을 보장받아야 한다.
         /// </summary>
-        public void PlayDissolveAndDestroy(float duration)
+        public void PlayDissolveAndDestroy(float duration, bool preferSurfaceDissolve = false)
         {
             if (MovementController?.Motor != null)
                 MovementController.Motor.enabled = false;
@@ -422,7 +422,8 @@ namespace UPlayGround
                 return;
             }
 
-            _dissolveController.StartDissolve(duration);
+            if (!preferSurfaceDissolve || !_dissolveController.TryStartSurfaceDeathDissolve(duration))
+                _dissolveController.StartDissolve(duration);
         }
 
         public bool HasSocket(ActorSocketType socketType)

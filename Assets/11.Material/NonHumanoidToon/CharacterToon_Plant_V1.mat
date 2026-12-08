@@ -1,0 +1,144 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: CharacterToon_Plant_V1
+  m_Shader: {fileID: 4800000, guid: 452134c3f025d6c42a0e543a54bd3809, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _CHARACTER_METAL
+  - _CHARACTER_MONSTER_SURFACE
+  - _CHARACTER_SURFACE_DETAIL
+  m_InvalidKeywords:
+  - _ZWRITE_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: ec6606c7325dadc4aa37283b1a0d5cec, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailGloss:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormal:
+        m_Texture: {fileID: 2800000, guid: 4b8d05f9dd3c8094a9cc60fc51a7d287, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DitherTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FabricRegions:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FringeOcclusion:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _InkMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MatCapMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MatCapTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MonsterEmissionMap:
+        m_Texture: {fileID: 2800000, guid: 8cbd967e59d732c4283688bb79a0f741, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MonsterMetallicMap:
+        m_Texture: {fileID: 2800000, guid: 8e7ba2cedd79e1e4899a68aebb53292b, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MonsterOcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MonsterSmoothnessMap:
+        m_Texture: {fileID: 2800000, guid: cdbe5b5e7ecfa144e9693d7d96ec12e1, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _StrandDirection:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ActorCameraVisibility: 1
+    - _Cull: 2
+    - _Cutoff: 0
+    - _DetailScale: 1
+    - _DstBlend: 0
+    - _FaceFeather: 0.023
+    - _FaceWeight: 0
+    - _FringeStrength: 0.38
+    - _GelCore: 1
+    - _GelFinish: 1
+    - _GelFlow: 0
+    - _Gloss: 0.05
+    - _HairWeight: 0
+    - _InkWidth: 1
+    - _LocalLightTint: 1
+    - _MatCapMultiply: 0
+    - _Metallic: 1
+    - _MonsterOcclusionStrength: 1
+    - _PaintLight: 0.75
+    - _Power: 24
+    - _RimStrength: 0.12
+    - _ShadowKeyRetention: 1
+    - _Smoothness: 0.5
+    - _SrcBlend: 1
+    - _UseFabric: 0
+    - _UseFringe: 0
+    - _UseInk: 0
+    - _UseMatCap: 0
+    - _UseMetal: 1
+    - _UseActorDissolve: 1
+    - _UseMonsterSurface: 1
+    - _UsePaint: 0
+    - _UseRim: 0
+    - _UseSurfaceDetail: 1
+    - _ZWrite: 1
+    m_Colors:
+    - _ActorDissolve: {r: 0, g: 0, b: 1, a: 0}
+    - _ActorDissolveEdgeColor: {r: 1.3, g: 0.83, b: 0.42, a: 1}
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BounceTint: {r: 0, g: 0, b: 0, a: 1}
+    - _FacePigment: {r: 1, g: 1, b: 1, a: 1}
+    - _FringeTint: {r: 0.74, g: 0.6, b: 0.7, a: 1}
+    - _HeadForward: {r: 0, g: 0, b: 1, a: 0}
+    - _HeadRight: {r: 1, g: 0, b: 0, a: 0}
+    - _InkTint: {r: 0.54999995, g: 0.38999996, b: 0.50999993, a: 1}
+    - _LusterTint: {r: 0.82, g: 0.86, b: 1, a: 1}
+    - _MatCapColor: {r: 1, g: 1, b: 1, a: 1}
+    - _MonsterEmissionColor: {r: 1, g: 0.5956318, b: 0, a: 1}
+    - _RimTint: {r: 0.85, g: 0.88, b: 1, a: 1}
+    - _Shade: {r: 0.72, g: 0.75, b: 0.8, a: 1}
+    - _ThreadColor: {r: 0.72, g: 0.56, b: 0.35999998, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

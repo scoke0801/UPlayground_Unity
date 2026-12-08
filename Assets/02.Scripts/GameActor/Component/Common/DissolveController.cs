@@ -43,6 +43,8 @@ namespace UPlayGround.Components
         private const string LilToonDissolveKeepAliveResourcePath = "Rendering/LilToonDissolveKeepAlive";
         private const string LilDissolveKeyword = "GEOM_TYPE_BRANCH_DETAIL";
         private static readonly int DissolveAmountID = Shader.PropertyToID("_DissolveAmount");
+        private static readonly int ActorDissolveID = Shader.PropertyToID("_ActorDissolve");
+        private static readonly int UseActorDissolveID = Shader.PropertyToID("_UseActorDissolve");
         private static readonly int BaseMapID = Shader.PropertyToID("_BaseMap");
         private static readonly int MainTexID = Shader.PropertyToID("_MainTex");
         private static readonly int LilDissolveParamsID = Shader.PropertyToID("_DissolveParams");
@@ -89,6 +91,10 @@ namespace UPlayGround.Components
         private readonly List<Material> _instancedMaterials = new List<Material>(); // 해제용
         private readonly List<RuntimeMaterialInfo> _runtimeMaterialInfos = new List<RuntimeMaterialInfo>();
         private readonly Dictionary<Renderer, Material[]> _preparedMaterialSets = new Dictionary<Renderer, Material[]>();
+        private readonly List<Material> _surfaceMaterials = new List<Material>();
+        private MaterialPropertyBlock _surfaceProperties;
+        private Vector4 _surfaceDissolve;
+        private bool _surfaceDissolveActive;
         private static readonly HashSet<int> _reportedMissingLilToonDissolveProperty = new HashSet<int>();
         
         private float _dissolveDuration = 2f;
@@ -105,6 +111,11 @@ namespace UPlayGround.Components
         {
             RestoreOriginalSharedMaterials();
             ReleaseInstancedMaterials();
+        }
+
+        private void OnDisable()
+        {
+            StopSurfaceDeathDissolve();
         }
         
         private void EnsureDissolveMaterialLoading()
@@ -190,6 +201,7 @@ namespace UPlayGround.Components
         public void ResetDissolve()
         {
             StopAllCoroutines();
+            StopSurfaceDeathDissolve();
 
             RestoreOriginalSharedMaterials(enableRenderers: true);
 
@@ -204,6 +216,7 @@ namespace UPlayGround.Components
         public void RefreshRenderers()
         {
             StopAllCoroutines();
+            StopSurfaceDeathDissolve();
 
             RestoreOriginalSharedMaterials();
 
@@ -237,7 +250,117 @@ namespace UPlayGround.Components
             _dissolveDuration = duration;
 
             StopAllCoroutines();
+            StopSurfaceDeathDissolve();
             StartCoroutine(DissolveRoutine(destroyOnComplete, onComplete));
+        }
+
+        public void PrepareSurfaceDeathDissolve()
+        {
+            if (_rendererInfos.Count == 0)
+                InitializeRendererData();
+
+            if (!TryGetSurfaceDeathBounds(out _))
+                return;
+
+            // 사망 순간에 SRP Batcher 경로가 바뀌면 진행도 0에서도 명암이 달라질 수 있다.
+            _surfaceProperties ??= new MaterialPropertyBlock();
+            SetSurfaceDissolveProgress(0f);
+        }
+
+        public bool TryStartSurfaceDeathDissolve(float duration)
+        {
+            if (_surfaceDissolveActive)
+                return true;
+
+            if (!TryGetSurfaceDeathBounds(out var bounds))
+                return false;
+
+            StopAllCoroutines();
+            _surfaceProperties ??= new MaterialPropertyBlock();
+            _surfaceDissolve = new Vector4(0f, bounds.min.y, 1f / Mathf.Max(bounds.size.y, 0.01f), 0f);
+            _surfaceDissolveActive = true;
+            StartCoroutine(SurfaceDeathDissolveRoutine(duration));
+            return true;
+        }
+
+        private bool TryGetSurfaceDeathBounds(out Bounds bounds)
+        {
+            bounds = default;
+            bool hasBounds = false;
+            foreach (var info in _rendererInfos)
+            {
+                var renderer = info.renderer;
+                if (renderer == null)
+                    continue;
+
+                renderer.GetSharedMaterials(_surfaceMaterials);
+                foreach (var material in _surfaceMaterials)
+                {
+                    if (material != null &&
+                        (!material.HasProperty(UseActorDissolveID) || material.GetFloat(UseActorDissolveID) < 0.5f))
+                        return false;
+                }
+
+                if (hasBounds)
+                    bounds.Encapsulate(renderer.bounds);
+                else
+                    bounds = renderer.bounds;
+                hasBounds = true;
+            }
+
+            return hasBounds;
+        }
+
+        private IEnumerator SurfaceDeathDissolveRoutine(float duration)
+        {
+            SetSurfaceDissolveProgress(0f);
+            yield return null;
+
+            float elapsed = 0f;
+            while (elapsed < duration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                SetSurfaceDissolveProgress(Mathf.Clamp01(elapsed / duration));
+                yield return null;
+            }
+
+            Destroy(gameObject);
+        }
+
+        private void StopSurfaceDeathDissolve()
+        {
+            if (!_surfaceDissolveActive)
+                return;
+
+            StopAllCoroutines();
+            SetSurfaceDissolveProgress(0f);
+            _surfaceDissolveActive = false;
+        }
+
+        private void SetSurfaceDissolveProgress(float progress)
+        {
+            _surfaceDissolve.x = progress;
+            foreach (var info in _rendererInfos)
+            {
+                var renderer = info.renderer;
+                if (renderer == null)
+                    continue;
+
+                renderer.GetPropertyBlock(_surfaceProperties);
+                _surfaceProperties.SetVector(ActorDissolveID, _surfaceDissolve);
+                renderer.SetPropertyBlock(_surfaceProperties);
+
+                // 슬롯 블록은 렌더러 블록보다 우선하므로 이미 있는 슬롯 값에도 진행도를 합친다.
+                for (int slot = 0; slot < info.slots.Length; slot++)
+                {
+                    renderer.GetPropertyBlock(_surfaceProperties, slot);
+                    if (_surfaceProperties.isEmpty)
+                        continue;
+
+                    _surfaceProperties.SetVector(ActorDissolveID, _surfaceDissolve);
+                    renderer.SetPropertyBlock(_surfaceProperties, slot);
+                }
+            }
         }
 
         public void StartReveal(float duration, System.Action onComplete = null)
@@ -251,6 +374,7 @@ namespace UPlayGround.Components
             _dissolveDuration = duration;
 
             StopAllCoroutines();
+            StopSurfaceDeathDissolve();
             StartCoroutine(RevealRoutine(onComplete));
         }
 
@@ -286,6 +410,7 @@ namespace UPlayGround.Components
         public void CompleteDissolve(bool destroyOnComplete = true, System.Action onComplete = null)
         {
             StopAllCoroutines();
+            StopSurfaceDeathDissolve();
 
             if (_rendererInfos.Count > 0 && _dissolveSourceMaterial != null)
             {

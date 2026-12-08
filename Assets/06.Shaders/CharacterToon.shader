@@ -45,10 +45,20 @@ Shader "UPlayground/Character/CharacterToon"
   _DetailGloss("광택 영역",2D)="white"{}
   [Normal] _StrandDirection("모발 방향",2D)="bump"{}
   _LusterTint("표면 반사색",Color)=(0.82,0.86,1,1)
+  [Toggle(_CHARACTER_MONSTER_SURFACE)] _UseMonsterSurface("몬스터 표면 지도",Float)=0
+  _MonsterMetallicMap("금속성 R",2D)="white"{}
+  _MonsterSmoothnessMap("매끄러움 R",2D)="white"{}
+  _MonsterOcclusionMap("공동 음영 R",2D)="white"{}
+  _MonsterOcclusionStrength("공동 음영 강도",Range(0,1))=1
+  _MonsterEmissionMap("발광 RGB",2D)="black"{}
+  [HDR] _MonsterEmissionColor("발광색",Color)=(1,1,1,1)
   [Toggle(_CHARACTER_FABRIC)] _UseFabric("의상 영역별 반사",Float)=0
   _FabricRegions("테두리·직조 무늬·등 자수",2D)="black"{}
   _ThreadColor("자수 실 색",Color)=(0.72,0.56,0.36,1)
   [HideInInspector] _ActorCameraVisibility("카메라 가시도",Range(0,1))=1
+  [Toggle] _UseActorDissolve("머터리얼 유지 사망 디졸브",Float)=0
+  [HideInInspector] _ActorDissolve("사망 디졸브 진행도와 높이",Vector)=(0,0,1,0)
+  [HDR] _ActorDissolveEdgeColor("사망 디졸브 경계색",Color)=(1.3,0.83,0.42,1)
   [HideInInspector] _DitherTex("카메라 디더",2D)="white"{}
   _Cutoff("알파 임계값",Range(0,1))=0
   [HideInInspector] _HeadForward("머리 전방",Vector)=(0,0,1,0)
@@ -74,6 +84,10 @@ Shader "UPlayground/Character/CharacterToon"
   TEXTURE2D(_DetailNormal); SAMPLER(sampler_DetailNormal);
   TEXTURE2D(_DetailGloss); SAMPLER(sampler_DetailGloss);
   TEXTURE2D(_StrandDirection); SAMPLER(sampler_StrandDirection);
+  TEXTURE2D(_MonsterMetallicMap);
+  TEXTURE2D(_MonsterSmoothnessMap);
+  TEXTURE2D(_MonsterOcclusionMap);
+  TEXTURE2D(_MonsterEmissionMap);
   TEXTURE2D(_FabricRegions); SAMPLER(sampler_FabricRegions);
   TEXTURE2D(_DitherTex);
   CBUFFER_START(UnityPerMaterial)
@@ -81,6 +95,10 @@ Shader "UPlayground/Character/CharacterToon"
    float4 _BaseMap_ST, _BaseColor, _Shade, _HeadForward, _HeadRight;
    float _FaceWeight, _HairWeight, _Gloss, _Power, _Cutoff, _Cull, _SrcBlend, _DstBlend, _ZWrite;
    float4 _RimTint;
+   float4 _ActorDissolve, _ActorDissolveEdgeColor;
+   float _UseActorDissolve;
+   float4 _MonsterEmissionColor;
+   float _MonsterOcclusionStrength;
    float _RimStrength, _Metallic, _Smoothness, _UseRim, _UseMetal;
    float4 _MatCapColor, _BounceTint;
    float _PaintLight, _UsePaint, _UseMatCap, _MatCapMultiply, _ShadowKeyRetention, _LocalLightTint;
@@ -123,6 +141,29 @@ Shader "UPlayground/Character/CharacterToon"
    clip(c.a-_Cutoff);
    return c;
   }
+  float DissolveHash(float3 cell)
+  {
+   cell=frac(cell*0.3183099+0.17);
+   cell*=19;
+   return frac(cell.x*cell.y*cell.z*(cell.x+cell.y+cell.z));
+  }
+  half ClipDeathDissolve(float3 positionWS)
+  {
+   UNITY_BRANCH if (_ActorDissolve.x <= 0) return 0;
+   float3 grid=positionWS*12;
+   float3 cell=floor(grid);
+   float3 t=frac(grid);
+   t=t*t*(3-2*t);
+   float2 row0=lerp(float2(DissolveHash(cell),DissolveHash(cell+float3(0,1,0))),
+                    float2(DissolveHash(cell+float3(1,0,0)),DissolveHash(cell+float3(1,1,0))),t.x);
+   float2 row1=lerp(float2(DissolveHash(cell+float3(0,0,1)),DissolveHash(cell+float3(0,1,1))),
+                    float2(DissolveHash(cell+float3(1,0,1)),DissolveHash(cell+float3(1,1,1))),t.x);
+   float noise=lerp(lerp(row0.x,row0.y,t.y),lerp(row1.x,row1.y,t.y),t.z);
+   float height=saturate((positionWS.y-_ActorDissolve.y)*_ActorDissolve.z);
+   float distanceToEdge=height+noise*0.22-lerp(-0.06,1.24,_ActorDissolve.x);
+   clip(distanceToEdge);
+   return 1-smoothstep(0,0.06,distanceToEdge);
+  }
   void ClipCameraFade(float2 pixel)
   {
    if (_ActorCameraVisibility < 1)
@@ -148,6 +189,7 @@ Shader "UPlayground/Character/CharacterToon"
    #pragma shader_feature_local_fragment _CHARACTER_PAINT
    #pragma shader_feature_local_fragment _CHARACTER_MATCAP
    #pragma shader_feature_local _CHARACTER_SURFACE_DETAIL
+   #pragma shader_feature_local_fragment _CHARACTER_MONSTER_SURFACE
    #pragma shader_feature_local_fragment _CHARACTER_FABRIC
    #pragma shader_feature_local_fragment _CHARACTER_FRINGE
    #pragma shader_feature_local_fragment _CHARACTER_INK
@@ -158,6 +200,7 @@ Shader "UPlayground/Character/CharacterToon"
    half4 Frag(Varyings i):SV_Target
    {
     ClipCameraFade(i.positionCS.xy);
+    half dissolveEdge=ClipDeathDissolve(i.positionWS);
     half4 c=Surface(i);
     half3 n=NormalizeNormalPerPixel(i.normalWS);
     InputData inputData=(InputData)0;
@@ -202,6 +245,10 @@ Shader "UPlayground/Character/CharacterToon"
     half gloss=lerp(pow(saturate(dot(n,h)),_Power),pow(saturate(1-strand*strand),_Power)*smoothstep(0,0.4,dot(n,h)),_HairWeight);
     half direct=key.shadowAttenuation*key.distanceAttenuation;
     half3 indirect=max(SampleSH(n),half3(0.08,0.08,0.08));
+    #if defined(_CHARACTER_MONSTER_SURFACE)
+     half cavity=SAMPLE_TEXTURE2D(_MonsterOcclusionMap,sampler_BaseMap,i.uv).r;
+     indirect*=lerp(1,cavity,_MonsterOcclusionStrength);
+    #endif
     half3 lighting=indirect+key.color*lerp(_Shade.rgb*0.55,1,band)*direct;
     #if defined(_CHARACTER_PAINT)
      // 환경의 밝기 변화는 유지하고, 그늘에서도 원화의 고유색을 읽게 한다.
@@ -234,7 +281,13 @@ Shader "UPlayground/Character/CharacterToon"
     #if defined(_CHARACTER_METAL)
      BRDFData brdf;
      half alpha=c.a;
-     InitializeBRDFData(c.rgb,_Metallic,0,_Smoothness,alpha,brdf);
+     half metallic=_Metallic;
+     half smoothness=_Smoothness;
+     #if defined(_CHARACTER_MONSTER_SURFACE)
+      metallic*=SAMPLE_TEXTURE2D(_MonsterMetallicMap,sampler_BaseMap,i.uv).r;
+      smoothness*=SAMPLE_TEXTURE2D(_MonsterSmoothnessMap,sampler_BaseMap,i.uv).r;
+     #endif
+     InitializeBRDFData(c.rgb,metallic,0,smoothness,alpha,brdf);
      half fresnel=Pow4(1-saturate(dot(n,view)));
      half3 reflection=GlossyEnvironmentReflection(reflect(-view,n),i.positionWS,brdf.perceptualRoughness,1,inputData.normalizedScreenSpaceUV);
      color=brdf.diffuse*(lighting+fill)
@@ -316,6 +369,10 @@ Shader "UPlayground/Character/CharacterToon"
      half inkMask=SAMPLE_TEXTURE2D(_InkMask,sampler_InkMask,i.faceUV).r;
      color*=lerp(1,_InkTint.rgb,ink*inkMask*_InkTint.a);
     #endif
+    #if defined(_CHARACTER_MONSTER_SURFACE)
+     color+=SAMPLE_TEXTURE2D(_MonsterEmissionMap,sampler_BaseMap,i.uv).rgb*_MonsterEmissionColor.rgb;
+    #endif
+    color+=dissolveEdge*_ActorDissolveEdgeColor.rgb;
     return half4(MixFog(color,i.fog),c.a);
    }
    ENDHLSL
@@ -328,7 +385,7 @@ Shader "UPlayground/Character/CharacterToon"
    HLSLPROGRAM
    #pragma vertex Vert
    #pragma fragment Depth
-   half4 Depth(Varyings i):SV_Target { ClipCameraFade(i.positionCS.xy); Surface(i); return 0; }
+   half4 Depth(Varyings i):SV_Target { ClipCameraFade(i.positionCS.xy); ClipDeathDissolve(i.positionWS); Surface(i); return 0; }
    ENDHLSL
   }
   Pass
@@ -343,6 +400,7 @@ Shader "UPlayground/Character/CharacterToon"
    half4 Normals(Varyings i):SV_Target
    {
     ClipCameraFade(i.positionCS.xy);
+    ClipDeathDissolve(i.positionWS);
     Surface(i);
     half3 n=NormalizeNormalPerPixel(i.normalWS);
     #if defined(_GBUFFER_NORMALS_OCT)
@@ -374,7 +432,7 @@ Shader "UPlayground/Character/CharacterToon"
     o.positionCS=ApplyShadowClamping(TransformWorldToHClip(ApplyShadowBias(o.positionWS,o.normalWS,l)));
     return o;
    }
-   half4 Depth(Varyings i):SV_Target { Surface(i); return 0; }
+   half4 Depth(Varyings i):SV_Target { ClipDeathDissolve(i.positionWS); Surface(i); return 0; }
    ENDHLSL
   }
  }

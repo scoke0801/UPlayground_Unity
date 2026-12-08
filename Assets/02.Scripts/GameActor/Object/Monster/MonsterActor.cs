@@ -116,6 +116,7 @@ namespace UPlayGround
         protected override void Awake()
         {
             base.Awake();
+            _dissolveController?.PrepareSurfaceDeathDissolve();
             _burrowExposure = GetComponent<BurrowExposure>();
             _dialogueFace?.Initialize(transform);
             _actorType = ActorType.Monster | ActorType.Combat;
@@ -1156,7 +1157,7 @@ namespace UPlayGround
 
             if (_deathRemainsSeconds <= 0f && _deathRemainsHolds == 0)
             {
-                PlayDissolveAndDestroy(_deathDissolveSeconds);
+                PlayDissolveAndDestroy(_deathDissolveSeconds, preferSurfaceDissolve: true);
                 return;
             }
 
@@ -1187,7 +1188,7 @@ namespace UPlayGround
             }
 
             _deathRemainsRoutine = null;
-            PlayDissolveAndDestroy(_deathDissolveSeconds);
+            PlayDissolveAndDestroy(_deathDissolveSeconds, preferSurfaceDissolve: true);
         }
 
         /// <summary>조우 등 제한된 수명이 치명 피해를 사망 대신 쓰러짐으로 변환하도록 임시 정책을 건다.</summary>

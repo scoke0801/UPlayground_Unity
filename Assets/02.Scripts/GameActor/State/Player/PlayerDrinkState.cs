@@ -215,7 +215,8 @@ namespace UPlayGround.State
                 motor.GroundingStatus.GroundNormal,
                 inputRight).normalized * moveInputVector.magnitude;
 
-            Vector3 targetMovementVelocity = reorientedInput * controller.MaxWalkMoveSpeed;
+            Vector3 targetMovementVelocity =
+                reorientedInput * (controller.MaxWalkMoveSpeed * playerActor.MoveSpeedScale);
 
             currentVelocity = Vector3.Lerp(
                 currentVelocity,

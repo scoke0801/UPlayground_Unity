@@ -59,7 +59,8 @@ namespace UPlayGround.UI
                 _polarityText.text = state.Polarity switch
                 {
                     GameplayEffectPolarity.Beneficial => "+",
-                    GameplayEffectPolarity.Harmful => "−",
+                    // U+2212는 HUD 글꼴에 없어 네모로 깨진다.
+                    GameplayEffectPolarity.Harmful => "-",
                     _ => "·",
                 };
             }

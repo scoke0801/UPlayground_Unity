@@ -1,4 +1,5 @@
 using UnityEngine;
+using UPlayGround.Animation;
 using UPlayGround.Data.EnumType;
 using UPlayGround.MovementController;
 
@@ -13,10 +14,14 @@ namespace UPlayGround.State
         
         private Collider[] _probedColliders = new Collider[8];
         private const float CrouchSpeedMultiplier = 0.5f;
+        // 일어서기 모션이 끝나지 않는 설정(루프·홀드)이어도 빠져나가도록 모션 길이에 얹는 여유분.
+        private const float StandUpTimeoutMargin = 0.5f;
 
         private bool _isPlayedWakeUp = false;
         private bool _isPlayedCrouching = false;
         private bool _isIdleAnim = false;
+        private MotionSet _standUpMotionSet;
+        private float _standUpTimeoutTime;
         
         public PlayerCrouchingState(ActorMovementController controller) : base(controller)
         {
@@ -61,8 +66,9 @@ namespace UPlayGround.State
         public override void OnExit(GameActorState toState)
         {
             base.OnExit(toState);
-            
-            playerActor.ClearCrouchInput(); 
+            gameActor.Animator.MotionTimelineSpeed = 1f;
+
+            playerActor.ClearCrouchInput();
             
             // 캡슐 크기 복원 (안전하게 체크 후)
             TryStandUp();
@@ -70,32 +76,21 @@ namespace UPlayGround.State
         
         public override void UpdateState(float deltaTime)
         {
+            if (_isPlayedWakeUp && IsStandUpFinished())
+            {
+                // 이동 입력이 있으면 GroundMove, 없으면 Idle
+                playerController.TransitionToState(playerController.HasMoveInput()
+                    ? ActorStateId.GroundMove
+                    : ActorStateId.Idle);
+                return;
+            }
+
             // 웅크리기 해제 입력이 있으면 일어서기 시도
             if (!playerController.HasCrouchInput() && _isPlayedWakeUp == false)
             {
                 if (CanStandUp())
                 {
-                    var animState = gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Crouch_To_Idle, 0.25f);
-                    if (animState != null)
-                    {
-                        animState.OwnedEvents.OnEnd = () =>
-                        {
-                            if (controller.CurrentState != this)
-                                return;
-
-                            // 이동 입력이 있으면 GroundMove, 없으면 Idle
-                            if (playerController.HasMoveInput())
-                            {
-                                playerController.TransitionToState(ActorStateId.GroundMove);
-                            }
-                            else
-                            {
-                                playerController.TransitionToState(ActorStateId.Idle);
-                            }
-                        };
-                    }
-
-                    _isPlayedWakeUp = true;
+                    PlayStandUpMotion();
                     return;
                 }
             }
@@ -104,8 +99,10 @@ namespace UPlayGround.State
             if(_isPlayedWakeUp == false && _isPlayedCrouching == true)
             {
                 PlayCrouchingAnimation();
+                // 느려진 속도에 발걸음을 맞춘다. 대기 자세의 호흡은 늦추지 않는다.
+                gameActor.Animator.MotionTimelineSpeed = _isIdleAnim ? 1f : playerActor.MoveSpeedScale;
             }
-            
+
             if (CanStandUp())
             {
                 if (playerController.HasJumpInput())
@@ -129,6 +126,32 @@ namespace UPlayGround.State
             }
         }
         
+        private void PlayStandUpMotion()
+        {
+            _isPlayedWakeUp = true;
+
+            // 일어서는 동작은 걸음 배율을 물려받지 않는다.
+            gameActor.Animator.MotionTimelineSpeed = 1f;
+            var animState = gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Crouch_To_Idle, 0.25f);
+
+            _standUpMotionSet = animState != null ? gameActor.Animator.CurrentMotionSet : null;
+            _standUpTimeoutTime = Time.time + (_standUpMotionSet?.TotalDuration ?? 0f) + StandUpTimeoutMargin;
+        }
+
+        /// <summary>
+        /// 일어서기 모션의 종료를 재생기 상태로 판정한다.
+        /// MotionSet 재생기가 마지막 포즈에서 멈추면 AnimancerState.OwnedEvents.OnEnd가 불리지 않아
+        /// 콜백에 의존하면 웅크림에서 빠져나오지 못한다.
+        /// </summary>
+        private bool IsStandUpFinished()
+        {
+            var animator = gameActor.Animator;
+            return _standUpMotionSet == null
+                || !animator.IsPlayingMotionSet
+                || animator.CurrentMotionSet != _standUpMotionSet
+                || Time.time >= _standUpTimeoutTime;
+        }
+
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             Vector3 lookDirection = playerController.LookInputVector;
@@ -173,7 +196,8 @@ namespace UPlayGround.State
                 motor.GroundingStatus.GroundNormal, 
                 inputRight).normalized * moveInputVector.magnitude;
             
-            Vector3 targetMovementVelocity = reorientedInput * controller.MaxSprintMoveSpeed * CrouchSpeedMultiplier;
+            Vector3 targetMovementVelocity = reorientedInput
+                * (controller.MaxSprintMoveSpeed * CrouchSpeedMultiplier * playerActor.MoveSpeedScale);
             
             // 부드럽게 목표 속도로 이동
             currentVelocity = Vector3.Lerp(

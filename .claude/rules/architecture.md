@@ -48,7 +48,7 @@ Camera 모듈은 이식 가능한 런타임 경계를 위해 내부에서 `Svc.*
 
 ## GameActor 계층
 
-- `PlayerActor` — `GameActor/Object/Player/`에 partial 8파일 (base / Lifecycle / Input / Components / Combat / AnimationEvents / Dialogue / Weight). `IDamageable`. 플레이어 동작 수정 시 partial 파일을 함께 확인한다.
+- `PlayerActor` — `GameActor/Object/Player/`에 partial 9파일 (base / Lifecycle / Input / Components / Combat / AnimationEvents / Dialogue / Weight / Environment). `IDamageable`. 플레이어 동작 수정 시 partial 파일을 함께 확인한다.
 - `MonsterActor` — 적 엔티티. `IDamageable`.
 - `NpcActor` — `GameActor/Object/Npc/`. `IInteractable`.
 - `GatheringActor`, `ItemActor`, 투사체 (`BaseProjectile` → `LinearProjectile` / `AOEProjectile`).

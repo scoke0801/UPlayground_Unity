@@ -1163,7 +1163,8 @@ namespace UPlayGround.State
                 Vector3 inputRight = Vector3.Cross(input, motor.CharacterUp);
                 Vector3 groundInput = Vector3.Cross(motor.GroundingStatus.GroundNormal, inputRight).normalized
                                       * Mathf.Clamp01(input.magnitude);
-                currentVelocity += groundInput * controller.MaxRunMoveSpeed * _inputMovementSpeedMultiplier;
+                currentVelocity += groundInput
+                    * (controller.MaxRunMoveSpeed * _inputMovementSpeedMultiplier * playerActor.MoveSpeedScale);
             }
         }
 

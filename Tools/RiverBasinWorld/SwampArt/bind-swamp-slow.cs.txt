@@ -1,0 +1,57 @@
+// RiverBasin4km 북부 범람원 늪에 이동속도 감소 Effect를 연결한다. 다시 실행해도 같은 결과다.
+// 이미 있는 Effect 에셋의 수치는 덮어쓰지 않는다.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode) throw new System.InvalidOperationException("저장된 월드 편집 씬이 필요합니다.");
+var root = UnityEngine.GameObject.Find("RiverBasin 북부 범람원");
+if (!root) throw new System.InvalidOperationException("범람원 루트가 없습니다.");
+
+const string iconPath = "Assets/04.Images/UI/EffectIcon/Debuff_Icon_SwampSlow.png";
+AssetDatabase.ImportAsset(iconPath);
+var importer = (TextureImporter)AssetImporter.GetAtPath(iconPath);
+if (importer.textureType != TextureImporterType.Sprite || importer.mipmapEnabled || importer.maxTextureSize != 256)
+{
+    importer.textureType = TextureImporterType.Sprite;
+    importer.spriteImportMode = SpriteImportMode.Single;
+    importer.mipmapEnabled = false;
+    importer.maxTextureSize = 256;
+    importer.SaveAndReimport();
+}
+var icon = AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(iconPath);
+
+const string folder = "Assets/10.Datas/Ability/Environment";
+const string effectPath = folder + "/GE_Environment_SwampSlow.asset";
+if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder("Assets/10.Datas/Ability", "Environment");
+var effect = AssetDatabase.LoadAssetAtPath<UPlayGround.Data.Ability.GameplayEffectSO>(effectPath);
+if (!effect)
+{
+    effect = UnityEngine.ScriptableObject.CreateInstance<UPlayGround.Data.Ability.GameplayEffectSO>();
+    effect.effectId = "Effect.Environment.SwampSlow";
+    effect.editorMemo = "늪 수면에 발이 잠긴 동안 갱신. 대시·회피는 느려지지 않는다.";
+    effect.polarity = UPlayGround.Data.Ability.GameplayEffectPolarity.Harmful;
+    effect.presentation.displayName = "늪의 진흙";
+    effect.presentation.description = "발이 진흙에 감겨 걸음이 느려진다.";
+    effect.durationType = (UPlayGround.Data.Ability.GameplayEffectDurationType)System.Enum.Parse(typeof(UPlayGround.Data.Ability.GameplayEffectDurationType), "Duration");
+    effect.durationSeconds = 3f;
+    effect.stackPolicy = UPlayGround.Data.Ability.GameplayEffectStackPolicy.RefreshDuration;
+    effect.maxStackCount = 1;
+    effect.removalPolicy = UPlayGround.Data.Ability.GameplayEffectRemovalPolicy.PersistOnPlayerActor;
+    var modifier = new UPlayGround.Data.Ability.GameplayEffectModifierDefinition();
+    modifier.attributeId = "Movement.MoveSpeed";
+    modifier.value = -0.35f; // Percent: -35%
+    effect.modifiers.Add(modifier);
+    AssetDatabase.CreateAsset(effect, effectPath);
+}
+effect.presentation.icon = icon;
+EditorUtility.SetDirty(effect);
+AssetDatabase.SaveAssetIfDirty(effect);
+
+var source = root.GetComponent<UPlayGround.Components.WaterSurfaceEffectSource>();
+if (!source) source = root.AddComponent<UPlayGround.Components.WaterSurfaceEffectSource>();
+var serialized = new SerializedObject(source);
+serialized.FindProperty("_effect").objectReferenceValue = effect;
+serialized.ApplyModifiedPropertiesWithoutUndo();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new System.InvalidOperationException("씬 저장 실패");
+
+var surfaces = root.GetComponentsInChildren<UPlayGround.Components.FootstepWaterSurface>(false);
+return "effect=" + effectPath + " icon=" + (icon != null) + " 활성 수면=" + surfaces.Length;

@@ -40,6 +40,7 @@ namespace UPlayGround.State
             gameActor.Tags?.RemoveTag(GameplayTags.State_Move);
             gameActor.Tags?.RemoveTag(GameplayTags.State_Sprint);
             gameActor.MoveAnimType = BaseMoveAnimType.Run;
+            gameActor.Animator.MotionTimelineSpeed = 1f;
             base.OnExit(toState);
         }
         public override void UpdateState(float deltaTime)
@@ -173,6 +174,8 @@ namespace UPlayGround.State
                 gameActor.Animator.PlayMotion(GetMoveAnimKey(), 0.25f);
             }
 
+            // 느려진 속도에 발걸음을 맞춘다. PlayMotion은 배율을 되돌리지 않으므로 OnExit에서 1로 복원한다.
+            gameActor.Animator.MotionTimelineSpeed = playerActor.MoveSpeedScale;
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
@@ -209,7 +212,8 @@ namespace UPlayGround.State
                     motor.GroundingStatus.GroundNormal, 
                     inputRight).normalized * moveInputVector.magnitude;
             
-                Vector3 targetMovementVelocity = reorientedInput * GetMaxMovementSpeed();
+                Vector3 targetMovementVelocity =
+                    reorientedInput * (GetMaxMovementSpeed() * playerActor.MoveSpeedScale);
             
                 // 부드럽게 목표 속도로 이동
                 currentVelocity = Vector3.Lerp(

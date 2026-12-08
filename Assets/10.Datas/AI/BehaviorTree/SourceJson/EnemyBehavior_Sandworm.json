@@ -6,7 +6,6 @@
   "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/Sandworm/Sandworm_Behavior.asset",
   "blackboard": {
     "tickInterval": 0.08,
-    "enablePatrol": false,
     "guardChance": 0,
     "retreatChance": 0,
     "circleWeight": 0,
@@ -28,13 +27,13 @@
           ]
         },
         {
-          "name": "대상 없으면 잠복",
+          "name": "대상 없으면 모래 밑 순찰",
           "priority": 900,
           "when": [
             {"condition": "HasTarget", "invert": true}
           ],
           "do": [
-            {"action": "Transition", "state": "Idle"}
+            {"action": "PatrolOrIdle"}
           ]
         }
       ]

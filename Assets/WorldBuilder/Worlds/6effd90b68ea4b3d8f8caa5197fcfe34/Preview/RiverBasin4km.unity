@@ -517137,6 +517137,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 897648415}
+  - component: {fileID: 897648416}
   m_Layer: 0
   m_Name: "RiverBasin \uBD81\uBD80 \uBC94\uB78C\uC6D0"
   m_TagString: Untagged
@@ -517174,6 +517175,19 @@ Transform:
   - {fileID: 1585403006}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &897648416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 897648414}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96ce5ae7cd25c594a89c0b4e451da1b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.WaterSurfaceEffectSource
+  _effect: {fileID: 11400000, guid: 32d5c60aa72dc3d40a64879b448e7e85, type: 2}
 --- !u!1 &897805948
 GameObject:
   m_ObjectHideFlags: 0
@@ -711586,6 +711600,7 @@ Transform:
   - {fileID: 1772666648}
   - {fileID: 215562324}
   - {fileID: 1546529846}
+  - {fileID: 300738285}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1243546069
@@ -1128537,6 +1128552,53 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3847966049780896913, guid: aa8178636f666ce4dbeb72b51d7e5f65, type: 3}
   m_PrefabInstance: {fileID: 1998658023}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1998736722
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1998736723}
+  - component: {fileID: 1998736724}
+  m_Layer: 0
+  m_Name: Desert_SandwormHabitats
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1998736723
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998736722}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1998736724
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998736722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d34ff664a3e8ca043a96ee94b2f087f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Manager.World.RuntimePlacementLoader
+  _placementData: {fileID: 11400000, guid: acf41c0f516434045912011df668edb7, type: 2}
+  _spawnOnStart: 1
+  _clearBeforeSpawn: 1
 --- !u!1001 &1998954442
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1237122,3 +1237184,4 @@ SceneRoots:
   - {fileID: 171682200}
   - {fileID: 791375022901}
   - {fileID: 897648415}
+  - {fileID: 1998736723}

@@ -61,7 +61,7 @@ MonoBehaviour:
   breatherDurationOverride: -1
   faceTargetWhileIdle: 1
   idleFaceTargetSharpness: 6
-  enablePatrol: 0
-  patrolRadius: 5
+  enablePatrol: 1
+  patrolRadius: 8
   patrolWaitTime: 2
   phases: []

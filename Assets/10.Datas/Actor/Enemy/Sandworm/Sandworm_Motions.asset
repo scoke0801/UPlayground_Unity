@@ -30,6 +30,9 @@ MonoBehaviour:
         _tagName: Motion.Locomotion.Walk
       Value: {fileID: 11400000, guid: 11315f724bf597a4b80f0266f7436cba, type: 2}
     - Key:
+        _tagName: Motion.Locomotion.Walk.Slow
+      Value: {fileID: 11400000, guid: 11315f724bf597a4b80f0266f7436cba, type: 2}
+    - Key:
         _tagName: Motion.Locomotion.Run
       Value: {fileID: 11400000, guid: 11315f724bf597a4b80f0266f7436cba, type: 2}
     - Key:

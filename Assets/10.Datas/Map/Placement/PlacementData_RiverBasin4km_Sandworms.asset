@@ -1,0 +1,270 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450ff6ab4f565db4e987ce71f2bc3f8c, type: 3}
+  m_Name: PlacementData_RiverBasin4km_Sandworms
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.World.WorldPlacementDataSO
+  _records:
+  - placementGuid: e823a0844f494b8e940d62b842b81cf6
+    prefabId: 
+    sceneEntityGuid: b0de81f6c41742d994cd9cc69c1008d2
+    sourceKind: 0
+    actorId: Sandworm
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3000, y: 65.3204, z: 1990}
+    rotation: {x: -0, y: -0, z: -0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 968569520
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 38
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 4eae732b7b34443e971cffb859955e1d
+    prefabId: 
+    sceneEntityGuid: cebeb251d4e147969d1067881a8683d8
+    sourceKind: 0
+    actorId: Sandworm
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3320, y: 134.61172, z: 1730}
+    rotation: {x: -0, y: 0.5, z: -0, w: 0.8660254}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 1701132289
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 38
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 1505ad7055324c3f8c093f2389e5727f
+    prefabId: 
+    sceneEntityGuid: e450e42a2d9440d2ace442200597b157
+    sourceKind: 0
+    actorId: Sandworm
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3740, y: 219.52902, z: 2200}
+    rotation: {x: -0, y: 0.86602545, z: -0, w: 0.49999997}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: -1943033979
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 38
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 874755b04ffc4fbbb4faedf18b0d764d
+    prefabId: 
+    sceneEntityGuid: f59fc4d9ff02447a9b2b36da586f7133
+    sourceKind: 0
+    actorId: Sandworm
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3980, y: 51.916252, z: 1710}
+    rotation: {x: -0, y: -0, z: -0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 552646103
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 38
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 3eae9dd8308f40f78e00c0fe87763843
+    prefabId: 
+    sceneEntityGuid: bf202f2915004094ab236d973db9feb9
+    sourceKind: 0
+    actorId: Sandworm
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3870, y: 56.04248, z: 1490}
+    rotation: {x: -0, y: -0, z: -0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: 1086209483
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 38
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: ca279c3da7964924b79ac393321bd229
+    prefabId: 
+    sceneEntityGuid: 57b676613abb440dae5a9838d94e7b04
+    sourceKind: 0
+    actorId: Sandworm
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3570, y: 55.57859, z: 1230}
+    rotation: {x: -0, y: -0, z: -0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: -1932021523
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 38
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 11ac4d53d95e4749b76c2d0e4aff7b3f
+    prefabId: 
+    sceneEntityGuid: 0f26884f4a2040429bd3dca53e8374ee
+    sourceKind: 0
+    actorId: Sandworm
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 4020, y: 68.17701, z: 1050}
+    rotation: {x: -0, y: -0, z: -0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: -38457987
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 38
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: cd93587c1c7e42e29dd0acdccecb50c2
+    prefabId: 
+    sceneEntityGuid: bf8928bd081a406b86c4fc06051f4726
+    sourceKind: 0
+    actorId: Sandworm
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3900, y: 78.01648, z: 795}
+    rotation: {x: -0, y: -0, z: -0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: 
+    randomSeed: -657559279
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterChaseDistance: 38
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  spawnMonstersByProximity: 1
+  monsterSpawnCellSize: 64
+  monsterSpawnDistance: 100
+  monsterSpawnInterval: 0.25
+  monsterSpawnsPerFrame: 2
+  monsterSpawnBudgetMilliseconds: 2
+  _monsterSpawnAreas:
+  - bounds:
+      m_Center: {x: 3000, y: 65.3204, z: 1990}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 00000000
+  - bounds:
+      m_Center: {x: 3320, y: 134.61172, z: 1730}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 01000000
+  - bounds:
+      m_Center: {x: 3740, y: 219.52902, z: 2200}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 02000000
+  - bounds:
+      m_Center: {x: 3980, y: 51.916252, z: 1710}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 03000000
+  - bounds:
+      m_Center: {x: 3870, y: 56.04248, z: 1490}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 04000000
+  - bounds:
+      m_Center: {x: 3570, y: 55.57859, z: 1230}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 05000000
+  - bounds:
+      m_Center: {x: 4020, y: 68.17701, z: 1050}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 06000000
+  - bounds:
+      m_Center: {x: 3900, y: 78.01648, z: 795}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 07000000

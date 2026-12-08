@@ -74,3 +74,19 @@ RiverBasin4km 격리 플레이에서 라온을 사구로 이동시킨 뒤 샌드
 Unity Editor에서 전투 프리팹의 돌파 클립을 13프레임에 샘플링해 같은 자세를 두 각도에서 촬영했다. FBX 클립 9개와 인두 재질의 깊이 맵 연결도 확인했다. [Unity 사선·탑뷰](evidence/sandworm/unity-raised-fangs.jpg) · [Blender 사선](evidence/sandworm/raised-fangs-oblique-013.jpg) · [Blender 탑뷰](evidence/sandworm/raised-fangs-top-013.jpg)
 
 RiverBasin4km 격리 플레이에서 같은 사구로 이동해 샌드웜을 소환했다. 플레이어 어깨 너머로 치관이 서로 다른 높이에서 겹치는 예고 자세를 확인했다. [수정 후 전투 화면](evidence/sandworm/desert-raised-fangs.jpg) · [수정 전](evidence/sandworm/desert-sand-tell.jpg)
+
+## RiverBasin4km 사막 배치
+
+씬의 `Desert_SandwormHabitats` 아래 기존 세 개체를 옮기고 같은 프리팹 다섯 개체를 더했다. 북서쪽 모래턱, 서쪽 열린 사구, 북쪽 고지, 망루 남쪽, 교역 마을 동쪽, 호수 동쪽, 해안 단애 남쪽과 남쪽 쉼터 외곽에 한 마리씩 둔다. 시작점 간 최소 수평 간격은 246m로, 반경 18m 전투 영역 사이에 최소 210m가 남는다. 순찰 반경 8m와 기존 잠복 이동·돌파 동작을 사용한다. [배치 좌표와 행동 설계](../../Assets/docs/design/combat/monster/SANDWORM_CONCEPT.md#riverbasin4km-사막-활동-구역)
+
+Unity에서 개체당 13개 지면 표본을 확인했다. 최대 경사는 13.7°였고, 고운 모래 가중치는 표본 전체에서 0.87 이상이었다. 검사 지점에서 지표면 위 장애물 콜라이더를 검출하지 않았다. 검사한 도로·샛길 메시의 정점과 시작점 사이 최단 거리는 약 56m였다. 기존 NavMesh가 일부 구역에만 있어 격리 플레이에서 KCC 이동과 복귀를 확인해야 한다.
+
+프로젝트 미니맵의 사막 전체를 내장 ImageGen으로 표시했다. 실제 시작점은 설계의 Unity 좌표를 기준으로 확인한다. [사막 전체 ImageGen 배치도](evidence/sandworm/desert-habitat-wide-map.png) · [생성 프롬프트](evidence/sandworm/desert-habitat-wide-map-prompt.txt)
+
+씬의 사전 배치 8개를 전용 PlacementData로 Bake했다. 좌표·회전·스케일을 보존하고 씬의 `Desert_SandwormHabitats`에는 기존 시스템의 `RuntimePlacementLoader`를 연결했다. 64m 격자로 조회하며, 플레이어가 해당 생성 지점의 수평 100m 이내에 들어올 때 0.25초 주기로 평가한다. 기존 생존 개체는 재진입 시 중복 생성하지 않으며, 거리가 멀어지면 기존 원거리 휴면 정책을 따른다. [샌드웜 런타임 배치 데이터](../../Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_Sandworms.asset)
+
+저장 파일에서 로더 연결, 고유 배치 ID 8개, 생성 구역 8개, 사전 배치 0개를 확인했다. 열린 씬의 각 생성 지점 동쪽 99m·101m를 같은 거리 함수로 평가해 대상 1개·0개를 확인했다. 기존 인접 스폰 EditMode 검사 9건이 통과했다. 열린 씬에 다른 미저장 변경이 있어 격리 Play 진입은 보류했다. 실제 스폰과 전투는 사용자 테스트 대기다.
+
+- SW-PLAY-01. 별도 테스트 슬롯에서 생성 지점과 100m 이상 떨어진 곳에서 시작한다. 사막 개체가 없는 상태로 접근해 100m 경계를 넘으면 해당 개체만 생성되고 잠복 순찰을 시작해야 한다. 이어 접근하면 예고 후 돌파한다.
+- SW-PLAY-02. 돌파를 옆으로 피하고 시작점에서 멀어진다. 개체가 활동 구역으로 돌아가 다시 잠복 순찰하면 통과다. 통행로까지 따라오거나 돌아온 뒤 멈춰 있으면 실패다.
+- SW-PLAY-03. 개체를 공격한 뒤 100m 경계를 벗어났다가 다시 들어간다. 같은 생존 개체가 유지되고 중복 생성이나 체력 초기화가 없어야 한다.

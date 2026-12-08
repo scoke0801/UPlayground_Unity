@@ -4,6 +4,38 @@
 
 [분야 위키](../wiki/world-art.md) · [최초 검토와 32개 목록](non-humanoid-toon-shader-review.md) · [검증 지침](../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md)
 
+## 몬스터 머터리얼과 사망 디졸브 조회
+
+2026-12-07에 Unity AssetDatabase로 `Assets/03.Prefabs/Actor/Monster`의 MonsterActor 프리팹을 로드해 MeshRenderer와 SkinnedMeshRenderer의 머터리얼을 조회했다. 비활성 장비와 보조 렌더러도 포함했다.
+
+- Plant 계열, Griffin, Spider, Lich, Skeleton, Ent, 그루터기 트렌트, 일반·Black·Normal Golem 등은 lilToon 계열이다. Dryad는 lilToonMulti다. 인간형 상당수의 몸체도 lilToon이며 창병, 화린, 리안, 리리 등의 일부 무기는 URP/Lit이다.
+- 슬라임은 CharacterToon이고 거대 달팽이는 CharacterToon과 URP/Lit이 섞여 있다. 현재 [CharacterToon 셰이더](../../Assets/06.Shaders/CharacterToon.shader)에는 사망 디졸브 입력이 없다. Mimic과 Sandworm 몸체는 URP/Lit이고 Inferno Golem은 전용 Shader Graph를 사용한다.
+- 월드 데이터에서 MonsterActor 스크립트를 직접 참조하는 별도 프리팹 32개도 Unity로 조회했다. LakeWorld 31개 중 29개는 URP/Lit이고 골렘 2개는 Stone Golem Shader Graph를 사용한다. 같은 그래프를 Monster_Lucia도 사용한다. 여기서 조회한 것은 저장된 프리팹의 재질이며 씬별 실제 스폰 연결은 별도 확인 범위다.
+- [MonsterActor의 사망 잔존 정리](../../Assets/02.Scripts/GameActor/Object/Monster/MonsterActor.cs#L1149)는 [DissolveController](../../Assets/02.Scripts/GameActor/Component/Common/DissolveController.cs#L415)를 호출한다. lilToon 디졸브 프로퍼티가 있는 슬롯은 원본 재질 복제본을 만들고, 기본 설정으로 Cutout 변환을 시도한다. 나머지 대상 슬롯은 공용 디졸브 재질의 복제본을 사용한다. 양쪽 모두 연출 시 렌더러 슬롯에 재할당한다.
+- 슬롯을 그대로 유지하려면 현재 변형에서 디졸브가 실제로 컴파일된 Cutout 또는 Transparent 재질에 한해 슬롯별 MaterialPropertyBlock으로 값을 구동할 수 있다. 설치된 lilToon의 Forward와 그림자·깊이 패스는 Opaque 변형에서 디졸브 분기를 제외한다. `_DissolveParams`가 있어도 Opaque에는 셰이더 쪽 변경 또는 Cutout 설정이 필요하다.
+
+Unity 에셋 조회와 코드·셰이더 대조를 수행했다. 진행 중이던 Play 세션에서 처치 재현과 화면 확인은 미수행이다.
+
+### 머터리얼 교체 없는 사망 디졸브 검토
+
+사용자는 디졸브를 시작하며 머터리얼이 바뀌는 프레임에 외형이 깨진다고 보고했다. 공용 디졸브 재질 경로는 원본의 색상 텍스처 위주로 복사하고, lilToon 경로는 Cutout으로 바꾸며 셰이더·큐·알파 임계값·블렌딩·깊이 쓰기가 달라질 수 있다. 전환 순간의 구체 원인은 실제 프레임 비교로 확인해야 한다.
+
+권장안은 원본 표면의 툰 조명 위에 디졸브 경계색을 합성하고, 표면에 고정된 노이즈로 이미 사라진 픽셀을 잘라내는 방식이다. 진행도 0에서는 기존 픽셀과 그림자를 그대로 그리며, 진행도는 액터마다 독립적으로 전달한다. [CharacterToon](../../Assets/06.Shaders/CharacterToon.shader)의 Forward·DepthOnly·DepthNormalsOnly·ShadowCaster에서 같은 절단 함수를 공유한다. 화면 좌표를 쓰는 카메라 가시도와는 입력을 분리하고, 외곽선이 있는 셰이더는 외곽선에도 절단을 연결한다. 장비와 여러 렌더러에 걸친 메시가 같은 방향으로 사라지려면 액터 기준 좌표를 공유한다.
+
+별도 오버레이 패스는 빛과 입자를 얹는 데 사용할 수 있다. 원본 표면을 픽셀 단위로 없애려면 원본 렌더 패스의 절단이나 별도의 마스크 합성이 필요하다. lilToon의 기존 Cutout·Transparent 재질에서 같은 방식으로 값을 구동하는 경로는 외형 차이가 큰 인간형의 이행에 사용할 수 있다. Opaque 재질은 현재 변형으로 구동할 수 없어 사전 변환과 평상시 외형 비교가 필요하다.
+
+일반 몬스터의 공통 셰이더 후보는 CharacterToon이다. 식물·스켈레톤·거미·일반 골렘의 몸체와 장비부터 검토하고, 실제 스폰이 참조하는 프리팹까지 함께 대조한다. 눈·머리·투명 의상의 미술 의존도가 높은 인간형 lilToon과 Inferno 용암은 기존 표현을 우선한다. 슬라임은 이미 CharacterToon의 젤 표현을 사용하므로 해당 표현을 보존하며 같은 디졸브 입력을 쓸 수 있는지 확인한다. 거대 달팽이는 젖은 부위와 혼합 재질의 표현을 별도로 비교한다.
+
+### Plant V1·일반 골렘 시범 적용
+
+`Plant_1`과 `Golem_Normal` 액터 정의가 가리키는 두 프리팹에 CharacterToon 전용 재질을 연결했다. 노멀·금속성·거칠기·공동 음영·발광 맵을 원본 대응 재질에서 이관했다. 별도 월드 프리팹으로 복제된 재질과 다른 몬스터는 적용 범위 밖이다. 두 프리팹 경로는 저장소의 기존 Git 무시 규칙에 해당해 로컬에서 수정했다.
+
+[CharacterToon](../../Assets/06.Shaders/CharacterToon.shader)의 색상·깊이·깊이 노멀·그림자 패스에 공통 절단 함수를 추가했다. 해당 재질을 명시적으로 활성화한 몬스터는 [DissolveController](../../Assets/02.Scripts/GameActor/Component/Common/DissolveController.cs)에서 사망 중 머터리얼 슬롯을 유지한다. 시작 프레임의 SRP Batcher 경로 전환을 피하도록 스폰 시 중립 속성 블록을 준비한다. 이 방식의 군집 렌더링 비용은 측정 대기다.
+
+Unity 정상 컴파일 후 Console 오류 0건을 확인했다. 격리 프리뷰에서 시작 직전과 진행도 0의 픽셀 차이가 두 종 모두 0이었고 52%에서 일부가 가려졌으며 100%는 모델을 숨긴 배경과 일치했다. 머터리얼 참조 유지, 같은 프리팹의 별도 복제본에 진행도가 전달되지 않는 점, 두 액터 정의의 프리팹 연결도 확인했다. [식물 52%](../../output/monster-dissolve-pilot/Plant_V1_Dissolve52.png) · [골렘 52%](../../output/monster-dissolve-pilot/Golem_Normal_Dissolve52.png)
+
+열린 월드 프리뷰 씬에 미저장 변경이 있어 실제 처치나 TPS 카메라 재현은 미수행이다. 실전에서 공격 마지막 프레임부터 사라질 때까지의 외형, 그림자, 여러 마리가 사라지는 장면은 사용자 테스트 대기다.
+
 ## 1단계 — 현재 상태 대조
 
 열린 Unity 6000.3.21f1의 AssetDatabase로 검토 목록 32개를 다시 로드했다. 연결이 일시적으로 끊겼으나 재연결 후 조회했다. 기존 LakeVillageWorld는 Play·일시정지 상태였으며 조사 중 씬 저장·전환은 하지 않았다.

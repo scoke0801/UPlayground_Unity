@@ -1,5 +1,15 @@
 # 월드와 아트
 
+**몬스터 툰 셰이딩과 사망 디졸브.** 몬스터 프리팹에 lilToon과 CharacterToon이 혼재한다. 기존 사망 디졸브는 렌더러에 임시 머터리얼을 할당하며, 불투명 lilToon은 기존 셰이더에서 디졸브 파라미터만으로 처리할 수 없다. [Unity 조회 결과와 셰이더 제약](../work-status/non-humanoid-toon-migration.md#몬스터-머터리얼과-사망-디졸브-조회)
+
+몬스터 사망 디졸브를 Plant V1과 일반 골렘에 시범 적용했다. 머터리얼 슬롯을 유지하며 Unity 프리뷰에서 디졸브 직전과 진행도 0의 픽셀이 일치했다. 실제 처치 화면과 군집 렌더링 비용은 확인 대기다. [시범 적용 범위와 검증](../work-status/non-humanoid-toon-migration.md#plant-v1일반-골렘-시범-적용)
+
+**고블린 근접형·궁수·주술사 — 미술 품질 실패·폐기.** 2026-12-07 사용자 최종 판정으로 세 병종의 제작을 종료했다. [실패 기록](../work-status/goblin-art.md)
+
+**액터 모델과 애니메이션 제작.** 거대 달팽이·그루터기 트렌트·강변 슬라임의 제작 대화와 임포트·검수 기록을 바탕으로 시안, 모델, 리그, 클립, Unity 검수 절차를 정리했다. [제작 스킬](../../.claude/skills/uplayground-actor-art/SKILL.md) · [근거와 작업 상태](../work-status/actor-art-skill.md)
+
+**RiverBasin4km 갈대물 늪 이동 방해.** 못과 샛물길에 발이 잠기면 3초짜리 이동속도 감소가 갱신된다. 격리 Play에서 달리기·전력질주·웅크려 걷기 감속, 해제, 파티 교체 중 유지, HUD, 본류 미적용을 확인했다. 확인 중 발견한 웅크림 해제 불가 결함은 수정하고 Play에서 확인했다. 체감과 아이콘 가독성은 사용자 테스트 대기다. [작업 상태](../work-status/river-basin-swamp.md#늪-이동속도-감소)
+
 **RiverBasin4km 갈대물 늪 물가 접합.** 09번 배후습지 앞 본류의 동안 둑이 수면 외곽을 덮도록 복원했다. 같은 측면 구도와 낮은 시점에서 삼각형 절단선 해소를 확인했다. [작업 상태와 전후 화면](../work-status/river-basin-swamp.md#동안-본류-물가-접합)
 
 **RiverBasin4km 갈대물 늪 동안.** 수위 차가 큰 좁은 수로를 걷고 만입과 낮은 퇴적지가 있는 배후습지로 재조형했다. 저장 씬의 수면 높이와 서안 보행 경로를 확인했다. [작업 기록과 조감 전후](../work-status/river-basin-swamp.md#동안-배후습지-재조형)
@@ -521,3 +531,5 @@ RiverBasin4km의 판정 해상도를 4K Game View로 변경했다. Editor Play�
 **RiverBasin4km 서안 수영 부표.** 접근 화면에서 갈대 뒤에 숨었던 나무통 부표와 감지 볼륨을 남쪽으로 1.35m 옮겼다. 새 Play에서 갈대 사이로 보이는 것을 확인했고, 위치 보조 뒤 패드로 부표에 도달해 목표가 바뀌었다. [전후 화면과 검증](../work-status/river-basin-onboarding-flow.md#잔여-작업-6--마을-선택-활동)
 
 **RiverBasin4km 길가 쉼터 조명.** 도로 접근 시 화덕 주변의 강한 노란 빛을 줄였다. 저장된 씬의 낮·밤 카메라에서 불꽃과 길손이 보이는 것을 확인했다. [전후 화면과 검증](../work-status/river-basin-onboarding-flow.md#잔여-작업-7--최종-검증-상태)
+
+도토리 방패 고블린 전사는 사용자 요청으로 폐기했다. [폐기 기록](../work-status/goblin-art.md#도토리-방패-고블린-전사)

@@ -1,5 +1,7 @@
 # 플레이어와 화면
 
+**낙하 피해와 추락 복귀(2026-12-08).** 8m 초과 착지는 피해를 받고, 22m 이상이나 추락 구역은 안전 지점으로 되돌린다. 깊은 물·활공은 안전하다. 컴파일과 Movement EditMode 448/448 통과, 격리 Play에서 속도 주입으로 높이 피해·치명 복귀·추락 구역·사망 흐름을 확인했다. 물·활공 경로와 체감은 미확인(사용자 테스트 대기). 플레이어 프리팹 연결은 Git 추적 밖이다. [설계](../../Assets/docs/design/ui-player/FALL_SYSTEM_DESIGN.md) · [상태](../work-status/fall-system.md)
+
 **행글라이더 장비 기반 반영(2026-12-05).** 파티 공용 칸에 행글라이더를 장착해야 날 수 있고, 4등급의 속도·고도·스태미나는 등급 SO가 정한다. 기존 저장·다른 월드는 3등급을 지급한다. 관련 EditMode 106/107(실패 1건은 기존 수영 회복 검사)과 MCP 격리 Play에서 1·3등급 수치를 확인했다. 강유역 새 게임은 마루 의뢰에서 낡은 행글라이더를 빌리고(MCP 격리 Play에서 장착·비행·보고까지 확인), 2등급 제작을 더했다. 인벤토리 UI 프리팹은 Git 추적 밖이다. 조작감은 사용자 테스트 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_ONBOARDING_FLOW_DESIGN.md#5-활공-장비-신규-시스템-설계) · [비행 입력 계약](../../Assets/docs/design/ui-player/GLIDING_INPUT_DESIGN.md) · [상태](../work-status/river-basin-onboarding-flow.md#구현-2단계--행글라이더-장비-기반--2026-12-05)
 
 RiverBasin4km의 두 출발 메인 퀘스트는 수락과 목표 달성 시 기존 퀘스트 HUD를 잠시 표시한다. 퀘스트 에셋의 `showInHudOnUpdate`로 지정한다. [작업 상태](../work-status/river-basin-story-writing.md#촌장과-경비병을-거치는-출발-퀘스트)
@@ -38,6 +40,8 @@ RiverBasin4km에 기본 하늘 프로필을 연결해 구름 이동이 세계 �
 **훈련장 진입 불가 수정(2026-11-28).** `1674cd12`의 씬 목록 정리에서 `CombatTestMap`·`CameraTestMap`이 빌드 설정에서 빠졌다. 그래서 `TrainingGroundTravel.CanEnter`가 거짓이 되어 게임 메뉴의 훈련장 버튼이 숨겨졌다. 두 씬을 다시 등록했고, 설정의 훈련 맵·복귀 지역이 씬 목록에 켜져 있는지 확인하는 EditMode 검사를 추가했다. `BuildProfile_Developement`·`BuildProfile_Release`의 씬 목록은 변경하지 않았다. 두 프로필에는 훈련 맵과 RiverBasin4km이 없으므로 Player 빌드 구성은 별도 결정이 필요하다. 검증: Play Mode에서 스크립트 호출로 RiverBasin4km → `CombatTestMap` 입장, 훈련 세션 등록, 대련 시작, 입장 전 좌표 복귀를 확인했다. 게임 메뉴 버튼을 통한 실제 조작과 카메라 테스트 맵 입장은 사용자 테스트 대기이며, 추가한 EditMode 검사는 미실행이다. 복귀 중 `LayaTrainingHost.OnDestroy` → `ShowSummary`(84행)에서 `NullReferenceException` 1건이 기록됐다(미수정).
 
 **구름의 태양 가림.** Day Sky에서 구름 투과율에 따라 태양 원반을 감쇠한다. 얇은 구름은 빛을 일부 통과시키고 두꺼운 구름은 원반을 가린다. Unity 셰이더 검사, 관련 EditMode 32건, GPU 픽셀 비교를 통과했다. 이동하는 구름을 실제 TPS 카메라에서 보는 검수는 사용자 테스트 대기다. [검증과 확인 절차](../work-status/regional-sky/sun-cloud-occlusion.md)
+
+**지면의 구름 그림자.** RiverBasin4km의 볼륨 구름이 태양광을 가리는 곳에 이동하는 그늘을 적용했다. 관련 EditMode 39건과 GPU 투과율 검사를 통과했다. 실제 TPS 화면은 사용자 테스트 대기다. [검증과 확인 절차](../work-status/regional-sky/sun-cloud-occlusion.md#지면의-구름-그림자)
 
 훈련장 스태미나 후속(2026-11-15): [정정·연결 복구·HUD05](../work-status/hud-pet-effects-gauge.md#훈련장-스태미나-후속). 사용자 정정에 따라 상시 표시를 철회하고 필드와 같은 소비/회복 표시·지연 숨김을 유지한다. HUD보다 늦게 준비되거나 씬 이동으로 바뀐 플레이어의 이벤트·위치 추적 연결 누락을 보완했다. 정상 컴파일·수정 후 스태미나 EditMode 10/10 통과, 실제 훈련장 화면은 사용자 테스트 대기다.
 

@@ -87,6 +87,11 @@ namespace UPlayGround.UI
         [SerializeField, Min(0f)] private float _staminaSpendPulseThreshold = 5f;
         [SerializeField, Min(1f)] private float _staminaSpendPulseScale = 1.04f;
         [SerializeField, Min(0f)] private float _staminaSpendPulseDuration = 0.12f;
+        [Tooltip("활공 중 추락 위험 경고가 패널을 다시 키우는 간격(초).")]
+        [SerializeField, Min(0.1f)] private float _fallWarningPulseInterval = 0.45f;
+        [SerializeField, Min(1f)] private float _fallWarningPulseScale = 1.18f;
+        private bool _isFallWarning;
+        private float _nextFallWarningPulse;
 
         [Header("Buff / Debuff")]
         [SerializeField] private RectTransform _effectArea;
@@ -246,7 +251,23 @@ namespace UPlayGround.UI
             TickHealthWater(reduceMotion);
             UpdateStaminaFill();
             TickStaminaWater(reduceMotion);
+            TickFallWarning();
             RefreshEffectTimers();
+        }
+
+        /// <summary>활공을 놓치면 다치는 상황을 스태미나 색과 큰 박동으로 미리 알린다.</summary>
+        private void TickFallWarning()
+        {
+            bool isWarning = _playerActor != null && _playerActor.IsGlideFallWarning;
+            if (_isFallWarning != isWarning)
+            {
+                _isFallWarning = isWarning;
+                _nextFallWarningPulse = 0f;
+                TweenStaminaColor();
+            }
+            if (!isWarning || Time.unscaledTime < _nextFallWarningPulse) return;
+            _nextFallWarningPulse = Time.unscaledTime + _fallWarningPulseInterval;
+            PlayStaminaPulse(_fallWarningPulseScale);
         }
 
         /// <summary>현재 체력을 즉시 표시하고 손실분만 지연하여 줄인다.</summary>
@@ -556,6 +577,12 @@ namespace UPlayGround.UI
 
         private void PlayStaminaSpendFeedback()
         {
+            // 경고 박동 중에는 소모 박동이 덮어쓰지 않는다.
+            if (!_isFallWarning) PlayStaminaPulse(_staminaSpendPulseScale);
+        }
+
+        private void PlayStaminaPulse(float scale)
+        {
             if (_staminaPanel == null || !isActiveAndEnabled
                 || (_settings != null && _settings.reduceHudMotion)) return;
             EnsureStaminaPanelBaseScale();
@@ -564,7 +591,7 @@ namespace UPlayGround.UI
             _staminaSpendTween = DOTween.To(
                     () => _staminaPanel.localScale,
                     value => _staminaPanel.localScale = value,
-                    _staminaPanelBaseScale * _staminaSpendPulseScale,
+                    _staminaPanelBaseScale * scale,
                     _staminaSpendPulseDuration * 0.5f)
                 .SetEase(Ease.OutQuad)
                 .SetLoops(2, LoopType.Yoyo)
@@ -596,7 +623,7 @@ namespace UPlayGround.UI
         }
 
         private Color GetStaminaColor() =>
-            _isStaminaLow ? _staminaLowColor : _staminaNormalColor;
+            _isStaminaLow || _isFallWarning ? _staminaLowColor : _staminaNormalColor;
 
         private void EnsureStaminaPanelBaseScale()
         {

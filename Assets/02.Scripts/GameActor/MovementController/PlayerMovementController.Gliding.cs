@@ -63,6 +63,7 @@ namespace UPlayGround.MovementController
             base.PostGroundingUpdate(deltaTime);
             if (!IsTraversing && Motor.GroundingStatus.IsStableOnGround)
                 HasUsedSuperJump = false;
+            UpdateFalling();
         }
 
         protected override void OnDisable()

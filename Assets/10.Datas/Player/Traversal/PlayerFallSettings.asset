@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7be9b9b5d5337b84b98dd3910ca90df0, type: 3}
+  m_Name: PlayerFallSettings
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.PlayerFallSettingsSO
+  safeHeight: 8
+  lethalHeight: 22
+  minDamageRatio: 0.1
+  maxDamageRatio: 0.5
+  fatalReturnDamageRatio: 0.5
+  voidReturnDamageRatio: 0.25
+  voidDropHeight: 80
+  teleportStepDistance: 5
+  safeRecordInterval: 0.2
+  edgeMargin: 0.6
+  edgeMaxStep: 0.8
+  coverSeconds: 0.25
+  holdSeconds: 0.2
+  revealSeconds: 0.35
+  damageShakeKey: 11
+  glideWarningStaminaRatio: 0.3

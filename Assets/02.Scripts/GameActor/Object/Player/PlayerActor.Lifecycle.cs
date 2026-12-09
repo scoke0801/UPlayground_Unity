@@ -89,6 +89,7 @@ namespace UPlayGround
             base.Update();
             UpdateStaggerImmunityTag();
             UpdateStamina();
+            UpdateFalling();
             UpdateWaterSurfaceEffect();
 
             // OnEnable 시점에 InputManager 초기화가 끝나지 않았던 경우 등록을 복구한다.

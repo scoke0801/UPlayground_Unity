@@ -1,0 +1,58 @@
+var stage=GameObject.Find("R1 · 엘프 마을 생활 시설");var decks=stage.transform.Find("회랑에 이어 붙인 생활 마루");var boxes=decks.GetComponentsInChildren<BoxCollider>().Where(c=>c.name=="연결 마루 충돌").ToArray();
+Action<BoxCollider,float,float,float,float> resize=(b,x0,z0,x1,z1)=>{var p=b.transform.position;b.transform.position=new Vector3((x0+x1)*.5f,p.y,(z0+z1)*.5f);b.size=new Vector3(x1-x0,b.size.y,z1-z0);};
+foreach(var b in boxes){var a=b.bounds.min;var z=b.bounds.max;
+    if(Mathf.Abs(a.x-1301.30f)<.03f&&Mathf.Abs(a.z-2344.50f)<.03f){resize(b,1302.04f,a.z,z.x,z.z);continue;}
+    if(Mathf.Abs(a.x-1277f)>.03f||Mathf.Abs(a.z-2299.8f)>.03f)continue;
+    resize(b,a.x,a.z,z.x,2300.65f);
+    var go=new GameObject(b.name);go.layer=b.gameObject.layer;go.transform.SetParent(decks,false);go.transform.position=b.transform.position;
+    var box=go.AddComponent<BoxCollider>();box.center=b.center;box.size=b.size;resize(box,1282.17f,2300.65f,z.x,z.z);
+}Physics.SyncTransforms();
+var root=GameObject.Find("R1 · 엘프 마을 생활 시설");var decks=root.transform.Find("회랑에 이어 붙인 생활 마루");
+foreach(var b in decks.GetComponentsInChildren<BoxCollider>().Where(c=>c.name=="생활 마루 가장자리 난간")){
+    var p=b.transform.position;float trim=0;Vector3 shift=Vector3.zero;
+    if(Mathf.Abs(p.x-1277.10f)<.04f&&p.z>2296f&&p.z<2300){trim=2.14f;shift=Vector3.back;}
+    if(Mathf.Abs(p.z-2349.9f)<.04f&&p.x>1303&&p.x<1309){trim=.70f;shift=Vector3.right;}
+    if(trim<=0||b.size.z<3)continue;
+    var size=b.size;size.z-=trim;b.size=size;b.transform.position+=shift*(trim*.5f);
+}
+Physics.SyncTransforms();
+var poses=new List<Matrix4x4>();var rails=new List<Matrix4x4>();
+foreach(var b in decks.GetComponentsInChildren<BoxCollider>()){
+    if(b.name=="연결 마루 충돌"){
+        float w=b.size.x,l=b.size.z;int cols=Mathf.CeilToInt(w/3.4f),rows=Mathf.CeilToInt(l/2f);
+        for(int i=0;i<cols;i++)for(int j=0;j<rows;j++){
+            var place=b.transform.position+new Vector3(w*((i+.5f)/cols-.5f),0,l*((j+.5f)/rows-.5f));
+            poses.Add(Matrix4x4.TRS(place,Quaternion.identity,new Vector3(w/(cols*3.4f),1,l/(rows*2f))));
+        }
+    }
+    if(b.name=="생활 마루 가장자리 난간"){
+        float l=b.size.z;int n=Mathf.CeilToInt(l/2f);
+        for(int i=0;i<n;i++)rails.Add(Matrix4x4.TRS(b.transform.position+b.transform.forward*(l*((i+.5f)/n-.5f)),b.transform.rotation,new Vector3(1,1,l/(n*2f))));
+    }
+}
+const string kit="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/ElvenVillage/";
+Action<string,string,List<Matrix4x4>,bool> update=(file,group,layout,top)=>{
+    var module=AssetDatabase.LoadAssetAtPath<GameObject>(kit+file);
+    var branch=decks.Find(group);var filters=module.GetComponentsInChildren<MeshFilter>().OrderBy(f=>f.name).ToArray();
+    for(int i=0;i<filters.Length;i++){
+        var f=filters[i];var relative=module.transform.worldToLocalMatrix*f.transform.localToWorldMatrix;
+        if(top)relative=Matrix4x4.Translate(Vector3.down*f.sharedMesh.vertices.Max(p=>relative.MultiplyPoint3x4(p).y))*relative;
+        var parts=new List<Mesh>();
+        for(int sub=0;sub<f.sharedMesh.subMeshCount;sub++){
+            var piece=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+            piece.CombineMeshes(layout.Select(p=>new CombineInstance{mesh=f.sharedMesh,subMeshIndex=sub,transform=branch.worldToLocalMatrix*p*relative}).ToArray(),true,true);
+            parts.Add(piece);
+        }
+        var target=branch.GetChild(i).GetComponent<MeshFilter>().sharedMesh;
+        var merged=new Mesh{name=target.name,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+        merged.CombineMeshes(parts.Select(p=>new CombineInstance{mesh=p,transform=Matrix4x4.identity}).ToArray(),false,true);
+        EditorUtility.CopySerialized(merged,target);EditorUtility.SetDirty(target);AssetDatabase.SaveAssetIfDirty(target);
+        foreach(var part in parts)UnityEngine.Object.DestroyImmediate(part);
+        UnityEngine.Object.DestroyImmediate(merged);
+    }
+    branch.GetComponent<LODGroup>().RecalculateBounds();
+};
+update("SM_RBElf_Deck.fbx","수관 확장 널판",poses,true);
+update("SM_RBElf_Rail.fbx","수관 확장 잎새 난간",rails,false);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(root.scene);
+return "수관 널판과 난간의 렌더를 보행 폭에 맞춰 재생성";

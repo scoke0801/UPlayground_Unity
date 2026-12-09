@@ -1,0 +1,39 @@
+var root=GameObject.Find("R1 · 엘프 마을 생활 시설");
+if(!root)throw new Exception("생활 시설이 있는 씬이 필요합니다.");
+var buildings=root.transform.Find("다섯 생활 시설");
+var paths=root.transform.Find("정문과 실내 보행 기준점");
+Physics.SyncTransforms();
+var reports=new List<string>();var details=new List<string>();
+foreach(Transform branch in paths) {
+    var house=buildings.Find(branch.name);
+    var pose=branch.Cast<Transform>().Select(p=>p.position).ToArray();
+    int samples=0,grounded=0,blocked=0;float grade=0f;
+    for(int i=0;i<pose.Length-1;i++) {
+        var from=pose[i];var to=pose[i+1];var direction=to-from;
+        var side=Vector3.Cross(Vector3.up,direction).normalized;
+        int n=Mathf.CeilToInt(direction.magnitude/.25f);
+        for(int j=0;j<=n;j++)foreach(float offset in new[]{-.47f,0f,.47f}) {
+            var p=Vector3.Lerp(from,to,j/(float)n)+side*offset;samples++;
+            var floor=Physics.RaycastAll(p+Vector3.up*.58f,Vector3.down,1.22f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
+                .Where(h=>h.normal.y>.72f).OrderBy(h=>Mathf.Abs(h.point.y-p.y)).FirstOrDefault();
+            if(!floor.collider){if(details.Count<65)details.Add(branch.name+" 발밑 누락 "+p.ToString("F2"));continue;}
+            grounded++;grade=Mathf.Max(grade,Vector3.Angle(Vector3.up,floor.normal));
+            var overlaps=Physics.OverlapCapsule(floor.point+Vector3.up*.56f,floor.point+Vector3.up*1.45f,.31f,
+                Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Where(c=>c!=floor.collider).ToArray();
+            if(overlaps.Length>0){blocked++;if(details.Count<65)details.Add(branch.name+" 겹침 "+floor.point.ToString("F2")+" "+string.Join(",",overlaps.Select(c=>c.name)));}
+        }
+    }
+    var rs=house.GetComponentsInChildren<MeshRenderer>();
+    var bound=rs[0].bounds;foreach(var r in rs.Skip(1))bound.Encapsulate(r.bounds);
+    var last=pose[pose.Length-1];bool onBuilding=Physics.RaycastAll(last+Vector3.up*.5f,Vector3.down,1f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
+        .Any(h=>h.collider.transform.IsChildOf(house)&&h.collider.name.EndsWith("_Floor"));
+    var tris=house.GetComponentsInChildren<MeshFilter>().Sum(f=>f.sharedMesh.triangles.Length/3);
+    reports.Add(branch.name+": 지지면 "+grounded+"/"+samples+", 겹침 "+blocked+", 최대 경사 "+grade.ToString("F1")+"°, 실내 바닥 "+onBuilding
+        +", 외곽 "+bound.size.ToString("F2")+", "+tris+" tris");
+}
+reports.Add("누락 스크립트="+root.GetComponentsInChildren<Transform>(true).Sum(t=>GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject))
+    +" 셰이더 오류="+root.GetComponentsInChildren<Renderer>(true).SelectMany(r=>r.sharedMaterials).Where(m=>m).Select(m=>m.shader).Distinct().Count(s=>ShaderUtil.ShaderHasError(s)));
+reports.AddRange(details);
+var result=string.Join("\n",reports);
+System.IO.File.WriteAllText("docs/work-status/river-basin-world-tree-crossing/elf-civic-checks.txt",result);
+return result;

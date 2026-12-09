@@ -1,0 +1,178 @@
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string product = world + "/Production/WorldTreeCrossing";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root = GameObject.Find("R1 · 세계수 계곡 횡단");
+if (!root || scene.path != world+"/Preview/RiverBasin4km.unity" || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new Exception("횡단 지형이 적용된 프리뷰 편집 상태가 필요합니다.");
+if (root.transform.Find("올라가는 뿌리와 건넘 가지")) throw new Exception("기존 모델 배치를 확인하세요.");
+var route = AssetDatabase.LoadAssetAtPath<GameObject>(product+"/WorldTreeRoute.fbx");
+var walk = AssetDatabase.LoadAssetAtPath<GameObject>(product+"/WorldTreeWalk.fbx");
+var pavilion = AssetDatabase.LoadAssetAtPath<GameObject>(product+"/SluicePavilion.fbx");
+var bridge = AssetDatabase.LoadAssetAtPath<GameObject>(product+"/HingedDrawbridge.fbx");
+var bark = AssetDatabase.LoadAssetAtPath<Texture2D>(product+"/WorldTreeBark.png");
+var stone = UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None)
+    .First(r => r.name=="SM_RBElf_StoneCourse_LOD0").sharedMaterial;
+var shader = Shader.Find("Universal Render Pipeline/Lit");
+if (!route || !walk || !pavilion || !bridge || !bark || !stone || !shader)
+    throw new Exception("횡단 FBX, 나무 결 텍스처, 석축 재질을 확인하세요.");
+
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+try {
+    int ground = LayerMask.NameToLayer("Ground"), interactableLayer = LayerMask.NameToLayer("InteractableObject");
+    if (ground<0 || interactableLayer<0) throw new Exception("횡단 및 상호작용 레이어를 확인하세요.");
+    Func<string,Transform,GameObject> newChild = (name,parent) => {
+        var item = new GameObject(name); Undo.RegisterCreatedObjectUndo(item,name); item.transform.SetParent(parent,false); return item;
+    };
+    Func<GameObject,string,Vector3,float,GameObject> model = (prefab,name,position,angle) => {
+        var item=(GameObject)PrefabUtility.InstantiatePrefab(prefab,root.transform);
+        Undo.RegisterCreatedObjectUndo(item,name); item.name=name;
+        item.transform.SetPositionAndRotation(position,Quaternion.Euler(0,angle,0));
+        return item;
+    };
+    Func<string,Color,Texture2D,Material> material = (name,color,texture) => {
+        string path=product+"/"+name+".mat";
+        var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+        if (mat) return mat;
+        mat=new Material(shader) { name=name };
+        mat.SetColor("_BaseColor",color); mat.SetFloat("_Smoothness",.17f);
+        if (texture) mat.SetTexture("_BaseMap",texture);
+        AssetDatabase.CreateAsset(mat,path);
+        return mat;
+    };
+    var barkMat=material("WorldTreeBark",new Color(.76f,.68f,.56f),bark);
+    var wood=material("SluiceTimber",new Color(.39f,.245f,.12f),null);
+    var trim=material("SluiceTrim",new Color(.56f,.38f,.20f),null);
+    var shingle=material("SluiceShingles",new Color(.12f,.32f,.30f),null);
+    var shingleDark=material("SluiceShinglesDark",new Color(.09f,.26f,.24f),null);
+    var shingleLight=material("SluiceShinglesLight",new Color(.15f,.36f,.33f),null);
+    var metal=material("SluiceIron",new Color(.20f,.22f,.22f),null);
+    var cloth=material("SluicePennant",new Color(.91f,.54f,.061f),null);
+    var rope=material("SluiceHemp",new Color(.61f,.47f,.27f),null);
+    var masonryDark=material("SluiceMasonryDark",new Color(.29f,.30f,.26f),null);
+    var masonryLight=material("SluiceMasonryLight",new Color(.43f,.43f,.36f),null);
+    cloth.SetFloat("_Cull",0f); EditorUtility.SetDirty(cloth);
+    var palette=new Dictionary<string,Material> {
+        {"WorldTreeBark",barkMat},{"HoneyOak",wood},{"GoldenTimberTrim",trim},{"ForgedIron",metal},
+        {"SlateMasonry0",stone},{"SlateMasonry1",masonryDark},{"SlateMasonry2",masonryLight},
+        {"VerdigrisShingle0",shingle},{"VerdigrisShingle1",shingleDark},{"VerdigrisShingle2",shingleLight},
+        {"SaffronPennant",cloth},{"HempRope",rope}
+    };
+    Action<GameObject> applyMaterials = item => {
+        foreach (var r in item.GetComponentsInChildren<MeshRenderer>(true)) {
+            var slots=r.sharedMaterials;
+            for (int i=0;i<slots.Length;i++) {
+                Material entry;
+                if (slots[i] && palette.TryGetValue(slots[i].name,out entry)) slots[i]=entry;
+            }
+            r.sharedMaterials=slots;
+        }
+    };
+    // FBX의 Unity 가져오기 축에서 동·북 방향이 모두 반대다.
+    var visual=model(route,"올라가는 뿌리와 건넘 가지",root.transform.position,180);
+    foreach (var r in visual.GetComponentsInChildren<MeshRenderer>())
+        r.sharedMaterials=Enumerable.Repeat(barkMat,r.sharedMaterials.Length).ToArray();
+    var collision=model(walk,"가지 보행면",root.transform.position,180);
+    foreach (var f in collision.GetComponentsInChildren<MeshFilter>(true)) {
+        var r=f.GetComponent<MeshRenderer>(); if (r) r.enabled=false;
+        f.gameObject.layer=ground; f.gameObject.AddComponent<MeshCollider>().sharedMesh=f.sharedMesh;
+    }
+
+    var bank=newChild("맞은편 석축과 내려가는 길",root.transform);
+    Func<string,Vector3,Vector3,float,Material,GameObject> block=(name,pos,scale,yaw,mat)=> {
+        var o=GameObject.CreatePrimitive(PrimitiveType.Cube); Undo.RegisterCreatedObjectUndo(o,name); o.name=name;
+        o.transform.SetParent(bank.transform,false); o.transform.SetPositionAndRotation(pos,Quaternion.Euler(0,yaw,0));
+        o.transform.localScale=scale; o.GetComponent<MeshRenderer>().sharedMaterial=mat; o.layer=ground;
+        return o;
+    };
+    var court=block("수문 마루",new Vector3(1254,65.17f,2360),new Vector3(11.2f,.46f,9),0,stone);
+    float[] wallYs = {58.2f, 59.05f, 59.9f, 60.75f, 61.6f, 62.45f, 63.3f, 64.15f, 64.83f};
+    for (int row=0;row<wallYs.Length;row++) {
+        float depth = 8.45f + (wallYs.Length-1-row)*.20f;
+        var wall = block("엇물린 기단 "+row,new Vector3(1254,wallYs[row],2360.3f),
+            new Vector3(10.8f+(wallYs.Length-1-row)*.17f,.86f,depth),0,
+            row%3==0?masonryDark:row%3==1?stone:masonryLight);
+    }
+    block("돌계단 꺾이는 발판",new Vector3(1266,62.19f,2359.9f),new Vector3(3.1f,.22f,2.8f),0,stone);
+    block("다리 건너편 교대",new Vector3(1262.1f,58.86f,2355.25f),new Vector3(3.8f,.68f,2.55f),0,stone);
+    block("광장 쪽 교대",new Vector3(1262,58.87f,2339.15f),new Vector3(3.7f,.68f,1.79f),0,stone);
+    Action<Vector3,Vector3,int,float> stairs=(bottom,top,count,landingLength)=>{
+        Vector3 forward=Vector3.ProjectOnPlane(top-bottom,Vector3.up).normalized;
+        Vector3 side=Vector3.Cross(Vector3.up,forward)*1.38f;
+        float yaw=Quaternion.LookRotation(forward).eulerAngles.y;
+        float tread=Vector3.ProjectOnPlane(top-bottom,Vector3.up).magnitude/count;
+        for (int i=0;i<count;i++) {
+            var p=Vector3.Lerp(bottom,top,(i+.5f)/count);
+            p.y=Mathf.Lerp(bottom.y,top.y,(i+1f)/count)-.14f;
+            var step=block("석단",p,new Vector3(2.75f,.28f,tread+.025f),yaw,i%5==0?masonryLight:stone);
+            step.GetComponent<Collider>().enabled=false;
+        }
+        var ramp = newChild("석단 보행면",bank.transform);
+        ramp.layer=ground;
+        var m = new Mesh { name="WorldTreeCrossingStoneRamp" };
+        var vertices=new List<Vector3>{bottom-side-bank.transform.position,bottom+side-bank.transform.position,
+            top-side-bank.transform.position,top+side-bank.transform.position};
+        var triangles=new List<int>{0,2,1,1,2,3};
+        if (landingLength>0) {
+            var end=top+forward*landingLength;
+            vertices.Add(end-side-bank.transform.position);
+            vertices.Add(end+side-bank.transform.position);
+            triangles.AddRange(new[]{2,4,3,3,4,5});
+            var lip=block("석단 맞물림",(top+end)*.5f-Vector3.up*.11f,
+                new Vector3(2.75f,.22f,landingLength+.02f),yaw,stone);
+            lip.GetComponent<Collider>().enabled=false;
+        }
+        m.SetVertices(vertices); m.SetTriangles(triangles,0); m.RecalculateNormals(); m.RecalculateBounds();
+        var assetPath = product+"/"+(bottom.y>60?"StoneRampUpper":"StoneRampLower")+".asset";
+        var asset=AssetDatabase.LoadAssetAtPath<Mesh>(assetPath);
+        if (!asset) { AssetDatabase.CreateAsset(m,assetPath); asset=m; }
+        else { EditorUtility.CopySerialized(m,asset); UnityEngine.Object.DestroyImmediate(m); }
+        ramp.AddComponent<MeshCollider>().sharedMesh=asset;
+    };
+    stairs(new Vector3(1264.5f,62.3f,2359.9f),new Vector3(1259.4f,65.4f,2359.9f),16,0);
+    stairs(new Vector3(1262.8f,59.2f,2355.25f),new Vector3(1265.6f,62.3f,2358.02f),16,.80f);
+
+    var house=model(pavilion,"수문 조작대 차양",new Vector3(1253,65.4f,2360),180);
+    applyMaterials(house);
+    // 기둥과 석재 받침 메시를 보이는 면에서 그대로 충돌 처리한다.
+    foreach (var f in house.GetComponentsInChildren<MeshFilter>(true))
+        f.gameObject.AddComponent<MeshCollider>().sharedMesh=f.sharedMesh;
+
+    var hinge=newChild("WB_P04_Bridge_WorldTreeMaintenance",root.transform);
+    hinge.transform.SetPositionAndRotation(new Vector3(1262,59.2f,2354),Quaternion.Euler(0,180,0));
+    var moving=(GameObject)PrefabUtility.InstantiatePrefab(bridge,hinge.transform);
+    Undo.RegisterCreatedObjectUndo(moving,"정비 다리 상판"); moving.name="정비 다리 상판";
+    moving.transform.localRotation=Quaternion.Euler(0,180,0); applyMaterials(moving);
+    var deck=hinge.AddComponent<BoxCollider>();
+    deck.center=new Vector3(0,-.11f,7f); deck.size=new Vector3(2.8f,.22f,14f); deck.enabled=false;
+    hinge.layer=ground;
+    var edges=new List<BoxCollider>();
+    foreach (float z in new[]{2339.94f,2354.05f}) {
+        var barrier=newChild("접힌 다리 진입 차단",root.transform);
+        barrier.transform.position=new Vector3(1262,60.0f,z);
+        var c=barrier.AddComponent<BoxCollider>(); c.size=new Vector3(2.9f,1.6f,.15f); edges.Add(c);
+    }
+    var wheel=newChild("정비 다리 조작",root.transform); wheel.layer=interactableLayer;
+    wheel.transform.position=new Vector3(1253.65f,66.46f,2359.14f);
+    var trigger=wheel.AddComponent<SphereCollider>(); trigger.isTrigger=true; trigger.radius=.52f;
+    var drive=wheel.AddComponent<UPlayGround.Gameplay.World.DrawbridgeInteractable>();
+    var binding=new SerializedObject(drive);
+    binding.FindProperty("_openedFlag").stringValue="World.RiverBasin.WorldTreeCrossing.DrawbridgeLowered";
+    binding.FindProperty("_hinge").objectReferenceValue=hinge.transform;
+    binding.FindProperty("_deck").objectReferenceValue=deck;
+    var barriers=binding.FindProperty("_entryBarriers"); barriers.arraySize=edges.Count;
+    for (int i=0;i<edges.Count;i++) barriers.GetArrayElementAtIndex(i).objectReferenceValue=edges[i];
+    binding.FindProperty("_loweredAngles").vector3Value=new Vector3(0,180,0);
+    binding.FindProperty("_raisedAngles").vector3Value=new Vector3(-78,0,0);
+    binding.FindProperty("_loweringDegreesPerSecond").floatValue=31f;
+    binding.ApplyModifiedPropertiesWithoutUndo();
+    hinge.transform.localRotation=Quaternion.Euler(0,180,0)*Quaternion.Euler(-78,0,0);
+    AssetDatabase.SaveAssetIfDirty(cloth);
+    Physics.SyncTransforms();
+    Undo.CollapseUndoOperations(group);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    return "세계수 FBX 4종과 교대·석단·다리 조작대 연결 완료. 저장 전에 보행 검사를 실행합니다.";
+} catch {
+    Undo.RevertAllDownToGroup(group);
+    throw;
+}

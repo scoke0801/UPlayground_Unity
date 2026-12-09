@@ -1,0 +1,65 @@
+{
+  "CrownBough": {
+    "triangles": 20156,
+    "uv_layers": 1,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "Walk_CrownBough": {
+    "triangles": 596,
+    "uv_layers": 1,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "DropShelf": {
+    "triangles": 1868,
+    "uv_layers": 1,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "Walk_DropShelf": {
+    "triangles": 100,
+    "uv_layers": 1,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "SluicePavilion": {
+    "triangles": 23228,
+    "uv_layers": 1,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "Handwheel": {
+    "triangles": 1932,
+    "uv_layers": 1,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "HingedDrawbridge": {
+    "triangles": 16524,
+    "uv_layers": 1,
+    "scale": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  }
+}

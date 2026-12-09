@@ -1,0 +1,37 @@
+const string product = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/WorldTreeCrossing";
+var root = GameObject.Find("R1 · 세계수 계곡 횡단");
+var tree = GameObject.Find("R1 세계수");
+if (!root || !tree || EditorApplication.isPlayingOrWillChangePlaymode) throw new Exception("횡단 편집 씬을 확인하세요.");
+var leaves=tree.GetComponentsInChildren<MeshFilter>(true).Where(f=>f.name.StartsWith("SM_EastLands_HeroTree_Leaves_LOD")).ToArray();
+var removed=new List<int>();
+foreach (var filter in leaves) {
+    var source=filter.sharedMesh;
+    if (AssetDatabase.GetAssetPath(source).StartsWith(product)) throw new Exception("이미 정리한 수관입니다.");
+    var edited=UnityEngine.Object.Instantiate(source);
+    edited.name=source.name+"_CrossingClearance";
+    var pts=source.vertices.Select(filter.transform.TransformPoint).ToArray();
+    int count=0;
+    for (int section=0;section<source.subMeshCount;section++) {
+        var triangles=source.GetTriangles(section);
+        var keep=new List<int>(triangles.Length);
+        for (int i=0;i<triangles.Length;i+=3) {
+            var p=(pts[triangles[i]]+pts[triangles[i+1]]+pts[triangles[i+2]])/3f;
+            if (p.x>1250.9f && p.x<1261.05f && p.y>64.1f && p.y<72.2f && p.z>2319.0f && p.z<2332.5f) {
+                count++;
+                continue;
+            }
+            keep.Add(triangles[i]); keep.Add(triangles[i+1]); keep.Add(triangles[i+2]);
+        }
+        edited.SetTriangles(keep,section,false);
+    }
+    removed.Add(count);
+    if (count==0) { UnityEngine.Object.DestroyImmediate(edited); continue; }
+    AssetDatabase.CreateAsset(edited,product+"/"+edited.name+".asset");
+    Undo.RecordObject(filter,"갈림길 시야 확보");
+    filter.sharedMesh=edited;
+    PrefabUtility.RecordPrefabInstancePropertyModifications(filter);
+    AssetDatabase.SaveAssetIfDirty(edited);
+}
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return "수관 파생 메시 4단계의 제거 삼각형 수: "+string.Join(", ",removed);

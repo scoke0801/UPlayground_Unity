@@ -1,0 +1,40 @@
+const string product="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/WorldTreeCrossing";
+var root=GameObject.Find("R1 · 나무 사이 엘프 마을");
+if(!root||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("수관 회랑이 적용된 편집 씬이 필요합니다.");
+var terrain=Terrain.activeTerrains.First(t=>t.GetPosition().x==1024 && t.GetPosition().z==2048);
+var col=terrain.GetComponent<TerrainCollider>();
+var original=terrain.terrainData;
+if(AssetDatabase.GetAssetPath(original)!=product+"/WorldTreeCrossingTerrain.asset"||col.terrainData!=original)
+    throw new Exception("세계수 횡단 타일을 확인하세요.");
+var target=product+"/ElfCanopyTerrain.asset";
+if(AssetDatabase.LoadMainAssetAtPath(target))throw new Exception("이미 수관을 배치한 파생 타일이 있습니다.");
+
+// 회랑·마루에 직접 깊게 걸린 수관만 숲 가장자리로 옮긴다.
+var relocations=new[]{new Vector4(1301.13f,2336.20f,1288.2f,2334.4f),new Vector4(1308.75f,2340.24f,1314.3f,2345.15f),
+    new Vector4(1297.58f,2344.8f,1285.9f,2357.2f),new Vector4(1307.2f,2325.99f,1315.4f,2328.2f),
+    new Vector4(1301.31f,2310.04f,1310.15f,2308f),new Vector4(1288.51f,2342.67f,1287.2f,2338.55f),
+    new Vector4(1290.28f,2302.86f,1291.1f,2296f),new Vector4(1278f,2334f,1280.5f,2330.6f),
+    new Vector4(1269.68f,2297.48f,1274f,2291.4f),new Vector4(1278.88f,2299.07f,1282.5f,2296.25f),
+    new Vector4(1292.33f,2355.01f,1293.4f,2359.6f)};
+var copy=UnityEngine.Object.Instantiate(original);copy.name="ElfCanopyTerrain";
+var origin=terrain.GetPosition();var trees=original.treeInstances;
+int moved=0;
+foreach(var p in relocations){
+    int index=Array.FindIndex(trees,a=>{
+        var v=origin+Vector3.Scale(a.position,original.size);
+        return Mathf.Abs(v.x-p.x)<.15f && Mathf.Abs(v.z-p.y)<.15f;
+    });
+    if(index<0)continue;
+    var tree=trees[index];var from=tree.position;
+    float offset=from.y-original.GetInterpolatedHeight(from.x,from.z)/original.size.y;
+    float x=(p.z-origin.x)/copy.size.x,z=(p.w-origin.z)/copy.size.z;
+    tree.position=new Vector3(x,copy.GetInterpolatedHeight(x,z)/copy.size.y+offset,z);
+    trees[index]=tree;moved++;
+}
+copy.SetTreeInstances(trees,false);
+AssetDatabase.CreateAsset(copy,target);
+Undo.RecordObjects(new UnityEngine.Object[]{terrain,col},"수관 길 옆으로 수목 옮기기");
+terrain.terrainData=copy;col.terrainData=copy;terrain.Flush();
+AssetDatabase.SaveAssetIfDirty(copy);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+return "회랑과 마루의 수목 "+moved+"그루 이식; 높이맵·수목 개체 수 유지.";

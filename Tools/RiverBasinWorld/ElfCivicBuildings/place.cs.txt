@@ -1,0 +1,271 @@
+const string world="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string product=world+"/Production/ElfCivicBuildings";
+const string label="R1 · 엘프 마을 생활 시설";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var canopy=GameObject.Find("R1 · 나무 사이 엘프 마을");
+if(!canopy || scene.path!=world+"/Preview/RiverBasin4km.unity" || EditorApplication.isPlayingOrWillChangePlaymode || GameObject.Find(label))
+    throw new Exception("엘프 수관이 적용된 RiverBasin4km 편집 씬이 필요합니다.");
+var terrain=Terrain.activeTerrains.First(t=>t.GetPosition().x==1024&&t.GetPosition().z==2048);
+var oldTerrain=terrain.terrainData;
+var terrainCollider=terrain.GetComponent<TerrainCollider>();
+if(!oldTerrain.name.Contains("ElfCanopyTerrain")||terrainCollider.terrainData!=oldTerrain)throw new Exception("수관 파생 지형을 확인하세요.");
+var units=new[]{
+    new { id="ChiefHall",name="촌장의 집",p=new Vector3(1306.8f,80.42f,2344.7f),yaw=0f, entry=4.25f },
+    new { id="CommissionHall",name="의뢰소",p=new Vector3(1278.6f,73.37f,2349.3f),yaw=-90f, entry=3.5f },
+    new { id="ItemShop",name="아이템샵",p=new Vector3(1290.6f,74.42f,2313.35f),yaw=0f, entry=3.35f },
+    new { id="Smithy",name="대장간",p=new Vector3(1231.0f,58.52f,2336.0f),yaw=-90f, entry=3.50f },
+    new { id="Residence",name="주민 집",p=new Vector3(1280.8f,74.42f,2298.30f),yaw=-90f, entry=3.20f }
+};
+var bark=AssetDatabase.LoadAssetAtPath<Material>(world+"/Production/WorldTreeCrossing/WorldTreeBark.mat");
+var fork=AssetDatabase.LoadAssetAtPath<GameObject>(world+"/Production/WorldTreeCrossing/ElfCanopyFork.fbx");
+var deck=AssetDatabase.LoadAssetAtPath<GameObject>(world+"/Authoring/ElvenVillage/SM_RBElf_Deck.fbx");
+var rail=AssetDatabase.LoadAssetAtPath<GameObject>(world+"/Authoring/ElvenVillage/SM_RBElf_Rail.fbx");
+var join=canopy.transform.Find("굽이를 잇는 수관 널판과 난간");
+if(!bark||!fork||!deck||!rail||!join)throw new Exception("수관과 마을 목재 모듈을 확인하세요.");
+var imported=new Dictionary<string,GameObject>();
+foreach(var u in units) {
+    var file=product+"/SM_Elf"+u.id+".fbx";
+    var src=AssetDatabase.LoadAssetAtPath<GameObject>(file);
+    if(!src){AssetDatabase.ImportAsset(file,ImportAssetOptions.ForceSynchronousImport);src=AssetDatabase.LoadAssetAtPath<GameObject>(file);}
+    if(!src||src.GetComponentsInChildren<MeshFilter>().Length<4)throw new Exception("건물 모델 누락: "+file);
+    imported[u.id]=src;
+}
+var shader=Shader.Find("Universal Render Pipeline/Lit");
+if(!shader)throw new Exception("URP Lit 셰이더를 확인하세요.");
+var scenePalette=new Dictionary<string,Material>{{"MAT_ElfBark",bark}};
+var alias=new Dictionary<string,string>{{"MAT_ElfTimber","RBElf_EndGrain"},{"MAT_ElfHoneywood","RBElf_PaleAsh"},
+    {"MAT_ElfVerdigris","RBElf_VerdigrisDark"},{"MAT_ElfJade","RBElf_VerdigrisLight"},{"MAT_ElfPatina","RBElf_Verdigris"},
+    {"MAT_ElfBrass","RBElf_Bronze"},{"MAT_ElfSlate","RBElf_Stone"},{"MAT_ElfBerry","RBElf_CanvasRed"}};
+foreach(var pair in alias){var m=AssetDatabase.LoadAssetAtPath<Material>(world+"/Authoring/ElvenVillage/CloseRange/"+pair.Value+".mat");if(m)scenePalette.Add(pair.Key,m);}
+var colors=new Dictionary<string,Color>{{"MAT_ElfPlaster",new Color(.67f,.56f,.34f)},{"MAT_ElfParchment",new Color(.84f,.69f,.40f)},
+    {"MAT_ElfIron",new Color(.105f,.115f,.123f)},{"MAT_ElfEmber",new Color(1f,.29f,.035f)},{"MAT_ElfLinen",new Color(.55f,.60f,.38f)}};
+Func<Material,Material> resolve=source=>{
+    if(!source)return bark;
+    string name=source.name.Split('.')[0];Material material;
+    if(scenePalette.TryGetValue(name,out material))return material;
+    string path=product+"/"+name+".mat";material=AssetDatabase.LoadAssetAtPath<Material>(path);
+    if(!material){
+        Color color;if(!colors.TryGetValue(name,out color))color=source.HasProperty("_Color")?source.color:Color.gray;
+        material=new Material(shader){name=name};material.SetColor("_BaseColor",color);material.SetFloat("_Smoothness",name=="MAT_ElfIron"?.38f:.24f);
+        if(name=="MAT_ElfEmber"){material.EnableKeyword("_EMISSION");material.SetColor("_EmissionColor",color*1.45f);}
+        if(name=="MAT_ElfIron")material.SetFloat("_Metallic",.6f);
+        AssetDatabase.CreateAsset(material,path);
+    }
+    scenePalette[name]=material;return material;
+};
+
+Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
+var root=new GameObject(label);Undo.RegisterCreatedObjectUndo(root,label);
+try {
+    Func<string,Transform,GameObject> child=(name,parent)=>{var g=new GameObject(name);g.transform.SetParent(parent,false);return g;};
+    var buildings=child("다섯 생활 시설",root.transform).transform;
+    var support=child("생활 시설을 받치는 갈래나무",root.transform).transform;
+    var decks=child("회랑에 이어 붙인 생활 마루",root.transform).transform;
+    var marks=child("정문과 실내 보행 기준점",root.transform).transform;
+    var sourceTerrainPath=product+"/ElfCivicTerrain.asset";
+    var updated=UnityEngine.Object.Instantiate(oldTerrain);updated.name="ElfCivicTerrain";
+    var origin=terrain.GetPosition();
+    var trees=updated.treeInstances;
+    var moves=new[]{new Vector4(1310.26f,2348.04f,1320.5f,2349f),new Vector4(1283.51f,2349.06f,1274.6f,2358.4f),
+        new Vector4(1293.49f,2310.23f,1284.2f,2317.9f),new Vector4(1282.50f,2296.25f,1277.1f,2290.4f)};
+    int moved=0;
+    foreach(var p in moves){
+        int id=Array.FindIndex(trees,a=>{var v=origin+Vector3.Scale(a.position,updated.size);return Mathf.Abs(v.x-p.x)<.18f&&Mathf.Abs(v.z-p.y)<.18f;});
+        if(id<0)continue;var tree=trees[id];var at=tree.position;
+        float px=(p.z-origin.x)/updated.size.x,pz=(p.w-origin.z)/updated.size.z;
+        float offset=at.y-updated.GetInterpolatedHeight(at.x,at.z)/updated.size.y;
+        tree.position=new Vector3(px,updated.GetInterpolatedHeight(px,pz)/updated.size.y+offset,pz);trees[id]=tree;moved++;
+    }
+    // 대장간 바닥 아래만 낮은 둔덕으로 고르고, 북쪽 물길과 기존 진입로는 마스크 밖에 둔다.
+    int x0=1224-(int)origin.x,z0=2330-(int)origin.z;
+    var height=updated.GetHeights(x0,z0,18,13);
+    for(int j=0;j<height.GetLength(0);j++)for(int i=0;i<height.GetLength(1);i++){
+        float x=1224+i,z=2330+j;
+        float a=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(3.45f,7.7f,Mathf.Abs(x-1231)));
+        float b=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(3.9f,5.7f,Mathf.Abs(z-2336)));
+        float target=(58.39f-origin.y)/updated.size.y;
+        height[j,i]=Mathf.Lerp(height[j,i],target,a*b);
+    }
+    updated.SetHeights(x0,z0,height);updated.SetTreeInstances(trees,false);
+    AssetDatabase.CreateAsset(updated,sourceTerrainPath);
+    Undo.RecordObjects(new UnityEngine.Object[]{terrain,terrainCollider},"대장간 접지와 수관 정리");terrain.terrainData=updated;terrainCollider.terrainData=updated;terrain.Flush();
+
+    var replaced=canopy.transform.Find("수관 건물과 작업 자리");
+    foreach(var name in new[]{"솔잎 차양과 쉬어 가는 마루","높은 가지의 수관 회관","수관 염색 작업장"}) {
+        var old=replaced.Find(name);
+        if(old){if(old.GetComponentsInChildren<MonoBehaviour>(true).Length>0)throw new Exception("기존 기능 오브젝트가 있습니다: "+name);
+            Undo.RecordObject(old.gameObject,"임시 차양 교체");old.gameObject.SetActive(false);}
+    }
+    foreach(var u in units) {
+        var wrapper=new GameObject("PF_Elf"+u.id);
+        try {
+            var model=(GameObject)PrefabUtility.InstantiatePrefab(imported[u.id],wrapper.transform);
+            model.transform.localRotation=Quaternion.Euler(0,180f,0);
+            foreach(var mf in model.GetComponentsInChildren<MeshFilter>(true)) {
+                var rr=mf.GetComponent<MeshRenderer>();rr.sharedMaterials=rr.sharedMaterials.Select(resolve).ToArray();
+                if(mf.name.EndsWith("_Floor")) {
+                    var floorBox=mf.gameObject.AddComponent<BoxCollider>();
+                    floorBox.center=mf.sharedMesh.bounds.center;floorBox.size=mf.sharedMesh.bounds.size;
+                    mf.gameObject.layer=LayerMask.NameToLayer("Ground");
+                } else mf.gameObject.AddComponent<MeshCollider>().sharedMesh=mf.sharedMesh;
+            }
+            var prefab=PrefabUtility.SaveAsPrefabAsset(wrapper,product+"/PF_Elf"+u.id+".prefab");
+            if(!prefab)throw new Exception("건물 저장 실패: "+u.id);
+            var placed=(GameObject)PrefabUtility.InstantiatePrefab(prefab,buildings);
+            placed.name=u.name;placed.transform.SetPositionAndRotation(u.p,Quaternion.Euler(0,u.yaw,0));
+        } finally {UnityEngine.Object.DestroyImmediate(wrapper);}
+    }
+
+    // 기존 회랑 안쪽을 덮지 않도록 노출된 마루 증축분만 타일로 채운다.
+    var oldTerraces=canopy.transform.Find("수관 보행과 난간 충돌").GetComponentsInChildren<BoxCollider>()
+        .Where(c=>c.name.EndsWith("널마루")).ToArray();
+    var groups=new[]{
+        new[]{new Vector4(1301.3f,2339.50f,1312.0f,2350.0f)},
+        new[]{new Vector4(1274.3f,2344.1f,1284.25f,2354.70f)},
+        new[]{new Vector4(1286.0f,2309.18f,1295.20f,2317.50f)},
+        new[]{new Vector4(1277f,2293.95f,1285.65f,2302.93f),new Vector4(1285.65f,2300.3f,1287.45f,2302.93f)}
+    };
+    var levels=new[]{80.30f,73.25f,74.30f,74.30f};
+    var deckPose=new List<Matrix4x4>();var railPose=new List<Matrix4x4>();
+    for(int groupIndex=0;groupIndex<groups.Length;groupIndex++) {
+        float y=levels[groupIndex];
+        foreach(var bounds in groups[groupIndex]) {
+            var xs=new SortedSet<float>{bounds.x,bounds.z};var zs=new SortedSet<float>{bounds.y,bounds.w};
+            foreach(var old in oldTerraces.Where(c=>Mathf.Abs(c.bounds.max.y-y)<.1f)) {
+                var q=old.bounds;
+                if(q.min.x>bounds.x&&q.min.x<bounds.z)xs.Add(q.min.x);if(q.max.x>bounds.x&&q.max.x<bounds.z)xs.Add(q.max.x);
+                if(q.min.z>bounds.y&&q.min.z<bounds.w)zs.Add(q.min.z);if(q.max.z>bounds.y&&q.max.z<bounds.w)zs.Add(q.max.z);
+            }
+            var xa=xs.ToArray();var za=zs.ToArray();
+            for(int ix=0;ix<xa.Length-1;ix++)for(int iz=0;iz<za.Length-1;iz++) {
+                float width=xa[ix+1]-xa[ix],length=za[iz+1]-za[iz];if(width<.04f||length<.04f)continue;
+                var center=new Vector3((xa[ix]+xa[ix+1])*.5f,y,(za[iz]+za[iz+1])*.5f);
+                if(oldTerraces.Any(c=>Mathf.Abs(c.bounds.max.y-y)<.1f&&c.bounds.Contains(center-Vector3.up*.025f)))continue;
+                var collider=child("연결 마루 충돌",decks);collider.layer=LayerMask.NameToLayer("Ground");collider.transform.position=center;
+                var box=collider.AddComponent<BoxCollider>();box.center=Vector3.down*.18f;box.size=new Vector3(width,.36f,length);
+                int columns=Mathf.CeilToInt(width/3.4f),rows=Mathf.CeilToInt(length/2);
+                for(int i=0;i<columns;i++)for(int j=0;j<rows;j++){
+                    var position=center+new Vector3(width*((i+.5f)/columns-.5f),0,length*((j+.5f)/rows-.5f));
+                    deckPose.Add(Matrix4x4.TRS(position,Quaternion.identity,new Vector3(width/(columns*3.4f),1,length/(rows*2f))));
+                }
+            }
+        }
+    }
+    Action<Vector3,Vector3> fence=(a,b)=>{
+        var direction=b-a;int n=Mathf.CeilToInt(direction.magnitude/2.0f);var yaw=Quaternion.LookRotation(direction);
+        for(int i=0;i<n;i++)railPose.Add(Matrix4x4.TRS(Vector3.Lerp(a,b,(i+.5f)/n),yaw,new Vector3(1,1,direction.magnitude/(2*n))));
+        var g=child("생활 마루 가장자리 난간",decks);g.transform.SetPositionAndRotation((a+b)*.5f,yaw);
+        var box=g.AddComponent<BoxCollider>();box.center=Vector3.up*.54f;box.size=new Vector3(.15f,1.08f,direction.magnitude);
+    };
+    fence(new Vector3(1311.9f,80.30f,2339.6f),new Vector3(1311.9f,80.30f,2349.9f));
+    fence(new Vector3(1301.4f,80.30f,2349.9f),new Vector3(1311.9f,80.30f,2349.9f));
+    fence(new Vector3(1274.4f,73.25f,2344.2f),new Vector3(1274.4f,73.25f,2354.6f));
+    fence(new Vector3(1274.4f,73.25f,2354.6f),new Vector3(1283.15f,73.25f,2354.6f));
+    fence(new Vector3(1295.06f,74.3f,2309.47f),new Vector3(1295.06f,74.3f,2317.40f));
+    fence(new Vector3(1286.13f,74.3f,2317.40f),new Vector3(1295.06f,74.3f,2317.40f));
+    fence(new Vector3(1277.10f,74.3f,2294.05f),new Vector3(1277.10f,74.3f,2302.78f));
+    fence(new Vector3(1277.10f,74.3f,2294.05f),new Vector3(1285.52f,74.3f,2294.05f));
+
+    var anchor=new Vector3(1290,72,2320);var originMatrix=Matrix4x4.Translate(-anchor);
+    var corridorAsset=product+"/ElfCivicDecks.asset";Mesh master=null;
+    Action<Mesh> saveMesh=m=>{if(!master){AssetDatabase.CreateAsset(m,corridorAsset);master=m;}else AssetDatabase.AddObjectToAsset(m,corridorAsset);};
+    Action<GameObject,List<Matrix4x4>,string,Material[],bool> combine=(module,poses,name,mats,top)=>{
+        var render=child(name,decks);render.transform.position=anchor;var lods=new List<LOD>();
+        foreach(var f in module.GetComponentsInChildren<MeshFilter>().OrderBy(f=>f.name)) {
+            var relative=module.transform.worldToLocalMatrix*f.transform.localToWorldMatrix;
+            if(top){float max=f.sharedMesh.vertices.Max(p=>relative.MultiplyPoint3x4(p).y);relative=Matrix4x4.Translate(Vector3.down*max)*relative;}
+            var parts=new List<Mesh>();
+            for(int section=0;section<f.sharedMesh.subMeshCount;section++) {
+                var m=new Mesh{indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+                m.CombineMeshes(poses.Select(p=>new CombineInstance{mesh=f.sharedMesh,subMeshIndex=section,transform=originMatrix*p*relative}).ToArray(),true,true);
+                parts.Add(m);
+            }
+            var mesh=new Mesh{name=name+"_LOD"+lods.Count,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+            mesh.CombineMeshes(parts.Select(m=>new CombineInstance{mesh=m,transform=Matrix4x4.identity}).ToArray(),false,true);
+            foreach(var m in parts)UnityEngine.Object.DestroyImmediate(m);saveMesh(mesh);
+            var target=child(mesh.name,render.transform);target.AddComponent<MeshFilter>().sharedMesh=mesh;
+            var r=target.AddComponent<MeshRenderer>();r.sharedMaterials=mats;
+            lods.Add(new LOD(new[]{.20f,.085f,.001f}[lods.Count],new Renderer[]{r}));
+        }
+        var lodGroup=render.AddComponent<LODGroup>();lodGroup.SetLODs(lods.ToArray());lodGroup.RecalculateBounds();
+    };
+    combine(deck,deckPose,"수관 확장 널판",join.Find("Deck").GetComponentsInChildren<MeshRenderer>(true).First().sharedMaterials,true);
+    combine(rail,railPose,"수관 확장 잎새 난간",join.Find("Rail").GetComponentsInChildren<MeshRenderer>(true).First().sharedMaterials,false);
+
+    var links=new[]{
+        new[]{new Vector3(1304.8f,80.30f,2337.0f),new Vector3(1306.8f,80.3f,2338.5f),new Vector3(1306.8f,80.42f,2342.5f)},
+        new[]{new Vector3(1285.10f,73.25f,2344.75f),new Vector3(1284.10f,73.25f,2348.9f),new Vector3(1280.5f,73.37f,2349.30f)},
+        new[]{new Vector3(1290.60f,74.30f,2304.8f),new Vector3(1290.60f,74.30f,2308.7f),new Vector3(1290.60f,74.42f,2311.7f)},
+        new[]{new Vector3(1238.1f,58.15f,2336.0f),new Vector3(1235.1f,58.36f,2336.0f),new Vector3(1232.7f,58.52f,2336.0f)},
+        new[]{new Vector3(1288.50f,74.30f,2302.0f),new Vector3(1284.52f,74.30f,2301.82f),new Vector3(1284.50f,74.30f,2298.30f),new Vector3(1282.3f,74.42f,2298.30f)}
+    };
+    var oldRailBoxes=canopy.transform.Find("수관 보행과 난간 충돌").GetComponentsInChildren<BoxCollider>()
+        .Where(c=>c.enabled&&c.name=="잎무늬 난간 충돌").ToArray();
+    var cuts=new List<Tuple<Matrix4x4,float,float,float>>();
+    foreach(var old in oldRailBoxes) {
+        var local=old.transform.worldToLocalMatrix;
+        var clipMin=float.PositiveInfinity;var clipMax=float.NegativeInfinity;
+        foreach(var line in links)for(int j=1;j<line.Length;j++) {
+            int n=Mathf.CeilToInt(Vector3.Distance(line[j-1],line[j])/.18f);
+            for(int i=0;i<=n;i++) {
+                var q=local.MultiplyPoint3x4(Vector3.Lerp(line[j-1],line[j],i/(float)n));
+                if(Mathf.Abs(q.y)>.38f||Mathf.Abs(q.x)>.98f||Mathf.Abs(q.z)>old.size.z*.5f+.60f)continue;
+                float lip=Mathf.Abs(old.transform.position.z-2309.35f)<.12f?.99f:.64f;
+                clipMin=Mathf.Min(clipMin,q.z-lip);clipMax=Mathf.Max(clipMax,q.z+lip);
+            }
+        }
+        if(Mathf.Abs(old.bounds.center.x-1308.25f)<.08f&&Mathf.Abs(old.bounds.center.z-2339.4f)<.12f&&old.size.z>9.5f) {
+            var a=local.MultiplyPoint3x4(new Vector3(1308.25f,80.3f,2339.45f)).z;
+            var b=local.MultiplyPoint3x4(new Vector3(1308.25f,80.3f,2344.5f)).z;
+            clipMin=Mathf.Min(clipMin,Mathf.Min(a,b));clipMax=Mathf.Max(clipMax,Mathf.Max(a,b));
+        }
+        if(float.IsPositiveInfinity(clipMin))continue;
+        float half=old.size.z*.5f;clipMin=Mathf.Clamp(clipMin,-half,half);clipMax=Mathf.Clamp(clipMax,-half,half);
+        cuts.Add(Tuple.Create(local,clipMin-.03f,clipMax+.03f,old.size.x*.5f+.14f));
+        Undo.RecordObject(old,"새 건물 진입부 난간 개구");old.enabled=false;
+        foreach(var span in new[]{new Vector2(-half,clipMin),new Vector2(clipMax,half)}) {
+            if(span.y-span.x<.18f)continue;
+            var edge=child("기존 난간 끝 충돌",decks);
+            edge.transform.SetPositionAndRotation(old.transform.TransformPoint(new Vector3(0,0,(span.x+span.y)*.5f)),old.transform.rotation);
+            var box=edge.AddComponent<BoxCollider>();box.center=old.center;box.size=new Vector3(old.size.x,old.size.y,span.y-span.x);
+        }
+    }
+    // 진입로가 만나는 기존 난간 구간만 남은 충돌 폭과 맞춰 잘라낸다.
+    foreach(var previous in join.Find("Rail").GetComponentsInChildren<MeshFilter>(true)) {
+        var src=previous.sharedMesh;var pts=src.vertices.Select(previous.transform.TransformPoint).ToArray();
+        var replacement=UnityEngine.Object.Instantiate(src);replacement.name=src.name+"_CivicOpening";
+        for(int sub=0;sub<src.subMeshCount;sub++){
+            var indices=src.GetTriangles(sub);var keep=new List<int>();
+            for(int i=0;i<indices.Length;i+=3){
+                var p=(pts[indices[i]]+pts[indices[i+1]]+pts[indices[i+2]])/3;
+                if(cuts.Any(c=>{var q=c.Item1.MultiplyPoint3x4(p);return Mathf.Abs(q.x)<c.Item4&&q.y>=-.085f&&q.y<1.2f&&q.z>c.Item2&&q.z<c.Item3;}))continue;
+                keep.Add(indices[i]);keep.Add(indices[i+1]);keep.Add(indices[i+2]);
+            }
+            replacement.SetTriangles(keep,sub,false);
+        }
+        replacement.RecalculateBounds();saveMesh(replacement);Undo.RecordObject(previous,"촌장 집 증축부 난간 개구");previous.sharedMesh=replacement;
+    }
+    Action<Vector3,Vector3,float,float> brace=(p,end,yaw,width)=>{
+        p.y=origin.y+terrain.SampleHeight(p)-.33f;var axis=end-p;
+        var model=(GameObject)PrefabUtility.InstantiatePrefab(fork,support);
+        model.transform.SetPositionAndRotation(p,Quaternion.FromToRotation(Vector3.up,axis.normalized)*Quaternion.Euler(0,yaw,0));
+        model.transform.localScale=new Vector3(width,axis.magnitude/5,width);
+        var renders=model.GetComponentsInChildren<MeshRenderer>();foreach(var r in renders)r.sharedMaterials=Enumerable.Repeat(bark,r.sharedMaterials.Length).ToArray();
+        float max=renders.Max(r=>r.bounds.max.y);if(max>end.y+.10f)model.transform.position-=Vector3.up*(max-end.y-.10f);
+    };
+    brace(new Vector3(1310.1f,0,2347.7f),new Vector3(1309.65f,79.96f,2346.35f),37,1.65f);
+    brace(new Vector3(1304.3f,0,2348.35f),new Vector3(1304.8f,79.96f,2347.3f),109,1.53f);
+    brace(new Vector3(1276.25f,0,2350.8f),new Vector3(1277.0f,72.9f,2349.4f),21,1.62f);
+    brace(new Vector3(1280.3f,0,2349.8f),new Vector3(1280.9f,72.9f,2348.65f),94,1.30f);
+    brace(new Vector3(1293.4f,0,2315.4f),new Vector3(1292.6f,73.96f,2314.9f),112,1.43f);
+    brace(new Vector3(1288.25f,0,2314.7f),new Vector3(1288.5f,73.96f,2313.9f),58,1.20f);
+    brace(new Vector3(1279.3f,0,2298.5f),new Vector3(1280.4f,73.96f,2298.9f),25,1.52f);
+    brace(new Vector3(1283.4f,0,2296.65f),new Vector3(1282.7f,73.96f,2297.1f),118,1.17f);
+
+    for(int i=0;i<units.Length;i++){var series=child(units[i].name,marks);for(int j=0;j<links[i].Length;j++)child("진입 "+j,series.transform).transform.position=links[i][j];}
+    var porchLamp=replaced.Cast<Transform>().FirstOrDefault(t=>t.name.Contains("WoodenLantern")&&Vector3.Distance(t.position,new Vector3(1288.60f,74.30f,2301.50f))<.18f);
+    if(porchLamp){Undo.RecordObject(porchLamp,"주민 집 입구 앞 등불 이동");porchLamp.position=new Vector3(1289.35f,74.30f,2300.55f);}
+    AssetDatabase.SaveAssetIfDirty(updated);AssetDatabase.SaveAssetIfDirty(master);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);Undo.CollapseUndoOperations(group);
+    return "생활 시설 "+buildings.childCount+"채, 갈래 지지대 "+support.childCount+"개, 수목 이동 "+moved+"그루, 난간 정리 "+cuts.Count+"구간.";
+} catch{Undo.RevertAllDownToGroup(group);throw;}

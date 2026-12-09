@@ -1,0 +1,36 @@
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+var root = GameObject.Find("R1 · 세계수 계곡 횡단");
+if (!root) throw new Exception("횡단 구간을 먼저 배치하세요.");
+var terrain = Terrain.activeTerrains.First(t => t.GetPosition().x==1024 && t.GetPosition().z==2048);
+var updated = terrain.terrainData;
+var original = AssetDatabase.LoadAssetAtPath<TerrainData>(world+"/Production/Terrain/Terrain_2_4_WorldTreeBasin.asset");
+var direction = root.transform.Find("WB_P04_Bridge_WorldTreeMaintenance");
+var hingeRotation = direction.localRotation;
+var go = new GameObject("세계수 횡단 촬영 카메라");
+var camera = go.AddComponent<Camera>(); camera.enabled=false; camera.farClipPlane=700; camera.nearClipPlane=.15f;
+var positions = new[] {new Vector3(1296,94,2341), new Vector3(1296,94,2341), new Vector3(1260.8f,61.35f,2297.4f),
+    new Vector3(1258.8f,67.3f,2317.3f),new Vector3(1250.4f,67.8f,2341),new Vector3(1262.1f,61.35f,2356.15f)};
+var subjects = new[] {new Vector3(1254,69,2331), new Vector3(1254,69,2331), new Vector3(1255.8f,65.8f,2328),
+    new Vector3(1256.9f,64.8f,2324),new Vector3(1253,66.4f,2360),new Vector3(1262,59.7f,2345)};
+var fovs = new[] {63f,63f,69f,66f,65f,63f};
+var names = new[] {"overview-before","overview-after","plaza","fork","bough","return"};
+var previous = RenderTexture.active;
+var target = RenderTexture.GetTemporary(1400,850,24);
+var photo = new Texture2D(1400,850,TextureFormat.RGB24,false);
+var folder = "docs/work-status/river-basin-world-tree-crossing/";
+try {
+    camera.targetTexture=target;
+    for (int i=0;i<names.Length;i++) {
+        root.SetActive(i!=0);
+        terrain.terrainData=i==0?original:updated;
+        direction.localRotation=i==1 || i==5?Quaternion.Euler(0,180,0):hingeRotation;
+        camera.transform.position=positions[i]; camera.transform.LookAt(subjects[i]); camera.fieldOfView=fovs[i]; camera.Render();
+        RenderTexture.active=target; photo.ReadPixels(new Rect(0,0,1400,850),0,0); photo.Apply();
+        System.IO.File.WriteAllBytes(folder+names[i]+".jpg",photo.EncodeToJPG(90));
+    }
+} finally {
+    terrain.terrainData=updated; root.SetActive(true); direction.localRotation=hingeRotation;
+    RenderTexture.active=previous; camera.targetTexture=null; RenderTexture.ReleaseTemporary(target);
+    UnityEngine.Object.DestroyImmediate(photo); UnityEngine.Object.DestroyImmediate(go);
+}
+return "편집기 고정 카메라 "+names.Length+"장. 플레이 카메라 검증과 별개입니다.";

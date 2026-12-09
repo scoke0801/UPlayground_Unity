@@ -1,0 +1,85 @@
+const string world="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=GameObject.Find("R1 · 세계수 계곡 횡단");
+if (!root || scene.path!=world+"/Preview/RiverBasin4km.unity" || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new Exception("RiverBasin4km 횡단 작업의 편집 상태가 필요합니다.");
+var bank=root.transform.Find("맞은편 석축과 내려가는 길");
+var dressing=root.transform.Find("물가의 돌과 석축 마감");
+if (root.transform.Find("수문 암반과 돌마루")) throw new Exception("기존 암반 마감이 배치되어 있습니다.");
+
+Func<string,GameObject> find=name=>AssetDatabase.FindAssets(name+" t:Prefab").Select(AssetDatabase.GUIDToAssetPath)
+    .Where(p=>p.Contains("/DreamscapeEastLands/") && p.EndsWith("/"+name+".prefab"))
+    .Select(AssetDatabase.LoadAssetAtPath<GameObject>).Single();
+var cliff1=find("PF_EastLands_Cliff_01");
+var cliff2=find("PF_EastLands_Cliff_02");
+var cliff3=find("PF_EastLands_Cliff_03");
+var boulder1=find("PF_EastLands_BigBoulder_01");
+var boulder2=find("PF_EastLands_BigBoulder_02");
+var small=find("PF_EastLands_MedBoulder_04");
+var slabs=new[]{find("PF_EastLands_FlatStone_01"),find("PF_EastLands_FlatStone_02"),find("PF_EastLands_FlatStone_03")};
+
+// 보행 높이는 이미 검증한 상판과 석단의 충돌이 맡는다. 암반은 그 아래에서 지형과 맞물린다.
+Undo.IncrementCurrentGroup();
+int group=Undo.GetCurrentGroup();
+try {
+    var art=new GameObject("수문 암반과 돌마루");
+    Undo.RegisterCreatedObjectUndo(art,"수문 암반 마감"); art.transform.SetParent(root.transform,false);
+    var supports=bank.Cast<Transform>().Where(t=>t.name=="수문 마루" || t.name.StartsWith("엇물린 기단")).ToArray();
+    foreach (var support in supports) {
+        Undo.DestroyObjectImmediate(support.GetComponent<MeshRenderer>());
+        Undo.DestroyObjectImmediate(support.GetComponent<MeshFilter>());
+    }
+    foreach (Transform piece in dressing) {
+        if (!piece.name.Contains("StoneCourse")) continue;
+        Undo.RecordObject(piece.gameObject,"이전 석축 렌더 계층 끄기");
+        piece.gameObject.SetActive(false);
+    }
+
+    Func<GameObject,string,Vector3,Vector3,Vector3,GameObject> fit=(asset,label,center,size,euler)=>{
+        var o=(GameObject)PrefabUtility.InstantiatePrefab(asset,art.transform);
+        Undo.RegisterCreatedObjectUndo(o,label);
+        o.name=label;
+        o.transform.SetPositionAndRotation(center,Quaternion.identity);
+        var renders=o.GetComponentsInChildren<MeshRenderer>();
+        var b=renders[0].bounds;
+        foreach (var r in renders.Skip(1)) b.Encapsulate(r.bounds);
+        o.transform.localScale=Vector3.Scale(o.transform.localScale,new Vector3(size.x/b.size.x,size.y/b.size.y,size.z/b.size.z));
+        o.transform.rotation=Quaternion.Euler(euler);
+        b=renders[0].bounds;
+        foreach(var r in renders.Skip(1)) b.Encapsulate(r.bounds);
+        o.transform.position+=center-b.center;
+        foreach(var c in o.GetComponentsInChildren<Collider>()) c.enabled=false;
+        return o;
+    };
+
+    // 동일한 높이의 직각 벽 대신 서로 다른 방향의 암층이 마루 아래로 이어진다.
+    fit(cliff1,"개울 쪽 갈라진 암벽",new Vector3(1253.1f,60.05f,2358.2f),new Vector3(9.15f,9.4f,6.6f),new Vector3(2f,8f,0));
+    fit(cliff2,"북동쪽 비스듬한 암층",new Vector3(1256.1f,60.15f,2362.05f),new Vector3(7.2f,9.4f,7.9f),new Vector3(0,62,3));
+    fit(cliff3,"서쪽 낮아지는 암층",new Vector3(1249.2f,59.9f,2360.4f),new Vector3(6.05f,8.0f,7.7f),new Vector3(-4,-24,-4));
+    fit(boulder1,"뒤쪽 받침 암반",new Vector3(1250.7f,59.9f,2363.65f),new Vector3(7.2f,7.5f,6.1f),new Vector3(0,17,0));
+    fit(boulder2,"뒤쪽 사면에 묻힌 돌",new Vector3(1254.2f,57.9f,2366.95f),new Vector3(5.5f,4.5f,5.4f),new Vector3(0,31,0));
+    fit(boulder2,"석단 바깥 돌받침",new Vector3(1263.1f,58.95f,2361.35f),new Vector3(3.4f,5.2f,5.1f),new Vector3(0,29,0));
+    fit(small,"서쪽 발치 이끼돌",new Vector3(1245.95f,57.45f,2360.2f),new Vector3(2.8f,2.0f,3.9f),new Vector3(4,-25,0));
+    fit(small,"뒤쪽 발치 이끼돌",new Vector3(1257.5f,57.45f,2365.75f),new Vector3(2.85f,2.55f,3.4f),new Vector3(0,15,0));
+    fit(cliff3,"상단 석단에 붙는 쐐기 암반",new Vector3(1260.5f,60.6f,2359.85f),new Vector3(3.1f,6.7f,3.5f),new Vector3(0,0,0));
+    fit(boulder1,"중간참 아래 낮은 암반",new Vector3(1264.25f,59.3f,2359.85f),new Vector3(4.0f,5.25f,3.4f),new Vector3(0,10,0));
+    fit(small,"물가 계단의 하단 돌받침",new Vector3(1264.95f,57.8f,2357.25f),new Vector3(2.75f,4.1f,2.3f),new Vector3(0,7,0));
+
+    // 넓은 가공 면은 용도에 필요한 돌마루에만 두고 돌의 크기와 물림을 달리한다.
+    fit(slabs[0],"가지에서 닿는 넓은 돌",new Vector3(1252.45f,64.86f,2357.45f),new Vector3(6.4f,1.08f,4.15f),new Vector3(0,4,0));
+    fit(slabs[2],"차양을 받치는 큰 판석",new Vector3(1252.7f,64.87f,2361.45f),new Vector3(7.9f,1.06f,4.9f),new Vector3(0,-6,0));
+    fit(slabs[1],"석단 쪽 넓은 돌",new Vector3(1257.15f,64.94f,2359.45f),new Vector3(5.45f,.92f,5.15f),new Vector3(0,12,0));
+    fit(slabs[0],"북동 모서리 판석",new Vector3(1256.05f,64.93f,2362.85f),new Vector3(5.7f,.94f,3.8f),new Vector3(0,-10,0));
+    fit(slabs[1],"서쪽 마루 모서리",new Vector3(1249.5f,64.88f,2359.65f),new Vector3(3.62f,1.04f,5.3f),new Vector3(0,-13,0));
+    // 암반별 최고점이 검증한 보행면 위로 솟지 않도록 절벽 배치만 보정한다.
+    foreach (Transform part in art.transform) {
+        float top=part.GetComponentsInChildren<MeshRenderer>().Max(r=>r.bounds.max.y);
+        if (top>65.41f) part.position-=Vector3.up*(top-65.41f);
+    }
+    Undo.CollapseUndoOperations(group);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    return "직육면체 지지판의 렌더 "+supports.Length+"개 교체, 암반과 돌마루 "+art.transform.childCount+"점 배치.";
+} catch {
+    Undo.RevertAllDownToGroup(group);
+    throw;
+}

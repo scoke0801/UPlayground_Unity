@@ -1,0 +1,25 @@
+var root=GameObject.Find("R1 · 엘프 마을 생활 시설");
+if(!root)throw new Exception("생활 시설 촬영 대상을 확인하세요.");
+var rg=typeof(UnityEngine.Rendering.GPUResidentDrawer).GetMethod("Reinitialize",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic);
+if(rg!=null)rg.Invoke(null,null);
+var go=new GameObject("엘프 마을 생활 시설 검수 카메라");var camera=go.AddComponent<Camera>();
+camera.enabled=false;camera.scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();camera.useOcclusionCulling=false;camera.nearClipPlane=.12f;camera.farClipPlane=380;
+var old=RenderTexture.active;var rt=RenderTexture.GetTemporary(1400,940,24);var photo=new Texture2D(1400,940,TextureFormat.RGB24,false);
+var names=new[]{"chief","commission","shop","smithy","home"};var depths=new[]{4.25f,3.5f,3.35f,3.5f,3.2f};
+var path="docs/work-status/river-basin-world-tree-crossing/";
+Action<string,Vector3,Vector3,float> take=(name,from,look,fov)=>{
+    camera.transform.position=from;camera.transform.LookAt(look);camera.fieldOfView=fov;camera.Render();
+    RenderTexture.active=rt;photo.ReadPixels(new Rect(0,0,1400,940),0,0);photo.Apply();System.IO.File.WriteAllBytes(path+"civic-"+name+".jpg",photo.EncodeToJPG(91));
+};
+try {
+    camera.targetTexture=rt;
+    int i=0;foreach(Transform b in root.transform.Find("다섯 생활 시설")) {
+        var front=b.TransformPoint(new Vector3(-2.45f,2.8f,-depths[i]-5.4f));
+        var interior=b.TransformPoint(new Vector3(.1f,1.64f,-depths[i]+.78f));
+        take(names[i]+"-front",front,b.TransformPoint(new Vector3(.05f,2.65f,-.55f)),53);
+        take(names[i]+"-inside",interior,b.TransformPoint(new Vector3(0,1.31f,depths[i]*.57f)),76);
+        i++;
+    }
+    take("overview",new Vector3(1331,105,2356),new Vector3(1288,74,2326),61);
+} finally {RenderTexture.active=old;camera.targetTexture=null;RenderTexture.ReleaseTemporary(rt);UnityEngine.Object.DestroyImmediate(photo);UnityEngine.Object.DestroyImmediate(go);}
+return "생활 시설 5동의 현관과 실내, 수관 조감 11장";

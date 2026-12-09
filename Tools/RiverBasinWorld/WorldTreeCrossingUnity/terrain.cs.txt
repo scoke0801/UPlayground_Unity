@@ -1,0 +1,156 @@
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string product = world + "/Production/WorldTreeCrossing";
+const string label = "R1 · 세계수 계곡 횡단";
+const float waterY = 54.65f;
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != world + "/Preview/RiverBasin4km.unity" || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new Exception("RiverBasin4km 프리뷰 편집 상태가 필요합니다.");
+if (GameObject.Find(label)) throw new Exception("기존 횡단 구간을 확인하세요.");
+var terrain = Terrain.activeTerrains.First(t => t.GetPosition().x == 1024f && t.GetPosition().z == 2048f);
+var collider = terrain.GetComponent<TerrainCollider>();
+var source = terrain.terrainData;
+if (collider.terrainData != source || !source.name.EndsWith("_WorldTreeBasin"))
+    throw new Exception("세계수 마을의 지형 원본과 충돌체를 확인하세요.");
+var originalWater = GameObject.Find("R1 숲 실개천").transform.GetChild(0);
+var waterMaterial = originalWater.GetComponent<MeshRenderer>().sharedMaterial;
+var waterProfile = originalWater.GetComponent<UPlayGround.Components.FootstepWaterSurface>().profile;
+if (!waterMaterial || !waterProfile) throw new Exception("기존 숲 실개천의 물 재질과 프로필이 필요합니다.");
+if (!AssetDatabase.IsValidFolder(product)) AssetDatabase.CreateFolder(world + "/Production", "WorldTreeCrossing");
+string terrainPath = product + "/WorldTreeCrossingTerrain.asset";
+string waterPath = product + "/WorldTreeCrossingWater.asset";
+if (AssetDatabase.LoadMainAssetAtPath(terrainPath) || AssetDatabase.LoadMainAssetAtPath(waterPath))
+    throw new Exception("기존 횡단 지형 에셋이 있습니다.");
+
+Func<float,float,float,float> smooth = (a,b,value) => Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a,b,value));
+Func<float,float> center = x => 2347.1f + 2.9f * Mathf.Sin((x-1234f)*.105f) - 1.3f * Mathf.Sin((x-1251f)*.24f);
+Func<float,float> extent = x => smooth(1214,1234,x) * (1f-smooth(1277,1296,x));
+Func<float,float> waterWidth = x => (3.6f + .7f * Mathf.Sin(x*.27f)) * extent(x);
+Func<float,float,float,float> height = (x,z,old) => {
+    float distance = Mathf.Abs(z-center(x));
+    float reach = extent(x);
+    float w = waterWidth(x);
+    float rough = (Mathf.PerlinNoise(x*.263f,z*.227f)-.5f)*.5f;
+    float edge = smooth(w*.44f, w+2.7f, distance);
+    float bed = waterY - 1.7f + (old-waterY+1.95f)*edge + rough;
+    float shape = reach*(1f-smooth(w+2.5f, w+9.5f, distance));
+    float result = Mathf.Lerp(old, Mathf.Min(old, bed), shape);
+
+    // 양안의 교대와 길이 닿는 면은 발밑 높이를 일정하게 유지한다.
+    float along = 1f-smooth(1.45f, 5.5f, Mathf.Abs(x-1262f));
+    float near = smooth(2331f,2338.5f,z)*(1f-smooth(2340f,2341.6f,z));
+    float far = smooth(2352.7f,2354f,z)*(1f-smooth(2358f,2363f,z));
+    result = Mathf.Lerp(result, 59.18f, Mathf.Max(near,far)*along);
+    return result;
+};
+
+var data = UnityEngine.Object.Instantiate(source);
+data.name = "WorldTreeCrossingTerrain";
+Vector3 origin = terrain.GetPosition();
+const int xmin = 1209, xmax = 1301, zmin = 2327, zmax = 2367;
+int x0 = xmin - (int)origin.x, z0 = zmin - (int)origin.z;
+var heights = data.GetHeights(x0,z0,xmax-xmin+1,zmax-zmin+1);
+int changed = 0;
+for (int z=0;z<heights.GetLength(0);z++)
+for (int x=0;x<heights.GetLength(1);x++) {
+    float old = origin.y + heights[z,x]*data.size.y;
+    float y = height(xmin+x,zmin+z,old);
+    if (Mathf.Abs(y-old) > .005f) changed++;
+    heights[z,x] = (y-origin.y)/data.size.y;
+}
+data.SetHeights(x0,z0,heights);
+
+// 수면 아래와 노출된 계곡 벽을 기존 자갈·바위 레이어와 잇는다.
+int rock = Array.FindIndex(data.terrainLayers, layer => layer.name == "Rock");
+int shore = Array.FindIndex(data.terrainLayers, layer => layer.name == "Shore");
+if (rock<0 || shore<0) throw new Exception("바위와 물가 지형 레이어가 필요합니다.");
+float alphaStep = data.size.x/data.alphamapWidth;
+int ax = Mathf.FloorToInt(x0/alphaStep), az = Mathf.FloorToInt(z0/alphaStep);
+int aw = Mathf.CeilToInt((xmax-origin.x)/alphaStep)-ax+1, ah = Mathf.CeilToInt((zmax-origin.z)/alphaStep)-az+1;
+var splat = data.GetAlphamaps(ax,az,aw,ah);
+for (int z=0;z<ah;z++)
+for (int x=0;x<aw;x++) {
+    float wx = origin.x+(ax+x+.5f)*alphaStep, wz = origin.z+(az+z+.5f)*alphaStep;
+    float delta = Mathf.Abs(wz-center(wx));
+    float shoreMask = extent(wx)*(1f-smooth(waterWidth(wx),waterWidth(wx)+2.3f,delta));
+    float bankMask = extent(wx)*smooth(22f,43f,data.GetSteepness((wx-origin.x)/data.size.x,(wz-origin.z)/data.size.z))
+        *(1f-smooth(waterWidth(wx)+4f,waterWidth(wx)+8f,delta))*(1f-shoreMask);
+    float keep = 1f-shoreMask-bankMask;
+    for (int i=0;i<splat.GetLength(2);i++) splat[z,x,i] *= keep;
+    splat[z,x,rock] += bankMask;
+    splat[z,x,shore] += shoreMask;
+}
+data.SetAlphamaps(ax,az,splat);
+
+float detailStep = data.size.x/data.detailWidth;
+int dx = Mathf.FloorToInt(x0/detailStep), dz = Mathf.FloorToInt(z0/detailStep);
+int dw = Mathf.CeilToInt((xmax-origin.x)/detailStep)-dx+1, dh = Mathf.CeilToInt((zmax-origin.z)/detailStep)-dz+1;
+for (int layer=0;layer<data.detailPrototypes.Length;layer++) {
+    var density = data.GetDetailLayer(dx,dz,dw,dh,layer);
+    for (int z=0;z<dh;z++)
+    for (int x=0;x<dw;x++) {
+        float wx = origin.x+(dx+x+.5f)*detailStep, wz = origin.z+(dz+z+.5f)*detailStep;
+        if (extent(wx)>.1f && Mathf.Abs(wz-center(wx)) < waterWidth(wx)+1.3f) density[z,x] = 0;
+    }
+    data.SetDetailLayer(dx,dz,layer,density);
+}
+var trees = new List<TreeInstance>();
+foreach (var tree in source.treeInstances) {
+    var p = origin+Vector3.Scale(tree.position,data.size);
+    if (p.x>=xmin && p.x<=xmax && p.z>=zmin && p.z<=zmax) {
+        float ground = data.GetInterpolatedHeight(tree.position.x,tree.position.z)+origin.y;
+        if (ground<waterY+.35f && extent(p.x)>.1f && Mathf.Abs(p.z-center(p.x))<waterWidth(p.x)+1.3f) continue;
+        float old = source.GetInterpolatedHeight(tree.position.x,tree.position.z)+origin.y;
+        var adjusted = tree;
+        adjusted.position += Vector3.up*((ground-old)/data.size.y);
+        trees.Add(adjusted);
+    } else trees.Add(tree);
+}
+data.SetTreeInstances(trees.ToArray(),false);
+
+var vertices = new List<Vector3>(); var uvs = new List<Vector2>(); var indices = new List<int>();
+for (int x=0; x<=152; x++) {
+    float wx=1217f+x*.5f, span=waterWidth(wx)+1.6f;
+    for (int i=0;i<=8;i++) {
+        float wz = center(wx)+span*(i/4f-1f);
+        vertices.Add(new Vector3(wx-1252f,waterY-59f,wz-2308f));
+        uvs.Add(new Vector2(wx*.16f,wz*.16f));
+        if (x==0 || i==0) continue;
+        int v=vertices.Count-1;
+        indices.AddRange(new[]{v-10,v-9,v-1,v-9,v,v-1});
+    }
+}
+var mesh = new Mesh { name = "WorldTreeCrossingWater" };
+mesh.SetVertices(vertices); mesh.SetUVs(0,uvs); mesh.SetTriangles(indices,0);
+mesh.RecalculateNormals(); mesh.RecalculateTangents(); mesh.RecalculateBounds();
+
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+try {
+    AssetDatabase.CreateAsset(data,terrainPath);
+    AssetDatabase.CreateAsset(mesh,waterPath);
+    Undo.RecordObjects(new UnityEngine.Object[]{terrain,collider},label);
+    terrain.terrainData = data;
+    collider.terrainData = data;
+    var root = new GameObject(label);
+    Undo.RegisterCreatedObjectUndo(root,label);
+    root.transform.position = new Vector3(1252,59,2308);
+    var water = new GameObject("계곡 물길");
+    water.transform.SetParent(root.transform,false);
+    var filter = water.AddComponent<MeshFilter>(); filter.sharedMesh = mesh;
+    var renderer = water.AddComponent<MeshRenderer>(); renderer.sharedMaterial = waterMaterial;
+    renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+    var surface = water.AddComponent<UPlayGround.Components.FootstepWaterSurface>();
+    surface.surfaceMesh = filter; surface.profile = waterProfile; surface.useVolumeBounds = true;
+    var bounds = mesh.bounds; bounds.Expand(new Vector3(0,12,0)); surface.volumeBounds = bounds;
+    surface.RefreshMesh();
+    AssetDatabase.SaveAssetIfDirty(data);
+    AssetDatabase.SaveAssetIfDirty(mesh);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    Undo.CollapseUndoOperations(group);
+} catch {
+    Undo.RevertAllDownToGroup(group);
+    if (AssetDatabase.LoadMainAssetAtPath(waterPath) == mesh) AssetDatabase.DeleteAsset(waterPath);
+    if (AssetDatabase.LoadMainAssetAtPath(terrainPath) == data) AssetDatabase.DeleteAsset(terrainPath);
+    throw;
+}
+return "지형 표본 "+changed+"개 갱신, 옮기거나 제거한 물가 지형 수목을 재계산했습니다. 제거 "+(source.treeInstanceCount-trees.Count)+"그루, 수면 "+mesh.vertexCount+" 정점.";

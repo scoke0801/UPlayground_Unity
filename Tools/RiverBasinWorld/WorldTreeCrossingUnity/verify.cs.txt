@@ -1,0 +1,76 @@
+var root=GameObject.Find("R1 · 세계수 계곡 횡단");
+if (!root) throw new Exception("세계수 횡단이 배치되지 않았습니다.");
+var bridge=root.transform.Find("WB_P04_Bridge_WorldTreeMaintenance");
+var deck=bridge.GetComponent<BoxCollider>();
+var raised=bridge.localRotation;
+var gates=root.GetComponentsInChildren<BoxCollider>(true).Where(c=>c.name=="접힌 다리 진입 차단").ToArray();
+var reports=new List<string>();
+var failures=new List<string>();
+var main=new[]{new Vector3(1259,59.05f,2302),new Vector3(1257.5f,60,2306),new Vector3(1255.9f,61.6f,2309.5f),
+    new Vector3(1256,63.4f,2314),new Vector3(1257.6f,65.2f,2319),new Vector3(1258.8f,65.8f,2323),
+    new Vector3(1258.2f,65.8f,2327),new Vector3(1257f,65.8f,2330.1f),new Vector3(1254.7f,65.7f,2333.5f),new Vector3(1251.3f,65.6f,2337),
+    new Vector3(1250.4f,65.6f,2347),new Vector3(1251.5f,65.4f,2355),new Vector3(1253,65.4f,2357)};
+var drop=new[]{new Vector3(1255.4f,64.35f,2321.55f),new Vector3(1255.2f,64.35f,2323),new Vector3(1255.65f,65.3f,2326),
+    new Vector3(1255.70f,65.77f,2327.25f),new Vector3(1255.8f,65.8f,2329),new Vector3(1256.65f,65.79f,2330.65f)};
+var stone=new[]{new Vector3(1256,65.4f,2359.9f),new Vector3(1259.4f,65.4f,2359.9f),new Vector3(1264.5f,62.3f,2359.9f),
+    new Vector3(1265.6f,62.3f,2358.02f),new Vector3(1262.8f,59.2f,2355.25f),new Vector3(1262.15f,59.2f,2354.96f)};
+var returnPath=new[]{new Vector3(1262,59.2f,2354.1f),new Vector3(1262,59.2f,2339.12f),new Vector3(1262,58.9f,2335)};
+Action<string,Vector3[],float> test=(route,points,width)=> {
+    int count=0, unsupported=0, blocked=0; float maximumSlope=0;
+    for (int i=0;i<points.Length-1;i++) {
+        var a=points[i]; var b=points[i+1];
+        var side=Vector3.Cross(Vector3.up,Vector3.ProjectOnPlane(b-a,Vector3.up).normalized);
+        int n=Mathf.CeilToInt(Vector3.Distance(a,b)/.30f);
+        for (int j=0;j<=n;j++) foreach (float offset in new[]{-width,0,width}) {
+            var expected=Vector3.Lerp(a,b,j/(float)n)+side*offset;
+            var hits=Physics.RaycastAll(expected+Vector3.up*.82f,Vector3.down,1.65f,
+                Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore);
+            var hit=hits.Where(h=>h.normal.y>=.60f).OrderBy(h=>Mathf.Abs(h.point.y-expected.y)).FirstOrDefault();
+            count++;
+            if (!hit.collider) { unsupported++; if (failures.Count<65) failures.Add(route+" 지지면 "+expected.ToString("F2")); continue; }
+            maximumSlope=Mathf.Max(maximumSlope,Vector3.Angle(Vector3.up,hit.normal));
+            var others=Physics.OverlapCapsule(hit.point+Vector3.up*.54f,hit.point+Vector3.up*1.45f,.33f,
+                Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore).Where(c=>c!=hit.collider).ToArray();
+            if (others.Length>0) {
+                blocked++;
+                if (failures.Count<65) failures.Add(route+" 장애 "+hit.point.ToString("F2")+" "+string.Join(",",others.Select(c=>c.name)));
+            }
+        }
+    }
+    reports.Add(route+": 표본 "+count+", 지지면 없음 "+unsupported+", 캡슐 겹침 "+blocked+", 최대 경사 "+maximumSlope.ToString("F1")+"°");
+};
+reports.Add("초기 접힌 상태: 상판 충돌 비활성="+(!deck.enabled)+", 차단막 "+gates.Count(c=>c.enabled)+"개.");
+Physics.SyncTransforms();
+test("뿌리에서 맞은편 마루",main,.54f);
+test("낮은 가지",drop,.38f);
+test("맞은편 석단",stone,.40f);
+try {
+    bridge.localRotation=Quaternion.Euler(0,180,0);
+    deck.enabled=true;
+    foreach(var c in gates)c.enabled=false;
+    Physics.SyncTransforms();
+    test("내린 정비 다리",returnPath,.54f);
+} finally {
+    bridge.localRotation=raised;
+    deck.enabled=false;
+    foreach(var c in gates)c.enabled=true;
+    Physics.SyncTransforms();
+}
+float water;
+bool hasWater=UPlayGround.Components.FootstepWaterSurface.TryGetSurfaceHeight(new Vector3(1251,54.3f,2348.3f),out water);
+reports.Add("계곡 수면 판정: "+hasWater+" y="+water.ToString("F2"));
+var visible = root.transform.Find("올라가는 뿌리와 건넘 가지").GetComponentsInChildren<MeshRenderer>();
+var surfaces = root.transform.Find("가지 보행면").GetComponentsInChildren<MeshCollider>();
+foreach (var surface in surfaces) {
+    string name = surface.name.Substring("Walk_".Length);
+    var render = visible.Single(r=>r.name==name);
+    var gap=Mathf.Abs(render.bounds.center.z-surface.bounds.center.z);
+    reports.Add(name+" 렌더·보행면 북쪽 방향 중심 차이 "+gap.ToString("F2")+"m; "+(gap<1f?"통과":"실패"));
+}
+reports.Add("누락 스크립트="+root.GetComponentsInChildren<Transform>(true).Sum(t=>GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject))
+    +" 빈 메시="+root.GetComponentsInChildren<MeshFilter>(true).Count(f=>!f.sharedMesh)
+    +" 셰이더 오류="+root.GetComponentsInChildren<Renderer>(true).SelectMany(r=>r.sharedMaterials).Where(m=>m).Select(m=>m.shader).Distinct().Count(s=>ShaderUtil.ShaderHasError(s)));
+reports.AddRange(failures);
+var result=string.Join("\n",reports);
+System.IO.File.WriteAllText("docs/work-status/river-basin-world-tree-crossing/editor-checks.txt",result);
+return result;

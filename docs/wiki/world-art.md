@@ -160,6 +160,12 @@ River Basin 4km의 구조된 릴리는 엎드려 있다가 플레이어가 살�
 
 **RiverBasin4km 방파제·중앙 부두·등대 개선.** 보행로 사석을 바깥으로 옮기고 꺾임의 빈 모서리를 이었다. 부두 접속부의 상판을 기존 목재와 맞추고 등대를 곡면 석조와 유리 등실로 제작했다. 보행 1,113표본과 방파제 NavMesh 2경로를 확인하고 프리뷰에 저장했다. [Unity 방파제](../work-status/river-basin-harbor-evidence/r3-after-coast.jpg) · [작업 상태와 검증](../work-status/river-basin-world.md#방파제중앙-부두등대-개선)
 
+**R1 세계수 계곡 횡단.** 광장 뿌리에서 갈라지는 두 가지길과 맞은편 수문, 귀환 다리를 RiverBasin4km 프리뷰에 저장했다. 사용자 미술 의견을 반영해 수문 기단을 암벽과 작은 돌마루로 재작업했다. Editor 보행 표본 1,167개에서 지지면 누락과 보행 캡슐 겹침이 각각 0건이다. 실제 조작·저장 복원·미술 인수는 사용자 테스트 대기다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_WORLD_TREE_CROSSING.md) · [기단 재작업과 검증 화면](../work-status/river-basin-world-tree-crossing.md#수문-기단-재작업)
+
+**R1 나무 사이 회랑.** 차양 마루·높은 회관·염색 작업장을 놓고 북쪽 전망대와 중앙 회관을 수관 순환로로 연결했다. 수문 계단참에는 나무뿌리 지지대를 적용했다. 굽이에서 벌어진 널판과 난간을 잇고 시각 바닥 4,355표본을 검사했다. 수관 보행 1,161표본의 지지면 누락과 보행 캡슐 간섭은 각각 0건이다. 실제 TPS와 미술 인수는 사용자 확인 대기다. [작업 상태와 Unity 화면](../work-status/river-basin-world-tree-crossing.md#나무-사이-회랑과-석단-지지대)
+
+**R1 엘프 마을 생활 시설.** 촌장의 집, 의뢰소, 아이템샵, 대장간, 주민 집을 실내 가구와 함께 RiverBasin4km 프리뷰에 저장했다. Edit Mode에서 건물 진입 492표본과 기존 회랑 1,161표본의 지지면과 보행 캡슐을 검사했다. 실제 TPS 통행과 미술 인수는 사용자 확인 대기다. [건물별 Unity 화면과 검증](../work-status/river-basin-world-tree-crossing.md#엘프-마을-생활-시설)
+
 **R1 세계수 원경.** 높이 약 91m의 초록 수관이 동남쪽 약 330m 거리에서 뒤편 능선 위로 드러난다. 지상·상부 회랑 1,572개 표본에서 세계수에 막힌 곳은 없었다. [같은 시점 변경 전](../work-status/river-basin-world-tree-evidence/landmark-before.jpg) · [변경 후](../work-status/river-basin-world-tree-evidence/landmark-after.jpg) · [작업 상태](../work-status/river-basin-world.md#세계수-원경-실루엣)
 
 **RiverBasin4km 산정호와 세계수 마을.** 호수를 43m 높이고 약 39m의 폭포와 엘프 마을 진입 목교를 프리뷰에 저장했다. Blender 세계수를 광장 중심에 심고 네 갈래 길을 이었다. Editor 하천·목교·NavMesh 표본 검사를 통과했고 TPS 플레이·미술 확인은 사용자 테스트 대기다. [Unity 조감](../work-status/river-basin-world-tree-evidence/overview.jpg) · [폭포와 마을 근거 및 작업 상태](../work-status/river-basin-world.md#산정호와-세계수-마을-구현)

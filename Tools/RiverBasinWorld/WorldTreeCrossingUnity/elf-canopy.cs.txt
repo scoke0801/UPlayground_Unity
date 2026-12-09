@@ -1,0 +1,236 @@
+const string world="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string product=world+"/Production/WorldTreeCrossing";
+const string label="R1 · 나무 사이 엘프 마을";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.path!=world+"/Preview/RiverBasin4km.unity" || EditorApplication.isPlayingOrWillChangePlaymode || GameObject.Find(label))
+    throw new Exception("저장된 RiverBasin4km 편집 씬에서 한 번 실행합니다.");
+var crossing=GameObject.Find("R1 · 세계수 계곡 횡단");
+var terrain=Terrain.activeTerrains.First(t=>t.GetPosition().x==1024 && t.GetPosition().z==2048);
+var forkPath=product+"/ElfCanopyFork.fbx";
+var fork=AssetDatabase.LoadAssetAtPath<GameObject>(forkPath);
+if(!fork){AssetDatabase.ImportAsset(forkPath,ImportAssetOptions.ForceSynchronousImport);fork=AssetDatabase.LoadAssetAtPath<GameObject>(forkPath);}
+var bark=AssetDatabase.LoadAssetAtPath<Material>(product+"/WorldTreeBark.mat");
+var palette=AssetDatabase.LoadAllAssetsAtPath(world+"/Production/RegionArt/RiverBasinElvenVillageArt.asset").OfType<Material>().ToDictionary(m=>m.name);
+palette["RBElf_Ash"]=AssetDatabase.LoadAssetAtPath<Material>(world+"/Production/RegionArt/RiverBasinElvenVillageArt.asset");
+var housePalette=AssetDatabase.FindAssets("t:Material",new[]{world+"/Authoring/ElvenVillage/CloseRange"})
+    .Select(AssetDatabase.GUIDToAssetPath).Select(AssetDatabase.LoadAssetAtPath<Material>).Where(m=>m)
+    .GroupBy(m=>m.name).ToDictionary(g=>g.Key,g=>g.First());
+var kit=new Dictionary<string,GameObject>();
+foreach(var id in new[]{"Deck","Rail","Hall","Dye","Market"}) {
+    kit[id]=AssetDatabase.LoadAssetAtPath<GameObject>(world+"/Authoring/ElvenVillage/SM_RBElf_"+id+".fbx");
+    if(!kit[id])throw new Exception("엘프 마을 모듈 누락: "+id);
+}
+if(!crossing || !fork || !bark)throw new Exception("기존 횡단 씬과 수피가 적용된 나무 지지대가 필요합니다.");
+var lightPrefab=AssetDatabase.FindAssets("PF_EastLands_WoodenLantern t:Prefab").Select(AssetDatabase.GUIDToAssetPath)
+    .Where(p=>p.EndsWith("/PF_EastLands_WoodenLantern.prefab")).Select(AssetDatabase.LoadAssetAtPath<GameObject>).FirstOrDefault();
+int groundLayer=LayerMask.NameToLayer("Ground");
+var geoPath=product+"/ElfCanopyDecks.asset";
+var geo=AssetDatabase.LoadAssetAtPath<Mesh>(geoPath);
+if(geo)throw new Exception("이미 생성한 수관 회랑 메시가 있습니다.");
+
+Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
+var root=new GameObject(label);Undo.RegisterCreatedObjectUndo(root,label);
+try {
+    Func<string,Transform,GameObject> child=(name,parent)=>{var q=new GameObject(name);q.transform.SetParent(parent,false);return q;};
+    var floor=child("수관 보행과 난간 충돌",root.transform).transform;
+    var props=child("수관 건물과 작업 자리",root.transform).transform;
+    var structures=child("나무 형상 지지대",root.transform).transform;
+    var paths=child("길 검증 기준점",root.transform).transform;
+    Func<Vector3,float> ground=p=>terrain.SampleHeight(p)+terrain.GetPosition().y;
+    Action<GameObject,float> lantern=(target,angle)=>{
+        if(!lightPrefab)return;
+        var lamp=(GameObject)PrefabUtility.InstantiatePrefab(lightPrefab,props);
+        lamp.transform.SetPositionAndRotation(target.transform.position,Quaternion.Euler(0,angle,0));
+        lamp.transform.localScale=Vector3.one*1.26f;
+    };
+    Action<string,Vector3,Vector3,float,float> support=(name,basePoint,tip,yaw,width)=>{
+        var f=(GameObject)PrefabUtility.InstantiatePrefab(fork,structures);
+        f.name=name;
+        basePoint.y=ground(basePoint)-.32f;
+        Vector3 axis=tip-basePoint;
+        f.transform.SetPositionAndRotation(basePoint,Quaternion.FromToRotation(Vector3.up,axis.normalized)*Quaternion.Euler(0,yaw,0));
+        f.transform.localScale=new Vector3(width,axis.magnitude/5f,width);
+        var wood=f.GetComponentsInChildren<MeshRenderer>();
+        foreach(var r in wood)r.sharedMaterials=Enumerable.Repeat(bark,r.sharedMaterials.Length).ToArray();
+        float top=wood.Max(r=>r.bounds.max.y);
+        if(top>tip.y+.10f)f.transform.position-=Vector3.up*(top-tip.y-.10f);
+    };
+    var stairArt=crossing.transform.Find("수문 암반과 돌마루");
+    if(!stairArt)throw new Exception("수문 암반 마감이 배치되어 있어야 합니다.");
+    foreach(Transform stone in stairArt) {
+        if(stone.name!="상단 석단에 붙는 쐐기 암반" && stone.name!="중간참 아래 낮은 암반" && stone.name!="물가 계단의 하단 돌받침" && stone.name!="석단 바깥 돌받침")continue;
+        Undo.RecordObject(stone.gameObject,"석단 목재 지지대로 교체");stone.gameObject.SetActive(false);
+    }
+    support("계단참 밑 갈라지는 뿌리",new Vector3(1264.8f,0,2361.05f),new Vector3(1266.0f,62.08f,2359.9f),22,1.42f);
+    support("수문 쪽 계단의 비스듬한 가지",new Vector3(1260.25f,0,2360.25f),new Vector3(1261.08f,64.19f,2359.87f),14,1.14f);
+    support("도개교 쪽 계단 밑 잔뿌리",new Vector3(1266.15f,0,2357.34f),new Vector3(1264.60f,61.08f,2357.05f),169,.84f);
+
+    var gateA=new Vector3(1274.62f,70.02f,2335.1f);
+    var gateC=new Vector3(1270.72f,69.02f,2299.5f);
+    var a=new Vector3(1287f,73.25f,2344.6f);
+    var b=new Vector3(1303f,80.30f,2339.4f);
+    var c=new Vector3(1290.6f,74.3f,2304.6f);
+    var records=new Dictionary<string,List<Matrix4x4>> { {"Deck",new List<Matrix4x4>()},{"Rail",new List<Matrix4x4>()} };
+    var stairLanding=crossing.transform.Find("맞은편 석축과 내려가는 길/돌계단 꺾이는 발판");
+    if(stairLanding) {
+        var renderer=stairLanding.GetComponent<MeshRenderer>();
+        Undo.RecordObject(renderer,"계단참 목재 널판 적용");renderer.enabled=false;
+        records["Deck"].Add(Matrix4x4.TRS(stairLanding.position+Vector3.up*stairLanding.localScale.y*.5f,
+            stairLanding.rotation,new Vector3(3.10f/3.4f,1,2.8f/2f)));
+    }
+    Action<Mesh> saveMesh=mesh=>{
+        if(!geo){AssetDatabase.CreateAsset(mesh,geoPath);geo=mesh;}else AssetDatabase.AddObjectToAsset(mesh,geoPath);
+    };
+
+    Action<string,Vector3,Quaternion,Vector3> slabPhysics=(name,position,rotation,size)=>{
+        var holder=child(name,floor);holder.layer=groundLayer;holder.transform.SetPositionAndRotation(position,rotation);
+        var box=holder.AddComponent<BoxCollider>();box.size=size;box.center=new Vector3(0,-size.y*.5f,0);
+    };
+    Action<Vector3,Vector3> rail=(from,to)=>{
+        var delta=to-from; if(delta.sqrMagnitude<.1f)return;
+        var yaw=Quaternion.LookRotation(delta);
+        int n=Mathf.Max(1,Mathf.RoundToInt(delta.magnitude/1.95f));
+        for(int i=0;i<n;i++)records["Rail"].Add(Matrix4x4.TRS(Vector3.Lerp(from,to,(i+.5f)/n),yaw,new Vector3(1,1.04f,delta.magnitude/(n*2f))));
+        var holder=child("잎무늬 난간 충돌",floor);holder.transform.SetPositionAndRotation((from+to)*.5f,yaw);
+        var box=holder.AddComponent<BoxCollider>();box.center=Vector3.up*.53f;box.size=new Vector3(.14f,1.06f,delta.magnitude+.08f);
+    };
+    Action<float,float,float,float,float> openExistingRail=(x,y,z,lo,hi)=>{
+        var oldRails=UnityEngine.Object.FindObjectsByType<Collider>(FindObjectsSortMode.None)
+            .Where(q=>Mathf.Abs(q.bounds.center.x-x)<.19f && q.bounds.center.y>y+.2f && q.bounds.center.y<y+1.28f
+                && q.name.StartsWith("RB_ElvenWalk_")
+                && (q.name=="RB_ElvenWalk_전망대 난간" && Mathf.Abs(q.bounds.min.z-lo)<.25f
+                    || q.name=="RB_ElvenWalk_난간살" && Mathf.Abs(q.bounds.center.z-z)<1.92f)).ToArray();
+        foreach(var q in oldRails) {Undo.RecordObject(q,"회랑 연결부 난간 개구");q.enabled=false;}
+        var combined=UnityEngine.Object.FindObjectsByType<LODGroup>(FindObjectsSortMode.None)
+            .Where(g=>g.name=="잎무늬 난간").Where(g=>g.GetComponentsInChildren<MeshRenderer>()
+                .Any(r=>Mathf.Abs(r.bounds.center.x-x)<.22f && Mathf.Abs(r.bounds.min.z-lo)<.45f && Mathf.Abs(r.bounds.max.z-hi)<.45f)).ToArray();
+        foreach(var g in combined){Undo.RecordObject(g.gameObject,"기존 연결부 난간 렌더 교체");g.gameObject.SetActive(false);}
+        rail(new Vector3(x,y,lo),new Vector3(x,y,z-1.92f));
+        if(hi-z>2.1f) rail(new Vector3(x,y,z+1.92f),new Vector3(x,y,hi));
+    };
+    openExistingRail(1275,70.0f,2335.1f,2323,2337);
+    openExistingRail(1271,69.0f,2299.5f,2287.5f,2304.5f);
+    Action<string,Vector3[]> walk=(name,knots)=>{
+        var eased=new List<Vector3>{knots[0]};
+        for(int i=1;i<knots.Length-1;i++) {
+            var p=knots[i];var prev=knots[i-1]-p;var next=knots[i+1]-p;
+            float trim=Mathf.Min(1.38f,Mathf.Min(prev.magnitude,next.magnitude)*.32f);
+            var a0=p+prev.normalized*trim;var a1=p+next.normalized*trim;
+            eased.Add(a0);eased.Add(Vector3.Lerp(Vector3.Lerp(a0,p,.5f),Vector3.Lerp(p,a1,.5f),.5f));eased.Add(a1);
+        }
+        eased.Add(knots[knots.Length-1]);var centers=eased.ToArray();
+        var series=child(name,paths).transform;
+        for(int i=0;i<centers.Length;i++)child("보행 기준 "+i,series).transform.position=centers[i];
+        var bridgePart=child("WB_P04_Bridge_"+name+" 연속 보행면",floor);
+        bridgePart.layer=groundLayer;bridgePart.transform.position=centers[0];
+        var vertices=new List<Vector3>();var triangles=new List<int>();
+        var widths=new[]{-1.72f,-.57f,0f,.57f,1.72f};
+        for(int i=0;i<centers.Length;i++) {
+            var tangent=centers[Mathf.Min(i+1,centers.Length-1)]-centers[Mathf.Max(0,i-1)];
+            var side=Vector3.Cross(Vector3.up,tangent).normalized;
+            var local=centers[i]-centers[0];foreach(float lateral in widths)vertices.Add(local+side*lateral);
+            if(i>0) for(int lane=0;lane<widths.Length-1;lane++) {
+                int p=i*widths.Length+lane, prev=p-widths.Length;
+                triangles.AddRange(new[]{prev,p,prev+1,prev+1,p,p+1});
+            }
+        }
+        var colliderMesh=new Mesh{name="ElfCanopy_Walk"+paths.childCount};colliderMesh.SetVertices(vertices);colliderMesh.SetTriangles(triangles,0);colliderMesh.RecalculateNormals();colliderMesh.RecalculateBounds();
+        saveMesh(colliderMesh);bridgePart.AddComponent<MeshCollider>().sharedMesh=colliderMesh;
+        for(int i=0;i<centers.Length-1;i++) {
+            Vector3 from=centers[i],to=centers[i+1],dir=to-from;
+            float l=dir.magnitude;
+            var angle=Quaternion.LookRotation(dir);
+            int n=Mathf.CeilToInt(l/2.05f);
+            for(int j=0;j<n;j++)records["Deck"].Add(Matrix4x4.TRS(Vector3.Lerp(from,to,(j+.5f)/n),angle,new Vector3(1,1,l/(n*2f)+.018f)));
+            foreach(float side in new[]{-1.68f,1.68f}) {
+                var edge=angle*Vector3.right*side;
+                var start=from+edge+dir.normalized*Mathf.Min(i==0?.85f:.15f,l*.35f);
+                var end=to+edge-dir.normalized*Mathf.Min(i==centers.Length-2?.85f:.15f,l*.35f);
+                if(Vector3.Dot(end-start,dir)>0)rail(start,end);
+            }
+        }
+    };
+    Action<string,Vector3,float,float,string,Vector3,Vector3,float> terrace=(name,p,width,length,model,buildingPos,scale,yaw)=>{
+        slabPhysics("WB_P04_Bridge_"+name+" 널마루",p,Quaternion.identity,new Vector3(width,.37f,length));
+        int rows=Mathf.CeilToInt(length/2),cols=Mathf.CeilToInt(width/3.4f);
+        for(int i=0;i<cols;i++)for(int j=0;j<rows;j++) {
+            var offset=new Vector3(width*((i+.5f)/cols-.5f),0,length*((j+.5f)/rows-.5f));
+            records["Deck"].Add(Matrix4x4.TRS(p+offset,Quaternion.identity,new Vector3(width/cols/3.4f,1,length/rows/2)));
+        }
+        var instance=child(name,props);instance.transform.SetPositionAndRotation(buildingPos,Quaternion.Euler(0,yaw,0));instance.transform.localScale=scale;
+        var lods=new List<LOD>();
+        foreach(var source in kit[model].GetComponentsInChildren<MeshFilter>().OrderBy(f=>f.name)) {
+            var modelPart=child(source.name,instance.transform);
+            var matrix=kit[model].transform.worldToLocalMatrix*source.transform.localToWorldMatrix;
+            modelPart.transform.localPosition=matrix.GetColumn(3);modelPart.transform.localRotation=matrix.rotation;modelPart.transform.localScale=matrix.lossyScale;
+            modelPart.AddComponent<MeshFilter>().sharedMesh=source.sharedMesh;
+            var renderer=modelPart.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials=source.GetComponent<MeshRenderer>().sharedMaterials.Select(m=>m&&housePalette.ContainsKey(m.name)?housePalette[m.name]:m&&palette.ContainsKey(m.name)?palette[m.name]:m).ToArray();
+            if(lods.Count==0)modelPart.AddComponent<MeshCollider>().sharedMesh=source.sharedMesh;
+            lods.Add(new LOD(new[]{.17f,.06f,.006f}[lods.Count],new Renderer[]{renderer}));
+        }
+        var groupLod=instance.AddComponent<LODGroup>();groupLod.SetLODs(lods.ToArray());groupLod.RecalculateBounds();
+    };
+
+    terrace("솔잎 차양과 쉬어 가는 마루",a,10.2f,9.6f,"Market",a+new Vector3(-.65f,0,2.75f),new Vector3(.84f,1,.70f),0);
+    terrace("높은 가지의 수관 회관",b,10.7f,10.2f,"Hall",b+new Vector3(1.45f,0,1.77f),new Vector3(.60f,.75f,.58f),0);
+    terrace("수관 염색 작업장",c,10.4f,9.6f,"Dye",c+new Vector3(.65f,0,2.55f),new Vector3(1.04f,1.04f,.95f),0);
+    walk("북쪽 기존 회랑에서 차양",new[]{gateA,gateA+new Vector3(2.15f,.45f,0),new Vector3(1280.72f,73.25f,2343.04f),new Vector3(1283.1f,73.25f,2344.6f),new Vector3(1286f,73.25f,2344.6f)});
+    walk("차양에서 높은 회관",new[]{new Vector3(1290f,73.25f,2346.1f),new Vector3(1292.1f,74.0f,2350.2f),new Vector3(1297f,76.8f,2351.0f),new Vector3(1301f,79.1f,2347.3f),new Vector3(1301.0f,80.30f,2344.2f),new Vector3(1301f,80.30f,2342.0f)});
+    walk("높은 회관에서 염색 작업장",new[]{new Vector3(1304.8f,80.30f,2336.7f),new Vector3(1305.0f,80.30f,2333.9f),new Vector3(1308.0f,78.9f,2326f),new Vector3(1306.7f,76.25f,2315f),new Vector3(1295.7f,74.3f,2304.6f),new Vector3(1293.4f,74.3f,2304.6f)});
+    walk("작업장에서 중앙 회관",new[]{new Vector3(1287.25f,74.3f,2304.9f),new Vector3(1283.6f,74.0f,2304.9f),new Vector3(1276.2f,71.2f,2300.45f),gateC});
+    // 전망과 합류가 필요한 면에는 난간 개구를 남겨 둔다.
+    rail(new Vector3(1282f,73.25f,2349.35f),new Vector3(1289.1f,73.25f,2349.35f));
+    rail(new Vector3(1282f,73.25f,2339.85f),new Vector3(1292f,73.25f,2339.85f));
+    rail(new Vector3(1297.7f,80.30f,2334.4f),new Vector3(1297.7f,80.30f,2344.4f));
+    rail(new Vector3(1308.25f,80.30f,2334.4f),new Vector3(1308.25f,80.30f,2344.4f));
+    rail(new Vector3(1285.4f,74.30f,2309.35f),new Vector3(1295.8f,74.30f,2309.35f));
+    rail(new Vector3(1285.4f,74.30f,2299.8f),new Vector3(1295.8f,74.30f,2299.8f));
+
+    support("차양 아래 솔가지 지지대",a+new Vector3(1.1f,0,-2.2f),a+new Vector3(.15f,-.25f,-.75f),32,1.55f);
+    support("차양 바깥 덧뿌리",a+new Vector3(-2.8f,0,2f),a+new Vector3(-2.45f,-.25f,1.85f),122,1.3f);
+    support("높은 회관 아래 쌍갈래 기둥",b+new Vector3(-1.8f,0,-1.9f),b+new Vector3(-.7f,-.25f,-.35f),18,2.18f);
+    support("높은 회관 바깥 빗가지",b+new Vector3(2.7f,0,1.65f),b+new Vector3(2.2f,-.25f,1.2f),97,1.66f);
+    support("작업장 아래 뿌리와 갈래",c+new Vector3(-1.8f,0,-.45f),c+new Vector3(-.8f,-.25f,.2f),41,1.9f);
+    support("작업장 바깥 잔가지 지지대",c+new Vector3(2.5f,0,2.25f),c+new Vector3(2.1f,-.25f,1.35f),102,1.25f);
+    support("완만한 연결 회랑의 큰 간격 버팀",new Vector3(1307.05f,0,2319.4f),new Vector3(1307.07f,77.0f,2319.35f),72,1.60f);
+    support("회관 뒤쪽 오르막의 두 갈래 버팀",new Vector3(1297.1f,0,2349.05f),new Vector3(1297f,76.48f,2351f),129,1.52f);
+    foreach(var p in new[]{a+new Vector3(-2.7f,0,-3.85f),b+new Vector3(-4.48f,0,3.48f),c+new Vector3(-2.0f,0,-3.1f),new Vector3(1306.95f,80.3f,2334.8f)}) {
+        var mark=child("등불 위치",props);mark.transform.position=p;lantern(mark,0);
+    }
+
+    // 난간과 널판은 기존 세 단계 메시를 구간별로 결합해 렌더러 수를 줄인다.
+    foreach(var id in records.Keys) {
+        var renderRoot=child("수관 "+id+" 시각 메시",root.transform);
+        renderRoot.transform.position=new Vector3(1288,72,2320);
+        var origin=renderRoot.transform.worldToLocalMatrix;
+        var levels=new List<LOD>();
+        foreach(var source in kit[id].GetComponentsInChildren<MeshFilter>().OrderBy(f=>f.name)) {
+            var model=source.sharedMesh;
+            var actual=kit[id].transform.worldToLocalMatrix*source.transform.localToWorldMatrix;
+            if(id=="Deck") {
+                var extent=model.bounds;
+                float maxY=new[]{-1,1}.SelectMany(x=>new[]{-1,1}.SelectMany(y=>new[]{-1,1}.Select(z=>actual.MultiplyPoint3x4(extent.center+Vector3.Scale(extent.extents,new Vector3(x,y,z))).y))).Max();
+                actual=Matrix4x4.Translate(Vector3.down*maxY)*actual;
+            }
+            var parts=new List<Mesh>();
+            for(int section=0;section<model.subMeshCount;section++) {
+                var m=new Mesh {indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+                m.CombineMeshes(records[id].Select(p=>new CombineInstance{mesh=model,subMeshIndex=section,transform=origin*p*actual}).ToArray(),true,true);
+                parts.Add(m);
+            }
+            var combined=new Mesh{name="ElfCanopy_"+id+"_LOD"+levels.Count,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+            combined.CombineMeshes(parts.Select(m=>new CombineInstance{mesh=m,subMeshIndex=0,transform=Matrix4x4.identity}).ToArray(),false,true);
+            foreach(var component in parts)UnityEngine.Object.DestroyImmediate(component);
+            saveMesh(combined);
+            var view=child(combined.name,renderRoot.transform);view.AddComponent<MeshFilter>().sharedMesh=combined;
+            var renderer=view.AddComponent<MeshRenderer>();
+            renderer.sharedMaterials=source.GetComponent<MeshRenderer>().sharedMaterials.Select(m=>m&&palette.ContainsKey(m.name)?palette[m.name]:m).ToArray();
+            levels.Add(new LOD(new[]{.22f,.09f,.001f}[levels.Count],new Renderer[]{renderer}));
+        }
+        var lod=renderRoot.AddComponent<LODGroup>();lod.SetLODs(levels.ToArray());lod.RecalculateBounds();
+    }
+    AssetDatabase.SaveAssetIfDirty(geo);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);Undo.CollapseUndoOperations(group);
+    return "수관 건물 3동, 기존 회랑과 연결되는 구간 "+paths.childCount+"개, 나무 지지대 "+structures.childCount+"개 배치";
+} catch { Undo.RevertAllDownToGroup(group); throw; }

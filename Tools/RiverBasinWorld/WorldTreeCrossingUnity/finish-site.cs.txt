@@ -1,0 +1,71 @@
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string product = world + "/Production/WorldTreeCrossing";
+var root=GameObject.Find("R1 · 세계수 계곡 횡단");
+if (!root || root.transform.Find("물가의 돌과 석축 마감")) throw new Exception("횡단 구조물 설치 뒤 한 번 실행하세요.");
+var terrain=Terrain.activeTerrains.First(t=>t.GetPosition().x==1024 && t.GetPosition().z==2048);
+var data=terrain.terrainData;
+if (AssetDatabase.GetAssetPath(data)!=product+"/WorldTreeCrossingTerrain.asset") throw new Exception("파생 타일이 필요합니다.");
+
+// 광장·갈림·건너편 사이 시야를 가리는 수관만 좁게 걷어낸다.
+var original=data.treeInstances;
+var origin=terrain.GetPosition();
+var trimmed=original.Where(tree=>{
+    var p=origin+Vector3.Scale(tree.position,data.size);
+    if (p.z<2328 || p.z>2365.4f) return true;
+    float corridor=p.z<2338?1254.7f:1251.5f;
+    if (Mathf.Abs(p.x-corridor)<(p.z<2340?8.4f:9.5f)) return false;
+    return !(p.z>=2340&&p.z<=2355.8f&&p.x>1257.3f&&p.x<1266.5f);
+}).ToArray();
+for (int i=0;i<trimmed.Length;i++) {
+    var tree=trimmed[i]; var p=origin+Vector3.Scale(tree.position,data.size);
+    if (Mathf.Abs(p.x-1261.1f)>.35f || Mathf.Abs(p.z-2357.5f)>.35f) continue;
+    float x=(1269f-origin.x)/data.size.x, z=(2366f-origin.z)/data.size.z;
+    tree.position=new Vector3(x,data.GetInterpolatedHeight(x,z)/data.size.y,z);
+    trimmed[i]=tree;
+}
+Undo.RecordObject(data,"가지길 수관 정리");
+data.SetTreeInstances(trimmed,false); EditorUtility.SetDirty(data);
+AssetDatabase.SaveAssetIfDirty(data);
+
+var parent=new GameObject("물가의 돌과 석축 마감");
+Undo.RegisterCreatedObjectUndo(parent,"물가 마감"); parent.transform.SetParent(root.transform,false);
+var face=AssetDatabase.LoadAssetAtPath<GameObject>(world+"/Authoring/ElvenVillage/SM_RBElf_StoneCourse.fbx");
+var wallMaterial=root.transform.Find("맞은편 석축과 내려가는 길/수문 마루").GetComponent<MeshRenderer>().sharedMaterial;
+var westRock=AssetDatabase.FindAssets("PF_EastLands_BigBoulder_02 t:Prefab").Select(AssetDatabase.GUIDToAssetPath)
+    .First(path=>path.EndsWith("/PF_EastLands_BigBoulder_02.prefab"));
+var bankRock=AssetDatabase.FindAssets("PF_EastLands_MedBoulder_03 t:Prefab").Select(AssetDatabase.GUIDToAssetPath)
+    .First(path=>path.EndsWith("/PF_EastLands_MedBoulder_03.prefab"));
+Func<GameObject,Vector3,Vector3,float,GameObject> place=(asset,center,size,yaw)=>{
+    var item=(GameObject)PrefabUtility.InstantiatePrefab(asset,parent.transform);
+    Undo.RegisterCreatedObjectUndo(item,"물가 마감"); item.transform.SetPositionAndRotation(center,Quaternion.Euler(0,yaw,0));
+    var renderers=item.GetComponentsInChildren<Renderer>();
+    var bounds=renderers[0].bounds;
+    foreach(var r in renderers.Skip(1)) bounds.Encapsulate(r.bounds);
+    float sx=yaw==90?bounds.size.z:bounds.size.x, sz=yaw==90?bounds.size.x:bounds.size.z;
+    item.transform.localScale=Vector3.Scale(item.transform.localScale,new Vector3(size.x/sx,size.y/bounds.size.y,size.z/sz));
+    bounds=renderers[0].bounds;
+    foreach(var r in renderers.Skip(1)) bounds.Encapsulate(r.bounds);
+    item.transform.position+=center-bounds.center;
+    return item;
+};
+if (!face) throw new Exception("기존 엘프 마을 석축 메시 필요.");
+Action<GameObject> assignStone=item=> {
+    foreach (var r in item.GetComponentsInChildren<MeshRenderer>())
+        r.sharedMaterials=Enumerable.Repeat(wallMaterial,r.sharedMaterials.Length).ToArray();
+};
+for (int row=0;row<6;row++) {
+    float y=59.75f+row*.92f, z=2355.19f+row*.097f;
+    foreach (float x in new[]{1251.2f,1256.65f})
+        assignStone(place(face,new Vector3(x+(row%2==0?.08f:-.08f),y,z),new Vector3(5.45f,.93f,.54f),0));
+    assignStone(place(face,new Vector3(1248.22f+row*.08f,y,2360.15f),new Vector3(9.7f,.93f,.56f),90));
+}
+var large=AssetDatabase.LoadAssetAtPath<GameObject>(westRock);
+var boulder=AssetDatabase.LoadAssetAtPath<GameObject>(bankRock);
+foreach (var p in new[]{new Vector3(1246.9f,57.45f,2355.6f),new Vector3(1244.4f,57.6f,2357.1f),
+    new Vector3(1257.7f,56.4f,2348.3f),new Vector3(1239f,54.95f,2348.5f),new Vector3(1271.5f,55.7f,2347.7f)})
+    place(large,p,new Vector3(4.9f,3.25f,3.85f),0);
+foreach (var p in new[]{new Vector3(1244.9f,55.35f,2352.7f),new Vector3(1240.8f,55.7f,2347.2f),
+    new Vector3(1255.65f,55.35f,2346.55f),new Vector3(1274.2f,56.3f,2347.7f),new Vector3(1270.8f,55.55f,2345.85f)})
+    place(boulder,p,new Vector3(2.5f,1.8f,2.35f),0);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+return "접근 시야의 수목 "+(original.Length-trimmed.Length)+"그루 정리, 마을 석축과 물가 암반 배치.";

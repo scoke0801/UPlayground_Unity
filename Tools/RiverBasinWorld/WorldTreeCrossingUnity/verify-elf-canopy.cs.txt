@@ -1,0 +1,45 @@
+var root=GameObject.Find("R1 · 나무 사이 엘프 마을");
+if(!root)throw new Exception("나무 사이 회랑이 설치된 씬이 필요합니다.");
+Physics.SyncTransforms();
+var report=new List<string>();
+var details=new List<string>();
+Action<string,Vector3[]> probe=(name,points)=>{
+    int total=0,support=0,blocking=0;
+    for(int i=0;i<points.Length-1;i++) {
+        var a=points[i];var b=points[i+1];var delta=b-a;
+        var side=Vector3.Cross(Vector3.up,delta).normalized;
+        int steps=Mathf.CeilToInt(delta.magnitude/.4f);
+        for(int j=0;j<=steps;j++)foreach(float x in new[]{-.47f,0,.47f}) {
+            var p=Vector3.Lerp(a,b,j/(float)steps)+side*x;total++;
+            var hit=Physics.RaycastAll(p+Vector3.up*.64f,Vector3.down,1.21f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
+                .Where(h=>h.normal.y>=.7f).OrderBy(h=>Mathf.Abs(h.point.y-p.y)).FirstOrDefault();
+            if(!hit.collider) {if(details.Count<45)details.Add(name+" 지지면 "+p.ToString("F2"));continue;}
+            support++;
+            var obstacles=Physics.OverlapCapsule(hit.point+Vector3.up*.58f,hit.point+Vector3.up*1.45f,.31f,Physics.DefaultRaycastLayers,QueryTriggerInteraction.Ignore)
+                .Where(o=>o!=hit.collider).ToArray();
+            if(obstacles.Length>0){blocking++;if(details.Count<45)details.Add(name+" 겹침 "+p.ToString("F2")+" "+string.Join(", ",obstacles.Select(o=>o.name+"/"+o.transform.parent?.name)));}
+        }
+    }
+    report.Add(name+" "+support+"/"+total+" 지지면, 겹침 "+blocking);
+};
+foreach(Transform branch in root.transform.Find("길 검증 기준점")) {
+    var points=branch.Cast<Transform>().Select(t=>t.position).ToList();
+    if(branch.name=="북쪽 기존 회랑에서 차양")points.Insert(0,new Vector3(1273.45f,70.02f,2335.30f));
+    if(branch.name=="작업장에서 중앙 회관")points.Add(new Vector3(1269.0f,69.02f,2299.5f));
+    probe(branch.name,points.ToArray());
+}
+probe("차양 마루 내부 통행",new[]{new Vector3(1286,73.25f,2344.6f),new Vector3(1289.8f,73.25f,2344.06f),new Vector3(1290f,73.25f,2346.1f)});
+probe("회관 바깥 통행",new[]{new Vector3(1301,80.30f,2342.0f),new Vector3(1299.25f,80.30f,2341.0f),new Vector3(1299.25f,80.30f,2337.08f),new Vector3(1304.4f,80.30f,2337.1f),new Vector3(1304.8f,80.30f,2336.7f)});
+probe("염색 작업장 마루 통행",new[]{new Vector3(1293.4f,74.3f,2304.6f),new Vector3(1287.25f,74.3f,2304.9f)});
+var terrain=Terrain.activeTerrains.First(t=>t.GetPosition().x==1024 && t.GetPosition().z==2048);
+foreach(Transform wood in root.transform.Find("나무 형상 지지대")) {
+    float ground=terrain.SampleHeight(wood.position)+terrain.GetPosition().y;
+    var b=wood.GetComponentInChildren<MeshRenderer>().bounds;
+    report.Add(wood.name+" 밑동 "+(ground-wood.position.y).ToString("F2")+"m 묻힘, 렌더 최고 "+b.max.y.ToString("F2"));
+}
+report.Add("누락 스크립트="+root.GetComponentsInChildren<Transform>(true).Sum(t=>GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject))
+    +" 셰이더 오류="+root.GetComponentsInChildren<Renderer>(true).SelectMany(r=>r.sharedMaterials).Where(m=>m).Select(m=>m.shader).Distinct().Count(s=>ShaderUtil.ShaderHasError(s)));
+report.AddRange(details);
+var result=string.Join("\n",report);
+System.IO.File.WriteAllText("docs/work-status/river-basin-world-tree-crossing/elf-canopy-checks.txt",result);
+return result;

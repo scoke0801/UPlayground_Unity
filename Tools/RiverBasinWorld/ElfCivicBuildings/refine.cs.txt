@@ -1,0 +1,42 @@
+if(EditorApplication.isPlayingOrWillChangePlaymode)return "편집 모드 필요";
+var stage=GameObject.Find("R1 · 엘프 마을 생활 시설");var canopy=GameObject.Find("R1 · 나무 사이 엘프 마을");var houses=stage.transform.Find("다섯 생활 시설");var chief=houses.Cast<Transform>().Single(h=>h.name=="촌장의 집");
+var tile=Terrain.activeTerrains.Single(t=>t.terrainData.name=="ElfCivicTerrain");var terrain=tile.terrainData;var origin=tile.GetPosition();
+var moves=new[]{new Vector4(1314.30f,2345.15f,1325.5f,2341.3f),new Vector4(1272.94f,2353.63f,1263.4f,2359.5f),new Vector4(1296.06f,2317.45f,1300.9f,2319.7f),new Vector4(1284.20f,2317.90f,1276.2f,2320.2f),new Vector4(1277.75f,2310.33f,1269.0f,2308.2f),new Vector4(1239.98f,2329.47f,1243.9f,2325.2f)};
+var trees=terrain.treeInstances;int moved=0;
+foreach(var v in moves){int i=Array.FindIndex(trees,a=>{var p=origin+Vector3.Scale(a.position,terrain.size);return Mathf.Abs(p.x-v.x)<.15f&&Mathf.Abs(p.z-v.y)<.15f;});if(i<0)continue;var tree=trees[i];var prev=tree.position;float x=(v.z-origin.x)/terrain.size.x,z=(v.w-origin.z)/terrain.size.z;float offset=prev.y-terrain.GetInterpolatedHeight(prev.x,prev.z)/terrain.size.y;tree.position=new Vector3(x,terrain.GetInterpolatedHeight(x,z)/terrain.size.y+offset,z);trees[i]=tree;moved++;}
+if(moved>0)terrain.SetTreeInstances(trees,false);
+// 대장간 실내 바닥에 겹치는 지형 잔풀을 걷는다.
+float dx=terrain.size.x/terrain.detailWidth,dz=terrain.size.z/terrain.detailHeight;
+int x0=Mathf.FloorToInt((1227.4f-origin.x)/dx),x1=Mathf.CeilToInt((1234.7f-origin.x)/dx);
+int z0=Mathf.FloorToInt((2331.9f-origin.z)/dz),z1=Mathf.CeilToInt((2340.1f-origin.z)/dz);
+for(int layer=0;layer<terrain.detailPrototypes.Length;layer++)terrain.SetDetailLayer(x0,z0,layer,new int[z1-z0,x1-x0]);
+EditorUtility.SetDirty(terrain);tile.Flush();
+var way=stage.transform.Find("정문과 실내 보행 기준점/주민 집");
+for(int i=1;i<=2;i++){var marker=way.GetChild(i);var p=marker.position;p.x=1284.8f;marker.position=p;}
+foreach(var b in stage.GetComponentsInChildren<BoxCollider>()){
+    if(!b.enabled||b.name!="기존 난간 끝 충돌"||Mathf.Abs(b.bounds.center.z-2299.8f)>.08f||b.bounds.min.x<1285.15f||b.bounds.min.x>=1285.84f)continue;
+    float trim=1285.86f-b.bounds.min.x;var sz=b.size;sz.z-=trim;b.size=sz;b.transform.position+=Vector3.right*(trim*.5f);
+}
+foreach(var b in canopy.GetComponentsInChildren<BoxCollider>()){
+    if(!b.enabled||b.name!="잎무늬 난간 충돌"||Mathf.Abs(b.bounds.center.x-1308.25f)>.08f||Mathf.Abs(b.bounds.center.z-2339.4f)>.12f)continue;
+    float trim=b.bounds.max.z-2340.6f;if(trim<=0)continue;var sz=b.size;sz.z-=trim;b.size=sz;b.transform.position-=Vector3.forward*(trim*.5f);
+}
+int clipped=0;
+foreach(var f in canopy.transform.Find("굽이를 잇는 수관 널판과 난간/Rail").GetComponentsInChildren<MeshFilter>()){
+    var mesh=f.sharedMesh;if(!mesh||!mesh.name.EndsWith("_CivicOpening"))continue;
+    var pts=mesh.vertices.Select(f.transform.TransformPoint).ToArray();
+    for(int sub=0;sub<mesh.subMeshCount;sub++){
+        var src=mesh.GetTriangles(sub);var keep=new List<int>(src.Length);
+        for(int i=0;i<src.Length;i+=3){
+            var a=pts[src[i]];var b=pts[src[i+1]];var c=pts[src[i+2]];var p=(a+b+c)/3;
+            bool house=p.x>1307.88f&&p.x<1308.63f&&p.z>2340.59f&&p.z<2344.55f&&p.y>80.21f&&p.y<81.55f;
+            bool entry=p.x>1285.33f&&p.x<1285.86f&&Mathf.Abs(p.z-2299.80f)<.25f&&p.y>74.22f&&p.y<75.50f;
+            if(house||entry){clipped++;continue;}keep.Add(src[i]);keep.Add(src[i+1]);keep.Add(src[i+2]);
+        }
+        if(keep.Count!=src.Length){mesh.SetTriangles(keep,sub,false);EditorUtility.SetDirty(mesh);}
+    }
+}
+AssetDatabase.SaveAssetIfDirty(terrain);
+foreach(var f in canopy.transform.Find("굽이를 잇는 수관 널판과 난간/Rail").GetComponentsInChildren<MeshFilter>())if(f.sharedMesh&&f.sharedMesh.name.EndsWith("_CivicOpening"))AssetDatabase.SaveAssetIfDirty(f.sharedMesh);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(stage.scene);Physics.SyncTransforms();
+return "수목 이동 "+moved+"그루, 난간 정리 "+clipped+"삼각형, 잔풀 "+terrain.detailPrototypes.Length+"종";

@@ -1,0 +1,162 @@
+const string world="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string asset=world+"/Production/WorldTreeCrossing/ElfCanopyJoinery.asset";
+const string label="굽이를 잇는 수관 널판과 난간";
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=GameObject.Find("R1 · 나무 사이 엘프 마을");
+if(!root||scene.path!=world+"/Preview/RiverBasin4km.unity"||EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new Exception("수관 회랑이 있는 RiverBasin4km의 Edit Mode가 필요합니다.");
+if(root.transform.Find(label)||AssetDatabase.LoadMainAssetAtPath(asset))throw new Exception("기존 회랑 이음새 마감을 먼저 확인하세요.");
+var oldDeck=root.transform.Find("수관 Deck 시각 메시");
+var oldRail=root.transform.Find("수관 Rail 시각 메시");
+var currentDeck=oldDeck.GetComponentsInChildren<MeshRenderer>(true).First().sharedMaterials;
+var currentRail=oldRail.GetComponentsInChildren<MeshRenderer>(true).First().sharedMaterials;
+var floor=root.transform.Find("수관 보행과 난간 충돌");
+var terraces=floor.GetComponentsInChildren<BoxCollider>().Where(c=>c.name.EndsWith("널마루")).ToArray();
+var paths=root.transform.Find("길 검증 기준점").Cast<Transform>().Select(t=>t.Cast<Transform>().Select(p=>p.position).ToArray()).ToArray();
+var deckModel=AssetDatabase.LoadAssetAtPath<GameObject>(world+"/Authoring/ElvenVillage/SM_RBElf_Deck.fbx");
+var railModel=AssetDatabase.LoadAssetAtPath<GameObject>(world+"/Authoring/ElvenVillage/SM_RBElf_Rail.fbx");
+var baseOrigin=new Vector3(1288,72,2320);
+var positions=new List<Vector3[]>();var stationSides=new List<Vector3[]>();
+var deckStations=new List<Vector4>();var railStations=new List<Vector4>();
+
+// 양쪽 모듈이 접점에서 같은 횡단선을 참조한다. 마루로 들어가는 끝은 난간을 비워 둔다.
+Func<Vector3,bool> insideTerrace=p=>terraces.Any(c=>{
+    var q=c.transform.InverseTransformPoint(p);
+    return Mathf.Abs(q.x)<c.size.x*.5f-.02f&&Mathf.Abs(q.z)<c.size.z*.5f-.02f&&Mathf.Abs(q.y)<.23f;
+});
+for(int path=0;path<paths.Length;path++) {
+    var samples=new List<Vector3>();
+    var knots=paths[path];
+    for(int i=0;i<knots.Length-1;i++) {
+        int pieces=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(knots[i],knots[i+1])/1.80f));
+        for(int j=0;j<pieces;j++) samples.Add(Vector3.Lerp(knots[i],knots[i+1],j/(float)pieces));
+    }
+    samples.Add(knots[knots.Length-1]);
+    var sides=new Vector3[samples.Count];
+    for(int i=0;i<samples.Count;i++) {
+        var before=samples[i]-samples[Mathf.Max(0,i-1)];
+        var after=samples[Mathf.Min(samples.Count-1,i+1)]-samples[i];
+        before.y=0;after.y=0;
+        if(i==0)before=after;if(i==samples.Count-1)after=before;
+        var right0=Vector3.Cross(Vector3.up,before.normalized);
+        var right1=Vector3.Cross(Vector3.up,after.normalized);
+        var bisector=(right0+right1).normalized;
+        sides[i]=bisector/Mathf.Max(.75f,Vector3.Dot(right0,bisector));
+    }
+    positions.Add(samples.ToArray());stationSides.Add(sides);
+    for(int i=0;i<samples.Count-1;i++) {
+        if(insideTerrace(samples[i]-sides[i]*1.72f)&&insideTerrace(samples[i]+sides[i]*1.72f)
+            &&insideTerrace(samples[i+1]-sides[i+1]*1.72f)&&insideTerrace(samples[i+1]+sides[i+1]*1.72f))continue;
+        deckStations.Add(new Vector4(path,i,0,0));
+        if(!insideTerrace(samples[i])&&!insideTerrace(samples[i+1])) {
+            railStations.Add(new Vector4(path,i,-1,0));railStations.Add(new Vector4(path,i,1,0));
+        }
+    }
+}
+
+var staticRails=new[]{
+    new[]{new Vector3(1275,70,2323),new Vector3(1275,70,2333.18f)},
+    new[]{new Vector3(1271,69,2287.5f),new Vector3(1271,69,2297.58f)},
+    new[]{new Vector3(1271,69,2301.42f),new Vector3(1271,69,2304.5f)},
+    new[]{new Vector3(1282,73.25f,2349.35f),new Vector3(1289.1f,73.25f,2349.35f)},
+    new[]{new Vector3(1282,73.25f,2339.85f),new Vector3(1292,73.25f,2339.85f)},
+    new[]{new Vector3(1297.7f,80.3f,2334.4f),new Vector3(1297.7f,80.3f,2344.4f)},
+    new[]{new Vector3(1308.25f,80.3f,2334.4f),new Vector3(1308.25f,80.3f,2344.4f)},
+    new[]{new Vector3(1285.4f,74.3f,2309.35f),new Vector3(1295.8f,74.3f,2309.35f)},
+    new[]{new Vector3(1285.4f,74.3f,2299.8f),new Vector3(1295.8f,74.3f,2299.8f)}
+};
+var deckQuads=new List<Vector3[]>();var railingQuads=new List<Vector3[]>();
+foreach(var station in deckStations) {
+    int path=(int)station.x,i=(int)station.y;
+    var p=positions[path];var r=stationSides[path];
+    var from=p[i];var to=p[i+1];var tangent=Vector3.ProjectOnPlane(to-from,Vector3.up).normalized;
+    if(i==0&&!insideTerrace(from))from-=tangent*.10f;
+    if(i==p.Length-2&&!insideTerrace(to))to+=tangent*.10f;
+    deckQuads.Add(new[]{from-r[i]*1.72f,from+r[i]*1.72f,to-r[i+1]*1.72f,to+r[i+1]*1.72f});
+}
+foreach(var terrace in terraces) {
+    var t=terrace.transform;
+    int columns=Mathf.CeilToInt(terrace.size.x/3.4f),rows=Mathf.CeilToInt(terrace.size.z/2f);
+    for(int j=0;j<rows;j++)for(int i=0;i<columns;i++) {
+        float x0=terrace.size.x*(i/(float)columns-.5f),x1=terrace.size.x*((i+1f)/columns-.5f);
+        float z0=terrace.size.z*(j/(float)rows-.5f),z1=terrace.size.z*((j+1f)/rows-.5f);
+        deckQuads.Add(new[]{t.TransformPoint(new Vector3(x0,0,z0)),t.TransformPoint(new Vector3(x1,0,z0)),
+            t.TransformPoint(new Vector3(x0,0,z1)),t.TransformPoint(new Vector3(x1,0,z1))});
+    }
+}
+foreach(var station in railStations) {
+    int path=(int)station.x,i=(int)station.y;
+    var p=positions[path];var r=stationSides[path];float x=station.z*1.65f;
+    railingQuads.Add(new[]{p[i]+r[i]*(x-.085f),p[i]+r[i]*(x+.085f),p[i+1]+r[i+1]*(x-.085f),p[i+1]+r[i+1]*(x+.085f)});
+}
+foreach(var rail in staticRails) {
+    var side=Vector3.Cross(Vector3.up,rail[1]-rail[0]).normalized*.085f;
+    int n=Mathf.Max(1,Mathf.CeilToInt(Vector3.Distance(rail[0],rail[1])/2f));
+    for(int i=0;i<n;i++) {
+        var a=Vector3.Lerp(rail[0],rail[1],i/(float)n);var b=Vector3.Lerp(rail[0],rail[1],(i+1f)/n);
+        railingQuads.Add(new[]{a-side,a+side,b-side,b+side});
+    }
+}
+
+Undo.IncrementCurrentGroup();var group=Undo.GetCurrentGroup();
+var art=new GameObject(label);Undo.RegisterCreatedObjectUndo(art,label);art.transform.SetParent(root.transform,false);art.transform.position=baseOrigin;
+Mesh master=null;
+try {
+    Action<Mesh> save=m=>{if(!master){AssetDatabase.CreateAsset(m,asset);master=m;}else AssetDatabase.AddObjectToAsset(m,asset);};
+    Action<GameObject,string,List<Vector3[]>,Material[],bool> warp=(prefab,kind,quads,mats,isRail)=>{
+        var bundle=new GameObject(kind);bundle.transform.SetParent(art.transform,false);
+        var levels=new List<LOD>();
+        foreach(var filter in prefab.GetComponentsInChildren<MeshFilter>().OrderBy(f=>f.name)) {
+            var source=filter.sharedMesh;
+            var relative=prefab.transform.worldToLocalMatrix*filter.transform.localToWorldMatrix;
+            var coordinates=source.vertices.Select(v=>relative.MultiplyPoint3x4(v)).ToArray();
+            var min=coordinates[0];var max=coordinates[0];
+            foreach(var p in coordinates){min=Vector3.Min(min,p);max=Vector3.Max(max,p);}
+            var vertices=new List<Vector3>(coordinates.Length*quads.Count);var uv=new List<Vector2>(vertices.Capacity);
+            var sections=Enumerable.Range(0,source.subMeshCount).Select(j=>source.GetTriangles(j)).ToArray();
+            var triangles=sections.Select(indices=>new List<int>(indices.Length*quads.Count)).ToArray();
+            var tex=source.uv;
+            foreach(var q in quads) {
+                int offset=vertices.Count;
+                for(int v=0;v<coordinates.Length;v++) {
+                    var p=coordinates[v];float t=Mathf.InverseLerp(min.z,max.z,p.z);float side=Mathf.InverseLerp(min.x,max.x,p.x);
+                    var position=Vector3.Lerp(Vector3.Lerp(q[0],q[1],side),Vector3.Lerp(q[2],q[3],side),t);
+                    position.y+=isRail?(p.y-min.y)*.98f/(max.y-min.y):p.y-max.y;
+                    vertices.Add(position-baseOrigin);uv.Add(tex.Length==coordinates.Length?tex[v]:Vector2.zero);
+                }
+                for(int i=0;i<sections.Length;i++)foreach(int index in sections[i])triangles[i].Add(offset+index);
+            }
+            var mesh=new Mesh{name="ElfCanopyJoined_"+kind+"_LOD"+levels.Count,indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+            mesh.SetVertices(vertices);mesh.SetUVs(0,uv);mesh.subMeshCount=sections.Length;
+            for(int i=0;i<sections.Length;i++)mesh.SetTriangles(triangles[i],i);
+            mesh.RecalculateNormals();mesh.RecalculateTangents();mesh.RecalculateBounds();save(mesh);
+            var tile=new GameObject(mesh.name);tile.transform.SetParent(bundle.transform,false);
+            tile.AddComponent<MeshFilter>().sharedMesh=mesh;
+            var render=tile.AddComponent<MeshRenderer>();render.sharedMaterials=mats;
+            levels.Add(new LOD(new[]{.22f,.09f,.001f}[levels.Count],new Renderer[]{render}));
+        }
+        var lod=bundle.AddComponent<LODGroup>();lod.SetLODs(levels.ToArray());lod.RecalculateBounds();
+    };
+    warp(deckModel,"Deck",deckQuads,currentDeck,false);
+    warp(railModel,"Rail",railingQuads,currentRail,true);
+
+    // 널판 가장자리의 작은 면취 사이에도 시선이 곧바로 지면까지 빠지지 않게 연속 받침을 댄다.
+    var backing=new Mesh{name="ElfCanopyJoistSkin"};
+    var woodVertices=new List<Vector3>();var woodUv=new List<Vector2>();var woodIndices=new List<int>();
+    foreach(var q in deckQuads) {
+        int p=woodVertices.Count;
+        foreach(var point in q) {
+            woodVertices.Add(point-baseOrigin-Vector3.up*.065f);
+            woodUv.Add(new Vector2(point.x*.5f,point.z*.5f));
+        }
+        woodIndices.AddRange(new[]{p,p+2,p+1,p+1,p+2,p+3});
+    }
+    backing.SetVertices(woodVertices);backing.SetUVs(0,woodUv);backing.SetTriangles(woodIndices,0);
+    backing.RecalculateNormals();backing.RecalculateTangents();backing.RecalculateBounds();save(backing);
+    var substrate=new GameObject("널판 아래 연속 나무 바닥");substrate.transform.SetParent(art.transform,false);
+    substrate.AddComponent<MeshFilter>().sharedMesh=backing;substrate.AddComponent<MeshRenderer>().sharedMaterial=currentDeck[0];
+    Undo.RecordObjects(new UnityEngine.Object[]{oldDeck.gameObject,oldRail.gameObject},"이전 직선 조각 렌더 교체");oldDeck.gameObject.SetActive(false);oldRail.gameObject.SetActive(false);
+    AssetDatabase.SaveAssetIfDirty(master);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);Undo.CollapseUndoOperations(group);
+    return "널판 "+deckQuads.Count+"장과 난간 "+railingQuads.Count+"칸의 연결부를 정리했습니다.";
+} catch { Undo.RevertAllDownToGroup(group); throw; }

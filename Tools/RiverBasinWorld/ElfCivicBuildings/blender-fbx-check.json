@@ -1,0 +1,67 @@
+{
+  "SM_ElfChiefHall": {
+    "meshes": 4,
+    "dimensions_m": [
+      9.8,
+      8.86,
+      7.11
+    ],
+    "triangles": 8736,
+    "floor_top_m": 0.0,
+    "all_uv": true,
+    "all_material_slots_assigned": true,
+    "entrance_ray_hits": []
+  },
+  "SM_ElfCommissionHall": {
+    "meshes": 4,
+    "dimensions_m": [
+      8.7,
+      7.19,
+      5.67
+    ],
+    "triangles": 8400,
+    "floor_top_m": 0.0,
+    "all_uv": true,
+    "all_material_slots_assigned": true,
+    "entrance_ray_hits": []
+  },
+  "SM_ElfItemShop": {
+    "meshes": 4,
+    "dimensions_m": [
+      7.7,
+      6.89,
+      5.429
+    ],
+    "triangles": 12788,
+    "floor_top_m": 0.0,
+    "all_uv": true,
+    "all_material_slots_assigned": true,
+    "entrance_ray_hits": []
+  },
+  "SM_ElfResidence": {
+    "meshes": 4,
+    "dimensions_m": [
+      7.6,
+      6.59,
+      5.879
+    ],
+    "triangles": 8412,
+    "floor_top_m": 0.0,
+    "all_uv": true,
+    "all_material_slots_assigned": true,
+    "entrance_ray_hits": []
+  },
+  "SM_ElfSmithy": {
+    "meshes": 4,
+    "dimensions_m": [
+      8.4,
+      7.19,
+      6.09
+    ],
+    "triangles": 8496,
+    "floor_top_m": 0.0,
+    "all_uv": true,
+    "all_material_slots_assigned": true,
+    "entrance_ray_hits": []
+  }
+}

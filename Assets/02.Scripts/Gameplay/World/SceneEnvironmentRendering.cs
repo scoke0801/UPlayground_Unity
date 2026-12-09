@@ -42,8 +42,13 @@ namespace UPlayGround.Gameplay.World
         /// <summary>낮밤 조명이 선택한 태양과 하늘 원반의 방향을 일치시킨다.</summary>
         public void BindSunLight(Light sun)
         {
+            if (_boundSun != sun)
+            {
+                ReleaseCloudShadowLight();
+                _boundSun = sun;
+                CacheCloudShadowLightData();
+            }
             _sunLight = sun;
-            _boundSun = sun;
             ApplySunDirection();
         }
 
@@ -91,6 +96,7 @@ namespace UPlayGround.Gameplay.World
                 if (_runtimeSky.HasProperty(AtmosphereThicknessId))
                     _runtimeSky.SetFloat(AtmosphereThicknessId, _atmosphereThickness);
                 _boundSun = _sunLight != null ? _sunLight : RenderSettings.sun;
+                CacheCloudShadowLightData();
                 _hasSunParameters = _runtimeSky.HasProperty(SunDirectionId) && _runtimeSky.HasProperty(SunVisibilityId);
                 RenderSettings.skybox = _runtimeSky;
                 ApplySunDirection();
@@ -147,7 +153,10 @@ namespace UPlayGround.Gameplay.World
                 ApplySunDirection();
                 ApplyRegionalSky();
                 ApplyCelestialState();
+                ApplyGroundCloudShadow();
             }
+            else
+                ReleaseCloudShadowLight();
         }
 
         private void ApplySunDirection()
@@ -176,6 +185,7 @@ namespace UPlayGround.Gameplay.World
                 return;
 
             RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
+            RestoreGroundCloudShadow();
             if (_owner == this)
             {
                 RestoreRegionalSky();

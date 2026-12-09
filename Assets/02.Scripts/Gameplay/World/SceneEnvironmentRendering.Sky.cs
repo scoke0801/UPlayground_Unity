@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UPlayGround.Data.World;
 using UPlayGround.Manager;
 using UPlayGround.Gameplay.World.LivingWorld;
@@ -76,6 +77,118 @@ namespace UPlayGround.Gameplay.World
         private static readonly int FormationScaleId = Shader.PropertyToID("_CloudFormationScale");
         private static readonly int EdgeWidthId = Shader.PropertyToID("_CloudEdgeWidth");
         private static readonly int RainCloudId = Shader.PropertyToID("_RainCloudIntensity");
+        private static readonly int CloudVolumeEnabledId = Shader.PropertyToID("_CloudVolumeEnabled");
+        private static readonly int GroundShadowBakeId = Shader.PropertyToID("_GroundCloudShadowBake");
+        private static readonly int GroundShadowOriginId = Shader.PropertyToID("_GroundCloudShadowOrigin");
+        private static readonly int GroundShadowRightId = Shader.PropertyToID("_GroundCloudShadowRight");
+        private static readonly int GroundShadowUpId = Shader.PropertyToID("_GroundCloudShadowUp");
+        private const int CloudShadowResolution = 256;
+        private const float CloudShadowSpan = 8192f;
+        private RenderTexture _cloudShadowTexture;
+        private UniversalAdditionalLightData _cloudShadowLightData;
+        private Vector2 _previousCookieSize, _previousCookieOffset;
+        private int _cloudShadowFrame = -1;
+
+        private void CacheCloudShadowLightData()
+        {
+            _cloudShadowLightData = null;
+            if (_boundSun != null)
+                _boundSun.TryGetComponent(out _cloudShadowLightData);
+        }
+
+        private void ApplyGroundCloudShadow()
+        {
+            if (_cloudShadowFrame == Time.frameCount)
+                return;
+            _cloudShadowFrame = Time.frameCount;
+
+            float strength = _defaultSkyProfile != null ? _defaultSkyProfile.groundCloudShadowStrength : 0;
+            if (strength <= 0 || _boundSun == null || _boundSun.type != LightType.Directional ||
+                _cloudShadowLightData == null || !_runtimeSky.HasProperty(GroundShadowBakeId) ||
+                _runtimeSky.GetFloat(CloudVolumeEnabledId) <= 0.5f)
+            {
+                ReleaseCloudShadowLight();
+                return;
+            }
+
+            Transform sun = _boundSun.transform;
+            float sunlight = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.10f, 0.25f, -sun.forward.y));
+            strength *= sunlight * _runtimeSky.GetFloat(SunVisibilityId);
+            if (strength <= 0 || _runtimeSky.GetFloat(CoverageId) <= 0)
+            {
+                ReleaseCloudShadowLight();
+                return;
+            }
+            if (_boundSun.cookie != null && _boundSun.cookie != _cloudShadowTexture)
+                return;
+
+            if (_cloudShadowTexture == null)
+            {
+                _cloudShadowTexture = new RenderTexture(CloudShadowResolution, CloudShadowResolution, 0,
+                    RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear)
+                {
+                    name = "Ground Cloud Shadow",
+                    hideFlags = HideFlags.HideAndDontSave,
+                    wrapMode = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear
+                };
+            }
+            if (!_cloudShadowTexture.IsCreated() && !_cloudShadowTexture.Create())
+                return;
+
+            // URP의 쿠키 오프셋과 같은 광원 로컬 평면에서 각 픽셀의 세계 좌표를 복원한다.
+            Vector3 center = sun.InverseTransformPoint(_previousObserver);
+            center.z = 0;
+            _runtimeSky.SetVector(GroundShadowOriginId, sun.TransformPoint(center));
+            _runtimeSky.SetVector(GroundShadowRightId, sun.TransformVector(Vector3.right * CloudShadowSpan));
+            _runtimeSky.SetVector(GroundShadowUpId, sun.TransformVector(Vector3.up * CloudShadowSpan));
+            _runtimeSky.SetFloat(GroundShadowBakeId, strength);
+            RenderTexture previous = RenderTexture.active;
+            try
+            {
+                Graphics.Blit(null, _cloudShadowTexture, _runtimeSky, 0);
+            }
+            finally
+            {
+                RenderTexture.active = previous;
+                _runtimeSky.SetFloat(GroundShadowBakeId, 0);
+            }
+
+            if (_boundSun.cookie != _cloudShadowTexture)
+            {
+                _previousCookieSize = _cloudShadowLightData.lightCookieSize;
+                _previousCookieOffset = _cloudShadowLightData.lightCookieOffset;
+                _boundSun.cookie = _cloudShadowTexture;
+            }
+            _cloudShadowLightData.lightCookieSize = Vector2.one * CloudShadowSpan;
+            _cloudShadowLightData.lightCookieOffset = new Vector2(center.x, center.y);
+        }
+
+        private void ReleaseCloudShadowLight()
+        {
+            if (_cloudShadowTexture == null || _boundSun == null || _boundSun.cookie != _cloudShadowTexture)
+                return;
+            _boundSun.cookie = null;
+            if (_cloudShadowLightData == null)
+                return;
+            _cloudShadowLightData.lightCookieSize = _previousCookieSize;
+            _cloudShadowLightData.lightCookieOffset = _previousCookieOffset;
+        }
+
+        private void RestoreGroundCloudShadow()
+        {
+            ReleaseCloudShadowLight();
+            _cloudShadowLightData = null;
+            _cloudShadowFrame = -1;
+            if (_cloudShadowTexture == null)
+                return;
+            _cloudShadowTexture.Release();
+            if (Application.isPlaying)
+                Destroy(_cloudShadowTexture);
+            else
+                DestroyImmediate(_cloudShadowTexture);
+            _cloudShadowTexture = null;
+        }
 
         /// <summary>날씨 보정과 중복 곱하지 않을 지역 조명 배율을 공급한다.</summary>
         public float RegionalLightMultiplier => _hasSkySample ? _skySample.LightMultiplier : 1;

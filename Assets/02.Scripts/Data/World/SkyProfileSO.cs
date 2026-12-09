@@ -32,6 +32,8 @@ namespace UPlayGround.Data.World
         [Min(1)] public float cloudEdgeWidth = 60;
         [Range(0.1f, 4)] public float cloudDensity = 2.4f;
         [Range(0, 1)] public float cloudErosion = 0.6f;
+        [Tooltip("볼륨 구름 아래에서 줄어드는 태양 직사광의 최대 비율. 기본 하늘 프로필에서 설정한다.")]
+        [Range(0, 1)] public float groundCloudShadowStrength = 0.55f;
         [Tooltip("기본 하늘 프로필에서만 사용. 세계 1분을 기준 초로 삼는 구름 운송 배율이며 지역 보간 대상이 아니다. 재입장 시 적용한다.")]
         [Min(0)] public float cloudFlowMultiplier = 3;
         [Tooltip("기본 하늘 프로필에서만 사용. 주 구름 UV 운송 대비 고층 비율. 재입장 시 적용한다.")]

@@ -16,6 +16,22 @@ float2 IntersectCloudSphere(float3 origin, float3 direction, float radius)
     return float2(-projection - root, -projection + root);
 }
 
+float2 GetCloudRayInterval(float3 origin, float3 direction)
+{
+    float radius = max(_PlanetRadius, 1);
+    float inner = radius + _CloudHeight;
+    float outer = inner + max(_CloudDepth, 1);
+    float3 sphereOrigin = origin + float3(0, radius, 0);
+    float2 outerHit = IntersectCloudSphere(sphereOrigin, direction, outer);
+    if (outerHit.y <= 0) return 0;
+    float start = max(0, outerHit.x);
+    float end = min(outerHit.y, max(_CloudMaxDistance, 1));
+    float2 innerHit = IntersectCloudSphere(sphereOrigin, direction, inner);
+    if (length(sphereOrigin) < inner) start = max(start, innerHit.y);
+    else if (innerHit.x > 0) end = min(end, innerHit.x);
+    return float2(start, end);
+}
+
 float SampleCloudVolumeDetailed(float3 position, float2 travelUV, float clock, float lod, out float surfaceDistance)
 {
     surfaceDistance = -2000;
@@ -139,19 +155,13 @@ half3 RenderCloudVolume(float3 view, float3 sun, half3 background, float nightPa
     float angularFootprint = max(length(fwidth(view)), 0.00001);
     float horizonFade = smoothstep(-0.01, 0.025, view.y);
     if (_CloudCoverage <= 0 || horizonFade <= 0) return background;
+    float3 origin = _WorldSpaceCameraPos;
+    float2 ray = GetCloudRayInterval(origin, view);
+    float start = ray.x;
+    float end = ray.y;
+    if (end <= start) return background;
     float radius = max(_PlanetRadius, 1);
     float inner = radius + _CloudHeight;
-    float outer = inner + max(_CloudDepth, 1);
-    float3 origin = _WorldSpaceCameraPos;
-    float3 sphereOrigin = origin + float3(0, radius, 0);
-    float2 outerHit = IntersectCloudSphere(sphereOrigin, view, outer);
-    if (outerHit.y <= 0) return background;
-    float start = max(0, outerHit.x);
-    float end = min(outerHit.y, max(_CloudMaxDistance, 1));
-    float2 innerHit = IntersectCloudSphere(sphereOrigin, view, inner);
-    if (length(sphereOrigin) < inner) start = max(start, innerHit.y);
-    else if (innerHit.x > 0) end = min(end, innerHit.x);
-    if (end <= start) return background;
 
     int steps = (int)clamp(_CloudRaySteps, 16, 128);
     float stride = (end - start) / steps;

@@ -47,6 +47,10 @@ Shader "UPlayGround/Environment/Day Sky"
         _CloudThickness("구름 두께 음영", Range(0, 1)) = 0
         [NoScaleOffset] _CloudVolume("구름 부피 (Perlin R / Worley GBA)", 3D) = "white" {}
         [Toggle] _CloudVolumeEnabled("볼류메트릭 구름", Float) = 0
+        [HideInInspector] _GroundCloudShadowBake("지면 구름 그림자 생성", Float) = 0
+        [HideInInspector] _GroundCloudShadowOrigin("쿠키 중심", Vector) = (0, 0, 0, 0)
+        [HideInInspector] _GroundCloudShadowRight("쿠키 가로축", Vector) = (1, 0, 0, 0)
+        [HideInInspector] _GroundCloudShadowUp("쿠키 세로축", Vector) = (0, 1, 0, 0)
         [NoScaleOffset] _CloudFormation("적운 군락 (거리 R / 분포 G)", 3D) = "black" {}
         [Toggle] _CloudFormationEnabled("수직 적운 군락", Float) = 0
         _CloudFormationScale("구름 군락 반복 크기 (m)", Float) = 24000
@@ -122,6 +126,8 @@ Shader "UPlayGround/Environment/Day Sky"
                 float _CloudMultipleScattering;
                 float _HighCloudAltitude, _HighCloudOpacity, _SunCoronaStrength, _SunCoronaRadius;
                 half4 _RainCloudLightColor, _RainCloudShadowColor, _OvercastSkyColor;
+                float _GroundCloudShadowBake;
+                float4 _GroundCloudShadowOrigin, _GroundCloudShadowRight, _GroundCloudShadowUp;
             CBUFFER_END
 
             float3 HashStars(float3 p)
@@ -197,7 +203,41 @@ Shader "UPlayGround/Environment/Day Sky"
 
             #include "DaySkyCloudVolume.hlsl"
 
-            struct Attributes { float4 positionOS : POSITION; UNITY_VERTEX_INPUT_INSTANCE_ID };
+            float2 GetCloudTravelUV(float clock)
+            {
+                float2 travel = _CloudVelocity.xy * clock + _CloudWindOffset.xy;
+                float motionScale = _CloudMotionScale > 0 ? _CloudMotionScale : max(_CloudScale, 1);
+                return travel * _CloudFlowMultiplier / motionScale;
+            }
+
+            half4 BakeGroundCloudShadow(float2 uv)
+            {
+                float2 centered = uv - 0.5;
+                float edge = 1 - smoothstep(0.40, 0.49, max(abs(centered.x), abs(centered.y)));
+                if (edge <= 0) return 1;
+
+                float3 sun = normalize(_SunDirection.xyz);
+                float3 origin = _GroundCloudShadowOrigin.xyz + centered.x * _GroundCloudShadowRight.xyz
+                    + centered.y * _GroundCloudShadowUp.xyz;
+                // 같은 광선을 구름 아래에서 시작해 투영 평면이 구름층 일부를 잘라내지 않게 한다.
+                origin -= sun * (max(0, origin.y) / max(sun.y, 0.1));
+                float2 ray = GetCloudRayInterval(origin, sun);
+                if (ray.y <= ray.x) return 1;
+
+                float clock = lerp(_Time.y, _CloudClock, _UseCloudClock);
+                float2 travelUV = GetCloudTravelUV(clock);
+                const int steps = 16;
+                float stride = (ray.y - ray.x) / steps;
+                float lod = log2(max(1, stride * 0.2 * 128 / max(_CloudScale, 1)));
+                float density = 0;
+                [loop] for (int i = 0; i < steps; i++)
+                    density += SampleCloudVolume(origin + sun * (ray.x + (i + 0.5) * stride), travelUV, clock, lod);
+                float transmission = exp(-density * stride * GetCloudExtinction());
+                half light = 1 - (1 - transmission) * _GroundCloudShadowBake * edge;
+                return half4(light, light, light, 1);
+            }
+
+            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; UNITY_VERTEX_INPUT_INSTANCE_ID };
             struct Varyings { float4 positionCS : SV_POSITION; float3 directionWS : TEXCOORD0; UNITY_VERTEX_OUTPUT_STEREO };
 
             Varyings Vert(Attributes input)
@@ -207,13 +247,16 @@ Shader "UPlayGround/Environment/Day Sky"
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
                 output.positionCS = TransformObjectToHClip(input.positionOS.xyz);
                 // Skybox 메시의 위치는 카메라 위치를 더하지 않은 시선 방향이다.
-                output.directionWS = TransformObjectToWorldDir(input.positionOS.xyz);
+                output.directionWS = _GroundCloudShadowBake > 0 ? float3(input.uv, 0)
+                    : TransformObjectToWorldDir(input.positionOS.xyz);
                 return output;
             }
 
             half4 Frag(Varyings input) : SV_Target
             {
                 UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+                [branch] if (_GroundCloudShadowBake > 0)
+                    return BakeGroundCloudShadow(input.directionWS.xy);
                 float3 view = normalize(input.directionWS);
                 float height = pow(saturate(view.y), _GradientPower);
                 half3 sky = lerp(_HorizonColor.rgb, _MiddleColor.rgb, smoothstep(0, 0.45, height));
@@ -261,11 +304,9 @@ Shader "UPlayGround/Environment/Day Sky"
                     distanceToLayer = lerp(distanceToLayer, max(0, sphereDistance), _SphericalProjection);
                 }
                 float clock = lerp(_Time.y, _CloudClock, _UseCloudClock);
-                float2 travel = _CloudVelocity.xy * clock + _CloudWindOffset.xy;
                 float2 cloudPosition = _WorldSpaceCameraPos.xz + view.xz * distanceToLayer;
                 float spatialScale = max(_CloudScale, 1);
-                float motionScale = _CloudMotionScale > 0 ? _CloudMotionScale : spatialScale;
-                float2 travelUV = travel * _CloudFlowMultiplier / motionScale;
+                float2 travelUV = GetCloudTravelUV(clock);
                 float2 uv = cloudPosition / spatialScale + travelUV;
                 if (_CloudVolumeEnabled > 0.5)
                 {

@@ -1150,3 +1150,27 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 
 !/Assets/03.Prefabs/Environment/RiverBasinWorld/PF_ReedMarshSurface.prefab
 !/Assets/03.Prefabs/Environment/RiverBasinWorld/PF_ReedMarshSurface.prefab.meta
+
+# 강 유역 외부 크리처의 프로젝트용 프리팹과 액터 데이터 GUID를 보존한다.
+!/Assets/03.Prefabs/Actor/Monster/Monster_FoeCreature.prefab*
+!/Assets/03.Prefabs/Actor/Monster/Monster_DitchDog.prefab*
+!/Assets/03.Prefabs/Actor/Monster/Monster_DitchDogMoss.prefab*
+!/Assets/03.Prefabs/Actor/Monster/Monster_DitchDogAmber.prefab*
+!/Assets/03.Prefabs/Actor/Monster/Monster_SakuraDragon.prefab*
+!/Assets/10.Datas/Actor/DataBase/FoeCreature.asset*
+!/Assets/10.Datas/Actor/DataBase/FoeCreature_Attributes.asset*
+!/Assets/10.Datas/Actor/DataBase/DitchDog.asset*
+!/Assets/10.Datas/Actor/DataBase/DitchDogMoss.asset*
+!/Assets/10.Datas/Actor/DataBase/DitchDogAmber.asset*
+!/Assets/10.Datas/Actor/DataBase/DitchDog_Attributes.asset*
+!/Assets/10.Datas/Actor/DataBase/SakuraDragon.asset*
+!/Assets/10.Datas/Actor/DataBase/SakuraDragon_Attributes.asset*
+!/Assets/10.Datas/Actor/Enemy/FoeCreature.meta
+!/Assets/10.Datas/Actor/Enemy/FoeCreature/
+!/Assets/10.Datas/Actor/Enemy/FoeCreature/**
+!/Assets/10.Datas/Actor/Enemy/DitchDog.meta
+!/Assets/10.Datas/Actor/Enemy/DitchDog/
+!/Assets/10.Datas/Actor/Enemy/DitchDog/**
+!/Assets/10.Datas/Actor/Enemy/SakuraDragon.meta
+!/Assets/10.Datas/Actor/Enemy/SakuraDragon/
+!/Assets/10.Datas/Actor/Enemy/SakuraDragon/**

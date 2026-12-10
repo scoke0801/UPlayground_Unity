@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>무료 3D 에셋 비교 | UPlayground</title>
+  <style>
+    :root { color-scheme: light; --paper: #f7f4ec; --ink: #292820; --muted: #5f5b4e; --line: #d8d1c2; --accent: #37563e; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.7 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; word-break: keep-all; overflow-wrap: anywhere; }
+    main { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
+    header { padding: clamp(34px, 7vw, 90px) 0 32px; border-bottom: 2px solid var(--ink); }
+    h1, h2, p, figure { margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 4rem); letter-spacing: -.06em; line-height: 1.15; }
+    header p { max-width: 72ch; margin-top: 18px; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px; }
+    a { color: var(--accent); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    article { padding: 35px 0 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+    article > header { padding: 0; border: 0; }
+    h2 { font-size: clamp(1.35rem, 3vw, 2rem); letter-spacing: -.035em; line-height: 1.3; }
+    article header p { font-size: .9rem; color: var(--muted); margin-top: 6px; }
+    .comparison { display: grid; grid-template-columns: 1.12fr 1fr; gap: 15px; margin-top: 16px; }
+    figure { min-width: 0; }
+    .photo { display: block; border: 1px solid var(--line); background: #e9e5da; cursor: zoom-in; }
+    img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+    figcaption { padding: 5px 0; font-size: .88rem; color: var(--muted); }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 13px 0 8px; }
+    dt { font-weight: bold; }
+    dd { margin: 0; }
+    .sources, footer { font-size: .88rem; color: var(--muted); }
+    .candidates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 18px; }
+    .candidates.current { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 22px; }
+    .candidates h3 { font-size: 1.05rem; margin: 12px 0 5px; }
+    .candidates p + p { margin-top: 8px; }
+    footer { padding: 26px 0 42px; }
+    @media (max-width: 700px) {
+      main { width: calc(100% - 36px); }
+      .comparison, .candidates, .candidates.current { grid-template-columns: 1fr; }
+      dl { grid-template-columns: 1fr; }
+      dd + dt { margin-top: 5px; }
+    }
+    @media print { main { width: 100%; } article { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>무료 3D 에셋 비교</h1>
+    <p><strong>UPlayground에 먼저 적용해 볼 후보는 Fantasy Props MegaKit Standard입니다.</strong> 중앙 성채의 잡화상과 대장간에 쓸 소품이 무료판에 들어 있습니다. 왼쪽은 Quaternius 공식 무료판 렌더, 오른쪽은 적용 위치나 아트 기준을 보여 주는 기존 Unity 화면입니다. 사진을 누르면 원본 크기로 열립니다.</p>
+    <nav aria-label="비교 후보">
+      <a href="#new-creatures">신규 몬스터·크리처</a>
+      <a href="#props">상점 소품</a>
+      <a href="#nature">식생과 암석</a>
+      <a href="#village">건물 부재</a>
+      <a href="#monsters">몬스터</a>
+      <a href="#creatures">크리처 검토 기록</a>
+    </nav>
+  </header>
+
+  <article id="props">
+    <header>
+      <h2>Fantasy Props MegaKit</h2>
+      <p>무료 94개 · CC0 · 프로젝트 포함</p>
+    </header>
+    <div class="comparison">
+      <figure>
+        <a class="photo" href="fantasypropsmegakit.jpg"><img src="fantasypropsmegakit.jpg" width="1921" height="1081" alt="무료판 물약병, 두루마리, 농산물 상자, 가판, 모루와 숫돌"></a>
+        <figcaption>공식 Standard 사진 · 물약병과 두루마리는 아래쪽 중앙, 모루와 숫돌은 오른쪽 아래</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="../evidence/citadel-shops/CitadelGeneralStore-inside.jpg"><img src="../evidence/citadel-shops/CitadelGeneralStore-inside.jpg" width="1280" height="800" alt="중앙 성채 잡화상 내부의 목재 계산대와 진열 선반"></a>
+        <figcaption>UPlayground · 중앙 성채 잡화상 내부</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>써볼 모델</dt><dd>잡화상에는 물약병과 농산물 상자, 대장간에는 숫돌과 집게, 길드 접수대에는 책과 두루마리.</dd>
+      <dt>품질 판단</dt><dd>병의 실루엣과 숫돌의 돌·목재 구분이 선명하다. 기존 화면에서 비어 보이는 선반에 소량을 놓으면 상점의 용도가 읽힌다. 밝은 목재와 포화된 병색은 기존 조명 아래에서 확인할 필요가 있다.</dd>
+    </dl>
+    <p class="sources"><a href="https://quaternius.com/assets/images/fullres/fantasypropsmegakit/standard.jpg">공식 이미지</a> · <a href="https://quaternius.itch.io/fantasy-props-megakit/purchase">무료 다운로드</a> · <a href="../evidence/citadel-shops/CitadelSmithy-inside.jpg">대장간 현재 화면</a></p>
+  </article>
+
+  <article id="nature">
+    <header>
+      <h2>Stylized Nature MegaKit</h2>
+      <p>무료 68개 · CC0 · 지면 소품 후보</p>
+    </header>
+    <div class="comparison">
+      <figure>
+        <a class="photo" href="stylizednaturemegakit.jpg"><img src="stylizednaturemegakit.jpg" width="1921" height="1081" alt="무료판 수목, 버섯, 작은 꽃, 덤불, 암석과 풀" loading="lazy"></a>
+        <figcaption>공식 Standard 사진 · 버섯과 꽃은 아래쪽 왼편, 덤불과 암석은 오른편</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="../river-basin-giant-grove-evidence/inside-after.jpg"><img src="../river-basin-giant-grove-evidence/inside-after.jpg" alt="RiverBasin4km 세계수 마을 남쪽 거목 숲길 프리뷰" loading="lazy"></a>
+        <figcaption>UPlayground · R1 거목 숲길 프리뷰</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>써볼 모델</dt><dd>숲길 나무 밑의 층층이 난 버섯, 작은 꽃, 낮은 회녹색 바위.</dd>
+      <dt>품질 판단</dt><dd>버섯과 낮은 암석은 길을 가리지 않으면서 뿌리 주변을 채울 수 있다. 단풍과 밝은 연두색 수관은 숲의 원경 색을 크게 바꾸므로 대형 수목은 우선순위가 낮다.</dd>
+    </dl>
+    <p class="sources"><a href="https://quaternius.com/assets/images/fullres/stylizednaturemegakit/standard.jpg">공식 이미지</a> · <a href="https://quaternius.itch.io/stylized-nature-megakit/purchase">무료 다운로드</a> · <a href="../river-basin-giant-grove.md">거목 숲길 기록</a></p>
+  </article>
+
+  <article id="village">
+    <header>
+      <h2>Medieval Village MegaKit</h2>
+      <p>무료 176개 · CC0 · 프로젝트 포함</p>
+    </header>
+    <div class="comparison">
+      <figure>
+        <a class="photo" href="medievalvillagemegakit.jpg"><img src="medievalvillagemegakit.jpg" width="1921" height="1081" alt="무료판 기와지붕, 목골 벽, 창문, 난간, 목조 계단과 석조 계단" loading="lazy"></a>
+        <figcaption>공식 Standard 사진 · 석조 계단은 아래쪽 왼편, 목조 계단과 난간은 오른편</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="../evidence/mill-hamlet/approach.jpg"><img src="../evidence/mill-hamlet/approach.jpg" alt="RiverBasin4km 방앗간 마을의 회벽과 붉은 기와 건물" loading="lazy"></a>
+        <figcaption>UPlayground · 남서 호숫가 방앗간 마을 진입부</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>써볼 모델</dt><dd>외곽 창고용 목조 계단, 낮은 난간과 창틀.</dd>
+      <dt>품질 판단</dt><dd>방앗간 마을의 회벽·목골과 맞닿는 부분이 있다. 서양식 박공지붕과 아치형 창을 크게 쓰면 중앙 성채의 지붕선과 차이가 커진다. 작은 부재부터 보는 편이 합리적이다.</dd>
+    </dl>
+    <p class="sources"><a href="https://quaternius.com/assets/images/fullres/medievalvillagemegakit/standard.jpg">공식 이미지</a> · <a href="https://quaternius.itch.io/medieval-village-megakit/purchase">무료 다운로드</a> · <a href="../river-basin-world.md">방앗간 마을 기록</a></p>
+  </article>
+
+  <article id="monsters">
+    <header>
+      <h2>Bestiary – Dungeon Monsters Kit</h2>
+      <p>무료 2종 · 종마다 3색 · <a href="https://quaternius.com/license.html">QAL</a> · 프로젝트 포함</p>
+    </header>
+    <div class="comparison">
+      <figure>
+        <a class="photo" href="bestiarydungeonmonsterskit.jpg"><img src="bestiarydungeonmonsterskit.jpg" width="1921" height="1081" alt="무료판 몬스터 Imp와 Puglin, 각각 적색과 녹색과 청색 변형" loading="lazy"></a>
+        <figcaption>공식 Standard 사진 · 위 Imp, 아래 Puglin</figcaption>
+      </figure>
+      <figure>
+        <a class="photo" href="../evidence/slime/gel-quarter.png"><img src="../evidence/slime/gel-quarter.png" alt="UPlayground 강변 슬라임의 젤 재질과 눈 표현을 보여 주는 프리뷰" loading="lazy"></a>
+        <figcaption>UPlayground · 강변 슬라임의 재질과 표정 기준</figcaption>
+      </figure>
+    </div>
+    <dl>
+      <dt>무료 모델</dt><dd>뿔과 곤봉이 눈에 띄는 Imp, 넓은 귀와 돼지코로 구분되는 Puglin. 전용 애니메이션은 별도다.</dd>
+      <dt>품질 판단</dt><dd>두 종의 실루엣은 뚜렷하다. 실제 몬스터로 배치하기 전에 공격 예고 자세와 움직일 때의 곤봉·나뭇가지 그립을 검수할 필요가 있다.</dd>
+    </dl>
+    <p class="sources"><a href="https://quaternius.com/assets/images/fullres/bestiarydungeonmonsterskit/standard.jpg">공식 이미지</a> · <a href="https://quaternius.itch.io/bestiary-dungeon-monsters-kit/purchase">무료 다운로드</a> · <a href="../goblin-art.md">기존 고블린 검수 기록</a></p>
+  </article>
+
+  <article id="new-creatures">
+    <header>
+      <h2>신규 몬스터·크리처</h2>
+      <p>미궁 수호자에는 Foe Creature, 물가의 비인간형에는 Ditch Dog가 우선 후보다. 공개 프리뷰와 제작사 사양을 기준으로 비교했다.</p>
+    </header>
+    <div class="candidates current">
+      <section>
+        <a class="photo" href="foe-creature.jpg"><img src="foe-creature.jpg" width="1200" height="630" alt="크게 벌어진 어깨와 발광하는 금속 가면이 보이는 Foe Creature" loading="lazy"></a>
+        <h3>Foe Creature</h3>
+        <p><strong>원형 미궁탑 수호자.</strong> 한가운데 빛나는 가면과 넓은 어깨가 어두운 석조 공간에서도 읽힌다. 금속과 털의 질감이 구분되며, 금속 장식의 광택은 미궁의 청동 장식에 맞춰 볼 수 있다.</p>
+        <p>휴머노이드 리그, 7,310 tris, 2K PBR. Unity 6.3 URP 표기. 대기·달리기·공격 3개가 있어 피격과 사망은 별도 준비가 필요하다.</p>
+        <p class="sources">Nomadic UV · 무료 · Unity Asset Store 표준 EULA · <a href="https://assetstore.unity.com/packages/3d/characters/creatures/foe-creature-355108">제작자 사진·영상</a></p>
+      </section>
+      <section>
+        <a class="photo" href="ditch-dog.jpg"><img src="ditch-dog.jpg" width="1920" height="1080" alt="넓은 입과 여러 눈, 옆으로 퍼진 아가미가 있는 Ditch Dog" loading="lazy"></a>
+        <h3>Ditch Dog</h3>
+        <p><strong>갈대물 늪의 물가 포식자.</strong> 낮은 몸과 커다란 턱, 양옆 아가미가 슬라임·달팽이와 다른 비인간형 실루엣을 만든다. 공개 렌더처럼 어두운 색을 쓰면 갈대 그림자에서 머리가 묻힐 수 있다.</p>
+        <p>28,300 tris, Blender Rigify 리그. Unity에서 일반·전투 대기, 위협, 잠행 보행, 기절 모션 5개를 확인했다. 공격과 사망 모션은 별도다.</p>
+        <p class="sources">HighPolyDensity · 무료 · CC BY · <a href="https://sketchfab.com/3d-models/ditch-dog-rigged-and-animated-d3507ae804604930b1b8534d2ac1c0da">3D 뷰어와 원본</a></p>
+      </section>
+      <section>
+        <a class="photo" href="sakura-dragon.jpg"><img src="sakura-dragon.jpg" width="1280" height="720" alt="흰 비늘과 연분홍 날개, 검붉은 뿔이 보이는 Sakura Dragon" loading="lazy"></a>
+        <h3>Sakura Dragon</h3>
+        <p><strong>세계수 권역의 비행 보스 또는 희귀 조우.</strong> 흰 비늘과 연분홍 날개가 보유 드래곤과 구분되는 주제다. 공개 시연의 분위기에는 꽃잎·분홍 안개 효과도 기여한다.</p>
+        <p>53,616 tris, LOD 4단계, FBX 제공. 제작사 기준 모션 17개에 이륙·체공·비행·착지와 공격·피격·사망이 있다. Unreal Niagara 효과는 Unity에서 별도 제작이 필요하다.</p>
+        <p class="sources">DZTFIX KATSU · 무료 · Fab Standard · <a href="https://www.fab.com/listings/4af98b46-6e54-4d22-93dc-0404cc4dc2d2">제작자 사양과 영상</a></p>
+      </section>
+      <section>
+        <a class="photo" href="rotten-demon.png"><img src="rotten-demon.png" width="1920" height="1080" alt="굵은 뿔과 피부 질감이 보이는 Rotten Demon의 상반신" loading="lazy"></a>
+        <h3>Rotten Demon</h3>
+        <p><strong>어두운 던전의 단일 중간 보스.</strong> 두꺼운 몸과 뿔이 멀리서 읽히고 얼굴에 표정 제어가 있다. 사실적인 피부와 반점이 두드러져 현재 툰 조명에 맞추는 작업이 필요할 수 있다.</p>
+        <p>87,178 tris, 재질 8개, 4K 텍스처, Unity 6.3 URP 확인 표기. FBX와 Blender 컨트롤 리그를 제공하며 완성 전투 모션은 제작자 목록에 없다.</p>
+        <p class="sources">Leonardo Alpire Villarroel · 무료 · CC BY 4.0 · <a href="https://leonardo-alpire.itch.io/rotten-demon">제작자 사진과 Unity용 파일</a></p>
+      </section>
+      <section>
+        <a class="photo" href="crabulb.jpg"><img src="crabulb.jpg" width="1920" height="1080" alt="발광 전구와 게의 집게발이 결합된 Crabulb" loading="lazy"></a>
+        <h3>Crabulb</h3>
+        <p><strong>변형을 전제로 한 희귀 생물.</strong> 다리와 투명 발광부가 선명하다. 그대로 쓰면 현대식 전구의 나사산이 눈에 띈다. 몸체를 등롱이나 발광 광물처럼 바꿀 수 있는 경우 물길의 소형 생물에 어울린다.</p>
+        <p>18,500 tris, 리그와 베이크된 걷기·대기 포함. 현재 제공 동작 범위는 비전투 배치에 더 맞는다.</p>
+        <p class="sources">uosew · 무료 · CC BY · <a href="https://sketchfab.com/3d-models/crabulb-rigged-eccf00581ba04a68a98a7fd52424c1a8">3D 뷰어와 원본</a></p>
+      </section>
+    </div>
+    <p class="sources" style="margin-top:16px">신규 이미지는 제작사 프리뷰입니다. Foe Creature·Ditch Dog·Sakura Dragon·Rotten Demon을 프로젝트에 추가했습니다. <a href="../quaternius-asset-survey.md#선택한-외부-크리처-반입">반입 상태와 카툰풍 텍스처 검토</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.ko">CC 저작자표시 안내</a> · <a href="https://www.fab.com/eula">Fab 사용 조건</a></p>
+  </article>
+
+  <article id="creatures">
+    <header>
+      <h2>몬스터·크리처 검토 기록</h2>
+      <p>Fantasy Monster 01, Bat, Mushroom King은 사용자 결정으로 채택 후보에서 제외했습니다.</p>
+    </header>
+    <div class="candidates">
+      <section>
+        <a class="photo" href="pixeliusvita-monster-01.jpg"><img src="pixeliusvita-monster-01.jpg" alt="Fantasy Monster 01의 더듬이와 발광 눈이 있는 곤충형 크리처" loading="lazy"></a>
+        <h3>Fantasy Monster 01 (Rework)</h3>
+        <p><strong>채택 제외.</strong> 갈대물 늪이나 석조 미궁의 곤충형 적으로 검토했다. 무료판에는 FBX·프리팹과 11개 동작이 있다.</p>
+        <p class="sources">사진은 스토어 대표 이미지이며 색상별 무료 제공 범위는 미확인. <a href="https://assetstore.unity.com/packages/3d/characters/creatures/free-fantasy-monster-01-rework-game-ready-rig-animation-pixelius-322588">PixeliusVita · 무료 · Asset Store EULA</a></p>
+      </section>
+      <section>
+        <a class="photo" href="ultimate-monsters.jpg"><img src="ultimate-monsters.jpg" alt="Quaternius의 50종 몬스터 중 박쥐와 버섯형을 포함한 컬렉션" loading="lazy"></a>
+        <h3>Ultimate Monsters · Bat / Mushroom King</h3>
+        <p><strong>두 모델 모두 채택 제외.</strong> 박쥐는 시작 땅굴의 비행형, 버섯형은 숲의 정령으로 검토했다.</p>
+        <p class="sources"><a href="https://quaternius.com/packs/ultimatemonsters.html">Quaternius · 무료 · CC0</a> · <a href="https://poly.pizza/bundle/Ultimate-Monsters-Bundle-5oyGWAmOB6">모델별 3D 보기</a></p>
+      </section>
+      <section>
+        <a class="photo" href="fantasy-creatures.png"><img src="fantasy-creatures.png" alt="Fantasy Creatures 팩의 히드라, 지네, 거미, 비룡과 야생 동물" loading="lazy"></a>
+        <h3>Fantasy Creatures · 지네 / 히드라</h3>
+        <p><strong>동작 참고.</strong> 채석장 지네의 굴파기와 늪 보스 후보 히드라의 여러 목은 기존 자산과 다른 실루엣을 준다. 제작자가 AI 생성 프로토타입으로 설명한 팩이므로 다리 접지와 관절 변형을 우선 검수할 후보다.</p>
+        <p class="sources"><a href="https://algumacoisaqq.itch.io/fantasy-creatures-wolf-giant-rat-spider-wasp-centipede">algumacoisaqq · 무료 · CC0</a></p>
+      </section>
+    </div>
+  </article>
+
+  <footer>무료 제공 여부와 구성은 2026-12-09에 확인한 제작사 자료 기준입니다. Quaternius 항목 오른쪽은 기존 Unity 캡처입니다. <a href="../quaternius-asset-survey.md">폴더 위치와 임포트 검증 기록</a></footer>
+</main>
+</body>
+</html>

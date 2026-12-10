@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: SakuraDragon_Motions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 0}
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 11400000, guid: eacef120faf45174ca45ce9090e35196, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: SakuraDragon.Basic.01
+      Value: {fileID: 11400000, guid: 495a8bc1c296f2e4f8d76782d19a54d9, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 26d33b4370fd2ae4cbe092c14c36afc3, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 19c6384dda9b41b449ecc3890e207d7b, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: cc95db1ca448a9242ad786f6b5e2bbb9, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: cc95db1ca448a9242ad786f6b5e2bbb9, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: fb0b9588c3d14e44da12649d35d917ec, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.B
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.L
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.R
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Knockback
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Stun
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}

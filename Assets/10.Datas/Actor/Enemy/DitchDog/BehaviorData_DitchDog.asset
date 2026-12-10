@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8546f50c0b6b6f41abb3f54dc0eda7c, type: 3}
+  m_Name: BehaviorData_DitchDog
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Enemy.EnemyBehaviorSO
+  behaviorTree: {fileID: 11400000, guid: 3f1a5194dacde2445b80b21e35c6e063, type: 2}
+  engagementMotion: {fileID: 0}
+  combatIdleMotion: {fileID: 0}
+  aiRole: 0
+  intentWeights: {fileID: 0}
+  combatStrategy: {fileID: 0}
+  combatMovement:
+    territoryRadius: 18
+    boundaryMargin: 3
+    returnArrivalDistance: 1.25
+    returnRepathInterval: 0.5
+    dodgeCooldown: 2.4
+    maxConsecutiveDodges: 1
+    dodgeChainResetDuration: 4
+    dodgeRecoveryDuration: 0.65
+    dodgeInvincibilityDuration: 0.18
+    dodgeMovementDuration: 0.32
+    dodgeSpeedRatio: 1.55
+    dodgeThreatDistance: 4.5
+    dodgeGroundProbeDepth: 1.5
+    collisionClearance: 0.05
+    movementObstacleMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+  rearAngle: 120
+  guardBrokenMemoryDuration: 2
+  playerLowHealthThreshold: 0.3
+  optimalCombatDistance: 1.3
+  minCombatDistance: 0.46799996
+  maintainDistance: 1
+  chaseStopDistance: 1.05
+  personalSpaceDistance: 0.52
+  continueAttackChance: 0
+  guardChance: 0
+  retreatChance: 0.2
+  chaseSpeedMultiplier: 1.2
+  circleDuration: 2.5
+  guardDuration: 1.5
+  retreatDistance: 3
+  actionDelayMin: 1.43
+  actionDelayMax: 2.2
+  missActionDelayPenaltyMin: 0.6
+  missActionDelayPenaltyMax: 1.2
+  comboPressureDelayMin: 0.12
+  comboPressureDelayMax: 0.38
+  levelTendency: {fileID: 0}
+  breatherDurationOverride: -1
+  faceTargetWhileIdle: 1
+  idleFaceTargetSharpness: 6
+  enablePatrol: 1
+  patrolRadius: 2
+  patrolWaitTime: 3
+  phases: []

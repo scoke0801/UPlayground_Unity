@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4268370117025025088
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 636530629515996942, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: _actorId
+      value: DitchDogAmber
+      objectReference: {fileID: 0}
+    - target: {fileID: 636530629515996942, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: _definition
+      value: 
+      objectReference: {fileID: 11400000, guid: 0dd611be83dbc0343937f090abddf33d, type: 2}
+    - target: {fileID: 2050766500336012741, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b5aeaeabb05987e459db5869c97c28de, type: 2}
+    - target: {fileID: 2050766500336012741, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 970f23fd3cd71364a891c9c82375cac3, type: 2}
+    - target: {fileID: 2050766500336012741, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: 'm_Materials.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 44e8b2373c235aa4eb8c5e7b1cd6e27c, type: 2}
+    - target: {fileID: 2050766500336012741, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: 'm_Materials.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2100000, guid: fb8f1fd7e981796439d7076866d76b7d, type: 2}
+    - target: {fileID: 2050766500336012741, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: 'm_Materials.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 6b48468a7cb26224abfa4cc96fe8cd78, type: 2}
+    - target: {fileID: 2050766500336012741, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: 'm_Materials.Array.data[5]'
+      value: 
+      objectReference: {fileID: 2100000, guid: ac84ca4372fb23a4bbeb149ab100bc76, type: 2}
+    - target: {fileID: 6728596145306338514, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_Name
+      value: Monster_DitchDogAmber
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8917560575581541034, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 255d199049fdf2143ad71e719aa4ea69, type: 3}

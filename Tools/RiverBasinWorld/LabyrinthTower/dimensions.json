@@ -1,0 +1,14 @@
+{
+  "horizontal_m": 1304.47,
+  "rise_m": 183.0,
+  "maximum_centerline_grade_deg": 17.26,
+  "clear_route_width_m": 6.78,
+  "gate_deck_clear_width_m": 8.28,
+  "parapet_height_m": 1.2,
+  "minimum_sampled_headroom_m": 6.5,
+  "samples": 10218,
+  "failed_samples": 0,
+  "failures": [],
+  "mesh_objects": 159,
+  "triangles": 36988
+}

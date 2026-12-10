@@ -1,0 +1,26 @@
+{
+  "samples": 10218,
+  "failed": 0,
+  "sample_failures": [],
+  "branch_samples": 36,
+  "branch_failed": 0,
+  "headroom_m": 6.124971389770508,
+  "summit_to_transit_visible": true,
+  "summit_sight_clear_m": 108.8897869522879,
+  "triangle_count": 182708,
+  "uv_meshes": 53,
+  "packed_texture": true,
+  "sight_origin": [
+    -3.8627121448516846,
+    11.888206481933594,
+    184.9199981689453
+  ],
+  "sight_target": [
+    -16.226411819458008,
+    -13.983785629272461,
+    79.8735122680664
+  ],
+  "sight_deck_extension_m": 9.5,
+  "summit_approach_samples": 75,
+  "summit_approach_failed": 0
+}

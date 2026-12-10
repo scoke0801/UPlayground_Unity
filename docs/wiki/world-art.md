@@ -1,5 +1,13 @@
 # 월드와 아트
 
+**외부 크리처 반입과 Rotten Demon 텍스처 검토.** Rotten Demon·Foe Creature·Ditch Dog·Sakura Dragon을 ExternalAssets에 반입했다. Foe Creature는 Unity MCP로 Asset Store 다운로드와 임포트를 수행했다. 후속 세 모델의 재질 참조와 모션 3·5·17개를 각각 확인했다. Rotten Demon은 원본 UV를 유지한 피부 BaseColor 변형이 가능하며 실제 카툰풍 적용과 네 모델의 TPS 검수는 미수행이다. [반입 상태와 검토 근거](../work-status/quaternius-asset-survey.md#선택한-외부-크리처-반입)
+
+**외부 사이트 무료 크리처 조사.** Unity Asset Store·Sketchfab·itch.io·Fab의 무료 모델 5개를 사진으로 비교했다. 원형 미궁탑 수호자에 Foe Creature, 갈대물 늪 포식자에 Ditch Dog를 우선 검토한다. Unity 적용은 미수행이다. [신규 후보 사진 비교](../work-status/quaternius-free/index.html#new-creatures) · [구성과 제약](../work-status/quaternius-asset-survey.md#외부-사이트-무료-몬스터크리처-추가-조사)
+
+**RiverBasin4km 원형 미궁탑.** 사용자 선택으로 중앙 성채 북쪽 B 부지 (2220, 94.3, 2605)를 확정했다. 정문은 설산 접근로와 이어지는 남동쪽을 향한다. 동심원 미궁에서 중정의 다리와 계단을 타고 오르는 석탑의 제작·배치 설계를 작성했다. Blender에서 석회암 아케이드와 수위 관측소의 탐험 샛길 세 곳, 정상 조망틀을 제작했다. [관측소 외관](../../Tools/RiverBasinWorld/LabyrinthTower/ArtPass/High_water_observatory.jpg) RiverBasin4km 씬 B 부지에 배치하고 정문과 53개 충돌 메시를 확인했다. TPS 왕복은 사용자 테스트 대기다. [Unity 배치 화면](../work-status/river-basin-labyrinth-tower-evidence/unity-approach-after.jpg) [블록아웃 조감](../../Tools/RiverBasinWorld/LabyrinthTower/Elevation.png) [제작 설계와 Astra 브리프](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_LABYRINTH_TOWER_DESIGN.md) · [실측·위치 지도·ImageGen 시안](../work-status/river-basin-labyrinth-tower.md)
+
+**Quaternius 무료 에셋 포함.** Bestiary·Medieval Village·Fantasy Props Standard를 `Assets/ExternalAssets/`의 Character·Environment·Prop에 각각 추가했다. Unity 6에서 원본 FBX 272개를 모두 읽었다. Village의 덩굴과 울타리 8개는 색상 텍스처 연결을 확인해야 하며, 씬 배치·TPS 검수는 미수행이다. 추가로 제안한 Fantasy Monster 01, Bat, Mushroom King은 사용자 결정으로 채택 후보에서 제외했다. [임포트와 조사 기록](../work-status/quaternius-asset-survey.md) · [무료 모델 사진 비교](../work-status/quaternius-free/index.html)
+
 **몬스터 툰 셰이딩과 사망 디졸브.** 몬스터 프리팹에 lilToon과 CharacterToon이 혼재한다. 기존 사망 디졸브는 렌더러에 임시 머터리얼을 할당하며, 불투명 lilToon은 기존 셰이더에서 디졸브 파라미터만으로 처리할 수 없다. [Unity 조회 결과와 셰이더 제약](../work-status/non-humanoid-toon-migration.md#몬스터-머터리얼과-사망-디졸브-조회)
 
 몬스터 사망 디졸브를 Plant V1과 일반 골렘에 시범 적용했다. 머터리얼 슬롯을 유지하며 Unity 프리뷰에서 디졸브 직전과 진행도 0의 픽셀이 일치했다. 실제 처치 화면과 군집 렌더링 비용은 확인 대기다. [시범 적용 범위와 검증](../work-status/non-humanoid-toon-migration.md#plant-v1일반-골렘-시범-적용)
@@ -27,6 +35,8 @@
 **RiverBasin4km R1 숲길 지면 조형.** 세계수 마을 목교 남쪽의 Terrain 높이맵을 바꿔 길 양쪽에 둔덕과 낮은 골을 만들었다. 길은 완만히 올랐다 내려가며, 도로 표면과 기존 수목이 새 지면에 맞춰진다. 4km 기본 프리뷰에서 확인할 수 있다. [작업 상태와 전후 화면](../work-status/river-basin-r1-relief.md)
 
 **RiverBasin4km 거목 숲길 프리뷰.** R1 세계수 마을 남쪽의 기존 숲길에 44~61m 거목 일곱 그루, 노출 뿌리와 낮은 이끼 암반, 수관 아래에 머무는 안개를 배치했다. 별도 씬을 4km 프리뷰와 함께 열어 검토할 수 있다. 저장본에서 길 폭 6m의 2,197개 표본을 확인했고 새 배치와 겹친 표본은 없었다. [설계와 검증 화면](../work-status/river-basin-giant-grove.md)
+
+River Basin 4km 중앙 성채를 서쪽 200m, 원형 미궁탑을 서쪽 60m 옮겼다. 건물·지형·성문 도로 연결·미니맵을 새 위치에 맞췄고 저장 씬 탑뷰로 확인했다. NavMesh와 실제 TPS 통행은 사용자 테스트 대기다. [이동 범위와 위험](../work-status/river-basin-world.md#중앙-성채-서쪽-200m-이동)
 
 River Basin 4km 중앙 성채에서 길드 정문을 가리던 찻집과 곡물창고를 서쪽 순환로 쪽으로 옮겼다. 저장 씬에서 정문 시야와 경사판 충돌을 확인했다. 실제 TPS 이동은 사용자 테스트 대기다. [길드 앞마당 재배치와 검증](../work-status/river-basin-world.md#중앙-성채-길드-앞마당-재배치)
 
@@ -539,3 +549,13 @@ RiverBasin4km의 판정 해상도를 4K Game View로 변경했다. Editor Play�
 **RiverBasin4km 길가 쉼터 조명.** 도로 접근 시 화덕 주변의 강한 노란 빛을 줄였다. 저장된 씬의 낮·밤 카메라에서 불꽃과 길손이 보이는 것을 확인했다. [전후 화면과 검증](../work-status/river-basin-onboarding-flow.md#잔여-작업-7--최종-검증-상태)
 
 도토리 방패 고블린 전사는 사용자 요청으로 폐기했다. [폐기 기록](../work-status/goblin-art.md#도토리-방패-고블린-전사)
+
+**RiverBasin4km 외부 크리처.** 미궁탑 북서쪽에 가면 파수꾼, 갈대물 늪 둔치에 중립 갈대도롱뇽을 배치했다. 벚꽃 용은 사용자 결정으로 폐기해 배치와 스폰 등록에서 제거했다. [좌표와 액터 검증](../work-status/quaternius-asset-survey.md#riverbasin4km-액터-배치)
+
+**외부 크리처 모션과 재질.** 가면 파수꾼은 무릎과 전완을 거쳐 몸통이 지면에 닿도록 Astra와 Blender MCP로 사망 클립을 다듬었다. 갈대도롱뇽의 여섯 재질 슬롯에 `CharacterToon`을 적용했다. [사망 모션 영상](../work-status/evidence/external-creature-motions/foe-creature-death-polish.mp4) · [툰 셰이딩 비교](../work-status/evidence/external-creature-motions/ditch-dog-toon-comparison.jpg) · [검증 기록](../work-status/quaternius-asset-survey.md#크리처-후속-수정)
+
+**갈대도롱뇽 원본색 복구.** 사용자 프리팹 화면에서 색이 탁해진 부분을 확인했다. Astra와 다시 검토해 여섯 슬롯의 기본색을 복구하고 약한 조명에서도 눈·치열과 막의 색이 구분되도록 재질을 조정했다. [원본·이전·현재 비교](../work-status/evidence/external-creature-motions/ditch-dog-color-restoration.jpg) · [작업 기록](../work-status/quaternius-asset-survey.md#ditch-dog-원본색-복구)
+
+**갈대도롱뇽 색 변종.** 원본 갈대색에 청록 이끼도롱뇽과 호박빛 호박도롱뇽을 추가했다. 두 변종은 독립 액터 ID를 갖고 갈대도롱뇽의 모델·리그·모션을 공유한다. [Unity 비교 화면](../work-status/evidence/external-creature-motions/ditch-dog-three-variants.jpg) · [액터와 검증 기록](../work-status/quaternius-asset-survey.md#갈대도롱뇽-색-변종-3종)
+
+**갈대도롱뇽 변종 표면.** ImageGen으로 만든 이끼와 보석 패치를 이끼도롱뇽의 등·어깨와 호박도롱뇽의 등·이마에 구웠다. 노멀을 두 변종에 연결하고 보석 면의 반사를 별도로 조정했다. [Unity 적용 화면](../work-status/evidence/external-creature-motions/ditch-dog-imagegen-surfaces.jpg) · [원본과 검증 기록](../work-status/quaternius-asset-survey.md#이끼보석-표면-텍스처)

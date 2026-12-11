@@ -35,7 +35,7 @@ Unity의 RiverBasin4km 씬에서 본채 10.4×8m 외곽을 표시하고 네 모�
 | 건물 | 점원과 접근 | Unity 눈높이 화면 |
 | --- | --- | --- |
 | 잡화상점 | 기존 보급상 하루와 보유 상점 목록을 재사용했다. 차양 아래 진열 옆에서 들어와 계산대로 접근한다. | [도로](evidence/citadel-shops/CitadelGeneralStore-street.jpg) · [실내](evidence/citadel-shops/CitadelGeneralStore-inside.jpg) |
-| 무기상점 | 기존 상인 외형 Merchant_02를 카운터 뒤에 배치했다. 대표검 진열창에서 벽면 진열로 돌아갈 수 있다. | [도로](evidence/citadel-shops/CitadelWeaponShop-street.jpg) · [실내](evidence/citadel-shops/CitadelWeaponShop-inside.jpg) |
+| 무기상점 | 기존 상인 외형 Merchant_02를 카운터 뒤에 배치했다. 전면 진열창에 대표검 한 자루를 두고, 뒷벽의 반복 검 여섯 자루를 Blink 무기 모델 네 점으로 교체했다. 왼쪽에는 활과 장창, 오른쪽에는 원형 방패와 양날도끼를 걸었다. 밝은 천 배경과 진열용 URP 재질을 적용했다. RiverBasin4km 실행 중 정면과 실내에서 네 실루엣과 방패 앞면을 확인했다. 조작·미술 인수는 사용자 테스트 대기다. [교체 전](evidence/citadel-shops/weapon-display-before.jpg) · [교체 후](evidence/citadel-shops/weapon-display-after.jpg) · [벽면 상세](evidence/citadel-shops/weapon-display-interior.jpg) | [도로](evidence/citadel-shops/CitadelWeaponShop-street.jpg) · [실내](evidence/citadel-shops/CitadelWeaponShop-inside.jpg) |
 | 대장간 | 기존 일꾼 외형 Worker_03을 수리 접수대에 배치했다. 손님은 오른쪽에서 접수하고 왼쪽의 화덕·모루·냉각수통을 볼 수 있다. | [도로](evidence/citadel-shops/CitadelSmithy-street.jpg) · [실내](evidence/citadel-shops/CitadelSmithy-inside.jpg) |
 
 잡화와 대장간 점원이 재고에 닿지 못하던 초기 경로를 수정했다. 카운터를 0.65m 앞으로 옮기고 선반을 옆으로 물린 뒤 세 프리팹의 입구→손님→회유→재고→점원→재고→손님→입구 21구간이 모두 연결됐다. Unity 근접 화면에서 보인 도리 위 틈은 [공용 목재 반자](../../Assets/08.Models/Environment/CitadelShops/CitadelShopCeiling.fbx)로 막았다.

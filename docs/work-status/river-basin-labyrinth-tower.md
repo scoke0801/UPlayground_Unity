@@ -4,9 +4,11 @@
 
 [제작 설계와 Astra 브리프](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_LABYRINTH_TOWER_DESIGN.md) · [후보지 지도](river-basin-labyrinth-tower-evidence/site-map.jpg) · [ImageGen 외관과 단면](river-basin-labyrinth-tower-evidence/concept.png) · [조사 대상 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)
 
-## 서쪽 60m 이동 (2026-12-09)
+## 현재 위치와 탑 마을 (2026-12-10)
 
-사용자 요청으로 `WB_LabyrinthTower_Observatory`를 (2220, 95, 2605)에서 **(2160, 95, 2605)** 로 서쪽 60m 옮기고 씬을 저장했다. 200m 이동은 강 수면(Water_3_5, x 1878~2048)과 겹쳐 60m로 제한했다. 도착 지점 반경 100m의 Terrain 수목은 0그루이고, 반경 70m 지면 평균 높이는 90.2→90.1로 같아 Y는 유지했다. 중심부 지면은 약 4m 낮아져 기단 하단 −13m로 접지한다. 아래 정문 좌표와 접근로 수치는 이동 전 기준이다. 렌더 탑뷰 캡처가 이전 위치로 보여 Scene 뷰 확인 대기, 정문 접근로 합류와 TPS 확인은 사용자 테스트 대기다.
+사용자 지정에 따라 `WB_LabyrinthTower_Observatory`를 **(2148, 99.2, 2281)** 로 옮겼다. 직전 위치 (2120, 102.7, 2417)에서 화살표 방향(남남동)으로 약 140m 옮긴 것이다. 회전 135°는 유지했다. 원래 B 부지의 지형을 +4.2m로 복사했다(반경 95m 완전 복사, 150m까지 완충). 직전 부지는 탑 작업 전 지형으로 되돌렸다. 정문 문턱 지면은 피벗 대비 −0.28m로 설계값(−0.26m)과 같다. 아래 B 부지 수치는 원래 위치 기준이다.
+
+정문 앞에 탑 마을을 배치했다. [마을 배치와 검증](river-basin-world.md#원형-미궁탑-마을)
 
 ## Unity B 부지 배치
 

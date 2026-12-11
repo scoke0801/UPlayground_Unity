@@ -68,6 +68,11 @@ MonoBehaviour:
     mode: 0
     coversInterior: 1
     note: "중성 대장간 반개방 작업장"
+  - namePattern: TV_House_
+    isPrefix: 1
+    mode: 0
+    coversInterior: 1
+    note: "탑 마을 모듈형 집. 몸체 상자와 지붕 메시 충돌로 지붕을 제공한다."
   - namePattern: CitadelGuildHall
     isPrefix: 0
     mode: 0

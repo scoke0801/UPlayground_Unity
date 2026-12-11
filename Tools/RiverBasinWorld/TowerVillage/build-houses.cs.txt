@@ -1,0 +1,65 @@
+// RiverBasin4km 탑 마을 건물 프리팹 조립기. Unity MCP execute_code(codedom) 입력이다.
+// Quaternius Medieval Village MegaKit 모듈(2m 격자, 층고 3.12m)을 조립해 TV_House_* 프리팹을 덮어쓴다.
+// 모듈 FBX 루트에는 (270,0,0) 회전과 100 배율이 있으므로 yaw * 원래 회전으로 합성한다.
+// 벽 모듈의 바깥면은 로컬 +Z다. 지붕 Roof_RoundTiles_WxD는 용마루가 Z축이고 박공은 ±Z 끝에 놓는다.
+string kit = "Assets/ExternalAssets/Environment/Quaternius Medieval Village MegaKit/FBX/";
+string outDir = "Assets/03.Prefabs/Environment/RiverBasinWorld/TowerVillage";
+if (!UnityEditor.AssetDatabase.IsValidFolder(outDir)) UnityEditor.AssetDatabase.CreateFolder("Assets/03.Prefabs/Environment/RiverBasinWorld", "TowerVillage");
+float storyH = 3.12f;
+// 사양: 이름, 폭 칸(X), 깊이 칸(Z), 층수, 1층 재질(B=벽돌, P=회벽), 굴뚝(1/0), 덧창(1/0)
+// Wall_Plaster_WoodGrid는 회벽 없는 격자라 속이 비쳐 쓰지 않는다.
+string[] specs = new string[]{
+  "TV_House_Cottage,2,2,1,P,1,1", "TV_House_CottageBrick,2,2,1,B,0,0", "TV_House_Narrow,2,3,2,B,1,1", "TV_House_NarrowPlaster,2,3,2,P,0,1",
+  "TV_House_Tall,2,2,2,P,1,0", "TV_House_Inn,3,4,2,B,1,1", "TV_House_Workshop,3,3,1,B,1,0", "TV_House_Long,2,4,1,P,0,1" };
+var sb = new System.Text.StringBuilder();
+System.Func<string, UnityEngine.Transform, UnityEngine.Vector3, float, UnityEngine.GameObject> place = (name, parent, pos, yaw) => {
+  var src = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(kit + name + ".fbx");
+  if (src == null) throw new System.Exception("missing module " + name);
+  var go = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(src);
+  go.transform.SetParent(parent, false);
+  go.transform.localPosition = pos;
+  go.transform.localRotation = UnityEngine.Quaternion.Euler(0, yaw, 0) * src.transform.localRotation;
+  go.transform.localScale = src.transform.localScale;
+  return go; };
+foreach (var spec in specs) {
+  var p = spec.Split(','); string hname = p[0]; int W = int.Parse(p[1]), D = int.Parse(p[2]), S = int.Parse(p[3]); bool brick = p[4] == "B"; bool chimney = p[5] == "1"; bool shutters = p[6] == "1";
+  float hw = W, hd = D; // 반폭(m) = 칸수 * 2m / 2
+  var root = new UnityEngine.GameObject(hname); var body = new UnityEngine.GameObject("Body"); body.transform.SetParent(root.transform, false);
+  for (int s = 0; s < S; s++) {
+    float y = s * storyH; bool ground = s == 0; string mat = (ground && brick) ? "UnevenBrick" : "Plaster";
+    // 네 면: (yaw, 축 방향, 칸 수, 면 위치)
+    for (int side = 0; side < 4; side++) {
+      float yaw = side * 90f; int n = (side % 2 == 0) ? W : D; // 0:+Z 1:+X 2:-Z 3:-X
+      for (int i = 0; i < n; i++) {
+        float t = -n + 1 + i * 2; // 칸 중심(m)
+        UnityEngine.Vector3 pos = side == 0 ? new UnityEngine.Vector3(-t, y, hd) : side == 1 ? new UnityEngine.Vector3(hw, y, t) : side == 2 ? new UnityEngine.Vector3(t, y, -hd) : new UnityEngine.Vector3(-hw, y, -t);
+        bool isDoor = ground && side == 2 && i == (n - 1) / 2;
+        bool isWindow = !isDoor && ((i + s + side) % 2 == 0);
+        string wall = isDoor ? "Wall_" + mat + "_Door_Round" : isWindow ? "Wall_" + mat + "_Window_Wide_Round" : "Wall_" + mat + "_Straight";
+        var w = place(wall, body.transform, pos, yaw);
+        if (isDoor) place("Door_1_Round", w.transform.parent, pos + UnityEngine.Quaternion.Euler(0, yaw, 0) * new UnityEngine.Vector3(0.51f, 0f, -0.11f), yaw);
+        if (isWindow) { place("Window_Wide_Round1", body.transform, pos, yaw); if (shutters) place("WindowShutters_Wide_Round_Open", body.transform, pos, yaw); }
+      }
+    }
+    // 모서리 기둥
+    place("Corner_Exterior_Wood", body.transform, new UnityEngine.Vector3(hw, y, hd), 0); place("Corner_Exterior_Wood", body.transform, new UnityEngine.Vector3(-hw, y, hd), 0);
+    place("Corner_Exterior_Wood", body.transform, new UnityEngine.Vector3(hw, y, -hd), 0); place("Corner_Exterior_Wood", body.transform, new UnityEngine.Vector3(-hw, y, -hd), 0);
+  }
+  float top = S * storyH;
+  string roofName = "Roof_RoundTiles_" + (W * 2) + "x" + (D * 2);
+  var roof = place(roofName, root.transform, new UnityEngine.Vector3(0, top, 0), 0); roof.name = "Roof";
+  string gable = "Roof_Front_Brick" + (W * 2);
+  place(gable, root.transform, new UnityEngine.Vector3(0, top, hd), 0); place(gable, root.transform, new UnityEngine.Vector3(0, top, -hd), 180);
+  if (chimney) place("Prop_Chimney", root.transform, new UnityEngine.Vector3(hw - 1.1f, top + 0.4f, hd * 0.35f), 0);
+  // 충돌: 몸체 상자 1개 + 지붕 메시(지붕 제공 판정)
+  var col = new UnityEngine.GameObject("Collision_Body"); col.transform.SetParent(root.transform, false);
+  var box = col.AddComponent<UnityEngine.BoxCollider>(); box.center = new UnityEngine.Vector3(0, top / 2f, 0); box.size = new UnityEngine.Vector3(hw * 2f + 0.2f, top, hd * 2f + 0.2f);
+  foreach (var mf in roof.GetComponentsInChildren<UnityEngine.MeshFilter>()) mf.gameObject.AddComponent<UnityEngine.MeshCollider>().sharedMesh = mf.sharedMesh;
+  foreach (var mf in root.GetComponentsInChildren<UnityEngine.MeshFilter>()) { if (mf.name.StartsWith("Roof_Front")) mf.gameObject.AddComponent<UnityEngine.MeshCollider>().sharedMesh = mf.sharedMesh; }
+  string path = outDir + "/" + hname + ".prefab";
+  UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, path);
+  UnityEngine.Object.DestroyImmediate(root);
+  sb.AppendLine(path);
+}
+UnityEditor.AssetDatabase.SaveAssets();
+return sb.ToString();

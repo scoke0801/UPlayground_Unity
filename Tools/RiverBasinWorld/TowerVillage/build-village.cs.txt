@@ -1,0 +1,103 @@
+// RiverBasin4km 원형 미궁탑 마을 배치. Unity MCP execute_code(codedom) 입력이다.
+// 매 실행마다 마을 직전 지형 백업(Assets/_TmpTerrainBackup/pv_Terrain_4_4_MarkedFields.asset)에서 다시 계산하고,
+// 루트 "RiverBasin · 탑 마을"을 지운 뒤 다시 짓는다. 연결이 끊겨 재실행돼도 결과가 누적되지 않는다.
+// 골목: 도로 지침 Local 등급(폭 4m, 높이 수정 최대 1m). 알파맵 텍셀(4m)이 골목 폭보다 커서 북문 도로와 같은 자갈 리본 메시를 쓴다.
+string rootName = "RiverBasin · 탑 마을";
+string prefabDir = "Assets/03.Prefabs/Environment/RiverBasinWorld/TowerVillage/";
+string kit = "Assets/ExternalAssets/Environment/Quaternius Medieval Village MegaKit/FBX/";
+string meshDir = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/TowerVillage";
+var tower = new UnityEngine.Vector2(2148f, 2281f);
+// 골목 제어점: 탑 정문 앞마당 → 동쪽 북문 도로 합류
+var lanePts = new UnityEngine.Vector2[]{ new UnityEngine.Vector2(2201,2228), new UnityEngine.Vector2(2214,2219), new UnityEngine.Vector2(2250,2218), new UnityEngine.Vector2(2290,2212.5f), new UnityEngine.Vector2(2325,2212), new UnityEngine.Vector2(2343,2213) };
+var plaza = new UnityEngine.Vector2(2212f, 2221f); float plazaR = 10f;
+// 집: 프리팹, x, z, yaw(문은 로컬 -Z)
+string[] houses = new string[]{
+  "TV_House_Narrow,2242,2225.5,4", "TV_House_Tall,2257,2224,-3", "TV_House_Cottage,2272,2221,6", "TV_House_NarrowPlaster,2290,2220,-5", "TV_House_Long,2310,2221,2",
+  "TV_House_Inn,2232,2208,182", "TV_House_CottageBrick,2252,2211.5,177", "TV_House_Workshop,2272,2207.5,184", "TV_House_Cottage,2292,2205.5,175", "TV_House_Narrow,2312,2205,180",
+  "TV_House_Cottage,2265,2246,0", "TV_House_CottageBrick,2300,2251,0", "TV_House_Tall,2318,2244,-7",
+  "TV_House_Long,2262,2185,174", "TV_House_Cottage,2302,2183,180" };
+// 소품: 모듈, x, z, yaw
+string[] props = new string[]{ "Prop_Wagon,2224,2196,95", "Prop_Crate,2266,2199,10", "Prop_Crate,2267.4,2199.6,40", "Prop_Crate,2266.6,2200.9,0", "Prop_Crate,2283,2227,20", "Prop_WoodenFence_Single,2257,2258,-14", "Prop_WoodenFence_Single,2259.1,2257.5,-14", "Prop_WoodenFence_Single,2286,2262,9", "Prop_WoodenFence_Single,2288.1,2262.3,9" };
+
+var t44 = UnityEngine.GameObject.Find("Terrain_4_4").GetComponent<UnityEngine.Terrain>(); var td = t44.terrainData; var tp = t44.transform.position;
+var bk = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.TerrainData>("Assets/_TmpTerrainBackup/pv_Terrain_4_4_MarkedFields.asset");
+if (bk == null) throw new System.Exception("마을 직전 지형 백업 없음");
+var H = bk.GetHeights(0, 0, 513, 513); var H0 = (float[,])H.Clone(); float ys = td.size.y;
+System.Func<float,float,float> g0 = (x, z) => { float fx = x - tp.x, fz = z - tp.z; int i = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.RoundToInt(fx), 0, 512), j = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.RoundToInt(fz), 0, 512); return H0[j, i] * ys + tp.y; };
+System.Func<float,float,float> gH = (x, z) => { int i = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.RoundToInt(x - tp.x), 0, 512), j = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.RoundToInt(z - tp.z), 0, 512); return H[j, i] * ys + tp.y; };
+// 골목 중심선 1m 재표본(Catmull-Rom)
+var lane = new System.Collections.Generic.List<UnityEngine.Vector2>();
+for (int k = 0; k < lanePts.Length - 1; k++) { var p0 = lanePts[UnityEngine.Mathf.Max(0, k-1)]; var p1 = lanePts[k]; var p2 = lanePts[k+1]; var p3 = lanePts[UnityEngine.Mathf.Min(lanePts.Length-1, k+2)]; int n = UnityEngine.Mathf.Max(2, (int)(p2-p1).magnitude);
+  for (int s = 0; s < n; s++) { float t = s/(float)n, t2 = t*t, t3 = t2*t; lane.Add(0.5f*((2*p1) + (-p0+p2)*t + (2*p0-5*p1+4*p2-p3)*t2 + (-p0+3*p1-3*p2+p3)*t3)); } }
+lane.Add(lanePts[lanePts.Length-1]);
+int L = lane.Count; var raw = new float[L]; for (int i = 0; i < L; i++) raw[i] = g0(lane[i].x, lane[i].y);
+var prof = new float[L]; for (int i = 0; i < L; i++) { float s = 0; int c = 0; for (int k = -12; k <= 12; k++) { int j = i+k; if (j < 0 || j >= L) continue; s += raw[j]; c++; } prof[i] = UnityEngine.Mathf.Clamp(s/c, raw[i] - 1f, raw[i] + 1f); }
+prof[L-1] = raw[L-1];
+// 종단 경사 상한 12°(tan≈0.21): 양 끝(광장, 북문 도로)을 고정하고 앞뒤로 제한한다.
+for (int it = 0; it < 4; it++) { for (int i = 1; i < L; i++) { float ds = (lane[i]-lane[i-1]).magnitude; prof[i] = UnityEngine.Mathf.Clamp(prof[i], prof[i-1] - 0.21f*ds, prof[i-1] + 0.21f*ds); } prof[L-1] = raw[L-1]; for (int i = L-2; i >= 0; i--) { float ds = (lane[i+1]-lane[i]).magnitude; prof[i] = UnityEngine.Mathf.Clamp(prof[i], prof[i+1] - 0.21f*ds, prof[i+1] + 0.21f*ds); } }
+System.Func<UnityEngine.Vector2, int> nearestLane = (q) => { float best = 1e9f; int bi = 0; for (int i = 0; i < L; i++) { float d = (lane[i]-q).sqrMagnitude; if (d < best) { best = d; bi = i; } } return bi; };
+System.Action<int,int,float,float> blend = (X, Z, target, w) => { int i = X - (int)tp.x, j = Z - (int)tp.z; if (i < 0 || i > 512 || j < 0 || j > 512) return; H[j, i] = UnityEngine.Mathf.Lerp(H[j, i], (target - tp.y)/ys, w); };
+// 1) 골목 노면(핵심 2.5m, 완충 4m)
+for (int X = 2190; X <= 2350; X++) for (int Z = 2195; Z <= 2240; Z++) { var q = new UnityEngine.Vector2(X, Z); int bi = nearestLane(q); float d = (lane[bi]-q).magnitude; if (d > 6.5f) continue; float u = UnityEngine.Mathf.Clamp01((6.5f - d)/4f); blend(X, Z, prof[bi], u*u*(3f-2f*u)); }
+// 2) 광장(평균 높이, 수정 1m 이내)
+float pAvg = 0; int pc = 0; for (int X = (int)(plaza.x-plazaR); X <= (int)(plaza.x+plazaR); X++) for (int Z = (int)(plaza.y-plazaR); Z <= (int)(plaza.y+plazaR); Z++) if ((new UnityEngine.Vector2(X,Z)-plaza).magnitude <= plazaR) { pAvg += gH(X, Z); pc++; } pAvg /= pc;
+for (int X = (int)(plaza.x-plazaR-5); X <= (int)(plaza.x+plazaR+5); X++) for (int Z = (int)(plaza.y-plazaR-5); Z <= (int)(plaza.y+plazaR+5); Z++) { float d = (new UnityEngine.Vector2(X,Z)-plaza).magnitude; float u = UnityEngine.Mathf.Clamp01((plazaR + 5f - d)/5f); if (u <= 0) continue; float cur = gH(X, Z); blend(X, Z, UnityEngine.Mathf.Clamp(pAvg, cur - 1f, cur + 1f), u*u*(3f-2f*u)); }
+// 3) 집 대지: 문턱 높이로 평탄화(발자국+1m 완전, 4m 완충)
+var houseY = new float[houses.Length]; var doors = new UnityEngine.Vector2[houses.Length]; var sizes = new UnityEngine.Vector2[houses.Length]; var log = new System.Text.StringBuilder();
+for (int h = 0; h < houses.Length; h++) { var p = houses[h].Split(','); var pf = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabDir + p[0] + ".prefab"); var box = pf.transform.Find("Collision_Body").GetComponent<UnityEngine.BoxCollider>();
+  float hx = box.size.x/2f, hz = box.size.z/2f; sizes[h] = new UnityEngine.Vector2(hx, hz); var c = new UnityEngine.Vector2(float.Parse(p[1]), float.Parse(p[2])); float yaw = float.Parse(p[3]);
+  var rot = UnityEngine.Quaternion.Euler(0, yaw, 0); var dv = rot * new UnityEngine.Vector3(0, 0, -(hz + 0.8f)); doors[h] = c + new UnityEngine.Vector2(dv.x, dv.z);
+  float pad = gH(doors[h].x, doors[h].y); houseY[h] = pad;
+  float rTower = (c - tower).magnitude; if (rTower < 100f) log.AppendLine("WARN " + p[0] + " r=" + rTower.ToString("F0"));
+  var inv = UnityEngine.Quaternion.Inverse(rot);
+  for (int X = (int)(c.x - hx - 7); X <= (int)(c.x + hx + 7); X++) for (int Z = (int)(c.y - hz - 7); Z <= (int)(c.y + hz + 7); Z++) {
+    var lp = inv * new UnityEngine.Vector3(X - c.x, 0, Z - c.y); float ex = UnityEngine.Mathf.Max(0, UnityEngine.Mathf.Abs(lp.x) - (hx + 1f)), ez = UnityEngine.Mathf.Max(0, UnityEngine.Mathf.Abs(lp.z) - (hz + 1f)); float d = UnityEngine.Mathf.Sqrt(ex*ex + ez*ez);
+    if (d >= 4f) continue; float u = (4f - d)/4f; blend(X, Z, pad - 0.03f, u*u*(3f-2f*u)); } }
+// 집 대지 완충이 골목 노면을 건드리지 않게 핵심 폭(2.5m, 완충 1m)을 다시 고정한다.
+for (int X = 2190; X <= 2350; X++) for (int Z = 2195; Z <= 2240; Z++) { var q = new UnityEngine.Vector2(X, Z); int bi = nearestLane(q); float d = (lane[bi]-q).magnitude; if (d > 3.5f) continue; float u = UnityEngine.Mathf.Clamp01(3.5f - d); blend(X, Z, prof[bi], u*u*(3f-2f*u)); }
+td.SetHeights(0, 0, H);
+// 4) 광장 흙 도색(Sandstone)과 풀밭 가장자리
+var A = bk.GetAlphamaps(0, 0, 128, 128); int layers = td.alphamapLayers; int sand = -1; for (int l = 0; l < layers; l++) if (td.terrainLayers[l].name == "Sandstone") sand = l;
+for (int ci = 0; ci < 128; ci++) for (int cj = 0; cj < 128; cj++) { var wpos = new UnityEngine.Vector2(tp.x + ci*4f + 2f, tp.z + cj*4f + 2f); float d = (wpos - plaza).magnitude; float w = UnityEngine.Mathf.Clamp01((plazaR + 2f - d)/6f) * 0.85f; if (w <= 0) continue;
+  for (int l = 0; l < layers; l++) A[cj, ci, l] = A[cj, ci, l] * (1f - w) + (l == sand ? w : 0f); }
+td.SetAlphamaps(0, 0, A); UnityEditor.EditorUtility.SetDirty(td);
+// 5) 골목·샛길 리본 메시
+System.Func<float,float,float> Hl = (x, z) => t44.SampleHeight(new UnityEngine.Vector3(x, 0, z)) + tp.y;
+var V = new System.Collections.Generic.List<UnityEngine.Vector3>(); var N = new System.Collections.Generic.List<UnityEngine.Vector3>(); var C = new System.Collections.Generic.List<UnityEngine.Color>(); var T = new System.Collections.Generic.List<int>();
+System.Collections.Generic.List<float> ribY = null;
+System.Action<System.Collections.Generic.List<UnityEngine.Vector2>, float[], float[]> rib = (pts, offs, al) => { int w = offs.Length; int b0 = V.Count;
+  for (int i = 0; i < pts.Count; i++) { var tan = (i < pts.Count-1 ? pts[i+1]-pts[i] : pts[i]-pts[i-1]).normalized; var lat = new UnityEngine.Vector2(-tan.y, tan.x);
+    for (int j = 0; j < w; j++) { var q = pts[i] + lat*offs[j]; V.Add(new UnityEngine.Vector3(q.x, (ribY != null ? ribY[i] : Hl(q.x, q.y)) + 0.05f, q.y)); N.Add(UnityEngine.Vector3.up); C.Add(new UnityEngine.Color(1,1,1,al[j])); } }
+  for (int i = 0; i < pts.Count-1; i++) for (int j = 0; j < w-1; j++) { int a = b0 + i*w + j, b = a+1, c = a+w, d = c+1; T.Add(a); T.Add(b); T.Add(c); T.Add(b); T.Add(d); T.Add(c); } };
+var laneY = new System.Collections.Generic.List<float>(); for (int i = 0; i < L; i++) laneY.Add(prof[i]);
+ribY = laneY; rib(lane, new float[]{-2f,-1f,0f,1f,2f}, new float[]{0f,0.85f,0.95f,0.85f,0f}); ribY = null;
+for (int h = 0; h < houses.Length; h++) { int bi = nearestLane(doors[h]); var a0 = doors[h]; var a1 = lane[bi]; var sp = new System.Collections.Generic.List<UnityEngine.Vector2>(); int n = UnityEngine.Mathf.Max(2, (int)(a1-a0).magnitude); for (int s = 0; s <= n; s++) sp.Add(UnityEngine.Vector2.Lerp(a0, a1, s/(float)n)); rib(sp, new float[]{-0.9f,0f,0.9f}, new float[]{0f,0.8f,0f}); }
+// 골목 정점이 지면 LOD 아래로 묻히지 않게 지면 +0.06m 이상으로 둔다.
+for (int i = 0; i < V.Count; i++) { float gy = Hl(V[i].x, V[i].z) + 0.06f; if (V[i].y < gy) V[i] = new UnityEngine.Vector3(V[i].x, gy, V[i].z); }
+// 샛길 폭(±0.9m) 전체가 다른 집의 처마 범위(몸체 상자 + 1.2m)와 소품을 지나지 않는지 검사한다.
+for (int h = 0; h < houses.Length; h++) { int bi = nearestLane(doors[h]); var a0 = doors[h]; var a1 = lane[bi]; float len = (a1 - a0).magnitude;
+  for (float s = 0; s <= len; s += 0.5f) { var q = UnityEngine.Vector2.Lerp(a0, a1, s / len);
+    for (int o = 0; o < houses.Length; o++) { if (o == h) continue; var po = houses[o].Split(','); var co = new UnityEngine.Vector2(float.Parse(po[1]), float.Parse(po[2])); var lq = UnityEngine.Quaternion.Inverse(UnityEngine.Quaternion.Euler(0, float.Parse(po[3]), 0)) * new UnityEngine.Vector3(q.x - co.x, 0, q.y - co.y);
+      if (UnityEngine.Mathf.Abs(lq.x) < sizes[o].x + 1.2f + 0.9f && UnityEngine.Mathf.Abs(lq.z) < sizes[o].y + 1.2f + 0.9f) { log.AppendLine("PATH BLOCKED " + houses[h].Split(',')[0] + "#" + h + " by " + po[0] + "#" + o); s = len + 1; break; } }
+    foreach (var pr in props) { var pp = pr.Split(','); if ((new UnityEngine.Vector2(float.Parse(pp[1]), float.Parse(pp[2])) - q).magnitude < 2.4f) { log.AppendLine("PATH NEAR PROP " + houses[h].Split(',')[0] + "#" + h + " " + pp[0]); s = len + 1; break; } } } }
+if (!UnityEditor.AssetDatabase.IsValidFolder(meshDir)) UnityEditor.AssetDatabase.CreateFolder("Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt", "TowerVillage");
+var mesh = new UnityEngine.Mesh(); mesh.name = "TowerVillage_Lanes"; mesh.SetVertices(V); mesh.SetNormals(N); mesh.SetColors(C); mesh.SetTriangles(T, 0); mesh.RecalculateBounds();
+UnityEditor.AssetDatabase.CreateAsset(mesh, meshDir + "/TowerVillage_Lanes.asset");
+// 6) 루트 재생성
+var old = UnityEngine.GameObject.Find(rootName); if (old != null) UnityEngine.Object.DestroyImmediate(old);
+var root = new UnityEngine.GameObject(rootName); UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, t44.gameObject.scene);
+var laneGo = new UnityEngine.GameObject("탑 마을 골목"); laneGo.transform.SetParent(root.transform, false); laneGo.AddComponent<UnityEngine.MeshFilter>().sharedMesh = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Mesh>(meshDir + "/TowerVillage_Lanes.asset");
+var laneMr = laneGo.AddComponent<UnityEngine.MeshRenderer>(); laneMr.sharedMaterial = UnityEngine.GameObject.Find("미연결 구역 동선 블록아웃").transform.Find("길/WB_P04_Road_alpine-approach").GetComponent<UnityEngine.MeshRenderer>().sharedMaterial; laneMr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+var hRoot = new UnityEngine.GameObject("집"); hRoot.transform.SetParent(root.transform, false);
+for (int h = 0; h < houses.Length; h++) { var p = houses[h].Split(','); var pf = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabDir + p[0] + ".prefab"); var go = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(pf, root.scene); go.transform.SetParent(hRoot.transform, true);
+  go.transform.position = new UnityEngine.Vector3(float.Parse(p[1]), houseY[h], float.Parse(p[2])); go.transform.rotation = UnityEngine.Quaternion.Euler(0, float.Parse(p[3]), 0); }
+var pRoot = new UnityEngine.GameObject("소품"); pRoot.transform.SetParent(root.transform, false);
+foreach (var pr in props) { var p = pr.Split(','); var src = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(kit + p[0] + ".fbx"); var go = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(src, root.scene);
+  var holder = new UnityEngine.GameObject("TV_Prop_" + p[0]); holder.transform.SetParent(pRoot.transform, false); float x = float.Parse(p[1]), z = float.Parse(p[2]);
+  holder.transform.position = new UnityEngine.Vector3(x, Hl(x, z), z); holder.transform.rotation = UnityEngine.Quaternion.Euler(0, float.Parse(p[3]), 0);
+  go.transform.SetParent(holder.transform, false); go.transform.localPosition = UnityEngine.Vector3.zero; go.transform.localRotation = src.transform.localRotation; go.transform.localScale = src.transform.localScale;
+  var rs = go.GetComponentsInChildren<UnityEngine.Renderer>(); var bb = rs[0].bounds; foreach (var r in rs) bb.Encapsulate(r.bounds); var bc = holder.AddComponent<UnityEngine.BoxCollider>(); bc.center = holder.transform.InverseTransformPoint(bb.center); bc.size = UnityEngine.Quaternion.Inverse(holder.transform.rotation) * bb.size; bc.size = new UnityEngine.Vector3(UnityEngine.Mathf.Abs(bc.size.x), UnityEngine.Mathf.Abs(bc.size.y), UnityEngine.Mathf.Abs(bc.size.z)); }
+UnityEditor.AssetDatabase.SaveAssets(); UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(root.scene);
+log.AppendLine("lane pts=" + L + " plazaAvg=" + pAvg.ToString("F1") + " houses=" + houses.Length + " props=" + props.Length);
+for (int h = 0; h < houses.Length; h++) log.AppendLine(houses[h].Split(',')[0] + " floorY=" + houseY[h].ToString("F1") + " origGroundRange=" + (g0(float.Parse(houses[h].Split(',')[1]) - sizes[h].x, float.Parse(houses[h].Split(',')[2]) - sizes[h].y)).ToString("F1") + "/" + (g0(float.Parse(houses[h].Split(',')[1]) + sizes[h].x, float.Parse(houses[h].Split(',')[2]) + sizes[h].y)).ToString("F1"));
+return log.ToString();

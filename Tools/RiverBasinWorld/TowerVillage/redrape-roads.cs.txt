@@ -1,0 +1,12 @@
+// 성채·탑 이동과 마을 평탄화 이후 도로 메시(alpine-approach, R3, lake-loop)를 지면에 다시 붙인다. Unity MCP execute_code(codedom) 입력이다.
+// 대상: 수정 구역(x 1850~2700, z 1550~2460) 안에서 지면보다 0.02m 넘게 묻히거나 0.2m 넘게 뜬 정점.
+// 해당 정점만 지면 + 도로별 기본 간격으로 옮긴다. 정상 정점은 그대로 둔다. 같은 지형에 다시 실행해도 결과가 같다.
+// 지형을 다시 평탄화하면(예: build-village.cs.txt 재실행) 이 스크립트를 이어서 실행한다.
+System.Func<float,float,float> Hm = (x, z) => { foreach (var t in UnityEngine.Terrain.activeTerrains) { var p = t.transform.position; var s = t.terrainData.size; if (x >= p.x && x < p.x+s.x && z >= p.z && z < p.z+s.z) return t.SampleHeight(new UnityEngine.Vector3(x,0,z)) + p.y; } return float.NaN; };
+var g = UnityEngine.GameObject.Find("미연결 구역 동선 블록아웃").transform.Find("길"); var sb = new System.Text.StringBuilder();
+var cfg = new string[][]{ new string[]{"WB_P04_Road_alpine-approach","0.05"}, new string[]{"WB_P04_Road_R3","0.05"}, new string[]{"WB_P04_Road_lake-loop","0.10"} };
+foreach (var c in cfg) { var mesh = g.Find(c[0]).GetComponent<UnityEngine.MeshFilter>().sharedMesh; var vs = mesh.vertices; float off = float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture); int n = 0;
+  for (int i = 0; i < vs.Length; i++) { var v = vs[i]; if (v.x < 1850 || v.x > 2700 || v.z < 1550 || v.z > 2460) continue; float h = Hm(v.x, v.z); if (float.IsNaN(h)) continue; float d = v.y - h; if (d < -0.02f || d > 0.2f) { vs[i].y = h + off; n++; } }
+  mesh.vertices = vs; mesh.RecalculateBounds(); UnityEditor.EditorUtility.SetDirty(mesh); sb.AppendLine(c[0] + " fixed=" + n); }
+UnityEditor.AssetDatabase.SaveAssets();
+return sb.ToString();

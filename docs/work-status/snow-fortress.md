@@ -2,6 +2,49 @@
 
 [설산 성채 필드 설계서](../전달용/snow_design/snow_fortress_design.html) · [월드와 아트 위키](../wiki/world-art.md)
 
+## 현재 상태
+
+남문 진입 협곡의 굽이 여섯 곳에 갈라진 암반을 사면 속으로 묻고 그 아래에 크기가 다른 낙석을 배치했다. 사면에는 완만한 단차와 암석·자갈층을 더했다. 입구는 노출된 회색 암반, 도시 쪽은 눈이 남는 암반으로 이어진다. Idyllic Fantasy Nature의 Cliff 프리팹 다섯 종과 알베도·노멀을 사용했다. [입구 수정 전](evidence/snow-fortress-approach/rock-before-entrance.jpg) · [같은 구도 수정 후](evidence/snow-fortress-approach/rock-after-entrance.jpg) · [길 위 수정 전](evidence/snow-fortress-approach/rock-before-trail.jpg) · [길 위 수정 후](evidence/snow-fortress-approach/rock-after-trail.jpg)
+
+참고한 제작 사례는 큰 암반으로 벽의 실루엣을 만들고 작은 파편으로 길 가장자리를 잇는 구성, 침식과 주변 환경에 따라 표면을 달리하는 방법이다. [Bram Zwikker의 UE4 협곡](https://80.lv/articles/creating-rocky-environments-in-ue4) · [Horizon Forbidden West의 암석 표현](https://www.gamesradar.com/heres-why-horizon-forbidden-wests-rocks-look-so-dang-real-straight-from-one-of-the-devs/) · [Uncharted 4 마다가스카르 협곡 동선](https://davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf#page=169)
+
+최종 씬의 충돌체로 만든 0.2m 복셀 임시 NavMesh에서는 남문 접근 4개 경로가 연결되고 채석장 직행 6개 단면이 차단됐다. 0.4m에서는 남문 안쪽 두 경로가 문 앞에서 끊겼다. 같은 조건에서 이전 지형을 사용하고 이번 암반을 제외하면 네 경로가 연결됐다. 실제 TPS 왕복은 사용자 테스트 대기다. [0.2m 검사](evidence/snow-fortress-approach/rock-fine-check.txt) · [0.4m 검사](evidence/snow-fortress-approach/rock-check.txt) · [이전 지형 비교](evidence/snow-fortress-approach/rock-gate-control.txt)
+
+### 이전 협곡 조형
+
+남문 접근 협곡은 표시된 굽이에 맞춰 바닥과 양쪽 사면을 함께 옮겼다. 중앙 굽이 바깥은 암반 턱으로 좁히고 안쪽은 눈 쌓인 사면으로 열었다. 남문 앞은 기존 포석 높이에 맞췄다. 새 지형 두 장은 기본 씬에서 렌더링과 충돌에 함께 사용한다. 바위와 전나무는 새 경사에 맞춰 다시 배치했다. [같은 구도 수정 전](evidence/snow-fortress-approach/bend-before-valley.jpg) · [수정 후](evidence/snow-fortress-approach/bend-after-valley.jpg) · [굽이 안쪽](evidence/snow-fortress-approach/bend-inside.jpg)
+
+최종 배치의 임시 NavMesh에서 남문 접근 4곳은 연결되고 채석장 직행 6개 단면은 차단됐다. 두 타일 공유 경계 높이 차이는 0m였다. 실제 TPS 왕복과 미술 인수는 사용자 테스트 대기다. [검사 결과](evidence/snow-fortress-approach/bends-check.txt)
+
+Glacier Ice의 SRP Batcher 수정 반영 및 Unity Editor 검사 통과. 설산 성채와 채석장에서 GPU Resident Drawer 오류 재발 여부와 실제 화면은 사용자 테스트 대기다. [검증 절차](#glacier-ice-srp-batcher)
+
+설산 성채와 채석장 사이에서 둑처럼 보이던 약 500m 사면을 다시 조형해 기본 `RiverBasin4km` 씬에 반영했다. 남쪽 끝은 초지로 낮추고 중앙은 넓은 산등성이로 이었다. 골과 완사면에는 눈을 남기고, 가파른 면의 암반이 드러나도록 도색을 조정했다. 사면의 나무와 바위도 새 지형에 맞춰 다시 안착시켰다. [수정 전 조감](evidence/snow-fortress-approach/spur-before-overview.jpg) · [수정 후 조감](evidence/snow-fortress-approach/spur-after-overview.jpg) · [수정 전 진입로](evidence/snow-fortress-approach/spur-before-approach.jpg) · [수정 후 진입로](evidence/snow-fortress-approach/spur-after-approach.jpg)
+
+두 타일의 지형·충돌 에셋이 일치했고 경계 높이 오차는 0m였다. 협곡길·남문·본성 보호 표본 10점의 높이 변화는 최대 0.073m였다. 임시 NavMesh에서 남문 접근 경로 4개가 연결됐고 채석장 직행 단면 6개가 모두 차단됐다. 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다. [검증 기록](evidence/snow-fortress-approach/spur-check.txt) · [권역 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_REGION_CONCEPT_DESIGN.md#설산-성채-도시의-눈과-본성) · [지형 재현 스크립트](../../Tools/RiverBasinWorld/SnowFortress/eroded-spurs.unity-mcp.json)
+
+## Glacier Ice SRP Batcher
+
+- `BUG-SNOW-FORTRESS-01` · S3 렌더링 결함. 제보 원문은 “UnityPerMaterial CBuffer inconsistent size inside a SubShader” (DepthNormals). 한 로그에서 여러 메시와 머티리얼 조합에 반복됐으며 실행 간 빈도와 회귀 시점은 미확인이다. 기대 결과는 설산 성채와 채석장 메시가 배치 오류 없이 렌더링되는 것이다.
+- 구현 반영. URP Lit의 `UsePass` 세 개를 Glacier Ice의 패스로 선언하고 기존 URP 패스 함수와 공통 `UnityPerMaterial`을 사용한다. 셰이더 GUID로 얼음·적설 머티리얼 6종의 연결을 확인했다. [GlacierIce.shader](../../Assets/06.Shaders/Environment/GlacierIce.shader)
+- AI Editor 검사 통과. Unity 6000.3.21f1에서 재임포트 후 SRP Batcher 호환 판정 코드 0을 확인했다. Direct3D11에서 현재 머티리얼 키워드 구성으로 `GlacierForward`, `ShadowCaster`, `DepthOnly`, `DepthNormals` 4개 패스가 컴파일됐고 셰이더 진단과 검사 구간의 새 Console 오류·경고는 0건이었다. Editor Play, Player 및 Addressables 빌드는 미수행이다.
+- `BUG-SNOW-FORTRESS-01` 재검증 · 사용자 테스트 대기. 기존 GPU Resident Drawer 설정으로 `RiverBasin4km`를 열고 Console의 기존 기록과 확인 중 새로 발생한 항목을 구분한다. 이전에 문제를 본 설산 성채와 채석장을 같은 입력 장치로 돌아보며 얼음과 적설 표면, 그림자가 표시되는지 확인한다. 새 `Glacier Ice` BatchDrawCommand 오류, 메시 누락, 그림자 이상이 보이면 실패다. `항목 ID / 통과·실패·미수행 / 실제 결과 / Console 원문 또는 화면`으로 기록한다.
+- 검증 준비표는 이 문서로 결과를 옮긴 뒤 정리한다. 추가 보관 산출물은 없다.
+
+## 협곡 산자락 재조형
+
+직전 조형에서 평행하게 솟은 둑을 제거하고 기존 서쪽 사면을 복원했다. 동쪽은 협곡과 채석장 사이를 넓게 채워 하나의 산자락으로 연결했다. 눈이 바위 위와 사면으로 이어지도록 다시 칠하고 길 가장자리의 노두와 전나무를 모아 배치했다. [이전 조감](evidence/snow-fortress-approach/after-approach.jpg) · [현재 조감](evidence/snow-fortress-approach/foothills-approach.jpg) · [현재 탑뷰](evidence/snow-fortress-approach/foothills-top.jpg) · [협곡 안](evidence/snow-fortress-approach/foothills-ground.jpg)
+
+최종 배치 후 임시 NavMesh에서 남문까지 4개 경로 연결, 채석장 직행 4개 단면 차단을 확인했다. 나머지 2개 단면은 급사면 쪽 검사 끝점을 잡지 못해 미판정이다. 타일 경계 높이 차이는 0m였다. 실제 TPS 점프와 미술 인수는 사용자 테스트 대기다. [현재 검사 기록](evidence/snow-fortress-approach/foothills-check.txt)
+
+## 설산 진입 협곡과 외곽 적설
+
+- 성 안과 외곽 사면을 알파인 눈으로 덮고, 남문 앞을 지나 협곡으로 내려가며 바위와 자갈이 점차 드러나게 했다. [수정 전 탑뷰](evidence/snow-fortress-approach/before-top.jpg) · [수정 후 탑뷰](evidence/snow-fortress-approach/after-top.jpg)
+- 채석장 방향 동사면의 암릉을 기존 설산 능선에 붙였다. 그 서쪽에는 굽은 협곡을 조형해 남문 앞 포석으로 연결했다. [채석장 방향 암벽](evidence/snow-fortress-approach/after-quarry.jpg) · [조감](evidence/snow-fortress-approach/after-approach.jpg) · [협곡 바닥](evidence/snow-fortress-approach/after-ground-3005.jpg) · [남문 노출 지점](evidence/snow-fortress-approach/after-ground-3085.jpg)
+- [기본 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)의 남쪽과 도시 쪽 지형 타일을 복제해 Terrain과 TerrainCollider에 같은 에셋을 연결했다. 기존 지형의 Snow, NorthCliff, WeatheredRock 레이어를 썼다. [남쪽 지형](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_6_5_SnowFortressApproach.asset) · [도시 쪽 지형](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowFortressCitadelTerrain_SnowApproach.asset)
+- 공유 경계의 높이 차이는 0m였고, 지형 홀 변경은 없었다. 협곡의 지면 레이 8곳이 지형에 닿았다. 임시 NavMesh에서 협곡 시작점부터 남문 앞·안쪽까지 4개 경로가 모두 연결됐으며, 채석장 방향 횡단 6곳은 모두 막혔다. 횡단 표본의 급사면은 72.4–77.2°이고 현행 플레이어 KCC의 안정 보행 한계는 60°다. 작업 중 새 콘솔 오류 및 경고는 각각 0개였다. [Unity 검사 결과](evidence/snow-fortress-approach/terrain-check.txt)
+- **사용자 테스트 대기.** 기본 씬에서 협곡 초입 `(3130, 111, 2815)`부터 남문 안쪽 `(3240, 173, 3190)`까지 왕복하면서 포석 접점의 단차와 카메라를 확인한다. 채석장 방향에서 동쪽 절벽을 달리기와 점프로 직접 넘을 수 있는지 확인한다. 수정 전부터 본성 외관이 분홍색으로 보였으며 수정 후 캡처에도 남아 있다. WorldBuilder 재생성·발행과 Player·Addressables 빌드는 미수행이다.
+- 하네스 자체 검사 44개를 통과했다. 근거 파일 7개(약 679KB)는 이 문서에 연결했다. 블록아웃 캡처·작업용 중복 캡처·준비표를 정리했다. 기존 미커밋 변경이 들어 있는 작업 전 씬과 지형 사본(약 44.7MB)은 로컬에 보존했다.
+
 ## 서쪽 골목 옛 폐성 제거
 
 기본 `RiverBasin4km`에서 서쪽 골목의 옛 폐성 전용 배치 28개를 제거했다. 파손 성벽 12개와 버팀벽, 잔해 등 유적에 속한 오브젝트가 대상이다. 오르막과 돌 표식은 유지했다. Unity에서 저장본을 별도로 열어 이 위치에 활성 파손벽이 0개이며 설산 도시와 지형 64개가 로드되는 것을 확인했다. 실제 TPS 조작은 미수행이다. [제거 후 Unity 화면](snow-fortress-citadel-evidence/west-ruins-removed.jpg)

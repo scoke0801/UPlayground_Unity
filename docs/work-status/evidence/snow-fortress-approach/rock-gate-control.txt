@@ -1,0 +1,22 @@
+dirty=False terrains=64
+Terrain_6_5 linked=True path=Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_6_5_SnowFortressApproach_Rockfall.asset
+Terrain_6_6 linked=True path=Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowFortressCitadelTerrain_SnowApproach_Rockfall.asset
+shared seam 0.000m; other side seams max 0.000m
+(3130.00, 108.29, 2815.00) hit=Terrain_6_5 delta=0.00 normal=15.6
+(3135.00, 112.20, 2890.00) hit=Terrain_6_5 delta=0.00 normal=7.5
+(3127.00, 116.13, 2930.00) hit=Terrain_6_5 delta=0.00 normal=3.1
+(3145.00, 119.43, 2995.00) hit=Terrain_6_5 delta=0.00 normal=2.8
+(3197.00, 143.57, 3073.00) hit=Terrain_6_6 delta=0.00 normal=40.8
+(3240.00, 149.29, 3122.00) hit=Terrain_6_6 delta=0.00 normal=36.0
+(3240.00, 164.86, 3156.00) hit=Terrain_6_6 delta=0.00 normal=28.5
+(3240.00, 171.43, 3177.00) hit=Terrain_6_6 delta=0.00 normal=7.0
+canyon -> (3240.00, 149.29, 3122.00): True/True True PathComplete corners=11
+canyon -> (3240.00, 164.86, 3156.00): True/True True PathComplete corners=12
+canyon -> (3240.00, 171.43, 3177.00): True/True True PathComplete corners=13
+canyon -> (3240.00, 173.12, 3190.00): True/True True PathComplete corners=13
+quarry line z=2922: samples True/True, blocked=True, maximum east gradient=58.9deg
+quarry line z=2994: samples True/True, blocked=True, maximum east gradient=64.0deg
+quarry line z=3061: samples True/True, blocked=True, maximum east gradient=27.1deg
+quarry line z=3126: samples False/True, blocked=False, maximum east gradient=43.6deg
+quarry line z=3192: samples False/True, blocked=False, maximum east gradient=32.4deg
+quarry line z=3250: samples False/False, blocked=False, maximum east gradient=39.7deg

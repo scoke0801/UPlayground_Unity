@@ -1,0 +1,18 @@
+타일 접합 최대 오차 0.000m
+Terrain_6_5 TerrainCollider 일치=True Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/Terrain/Terrain_6_5_SnowFortressApproach_ErodedSpurs.asset
+Terrain_6_6 TerrainCollider 일치=True Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowFortressCitadelTerrain_SnowApproach_ErodedSpurs.asset
+협곡길·남문·본성 높이 보존 표본 10개 최대 높이 변화 0.073m
+남문 접근 z=3122 경로=True
+남문 접근 z=3156 경로=True
+남문 접근 z=3177 경로=True
+남문 접근 z=3190 경로=True
+채석장 횡단 z=2922 양단 유효=True 차단=True 단면 최대 경사=55.0
+채석장 횡단 z=2994 양단 유효=True 차단=True 단면 최대 경사=60.4
+채석장 횡단 z=3061 양단 유효=True 차단=True 단면 최대 경사=46.7
+채석장 횡단 z=3126 양단 유효=True 차단=True 단면 최대 경사=58.9
+채석장 횡단 z=3192 양단 유효=True 차단=True 단면 최대 경사=46.4
+채석장 횡단 z=3250 양단 유효=True 차단=True 단면 최대 경사=55.0
+남문 접근 4/4, 횡단 차단 6/6; agent slope=45
+옥상 Boss_ForestWarden 보스 시작=True 영역=True
+64층 문 참조=True
+검사 범위: 두 지형 타일로 임시 생성한 NavMesh. 실제 TPS 플레이는 사용자 확인 대기.

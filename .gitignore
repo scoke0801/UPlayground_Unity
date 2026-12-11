@@ -697,6 +697,8 @@ Assets/03.Prefabs/Actor/Player/Models/*
 Assets/03.Prefabs/UI/Scene/*
 !Assets/03.Prefabs/UI/Scene/UI_Scene_TrainingGround.prefab
 !Assets/03.Prefabs/UI/Scene/UI_Scene_TrainingGround.prefab.meta
+!Assets/03.Prefabs/UI/Scene/UI_Scene_GuildQuestBoard.prefab
+!Assets/03.Prefabs/UI/Scene/UI_Scene_GuildQuestBoard.prefab.meta
 !Assets/04.Images/UI/Training/
 !Assets/04.Images/UI/Training.meta
 !Assets/04.Images/UI/Training/**
@@ -925,6 +927,8 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI.meta
 !/Assets/04.Images/UI/
 /Assets/04.Images/UI/*
+!/Assets/04.Images/UI/GuildQuestPaper.png
+!/Assets/04.Images/UI/GuildQuestPaper.png.meta
 !/Assets/04.Images/UI/Portrait.meta
 !/Assets/04.Images/UI/Portrait/
 /Assets/04.Images/UI/Portrait/*

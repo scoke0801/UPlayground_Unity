@@ -15,11 +15,17 @@ MonoBehaviour:
   attackInfo:
     motionKey:
       value: dryad.Attack.2.02
-    isMotionContentPending: 1
+    isMotionContentPending: 0
     baseInfo:
       attackType: 0
       hitPhases:
-      - damage: 45
+      - environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 45
         poiseDamage: 30
         breakDamage: 10
         projectileDefinition: {fileID: 0}
@@ -29,7 +35,7 @@ MonoBehaviour:
         forceBreakExpose: 0
         hitboxGroupId: Default
         impactOffset: {x: 0, y: 0, z: 1.5}
-        targetingRange: 1.5
+        targetingRange: 1.45
         hitParticleName: LiteHit
         pullForce: 3
         airborneForce: 8
@@ -40,6 +46,7 @@ MonoBehaviour:
           _tagName: 
         guaranteedReaction: 0
         reactionProfile:
+          motionResponse: {fileID: 0}
           useAutoReaction: 1
           hasAutoReactionGenerated: 0
           analysis:
@@ -57,6 +64,7 @@ MonoBehaviour:
           autoData:
             impactTime: 0
             hitStopDuration: 0
+            hasExplicitHitStop: 0
             hitStopScale: 0.1
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
@@ -87,7 +95,7 @@ MonoBehaviour:
     moveCancelDelayAfterLastHit: 0
     aiSelectable: 1
     skillType: 1
-    attackCategory: 1
+    attackCategory: 2
     aiRoles: 0
     requiredLevel: 1
     selectionWeight: 100
@@ -98,6 +106,11 @@ MonoBehaviour:
     useMotionEventTelegraph: 0
     telegraphAnchorType: 0
     useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
     useDangerRing: 0
     dangerRingDuration: 0
     dangerRingPrefabKey: 
@@ -132,6 +145,7 @@ MonoBehaviour:
   m_Name: GA_dryad_02_Attack_2
   m_EditorClassIdentifier: 
   abilityId: Actor.dryad.Attack.2.02
+  executionMode: 0
   editorMemo: 
   presentation:
     displayName: Attack_2
@@ -188,6 +202,7 @@ MonoBehaviour:
   cooldown:
     durationSeconds: 2
     cooldownGroupId: 
+    scope: 0
     maxCharges: 1
     globalLockSeconds: 0
   concurrency: 2

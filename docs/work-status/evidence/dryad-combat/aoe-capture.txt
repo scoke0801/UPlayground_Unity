@@ -1,0 +1,1 @@
+frames=133 zoneFirst=42 zoneLast=84 hpBefore=120 hpAfter=85.64039 impact=82 error=

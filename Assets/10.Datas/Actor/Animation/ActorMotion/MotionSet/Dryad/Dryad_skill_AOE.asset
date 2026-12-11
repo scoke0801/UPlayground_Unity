@@ -43,9 +43,68 @@ MonoBehaviour:
       clipEndTime: -1
       playbackSpeed: 1
       events: []
+    internalBlendDuration: 0.1
     baseLayerIndex: 0
-    globalEvents: []
+    globalEvents:
+    - rid: 8804563896552915091
+    - rid: 8804563896552915092
     layers: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 8804563896552915091
+      type: {class: TelegraphEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.15
+        endTime: 2.55
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        hitPhaseIndex: 0
+        lockPositionOnStart: 1
+    - rid: 8804563896552915092
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.5
+        endTime: 2.58
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: 
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 3
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 0, z: 0}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 2.5
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

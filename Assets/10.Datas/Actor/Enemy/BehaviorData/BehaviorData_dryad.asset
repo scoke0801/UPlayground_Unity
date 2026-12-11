@@ -12,9 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8546f50c0b6b6f41abb3f54dc0eda7c, type: 3}
   m_Name: BehaviorData_dryad
   m_EditorClassIdentifier: 
-  behaviorTree: {fileID: 11400000, guid: 8b0e128fd2f18c942bb8de0b6fd81ab8, type: 2}
+  behaviorTree: {fileID: 11400000, guid: 7ea7c092fa3eb394d8f0f916d2ffdd96, type: 2}
+  engagementMotion: {fileID: 0}
+  combatIdleMotion: {fileID: 0}
   aiRole: 0
   intentWeights: {fileID: 11400000, guid: 6b6cdbaab99927440995d026c898dd89, type: 2}
+  combatStrategy: {fileID: 0}
   combatMovement:
     territoryRadius: 18
     boundaryMargin: 3
@@ -48,6 +51,16 @@ MonoBehaviour:
   circleDuration: 2.5
   guardDuration: 1.5
   retreatDistance: 3
+  actionDelayMin: 0.5
+  actionDelayMax: 1.5
+  missActionDelayPenaltyMin: 0.6
+  missActionDelayPenaltyMax: 1.2
+  comboPressureDelayMin: 0.12
+  comboPressureDelayMax: 0.38
+  levelTendency: {fileID: 0}
+  breatherDurationOverride: -1
+  faceTargetWhileIdle: 0
+  idleFaceTargetSharpness: 6
   enablePatrol: 1
   patrolRadius: 5
   patrolWaitTime: 2

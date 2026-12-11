@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "Dryad",
+  "displayName": "Dryad",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_dryad.asset",
+  "blackboard": {
+    "tickInterval": 0.05,
+    "enablePatrol": true
+  },
+  "rules": [
+    {
+      "name": "KeepCommittedAction",
+      "priority": 1000,
+      "when": [{ "condition": "IsBlockedEnemyState" }],
+      "do": [{ "action": "KeepCurrentState" }]
+    },
+    {
+      "name": "PatrolWithoutTarget",
+      "priority": 900,
+      "when": [{ "condition": "HasTarget", "invert": true }],
+      "do": [{ "action": "PatrolOrIdle" }]
+    },
+    {
+      "name": "SpinAwayFromClosePressure",
+      "priority": 800,
+      "when": [
+        { "condition": "IsPlayerAttacking" },
+        { "condition": "DistanceLessOrEqual", "value": "1.25" },
+        { "condition": "CooldownReady", "value": "DryadSpinRetreat" }
+      ],
+      "do": [{ "action": "Transition", "state": "Retreat", "cooldownId": "DryadSpinRetreat", "cooldownDuration": 5.0 }]
+    },
+    {
+      "name": "PlaceTargetAOE",
+      "priority": 700,
+      "when": [
+        { "condition": "DistanceGreater", "value": "2.65" },
+        { "condition": "DistanceLessOrEqual", "value": "6" },
+        { "condition": "ActionDelayElapsed" },
+        { "condition": "HasLineOfSight" }
+      ],
+      "do": [{ "action": "ExecuteAttack", "attackCategory": "Skill", "abilityRole": "Signature" }]
+    },
+    {
+      "name": "FireBeam",
+      "priority": 690,
+      "when": [
+        { "condition": "DistanceGreater", "value": "2.65" },
+        { "condition": "DistanceLessOrEqual", "value": "6.5" },
+        { "condition": "ActionDelayElapsed" },
+        { "condition": "HasLineOfSight" }
+      ],
+      "do": [{ "action": "ExecuteAttack", "attackCategory": "Skill", "abilityRole": "Finisher" }]
+    },
+    {
+      "name": "ChooseCloseAttack",
+      "priority": 600,
+      "when": [
+        { "condition": "DistanceLessOrEqual", "value": "3" },
+        { "condition": "ActionDelayElapsed" },
+        { "condition": "HasLineOfSight" }
+      ],
+      "select": "WeightedRandom",
+      "choices": [
+        { "weight": 0.62, "action": "ExecuteAttack", "attackCategory": "Basic" },
+        { "weight": 0.38, "action": "ExecuteAttack", "attackCategory": "Heavy" }
+      ]
+    },
+    {
+      "name": "ApproachTarget",
+      "priority": 0,
+      "do": [{ "action": "Transition", "state": "Chase" }]
+    }
+  ]
+}

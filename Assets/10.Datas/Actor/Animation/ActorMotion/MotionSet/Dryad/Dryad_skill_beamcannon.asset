@@ -35,17 +35,88 @@ MonoBehaviour:
       minimumRate: 0.1
       maximumRate: 4
     motions:
-    - id: 
-      motionName: Motion_0
-      motionClip: {fileID: 7400000, guid: 3b66e2ea77e26bc43b586d43d2763869, type: 3}
+    - id: 4c371db870ad472fa787ff0f3f728532
+      motionName: Dryad_Beam_Gather
+      motionClip: {fileID: 6516366365599957535, guid: dcd75014279e36943b33039b71326c70, type: 3}
       markers: []
       clipStartTime: -1
       clipEndTime: -1
       playbackSpeed: 1
       events: []
+    internalBlendDuration: 0.1
     baseLayerIndex: 0
-    globalEvents: []
+    globalEvents:
+    - rid: 8804563896552915089
+    - rid: 8804563896552915090
     layers: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 8804563896552915089
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2
+        endTime: 2.24
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 3960512847348042811, guid: d6a39b05b4cda8c44b96c02c62add0fb, type: 3}
+        spawnPointName: 
+        offset: {x: 0, y: 0, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 8804563896552915090
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2
+        endTime: 2.08
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: 
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 1
+          anchor: 0
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1.37, z: 3.735}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 6.5
+          boxSize: {x: 0.85, y: 1.05, z: 5.53}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

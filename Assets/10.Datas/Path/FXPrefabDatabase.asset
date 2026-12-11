@@ -81,3 +81,7 @@ MonoBehaviour:
     prefab: {fileID: 9142655754875214468, guid: 962410ae3d37bbf4db63dd83d5f267ed, type: 3}
     description: "\uB3CC\uD30C \uACBD\uACC4\uC5D0\uC11C \uBA3C\uC800 \uD769\uB0A0\uB9AC\uB294
       \uB9C8\uB978 \uBAA8\uB798"
+  - key: Dryad_TargetAOE_Telegraph
+    prefab: {fileID: 1709142998214916671, guid: a2d63b75c216a704a9518e7ae23c335d, type: 3}
+    description: "\uB4DC\uB77C\uC774\uC5B4\uB4DC \uAF43\uBC2D \uD3ED\uBC1C \uC608\uACE0
+      (\uBC18\uC9C0\uB984 1)"

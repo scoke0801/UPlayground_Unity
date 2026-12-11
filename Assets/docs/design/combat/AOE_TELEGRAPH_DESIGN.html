@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>범위 공격 예고 설계 · UPlayground</title>
+<style>
+:root{color-scheme:dark;--bg:#151918;--paper:#1d2422;--text:#edf0e9;--muted:#b7c4bb;--line:#3b4942;--accent:#f3b994;--link:#aee1cb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.72 system-ui,'Malgun Gothic',sans-serif}main,header{width:min(1100px,calc(100% - 36px));margin:auto}header{padding:62px 0 26px;border-bottom:1px solid var(--line)}h1,h2,h3{line-height:1.28;word-break:keep-all}h1{font-size:clamp(2.3rem,6.2vw,4.8rem);margin:4px 0 17px;letter-spacing:-.07em}h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.045em;margin:0 0 20px}h3{font-size:1.18rem;margin:24px 0 10px}p{margin:0 0 13px}header p{max-width:760px}small,.muted,figcaption{color:var(--muted)}a{color:var(--link);text-underline-offset:.2em}a:hover{color:#fff}nav{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:22px}section{padding:37px 0;border-bottom:1px solid var(--line)}figure{margin:0}img{display:block;width:100%;height:auto;background:#252c2a;border:1px solid var(--line)}figcaption{font-size:.9rem;margin-top:9px}strong{color:var(--accent)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.ref{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;padding:19px 0;border-top:1px solid var(--line);align-items:start}.ref h3{margin-top:0}.wide{max-width:850px}.table{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:10px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--paper);word-break:keep-all}code{color:#e9d5bd;overflow-wrap:anywhere}li{margin:.45em 0}.lab{background:var(--paper);border:1px solid var(--line);padding:14px}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 10px}label{display:inline-flex;align-items:center;gap:6px}button,select{padding:5px 9px;font:inherit;color:inherit;background:#26342e;border:1px solid #65766c;border-radius:3px}input{accent-color:#f3b994}canvas{display:block;width:100%;height:auto;border:1px solid var(--line)}footer{padding:24px 0 40px}@media(max-width:710px){.grid,.ref{grid-template-columns:1fr}header{padding-top:32px}section{padding:28px 0}}@media print{:root{color-scheme:light;--bg:#fff;--paper:#f3f3f3;--text:#171a19;--muted:#404a43;--line:#aeb7b1;--accent:#713824;--link:#145640}.ref,figure,.lab,tr{break-inside:avoid}code{color:#542f21}button,select{color:#171a19;background:white}}
+</style>
+</head>
+<body>
+<header>
+<small>UPlayground 전투 설계 · 2026.12.10</small>
+<h1>범위 공격 예고 설계</h1>
+<p>첫 프레임에 피해야 할 범위를 보여주고, 경계 안에서 차오르는 빛으로 타격 시점을 알린다. 패리 신호는 적에게, 피해 범위는 발밑에 둔다. 첫 적용 대상은 Dryad의 원형 범위기다.</p>
+<nav aria-label="문서 목차"><a href="#references">게임 레퍼런스</a><a href="#current">현재 구현</a><a href="#visual">화면 시안</a><a href="#unity">Unity 적용</a><a href="#verification">검증</a></nav>
+</header>
+<main>
+<section id="references">
+<h2>세 게임의 전투 화면에서 취할 것</h2>
+<article class="ref">
+<figure><a href="../../../../docs/work-status/aoe-telegraph-references/mabinogi-stomp.png"><img alt="글라스 기브넨 몸체 주위로 붉은 점무늬가 보이는 대지 짓밟기" src="../../../../docs/work-status/aoe-telegraph-references/mabinogi-stomp.png"></a><figcaption>대지 짓밟기. 보스가 화면을 가려도 발밑 붉은 점무늬가 드러난다. <a href="https://mabinogimobile.nexon.com/Community/Tip/2905000">넥슨 커뮤니티 공략 캡처</a></figcaption></figure>
+<div><h3>마비노기 모바일 · 안쪽과 바깥쪽</h3><p>글라스 기브넨 공략은 보스 주변을 내려찍는 대지 짓밟기와 바깥을 베는 폭풍 가르기가 연달아 나오는 상황을 설명한다. 정지 화면에서는 대지 짓밟기의 붉은 점무늬와 폭풍 가르기의 푸른 베기 궤적을 확인할 수 있다.</p><p><strong>적용</strong> 위험 원과 위험 고리를 다른 실루엣으로 표시한다. 고리의 가운데가 실제 안전하다면 바닥을 비워 둔다. 발밑이 화면에 일부만 남아도 알 수 있게 위험 면에 낮은 밀도의 패턴을 둔다.</p><p><a href="../../../../docs/work-status/aoe-telegraph-references/mabinogi-storm.png">폭풍 가르기 캡처</a></p></div>
+</article>
+<article class="ref">
+<figure><a href="../../../../docs/work-status/aoe-telegraph-references/relink-paradise-lost.png"><img alt="루시퍼의 파라다이스 로스트. 붉은 폭발 아래 보라색 바닥 원형 경계가 보인다" src="../../../../docs/work-status/aoe-telegraph-references/relink-paradise-lost.png"></a><figcaption>파라다이스 로스트. 오른쪽 폭발 아래에 보라색 원형 경계가 남아 있다. <a href="https://www.nyacchi.com/granblue-lucifer/">냐치의 루시퍼 솔로 공략 캡처</a></figcaption></figure>
+<div><h3>그랑블루 판타지 리링크 · 연속 위험과 이동 경로</h3><p>파라다이스 로스트 공략 화면에는 바닥의 복수 원형 위험 표식이 보인다. Final Rebellion에서는 추적 원의 폭발 뒤에 감속 구역이 남고, 별도의 범위 공격이 이어진다.</p><p><strong>적용</strong> 여러 표식이 뜰 때 가까운 타격의 경계를 가장 뚜렷하게 표시한다. 다음 타격은 옅은 경계로 남기고, 지속 피해는 점무늬로 보여준다. 각각의 표식 사이로 이동 가능한 바닥이 보여야 한다.</p><p><a href="https://dotesports.com/granblue-fantasy/news/how-to-beat-lucilius-in-granblue-fantasy-relink#h-how-to-win-the-fight-against-lucilius-in-granblue-fantasy-relink">Dot Esports 공략과 지면 예고 캡처</a></p></div>
+</article>
+<article class="ref">
+<figure><a href="../../../../docs/work-status/aoe-telegraph-references/wuthering-tambourine.jpg"><img alt="명조 탬버린 듀오 전투의 바닥에 보이는 여러 자주색 호와 빈 공간" src="../../../../docs/work-status/aoe-telegraph-references/wuthering-tambourine.jpg"></a><figcaption>탬버린 듀오. 얇은 보라색 선 사이로 바닥이 읽힌다. <a href="https://www.sportskeeda.com/esports/how-defeat-tambourine-duo-wuthering-waves">Sportskeeda 공략 캡처</a></figcaption></figure>
+<div><h3>명조 · 얇은 바닥 경계와 적의 대응 신호</h3><p>탬버린 듀오 화면에는 여러 보라색 호가 겹친다. 명조의 패리 안내는 적에게 표시되는 링을 사용하며, 바닥 범위 표식과 시선의 위치가 다르다.</p><p><strong>적용</strong> 옅은 면과 얇은 밝은 선으로 범위를 표시해 적의 자세와 지면 텍스처가 함께 보이게 한다. 패리 가능 여부는 기존 적 중심 표시로 읽게 한다.</p><p><a href="https://gamewith.jp/wutheringwaves/450230">GameWith 패리 안내</a></p></div>
+</article>
+<p class="muted">사진은 각 패턴의 한 장면이다. 시간차와 대처법은 연결된 공략 설명을 참고했다.</p>
+</section>
+<section id="current">
+<h2>현재 구현과 달라져야 할 지점</h2>
+<div class="grid"><figure><a href="../../../../docs/work-status/forest-warden-boss-evidence/zone-eruption.png"><img loading="lazy" src="../../../../docs/work-status/forest-warden-boss-evidence/zone-eruption.png" alt="숲의 수호자 기존 장판. 주황색 테두리와 반투명 붉은 채움이 평지에 표시된다"></a><figcaption>숲의 수호자 뿌리 분출 기존 Unity 평지 캡처. <a href="../../../../docs/work-status/forest-warden-boss.md">기존 검증 기록</a></figcaption></figure><div><p><code>GroundTelegraphZoneView</code>는 바닥 면, 채움 원, 테두리로 구성된 프리팹에서 안쪽 원의 스케일을 조절한다. <code>EnemyCombat</code>은 원형만 표시하며, 중심에서 지면 높이를 한 번 보정한 뒤 판정에 예고 위치를 재사용할 수 있다.</p><p>표시 인스턴스 목록과 달리 채움 뷰는 단일 필드에 보관된다. 채움은 다음 <code>BeginCollisionEvent</code>를 읽는다. 같은 시전에 예고가 겹치거나 피해가 투사체 착탄으로 발생하는 경우, 각 예고를 자기 판정과 직접 연결하는 계약이 필요하다.</p><p>반경에 <code>telegraphRadiusScale</code>이 별도로 곱해진다. 표시를 키우면 판정선도 바뀐 것처럼 보일 수 있다. 경사·계단에서는 평면 메시에 가려지거나 뜨는 구간도 확인해야 한다.</p></div></div>
+<p class="muted"><a href="../../../02.Scripts/GameActor/Component/Enemy/EnemyCombat.cs">EnemyCombat</a> · <a href="../../../02.Scripts/GameActor/Combat/Telegraph/GroundTelegraphZoneView.cs">GroundTelegraphZoneView</a> · <a href="../../../02.Scripts/GameActor/Object/Projectile/AOEProjectile.cs">AOEProjectile</a></p>
+<h3>Dryad의 첫 적용 범위</h3>
+<p>숲의 수호자(<code>ForestWarden</code>)는 엔트 모델과 모션을 바탕으로 만든 별도 지상 보스다. 위 캡처는 기존 장판의 비교 자료다. Dryad에는 <code>Dryad_skill_AOE</code> 모션 에셋이 있다. 현재 <code>Dryad_MotionSet</code>에 이 모션 매핑이 없고 모션 에셋의 이벤트 목록도 비어 있다. 기존 Dryad 공격 3종은 모션 콘텐츠 보류 상태라 이 중 하나를 임의로 범위기로 지정할 근거가 없다. <a href="monster/FOREST_WARDEN_BOSS_DESIGN.md">숲의 수호자 설계</a> · <a href="../../../10.Datas/Actor/Animation/ActorMotion/MotionSet/Dryad/Dryad_skill_AOE.asset">Dryad AOE 모션</a> · <a href="../../../10.Datas/Actor/Animation/ActorMotion/MotionSet/Dryad/Dryad_MotionSet.asset">Dryad 모션 매핑</a></p>
+<p>첫 시안은 대상 발밑에 고정되는 원형 1회 공격이다. Dryad가 공중에 있어도 대상이 서 있는 지면의 같은 층에 경계를 표시한다. 클립을 미리 재생해 시전이 읽히는 프레임과 충격 프레임을 잡은 뒤, AOE 전용 MotionKey와 HitPhase를 연결한다. 반경과 예고 시간은 실제 회피 거리와 클립을 보고 정한다.</p>
+</section>
+<section id="visual">
+<h2>표시 규칙과 시안</h2>
+<div class="lab"><div class="controls"><label>모양 <select id="shape"><option value="circle">원</option><option value="ring">고리</option><option value="line">직선</option><option value="cone">부채꼴</option></select></label><label>예고 진행 <input id="progress" type="range" min="0" max="100" value="46"></label><output id="phase" for="progress">46%</output><label><input id="overlap" type="checkbox"> 다음 공격 표시</label><label><input id="mono" type="checkbox"> 흑백</label></div>
+<canvas id="preview" width="800" height="400" role="img" aria-label="사선 시점에서 외곽선, 진행 경계 및 다음 공격을 비교하는 범위 공격 예고 시안">현재 위험은 실선, 다음 위험은 점선으로 표시한다.</canvas><p class="muted" style="margin:8px 0 0">시안에서 흰 점은 플레이어다. 조절 막대를 움직여도 외곽선은 고정된다. 진행 표시가 최종 경계에 닿는 순간이 타격이다.</p></div>
+<div class="table"><table><thead><tr><th>상황</th><th>화면 규칙</th></tr></thead><tbody>
+<tr><td>처음 표시</td><td>짙은 받침선과 밝은 실선, 낮은 불투명도의 위험 면을 함께 띄운다. 원과 고리는 즉시 전체 경계를 표시한다.</td></tr>
+<tr><td>추적과 고정</td><td>추적 중에는 끊긴 외곽선이 대상을 따라간다. 마지막으로 위치를 확정하면 실선으로 바꾸고 짧은 음으로 한 번 알린다. P0의 고정형은 시작부터 실선으로 표시한다.</td></tr>
+<tr><td>판정 임박</td><td>면 안의 진행 경계가 판정 시점에 최종 경계에 닿는다. 시안 초기값은 마지막 20%부터 밝은 외곽선을 사용한다. 타격 전에 외곽선을 확대하거나 여러 번 점멸시키지 않는다.</td></tr>
+<tr><td>타격과 지속 위험</td><td>타격 시 진행 경계를 제거하고 확정 위치에서 충격 FX와 소리를 재생한다. 피해가 지속될 때는 판정이 살아 있는 동안 점무늬와 경계를 표시한다. 다음 타격은 옅은 점선으로 대기시킨다.</td></tr>
+<tr><td>여러 위험의 중첩</td><td>플레이어 발밑과 닿는 위험을 우선하고, 같은 조건에서는 가장 이른 타격을 강조한다. 영역 채움은 합산 밝기를 제한하고 가까운 위험의 경계를 위에 그린다. 덜 중요한 위험도 외곽선은 유지한다.</td></tr>
+</tbody></table></div>
+</section>
+<section id="unity">
+<h2>Unity 적용 설계</h2>
+<ol>
+<li><strong>공격 단일 소스.</strong> BT는 공격을 선택한다. <code>AbilitySetSO → AbilityAttackInfo.motionKey → MotionSet</code>에서 실행을 해석한다. HitPhase 또는 실제 투사체 판정에서 형상과 치수를 읽는다. 표시 프로필 SO는 색, 선과 채움, 단계별 곡선, 음향만 가진다. 경계선의 중심은 판정선에 둔다.</li>
+<li><strong>시전별 판정 예약.</strong> 시전 인스턴스와 HitPhase, 같은 phase 안의 발생 순번을 묶어 개별 예고를 식별한다. 고정형은 시작 시 중심·회전·치수·층을 확정한다. 추적형은 고정 시점까지 위치를 갱신하고 마지막 좌표를 이후 타격과 공유한다. 투사체가 같은 지점을 사용한다면 재투영으로 중심이나 층이 바뀌지 않게 한다.</li>
+<li><strong>공격 시계.</strong> 근접 장판은 해당 HitPhase의 Collision 시작, 즉시형 투사체는 실제 활성 시작에 맞춘다. 비행 투사체는 착탄이 확정된 경우에만 카운트다운을 표시한다. 비행 속도·충돌로 시점이 가변이면 착탄 이벤트를 받아 전환하고, 선행 화면은 위치 예고로 표시한다. 모션 감속·히트스톱·일시정지는 같은 시계로 전달한다.</li>
+<li><strong>URP 표시.</strong> 기존 FX 풀을 통해 원형 프리뷰 뷰를 붙인다. P0에서 URP 투영을 평면 메시와 비교한다. 월드 XZ 좌표에서 형상을 평가하고, 표면 법선과 투영 높이를 제한한다. Terrain·메시 바닥·다리 수신 설정을 검증하고 액터·벽·교량 아래 다른 층으로 새는 경우를 확인한다. 해당 바닥의 메시가 투영을 받지 못하면 그 지면에 기하를 투영한 메시를 같은 뷰 계약으로 사용한다. 중심 지면 탐색 실패 시 경고를 남기고 P0 이식 대상에서 제외한다.</li>
+<li><strong>판정이 다른 경우.</strong> <code>AOEProjectile</code>의 구형 OverlapSphere를 평평한 원 하나로 보이게 하면 높이 차에서 오해가 생긴다. 1차에는 높이 편차가 작은 바닥의 기존 근접 AOE만 적용한다. 프로젝트 투사체 확장 시 지면 단면과 높이 허용 범위를 검증하고, 층별 피해가 필요한 경우 판정과 표시가 동일한 층 규칙을 읽도록 한다.</li>
+<li><strong>정리와 저작 검증.</strong> 정상 타격, 경직 취소, 사망, 상태 이탈, 씬 전환에서 미발동 예고를 반납한다. 이미 생성되어 독립 수명을 갖는 지속 피해는 투사체가 종료를 알린다. 풀 재사용 시 진행도·색·앵커를 초기화한다. 저작 검사에서 지원 형상, 대상 이벤트 누락·모호성, 예약 반경과 렌더 입력 차이를 검출한다.</li>
+</ol>
+<div class="table"><table><thead><tr><th>단계</th><th>적용 대상</th><th>다음 단계 기준</th></tr></thead><tbody>
+<tr><td>P0 · 원형 한 패턴</td><td>Dryad AOE의 모션·판정 연결을 먼저 성립시킨다. 같은 판정에서 숲의 수호자 방식의 평면 메시와 지면 투영 시안을 A/B 비교한다.</td><td>Dryad 시전·타격의 기준 프레임을 확보하고, 평지와 경사에서 경계·타이밍·지면 수신을 확인한다.</td></tr>
+<tr><td>P1 · 연속과 중첩</td><td>Dryad AOE의 예고를 같은 전투 검증 환경에서 서로 다른 시점으로 겹쳐 표시한다.</td><td>피할 방향과 첫 타격 순서를 읽을 수 있고, 다른 예고가 앞선 타격에 의해 사라지지 않는다.</td></tr>
+<tr><td>P2 · 형상과 착탄</td><td>실제 대응 판정이 있는 공격부터 고리·직선·부채꼴, 착탄 예고와 지속 피해 도입.</td><td>형상별 안팎과 높이·수명 일치. 경사가 있는 실전 지역에서 가독성·성능 확인.</td></tr>
+</tbody></table></div>
+</section>
+<section id="verification">
+<h2>확인 기준</h2>
+<div class="table"><table><thead><tr><th>확인</th><th>통과 목표</th></tr></thead><tbody>
+<tr><td>공간</td><td>고정 좌표에서 경계 안·밖의 표본을 찍고, 기준 오차 0.10m 이내에서 점 좌표와 시각 경계가 일치하는지 비교한다. 액터 판정에는 실제 콜라이더 크기까지 반영한다. 사구·계단·다리 위아래에서 동일 시나리오를 재현한다.</td></tr>
+<tr><td>시점·정리</td><td>60fps와 30fps에서 실제 판정 로그와 영상의 타격 신호를 대조한다. 차이는 렌더 프레임 1개 이내를 목표로 한다. 히트스톱·모션 감속·일시정지·취소·사망·풀 재사용을 반복한다.</td></tr>
+<tr><td>가독성</td><td>밝은 사막, 어두운 숲, 높은 파티클 밀도를 기본 TPS·락온 카메라에서 비교한다. 무음·흑백에서도 플레이어 발밑의 위험과 탈출 방향, 먼저 터지는 표식을 구분하는지 확인한다. 초견 5명 중 4명이 예고의 위험 방향과 순서를 맞히는 것을 실험 목표로 둔다.</td></tr>
+<tr><td>성능</td><td>같은 카메라 경로와 그래픽 설정에서 기존/신규 1·4·8개 표식의 GPU와 CPU, 드로우콜을 비교한다. 풀 준비 후 표시 갱신당 GC 0 B를 목표로 한다. GPU 예산은 실제 기준 기기 계측 후 확정한다.</td></tr>
+</tbody></table></div>
+<p style="margin-top:15px">수치는 프로토타입 검증 목표다. 현재 단계와 작업 기록은 상태 문서에서 확인할 수 있다. <a href="../../../../docs/work-status/aoe-telegraph.md">작업 상태</a> · <a href="../../../../docs/wiki/combat.md">전투 위키</a></p>
+</section>
+<footer><small>외부 게임 화면은 전투 예고 분석용 인용이며 각 캡처 아래에 출처를 표기했다.</small></footer>
+</main>
+<script>
+const canvas = document.querySelector('#preview');
+const ctx = canvas.getContext('2d');
+const shape = document.querySelector('#shape');
+const progress = document.querySelector('#progress');
+const overlap = document.querySelector('#overlap');
+const mono = document.querySelector('#mono');
+const phase = document.querySelector('#phase');
+
+function geometry(type, ratio) {
+  ctx.beginPath();
+  if (type === 'circle' || type === 'ring') {
+    const inner = type === 'ring' ? 74 : 0;
+    ctx.arc(0, 0, inner + (150 - inner) * ratio, 0, Math.PI * 2);
+    if (inner) {
+      ctx.moveTo(inner, 0);
+      ctx.arc(0, 0, inner, 0, Math.PI * 2);
+    }
+  } else if (type === 'line') {
+    ctx.rect(-155, -53, 310 * ratio, 106);
+  } else {
+    ctx.moveTo(-112, 0);
+    ctx.arc(-112, 0, 255 * ratio, -.57, .57);
+    ctx.closePath();
+  }
+}
+
+function draw() {
+  const time = Number(progress.value) / 100;
+  phase.textContent = time === 1 ? '타격' : `${progress.value}%`;
+  ctx.fillStyle = '#192420';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = '#30403a';
+  for (let x = -500; x <= 1300; x += 70) {
+    ctx.beginPath();
+    ctx.moveTo(400 + (x - 400) * .35, 0);
+    ctx.lineTo(x, 400);
+    ctx.stroke();
+  }
+  for (const y of [40, 84, 139, 212, 307]) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(800, y);
+    ctx.stroke();
+  }
+  if (overlap.checked) {
+    ctx.save();
+    ctx.translate(530, 173);
+    ctx.scale(1, .54);
+    geometry('circle', 1);
+    ctx.strokeStyle = '#aaa8a6';
+    ctx.lineWidth = 3;
+    ctx.setLineDash([10, 9]);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.save();
+  ctx.translate(348, 230);
+  ctx.scale(1, .54);
+  geometry(shape.value, 1);
+  ctx.fillStyle = mono.checked ? '#e6e5df22' : '#dc6d4728';
+  ctx.fill('evenodd');
+  if (time > 0) {
+    geometry(shape.value, time);
+    ctx.fillStyle = mono.checked ? '#ffffff40' : '#f17a5655';
+    ctx.fill('evenodd');
+    ctx.strokeStyle = mono.checked ? '#e8e8e8' : '#f4a38c';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+  geometry(shape.value, 1);
+  ctx.strokeStyle = '#110f0f';
+  ctx.lineWidth = 10;
+  ctx.stroke();
+  ctx.strokeStyle = mono.checked || time >= .8 ? '#ffefde' : '#ff976d';
+  ctx.lineWidth = time === 1 ? 6 : 4;
+  ctx.stroke();
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(400, 258, 7, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff';
+  ctx.fill();
+  ctx.strokeStyle = '#161c19';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+for (const input of [shape, progress, overlap, mono]) input.addEventListener('input', draw);
+draw();
+</script>
+</body>
+</html>

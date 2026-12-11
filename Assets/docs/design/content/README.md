@@ -2,6 +2,10 @@
 
 스토리, 퀘스트, 세계관 설정, 연출에 관한 설계.
 
+## 문서
+
+- [RIVER_BASIN_CONTENT_PLACEMENT_DESIGN.md](RIVER_BASIN_CONTENT_PLACEMENT_DESIGN.md) — River Basin 4km 전역의 퀘스트·몬스터·아이템·상호작용·퍼즐 배치 설계.
+
 ## 하위 폴더
 
 | 폴더 | 내용 |

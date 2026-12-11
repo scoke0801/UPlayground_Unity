@@ -493,6 +493,21 @@ namespace UPlayGround.Dialogue
         internal void NotifyChoicePresented(List<ChoiceData> choices) =>
             OnChoicePresented?.Invoke(choices);
 
+        internal void RunAfterMainDialogue(Action callback)
+        {
+            if (_executingActionChannel == DialogueChannel.Main
+                && _executingActionNode?.nodeType == NodeType.End
+                && !_isExecutingSkippedNodeActions
+                && _runners.TryGetValue(DialogueChannel.Main, out DialogueRunner runner))
+            {
+                runner.OnCurrentRequestCompleted(() =>
+                {
+                    if (!_isClosingSessions && !runner.HasPendingWork)
+                        callback();
+                });
+            }
+        }
+
         internal void NotifyDialogueEnd(DialogueChannel channel)
         {
             if (channel == DialogueChannel.Main) ClearExpressionSession();
@@ -1325,13 +1340,17 @@ namespace UPlayGround.Dialogue
         public DialogueGraphSO Graph { get; }
         public IWorldActor PartnerOverride { get; }
         public string PartnerSpeakerId { get; }
+        public Action AfterCompletion { private get; set; }
 
         public void Complete()
         {
             Action callback = _onCompleted;
+            Action afterCompletion = AfterCompletion;
             _onCompleted = null;
             _onCancelled = null;
+            AfterCompletion = null;
             callback?.Invoke();
+            afterCompletion?.Invoke();
         }
 
         public void Cancel()
@@ -1339,6 +1358,7 @@ namespace UPlayGround.Dialogue
             Action callback = _onCancelled;
             _onCompleted = null;
             _onCancelled = null;
+            AfterCompletion = null;
             callback?.Invoke();
         }
 
@@ -1384,6 +1404,12 @@ namespace UPlayGround.Dialogue
         private DialogueNodeSO  _currentNode;
         private readonly List<ChoiceData> _visibleChoices = new();
         public  bool            IsRunning { get; private set; }
+
+        public void OnCurrentRequestCompleted(Action callback)
+        {
+            if (_currentRequest != null)
+                _currentRequest.AfterCompletion = callback;
+        }
 
         /// <summary>실행 중이거나 대기 큐에 요청이 남아 있는지 여부.</summary>
         public  bool            HasPendingWork => IsRunning || _queue.Count > 0;

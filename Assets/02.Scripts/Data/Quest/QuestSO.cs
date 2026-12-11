@@ -24,6 +24,13 @@ namespace UPlayGround.Data.Quest
     [CreateAssetMenu(fileName = "QuestSO", menuName = "UPlayGround/퀘스트/Quest")]
     public class QuestSO : ScriptableObject
     {
+        [System.Serializable]
+        public struct GuildPosting
+        {
+            public string requester;
+            public string grade;
+        }
+
         [Header("기본 정보")]
         [Tooltip("퀘스트 고유 ID. 전체 DB에서 유일해야 함.")]
         public string questId;
@@ -33,6 +40,10 @@ namespace UPlayGround.Data.Quest
         [Tooltip("퀘스트 슬롯에 표시되는 짧은 한 줄 부제(요약). 비우면 questDescription로 대체.")]
         public string shortSummary;
         [TextArea] public string questDescription;
+
+        [Header("길드 의뢰서")]
+        [Tooltip("접수대에서 보여 줄 의뢰자와 평가 정보입니다.")]
+        public GuildPosting guildPosting;
 
         [Header("콘텐츠 상태")]
         [Tooltip("현재 플레이어 빌드의 QuestDatabase에 포함할지 여부. 미완성·레거시 초안은 에셋과 GUID를 보존한 채 끌 수 있다.")]

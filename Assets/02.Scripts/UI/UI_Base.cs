@@ -153,7 +153,7 @@ namespace UPlayGround.UI
             }
         }
 
-        private static void PlayDefaultButtonSound()
+        protected static void PlayDefaultButtonSound()
         {
             Svc.Sound?.PlayUi(GameSoundKey.UiClick);
         }

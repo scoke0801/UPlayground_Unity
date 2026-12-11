@@ -218,7 +218,7 @@ MonoBehaviour:
   typingSpeed: 0.04
   autoAdvanceDuration: 0
   textPresentation: 0
-  nextNodeId: bye
+  nextNodeId: guild_board_menu
   trueNextNodeId: 
   falseNextNodeId: 
   choices: []
@@ -259,6 +259,88 @@ MonoBehaviour:
   focusDelaySeconds: 0
   focusShotType: 0
   editorPosition: {x: 275, y: 420}
+--- !u!114 &-3045344192088387255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99b98073aa12b9744851f800342efc1c, type: 3}
+  m_Name: OpenGuildQuestBoard
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Dialogue.OpenGuildQuestBoardDialogueActionSO
+  _overview: {fileID: 11400000, guid: 61f1dc5654fda3c46bb7ac8c11ab1fb7, type: 2}
+  _boardPrefab: {fileID: 1695341435482453896, guid: e30195ae53936584fa46a6ab6ce4f0ee, type: 3}
+--- !u!114 &-2755288066097323370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: open_guild_board
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: open_guild_board
+  nodeType: 4
+  channel: 0
+  speakerId:
+  dialogueText:
+  portrait: {fileID: 0}
+  expressionMode: 0
+  expression: 0
+  applyExpressionToForeground: 0
+  suppressFaceLook: 0
+  suppressFaceBlink: 0
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  textPresentation: 0
+  nextNodeId:
+  trueNextNodeId:
+  falseNextNodeId:
+  choices: []
+  condition: {fileID: 0}
+  eventActions:
+  - {fileID: -3045344192088387255}
+  stageBeat:
+    enabled: 0
+    actorSpeakerId:
+    targetSpeakerId:
+    useInitialTargetPose: 0
+    localOffset: {x: 0, y: 0, z: 0}
+    move: 0
+    faceMovement: 1
+    holdSeconds: 1
+    speedMultiplier: 0.35
+    stopDistance: 0.2
+    timeoutSeconds: 5
+    timeoutPolicy: 0
+  stageMotion: {fileID: 0}
+  stagePropPrefab: {fileID: 0}
+  stagePropBone: 18
+  stagePropLocalPosition: {x: 0, y: 0, z: 0}
+  stagePropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  stagePropLocalScale: {x: 1, y: 1, z: 1}
+  speakerMotionId:
+  speakerMotionCategory: 0
+  listenerMotionId:
+  listenerMotionCategory: 0
+  cameraRecording: {fileID: 0}
+  shotType: 0
+  shotTransition: 0
+  listenerSpeakerId:
+  reactionSpeakerId:
+  shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
+  focusSpeakerId:
+  focusHoldSeconds: 0
+  focusDelaySeconds: 0
+  focusShotType: 0
+  editorPosition: {x: 3050, y: 245}
 --- !u!114 &-2499425733866751311
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -620,6 +702,8 @@ MonoBehaviour:
   - {fileID: -291936248929959981}
   - {fileID: 720903370959544122}
   - {fileID: -802108858507591042}
+  - {fileID: 5219854115059434814}
+  - {fileID: -2755288066097323370}
   silentParticipantSpeakerIds: []
 --- !u!114 &720903370959544122
 MonoBehaviour:
@@ -933,6 +1017,81 @@ MonoBehaviour:
   focusDelaySeconds: 0
   focusShotType: 0
   editorPosition: {x: 825, y: 0}
+--- !u!114 &5219854115059434814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: guild_board_menu
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: guild_board_menu
+  nodeType: 1
+  channel: 0
+  speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
+  dialogueText:
+  portrait: {fileID: 0}
+  expressionMode: 0
+  expression: 0
+  applyExpressionToForeground: 0
+  suppressFaceLook: 0
+  suppressFaceBlink: 0
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  textPresentation: 0
+  nextNodeId:
+  trueNextNodeId:
+  falseNextNodeId:
+  choices:
+  - choiceText: "\uC758\uB8B0 \uBCF4\uAE30"
+    nextNodeId: open_guild_board
+    displayCondition: {fileID: 0}
+    isGreyedOut: 0
+  - choiceText: "\uB3CC\uC544\uAC00\uAE30"
+    nextNodeId: bye
+    displayCondition: {fileID: 0}
+    isGreyedOut: 0
+  condition: {fileID: 0}
+  eventActions: []
+  stageBeat:
+    enabled: 0
+    actorSpeakerId:
+    targetSpeakerId:
+    useInitialTargetPose: 0
+    localOffset: {x: 0, y: 0, z: 0}
+    move: 0
+    faceMovement: 1
+    holdSeconds: 1
+    speedMultiplier: 0.35
+    stopDistance: 0.2
+    timeoutSeconds: 5
+    timeoutPolicy: 0
+  stageMotion: {fileID: 0}
+  stagePropPrefab: {fileID: 0}
+  stagePropBone: 18
+  stagePropLocalPosition: {x: 0, y: 0, z: 0}
+  stagePropLocalEulerAngles: {x: 0, y: 0, z: 0}
+  stagePropLocalScale: {x: 1, y: 1, z: 1}
+  speakerMotionId:
+  speakerMotionCategory: 0
+  listenerMotionId:
+  listenerMotionCategory: 0
+  cameraRecording: {fileID: 0}
+  shotType: 0
+  shotTransition: 0
+  listenerSpeakerId:
+  reactionSpeakerId:
+  shotDistanceOverride: 0
+  shotLookAtHeightOffset: 0
+  focusSpeakerId:
+  focusHoldSeconds: 0
+  focusDelaySeconds: 0
+  focusShotType: 0
+  editorPosition: {x: 2780, y: 245}
 --- !u!114 &6230605376821119634
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1027,7 +1186,7 @@ MonoBehaviour:
   m_Name: complete
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
   nodeId: complete
-  nodeType: 4
+  nodeType: 3
   channel: 0
   speakerId: 
   dialogueText: 
@@ -1040,7 +1199,7 @@ MonoBehaviour:
   typingSpeed: 0.04
   autoAdvanceDuration: 0
   textPresentation: 0
-  nextNodeId: 
+  nextNodeId: guild_board_menu
   trueNextNodeId: 
   falseNextNodeId: 
   choices: []

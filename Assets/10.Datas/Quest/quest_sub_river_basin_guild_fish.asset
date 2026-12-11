@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_sub_river_basin_guild_fish
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_sub_river_basin_guild_fish
+  questName: "\uAE38\uB4DC \uBD80\uC5CC\uC758 \uC800\uB141\uAC70\uB9AC"
+  questType: 1
+  shortSummary: "\uBB3C\uACE0\uAE30 2\uB9C8\uB9AC \uB09A\uAE30"
+  questDescription: "\uAE38\uB4DC \uBD80\uC5CC\uC5D0 \uC0DD\uC120\uC774 \uD544\uC694\uD558\uB2E4.
+    \uD638\uC22B\uAC00 \uB09A\uC2DC\uD130\uC5D0\uC11C \uBB3C\uACE0\uAE30\uB97C \uC7A1\uC790."
+  guildPosting:
+    requester: "길드 주방장"
+    grade: E
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds:
+  - quest_main_river_basin_road
+  requiredStoryProgress: 0
+  autoAcceptOnNewGame: 0
+  autoAcceptNextQuestIds: []
+  objectives:
+  - objectiveId: fish
+    description: "\uBB3C\uACE0\uAE30 2\uB9C8\uB9AC \uB09A\uAE30"
+    type: 0
+    targetId: 100008
+    npcId: 0
+    targetStringId: 
+    markerLocationId: rb_lakeside_life_fish
+    markerIntent: 3
+    requiredCount: 2
+    revealAfterObjectiveIds: []
+    satisfiedByFact: 0
+    factArgument: 
+    supersededByObjectiveIds: []
+  reward:
+    gold: 40
+    exp: 0
+    items: []
+  showInHudOnUpdate: 1
+  isRepeatable: 0
+  autoComplete: 1
+  suppressCompletionPresentation: 0

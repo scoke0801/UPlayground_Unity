@@ -46,6 +46,7 @@ namespace UPlayGround.UI
         public UICommonButtonClickResult LastClickResult { get; private set; } = UICommonButtonClickResult.None;
 
         public event Action<UICommonButtonClickResult> OnClickResultChanged;
+        public event Action Selected;
 
         private Func<UICommonButtonClickResult> _clickResultHandler;
         private Vector3 _baseScale;
@@ -142,6 +143,7 @@ namespace UPlayGround.UI
         {
             _selected = true;
             ApplyVisual(animate: true);
+            Selected?.Invoke();
         }
 
         public void OnDeselect(BaseEventData eventData)

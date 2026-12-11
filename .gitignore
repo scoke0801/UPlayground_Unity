@@ -1174,3 +1174,45 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/Enemy/SakuraDragon.meta
 !/Assets/10.Datas/Actor/Enemy/SakuraDragon/
 !/Assets/10.Datas/Actor/Enemy/SakuraDragon/**
+
+# Dryad 전투 모션·상체 마스크와 AOE 예고 프리팹
+!/Assets/10.Datas/Actor/Animation.meta
+!/Assets/10.Datas/Actor/Animation/
+/Assets/10.Datas/Actor/Animation/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/
+/Assets/10.Datas/Actor/Animation/ActorMotion/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Dryad.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Dryad/
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Dryad/**
+!/Assets/10.Datas/Actor/Animation/AvatarMask.meta
+!/Assets/10.Datas/Actor/Animation/AvatarMask/
+/Assets/10.Datas/Actor/Animation/AvatarMask/*
+!/Assets/10.Datas/Actor/Animation/AvatarMask/DryadUpperBody.mask*
+!/Assets/03.Prefabs/FX.meta
+!/Assets/03.Prefabs/FX/
+/Assets/03.Prefabs/FX/*
+!/Assets/03.Prefabs/FX/DryadTelegraph.meta
+!/Assets/03.Prefabs/FX/DryadTelegraph/
+!/Assets/03.Prefabs/FX/DryadTelegraph/**
+
+# 원형 미궁탑 마을 모듈형 집 프리팹
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/TowerVillage.meta
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/TowerVillage/
+!/Assets/03.Prefabs/Environment/RiverBasinWorld/TowerVillage/**
+
+# 모델 원본(FBX)은 폴더 경로 단위로 추적하지 않는다. 앞선 폴더 예외보다 우선하도록 파일 끝에 둔다.
+/Assets/05.Models/**/*.fbx
+/Assets/05.Models/**/*.fbx.meta
+/Assets/08.Models/**/*.fbx
+/Assets/08.Models/**/*.fbx.meta
+/Assets/10.Datas/**/*.fbx
+/Assets/10.Datas/**/*.fbx.meta
+/Assets/10.Datas/Actor/Enemy/DitchDog/Animation.meta
+/Assets/WorldBuilder/**/*.fbx
+/Assets/WorldBuilder/**/*.fbx.meta
+/ArtSource/**/*.fbx
+/Tools/**/*.fbx

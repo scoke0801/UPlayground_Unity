@@ -17,8 +17,25 @@
 | Fantasy Props MegaKit | [ExternalAssets/Prop](../../Assets/ExternalAssets/Prop/Quaternius%20Fantasy%20Props%20MegaKit/) | 94 | 13 |
 
 - Unity 6000.3.21f1에서 FBX 272개를 모두 GameObject로 로드했다. 메시 누락과 재질 슬롯 초과는 0건이다. 원본 ZIP과 FBX 해시가 272개 모두 일치했고, 추가 파일의 Unity 메타가 전부 생성됐다. Console의 재질 슬롯 오류 8건은 이번 팩의 첫 임포트 전에 기록됐다.
-- Village의 덩굴 6개와 철제 울타리 2개는 기본 임포트에서 색상 텍스처를 가져오지 않았다. 제공 텍스처는 같은 팩에 포함돼 있다. Bestiary 2종은 기본 Unity 임포트 유형인 Generic 상태이며 제작사 안내의 Humanoid, Bake Axis Conversion, 전용 모션 연결은 실제 몬스터 제작 단계에서 확인한다. 씬 배치와 TPS 품질 검수는 미수행이다.
+- Village의 덩굴 6개와 철제 울타리 2개는 기본 임포트에서 색상 텍스처를 가져오지 않았다. 제공 텍스처는 같은 팩에 포함돼 있다. Bestiary 2종은 액터로 연결했다([아래](#bestiary-imppuglin-액터-연결)).
 - `ExternalAssets`는 기존 Git 제외 경로다. Bestiary는 QAL, Village와 Props는 CC0이다. [Bestiary](https://quaternius.itch.io/bestiary-dungeon-monsters-kit) · [Village](https://quaternius.itch.io/medieval-village-megakit) · [Props](https://quaternius.itch.io/fantasy-props-megakit)
+
+## Bestiary Imp·Puglin 액터 연결
+
+2026-12-11. 두 FBX를 Humanoid + Bake Axis Conversion으로 전환하고 노멀 맵 2장을 Normal map 유형으로 바꿨다(`ExternalAssets`라 임포트 설정은 Git에 남지 않는다. 다시 반입하면 이 설정을 먼저 맞춘다).
+
+| 액터 ID | 표시 이름 | 비고 |
+|---|---|---|
+| `Imp` · `ImpGreen` · `ImpBlue` | 붉은·풀빛·푸른 임프 | 키 1.68m. 체력 110, 공격 18·22 |
+| `Puglin` · `PuglinRed` · `PuglinBlue` | 풀빛·붉은·푸른 퍼글린 | 키 0.93m. 체력 70, 공격 12·14, 이동·사거리 축소 |
+
+- 모션은 스켈레톤 검병의 Humanoid 클립(대기·걷기·달리기·피격·사망·공격 2종)을 리타게팅했다. 전용 클립은 없다. Puglin 사망만 바닥 관통(0.28m)을 보정한 `Puglin_Death.anim`을 쓴다.
+- 데이터는 `Assets/10.Datas/Actor/Enemy/{Imp,Puglin}/`, 프리팹은 `Assets/03.Prefabs/Actor/Monster/Monster_*.prefab`(색 변형은 Prefab Variant)이다. `ActorDatabase`에 6건을 추가했다. 수치는 스켈레톤 검병을 기준으로 한 초기값이다.
+- **Git 주의:** 위 데이터·프리팹 경로는 `.gitignore` 대상이라 `git status`에 보이지 않는다. 커밋하려면 Ditch Dog처럼 `git add -f`가 필요하다. 추적되는 `ActorDatabase.asset`만 커밋하면 다른 작업 폴더에서 참조가 끊긴다.
+- 확인함: Avatar 유효, +Z 정면, 6종 프리팹 외형과 공격 프레임의 무기 판정 위치(Editor 프리뷰), 액터·Ability 검사기에 새 에셋 오류 없음(아이콘·로컬라이즈 키 안내만), `MonsterAbilitySetIntegrationTests` 8개 통과(MotionKey 해석·AbilitySet 연결 포함), 격리 Play에서 Imp 소환 후 공격·걷기·달리기·피격 클립 재생.
+- 격리 Play 재확인: Imp·Puglin 모두 플레이어에게 접근해 피해를 입혔다(Imp 전투 뒤 체력 120→102.2, Puglin 전투 중 85.6→58). 두 종의 사망은 `killNearby` 치트로 처치해 재생을 확인했다.
+- 영상(Git 제외, 로컬 보관): `output/imp-puglin-video/imp-puglin-motion-preview.mp4`(6색 정렬과 모션 7종 Editor 렌더), `imp-puglin-gameplay.mp4`(실플레이).
+- 미확인: 플레이어 공격으로 처치하는 흐름, 색 변형의 실플레이. 월드 배치, 도감 항목, 전용 드롭은 하지 않았다. 전투감·화면 품질은 `사용자 테스트 대기`.
 
 ## 선택한 외부 크리처 반입
 

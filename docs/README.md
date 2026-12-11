@@ -4,8 +4,10 @@
 
 | 위치 | 역할 |
 |---|---|
-| `wiki/` | 정본·상태 문서 연결과 현재 판단·남은 검증 요약 |
-| [work-status/](work-status/README.md) | 설계에 따른 작업의 단계·진행·검증·남은 작업. 설계 정본과 양방향 연결 |
+| [wiki/](wiki/README.md) | 분야별 정본 링크와 작업별 현재 판정 색인(작업 일지 아님) |
+| [work-status/](work-status/README.md) | 작업별 「현재 상태」와 단계 기록·검증·근거 파일. 설계 정본과 양방향 연결 |
+| `asset-catalog/` | 환경 에셋 3,176개 사진·경로 카탈로그(재생성: `Tools/AssetCatalog/README.md`) |
+| `전달용/` | 외부에서 받은 설계·지침 원문. AGENTS.md 표가 연결한 통합 계약이 원문보다 우선 |
 | `dialogue-bake/` | 대사 Bake 공통 계약·절차·검수·조사. 현재 개발 중 자료 보존 |
 | `reviews/` | 구현·검증 시점의 근거와 재현 자료. 최신 상태는 위키의 콘텐츠 페이지에서 선택 |
 | `balanceguide/` | 스탯 계산 참고. 현행 소비 코드와 대조 |

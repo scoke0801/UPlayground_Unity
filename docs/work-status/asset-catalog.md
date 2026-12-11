@@ -4,7 +4,7 @@
 
 - 진입점: [카탈로그 목차](../asset-catalog/index.html)
 - 재생성 도구·절차: [Tools/AssetCatalog](../../Tools/AssetCatalog/README.md)
-- 위키: [월드와 아트](../wiki/world-art.md#환경-에셋-카탈로그)
+- 위키: [월드와 아트](../wiki/world-art.md#정본과-지침)
 
 ## 구성
 
@@ -22,7 +22,7 @@
 ## 범위와 한계
 
 - 대상은 `Assets/` 아래 환경·소품·자연물·건물 계열 프리팹이다. 캐릭터·UI·VFX·무기·FX·임포스터·빌보드·콜리전은 제외했다.
-- 제외: 레거시 외형으로 판단된 PoorVillage `Terrain_DeadTree`(사용자 지시). 후속 `Terrain_DeadTree_Organic`은 별도 모델이며([월드와 아트](../wiki/world-art.md#유기체-모델링-품질-스킬)) 이 카탈로그에는 들어 있지 않다.
+- 제외: 레거시 외형으로 판단된 PoorVillage `Terrain_DeadTree`(사용자 지시). 후속 `Terrain_DeadTree_Organic`은 별도 모델이며([작업 상태](organic-dead-tree.md)) 이 카탈로그에는 들어 있지 않다.
 - 캡처하지 못한 44개: 렌더러 없음(카메라·파티클·컨트롤러), 수백 m 크기(배경 산·강), 통짜 씬 프리팹(던전·농가 `FarmHouse` 등). 목록은 [skipped.txt](../asset-catalog/skipped.txt).
 - 빈 캡처 7개: 던전 `Stairs_01_BotCap_3`·`_3_half`·`_4`·`_4 1`·`_4_half`, 농장 `PumpkinMedium_01_Growth`·`PumpkinYellow_01_Growth`. 앞뒤 어느 방향에서도 그려지지 않는다. 앞면 culling이나 런타임 전용 셰이더로 추정하며 원인은 확인하지 않았다.
 - 캡처는 LOD0만, 동일 각도·조명으로 찍었다. 조명은 인게임 낮 시간대를 복제했다(아래). 실제 플레이 화면과 같지는 않다. 시각·날씨·지역 보정, 지형 위 그림자, 월드 툰 셰이더의 전역 값은 반영하지 않았다. 색감·미술 판단의 근거로 쓰지 않는다.

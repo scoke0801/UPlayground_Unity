@@ -1,5 +1,7 @@
 # NPC 생활과 제작
 
+> 이 페이지는 아직 옛 작업 일지 형식이다. 새 기록은 [분야 페이지 작성 규칙](README.md#분야-페이지-작성-규칙)대로 작업당 한 행으로 쓰고, 이 페이지를 수정할 때 [월드와 아트](world-art.md)처럼 표 형식으로 바꾼다.
+
 ## 정본과 연결 지점
 
 - [생활 AI 현재 상태](../work-status/npc-life-ai/STATUS.md), [NPC 외형 저작](../../Assets/docs/guide/NPC_APPEARANCE_AUTHORING_GUIDE.md)

@@ -205,19 +205,6 @@ UI 시안·컨셉 이미지·보관 시안 등 참조용 자료. 정본이 아�
 - `game_dialogue_natural_korean_guide.md` — 게임 스토리 대사 작성 가이드. 이 폴더에서 `Assets/docs/guide/`로 옮겼고 AGENTS.md·[콘텐츠](content.md)의 참조를 새 경로로 고쳤다. 콘텐츠 위키의 기존 링크는 유지했다
 - `COMBAT_ENCOUNTER_COMPOSITION_GUIDE.md`·`BT Editor Design Guide.html`은 이름에 GUIDE가 있으나 내용이 설계·제안이라 `설계`로 분류해 옮기지 않았다. 위 표에 있다
 
-## 이동 내역
-
-| 차수 | 이동 | 새 위치 |
-|---|---|---|
-| 1차 | 작업 상태·검증 문서 38개 | `docs/work-status/` 하위 폴더 |
-| 1차 | 가이드 1개(대사 작성 가이드) | `Assets/docs/guide/` |
-| 2차 | 설계 문서 약 60개 | `Assets/docs/design/<분야>/<시스템>/` |
-| 2차 | 작업 요청서·프롬프트 6개 | `Assets/docs/requests/` |
-| 2차 | 조사·근거 5개 | `Assets/docs/research/` |
-| 2차 | 시안·참조(UI·도구 시안, 정규 월드 참조 이미지) | `Assets/docs/reference/` |
-
-`ScenarioGameplay/`는 번호순 묶음이라 요청서(06)와 근거 스냅샷을 포함해 `design/content/scenario-gameplay/`에 통째로 옮겼다. Assets 밖으로 나간 문서의 `.meta`는 삭제했고 새 폴더의 `.meta`는 새로 만들었다. `output/`·`_archive/`·실행 로그의 과거 경로 표기는 당시 기록이라 고치지 않았다.
-
 ## 정리 후보 (아직 하지 않음)
 
 - **큰 파일:** `HUD_CHARACTER_GAUGE_DESIGN.html`(약 21MB), `WORLD_THEME_TERRAIN_PRODUCTION_DESIGN.html`(약 2.9MB)는 이미지가 내장되어 있어 편집·검색이 무겁다.

@@ -157,15 +157,24 @@ $agentsBytes = (Get-Item -LiteralPath (Join-Path $projectRoot 'AGENTS.md')).Leng
 if ($agentsBytes -gt 24KB) { throw "AGENTS.md가 24KiB를 넘었습니다($agentsBytes 바이트). 상세는 지침·규칙 문서로 옮깁니다." }
 $script:passedChecks++
 
-# 지침 진입 문서의 로컬 링크가 실제 파일을 가리켜야 한다. 끊긴 경로는 Agent가 지침을 못 읽게 만든다.
-$linkDocuments = @('AGENTS.md', 'CLAUDE.md', 'Tools/Harness/README.md', 'Tools/Harness/ROLES.md') +
+# 위키 분야 페이지는 현재 판정 색인이다. 작업 경과가 누적되면 Agent가 읽을 수 없는 크기가 되므로 상한을 둔다.
+# 설계 문서 분류(design-folder-map)는 문서 목록 색인이라 상한에서 제외한다.
+foreach ($wikiPage in @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'docs/wiki') -Filter '*.md')) {
+    if ($wikiPage.Name -eq 'design-folder-map.md') { continue }
+    if ($wikiPage.Length -gt 24KB) { throw "위키 페이지가 24KiB를 넘었습니다: docs/wiki/$($wikiPage.Name) ($($wikiPage.Length) 바이트). 경과는 상태 문서로 옮기고 한 줄 판정만 남깁니다." }
+}
+$script:passedChecks++
+
+# 지침·위키 진입 문서의 로컬 링크가 실제 파일을 가리켜야 한다. 끊긴 경로는 Agent가 지침을 못 읽게 만든다.
+$linkDocuments = @('AGENTS.md', 'CLAUDE.md', 'Tools/Harness/README.md', 'Tools/Harness/ROLES.md', 'docs/README.md', 'docs/work-status/README.md') +
     @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'Tools/Harness/roles') -Filter '*.md' | ForEach-Object { "Tools/Harness/roles/$($_.Name)" }) +
-    @(Get-ChildItem -LiteralPath (Join-Path $projectRoot '.claude/rules') -Filter '*.md' | ForEach-Object { ".claude/rules/$($_.Name)" })
+    @(Get-ChildItem -LiteralPath (Join-Path $projectRoot '.claude/rules') -Filter '*.md' | ForEach-Object { ".claude/rules/$($_.Name)" }) +
+    @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'docs/wiki') -Filter '*.md' | ForEach-Object { "docs/wiki/$($_.Name)" })
 foreach ($linkDocument in $linkDocuments) {
     $documentPath = Join-Path $projectRoot $linkDocument
     $documentText = Get-Content -LiteralPath $documentPath -Raw -Encoding UTF8
     foreach ($linkMatch in [regex]::Matches($documentText, '\]\(([^)#\s]+)(?:#[^)]*)?\)')) {
-        $target = $linkMatch.Groups[1].Value
+        $target = [uri]::UnescapeDataString($linkMatch.Groups[1].Value)
         if ($target -match '^[a-z]+:') { continue }
         $targetPath = Join-Path (Split-Path -Parent $documentPath) $target
         if (-not (Test-Path -LiteralPath $targetPath)) { throw "끊긴 링크: $linkDocument -> $target" }

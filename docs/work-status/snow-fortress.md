@@ -114,3 +114,33 @@ Unity Editor에서 대로·골목·광장 7곳의 중앙 보행 표본 276개를
 ### 이전 계획에서 남은 제작
 
 산기슭 마을의 NPC·보급, 숲 전투와 동굴 우회로, 안뜰 전투, 보스, 귀환 숏컷의 개방 조건을 구현해야 한다. 현재 동쪽 선택로와 하산 경사로는 공간 연결을 먼저 확인하기 위한 배치다. 지형 접합과 성채 외벽·적설·조명·날씨 아트 패스, LOD와 청크 등록, 60fps 목표 측정은 미수행이다. Player·Addressables 빌드는 미수행이다.
+
+## 얼음 궁전과 노천 얼음 광산
+
+RiverBasin4km의 성채 도시 프리팹에 본성 외벽·장미창·지붕·첨탑용 얼음 재질과 성 양옆의 채굴터 6곳을 적용했다. 채굴터마다 기존 Crystal1 메시를 사용한 빙정 5개와 Farmlands 광차 및 궤도 한 조를 배치했다. 광산은 경관용이다. Unity에서 저장된 프리팹과 열린 월드의 빙정 메시·외벽 재질 연결을 대조했다. [변경 전](snow-fortress-citadel-evidence/ice-before.jpg) · [궁전 정면](snow-fortress-citadel-evidence/ice-palace.jpg) · [채굴장](snow-fortress-citadel-evidence/ice-mine.jpg). 실제 TPS 이동·카메라와 미술 인수는 사용자 테스트 대기다.
+
+## 얼음 궁전 외관 모델 교체
+
+직전 색상 패스에서 지적된 박공 틈과 앞 문루의 재질 차이를 기준으로 본성 외관을 교체했다. Blender MCP에서 기존 출입구와 실내 치수를 기준으로 새 접힌 지붕, 첨탑 7기, 결정 부벽, 장미창과 뾰족아치 창을 제작했다. 기존 외관 렌더러를 끄고 새 FBX를 연결했다. 기존 보행 충돌·계단·가구는 기존 인스턴스를 사용한다. [Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/GlacierCrownKeep.blend) · [외관 작업 화면](../../ArtSource/WorldCities/SnowFortressCity/GlacierCrownKeep_Exterior.png)
+
+ImageGen 얼음 텍스처의 균열·기포에서 색, 노멀, 높이 맵을 구성했다. 몸체, 서리 낀 모서리, 창의 광택과 표면 무늬 크기를 달리했다. 앞 문루와 망루를 포함한 성벽 렌더러 45곳에 서리 낀 석재와 얼음 마감을 적용하고 결정 장식 6개를 추가했다. [Unity 모델](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/GlacierCrownKeep.fbx) · [ImageGen 표면 원본](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/GlacierInterior.png)
+
+Blender 재임포트 검사에서 두께 0.72m의 지붕을 1m 격자 1,053곳 모두에서 검출했다. 비매니폴드 모서리는 0개였다. Unity 편집 화면에서 동일 정면 구도, 비스듬한 지붕, 문루 전면과 홀 천장을 촬영했다. [직전 정면](snow-fortress-citadel-evidence/ice-palace.jpg) · [교체 후 정면](snow-fortress-citadel-evidence/ice-rebuilt-front.jpg) · [지붕](snow-fortress-citadel-evidence/ice-rebuilt-roof.jpg) · [앞 문루](snow-fortress-citadel-evidence/ice-rebuilt-door.jpg) · [홀 천장](snow-fortress-citadel-evidence/ice-rebuilt-ceiling.jpg). 실제 TPS 조작과 광량·반사에 대한 미술 인수 및 성능 계측은 사용자 테스트 대기다.
+
+## 얼음 광학 셰이더
+
+본성 몸체·서리 결정·흰 모서리·창과 앞 성벽 석재 2종에 [궁전 전용 URP 셰이더](../../Assets/06.Shaders/Environment/GlacierIce.shader)를 연결했다. 월드 좌표에서 얕은 균열과 깊은 기포층을 서로 다른 방향으로 읽고 굴절 방향에 따라 샘플 위치를 이동한다. 표면에서는 시선각에 따른 환경 반사와 태양광 하이라이트를 계산한다. 벽은 불투명 깊이를 기록한다. 창 너머 배경의 실시간 굴절은 구현 범위에 포함하지 않았다.
+
+Unity PC 렌더러의 GPU Resident Drawer용 DOTS 인스턴싱 변형을 적용한 뒤 정면과 문루, 첨탑 측면을 촬영했다. [직전 정면](snow-fortress-citadel-evidence/ice-rebuilt-front.jpg) · [셰이더 교체 후 정면](snow-fortress-citadel-evidence/ice-optics-front.jpg) · [문루 근접](snow-fortress-citadel-evidence/ice-optics-gate.jpg) · [장미창 사선](snow-fortress-citadel-evidence/ice-optics-facet.jpg). 실제 TPS 이동 중 반사 품질과 프레임 시간은 사용자 테스트 대기다.
+
+## 반복 빙정과 첨탑 조형 교체
+
+채굴터 여섯 곳의 기존 송곳형 빙정 30개를 제거하고 Blender MCP로 제작한 층상 판빙, 전단 절벽, 계단식 채굴면, 밑이 파인 얼음턱을 배치했다. 각 지점에서 설면 높이와 기울기를 측정하고 광차 주변 충돌체와 겹치는 후보를 제외했다. 같은 전단 절벽을 쓴 두 곳은 크기와 방향이 다르다. 앞 성벽의 기존 부채꼴 결정 장식 6개는 비활성화했다. 본성 첨탑 7기에서는 바깥 뿔을 없애고 높이와 상부 단면을 달리했다. 정문 왼편에는 갈라진 날개벽을, 오른편에는 낮게 내려오는 층상 빙폭을 연결했다.
+
+[Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/Glacier_FractureWorkshop.blend) · [노두 네 종류](../../ArtSource/WorldCities/SnowFortressCity/Glacier_QuarrySet_Review.png) · [본성 조형](../../ArtSource/WorldCities/SnowFortressCity/Glacier_FractureKeep_Review.png). Blender에서 FBX 5개를 재임포트해 신규 메시 6개의 UV와 비매니폴드 모서리 0개를 확인했다. Unity에서 FBX 임포트 배율을 보정한 뒤 저장본의 월드 크기와 기존 송곳 비활성·제거 여부를 확인했다. [이전 접근 구도](snow-fortress-citadel-evidence/ice-outcrops-before.jpg) · [같은 카메라에서 본 저장 월드](snow-fortress-citadel-evidence/ice-outcrops-after.jpg). 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다.
+
+## 무료 눈더미와 빙폭 배치
+
+성문 오른쪽 망루 기단 앞에 Vinish.dev의 Snowdrift를 놓고, 채굴터 2의 얼음턱을 같은 제작자의 Frozen Waterfall로 교체했다. Blender에서 원본 GLB를 FBX로 변환했다. Unity에서 해당 사면의 높이와 경사에 맞춰 밑동을 낮추고, 눈과 얼음 재질을 설산 팔레트에 맞췄다. 망루 기단과 눈 사이의 직선은 일부 남아 있다. [GLB 원본과 크레딧](../../ArtSource/WorldCities/SnowFortressCity/Vinish/CREDITS.md)
+
+Unity에서 모델 두 개의 활성 상태와 재질을 확인하고 동일한 사선에서 촬영했다. 두 모델은 경관용이다. [배치 전](snow-fortress-citadel-evidence/ice-vinish-before.jpg) · [배치 후](snow-fortress-citadel-evidence/ice-vinish-after.jpg). 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다.

@@ -1,0 +1,42 @@
+﻿{
+  "blender": {
+    "modelMeshes": 278,
+    "modelTriangles": 569230,
+    "roofMeshesTriangles": 5714,
+    "meshesWithUV": 278
+  },
+  "unity": {
+    "roofLocalY": 1743,
+    "roofWorldY": 1842.2,
+    "battlementTopLocalY": 1757.15,
+    "clearCombatDiameter": 60,
+    "solidParapetMetres": 2.81,
+    "rampAndArenaGroundHeadSamples": 790,
+    "floorMiss": 0,
+    "headObstruction": 0,
+    "rampAndThresholdBidirectionalCasts": 424,
+    "blocked": 0,
+    "perimeterCollisions": 72,
+    "perimeterTests": 72,
+    "navPathCompletePoints": 576,
+    "navPoints": 576,
+    "arrivalToSpawnMeters": 41,
+    "navArrivalToSpawnCorners": 2,
+    "actorId": "Boss_ForestWarden",
+    "requiredFlag": "RiverBasin.Cloudspire.Floor64.Cleared",
+    "defeatedFlag": "RiverBasin.Cloudspire.SummitBoss.Defeated",
+    "triggerSize": [
+      86,
+      18,
+      86
+    ],
+    "triggerLocalCenter": [
+      0,
+      8.8,
+      0
+    ],
+    "prefab": "RoofBossEncounter.prefab",
+    "finalSealGate": "ClearGate_64"
+  },
+  "verification": "Unity 저장 씬과 프리팹 직렬화 연결 확인. 사용자 직접 전투 및 실제 처치 저장·재진입은 미검증."
+}

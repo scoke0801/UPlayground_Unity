@@ -1,0 +1,63 @@
+﻿{
+  "modelGuid": "0001f4418f9ebd2409d5a592614945fc",
+  "blender": {
+    "meshes": 275,
+    "triangles": 562188,
+    "uvMeshes": 275
+  },
+  "unity": {
+    "mode": "EditMode",
+    "scene": "RiverBasin4km",
+    "missingMaterials": 0,
+    "invalidSealBindings": 0,
+    "disabledFacadeColliders": 73,
+    "worldTopMetres": 1851,
+    "diametersMetres": {
+      "outerBase": 194,
+      "upper1": 144,
+      "upper32": 114.46056941295036,
+      "upper64": 86,
+      "clearLower": 22,
+      "clearUpper1": 88,
+      "clearUpper32": 68,
+      "clearUpper64": 48
+    },
+    "originalRoute": {
+      "samples": 10218,
+      "floorMiss": 0,
+      "newObstruction": 0,
+      "overlookEnd": "원본 끝 난간 유지. 독립 하부 외곽 회랑에서 +183m 신규 상행로로 합류."
+    },
+    "combatArea": {
+      "rooms": 73,
+      "groundAndCapsuleSamples": 11753,
+      "floorMiss": 0,
+      "obstructions": 0
+    },
+    "lowerAndEntry": {
+      "floorSamples": 1239,
+      "floorMiss": 0,
+      "bidirectionalCapsuleCasts": 2426,
+      "obstructions": 0
+    },
+    "upper": {
+      "rampFloorAndHeadSamples": 3904,
+      "floorMiss": 0,
+      "headObstructions": 0,
+      "maxFloorErrorMetres": 0.13,
+      "closedGateHits": 63,
+      "outerBypassWallHits": 63
+    },
+    "terrain": {
+      "entryGridSamples": 99,
+      "perimeterSamples": 72,
+      "lowestMeasuredMetresRelativeToPivot": -16.48,
+      "foundationBottomRelativeToPivot": -21
+    }
+  },
+  "pending": [
+    "TPS 전투와 회피",
+    "카메라와 미술 품질",
+    "LOD·대상 장치 프레임 비용"
+  ]
+}

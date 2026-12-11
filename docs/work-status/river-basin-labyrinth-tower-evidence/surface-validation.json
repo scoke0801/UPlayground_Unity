@@ -1,0 +1,50 @@
+{
+  "objects": 67,
+  "meshes": [
+    "Roof_Coping 5856 triangles, tangent=True",
+    "Roof_CrownCaps 6720 triangles, tangent=True",
+    "Roof_Voussoirs 3964 triangles, tangent=True",
+    "Seal_Armillary_01 4660 triangles, tangent=True"
+  ],
+  "linkedSeals": 64,
+  "gateRefs": 64,
+  "colliders": 0,
+  "materials": [
+    {
+      "name": "BasaltFlagstone",
+      "albedo": "BasaltPaving",
+      "normal": "BasaltPaving_Normal",
+      "normalEnabled": true,
+      "importedAsNormal": "NormalMap"
+    },
+    {
+      "name": "HonedLimestone",
+      "albedo": "CutLimestone",
+      "normal": "CutLimestone_Normal",
+      "normalEnabled": true,
+      "importedAsNormal": "NormalMap"
+    },
+    {
+      "name": "DarkBasalt",
+      "albedo": "BasaltPaving",
+      "normal": "BasaltPaving_Normal",
+      "normalEnabled": true,
+      "importedAsNormal": "NormalMap"
+    },
+    {
+      "name": "DressedLimestone",
+      "albedo": "CutLimestone",
+      "normal": "CutLimestone_Normal",
+      "normalEnabled": true,
+      "importedAsNormal": "NormalMap"
+    },
+    {
+      "name": "CastBronze",
+      "albedo": "AgedBronze",
+      "normal": "AgedBronze_Normal",
+      "normalEnabled": true,
+      "importedAsNormal": "NormalMap"
+    }
+  ],
+  "missing": 0
+}

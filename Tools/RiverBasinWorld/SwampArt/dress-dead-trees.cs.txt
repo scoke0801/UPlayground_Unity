@@ -1,0 +1,51 @@
+var root = GameObject.Find("RiverBasin 북부 범람원");
+if (!root || root.scene.name != "RiverBasin4km" || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("RiverBasin4km 편집 씬을 확인하세요.");
+var trees = root.GetComponentsInChildren<Transform>().Where(t =>
+    t.name.StartsWith("WillowTree") && PrefabUtility.IsOutermostPrefabInstanceRoot(t.gameObject) &&
+    (t.parent.name == "버드나무와 수변 군락" || t.parent.name == "본류의 사행 수림"))
+    .OrderBy(t => t.position.x).ThenBy(t => t.position.z).ToArray();
+if (trees.Length != 89) throw new InvalidOperationException("원래 범람원 버드나무 89그루가 있을 때만 적용합니다.");
+const string farm = "Assets/ExternalAssets/Environment/PolyartStudio/FarmLand/PolyartStudio/Farmlands/Prefabs/Props/DeadTree/";
+var paths = new[] {
+    "Assets/03.Prefabs/Environment/PoorVillage/Terrain_DeadTree_Organic.prefab",
+    farm + "PF_Farm_Dead_Tree.prefab", farm + "PF_Farm_Dead_Tree_Stump.prefab",
+    "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/Swamp/Vegetation/SM_SwampDeadfall.fbx"
+};
+var assets = paths.Select(p => AssetDatabase.LoadAssetAtPath<GameObject>(p)).ToArray();
+if (assets.Any(a => !a)) throw new InvalidOperationException("고사목 에셋 누락");
+// 원래 식생 자리에서 접지를 다시 구해 못 가장자리와 통행로의 배치 간격을 보존한다.
+var tiles = Terrain.activeTerrains;
+var rng = new System.Random(4271);
+var shuffled = trees.OrderBy(t => rng.Next()).ToArray();
+Undo.IncrementCurrentGroup();
+int undo = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("북부 범람원 고사목 배치");
+try {
+    for (int i = 17; i < shuffled.Length; i++) {
+        var old = shuffled[i];
+        if (i < 73) {
+            int kind = i < 43 ? 0 : i < 55 ? 1 : i < 66 ? 2 : 3;
+            var p = old.position;
+            var tile = tiles.First(t => {
+                var d = p - t.transform.position;
+                return d.x >= 0 && d.z >= 0 && d.x < t.terrainData.size.x && d.z < t.terrainData.size.z;
+            });
+            p.y = tile.SampleHeight(p) + tile.transform.position.y - .06f;
+            var go = (GameObject)PrefabUtility.InstantiatePrefab(assets[kind], old.parent);
+            Undo.RegisterCreatedObjectUndo(go, "고사목 배치");
+            float scale = (kind == 0 ? 1.38f : kind == 1 ? .40f : kind == 2 ? .44f : 1.18f) * Mathf.Lerp(.82f, 1.22f, (float)rng.NextDouble());
+            var yaw = Quaternion.Euler(0, (float)rng.NextDouble() * 360, 0);
+            var uv = p - tile.transform.position;
+            var normal = tile.terrainData.GetInterpolatedNormal(uv.x/tile.terrainData.size.x, uv.z/tile.terrainData.size.z);
+            go.transform.SetPositionAndRotation(p, kind >= 2 ? Quaternion.FromToRotation(Vector3.up, normal) * yaw : yaw);
+            go.transform.localScale = Vector3.one * scale;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform);
+        }
+        Undo.DestroyObjectImmediate(old.gameObject);
+    }
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(root.scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(root.scene)) throw new InvalidOperationException("씬 저장 실패");
+    Undo.CollapseUndoOperations(undo);
+} catch { Undo.RevertAllDownToGroup(undo); throw; }
+return "버드나무 17, 고사목 38, 밑동 11, 추가 쓰러진 줄기 7, 빈자리 16";

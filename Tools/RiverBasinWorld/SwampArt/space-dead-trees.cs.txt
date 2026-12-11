@@ -1,0 +1,58 @@
+var root = GameObject.Find("RiverBasin 북부 범람원");
+if (!root || root.scene.name != "RiverBasin4km" || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("RiverBasin4km 편집 씬을 확인하세요.");
+var names = new[] {"Terrain_DeadTree_Organic", "PF_Farm_Dead_Tree", "PF_Farm_Dead_Tree_Stump"};
+var trees = root.GetComponentsInChildren<Transform>().Where(t => names.Contains(t.name) &&
+    (t.parent.name == "버드나무와 수변 군락" || t.parent.name == "본류의 사행 수림") &&
+    PrefabUtility.IsOutermostPrefabInstanceRoot(t.gameObject)).ToArray();
+if (trees.Length != 49) throw new InvalidOperationException("고사목 38그루와 밑동 11개 배치 이후에 실행하세요.");
+const string birch = "Assets/ExternalAssets/Environment/Toon Golden Valley/Prefabs/Vegetation/Trees/";
+var debris = new[] {"TGV_Birch_Tree_Log_01A", "TGV_Birch_Tree_Trunk_01A"}
+    .Select(n => AssetDatabase.LoadAssetAtPath<GameObject>(birch + n + ".prefab")).ToArray();
+if (debris.Any(a => !a)) throw new InvalidOperationException("자작나무 파편 에셋 누락");
+var spacing = new[] {175f, 115f, 90f};
+var placed = new List<Vector2>();
+var kept = new int[3];
+var fragments = new List<Vector2>();
+int removed = 0;
+// 앞쪽 굽이의 갈래나무 한 그루에서 시작해 양안과 먼 못까지 같은 윤곽의 간격을 확보한다.
+var anchor = new Vector3(2495,109,3011);
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("강둑 고사목 반복 정리");
+try {
+    for (int i = 0; i < names.Length; i++) {
+        placed.Clear();
+        foreach (var t in trees.Where(o => o && o.name == names[i]).OrderBy(o => (o.position-anchor).sqrMagnitude)) {
+            var p = t.position;
+            var xy = new Vector2(p.x,p.z);
+            if (placed.All(q => Vector2.Distance(xy,q) >= spacing[i])) {
+                placed.Add(xy);
+                kept[i]++;
+                continue;
+            }
+            if (i == 0 && fragments.All(q => Vector2.Distance(q,xy) > 81f)) {
+                int kind = fragments.Count % 2;
+                var piece = (GameObject)PrefabUtility.InstantiatePrefab(debris[kind], t.parent);
+                Undo.RegisterCreatedObjectUndo(piece, "부러진 줄기 배치");
+                var terrain = Terrain.activeTerrains.First(a => {
+                    var uv = p-a.transform.position;
+                    return uv.x>=0 && uv.z>=0 && uv.x<a.terrainData.size.x && uv.z<a.terrainData.size.z;
+                });
+                var local = p-terrain.transform.position;
+                var up = terrain.terrainData.GetInterpolatedNormal(local.x/terrain.terrainData.size.x,local.z/terrain.terrainData.size.z);
+                p.y = terrain.SampleHeight(p) + terrain.transform.position.y;
+                piece.transform.SetPositionAndRotation(p, Quaternion.FromToRotation(Vector3.up,up)*t.rotation);
+                piece.transform.localScale = Vector3.one * (kind==0 ? 1.6f : 1.25f);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(piece.transform);
+                fragments.Add(xy);
+            }
+            Undo.DestroyObjectImmediate(t.gameObject);
+            removed++;
+        }
+    }
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(root.scene);
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(root.scene)) throw new InvalidOperationException("씬 저장 실패");
+    Undo.CollapseUndoOperations(group);
+} catch { Undo.RevertAllDownToGroup(group); throw; }
+return new {kept,removed,fragments=fragments.Count};

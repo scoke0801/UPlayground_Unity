@@ -779,6 +779,11 @@ MonoBehaviour:
     mode: 1
     coversInterior: 0
     note: "남서 호숫가 마을 구조물"
+  - namePattern: WB_LabyrinthTower_Cloudspire
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "미궁탑 증축부의 층간 석판과 실내 천장"
   - namePattern: SwampSolid_
     isPrefix: 1
     mode: 1
@@ -789,3 +794,9 @@ MonoBehaviour:
     mode: 0
     coversInterior: 1
     note: "\uAC08\uB300\uBB3C \uB2AA \uAD00\uB9AC\uCD08\uC18C \uC9C0\uBD95"
+  - namePattern: RB_WaterfallCave_
+    isPrefix: 1
+    mode: 1
+    coversInterior: 0
+    note: "\uC0B0\uC815\uD638\uC640 \uBD81\uBD80 \uD3ED\uD3EC \uB4A4 \uC554\uBC18\uC758
+      \uC2E4\uC81C \uCDA9\uB3CC\uBA74"

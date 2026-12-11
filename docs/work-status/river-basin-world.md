@@ -32,6 +32,22 @@
 
 ## 원형 미궁탑 마을
 
+**2026-12-11 집터 정리 반영.** 마을 조성 직전 백업으로 집터 평탄화가 바꿨던 높이 표본 2,469개를 복원했다. 최대 복원량은 2.98m다. 집으로 향하던 샛길과 수레·상자·울타리 9개를 철거했다. 탑과 북문 도로를 잇는 주 진입로와 정문 앞 광장은 유지했다. [정리 후 Unity 탑뷰](river-basin-labyrinth-tower-evidence/tower-approach-cleared.jpg)
+
+- **Edit Mode 통과.** 저장 씬에서 진입로 정점 725곳의 지형 충돌을 검사했다. 노면과 지면 간격은 0.059~0.150m다. 국소 최대 종단 경사는 작업 전후 모두 15.3°다. 소품 삭제로 끊긴 씬 참조는 0개다. [진입로 재현 스크립트](../../Tools/RiverBasinWorld/TowerVillage/build-village.cs.txt)는 C# 구문 검사를 통과했다. 작업본에는 부분 복원만 적용했다.
+- **미니맵 갱신.** 집터 주변 7,482픽셀을 새 촬영본으로 갱신했다. 그 밖의 픽셀과 4096×4096 BC7, 밉맵 13단계, 기존 GUID를 확인했다. [미니맵](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png)
+- **사용자 테스트 대기.** 북문 도로에서 정문까지 걸으며 집터 주변 지면과 진입로 통행을 확인한다. 변경 전 씬·지형·도로 메시·지도 사본(합계 67.0MB)은 `output/RiverBasinWorld/TowerApproachCleanup/`에 보관했다.
+
+### 건물 제거 기록
+
+**2026-12-11 건물 제거 반영.** 사용자 이미지에 표시된 정문 앞 건물 15채와 건물 콜라이더 60개를 [RiverBasin4km 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)에서 제거했다. 탑, 골목과 샛길, 지형, 소품 9개, 프리팹 원본은 유지했다. [배치 재현 스크립트](../../Tools/RiverBasinWorld/TowerVillage/build-village.cs.txt)는 기존 대지·샛길 좌표를 사용해 배치를 다시 계산할 때 건물을 생성하지 않는다.
+
+- **Edit Mode 통과.** 저장본을 다시 열어 건물이 사라진 것을 확인했다. 이번 씬 변경은 해당 계층 삭제로 구성되며 삭제 ID를 참조하는 잔존 씬 항목은 0개다. [제거 후 Unity 탑뷰](river-basin-labyrinth-tower-evidence/village-buildings-removed.jpg)
+- **미니맵 갱신.** 저장본을 다시 촬영해 건물 주변 733픽셀을 갱신했다. 구역 외 픽셀과 기존 4096×4096 BC7, 밉맵 13단계, GUID를 대조했다. [미니맵 원본](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png)
+- 변경 전 사용자 편집을 포함한 씬과 지도 사본(합계 66.1MB)은 `output/RiverBasinWorld/TowerVillageRemoval/`에 보관했다.
+
+### 이전 마을 배치 기록
+
 2026-12-10 사용자 요청으로 원형 미궁탑을 남남동으로 약 140m 옮겨 **(2148, 99.2, 2281)** 에 두고, 정문(남동) 앞에 마을을 만들었다. 건물은 12-09에 임포트한 Quaternius Medieval Village MegaKit(CC0)의 모듈 FBX로 조립했다. 씬 루트는 `RiverBasin · 탑 마을`이다. [탑 위치와 지형](river-basin-labyrinth-tower.md#현재-위치와-탑-마을-2026-12-10)
 
 - **건물.** 2m 격자·층고 3.12m 모듈로 8종 프리팹을 만들었다(`Assets/03.Prefabs/Environment/RiverBasinWorld/TowerVillage/TV_House_*`). 오두막(회벽·벽돌), 2층 좁은 집 2종, 2층 4×4, 6×8 2층 여관, 6×6 공방, 4×8 긴 집이다. 박공·처마·모서리 기둥·덧창·굴뚝을 모듈 그대로 쓴다. 시제품 근접 검수에서 2층 `Wall_Plaster_WoodGrid`가 회벽 없는 격자로 속이 비쳐 회벽 벽으로 바꿨다. 집은 15채이고 모두 탑 중심에서 109m 이상 떨어져 있다. 크기·층수·재질·방향(골목을 따라 ±7°)을 섞었다. **문은 닫힌 외관이라 실내에 들어갈 수 없고 NPC는 없다.**
@@ -553,7 +569,7 @@ R5 망루에서 보행 가능한 절석 난간까지 오솔길을 이어 외해�
 
 아래는 1차 파일럿 이력이다.
 
-**2026-11-27 지침 연결 완료.** 대상은 [RiverBasin4km 프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)이다. 병행 작업 중이므로 이번 단계는 문서 연결로 마쳤다. 기존 생성 코드·데이터 분석, 기준 화면 촬영, 도로 변경, Bake 및 Unity 검증은 미수행이다. [도로 제작·품질 검증 지침](../전달용/world_road/world_road_generation_guidelines.html) · [월드와 아트 위키](../wiki/world-art.md#본편-월드-제작-지침)
+**2026-11-27 지침 연결 완료.** 대상은 [RiverBasin4km 프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)이다. 병행 작업 중이므로 이번 단계는 문서 연결로 마쳤다. 기존 생성 코드·데이터 분석, 기준 화면 촬영, 도로 변경, Bake 및 Unity 검증은 미수행이다. [도로 제작·품질 검증 지침](../전달용/world_road/world_road_generation_guidelines.html) · [월드와 아트 위키](../wiki/world-art.md#정본과-지침)
 
 **P0 기준선 · 2026-11-27.** 지침 사진의 망루와 분기를 저장 씬과 대조해 `해안 전망대 샛길`(R5 X3724/Z1738 → 해안 오솔길 X3918/Z1783)을 선정했다. 기존 [샛길 제작 스크립트](../../Tools/RiverBasinWorld/Rebuild/desert-coast-art.cs.txt)는 꺾은선 제어점을 선형 보간해 지형을 따라가는 별도 메시를 만든다. [후속 마감](../../Tools/RiverBasinWorld/Rebuild/desert-set-dressing-finish.cs.txt)은 재질과 메시 가장자리를 조정하지만 꺾은선은 그대로다. 따라서 해당 구간의 각진 방향 전환과 단색 띠는 그리드 탐색보다 저장된 선형 표면에서 직접 재현된다. 해당 512m 타일의 높이맵은 513, 알파맵은 128로 간격은 각각 1m, 약 4m다. [전체 탑뷰](river-basin-road-evidence/before-0.jpg) · [R5 합류 근접](river-basin-road-evidence/before-1.jpg) · [암석 옆 지상 구도](river-basin-road-evidence/before-2.jpg) · [망루 접근 지상 구도](river-basin-road-evidence/before-3.jpg).
 
@@ -590,6 +606,22 @@ R5 망루에서 보행 가능한 절석 난간까지 오솔길을 이어 외해�
 **Unity Editor 검증.** 64장의 공유 경계 112곳에서 레이어별 가중치를 비교했다. 숲의 대표 경계 3곳은 샘플당 가중치 차이 합의 평균이 1.648~2.001에서 0.001~0.002로 줄었다. 채석장 네 변은 0.534~2.000에서 0.004~0.006으로 줄었다. 숲 남동쪽 두 경계에는 국소 가중치 차이가 남아 있다. 수정한 10장은 재임포트 후 도색, 높이, 지형 홀, 수목과 풀 배치, 충돌 데이터 참조를 검사했다. 프리뷰 씬 파일의 해시가 일치했다. [검사 원본](river-basin-terrain-seam-evidence/editor-checks.txt) · [월드와 아트 위키](../wiki/world-art.md)
 
 **사용자 테스트 대기.** `RiverBasin4km`에서 산정호 남쪽 숲을 조감하고, X 984 / Z 2009 부근에서 북동쪽으로 이동해 숲 바닥 색이 타일을 따라 끊기는지 확인한다. `RB4-SEAM01 / 통과·실패·미수행 / 증상과 위치 / 화면`으로 기록한다. 실제 TPS 이동 중 미술 확인은 미수행이다.
+
+### 숲속 마을 도색 복원
+
+**RB4-SEAM02 · 2026-12-11 반영.** 숲속 마을이 올라간 `Terrain_2_4`의 `ElfCivicTerrain`은 단일 초지 도색으로 저장되어 있었다. 같은 타일의 `Terrain_2_4_WorldTreeBasin`에서 숲과 초지 도색을 복원했다. [적용 에셋](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/ElfCivicBuildings/ElfCivicTerrain.asset)
+
+**Unity Editor 검증.** 재임포트한 도색 표본 128×128이 원본과 일치했다. 네 변의 높이 차이는 0m였고 높이·홀·수목·풀 분포 및 콜라이더 참조가 유지됐다. 서·남·북쪽 경계의 레이어 가중치 차이 합의 평균은 1.6034~2.0000에서 0~0.0016으로 줄었다. 동쪽은 평균 0.0242로 줄었으며 국소 차이는 남아 있다. 동일 구도 조감에서 밝은 사각 경계가 사라졌고 서쪽 숲 지상에서도 전이를 확인했다. [조감 전](river-basin-terrain-seam-evidence/village-overhead-before.jpg) · [조감 후](river-basin-terrain-seam-evidence/village-overhead-after.jpg) · [지상 전](river-basin-terrain-seam-evidence/village-ground-before.jpg) · [지상 후](river-basin-terrain-seam-evidence/village-ground-after.jpg) · [측정 기록](river-basin-terrain-seam-evidence/village-editor-checks.txt)
+
+**사용자 테스트 대기.** `RiverBasin4km`에서 서쪽 숲 X1009 / Z2290에서 마을 쪽으로 이동하며 지면 색이 끊겨 보이는지 확인한다. 실제 TPS 이동 확인은 미수행이다.
+
+### 산정호와 숲속 마을 권역 외곽 전이
+
+**RB4-SEAM03 · 2026-12-11 반영.** 추가 표시에서 산정호와 마을을 둘러싼 직선 띠를 확인했다. 서부 숲 전용 Forest·Meadow 도색의 기존 전이 폭은 사각형 안쪽 40m였다. 활성 제작 지형 9장에서 기존 색 보정 가중치를 기본 Forest·Meadow로 점차 돌렸다. 좌표가 같은 타일 끝에는 동일한 전이 함수를 적용했다. 네 변의 전이 폭을 약 190~370m 범위에서 위치에 따라 바꾸고, 모서리에서 각 변의 전이를 곱해 겹치는 부분도 부드럽게 줄였다.
+
+**Unity Editor 검증.** 저장한 9장을 재임포트해 전체 알파맵 채널과 높이·홀·수목·풀 분포 및 콜라이더 참조를 확인했다. 같은 조감 두 구도에서 권역을 두르던 짙은 직선 띠가 완만한 색 전이로 바뀐 것을 확인했다. 동쪽 숲 가장자리는 지상 높이에서도 확인했다. [조감 전](river-basin-terrain-seam-evidence/forest-region-overhead-before.jpg) · [조감 후](river-basin-terrain-seam-evidence/forest-region-overhead-after.jpg) · [사선 조감 전](river-basin-terrain-seam-evidence/forest-region-oblique-before.jpg) · [사선 조감 후](river-basin-terrain-seam-evidence/forest-region-oblique-after.jpg) · [지상 전](river-basin-terrain-seam-evidence/forest-region-ground-before.jpg) · [지상 후](river-basin-terrain-seam-evidence/forest-region-ground-after.jpg) · [검사 기록](river-basin-terrain-seam-evidence/forest-region-checks.txt)
+
+**사용자 테스트 대기.** 산정호 주변 고지와 마을 동쪽 X1435 / Z2290 주변에서 이동하며 거리별 지표 색 전이를 확인한다. 실제 TPS 이동 확인은 미수행이다.
 
 ## 세계수 원경 실루엣
 

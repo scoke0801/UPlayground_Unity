@@ -2,6 +2,18 @@
 
 [설계 정본](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_SWAMP_DESIGN.md) · [ImageGen 시안 원본](river-basin-swamp-evidence/swamp-concept.png)
 
+## 현재 상태
+
+북부 범람원에서 같은 갈래 고사목이 잇따라 보이던 강둑을 수정했다. 갈래 고사목은 26그루에서 6그루로 줄이고 같은 모델끼리 수평거리 175m 이상을 확보했다. 넓게 뒤틀린 고사목은 6그루, 큰 밑동은 7개를 남겼다. 비운 30자리 중 8곳에 낮은 자작나무 파편을 놓았다. Unity에서 같은 시점으로 [수정 전](river-basin-swamp-evidence/broken-bank-before.jpg)과 [수정 후](river-basin-swamp-evidence/broken-bank-after.jpg)를 확인했다. 실제 이동 중 인상은 사용자 테스트 대기다.
+
+월드 재생성 시 아래 1차 배치 후 [고사목 간격 조정](../../Tools/RiverBasinWorld/SwampArt/space-dead-trees.cs.txt)을 실행한다.
+
+### 1차 배치
+
+북부 범람원의 못 가장자리와 본류 양안에서 버드나무를 89그루에서 17그루로 줄였다. 기존 자리 중 38곳에는 잎이 마른 나무 두 종류, 11곳에는 부러진 밑동, 7곳에는 쓰러진 줄기를 놓고 16곳은 비웠다. 쓰러진 줄기는 기존 배치와 합쳐 18개다. 월드 재생성 시 원래 식생 89그루를 배치한 뒤 [고사목 배치 스크립트](../../Tools/RiverBasinWorld/SwampArt/dress-dead-trees.cs.txt)를 실행한다.
+
+Unity 편집 씬에서 배치 수량과 두 식생 그룹의 렌더러 재질 누락 0건을 확인했다. 같은 카메라의 [변경 전](river-basin-swamp-evidence/dry-bank-before.jpg)과 [변경 후](river-basin-swamp-evidence/dry-bank-after.jpg), [강둑 근접 화면](river-basin-swamp-evidence/dry-bank-detail.jpg)을 기록했다. 실제 TPS 이동 중 시야와 통행감은 사용자 테스트 대기다.
+
 ## 늪 이동속도 감소
 
 범람원의 못과 샛물길에 발이 잠기면 「늪의 진흙」이 붙는다. 이동속도 -35%, 지속 3초이며 물 안에 있는 동안 0.25초마다 갱신한다. 수치는 [Effect 에셋](../../Assets/10.Datas/Ability/Environment/GE_Environment_SwampSlow.asset)에서 바꾼다. [설계 규칙](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_SWAMP_DESIGN.md#늪의-이동-방해)

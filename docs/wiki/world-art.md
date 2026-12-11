@@ -1,5 +1,9 @@
 # 월드와 아트
 
+**Dryad 전용 전투 모션.** Astra와 Blender MCP로 낮은 왼팔 가로치기, 오른팔 사선 내려치기, 양팔 빔, 회전 후퇴를 재제작하고 기존 피격·사망 영상도 추가했다. 빔 차지와 발사에서 양손 꽃술을 한 점으로 모았다. [발사 자세 전후 비교](../work-status/evidence/dryad-motion/Dryad_Beam_Comparison_F61.png) Unity에서 Generic 클립 네 종을 임포트하고 실제 Dryad 프리팹에 격리 재생했다. 전투 데이터 연결과 실제 TPS 검수는 미수행이다. [원본·FBX·재생 영상](../work-status/dryad-motion.md)
+
+**RiverBasin4km 전역 콘텐츠 배치 설계.** 권역별 몬스터·아이템·휴식 지점·퍼즐 예산과 제작 순서를 초안으로 작성했다. 첫 제작 권역은 채석장·갱도를 권장한다. 씬은 바꾸지 않았다. [설계](../../Assets/docs/design/content/RIVER_BASIN_CONTENT_PLACEMENT_DESIGN.md) · [실측과 상태](../work-status/river-basin-content-placement.md)
+
 **외부 크리처 반입과 Rotten Demon 텍스처 검토.** Rotten Demon·Foe Creature·Ditch Dog·Sakura Dragon을 ExternalAssets에 반입했다. Foe Creature는 Unity MCP로 Asset Store 다운로드와 임포트를 수행했다. 후속 세 모델의 재질 참조와 모션 3·5·17개를 각각 확인했다. Rotten Demon은 원본 UV를 유지한 피부 BaseColor 변형이 가능하며 실제 카툰풍 적용과 네 모델의 TPS 검수는 미수행이다. [반입 상태와 검토 근거](../work-status/quaternius-asset-survey.md#선택한-외부-크리처-반입)
 
 **외부 사이트 무료 크리처 조사.** Unity Asset Store·Sketchfab·itch.io·Fab의 무료 모델 5개를 사진으로 비교했다. 원형 미궁탑 수호자에 Foe Creature, 갈대물 늪 포식자에 Ditch Dog를 우선 검토한다. Unity 적용은 미수행이다. [신규 후보 사진 비교](../work-status/quaternius-free/index.html#new-creatures) · [구성과 제약](../work-status/quaternius-asset-survey.md#외부-사이트-무료-몬스터크리처-추가-조사)
@@ -36,7 +40,7 @@
 
 **RiverBasin4km 거목 숲길 프리뷰.** R1 세계수 마을 남쪽의 기존 숲길에 44~61m 거목 일곱 그루, 노출 뿌리와 낮은 이끼 암반, 수관 아래에 머무는 안개를 배치했다. 별도 씬을 4km 프리뷰와 함께 열어 검토할 수 있다. 저장본에서 길 폭 6m의 2,197개 표본을 확인했고 새 배치와 겹친 표본은 없었다. [설계와 검증 화면](../work-status/river-basin-giant-grove.md)
 
-River Basin 4km 중앙 성채를 서쪽 200m, 원형 미궁탑을 서쪽 60m 옮겼다. 건물·지형·성문 도로 연결·미니맵을 새 위치에 맞췄고 저장 씬 탑뷰로 확인했다. NavMesh와 실제 TPS 통행은 사용자 테스트 대기다. [이동 범위와 위험](../work-status/river-basin-world.md#중앙-성채-서쪽-200m-이동)
+River Basin 4km 중앙 성채를 사용자가 지정한 큰길 위 초지 (2390, 1815)로 옮기고 23.3m 낮춰 지면에 맞췄다. 원형 미궁탑은 (2148, 2281)로 옮기고 정문 앞에 모듈형 건물 15채의 탑 마을과 골목을 만들었다([탑 마을](../work-status/river-basin-world.md#원형-미궁탑-마을)). 지형·큰길과 성문 연결·길표 방향·NavMesh·미니맵을 새 위치에 맞췄고 저장 씬 탑뷰로 확인했다. 실제 TPS 통행은 사용자 테스트 대기다. [이동 범위와 위험](../work-status/river-basin-world.md#중앙-성채와-원형-미궁탑-이동)
 
 River Basin 4km 중앙 성채에서 길드 정문을 가리던 찻집과 곡물창고를 서쪽 순환로 쪽으로 옮겼다. 저장 씬에서 정문 시야와 경사판 충돌을 확인했다. 실제 TPS 이동은 사용자 테스트 대기다. [길드 앞마당 재배치와 검증](../work-status/river-basin-world.md#중앙-성채-길드-앞마당-재배치)
 
@@ -559,3 +563,11 @@ RiverBasin4km의 판정 해상도를 4K Game View로 변경했다. Editor Play�
 **갈대도롱뇽 색 변종.** 원본 갈대색에 청록 이끼도롱뇽과 호박빛 호박도롱뇽을 추가했다. 두 변종은 독립 액터 ID를 갖고 갈대도롱뇽의 모델·리그·모션을 공유한다. [Unity 비교 화면](../work-status/evidence/external-creature-motions/ditch-dog-three-variants.jpg) · [액터와 검증 기록](../work-status/quaternius-asset-survey.md#갈대도롱뇽-색-변종-3종)
 
 **갈대도롱뇽 변종 표면.** ImageGen으로 만든 이끼와 보석 패치를 이끼도롱뇽의 등·어깨와 호박도롱뇽의 등·이마에 구웠다. 노멀을 두 변종에 연결하고 보석 면의 반사를 별도로 조정했다. [Unity 적용 화면](../work-status/evidence/external-creature-motions/ditch-dog-imagegen-surfaces.jpg) · [원본과 검증 기록](../work-status/quaternius-asset-survey.md#이끼보석-표면-텍스처)
+
+설산 본성을 Blender 제작 얼음 궁전으로 교체했다. 앞 문루·성벽의 서리 마감과 노천 채굴터 6곳이 이어진다. [모델 교체와 Unity 전후 화면](../work-status/snow-fortress.md#얼음-궁전-외관-모델-교체)에서 지붕 접합 검사와 남은 플레이 검수를 확인할 수 있다.
+
+설산 본성과 앞 성벽의 얼음 재질 6종을 전용 URP 셰이더에 연결했다. [얼음 광학 셰이더와 Unity 비교 화면](../work-status/snow-fortress.md#얼음-광학-셰이더)
+
+설산 본성의 반복 첨탑과 뿔 장식을 교체하고 채굴터에 층상 판빙·전단 절벽·절삭면·얼음턱을 배치했다. [Blender 원본과 Unity 전후 화면](../work-status/snow-fortress.md#반복-빙정과-첨탑-조형-교체)
+
+설산 망루 기단과 채굴터에 무료 눈더미와 빙폭을 배치했다. [출처와 Unity 전후 화면](../work-status/snow-fortress.md#무료-눈더미와-빙폭-배치)

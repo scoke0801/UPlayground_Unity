@@ -86,6 +86,7 @@
 | [연출 스테이지(Cinematic Stage) 시스템 설계 문서](../../Assets/docs/design/content/presentation/CINEMATIC_STAGE_SYSTEM_DESIGN.md) · `design/content/presentation/CINEMATIC_STAGE_SYSTEM_DESIGN.md` | 콘텐츠 | 추가 |
 | [생명의 호수 DLG 연출 적용 설계](../../Assets/docs/design/content/presentation/LAKE_DIALOGUE_PRESENTATION_DESIGN.md) · `design/content/presentation/LAKE_DIALOGUE_PRESENTATION_DESIGN.md` | 콘텐츠 | 추가 |
 | [River Basin 4km 첫 여정 플로우: 시작의 마을 → 중앙 성채 길드](../../Assets/docs/design/content/RIVER_BASIN_ONBOARDING_FLOW_DESIGN.md) · `design/content/RIVER_BASIN_ONBOARDING_FLOW_DESIGN.md` | 콘텐츠 | 추가 |
+| [River Basin 4km 전역 콘텐츠 배치 설계](../../Assets/docs/design/content/RIVER_BASIN_CONTENT_PLACEMENT_DESIGN.md) · `design/content/RIVER_BASIN_CONTENT_PLACEMENT_DESIGN.md` | 콘텐츠 | 추가 |
 | [생명의 호수 제1장 수렴형 플로우 구현 스펙](../../Assets/docs/design/content/lake-of-life/LAKE_OF_LIFE_CHAPTER1_CONVERGENCE_FLOW_SPEC.md) · `design/content/lake-of-life/LAKE_OF_LIFE_CHAPTER1_CONVERGENCE_FLOW_SPEC.md` | 콘텐츠 | 추가 |
 | [생명의 호수 제1장 곁가지 퀘스트 스펙](../../Assets/docs/design/content/lake-of-life/LAKE_OF_LIFE_CHAPTER1_SIDE_QUEST_SPEC.md) · `design/content/lake-of-life/LAKE_OF_LIFE_CHAPTER1_SIDE_QUEST_SPEC.md` | 콘텐츠 | 추가 |
 | [생명의 호수 제1장 스토리 플로우 수정 스펙](../../Assets/docs/design/content/lake-of-life/LAKE_OF_LIFE_CHAPTER1_STORY_FLOW_REVISION_SPEC.md) · `design/content/lake-of-life/LAKE_OF_LIFE_CHAPTER1_STORY_FLOW_REVISION_SPEC.md` | 콘텐츠 | 추가 |

@@ -1,5 +1,13 @@
 # 전투와 실행 데이터
 
+- Dryad 꽃밭 폭발에 ImageGen 꽃·덩굴 텍스처와 URP 지면 투영을 적용했다. [시각 개선과 검증 기록](../work-status/dryad-combat.md#꽃밭-폭발-시각-개선)
+
+- Dryad 전용 BT에 좌우 팔 공격, 양팔 빔, 발밑 원형 AOE, 회전 후퇴를 연결했다. 격리 Play에서 원형 예고 채움과 피격을 촬영했다. [AOE 영상](../work-status/evidence/dryad-combat/Dryad_AOE_Play.mp4) · [적용과 검증 기록](../work-status/dryad-combat.md)
+
+- Dryad의 좌우 공격·빔·회전 후퇴 클립을 재제작하고 기존 피격·사망을 포함해 Unity 격리 프리뷰를 확인했다. MotionSet 연결과 실제 타격·이동 타이밍 검증은 미수행이다. [클립과 타격 기준 프레임](../work-status/dryad-motion.md)
+
+- 2026-12-10 마비노기 모바일·리링크·명조 전투 화면을 비교해 범위 공격 예고를 설계했다. 첫 적용 대상은 Dryad다. `Dryad_skill_AOE`의 모션 매핑과 타격 이벤트 연결이 남아 있다. [이미지와 HTML 설계](../../Assets/docs/design/combat/AOE_TELEGRAPH_DESIGN.html) · [작업 상태와 인수 기준](../work-status/aoe-telegraph.md)
+
 - RiverBasin4km 사막 샌드웜 여덟 지점을 인접 런타임 배치로 전환했다. 플레이어가 생성 지점의 수평 100m 안에 들어오면 해당 개체가 생성된다. [사막 전체 배치도·검증 상태](../work-status/sandworm.md#riverbasin4km-사막-배치)
 
 - 미믹의 피격과 사망에 전용 애니메이션을 연결했다. 실제 미믹 프리팹의 Unity 프리뷰에서 스킨 변형, 제자리 재생과 접지를 확인했다. 전투에서 피격 직후 사망 전환과 TPS 시점의 가독성은 사용자 테스트 대기다. [제작·연결·검증 기록](../work-status/mimic.md#전용-피격사망-모션)

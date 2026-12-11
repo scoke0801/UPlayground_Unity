@@ -25,6 +25,8 @@ River Basin 4km의 첫 동료 릴리 구조 지점을 마을 북서쪽 큰길에
 
 ## 진행 기록
 
+- 2026-12-10 River Basin 4km 전역의 퀘스트·몬스터·아이템·상호작용·퍼즐 배치 설계 초안을 작성했다. 현재 콘텐츠가 첫 본선에 몰려 있고, 확인한 신규 몬스터 7종은 드롭표와 경험치가 비어 있으며 배치별 레벨 항목이 없다. 구현은 하지 않았고 D1~D8은 결정 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_CONTENT_PLACEMENT_DESIGN.md) · [실측과 상태](../work-status/river-basin-content-placement.md)
+
 - 2026-12-02 시작의 마을에 선택 의뢰 「호숫가에서 사는 법」을 추가했다. 출구 경비병에게 칼을 받은 뒤 장작 줍기·약초 캐기·낚시를 안내하며, 먼저 주운 재료도 인정한다. 실제 조작과 저장 복원은 사용자 테스트 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-생활-의뢰) · [배치와 검증](../work-status/river-basin-story-writing.md#시작의-마을-생활-의뢰)
 
 - 2026-12-01 River Basin 중앙성채 여정에 기본 공격·포인트 배분 안내, 첫 조우 EXP, 현수교 짐꾼 의뢰, 물길지기 수위 기록 EXP, 석교 너머 선택 전투를 연결했다. 컴파일, 가이드 EditMode 6건, 에셋 정적 검사를 통과했다. 실제 전투·저장·레이아웃은 사용자 테스트 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#성채로-가는-길에서-성장-익히기) · [작업 상태](../work-status/river-basin-story-writing.md#중앙성채-여정과-성장-안내)

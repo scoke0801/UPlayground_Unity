@@ -1216,3 +1216,5 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 /Assets/WorldBuilder/**/*.fbx.meta
 /ArtSource/**/*.fbx
 /Tools/**/*.fbx
+/Sources/**/*.fbx
+/Sources/**/*.fbx.meta

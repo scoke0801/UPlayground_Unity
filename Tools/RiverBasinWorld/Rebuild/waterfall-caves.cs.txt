@@ -1,0 +1,250 @@
+// RiverBasin4km 프리뷰의 국소 지형 저작. 원본 지형은 복제하고 씬 저장은 검수 뒤 실행한다.
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string folder = world + "/Production/WaterfallCaves";
+const string pattern = "RB_WaterfallCave_";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != world + "/Preview/RiverBasin4km.unity")
+    throw new InvalidOperationException("RiverBasin4km 프리뷰가 필요합니다.");
+var sites = new[] {
+    new { Key="WorldTree", Label="산정호 폭포 뒤 동굴", Parent="R1 · 산정호와 세계수", Tile="Terrain_1_4",
+          Origin=new Vector3(869,96,2188), Inward=Vector3.left,
+          Sections=new[] {new Vector4(-7,5,3.2f,3.9f),new Vector4(3,4.3f,3.5f,4.6f),new Vector4(8,2,3.1f,4.6f),new Vector4(13,-1.5f,5.7f,6.1f),new Vector4(17,-2.7f,4.1f,4.8f),new Vector4(20,-2.6f,0.15f,2.1f)}},
+    new { Key="North", Label="북부 하단 폭포 뒤 동굴", Parent="북부 폭포", Tile="Terrain_5_6",
+          Origin=new Vector3(2843.24f,136.04f,3413.25f), Inward=new Vector3(.08f,0,.997f).normalized,
+          Sections=new[] {new Vector4(-7,-4.6f,2.8f,3.8f),new Vector4(3,-3.8f,3.1f,4.2f),new Vector4(7,-2,4.7f,4.7f),new Vector4(12,.2f,6.1f,5.5f),new Vector4(15,1.6f,4.1f,4.4f),new Vector4(18,1.9f,.15f,2.1f)}}
+};
+var ruleAsset = AssetDatabase.LoadMainAssetAtPath("Assets/10.Datas/Camera/CameraOccluderNameRules.asset");
+var rules = new SerializedObject(ruleAsset);
+var elements = rules.FindProperty("_rules");
+var shader = Shader.Find("Universal Render Pipeline/Lit");
+if (elements == null || shader == null || sites.Any(s => !GameObject.Find(s.Parent) || !GameObject.Find(s.Tile)))
+    throw new InvalidOperationException("저작 참조가 없습니다.");
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName("RiverBasin 폭포 동굴 두 곳");
+var summary = new List<string>();
+try
+{
+    Func<UnityEngine.Object,string,UnityEngine.Object> save = (asset,path) => {
+        if(!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder(world + "/Production", "WaterfallCaves");
+        var existing=AssetDatabase.LoadMainAssetAtPath(path);
+        if(existing)
+        {
+            Undo.RecordObject(existing,"동굴 표면 갱신");
+            EditorUtility.CopySerialized(asset,existing);
+            UnityEngine.Object.DestroyImmediate(asset);
+            EditorUtility.SetDirty(existing);
+            return existing;
+        }
+        AssetDatabase.CreateAsset(asset,path);
+        return asset;
+    };
+    foreach (var site in sites)
+    {
+        var terrain = GameObject.Find(site.Tile).GetComponent<Terrain>();
+        var terrainCollider = terrain.GetComponent<TerrainCollider>();
+        string sourceName=site.Key=="WorldTree"?site.Tile+"_WorldTreeBasin":site.Tile;
+        var source=AssetDatabase.LoadAssetAtPath<TerrainData>(world+"/Production/Terrain/"+sourceName+".asset");
+        string currentPath=AssetDatabase.GetAssetPath(terrain.terrainData);
+        if(!source || (terrain.terrainData!=source && !currentPath.StartsWith(folder+"/")))
+            throw new InvalidOperationException("예상 지형 참조와 다릅니다. "+site.Tile);
+        var rock=GameObject.Find(pattern+site.Key);
+        var existingMats=rock?rock.GetComponent<MeshRenderer>().sharedMaterials:null;
+        var corner = terrain.GetPosition();
+        var across = Vector3.Cross(Vector3.up,site.Inward);
+        var sections = site.Sections;
+        Func<float,Vector4> section = d => {
+            for(int i=1;i<sections.Length;i++)
+                if (d<sections[i].x)
+                    return Vector4.Lerp(sections[i-1],sections[i],Mathf.InverseLerp(sections[i-1].x,sections[i].x,d));
+            return sections[sections.Length-1];
+        };
+        Func<float,float> floor = d => site.Origin.y + Mathf.Clamp(-.45f+d*.25f,-2.1f,2.15f);
+        Func<Vector3,float> land = p => source.GetInterpolatedHeight((p.x-corner.x)/source.size.x,(p.z-corner.z)/source.size.z)+corner.y;
+        Func<Vector3,Vector2> local = p => new Vector2(Vector3.Dot(p-site.Origin,site.Inward),Vector3.Dot(p-site.Origin,across));
+        Func<Vector3,Vector2> field = p => {
+            var q=local(p);
+            var a=section(q.x);
+            float offset=q.y-a.y;
+            float noise=(Mathf.PerlinNoise(p.x*.43f+p.y*.28f,p.z*.36f-p.y*.19f)-.5f)*.62f;
+            float crown=a.w*Mathf.Sqrt(Mathf.Max(0,1-Mathf.Pow(Mathf.Abs(offset)/(a.z+.15f),2.6f)));
+            float bed=floor(q.x)+noise*.18f;
+            float cave=Mathf.Min(Mathf.Min(a.z-Mathf.Abs(offset)+noise,p.y-bed),bed+crown+noise-p.y);
+            cave=Mathf.Min(cave,Mathf.Min(q.x+7,sections[sections.Length-1].x-q.x));
+            float berm=Mathf.Min(1-Mathf.Clamp01((Mathf.Abs(offset)-1.95f)/1.65f),Mathf.Clamp01((q.x+7)/4f));
+            berm*=1-Mathf.Clamp01((q.x-4)/3f);
+            float ground=land(p);
+            ground=Mathf.Lerp(ground,Mathf.Max(ground,bed+.04f),berm);
+            return new Vector2(p.y-ground,cave);
+        };
+        Func<Vector3,float> density = p => {var f=field(p);return Mathf.Max(f.x,f.y)+.006f;};
+        string dataName=site.Tile+"_WaterfallCaveTerrain";
+        float cell=source.size.x/source.holesResolution;
+        int x0=Mathf.FloorToInt((site.Origin.x-corner.x-26)/cell),z0=Mathf.FloorToInt((site.Origin.z-corner.z-26)/cell);
+        const int cells=52;
+        var holes=source.GetHoles(x0,z0,cells,cells);
+        var verts=new List<Vector3>();
+        var normals=new List<Vector3>();
+        var uv=new List<Vector2>();
+        var triangles=new[]{new List<int>(),new List<int>(),new List<int>()};
+        var layers=new[]{source.terrainLayers[site.Key=="North"?6:3],source.terrainLayers[3],source.terrainLayers[5]};
+        var mats = new Material[3];
+        for(int i=0;i<mats.Length;i++)
+        {
+            var layer=layers[i];
+            var mat=new Material(shader){name=site.Key+"_"+layer.name+"_WaterfallCave"};
+            mat.SetTexture("_BaseMap",layer.diffuseTexture);
+            mat.SetFloat("_Smoothness",i==1?.15f:.05f);
+            if(layer.normalMapTexture)
+            {
+                mat.SetTexture("_BumpMap",layer.normalMapTexture);
+                mat.EnableKeyword("_NORMALMAP");
+            }
+            mats[i]=mat;
+        }
+        // 각 지형 구멍 셀의 빈 공간 경계를 추출해 암반과 기존 지표를 한 충돌면으로 잇는다.
+        bool openSurface=false;
+        Action<Vector3,Vector3,Vector3,Vector3> face = (a,b,c,outside) => {
+            var n=Vector3.Cross(b-a,c-a);
+            if(n.sqrMagnitude<.000000002f) return;
+            if(Vector3.Dot(n,outside-(a+b+c)/3)<0){var tmp=b;b=c;c=tmp;n=-n;}
+            n.Normalize();
+            var center=(a+b+c)/3;
+            var pair=field(center);
+            bool outer=pair.x>pair.y+.035f;
+            if(outer && !openSurface) return;
+            int material=outer?(center.y<site.Origin.y+.1f && n.y>.55f?2:0):1;
+            var tile=layers[material].tileSize;
+            foreach(var p in new[]{a,b,c})
+            {
+                triangles[material].Add(verts.Count);
+                verts.Add(p-site.Origin);
+                var gradient=new Vector3(
+                    density(p+Vector3.right*.09f)-density(p-Vector3.right*.09f),
+                    density(p+Vector3.up*.09f)-density(p-Vector3.up*.09f),
+                    density(p+Vector3.forward*.09f)-density(p-Vector3.forward*.09f)).normalized;
+                normals.Add(Vector3.Lerp(n,gradient,.76f).normalized);
+                var q=local(p);
+                uv.Add(outer
+                    ? new Vector2((p.x-corner.x)/tile.x,(p.z-corner.z)/tile.y)
+                    : new Vector2(q.x+.31f*(p.y-site.Origin.y),q.y*.85f+(p.y-floor(q.x))*.92f)*.24f);
+            }
+        };
+        var tetrahedra=new[]{new[]{0,5,1,6},new[]{0,1,2,6},new[]{0,2,3,6},new[]{0,3,7,6},new[]{0,7,4,6},new[]{0,4,5,6}};
+        var unit=new[]{Vector3.zero,Vector3.right,Vector3.right+Vector3.forward,Vector3.forward,Vector3.up,Vector3.up+Vector3.right,Vector3.one,Vector3.up+Vector3.forward};
+        var p8=new Vector3[8];var values=new float[8];
+        var ins=new int[4];var outs=new int[4];
+        Func<int,int,Vector3> cross = (a,b) => Vector3.LerpUnclamped(p8[a],p8[b],values[a]/(values[a]-values[b]));
+        int cut=0;
+        float step=cell*.5f;
+        for(int z=0;z<cells;z++)
+        for(int x=0;x<cells;x++)
+        {
+            var p=new Vector3(corner.x+(x0+x)*cell,site.Origin.y,corner.z+(z0+z)*cell);
+            var q=local(p+new Vector3(cell*.5f,0,cell*.5f));
+            var s=section(q.x);
+            if(q.x < -8.5f || q.x>sections[sections.Length-1].x+1.5f || Mathf.Abs(q.y-s.y)>s.z+2.2f) continue;
+            if(!holes[z,x]) throw new InvalidOperationException("기존 지형 구멍과 겹칩니다. "+site.Tile);
+            openSurface=false;
+            for(int sz=0;sz<=2;sz++)
+            for(int sx=0;sx<=2;sx++)
+            {
+                var v=p+new Vector3(sx*step,0,sz*step);
+                v.y=land(v);
+                var f=field(v);
+                openSurface |= f.x<-.045f || f.y>-.12f;
+            }
+            if(openSurface){holes[z,x]=false;cut++;}
+            for(int dz=0;dz<2;dz++)
+            for(int dx=0;dx<2;dx++)
+            {
+                float top=land(p+new Vector3(dx*step,0,dz*step));
+                for(float y=site.Origin.y-8.37f;y<Mathf.Max(top+5,site.Origin.y+11);y+=step)
+                {
+                    var origin=new Vector3(p.x+dx*step,y,p.z+dz*step);
+                    for(int i=0;i<8;i++){p8[i]=origin+unit[i]*step;values[i]=density(p8[i]);}
+                    if(values.All(v=>v<0)||values.All(v=>v>=0)) continue;
+                    foreach(var t in tetrahedra)
+                    {
+                        int ni=0,no=0;
+                        foreach(int i in t){if(values[i]<0) ins[ni++]=i;else outs[no++]=i;}
+                        if(ni==1) face(cross(ins[0],outs[0]),cross(ins[0],outs[1]),cross(ins[0],outs[2]),p8[outs[0]]);
+                        if(ni==3) face(cross(ins[0],outs[0]),cross(ins[1],outs[0]),cross(ins[2],outs[0]),p8[outs[0]]);
+                        if(ni==2)
+                        {
+                            var a=cross(ins[0],outs[0]);var b=cross(ins[0],outs[1]);
+                            var c=cross(ins[1],outs[1]);var d=cross(ins[1],outs[0]);
+                            face(a,b,c,p8[outs[0]]);face(a,c,d,p8[outs[0]]);
+                        }
+                    }
+                }
+            }
+        }
+        if(cut==0 || triangles.Any(t=>t.Count==0) || verts.Any(v=>float.IsNaN(v.y)))
+            throw new InvalidOperationException("지형 구멍 또는 암반 표면 생성 실패: "+site.Key);
+        var mesh=new Mesh{name=site.Key+"_WaterfallCave",indexFormat=UnityEngine.Rendering.IndexFormat.UInt32};
+        mesh.SetVertices(verts);
+        mesh.SetNormals(normals);
+        mesh.SetUVs(0,uv);
+        mesh.subMeshCount=triangles.Length;
+        for(int i=0;i<triangles.Length;i++) mesh.SetTriangles(triangles[i],i);
+        mesh.RecalculateTangents();
+        mesh.RecalculateBounds();
+        if(!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder(world + "/Production","WaterfallCaves");
+        string dataPath=folder+"/"+dataName+".asset";
+        if(!AssetDatabase.LoadAssetAtPath<TerrainData>(dataPath) && !AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(source),dataPath))
+            throw new InvalidOperationException("지형 복제에 실패했습니다. "+site.Tile);
+        var data=AssetDatabase.LoadAssetAtPath<TerrainData>(dataPath);
+        Undo.RecordObject(data,"동굴 지형 편집");
+        data.SetHoles(x0,z0,holes);
+        EditorUtility.SetDirty(data);
+        mesh=(Mesh)save(mesh,folder+"/"+mesh.name+".asset");
+        for(int i=0;i<mats.Length;i++)
+            mats[i]=(Material)save(mats[i],existingMats!=null?AssetDatabase.GetAssetPath(existingMats[i]):folder+"/"+mats[i].name+"_"+i+".asset");
+        Undo.RecordObjects(new UnityEngine.Object[]{terrain,terrainCollider},"동굴 지형 연결");
+        terrain.terrainData=data;
+        terrainCollider.terrainData=data;
+        terrain.Flush();
+        if(!rock)
+        {
+            var root=new GameObject(site.Label);
+            Undo.RegisterCreatedObjectUndo(root,"폭포 뒤 동굴");
+            root.transform.SetParent(GameObject.Find(site.Parent).transform,true);
+            root.transform.position=site.Origin;
+            rock=new GameObject(pattern+site.Key);
+            rock.transform.SetParent(root.transform,false);
+            rock.AddComponent<MeshFilter>();
+            rock.AddComponent<MeshRenderer>();
+            rock.AddComponent<MeshCollider>();
+            GameObjectUtility.SetStaticEditorFlags(rock,StaticEditorFlags.BatchingStatic);
+        }
+        var filter=rock.GetComponent<MeshFilter>();
+        var renderer=rock.GetComponent<MeshRenderer>();
+        var collider=rock.GetComponent<MeshCollider>();
+        Undo.RecordObjects(new UnityEngine.Object[]{filter,renderer,collider},"동굴 메시와 충돌 연결");
+        filter.sharedMesh=mesh;
+        renderer.sharedMaterials=mats;
+        collider.sharedMesh=null;
+        collider.sharedMesh=mesh;
+        summary.Add(site.Key+": "+cut+" cells, "+triangles.Sum(t=>t.Count)/3+" triangles");
+    }
+    if(!Enumerable.Range(0,elements.arraySize).Any(i=>elements.GetArrayElementAtIndex(i).FindPropertyRelative("namePattern").stringValue==pattern))
+    {
+        Undo.RecordObject(ruleAsset,"폭포 동굴 카메라 충돌");
+        var e=elements.GetArrayElementAtIndex(elements.arraySize++);
+        e.FindPropertyRelative("namePattern").stringValue=pattern;
+        e.FindPropertyRelative("isPrefix").boolValue=true;
+        e.FindPropertyRelative("mode").enumValueIndex=1;
+        e.FindPropertyRelative("coversInterior").boolValue=false;
+        e.FindPropertyRelative("note").stringValue="산정호와 북부 폭포 뒤 암반의 실제 충돌면";
+        rules.ApplyModifiedProperties();
+    }
+    Undo.CollapseUndoOperations(group);
+    AssetDatabase.SaveAssets();
+}
+catch
+{
+    Undo.RevertAllDownToGroup(group);
+    throw;
+}
+return summary.ToArray();

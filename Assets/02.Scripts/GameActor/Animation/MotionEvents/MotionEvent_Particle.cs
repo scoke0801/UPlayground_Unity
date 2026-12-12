@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 using UPlayGround.Manager;
@@ -14,6 +14,8 @@ namespace UPlayGround.Data.Event
     public class BeginParticleEvent : MotionEventBase
     {
         public GameObject particlePrefab;
+        [SerializeReference, Tooltip("같은 모션에서 준비한 지면 예고가 있으면 해당 위치에서 본체를 발동한다.")]
+        public BodyWindupEvent preparedWindup;
         public string spawnPointName;
         public Vector3 offset;                    // 위치 보정용
         public Vector3 rotationOffset;            // 방향 보정용 오일러 각도
@@ -24,6 +26,8 @@ namespace UPlayGround.Data.Event
         public float particleLifeTime = 0f;
         [Tooltip("비부착 생성 위치를 아래 지면에 맞춥니다. 지면이 없으면 생성하지 않습니다.")]
         public bool projectToGround;
+        [Tooltip("플레이어 주변 생성 거리(최소·최대). 최대가 0이면 기존 생성점을 사용한다.")]
+        public Vector2 playerGroundRadius;
         [Min(0.01f)] public float groundProbeDistance = 2f;
         public LayerMask groundLayers = ~0;
         
@@ -45,6 +49,11 @@ namespace UPlayGround.Data.Event
 
         public override void Execute(GameObject target)
         {
+            if (preparedWindup != null)
+            {
+                preparedWindup.Release(target);
+                return;
+            }
             if (particlePrefab == null) return;
 
             if (destroyOnFinish == true)
@@ -88,7 +97,12 @@ namespace UPlayGround.Data.Event
                 Quaternion baseRot = useSpawnRotation ? spawnPoint.rotation : Quaternion.identity;
                 Quaternion finalRot = baseRot * Quaternion.Euler(rotationOffset);
 
-                if (projectToGround)
+                if (playerGroundRadius.y > 0f)
+                {
+                    if (!TrySamplePlayerGround(playerGroundRadius, groundLayers, groundProbeDistance, out worldPos))
+                        return;
+                }
+                else if (projectToGround)
                 {
                     var actor = target.GetComponentInParent<GameActor>();
                     Transform actorRoot = actor != null ? actor.transform : target.transform;
@@ -117,6 +131,28 @@ namespace UPlayGround.Data.Event
         private string DescribeOrigin()
         {
             return SourceExecutor != null ? SourceExecutor.DescribeEventOrigin(this) : "origin=(unknown)";
+        }
+
+        internal static bool TrySamplePlayerGround(Vector2 radius, LayerMask layers, float probeDistance,
+            out Vector3 point)
+        {
+            point = default;
+            var player = ActorSvc.Objects?.Player;
+            if (player == null) return false;
+            float inner = Mathf.Clamp(radius.x, 0f, radius.y);
+            for (int i = 0; i < 6; i++)
+            {
+                float angle = UnityEngine.Random.value * Mathf.PI * 2f;
+                float distance = Mathf.Sqrt(UnityEngine.Random.Range(inner * inner, radius.y * radius.y));
+                Vector3 origin = player.transform.position + new Vector3(Mathf.Cos(angle) * distance, 2f,
+                    Mathf.Sin(angle) * distance);
+                if (!Physics.Raycast(origin, Vector3.down, out var hit, probeDistance, layers,
+                        QueryTriggerInteraction.Ignore) || hit.normal.y < 0.65f)
+                    continue;
+                point = hit.point;
+                return true;
+            }
+            return false;
         }
 
         /// <summary>도약 프레임의 루트 높이와 무관하게 액터 외부의 가장 가까운 지면을 찾는다.</summary>

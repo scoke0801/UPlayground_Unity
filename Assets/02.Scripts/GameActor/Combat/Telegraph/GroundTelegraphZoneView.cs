@@ -11,12 +11,24 @@ namespace UPlayGround.Combat
         private const float PassedTargetTolerance = 0.05f;
 
         [SerializeField] private Transform _fill;
+        [SerializeField] private CircularTelegraphSurface _surface;
+        [SerializeField] private Transform _windPattern;
+        [SerializeField] private float _windDegreesPerSecond;
+        private Quaternion _windStartRotation;
+
+        private bool _hasWindStartRotation;
 
         private float _duration;
 
         /// <summary>예고 전체 시간을 받아 안쪽 원을 비운다.</summary>
         public void Begin(float durationSeconds)
         {
+            if (_surface != null) _surface.FitToGround();
+            if (_windPattern != null && !_hasWindStartRotation)
+            {
+                _windStartRotation = _windPattern.localRotation;
+                _hasWindStartRotation = true;
+            }
             _duration = Mathf.Max(0.01f, durationSeconds);
             ApplyFill(0f);
         }
@@ -33,8 +45,12 @@ namespace UPlayGround.Combat
 
         private void ApplyFill(float ratio)
         {
+            if (_surface != null)
+                _surface.SetProgress(ratio, ratio * _duration * _windDegreesPerSecond);
             if (_fill != null)
                 _fill.localScale = new Vector3(ratio, 1f, ratio);
+            if (_windPattern != null)
+                _windPattern.localRotation = Quaternion.AngleAxis(ratio * _duration * _windDegreesPerSecond, Vector3.up) * _windStartRotation;
         }
     }
 }

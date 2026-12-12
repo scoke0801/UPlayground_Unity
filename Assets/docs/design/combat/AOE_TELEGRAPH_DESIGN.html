@@ -42,6 +42,7 @@
 </section>
 <section id="visual">
 <h2>표시 규칙과 시안</h2>
+<p>원형 예고는 시작부터 최종 반경을 닫힌 외곽선으로 고정한다. 바람이나 꽃 문양은 예고 시작부터 전체 범위에 표시한다. 흐르는 장식 위로 빨간 원형 게이지만 중심에서 경계까지 차오른다. 전용 문양이 없으면 옅은 빨간 바닥과 같은 빨간 게이지를 쓴다. 원이 경계에 닿으면 그 지점에서 예고한 공격이 발동한다.</p>
 <div class="lab"><div class="controls"><label>모양 <select id="shape"><option value="circle">원</option><option value="ring">고리</option><option value="line">직선</option><option value="cone">부채꼴</option></select></label><label>예고 진행 <input id="progress" type="range" min="0" max="100" value="46"></label><output id="phase" for="progress">46%</output><label><input id="overlap" type="checkbox"> 다음 공격 표시</label><label><input id="mono" type="checkbox"> 흑백</label></div>
 <canvas id="preview" width="800" height="400" role="img" aria-label="사선 시점에서 외곽선, 진행 경계 및 다음 공격을 비교하는 범위 공격 예고 시안">현재 위험은 실선, 다음 위험은 점선으로 표시한다.</canvas><p class="muted" style="margin:8px 0 0">시안에서 흰 점은 플레이어다. 조절 막대를 움직여도 외곽선은 고정된다. 진행 표시가 최종 경계에 닿는 순간이 타격이다.</p></div>
 <div class="table"><table><thead><tr><th>상황</th><th>화면 규칙</th></tr></thead><tbody>

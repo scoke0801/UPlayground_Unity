@@ -165,6 +165,7 @@ namespace UPlayGround.State
             _homingTarget   = null;
             _motionWarp?.EndMotionWarpForStateExit();
             _motionWarp?.ClearTarget();
+            _combat.ResetLinearRush();
             _combat.CancelCurrentAction();
             ActorWeaponTrailController.StopAttackTrails(gameActor);
             gameActor.Animator.Speed = gameActor.LocalTimeScale;
@@ -191,6 +192,7 @@ namespace UPlayGround.State
 
             _attackTimer += deltaTime;
             _combat.UpdateTelegraphs();
+            _combat.UpdateLinearRush();
 
             if (_attackTimer >= _attackTimeout)
             {
@@ -277,7 +279,12 @@ namespace UPlayGround.State
 
             float lastVerticalVelocity = currentVelocity.y;
 
-            if (_currentSkill != null && _currentSkill.baseInfo.attackType == AttackType.Ranged)
+            if (_combat.TryGetLinearRushVelocity(motor.TransientPosition, deltaTime, out Vector3 rushVelocity))
+            {
+                // 돌진 구간은 예고한 경로를 그대로 지나야 하므로 루트모션과 워프 대신 경로 속도를 쓴다.
+                currentVelocity = rushVelocity;
+            }
+            else if (_currentSkill != null && _currentSkill.baseInfo.attackType == AttackType.Ranged)
             {
                 currentVelocity = Vector3.zero;
             }
@@ -328,6 +335,13 @@ namespace UPlayGround.State
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             currentRotation *= gameActor.Animator.RootMotionStepDeltaRotation;
+            if (_combat.TryEvaluateLinearRushRotation(
+                    currentRotation, motor.TransientPosition, deltaTime, out Quaternion rushRotation))
+            {
+                currentRotation = rushRotation;
+                return;
+            }
+
             // 워프 구간: rotationCurve 기반 곡선 보간으로 타겟 방향 정렬.
             if (_motionWarp.TryEvaluateRotation(
                     currentRotation,

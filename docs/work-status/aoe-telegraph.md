@@ -1,5 +1,7 @@
 # 범위 공격 예고 고도화
 
+그리핀 돌풍과 드라이어드 꽃밭은 최종 반경의 외곽선을 먼저 표시한다. 전용 문양은 처음부터 전체 범위에 표시하고 그 위에서 빨간 원형 게이지만 차오른다. 문양이 없으면 기본 FX 키에서 옅은 빨간 바닥과 같은 게이지를 표시한다. 중심 아래의 지면을 따라 주변 정점을 배치해 우물 같은 소품에 걸친 부분도 지면에 남는다. RiverBasin4km 게임 카메라에서 그리핀 모션과 드라이어드·무문양 기본 프리팹의 시작·중간·완충을 촬영했다. [인게임 영상](../../ArtSource/ExternalCreatureMotions/Griffin/Griffin_Dryad_RedGauge.mp4)
+
 - 2026-12-10 레퍼런스 조사와 설계 초안 작성. [HTML 설계 정본](../../Assets/docs/design/combat/AOE_TELEGRAPH_DESIGN.html) · [전투 위키](../wiki/combat.md)
 - 자료는 [외부 전투 캡처](aoe-telegraph-references/)와 [기존 숲의 수호자 검증](forest-warden-boss.md)에 연결했다. `EnemyCombat`, `GroundTelegraphZoneView`, `AOEProjectile`의 현재 실행 경로를 정적으로 대조했다.
 - Edge에서 로컬 HTML을 열어 문서 첫 화면의 한글과 이미지 배치를 확인했다. 문서의 로컬 경로·앵커 20건과 인라인 이미지 파일 4건을 검사했고, 시안 스크립트의 모양·진행·흑백·중첩 조합 64건을 실행했다.

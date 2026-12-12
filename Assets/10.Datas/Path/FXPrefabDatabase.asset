@@ -56,7 +56,7 @@ MonoBehaviour:
     prefab: {fileID: 1320316104850776, guid: 1977fc844cb969a44866c4dcd32996d1, type: 3}
     description: 
   - key: EnemyHeavyAttackTelegraph_Circle
-    prefab: {fileID: 1639234178565322, guid: eceaebf0587bf74489c553d5d2eb6db3, type: 3}
+    prefab: {fileID: 7210722161580948748, guid: b399a16684c6eed479f97c168fb756ab, type: 3}
     description: 
   - key: PlayerSwap
     prefab: {fileID: 1315764361558410, guid: f99c3ed97779c5b4eb026cb91d4e4933, type: 3}
@@ -85,3 +85,7 @@ MonoBehaviour:
     prefab: {fileID: 1709142998214916671, guid: a2d63b75c216a704a9518e7ae23c335d, type: 3}
     description: "\uB4DC\uB77C\uC774\uC5B4\uB4DC \uAF43\uBC2D \uD3ED\uBC1C \uC608\uACE0
       (\uBC18\uC9C0\uB984 1)"
+  - key: Griffin_ChargeTelegraph
+    prefab: {fileID: 4871395391982257194, guid: d5878ab1093547b4e93cdf0893696780, type: 3}
+    description: "\uADF8\uB9AC\uD540 \uC9C1\uC120 \uB3CC\uC9C4 \uC608\uACE0(\uD3ED
+      2m, \uAE38\uC774 12m \uAE30\uC900)"

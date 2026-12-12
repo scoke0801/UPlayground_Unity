@@ -79,9 +79,9 @@ namespace UPlayGround.Tool.Editor.Combat
         {
             Mesh disc = BuildRingMesh("TelegraphDisc", 0f);
             Mesh rim = BuildRingMesh("TelegraphRim", 0.93f);
-            Material area = BuildZoneMaterial("TelegraphArea", new Color(1f, 0.12f, 0.05f, 0.20f), 3000);
-            Material fill = BuildZoneMaterial("TelegraphFill", new Color(1f, 0.22f, 0.05f, 0.42f), 3001);
-            Material edge = BuildZoneMaterial("TelegraphEdge", new Color(1f, 0.45f, 0.10f, 0.95f), 3002);
+            Material area = BuildZoneMaterial("TelegraphArea", new Color(0.76f, 0.015f, 0.018f, 0.13f), 3000);
+            Material fill = BuildZoneMaterial("TelegraphFill", new Color(0.84f, 0.012f, 0.019f, 0.51f), 3001);
+            Material edge = BuildZoneMaterial("TelegraphEdge", new Color(1f, 0.24f, 0.13f, 0.95f), 3002);
 
             // 열린 씬에 임시 객체를 만들면 지운 뒤에도 씬이 수정 상태로 남아 저장 확인 창이 뜬다.
             Scene previewScene = EditorSceneManager.NewPreviewScene();

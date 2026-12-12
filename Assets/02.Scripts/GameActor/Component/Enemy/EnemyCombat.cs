@@ -1520,7 +1520,7 @@ namespace UPlayGround.Components
             string fxKey = GetTelegraphFXKey(_currentSkill);
 
             // 풀에서 연출을 꺼내지 못해도 월드 판정은 이미 예고한 지점을 사용한다.
-            _telegraphHitPositions[clampedHitPhaseIndex] = position;
+            RecordTelegraphPosition(clampedHitPhaseIndex, position);
             GameObject instance = ActorSvc.Objects.ShowFX(fxKey, position, rotation, null, 0f);
             if (instance == null) return;
 
@@ -1528,6 +1528,11 @@ namespace UPlayGround.Components
             if (instance.TryGetComponent(out _telegraphZoneView))
                 _telegraphZoneView.Begin(_lastTelegraphDuration);
             RegisterTelegraph(instance, clampedHitPhaseIndex, lockPositionOnStart, position, rotation);
+        }
+
+        public void RecordTelegraphPosition(int hitPhaseIndex, Vector3 position)
+        {
+            _telegraphHitPositions[GetClampedHitPhaseIndex(hitPhaseIndex)] = position;
         }
 
         private void BeginDangerRing()
@@ -1561,9 +1566,9 @@ namespace UPlayGround.Components
             if (_telegraphZoneView != null && _ownerActor?.Animator != null)
             {
                 _telegraphZoneView.SetRemainingTime(
-                    _ownerActor.Animator.TryGetTimeUntilNextEvent<BeginCollisionEvent>(out float remaining)
+                    _ownerActor.Animator.TryGetTimeUntilNextEvent<BeginCollisionEvent, SpawnProjectileEvent>(out float remaining)
                         ? remaining
-                        : 0f);
+                        : Mathf.Max(0f, _lastTelegraphStartTime + _lastTelegraphDuration - Time.time));
             }
 
             for (int i = _telegraphInstances.Count - 1; i >= 0; i--)
@@ -1677,6 +1682,10 @@ namespace UPlayGround.Components
         /// </summary>
         public void BeginCollision(in CollisionRequest request)
         {
+            // 경로를 확보하지 못해 취소된 돌진 회차는 예고 없이 맞지 않도록 판정을 열지 않는다.
+            if (IsLinearRushPhaseCancelled(request.HitPhaseIndex))
+                return;
+
             // 원자적 요청의 권위 진입점. 모든 호출자가 같은 페이즈·중복 대상 초기화를 공유한다.
             ClearHitTargets();
             SetHitPhaseIndex(request.HitPhaseIndex);

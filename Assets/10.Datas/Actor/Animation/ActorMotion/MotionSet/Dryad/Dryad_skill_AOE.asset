@@ -47,6 +47,7 @@ MonoBehaviour:
     baseLayerIndex: 0
     globalEvents:
     - rid: 8804563896552915091
+    - rid: 8804563896552915093
     - rid: 8804563896552915092
     layers: []
   references:
@@ -71,6 +72,14 @@ MonoBehaviour:
         globalStartTimeOffset: 0
         hitPhaseIndex: 0
         lockPositionOnStart: 1
+    - rid: 8804563896552915093
+      type: {class: BodyWindupEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.15
+        endTime: 2.5
+        sequencePrefab: {fileID: 0}
+        bodyOverlay: {fileID: 2100000, guid: 498649433817a4045a3c92db33f2addb, type: 2}
+        auraOverlay: {fileID: 2100000, guid: 0c674e794638c684e8bf479d69280469, type: 2}
     - rid: 8804563896552915092
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:

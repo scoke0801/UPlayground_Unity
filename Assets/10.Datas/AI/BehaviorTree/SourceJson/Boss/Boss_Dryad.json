@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "id": "Boss_Dryad",
+  "displayName": "만개한 드라이어드 (3페이즈 보스)",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "Assets/10.Datas/Actor/Boss/Dryad/BehaviorData_BossDryad.asset",
+  "blackboard": {
+    "tickInterval": 0.05,
+    "enablePatrol": false,
+    "optimalCombatDistance": 2.6,
+    "minCombatDistance": 0.0,
+    "personalSpaceDistance": 0.8,
+    "preferredRange": 2.6,
+    "aggression": 0.7,
+    "reactionChance": 0.0,
+    "counterChance": 0.0,
+    "guardChance": 0.0,
+    "dodgeChance": 0.0,
+    "retreatChance": 0.0,
+    "maxComboPressureCount": 2
+  },
+  "groups": [
+    {
+      "name": "00 Survival",
+      "priority": 1000,
+      "rules": [
+        { "name": "BlockedStateKeep", "priority": 1000, "when": [{ "condition": "IsBlockedEnemyState" }], "do": [{ "action": "KeepCurrentState" }] },
+        { "name": "NoTargetIdle", "priority": 990, "when": [{ "condition": "HasTarget", "invert": true }], "do": [{ "action": "PatrolOrIdle" }] }
+      ]
+    },
+    {
+      "name": "10 PhasePatterns",
+      "priority": 950,
+      "when": [{ "condition": "HasTarget" }, { "condition": "ActionDelayElapsed" }],
+      "rules": [
+        { "name": "FullBloomBlast", "priority": 950, "when": [{ "condition": "IsEnemyPhase", "value": "FullBloom" }, { "condition": "DistanceLessOrEqual", "value": "6" }, { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Counter" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Counter" }] },
+        { "name": "FloralChain", "priority": 940, "when": [{ "condition": "IsEnemyPhase", "value": "Opening", "invert": true }, { "condition": "DistanceLessOrEqual", "value": "12" }, { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "GapCloser" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "GapCloser" }] }
+      ]
+    },
+    {
+      "name": "20 Escape",
+      "priority": 930,
+      "when": [{ "condition": "HasTarget" }],
+      "rules": [
+        { "name": "SpinAwayFromClosePressure", "priority": 930, "when": [{ "condition": "IsPlayerAttacking" }, { "condition": "DistanceLessOrEqual", "value": "1.25" }, { "condition": "CooldownReady", "value": "BossDryadSpinRetreat" }], "do": [{ "action": "Transition", "state": "Retreat", "cooldownId": "BossDryadSpinRetreat", "cooldownDuration": 9.0 }] }
+      ]
+    },
+    {
+      "name": "30 Ranged",
+      "priority": 920,
+      "when": [{ "condition": "HasTarget" }, { "condition": "ActionDelayElapsed" }, { "condition": "HasLineOfSight" }, { "condition": "DistanceGreater", "value": "2.65" }],
+      "rules": [
+        { "name": "BeamOrBloom", "priority": 920, "when": [{ "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" }], "select": "WeightedRandom", "choices": [{ "weight": 0.55, "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher" }, { "weight": 0.45, "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Signature" }] },
+        { "name": "BloomOnly", "priority": 910, "when": [{ "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Signature" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Signature" }] }
+      ]
+    },
+    {
+      "name": "40 Melee",
+      "priority": 900,
+      "when": [{ "condition": "HasTarget" }],
+      "rules": [
+        { "name": "SweepMix", "priority": 900, "when": [{ "condition": "ActionDelayElapsed" }, { "condition": "DistanceLessOrEqual", "value": "3" }, { "condition": "CanActivateAbility", "attackCategory": "Basic", "abilityRole": "Opener" }], "select": "WeightedRandom", "choices": [{ "weight": 0.6, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "abilityRole": "Opener" }, { "weight": 0.4, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish" }] },
+        { "name": "SlamOnly", "priority": 890, "when": [{ "condition": "ActionDelayElapsed" }, { "condition": "DistanceLessOrEqual", "value": "3" }, { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Punish" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Punish" }] },
+        { "name": "Approach", "priority": 880, "when": [{ "condition": "DistanceGreater", "value": "2.6" }], "do": [{ "action": "RequestAction", "intent": "Chase" }] },
+        { "name": "Hold", "priority": 870, "do": [{ "action": "KeepCurrentState" }] }
+      ]
+    }
+  ]
+}

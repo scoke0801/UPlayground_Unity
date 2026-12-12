@@ -18,9 +18,11 @@
 
 | 대상 | 현재 판정 | 상태 문서 |
 |---|---|---|
-| Griffin | 돌풍 접촉 중심·바람기둥과 3연속 돌진의 경계·진행 방향 보강. RiverBasin4km Play Mode 시연 촬영. 체력선 발동·판정 연결 대기 | [보스전 상태](../work-status/griffin-boss.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md) · [회전 공격](../work-status/griffin-spin.md) |
-| Dryad | 전용 BT에 좌우 팔·빔·발밑 원형 AOE·회전 후퇴 연결, 꽃밭 폭발 지면 투영. 격리 Play 촬영까지. 실제 타격·이동 타이밍 검증 미수행 | [dryad-combat.md](../work-status/dryad-combat.md) · [dryad-motion.md](../work-status/dryad-motion.md) |
-| 범위 공격 예고(AOE 텔레그래프) | 설계 완료, 첫 적용 대상 Dryad. `Dryad_skill_AOE` 모션 매핑·타격 이벤트 연결 남음 | [aoe-telegraph.md](../work-status/aoe-telegraph.md) · [설계](../../Assets/docs/design/combat/AOE_TELEGRAPH_DESIGN.html) |
+| Griffin | 일반 바람과 모래 회오리의 중앙 이음선을 완화하고 [Unity 프리뷰](../work-status/evidence/griffin-boss/tornado-axis-softened.jpg) 확인. 실전 가독성 사용자 확인 대기 | [보스전 상태](../work-status/griffin-boss.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md) · [회전 공격](../work-status/griffin-spin.md) |
+| 그리핀 보스 연결 | 별도 액터 `Boss_Griffin`(지상 AI·체력 구간·보스 BT)과 범용 3연속 직선 돌진 구현. Play에서 돌풍 1회·35% 돌진 발동 확인. 돌진 이동 실패(원인 미확정)와 피해 하향은 적용·재검증 대기 | [griffin-boss-encounter.md](../work-status/griffin-boss-encounter.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md#보스-구성) |
+| Dryad | 꽃밭 시전의 [진홍빛 전신과 주변 번개 영상](../work-status/evidence/dryad-combat/dryad-lightning-windup.mp4) 확인. 전용 BT에 좌우 팔·빔·발밑 원형 AOE·회전 후퇴 연결, 꽃밭 예고의 꽃 문양과 빨간 게이지을 게임 카메라에서 확인. 격리 Play 촬영까지. 실제 타격·이동 타이밍 검증 미수행 | [dryad-combat.md](../work-status/dryad-combat.md) · [dryad-motion.md](../work-status/dryad-motion.md) |
+| 만개한 드라이어드 보스 | 일반 개체와 분리한 3페이즈 보스(`Boss_Dryad`) 데이터·BT·등록 완료. 실행 검증 미수행, 월드 배치·보스 체력바 없음 | [dryad-boss.md](../work-status/dryad-boss.md) · [설계](../../Assets/docs/design/combat/monster/DRYAD_BOSS_DESIGN.md) |
+| 범위 공격 예고(AOE 텔레그래프) | 원형 AOE 기본 방침 반영. 전용 문양과 빨간 게이지, 문양 없는 기본 표시까지 게임 카메라 확인, 실전 회피 검증 대기 | [aoe-telegraph.md](../work-status/aoe-telegraph.md) · [설계](../../Assets/docs/design/combat/AOE_TELEGRAPH_DESIGN.html) |
 | 샌드웜 | 클립 8종·돌파 예고 연결, 사막 여덟 지점 근접 런타임 배치. 사구 회피·반격 조작감 사용자 테스트 대기 | [sandworm.md](../work-status/sandworm.md) · [설계](../../Assets/docs/design/combat/monster/SANDWORM_CONCEPT.md) |
 | 보물상자 미믹 | 위장·공개·추격·공격 3종·전용 피격/사망 연결. TPS 미술·타격감 대기 | [mimic.md](../work-status/mimic.md) · [설계](../../Assets/docs/design/combat/monster/MIMIC_DESIGN.md) |
 | 슬라임·달팽이·트렌트 | 액터 ID 발급, 락온·이동·기본 공격·사망 연결. 스탯 프로필 연결 남음 | [slime.md](../work-status/slime.md#초반-초지-전투-연결) · [giant-snail.md](../work-status/giant-snail.md) · [stump-treant.md](../work-status/stump-treant.md) |
@@ -32,6 +34,7 @@
 
 | 주제 | 현재 판정 | 상태 문서 |
 |---|---|---|
+| 무기별 투사체 VFX | 기본 1타 5종 촬영 후 검·채찍의 참격면과 붓결 재질 재제작. 수정본 기본·측면 촬영 완료. 사용자 미술 검수 대기 | [최신 영상과 적용 범위](../work-status/weapon-flight-vfx.md) |
 | 궁극기 모션 | 기존 12명 합성 모션은 **사용자 반려**. 구매 모캡 기반 재제작으로 전환해 라온·레이네·설아 연결, 나머지 진행. 실전 확인 대기 | [캐릭터별 재제작](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · [Blender 스킬](../../.claude/skills/uplayground-ultimate-animation/SKILL.md) |
 | 궁극기 FX | 라온 발도 돌진, 설아 화살비, 화린 회전 FX 교체. 실제 전투 화면 대기 | [라온](../work-status/raon-katana-ultimate-charge.md) · [설아](../work-status/seola-arrow-rain-fx.md) · [화린](../work-status/doubleaxe-whirlwind-fx.md) |
 | 궁극기 얼굴 패널·컷인 | P0~P4 구현, 컷인 12종. 아린 사용자 통과, 나머지 미술 대기 | [STATUS](../work-status/weapon-ultimate-presentation/STATUS.md) · [설계](../../Assets/docs/design/combat/player/WEAPON_ULTIMATE_PRESENTATION_DESIGN.md) |

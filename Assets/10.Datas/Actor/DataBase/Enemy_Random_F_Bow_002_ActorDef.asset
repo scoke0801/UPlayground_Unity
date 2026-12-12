@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_Random_F_Bow_002_ActorDef
   m_EditorClassIdentifier: 
   actorId: Enemy_Random_F_Bow_002
-  displayName: Enemy_Random_F_Bow_002
+  displayName: 궁수
   description: 
   actorType: 18
   characterType: 0

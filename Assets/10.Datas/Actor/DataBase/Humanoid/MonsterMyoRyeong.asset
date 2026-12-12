@@ -28,7 +28,7 @@ MonoBehaviour:
   breakGaugeData: {fileID: 11400000, guid: b2ccb8bd8eb73b345bb3c8b151e52e38, type: 2}
   monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
   grade: 2
-  level: 3
+  level: 10
   combatElement: 0
   elementAssignmentMode: 1
   elementalAdvantageMultiplier: 1.25

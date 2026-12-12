@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_Random_F_DualAxe_002_ActorDef
   m_EditorClassIdentifier: 
   actorId: Enemy_Random_F_DualAxe_002
-  displayName: Enemy_Random_F_DualAxe_002
+  displayName: 쌍도끼병
   description: 
   actorType: 18
   characterType: 0

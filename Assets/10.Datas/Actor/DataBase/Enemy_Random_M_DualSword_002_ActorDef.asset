@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_Random_M_DualSword_002_ActorDef
   m_EditorClassIdentifier: 
   actorId: Enemy_Random_M_DualSword_002
-  displayName: Enemy_Random_M_DualSword_002
+  displayName: 쌍검병
   description: 
   actorType: 18
   characterType: 0

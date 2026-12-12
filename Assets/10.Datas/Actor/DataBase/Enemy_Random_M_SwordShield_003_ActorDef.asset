@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Enemy_Random_M_SwordShield_003_ActorDef
   m_EditorClassIdentifier: 
   actorId: Enemy_Random_M_SwordShield_003
-  displayName: Enemy_Random_M_SwordShield_003
+  displayName: 방패병
   description: 
   actorType: 18
   characterType: 0

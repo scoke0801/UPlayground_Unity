@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MonsterReien
   m_EditorClassIdentifier: 
   actorId: MonsterReien
-  displayName: "\uB9AC\uC5D4"
+  displayName: 레이네
   description: 
   actorType: 2
   characterType: 3

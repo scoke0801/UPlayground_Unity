@@ -22,5 +22,5 @@ MonoBehaviour:
   behaviorData: {fileID: 11400000, guid: 75ee7f96a0f953b42a7642e756dac4a2, type: 2}
   dropTable: {fileID: 0}
   recruitableAs: 0
-  expReward: 0
+  expReward: 18
   goldReward: 0

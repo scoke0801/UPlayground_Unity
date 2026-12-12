@@ -2,6 +2,12 @@
 
 [배치 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md) · [길드 마감 기준](citadel-guild-hall.md) · [배치 전 성채](evidence/citadel-shops/Before.jpg)
 
+## 길드 안뜰 곡물창고와 찻집 층계
+
+사진의 목조 곡물창고와 붉은 창호 찻집은 각각 앞뒤 출입구가 같은 [기단 메시 에셋](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/CitadelGuildCourtFootings.asset)을 사용했다. 곡물창고 앞뒤를 8단·7단, 찻집 앞뒤를 15단·3단으로 교체했다. 좌우 지면 높이가 다른 곳에서는 수평 디딤돌의 한쪽 끝이 먼저 땅에 묻히고, 측면 석축은 지면 아래까지 내려간다.
+
+RiverBasin4km 실행 중 앞쪽 두 곳을 촬영하고, 네 출입구의 좌·중·우 보행선에서 메시 충돌면과 지형 높이를 1,212회 표본 검사했다. 인접 표본 사이 최대 단차는 곡물창고 앞 0.178m·뒤 0.183m, 찻집 앞 0.186m·뒤 0.132m였다. 실제 TPS 왕복과 미술 인수는 사용자 테스트 대기다. [곡물창고 수정 전](evidence/citadel-shops/stair-granary-before.jpg) · [곡물창고 수정 후](evidence/citadel-shops/stair-granary-after.jpg) · [찻집과 뒤편 곡물창고](evidence/citadel-shops/stair-tea-after.jpg)
+
 ## 필지 실측
 
 Unity의 RiverBasin4km 씬에서 본채 10.4×8m 외곽을 표시하고 네 모서리와 입구 앞 중앙선을 지형에 투사했다. 기존 중성 남쪽 연립 건물을 잡화상점, 남동쪽 창고를 무기상점, 04번 연립 공방을 대장간 필지로 골랐다. 정면은 순환로를 향한다. 03번 도자기 가판대와 길드 현관은 그대로 이용한다.

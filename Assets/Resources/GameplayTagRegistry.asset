@@ -834,3 +834,11 @@ MonoBehaviour:
     description: "\uBC29\uD328 \uD22C\uCC99 \uAD81\uADF9\uAE30 \uC2E4\uD589 \uC911
       \uBC18\uACA9 \uCC28\uB2E8"
     color: {r: 0.4, g: 0.8, b: 1, a: 1}
+  - tagName: State.Encounter.Griffin.GustSpent
+    description: "\uC774\uBC88 \uC804\uD22C\uC5D0\uC11C \uADF8\uB9AC\uD540\uC758
+      \uB3CC\uD48D\uC744 \uC0AC\uC6A9\uD588\uB2E4."
+    color: {r: 0.4, g: 0.8, b: 1, a: 1}
+  - tagName: State.Encounter.Griffin.RushSpent
+    description: "\uC774\uBC88 \uC804\uD22C\uC5D0\uC11C \uADF8\uB9AC\uD540 \uBCF4\uC2A4\uC758
+      \uC5F0\uC18D \uB3CC\uC9C4\uC744 \uC0AC\uC6A9\uD588\uB2E4."
+    color: {r: 0.4, g: 0.8, b: 1, a: 1}

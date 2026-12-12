@@ -30,7 +30,7 @@ MonoBehaviour:
   level: 1
   combatElement: 5
   elementAssignmentMode: 0
-  abilitySet: {fileID: 11400000, guid: 413b3fadab0268b4ca6486897561e2ce, type: 2}
+  abilitySet: {fileID: 11400000, guid: 607e0fed283f53546b7b5c1856694da2, type: 2}
   combatDefensePolicy: {fileID: 0}
   combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
   behaviorData: {fileID: 11400000, guid: 6188c936edeb766419c365a3f938f7c9, type: 2}

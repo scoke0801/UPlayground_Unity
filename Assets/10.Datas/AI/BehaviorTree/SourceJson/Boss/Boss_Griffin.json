@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "Boss_Griffin",
+  "displayName": "그리핀 (돌풍·연속 돌진 보스)",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "Assets/10.Datas/Actor/Boss/Griffin/BehaviorData_GriffinBoss.asset",
+  "blackboard": {
+    "tickInterval": 0.1,
+    "enablePatrol": false,
+    "optimalCombatDistance": 2.6,
+    "minCombatDistance": 1.2,
+    "personalSpaceDistance": 1.0,
+    "preferredRange": 2.6,
+    "aggression": 0.6,
+    "reactionChance": 0.0,
+    "counterChance": 0.0,
+    "guardChance": 0.0,
+    "dodgeChance": 0.0,
+    "retreatChance": 0.0,
+    "maxComboPressureCount": 2
+  },
+  "groups": [
+    {
+      "name": "00 Survival",
+      "priority": 1000,
+      "rules": [
+        { "name": "BlockedStateKeep", "priority": 1000, "when": [{ "condition": "IsBlockedEnemyState" }], "do": [{ "action": "KeepCurrentState" }] },
+        { "name": "NoTargetIdle", "priority": 990, "when": [{ "condition": "HasTarget", "invert": true }], "do": [{ "action": "PatrolOrIdle" }] }
+      ]
+    },
+    {
+      "name": "05 Gust Landing Window",
+      "priority": 980,
+      "when": [{ "condition": "HasTarget" }, { "condition": "CooldownReady", "value": "Griffin.GustLanding", "invert": true }],
+      "rules": [
+        { "name": "HoldAfterGust", "priority": 980, "do": [{ "action": "Transition", "state": "Idle" }] }
+      ]
+    },
+    {
+      "name": "10 Specials",
+      "priority": 950,
+      "when": [{ "condition": "HasTarget" }, { "condition": "ActionDelayElapsed" }],
+      "rules": [
+        { "name": "Gust", "priority": 950, "when": [{ "condition": "IsEnemyPhase", "value": "Opening", "invert": true }, { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "Signature" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "Signature", "cooldownId": "Griffin.GustLanding", "cooldownDuration": 5.16 }] },
+        { "name": "GaleRush", "priority": 940, "when": [{ "condition": "IsEnemyPhase", "value": "Desperation" }, { "condition": "CooldownReady", "value": "Griffin.AfterBasic", "invert": true }, { "condition": "CanActivateAbility", "attackCategory": "Skill", "abilityRole": "Finisher" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Skill", "abilityRole": "Finisher" }] }
+      ]
+    },
+    {
+      "name": "20 Melee",
+      "priority": 900,
+      "when": [{ "condition": "HasTarget" }],
+      "rules": [
+        { "name": "PunishRecoveryPeck", "priority": 900, "when": [{ "condition": "ActionDelayElapsed" }, { "condition": "IsPlayerRecovering" }, { "condition": "DistanceLessOrEqual", "value": "optimalCombatDistance" }, { "condition": "CanActivateAbility", "attackCategory": "Basic", "abilityRole": "Punish" }], "do": [{ "action": "RequestAction", "intent": "Punish", "attackCategory": "Basic", "abilityRole": "Punish", "cooldownId": "Griffin.AfterBasic", "cooldownDuration": 4.0 }] },
+        { "name": "ClawPeckOrWing", "priority": 890, "when": [{ "condition": "ActionDelayElapsed" }, { "condition": "DistanceLessOrEqual", "value": "optimalCombatDistance" }, { "condition": "CanActivateAbility", "attackCategory": "Basic", "abilityRole": "Opener" }], "select": "WeightedRandom", "choices": [{ "weight": 0.45, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "abilityRole": "Opener", "cooldownId": "Griffin.AfterBasic", "cooldownDuration": 4.0 }, { "weight": 0.35, "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "GapCloser", "cooldownId": "Griffin.AfterBasic", "cooldownDuration": 4.0 }, { "weight": 0.2, "action": "RequestAction", "intent": "Attack", "attackCategory": "Basic", "abilityRole": "Punish", "cooldownId": "Griffin.AfterBasic", "cooldownDuration": 4.0 }] },
+        { "name": "WingAfterClaw", "priority": 880, "when": [{ "condition": "ActionDelayElapsed" }, { "condition": "DistanceLessOrEqual", "value": "optimalCombatDistance" }, { "condition": "CanActivateAbility", "attackCategory": "Heavy", "abilityRole": "GapCloser" }], "do": [{ "action": "RequestAction", "intent": "Attack", "attackCategory": "Heavy", "abilityRole": "GapCloser", "cooldownId": "Griffin.AfterBasic", "cooldownDuration": 4.0 }] },
+        { "name": "Approach", "priority": 870, "when": [{ "condition": "DistanceGreater", "value": "optimalCombatDistance" }], "do": [{ "action": "RequestAction", "intent": "Chase" }] },
+        { "name": "Hold", "priority": 860, "do": [{ "action": "KeepCurrentState" }] }
+      ]
+    }
+  ]
+}

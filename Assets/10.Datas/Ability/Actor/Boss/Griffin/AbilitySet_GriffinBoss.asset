@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
+  m_Name: AbilitySet_GriffinBoss
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.AbilitySetSO
+  tagTriggerMigrationVersion: 0
+  editorMemo: "\uADF8\uB9AC\uD540 \uBCF4\uC2A4. GriffinBossAuthoring\uC73C\uB85C
+    \uC7AC\uC0DD\uC131\uD55C\uB2E4. \uB3CC\uD48D\uC740 \uC815\uC608 Set\uC5D0\uC11C
+    \uC0C1\uC18D\uD55C\uB2E4."
+  baseSet: {fileID: 11400000, guid: 607e0fed283f53546b7b5c1856694da2, type: 2}
+  abilityOverrides:
+  - sourceAbility: {fileID: 11400000, guid: bfb7c24d0324f8a4da4c7027e1134ade, type: 2}
+    operation: 0
+    replacementAbility: {fileID: 11400000, guid: eccba39fca1571d4aa1ea3aa4380dae4, type: 2}
+  - sourceAbility: {fileID: 11400000, guid: 3f20b081c67d95149a4243a2d3f92eec, type: 2}
+    operation: 0
+    replacementAbility: {fileID: 11400000, guid: 8edbc63d0bb59814cb9a8d6471c167fd, type: 2}
+  - sourceAbility: {fileID: 11400000, guid: 643e1a68948d12449ac78b3dbec6bbb7, type: 2}
+    operation: 0
+    replacementAbility: {fileID: 11400000, guid: 9939764738767c5408974c635d5831b8, type: 2}
+  - sourceAbility: {fileID: 11400000, guid: 6bbd853d78630dc4d9066411b837bbd2, type: 2}
+    operation: 1
+    replacementAbility: {fileID: 0}
+  - sourceAbility: {fileID: 11400000, guid: 9d4b602fa1c74e83b5e719c8d3f26a05, type: 2}
+    operation: 1
+    replacementAbility: {fileID: 0}
+  playerSlots: []
+  additionalAbilities:
+  - {fileID: 11400000, guid: 936aab773f3c55149a19753f0dedafd8, type: 2}
+  combatBindings: []
+  overrideCharge: 0
+  charge:
+    stages: []
+    stageThresholds: []
+    interruptActions: 1
+    fullChargeVfxKey: 
+    fullChargeVfxSocket: 3
+    fullChargeVfxOffset: {x: 0, y: 0, z: 0}
+  overrideComboRoutes: 0
+  comboRoutes: []
+  overrideComboLinkWindow: 0
+  comboLinkWindow: 1

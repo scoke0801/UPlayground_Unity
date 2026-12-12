@@ -71,7 +71,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        projectilePrefab: {fileID: 3907672296152656769, guid: ecb38a8dca96be5419629bd5278425ea, type: 3}
+        projectilePrefab: {fileID: 3907672296152656769, guid: b860f9a645a04821ae2480c400000002, type: 3}
         projectileDefinition: {fileID: 0}
         spawnPattern:
           rid: 5341828300924256455

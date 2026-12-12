@@ -43,6 +43,7 @@ MonoBehaviour:
       clipEndTime: -1
       playbackSpeed: 1
       events:
+      - rid: 6183186479385011234
       - rid: 7399917016132091904
       - rid: 7399917016132091905
     baseLayerIndex: 0
@@ -88,3 +89,17 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 6183186479385011234
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.5026401
+        endTime: 0.5026401
+        particlePrefab: {fileID: 4271650296968674532, guid: b860f9a645a04821ae2480c200000002, type: 3}
+        spawnPointName:
+        offset: {x: 0, y: 0.3, z: 0.9}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 0

@@ -1199,6 +1199,13 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/FX.meta
 !/Assets/03.Prefabs/FX/
 /Assets/03.Prefabs/FX/*
+!/Assets/03.Prefabs/FX/WeaponFlight.meta
+!/Assets/03.Prefabs/FX/WeaponFlight/
+!/Assets/03.Prefabs/FX/WeaponFlight/**
+!/Assets/03.Prefabs/FX/DefaultCircularTelegraph.prefab
+!/Assets/03.Prefabs/FX/DefaultCircularTelegraph.prefab.meta
+!/Assets/03.Prefabs/FX/DefaultCircularTelegraph.mat
+!/Assets/03.Prefabs/FX/DefaultCircularTelegraph.mat.meta
 !/Assets/03.Prefabs/FX/DryadTelegraph.meta
 !/Assets/03.Prefabs/FX/DryadTelegraph/
 !/Assets/03.Prefabs/FX/DryadTelegraph/**
@@ -1222,3 +1229,18 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 /Tools/**/*.fbx
 /Sources/**/*.fbx
 /Sources/**/*.fbx.meta
+
+# 그리핀 돌풍의 모션, 회오리 메시·재질, 지면 예고와 파티클
+!/Assets/03.Prefabs/Effects.meta
+!/Assets/03.Prefabs/Effects/
+/Assets/03.Prefabs/Effects/*
+!/Assets/03.Prefabs/Effects/Griffin.meta
+!/Assets/03.Prefabs/Effects/Griffin/
+/Assets/03.Prefabs/Effects/Griffin/*
+!/Assets/03.Prefabs/Effects/Griffin/Griffin_Gust*
+!/Assets/03.Prefabs/Effects/Griffin/Griffin_Funnel*
+!/Assets/03.Prefabs/Effects/Griffin/Griffin_SmallTornado.prefab*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_Gust*

@@ -1262,6 +1262,10 @@ Play를 종료하고 대상 씬 한 개, 미저장 변경 0건, 기존 저장 �
 
 ### 4km 미니맵 재촬영과 Ctrl 이동
 
+- **2026-12-11 전역 재촬영 · Editor 에셋 확인 통과.** [재촬영 스크립트](../../Tools/RiverBasinWorld/Rebuild/map-recapture.cs.txt)로 저장된 RiverBasin4km를 다시 찍어 적용했다. 미궁탑 옥상과 숲속 마을 북쪽 길이 새로 반영됐고, 서부 숲에 있던 타일 색 얼룩이 사라졌다. 4096×4096 BC7, 밉맵 13단계, 기존 GUID, 중심 (2048, 2048), `MapConfigDatabase` 연결을 확인했다. 씬과 `.meta`는 변경이 없다. 직전 지도는 `output/RiverBasinWorld/MapRefresh/20261211-before/`에 있다. 게임 화면 확인은 `RB-MAP05` 사용자 테스트 대기다. [지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png)
+  - **지면 칠 복원.** `Production/WaterfallCaves/Terrain_5_6_WaterfallCave.asset`(X 2560~3072 / Z 3072~3584)의 지면 칠이 Meadow 100%로 유실돼 눈·바위가 초록으로 보였다. 높이와 레이어 구성이 같은 `Terrain_5_6.asset`의 알파맵을 복사한 뒤 다시 촬영했다. 저장 후 재임포트해 원본과 차이 0, 동굴 구멍 319칸 유지를 확인했다. 수정 전 사본은 `output/RiverBasinWorld/TerrainPaint/20261211-before/`에 있다. 폭포 동굴 저작을 다시 실행하면 이 타일의 칠을 확인한다. 게임 화면 확인은 사용자 테스트 대기다.
+  - **남부 호수 섬 타일.** `Terrain_2_1_MarkedFields.asset`의 Meadow 99%는 호안 능선(`LakesideRidge`) 단계에서 칠해진 상태라 복원 대상이 아니어서 수정하지 않았다. 타일 경계(X 1024, Z 512)에 물가 색이 끊겨 보이는 자국은 남아 있다.
+
 - **2026-12-09 전역 재촬영 · Editor 에셋 확인 통과.** 저장된 RiverBasin4km(씬 미수정 상태)를 기존 촬영 스크립트로 정북 기준 재촬영했다. 수면 렌더러 83개는 촬영 중에만 지도용 파랑을 적용하고 복원했다. Unity에서 4096×4096, BC7, 밉맵 13단계, 기존 스프라이트 GUID, 중심 (2048, 2048), 범위 4096×4096m를 확인했고 `.meta`·`MinimapConfig.asset`은 변경이 없다. 직전 지도는 `output/RiverBasinWorld/MapRefresh/20261209-before/`에 보존했다. 게임 화면 확인은 `RB-MAP05` 사용자 테스트 대기다. [지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png)
 - **2026-11-29 전역 재촬영 · Editor 에셋 확인 통과.** 저장된 RiverBasin4km를 정북 기준으로 재촬영했다. 전후 이미지에서 남부 호수 사이의 초지와 능선, 서쪽 숲의 변화를 확인했다. 수면 렌더러 69개는 촬영 중에만 지도용 파랑을 적용했다. Unity에서 `MapConfigDatabase`의 RiverBasin4km 항목이 새 PNG를 기존 스프라이트 GUID와 파일 ID로 읽으며, 4096×4096 BC7과 밉맵 13단계를 확인했다. 지도 중심 X/Z (2048, 2048)와 범위 4096×4096m를 유지했다. [현재 지도](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png)
 - **RB-MAP05 · 사용자 테스트 대기.** RiverBasin4km를 Play하고 키보드 `M`으로 전체 지도를 연다. 탐험 안개가 걷힌 구간에서 남부 호수 주변 지형이 새 지도에 보이고 현재 위치 표시가 주변 지형과 맞으면 통과다. 결과는 `RB-MAP05 / 통과·실패·미수행 / 증상·위치 / 화면`으로 기록한다.

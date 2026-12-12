@@ -1,0 +1,145 @@
+// 성채와 원형 미궁탑 사이 사면의 국소 높이 저작. 현재 MarkedFields 높이에서 한 번 실행한다.
+// 미리보기는 MODE를 "dry"로 둔다. 저장 전 Unity에서 전후 조감과 충돌을 확인한다.
+const string MODE = "dry";
+const int xMin=2290, zMin=1918, xMax=2529, zMax=2262;
+const int width=xMax-xMin+1, height=zMax-zMin+1;
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km" || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("RiverBasin4km 편집 씬이 필요합니다.");
+var tiles=new[]{"Terrain_4_3","Terrain_4_4"}.Select(n=>GameObject.Find(n).GetComponent<Terrain>()).ToArray();
+if(tiles.Any(t=>!AssetDatabase.GetAssetPath(t.terrainData).EndsWith(t.name+"_MarkedFields.asset") || t.terrainData.heightmapResolution!=513 || t.terrainData.size.x!=512 || t.terrainData.size.z!=512))
+    throw new InvalidOperationException("예상한 1m MarkedFields 지형과 다릅니다.");
+var terrainHeights=tiles.Select(t=>t.terrainData.GetHeights(0,0,513,513)).ToArray();
+int boundary=(int)tiles[1].GetPosition().z;
+if(Enumerable.Range(0,513).Any(x=>Mathf.Abs(terrainHeights[0][512,x]-terrainHeights[1][0,x])>0.000001f))
+    throw new InvalidOperationException("수정 전 타일 경계가 일치하지 않습니다.");
+var src=new float[height,width];
+for(int z=0;z<height;z++)
+for(int x=0;x<width;x++)
+{
+    int row=z+zMin>=boundary?1:0;
+    var t=tiles[row];
+    var p=t.GetPosition();
+    src[z,x]=terrainHeights[row][z+zMin-(int)p.z,x+xMin-(int)p.x]*t.terrainData.size.y+p.y;
+}
+Func<Vector2,Vector2,Vector2,float> distance=(p,a,b)=>{
+    var d=b-a;
+    return (p-a-Mathf.Clamp01(Vector2.Dot(p-a,d)/Mathf.Max(d.sqrMagnitude,.000001f))*d).sqrMagnitude;
+};
+var roadDist=new float[height,width];
+for(int z=0;z<height;z++) for(int x=0;x<width;x++) roadDist[z,x]=81;
+Func<Vector2,Vector2,float> cross=(a,b)=>a.x*b.y-a.y*b.x;
+foreach(var name in new[]{"WB_P04_Road_alpine-approach","WB_P04_Road_lake-loop","WB_P04_Road_R3"})
+{
+    var filter=GameObject.Find(name).GetComponent<MeshFilter>();
+    var verts=filter.sharedMesh.vertices.Select(v=>{var p=filter.transform.TransformPoint(v);return new Vector2(p.x,p.z);}).ToArray();
+    var tris=filter.sharedMesh.triangles;
+    for(int i=0;i<tris.Length;i+=3)
+    {
+        var a=verts[tris[i]];var b=verts[tris[i+1]];var c=verts[tris[i+2]];
+        int ax=Mathf.Max(xMin,Mathf.FloorToInt(Mathf.Min(a.x,Mathf.Min(b.x,c.x))-9));
+        int bx=Mathf.Min(xMax,Mathf.CeilToInt(Mathf.Max(a.x,Mathf.Max(b.x,c.x))+9));
+        int az=Mathf.Max(zMin,Mathf.FloorToInt(Mathf.Min(a.y,Mathf.Min(b.y,c.y))-9));
+        int bz=Mathf.Min(zMax,Mathf.CeilToInt(Mathf.Max(a.y,Mathf.Max(b.y,c.y))+9));
+        if(bx<ax || bz<az) continue;
+        float area=cross(b-a,c-a);
+        for(int z=az;z<=bz;z++)
+        for(int x=ax;x<=bx;x++)
+        {
+            var p=new Vector2(x,z);
+            bool inside=Mathf.Abs(area)>.001f && cross(b-a,p-a)*area>=0 && cross(c-b,p-b)*area>=0 && cross(a-c,p-c)*area>=0;
+            float d=inside?0:Mathf.Min(distance(p,a,b),Mathf.Min(distance(p,b,c),distance(p,c,a)));
+            roadDist[z-zMin,x-xMin]=Mathf.Min(roadDist[z-zMin,x-xMin],d);
+        }
+    }
+}
+var grooves=new[]{
+    new[]{new Vector2(2414,1960),new Vector2(2414,1984),new Vector2(2409,2008)},
+    new[]{new Vector2(2392,2053),new Vector2(2377,2083),new Vector2(2363,2125),new Vector2(2350,2158)},
+    new[]{new Vector2(2430,1964),new Vector2(2433,1980),new Vector2(2431,2001),new Vector2(2423,2015),new Vector2(2412,2038),new Vector2(2408,2057),new Vector2(2408,2067)},
+    new[]{new Vector2(2370,2157),new Vector2(2355,2190),new Vector2(2349,2224)}
+};
+Func<float,float,float,float> fall=(v,a,b)=>1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,v));
+Func<Vector2,Vector2,Vector2,float> areaWeight=(p,c,r)=>{
+    var d=p-c;
+    return fall(Mathf.Sqrt(d.x*d.x/(r.x*r.x)+d.y*d.y/(r.y*r.y)),.62f,1);
+};
+// 반경이 넓은 평균면으로 짧은 요철을 걷어 내고 도로 가장자리에서 부드럽게 원래 높이로 복귀한다.
+const int radius=24;
+var kernel=Enumerable.Range(-radius,radius*2+1).Select(i=>Mathf.Exp(-i*i/(2f*10.5f*10.5f))).ToArray();
+float sum=kernel.Sum();
+var temp=new float[height,width];
+for(int z=0;z<height;z++)
+for(int x=0;x<width;x++)
+    for(int i=-radius;i<=radius;i++) temp[z,x]+=src[z,Mathf.Clamp(x+i,0,width-1)]*kernel[i+radius]/sum;
+var next=(float[,])src.Clone();
+int modified=0, protectedCount=0;
+float maximum=0, curvatureBefore=0, curvatureAfter=0;
+for(int z=1;z<height-1;z++)
+for(int x=1;x<width-1;x++)
+{
+    float road=Mathf.Sqrt(roadDist[z,x]);
+    if(road<2.5f){protectedCount++;continue;}
+    var p=new Vector2(x+xMin,z+zMin);
+    float w=Mathf.Max(areaWeight(p,new Vector2(2439,2068),new Vector2(42,51)),
+        areaWeight(p,new Vector2(2413,2148),new Vector2(51,63)));
+    foreach(var line in grooves)
+    {
+        float d=625;
+        for(int i=1;i<line.Length;i++) d=Mathf.Min(d,distance(p,line[i-1],line[i]));
+        w=Mathf.Max(w,fall(Mathf.Sqrt(d),4,18));
+    }
+    w*=1-fall(road,2.5f,9);
+    if(w==0) continue;
+    float average=0;
+    for(int i=-radius;i<=radius;i++) average+=temp[Mathf.Clamp(z+i,0,height-1),x]*kernel[i+radius]/sum;
+    float dY=Mathf.Clamp(average-src[z,x],-4,4)*w;
+    if(Mathf.Abs(dY)<.012f) continue;
+    next[z,x]+=dY;
+    modified++;
+    maximum=Mathf.Max(maximum,Mathf.Abs(dY));
+}
+for(int z=1;z<height-1;z++)
+for(int x=1;x<width-1;x++)
+{
+    if(src[z,x]==next[z,x])continue;
+    curvatureBefore+=Mathf.Abs(4*src[z,x]-src[z-1,x]-src[z+1,x]-src[z,x-1]-src[z,x+1]);
+    curvatureAfter+=Mathf.Abs(4*next[z,x]-next[z-1,x]-next[z+1,x]-next[z,x-1]-next[z,x+1]);
+}
+if(modified==0 || curvatureAfter>=curvatureBefore) throw new InvalidOperationException("보정 마스크 또는 지형 곡률을 확인하세요.");
+if(MODE=="apply")
+{
+    Undo.IncrementCurrentGroup();
+    int group=Undo.GetCurrentGroup();
+    Undo.SetCurrentGroupName("성채 접근 사면 눌림 보정");
+    try
+    {
+        foreach(var t in tiles)
+        {
+            var d=t.terrainData;
+            var p=t.GetPosition();
+            int sx=xMin-(int)p.x;
+            int za=Mathf.Max(zMin,(int)p.z),zb=Mathf.Min(zMax,(int)p.z+512);
+            var patch=d.GetHeights(sx,za-(int)p.z,width,zb-za+1);
+            for(int z=za;z<=zb;z++)
+            for(int x=0;x<width;x++)
+                if(next[z-zMin,x]!=src[z-zMin,x]) patch[z-za,x]=(next[z-zMin,x]-p.y)/d.size.y;
+            Undo.RegisterCompleteObjectUndo(d,"성채 접근 사면 높이");
+            d.SetHeights(sx,za-(int)p.z,patch);
+            t.Flush();
+            EditorUtility.SetDirty(d);
+            var written=d.GetHeights(sx,za-(int)p.z,width,zb-za+1);
+            for(int z=za;z<=zb;z++)
+            for(int x=0;x<width;x++)
+                if(next[z-zMin,x]==src[z-zMin,x] && written[z-za,x]!=terrainHeights[t==tiles[0]?0:1][z-(int)p.z,sx+x])
+                    throw new InvalidOperationException("보호 영역의 높이가 바뀌었습니다. "+t.name);
+        }
+        var a=tiles[0].terrainData.GetHeights(0,512,513,1);
+        var b=tiles[1].terrainData.GetHeights(0,0,513,1);
+        if(Enumerable.Range(0,513).Any(x=>a[0,x]!=b[0,x]))
+            throw new InvalidOperationException("타일 경계 양쪽 높이가 다릅니다.");
+        Undo.CollapseUndoOperations(group);
+    }
+    catch{Undo.RevertAllDownToGroup(group);throw;}
+}
+return new{MODE,modified,protectedCount,maximum,curvatureBefore,curvatureAfter};

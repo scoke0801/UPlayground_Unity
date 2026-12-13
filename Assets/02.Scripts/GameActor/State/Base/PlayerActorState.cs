@@ -37,6 +37,9 @@ namespace UPlayGround.State
         public override void OnEnter(GameActorState fromState)
         {
             base.OnEnter(fromState);
+            if (StateId is not (ActorStateId.Idle or ActorStateId.GroundMove or ActorStateId.Attack)
+                && !(StateId == ActorStateId.Dodge && fromState?.StateId == ActorStateId.Attack))
+                playerActor?.GetCombat()?.ForgetDodge();
 
             if (UPlayGround.Manager.Services.TryGet<UPlayGround.Manager.IActorQueryService>(out var actors)
                 && ReferenceEquals(actors.Player, playerActor))

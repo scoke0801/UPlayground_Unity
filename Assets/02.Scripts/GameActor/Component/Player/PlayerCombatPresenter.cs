@@ -30,12 +30,18 @@ namespace UPlayGround.Components
             // 충돌음은 피격자(MonsterActor/PlayerActor)가 소유한다. 여기서 부르면 이중 재생이 된다.
         }
 
-        public void ApplyImpact(AttackData attackData, bool protectParryWindow)
+        /// <summary>대표에서 빠진 적은 자신의 로컬 정지만 적용한다.</summary>
+        public void ApplyVictimImpact(AttackData data, GameActor victim, bool exposed)
+            => CombatFeedbackDispatcher.ApplyPlayerAttackHitFeedback(data, _profile, victim,
+                false, exposed, external: false, victimOnly: true);
+
+        public void ApplyImpact(AttackData attackData, bool protectParryWindow, GameActor victim,
+            bool killed, bool exposed, bool external)
         {
             if (attackData == null) return;
             if (protectParryWindow && !attackData.isCounterAttack && !attackData.useCounterHitFeedback)
                 return;
-            CombatFeedbackDispatcher.ApplyPlayerAttackHitFeedback(attackData, _profile);
+            CombatFeedbackDispatcher.ApplyPlayerAttackHitFeedback(attackData, _profile, victim, killed, exposed, external);
         }
 
         private static string ResolveHitFxKey(in HitContext hit)

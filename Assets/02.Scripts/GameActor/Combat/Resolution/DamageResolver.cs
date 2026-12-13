@@ -14,7 +14,7 @@ namespace UPlayGround.Combat
     /// </summary>
     public static class DamageResolver
     {
-        public static DamageResult ResolvePlayerDamage(PlayerActor target, in HitContext hit, bool includeCritical = true)
+        public static DamageResult ResolvePlayerDamage(GameActor target, in HitContext hit, bool includeCritical = true)
         {
             float baseDamage = Mathf.Max(0f, hit.Damage);
             float attackerPower = hit.Attacker != null

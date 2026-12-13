@@ -128,21 +128,6 @@ namespace UPlayGround.Components
         public float WarpMaxSpeed    => _warpMaxSpeed;
         public SpecialBreakAttackAsset SpecialBreakAttackData => _specialBreakAttackData;
 
-        [Header("Finish Attack Settings")]
-        [SerializeField] private float _finishAttackSearchRange     = 0.5f;
-        [SerializeField] private float _finishAttackSearchAngle     = 90f;
-        
-        [Tooltip("비율 임계값 계산 후 적용할 최소 HP 임계값")]
-        [SerializeField] private float _finishAttackDamageThreshold = 10f;
-        [SerializeField] private float _finishAttackMaxHealthThreshold = 100f;
-        [SerializeField, Range(0f, 1f)] private float _finishAttackNormalHealthRate = 0.08f;
-        [SerializeField, Range(0f, 1f)] private float _finishAttackEliteHealthRate = 0.06f;
-        [SerializeField, Range(0f, 1f)] private float _finishAttackBossHealthRate = 0.04f;
-        [SerializeField] private bool _finishAttackAllowBoss = false;
-        [SerializeField] private bool _finishAttackRequireBreakForNormal = true;
-        [SerializeField] private bool _finishAttackRequireBreakForElite = true;
-        [SerializeField] private bool _finishAttackRequireBreakForBoss = true;
-
         [Header("Special Break Attack Settings")]
         [SerializeField] private SpecialBreakAttackAsset _specialBreakAttackData;
         [SerializeField] private float _specialBreakAttackSearchRange = 4f;
@@ -416,6 +401,8 @@ namespace UPlayGround.Components
         public void CloseAssistParryWindow() => _defenseController?.CloseAssistParry();
 
         public AttackData CurrentAttackData => _currentAttackData;
+        /// <summary>같은 갱신에 열렸다 닫힌 짧은 판정도 동작 전환에서 확인할 수 있게 한다.</summary>
+        public bool HasOpenedHitWindow { get; private set; }
 
         /// <summary>
         /// 현재 Ability의 지정 히트 페이즈를 독립적인 투사체 공격 스냅샷으로 만든다.
@@ -666,8 +653,11 @@ namespace UPlayGround.Components
 
         private void Update()
         {
+            if (Time.timeScale == 0f) LastInputInterruption = Time.unscaledTime;
             // 워프 타이머는 MotionWarpController.Update 가 처리.
             _combatStateTracker?.Tick();
+            if (_equipment != null && _playerActor != null && UsesBladeEnergy)
+                _equipment.RefreshBladeLight(BladeEnergy, _playerActor.Abilities.AbilitySet);
             UpdateBreakInteractionTarget();
         }
 
@@ -717,8 +707,19 @@ namespace UPlayGround.Components
             SetBreakInteractionTarget(target);
         }
 
+        private void OnApplicationFocus(bool focused)
+        {
+            if (!focused) LastInputInterruption = Time.unscaledTime;
+        }
+
+        private void OnApplicationPause(bool paused)
+        {
+            if (paused) LastInputInterruption = Time.unscaledTime;
+        }
+
         private void OnDisable()
         {
+            ForgetDodge();
             UnsubscribeAbilityTriggers();
             // 컷씬·씬 전환 등으로 비활성화될 때 상호작용 UI가 남지 않도록 정리.
             SetBreakInteractionTarget(null);
@@ -925,6 +926,7 @@ namespace UPlayGround.Components
             _playerActor.PlayerController?.CompleteActionAlignmentBeforeHit();
             // 원자적 요청의 권위 진입점. Runner를 거치지 않는 Ultimate 경로도 같은 초기화를 보장한다.
             ClearHitTargets();
+            _impactWindow = default;
             SetHitPhaseIndex(request.HitPhaseIndex);
             SetTargetLayerMask(request.TargetLayerMask);
 
@@ -966,6 +968,7 @@ namespace UPlayGround.Components
                 CombatTimelineEventType.BeginCollision,
                 request.HitPhaseIndex);
 
+            if (request.IsExplicit && collisionStarted) HasOpenedHitWindow = true;
             // duration 0인 폭발도 정확히 한 번 판정되도록 시작 시점에 즉시 검출한다.
             if (collisionStarted
                 && request.IsExplicit
@@ -982,7 +985,10 @@ namespace UPlayGround.Components
         public void SetEnableCollision(bool isCollisionEnable)
         {
             if (isCollisionEnable)
+            {
+                _impactWindow = default;
                 BeginHitboxWindow();
+            }
             else
             {
                 _hitboxSet?.EndGroup();
@@ -1059,7 +1065,8 @@ namespace UPlayGround.Components
             else
                 activated = _hitboxSet.BeginGroup(groupId);
 
-            if (!activated)
+            if (activated) HasOpenedHitWindow = true;
+            else
             {
                 Debug.LogError(
                     $"[PlayerCombat] 필수 HitBox 그룹 '{HitboxGroupIds.Describe(groupId, groupIds)}'을 찾지 못해 공격 판정을 중단합니다.",

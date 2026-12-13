@@ -6,6 +6,19 @@ namespace UPlayGround.Input.Tests
     public sealed class InputBufferTests
     {
         [Test]
+        public void 지연_확정된_공격은_만료_시각과_원_입력_시각을_구분한다()
+        {
+            var buffer = new InputBuffer(bufferTime: 10f);
+            buffer.AddInput(PlayerAction.Attack, physicalTime: 1.0f);
+            buffer.AddInput(PlayerAction.HeavyAttack, physicalTime: 1.12f);
+            var light = buffer.PeekInput(PlayerAction.Attack);
+            var heavy = buffer.ConsumeInput(PlayerAction.HeavyAttack);
+            Assert.That(heavy.Sequence, Is.GreaterThan(light.Sequence));
+            Assert.That(heavy.PhysicalTime, Is.EqualTo(1.12f));
+            Assert.That(heavy.IsExpired(), Is.False);
+        }
+
+        [Test]
         public void ReplaceExisting_동일_액션은_최신_입력_하나만_유지한다()
         {
             var buffer = new InputBuffer(bufferTime: 10f);

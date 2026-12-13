@@ -33,7 +33,7 @@ namespace UPlayGround.Components
             ClearResidualAttackContext();
             if (GetComboLength(AttackState.NormalAttack) <= 0) return null;
             _attackState      = AttackState.NormalAttack;          // 전환(ResetCombo 호출 제거 — 강 체인 보존)
-            CurrentComboIndex = _normalComboIndex;                 // 약 체인 보존 인덱스 복원(-1 = 미시작)
+            CurrentComboIndex = isCombo && CanResumeDodge ? _resume.Index : _normalComboIndex;
             // stale 콤보 윈도우 닫기: 전환 시 ResetCombo가 하던 CanCombo=false 대체.
             // advance 평가 전에 닫아, 캔슬 경로(isCombo=false)가 이전 공격의 열린 윈도우에 기대지 않게 한다.
             _comboController?.CloseWindow();
@@ -219,6 +219,10 @@ namespace UPlayGround.Components
             return data;
         }
 
+        public bool UsesBladeEnergy => _attackData?.counterBladeEnergy > 0;
+        public int BladeEnergy => Mathf.RoundToInt(_playerActor.AbilitySystem.Attributes.GetCurrent(
+            global::UPlayGround.Data.Stat.Attributes.Resource.BladeEnergy));
+
         public AttackData ExecuteCounterAttack()
         {
             ClearResidualAttackContext();
@@ -233,6 +237,7 @@ namespace UPlayGround.Components
             _currentAttackData = ConvertToAttackData(source, AttackKind.HeavyAttack);
             // 퍼펙트 가드 반격임을 명시 — 적중 시 몬스터 '가벼운 밀쳐냄' 판정에 사용(SO 작성 의존 제거).
             _currentAttackData.isCounterAttack = true;
+            _currentAttackData.bladeEnergyOnHit = _attackData.counterBladeEnergy;
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();
@@ -330,6 +335,7 @@ namespace UPlayGround.Components
             var comboState = CaptureComboState();
             _currentAttackData = ConvertToAttackData(source, AttackKind.NormalAttack);
             _currentAttackData.useCounterHitFeedback = true;
+            _currentAttackData.bladeEnergyOnHit = _attackData.evadeBladeEnergy;
             RestoreComboState(comboState);
             RefreshCombatState();
             NotifyAttackStarted();
@@ -370,6 +376,7 @@ namespace UPlayGround.Components
             _currentAttackData = ConvertToAttackData(source, AttackKind.HeavyAttack);
             // 패리 반격임을 명시 — 적중 시 몬스터 '가벼운 밀쳐냄' 판정에 사용(SO 작성 의존 제거).
             _currentAttackData.isCounterAttack = true;
+            _currentAttackData.bladeEnergyOnHit = _attackData.counterBladeEnergy;
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();
@@ -412,6 +419,13 @@ namespace UPlayGround.Components
             _currentAttackData = ConvertToAttackData(attackInfo, AttackKind.SkillAttack);
             _currentAttackData.motionAsset = motionAsset;
             _currentAttackData.abilityVariantId = variant?.variantId;
+            // Commit이 검기를 소모하기 전 수치를 이번 공격의 모든 타격에 고정한다.
+            if (variant.damagePerBladeEnergy > 0f)
+            {
+                float multiplier = 1f + BladeEnergy * variant.damagePerBladeEnergy;
+                _currentAttackData.damageMultiplier *= multiplier;
+                _currentAttackData.damage *= multiplier;
+            }
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();
@@ -456,6 +470,8 @@ namespace UPlayGround.Components
             if (route == null || route.attackInfo?.baseInfo == null) return null;
             if (!route.MatchesContext(RouteContext)) return null;
             if (!CanAffordRoute(route)) return null;
+            if (route.perfectUnlockAbility != null && !IsAttackAbilityUnlocked(route.perfectUnlockAbility))
+                isPerfect = false;
             bool useEnhancedAttack = isPerfect && route.HasEnhancedAttack;
             GameplayAbilitySO ability = useEnhancedAttack
                 ? route.enhancedAbility
@@ -480,6 +496,12 @@ namespace UPlayGround.Components
 
             // 체인의 중간 공격으로 진입했으면 다음 입력도 그 다음 타격을 재생한다.
             SynchronizeRouteComboIndex(ability);
+            if (_currentAttackData != null)
+            {
+                _currentAttackData.bladeEnergyOnHit = route.bladeEnergyOnHit;
+                _currentAttackData.breakDamageMultiplier *= route.routeBreakMultiplier;
+                _currentAttackData.breakDamage *= route.routeBreakMultiplier;
+            }
 
             if (isPerfect && !useEnhancedAttack && _currentAttackData != null)
             {
@@ -497,6 +519,15 @@ namespace UPlayGround.Components
 
             if (isPerfect && route.enhancedGrantTagId.IsValid())
                 _playerActor?.Tags?.AddTag(route.enhancedGrantTagId);
+
+            // 신호는 해금·비용·경로 확인을 통과한 입력에만 지급한다. 검기는 실제 적중 때만 오른다.
+            if (isPerfect && _currentAttackData != null && route.perfectUnlockAbility != null
+                && Svc.Party?.ExecutionPolicy is { } policy)
+            {
+                if (!string.IsNullOrEmpty(policy.perfectSound))
+                    Svc.Sound?.PlaySfx(policy.perfectSound, transform.position);
+                _equipment?.FlashBlade(policy.perfectFlashSeconds, policy.perfectFlashLevels);
+            }
 
             LastAttackTime = Time.time;
             RefreshCombatState();
@@ -518,8 +549,12 @@ namespace UPlayGround.Components
         private static bool RouteUsesStamina(ComboRouteEntry route) =>
             route?.ability?.cost?.resourceType == AbilityResourceType.Stamina;
 
+        public bool CanChainJumpLight => _attackData != null && (!_attackData.reserveJumpFinisher
+            || CurrentComboIndex + 1 < _attackData.jumpAttackList.Count - 1);
+
         public AttackData ExecuteJumpAttack(bool isCombo = false)
         {
+            if (isCombo && !CanChainJumpLight) return null;
             ClearResidualAttackContext();
             if (_attackData.jumpAttackList == null || _attackData.jumpAttackList.Count == 0) return null;
             if (_attackState != AttackState.JumpAttack) ResetCombo();

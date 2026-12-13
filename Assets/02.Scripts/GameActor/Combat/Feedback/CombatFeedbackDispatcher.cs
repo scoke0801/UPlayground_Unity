@@ -117,12 +117,27 @@ namespace UPlayGround.Combat
             PlayDamageImpact(result.Hit, result.Damage.IsCritical);
         }
 
-        public static void PlayDamageImpact(in HitContext hit, bool isCritical)
+        public static void PlayDamageImpact(in HitContext hit, bool isCritical,
+            PlayerImpactRole role = PlayerImpactRole.Default, bool exposed = false)
         {
+            if (hit.Attacker is CompanionActor) return;
             Vector3 position = hit.HitPoint;
             if (position == Vector3.zero && hit.Victim != null)
                 position = hit.Victim.transform.position;
 
+            if (hit.Attacker is PlayerActor && hit.Victim is not PlayerActor && Svc.Party?.ExecutionPolicy is { } policy)
+            {
+                var tier = policy.ResolveContact(hit.AttackKind, hit.IsCounterAttack || hit.UseCounterHitFeedback, role, exposed);
+                if (tier.maxDuration > 0f)
+                {
+                    string sound = isCritical && !exposed && HasSound(GameSoundKey.CombatHitCritical)
+                        ? GameSoundKey.CombatHitCritical : tier.sound;
+                    Svc.Sound?.PlaySfx(HasSound(sound) ? sound : ResolveImpactSoundKey(hit, isCritical), position);
+                    if (tier.hapticDuration > 0f)
+                        Svc.Input?.PlayCombatHaptic(tier.lowMotor, tier.highMotor, tier.hapticDuration);
+                    return;
+                }
+            }
             Svc.Sound?.PlaySfx(ResolveImpactSoundKey(hit, isCritical), position);
             PlayImpactHaptic(hit, isCritical);
         }
@@ -169,6 +184,12 @@ namespace UPlayGround.Combat
         /// </summary>
         private static string ResolveImpactSoundKey(in HitContext hit, bool isCritical)
         {
+            if (hit.Attacker is PlayerActor && Svc.Party?.ExecutionPolicy is { } policy)
+            {
+                string key = policy.Resolve(hit.AttackKind, hit.IsCounterAttack).sound;
+                if (HasSound(key) && (hit.IsCounterAttack || hit.AttackKind == AttackKind.ChargeAttack
+                    || (!isCritical && !IsBreakImpact(hit)))) return key;
+            }
             if (isCritical && HasSound(GameSoundKey.CombatHitCritical))
                 return GameSoundKey.CombatHitCritical;
 
@@ -245,82 +266,70 @@ namespace UPlayGround.Combat
                 : FloatStyle.Normal;
         }
 
-        public static void ApplyPlayerAttackHitFeedback(
-            AttackData attackData,
-            in PlayerAttackHitFeedbackProfile profile)
+        /// <summary>회복 기회는 충격 표현의 중복 제한과 독립적으로 판정한다.</summary>
+        public static void TrySpawnRecovery(AttackData attack, Vector3 point)
         {
-            if (attackData == null)
-                return;
-
-            GameCombatMgr?.ResetActorHitStop();
-
-            AttackKind kind = attackData.attackKind;
-            bool isKillHit = attackData.hitTarget != null
-                             && !(attackData.hitTarget.GetComponent<IDamageable>()?.IsAlive() ?? true);
-
-            if (isKillHit)
-            {
-                ApplyPlayerKillHitFeedback(attackData, profile);
-                return;
-            }
-
-            VitalOrbTrigger orbTrigger = kind is AttackKind.HeavyAttack or AttackKind.ChargeAttack
-                ? VitalOrbTrigger.HeavyAttackHit
-                : VitalOrbTrigger.LightAttackHit;
-            bool weightPolicyHandled = attackData.attacker is PlayerActor player
-                                       && player.TrySpawnWeightRecovery(attackData.hitPoint, orbTrigger, false);
-            if (!weightPolicyHandled)
-                GameCombatMgr?.TrySpawnVitalOrb(orbTrigger, attackData.hitPoint);
-
-            if (attackData.isCounterAttack || attackData.useCounterHitFeedback)
-            {
-                CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attackData), profile);
-                ApplyPlayerAttackLocalHitStop(attackData, 0.14f, 0.01f, 0.045f);
-                return;
-            }
-
-            switch (kind)
-            {
-                case AttackKind.ChargeAttack:
-                case AttackKind.SkillAttack:
-                    CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attackData), profile);
-                    ApplyPlayerAttackLocalHitStop(attackData, 0.13f, 0.01f, 0.04f);
-                    break;
-
-                case AttackKind.HeavyAttack:
-                case AttackKind.DashAttack:
-                case AttackKind.JumpAttack:
-                    CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attackData), profile);
-                    ApplyPlayerAttackLocalHitStop(attackData, 0.10f, 0.015f, 0.035f);
-                    break;
-
-                default:
-                    CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attackData), profile);
-                    ApplyPlayerAttackLocalHitStop(attackData, 0.06f, 0.03f, 0.025f);
-                    break;
-            }
+            var trigger = attack.attackKind is AttackKind.HeavyAttack or AttackKind.ChargeAttack
+                ? VitalOrbTrigger.HeavyAttackHit : VitalOrbTrigger.LightAttackHit;
+            if (attack.attacker is not PlayerActor player || !player.TrySpawnWeightRecovery(point, trigger, false))
+                GameCombatMgr?.TrySpawnVitalOrb(trigger, point);
         }
 
-        private static void ApplyPlayerKillHitFeedback(
-            AttackData attackData,
-            in PlayerAttackHitFeedbackProfile profile)
+        public static void ApplyPlayerAttackHitFeedback(
+            AttackData attack, in PlayerAttackHitFeedbackProfile profile, GameActor victim,
+            bool killed, bool exposed, bool external, bool victimOnly = false)
         {
-            CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attackData), profile);
+            if (attack == null) return;
+            if (victimOnly && (victim == null || killed || GameCombatMgr == null
+                || GameCombatMgr.IsActorHitStopping(victim))) return;
+            bool counter = attack.isCounterAttack || attack.useCounterHitFeedback;
+            var policy = Svc.Party?.ExecutionPolicy;
+            var camera = profile;
+            bool skipCamera = killed || external || victimOnly;
+            var reaction = attack.ResolveReactionData();
+            float duration, scale, pulse;
+            if (policy != null)
+            {
+                var tier = policy.ResolveContact(attack.attackKind, counter, attack.impactRole, exposed);
+                camera = new PlayerAttackHitFeedbackProfile(tier.punch, tier.punch, tier.punch,
+                    tier.punchDuration, tier.punchDuration, tier.punchDuration, tier.shake, tier.shake);
+                skipCamera |= tier.skipCamera;
+                bool manual = attack.HasExplicitHitStop;
+                duration = tier.StopDuration(manual, attack.HasMotionImpact, reaction?.hitStopDuration ?? 0f);
+                scale = (manual || attack.HasMotionImpact) && reaction != null ? reaction.hitStopScale : tier.timeScale;
+                pulse = tier.pulse;
+            }
+            else
+            {
+                (duration, scale, pulse) = (counter, attack.attackKind) switch
+                {
+                    (true, _) => (0.14f, 0.01f, 0.045f),
+                    (_, AttackKind.ChargeAttack or AttackKind.SkillAttack) => (0.13f, 0.01f, 0.04f),
+                    (_, AttackKind.HeavyAttack or AttackKind.DashAttack or AttackKind.JumpAttack) => (0.10f, 0.015f, 0.035f),
+                    _ => (0.06f, 0.03f, 0.025f)
+                };
+                if (TryGetReactionHitStop(reaction, out float seconds, out float speed))
+                    (duration, scale) = (seconds, speed);
+            }
 
-            float duration = attackData.isCounterAttack || attackData.useCounterHitFeedback
-                ? 0.15f
-                : attackData.attackKind is AttackKind.SkillAttack or AttackKind.ChargeAttack or AttackKind.HeavyAttack
-                    ? 0.13f
-                    : 0.10f;
+            if (State.ComboRouteRunner.DebugLog && !victimOnly)
+                Diagnostics.RuntimeLog.Trace(Diagnostics.RuntimeLogCategory.Combat,
+                    $"[대표 타격] 모션={attack.motionKey} 단계={attack.hitPhaseIndex} 역할={attack.impactRole} " +
+                    $"노출={exposed} 운동표본={attack.HasMotionImpact} 정지요청={duration:F4} 시각={Time.unscaledTime:F4}",
+                    attack.attacker);
+            if (!skipCamera) CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attack), camera);
+            if (killed && !external && attack.hitTarget != null)
+                CameraMgr?.CombatCamera?.TryPlayKill(attack.hitTarget.transform);
+            ApplyPlayerAttackLocalHitStop(attack, victim, duration, scale, pulse, external || victimOnly);
+        }
 
-            ApplyPlayerAttackLocalHitStop(
-                attackData,
-                duration,
-                0.01f,
-                0.05f,
-                useReactionData: false);
-
-            CameraMgr?.CombatCamera?.TryPlayKill(attackData.hitTarget.transform);
+        public static void PlayExecutionImpact(GameActor attacker, GameActor victim)
+        {
+            if (Svc.Party?.ExecutionPolicy is not { } policy) return;
+            var tier = policy.decisive;
+            Svc.Sound?.PlaySfx(tier.sound, victim.transform.position);
+            ApplyPlayerSpecialBreakImpactFeedback(attacker, victim, victim.transform.position,
+                tier.duration, tier.timeScale, tier.pulse, tier.timeScale, tier.shake, tier.punch, tier.punchDuration);
         }
 
         public static void ApplyPlayerSpecialBreakHitStop(
@@ -390,43 +399,21 @@ namespace UPlayGround.Combat
                 Mathf.Max(0f, cameraPunchDuration)));
         }
 
-        private static void ApplyPlayerAttackLocalHitStop(
-            AttackData attackData,
-            float fallbackDuration,
-            float fallbackTimeScale,
-            float globalPulseDuration,
-            bool useReactionData = true)
+        private static void ApplyPlayerAttackLocalHitStop(AttackData attackData, GameActor victim,
+            float duration, float timeScale, float globalPulseDuration, bool external)
         {
-            if (attackData == null || GameCombatMgr == null)
-                return;
-
-            float duration = fallbackDuration;
-            float timeScale = fallbackTimeScale;
-
-            if (useReactionData && TryGetReactionHitStop(attackData.ResolveReactionData(), out float reactionDuration, out float reactionScale))
-            {
-                duration = reactionDuration;
-                timeScale = reactionScale;
-            }
-
-            GameActor victim = attackData.hitTarget != null
-                ? attackData.hitTarget.GetComponentInParent<GameActor>()
-                : null;
-
-            if (attackData.isCounterAttack || attackData.useCounterHitFeedback)
+            if (GameCombatMgr == null || duration <= 0f) return;
+            if (!external && (attackData.isCounterAttack || attackData.useCounterHitFeedback))
                 GameCombatMgr.StopDefenseFeedbackForCounterAttack(attackData.attacker);
 
-            // 다른 대상이 뒤늦게 맞아도 실측 히트스톱 중인 공격자의 정지 시간을 다시 시작하지 않는다.
-            bool includeAttacker = !useReactionData || !attackData.HasMotionImpact
-                || !GameCombatMgr.IsActorHitStopping(attackData.attacker);
-            GameCombatMgr.ExecuteLocalImpact(
-                attackData.attacker,
-                victim,
-                duration,
-                timeScale,
-                includeAttacker: includeAttacker,
-                victimTimeScale: VictimFreezeScale);
-
+            // 뒤늦은 착탄이 교대 후의 조작자나 새 행동을 멈추지 않게 한다.
+            bool includeAttacker = !external && attackData.attacker != null
+                && !GameCombatMgr.IsActorHitStopping(attackData.attacker);
+            if (!includeAttacker && (victim == null || victim == attackData.attacker)) return;
+            if (includeAttacker) GameCombatMgr.ResetActorHitStop();
+            GameCombatMgr.ExecuteLocalImpact(attackData.attacker, victim, duration,
+                Mathf.Clamp(timeScale, 0.001f, 1f), includeAttacker: includeAttacker, victimTimeScale: VictimFreezeScale);
+            if (!includeAttacker || globalPulseDuration <= 0f) return;
             ResolvePlayerAttackGlobalPulse(
                 attackData,
                 duration,

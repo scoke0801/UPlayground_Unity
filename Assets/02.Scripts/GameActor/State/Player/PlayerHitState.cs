@@ -181,8 +181,9 @@ namespace UPlayGround.State
             }
 
             var skillGauge = playerActor.SkillGauge;
-            for (int i = 0; i < UPlayGround.Components.PlayerAbilityResourceView.SkillSlotCount; i++)
+            for (int ordinal = 0; ordinal < UPlayGround.Components.PlayerAbilityResourceView.SkillSlotCount; ordinal++)
             {
+                int i = (int)UPlayGround.Data.Combat.PlayerSkillLayout.At(ordinal);
                 if (skillGauge == null) break;
                 if (!playerController.HasSkillInput(i)) continue;
                 if (skillGauge.CanUseSkill(i) == false) continue;

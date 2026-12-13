@@ -648,7 +648,7 @@ namespace UPlayGround
                 ++_contactId, _contactTime, _logicalPosition);
 
             hitAttack.environment = _environmentImpulses.Consume(damageable, hitAttack.environment);
-            CombatResult result = damageable.ReceiveHit(HitRequest.FromAttackData(hitAttack));
+            CombatResult result = damageable.ReceiveHit(HitRequest.FromAttackData(hitAttack, GroupPlayerImpact));
             if (result.Defense.ProjectileResponse != ProjectileResponse.None)
                 return;
 
@@ -819,7 +819,7 @@ namespace UPlayGround
                 areaAttack.attackDirection =
                     (collider.transform.position - transform.position).normalized;
                 areaAttack.environment = _environmentImpulses.Consume(damageable, areaAttack.environment);
-                CombatResult result = damageable.ReceiveHit(HitRequest.FromAttackData(areaAttack));
+                CombatResult result = damageable.ReceiveHit(HitRequest.FromAttackData(areaAttack, GroupPlayerImpact));
                 if (maxHits > 0) _areaHitCounts[damageable] = hitCount + 1;
                 _areaCooldowns[damageable] = Mathf.Max(0.01f, cooldown);
                 ApplyPlayerFeedback(result, areaAttack);
@@ -1038,6 +1038,8 @@ namespace UPlayGround
                 : damageable.CanTakeDamage();
         }
 
+        private bool GroupPlayerImpact => _reflectionCount == 0 && _owner is PlayerActor player && player.GetCombat() != null;
+
         private void ApplyPlayerFeedback(CombatResult result, AttackData attack)
         {
             if (_owner is not PlayerActor player)
@@ -1046,11 +1048,10 @@ namespace UPlayGround
             if (combat == null)
                 return;
             combat.ShowExternalHitFeedback(result);
-            if (_reflectionCount > 0) return;
+            if (_reflectionCount > 0 || !result.DamageApplied || result.FinalDamage <= 0f) return;
             if (!_impactFeedbackApplied)
             {
-                combat.ApplyExternalAttackImpact(attack);
-                _impactFeedbackApplied = true;
+                _impactFeedbackApplied = combat.ApplyExternalAttackImpact(attack, result);
             }
             combat.NotifyAttackHit(attack);
         }

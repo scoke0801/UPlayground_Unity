@@ -228,6 +228,9 @@ namespace UPlayGround
 
         /// <summary>피격 연출 컴포넌트를 자동 부착해야 하는 액터인지 여부.</summary>
         protected virtual bool RequiresCombatVisuals => true;
+
+        /// <summary>플레이 카메라 기준으로 재질을 바꾸는 근접 페이드 사용 여부.</summary>
+        protected virtual bool UsesCameraProximityDither => true;
         
         protected virtual void Awake()
         {
@@ -246,7 +249,8 @@ namespace UPlayGround
             {
                 _colorChanger = gameObject.GetOrAddComponent<ActorColorChanger>();
                 _dissolveController = gameObject.GetOrAddComponent<DissolveController>();
-                _cameraProximityDither = gameObject.GetOrAddComponent<ActorCameraProximityDither>();
+                if (UsesCameraProximityDither)
+                    _cameraProximityDither = gameObject.GetOrAddComponent<ActorCameraProximityDither>();
             }
             RefreshCurrentElement();
             

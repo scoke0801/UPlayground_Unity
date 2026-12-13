@@ -82,6 +82,7 @@ namespace UPlayGround.Data.Event
             }
             
             targetActor.OnTakeFinishAttack(actor, actor.transform.forward);
+            if (!targetActor.IsAlive()) UPlayGround.Combat.CombatFeedbackDispatcher.PlayExecutionImpact(actor, targetActor);
         }
 
         public override void OnCompleteEvent(GameObject target)

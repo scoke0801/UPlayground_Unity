@@ -67,7 +67,7 @@ namespace UPlayGround
         {
             if (!_isInteracting) return;
 
-            Svc.Party?.HealAllParty(_data != null && _data.reviveDowned);
+            Svc.Party?.HealAllParty(true);
 
             // 연출: FX (기존 키 재사용)
             ActorSvc.Objects.ShowFX(FXKeyType.ItemArrivedToPlayerPos, transform.position);

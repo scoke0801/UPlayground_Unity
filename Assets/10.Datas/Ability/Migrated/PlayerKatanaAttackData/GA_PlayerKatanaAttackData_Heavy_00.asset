@@ -78,6 +78,7 @@ MonoBehaviour:
   variants:
   - variantId: Default
     priority: 0
+    damagePerBladeEnergy: 0
     condition:
       groundCondition: 0
       minResource: 0
@@ -129,7 +130,8 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - environment:
+      - impactRole: 4
+        environment:
           kind: 0
           heatImpulse: 0
           waterImpulse: 0
@@ -216,6 +218,11 @@ MonoBehaviour:
     useMotionEventTelegraph: 0
     telegraphAnchorType: 0
     useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
     useDangerRing: 0
     dangerRingDuration: 0
     dangerRingPrefabKey: 

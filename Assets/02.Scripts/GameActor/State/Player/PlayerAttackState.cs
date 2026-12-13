@@ -72,6 +72,8 @@ namespace UPlayGround.State
         private bool _comboContinuesSameType;
         private bool _hasPendingAttack;
         private bool _pendingAttackIsHeavy;
+        private UPlayGround.Input.BufferedInput _pendingInput;
+        private float _comboInputOffset;
         // 현재 공격 모션에서 액티브 히트(콜리전)가 최소 1회 발생했는지. 이동 후딜 캔슬 게이트에 사용.
         // 단일 페이즈 공격은 윈드업에도 CurrentHitPhaseIndex == LastHitPhaseIndex == 0 이라
         // 페이즈 비교만으로는 윈드업을 못 거른다 → 히트 1회 발생 여부를 함께 본다.
@@ -338,15 +340,16 @@ namespace UPlayGround.State
             }
 
             if ((forcedAttackAction & PlayerInterruptAction.LightAttack) != 0)
-                return combat.PeekNormalAttackMotion(false);
+                return combat.PeekNormalAttackMotion(combat.CanResumeDodge);
 
             if ((forcedAttackAction & PlayerInterruptAction.HeavyAttack) != 0)
                 return combat.PeekHeavyAttackMotion(false);
 
             if ((forcedAttackAction & PlayerInterruptAction.Skill) != 0)
             {
-                for (int i = 0; i < PlayerAbilityResourceView.SkillSlotCount; i++)
+                for (int ordinal = 0; ordinal < PlayerAbilityResourceView.SkillSlotCount; ordinal++)
                 {
+                    int i = (int)UPlayGround.Data.Combat.PlayerSkillLayout.At(ordinal);
                     if (!controller.HasSkillInput(i)) continue;
                     if (playerActor.Abilities != null
                         && playerActor.Abilities.HasPlayerAbility((PlayerSkillSlot)i))
@@ -363,8 +366,9 @@ namespace UPlayGround.State
             }
 
             // 1순위: 숫자 키 스킬. 판정 권위는 GameplayAbility에 있다.
-            for (int i = 0; i < PlayerAbilityResourceView.SkillSlotCount; i++)
+            for (int ordinal = 0; ordinal < PlayerAbilityResourceView.SkillSlotCount; ordinal++)
             {
+                int i = (int)UPlayGround.Data.Combat.PlayerSkillLayout.At(ordinal);
                 if (!controller.HasSkillInput(i)) continue;
                 if (playerActor.Abilities != null
                     && playerActor.Abilities.HasPlayerAbility((PlayerSkillSlot)i))
@@ -379,7 +383,7 @@ namespace UPlayGround.State
             // 2순위: 기본 약/강 콤보. 콤보 입력 없는 첫 진입이므로 isCombo=false.
             return isHeavyAttack
                 ? combat.PeekHeavyAttackMotion(false)
-                : combat.PeekNormalAttackMotion(false);
+                : combat.PeekNormalAttackMotion(combat.CanResumeDodge);
         }
 
         private static bool TryPeekAbility(
@@ -564,6 +568,8 @@ namespace UPlayGround.State
         {
             EndInputMovement(_inputMovementSource);
             EndGravityOverride(_gravityOverrideSource);
+            if (toState?.StateId == ActorStateId.Dodge && motor.GroundingStatus.IsStableOnGround)
+                _combat.RememberDodgeSource();
             if (toState?.StateId != ActorStateId.Attack)
                 _combat.ClearRouteContext();
             gameActor.Tags?.RemoveTag(GameplayTags.State_Combat_Attack);
@@ -609,11 +615,12 @@ namespace UPlayGround.State
             _attackTimer += deltaTime * GetAttackSpeed();
 
             // 이번 공격 모션에서 액티브 히트가 한 번이라도 열렸는지 기록(이동 후딜 캔슬 게이트용).
-            if (_combat.IsPossibleCollide)
-                _hasActiveHitFired = true;
-            if (_wasActiveHit && !_combat.IsPossibleCollide)
+            bool activeHit = _combat.IsPossibleCollide;
+            bool crossedWindow = !_hasActiveHitFired && _combat.HasOpenedHitWindow;
+            if (activeHit || crossedWindow) _hasActiveHitFired = true;
+            if ((_wasActiveHit || crossedWindow) && !activeHit)
                 _lastActiveHitEndTime = _attackTimer;
-            _wasActiveHit = _combat.IsPossibleCollide;
+            _wasActiveHit = activeHit;
 
             // 선입력은 전역 큐의 수명을 연장하지 않고 현재 공격의 단일 대기 슬롯으로 즉시 이관한다.
             CapturePendingAttackIntent();
@@ -639,6 +646,7 @@ namespace UPlayGround.State
             {
                 if (!_comboInputted && _hasPendingAttack)
                 {
+                    _comboInputOffset = Mathf.Abs(_pendingInput.PhysicalTime - _combat.ComboOpenedAt);
                     bool continuesSameType = _pendingAttackIsHeavy == _isHeavyAttack;
                     bool hasNextComboHit = !continuesSameType
                                            || _combat.CanContinueStoredCombo(_isHeavyAttack);
@@ -653,6 +661,10 @@ namespace UPlayGround.State
 
                     if (hasNextComboHit)
                     {
+                        if (ComboRouteRunner.DebugLog)
+                            RuntimeLog.Trace(RuntimeLogCategory.Combat | RuntimeLogCategory.Input,
+                                $"[연계 확정] 순번={_pendingInput.Sequence} 입력={_pendingInput.PhysicalTime:F4} " +
+                                $"창={_combat.ComboOpenedAt:F4} 차이={_comboInputOffset:F4} 판정중={activeHit}", playerActor);
                         _comboInputted = true;
                         _comboContinuesSameType = continuesSameType;
                         _isHeavyAttack = _pendingAttackIsHeavy;
@@ -716,16 +728,21 @@ namespace UPlayGround.State
         /// </summary>
         private void CapturePendingAttackIntent()
         {
-            if (!PlayerAttackInputArbiter.TryConsumeAttackInput(out bool isHeavy))
+            if (!PlayerAttackInputArbiter.TryConsumeAttackInput(out bool isHeavy, out var input))
                 return;
 
             // 이미 다음 콤보가 확정된 후의 추가 연타는 소비만 하고 적재하지 않는다.
             // 현재 타격 하나가 미래 타격 여러 개를 예약할 수 없게 하는 상한이다.
-            if (_comboInputted)
+            if (_comboInputted || (_hasPendingAttack && _pendingInput.Sequence >= input.Sequence))
                 return;
 
             _hasPendingAttack = true;
             _pendingAttackIsHeavy = isHeavy;
+            _pendingInput = input;
+            if (ComboRouteRunner.DebugLog)
+                RuntimeLog.Trace(RuntimeLogCategory.Combat | RuntimeLogCategory.Input,
+                    $"[후속 입력] 순번={input.Sequence} 강={isHeavy} 입력={input.PhysicalTime:F4} 회수={Time.unscaledTime:F4} " +
+                    $"게임시각={input.Timestamp:F4} 모션={_currentAttack?.motionKey}", playerActor);
         }
 
         // 후딜 꼬리 진입 후 이 시간만큼 지속돼야 Recovery로 노출한다. 버퍼된 콤보는 이 시간 안에
@@ -740,6 +757,8 @@ namespace UPlayGround.State
         /// </summary>
         private bool IsInRecoveryTail()
             => _combat != null
+               && !_comboInputted
+               && !(_hasPendingAttack && _combat.CanCombo)
                && _hasActiveHitFired
                && !_combat.IsPossibleCollide
                && _combat.CurrentHitPhaseIndex >= _combat.LastHitPhaseIndex
@@ -767,7 +786,7 @@ namespace UPlayGround.State
 
             // 대기 중인 강 입력으로 피니시가 가능한 경우에만 여기서 소비한다.
             // 피니시 대상이 없는데 미리 소비하면 새 강공 체인을 시작할 입력이 사라진다.
-            if (!_comboInputted && _hasPendingAttack && _pendingAttackIsHeavy)
+            if ((_comboInputted && _isHeavyAttack) || (!_comboInputted && _hasPendingAttack && _pendingAttackIsHeavy))
             {
                 Transform finishTarget = _combat.FindFinishableTarget();
                 if (finishTarget != null)
@@ -813,6 +832,10 @@ namespace UPlayGround.State
 
                 gameActor.Animator.OnMotionSetCompleted -= ChangeToNextState;
                 MotionSetAsset animKey = GetMotion();
+                if (ComboRouteRunner.DebugLog)
+                    RuntimeLog.Trace(RuntimeLogCategory.Combat | RuntimeLogCategory.Input,
+                        $"[연계 전환] 순번={_pendingInput?.Sequence} 시각={Time.unscaledTime:F4} 모션={_currentAttack?.motionKey}",
+                        playerActor);
                 // 콤보 간 0.25초 고정 블렌드는 짧은 공격에서 정지 프레임처럼 보인다.
                 // MotionSet에 저작된 내부 블렌드 시간을 연속 공격 전환에도 사용한다.
                 var animState = PlayCurrentAttackMotion(animKey, GetAttackBlendDuration(animKey));
@@ -967,7 +990,9 @@ namespace UPlayGround.State
             //   여기서 pending 토큰을 트래커에 1회 push(기록)하고, 매칭 시 라우트를 실행한다.
             {
                 var routeAttack = ComboRouteRunner.TryExecuteRoute(playerActor, playerController, _combat,
-                    _isHeavyAttack, forcedAttackAction, out var routeMotion);
+                    _isHeavyAttack, forcedAttackAction, out var routeMotion,
+                    _comboInputted && _pendingInput != null && _pendingInput.PhysicalTime > _combat.LastInputInterruption
+                        ? _comboInputOffset : float.PositiveInfinity);
                 if (routeAttack != null)
                 {
                     _currentAttack = routeAttack;
@@ -977,7 +1002,7 @@ namespace UPlayGround.State
 
             if ((forcedAttackAction & PlayerInterruptAction.LightAttack) != 0)
             {
-                _currentAttack = _combat.ExecuteAttack(false);
+                _currentAttack = _combat.ExecuteAttack(_combat.CanResumeDodge);
                 return _currentAttack?.motionAsset ?? default;
             }
 
@@ -990,8 +1015,9 @@ namespace UPlayGround.State
             // 1순위: 숫자 키 스킬
             bool skillAllowed = forcedAttackAction == PlayerInterruptAction.None
                                 || (forcedAttackAction & PlayerInterruptAction.Skill) != 0;
-            for (int i = 0; skillAllowed && i < PlayerAbilityResourceView.SkillSlotCount; i++)
+            for (int ordinal = 0; skillAllowed && ordinal < PlayerAbilityResourceView.SkillSlotCount; ordinal++)
             {
+                int i = (int)UPlayGround.Data.Combat.PlayerSkillLayout.At(ordinal);
                 if (!playerController.HasSkillInput(i)) continue;
 
                 if (playerActor.Abilities != null
@@ -1043,7 +1069,7 @@ namespace UPlayGround.State
             bool continueCombo = !_comboInputted || _comboContinuesSameType;
             _currentAttack = _isHeavyAttack
                 ? _combat.ExecuteHeavyAttack(continueCombo && _comboInputted)
-                : _combat.ExecuteAttack(continueCombo && _comboInputted);
+                : _combat.ExecuteAttack((continueCombo && _comboInputted) || _combat.CanResumeDodge);
 
             return _currentAttack?.motionAsset ?? default;
         }

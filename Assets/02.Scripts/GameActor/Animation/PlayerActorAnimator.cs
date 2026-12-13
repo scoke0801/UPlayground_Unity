@@ -30,6 +30,7 @@ namespace UPlayGround.Animation
             base.Init(actor);
             
             _playerActor = actor as PlayerActor;
+            if (actor is CompanionActor) _playerEquipment = GetComponent<PlayerEquipment>();
             if (_playerActor != null)
             {
                 _playerEquipment = _playerActor.GetPlayerEquipment();

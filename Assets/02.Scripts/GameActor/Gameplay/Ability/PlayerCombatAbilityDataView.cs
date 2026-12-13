@@ -41,13 +41,19 @@ namespace UPlayGround.Gameplay.Ability
         public string fullChargeVfxKey;
         public ActorSocketType fullChargeVfxSocket;
         public UnityEngine.Vector3 fullChargeVfxOffset;
+        public bool reserveJumpFinisher;
+        public int counterBladeEnergy;
+        public int evadeBladeEnergy;
         public float comboLinkWindow = 1f;
 
-        public static PlayerCombatAbilityDataView Build(AbilitySetSO set)
+        public static PlayerCombatAbilityDataView Build(AbilitySetSO set, ActorAbilitySystem runtime = null)
         {
             if (set == null) return null;
             var view = new PlayerCombatAbilityDataView
             {
+                reserveJumpFinisher = set.reserveJumpFinisher,
+                counterBladeEnergy = set.counterBladeEnergy,
+                evadeBladeEnergy = set.evadeBladeEnergy,
                 comboLinkWindow = set.GetEffectiveComboLinkWindow(),
             };
             AddSequence(
@@ -66,8 +72,10 @@ namespace UPlayGround.Gameplay.Ability
                 view.jumpAttackList,
                 view.jumpAttackAbilities);
             AddSequence(set, PlayerCombatAbilitySlot.DashAttack, view.dashAttackList);
-            AddPlayerSlot(set, PlayerSkillSlot.Ability, view.skillAttackList);
-            AddPlayerSlot(set, PlayerSkillSlot.Ultimate, view.skillAttackList);
+            AddPlayerSlot(set, PlayerSkillSlot.Ability, view.skillAttackList, runtime);
+            AddPlayerSlot(set, PlayerSkillSlot.Ultimate, view.skillAttackList, runtime);
+            for (int i = 1; i < PlayerSkillLayout.EquippedCount; i++)
+                AddPlayerSlot(set, PlayerSkillLayout.At(i), view.skillAttackList, runtime);
 
             view.counterAttack = Resolve(
                 set.GetCombatAbility(PlayerCombatAbilitySlot.CounterAttack));
@@ -139,6 +147,10 @@ namespace UPlayGround.Gameplay.Ability
                     ability = routeAbility,
                     priority = source.priority,
                     perfectWindow = source.perfectWindow,
+                    perfectUnlockAbility = source.perfectUnlockAbility,
+                    dodgeResumeSeconds = source.dodgeResumeSeconds,
+                    routeBreakMultiplier = source.routeBreakMultiplier,
+                    bladeEnergyOnHit = source.bladeEnergyOnHit,
                     enhancedAttackInfo = Resolve(enhancedRouteAbility),
                     enhancedAbility = enhancedRouteAbility,
                     enhancedDamageMultiplier = source.enhancedDamageMultiplier,
@@ -168,9 +180,9 @@ namespace UPlayGround.Gameplay.Ability
         private static void AddPlayerSlot(
             AbilitySetSO set,
             PlayerSkillSlot slot,
-            List<AbilityAttackInfo> destination)
+            List<AbilityAttackInfo> destination, ActorAbilitySystem runtime)
         {
-            AbilityAttackInfo attack = Resolve(set.GetPlayerAbility(slot));
+            AbilityAttackInfo attack = Resolve(runtime != null ? runtime.ResolvePlayerAbility(slot) : set.GetPlayerAbility(slot));
             if (attack?.baseInfo != null) destination.Add(attack);
         }
 

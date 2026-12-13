@@ -158,6 +158,15 @@ namespace UPlayGround.Gameplay.Ability
             }
             if (string.Equals(
                     resourceId,
+                    nameof(UPlayGround.Data.Ability.AbilityResourceType.BladeEnergy),
+                    StringComparison.Ordinal))
+            {
+                currentId = global::UPlayGround.Data.Stat.Attributes.Resource.BladeEnergy;
+                maximumId = global::UPlayGround.Data.Stat.Attributes.Resource.MaxBladeEnergy;
+                return true;
+            }
+            if (string.Equals(
+                    resourceId,
                     nameof(UPlayGround.Data.Ability.AbilityResourceType.Forte),
                     StringComparison.Ordinal))
             {

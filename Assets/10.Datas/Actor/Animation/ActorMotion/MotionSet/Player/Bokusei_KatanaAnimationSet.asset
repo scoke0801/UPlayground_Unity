@@ -22,10 +22,10 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 738c1e3539ab11c4d812cf892949144d, type: 2}
     - Key:
         value: Katana.Ability.Skill.3
-      Value: {fileID: 11400000, guid: ded1bf5add0406a44b98d1784f61097c, type: 2}
+      Value: {fileID: 11400000, guid: 81ee20a34443a244688a169a75f8a61a, type: 2}
     - Key:
         value: Katana.Ability.Skill.4
-      Value: {fileID: 11400000, guid: ab4f39758255f614394b17c5f34a5843, type: 2}
+      Value: {fileID: 11400000, guid: 86a3316e4c8581549b18656fd044decc, type: 2}
     - Key:
         value: Katana.Ability.Skill.5
       Value: {fileID: 11400000, guid: ded1bf5add0406a44b98d1784f61097c, type: 2}

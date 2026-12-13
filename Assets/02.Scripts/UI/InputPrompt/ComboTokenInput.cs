@@ -27,6 +27,9 @@ namespace UPlayGround.UI.InputPrompt
                 case ComboInputToken.Dash:        actionName = PlayerAction.Dash;          return true;
                 case ComboInputToken.Jump:        actionName = PlayerAction.Jump;          return true;
                 case ComboInputToken.Skill1:      actionName = PlayerAction.SkillAbility;  return true;
+                case ComboInputToken.Equipped2:      actionName = PlayerAction.SkillAbility2;  return true;
+                case ComboInputToken.Equipped3:      actionName = PlayerAction.SkillAbility3;  return true;
+                case ComboInputToken.Equipped4:      actionName = PlayerAction.SkillAbility4;  return true;
                 case ComboInputToken.Skill2:      actionName = PlayerAction.SkillUltimate; return true;
                 case ComboInputToken.ElementalImbue:
                     actionName = PlayerAction.ElementBuff;

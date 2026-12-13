@@ -29,7 +29,27 @@ namespace UPlayGround.Components
             return d != null && d.CanTakeDamage();
         };
 
+        private CompanionActor _companion;
+        public bool IsCompanion => _companion != null;
         private PlayerActor _ownerPlayer;
+
+        public void BindCompanion(CompanionActor owner)
+        {
+            _companion = owner;
+            _motionAnimator = owner.Animator;
+            _hitboxSet = gameObject.GetOrAddComponent<CombatHitboxSet>();
+            _hitboxSet.Refresh();
+            _targetLayerMask = LayerMask.GetMask("Enemy");
+            _allowHitStop = false;
+        }
+
+        public void PrepareCompanionAttack(AbilityAttackInfo info, AttackData data)
+        {
+            EndCollision();
+            _hitTargets.Clear();
+            _attackInfoBase = info?.baseInfo;
+            _attackData = data;
+        }
         private UPlayGround.Animation.ActorAnimator _motionAnimator;
         private AttackData _attackData;
         private AttackInfoBase _attackInfoBase;
@@ -111,7 +131,7 @@ namespace UPlayGround.Components
         public void ClearHitTargets()
         {
             _hitTargets.Clear();
-            Debug.Log("[ResidualAttack] Combat hit targets cleared.");
+            if (_companion == null) Debug.Log("[ResidualAttack] Combat hit targets cleared.");
         }
 
         /// <summary>
@@ -191,7 +211,7 @@ namespace UPlayGround.Components
                 _requestedHitboxGroupIds = null;
             }
             _isCollisionEnabled = enabled;
-            Debug.Log($"[ResidualAttack] Combat collision {(enabled ? "ON" : "OFF")}. motion={_attackData?.MotionId}, group={_hitboxSet?.ActiveGroupId ?? "-"}, targetLayer={_targetLayerMask.value}");
+            if (_companion == null) Debug.Log($"[ResidualAttack] Combat collision {(enabled ? "ON" : "OFF")}. motion={_attackData?.MotionId}, group={_hitboxSet?.ActiveGroupId ?? "-"}, targetLayer={_targetLayerMask.value}");
         }
 
         public void SetTargetLayerMask(LayerMask targetLayerMask) => _targetLayerMask = targetLayerMask;
@@ -268,7 +288,7 @@ namespace UPlayGround.Components
             _attackData.reactionProfile = phase.reactionProfile;
             _attackData.motionImpact = default;
 
-            Debug.Log($"[ResidualAttack] Hit phase applied. phase={hitPhaseIndex}, damage={_attackData.damage}, group={phase.hitboxGroupId}");
+            if (_companion == null) Debug.Log($"[ResidualAttack] Hit phase applied. phase={hitPhaseIndex}, damage={_attackData.damage}, group={phase.hitboxGroupId}");
         }
 
         public void ApplyFinishAttackFromMotionEvent()
@@ -342,17 +362,20 @@ namespace UPlayGround.Components
             Vector3 firstHitDir = Vector3.zero;
             GameObject firstHitTarget = null;
 
-            _attackData.attacker = _ownerPlayer;
+            _attackData.attacker = _companion != null ? _companion : _ownerPlayer;
             MotionImpactResolver.Prepare(_attackData, _motionAnimator, !explicitActive);
 
             foreach (CombatHit hit in _detectedHits)
             {
+                if (_companion != null && (hit.Damageable is not MonsterActor monster ||
+                    !CombatRelationUtility.CanTarget(_companion, monster))) continue;
                 _attackData.hitTarget = hit.HitObject;
                 _attackData.hitPoint = hit.HitPoint;
                 _attackData.attackDirection = hit.AttackDirection;
 
                 _hitTargets.Add(hit.Damageable);
                 CombatResult result = hit.Damageable.ReceiveHit(HitRequest.FromAttackData(_attackData));
+                if (_companion != null) continue;
                 ShowDamageFloater(result);
                 ActorSvc.Objects?.ShowFX(GetHitFxKey(_attackData), hit.HitPoint);
                 OnAttackHit?.Invoke(_attackData);

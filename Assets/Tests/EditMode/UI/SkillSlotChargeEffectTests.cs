@@ -3,6 +3,7 @@ using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 using UPlayGround.Ability.Core;
+using UPlayGround.Data.Combat;
 using UPlayGround.UI.InputPrompt;
 
 namespace UPlayGround.UI.Tests
@@ -10,6 +11,18 @@ namespace UPlayGround.UI.Tests
     /// <summary>충전 효과가 행동 제한과 무관하게 게이지 충족 상태를 표시하는지 검증한다.</summary>
     public sealed class SkillSlotChargeEffectTests
     {
+        [TestCase(ComboInputToken.LightAttack, ComboInputToken.Skill1)]
+        [TestCase(ComboInputToken.HeavyAttack, ComboInputToken.Equipped2)]
+        [TestCase(ComboInputToken.Dash, ComboInputToken.Equipped3)]
+        [TestCase(ComboInputToken.Jump, ComboInputToken.Equipped4)]
+        public void 조합키를_눌러도_슬롯이_이동하지_않는다(ComboInputToken normal, ComboInputToken skill)
+        {
+            Assert.That(UI_HUD_Skill.SlotPosition(normal), Is.Not.EqualTo(Vector2.zero));
+            Assert.That(UI_HUD_Skill.SlotPosition(skill), Is.EqualTo(UI_HUD_Skill.SlotPosition(normal)));
+            Assert.That(UI_HUD_Skill.IsSkillSlot(normal), Is.False);
+            Assert.That(UI_HUD_Skill.IsSkillSlot(skill), Is.True);
+        }
+
         [Test]
         public void 충전_효과는_필요_자원과_잠금에만_반응한다()
         {

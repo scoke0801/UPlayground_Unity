@@ -63,6 +63,65 @@ namespace UPlayGround.Combat
         }
     }
 
+    /// <summary>몬스터 상태를 변경하지 않고 방어 결과를 계산하기 위한 입력 스냅샷.</summary>
+    public readonly struct MonsterDefenseQuery
+    {
+        public readonly bool IsGuarding;
+        public readonly bool CanTakeDamage;
+        public readonly UnityEngine.Vector3 Forward;
+        public readonly CombatDefensePolicySO Policy;
+
+        public MonsterDefenseQuery(bool isGuarding, bool canTakeDamage,
+            UnityEngine.Vector3 forward, CombatDefensePolicySO policy = null)
+        {
+            IsGuarding = isGuarding;
+            CanTakeDamage = canTakeDamage;
+            Forward = forward;
+            Policy = policy;
+        }
+    }
+
+    /// <summary>플레이어와 몬스터가 공유하는 가드 방향 규칙.</summary>
+    public static class GuardArc
+    {
+        /// <summary>
+        /// 공격원이 방어자의 정면 원뿔 안에 있는지 판정한다(높이 무시).
+        /// 방향을 알 수 없으면 가드를 인정한다.
+        /// </summary>
+        public static bool IsInFront(UnityEngine.Vector3 forward, UnityEngine.Vector3 toSource, float angle)
+        {
+            forward.y = toSource.y = 0f;
+            if (forward.sqrMagnitude <= 0.000001f || toSource.sqrMagnitude <= 0.000001f)
+                return true;
+
+            return UnityEngine.Vector3.Dot(forward.normalized, toSource.normalized)
+                   >= UnityEngine.Mathf.Cos(angle * 0.5f * UnityEngine.Mathf.Deg2Rad) - 0.000001f;
+        }
+
+        /// <summary>
+        /// 방어자에서 공격원을 향하는 방향. 근접은 공격자 위치를 쓴다
+        /// (AttackDirection은 휘두른 궤적이라 옆을 가리킬 수 있다). 투사체는 날아온 방향을 쓴다.
+        /// </summary>
+        public static UnityEngine.Vector3 ResolveToSource(in HitContext hit)
+        {
+            if (!hit.IsProjectile && hit.Attacker != null && hit.Victim != null)
+            {
+                UnityEngine.Vector3 toAttacker =
+                    hit.Attacker.transform.position - hit.Victim.transform.position;
+                toAttacker.y = 0f;
+                if (toAttacker.sqrMagnitude > 0.000001f)
+                    return toAttacker;
+            }
+
+            return -hit.AttackDirection;
+        }
+
+        public static bool IsFacing(UnityEngine.Vector3 forward, in HitContext hit, CombatDefensePolicySO policy)
+            => IsInFront(forward, ResolveToSource(hit), policy != null
+                ? policy.guardFrontAngle
+                : CombatDefensePolicySO.DefaultGuardFrontAngle);
+    }
+
     /// <summary>피격 정보와 방어 스냅샷에서 상호 배타적인 방어 결과 하나를 선택한다.</summary>
     public static class DefenseResolver
     {
@@ -72,13 +131,14 @@ namespace UPlayGround.Combat
             in HitContext hit)
         {
             AttackDefenseType defenseType = hit.DefenseType;
+            bool isGuardFacing = GuardArc.IsFacing(query.Forward, hit, query.Policy);
 
             if (hit.IsProjectile)
             {
                 bool eligible = hit.ProjectileContact.IsValid && hit.IsReflectableProjectile
                     && defenseType == AttackDefenseType.Parryable && query.Policy != null
                     && IsProjectileInFront(query.Forward, hit.AttackDirection, query.Policy.projectileParryFrontAngle);
-                if (query.IsGuarding && query.IsGuardState && !query.IsGuardBroken
+                if (query.IsGuarding && query.IsGuardState && !query.IsGuardBroken && isGuardFacing
                     && defenseType != AttackDefenseType.Unblockable)
                 {
                     if (eligible && query.IsProjectileGuardWindow)
@@ -106,6 +166,7 @@ namespace UPlayGround.Combat
 
             if (query.IsGuarding
                 && query.IsGuardState
+                && isGuardFacing
                 && CombatPolicyResolver.CanGuard(query.Policy, defenseType))
             {
                 DefenseOutcome guardOutcome = IsValidGuardOutcome(query.GuardOutcome)
@@ -134,6 +195,37 @@ namespace UPlayGround.Combat
             return defenseType == AttackDefenseType.Unblockable
                 ? new DefenseResult(DefenseOutcome.UnblockableHit, true)
                 : DefenseResult.None;
+        }
+
+        /// <summary>몬스터의 가드 결과를 확정한다. 정면의 강한 공격은 가드를 깨고 피해를 준다.</summary>
+        public static DefenseResult ResolveMonsterDefense(
+            in MonsterDefenseQuery query,
+            in HitContext hit)
+        {
+            if (!query.IsGuarding
+                || hit.IsSpecialBreak
+                || !GuardArc.IsFacing(query.Forward, hit, query.Policy))
+                return DefenseResult.None;
+
+            if (!CombatPolicyResolver.CanGuard(query.Policy, hit.DefenseType))
+                return new DefenseResult(DefenseOutcome.UnblockableHit, true);
+
+            return BreaksMonsterGuard(query.Policy, hit)
+                ? new DefenseResult(DefenseOutcome.GuardBreak, query.CanTakeDamage)
+                : new DefenseResult(DefenseOutcome.Block, false);
+        }
+
+        private static bool BreaksMonsterGuard(CombatDefensePolicySO policy, in HitContext hit)
+        {
+            float poiseThreshold = policy != null
+                ? policy.monsterGuardBreakPoiseDamage
+                : CombatDefensePolicySO.DefaultMonsterGuardBreakPoiseDamage;
+            if (poiseThreshold > 0f && hit.PoiseDamage >= poiseThreshold)
+                return true;
+
+            bool breaksOnHeavy = policy == null || policy.monsterGuardBreakOnHeavyReaction;
+            return breaksOnHeavy
+                   && hit.ReactionType is AttackReactionType.Heavy or AttackReactionType.Knockdown;
         }
 
         private static bool IsValidGuardOutcome(DefenseOutcome outcome)

@@ -134,6 +134,10 @@ namespace UPlayGround.Data.Stat
             public static readonly AttributeReference GenerationMultiplier =
                 AttributeReference.CreateCodeDefined(
                     "Resource.GenerationMultiplier");
+            public static readonly AttributeReference BladeEnergy =
+                AttributeReference.CreateCodeDefined("Resource.BladeEnergy");
+            public static readonly AttributeReference MaxBladeEnergy =
+                AttributeReference.CreateCodeDefined("Resource.MaxBladeEnergy");
             public static readonly AttributeReference Forte =
                 AttributeReference.CreateCodeDefined("Resource.Forte");
             public static readonly AttributeReference MaxForte =

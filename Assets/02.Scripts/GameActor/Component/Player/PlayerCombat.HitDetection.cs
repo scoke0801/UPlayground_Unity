@@ -17,12 +17,46 @@ using UPlayGround.Debugging;
 
 namespace UPlayGround.Components
 {
+    /// <summary>충돌 창 단위의 공통 피드백. 대상별 전투 결과와 자원 지급은 여기서 소비하지 않는다.</summary>
+    public struct PlayerImpactWindow
+    {
+        private bool _spent;
+        private int _rank, _id;
+        private bool _preferred;
+        private float _distance;
+
+        public bool Consider(int rank, bool preferred, float distance, int id)
+        {
+            if (_spent || rank <= 0 || rank < _rank) return false;
+            if (rank == _rank)
+            {
+                if (!preferred && _preferred) return false;
+                if (preferred == _preferred && (distance > _distance || (distance == _distance && id >= _id)))
+                    return false;
+            }
+            _rank = rank;
+            _preferred = preferred;
+            _distance = distance;
+            _id = id;
+            return true;
+        }
+
+        public bool TrySpend()
+        {
+            if (_spent || _rank == 0) return false;
+            _spent = true;
+            return true;
+        }
+    }
+
     public partial class PlayerCombat : PlayerActorComponent,
         UPlayGround.Combat.ICombatCollisionExecutor,
         UPlayGround.Combat.ICollisionAnchorProvider,
         IDebugGizmoProvider
     {
         #region Hit Detection
+
+        private PlayerImpactWindow _impactWindow;
 
         public void ClearHitTargets() => _hitTargets.Clear();
 
@@ -76,11 +110,13 @@ namespace UPlayGround.Components
                     includeInvincibleTargets: false);
             }
 
-            // 첫 번째 히트 정보만 피드백(킬캠 등)에 사용
-            bool    hitOccurred   = false;
-            Vector3 firstHitPoint = Vector3.zero;
-            Vector3 firstHitDir   = Vector3.zero;
-            GameObject firstHitTarget = null;
+            CombatResult best = default;
+            bool bestExposure = false, bestKill = false;
+            bool recoveryChecked = false;
+            bool anyExposure = false;
+            Vector3 exposurePoint = default;
+            var preferred = CurrentAttackPreferredTarget;
+            var origin = transform.position;
 
             _currentAttackData.attacker = _playerActor;
             MotionImpactResolver.Prepare(_currentAttackData, _playerActor.Animator, !explicitActive);
@@ -93,37 +129,71 @@ namespace UPlayGround.Components
                 _currentAttackData.attackDirection = hit.AttackDirection;
 
                 _hitTargets.Add(hit.Damageable);
-                CombatResult result = hit.Damageable.ReceiveHit(HitRequest.FromAttackData(_currentAttackData));
+                var gauge = (hit.Damageable as MonsterActor)?.BreakGauge;
+                ulong before = gauge != null ? gauge.ExposureSequence : 0;
+                CombatResult result = hit.Damageable.ReceiveHit(HitRequest.FromAttackData(_currentAttackData, groupImpact: true));
                 if (result.DamageApplied && result.FinalDamage > 0f)
-                    _comboSourceHasHit = true;
-                ShowAttackHitFeedback(result);
-                OnAttackHit?.Invoke(_currentAttackData);
-
-                if (!hitOccurred)
                 {
-                    hitOccurred      = true;
-                    firstHitPoint    = hit.HitPoint;
-                    firstHitDir      = hit.AttackDirection;
-                    firstHitTarget   = hit.HitObject;
+                    bool killed = !hit.Damageable.IsAlive();
+                    bool exposed = gauge != null && gauge.ExposureSequence != before;
+                    if (exposed && !anyExposure)
+                    {
+                        anyExposure = true;
+                        exposurePoint = hit.HitPoint;
+                    }
+                    if (!recoveryChecked)
+                    {
+                        recoveryChecked = true;
+                        if (!killed && (!IsParryCounterAvailable || _currentAttackData.isCounterAttack
+                            || _currentAttackData.useCounterHitFeedback))
+                            CombatFeedbackDispatcher.TrySpawnRecovery(_currentAttackData, hit.HitPoint);
+                    }
+                    int rank = killed ? 4 : exposed ? 3 : result.DefenseOutcome == DefenseOutcome.GuardBreak ? 2 : 1;
+                    var actor = result.Victim;
+                    bool targeted = preferred != null && actor != null && actor.transform == preferred;
+                    int id = actor != null ? actor.GetInstanceID() : hit.HitObject != null ? hit.HitObject.GetInstanceID() : 0;
+                    if (_impactWindow.Consider(rank, targeted, (hit.HitPoint - origin).sqrMagnitude, id))
+                    {
+                        if (best.Victim != null && !bestKill)
+                            _presenter?.ApplyVictimImpact(_currentAttackData, best.Victim, bestExposure);
+                        best = result;
+                        bestExposure = exposed;
+                        bestKill = killed;
+                    }
+                    else if (!killed)
+                        _presenter?.ApplyVictimImpact(_currentAttackData, actor, exposed);
+                    // 다단·광역 적중이어도 한 공격에서 한 번만 지급한다.
+                    if (!_comboSourceHasHit && _currentAttackData.bladeEnergyOnHit > 0)
+                        _playerActor.AbilitySystem.ApplyResourceDelta(
+                            Data.Ability.AbilityResourceType.BladeEnergy,
+                            _currentAttackData.bladeEnergyOnHit, "BladeEnergy.Hit");
+                    _comboSourceHasHit = true;
+                    ShowAttackHitFeedback(result);
+                    OnAttackHit?.Invoke(_currentAttackData);
                 }
             }
 
-            if (hitOccurred)
+            if (_impactWindow.TrySpend())
             {
-                // 피드백(킬캠, 히트스톱)은 첫 번째 히트 기준으로 적용
-                _currentAttackData.hitTarget       = firstHitTarget;
-                _currentAttackData.hitPoint        = firstHitPoint;
-                _currentAttackData.attackDirection = firstHitDir;
-                ApplyHitFeedback();
+                _currentAttackData.hitTarget = best.Hit.HitTarget;
+                _currentAttackData.hitPoint = best.Hit.HitPoint;
+                _currentAttackData.attackDirection = best.Hit.AttackDirection;
+                ApplyImpact(_currentAttackData, best, bestKill, bestExposure, false);
             }
+            // 이미 공통 충격을 쓴 뒤 다른 적이 무너졌다면 고유한 소리만 남긴다.
+            if (anyExposure && !bestExposure && Svc.Party?.ExecutionPolicy is { } policy
+                && !string.IsNullOrEmpty(policy.exposure.sound))
+                Svc.Sound?.PlaySfx(policy.exposure.sound, exposurePoint);
         }
 
         private void ShowAttackHitFeedback(in CombatResult result)
             => _presenter?.ShowHit(result);
 
-        private void ApplyHitFeedback()
+        private void ApplyImpact(AttackData data, in CombatResult result, bool killed, bool exposed, bool external)
         {
-            _presenter?.ApplyImpact(_currentAttackData, IsParryCounterAvailable);
+            if (result.Victim is MonsterActor monster)
+                monster.PlayGroupedImpact(result, data.impactRole, exposed);
+            _presenter?.ApplyImpact(data, IsParryCounterAvailable, result.Victim, killed, exposed, external);
         }
 
         // ── P4: 외부 소스(투사체/AOE) attacker-side 피드백 통일 ──────────────
@@ -137,10 +207,14 @@ namespace UPlayGround.Components
         }
 
         /// <summary>외부 소스의 임팩트 연출 — 히트스톱/카메라/바이탈오브/킬캠. 공격 1회당 호출(AOE는 1회로 제한).</summary>
-        public void ApplyExternalAttackImpact(AttackData attackData)
+        public bool ApplyExternalAttackImpact(AttackData attackData, in CombatResult result)
         {
-            if (attackData == null) return;
-            _presenter?.ApplyImpact(attackData, IsParryCounterAvailable);
+            if (attackData == null || !result.DamageApplied || result.FinalDamage <= 0f) return false;
+            bool killed = result.Victim is IDamageable victim && !victim.IsAlive();
+            if (!killed && !IsParryCounterAvailable)
+                CombatFeedbackDispatcher.TrySpawnRecovery(attackData, result.Hit.HitPoint);
+            ApplyImpact(attackData, result, killed, false, true);
+            return true;
         }
 
         private PlayerAttackHitFeedbackProfile CreatePlayerAttackHitFeedbackProfile()

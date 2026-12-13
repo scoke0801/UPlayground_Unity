@@ -143,6 +143,8 @@ namespace UPlayGround.UI
         bool CanTakeSkillNode(CharacterActorType type, string nodeId, out SkillNodeBlockReason reason);
         bool TryTakeSkillNode(CharacterActorType type, string nodeId);
         bool TryRespecSkillTree(CharacterActorType type);
+        string GetEquippedSkillName(CharacterActorType type, int index);
+        bool CycleEquippedSkill(CharacterActorType type, int index);
         bool CanSwapTo(int targetIndex);
         bool RequestSwapTo(int targetIndex);
         bool AddToBattle(CharacterActorType type);

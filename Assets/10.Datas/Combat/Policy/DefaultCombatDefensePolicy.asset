@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e755b8ff09e4d47b5c6b546da7d58a0, type: 3}
   m_Name: DefaultCombatDefensePolicy
   m_EditorClassIdentifier: 
+  guardFrontAngle: 140
+  monsterGuardBreakPoiseDamage: 36
+  monsterGuardBreakOnHeavyReaction: 1
+  monsterGuardBreakStaggerSeconds: 2
   projectilePerfectGuardWindow: 0.18
   projectileParryRearmInterval: 0.35
   projectileParryFrontAngle: 140

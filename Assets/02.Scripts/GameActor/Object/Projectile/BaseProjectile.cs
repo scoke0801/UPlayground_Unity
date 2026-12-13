@@ -100,6 +100,7 @@ namespace UPlayGround
             lifeTime = duration;
             isActive = true;
             _hitTargets.Clear();
+            _directImpactApplied = false;
             hitEffectKey = attackData.hitParticleName;
             _ownerPlayerCombat = null;
             
@@ -190,13 +191,15 @@ namespace UPlayGround
                 
                 // 데미지 적용
                 UPlayGround.Combat.CombatResult result =
-                    damageable.ReceiveHit(UPlayGround.Combat.HitRequest.FromAttackData(attackData));
+                    damageable.ReceiveHit(UPlayGround.Combat.HitRequest.FromAttackData(attackData, _ownerPlayerCombat != null));
 
-                if (owner.HasActorType(ActorType.Player) && _ownerPlayerCombat != null)
+                if (owner.HasActorType(ActorType.Player) && _ownerPlayerCombat != null
+                    && result.DamageApplied && result.FinalDamage > 0f)
                 {
                     // P4: 근접과 동일한 attacker-side 피드백으로 통일(데미지 숫자/히트 VFX/히트스톱/카메라/바이탈오브/킬캠).
                     _ownerPlayerCombat.ShowExternalHitFeedback(result);
-                    _ownerPlayerCombat.ApplyExternalAttackImpact(attackData);
+                    if (!_directImpactApplied)
+                        _directImpactApplied = _ownerPlayerCombat.ApplyExternalAttackImpact(attackData, result);
                     _ownerPlayerCombat.NotifyAttackHit(attackData);
                 }
             }
@@ -206,6 +209,8 @@ namespace UPlayGround
                 Deactivate();
             }
         }
+
+        private bool _directImpactApplied;
 
         protected virtual void OnExpire()
         {

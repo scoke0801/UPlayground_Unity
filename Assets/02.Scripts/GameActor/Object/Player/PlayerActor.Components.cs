@@ -135,6 +135,8 @@ namespace UPlayGround
                 AbilitySystem.Attributes.SetBase(
                     global::UPlayGround.Data.Stat.Attributes.Resource.UltimateEnergy, 0f);
                 Abilities.ClearCharacterCooldowns();
+                AbilitySystem.Attributes.SetBase(
+                    global::UPlayGround.Data.Stat.Attributes.Resource.BladeEnergy, 0f);
             }
             OnHpChanged?.Invoke(_currentHealth, _maxHealth);
             _passiveAbilities?.RefreshForCharacter(data.characterType);
@@ -387,6 +389,29 @@ namespace UPlayGround
         /// <summary>
         /// 지정 캐릭터의 현재 체력 반환. 한 번도 활성화된 적 없으면 최대 체력으로 취급한다.
         /// </summary>
+        public bool RescueAvailable { get; set; }
+        public bool PartyDefeated { get; set; }
+        public float CrisisRemaining { get; set; } = 1f;
+        public float RecoveryProgress { get; set; }
+        public int RecoveryMedicine { get; set; }
+        public int DownCount { get; set; }
+        public Pose? SafeFooting { get; set; }
+
+        public void DefeatParty()
+        {
+            PartyDefeated = true;
+            if (!IsAlive()) return;
+            _currentHealth = 0;
+            OnHpChanged?.Invoke(0, _maxHealth);
+            OnDeath(null);
+        }
+
+        public void SetCompanionHealth(CharacterActorType type, float value)
+        {
+            if (type != _characterActorType && type != CharacterActorType.None)
+                SetStoredAttribute(type, global::UPlayGround.Data.Stat.Attributes.Vital.Health, Mathf.Max(0, value));
+        }
+
         public float GetHealthForCharacter(CharacterActorType type)
         {
             if (type == _characterActorType) return _currentHealth;
@@ -515,7 +540,7 @@ namespace UPlayGround
             GameplayAbilitySO ability = skillSlot
                 == PlayerAbilityResourceView.ElementalImbueSkillSlot
                     ? Svc.Party?.GetElementalImbueAbility(type)
-                    : characterDefinition?.abilitySet?.GetPlayerAbility(
+                    : Svc.Party?.ResolveSkill(type, characterDefinition?.abilitySet,
                         (PlayerSkillSlot)skillSlot);
             if (ability == null)
                 return false;

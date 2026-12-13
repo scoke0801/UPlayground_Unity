@@ -151,8 +151,9 @@ namespace UPlayGround.State
 
         private static bool HasAnySkillInput(PlayerMovementController controller)
         {
-            for (int i = 0; i < PlayerAbilityResourceView.SkillSlotCount; i++)
+            for (int ordinal = 0; ordinal < PlayerAbilityResourceView.SkillSlotCount; ordinal++)
             {
+                int i = (int)UPlayGround.Data.Combat.PlayerSkillLayout.At(ordinal);
                 if (controller.HasSkillInput(i)) return true;
             }
             return false;
@@ -165,8 +166,9 @@ namespace UPlayGround.State
         private static bool HasUsableSkillInput(PlayerMovementController controller, PlayerActor playerActor)
         {
             var gauge = playerActor != null ? playerActor.SkillGauge : null;
-            for (int i = 0; i < PlayerAbilityResourceView.SkillSlotCount; i++)
+            for (int ordinal = 0; ordinal < PlayerAbilityResourceView.SkillSlotCount; ordinal++)
             {
+                int i = (int)UPlayGround.Data.Combat.PlayerSkillLayout.At(ordinal);
                 if (!controller.HasSkillInput(i)) continue;
                 if (gauge != null && !gauge.CanUseSkill(i)) continue;
                 return true;

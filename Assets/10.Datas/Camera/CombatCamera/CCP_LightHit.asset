@@ -19,8 +19,7 @@ MonoBehaviour:
   requireVictimMonsterGrade: 0
   victimMonsterGrade: 0
   triggerChance: 1
-  effects:
-  - {fileID: 11400000, guid: 72db36649ac5de547b192688a1915170, type: 2}
+  effects: []
   shakeKey: 5
   usePunch: 1
   punchStrength: 0.08
@@ -28,7 +27,7 @@ MonoBehaviour:
   useSnapshotSequence: 0
   snapshotProfile: {fileID: 0}
   lockInput: 0
-  enableSoftTargetAssist: 1
+  enableSoftTargetAssist: 0
   softTargetYawStrength: 0.25
   softTargetMaxAngle: 60
   softTargetYawDuration: 0.12

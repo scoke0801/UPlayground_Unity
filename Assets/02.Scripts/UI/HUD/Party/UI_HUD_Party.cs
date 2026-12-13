@@ -17,6 +17,50 @@ namespace UPlayGround.UI
         private PlayerActor _subscribedPlayer;
         private bool _isSubscribedToPartyEvents;
         private bool _hasSwapCooldownVisible;
+        private TMPro.TextMeshProUGUI _rescue;
+        private int _lastCrisis = -1, _lastRecovery = -1, _lastMode = -1, _lastMedicine = -1;
+
+        private void UpdateRecovery()
+        {
+            var player = UISvc.Party?.ActiveCharacter;
+            bool show = player != null && player.DownCount > 0 && !player.PartyDefeated;
+            if (!show)
+            {
+                if (_rescue != null && _rescue.gameObject.activeSelf) _rescue.gameObject.SetActive(false);
+                return;
+            }
+            if (_rescue == null)
+            {
+                var label = new GameObject("Recovery", typeof(RectTransform), typeof(UnityEngine.UI.LayoutElement),
+                    typeof(TMPro.TextMeshProUGUI));
+                label.transform.SetParent(transform, false);
+                label.GetComponent<UnityEngine.UI.LayoutElement>().ignoreLayout = true;
+                _rescue = label.GetComponent<TMPro.TextMeshProUGUI>();
+                var template = GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+                if (template != null) _rescue.font = template.font;
+                _rescue.fontSize = 23;
+                _rescue.alignment = TMPro.TextAlignmentOptions.TopRight;
+                _rescue.raycastTarget = false;
+                var rect = _rescue.rectTransform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
+                rect.sizeDelta = new Vector2(540, 100);
+                rect.anchoredPosition = new Vector2(-230, 0);
+            }
+            int crisis = Mathf.CeilToInt(player.CrisisRemaining * 100);
+            int recovery = Mathf.FloorToInt(player.RecoveryProgress * 100);
+            int mode = !player.IsAlive() ? 2 : player.RescueAvailable ? 1 : 0;
+            if (_rescue.gameObject.activeSelf && crisis == _lastCrisis && recovery == _lastRecovery &&
+                mode == _lastMode && player.RecoveryMedicine == _lastMedicine) return;
+            _rescue.gameObject.SetActive(true);
+            _lastMode = mode;
+            _lastCrisis = crisis;
+            _lastRecovery = recovery;
+            _lastMedicine = player.RecoveryMedicine;
+            string hint = mode == 0 ? "쓰러진 동료에게 다가가기" :
+                mode == 1 ? "상호작용 길게 눌러 구조" : "상호작용 길게 눌러 일어나기";
+            if (mode == 2 && _lastMedicine > 0) hint += "  ·  강공격으로 소생약 사용";
+            _rescue.text = $"<color=#FFC682>위기 {crisis}%</color>   회복 {recovery}%\n{hint}";
+        }
 
         protected override void OnShow()
         {
@@ -77,6 +121,11 @@ namespace UPlayGround.UI
             if (pm == null) return;
 
             var battleOrder = pm.BattleOrder;
+            while (_entries.Count > 0 && _entries.Count < battleOrder.Count)
+            {
+                var original = _entries[0];
+                _entries.Add(Instantiate(original, original.transform.parent));
+            }
             var memberData  = pm.PartyMemberDataSO;
 
             for (int i = 0; i < _entries.Count; i++)
@@ -95,6 +144,7 @@ namespace UPlayGround.UI
         protected override void Update()
         {
             base.Update();
+            if (IsVisible) UpdateRecovery();
 
             if (IsVisible && (_hasSwapCooldownVisible || UISvc.Party?.IsSwapOnCooldown == true))
                 RefreshSwapCooldown();

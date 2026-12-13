@@ -15,10 +15,16 @@ MonoBehaviour:
   attackInfo:
     motionKey:
       value: Katana.Heavy.05
+    isMotionContentPending: 0
     baseInfo:
       attackType: 0
       hitPhases:
-      - receivesImbuedHeat: 1
+      - impactRole: 4
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 1
         damage: 91
         poiseDamage: 27
@@ -41,6 +47,7 @@ MonoBehaviour:
           _tagName: 
         guaranteedReaction: 0
         reactionProfile:
+          motionResponse: {fileID: 0}
           useAutoReaction: 1
           hasAutoReactionGenerated: 1
           analysis:
@@ -58,6 +65,7 @@ MonoBehaviour:
           autoData:
             impactTime: 0.51911277
             hitStopDuration: 0.105
+            hasExplicitHitStop: 0
             hitStopScale: 0.03
             cameraShakeAmplitude: 0.73133004
             cameraShakeDuration: 0.13068333
@@ -99,6 +107,11 @@ MonoBehaviour:
     useMotionEventTelegraph: 0
     telegraphAnchorType: 0
     useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
     useDangerRing: 0
     dangerRingDuration: 0
     dangerRingPrefabKey: 
@@ -133,6 +146,7 @@ MonoBehaviour:
   m_Name: GA_PlayerKatanaAttackData_Heavy_05
   m_EditorClassIdentifier: 
   abilityId: Player.Katana.Heavy.05
+  executionMode: 0
   editorMemo: 
   presentation:
     displayName: PlayerKatanaAttackData Heavy_05
@@ -189,6 +203,7 @@ MonoBehaviour:
   cooldown:
     durationSeconds: 0
     cooldownGroupId: 
+    scope: 0
     maxCharges: 1
     globalLockSeconds: 0
   concurrency: 2
@@ -196,6 +211,7 @@ MonoBehaviour:
   variants:
   - variantId: Default
     priority: 0
+    damagePerBladeEnergy: 0
     condition:
       groundCondition: 0
       minResource: 0

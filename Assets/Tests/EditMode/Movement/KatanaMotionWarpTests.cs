@@ -271,7 +271,10 @@ namespace UPlayGround.Movement.Tests
                 var key = new MotionKey($"Katana.{attack}");
                 var motion = owner.GetAbilityMotionAsset(key);
                 string path = $"Assets/10.Datas/Ability/Player/Raon/Motion_Raon_{attack.Replace('.', '_')}_Flow.asset";
-                Assert.That(AssetDatabase.GetAssetPath(motion), Is.EqualTo(path));
+                // 3타의 전용 창은 라온 원본에서 클립과 판정은 보존하고 연결 시각만 앞당긴다.
+                Assert.That(AssetDatabase.GetAssetPath(owner.fallbackMotionSet.GetAbilityMotionAsset(key)), Is.EqualTo(path));
+                string expected = attack == "Light.02" ? Root + "UltimateRedesign/Bindings/Raon_Katana_Light_02.asset" : path;
+                Assert.That(AssetDatabase.GetAssetPath(motion), Is.EqualTo(expected));
                 Assert.That(motion, Is.Not.SameAs(shared.GetAbilityMotionAsset(key)));
                 Assert.That(motion.motionSet.motions.SelectMany(value => value.events).OfType<BeginCollisionEvent>(),
                     Is.Not.Empty, key.ToString());

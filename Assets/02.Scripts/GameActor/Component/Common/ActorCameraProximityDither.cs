@@ -359,7 +359,7 @@ namespace UPlayGround.Components
             return signedDistance <= -_insideHideDistance;
         }
 
-        private static float GetCapsuleSignedDistance(
+        internal static float GetCapsuleSignedDistance(
             CapsuleCollider capsule,
             Vector3 worldPosition)
         {

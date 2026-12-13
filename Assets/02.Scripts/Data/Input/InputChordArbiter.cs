@@ -91,12 +91,14 @@ namespace UPlayGround.InputDefine
             public readonly ActionKey Owner;
             public readonly string ModifierPath;
             public readonly string TriggerPath;
+            public readonly bool ModifierFirst;
 
-            public ChordEntry(ActionKey owner, string modifierPath, string triggerPath)
+            public ChordEntry(ActionKey owner, string modifierPath, string triggerPath, bool modifierFirst)
             {
                 Owner = owner;
                 ModifierPath = modifierPath;
                 TriggerPath = triggerPath;
+                ModifierFirst = modifierFirst;
             }
         }
 
@@ -143,7 +145,8 @@ namespace UPlayGround.InputDefine
             string mapName,
             string actionName,
             string modifierPath,
-            string triggerPath)
+            string triggerPath,
+            bool modifierFirst = false)
         {
             string modifier = NormalizePath(modifierPath);
             string trigger = NormalizePath(triggerPath);
@@ -161,7 +164,7 @@ namespace UPlayGround.InputDefine
                 }
             }
 
-            _chords.Add(new ChordEntry(owner, modifier, trigger));
+            _chords.Add(new ChordEntry(owner, modifier, trigger, modifierFirst));
         }
 
         public bool IsChordAction(string mapName, string actionName)
@@ -198,7 +201,8 @@ namespace UPlayGround.InputDefine
             var evt = new InputArbiterEvent<TContext>(mapName, actionName, phase, time, context);
 
             // 조합 액션 본인은 지연시키지 않는다. 성립 시점에 구성 단일 액션을 정리한다.
-            if (IsChordAction(mapName, actionName))
+            // 같은 액션도 장치에 따라 단일 키와 조합을 모두 가질 수 있다(키보드 Q와 패드 LB+RB).
+            if (IsChordParticipantPath(key, path))
             {
                 if (phase != InputArbiterPhase.Canceled)
                     ResolveChordWin(key, time, context, dispatch);
@@ -409,7 +413,8 @@ namespace UPlayGround.InputDefine
                 if (!string.Equals(chord.Owner.Map, key.Map, StringComparison.Ordinal))
                     continue;
 
-                if (chord.ModifierPath == controlPath || chord.TriggerPath == controlPath)
+                // 먼저 전환키를 눌러야 하는 기술 때문에 기본 공격과 이동을 지연하지 않는다.
+                if (chord.ModifierPath == controlPath || (!chord.ModifierFirst && chord.TriggerPath == controlPath))
                     return true;
             }
 

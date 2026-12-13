@@ -47,6 +47,25 @@ namespace UPlayGround.Components
         public CharacterActorType OwnerType { get; private set; }
         public float Elapsed => _elapsed;
 
+        public static bool TryGetActivePose(CharacterActorType type, out Pose pose)
+        {
+            foreach (var runner in ActiveRunners)
+            {
+                if (runner == null || runner.OwnerType != type) continue;
+                pose = new Pose(runner.transform.position, runner.transform.rotation);
+                return true;
+            }
+            pose = default;
+            return false;
+        }
+
+        public static bool IsFinishingAttack(CharacterActorType type)
+        {
+            for (int i = 0; i < ActiveRunners.Count; i++)
+                if (ActiveRunners[i] != null && ActiveRunners[i].OwnerType == type) return true;
+            return false;
+        }
+
         public static void CancelRunnersForCharacter(CharacterActorType characterType)
         {
             if (characterType == CharacterActorType.None)

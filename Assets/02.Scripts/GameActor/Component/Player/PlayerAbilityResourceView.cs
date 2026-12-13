@@ -17,7 +17,7 @@ namespace UPlayGround.Components
     /// </summary>
     public class PlayerAbilityResourceView : PlayerActorComponent
     {
-        public const int SkillSlotCount = 3;
+        public const int SkillSlotCount = PlayerSkillLayout.Count;
         public const int AbilitySkillSlot = (int)PlayerSkillSlot.Ability;
         public const int UltimateSkillSlot = (int)PlayerSkillSlot.Ultimate;
         public const int ElementalImbueSkillSlot = (int)PlayerSkillSlot.ElementalImbue;

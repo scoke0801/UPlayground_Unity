@@ -31,8 +31,8 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-11-29T13:54:06.7462137Z
-      fingerprint: 28b10f872d4824f86ae5fe6eadeabe1c
+      generatedUtc: 2026-12-12T17:06:53.4681833Z
+      fingerprint: be24fc04a0cab66ba57a2d8d8787f064
       motionKey: Katana.Light.00
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
       avatar: '{"path":"Assets/ExternalAssets/Character/ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx","guid":"2a0f901f7adbbb64d9fc1f6e96f76d32","localFileId":"9000000","dependencyHash":"4e69c083dfa96c035769ce0ad1dd18c4"}'
@@ -56,17 +56,17 @@ MonoBehaviour:
         path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 72fe0b5af27020321115ae3756902ec0
+        dependencyHash: b17cf5b228be09eee24db26ac86fe650
       ability:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_00.asset
         guid: 25b0ae527b0176748958ed66dce05f92
         localFileId: 11400000
-        dependencyHash: b07ee13237c95831c6ee772bf036ffad
+        dependencyHash: 87172271e381ff07da134b198918699c
       payload:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_00.asset
         guid: 25b0ae527b0176748958ed66dce05f92
         localFileId: -1281005065954969330
-        dependencyHash: b07ee13237c95831c6ee772bf036ffad
+        dependencyHash: 87172271e381ff07da134b198918699c
       clips:
       - source:
           path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_01.anim
@@ -2872,7 +2872,7 @@ MonoBehaviour:
       - path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 72fe0b5af27020321115ae3756902ec0
+        dependencyHash: b17cf5b228be09eee24db26ac86fe650
       - path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Light_00_Flow.asset
         guid: f288f936a9a685c458638da562fd4a5d
         localFileId: 11400000
@@ -2880,11 +2880,11 @@ MonoBehaviour:
       - path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_00.asset
         guid: 25b0ae527b0176748958ed66dce05f92
         localFileId: 11400000
-        dependencyHash: b07ee13237c95831c6ee772bf036ffad
+        dependencyHash: 87172271e381ff07da134b198918699c
       - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         guid: e65aab2f7ae971b498d33356b5a7911f
         localFileId: 11400000
-        dependencyHash: c7c7fc9ac7db0ce5b36a7be5e61cdf94
+        dependencyHash: 3fdedfb18fe6718d60005de357a2ac2f
       - path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_01.anim
         guid: 07f2cc325eb09f843a51e6d2774bb452
         localFileId: 7400000
@@ -6366,8 +6366,8 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-11-29T13:54:07.0423810Z
-      fingerprint: 414f7696b804455ad0c8fe2fe5731d1a
+      generatedUtc: 2026-12-12T17:06:53.7207178Z
+      fingerprint: 1b19bb749d5b18462a29e48962c6dcb9
       motionKey: Katana.Light.01
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
       avatar: '{"path":"Assets/ExternalAssets/Character/ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx","guid":"2a0f901f7adbbb64d9fc1f6e96f76d32","localFileId":"9000000","dependencyHash":"4e69c083dfa96c035769ce0ad1dd18c4"}'
@@ -6391,17 +6391,17 @@ MonoBehaviour:
         path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 72fe0b5af27020321115ae3756902ec0
+        dependencyHash: b17cf5b228be09eee24db26ac86fe650
       ability:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_01.asset
         guid: 31ea1e739eb089940bfc5ef0d73d450e
         localFileId: 11400000
-        dependencyHash: 8ab3d9c9f207e556c5d8a324283cc299
+        dependencyHash: 0cbd21b5739f76248b40ae02dff083ea
       payload:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_01.asset
         guid: 31ea1e739eb089940bfc5ef0d73d450e
         localFileId: 3497163116498125533
-        dependencyHash: 8ab3d9c9f207e556c5d8a324283cc299
+        dependencyHash: 0cbd21b5739f76248b40ae02dff083ea
       clips:
       - source:
           path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_02.anim
@@ -9598,7 +9598,7 @@ MonoBehaviour:
       - path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 72fe0b5af27020321115ae3756902ec0
+        dependencyHash: b17cf5b228be09eee24db26ac86fe650
       - path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Light_01_Flow.asset
         guid: 2b3a2e8b88446244c9fd6064adeabed5
         localFileId: 11400000
@@ -9606,11 +9606,11 @@ MonoBehaviour:
       - path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_01.asset
         guid: 31ea1e739eb089940bfc5ef0d73d450e
         localFileId: 11400000
-        dependencyHash: 8ab3d9c9f207e556c5d8a324283cc299
+        dependencyHash: 0cbd21b5739f76248b40ae02dff083ea
       - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         guid: e65aab2f7ae971b498d33356b5a7911f
         localFileId: 11400000
-        dependencyHash: c7c7fc9ac7db0ce5b36a7be5e61cdf94
+        dependencyHash: 3fdedfb18fe6718d60005de357a2ac2f
       - path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_02.anim
         guid: a6582065adb856846a679203d38e4ba7
         localFileId: 7400000
@@ -13553,8 +13553,8 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-11-29T13:54:07.3866448Z
-      fingerprint: 3294beadc3bcbd696f4b69a45fd011d7
+      generatedUtc: 2026-12-12T17:06:53.8625382Z
+      fingerprint: 6a59e4562419e8c8f04a6e0b97f7c422
       motionKey: Katana.Light.02
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
       avatar: '{"path":"Assets/ExternalAssets/Character/ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx","guid":"2a0f901f7adbbb64d9fc1f6e96f76d32","localFileId":"9000000","dependencyHash":"4e69c083dfa96c035769ce0ad1dd18c4"}'
@@ -13570,25 +13570,25 @@ MonoBehaviour:
         \uC774\uBCA4\uD2B8 \uC2E4\uD589\uAE30 \uC5C6\uC74C; \uD074\uB9BD \uACBD\uACC4
         \uD06C\uB85C\uC2A4\uD398\uC774\uB4DC \uC81C\uC678"
       motionSet:
-        path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Light_02_Flow.asset
-        guid: 16cd3105f0eb77945a909c7dc4988e17
+        path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_Katana_Light_02.asset
+        guid: 13fb9c698b3f50a4d82b987375d97df7
         localFileId: 11400000
-        dependencyHash: 564c286e0347f4edf550070585cb2852
+        dependencyHash: 2f158fe13122c0466e77e499c821f83c
       prefab:
         path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 72fe0b5af27020321115ae3756902ec0
+        dependencyHash: b17cf5b228be09eee24db26ac86fe650
       ability:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_02.asset
         guid: f2e5954375cf6494b98c06d088e48d69
         localFileId: 11400000
-        dependencyHash: 7cc82c8f42fb67ce587bece003e1c1bc
+        dependencyHash: 4145521f524eb2a7d41b8b4ef0e2a5c6
       payload:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_02.asset
         guid: f2e5954375cf6494b98c06d088e48d69
         localFileId: 4347803186010451997
-        dependencyHash: 7cc82c8f42fb67ce587bece003e1c1bc
+        dependencyHash: 4145521f524eb2a7d41b8b4ef0e2a5c6
       clips:
       - source:
           path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_03.anim
@@ -16555,27 +16555,26 @@ MonoBehaviour:
       - path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 72fe0b5af27020321115ae3756902ec0
-      - path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Light_02_Flow.asset
-        guid: 16cd3105f0eb77945a909c7dc4988e17
+        dependencyHash: b17cf5b228be09eee24db26ac86fe650
+      - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_Katana_Light_02.asset
+        guid: 13fb9c698b3f50a4d82b987375d97df7
         localFileId: 11400000
-        dependencyHash: 564c286e0347f4edf550070585cb2852
+        dependencyHash: 2f158fe13122c0466e77e499c821f83c
       - path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Light_02.asset
         guid: f2e5954375cf6494b98c06d088e48d69
         localFileId: 11400000
-        dependencyHash: 7cc82c8f42fb67ce587bece003e1c1bc
+        dependencyHash: 4145521f524eb2a7d41b8b4ef0e2a5c6
       - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         guid: e65aab2f7ae971b498d33356b5a7911f
         localFileId: 11400000
-        dependencyHash: c7c7fc9ac7db0ce5b36a7be5e61cdf94
+        dependencyHash: 3fdedfb18fe6718d60005de357a2ac2f
       - path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_03.anim
         guid: 4bc12ba15bb0acd4481811ecd8b42801
         localFileId: 7400000
         dependencyHash: 308f8164eee98e37d3ad17068cabab2e
       sharedUsages:
-      - 'Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bokusei_KatanaAnimationSet.asset
+      - 'Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         :: Katana.Light.02'
-      - 'Assets/10.Datas/Actor/Footsteps/Motions/Set_Katana.asset :: Katana.Light.02'
       limitations:
       - "\uC6D0\uBCF8 \uD074\uB9BD\uB3C4 \uC774 \uBAA8\uB378 Avatar\uB85C \uB9AC\uD0C0\uAE30\uD305\uD55C
         \uC804\uCCB4 \uAD6C\uAC04 1\uBC30\uC18D \uACB0\uACFC\uC774\uBA70 DCC \uC6D0\uBCF8
@@ -16676,7 +16675,7 @@ MonoBehaviour:
         actions: 
         source: UPlayGround.Data.Event.ComboWindowEvent
         direction: "\uBBF8\uBD84\uB958"
-        start: 0.75
+        start: 0.225
         end: 1.0124998
         gapFromPrevious: 0
         hitPhaseIndex: -1
@@ -16698,24 +16697,11 @@ MonoBehaviour:
         boundsMin: {x: 0, y: 0, z: 0}
         boundsMax: {x: 0, y: 0, z: 0}
       - kind: Cancel
-        label: Dodge, Jump, Dash, Guard, Skill, Move
-        actions: Dodge, Jump, Dash, Guard, Skill, Move
-        source: "\uCF5C\uB9AC\uC804 OFF \uD3F4\uBC31 + \uC0C1\uD0DC \uAC8C\uC774\uD2B8"
-        direction: "\uBBF8\uBD84\uB958"
-        start: 0.24310972
-        end: 0.75
-        gapFromPrevious: 0
-        hitPhaseIndex: -1
-        groups: []
-        hasBounds: 0
-        boundsMin: {x: 0, y: 0, z: 0}
-        boundsMax: {x: 0, y: 0, z: 0}
-      - kind: Cancel
         label: Dodge, Jump, Dash, Guard, Skill
         actions: Dodge, Jump, Dash, Guard, Skill
         source: "\uCF5C\uB9AC\uC804 OFF \uD3F4\uBC31 + \uC0C1\uD0DC \uAC8C\uC774\uD2B8"
         direction: "\uBBF8\uBD84\uB958"
-        start: 0.75
+        start: 0.24310972
         end: 1.0124998
         gapFromPrevious: 0
         hitPhaseIndex: -1
@@ -20000,7 +19986,74 @@ MonoBehaviour:
           position: {x: -0.008264612, y: 0.13190489, z: -0.11727014}
           velocity: {x: -2.6166365, y: 1.1743866, z: 9.192993}
           rotation: {x: -0.3397005, y: -0.2319055, z: -0.84569675, w: 0.34003052}
-      - label: ' Hit:Collision:End Cancel:Dodge, Jump, Dash, Guard, Skill, Move:Start'
+      - label: ' Combo:ComboWindow:Start'
+        time: 0.225
+        joints:
+        - bone: Hips
+          position: {x: 0.0010310262, y: 0.7337515, z: 0.005116403}
+          velocity: {x: -0.14440937, y: -0.43885273, z: 0.05043273}
+          rotation: {x: 0.042899724, y: 0.6256687, z: 0.065562725, w: -0.77614415}
+        - bone: Spine
+          position: {x: 0.009597391, y: 0.7881808, z: 0.0059677362}
+          velocity: {x: -0.016285494, y: -0.45849368, z: 0.17514484}
+          rotation: {x: -0.15456553, y: 0.70662946, z: 0.0072182366, w: -0.690458}
+        - bone: Chest
+          position: {x: -0.0047871843, y: 0.85387623, z: 0.021399021}
+          velocity: {x: -0.26254827, y: -0.4732208, z: 0.030384094}
+          rotation: {x: -0.32221708, y: 0.71339995, z: 0.020115858, w: -0.6219583}
+        - bone: Head
+          position: {x: -0.1866893, y: 1.0426977, z: 0.17135227}
+          velocity: {x: -4.365884, y: -1.2585652, z: -3.1983263}
+          rotation: {x: -0.38889477, y: 0.5830543, z: -0.17144059, w: -0.6923995}
+        - bone: LeftUpperArm
+          position: {x: -0.118569, y: 1.0397434, z: 0.020133257}
+          velocity: {x: 0.09753147, y: -0.14154924, z: -1.9221157}
+          rotation: {x: 0.2498701, y: 0.2924612, z: -0.88513726, w: -0.26184684}
+        - bone: LeftLowerArm
+          position: {x: -0.18840803, y: 0.8875154, z: -0.12258577}
+          velocity: {x: 7.620726, y: 1.0495672, z: -10.944282}
+          rotation: {x: 0.26073733, y: -0.31338835, z: -0.8363199, w: -0.36656928}
+        - bone: LeftHand
+          position: {x: -0.33524823, y: 0.7863846, z: -0.059613466}
+          velocity: {x: 4.482097, y: 1.1384093, z: -15.865539}
+          rotation: {x: 0.5520856, y: 0.013742537, z: -0.77207536, w: -0.31450334}
+        - bone: RightUpperArm
+          position: {x: -0.15015975, y: 0.92075527, z: 0.20407158}
+          velocity: {x: -5.675809, y: -1.6159645, z: -3.035112}
+          rotation: {x: 0.34199187, y: 0.29058862, z: -0.34481955, w: 0.82443905}
+        - bone: RightLowerArm
+          position: {x: -0.31900424, y: 0.8045102, z: 0.124085486}
+          velocity: {x: -3.2453794, y: -2.0906014, z: -13.499571}
+          rotation: {x: 0.601037, y: 0.6786044, z: -0.064630866, w: 0.41722175}
+        - bone: RightHand
+          position: {x: -0.48344898, y: 0.75361574, z: 0.045836926}
+          velocity: {x: -1.2073672, y: -1.8229598, z: -22.39897}
+          rotation: {x: 0.5532444, y: 0.78195965, z: 0.26296157, w: 0.11537667}
+        - bone: LeftUpperLeg
+          position: {x: -0.016088225, y: 0.70710176, z: -0.05378449}
+          velocity: {x: 0.82224804, y: -0.40776053, z: -0.3204921}
+          rotation: {x: 0.6299956, y: -0.09446182, z: -0.6831147, w: -0.35712302}
+        - bone: LeftLowerLeg
+          position: {x: -0.24265109, y: 0.4356889, z: -0.17357942}
+          velocity: {x: 1.4431711, y: 0.4750447, z: -4.008587}
+          rotation: {x: 0.6434857, y: 0.19571228, z: -0.73833364, w: -0.049863014}
+        - bone: LeftFoot
+          position: {x: -0.16715439, y: 0.046686325, z: -0.3231684}
+          velocity: {x: -2.792717, y: 0.10771002, z: -5.782351}
+          rotation: {x: 0.37958822, y: -0.4302657, z: -0.67997414, w: -0.45652995}
+        - bone: RightUpperLeg
+          position: {x: 0.00885614, y: 0.7013477, z: 0.06309366}
+          velocity: {x: -1.250076, y: -0.44863743, z: 0.28604534}
+          rotation: {x: 0.4174952, y: -0.43077, z: -0.79556215, w: 0.084946275}
+        - bone: RightLowerLeg
+          position: {x: -0.074958414, y: 0.47198185, z: 0.3454278}
+          velocity: {x: -2.4231663, y: -2.8725376, z: -1.8566126}
+          rotation: {x: 0.39919978, y: -0.05193164, z: -0.88993007, w: 0.21439949}
+        - bone: RightFoot
+          position: {x: 0.069109574, y: 0.089649595, z: 0.45708036}
+          velocity: {x: 1.3076228, y: -2.60849, z: -4.8989487}
+          rotation: {x: 0.42274112, y: -0.5719069, z: -0.6751168, w: -0.19603519}
+      - label: ' Hit:Collision:End Cancel:Dodge, Jump, Dash, Guard, Skill:Start'
         time: 0.24310972
         joints:
         - bone: Hips
@@ -20067,74 +20120,6 @@ MonoBehaviour:
           position: {x: 0.082681336, y: 0.07302341, z: 0.37085825}
           velocity: {x: 0.025655191, y: -0.0012804362, z: -2.6492639}
           rotation: {x: 0.4231439, y: -0.5611098, z: -0.66121423, w: -0.2624897}
-      - label: ' Combo:ComboWindow:Start Cancel:Dodge, Jump, Dash, Guard, Skill,
-          Move:End Cancel:Dodge, Jump, Dash, Guard, Skill:Start'
-        time: 0.75
-        joints:
-        - bone: Hips
-          position: {x: 0.008035973, y: 0.75788, z: -0.007823765}
-          velocity: {x: -0.058178958, y: 0.40044346, z: -0.160947}
-          rotation: {x: 0.049628794, y: 0.24007726, z: 0.017645605, w: -0.9693238}
-        - bone: Spine
-          position: {x: 0.011234187, y: 0.8126801, z: -0.012658656}
-          velocity: {x: -0.114921145, y: 0.40173808, z: -0.18711823}
-          rotation: {x: -0.07214017, y: 0.26799497, z: 0.02235503, w: -0.96045566}
-        - bone: Chest
-          position: {x: 0.011529185, y: 0.88089246, z: -0.0022702813}
-          velocity: {x: -0.04511033, y: 0.41799584, z: -0.2895787}
-          rotation: {x: -0.16005576, y: 0.286017, z: 0.0644754, w: -0.94256026}
-        - bone: Head
-          position: {x: 0.011376321, y: 1.1467118, z: 0.14163071}
-          velocity: {x: 1.1227899, y: 0.9272298, z: -1.1688577}
-          rotation: {x: -0.20105118, y: 0.1794194, z: -0.023134394, w: -0.96273184}
-        - bone: LeftUpperArm
-          position: {x: -0.083909266, y: 1.0701017, z: 0.036174953}
-          velocity: {x: 0.040431656, y: 0.34738573, z: 0.16944425}
-          rotation: {x: -0.1206963, y: 0.12884039, z: -0.9559402, w: -0.23454541}
-        - bone: LeftLowerArm
-          position: {x: -0.18942574, y: 0.8815725, z: -0.0055696964}
-          velocity: {x: -0.04321758, y: -0.19042987, z: 2.3190043}
-          rotation: {x: 0.045840956, y: -0.33396965, z: -0.93275446, w: -0.12779965}
-        - bone: LeftHand
-          position: {x: -0.24029675, y: 0.74083984, z: 0.11002213}
-          velocity: {x: 1.28793, y: -0.30211717, z: 2.8430727}
-          rotation: {x: 0.21461779, y: -0.4805518, z: -0.8495818, w: -0.0349356}
-        - bone: RightUpperArm
-          position: {x: 0.08254236, y: 1.0142598, z: 0.167687}
-          velocity: {x: 1.640471, y: 0.9737215, z: -1.4719548}
-          rotation: {x: 0.09393307, y: 0.6486105, z: -0.3012869, w: 0.6926094}
-        - bone: RightLowerArm
-          position: {x: -0.036105078, y: 0.83804774, z: 0.22505635}
-          velocity: {x: 2.6935444, y: 0.7285745, z: 0.25430226}
-          rotation: {x: 0.48583224, y: 0.6129571, z: -0.48169002, w: 0.39525425}
-        - bone: RightHand
-          position: {x: -0.22072692, y: 0.8259677, z: 0.26409477}
-          velocity: {x: 2.9610722, y: 0.92127174, z: 1.869008}
-          rotation: {x: 0.3472574, y: 0.7859469, z: -0.5066692, w: 0.070616335}
-        - bone: LeftUpperLeg
-          position: {x: -0.046589922, y: 0.72877306, z: -0.03314954}
-          velocity: {x: -0.2763961, y: 0.3848151, z: 0.28683212}
-          rotation: {x: 0.29118034, y: -0.3252777, z: -0.884322, w: -0.16547908}
-        - bone: LeftLowerLeg
-          position: {x: -0.22655459, y: 0.4549182, z: 0.14563161}
-          velocity: {x: 1.7003791, y: 1.459631, z: 4.443831}
-          rotation: {x: 0.3323133, y: 0.28921896, z: -0.8922718, w: 0.09885026}
-        - bone: LeftFoot
-          position: {x: -0.070421234, y: 0.11049861, z: -0.04514867}
-          velocity: {x: 0.94365746, y: 0.6023684, z: 5.3265934}
-          rotation: {x: 0.22954592, y: -0.38381436, z: -0.860888, w: -0.24262623}
-        - bone: RightUpperLeg
-          position: {x: 0.059191942, y: 0.7275311, z: 0.022747695}
-          velocity: {x: 0.22160074, y: 0.41466275, z: -0.5803233}
-          rotation: {x: 0.04496743, y: -0.32840753, z: -0.94345635, w: 0.004107574}
-        - bone: RightLowerLeg
-          position: {x: 0.05105991, y: 0.43477258, z: 0.25420517}
-          velocity: {x: 1.8180432, y: -0.14967814, z: -1.1799442}
-          rotation: {x: -0.19617823, y: 0.29502183, z: -0.9338897, w: -0.0482366}
-        - bone: RightFoot
-          position: {x: -0.03612873, y: 0.086918235, z: 0.028826773}
-          velocity: {x: -0.4857208, y: -0.0556541, z: -0.5397039}
-          rotation: {x: -0.32212424, y: -0.5277094, z: -0.7528666, w: 0.22572301}
       - label: ' Combo:ComboWindow:End Cancel:Dodge, Jump, Dash, Guard, Skill:End
           Cancel:Dodge, Jump, Dash, Guard, Skill, Move:Start'
         time: 1.0124998
@@ -20357,8 +20342,8 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-11-29T13:54:07.5409797Z
-      fingerprint: f7cdc170bafcab36267fe68ba25cf680
+      generatedUtc: 2026-12-12T17:06:54.0003310Z
+      fingerprint: 9ae9fc1b29b27d98997585beb1173456
       motionKey: Katana.Heavy.00
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
       avatar: '{"path":"Assets/ExternalAssets/Character/ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx","guid":"2a0f901f7adbbb64d9fc1f6e96f76d32","localFileId":"9000000","dependencyHash":"4e69c083dfa96c035769ce0ad1dd18c4"}'
@@ -20382,17 +20367,17 @@ MonoBehaviour:
         path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 72fe0b5af27020321115ae3756902ec0
+        dependencyHash: b17cf5b228be09eee24db26ac86fe650
       ability:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Heavy_00.asset
         guid: b657ba6c0e911d44aa9cd0260f2ffad6
         localFileId: 11400000
-        dependencyHash: f97ee54e65a58a23a766268d56a59731
+        dependencyHash: 8fec20e8943e93526fd8d2041ef38584
       payload:
         path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Heavy_00.asset
         guid: b657ba6c0e911d44aa9cd0260f2ffad6
         localFileId: 2687444531629369808
-        dependencyHash: f97ee54e65a58a23a766268d56a59731
+        dependencyHash: 8fec20e8943e93526fd8d2041ef38584
       clips:
       - source:
           path: Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Katana/FBX_Animation/Root_Motion/Frank_RPG_Katana_S2_Attack01.FBX
@@ -24118,7 +24103,7 @@ MonoBehaviour:
       - path: Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
         guid: ed69774ac2dd1d646ae9d1ee0c574e13
         localFileId: 5092416742829908213
-        dependencyHash: 72fe0b5af27020321115ae3756902ec0
+        dependencyHash: b17cf5b228be09eee24db26ac86fe650
       - path: Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Heavy_00_Flow.asset
         guid: 6427cba828433414b8f5352be2e5f45a
         localFileId: 11400000
@@ -24126,11 +24111,11 @@ MonoBehaviour:
       - path: Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Heavy_00.asset
         guid: b657ba6c0e911d44aa9cd0260f2ffad6
         localFileId: 11400000
-        dependencyHash: f97ee54e65a58a23a766268d56a59731
+        dependencyHash: 8fec20e8943e93526fd8d2041ef38584
       - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         guid: e65aab2f7ae971b498d33356b5a7911f
         localFileId: 11400000
-        dependencyHash: c7c7fc9ac7db0ce5b36a7be5e61cdf94
+        dependencyHash: 3fdedfb18fe6718d60005de357a2ac2f
       - path: Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Katana/FBX_Animation/Root_Motion/Frank_RPG_Katana_S2_Attack01.FBX
         guid: 1178df9bdaf56c248a6b08ba49ae2806
         localFileId: 100022

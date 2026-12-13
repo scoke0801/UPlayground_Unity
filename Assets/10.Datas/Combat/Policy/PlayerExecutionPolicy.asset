@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec172a13026f4964cb820f7217304c30, type: 3}
+  m_Name: PlayerExecutionPolicy
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.PlayerExecutionPolicySO
+  searchRange: 2
+  searchAngle: 90
+  normalHealthRate: 0.3
+  eliteHealthRate: 0.2
+  requireBreak: 1
+  perfectGuardBreakDamage: 18
+  light:
+    duration: 0.055
+    minDuration: 0
+    maxDuration: 0
+    skipCamera: 0
+    lowMotor: 0
+    highMotor: 0
+    hapticDuration: 0
+    timeScale: 0.03
+    pulse: 0.02
+    punch: 0.08
+    punchDuration: 0.12
+    shake: 5
+    sound: Combat_Hit_Light
+  heavy:
+    duration: 0.1
+    minDuration: 0
+    maxDuration: 0
+    skipCamera: 0
+    lowMotor: 0
+    highMotor: 0
+    hapticDuration: 0
+    timeScale: 0.015
+    pulse: 0.035
+    punch: 0.18
+    punchDuration: 0.18
+    shake: 3
+    sound: Combat_Hit_Heavy
+  decisive:
+    duration: 0.15
+    minDuration: 0
+    maxDuration: 0
+    skipCamera: 0
+    lowMotor: 0
+    highMotor: 0
+    hapticDuration: 0
+    timeScale: 0.01
+    pulse: 0.05
+    punch: 0.26
+    punchDuration: 0.2
+    shake: 1
+    sound: Combat_Hit_Critical
+  contact:
+    duration: 0.035
+    minDuration: 0.025
+    maxDuration: 0.04
+    skipCamera: 0
+    lowMotor: 0.13
+    highMotor: 0.31
+    hapticDuration: 0.045
+    timeScale: 0.03
+    pulse: 0
+    punch: 0.08
+    punchDuration: 0.12
+    shake: 5
+    sound: Combat_Hit_Light
+  flurry:
+    duration: 0.012
+    minDuration: 0
+    maxDuration: 0.016
+    skipCamera: 1
+    lowMotor: 0.03
+    highMotor: 0.19
+    hapticDuration: 0.027
+    timeScale: 0.03
+    pulse: 0
+    punch: 0.08
+    punchDuration: 0.12
+    shake: 5
+    sound: Combat_Hit_Light
+  accent:
+    duration: 0.05
+    minDuration: 0.04
+    maxDuration: 0.055
+    skipCamera: 0
+    lowMotor: 0.28
+    highMotor: 0.48
+    hapticDuration: 0.058
+    timeScale: 0.015
+    pulse: 0
+    punch: 0.18
+    punchDuration: 0.18
+    shake: 3
+    sound: Combat_Hit_Heavy
+  finisher:
+    duration: 0.08
+    minDuration: 0.065
+    maxDuration: 0.09
+    skipCamera: 0
+    lowMotor: 0.44
+    highMotor: 0.7
+    hapticDuration: 0.083
+    timeScale: 0.015
+    pulse: 0
+    punch: 0.18
+    punchDuration: 0.18
+    shake: 3
+    sound: Combat_Hit_Heavy
+  exposure:
+    duration: 0.105
+    minDuration: 0.09
+    maxDuration: 0.12
+    skipCamera: 0
+    lowMotor: 0.67
+    highMotor: 0.93
+    hapticDuration: 0.11
+    timeScale: 0.01
+    pulse: 0
+    punch: 0.26
+    punchDuration: 0.2
+    shake: 1
+    sound: Combat_Hit_Break
+  perfectSound: Combat_PerfectGuard
+  perfectFlashSeconds: 0.15
+  perfectFlashLevels: 3

@@ -2,11 +2,15 @@
 
 ## 현재 상태
 
+기본 공격 모션 16개에서 제작한 투사체 연결을 해제했다. 검·채찍·도끼·창 모션 11개의 비행 효과 이벤트를 제거했고, 활 기본 공격 1~5의 화살을 제작 전 직선·곡사 프리팹으로 복구했다. 대상 데이터의 참조 해제를 확인했다. 플레이 확인은 미수행이다.
+
+## 연결 해제 전 제작 및 촬영 기록
+
 검과 채찍의 가는 평행 궤적에 대한 피드백을 반영해 두 투사체를 다시 제작했다. 검은 넓게 휘는 청록색 참격, 채찍은 끝마디에서 꺾여 나가는 파형이다. 흰 선단과 붓결 마스크를 적용했다. RiverBasin4km 격리 Play에서 기본 공격 입력으로 다시 촬영했다. 검은 후방 카메라에서 폭이 읽히도록 메시를 한 차례 더 수정했고, 채찍은 그리핀이 자세를 가린 첫 촬영을 교체했다. [최종 영상](evidence/weapon-flight-vfx/JadeBrush-Gameplay.mp4)은 검·채찍 순으로 기본 카메라 정속과 측면 0.5배속을 담았다(1280×720, 30fps, 270프레임). [발사 프레임](evidence/weapon-flight-vfx/JadeBrush-Peak.jpg) · [ImageGen 시안](evidence/weapon-flight-vfx/JadeBrush-Concept.png). 셰이더 오류 해소와 실제 표시를 확인했다. 사용자 미술 검수 대기. [재질](../../Assets/03.Prefabs/FX/WeaponFlight/JadePressureFront.mat) · [붓결 원본](../../Assets/03.Prefabs/FX/WeaponFlight/JadeBrushMask.png)
 
 이전 버전에서 검·채찍·활·쌍도끼·창의 비행 효과를 재작업하고 RiverBasin4km에서 기본 1타를 다시 촬영했다. [실제 게임 카메라](evidence/weapon-flight-vfx/WeaponFlight-Finished-game.mp4)와 [발사 자세를 담은 측면 촬영](evidence/weapon-flight-vfx/WeaponFlight-Finished-detail.mp4)은 각 8초, 1024×576, 30fps다. 미술 품질 사용자 확인 대기. [전투 위키](../wiki/combat.md) · [전투 저작 기준](../../Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md)
 
-## 적용 범위
+## 연결 해제 전 적용 범위
 
 | 무기 | 적용 공격 | 표현 |
 |---|---|---|

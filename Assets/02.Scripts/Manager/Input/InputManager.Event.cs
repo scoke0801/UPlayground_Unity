@@ -165,12 +165,14 @@ namespace UPlayGround.Manager
 
             if (!isRelease && context.action?.actionMap?.name == InputMapNames.PlayerAction
                 && context.action.name == InputDefine.PlayerAction.Interact
+                && !(context.control?.device is Gamepad && IsSkillModifierPressed())
                 && Services.TryGet<IWorldPointerInputService>(out var worldItems)
                 && worldItems.TryConsumeInteraction(context.performed))
                 return false;
 
             if (applyPointerGate && !isRelease && context.action?.actionMap?.name == InputMapNames.PlayerAction
                 && context.action.name == InputDefine.PlayerAction.Attack && IsPointerLikeInput(context)
+                && !IsSkillModifierPressed()
                 && Cursor.visible && Cursor.lockState != CursorLockMode.Locked
                 && TryGetPointerPosition(context, out var pointer)
                 && Services.TryGet<IWorldPointerInputService>(out var worldPointer)
@@ -254,6 +256,9 @@ namespace UPlayGround.Manager
         /// </summary>
         public bool TryPerformPlayerAction(string actionName)
         {
+            if (PlayerAction.IsSkill(actionName) != IsSkillModifierPressed())
+                return false;
+
             if (_rebindCaptureActive
                 || CurrentLayer != InputLayer.Level_0
                 || IsPlayerActionCurrentlySuppressed()
@@ -374,6 +379,9 @@ namespace UPlayGround.Manager
             }
         }
 
+        private bool IsSkillModifierPressed() =>
+            GetAction(InputMapNames.PlayerAction, PlayerAction.SkillModifier)?.IsPressed() == true;
+
         private bool IsPlayerActionCurrentlySuppressed()
         {
             return _isPlayerActionInputSuppressed
@@ -400,6 +408,9 @@ namespace UPlayGround.Manager
                    || actionName == PlayerAction.Jump
                    || actionName == PlayerAction.Dash
                    || actionName == PlayerAction.SkillAbility
+                   || actionName == PlayerAction.SkillAbility2
+                   || actionName == PlayerAction.SkillAbility3
+                   || actionName == PlayerAction.SkillAbility4
                    || actionName == PlayerAction.SkillUltimate
                    || actionName == PlayerAction.ElementBuff;
         }

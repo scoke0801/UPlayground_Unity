@@ -23,15 +23,78 @@ using UPlayGround.Debugging;
 
 namespace UPlayGround.Components
 {
+    /// <summary>한 번의 일반 회피가 끝난 뒤에만 열리는 후속 입력 기회.</summary>
+    public struct DodgeComboMemory
+    {
+        public MotionKey Source { get; private set; }
+        public int Index { get; private set; }
+        private float _seconds, _until;
+        private bool _returned;
+
+        public void Capture(in ComboRouteContext context, int index, float seconds)
+        {
+            this = default;
+            if (!context.HasHit || !context.SourceMotion.IsValid || index < 0 || seconds <= 0f) return;
+            Source = context.SourceMotion;
+            Index = index;
+            _seconds = seconds;
+        }
+
+        public void Return(float now)
+        {
+            if (_returned || !Source.IsValid) return;
+            _returned = true;
+            _until = now + _seconds;
+        }
+
+        public bool Available(float now) => _returned && now <= _until;
+    }
+
     public partial class PlayerCombat : PlayerActorComponent, UPlayGround.Combat.ICombatCollisionExecutor, IDebugGizmoProvider
     {
         #region Combo
 
         private MotionKey _comboSourceMotion;
         private bool _comboSourceHasHit;
+        private DodgeComboMemory _resume;
+        private int _resumeWeapon;
+        private WeaponType _resumeWeaponType;
+        public float ComboOpenedAt { get; private set; }
+        public float LastInputInterruption { get; private set; } = float.NegativeInfinity;
+
+        public bool CanResumeDodge => _resume.Available(Time.time)
+            && _equipment != null && _equipment.MainWeaponKey == _resumeWeapon
+            && _equipment.GetMainWeaponType() == _resumeWeaponType
+            && _playerActor != null && _playerActor.CharacterType == _comboCharacterType
+            && _playerActor.PlayerController.Motor.GroundingStatus.IsStableOnGround;
+
+        /// <summary>공격 이탈 시 지상 약공격의 적중 문맥만 따로 보관한다.</summary>
+        public void RememberDodgeSource()
+        {
+            _resume = default;
+            if (!_comboSourceHasHit || _attackState != AttackState.NormalAttack || _equipment == null
+                || _normalComboIndex < 0 || _normalComboIndex >= GetComboLength(AttackState.NormalAttack)
+                || _attackData.liteComboAttackList[_normalComboIndex].motionKey != _comboSourceMotion
+                || ComboRoutes == null) return;
+            var context = new ComboRouteContext(_comboSourceMotion, true);
+            for (int i = 0; i < ComboRoutes.Count; i++)
+            {
+                var route = ComboRoutes[i];
+                if (route == null || route.dodgeResumeSeconds <= 0f || !route.HasSourceCondition
+                    || !route.MatchesContext(context)) continue;
+                _resume.Capture(context, _normalComboIndex, route.dodgeResumeSeconds);
+                _resumeWeapon = _equipment.MainWeaponKey;
+                _resumeWeaponType = _equipment.GetMainWeaponType();
+                return;
+            }
+        }
+
+        public void FinishDodge() => _resume.Return(Time.time);
+        public void ForgetDodge() => _resume = default;
 
         /// <summary>HUD와 실행 판정이 공유하는 현재 공격의 후속 조건이다.</summary>
-        public ComboRouteContext RouteContext => new(_comboSourceMotion, _comboSourceHasHit);
+        public ComboRouteContext RouteContext => CanResumeDodge
+            ? new ComboRouteContext(_resume.Source, true) : new ComboRouteContext(_comboSourceMotion, _comboSourceHasHit);
 
         /// <summary>피격·이동·방어 등으로 공격을 벗어나면 이전 기술의 후속 경로를 닫는다.</summary>
         public void ClearRouteContext()
@@ -64,6 +127,7 @@ namespace UPlayGround.Components
 
         public void OpenComboWindow()
         {
+            if (!CanCombo) ComboOpenedAt = Time.unscaledTime;
             _comboController?.OpenWindow();
             _actionRunner?.HandleTimelineEvent(CombatTimelineEventType.ComboWindowOpened, _currentAttackData?.hitPhaseIndex ?? 0);
         }
@@ -239,7 +303,7 @@ namespace UPlayGround.Components
 
             int baseIndex = desiredState switch
             {
-                AttackState.NormalAttack => _normalComboIndex,
+                AttackState.NormalAttack => CanResumeDodge ? _resume.Index : _normalComboIndex,
                 AttackState.HeavyAttack  => _heavyComboIndex,
                 _                        => CurrentComboIndex,
             };
@@ -283,8 +347,9 @@ namespace UPlayGround.Components
                 SaveComboState(_comboCharacterType);
 
             ClearRouteContext();
+            ForgetDodge();
             _abilitySet = abilitySet;
-            _attackData = PlayerCombatAbilityDataView.Build(abilitySet);
+            _attackData = PlayerCombatAbilityDataView.Build(abilitySet, _playerActor?.AbilitySystem?.ProjectAbilities);
             _comboCharacterType = characterType;
 
             // 캐릭터별 연계 토큰 간격을 트래커에 반영.

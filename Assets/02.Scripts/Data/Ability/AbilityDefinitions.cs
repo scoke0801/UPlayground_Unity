@@ -33,6 +33,7 @@ namespace UPlayGround.Data.Ability
         SkillCharge,
         Health,
         Stamina,
+        BladeEnergy,
     }
 
     public enum AbilityResourceTrigger
@@ -58,6 +59,7 @@ namespace UPlayGround.Data.Ability
         Fixed,
         All,
         PercentOfMax,
+        AllOrZero,
     }
 
     public enum AbilityGroundCondition
@@ -415,6 +417,7 @@ namespace UPlayGround.Data.Ability
     {
         public string variantId = "Default";
         public int priority;
+        [Min(0f)] public float damagePerBladeEnergy;
         public AbilityVariantCondition condition = new();
         [Tooltip("프로젝트별 실행 데이터. UPlayGround에서는 Motion Ability Payload를 사용합니다.")]
         public AbilityExecutionPayloadSO executionPayload;

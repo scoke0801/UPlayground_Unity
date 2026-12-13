@@ -351,6 +351,7 @@ namespace UPlayGround.Manager
 
     public interface IPartyService : IGameService
     {
+        float EnemyHealthScale { get; }
         CharacterActorType ActiveCharacterType { get; }
         CharacterActorType StoryProtagonistType { get; }
         bool SwapEvadeEnableHitStop { get; }
@@ -382,6 +383,7 @@ namespace UPlayGround.Manager
         bool ResidualAttackShowCharacterOnDamageFloater { get; }
         bool PreserveComboStatePerCharacter { get; }
         float ComboStateMaxCarryTime { get; }
+        PlayerExecutionPolicySO ExecutionPolicy { get; }
         bool UnlockCharacter(CharacterActorType type);
         bool IsCharacterUnlocked(CharacterActorType type);
         CharacterUnlockResult EnsureCharacterUnlocked(CharacterActorType type);
@@ -389,12 +391,12 @@ namespace UPlayGround.Manager
         bool AddExp(CharacterActorType type, long amount);
         bool IsMaxLevel(CharacterActorType type);
         void HealAllParty(bool reviveDowned);
-        bool TrySwitchToNextAliveAfterActiveDeath();
         IReadOnlyDictionary<AttributeId, float> GetBaseStats(CharacterActorType type);
         PartyMemberGrowthSO GetGrowthData(CharacterActorType type);
         int GetLevel(CharacterActorType type);
         CombatElement GetCombatElement(CharacterActorType type);
         GameplayAbilitySO GetElementalImbueAbility(CharacterActorType type);
+        GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot);
         IReadOnlyList<SkillStatModifierEntry> GetSkillStatModifiers(CharacterActorType type);
         ResolvedCharacterGrowth GetResolvedGrowth(CharacterActorType type);
         float GetAbilityScalar(CharacterActorType type, string abilityId, AbilityScalarKind kind);

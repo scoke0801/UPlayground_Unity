@@ -2,6 +2,7 @@
 
 몬스터 AI, 플레이어 전투, 교전 구도에 관한 설계.
 
+- [전투 조작감과 타격감 고도화](COMBAT_FEEL_DESIGN.md) · [리링크 조사와 영상 분석](RELINK_COMBAT_RESEARCH.md) · 카타나 약 3타에서 시작해 적중·반격·동료 전투까지 비교하는 설계.
 - [범위 공격 예고 설계](AOE_TELEGRAPH_DESIGN.html) · 세 게임의 전투 캡처, 표시 시안, 지면 투영과 타격 판정 동기화.
 
 - [투사체 패리 시스템](PROJECTILE_PARRY_SYSTEM_DESIGN.md): 기존 가드·공격 쳐내기·어시스트를 이용한 직선탄 반사, 판정·피해 귀속·연출·인수 계약.

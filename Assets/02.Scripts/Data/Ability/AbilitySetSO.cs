@@ -48,6 +48,24 @@ namespace UPlayGround.Data.Ability
 
         [Header("로컬 구성")]
         public List<PlayerSlotEntry> playerSlots = new();
+        public List<GameplayAbilitySO> skillPool = new();
+
+        public IReadOnlyList<GameplayAbilitySO> GetSkillPool()
+        {
+            using (UnityEngine.Pool.HashSetPool<AbilitySetSO>.Get(out var visited))
+            {
+                for (var owner = this; owner != null && visited.Add(owner); owner = owner.baseSet)
+                    if (owner.skillPool?.Count > 0) return owner.skillPool;
+            }
+            return System.Array.Empty<GameplayAbilitySO>();
+        }
+
+        public GameplayAbilitySO GetPoolSkill(int index)
+        {
+            var pool = GetSkillPool();
+            if ((uint)index >= (uint)pool.Count) return null;
+            return ReferenceEquals(pool, skillPool) ? pool[index] : ResolveInheritedAbility(pool[index]);
+        }
         public List<GameplayAbilitySO> additionalAbilities = new();
         [Header("Player Combat Loadout")]
         public List<PlayerCombatAbilityBinding> combatBindings = new();
@@ -56,6 +74,15 @@ namespace UPlayGround.Data.Ability
         public PlayerChargeAbilitySettings charge = new();
         [Tooltip("켜면 Base Set의 콤보 라우트를 로컬 comboRoutes로 대체합니다.")]
         public bool overrideComboRoutes;
+        [Tooltip("무기 연계를 유지하고 캐릭터 전용 후속 입력만 추가한다.")]
+        public bool appendComboRoutes;
+        [Tooltip("공중 연계 마지막 타격은 강공격으로만 실행합니다.")]
+        public bool reserveJumpFinisher;
+        [Min(0)] public int counterBladeEnergy;
+        public Color bladeGlow;
+        [Min(0)] public float bladeGlowRange;
+        [Min(0)] public float bladeGlowIntensity;
+        [Min(0)] public int evadeBladeEnergy;
         public List<AbilityComboRouteDefinition> comboRoutes = new();
         [Tooltip("켜면 Base Set의 콤보 연결 시간을 로컬 값으로 대체합니다.")]
         public bool overrideComboLinkWindow;
@@ -136,6 +163,12 @@ namespace UPlayGround.Data.Ability
         public IEnumerable<GameplayAbilitySO> EnumerateAll()
         {
             var yielded = new HashSet<GameplayAbilitySO>();
+            var pool = GetSkillPool();
+            for (int i = 0; i < pool.Count; i++)
+            {
+                var skill = GetPoolSkill(i);
+                if (skill != null && yielded.Add(skill)) yield return skill;
+            }
 
             foreach (PlayerSkillSlot slot in
                      System.Enum.GetValues(typeof(PlayerSkillSlot)))
@@ -257,6 +290,12 @@ namespace UPlayGround.Data.Ability
         {
             AbilitySetSO owner =
                 GetEffectiveComboRouteOwner(new HashSet<AbilitySetSO>());
+            if (appendComboRoutes && owner != null && owner != this && comboRoutes.Count > 0)
+            {
+                var combined = new List<AbilityComboRouteDefinition>(owner.comboRoutes);
+                combined.AddRange(comboRoutes);
+                return combined;
+            }
             return owner?.comboRoutes
                 ?? (IReadOnlyList<AbilityComboRouteDefinition>)
                     System.Array.Empty<AbilityComboRouteDefinition>();

@@ -155,12 +155,26 @@ namespace UPlayGround.UI.EditorTools
 
             Add(InputMapNames.PlayerAction, "<Gamepad>/leftShoulder",
                 PlayerAction.Dodge,
-                PlayerAction.SkillUltimate,
                 PlayerAction.Guard,
                 PlayerAction.QuickSlot_Left,
                 PlayerAction.QuickSlot_Down,
                 PlayerAction.QuickSlot_Right,
                 PlayerAction.QuickSlot_Up);
+            string[] skillLayer =
+            {
+                PlayerAction.SkillModifier, PlayerAction.SkillAbility, PlayerAction.SkillAbility2,
+                PlayerAction.SkillAbility3, PlayerAction.SkillAbility4, PlayerAction.SkillUltimate, PlayerAction.ElementBuff
+            };
+            Add(InputMapNames.PlayerAction, "<Keyboard>/ctrl", skillLayer);
+            Add(InputMapNames.PlayerAction, "<Gamepad>/leftTrigger", skillLayer);
+            Add(InputMapNames.PlayerAction, "<Mouse>/leftButton", PlayerAction.Attack, PlayerAction.SkillAbility);
+            Add(InputMapNames.PlayerAction, "<Mouse>/rightButton", PlayerAction.HeavyAttack, PlayerAction.SkillAbility2);
+            Add(InputMapNames.PlayerAction, "<Keyboard>/shift", PlayerAction.Dash, PlayerAction.SkillAbility3);
+            Add(InputMapNames.PlayerAction, "<Keyboard>/space", PlayerAction.Jump, PlayerAction.SkillAbility4);
+            Add(InputMapNames.PlayerAction, "<Gamepad>/buttonWest", PlayerAction.Attack, PlayerAction.SkillAbility);
+            Add(InputMapNames.PlayerAction, "<Gamepad>/buttonNorth", PlayerAction.HeavyAttack, PlayerAction.SkillAbility2);
+            Add(InputMapNames.PlayerAction, "<Gamepad>/buttonEast", PlayerAction.Dash, PlayerAction.SkillAbility3);
+            Add(InputMapNames.PlayerAction, "<Gamepad>/buttonSouth", PlayerAction.Jump, PlayerAction.SkillAbility4);
             Add(InputMapNames.PlayerAction, "<Gamepad>/rightShoulder",
                 PlayerAction.Dodge,
                 PlayerAction.ElementBuff);

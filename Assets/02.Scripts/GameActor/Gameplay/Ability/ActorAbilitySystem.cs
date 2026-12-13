@@ -635,7 +635,7 @@ namespace UPlayGround.Gameplay.Ability
                     ResolveTarget(definition, null),
                     out AbilityVariantDefinition variant);
             float current = GetResourceCurrent(definition.cost.resourceType);
-            float required = GetRequiredCost(
+            float required = definition.cost.policy == AbilityCostPolicy.AllOrZero ? 0f : GetRequiredCost(
                 definition.cost,
                 definition.abilityId);
             string group = definition.cooldown.ResolveGroupId(definition.abilityId);
@@ -945,9 +945,9 @@ namespace UPlayGround.Gameplay.Ability
         private bool IsUnlocked(GameplayAbilitySO definition)
         {
             if (_temporaryAbilities.ContainsKey(definition)) return true;
-            if (_owner is not PlayerActor || Svc.Party == null) return true;
+            if (_owner is not (PlayerActor or CompanionActor) || Svc.Party == null) return true;
             return Svc.Party.IsAbilityUnlocked(
-                Svc.Party.ActiveCharacterType,
+                _owner is CompanionActor ? _owner.CharacterType : Svc.Party.ActiveCharacterType,
                 definition.abilityId);
         }
 
@@ -980,6 +980,8 @@ namespace UPlayGround.Gameplay.Ability
         private float GetRequiredCost(AbilityCostDefinition cost, string abilityId)
         {
             if (cost == null || cost.policy == AbilityCostPolicy.None) return 0f;
+            if (cost.policy == AbilityCostPolicy.AllOrZero)
+                return Mathf.Max(0f, GetResourceCurrent(cost.resourceType));
             float max = GetResourceMax(cost.resourceType);
             float required = cost.policy switch
             {
@@ -988,9 +990,9 @@ namespace UPlayGround.Gameplay.Ability
                 AbilityCostPolicy.PercentOfMax => Mathf.Max(0f, max * cost.value),
                 _ => 0f,
             };
-            if (_owner is PlayerActor && Svc.Party != null)
+            if (_owner is (PlayerActor or CompanionActor) && Svc.Party != null)
                 required *= Svc.Party.GetAbilityScalar(
-                    Svc.Party.ActiveCharacterType,
+                    _owner is CompanionActor ? _owner.CharacterType : Svc.Party.ActiveCharacterType,
                     abilityId,
                     AbilityScalarKind.Cost);
             return Mathf.Max(0f, required);
@@ -1032,6 +1034,9 @@ namespace UPlayGround.Gameplay.Ability
         {
             if (definition == null)
                 return null;
+            if (_abilitySet != null && _abilitySet.GetSkillPool().Count > 0)
+                for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
+                    if (ResolvePlayerAbility(PlayerSkillLayout.At(i)) == definition) return PlayerSkillLayout.At(i);
             if (_abilitySet != null
                 && _abilitySet.TryGetPlayerSlot(definition, out PlayerSkillSlot slot))
                 return slot;
@@ -1041,7 +1046,7 @@ namespace UPlayGround.Gameplay.Ability
             return null;
         }
 
-        private GameplayAbilitySO ResolvePlayerAbility(PlayerSkillSlot slot)
+        public GameplayAbilitySO ResolvePlayerAbility(PlayerSkillSlot slot)
         {
             if (slot == PlayerSkillSlot.ElementalImbue)
             {
@@ -1051,6 +1056,8 @@ namespace UPlayGround.Gameplay.Ability
                 return Svc.Party?.GetElementalImbueAbility(type);
             }
 
+            if (_owner is PlayerActor player && Svc.Party != null)
+                return Svc.Party.ResolveSkill(player.CharacterType, _abilitySet, slot);
             return _abilitySet?.GetPlayerAbility(slot);
         }
 
@@ -1108,14 +1115,14 @@ namespace UPlayGround.Gameplay.Ability
             PlayerSkillSlot? slot)
         {
             float duration = Mathf.Max(0f, definition?.cooldown?.durationSeconds ?? 0f);
-            if (_owner is not PlayerActor)
+            if (_owner is not (PlayerActor or CompanionActor))
                 return duration;
 
-            float multiplier = slot.HasValue
+            float multiplier = _owner is PlayerActor && slot.HasValue
                 ? Svc.Passives?.GetActiveSkillCooldownMultiplier(slot.Value) ?? 1f
                 : 1f;
             multiplier *= Svc.Party?.GetAbilityScalar(
-                Svc.Party.ActiveCharacterType,
+                _owner is CompanionActor ? _owner.CharacterType : Svc.Party.ActiveCharacterType,
                 definition.abilityId,
                 AbilityScalarKind.Cooldown) ?? 1f;
             return duration * Mathf.Max(0.0001f, multiplier);

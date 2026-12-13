@@ -96,6 +96,23 @@ namespace UPlayGround.UI.InputPrompt
         private bool _cooldownUiUnderAvailableRoot;
         private UPlayGround.Data.Config.SettingsData _settings;
         private bool _unavailable;
+        private bool _layerVisible = true;
+        private float _stateAlpha = 1f;
+
+        // 숨긴 동안에도 쿨다운과 키 표시를 갱신해 전환 첫 프레임부터 정확한 상태를 보여 준다.
+        public void SetLayerVisible(bool visible)
+        {
+            _layerVisible = visible;
+            if (_dimGroup == null) return;
+            _dimGroup.blocksRaycasts = visible && !_unavailable;
+            _dimGroup.alpha = visible ? _stateAlpha : 0f;
+        }
+
+        private void SetStateAlpha(float alpha)
+        {
+            _stateAlpha = alpha;
+            SetLayerVisible(_layerVisible);
+        }
         private System.Action<UISkillSlot> _clickHandler;
 
         /// <summary>HUD가 슬롯 클릭을 gameplay 입력으로 연결할 때 호출한다.</summary>
@@ -104,7 +121,7 @@ namespace UPlayGround.UI.InputPrompt
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left)
+            if (_unavailable || !_layerVisible || eventData.button != PointerEventData.InputButton.Left)
                 return;
 
             _clickHandler?.Invoke(this);
@@ -130,6 +147,7 @@ namespace UPlayGround.UI.InputPrompt
             bool showCooldownUi)
         {
             _token = token;
+            _gaugeSlotOverride = -1;
             _icon = icon;
             _inputActionOverride = inputActionOverride;
             _useGaugeFeature = useGaugeFeature;
@@ -149,7 +167,6 @@ namespace UPlayGround.UI.InputPrompt
                 _iconImage.sprite  = _icon;
             }
             _unavailable = false;
-            _displayedCooldownTick = int.MinValue;
             if (_lockedIcon != null) _lockedIcon.gameObject.SetActive(false);
             RefreshIconVisibility();
 
@@ -170,7 +187,7 @@ namespace UPlayGround.UI.InputPrompt
             if (_labelText == null)
                 return;
 
-            _labelText.text = string.IsNullOrWhiteSpace(routeLabel)
+            _labelText.text = _unavailable || string.IsNullOrWhiteSpace(routeLabel)
                 ? _defaultLabel
                 : routeLabel;
         }
@@ -179,8 +196,9 @@ namespace UPlayGround.UI.InputPrompt
         {
             if (_lockedIcon != null) _lockedIcon.gameObject.SetActive(locked);
             RefreshIconVisibility();
-            SetHintLabel(null);
         }
+
+        public void SetPresentationIcon(Sprite icon) => SetIcon(icon != null ? icon : _icon);
 
         public void SetIcon(Sprite icon)
         {
@@ -238,6 +256,9 @@ namespace UPlayGround.UI.InputPrompt
 
             switch (_token)
             {
+                case ComboInputToken.Equipped2: RequiresGauge = true; GaugeSlot = (int)PlayerSkillSlot.Skill2; break;
+                case ComboInputToken.Equipped3: RequiresGauge = true; GaugeSlot = (int)PlayerSkillSlot.Skill3; break;
+                case ComboInputToken.Equipped4: RequiresGauge = true; GaugeSlot = (int)PlayerSkillSlot.Skill4; break;
                 case ComboInputToken.Skill1: RequiresGauge = true; GaugeSlot = 0; break;
                 case ComboInputToken.Skill2: RequiresGauge = true; GaugeSlot = 1; break;
                 case ComboInputToken.ElementalImbue:
@@ -259,8 +280,7 @@ namespace UPlayGround.UI.InputPrompt
             SetLocked(false);
             RefreshIconVisibility();
 
-            if (_dimGroup != null)
-                _dimGroup.alpha = (RequiresGauge && !ready) ? _dimAlpha : 1f;
+            SetStateAlpha(RequiresGauge && !ready ? _dimAlpha : 1f);
         }
 
         /// <summary>Ability 슬롯 자체가 없거나 런타임 상태를 조회할 수 없을 때 명시적으로 비활성화한다.</summary>
@@ -272,8 +292,8 @@ namespace UPlayGround.UI.InputPrompt
             SetLocked(false);
             RefreshIconVisibility();
 
-            if (_dimGroup != null)
-                _dimGroup.alpha = _dimAlpha;
+            SetComboHint(false);
+            SetStateAlpha(_dimAlpha * .7f);
             ClearGaugeState();
         }
 
@@ -429,7 +449,7 @@ namespace UPlayGround.UI.InputPrompt
                 UpdateCooldownText(showCooldown ? cooldownRemaining : 0f);
             }
 
-            DriveTweens(gaugeCharged);
+            DriveTweens(!isLocked && !hasCooldown && !isResourceInsufficient);
             return showCooldown;
         }
 
@@ -439,6 +459,10 @@ namespace UPlayGround.UI.InputPrompt
             int tick = Mathf.CeilToInt(remaining * (shortTime ? 10f : 1f));
             int signature = shortTime ? -tick - 2 : tick;
             if (_displayedCooldownTick == signature) return;
+            // 흰 문양 위에서도 남은 시간을 읽을 수 있게 표시 전환 시에만 밝기를 바꾼다.
+            bool wasCounting = _displayedCooldownTick != 0 && _displayedCooldownTick != int.MinValue;
+            if (_iconImage != null && wasCounting != (remaining > 0f))
+                _iconImage.canvasRenderer.SetAlpha(remaining > 0f ? .22f : 1f);
             _displayedCooldownTick = signature;
             if (remaining <= 0f) _cooldownText.text = string.Empty;
             else _cooldownText.SetText(shortTime ? "{0:1}" : "{0:0}", shortTime ? tick / 10f : tick);
@@ -504,13 +528,14 @@ namespace UPlayGround.UI.InputPrompt
             if (_cooldownText != null)
             {
                 _cooldownText.gameObject.SetActive(false);
-                _cooldownText.text = string.Empty;
+                UpdateCooldownText(0f);
             }
         }
 
         /// <summary>콤보 '다음 키' 강조 토글. ReadyGlow/ComboGlow 모두 콤보 힌트로만 켠다.</summary>
         public void SetComboHint(bool active)
         {
+            active &= !_unavailable;
             if (_readyGlow != null)
                 _readyGlow.SetActive(active);
 
@@ -552,7 +577,7 @@ namespace UPlayGround.UI.InputPrompt
 
         private void DriveTweens(bool ready)
         {
-            if (!_enableTween || (_settings != null && _settings.reduceHudMotion)) return;
+            if (_unavailable || !_layerVisible || !_enableTween || (_settings != null && _settings.reduceHudMotion)) return;
 
             // 첫 갱신은 베이스라인만 잡고 연출하지 않는다(바인드/스왑 직후 오발화 방지).
             if (!_stateInitialized)
@@ -575,7 +600,7 @@ namespace UPlayGround.UI.InputPrompt
         /// <summary>슬롯 입력이 수행됐을 때 즉시 사용 펀치를 재생한다.</summary>
         public void PlayUseFeedback()
         {
-            if (!_enableTween || (_settings != null && _settings.reduceHudMotion))
+            if (_unavailable || !_layerVisible || !_enableTween || (_settings != null && _settings.reduceHudMotion))
                 return;
 
             // Ability/Ultimate가 이미 사용 불가 상태라면 입력 반복으로 피드백을 재생하지 않는다.

@@ -15,13 +15,12 @@ using UPlayGround.Data.Ability;
 namespace UPlayGround.UI.InputPrompt
 {
     /// <summary>
-    /// 고정 스킬바 HUD. Ability(Skill1) / Ultimate(Skill2) 슬롯(<see cref="UISkillSlot"/>)들을 호스팅하며 두 신호로 구동한다:
+    /// 기본 동작과 장착 기술이 네 자리를 공유하는 HUD. 슬롯(<see cref="UISkillSlot"/>)들을 호스팅하며 두 신호로 구동한다:
     /// - <b>자원/Ready</b>: <see cref="PlayerAbilityResourceView.OnGaugeChanged"/> 이벤트 기반(핫패스 아님).
     /// - <b>콤보 다음 키 강조</b>: <see cref="ComboRouteResolver.CollectHints"/>를 입력 윈도우 변화 시에만 재계산.
     ///
     /// <see cref="UI_Base"/>를 상속해 UIManager 생명주기(Show/Hide)로 구동된다(다른 HUD와 동일).
     /// 활성 캐릭터는 <see cref="IUIPartyService"/>에서 받고 교체(OnSwapCompleted)를 따른다.
-    /// ※ 슬롯 아이콘은 v1에서 프리팹 직렬화라 교체를 따라가지 않음(스왑 미추적, 캐릭터별 스킬 아이콘 파이프라인 부재).
     /// 프리팹 배치/슬롯 구성/글로우 연출은 Unity 에디터 작업.
     /// </summary>
     public class UI_HUD_Skill : UI_Base
@@ -36,19 +35,51 @@ namespace UPlayGround.UI.InputPrompt
         [SerializeField] private Sprite _dashIcon;
         [Tooltip("Dash 슬롯 삽입 위치(0=맨 앞).")]
         [SerializeField] private int _dashSlotIndex = 1;
-        [Tooltip("프리팹에 공통 속성 부여 슬롯이 없으면 런타임에 자동으로 추가한다.")]
-        [SerializeField] private bool _ensureElementalImbueSlot = true;
-        [Tooltip("공통 속성 부여 슬롯의 기본 아이콘. 실제 Ability 아이콘이 있으면 교체된다.")]
-        [SerializeField] private Sprite _elementalImbueIcon;
-        [SerializeField] private int _elementalImbueSlotIndex = 2;
-        [SerializeField] private Vector2 _elementalImbuePosition = new(-516f, 200.8f);
 
-        [Header("장치별 슬롯 배치")]
-        [SerializeField] private Vector2[] _keyboardPositions;
-        [SerializeField] private Vector2[] _gamepadPositions;
+        [Header("표시 갱신")]
         [SerializeField, Min(0.01f)] private float _stateRefreshInterval = 0.05f;
         private float _nextStateRefresh;
+        private readonly string[] _shownAbilities = new string[PlayerSkillLayout.Count];
+        private UnityEngine.UI.Image[] _bladePips;
+        private int _shownBladeEnergy = -1;
+
+        private void RefreshBladeEnergy()
+        {
+            bool visible = _combat != null && _combat.UsesBladeEnergy;
+            if (_bladePips == null)
+            {
+                if (!visible) return;
+                UISkillSlot anchor = _slots.Find(slot => slot != null && slot.Token == ComboInputToken.LightAttack);
+                if (anchor == null) return;
+                _bladePips = new UnityEngine.UI.Image[3];
+                for (int i = 0; i < _bladePips.Length; i++)
+                {
+                    var pip = new GameObject("검기 " + (i + 1), typeof(RectTransform), typeof(UnityEngine.UI.Image))
+                        .GetComponent<UnityEngine.UI.Image>();
+                    pip.rectTransform.SetParent(anchor.transform, false);
+                    pip.rectTransform.anchorMin = pip.rectTransform.anchorMax = new Vector2(0.5f, 1f);
+                    pip.rectTransform.anchoredPosition = new Vector2((i - 1) * 16f, 24f);
+                    pip.rectTransform.sizeDelta = new Vector2(11f, 11f);
+                    pip.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
+                    pip.raycastTarget = false;
+                    _bladePips[i] = pip;
+                }
+            }
+
+            int energy = visible ? _combat.BladeEnergy : -1;
+            if (energy == _shownBladeEnergy) return;
+            _shownBladeEnergy = energy;
+            for (int i = 0; i < _bladePips.Length; i++)
+            {
+                _bladePips[i].gameObject.SetActive(visible);
+                _bladePips[i].color = i < energy
+                    ? new Color32(255, 218, 134, 255)
+                    : new Color32(47, 56, 75, 235);
+            }
+        }
         private IInputService _layoutInput;
+        private InputAction _skillModifier;
+        private bool _showSkills;
         private PlayerActor      _player;
         private PlayerCombat     _combat;
         private PlayerAbilityResourceView _gauge;
@@ -76,8 +107,11 @@ namespace UPlayGround.UI.InputPrompt
             RegisterSkillInput(input, PlayerAction.Jump, OnJump);
             RegisterSkillInput(input, PlayerAction.Dash, OnDash);
             RegisterSkillInput(input, PlayerAction.SkillAbility, OnAbility);
-            RegisterSkillInput(input, PlayerAction.SkillUltimate, OnUltimate);
-            RegisterSkillInput(input, PlayerAction.ElementBuff, OnElementalImbue);
+            RegisterSkillInput(input, PlayerAction.SkillAbility2, OnAbility2);
+            RegisterSkillInput(input, PlayerAction.SkillAbility3, OnAbility3);
+            RegisterSkillInput(input, PlayerAction.SkillAbility4, OnAbility4);
+
+
         }
 
         protected override void UnRegisterInputEvents()
@@ -91,8 +125,11 @@ namespace UPlayGround.UI.InputPrompt
             UnRegisterSkillInput(input, PlayerAction.Jump, OnJump);
             UnRegisterSkillInput(input, PlayerAction.Dash, OnDash);
             UnRegisterSkillInput(input, PlayerAction.SkillAbility, OnAbility);
-            UnRegisterSkillInput(input, PlayerAction.SkillUltimate, OnUltimate);
-            UnRegisterSkillInput(input, PlayerAction.ElementBuff, OnElementalImbue);
+            UnRegisterSkillInput(input, PlayerAction.SkillAbility2, OnAbility2);
+            UnRegisterSkillInput(input, PlayerAction.SkillAbility3, OnAbility3);
+            UnRegisterSkillInput(input, PlayerAction.SkillAbility4, OnAbility4);
+
+
         }
 
         protected override void OnShow()
@@ -103,9 +140,10 @@ namespace UPlayGround.UI.InputPrompt
             _layoutInput = Svc.Input;
             if (_layoutInput != null)
             {
-                _layoutInput.OnActiveDeviceChanged += ApplyDeviceLayout;
-                ApplyDeviceLayout(_layoutInput.ActiveDevice);
+                _layoutInput.OnBindingStructureChanged += ResolveModifier;
             }
+
+            ResolveModifier();
 
             _partyManager = UISvc.Party;
             if (_partyManager != null)
@@ -133,7 +171,8 @@ namespace UPlayGround.UI.InputPrompt
 
         private void Teardown()
         {
-            if (_layoutInput != null) _layoutInput.OnActiveDeviceChanged -= ApplyDeviceLayout;
+            if (_layoutInput != null) _layoutInput.OnBindingStructureChanged -= ResolveModifier;
+            _skillModifier = null;
             _layoutInput = null;
             if (_subscribedSwap && _partyManager != null)
             {
@@ -145,14 +184,41 @@ namespace UPlayGround.UI.InputPrompt
             Bind(null);
         }
 
-        private void ApplyDeviceLayout(ActiveInputDevice device)
+        private void ResolveModifier()
         {
-            var positions = device == ActiveInputDevice.Gamepad ? _gamepadPositions : _keyboardPositions;
-            if (positions == null || positions.Length != _slots.Count) return;
-            for (int i = 0; i < _slots.Count; i++)
-                if (_slots[i] != null && _slots[i].transform is RectTransform rect)
-                    rect.anchoredPosition = positions[i];
+            _skillModifier = _layoutInput?.GetAction(InputMapNames.PlayerAction, PlayerAction.SkillModifier);
+            RefreshLayer(true);
         }
+
+        private void RefreshLayer(bool force = false)
+        {
+            bool held = _skillModifier != null && _skillModifier.IsPressed()
+                && _layoutInput.CurrentLayer == InputLayer.Level_0
+                && !_layoutInput.IsPlayerActionInputSuppressed && !_layoutInput.IsRebindCaptureActive;
+            if (!force && held == _showSkills) return;
+
+            _showSkills = held;
+            foreach (var slot in _slots)
+            {
+                if (slot == null) continue;
+                if (force && slot.transform is RectTransform rect)
+                    rect.anchoredPosition = SlotPosition(slot.Token);
+                slot.SetLayerVisible(SlotPosition(slot.Token) != Vector2.zero && IsSkillSlot(slot.Token) == held);
+            }
+        }
+
+        public static bool IsSkillSlot(ComboInputToken token) =>
+            ComboTokenInput.TryGetAction(token, out _, out string action, out _) && PlayerAction.IsSkill(action);
+
+        // 장치가 달라져도 같은 버튼 방향에 표시한다. 미장착 칸은 다른 기술로 채우지 않는다.
+        public static Vector2 SlotPosition(ComboInputToken token) => token switch
+        {
+            ComboInputToken.LightAttack or ComboInputToken.Skill1 => new(-224, 176),
+            ComboInputToken.HeavyAttack or ComboInputToken.Equipped2 => new(-132, 276),
+            ComboInputToken.Dash or ComboInputToken.Equipped3 => new(-40, 176),
+            ComboInputToken.Jump or ComboInputToken.Equipped4 => new(-132, 76),
+            _ => Vector2.zero,
+        };
 
         private void OnSwapCompleted(PlayerActor newPlayer) => Bind(newPlayer);
 
@@ -161,7 +227,10 @@ namespace UPlayGround.UI.InputPrompt
         {
             if (_partyManager != null
                 && characterType == _partyManager.ActiveCharacterType)
+            {
+                Array.Clear(_shownAbilities, 0, _shownAbilities.Length);
                 ApplyGaugeStates();
+            }
         }
 
         private static void RegisterSkillInput(
@@ -205,14 +274,12 @@ namespace UPlayGround.UI.InputPrompt
         private void OnDash(InputAction.CallbackContext context) =>
             PlayUseFeedback(ComboInputToken.Dash);
 
+        private void OnAbility2(InputAction.CallbackContext context) => PlayUseFeedback(ComboInputToken.Equipped2);
+        private void OnAbility3(InputAction.CallbackContext context) => PlayUseFeedback(ComboInputToken.Equipped3);
+        private void OnAbility4(InputAction.CallbackContext context) => PlayUseFeedback(ComboInputToken.Equipped4);
+
         private void OnAbility(InputAction.CallbackContext context) =>
             PlayUseFeedback(ComboInputToken.Skill1);
-
-        private void OnUltimate(InputAction.CallbackContext context) =>
-            PlayUseFeedback(ComboInputToken.Skill2);
-
-        private void OnElementalImbue(InputAction.CallbackContext context) =>
-            PlayUseFeedback(ComboInputToken.ElementalImbue);
 
         private void PlayUseFeedback(ComboInputToken token)
         {
@@ -235,7 +302,9 @@ namespace UPlayGround.UI.InputPrompt
             if (!ComboTokenInput.TryGetAction(slot.Token, out _, out string actionName, out _))
                 return;
 
-            Svc.Input?.TryPerformPlayerAction(actionName);
+            RefreshLayer();
+            if (PlayerAction.IsSkill(actionName) == _showSkills)
+                _layoutInput?.TryPerformPlayerAction(actionName);
         }
 
         private void Bind(PlayerActor player)
@@ -260,6 +329,7 @@ namespace UPlayGround.UI.InputPrompt
             _resourceFilter = _combat != null ? _combat.CanAffordRoute : null;
             _lastSignature  = NoSignature; // 콤보 힌트 강제 재계산
 
+            Array.Clear(_shownAbilities, 0, _shownAbilities.Length);
             // 슬롯 1회 초기화(아이콘/키캡/게이지 슬롯)
             EnsureSlotsBound();
             for (int i = 0; i < _slots.Count; i++)
@@ -267,10 +337,6 @@ namespace UPlayGround.UI.InputPrompt
                 if (_slots[i] == null) continue;
                 _slots[i].Initialize();
                 if (player == null) _slots[i].ClearPresentation();
-                else
-                {
-                    ApplyAbilityPresentation(_slots[i]);
-                }
             }
 
             // 대시 슬롯의 쿨타임 소스를 이동 컨트롤러에 배선(게이지와 무관).
@@ -355,16 +421,26 @@ namespace UPlayGround.UI.InputPrompt
                 var slot = _slots[i];
                 if (slot == null) continue;
                 if (slot.RequiresGauge
-                    && (uint)slot.GaugeSlot <= (uint)PlayerSkillSlot.ElementalImbue)
+                    && (uint)slot.GaugeSlot < PlayerSkillLayout.Count)
                 {
                     if (_abilityReader != null && _abilityReader.TryGetPlayerSlotState(
                         (PlayerSkillSlot)slot.GaugeSlot, out AbilitySlotViewState abilityState))
                     {
+                        // HUD가 장착 데이터보다 먼저 열릴 수 있다. 실제 슬롯이 정해질 때 한 번만 그림과 이름을 읽는다.
+                        if (_shownAbilities[slot.GaugeSlot] != abilityState.AbilityId)
+                        {
+                            ApplyAbilityPresentation(slot);
+                            _shownAbilities[slot.GaugeSlot] = abilityState.AbilityId;
+                            _lastSignature = NoSignature;
+                        }
                         _hasVisibleCooldown |= slot.SetAbilityState(abilityState);
                     }
-                    else
+                    else if (_shownAbilities[slot.GaugeSlot] != string.Empty)
                     {
+                        _shownAbilities[slot.GaugeSlot] = string.Empty;
                         slot.SetUnavailable();
+                        slot.SetDefaultLabel("비어 있음");
+                        _lastSignature = NoSignature;
                     }
                 }
                 else
@@ -379,6 +455,7 @@ namespace UPlayGround.UI.InputPrompt
         {
             base.Update();
             if (!IsVisible) return;
+            RefreshLayer();
 
             // 접지·행동 제한 변화는 자원 이벤트 없이도 바뀌므로 제한된 주기로 실행 가능 상태를 다시 읽습니다.
             if (Time.unscaledTime >= _nextStateRefresh)
@@ -389,6 +466,7 @@ namespace UPlayGround.UI.InputPrompt
                 if (_player != player || !ReferenceEquals(_abilityReader, reader))
                     Bind(player);
                 ApplyGaugeStates();
+                RefreshBladeEnergy();
                 _nextStateRefresh = Time.unscaledTime + _stateRefreshInterval;
             }
 
@@ -476,10 +554,24 @@ namespace UPlayGround.UI.InputPrompt
             }
 
             EnsureDashSlot();
-            EnsureElementalImbueSlot();
+            EnsureEquippedSlot(ComboInputToken.Equipped2, PlayerAction.SkillAbility2);
+            EnsureEquippedSlot(ComboInputToken.Equipped3, PlayerAction.SkillAbility3);
+            EnsureEquippedSlot(ComboInputToken.Equipped4, PlayerAction.SkillAbility4);
 
             for (int i = 0; i < _slots.Count; i++)
                 _slots[i]?.SetClickHandler(OnSlotClicked);
+        }
+
+        private void EnsureEquippedSlot(ComboInputToken token, string action)
+        {
+            if (HasSlot(token)) return;
+            var template = _slots.Find(item => item != null && item.Token == ComboInputToken.Skill1);
+            if (template == null) return;
+            var slot = Instantiate(template, template.transform.parent);
+            slot.name = "UISkillSlot_" + action;
+            slot.Configure(token, null, action, true, false, true);
+            slot.SetDefaultLabel("비어 있음");
+            _slots.Add(slot);
         }
 
         private void EnsureDashSlot()
@@ -507,51 +599,27 @@ namespace UPlayGround.UI.InputPrompt
             _slots.Insert(index, dashSlot);
         }
 
-        private void EnsureElementalImbueSlot()
-        {
-            if (!_ensureElementalImbueSlot || HasSlot(ComboInputToken.ElementalImbue))
-                return;
-
-            UISkillSlot template = FindSlotTemplate();
-            if (template == null)
-                return;
-
-            Transform parent = template.transform.parent != null ? template.transform.parent : transform;
-            UISkillSlot slot = Instantiate(template, parent);
-            slot.name = "UISkillSlot_ElementalImbue";
-            slot.Configure(
-                ComboInputToken.ElementalImbue,
-                _elementalImbueIcon,
-                PlayerAction.ElementBuff,
-                useGaugeFeature: true,
-                showGaugeUi: false,
-                showCooldownUi: true);
-            slot.SetDefaultLabel("속성");
-
-            if (slot.transform is RectTransform rect)
-            {
-                rect.sizeDelta = new Vector2(220f, 88f);
-                rect.anchoredPosition = _elementalImbuePosition;
-            }
-
-            int index = Mathf.Clamp(_elementalImbueSlotIndex, 0, _slots.Count);
-            slot.transform.SetSiblingIndex(index);
-            _slots.Insert(index, slot);
-        }
-
         private void ApplyAbilityPresentation(UISkillSlot slot)
         {
             if (slot == null
                 || !slot.RequiresGauge
                 || _abilityReader == null
-                || (uint)slot.GaugeSlot > (uint)PlayerSkillSlot.ElementalImbue)
+                || (uint)slot.GaugeSlot >= PlayerSkillLayout.Count)
                 return;
 
             if (_abilityReader.TryGetPlayerSlotPresentation(
                     (PlayerSkillSlot)slot.GaugeSlot,
-                    out AbilitySlotPresentationState presentation)
-                && presentation.Icon != null)
-                slot.SetIcon(presentation.Icon);
+                    out AbilitySlotPresentationState presentation))
+            {
+                slot.SetPresentationIcon(presentation.Icon);
+                if (PlayerSkillLayout.EquippedIndex((PlayerSkillSlot)slot.GaugeSlot) >= 0)
+                    slot.SetDefaultLabel(presentation.DisplayName);
+            }
+            else if (PlayerSkillLayout.EquippedIndex((PlayerSkillSlot)slot.GaugeSlot) >= 0)
+            {
+                slot.SetIcon(null);
+                slot.SetDefaultLabel("비어 있음");
+            }
         }
 
         private bool HasSlot(ComboInputToken token)

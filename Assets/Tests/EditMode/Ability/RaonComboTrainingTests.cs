@@ -19,19 +19,86 @@ namespace UPlayGround.Ability.Tests
         private AbilitySetSO Set => AssetDatabase.LoadAssetAtPath<AbilitySetSO>(SetPath);
 
         [Test]
-        public void 강공격은_기본_5타에서_해금_6타로_확장되고_초기화해도_5타를_유지한다()
+        public void 난무_두_변형은_중간_카메라와_전체감속을_생략하고_끝에만_강세를_준다()
+        {
+            const string path = "Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Flurry.asset";
+            var variants = AssetDatabase.LoadAllAssetsAtPath(path).OfType<UPlayGroundMotionAbilityPayloadSO>().ToArray();
+            Assert.That(variants.Length, Is.EqualTo(2));
+            var policy = AssetDatabase.LoadAssetAtPath<PlayerExecutionPolicySO>("Assets/10.Datas/Combat/Policy/PlayerExecutionPolicy.asset");
+            foreach (var variant in variants)
+            {
+                var phases = variant.attackInfo.baseInfo.hitPhases;
+                Assert.That(phases.Count, Is.GreaterThan(1));
+                for (int i = 0; i < phases.Count; i++)
+                {
+                    bool last = i == phases.Count - 1;
+                    Assert.That(phases[i].impactRole, Is.EqualTo(last ? PlayerImpactRole.Heavy : PlayerImpactRole.Flurry));
+                    var tier = policy.ResolveContact(global::UPlayGround.Data.EnumType.AttackKind.SkillAttack, false,
+                        phases[i].impactRole, false);
+                    Assert.That(tier.skipCamera, Is.EqualTo(!last));
+                    Assert.That(tier.pulse, Is.Zero);
+                    Assert.That(tier.duration, Is.InRange(tier.minDuration, tier.maxDuration));
+                }
+            }
+            Assert.That(policy.flurry.maxDuration, Is.LessThan(policy.contact.minDuration));
+            Assert.That(policy.accent.maxDuration, Is.LessThan(policy.finisher.minDuration));
+            Assert.That(policy.finisher.duration, Is.LessThan(policy.exposure.duration));
+        }
+
+        [Test]
+        public void 회피_복귀는_적중한_약공격에서만_기존_마무리로_연결한다()
+        {
+            var view = PlayerCombatAbilityDataView.Build(Set);
+            var routes = view.comboRoutes.Where(r => r.dodgeResumeSeconds > 0).ToArray();
+            Assert.That(routes.Length, Is.EqualTo(4));
+            Assert.That(routes.All(r => r.HasSourceCondition && r.perfectUnlockAbility != null), Is.True);
+            var context = new ComboRouteContext(new MotionKey("Katana.Light.01"), true);
+            var route = ComboRouteResolver.Resolve(new[] { ComboInputToken.Dodge, ComboInputToken.HeavyAttack },
+                view.comboRoutes, null, true, context: context);
+            Assert.That(route, Is.Not.Null);
+            Assert.That(route.dodgeResumeSeconds, Is.EqualTo(0.3f));
+            Assert.That(route.attackInfo.motionKey, Is.EqualTo(new MotionKey("Katana.Light.07")));
+            Assert.That(view.liteComboAttackList[2].baseInfo.GetHitPhase(0).impactRole, Is.EqualTo(PlayerImpactRole.Accent));
+            Assert.That(view.liteComboAttackList[3].baseInfo.GetHitPhase(0).impactRole, Is.EqualTo(PlayerImpactRole.Flurry));
+            Assert.That(view.liteComboAttackList[3].baseInfo.GetHitPhase(1).impactRole, Is.EqualTo(PlayerImpactRole.Accent));
+        }
+
+        [TestCase("Arin")]
+        [TestCase("Raon")]
+        public void 약_3타는_공유_모션을_보존하고_마지막_판정_안에서_연계를_받는다(string actor)
+        {
+            const string folder = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/";
+            var map = AssetDatabase.LoadAssetAtPath<ActorAnimationMotionSet>(folder + actor + "_WeaponMotions.asset");
+            var key = new MotionKey("Katana.Light.02");
+            var part = map.GetAbilityMotionAsset(key).motionSet.motions.Single();
+            var original = map.fallbackMotionSet.GetAbilityMotionAsset(key).motionSet.motions.Single();
+            var window = part.events.OfType<ComboWindowEvent>().Single();
+            var baseline = original.events.OfType<ComboWindowEvent>().Single();
+            var hit = part.events.OfType<BeginCollisionEvent>().OrderBy(e => e.endTime).Last();
+            Assert.That(part.motionClip, Is.SameAs(original.motionClip));
+            Assert.That(baseline.startTime, Is.EqualTo(0.75f).Within(0.001f));
+            Assert.That(window.startTime, Is.InRange(hit.startTime, hit.endTime));
+            Assert.That(window.endTime, Is.EqualTo(baseline.endTime));
+            Assert.That(hit.endTime, Is.EqualTo(original.events.OfType<BeginCollisionEvent>().Max(e => e.endTime)));
+        }
+
+        [Test]
+        public void 강공격은_세_타를_유지하고_갑옷_가르기만_해금한다()
         {
             var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>("Assets/10.Datas/Party/SkillTree/CharacterSkillTree_Raon.asset");
             var service = new CharacterSkillProgressionService();
             var type = global::UPlayGround.Data.EnumType.CharacterActorType.Raon;
             service.Configure(new[] { tree }, new SkillPointRule(), _ => 50);
             var sequence = Set.GetCombatSequence(PlayerCombatAbilitySlot.HeavyCombo);
-            Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(5));
+            Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(3));
+            Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.False);
             foreach (string node in new[] { "Bokusei.Attack.SharpenedEdge", "Bokusei.Attack.KeenEye", "Bokusei.Attack.FlowingNinth", "Bokusei.Attack.HeavyFinisher" })
                 Assert.That(service.TryTakeNode(type, node), Is.True, node);
-            Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(6));
+            Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(3));
+            Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.True);
             Assert.That(service.TryRespec(type), Is.True);
-            Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(5));
+            Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(3));
+            Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.False);
         }
 
         [Test]
@@ -58,50 +125,50 @@ namespace UPlayGround.Ability.Tests
                 Is.Not.SameAs(mapping.GetAbilityMotionAsset(new MotionKey("Katana.Light.00")).motionSet.motions[0].motionClip));
         }
 
-        [Test]
-        public void 빈입력의_훈련힌트만_시작패턴을_표시한다()
+        [TestCase(0, "Katana.Rising")]
+        [TestCase(1, "Katana.Sweep")]
+        [TestCase(2, "Katana.Armor")]
+        [TestCase(3, "Katana.Cut")]
+        [TestCase(4, "Katana.Cut")]
+        [TestCase(5, "Katana.Cut")]
+        public void 무기_마무리는_적중과_무관하게_현재_모션을_따른다(int index, string expected)
         {
             var view = PlayerCombatAbilityDataView.Build(Set);
-            var hints = new List<ComboRouteResolver.ComboRouteHint>();
-            ComboRouteResolver.CollectHints(new ComboInputToken[0], view.comboRoutes, null, true, null, hints);
-            Assert.That(hints, Is.Empty);
-            ComboRouteResolver.CollectHints(new ComboInputToken[0], view.comboRoutes, null, true, null, hints, true);
-            Assert.That(hints.Count, Is.EqualTo(12));
-            Assert.That(hints.All(h => h.MatchedLength == 0), Is.True);
-            ComboRouteResolver.CollectHints(new ComboInputToken[0], view.comboRoutes, null, false, null, hints, true);
-            Assert.That(hints.Count, Is.EqualTo(2));
-            Assert.That(hints.All(h => h.Route.groundCondition == RouteGroundCondition.Airborne), Is.True);
+            var input = new[] { ComboInputToken.HeavyAttack };
+            foreach (bool hit in new[] { false, true })
+            {
+                var context = new ComboRouteContext(new MotionKey($"Katana.Light.{index:00}"), hit);
+                var route = ComboRouteResolver.Resolve(input, view.comboRoutes, null, true, context: context);
+                Assert.That(route?.routeName, Is.EqualTo(expected));
+                Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, true, _ => false, context), Is.Null);
+                Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, false, context: context), Is.Null);
+            }
         }
 
-        [TestCase(1, "Raon.ShortFinish")]
-        [TestCase(2, "Raon.LinkedFinish")]
-        [TestCase(3, "Raon.FullFinish")]
-        public void 약공격_횟수에_맞는_강공격_분기를_선택한다(int lightCount, string expected)
+        [TestCase(ComboInputToken.LightAttack, "Raon.Flow.SkillLight")]
+        [TestCase(ComboInputToken.HeavyAttack, "Raon.Flow.SkillHeavy")]
+        public void 스킬_후속은_장착_슬롯과_무관하게_모션으로_구별한다(ComboInputToken token, string expected)
         {
             var view = PlayerCombatAbilityDataView.Build(Set);
-            var tokens = Enumerable.Repeat(ComboInputToken.LightAttack, lightCount).ToList();
-            tokens.Add(ComboInputToken.HeavyAttack);
-            var route = ComboRouteResolver.Resolve(tokens, view.comboRoutes, null, true);
-            Assert.That(route?.routeName, Is.EqualTo(expected));
-            Assert.That(ComboRouteResolver.Resolve(tokens, view.comboRoutes, null, true, _ => false), Is.Null);
-        }
-
-        [TestCase(ComboInputToken.LightAttack, "Raon.SkillLight")]
-        [TestCase(ComboInputToken.HeavyAttack, "Raon.SkillHeavy")]
-        public void 스킬에서_시작한_후속입력을_해석한다(ComboInputToken followup, string expected)
-        {
-            var view = PlayerCombatAbilityDataView.Build(Set);
-            var route = ComboRouteResolver.Resolve(new[] { ComboInputToken.Skill1, followup }, view.comboRoutes, null, true);
+            var route = ComboRouteResolver.Resolve(new[] { token }, view.comboRoutes, null, true,
+                context: new ComboRouteContext(new MotionKey("Raon.Ability")));
             Assert.That(route?.routeName, Is.EqualTo(expected));
         }
 
         [Test]
-        public void 공유_체인과_궁극기_및_성장_해금을_보존한다()
+        public void 라온_체인과_궁극기_및_성장_해금을_보존한다()
         {
             Assert.That(Set.baseSet, Is.Not.Null);
             foreach (PlayerCombatAbilitySlot slot in System.Enum.GetValues(typeof(PlayerCombatAbilitySlot)))
             {
-                if (slot == PlayerCombatAbilitySlot.DashAttack)
+                if (slot is PlayerCombatAbilitySlot.LightCombo or PlayerCombatAbilitySlot.HeavyCombo or PlayerCombatAbilitySlot.JumpCombo)
+                {
+                    var sequence = Set.GetCombatSequence(slot);
+                    CollectionAssert.AreEqual(Set.baseSet.GetCombatSequence(slot), sequence);
+                    Assert.That(sequence.Count, Is.EqualTo(slot == PlayerCombatAbilitySlot.LightCombo ? 6 :
+                        slot == PlayerCombatAbilitySlot.HeavyCombo ? 3 : 4));
+                }
+                else if (slot == PlayerCombatAbilitySlot.DashAttack)
                 {
                     Assert.That(Set.GetCombatAbility(slot).abilityId, Is.EqualTo("Player.Raon.DashEntry"));
                     Assert.That(Set.GetCombatAbility(slot, 1), Is.SameAs(Set.baseSet.GetCombatAbility(slot, 1)));
@@ -120,70 +187,19 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 확장분기는_지상공중을_구분하고_독립된_후속창을_갖는다()
-        {
-            var view = PlayerCombatAbilityDataView.Build(Set);
-            var mapping = AssetDatabase.LoadAssetAtPath<ActorAnimationMotionSet>("Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bokusei_KatanaAnimationSet.asset");
-            foreach (var definition in Set.comboRoutes.Where(r => !r.routeId.StartsWith("Raon.Flow.") && r.ability.abilityId.StartsWith("Player.Raon.") && r.inputPattern[0] != ComboInputToken.Skill1))
-            {
-                bool grounded = definition.groundCondition == RouteGroundCondition.Grounded;
-                var route = ComboRouteResolver.Resolve(definition.inputPattern, view.comboRoutes, null, grounded);
-                Assert.That(route?.routeName, Is.EqualTo(definition.routeId));
-                var motion = mapping.GetAbilityMotionAsset(route.attackInfo.motionKey);
-                Assert.That(motion, Is.Not.Null);
-                var events = motion.motionSet.motions[0].events;
-                var hits = events.OfType<BeginCollisionEvent>().ToArray();
-                Assert.That(hits, Is.Not.Empty);
-                Assert.That(hits.All(e => e.hitPhaseIndex < route.attackInfo.baseInfo.hitPhases.Count), Is.True);
-                var window = events.OfType<ComboWindowEvent>().Single();
-                Assert.That(window.startTime, Is.GreaterThanOrEqualTo(hits.Max(h => h.endTime)));
-                Assert.That(window.endTime, Is.GreaterThan(window.startTime));
-                Assert.That(window.endTime, Is.LessThanOrEqualTo(motion.motionSet.TotalDuration));
-                if (definition.inputPattern.Last() == ComboInputToken.HeavyAttack)
-                    Assert.That(definition.ability.cost.value, Is.GreaterThan(0));
-            }
-        }
-
-        [Test]
-        public void 현재_모션의_후속이_오래된_입력패턴보다_우선한다()
-        {
-            var view = PlayerCombatAbilityDataView.Build(Set);
-            var route = ComboRouteResolver.Resolve(new[] { ComboInputToken.LightAttack, ComboInputToken.LightAttack, ComboInputToken.LightAttack, ComboInputToken.HeavyAttack },
-                view.comboRoutes, null, true, context: new ComboRouteContext(new MotionKey("Katana.Light.01"), true));
-            Assert.That(route?.attackInfo.motionKey.value, Is.EqualTo("Katana.Heavy.01"));
-        }
-
-        [Test]
-        public void 적중과_헛치기_및_미해금은_서로_다른_후속을_선택한다()
-        {
-            var view = PlayerCombatAbilityDataView.Build(Set);
-            var input = new[] { ComboInputToken.HeavyAttack };
-            var hit = new ComboRouteContext(new MotionKey("Katana.Light.05"), true);
-            var miss = new ComboRouteContext(new MotionKey("Katana.Light.05"));
-            Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, true, context: hit)?.attackInfo.motionKey.value,
-                Is.EqualTo("Katana.Heavy.05"));
-            Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, true, context: miss)?.attackInfo.motionKey.value,
-                Is.EqualTo("Katana.Heavy.00"));
-            Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, true,
-                r => r.ability.abilityId != "Player.Katana.Heavy.05", hit)?.attackInfo.motionKey.value, Is.EqualTo("Katana.Heavy.00"));
-            Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, true, context: default), Is.Null);
-            Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, false, context: hit), Is.Null);
-        }
-
-        [Test]
         public void 연계로_기록을_소비한_뒤에도_현재공격의_후속힌트를_표시한다()
         {
             var view = PlayerCombatAbilityDataView.Build(Set);
             var hints = new List<ComboRouteResolver.ComboRouteHint>();
             ComboRouteResolver.CollectHints(new ComboInputToken[0], view.comboRoutes, null, true, null, hints,
-                context: new ComboRouteContext(new MotionKey("Raon.CrossCut"), true));
+                context: new ComboRouteContext(new MotionKey("Katana.Light.05"), true));
             Assert.That(hints.Any(h => h.NextToken == ComboInputToken.LightAttack), Is.True);
             Assert.That(hints.Any(h => h.NextToken == ComboInputToken.HeavyAttack), Is.True);
             Assert.That(hints.All(h => h.Route.HasSourceCondition), Is.True);
         }
 
         [Test]
-        public void 모든_약강_체인은_후속창과_짧은_분기진입을_가진다()
+        public void 모든_약강_체인은_후속창이_있고_난무는_네번째로_돌아간다()
         {
             var mapping = AssetDatabase.LoadAssetAtPath<ActorAnimationMotionSet>("Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bokusei_KatanaAnimationSet.asset");
             var view = PlayerCombatAbilityDataView.Build(Set);
@@ -205,11 +221,12 @@ namespace UPlayGround.Ability.Tests
                         Assert.That(window.endTime, Is.LessThanOrEqualTo(part.Duration), ability.name);
                         Assert.That(hits.All(h => h.hitPhaseIndex < payload.attackInfo.baseInfo.hitPhases.Count), Is.True);
                     }
-                    if (slot == PlayerCombatAbilitySlot.LightCombo && i < 3) continue;
-                    bool hasShortEntry = view.comboRoutes.Any(r => r.HasSourceCondition && r.ability == ability);
-                    if (slot == PlayerCombatAbilitySlot.LightCombo && i > 0)
-                        hasShortEntry |= view.comboRoutes.Any(r => r.HasSourceCondition && r.ability == sequence[i - 1]);
-                    Assert.That(hasShortEntry, Is.True, ability.name);
+                    if (slot == PlayerCombatAbilitySlot.LightCombo && i == sequence.Count - 1)
+                    {
+                        var loop = ComboRouteResolver.Resolve(new[] { ComboInputToken.LightAttack }, view.comboRoutes,
+                            null, true, context: new ComboRouteContext(payload.attackInfo.motionKey));
+                        Assert.That(loop?.ability, Is.SameAs(sequence[3]));
+                    }
                 }
             }
         }
@@ -218,7 +235,8 @@ namespace UPlayGround.Ability.Tests
         public void 스킬_후속창은_마지막_타격_뒤에_열리고_원본_모션은_유지한다()
         {
             var skill = Set.GetPlayerAbility(PlayerSkillSlot.Ability);
-            Assert.That(skill.variants.Count, Is.EqualTo(1));
+            Assert.That(skill.variants.Count, Is.EqualTo(2));
+            Assert.That(skill.variants[1].condition.minResource, Is.EqualTo(3f));
             Assert.That(skill.cooldown.durationSeconds, Is.EqualTo(Set.baseSet.GetPlayerAbility(PlayerSkillSlot.Ability).cooldown.durationSeconds));
             var payload = (UPlayGroundMotionAbilityPayloadSO)skill.variants[0].executionPayload;
             var mapping = AssetDatabase.LoadAssetAtPath<ActorAnimationMotionSet>("Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bokusei_KatanaAnimationSet.asset");

@@ -63,6 +63,10 @@ namespace UPlayGround.Data.Ability
         public int priority;
         [Min(0f)] public float perfectWindow;
         public GameplayAbilitySO enhancedAbility;
+        public GameplayAbilitySO perfectUnlockAbility;
+        [UnityEngine.Min(0)] public float dodgeResumeSeconds;
+        [Min(0f)] public float routeBreakMultiplier = 1f;
+        [Min(0)] public int bladeEnergyOnHit;
         [Min(0f)] public float enhancedDamageMultiplier = 1.15f;
         [Min(0f)] public float enhancedPoiseMultiplier = 1.15f;
         public GameplayTag enhancedGrantTagId;

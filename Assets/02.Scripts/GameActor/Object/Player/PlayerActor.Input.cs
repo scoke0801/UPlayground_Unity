@@ -56,6 +56,9 @@ namespace UPlayGround
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Attack,      null,                    OnInputPerformedAttack,      null, CanInputGlidingRestrictedAction, null, layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.HeavyAttack, OnHeavyAttackStarted,    null,                        OnHeavyAttackCanceled, CanInputGlidingRestrictedAction, CancelHeldInputState, layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillAbility, OnInputStartedSkill_1, OnInputPerformedSkill_1, OnInputCanceledSkill_1, CanInputGlidingRestrictedAction, CancelHeldInputState, layer);
+            I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillAbility2, OnInputStartedSkill_4, OnInputPerformedSkill_4, OnInputCanceledSkill_4, CanInputGlidingRestrictedAction, CancelHeldInputState, layer);
+            I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillAbility3, OnInputStartedSkill_5, OnInputPerformedSkill_5, OnInputCanceledSkill_5, CanInputGlidingRestrictedAction, CancelHeldInputState, layer);
+            I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillAbility4, OnInputStartedSkill_6, OnInputPerformedSkill_6, OnInputCanceledSkill_6, CanInputGlidingRestrictedAction, CancelHeldInputState, layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillUltimate, OnInputStartedSkill_2, OnInputPerformedSkill_2, OnInputCanceledSkill_2, CanInputGlidingRestrictedAction, CancelHeldInputState, layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.ElementBuff, OnInputStartedElementalImbue, OnInputPerformedElementalImbue, OnInputCanceledElementalImbue, CanInputGlidingRestrictedAction, CancelHeldInputState, layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Equip,       null,                    OnInputPerformedEquipWeapon, null, CanInputGlidingRestrictedAction, null, layer);
@@ -85,6 +88,9 @@ namespace UPlayGround
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Attack,      null,                    OnInputPerformedAttack,      null);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.HeavyAttack, OnHeavyAttackStarted,    null,                        OnHeavyAttackCanceled);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillAbility, OnInputStartedSkill_1, OnInputPerformedSkill_1, OnInputCanceledSkill_1);
+            I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillAbility2, OnInputStartedSkill_4, OnInputPerformedSkill_4, OnInputCanceledSkill_4);
+            I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillAbility3, OnInputStartedSkill_5, OnInputPerformedSkill_5, OnInputCanceledSkill_5);
+            I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillAbility4, OnInputStartedSkill_6, OnInputPerformedSkill_6, OnInputCanceledSkill_6);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SkillUltimate, OnInputStartedSkill_2, OnInputPerformedSkill_2, OnInputCanceledSkill_2);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.ElementBuff, OnInputStartedElementalImbue, OnInputPerformedElementalImbue, OnInputCanceledElementalImbue);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Equip,       null,                    OnInputPerformedEquipWeapon, null);
@@ -127,8 +133,19 @@ namespace UPlayGround
         }
         private void OnInputPerformedWalk(InputAction.CallbackContext obj)
             => MoveAnimType = MoveAnimType == BaseMoveAnimType.Walk ? BaseMoveAnimType.Run : BaseMoveAnimType.Walk;
+        private float _heavyPressedAt;
+
+        /// <summary>회피 전 누르고 있던 강공격을 복귀 시 새로 누른 입력으로 해석하지 않는다.</summary>
+        internal void CancelHeldHeavyAttack()
+        {
+            _chargeAttackHeld = false;
+            _chargeHoldTime = 0f;
+            _heavyInputCondition = InputCondition.None;
+        }
+
         private void OnHeavyAttackStarted(InputAction.CallbackContext obj)
         {
+            _heavyPressedAt = Time.unscaledTime;
             _chargeHoldTime   = 0f;
             _chargeAttackHeld = true;
         }
@@ -141,7 +158,7 @@ namespace UPlayGround
                 InputMgr.InputBuffer.AddInput(
                     PlayerAction.HeavyAttack,
                     bufferTime: PlayerInputBufferPolicy.GetDuration(PlayerAction.HeavyAttack),
-                    replaceExisting: true);
+                    replaceExisting: true, physicalTime: _heavyPressedAt);
                 _heavyInputCondition = InputCondition.Pressed;
             }
             _chargeAttackHeld = false;
@@ -151,6 +168,15 @@ namespace UPlayGround
             _attackInputCondition = InputCondition.Pressed;
         }
         private void OnInputPerformedEquipWeapon(InputAction.CallbackContext obj)  => _equipInputCondition    = InputCondition.Pressed;
+        private void OnInputStartedSkill_4(InputAction.CallbackContext obj) => SetSkillHeld((int)PlayerSkillSlot.Skill2, true);
+        private void OnInputPerformedSkill_4(InputAction.CallbackContext obj) => _skillInputCondition[(int)PlayerSkillSlot.Skill2] = InputCondition.Pressed;
+        private void OnInputCanceledSkill_4(InputAction.CallbackContext obj) => SetSkillReleased((int)PlayerSkillSlot.Skill2);
+        private void OnInputStartedSkill_5(InputAction.CallbackContext obj) => SetSkillHeld((int)PlayerSkillSlot.Skill3, true);
+        private void OnInputPerformedSkill_5(InputAction.CallbackContext obj) => _skillInputCondition[(int)PlayerSkillSlot.Skill3] = InputCondition.Pressed;
+        private void OnInputCanceledSkill_5(InputAction.CallbackContext obj) => SetSkillReleased((int)PlayerSkillSlot.Skill3);
+        private void OnInputStartedSkill_6(InputAction.CallbackContext obj) => SetSkillHeld((int)PlayerSkillSlot.Skill4, true);
+        private void OnInputPerformedSkill_6(InputAction.CallbackContext obj) => _skillInputCondition[(int)PlayerSkillSlot.Skill4] = InputCondition.Pressed;
+        private void OnInputCanceledSkill_6(InputAction.CallbackContext obj) => SetSkillReleased((int)PlayerSkillSlot.Skill4);
         private void OnInputStartedSkill_1(InputAction.CallbackContext obj) => SetSkillHeld(0, true);
         private void OnInputPerformedSkill_1(InputAction.CallbackContext obj)      => _skillInputCondition[0] = InputCondition.Pressed;
         private void OnInputCanceledSkill_1(InputAction.CallbackContext obj) => SetSkillReleased(0);
@@ -245,6 +271,7 @@ namespace UPlayGround
 
         private bool CanInputInteract()
         {
+            if (RescueAvailable || !IsAlive()) return false;
             if (!CanInputGlidingRestrictedAction()) return false;
             if (GetCombat()?.FindSpecialBreakAttackTarget() != null)
                 return true;

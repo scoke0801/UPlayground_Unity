@@ -21,6 +21,7 @@ using UPlayGround.Ability.Core;
 using UPlayGround.Gameplay.Tag;
 using UPlayGround.Gameplay.Ability;
 using UPlayGround.Data.Reward;
+using UPlayGround.Data.Sound;
 
 namespace UPlayGround
 {
@@ -199,16 +200,6 @@ namespace UPlayGround
             if (request.IsSpecialBreak)
                 return IsAlive() && _breakGauge != null && _breakGauge.IsExposed;
 
-            if (_combat != null && _combat.IsGuarding)
-            {
-                if (MovementController.CurrentState is EnemyGuardState guardState)
-                {
-                    // AttackData 재구체화는 실제 가드 블록 처리에만 필요하므로 이 분기 안에서 할당한다.
-                    guardState.OnAttackBlocked(request.ToReactionData());
-                    return false;
-                }
-            }
-
             if (!CanTakeDamage())
             {
                 RuntimeLog.TraceThrottled(
@@ -223,11 +214,27 @@ namespace UPlayGround
             return true;
         }
 
+        internal MonsterDefenseQuery BuildCombatDefenseQuery()
+            => new MonsterDefenseQuery(
+                _combat != null && _combat.IsGuarding && MovementController.CurrentState is EnemyGuardState,
+                CanTakeDamage(),
+                transform.forward,
+                Definition != null ? Definition.EffectiveCombatDefensePolicy : null);
+
         public CombatResult ResolveHit(in HitRequest request)
             => CombatResolutionPipeline.ResolveMonsterHit(this, request, BreakGauge);
 
         public CombatResult ApplyResolvedHit(in HitRequest request, in CombatResult combatResult)
         {
+            if (combatResult.DefenseOutcome == DefenseOutcome.Block)
+            {
+                // AttackData 재구체화는 실제 가드 블록 처리에만 필요하므로 이 분기 안에서 할당한다.
+                if (MovementController.CurrentState is EnemyGuardState guardState)
+                    guardState.OnAttackBlocked(request.ToReactionData());
+                return combatResult;
+            }
+
+            bool isGuardBroken = combatResult.DefenseOutcome == DefenseOutcome.GuardBreak;
             DamageResult damageResult = combatResult.Damage;
             float finalDamage = combatResult.FinalDamage;
             MonsterFatalDamageResolution fatalDamageResolution =
@@ -278,7 +285,7 @@ namespace UPlayGround
             AbilitySystem.ApplyResolvedDamage(finalDamage, request.Attacker?.AbilitySystem);
 
             // 충돌음은 피격자 소유. 이 지점이 몬스터가 받는 모든 피해(근접·투사체·잔류 판정)의 단일 깔때기다.
-            if (finalDamage > 0f)
+            if (finalDamage > 0f && !request.GroupImpact)
                 CombatFeedbackDispatcher.PlayDamageImpact(appliedCombatResult);
 
             if (_uiHpBar == null) AttachHpUI();
@@ -303,10 +310,17 @@ namespace UPlayGround
             bool canIssueHitTrigger = _externalHitReactionSuppressionCount <= 0 && _burrowExposure == null;
             ReactionDecision reactionDecision = OnDamaged(
                 combatResult.Hit,
+                isGuardBroken,
                 out ResourceChangeSet appliedResources);
             if (_currentHealth <= 0)
                 OnDeath();
-            if (IsAlive() && canIssueHitTrigger)
+            if (isGuardBroken)
+            {
+                // 가드 브레이크 경직이 이번 타격의 리액션이다. 피격 트리거를 함께 내면 상태가 두 번 바뀐다.
+                if (IsAlive() && canIssueHitTrigger)
+                    EnterGuardBreak();
+            }
+            else if (IsAlive() && canIssueHitTrigger)
             {
                 GameplayTag triggerTag = ResolveMonsterHitTrigger(
                     combatResult.Hit,
@@ -533,6 +547,7 @@ namespace UPlayGround
 
         protected virtual ReactionDecision OnDamaged(
             in HitContext hit,
+            bool isGuardBroken,
             out ResourceChangeSet appliedResources)
         {
             float poiseDamageApplied = 0f;
@@ -566,6 +581,13 @@ namespace UPlayGround
 
             // 노출(브레이크 가능) 중에도 무방비 경직 없이 정상 리액션한다.
             // 받는 피해 증가(DamageTakenMultiplier)는 TakeDamage 단계에서 이미 적용된다.
+
+            if (isGuardBroken)
+            {
+                CombatFeedbackDispatcher.ApplyColorHit(_colorChanger);
+                appliedResources = new ResourceChangeSet(0f, -poiseDamageApplied, -breakDamageApplied);
+                return new ReactionDecision(false, true, true, CombatReactionState.Stun);
+            }
 
             // [카운터 반격 적중] 패리/퍼펙트 가드 반격이 적중하면 무조건 '가벼운 밀쳐냄'을 적용한다.
             // 패리 직후 몬스터는 Stun 상태이고 CanPlayHitReaction이 "Stun"을 제외하므로 일반 리액션 경로로는
@@ -1479,6 +1501,11 @@ namespace UPlayGround
                     definition);
             }
 
+            // 매번 원본 프로필 적용 직후에만 보정하여 풀 재사용 시 배율이 누적되지 않는다.
+            float partyScale = Svc.Party?.EnemyHealthScale ?? 1f;
+            if (partyScale > 1 && definition.attributeProfile != null)
+                AbilitySystem.Attributes.SetBase(global::UPlayGround.Data.Stat.Attributes.Vital.MaxHealth,
+                    _maxHealth * partyScale);
             ResetHealthFromStats();
             OnHealthChanged?.Invoke(_currentHealth, _maxHealth);
 
@@ -1535,6 +1562,13 @@ namespace UPlayGround
         // 도메인 리로드 비활성(Enter Play Mode Options) 환경에서 이전 세션의 destroyed 참조가 잔존하지 않도록 초기화.
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         private static void ResetStatics() => _exposedMonsters.Clear();
+
+        /// <summary>한 창의 대표 피격자가 확정된 직후 충돌음과 진동을 한 번만 낸다.</summary>
+        public void PlayGroupedImpact(in CombatResult result, Data.Combat.PlayerImpactRole role, bool exposed)
+        {
+            if (result.Victim == this && result.DamageApplied && result.FinalDamage > 0f)
+                CombatFeedbackDispatcher.PlayDamageImpact(result.Hit, result.Damage.IsCritical, role, exposed);
+        }
 
         private void OnBreakExposed(MonsterBreakGauge breakGauge)
         {
@@ -1665,6 +1699,19 @@ namespace UPlayGround
         /// 플레이어 패리에 의해 공격이 무효화됐을 때 호출.
         /// AI 컨트롤러에 패리 알림 후 스턴 상태로 강제 전환한다.
         /// </summary>
+        /// <summary>가드가 깨진 몬스터를 전용 모션의 무방비 경직으로 보낸다.</summary>
+        private void EnterGuardBreak()
+        {
+            CombatDefensePolicySO policy = Definition != null ? Definition.EffectiveCombatDefensePolicy : null;
+            float staggerSeconds = policy != null
+                ? policy.monsterGuardBreakStaggerSeconds
+                : CombatDefensePolicySO.DefaultMonsterGuardBreakStaggerSeconds;
+
+            Svc.Sound?.PlaySfx(GameSoundKey.CombatGuard, transform.position);
+            MovementController.TransitionToState(
+                new EnemyStunState(MovementController, staggerSeconds, preferGuardBreakMotion: true));
+        }
+
         public void OnParried()
         {
             RuntimeLog.Trace(

@@ -42,6 +42,8 @@ namespace UPlayGround.State
                 return;
             }
             _dodgeStarted = true;
+            playerActor.CancelHeldHeavyAttack();
+            PlayerAttackInputArbiter.TryConsumeAttackInput(out _);
             Svc.EventPublisher?.Send(GameMilestoneEvent.Dodged);
             playerActor.ComboInputTracker.Push(ComboInputToken.Dodge);
             _invincibilityEndsAt = Time.time + playerActor.CurrentDodgeIFrameSeconds;
@@ -85,6 +87,8 @@ namespace UPlayGround.State
         }
         private void ChangeToNextState()
         {
+            if (_dodgeStarted) playerActor.GetCombat()?.FinishDodge();
+            else playerActor.GetCombat()?.ForgetDodge();
             // 이동 입력이 있으면 GroundMove, 없으면 Idle
             if (playerController.HasMoveInput())
             {

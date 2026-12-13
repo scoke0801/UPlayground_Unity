@@ -26,29 +26,31 @@ namespace UPlayGround.Components
         {
             MonsterActor monsterActor = ResolveFinishTarget(target);
             if (monsterActor == null || !monsterActor.CanTakeDamage()) return false;
-            if (monsterActor.Grade == MonsterActorGrade.Weak) return false;
-            if (monsterActor.Grade == MonsterActorGrade.Boss && !_finishAttackAllowBoss) return false;
-            if (monsterActor.GetCurrentHealth() > GetFinishAttackHealthThreshold(monsterActor)) return false;
-            if (RequiresFinishAttackBreakState(monsterActor) && !IsInFinishAttackBreakState(monsterActor)) return false;
+            var policy = Svc.Party?.ExecutionPolicy;
+            if (policy == null || !policy.CanExecute(monsterActor.Grade,
+                    monsterActor.GetCurrentHealth(), monsterActor.MaxHealth, IsInFinishAttackBreakState(monsterActor)))
+                return false;
 
             if (!requirePositionCheck)
                 return true;
 
-            if (GetAttackWarpTarget(monsterActor.transform, _finishAttackSearchRange) == null)
+            if (GetAttackWarpTarget(monsterActor.transform, policy.searchRange) == null)
                 return false;
 
             Vector3 dir = monsterActor.transform.position - transform.position;
             dir.y = 0f;
-            if (dir.sqrMagnitude > _finishAttackSearchRange * _finishAttackSearchRange) return false;
+            if (dir.sqrMagnitude > policy.searchRange * policy.searchRange) return false;
             if (dir.sqrMagnitude <= 0.001f) return true;
 
-            return Vector3.Angle(transform.forward, dir) <= _finishAttackSearchAngle;
+            return Vector3.Angle(transform.forward, dir) <= policy.searchAngle;
         }
 
         public Transform FindFinishableTarget()
         {
+            var policy = Svc.Party?.ExecutionPolicy;
+            if (policy == null) return null;
             Vector3    origin  = transform.position;
-            Collider[] hits    = Physics.OverlapSphere(origin, _finishAttackSearchRange, _targetLayerMask);
+            Collider[] hits    = Physics.OverlapSphere(origin, policy.searchRange, _targetLayerMask);
 
             Transform bestTarget   = null;
             float     bestDistSq   = float.MaxValue;
@@ -85,32 +87,6 @@ namespace UPlayGround.Components
                    ?? target.GetComponentInParent<MonsterActor>();
         }
 
-        private float GetFinishAttackHealthThreshold(MonsterActor monsterActor)
-        {
-            float maxHealth = Mathf.Max(1f, monsterActor.MaxHealth);
-            float healthRate = monsterActor.Grade switch
-            {
-                MonsterActorGrade.Elite => _finishAttackEliteHealthRate,
-                MonsterActorGrade.Boss  => _finishAttackBossHealthRate,
-                _                       => _finishAttackNormalHealthRate,
-            };
-
-            float minThreshold = Mathf.Max(0f, _finishAttackDamageThreshold);
-            float maxThreshold = Mathf.Max(minThreshold, _finishAttackMaxHealthThreshold);
-            return Mathf.Clamp(maxHealth * Mathf.Clamp01(healthRate), minThreshold, maxThreshold);
-        }
-
-        private bool RequiresFinishAttackBreakState(MonsterActor monsterActor)
-        {
-            return monsterActor.Grade switch
-            {
-                MonsterActorGrade.Normal => _finishAttackRequireBreakForNormal,
-                MonsterActorGrade.Elite => _finishAttackRequireBreakForElite,
-                MonsterActorGrade.Boss  => _finishAttackRequireBreakForBoss,
-                _                       => _finishAttackRequireBreakForNormal,
-            };
-        }
-
         private static bool IsInFinishAttackBreakState(MonsterActor monsterActor)
         {
             if (monsterActor.BreakGauge != null && monsterActor.BreakGauge.IsExposed)
@@ -122,6 +98,7 @@ namespace UPlayGround.Components
 
         public Transform FindSpecialBreakAttackTarget()
         {
+            if (_playerActor != null && _playerActor.RescueAvailable) return null;
             Vector3 origin = transform.position;
             Vector3 forward = transform.forward;
             float searchRange = _specialBreakAttackData != null

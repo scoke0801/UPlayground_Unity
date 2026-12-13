@@ -270,6 +270,7 @@ namespace UPlayGround.Data.Party
         public int spentPoints;
         public List<SkillPointGrantEntry> bonusPointGrants = new();
         public List<SkillNodeRankEntry> takenNodes = new();
+        public List<string> equippedSkillIds = new();
     }
 
     /// <summary>레벨에서 다시 계산할 수 없는 스킬 트리 원인 데이터만 저장한다.</summary>
@@ -279,6 +280,7 @@ namespace UPlayGround.Data.Party
         public int skillTreeVersion;
         public List<SkillPointGrantEntry> bonusPointGrants = new();
         public List<SkillNodeRankEntry> takenNodes = new();
+        public List<string> equippedSkillIds = new();
     }
 
     /// <summary>한 스킬 트리 버전 단계에서 변경된 노드 ID를 다음 버전 ID로 연결한다.</summary>

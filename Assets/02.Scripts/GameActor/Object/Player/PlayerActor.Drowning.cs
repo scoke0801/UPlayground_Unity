@@ -22,7 +22,12 @@ namespace UPlayGround
             AbilitySystem.ApplyResolvedDamage(_currentHealth + _maxHealth);
             if (_currentHealth > 0f) _currentHealth = 0f;
             OnHpChanged?.Invoke(_currentHealth, _maxHealth);
-            OnDeath(null);
+            if (_currentHealth <= 0f)
+            {
+                if (SafeFooting is Pose pose)
+                    ActorController?.Motor?.SetPositionAndRotation(pose.position, pose.rotation);
+                OnDeath(null);
+            }
         }
     }
 }

@@ -24,8 +24,18 @@ namespace UPlayGround.Components
         private bool _isExposed;
         private bool _hasBrokenOnce;
         private ulong _exposureSequence;
+        private ulong _companionResponseSequence;
+
+        /// <summary>한 노출마다 파티 응답을 최대 한 명에게만 배정한다. 펫의 구독과는 독립적이다.</summary>
+        public bool TryClaimCompanionResponse(ulong sequence)
+        {
+            if (!IsExposed || sequence != ExposureSequence || sequence == _companionResponseSequence) return false;
+            _companionResponseSequence = sequence;
+            return true;
+        }
 
         public bool IsExposed => _isExposed;
+        public ulong ExposureSequence => _exposureSequence;
         public bool IsRepeatCooldown => _repeatCooldownTimer > 0f;
         public bool UseBreakGauge => _data != null && _data.useBreakGauge;
         public float GaugePercent => MaxGauge > 0f ? _currentGauge / MaxGauge : 0f;
@@ -122,23 +132,30 @@ namespace UPlayGround.Components
         {
             if (!CanAccumulate()) return 0f;
 
-            if (hit.ForceBreakExpose)
+            if (hit.ForceBreakExpose && hit.Attacker is not CompanionActor)
             {
                 float before = _currentGauge;
                 ForceExpose(hit.Attacker);
                 return Mathf.Max(0f, before - _currentGauge);
             }
 
-            float breakDamage = hit.BreakDamage;
+            return ApplyBreakDamage(hit.BreakDamage, hit.Attacker);
+        }
+
+        public float ApplyBreakDamage(float breakDamage, GameActor source)
+        {
+            if (!CanAccumulate()) return 0f;
             if (breakDamage <= 0f) return 0f;
 
             float finalBreakDamage = breakDamage * (1f - Mathf.Clamp01(_data.breakResist));
             float previousGauge = _currentGauge;
+            if (source is CompanionActor)
+                finalBreakDamage = Mathf.Min(finalBreakDamage, Mathf.Max(0f, _currentGauge - 1f));
             _currentGauge = Mathf.Max(0f, _currentGauge - finalBreakDamage);
             RefreshUi();
 
             if (_currentGauge <= 0f)
-                ForceExpose(hit.Attacker);
+                ForceExpose(source);
 
             return Mathf.Max(0f, previousGauge - _currentGauge);
         }

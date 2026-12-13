@@ -136,6 +136,7 @@ namespace UPlayGround.UI
 
         public void TryUse()
         {
+            if (UISvc.Party?.ActiveCharacter?.IsAlive() != true) return;
             var inventory = UISvc.Inventory;
             int itemId = ItemId;
             if (inventory == null || itemId <= 0)

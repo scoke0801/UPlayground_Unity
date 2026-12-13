@@ -114,7 +114,7 @@ namespace UPlayGround.State
 
             if (_combat != null && _combat.CanCombo)
             {
-                if (Svc.Input.InputBuffer.ConsumeInput(PlayerAction.Attack) != null)
+                if (Svc.Input.InputBuffer.ConsumeInput(PlayerAction.Attack) != null && _combat.CanChainJumpLight)
                 {
                     _comboInputted = true;
                     _comboIsFinish = false;

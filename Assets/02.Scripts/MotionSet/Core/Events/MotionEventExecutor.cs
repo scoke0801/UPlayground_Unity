@@ -77,6 +77,8 @@ namespace UPlayGround.Animation
             }
         }
 
+        public System.Predicate<MotionEventBase> EventFilter { get; set; }
+
         public void SetTargetObject(GameObject target)
         {
             _targetObject = target;
@@ -304,6 +306,7 @@ namespace UPlayGround.Animation
 
         private bool IsBlockedForEnemyTarget(MotionEventBase motionEvent)
         {
+            if (EventFilter != null && !EventFilter(motionEvent)) return true;
             if (motionEvent == null
                 || motionEvent.EnemyExecutionPolicy
                     == MotionEventEnemyExecutionPolicy.Allowed)

@@ -27,7 +27,11 @@ namespace UPlayGround.State
         /// 콤보 종료 경계에서 입력을 보존한 채 새 체인 진입 가능성을 검사할 때 사용한다.
         /// </summary>
         public static bool TryPeekAttackInput(out bool isHeavy)
+            => TryPeekAttackInput(out isHeavy, out _);
+
+        private static bool TryPeekAttackInput(out bool isHeavy, out UPlayGround.Input.BufferedInput input)
         {
+            input = null;
             isHeavy = false;
 
             var buffer = Svc.Input?.InputBuffer;
@@ -38,6 +42,7 @@ namespace UPlayGround.State
             if (heavy == null && light == null) return false;
 
             isHeavy = light == null || (heavy != null && heavy.Sequence > light.Sequence);
+            input = isHeavy ? heavy : light;
             return true;
         }
 
@@ -46,10 +51,13 @@ namespace UPlayGround.State
         /// 둘 다 없으면 false를 반환하고 아무것도 소비하지 않는다.
         /// </summary>
         public static bool TryConsumeAttackInput(out bool isHeavy)
+            => TryConsumeAttackInput(out isHeavy, out _);
+
+        public static bool TryConsumeAttackInput(out bool isHeavy, out UPlayGround.Input.BufferedInput input)
         {
             isHeavy = false;
 
-            if (!TryPeekAttackInput(out isHeavy)) return false;
+            if (!TryPeekAttackInput(out isHeavy, out input)) return false;
 
             var buffer = Svc.Input.InputBuffer;
             // 공격 상태는 "다음 공격" 의도를 하나만 소유한다.

@@ -81,6 +81,10 @@ namespace UPlayGround.Combat
             MonsterBreakGauge breakGauge)
         {
             HitContext hit = HitContext.Create(request, victim);
+            DefenseResult defense = DefenseResolver.ResolveMonsterDefense(victim.BuildCombatDefenseQuery(), hit);
+            if (!defense.ShouldApplyDamage)
+                return CombatResult.Build(hit, defense, default, ReactionDecision.None, ResourceChangeSet.Empty);
+
             DamageResult damage = request.IsSpecialBreak
                 ? DamageResolver.ResolveSpecialBreakDamage(
                     victim,
@@ -88,7 +92,7 @@ namespace UPlayGround.Combat
                     request.SpecialFixedDamage,
                     request.SpecialMinReferenceHealth)
                 : DamageResolver.ResolveMonsterDamage(victim, hit, breakGauge);
-            return BuildDamageResult(hit, DefenseResult.None, damage);
+            return BuildDamageResult(hit, defense, damage);
         }
 
         public static CombatResult WithReaction(in CombatResult result, in ReactionDecision reaction)

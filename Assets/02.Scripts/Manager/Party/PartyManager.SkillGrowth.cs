@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UPlayGround.Data.Ability;
+using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Party;
 
@@ -33,6 +34,39 @@ namespace UPlayGround.Manager
 
         public bool TryTakeSkillNode(CharacterActorType type, string nodeId) =>
             _skillProgression.TryTakeNode(type, nodeId);
+
+        public GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot) =>
+            _skillProgression.ResolveSkill(type, set, slot);
+
+        public string GetEquippedSkillName(CharacterActorType type, int index)
+        {
+            var set = GetCharacterDefinition(type)?.abilitySet;
+            if (set == null || set.GetSkillPool().Count == 0) return null;
+            return ResolveSkill(type, set, PlayerSkillLayout.At(index))?.presentation.displayName ?? "비어 있음";
+        }
+
+        public bool CycleEquippedSkill(CharacterActorType type, int index)
+        {
+            if (ActiveCharacter == null || ActiveCharacter.IsInCombat || (uint)index >= PlayerSkillLayout.EquippedCount)
+                return false;
+            var set = GetCharacterDefinition(type)?.abilitySet;
+            if (set == null) return false;
+            int count = set.GetSkillPool().Count;
+            var current = ResolveSkill(type, set, PlayerSkillLayout.At(index));
+            int start = 0;
+            for (int i = 0; i < count; i++)
+                if (set.GetPoolSkill(i) == current) start = i + 1;
+            for (int i = 0; i < count; i++)
+                if (_skillProgression.TryEquipSkill(type, set, index, (start + i) % count)) return true;
+            // 여분이 없으면 다음 장착 기술과 자리를 바꾼다. 비어 있는 칸으로도 옮길 수 있다.
+            for (int i = 1; i < PlayerSkillLayout.EquippedCount; i++)
+            {
+                int other = (index + i) % PlayerSkillLayout.EquippedCount;
+                if (ResolveSkill(type, set, PlayerSkillLayout.At(other)) != null)
+                    return _skillProgression.SwapSkillSlots(type, set, index, other);
+            }
+            return false;
+        }
 
         public bool TryRespecSkillTree(CharacterActorType type) =>
             _skillProgression.TryRespec(type);

@@ -30,7 +30,11 @@
         public const string Attack = "Attack";
         public const string HeavyAttack = "HeavyAttack";
         
+        public const string SkillModifier = "SkillModifier";
         public const string SkillAbility = "SkillAbility";
+        public const string SkillAbility2 = "SkillAbility2";
+        public const string SkillAbility3 = "SkillAbility3";
+        public const string SkillAbility4 = "SkillAbility4";
         public const string SkillUltimate = "SkillUltimate";
         
         public const string Interact = "Interact";
@@ -54,6 +58,9 @@
         public const string QuickSlot_Down = "QuickSlot_Down";
 
         public const string ElementBuff = "ElementBuff";
+
+        public static bool IsSkill(string action) => action is
+            SkillAbility or SkillAbility2 or SkillAbility3 or SkillAbility4 or SkillUltimate or ElementBuff;
 
         public const string Guide = "Guide";
     }
@@ -88,6 +95,9 @@
                 PlayerAction.Jump => MovementDuration,
                 PlayerAction.Dash => MovementDuration,
                 PlayerAction.SkillAbility => SkillDuration,
+                PlayerAction.SkillAbility2 => SkillDuration,
+                PlayerAction.SkillAbility3 => SkillDuration,
+                PlayerAction.SkillAbility4 => SkillDuration,
                 PlayerAction.SkillUltimate => SkillDuration,
                 PlayerAction.ElementBuff => SkillDuration,
                 PlayerAction.CharacterSwap_1 => StandardDuration,

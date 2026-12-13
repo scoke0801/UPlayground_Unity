@@ -299,6 +299,7 @@ namespace UPlayGround.Gameplay.Ability
             {
                 AbilityResourceType.Health => global::UPlayGround.Data.Stat.Attributes.Vital.Health,
                 AbilityResourceType.UltimateEnergy => global::UPlayGround.Data.Stat.Attributes.Resource.UltimateEnergy,
+                AbilityResourceType.BladeEnergy => global::UPlayGround.Data.Stat.Attributes.Resource.BladeEnergy,
                 AbilityResourceType.Forte => global::UPlayGround.Data.Stat.Attributes.Resource.Forte,
                 AbilityResourceType.Concerto => global::UPlayGround.Data.Stat.Attributes.Resource.Concerto,
                 AbilityResourceType.Stamina => global::UPlayGround.Data.Stat.Attributes.Resource.Stamina,
@@ -339,6 +340,7 @@ namespace UPlayGround.Gameplay.Ability
             {
                 AbilityResourceType.Health => global::UPlayGround.Data.Stat.Attributes.Vital.Health,
                 AbilityResourceType.UltimateEnergy => global::UPlayGround.Data.Stat.Attributes.Resource.UltimateEnergy,
+                AbilityResourceType.BladeEnergy => global::UPlayGround.Data.Stat.Attributes.Resource.BladeEnergy,
                 AbilityResourceType.Forte => global::UPlayGround.Data.Stat.Attributes.Resource.Forte,
                 AbilityResourceType.Concerto => global::UPlayGround.Data.Stat.Attributes.Resource.Concerto,
                 AbilityResourceType.Stamina => global::UPlayGround.Data.Stat.Attributes.Resource.Stamina,

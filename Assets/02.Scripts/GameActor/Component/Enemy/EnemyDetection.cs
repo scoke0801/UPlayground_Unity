@@ -242,6 +242,7 @@ namespace UPlayGround.Components
                 entry = new ThreatEntry(targetActor);
                 _threatEntries.Add(targetId, entry);
             }
+            if (targetActor is CompanionActor ally) threat *= ally.ThreatScale;
             entry.Score += Mathf.Max(0f, threat);
             entry.LastUpdatedTime = Time.time;
 

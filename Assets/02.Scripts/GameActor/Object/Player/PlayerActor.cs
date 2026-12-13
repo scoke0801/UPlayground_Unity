@@ -148,15 +148,15 @@ namespace UPlayGround
         // 직접 버튼이 연결된 스킬 슬롯(Ability, Ultimate, 공통 속성 부여).
         private List<InputCondition> _skillInputCondition = new List<InputCondition>
         {
-            InputCondition.None, InputCondition.None, InputCondition.None,
+            InputCondition.None, InputCondition.None, InputCondition.None, InputCondition.None, InputCondition.None, InputCondition.None,
         };
         private readonly List<bool> _skillInputHeld = new()
         {
-            false, false, false,
+            false, false, false, false, false, false,
         };
         private readonly List<InputCondition> _skillInputSnapshot = new()
         {
-            InputCondition.None, InputCondition.None, InputCondition.None,
+            InputCondition.None, InputCondition.None, InputCondition.None, InputCondition.None, InputCondition.None, InputCondition.None,
         };
 
         public override ActorAnimator      Animator              => _playerActorAnimator;

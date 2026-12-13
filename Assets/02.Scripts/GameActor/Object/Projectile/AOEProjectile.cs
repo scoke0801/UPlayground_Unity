@@ -248,18 +248,17 @@ namespace UPlayGround
 
                 attackData.environment = _environmentImpulses.Consume(damageable, _environmentPayload);
                 UPlayGround.Combat.CombatResult result =
-                    damageable.ReceiveHit(UPlayGround.Combat.HitRequest.FromAttackData(attackData));
+                    damageable.ReceiveHit(UPlayGround.Combat.HitRequest.FromAttackData(attackData, _ownerPlayerCombat != null));
 
                 // P4: 플레이어 소유 AOE attacker-side 피드백 통일.
                 // 대상별: 데미지 숫자 + 히트 VFX + 스킬 게이지. 임팩트(히트스톱/카메라/바이탈오브/킬캠)는 AOE당 1회.
-                if (_ownerPlayerCombat != null)
+                if (_ownerPlayerCombat != null && result.DamageApplied && result.FinalDamage > 0f)
                 {
                     _ownerPlayerCombat.ShowExternalHitFeedback(result);
                     _ownerPlayerCombat.NotifyAttackHit(attackData);
                     if (!_impactFeedbackApplied)
                     {
-                        _ownerPlayerCombat.ApplyExternalAttackImpact(attackData);
-                        _impactFeedbackApplied = true;
+                        _impactFeedbackApplied = _ownerPlayerCombat.ApplyExternalAttackImpact(attackData, result);
                     }
                 }
             }

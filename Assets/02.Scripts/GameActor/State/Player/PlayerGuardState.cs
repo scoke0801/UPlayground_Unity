@@ -162,6 +162,15 @@ namespace UPlayGround.State
         
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            // 가드는 정면만 막으므로, 유지 중에도 이동 입력 방향으로 돌아설 수 있어야 한다.
+            Vector3 aim = playerController.MoveInputVector;
+            if (aim.sqrMagnitude > 0.01f)
+            {
+                currentRotation = Quaternion.Slerp(
+                    currentRotation,
+                    Quaternion.LookRotation(aim.normalized, motor.CharacterUp),
+                    1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
+            }
             currentRotation = currentRotation.normalized;
         }
         
@@ -222,6 +231,8 @@ namespace UPlayGround.State
             if (isPerfectGuard)
             {
                 _combat.NotifyDefenseSucceeded(DefenseOutcome.PerfectGuard);
+                if (incomingAttack.attacker is MonsterActor attacker && Svc.Party?.ExecutionPolicy is { } policy)
+                    attacker.BreakGauge?.ApplyBreakDamage(policy.perfectGuardBreakDamage, playerActor);
 
                 // 공격자 경직 + 반격 창 열기 — Parryable 공격만 카운터 성립.
                 // (GuardableOnly/Unblockable은 퍼펙트 가드 피드백은 받되 카운터는 열리지 않는다.)

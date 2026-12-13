@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UPlayGround.Ability.Core;
 using UPlayGround.Data.Ability;
+using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Stat;
 
@@ -350,6 +351,60 @@ namespace UPlayGround.Data.Party
         }
 
         /// <summary>레벨에서 재계산할 수 없는 보너스 포인트와 노드 랭크만 저장한다.</summary>
+        public GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot)
+        {
+            if (set == null) return null;
+            int index = PlayerSkillLayout.EquippedIndex(slot);
+            if (index < 0 || set.GetSkillPool().Count == 0) return set.GetPlayerAbility(slot);
+            if (!_states.TryGetValue(type, out var state) || state.equippedSkillIds.Count == 0)
+                return set.GetPlayerAbility(slot);
+            if (index >= state.equippedSkillIds.Count) return null;
+            string id = state.equippedSkillIds[index];
+            if (string.IsNullOrEmpty(id) || state.equippedSkillIds.IndexOf(id) != index) return null;
+            int count = set.GetSkillPool().Count;
+            for (int i = 0; i < count; i++)
+            {
+                var skill = set.GetPoolSkill(i);
+                if (skill != null && skill.abilityId == id && IsAbilityUnlocked(type, id)) return skill;
+            }
+            return null;
+        }
+
+        public bool SwapSkillSlots(CharacterActorType type, AbilitySetSO set, int first, int second)
+        {
+            if (type == CharacterActorType.None || set == null || first == second ||
+                (uint)first >= PlayerSkillLayout.EquippedCount || (uint)second >= PlayerSkillLayout.EquippedCount)
+                return false;
+            var ids = new List<string>(PlayerSkillLayout.EquippedCount);
+            for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
+                ids.Add(ResolveSkill(type, set, PlayerSkillLayout.At(i))?.abilityId ?? string.Empty);
+            if (ids[first] == ids[second]) return false;
+            (ids[first], ids[second]) = (ids[second], ids[first]);
+            EnsureState(type).equippedSkillIds = ids;
+            OnSkillProgressChanged?.Invoke(type);
+            return true;
+        }
+
+        public bool TryEquipSkill(CharacterActorType type, AbilitySetSO set, int index, int poolIndex)
+        {
+            if (type == CharacterActorType.None || set == null || (uint)index >= PlayerSkillLayout.EquippedCount)
+                return false;
+            var skill = set.GetPoolSkill(poolIndex);
+            if (skill == null || string.IsNullOrEmpty(skill.abilityId) || !IsAbilityUnlocked(type, skill.abilityId))
+                return false;
+            var next = new List<string>(PlayerSkillLayout.EquippedCount);
+            for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
+            {
+                var equipped = ResolveSkill(type, set, PlayerSkillLayout.At(i));
+                if (equipped == skill) return false;
+                next.Add(equipped?.abilityId ?? string.Empty);
+            }
+            next[index] = skill.abilityId;
+            EnsureState(type).equippedSkillIds = next;
+            OnSkillProgressChanged?.Invoke(type);
+            return true;
+        }
+
         public CharacterSkillProgressSaveData ExportSaveState(CharacterActorType type)
         {
             CharacterSkillProgressState state = EnsureState(type);
@@ -358,6 +413,7 @@ namespace UPlayGround.Data.Party
                 skillTreeVersion = Mathf.Max(1, GetTree(type)?.skillTreeVersion ?? 1),
                 bonusPointGrants = CloneGrants(state?.bonusPointGrants),
                 takenNodes = CloneRanks(state?.takenNodes),
+                equippedSkillIds = state?.equippedSkillIds != null ? new List<string>(state.equippedSkillIds) : new(),
             };
         }
 
@@ -376,6 +432,7 @@ namespace UPlayGround.Data.Party
                 grantedUpToLevel = level,
                 bonusPointGrants = CloneGrants(source.bonusPointGrants),
                 takenNodes = CloneRanks(source.takenNodes),
+                equippedSkillIds = source.equippedSkillIds != null ? new List<string>(source.equippedSkillIds) : new(),
             };
             MigrateRanks(
                 GetTree(type),
@@ -617,6 +674,7 @@ namespace UPlayGround.Data.Party
                 spentPoints = source.spentPoints,
                 bonusPointGrants = CloneGrants(source.bonusPointGrants),
                 takenNodes = CloneRanks(source.takenNodes),
+                equippedSkillIds = source.equippedSkillIds != null ? new List<string>(source.equippedSkillIds) : new(),
             };
             return clone;
         }

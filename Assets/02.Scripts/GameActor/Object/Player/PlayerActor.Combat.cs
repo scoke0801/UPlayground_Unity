@@ -431,7 +431,9 @@ namespace UPlayGround
             ReactionDecision reactionDecision = ReactionResolver.ResolvePlayerReaction(
                 new PlayerReactionQuery(
                     ignoreHitReaction,
-                MovementController.CurrentState.CanTransitionState(ActorStateId.Hit),
+                    // 가드 상태의 피해가 여기 왔다면 측·후방이나 가드 불가 공격이므로 경직을 허용한다.
+                    stateId == ActorStateId.Guard
+                        || MovementController.CurrentState.CanTransitionState(ActorStateId.Hit),
                     stateId is ActorStateId.Hit or ActorStateId.Grabbed,
                     ShouldEnterAirborneState(attackData),
                     IsStaggerImmune),

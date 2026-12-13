@@ -391,6 +391,46 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""SkillAbility2"",
+                    ""type"": ""Button"",
+                    ""id"": ""80d82200-9ab3-4969-81fc-8aa509ecc0c5"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""SkillAbility3"",
+                    ""type"": ""Button"",
+                    ""id"": ""6b4d3df1-619b-47f3-89db-a1a30c5a7a89"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""SkillAbility4"",
+                    ""type"": ""Button"",
+                    ""id"": ""9dff70e0-f490-4501-9385-3c7e69a4670b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""SkillModifier"",
+                    ""type"": ""Button"",
+                    ""id"": ""2a44e7b6-3313-4dd5-8ca6-d19a25d59f69"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -518,7 +558,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""be77e4cb-4ed6-49bc-8248-01d3e144118e"",
-                    ""path"": ""<Keyboard>/ctrl"",
+                    ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -626,37 +666,70 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": """",
+                    ""name"": ""SkillAbilityChord"",
+                    ""id"": ""a95dca8e-fdfc-4f17-b6ae-3affb55f08bc"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""f29219ce-ff2e-4a12-9320-4e954933a2ff"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
                     ""id"": ""6c9906ec-a9f5-4e8f-8df1-5c1e9760d69b"",
-                    ""path"": ""<Keyboard>/e"",
+                    ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""SkillAbility"",
                     ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""SkillUltimateChord"",
+                    ""id"": ""2ba73718-6461-422c-ac8e-ea2cc5c76cc5"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillUltimate"",
+                    ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": """",
-                    ""id"": ""581d7791-a39b-4f5f-b87a-a93c722879fc"",
-                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""name"": ""modifier"",
+                    ""id"": ""7961497b-a7a9-414e-af73-c394a300d320"",
+                    ""path"": ""<Keyboard>/ctrl"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""SkillAbility"",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillUltimate"",
                     ""isComposite"": false,
-                    ""isPartOfComposite"": false
+                    ""isPartOfComposite"": true
                 },
                 {
-                    ""name"": """",
+                    ""name"": ""binding"",
                     ""id"": ""7e0f51cd-ed6f-4856-a9cf-a36a2f895711"",
                     ""path"": ""<Keyboard>/r"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""SkillUltimate"",
                     ""isComposite"": false,
-                    ""isPartOfComposite"": false
+                    ""isPartOfComposite"": true
                 },
                 {
                     ""name"": ""UltimateChord"",
@@ -672,7 +745,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""modifier"",
                     ""id"": ""05691469-c41b-448a-92a6-fde6b9ac0dab"",
-                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""Gamepad"",
@@ -694,7 +767,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""7e97e882-4317-4874-a24d-5b00cb3c0d15"",
-                    ""path"": ""<Keyboard>/z"",
+                    ""path"": ""<Keyboard>/n"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -1088,31 +1161,75 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": """",
+                    ""name"": ""ElementBuffChord"",
+                    ""id"": ""ecb830f9-8d61-4ba9-b9db-16c346a7a3bf"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""ElementBuff"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""736ec927-afed-45a2-8191-f61158f91af1"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""ElementBuff"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
                     ""id"": ""9d5a8912-7593-47e3-a8ba-00bb1abf7704"",
                     ""path"": ""<Keyboard>/t"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": ""Keyboard&Mouse"",
                     ""action"": ""ElementBuff"",
                     ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""ElementBuffChord"",
+                    ""id"": ""70de552b-d5ec-4c56-adde-569a1c16174e"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""ElementBuff"",
+                    ""isComposite"": true,
                     ""isPartOfComposite"": false
                 },
                 {
-                    ""name"": """",
+                    ""name"": ""modifier"",
+                    ""id"": ""7785c8d7-9f1c-4801-bd07-f9301f02790c"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""ElementBuff"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
                     ""id"": ""c30731a1-01c7-47a4-8d22-9571421f7531"",
                     ""path"": ""<Gamepad>/rightShoulder"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": ""Gamepad"",
                     ""action"": ""ElementBuff"",
                     ""isComposite"": false,
-                    ""isPartOfComposite"": false
+                    ""isPartOfComposite"": true
                 },
                 {
                     ""name"": """",
                     ""id"": ""d63204de-867e-416d-a3a0-1b7c74bf225a"",
-                    ""path"": ""<Keyboard>/q"",
+                    ""path"": ""<Keyboard>/b"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -1156,7 +1273,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""5b0f6c6e-2f1d-4f0e-9d33-4c1a7a2f8e10"",
-                    ""path"": ""<Keyboard>/x"",
+                    ""path"": ""<Keyboard>/h"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -1196,6 +1313,259 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""Guide"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""SkillAbilityChord"",
+                    ""id"": ""bb2d405f-c5ec-425b-9c7d-cb3dfa6eb508"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""581d7791-a39b-4f5f-b87a-a93c722879fc"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""c1ede677-8195-466a-8ff7-f7713ec0d98c"",
+                    ""path"": ""<Gamepad>/buttonWest"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""SkillAbility2Chord"",
+                    ""id"": ""ca1ab0df-be0d-4f72-a6b7-e1975f480efb"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility2"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""0b1d7145-8c9a-49be-aa1e-f54ff4ffba2a"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""a6b49ca0-3fea-40fc-8131-73bccfa7300b"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""SkillAbility2Chord"",
+                    ""id"": ""b0800b57-441f-4afc-8da7-70d03d66fd2a"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility2"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""4b439c4f-a5cc-4232-b68e-e9d881e3a7c5"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""28e591a6-7b5e-4273-8108-9a4e5194e165"",
+                    ""path"": ""<Gamepad>/buttonNorth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""SkillAbility3Chord"",
+                    ""id"": ""b0bff963-78be-48fe-91e4-caea556a6e47"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility3"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""972d7569-e5f8-4987-b441-0373598243ef"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""eb3010a8-7da3-4679-8888-b2d57c048f46"",
+                    ""path"": ""<Keyboard>/shift"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""SkillAbility3Chord"",
+                    ""id"": ""d1874336-fabb-4199-aee9-d2d06239e641"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility3"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""9921428f-386f-4465-84b1-025cd0dc5731"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""98a02aa6-196d-4cb8-a86b-144c9e021375"",
+                    ""path"": ""<Gamepad>/buttonEast"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""SkillAbility4Chord"",
+                    ""id"": ""0c8b82d1-087f-43d9-828a-1df768f5df64"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility4"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""1316415c-1e8e-4297-a8f7-2b76f9054b55"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility4"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""6de46b4f-08aa-4964-abca-30f6feab4767"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillAbility4"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""SkillAbility4Chord"",
+                    ""id"": ""890325b2-40fd-406e-ba09-33588f0100c6"",
+                    ""path"": ""OneModifier"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility4"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""modifier"",
+                    ""id"": ""a50f180d-eaac-4091-9606-61f803ff434e"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility4"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": ""binding"",
+                    ""id"": ""3c77d1fe-6c5f-4b11-aa0b-9d503e6423dd"",
+                    ""path"": ""<Gamepad>/buttonSouth"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillAbility4"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a5bd9b66-bdf6-42f8-8844-fd4ad97dc1de"",
+                    ""path"": ""<Keyboard>/ctrl"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Keyboard&Mouse"",
+                    ""action"": ""SkillModifier"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c665282d-07a5-406d-88d8-52db48d00a9b"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": ""Gamepad"",
+                    ""action"": ""SkillModifier"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         },
@@ -2450,6 +2820,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_PlayerAction_ElementBuff = m_PlayerAction.FindAction("ElementBuff", throwIfNotFound: true);
         m_PlayerAction_SuperJump = m_PlayerAction.FindAction("SuperJump", throwIfNotFound: true);
         m_PlayerAction_Guide = m_PlayerAction.FindAction("Guide", throwIfNotFound: true);
+        m_PlayerAction_SkillAbility2 = m_PlayerAction.FindAction("SkillAbility2", throwIfNotFound: true);
+        m_PlayerAction_SkillAbility3 = m_PlayerAction.FindAction("SkillAbility3", throwIfNotFound: true);
+        m_PlayerAction_SkillAbility4 = m_PlayerAction.FindAction("SkillAbility4", throwIfNotFound: true);
+        m_PlayerAction_SkillModifier = m_PlayerAction.FindAction("SkillModifier", throwIfNotFound: true);
         // System
         m_System = asset.FindActionMap("System", throwIfNotFound: true);
         m_System_Back = m_System.FindAction("Back", throwIfNotFound: true);
@@ -2615,6 +2989,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerAction_ElementBuff;
     private readonly InputAction m_PlayerAction_SuperJump;
     private readonly InputAction m_PlayerAction_Guide;
+    private readonly InputAction m_PlayerAction_SkillAbility2;
+    private readonly InputAction m_PlayerAction_SkillAbility3;
+    private readonly InputAction m_PlayerAction_SkillAbility4;
+    private readonly InputAction m_PlayerAction_SkillModifier;
     /// <summary>
     /// Provides access to input actions defined in input action map "PlayerAction".
     /// </summary>
@@ -2747,6 +3125,22 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Guide => m_Wrapper.m_PlayerAction_Guide;
         /// <summary>
+        /// Provides access to the underlying input action "PlayerAction/SkillAbility2".
+        /// </summary>
+        public InputAction @SkillAbility2 => m_Wrapper.m_PlayerAction_SkillAbility2;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerAction/SkillAbility3".
+        /// </summary>
+        public InputAction @SkillAbility3 => m_Wrapper.m_PlayerAction_SkillAbility3;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerAction/SkillAbility4".
+        /// </summary>
+        public InputAction @SkillAbility4 => m_Wrapper.m_PlayerAction_SkillAbility4;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerAction/SkillModifier".
+        /// </summary>
+        public InputAction @SkillModifier => m_Wrapper.m_PlayerAction_SkillModifier;
+        /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
         public InputActionMap Get() { return m_Wrapper.m_PlayerAction; }
@@ -2862,6 +3256,18 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Guide.started += instance.OnGuide;
             @Guide.performed += instance.OnGuide;
             @Guide.canceled += instance.OnGuide;
+            @SkillAbility2.started += instance.OnSkillAbility2;
+            @SkillAbility2.performed += instance.OnSkillAbility2;
+            @SkillAbility2.canceled += instance.OnSkillAbility2;
+            @SkillAbility3.started += instance.OnSkillAbility3;
+            @SkillAbility3.performed += instance.OnSkillAbility3;
+            @SkillAbility3.canceled += instance.OnSkillAbility3;
+            @SkillAbility4.started += instance.OnSkillAbility4;
+            @SkillAbility4.performed += instance.OnSkillAbility4;
+            @SkillAbility4.canceled += instance.OnSkillAbility4;
+            @SkillModifier.started += instance.OnSkillModifier;
+            @SkillModifier.performed += instance.OnSkillModifier;
+            @SkillModifier.canceled += instance.OnSkillModifier;
         }
 
         /// <summary>
@@ -2963,6 +3369,18 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @Guide.started -= instance.OnGuide;
             @Guide.performed -= instance.OnGuide;
             @Guide.canceled -= instance.OnGuide;
+            @SkillAbility2.started -= instance.OnSkillAbility2;
+            @SkillAbility2.performed -= instance.OnSkillAbility2;
+            @SkillAbility2.canceled -= instance.OnSkillAbility2;
+            @SkillAbility3.started -= instance.OnSkillAbility3;
+            @SkillAbility3.performed -= instance.OnSkillAbility3;
+            @SkillAbility3.canceled -= instance.OnSkillAbility3;
+            @SkillAbility4.started -= instance.OnSkillAbility4;
+            @SkillAbility4.performed -= instance.OnSkillAbility4;
+            @SkillAbility4.canceled -= instance.OnSkillAbility4;
+            @SkillModifier.started -= instance.OnSkillModifier;
+            @SkillModifier.performed -= instance.OnSkillModifier;
+            @SkillModifier.canceled -= instance.OnSkillModifier;
         }
 
         /// <summary>
@@ -4052,6 +4470,34 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnGuide(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SkillAbility2" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSkillAbility2(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SkillAbility3" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSkillAbility3(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SkillAbility4" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSkillAbility4(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SkillModifier" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSkillModifier(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "System" which allows adding and removing callbacks.

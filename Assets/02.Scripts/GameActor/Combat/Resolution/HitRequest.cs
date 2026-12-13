@@ -61,6 +61,8 @@ namespace UPlayGround.Combat
         public readonly float SpecialFixedDamage;
         public readonly float SpecialMinReferenceHealth;
         public readonly CombatTargetPolicy TargetPolicy;
+        /// <summary>같은 창의 결과를 모은 뒤 대표 피격자 한 명에게만 충돌음을 요청한다.</summary>
+        public readonly bool GroupImpact;
 
         public bool IsSpecialBreak => RequestType == HitRequestType.SpecialBreak;
 
@@ -103,8 +105,10 @@ namespace UPlayGround.Combat
             string motionKey = null,
             CombatTargetPolicy targetPolicy = CombatTargetPolicy.Hostile,
             UPlayGround.Data.ReactiveEnvironment.EnvironmentHitPayload environment = default,
-            ProjectileContact projectileContact = default, ProjectileDamageSource projectileDamageSource = null)
+            ProjectileContact projectileContact = default, ProjectileDamageSource projectileDamageSource = null,
+            bool groupImpact = false)
         {
+            GroupImpact = groupImpact;
             Attacker = attacker;
             MotionAsset = motionAsset;
             AbilityId = abilityId;
@@ -147,7 +151,7 @@ namespace UPlayGround.Combat
             TargetPolicy = targetPolicy;
         }
 
-        public static HitRequest FromAttackData(AttackData data)
+        public static HitRequest FromAttackData(AttackData data, bool groupImpact = false)
         {
             if (data == null)
                 return default;
@@ -189,7 +193,7 @@ namespace UPlayGround.Combat
                 motionKey: data.motionKey,
                 environment: data.environment,
                 projectileContact: data.projectileContact,
-                projectileDamageSource: data.projectileDamageSource);
+                projectileDamageSource: data.projectileDamageSource, groupImpact: groupImpact);
         }
 
         private static float ResolveCriticalMultiplier(AttackData data)

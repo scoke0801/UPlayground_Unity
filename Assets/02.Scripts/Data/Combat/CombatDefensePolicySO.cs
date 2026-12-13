@@ -6,6 +6,24 @@ namespace UPlayGround.Data.Combat
     [CreateAssetMenu(fileName = "CombatDefensePolicy", menuName = "UPlayGround/전투/Defense Policy")]
     public class CombatDefensePolicySO : ScriptableObject
     {
+        public const float DefaultGuardFrontAngle = 140f;
+        public const float DefaultMonsterGuardBreakPoiseDamage = 36f;
+        public const float DefaultMonsterGuardBreakStaggerSeconds = 2f;
+
+        [Header("가드 방향")]
+        [Tooltip("가드로 막을 수 있는 정면 원뿔의 전체 각도. 플레이어와 몬스터 공통.")]
+        [Range(0f, 360f)] public float guardFrontAngle = DefaultGuardFrontAngle;
+
+        [Header("몬스터 가드 브레이크")]
+        [Tooltip("공격의 경직치 피해가 이 값 이상이면 몬스터의 가드가 깨진다. 0이면 경직치로는 깨지지 않는다.")]
+        [Min(0f)] public float monsterGuardBreakPoiseDamage = DefaultMonsterGuardBreakPoiseDamage;
+
+        [Tooltip("강경직(Heavy)·다운(Knockdown) 공격은 경직치와 무관하게 몬스터의 가드를 깬다.")]
+        public bool monsterGuardBreakOnHeavyReaction = true;
+
+        [Tooltip("가드가 깨진 몬스터가 무방비로 굳는 시간(초).")]
+        [Min(0.1f)] public float monsterGuardBreakStaggerSeconds = DefaultMonsterGuardBreakStaggerSeconds;
+
         [Header("투사체 패리")]
         [Min(0f)] public float projectilePerfectGuardWindow = 0.18f;
         [Min(0f)] public float projectileParryRearmInterval = 0.35f;

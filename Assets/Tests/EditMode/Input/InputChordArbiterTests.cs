@@ -41,6 +41,30 @@ namespace UPlayGround.Input.Tests
             _arbiter.RegisterChord(Map, "QuickSlot_Up", LeftShoulder, DpadUp);
         }
 
+        [Test]
+        public void 패드에서_조합인_회피도_Ctrl_Q에서는_스킬에_양보한다()
+        {
+            _arbiter.RegisterChord(Map, "SkillAbility2", "<Keyboard>/ctrl", "<Keyboard>/q");
+            Press("<Keyboard>/ctrl");
+            PressButton("Dodge", "<Keyboard>/q", 0f);
+            PressButton("SkillAbility2", "<Keyboard>/q", 0f);
+            _arbiter.Tick(.3f, _dispatch);
+            Assert.That(_dispatch.Select(e => e.ActionName), Is.EqualTo(new[] { "SkillAbility2", "SkillAbility2" }));
+        }
+
+        [TestCase(false, "Attack")]
+        [TestCase(true, "SkillAbility")]
+        public void 전환키에_따라_좌클릭은_한_동작만_즉시_전달한다(bool held, string expected)
+        {
+            const string mouse = "<Mouse>/leftButton";
+            _arbiter.RegisterChord(Map, "SkillAbility", "<Keyboard>/ctrl", mouse, modifierFirst: true);
+            if (held) Press("<Keyboard>/ctrl");
+            PressButton("Attack", mouse, 0f);
+            if (held) PressButton("SkillAbility", mouse, 0f);
+            Assert.That(_arbiter.PendingCount, Is.Zero);
+            Assert.That(_dispatch.Select(e => e.ActionName), Is.EqualTo(new[] { expected, expected }));
+        }
+
         #region 헬퍼
 
         private void Press(string path) =>

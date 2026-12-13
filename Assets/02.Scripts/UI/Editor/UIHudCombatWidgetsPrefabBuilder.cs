@@ -25,6 +25,7 @@ namespace UPlayGround.UI.HUD.EditorTools
         private const string GlyphDataPath = "Assets/10.Datas/UI/Input/InputGlyphData.asset";
         private const string HudSlotSpritePath = "Assets/04.Images/UI/Img_HudSlot.png";
 
+        private static readonly Color KeyShadow = new(.01f, .035f, .09f, .98f);
         private static readonly Color Navy = new(0.025f, 0.075f, 0.13f, 0.88f);
         private static readonly Color Cyan = new(0.12f, 0.68f, 1f, 0.95f);
         private static readonly Color CyanSoft = new(0.20f, 0.75f, 1f, 0.28f);
@@ -53,183 +54,141 @@ namespace UPlayGround.UI.HUD.EditorTools
         private static GameObject BuildSkillPrefab()
         {
             var root = NewUI("UI_HUD_Skill", null);
-            ConfigureHudRoot(root, new Vector2(600f, 255f), new Vector2(-24f, 48f), rightAligned: true);
-            var hud = root.AddComponent<UI_HUD_Skill>();
-            var glyphData = AssetDatabase.LoadAssetAtPath<InputGlyphDataSO>(GlyphDataPath);
-
-            var slots = new[]
+            try
             {
-                MakeSkillSlot(root.transform, "Ultimate", ComboInputToken.Skill2, "얼티밋",
-                    PlayerAction.SkillUltimate, LoadSprite("Assets/04.Images/UI/SkillIcon/Skill_Ultimate.png"),
-                    new Vector2(-304f, 200.8f), LabelSide.Right, glyphData, true),
-                MakeSkillSlot(root.transform, "Ability", ComboInputToken.Skill1, "어빌리티",
-                    PlayerAction.SkillAbility, LoadSprite("Assets/04.Images/UI/SkillIcon/Skill_Ability.png"),
-                    new Vector2(-303f, 55f), LabelSide.Right, glyphData, true),
-                MakeSkillSlot(root.transform, "ElementalImbue", ComboInputToken.ElementalImbue, "속성 부여",
-                    PlayerAction.ElementBuff,
-                    LoadSprite("Assets/ExternalAssets/UI/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/Sprites/Component/IconMisc/IconSet_Stat_4.png"),
-                    new Vector2(-516f, 200.8f), LabelSide.Left, glyphData, true),
-                MakeSkillSlot(root.transform, "HeavyAttack", ComboInputToken.HeavyAttack, "강공격",
-                    PlayerAction.HeavyAttack, LoadSprite("Assets/04.Images/UI/SkillIcon/HeavyAttack.png"),
-                    new Vector2(-410f, 186f), LabelSide.Top, glyphData, false),
-                MakeSkillSlot(root.transform, "Dash", ComboInputToken.Dash, "회피",
-                    PlayerAction.Dash, LoadSprite("Assets/04.Images/UI/SkillIcon/Dash.png"),
-                    new Vector2(-352f, 128f), LabelSide.Right, glyphData, false),
-                MakeSkillSlot(root.transform, "LightAttack", ComboInputToken.LightAttack, "공격",
-                    PlayerAction.Attack, LoadSprite("Assets/04.Images/UI/SkillIcon/lightAttack.png"),
-                    new Vector2(-468f, 128f), LabelSide.Left, glyphData, false),
-                MakeSkillSlot(root.transform, "Jump", ComboInputToken.Jump, "점프",
-                    PlayerAction.Jump,
-                    LoadSprite("Assets/ExternalAssets/UI/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/Sprites/Demo/Demo_Play/Joystick_Action_Icon_Jump.png"),
-                    new Vector2(-410f, 70f), LabelSide.Bottom, glyphData, false),
-            };
-
-            var so = new SerializedObject(hud);
-            SetObjectArray(so, "_slots", slots);
-            SetBool(so, "_ensureDashSlot", false);
-            SetBool(so, "_ensureElementalImbueSlot", false);
-            SetEnum(so, "_layer", (int)CanvasLayer.HUD);
-            SetBool(so, "_canCloseWithEsc", false);
-            so.ApplyModifiedPropertiesWithoutUndo();
-
-            GameObject asset = PrefabUtility.SaveAsPrefabAsset(root, SkillPrefabPath);
-            Object.DestroyImmediate(root);
-            return asset;
+                ConfigureHudRoot(root, new Vector2(282, 360), new Vector2(-36, 26), true);
+                var hud = root.AddComponent<UI_HUD_Skill>();
+                var glyphs = AssetDatabase.LoadAssetAtPath<InputGlyphDataSO>(GlyphDataPath);
+                var slots = new[]
+                {
+                    MakeSkillSlot(root.transform, ComboInputToken.Skill1, "스킬 1", "Skill", glyphs, true),
+                    MakeSkillSlot(root.transform, ComboInputToken.Equipped2, "스킬 2", "Skill", glyphs, true),
+                    MakeSkillSlot(root.transform, ComboInputToken.Equipped3, "스킬 3", "Skill", glyphs, true),
+                    MakeSkillSlot(root.transform, ComboInputToken.Equipped4, "스킬 4", "Skill", glyphs, true),
+                    MakeSkillSlot(root.transform, ComboInputToken.LightAttack, "공격", "Strike", glyphs, false),
+                    MakeSkillSlot(root.transform, ComboInputToken.HeavyAttack, "강공격", "Smash", glyphs, false),
+                    MakeSkillSlot(root.transform, ComboInputToken.Dash, "회피", "Step", glyphs, false),
+                    MakeSkillSlot(root.transform, ComboInputToken.Jump, "점프", "Leap", glyphs, false),
+                };
+                var so = new SerializedObject(hud);
+                SetObjectArray(so, "_slots", slots);
+                SetBool(so, "_ensureDashSlot", false);
+                SetEnum(so, "_layer", (int)CanvasLayer.HUD);
+                SetBool(so, "_canCloseWithEsc", false);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                return PrefabUtility.SaveAsPrefabAsset(root, SkillPrefabPath);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
         }
 
-        private static UISkillSlot MakeSkillSlot(
-            Transform parent,
-            string name,
-            ComboInputToken token,
-            string label,
-            string action,
-            Sprite icon,
-            Vector2 position,
-            LabelSide side,
-            InputGlyphDataSO glyphData,
-            bool usesGauge)
+        private static GameObject Centered(string name, Transform parent, float w, float h, float x = 0, float y = 0)
         {
-            var go = NewUI($"UISkillSlot_{name}", parent);
-            SetAnchored(Rt(go), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(.5f, .5f),
-                usesGauge ? new Vector2(240f, 100f) : new Vector2(220f, 88f), position);
+            var go = NewUI(name, parent);
+            var center = Vector2.one * .5f;
+            SetAnchored(Rt(go), center, center, center, new Vector2(w, h), new Vector2(x, y));
+            return go;
+        }
+
+        private static Sprite CombatSprite(string name)
+        {
+            string path = $"Assets/04.Images/UI/SkillIcon/Hud{name}.png";
+            return LoadSprite(path) ?? throw new FileNotFoundException(path);
+        }
+
+        private static void AddChord(Transform parent, SerializedObject prompt)
+        {
+            var row = Centered("ComboGlyphs", parent, 88, 32);
+            var layout = row.AddComponent<HorizontalLayoutGroup>();
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = layout.childControlHeight = false;
+            layout.childForceExpandWidth = layout.childForceExpandHeight = false;
+            var item = Centered("Template", row.transform, 40, 32);
+            var glyph = item.AddComponent<UIInputPromptGlyphItem>();
+            var so = new SerializedObject(glyph);
+            var icon = AddImage(Centered("Icon", item.transform, 32, 32), Color.white);
+            AddOutline(icon.gameObject, KeyShadow, 1.6f);
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
+            SetRef(so, "_icon", icon);
+            SetRef(so, "_label", AddText(Centered("Fallback", item.transform, 38, 32),
+                "", 14, Color.white, TextAlignmentOptions.Center));
+            var separator = Centered("Separator", item.transform, 10, 24, -20);
+            AddText(separator, "+", 16, Color.white, TextAlignmentOptions.Center);
+            AddOutline(separator, KeyShadow, 1.2f);
+            SetRef(so, "_separator", separator);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            SetRef(prompt, "_comboContainer", row.transform);
+            SetRef(prompt, "_comboItemTemplate", glyph);
+            item.SetActive(false);
+        }
+
+        private static UISkillSlot MakeSkillSlot(Transform parent, ComboInputToken token, string label,
+            string symbol, InputGlyphDataSO glyphData, bool usesGauge)
+        {
+            ComboTokenInput.TryGetAction(token, out _, out string action, out _);
+            var go = NewUI($"UISkillSlot_{token}", parent);
+            var anchor = new Vector2(1, 0);
+            SetAnchored(Rt(go), anchor, anchor, Vector2.one * .5f, new Vector2(96, 106),
+                UI_HUD_Skill.SlotPosition(token));
             var slot = go.AddComponent<UISkillSlot>();
             var dimGroup = go.AddComponent<CanvasGroup>();
-
-            var ribbon = NewUI("LabelRibbon", go.transform);
-            RectTransform ribbonRt = Rt(ribbon);
-            ribbonRt.anchorMin = ribbonRt.anchorMax = new Vector2(.5f, .5f);
-            switch (side)
-            {
-                case LabelSide.Right:
-                    ribbonRt.pivot = new Vector2(0f, .5f);
-                    ribbonRt.anchoredPosition = new Vector2(80f, 0f);
-                    break;
-                case LabelSide.Left:
-                    ribbonRt.pivot = new Vector2(1f, .5f);
-                    ribbonRt.anchoredPosition = new Vector2(-80f, 0f);
-                    break;
-                case LabelSide.Top:
-                    ribbonRt.pivot = new Vector2(.5f, 0f);
-                    ribbonRt.anchoredPosition = new Vector2(0f, 80f);
-                    break;
-                default:
-                    ribbonRt.pivot = new Vector2(.5f, 1f);
-                    ribbonRt.anchoredPosition = new Vector2(0f, -80f);
-                    break;
-            }
-            bool compactSideLabel =
-                token == ComboInputToken.Dash && side == LabelSide.Right;
-            ribbonRt.sizeDelta = side is LabelSide.Left or LabelSide.Right
-                ? new Vector2(compactSideLabel ? 76f : 112f, 30f)
-                : new Vector2(92f, 28f);
-            AddImage(ribbon, new Color(0.025f, 0.12f, 0.20f, .88f), UISprite, true).raycastTarget = false;
-
-            TextAlignmentOptions labelAlignment = side switch
-            {
-                LabelSide.Right => TextAlignmentOptions.MidlineRight,
-                LabelSide.Left => TextAlignmentOptions.MidlineLeft,
-                _ => TextAlignmentOptions.Center,
-            };
-            var ribbonText = AddText(NewUI("Label", ribbon.transform), label, 17f, TextMain, labelAlignment);
-            InsetStretch(Rt(ribbonText.gameObject), 9f);
-            ribbonText.raycastTarget = false;
-
-            var diamond = NewUI("Diamond", go.transform);
-            SetAnchored(Rt(diamond), new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, .5f),
-                new Vector2(82f, 82f), Vector2.zero);
-            Rt(diamond).localRotation = Quaternion.Euler(0f, 0f, 45f);
-            AddImage(
-                    diamond,
-                    usesGauge ? new Color(.08f, .14f, .20f, .94f) : Navy,
-                    LoadSprite(HudSlotSpritePath))
-                .raycastTarget = false;
-            AddOutline(diamond, usesGauge ? Gold : Cyan, 2f);
-
-            var glow = NewUI("ComboGlow", diamond.transform);
-            Stretch(glow);
-            AddImage(glow, new Color(.18f, .78f, 1f, .42f), UISprite, true).raycastTarget = false;
-            AddOutline(glow, Color.white, 4f);
+            dimGroup.alpha = usesGauge ? 0f : 1f;
+            dimGroup.blocksRaycasts = !usesGauge;
+            var frame = CombatSprite("Frame");
+            var icon = CombatSprite(symbol);
+            const float size = 94;
+            var diamond = Centered("Diamond", go.transform, size, size);
+            AddImage(diamond, new Color(.58f, .91f, 1), frame);
+            var glow = Centered("ComboGlow", diamond.transform, size, size);
+            AddImage(glow, Color.white, frame).raycastTarget = false;
+            AddOutline(glow, Cyan, 4);
             glow.SetActive(false);
-
-            var content = NewUI("Content", diamond.transform);
-            Stretch(content);
-            Rt(content).localRotation = Quaternion.Euler(0f, 0f, -45f);
-
-            var iconGo = NewUI("Icon", content.transform);
-            SetAnchored(Rt(iconGo), new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, .5f),
-                new Vector2(42f, 42f), Vector2.zero);
-            var iconImage = AddImage(iconGo, Color.white);
-            iconImage.sprite = icon;
-            iconImage.enabled = icon != null;
+            var iconImage = AddImage(Centered("Icon", diamond.transform, 54, 54), Color.white, icon);
             iconImage.preserveAspect = true;
             iconImage.raycastTarget = false;
 
-            var cooldown = NewUI("Cooldown", content.transform);
-            Stretch(cooldown);
-            Rt(cooldown).localRotation = Quaternion.Euler(0f, 0f, 45f);
-            var cooldownImage = AddImage(
-                cooldown,
-                new Color(.1764706f, .1764706f, .1764706f, .47843137f),
-                UISprite);
+            var cooldown = Centered("Cooldown", diamond.transform, size, size);
+            var cooldownImage = AddImage(cooldown, new Color(.12f, .16f, .3f, .88f), frame);
             cooldownImage.type = Image.Type.Filled;
             cooldownImage.fillMethod = Image.FillMethod.Radial360;
             cooldownImage.fillOrigin = 2;
             cooldownImage.fillClockwise = false;
             cooldownImage.raycastTarget = false;
             cooldown.SetActive(false);
-
-            var cooldownText = AddText(NewUI("CooldownText", content.transform), string.Empty, 17f,
+            var cooldownText = AddText(Centered("CooldownText", diamond.transform, 86, 42), "", 26,
                 Color.white, TextAlignmentOptions.Center);
-            Stretch(cooldownText.gameObject);
+            cooldownText.fontStyle = FontStyles.Bold;
             cooldownText.raycastTarget = false;
+            cooldownText.gameObject.SetActive(false);
 
-            var keyCap = NewUI("KeyCap", go.transform);
-            Vector2 keyPosition = token switch
-            {
-                ComboInputToken.HeavyAttack => new Vector2(0f, 62f),
-                ComboInputToken.Dash => new Vector2(62f, 0f),
-                ComboInputToken.Jump => new Vector2(0f, -62f),
-                ComboInputToken.LightAttack => new Vector2(-62f, 0f),
-                _ => side == LabelSide.Left ? new Vector2(-55f, 0f) : new Vector2(55f, 0f),
-            };
-            SetAnchored(Rt(keyCap), new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(.5f, .5f),
-                new Vector2(30f, 30f), keyPosition);
-            AddImage(keyCap, new Color(.04f, .10f, .18f, 1f), UISprite, true);
-            AddOutline(keyCap, usesGauge ? Gold : Cyan, 2f);
+            var ribbon = Centered("LabelRibbon", go.transform, 96, 27, 0, -51);
+            AddImage(ribbon, new Color(.015f, .045f, .11f, .96f), UISprite, true);
+            var ribbonText = AddText(NewUI("Label", ribbon.transform), label, 19, TextMain, TextAlignmentOptions.Center);
+            Stretch(ribbonText.gameObject);
+            ribbonText.enableAutoSizing = true;
+            ribbonText.fontSizeMin = 13;
+            ribbonText.fontSizeMax = 19;
+            ribbonText.textWrappingMode = TextWrappingModes.NoWrap;
+            ribbonText.overflowMode = TextOverflowModes.Ellipsis;
+            ribbonText.raycastTarget = false;
 
-            var glyphImageGo = NewUI("Glyph", keyCap.transform);
-            InsetStretch(Rt(glyphImageGo), 5f);
-            var glyphImage = AddImage(glyphImageGo, Color.white);
+            var keyCap = Centered("KeyCap", go.transform, usesGauge ? 86 : 42, 34, 0, 45);
+            // 글리프 자체의 윤곽만 살리고 클릭 영역은 투명하게 둔다.
+            AddImage(keyCap, Color.clear);
+            var glyphImage = AddImage(Centered("Glyph", keyCap.transform, 34, 34), Color.white);
+            AddOutline(glyphImage.gameObject, KeyShadow, 1.6f);
             glyphImage.preserveAspect = true;
             glyphImage.raycastTarget = false;
-            var fallback = AddText(NewUI("Fallback", keyCap.transform), action, 12f, Color.white,
-                TextAlignmentOptions.Center);
+            var fallback = AddText(NewUI("Fallback", keyCap.transform), "", 17, Color.white, TextAlignmentOptions.Center);
+            AddOutline(fallback.gameObject, KeyShadow, 1.2f);
             Stretch(fallback.gameObject);
             fallback.enableAutoSizing = true;
-            fallback.fontSizeMin = 8f;
-            fallback.fontSizeMax = 15f;
+            fallback.fontSizeMin = 10;
+            fallback.fontSizeMax = 17;
             fallback.raycastTarget = false;
-
             var prompt = keyCap.AddComponent<UIInputPromptIcon>();
             var promptSo = new SerializedObject(prompt);
             SetString(promptSo, "_mapName", InputMapNames.PlayerAction);
@@ -237,15 +196,27 @@ namespace UPlayGround.UI.HUD.EditorTools
             SetRef(promptSo, "_glyphData", glyphData);
             SetRef(promptSo, "_iconImage", glyphImage);
             SetRef(promptSo, "_fallbackLabel", fallback);
+            if (usesGauge) AddChord(keyCap.transform, promptSo);
             promptSo.ApplyModifiedPropertiesWithoutUndo();
 
             var slotSo = new SerializedObject(slot);
+            if (usesGauge)
+            {
+                var sprites = AssetDatabase.LoadAllAssetsAtPath("Assets/04.Images/UI/SkillSlot/SkillHudAtlas_v2.png");
+                var padlock = System.Array.Find(sprites, item => item is Sprite && item.name == "Lock") as Sprite;
+                var locked = AddImage(Centered("LockedIcon", diamond.transform, 22, 28, 23, -14), Color.white, padlock);
+                locked.preserveAspect = true;
+                locked.gameObject.SetActive(false);
+                SetRef(slotSo, "_lockedIcon", locked);
+                var ready = AddImage(Centered("AvailableEffect", go.transform, size + 9, size + 9), Color.white, frame);
+                ready.transform.SetAsFirstSibling();
+                AddOutline(ready.gameObject, Gold, 3);
+                ready.gameObject.SetActive(false);
+                SetRef(slotSo, "_availableEffect", ready);
+            }
             SetEnum(slotSo, "_token", (int)token);
-            if (token == ComboInputToken.ElementalImbue)
-                SetInt(slotSo, "_gaugeSlotOverride", (int)PlayerSkillSlot.ElementalImbue);
             SetRef(slotSo, "_icon", icon);
             SetBool(slotSo, "_useGaugeFeature", usesGauge);
-            SetBool(slotSo, "_showOnlyWhenGaugeFull", token == ComboInputToken.Skill2);
             SetBool(slotSo, "_showGaugeUi", false);
             SetBool(slotSo, "_showCooldownUi", usesGauge || token == ComboInputToken.Dash);
             SetRef(slotSo, "_iconImage", iconImage);
@@ -255,7 +226,7 @@ namespace UPlayGround.UI.HUD.EditorTools
             SetRef(slotSo, "_readyGlow", glow);
             SetRef(slotSo, "_comboGlow", glow);
             SetRef(slotSo, "_dimGroup", dimGroup);
-            SetFloat(slotSo, "_dimAlpha", 0.32f);
+            SetFloat(slotSo, "_dimAlpha", 0.74f);
             SetBool(slotSo, "_hideIconWhenUnavailable", true);
             SetRef(slotSo, "_cooldownRoot", cooldown);
             SetRef(slotSo, "_cooldownFill", cooldownImage);
@@ -595,12 +566,6 @@ namespace UPlayGround.UI.HUD.EditorTools
                 property.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
         }
 
-        private enum LabelSide
-        {
-            Left,
-            Right,
-            Top,
-            Bottom,
-        }
+
     }
 }

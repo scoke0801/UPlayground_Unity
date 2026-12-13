@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using UPlayGround.Ability.Core;
 using UPlayGround.Data.Ability;
+using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Party;
 using UPlayGround.Data.Stat;
@@ -13,6 +14,58 @@ namespace UPlayGround.Ability.Tests
 {
     public sealed class CharacterSkillProgressionServiceTests
     {
+        [Test]
+        public void 동료_회복과_위기_속도는_출전_설정을_따른다()
+        {
+            var config = UnityEditor.AssetDatabase.LoadAssetAtPath<PartyConfigSO>("Assets/10.Datas/Party/PartyConfig.asset");
+            var rules = config.companions;
+            Assert.That(config.maxBattleSize, Is.EqualTo(4));
+            Assert.That(rules.behaviorTree, Is.Not.Null);
+            Assert.That(rules.RecoveryRate(0, false), Is.EqualTo(1f / 12));
+            Assert.That(rules.RecoveryRate(0, true), Is.EqualTo(1f / 6));
+            Assert.That(rules.RecoveryRate(1, false), Is.EqualTo(1f / 4));
+            Assert.That(rules.RecoveryRate(2, false), Is.EqualTo(1f / 2.5f));
+            Assert.IsFalse(rules.ShouldDepart(5f, 0.6f, 4f, 3f));
+            Assert.IsFalse(rules.ShouldDepart(5f, 3f, 4f, 0.05f));
+            Assert.IsTrue(rules.ShouldDepart(5f, 3f, 4f, rules.followDelay));
+            Assert.IsFalse(rules.ShouldDepart(5f, 3f, 6f, 1));
+            Assert.IsTrue(rules.ShouldDepart(rules.exchangeRange, 0, 6f, 0));
+            Assert.Less(rules.ApproachSpeed(1), rules.ApproachSpeed(4));
+            Assert.That(rules.CrisisRate(0), Is.Zero);
+            Assert.That(rules.CrisisRate(1), Is.EqualTo(1f / 25));
+            Assert.That(rules.CrisisRate(5), Is.EqualTo(3f / 25));
+        }
+
+        [Test]
+        public void 카타나_장착은_중복을_막고_저장_복원하며_라온_교체를_존중한다()
+        {
+            const CharacterActorType type = CharacterActorType.Arin;
+            var set = AssetDatabase.LoadAssetAtPath<AbilitySetSO>("Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/AbilitySet_PlayerKatanaAttackData.asset");
+            var raon = AssetDatabase.LoadAssetAtPath<AbilitySetSO>("Assets/10.Datas/Ability/Player/Raon/AbilitySet_Raon.asset");
+            var service = new CharacterSkillProgressionService();
+            var ids = new HashSet<string>();
+            Assert.AreEqual(6, set.GetSkillPool().Count);
+            for (int i = 0; i < 6; i++)
+            {
+                var skill = set.GetPoolSkill(i);
+                Assert.IsTrue(ids.Add(skill.abilityId));
+                Assert.AreEqual(2, skill.variants.Count);
+                Assert.AreEqual(3, skill.variants[1].condition.minResource);
+                Assert.AreEqual(AbilityCostPolicy.AllOrZero, skill.cost.policy);
+            }
+            Assert.AreEqual("Player.Raon.Ability", raon.GetPoolSkill(0).abilityId);
+            Assert.IsFalse(service.TryEquipSkill(type, set, 2, 0));
+            Assert.IsTrue(service.TryEquipSkill(type, set, 2, 3));
+            var saved = service.ExportSaveState(type);
+            var restored = new CharacterSkillProgressionService();
+            restored.ImportSaveState(type, saved);
+            Assert.AreSame(set.GetPoolSkill(3), restored.ResolveSkill(type, set, PlayerSkillSlot.Skill3));
+            Assert.IsFalse(restored.TryEquipSkill(type, set, 3, 3));
+            Assert.IsTrue(restored.SwapSkillSlots(type, set, 2, 3));
+            Assert.IsNull(restored.ResolveSkill(type, set, PlayerSkillSlot.Skill3));
+            Assert.AreSame(set.GetPoolSkill(3), restored.ResolveSkill(type, set, PlayerSkillSlot.Skill4));
+        }
+
         private const string SkillTreeRoot =
             "Assets/10.Datas/Party/SkillTree";
         private const string RaonTreePath =
@@ -478,6 +531,10 @@ namespace UPlayGround.Ability.Tests
                 "Player.Katana.Light.08",
                 "Player.Katana.Heavy.05",
                 "Player.Raon.Ability",
+                "Player.Katana.Shatter",
+                "Player.Katana.Flurry",
+                "Player.Katana.Ascend",
+                "Player.Katana.Storm",
                 "Player.Katana.Ultimate",
             }));
 
@@ -586,7 +643,7 @@ namespace UPlayGround.Ability.Tests
                     type.ToString());
                 Assert.That(
                     tree.initiallyUnlockedHeavyComboCount,
-                    Is.EqualTo(type == CharacterActorType.Raon ? 5 : 2),
+                    Is.EqualTo(type is CharacterActorType.Raon or CharacterActorType.Arin ? 3 : 2),
                     type.ToString());
                 string abilityPrefix = AbilityPrefixByCharacter[type];
                 string skillAbilityId = type == CharacterActorType.Raon ? "Player.Raon.Ability" : $"{abilityPrefix}.Ability";

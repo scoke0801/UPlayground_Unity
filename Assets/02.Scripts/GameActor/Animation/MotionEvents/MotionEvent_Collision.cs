@@ -116,7 +116,8 @@ namespace UPlayGround.Data.Event
                                ?? target.GetComponentInChildren<IMotionEventCombatTarget>();
             if (combatTarget == null) return false;
 
-            Debug.Log($"[ResidualAttack] MotionEvent Collision route. target={target.name}, enable={isCollisionEnable}, phase={hitPhaseIndex}, source={collisionSource}, handler={combatTarget.GetType().Name}");
+            if (combatTarget is not ResidualPlayerCombat { IsCompanion: true })
+                Debug.Log($"[ResidualAttack] MotionEvent Collision route. target={target.name}, enable={isCollisionEnable}, phase={hitPhaseIndex}, source={collisionSource}, handler={combatTarget.GetType().Name}");
             combatTarget.ClearHitTargets();
             if (isCollisionEnable)
             {

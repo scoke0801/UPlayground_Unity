@@ -65,6 +65,7 @@ namespace UPlayGround.Components
             data.guaranteedReaction = phase.guaranteedReaction;
             data.reactionData = phase.reactionProfile?.Resolve();
             data.reactionProfile = phase.reactionProfile;
+            data.impactRole = phase.impactRole;
             data.motionImpact = default;
         }
 
@@ -121,6 +122,7 @@ namespace UPlayGround.Components
                 hitPhaseIndex = source.hitPhaseIndex,
                 reactionData = source.reactionData,
                 reactionProfile = source.reactionProfile,
+                impactRole = source.impactRole,
             };
         }
     }

@@ -146,6 +146,7 @@ namespace UPlayGround.Data
     [Serializable]
     public class HitPhaseData
     {
+        public PlayerImpactRole impactRole;
         public UPlayGround.Data.ReactiveEnvironment.EnvironmentHitPayload environment;
         [Tooltip("이 명중이 불 부여 열량을 수신합니다. 기본값은 기존 데이터의 열 입력을 바꾸지 않습니다.")]
         public bool receivesImbuedHeat;

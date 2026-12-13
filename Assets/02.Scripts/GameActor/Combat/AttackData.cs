@@ -34,6 +34,7 @@ namespace UPlayGround.Data
         public ulong imbuedHeatSourceId;
         public float poiseDamage = 30f;
         public float breakDamage = 10f;
+        public int bladeEnergyOnHit;
 
         // 영속 배율: 멀티히트 페이즈 갱신(SetHitPhaseIndex)마다 phase 값에 곱해진다.
         // 연계 라우트 퍼펙트 타이밍 강화처럼 공유 SO(hitPhases)를 변형하지 않고 런타임 한정으로 데미지를 증폭할 때 쓴다.
@@ -88,6 +89,7 @@ namespace UPlayGround.Data
         public bool guaranteedReaction = false;
 
         public int hitPhaseIndex = 0;
+        public Combat.PlayerImpactRole impactRole;
 
         public AttackReactionData reactionData;
         public AttackReactionProfile reactionProfile;
@@ -95,6 +97,8 @@ namespace UPlayGround.Data
         private readonly AttackReactionData _motionReaction = new();
 
         public bool HasMotionImpact => !isProjectile && motionImpact.HasValue;
+        public bool HasExplicitHitStop => reactionData?.hasExplicitHitStop == true
+            || (reactionProfile?.useManualOverride == true && reactionProfile.manualOverride?.overrideHitStop == true);
         public float ResolvedDamage => damage * (HasMotionImpact ? motionImpact.DamageMultiplier : 1f);
         public Vector3 ResolvedAttackDirection => HasMotionImpact && motionImpact.HasDirection
             ? motionImpact.WorldDirection : attackDirection;
@@ -102,8 +106,7 @@ namespace UPlayGround.Data
         /// <summary>공유 반응 데이터를 수정하지 않고 베이크된 히트스톱을 합성하며 수동 지정은 우선한다.</summary>
         public AttackReactionData ResolveReactionData()
         {
-            if (!HasMotionImpact || (reactionProfile?.useManualOverride == true
-                && reactionProfile.manualOverride?.overrideHitStop == true)) return reactionData;
+            if (!HasMotionImpact || HasExplicitHitStop) return reactionData;
             _motionReaction.impactTime = reactionData?.impactTime ?? 0f;
             _motionReaction.hitStopDuration = motionImpact.HitStopDuration;
             _motionReaction.hitStopScale = motionImpact.HitStopScale;

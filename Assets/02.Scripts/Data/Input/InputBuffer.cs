@@ -12,15 +12,19 @@ namespace UPlayGround.Input
     {
         public string InputName;
         public float Timestamp;
+        /// <summary>정밀 입력 판정용 원 시각. 버퍼 만료와 독립된 비감속 시간이다.</summary>
+        public readonly float PhysicalTime;
         public float BufferTime;
         public object Data;
         // Time 값이 같은 프레임에서도 입력의 실제 적재 순서를 판별하는 단조 증가 순번.
         public long Sequence;
 
-        public BufferedInput(string name, float time, float bufferTime, object data = null, long sequence = 0)
+        public BufferedInput(string name, float time, float bufferTime, object data = null, long sequence = 0,
+            float? physicalTime = null)
         {
             InputName = name;
             Timestamp = time;
+            PhysicalTime = physicalTime ?? Time.unscaledTime;
             BufferTime = bufferTime;
             Data = data;
             Sequence = sequence;
@@ -85,6 +89,9 @@ namespace UPlayGround.Input
                 case PlayerAction.Jump:
                 case PlayerAction.Dash:
                 case PlayerAction.SkillAbility:
+                case PlayerAction.SkillAbility2:
+                case PlayerAction.SkillAbility3:
+                case PlayerAction.SkillAbility4:
                 case PlayerAction.SkillUltimate:
                 case PlayerAction.ElementBuff:
                 case PlayerAction.Interact:
@@ -112,7 +119,8 @@ namespace UPlayGround.Input
             object data = null,
             float? bufferTime = null,
             float? timestamp = null,
-            bool replaceExisting = false)
+            bool replaceExisting = false,
+            float? physicalTime = null)
         {
             // 단일 슬롯 액션은 최신 입력 하나로 갱신해 다음 소비 기회 1회만 보장한다.
             if (replaceExisting || IsSingleSlotAction(inputName))
@@ -127,7 +135,7 @@ namespace UPlayGround.Input
             float duration = Mathf.Max(0f, bufferTime ?? _bufferTime);
             // 미래 타임스탬프는 만료를 늘려버리므로 현재 시각으로 잘라낸다.
             float time = Mathf.Min(timestamp ?? Time.time, Time.time);
-            _buffer.Enqueue(new BufferedInput(inputName, time, duration, data, ++_nextSequence));
+            _buffer.Enqueue(new BufferedInput(inputName, time, duration, data, ++_nextSequence, physicalTime));
         }
 
         private void RemoveInputs(string inputName)

@@ -22,6 +22,41 @@ namespace UPlayGround.Ability.Tests
         private GameObject _gameObject;
         private TestGameActor _actor;
 
+        [Test]
+        public void 검기는_세_단계까지_쌓이고_빈_상태에서도_전량_소비할_수_있다()
+        {
+            var ability = UnityEditor.AssetDatabase.LoadAssetAtPath<GameplayAbilitySO>(
+                "Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/GA_PlayerKatanaAttackData_Ability.asset");
+            var id = global::UPlayGround.Data.Stat.Attributes.Resource.BladeEnergy;
+            var attributes = _actor.AbilitySystem.Attributes;
+            Assert.AreEqual(AbilityCostPolicy.AllOrZero, ability.cost.policy);
+            Assert.IsTrue(_actor.Abilities.TryConsumeAbilityCost(ability));
+            _actor.AbilitySystem.ApplyResourceDelta(AbilityResourceType.BladeEnergy, 2, "Test");
+            Assert.AreEqual(2f, attributes.GetCurrent(id));
+            _actor.AbilitySystem.ApplyResourceDelta(AbilityResourceType.BladeEnergy, 2, "Test");
+            Assert.AreEqual(3f, attributes.GetCurrent(id));
+            Assert.IsTrue(_actor.Abilities.TryConsumeAbilityCost(ability));
+            Assert.AreEqual(0f, attributes.GetCurrent(id));
+        }
+
+        [Test]
+        public void 처형은_절대체력_제한없이_브레이크와_등급별_비율을_따른다()
+        {
+            var config = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Party.PartyConfigSO>(
+                "Assets/10.Datas/Party/PartyConfig.asset");
+            var policy = config.executionPolicy;
+            Assert.IsNotNull(policy);
+            Assert.IsTrue(policy.CanExecute(MonsterActorGrade.Normal, 300, 1000, true));
+            Assert.IsFalse(policy.CanExecute(MonsterActorGrade.Normal, 301, 1000, true));
+            Assert.IsFalse(policy.CanExecute(MonsterActorGrade.Normal, 1, 1000, false));
+            Assert.IsTrue(policy.CanExecute(MonsterActorGrade.Elite, 200, 1000, true));
+            Assert.IsFalse(policy.CanExecute(MonsterActorGrade.Elite, 201, 1000, true));
+            Assert.IsFalse(policy.CanExecute(MonsterActorGrade.Weak, 1, 1000, true));
+            Assert.IsFalse(policy.CanExecute(MonsterActorGrade.Boss, 1, 1000, true));
+            Assert.Less(policy.light.duration, policy.heavy.duration);
+            Assert.Less(policy.heavy.duration, policy.decisive.duration);
+        }
+
         [SetUp]
         public void SetUp()
         {

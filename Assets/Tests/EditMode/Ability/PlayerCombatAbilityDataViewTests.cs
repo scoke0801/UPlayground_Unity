@@ -16,6 +16,32 @@ namespace UPlayGround.Ability.Tests
     {
         private readonly List<Object> _objects = new();
 
+        [Test]
+        public void 카타나_난무는_입력기록이_비어도_반복하고_위치별로_마무리한다()
+        {
+            var set = UnityEditor.AssetDatabase.LoadAssetAtPath<AbilitySetSO>(
+                "Assets/10.Datas/Ability/Migrated/PlayerKatanaAttackData/AbilitySet_PlayerKatanaAttackData.asset");
+            var view = PlayerCombatAbilityDataView.Build(set);
+            Assert.AreEqual(6, view.liteComboAbilities.Count);
+            Assert.AreEqual(3, view.heavyComboAbilities.Count);
+            Assert.AreEqual(4, view.jumpAttackAbilities.Count);
+            Assert.IsTrue(view.reserveJumpFinisher);
+            Assert.AreEqual("Player.Katana.Jump.06", view.jumpAttackAbilities[3].abilityId);
+            var expected = new[] { "Rising", "Light.07", "Heavy.05", "Heavy.03", "Heavy.03", "Heavy.03" };
+            for (int i = 0; i < 6; i++)
+            {
+                var context = new ComboRouteContext(view.liteComboAttackList[i].motionKey);
+                var finish = ComboRouteResolver.Resolve(new[] { ComboInputToken.HeavyAttack },
+                    view.comboRoutes, null, true, null, context);
+                Assert.AreEqual("Player.Katana." + expected[i], finish?.ability?.abilityId);
+                Assert.AreEqual("Player.Katana.Light.08", finish.perfectUnlockAbility.abilityId);
+                var loop = ComboRouteResolver.Resolve(new[] { ComboInputToken.LightAttack },
+                    view.comboRoutes, null, true, null, context);
+                if (i == 5) Assert.AreSame(view.liteComboAbilities[3], loop?.ability);
+                else Assert.IsNull(loop);
+            }
+        }
+
         [TearDown]
         public void TearDown()
         {

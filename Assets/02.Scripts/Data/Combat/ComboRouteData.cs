@@ -36,6 +36,9 @@ namespace UPlayGround.Data.Combat
         Charge      = 6,   // 강공 홀드(차지) 완료
         Dash        = 7,   // 대시
         ElementalImbue = 8, // 캐릭터 속성 부여 공통 어빌리티
+        Equipped2 = 9,
+        Equipped3 = 10,
+        Equipped4 = 11,
     }
 
     /// <summary>입력 패턴 매칭 방식</summary>
@@ -133,6 +136,10 @@ namespace UPlayGround.Data.Combat
         public AbilityAttackInfo enhancedAttackInfo = new();
 
         [NonSerialized] public GameplayAbilitySO enhancedAbility;
+        public GameplayAbilitySO perfectUnlockAbility;
+        [UnityEngine.Min(0)] public float dodgeResumeSeconds;
+        [Min(0f)] public float routeBreakMultiplier = 1f;
+        [Min(0)] public int bladeEnergyOnHit;
 
         [Tooltip("강화 시 데미지 배율(전용 공격 미설정일 때 기본 공격에 곱). 1이면 데미지 보너스 없음.")]
         [Min(0f)] public float enhancedDamageMultiplier = 1.15f;

@@ -95,7 +95,7 @@ namespace UPlayGround.State
             PlayerCombat combat,
             bool isHeavyAttack,
             PlayerInterruptAction forcedAttackAction,
-            out MotionSetAsset motionAsset)
+            out MotionSetAsset motionAsset, float windowInputOffset = float.PositiveInfinity)
         {
             motionAsset = null;
 
@@ -109,6 +109,8 @@ namespace UPlayGround.State
             if (route == null) return null;
 
             // 퍼펙트 타이밍: 마무리 입력이 직전 토큰으로부터 perfectWindow 안에 들어왔는가.
+            if (route.perfectUnlockAbility != null)
+                finishingInterval = windowInputOffset;
             bool isPerfect = route.HasPerfectWindow && finishingInterval <= route.perfectWindow;
 
             // 연계 발동 → 윈도우를 비워 stale 접두 토큰의 재매칭을 방지(설계 §8).
@@ -135,17 +137,20 @@ namespace UPlayGround.State
             if ((forcedAttackAction & PlayerInterruptAction.LightAttack) != 0) { token = ComboInputToken.LightAttack; return true; }
 
             int skill = FirstSkillInput(controller);
-            if ((forcedAttackAction & PlayerInterruptAction.Skill) != 0)
+            if (skill >= 0)
             {
-                if (skill == 0) { token = ComboInputToken.Skill1; return true; }
-                if (skill == 1) { token = ComboInputToken.Skill2; return true; }
-                return false; // 스킬3+ 는 라우트 토큰 없음
+                token = (PlayerSkillSlot)skill switch
+                {
+                    PlayerSkillSlot.Ability => ComboInputToken.Skill1,
+                    PlayerSkillSlot.Ultimate => ComboInputToken.Skill2,
+                    PlayerSkillSlot.Skill2 => ComboInputToken.Equipped2,
+                    PlayerSkillSlot.Skill3 => ComboInputToken.Equipped3,
+                    PlayerSkillSlot.Skill4 => ComboInputToken.Equipped4,
+                    _ => ComboInputToken.ElementalImbue,
+                };
+                return true;
             }
-
-            // 일반 진입: 스킬 입력 우선, 없으면 강/약
-            if (skill == 0) { token = ComboInputToken.Skill1; return true; }
-            if (skill == 1) { token = ComboInputToken.Skill2; return true; }
-            if (skill >= 2) return false;
+            if ((forcedAttackAction & PlayerInterruptAction.Skill) != 0) return false;
 
             token = isHeavyAttack ? ComboInputToken.HeavyAttack : ComboInputToken.LightAttack;
             return true;
@@ -153,8 +158,11 @@ namespace UPlayGround.State
 
         private static int FirstSkillInput(PlayerMovementController controller)
         {
-            for (int i = 0; i < PlayerAbilityResourceView.SkillSlotCount; i++)
+            for (int ordinal = 0; ordinal < PlayerAbilityResourceView.SkillSlotCount; ordinal++)
+            {
+                int i = (int)UPlayGround.Data.Combat.PlayerSkillLayout.At(ordinal);
                 if (controller.HasSkillInput(i)) return i;
+            }
             return -1;
         }
     }

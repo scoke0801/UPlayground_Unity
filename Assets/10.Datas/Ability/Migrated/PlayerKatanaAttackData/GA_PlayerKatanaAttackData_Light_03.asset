@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: GA_PlayerKatanaAttackData_Light_03
   m_EditorClassIdentifier: 
   abilityId: Player.Katana.Light.03
+  executionMode: 0
   editorMemo: 
   presentation:
     displayName: PlayerKatanaAttackData Light_03
@@ -24,10 +25,34 @@ MonoBehaviour:
     category: 0
     ownerType: 0
   abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
   activation:
     requiredTagIds: []
     blockedTagIds: []
     executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
     groundCondition: 0
     targetPolicy: 0
     targetRelation: 2
@@ -45,6 +70,7 @@ MonoBehaviour:
   cooldown:
     durationSeconds: 0
     cooldownGroupId: 
+    scope: 0
     maxCharges: 1
     globalLockSeconds: 0
   concurrency: 2
@@ -52,12 +78,20 @@ MonoBehaviour:
   variants:
   - variantId: Default
     priority: 0
+    damagePerBladeEnergy: 0
     condition:
       groundCondition: 0
       minResource: 0
       requiresFullResource: 0
       requiredTagIds: []
       blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
     executionPayload: {fileID: 4583584613179199157}
     targetEffects: []
     ownerEffects: []
@@ -72,6 +106,11 @@ MonoBehaviour:
     expectedDuration: 0
     roleTags: []
     designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
 --- !u!114 &4583584613179199157
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -87,10 +126,16 @@ MonoBehaviour:
   attackInfo:
     motionKey:
       value: Katana.Light.03
+    isMotionContentPending: 0
     baseInfo:
       attackType: 0
       hitPhases:
-      - receivesImbuedHeat: 1
+      - impactRole: 2
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 0.5
         damage: 26
         poiseDamage: 13
@@ -113,6 +158,7 @@ MonoBehaviour:
           _tagName: 
         guaranteedReaction: 0
         reactionProfile:
+          motionResponse: {fileID: 0}
           useAutoReaction: 1
           hasAutoReactionGenerated: 1
           analysis:
@@ -130,6 +176,7 @@ MonoBehaviour:
           autoData:
             impactTime: 0.36164382
             hitStopDuration: 0.065
+            hasExplicitHitStop: 0
             hitStopScale: 0.04
             cameraShakeAmplitude: 0.29378214
             cameraShakeDuration: 0.09341964
@@ -156,7 +203,12 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - receivesImbuedHeat: 1
+      - impactRole: 3
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 0.5
         damage: 32
         poiseDamage: 17
@@ -179,6 +231,7 @@ MonoBehaviour:
           _tagName: 
         guaranteedReaction: 0
         reactionProfile:
+          motionResponse: {fileID: 0}
           useAutoReaction: 1
           hasAutoReactionGenerated: 1
           analysis:
@@ -196,6 +249,7 @@ MonoBehaviour:
           autoData:
             impactTime: 0.6125
             hitStopDuration: 0.065
+            hasExplicitHitStop: 0
             hitStopScale: 0.04
             cameraShakeAmplitude: 0.29378214
             cameraShakeDuration: 0.09341964
@@ -227,6 +281,7 @@ MonoBehaviour:
     aiSelectable: 0
     skillType: 1
     attackCategory: 0
+    aiRoles: 0
     requiredLevel: 1
     selectionWeight: 10
     useTelegraph: 0
@@ -236,6 +291,11 @@ MonoBehaviour:
     useMotionEventTelegraph: 0
     telegraphAnchorType: 0
     useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
     useDangerRing: 0
     dangerRingDuration: 0
     dangerRingPrefabKey: 

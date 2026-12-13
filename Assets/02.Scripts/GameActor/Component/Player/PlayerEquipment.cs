@@ -64,6 +64,46 @@ namespace UPlayGround.Components
 
         // 가지고 있는 무기
         private GameObject _currentMainWeaponObj = null;
+        private Light _bladeLight;
+        private float _bladeFlashEnd, _bladeFlashDuration, _bladeFlashLevels;
+
+        /// <summary>검기 잔량을 바꾸지 않고 기존 날빛만 잠시 밝힌다.</summary>
+        public void FlashBlade(float seconds, float levels)
+        {
+            _bladeFlashEnd = Time.unscaledTime + seconds;
+            _bladeFlashDuration = seconds;
+            _bladeFlashLevels = levels;
+        }
+
+        public void RefreshBladeLight(int level, Data.Ability.AbilitySetSO set)
+        {
+            if (set != null && set.bladeGlowRange <= 0) set = set.baseSet;
+            Transform socket = _currentMainWeaponObj != null ? _currentMainWeaponObj.transform :
+                _mainWeaponConstraint != null ? _mainWeaponConstraint.transform : null;
+            float brightness = level;
+            if (Time.unscaledTime < _bladeFlashEnd && _bladeFlashDuration > 0f)
+                brightness += _bladeFlashLevels * ((_bladeFlashEnd - Time.unscaledTime) / _bladeFlashDuration);
+            if (brightness <= 0 || !IsMainWeaponEquipped || set == null || set.bladeGlowRange <= 0 || socket == null)
+            {
+                if (_bladeLight != null && _bladeLight.enabled) _bladeLight.enabled = false;
+                return;
+            }
+            if (_bladeLight == null)
+            {
+                _bladeLight = new GameObject("BladeEnergy").AddComponent<Light>();
+                _bladeLight.type = LightType.Point;
+                _bladeLight.shadows = LightShadows.None;
+            }
+            if (_bladeLight.transform.parent != socket)
+            {
+                _bladeLight.transform.SetParent(socket, false);
+                _bladeLight.transform.localPosition = Vector3.zero;
+            }
+            _bladeLight.color = set.bladeGlow;
+            _bladeLight.range = set.bladeGlowRange;
+            _bladeLight.intensity = brightness * set.bladeGlowIntensity;
+            _bladeLight.enabled = true;
+        }
         private GameObject _currentSubWeaponObj = null;
         
 
@@ -137,6 +177,7 @@ namespace UPlayGround.Components
 
         private void OnDisable()
         {
+            if (_bladeLight != null) _bladeLight.enabled = false;
             ResetInteractionEquipmentImmediate();
             UnregisterSignatureVisibility();
             CancelCameraDitherRefresh();

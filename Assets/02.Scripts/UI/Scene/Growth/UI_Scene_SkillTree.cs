@@ -54,6 +54,7 @@ namespace UPlayGround.UI
         private Button _acquireButton;
         private Button _respecButton;
         private Button _closeButton;
+        private readonly Button[] _loadout = new Button[4];
 
         private readonly List<Button> _tabs = new();
         private readonly List<CharacterActorType> _visibleCharacters = new();
@@ -71,6 +72,28 @@ namespace UPlayGround.UI
         protected override void Awake()
         {
             BuildRuntimeView();
+            for (int i = 0; i < _loadout.Length; i++)
+            {
+                int index = i;
+                Button button = MakeButton(_closeButton.transform.parent, "Skill" + i, string.Empty);
+                var rect = (RectTransform)button.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+                rect.pivot = new Vector2(0.5f, 1f);
+                rect.anchoredPosition = new Vector2((i - 1.5f) * 152f, -15f);
+                rect.sizeDelta = new Vector2(146f, 50f);
+                var label = button.GetComponentInChildren<TextMeshProUGUI>();
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 13f;
+                label.fontSizeMax = 21f;
+                button.onClick.AddListener(() =>
+                {
+                    if (UISvc.Party?.CycleEquippedSkill(_targetType, index) != true)
+                        _preview.text = UISvc.Party?.ActiveCharacter?.IsInCombat == true
+                            ? "전투를 마친 뒤 바꿀 수 있습니다." : "다른 기술을 먼저 배워야 합니다.";
+                    if (button.isActiveAndEnabled) button.Select();
+                });
+                _loadout[i] = button;
+            }
             _characterTabs = _tabRoot.GetComponent<UITabGroup>() ?? _tabRoot.gameObject.AddComponent<UITabGroup>();
             ConfigureTabShortcuts(mainTabs: _characterTabs);
             _layer = CanvasLayer.Popup;
@@ -145,6 +168,12 @@ namespace UPlayGround.UI
             RebuildTabs();
             RebuildGraph();
             RefreshDetail();
+            for (int i = 0; i < _loadout.Length; i++)
+            {
+                string skill = UISvc.Party?.GetEquippedSkillName(_targetType, i);
+                _loadout[i].gameObject.SetActive(skill != null);
+                SetButtonLabel(_loadout[i], $"{i + 1}  {skill}");
+            }
             ConfigureSpatialNavigation();
         }
 
@@ -643,6 +672,7 @@ namespace UPlayGround.UI
                 nav.selectOnRight = FindDirectional(i, Vector2.right);
                 nav.selectOnUp = FindDirectional(i, Vector2.up);
                 nav.selectOnDown = FindDirectional(i, Vector2.down);
+                if (nav.selectOnUp == null && _loadout[0].gameObject.activeSelf) nav.selectOnUp = _loadout[0];
                 nav.selectOnLeft ??= selectedTab;
                 nav.selectOnRight ??= detailEntry;
                 _nodes[i].Button.navigation = nav;
@@ -686,7 +716,15 @@ namespace UPlayGround.UI
             if (_closeButton != null)
             {
                 Navigation close = new() { mode = Navigation.Mode.Explicit };
-                close.selectOnLeft = selectedNode;
+                close.selectOnLeft = _loadout[0].gameObject.activeSelf ? _loadout[3] : selectedNode;
+                for (int i = 0; i < _loadout.Length; i++)
+                    _loadout[i].navigation = new Navigation
+                    {
+                        mode = Navigation.Mode.Explicit,
+                        selectOnLeft = i > 0 ? _loadout[i - 1] : selectedNode,
+                        selectOnRight = i < 3 ? _loadout[i + 1] : _closeButton,
+                        selectOnDown = selectedNode,
+                    };
                 close.selectOnDown = UIFocusNavigation.FirstNavigable(
                     _acquireButton,
                     _respecButton,

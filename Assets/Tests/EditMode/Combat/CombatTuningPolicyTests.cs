@@ -10,6 +10,83 @@ namespace UPlayGround.Combat.Tests
 {
     public sealed class CombatTuningPolicyTests
     {
+        [Test]
+        public void 한_창에서_늦은_적중은_공통_충격을_재시작하지_않는다()
+        {
+            var window = new PlayerImpactWindow();
+            Assert.That(window.Consider(0, true, 0, 1), Is.False);
+            Assert.That(window.TrySpend(), Is.False);
+            Assert.That(window.Consider(1, false, 1, 1), Is.True);
+            Assert.That(window.Consider(1, true, 4, 8), Is.True);
+            Assert.That(window.Consider(1, false, 0, 2), Is.False);
+            Assert.That(window.Consider(3, false, 9, 7), Is.True);
+            Assert.That(window.Consider(3, false, 9, 3), Is.True);
+            Assert.That(window.Consider(3, false, 9, 4), Is.False);
+            Assert.That(window.TrySpend(), Is.True);
+            Assert.That(window.Consider(4, true, 0, 1), Is.False);
+            Assert.That(window.TrySpend(), Is.False);
+            window = default;
+            Assert.That(window.Consider(1, true, 0, 1) && window.TrySpend(), Is.True);
+        }
+
+        [Test]
+        public void 접촉_정지는_수동_영점과_운동_상하한을_구별한다()
+        {
+            var tier = new PlayerExecutionPolicySO.Impact { duration = 0.035f, minDuration = 0.025f, maxDuration = 0.04f };
+            Assert.That(tier.StopDuration(true, true, 0f), Is.Zero);
+            Assert.That(tier.StopDuration(false, true, 0f), Is.EqualTo(0.025f));
+            Assert.That(tier.StopDuration(false, true, 0.2f), Is.EqualTo(0.04f));
+            Assert.That(tier.StopDuration(false, false, 0.2f), Is.EqualTo(0.035f));
+        }
+
+        [Test]
+        public void 회피_복귀는_적중한_한_회차만_허용하고_유예를_연장하지_않는다()
+        {
+            var memory = new DodgeComboMemory();
+            var key = new global::UPlayGround.Data.Actor.Animation.MotionKey("Katana.Light.01");
+            memory.Capture(new ComboRouteContext(key, false), 1, 0.3f);
+            memory.Return(2f);
+            Assert.That(memory.Available(2f), Is.False);
+            memory.Capture(new ComboRouteContext(key, true), 1, 0.3f);
+            Assert.That(memory.Available(2f), Is.False);
+            memory.Return(3f);
+            memory.Return(3.2f);
+            Assert.That(memory.Available(3.29f), Is.True);
+            Assert.That(memory.Index, Is.EqualTo(1));
+            Assert.That(memory.Source, Is.EqualTo(key));
+            Assert.That(memory.Available(3.31f), Is.False);
+            memory = default;
+            Assert.That(memory.Available(3.1f), Is.False);
+        }
+
+        [Test]
+        public void 동료_응답은_동일_노출에서_한_명만_선점한다()
+        {
+            var go = new GameObject("브레이크 응답 검사");
+            var rules = ScriptableObject.CreateInstance<global::UPlayGround.Data.Enemy.MonsterBreakGaugeSO>();
+            try
+            {
+                var gauge = go.AddComponent<MonsterBreakGauge>();
+                rules.useBreakGauge = true;
+                rules.allowRepeatBreak = true;
+                gauge.Init(rules);
+                Assert.That(gauge.TryClaimCompanionResponse(0), Is.False);
+                gauge.ForceExpose();
+                ulong first = gauge.ExposureSequence;
+                Assert.That(gauge.TryClaimCompanionResponse(first), Is.True);
+                Assert.That(gauge.TryClaimCompanionResponse(first), Is.False);
+                gauge.Init(rules);
+                gauge.ForceExpose();
+                Assert.That(gauge.TryClaimCompanionResponse(first), Is.False);
+                Assert.That(gauge.TryClaimCompanionResponse(gauge.ExposureSequence), Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(rules);
+            }
+        }
+
         [TestCase(-0.001f, false)]
         [TestCase(0f, true)]
         [TestCase(0.1799f, true)]
@@ -139,6 +216,48 @@ namespace UPlayGround.Combat.Tests
                 }
             }
             finally { UnityEngine.Object.DestroyImmediate(go); }
+        }
+
+        [TestCase(0f, 1f, true)]
+        [TestCase(1f, 0f, false)]
+        [TestCase(0f, -1f, false)]
+        public void 플레이어_가드는_정면에서_온_공격만_막는다(float x, float z, bool isFront)
+        {
+            _policy.guardFrontAngle = 140f;
+            var query = new PlayerDefenseQuery(true, true, false, false, false, false, false, true, false,
+                policy: _policy, forward: Vector3.forward);
+            var attack = new AttackData { attackDirection = -new Vector3(x, 0f, z) };
+
+            DefenseResult result = DefenseResolver.ResolvePlayerDefense(query,
+                HitContext.Create(HitRequest.FromAttackData(attack), null));
+
+            Assert.That(result.Outcome, Is.EqualTo(isFront ? DefenseOutcome.Block : DefenseOutcome.None));
+            Assert.That(result.ShouldApplyDamage, Is.EqualTo(!isFront));
+        }
+
+        [TestCase(1f, 30f, AttackReactionType.Hit, DefenseOutcome.Block)]
+        [TestCase(1f, 36f, AttackReactionType.Hit, DefenseOutcome.GuardBreak)]
+        [TestCase(1f, 30f, AttackReactionType.Heavy, DefenseOutcome.GuardBreak)]
+        [TestCase(-1f, 100f, AttackReactionType.Heavy, DefenseOutcome.None)]
+        public void 몬스터_가드는_정면만_막고_강한_공격에_깨진다(
+            float sourceZ, float poiseDamage, AttackReactionType reaction, DefenseOutcome expected)
+        {
+            _policy.guardFrontAngle = 140f;
+            _policy.monsterGuardBreakPoiseDamage = CombatDefensePolicySO.DefaultMonsterGuardBreakPoiseDamage;
+            _policy.monsterGuardBreakOnHeavyReaction = true;
+            var query = new MonsterDefenseQuery(true, true, Vector3.forward, _policy);
+            var attack = new AttackData
+            {
+                attackDirection = new Vector3(0f, 0f, -sourceZ),
+                poiseDamage = poiseDamage,
+                reactionType = reaction,
+            };
+
+            DefenseResult result = DefenseResolver.ResolveMonsterDefense(query,
+                HitContext.Create(HitRequest.FromAttackData(attack), null));
+
+            Assert.That(result.Outcome, Is.EqualTo(expected));
+            Assert.That(result.ShouldApplyDamage, Is.EqualTo(expected != DefenseOutcome.Block));
         }
 
         [SetUp]

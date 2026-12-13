@@ -21,10 +21,14 @@ namespace UPlayGround.State
 
         private readonly float _durationOverride;
 
-        /// <summary>피격 정보 없이 지정한 시간만큼 기절시킨다(시전 저지 등).</summary>
-        public EnemyStunState(ActorMovementController controller, float durationSeconds) : base(controller)
+        private readonly bool _preferGuardBreakMotion;
+
+        /// <summary>피격 정보 없이 지정한 시간만큼 기절시킨다(시전 저지, 가드 브레이크 등).</summary>
+        public EnemyStunState(ActorMovementController controller, float durationSeconds,
+            bool preferGuardBreakMotion = false) : base(controller)
         {
             _durationOverride = durationSeconds;
+            _preferGuardBreakMotion = preferGuardBreakMotion;
         }
 
         public override bool CanTransitionState(ActorStateId fromState)
@@ -64,6 +68,9 @@ namespace UPlayGround.State
 
         private UPlayGround.Gameplay.Tag.GameplayTag GetStunAnimKey()
         {
+            if (_preferGuardBreakMotion
+                && gameActor.Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.GuardBreak, true))
+                return UPlayGround.Data.Actor.Animation.MotionTags.GuardBreak;
             if (gameActor.Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Stun, true)) return UPlayGround.Data.Actor.Animation.MotionTags.Stun;
             if (gameActor.Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.GuardBreak, true)) return UPlayGround.Data.Actor.Animation.MotionTags.GuardBreak;
             if (gameActor.Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Hit_F, true)) return UPlayGround.Data.Actor.Animation.MotionTags.Hit_F;

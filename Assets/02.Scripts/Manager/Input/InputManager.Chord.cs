@@ -15,8 +15,7 @@ namespace UPlayGround.Manager
         private readonly InputChordArbiter<InputAction.CallbackContext> _chordArbiter = new();
         private readonly List<InputArbiterEvent<InputAction.CallbackContext>> _arbiterDispatch = new(8);
 
-        // 조합 Modifier의 눌림 여부는 "지금 이벤트를 보낸 장치" 기준으로만 판정한다.
-        // 키보드 이벤트가 패드 Modifier로 조합을 성립시키는 오판을 막는다.
+        // 키보드와 마우스는 함께 사용하고 패드는 이벤트를 보낸 장치로 한정한다.
         private InputDevice _arbiterProbeDevice;
         private bool _flushingArbiterDispatch;
 
@@ -57,7 +56,8 @@ namespace UPlayGround.Manager
                         }
 
                         if (!string.IsNullOrWhiteSpace(modifier) && !string.IsNullOrWhiteSpace(trigger))
-                            _chordArbiter.RegisterChord(map.name, action.name, modifier, trigger);
+                            _chordArbiter.RegisterChord(map.name, action.name, modifier, trigger,
+                                modifierFirst: PlayerAction.IsSkill(action.name));
                     }
                 }
             }
@@ -65,6 +65,9 @@ namespace UPlayGround.Manager
 
         private bool IsProbeControlPressed(string relativePath)
         {
+            if (_arbiterProbeDevice is Mouse && relativePath == "ctrl")
+                return Keyboard.current != null && Keyboard.current.ctrlKey.isPressed;
+
             InputControl control = FindControlOnDevice(_arbiterProbeDevice, relativePath);
             return control is ButtonControl button && button.isPressed;
         }
@@ -173,6 +176,9 @@ namespace UPlayGround.Manager
                 case InputDefine.PlayerAction.Jump:
                 case InputDefine.PlayerAction.Dash:
                 case InputDefine.PlayerAction.SkillAbility:
+                case InputDefine.PlayerAction.SkillAbility2:
+                case InputDefine.PlayerAction.SkillAbility3:
+                case InputDefine.PlayerAction.SkillAbility4:
                 case InputDefine.PlayerAction.SkillUltimate:
                 case InputDefine.PlayerAction.ElementBuff:
                 case InputDefine.PlayerAction.CharacterSwap_1:
@@ -181,7 +187,8 @@ namespace UPlayGround.Manager
                 case InputDefine.PlayerAction.CharacterSwap_4:
                     _inputBuffer.AddInput(
                         evt.ActionName,
-                        bufferTime: PlayerInputBufferPolicy.GetDuration(evt.ActionName));
+                        bufferTime: PlayerInputBufferPolicy.GetDuration(evt.ActionName),
+                        physicalTime: evt.PhysicalTime);
                     break;
             }
         }

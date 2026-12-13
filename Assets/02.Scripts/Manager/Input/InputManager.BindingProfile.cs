@@ -165,8 +165,10 @@ namespace UPlayGround.Manager
             new(InputMapNames.PlayerAction, PlayerAction.LockOnSwitchRight, "락온 대상 오른쪽",
                 "고정 대상을 오른쪽 적으로 바꿉니다.", InputBindingCategory.Combat),
 
-            new(InputMapNames.PlayerAction, PlayerAction.SkillAbility, "스킬",
-                "장착한 캐릭터 스킬을 사용합니다. 스킬 게이지를 소모합니다.", InputBindingCategory.Skill),
+            new(InputMapNames.PlayerAction, PlayerAction.SkillAbility, "스킬 1", "장착한 기술을 사용합니다.", InputBindingCategory.Skill),
+            new(InputMapNames.PlayerAction, PlayerAction.SkillAbility2, "스킬 2", "장착한 기술을 사용합니다.", InputBindingCategory.Skill),
+            new(InputMapNames.PlayerAction, PlayerAction.SkillAbility3, "스킬 3", "장착한 기술을 사용합니다.", InputBindingCategory.Skill),
+            new(InputMapNames.PlayerAction, PlayerAction.SkillAbility4, "스킬 4", "장착한 기술을 사용합니다.", InputBindingCategory.Skill),
             new(InputMapNames.PlayerAction, PlayerAction.SkillUltimate, "궁극기",
                 "게이지를 모두 소모해 최대 위력의 기술을 사용합니다.", InputBindingCategory.Skill),
             new(InputMapNames.PlayerAction, PlayerAction.ElementBuff, "원소 버프",
@@ -395,6 +397,19 @@ namespace UPlayGround.Manager
                 PlayerPrefs.Save();
         }
 
+        // 스킬 여섯 개는 같은 전환 키를 공유한다. 이전 프로필에서도 사용자가 정한 실행 키는 유지한다.
+        private string SkillModifierPath(InputBindingTarget target)
+        {
+            if (target.mapName != InputMapNames.PlayerAction || !PlayerAction.IsSkill(target.actionName))
+                return null;
+            var modifier = GetAction(target.mapName, PlayerAction.SkillModifier);
+            if (modifier == null) return null;
+            foreach (var binding in modifier.bindings)
+                if (PathMatchesDevice(binding.effectivePath, target.deviceGroup))
+                    return binding.effectivePath;
+            return null;
+        }
+
         public bool TryApplyBinding(
             InputRebindCaptureResult capture,
             bool replaceConflict,
@@ -407,9 +422,12 @@ namespace UPlayGround.Manager
                 return false;
             }
 
+            string modifier = SkillModifierPath(capture.Target) ?? capture.ModifierPath;
+            if (NormalizePath(modifier) == NormalizePath(capture.ControlPath))
+                return false;
             var conflicts = FindConflicts(
                 capture.Target,
-                capture.ModifierPath,
+                modifier,
                 capture.ControlPath);
 
             if (conflicts.Count > 0)
@@ -434,9 +452,9 @@ namespace UPlayGround.Manager
                 actionName = capture.Target.actionName,
                 deviceGroup = capture.Target.deviceGroup,
                 slot = capture.Target.slot,
-                isComposite = capture.IsComposite,
+                isComposite = !string.IsNullOrWhiteSpace(modifier),
                 disabled = false,
-                modifierPath = capture.ModifierPath,
+                modifierPath = modifier,
                 controlPath = capture.ControlPath,
             });
 
@@ -636,7 +654,8 @@ namespace UPlayGround.Manager
                     return;
                 }
 
-                if (entry.isComposite)
+                string skillModifier = SkillModifierPath(entry.Target);
+                if (entry.isComposite || skillModifier != null)
                 {
                     // 조합 슬롯은 실제로 조합키가 지정될 때만 만든다. 이 시점은
                     // ApplyBindingProfile의 disable 구간 안이므로 구조 변경이 안전하다.
@@ -659,7 +678,7 @@ namespace UPlayGround.Manager
 
                     action.ApplyBindingOverride(singleIndex, string.Empty);
                     action.RemoveBindingOverride(compositeIndex);
-                    action.ApplyBindingOverride(modifierIndex, entry.modifierPath);
+                    action.ApplyBindingOverride(modifierIndex, skillModifier ?? entry.modifierPath);
                     action.ApplyBindingOverride(triggerIndex, entry.controlPath);
                 }
                 else
@@ -924,9 +943,9 @@ namespace UPlayGround.Manager
                 if (entry == null || entry.disabled || string.IsNullOrWhiteSpace(entry.controlPath))
                     return false;
 
-                modifierPath = entry.modifierPath;
+                modifierPath = SkillModifierPath(target) ?? entry.modifierPath;
                 controlPath = entry.controlPath;
-                isComposite = entry.isComposite;
+                isComposite = !string.IsNullOrWhiteSpace(modifierPath);
                 return true;
             }
 

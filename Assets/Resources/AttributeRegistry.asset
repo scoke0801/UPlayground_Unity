@@ -540,3 +540,37 @@ MonoBehaviour:
     maxChangePolicy: 0
     saveBaseValue: 0
     isMetaAttribute: 1
+  - attributeId: Resource.BladeEnergy
+    stableId: cd29d637d2244d94bb7957eba8ff3af0
+    aliases: []
+    displayName: 검기
+    category: Resource
+    defaultBaseValue: 0
+    format: 0
+    unit:
+    clampPolicy: 2
+    fixedMinimum: 0
+    fixedMaximum: 3.4028235e+38
+    minimumAttributeId:
+    maximumAttributeId: Resource.MaxBladeEnergy
+    dependentResourceId:
+    maxChangePolicy: 0
+    saveBaseValue: 1
+    isMetaAttribute: 0
+  - attributeId: Resource.MaxBladeEnergy
+    stableId: 362b9bd3c4f64d208cd8ff643cf6b3bd
+    aliases: []
+    displayName: 최대 검기
+    category: Resource
+    defaultBaseValue: 3
+    format: 0
+    unit:
+    clampPolicy: 0
+    fixedMinimum: 0
+    fixedMaximum: 3.4028235e+38
+    minimumAttributeId:
+    maximumAttributeId:
+    dependentResourceId: Resource.BladeEnergy
+    maxChangePolicy: 0
+    saveBaseValue: 0
+    isMetaAttribute: 0

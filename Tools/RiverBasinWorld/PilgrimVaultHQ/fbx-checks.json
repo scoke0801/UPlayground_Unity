@@ -1,0 +1,78 @@
+[
+  {
+    "fbx": "PilgrimAshlarWall.fbx",
+    "tris": 16092,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 1,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -2.5,
+      -0.36,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      2.5,
+      0.36,
+      4.5
+    ]
+  },
+  {
+    "fbx": "PilgrimAshlarWall_LOD1.fbx",
+    "tris": 724,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 1,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -2.5,
+      -0.355,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      2.5,
+      0.355,
+      4.5
+    ]
+  },
+  {
+    "fbx": "PilgrimRibVault.fbx",
+    "tris": 8832,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 1,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -2.5,
+      -2.5,
+      0.0015
+    ],
+    "max_xyz_blender": [
+      2.5,
+      2.5,
+      1.82
+    ]
+  },
+  {
+    "fbx": "PilgrimRibVault_LOD1.fbx",
+    "tris": 396,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 1,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -2.5,
+      -2.5,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      2.5,
+      2.5,
+      1.82
+    ]
+  }
+]

@@ -2,6 +2,84 @@
 
 [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_CAVE.md)
 
+## 현재 상태
+
+### 석조 미궁 · 네 수호문
+
+[세 수호자의 빛](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_CAVE.md#세-수호자의-빛)의 공간과 진행을 [본편 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStoneMaze.prefab)에 반영했다. 중심은 RiverBasin4km 월드 좌표 (2716, 57.70, 1532)다. 서문·기록실·석관실·활의 회랑에서 필드와 직접 왕복한다. 중앙 홀에 이르는 철창 네 개는 세 시험을 마치면 함께 열린다. 실내 전이 5쌍 중 3쌍은 양방향이고 2쌍은 기믹의 빛을 전달하는 단방향이다.
+
+- [Blender 원본](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/SealVaults.blend) · [제작 스크립트](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/vaults.py) · [조감](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/Aerial.png) · [검사](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/Audit.json) · [메시 통계](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/Meshes.json). Astra가 Blender MCP로 네 회랑의 곡면 천장과 창살, 외곽 홀의 원형 보강벽과 둥근 모서리, 중앙 돔을 제작했다. 지붕과 벽체를 함께 검사한 140,303점 중 상부가 열린 곳은 없었다. 이 중 41,455점이 네 회랑이다. 대홀 지붕 바깥 547점은 문 위 인방이 막는다. 통행 광선 60개와 바닥 이음 80점도 통과했다.
+- [본체](../../Assets/WorldBuilder/SealHallsArt/SealVaultHalls.fbx) 20메시 300,676삼각형, [회랑](../../Assets/WorldBuilder/SealHallsArt/SealVaultPassages.fbx) 16메시 83,840삼각형이다. 기존 [ImageGen 석재](../../Tools/RiverBasinWorld/SealHallsArt/Export/Ashlar_Color.png)와 노멀·높이·가림 맵을 유지하고 [채광창](../../Assets/WorldBuilder/SealHallsArt/SH_Skylight.mat)의 발광을 등불과 분리했다. [Unity 적용](../../Assets/02.Scripts/Editor/SealHallVaults.cs)에서 Ground 레이어에 안팎 양면을 갖춘 지붕 메시 충돌을 연결했다. 카메라는 기존 StoneMazeRoof_ 지붕 판정을 쓴다. 북·서 회랑 전장 위쪽 경계를 바닥에서 5.5m로 낮춰 옥상 착지 시 전투가 시작되지 않게 했다. 기존 159,600삼각형보다 무거워진 모델이며 거리별 상세도와 실제 프레임 비용은 미검증이다.
+- Unity에서 건물과 회랑 메시 36개, 지붕 9개, 조명 4개를 확인했다. 메시·재질·노멀·탄젠트·첫 UV·콜라이더 연결 오류 0건이다. 프리팹 저장 전후 파괴물 24개의 인스턴스와 식별자가 전부 일치했다. 적 ID와 전투·보상 플래그 60개가 동일하다.
+- 플레이 모드에서 네 회랑과 다섯 건물의 바닥을 0.4m 간격으로 검사했다. 높은 벽체가 있는 곳을 제외한 48,324점에서 상하 양방향으로 천장을 검출했다. 회랑당 7개 도착점을 향해 높이 42m에서 플레이어 크기(반경 0.35m, 높이 1.52m)의 캡슐을 투사했다. 하강각 15~85도는 5도 간격으로 방위각 36개씩, 수직은 한 번씩 검사해 총 15,148건 모두 바닥에 닿기 전에 차단됨을 확인했다. 실제 활공 조작과 구분한다.
+- 서쪽 40m, 북쪽 36m, 동쪽 32m, 남쪽 28m 회랑에 나무통 12개, 항아리 12개, 보급함 4개를 뒀다. [설정](../../Assets/10.Datas/Environment/SealHalls.asset)에서 북·서 안뜰에 경비를 둘씩 배정했다. [진행과 저장](../../Assets/02.Scripts/Gameplay/World/SealHallTrial.cs)에서 해당 마당 처치만 그곳 보급함 조건으로 쓴다. 방 세 곳의 기존 전투 9명, [대홀 교차 공격](../../Assets/02.Scripts/Gameplay/World/SealHallCrossing.cs), 보스와 두 상자의 저장 키는 유지한다.
+- 같은 카메라로 찍은 Unity 편집 화면. [조감 수정 전](evidence/river-basin-seal-halls/VaultOldHero.jpg) · [수정 후](evidence/river-basin-seal-halls/VaultNewHero.jpg) · [서문 전](evidence/river-basin-seal-halls/VaultOldWest.jpg) · [서문 후](evidence/river-basin-seal-halls/VaultNewWest.jpg) · [북쪽 회랑 전](evidence/river-basin-seal-halls/VaultOldNorth.jpg) · [북쪽 회랑 후](evidence/river-basin-seal-halls/VaultNewNorth.jpg).
+- [탑뷰](evidence/river-basin-seal-halls/VaultNewTop.jpg) · [서쪽 경비대](evidence/river-basin-seal-halls/VaultNewArches.jpg) · [남쪽 연결부](evidence/river-basin-seal-halls/VaultNewSouth.jpg) · [동쪽 보급함](evidence/river-basin-seal-halls/VaultNewSupply.jpg). [지붕 추가 전 실내 단면](evidence/river-basin-seal-halls/PassageCutaway.jpg)은 바닥과 전이문 위치 참고용이다.
+- [지형 이전](evidence/river-basin-seal-halls/PassageBefore.jpg) · [지형 보정 후](evidence/river-basin-seal-halls/PassageValley.jpg). 지붕을 추가하기 전 옛 미궁 283칸과 새 건물·진입로 주변의 본편 MarkedFields 지형 4장을 한 격자에서 보정했다. 수정 범위의 타일 경계 높이 차는 0m였다. 나무 10그루를 외곽으로 옮기고 10그루의 높이를 맞췄다. 프랍 24개 모두 고유 ID를 확인했다.
+- 편집 모드에서 반경 0.37m 캡슐을 각 방향 중앙과 좌우 1.25m에 투사했다. 잠금 12열은 철창만 검출하고 개방 12열은 통과했다. 네 방향 1m 간격의 바닥 414곳에서 누락이나 단차 오류가 없었다. 이 검사에서 미궁의 메시 렌더러 423개를 확인했고 메시·재질·스크립트 누락은 0건이었다.
+- [Unity EditMode 검사](../../Assets/Tests/EditMode/Content/SealHallTests.cs) 13건 통과, 실패·건너뜀 0건. 회랑 중앙과 양단의 양면 충돌, 지붕과 전투 감지 범위 분리, 전이문 연결과 상자별 저장 키, 부분 처치와 시험·구 보상 복원을 확인했다. 실제 조작으로 활공·파괴·보상·세 시험·보스전을 연속 공략하거나 디스크 저장 파일을 다시 불러오는 검사는 수행하지 않았다.
+
+#### 사용자 테스트 대기
+
+기존 저장을 덮어쓰지 않는 빈 슬롯과 키보드 또는 패드로 RiverBasin4km에서 확인한다. 문제가 있으면 번호, 처음 진입한 문, 남은 문양, 입력 장치와 화면을 기록한다.
+
+1. 서쪽 (2628, 1532), 북쪽 (2716, 1616), 남쪽 (2716, 1456), 동쪽 (2796, 1532) 외문을 경사로로 지나며 문턱과 카메라 간섭을 확인한다. 세 시험 전에는 안뜰까지 들어가되 대홀 철창에서 막혀야 한다.
+   - 활공으로 네 채광창 중앙과 처마·건물 접합부에 접근한다. 실내로 통과하거나 북·서 지붕에서 실내 전투가 시작되면 실패다. 외문으로 들어가 시점을 회전하며 천장 가림, 바닥 문양과 상자의 가독성도 확인한다.
+   - 네 회랑의 나무통과 항아리를 부수고 동·남 보급함을 연다. 북·서 안뜰에서 한 명만 쓰러뜨리고 저장한 뒤 남은 한 명을 처치한다. 해당 안뜰 보급함만 열려야 한다. 수령 후 재진입 시 중복 지급이 없는지 확인한다.
+2. 북쪽부터 또는 남쪽부터 두 시험을 진행한다. 주문 오답과 방패 재설정을 시험하고, 한 빛만 전달한 뒤 저장과 불러오기를 거친다. 앞서 완료한 시험과 전투가 돌아오면 실패다.
+3. 동문으로 먼저 들어가도 궁수 시험을 건너뛸 수 없어야 한다. 양쪽 술사를 처치하고 정예를 쓰러뜨린 뒤 고리 둘을 맞춘다. 네 철창 모두 사라져야 한다.
+4. 각 입구에서 대홀에 접근한다. 보스전 이탈과 재도전, 교차점 회피와 반격, 처치 후 중앙 상자 한 개를 확인한다. 가방이 가득 찬 상태에서 연 뒤 나중에 수령하고 다시 불러와 중복 지급이 없는지 확인한다.
+
+### 개편 전 석상과 봉헌 기록
+
+[초기 기호도](evidence/river-basin-starter-cave-expansion/Maze-Portal-TopView.png) · [배치도](evidence/river-basin-starter-cave-expansion/Maze-Portal-map.png) · [분위기 4컷](evidence/river-basin-starter-cave-expansion/Maze-Portal-shots.png)은 ImageGen 구상이다. 아래의 긴 회랑과 봉헌대 세 곳은 이전 구조다.
+
+- 전투실과 [보물실](evidence/river-basin-starter-cave-expansion/Scout-Treasury-After.jpg)의 궁수 두 기에 목과 쇄골을 연결한 깃, 가슴띠를 고정하는 허리 버클, 세 겹 갑주와 금동 장식 장화를 적용했다. 앞쪽 허벅지가 갑주를 뚫던 부분을 넓혔다. Unity에서 두 모델의 삼각형 수와 재질 4종, 접지와 충돌을 확인했다. [후면](evidence/river-basin-starter-cave-expansion/Scout-Back-After.jpg)에서 망토에 가린 다리는 Blender에서도 별도로 확인했다.
+- Unity 동일 시점 비교 — 전신 [전](evidence/river-basin-starter-cave-expansion/Scout-Full-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Full-After.jpg) · 목깃 [전](evidence/river-basin-starter-cave-expansion/Scout-Collar-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Collar-After.jpg) · 허리와 골반 [전](evidence/river-basin-starter-cave-expansion/Scout-Belt-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Belt-After.jpg) · 정강이 [전](evidence/river-basin-starter-cave-expansion/Scout-Legs-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Legs-After.jpg) · 측면 [전](evidence/river-basin-starter-cave-expansion/Scout-Side-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Side-After.jpg)
+
+### 이전 상체 조형과 봉헌 진행
+
+- 마법사의 지팡이 쪽 엄지와 네 손가락의 방향을 바로잡고, 소매 끝에서 손등까지 팔의 곡선이 이어지도록 손목과 팔꿈치를 조정했다. 정면 [수정 전](evidence/river-basin-starter-cave-expansion/WristFront-Before.jpg) · [수정 후](evidence/river-basin-starter-cave-expansion/WristFront-After.jpg) / 측면 [수정 전](evidence/river-basin-starter-cave-expansion/WristSide-Before.jpg) · [수정 후](evidence/river-basin-starter-cave-expansion/WristSide-After.jpg)
+- 궁수의 목덜미와 양팔을 다시 조각하고, 어깨와 손목에 금동 테두리를 둘렀다. 몸에서 떨어졌던 가로 장식을 걷어내고 몸통 표면을 따라 어깨부터 허리까지 가슴띠를 연결했다. 정면 [수정 전](evidence/river-basin-starter-cave-expansion/ArcherFront-Before.jpg) · [수정 후](evidence/river-basin-starter-cave-expansion/ArcherFront-After.jpg) / 사선 [수정 전](evidence/river-basin-starter-cave-expansion/ArcherSide-Before.jpg) · [수정 후](evidence/river-basin-starter-cave-expansion/ArcherSide-After.jpg)
+- Unity 편집 모드에서 이전 조형의 [얼굴과 손가락](evidence/river-basin-starter-cave-expansion/Order-Details.jpg), [옆얼굴과 반대쪽 손](evidence/river-basin-starter-cave-expansion/Order-Profiles.jpg)과 수정 후 [전투실 전경](evidence/river-basin-starter-cave-expansion/Order-Revised-Hall.jpg), [보물실 전경](evidence/river-basin-starter-cave-expansion/Order-Revised-Treasury.jpg)을 확인했다. 석상 5기의 바닥 높이 차는 모두 0m이며 재질 누락은 없었다. 기사와 궁수의 렌더러 경계 상자에는 봉헌대가 걸리지만 실제 석상 충돌체와 겹치지 않는다. TPS 시점에서의 표정과 손동작은 사용자 테스트 대기.
+- 수호상 전투실의 기사·마법사·궁수와 봉헌 보물실의 기사·궁수는 세 모델을 공유한다. 프로젝트 보유 ElfSelena의 얼굴·안구·손 메시를 바탕으로 투구와 후드 아래에 눈썹, 눈꺼풀, 홍채의 홈을 새겼다. 턱과 광대, 콧대와 시선 방향을 인물마다 다르게 조각했다. 손은 책을 받치는 자세와 손잡이를 감싸는 자세에 맞춰 마디마다 굽혔다. 배치와 봉헌 상호작용은 유지했다.
+- [서쪽 입구](evidence/river-basin-starter-cave-expansion/Vow-Entry.jpg)에 화로 기둥과 진입 안내를 배치하고 [세 봉헌대](evidence/river-basin-starter-cave-expansion/Vow-Hall.jpg)를 추가했다. 동쪽 보물실 벽을 열고 철문과 언덕으로 이어지는 문턱을 설치했다. 문 중심은 서쪽 (2616, 53.15, 1493), 동쪽 (3116, 98, 1537)이다. [닫힌 동문](evidence/river-basin-starter-cave-expansion/Vow-Closed.jpg) · [열린 동문](evidence/river-basin-starter-cave-expansion/Vow-Open.jpg)
+- [봉헌대 상호작용](../../Assets/02.Scripts/Gameplay/World/DungeonSealInteractable.cs)과 [동문·보상 복원](../../Assets/02.Scripts/Gameplay/World/DungeonSealGate.cs)을 연결했다. 편집 모드에서 저장한 프리팹에 별도 플래그 서비스를 연결하고 세 봉헌의 모든 조합 8건, 기존 상자 개봉 저장, 초기화까지 10건의 복원을 확인했다. 동문과 상자, 각 봉헌대 표시가 예상과 일치했다. 문 개폐 캡처는 편집 모드에서 표시 상태를 바꿔 촬영했다. 최종 프리팹 내부 참조 누락 0건.
+- 서쪽 경사로를 문턱 높이에 맞췄다. 양쪽 통로의 중앙과 좌우 1m에서 25cm 간격으로 검사한 총 390개 표본에서 지면을 확인했다. 반경 0.36m 캡슐을 막는 충돌체는 동문 철문뿐이었다. 최종 캡처의 봉헌대 점등과 문 개방은 프리뷰에서 표시 상태를 바꿔 확인했다.
+- 사용자 테스트 대기. 서쪽 진입 안내를 본 뒤 봉헌대 한 곳을 밝히고 저장·불러오기한다. 나머지 두 곳을 임의 순서로 밝힌 뒤 보물상자 수령과 동문 왕복을 확인한다.
+
+## 세 석상과 경사 회랑
+
+- [이전 수호상 전투실](evidence/river-basin-starter-cave-expansion/Order-Hall.jpg)에 기사·마법사·궁수를 왼쪽부터 놓았다. 중앙 마법사는 벽 쪽으로 1.35m 물리고 반사광 위치와 세기를 조정했다. [봉헌 보물실](evidence/river-basin-starter-cave-expansion/Order-Treasury.jpg) 양쪽에는 기사와 궁수를 배치했다. 봉헌대 설치 전 편집 모드에서 5기 모두 바닥과의 높이 차 0m, 다른 충돌체와 경계 중첩 0건, 석상 앞 20m 동선과 중앙 26×18m 방해물 0건을 확인했다.
+- Astra가 Blender MCP로 조각 3종을 제작했다. 기사는 31,602, 마법사는 39,592, 궁수는 55,196삼각형이다. 석회암·금동·녹청·발광 장식의 재질 연결을 확인했다. FBX와 메타 파일은 저장소 제외 규칙에 따라 로컬 `Assets/08.Models/Environment/PilgrimVaultHQ/Order/`에 보존했다. [제작 원본](../../Tools/RiverBasinWorld/PilgrimVaultHQ/Order/order_statues.py) · [재임포트 검사](../../Tools/RiverBasinWorld/PilgrimVaultHQ/Order/fbx-checks.json)
+- 경사 회랑 끝에서 벽이 기울어지며 생긴 틈을 보정했다. 네 경사에 맞춘 양방향 벽 메시를 근거리·원거리용으로 만들고 양 끝을 수직으로 정렬했다. 볼트·박공·덧지붕의 끝도 연장했다. 경사 벽 114곳의 양 끝 충돌 레이 19,152건에서 누락 0건을 확인했다. [같은 접합부 수정 전](evidence/river-basin-starter-cave-expansion/Vault-Seam-Before.jpg) · [수정 후](evidence/river-basin-starter-cave-expansion/Vault-Seam-After.jpg)
+- 사용자 테스트 대기. 실제 TPS로 세 조각의 실루엣과 경사 접합부를 확인한다. 프레임 시간은 미측정이다.
+
+## 이전 천구 수호상과 실내 조명
+
+- 수호상실과 봉헌 보물실의 조각 4개를 두건·망토·금동 테두리와 청록 천구를 갖춘 석상으로 교체했다. 기단과 몸통 충돌을 분리했다. Astra가 Blender에서 만든 원본은 27,548삼각형이며 석회암·금동·음각·천구 네 재질을 쓴다. [제작 스크립트](../../Tools/RiverBasinWorld/PilgrimVaultHQ/Guardian/guardian.py) · [검사](../../Tools/RiverBasinWorld/PilgrimVaultHQ/Guardian/fbx-checks.json) · [쌍수호상](evidence/river-basin-starter-cave-expansion/Guardian-Pair.jpg) · [근접](evidence/river-basin-starter-cave-expansion/Guardian-Detail.jpg)
+- 미궁 광원을 85개에서 146개로 조정했다. 아치 아래와 방 가장자리의 보조광, 천구와 얼굴을 위한 광원은 그림자를 끈다. 283칸의 바닥 4,528개 지점에서 광원 거리·범위·입사각으로 추정한 상대 밝기가 0.05 미만인 표본은 755개에서 0개로 줄었다. 가림과 렌더러별 광원 제한은 추정에 포함하지 않았다. 저장 씬에서 [석관실](evidence/river-basin-starter-cave-expansion/Guardian-Crossing.jpg) · [회랑](evidence/river-basin-starter-cave-expansion/Guardian-Passage.jpg) · [보물실](evidence/river-basin-starter-cave-expansion/Guardian-Treasury.jpg)을 촬영했다. 실제 TPS 이동 중 밝기와 프레임 시간은 사용자 테스트 대기다.
+
+- 강 건너 석조 미궁의 직선 회랑을 폭 8m로 다시 배치했다. 벽 충돌체 사이 최소 실측 폭은 7.265m다. 기록실 48×40m, 석관실 56×48m, 수호상실과 보물실 각 48×48m를 두고, 각 실 중앙 26×18m의 몸통 높이 검사 상자에서 장애물 0개를 확인했다. [회랑](evidence/river-basin-starter-cave-expansion/Maze-Vault-Passage.jpg) · [기록실](evidence/river-basin-starter-cave-expansion/Maze-Vault-Archive.jpg)
+- 바닥 283칸 위에 리브 볼트 천장을 연결하고 그 위를 회랑용·대형 전투실용 슬레이트로 덮었다. 경사와 입구 경사로를 맞추고 주변 수목의 뿌리 높이를 보호하며 지형 타일 4개를 보정했다. 저장 씬에서 [외관](evidence/river-basin-starter-cave-expansion/Maze-Vault-Exterior.jpg)과 [지도 반영 구역](evidence/river-basin-starter-cave-expansion/Maze-Vault-Map.png)을 촬영했다.
+- Astra가 Blender MCP로 석벽과 천장 FBX를 제작했다. 석벽은 근거리 16,092·원거리 724삼각형, 볼트는 8,832·396삼각형이다. 내장 ImageGen의 석회암 알베도·탄젠트 공간 노멀을 URP Lit 석재와 바닥에 연결했다. 1024² 노멀을 선형 NormalMap으로 가져왔고 동일 조명에서 요철이 바뀌는지 촬영했다. [노멀 강도 0과 적용값 비교](evidence/river-basin-starter-cave-expansion/Maze-Vault-Normal.png) · [텍스처 프롬프트](../../Tools/RiverBasinWorld/PilgrimVaultHQ/imagegen-prompts.txt) · [벽·볼트 FBX 검사](../../Tools/RiverBasinWorld/PilgrimVaultHQ/fbx-checks.json) · [슬레이트 검사](../../Tools/RiverBasinWorld/PilgrimVaultHQ/slate-checks.json)
+- 편집 모드에서 입구 경사로 0.5m 간격 통과, 바닥 중심 283개 위의 천장 충돌, 보물실 접근 칸까지 648m 격자 경로를 확인했다. 반경 0.39m의 캡슐 검사에서 280개 중심점이 연결됐고 3곳은 석관·수호상 배치와 겹친다. 기록실 보급함과 마지막 보물상자의 개봉·수령 플래그 분리, 반응형 자재 상자 2개와 나무통 1개의 개별 저장 ID를 확인했다.
+- 저장된 프리팹에서 석벽·볼트 LODGroup 627개와 슬레이트 구간 149개를 확인했다. 갱신한 지도는 4096×4096 BC7이다. 석조 미궁 보물상자와 시작 땅굴 상자의 저장 플래그 분리 EditMode 검사 1건 통과(작업 ID `330fbdb12d6545c3b335caf0dca82e0d`).
+- 사용자 테스트 대기. 실내에서 락온 회피·카메라 회전·조명 전환, 보급함과 보물상자 상호작용 및 저장 후 재방문을 확인한다. 실제 플레이 프레임 시간은 미측정이다.
+
+## 이전 중정 배치
+
+- [ImageGen 시안](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Concept.png)을 바탕으로 기존 장회랑에 보행 바닥 105칸을 추가했다. 서쪽부터 서가를 둔 기록 중정, 석관과 기둥 두 줄, 쌍수호상이 선 관문, 화로 네 개가 둘러싼 보물실로 이어진다. 중정과 일부 회랑의 지붕을 열었다. 보물실은 북쪽 사면을 피해 남쪽으로 확장했다. 입구는 `(2616, 53.15, 1497)`, 상자는 `(3101, 100.49, 1537.70)`다. [저장 씬 전경](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Overview.png) · [석관 회랑](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Crypt.png)
+- Unity 편집 모드에서 바닥 충돌과 반경 0.35m 캡슐 여유를 0.5m 간격으로 검사했다. 입구에서 바닥 394칸 중 수호상이 차지한 중심점 두 곳을 제외한 392칸까지 연결됐다. 보물상자 남쪽 접근 칸까지 최단 격자 경로는 640m였다. 상자의 개봉·수령 플래그와 [지도에 적용한 탑뷰](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Map.png)의 4096×4096 BC7 지도 임포트를 확인했다.
+
+<details><summary>내장 ImageGen 생성 프롬프트</summary>
+
+게임 환경 배치 시안. 가로로 긴 조감도 한 장. 참고한 Unity 탑뷰의 서쪽 입구와 동쪽 보물실, 약 500m 길이의 녹색 언덕 부지와 세 갈림길을 살려 고대 석조 순례 미궁을 재설계한다. 서쪽은 문루 뒤 열린 기록 중정과 양옆 서가, 중앙은 석관을 둘러 걷는 지붕 없는 회랑과 짧은 기둥 열, 동쪽은 쌍수호상이 선 관문과 화로가 있는 큰 보물실. 방은 통로보다 넓고 일부 지붕을 걷어 실내와 우회로가 보인다. 회색 석판과 풍화된 석재, 황금색 등불, 주변 자연 초지. 게임 제작자가 읽기 쉬운 고각 정투영 건축 디오라마. 화면 전체에 서쪽부터 동쪽까지 빠짐없이 담고 글자·테두리는 생략.
+
+</details>
+- 두 지형 타일에 기단과 경사로의 기존 접지 높이를 옮기고 둘레를 기존 사면에 연결했다. 회랑 부지의 1m 격자 표본에서 이전 부지와의 상대 지면 높이 오차는 최대 1cm였다. 저장된 씬을 별도 프리뷰로 열어 [옛 자리의 초지](evidence/river-basin-starter-cave-expansion/Maze-FormerSite.png)와 [새 부지의 미궁](evidence/river-basin-starter-cave-expansion/Maze-NorthBank.png)을 촬영하고 [인게임 지도](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png)에 반영했다.
+- 사용자 테스트 대기. 입구에서 긴 회랑을 따라 보물실까지 걸으며 갈림길 식별, 오르막 접합부, 카메라 가림과 보상 상호작용을 확인한다.
+
 ## 배치
 
 - RiverBasin4km 씬의 루트에 `RiverBasinStarterCave` 프리팹 인스턴스가 있다. 편집 모드에서 직접 볼 수 있다. 피드백을 반영한 입구 좌표는 `(2144, 42.01992, 1133)`, Y 회전은 290도, 입구에서 구조실까지 직선 깊이는 53m다. [RiverBasin4km 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [동굴 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStarterCave.prefab)

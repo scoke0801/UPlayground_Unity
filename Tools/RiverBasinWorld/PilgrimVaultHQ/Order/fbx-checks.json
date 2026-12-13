@@ -1,0 +1,59 @@
+[
+  {
+    "fbx": "OrderArcher.fbx",
+    "tris": 55196,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 4,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -1.481,
+      -0.66,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      0.7913,
+      0.66,
+      3.9486
+    ]
+  },
+  {
+    "fbx": "OrderKnight.fbx",
+    "tris": 31602,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 4,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -0.78,
+      -0.66,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      0.8698,
+      0.66,
+      3.7462
+    ]
+  },
+  {
+    "fbx": "OrderMage.fbx",
+    "tris": 39592,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 4,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -0.8743,
+      -0.66,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      0.8079,
+      0.6735,
+      3.8046
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "fbx": "PilgrimSlateHall.fbx",
+    "tris": 1984,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 2,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -20.0,
+      -4.0,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      20.0,
+      4.0,
+      5.0
+    ]
+  },
+  {
+    "fbx": "PilgrimSlatePassage.fbx",
+    "tris": 1072,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 2,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -4.0,
+      -4.0,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      4.0,
+      4.0,
+      2.0
+    ]
+  }
+]

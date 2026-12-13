@@ -1,0 +1,21 @@
+[
+  {
+    "fbx": "PilgrimCelestialGuardian.fbx",
+    "tris": 27548,
+    "uv_layers": 1,
+    "nonmanifold": 0,
+    "bad_area": 0,
+    "materials": 4,
+    "degenerate_tangents": 0,
+    "min_xyz_blender": [
+      -0.85,
+      -0.75,
+      -0.0
+    ],
+    "max_xyz_blender": [
+      0.85,
+      0.75,
+      4.0
+    ]
+  }
+]

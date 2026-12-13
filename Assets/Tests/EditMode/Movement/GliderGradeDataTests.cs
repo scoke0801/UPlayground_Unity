@@ -27,35 +27,36 @@ namespace UPlayGround.Movement.Tests
             return item;
         }
 
-        // 장비 도입 전 PlayerGlidingSettings.asset과 PlayerStaminaSettings의 저장값이다.
+        // 수평·스태미나는 장비 도입 전 값을 유지하고, 상승·하강 폭만 W/S 체감을 위해 키운 값이다.
         [Test]
-        public void 삼등급은_장비도입전_비행수치와_같다()
+        public void 삼등급은_기준_비행수치를_유지한다()
         {
             GliderGradeProfileSO glider = LoadGlider(3).gliderProfile;
             Assert.That(glider.cruiseSpeed, Is.EqualTo(10f));
             Assert.That(glider.turnSpeed, Is.EqualTo(110f));
             Assert.That(glider.idleSinkSpeed, Is.Zero);
-            Assert.That(glider.descentSpeed, Is.EqualTo(1.6f));
-            Assert.That(glider.verticalBlendTime, Is.EqualTo(.22f));
+            Assert.That(glider.descentSpeed, Is.EqualTo(7f));
+            Assert.That(glider.verticalBlendTime, Is.EqualTo(.18f));
             Assert.That(glider.canClimb && glider.canBoost && glider.canAirRelaunch, Is.True);
-            Assert.That(glider.climbSpeed, Is.EqualTo(4f));
+            Assert.That(glider.climbSpeed, Is.EqualTo(5.5f));
             Assert.That(glider.boostSpeed, Is.EqualTo(18f));
             Assert.That(glider.cruiseStaminaPerSecond, Is.EqualTo(5f));
             Assert.That(glider.boostStaminaPerSecond, Is.EqualTo(15f));
             Assert.That(glider.airRelaunchStaminaCost, Is.EqualTo(20f));
             foreach (float input in new[] { -1f, -.3f, 0f, .3f, 1f })
                 Assert.That(PlayerGlidingMovement.ResolveVerticalCommand(input, glider),
-                    Is.EqualTo(input * (input >= 0f ? 4f : 1.6f)).Within(.0001f), "입력 " + input);
+                    Is.EqualTo(input * (input >= 0f ? 5.5f : 7f)).Within(.0001f), "입력 " + input);
         }
 
-        [TestCase(-1f, -3f)]
-        [TestCase(-.5f, -2.75f)]
+        [TestCase(-1f, -6f)]
+        [TestCase(-.5f, -4.25f)]
         [TestCase(0f, -2.5f)]
-        [TestCase(1f, -2.5f)]
-        public void 일등급은_계속가라앉고_오르지못한다(float input, float expected)
+        [TestCase(1f, 1.8f)]
+        public void 일등급은_가라앉지만_약하게_오를수있다(float input, float expected)
         {
             GliderGradeProfileSO glider = LoadGlider(1).gliderProfile;
-            Assert.That(glider.canClimb || glider.canBoost || glider.canAirRelaunch, Is.False);
+            Assert.That(glider.canClimb, Is.True);
+            Assert.That(glider.canBoost || glider.canAirRelaunch, Is.False);
             Assert.That(PlayerGlidingMovement.ResolveVerticalCommand(input, glider),
                 Is.EqualTo(expected).Within(.0001f));
             var settings = ScriptableObject.CreateInstance<UPlayGround.Data.Actor.PlayerGlidingSettingsSO>();
@@ -74,6 +75,14 @@ namespace UPlayGround.Movement.Tests
             GliderGradeProfileSO glider = LoadGlider(1).gliderProfile;
             float descentSeconds = (12f + 9f) / glider.idleSinkSpeed;
             Assert.That(descentSeconds, Is.LessThanOrEqualTo(100f / glider.cruiseStaminaPerSecond * .7f));
+        }
+
+        [Test]
+        public void 상위등급일수록_더_빠르게_오른다()
+        {
+            for (int grade = 2; grade <= 4; grade++)
+                Assert.That(LoadGlider(grade).gliderProfile.climbSpeed,
+                    Is.GreaterThan(LoadGlider(grade - 1).gliderProfile.climbSpeed), grade + "등급");
         }
 
         [Test]

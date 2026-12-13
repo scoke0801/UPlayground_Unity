@@ -26,7 +26,7 @@ namespace UPlayGround
             }
         }
 
-        /// <summary>이동 컨트롤러가 남긴 낙하 판정을 피해 또는 안전 지점 복귀로 처리한다.</summary>
+        /// <summary>착지 피해는 그 자리에서 적용하고, 맵을 벗어난 추락만 안전 지점으로 되돌린다.</summary>
         private void UpdateFalling()
         {
             var controller = PlayerMovementPlayerController;
@@ -38,11 +38,11 @@ namespace UPlayGround
             PlayerFallSettingsSO settings = controller.FallSettings;
             if (isVoidFall)
                 BeginFallRecovery(settings, settings.voidReturnDamageRatio);
-            else if (severity == FallSeverity.Fatal)
-                BeginFallRecovery(settings, settings.fatalReturnDamageRatio);
             else
-                ApplyFallDamage(settings, PlayerFallRules.ResolveDamageRatio(height, settings.safeHeight,
-                    settings.lethalHeight, settings.minDamageRatio, settings.maxDamageRatio));
+                ApplyFallDamage(settings, severity == FallSeverity.Fatal
+                    ? settings.fatalDamageRatio
+                    : PlayerFallRules.ResolveDamageRatio(height, settings.safeHeight,
+                        settings.lethalHeight, settings.minDamageRatio, settings.maxDamageRatio));
         }
 
         /// <summary>화면을 가린 뒤 안전 지점으로 되돌린다. 피해는 복귀한 자리에서 적용해 사망해도 부활 위치가 유효하다.</summary>
@@ -92,7 +92,12 @@ namespace UPlayGround
             ActorSvc.UI?.ShowDamageFloater(transform.position, damage, FloatStyle.PlayerDamage);
             CameraMgr?.StartShake(settings.damageShakeKey);
 
-            if (_currentHealth <= 0f) OnDeath(null);
+            if (_currentHealth <= 0f)
+            {
+                if (SafeFooting is Pose pose)
+                    ActorController?.Motor?.SetPositionAndRotation(pose.position, pose.rotation);
+                OnDeath(null);
+            }
         }
     }
 }

@@ -16,10 +16,11 @@ MonoBehaviour:
   lethalHeight: 22
   minDamageRatio: 0.1
   maxDamageRatio: 0.5
-  fatalReturnDamageRatio: 0.5
+  fatalDamageRatio: 0.5
   voidReturnDamageRatio: 0.25
   voidDropHeight: 80
   teleportStepDistance: 5
+  voidProbeDepth: 2000
   safeRecordInterval: 0.2
   edgeMargin: 0.6
   edgeMaxStep: 0.8

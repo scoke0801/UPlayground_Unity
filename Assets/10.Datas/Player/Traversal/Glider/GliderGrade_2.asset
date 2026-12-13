@@ -15,10 +15,10 @@ MonoBehaviour:
   cruiseSpeed: 8.5
   turnSpeed: 95
   idleSinkSpeed: 1
-  descentSpeed: 2.2
-  verticalBlendTime: 0.3
+  descentSpeed: 6.5
+  verticalBlendTime: 0.2
   canClimb: 1
-  climbSpeed: 2.5
+  climbSpeed: 3.5
   canBoost: 0
   boostSpeed: 0
   cruiseStaminaPerSecond: 6.5

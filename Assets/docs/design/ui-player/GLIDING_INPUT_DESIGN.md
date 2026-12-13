@@ -4,6 +4,6 @@
 
 비행은 파티가 행글라이더를 장착해야 시작한다. 속도·상승·하강·가라앉음·선회·가속·재도약 가능 여부와 비행 스태미나 비용은 장착한 장비의 `GliderGradeProfileSO`가 정하고, 도약·접촉·자세·가속도는 모델의 `PlayerGlidingSettingsSO`가 정한다. 등급은 비행을 시작할 때 고정하며 비행 중 장비를 바꾸면 다음 비행부터 적용한다.
 
-세로축은 아날로그 크기를 보존하고±1로 제한한다. 무입력 목표는 `-idleSinkSpeed`, 위 입력은 `climbSpeed`(상승 불가 등급은 가라앉음 유지), 아래 입력은 `descentSpeed`로 보간하며 수렴 시간은 `verticalBlendTime`이다. 전진 속도는 W/S와 독립적으로 `cruiseSpeed`에 수렴하고 가속 가능한 등급의 가속 요청 중에는 `boostSpeed`에 수렴한다. 순항은 `cruiseStaminaPerSecond`, 가속 중에는 합산 없이 `boostStaminaPerSecond`를 소모한다. W/S에 의한 전진 가감속과 카메라 피치 기반 고도 조절은 두지 않는다. 놓기·충돌·착지·소진 낙하 규칙은 유지한다.
+세로축은 아날로그 크기를 보존하고±1로 제한한다. 무입력 목표는 `-idleSinkSpeed`, 위 입력은 `climbSpeed`(현재 네 등급 모두 상승 가능, `canClimb`를 끈 등급은 가라앉음 유지), 아래 입력은 `descentSpeed`로 보간하며 수렴 시간은 `verticalBlendTime`이다. 전진 속도는 W/S와 독립적으로 `cruiseSpeed`에 수렴하고 가속 가능한 등급의 가속 요청 중에는 `boostSpeed`에 수렴한다. 순항은 `cruiseStaminaPerSecond`, 가속 중에는 합산 없이 `boostStaminaPerSecond`를 소모한다. W/S에 의한 전진 가감속과 카메라 피치 기반 고도 조절은 두지 않는다. 놓기·충돌·착지·소진 낙하 규칙은 유지한다.
 
 장비 등급과 지급 규칙은 [첫 여정 플로우 설계](../content/RIVER_BASIN_ONBOARDING_FLOW_DESIGN.md#5-활공-장비-신규-시스템-설계), 구현·자동 검증·사용자 확인은 [작업 상태](../../../../docs/work-status/gliding-input.md)에서 관리한다.

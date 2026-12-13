@@ -6,13 +6,13 @@ using UPlayGround.State;
 namespace UPlayGround.MovementController
 {
     /// <summary>
-    /// 낙하 감지와 안전 지점 기록. KCC 갱신 중에는 판정만 남기고,
+    /// 낙하 감지와 맵 이탈 대비 안전 지점 기록. KCC 갱신 중에는 판정만 남기고,
     /// 피해·순간이동은 PlayerActor가 다음 Update에서 처리한다.
     /// </summary>
     public partial class PlayerMovementController
     {
         [Header("Falling")]
-        [Tooltip("낙하 피해·추락 복귀 수치. 비우면 낙하 시스템이 동작하지 않는다.")]
+        [Tooltip("낙하 피해·맵 이탈 복귀 수치. 비우면 낙하 시스템이 동작하지 않는다.")]
         public PlayerFallSettingsSO FallSettings;
 
         private readonly RaycastHit[] _fallProbeHits = new RaycastHit[8];
@@ -77,7 +77,7 @@ namespace UPlayGround.MovementController
             if (step.IsTeleported) _hasSafePosition = false;
             if (!_hasSafePosition) StoreSafePose(feet);
 
-            if (FallZone.Contains(feet) || IsFallingOutOfWorld(feet, step.AirborneDrop))
+            if (IsFallingOutOfWorld(feet, step.AirborneDrop))
             {
                 _isVoidFallPending = true;
                 return;
@@ -118,9 +118,11 @@ namespace UPlayGround.MovementController
 
         private bool IsDeepWater() => TryGetWaterDepth(out float depth, out _) && depth >= SwimEnterDepth;
 
+        /// <summary>바닥도 수면도 없는 곳으로 빠졌는지. 착지할 곳이 있는 긴 낙하는 피해만 받는다.</summary>
         private bool IsFallingOutOfWorld(Vector3 feet, float airborneDrop) =>
             airborneDrop >= FallSettings.voidDropHeight
-            && !FootstepWaterSurface.TryGetSurfaceHeight(feet, out _);
+            && !FootstepWaterSurface.TryGetSurfaceHeight(feet, out _)
+            && !HasGroundWithin(feet, FallSettings.voidProbeDepth);
 
         private bool IsSafeToRecord(Vector3 feet)
         {

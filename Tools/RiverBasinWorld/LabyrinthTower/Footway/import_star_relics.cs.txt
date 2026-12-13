@@ -1,0 +1,66 @@
+// Blender에서 내보낸 두 모델을 미터 단위로 가져온다. 같은 경로의 에셋과 프리팹 참조는 유지한다.
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)return "편집 모드 대기";
+string src="Tools/RiverBasinWorld/LabyrinthTower/StarRelics/";
+string dir="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/LabyrinthTower/StarRelics/";
+var tex=AssetDatabase.LoadAssetAtPath<Texture2D>(dir+"AstrolabeBronze.png");
+var shader=Shader.Find("Universal Render Pipeline/Lit");
+if(!tex||!shader)return "청동 알베도 또는 URP Lit 누락";
+var slots=new[]{"bronze","gold","light","crystal"};
+var labels=new[]{"Bronze","Gilt","Starlight","Beryl"};
+var tint=new[]{Color.white,new Color(.97f,.72f,.31f),new Color(.81f,1,1),new Color(.035f,.8f,.84f)};
+var emission=new[]{new Color(.2f,.16f,.13f),new Color(.218f,.097f,.018f),new Color(.27f,1.1f,1.55f),new Color(.008f,.355f,.524f)};
+var mats=new Material[slots.Length];
+for(int j=0;j<slots.Length;j++){
+ string file=dir+labels[j]+".mat";
+ var mat=AssetDatabase.LoadAssetAtPath<Material>(file);
+ if(!mat){mat=new Material(shader);mat.name=labels[j];AssetDatabase.CreateAsset(mat,file);}
+ mat.SetColor("_BaseColor",tint[j]);
+ mat.SetFloat("_Metallic",j<2?.72f:.12f);
+ mat.SetFloat("_Smoothness",j==0?.54f:.77f);
+ if(j==0){mat.SetTexture("_BaseMap",tex);mat.SetTexture("_EmissionMap",tex);}
+ mat.globalIlluminationFlags=MaterialGlobalIlluminationFlags.RealtimeEmissive;
+ mat.SetColor("_EmissionColor",emission[j]);mat.EnableKeyword("_EMISSION");
+ EditorUtility.SetDirty(mat);AssetDatabase.SaveAssetIfDirty(mat);mats[j]=mat;
+}
+var log="";
+foreach(string label in new[]{"Leap","Sight"}){
+ string file=dir+label+".asset";
+ var raw=System.IO.File.ReadAllText(src+label+".json");
+ System.Func<string,string[]> read=key=>{
+  int at=raw.IndexOf("\""+key+"\"",System.StringComparison.Ordinal);
+  if(at<0)throw new System.Exception(label+" 누락 "+key);
+  int start=raw.IndexOf('[',at)+1;
+  return raw.Substring(start,raw.IndexOf(']',start)-start).Split(new[]{','},System.StringSplitOptions.RemoveEmptyEntries);
+ };
+ System.Func<string,float[]> floats=key=>read(key).Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+ var v=floats("vertices");var n=floats("normals");var uv=floats("uv");
+ if(v.Length%3!=0||v.Length!=n.Length||uv.Length*3!=v.Length*2)throw new System.Exception(label+" 정점 규격");
+ var ix=Enumerable.Range(0,v.Length/3);
+ var geo=new Mesh();geo.name=label;
+ geo.vertices=ix.Select(i=>new Vector3(v[3*i],v[3*i+1],v[3*i+2])).ToArray();
+ geo.normals=ix.Select(i=>new Vector3(n[3*i],n[3*i+1],n[3*i+2])).ToArray();
+ geo.uv=ix.Select(i=>new Vector2(uv[2*i],uv[2*i+1])).ToArray();
+ geo.subMeshCount=slots.Length;
+ for(int j=0;j<slots.Length;j++){
+  var tris=read(slots[j]).Select(x=>int.Parse(x)).ToArray();
+  if(tris.Length==0||tris.Length%3!=0||tris.Any(i=>i<0||i>=geo.vertexCount))throw new System.Exception(label+" 인덱스 "+slots[j]);
+  geo.SetTriangles(tris,j);
+ }
+ geo.RecalculateBounds();geo.RecalculateTangents();
+ var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(file);
+ if(mesh){EditorUtility.CopySerialized(geo,mesh);UnityEngine.Object.DestroyImmediate(geo);AssetDatabase.SaveAssetIfDirty(mesh);}
+ else{mesh=geo;AssetDatabase.CreateAsset(mesh,file);}
+ var scene=UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+ try{
+  var go=new GameObject(label,typeof(MeshFilter),typeof(MeshRenderer),typeof(Light));
+  UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(go,scene);
+  go.GetComponent<MeshFilter>().sharedMesh=mesh;
+  var renderer=go.GetComponent<MeshRenderer>();renderer.sharedMaterials=mats;
+  renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+  var light=go.GetComponent<Light>();light.type=LightType.Point;
+  light.color=new Color(.28f,.87f,1);light.range=2.9f;light.intensity=1.15f;light.shadows=LightShadows.None;
+  if(!PrefabUtility.SaveAsPrefabAsset(go,dir+label+".prefab"))throw new System.Exception(label+" 저장 실패");
+  log+=label+" "+mesh.triangles.Length/3+"면 "+mesh.bounds.size.ToString("F3")+" ";
+ }finally{UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
+}
+return log;

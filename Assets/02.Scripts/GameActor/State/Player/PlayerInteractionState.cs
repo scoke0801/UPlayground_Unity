@@ -30,6 +30,11 @@ namespace UPlayGround.State
         private AnimPlayState _animPlayState = AnimPlayState.None;
         private bool _requiresHeldInput;
         private bool _hasPickupMotion;
+        private IGestureInteractable _gestureTarget;
+        private AnimancerState _gestureState;
+        private InteractionGestureSO _gesture;
+        private PlayerGestureGrip _grip;
+        private bool _contactReached;
         
         public override ActorStateId StateId => ActorStateId.Interaction;
 
@@ -80,6 +85,25 @@ namespace UPlayGround.State
             _cachedTarget = interactable.GetInteractionTransform();
             _requiresHeldInput = _cachedData != null && _cachedData.interactionCompleteDuration > 0f;
 
+            if (interactable is IGestureInteractable target && target.Gesture is { clip: not null } gesture
+                && _cachedTarget != null)
+            {
+                playerActor.GetPlayerEquipment()?.BeginInteractionEquipment(InteractionObjectType.NONE);
+                gameActor.Animator.StopMotionSet();
+                _gestureTarget = target;
+                _gesture = gesture;
+                _contactReached = false;
+                var graph = gameActor.Animator.GetAnimancerComponent();
+                _gestureState = graph.Play(gesture.clip, gesture.fadeSeconds, FadeMode.FromStart);
+                if (graph.Animator.isHuman)
+                {
+                    if (!graph.Animator.TryGetComponent(out _grip))
+                        _grip = graph.Animator.gameObject.AddComponent<PlayerGestureGrip>();
+                    _grip.Bind(graph.Animator, _cachedTarget, gesture, _gestureState);
+                }
+                return;
+            }
+
             if (Svc.Events != null)
             {
                 Svc.Events.Subscribe<PlayerEvent, EmptyEventData>(
@@ -110,6 +134,11 @@ namespace UPlayGround.State
 
         public override void OnExit(GameActorState toState)
         {
+            if (_grip != null) _grip.Unbind();
+            _grip = null;
+            _gestureTarget = null;
+            _gesture = null;
+            _gestureState = null;
             gameActor.Animator.OnMotionSetCompleted -= OnInteractionMotionCompleted;
 
             ActorSvc.Objects?.InteractionHandler?.StopInteraction();
@@ -128,6 +157,12 @@ namespace UPlayGround.State
         }
         public override void UpdateState(float deltaTime)
         {
+            if (_gestureState != null)
+            {
+                UpdateGesture();
+                return;
+            }
+
             // 드랍 아이템은 완료 후 입력이 풀려도 남은 획득 모션 재생을 기다려야 하므로 입력 체크보다 먼저 처리한다.
             if (_cachedData?.interactionObjectType == InteractionObjectType.DROP_ITEM
                 && IsCurrentInteractionCompleted())
@@ -346,6 +381,35 @@ namespace UPlayGround.State
             }
         }
 
+        private void UpdateGesture()
+        {
+            if (!_cachedTarget || !_cachedTarget.gameObject.activeInHierarchy
+                || gameActor.Animator.GetAnimancerComponent().States.Current != _gestureState
+                || !motor.GroundingStatus.IsStableOnGround)
+            {
+                ForceChangeToNextState();
+                return;
+            }
+
+            // 조작 중 가장 가까운 대상이 바뀌어도 입력을 받은 장치만 한 번 구동한다.
+            if (!_contactReached && _gestureState.Time >= _gesture.ContactTime)
+            {
+                if (!_gestureTarget.CanInteract())
+                {
+                    ForceChangeToNextState();
+                    return;
+                }
+
+                _contactReached = true;
+                _gestureTarget.Interact(playerActor);
+                if (_gestureState == null) return;
+            }
+
+            if (_gestureState.NormalizedTime >= 1f || !_gestureState.IsPlaying
+                || (_contactReached && playerController.HasMoveInput()))
+                ForceChangeToNextState();
+        }
+
         private void PlayWoodCuttingAnimation()
         {
             switch (_animPlayState)
@@ -395,6 +459,21 @@ namespace UPlayGround.State
         {
             currentVelocity.z = 0;
             currentVelocity.x = 0;
+
+            // 충돌과 경사면 처리는 KCC에 맡기고 접촉 이후에는 발 위치를 고정한다.
+            if (_gestureState != null && !_contactReached && _cachedTarget && deltaTime > 0f)
+            {
+                var gesture = _gesture;
+                Vector3 delta = Vector3.ProjectOnPlane(_cachedTarget.position - motor.TransientPosition, motor.CharacterUp);
+                float remaining = Mathf.Max(deltaTime, gesture.ContactTime - _gestureState.Time);
+                // 회전축의 앞면으로 접근해야 비스듬히 시작해도 양손이 같은 평면에 닿는다.
+                Vector3 axis = gesture.HasDrive
+                    ? Vector3.ProjectOnPlane(_cachedTarget.up, motor.CharacterUp).normalized
+                    : delta.normalized;
+                if (gesture.HasDrive || delta.sqrMagnitude > gesture.standOff * gesture.standOff)
+                    currentVelocity += Vector3.ClampMagnitude((delta - axis * gesture.standOff) / remaining,
+                        gesture.approachSpeed);
+            }
             
             if (motor.GroundingStatus.IsStableOnGround == false)
             {

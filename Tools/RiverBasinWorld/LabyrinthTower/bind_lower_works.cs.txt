@@ -1,0 +1,281 @@
+// RiverBasin4km 전용. 증축부의 원본 메시와 재질만 공유하고 각 장치의 상태는 따로 둔다.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || scene.isDirty || !scene.path.EndsWith("/Preview/RiverBasin4km.unity")) return "CHECK_SCENE";
+var tower = scene.GetRootGameObjects().Single(g=>g.name=="WB_LabyrinthTower_Cloudspire").transform;
+var upper = tower.Find("CloudspireUpperWorks");
+var model = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath("bc39f608894e41ac95b6c6ed51da4750")).transform;
+var waterType = upper.Find("Valve_64").GetComponent("DungeonWaterLevelInteractable").GetType();
+System.Func<string,System.Type> script = guid=>AssetDatabase.LoadAssetAtPath<MonoScript>(AssetDatabase.GUIDToAssetPath(guid)).GetClass();
+var liftType = script("0133819eb1fc4ecfbc68882e6950a233");
+var chest = GameObject.Find("북부 폭포 동굴 보물상자");
+if (!model.Find("BypassRamp") || !chest || liftType==null) return "IMPORT_PENDING";
+var layer = tower.Find("Seal_01").gameObject.layer;
+var prefix = "RiverBasin.Cloudspire.";
+var defeated = prefix+"SummitBoss.Defeated";
+System.Func<int,string> floorKey = f=>prefix+"Floor"+f.ToString("00")+".";
+System.Func<Transform,string,Vector3,Transform> create = (parent,name,pos)=>{
+    var child = new GameObject(name).transform;
+    child.SetParent(parent,false);
+    child.localPosition = pos;
+    return child;
+};
+Undo.IncrementCurrentGroup();
+int group = Undo.GetCurrentGroup();
+try
+{
+    var old = tower.Find("LowerWorks");
+    if (old) Undo.DestroyObjectImmediate(old.gameObject);
+    var root = create(tower,"LowerWorks",Vector3.zero);
+    Undo.RegisterCreatedObjectUndo(root.gameObject,"미궁탑 기착지 연결");
+    System.Func<Transform,string,Vector3,bool,Transform> mesh = (parent,name,offset,solid)=>{
+        var src = model.Find(name);
+        if (!src) src = upper.Find(name);
+        var node = create(parent,name,src.localPosition+offset);
+        node.localScale = src.localScale;
+        node.localRotation = src.localRotation;
+        var filter = node.gameObject.AddComponent<MeshFilter>();
+        filter.sharedMesh = src.GetComponent<MeshFilter>().sharedMesh;
+        node.gameObject.AddComponent<MeshRenderer>().sharedMaterials = src.GetComponent<MeshRenderer>().sharedMaterials;
+        if (solid) node.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
+        return node;
+    };
+    System.Action<Transform> trigger = node=>{
+        node.gameObject.layer = layer;
+        var sphere = node.gameObject.AddComponent<SphereCollider>();
+        sphere.isTrigger = true;
+        sphere.radius = .65f / node.lossyScale.x;
+    };
+    System.Action<Transform,Vector3,string> reward = (parent,pos,key)=>{
+        var box = UnityEngine.Object.Instantiate(chest,parent,false);
+        box.name = "ObservatoryChest";
+        box.transform.localPosition = pos;
+        box.transform.localRotation = Quaternion.identity;
+        var data = new SerializedObject(box.GetComponent("DungeonTreasureChest"));
+        data.FindProperty("_openedFlag").stringValue = key+"Opened";
+        data.FindProperty("_rewardClaimedFlag").stringValue = key+"Claimed";
+        if (key==prefix+"SummitChest.")
+        {
+            data.FindProperty("_requiredFlag").stringValue = defeated;
+            var item = data.FindProperty("_reward").FindPropertyRelative("items").GetArrayElementAtIndex(0);
+            item.FindPropertyRelative("itemId").intValue = 213;
+            item.FindPropertyRelative("count").intValue = 1;
+            data.FindProperty("_rewardDisplay").objectReferenceValue = null;
+        }
+        data.ApplyModifiedPropertiesWithoutUndo();
+    };
+    int[] floors = {0,1,16,32,48,64,67};
+    float[] heights = {0,212,567,951,1335,1719,1791};
+    var stations = new System.Collections.Generic.Dictionary<int,Transform>();
+    var landings = new System.Collections.Generic.Dictionary<int,Transform>();
+    for (int i=0;i<floors.Length;i++)
+    {
+        int f = floors[i];
+        var room = create(root,"Station_"+f,new Vector3(0,heights[i],f==0?76:0));
+        var pad = create(room,"Lift",f==0?new Vector3(-9,4.5f,0):f==67?new Vector3(0,0,-32):new Vector3(-16,0,7));
+        mesh(pad,"LiftStation",Vector3.zero,true);
+        mesh(pad,"LiftCounterweight",Vector3.zero,true);
+        var lever = mesh(pad,"LiftLever",Vector3.zero,false);
+        if (f>0 && f<64) mesh(pad,"GlyphB",new Vector3(0,2.8f,-1.31f),false);
+        if (f==64) mesh(pad,"GlyphA",new Vector3(0,2.8f,-1.31f),false);
+        trigger(lever);
+        var body = lever.gameObject.AddComponent<Rigidbody>();
+        body.isKinematic = true;
+        body.useGravity = false;
+        stations[f] = lever;
+        if (f>0 && f<=64)
+        {
+            var down = create(room,"Descent",new Vector3(-16,0,-7));
+            mesh(down,"LiftStation",Vector3.zero,true);
+            mesh(down,"LiftCounterweight",Vector3.zero,true);
+            var lower = mesh(down,"LiftLever",Vector3.zero,false);
+            var marker = mesh(down,"GlyphB",new Vector3(0,4,-1.31f),false);
+            marker.localRotation = Quaternion.Euler(0,0,180)*marker.localRotation;
+            trigger(lower);
+            var sensor = lower.gameObject.AddComponent<Rigidbody>();
+            sensor.isKinematic = true;
+            sensor.useGravity = false;
+            var descent = new SerializedObject(lower.gameObject.AddComponent(liftType));
+            descent.FindProperty("_stationArrivalFlag").stringValue = floorKey(f)+"Arrived";
+            var back = descent.FindProperty("_routes");
+            back.arraySize = 1;
+            back.GetArrayElementAtIndex(0).FindPropertyRelative("landing").objectReferenceValue = landings[floors[i-1]];
+            descent.ApplyModifiedPropertiesWithoutUndo();
+        }
+        landings[f] = create(pad,"Arrival",new Vector3(0,.25f,.75f));
+        landings[f].localRotation = Quaternion.LookRotation(f==67?Vector3.forward:Vector3.right);
+        if (f==67) reward(room,new Vector3(5,0,-31),prefix+"SummitChest.");
+        if (f>=64) continue;
+        var shift = Vector3.down*1719;
+        // 64층의 경사로 회피 오프셋은 하부 기착지에 전파하지 않는다.
+        float tankZ = f==0 ? -10.5f : f==1||f==16 ? 14.5f : 7.5f;
+        var tankShift = shift + Vector3.forward * (tankZ - upper.Find("WaterTank_64").localPosition.z);
+        mesh(room,"WaterTank_64",tankShift,true);
+        var buoy = mesh(room,"CounterFloat_64",tankShift,false);
+        var surface = mesh(room,"WaterSurface_64",tankShift,false);
+        var valve = mesh(room,"Valve_64",tankShift,false);
+        trigger(valve);
+        var water = new SerializedObject(valve.gameObject.AddComponent(waterType));
+        string key = floorKey(f);
+        water.FindProperty("_alignedFlag").stringValue = key+"Aligned";
+        if (f==16)
+        {
+            water.FindProperty("_requiredFlag").stringValue = key+"Sighted";
+            water.FindProperty("_lockedHint").stringValue = "손잡이가 잠겨 있다. 가운데 다리 앞의 조준틀을 살펴보자.";
+        }
+        water.FindProperty("_clearedFlag").stringValue = f==0?floorKey(1)+"Cleared":key+"Cleared";
+        water.FindProperty("_initialLevel").intValue = f==1?1:0;
+        water.FindProperty("_alignedLevel").intValue = f==1?0:f==16?2:1;
+        water.FindProperty("_float").objectReferenceValue = buoy;
+        water.FindProperty("_waterSurface").objectReferenceValue = surface;
+        water.FindProperty("_rise").floatValue = 1.36f;
+        var sides = water.FindProperty("_sideBridges");
+        sides.arraySize = f==1?1:f==16?2:0;
+        for(int b=0;b<=sides.arraySize;b++)
+        {
+            var lane = create(room,"Crossing_"+b,new Vector3(0,0,b==0?0:b==1?10:-10));
+            mesh(lane,"SealLanding_64",shift,true);
+            var arm = mesh(lane,"BalanceArm_64",shift,true);
+            var side = b==0?null:sides.GetArrayElementAtIndex(b-1);
+            if (side!=null)
+            {
+                side.FindPropertyRelative("level").intValue = f==1?2:b-1;
+                side.FindPropertyRelative("keepWhenSolved").boolValue = f==1;
+            }
+            System.Func<string,SerializedProperty> field = name=>side==null?water.FindProperty("_"+name):side.FindPropertyRelative(name);
+            field("hinge").objectReferenceValue = arm;
+            field("raisedAngles").vector3Value = Quaternion.AngleAxis(65,Quaternion.Inverse(arm.localRotation)*Vector3.back).eulerAngles;
+            field("deck").objectReferenceValue = arm.GetComponent<MeshCollider>();
+            var stops = field("entryBarriers");
+            stops.arraySize = 2;
+            stops.GetArrayElementAtIndex(0).objectReferenceValue = mesh(lane,"BridgeStopNear_64",shift,true).GetComponent<MeshCollider>();
+            stops.GetArrayElementAtIndex(1).objectReferenceValue = mesh(lane,"BridgeStopFar_64",shift,true).GetComponent<MeshCollider>();
+            if (f==1 && b==1) reward(lane,new Vector3(-9,4.5f,0),key+"Shelf.");
+            if (f==16)
+            {
+                var mark = mesh(lane,new[]{"GlyphC","GlyphA","GlyphB"}[b],new Vector3(-10,4.5f,1.9f),false);
+                mark.localRotation = Quaternion.Euler(0,90,0)*mark.localRotation;
+            }
+        }
+        water.ApplyModifiedPropertiesWithoutUndo();
+        if (f==0) continue;
+        var seal = tower.Find("Seal_"+f.ToString("00"));
+        var lockData = new SerializedObject(seal.GetComponent("DungeonSealInteractable"));
+        var visual = ((GameObject)lockData.FindProperty("_sealedVisual").objectReferenceValue).transform;
+        foreach(var node in new[]{seal,visual})
+        {
+            Undo.RecordObject(node,"봉인 위치");
+            node.position = room.TransformPoint(new Vector3(f==48?-7.65f:-9,4.5f,0));
+            PrefabUtility.RecordPrefabInstancePropertyModifications(node);
+        }
+        lockData.FindProperty("_requiredFlag").stringValue = f==48?"":key+"Aligned";
+        lockData.ApplyModifiedProperties();
+        if (f==16)
+        {
+            var sight = mesh(room,"SightFrame",new Vector3(9,4.5f,1.65f),false);
+            sight.localRotation = Quaternion.Euler(0,90,0)*Quaternion.Euler(15,0,0)*sight.localRotation;
+            var view = create(room,"ReadSight",new Vector3(9,5.9f,1.65f));
+            trigger(view);
+            var observation = new SerializedObject(view.gameObject.AddComponent(seal.GetComponent("DungeonSealInteractable").GetType()));
+            observation.FindProperty("_clearedFlag").stringValue = key+"Sighted";
+            observation.FindProperty("_bypassFlag").stringValue = key+"Cleared";
+            observation.FindProperty("_observation").stringValue = "네모난 표식 너머로 길이 이어진다. 부표를 맨 위까지 올려 보자.";
+            observation.ApplyModifiedPropertiesWithoutUndo();
+            var clue = mesh(room,"GlyphC",new Vector3(9,4.5f,-1.7f),false);
+            clue.localRotation = Quaternion.Euler(0,90,0)*clue.localRotation;
+        }
+        if (f==48) mesh(room,"BypassRamp",Vector3.zero,true);
+        if (f==32)
+        {
+            // 도개교 축과 경사로 사이에서 근접전 중 옆으로 빠지던 구간을 고정 난간으로 잇는다.
+            var crossing = room.Find("Crossing_0");
+            var source = crossing.Find("BridgeStopNear_64");
+            foreach (int side in new[]{-1,1})
+            {
+                var rail = create(crossing,side<0?"HingeRail_L":"HingeRail_R",new Vector3(8.69f,4.5f,2.37f*side));
+                rail.localRotation = Quaternion.Euler(0,90,0)*source.localRotation;
+                rail.localScale = Vector3.Scale(source.localScale,new Vector3(1.15f,.59f,1.15f));
+                var railMesh = rail.gameObject.AddComponent<MeshFilter>();
+                railMesh.sharedMesh = source.GetComponent<MeshFilter>().sharedMesh;
+                rail.gameObject.AddComponent<MeshRenderer>().sharedMaterials = source.GetComponent<MeshRenderer>().sharedMaterials;
+                var guard = rail.gameObject.AddComponent<BoxCollider>();
+                guard.center = railMesh.sharedMesh.bounds.center;
+                guard.size = railMesh.sharedMesh.bounds.size;
+            }
+            foreach(int x in new[]{14,21}) mesh(room,"CoverPillar",new Vector3(x,0,x==14?11:4),true);
+            var nav = create(room,"CrossingNavigation",new Vector3(0,4.5f,0));
+            var floorsData = new System.Collections.Generic.List<BoxCollider>();
+            foreach(var size in new[]{new Vector4(-.5f,0,21.5f,3.75f),new Vector4(-9,0,5,5.6f)})
+            {
+                var col = nav.gameObject.AddComponent<BoxCollider>();
+                col.isTrigger = true;
+                col.center = new Vector3(size.x,-.1f,size.y);
+                col.size = new Vector3(size.z,.2f,size.w);
+                floorsData.Add(col);
+            }
+            var navData = new SerializedObject(nav.gameObject.AddComponent(script("0eb4ac0a5b8045ffb3574491df491ecf")));
+            var apron = nav.gameObject.AddComponent<BoxCollider>();
+            apron.isTrigger = true;
+            apron.center = new Vector3(17,-4.6f,11);
+            apron.size = new Vector3(24,.2f,10);
+            floorsData.Add(apron);
+            var approach = nav.gameObject.AddComponent<BoxCollider>();
+            approach.isTrigger = true;
+            approach.center = new Vector3(27,-4.6f,3);
+            approach.size = new Vector3(5,.2f,12);
+            floorsData.Add(approach);
+            var slope = create(room,"AccessSlope",new Vector3(17.5f,2.25f,0));
+            slope.localRotation = Quaternion.Euler(0,0,-Mathf.Atan(.3f)*Mathf.Rad2Deg);
+            var path = slope.gameObject.AddComponent<BoxCollider>();
+            path.isTrigger = true;
+            path.center = Vector3.down*.1f;
+            path.size = new Vector3(16.1f,.2f,3.75f);
+            floorsData.Add(path);
+            var surfaces = navData.FindProperty("_floors");
+            surfaces.arraySize = floorsData.Count;
+            for(int j=0;j<floorsData.Count;j++) surfaces.GetArrayElementAtIndex(j).objectReferenceValue = floorsData[j];
+            navData.ApplyModifiedPropertiesWithoutUndo();
+            foreach(string id in new[]{"Skeleton_Sword","Skeleton_Bow"})
+            {
+                var enemy = create(room,id,Vector3.zero);
+                var spawn = create(enemy,"Start",id=="Skeleton_Sword"?new Vector3(-7.1f,4.5f,0):new Vector3(9,0,9));
+                spawn.localRotation = Quaternion.LookRotation(Vector3.right);
+                var arena = enemy.gameObject.AddComponent<BoxCollider>();
+                arena.isTrigger = true;
+                arena.center = new Vector3(0,5,0);
+                arena.size = new Vector3(62,12,42);
+                var data = new SerializedObject(enemy.gameObject.AddComponent(script("da87917923c54cefad4ea8fdfc751a0b")));
+                data.FindProperty("_actorId").stringValue = id;
+                data.FindProperty("_requiredFlag").stringValue = id=="Skeleton_Sword"?key+"Aligned":floorKey(16)+"Cleared";
+                data.FindProperty("_defeatedFlag").stringValue = key+id+".Defeated";
+                data.FindProperty("_arena").objectReferenceValue = arena;
+                data.FindProperty("_bossStart").objectReferenceValue = spawn;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+    }
+    for (int i=0;i<floors.Length;i++)
+    {
+        int f = floors[i];
+        var data = new SerializedObject(stations[f].gameObject.AddComponent(liftType));
+        if (f>0 && f<67) data.FindProperty("_stationArrivalFlag").stringValue = floorKey(f)+"Arrived";
+        var routes = data.FindProperty("_routes");
+        int[] targets = f==0?new[]{67,64,48,32,16,1,1}:f==67||f==64?new[]{0}:new[]{floors[i+1]};
+        routes.arraySize = targets.Length;
+        for(int j=0;j<targets.Length;j++)
+        {
+            int dest = targets[j];
+            var route = routes.GetArrayElementAtIndex(j);
+            route.FindPropertyRelative("landing").objectReferenceValue = landings[dest];
+            route.FindPropertyRelative("requiredFlag").stringValue = f==67||dest==67?defeated:f==0?floorKey(dest)+"Arrived":dest==0?"":floorKey(f)+"Cleared";
+            route.FindPropertyRelative("alternateFlag").stringValue = f==0&&dest!=67?floorKey(dest)+"Cleared":"";
+            if (f==0 && j==targets.Length-1)
+                route.FindPropertyRelative("requiredFlag").stringValue = floorKey(0)+"Aligned";
+            route.FindPropertyRelative("arrivalFlag").stringValue = dest>0&&dest<67?floorKey(dest)+"Arrived":"";
+        }
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
+    Undo.CollapseUndoOperations(group);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    return "READY_FOR_INSPECTION";
+}
+catch { Undo.RevertAllDownToGroup(group); throw; }

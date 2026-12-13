@@ -8,9 +8,13 @@ using UnityEngine;
 namespace UPlayGround.Gameplay.Encounter
 {
     [DisallowMultipleComponent]
-    public sealed class DungeonTreasureChest : MonoBehaviour, IInteractable
+    public sealed class DungeonTreasureChest : MonoBehaviour, IGestureInteractable
     {
+        [SerializeField] private InteractionGestureSO _gesture;
+        public InteractionGestureSO Gesture => _gesture;
+
         [SerializeField] private string _openedFlag;
+        [SerializeField] private string _requiredFlag;
         [SerializeField] private string _rewardClaimedFlag;
         [SerializeField] private RewardData _reward;
         [SerializeField] private GameObject _closedVisual;
@@ -69,6 +73,7 @@ namespace UPlayGround.Gameplay.Encounter
         }
 
         public bool CanInteract() => isActiveAndEnabled && _flags != null && !_claiming
+            && (string.IsNullOrEmpty(_requiredFlag) || _flags.GetFlag(_requiredFlag))
             && !_flags.GetFlag(_rewardClaimedFlag);
 
         public void Interact(GameActor interactor)

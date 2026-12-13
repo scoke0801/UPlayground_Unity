@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 66ab3b44396545689056027eb02e85f5, type: 3}
+  m_Name: CloudspireMechanism
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Gameplay.World.DungeonMechanismFeedbackSO
+  waterStepSeconds: 1.8
+  gateSeconds: 1.2
+  orbitSeconds: 9
+  orbitTilt: 24
+  chargeSeconds: 1.35
+  starIntensity: 2.4
+  arcHeight: 0.8
+  echoBeat: 0.85
+  raceSeconds: 6
+  holdSeconds: 4
+  sightSeconds: 1
+  leapHeight: 0.75
+  _engage: {fileID: 8300000, guid: df49938a1860650418b6d5654ed436be, type: 3}
+  _water: {fileID: 8300000, guid: 2a719992fcf3ab64d905058437477613, type: 3}
+  _latch: {fileID: 8300000, guid: 0462feb393ce2b64b9f78c8bc9303014, type: 3}
+  _mechanismVolume: 0.55
+  _waterVolume: 0.25

@@ -1,0 +1,275 @@
+// 0은 하부 나머지, 1~4는 16층씩, 5는 64층부터 옥상까지 처리한다. 단계마다 section 값을 바꾸고 보행을 확인한 다음 씬을 저장한다.
+int section=0;
+// 열린 RiverBasin4km의 원본 메시를 보존하고, 계단 관통부만 별도 메시로 만든다.
+var t=GameObject.Find("WB_LabyrinthTower_Cloudspire").transform;
+var sc=t.gameObject.scene;
+if(Application.isPlaying || sc.name!="RiverBasin4km" || (sc.isDirty && Undo.GetCurrentGroupName()!="미궁탑 도보 등반")) return "씬 상태 확인 필요";
+string dir=System.IO.Path.GetDirectoryName(AssetDatabase.GetAssetPath(t.Find("Chamber_01").GetComponent<MeshFilter>().sharedMesh)).Replace('\\','/');
+if(dir.EndsWith("/FootwayCuts"))dir=dir.Substring(0,dir.LastIndexOf('/'));
+var kit=t.Find("CloudspireFootway");
+var mats=t.Find("Chamber_01").GetComponent<Renderer>().sharedMaterials.ToDictionary(m=>m.name);
+var cuts=dir+"/FootwayCuts";
+if(!AssetDatabase.IsValidFolder(cuts))AssetDatabase.CreateFolder(dir,"FootwayCuts");
+Undo.IncrementCurrentGroup();
+int group=Undo.GetCurrentGroup();
+try{
+string partName="CloudspireAscent_"+section;
+var old=t.Find(partName);
+if(old)Undo.DestroyObjectImmediate(old.gameObject);
+var root=new GameObject(partName).transform;
+Undo.RegisterCreatedObjectUndo(root.gameObject,"미궁탑 도보 등반");
+root.SetParent(t,false);
+System.Func<string,Vector3,Transform> Make=(name,pos)=>{
+ var a=new GameObject(name).transform;a.SetParent(root,false);a.localPosition=pos;return a;
+};
+// FBX는 원본 보관용이다. 씬에서는 저장소에 포함되는 메시를 직접 참조한다.
+var parts=new System.Collections.Generic.Dictionary<string,Mesh>();
+foreach(string node in new[]{"FlatRun","FlatWalk","StairRun","StairWalk","UnitDeck"}){
+ var path=cuts+"/"+node+".asset";
+ var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+ if(!mesh)throw new System.Exception(path);
+ parts.Add(node,mesh);
+}
+System.Action<Transform,string,bool> Part=(a,name,draw)=>{
+ var src=kit.Find(name=="UnitDeck"?"GateTurn":name=="FlatRun"?"Aqueduct":"GalleryFlight_1");
+ var f=a.gameObject.AddComponent<MeshFilter>();
+ f.sharedMesh=parts[name];
+ if(draw)a.gameObject.AddComponent<MeshRenderer>().sharedMaterials=src.GetComponent<Renderer>().sharedMaterials.Select(m=>mats[m.name]).ToArray();
+};
+System.Func<string,Vector3,float,float,float,string,Transform> Block=(name,top,w,d,height,material)=>{
+ var a=Make(name,top);
+ Part(a,"UnitDeck",true);a.GetComponent<Renderer>().sharedMaterial=mats[material];
+ a.localRotation=kit.Find("GateTurn").localRotation;a.localScale=new Vector3(w,d,height/.45f)*100;
+ var box=a.gameObject.AddComponent<BoxCollider>();box.center=new Vector3(0,0,-.00225f);box.size=new Vector3(.01f,.01f,.0045f);
+ return a;
+};
+System.Action<string,Vector3,Vector3> Run=(id,p,q)=>{
+ var v=q-p;var flat=new Vector3(v.x,0,v.z);
+ var a=Make(id,p);a.localRotation=Quaternion.FromToRotation(Vector3.right,flat.normalized)*kit.Find("GalleryFlight_1").localRotation;
+ a.localScale=new Vector3(flat.magnitude/40,1,v.y==0?1:v.y/23)*100;
+ string key=v.y==0?"Flat":"Stair";
+ Part(a,key+"Run",true);
+ a.gameObject.AddComponent<MeshCollider>().sharedMesh=parts[key+"Walk"];
+};
+// 단면 밖의 삼각형은 그대로 두고 경계에 걸린 면의 위치, 법선, UV를 선형 보간한다.
+System.Action<Transform,string,Bounds[]> Cut=(a,key,holes)=>{
+ var mf=a.GetComponent<MeshFilter>();var mc=a.GetComponent<MeshCollider>();
+ var path=cuts+"/"+key+".asset";
+ var src=mf.sharedMesh;
+ if(AssetDatabase.GetAssetPath(src)==path){
+  string original=AssetImporter.GetAtPath(path).userData;
+  src=AssetDatabase.LoadAllAssetsAtPath(original).OfType<Mesh>().Single(x=>x.name==a.name);
+ }
+ var verts=src.vertices.ToList();var normals=src.normals.ToList();var uv=src.uv.ToList();
+ var map=t.worldToLocalMatrix*a.localToWorldMatrix;
+ var points=verts.Select(p=>map.MultiplyPoint3x4(p)).ToList();
+ var sub=new System.Collections.Generic.List<int[]>();
+ for(int s=0;s<src.subMeshCount;s++){
+  var ids=src.GetTriangles(s).ToList();
+  foreach(var box in holes){
+   var output=new System.Collections.Generic.List<int>();
+   System.Action<System.Collections.Generic.List<int>> Emit=poly=>{
+    for(int j=2;j<poly.Count;j++){
+     if(Vector3.Cross(points[poly[j-1]]-points[poly[0]],points[poly[j]]-points[poly[0]]).sqrMagnitude<1e-12f)continue;
+     output.Add(poly[0]);output.Add(poly[j-1]);output.Add(poly[j]);
+    }
+   };
+   for(int i=0;i<ids.Count;i+=3){
+    var bounds=new Bounds(points[ids[i]],Vector3.zero);bounds.Encapsulate(points[ids[i+1]]);bounds.Encapsulate(points[ids[i+2]]);
+    if(!bounds.Intersects(box)){output.Add(ids[i]);output.Add(ids[i+1]);output.Add(ids[i+2]);continue;}
+    var poly=ids.GetRange(i,3);
+    for(int side=0;side<6&&poly.Count>2;side++){
+     int axis=side/2;float sign=side%2==0?1:-1;
+     float edge=sign>0?box.min[axis]:box.max[axis];
+     var inside=new System.Collections.Generic.List<int>();var outside=new System.Collections.Generic.List<int>();
+     int b=poly[poly.Count-1];float db=(points[b][axis]-edge)*sign;
+     foreach(int c in poly){
+      float dc=(points[c][axis]-edge)*sign;
+      if((db<0)!=(dc<0)){
+       float u=db/(db-dc);int n=verts.Count;
+       verts.Add(Vector3.Lerp(verts[b],verts[c],u));points.Add(Vector3.Lerp(points[b],points[c],u));
+       normals.Add(Vector3.Lerp(normals[b],normals[c],u).normalized);uv.Add(Vector2.Lerp(uv[b],uv[c],u));inside.Add(n);outside.Add(n);
+      }
+      (dc<0?outside:inside).Add(c);b=c;db=dc;
+     }
+     Emit(outside);poly=inside;
+    }
+   }
+   ids=output;
+  }
+  sub.Add(ids.ToArray());
+ }
+ var mesh=new Mesh{name=key};mesh.SetVertices(verts);mesh.SetNormals(normals);mesh.SetUVs(0,uv);mesh.subMeshCount=sub.Count;
+ for(int s=0;s<sub.Count;s++)mesh.SetTriangles(sub[s],s);
+ mesh.RecalculateTangents();mesh.RecalculateBounds();
+ var prev=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+ if(prev){Undo.RegisterCompleteObjectUndo(prev,"계단 개구부");EditorUtility.CopySerialized(mesh,prev);UnityEngine.Object.DestroyImmediate(mesh);mesh=prev;EditorUtility.SetDirty(mesh);AssetDatabase.SaveAssetIfDirty(mesh);}
+ else{AssetDatabase.CreateAsset(mesh,path);var imp=AssetImporter.GetAtPath(path);imp.userData=AssetDatabase.GetAssetPath(src);AssetDatabase.WriteImportSettingsIfDirty(path);}
+ Undo.RecordObjects(new UnityEngine.Object[]{mf,mc},"계단 연결");mf.sharedMesh=mesh;mc.sharedMesh=null;mc.sharedMesh=mesh;
+};
+System.Func<float,float,float,float,float,Bounds> Hole=(x,y,z,w,d)=>new Bounds(new Vector3(x,y,z),new Vector3(w,2.8f,d));
+
+// 출구 한 면만 열고 개구부를 감싼다. 경사면 난간이 바닥 아래로 내려가는 구간도 막는다.
+System.Action<string,Vector3,Vector3> Rim=(id,p,q)=>{
+ var d=q-p;var length=d.magnitude;
+ var a=Block(id,(p+q)*.5f+Vector3.up*1.08f,length,.22f,1.16f,"HonedLimestone");
+ a.localRotation=Quaternion.FromToRotation(Vector3.right,d.normalized)*kit.Find("GateTurn").localRotation;
+ var cap=Block(id+"_Cap",(p+q)*.5f+Vector3.up*1.15f,length+.04f,.27f,.09f,"CastBronze");
+ cap.localRotation=a.localRotation;
+};
+System.Action<string,Vector3,Vector3> Guard=(id,end,axisDir)=>{
+ var side=Vector3.Cross(axisDir,Vector3.up)*2.54f;
+ var start=end-axisDir*12.12f;
+ Rim(id+"_L",start+side,end+side);
+ Rim(id+"_R",start-side,end-side);
+ Rim(id+"_Back",start-side,start+side);
+};
+
+if(section==0){
+// 기존 +92m 출구에서 1층까지. 내측 난간과 관측소 입구를 보존한다.
+float[] h={92,115,138,161,183,212};
+float[] lane={51,57,51,57,51,57};
+for(int i=0;i<5;i++){
+ var z=lane[i+1];int sign=i%2==0?1:-1;
+ float x=sign>0?13:-27;
+ float from=x-40*sign;
+ float y=h[i+1];
+ Block("Landing_"+i,new Vector3(from-3*sign,h[i]+.035f,(z+lane[i])/2),6.1f,11,.45f,"BasaltFlagstone");
+ var end=new Vector3(x,y,z);
+ Run("GalleryFlight_"+(i+5),new Vector3(from,h[i],z),end);
+ Guard("GalleryRail_"+(i+5),end,Vector3.right*sign);
+ var target=t.Find(i==4?"Chamber_01":"LowerGallery_"+(i+6).ToString("00"));
+ Cut(target,target.name,new[]{Hole(x-sign*6,y,z,11.9f,4.84f)});
+}
+
+}else if(section>=1 && section<=5){
+// 구간 1~4는 16층 단위, 5는 마지막 세 층이다.
+var source=t.Find("CloudspireFootway/DrainGallery");
+var firstRoom=GameObject.Find("Station_1").transform;
+var upper=t.Find("CloudspireUpperWorks");
+var doorSource=t.Find("ClearGate_01/StairDoor");
+System.Func<int,Transform> chamber=f=>f==67?t.Find("RoofArena_Pavement"):(f>64?upper:t).Find("Chamber_"+f.ToString("00"));
+System.Func<int,float> level=f=>207+24*(f-1);
+System.Func<int,string> floorKey=f=>"RiverBasin.Cloudspire.Floor"+f.ToString("00")+".";
+System.Action<int,Vector3,Vector3> close=(f,p,d)=>{
+ var parent=(f>64?upper:t).Find("ClearGate_"+f.ToString("00"));
+ var prev=parent.Find("FootwayLock");
+ if(prev)Undo.DestroyObjectImmediate(prev.gameObject);
+ var lockBar=UnityEngine.Object.Instantiate(doorSource.gameObject,root).transform;
+ lockBar.name="FootwayLock";
+ lockBar.localPosition=p+Vector3.up*4.1f;
+ lockBar.localRotation=Quaternion.FromToRotation(Vector3.back,d)*Quaternion.Inverse(t.rotation)*doorSource.rotation;
+ lockBar.localScale=doorSource.lossyScale;
+ lockBar.SetParent(parent,true);
+};
+System.Action<int,Vector3> reward=(f,p)=>{
+ var box=UnityEngine.Object.Instantiate(firstRoom.Find("Crossing_1/ObservatoryChest").gameObject,root).transform;
+ box.name="Shelf_"+f;
+ box.localPosition=p;
+ var so=new SerializedObject(box.GetComponent("DungeonTreasureChest"));
+ so.FindProperty("_openedFlag").stringValue=floorKey(f)+"Shelf.Opened";
+ so.FindProperty("_rewardClaimedFlag").stringValue=floorKey(f)+"Shelf.Claimed";
+ so.ApplyModifiedPropertiesWithoutUndo();
+};
+System.Action<int,Vector3> record=(f,p)=>{
+ var station=GameObject.Find("Station_"+f);
+ var a=UnityEngine.Object.Instantiate(station.transform.Find("Lift/ArrivalSensor").gameObject,root).transform;
+ a.name="WalkIn_"+f;
+ a.localPosition=p;
+ a.localRotation=Quaternion.identity;
+ var trigger=a.GetComponent<BoxCollider>();trigger.center=Vector3.up;trigger.size=new Vector3(5,2.6f,5);
+};
+if(section==1)record(1,new Vector3(15,212,57));
+int fromFloor=section==1?2:(section-1)*16;
+int stop=section==5?67:section*16;
+for(int f=fromFloor;f<stop;f++){
+ float y=level(f);
+ int local=f%16;
+ var dest=chamber(f+1);
+ var holes=new System.Collections.Generic.List<Bounds>();
+ string key="Flight_"+f;
+ System.Action<string,Vector3,Vector3> rise=(id,p,q)=>{
+  Run(id,p,q);
+  var d=Vector3.ProjectOnPlane(q-p,Vector3.up).normalized;
+  bool alongX=Mathf.Abs(d.x)>.5f;
+  var c=q-6*d;
+  holes.Add(Hole(c.x,c.y,c.z,alongX?11.9f:4.84f,alongX?4.84f:11.9f));
+  Guard(id+"_Rim",q,d);
+  if(f<64&&(f+1)%16==0)record(f+1,q+2*d);
+ };
+ // 수조를 낮추거나 올리면 중간참 사이의 다리가 놓인다. 아래로 떨어져도 같은 층에서 다시 오를 수 있다.
+ if(local==5&&f<64){
+  float mid=y+12;
+  Run(key+"_A",new Vector3(18,y,-11),new Vector3(-2,mid,-11));
+  var a=UnityEngine.Object.Instantiate(source.gameObject,root).transform;
+  a.name="Cistern_"+f;
+  a.localRotation=Quaternion.Euler(0,90,0);a.localPosition=new Vector3(-5,mid-4.5f,0);
+  foreach(Transform child in a)if(child.name!="Crossing_0")child.localPosition+=new Vector3(-5,0,-4.5f);
+  var so=new SerializedObject(a.Find("Valve_64").GetComponent("DungeonWaterLevelInteractable"));
+  so.FindProperty("_alignedFlag").stringValue=floorKey(f)+"Aqueduct.Aligned";
+  so.FindProperty("_clearedFlag").stringValue=floorKey(f)+"Cleared";
+  so.FindProperty("_initialLevel").intValue=section==1?2:section==3?1:0;
+  so.FindProperty("_alignedLevel").intValue=section==4?2:section==2?1:0;
+  so.ApplyModifiedPropertiesWithoutUndo();
+  Block(key+"_ValveDeck",new Vector3(-9,mid,-10.3f),14.1f,6.6f,.55f,"BasaltFlagstone");
+  Block(key+"_Exit",new Vector3(-5,mid,8.8f),6.1f,5.4f,.55f,"BasaltFlagstone");
+  Rim(key+"_Front",new Vector3(-16,mid,-13.5f),new Vector3(-2,mid,-13.5f));
+  Rim(key+"_Inside",new Vector3(-16,mid,-7),new Vector3(-7.25f,mid,-7));
+  Rim(key+"_Outer",new Vector3(-16,mid,-13.5f),new Vector3(-16,mid,-7));
+  Rim(key+"_Far",new Vector3(-8,mid,6.1f),new Vector3(-8,mid,11.4f));
+  Rim(key+"_FarSide",new Vector3(-8,mid,11.4f),new Vector3(-2,mid,11.4f));
+  rise(key+"_B",new Vector3(-2,mid,8),new Vector3(18,y+24,8));
+ }else{
+  // 4개 층마다 방향과 역할을 바꾼다. 두 갈래 길은 다음 층에서 다시 만난다.
+  int sign=local%2==0?1:-1;
+  float lane=local==0?-21:local==1?-15:local==2?-21:local==3?-15:local==4?-21:local==6?14:local==7?20:local==8?14:local==10?-19:-13;
+  var start=new Vector3(-19*sign,y,lane);
+  var end=new Vector3(19*sign,y+24,lane);
+  if(local==6||local==7||local==8){start.x*=-1;end.x*=-1;}
+  if(local>=9&&local<=11){start=new Vector3(lane,y,-19*sign);end=new Vector3(lane,y+24,19*sign);}
+  if(local==12){start.z=end.z=-10;rise(key+"_Shelf",new Vector3(-19,y,10),new Vector3(19,y+24,10));}
+  if(local==13){start.z=end.z=0;}
+  if(local==14){start.z=end.z=8;}
+  if(local==15){start=new Vector3(19,y,21);end=new Vector3(-19,y+24,21);}
+  if(f==64){start=new Vector3(-19,y,15);end=new Vector3(19,y+24,15);}
+  if(f==65){start=new Vector3(-22,y,-21);end=new Vector3(15,y+24,-21);}
+  if(f==66){start=new Vector3(19,y,23);end=new Vector3(-19,y+24,23);}
+  // 기착지마다 밝은 창 쪽과 안쪽 갈림길을 교대한다.
+  if(section==2&&local>=9&&local<=11){start.x=-start.x;end.x=-end.x;}
+  if(section==3&&local>=6&&local<=8){start.z=-start.z;end.z=-end.z;}
+  if(section==4&&local>=9&&local<=11){start.z=-start.z;end.z=-end.z;}
+  if(section>1&&local==12){
+   // 두 길의 보상과 방위를 바꾼다. 어느 쪽이든 다음 계단에 합류한다.
+   if(section==3){start.z=end.z=-16;}
+   if(section==2||section==4)reward(f,new Vector3(-23,y,11));
+  }
+  rise(key,start,end);
+  if(local==0||f>=65)close(f,start,(end-start-Vector3.up*24).normalized);
+  if(f==8||f==40)reward(f,new Vector3(23,y,f==8?23:-23));
+ }
+ Cut(dest,dest.name,holes.ToArray());
+}
+
+// 신규 상행은 실제 도착 또는 목적지 완료 기록을 요구한다. 하행과 옥상 보스 귀환은 유지한다.
+foreach(int f in new[]{0,1,16,32,48}){
+ var lever=GameObject.Find("Station_"+f).transform.Find("Lift/LiftLever");
+ var lift=lever.GetComponent("DungeonLiftInteractable");
+ var config=new SerializedObject(lift);
+ var routes=config.FindProperty("_routes");
+ for(int j=0;j<routes.arraySize;j++){
+  var route=routes.GetArrayElementAtIndex(j);
+  string key=route.FindPropertyRelative("arrivalFlag").stringValue;
+  if(!key.EndsWith(".Arrived"))continue;
+  int dest=int.Parse(key.Substring(key.LastIndexOf("Floor")+5,2));
+  if(dest>section*16||dest<=f)continue;
+  route.FindPropertyRelative("requiredFlag").stringValue=key;
+  route.FindPropertyRelative("alternateFlag").stringValue=key.Replace(".Arrived",".Cleared");
+ }
+ config.ApplyModifiedProperties();
+}
+}else throw new System.ArgumentOutOfRangeException("section");
+Physics.SyncTransforms();
+Undo.CollapseUndoOperations(group);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(sc);
+return "구성 "+root.childCount;
+}catch(System.Exception ex){Undo.RevertAllDownToGroup(group);return ex.ToString();}

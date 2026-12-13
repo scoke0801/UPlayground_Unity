@@ -1,4 +1,8 @@
-﻿"""구름층 증축. 기존 관측소와 외곽 전투 회랑, 상부 봉인 석실을 Blender MCP에서 제작한다."""
+"""구름층 증축. 기본 실행은 기존 64층 탑, BUILD_UPPER_WORKS=True는 추가 모델만 제작한다.
+
+추가 모델 재생성은 Blender에서 runpy.run_path(이 파일 경로, init_globals={"BUILD_UPPER_WORKS": True})로 실행한다.
+옥상·기존 봉인 에셋과 분리해 스크립트 옆에 CloudspireUpperWorks.fbx와 .blend를 출력한다.
+"""
 from pathlib import Path
 from math import cos, sin, pi, tau, ceil, radians
 import bpy
@@ -7,7 +11,8 @@ from mathutils import Vector
 root = Path(__file__).resolve().parents[3]
 folder = Path(__file__).resolve().parent
 assets = next(root.glob("Assets/WorldBuilder/Worlds/*/Authoring/LabyrinthTower"))
-scene = bpy.data.scenes.new("Labyrinth_Cloudspire")
+upper_works = globals().get("BUILD_UPPER_WORKS", False)
+scene = bpy.data.scenes.new("CloudspireUpperWorks" if upper_works else "Labyrinth_Cloudspire")
 materials = []
 for name, color in [("TowerLimestone", (.53,.46,.34)), ("TowerBasalt", (.15,.17,.17)), ("TowerCoping", (.65,.59,.45)), ("TowerBronze", (.45,.26,.11)), ("TowerPaving", (.42,.38,.30))]:
     m = bpy.data.materials.new(name)
@@ -28,21 +33,37 @@ def face(vertices, material):
     faces.append(tuple(range(start,start+len(vertices))))
     indices.append(material)
 
-def band(ri,ro,a,b,low,high,mat,steps=None):
+def band(ri,ro,a,b,low,high,mat,steps=None,*,samples=None):
     n=steps or max(1,ceil(abs(b-a)*10))
     def section(t):
         l=low(t) if callable(low) else low
         h=high(t) if callable(high) else high
         angle=a+(b-a)*t
         return [polar(ri(t) if callable(ri) else ri,angle,l),polar(ro(t) if callable(ro) else ro,angle,l),polar(ro(t) if callable(ro) else ro,angle,h),polar(ri(t) if callable(ri) else ri,angle,h)]
-    prev=section(0)
+    if samples is None:
+        samples=[j/n for j in range(n+1)]
+    prev=section(samples[0])
     if b-a<tau-.001: face(prev,mat)
-    for j in range(1,n+1):
-        nxt=section(j/n)
+    for t in samples[1:]:
+        nxt=section(t)
         for k in range(4):
             face([prev[k],nxt[k],nxt[(k+1)%4],prev[(k+1)%4]],mat)
         prev=nxt
     if b-a<tau-.001: face(prev[::-1],mat)
+
+def guarded_ramp(ri,ro,a,b,level,depth,rails,height):
+    # 바닥과 난간이 같은 각도에서 같은 단면을 쓴다. 출입구는 난간의 범위만 자른다.
+    n=ceil((b-a)*10)
+    samples={j/n for j in range(n+1)}
+    for _,_,lo,hi in rails:
+        assert 0 <= lo < hi <= 1
+        samples.update((lo,hi))
+    samples=sorted(samples)
+    band(ri,ro,a,b,lambda t:level(t)-depth,level,4,samples=samples)
+    for inner,outer,lo,hi in rails:
+        # 곡면 석판의 삼각 분할에 따른 단면 사이 오차를 난간 기초가 덮는다.
+        band(inner,outer,a,b,lambda t:level(t)-.04,lambda t:level(t)+height,2,
+             samples=[t for t in samples if lo <= t <= hi])
 
 def disc(r,z,depth,mat):
     pts=[polar(r,tau*j/64,z) for j in range(64)]
@@ -88,15 +109,13 @@ def lead_radius(t):
     # 상부 바닥 바로 밑에서 머리를 부딪히지 않도록 먼저 외곽으로 벌어진다.
     return 22+(radius(0)-3.55-22)*min(1,t/.76)
 
-band(lambda t:lead_radius(t)-3.45,lambda t:lead_radius(t)+3.45,a0,a1+.08,lambda t:leadheight(t)-.65,leadheight,4)
-for side in (-1,1):
-    lo=.035 if side>0 else 0
-    band(lambda u:lead_radius(lo+(1-lo)*u)+side*3.28-.14,
-         lambda u:lead_radius(lo+(1-lo)*u)+side*3.28+.14,
-         a0+(a1+.08-a0)*lo,a1-.012,
-         lambda u:leadheight(lo+(1-lo)*u),
-         lambda u:leadheight(lo+(1-lo)*u)+1.12,2)
-finish("Lookout_Ascent")
+if not upper_works:
+    hi=(a1-.012-a0)/(a1+.08-a0)
+    guarded_ramp(lambda t:lead_radius(t)-3.45,lambda t:lead_radius(t)+3.45,
+                 a0,a1+.08,leadheight,.65,
+                 [(lambda t:lead_radius(t)-3.42,lambda t:lead_radius(t)-3.14,0,hi),
+                  (lambda t:lead_radius(t)+3.14,lambda t:lead_radius(t)+3.42,.035,hi)],1.12)
+    finish("Lookout_Ascent")
 
 def facade(r,z,height,bays,base_gate=False):
     # 정면 아치 중앙이 기존 남향 문축과 일치한다.
@@ -140,7 +159,7 @@ def ribbon(r,z,height,i,outer=None):
 
 # 원래 중앙 모험로를 둘러싸는 외곽 전투 회랑. 각 층의 전투 베이는 평탄하게 뚫는다.
 lower_levels=(0,23,46,69,92,115,138,161,183,212)
-for i,(z,top) in enumerate(zip(lower_levels,lower_levels[1:])):
+for i,(z,top) in enumerate(() if upper_works else zip(lower_levels,lower_levels[1:])):
     r=97-25*i/9
     next_r=97-25*(i+1)/9
     inner=r-34.0
@@ -200,11 +219,9 @@ for i,(z,top) in enumerate(zip(lower_levels,lower_levels[1:])):
     # 실내 외곽 상승로는 각층 정면 좌우의 평평한 참에서 넓은 회랑과 만난다.
     if i<8:
         def level(t): return z+height*max(0,min(1,(t-.055)/.89))
-        band(outer+.01,r-2.5,start-.14,end+.14,lambda t:level(t)-.75,level,4)
-        for rr in (outer+.08,r-2.83):
-            band(rr,rr+.26,start+.16,end-.16,
-                 lambda t:level((.30+(end-start-.32)*t)/(end-start+.28)),
-                 lambda t:level((.30+(end-start-.32)*t)/(end-start+.28))+1.16,2)
+        inset=.30/(end-start+.28)
+        guarded_ramp(outer+.01,r-2.5,start-.14,end+.14,level,.75,
+                     [(rr,rr+.26,inset,1-inset) for rr in (outer+.08,r-2.83)],1.16)
         band(next_r-9.56,outer+.06,end-.15,end+.14,top-.75,top,4)
     else:
         # 램프 시작점 바깥 난간을 열어 둔 구간과 전망층 외곽 회랑을 잇는다.
@@ -216,27 +233,34 @@ for i,(z,top) in enumerate(zip(lower_levels,lower_levels[1:])):
     # 층 사이 작은 반경 차이를 돌출 코니스의 경사받침으로 메운다.
     band(next_r-.82,r+.55,0,tau,top-.85,top+.015,2)
     finish("LowerTrim_%02d"%(i+1))
-for i in range(count+1):
+for i in (range(64,66) if upper_works else range(count+1)):
     z=207+24*i+(5 if i==0 else 0)
     H=19 if i==0 else 24
-    r=radius(i)
+    r=radius(min(i,count))
     core=r-6.3
     # 층 한쪽에서 들어와 석실을 지나 반대편 문틀로 진입한다.
     # 회피 거리를 가늠할 수 있는 바닥 동심선. 같은 높이로 맞물려 단차가 없다.
-    arena_edge=core*.69
-    radii=(arena_edge-.28,arena_edge,arena_edge+.17,core+.12)
-    loops=[[polar(rad,tau*j/64,z) for j in range(64)] for rad in radii]
-    face(loops[0],4)
-    for inn,out,material in zip(loops,loops[1:],(2,1,4)):
+    if upper_works and i==65:
+        band(18,core+.12,0,tau,z-.8,z,4,128)
+        disc(5.6,z,.84,2)
+        band(17.8,18.22,.16,pi-.16,z,z+1.12,2,64)
+        band(17.8,18.22,pi+.16,tau+.16,z,z+1.12,2,64)
+    else:
+        arena_edge=core*.69
+        radii=(arena_edge-.28,arena_edge,arena_edge+.17,core+.12)
+        loops=[[polar(rad,tau*j/64,z) for j in range(64)] for rad in radii]
+        face(loops[0],4)
+        for inn,out,material in zip(loops,loops[1:],(2,1,4)):
+            for j in range(64):
+                k=(j+1)%64
+                face([inn[j],out[j],out[k],inn[k]],material)
+        rim=loops[-1]
+        bottom=[(x,y,z-.8) for x,y,_ in rim]
+        face(bottom[::-1],4)
         for j in range(64):
             k=(j+1)%64
-            face([inn[j],out[j],out[k],inn[k]],material)
-    rim=loops[-1]
-    bottom=[(x,y,z-.8) for x,y,_ in rim]
-    face(bottom[::-1],4)
-    for j in range(64):
-        k=(j+1)%64
-        face([bottom[j],bottom[k],rim[k],rim[j]],4)
+            face([bottom[j],bottom[k],rim[k],rim[j]],4)
+
     wall=core-.35
     half=.14
     rot=a1+.45
@@ -271,9 +295,9 @@ for i in range(count+1):
     start=depart-.12
     end=arrival+tau+.12
     def ramp(t): return z+H*max(0,min(1,(t-.055)/.89))
-    band(core+.025,r-.87,start,end,lambda t:ramp(t)-.64,ramp,4)
-    for rr in (core+.04,r-1.12):
-        band(rr,rr+.23,start+.30,end-.30,ramp,lambda t:ramp(t)+1.15,2)
+    inset=.30/(end-start)
+    guarded_ramp(core+.025,r-.87,start,end,ramp,.64,
+                 [(rr,rr+.23,inset,1-inset) for rr in (core+.04,r-1.12)],1.15)
     # 상부 도착참이 좁아지는 다음 층의 문턱까지 겹치도록 둔다.
     if i<count:
         band(radius(i+1)-6.5,core+.08,end-.24,end,z+H-.65,z+H,4)
@@ -284,6 +308,8 @@ for i in range(count+1):
     finish("ClearGate_%02d"%(i+1),polar(core,depart,z))
     # 안쪽 계측석과 양각 청동 계기. 상호작용 원점은 석대 중앙이다.
     station=Vector(polar(core*.72,rot+pi-.48,z))
+    if upper_works:
+        station=Vector((0,5 if i==64 else 0,z))
     disc(1.18,.22,.22,1)
     band(.56,.73,0,tau,.20,1.12,0,12)
     disc(.90,1.24,.18,2)
@@ -294,80 +320,87 @@ for i in range(count+1):
     disc(.25,1.56,.33,3)
     seal=finish("Seal_%02d"%(i+1))
     seal.location=station
-# 최상부 열린 왕관과 종석.
-z=207+H*(count+1)
-r=radius(count)
-for j in range(15):
-    a=-pi/2+tau*(j-.59)/15
-    band(r-.92,r+.22,a,a+.11,z,z+5,2)
-    band(r-.77,r+.06,a+.012,a+.098,z+5,z+8.8,1)
-band(r-.95,r+.68,0,tau,z-.35,z+.48,2)
-finish("Crown_Finials")
-# 개방된 옥상. 계단실 폭만 바닥에서 빼고 나머지 면은 같은 높이로 맞물린다.
-roof=1743.0
-deck=core+.10
-segments=96
-def circle(rad):
-    return [polar(rad,arrival+tau*k/segments,roof) for k in range(segments)]
-def pavement(inner,outer,material):
-    p=circle(inner);q=circle(outer)
+if not upper_works:
+    # 최상부 열린 왕관과 종석.
+    z=207+H*(count+1)
+    r=radius(count)
+    for j in range(15):
+        a=-pi/2+tau*(j-.59)/15
+        band(r-.92,r+.22,a,a+.11,z,z+5,2)
+        band(r-.77,r+.06,a+.012,a+.098,z+5,z+8.8,1)
+    band(r-.95,r+.68,0,tau,z-.35,z+.48,2)
+    finish("Crown_Finials")
+    # 개방된 옥상. 계단실 폭만 바닥에서 빼고 나머지 면은 같은 높이로 맞물린다.
+    roof=1743.0
+    deck=core+.10
+    segments=96
+    def circle(rad):
+        return [polar(rad,arrival+tau*k/segments,roof) for k in range(segments)]
+    def pavement(inner,outer,material):
+        p=circle(inner);q=circle(outer)
+        for k in range(segments):
+            n=(k+1)%segments
+            face([p[k],q[k],q[n],p[n]],material)
+    def paving_star():
+        # 수위 관측소의 방위 장미. 중앙과 동서남북 여덟 꼭짓점 모두 평평한 판석이다.
+        center=(0,0,roof)
+        rim=circle(8.4)
+        for k in range(segments):
+            n=(k+1)%segments
+            tip=k%12
+            tip_next=(tip+1)%12
+            def star_point(index,phase):
+                radius=2.0+5.5*abs(phase-6)/6
+                return polar(radius,arrival+tau*index/segments,roof)
+            p=star_point(k,tip);q=star_point(k+1,tip_next)
+            face([center,p,q],2 if tip<6 else 3)
+            face([p,rim[k],rim[n],q],1 if k//12%2==0 else 4)
+    paving_star()
+    for lo,hi,mat in ((8.4,8.68,3),(8.68,9.14,2),(9.14,21.7,4),(21.7,22.0,2),(22.0,22.18,3),(22.18,29.8,4),(29.8,30.24,2),(30.24,30.40,1),(30.4,deck,4)):
+        pavement(lo,hi,mat)
+    top_loop=circle(deck)
+    bottom=[(x,y,roof-.84) for x,y,_ in top_loop]
+    face(bottom[::-1],1)
     for k in range(segments):
         n=(k+1)%segments
-        face([p[k],q[k],q[n],p[n]],material)
-def paving_star():
-    # 수위 관측소의 방위 장미. 중앙과 동서남북 여덟 꼭짓점 모두 평평한 판석이다.
-    center=(0,0,roof)
-    rim=circle(8.4)
-    for k in range(segments):
-        n=(k+1)%segments
-        tip=k%12
-        tip_next=(tip+1)%12
-        def star_point(index,phase):
-            radius=2.0+5.5*abs(phase-6)/6
-            return polar(radius,arrival+tau*index/segments,roof)
-        p=star_point(k,tip);q=star_point(k+1,tip_next)
-        face([center,p,q],2 if tip<6 else 3)
-        face([p,rim[k],rim[n],q],1 if k//12%2==0 else 4)
-paving_star()
-for lo,hi,mat in ((8.4,8.68,3),(8.68,9.14,2),(9.14,21.7,4),(21.7,22.0,2),(22.0,22.18,3),(22.18,29.8,4),(29.8,30.24,2),(30.24,30.40,1),(30.4,deck,4)):
-    pavement(lo,hi,mat)
-top_loop=circle(deck)
-bottom=[(x,y,roof-.84) for x,y,_ in top_loop]
-face(bottom[::-1],1)
-for k in range(segments):
-    n=(k+1)%segments
-    face([bottom[k],bottom[n],top_loop[n],top_loop[k]],2)
-finish("RoofArena_Pavement")
+        face([bottom[k],bottom[n],top_loop[n],top_loop[k]],2)
+    finish("RoofArena_Pavement")
 
-# 끝 경사로의 마지막 구간이 하늘로 열리도록 계단실 양쪽에 두꺼운 석제 난간을 세운다.
-cut_start=arrival-1.13
-cut_end=arrival+.17
-band(deck,42.55,cut_end,cut_start+tau,roof-.84,roof,4,96)
-band(42.18,43.05,0,tau,roof-.62,roof+2.55,0,128)
-band(42.09,43.17,0,tau,roof+2.55,roof+2.81,2,128)
-band(deck-.36,deck-.03,cut_start,arrival-.12,roof,roof+1.6,0)
-band(deck-.42,deck+.04,cut_start,arrival-.12,roof+1.6,roof+1.78,2)
-for a in (cut_start,cut_end):
-    band(deck-.3,42.22,a-.006,a+.006,roof,roof+1.68,0)
-    band(deck-.38,42.23,a-.008,a+.008,roof+1.68,roof+1.85,2)
-# 입구에서 보스를 향해 열린 먼 쪽 석문. 전투 중앙에서 35m 이상 떨어져 있다.
-axis=arrival+pi
-for side in (-1,1):
-    a=axis+side*.165
-    band(36.0,39.2,a-.038,a+.038,roof,roof+1.1,1)
-    band(36.42,38.75,a-.029,a+.029,roof+1.1,roof+7.1,0)
-    band(36.12,39.0,a-.036,a+.036,roof+7.1,roof+7.7,2)
-band(36.42,38.75,axis-.192,axis+.192,
-     lambda t:roof+7.65+4.5*max(0,1-(2*t-1)**2)**.5,
-     lambda t:roof+9.05+4.5*max(0,1-(2*t-1)**2)**.5,0,26)
-band(36.22,38.97,axis-.019,axis+.019,roof+11.78,roof+14.15,3,3)
-for side in (-1,1):
-    a=arrival+side*.158
-    band(34.95,36.05,a-.014,a+.014,roof,roof+3.15,0)
-    band(34.75,36.25,a-.018,a+.018,roof+3.15,roof+3.55,3)
-finish("RoofArena_Ramparts")
+    # 끝 경사로의 마지막 구간이 하늘로 열리도록 계단실 양쪽에 두꺼운 석제 난간을 세운다.
+    cut_start=arrival-1.13
+    cut_end=arrival+.17
+    band(deck,42.55,cut_end,cut_start+tau,roof-.84,roof,4,96)
+    band(42.18,43.05,0,tau,roof-.62,roof+2.55,0,128)
+    band(42.09,43.17,0,tau,roof+2.55,roof+2.81,2,128)
+    band(deck-.36,deck-.03,cut_start,arrival-.12,roof,roof+1.6,0)
+    band(deck-.42,deck+.04,cut_start,arrival-.12,roof+1.6,roof+1.78,2)
+    for a in (cut_start,cut_end):
+        band(deck-.3,42.22,a-.006,a+.006,roof,roof+1.68,0)
+        band(deck-.38,42.23,a-.008,a+.008,roof+1.68,roof+1.85,2)
+    # 입구에서 보스를 향해 열린 먼 쪽 석문. 전투 중앙에서 35m 이상 떨어져 있다.
+    axis=arrival+pi
+    for side in (-1,1):
+        a=axis+side*.165
+        band(36.0,39.2,a-.038,a+.038,roof,roof+1.1,1)
+        band(36.42,38.75,a-.029,a+.029,roof+1.1,roof+7.1,0)
+        band(36.12,39.0,a-.036,a+.036,roof+7.1,roof+7.7,2)
+    band(36.42,38.75,axis-.192,axis+.192,
+         lambda t:roof+7.65+4.5*max(0,1-(2*t-1)**2)**.5,
+         lambda t:roof+9.05+4.5*max(0,1-(2*t-1)**2)**.5,0,26)
+    band(36.22,38.97,axis-.019,axis+.019,roof+11.78,roof+14.15,3,3)
+    for side in (-1,1):
+        a=arrival+side*.158
+        band(34.95,36.05,a-.014,a+.014,roof,roof+3.15,0)
+        band(34.75,36.25,a-.018,a+.018,roof+3.15,roof+3.55,3)
+    finish("RoofArena_Ramparts")
+
+if upper_works:
+    import runpy
+    runpy.run_path(str(folder / "upper_works_mechanisms.py"), init_globals=globals())
 
 with bpy.context.temp_override(scene=scene,view_layer=scene.view_layers[0]):
-    bpy.ops.export_scene.fbx(filepath=str(assets/"LabyrinthTower_Cloudspire.fbx"),use_selection=False,object_types={'MESH'},use_mesh_modifiers=False,add_leaf_bones=False,axis_forward='-Z',axis_up='Y',bake_anim=False)
+    bpy.ops.export_scene.fbx(filepath=str(folder/"CloudspireUpperWorks.fbx" if upper_works else assets/"LabyrinthTower_Cloudspire.fbx"),use_selection=False,object_types={'MESH'},use_mesh_modifiers=False,add_leaf_bones=False,axis_forward='-Z',axis_up='Y',bake_anim=False)
+if upper_works:
+    bpy.data.libraries.write(str(folder/"CloudspireUpperWorks.blend"),{scene},fake_user=True,compress=True)
 print(len(scene.objects))
 

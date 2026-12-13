@@ -13,12 +13,21 @@ namespace UPlayGround.Gameplay.Encounter
         [SerializeField] private string _defeatedFlag;
         [SerializeField] private Transform _bossStart;
         [SerializeField] private BoxCollider _arena;
+        [SerializeField] private bool _roundArena;
+        [SerializeField] private string[] _protectionFlags;
+        [SerializeField] private GameObject _protectionVisual;
+        [SerializeField] private float _protectionHeight;
         [Min(.05f), SerializeField] private float _checkInterval = .25f;
         [Tooltip("보스 피벗과 도약을 허용하는 전장 경계 여유(로컬 단위)")]
         [Min(0f), SerializeField] private float _bossBoundaryMargin = 3f;
 
         private IGlobalFlagService _flags;
         private MonsterActor _boss;
+        private bool _protected;
+
+        /// <summary>이 전장에 소환된 개체. 이탈하거나 다시 불러오면 연결이 끊긴다.</summary>
+        public MonsterActor CurrentActor => _boss;
+        public string DefeatedFlag => _defeatedFlag;
 
         private void OnEnable() => StartCoroutine(Run());
 
@@ -68,9 +77,24 @@ namespace UPlayGround.Gameplay.Encounter
                 if (_boss == null) return;
 
                 _boss.OnDied += OnBossDied;
+                _protected = false;
                 _boss.Detection?.SetChaseDistanceFromAnchor(_arena.bounds.size.magnitude);
             }
 
+            if (_protectionFlags != null && _protectionFlags.Length > 0)
+            {
+                if (_protectionVisual != null)
+                    _protectionVisual.transform.position = _boss.transform.position + _boss.transform.up * _protectionHeight;
+                bool guarded = false;
+                foreach (string flag in _protectionFlags)
+                    guarded |= !_flags.GetFlag(flag);
+                if (guarded != _protected || (_protectionVisual != null && _protectionVisual.activeSelf != guarded))
+                {
+                    _protected = guarded;
+                    _boss.SetInvincible(guarded);
+                    if (_protectionVisual != null) _protectionVisual.SetActive(guarded);
+                }
+            }
             var detection = _boss.Detection;
             if (detection != null && !detection.HasTarget)
                 detection.AcquireEncounterTarget(player.Transform);
@@ -80,6 +104,8 @@ namespace UPlayGround.Gameplay.Encounter
         {
             Vector3 local = _arena.transform.InverseTransformPoint(position) - _arena.center;
             Vector3 halfSize = _arena.size * .5f + Vector3.one * margin;
+            if (_roundArena)
+                return Mathf.Abs(local.y) <= halfSize.y && local.x * local.x + local.z * local.z <= halfSize.x * halfSize.x;
             return Mathf.Abs(local.x) <= halfSize.x && Mathf.Abs(local.y) <= halfSize.y
                 && Mathf.Abs(local.z) <= halfSize.z;
         }
@@ -94,6 +120,8 @@ namespace UPlayGround.Gameplay.Encounter
 
         private void RemoveBoss()
         {
+            _protected = false;
+            if (_protectionVisual != null) _protectionVisual.SetActive(false);
             if (_boss == null) return;
             _boss.OnDied -= OnBossDied;
             if (Services.TryGet<IProjectileService>(out var projectiles))

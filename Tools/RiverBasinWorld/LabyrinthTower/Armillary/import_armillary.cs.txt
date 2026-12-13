@@ -1,0 +1,37 @@
+// Blender의 수조·천구의 공통 좌표 규약을 사용한다. 기존 메시 GUID는 유지한다.
+var t=GameObject.Find("WB_LabyrinthTower_Cloudspire").transform;
+var scene=t.gameObject.scene;
+if(Application.isPlaying||scene.name!="RiverBasin4km"||scene.isDirty)return "wait";
+string src="Tools/RiverBasinWorld/LabyrinthTower/Armillary/";
+string dir="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/LabyrinthTower";
+string folder=dir+"/Armillary";
+if(!AssetDatabase.IsValidFolder(folder))AssetDatabase.CreateFolder(dir,"Armillary");
+int tris=0;
+foreach(var label in new[]{"Outer","Middle","Inner","Base","Core"}){
+ string file=folder+"/"+label+".asset";
+ var raw=System.IO.File.ReadAllText(src+label+".json");
+ System.Func<string,string[]> read=field=>{int begin=raw.IndexOf("[",raw.IndexOf("\""+field+"\""))+1;return raw.Substring(begin,raw.IndexOf("]",begin)-begin).Split(new[]{','},System.StringSplitOptions.RemoveEmptyEntries);};
+ System.Func<string,float[]> floats=field=>read(field).Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+ var v=floats("vertices");var n=floats("normals");var uv=floats("uv");
+ var ix=Enumerable.Range(0,v.Length/3);
+ var mesh=new Mesh();mesh.name="Armillary"+label;
+ mesh.vertices=ix.Select(i=>new Vector3(v[3*i],v[3*i+1],v[3*i+2])).ToArray();
+ mesh.normals=ix.Select(i=>new Vector3(n[3*i],n[3*i+1],n[3*i+2])).ToArray();
+ mesh.uv=ix.Select(i=>new Vector2(uv[2*i],uv[2*i+1])).ToArray();
+ mesh.subMeshCount=label=="Base"?2:3;
+ int j=0;foreach(var slot in new[]{"bronze","gold","light"}.Take(mesh.subMeshCount)){
+ var ids=read(slot).Select(x=>int.Parse(x)).ToArray();tris+=ids.Length/3;mesh.SetTriangles(ids,j++);
+ }
+ mesh.RecalculateBounds();
+ var prior=AssetDatabase.LoadAssetAtPath<Mesh>(file);
+ if(prior){EditorUtility.CopySerialized(mesh,prior);UnityEngine.Object.DestroyImmediate(mesh);AssetDatabase.SaveAssetIfDirty(prior);}
+ else AssetDatabase.CreateAsset(mesh,file);
+}
+var guide=AssetDatabase.LoadAssetAtPath<Material>(dir+"/FootwayCuts/GuideStar.mat");
+var names=new[]{"OldGold","Starlight","InlaidBrass"};
+var colors=new[]{new Color(.89f,.59f,.235f),new Color(.23f,1.8f,2.7f),new Color(.42f,.23f,.094f)};
+for(int k=0;k<names.Length;k++){
+ var path=folder+"/"+names[k]+".mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+ if(!mat){mat=new Material(guide);mat.name=names[k];mat.SetColor("_BaseColor",colors[k]);AssetDatabase.CreateAsset(mat,path);}
+}
+return tris;

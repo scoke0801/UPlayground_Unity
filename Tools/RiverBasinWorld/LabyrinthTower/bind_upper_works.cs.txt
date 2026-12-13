@@ -1,0 +1,138 @@
+// Unity MCP execute_code에서 RiverBasin4km의 증축 모델과 저장 상태를 연결한다.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || !scene.path.EndsWith("/Preview/RiverBasin4km.unity"))
+    return "RIVER_BASIN_EDIT_MODE_REQUIRED";
+var tower = scene.GetRootGameObjects().Single(o => o.name == "WB_LabyrinthTower_Cloudspire").transform;
+var model = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath("277fb12aa68441cebc3c687675483759"));
+var waterScript = AssetDatabase.LoadAssetAtPath<MonoScript>(AssetDatabase.GUIDToAssetPath("006664b287db47aa86084aa95c0071ab"));
+var sealType = tower.Find("Seal_64").GetComponent("DungeonSealInteractable").GetType();
+if (!model || !waterScript || waterScript.GetClass() == null || sealType.GetField("_bypassFlag", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance) == null)
+    return "IMPORT_OR_COMPILE_PENDING";
+var upper = tower.Find("CloudspireUpperWorks");
+if (!upper) upper = ((GameObject)PrefabUtility.InstantiatePrefab(model, tower)).transform;
+upper.localPosition = Vector3.zero;
+upper.localRotation = Quaternion.identity;
+upper.localScale = Vector3.one;
+// 경사로 아래와 손잡이 접근 공간이 겹치지 않도록 수조 전체를 뒤로 물린다.
+foreach (string name in new[]{"WaterTank_64","CounterFloat_64","WaterSurface_64","Valve_64","WaterGaugeFace_WaterTank_64","Reservoir_WaterTank_64"})
+{
+    var node = upper.Find(name);
+    if (!node) continue;
+    Undo.RecordObject(node,"64층 수조 접근 공간 확보");
+    var pos = node.localPosition;
+    pos.z = model.transform.Find(name=="Valve_64" ? name : "WaterTank_64").localPosition.z - 3f;
+    node.localPosition = pos;
+    PrefabUtility.RecordPrefabInstancePropertyModifications(node);
+}
+System.Action<UnityEngine.Object> record = o => { EditorUtility.SetDirty(o); PrefabUtility.RecordPrefabInstancePropertyModifications(o); };
+System.Func<string,Transform> part = n => upper.Find(n);
+System.Func<Transform,MeshCollider> solid = node => {
+    var col = node.GetComponent<MeshCollider>();
+    if (!col) col = node.gameObject.AddComponent<MeshCollider>();
+    col.sharedMesh = node.GetComponent<MeshFilter>().sharedMesh;
+    record(col);
+    return col;
+};
+System.Func<int,string> cleared = f => "RiverBasin.Cloudspire.Floor" + f + ".Cleared";
+System.Func<int,string> aligned = f => "RiverBasin.Cloudspire.Floor" + f + ".Aligned";
+var defeated = "RiverBasin.Cloudspire.SummitBoss.Defeated";
+var detail = tower.Find("CloudspireDetail");
+var instrument = detail.Find("Seal_Armillary_64");
+var layer = tower.Find("Seal_64").gameObject.layer;
+solid(part("SealLanding_64"));
+for (int floor = 64; floor <= 66; floor++)
+{
+    var seal = floor == 64 ? tower.Find("Seal_64") : part("Seal_" + floor);
+    var gate = floor == 64 ? tower.Find("ClearGate_64") : part("ClearGate_" + floor);
+    var visual = instrument;
+    if (floor == 64)
+    {
+        seal.position = part("SealLanding_64").position;
+        record(seal);
+    }
+    else
+    {
+        solid(part("Chamber_" + floor));
+        solid(gate);
+        solid(seal);
+        visual = upper.Find("Seal_Armillary_" + floor);
+        if (!visual)
+        {
+            visual = new GameObject("Seal_Armillary_" + floor).transform;
+            visual.SetParent(upper, false);
+            visual.gameObject.AddComponent<MeshFilter>().sharedMesh = instrument.GetComponent<MeshFilter>().sharedMesh;
+            visual.gameObject.AddComponent<MeshRenderer>().sharedMaterials = instrument.GetComponent<MeshRenderer>().sharedMaterials;
+        }
+        visual.localRotation = instrument.localRotation;
+        visual.localScale = instrument.localScale;
+    }
+    visual.position = seal.position;
+    record(visual);
+    seal.gameObject.layer = layer;
+    record(seal.gameObject);
+    var controller = seal.GetComponent(sealType);
+    if (!controller) controller = seal.gameObject.AddComponent(sealType);
+    var data = new SerializedObject(controller);
+    data.FindProperty("_clearedFlag").stringValue = cleared(floor);
+    data.FindProperty("_requiredFlag").stringValue = floor == 66 ? cleared(65) : aligned(floor);
+    data.FindProperty("_bypassFlag").stringValue = floor == 64 ? "" : defeated;
+    data.FindProperty("_closedGate").objectReferenceValue = gate.gameObject;
+    data.FindProperty("_sealedVisual").objectReferenceValue = visual.gameObject;
+    data.ApplyModifiedPropertiesWithoutUndo();
+    record(controller);
+}
+for (int floor = 64; floor <= 65; floor++)
+{
+    int bridgeFloor = floor == 64 ? 64 : 66;
+    var valve = part("Valve_" + floor);
+    valve.gameObject.layer = layer;
+    record(valve.gameObject);
+    var trigger = valve.GetComponent<SphereCollider>();
+    if (!trigger) trigger = valve.gameObject.AddComponent<SphereCollider>();
+    trigger.isTrigger = true;
+    trigger.radius = .65f / Mathf.Abs(valve.lossyScale.x);
+    record(trigger);
+    solid(part("WaterTank_" + floor));
+    var hinge = part("BalanceArm_" + bridgeFloor);
+    var waterType = waterScript.GetClass();
+    var controller = valve.GetComponent(waterType);
+    if (!controller) controller = valve.gameObject.AddComponent(waterType);
+    var data = new SerializedObject(controller);
+    data.FindProperty("_alignedFlag").stringValue = aligned(floor);
+    data.FindProperty("_requiredFlag").stringValue = floor == 65 ? cleared(64) : "";
+    data.FindProperty("_clearedFlag").stringValue = cleared(floor);
+    data.FindProperty("_bypassFlag").stringValue = floor == 65 ? defeated : "";
+    data.FindProperty("_alignedLevel").intValue = floor == 64 ? 1 : 2;
+    data.FindProperty("_float").objectReferenceValue = part("CounterFloat_" + floor);
+    data.FindProperty("_waterSurface").objectReferenceValue = part("WaterSurface_" + floor);
+    data.FindProperty("_rise").floatValue = 1.36f;
+    data.FindProperty("_hinge").objectReferenceValue = hinge;
+    var axis = Quaternion.Inverse(hinge.localRotation) * Vector3.back;
+    data.FindProperty("_raisedAngles").vector3Value = Quaternion.AngleAxis(65f, axis).eulerAngles;
+    data.FindProperty("_deck").objectReferenceValue = solid(hinge);
+    var barriers = data.FindProperty("_entryBarriers");
+    barriers.arraySize = 2;
+    barriers.GetArrayElementAtIndex(0).objectReferenceValue = solid(part("BridgeStopNear_" + bridgeFloor));
+    barriers.GetArrayElementAtIndex(1).objectReferenceValue = solid(part("BridgeStopFar_" + bridgeFloor));
+    data.ApplyModifiedPropertiesWithoutUndo();
+    record(controller);
+}
+foreach (var n in new[]{"Crown_Finials","RoofArena_Pavement","RoofArena_Ramparts","CloudspireDetail/Roof_Coping","CloudspireDetail/Roof_CrownCaps","CloudspireDetail/Roof_Voussoirs"})
+{
+    var node = tower.Find(n);
+    node.localPosition = new Vector3(0,48,0);
+    record(node);
+}
+var roof = tower.Find("RoofBossEncounter");
+var nav = roof.GetComponent<Unity.AI.Navigation.NavMeshSurface>();
+nav.RemoveData();
+roof.localPosition = new Vector3(0,1791,0);
+record(roof);
+nav.AddData();
+var boss = roof.GetComponent("DungeonBossEncounter");
+var encounter = new SerializedObject(boss);
+encounter.FindProperty("_requiredFlag").stringValue = cleared(66);
+encounter.ApplyModifiedPropertiesWithoutUndo();
+record(boss);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene) ? "SAVED_66" : "SAVE_FAILED";

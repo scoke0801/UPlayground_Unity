@@ -1,0 +1,102 @@
+// bind_trials와 상행 철문 연결 이후에 실행한다. 기존 상호작용점·충돌·저장 ID를 보존한다.
+var t=GameObject.Find("WB_LabyrinthTower_Cloudspire").transform;
+var scene=t.gameObject.scene;
+if(Application.isPlaying||scene.name!="RiverBasin4km"||scene.isDirty)return "wait";
+string dir="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/LabyrinthTower";
+string folder=dir+"/Armillary/";
+var gold=AssetDatabase.LoadAssetAtPath<Material>(folder+"OldGold.mat");
+var brass=AssetDatabase.LoadAssetAtPath<Material>(folder+"InlaidBrass.mat");
+var glow=AssetDatabase.LoadAssetAtPath<Material>(folder+"Starlight.mat");
+var rock=t.Find("Chamber_01").GetComponent<Renderer>().sharedMaterials.Single(m=>m.name=="DarkBasalt");
+var block=AssetDatabase.LoadAssetAtPath<Mesh>(dir+"/FootwayCuts/UnitDeck.asset");
+var meshes=new[]{"Outer","Middle","Inner","Base","Core"}.ToDictionary(x=>x,x=>AssetDatabase.LoadAssetAtPath<Mesh>(folder+x+".asset"));
+if(!gold||!glow||!brass||!block||meshes.Values.Any(x=>!x))return "메시 또는 재질 누락";
+var mats=new[]{brass,gold,glow};
+Undo.IncrementCurrentGroup();
+var group=Undo.GetCurrentGroup();
+try{
+var old=t.Find("CloudspireArmillaries");if(old)Undo.DestroyObjectImmediate(old.gameObject);
+var root=new GameObject("CloudspireArmillaries").transform;
+Undo.RegisterCreatedObjectUndo(root.gameObject,"천구의와 관문");
+root.SetParent(t,false);
+System.Func<Transform,string,Vector3,Transform> child=(parent,name,pos)=>{
+ var a=new GameObject(name).transform;a.SetParent(parent,false);a.localPosition=pos;return a;
+};
+System.Func<Transform,string,Vector3,Transform> part=(parent,label,pos)=>{
+ var a=child(parent,label,pos);var mesh=meshes[label];
+ a.gameObject.AddComponent<MeshFilter>().sharedMesh=mesh;
+ var rend=a.gameObject.AddComponent<MeshRenderer>();rend.sharedMaterials=mats.Take(mesh.subMeshCount).ToArray();
+ rend.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+ return a;
+};
+System.Action<Transform,string,Vector3,Vector3,Material> trim=(parent,id,pos,size,mat)=>{
+ var a=child(parent,id,pos+Vector3.up*size.y*.5f);
+ a.localRotation=Quaternion.Euler(-90,0,0);a.localScale=100*new Vector3(size.x,size.z,size.y/.45f);
+ a.gameObject.AddComponent<MeshFilter>().sharedMesh=block;
+ var renderer=a.gameObject.AddComponent<MeshRenderer>();renderer.sharedMaterial=mat;
+ renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+};
+int gates=0,count=0;
+foreach(var seal in t.GetComponentsInChildren<UPlayGround.Gameplay.World.DungeonSealInteractable>(true)){
+ var data=new SerializedObject(seal);
+ if(!data.FindProperty("_armillary").boolValue)continue;
+ var prior=(GameObject)data.FindProperty("_sealedVisual").objectReferenceValue;
+ var gate=(GameObject)data.FindProperty("_closedGate").objectReferenceValue;
+ var priorR=prior.GetComponent<Renderer>();
+ Undo.RecordObject(priorR,"기존 고리 보존");priorR.enabled=false;
+ PrefabUtility.RecordPrefabInstancePropertyModifications(priorR);
+ var pivot=child(root,seal.name,t.InverseTransformPoint(seal.transform.position));
+ pivot.name="Orrery_"+seal.name;count++;
+ var view=pivot.gameObject.AddComponent<UPlayGround.Gameplay.World.DungeonArmillaryView>();
+ var rig=new SerializedObject(view);
+ var dial=child(pivot,"Zodiac",Vector3.zero);
+ var door=gate.transform.Cast<Transform>().FirstOrDefault(x=>x.name=="StairDoor"||x.name=="FootwayLock");
+ dial.localRotation=Quaternion.Euler(0,door?44f:Mathf.Atan2(-pivot.localPosition.x,-pivot.localPosition.z)*Mathf.Rad2Deg,0);
+ var center=Vector3.up*2.06f;
+ part(dial,"Base",Vector3.zero);
+ var outer=part(dial,"Outer",center);outer.localRotation=Quaternion.Euler(34,40,0);
+ var middle=part(dial,"Middle",center);middle.localRotation=Quaternion.Euler(-60,-38,0);
+ var inner=part(dial,"Inner",center);inner.localRotation=Quaternion.AngleAxis(80,new Vector3(1,1,0))*Quaternion.Euler(-24,22,0);
+ var core=part(dial,"Core",center);
+ foreach(var obj in new[]{outer,middle,inner,core})rig.FindProperty("_"+obj.name.ToLowerInvariant()).objectReferenceValue=obj;
+ var halo=child(dial,"Halo",center+Vector3.forward*.18f).gameObject.AddComponent<Light>();
+ halo.color=new Color(.27f,.82f,1f);halo.type=LightType.Point;halo.range=2.2f;halo.intensity=2;halo.shadows=LightShadows.None;halo.enabled=false;
+ rig.FindProperty("_glow").objectReferenceValue=halo;
+ var tail=rig.FindProperty("_tail");tail.arraySize=6;
+ for(int i=0;i<6;i++){
+  var star=part(pivot,"Core",center);star.name="Ray_"+i;
+  star.gameObject.SetActive(false);tail.GetArrayElementAtIndex(i).objectReferenceValue=star;
+ }
+ Transform receiver;
+ if(door){
+  gates++;
+  var frame=child(root,"Portal_"+seal.name,t.InverseTransformPoint(door.position)-4.1f*Vector3.up);
+  var toward=Vector3.ProjectOnPlane(t.InverseTransformDirection(door.TransformDirection(Vector3.up)),Vector3.up).normalized;
+  frame.localRotation=Quaternion.LookRotation(-toward);
+  foreach(float side in new[]{-1f,1f}){
+   Vector3 offset=Vector3.right*side*2.54f;
+   trim(frame,"Post",offset+Vector3.up*2.18f,new Vector3(.32f,4.36f,.39f),rock);
+   trim(frame,"Flute",offset+new Vector3(0,2.16f,.21f),new Vector3(.09f,3.82f,.05f),brass);
+   foreach(float y in new[]{.13f,.44f,3.83f,4.16f})
+    trim(frame,"Collar",offset+Vector3.up*y,new Vector3(.46f,.11f,.51f),gold);
+  }
+  trim(frame,"Crown",new Vector3(0,4.32f,0),new Vector3(5.6f,.32f,.52f),rock);
+  trim(frame,"Fillet",new Vector3(0,4.37f,.27f),new Vector3(5.54f,.043f,.035f),gold);
+  receiver=child(frame,"Receiver",new Vector3(0,4.29f,.34f));
+  var crest=part(receiver,"Core",Vector3.zero);crest.localScale=Vector3.one*1.75f;
+  crest.GetComponent<Renderer>().sharedMaterials=new[]{brass,gold,brass};
+  var star=part(receiver,"Core",Vector3.forward*.05f);star.name="LitCrest";
+  star.localScale=Vector3.one*1.75f;star.gameObject.SetActive(false);
+  rig.FindProperty("_litCrest").objectReferenceValue=star.gameObject;
+ }else{
+  receiver=child(pivot,"Bearing",center+Vector3.up*2+Vector3.ProjectOnPlane(t.InverseTransformPoint(gate.transform.position)-pivot.localPosition,Vector3.up).normalized*3f);
+ }
+ rig.FindProperty("_receiver").objectReferenceValue=receiver;
+ rig.ApplyModifiedPropertiesWithoutUndo();
+ data.FindProperty("_orrery").objectReferenceValue=view;data.ApplyModifiedProperties();
+}
+if(count!=66||gates!=7)throw new System.Exception("연결 불일치 "+count+" "+gates);
+Undo.SetCurrentGroupName("천구의와 관문");
+Undo.CollapseUndoOperations(group);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return count+" / "+gates;
+}catch(System.Exception ex){Undo.RevertAllDownToGroup(group);return ex.ToString();}

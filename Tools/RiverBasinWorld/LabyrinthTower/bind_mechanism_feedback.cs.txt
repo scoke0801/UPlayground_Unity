@@ -1,0 +1,149 @@
+// 상·하부 연결 후 실행한다. 석실별 위치와 저장 키를 보존한다.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || !scene.path.EndsWith("/Preview/RiverBasin4km.unity")) return "CHECK_EDITOR";
+var tower = scene.GetRootGameObjects().Single(g=>g.name=="WB_LabyrinthTower_Cloudspire").transform;
+var lower = tower.Find("LowerWorks");
+var source = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath("bc39f608894e41ac95b6c6ed51da4750")).transform;
+if (!source.Find("LiftWeightCarriage") || !source.Find("WaterGaugeFace")) return "IMPORT_MODEL";
+var path = "Assets/10.Datas/Environment/CloudspireMechanism.asset";
+var feedback = AssetDatabase.LoadAssetAtPath<ScriptableObject>(path);
+if (!feedback)
+{
+    var script = AssetDatabase.LoadAssetAtPath<MonoScript>(AssetDatabase.GUIDToAssetPath("66ab3b44396545689056027eb02e85f5"));
+    feedback = ScriptableObject.CreateInstance(script.GetClass());
+    var data = new SerializedObject(feedback);
+    var keys = new[]{"_engage","_water","_latch"};
+    var names = new[]{"Footsteps_MetalV1_Jump_Start_01","SFX_Magic_Attack_Water_Cast","Footsteps_MetalV2_Jump_Land_02"};
+    for (int i=0;i<keys.Length;i++)
+    {
+        var clip = AssetDatabase.FindAssets(names[i]+" t:AudioClip").Select(AssetDatabase.GUIDToAssetPath)
+            .Select(p=>AssetDatabase.LoadAssetAtPath<AudioClip>(p)).First(a=>a && a.name==names[i]);
+        data.FindProperty(keys[i]).objectReferenceValue=clip;
+    }
+    data.ApplyModifiedPropertiesWithoutUndo();
+    AssetDatabase.CreateAsset(feedback,path);
+}
+var dir = System.IO.Path.GetDirectoryName(AssetDatabase.GetAssetPath(source.gameObject)).Replace((char)92,'/');
+System.Func<string,Color,Color,Material> finish = (name,tint,light)=>{
+    var location = dir+"/"+name+".mat";
+    var mat = AssetDatabase.LoadAssetAtPath<Material>(location);
+    if (!mat)
+    {
+        mat = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+        mat.SetColor("_BaseColor",tint);
+        mat.SetFloat("_Smoothness",.78f);
+        mat.SetFloat("_Metallic",.35f);
+        mat.EnableKeyword("_EMISSION");
+        mat.SetColor("_EmissionColor",light);
+        AssetDatabase.CreateAsset(mat,location);
+    }
+    return mat;
+};
+var enamel = finish("GaugeEnamel",new Color(.12f,.54f,.55f),new Color(.04f,.42f,.44f));
+var water = finish("GaugeWater",new Color(.05f,.47f,.55f),new Color(.01f,.15f,.19f));
+var bodyWater = finish("ReservoirWater",new Color(.04f,.31f,.36f),new Color(.005f,.08f,.11f));
+var brass = finish("HandleBrass",new Color(.87f,.56f,.14f),new Color(.38f,.15f,.02f));
+System.Func<Transform,string,Transform> node = (parent,name)=>{
+    var x = parent.Find(name);
+    if (!x)
+    {
+        x = new GameObject(name).transform;
+        x.SetParent(parent,false);
+        Undo.RegisterCreatedObjectUndo(x.gameObject,"장치 추가");
+    }
+    return x;
+};
+System.Action<Transform,Transform> decorate = (part,src)=>{
+    var f = part.GetComponent<MeshFilter>();
+    if (!f) f = part.gameObject.AddComponent<MeshFilter>();
+    f.sharedMesh = src.GetComponent<MeshFilter>().sharedMesh;
+    var renderer = part.GetComponent<MeshRenderer>();
+    if (!renderer) renderer = part.gameObject.AddComponent<MeshRenderer>();
+    var mats = src.GetComponent<MeshRenderer>().sharedMaterials;
+    for(int i=0;i<mats.Length;i++)
+    {
+        if ((src.name.StartsWith("Glyph") || src.name=="WaterGaugeFace") && mats[i].name=="HonedLimestone") mats[i]=enamel;
+        if (src.name=="LiftLever") mats[i]=brass;
+    }
+    renderer.sharedMaterials=mats;
+};
+foreach(var part in lower.GetComponentsInChildren<MeshFilter>(true))
+{
+    var src = source.Find(part.name);
+    if (src && src.name!="WaterColumn") decorate(part.transform,src);
+}
+int lifts=0,tanks=0,seals=0;
+foreach(var controller in tower.GetComponentsInChildren<MonoBehaviour>(true))
+{
+    if (!controller) continue;
+    var kind=controller.GetType().Name;
+    var x=controller.transform;
+    if (kind=="DungeonLiftInteractable" && x.name!="LiftLever") continue;
+    if (kind!="DungeonLiftInteractable" && kind!="DungeonWaterLevelInteractable" && kind!="DungeonSealInteractable") continue;
+    var data=new SerializedObject(controller);
+    if (kind=="DungeonSealInteractable" && !data.FindProperty("_closedGate").objectReferenceValue) continue;
+    data.FindProperty("_feedback").objectReferenceValue=feedback;
+    if (kind=="DungeonLiftInteractable")
+    {
+        var carriage=node(x.parent,"LiftWeightCarriage");
+        var src=source.Find(carriage.name);
+        decorate(carriage,src);
+        carriage.localPosition=src.localPosition;
+        carriage.localRotation=src.localRotation;
+        carriage.localScale=src.localScale;
+        data.FindProperty("_handle").objectReferenceValue=x;
+        data.FindProperty("_counterweight").objectReferenceValue=carriage;
+        string key=data.FindProperty("_stationArrivalFlag").stringValue;
+        if (!string.IsNullOrEmpty(key))
+        {
+            var sensor=node(x.parent,"ArrivalSensor");
+            var box=sensor.GetComponent<BoxCollider>();
+            if (!box) box=sensor.gameObject.AddComponent<BoxCollider>();
+            box.isTrigger=true;
+            box.center=Vector3.up;
+            box.size=new Vector3(4.6f,2,4.6f);
+            var body=sensor.GetComponent<Rigidbody>();
+            if (!body) body=sensor.gameObject.AddComponent<Rigidbody>();
+            body.useGravity=false;
+            body.isKinematic=true;
+            var detector=sensor.GetComponent(controller.GetType());
+            if (!detector) detector=sensor.gameObject.AddComponent(controller.GetType());
+            var sensorData=new SerializedObject(detector);
+            sensorData.FindProperty("_stationArrivalFlag").stringValue=key;
+            sensorData.ApplyModifiedPropertiesWithoutUndo();
+        }
+        lifts++;
+    }
+    else if (kind=="DungeonWaterLevelInteractable")
+    {
+        var surface=(Transform)data.FindProperty("_waterSurface").objectReferenceValue;
+        var tank=x.parent.Find(surface.name.Replace("WaterSurface","WaterTank"));
+        var gauge=node(x.parent,"WaterGaugeFace_"+tank.name);
+        decorate(gauge,source.Find("WaterGaugeFace"));
+        gauge.localPosition=tank.localPosition;
+        gauge.localScale=tank.localScale;
+        gauge.localRotation=tank.localRotation;
+        var column=node(x.parent,"Reservoir_"+tank.name);
+        column.localPosition=tank.localPosition+Vector3.up*.30f;
+        column.localScale=new Vector3(1,surface.localPosition.y-column.localPosition.y-.10f,1);
+        var shell=node(column,"WaterColumn");
+        var shellSource=source.Find("WaterColumn");
+        decorate(shell,shellSource);
+        shell.localScale=shellSource.localScale;
+        shell.localRotation=shellSource.localRotation;
+        shell.GetComponent<MeshRenderer>().sharedMaterials=new[]{bodyWater,water};
+        data.FindProperty("_waterColumn").objectReferenceValue=column;
+        var wheel=x.GetComponent<MeshRenderer>();
+        var liquid=surface.GetComponent<MeshRenderer>();
+        wheel.sharedMaterial=brass;
+        liquid.sharedMaterial=water;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(wheel);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(liquid);
+        tanks++;
+    }
+    else seals++;
+    data.ApplyModifiedProperties();
+    PrefabUtility.RecordPrefabInstancePropertyModifications(controller);
+}
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return new{lifts,tanks,seals};

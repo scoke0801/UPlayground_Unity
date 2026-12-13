@@ -1,0 +1,47 @@
+// 봉인 해제 전에는 상층 바닥을 닫고 계단 전체를 비활성화한다.
+// 연결기를 다시 실행했다면 이 구성을 마지막에 갱신한다.
+var t=GameObject.Find("WB_LabyrinthTower_Cloudspire").transform;
+var sc=t.gameObject.scene;
+if(Application.isPlaying||sc.isDirty||sc.name!="RiverBasin4km")return "깨끗한 편집 씬 필요";
+var kit=t.Find("CloudspireFootway");
+var gateType=AssetDatabase.LoadAssetAtPath<MonoScript>(AssetDatabase.GUIDToAssetPath("38e57902bd0c4f84a88774aea89d0263")).GetClass();
+var old=t.Find("CloudspireShutters");
+Undo.IncrementCurrentGroup();
+var group=Undo.GetCurrentGroup();
+try{
+if(old)Undo.DestroyObjectImmediate(old.gameObject);
+var root=new GameObject("CloudspireShutters").transform;
+root.SetParent(t,false);Undo.RegisterCreatedObjectUndo(root.gameObject,"상행 봉인 연동");
+foreach(int f in new[]{1,16,32,48,64,65,66}){
+ var origin=f==1?kit.Find("FirstFlight"):t.Find("CloudspireAscent_"+(f>=64?5:1+f/16)+"/Flight_"+f);
+ var seal=(f>=65?t.Find("CloudspireUpperWorks"):t).Find("Seal_"+f.ToString("00")).GetComponent("DungeonSealInteractable");
+ var end=t.InverseTransformPoint(origin.TransformPoint(.4f,0,.23f));
+ var d=Vector3.ProjectOnPlane(end-origin.localPosition,Vector3.up).normalized;
+ var obj=new GameObject("Shutter_"+f);obj.transform.SetParent(root,false);
+ var lid=UnityEngine.Object.Instantiate(kit.Find("GateTurn").gameObject,obj.transform).transform;
+ lid.name="ClosedDeck";
+ lid.localPosition=end-6*d-Vector3.up*.02f;
+ lid.localScale=(f==1?new Vector3(4.92f,12.02f,1.6f):new Vector3(12.02f,4.92f,1.6f))*100;
+ var rim=f==1?kit.Find("ChamberRail_02_Back_Cap"):origin.parent.Find("Flight_"+f+"_Rim_Back_Cap");
+ var gate=obj.AddComponent(gateType);
+ var so=new SerializedObject(gate);
+ so.FindProperty("_legacyFlag").stringValue=new SerializedObject(seal).FindProperty("_bypassFlag").stringValue;
+ var seals=so.FindProperty("_seals");seals.arraySize=1;seals.GetArrayElementAtIndex(0).objectReferenceValue=seal;
+ var lights=so.FindProperty("_litMarkers");lights.arraySize=1;lights.GetArrayElementAtIndex(0).objectReferenceValue=rim.gameObject;
+ so.FindProperty("_barrier").objectReferenceValue=lid.gameObject;
+ so.FindProperty("_treasure").objectReferenceValue=origin.gameObject;
+ so.ApplyModifiedPropertiesWithoutUndo();
+ // 옥상 기존 이동 표면에서 계단 입구와 난간만 비운다.
+ if(f==66){
+  var obstacle=obj.AddComponent<UnityEngine.AI.NavMeshObstacle>();
+  obj.transform.localPosition=end-6*d;
+  lid.localPosition=Vector3.down*.02f;
+  obstacle.shape=UnityEngine.AI.NavMeshObstacleShape.Box;
+  obstacle.size=new Vector3(12.75f,3.5f,5.7f);obstacle.center=Vector3.zero;
+  obstacle.carving=true;obstacle.carveOnlyStationary=true;
+ }
+}
+Undo.CollapseUndoOperations(group);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(sc);
+return root.childCount;
+}catch(System.Exception ex){Undo.RevertAllDownToGroup(group);return ex.ToString();}

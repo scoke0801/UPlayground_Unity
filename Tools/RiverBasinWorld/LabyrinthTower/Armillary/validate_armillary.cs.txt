@@ -1,0 +1,22 @@
+var t=GameObject.Find("WB_LabyrinthTower_Cloudspire").transform;var root=t.Find("CloudspireArmillaries");if(!root)return "missing";var problems=new System.Collections.Generic.List<string>();int n=0;
+foreach(var a in t.GetComponentsInChildren<UPlayGround.Gameplay.World.DungeonSealInteractable>(true)){
+ var so=new SerializedObject(a);
+ if(!so.FindProperty("_armillary").boolValue)continue;
+ var old=(GameObject)so.FindProperty("_sealedVisual").objectReferenceValue;
+ var view=so.FindProperty("_orrery").objectReferenceValue as Component;
+ if(view==null||old.GetComponent<Renderer>().enabled||!a.GetComponent<Collider>()){problems.Add(a.name);continue;}
+ var dial=view.transform.Find("Zodiac");
+ foreach(var name in new[]{"Outer","Middle","Inner","Core"}){
+  if(Vector3.Distance(dial.Find(name).position,a.transform.position+Vector3.up*2.06f)>.001f)problems.Add(a.name+" "+name);
+ }
+ if(Vector3.Distance(dial.Find("Base").position,a.transform.position)>.001f)problems.Add("base");
+ n++;
+}
+int arches=0;foreach(Transform g in root){if(!g.name.StartsWith("Portal_"))continue;
+ var seal=t.GetComponentsInChildren<UPlayGround.Gameplay.World.DungeonSealInteractable>(true).Single(a=>"Portal_"+a.name==g.name);
+ var gate=(GameObject)new SerializedObject(seal).FindProperty("_closedGate").objectReferenceValue;
+ var box=gate.GetComponentInChildren<BoxCollider>(true);
+ if(Vector3.ProjectOnPlane(g.position-box.transform.TransformPoint(box.center),Vector3.up).magnitude>.001f)problems.Add(g.name);
+ arches++;
+}
+return "장치 "+n+" 문 "+arches+" 신규 충돌 "+root.GetComponentsInChildren<Collider>(true).Length+" 누락 "+string.Join(",",problems.Take(10))+" dirty="+t.gameObject.scene.isDirty+" "+Undo.GetCurrentGroupName();

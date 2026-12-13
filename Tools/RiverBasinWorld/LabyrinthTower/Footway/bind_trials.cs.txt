@@ -1,0 +1,301 @@
+// 기존 도보 경로에 시련만 다시 배치한다. 기단·상층 연결과 봉인 설치 후 실행한다.
+var t=GameObject.Find("WB_LabyrinthTower_Cloudspire").transform;
+var sc=t.gameObject.scene;
+if(Application.isPlaying || sc.name!="RiverBasin4km" || (sc.isDirty && Undo.GetCurrentGroupName()!="등반 시련")) return "씬 상태 확인 필요";
+string dir=System.IO.Path.GetDirectoryName(AssetDatabase.GetAssetPath(t.Find("Chamber_01").GetComponent<MeshFilter>().sharedMesh)).Replace('\\','/');
+if(dir.EndsWith("/FootwayCuts"))dir=dir.Substring(0,dir.LastIndexOf('/'));
+var kit=t.Find("CloudspireFootway");
+var mats=t.Find("Chamber_01").GetComponent<Renderer>().sharedMaterials.ToDictionary(m=>m.name);
+var cuts=dir+"/FootwayCuts";
+var leap=AssetDatabase.LoadAssetAtPath<GameObject>(dir+"/StarRelics/Leap.prefab");
+var sight=AssetDatabase.LoadAssetAtPath<GameObject>(dir+"/StarRelics/Sight.prefab");
+if(!leap||!sight)return "import_star_relics.cs.txt로 두 별 장치를 먼저 만든다.";
+if(!AssetDatabase.IsValidFolder(cuts))AssetDatabase.CreateFolder(dir,"FootwayCuts");
+Undo.IncrementCurrentGroup();
+int group=Undo.GetCurrentGroup();
+try{
+string partName="CloudspireTrials";
+var old=t.Find(partName);
+if(old)Undo.DestroyObjectImmediate(old.gameObject);
+var root=new GameObject(partName).transform;
+Undo.RegisterCreatedObjectUndo(root.gameObject,"등반 시련");
+root.SetParent(t,false);
+System.Func<string,Vector3,Transform> Make=(name,pos)=>{
+ var a=new GameObject(name).transform;a.SetParent(root,false);a.localPosition=pos;return a;
+};
+// FBX는 원본 보관용이다. 씬에서는 저장소에 포함되는 메시를 직접 참조한다.
+var parts=new System.Collections.Generic.Dictionary<string,Mesh>();
+foreach(string node in new[]{"FlatRun","FlatWalk","StairRun","StairWalk","UnitDeck"}){
+ var path=cuts+"/"+node+".asset";
+ var mesh=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+ if(!mesh)throw new System.Exception(path);
+ parts.Add(node,mesh);
+}
+System.Action<Transform,string,bool> Part=(a,name,draw)=>{
+ var src=kit.Find(name=="UnitDeck"?"GateTurn":name=="FlatRun"?"Aqueduct":"GalleryFlight_1");
+ var f=a.gameObject.AddComponent<MeshFilter>();
+ f.sharedMesh=parts[name];
+ if(draw)a.gameObject.AddComponent<MeshRenderer>().sharedMaterials=src.GetComponent<Renderer>().sharedMaterials.Select(m=>mats[m.name]).ToArray();
+};
+System.Func<string,Vector3,float,float,float,string,Transform> Block=(name,top,w,d,height,material)=>{
+ var a=Make(name,top);
+ Part(a,"UnitDeck",true);a.GetComponent<Renderer>().sharedMaterial=mats[material];
+ a.localRotation=kit.Find("GateTurn").localRotation;a.localScale=new Vector3(w,d,height/.45f)*100;
+ var box=a.gameObject.AddComponent<BoxCollider>();box.center=new Vector3(0,0,-.00225f);box.size=new Vector3(.01f,.01f,.0045f);
+ return a;
+};
+
+// 음수는 기단 내부 수로 번호다.
+int[] cross={-1,-7,2,10,19,26,35,41,50,58};
+int[] weigh={-4,7,17,27,39,54};
+int[] lamps={-9,13,23,33,46,61};
+int[] fights={4,9,15,20,25,30,36,43,49,56,63};
+var chest=t.GetComponentsInChildren<Transform>(true).Single(x=>x.name=="Shelf_8");
+int[] rewards={-7,2,10,17,27,39,50,58};
+int[] sentries={13,23,26,35,41,54};
+var feedback=AssetDatabase.LoadAssetAtPath<UPlayGround.Gameplay.World.DungeonMechanismFeedbackSO>("Assets/10.Datas/Environment/CloudspireMechanism.asset");
+foreach(int f in cross.Concat(weigh).Concat(lamps).Concat(fights)){
+ int kind=cross.Contains(f)?0:weigh.Contains(f)?1:lamps.Contains(f)?2:3;
+ string id=f<0?"Canal"+(-f):"Floor"+f.ToString("00");
+ string key="RiverBasin.Cloudspire."+id;
+ int next=f<0?1:f<16?16:f<32?32:f<48?48:64;
+ string legacy="RiverBasin.Cloudspire.Floor"+next.ToString("00");
+ var flight=f<0?(f>=-4?kit:t.Find("CloudspireAscent_0")).Find("GalleryFlight_"+(-f)):t.Find("CloudspireAscent_"+(1+f/16)+"/Flight_"+f);
+ var p=t.InverseTransformPoint(flight.position);
+ var q=t.InverseTransformPoint(flight.TransformPoint(.4f,0,.23f));
+ var up=Vector3.up;
+ var d=Vector3.ProjectOnPlane(q-p,up).normalized;
+ var side=Vector3.Cross(d,up);
+ var slope=(q-p)/Vector3.ProjectOnPlane(q-p,up).magnitude;
+ var area=Make(id,p);
+ bool bonus=rewards.Contains(f), patrol=sentries.Contains(f);
+ if(bonus||patrol){
+  if(f>0){
+   var prevSeal=t.GetComponentsInChildren<UPlayGround.Gameplay.World.DungeonSealInteractable>(true).Single(x=>x.ClearedFlag==key+".Cleared");
+   var original=new SerializedObject(prevSeal);
+   var request=original.FindProperty("_requiredFlag");
+   if(request.stringValue==key+".Trial"){request.stringValue="";original.ApplyModifiedProperties();}
+  }
+  if(bonus){
+   var box=UnityEngine.Object.Instantiate(chest.gameObject,area).transform;
+   box.name="Cache";box.localPosition=f<0?-3*d-side*1.4f:-d*4+side*3;
+   var reward=new SerializedObject(box.GetComponent("DungeonTreasureChest"));
+   reward.FindProperty("_openedFlag").stringValue=key+".Cache.Opened";
+   reward.FindProperty("_rewardClaimedFlag").stringValue=key+".Cache.Claimed";
+   reward.ApplyModifiedPropertiesWithoutUndo();
+   continue;
+  }
+  kind=3;
+ }
+ var room=area.gameObject.AddComponent<BoxCollider>();room.isTrigger=true;
+ room.center=kind==0?(q-p)*.5f:kind==3?new Vector3(-p.x,8,-p.z):up;
+ room.size=kind==0?new Vector3(12,32,12)+new Vector3(Mathf.Abs(d.x)*40,0,Mathf.Abs(d.z)*40):kind==3?new Vector3(60,20,60):new Vector3(19,6,19);
+ var so=new SerializedObject(area.gameObject.AddComponent<UPlayGround.Gameplay.World.DungeonAscentTrial>());
+ System.Action<string,UnityEngine.Object[]> refs=(field,items)=>{var prop=so.FindProperty(field);prop.arraySize=items.Length;for(int k=0;k<items.Length;k++)prop.GetArrayElementAtIndex(k).objectReferenceValue=items[k];};
+ System.Action<string,string[]> strings=(field,items)=>{var prop=so.FindProperty(field);prop.arraySize=items.Length;for(int k=0;k<items.Length;k++)prop.GetArrayElementAtIndex(k).stringValue=items[k];};
+ so.FindProperty("_room").objectReferenceValue=room;
+ int rule=f==7?4:f==19?5:f==33?6:f==46?7:f==61?8:kind;
+ so.FindProperty("_kind").enumValueIndex=rule;
+ so.FindProperty("_feedback").objectReferenceValue=feedback;
+ if(f==33){room.center=new Vector3(-p.x,8,-p.z);room.size=new Vector3(60,20,60);}
+ so.FindProperty("_solved").stringValue=key+".Trial";
+ if(f>0&&!patrol){
+  var seal=t.GetComponentsInChildren<UPlayGround.Gameplay.World.DungeonSealInteractable>(true).Single(x=>x.ClearedFlag==key+".Cleared");
+  var source=new SerializedObject(seal);
+  var required=source.FindProperty("_requiredFlag");
+  if(required.stringValue!=""&&required.stringValue!=key+".Trial")throw new System.Exception("기존 조건 충돌 "+key);
+  required.stringValue=key+".Trial";source.ApplyModifiedProperties();
+ }
+ strings("_legacy",new[]{key+".Cleared",legacy+".Arrived",legacy+".Cleared"});
+ var bars=new System.Collections.Generic.List<GameObject>();
+ var pads=new System.Collections.Generic.List<Transform>();
+ var lights=new System.Collections.Generic.List<GameObject>();
+ System.Func<string,Vector3,float,float,float,string,Quaternion,Transform> stone=(name,pos,w,l,h,mat,rot)=>{
+  var b=Block(name,pos,w,l,h,mat);b.localRotation=rot*b.localRotation;b.SetParent(area,true);return b;
+ };
+ var yaw=Quaternion.LookRotation(d);
+ var pitch=Quaternion.LookRotation(slope);
+ int[] weights={1,2,4};
+ int target=3;
+ int[] values=kind==0?new[]{0,1,0}:kind==1?weights:new[]{3,7,6};
+ if(f==7)values=new[]{2,0,1};
+ var nums=so.FindProperty("_values");nums.arraySize=3;for(int i=0;i<3;i++)nums.GetArrayElementAtIndex(i).intValue=values[i];
+ so.FindProperty("_initial").intValue=f==-9?2:0;
+ so.FindProperty("_target").intValue=target;
+ string title=kind==0?"물길의 징검돌":kind==1?"돌저울":kind==2?"서로 얽힌 등불":f==30?"뿌리의 주인":"망루의 파수꾼";
+ string hint=kind==0?"금빛 돌을 따라 오르자.":kind==1?"눈금의 합을 "+target+"에 맞추자. 다시 밟으면 빠진다.":kind==2?"옆 등불도 함께 바뀐다. 세 등을 모두 켜자.":f==30?"드라이어드를 쓰러뜨려라.":"파수꾼을 모두 쓰러뜨려라.";
+ if(f==7){title="돌의 메아리";hint="돌이 밝아지는 순서를 기억했다가 따라 밟자.";}
+ if(f==19){title="물살과 경주";hint="첫 빛을 밟고 불이 꺼지기 전에 맨 위의 돌까지 달리자.";}
+ if(f==33){title="폭풍의 눈";hint="화살을 견디며 가운데 돌 위를 지켜라. 두 궁수를 먼저 쓰러뜨려도 된다.";}
+ if(f==46){title="하늘에 닿는 발";hint="발판 위에서 날개 달린 수정을 향해 뛰어오르자.";}
+ if(f==61){title="별을 보는 자리";hint="발판에 서서 관측 고리 안의 별을 화면 한가운데에 맞추자.";}
+ if(patrol){title="순찰대";hint="길이 열려 있다. 싸우거나 돌파하자.";}
+ so.FindProperty("_title").stringValue=title;so.FindProperty("_hint").stringValue=hint;
+ for(int j=0;j<(patrol?0:kind==0&&f!=19?3:1);j++){
+  float run=f==19?26:6+j*10;
+  var gate=stone("Grille_"+j,p+slope*(kind==0?run+3:3)+up*3.1f,4.88f,.65f,3.55f,"DarkBasalt",yaw);
+  var cap=stone("Lintel",gate.localPosition+area.localPosition+up*.13f,4.9f,.72f,.18f,"CastBronze",yaw);
+  cap.SetParent(gate,true);
+  bars.Add(gate.gameObject);
+ }
+ for(int i=0;i<(kind==0?6:kind==3?0:3);i++){
+  var rot=kind==0?pitch:yaw;
+  var pos=kind==0?p+slope*(6+10*(i/2))+side*(i%2==0?-1.12f:1.12f):p-d*3+side*((i-1)*3.25f);
+  if(f==-4||f==-9)pos=new Vector3(f==-4?16:-30,p.y+.035f,f==-4?47.5f:54)+side*((i-1)*3.25f);
+  if(f==19){
+   if(i!=0&&i!=5)continue;
+   pos=p+slope*(i==0?6:26);
+  }
+  if(f==33||f==46||f==61){
+   if(i!=1)continue;
+  }
+  var pad=Make("Step_"+i,pos);pad.localRotation=rot;pad.localScale=new Vector3(1,1,1.18f);pad.SetParent(area,true);if(f==19)pad.localScale=new Vector3(2.25f,1,1.18f);pads.Add(pad);
+  var tile=stone("Slate_"+i,pos+up*.065f,2,2.36f,.13f,"HonedLimestone",rot);
+  UnityEngine.Object.DestroyImmediate(tile.GetComponent<BoxCollider>());
+  var lamp=stone("Inlay_"+i,pos+up*.09f,1.8f,2.1f,.035f,"CastBronze",rot);
+  UnityEngine.Object.DestroyImmediate(lamp.GetComponent<BoxCollider>());
+  lights.Add(lamp.gameObject);
+  var eye=Make("Glow",pos+up*.72f);eye.SetParent(lamp,true);var glow=eye.gameObject.AddComponent<Light>();glow.type=LightType.Point;glow.range=2.5f;glow.color=new Color(1,.58f,.12f);glow.intensity=4;
+  lamp.gameObject.SetActive(kind==0?i==values[0]:kind==2&&(so.FindProperty("_initial").intValue&(1<<i))!=0);
+  if(f==-4)for(int k=0;k<weights[i];k++){
+   var line=stone("Notch",pos+up*.105f+side*((k-(weights[i]-1)*.5f)*.35f),.16f,1.1f,.05f,"DarkBasalt",rot);
+   UnityEngine.Object.DestroyImmediate(line.GetComponent<BoxCollider>());
+  }
+ }
+ if(f==46||f==61){
+  var marker=pads[0].position+up*(f==46?2.4f:6f)+(f==61?t.TransformDirection(side)*7:Vector3.zero);
+  var star=((GameObject)PrefabUtility.InstantiatePrefab(f==46?leap:sight,area)).transform;
+  star.name="NorthStar";
+  star.position=marker;
+  star.rotation=f==46?t.rotation*Quaternion.Euler(0,22.5f,0):Quaternion.LookRotation(pads[0].position+up*1.55f-marker,up);
+  PrefabUtility.RecordPrefabInstancePropertyModifications(star.gameObject);
+  PrefabUtility.RecordPrefabInstancePropertyModifications(star);
+  so.FindProperty("_star").objectReferenceValue=star;
+ }
+ refs("_pads",pads.ToArray());refs("_lights",lights.ToArray());refs("_bars",bars.ToArray());
+
+ if(kind==3||f==33){
+  var team=Make("Watch",p);team.SetParent(area,true);
+  so.FindProperty("_encounters").objectReferenceValue=team.gameObject;
+  string[] ids=f==33?new[]{"Skeleton_Bow","Skeleton_Bow"}:patrol?new[]{f%2==0?"Skeleton_Sword":"Skeleton_Bow"}:f==30?new[]{"Boss_Dryad"}:f==4?new[]{"Skeleton_Sword"}:f==15||f==43?new[]{"Skeleton_Bow","Skeleton_Bow"}:f==25||f==56||f==63?new[]{"Skeleton_Sword","Skeleton_Sword","Skeleton_Bow"}:new[]{"Skeleton_Bow","Skeleton_Sword"};
+  var keys=ids.Select((a,i)=>key+".Guard"+i+".Defeated").ToArray();
+  strings("_kills",keys);
+  var plane=Make("Walk",new Vector3(0,p.y-.1f,0));plane.SetParent(team,true);
+  // 아래층 출구와 오르는 계단의 낮은 부분을 걸을 수 없는 영역으로 남긴다.
+  var prev=t.Find("CloudspireAscent_"+(1+(f-1)/16)+"/Flight_"+(f-1)+(f==54?"_B":""));
+  Vector3 end=t.InverseTransformPoint(prev.TransformPoint(.4f,0,.23f));
+  Vector3 along=Vector3.ProjectOnPlane(end-t.InverseTransformPoint(prev.position),up).normalized;
+  var tiles=new System.Collections.Generic.List<Rect>{new Rect(-24,-24,48,48)};
+  System.Action<Vector3,Vector3,float> omit=(center,axis,length)=>{
+   float w=Mathf.Abs(axis.x)>.5f?length:5.9f;
+   float h=Mathf.Abs(axis.z)>.5f?length:5.9f;
+   var cut=new Rect(center.x-w/2,center.z-h/2,w,h);
+   foreach(var tile in tiles.ToArray()){
+    if(!tile.Overlaps(cut))continue;
+    tiles.Remove(tile);
+    float l=Mathf.Max(tile.xMin,cut.xMin),r=Mathf.Min(tile.xMax,cut.xMax);
+    float b=Mathf.Max(tile.yMin,cut.yMin),a=Mathf.Min(tile.yMax,cut.yMax);
+    if(l>tile.xMin)tiles.Add(Rect.MinMaxRect(tile.xMin,tile.yMin,l,tile.yMax));
+    if(r<tile.xMax)tiles.Add(Rect.MinMaxRect(r,tile.yMin,tile.xMax,tile.yMax));
+    if(b>tile.yMin)tiles.Add(Rect.MinMaxRect(l,tile.yMin,r,b));
+    if(a<tile.yMax)tiles.Add(Rect.MinMaxRect(l,a,r,tile.yMax));
+   }
+  };
+  omit(end-along*6,along,12.8f);omit(p+d*4,d,8.6f);
+  var nav=new SerializedObject(plane.gameObject.AddComponent<UPlayGround.Gameplay.Encounter.DungeonNavigation>());
+  var floors=nav.FindProperty("_floors");floors.arraySize=tiles.Count;
+  for(int k=0;k<tiles.Count;k++){
+   var tile=tiles[k];
+   var floor=plane.gameObject.AddComponent<BoxCollider>();floor.isTrigger=true;
+   floor.center=new Vector3(tile.center.x,0,tile.center.y);floor.size=new Vector3(tile.width,.2f,tile.height);
+   floors.GetArrayElementAtIndex(k).objectReferenceValue=floor;
+  }
+  nav.ApplyModifiedPropertiesWithoutUndo();
+  for(int i=0;i<ids.Length;i++){
+   var pos=new Vector3(0,p.y,0)+side*(i==0?0:i==1?5:-5)-d*(i==0?0:3);
+   var start=Make(ids[i],pos);start.SetParent(team,true);start.localRotation=Quaternion.LookRotation(p-pos);
+   var actor=new SerializedObject(start.gameObject.AddComponent<UPlayGround.Gameplay.Encounter.DungeonBossEncounter>());
+   actor.FindProperty("_actorId").stringValue=ids[i];
+   actor.FindProperty("_requiredFlag").stringValue=i==2&&f==56?keys[0]:key+".Trial.Entered";
+   actor.FindProperty("_defeatedFlag").stringValue=keys[i];
+   actor.FindProperty("_arena").objectReferenceValue=room;actor.FindProperty("_bossStart").objectReferenceValue=start;
+   actor.ApplyModifiedPropertiesWithoutUndo();
+  }
+ }
+ so.ApplyModifiedPropertiesWithoutUndo();
+}
+
+// 앞쪽이 탑의 +Z인 수조를 기준으로 유리를 끼운다. 밸브·물기둥의 구동축과 충돌은 유지한다.
+string glassPath=cuts+"/BasinGlass";
+var glassMesh=AssetDatabase.LoadAssetAtPath<Mesh>(glassPath+".asset");
+if(!glassMesh){
+ var raw=System.IO.File.ReadAllText("Tools/RiverBasinWorld/LabyrinthTower/Glass/BasinGlass.json");
+ System.Func<string,string[]> read=label=>{int begin=raw.IndexOf("[",raw.IndexOf("\""+label+"\""))+1;return raw.Substring(begin,raw.IndexOf("]",begin)-begin).Split(',');};
+ System.Func<string,float[]> floats=label=>read(label).Select(x=>float.Parse(x,System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+ var v=floats("vertices");var n=floats("normals");var uv=floats("uv");
+ var ix=Enumerable.Range(0,v.Length/3);
+ glassMesh=new Mesh();glassMesh.name="BasinGlass";
+ glassMesh.vertices=ix.Select(i=>new Vector3(v[3*i],v[3*i+1],v[3*i+2])).ToArray();
+ glassMesh.normals=ix.Select(i=>new Vector3(n[3*i],n[3*i+1],n[3*i+2])).ToArray();
+ glassMesh.uv=ix.Select(i=>new Vector2(uv[2*i],uv[2*i+1])).ToArray();
+ glassMesh.subMeshCount=2;
+ glassMesh.SetTriangles(read("glass").Select(x=>int.Parse(x)).ToArray(),0);
+ glassMesh.SetTriangles(read("trim").Select(x=>int.Parse(x)).ToArray(),1);
+ glassMesh.RecalculateBounds();AssetDatabase.CreateAsset(glassMesh,glassPath+".asset");
+}
+var glassMat=AssetDatabase.LoadAssetAtPath<Material>(glassPath+".mat");
+if(!glassMat){
+ var shader=AssetDatabase.LoadAssetAtPath<Shader>(glassPath+".shader");
+ if(!shader||ShaderUtil.ShaderHasError(shader))throw new System.Exception("유리 셰이더 확인");
+ glassMat=new Material(shader);AssetDatabase.CreateAsset(glassMat,glassPath+".mat");
+}
+var valves=t.GetComponentsInChildren<UPlayGround.Gameplay.World.DungeonWaterLevelInteractable>(true);
+foreach(var b in valves){
+ var data=new SerializedObject(b);
+ var water=(Transform)data.FindProperty("_waterSurface").objectReferenceValue;
+ var tank=water.parent.Find(water.name.Replace("WaterSurface","WaterTank"));
+ var prior=tank.Find("BasinGlass");if(prior)Undo.DestroyObjectImmediate(prior.gameObject);
+ var glass=new GameObject("BasinGlass");
+ Undo.RegisterCreatedObjectUndo(glass,"등반 시련");glass.transform.SetParent(tank,false);
+ glass.transform.localRotation=Quaternion.Euler(90,0,0);glass.transform.localScale=Vector3.one*.01f;
+ glass.AddComponent<MeshFilter>().sharedMesh=glassMesh;
+ var renderer=glass.AddComponent<MeshRenderer>();
+ renderer.sharedMaterials=new[]{glassMat,mats["CastBronze"]};
+ renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+ data.FindProperty("_autoFlow").boolValue=data.FindProperty("_alignedFlag").stringValue!="RiverBasin.Cloudspire.Floor00.Aligned";
+ data.FindProperty("_feedback").objectReferenceValue=feedback;
+ data.ApplyModifiedProperties();
+}
+int spheres=0;
+foreach(var device in t.GetComponentsInChildren<UPlayGround.Gameplay.World.DungeonSealInteractable>(true)){
+ var data=new SerializedObject(device);
+ var dial=data.FindProperty("_sealedVisual").objectReferenceValue as GameObject;
+ if(!dial||!dial.name.StartsWith("Seal_Armillary_"))continue;
+ data.FindProperty("_armillary").boolValue=true;
+ data.FindProperty("_feedback").objectReferenceValue=feedback;
+ data.ApplyModifiedProperties();spheres++;
+}
+// 문이 닫혔을 때는 계단의 렌더러만 보여 주며 위층 덮개와 진입 차단은 유지한다.
+foreach(Transform shutter in t.Find("CloudspireShutters")){
+ var data=new SerializedObject(shutter.GetComponent("DungeonSealGate"));
+ var bound=data.FindProperty("_seals").GetArrayElementAtIndex(0).objectReferenceValue;
+ data.FindProperty("_legacyFlag").stringValue=new SerializedObject(bound).FindProperty("_bypassFlag").stringValue;
+ data.ApplyModifiedProperties();
+ var stair=((GameObject)data.FindProperty("_treasure").objectReferenceValue).transform;
+ var lid=shutter.Find("ClosedDeck");
+ var before=lid.Find("LockedFlight");if(before)Undo.DestroyObjectImmediate(before.gameObject);
+ var shown=new GameObject("LockedFlight");
+ Undo.RegisterCreatedObjectUndo(shown,"등반 시련");
+ shown.transform.SetParent(stair.parent,false);shown.transform.localPosition=stair.localPosition;
+ shown.transform.localRotation=stair.localRotation;shown.transform.localScale=stair.localScale;
+ shown.AddComponent<MeshFilter>().sharedMesh=stair.GetComponent<MeshFilter>().sharedMesh;
+ shown.AddComponent<MeshRenderer>().sharedMaterials=stair.GetComponent<MeshRenderer>().sharedMaterials;
+ shown.transform.SetParent(lid,true);
+}
+if(valves.Length!=12||spheres!=66||!feedback)throw new System.Exception("연결 수 불일치 "+valves.Length+" / "+spheres);
+Undo.SetCurrentGroupName("등반 시련");
+Physics.SyncTransforms();
+Undo.CollapseUndoOperations(group);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(sc);
+return "구성 "+root.childCount;
+}catch(System.Exception ex){Undo.RevertAllDownToGroup(group);return ex.ToString();}

@@ -111,7 +111,7 @@ Transform:
   m_GameObject: {fileID: 5672951466182361587}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1743, z: 0}
+  m_LocalPosition: {x: 0, y: 1791, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -165,7 +165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Gameplay.Encounter.DungeonBossEncounter
   _actorId: Boss_ForestWarden
-  _requiredFlag: RiverBasin.Cloudspire.Floor64.Cleared
+  _requiredFlag: RiverBasin.Cloudspire.Floor66.Cleared
   _defeatedFlag: RiverBasin.Cloudspire.SummitBoss.Defeated
   _bossStart: {fileID: 1832654676882925472}
   _arena: {fileID: 5752119605893396738}

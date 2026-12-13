@@ -1,0 +1,94 @@
+// 에디터에서 도보 시련의 도달성·반복·차단과 전투 발밑을 검사한다.
+var t=GameObject.Find("WB_LabyrinthTower_Cloudspire").transform;
+var root=t.Find("CloudspireTrials");
+var failures=new System.Collections.Generic.List<string>();
+var schedule=new System.Collections.Generic.Dictionary<int,int>();
+int pads=0,bars=0,actors=0,solved=0,relics=0;
+Physics.SyncTransforms();
+foreach(Transform a in root){
+ int f=a.name.StartsWith("Canal")?-int.Parse(a.name.Substring(5)):int.Parse(a.name.Substring(5));
+ var trial=a.GetComponent<UPlayGround.Gameplay.World.DungeonAscentTrial>();
+ if(!trial){if(!a.Find("Cache"))failures.Add(a.name+" 비어 있음");schedule.Add(f,9);continue;}
+ var s=new SerializedObject(trial);
+ int kind=s.FindProperty("_kind").enumValueIndex;
+ schedule.Add(f,kind);
+ var nodes=s.FindProperty("_pads");
+ if(kind==7||kind==8){
+  var star=(Transform)s.FindProperty("_star").objectReferenceValue;
+  var pad=nodes.arraySize==1?(Transform)nodes.GetArrayElementAtIndex(0).objectReferenceValue:null;
+  var label=kind==7?"Leap":"Sight";
+  if(!star||!pad||star.parent!=a||a.Cast<Transform>().Count(x=>x.name=="NorthStar")!=1||
+     !PrefabUtility.IsPartOfPrefabInstance(star)||!PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(star).EndsWith("/StarRelics/"+label+".prefab")){
+   failures.Add(a.name+" 별 장치 연결");
+  }else{
+   var filter=star.GetComponent<MeshFilter>();var renderer=star.GetComponent<MeshRenderer>();
+   if(!filter||!filter.sharedMesh||filter.sharedMesh.name!=label||filter.sharedMesh.subMeshCount!=4||
+      !renderer||!renderer.enabled||renderer.sharedMaterials.Length!=4||renderer.sharedMaterials.Any(m=>!m||!m.shader||ShaderUtil.ShaderHasError(m.shader)||!m.IsKeywordEnabled("_EMISSION"))||
+      !renderer.sharedMaterials[0].GetTexture("_BaseMap")||!star.GetComponent<Light>()||!star.gameObject.activeSelf||
+      star.GetComponentsInChildren<Collider>(true).Length!=0||star.lossyScale!=Vector3.one)
+    failures.Add(a.name+" 별 장치 형상");
+   var delta=t.InverseTransformVector(star.position-pad.position);
+   if(Vector3.Distance(delta,kind==7?new Vector3(0,2.4f,0):new Vector3(0,6,-7))>.002f||
+      (kind==8&&Vector3.Dot(star.forward,(pad.position+Vector3.up*1.55f-star.position).normalized)<.999f))
+    failures.Add(a.name+" 별 장치 중심 또는 방향");
+   relics++;
+  }
+ }
+ for(int i=0;i<nodes.arraySize;i++){
+  var node=(Transform)nodes.GetArrayElementAtIndex(i).objectReferenceValue;
+  var pos=node.position;
+  if(!Physics.Raycast(pos+Vector3.up*.32f,Vector3.down,.56f,~0,QueryTriggerInteraction.Ignore))failures.Add(a.name+" 지지 "+i);
+  foreach(var hit in Physics.OverlapCapsule(pos+Vector3.up*.54f,pos+Vector3.up*1.63f,.32f,~0,QueryTriggerInteraction.Ignore))
+   failures.Add(a.name+" 간섭 "+i+" "+hit.name);
+  pads++;
+ }
+ var gates=s.FindProperty("_bars");
+ for(int i=0;i<gates.arraySize;i++){
+  var gate=(GameObject)gates.GetArrayElementAtIndex(i).objectReferenceValue;
+  if(!gate.activeSelf||!gate.GetComponent<BoxCollider>().enabled)failures.Add(a.name+" 차단 "+i);
+  bars++;
+ }
+ if(kind==1||kind==2){
+  int n=0;
+  for(int mask=0;mask<8;mask++){
+   int state=s.FindProperty("_initial").intValue;
+   int sum=0;
+   for(int i=0;i<3;i++)if((mask&(1<<i))!=0){
+    int v=s.FindProperty("_values").GetArrayElementAtIndex(i).intValue;
+    if(kind==1)sum+=v;else state^=v;
+   }
+   if(kind==1?sum==s.FindProperty("_target").intValue:state==7)n++;
+  }
+  if(n!=1)failures.Add(a.name+" 해 "+n);else solved++;
+ }
+ foreach(var enemy in a.GetComponentsInChildren<UPlayGround.Gameplay.Encounter.DungeonBossEncounter>(true)){
+  actors++;
+  var pos=enemy.transform.position;
+  if(!Physics.Raycast(pos+Vector3.up*.4f,Vector3.down,.6f,~0,QueryTriggerInteraction.Ignore))failures.Add(a.name+" 공중");
+  if(!a.GetComponentsInChildren<BoxCollider>(true).Any(b=>b.name=="Walk"&&b.ClosestPoint(pos+Vector3.down*.1f)==pos+Vector3.down*.1f))failures.Add(a.name+" 전장 밖 "+enemy.name);
+ }
+}
+foreach(int rule in new[]{0,1,2,4,5,6,7,8})
+ if(schedule.Values.Count(x=>x==rule)!=1)failures.Add("시련 중복 또는 누락 "+rule);
+var valves=t.GetComponentsInChildren<UPlayGround.Gameplay.World.DungeonWaterLevelInteractable>(true);
+if(valves.Count(x=>!new SerializedObject(x).FindProperty("_autoFlow").boolValue)!=1)failures.Add("수동 수조 수");
+if(t.GetComponentsInChildren<Transform>(true).Count(x=>x.name=="BasinGlass")!=valves.Length)failures.Add("수조 유리 수");
+foreach(Transform sh in t.Find("CloudspireShutters")){
+ var config=new SerializedObject(sh.GetComponent("DungeonSealGate"));
+ var flight=((GameObject)config.FindProperty("_treasure").objectReferenceValue).transform;
+ var closed=sh.Find("ClosedDeck/LockedFlight");
+ var se=(Component)config.FindProperty("_seals").GetArrayElementAtIndex(0).objectReferenceValue;
+ var gate=((GameObject)new SerializedObject(se).FindProperty("_closedGate").objectReferenceValue).transform;
+ var box=gate.GetComponentInChildren<BoxCollider>(true);
+ if(Vector3.ProjectOnPlane(box.transform.TransformPoint(box.center)-flight.position,Vector3.up).magnitude>.001f||
+ Vector3.Distance(closed.TransformPoint(.4f,.02f,.23f),flight.TransformPoint(.4f,.02f,.23f))>.001f)
+ failures.Add(sh.name+" 계단 불일치");
+}
+int chain=0,max=0;
+for(int f=-9;f<=66;f++){
+ if(f==0)continue;
+ if(schedule.ContainsKey(f)||new[]{1,5,16,21,32,37,48,53,64,65,66}.Contains(f))chain=0;
+ else max=Mathf.Max(max,++chain);
+ if(chain>2)failures.Add("연속 이동 "+f);
+}
+return schedule.Count+"곳, 발판 "+pads+", 문 "+bars+", 전투원 "+actors+", 유일해 "+solved+", 별 장치 "+relics+", 표식 사이 최장 이동 "+max+" / "+string.Join(",",failures);

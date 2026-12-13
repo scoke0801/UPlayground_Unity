@@ -53,7 +53,7 @@ namespace UPlayGround.Data.Combat
 
         public static string ResolveDefaultFactionId(ActorType actorType)
         {
-            if ((actorType & ActorType.Player) != 0)
+            if ((actorType & (ActorType.Player | ActorType.Companion)) != 0)
                 return PlayerPartyId;
             if ((actorType & ActorType.Monster) != 0)
                 return WorldHostileId;
@@ -62,7 +62,7 @@ namespace UPlayGround.Data.Combat
 
         public static CombatCreditOwner ResolveDefaultCreditOwner(ActorType actorType)
         {
-            if ((actorType & ActorType.Player) != 0)
+            if ((actorType & (ActorType.Player | ActorType.Companion)) != 0)
                 return CombatCreditOwner.PlayerParty;
             if ((actorType & ActorType.Monster) != 0)
                 return CombatCreditOwner.World;

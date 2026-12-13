@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-6133729269492123464
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07614bbbe4792a749a42c3b93bd58a0b, type: 3}
+  m_Name: Return
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CompanionActionNode
+  _guid: bb9b18a6a28147d79ab895af7f422391
+  _displayName: 
+  _comment: 
+  _editorPosition: {x: 510, y: 300}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  action: 1
+--- !u!114 &-2344727215675153952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
+  m_Name: "\uB3D9\uB8CC \uD310\uB2E8"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
+  _guid: 3fe48e35e0324cd3bb07e405076be069
+  _displayName: 
+  _comment: 
+  _editorPosition: {x: 640, y: 40}
+  _children:
+  - {fileID: -195532409825809381}
+  - {fileID: 1085702985353361976}
+  - {fileID: -6133729269492123464}
+  - {fileID: 3891351321409185711}
+  - {fileID: 6926145458283212721}
+  - {fileID: 5590847787323782293}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &-195532409825809381
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07614bbbe4792a749a42c3b93bd58a0b, type: 3}
+  m_Name: Hold
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CompanionActionNode
+  _guid: e9faf1189d204a7f8eb24d9335b8b467
+  _displayName: 
+  _comment: 
+  _editorPosition: {x: 0, y: 300}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  action: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6858ddb2b90e09d40b76d3b2abb6809d, type: 3}
+  m_Name: BT_Companion
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BehaviorTreeAsset
+  _rootNode: {fileID: -2344727215675153952}
+  _nodes:
+  - {fileID: -2344727215675153952}
+  - {fileID: -195532409825809381}
+  - {fileID: 1085702985353361976}
+  - {fileID: -6133729269492123464}
+  - {fileID: 3891351321409185711}
+  - {fileID: 6926145458283212721}
+  - {fileID: 5590847787323782293}
+  _blackboard:
+    _entries: []
+  _editorGroups: []
+--- !u!114 &1085702985353361976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07614bbbe4792a749a42c3b93bd58a0b, type: 3}
+  m_Name: Rescue
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CompanionActionNode
+  _guid: bfc1567ac7ba4ef7ae467b139912e089
+  _displayName: 
+  _comment: 
+  _editorPosition: {x: 255, y: 300}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  action: 3
+--- !u!114 &3891351321409185711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07614bbbe4792a749a42c3b93bd58a0b, type: 3}
+  m_Name: Dodge
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CompanionActionNode
+  _guid: eef02bab6a3c4dc184c01ffbf9d3c931
+  _displayName: 
+  _comment: 
+  _editorPosition: {x: 765, y: 300}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  action: 2
+--- !u!114 &5590847787323782293
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07614bbbe4792a749a42c3b93bd58a0b, type: 3}
+  m_Name: Follow
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CompanionActionNode
+  _guid: 8cdbf5011d164d6387cd2d0deaf2296d
+  _displayName: 
+  _comment: 
+  _editorPosition: {x: 1275, y: 300}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  action: 5
+--- !u!114 &6926145458283212721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07614bbbe4792a749a42c3b93bd58a0b, type: 3}
+  m_Name: Attack
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CompanionActionNode
+  _guid: b6ec69e4cc8048fdbd2a9bdd7d1e4512
+  _displayName: 
+  _comment: 
+  _editorPosition: {x: 1020, y: 300}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  action: 4

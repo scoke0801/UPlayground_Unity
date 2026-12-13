@@ -24,9 +24,116 @@ namespace UPlayGround.Data.Party
         [Header("Player Actor")]
         [Tooltip("씬에 PlayerActor가 없을 때 월드 배치 Bake 데이터에서 찾아 스폰할 ActorDatabase actorId.")]
         public string playerActorId = "Player";
+        public PlayerExecutionPolicySO executionPolicy;
+        public CompanionSettings companions = new();
+
+        [System.Serializable]
+        public sealed class CompanionSettings
+        {
+            [Min(0)] public float breakResponseRange;
+            [Min(0)] public float breakResponseSeconds;
+            [Range(0, 180)] public float breakFlankAngle;
+            public ScriptableObject behaviorTree;
+            [Min(0)] public float radius;
+            [Min(0)] public float reach;
+            [Range(0, 90)] public float approachAngle;
+            [Min(0)] public float rest;
+            [Min(0)] public float linkDelay;
+            [Min(0)] public int comboLength;
+            [Min(0)] public float damageShare;
+            [Min(0)] public float dodgeChance;
+            [Min(0)] public float warning;
+            [Min(0)] public float dodgeDistance;
+            [Min(0)] public float blend;
+            [Min(0)] public float spreadPenalty;
+            [Min(0)] public float focusBonus;
+            [Range(0, 1)] public float threatScale;
+            [Min(0)] public float exchangeRange;
+            [Min(0)] public float recoverSeconds;
+            [Min(0)] public float holdSeconds;
+            [Min(0)] public float rescueSeconds;
+            [Min(0)] public float groupSeconds;
+            [Min(0)] public float rescueRange;
+            [Min(0)] public float crisisSeconds;
+            [Min(0)] public float extraDrain;
+            [Min(0)] public float reviveFraction;
+            [Min(0)] public int medicine;
+            [Min(0)] public float enemyHealthPerMember;
+            [Min(0)] public float clothDistance;
+            [Min(0)] public float stuckSeconds;
+            [Min(0.1f)] public float bodyRadius;
+            [Min(0)] public float meleeSpacing;
+            [Min(0)] public float indoorClearance;
+
+            public float RecoveryRate(int helpers, bool held)
+            {
+                float seconds = helpers >= 2 ? groupSeconds : helpers == 1 ? rescueSeconds
+                    : held ? holdSeconds : recoverSeconds;
+                return 1f / Mathf.Max(0.01f, seconds);
+            }
+
+            public float CrisisRate(int down) => down <= 0 ? 0 :
+                (1 + (down - 1) * extraDrain) / Mathf.Max(0.01f, crisisSeconds);
+            [Min(0)] public float spacing;
+            [Min(0)] public float runSpeed;
+            [Min(0)] public float stopDistance;
+            [Min(0)] public float resumeDistance;
+            [Min(0)] public float courseDistance;
+            [Min(0)] public float followDelay;
+            [Header("동행과 주변 관찰")]
+            public Vector2 departureRange;
+            public Vector2 strideRange;
+            public Vector2 pauseRange;
+            public Vector2 gazeSeconds;
+            [Min(0)] public float pauseConfirmation;
+            [Min(0)] public float extraStride;
+            [Range(0, 60)] public float coastAngle;
+            [Min(0)] public float shoulderRoom;
+            [Min(0)] public float curiosityDistance;
+            [Min(0)] public float interestRadius;
+            [Min(0)] public float gazeSpeed;
+            [Range(0, 80)] public float gazeAngle;
+            public LayerMask interests;
+            [Min(0)] public float brakeDistance;
+            [Min(0)] public float walkSpeed;
+            [Min(0)] public float acceleration;
+            [Min(0)] public float followBlend;
+
+            /// <summary>짧은 발걸음은 무시하되, 교대 등으로 멀어진 경우에는 바로 합류한다.</summary>
+            public bool ShouldDepart(float gap, float displacement, float threshold, float elapsed)
+            {
+                return gap >= exchangeRange || (gap > threshold && displacement > resumeDistance
+                    && elapsed >= followDelay);
+            }
+
+            /// <summary>감속에 필요한 거리와 남아 있는 걸음을 합쳐 멈출 곳을 정한다.</summary>
+            public float CoastDistance(float speed, float commitment)
+            {
+                float braking = speed * speed / (2 * Mathf.Max(acceleration, 0.01f));
+                return braking + extraStride * Mathf.Clamp01(commitment)
+                    * Mathf.Clamp01(speed / Mathf.Max(walkSpeed, 0.01f));
+            }
+
+            /// <summary>남은 보폭이 짧아질수록 목표 속도를 낮춘다.</summary>
+            public float CoastSpeed(float remaining, float entrySpeed)
+            {
+                float safeSpeed = Mathf.Sqrt(2 * Mathf.Max(0, remaining) * acceleration);
+                return Mathf.Min(Mathf.Min(entrySpeed, safeSpeed), ApproachSpeed(remaining + stopDistance));
+            }
+
+            public float ApproachSpeed(float distance)
+            {
+                float remaining = Mathf.Max(0, distance - stopDistance);
+                if (remaining <= 0) return 0;
+                return Mathf.Lerp(walkSpeed, runSpeed, Mathf.InverseLerp(0, brakeDistance, remaining));
+            }
+            [Min(0)] public float regroupDistance;
+            [Min(0)] public float turnSpeed;
+            public LayerMask ground;
+        }
 
         [Header("Battle Order")]
-        [Tooltip("출전(BattleOrder) 슬롯 상한. 신규 합류 시 이 수보다 적게 차있으면 자동 편입된다.")]
+        [Tooltip("조작 캐릭터를 포함한 출전 인원 상한. 신규 합류 시 이 수보다 적게 차있으면 자동 편입된다.")]
         [Min(1)]
         public int maxBattleSize = 4;
 

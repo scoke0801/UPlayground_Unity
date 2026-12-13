@@ -1,0 +1,325 @@
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+using UPlayGround.Data.Party;
+
+namespace UPlayGround.Ability.Tests
+{
+    public sealed class CompanionMovementTests
+    {
+        private static PartyConfigSO.CompanionSettings Rules => AssetDatabase.LoadAssetAtPath<PartyConfigSO>(
+            "Assets/10.Datas/Party/PartyConfig.asset").companions;
+
+        [Test]
+        public void 촬영_카메라는_플레이_카메라가_몸에_들어가도_동료를_표시한다()
+        {
+            var root = new GameObject("동료 가시성 검사");
+            try
+            {
+                var body = root.AddComponent<CapsuleCollider>();
+                body.height = 1.8f;
+                body.radius = Rules.bodyRadius;
+                var part = root.AddComponent<MeshRenderer>();
+                var hidden = new GameObject("숨김 유지");
+                hidden.transform.SetParent(root.transform);
+                var inactivePart = hidden.AddComponent<MeshRenderer>();
+                inactivePart.forceRenderingOff = true;
+                var visibility = root.AddComponent<CompanionCameraVisibility>();
+                var near = new GameObject("플레이 카메라");
+                near.transform.SetParent(root.transform);
+                var play = near.AddComponent<Camera>();
+                play.enabled = false;
+                var far = new GameObject("촬영 카메라");
+                far.transform.SetParent(root.transform);
+                far.transform.position = Vector3.back * 10;
+                var film = far.AddComponent<Camera>();
+                film.enabled = false;
+                const System.Reflection.BindingFlags flags =
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+                var type = typeof(CompanionCameraVisibility);
+                type.GetMethod("Bind", flags).Invoke(visibility, new object[] { body });
+                void RenderEvent(string name, Camera camera) =>
+                    type.GetMethod(name, flags).Invoke(visibility,
+                        new object[] { default(UnityEngine.Rendering.ScriptableRenderContext), camera });
+
+                RenderEvent("BeginView", play);
+                Assert.IsTrue(part.forceRenderingOff);
+                RenderEvent("BeginView", film);
+                Assert.IsFalse(part.forceRenderingOff);
+                Assert.IsTrue(inactivePart.forceRenderingOff);
+                RenderEvent("EndView", film);
+                Assert.IsTrue(part.forceRenderingOff);
+                RenderEvent("EndView", play);
+                Assert.IsFalse(part.forceRenderingOff);
+                RenderEvent("BeginView", play);
+                // EditMode에서는 비활성화 콜백이 자동 호출되지 않을 수 있다.
+                type.GetMethod("OnDisable", flags).Invoke(visibility, null);
+                Assert.IsFalse(part.forceRenderingOff);
+                Assert.IsTrue(inactivePart.forceRenderingOff);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [TestCase(24)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 같은_속도에서도_걸을_여유에_따라_남은_보폭과_정지_시점이_달라진다(int fps)
+        {
+            var rules = Rules;
+            float arrival = 0;
+            for (int i = 0; i < 3; i++)
+            {
+                float speed = rules.runSpeed;
+                float left = rules.CoastDistance(speed, i * 0.5f);
+                int frames = 0;
+                while (left > 0 && frames < fps * 3)
+                {
+                    float target = rules.CoastSpeed(left, rules.runSpeed);
+                    Assert.LessOrEqual(target, speed + 0.001f);
+                    speed = Mathf.MoveTowards(speed, target, rules.acceleration / fps);
+                    left -= speed / fps;
+                    frames++;
+                }
+                Assert.LessOrEqual(left, 0);
+                float seconds = (float)frames / fps;
+                if (i > 0) Assert.Greater(seconds - arrival, 0.15f);
+                arrival = seconds;
+            }
+            Assert.AreEqual(0, rules.CoastDistance(0, 1));
+        }
+
+        [Test]
+        public void 일행이_멈출_때_도착점은_한_번만_계산한다()
+        {
+            var rules = Rules;
+            var trail = new CompanionTrail();
+            var origin = Vector3.zero;
+            trail.Sample(origin, Vector3.forward, 0.1f, rules);
+            for (int i = 0; i < 2; i++)
+            {
+                origin += Vector3.forward * 2;
+                trail.Sample(origin, Vector3.forward, 0.1f, rules);
+                int events = 0;
+                for (int tick = 0; tick < 90; tick++)
+                {
+                    trail.Sample(origin, Vector3.right, 1f / 30, rules);
+                    if (trail.JustPaused) events++;
+                }
+                Assert.AreEqual(1, events);
+            }
+        }
+
+        [Test]
+        public void 제자리_회전과_짧은_발걸음은_새로운_경로가_아니다()
+        {
+            var trail = new CompanionTrail();
+            var rules = Rules;
+            var start = new Vector3(2317, 36, 966);
+            trail.Sample(start, Vector3.forward, 0.1f, rules);
+            int first = trail.Revision;
+            trail.Sample(start, Vector3.left, 0.1f, rules);
+            trail.Sample(start + Vector3.right * 0.3f, Vector3.right, 0.1f, rules);
+            Assert.AreEqual(first, trail.Revision);
+            Assert.AreEqual(Vector3.forward, trail.Forward);
+            trail.Sample(start + Vector3.right * 3, Vector3.right, 0.1f, rules);
+            Assert.AreEqual(first + 1, trail.Revision);
+            Assert.AreEqual(Vector3.right, trail.Forward);
+            trail.Sample(start + Vector3.right * 3, Vector3.back, 1, rules);
+            Assert.AreEqual(1, trail.StillTime);
+            Assert.AreEqual(Vector3.right, trail.Forward);
+        }
+
+        [Test]
+        public void 합류는_자리_오차가_아니라_실제_이동과_개인별_거리로_결정한다()
+        {
+            var rules = Rules;
+            float gap = (rules.departureRange.x + rules.departureRange.y) / 2;
+            Assert.IsFalse(rules.ShouldDepart(gap, 0, rules.departureRange.x, 10));
+            Assert.IsFalse(rules.ShouldDepart(gap, 0.5f, rules.departureRange.x, 10));
+            Assert.IsTrue(rules.ShouldDepart(gap, 3, rules.departureRange.x, 10));
+            Assert.IsFalse(rules.ShouldDepart(gap, 3, rules.departureRange.y, 10));
+            Assert.IsTrue(rules.ShouldDepart(rules.exchangeRange, 0, rules.departureRange.y, 0));
+        }
+
+        [Test]
+        public void 플레이어와_적_사이를_비우고_측면과_뒤는_공격할_수_있다()
+        {
+            var enemy = Vector3.forward * 3;
+            float width = Rules.meleeSpacing;
+            Assert.IsTrue(CompanionSteering.InApproach(Vector3.zero, enemy, Vector3.forward * 2, width));
+            Assert.IsFalse(CompanionSteering.InApproach(Vector3.zero, enemy, enemy + Vector3.left * 1.4f, width));
+            Assert.IsFalse(CompanionSteering.InApproach(Vector3.zero, enemy, enemy * 1.5f, width));
+        }
+
+        [Test]
+        public void 직선에서_앞사람이_비운_자리를_지나가되_멈춰_있으면_양보한다()
+        {
+            // 마을 직선에서 리안이 정지할 때 바로 앞의 화린도 계속 걷고 있었다.
+            var origin = new Vector3(2318.746f, 36, 966.338f);
+            var other = new Vector3(2319.311f, 36, 967.528f);
+            var step = new Vector3(-1.52f, 0, 3.22f);
+            float spacing = Rules.meleeSpacing;
+            Assert.IsTrue(CompanionSteering.CanSharePath(origin, step, other,
+                new Vector3(-0.144f, 0, 2.314f), spacing));
+            Assert.IsFalse(CompanionSteering.CanSharePath(origin, step, other, Vector3.zero, spacing));
+        }
+
+        [TestCase(24)]
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 돌아오는_플레이어의_진로에서만_미리_비킨다(int fps)
+        {
+            var rules = Rules;
+            var trail = new CompanionTrail();
+            var player = new Vector3(2317.452f, 36, 981.286f);
+            var actor = new Vector3(2319.375f, 36, 978.589f);
+            var heading = (actor - player).normalized;
+            var side = Vector3.Cross(Vector3.up, heading);
+            var start = actor;
+            float dt = 1f / fps;
+            trail.Sample(player, Vector3.forward, dt, rules);
+            Assert.IsFalse(trail.WillPassThrough(player - actor, rules, out _));
+            float walk = 0;
+            bool yielding = false;
+            for (int i = 0; i < fps; i++)
+            {
+                player += heading * (rules.runSpeed * dt);
+                trail.Sample(player, Vector3.forward, dt, rules);
+                Assert.IsFalse(trail.WillPassThrough(player - start + side * rules.meleeSpacing,
+                    rules, out _));
+                if (!yielding && trail.WillPassThrough(player - actor, rules, out var path))
+                {
+                    Assert.Greater(Vector3.Dot(heading, path), 0.999f);
+                    yielding = true;
+                }
+                if (yielding)
+                {
+                    walk = Mathf.MoveTowards(walk, rules.walkSpeed, rules.acceleration * dt);
+                    actor += side * (walk * dt);
+                }
+                Assert.Greater((player - actor).magnitude, rules.bodyRadius * 2);
+            }
+            Assert.IsTrue(yielding);
+            trail.Sample(player, heading, dt, rules);
+            Assert.IsFalse(trail.WillPassThrough(-heading, rules, out _));
+        }
+
+        [Test]
+        public void 뒷사람이_출발점_바로_뒤에서_멈춰도_앞사람이_제동하지_않는다()
+        {
+            var front = new Vector3(2319.326f, 36, 967.277f);
+            var behind = new Vector3(2318.746f, 36, 966.338f);
+            Assert.IsTrue(CompanionSteering.CanSharePath(front, new Vector3(-0.16f, 0, 2.56f),
+                behind, new Vector3(0.1f, 0, 0.7f), Rules.meleeSpacing));
+        }
+
+        [Test]
+        public void 도중에_교차하거나_앞사람이_먼저_도착하는_자리로는_가지_않는다()
+        {
+            float spacing = Rules.meleeSpacing;
+            Assert.IsFalse(CompanionSteering.CanSharePath(Vector3.zero, Vector3.forward * 4,
+                new Vector3(-2, 0, 2), Vector3.right * 4, spacing));
+            Assert.IsFalse(CompanionSteering.CanSharePath(Vector3.zero, Vector3.forward * 4,
+                new Vector3(3, 0, 1), Vector3.left * 3, spacing));
+        }
+
+        [Test]
+        public void 동료가_이미_선_자리라면_마지막_보폭을_옆으로_틀지_않고_마친다()
+        {
+            var origin = new Vector3(2307.943f, 36, 980.331f);
+            var other = new Vector3(2307.530f, 36, 981.369f);
+            Vector3 step = (other - origin).normalized * 0.12f;
+            Assert.IsFalse(CompanionSteering.CanFinishStride(origin, step, other, Rules.meleeSpacing));
+            Assert.IsTrue(CompanionSteering.CanFinishStride(origin, -step, other, Rules.meleeSpacing));
+        }
+
+        [TestCase(24)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 공격_도중_플레이어가_파고든_경우_옆으로_비키고_멈춘다(int fps)
+        {
+            var rules = Rules;
+            Vector3 actor = new Vector3(2316.557f, 36, 974.346f);
+            Vector3 player = new Vector3(2316.23f, 36, 974.461f);
+            float clearance = rules.shoulderRoom;
+            for (int i = 0; i < fps; ++i)
+            {
+                var shift = CompanionSteering.GiveWay(actor, player, Vector3.forward, clearance);
+                actor += Vector3.ClampMagnitude(shift, rules.walkSpeed / fps);
+            }
+            Assert.That(Vector3.Distance(actor, player), Is.EqualTo(clearance).Within(0.001f));
+            Assert.Less(CompanionSteering.GiveWay(actor, player, Vector3.forward, clearance).magnitude, 0.001f);
+        }
+
+        [TestCase(24)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 전투_접근은_아군을_통과하지_않고_뒤로_빠질_수_있다(int fps)
+        {
+            var rules = AssetDatabase.LoadAssetAtPath<PartyConfigSO>(
+                "Assets/10.Datas/Party/PartyConfig.asset").companions;
+            var point = Vector3.back * 3;
+            var goal = Vector3.forward * 3;
+            for (int i = 0; i < fps * 2; i++)
+            {
+                var step = Vector3.ClampMagnitude(goal - point, rules.runSpeed / fps);
+                point += CompanionSteering.Avoid(point, step, Vector3.zero, rules.meleeSpacing);
+                Assert.GreaterOrEqual(point.magnitude, rules.meleeSpacing - 0.001f);
+            }
+            Assert.Less((point - goal).magnitude, rules.stopDistance);
+            Assert.AreEqual(Vector3.back, CompanionSteering.Avoid(Vector3.zero, Vector3.back,
+                Vector3.forward * 0.1f, rules.meleeSpacing));
+        }
+
+        [TestCase(24, 0)]
+        [TestCase(30, 1)]
+        [TestCase(60, 2)]
+        [TestCase(120, 3)]
+        public void 울타리를_돌아_정지한_뒤_재출발하지_않는다(int fps, int rank)
+        {
+            var rules = AssetDatabase.LoadAssetAtPath<PartyConfigSO>(
+                "Assets/10.Datas/Party/PartyConfig.asset").companions;
+            var root = new GameObject("동행 물리 검사");
+            try
+            {
+                var center = new Vector3(2300, 8000, 987);
+                var floor = root.AddComponent<BoxCollider>();
+                floor.center = center - Vector3.up;
+                floor.size = new Vector3(20, 2, 20);
+                var wall = root.AddComponent<BoxCollider>();
+                wall.center = center + Vector3.up;
+                wall.size = new Vector3(4, 2, 0.25f);
+                Physics.SyncTransforms();
+                var steering = new CompanionSteering();
+                Vector3 point = center - Vector3.forward * 3;
+                Vector3 goal = center + Vector3.forward * 3;
+                bool slid = false;
+                for (int i = 0; i < fps * 4; i++)
+                {
+                    var direction = goal - point;
+                    float remaining = direction.magnitude - rules.stopDistance;
+                    float step = Mathf.Min(remaining, rules.ApproachSpeed(direction.magnitude) / fps);
+                    Assert.IsTrue(steering.TryStep(point, direction, step, rank, true, rules, out var next));
+                    Assert.GreaterOrEqual(Vector3.Distance(wall.ClosestPoint(next + Vector3.up),
+                        next + Vector3.up), rules.bodyRadius - 0.002f);
+                    slid |= steering.Sliding;
+                    point = next;
+                    if (!steering.Sliding && step >= remaining) break;
+                }
+                Assert.IsTrue(slid);
+                Assert.That(Vector3.Distance(goal, point), Is.EqualTo(rules.stopDistance).Within(0.002f));
+                Assert.IsFalse(rules.ShouldDepart(Vector3.Distance(goal + Vector3.forward, point), 1, rules.departureRange.x, 2));
+                Assert.IsFalse(steering.TryStep(center + Vector3.right * 10, Vector3.right,
+                    0.2f, rank, true, rules, out _));
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+    }
+}

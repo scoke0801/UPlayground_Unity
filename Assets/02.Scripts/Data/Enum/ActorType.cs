@@ -11,6 +11,7 @@
         Combat    = 1 << 4,  // 16 — 전투 가능 여부
         Talkable  = 1 << 5,  // 32 — 대화 가능 여부
         Pet       = 1 << 6,
+        Companion = 1 << 7,
     }
 
     public enum MonsterActorGrade

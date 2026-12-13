@@ -13,6 +13,72 @@ MonoBehaviour:
   m_Name: PartyConfig
   m_EditorClassIdentifier: 
   playerActorId: Player_Main
+  executionPolicy: {fileID: 11400000, guid: 3264b93da0b13ad4aa0460dfa3974446, type: 2}
+  companions:
+    breakResponseRange: 5
+    breakResponseSeconds: 1.1
+    breakFlankAngle: 68
+    behaviorTree: {fileID: 11400000, guid: dce219b3bdd63ee458ea7327dfe3034f, type: 2}
+    radius: 15
+    reach: 1.9
+    approachAngle: 65
+    rest: 1.2
+    linkDelay: 0.12
+    comboLength: 3
+    damageShare: 0.45
+    dodgeChance: 0.6
+    warning: 0.45
+    dodgeDistance: 3
+    blend: 0.12
+    spreadPenalty: 8
+    focusBonus: 5
+    threatScale: 0.2
+    exchangeRange: 8
+    recoverSeconds: 12
+    holdSeconds: 6
+    rescueSeconds: 4
+    groupSeconds: 2.5
+    rescueRange: 2
+    crisisSeconds: 25
+    extraDrain: 0.5
+    reviveFraction: 0.3
+    medicine: 1
+    enemyHealthPerMember: 0.05
+    clothDistance: 10
+    stuckSeconds: 2.5
+    bodyRadius: 0.32
+    meleeSpacing: 1.05
+    indoorClearance: 2.8
+    spacing: 3
+    runSpeed: 6.5
+    stopDistance: 0.5
+    resumeDistance: 1.9
+    courseDistance: 1.45
+    followDelay: 0.12
+    departureRange: {x: 4.1, y: 6.4}
+    strideRange: {x: 2.6, y: 5.3}
+    pauseRange: {x: 1.6, y: 4.5}
+    gazeSeconds: {x: 1.4, y: 3.3}
+    pauseConfirmation: 0.12
+    extraStride: 2.85
+    coastAngle: 34
+    shoulderRoom: 0.8
+    curiosityDistance: 2.8
+    interestRadius: 8
+    gazeSpeed: 115
+    gazeAngle: 56
+    interests:
+      serializedVersion: 2
+      m_Bits: 4608
+    brakeDistance: 2.2
+    walkSpeed: 2.1
+    acceleration: 16
+    followBlend: 0.22
+    regroupDistance: 25
+    turnSpeed: 540
+    ground:
+      serializedVersion: 2
+      m_Bits: 9
   maxBattleSize: 4
   swapCooldown: 1
   concertoChargePerAttackHit: 6
@@ -53,7 +119,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   residualAttackMaxCount: 1
-  residualAttackReturnToSameCharacterRunner: 1
+  residualAttackReturnToSameCharacterRunner: 0
   residualAttackReturnPositionMaxAge: 2.4
   residualAttackFeedbackMinInterval: 0.08
   residualAttackHitStopDuration: 0.04
@@ -89,6 +155,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a91cfe56566a4f1f86a45b86d11699d1, type: 2}
   skillPointRule:
     perLevel: 1
+  battleMemberExpRate: 1
+  reserveMemberExpRate: 0.5
   elementalImbueAbilities:
   - element: 1
     ability: {fileID: 11400000, guid: a1111111111141118111111111111111, type: 2}

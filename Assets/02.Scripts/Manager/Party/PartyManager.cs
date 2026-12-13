@@ -78,7 +78,7 @@ namespace UPlayGround.Manager
         [SerializeField] private float _swapCooldown = 0.5f;
         [SerializeField] private float _partySkillGaugeChargePerPlayerHit = 5f;
         
-        // 키 N → BattleOrder N-1번째 캐릭터로 지정 스왑 (CharacterSwap_1 = 0번 슬롯/리더).
+        // 교대 키는 조작 캐릭터를 포함한 편성 순서다.
         private static readonly (string Action, int BattleIndex)[] SwapInputs =
         {
             (PlayerAction.CharacterSwap_1, 0),
@@ -103,8 +103,10 @@ namespace UPlayGround.Manager
         public PlayerActor               ActiveCharacter     => _player;
         public bool                      HasPendingSceneRestore => _pendingPartyLoad != null;
         public CharacterActorType        ActiveCharacterType => _player != null
-            ? _player.GetComponent<PlayerSwapBehaviour>()?.ActiveCharacterType ?? CharacterActorType.None
+            ? _playerSwap != null ? _playerSwap.ActiveCharacterType : _player.CharacterType
             : CharacterActorType.None;
+        public float EnemyHealthScale => 1f + Mathf.Max(0, _battleOrder.Count - 1)
+            * (_config?.companions?.enemyHealthPerMember ?? 0f);
         public CharacterActorType        StoryProtagonistType =>
             _storyProtagonistType != CharacterActorType.None
                 ? _storyProtagonistType
@@ -156,6 +158,7 @@ namespace UPlayGround.Manager
         public float                     ResidualAttackHitStopTimeScale => _config != null ? Mathf.Clamp(_config.residualAttackHitStopTimeScale, 0.01f, 1f) : 0.2f;
         public bool                      ResidualAttackShowCharacterOnDamageFloater => _config != null && _config.residualAttackShowCharacterOnDamageFloater;
         public bool                      PreserveComboStatePerCharacter => _config == null || _config.preserveComboStatePerCharacter;
+        public UPlayGround.Data.Combat.PlayerExecutionPolicySO ExecutionPolicy => _config?.executionPolicy;
         public float                     ComboStateMaxCarryTime => _config != null ? Mathf.Max(0f, _config.comboStateMaxCarryTime) : 1.8f;
 
         public PartyMemberDataSO PartyMemberDataSO => _config?.partyMemberData;
@@ -216,6 +219,8 @@ namespace UPlayGround.Manager
 
         public void Init()
         {
+            UPlayGround.Components.MonsterBreakSignals.Exposed -= OnPartyBreak;
+            UPlayGround.Components.MonsterBreakSignals.Exposed += OnPartyBreak;
             RegisterSwapInputs();
             _skillProgression.OnSkillProgressChanged += HandleSkillProgressChanged;
             SaveManager.Instance.RegisterSaveable(this);
@@ -253,6 +258,8 @@ namespace UPlayGround.Manager
 
         public void Dispose()
         {
+            UPlayGround.Components.MonsterBreakSignals.Exposed -= OnPartyBreak;
+            ClearCompanions();
             DisposePlayerCharacterStreaming();
             ClearStoryProtagonistPresentationState();
             SwapResidualAttackRunner.CancelAll();
@@ -279,6 +286,8 @@ namespace UPlayGround.Manager
 
         public void OnUpdate()
         {
+            UpdateCompanions();
+            UpdateRecovery();
             if (!CanSwap()) return;
 
             var buffer = InputManager.Instance?.InputBuffer;
@@ -300,6 +309,7 @@ namespace UPlayGround.Manager
 
         public void OnSceneChanged(string sceneType)
         {
+            ClearCompanions();
             ClearStoryProtagonistPresentationState();
             SwapResidualAttackRunner.CancelAll();
             UnsubscribeCombatEvents();
@@ -319,8 +329,13 @@ namespace UPlayGround.Manager
 
             if (_player.GetHealthForCharacter(targetType) <= 0f)      return false;
 
-            bool isSwapEvade = TryEvaluateSwapEvade(out EnemyAttackThreat swapEvadeThreat);
-            bool isAssist = !isSwapEvade && _player.GetCombat()?.IsPerfectDodgeWindow == true;
+            bool wasDown = !_player.IsAlive();
+            EnemyAttackThreat swapEvadeThreat = default;
+            bool isSwapEvade = !wasDown && TryEvaluateSwapEvade(out swapEvadeThreat);
+            _companions.TryGetValue(targetType, out var incoming);
+            bool exchange = incoming != null && incoming.CanExchange();
+            var outgoing = new Pose(_player.transform.position, _player.transform.rotation);
+            bool isAssist = !wasDown && exchange && !isSwapEvade && _player.GetCombat()?.IsPerfectDodgeWindow == true;
 
             var swap = _player.GetComponent<PlayerSwapBehaviour>();
             if (swap == null) return false;
@@ -335,15 +350,30 @@ namespace UPlayGround.Manager
             _isSwapping = true;
             OnSwapStarted?.Invoke(_player, _player);
 
-            if (!swap.SwapTo(targetType))
+            if (incoming != null) incoming.StoreForSwap();
+            if (!swap.SwapTo(targetType, !wasDown, !wasDown))
             {
                 _isSwapping = false;
                 return false;
             }
 
+            if (exchange)
+            {
+                var into = incoming.transform;
+                var motor = _player.ActorController?.Motor;
+                if (motor != null) motor.SetPositionAndRotation(into.position, into.rotation);
+                else _player.transform.SetPositionAndRotation(into.position, into.rotation);
+            }
+            ReleaseCompanion(targetType);
+            _handoffs[previousType] = outgoing;
             bool isSwapSpecial = false;
             bool isEntryAttack = false;
-            if (isSwapEvade)
+            if (wasDown)
+            {
+                SwapResidualAttackRunner.CancelRunnersForCharacter(targetType);
+                _player.PlayerController.TransitionToState(UPlayGround.State.ActorStateId.Idle);
+            }
+            else if (isSwapEvade)
             {
                 _player.BeginSwapEvadeIFrame(SwapEvadeIFrameDuration);
                 _player.QueueSwapEvade(swapEvadeThreat.Source, SwapEvadeCounterInputWindow);
@@ -526,6 +556,7 @@ namespace UPlayGround.Manager
         public void HealAllParty(bool reviveDowned)
         {
             if (_player == null) return;
+            ResetRecovery();
             foreach (var type in _roster)              // Roster 전체 (출전+대기 보유 전원)
                 _player.HealCharacterToFull(type, reviveDowned);
             OnPartyHealthRefreshed?.Invoke();
@@ -734,41 +765,6 @@ namespace UPlayGround.Manager
             _storyProtagonistPresentationSwap = null;
         }
 
-        /// <summary>
-        /// 활성 캐릭터 사망 연출이 끝난 뒤 살아있는 다음 출전 멤버로 전환한다.
-        /// 전투 전멸이면 false를 반환해 RespawnPopup 표시 흐름으로 넘긴다.
-        /// </summary>
-        public bool TrySwitchToNextAliveAfterActiveDeath()
-        {
-            if (_player == null || _battleOrder.Count < 2) return false;
-
-            int nextIndex = FindNearestAliveBattleIndex(_activeIndex, excludeIndex: _activeIndex);
-            if (nextIndex < 0) return false;
-
-            int previousIndex = _activeIndex;
-            CharacterActorType targetType = _battleOrder[nextIndex];
-
-            _isSwapping = true;
-            OnSwapStarted?.Invoke(_player, _player);
-
-            _activeIndex = nextIndex;
-            bool switched = ApplyActiveSwitchInternal(
-                targetType,
-                recordCooldown: false,
-                preserveAnimation: false,
-                spawnResidualAttack: false);
-
-            if (!switched)
-                _activeIndex = previousIndex;
-
-            _isSwapping = false;
-
-            if (switched)
-                Debug.Log($"[PartyManager] 사망 자동 교체 → {targetType}");
-
-            return switched;
-        }
-
         public bool HasAliveBattleMemberExceptActive()
             => _player != null
                && _battleOrder.Count >= 2
@@ -924,6 +920,7 @@ namespace UPlayGround.Manager
         public void ExportSaveData(GameSaveData saveData)
         {
             if (saveData == null) return;
+            foreach (var ally in _companions.Values) ally.StoreForSwap();
             var party = saveData.party ??= new PartySaveData();
 
             party.roster = new List<string>(_roster.Count);
@@ -995,6 +992,7 @@ namespace UPlayGround.Manager
             _newGameStartingCharacter = CharacterActorType.None;
             _newGameStartingSkillNodeIds = null;
             _hasRuntimePartyComposition = false;
+            ResetRecovery();
             var party = saveData?.party;
             if (party == null) return;
 
@@ -1120,9 +1118,7 @@ namespace UPlayGround.Manager
                 }
             }
 
-            _activeIndex = _battleOrder.Count > 0
-                ? Mathf.Clamp(party.activeIndex, 0, _battleOrder.Count - 1)
-                : 0;
+            _activeIndex = _rosterService.NormalizeLoadedOrder(party.activeIndex, _maxBattleSize);
             _hasRuntimePartyComposition = _roster.Count > 0 && _battleOrder.Count > 0;
             _storyProtagonistType = ResolveLoadedStoryProtagonist(party);
 
@@ -1167,6 +1163,7 @@ namespace UPlayGround.Manager
                         continue;
                     _player.RestoreCharacterAbilitySystem(
                         type, entry.abilitySystem);
+                    if (_player.GetHealthForCharacter(type) <= 0f) Revive(type);
                 }
                 OnPartyHealthRefreshed?.Invoke();
             }
@@ -1266,7 +1263,7 @@ namespace UPlayGround.Manager
                 return false;
 
             var state = currentState?.StateName;
-            if (state == "Death")   return false;
+            if (_player == null || _player.PartyDefeated) return false;
             if (state == "Grabbed") return false;
 
             return true;

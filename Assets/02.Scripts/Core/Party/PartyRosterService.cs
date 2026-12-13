@@ -76,6 +76,23 @@ namespace UPlayGround.Core.Party
             return true;
         }
 
+        // 이전 버전의 출전 상한이 더 컸다면 조작 캐릭터를 마지막 슬롯에 남긴다.
+        // 편성에서 빠진 인원도 보유 명단과 성장 정보는 유지한다.
+        public int NormalizeLoadedOrder(int activeIndex, int maxBattleSize)
+        {
+            if (_battleOrder.Count == 0) return 0;
+            int limit = Math.Max(1, maxBattleSize);
+            activeIndex = Math.Max(0, Math.Min(activeIndex, _battleOrder.Count - 1));
+            if (_battleOrder.Count <= limit) return activeIndex;
+            if (activeIndex >= limit)
+            {
+                _battleOrder[limit - 1] = _battleOrder[activeIndex];
+                activeIndex = limit - 1;
+            }
+            _battleOrder.RemoveRange(limit, _battleOrder.Count - limit);
+            return activeIndex;
+        }
+
         public bool SetBattleOrder(IReadOnlyList<T> requestedOrder, int maxBattleSize)
         {
             if (requestedOrder == null || requestedOrder.Count == 0)

@@ -11,6 +11,26 @@ namespace UPlayGround.Core.Tests
             B,
             C,
             D,
+            E,
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(4)]
+        public void 다섯_명_저장에서도_조작_캐릭터를_포함한_네_명만_출전한다(int active)
+        {
+            var service = new PartyRosterService<Character>();
+            var order = new[] { Character.A, Character.B, Character.C, Character.D, Character.E };
+            foreach (var member in order) service.AddToRoster(member);
+            service.SetBattleOrder(order, 5);
+            int index = service.NormalizeLoadedOrder(active, 4);
+            Assert.That(service.BattleOrder[index], Is.EqualTo(order[active]));
+            Assert.That(service.BattleOrder, Is.EqualTo(new[] { Character.A, Character.B,
+                Character.C, active == 4 ? Character.E : Character.D }));
+            Assert.That(service.Roster, Is.EqualTo(order));
+            Assert.IsFalse(service.AddToBattle(active == 4 ? Character.D : Character.E, 4));
         }
 
         [Test]

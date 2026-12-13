@@ -665,6 +665,7 @@ namespace UPlayGround.Manager
         {
             if (resident == null)
                 return;
+            ReleaseCompanion(type);
             if (resident.ModelData != null)
             {
                 PlayerSwapBehaviour swap = resident.ModelData

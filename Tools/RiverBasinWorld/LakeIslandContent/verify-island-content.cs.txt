@@ -1,0 +1,39 @@
+// 편집 씬에서 저장 대상의 직렬화 참조와 입력·보상 계약을 확인한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=scene.GetRootGameObjects().Single(g=>g.name=="호수 섬 현장 의뢰와 수문");
+var runner=root.GetComponent<UPlayGround.FlowGraph.FlowGraphRunner>();
+if(!runner || !runner.Graph || runner.Graph.graphId!="rb_lake_islands")throw new Exception("호수 섬 러너 참조 오류");
+var issues=new System.Collections.Generic.List<string>();
+var volumes=root.GetComponentsInChildren<UPlayGround.FlowGraph.FlowGraphTriggerVolume>(true);
+var entries=runner.Graph.nodes.OfType<UPlayGround.FlowGraph.OnTriggerVolumeEntryNode>().Select(n=>n.volumeId).OrderBy(x=>x);
+if(!entries.SequenceEqual(volumes.Select(v=>v.VolumeId).OrderBy(x=>x)))issues.Add("그래프 진입점과 씬 입력 불일치");
+foreach(var v in volumes){
+    var so=new SerializedObject(v);
+    if(so.FindProperty("_runner").objectReferenceValue!=runner || !so.FindProperty("_suppressPhysicsRouting").boolValue ||
+        !v.GetComponent<UPlayGround.Gameplay.Interaction.FlowGraphInteractable>() || !v.GetComponent<Collider>().isTrigger)issues.Add(v.VolumeId);
+}
+var markers=root.GetComponentsInChildren<UPlayGround.UI.MinimapMarkerRegistrar>(true).Select(m=>m.LocationId).OrderBy(x=>x);
+if(!markers.SequenceEqual(new[]{"rb_isle_net_gear","rb_isle_net_rack"}))issues.Add("의뢰 마커 불일치");
+var gates=root.GetComponentsInChildren<UPlayGround.Gameplay.Encounter.DungeonPortcullis>(true);
+if(gates.Length!=2)issues.Add("수문 개수");
+foreach(var c in gates){
+    var so=new SerializedObject(c);
+    foreach(var p in new[]{"_bars","_barrier","_obstacle","_chestIndicator","_mimicIndicator"})
+        if(!so.FindProperty(p).objectReferenceValue)issues.Add(c.name+"/"+p);
+}
+var chests=root.GetComponentsInChildren<UPlayGround.Gameplay.Encounter.DungeonTreasureChest>(true);
+var flags=new System.Collections.Generic.HashSet<string>();
+if(chests.Length!=2)issues.Add("상자 개수");
+foreach(var c in chests){
+    var so=new SerializedObject(c);
+    foreach(var k in new[]{"_openedFlag","_rewardClaimedFlag"})if(!flags.Add(so.FindProperty(k).stringValue))issues.Add(c.name+" 플래그 중복");
+    var item=so.FindProperty("_reward.items").GetArrayElementAtIndex(0);
+    bool ridge=so.FindProperty("_openedFlag").stringValue=="rb_isle_ridge_cache_opened";
+    if(item.FindPropertyRelative("itemId").intValue!=(ridge?200002:200001)||item.FindPropertyRelative("count").intValue!=(ridge?1:2))issues.Add(c.name+" 보상 불일치");
+}
+var revealTargets=root.GetComponentsInChildren<UPlayGround.Gameplay.Interaction.NpcLifePresentation>(true)
+    .Select(x=>new SerializedObject(x)).Where(s=>s.FindProperty("_completedFlag").stringValue=="rb_isle_sluice_open")
+    .Select(s=>s.FindProperty("_afterVisuals").GetArrayElementAtIndex(0).objectReferenceValue.name).OrderBy(x=>x);
+if(!revealTargets.SequenceEqual(new[]{"OutletFlow","수문 뒤의 상자"}.OrderBy(x=>x)))issues.Add("방류와 보상 연결 불일치");
+if(issues.Count!=0)throw new Exception(string.Join(", ",issues));
+return "통과: 입력 5, 지도 목표 2, 수문 2, 보상 2, 하류 방류 연결.";

@@ -1,0 +1,36 @@
+// 같은 카메라로 지형과 설치물을 비교한다.
+const string stage = "sculpt";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km") throw new InvalidOperationException("호수 지형을 열어야 합니다.");
+var points=new[]{new Vector3(1112,34,836),new Vector3(1112,33,836),new Vector3(1107.5f,32.3f,824.8f),new Vector3(1111.67f,32.45f,817.7f),new Vector3(1113.27f,31.65f,818.05f),new Vector3(1113.15f,31.57f,818.02f)};
+var offsets=new[]{new Vector3(10,10,30),new Vector3(3,1.4f,17),new Vector3(3.2f,.3f,3.8f),new Vector3(-1.36f,.31f,3.8f),new Vector3(-1.7f,.46f,1.95f),new Vector3(-.35f,.09f,1.18f)};
+var names=new[]{"ridge","entry","passage","chamber","wall","lamp"};
+var cameraObject = new GameObject("호수 섬 검수용 카메라");
+var camera = cameraObject.AddComponent<Camera>();
+var previous = RenderTexture.active;
+var target = RenderTexture.GetTemporary(1000,600,24);
+var photo = new Texture2D(1000,600,TextureFormat.RGB24,false);
+try {
+    camera.enabled = false;
+    camera.scene = scene;
+    camera.fieldOfView = 53;
+    camera.nearClipPlane = .15f;
+    camera.farClipPlane = 1500;
+    camera.targetTexture = target;
+    for (int i=0;i<points.Length;i++){
+        camera.transform.position = points[i]+offsets[i];
+        camera.transform.LookAt(points[i]);
+        camera.Render();
+        RenderTexture.active = target;
+        photo.ReadPixels(new Rect(0,0,target.width,target.height),0,0);
+        photo.Apply();
+        System.IO.File.WriteAllBytes("docs/work-status/evidence/lake-islands/"+stage+"-"+names[i]+".jpg",photo.EncodeToJPG(88));
+    }
+} finally {
+    camera.targetTexture = null;
+    RenderTexture.active = previous;
+    RenderTexture.ReleaseTemporary(target);
+    UnityEngine.Object.DestroyImmediate(photo);
+    UnityEngine.Object.DestroyImmediate(cameraObject);
+}
+return "촬영 "+points.Length;

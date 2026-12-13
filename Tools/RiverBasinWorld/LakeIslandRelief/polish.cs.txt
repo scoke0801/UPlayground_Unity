@@ -1,0 +1,81 @@
+// 첫 촬영에서 확인한 입구 가림, 물속 수목, 급경사 수로 보행 구간을 보정한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=GameObject.Find("호수 섬 조형");
+if(!root || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode || root.transform.Find("수변 석축과 계단"))throw new Exception("저장된 1차 배치가 필요합니다.");
+var grid=Terrain.activeTerrains.ToDictionary(t=>new Vector2Int((int)t.GetPosition().x/512,(int)t.GetPosition().z/512));
+Func<float,float,float> h=(x,z)=>{var t=grid[new Vector2Int((int)x/512,(int)z/512)];return t.GetPosition().y+t.SampleHeight(new Vector3(x,0,z));};
+var land=grid[new Vector2Int(5,1)];
+var data=land.terrainData;var origin=land.GetPosition();
+if(!AssetDatabase.GetAssetPath(data).EndsWith("Terrain_5_1_LakeIslandRelief.asset"))throw new Exception("파생 지형 확인");
+var from=new Vector2(2841,980.4f);var to=new Vector2(2826,993);
+var direction=(to-from).normalized;float length=Vector2.Distance(from,to);
+int x0=2819-(int)origin.x,z0=974-(int)origin.z,w=30,d=26;
+var original=data.GetHeights(x0,z0,w,d);
+var heights=(float[,])original.Clone();
+var assetDir="Assets/WorldBuilder/LakeIslandArt/";
+var models=new Dictionary<string,GameObject>();
+foreach(var name in new[]{"CanalRevetment","CanalSteps","ShoalStones"}) {
+    var model=AssetDatabase.LoadAssetAtPath<GameObject>(assetDir+name+".fbx");
+    if(!model||model.GetComponentsInChildren<Renderer>().Any(r=>r.sharedMaterials.Any(m=>!m.IsKeywordEnabled("_NORMALMAP"))))throw new Exception("석재 임포트 확인 "+name);
+    models.Add(name,model);
+}
+Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
+try{
+    var geo=new GameObject("수변 석축과 계단");Undo.RegisterCreatedObjectUndo(geo,"수변 마감");geo.transform.SetParent(root.transform,false);
+    for(int z=0;z<d;z++)for(int x=0;x<w;x++){
+        var p=new Vector2(x0+x+origin.x,z0+z+origin.z);
+        float along=Vector2.Dot(p-from,direction);
+        float u=Mathf.Clamp01(along/length);
+        float dist=Vector2.Distance(p,Vector2.Lerp(from,to,u));
+        float amount=1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(1.55f,4.0f,dist));
+        float y=Mathf.Lerp(34.41f,40.40f,u)-.21f;
+        heights[z,x]=Mathf.Lerp(heights[z,x],(y-origin.y)/data.size.y,amount);
+    }
+    data.SetHeights(x0,z0,heights);land.Flush();
+    Func<string,Vector3,float,Vector3,GameObject> prop=(name,p,yaw,size)=>{
+        var o=(GameObject)PrefabUtility.InstantiatePrefab(models[name],geo.transform);
+        Undo.RegisterCreatedObjectUndo(o,"수변 마감");
+        o.transform.SetPositionAndRotation(p,Quaternion.Euler(0,yaw,0));o.transform.localScale=size;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(o.transform);return o;
+    };
+    // 디딤판의 높은 쪽을 실제 임포트 축에서 측정한다.
+    var template=models["CanalSteps"];var probe=(GameObject)PrefabUtility.InstantiatePrefab(template);
+    float highSign=1;
+    try{
+        probe.transform.position=Vector3.up*500;
+        var mf=probe.GetComponentInChildren<MeshFilter>();var col=mf.gameObject.AddComponent<MeshCollider>();col.sharedMesh=mf.sharedMesh;Physics.SyncTransforms();
+        RaycastHit plus,minus;
+        if(!col.Raycast(new Ray(new Vector3(0,504,1.5f),Vector3.down),out plus,8)||!col.Raycast(new Ray(new Vector3(0,504,-1.5f),Vector3.down),out minus,8)) throw new Exception("계단 단면 확인 실패");
+        highSign=plus.point.y>minus.point.y?1:-1;
+    }finally{UnityEngine.Object.DestroyImmediate(probe);}
+    float yawSteps=Mathf.Atan2(direction.x,direction.y)*Mathf.Rad2Deg+(highSign<0?180:0);
+    for(int i=0;i<6;i++){
+        var p=Vector2.Lerp(from,to,(i+.5f)/6f);
+        var o=prop("CanalSteps",new Vector3(p.x,34.36f+i*.998f,p.y),yawSteps,new Vector3(1.05f,1.11f,length/(6*4f)));
+        var mf=o.GetComponentInChildren<MeshFilter>();mf.gameObject.AddComponent<MeshCollider>().sharedMesh=mf.sharedMesh;
+    }
+    // 저수조의 유출부와 조작 지점을 열어 둔 석축.
+    for(int i=0;i<7;i++){
+        float a=(42+i*35)*Mathf.Deg2Rad;
+        var p=new Vector2(2813+8.7f*Mathf.Cos(a),999+6.85f*Mathf.Sin(a));
+        float yaw=Mathf.Atan2(-6.85f*Mathf.Cos(a),-8.7f*Mathf.Sin(a))*Mathf.Rad2Deg;
+        var o=prop("CanalRevetment",new Vector3(p.x,41.26f,p.y),yaw,new Vector3(.70f,.99f,1));
+        var mf=o.GetComponentInChildren<MeshFilter>();mf.gameObject.AddComponent<MeshCollider>().sharedMesh=mf.sharedMesh;
+    }
+    var places=new[]{new Vector4(620,2140,61,1.6f),new Vector4(626,2136,27,1.2f),new Vector4(632,2132,128,1.5f),new Vector4(641,2130,63,.8f),new Vector4(647,2129,14,1.1f),new Vector4(665,2135,123,1.4f),new Vector4(671,2138,70,1.8f),new Vector4(677,2145,181,1.2f),new Vector4(1414,793,73,1),new Vector4(1408,793,123,.66f),new Vector4(1418,797,38,.9f),new Vector4(1105,840,12,1.3f),new Vector4(1121,832,63,1.7f)};
+    foreach(var p in places)prop("ShoalStones",new Vector3(p.x,h(p.x,p.y)-.08f,p.y),p.z,Vector3.one*p.w);
+    var hero=root.transform.Find("버드나무 자갈톱/물가 큰 버드나무");
+    Undo.RecordObject(hero,"물가 수관");hero.localScale*=1.4f;PrefabUtility.RecordPrefabInstancePropertyModifications(hero);
+    var shifts=new[]{new Vector4(1107.5f,854.9f,1094,856),new Vector4(1117,845.6f,1134,842),new Vector4(1116.4f,834.4f,1099,829),new Vector4(2819.3f,994.7f,2798,1007),new Vector4(2807.8f,997.9f,2792,1001)};
+    var trees=scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<Transform>(true)).Where(t=>t.name.StartsWith("WillowTree_")||t.name.StartsWith("PF_EastLands_Osmanthus_")).Where(t=>PrefabUtility.GetOutermostPrefabInstanceRoot(t.gameObject)==t.gameObject).ToArray();
+    foreach(var q in shifts){
+        var t=trees.Single(a=>Vector2.Distance(new Vector2(a.position.x,a.position.z),new Vector2(q.x,q.y))<.18f);
+        Undo.RecordObject(t,"수로와 입구 수목");
+        var p=t.position;t.position=new Vector3(q.z,h(q.z,q.w)+p.y-h(p.x,p.z),q.w);PrefabUtility.RecordPrefabInstancePropertyModifications(t);
+    }
+    var gear=root.transform.Find("GearSpot");Undo.RecordObject(gear,"해안 밧줄");gear.position=new Vector3(1411,h(1411,796),796);
+    Physics.SyncTransforms();EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("씬 저장 실패");
+    Undo.CollapseUndoOperations(group);return "석축 7개, 계단 6개, 전석 군집 13곳, 기존 수목 5그루 재배치";
+}catch{data.SetHeights(x0,z0,original);land.Flush();EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);Undo.RevertAllDownToGroup(group);throw;}

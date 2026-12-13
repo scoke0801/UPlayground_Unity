@@ -1,0 +1,40 @@
+{
+  "CaveRidge.fbx": [
+    {
+      "mesh": "CaveRidge.001",
+      "parent": null,
+      "triangles": 13548,
+      "uv": "SurfaceUV",
+      "normals": true,
+      "zero_area": 0
+    }
+  ],
+  "NetRack.fbx": [
+    {
+      "mesh": "NetRack.001",
+      "parent": null,
+      "triangles": 13662,
+      "uv": "SurfaceUV",
+      "normals": true,
+      "zero_area": 0
+    }
+  ],
+  "SluiceWheel.fbx": [
+    {
+      "mesh": "GatePanel.001",
+      "parent": "SluiceWheel.001",
+      "triangles": 196,
+      "uv": "SurfaceUV",
+      "normals": true,
+      "zero_area": 0
+    },
+    {
+      "mesh": "SluiceWheel.001",
+      "parent": null,
+      "triangles": 4048,
+      "uv": "SurfaceUV",
+      "normals": true,
+      "zero_area": 0
+    }
+  ]
+}

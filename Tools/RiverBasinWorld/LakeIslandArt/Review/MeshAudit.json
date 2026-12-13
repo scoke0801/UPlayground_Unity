@@ -1,0 +1,65 @@
+{
+  "NetRack": {
+    "tris": 13662,
+    "size": [
+      4.064248085021973,
+      4.489682197570801,
+      2.566002368927002
+    ],
+    "uv": "SurfaceUV",
+    "zero_area": 0,
+    "materials": [
+      "LakeOak",
+      "LakeFlax",
+      "LakeIron"
+    ]
+  },
+  "CaveRidge": {
+    "tris": 13548,
+    "size": [
+      12.572244644165039,
+      5.433446884155273,
+      6.914000034332275
+    ],
+    "uv": "SurfaceUV",
+    "zero_area": 0,
+    "materials": [
+      "LakeLimestone"
+    ]
+  },
+  "SluiceWheel": {
+    "tris": 4048,
+    "size": [
+      5.298130035400391,
+      2.3446059226989746,
+      3.3677737712860107
+    ],
+    "uv": "SurfaceUV",
+    "zero_area": 0,
+    "materials": [
+      "LakeLimestone",
+      "LakeOak",
+      "LakeIron"
+    ]
+  },
+  "GatePanel": {
+    "tris": 196,
+    "size": [
+      1.4099997282028198,
+      0.29249998927116394,
+      2.428999900817871
+    ],
+    "uv": "SurfaceUV",
+    "zero_area": 0,
+    "materials": [
+      "LakeOak",
+      "LakeIron"
+    ]
+  },
+  "CaveClearance": {
+    "width": 2,
+    "height": 2.2,
+    "rays": 462,
+    "hits": 0
+  }
+}

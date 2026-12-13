@@ -1,0 +1,107 @@
+// 지면을 먼저 조성한 뒤 장식, 원경 수관, 수로 표면을 한 번에 연결한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if(scene.name!="RiverBasin4km" || scene.isDirty || EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("저장된 호수 편집 씬이 필요합니다.");
+const string label="호수 섬 조형";
+const string assets="Assets/WorldBuilder/LakeIslandArt/";
+const string plant="Assets/ExternalAssets/Environment/Idyllic Fantasy Nature/Prefabs/";
+const string folder="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/LakeIslandRelief/";
+if(GameObject.Find(label)) throw new Exception("이미 조형이 있습니다.");
+var grid=Terrain.activeTerrains.ToDictionary(t=>new Vector2Int((int)t.GetPosition().x/512,(int)t.GetPosition().z/512));
+Func<float,float,float> height=(x,z)=>{var t=grid[new Vector2Int((int)x/512,(int)z/512)];return t.GetPosition().y+t.SampleHeight(new Vector3(x,0,z));};
+if(Mathf.Abs(height(2824,990)-40.4f)>.1f)throw new Exception("수로 부지 높이 확인");
+var root=new GameObject(label);
+var newPaths=new List<string>();
+try {
+    Func<string,string,Transform,float,float,float,float,GameObject> place=(path,name,parent,x,z,yaw,scale)=>{
+        var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if(!prefab)throw new Exception("원본 누락 "+path);
+        var go=(GameObject)PrefabUtility.InstantiatePrefab(prefab,parent);
+        go.name=name;
+        go.transform.SetPositionAndRotation(new Vector3(x,height(x,z),z),Quaternion.Euler(0,yaw,0));
+        go.transform.localScale*=scale;
+        PrefabUtility.RecordPrefabInstancePropertyModifications(go.transform);
+        return go;
+    };
+    var cave=place(assets+"CaveRidge.fbx","CaveRidge",root.transform,1112,836,0,1.6f);
+    var rack=place(assets+"NetRack.fbx","NetRack",root.transform,1400,805,0,1);
+    var upper=place(assets+"SluiceWheel.fbx","SluiceUpper",root.transform,2824,990,0,1);
+    var lower=place(assets+"SluiceWheel.fbx","SluiceLower",root.transform,2839,978,0,1);
+    foreach(var go in new[]{cave,upper,lower}) foreach(var mf in go.GetComponentsInChildren<MeshFilter>()){
+        if(mf.name=="GatePanel") continue;
+        var collider=mf.gameObject.AddComponent<MeshCollider>();
+        collider.sharedMesh=mf.sharedMesh;
+    }
+    // 그물코·노까지 충돌을 만들면 어부 작업터의 좁은 길에서 캐릭터가 걸린다.
+    var bounds=rack.AddComponent<BoxCollider>();bounds.center=new Vector3(0,1.15f,.1f);bounds.size=new Vector3(3.5f,2.3f,.38f);
+    var wetland=new GameObject("버드나무 자갈톱").transform;wetland.SetParent(root.transform,false);
+    place(plant+"WillowTree_03_Green.prefab","물가 큰 버드나무",wetland,631,2149,143,1.85f);
+    place(plant+"WillowTree_02_Green.prefab","후미 작은 버드나무",wetland,613,2157,71,.93f);
+    // 갈대는 자갈톱 마루를 열어 두고 얕은 안쪽 수변에만 군집으로 놓는다.
+    var patches=new[]{new Vector2(628,2141),new Vector2(637,2135),new Vector2(662,2136),new Vector2(675,2145),new Vector2(616,2149)};
+    var random=new System.Random(730);
+    int count=0;
+    for(int j=0;j<patches.Length;j++) for(int i=0;i<20;i++){
+        float x=patches[j].x+((float)random.NextDouble()-.5f)*12;
+        float z=patches[j].y+((float)random.NextDouble()-.5f)*6;
+        float y=height(x,z);
+        if(y<133.45f||y>135.95f)continue;
+        var kind="Reeds_0"+(1+(i+j)%3);
+        place(plant+kind+".prefab",kind,wetland,x,z,(float)random.NextDouble()*360,.7f+.7f*(float)random.NextDouble());
+        count++;
+    }
+    if(count<8)throw new Exception("갈대 접지 표본 부족 "+count);
+    Action<string,float,float> anchor=(name,x,z)=>{
+        var go=new GameObject(name);go.transform.SetParent(root.transform,false);
+        go.transform.position=new Vector3(x,height(x,z),z);
+    };
+    anchor("GearSpot",1411,796);
+    anchor("CaveRewardSpot",1112,831);
+    anchor("UpperHandleSpot",2825.4f,992.1f);
+    anchor("LowerHandleSpot",2840.4f,980.1f);
+    anchor("SluiceRewardSpot",2849,979);
+    // 수면 정점을 수로의 실제 단면 안쪽으로 제한해 육지로 번지지 않게 한다.
+    var water=GameObject.Find("RiverBasin 수면").transform.Find("Water_5_1").GetComponent<Renderer>().sharedMaterial;
+    var anchors=new[]{new Vector3(2813,42.05f,999),new Vector3(2819,41.77f,995),new Vector3(2824,40.72f,990),new Vector3(2829,40.47f,986),new Vector3(2831,36.82f,984),new Vector3(2836,34.72f,980),new Vector3(2839,34.72f,978),new Vector3(2845,34.27f,974),new Vector3(2848,29.82f,971),new Vector3(2854,25.92f,967),new Vector3(2861,24.01f,964),new Vector3(2926,24.01f,939.3f)};
+    for(int piece=0;piece<2;piece++){
+        var name=piece==0?"SupplyWater":"OutletFlow";
+        var verts=new List<Vector3>();var indices=new List<int>();var uv=new List<Vector2>();
+        var origin=anchors[piece==0?0:6];
+        Action<Vector3> vertex=p=>{verts.Add(p-origin);uv.Add(new Vector2(p.x-origin.x,p.z-origin.z));};
+        if(piece==0){
+            vertex(anchors[0]);
+            for(int i=0;i<48;i++){
+                float a=-2*Mathf.PI*i/48;
+                vertex(anchors[0]+new Vector3(7.2f*Mathf.Cos(a),0,5.4f*Mathf.Sin(a)));
+                indices.Add(0);indices.Add(i+1);indices.Add(1+(i+1)%48);
+            }
+        }
+        int start=piece==0?0:6,finish=piece==0?6:anchors.Length-1;
+        int prev=-1;
+        for(int j=start;j<finish;j++){
+            var a=anchors[j];var b=anchors[j+1];var axis=(b-a);var side=new Vector3(-axis.z,0,axis.x).normalized;
+            int steps=Mathf.CeilToInt(axis.magnitude);
+            for(int n=j==start?0:1;n<=steps;n++){
+                var c=Vector3.Lerp(a,b,(float)n/steps);
+                float width=1.5f+.15f*Mathf.Sin(c.x*.33f);
+                int idx=verts.Count;
+                vertex(c-side*width);vertex(c+side*width);
+                if(prev>=0)indices.AddRange(new[]{prev,prev+1,idx,idx,prev+1,idx+1});
+                prev=idx;
+            }
+        }
+        var mesh=new Mesh();mesh.name=name;mesh.SetVertices(verts);mesh.SetUVs(0,uv);mesh.SetTriangles(indices,0);mesh.RecalculateNormals();mesh.RecalculateBounds();
+        string path=folder+name+".asset";if(AssetDatabase.LoadMainAssetAtPath(path))throw new Exception("기존 수면 파일 "+path);
+        AssetDatabase.CreateAsset(mesh,path);newPaths.Add(path);
+        var go=new GameObject(name);go.transform.SetParent(root.transform,false);go.transform.position=origin;
+        go.AddComponent<MeshFilter>().sharedMesh=mesh;
+        var renderer=go.AddComponent<MeshRenderer>();renderer.sharedMaterial=water;renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+    }
+    Physics.SyncTransforms();
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("배치 저장 실패");
+    return "갈대 "+count+", 버드나무 2, 암릉·작업터·수문 2, 수면 2 저장";
+} catch {
+    UnityEngine.Object.DestroyImmediate(root);
+    foreach(var path in newPaths)AssetDatabase.DeleteAsset(path);
+    throw;
+}

@@ -1,0 +1,25 @@
+var root=GameObject.Find("호수 섬 조형").transform;var scene=root.gameObject.scene;var chamber=root.Find("CaveChamber");var sb=new System.Text.StringBuilder();
+var points=new[]{new Vector2(0,-11),new Vector2(0,0),new Vector2(.15f,2),new Vector2(1.18f,3.5f),new Vector2(2.97f,5),new Vector2(4.52f,6.6f),new Vector2(4.83f,8.1f),new Vector2(4.13f,9.5f),new Vector2(2.67f,11.1f),new Vector2(1.27f,12.45f),new Vector2(.33f,14.7f)};
+int samples=0;var issues=new HashSet<string>();
+for(int i=1;i<points.Length;i++){var a=points[i-1];var b=points[i];int n=Mathf.CeilToInt(Vector2.Distance(a,b)*4);for(int j=0;j<=n;j++){
+    var p=Vector2.Lerp(a,b,(float)j/n);var g=chamber.position+new Vector3(-p.x,0,-p.y);
+    var t=Terrain.activeTerrains.Single(o=>o.name=="Terrain_2_1");
+    g.y=t.SampleHeight(g)+t.GetPosition().y;
+    foreach(var c in Physics.OverlapCapsule(g+Vector3.up*.50f,g+Vector3.up*1.47f,.37f,~0,QueryTriggerInteraction.Ignore))
+        if(c.gameObject.scene==scene && !(c is TerrainCollider))issues.Add(c.name);
+    samples++;
+}}
+var chest=root.Find("CaveRewardSpot").position;
+var mouth=chamber.position+new Vector3(0,1.6f,5);RaycastHit hit;
+bool blocked=Physics.Linecast(mouth,chest+Vector3.up, out hit,~0,QueryTriggerInteraction.Ignore);
+sb.AppendLine("동굴 높이 1.84m 폭 0.74m 캡슐 "+samples+"점 / 접촉 "+string.Join(",",issues.ToArray())+" / 입구→상자 차폐 "+(blocked?hit.collider.name:"없음"));
+var steps=root.Find("수변 석축과 계단").Cast<Transform>().Where(f=>f.name.StartsWith("CanalSteps")).ToArray();int support=0;float prev=-1,maxJump=0;
+for(int i=0;i<90;i++){var p=Vector3.Lerp(new Vector3(2841,0,980.4f),new Vector3(2826,0,993),(i+.5f)/90);float high=-10;
+foreach(var tr in steps){var col=tr.GetComponentInChildren<MeshCollider>();RaycastHit rh;if(col.Raycast(new Ray(p+Vector3.up*54,Vector3.down),out rh,30))high=Mathf.Max(high,rh.point.y);}
+if(high>0){support++;if(prev>0)maxJump=Mathf.Max(maxJump,Mathf.Abs(prev-high));prev=high;}
+}
+sb.AppendLine("계단 "+support+"/90 중심선 접촉 / 인접 높이차 최대 "+maxJump.ToString("F2")+"m");
+foreach(var r in root.GetComponentsInChildren<MeshRenderer>(true).Where(r=>AssetDatabase.GetAssetPath(r.GetComponent<MeshFilter>()?.sharedMesh).Contains("LakeIslandArt/")).SelectMany(r=>r.sharedMaterials).Distinct()){
+    if(!r||!r.GetTexture("_BumpMap")||!r.IsKeywordEnabled("_NORMALMAP"))throw new Exception("노멀 재질 누락");sb.AppendLine(r.name+" "+r.GetTexture("_BumpMap").name);
+}
+return sb.ToString();

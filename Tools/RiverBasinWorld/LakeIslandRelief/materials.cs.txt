@@ -1,0 +1,61 @@
+// 새 키트에만 URP 재질을 만들고 모델 임포터의 원래 슬롯과 연결한다.
+const string dir = "Assets/WorldBuilder/LakeIslandArt/";
+var shader = Shader.Find("Universal Render Pipeline/Lit");
+if (!shader) throw new InvalidOperationException("URP Lit 누락");
+foreach (var slot in new[]{"LakeLimestone","LakeOak","LakeIron","LakeFlax"}) {
+    var colorPath=dir+slot+"_Albedo.png";
+    var normalPath=dir+slot+"_Normal.png";
+    foreach(var path in new[]{colorPath,normalPath}) AssetDatabase.ImportAsset(path);
+    var ni=(TextureImporter)AssetImporter.GetAtPath(normalPath);
+    if(ni.textureType!=TextureImporterType.NormalMap) {
+        ni.textureType=TextureImporterType.NormalMap;
+        ni.sRGBTexture=false;
+        ni.SaveAndReimport();
+    }
+    var m=AssetDatabase.LoadAssetAtPath<Material>(dir+slot+".mat");
+    if (!m) {
+        m=new Material(shader);
+        AssetDatabase.CreateAsset(m,dir+slot+".mat");
+    }
+    m.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(colorPath));
+    m.SetTexture("_BumpMap",AssetDatabase.LoadAssetAtPath<Texture2D>(normalPath));
+    m.SetFloat("_BumpScale",slot=="LakeFlax"?.65f:1f);
+    m.SetFloat("_Metallic",slot=="LakeIron"?.72f:0f);
+    m.SetFloat("_Smoothness",slot=="LakeIron"?.36f:.17f);
+    m.EnableKeyword("_NORMALMAP");
+    EditorUtility.SetDirty(m);
+    AssetDatabase.SaveAssetIfDirty(m);
+}
+var report=new System.Text.StringBuilder();
+var wetPath=dir+"LakeLimestoneWet.mat";
+var wet=AssetDatabase.LoadAssetAtPath<Material>(wetPath);
+if (!wet) {
+    wet=new Material(AssetDatabase.LoadAssetAtPath<Material>(dir+"LakeLimestone.mat"));
+    AssetDatabase.CreateAsset(wet,wetPath);
+}
+wet.SetColor("_BaseColor",new Color(.68f,.75f,.76f));
+wet.SetFloat("_Smoothness",.21f);
+EditorUtility.SetDirty(wet);
+AssetDatabase.SaveAssetIfDirty(wet);
+foreach(var model in new[]{"CaveRidge","CaveChamber","SluiceWheel","NetRack","CanalSteps","CanalRevetment","ShoalStones"}) {
+    string path=dir+model+".fbx";
+    AssetDatabase.ImportAsset(path);
+    var importer=(ModelImporter)AssetImporter.GetAtPath(path);
+    var asset=AssetDatabase.LoadAssetAtPath<GameObject>(path);
+    foreach(var material in asset.GetComponentsInChildren<MeshRenderer>(true).SelectMany(r=>r.sharedMaterials).Distinct()){
+        var mapped=AssetDatabase.LoadAssetAtPath<Material>(dir+material.name.Split('.')[0]+".mat");
+        if(!mapped)throw new Exception("재질 연결 대상 누락 "+material.name);
+        importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material),material.name),mapped);
+    }
+    importer.importNormals=ModelImporterNormals.Import;
+    importer.importTangents=ModelImporterTangents.CalculateMikk;
+    importer.SaveAndReimport();
+    asset=AssetDatabase.LoadAssetAtPath<GameObject>(path);
+    foreach(var f in asset.GetComponentsInChildren<MeshFilter>()){
+        var mesh=f.sharedMesh;
+        var mats=f.GetComponent<MeshRenderer>().sharedMaterials;
+        if(mats.Any(m=>m==null||!m.IsKeywordEnabled("_NORMALMAP")||!m.GetTexture("_BumpMap"))) throw new Exception("모델 노멀 연결 누락 "+f.name);
+        report.AppendLine(model+" / "+f.name+" "+mesh.vertexCount+" "+f.GetComponent<Renderer>().bounds+" "+string.Join(",",mats.Select(m=>m.name).ToArray()));
+    }
+}
+return report.ToString();

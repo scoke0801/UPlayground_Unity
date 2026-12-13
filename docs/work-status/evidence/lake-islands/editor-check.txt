@@ -1,0 +1,10 @@
+동굴 높이 1.84m 폭 0.74m 캡슐 131점 / 접촉 0건 / 입구→상자 차폐 CaveChamber
+계단 90/90 중심선 접촉 / 인접 높이차 최대 0.20m
+LakeLimestone LakeLimestone_Normal
+LakeOak LakeOak_Normal
+LakeFlax LakeFlax_Normal
+LakeIron LakeIron_Normal
+LakeLimestoneWet CaveBedrock_Normal
+CaveBedrock CaveBedrock_Normal
+LakePaper LakeFlax_Normal
+통과: 입력 5, 지도 목표 2, 수문 2, 보상 2, 하류 방류 연결.

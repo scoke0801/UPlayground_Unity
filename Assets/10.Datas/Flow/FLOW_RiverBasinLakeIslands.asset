@@ -1,0 +1,376 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ccde3315391dbd47897c34a4aaef462, type: 3}
+  m_Name: FLOW_RiverBasinLakeIslands
+  m_EditorClassIdentifier: UPlayGround.FlowGraph::UPlayGround.FlowGraph.FlowGraphSO
+  graphId: rb_lake_islands
+  nodes:
+  - rid: 1001
+  - rid: 1002
+  - rid: 1003
+  - rid: 1004
+  - rid: 1005
+  - rid: 1006
+  - rid: 1007
+  - rid: 1008
+  - rid: 1009
+  - rid: 1010
+  - rid: 1011
+  - rid: 1012
+  - rid: 1013
+  - rid: 1014
+  - rid: 1015
+  - rid: 1016
+  - rid: 1017
+  - rid: 1018
+  - rid: 1019
+  - rid: 1020
+  - rid: 1021
+  - rid: 1022
+  - rid: 1023
+  - rid: 1024
+  - rid: 1025
+  - rid: 1026
+  - rid: 1027
+  - rid: 1028
+  - rid: 1029
+  - rid: 1030
+  - rid: 1031
+  connections:
+  - fromNodeId: rb_isle_net_rack
+    fromPort: Out
+    toNodeId: rb_isle_net_rack_input
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_input
+    fromPort: Out
+    toNodeId: rb_isle_net_rack_available
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_available
+    fromPort: True
+    toNodeId: rb_isle_net_rack_start
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_start
+    fromPort: Out
+    toNodeId: rb_isle_net_rack_active
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_available
+    fromPort: False
+    toNodeId: rb_isle_net_rack_active
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_active
+    fromPort: True
+    toNodeId: rb_isle_net_rack_track
+    toPort: In
+  - fromNodeId: rb_isle_net_return
+    fromPort: Out
+    toNodeId: rb_isle_net_return_input
+    toPort: In
+  - fromNodeId: rb_isle_net_return_input
+    fromPort: Out
+    toNodeId: rb_isle_net_rack_held
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_held
+    fromPort: True
+    toNodeId: rb_isle_net_rack_deliver
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_deliver
+    fromPort: Out
+    toNodeId: rb_isle_net_rack_complete
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_complete
+    fromPort: Out
+    toNodeId: rb_isle_net_rack_confirmed
+    toPort: In
+  - fromNodeId: rb_isle_net_rack_confirmed
+    fromPort: True
+    toNodeId: rb_isle_net_rack_closed
+    toPort: In
+  - fromNodeId: rb_isle_net_gear
+    fromPort: Out
+    toNodeId: rb_isle_net_gear_input
+    toPort: In
+  - fromNodeId: rb_isle_net_gear_input
+    fromPort: Out
+    toNodeId: rb_isle_net_gear_available
+    toPort: In
+  - fromNodeId: rb_isle_net_gear_available
+    fromPort: True
+    toNodeId: rb_isle_net_gear_start
+    toPort: In
+  - fromNodeId: rb_isle_net_gear_start
+    fromPort: Out
+    toNodeId: rb_isle_net_gear_active
+    toPort: In
+  - fromNodeId: rb_isle_net_gear_available
+    fromPort: False
+    toNodeId: rb_isle_net_gear_active
+    toPort: In
+  - fromNodeId: rb_isle_net_gear_active
+    fromPort: True
+    toNodeId: rb_isle_net_gear_track
+    toPort: In
+  - fromNodeId: rb_isle_net_gear_track
+    fromPort: Out
+    toNodeId: rb_isle_net_gear_recover
+    toPort: In
+  - fromNodeId: rb_isle_net_gear_recover
+    fromPort: Out
+    toNodeId: rb_isle_net_gear_taken
+    toPort: In
+  - fromNodeId: rb_isle_sluice_upper
+    fromPort: Out
+    toNodeId: rb_isle_sluice_upper_input
+    toPort: In
+  - fromNodeId: rb_isle_sluice_upper_input
+    fromPort: Out
+    toNodeId: rb_isle_sluice_upper_turn
+    toPort: In
+  - fromNodeId: rb_isle_sluice_upper_turn
+    fromPort: Out
+    toNodeId: rb_isle_sluice_upper_check
+    toPort: In
+  - fromNodeId: rb_isle_sluice_upper_check
+    fromPort: True
+    toNodeId: rb_isle_sluice_upper_open
+    toPort: In
+  - fromNodeId: rb_isle_sluice_lower
+    fromPort: Out
+    toNodeId: rb_isle_sluice_lower_input
+    toPort: In
+  - fromNodeId: rb_isle_sluice_lower_input
+    fromPort: Out
+    toNodeId: rb_isle_sluice_lower_turn
+    toPort: In
+  - fromNodeId: rb_isle_sluice_lower_turn
+    fromPort: Out
+    toNodeId: rb_isle_sluice_lower_check
+    toPort: In
+  - fromNodeId: rb_isle_sluice_lower_check
+    fromPort: True
+    toNodeId: rb_isle_sluice_lower_open
+    toPort: In
+  editorGroups: []
+  variables: []
+  parameters: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1027
+      type: {class: WaitTimeNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_input
+        editorPosition: {x: 140, y: 0}
+        seconds: 0.01
+    - rid: 1028
+      type: {class: WaitTimeNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_return_input
+        editorPosition: {x: 140, y: 330}
+        seconds: 0.01
+    - rid: 1029
+      type: {class: WaitTimeNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_gear_input
+        editorPosition: {x: 140, y: 495}
+        seconds: 0.01
+    - rid: 1030
+      type: {class: WaitTimeNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_upper_input
+        editorPosition: {x: 140, y: 990}
+        seconds: 0.01
+    - rid: 1031
+      type: {class: WaitTimeNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_lower_input
+        editorPosition: {x: 140, y: 1320}
+        seconds: 0.01
+    - rid: 1026
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_return
+        editorPosition: {x: 1000, y: 330}
+        volumeId: rb_isle_net_return
+        repeatPolicy: 5
+        phase: 0
+    - rid: 1001
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack
+        editorPosition: {x: 0, y: 0}
+        volumeId: rb_isle_net_rack
+        repeatPolicy: 5
+        phase: 0
+    - rid: 1002
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_available
+        editorPosition: {x: 250, y: 0}
+        questId: quest_sub_river_basin_island_net
+        expectedStatus: 1
+    - rid: 1003
+      type: {class: StartQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_start
+        editorPosition: {x: 500, y: 0}
+        questId: quest_sub_river_basin_island_net
+    - rid: 1004
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_active
+        editorPosition: {x: 750, y: 165}
+        questId: quest_sub_river_basin_island_net
+        expectedStatus: 2
+    - rid: 1005
+      type: {class: TrackQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_track
+        editorPosition: {x: 1000, y: 165}
+        questId: quest_sub_river_basin_island_net
+    - rid: 1006
+      type: {class: CheckFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_held
+        editorPosition: {x: 1250, y: 165}
+        flagKey: rb_isle_net_recovered
+        expectedValue: 1
+    - rid: 1007
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_deliver
+        editorPosition: {x: 1500, y: 165}
+        eventId: rb_isle_net_returned
+    - rid: 1008
+      type: {class: CompleteQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_complete
+        editorPosition: {x: 1750, y: 165}
+        questId: quest_sub_river_basin_island_net
+    - rid: 1009
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_confirmed
+        editorPosition: {x: 2000, y: 165}
+        questId: quest_sub_river_basin_island_net
+        expectedStatus: 3
+    - rid: 1010
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_rack_closed
+        editorPosition: {x: 2250, y: 165}
+        flagKey: rb_isle_net_returned
+        value: 1
+    - rid: 1011
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_gear
+        editorPosition: {x: 0, y: 495}
+        volumeId: rb_isle_net_gear
+        repeatPolicy: 5
+        phase: 0
+    - rid: 1012
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_gear_available
+        editorPosition: {x: 250, y: 495}
+        questId: quest_sub_river_basin_island_net
+        expectedStatus: 1
+    - rid: 1013
+      type: {class: StartQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_gear_start
+        editorPosition: {x: 500, y: 495}
+        questId: quest_sub_river_basin_island_net
+    - rid: 1014
+      type: {class: CheckQuestStatusNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_gear_active
+        editorPosition: {x: 750, y: 660}
+        questId: quest_sub_river_basin_island_net
+        expectedStatus: 2
+    - rid: 1015
+      type: {class: TrackQuestNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_gear_track
+        editorPosition: {x: 1000, y: 660}
+        questId: quest_sub_river_basin_island_net
+    - rid: 1016
+      type: {class: NotifyQuestStoryEventNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_gear_recover
+        editorPosition: {x: 1250, y: 660}
+        eventId: rb_isle_net_recovered
+    - rid: 1017
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_net_gear_taken
+        editorPosition: {x: 1500, y: 660}
+        flagKey: rb_isle_net_recovered
+        value: 1
+    - rid: 1018
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_upper
+        editorPosition: {x: 0, y: 990}
+        volumeId: rb_isle_sluice_upper
+        repeatPolicy: 5
+        phase: 0
+    - rid: 1019
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_upper_turn
+        editorPosition: {x: 250, y: 990}
+        flagKey: rb_isle_sluice_upper_released
+        value: 1
+    - rid: 1020
+      type: {class: CheckFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_upper_check
+        editorPosition: {x: 500, y: 990}
+        flagKey: rb_isle_sluice_lower_released
+        expectedValue: 1
+    - rid: 1021
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_upper_open
+        editorPosition: {x: 750, y: 990}
+        flagKey: rb_isle_sluice_open
+        value: 1
+    - rid: 1022
+      type: {class: OnTriggerVolumeEntryNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_lower
+        editorPosition: {x: 0, y: 1320}
+        volumeId: rb_isle_sluice_lower
+        repeatPolicy: 5
+        phase: 0
+    - rid: 1023
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_lower_turn
+        editorPosition: {x: 250, y: 1320}
+        flagKey: rb_isle_sluice_lower_released
+        value: 1
+    - rid: 1024
+      type: {class: CheckFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_lower_check
+        editorPosition: {x: 500, y: 1320}
+        flagKey: rb_isle_sluice_upper_released
+        expectedValue: 1
+    - rid: 1025
+      type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
+      data:
+        id: rb_isle_sluice_lower_open
+        editorPosition: {x: 750, y: 1320}
+        flagKey: rb_isle_sluice_open
+        value: 1

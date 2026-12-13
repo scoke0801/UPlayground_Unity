@@ -1,0 +1,75 @@
+// 호수 암릉의 앞 사면은 열어 두고 뒤쪽 암실의 통행 바닥을 보존한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=GameObject.Find("호수 섬 조형").transform;
+if (scene.isDirty || scene.name!="RiverBasin4km" || root.Find("암릉 물가 식생") || EditorApplication.isPlayingOrWillChangePlaymode) throw new Exception("저장된 암릉 원본을 확인하세요.");
+var tile=Terrain.activeTerrains.Single(t=>t.name=="Terrain_2_1");
+var data=tile.terrainData;
+if(!AssetDatabase.GetAssetPath(data).EndsWith("_LakeIslandRelief.asset"))throw new Exception("전용 지형 필요");
+var o=tile.GetPosition();
+Func<float,float,float> height=(x,z)=>tile.SampleHeight(new Vector3(x,0,z))+o.y;
+var oldPos=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<Transform>(true)).Where(t=>Mathf.Abs(t.position.x-1112)<32&&Mathf.Abs(t.position.z-836)<30&&PrefabUtility.GetOutermostPrefabInstanceRoot(t.gameObject)==t.gameObject&&!t.IsChildOf(root)).ToDictionary(t=>t,t=>height(t.position.x,t.position.z));
+var terrain=data.GetHeights(1080-(int)o.x,805-(int)o.z,65,63);
+Func<float,float,float,float> smooth=(a,b,v)=>Mathf.SmoothStep(0,1,Mathf.InverseLerp(a,b,v));
+for(int j=1;j<62;j++)for(int i=1;i<64;i++){
+    float x=i-32,z=j-31;
+    float y=terrain[j,i]*data.size.y+o.y;
+    float mask=(1-smooth(16,31,Mathf.Abs(x)))*(1-smooth(11,29,Mathf.Abs(z)));
+    float noise=Mathf.PerlinNoise((x+50)*.115f,(z+44)*.115f)-.5f;
+    float shoulder=Mathf.Exp(-Mathf.Pow((x-10+.31f*z)/9,2)-Mathf.Pow((z+5)/8,2));
+    float bank=Mathf.Exp(-Mathf.Pow((x+12+.3f*z)/7,2)-Mathf.Pow((z+3)/7,2));
+    float target=30.85f+shoulder*3.55f+bank*2.1f+.85f*noise-.075f*Mathf.Max(0,z-5);
+    float flattened=Mathf.Lerp(y,Mathf.Min(y,target),mask);
+    if(z< -4 && Mathf.Abs(x+2)<8)flattened=Mathf.Max(30.99f,flattened);
+    if(Mathf.Abs(x)<3&&z>=-5&&z<9)flattened=30.99f;
+    terrain[j,i]=(flattened-o.y)/data.size.y;
+}
+data.SetHeights(1080-(int)o.x,805-(int)o.z,terrain);tile.Flush();
+foreach(var pair in oldPos){
+    var p=pair.Key.position;float diff=height(p.x,p.z)-pair.Value;
+    if(Mathf.Abs(diff)<.02f||Mathf.Abs(pair.Value-p.y)>4)continue;
+    pair.Key.position=p+Vector3.up*diff;PrefabUtility.RecordPrefabInstancePropertyModifications(pair.Key);
+}
+var dressing=new GameObject("암릉 물가 식생").transform;dressing.SetParent(root,false);
+foreach(var name in new[]{"CaveRidge","CaveChamber"}){
+    var t=root.Find(name);var mf=t.GetComponentInChildren<MeshFilter>();
+    var col=t.GetComponentInChildren<MeshCollider>()??mf.gameObject.AddComponent<MeshCollider>();
+    col.sharedMesh=mf.sharedMesh;PrefabUtility.RecordPrefabInstancePropertyModifications(col);
+}
+var random=new System.Random(414);
+Func<float> rnd=()=> (float)random.NextDouble();
+Func<string,float,float,float,float,float,Transform> add=(path,x,z,scale,angle,sink)=>{
+    var prefab=AssetDatabase.LoadAssetAtPath<GameObject>(path);
+    var tr=((GameObject)PrefabUtility.InstantiatePrefab(prefab,dressing)).transform;
+    tr.SetPositionAndRotation(new Vector3(x,height(x,z)-sink,z),Quaternion.Euler(0,angle,0));tr.localScale*=scale;
+    PrefabUtility.RecordPrefabInstancePropertyModifications(tr);return tr;
+};
+const string nature="Assets/ExternalAssets/Environment/Idyllic Fantasy Nature/Prefabs/";
+const string stones="Assets/WorldBuilder/LakeIslandArt/ShoalStones.fbx";
+var groups=new[]{new Vector3(1098,840,2.7f),new Vector3(1102,843,1.45f),new Vector3(1106,843,1.12f),new Vector3(1104,849,1.3f),new Vector3(1097,832,2.1f),new Vector3(1119,842,1.4f),new Vector3(1125,841,2.4f),new Vector3(1129,835,2.7f),new Vector3(1122,850,1.35f),new Vector3(1116,855,.9f)};
+foreach(var g in groups){
+    var rock=add(stones,g.x,g.y,g.z,rnd()*180,.15f*g.z);
+    rock.localScale=Vector3.Scale(rock.localScale,new Vector3(1,1.5f,.95f));PrefabUtility.RecordPrefabInstancePropertyModifications(rock);
+    for(int k=0;k<19;k++){
+        float x=g.x+(rnd()-.5f)*g.z*3.6f,z=g.y+(rnd()-.5f)*g.z*3.2f;
+        if(Mathf.Abs(x-1112)<3.3f)continue;
+        string kind=k<3?"Bush_0"+(1+k)+"_01":k<8?"FlowerMeadow_White":"Grass_0"+(1+k%3);
+        float scale=k<3?(.54f+rnd()*.59f)*Mathf.Min(g.z,1.6f):.8f+rnd()*1.35f;
+        add(nature+kind+".prefab",x,z,scale,360*rnd(),.045f);
+    }
+}
+foreach(var p in new[]{new Vector3(1094,836,1.68f),new Vector3(1098,827,1.25f),new Vector3(1129,831,1.12f)})
+    add(nature+"WillowTree_03_Green.prefab",p.x,p.y,p.z,360*rnd(),.16f);
+foreach(var light in root.Find("CaveChamber").GetComponentsInChildren<Light>()){
+    bool treasure=light.transform.position.z<822;
+    light.color=treasure?new Color(1,.57f,.25f):new Color(.26f,.68f,1);
+    light.intensity=treasure?3.6f:2.3f;
+    light.range=treasure?5.2f:5;
+}
+var lamp=add("Assets/03.Prefabs/Environment/LakeVillage/Shrine/Shrine_StoneLantern.prefab",1113.28f,818.08f,.75f,33,.06f);
+var glow=new GameObject("돌등 불빛").AddComponent<Light>();
+glow.transform.SetParent(dressing,false);glow.transform.position=lamp.position+new Vector3(-.3f,1.08f,.31f);
+glow.type=LightType.Point;glow.color=new Color(1,.44f,.13f);glow.intensity=2.8f;glow.range=3.3f;
+EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);
+Physics.SyncTransforms();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("저장 실패");
+return dressing.childCount;

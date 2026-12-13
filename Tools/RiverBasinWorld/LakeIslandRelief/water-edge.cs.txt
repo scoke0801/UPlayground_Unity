@@ -1,0 +1,52 @@
+// 계단 아래 물막의 양끝을 바닥에 묻고, 어선의 용골이 모래턱에 닿도록 물가 높이를 맞춘다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=GameObject.Find("호수 섬 조형").transform;
+var rack=root.Find("NetRack");
+if(rack.position.x>1410 || !root.Find("수변 석축과 계단"))throw new Exception("수변 마감 순서 확인");
+var grid=Terrain.activeTerrains.ToDictionary(t=>new Vector2Int((int)t.GetPosition().x/512,(int)t.GetPosition().z/512));
+Func<float,float,float> h=(x,z)=>{var t=grid[new Vector2Int((int)x/512,(int)z/512)];return t.GetPosition().y+t.SampleHeight(new Vector3(x,0,z));};
+var tile=grid[new Vector2Int(2,1)];var data=tile.terrainData;var offset=tile.GetPosition();
+if(!AssetDatabase.GetAssetPath(data).Contains("LakeIslandRelief"))throw new Exception("전용 지형 확인");
+int x0=1408-(int)offset.x,z0=788-(int)offset.z;
+var small=data.GetHeights(x0,z0,17,15);
+for(int z=0;z<15;z++)for(int x=0;x<17;x++){
+    float dx=Mathf.Max(0,Mathf.Abs(x-8)-2.7f),dz=Mathf.Max(0,Mathf.Abs(z-7)-2.5f);
+    float blend=1-Mathf.SmoothStep(0,1,Mathf.Clamp01(Mathf.Sqrt(dx*dx+dz*dz)/3.9f));
+    small[z,x]=Mathf.Lerp(small[z,x],(15.54f-offset.y)/data.size.y,blend);
+}
+data.SetHeights(x0,z0,small);tile.Flush();EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);
+rack.SetPositionAndRotation(new Vector3(1416,15.49f,795),Quaternion.Euler(0,180,0));
+PrefabUtility.RecordPrefabInstancePropertyModifications(rack);
+root.Find("GearSpot").position=new Vector3(1402,h(1402,795),795);
+foreach(var part in new[]{"SupplyWater","OutletFlow"}){
+    var t=root.Find(part);var mesh=t.GetComponent<MeshFilter>().sharedMesh;var pts=mesh.vertices;var uv0=mesh.uv;
+    int first=part=="SupplyWater"?49:0;
+    var vs=pts.Take(first).ToList();var uv=uv0.Take(first).ToList();
+    var tris=mesh.triangles.Take(part=="SupplyWater"?144:0).ToList();
+    for(int i=first;i<pts.Length;i+=2){
+        var mid=t.TransformPoint((pts[i]+pts[i+1])*.5f);
+        var side=(pts[i+1]-pts[i]).normalized;
+        foreach(float sideSign in new[]{-1f,1f}){
+            float edge=1.15f;
+            while(edge<3.20f){
+                var test=mid+side*(edge*sideSign);
+                if(h(test.x,test.z)>mid.y+.09f)break;
+                edge+=.25f;
+            }
+            // 바깥 한 줄은 육지 아래에 숨겨 수면 경계가 공중에서 끊기지 않게 한다.
+            foreach(float f in sideSign<0?new[]{1f,.74f,0f}:new[]{.74f,1f}){
+                var p=mid+side*(sideSign*edge*f);
+                if(f==1f)p.y=Mathf.Min(p.y,h(p.x,p.z)-.08f);
+                vs.Add(t.InverseTransformPoint(p));uv.Add(new Vector2(p.x-t.position.x,p.z-t.position.z));
+            }
+        }
+        if(i==first)continue;
+        int begin=vs.Count-10;
+        for(int k=0;k<4;k++){int a=begin+k;tris.AddRange(new[]{a,a+1,a+5,a+5,a+1,a+6});}
+    }
+    mesh.Clear();mesh.SetVertices(vs);mesh.SetUVs(0,uv);mesh.SetTriangles(tris,0);mesh.RecalculateNormals();mesh.RecalculateBounds();
+    EditorUtility.SetDirty(mesh);AssetDatabase.SaveAssetIfDirty(mesh);
+}
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("수변 저장 실패");
+return "남쪽 물가 작업터와 수로 두 곳 접지";

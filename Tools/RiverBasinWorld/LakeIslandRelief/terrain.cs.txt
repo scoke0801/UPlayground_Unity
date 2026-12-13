@@ -1,0 +1,214 @@
+const string mode = "dry";
+const string world = "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34";
+const string folder = world + "/Production/LakeIslandRelief";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.path != world + "/Preview/RiverBasin4km.unity" || EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new InvalidOperationException("RiverBasin4km 편집 씬이 필요합니다.");
+if (mode != "dry" && mode != "apply") throw new ArgumentException("dry 또는 apply를 지정하세요.");
+var tiles = new[] {"Terrain_2_1", "Terrain_5_1", "Terrain_1_4"}.Select(name =>
+    Terrain.activeTerrains.Single(t => t.gameObject.scene == scene && t.name == name)).ToArray();
+var originals = tiles.Select(t => t.terrainData).ToArray();
+var paths = tiles.Select(t => folder + "/" + t.name + "_LakeIslandRelief.asset").ToArray();
+for (int i=0; i<tiles.Length; i++) {
+    if (!tiles[i].GetComponent<TerrainCollider>() || tiles[i].GetComponent<TerrainCollider>().terrainData != originals[i])
+        throw new Exception("기존 지형과 충돌 참조 불일치 " + tiles[i].name);
+    if (AssetDatabase.LoadMainAssetAtPath(paths[i]) || System.IO.File.Exists(paths[i]))
+        throw new Exception("이미 존재하는 파생 지형 " + paths[i]);
+}
+Func<Terrain,TerrainData,float,float,float> sample = (tile,data,x,z) => {
+    var origin=tile.GetPosition();
+    return origin.y+data.GetInterpolatedHeight((x-origin.x)/data.size.x,(z-origin.z)/data.size.z);
+};
+Func<float,float,float,float> smooth = (lo,hi,v) => Mathf.SmoothStep(0,1,Mathf.InverseLerp(lo,hi,v));
+Func<float,float,float,float,float> oval = (x,z,rx,rz) => Mathf.Sqrt(x*x/(rx*rx)+z*z/(rz*rz));
+// 수차를 지나는 두 단과 아래 호수에 잠기는 마지막 물받이.
+var bed = new List<Vector3> {
+    new Vector3(2813,41.45f,999),new Vector3(2819,41.45f,995),new Vector3(2824,40.4f,990),
+    new Vector3(2829,40.15f,986),new Vector3(2831,36.5f,984),new Vector3(2836,34.4f,980),
+    new Vector3(2839,34.4f,978),new Vector3(2845,33.95f,974),new Vector3(2848,29.5f,971),
+    new Vector3(2854,25.6f,967),new Vector3(2861,23.45f,964)
+};
+bool joined=false;
+for (int s=2;s<=120;s+=2) {
+    float x=2861+s,z=964-.38f*s;
+    if (sample(tiles[1],originals[1],x,z)>23.4f) continue;
+    bed.Add(new Vector3(x+3,23.2f,z-1.14f)); joined=true; break;
+}
+if (!joined) throw new Exception("동쪽 방류선에서 원래 호수 바닥에 연결할 수 없습니다.");
+var end=bed[bed.Count-1];
+var regions=new[] {new Rect(1058,784,114,112),new Rect(1360,769,86,78),
+    new Rect(2783,Mathf.Min(939,end.z-13),end.x-2783+14,1019-Mathf.Min(939,end.z-13)),
+    new Rect(604,2102,96,66)};
+var owner=new[]{0,0,1,2};
+// 반환값은 월드 표고, 암반 도색, 모래·자갈 도색 순서다.
+Func<int,float,float,float,Vector3> surface = (region,x,z,old) => {
+    float n=Mathf.PerlinNoise(x*.091f,z*.083f)-.5f;
+    float edge=0,y=old,rock=0,shore=0;
+    if(region==0) {
+        float dx=x-1112,dz=z-836;
+        edge=1-smooth(.68f,1,oval(dx+.22f*dz,dz,48,46)+n*.09f);
+        float spine=1-smooth(.16f,1,oval(dx+6+.31f*dz,dz+13,27,19));
+        float spur=1-smooth(.10f,1,oval(dx-14+.31f*dz,dz-4,11,23));
+        y=old+(12+2*n)*spine+(6+n)*spur;
+        float path=1-smooth(6,12,Mathf.Abs(dx-2*smooth(14,35,dz)));
+        path*=smooth(-19,-10,dz)*(1-smooth(15,37,dz));
+        y=Mathf.Lerp(y,31f-.15f*Mathf.Max(0,dz-10),path);
+        rock=.81f*Mathf.Max(spine,spur)*(1-.63f*path);
+        shore=.65f*path;
+    } else if(region==1) {
+        float dx=x-1400,dz=z-805;
+        edge=1-smooth(.65f,1,oval(dx-.3f*dz,dz,35,30)+n*.08f);
+        float bench=1-smooth(.6f,1.4f,oval(dx+.2f*dz,dz,13,9));
+        float berm=1-smooth(0,1,oval(dx+7+.5f*dz,dz-10,17,6));
+        float beach=1-smooth(.45f,1,oval(dx-11+.45f*dz,dz+9,21,11));
+        y=Mathf.Lerp(old+berm*(2.2f+n),15.85f+.075f*(dz+9)+n*.45f,beach);
+        y=Mathf.Lerp(y,18.5f,bench);
+        shore=.72f*Mathf.Max(bench,beach); rock=.3f*berm*(1-bench);
+    } else if(region==2) {
+        float dx=x-2813,dz=z-999;
+        float pond=oval(dx,dz,8,6);
+        float basin=1-smooth(.98f,1.75f,pond);
+        float rim=(1-smooth(1.3f,2.3f,pond))*smooth(.75f,1.26f,pond);
+        float best=float.MaxValue,floor=0;
+        for(int j=1;j<bed.Count;j++) {
+            var a=bed[j-1];var b=bed[j];
+            var v=new Vector2(b.x-a.x,b.z-a.z);var p=new Vector2(x-a.x,z-a.z);
+            float u=Mathf.Clamp01(Vector2.Dot(p,v)/v.sqrMagnitude);
+            float d=(p-v*u).magnitude;
+            if(d<best) {best=d; floor=Mathf.Lerp(a.y,b.y,u);}
+        }
+        float banks=1-smooth(3.2f,10.8f+n*2,best);
+        float channel=1-smooth(2.2f,4.5f+n,best);
+        float upper=1-smooth(.60f,1.24f,oval(x-2824,z-990,6.2f,5.3f));
+        float lower=1-smooth(.60f,1.25f,oval(x-2839,z-978,6.2f,5.3f));
+        y=Mathf.Lerp(old,43.15f+n*.6f,rim);
+        y=Mathf.Lerp(y,41.45f,basin);
+        y=Mathf.Lerp(y,Mathf.Min(y,floor+2.4f+.23f*best),banks);
+        y=Mathf.Lerp(y,floor,channel);
+        y=Mathf.Lerp(y,40.4f,upper);
+        y=Mathf.Lerp(y,34.4f,lower);
+        float lakeJoin=1-smooth(0,5,Vector2.Distance(new Vector2(x,z),new Vector2(end.x,end.z)));
+        y=Mathf.Lerp(y,old,lakeJoin);
+        rock=.70f*Mathf.Max(rim,banks)*(1-.7f*channel);
+        shore=.62f*Mathf.Max(basin,channel);
+        edge=1;
+    } else {
+        float dx=x-650,dz=z-2130;
+        float curve=.014f*dx*dx+.075f*dx;
+        float tip=1-smooth(20,36,Mathf.Abs(dx+2));
+        float crest=tip*(1-smooth(.6f,6+n,Mathf.Abs(dz-curve)));
+        float inlet=1-smooth(.45f,1.1f,oval(dx+2,dz-10,19,10));
+        float shelf=1-smooth(.52f,1,oval(dx+.23f*dz,dz-5,39,22)+n*.07f);
+        y=Mathf.Lerp(old,133.8f+.3f*n,shelf);
+        y=Mathf.Lerp(y,133.2f+.32f*n,inlet);
+        y=Mathf.Lerp(y,134.8f+.28f*n-.34f*Mathf.Abs(dx)/34,crest);
+        edge=1; shore=.84f*Mathf.Max(crest,shelf); rock=.1f*shelf;
+    }
+    return new Vector3(Mathf.Lerp(old,y,edge),rock*edge,shore*edge);
+};
+var report=new List<string>();
+var created=new List<string>();
+var moved=new Dictionary<Transform,Vector3>();
+bool madeFolder=false;
+try {
+    if(mode=="apply" && !AssetDatabase.IsValidFolder(folder)) {
+        if(string.IsNullOrEmpty(AssetDatabase.CreateFolder(world+"/Production","LakeIslandRelief")))
+            throw new Exception("파생 지형 폴더 생성 실패");
+        madeFolder=true;
+    }
+    for(int i=0;i<tiles.Length;i++) {
+        var tile=tiles[i];var src=originals[i];var dst=src;var origin=tile.GetPosition();
+        var layers=src.terrainLayers;
+        int gravel=Array.FindIndex(layers,l=>l && l.name=="Shore");
+        int stone=Array.FindIndex(layers,l=>l && l.name=="Rock");
+        if(stone<0||gravel<0) throw new Exception(tile.name+" Rock/Shore 레이어 누락");
+        if(mode=="apply") {
+            if(!AssetDatabase.CopyAsset(AssetDatabase.GetAssetPath(src),paths[i])) throw new Exception("원본 복제 실패");
+            created.Add(paths[i]); dst=AssetDatabase.LoadAssetAtPath<TerrainData>(paths[i]);
+        }
+        for(int r=0;r<regions.Length;r++) {
+            if(owner[r]!=i) continue;
+            var rect=regions[r]; int changed=0,painted=0;
+            float rise=0,cut=0;
+            if(rect.xMin<=origin.x+1||rect.xMax>=origin.x+src.size.x-1||rect.yMin<=origin.z+1||rect.yMax>=origin.z+src.size.z-1)
+                throw new Exception(tile.name+" 작업 영역이 타일 경계에 닿습니다.");
+            int hr=src.heightmapResolution-1;
+            int x0=Mathf.FloorToInt((rect.xMin-origin.x)*hr/src.size.x), z0=Mathf.FloorToInt((rect.yMin-origin.z)*hr/src.size.z);
+            int x1=Mathf.CeilToInt((rect.xMax-origin.x)*hr/src.size.x), z1=Mathf.CeilToInt((rect.yMax-origin.z)*hr/src.size.z);
+            var heights=src.GetHeights(x0,z0,x1-x0+1,z1-z0+1);
+            for(int z=z0;z<=z1;z++) for(int x=x0;x<=x1;x++) {
+                float wx=origin.x+x*src.size.x/hr,wz=origin.z+z*src.size.z/hr;
+                float old=origin.y+heights[z-z0,x-x0]*src.size.y;
+                var v=surface(r,wx,wz,old);float d=v.x-old;
+                if(Mathf.Abs(d)<.007f) continue;
+                if(x==x0||x==x1||z==z0||z==z1) throw new Exception("높이 전이 경계 단절 "+r);
+                heights[z-z0,x-x0]=(v.x-origin.y)/src.size.y;
+                rise=Mathf.Max(rise,d);cut=Mathf.Max(cut,-d);changed++;
+            }
+            if(mode=="apply") dst.SetHeights(x0,z0,heights);
+            int ar=src.alphamapResolution;
+            x0=Mathf.FloorToInt((rect.xMin-origin.x)*ar/src.size.x);z0=Mathf.FloorToInt((rect.yMin-origin.z)*ar/src.size.z);
+            x1=Mathf.CeilToInt((rect.xMax-origin.x)*ar/src.size.x);z1=Mathf.CeilToInt((rect.yMax-origin.z)*ar/src.size.z);
+            var alpha=src.GetAlphamaps(x0,z0,x1-x0,z1-z0);
+            for(int z=z0;z<z1;z++) for(int x=x0;x<x1;x++) {
+                float wx=origin.x+(x+.5f)*src.size.x/ar,wz=origin.z+(z+.5f)*src.size.z/ar;
+                var v=surface(r,wx,wz,sample(tile,src,wx,wz));
+                float stoneMix=v.y,shoreMix=v.z*(1-stoneMix);
+                if(stoneMix+shoreMix<.005f) continue;
+                for(int l=0;l<layers.Length;l++) alpha[z-z0,x-x0,l]*=1-stoneMix-shoreMix;
+                alpha[z-z0,x-x0,stone]+=stoneMix;alpha[z-z0,x-x0,gravel]+=shoreMix;painted++;
+            }
+            if(changed==0||painted==0) throw new Exception("작업 샘플 없음 "+r);
+            if(mode=="apply") dst.SetAlphamaps(x0,z0,alpha);
+            report.Add(tile.name+" 구역 "+r+" 표고 "+changed+"점, 지표 "+painted+"점, 성토 "+rise.ToString("F1")+"m 절토 "+cut.ToString("F1")+"m");
+        }
+        if(mode!="apply") continue;
+        var trees=src.treeInstances;int treeCount=0;
+        for(int j=0;j<trees.Length;j++) {
+            var p=trees[j].position;
+            float dy=dst.GetInterpolatedHeight(p.x,p.z)-src.GetInterpolatedHeight(p.x,p.z);
+            if(Mathf.Abs(dy)<.01f) continue;
+            p.y+=dy/src.size.y; trees[j].position=p;treeCount++;
+        }
+        if(treeCount>0) dst.SetTreeInstances(trees,false);
+        tile.terrainData=dst;tile.GetComponent<TerrainCollider>().terrainData=dst;tile.Flush();
+        EditorUtility.SetDirty(dst);AssetDatabase.SaveAssetIfDirty(dst);
+        report.Add(tile.name+" 지형 수목 접지 "+treeCount);
+    }
+    if(mode=="apply") {
+        // 외부 환경 아트 인스턴스의 최상위 피벗만 보정해 자식 메시와 게임플레이 묶음은 보존한다.
+        foreach(var root in scene.GetRootGameObjects()) foreach(var tr in root.GetComponentsInChildren<Transform>(true)) {
+            var p=tr.position;int r=Array.FindIndex(regions,b=>b.Contains(new Vector2(p.x,p.z)));
+            if(r<0||PrefabUtility.GetOutermostPrefabInstanceRoot(tr.gameObject)!=tr.gameObject) continue;
+            string path=PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(tr.gameObject);
+            if(!path.StartsWith("Assets/ExternalAssets/Environment/",StringComparison.OrdinalIgnoreCase)) continue;
+            int i=owner[r];var tile=tiles[i];float old=sample(tile,originals[i],p.x,p.z);
+            float dy=sample(tile,tile.terrainData,p.x,p.z)-old;
+            if(Mathf.Abs(dy)<.015f||Mathf.Abs(p.y-old)>5) continue;
+            moved.Add(tr,p);tr.position=p+Vector3.up*dy;
+            PrefabUtility.RecordPrefabInstancePropertyModifications(tr);
+        }
+        Physics.SyncTransforms();
+        foreach(var tile in tiles) if(tile.terrainData!=tile.GetComponent<TerrainCollider>().terrainData)
+            throw new Exception("파생 지형 충돌 참조 불일치");
+        foreach(var p in new[]{new Vector3(1112,31,836),new Vector3(1400,18.5f,805),bed[2],bed[6]}) {
+            var tile=tiles[p.x>2000?1:0];
+            if(Mathf.Abs(sample(tile,tile.terrainData,p.x,p.z)-p.y)>.12f) throw new Exception("배치점 접지 오차 "+p);
+        }
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+        if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene)) throw new Exception("씬 저장 실패");
+        report.Add("환경 프리팹 재접지 "+moved.Count);
+    }
+    report.Add("방류 접속점 "+end.ToString("F2"));
+    return string.Join("\n",report);
+} catch {
+    if(mode=="apply") {
+        for(int i=0;i<tiles.Length;i++) if(tiles[i].terrainData!=originals[i]) {
+            tiles[i].terrainData=originals[i];tiles[i].GetComponent<TerrainCollider>().terrainData=originals[i];tiles[i].Flush();
+        }
+        foreach(var kv in moved) {kv.Key.position=kv.Value;PrefabUtility.RecordPrefabInstancePropertyModifications(kv.Key);}
+        foreach(var path in created) AssetDatabase.DeleteAsset(path);
+        if(madeFolder && AssetDatabase.FindAssets("",new[]{folder}).Length==0) AssetDatabase.DeleteAsset(folder);
+    }
+    throw;
+}

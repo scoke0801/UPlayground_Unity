@@ -1,0 +1,36 @@
+// 동굴 전용 석회암과 한지 창의 재질을 연결한다.
+const string dir="Assets/WorldBuilder/LakeIslandArt/";
+var albedo=dir+"CaveBedrock.png";var normal=dir+"CaveBedrock_Normal.png";
+AssetDatabase.ImportAsset(albedo);
+if(!System.IO.File.Exists(normal))AssetDatabase.CopyAsset(albedo,normal);
+var ni=(TextureImporter)AssetImporter.GetAtPath(normal);
+ni.textureType=TextureImporterType.NormalMap;ni.sRGBTexture=false;ni.convertToNormalmap=true;ni.heightmapScale=.042f;ni.normalmapFilter=TextureImporterNormalFilter.Sobel;ni.SaveAndReimport();
+Func<string,string,Material> material=(name,source)=>{
+    var path=dir+name+".mat";var mat=AssetDatabase.LoadAssetAtPath<Material>(path);
+    if(!mat){mat=new Material(AssetDatabase.LoadAssetAtPath<Material>(dir+source+".mat"));AssetDatabase.CreateAsset(mat,path);}
+    return mat;
+};
+var paper=material("LakePaper","LakeFlax");
+paper.SetFloat("_BumpScale",.14f);paper.SetColor("_EmissionColor",new Color(2.15f,.95f,.27f));paper.EnableKeyword("_EMISSION");
+paper.SetTexture("_EmissionMap",paper.GetTexture("_BaseMap"));
+paper.globalIlluminationFlags=MaterialGlobalIlluminationFlags.RealtimeEmissive;
+EditorUtility.SetDirty(paper);AssetDatabase.SaveAssetIfDirty(paper);
+var dry=material("CaveBedrock","LakeLimestone");var damp=material("LakeLimestoneWet","LakeLimestone");
+foreach(var mat in new[]{dry,damp}){
+    mat.SetTexture("_BaseMap",AssetDatabase.LoadAssetAtPath<Texture2D>(albedo));mat.SetTexture("_BumpMap",AssetDatabase.LoadAssetAtPath<Texture2D>(normal));
+    mat.SetColor("_BaseColor",mat==dry?new Color(.75f,.8f,.82f):new Color(.59f,.65f,.67f));
+    mat.SetFloat("_Metallic",0);mat.SetFloat("_Smoothness",mat==dry?.13f:.21f);mat.SetFloat("_BumpScale",.85f);
+    mat.SetFloat("_SpecularHighlights",0);mat.EnableKeyword("_SPECULARHIGHLIGHTS_OFF");
+    mat.SetFloat("_EnvironmentReflections",0);mat.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF");
+    EditorUtility.SetDirty(mat);AssetDatabase.SaveAssetIfDirty(mat);
+}
+var modelPath=dir+"CaveLantern.fbx";AssetDatabase.ImportAsset(modelPath);
+var importer=(ModelImporter)AssetImporter.GetAtPath(modelPath);
+var asset=AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+foreach(var m in asset.GetComponentInChildren<Renderer>().sharedMaterials){
+    var target=AssetDatabase.LoadAssetAtPath<Material>(dir+m.name.Split('.')[0]+".mat");
+    if(!target)throw new Exception(m.name);
+    importer.AddRemap(new AssetImporter.SourceAssetIdentifier(typeof(Material),m.name),target);
+}
+importer.SaveAndReimport();
+return "석회암·한지창 적용";

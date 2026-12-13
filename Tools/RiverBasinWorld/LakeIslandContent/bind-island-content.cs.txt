@@ -1,0 +1,154 @@
+// RiverBasin4km, 편집 모드. 조형 루트와 두 GatePanel을 배치하고 실행한다.
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (Application.isPlaying || scene.name != "RiverBasin4km") throw new Exception("RiverBasin4km 편집 씬이 필요합니다.");
+var art = scene.GetRootGameObjects().Single(x => x.name == "호수 섬 조형").transform;
+const string rootName = "호수 섬 현장 의뢰와 수문";
+var graph = AssetDatabase.LoadAssetAtPath<UPlayGround.FlowGraph.FlowGraphSO>("Assets/10.Datas/Flow/FLOW_RiverBasinLakeIslands.asset");
+if (!graph || graph.nodes.Any(x => x == null) || graph.nodes.OfType<UPlayGround.FlowGraph.OnTriggerVolumeEntryNode>().Count() != 5) throw new Exception("호수 섬 그래프 임포트를 확인하세요.");
+var closed = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Environment/Dungeon/Dng_Chest.prefab");
+var opened = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Environment/Dungeon/Dng_Chest_Open.prefab");
+var rope = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ExternalAssets/Environment/Toon Golden Valley/Prefabs/Props/Exterior Props/TGV_Rope_01A.prefab");
+var potion = AssetDatabase.LoadAssetAtPath<UPlayGround.Data.Item.ItemSO>("Assets/10.Datas/Item/Consume/uncommon_hp_potion.asset");
+var secondPotion = AssetDatabase.LoadAssetAtPath<UPlayGround.Data.Item.ItemSO>("Assets/10.Datas/Item/Consume/common_hp_potion.asset");
+if (!closed || !opened || !rope || !potion || !secondPotion) throw new Exception("상자, 그물 밧줄, 물약 원본을 확인하세요.");
+var upper = art.Find("SluiceUpper");
+var lower = art.Find("SluiceLower");
+var rack = art.Find("NetRack");
+var ridge = art.Find("CaveRidge");
+var outlet = art.Find("OutletFlow");
+if (!outlet) throw new Exception("하류 방류 연출 OutletFlow가 필요합니다.");
+if (!upper || !lower || !rack || !ridge) throw new Exception("수문 두 곳, 건조대, 암릉이 필요합니다.");
+Func<Transform,string,Transform> anchor = (owner, id) => owner.GetComponentsInChildren<Transform>(true).SingleOrDefault(t => t.name == id);
+Func<Transform,Transform> panel = owner => anchor(owner,"GatePanel") ?? throw new Exception(owner.name + " GatePanel이 필요합니다.");
+var panels = new [] { panel(upper), panel(lower) };
+if (panels.Any(t => !t.GetComponentInChildren<Renderer>(true))) throw new Exception("움직일 수문 판의 렌더러를 찾을 수 없습니다.");
+var layer = LayerMask.NameToLayer("InteractableObject");
+if (layer < 0) throw new Exception("상호작용 레이어가 없습니다.");
+Func<float,float,Vector3> ground = (x,z) => {
+    var t = Terrain.activeTerrains.Single(v => { var o = v.GetPosition(); var size = v.terrainData.size; return x >= o.x && z >= o.z && x < o.x+size.x && z < o.z+size.z; });
+    var pos = new Vector3(x,0,z);
+    pos.y = t.SampleHeight(pos)+t.GetPosition().y;
+    return pos;
+};
+Func<string,Vector3,Vector3> spot = (id,p) => { var t = anchor(art,id); return t ? t.position : ground(p.x,p.z); };
+var rackPos = spot("RackSpot",rack.position + Vector3.forward*2.1f);
+var gearPos = spot("GearSpot",rack.position + new Vector3(11f,0,-9f));
+var cavePos = spot("CaveRewardSpot",ridge.position + Vector3.back*3.2f);
+var chestPos = spot("SluiceRewardSpot",lower.position + new Vector3(4.5f,0,2f));
+var controlPos = new [] {spot("UpperHandleSpot",upper.position+Vector3.forward*3.6f),spot("LowerHandleSpot",lower.position+Vector3.forward*3.6f)};
+var existing = scene.GetRootGameObjects().SingleOrDefault(x=>x.name==rootName);
+Undo.IncrementCurrentGroup();
+var group=Undo.GetCurrentGroup();
+Undo.SetCurrentGroupName(rootName);
+try {
+    if (existing) Undo.DestroyObjectImmediate(existing);
+    Func<string,Transform,Vector3,GameObject> make=(name,parent,p)=>{
+        var go=new GameObject(name);
+        Undo.RegisterCreatedObjectUndo(go,rootName);
+        go.transform.SetParent(parent,false);
+        go.transform.position=p;
+        return go;
+    };
+    Action<Component,Action<SerializedObject>> edit=(c,apply)=>{
+        var s=new SerializedObject(c);
+        apply(s);
+        s.ApplyModifiedProperties();
+    };
+    var root=make(rootName,null,Vector3.zero);
+    var runner=Undo.AddComponent<UPlayGround.FlowGraph.FlowGraphRunner>(root);
+    edit(runner,s=>s.FindProperty("_graph").objectReferenceValue=graph);
+    Func<string,string,string,Vector3,GameObject> input=(id,req,done,p)=>{
+        var go=make(id,root.transform,p+Vector3.up*.55f);
+        go.layer=layer;
+        var c=Undo.AddComponent<CapsuleCollider>(go); c.radius=.52f; c.height=1.2f; c.isTrigger=true;
+        var v=Undo.AddComponent<UPlayGround.FlowGraph.FlowGraphTriggerVolume>(go);
+        edit(v,s=>{s.FindProperty("_runner").objectReferenceValue=runner; s.FindProperty("_volumeCollider").objectReferenceValue=c;
+            s.FindProperty("_volumeId").stringValue=id; s.FindProperty("_suppressPhysicsRouting").boolValue=true;});
+        var f=Undo.AddComponent<UPlayGround.Gameplay.Interaction.FlowGraphInteractable>(go);
+        edit(f,s=>{s.FindProperty("_flowVolume").objectReferenceValue=v; s.FindProperty("_requiredFlagKey").stringValue=req;
+            s.FindProperty("_completedFlagKey").stringValue=done;});
+        return go;
+    };
+    Action<GameObject,string> marker=(go,id)=>edit(Undo.AddComponent<UPlayGround.UI.MinimapMarkerRegistrar>(go),s=>s.FindProperty("_locationId").stringValue=id);
+    var rackInput=input("rb_isle_net_rack","","rb_isle_net_recovered",rackPos);
+    marker(rackInput,"rb_isle_net_rack");
+    var returnInput=input("rb_isle_net_return","rb_isle_net_recovered","rb_isle_net_returned",rackPos);
+    returnInput.name="건져 온 밧줄 매기";
+    var gearInput=input("rb_isle_net_gear","","rb_isle_net_recovered",gearPos);
+    marker(gearInput,"rb_isle_net_gear");
+    Func<GameObject,Transform,Vector3,float,GameObject> model=(prefab,parent,p,width)=>{
+        var go=(GameObject)PrefabUtility.InstantiatePrefab(prefab,parent);
+        Undo.RegisterCreatedObjectUndo(go,rootName);
+        go.transform.position=p;
+        var renderers=go.GetComponentsInChildren<Renderer>(true);
+        var b=renderers[0].bounds;
+        foreach(var r in renderers) b.Encapsulate(r.bounds);
+        go.transform.localScale*=width/Mathf.Max(.01f,Mathf.Max(b.size.x,b.size.z));
+        b=renderers[0].bounds;
+        foreach(var r in renderers) b.Encapsulate(r.bounds);
+        go.transform.position+=p-new Vector3(b.center.x,b.min.y,b.center.z);
+        foreach(var c in go.GetComponentsInChildren<Collider>(true)) c.enabled=false;
+        return go;
+    };
+    Action<GameObject,string,GameObject,GameObject> present=(owner,key,before,after)=>{
+        var c=Undo.AddComponent<UPlayGround.Gameplay.Interaction.NpcLifePresentation>(owner);
+        edit(c,s=>{s.FindProperty("_completedFlag").stringValue=key;
+            foreach(var k in new [] {"_beforeVisuals","_afterVisuals"}) {var p=s.FindProperty(k);var target=k=="_beforeVisuals"?before:after;
+                p.arraySize=target?1:0;if(target)p.GetArrayElementAtIndex(0).objectReferenceValue=target;}});
+        if(after)after.SetActive(false);
+    };
+    var gearVisual=model(rope,root.transform,gearPos,1.45f);
+    var knot = anchor(rack,"KnotSpot");
+    var hungVisual=model(rope,root.transform,knot?knot.position:rack.TransformPoint(new Vector3(1.55f,.10f,.1f)),.7f);
+    present(gearInput,"rb_isle_net_recovered",gearVisual,null);
+    present(returnInput,"rb_isle_net_returned",null,hungVisual);
+    string[] keys={"rb_isle_sluice_upper_released","rb_isle_sluice_lower_released"};
+    input("rb_isle_sluice_upper","",keys[0],controlPos[0]);
+    input("rb_isle_sluice_lower","",keys[1],controlPos[1]);
+    for(int i=0;i<2;i++){
+        var bars=panels[i];
+        var go=make(i==0?"상류 수문":"하류 수문",root.transform,bars.position);
+        var rens=bars.GetComponentsInChildren<Renderer>(true);
+        var b=rens[0].bounds;foreach(var r in rens)b.Encapsulate(r.bounds);
+        var barrier=Undo.AddComponent<BoxCollider>(go); barrier.center=b.center-go.transform.position; barrier.size=b.size;
+        var obstacle=Undo.AddComponent<UnityEngine.AI.NavMeshObstacle>(go);obstacle.shape=UnityEngine.AI.NavMeshObstacleShape.Box;
+        obstacle.center=barrier.center;obstacle.size=b.size;obstacle.carving=true;
+        var lights=new Light[2];
+        for(int k=0;k<2;k++){
+            var lamp=make("물길 표시 "+(k+1),go.transform,controlPos[i]+new Vector3((k-.5f)*.6f,.8f,-.3f));
+            lights[k]=Undo.AddComponent<Light>(lamp);lights[k].color=new Color(.35f,.83f,1f);lights[k].range=2;lights[k].intensity=1.4f;lights[k].enabled=false;
+        }
+        var gate=Undo.AddComponent<UPlayGround.Gameplay.Encounter.DungeonPortcullis>(go);
+        edit(gate,s=>{
+            s.FindProperty("_chestOpenedFlag").stringValue=keys[0];
+            s.FindProperty("_mimicDefeatedFlag").stringValue=keys[i];
+            s.FindProperty("_bars").objectReferenceValue=bars;s.FindProperty("_barrier").objectReferenceValue=barrier;
+            s.FindProperty("_obstacle").objectReferenceValue=obstacle;s.FindProperty("_chestIndicator").objectReferenceValue=lights[0];
+            s.FindProperty("_mimicIndicator").objectReferenceValue=lights[1];
+            var rise=bars.parent.InverseTransformVector(Vector3.up*(b.size.y+.35f));
+            s.FindProperty("_lift").vector3Value=rise;s.FindProperty("_liftSpeed").floatValue=rise.magnitude/1.6f;
+        });
+    }
+    Func<string,string,Vector3,int,int,GameObject> chest=(name,id,p,item,count)=>{
+        var go=make(name,root.transform,p);go.layer=layer;
+        var c=Undo.AddComponent<BoxCollider>(go);c.center=Vector3.up*.45f;c.size=new Vector3(1.3f,1,.95f);c.isTrigger=true;
+        var a=model(closed,go.transform,p,1.25f);var b=model(opened,go.transform,p,1.25f);b.SetActive(false);
+        var chestComponent=Undo.AddComponent<UPlayGround.Gameplay.Encounter.DungeonTreasureChest>(go);
+        edit(chestComponent,s=>{
+            s.FindProperty("_openedFlag").stringValue=id+"_opened";s.FindProperty("_rewardClaimedFlag").stringValue=id+"_claimed";
+            s.FindProperty("_closedVisual").objectReferenceValue=a;s.FindProperty("_openedVisual").objectReferenceValue=b;
+            var items=s.FindProperty("_reward.items");items.arraySize=1;
+            var line=items.GetArrayElementAtIndex(0);line.FindPropertyRelative("itemId").intValue=item;line.FindPropertyRelative("count").intValue=count;
+        });return go;
+    };
+    chest("암릉 안쪽의 상자","rb_isle_ridge_cache",cavePos,potion.itemId,1);
+    var sluiceChest=chest("수문 뒤의 상자","rb_isle_sluice_cache",chestPos,secondPotion.itemId,2);
+    var reveal=make("물길이 통하면 드러나는 상자",root.transform,chestPos);
+    present(reveal,"rb_isle_sluice_open",null,sluiceChest);
+    var flowReveal=make("수문 방류",root.transform,outlet.position);
+    Undo.RecordObject(outlet.gameObject,rootName);
+    present(flowReveal,"rb_isle_sluice_open",null,outlet.gameObject);
+    UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+    Undo.CollapseUndoOperations(group);
+    return "의뢰 1, 수문 2, 상자 2 배치. 씬 저장 전 조작 위치와 판의 움직임을 확인하세요.";
+} catch {Undo.RevertAllDownToGroup(group);throw;}

@@ -1,0 +1,45 @@
+// 같은 카메라로 지형과 설치물을 비교한다.
+const string stage = "after";
+var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+if (scene.name != "RiverBasin4km") throw new InvalidOperationException("호수 지형을 열어야 합니다.");
+var points = new [] {
+    new Vector3(1112,36,836),new Vector3(1400,18,805),new Vector3(2828,43,985),new Vector3(643,138,2137)
+};
+var offsets = new [] {
+    new Vector3(10,9,32),new Vector3(-9,5,-16),new Vector3(-31,29,-48),new Vector3(45,21,-56)
+};
+var names = new [] { "ridge","landing","sluice","wetland" };
+if(stage=="approach"){
+    points=new[]{new Vector3(1112,34,836),new Vector3(1416,16.6f,795),new Vector3(2824.4f,41.7f,990),new Vector3(636,138.2f,2147),new Vector3(1107.5f,32.3f,824.8f),new Vector3(1111.67f,31.8f,817.7f)};
+    offsets=new[]{new Vector3(3,1.4f,17),new Vector3(-5.7f,2.1f,-6.8f),new Vector3(7.4f,4.1f,5.7f),new Vector3(22,2,-23),new Vector3(3.2f,.3f,3.8f),new Vector3(-1.9f,.9f,3.1f)};
+    names=new[]{"ridge","landing","sluice","wetland","passage","chamber"};
+}
+var cameraObject = new GameObject("호수 섬 검수용 카메라");
+var camera = cameraObject.AddComponent<Camera>();
+var previous = RenderTexture.active;
+var target = RenderTexture.GetTemporary(1000,600,24);
+var photo = new Texture2D(1000,600,TextureFormat.RGB24,false);
+try {
+    camera.enabled = false;
+    camera.scene = scene;
+    camera.fieldOfView = 53;
+    camera.nearClipPlane = .15f;
+    camera.farClipPlane = 1500;
+    camera.targetTexture = target;
+    for (int i=0;i<points.Length;i++){
+        camera.transform.position = points[i]+offsets[i];
+        camera.transform.LookAt(points[i]);
+        camera.Render();
+        RenderTexture.active = target;
+        photo.ReadPixels(new Rect(0,0,target.width,target.height),0,0);
+        photo.Apply();
+        System.IO.File.WriteAllBytes("docs/work-status/evidence/lake-islands/"+stage+"-"+names[i]+".jpg",photo.EncodeToJPG(88));
+    }
+} finally {
+    camera.targetTexture = null;
+    RenderTexture.active = previous;
+    RenderTexture.ReleaseTemporary(target);
+    UnityEngine.Object.DestroyImmediate(photo);
+    UnityEngine.Object.DestroyImmediate(cameraObject);
+}
+return "촬영 "+points.Length;

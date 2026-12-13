@@ -1,0 +1,52 @@
+// 굴 입구 뒤의 굽은 통로를 현재 지형에 매입한다. 기존 세계 수면과 지형 원본은 보존한다.
+var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+var root=GameObject.Find("호수 섬 조형").transform;
+if(root.Find("CaveChamber")||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("굴 내부가 이미 있거나 편집 모드가 아닙니다.");
+var tile=Terrain.activeTerrains.Single(t=>t.name=="Terrain_2_1");var data=tile.terrainData;var origin=tile.GetPosition();
+if(!AssetDatabase.GetAssetPath(data).EndsWith("Terrain_2_1_LakeIslandRelief.asset"))throw new Exception("전용 지형 확인");
+var model=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/WorldBuilder/LakeIslandArt/CaveChamber.fbx");
+if(!model||model.GetComponentInChildren<Renderer>().sharedMaterials.Any(m=>!m.IsKeywordEnabled("_NORMALMAP")))throw new Exception("굴 내부의 법선 재질 확인");
+var start=new Vector3(1112,30.99f,832.4f);
+var stations=new[]{new Vector3(0,0,2.34f),new Vector3(2,.15f,2.40f),new Vector3(3.5f,1.18f,2.37f),new Vector3(5,2.97f,2.38f),new Vector3(6.6f,4.52f,2.24f),new Vector3(8.1f,4.83f,2.25f),new Vector3(9.5f,4.13f,2.32f),new Vector3(11.1f,2.67f,2.44f),new Vector3(12.45f,1.27f,2.76f),new Vector3(13.7f,.58f,3.03f),new Vector3(15,.35f,2.93f),new Vector3(16.15f,.33f,2.51f)};
+Func<float,Vector3> station=depth=>{for(int i=1;i<stations.Length;i++)if(depth<=stations[i].x)return Vector3.Lerp(stations[i-1],stations[i],Mathf.InverseLerp(stations[i-1].x,stations[i].x,depth));return stations[stations.Length-1];};
+int x0=1098-(int)origin.x,z0=810-(int)origin.z,w=24,d=25;
+var patch=data.GetHeights(x0,z0,w,d);
+for(int z=0;z<d;z++)for(int x=0;x<w;x++){
+    float wx=x0+x+origin.x,wz=z0+z+origin.z,depth=start.z-wz;
+    var f=station(depth);
+    float dist=Mathf.Abs(wx-(start.x-f.y));
+    float blend=(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(f.z+1.6f,f.z+2.8f,dist)))
+        *(1-Mathf.SmoothStep(0,1,Mathf.InverseLerp(17.6f,19.1f,depth)))*Mathf.Clamp01((depth+2f)/1.2f);
+    patch[z,x]=Mathf.Lerp(patch[z,x],(start.y-origin.y)/data.size.y,blend);
+}
+data.SetHeights(x0,z0,patch);tile.Flush();
+// 좁은 동굴 바닥에서도 풀이 섞이지 않도록 지표의 기존 암반 레이어를 사용한다.
+int ar=data.alphamapResolution;int ax=Mathf.FloorToInt(x0*ar/data.size.x),az=Mathf.FloorToInt(z0*ar/data.size.z);
+int aw=Mathf.CeilToInt(w*ar/data.size.x),ad=Mathf.CeilToInt(d*ar/data.size.z);
+var alpha=data.GetAlphamaps(ax,az,aw,ad);
+int rock=Array.FindIndex(data.terrainLayers,l=>l.name=="Rock");
+for(int z=0;z<ad;z++)for(int x=0;x<aw;x++){
+    float wx=origin.x+(ax+x+.5f)*data.size.x/ar,wz=origin.z+(az+z+.5f)*data.size.z/ar;float depth=start.z-wz;var f=station(depth);
+    if(depth< -2 || depth>18)continue;
+    float a=(1-Mathf.Clamp01((Mathf.Abs(wx-start.x+f.y)-f.z)/3.5f))*.96f;
+    for(int k=0;k<alpha.GetLength(2);k++)alpha[z,x,k]*=1-a;
+    alpha[z,x,rock]+=a;
+}
+data.SetAlphamaps(ax,az,alpha);EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);
+var chamber=(GameObject)PrefabUtility.InstantiatePrefab(model,root);chamber.transform.position=start;
+PrefabUtility.RecordPrefabInstancePropertyModifications(chamber.transform);
+var mf=chamber.GetComponentInChildren<MeshFilter>();mf.gameObject.AddComponent<MeshCollider>().sharedMesh=mf.sharedMesh;
+root.Find("CaveRewardSpot").position=start+new Vector3(-.33f,0,-14.7f);
+foreach(var lightData in new[]{new Vector4(-4.7f,2.3f,-7.1f,4.7f),new Vector4(-.5f,2.85f,-14.2f,5.7f)}){
+    var go=new GameObject("굴 안쪽 반사광");go.transform.SetParent(chamber.transform,false);go.transform.localPosition=new Vector3(lightData.x,lightData.y,lightData.z);
+    var light=go.AddComponent<Light>();light.type=LightType.Point;light.range=lightData.w;light.intensity=.96f;light.color=lightData.z< -10?new Color(1,.79f,.49f):new Color(.59f,.74f,1);light.shadows=LightShadows.None;
+}
+// 굴을 덮던 흙을 걷어낸 두 버드나무를 능선 바깥 비탈에 다시 심는다.
+var trees=scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<Transform>(true)).Where(t=>t.name.StartsWith("WillowTree_")&&PrefabUtility.GetOutermostPrefabInstanceRoot(t.gameObject)==t.gameObject).ToArray();
+foreach(var q in new[]{new Vector4(1110,821.6f,1089,817),new Vector4(1114.9f,821.3f,1128,809)}){
+    var tree=trees.SingleOrDefault(t=>Mathf.Abs(t.position.x-q.x)<.22f&&Mathf.Abs(t.position.z-q.y)<.22f);
+    if(!tree)continue;var p=new Vector3(q.z,0,q.w);p.y=tile.SampleHeight(p)+origin.y-.1f;tree.position=p;PrefabUtility.RecordPrefabInstancePropertyModifications(tree);
+}
+Physics.SyncTransforms();UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("굴 저장 실패");
+return "굴 입구 "+start+" 보상실 "+root.Find("CaveRewardSpot").position;

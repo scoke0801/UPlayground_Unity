@@ -1,0 +1,38 @@
+var root=GameObject.Find("호수 섬 조형").transform;
+var scene=root.gameObject.scene;
+var decor=root.Find("암릉 물가 식생");
+const string dir="Assets/WorldBuilder/LakeIslandArt/";
+var old=decor.Find("Shrine_StoneLantern");
+if(!old||decor.Find("CaveLantern")||EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("석등 교체 대상 확인");
+var lamp=(GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(dir+"CaveLantern.fbx"),decor);
+lamp.transform.SetPositionAndRotation(new Vector3(1113.22f,30.95f,818.04f),Quaternion.Euler(0,14,0));
+PrefabUtility.RecordPrefabInstancePropertyModifications(lamp.transform);
+var glow=decor.Find("돌등 불빛").GetComponent<Light>();
+glow.transform.position=lamp.transform.position+Vector3.up*.646f;
+glow.intensity=1.13f;glow.range=3.55f;glow.color=new Color(1,.57f,.24f);
+Undo.DestroyObjectImmediate(old.gameObject);
+foreach(var name in new[]{"CaveRidge","CaveChamber"}){
+    var go=root.Find(name);var r=go.GetComponent<MeshRenderer>();
+    r.sharedMaterials=r.sharedMaterials.Select(m=>m.name=="LakeLimestone"?AssetDatabase.LoadAssetAtPath<Material>(dir+"CaveBedrock.mat"):m).ToArray();
+    PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+    var col=go.GetComponent<MeshCollider>();col.sharedMesh=go.GetComponent<MeshFilter>().sharedMesh;PrefabUtility.RecordPrefabInstancePropertyModifications(col);
+}
+var tile=Terrain.activeTerrains.Single(t=>t.name=="Terrain_2_1");
+foreach(Transform tr in decor){
+    if(tr.name!="ShoalStones")continue;
+    var p=tr.position;
+    var maxDrop=0f;
+    foreach(var v in tr.GetComponentInChildren<MeshFilter>().sharedMesh.vertices){
+        if(v.y>.18f)continue;
+        var q=tr.TransformPoint(v);maxDrop=Mathf.Max(maxDrop,q.y-tile.SampleHeight(q)-tile.GetPosition().y);
+    }
+    tr.position=p-Vector3.up*Mathf.Min(maxDrop*.72f+.12f,.64f*tr.localScale.x);
+    PrefabUtility.RecordPrefabInstancePropertyModifications(tr);
+}
+foreach(var light in root.Find("CaveChamber").GetComponentsInChildren<Light>()){
+    if(light.transform.position.z<822){light.color=new Color(1,.72f,.44f);light.intensity=2.3f;}
+}
+Physics.SyncTransforms();
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))throw new Exception("저장 실패");
+return lamp.GetComponent<Renderer>().bounds.ToString();

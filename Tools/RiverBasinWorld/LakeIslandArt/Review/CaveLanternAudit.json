@@ -1,0 +1,28 @@
+{
+  "triangles": 13664,
+  "size": [
+    0.6775323152542114,
+    0.7799999713897705,
+    1.1019999980926514
+  ],
+  "materials": [
+    "LakeLimestone",
+    "LakeIron",
+    "LakePaper"
+  ],
+  "min_z": 0.0,
+  "open_edges": 0,
+  "zero_area": 0,
+  "uv": "SurfaceUV",
+  "roundtrip": {
+    "meshes": 1,
+    "triangles": 13664,
+    "slots": 3,
+    "polygons_per_slot": [
+      6060,
+      1992,
+      36
+    ],
+    "custom_normals": true
+  }
+}

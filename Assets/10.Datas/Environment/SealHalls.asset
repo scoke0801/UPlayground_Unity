@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc5daf206debe894c856efa574fd8c0b, type: 3}
+  m_Name: SealHalls
+  m_EditorClassIdentifier: Assembly-CSharp::UPlayGround.Gameplay.World.SealHallSettingsSO
+  feedback: {fileID: 11400000, guid: ccda2d4e6b52bbd4eb1c239223851501, type: 2}
+  dropHeight: 3
+  dropSeconds: 0.65
+  shieldTravel: 1.8
+  sightStep: 0.75
+  spell: 01000000020000000300000001000000
+  linkedShields: 030000000700000006000000
+  initialShields: 2
+  archiveGuards:
+  - Enemy_P09_Armor06_DualSword
+  - Enemy_P09_Armor06_SwordShield
+  - Enemy_P09_Armor06_Staff_F
+  cryptGuards:
+  - Enemy_P09_Armor06_SwordShield
+  - Enemy_P09_Armor06_DualAxe
+  - Enemy_P09_Armor06_DualSword
+  galleryGuards:
+  - Enemy_P09_Armor07_GreatSword
+  - Enemy_P09_Armor06_Staff_F
+  - Enemy_P09_Armor06_Staff_M
+  northCourtGuards:
+  - Enemy_P09_Armor06_DualSword
+  - Enemy_P09_Armor06_Staff_F
+  westCourtGuards:
+  - Enemy_P09_Armor06_SwordShield
+  - Enemy_P09_Armor06_DualAxe
+  guardian: BossShrineGuardian
+  crossInterval: 10
+  warningSeconds: 2.2
+  recoverySeconds: 2
+  flashSeconds: 0.3
+  pollSeconds: 0.25
+  crossRadius: 3
+  crossDamage: 45
+  poiseDamage: 20
+  arenaRadius: 20
+  rayWidth: 0.4
+  rayThickness: 0.055
+  rayLength: 8
+  wardHeight: 3.2

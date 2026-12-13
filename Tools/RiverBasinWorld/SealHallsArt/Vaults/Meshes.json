@@ -1,0 +1,549 @@
+{
+  "SealVaultHalls": {
+    "objects": 20,
+    "triangles": 300676,
+    "size": 19013708
+  },
+  "SealVaultPassages": {
+    "objects": 16,
+    "triangles": 83840,
+    "size": 4854956
+  },
+  "objects": {
+    "Wall_Sanctum": {
+      "triangles": 16432,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold",
+        "SH_Slate"
+      ],
+      "uv": 49296,
+      "original_slots": [
+        "Stone",
+        "Trim",
+        "Gold"
+      ]
+    },
+    "Decor_Sanctum": {
+      "triangles": 15748,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Glass",
+        "SH_Banner"
+      ],
+      "uv": 47244,
+      "original_slots": [
+        "Trim",
+        "Slate",
+        "Gold",
+        "Glass",
+        "Banner"
+      ]
+    },
+    "Floor_Sanctum": {
+      "triangles": 188,
+      "materials": [
+        "SH_Floor"
+      ],
+      "uv": 564,
+      "original_slots": [
+        "Floor"
+      ]
+    },
+    "Roof_Sanctum": {
+      "triangles": 28572,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Glass"
+      ],
+      "uv": 85716,
+      "original_slots": [
+        "Slate",
+        "Gold",
+        "Glass"
+      ]
+    },
+    "Floor_Library": {
+      "triangles": 28,
+      "materials": [
+        "SH_Floor"
+      ],
+      "uv": 84,
+      "original_slots": [
+        "Floor"
+      ]
+    },
+    "Wall_Library": {
+      "triangles": 10032,
+      "materials": [
+        "SH_Stone",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Trim",
+        "SH_Iron",
+        "SH_Glass"
+      ],
+      "uv": 30096,
+      "original_slots": [
+        "Stone",
+        "Slate",
+        "Gold"
+      ]
+    },
+    "Decor_Library": {
+      "triangles": 33316,
+      "materials": [
+        "SH_Trim",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Banner",
+        "SH_Slate"
+      ],
+      "uv": 99948,
+      "original_slots": [
+        "Trim",
+        "Gold",
+        "Iron",
+        "Glass",
+        "Banner",
+        "Slate"
+      ]
+    },
+    "Roof_Library": {
+      "triangles": 19424,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Glass",
+        "SH_Trim"
+      ],
+      "uv": 58272,
+      "original_slots": [
+        "Slate",
+        "Gold",
+        "Glass",
+        "Trim"
+      ]
+    },
+    "Floor_Crypt": {
+      "triangles": 92,
+      "materials": [
+        "SH_Floor",
+        "SH_Stone"
+      ],
+      "uv": 276,
+      "original_slots": [
+        "Floor",
+        "Stone"
+      ]
+    },
+    "Wall_Crypt": {
+      "triangles": 10032,
+      "materials": [
+        "SH_Stone",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Trim",
+        "SH_Iron",
+        "SH_Glass"
+      ],
+      "uv": 30096,
+      "original_slots": [
+        "Stone",
+        "Slate",
+        "Gold"
+      ]
+    },
+    "Decor_Crypt": {
+      "triangles": 36916,
+      "materials": [
+        "SH_Trim",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Banner",
+        "SH_Slate"
+      ],
+      "uv": 110748,
+      "original_slots": [
+        "Trim",
+        "Gold",
+        "Iron",
+        "Glass",
+        "Banner",
+        "Slate"
+      ]
+    },
+    "Roof_Crypt": {
+      "triangles": 24720,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Trim",
+        "SH_Stone",
+        "SH_Glass"
+      ],
+      "uv": 74160,
+      "original_slots": [
+        "Slate",
+        "Gold",
+        "Trim",
+        "Stone"
+      ]
+    },
+    "Floor_Vestibule": {
+      "triangles": 28,
+      "materials": [
+        "SH_Floor"
+      ],
+      "uv": 84,
+      "original_slots": [
+        "Floor"
+      ]
+    },
+    "Wall_Vestibule": {
+      "triangles": 7544,
+      "materials": [
+        "SH_Stone",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Trim",
+        "SH_Iron",
+        "SH_Glass"
+      ],
+      "uv": 22632,
+      "original_slots": [
+        "Stone",
+        "Slate",
+        "Gold"
+      ]
+    },
+    "Decor_Vestibule": {
+      "triangles": 28548,
+      "materials": [
+        "SH_Trim",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Banner",
+        "SH_Slate"
+      ],
+      "uv": 85644,
+      "original_slots": [
+        "Trim",
+        "Gold",
+        "Iron",
+        "Glass",
+        "Banner",
+        "Slate"
+      ]
+    },
+    "Roof_Vestibule": {
+      "triangles": 15336,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Stone",
+        "SH_Glass"
+      ],
+      "uv": 46008,
+      "original_slots": [
+        "Slate",
+        "Gold",
+        "Stone"
+      ]
+    },
+    "Floor_Gallery": {
+      "triangles": 28,
+      "materials": [
+        "SH_Floor"
+      ],
+      "uv": 84,
+      "original_slots": [
+        "Floor"
+      ]
+    },
+    "Wall_Gallery": {
+      "triangles": 7544,
+      "materials": [
+        "SH_Stone",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Trim",
+        "SH_Iron",
+        "SH_Glass"
+      ],
+      "uv": 22632,
+      "original_slots": [
+        "Stone",
+        "Slate",
+        "Gold"
+      ]
+    },
+    "Decor_Gallery": {
+      "triangles": 30548,
+      "materials": [
+        "SH_Trim",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Banner",
+        "SH_Slate"
+      ],
+      "uv": 91644,
+      "original_slots": [
+        "Trim",
+        "Gold",
+        "Iron",
+        "Glass",
+        "Banner",
+        "Slate"
+      ]
+    },
+    "Roof_Gallery": {
+      "triangles": 15600,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Glass",
+        "SH_Banner"
+      ],
+      "uv": 46800,
+      "original_slots": [
+        "Slate",
+        "Gold",
+        "Glass",
+        "Banner"
+      ]
+    },
+    "Floor_North": {
+      "triangles": 92,
+      "materials": [
+        "SH_Floor"
+      ],
+      "uv": 276,
+      "original_slots": [
+        "Floor"
+      ]
+    },
+    "Wall_North": {
+      "triangles": 8864,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold"
+      ],
+      "uv": 26592,
+      "original_slots": [
+        "Stone",
+        "Trim",
+        "Gold"
+      ]
+    },
+    "Decor_North": {
+      "triangles": 5780,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Banner"
+      ],
+      "uv": 17340,
+      "original_slots": [
+        "Trim",
+        "Slate",
+        "Gold",
+        "Iron",
+        "Glass",
+        "Banner"
+      ]
+    },
+    "Roof_North": {
+      "triangles": 9000,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Glass",
+        "SH_Iron",
+        "SH_Stone"
+      ],
+      "uv": 27000,
+      "original_slots": []
+    },
+    "Floor_West": {
+      "triangles": 100,
+      "materials": [
+        "SH_Floor"
+      ],
+      "uv": 300,
+      "original_slots": [
+        "Floor"
+      ]
+    },
+    "Wall_West": {
+      "triangles": 10120,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold"
+      ],
+      "uv": 30360,
+      "original_slots": [
+        "Stone",
+        "Trim",
+        "Gold"
+      ]
+    },
+    "Decor_West": {
+      "triangles": 4016,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Banner"
+      ],
+      "uv": 12048,
+      "original_slots": [
+        "Trim",
+        "Slate",
+        "Gold",
+        "Iron",
+        "Glass",
+        "Banner"
+      ]
+    },
+    "Roof_West": {
+      "triangles": 9520,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Glass",
+        "SH_Iron",
+        "SH_Stone"
+      ],
+      "uv": 28560,
+      "original_slots": []
+    },
+    "Floor_East": {
+      "triangles": 84,
+      "materials": [
+        "SH_Floor"
+      ],
+      "uv": 252,
+      "original_slots": [
+        "Floor"
+      ]
+    },
+    "Wall_East": {
+      "triangles": 8848,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold"
+      ],
+      "uv": 26544,
+      "original_slots": [
+        "Stone",
+        "Trim",
+        "Gold"
+      ]
+    },
+    "Decor_East": {
+      "triangles": 5512,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass"
+      ],
+      "uv": 16536,
+      "original_slots": [
+        "Trim",
+        "Slate",
+        "Gold",
+        "Iron",
+        "Glass"
+      ]
+    },
+    "Roof_East": {
+      "triangles": 6456,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Glass",
+        "SH_Iron",
+        "SH_Stone"
+      ],
+      "uv": 19368,
+      "original_slots": []
+    },
+    "Floor_South": {
+      "triangles": 76,
+      "materials": [
+        "SH_Floor"
+      ],
+      "uv": 228,
+      "original_slots": [
+        "Floor"
+      ]
+    },
+    "Wall_South": {
+      "triangles": 7592,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold"
+      ],
+      "uv": 22776,
+      "original_slots": [
+        "Stone",
+        "Trim",
+        "Gold"
+      ]
+    },
+    "Decor_South": {
+      "triangles": 2376,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Stone",
+        "SH_Banner"
+      ],
+      "uv": 7128,
+      "original_slots": [
+        "Trim",
+        "Slate",
+        "Gold",
+        "Iron",
+        "Glass",
+        "Stone",
+        "Banner"
+      ]
+    },
+    "Roof_South": {
+      "triangles": 5404,
+      "materials": [
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Glass",
+        "SH_Iron",
+        "SH_Stone"
+      ],
+      "uv": 16212,
+      "original_slots": []
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "North": {
+    "floor_misses": [],
+    "clearance_hits": [],
+    "side_wall_misses": [],
+    "rect_hits": []
+  },
+  "West": {
+    "floor_misses": [],
+    "clearance_hits": [],
+    "side_wall_misses": [],
+    "rect_hits": []
+  },
+  "East": {
+    "floor_misses": [],
+    "clearance_hits": [],
+    "side_wall_misses": [],
+    "rect_hits": []
+  },
+  "South": {
+    "floor_misses": [],
+    "clearance_hits": [],
+    "side_wall_misses": [],
+    "rect_hits": []
+  },
+  "mesh_summary": {
+    "Floor_North": {
+      "triangles": 92,
+      "uv": 276,
+      "materials": [
+        "SH_Floor"
+      ]
+    },
+    "Wall_North": {
+      "triangles": 4944,
+      "uv": 14832,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold"
+      ]
+    },
+    "Decor_North": {
+      "triangles": 7012,
+      "uv": 21036,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Banner"
+      ]
+    },
+    "Floor_West": {
+      "triangles": 100,
+      "uv": 300,
+      "materials": [
+        "SH_Floor"
+      ]
+    },
+    "Wall_West": {
+      "triangles": 5640,
+      "uv": 16920,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold"
+      ]
+    },
+    "Decor_West": {
+      "triangles": 5040,
+      "uv": 15120,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Banner"
+      ]
+    },
+    "Floor_East": {
+      "triangles": 84,
+      "uv": 252,
+      "materials": [
+        "SH_Floor"
+      ]
+    },
+    "Wall_East": {
+      "triangles": 4928,
+      "uv": 14784,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold"
+      ]
+    },
+    "Decor_East": {
+      "triangles": 6128,
+      "uv": 18384,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass"
+      ]
+    },
+    "Floor_South": {
+      "triangles": 76,
+      "uv": 228,
+      "materials": [
+        "SH_Floor"
+      ]
+    },
+    "Wall_South": {
+      "triangles": 4232,
+      "uv": 12696,
+      "materials": [
+        "SH_Stone",
+        "SH_Trim",
+        "SH_Gold"
+      ]
+    },
+    "Decor_South": {
+      "triangles": 2856,
+      "uv": 8568,
+      "materials": [
+        "SH_Trim",
+        "SH_Slate",
+        "SH_Gold",
+        "SH_Iron",
+        "SH_Glass",
+        "SH_Stone",
+        "SH_Banner"
+      ]
+    }
+  }
+}

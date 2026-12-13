@@ -1,0 +1,91 @@
+{
+  "North": {
+    "samples": 11692,
+    "roof_only_miss": 0,
+    "sealed_by_lintel": 0,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 7.695,
+    "blocked": [],
+    "floor_hits": []
+  },
+  "Library": {
+    "samples": 22528,
+    "roof_only_miss": 0,
+    "sealed_by_lintel": 0,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 10.683
+  },
+  "West": {
+    "samples": 14086,
+    "roof_only_miss": 0,
+    "sealed_by_lintel": 0,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 6.695,
+    "blocked": [],
+    "floor_hits": []
+  },
+  "Vestibule": {
+    "samples": 14208,
+    "roof_only_miss": 0,
+    "sealed_by_lintel": 0,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 8.683
+  },
+  "East": {
+    "samples": 8481,
+    "roof_only_miss": 0,
+    "sealed_by_lintel": 0,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 6.095,
+    "blocked": [],
+    "floor_hits": []
+  },
+  "Gallery": {
+    "samples": 15072,
+    "roof_only_miss": 0,
+    "sealed_by_lintel": 0,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 7.683
+  },
+  "South": {
+    "samples": 7196,
+    "roof_only_miss": 0,
+    "sealed_by_lintel": 0,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 6.395,
+    "blocked": [],
+    "floor_hits": []
+  },
+  "Crypt": {
+    "samples": 21888,
+    "roof_only_miss": 0,
+    "sealed_by_lintel": 0,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 8.283
+  },
+  "Sanctum": {
+    "samples": 25152,
+    "roof_only_miss": 547,
+    "sealed_by_lintel": 547,
+    "unsealed": 0,
+    "reversed": 0,
+    "examples": [],
+    "lowest": 13.0
+  }
+}

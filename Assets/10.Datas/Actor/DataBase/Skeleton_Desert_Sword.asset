@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Skeleton_Desert_Sword
+  m_EditorClassIdentifier: 
+  actorId: Skeleton_Desert_Sword
+  displayName: "\uC0AC\uB9C9 \uC2A4\uCF08\uB808\uD1A4 \uAC80\uBCD1"
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 3419873729010256960, guid: d89985e307d84cb485aeb684fa6853f3, type: 3}
+  attributeProfile: {fileID: 11400000, guid: b14b326284a2a17498644cae0b90f5d2, type: 2}
+  poiseData: {fileID: 11400000, guid: 4bd7e852f5bd43a45b4d54f93ab15955, type: 2}
+  monsterProfile: {fileID: 11400000, guid: e182889e39a7edb43ad694b758bb075c, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 43326ab0ea20aab45abf6f766ae6d3f1, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 706893ce903ca58418fef79bfc049cb0, type: 2}
+  grade: 0
+  level: 1
+  combatElement: 4
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: a36885534fe9fce4a82d299e8c581c67, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: be9891787abd71b4aa545642b3efea41, type: 2}
+  behaviorData: {fileID: 11400000, guid: 8cdec87c84c76d54b8eb326c1a8507c2, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 11400000, guid: adf319caf21d6c14d915a0ba06f5060e, type: 2}
+  recruitableAs: 0
+  expReward: 18
+  goldReward: 0

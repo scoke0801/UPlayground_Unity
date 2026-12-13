@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Skeleton_Swamp_Bow
+  m_EditorClassIdentifier: 
+  actorId: Skeleton_Swamp_Bow
+  displayName: "\uB2AA\uC9C0 \uC2A4\uCF08\uB808\uD1A4 \uD65C\uBCD1"
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 2958235525795261733, guid: 52954db6df764764aa295e7b3f20f5d4, type: 3}
+  attributeProfile: {fileID: 11400000, guid: bdc9c7bf24c6cf948b458b50035b3370, type: 2}
+  poiseData: {fileID: 11400000, guid: 1ca6e7a3ce0ef80438f07b798a7d1af9, type: 2}
+  monsterProfile: {fileID: 11400000, guid: 7e3475801cc24184c93c0bad4ba7dd64, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 5c23c0c9e6ba0994fa2868948f5dc6a4, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 5264221d0883a1b429f20a46954aa211, type: 2}
+  grade: 0
+  level: 1
+  combatElement: 3
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 06751e029ae3bae45b6124a37f87ebfd, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: be9891787abd71b4aa545642b3efea41, type: 2}
+  behaviorData: {fileID: 11400000, guid: f9b48092063b90f4880cb88b1fa8d756, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 18
+  goldReward: 0

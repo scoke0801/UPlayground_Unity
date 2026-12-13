@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4695968192567670784
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7952999846827242560, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: m_Name
+      value: MonsterActor_Skeleton_Cinder_Sword
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543998783929395622, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 573658443645301507, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 7470360935802147964, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 2223969965316114331, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1153a2a4469045d5aaeffef7f9efd732, type: 2}
+    - target: {fileID: 2223969965316114331, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1153a2a4469045d5aaeffef7f9efd732, type: 2}
+    - target: {fileID: 1863702510690353739, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1153a2a4469045d5aaeffef7f9efd732, type: 2}
+    - target: {fileID: 1863702510690353739, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1153a2a4469045d5aaeffef7f9efd732, type: 2}
+    - target: {fileID: 2261282356501536058, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 964717474032237841, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 5761059366453232804, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d94792d2626c46a1b72b490c4ee4c48d, type: 2}
+    - target: {fileID: 6512990837252671711, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1153a2a4469045d5aaeffef7f9efd732, type: 2}
+    - target: {fileID: 6512990837252671711, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1153a2a4469045d5aaeffef7f9efd732, type: 2}
+    - target: {fileID: 5189086674232408491, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 6582680004652293834, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 484257010916030461, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 2488691773460838874, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 2275724338607418405, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 4367441922185575871, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: _actorId
+      value: Skeleton_Cinder_Sword
+      objectReference: {fileID: 0}
+    - target: {fileID: 4367441922185575871, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: _definition
+      value: 
+      objectReference: {fileID: 11400000, guid: bd291e8c43dc475e960e5a13acf8ef41, type: 2}
+    - target: {fileID: 8106099967646570245, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 7373613709672381444, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    - target: {fileID: 3089494393516528458, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1153a2a4469045d5aaeffef7f9efd732, type: 2}
+    - target: {fileID: 3089494393516528458, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 1153a2a4469045d5aaeffef7f9efd732, type: 2}
+    - target: {fileID: 294260395705818572, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: b80c305623f5467fb38f78ed8c5df25f, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: bc4876f2938cfeb49a04630e559dfc84, type: 3}

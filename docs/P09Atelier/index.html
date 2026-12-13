@@ -1,0 +1,73 @@
+﻿<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>열두 벌의 옷과 주름 • P09 Atelier</title><style>
+:root{--gold:#e0bf8c;--fg:#f4efe5;--dim:#bbc5cd;--line:#40505c;--paper:#111920}
+*{box-sizing:border-box}html{scroll-padding-top:90px}body{margin:0;color:var(--fg);font:16px/1.65 'Malgun Gothic',sans-serif;background:var(--paper)}
+main,header,nav,footer{max-width:1140px;margin:auto;padding-inline:4%}
+header{padding-block:45px 26px}h1,h2,h3{font-family:'Batang',serif;font-weight:600;margin:0;line-height:1.35;letter-spacing:-.04em}h1{font-size:clamp(30px,5vw,57px);margin:10px 0}
+small,code{color:var(--gold);font:13px/1.6 Consolas,monospace;letter-spacing:.09em;overflow-wrap:anywhere}p{margin:6px 0;color:var(--dim);word-break:keep-all}a,button{color:inherit;cursor:pointer;text-decoration:none;font:inherit}button{border:0;background:none;padding:0}button:hover,a:hover{color:var(--gold)}button:focus-visible,a:focus-visible{outline:2px solid var(--gold)}
+nav{backdrop-filter:blur(16px);position:sticky;top:0;z-index:2;background:#111920f7;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-block:1px solid var(--line);padding-block:10px;gap:6px}
+nav div{display:flex;gap:2px}nav a,nav button,dialog button{padding:6px 11px;font-size:14px}nav [aria-pressed=true]{background:var(--gold);color:#12191c}
+section{padding:32px 0 38px;border-bottom:1px solid var(--line)}
+h2{font-size:33px;display:flex;gap:20px;align-items:center;margin:0 0 18px}h2:after{content:"";height:1px;background:var(--line);flex:1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2.5%}article{min-width:0}article button{position:relative;display:block;width:100%;cursor:zoom-in}
+article button:after{content:"＋";position:absolute;right:10px;bottom:10px;color:white;padding:0 6px;border:1px solid #ffffff45}
+img{display:block;width:100%;height:auto;background:#222c35}h3{font-size:clamp(18px,2.4vw,26px);margin:12px 0 6px}
+article small{position:absolute;text-shadow:0 1px 4px #000;top:14px;left:16px;border-top:2px solid var(--gold);padding-top:3px}
+article p{font-size:15px}article code{font-size:12px;color:#abb3ba}
+footer{padding-block:36px 80px}footer p{font-size:14px}
+dialog{inset:0;border:1px solid #ffffff30;padding:0;background:#111920;color:white;max-height:96dvh;max-width:98vw}
+dialog::backdrop{background:#030608e8}dialog img{width:auto;max-width:95vw;max-height:82dvh;object-fit:contain;margin:auto}dialog .toolbar{display:flex;align-items:center;justify-content:space-evenly;gap:4px;padding:7px}
+#spread{display:grid;grid-template-columns:repeat(12,1fr);gap:2px}#spread a{position:relative}#spread a:hover{outline:1px solid var(--gold);z-index:1}
+details{margin-top:18px}summary{cursor:pointer;color:var(--gold);padding:6px 0;font-size:14px}
+@media(max-width:840px){html{scroll-padding-top:118px}nav div{width:100%;justify-content:space-between}nav a,nav button{padding:5px 7px;font-size:13px}article p{font-size:13px}#spread{grid-template-columns:repeat(6,1fr)}article small{top:6px;left:7px;font-size:11px}dialog span{font-size:13px}}
+@media print{body{background:white;--fg:#131821;--dim:#30343a}nav,details{display:none}section{break-inside:avoid}}
+
+dialog{max-height:98dvh;max-width:98vw}.toolbar{border-top:1px solid var(--line)}.toolbar button:focus-visible{outline-offset:-2px}.toolbar #prev,.toolbar #next{font-size:21px;padding:0 15px}.toolbar button:hover{background:#243441}
+#film{display:flex;gap:2px}figure{position:relative;margin:0;min-width:0}
+figcaption{position:absolute;left:9px;top:9px;color:white;background:#0d1521bd;font-size:13px;padding:4px 10px}
+#film.pairing img{width:min(47vw,62dvh);height:auto}
+#film:not(.pairing) img{max-height:83dvh}
+#film:not(.pairing) figure:first-child,#film:not(.pairing) figcaption{display:none}
+.toolbar{flex-wrap:wrap}.toolbar span{max-width:100%;color:var(--gold);font-size:14px}
+#split{background:#e0bf8c;color:#141b20;padding-inline:13px}
+@media(max-width:680px){.toolbar span{width:100%;text-align:center;order:-1}.toolbar button{padding:6px 9px}#film.pairing img{width:48vw}figcaption{font-size:11px;left:4px;top:5px;padding:1px 5px}dialog{max-height:99dvh}#film:not(.pairing) img{max-height:73dvh}}
+@media(max-width:355px){nav a,nav button{padding:4px}}
+</style>
+<header><small>P09 &nbsp; ATELIER　 /　 COLLECTION 03</small><h1>열두 벌의 옷과 주름</h1><p>상세와 정면 사진을 누르면 수정 전후가 나란히 열립니다. 좌우 화살표로 착장을 바꾸거나 무채색 보기에서 옷의 윤곽을 살펴보세요.</p>
+<details open><summary>여섯 직업의 전체 착장</summary><div id="spread"><a href="#r0"><img width="960" height="1280" alt="근위기사" src="photos/Warrior_A_detail.jpg"></a><a href="#r0"><img width="960" height="1280" alt="북방 투사" src="photos/Warrior_B_detail.jpg"></a><a href="#r1"><img width="960" height="1280" alt="숲길 파수꾼" src="photos/Archer_A_detail.jpg"></a><a href="#r1"><img width="960" height="1280" alt="바람길 명궁" src="photos/Archer_B_detail.jpg"></a><a href="#r2"><img width="960" height="1280" alt="왕립 서고술사" src="photos/Mage_A_detail.jpg"></a><a href="#r2"><img width="960" height="1280" alt="유리탑 현자" src="photos/Mage_B_detail.jpg"></a><a href="#r3"><img width="960" height="1280" alt="그늘 추적자" src="photos/Rogue_A_detail.jpg"></a><a href="#r3"><img width="960" height="1280" alt="붉은 사막의 유랑객" src="photos/Rogue_B_detail.jpg"></a><a href="#r4"><img width="960" height="1280" alt="보랏빛 궁정백" src="photos/Noble_A_detail.jpg"></a><a href="#r4"><img width="960" height="1280" alt="백야의 사절" src="photos/Noble_B_detail.jpg"></a><a href="#r5"><img width="960" height="1280" alt="가죽 상점 주인" src="photos/Merchant_A_detail.jpg"></a><a href="#r5"><img width="960" height="1280" alt="먼 길의 행상" src="photos/Merchant_B_detail.jpg"></a></div></details></header>
+<nav><div><a href="#r0">전사</a><a href="#r1">궁수</a><a href="#r2">마법사</a><a href="#r3">도적</a><a href="#r4">귀족</a><a href="#r5">상인</a></div><div><button aria-pressed="true" data-view="detail">상세</button><button aria-pressed="false" data-view="front">정면</button><button aria-pressed="false" data-view="back">후면</button><button aria-pressed="false" data-view="run">달리기</button><button aria-pressed="false" data-view="clay">무채색</button></div></nav>
+<main><section id="r0"><h2><small>01</small>전사</h2><div class="pair"><article><button><img width="960" height="1280" src="photos/Warrior_A_detail.jpg" alt="전사 · 근위기사" data-id="Warrior_A"><small>A</small></button><h3>근위기사</h3><p>고정핀에 모인 붉은 망토가 견갑 위로 접히며 팔을 감싼다. 등에서는 반대편 무릎으로 길게 떨어진다.</p><code>Warrior_A</code></article><article><button><img width="960" height="1280" src="photos/Warrior_B_detail.jpg" alt="전사 · 북방 투사" data-id="Warrior_B"><small>B</small></button><h3>북방 투사</h3><p>짧은 판갑 위로 모피를 비스듬히 걸쳤다. 어깨를 덮는 털끝을 여러 층으로 나누고 길이를 달리했다.</p><code>Warrior_B</code></article></div></section>
+<section id="r1"><h2><small>02</small>궁수</h2><div class="pair"><article><button><img width="960" height="1280" src="photos/Archer_A_detail.jpg" alt="궁수 · 숲길 파수꾼" data-id="Archer_A"><small>A</small></button><h3>숲길 파수꾼</h3><p>이마를 둥글게 감싼 두건이 목 뒤로 접힌다. 턱 아래로 처진 녹색 숄은 한쪽 어깨까지 이어진다.</p><code>Archer_A</code></article><article><button><img width="960" height="1280" src="photos/Archer_B_detail.jpg" alt="궁수 · 바람길 명궁" data-id="Archer_B"><small>B</small></button><h3>바람길 명궁</h3><p>두 겹의 짧은 반망토를 한쪽 어깨에 고정했다. 깃 아래에서 바깥팔로 갈수록 자락이 벌어진다.</p><code>Archer_B</code></article></div></section>
+<section id="r2"><h2><small>03</small>마법사</h2><div class="pair"><article><button><img width="960" height="1280" src="photos/Mage_A_detail.jpg" alt="마법사 · 왕립 서고술사" data-id="Mage_A"><small>A</small></button><h3>왕립 서고술사</h3><p>무게에 눌린 고깔 끝이 옆으로 휘고 넓은 챙이 처진다. 가슴을 가로지르는 가는 사슬 아래로 긴 스톨을 내렸다.</p><code>Mage_A</code></article><article><button><img width="960" height="1280" src="photos/Mage_B_detail.jpg" alt="마법사 · 유리탑 현자" data-id="Mage_B"><small>B</small></button><h3>유리탑 현자</h3><p>목 뒤를 낮게 감싼 숄의 양 끝을 가슴의 보석으로 모았다. 긴 겉옷 양옆으로 밝은 안감이 보인다.</p><code>Mage_B</code></article></div></section>
+<section id="r3"><h2><small>04</small>도적</h2><div class="pair"><article><button><img width="960" height="1280" src="photos/Rogue_A_detail.jpg" alt="도적 · 그늘 추적자" data-id="Rogue_A"><small>A</small></button><h3>그늘 추적자</h3><p>얼굴선을 따라 두건 안쪽을 말아 넣었다. 복면은 코에서 볼까지 당기고 턱 밑에 여러 겹을 모았다.</p><code>Rogue_A</code></article><article><button><img width="960" height="1280" src="photos/Rogue_B_detail.jpg" alt="도적 · 붉은 사막의 유랑객" data-id="Rogue_B"><small>B</small></button><h3>붉은 사막의 유랑객</h3><p>입을 감싼 붉은 머플러를 목 뒤에서 묶었다. 두 갈래로 풀린 끝은 어깨 뒤를 타고 등으로 떨어진다.</p><code>Rogue_B</code></article></div></section>
+<section id="r4"><h2><small>05</small>귀족</h2><div class="pair"><article><button><img width="960" height="1280" src="photos/Noble_A_detail.jpg" alt="귀족 · 보랏빛 궁정백" data-id="Noble_A"><small>A</small></button><h3>보랏빛 궁정백</h3><p>깃털과 보석을 단 삼각모의 윗면에 눌린 자국을 냈다. 접어 올린 챙의 높이와 굴곡을 좌우 다르게 잡았다.</p><code>Noble_A</code></article><article><button><img width="960" height="1280" src="photos/Noble_B_detail.jpg" alt="귀족 · 백야의 사절" data-id="Noble_B"><small>B</small></button><h3>백야의 사절</h3><p>목에 모은 두 겹의 주름 깃이 어깨로 퍼진다. 옆구리에서 감아 올린 붉은 허리띠는 배 아래로 처진다.</p><code>Noble_B</code></article></div></section>
+<section id="r5"><h2><small>06</small>상인</h2><div class="pair"><article><button><img width="960" height="1280" src="photos/Merchant_A_detail.jpg" alt="상인 · 가죽 상점 주인" data-id="Merchant_A"><small>A</small></button><h3>가죽 상점 주인</h3><p>가죽 멜빵이 어깨를 따라 굽고 앞치마의 윗단이 가슴에서 살짝 처진다. 손이 닿는 곳에 주머니와 도구 고리를 달았다.</p><code>Merchant_A</code></article><article><button><img width="960" height="1280" src="photos/Merchant_B_detail.jpg" alt="상인 · 먼 길의 행상" data-id="Merchant_B"><small>B</small></button><h3>먼 길의 행상</h3><p>너비가 다른 띠를 겹쳐 감고 옆머리에서 모았다. 머리 위에 남는 천이 한쪽으로 접히도록 눌렀다.</p><code>Merchant_B</code></article></div></section></main>
+<footer><small>P09 CHARACTER BUILDER　 /　 UNITY EDITOR</small><p>남성 표준 체형에 맞춘 장비입니다. P09Builder에서 ‘프리셋 불러오기’를 선택한 뒤 <code>Assets/10.Datas/Actor/P09Atelier</code> 폴더에서 사진 아래 ID가 붙은 프리셋을 여세요.</p>
+<p>장비 프로필 <code>P09_Atelier</code>의 <code>Atelier</code> 슬롯으로도 바꿔 입을 수 있습니다. 무채색은 같은 모델의 재질을 임시로 통일해 찍었습니다. 달리기는 편집기에서 동작 한 장면을 촬영했습니다.</p></footer>
+<dialog aria-label="착장 확대">
+<div id="film" class="pairing"><figure><img id="was" alt=""><figcaption>수정 전</figcaption></figure><figure><img id="now" alt=""><figcaption>수정 후</figcaption></figure></div>
+<div class="toolbar"><button id="prev" aria-label="이전 착장">←</button><span></span><button id="next" aria-label="다음 착장">→</button><button id="split">수정 후 확대</button><button id="close">닫기</button></div></dialog>
+<script>
+const viewButtons=[...document.querySelectorAll('[data-view]')],cards=[...document.querySelectorAll('article img')],thumbs=[...document.querySelectorAll('#spread img')],modal=document.querySelector('dialog'),el=id=>document.getElementById(id);
+let selected=0,mode=viewButtons[0],pair=true;
+function url(path){return path}
+function change(btn){mode=btn;viewButtons.forEach(b=>b.setAttribute('aria-pressed',b===btn));cards.forEach((img,i)=>{img.src=thumbs[i].src=url('photos/'+img.dataset.id+'_'+btn.dataset.view+'.jpg')})}
+viewButtons.forEach(b=>b.onclick=()=>change(b));
+function show(i){
+ selected=(i+cards.length)%cards.length;
+ const current=cards[selected],v=mode.dataset.view,comparable=v==='detail'||v==='front';
+ el('film').classList.toggle('pairing',comparable&&pair);
+ el('split').hidden=!comparable;
+ el('split').textContent=pair?'수정 후 확대':'전후 비교';
+ if(comparable&&pair){el('was').src=url('before/'+current.dataset.id+'_'+v+'.jpg');el('was').alt=current.alt+' 수정 전'}
+ el('now').src=current.src;el('now').alt=current.alt+' 수정 후';
+ modal.querySelector('span').textContent=current.alt+' · '+mode.textContent;
+ if(!modal.open)modal.showModal()
+}
+cards.forEach((p,i)=>p.parentElement.onclick=()=>{pair=true;show(i)});
+el('prev').onclick=()=>show(selected-1);el('next').onclick=()=>show(selected+1);
+el('close').onclick=()=>modal.close();el('split').onclick=()=>{pair=!pair;show(selected)};
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+modal.onkeydown=e=>{if(e.key==='ArrowLeft')show(selected-1);if(e.key==='ArrowRight')show(selected+1)};
+change(mode);
+</script></html>

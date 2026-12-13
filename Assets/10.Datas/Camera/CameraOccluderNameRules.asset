@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: CameraOccluderNameRules
   m_EditorClassIdentifier: UPlayGround.Camera::UPlayGround.Data.CameraOccluderNameRulesSO
   _rules:
+  - namePattern: CaveChamber
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "호수 암릉 보상실의 굽은 암벽과 천장"
+  - namePattern: CaveRidge
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "서남 호수 암릉 아래 통로를 덮는 바위"
   - namePattern: StoneMazeWall_
     isPrefix: 1
     mode: 1
@@ -781,9 +791,9 @@ MonoBehaviour:
     note: "남서 호숫가 마을 구조물"
   - namePattern: WB_LabyrinthTower_Cloudspire
     isPrefix: 0
-    mode: 0
+    mode: 1
     coversInterior: 1
-    note: "미궁탑 증축부의 층간 석판과 실내 천장"
+    note: "미궁탑은 벽과 보행면이 한 메시여서 카메라 통과 시 층 전체가 흐려진다. 실내 천장 판정은 유지한다."
   - namePattern: SwampSolid_
     isPrefix: 1
     mode: 1

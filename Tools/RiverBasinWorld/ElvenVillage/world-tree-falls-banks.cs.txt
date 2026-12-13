@@ -1,0 +1,75 @@
+// 세계수 산정호의 수중 유입부와 양안 암반을 국소 재배치한다.
+var root=GameObject.Find("R1 · 산정호와 세계수");
+var rocks=root.transform.Find("폭포 협곡의 암반");
+var tile=Terrain.activeTerrains.Single(t=>t.GetPosition().x==512 && t.GetPosition().z==2048);
+var data=tile.terrainData;
+if(!data.name.StartsWith("Terrain_1_4_WaterfallCave") || !rocks || EditorApplication.isPlayingOrWillChangePlaymode)throw new Exception("산정호 동굴 지형과 편집 씬을 확인하세요.");
+var origin=tile.GetPosition();var step=data.heightmapScale;
+int ix=Mathf.FloorToInt((796-origin.x)/step.x),iz=Mathf.FloorToInt((2158-origin.z)/step.z);
+int nx=Mathf.CeilToInt(57/step.x)+1,nz=Mathf.CeilToInt(60/step.z)+1;
+var heights=data.GetHeights(ix,iz,nx,nz);
+for(int j=0;j<nz;j++)for(int i=0;i<nx;i++){
+    float x=origin.x+(ix+i)*step.x,z=origin.z+(iz+j)*step.z;
+    float side=z-2188, edge=side<0?848f+1.6f*Mathf.Sin(z*.36f):843.5f+2.4f*Mathf.Cos(z*.29f);
+    float shallow=Mathf.SmoothStep(0,1,Mathf.InverseLerp(edge-5,edge+4,x));
+    float bed=131.65f+.35f*Mathf.Sin((z+x*.4f)*.31f)+shallow*4.7f;
+    float blend=Mathf.SmoothStep(0,1,Mathf.InverseLerp(29,22,Mathf.Abs(side)))*Mathf.SmoothStep(0,1,Mathf.InverseLerp(796,806,x));
+    float h=heights[j,i]*data.size.y+origin.y;
+    if(h>bed && blend>0)heights[j,i]=(Mathf.Lerp(h,bed,blend)-origin.y)/data.size.y;
+}
+var stones="Assets/ExternalAssets/Environment/PolyartStudio/DreamscapeEastLands/Prefabs/Stones/";
+var models=new[]{"Cliffs/PF_EastLands_Cliff_02","Flat/PF_EastLands_FlatStone_Directional_01","Flat/PF_EastLands_FlatStone_03","Boulders/PF_EastLands_MedBoulder_04","RiverRocks/PF_EastLands_RiverRock_03","RiverRocks/PF_EastLands_RiverRock_Cluster_02","Boulders/PF_EastLands_BigBoulder_02","Flat/PF_EastLands_FlatStone_02","RiverRocks/PF_EastLands_RiverRock_01"};
+var prefabs=models.Select(n=>AssetDatabase.LoadAssetAtPath<GameObject>(stones+n+".prefab")).ToArray();
+if(prefabs.Any(p=>!p))throw new Exception("원본 바위 경로 확인 필요");
+// x, z, 긴 축 너비, 높이 비율. 한쪽은 긴 암반층, 맞은편은 낮은 돌출부와 자갈로 잇는다.
+var sites=new[]{new Vector4(855,2166,27,.66f),new Vector4(859,2150,23,.76f),new Vector4(865,2155,14,.82f),new Vector4(878,2168,8,.67f),new Vector4(882,2172,5,.7f),new Vector4(886,2170,4,.76f),new Vector4(858,2221,17,.63f),new Vector4(861,2211,12,.72f),new Vector4(879,2207,7,.78f)};
+var yaw=new[]{32f,16f,28f,71f,105f,16f,138f,117f,160f};
+var children=rocks.Cast<Transform>().ToArray();
+Undo.RegisterCompleteObjectUndo(data,"산정호 유입부 수중 사면");
+data.SetHeights(ix,iz,heights);tile.Flush();
+foreach(var c in children)Undo.DestroyObjectImmediate(c.gameObject);
+for(int i=0;i<sites.Length;i++){
+    var p=sites[i];var g=(GameObject)PrefabUtility.InstantiatePrefab(prefabs[i],rocks);
+    Undo.RegisterCreatedObjectUndo(g,"폭포 암반 배치");var tr=g.transform;
+    float ground=tile.SampleHeight(new Vector3(p.x,0,p.y))+origin.y;
+    tr.SetPositionAndRotation(new Vector3(p.x,ground,p.y),Quaternion.Euler(3+i%3,yaw[i],i<3?-8:4));
+    var rr=g.GetComponentsInChildren<Renderer>();var b=rr[0].bounds;foreach(var r in rr)b.Encapsulate(r.bounds);
+    float scale=p.z/Mathf.Max(b.size.x,b.size.z);tr.localScale=Vector3.Scale(tr.localScale,new Vector3(scale,scale*p.w,scale));
+    b=rr[0].bounds;foreach(var r in rr)b.Encapsulate(r.bounds);
+    tr.position+=Vector3.up*(ground-b.min.y-b.size.y*(i<3?.44f:.36f));
+    float u=(p.x-origin.x)/data.size.x,v=(p.y-origin.z)/data.size.z;
+    var normal=data.GetInterpolatedNormal(u,v);
+    var banking=Quaternion.FromToRotation(Vector3.up,Vector3.Slerp(Vector3.up,normal,.78f));
+    tr.rotation=banking*tr.rotation;
+    tr.position-=normal*(i<3?2.1f:1.15f);
+    PrefabUtility.RecordPrefabInstancePropertyModifications(tr);
+}
+var hero=rocks.GetChild(0);
+hero.localScale*=.78f;
+hero.position+=new Vector3(-3.8f,-1.6f,-2.2f);
+PrefabUtility.RecordPrefabInstancePropertyModifications(hero);
+var pos=new[]{new Vector2(852,2162),new Vector2(851,2158),new Vector2(856,2154),new Vector2(857,2211),new Vector2(853,2219),new Vector2(879,2209),new Vector2(882,2212)};
+var height=new[]{4.6f,2.7f,3.5f,2.2f,3.6f,2.4f,1.3f};
+for(int i=0;i<pos.Length;i++){
+    var p=pos[i];float h=tile.SampleHeight(new Vector3(p.x,0,p.y))+origin.y;
+    var pf=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/ExternalAssets/Environment/PolyartStudio/DreamscapeEastLands/Prefabs/Foliage/Trees/Osmanthus/PF_EastLands_Osmanthus_Bush_0"+(i%3+1)+".prefab");
+    var shrub=(GameObject)PrefabUtility.InstantiatePrefab(pf,rocks);
+    Undo.RegisterCreatedObjectUndo(shrub,"폭포 절벽 관목 배치");
+    var tr=shrub.transform;tr.position=new Vector3(p.x,h,p.y);tr.rotation=Quaternion.Euler(0,i*71,0);
+    var b=shrub.GetComponentsInChildren<Renderer>()[0].bounds;
+    tr.localScale*=height[i]/b.size.y;
+    b=shrub.GetComponentsInChildren<Renderer>()[0].bounds;
+    tr.position+=Vector3.up*(h-b.min.y-height[i]*.13f);
+    PrefabUtility.RecordPrefabInstancePropertyModifications(tr);
+}
+var mat=root.transform.Find("산정호에서 숲 마을까지/산정호 본 폭포").GetComponent<MeshRenderer>().sharedMaterial;
+if(mat.name=="WorldTreeWhitewater"){
+    Undo.RecordObject(mat,"산정호 낙수 거품 조정");
+    mat.SetFloat("_FoamAmount",.97f);
+    mat.SetFloat("_FoamStart",.14f);
+    mat.SetVector("_NoiseTiling",new Vector4(3.3f,1.7f,0,0));
+    EditorUtility.SetDirty(mat);AssetDatabase.SaveAssetIfDirty(mat);
+}
+EditorUtility.SetDirty(data);AssetDatabase.SaveAssetIfDirty(data);
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(root.scene);Physics.SyncTransforms();
+return "산정호 암반·관목 "+rocks.childCount+"개 / "+data.name;

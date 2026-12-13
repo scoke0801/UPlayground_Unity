@@ -29,8 +29,47 @@
 | `Imp` · `ImpGreen` · `ImpBlue` | 붉은·풀빛·푸른 임프 | 키 1.68m. 체력 110, 공격 18·22 |
 | `Puglin` · `PuglinRed` · `PuglinBlue` | 풀빛·붉은·푸른 퍼글린 | 키 0.93m. 체력 70, 공격 12·14, 이동·사거리 축소 |
 
+**지역 외형 8종**을 추가해 두 종의 등록 액터는 총 14종이다. [Unity 정면](evidence/external-creature-motions/bestiary-biomes.jpg)은 아래 표 순서, [후면](evidence/external-creature-motions/bestiary-biomes-rear.jpg)은 역순이다.
+
+| 환경 | 액터 ID | 표시 이름과 특징 |
+|---|---|---|
+| 얼음 | `ImpFrost` · `PuglinFrost` | 서리 임프·서리 퍼글린. 흰 결정과 푸른 균열 |
+| 늪지 | `ImpMarsh` · `PuglinMarsh` | 늪지 임프·늪지 퍼글린. 이끼와 주황 반점 |
+| 강가 | `ImpRiver` · `PuglinRiver` | 여울 임프·여울 퍼글린. 청록 물결과 주홍 비늘 |
+| 사막 | `ImpDune` · `PuglinDune` | 모래 임프·모래 퍼글린. 사암과 적갈색 띠 |
+
+Quaternius Bestiary BaseColor 2를 내장 ImageGen으로 편집했다. [원본 8장과 프롬프트](../../ArtSource/ExternalCreatureMotions/BestiaryVariants/Biomes/prompts.md), [Blender MCP 검수 장면](../../ArtSource/ExternalCreatureMotions/BestiaryVariants/Biomes/Biomes.blend)을 보존했다. 아래 경로의 종별 Materials에 재질과 텍스처, DataBase에 정의, Monster에 Variant와 각 .meta를 추가했다. Git 제외 경로 주의사항은 신규분에도 적용된다.
+
+Unity에서 8건의 ActorDatabase 단일 등록과 프리팹 양방향 연결, 렌더러 32개의 메시와 텍스처를 확인했다. Idle_Sword 0.3초 자세로 촬영했다. 월드 미배치이며 실제 지역 조명과 TPS 거리에서의 구분은 사용자 테스트 대기다.
+
+### 지역형 전투 능력치
+
+기존 6종은 유지했다. 지역형 8종은 약체 등급과 원종의 AbilitySet·모션·드롭·보상을 유지한다. [임프](../../Assets/10.Datas/Actor/Enemy/Imp/)와 [퍼글린](../../Assets/10.Datas/Actor/Enemy/Puglin/)에 각 ID별 MonsterProfile, MonsterScaling, AttributeProfile, BehaviorData, BreakGauge와 .meta를 두고 [액터 정의](../../Assets/10.Datas/Actor/DataBase/)에 연결했다. 이 경로는 Git 제외 대상이다. 전용 성장 곡선은 발급 시점의 기본 곡선을 복제해 약체 배율만 조절했으므로 공통 성장 곡선 변경 시 함께 비교한다.
+
+| 액터 | 속성 | 1레벨 체력 | 공격 배율 | 강인도 | 브레이크 한도 | 예상 처치 시간(초) |
+|---|---|---:|---:|---:|---:|---:|
+| ImpFrost | 물 | 160 | 1.00 | 24 | 30 | 1.706 |
+| ImpMarsh | 자연 | 148 | 1.04 | 18 | 45 | 1.531 |
+| ImpRiver | 물 | 126 | 0.95 | 12 | 35 | 1.303 |
+| ImpDune | 불 | 138 | 1.20 | 15 | 40 | 1.427 |
+| PuglinFrost | 물 | 136 | 1.02 | 18 | 20 | 1.450 |
+| PuglinMarsh | 자연 | 130 | 1.08 | 14 | 30 | 1.344 |
+| PuglinRiver | 물 | 117 | 0.98 | 9 | 25 | 1.210 |
+| PuglinDune | 불 | 122 | 1.24 | 11 | 28 | 1.262 |
+
+- 서리는 방어 3%와 높은 강인도를 주고 추격 배율을 1.06으로 낮췄다. 브레이크 노출 시 받는 피해가 1.4배다. 늪지는 행동 대기 0.42~0.98초로 연속 압박한다. 여울은 추격 1.36배와 낮은 강인도로 선제 견제에 약하다. 모래는 빗나가면 기본 대기 0.85~1.65초에 1~1.6초를 더한다. 독·빙결 효과는 추가하지 않았다.
+- Unity에서 MonsterStatBakeService로 산출한 최초 프로필과 MonsterStatCalculator의 1레벨 결과를 대조했다. 1·5·10·15·20·25·30·40·50레벨의 재스폰 공격력·강인도와 동레벨 예상 처치 시간 72건이 기준을 충족했다. ItemEconomyBalanceVerification.Analyze의 라온 기본 카타나 AbilitySet, 1.2초 간격·45초 분석, 강화 0단계, 밴드 1~3 실제 장비와 4~5 제안 장비, 브레이크·속성 상성 제외 조건이다. 약체 목표 1.5초 ±20%를 적용했다. MCP 응답이 끊겨 완료 시점에만 기록하는 계산 결과 파일로 확인했고, 디스크에서 고유 GUID 40개와 참조를 별도 대조했다.
+- 사용자 테스트 대기. 동레벨 단독전에서 서리의 브레이크 보상, 늪지의 다음 공격 간격, 여울의 접근 중 경직, 모래의 헛손질 후 반격 가능 여부를 확인한다. 혼합 무리에서는 여울과 늪지가 동시에 접근할 때 회피 여유를 확인한다.
+
+### 기본형과 강화 외형 4종
+
+기본형 `Imp`와 `Puglin`을 유지하고 기존 변형 4종의 재질에서 `_BaseMap`만 교체했다. 풀빛 임프는 검은 줄무늬와 청동 장식, 푸른 임프는 얼음빛 무늬와 금테, 붉은 퍼글린은 불꽃과 화산암, 푸른 퍼글린은 비늘과 마름모 등무늬로 구별한다. 전투 수치와 월드 배치는 그대로다.
+
+- Quaternius Bestiary의 BaseColor 2·3을 내장 ImageGen으로 편집했다. [제작 원본과 프롬프트](../../ArtSource/ExternalCreatureMotions/BestiaryVariants/prompts.md), [Blender MCP 앞뒤 검사 장면](../../ArtSource/ExternalCreatureMotions/BestiaryVariants/BestiaryVariants.blend)은 로컬 보관한다. [임프](../../Assets/10.Datas/Actor/Enemy/Imp/Materials/)와 [퍼글린](../../Assets/10.Datas/Actor/Enemy/Puglin/Materials/)의 `T_*_Champion.png` 4장과 각 .meta, 대응하는 기존 MAT 재질은 Git 제외 경로다.
+- Unity 재임포트 후 4종의 스킨 렌더러 16개에서 메시와 1024×1024 텍스처 참조를 확인했다. 같은 조명과 Idle_Sword 0.3초 자세로 [변경 전](evidence/external-creature-motions/bestiary-before.jpg) · [적용 후](evidence/external-creature-motions/bestiary-unity.jpg) · [후면](evidence/external-creature-motions/bestiary-rear.jpg)을 비교했다. 아래 전투 검증은 외형 변경 전 기록이다. 새 외형의 실제 TPS 거리와 야간 가독성은 사용자 테스트 대기다.
+
 - 모션은 스켈레톤 검병의 Humanoid 클립(대기·걷기·달리기·피격·사망·공격 2종)을 리타게팅했다. 전용 클립은 없다. Puglin 사망만 바닥 관통(0.28m)을 보정한 `Puglin_Death.anim`을 쓴다.
-- 데이터는 `Assets/10.Datas/Actor/Enemy/{Imp,Puglin}/`, 프리팹은 `Assets/03.Prefabs/Actor/Monster/Monster_*.prefab`(색 변형은 Prefab Variant)이다. `ActorDatabase`에 6건을 추가했다. 수치는 스켈레톤 검병을 기준으로 한 초기값이다.
+- 데이터는 `Assets/10.Datas/Actor/Enemy/{Imp,Puglin}/`, 프리팹은 `Assets/03.Prefabs/Actor/Monster/Monster_*.prefab`(색 변형은 Prefab Variant)이다. 수치는 스켈레톤 검병을 기준으로 한 초기값이다.
 - **Git 주의:** 위 데이터·프리팹 경로는 `.gitignore` 대상이라 `git status`에 보이지 않는다. 커밋하려면 Ditch Dog처럼 `git add -f`가 필요하다. 추적되는 `ActorDatabase.asset`만 커밋하면 다른 작업 폴더에서 참조가 끊긴다.
 - 확인함: Avatar 유효, +Z 정면, 6종 프리팹 외형과 공격 프레임의 무기 판정 위치(Editor 프리뷰), 액터·Ability 검사기에 새 에셋 오류 없음(아이콘·로컬라이즈 키 안내만), `MonsterAbilitySetIntegrationTests` 8개 통과(MotionKey 해석·AbilitySet 연결 포함), 격리 Play에서 Imp 소환 후 공격·걷기·달리기·피격 클립 재생.
 - 격리 Play 재확인: Imp·Puglin 모두 플레이어에게 접근해 피해를 입혔다(Imp 전투 뒤 체력 120→102.2, Puglin 전투 중 85.6→58). 두 종의 사망은 `killNearby` 치트로 처치해 재생을 확인했다.

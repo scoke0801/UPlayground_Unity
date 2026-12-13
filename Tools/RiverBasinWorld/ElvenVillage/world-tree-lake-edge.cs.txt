@@ -1,0 +1,81 @@
+// 산정호 동쪽 기슭에서 호수 수면과 물 판정이 함께 끝나게 한다.
+var lake=GameObject.Find("RiverBasin 수면/Water_1_4");
+var filter=lake.GetComponent<MeshFilter>();
+var mesh=filter.sharedMesh;
+var water=lake.GetComponent<UPlayGround.Components.FootstepWaterSurface>();
+var terrain=Terrain.activeTerrains.Single(t=>t.name=="Terrain_1_4");
+var data=terrain.terrainData;
+if(mesh.name!="Lake_Water_1_4" || !data.name.Contains("WaterfallCave") || water.queryMesh || mesh.subMeshCount!=1)
+    throw new Exception("산정호 수면과 동굴 지형 연결을 확인하세요.");
+Func<float,float> rim=z=>846f+2.4f*Mathf.Sin((z-2188)*.083f)+1.4f*Mathf.Sin((z-2188)*.164f+.7f);
+var vertices=mesh.vertices.ToList();
+var uv=mesh.uv.ToList();
+var normals=mesh.normals.ToList();
+var input=mesh.triangles;
+// 수계·지형을 재생성한 뒤 한 번 적용한다. 이미 절단된 메시와 지형은 보존한다.
+if(!input.Any(i=>{
+    var p=filter.transform.TransformPoint(vertices[i]);
+    return p.x>rim(p.z)+2;
+}))return "산정호 수면 경계가 이미 적용돼 있습니다.";
+var output=new List<int>(input.Length);
+var cuts=new Dictionary<long,int>();
+Func<int,float> signedDistance=index=>{
+    var world=filter.transform.TransformPoint(vertices[index]);
+    return world.x-rim(world.z);
+};
+Func<int,int,int> intersect=(a,b)=>{
+    long key=((long)Math.Min(a,b)<<32)|(uint)Math.Max(a,b);
+    int index;
+    if(cuts.TryGetValue(key,out index))return index;
+    float t=signedDistance(a)/(signedDistance(a)-signedDistance(b));
+    if(t<.00001f)return a;
+    if(t>.99999f)return b;
+    index=vertices.Count;cuts.Add(key,index);
+    vertices.Add(Vector3.Lerp(vertices[a],vertices[b],t));
+    normals.Add(Vector3.Lerp(normals[a],normals[b],t).normalized);
+    uv.Add(Vector2.Lerp(uv[a],uv[b],t));
+    return index;
+};
+var poly=new List<int>(4);
+for(int k=0;k<input.Length;k+=3){
+    poly.Clear();
+    for(int j=0;j<3;j++){
+        int a=input[k+j],b=input[k+(j+1)%3];
+        bool inside=signedDistance(a)<=.001f;
+        if(inside)poly.Add(a);
+        if(inside!=(signedDistance(b)<=.001f))poly.Add(intersect(a,b));
+    }
+    for(int j=1;j+1<poly.Count;j++){
+        if(poly[0]==poly[j]||poly[0]==poly[j+1]||poly[j]==poly[j+1])continue;
+        output.Add(poly[0]);output.Add(poly[j]);output.Add(poly[j+1]);
+    }
+}
+// 절단선이 보이지 않도록 기슭이 수면을 완만하게 넘어가게 한다.
+// 중앙 물길의 폭은 낙구 메시의 실제 반폭(약 10m)에 맞춘다.
+var origin=terrain.GetPosition();var step=data.heightmapScale;
+int ix=Mathf.FloorToInt((825-origin.x)/step.x),iz=Mathf.FloorToInt((2102-origin.z)/step.z);
+int width=Mathf.CeilToInt(37/step.x)+1,depth=Mathf.CeilToInt(180/step.z)+1;
+var heights=data.GetHeights(ix,iz,width,depth);
+int raised=0;
+for(int z=0;z<depth;z++)for(int x=0;x<width;x++){
+    float wx=origin.x+(ix+x)*step.x,wz=origin.z+(iz+z)*step.z;
+    float dz=Mathf.Abs(wz-2188),dx=wx-rim(wz);
+    float along=Mathf.SmoothStep(0,1,Mathf.InverseLerp(9.2f,12.2f,dz))
+        *Mathf.SmoothStep(0,1,Mathf.InverseLerp(2102,2120,wz))
+        *Mathf.SmoothStep(0,1,Mathf.InverseLerp(2282,2264,wz));
+    float radius=dx<0?17f:15f;
+    float across=Mathf.SmoothStep(0,1,Mathf.InverseLerp(radius,1f,Mathf.Abs(dx)));
+    float h=origin.y+heights[z,x]*data.size.y;
+    float crest=134.34f+.60f*Mathf.PerlinNoise(wx*.1f,wz*.13f);
+    if(along*across<=0 || crest<=h)continue;
+    float target=Mathf.Lerp(h,crest,along*across);
+    heights[z,x]=(target-origin.y)/data.size.y;
+    raised++;
+}
+Undo.RegisterCompleteObjectUndo(new UnityEngine.Object[]{mesh,data},"산정호 수면 절벽 관통 수정");
+mesh.SetVertices(vertices);mesh.SetNormals(normals);mesh.SetUVs(0,uv);mesh.SetTriangles(output,0);
+mesh.RecalculateBounds();water.RefreshMesh();
+data.SetHeights(ix,iz,heights);terrain.Flush();
+EditorUtility.SetDirty(mesh);EditorUtility.SetDirty(data);
+AssetDatabase.SaveAssetIfDirty(mesh);AssetDatabase.SaveAssetIfDirty(data);
+return "삼각형 "+input.Length/3+" → "+output.Count/3+" / 기슭 높이 표본 "+raised;

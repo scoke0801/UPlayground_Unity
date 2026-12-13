@@ -1,5 +1,38 @@
 # RiverBasinWorld — 제작·검증 상태
 
+## 호수 섬 조형 시안
+
+[ImageGen 조형 시안](lake-island-concept.png)을 RiverBasin4km 프리뷰에 적용했다. 첨부 화면 순서에 따라 서남 호수, 동쪽 호수, 숲 산정호로 대응했다. 기존 TerrainData를 복제해 네 구역의 표고·지표와 충돌 지형을 바꾸고 기존 수면과 발견 보상을 보존했다.
+
+| 현장 (월드 X/Z) | 배치와 검수 화면 |
+|---|---|
+| 서남 중앙섬 1112 / 836 | 입구에서 보상실까지 약 16m 깊이의 굽은 암실을 냈다. 꺾이는 벽에 막혀 입구에서 상자가 보이지 않는다. [암릉](evidence/lake-islands/sculpt-ridge.jpg) · [내부 통로](evidence/lake-islands/sculpt-passage.jpg) · [보상실](evidence/lake-islands/sculpt-chamber.jpg) |
+| 서남 동쪽 섬 1416 / 795 | 나룻배·통발·그물 작업터를 남안 모래턱에 놓았다. 의뢰 「그물에서 풀린 줄」은 물가의 밧줄을 건져 건조대에 다시 매는 작업이다. [작업터](evidence/lake-islands/approach-landing.jpg) |
+| 동쪽 중앙섬 2824 / 990, 2839 / 978 | 두 수문 사이에 30단 석계단을 놓고 저수조와 원래 호수까지 방류선을 냈다. 두 손잡이를 풀면 하류 물길과 보상 상자가 활성화된다. [수로 조감](evidence/lake-islands/after-sluice.jpg) · [수차와 계단](evidence/lake-islands/approach-sluice.jpg) |
+| 숲 산정호 650 / 2130 | 수위 134m에 맞춘 자갈톱 안쪽에 얕은 후미를 만들었다. 기존 버드나무 두 그루와 갈대 72포기를 군락으로 배치했다. [습지](evidence/lake-islands/after-wetland.jpg) |
+
+암릉의 톱니를 제거하고 입구에서 낮아지는 비대칭 층리와 사면을 연결했다. 보상실은 돌출 줄무늬를 걷고 지면에 박힌 암반과 육각 석등을 넣었다. 한지 창 안에 광원을 두고, 젖은 석회암의 매끄러움을 0.73에서 0.21로 낮췄다. 동굴 벽의 직접 반사 하이라이트와 환경 반사를 껐다. [입구 눈높이](evidence/lake-islands/sculpt-entry.jpg) · [석등과 암벽](evidence/lake-islands/sculpt-wall.jpg) · [창살 근접](evidence/lake-islands/sculpt-lamp.jpg)
+
+Blender MCP로 암릉, 보상실, 석등, 어부 작업터, 수문, 석축, 계단, 전석 군집을 제작했다. ImageGen의 석회암·참나무·삼끈·철 표면에서 알베도와 탄젠트 공간 노멀을 만들었다. 동굴에는 반복 대칭을 줄인 별도 ImageGen 석회암과 해당 표면에서 만든 노멀맵을 쓴다. [Blender 제작 원본과 검수](../../Tools/RiverBasinWorld/LakeIslandArt/) · [Unity 재질과 모델](../../Assets/WorldBuilder/LakeIslandArt/)
+
+**Editor 검증.** 동굴 중심선 131점에서 폭 0.74m, 높이 1.84m 캡슐 간섭 0건. 입구에서 상자까지 시선은 암벽에 막혔다. 계단 중심선 90점 모두 디딤판과 닿았고 인접 표본 최대 높이 차는 0.20m였다. 재질 7개의 노멀 참조, 입력 5곳·퀘스트 마커 2곳·수문 2곳·상자 2곳과 방류 연결을 확인했다. [측정 결과](evidence/lake-islands/editor-check.txt) · [지형·배치 저작](../../Tools/RiverBasinWorld/LakeIslandRelief/) · [콘텐츠 배치와 검증](../../Tools/RiverBasinWorld/LakeIslandContent/)
+
+저장소에서 FBX와 해당 Unity 임포터 메타는 Git 제외 대상이다. 제작 폴더의 Export 사본과 임포트 설정을 대조해 모델 8개와 메타 8개의 해시 일치를 확인했다. 새 체크아웃은 Unity를 열기 전에 Blender에서 [복원 스크립트](../../Tools/RiverBasinWorld/LakeIslandArt/restore.py)를 실행한다. Export 사본이 없을 때의 Blender 재생성 경로는 새 체크아웃에서 미검증이다.
+
+**사용자 테스트 대기.** 암릉 안으로 걸어 들어가 상자를 열고 왕복한다. 나루에서는 작업터를 먼저 찾은 경우와 밧줄을 먼저 건진 경우에 각각 의뢰를 마친다. 동쪽 섬에서는 하류 수문을 먼저 조사한 뒤 저장하고, 이어하기에서 상류 수문을 열어 방류와 보상 획득을 확인한다. 두 상자의 재방문 시 중복 지급과 습지 상륙 시 TPS 시야도 확인 대상이다.
+
+## 깊은 숲 산정호 폭포 양안
+
+**BUG-산정호-01 · S3 · 제보 “버그”.** 조감과 하류 근접 화면에서 낙수 양쪽 절벽에 초록색 수면이 겹쳤다. Unity에서 후보 렌더러를 하나씩 숨겨 호수 타일 `Water_1_4`가 양쪽 면을 그리는 것을 확인했다. 산정호 높이를 반영한 호수 메시가 원래 하류 방향으로도 이어져 절벽을 타고 내려왔다. 파생 호수 메시의 삼각형을 동쪽 기슭에서 절단하고 절단선을 덮는 지형을 중앙 물길 바깥에 연결했다. 수계와 동굴 지형을 재생성하면 양안 배치 후 [수면 경계 보정](../../Tools/RiverBasinWorld/ElvenVillage/world-tree-lake-edge.cs.txt)을 적용한다.
+
+**고정 카메라 재검증 통과.** [수정 후 하류 근접](evidence/forest-falls/cliff-fix-2.jpg) · [조감](evidence/forest-falls/cliff-fix-0.jpg) · [호수에서 본 기슭](evidence/forest-falls/cliff-fix-1.jpg). 절벽 구간 442점에서 해당 호수 타일의 물 판정은 0건, 중앙 접근로 416점의 호수·낙구 수면 판정 누락은 0건이다. 실제 수영에서 낙구를 넘고 동굴로 왕복하는 검증은 사용자 테스트 대기다.
+
+산정호 낙구(X 851 / Z 2188) 양쪽에 솟아 있던 평행한 흙둑을 호수 안쪽부터 낮췄다. 양안의 대형 바위 2종 14개를 절벽·판석·전석·강돌 9종 각 1개로 다시 구성하고 목서 관목 7개를 곁들였다., 폭포 전용 재질에서 하단 거품의 양과 폭 방향 반복을 줄였다. [재배치 원본](../../Tools/RiverBasinWorld/ElvenVillage/world-tree-falls-banks.cs.txt)
+
+같은 Unity 고정 카메라로 [하류 조감 전](evidence/forest-falls/before-0.jpg)·[후](evidence/forest-falls/after-0.jpg), [호수 유입부 전](evidence/forest-falls/before-1.jpg)·[후](evidence/forest-falls/after-1.jpg), [수면 가까이에서 본 낙수 전](evidence/forest-falls/before-2.jpg)·[후](evidence/forest-falls/after-2.jpg)를 비교했다. 중간 검수에는 정적 배치의 잔상을 피하기 위해 임시 렌더 파이프라인 복제본을 썼고, 최종 촬영은 프로젝트 렌더 설정에서 진행했다. 낙구 바로 옆에는 낮은 흙 어깨가 남는다.
+
+**사용자 테스트 대기.** RiverBasin4km에서 호수 안쪽(X 818 / Z 2188)에서 낙구를 향해 헤엄친 뒤 하류 소에서 뒤돌아본다. 흙둑의 노출과 낙수 경계를 살피고, 폭포 뒤 동굴까지 왕복하며 암반·카메라에 걸리는 곳이 있는지 확인한다. [동굴 왕복 확인 위치](river-basin-waterfall-caves.md#사용자-테스트-명세)
+
 ## 중앙 성채와 원형 미궁탑 이동
 
 **현재 위치 (2026-12-10 2차 이동).** 중앙 성채 중심은 **(2390, 1815)**, 원형 미궁탑은 이후 **(2148, 99.2, 2281)** 로 한 번 더 옮겼다([원형 미궁탑 마을](#원형-미궁탑-마을)). 사용자가 Scene 뷰 화면에 원으로 지정한 위치다. Scene 뷰 카메라로 화면 좌표를 지형에 투영해 원 중심을 구했다(성채 원 x 2175~2616 / z 1625~2002, 타워 원 x 2012~2229 / z 2338~2487). 1차 이동(12-09, 서쪽 200m → (2102, 2103), 타워 서쪽 60m)은 이번 작업으로 대체됐다.
@@ -362,6 +395,8 @@ RiverBasin4km에서 플레이를 시작할 때 구름 군락 한 주기 안에�
 **사용자 테스트 대기 (RB-KEEP-ROOMS-01).** RiverBasin4km 프리뷰에서 격리된 슬롯과 평소 입력 장치로 계단을 오른다. 각 방에 들르고, 경비실 및 기록실 계단 옆에서 카메라를 위로 돌려 천장 이음을 확인한다. 최상층으로 올라가 지도대를 보고 남향 창에서 바깥을 살핀 뒤 북서쪽 상자를 연다. 획득·저장 후 다시 불러왔을 때 결과는 플레이 검수 항목이다. [Blender 원본](../../Tools/RiverBasinWorld/Source/RiverBasinCentralKeepUpperRooms.blend) · [Unity 에셋과 meta](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralKeep/UpperRooms) · [프리뷰 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [월드와 아트 위키](../wiki/world-art.md)
 
 ## 중앙 본채 북문과 최상층 개방
+
+**FEEL-RB-KEEP-STAIRS-01 · 사용자 테스트 대기.** “중앙성채 계단이 너무 빠듯하게 배치되어있다.” 사진의 창호와 마주 보는 두 난간을 기준으로 본채 중층·최상층 진입부를 조정했다. 프리팹에서 두 계단의 상단을 기존 바닥 끝에 고정하고 진행 방향 길이를 80%로 줄였다. 메시·난간 충돌·보행 경사면에 같은 변환을 적용했다. 저장값 기준으로 초입 평지는 각각 1.12m와 1.14m 늘었고 상단 위치 오차는 0.001m 이내다. 경사는 각각 46.49°와 47.64°다. RiverBasin4km 프리뷰에서 평소 입력 장치로 두 계단을 오르내리며 첫 단 앞에서 반대쪽 계단으로 돌아설 때 난간에 걸리는지, 창호 쪽으로 카메라를 돌릴 때 캐릭터가 가려지는지 확인한다. 아래의 과거 보행 검사는 변경 전 결과다.
 
 **2026-11-28 프리뷰 저장.** 북쪽 계단과 본채 중심을 잇는 북문을 만들고 계단 앞 돌난간 중앙 세 칸을 제거했다. 남문과 북문 사이에 전각을 가로지르는 통로가 생겼다. 기단의 바닥·계단 표본 5,185개를 기존 모델과 대조했다. 난간이 차지했던 360개 표본이 보행면 높이로 돌아갔고 다른 4,825개의 높이는 같았다. [북문 이전](river-basin-keep-access-evidence/before-0.jpg) · [북문 이후](river-basin-keep-access-evidence/after-0.jpg) · [기단 검사](river-basin-keep-access-evidence/north-stone-landing.txt)
 

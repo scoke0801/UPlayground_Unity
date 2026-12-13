@@ -12,7 +12,8 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _BLENDWITHPOOL_ON
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -36,8 +37,8 @@ Material:
     - _AmbientFloor: 0.52
     - _BlendWithPool: 1
     - _FlowSpeed: 0.9
-    - _FoamAmount: 1.72
-    - _FoamStart: 0.025
+    - _FoamAmount: 0.97
+    - _FoamStart: 0.14
     - _LipBlend: 0.3
     - _NormalStrength: 1.1
     - _Opacity: 0.85
@@ -63,7 +64,7 @@ Material:
     - _DeepColor: {r: 0.28, g: 0.445, b: 0.48, a: 1}
     - _FallBlendRange: {r: 0.135, g: 0.28, b: 0, a: 0}
     - _FoamColor: {r: 0.91, g: 0.96, b: 0.97, a: 1}
-    - _NoiseTiling: {r: 6.5, g: 1.7, b: 0, a: 0}
+    - _NoiseTiling: {r: 3.3, g: 1.7, b: 0, a: 0}
     - _NormalTiling: {r: 5, g: 1, b: 0, a: 0}
     - _RiverDeepColor: {r: 0.059999965, g: 0.18999997, b: 0.17999998, a: 1}
     - _RiverFoamColor: {r: 0.58, g: 0.65999997, b: 0.59, a: 1}

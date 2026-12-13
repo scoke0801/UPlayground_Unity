@@ -27,6 +27,10 @@ River Basin 4km의 첫 동료 릴리 구조 지점을 마을 북서쪽 큰길에
 
 ## 진행 기록
 
+| 지역 콘텐츠 | 구현·검증 | 상태 |
+|---|---|---|
+| 호수 섬 | 「그물에서 풀린 줄」, 양쪽 수문과 방류, 암릉·수문 보상 상자를 배치했다. 씬 참조 확인, 실제 획득과 저장 복원은 사용자 테스트 대기다. | [좌표와 검증](../work-status/river-basin-world.md#호수-섬-조형-시안) |
+
 - River Basin 4km 길드 접수대는 양피지 의뢰서와 상세창에 의뢰자·등급·보상을 표시한다. Unity Editor에서 기본 의뢰 세 건과 빈 목록의 표시를 확인했다. [작업 상태](../work-status/river-basin-guild-quest-board.md)
 
 - 2026-12-10 River Basin 4km 전역의 퀘스트·몬스터·아이템·상호작용·퍼즐 배치 설계 초안을 작성했다. 현재 콘텐츠가 첫 본선에 몰려 있고, 확인한 신규 몬스터 7종은 드롭표와 경험치가 비어 있으며 배치별 레벨 항목이 없다. 구현은 하지 않았고 D1~D8은 결정 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_CONTENT_PLACEMENT_DESIGN.md) · [실측과 상태](../work-status/river-basin-content-placement.md)

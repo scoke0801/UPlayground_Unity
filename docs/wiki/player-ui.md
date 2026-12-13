@@ -1,8 +1,12 @@
 # 플레이어와 화면
 
+| 주제 | 현재 판정 | 작업 상태 |
+|---|---|---|
+| 공격·스킬 HUD | 네 자리 고정 · Ctrl·LT와 기본 동작을 조합 · 격리 플레이 330프레임 확인, 실물 패드는 사용자 테스트 대기 | [상태](../work-status/combat-input-hud.md) |
+
 > 이 페이지는 아직 옛 작업 일지 형식이다. 새 기록은 [분야 페이지 작성 규칙](README.md#분야-페이지-작성-규칙)대로 작업당 한 행으로 쓰고, 이 페이지를 수정할 때 [월드와 아트](world-art.md)처럼 표 형식으로 바꾼다.
 
-**낙하 피해와 추락 복귀(2026-12-08).** 8m 초과 착지는 피해를 받고, 22m 이상이나 추락 구역은 안전 지점으로 되돌린다. 깊은 물·활공은 안전하다. 컴파일과 Movement EditMode 448/448 통과, 격리 Play에서 속도 주입으로 높이 피해·치명 복귀·추락 구역·사망 흐름을 확인했다. 물·활공 경로와 체감은 미확인(사용자 테스트 대기). 플레이어 프리팹 연결은 Git 추적 밖이다. [설계](../../Assets/docs/design/ui-player/FALL_SYSTEM_DESIGN.md) · [상태](../work-status/fall-system.md)
+**낙하 피해(2026-12-12 갱신).** 8m 초과 착지는 피해를 받고 22m 이상은 최대 체력 50%를 잃으며 착지한 자리에 남는다. 위치 복귀는 바닥도 수면도 없는 맵 이탈에만 남겼다. 깊은 물·활공은 안전하다. 정상 컴파일·Movement EditMode 449/449 통과, 플레이는 사용자 테스트 대기. 플레이어 프리팹 연결은 Git 추적 밖이다. [설계](../../Assets/docs/design/ui-player/FALL_SYSTEM_DESIGN.md) · [상태](../work-status/fall-system.md)
 
 **행글라이더 장비 기반 반영(2026-12-05).** 파티 공용 칸에 행글라이더를 장착해야 날 수 있고, 4등급의 속도·고도·스태미나는 등급 SO가 정한다. 기존 저장·다른 월드는 3등급을 지급한다. 관련 EditMode 106/107(실패 1건은 기존 수영 회복 검사)과 MCP 격리 Play에서 1·3등급 수치를 확인했다. 강유역 새 게임은 마루 의뢰에서 낡은 행글라이더를 빌리고(MCP 격리 Play에서 장착·비행·보고까지 확인), 2등급 제작을 더했다. 인벤토리 UI 프리팹은 Git 추적 밖이다. 조작감은 사용자 테스트 대기다. [설계](../../Assets/docs/design/content/RIVER_BASIN_ONBOARDING_FLOW_DESIGN.md#5-활공-장비-신규-시스템-설계) · [비행 입력 계약](../../Assets/docs/design/ui-player/GLIDING_INPUT_DESIGN.md) · [상태](../work-status/river-basin-onboarding-flow.md#구현-2단계--행글라이더-장비-기반--2026-12-05)
 
@@ -53,7 +57,7 @@ HUD 배치·게이지 후속(2026-11-15): [반영·검증·HUD01~04](../work-sta
 
 공중 비행 버그 수정(2026-11-28): [원인·검증·GF01~GF03](../work-status/gliding-input.md#활공-펫-재탑승스태미나-소모-수정2026-11-28). 이중 점프 뒤 펫이 새 행글라이더에 다시 타지 않던 착지 대기 조건을 보완하고, 활공 순항에 초당 5의 스태미나 소모를 추가했다(가속 중에는 기존 15). 관련 EditMode 115/116 통과, 실패 1건은 수영 회복 규칙과 어긋난 기존 검사다. 실제 비행은 사용자 테스트 대기다.
 
-공중 비행 입력 변경(2026-11-14): [입력 설계](../../Assets/docs/design/ui-player/GLIDING_INPUT_DESIGN.md)·[작업 상태](../work-status/gliding-input.md). 자동 순항·W 상승/S 하강·A/D 선회로 교체하고 카메라 피치 고도 조절과 S 전진 감속을 제거했다. 기존 속도·가속·도약/탑승 연결 범위는 유지한다. 정상 컴파일·관련 EditMode55/55·실행 SO 조회 통과. 실제 조작은 GI01~GI04 사용자 테스트 대기다.
+공중 비행 입력(2026-12-12 갱신): [입력 설계](../../Assets/docs/design/ui-player/GLIDING_INPUT_DESIGN.md)·[작업 상태](../work-status/gliding-input.md#ws-상승하강-폭-확대2026-12-12). 자동 순항·W 상승/S 하강·A/D 선회. 네 등급의 상승·하강 폭과 반응을 키우고 1등급도 약하게 오르게 했다. Movement EditMode 449/449 통과, 실제 조작은 미수행(GV01·GV02 사용자 테스트 대기).
 
 드롭 이름표 후속(2026-11-13): [모델 조사·연결선 개선 상태·DI01~04](../work-status/drop-item-presentation.md), [모델 확장 검증](../work-status/drop-item-world-model-expansion.md). 장비 모델 재사용과 가늘어지고 흐려지는 연결선·실제 부유 추종·이름표 뒤 렌더링을 반영했다. 최종 소스 컴파일과 EditMode8/8은 후속에서 확인했다. 실제 비활성 수명·사용자 화면/획득 확인은 대기다.
 

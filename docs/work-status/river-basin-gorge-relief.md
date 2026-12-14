@@ -30,7 +30,7 @@
 
 ## B3에서 호수 마을로 이어지는 사면 · 2026-11-23
 
-`GR-평지` 체감 제보는 “현재 게임 지형이 너무 평평해”이며 대상은 River Basin 4KM이다. 열린 씬에서 제보 구도를 맞췄다. 화면 중앙 방향으로 지형을 네 곳 표본 추출한 결과, 약 300m 구간에서 표본은 Y 48.4~49.7m에 놓였다. 조감과 보행 높이 모두 짧은 단구가 개별 형태로 보이는 구도였다. [조감 적용 전](river-basin-gorge-relief-evidence/b3-terrace-aerial-before.jpg) · [보행 높이 적용 전](river-basin-gorge-relief-evidence/b3-terrace-trail-before.jpg)
+`GR-평지` 체감 제보는 “현재 게임 지형이 너무 평평해”이며 대상은 River Basin 4KM이다. 열린 씬에서 제보 구도를 맞췄다. 화면 중앙 방향으로 지형을 네 곳 표본 추출한 결과, 약 300m 구간에서 표본은 Y 48.4~49.7m에 놓였다. 조감과 보행 높이 모두 짧은 단구가 개별 형태로 보이는 구도였다. 조감 적용 전 · 보행 높이 적용 전
 
 - **구현 반영.** `Terrain_3_2`와 `Terrain_3_3`의 기존 단구 사이에 비대칭 사면을 만들었다. 1m 높이 표본 23,173개가 바뀌었고 최대 성토는 10.03m다. WorldBuilder Sculpt `AddDelta` 명령 `261d11b2fab643ca9603278c1ddeed40`을 저장했다. 기존 목서·노두 18개의 높이를 접지에 맞췄다. B3 보행 NavMesh를 같은 에셋에 다시 베이크했고, 4096² 미니맵에서 해당 사면에 걸친 20,931픽셀을 갱신했다. [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_GORGE_RELIEF_DESIGN.md#b3에서-호수-마을로-이어지는-사면) · [저작 패치](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/Patches/ff79fbe1284d4a18acd198386c513ad0.bytes) · [미니맵](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png)
 - **Editor 검사 통과.** 저장 높이와 Sculpt 패치의 차이는 최대 0.031mm, 패치 밖 표본 변화도 최대 0.031mm였다. 주 보행축 중심 변화는 0.008mm 미만, 타일 공유 경계 112곳의 최대 오차는 0m였다. 본선 두 구간, 사면 상부 진입, 현수교 횡단이 모두 `PathComplete`였다. 첫 MCP 응답은 시간 제한을 넘겼으며, 작업이 끝난 뒤 씬을 저장하고 별도 Editor 검사로 반영을 확인했다. [검사 수치](river-basin-gorge-relief-evidence/b3-terrace-checks.json) · [WorldBuilder 저작 입력 검사 통과](river-basin-gorge-relief-evidence/b3-terrace-worldbuilder.txt)
@@ -43,7 +43,7 @@
 
 Blender 원본과 기존 GUID의 FBX를 갱신했다. Unity의 기존 프리팹에서 LOD 3단의 MeshRenderer 6개씩과 충돌체 38개를 확인했다. 전체 LOD 삼각형 수는 51,568 / 11,048 / 2,768이다. 같은 카메라에서 접사 전후를 확인했다. 수정본의 플레이 프레임 시간은 미측정이고 최종 외관은 사용자 확인 대기다.
 
-[수정 전 접사](river-basin-gorge-relief-evidence/rope-before.jpg) · [수정 후 접사](river-basin-gorge-relief-evidence/rope-after.jpg)
+수정 전 접사 · 수정 후 접사
 ## G0 Editor 실측 · 2026-11-23
 
 - 열린 RiverBasin4km의 Terrain 64개에서 남서 지류 횡단면 12곳, B1·B3·B4 주변, lake-loop 10m 간격을 측정했다. [실측, 저작 입력과 적용 검증 수치](../../Tools/RiverBasinWorld/GorgeRelief/gorge-plan-b3.json)
@@ -67,7 +67,7 @@ Blender 원본과 기존 GUID의 FBX를 갱신했다. Unity의 기존 프리팹�
 | 바닥 길과 출구 | 바닥 길 중심 332 표본의 최대 종단 경사 18.4°, E1 중심 7.9°, E2 중심 9.3° |
 | 접근 | 다리 축 접속로 최대 국부 경사 17.6° / 11.5°. 최종 교량 설계 목표 8~12%는 G2에서 맞춘다 |
 
-[조감](river-basin-gorge-relief-evidence/g1-overview.jpg) · [마을 쪽 진입](river-basin-gorge-relief-evidence/g1-village-approach.jpg) · [B1 쪽 진입](river-basin-gorge-relief-evidence/g1-b1-approach.jpg) · [다리에서 하류](river-basin-gorge-relief-evidence/g1-bridge-downstream.jpg) · [E1 하구](river-basin-gorge-relief-evidence/g1-mouth-E1.jpg) · [E2 중류](river-basin-gorge-relief-evidence/g1-floor-E2.jpg)
+조감 · 마을 쪽 진입 · B1 쪽 진입 · 다리에서 하류 · E1 하구 · E2 중류
 
 블록아웃에서는 협곡의 단차와 출구 지형을 비교할 수 있다. 차폐·재노출 타이밍, 걸을 때 카메라가 당기는 구간, 수영 후 복귀는 사용자 TPS 확인 항목이다. G2에서는 최종 현수교 접속부, C1 상류의 약 0.55m 임시 역구배, 물 이음새, 낙수 표현·수영 링크·소리를 마감 대상으로 기록했다.
 
@@ -89,7 +89,7 @@ Blender 원본과 기존 GUID의 FBX를 갱신했다. Unity의 기존 프리팹�
 | 지형과 참조 | 112개 Terrain 경계 최대 차이 0m, 추가 계층 Missing Script 0, 폭포 링크 4/4 |
 | 경로 원본 | 수작업 마을→B3 보행축과 B3 NavMesh 사용. 구조물 입구 소켓을 전제로 하는 P04의 `requiredBridgeGuid` 발행은 후속 작업 |
 
-[현수교와 림](river-basin-gorge-relief-evidence/final-rim-vista.jpg) · [웅덩이와 C1](river-basin-gorge-relief-evidence/final-pool-upstream.jpg) · [바닥에서 보는 다리](river-basin-gorge-relief-evidence/final-crossing-from-floor.jpg) · [마을에서 B3로 가는 단구](river-basin-gorge-relief-evidence/final-village-relief.jpg) · [Editor 검사 원본](river-basin-gorge-relief-evidence/production-checks.json)
+현수교와 림 · 웅덩이와 C1 · 바닥에서 보는 다리 · 마을에서 B3로 가는 단구 · [Editor 검사 원본](river-basin-gorge-relief-evidence/production-checks.json)
 ## Editor Play 검증 · 가상 게임패드 4/4
 
 - 현수교 양방향 왕복을 통과했다. 수영 상태 진입 0회, 접지 964/966프레임.
@@ -97,7 +97,7 @@ Blender 원본과 기존 GUID의 FBX를 갱신했다. Unity의 기존 프리팹�
 - 상륙 턱을 지형 명령 스택에 기록하고 B3 NavMesh를 다시 베이크했다. 최종 저장본의 활성 NavMesh 삼각형은 6,123개다. 미니맵 재촬영과 Play 종료 이후에도 씬·에셋 상태를 확인했다.
 - 2560×1440 Editor 프레임 시간 p50 20.4ms, p95 32.7ms(2,017프레임). 이 측정은 실제 조작 검증과 함께 수집했으며, 1080p 전후 비교와 CPU·GPU 분리는 미수행이다.
 
-[Play 원본 로그](river-basin-gorge-relief-evidence/B3_PlayMode.txt) · [B3 상륙 여울](river-basin-gorge-relief-evidence/final-pool-landing.jpg)
+[Play 원본 로그](river-basin-gorge-relief-evidence/B3_PlayMode.txt) · B3 상륙 여울
 ## 사용자 테스트
 
 `RiverBasin4km`에서 기존 플레이어로 Play한다. 좌표는 X/Z 순서다.

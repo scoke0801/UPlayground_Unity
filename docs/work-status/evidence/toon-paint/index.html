@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>골렘과 다크나이트 · 툰 텍스처 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:3vh 4vw 4vh;max-width:1600px;background:#101420;color:#eff3ff;font:16px/1.55 system-ui,sans-serif;word-break:keep-all}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;margin-bottom:16px}small{color:#f5bd78;font-weight:bold;letter-spacing:.12em}
+h1{font-size:clamp(22px,2.3vw,35px);letter-spacing:-.045em;margin:3px 0}
+button{background:#242c40;border:1px solid #39425b;border-radius:7px;color:#d5def2;padding:9px 14px;font:inherit;cursor:pointer}button[aria-pressed=true]{color:#161929;background:#f7c383;border-color:#f7c383;font-weight:bold}
+figure{margin:0;position:relative;overflow:hidden;border-radius:10px;background:#8593a7}
+img{width:100%;display:block;max-height:71vh;object-fit:contain}
+#base{position:absolute;inset:0;height:100%;clip-path:inset(0 100% 0 0)}
+label{display:flex;align-items:center;gap:14px;margin-top:16px;font-weight:600}input{flex:1;min-width:50px;accent-color:#f7c383;cursor:ew-resize}p{color:#c5cfe3;margin:10px 0}[hidden]{display:none}
+</style>
+<header><div><small>UNITY EDITOR　/　lilToon</small><h1>골렘과 다크나이트</h1></div>
+<nav aria-label="비교 화면 선택"><button aria-pressed="false">텍스처만 교체</button><button aria-pressed="true">프리팹 적용본</button><button aria-pressed="false">시안 후면</button></nav></header>
+<figure><img id="paint" src="applied.png" alt="왼쪽부터 골렘과 남성·여성 다크나이트"><img id="base" src="original.png" alt="기존 재질"></figure>
+<label id="bar">기존<input type="range" min="0" max="100" value="0" aria-label="왼쪽 기존 모습의 표시 비율"><span id="label">프리팹 적용본</span></label>
+<p id="note">표면의 요철과 반사를 줄이고 골렘의 눈과 가슴에 빛을 남겼습니다. 슬라이더로 기존 모습과 비교하세요.</p>
+<script>
+const paint=document.querySelector('#paint'),base=document.querySelector('#base'),slider=document.querySelector('input'),bar=document.querySelector('#bar'),buttons=document.querySelectorAll('button'),note=document.querySelector('#note');
+const notes=['기존 재질에 새 색상 텍스처만 적용했습니다. 골렘 흉갑의 가는 균열과 기사의 금속 반사를 비교하세요.',note.textContent,'골렘 등판과 망토 주름을 확인하세요. 다크나이트 남녀는 같은 텍스처를 사용합니다.'];
+note.textContent=notes[1];
+function update(){base.style.clipPath='inset(0 '+(100-slider.value)+'% 0 0)'}
+slider.oninput=update;
+buttons.forEach((b,i)=>b.onclick=()=>{
+ buttons.forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+ bar.hidden=base.hidden=i===2;
+ paint.src=['texture-only.png','applied.png','rear.png'][i];
+ document.querySelector('#label').textContent=b.textContent;
+ note.textContent=notes[i];
+ if(slider.value==='100')slider.value=0;
+ update()
+});
+</script>
+</html>

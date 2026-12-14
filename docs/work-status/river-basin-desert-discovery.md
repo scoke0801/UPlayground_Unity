@@ -16,10 +16,10 @@
 
 ## 저장본 검증
 
-- 같은 Editor에서 저장 씬을 다시 열었다. 네 도로의 원본 정점 좌표·삼각형·법선과 RGB가 일치했고 39,900개 정점의 피복만 감소했다. R5 시험 구간은 노면 폭을 가로지르는 1,319개 지형 표본에서 구멍이 없었다. [도로 전](river-basin-desert-discovery-evidence/before-road-0.jpg) · [도로 후](river-basin-desert-discovery-evidence/after-road-0.jpg)
+- 같은 Editor에서 저장 씬을 다시 열었다. 네 도로의 원본 정점 좌표·삼각형·법선과 RGB가 일치했고 39,900개 정점의 피복만 감소했다. R5 시험 구간은 노면 폭을 가로지르는 1,319개 지형 표본에서 구멍이 없었다. 도로 전 · 도로 후
 - 새 길 다섯 곳에서 폭 3.3m를 가로지르는 보행 캡슐 9,870개를 검사했다. 구멍과 장애물 겹침은 각각 0건이었고 최대 종단·횡단 경사는 20.2°와 16.0°였다. 집 14채에서 기단 지지 표본 126/126과 지붕 충돌 14/14를 확인했다. 집 본체와 다른 구조물 충돌 겹침은 0건이었고 야자 6개에는 기존 줄기와 잎 재질이 연결됐다. [검사 기록](river-basin-desert-discovery-evidence/editor-checks.json)
-- Unity 편집 카메라에서 같은 구도의 조감과 접근 시점을 비교했다. 근접 화면은 지면 위의 편집 카메라에서 촬영했다. [전체 전](river-basin-desert-discovery-evidence/before-0.jpg) · [전체 후](river-basin-desert-discovery-evidence/after-0.jpg) · [망루 취락](river-basin-desert-discovery-evidence/detail-0.jpg) · [낮은 암벽](river-basin-desert-discovery-evidence/detail-1.jpg) · [긴 단애](river-basin-desert-discovery-evidence/detail-2.jpg) · [남쪽 쉼터](river-basin-desert-discovery-evidence/detail-4.jpg)
-- 망루와 긴 단애 조감은 각각 같은 위치에서 비교했다. 남쪽 쉼터는 지면 가까이에서 우물과 가옥 사이의 시야도 확인했다. [망루 전](river-basin-desert-discovery-evidence/before-1.jpg) · [망루 후](river-basin-desert-discovery-evidence/after-1.jpg) · [단애 전](river-basin-desert-discovery-evidence/before-2.jpg) · [단애 후](river-basin-desert-discovery-evidence/after-2.jpg) · [남쪽 쉼터 접근](river-basin-desert-discovery-evidence/detail-3.jpg)
+- Unity 편집 카메라에서 같은 구도의 조감과 접근 시점을 비교했다. 근접 화면은 지면 위의 편집 카메라에서 촬영했다. 전체 전 · 전체 후 · 망루 취락 · 낮은 암벽 · 긴 단애 · 남쪽 쉼터
+- 망루와 긴 단애 조감은 각각 같은 위치에서 비교했다. 남쪽 쉼터는 지면 가까이에서 우물과 가옥 사이의 시야도 확인했다. 망루 전 · 망루 후 · 단애 전 · 단애 후 · 남쪽 쉼터 접근
 
 ## 사용자 테스트 대기
 

@@ -8,9 +8,9 @@
 
 - 첨부 화면을 Unity 조감과 대조했다. 1번은 세계수 산정호 폭포이며 2번은 북부 2단 폭포다. 새 공간은 북부의 하단 낙수 뒤에 배치했다.
 - [저작 스크립트](../../Tools/RiverBasinWorld/Rebuild/waterfall-caves.cs.txt)는 국소 지형 구멍·전실·통로·방을 연결한다. 암반 렌더 메시와 MeshCollider는 같은 형상을 사용하고, 고형물 카메라 처리에 기존 이름 규칙 SO를 쓴다. 파생 에셋은 [Production/WaterfallCaves](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/WaterfallCaves/)에 있다.
-- 첫 패스에서 Unity 카메라로 두 내부와 출구를 확인했다. 지형 복제본의 색 변화와 입구 경계가 보여 원본 TerrainData를 복사하고 구멍을 입구 주변으로 줄이는 보정을 시도했다. 북부 폭포는 이 보정에서 생성된 메시의 저장을 확인할 수 없어 첫 패스의 지형과 메시를 함께 저장했다. [산정호 첫 패스](evidence/river-basin-waterfall-caves/world-tree-first-pass.jpg) · [북부 첫 패스](evidence/river-basin-waterfall-caves/north-first-pass.jpg)
+- 첫 패스에서 Unity 카메라로 두 내부와 출구를 확인했다. 지형 복제본의 색 변화와 입구 경계가 보여 원본 TerrainData를 복사하고 구멍을 입구 주변으로 줄이는 보정을 시도했다. 북부 폭포는 이 보정에서 생성된 메시의 저장을 확인할 수 없어 첫 패스의 지형과 메시를 함께 저장했다. 산정호 첫 패스 · 북부 첫 패스
 - 저장 전 파일이 작업 시작 전 사본과 일치했다. 저장본에서 기존 문서 6개의 두 지형과 부모 연결, 신규 문서 14개의 암반 메시와 충돌체, 재질과 계층을 확인했다. 기존 문서 ID 삭제·중복은 0건이다. 재로드 후에는 원본 대비 알파맵과 지형 이음새, 보행 캡슐, 천장, 수영과 보행 전환을 확인한다.
-- 시작 동굴과 같은 외형과 보상 동작을 연결했다. 상자당 저급 회복물약 3개를 지급하며, 열림과 수령을 동굴별로 저장한다. 상자 앞 보행 캡슐과 상자별 바닥 9점·천장을 확인했다. 저장된 열림·수령 키 4개는 서로 다르고 기존 키와 충돌하지 않는다. [산정호 상자](evidence/river-basin-waterfall-caves/world-tree-chest.jpg) · [북부 상자](evidence/river-basin-waterfall-caves/north-chest.jpg)
+- 시작 동굴과 같은 외형과 보상 동작을 연결했다. 상자당 저급 회복물약 3개를 지급하며, 열림과 수령을 동굴별로 저장한다. 상자 앞 보행 캡슐과 상자별 바닥 9점·천장을 확인했다. 저장된 열림·수령 키 4개는 서로 다르고 기존 키와 충돌하지 않는다. 산정호 상자 · 북부 상자
 
 ## 사용자 테스트 명세
 

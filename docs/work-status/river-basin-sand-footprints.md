@@ -30,7 +30,7 @@
 - `Terrain_7_3`의 높이 표본 54,685개를 바꿨다. 최대 변화량 3.05m. WorldBuilder Sculpt 명령 8번으로 캡처했다. 타일 외곽 높이는 원본을 보존했다.
 - `FineDesertSand` 레이어는 기존 Idyllic Fantasy Nature의 모래 알베도와 노멀을 사용한다. 가중치를 조정한 7,505개 표본 중 모래가 0.5 이상인 표본은 4,321개다. 기존 8개 레이어의 슬롯을 보존했다.
 - [재현 도구](../../Tools/RiverBasinWorld/Rebuild/east-desert-terrain.cs.txt). 작업 전 Terrain, 월드 정의, 씬 사본은 `output/RiverBasinWorld/EastDesert/backup/`에 보관한다.
-- 기존 Polyart Dreamscape EastLands 원본으로 아치·암반 14개를 배치했다. 콜라이더 13개, LOD 그룹 14개. 재질 복제본 7개에서 이끼를 끄고 황토 계열을 적용했다. [조감](river-basin-sand-footprints-evidence/desert-overview.png) · [서쪽 접근](river-basin-sand-footprints-evidence/west-approach.png)
+- 기존 Polyart Dreamscape EastLands 원본으로 아치·암반 14개를 배치했다. 콜라이더 13개, LOD 그룹 14개. 재질 복제본 7개에서 이끼를 끄고 황토 계열을 적용했다. 조감 · 서쪽 접근
 
 ## 실접촉과 렌더링
 
@@ -42,8 +42,8 @@
 
 ## Editor Play 검증
 
-- 라온을 X 3796 / Z 1773의 모래 구역에 놓고 가상 게임패드로 세 지점을 주행했다. [ON](river-basin-sand-footprints-evidence/play-on.txt) · [OFF](river-basin-sand-footprints-evidence/play-off.txt) · [TPS 화면](river-basin-sand-footprints-evidence/play-on.png)
-- 단일 스탬프를 타일 네 장의 교차점에 넣어 네 슬라이스의 D/R 값을 읽었다. 박스 콜라이더를 위에 놓았을 때 새 요청 0, 차폐를 제거한 뒤 새 요청 1이었다. 보조 Base 카메라의 같은 구도에서 발자국 노멀·색상 켜기/끄기 차이를 확인했다. 일시정지 1초 동안 감쇠 clock 변화 0, Terrain과 앵커 평행 이동에 반대 방향 논리 오프셋이 적용됐다. [검증 기록](river-basin-sand-footprints-evidence/edge-check.txt) · [근접 화면](river-basin-sand-footprints-evidence/edge-on.png)
+- 라온을 X 3796 / Z 1773의 모래 구역에 놓고 가상 게임패드로 세 지점을 주행했다. [ON](river-basin-sand-footprints-evidence/play-on.txt) · [OFF](river-basin-sand-footprints-evidence/play-off.txt) · TPS 화면
+- 단일 스탬프를 타일 네 장의 교차점에 넣어 네 슬라이스의 D/R 값을 읽었다. 박스 콜라이더를 위에 놓았을 때 새 요청 0, 차폐를 제거한 뒤 새 요청 1이었다. 보조 Base 카메라의 같은 구도에서 발자국 노멀·색상 켜기/끄기 차이를 확인했다. 일시정지 1초 동안 감쇠 clock 변화 0, Terrain과 앵커 평행 이동에 반대 방향 논리 오프셋이 적용됐다. [검증 기록](river-basin-sand-footprints-evidence/edge-check.txt) · 근접 화면
 - 실제 일반 점프에서 정지 4초와 체공의 새 요청 0, 안정 착지 뒤 2개, 표면 프로필 `Surface_Sand`를 확인했다. 초기 시험에서는 착지 블렌드 중 발이 높아 0개였다. 모터의 착지 시점에 힌트를 주고 포즈가 실제 모래에 닿을 때 확정하도록 수정했다. [착지 기록](river-basin-sand-footprints-evidence/jump-check.txt)
 - Editor 1920×1080 / RTX 3060 Ti / D3D11에서 10초 예열 후 같은 분지 경로를 60초씩 측정했다. ON에서 3,363/3,363 프레임 접지, 경유지 15개, 모래 요청 223개, 초과 드롭 0이었고, OFF에서도 15개를 지나며 모래 발소리 분류가 유지됐다. ON 마지막 GPU 배열은 눌림 픽셀 3,994개, 테두리 픽셀 3,213개를 반환했다. [ON 원본](river-basin-sand-footprints-evidence/timing-on.txt) · [OFF 원본](river-basin-sand-footprints-evidence/timing-off.txt)
 

@@ -28,7 +28,7 @@
 | Unity Hot Reload | `IMPLEMENTED_UNVERIFIED`. 필수 45개 중 PASS 36·FAIL 0. Player 빌드·soak·Play 중 관찰 남음. D1~D4 확장 미구현 | [unity-hot-reload.md](../work-status/unity-hot-reload.md) · [설계 원문](../전달용/Unity_HotReload_Agent_Handoff/DESIGN_SPEC.md) |
 | 빌드 매니저·번들 분리 | 구현·EditMode 통과. Development 전체 빌드 약 2시간 5분 실측, Grass 셰이더 키워드 축소 반영. 실제 빌드 시간 재측정 대기 | [build-manager.md](../work-status/build-manager.md) · [설계](../../Assets/docs/design/dev-tools/BUILD_BUNDLE_SEPARATION_DESIGN.md) |
 | 시작 경로 프로파일링 | 13단계까지 진행. 외곽선 재질 공유·NPC 메시 정리·static batching 정규 반영. Boot 60초 시간 초과 원인 미확정, Impostor 정규 반영 보류, 전체 로딩 개선율 미확정 | [startup-profiling.md](../work-status/startup-profiling.md) |
-| 코드 관계 그래프 | C# 2,069개 인덱싱, asmdef 순환 0. 몬스터↔전투 컴포넌트, 카메라 매니저↔전투 카메라 라우터 양방향 참조가 개선 후보 | [GRAPH_REPORT](../work-status/code-graph/GRAPH_REPORT.md) |
+| 코드 관계 그래프 | C# 2,172개 인덱싱, asmdef 순환 0. 몬스터↔전투 컴포넌트, 카메라 매니저↔전투 카메라 라우터 양방향 참조가 개선 후보 | [GRAPH_REPORT](../work-status/code-graph/GRAPH_REPORT.md) |
 | QA 결과 접수 | 규칙·스킬 작성. 실제 제보 적용 사례 없음 | [qa-intake-skill.md](../work-status/qa-intake-skill.md) |
 
 [위키 시작](README.md)

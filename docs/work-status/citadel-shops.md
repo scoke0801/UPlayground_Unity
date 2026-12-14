@@ -1,6 +1,6 @@
 # 중앙 성채 장터와 공방
 
-[배치 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md) · [길드 마감 기준](citadel-guild-hall.md) · [배치 전 성채](evidence/citadel-shops/Before.jpg)
+[배치 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md) · [길드 마감 기준](citadel-guild-hall.md) · 배치 전 성채
 
 ## 길드 안뜰 곡물창고와 찻집 층계
 

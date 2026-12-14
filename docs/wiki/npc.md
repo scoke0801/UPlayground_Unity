@@ -40,6 +40,8 @@
 
 | 항목 | 확인된 기록 | 남은 작업 |
 |---|---|---|
+| P09Builder 신규 조형 NPC | 6종 Humanoid·프리셋 연결. 어린이 눈 감기·미소·볼 음영 보정 후 [마을 표정 4단계](../work-status/evidence/p09-village/GameBlink.jpg) 재검수. 엘프 귀·고령 주민 원본 수염도 RiverBasin4km Play 근접 검수. [원본·화면·측정값](../work-status/p09-additional-village-npc-types.md) | 최종 미술은 사용자 확인 대기. 실제 배치 시 체형별 시선·통행·의자 접촉 확인 |
+| P09 생활 의상 | [개별 30종과 그룹 5장](../work-status/p09-village-outfits.md) · [갤러리](../P09VillageOutfits/index.html) | 30벌 마을 11단계 13,385프레임 지정 하의 교차 0. 장로 목 자세와 제빵사 앞판 교정. 겹천 6벌 간섭 잔존. NPC 자동 일과 미검증, 미술은 사용자 확인 대기 |
 | 일상 애니메이션 재작업 | 2026-11-15: 주민 50명 인사·제스처 100개 제거, 휴식·교류·공용 슬롯·생성 입력 수정. CareVisit/MealServe 간접 금지 동작도 제거. 실제 연결 18 MotionSet의 금지 클립 0. R3 수선 3구간·실물 접촉 인계·화면 밖 포즈 갱신·씬/원본/재생성 반영. EditMode 61/61 | 실제 정상 71프레임, pause/risk 중단·두 재개 129프레임 확보. 실제 UI·저장·군중·최종 미술은 사용자 테스트 대기. 다른 직업 전체 접촉·전환 검수와 확대는 미완료. [상태](../work-status/npc-daily-animation/STATUS.md), [V01~V08](../work-status/npc-daily-animation/USER_TESTS.md) |
 | 생활 AI | STATUS의 2026-11-07 재개 기록: 대표 콘텐츠·세 게이트 활성화·씬 저장, EditMode 58/58 및 기존 생활 행동 PlayMode 12/12 | 사용자 접점·반복·길막·새 교류·자연 환경·실제 저장 왕복·성능·음향 확인. 전체 생활 AI 완료 아님 |
 | 일상 애니메이션 R2 | 2026-11-11: Unity 클립 20,819개(GUID/local ID, 보조 이름 9,666 포함) 조사. 연목 실제 몸·의상 기준 Blender 보정 3구간, 독립 MotionSet/망치/작업대, 월드 실행·재생성 연결 반영. 실제 접근→수선→종료 108프레임 및 3회 반복 프리뷰 확보 | **NO-SHIP**. 도구 인계·잔여 접촉·하체/식생 간섭·중단 화면 검수 미완료. 신규 전용 행동 제작 0, 다른 직업 확대 미수행. 사용자 테스트 대기 |

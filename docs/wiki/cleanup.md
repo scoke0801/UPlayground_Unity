@@ -4,6 +4,7 @@
 
 | 날짜 | 정리 | 남은 영향 |
 |---|---|---|
+| 2026-12-13 | 중간 산출물 4,424개(1.17GiB) 정리 후 사용자 요청으로 수정 후 24시간 이상 지난 검증 사진 3,314개·영상 64개 추가 삭제(988MiB). 상태 문서 46개에서 링크 967개를 설명으로 바꾸고 삭제 대상 잔여 0건 확인 | 추가 삭제분 중 `docs/work-status/` 1,319개는 정리 전 Git 이력에서 조회 가능. `output/` 2,059개는 Git 미추적. 검수 대기 표시가 있는 자료, 설계 원본, 씬 백업과 실행 중인 Unity의 `Temp/` 보존 |
 | 2026-12-11 | 위키를 작업 일지에서 현재 판정 색인으로 재작성(월드·아트 129KB → 약 11KB, 전투 35KB → 약 8KB, 개발 32KB → 약 5KB). 위키·하네스·테스트 지침·상태 문서 규칙에 제자리 갱신, 페이지 24KiB 상한, `output/` 수명, 근거 파일 용량 기준을 넣고 하네스 자체 검사에 위키 전체 링크·크기 검사를 추가 | 콘텐츠·NPC·플레이어 페이지와 64KiB 초과 상태 문서는 다음 수정 때 같은 규칙으로 나눈다 |
 | 2026-12-11 | 사용자 지시로 `output/`의 미참조 중간본·백업 30개 폴더(1.02GiB)와 도구 결과 폴더 `ReactiveEnvironment`·`lake-waterfall`·`WorldBuilder`·`NpcDailyAnimations`·`ToonWaterWorld`(5.66GiB) 삭제. 파일 3,215개. 삭제 전 범위·당일 수정·링크 0건 확인. 목록은 `output/OutputCleanup_20261211/manifest.csv`(Git 무시) | 위 다섯 폴더를 인용하던 상태 문서의 근거 링크는 끊겼다. 해당 도구는 결과 폴더를 직접 만들어 재실행에는 지장 없음. 오늘 수정된 `RiverBasinWorld`·`harness`는 보존 |
 | 2026-12-05 | 프로젝트 밖 `BuildOutput`(약 10.87GiB)과 output의 P09 Editor 스냅샷·진단 빌드 실행 파일 1,028개 삭제. [삭제 목록](../work-status/output-cleanup-20261205.csv) | P09 실행 재현은 재빌드 필요. [P09 상태](../work-status/open-world/WORLDBUILDER_P09.md) |

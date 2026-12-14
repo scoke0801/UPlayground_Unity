@@ -11,7 +11,7 @@
 - 지형 7개 타일에 높이 표본 189,302개를 WorldBuilder Sculpt `c7875cc0079048aba82e42aba4ceb2c7`로 기록했다. 작업 전 씬, 월드 정의, 타일, 지도 원본은 `output/RiverBasinWorld/Exploration/before/`에 보관했다. [조형 원본](../../Tools/RiverBasinWorld/Rebuild/exploration-terrain.cs.txt) · [적용 기록](river-basin-exploration-evidence/terrain-apply.txt)
 - 확대 뒤 붙거나 좁아진 해협 3곳을 다시 열고 가파른 상륙 단면을 조정했다. Sculpt `caf1d25ad7144752ad9ff41f0e2ff272`로 지형 6개 타일에 기록했다. 별도 적용 전 사본을 만든 뒤 수변 장식 38개를 지면에 맞춰 정렬했다. [수로 저작](../../Tools/RiverBasinWorld/Rebuild/exploration-lake-crossings.cs.txt) · [적용 기록](river-basin-exploration-evidence/lake-crossings-apply.txt)
 - 동부와 설산의 암반 렌더러 64개에 지역 재질을 적용했다. 모래골은 기존 사암 재질을 공유하고 채석장·돌산·설산은 복제 재질 7종을 사용한다. 돌산 암편 지면에서는 눈·고운 모래 가중치를 보존했다. [암반 렌더러](../../Tools/RiverBasinWorld/Rebuild/exploration-rock-finish.cs.txt) · [돌산 지면](../../Tools/RiverBasinWorld/Rebuild/exploration-ridge-surface.cs.txt)
-- 정북 지도 4096×4096을 다시 촬영했다. 기존 스프라이트 GUID와 월드 좌표 기준을 유지하고 채석 단구, 모래골, 설산의 실제 산길을 점선으로 표시했다. [전후 지도 비교](river-basin-exploration-evidence/map-before-after.jpg) · [지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png) · [중심선 CSV](../../Tools/RiverBasinWorld/Rebuild/exploration-map-trails.csv)
+- 정북 지도 4096×4096을 다시 촬영했다. 기존 스프라이트 GUID와 월드 좌표 기준을 유지하고 채석 단구, 모래골, 설산의 실제 산길을 점선으로 표시했다. 전후 지도 비교 · [지도 PNG](../../Assets/10.Datas/Map/RiverBasin4km/Minimap.png) · [중심선 CSV](../../Tools/RiverBasinWorld/Rebuild/exploration-map-trails.csv)
 
 ## 검증
 

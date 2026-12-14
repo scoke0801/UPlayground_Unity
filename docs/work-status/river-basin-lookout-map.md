@@ -5,7 +5,7 @@
 ## 2026-11-28 제작 및 연결
 
 - Astra와 Blender MCP로 지도대를 재제작했다. 기존 1.64 × 0.98m 바닥 면적과 위치에 다듬은 목재 몰딩, 황동 장석, 비취 표식과 방위반을 배치했다. River Basin 원본 높이와 수계로 부조와 12m 등고선을 만들고, 내장 ImageGen의 종이결을 합성했다. [Blender 원본 및 생성 원화](../../Tools/RiverBasinWorld/Source/LookoutMapTable) · [Blender 화면](../../Tools/RiverBasinWorld/Source/LookoutMapTable/BlenderPreview.png) · [Unity 에셋과 메타 파일](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/CentralKeep/UpperRooms/LookoutMapTable)
-- 프리뷰 씬의 기존 지도대 오브젝트에 실측 외형을 연결했다. 가져온 방향을 Y축으로 180° 돌려 동쪽과 북쪽을 월드 +X와 +Z에 맞췄다. 기존 물리 충돌 상자에 별도 조사 트리거를 겹쳐 붙였다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [같은 구도 전](river-basin-lookout-map-evidence/before-0.jpg) · [같은 구도 후](river-basin-lookout-map-evidence/after-0.jpg) · [반대쪽 구도](river-basin-lookout-map-evidence/after-1.jpg)
+- 프리뷰 씬의 기존 지도대 오브젝트에 실측 외형을 연결했다. 가져온 방향을 Y축으로 180° 돌려 동쪽과 북쪽을 월드 +X와 +Z에 맞췄다. 기존 물리 충돌 상자에 별도 조사 트리거를 겹쳐 붙였다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · 같은 구도 전 · 같은 구도 후 · 반대쪽 구도
 - 조사 입력은 탐험 매니저의 기존 전체 지도 밝히기를 실행하고 즉시 알림을 표시한다. 재조사는 이미 옮긴 지형이라고 표시한다. [조사 컴포넌트](../../Assets/02.Scripts/Manager/World/MapTableInteractable.cs) · [탐험 매니저](../../Assets/02.Scripts/Manager/World/MapExplorationManager.cs)
 
 ## 검증

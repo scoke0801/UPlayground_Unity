@@ -31,7 +31,7 @@
 | 항목 | 판정·방식 | 재현 단계와 월드 X / Y / Z | 실제 결과와 근거 |
 |---|---|---|---|
 | 포탈 네 곳 연결 | 통과 · Editor 정적 | 하단 바깥 (3213.300 / 93.669 / 2204.000), 하단 안 (3228.700 / −72 / 2204), 상부 안 (3183.450 / −72 / 2204), 상부 바깥 (3170.500 / 103.573 / 2171.350)의 PortalActor 확인 | 네 포탈의 목적지와 RT 이동 설정을 확인했다. 상부 포탈 해금 ID와 바깥 역진입의 요구 플래그가 일치한다. [포탈 설정과 초기 상태](river-basin-region-qa-evidence/editor-session.txt) |
-| 하단 입장·프롬프트 | 통과 · Editor Play | (3210.000 / 94.050 / 2202.000)에서 입구 쪽으로 접근해 (3211.957 / 93.830 / 2203.739) 부근에서 RT | 입구에 RT 프롬프트 표시. (3225.000 / −71.994 / 2204.000)에서 안정 접지했고 이어서 회랑 안을 걸었다. 입력 해제 후 2.7초 이상 관찰에서 포탈 재발동이나 추락이 없었다. [입장 화면](river-basin-region-qa-evidence/entry-prompt.jpg) · [Play 로그](river-basin-region-qa-evidence/dungeon-portals-play.txt) |
+| 하단 입장·프롬프트 | 통과 · Editor Play | (3210.000 / 94.050 / 2202.000)에서 입구 쪽으로 접근해 (3211.957 / 93.830 / 2203.739) 부근에서 RT | 입구에 RT 프롬프트 표시. (3225.000 / −71.994 / 2204.000)에서 안정 접지했고 이어서 회랑 안을 걸었다. 입력 해제 후 2.7초 이상 관찰에서 포탈 재발동이나 추락이 없었다. 입장 화면 · [Play 로그](river-basin-region-qa-evidence/dungeon-portals-play.txt) |
 | 회랑 → 묘실 | 실패 · Editor Play | 하단 입장 직후 X가 감소하는 방향으로 (3208 / −72 / 2204)까지 걷는다. | RB-Q01. 중앙 묘실까지 도착하지 못했다. [재현 로그](river-basin-region-qa-evidence/dungeon-play.txt) |
 | 하단 귀환 | 통과 · Editor Play | 하단 포탈 도착점 (3225.000 / −71.994 / 2204.000)에서 동쪽으로 되돌아가 RT | 하단 대기면 (3210.000 / 93.897 / 2202.000)으로 돌아왔다. 안정 접지, 입력 해제 후 재발동 0회. [입력 로그](river-basin-region-qa-evidence/dungeon-portals-play.txt) |
 | 초기 상부 역진입 잠금 | 통과 · Editor Play | 새 세션의 (3169.500 / 103.250 / 2174.600)에서 바깥 포탈 쪽으로 걸어가 RT | 플래그는 false, 상호작용 불가, (3170.544 / 103.225 / 2172.513)에 남았다. [입력 로그](river-basin-region-qa-evidence/dungeon-play.txt) |
@@ -65,7 +65,7 @@
 | 지역·항목 | 판정·방식 | 재현 단계와 월드 X / Y / Z | 실제 결과와 근거 |
 |---|---|---|---|
 | 호수 마을 북서 출구 | 통과 · Editor Play | (2320.000 / 35.997 / 970.000)에서 북서 출구 (2298.495 / 36.455 / 997.398)로 걷는다. | 접지 424/424, 수영 0. [입력 로그](river-basin-region-qa-evidence/approaches-play.txt) |
-| B3 본선과 현수교 | 통과 · Editor Play | 갈림길 (1656.000 / 48.718 / 1555.000)에서 교대로 접근한 뒤 (1645.050 / 47.391 / 1592.350)에서 북서로 횡단 | 교대 진입 및 반대편 (1599.478 / 47.833 / 1647.125) 도달. 한 프레임 접지 이탈 후 복귀했으며 수영 0. [입력 로그](river-basin-region-qa-evidence/approaches-play.txt) · [다리 중앙](river-basin-region-qa-evidence/play-B3-center.jpg) |
+| B3 본선과 현수교 | 통과 · Editor Play | 갈림길 (1656.000 / 48.718 / 1555.000)에서 교대로 접근한 뒤 (1645.050 / 47.391 / 1592.350)에서 북서로 횡단 | 교대 진입 및 반대편 (1599.478 / 47.833 / 1647.125) 도달. 한 프레임 접지 이탈 후 복귀했으며 수영 0. [입력 로그](river-basin-region-qa-evidence/approaches-play.txt) · 다리 중앙 |
 | B3 E2 하강과 복귀 | 통과 · Editor Play | (1656.000 / 48.718 / 1555.000)에서 돌무더기 북동쪽으로 비켜 경사 상단에 도착한다. (1492.000 / 34.532 / 1450.000)에서 하단 X 1464 / Z 1471까지 내려갔다 상단으로 돌아온다. | 우회로 최소 Y 34.52, 2230/2230 접지. E2 경사 왕복 중 최소 Y 29.50, 572/572 접지, 수영 0. [입력 로그](river-basin-region-qa-evidence/approaches-retest-play.txt) |
 | B1 횡단과 성채 접근 | 통과 · Editor Play | (1706.967 / 51.745 / 1832.472)→B1→(1763.956 / 52.459 / 1879.930), 별도 구간 (1856.000 / 57.922 / 1956.000)→(1895.474 / 59.995 / 1991.526) | 석교 횡단 및 성채 원경 위치를 지나가는 보행 모두 표본 전체 접지. 문루 통과는 RB-K01 실패. [입력 로그](river-basin-region-qa-evidence/approaches-play.txt) |
 | 중앙 본선 연속 주행 | 실패 · Editor Play | 호수 마을 (2320.000 / 35.997 / 970.000)에서 시작해 B3, B1, 성채 오르막을 거쳐 문루로 이동한다. | 중간 좌표 이동 없이 문루 앞 (2265.673 / 86.413 / 2088.847)까지 도달했다. 접지 24,185/24,186, 수영 0. 문루의 동일한 문턱에서 정지했다. [연속 주행](river-basin-region-qa-evidence/mainline-continuous-play.txt) |
@@ -74,12 +74,12 @@
 | 채석장 인양틀·단구 | 통과 · Editor Play | 상단 (3146.000 / 117.985 / 2140.000)→(3167.749 / 104.308 / 2169.277), 단구 (3192.000 / 94.399 / 2204.000)→(3209.253 / 93.893 / 2202.148) | 상단 접근 641/641, 단구 356/356 접지. 단구에서 입구 앞을 걸을 수 있었다. [상단 행로](river-basin-region-qa-evidence/approaches-retest-play.txt) · [단구 행로](river-basin-region-qa-evidence/approaches-play.txt) |
 | 채석장 던전 | 실패 · Editor Play | 하단 대기면 (3210.000 / 93.897 / 2202.000)에서 회랑으로 들어가 중앙 묘실 방향으로 걷는다. | 포탈 연결·귀환은 통과했다. 정상 보행은 RB-Q01에서 막혔다. [던전 로그](river-basin-region-qa-evidence/dungeon-play.txt) |
 | 사막 마을 입구·R4 | 통과 · Editor Play | R5 (3676.000 / 61.194 / 1500.000)에서 서쪽 골목 (3634.687 / 64.178 / 1512.069), 남쪽 R4 (3662.128 / 61.228 / 1461.682)로 각각 걷는다. | 골목 801/801, R4 784/784 접지. 낮은 지붕 방향 접근과 갈림길 통과를 확인했다. [입력 로그](river-basin-region-qa-evidence/approaches-play.txt) |
-| 항구 시장·부두 | 통과 · Editor Play | (2760.000 / 11.997 / 276.000)→시장 (2790.000 / 11.118 / 270.000)→(2816 / 약 10 / 248)→부두 (2826.001 / 0.850 / 128.752) | 시장 접근·경사 하강·석축과 목재 접합부를 통과했다. 부두까지 접지 2020/2040, 수영 0. 경사 하단 재시험도 통과했다. [시장·접합부](river-basin-region-qa-evidence/approaches-retest-play.txt) · [부두 입력](river-basin-region-qa-evidence/approaches-play.txt) · [부두 화면](river-basin-region-qa-evidence/play-harbor-dock.jpg) |
+| 항구 시장·부두 | 통과 · Editor Play | (2760.000 / 11.997 / 276.000)→시장 (2790.000 / 11.118 / 270.000)→(2816 / 약 10 / 248)→부두 (2826.001 / 0.850 / 128.752) | 시장 접근·경사 하강·석축과 목재 접합부를 통과했다. 부두까지 접지 2020/2040, 수영 0. 경사 하단 재시험도 통과했다. [시장·접합부](river-basin-region-qa-evidence/approaches-retest-play.txt) · [부두 입력](river-basin-region-qa-evidence/approaches-play.txt) · 부두 화면 |
 | 설산 폐성 옆 고원길 | 통과 · Editor Play | (3223.000 / 183.53 / 3240.000)에서 폐성 동쪽 X 3220~3222를 지나 (3224.851 / 209.933 / 3337.316)까지 북상 | 접지 2261/2261. 폐성 벽 옆의 오르막에서 정지·수영 없었다. [입력 로그](river-basin-region-qa-evidence/approaches-play.txt) |
 
 ## 설계 접근 방향 고정 화면
 
-좌표는 카메라의 월드 X / Y / Z다. 캡처는 58° 시야각의 고정 카메라 42컷이다. 전체 구도의 조준점과 높이를 로그에 기록했다. [카메라 로그](river-basin-region-qa-evidence/fixed-camera.txt) · [추가 조망점](river-basin-region-qa-evidence/fixed-followups.txt) · [비교 1](river-basin-region-qa-evidence/contact-sheet-1.jpg) · [비교 2](river-basin-region-qa-evidence/contact-sheet-2.jpg) · [비교 3](river-basin-region-qa-evidence/contact-sheet-3.jpg)
+좌표는 카메라의 월드 X / Y / Z다. 캡처는 58° 시야각의 고정 카메라 42컷이다. 전체 구도의 조준점과 높이를 로그에 기록했다. [카메라 로그](river-basin-region-qa-evidence/fixed-camera.txt) · [추가 조망점](river-basin-region-qa-evidence/fixed-followups.txt) · 비교 1 · 비교 2 · 비교 3
 
 | 항목 | 판정·방식 | 카메라 위치와 재현 | 실제 결과와 근거 |
 |---|---|---|---|

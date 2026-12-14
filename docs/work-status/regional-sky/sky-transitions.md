@@ -12,7 +12,7 @@
 
 - 열린 Unity EditMode에서 `RegionalSkyTests`, `SkyWeatherEffectsTests`, `VolumetricCloudTests` 39/39 통과. 첫 실행은 초기화 제한 시간 내 시작하지 못했다. 초기화 제한 시간을 늘려 재실행한 결과의 ID는 `a5d98d43cb374d2ab49ea1e6ac96faa7`이다.
 - 저장 씬에서 4km 프로필, DaySky_Clear 재질, 세션별 구름 배치 설정을 대조했다. 열린 Unity에서 프로필의 새 필드와 셰이더 지원 여부를 읽었고 렌더 후 셰이더 오류·경고는 0건이었다.
-- Unity 프리뷰 씬에서 DaySky_Clear 재질로 [낮](../../../output/RegionalSky/RiverBasinTwilight/day.png), [황혼](../../../output/RegionalSky/RiverBasinTwilight/twilight.png), [밤](../../../output/RegionalSky/RiverBasinTwilight/night.png)을 렌더했다. 세계 시각과 카메라를 고정한 채 태양 방향의 고도 성분만 +0.001에서 -0.001로 바꾼 [직전](../../../output/RegionalSky/RiverBasinTwilight/before-horizon.png)·[직후](../../../output/RegionalSky/RiverBasinTwilight/after-horizon.png) 비교에서 RGB 채널 평균 차이는 255단계 기준 0.18 이하였다. 어느 한 채널이라도 8단계를 넘긴 픽셀은 129,600개 중 8개였다. 이 비교는 지평선에서 구름 조명이 교대하는 구간을 확인한 것이다.
+- Unity 프리뷰 씬에서 DaySky_Clear 재질로 낮, 황혼, 밤을 렌더했다. 세계 시각과 카메라를 고정한 채 태양 방향의 고도 성분만 +0.001에서 -0.001로 바꾼 직전·직후 비교에서 RGB 채널 평균 차이는 255단계 기준 0.18 이하였다. 어느 한 채널이라도 8단계를 넘긴 픽셀은 129,600개 중 8개였다. 이 비교는 지평선에서 구름 조명이 교대하는 구간을 확인한 것이다.
 
 ### 사용자 테스트 대기
 
@@ -29,7 +29,7 @@ RiverBasin4km Editor Play에서 별도 저장 없이 야외의 트인 지평선�
 
 ### 황혼에서 밤으로 넘어갈 때의 밝기
 
-황혼 산란이 사라질 때 팔레트도 심야 색에 도달해 지평선과 구름의 대비가 크게 줄었다. 4km 하늘 프로필의 새벽·저녁 중간 키에 푸른 색을 남겼다. 약 20시 10분에도 구름 윤곽이 읽히고 약 21시 36분에 기존 심야 색에 도달한다. 같은 Unity 고정 카메라로 밝기 변화를 확인했다. [20시 10분 전](../../../output/RegionalSky/RiverBasinTwilight/night.png) · [20시 10분 후](../../../output/RegionalSky/RiverBasinBlueHour/night.png) · [21시](../../../output/RegionalSky/RiverBasinBlueHour/2100.png) · [22시](../../../output/RegionalSky/RiverBasinBlueHour/2200.png) · [황혼](../../../output/RegionalSky/RiverBasinBlueHour/twilight.png)
+황혼 산란이 사라질 때 팔레트도 심야 색에 도달해 지평선과 구름의 대비가 크게 줄었다. 4km 하늘 프로필의 새벽·저녁 중간 키에 푸른 색을 남겼다. 약 20시 10분에도 구름 윤곽이 읽히고 약 21시 36분에 기존 심야 색에 도달한다. 같은 Unity 고정 카메라로 밝기 변화를 확인했다. 20시 10분 전 · 20시 10분 후 · 21시 · 22시 · 황혼
 
 ## 이전 반영
 

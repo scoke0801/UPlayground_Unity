@@ -14,7 +14,7 @@ R1 세계수 마을 남쪽 목교로 이어지는 기존 길의 X 1278~1299 / Z 
 
 - 숲 프리뷰 저장본을 닫았다가 Additive로 다시 열어 검증했다. 렌더러 125개에서 누락 메시와 재질은 0건이다. 거목 피벗은 지형 표면 0.22m 아래에 놓았다.
 - 길을 따라 Z 2100~2184에서 0.5m마다, 길 폭 6m를 가로질러 0.5m마다 확인했다. 2,197개 지점 모두 지형 콜라이더가 받치고, 반경 0.36m 보행 캡슐과 새 콜라이더의 겹침은 0건이다. 초기 겹침이 있던 입구 뿌리는 길 쪽 길이를 줄인 뒤 재검사했다.
-- 같은 진입 카메라의 전후 화면과 배치 후 숲 안쪽·조감을 확인했다. Edit Mode 고정 카메라로 촬영했다. [진입 전](river-basin-giant-grove-evidence/approach-before.jpg) · [진입 후](river-basin-giant-grove-evidence/approach-after.jpg) · [숲 내부](river-basin-giant-grove-evidence/inside-after.jpg) · [조감](river-basin-giant-grove-evidence/overview-after.jpg)
+- 같은 진입 카메라의 전후 화면과 배치 후 숲 안쪽·조감을 확인했다. Edit Mode 고정 카메라로 촬영했다. 진입 전 · 진입 후 · [숲 내부](river-basin-giant-grove-evidence/inside-after.jpg) · 조감
 
 ## 사용자 테스트 대기
 

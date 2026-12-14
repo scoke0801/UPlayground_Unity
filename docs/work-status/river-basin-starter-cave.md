@@ -6,6 +6,39 @@
 
 ### 석조 미궁 · 네 수호문
 
+#### 석조 미궁 벽등
+
+- 서문 경비대 보급함 양옆의 청록색 벽등을 포함해 회랑 30개와 외곽 홀 32개를 교체했다. 유리를 좁히고 어두운 금속 살과 깃발의 마름모 문양을 넣었다. 받침 위치와 퍼즐이 공유하는 발광 재질은 유지했다.
+- [제작 스크립트](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/vaults.py)에서 [깃발과 장식](../../Assets/WorldBuilder/SealHallsArt/SealVaultBannerDecor.fbx) 및 [회랑](../../Assets/WorldBuilder/SealHallsArt/SealVaultPassages.fbx)을 다시 내보냈다. Blender 5.2.2 배경 실행으로 비교한 43개 메시의 이름·변환·재질 슬롯 순서가 같고 등 높이의 철물·금장·유리를 제외한 면의 정점 위치가 일치했다. 두 FBX의 meta 해시를 유지했다. [Blender 기존](evidence/river-basin-seal-halls/WallLamp-original.png) · [교체](evidence/river-basin-seal-halls/WallLamp-compact.png)
+- Unity에서 프리팹의 메시와 재질을 별도 프리뷰 씬에 옮겨 같은 카메라와 시험용 점광으로 촬영했다. [서문 기존](evidence/river-basin-seal-halls/WallLamp-pvBefore0.jpg) · [서문 교체](evidence/river-basin-seal-halls/WallLamp-pvAfter0.jpg) · [근접](evidence/river-basin-seal-halls/WallLamp-pvAfter4.jpg) · [동쪽 회랑](evidence/river-basin-seal-halls/WallLamp-pvAfter3.jpg)
+- **사용자 테스트 대기.** 실제 플레이에서 보급함으로 접근하며 청록빛의 밝기와 가는 살의 깜빡임을 확인한다. 등 하나당 944삼각형이 늘었고 프레임 비용은 측정하지 않았다.
+
+#### 바닥 석재 상감
+
+- FEEL-SEAL-FLOOR-01 · “River Basin 4KM 맵, 미궁 던전 속 바닥 면 장식물 어색한 문제 개선 요청”. 열린 RiverBasin4km의 북동쪽 석조 미궁으로 해석했다. 북·서 회랑과 대홀의 눈높이 화면에서 바닥의 금속 반사와 발광 중심이 두드러졌고, 서쪽은 가로선이 두 문양 사이를 가로질렀다.
+- 회랑 네 곳과 홀 다섯 곳의 장식을 기존 짙은 석판과 밝은 석재의 상감으로 정리했다. 북·동 회랑은 문양 하나, 서쪽은 팔각 문양 두 개, 남쪽은 가장자리 띠만 두었다. 대홀은 외곽 띠와 중앙 나침반 사이를 비웠고, 석관실의 장식 띠는 물길 가장자리에서 40cm 물렸다.
+- [제작 스크립트](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/vaults.py)에서 `UPLAY_SEAL_VAULT_EXPORT`로 본체 두 파일, `UPLAY_SEAL_BANNER_EXPORT`로 직조 깃발을 포함한 장식 파일을 별도 폴더에 내보낸 뒤 Unity의 기존 [홀](../../Assets/WorldBuilder/SealHallsArt/SealVaultHalls.fbx)·[회랑](../../Assets/WorldBuilder/SealHallsArt/SealVaultPassages.fbx)·[깃발 포함 장식](../../Assets/WorldBuilder/SealHallsArt/SealVaultBannerDecor.fbx) FBX에 반영했다. 세 FBX의 기존 meta 해시가 일치한다.
+- Blender 5.2에서 FBX 세 개의 메시 43개를 다시 읽어 기존 오브젝트 이름, 재질 슬롯, 장식 외 형상과 UV를 대조했다. 9개 구역의 상감 삼각형 1,036개는 위를 향하며 정점과 중심 4,144개 표본 아래에서 판석 보행면을 확인했다. 바닥 메시와 충돌에 쓰는 형상을 유지했다.
+- [Unity 수정 전 북쪽 회랑](evidence/river-basin-seal-halls/FloorNorthBefore.jpg) · [서쪽 회랑](evidence/river-basin-seal-halls/FloorWestBefore.jpg). 동일 시점 [Blender 수정 전](evidence/river-basin-seal-halls/FloorBlenderNorthBefore.jpg) · [수정 후](evidence/river-basin-seal-halls/FloorBlenderNorthAfter.jpg)에서 문양 형태와 면 방향을 확인했다.
+- 연결 복구 후 Unity에서 저장 프리팹을 읽어 장식 렌더러 9개 모두 메시와 재질 슬롯 수가 일치하고 재질 누락과 장식 콜라이더가 없음을 확인했다. 이미 진행 중인 플레이 세션을 보존해 수정 후 Unity 캡처와 `SealHallTests` 재실행은 미수행이다. 하네스 자체 검사 44개는 통과했다.
+- 미추적 FBX의 작업 전 백업 3개와 meta(약 31MiB)를 임시 작업 폴더의 `before` 하위에 보존했다. Blender 원본 파일은 기존 작업본을 보존하고 위 제작 스크립트와 FBX에 변경을 반영했다.
+- **사용자 테스트 대기.** RiverBasin4km의 북동쪽 석조 미궁에서 사용하던 입력 장치로 북·서 회랑의 문양을 가로질러 이동하며 카메라를 낮추고 돌려 본다(`FLOOR-01`). 가장자리가 뜨거나 떨리지 않고 등잔과 철창이 쉽게 읽혀야 한다. 대홀에 들어가 중앙 문양 위로 이동하고 교차 공격 예고가 바닥 장식과 구별되는지 확인한다(`FLOOR-02`). 결과는 항목 ID, 통과·실패·미수행, 실제 증상 순서로 기록한다. 실패 시 회랑 방향, 시점과 스크린샷을 함께 남긴다.
+
+[퍼즐 안내 HTML](../stone-maze-puzzles.html)에서 세 시험의 단서·조작·성공 조건, 두 빛의 전달과 대홀 보상을 확인할 수 있다. 문서에서 주문·방패·고리 조작을 연습할 수 있다.
+
+#### 벽걸이 깃발 천 재질
+
+- RiverBasin4km의 회랑과 외곽 홀에 달린 깃발 44장에 무광 남색 직조, 세로 주름과 접은 가장자리를 적용했다. 금색·청록색 마름모를 알베도에 자수로 표현했다. 등잔과 채광창에는 기존 발광 재질을 쓴다. 깃발 주름은 메시 형상으로 고정되어 있다.
+- [Blender 제작 스크립트](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/vaults.py)와 [직조·자수 텍스처 제작](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/banner_texture.py). `UPLAY_SEAL_BANNER_EXPORT`에 내보낼 폴더를 지정해 장식 메시를 별도로 발행했다. [FBX](../../Assets/WorldBuilder/SealHallsArt/SealVaultBannerDecor.fbx) · [FBX meta](../../Assets/WorldBuilder/SealHallsArt/SealVaultBannerDecor.fbx.meta) · [재질](../../Assets/WorldBuilder/SealHallsArt/SH_BannerCloth.mat) · [재질 meta](../../Assets/WorldBuilder/SealHallsArt/SH_BannerCloth.mat.meta) · [직조 텍스처](../../Assets/WorldBuilder/SealHallsArt/SH_BannerCloth_Color.png) · [텍스처 meta](../../Assets/WorldBuilder/SealHallsArt/SH_BannerCloth_Color.png.meta).
+- 열린 RiverBasin4km의 장식 렌더러 7개에서 재질 슬롯, UV, 노멀과 탄젠트를 확인했다. 재조립 미리보기에서 회랑 천장 양면 816점 확인, 기존 `SealHallTests` EditMode 13건 통과(실패·건너뜀 0건). Unity 비교 화면 [수정 전](evidence/river-basin-seal-halls/BannerClothBefore.jpg) · [수정 후](evidence/river-basin-seal-halls/BannerClothAfter.jpg). 실제 TPS 카메라로 이동하며 천의 질감과 문양 가독성을 보는 사용자 테스트는 대기 중이다.
+
+#### 서·북 회랑 채광창 정렬
+
+- BUG-SEAL-ROOF-01 · S4 · “천장 삐뚤뺴뚤 한거 고쳐줘.” RiverBasin4km 조감에서 서쪽 채광창 띠가 지그재그로 꺾였고, 북쪽 회랑에서도 같은 원인을 재현했다. 회귀 시점은 미확인이다.
+- 채광창과 창살, 중앙 장식을 출입구 중심축에 맞췄다. 채광창 폭은 일정하게 유지하고 외곽 처마는 기존 벽에 맞춰 연결했다. [Blender 원본](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/SealVaults.blend) · [제작 스크립트](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/vaults.py) · [Unity FBX](../../Assets/WorldBuilder/SealHallsArt/SealVaultPassages.fbx) · [meta](../../Assets/WorldBuilder/SealHallsArt/SealVaultPassages.fbx.meta)
+- FBX를 다시 읽어 서·북 지붕만 바뀌었으며 정점·삼각형 수와 재질 슬롯은 동일함을 확인했다. Blender에서 두 회랑 바닥 위 25,778점을 양방향으로 검사해 천장 누락과 방향 오류가 없었다. Unity에서 두 지붕의 재질과 콜라이더 메시 연결 및 중앙점의 상하 충돌을 확인했다.
+- Unity 동일 시점 비교 · 서쪽 [수정 전](evidence/river-basin-seal-halls/SkylightWestBefore.jpg) / [수정 후](evidence/river-basin-seal-halls/SkylightWestAfter.jpg) · 북쪽 [수정 전](evidence/river-basin-seal-halls/SkylightNorthBefore.jpg) / [수정 후](evidence/river-basin-seal-halls/SkylightNorthAfter.jpg). 실제 플레이에서의 실내 시야는 사용자 테스트 대기.
+
 [세 수호자의 빛](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_CAVE.md#세-수호자의-빛)의 공간과 진행을 [본편 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStoneMaze.prefab)에 반영했다. 중심은 RiverBasin4km 월드 좌표 (2716, 57.70, 1532)다. 서문·기록실·석관실·활의 회랑에서 필드와 직접 왕복한다. 중앙 홀에 이르는 철창 네 개는 세 시험을 마치면 함께 열린다. 실내 전이 5쌍 중 3쌍은 양방향이고 2쌍은 기믹의 빛을 전달하는 단방향이다.
 
 - [Blender 원본](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/SealVaults.blend) · [제작 스크립트](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/vaults.py) · [조감](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/Aerial.png) · [검사](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/Audit.json) · [메시 통계](../../Tools/RiverBasinWorld/SealHallsArt/Vaults/Meshes.json). Astra가 Blender MCP로 네 회랑의 곡면 천장과 창살, 외곽 홀의 원형 보강벽과 둥근 모서리, 중앙 돔을 제작했다. 지붕과 벽체를 함께 검사한 140,303점 중 상부가 열린 곳은 없었다. 이 중 41,455점이 네 회랑이다. 대홀 지붕 바깥 547점은 문 위 인방이 막는다. 통행 광선 60개와 바닥 이음 80점도 통과했다.
@@ -34,8 +67,8 @@
 
 [초기 기호도](evidence/river-basin-starter-cave-expansion/Maze-Portal-TopView.png) · [배치도](evidence/river-basin-starter-cave-expansion/Maze-Portal-map.png) · [분위기 4컷](evidence/river-basin-starter-cave-expansion/Maze-Portal-shots.png)은 ImageGen 구상이다. 아래의 긴 회랑과 봉헌대 세 곳은 이전 구조다.
 
-- 전투실과 [보물실](evidence/river-basin-starter-cave-expansion/Scout-Treasury-After.jpg)의 궁수 두 기에 목과 쇄골을 연결한 깃, 가슴띠를 고정하는 허리 버클, 세 겹 갑주와 금동 장식 장화를 적용했다. 앞쪽 허벅지가 갑주를 뚫던 부분을 넓혔다. Unity에서 두 모델의 삼각형 수와 재질 4종, 접지와 충돌을 확인했다. [후면](evidence/river-basin-starter-cave-expansion/Scout-Back-After.jpg)에서 망토에 가린 다리는 Blender에서도 별도로 확인했다.
-- Unity 동일 시점 비교 — 전신 [전](evidence/river-basin-starter-cave-expansion/Scout-Full-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Full-After.jpg) · 목깃 [전](evidence/river-basin-starter-cave-expansion/Scout-Collar-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Collar-After.jpg) · 허리와 골반 [전](evidence/river-basin-starter-cave-expansion/Scout-Belt-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Belt-After.jpg) · 정강이 [전](evidence/river-basin-starter-cave-expansion/Scout-Legs-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Legs-After.jpg) · 측면 [전](evidence/river-basin-starter-cave-expansion/Scout-Side-Before.jpg) / [후](evidence/river-basin-starter-cave-expansion/Scout-Side-After.jpg)
+- 전투실과 보물실의 궁수 두 기에 목과 쇄골을 연결한 깃, 가슴띠를 고정하는 허리 버클, 세 겹 갑주와 금동 장식 장화를 적용했다. 앞쪽 허벅지가 갑주를 뚫던 부분을 넓혔다. Unity에서 두 모델의 삼각형 수와 재질 4종, 접지와 충돌을 확인했다. 후면에서 망토에 가린 다리는 Blender에서도 별도로 확인했다.
+- Unity 동일 시점 비교 — 전신 전 / 후 · 목깃 전 / 후 · 허리와 골반 전 / 후 · 정강이 전 / 후 · 측면 전 / 후
 
 ### 이전 상체 조형과 봉헌 진행
 
@@ -69,7 +102,7 @@
 
 ## 이전 중정 배치
 
-- [ImageGen 시안](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Concept.png)을 바탕으로 기존 장회랑에 보행 바닥 105칸을 추가했다. 서쪽부터 서가를 둔 기록 중정, 석관과 기둥 두 줄, 쌍수호상이 선 관문, 화로 네 개가 둘러싼 보물실로 이어진다. 중정과 일부 회랑의 지붕을 열었다. 보물실은 북쪽 사면을 피해 남쪽으로 확장했다. 입구는 `(2616, 53.15, 1497)`, 상자는 `(3101, 100.49, 1537.70)`다. [저장 씬 전경](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Overview.png) · [석관 회랑](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Crypt.png)
+- [ImageGen 시안](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Concept.png)을 바탕으로 기존 장회랑에 보행 바닥 105칸을 추가했다. 서쪽부터 서가를 둔 기록 중정, 석관과 기둥 두 줄, 쌍수호상이 선 관문, 화로 네 개가 둘러싼 보물실로 이어진다. 중정과 일부 회랑의 지붕을 열었다. 보물실은 북쪽 사면을 피해 남쪽으로 확장했다. 입구는 `(2616, 53.15, 1497)`, 상자는 `(3101, 100.49, 1537.70)`다. 저장 씬 전경 · 석관 회랑
 - Unity 편집 모드에서 바닥 충돌과 반경 0.35m 캡슐 여유를 0.5m 간격으로 검사했다. 입구에서 바닥 394칸 중 수호상이 차지한 중심점 두 곳을 제외한 392칸까지 연결됐다. 보물상자 남쪽 접근 칸까지 최단 격자 경로는 640m였다. 상자의 개봉·수령 플래그와 [지도에 적용한 탑뷰](evidence/river-basin-starter-cave-expansion/Maze-Pilgrim-Map.png)의 4096×4096 BC7 지도 임포트를 확인했다.
 
 <details><summary>내장 ImageGen 생성 프롬프트</summary>

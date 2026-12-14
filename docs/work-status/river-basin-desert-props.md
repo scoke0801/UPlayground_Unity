@@ -8,7 +8,7 @@
 
 ## 제작 및 적용 경로
 
-- Astra가 Unity 배치·원본 참조를 조사했다. Blender 5.2.2 LTS MCP에서 파생 모델과 UV를 만들었다. [Blender 원본](../../Tools/RiverBasinWorld/DesertPorterRefinement/DesertPorterRefinement.blend) · [제작 스크립트](../../Tools/RiverBasinWorld/DesertPorterRefinement/build_porter_kit.py) · [Blender 모델 모음](river-basin-desert-props-evidence/blender-kit.jpg) · [Blender 차양](river-basin-desert-props-evidence/blender-stall.jpg)
+- Astra가 Unity 배치·원본 참조를 조사했다. Blender 5.2.2 LTS MCP에서 파생 모델과 UV를 만들었다. [Blender 원본](../../Tools/RiverBasinWorld/DesertPorterRefinement/DesertPorterRefinement.blend) · [제작 스크립트](../../Tools/RiverBasinWorld/DesertPorterRefinement/build_porter_kit.py) · Blender 모델 모음 · Blender 차양
 - 내장 ImageGen을 사용했다. 아틀라스에는 “경계선, 여백, 그림자 없는 2×2 정면 알베도. 좌상 사막 황토 미장, 우상 회갈색 사암, 좌하 세로 결이 있는 삼나무, 우하 바랜 청회색 천. 스타일라이즈드 TPS용 균일한 조명과 자연스러운 결”을 요청했다. 암벽에는 “낮은 대비와 채도의 밝은 황갈색 사암, 얇은 수평 퇴적층, 가는 균열, 상하좌우 반복용 그림자 없는 정면 알베도”를 요청했다. Unity에서는 두 텍스처를 1024×1024로 임포트한다. [소품 알베도](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/DesertPorterRefinement/DesertPorterAlbedo.png) · [사암 알베도](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/DesertPorterRefinement/PorterBluffAlbedo.png)
 - Unity 적용은 월드의 전용 FBX·재질·파생 메시와 프리뷰 씬의 렌더러 참조에 저장했다. 사막 탐험 거점이나 취수장 표식을 재배치한 경우 모두 생성된 다음 전용 연동 스크립트를 다시 실행한다. [Unity 에셋](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/DesertPorterRefinement) · [저장 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [재연결 스크립트](../../Tools/RiverBasinWorld/Rebuild/desert-porter-art.cs.txt)
 

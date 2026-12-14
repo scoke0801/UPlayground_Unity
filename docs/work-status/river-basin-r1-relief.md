@@ -18,8 +18,8 @@ Unity 고정 카메라에서 추가 식생 프리뷰를 닫은 상태로 촬영�
 
 | 시점 | 변경 전 | 변경 후 |
 |---|---|---|
-| 숲길 진입 | [전](river-basin-r1-relief-evidence/approach-before.jpg) | [후](river-basin-r1-relief-evidence/approach-after.jpg) |
-| 둔덕 사이 | [전](river-basin-r1-relief-evidence/inside-before.jpg) | [후](river-basin-r1-relief-evidence/inside-after.jpg) |
-| 조감 | [전](river-basin-r1-relief-evidence/overview-before.jpg) | [후](river-basin-r1-relief-evidence/overview-after.jpg) |
+| 숲길 진입 | 전 | 후 |
+| 둔덕 사이 | 전 | 후 |
+| 조감 | 전 | 후 |
 
 실제 TPS 체감은 사용자 테스트 대기다. `RB-R1-RELIEF-01`은 기본 RiverBasin4km에서 X 1299 / Z 2099부터 북쪽 목교까지 평소 입력 장치로 걷고 대시로 돌아온다. 낮은 마루 뒤에서 시야가 열리는지, 길 가장자리 경사 때문에 카메라가 튀거나 조작이 끊기는 지점이 있는지 확인한다. 결과는 `RB-R1-RELIEF-01 / 통과·실패·미수행 / 좌표와 증상 / 화면`으로 기록한다.

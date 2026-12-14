@@ -8,7 +8,7 @@
 
 ## 출처와 적용
 
-- Astra로 배치와 원본 프리팹을 조사하고 Blender MCP에서 파생 모델을 제작했다. 주택·석재·차양은 짐꾼 그늘터의 모델과 미장·목재·천 알베도를 함께 사용한다. [Blender 원본](../../Tools/RiverBasinWorld/DesertWellRefinement/DesertWellRefinement.blend) · [Blender 모델 모음](river-basin-desert-well-evidence/blender-models.jpg) · [Blender 우물](river-basin-desert-well-evidence/blender-well.jpg) · [제작 스크립트](../../Tools/RiverBasinWorld/DesertWellRefinement/build_well_kit.py)
+- Astra로 배치와 원본 프리팹을 조사하고 Blender MCP에서 파생 모델을 제작했다. 주택·석재·차양은 짐꾼 그늘터의 모델과 미장·목재·천 알베도를 함께 사용한다. [Blender 원본](../../Tools/RiverBasinWorld/DesertWellRefinement/DesertWellRefinement.blend) · Blender 모델 모음 · Blender 우물 · [제작 스크립트](../../Tools/RiverBasinWorld/DesertWellRefinement/build_well_kit.py)
 - 사암, 야자 목질, 갈대, 잎의 전용 알베도는 내장 ImageGen에서 생성해 Unity에서 1024×1024로 임포트했다. [알베도 원본](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/DesertWellRefinement/DesertWellAlbedo.png) · [기존 사막 텍스처 출처](river-basin-desert-props.md)
 - 사막 탐험 거점을 재배치하면 쉼터의 렌더러 참조를 아래 스크립트로 다시 연결할 수 있다. [저장 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [연결 스크립트](../../Tools/RiverBasinWorld/Rebuild/desert-windbreak-well-art.cs.txt)
 

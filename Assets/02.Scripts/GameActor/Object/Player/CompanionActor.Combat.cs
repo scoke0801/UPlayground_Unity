@@ -235,6 +235,8 @@ namespace UPlayGround
 
         internal bool Decide(CompanionAction action)
         {
+            // 처형은 플레이어의 것이다. BT가 따로 돌아도 새 공격·이동을 시작하지 않는다.
+            if (IsLeaderFinishing) return action == CompanionAction.Hold;
             switch (action)
             {
                 case CompanionAction.Hold:

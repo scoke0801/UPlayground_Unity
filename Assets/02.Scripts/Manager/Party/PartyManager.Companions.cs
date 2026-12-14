@@ -9,6 +9,9 @@ namespace UPlayGround.Manager
     public partial class PartyManager
     {
         private static readonly ProfilerMarker CompanionTick = new("Party.CompanionTick");
+        private static readonly ProfilerMarker CompanionPrepare = new("Party.CompanionPrepare");
+        private static readonly ProfilerMarker CompanionFollow = new("Party.CompanionFollow");
+        private static readonly ProfilerMarker CompanionRecovery = new("Party.CompanionRecovery");
         private readonly Dictionary<CharacterActorType, CompanionActor> _companions = new();
         private readonly List<CharacterActorType> _departed = new();
         private readonly Dictionary<CharacterActorType, Pose> _handoffs = new();
@@ -68,6 +71,7 @@ namespace UPlayGround.Manager
 
         private void UpdateRecovery()
         {
+            using var sample = CompanionRecovery.Auto();
             if (_player == null || !_isPlayerPreparationReady || _config?.companions == null ||
                 Time.deltaTime <= 0 || _storyProtagonistPresentationHolds > 0) return;
             var rules = _config.companions;
@@ -171,6 +175,7 @@ namespace UPlayGround.Manager
                     || resident.ModelData == null || resident.AssetLease?.Asset == null) continue;
                 if (!_companions.TryGetValue(type, out var actor))
                 {
+                    using var prepare = CompanionPrepare.Auto();
                     var root = new GameObject($"Companion_{type}");
                     root.SetActive(false);
                     root.transform.SetPositionAndRotation(_player.transform.position, _player.transform.rotation);
@@ -180,6 +185,7 @@ namespace UPlayGround.Manager
                     actor.HealthChanged += RefreshCompanionHealth;
                     _companions.Add(type, actor);
                 }
+                using var follow = CompanionFollow.Auto();
                 actor.SetParty(_companions, CameraManager.Instance?.GetLockOnTarget());
                 actor.Follow(index++, Time.deltaTime, confined, _trail);
             }

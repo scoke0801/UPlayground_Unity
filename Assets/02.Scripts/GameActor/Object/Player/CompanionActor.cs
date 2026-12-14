@@ -95,7 +95,7 @@ namespace UPlayGround
             var state = _leader.PlayerController?.CurrentState?.StateId;
             bool visible = (!confined || !IsAlive()) && _leader.gameObject.activeInHierarchy && state != null &&
                 state is not (ActorStateId.Swim or ActorStateId.SuperJumpGliding or ActorStateId.Dialogue
-                    or ActorStateId.Ultimate or ActorStateId.FinishAttack)
+                    or ActorStateId.Ultimate)
                 && !residual;
             if (visible != gameObject.activeSelf)
             {
@@ -130,10 +130,22 @@ namespace UPlayGround
                 if (!_placed) return;
             }
             ShowDown(!IsAlive());
+            bool holding = IsLeaderFinishing;
+            if (holding)
+            {
+                // 진행 중인 타격도 끊는다. 처형 대상이 동료 판정에 먼저 맞으면 안 된다.
+                StopAttack();
+                _hasOrder = false;
+            }
             if (_attacking || _down || Time.time < _riseUntil)
             {
                 ResetFollow();
                 if (_attacking && !_down) YieldDuringAttack(index, delta);
+                return;
+            }
+            if (holding)
+            {
+                StandBy();
                 return;
             }
             if (_hasOrder)
@@ -144,6 +156,18 @@ namespace UPlayGround
             }
             else PlanTravel(trail, delta);
             Move(index, delta, trail);
+        }
+
+        private bool IsLeaderFinishing =>
+            _leader.PlayerController?.CurrentState?.StateId == ActorStateId.FinishAttack;
+
+        private void StandBy()
+        {
+            if (_presented && !_running) return;
+            ResetFollow();
+            _running = _walking = false;
+            _presented = true;
+            Animator?.PlayMotion(MotionTags.Idle, _settings.followBlend);
         }
 
         private bool TryGround(Vector3 point, out Vector3 result)

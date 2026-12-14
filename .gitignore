@@ -1337,3 +1337,11 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 # 흑기사 모션 원본(FBX)은 추적하지 않는다. 위의 폴더 예외보다 우선한다.
 /Assets/07.Animations/Monster/DarkKnight/*.fbx
 /Assets/07.Animations/Monster/DarkKnight/*.fbx.meta
+
+# Blender 원본과 GLB는 추적하지 않는다. 위의 폴더 예외보다 우선하도록 파일 끝에 둔다.
+*.blend
+*.blend.meta
+*.blend1
+*.blend1.meta
+*.glb
+*.glb.meta

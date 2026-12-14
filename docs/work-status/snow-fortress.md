@@ -4,7 +4,105 @@
 
 ## 현재 상태
 
-남문 진입 협곡의 굽이 여섯 곳에 갈라진 암반을 사면 속으로 묻고 그 아래에 크기가 다른 낙석을 배치했다. 사면에는 완만한 단차와 암석·자갈층을 더했다. 입구는 노출된 회색 암반, 도시 쪽은 눈이 남는 암반으로 이어진다. Idyllic Fantasy Nature의 Cliff 프리팹 다섯 종과 알베도·노멀을 사용했다. [입구 수정 전](evidence/snow-fortress-approach/rock-before-entrance.jpg) · [같은 구도 수정 후](evidence/snow-fortress-approach/rock-after-entrance.jpg) · [길 위 수정 전](evidence/snow-fortress-approach/rock-before-trail.jpg) · [길 위 수정 후](evidence/snow-fortress-approach/rock-after-trail.jpg)
+RiverBasin4km에 주택 15종 43채, 공동 마당 7곳, 주요 건물 6동과 장터 가판 8곳을 적용했다. 지붕·석축·재질·모델 검사를 통과했다. 실제 TPS 이동, 카메라 가림, 성능과 미술 인수는 사용자 테스트 대기다.
+
+## 설산 도시 개선 시안
+
+사용자 조감과 ImageGen 시안, [얼음](../../Tools/SnowCrown/Textures/Ice.png)·[백색 석재](../../Tools/SnowCrown/Textures/Ivory.png) 원본을 사용했다. [Unity 에셋과 메타](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowCrown/)를 [도시 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinSnowFortressCity.prefab)에 연결했다. 마을 건물은 외관용이다. 본성의 중앙 홀, 서재와 상층 회랑은 유지했다.
+
+### 시장과 생활 소품
+
+[장터 가판](../../Tools/SnowCrown/Village/Stalls.py)은 상품에 따라 지붕, 간판과 차양까지 구분했다. 서쪽에는 빵·사과·도기·직물, 동쪽에는 송어·물약·방한용품·치즈를 진열했다. 성벽과 바위에 겹친 초록 전나무는 원본을 보존하고 10곳에서 각 3개씩 비활성화했다. 눈 덮인 전나무 63그루는 유지했다.
+
+[빵](evidence/snow-crown/winter-bread.jpg) · [송어](evidence/snow-crown/merchant-fish.jpg) · [사과](evidence/snow-crown/trade-fruit.jpg) · [물약](evidence/snow-crown/merchant-potion.jpg) · [도기](evidence/snow-crown/trade-pots.jpg) · [방울 모자와 벙어리장갑](evidence/snow-crown/winter-wool.jpg) · [직물](evidence/snow-crown/merchant-weave.jpg) · [치즈](evidence/snow-crown/trade-cheese.jpg)
+
+[송어 제작](../../Tools/SnowCrown/Village/Trout.py)에서 9마리의 굽힘과 길이, 방향을 달리하고 눈·아가미·입을 조형했다. [비늘·지느러미·직물·유리](../../Tools/SnowCrown/Textures/Merchants.png)와 [약초 라벨·코르크·밀랍·금박](../../Tools/SnowCrown/Textures/Apothecary.png)으로 [재질 13종](../../Tools/SnowCrown/MerchantMaterials.csx)을 구성했다. 직물은 나선형으로 감았다. 병은 불투명 색유리로 표현했다. 밀랍 봉인을 차양에서 분리한 직후 일부 병이 누락돼 MarketD를 재임포트했다. 메시 최적화 설정을 원복한 뒤 세 가지 병 색상과 봉인을 Editor에서 다시 확인했다.
+
+| 상품 | 이전 | 근접 확인 |
+|---|---|---|
+| 직물 | [이전](evidence/snow-crown/trade-weave.jpg) | [눈꽃 문양과 단면](evidence/snow-crown/merchant-weaveDetail.jpg) |
+| 송어 | [이전](evidence/snow-crown/trade-fish.jpg) | [비늘과 지느러미](evidence/snow-crown/merchant-fishDetail.jpg) |
+| 물약 | [이전](evidence/snow-crown/trade-potion.jpg) | [약초 문양과 봉인](evidence/snow-crown/merchant-potionDetail.jpg) |
+
+[겨울 장터와 서재 표면 원본](../../Tools/SnowCrown/Textures/Winter.png)에서 구운 빵 껍질, 니트, 제본 가죽, 종이 단면의 기본색과 노멀 맵을 만들었다. [이전 빵](evidence/snow-crown/trade-bread.jpg)의 흰 띠는 사선 칼집으로 바꾸고 둥근 빵을 더했다. [이전 양초](evidence/snow-crown/trade-candles.jpg)는 간판과 진열대에서 모두 제거했다. [이전 책장](evidence/snow-crown/trade-reading.jpg)과 비교해 [책등 근접 화면](evidence/snow-crown/winter-spines.jpg)에서 가죽 결, 금박 띠와 종이 층을 확인했다. 가죽은 35cm, 종이 단면은 두께 방향 15cm마다 반복한다. Blender 재임포트에서 책 304권의 UV 면적이 0인 삼각형과 비매니폴드 모서리는 각각 0개였다.
+
+[표면 원본](../../Tools/SnowCrown/Textures/Trades.png)에서 나무껍질·절단면·포대 천·통널을 분리하고 [높이에서 만든 노멀 맵](../../Tools/SnowCrown/TradeSurfaces.csx)을 [재질](../../Tools/SnowCrown/TradeMaterials.csx)에 연결했다. 장작과 통널에 결 방향을 맞추고 테와 고정쇠를 보강했다. [문루와 서재](../../Tools/SnowCrown/Library/build.py)에는 아치에 맞물리는 철창과 장식이 다른 책 304권을 적용했다. 새 철창의 비매니폴드 모서리는 0개다. 기존 문루의 철창 외 부분에는 40개가 남아 있다. [홀의 수정등](../../Tools/SnowCrown/Palace/build.py) 6개와 가판 등롱에는 [발광 재질](../../Tools/SnowCrown/TradeLights.csx)을 쓰고 실시간 광원은 추가하지 않았다.
+
+[도시 적용](../../Tools/SnowCrown/Trades.csx) 후 [Unity 검사](../../Tools/SnowCrown/VerifyTrades.csx)에서 교체 대상 19종 35개 배치, 시장 지붕 8종, 문루 상자 충돌체 3개와 재질 연결을 확인했다. 오류 0건이며 아래 사진은 Editor에서 비교한 결과다.
+
+| 대상 | 이전 | 적용 후 |
+|---|---|---|
+| 서쪽 시장 | [이전](evidence/snow-crown/old-westTrade.jpg) | [적용 후](evidence/snow-crown/merchant-westTrade.jpg) |
+| 동쪽 시장 | [이전](evidence/snow-crown/old-eastTrade.jpg) | [적용 후](evidence/snow-crown/merchant-eastTrade.jpg) |
+| 문루 철창 | [이전](evidence/snow-crown/old-ironwork.jpg) | [적용 후](evidence/snow-crown/trade-ironwork.jpg) |
+| 책장 | [이전](evidence/snow-crown/old-books.jpg) | [적용 후](evidence/snow-crown/winter-books.jpg) |
+| 서재 | [이전](evidence/snow-crown/old-library.jpg) | [적용 후](evidence/snow-crown/winter-library.jpg) |
+| 성벽 | [이전](evidence/snow-crown/old-firWall.jpg) | [적용 후](evidence/snow-crown/trade-firWall.jpg) |
+| 바위 | [이전](evidence/snow-crown/old-firStone.jpg) | [적용 후](evidence/snow-crown/trade-firStone.jpg) |
+| 중앙 홀 | [이전](evidence/snow-crown/old-lampRow.jpg) | [적용 후](evidence/snow-crown/trade-lampRow.jpg) |
+| 장작 창고 | [이전](evidence/snow-crown/old-woodpile.jpg) | [적용 후](evidence/snow-crown/trade-woodpile.jpg) |
+| 썰매 | [이전](evidence/snow-crown/old-sled.jpg) | [적용 후](evidence/snow-crown/trade-sled.jpg) |
+| 나무통 | [이전](evidence/snow-crown/old-kegs.jpg) | [적용 후](evidence/snow-crown/trade-kegs.jpg) |
+| 진열대 | [이전](evidence/snow-crown/old-goods.jpg) | [적용 후](evidence/snow-crown/winter-goods.jpg) |
+| 수정등 | [이전](evidence/snow-crown/old-lampClose.jpg) | [적용 후](evidence/snow-crown/trade-lampClose.jpg) |
+| 책등 | [이전](evidence/snow-crown/old-reading.jpg) | [적용 후](evidence/snow-crown/winter-reading.jpg) |
+
+### 주택과 눈 비탈
+
+[최종 배치표](../../Tools/SnowCrown/Layout/hillside.json)의 주택 43채를 높이와 방향이 다른 무리로 나눴다. [기본형](../../Tools/SnowCrown/Village/build.py)과 [세부 장식](../../Tools/SnowCrown/Village/Details.py), [상점과 원형집 등 7종](../../Tools/SnowCrown/Village/Quarters.py), [염색집·여행자 숙소·제빵소·빙유리 온실·별 예배당](../../Tools/SnowCrown/Village/NewHomes.py)을 제작했다. [공동 마당](../../Tools/SnowCrown/Yards/build.py)에는 장작 창고, 빨래터, 썰매, 울타리와 장작 선반을 조합했다. 여관·온천·종탑 각 1동과 공방 3동은 기존 위치를 유지하고 바닥 높이를 조정했다. 기존 광장 별 문양과 [전나무 63그루](../../Tools/SnowCrown/Layout/firs.json), 온천 수증기도 유지했다.
+
+[집터 조정](../../Tools/SnowCrown/Hillside.csx)에서 Terrain_6_6의 도로·광장 아래 격자를 제외하고 56개 집터와 석축을 맞췄다. [사면 완화](../../Tools/SnowCrown/Slopes.csx)와 [계단 끝 보정](../../Tools/SnowCrown/Landings.csx)을 거쳐 높은 수직 받침을 제거했다. 공방 3동은 2.15~3.20m, 온천은 3.51m 낮췄다. 차양 아래 가판에는 별도 기단을 달았다. 나무와 석등, [상자와 광차](../../Tools/SnowCrown/Props.csx)도 설면에 맞췄다.
+
+[Editor 검사](../../Tools/SnowCrown/VerifyHillside.csx)에서 주택과 주요 건물 49동 모두 위에서 쏜 광선이 지붕에 닿았다. 건물 바닥 기준점과 현관 계단 끝 중앙의 지형 높이 차이는 7.9~10.7cm, 석축 56곳의 각 49개 표본에서 최대 노출 높이는 44.8cm였다. 마당을 포함한 메시·충돌·재질 참조 오류는 0개였다. 독립 검토에서 배치 ID 56개와 프리팹의 모델·평면 위치·회전·배율을 대조했다. 석축 평면 중첩은 없고 같은 주택 모델 간 최소 거리는 40.705m다.
+
+### 마을 곡면과 근접 소품
+
+가판 병의 전후 화면을 [환경 에셋 스킬의 소품 검수 기준](../../.claude/skills/uplayground-environment-assets/references/production.md#소품시설물)에 반영했다. 저장소와 Codex 설치본의 두 파일이 일치하고 스킬 형식 검사를 통과했다.
+
+마을 모델 20종을 Blender에서 다시 내보냈다. 지붕과 현관 아치는 곡선을 따라 단면을 연결하고, 완만한 면은 노멀을 공유한다. 사각 골조와 별 장식의 모서리는 유지했다. 원형집은 외벽 72분할·지붕 80분할, 제빵소의 반원 지붕은 64분할이다. 차양 아래 병은 몸통과 목을 잇는 곡선을 32분할 단면으로 돌렸다. A~C형 주택의 외곽 기둥과 장작 받침을 아래로 연장했다. 원형집 처마 외곽은 최대 4.82cm 늘었다.
+
+| Unity Editor 동일 구도 | 변경 전 | 변경 후 |
+|---|---|---|
+| 유리병과 금속병 | [이전](evidence/snow-crown/facet-flasks.jpg) | [적용](evidence/snow-crown/smooth-flasks.jpg) |
+| 원형집 | [이전](evidence/snow-crown/facet-rotunda.jpg) | [적용](evidence/snow-crown/smooth-rotunda.jpg) |
+| 제빵소 | [이전](evidence/snow-crown/facet-bakery.jpg) | [적용](evidence/snow-crown/smooth-bakery.jpg) |
+| 장작과 기둥 | [이전](evidence/snow-crown/facet-timberSide.jpg) | [적용](evidence/snow-crown/smooth-timberSide.jpg) |
+| 처마와 아치 | [이전](evidence/snow-crown/facet-lodge.jpg) | [적용](evidence/snow-crown/smooth-lodge.jpg) |
+| 부벽과 등 | [이전](evidence/snow-crown/facet-logs.jpg) | [적용](evidence/snow-crown/smooth-logs.jpg) |
+
+Blender 재임포트에서 UV, 커스텀 노멀, 닫힌 메시와 재질 순서를 확인했다. [Unity 검사](../../Tools/SnowCrown/VerifyCurves.csx)에서 배치 57개, 모델 27종의 노멀 임포트와 탄젠트, 재질 및 메시 충돌 참조 오류 0건을 확인했다. 표본 유리병 몸통의 32개 단면 정점에서 같은 위치의 노멀 편차는 0도였다. 지붕 검사도 49동 모두 통과했다. 아래 도시 전경은 곡면 교체 전 배치 자료다.
+
+### 본성과 내외성
+
+[Blender 성곽·본성](../../Tools/SnowCrown/Palace/build.py)의 기둥과 아치, 망루 지붕 곡면을 다듬고 본성 측면 기둥 10개와 바깥 절벽 망루 3곳의 기단을 연장했다. 왕좌 뒤 별 문장과 금속 창살, [왕좌](../../Tools/SnowCrown/Throne/Throne.py), 등과 벤치를 다시 제작했다. [표면 제작](../../Tools/SnowCrown/Textures/Relief.py)으로 금속·석재·얼음·목재·벨벳에 1024² 노멀과 높이 맵 5쌍을 만들었다. [빙하 셰이더](../../Assets/06.Shaders/Environment/GlacierIce.shader)는 전용 키워드를 켠 재질에만 굴곡을 적용한다. [Editor 검사](../../Tools/SnowCrown/VerifyRoyal.csx)에서 성채 렌더러 133개의 7개 전용 재질과 텍스처, 탄젠트, 셰이더와 메시 참조 오류는 0개였다.
+
+하네스 자체 검사 44개를 통과했다. 재생성 가능한 중간 석축 QuarterBands·QuarterPlinths와 메타, 임시 캡처, 검증 준비표와 높이 샘플을 정리했다. 최종 HillsideBands·HillsidePlinths와 제작 원본, 전후 비교 자료는 보존했다.
+
+### Unity 적용 화면과 남은 검증
+
+| 위치 | 변경 전 | 변경 후 |
+|---|---|---|
+| 서쪽 성벽 | [반복 배치](evidence/snow-crown/base-quarter.jpg) | [같은 시점](evidence/snow-crown/final-quarter.jpg) · [골목](evidence/snow-crown/final-street.jpg) |
+| 동쪽 주택과 도시 | [동쪽](evidence/snow-crown/base-eastSide.jpg) · [초기 도시](evidence/snow-crown/before-city.jpg) | [동쪽](evidence/snow-crown/final-eastSide.jpg) · [전체](evidence/snow-crown/final-city.jpg) |
+| 가판과 경사면 | [가판](evidence/snow-crown/gradeBefore-stall.jpg) · [공방 옆면](evidence/snow-crown/gradeBefore-highStone.jpg) | [가판](evidence/snow-crown/final-stall.jpg) · [공방 옆면](evidence/snow-crown/final-highStone.jpg) · [공방 정면](evidence/snow-crown/final-slope.jpg) · [온천](evidence/snow-crown/final-spa.jpg) |
+| 본성 외관 | [외장](evidence/snow-crown/base-outer.jpg) · [문루](evidence/snow-crown/base-tower.jpg) | [외장](evidence/snow-crown/final-outer.jpg) · [문루](evidence/snow-crown/final-tower.jpg) · [기단](evidence/snow-crown/final-underside.jpg) |
+| 왕좌 홀 | [별 문장](evidence/snow-crown/base-star.jpg) · [왕좌](evidence/snow-crown/base-chair.jpg) | [홀](evidence/snow-crown/final-royalHigh.jpg) · [세공](evidence/snow-crown/final-star.jpg) · [왕좌](evidence/snow-crown/final-chair.jpg) |
+
+위 화면은 RiverBasin4km의 Editor 카메라로 촬영했다. [제작 도구](../../Tools/SnowCrown/)의 FBX 47개와 Unity 복사본의 SHA-256이 일치하고 메타 누락이 없다. csx는 Unity MCP에서 실행한 일회성 저작 기록이며 적용된 월드에서 이관 단계를 반복하지 않는다. layout.json과 quarters.json은 이관 전과 중간 배치다.
+
+주택과 가판 등 57개 배치의 삼각형 합은 1,053,410개에서 1,083,954개로, 활성 SnowCrown 메시 277개의 합은 1,905,701개에서 1,936,245개로 증가했다. 실제 프레임 렌더링 수치는 아니다. Unity가 프리팹 빈 필드에 쓴 줄 끝 공백은 일반 git diff --check에 남는다. 다른 플레이 세션에서는 Terrain_1_4 나무 원본 불일치와 회전값 오류가 기록됐다. 이 도시와의 관련성은 확인되지 않았다.
+
+**사용자 테스트 대기.** 남문 통과 후 광장에서 본성까지 시야가 유지되는지, 여관·가판 사이와 비탈길 계단에서 접지와 카메라 가림이 자연스러운지, 홀 양쪽 계단에서 벤치·받침등을 피해 회랑까지 왕복할 수 있는지 확인한다. 실제 TPS 플레이와 미술 인수, 거리별 성능·LOD, 최종 NavMesh 재검증은 미수행이다. Player·Addressables 빌드는 실행하지 않았다.
+
+1. [주요 건물 배치도](evidence/snow-fortress-concept/layout.png)에서 남문과 장터 사이에 서면 내성 너머로 본성의 얼음 첨탑이 보인다. 서쪽 여관과 온천, 동쪽 공방과 종탑을 잇는 길은 광장으로 돌아온다. 협곡 끝의 다리와 단차는 구도 제안이며 실제 지형과 맞춰야 한다.
+2. [일반 건물 6종](evidence/snow-fortress-concept/village.png)은 주택·여관·시장·온천·빙하 가공소·종탑이다. 주택은 현관과 장작칸 방향을 바꾸고 공방은 운반 마당을 향해 열어 같은 정면이 이어지지 않게 한다.
+3. [성채와 중앙 홀](evidence/snow-fortress-concept/fortress.png)의 팔각 망루와 얼음 난간을 내외성에 함께 쓴다. 본성은 백색 아치 사이의 큰 빙하로 식별한다. 홀에는 광장의 별 문양을 새긴 석재 타일과 얼음 상감, 황동 받침등, 얼음 벤치를 쓴다.
+
+기존 협곡과 도로, 경사진 부지를 유지했다. 시안의 새 다리와 평탄한 계단식 대지는 추가하지 않았다.
+
+## 현재 상태
+
+남문 진입 협곡의 굽이 여섯 곳에 갈라진 암반을 사면 속으로 묻고 그 아래에 크기가 다른 낙석을 배치했다. 사면에는 완만한 단차와 암석·자갈층을 더했다. 입구는 노출된 회색 암반, 도시 쪽은 눈이 남는 암반으로 이어진다. Idyllic Fantasy Nature의 Cliff 프리팹 다섯 종과 알베도·노멀을 사용했다. 입구 수정 전 · 같은 구도 수정 후 · 길 위 수정 전 · 길 위 수정 후
 
 참고한 제작 사례는 큰 암반으로 벽의 실루엣을 만들고 작은 파편으로 길 가장자리를 잇는 구성, 침식과 주변 환경에 따라 표면을 달리하는 방법이다. [Bram Zwikker의 UE4 협곡](https://80.lv/articles/creating-rocky-environments-in-ue4) · [Horizon Forbidden West의 암석 표현](https://www.gamesradar.com/heres-why-horizon-forbidden-wests-rocks-look-so-dang-real-straight-from-one-of-the-devs/) · [Uncharted 4 마다가스카르 협곡 동선](https://davidshaver.net/DShaver_Invisible_Intuition_DirectorsCut.pdf#page=169)
 
@@ -12,13 +110,13 @@
 
 ### 이전 협곡 조형
 
-남문 접근 협곡은 표시된 굽이에 맞춰 바닥과 양쪽 사면을 함께 옮겼다. 중앙 굽이 바깥은 암반 턱으로 좁히고 안쪽은 눈 쌓인 사면으로 열었다. 남문 앞은 기존 포석 높이에 맞췄다. 새 지형 두 장은 기본 씬에서 렌더링과 충돌에 함께 사용한다. 바위와 전나무는 새 경사에 맞춰 다시 배치했다. [같은 구도 수정 전](evidence/snow-fortress-approach/bend-before-valley.jpg) · [수정 후](evidence/snow-fortress-approach/bend-after-valley.jpg) · [굽이 안쪽](evidence/snow-fortress-approach/bend-inside.jpg)
+남문 접근 협곡은 표시된 굽이에 맞춰 바닥과 양쪽 사면을 함께 옮겼다. 중앙 굽이 바깥은 암반 턱으로 좁히고 안쪽은 눈 쌓인 사면으로 열었다. 남문 앞은 기존 포석 높이에 맞췄다. 새 지형 두 장은 기본 씬에서 렌더링과 충돌에 함께 사용한다. 바위와 전나무는 새 경사에 맞춰 다시 배치했다. 같은 구도 수정 전 · 수정 후 · 굽이 안쪽
 
 최종 배치의 임시 NavMesh에서 남문 접근 4곳은 연결되고 채석장 직행 6개 단면은 차단됐다. 두 타일 공유 경계 높이 차이는 0m였다. 실제 TPS 왕복과 미술 인수는 사용자 테스트 대기다. [검사 결과](evidence/snow-fortress-approach/bends-check.txt)
 
 Glacier Ice의 SRP Batcher 수정 반영 및 Unity Editor 검사 통과. 설산 성채와 채석장에서 GPU Resident Drawer 오류 재발 여부와 실제 화면은 사용자 테스트 대기다. [검증 절차](#glacier-ice-srp-batcher)
 
-설산 성채와 채석장 사이에서 둑처럼 보이던 약 500m 사면을 다시 조형해 기본 `RiverBasin4km` 씬에 반영했다. 남쪽 끝은 초지로 낮추고 중앙은 넓은 산등성이로 이었다. 골과 완사면에는 눈을 남기고, 가파른 면의 암반이 드러나도록 도색을 조정했다. 사면의 나무와 바위도 새 지형에 맞춰 다시 안착시켰다. [수정 전 조감](evidence/snow-fortress-approach/spur-before-overview.jpg) · [수정 후 조감](evidence/snow-fortress-approach/spur-after-overview.jpg) · [수정 전 진입로](evidence/snow-fortress-approach/spur-before-approach.jpg) · [수정 후 진입로](evidence/snow-fortress-approach/spur-after-approach.jpg)
+설산 성채와 채석장 사이에서 둑처럼 보이던 약 500m 사면을 다시 조형해 기본 `RiverBasin4km` 씬에 반영했다. 남쪽 끝은 초지로 낮추고 중앙은 넓은 산등성이로 이었다. 골과 완사면에는 눈을 남기고, 가파른 면의 암반이 드러나도록 도색을 조정했다. 사면의 나무와 바위도 새 지형에 맞춰 다시 안착시켰다. 수정 전 조감 · 수정 후 조감 · 수정 전 진입로 · 수정 후 진입로
 
 두 타일의 지형·충돌 에셋이 일치했고 경계 높이 오차는 0m였다. 협곡길·남문·본성 보호 표본 10점의 높이 변화는 최대 0.073m였다. 임시 NavMesh에서 남문 접근 경로 4개가 연결됐고 채석장 직행 단면 6개가 모두 차단됐다. 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다. [검증 기록](evidence/snow-fortress-approach/spur-check.txt) · [권역 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_REGION_CONCEPT_DESIGN.md#설산-성채-도시의-눈과-본성) · [지형 재현 스크립트](../../Tools/RiverBasinWorld/SnowFortress/eroded-spurs.unity-mcp.json)
 
@@ -32,7 +130,7 @@ Glacier Ice의 SRP Batcher 수정 반영 및 Unity Editor 검사 통과. 설산 
 
 ## 협곡 산자락 재조형
 
-직전 조형에서 평행하게 솟은 둑을 제거하고 기존 서쪽 사면을 복원했다. 동쪽은 협곡과 채석장 사이를 넓게 채워 하나의 산자락으로 연결했다. 눈이 바위 위와 사면으로 이어지도록 다시 칠하고 길 가장자리의 노두와 전나무를 모아 배치했다. [이전 조감](evidence/snow-fortress-approach/after-approach.jpg) · [현재 조감](evidence/snow-fortress-approach/foothills-approach.jpg) · [현재 탑뷰](evidence/snow-fortress-approach/foothills-top.jpg) · [협곡 안](evidence/snow-fortress-approach/foothills-ground.jpg)
+직전 조형에서 평행하게 솟은 둑을 제거하고 기존 서쪽 사면을 복원했다. 동쪽은 협곡과 채석장 사이를 넓게 채워 하나의 산자락으로 연결했다. 눈이 바위 위와 사면으로 이어지도록 다시 칠하고 길 가장자리의 노두와 전나무를 모아 배치했다. [이전 조감](evidence/snow-fortress-approach/after-approach.jpg) · 현재 조감 · 현재 탑뷰 · 협곡 안
 
 최종 배치 후 임시 NavMesh에서 남문까지 4개 경로 연결, 채석장 직행 4개 단면 차단을 확인했다. 나머지 2개 단면은 급사면 쪽 검사 끝점을 잡지 못해 미판정이다. 타일 경계 높이 차이는 0m였다. 실제 TPS 점프와 미술 인수는 사용자 테스트 대기다. [현재 검사 기록](evidence/snow-fortress-approach/foothills-check.txt)
 
@@ -47,7 +145,7 @@ Glacier Ice의 SRP Batcher 수정 반영 및 Unity Editor 검사 통과. 설산 
 
 ## 서쪽 골목 옛 폐성 제거
 
-기본 `RiverBasin4km`에서 서쪽 골목의 옛 폐성 전용 배치 28개를 제거했다. 파손 성벽 12개와 버팀벽, 잔해 등 유적에 속한 오브젝트가 대상이다. 오르막과 돌 표식은 유지했다. Unity에서 저장본을 별도로 열어 이 위치에 활성 파손벽이 0개이며 설산 도시와 지형 64개가 로드되는 것을 확인했다. 실제 TPS 조작은 미수행이다. [제거 후 Unity 화면](snow-fortress-citadel-evidence/west-ruins-removed.jpg)
+기본 `RiverBasin4km`에서 서쪽 골목의 옛 폐성 전용 배치 28개를 제거했다. 파손 성벽 12개와 버팀벽, 잔해 등 유적에 속한 오브젝트가 대상이다. 오르막과 돌 표식은 유지했다. Unity에서 저장본을 별도로 열어 이 위치에 활성 파손벽이 0개이며 설산 도시와 지형 64개가 로드되는 것을 확인했다. 실제 TPS 조작은 미수행이다. 제거 후 Unity 화면
 
 ## 본성 실내 소품과 깃발
 
@@ -55,7 +153,7 @@ Glacier Ice의 SRP Batcher 수정 반영 및 Unity Editor 검사 통과. 설산 
 
 기본 `RiverBasin4km` 씬에 연결된 성채 도시 프리팹에서 깃발 6개, 등화대 6개, 책장 6개와 양쪽 계단을 보강했다. 깃발에는 직물과 눈꽃 문양, 철제 가로봉을 넣었다. 각 깃발은 MagicaCloth2 MeshCloth와 고정 마스크를 사용한다. 윗단 두 줄을 고정하고, 중앙 홀 범위의 약한 방향성 기류로 아래쪽을 움직인다. 책에는 책등, 표지, 종이 면을 만들었고 목재 장식장에 배치했다. 등화대는 철제 프레임과 호박색 유리로 제작했다. 양쪽 계단은 석조 아치와 받침을 넣고 기존 이동 경사면에 디딤판을 맞췄다. [Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/SnowboundCrownKeep_Interior.blend) · [실내 FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Interior.fbx) · [깃발 FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Banners.fbx)
 
-[계단과 석조 아치](snow-fortress-citadel-evidence/interior-steps.jpg) · [깃발과 가로봉](snow-fortress-citadel-evidence/interior-banners.jpg) · [책장](snow-fortress-citadel-evidence/interior-library.jpg) · [등화대](snow-fortress-citadel-evidence/interior-lantern.jpg)
+계단과 석조 아치 · 깃발과 가로봉 · 책장 · 등화대
 
 Editor Play에서 깃발 6개가 초기화됐다. 3.5초간 측정한 깃발별 고정 정점 34개는 위치 변동이 없었고, 아랫단의 최대 움직임은 깃발별 1.7~2.7cm였다. 양쪽 디딤판 중앙 64곳의 지지면과 캡슐 여유를 확인했고, 디딤판 중앙의 표시 높이와 충돌 높이는 mm 단위까지 일치했다. 문루·홀·양쪽 방·상층을 잇는 임시 NavMesh 4경로는 모두 `PathComplete`였다. [Magica 실측](snow-fortress-citadel-evidence/interior-magica-play.txt) · [계단과 동선 검사](snow-fortress-citadel-evidence/interior-navigation.txt)
 
@@ -73,7 +171,7 @@ Editor Play에서 깃발 6개가 초기화됐다. 3.5초간 측정한 깃발별 
 
 Unity에서 디스크 저장본을 별도 Preview로 열어 적설 재질 슬롯 268개, 적설 메시 0개, 셰이더 오류 0개를 확인했다. Terrain과 TerrainCollider가 같은 데이터를 사용하며 본성 부지 밖 높이 및 알파맵 차이는 0이다. 기존 문루 바깥에서 홀로 들어가는 경로와 홀에서 양쪽 방, 상층 갤러리로 이어지는 경로가 임시 NavMesh에서 모두 `PathComplete`였다. 가림 이름 규칙 EditMode 테스트는 8/8 통과했다. [저장본 검사](snow-fortress-citadel-evidence/masonry-editor-checks.txt)
 
-[시장 적설](snow-fortress-citadel-evidence/masonry-roofs.jpg) · [본성 정면](snow-fortress-citadel-evidence/masonry-approach.jpg) · [권역 조감](snow-fortress-citadel-evidence/masonry-overview.jpg) · [문루 진입](snow-fortress-citadel-evidence/masonry-gate-ground.jpg) · [본성 내부](snow-fortress-citadel-evidence/masonry-interior.jpg)
+시장 적설 · 본성 정면 · 권역 조감 · 문루 진입 · 본성 내부
 
 실제 TPS와 미술 확인은 사용자 테스트 대기다. `RB-SNOW-03` 장터 `(3247, 181, 3225)`에서 처마와 기와에 적설이 이어지는지 확인한다. `RB-SNOW-04` 본성 문루 밖 `(3291, 219, 3322)`에서 중앙 홀로 들어가 양쪽 방과 상층을 왕복하며 계단과 카메라를 확인한다. LOD, 프레임 비용, Player·Addressables 빌드는 미수행이다. [권역 아트 설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_REGION_CONCEPT_DESIGN.md#설산-성채-도시의-눈과-본성)
 
@@ -106,7 +204,7 @@ Astra가 Blender MCP로 제작한 모델은 시각 메시 243,588삼각형과 �
 
 Editor 물리 검사에서 진입부와 홀 중앙 91/91, 양쪽 계단 각 62/62, 상층 갤러리 48/48의 지지면과 캡슐 여유를 확인했다. 양쪽 방 사이의 수동 직선 표본 일부는 기둥과 아치 벽을 만났다. 아치를 따라 우회하는 임시 NavMesh는 문루 밖–홀, 홀–서쪽 방, 홀–동쪽 방, 홀–상층 갤러리 4개 모두 `PathComplete`였다. 실내 천장 5곳에서 충돌을 확인했다. [Editor 검사 기록](snow-fortress-citadel-evidence/editor-checks.txt)
 
-[문루와 양쪽 성벽](snow-fortress-citadel-evidence/gate-final.jpg) · [내성 조감](snow-fortress-citadel-evidence/overview-final.jpg) · [중앙 홀](snow-fortress-citadel-evidence/hall-final.jpg) · [방](snow-fortress-citadel-evidence/east-room-final.jpg) · [상층 갤러리](snow-fortress-citadel-evidence/gallery-final.jpg)
+문루와 양쪽 성벽 · 내성 조감 · 중앙 홀 · 방 · 상층 갤러리
 
 카메라 가림 규칙 EditMode 테스트는 8/8을 통과했다. 실제 TPS 입력과 카메라 체감, 미술 인수는 사용자 테스트 대기다. LOD, 런타임 NavMesh 베이크, 프레임 비용 측정, 정규 월드 등록은 미수행이다.
 
@@ -122,7 +220,7 @@ Unity Editor에서 대로·골목·광장 7곳의 중앙 보행 표본 276개를
 
 문루·주거·작업장·성벽 부품의 가림 규칙을 보강했다. `CameraOccluderNameRulesTests` EditMode 8/8을 통과했다.
 
-[Unity 조감](snow-fortress-city-evidence/overview.jpg) · [남문](snow-fortress-city-evidence/south-gate.jpg) · [시장](snow-fortress-city-evidence/market.jpg) · [주거 골목](snow-fortress-city-evidence/alley.jpg) · [내성](snow-fortress-city-evidence/citadel.jpg)
+Unity 조감 · 남문 · 시장 · 주거 골목 · 내성
 
 실제 라온 조작, 카메라 체감, 미술 인수는 사용자 테스트 대기다. 건물 내부·NPC·전투 콘텐츠와 정규 월드 등록·성능 계측은 미수행이다.
 

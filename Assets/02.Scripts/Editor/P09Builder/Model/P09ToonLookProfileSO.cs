@@ -8,6 +8,18 @@ namespace UPlayGround.Editor.P09Builder
     [CreateAssetMenu(fileName = "P09_ToonLook", menuName = "UPlayGround/도구/P09 Toon Look")]
     public sealed class P09ToonLookProfileSO : ScriptableObject
     {
+        private const string DefaultGuid = "cfa6a6676b3347149bd571eacf605ad0";
+
+        /// <summary>프리셋에 별도 지정이 없을 때 사용할 P09 기본 외형을 찾는다.</summary>
+        internal static P09ToonLookProfileSO LoadDefault()
+        {
+            string path = AssetDatabase.GUIDToAssetPath(DefaultGuid);
+            var profile = AssetDatabase.LoadAssetAtPath<P09ToonLookProfileSO>(path);
+            if (profile == null)
+                throw new InvalidOperationException("P09 기본 톤 프로파일 P09_Silk_Face_ToonLook과 메타 파일을 확인하세요.");
+            return profile;
+        }
+
         /// <summary>원본 재질과 렌더러 조건별 교체 재질.</summary>
         [Serializable]
         public sealed class MaterialBinding

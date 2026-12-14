@@ -199,7 +199,8 @@ namespace UPlayGround.Editor.P09Builder.Tests
                 var skin = sex == BuilderSex.Male ? source.maleFaces[0].skin : source.femaleFaces[0].skin;
                 var config = new CharacterBuildConfig { ActorKind = BuilderActorKind.Npc, Sex = sex, SkinColorSo = skin };
                 AppearanceApplier.Apply(root, config, catalog);
-                Assert.That(renderer.sharedMaterial, Is.SameAs(skin.Material));
+                var expected = config.ResolveToonLook().Resolve(child.name, skin.Material);
+                Assert.That(renderer.sharedMaterial, Is.SameAs(expected));
             }
             finally { UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(material); }
         }

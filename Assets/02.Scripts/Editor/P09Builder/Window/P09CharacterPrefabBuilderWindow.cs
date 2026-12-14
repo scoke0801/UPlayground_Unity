@@ -273,8 +273,9 @@ namespace UPlayGround.Editor.P09Builder
                 Field("_config.FacialHairId", "부착 수염 ID")));
             scroll.Add(Section("색상", null,
                 Field("_config.EyeColorSo", "눈 색상"),
-                Field("_config.SkinColorSo", "피부 색상")));
-            scroll.Add(Section("셰이딩", "원본 재질을 보존하고 프로파일에 지정한 프로젝트 재질로 교체합니다.",
+                BuildSkinChoices(),
+                Field("_config.SkinColorSo", "피부 색상 자산")));
+            scroll.Add(Section("셰이딩", "P09 공용 피부·헤어·눈은 Silk Face를 사용합니다. 전용 프로파일에서 교체한 재질은 유지합니다.",
                 Field("_config.ToonLookProfile", "톤 프로파일")));
             return scroll;
         }
@@ -296,6 +297,32 @@ namespace UPlayGround.Editor.P09Builder
                 Field("_config.StaffGripPosition", "손 위치 보정 (m)"),
                 Field("_config.StaffGripRotation", "손 회전 보정 (도)")));
             return scroll;
+        }
+
+        private VisualElement BuildSkinChoices()
+        {
+            var row = new VisualElement { style = { flexDirection = FlexDirection.Row } };
+            // 기존 색상 ID는 기본색이 1, 밝은 색이 2다.
+            foreach (var (id, label) in new[] { (2, "흰색"), (1, "덜 흰색"), (3, "갈색") })
+            {
+                var button = new Button(() =>
+                {
+                    var skin = _catalog.FindSkin(_config.Sex, id);
+                    if (skin != null) SetSkin(skin);
+                }) { text = label, style = { flexGrow = 1 } };
+                row.Add(button);
+            }
+            return row;
+        }
+
+        private void SetSkin(ScriptableObject skin)
+        {
+            if (_config.SkinColorSo == skin) return;
+            _serializedWindow.Update();
+            _serializedWindow.FindProperty("_config.SkinColorSo").objectReferenceValue = skin;
+            _serializedWindow.ApplyModifiedProperties();
+            MarkPreviewDirty();
+            RefreshDerivedUi();
         }
 
         private VisualElement BuildStaffPicker()
@@ -501,6 +528,11 @@ namespace UPlayGround.Editor.P09Builder
         private void OnSerializedPropertyChanged(SerializedPropertyChangeEvent evt)
         {
             string path = evt.changedProperty?.propertyPath ?? string.Empty;
+            if (path == "_config.Sex" && _config.SkinColorSo != null)
+            {
+                var skin = _catalog.ResolveSkin(_config.Sex, _config.SkinColorSo);
+                if (skin != null) SetSkin(skin);
+            }
             if (path.Contains("ActorKind") || path.Contains("ManualName") || path.Contains("UseManualName") ||
                 path.Contains("SaveBaseFolder") || path.Contains("Sex") || path.Contains("IsRandomAppearance"))
                 RegeneratePreviewName();

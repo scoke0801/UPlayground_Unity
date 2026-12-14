@@ -1,0 +1,4 @@
+interface:
+  display_name: "P09 의상 제작과 천 물리"
+  short_description: "P09 직업 의상 조형과 MagicaCloth 설정부터 착용 사진 검증까지"
+  default_prompt: "$uplayground-p09-outfits 스킬로 P09 의상을 제작하고 천 물리와 착용 사진을 검증해 주세요."

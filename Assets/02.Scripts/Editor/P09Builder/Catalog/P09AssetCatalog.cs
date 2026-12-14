@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using P09.Modular.Humanoid.Data;
 using UnityEditor;
 using UnityEngine;
 
@@ -61,6 +62,18 @@ namespace UPlayGround.Editor.P09Builder
 
         private void Categorize(ScriptableObject so, string path)
         {
+            // 구매본은 피부 개별 항목 대신 목록에 성별을 기록한다.
+            if (so is EditPartDataContainer container && container.Type == EditPartType.Skin)
+            {
+                foreach (var part in container.PartDataList)
+                {
+                    if (part is not ColorEditPartData skin) continue;
+                    if (container.SexId != 2) SkinColorsMale.Add(skin);
+                    if (container.SexId != 1) SkinColorsFemale.Add(skin);
+                }
+                return;
+            }
+
             // path를 분해해서 카탈로그 루트 이후 폴더 세그먼트 검사
             var rel = path.Replace('\\', '/');
             if (!rel.StartsWith(PathConfig.CatalogRoot)) return;
@@ -106,14 +119,6 @@ namespace UPlayGround.Editor.P09Builder
             if (ContainsSegment(segs, "SkinColor"))
             {
                 SkinColorsAll.Add(so);
-                int sexId = ReadSexId(so);
-                if (sexId == 1) SkinColorsMale.Add(so);
-                else if (sexId == 2) SkinColorsFemale.Add(so);
-                else
-                {
-                    SkinColorsMale.Add(so);
-                    SkinColorsFemale.Add(so);
-                }
                 return;
             }
         }
@@ -167,19 +172,21 @@ namespace UPlayGround.Editor.P09Builder
             return string.Empty;
         }
 
-        private static int ReadSexId(ScriptableObject so)
+        /// <summary>성별이 바뀌면 같은 색의 피부를 찾고 목록 밖의 전용 피부는 그대로 둔다.</summary>
+        internal ColorEditPartData ResolveSkin(BuilderSex sex, ScriptableObject selected)
         {
-            try
-            {
-                var sObj = new SerializedObject(so);
-                var prop = sObj.FindProperty("_sexId");
-                if (prop == null) prop = sObj.FindProperty("sexId");
-                if (prop == null) return 0;
-                if (prop.propertyType == SerializedPropertyType.Integer) return prop.intValue;
-                if (prop.propertyType == SerializedPropertyType.Enum) return prop.enumValueIndex;
-            }
-            catch { }
-            return 0;
+            if (selected is not ColorEditPartData skin) return null;
+            var other = sex == BuilderSex.Male ? SkinColorsFemale : SkinColorsMale;
+            if (!other.Contains(skin)) return skin;
+            return FindSkin(sex, skin.ContentId) ?? skin;
+        }
+
+        internal ColorEditPartData FindSkin(BuilderSex sex, int id)
+        {
+            var choices = sex == BuilderSex.Male ? SkinColorsMale : SkinColorsFemale;
+            foreach (var choice in choices)
+                if (choice is ColorEditPartData skin && skin.ContentId == id) return skin;
+            return null;
         }
 
         public string GetDisplayName(ScriptableObject so)

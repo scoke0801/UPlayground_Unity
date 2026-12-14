@@ -35,6 +35,13 @@ namespace UPlayGround.Editor.P09Builder
         public bool IsRandomAppearance = false;
         public P09ToonLookProfileSO ToonLookProfile;
 
+        /// <summary>외부 모델에는 P09 공용 재질만 적용하고 기본 모델은 전용 프로파일을 우선한다.</summary>
+        internal P09ToonLookProfileSO ResolveToonLook()
+        {
+            if (ExternalModelPrefab == null && ToonLookProfile != null) return ToonLookProfile;
+            return P09ToonLookProfileSO.LoadDefault();
+        }
+
         // ---------- Weapons ----------
         public bool UseWeaponGroup = false;
         public ScriptableObject WeaponGroupSo;
@@ -132,13 +139,16 @@ namespace UPlayGround.Editor.P09Builder
             }
 
             // 에셋 생성·교체가 시작되기 전에 잘못된 톤 연결을 거부한다.
-            if (ToonLookProfile != null)
+            string toneError = null;
+            try
             {
-                string error = null;
-                try { ToonLookProfile.ValidateBindings(); }
-                catch (InvalidOperationException exception) { error = exception.Message; }
-                if (error != null) yield return error;
+                var standard = P09ToonLookProfileSO.LoadDefault();
+                standard.ValidateBindings();
+                if (ExternalModelPrefab == null && ToonLookProfile != null && ToonLookProfile != standard)
+                    ToonLookProfile.ValidateBindings();
             }
+            catch (InvalidOperationException exception) { toneError = exception.Message; }
+            if (toneError != null) yield return toneError;
 
             if (!UseWeaponGroup && StaffSo != null &&
                 (SwordSo != null || SubSwordSo != null || GreatSwordSo != null || ShieldSo != null ||

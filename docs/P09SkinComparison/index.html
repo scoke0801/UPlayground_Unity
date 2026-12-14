@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P09 · 전신 피부색 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131619;color:#f7f3ea;font:16px/1.55 system-ui,"Malgun Gothic",sans-serif}main{width:min(96%,1340px);margin:32px auto 60px}h1{font-size:clamp(25px,3.4vw,42px);letter-spacing:-.05em;margin:4px 0}p{color:#bec4ca;margin:.45em 0}small,a{color:#f6c894}nav{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#131619fa;padding:14px 0;border-bottom:1px solid #555}button{font:inherit;cursor:pointer;border:0;padding:7px 14px;background:#30363c;color:#eaecef;border-radius:5px}button[aria-pressed=true]{color:#161719;background:#f6c894}button:hover{outline:1px solid #f6c894}section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}h2{font-size:20px;margin:20px 0 8px}figure{margin:0;background:#404040;position:relative}figcaption{background:#24282c;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0;font-weight:600}i{display:block;width:14px;height:14px;border-radius:50%;background:var(--skin)}figure a{display:block;cursor:zoom-in}img{width:100%;display:block;height:auto}footer{margin-top:28px;border-top:1px solid #444;padding-top:16px}#tip{display:grid;grid-template-columns:1fr 1fr;gap:12px}#tip figure{background:#24282c}#tip figcaption{font-weight:400}@media(max-width:700px){main{margin-top:10px}button{padding:6px 9px;font-size:14px}nav{gap:6px}section{gap:3px}figcaption{font-size:12px;gap:4px}i{display:none}}@media print{nav{position:static}article{break-inside:avoid}}
+</style>
+<main><small>P09 BUILDER　/　SILK FACE</small>
+<h1>전신 피부색 비교</h1>
+<p>의상과 장비를 뺀 기본 체형입니다. 같은 자세와 조명에서 색상과 시점을 비교하세요. 사진을 누르면 원본 크기로 열립니다.　<a href="nose.html">여성 코끝 수정 전후 ↗</a></p>
+<nav><div><button data-v="silk" aria-pressed="true">현재 기본</button> <button data-v="base" aria-pressed="false">구매 원본</button></div>
+<div><button data-a="0" aria-pressed="true">정면</button> <button data-a="40" aria-pressed="false">사선 40°</button> <button data-a="180" aria-pressed="false">후면</button></div>
+<div><button data-s="both" aria-pressed="true">전체</button> <button data-s="Female" aria-pressed="false">여성</button> <button data-s="Male" aria-pressed="false">남성</button></div></nav>
+<article id="Female"><h2>여성</h2><section><figure data-id="2"><figcaption><i style="--skin:#ffe8e4"></i>흰색 <small>02</small></figcaption><a target="_blank" href="images/Female-silk-2-0.jpg"><img width="820" height="1500" src="images/Female-silk-2-0.jpg" alt="여성 피부 02"></a></figure><figure data-id="1"><figcaption><i style="--skin:#f2d2ca"></i>덜 흰색 <small>01</small></figcaption><a target="_blank" href="images/Female-silk-1-0.jpg"><img width="820" height="1500" src="images/Female-silk-1-0.jpg" alt="여성 피부 01"></a></figure><figure data-id="3"><figcaption><i style="--skin:#bc938e"></i>갈색 <small>03</small></figcaption><a target="_blank" href="images/Female-silk-3-0.jpg"><img width="820" height="1500" src="images/Female-silk-3-0.jpg" alt="여성 피부 03"></a></figure></section></article>
+<article id="Male"><h2>남성</h2><section><figure data-id="2"><figcaption><i style="--skin:#ffe8e4"></i>흰색 <small>02</small></figcaption><a target="_blank" href="images/Male-silk-2-0.jpg"><img width="820" height="1500" src="images/Male-silk-2-0.jpg" alt="남성 피부 02"></a></figure><figure data-id="1"><figcaption><i style="--skin:#f2d2ca"></i>덜 흰색 <small>01</small></figcaption><a target="_blank" href="images/Male-silk-1-0.jpg"><img width="820" height="1500" src="images/Male-silk-1-0.jpg" alt="남성 피부 01"></a></figure><figure data-id="3"><figcaption><i style="--skin:#bc938e"></i>갈색 <small>03</small></figcaption><a target="_blank" href="images/Male-silk-3-0.jpg"><img width="820" height="1500" src="images/Male-silk-3-0.jpg" alt="남성 피부 03"></a></figure></section></article>
+<footer><p>Blender 5.2에서 P09 원본 FBX를 A 자세로 고정하고 동일한 툰 음영을 적용했습니다. 얼굴 02, 여성 헤어 01, 남성 헤어 10을 사용했습니다. 구매 원본과 현재 기본 사이에서 바디·얼굴·머리카락·홍채의 색상 텍스처가 바뀝니다.</p>
+<p>게임 조명과 셰이더는 <a href="../work-status/evidence/p09-silk/game/index.html">Unity 인게임 비교</a>에서 확인할 수 있습니다.</p></footer></main>
+<script>
+const pick={s:"both",v:"silk",a:"0"};
+document.querySelectorAll("nav button").forEach(btn=>btn.onclick=()=>{
+ const k=Object.keys(btn.dataset)[0];pick[k]=btn.dataset[k];
+ for(const b of btn.parentElement.children)b.setAttribute("aria-pressed",String(btn===b));
+ for(const row of document.querySelectorAll("article")){
+  row.hidden=pick.s!=="both"&&row.id!==pick.s;
+  for(const f of row.querySelectorAll("figure")){
+   const url="images/"+[row.id,pick.v,f.dataset.id,pick.a].join("-")+".jpg";
+   f.querySelector("a").href=f.querySelector("img").src=url;
+  }
+ }
+});
+</script></html>

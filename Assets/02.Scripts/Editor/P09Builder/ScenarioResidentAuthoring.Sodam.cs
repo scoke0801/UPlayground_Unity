@@ -61,7 +61,7 @@ namespace UPlayGround.Editor.P09Builder
             string prefabPath = "Assets/03.Prefabs/Characters/ScenarioResidents/AppearanceReview/P09_Female_Sodam_" + recipe.revision + ".prefab";
             if (Directory.Exists(assets) || File.Exists(prefabPath))
                 throw new InvalidOperationException("기존 소담 외형을 덮어쓰지 않습니다. 새 revision으로 제작하세요.");
-            var sourceSkin = Require<Material>(FemaleSkinPath);
+            var sourceSkin = P09ToonLookProfileSO.LoadDefault().Resolve(string.Empty, Require<Material>(FemaleSkinPath));
             var texture = Require<Texture2D>(SodamTexturePath);
             var importer = (TextureImporter)AssetImporter.GetAtPath(SodamTexturePath);
             importer.textureType = TextureImporterType.Default;

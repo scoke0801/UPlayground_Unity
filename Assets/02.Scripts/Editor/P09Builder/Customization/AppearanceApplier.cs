@@ -23,7 +23,12 @@ namespace UPlayGround.Editor.P09Builder
         public static void Apply(GameObject prefabRoot, CharacterBuildConfig config, P09AssetCatalog catalog)
         {
             if (prefabRoot == null || config == null || catalog == null) return;
-            if (config.ExternalModelPrefab != null) return;
+            if (config.ExternalModelPrefab != null)
+            {
+                // 외부 모델에서도 구매본과 같은 참조를 쓰는 P09 부품만 교체한다.
+                config.ResolveToonLook().Apply(prefabRoot);
+                return;
+            }
 
             int sexId = config.Sex == BuilderSex.Male ? MaleSexId : FemaleSexId;
             var allTransforms = prefabRoot.GetComponentsInChildren<Transform>(includeInactive: true);
@@ -52,8 +57,8 @@ namespace UPlayGround.Editor.P09Builder
             // SkinColor
             if (config.SkinColorSo != null)
             {
-                // 피부 SO에는 성별 필드가 없고 남녀 ContentId가 겹치므로 선택 참조를 그대로 사용한다.
-                ApplySkinColor(allTransforms, config.SkinColorSo as ColorEditPartData);
+                // 이전 프리셋에 반대 성별의 피부가 저장돼 있어도 같은 색의 UV를 사용한다.
+                ApplySkinColor(allTransforms, catalog.ResolveSkin(config.Sex, config.SkinColorSo));
             }
 
             // EyeColor
@@ -78,7 +83,8 @@ namespace UPlayGround.Editor.P09Builder
             }
 
             // 색상 선택이 끝난 뒤 적용해야 얼굴 전용 재질이 공용 피부로 덮이지 않는다.
-            if (config.ToonLookProfile != null)
+            var standard = P09ToonLookProfileSO.LoadDefault();
+            if (config.ToonLookProfile != null && config.ToonLookProfile != standard)
                 config.ToonLookProfile.Apply(prefabRoot);
             if (config.FaceMeshProfile != null)
             {
@@ -86,6 +92,8 @@ namespace UPlayGround.Editor.P09Builder
                     throw new System.InvalidOperationException("교체 얼굴과 P09 베이스의 성별이 다릅니다.");
                 config.FaceMeshProfile.Apply(prefabRoot);
             }
+            // 전용 프로파일과 교체 얼굴이 남긴 공용 재질까지 마지막에 한 번 처리한다.
+            standard.Apply(prefabRoot);
         }
 
         // 성별 그룹 토글: 베이스 프리팹 안의 "Male" / "Female" 최상위 그룹을 선택된 성별에 맞게 활성화한다.

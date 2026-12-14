@@ -93,7 +93,8 @@ namespace UPlayGround.Editor.P09Builder
 
         private static Material CreateElderMaterial(string sourcePath, string name, Vector4 tone)
         {
-            var material = new Material(Require<Material>(sourcePath)) { name = name };
+            var source = P09ToonLookProfileSO.LoadDefault().Resolve(string.Empty, Require<Material>(sourcePath));
+            var material = new Material(source) { name = name };
             if (!material.HasProperty("_MainTexHSVG")) throw new InvalidOperationException("색 보정 미지원 소재: " + sourcePath);
             material.SetVector("_MainTexHSVG", tone);
             material.color = Color.white;

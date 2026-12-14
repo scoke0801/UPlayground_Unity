@@ -23,7 +23,7 @@ namespace UPlayGround.Editor.P09Builder
                 throw new InvalidOperationException("편집 모드에서 실행하세요.");
             string folder = Output + "/SkinReview";
             Directory.CreateDirectory(folder);
-            var source = Require<Material>(SourceSkinPath);
+            var source = P09ToonLookProfileSO.LoadDefault().Resolve(string.Empty, Require<Material>(SourceSkinPath));
             var texture = Require<Texture2D>(ElderTexturePath);
             var importer = (TextureImporter)AssetImporter.GetAtPath(ElderTexturePath);
             // 원본과 같은 2K 런타임 예산에서 주름이 남는지 검수한다.

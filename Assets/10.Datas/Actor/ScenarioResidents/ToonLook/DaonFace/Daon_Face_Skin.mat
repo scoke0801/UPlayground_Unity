@@ -236,7 +236,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _RimShadeMask:
-        m_Texture: {fileID: 2800000, guid: c9ee8f2faccd6664694a6bef9747ff85, type: 3}
+        m_Texture: {fileID: 2800000, guid: d5715e7bbfff4fb8b5e3ca9d0c20fddf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Shadow2ndColorTex:
@@ -260,7 +260,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _ShadowStrengthMask:
-        m_Texture: {fileID: 2800000, guid: c9ee8f2faccd6664694a6bef9747ff85, type: 3}
+        m_Texture: {fileID: 2800000, guid: d5715e7bbfff4fb8b5e3ca9d0c20fddf, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SmoothnessTex:

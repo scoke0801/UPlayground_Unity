@@ -746,12 +746,12 @@ MonoBehaviour:
       data:
         id: rb_cave_cry_show
         editorPosition: {x: 1080, y: 1240}
-        editorLabel: 동굴 안의 목소리와 자막
+        editorLabel: 동굴 안의 구조 요청 자막
         dialogue: {fileID: 11400000, guid: 2546e5c10e794e50a5887ffd3fc65e60, type: 2}
         continueWhenCancelled: 0
-        spatialVoiceKey: Voice_RiverBasin_LiliCaveCry
-        spatialVoiceMapId: RiverBasin4km
-        spatialVoiceSourcePosition: {x: 2139.302, y: 43.5, z: 1134.71}
+        spatialVoiceKey:
+        spatialVoiceMapId:
+        spatialVoiceSourcePosition: {x: 0, y: 0, z: 0}
     - rid: 8804563776396853483
       type: {class: SetFlagNode, ns: UPlayGround.FlowGraph, asm: UPlayGround.FlowGraph}
       data:

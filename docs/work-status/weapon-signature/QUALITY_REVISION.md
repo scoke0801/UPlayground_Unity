@@ -23,7 +23,7 @@ Unity MCP 일시 timeout은 재요청으로 복구됐다. 현재 연결 차단 �
 
 ## 후속 적용·전수 확인
 
-12명 모델과 9무기 실행 모션을 조회하고 각 모델 4시점 포즈를 렌더링했다. [포즈 시트](../../../output/ultimate-quality/poses.png)는 위에서부터 Raon, Arin, Hwarin, Reine, Lian, SeolA, Sera, Lili, YeonHoa, Myomyo, Yura, MyoRyeong이다. 실제 장비 초기화·무기별 Animator·KCC·FX는 실행하지 않았으므로 떠 있는 보조 무기나 대시 화면 이탈은 이 캡처로 합격/결함 판정하지 않는다. 최초 빈 렌더는 URP 지원 렌더 호출로 교정해 유효 캡처로 덮어썼다.
+12명 모델과 9무기 실행 모션을 조회하고 각 모델 4시점 포즈를 렌더링했다. 포즈 시트는 위에서부터 Raon, Arin, Hwarin, Reine, Lian, SeolA, Sera, Lili, YeonHoa, Myomyo, Yura, MyoRyeong이다. 실제 장비 초기화·무기별 Animator·KCC·FX는 실행하지 않았으므로 떠 있는 보조 무기나 대시 화면 이탈은 이 캡처로 합격/결함 판정하지 않는다. 최초 빈 렌더는 URP 지원 렌더 호출로 교정해 유효 캡처로 덮어썼다.
 
 | 대상 | 반영 |
 |---|---|

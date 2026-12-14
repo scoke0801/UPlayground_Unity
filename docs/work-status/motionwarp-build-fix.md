@@ -1,4 +1,8 @@
-﻿# MotionWarp 빌드 차단 수정 (2026-11-15)
+﻿# MotionWarp 빌드 차단 수정 (2026-11-15, 2026-12-13)
+
+## 2026-12-13 카타나 스킬 프로필 누락
+
+`Katana_Skill_1`·`Katana_Skill_2`에 플레이어 Avatar 11종의 프로필이 없어 22건으로 Player 빌드가 실패했다. `누락 프로필 일괄 준비`를 실행해 적용 대상 22개를 베이크했다. 같은 빌드에서 함께 실패한 [흑기사 좌우 걷기 태그](dark-knight.md)도 고쳤다. 이후 열린 Editor에서 BlackboardKey·MotionWarp·AttributeRegistry·GameplayTag·MotionImpact 빌드 전 검사 5개가 통과했다. MotionWarp 미매핑 경고는 남아 있다. Player 재빌드와 카타나 스킬 접근 감각은 **사용자 테스트 대기**다.
 
 ## 반영과 판정
 

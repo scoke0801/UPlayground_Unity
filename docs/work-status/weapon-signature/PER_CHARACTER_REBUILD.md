@@ -49,7 +49,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 
 ### 연속 영상
 
-`output/ultimate-redesign/raon-candidates/`: [A](../../../output/ultimate-redesign/raon-candidates/A_S3_Skill01.mp4) · [B](../../../output/ultimate-redesign/raon-candidates/B_S3_Skill02.mp4) · [C](../../../output/ultimate-redesign/raon-candidates/C_S3_Combo01_All.mp4) · [현재](../../../output/ultimate-redesign/raon-candidates/Z_Current_GripRevision.mp4) · [동시 비교 2×2](../../../output/ultimate-redesign/raon-candidates/Raon_compare_2x2.mp4)(좌상 A, 우상 B, 좌하 C, 우하 현재) · [A 2각도](../../../output/ultimate-redesign/raon-candidates/A_S3_Skill01_2angle.mp4)(왼쪽 기본, 오른쪽 축적 자세 t=1.0초의 몸 정면 3/4 고정). 720px, 30fps, 실제 PlayerModel_Raon과 Katana, 매 프레임 BakeMesh, 정면 3/4 고정 카메라, 1m 간격 바닥선. FX·KCC·MotionWarp·컷인은 실행하지 않는다. 미술·실전 인수가 아니라 후보 비교 자료다.
+`output/ultimate-redesign/raon-candidates/`: A · B · C · 현재 · 동시 비교 2×2(좌상 A, 우상 B, 좌하 C, 우하 현재) · A 2각도(왼쪽 기본, 오른쪽 축적 자세 t=1.0초의 몸 정면 3/4 고정). 720px, 30fps, 실제 PlayerModel_Raon과 Katana, 매 프레임 BakeMesh, 정면 3/4 고정 카메라, 1m 간격 바닥선. FX·KCC·MotionWarp·컷인은 실행하지 않는다. 미술·실전 인수가 아니라 후보 비교 자료다.
 
 어깨선 기준 몸 방향(이동 방향 +Z=0°): A는 시작 -106°(칼집 쪽을 대상으로 향한 옆 자세) → 축적 중 -164°까지 감김 → 1.33초 +33°로 약200° 한 번에 풀림. 뒤집힌 클립이 아니라 감았다가 푸는 전신 동작이다. 현재본은 시작 11°로 정면에 가깝다.
 
@@ -61,7 +61,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 
 - 파생 클립 `Assets/07.Animations/Player/UltimateRedesign/Raon_Iai_S3Skill01.anim`(원본 `Raon/FrankWeapon/Raon_Frank_RPG_Katana_S3_Skill01.anim` 복사, 원본 보존). `RootT.z`만 수정했고 나머지 186개 커브는 원본과 동일하다. 1.27~1.43초 돌진 구간에서 원본 이동 진행률에 비례해 +1.5m를 더해 모캡 속도 곡선 모양을 유지했다. 최대 1.95→3.45m, 끝 위치 1.75→3.25m. 추가 거리는 한 값으로 조정 가능하다.
 - 잔상 미리보기: 런타임 `AfterimageEvent`의 재질 생성 함수(`TryBuildAfterimageMaterials`)를 리플렉션으로 그대로 호출해 같은 외형으로 렌더링했다. 적용 예정 값은 1.25~1.45초, 생성 간격 1/60초, 알파 0.45, 유지 0.3초, 페이드 0.4초다(현재 MotionSet 값 0.05/0.08/0.15초 대비 오래 남음). 미리보기에서 시간에 따른 생성·유지·페이드를 직접 계산했으며, 실제 이벤트 실행은 아니다.
-- 영상: [2각도(3/4·측면)](../../../output/ultimate-redesign/raon-candidates/A2_Iai_Extended_Afterimage_2angle.mp4) · [돌진 구간 시트](../../../output/ultimate-redesign/raon-candidates/A2_sheet.png).
+- 영상: 2각도(3/4·측면) · 돌진 구간 시트.
 - 발견: 반투명 잔상에서 옷 안쪽 몸 메시(다리 피부)가 비쳐 보인다. 런타임 재질을 그대로 쓴 결과이므로 게임에서도 같다. 현재 잔상 구현(원본 텍스처 Unlit 반투명, 깊이 선기록 없음)의 한계이며 모든 캐릭터 잔상에 해당한다. 수정은 코드 변경이 필요하다.
 - 아직 `Raon_Ultimate.asset`에 연결하지 않았다. 사용자 판정 뒤 클립 교체와 판정·잔상·MotionWarp·컷인·카메라 시점 재배치를 진행한다.
 
@@ -99,7 +99,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 - 깊이 패스 렌더러는 처음 실루엣을 쓸 때만 만들고, 이후 풀에서 재사용한다. 캡처마다 사용 여부를 다시 정하므로, 다른 모드 이벤트가 같은 풀을 써도 상태가 남지 않는다.
 - 새 필드·enum이라 Hot Reload 대상이 아니어서 일반 컴파일했다. 컴파일 오류 0.
 
-**라온 데이터.** 잔상을 `renderMode: 1`, 틴트 `(0.55, 0.8, 1)`로 바꿨다. 첫 렌더에서 돌진이 끝난 뒤(1.33~1.45초)에도 거의 멈춘 본체 위에 잔상이 생겨 라온을 푸르게 덮는 문제를 확인했다. 그래서 생성 구간을 돌진 구간 1.25~1.34초, 최대 6개로 줄였다. 유지 0.3초, 페이드 0.4초는 그대로다. 마지막 잔상이 등 뒤 코트 끝에만 살짝 겹친다. 영상: [실루엣 2각도](../../../output/ultimate-redesign/raon-candidates/A3_Iai_Silhouette_2angle.mp4)(새 코드의 실루엣 재질 함수를 호출하고 에셋의 실제 값을 읽어 렌더링. 런타임 코루틴 실행은 아님). 변경 후 백업은 `ArtSource/Animation/RaonIaiRebuild/After/` sha256 `14f8b83c…`로 갱신했다.
+**라온 데이터.** 잔상을 `renderMode: 1`, 틴트 `(0.55, 0.8, 1)`로 바꿨다. 첫 렌더에서 돌진이 끝난 뒤(1.33~1.45초)에도 거의 멈춘 본체 위에 잔상이 생겨 라온을 푸르게 덮는 문제를 확인했다. 그래서 생성 구간을 돌진 구간 1.25~1.34초, 최대 6개로 줄였다. 유지 0.3초, 페이드 0.4초는 그대로다. 마지막 잔상이 등 뒤 코트 끝에만 살짝 겹친다. 영상: 실루엣 2각도(새 코드의 실루엣 재질 함수를 호출하고 에셋의 실제 값을 읽어 렌더링. 런타임 코루틴 실행은 아님). 변경 후 백업은 `ArtSource/Animation/RaonIaiRebuild/After/` sha256 `14f8b83c…`로 갱신했다.
 
 **Katana MotionImpact 재베이크.** `CombatMotionImpactBaker.Bake(RaonKatana)`를 실행했다. 백업: `ArtSource/Animation/RaonIaiRebuild/BeforeImpactBake/`. Git diff 확인 결과 `RaonKatanaMotionImpact.asset`은 출처 지문 4개만, `RaonKatana.asset`은 측정 시각 4개만 바뀌었다. 운동 표본·속도 값은 그대로다. 오래된 지문만 갱신된 것이다.
 
@@ -144,7 +144,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 
 ### 1차 후보 영상
 
-`output/ultimate-redesign/reine-candidates/`: [A Item_Throw_1](../../../output/ultimate-redesign/reine-candidates/A_ItemThrow1.mp4) · [B Item_Throw_2](../../../output/ultimate-redesign/reine-candidates/B_ItemThrow2.mp4) · [C 창 Skill02](../../../output/ultimate-redesign/reine-candidates/C_SpearSkill02.mp4) · [현재 GripRevision](../../../output/ultimate-redesign/reine-candidates/Z_Current.mp4) · [동시 비교 2×2](../../../output/ultimate-redesign/reine-candidates/Reine_compare_2x2.mp4)(좌상 A, 우상 B, 좌하 C, 우하 현재. 짧은 클립은 끝 프레임 유지). 프레임 시트는 같은 폴더의 `*_sheet.png`. 720px, 30fps, 실제 `PlayerModel_Reine` + Spear(ParentConstraint 오프셋을 매 프레임 수동 적용), 정면 3/4 고정 카메라, 1m 바닥선. C만 도약 높이 때문에 화각을 52°로 넓혔다(나머지 34°). FX·KCC·MotionWarp·컷인 미실행. Play 중인 Editor에서 PreviewRenderUtility 격리 장면으로 렌더했고 Play는 건드리지 않았다.
+`output/ultimate-redesign/reine-candidates/`: A Item_Throw_1 · B Item_Throw_2 · C 창 Skill02 · 현재 GripRevision · 동시 비교 2×2(좌상 A, 우상 B, 좌하 C, 우하 현재. 짧은 클립은 끝 프레임 유지). 프레임 시트는 같은 폴더의 `*_sheet.png`. 720px, 30fps, 실제 `PlayerModel_Reine` + Spear(ParentConstraint 오프셋을 매 프레임 수동 적용), 정면 3/4 고정 카메라, 1m 바닥선. C만 도약 높이 때문에 화각을 52°로 넓혔다(나머지 34°). FX·KCC·MotionWarp·컷인 미실행. Play 중인 Editor에서 PreviewRenderUtility 격리 장면으로 렌더했고 Play는 건드리지 않았다.
 
 알려진 한계(후보 비교 자료일 뿐 미술 인수 아님):
 - 모든 원본은 원본 그대로다. 창은 손에 붙어 있고 놓지 않는다. 손가락 열림·무기 숨김·재파지는 채택 뒤 소품 레이어로 저작한다.
@@ -171,7 +171,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 - 1차 연결본의 결함 두 가지를 고쳤다. 하나는 런지 최저가 공중 1.62초(이론 높이 약 1.15m)에 오던 문제이고, 다른 하나는 선형 보정으로 접지 발이 0.28~0.38m, 끝 블렌드에서 약 1m 미끄러지던 문제다. 착지 직전 다리 전환은 0.24초로 늘려 발끝 속도를 13.5 → 8.1m/s로 낮췄다(공중 구간).
 - 손목: 0.80~1.44초 창끝(+Y, 히트박스 중심 +0.28·위쪽 끝이 더 넓음으로 판정)이 싣기 때 앞·위(0,0.25,1), 해제 때 앞·아래(0,-0.35,1)를 향하도록 오른 전완 비틀기·손목 두 축을 탐색했다. 최대 오차 131.4° → 5.7°. 탐색 뒤 3탭 평활했다.
 - 클립: `Assets/07.Animations/Player/UltimateRedesign/Reine_LeapThrow.anim` GUID `9a8ea1f0d73983946846a5333850182f`, 2.95초, 30fps, 근육 95 + RootT/RootQ. 저장 클립 재샘플과 합성 포즈의 골반 위치 차이 0. IK 목표 커브는 넣지 않았다(공격 중 발 IK 비활성). 기존 `Reine_GripRevision.anim`은 보존했다.
-- 영상: [도약 투척](../../../output/ultimate-redesign/reine-candidates/L_LeapThrow.mp4) · [시트](../../../output/ultimate-redesign/reine-candidates/L_LeapThrow_sheet.png) · [렌더 입력값](../../../output/ultimate-redesign/reine-candidates/L_LeapThrow_render.txt). 실제 모델·창. 에셋의 AddForce·중력 이벤트 값으로 계산한 KCC 이론 궤적(정점 1.35초 1.8m, 착지 1.80초)을 모델 위치에 적용했고, 에셋의 창 숨김 1.433~2.45초를 반영했다. 빨간 원은 6m 앞 목표 표시다. KCC·투사체·FX를 실제로 실행한 것은 아니며, 리드는 주요 프레임만 확인했다(영상 전체 재생 검수 아님).
+- 영상: 도약 투척 · 시트 · [렌더 입력값](../../../output/ultimate-redesign/reine-candidates/L_LeapThrow_render.txt). 실제 모델·창. 에셋의 AddForce·중력 이벤트 값으로 계산한 KCC 이론 궤적(정점 1.35초 1.8m, 착지 1.80초)을 모델 위치에 적용했고, 에셋의 창 숨김 1.433~2.45초를 반영했다. 빨간 원은 6m 앞 목표 표시다. KCC·투사체·FX를 실제로 실행한 것은 아니며, 리드는 주요 프레임만 확인했다(영상 전체 재생 검수 아님).
 
 **실행 연결.** `Reine_Ultimate.asset`의 클립을 교체하고 이벤트 12개를 새 동작에 맞췄다. 이벤트 수·종류, 투사체 정의·피해·targetMode, Ability/Payload/MotionKey, 비용·쿨다운은 바꾸지 않았다. 백업: [변경 전](../../../ArtSource/Animation/ReineLeapThrowRebuild/Before/) sha256 `79c00268…`, [변경 후](../../../ArtSource/Animation/ReineLeapThrowRebuild/After/) 에셋 `251a71d7…`·클립 `94b080cc…`.
 
@@ -221,7 +221,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 | 6m | 26.6° → 0.0° | 43° → 21° |
 | 3.5m | 30.8° → 0.0° | 57° → 42°(팔 보정 한계 30°에 걸림) |
 
-영상: [보정 전·6m·3.5m 나란히](../../../output/ultimate-redesign/reine-candidates/Reine_aim_compare_3up.mp4) · [6m](../../../output/ultimate-redesign/reine-candidates/L2_Aim6.0m.mp4) · [3.5m](../../../output/ultimate-redesign/reine-candidates/L2_Aim3.5m.mp4) · [측정 원문](../../../output/ultimate-redesign/reine-candidates/L2_Aim_render.txt). 정면 3/4 카메라라 위아래 각도 차이가 화면에서 크게 보이지 않는다. 회전 워프는 미리보기에 반영되지 않았다.
+영상: 보정 전·6m·3.5m 나란히 · 6m · 3.5m · [측정 원문](../../../output/ultimate-redesign/reine-candidates/L2_Aim_render.txt). 정면 3/4 카메라라 위아래 각도 차이가 화면에서 크게 보이지 않는다. 회전 워프는 미리보기에 반영되지 않았다.
 
 **검증.** 컴파일 오류 0(새 직렬화 필드라 일반 컴파일). EditMode `WeaponAimTests`(옵트인·억제 우선·폴백 조준점 신규 검사 포함) + `SignatureAbilityDataTests` + `KatanaMotionWarpTests` 63/63 통과. MotionWarp 누락 프로필 준비 후 `TryValidateMappedProfiles` 통과(미매핑 경고 12건은 기존 모션), MotionImpact 전체 검증 통과 [원문](reine-rebuild/aim-warp-validate.txt). 미수행: PlayMode 실전(실제 IK·워프·보조 대상 선택), Player 빌드.
 
@@ -274,7 +274,7 @@ RPG Animations Pack 활 클립 약 20개를 실제 설아 모델에 30Hz로 샘�
 
 ### 1차 후보 영상
 
-`output/ultimate-redesign/seola-candidates/`: [A Skill_8](../../../output/ultimate-redesign/seola-candidates/A_Skill8.mp4) · [B Skill_6](../../../output/ultimate-redesign/seola-candidates/B_Skill6.mp4) · [C Skill_2](../../../output/ultimate-redesign/seola-candidates/C_Skill2.mp4) · [D Attack_A_1_All 원본](../../../output/ultimate-redesign/seola-candidates/D_AttackA1All.mp4) · [**F = D + 측굴 상향**](../../../output/ultimate-redesign/seola-candidates/F_AttackA1All_SkyTilt.mp4) · [**G = A_3 Start→만작 0.3초→End + 측굴**](../../../output/ultimate-redesign/seola-candidates/G_AttackA3_SkyTilt.mp4) · [현재 GripRevision](../../../output/ultimate-redesign/seola-candidates/Z_Current.mp4) · [동시 비교 2×3](../../../output/ultimate-redesign/seola-candidates/SeolA_compare_2x3.mp4)(위 A·B·C, 아래 D·F·현재. 짧은 클립은 끝 프레임 유지. A~C는 이동 범위를 담느라 캐릭터가 작게 보이는 참고용, G는 이 비교에 없음) · 시트 `*_sheet.png` · [렌더 기록](../../../output/ultimate-redesign/seola-candidates/render_log.txt).
+`output/ultimate-redesign/seola-candidates/`: A Skill_8 · B Skill_6 · C Skill_2 · D Attack_A_1_All 원본 · **F = D + 측굴 상향** · **G = A_3 Start→만작 0.3초→End + 측굴** · 현재 GripRevision · 동시 비교 2×3(위 A·B·C, 아래 D·F·현재. 짧은 클립은 끝 프레임 유지. A~C는 이동 범위를 담느라 캐릭터가 작게 보이는 참고용, G는 이 비교에 없음) · 시트 `*_sheet.png` · [렌더 기록](../../../output/ultimate-redesign/seola-candidates/render_log.txt).
 
 조건: 720px·30fps, 실제 `PlayerModel_SeolA` + Bow(ParentConstraint 오프셋 매 프레임 수동 적용, `WeaponGripOffsetEvent` 미적용), 정면 우측 3/4 고정 카메라, 1m 바닥선, 전방 6m 빨간 원(목표 예시), 노란 선 = 시위 결합 중 오른손→왼손 조준 방향. 시위는 현재본만 클립 커브이고, 구매 원본은 메모리 안 근사(손가락 접촉 → 추종 → 해제 후 감쇠)이며 클립에 저장하지 않았다. A~C 연사 구간의 시위 해제 시점은 근사라 1~2프레임 어긋날 수 있다. FX·KCC·MotionWarp·컷인 미실행. Play가 꺼진 Editor에서 PreviewRenderUtility 격리 장면으로 렌더했다. 재현 본문: [`Tools/UltimateRedesign/RenderSeolACandidates.cs.txt`](../../../Tools/UltimateRedesign/RenderSeolACandidates.cs.txt). 프레임 PNG 폴더 정리는 셸 삭제 권한이 거부되어 남아 있다(영상과 무관한 중간 산출물).
 
@@ -324,7 +324,7 @@ RPG Animations Pack 활 클립 약 20개를 실제 설아 모델에 30Hz로 샘�
 
 이벤트 수 9 → 8. 백업: [변경 전](../../../ArtSource/Animation/SeolARebuild/Before/) `SeolA_Ultimate.asset` sha256 `7828f8ac…`, [변경 후](../../../ArtSource/Animation/SeolARebuild/After/) 에셋 `3c3907ba…`·클립 `afd24529…`. 두 파일 모두 `.gitignore` 대상이다.
 
-**영상(저장 클립 그대로 재생).** [최종](../../../output/ultimate-redesign/seola-candidates/H_Final_SkyShot.mp4) · [시트](../../../output/ultimate-redesign/seola-candidates/H_Final_SkyShot_sheet.png) · [해제 근접 1.433/1.467/1.533초](../../../output/ultimate-redesign/seola-candidates/H_Final_release_closeup.png). 시위는 클립 커브로 표시했고, 하늘색 상자는 발사 이벤트 시각 표시다. FX·KCC·컷인·카메라 효과·투사체는 실행하지 않았다. 리드는 시트와 해제 전후 근접 프레임을 확인했다(시위 뺨 앵커 → 해제 뒤 손 펴짐·시위 복귀).
+**영상(저장 클립 그대로 재생).** 최종 · 시트 · 해제 근접 1.433/1.467/1.533초. 시위는 클립 커브로 표시했고, 하늘색 상자는 발사 이벤트 시각 표시다. FX·KCC·컷인·카메라 효과·투사체는 실행하지 않았다. 리드는 시트와 해제 전후 근접 프레임을 확인했다(시위 뺨 앵커 → 해제 뒤 손 펴짐·시위 복귀).
 
 **검증.**
 - MotionSet 재임포트 후 클립 해석(2.633초)과 이벤트 8개를 확인했다.

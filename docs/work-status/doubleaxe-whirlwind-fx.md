@@ -17,7 +17,7 @@
 
 ## 검증
 
-- 화린 프리팹으로 Unity 격리 프리뷰를 렌더했다. 두 FX의 본 부착, 메시·재질 로드, 단일 입자 발화·수명 종료·재시작을 확인했다. 촬영은 클립과 무기 부착 포즈를 샘플링한 정지 화면이다. [일반 1.02초](doubleaxe-whirlwind-evidence/DoubleAxe_WhirlwindSkill_102.png) · [일반 1.33초](doubleaxe-whirlwind-evidence/DoubleAxe_WhirlwindSkill_133.png) · [궁극기 1.22초](doubleaxe-whirlwind-evidence/DoubleAxe_WhirlwindUltimate_122.png) · [궁극기 2.42초](doubleaxe-whirlwind-evidence/DoubleAxe_WhirlwindUltimate_242.png)
+- 화린 프리팹으로 Unity 격리 프리뷰를 렌더했다. 두 FX의 본 부착, 메시·재질 로드, 단일 입자 발화·수명 종료·재시작을 확인했다. 촬영은 클립과 무기 부착 포즈를 샘플링한 정지 화면이다. 일반 1.02초 · 일반 1.33초 · 궁극기 1.22초 · 궁극기 2.42초
 - 관련 EditMode 33/33 통과. 시그니처 이벤트, MotionImpact, 궁극기 얼굴 패널을 확인했다.
 - 공유 일반 스킬에 FX를 붙인 중간 단계에서는 라온의 운동 데이터 지문이 달라졌다. 화린 전용 매핑으로 분리하고 공유 원본과 라온 의존성을 확인했다. 최종 전체 검사 호출은 MCP 응답 시간 제한으로 결과를 받지 못했고, 같은 지문 입력으로 라온의 런타임 카탈로그 연결과 네 타격 창의 지문을 대조해 4/4 일치를 확인했다.
 - 신규 프리팹·메시·재질과 화린 전용 모션 데이터는 현재 프로젝트의 기존 Git 제외 규칙이 적용된다. 로컬 에셋과 `.meta`를 함께 보관했다.

@@ -33,15 +33,15 @@
 
 | 대상 | 프리뷰 근거 | 확인 범위 |
 |---|---|---|
-| 아린 | [현재 체인](motion-audit/Arin_Current.png) | 몸·검의 연속 동작 분류 |
-| 묘령 | [현재](motion-audit/MyoRyeong_Current.png) · [Shield1 대안](motion-audit/MyoRyeong_Shield1.png) | 방패와 검 자세 비교 |
-| 레이네 | [현재 점프](motion-audit/Reine_Current.png) · [직선 후보](motion-audit/Reine_Spear1.png) | 점프/낮은 찌르기 구분. 현재 점프 일부 프레임은 카메라 상단 잘림 |
-| 리안 | [현재 몸+무기](motion-audit/Lian_Current.png) · [Critical 대안](motion-audit/Lian_Critical.png) | 동기화된 무기 본의 곡선 확인 |
-| 설아 | [현재](motion-audit/SeolA_Current.png) · [Bow1 대안](motion-audit/SeolA_Bow1.png) | 공중/지상 자세와 이벤트 수 비교 |
-| 세라 | [Heavy3](motion-audit/Sera_Heavy3.png) · [메모리 조합](motion-audit/Sera_Recipe.png) · [현행](motion-audit/Sera_GS2.png) | 지지·내려베기 몸 동작과 현행 비교 |
-| 릴리 | [Skill1](motion-audit/Lili_GS1.png) · [메모리 조합](motion-audit/Lili_Recipe.png) · [현행](motion-audit/Lili_GS2.png) | 넓은 베기 몸 동작과 현행 비교 |
-| 연화·묘묘 | [연화](motion-audit/YeonHoa_Staff.png) · [묘묘](motion-audit/Myomyo_Staff.png) | 같은 실행 모션의 모델별 자세. 런타임 의상/외형 세팅의 최종 인수와 구분 |
-| 유라 | [현재](motion-audit/Yura_Current.png) · [Attack1 대안](motion-audit/Yura_Attack1.png) | 회전/공중 동작과 양손 궤적 분류 |
+| 아린 | 현재 체인 | 몸·검의 연속 동작 분류 |
+| 묘령 | 현재 · Shield1 대안 | 방패와 검 자세 비교 |
+| 레이네 | 현재 점프 · 직선 후보 | 점프/낮은 찌르기 구분. 현재 점프 일부 프레임은 카메라 상단 잘림 |
+| 리안 | 현재 몸+무기 · Critical 대안 | 동기화된 무기 본의 곡선 확인 |
+| 설아 | 현재 · Bow1 대안 | 공중/지상 자세와 이벤트 수 비교 |
+| 세라 | Heavy3 · 메모리 조합 · 현행 | 지지·내려베기 몸 동작과 현행 비교 |
+| 릴리 | Skill1 · 메모리 조합 · 현행 | 넓은 베기 몸 동작과 현행 비교 |
+| 연화·묘묘 | 연화 · 묘묘 | 같은 실행 모션의 모델별 자세. 런타임 의상/외형 세팅의 최종 인수와 구분 |
+| 유라 | 현재 · Attack1 대안 | 회전/공중 동작과 양손 궤적 분류 |
 
 - 위 이미지는 **모션 분류 근거**다. 최종 전투 화면·무기 부착 합격·연속 전환·실제 명중 통과가 아니다. 6포즈의 듬성한 샘플로 전체 타격 창을 검증하지 않았다.
 - 샘플러는 게임 이벤트를 실행하지 않고 root 위치/회전을 고정한다. 실제 Root Motion/Warp·장비 전환·보조손 오차·사거리 경계·타격 결과는 미검증이다. 원본 설정 플래그만으로 루트 이동이 검증됐다고 보지 않는다.

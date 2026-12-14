@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: ActorDef_BossTerrorBringer
+  m_EditorClassIdentifier: 
+  actorId: Boss_TerrorBringer
+  displayName: 뇌광룡 테러브링어
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 1844697684467198324, guid: 358edfe3223e5565b357998a8cfeeae3, type: 3}
+  attributeProfile: {fileID: 11400000, guid: e439519f3baa5c08a64ebeaa1415d225, type: 2}
+  poiseData: {fileID: 11400000, guid: 8df57abcdbf9cab40bfe629c33c8424b, type: 2}
+  monsterProfile: {fileID: 11400000, guid: 3a97f0b5b06453e3bbd8ed6817935558, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 9ac5463b6a3755079446a41eca73242a, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  grade: 2
+  level: 1
+  combatElement: 4
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 89bee211151e54f085460cb45a26a622, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: 7da70c404c3e542597e77c04e90a650a, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 720
+  goldReward: 0

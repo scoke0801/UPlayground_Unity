@@ -1,0 +1,154 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8546f50c0b6b6f41abb3f54dc0eda7c, type: 3}
+  m_Name: BehaviorData_BossSoulEater
+  m_EditorClassIdentifier: 
+  behaviorTree: {fileID: 11400000, guid: 60cb5fc042df5eb885e39854f73a80b2, type: 2}
+  engagementMotion: {fileID: 0}
+  combatIdleMotion: {fileID: 0}
+  aiRole: 0
+  intentWeights: {fileID: 11400000, guid: 6b6cdbaab99927440995d026c898dd89, type: 2}
+  combatStrategy: {fileID: 0}
+  combatMovement:
+    territoryRadius: 28
+    boundaryMargin: 3
+    returnArrivalDistance: 1.25
+    returnRepathInterval: 0.5
+    dodgeCooldown: 2.4
+    maxConsecutiveDodges: 1
+    dodgeChainResetDuration: 4
+    dodgeRecoveryDuration: 0.65
+    dodgeInvincibilityDuration: 0.18
+    dodgeMovementDuration: 0.32
+    dodgeSpeedRatio: 1.55
+    dodgeThreatDistance: 4.5
+    dodgeGroundProbeDepth: 1.5
+    collisionClearance: 0.05
+    movementObstacleMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+  rearAngle: 120
+  guardBrokenMemoryDuration: 2
+  playerLowHealthThreshold: 0.3
+  optimalCombatDistance: 3.4
+  minCombatDistance: 0
+  maintainDistance: 1
+  chaseStopDistance: 2.8
+  personalSpaceDistance: 0.8
+  continueAttackChance: 0.3
+  guardChance: 0.25
+  retreatChance: 0.2
+  chaseSpeedMultiplier: 1.2
+  circleDuration: 2.5
+  guardDuration: 1.5
+  retreatDistance: 3
+  actionDelayMin: 0.7
+  actionDelayMax: 1.3
+  missActionDelayPenaltyMin: 0.6
+  missActionDelayPenaltyMax: 1.2
+  comboPressureDelayMin: 0.12
+  comboPressureDelayMax: 0.38
+  levelTendency: {fileID: 0}
+  breatherDurationOverride: -1
+  faceTargetWhileIdle: 0
+  idleFaceTargetSharpness: 6
+  enablePatrol: 0
+  patrolRadius: 5
+  patrolWaitTime: 2
+  phases:
+  - phaseName: Rage
+    hpThreshold: 0.35
+    continueAttackChance: 0.3
+    guardChance: 0.25
+    retreatChance: 0.2
+    chargeChance: 0
+    flankChance: 0
+    chaseSpeedMultiplier: 1.4
+    allowCharge: 0
+    allowFlank: 0
+    maxConsecutiveAttacks: 3
+    breatherDurationOverride: -1
+    attackWeight: 1
+    punishWeight: 1
+    counterWeight: 1
+    pressureWeight: 1
+    chaseWeight: 1
+    retreatWeight: 1
+    keepDistanceWeight: 1
+    defendWeight: 1
+    recoverWeight: 1
+    intentWeightsOverride: {fileID: 0}
+    combatStrategyOverride: {fileID: 0}
+    abilitySetOverride: {fileID: 0}
+    overrideAerial: 0
+    aerialTakeOffChance: 0.4
+    aerialMaxAttackCount: 3
+    aerialHpThreshold: 1
+    aerialDuration: 12
+  - phaseName: Surge
+    hpThreshold: 0.7
+    continueAttackChance: 0.3
+    guardChance: 0.25
+    retreatChance: 0.2
+    chargeChance: 0
+    flankChance: 0
+    chaseSpeedMultiplier: 1.3
+    allowCharge: 0
+    allowFlank: 0
+    maxConsecutiveAttacks: 3
+    breatherDurationOverride: -1
+    attackWeight: 1
+    punishWeight: 1
+    counterWeight: 1
+    pressureWeight: 1
+    chaseWeight: 1
+    retreatWeight: 1
+    keepDistanceWeight: 1
+    defendWeight: 1
+    recoverWeight: 1
+    intentWeightsOverride: {fileID: 0}
+    combatStrategyOverride: {fileID: 0}
+    abilitySetOverride: {fileID: 0}
+    overrideAerial: 0
+    aerialTakeOffChance: 0.4
+    aerialMaxAttackCount: 3
+    aerialHpThreshold: 1
+    aerialDuration: 12
+  - phaseName: Opening
+    hpThreshold: 1
+    continueAttackChance: 0.3
+    guardChance: 0.25
+    retreatChance: 0.2
+    chargeChance: 0
+    flankChance: 0
+    chaseSpeedMultiplier: 1.2
+    allowCharge: 0
+    allowFlank: 0
+    maxConsecutiveAttacks: 3
+    breatherDurationOverride: -1
+    attackWeight: 1
+    punishWeight: 1
+    counterWeight: 1
+    pressureWeight: 1
+    chaseWeight: 1
+    retreatWeight: 1
+    keepDistanceWeight: 1
+    defendWeight: 1
+    recoverWeight: 1
+    intentWeightsOverride: {fileID: 0}
+    combatStrategyOverride: {fileID: 0}
+    abilitySetOverride: {fileID: 0}
+    overrideAerial: 0
+    aerialTakeOffChance: 0.4
+    aerialMaxAttackCount: 3
+    aerialHpThreshold: 1
+    aerialDuration: 12

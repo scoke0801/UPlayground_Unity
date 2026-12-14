@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: ActorDef_BossUsurper
+  m_EditorClassIdentifier: 
+  actorId: Boss_Usurper
+  displayName: 화염룡 우서퍼
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 1844697684467198324, guid: 74f97f5d57175b8d99639f9767ed9737, type: 3}
+  attributeProfile: {fileID: 11400000, guid: b6124697e44754b1baebc8ecbe144805, type: 2}
+  poiseData: {fileID: 11400000, guid: 8df57abcdbf9cab40bfe629c33c8424b, type: 2}
+  monsterProfile: {fileID: 11400000, guid: fb0f6d2a3a995b06bceac9c0f57d6ca2, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 1a32717838a95977807816edf2ef467d, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  grade: 1
+  level: 1
+  combatElement: 1
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 439c2fe975145243bb71eed5c41255d6, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: b52880a027e7575682c1d2f7f0a199ae, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 360
+  goldReward: 0

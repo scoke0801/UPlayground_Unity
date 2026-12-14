@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: BossTerrorBringer_MotionSet
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: TerrorBringer.Bite
+      Value: {fileID: 11400000, guid: c7b518c09dbf5f6ca913c71efc98a542, type: 2}
+    - Key:
+        value: TerrorBringer.WingClaw
+      Value: {fileID: 11400000, guid: 228c292438505b83a11457af201ccfe0, type: 2}
+    - Key:
+        value: TerrorBringer.Flash
+      Value: {fileID: 11400000, guid: 34555dd259be5b899ceda73a1581aac6, type: 2}
+    - Key:
+        value: TerrorBringer.Bolt
+      Value: {fileID: 11400000, guid: 3132449178285ec391cfaa1537bf5bd0, type: 2}
+    - Key:
+        value: TerrorBringer.ThunderWaves
+      Value: {fileID: 11400000, guid: b97c41b4b9ba54238a9e5644d84d2d8f, type: 2}
+    - Key:
+        value: TerrorBringer.Judgment
+      Value: {fileID: 11400000, guid: 1f3e64f8f3ef595a82e45036d666633f, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: ffbbfe1247935834ae1c0343cf09d54d, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 3488bd5a25215fbc976433fa1aacf618, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 7b96c35ea505569ebc52670efebcc1a8, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 7b96c35ea505569ebc52670efebcc1a8, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 3237a90b083d5bb68aea16ebacff0a85, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 172e315ff16e5d52b3c7f7b9bb505276, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B
+      Value: {fileID: 11400000, guid: 3488bd5a25215fbc976433fa1aacf618, type: 2}

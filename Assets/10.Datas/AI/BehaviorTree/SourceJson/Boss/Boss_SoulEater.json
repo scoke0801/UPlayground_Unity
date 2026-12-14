@@ -1,0 +1,387 @@
+{
+  "schemaVersion": 1,
+  "id": "Boss_SoulEater",
+  "displayName": "식혼룡 소울이터",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "Assets/10.Datas/Actor/Boss/SoulEater/BehaviorData_BossSoulEater.asset",
+  "blackboard": {
+    "tickInterval": 0.05,
+    "enablePatrol": false,
+    "optimalCombatDistance": 3.4,
+    "minCombatDistance": 0.0,
+    "personalSpaceDistance": 0.8,
+    "preferredRange": 3.4,
+    "aggression": 0.7,
+    "reactionChance": 0.0,
+    "counterChance": 0.0,
+    "guardChance": 0.0,
+    "dodgeChance": 0.0,
+    "retreatChance": 0.0,
+    "maxComboPressureCount": 2
+  },
+  "groups": [
+    {
+      "name": "00 Survival",
+      "priority": 1000,
+      "rules": [
+        {
+          "name": "BlockedStateKeep",
+          "priority": 1000,
+          "when": [
+            {
+              "condition": "IsBlockedEnemyState"
+            }
+          ],
+          "do": [
+            {
+              "action": "KeepCurrentState"
+            }
+          ]
+        },
+        {
+          "name": "NoTargetIdle",
+          "priority": 990,
+          "when": [
+            {
+              "condition": "HasTarget",
+              "invert": true
+            }
+          ],
+          "do": [
+            {
+              "action": "PatrolOrIdle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "10 PhasePatterns",
+      "priority": 950,
+      "when": [
+        {
+          "condition": "HasTarget"
+        },
+        {
+          "condition": "ActionDelayElapsed"
+        },
+        {
+          "condition": "HasLineOfSight"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Devour",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "IsEnemyPhase",
+              "value": "Rage"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "6"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Counter"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "Counter"
+            }
+          ]
+        },
+        {
+          "name": "SoulHunt",
+          "priority": 940,
+          "when": [
+            {
+              "condition": "IsEnemyPhase",
+              "value": "Opening",
+              "invert": true
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "14"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "GapCloser"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "GapCloser"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "20 Escape",
+      "priority": 930,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Reposition",
+          "priority": 930,
+          "when": [
+            {
+              "condition": "IsPlayerAttacking"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "2.1"
+            },
+            {
+              "condition": "CooldownReady",
+              "value": "BossSoulEaterRetreat"
+            }
+          ],
+          "do": [
+            {
+              "action": "Transition",
+              "state": "Retreat",
+              "cooldownId": "BossSoulEaterRetreat",
+              "cooldownDuration": 9.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "30 Ranged",
+      "priority": 920,
+      "when": [
+        {
+          "condition": "HasTarget"
+        },
+        {
+          "condition": "ActionDelayElapsed"
+        },
+        {
+          "condition": "HasLineOfSight"
+        },
+        {
+          "condition": "DistanceGreater",
+          "value": "3.5"
+        }
+      ],
+      "rules": [
+        {
+          "name": "RangedMix",
+          "priority": 920,
+          "when": [
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Finisher"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Signature"
+            }
+          ],
+          "select": "WeightedRandom",
+          "choices": [
+            {
+              "weight": 0.5,
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "Finisher"
+            },
+            {
+              "weight": 0.5,
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "Signature"
+            }
+          ]
+        },
+        {
+          "name": "SpitOnly",
+          "priority": 915,
+          "when": [
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Finisher"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "Finisher"
+            }
+          ]
+        },
+        {
+          "name": "MarkOnly",
+          "priority": 910,
+          "when": [
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Signature"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "Signature"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "40 Melee",
+      "priority": 900,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "CloseMix",
+          "priority": 900,
+          "when": [
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "3.8"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Basic",
+              "abilityRole": "Opener"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            }
+          ],
+          "select": "WeightedRandom",
+          "choices": [
+            {
+              "weight": 0.48,
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Basic",
+              "abilityRole": "Opener"
+            },
+            {
+              "weight": 0.52,
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            }
+          ]
+        },
+        {
+          "name": "BiteOnly",
+          "priority": 895,
+          "when": [
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "3.8"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Basic",
+              "abilityRole": "Opener"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Basic",
+              "abilityRole": "Opener"
+            }
+          ]
+        },
+        {
+          "name": "HeavyOnly",
+          "priority": 890,
+          "when": [
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "3.8"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            }
+          ]
+        },
+        {
+          "name": "Approach",
+          "priority": 880,
+          "when": [
+            {
+              "condition": "DistanceGreater",
+              "value": "3.4"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Chase"
+            }
+          ]
+        },
+        {
+          "name": "Hold",
+          "priority": 870,
+          "do": [
+            {
+              "action": "KeepCurrentState"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

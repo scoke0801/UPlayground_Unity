@@ -64,7 +64,7 @@ namespace UPlayGround.UI
             float deltaTime = Time.deltaTime;
             float unscaledTime = Time.unscaledTime;
 
-            TickActive(_activeHpBars, deltaTime, unscaledTime);
+            TickHpBars(_activeHpBars, Time.unscaledDeltaTime);
             TickActive(_activeDangerRings, deltaTime, unscaledTime);
             TickActive(_activeBreakInteractions, deltaTime, unscaledTime);
             TickActive(_activeFloaters, deltaTime, unscaledTime);
@@ -288,11 +288,9 @@ namespace UPlayGround.UI
             return pool;
         }
 
-        private static void TickActive(
-            List<UIActorHpBar> items,
-            float deltaTime,
-            float unscaledTime)
+        private static void TickHpBars(List<UIActorHpBar> items, float unscaledDeltaTime)
         {
+            int bossRow = 0;
             for (int i = items.Count - 1; i >= 0; i--)
             {
                 UIActorHpBar item = items[i];
@@ -302,7 +300,8 @@ namespace UPlayGround.UI
                     continue;
                 }
 
-                item.ManagedLateTick(deltaTime, unscaledTime);
+                if (item.ManagedLateTick(unscaledDeltaTime, bossRow) && item.OccupiesBossRow)
+                    bossRow++;
             }
         }
 

@@ -1,8 +1,8 @@
 ﻿using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using UPlayGround;
 using UPlayGround.Components;
+using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Manager;
 
@@ -12,256 +12,256 @@ namespace UPlayGround.UI
     {
         [SerializeField] private Image _fillHpImage;
         [SerializeField] private Image _fillHpDelayImage;
-
         [SerializeField] private Image _fillPoiseImage;
         [SerializeField] private Image _fillPoiseDelayImage;
-
         [SerializeField] private Image _fillBreakGaugeImage;
         [SerializeField] private GameObject _breakActiveUI;
-
         [SerializeField] private float _delayFillSpeed = 3f;
         [SerializeField] private TextMeshProUGUI _textHp;
         [SerializeField] private TextMeshProUGUI _levelText;
         [SerializeField] private Animator _animator;
-
-        [SerializeField] private Vector3 _worldOffset = new Vector3(0f, 1.2f, 0f);
-
+        [SerializeField] private Vector3 _worldOffset = new(0f, 1.2f, 0f);
         [SerializeField] private float _displayTime = 5f;
-
-        // Hide 트리거 후 이 시간이 지나면 CanvasGroup으로 전체를 완전히 가린다.
-        // Hide 애니메이션이 다루지 않는 자식(레벨 텍스트, breakEffect 등)이 남는 것을 방지한다.
         [SerializeField] private float _hideAnimationDuration = 0.35f;
 
+        private GameActor _actor;
         private EnemyDetection _detection;
-        private Transform _target;
-        private Transform _headSocket;         // 소켓 우선, 없으면 _worldOffset 사용
-        private RectTransform _rect;
+        private Transform _headSocket;
         private Camera _mainCamera;
         private RectTransform _parentCanvasRect;
-        private float _lastDisplayedTime = 0.0f;
-
-        private float _targetHpFill;
-        private float _targetPoiseFill;
-        private float _targetBreakFill;
-
-        private bool _isInitialized;
-        private bool _isShowing = false;
-        private float _hideCompleteTime = -1f;
         private UIWorldSpaceHudLayer _owner;
-
-        // SetActive 토글 대신 사용 — Animator 트리거 소실 방지
+        private RectTransform _rect;
         private CanvasGroup _canvasGroup;
+        private UIVisualThemeSO _theme;
+        private Image _hpFrame, _hpTrack, _poiseTrack, _ink;
+        private Image _elementFrame, _elementBack, _elementIcon;
+        private float _lastDisplayedTime;
+        private float _opacity;
+        private bool _isBoss, _isInitialized, _usesBreakGauge;
+        private static readonly Color Track = new Color32(17, 21, 32, 235);
+        private static readonly Color Gold = new Color32(224, 183, 115, 255);
 
         private void Awake()
         {
-            _rect = GetComponent<RectTransform>();
+            _rect = (RectTransform)transform;
             _canvasGroup = GetComponent<CanvasGroup>();
-            if (_canvasGroup == null)
-                _canvasGroup = gameObject.AddComponent<CanvasGroup>();
+            if (_canvasGroup == null) _canvasGroup = gameObject.AddComponent<CanvasGroup>();
+            _canvasGroup.blocksRaycasts = false;
+            _canvasGroup.interactable = false;
+            // 기존 애니메이터가 패널 크기와 위치를 덮어쓰므로 전체 표시 전환은 한 그룹에서 처리한다.
+            if (_animator != null) _animator.enabled = false;
+            if (_textHp != null) _textHp.gameObject.SetActive(false);
 
-            if (_breakActiveUI == null)
-                _breakActiveUI = transform.Find("breakEffect")?.gameObject;
+            _hpFrame = AddLayer(_rect, "HealthFrame");
+            _hpFrame.transform.SetAsFirstSibling();
+            _hpTrack = _fillHpImage.transform.parent.gameObject.AddComponent<Image>();
+            _poiseTrack = _fillPoiseImage.transform.parent.gameObject.AddComponent<Image>();
+            _hpTrack.color = _poiseTrack.color = Track;
+            _hpTrack.raycastTarget = _poiseTrack.raycastTarget = false;
+            _fillHpImage.color = new Color32(235, 32, 61, 255);
+            _fillPoiseImage.color = new Color32(82, 220, 231, 255);
+            _fillHpDelayImage.color = _fillPoiseDelayImage.color = new Color32(255, 209, 147, 255);
+
+            _ink = AddLayer(_rect, "NameInk");
+            _ink.transform.SetSiblingIndex(_levelText.transform.GetSiblingIndex());
+            _levelText.enableAutoSizing = false;
+            _levelText.textWrappingMode = TextWrappingModes.NoWrap;
+            _levelText.overflowMode = TextOverflowModes.Ellipsis;
+            _levelText.color = Color.white;
+
+            // 기존 방패를 속성 문양으로 교체하고 브레이크 누적량은 마름모 테두리로 보인다.
+            var panel = (RectTransform)_fillBreakGaugeImage.transform.parent;
+            _elementIcon = panel.Find("breakIcon").GetComponent<Image>();
+            _elementIcon.preserveAspect = true;
+            _elementFrame = AddLayer(panel, "ElementFrame");
+            _elementFrame.transform.SetAsFirstSibling();
+            _elementBack = AddLayer(panel, "ElementBack");
+            _elementIcon.transform.SetAsLastSibling();
+            _fillBreakGaugeImage.sprite = _fillHpImage.sprite;
+            _fillBreakGaugeImage.color = new Color32(255, 198, 56, 255);
+            _elementFrame.rectTransform.localRotation = _elementBack.rectTransform.localRotation =
+                _fillBreakGaugeImage.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
         }
 
-        public void Init(
-            GameActor actor,
-            Camera targetCamera,
-            RectTransform parentCanvasRect,
-            UIWorldSpaceHudLayer owner)
+        private static Image AddLayer(RectTransform parent, string name)
+        {
+            var layer = new GameObject(name, typeof(RectTransform), typeof(Image));
+            layer.layer = parent.gameObject.layer;
+            layer.transform.SetParent(parent, false);
+            var image = layer.GetComponent<Image>();
+            image.raycastTarget = false;
+            return image;
+        }
+
+        private static void Place(RectTransform rect, float x, float y, float width, float height)
+        {
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+            rect.sizeDelta = new Vector2(width, height);
+            rect.anchoredPosition = new Vector2(x, y);
+        }
+
+        public void Init(GameActor actor, Camera targetCamera, RectTransform parentCanvasRect, UIWorldSpaceHudLayer owner)
         {
             _owner = owner;
-            _target = actor.transform;
-            _headSocket = actor?.GetSocket(socketType: ActorSocketType.UI_HpBar);
-
-            int level = 1;
-            MonsterActor monster = actor as MonsterActor;
-            if (monster != null)
-            {
-                _detection = monster.Detection;
-                level = monster.Level;
-            }
-
+            _actor = actor;
             _mainCamera = targetCamera;
             _parentCanvasRect = parentCanvasRect;
-
-            if (_fillHpImage != null) _fillHpImage.fillAmount = 1f;
-            if (_fillHpDelayImage != null) _fillHpDelayImage.fillAmount = 1f;
-
-            if (_fillPoiseDelayImage != null) _fillPoiseDelayImage.fillAmount = 1f;
-            if (_fillPoiseImage != null) _fillPoiseImage.fillAmount = 1f;
-            if (_fillBreakGaugeImage != null) _fillBreakGaugeImage.fillAmount = 0f;
+            var monster = actor as MonsterActor;
+            _detection = monster != null ? monster.Detection : null;
+            _isBoss = monster != null && monster.Grade == MonsterActorGrade.Boss;
+            _usesBreakGauge = monster != null && monster.BreakGauge != null && monster.BreakGauge.UseBreakGauge;
+            _headSocket = _isBoss ? null : actor.GetSocket(ActorSocketType.UI_HpBar);
+            _theme = UIVisualThemeProvider.Current;
+            Layout(monster != null ? monster.Level : 1, actor.Definition?.displayName);
+            RefreshElement(actor.CurrentElement);
+            actor.ElementChanged += RefreshElement;
+            _fillHpImage.fillAmount = _fillHpDelayImage.fillAmount = 1f;
+            _fillPoiseImage.fillAmount = _fillPoiseDelayImage.fillAmount = 1f;
+            _poiseTrack.gameObject.SetActive(false);
+            _fillBreakGaugeImage.fillAmount = 0f;
             SetBreakGaugeEmptyUiActive(false);
-
-            _targetHpFill = 1f;
-            _targetPoiseFill = 1f;
-            _targetBreakFill = 0f;
-
-            _levelText.text = $"Lv. {level}";
-
-            _isShowing = false;
-            _hideCompleteTime = -1f;
+            _lastDisplayedTime = Time.time;
+            _opacity = _canvasGroup.alpha = 0f;
             _isInitialized = true;
         }
 
-        public bool ManagedLateTick(float deltaTime, float unscaledTime)
+        private void Layout(int level, string displayName)
         {
-            if (!_isInitialized || _target == null)
+            float width = _isBoss ? (_theme?.BossWidth ?? 664f) : (_theme?.EnemyWidth ?? 292f);
+            float icon = _isBoss ? 52f : 44f;
+            float bar = width - icon - 4f;
+            float x = (width - bar) * .5f;
+            float h = _isBoss ? 12f : 8f;
+            float small = _isBoss ? 5f : 4f;
+            float secondary = _isBoss ? bar : bar * .75f;
+            float y = -h * .5f - 4f - small * .5f;
+            _rect.sizeDelta = new Vector2(width, _isBoss ? 80f : 64f);
+            _rect.anchorMin = _rect.anchorMax = new Vector2(.5f, _isBoss ? 1f : .5f);
+            _hpFrame.color = _isBoss ? Gold : Track;
+            Place(_hpFrame.rectTransform, x, 0, bar + 2, h + 2);
+            Place(_hpTrack.rectTransform, x, 0, bar, h);
+            Place(_fillHpImage.rectTransform, 0, 0, bar - 2, h - 2);
+            Place(_fillHpDelayImage.rectTransform, 0, 0, bar - 2, h - 2);
+            Place(_poiseTrack.rectTransform, x - (bar - secondary) * .5f, y, secondary, small + 2);
+            Place(_fillPoiseImage.rectTransform, 0, 0, secondary - 2, small);
+            Place(_fillPoiseDelayImage.rectTransform, 0, 0, secondary - 2, small);
+
+            _levelText.fontSize = _isBoss ? (_theme?.BodySize ?? 24f) : (_theme?.LabelSize ?? 20f);
+            _levelText.alignment = _isBoss ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
+            _levelText.text = string.IsNullOrWhiteSpace(displayName) ? $"Lv.{level}" : $"Lv.{level}  {displayName}";
+            float labelWidth = Mathf.Min(bar - 10, _levelText.preferredWidth + 6);
+            float labelX = _isBoss ? 0 : x + (labelWidth - bar) * .5f + 5;
+            float labelY = _isBoss ? 26 : 21;
+            Place(_levelText.rectTransform, labelX, labelY, labelWidth, _levelText.fontSize + 10);
+            _ink.sprite = _theme?.HudInkHeader;
+            _ink.type = Image.Type.Sliced;
+            _ink.color = _ink.sprite != null ? new Color(1, 1, 1, _theme.HudInkOpacity) : Track;
+            Place(_ink.rectTransform, labelX, labelY, labelWidth + 32, _levelText.fontSize + 12);
+
+            float left = (icon - width) * .5f;
+            float side = icon * .7071f;
+            Place((RectTransform)_elementIcon.transform.parent, left, 0, icon, icon);
+            Place(_elementFrame.rectTransform, 0, 0, side, side);
+            Place(_fillBreakGaugeImage.rectTransform, 0, 0, side, side);
+            Place(_elementBack.rectTransform, 0, 0, side - 4, side - 4);
+            Place(_elementIcon.rectTransform, 0, 0, icon * .55f, icon * .55f);
+            if (_breakActiveUI != null)
+                _breakActiveUI.transform.localPosition = new Vector3(left, 0, 0);
+        }
+
+        private void RefreshElement(CombatElement element)
+        {
+            Color tint = UICombatElementDisplay.Color(element);
+            _elementBack.color = Color.Lerp(Track, tint, .32f);
+            _elementIcon.sprite = _theme?.EnemyElement(element);
+            _elementIcon.enabled = _elementIcon.sprite != null;
+            _elementIcon.color = Color.Lerp(tint, Color.white, .65f);
+        }
+
+        internal bool OccupiesBossRow => _isBoss && _opacity > 0f;
+
+        internal bool ManagedLateTick(float unscaledDeltaTime, int bossRow)
+        {
+            if (!_isInitialized || _actor == null)
             {
                 Release();
                 return false;
             }
 
-            // 적이 타겟을 상실하면 비전투 상태로 간주해 HP UI를 숨긴다.
-            // 풀에는 반환하지 않아 같은 적이 다시 전투에 진입할 때 기존 연결을 그대로 재사용한다.
-            bool lostTarget = _detection != null && !_detection.HasTarget;
+            bool visible = _actor.isActiveAndEnabled && (_detection != null
+                ? _detection.isActiveAndEnabled && _detection.HasTarget
+                : Time.time <= _lastDisplayedTime + _displayTime);
+            if (!visible && _opacity <= 0) return true;
+            float duration = visible ? (_theme?.FocusDuration ?? .1f) : _hideAnimationDuration;
+            _opacity = Mathf.MoveTowards(_opacity, visible ? 1f : 0f, unscaledDeltaTime / Mathf.Max(.01f, duration));
+            _canvasGroup.alpha = _opacity;
+            if (_opacity <= 0) return true;
 
-            // 트레이닝 더미처럼 탐지 컴포넌트가 없는 액터는 전투 타겟 상태로
-            // 표시 종료를 판단할 수 없으므로 마지막 갱신 시각을 기준으로 숨긴다.
-            bool displayExpired = _detection == null
-                                  && _isShowing
-                                  && Time.time > _lastDisplayedTime + _displayTime;
-
-            if (lostTarget || displayExpired)
+            if (_isBoss)
             {
-                Hide();
+                float top = Mathf.Max(_theme?.BossTop ?? 32f, UIFrameRateDisplay.OccupiedTop + 8f);
+                _rect.anchoredPosition = new Vector2(0, -top - 40f - bossRow * 84f);
+            }
+            else
+            {
+                Vector3 world = _headSocket != null ? _headSocket.position : _actor.transform.position + _worldOffset;
+                Vector3 screen = _mainCamera != null ? _mainCamera.WorldToScreenPoint(world) : Vector3.zero;
+                if (screen.z <= 0f) _canvasGroup.alpha = 0f;
+                else if (RectTransformUtility.ScreenPointToLocalPointInRectangle(_parentCanvasRect, screen, null, out var point))
+                    _rect.anchoredPosition = point;
             }
 
-            UpdatePosition();
-            UpdateDelayFill(deltaTime);
-
+            float step = unscaledDeltaTime * _delayFillSpeed;
+            _fillHpDelayImage.fillAmount = Mathf.MoveTowards(_fillHpDelayImage.fillAmount, _fillHpImage.fillAmount, step);
+            _fillPoiseDelayImage.fillAmount = Mathf.MoveTowards(_fillPoiseDelayImage.fillAmount, _fillPoiseImage.fillAmount, step);
             return true;
-        }
-
-        private void Show()
-        {
-            _hideCompleteTime = -1f;
-
-            if (_isShowing)
-            {
-                return;
-            }
-            _isShowing = true;
-            _animator.SetTrigger("Show");
-        }
-        private void Hide()
-        {
-            if (_isShowing == false)
-            {
-                return;
-            }
-            _isShowing = false;
-            _hideCompleteTime = Time.time + Mathf.Max(0f, _hideAnimationDuration);
-            _animator.SetTrigger("Hide");
-        }
-
-        // Hide 애니메이션이 끝난 상태. 이 동안에는 CanvasGroup으로 전체를 가려
-        // 애니메이션이 다루지 않는 자식이 화면에 남지 않도록 한다.
-        private bool IsHiddenSettled =>
-            _isShowing == false && _hideCompleteTime >= 0f && Time.time >= _hideCompleteTime;
-
-        private void UpdatePosition()
-        {
-            // 소켓이 있으면 소켓 위치 사용, 없으면 오프셋 사용
-            Vector3 worldPos = _headSocket != null
-                ? _headSocket.position
-                : _target.position + _worldOffset;
-
-            Vector3 screenPos = _mainCamera.WorldToScreenPoint(worldPos);
-
-            bool behindCamera = screenPos.z < 0f;
-            // SetActive 대신 alpha 처리 — SetActive(false)시 Animator 트리거가 소실되는 버그 방지
-            SetCanvasVisible(!behindCamera && !IsHiddenSettled);
-            if (behindCamera) return;
-
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(
-                _parentCanvasRect,
-                screenPos,
-                null,
-                out var localPoint
-            );
-            _rect.anchoredPosition = localPoint;
-        }
-
-        private void SetCanvasVisible(bool visible)
-        {
-            _canvasGroup.alpha = visible ? 1f : 0f;
-            _canvasGroup.blocksRaycasts = visible;
-        }
-
-        private void UpdateDelayFill(float deltaTime)
-        {
-            if (_fillHpDelayImage != null && _fillHpDelayImage.fillAmount > _targetHpFill)
-            {
-                _fillHpDelayImage.fillAmount = Mathf.Lerp(
-                    _fillHpDelayImage.fillAmount,
-                    _targetHpFill,
-                    deltaTime * _delayFillSpeed
-                );
-            }
-
-            if (_fillPoiseDelayImage != null && _fillPoiseDelayImage.fillAmount > _targetPoiseFill)
-            {
-                _fillPoiseDelayImage.fillAmount = Mathf.Lerp(
-                    _fillPoiseDelayImage.fillAmount,
-                    _targetPoiseFill,
-                    deltaTime * _delayFillSpeed
-                );
-            }
-
         }
 
         public void UpdateHealth(float current, float max)
         {
-            Show();
-
-            _targetHpFill = max > 0f ? Mathf.Clamp01(current / max) : 0f;
-            if (_fillHpImage != null)
-                _fillHpImage.fillAmount = _targetHpFill;
-
-            int displayCurrent = current > 0f ? Mathf.CeilToInt(current) : 0;
-            if (_textHp != null)
-                _textHp.text = $"{displayCurrent}/{Mathf.CeilToInt(max)}";
-
+            float ratio = max > 0 ? Mathf.Clamp01(current / max) : 0f;
+            _fillHpImage.fillAmount = ratio;
+            if (ratio > _fillHpDelayImage.fillAmount)
+                _fillHpDelayImage.fillAmount = ratio;
             _lastDisplayedTime = Time.time;
         }
 
         public void UpdatePoise(float current, float max)
         {
-            Show();
-
-            _targetPoiseFill = max > 0f ? Mathf.Clamp01(current / max) : 0f;
-            if (_fillPoiseImage != null)
-                _fillPoiseImage.fillAmount = _targetPoiseFill;
+            float ratio = max > 0 ? Mathf.Clamp01(current / max) : 0f;
+            _fillPoiseImage.fillAmount = ratio;
+            if (!_poiseTrack.gameObject.activeSelf || ratio > _fillPoiseDelayImage.fillAmount)
+                _fillPoiseDelayImage.fillAmount = ratio;
+            _poiseTrack.gameObject.SetActive(max > 0 && (_isBoss || ratio < 1f));
         }
 
         public void UpdateBreakGauge(float current, float max)
         {
-            if (_fillBreakGaugeImage == null)
-                return;
-
-            Show();
-
-            _targetBreakFill = max > 0f ? 1f - Mathf.Clamp01(current / max) : 1f;
-            _fillBreakGaugeImage.fillAmount = _targetBreakFill;
+            _fillBreakGaugeImage.fillAmount = _usesBreakGauge && max > 0 ? 1f - Mathf.Clamp01(current / max) : 0f;
         }
 
         public void SetBreakGaugeEmptyUiActive(bool active)
         {
+            _elementFrame.color = active ? Color.white : (_isBoss ? Gold : new Color32(168, 180, 195, 255));
             if (_breakActiveUI != null && _breakActiveUI.activeSelf != active)
                 _breakActiveUI.SetActive(active);
         }
 
-        public void Release()
-        {
-            if (!_isInitialized)
-                return;
+        private void OnDestroy() => DetachActor();
 
-            _isInitialized = false;
-            _target = null;
+        private void DetachActor()
+        {
+            if (_actor != null) _actor.ElementChanged -= RefreshElement;
+            _actor = null;
             _headSocket = null;
             _detection = null;
-            _isShowing = false;
-            _hideCompleteTime = -1f;
+        }
+
+        public void Release()
+        {
+            if (!_isInitialized) return;
+            _isInitialized = false;
+            DetachActor();
             _owner?.ReturnHpBarToPool(this);
             _owner = null;
         }

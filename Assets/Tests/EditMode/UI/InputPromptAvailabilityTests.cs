@@ -106,6 +106,27 @@ namespace UPlayGround.UI.Tests
                 ActiveInputDevice.KeyboardMouse));
         }
 
+        [TestCase(ActiveInputDevice.Gamepad, "<Gamepad>/leftTrigger", "<Gamepad>/buttonWest", "<Gamepad>/buttonNorth")]
+        [TestCase(ActiveInputDevice.KeyboardMouse, "<Keyboard>/ctrl", "<Mouse>/leftButton", "<Keyboard>/q")]
+        public void 중앙_전환키와_일치하는_조합만_줄이고_재지정을_따른다(
+            ActiveInputDevice device, string modifier, string original, string replacement)
+        {
+            using var shared = new InputAction("Shared", binding: modifier);
+            using var skill = new InputAction("Skill");
+            skill.AddCompositeBinding("OneModifier").With("Modifier", modifier).With("Binding", original);
+            InputGlyphResult Resolve() => InputGlyphResolver.ResolveAction(
+                skill, device, GamepadBrand.Generic, null, sharedModifier: shared);
+
+            var initial = Resolve();
+            Assert.AreEqual(1, initial.Count);
+            skill.ApplyBindingOverride(2, replacement);
+            var changed = Resolve();
+            Assert.AreEqual(1, changed.Count);
+            Assert.AreNotEqual(initial.Primary.Text, changed.Primary.Text);
+            shared.ApplyBindingOverride(0, original);
+            Assert.AreEqual(2, Resolve().Count);
+        }
+
         [Test]
         public void 복합바인딩_폴백문자열에모든파트를보존한다()
         {

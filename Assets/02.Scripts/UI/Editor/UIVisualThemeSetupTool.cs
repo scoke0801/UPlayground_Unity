@@ -87,6 +87,9 @@ namespace UPlayGround.UI.EditorTools
             SetSprite(serialized, "_tabFocusFrame", TabFocusSpritePath);
             SetSprite(serialized, "_cardFrame", CardSpritePath);
             SetSprite(serialized, "_slotFocusFrame", SlotFocusSpritePath);
+            var ink = System.Array.Find(AssetDatabase.LoadAllAssetsAtPath("Assets/04.Images/UI/Img_HudInkStrip.png"),
+                asset => asset is Sprite && asset.name == "HudInkHeader");
+            if (ink != null) serialized.FindProperty("_hudInkHeader").objectReferenceValue = ink;
             serialized.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(theme);
             return theme;
@@ -103,6 +106,7 @@ namespace UPlayGround.UI.EditorTools
             else
             {
                 if (theme.PanelFrame == null) errors.Add("테마 PanelFrame 누락");
+                if (theme.HudInkHeader == null) errors.Add("HUD 먹선 이름표 누락");
                 if (theme.ButtonFrame == null) errors.Add("테마 ButtonFrame 누락");
                 if (theme.TabFocusFrame == null) errors.Add("테마 TabFocusFrame 누락");
                 if (theme.CardFrame == null) errors.Add("테마 CardFrame 누락");

@@ -17,13 +17,13 @@ namespace UPlayGround.UI.Tests
             Assert.IsTrue(report.IsValid, report.ToString());
         }
 
-        [TestCase("SkillAbility", "<Mouse>/leftButton", "buttonWest")]
-        [TestCase("SkillAbility2", "<Mouse>/rightButton", "buttonNorth")]
-        [TestCase("SkillAbility3", "<Keyboard>/shift", "buttonEast")]
-        [TestCase("SkillAbility4", "<Keyboard>/space", "buttonSouth")]
+        [TestCase("SkillAbility", "<Keyboard>/1", "buttonWest")]
+        [TestCase("SkillAbility2", "<Keyboard>/2", "buttonNorth")]
+        [TestCase("SkillAbility3", "<Keyboard>/3", "buttonEast")]
+        [TestCase("SkillAbility4", "<Keyboard>/4", "buttonSouth")]
         [TestCase("SkillUltimate", "<Keyboard>/r", "rightTrigger")]
         [TestCase("ElementBuff", "<Keyboard>/t", "rightShoulder")]
-        public void 스킬은_HUD_전환키와_조합으로만_실행한다(string name, string key, string pad)
+        public void 장착_기술만_키보드_전환키를_쓰고_패드는_LT를_공유한다(string name, string key, string pad)
         {
             var asset = InputActionAsset.FromJson(File.ReadAllText(
                 "Assets/Resources/Input/PlayerInputActions.inputactions"));
@@ -42,10 +42,40 @@ namespace UPlayGround.UI.Tests
                     var modifier = bindings[start + 1];
                     var trigger = bindings[start + 2];
                     Assert.That(modifier.isPartOfComposite && trigger.isPartOfComposite, Is.True);
-                    Assert.That(modifier.path, Is.EqualTo(i == 0 ? "<Keyboard>/ctrl" : "<Gamepad>/leftTrigger"));
-                    Assert.That(modifier.path, Is.EqualTo(modifiers[i].path));
+                    bool dedicated = i == 0 && (name == "SkillUltimate" || name == "ElementBuff");
+                    Assert.That(modifiers[i].path, Is.EqualTo(i == 0 ? "<Keyboard>/t" : "<Gamepad>/leftTrigger"));
+                    Assert.That(modifier.path, Is.EqualTo(dedicated ? "<Keyboard>/ctrl" : modifiers[i].path));
                     Assert.That(trigger.path, Is.EqualTo(i == 0 ? key : "<Gamepad>/" + pad));
                 }
+            }
+            finally
+            {
+                Object.DestroyImmediate(asset);
+            }
+        }
+
+        [Test]
+        public void 폐지한_키는_비우고_슈퍼점프와_줍기는_두_장치를_지원한다()
+        {
+            var asset = InputActionAsset.FromJson(File.ReadAllText(
+                "Assets/Resources/Input/PlayerInputActions.inputactions"));
+            try
+            {
+                var map = asset.FindActionMap("PlayerAction", true);
+                foreach (string name in new[] { "Dodge", "Equip", "Crouching" })
+                    Assert.That(map.FindAction(name, true).bindings.Count, Is.Zero, name);
+                var jump = map.FindAction("SuperJump", true).bindings;
+                Assert.That(jump.Count, Is.EqualTo(2));
+                Assert.That(jump[0].path, Is.EqualTo("<Keyboard>/b"));
+                Assert.That(jump[1].path, Is.EqualTo("<Gamepad>/rightShoulder"));
+                Assert.IsFalse(jump[1].isPartOfComposite);
+                var pickup = map.FindAction("Pickup", true).bindings;
+                Assert.That(pickup.Count, Is.EqualTo(4));
+                Assert.That(pickup[0].isComposite, Is.True);
+                Assert.That(pickup[0].path, Is.EqualTo("OneModifier"));
+                Assert.That(pickup[1].path, Is.EqualTo("<Gamepad>/leftShoulder"));
+                Assert.That(pickup[2].path, Is.EqualTo("<Gamepad>/rightShoulder"));
+                Assert.That(pickup[3].path, Is.EqualTo("<Keyboard>/n"));
             }
             finally
             {

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UPlayGround.Data.Combat;
 
 namespace UPlayGround.UI
 {
@@ -42,6 +43,29 @@ namespace UPlayGround.UI
         [SerializeField, Min(1f)] private float _bodySize = 24f;
         [SerializeField, Min(1f)] private float _labelSize = 20f;
         [SerializeField, Min(1f)] private float _captionSize = 18f;
+
+        [Header("HUD 먹선 이름표")]
+        [SerializeField] private Sprite _hudInkHeader;
+        [SerializeField, Range(0f, 1f)] private float _hudInkOpacity = .82f;
+        public Sprite HudInkHeader => _hudInkHeader;
+        public float HudInkOpacity => _hudInkOpacity;
+
+        [Header("적 체력바 (2560×1440 기준)")]
+        [SerializeField] private float _enemyWidth = 292f;
+        [SerializeField] private float _bossWidth = 664f;
+        [SerializeField] private float _bossTop = 32f;
+        [Tooltip("무속성, 불, 물, 자연, 빛, 어둠 순서")]
+        [SerializeField] private Sprite[] _enemyElements;
+        public float EnemyWidth => _enemyWidth;
+        public float BossWidth => _bossWidth;
+        public float BossTop => _bossTop;
+
+        public Sprite EnemyElement(CombatElement element)
+        {
+            int index = (int)element;
+            return _enemyElements != null && (uint)index < _enemyElements.Length
+                ? _enemyElements[index] : null;
+        }
 
         [Header("소형 상호작용 연출")]
         [SerializeField, Range(0.01f, 0.5f)] private float _focusDuration = 0.10f;

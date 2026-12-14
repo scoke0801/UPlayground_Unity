@@ -1,23 +1,52 @@
 # 공격과 스킬 HUD
 
+## 현재 상태
+
+키 그림과 마름모를 분리하고 기본 동작 그림과 먹선 이름표의 중심을 보정했다. [최종 Unity 프리뷰](evidence/combat-input-hud/InkHudAlignedUnity.png)와 EditMode 56건 통과. 실제 필드의 가독성과 실물 입력은 사용자 테스트 대기다.
+
 ## 구현 반영
 
-[UI 저작 지침](../../Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md)과 [기본 키맵](../../Assets/Resources/Input/PlayerInputActions.inputactions)을 따른다. 평소에는 공격·강공격·회피·점프 네 칸만 표시한다. Ctrl 또는 LT를 누르는 동안 같은 네 위치에 장착 기술을 표시한다. 프레임과 이름표 크기, 버튼 중심은 고정한다. 키 그림에는 모양을 따라 얇은 외곽선을 두고, 빈 칸은 흐리게 표시한다. 궁극기와 속성 부여는 전용 조합으로 사용하며 이 HUD에 별도 칸을 만들지 않는다. 숨긴 쪽과 빈 칸은 클릭을 받지 않고 재사용 시간과 자원 상태는 계속 갱신한다.
+[UI 저작 지침](../../Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md)과 [기본 키맵](../../Assets/Resources/Input/PlayerInputActions.inputactions)을 따른다. 평소에는 공격·강공격·대시·점프 네 칸만 표시한다. T 또는 LT를 누르는 동안 같은 네 위치에 장착 기술을 표시한다. 프레임과 이름표 크기, 버튼 중심은 고정한다. 키 그림에는 모양을 따라 얇은 외곽선을 두고, 빈 칸은 흐리게 표시한다. 궁극기와 속성 부여는 전용 조합으로 사용하며 이 HUD에 별도 칸을 만들지 않는다. 숨긴 쪽과 빈 칸은 클릭을 받지 않고 재사용 시간과 자원 상태는 계속 갱신한다.
 
 | 동작 | 키보드 | 패드 |
 |---|---|---|
-| 장착 기술 1·2·3·4 | Ctrl + 좌클릭·우클릭·Shift·Space | LT + X·Y·B·A |
+| 장착 기술 1·2·3·4 | T + 1·2·3·4 | LT + X·Y·B·A |
 | 궁극기 | Ctrl + R | LT + RT |
 | 속성 부여 | Ctrl + T | LT + RB |
-| 별도 회피(Dodge) | Q | LB + RB |
+| 대시 | Shift | B |
+| 슈퍼 점프 | B | RB |
+| 가까운 아이템 줍기 | N | LB + RB |
+| 상호작용 | F | RT |
 
-조합은 전환키를 먼저 누른 상태에서 사용한다. 기존 Ctrl 단독 회피는 Q로 옮겼다. 기본 HUD의 회피 칸은 기존과 같은 Shift 또는 B 대시다. 기술 키를 재지정한 프로필에도 전환키를 적용한다.
+숫자키 단독은 캐릭터를 교체한다. T를 먼저 누르고 숫자키를 누르면 해당 칸의 기술을 사용한다. 별도 회피·무기 장착 및 해제·웅크리기는 기본 바인딩과 재지정 목록에서 제거했다. 기존 프로필의 해당 항목은 적용하지 않는다. 기존 프로필의 사용자 지정 실행키는 유지하고 [장착 기술과 전용 조합의 전환키](../../Assets/02.Scripts/Manager/Input/InputManager.BindingProfile.cs)는 각 동작의 기본 키맵에서 읽는다.
 
 - [프리팹 생성 도구](../../Assets/02.Scripts/UI/Editor/UIHudCombatWidgetsPrefabBuilder.cs)가 이미지와 키 조합, 이름표, 잠금, 충전과 재사용 대기 표시를 연결한다. 전용 그림이 없는 기술은 공통 문양을 쓴다.
 - [HUD](../../Assets/02.Scripts/UI/InputPrompt/UI_HUD_Skill.cs)는 장착 정보가 늦게 도착하거나 교체되면 기술 ID를 기준으로 표시를 갱신한다. [슬롯](../../Assets/02.Scripts/UI/InputPrompt/UISkillSlot.cs)은 입력과 회복 시 강조한다.
 - 로컬 에셋은 `Assets/03.Prefabs/UI/HUD/Skill/UI_HUD_Skill.prefab`과 `Assets/04.Images/UI/SkillIcon/Hud*.png` 및 각 메타 파일이다. Git 추적 밖이므로 다른 환경으로 전달할 때 함께 복사한다.
 
-## 검증
+## T와 숫자키 조합 검증
+
+- [조합 중재](../../Assets/Tests/EditMode/Input/InputChordArbiterTests.cs) 21건 통과. 숫자키 1~4 각각의 단독 교체와 T 조합 기술 전달을 포함한다. 첫 EditMode 실행은 49건 중 48건 통과, [입력 계약](../../Assets/Tests/EditMode/UI/InputContractTests.cs)의 기존 물리 경로 허용 목록에서 1건 실패했다.
+- [검사기](../../Assets/02.Scripts/UI/Editor/UIInputContractValidator.cs)의 기존 공유 키 목록을 교체했다. T·Ctrl·숫자키 1~4의 실제 키맵, 생성 코드, 허용 동작 집합 일치 및 UI 테스트 프로젝트 보조 컴파일을 확인했다. 다른 플레이 실행 중으로 Unity 재검증 대기다.
+
+## 중앙 전환키와 트윈
+
+- [이름표 축소 시안](evidence/combat-input-hud/InkHudLabelLayout.png)을 거쳐 키 그림과 이름표 중심을 슬롯 위아래 64로 맞췄다. 이름표 본문 너비 96은 유지했다. 기본 문양은 투명 여백에 따라 1~5만큼 보정했고 재사용 시간과 장착 기술 그림은 프레임 중앙을 유지한다.
+- 2026-12-13 18시 33분 Unity TestResults.xml에서 [중앙 안내 겹침 검사](../../Assets/Tests/EditMode/UI/SkillSlotChargeEffectTests.cs)를 포함해 EditMode 56/56 통과, 실패·건너뜀 0건을 확인했다. Unity 컴파일과 UI 테스트 프로젝트 보조 컴파일 오류 0건. 최종 프리뷰는 별도 씬에서 예시 기술과 키 그림을 넣어 렌더링한 키보드 기본·기술(두 칸 비움), 패드 기본·기술 순이다. 실제 플레이와 전환 중 움직임은 미확인이다.
+
+- [HUD](../../Assets/02.Scripts/UI/InputPrompt/UI_HUD_Skill.cs)는 중앙 키와 ‘기술’을 한 줄로 놓는다. FPS 표시와 동일한 먹선 배경을 중앙과 기본·기술 이름표 8곳에 사용한다. 기술 모드에서는 중앙 문구와 기술명이 금색으로 바뀐다. [슬롯](../../Assets/02.Scripts/UI/InputPrompt/UISkillSlot.cs)의 그림과 중앙 키는 [테마](../../Assets/10.Datas/UI/UIVisualTheme.asset)의 누름 배율과 전환 시간을 따른다. 모션 축소 시 색과 내용만 바뀐다.
+- [위치 조정 전 Unity 프리뷰](evidence/combat-input-hud/InkHudUnity.png)는 왼쪽부터 키보드 기본·기술, 패드 기본·기술이다. 전투 HUD 프리팹의 복제본에 예시 기술과 키 이미지를 넣어 별도 씬에서 렌더링했다. 금선과 글자 간격을 픽셀 단위로 확인하기 위해 PNG로 보관한다. 실제 플레이 캡처는 아니다.
+- 먹선 적용 후 Unity EditMode 55/55 통과(실패·건너뜀 0건). 2026-12-13 18시 19분 TestResults.xml에서 기본·청자 테마의 [FPS 스프라이트와 불투명도 일치 검사](../../Assets/Tests/EditMode/UI/SkillSlotChargeEffectTests.cs) 2건을 포함해 확인했다. UI 테스트 프로젝트 보조 컴파일 오류 0건. 로컬 원본 `Assets/04.Images/UI/Img_HudInkStrip.png`와 해당 메타 파일은 Git 추적 밖이다.
+- [입력 표시](../../Assets/02.Scripts/UI/InputPrompt/UIInputPromptIcon.cs)와 [글리프 해석](../../Assets/02.Scripts/UI/InputPrompt/InputGlyphResolver.cs)은 현재 장치에서 실제 전환키와 일치하는 조합만 단축한다. 다른 조합은 두 키를 모두 표시한다. 키 설정과 입력 판정은 유지했다.
+- Unity 컴파일 후 EditMode 18/18 통과. 2026-12-13 17시 27분 Unity TestResults.xml에서 [입력 표시 12건](../../Assets/Tests/EditMode/UI/InputPromptAvailabilityTests.cs)과 [슬롯 6건](../../Assets/Tests/EditMode/UI/SkillSlotChargeEffectTests.cs)을 확인했다. UI 테스트 프로젝트 보조 컴파일 오류 0건. 콘솔에 기존 메시 재질 수 불일치가 남았다. 실제 화면과 Player·Addressables 빌드는 미수행이다.
+
+### 사용자 테스트 대기
+
+1. 필드에서 T와 LT를 번갈아 누른다. 중앙 키 표시가 장치를 따라 바뀌고, 누르면 기술 네 칸에 두 번째 버튼만 보이며 놓으면 기본 동작이 같은 자리로 돌아와야 한다. 숫자키 단독 교체와 T 조합 기술, Ctrl + R 궁극기와 Ctrl + T 속성 부여를 각각 확인한다.
+2. 기술 한 칸을 재지정한 뒤 해당 키로 사용한다. 빠르게 전환하면서 쿨다운 숫자와 빈 칸을 확인한다. 숨은 동안 회복된 칸은 다시 열 때 회복 강조가 없어야 한다.
+3. HUD 모션 축소를 켜고 전환한다. 확대 없이 글자와 색이 바뀌고 중앙 안내가 클릭을 가로채지 않아야 한다. 밝은 배경에서 중앙 안내와 위아래 이름표·버튼이 겹치지 않는지 확인한다.
+
+## 중앙 전환키 추가 전 검증
 
 - Unity 격리 플레이에서 가상 패드·키보드·마우스로 녹화했다. [전체 영상](media/combat-input-hud/Gameplay.mp4)과 [HUD 확대 영상](media/combat-input-hud/HUD.mp4)은 11초, 30fps, 무음이다. 두 영상 모두 330프레임을 디코딩했다. [기본 화면](media/combat-input-hud/Gameplay.jpg)과 [기본·LT·Ctrl 비교](media/combat-input-hud/Controls.jpg)를 함께 확인할 수 있다.
 - 기본 네 칸 164프레임, 스킬 네 칸 166프레임, 동시 표시 0프레임. 각 쌍의 중심과 프레임 크기(94×94), 키 중심 오프셋(0, 45)이 일치했다. 라온의 파도베기와 질풍 이연은 LT+X와 Ctrl+우클릭으로 사용했고 전환 뒤에도 남은 재사용 시간이 표시됐다.

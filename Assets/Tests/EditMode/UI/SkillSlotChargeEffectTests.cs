@@ -11,6 +11,54 @@ namespace UPlayGround.UI.Tests
     /// <summary>충전 효과가 행동 제한과 무관하게 게이지 충족 상태를 표시하는지 검증한다.</summary>
     public sealed class SkillSlotChargeEffectTests
     {
+        [TestCase("UIVisualTheme")]
+        [TestCase("UIVisualTheme_Celadon")]
+        public void 전투_이름표는_FPS와_같은_먹선과_투명도를_쓴다(string themeName)
+        {
+            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<UIVisualThemeSO>(
+                $"Assets/10.Datas/UI/{themeName}.asset");
+            var fps = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/UI/HUD/UIFrameRateDisplay.prefab").transform.Find("Panel").GetComponent<Image>();
+            Assert.That(theme.HudInkHeader, Is.Not.Null);
+            Assert.That(theme.HudInkHeader, Is.SameAs(fps.sprite));
+            Assert.That(theme.HudInkOpacity, Is.EqualTo(fps.color.a).Within(.001f));
+            Assert.That(theme.HudInkHeader.border, Is.Not.EqualTo(Vector4.zero));
+        }
+
+        [Test]
+        public void 전투_키와_이름표가_중앙_안내를_가리지_않는다()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/UI/HUD/Skill/UI_HUD_Skill.prefab");
+            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<UIVisualThemeSO>(
+                "Assets/10.Datas/UI/UIVisualTheme.asset");
+            var parent = new GameObject("HUD 정렬 검사", typeof(RectTransform));
+            parent.SetActive(false);
+            try
+            {
+                var root = Object.Instantiate(prefab, parent.transform);
+                var hud = root.GetComponent<UI_HUD_Skill>();
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                typeof(UI_HUD_Skill).GetMethod("EnsureModifierPrompt", flags).Invoke(hud, new object[] { theme });
+                var center = (RectTransform)root.transform.Find("SkillModifier");
+                var bounds = new Rect(center.anchoredPosition - center.sizeDelta * .5f, center.sizeDelta);
+                foreach (var slot in root.GetComponentsInChildren<UISkillSlot>(true))
+                {
+                    var position = UI_HUD_Skill.SlotPosition(slot.Token);
+                    var key = (RectTransform)slot.transform.Find("KeyCap");
+                    var label = (RectTransform)slot.transform.Find("LabelRibbon");
+                    var frame = (RectTransform)slot.transform.Find("Diamond");
+                    Assert.That(key.anchoredPosition.y + key.rect.yMin, Is.GreaterThanOrEqualTo(frame.rect.yMax));
+                    foreach (var element in new[] { key, label, frame })
+                    {
+                        var rect = new Rect(position + element.anchoredPosition + element.rect.min, element.rect.size);
+                        Assert.IsFalse(bounds.Overlaps(rect), $"{slot.name}/{element.name}");
+                    }
+                }
+            }
+            finally { Object.DestroyImmediate(parent); }
+        }
+
         [TestCase(ComboInputToken.LightAttack, ComboInputToken.Skill1)]
         [TestCase(ComboInputToken.HeavyAttack, ComboInputToken.Equipped2)]
         [TestCase(ComboInputToken.Dash, ComboInputToken.Equipped3)]
@@ -21,6 +69,28 @@ namespace UPlayGround.UI.Tests
             Assert.That(UI_HUD_Skill.SlotPosition(skill), Is.EqualTo(UI_HUD_Skill.SlotPosition(normal)));
             Assert.That(UI_HUD_Skill.IsSkillSlot(normal), Is.False);
             Assert.That(UI_HUD_Skill.IsSkillSlot(skill), Is.True);
+        }
+
+        [Test]
+        public void 숨긴_동안_충전된_슬롯은_다시_보일_때_준비_강조를_반복하지_않는다()
+        {
+            var root = new GameObject("slot", typeof(RectTransform));
+            var slot = root.AddComponent<UISkillSlot>();
+            try
+            {
+                slot.SetAbilityState(State(0f, 10f, true, AbilityActivationResult.InsufficientResource));
+                slot.SetLayerVisible(false);
+                var ready = State(10f, 10f, true, AbilityActivationResult.Success);
+                slot.SetAbilityState(ready);
+                slot.SetLayerVisible(true);
+                slot.SetAbilityState(ready);
+                Assert.IsNull(typeof(UISkillSlot).GetField("_slotTween", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .GetValue(slot));
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
         }
 
         [Test]

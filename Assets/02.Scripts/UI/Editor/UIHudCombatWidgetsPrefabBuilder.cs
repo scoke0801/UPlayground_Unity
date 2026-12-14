@@ -56,7 +56,7 @@ namespace UPlayGround.UI.HUD.EditorTools
             var root = NewUI("UI_HUD_Skill", null);
             try
             {
-                ConfigureHudRoot(root, new Vector2(282, 360), new Vector2(-36, 26), true);
+                ConfigureHudRoot(root, UI_HUD_Skill.CombatHudSize, new Vector2(-36, 26), true);
                 var hud = root.AddComponent<UI_HUD_Skill>();
                 var glyphs = AssetDatabase.LoadAssetAtPath<InputGlyphDataSO>(GlyphDataPath);
                 var slots = new[]
@@ -67,7 +67,7 @@ namespace UPlayGround.UI.HUD.EditorTools
                     MakeSkillSlot(root.transform, ComboInputToken.Equipped4, "스킬 4", "Skill", glyphs, true),
                     MakeSkillSlot(root.transform, ComboInputToken.LightAttack, "공격", "Strike", glyphs, false),
                     MakeSkillSlot(root.transform, ComboInputToken.HeavyAttack, "강공격", "Smash", glyphs, false),
-                    MakeSkillSlot(root.transform, ComboInputToken.Dash, "회피", "Step", glyphs, false),
+                    MakeSkillSlot(root.transform, ComboInputToken.Dash, "대시", "Step", glyphs, false),
                     MakeSkillSlot(root.transform, ComboInputToken.Jump, "점프", "Leap", glyphs, false),
                 };
                 var so = new SerializedObject(hud);
@@ -164,18 +164,21 @@ namespace UPlayGround.UI.HUD.EditorTools
             cooldownText.raycastTarget = false;
             cooldownText.gameObject.SetActive(false);
 
-            var ribbon = Centered("LabelRibbon", go.transform, 96, 27, 0, -51);
-            AddImage(ribbon, new Color(.015f, .045f, .11f, .96f), UISprite, true);
-            var ribbonText = AddText(NewUI("Label", ribbon.transform), label, 19, TextMain, TextAlignmentOptions.Center);
+            var theme = AssetDatabase.LoadAssetAtPath<UIVisualThemeSO>(UPlayGround.UI.EditorTools.UIVisualThemeSetupTool.ThemePath);
+            if (theme == null || theme.HudInkHeader == null)
+                throw new FileNotFoundException("HUD 테마의 먹선 이름표 연결을 확인하세요.");
+            var ribbon = NewUI("LabelRibbon", go.transform);
+            var strip = AddImage(ribbon, Color.white, theme.HudInkHeader, true);
+            var ribbonText = AddText(NewUI("Label", ribbon.transform), label, 19, Color.white, TextAlignmentOptions.Center);
             Stretch(ribbonText.gameObject);
+            UI_HUD_Skill.StyleInkLabel(strip, ribbonText, theme);
             ribbonText.enableAutoSizing = true;
             ribbonText.fontSizeMin = 13;
-            ribbonText.fontSizeMax = 19;
             ribbonText.textWrappingMode = TextWrappingModes.NoWrap;
             ribbonText.overflowMode = TextOverflowModes.Ellipsis;
             ribbonText.raycastTarget = false;
 
-            var keyCap = Centered("KeyCap", go.transform, usesGauge ? 86 : 42, 34, 0, 45);
+            var keyCap = Centered("KeyCap", go.transform, usesGauge ? 86 : 42, 34);
             // 글리프 자체의 윤곽만 살리고 클릭 영역은 투명하게 둔다.
             AddImage(keyCap, Color.clear);
             var glyphImage = AddImage(Centered("Glyph", keyCap.transform, 34, 34), Color.white);
@@ -233,6 +236,7 @@ namespace UPlayGround.UI.HUD.EditorTools
             SetRef(slotSo, "_cooldownText", cooldownText);
             SetRef(slotSo, "_tweenTarget", Rt(diamond));
             slotSo.ApplyModifiedPropertiesWithoutUndo();
+            slot.AlignCombatIcons();
             return slot;
         }
 

@@ -35,6 +35,18 @@ MonoBehaviour:
   _bodySize: 24
   _labelSize: 20
   _captionSize: 18
+  _hudInkHeader: {fileID: 21300000, guid: e28df1434a284269a92a7be09864d0cd, type: 3}
+  _hudInkOpacity: 0.82
+  _enemyWidth: 292
+  _bossWidth: 664
+  _bossTop: 32
+  _enemyElements:
+  - {fileID: 21300000, guid: 2f12631e0a702412fa0319cb53b3d38c, type: 3}
+  - {fileID: 21300000, guid: e8ca0d1bbb09545fdbb4aa867f1390ae, type: 3}
+  - {fileID: 21300000, guid: 7ba6b978bda1a46cda9de51cf602e2fe, type: 3}
+  - {fileID: 21300000, guid: 27cbb24b6100e49da898a20d0c1cc42e, type: 3}
+  - {fileID: 21300000, guid: c5583b2b7a09e40ada30df5b0bd88dd2, type: 3}
+  - {fileID: 21300000, guid: b93522444620e4f35981e1241d887f85, type: 3}
   _focusDuration: 0.1
   _focusScale: 1.035
   _pressedScale: 0.96

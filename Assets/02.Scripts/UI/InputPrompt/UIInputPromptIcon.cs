@@ -67,6 +67,7 @@ namespace UPlayGround.UI.InputPrompt
 
         // OnDisable에서 안전하게 구독 해제하기 위해 캐시. (Instance getter는 null이면 새로 생성하므로 직접 호출 금지)
         private IInputService _inputManager;
+        private string _sharedModifier;
         private readonly List<UIInputPromptGlyphItem> _comboPool = new();
         public bool IsVisible { get; private set; }
 
@@ -85,6 +86,7 @@ namespace UPlayGround.UI.InputPrompt
             {
                 _inputManager.OnActiveDeviceChanged += OnDeviceChanged;
                 _inputManager.OnBindingsChanged += Refresh;
+                _inputManager.OnBindingStructureChanged += Refresh;
                 Refresh();
             }
         }
@@ -95,6 +97,7 @@ namespace UPlayGround.UI.InputPrompt
             {
                 _inputManager.OnActiveDeviceChanged -= OnDeviceChanged;
                 _inputManager.OnBindingsChanged -= Refresh;
+                _inputManager.OnBindingStructureChanged -= Refresh;
                 _inputManager = null;
             }
         }
@@ -104,8 +107,11 @@ namespace UPlayGround.UI.InputPrompt
         /// <summary>
         /// 표시할 액션을 런타임에 바꾸고 즉시 갱신한다.
         /// </summary>
-        public void SetAction(string mapName, string actionName)
+        public void SetAction(string mapName, string actionName) => SetAction(mapName, actionName, null);
+
+        public void SetAction(string mapName, string actionName, string sharedModifier)
         {
+            _sharedModifier = sharedModifier;
             _mapName = mapName;
             _actionName = actionName;
             Refresh();
@@ -130,7 +136,9 @@ namespace UPlayGround.UI.InputPrompt
 
             var device = _inputManager.ActiveDevice;
             var brand = _inputManager.GamepadBrand;
-            var result = InputGlyphResolver.Resolve(_mapName, _actionName, device, brand, _glyphData);
+            var result = InputGlyphResolver.ResolveAction(
+                _inputManager.GetAction(_mapName, _actionName), device, brand, _glyphData, _actionName,
+                _sharedModifier == null ? null : _inputManager.GetAction(_mapName, _sharedModifier));
             bool matchesDevice = _deviceFilter.Matches(device);
             bool visible = matchesDevice && (result.IsValid || !_hideWhenUnbound);
             SetVisible(visible);

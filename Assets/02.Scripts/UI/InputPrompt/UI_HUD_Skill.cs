@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UPlayGround.Ability.Core;
@@ -42,6 +43,10 @@ namespace UPlayGround.UI.InputPrompt
         private readonly string[] _shownAbilities = new string[PlayerSkillLayout.Count];
         private UnityEngine.UI.Image[] _bladePips;
         private int _shownBladeEnergy = -1;
+        private UnityEngine.UI.Image _modifierPanel;
+        private TMPro.TextMeshProUGUI _modifierLabel;
+        private RectTransform _modifierKey;
+        private Tween _modifierTween;
 
         private void RefreshBladeEnergy()
         {
@@ -58,7 +63,7 @@ namespace UPlayGround.UI.InputPrompt
                         .GetComponent<UnityEngine.UI.Image>();
                     pip.rectTransform.SetParent(anchor.transform, false);
                     pip.rectTransform.anchorMin = pip.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-                    pip.rectTransform.anchoredPosition = new Vector2((i - 1) * 16f, 24f);
+                    pip.rectTransform.anchoredPosition = new Vector2((i - 1) * 16f, 41f);
                     pip.rectTransform.sizeDelta = new Vector2(11f, 11f);
                     pip.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
                     pip.raycastTarget = false;
@@ -137,6 +142,7 @@ namespace UPlayGround.UI.InputPrompt
             base.OnShow();
 
             EnsureSlotsBound();
+            EnsureModifierPrompt(UIVisualThemeProvider.Current);
             _layoutInput = Svc.Input;
             if (_layoutInput != null)
             {
@@ -171,6 +177,8 @@ namespace UPlayGround.UI.InputPrompt
 
         private void Teardown()
         {
+            _modifierTween?.Kill();
+            _modifierTween = null;
             if (_layoutInput != null) _layoutInput.OnBindingStructureChanged -= ResolveModifier;
             _skillModifier = null;
             _layoutInput = null;
@@ -182,6 +190,90 @@ namespace UPlayGround.UI.InputPrompt
             _subscribedSwap = false;
             _partyManager   = null;
             Bind(null);
+        }
+
+        private void EnsureModifierPrompt(UIVisualThemeSO theme)
+        {
+            if (_modifierPanel != null) return;
+            var source = _slots.Find(slot => slot != null && slot.Token == ComboInputToken.LightAttack);
+            if (source == null || source.KeyIcon == null || source.Label == null) return;
+
+            ((RectTransform)transform).sizeDelta = CombatHudSize;
+            foreach (var slot in _slots)
+            {
+                if (slot == null) continue;
+                slot.AlignCombatIcons();
+                bool skill = IsSkillSlot(slot.Token);
+                if (skill) slot.SharedModifier = PlayerAction.SkillModifier;
+                if (slot.Label == null || !slot.Label.transform.parent.TryGetComponent<UnityEngine.UI.Image>(out var ribbon))
+                    continue;
+                if (theme != null && theme.HudInkHeader != null)
+                    StyleInkLabel(ribbon, slot.Label, theme);
+                slot.Label.color = skill && theme != null ? Color.Lerp(theme.Warning, Color.white, .55f) : Color.white;
+            }
+
+            // 중앙은 키와 글자를 한 줄로 배치한다. 먹선의 아래쪽 번짐은 글자 기준선 밖에 둔다.
+            var panel = new GameObject("SkillModifier", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(CanvasGroup));
+            panel.GetComponent<CanvasGroup>().blocksRaycasts = false;
+            _modifierPanel = panel.GetComponent<UnityEngine.UI.Image>();
+            _modifierPanel.raycastTarget = false;
+            if (source.Label.transform.parent.TryGetComponent<UnityEngine.UI.Image>(out var backing))
+            {
+                _modifierPanel.sprite = backing.sprite;
+                _modifierPanel.type = backing.type;
+                _modifierPanel.color = backing.color;
+                _modifierPanel.pixelsPerUnitMultiplier = 1.65f;
+            }
+            var rect = _modifierPanel.rectTransform;
+            rect.SetParent(source.transform.parent, false);
+            rect.SetAsFirstSibling();
+            rect.anchorMin = rect.anchorMax = Vector2.right;
+            rect.sizeDelta = new Vector2(100, 40);
+            rect.anchoredPosition = (SlotPosition(ComboInputToken.LightAttack) + SlotPosition(ComboInputToken.Dash)) / 2
+                + Vector2.down * 3;
+            var key = Instantiate(source.KeyIcon, rect);
+            _modifierKey = (RectTransform)key.transform;
+            _modifierKey.anchoredPosition = new Vector2(-20, 1);
+            key.SetAction(InputMapNames.PlayerAction, PlayerAction.SkillModifier);
+            _modifierLabel = Instantiate(source.Label, rect);
+            var label = _modifierLabel.rectTransform;
+            label.anchorMin = label.anchorMax = Vector2.one * .5f;
+            label.sizeDelta = new Vector2(44, 28);
+            label.anchoredPosition = new Vector2(16, 1);
+            _modifierLabel.text = "기술";
+        }
+
+        // 프리팹 생성 시와 기존 프리팹을 처음 표시할 때 같은 여백과 금선 두께를 적용한다.
+        public static void StyleInkLabel(UnityEngine.UI.Image ribbon, TMPro.TextMeshProUGUI label, UIVisualThemeSO theme)
+        {
+            ribbon.sprite = theme.HudInkHeader;
+            ribbon.type = UnityEngine.UI.Image.Type.Sliced;
+            ribbon.pixelsPerUnitMultiplier = 1.35f;
+            ribbon.color = new Color(1, 1, 1, theme.HudInkOpacity);
+            // 마름모 끝에서 금선까지 여백을 주고 한글의 중심을 먹선 중앙에 맞춘다.
+            ribbon.rectTransform.sizeDelta = new Vector2(112, 36);
+            ribbon.rectTransform.anchoredPosition = new Vector2(0, -64);
+            label.rectTransform.sizeDelta = new Vector2(-16, -8);
+            label.rectTransform.anchoredPosition = Vector2.zero;
+            label.fontSizeMax = theme.LabelSize;
+        }
+
+        private void UpdateModifierPrompt(bool held, bool immediate, UIVisualThemeSO theme)
+        {
+            if (_modifierPanel == null) return;
+            _modifierTween?.Kill();
+            _modifierTween = null;
+            _modifierPanel.gameObject.SetActive(_skillModifier != null);
+            _modifierLabel.color = held && theme != null ? theme.Warning : Color.white;
+            var rect = _modifierKey;
+            var scale = Vector3.one * (held && theme != null ? theme.PressedScale : 1f);
+            if (immediate || theme == null || UISvc.Settings?.Data?.reduceHudMotion == true)
+            {
+                rect.localScale = Vector3.one;
+                return;
+            }
+            _modifierTween = rect.DOScale(scale, theme.FocusDuration).SetEase(Ease.OutCubic).SetUpdate(true)
+                .SetLink(_modifierPanel.gameObject);
         }
 
         private void ResolveModifier()
@@ -198,25 +290,31 @@ namespace UPlayGround.UI.InputPrompt
             if (!force && held == _showSkills) return;
 
             _showSkills = held;
+            var theme = UIVisualThemeProvider.Current;
+            UpdateModifierPrompt(held, force, theme);
             foreach (var slot in _slots)
             {
                 if (slot == null) continue;
                 if (force && slot.transform is RectTransform rect)
                     rect.anchoredPosition = SlotPosition(slot.Token);
-                slot.SetLayerVisible(SlotPosition(slot.Token) != Vector2.zero && IsSkillSlot(slot.Token) == held);
+                bool visible = SlotPosition(slot.Token) != Vector2.zero && IsSkillSlot(slot.Token) == held;
+                slot.SetLayerVisible(visible);
+                if (visible && !force) slot.PlayLayerEntry(theme);
             }
         }
 
         public static bool IsSkillSlot(ComboInputToken token) =>
             ComboTokenInput.TryGetAction(token, out _, out string action, out _) && PlayerAction.IsSkill(action);
 
-        // 장치가 달라져도 같은 버튼 방향에 표시한다. 미장착 칸은 다른 기술로 채우지 않는다.
+        public static Vector2 CombatHudSize => new(306, 384);
+
+        // 위 칸의 이름표와 아래 칸의 키캡 사이에 전환 안내가 오도록 배치한다.
         public static Vector2 SlotPosition(ComboInputToken token) => token switch
         {
-            ComboInputToken.LightAttack or ComboInputToken.Skill1 => new(-224, 176),
-            ComboInputToken.HeavyAttack or ComboInputToken.Equipped2 => new(-132, 276),
-            ComboInputToken.Dash or ComboInputToken.Equipped3 => new(-40, 176),
-            ComboInputToken.Jump or ComboInputToken.Equipped4 => new(-132, 76),
+            ComboInputToken.LightAttack or ComboInputToken.Skill1 => new(-244, 190),
+            ComboInputToken.HeavyAttack or ComboInputToken.Equipped2 => new(-142, 298),
+            ComboInputToken.Dash or ComboInputToken.Equipped3 => new(-40, 190),
+            ComboInputToken.Jump or ComboInputToken.Equipped4 => new(-142, 76),
             _ => Vector2.zero,
         };
 
@@ -283,6 +381,8 @@ namespace UPlayGround.UI.InputPrompt
 
         private void PlayUseFeedback(ComboInputToken token)
         {
+            // 입력 콜백이 Update보다 먼저 오는 프레임에도 새로 선택한 칸을 강조한다.
+            RefreshLayer();
             for (int i = 0; i < _slots.Count; i++)
             {
                 UISkillSlot slot = _slots[i];

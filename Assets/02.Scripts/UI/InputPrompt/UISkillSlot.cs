@@ -85,6 +85,25 @@ namespace UPlayGround.UI.InputPrompt
         [SerializeField] private float _overlayDuration = 0.25f;
 
         public ComboInputToken Token => _token;
+        internal UIInputPromptIcon KeyIcon => _keyIcon;
+        internal TextMeshProUGUI Label => _labelText;
+        internal string SharedModifier { get; set; }
+
+        // 프레임과 쿨다운은 정중앙에 두고 기본 문양의 투명 여백만 보정한다.
+        public void AlignCombatIcons()
+        {
+            if (_keyIcon != null)
+                ((RectTransform)_keyIcon.transform).anchoredPosition = new Vector2(0, 64);
+            if (_iconImage == null) return;
+            _iconImage.rectTransform.anchoredPosition = _token switch
+            {
+                ComboInputToken.LightAttack => new Vector2(-2, 3),
+                ComboInputToken.HeavyAttack => new Vector2(-1, 5),
+                ComboInputToken.Dash => new Vector2(-3, 2),
+                ComboInputToken.Jump => new Vector2(-1, 3),
+                _ => Vector2.zero
+            };
+        }
 
         /// <summary>이 슬롯이 게이지를 요구하는지(스킬 슬롯).</summary>
         public bool RequiresGauge { get; private set; }
@@ -102,6 +121,11 @@ namespace UPlayGround.UI.InputPrompt
         // 숨긴 동안에도 쿨다운과 키 표시를 갱신해 전환 첫 프레임부터 정확한 상태를 보여 준다.
         public void SetLayerVisible(bool visible)
         {
+            if (_layerVisible && !visible)
+            {
+                KillTweens();
+                ScaleTarget.localScale = _baseScale;
+            }
             _layerVisible = visible;
             if (_dimGroup == null) return;
             _dimGroup.blocksRaycasts = visible && !_unavailable;
@@ -171,7 +195,7 @@ namespace UPlayGround.UI.InputPrompt
             RefreshIconVisibility();
 
             if (_keyIcon != null && TryResolveInputAction(out string map, out string action))
-                _keyIcon.SetAction(map, action);
+                _keyIcon.SetAction(map, action, SharedModifier);
 
             ResolveGaugeSlot();
             CacheAvailableRootMembership();
@@ -549,6 +573,7 @@ namespace UPlayGround.UI.InputPrompt
         private bool _prevReady;
         private Vector3 _baseScale = Vector3.one;
         private Tween _slotTween;
+        private Tween _entryTween;
         private Tween _availableTween;
 
         private Transform ScaleTarget => _tweenTarget != null ? (Transform)_tweenTarget : transform;
@@ -577,7 +602,7 @@ namespace UPlayGround.UI.InputPrompt
 
         private void DriveTweens(bool ready)
         {
-            if (_unavailable || !_layerVisible || !_enableTween || (_settings != null && _settings.reduceHudMotion)) return;
+            if (_unavailable) return;
 
             // 첫 갱신은 베이스라인만 잡고 연출하지 않는다(바인드/스왑 직후 오발화 방지).
             if (!_stateInitialized)
@@ -587,7 +612,7 @@ namespace UPlayGround.UI.InputPrompt
                 return;
             }
 
-            if (ready && !_prevReady)
+            if (ready && !_prevReady && CanAnimate)
             {
                 Punch(ref _slotTween, ScaleTarget, _readyPunch, _readyDuration);        // #3
                 if (_availableRoot != null)
@@ -597,10 +622,23 @@ namespace UPlayGround.UI.InputPrompt
             _prevReady      = ready;
         }
 
+        private bool CanAnimate => _layerVisible && _enableTween && _settings?.reduceHudMotion != true;
+
+        // 프레임·키·이름표의 위치는 고정하고 그림만 강조한다.
+        internal void PlayLayerEntry(UIVisualThemeSO theme)
+        {
+            if (!CanAnimate || _unavailable || _iconImage == null || theme == null) return;
+            var icon = _iconImage.rectTransform;
+            _entryTween?.Kill(true);
+            var scale = icon.localScale;
+            icon.localScale = scale * theme.PressedScale;
+            _entryTween = icon.DOScale(scale, theme.FocusDuration).SetEase(Ease.OutCubic).SetUpdate(true);
+        }
+
         /// <summary>슬롯 입력이 수행됐을 때 즉시 사용 펀치를 재생한다.</summary>
         public void PlayUseFeedback()
         {
-            if (_unavailable || !_layerVisible || !_enableTween || (_settings != null && _settings.reduceHudMotion))
+            if (_unavailable || !CanAnimate)
                 return;
 
             // Ability/Ultimate가 이미 사용 불가 상태라면 입력 반복으로 피드백을 재생하지 않는다.
@@ -638,6 +676,8 @@ namespace UPlayGround.UI.InputPrompt
 
         private void KillTweens()
         {
+            _entryTween?.Kill(true);
+            _entryTween = null;
             // complete:true로 종료해 펀치를 시작(클린) 스케일로 스냅한다.
             // 중간 스케일에서 멈추면 다음 DOPunchScale이 드리프트를 기준으로 시작·복귀해
             // 오버레이 루트(_cooldownRoot/_availableRoot) 스케일이 누적 드리프트한다.

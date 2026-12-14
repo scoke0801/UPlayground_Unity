@@ -57,7 +57,7 @@ namespace UPlayGround.Manager
 
                         if (!string.IsNullOrWhiteSpace(modifier) && !string.IsNullOrWhiteSpace(trigger))
                             _chordArbiter.RegisterChord(map.name, action.name, modifier, trigger,
-                                modifierFirst: PlayerAction.IsSkill(action.name));
+                                modifierFirst: PlayerAction.IsSkill(action.name) || action.name == PlayerAction.Pickup);
                     }
                 }
             }
@@ -65,8 +65,9 @@ namespace UPlayGround.Manager
 
         private bool IsProbeControlPressed(string relativePath)
         {
-            if (_arbiterProbeDevice is Mouse && relativePath == "ctrl")
-                return Keyboard.current != null && Keyboard.current.ctrlKey.isPressed;
+            // 마우스로 재지정한 기술도 키보드의 전환키를 함께 검사한다.
+            if (_arbiterProbeDevice is Mouse && Keyboard.current?.TryGetChildControl(relativePath) is ButtonControl key)
+                return key.isPressed;
 
             InputControl control = FindControlOnDevice(_arbiterProbeDevice, relativePath);
             return control is ButtonControl button && button.isPressed;
@@ -138,6 +139,14 @@ namespace UPlayGround.Manager
                     break;
 
                 case InputArbiterPhase.Performed:
+                    // 조합 중재가 가드와 슈퍼 점프를 정리한 뒤 가장 가까운 아이템을 한 번만 줍는다.
+                    if (evt.MapName == InputMapNames.PlayerAction && evt.ActionName == PlayerAction.Pickup)
+                    {
+                        if (CurrentLayer == InputLayer.Level_0 && !IsPlayerActionCurrentlySuppressed()
+                            && Services.TryGet<IWorldPointerInputService>(out var nearbyItems))
+                            nearbyItems.TryConsumeInteraction(true, preferNearestItem: true);
+                        return;
+                    }
                     TryBufferPlayerAction(evt);
                     ExecuteCallbacksForAction(
                         evt.Context, performCallbackDict, evt.MapName, evt.ActionName, evt.Phase);
@@ -172,7 +181,6 @@ namespace UPlayGround.Manager
             switch (evt.ActionName)
             {
                 case InputDefine.PlayerAction.Attack:
-                case InputDefine.PlayerAction.Dodge:
                 case InputDefine.PlayerAction.Jump:
                 case InputDefine.PlayerAction.Dash:
                 case InputDefine.PlayerAction.SkillAbility:

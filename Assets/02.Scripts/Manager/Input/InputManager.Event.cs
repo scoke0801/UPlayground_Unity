@@ -150,14 +150,6 @@ namespace UPlayGround.Manager
             }
 
             if (!isRelease && context.action?.actionMap?.name == InputMapNames.PlayerAction
-                && context.action.name == InputDefine.PlayerAction.Pickup)
-            {
-                if (Services.TryGet<IWorldPointerInputService>(out var nearbyItems))
-                    nearbyItems.TryConsumeInteraction(context.performed, preferNearestItem: true);
-                return false;
-            }
-
-            if (!isRelease && context.action?.actionMap?.name == InputMapNames.PlayerAction
                 && context.control?.device is Gamepad gamepad && context.control.path.Contains("dpad")
                 && Services.TryGet<IWorldPointerInputService>(out var itemNavigation)
                 && itemNavigation.TryConsumeDirection(gamepad.dpad.ReadValue(), context.performed))
@@ -404,7 +396,6 @@ namespace UPlayGround.Manager
         {
             return actionName == PlayerAction.Attack
                    || actionName == PlayerAction.HeavyAttack
-                   || actionName == PlayerAction.Dodge
                    || actionName == PlayerAction.Jump
                    || actionName == PlayerAction.Dash
                    || actionName == PlayerAction.SkillAbility

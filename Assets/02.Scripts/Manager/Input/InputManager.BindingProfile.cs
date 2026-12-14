@@ -143,14 +143,12 @@ namespace UPlayGround.Manager
         {
             new(InputMapNames.PlayerAction, PlayerAction.Jump, "점프",
                 "제자리 또는 이동 중 도약합니다.", InputBindingCategory.Movement),
+            new(InputMapNames.PlayerAction, PlayerAction.SuperJump, "슈퍼 점프",
+                "전투 밖에서 행글라이더를 장착하고 높이 뛰어오릅니다.", InputBindingCategory.Movement),
             new(InputMapNames.PlayerAction, PlayerAction.Walk, "걷기 전환",
                 "걷기와 달리기를 번갈아 바꿉니다.", InputBindingCategory.Movement),
             new(InputMapNames.PlayerAction, PlayerAction.Dash, "대시",
                 "바라보는 방향으로 짧게 돌진합니다. 쿨타임이 있습니다.", InputBindingCategory.Movement),
-            new(InputMapNames.PlayerAction, PlayerAction.Dodge, "회피",
-                "무적 판정으로 공격을 흘립니다. 정확한 타이밍에 반격 기회가 열립니다.", InputBindingCategory.Movement),
-            new(InputMapNames.PlayerAction, PlayerAction.Crouching, "웅크리기",
-                "자세를 낮춰 좁은 공간을 지나갑니다.", InputBindingCategory.Movement),
 
             new(InputMapNames.PlayerAction, PlayerAction.Attack, "일반 공격",
                 "무기를 사용해 적을 공격합니다. 연속 입력으로 콤보가 이어집니다.", InputBindingCategory.Combat),
@@ -181,8 +179,6 @@ namespace UPlayGround.Manager
             new(InputMapNames.PlayerAction, PlayerAction.Guide, "길 안내",
                 "추적 중인 목표까지 가는 길을 보여 줍니다.", InputBindingCategory.Interaction),
 
-            new(InputMapNames.PlayerAction, PlayerAction.Equip, "무기 장착",
-                "무기를 뽑거나 집어넣습니다.", InputBindingCategory.System),
             new(InputMapNames.PlayerAction, PlayerAction.CharacterSwap_1, "캐릭터 교체 1",
                 "파티 1번 캐릭터로 즉시 교체합니다.", InputBindingCategory.System),
             new(InputMapNames.PlayerAction, PlayerAction.CharacterSwap_2, "캐릭터 교체 2",
@@ -397,16 +393,17 @@ namespace UPlayGround.Manager
                 PlayerPrefs.Save();
         }
 
-        // 스킬 여섯 개는 같은 전환 키를 공유한다. 이전 프로필에서도 사용자가 정한 실행 키는 유지한다.
+        // 장착 기술과 궁극기·속성 부여의 전환키가 다르다. 재지정 시에도 각 조합의 원본 전환키를 유지한다.
         private string SkillModifierPath(InputBindingTarget target)
         {
             if (target.mapName != InputMapNames.PlayerAction || !PlayerAction.IsSkill(target.actionName))
                 return null;
-            var modifier = GetAction(target.mapName, PlayerAction.SkillModifier);
-            if (modifier == null) return null;
-            foreach (var binding in modifier.bindings)
-                if (PathMatchesDevice(binding.effectivePath, target.deviceGroup))
-                    return binding.effectivePath;
+            var action = GetAction(target.mapName, target.actionName);
+            if (action == null) return null;
+            foreach (var binding in action.bindings)
+                if (binding.isPartOfComposite && string.Equals(binding.name, "modifier", StringComparison.OrdinalIgnoreCase)
+                    && PathMatchesDevice(binding.path, target.deviceGroup))
+                    return binding.path;
             return null;
         }
 
@@ -626,6 +623,11 @@ namespace UPlayGround.Manager
 
         private void ApplyProfileEntry(InputBindingOverrideEntry entry)
         {
+            // 예전 프로필이나 설정 스냅샷이 폐지된 단축키를 되살리지 않도록 한다.
+            if (entry.mapName == InputMapNames.PlayerAction &&
+                entry.actionName is PlayerAction.Dodge or PlayerAction.Equip or PlayerAction.Crouching)
+                return;
+
             InputAction action = GetAction(entry.mapName, entry.actionName);
             if (action == null)
                 return;

@@ -139,7 +139,7 @@ namespace UPlayGround.UI.InputPrompt
         /// <param name="fallbackName">액션/바인딩을 못 찾았을 때 폴백 텍스트로 쓸 이름.</param>
         public static InputGlyphResult ResolveAction(InputAction action,
             ActiveInputDevice device, GamepadBrand brand, InputGlyphDataSO glyphData,
-            string fallbackName = null)
+            string fallbackName = null, InputAction sharedModifier = null)
         {
             if (action == null)
                 return InputGlyphResult.Missing(fallbackName ?? "?");
@@ -148,7 +148,30 @@ namespace UPlayGround.UI.InputPrompt
             if (bindingIndex < 0)
                 return InputGlyphResult.Missing(fallbackName ?? action.name);
 
+            if (sharedModifier != null && action.bindings[bindingIndex].isComposite)
+            {
+                int shared = FindBindingIndexForDevice(sharedModifier, device);
+                if (shared >= 0 && !sharedModifier.bindings[shared].isComposite)
+                    bindingIndex = CollapseSharedModifier(action, bindingIndex, sharedModifier.bindings[shared].effectivePath);
+            }
             return BuildResult(action, bindingIndex, device, brand, glyphData);
+        }
+
+        // 중앙에 표시한 전환키와 실제 경로가 같은 두 키 조합만 줄인다.
+        private static int CollapseSharedModifier(InputAction action, int root, string sharedPath)
+        {
+            var bindings = action.bindings;
+            if (root + 2 >= bindings.Count || (root + 3 < bindings.Count && bindings[root + 3].isPartOfComposite))
+                return root;
+
+            var modifier = bindings[root + 1];
+            var button = bindings[root + 2];
+            return modifier.isPartOfComposite && button.isPartOfComposite
+                && string.Equals(modifier.name, "modifier", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(button.name, "binding", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(modifier.effectivePath, sharedPath, StringComparison.OrdinalIgnoreCase)
+                && !string.IsNullOrEmpty(button.effectivePath)
+                ? root + 2 : root;
         }
 
         private static InputGlyphResult BuildResult(InputAction action, int bindingIndex,

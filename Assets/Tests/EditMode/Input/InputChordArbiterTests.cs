@@ -52,6 +52,44 @@ namespace UPlayGround.Input.Tests
             Assert.That(_dispatch.Select(e => e.ActionName), Is.EqualTo(new[] { "SkillAbility2", "SkillAbility2" }));
         }
 
+        [TestCase(null, "SuperJump")]
+        [TestCase(LeftShoulder, "Pickup")]
+        [TestCase("<Gamepad>/leftTrigger", "ElementBuff")]
+        public void 오른쪽_범퍼는_조합에_맞는_동작만_한번_전달한다(string held, string expected)
+        {
+            const string rb = "<Gamepad>/rightShoulder";
+            _arbiter.RegisterChord(Map, "Pickup", LeftShoulder, rb, modifierFirst: true);
+            _arbiter.RegisterChord(Map, "ElementBuff", "<Gamepad>/leftTrigger", rb, modifierFirst: true);
+            if (held == LeftShoulder) PressButton("Guard", held, 0f);
+            else if (held != null) Press(held);
+            PressButton("SuperJump", rb, 0.02f);
+            if (held != null) PressButton(expected, rb, 0.02f);
+            Tick(1f);
+            Assert.That(_dispatch.Select(e => e.ActionName), Is.EqualTo(new[] { expected, expected }));
+        }
+
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(4)]
+        public void 숫자키는_단독이면_교체_T와_함께면_장착_기술만_전달한다(int index)
+        {
+            string skill = index == 1 ? "SkillAbility" : "SkillAbility" + index;
+            string swap = "CharacterSwap_" + index;
+            string key = "<Keyboard>/" + index;
+            _arbiter.RegisterChord(Map, skill, "<Keyboard>/t", key, modifierFirst: true);
+            PressButton(swap, key, 0f);
+            Assert.That(_dispatch.Select(e => e.ActionName), Is.EqualTo(new[] { swap, swap }));
+            Release(key);
+            Submit(swap, InputArbiterPhase.Canceled, key, 0.1f);
+            _dispatch.Clear();
+            Press("<Keyboard>/t");
+            PressButton(swap, key, 0.2f);
+            PressButton(skill, key, 0.2f);
+            Tick(1f);
+            Assert.That(_dispatch.Select(e => e.ActionName), Is.EqualTo(new[] { skill, skill }));
+        }
+
         [TestCase(false, "Attack")]
         [TestCase(true, "SkillAbility")]
         public void 전환키에_따라_좌클릭은_한_동작만_즉시_전달한다(bool held, string expected)

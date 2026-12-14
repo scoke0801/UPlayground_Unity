@@ -154,7 +154,7 @@ namespace UPlayGround.UI.EditorTools
             }
 
             Add(InputMapNames.PlayerAction, "<Gamepad>/leftShoulder",
-                PlayerAction.Dodge,
+                PlayerAction.Pickup,
                 PlayerAction.Guard,
                 PlayerAction.QuickSlot_Left,
                 PlayerAction.QuickSlot_Down,
@@ -165,22 +165,23 @@ namespace UPlayGround.UI.EditorTools
                 PlayerAction.SkillModifier, PlayerAction.SkillAbility, PlayerAction.SkillAbility2,
                 PlayerAction.SkillAbility3, PlayerAction.SkillAbility4, PlayerAction.SkillUltimate, PlayerAction.ElementBuff
             };
-            Add(InputMapNames.PlayerAction, "<Keyboard>/ctrl", skillLayer);
+            Add(InputMapNames.PlayerAction, "<Keyboard>/ctrl", PlayerAction.SkillUltimate, PlayerAction.ElementBuff);
+            Add(InputMapNames.PlayerAction, "<Keyboard>/t",
+                PlayerAction.SkillModifier, PlayerAction.SkillAbility, PlayerAction.SkillAbility2,
+                PlayerAction.SkillAbility3, PlayerAction.SkillAbility4, PlayerAction.ElementBuff);
             Add(InputMapNames.PlayerAction, "<Gamepad>/leftTrigger", skillLayer);
-            Add(InputMapNames.PlayerAction, "<Mouse>/leftButton", PlayerAction.Attack, PlayerAction.SkillAbility);
-            Add(InputMapNames.PlayerAction, "<Mouse>/rightButton", PlayerAction.HeavyAttack, PlayerAction.SkillAbility2);
-            Add(InputMapNames.PlayerAction, "<Keyboard>/shift", PlayerAction.Dash, PlayerAction.SkillAbility3);
-            Add(InputMapNames.PlayerAction, "<Keyboard>/space", PlayerAction.Jump, PlayerAction.SkillAbility4);
+            Add(InputMapNames.PlayerAction, "<Keyboard>/1", PlayerAction.CharacterSwap_1, PlayerAction.SkillAbility);
+            Add(InputMapNames.PlayerAction, "<Keyboard>/2", PlayerAction.CharacterSwap_2, PlayerAction.SkillAbility2);
+            Add(InputMapNames.PlayerAction, "<Keyboard>/3", PlayerAction.CharacterSwap_3, PlayerAction.SkillAbility3);
+            Add(InputMapNames.PlayerAction, "<Keyboard>/4", PlayerAction.CharacterSwap_4, PlayerAction.SkillAbility4);
             Add(InputMapNames.PlayerAction, "<Gamepad>/buttonWest", PlayerAction.Attack, PlayerAction.SkillAbility);
             Add(InputMapNames.PlayerAction, "<Gamepad>/buttonNorth", PlayerAction.HeavyAttack, PlayerAction.SkillAbility2);
             Add(InputMapNames.PlayerAction, "<Gamepad>/buttonEast", PlayerAction.Dash, PlayerAction.SkillAbility3);
             Add(InputMapNames.PlayerAction, "<Gamepad>/buttonSouth", PlayerAction.Jump, PlayerAction.SkillAbility4);
             Add(InputMapNames.PlayerAction, "<Gamepad>/rightShoulder",
-                PlayerAction.Dodge,
-                PlayerAction.ElementBuff);
-            Add(InputMapNames.PlayerAction, "<Gamepad>/leftStickPress",
+                PlayerAction.Pickup,
                 PlayerAction.SuperJump,
-                PlayerAction.Guide);
+                PlayerAction.ElementBuff);
             Add(InputMapNames.PlayerAction, "<Gamepad>/rightTrigger",
                 PlayerAction.Interact,
                 PlayerAction.SkillUltimate);
@@ -232,7 +233,7 @@ namespace UPlayGround.UI.EditorTools
                         InputBinding binding = action.bindings[i];
                         if (binding.isComposite || string.IsNullOrWhiteSpace(binding.path))
                             continue;
-                        if (IsSuperJumpChordTrigger(map, action, i))
+                        if (IsGuideChordTrigger(map, action, i))
                             continue;
 
                         string path = binding.path.Trim();
@@ -266,30 +267,18 @@ namespace UPlayGround.UI.EditorTools
             }
         }
 
-        // 왼쪽 스틱 클릭을 수식키로 쓰는 조합 입력과 그 방아쇠 버튼. 조합이 눌리면 방아쇠 단독 입력은 억제된다.
-        private static string GetLeftStickChordTriggerPath(string actionName)
+        private static bool IsGuideChordTrigger(InputActionMap map, InputAction action, int index)
         {
-            return actionName switch
-            {
-                PlayerAction.SuperJump => "<Gamepad>/buttonSouth",
-                PlayerAction.Guide => "<Gamepad>/buttonWest",
-                _ => null,
-            };
-        }
-
-        private static bool IsSuperJumpChordTrigger(InputActionMap map, InputAction action, int index)
-        {
-            string triggerPath = GetLeftStickChordTriggerPath(action.name);
-            if (map.name != InputMapNames.PlayerAction || triggerPath == null || index < 2)
+            if (map.name != InputMapNames.PlayerAction || action.name != PlayerAction.Guide || index < 2)
                 return false;
 
-            // 조합 중재기는 왼쪽 스틱 클릭과 방아쇠가 함께 눌릴 때 방아쇠 단독 입력(Jump·Attack)을 억제한다.
+            // 길 안내 조합이 성립하면 서쪽 버튼의 단독 공격이 억제된다.
             InputBinding trigger = action.bindings[index];
             InputBinding modifier = action.bindings[index - 1];
             InputBinding composite = action.bindings[index - 2];
             return composite.isComposite && composite.path == "OneModifier"
                 && modifier.isPartOfComposite && modifier.name == "Modifier" && modifier.path == "<Gamepad>/leftStickPress"
-                && trigger.isPartOfComposite && trigger.name == "Binding" && trigger.path == triggerPath;
+                && trigger.isPartOfComposite && trigger.name == "Binding" && trigger.path == "<Gamepad>/buttonWest";
         }
 
         private static void ValidateGlyphData(UIInputContractReport report)

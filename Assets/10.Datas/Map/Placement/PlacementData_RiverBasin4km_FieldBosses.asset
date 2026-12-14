@@ -1,0 +1,192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450ff6ab4f565db4e987ce71f2bc3f8c, type: 3}
+  m_Name: PlacementData_RiverBasin4km_FieldBosses
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.World.WorldPlacementDataSO
+  _records:
+  - placementGuid: 012618b3115a4387a7cf10cbf6f2b052
+    prefabId: 
+    sceneEntityGuid: 4f07187a480046df8680a7d16990df63
+    sourceKind: 0
+    actorId: Boss_Dryad
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1163.318, y: 79.208, z: 2660.591}
+    rotation: {x: 0, y: 0.9563047, z: 0, w: 0.29237178}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W08
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 10
+    monsterChaseDistance: 30
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 92c613110526428bb243e707759375b0
+    prefabId: 
+    sceneEntityGuid: 255139320c424d48ad94a5686ef9589d
+    sourceKind: 0
+    actorId: Boss_Griffin
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3793.146, y: 79.115, z: 1896.33}
+    rotation: {x: 0, y: -0.8746197, z: 0, w: 0.48480958}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D05
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 16
+    monsterChaseDistance: 30
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b557330b41654fc3abde094a5121168a
+    prefabId: 
+    sceneEntityGuid: 1a7a1f602d7e4f78ab2b44f7cf227939
+    sourceKind: 0
+    actorId: Boss_SoulEater
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1828.687, y: 69.931, z: 3163.99}
+    rotation: {x: 0, y: 0.9935719, z: 0, w: 0.11320324}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N05
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 20
+    monsterChaseDistance: 30
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: cb48a97951c04ae9a69e3009577540d9
+    prefabId: 
+    sceneEntityGuid: 010f847d2f984819902d588e7794ed10
+    sourceKind: 0
+    actorId: Boss_DarkKnight
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3304, y: 233.31, z: 3369}
+    rotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F07
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 16
+    monsterActivationHeight: 4
+    monsterBaseLevel: 25
+    monsterChaseDistance: 10
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: c17bcfc38591463a967b359819e0ab8d
+    prefabId: 
+    sceneEntityGuid: 8e85e466fffb4f4f863f2fe3bdda345a
+    sourceKind: 0
+    actorId: Boss_ForestWarden
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1086.182, y: 31.636, z: 846.955}
+    rotation: {x: 0, y: 0.6691306, z: 0, w: 0.7431448}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E05
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 21
+    monsterChaseDistance: 30
+    monsterDefeatedFlag: rb_isle_warden_defeated
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  spawnMonstersByProximity: 1
+  monsterSpawnCellSize: 64
+  monsterSpawnDistance: 100
+  monsterSpawnInterval: 0.25
+  monsterSpawnsPerFrame: 1
+  monsterSpawnBudgetMilliseconds: 2
+  _monsterSpawnAreas:
+  - bounds:
+      m_Center: {x: 1163.318, y: 79.208, z: 2660.591}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 00000000
+  - bounds:
+      m_Center: {x: 3793.146, y: 79.115, z: 1896.33}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 01000000
+  - bounds:
+      m_Center: {x: 1828.687, y: 69.931, z: 3163.99}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 02000000
+  - bounds:
+      m_Center: {x: 3304, y: 233.31, z: 3369}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 03000000
+  - bounds:
+      m_Center: {x: 1086.182, y: 31.636, z: 846.955}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 04000000

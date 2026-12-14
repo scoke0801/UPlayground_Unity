@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: LavaBrute_Swipe
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: LavaBrute_Swipe
+    sections:
+    - id: section_7f54943f9de34c1ab38f70375fec914d
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: dc8e4cac09f64a4b8e9bcb75f19d63cf
+      motionName: LavaBrute_Swipe_0
+      motionClip: {fileID: 7400018, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 0.133
+      playbackSpeed: 0.22
+      events: []
+    - id: 47078e0b48b24486862a9f20b6965d52
+      motionName: LavaBrute_Swipe_1
+      motionClip: {fileID: 7400018, guid: d19f0e375a0203a4ca72964404dbd39e, type: 3}
+      markers: []
+      clipStartTime: 0.133
+      clipEndTime: 0.6
+      playbackSpeed: 0.8
+      events: []
+    internalBlendDuration: 0
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 8804563875756507137
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8804563875756507137
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.688
+        endTime: 0.855
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: 
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 1
+          anchor: 0
+          anchorSampling: 1
+          evaluation: 0
+          direction: 2
+          localOffset: {x: 0, y: 1.8, z: 2.4}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 5
+          boxSize: {x: 6.4, y: 3, z: 3.6}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}

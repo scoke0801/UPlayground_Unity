@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: MoonMothDesert
+  m_EditorClassIdentifier: 
+  actorId: MoonMothDesert
+  displayName: "\uC0AC\uB9C9 \uC6D4\uC2DD\uB098\uBC29"
+  description: "\uBAA8\uB798\uBC14\uB78C\uC744 \uD0C0\uACE0 \uB2E4\uAC00\uC640 \uAD7D\uC740
+    \uBC1C\uD1B1\uC744 \uD718\uB450\uB978\uB2E4."
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 8443720363540244805, guid: 352c7a21f16a8e24285dd22d4f854c1c, type: 3}
+  attributeProfile: {fileID: 11400000, guid: 959e3ad55a3f0e047b61051704f8d733, type: 2}
+  poiseData: {fileID: 11400000, guid: 9953abf5cac79b541a1d116e1d7b8ead, type: 2}
+  monsterProfile: {fileID: 11400000, guid: cc189fc1a8466114c80a9b36d11c3c8b, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 47e175bbbe5640941acfcc2c4f625733, type: 2}
+  monsterScaling: {fileID: 11400000, guid: b6166b7586daafc44b06b4c4309ed5b0, type: 2}
+  grade: 3
+  level: 1
+  combatElement: 1
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 4ad768071f57c1e4ea3e6a74a05dd177, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: be9891787abd71b4aa545642b3efea41, type: 2}
+  behaviorData: {fileID: 11400000, guid: 7cf8ecb1d255a2444b842ac4ecb1901c, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 11400000, guid: 261bef256a515bc4ca16e6dcecbfb348, type: 2}
+  recruitableAs: 0
+  expReward: 11
+  goldReward: 0

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: LavaBrute_Motions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 0}
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 11400000, guid: 072f11963f9cfab4ab2300c497881c3e, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: LavaBrute.Ram.01
+      Value: {fileID: 11400000, guid: 19a74cdc95c99b849852e6e931064ee6, type: 2}
+    - Key:
+        value: LavaBrute.Swipe.01
+      Value: {fileID: 11400000, guid: 479acea0ec1613a4790a9bb83d9f5f31, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 1b171c54cf96841448a02218c0ba3c9c, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 408ba79a3d59c7642a05671a0b7a397a, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 408ba79a3d59c7642a05671a0b7a397a, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 408ba79a3d59c7642a05671a0b7a397a, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 55fe7ac15af8a23428c203f67bc9c8cd, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.B
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.L
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.R
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Knockback
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Stun
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}

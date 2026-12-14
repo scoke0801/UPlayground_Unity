@@ -32,7 +32,7 @@ Unity 에셋 조회와 코드·셰이더 대조를 수행했다. 진행 중이�
 
 [CharacterToon](../../Assets/06.Shaders/CharacterToon.shader)의 색상·깊이·깊이 노멀·그림자 패스에 공통 절단 함수를 추가했다. 해당 재질을 명시적으로 활성화한 몬스터는 [DissolveController](../../Assets/02.Scripts/GameActor/Component/Common/DissolveController.cs)에서 사망 중 머터리얼 슬롯을 유지한다. 시작 프레임의 SRP Batcher 경로 전환을 피하도록 스폰 시 중립 속성 블록을 준비한다. 이 방식의 군집 렌더링 비용은 측정 대기다.
 
-Unity 정상 컴파일 후 Console 오류 0건을 확인했다. 격리 프리뷰에서 시작 직전과 진행도 0의 픽셀 차이가 두 종 모두 0이었고 52%에서 일부가 가려졌으며 100%는 모델을 숨긴 배경과 일치했다. 머터리얼 참조 유지, 같은 프리팹의 별도 복제본에 진행도가 전달되지 않는 점, 두 액터 정의의 프리팹 연결도 확인했다. [식물 52%](../../output/monster-dissolve-pilot/Plant_V1_Dissolve52.png) · [골렘 52%](../../output/monster-dissolve-pilot/Golem_Normal_Dissolve52.png)
+Unity 정상 컴파일 후 Console 오류 0건을 확인했다. 격리 프리뷰에서 시작 직전과 진행도 0의 픽셀 차이가 두 종 모두 0이었고 52%에서 일부가 가려졌으며 100%는 모델을 숨긴 배경과 일치했다. 머터리얼 참조 유지, 같은 프리팹의 별도 복제본에 진행도가 전달되지 않는 점, 두 액터 정의의 프리팹 연결도 확인했다. 식물 52% · 골렘 52%
 
 열린 월드 프리뷰 씬에 미저장 변경이 있어 실제 처치나 TPS 카메라 재현은 미수행이다. 실전에서 공격 마지막 프레임부터 사라질 때까지의 외형, 그림자, 여러 마리가 사라지는 장면은 사용자 테스트 대기다.
 
@@ -63,10 +63,10 @@ Stone Graph는 단순 스크롤이 아니라 Time×0.05가 용암 보조 텍스�
 
 | 대표 | 낮 원본 / 교체 | 밤 원본 / 교체 | 역광 원본 / 교체 |
 |---|---|---|---|
-| Golem | [전](../../output/non-humanoid-toon/Golem_before_0.png) / [후](../../output/non-humanoid-toon/Golem_after_0.png) | [전](../../output/non-humanoid-toon/Golem_before_1.png) / [후](../../output/non-humanoid-toon/Golem_after_1.png) | [전](../../output/non-humanoid-toon/Golem_before_2.png) / [후](../../output/non-humanoid-toon/Golem_after_2.png) |
-| Griffin | [전](../../output/non-humanoid-toon/Griffin_before_0.png) / [후](../../output/non-humanoid-toon/Griffin_after_0.png) | [전](../../output/non-humanoid-toon/Griffin_before_1.png) / [후](../../output/non-humanoid-toon/Griffin_after_1.png) | [전](../../output/non-humanoid-toon/Griffin_before_2.png) / [후](../../output/non-humanoid-toon/Griffin_after_2.png) |
-| Plant | [전](../../output/non-humanoid-toon/Plant_before_0.png) / [후](../../output/non-humanoid-toon/Plant_after_0.png) | [전](../../output/non-humanoid-toon/Plant_before_1.png) / [후](../../output/non-humanoid-toon/Plant_after_1.png) | [전](../../output/non-humanoid-toon/Plant_before_2.png) / [후](../../output/non-humanoid-toon/Plant_after_2.png) |
-| Spider | [전](../../output/non-humanoid-toon/Spider_before_0.png) / [후](../../output/non-humanoid-toon/Spider_after_0.png) | [전](../../output/non-humanoid-toon/Spider_before_1.png) / [후](../../output/non-humanoid-toon/Spider_after_1.png) | [전](../../output/non-humanoid-toon/Spider_before_2.png) / [후](../../output/non-humanoid-toon/Spider_after_2.png) |
+| Golem | 전 / 후 | 전 / 후 | 전 / 후 |
+| Griffin | 전 / 후 | 전 / 후 | 전 / 후 |
+| Plant | 전 / 후 | 전 / 후 | 전 / 후 |
+| Spider | 전 / 후 | 전 / 후 | 전 / 후 |
 
 이는 정지 자세의 Unity 비교이며 TPS 실제 조작·이동/공격·LOD 전환·실기 성능을 통과한 근거가 아니다. MCP 통신 오류 시에는 출력 파일 존재와 시각을 확인해 중복 생성을 피했다.
 
@@ -78,7 +78,7 @@ Stone Graph는 단순 스크롤이 아니라 Time×0.05가 용암 보조 텍스�
 |---|---|---|
 | Plant/Child/Root9, Griffin2, Spider6, Lich2, Ent2, Skeleton3, 일반 Golem1, 허수아비1, 카메라 시험2 | 28개 / 복제 재질30개 / 903슬롯 | [원본→복제](../../output/non-humanoid-toon/material-map-all.tsv), [프리팹별 수](../../output/non-humanoid-toon/applied-material-map-all.tsv) |
 | Stone Black·Normal | 2개 / 복제 재질2개 / 10슬롯 | [원본→복제](../../output/non-humanoid-toon/material-map-stone.tsv), [프리팹별 수](../../output/non-humanoid-toon/applied-material-map-stone.tsv) |
-| Dryad | 기존 lilToonMulti 유지 | [동일 조명 비교](../../output/non-humanoid-toon/Dryad_before_0.png). 꽃/의상의 높은 명도는 원본 특성으로 남겼고 임의 교체하지 않았다 |
+| Dryad | 기존 lilToonMulti 유지 | 동일 조명 비교. 꽃/의상의 높은 명도는 원본 특성으로 남겼고 임의 교체하지 않았다 |
 | Stone Inferno | 원본 Graph 및 5슬롯 유지 | 아래 동적 용암 예외. 표현 제거 없음 |
 
 합계30개 프리팹·32개 복제 재질·913슬롯 교체. 현재 몸체/장비919슬롯은 lilToon계열914(Dryad1 포함), Inferno Graph5다. 고유 재질 수는 여전히34개다. VFX·AlwaysVisible·파티클은 교체 대상에서 제외했다. 중첩 카메라 시험 모델은 대상 액터에 재질 슬롯 override만 추가했다.
@@ -91,7 +91,7 @@ Golem·Stone Golem은 실루엣과 반사 표현을 유지하면서 외곽선 �
 
 Graph의 실제 슬롯을 따라 cavity R, dirt G, curvature B, 하체 마스크 G로 색을 순서대로 Lerp하고 원본 BaseColor를 곱했다. 매끄러움은 원본 Graph 그대로 ORM.G×_Roug이며 반전하지 않았다. 노멀은 원본을 공유한다. 눈동자 발광20, Black 거미줄0.06, Normal 적설1의 합산은 HDR EXR로 분리했다. 최종 해상도4096을 유지했다.
 
-[Black 전](../../output/non-humanoid-toon/StoneBlack_before_0.png) / [후](../../output/non-humanoid-toon/StoneBlack_after_0.png), [Normal 전](../../output/non-humanoid-toon/StoneNormal_before_0.png) / [후](../../output/non-humanoid-toon/StoneNormal_after_0.png). 눈·적설·거미줄의 위치를 보존했고, 조명 반응의 명암은 툰으로 달라진다. Black/Normal 바탕·매끄러움 출력이 SHA256까지 같음을 확인해 Black 이름의 공유 파일로 합쳤다. 중복2파일 및 meta 75,380,903바이트를 정리했다.
+Black 전 / 후, Normal 전 / 후. 눈·적설·거미줄의 위치를 보존했고, 조명 반응의 명암은 툰으로 달라진다. Black/Normal 바탕·매끄러움 출력이 SHA256까지 같음을 확인해 Black 이름의 공유 파일로 합쳤다. 중복2파일 및 meta 75,380,903바이트를 정리했다.
 
 ### Inferno 예외 — 미전환
 
@@ -143,6 +143,27 @@ Graph는 Lava(UV0) + Snow(UV0×0.05×Time)×Lava.R을 발광에 합산한다. �
 | NH08 | 동일 종16개, 같은 카메라/조명/해상도/후처리/AI 상태로 원본 대응표와 최종 재질을 Play 인스턴스에서만 비교 | Profiler CPU/GPU·메모리·Frame Debugger 패스를 기록. 원본 공유 재질 편집 금지. 워밍업 뒤 동일 구간을 측정하고 개체수/기기/값 없이 통과로 판정하지 않음 |
 
 회신: ID / 개체·거리·조명·동작 / 통과·실패·미수행 / 실제 증상 / 화면·영상·Profiler 또는 Console. 전체32개 동시 소환은 요구하지 않는다. 빌드는 수행하지 않는다.
+
+## Armored Stone Golem·Dark Knight 툰 적용 (2026-12-13)
+
+**현재 상태** · 추천안을 두 패키지의 `Toon/Painted/`에 저장하고 기존 툰 프리팹 4개에 연결했다. 내장 ImageGen으로 만든 Skin1 3장과 다크나이트 남녀 공용 6장을 사용한다. [시안 비교](evidence/toon-paint/index.html) · [기존](evidence/toon-paint/original.png) · [색상만 변경](evidence/toon-paint/texture-only.png) · [재질 조정안](evidence/toon-paint/lineup.png) · [시안 후면](evidence/toon-paint/rear.png). 아래의 RiverBasin4km 촬영은 기존 버전이다. 새 재질의 인게임 확인과 미술 판정은 사용자 테스트 대기다.
+
+- `StoneGolem_Skin1_Toon` 11개, `SKM_DKM_Full_Toon`과 `SKM_DKF_Full_Toon` 각 14개, `SM_DKM_Sword_Toon` 1개로 재질 슬롯 40개를 교체했다. 기존 프리팹의 GUID와 재질 슬롯 외 데이터는 유지했다. 기존 `M_*_Toon.mat`도 그대로 남겨 두었으므로 필요하면 같은 부위의 `M_*_Painted.mat`를 원래 재질로 교체할 수 있다.
+- 저장된 프리팹 → 재질 → PNG의 GUID 연결 40개와 제작본 대비 PNG 9개의 해시 일치를 확인했다. 구매 재질·텍스처·프리팹, 기존 툰 재질·마스크, 관련 meta와 제작본의 준비표 해시는 변동이 없다. 새 PNG 9개와 재질 9개, 파일과 폴더 meta를 포함해 18,349,664바이트다. Unity 임포트는 sRGB, 밉맵, 고품질 압축을 사용하며 원본 알파가 필요한 다크나이트 갑옷은 최대 4096, 나머지는 최대 1024로 지정했다.
+
+- 제작본은 Git 제외 경로 `ArtSource/NonHumanoidToon/ToonPaint/`에 있다. `prompts.md`에 편집 입력을 기록했다. `StoneGolem_Armor/Body/Weapon`과 `DKM_Armor/Boots/Gauntlets/Helmet/Pants/Sword` 각 PNG가 원본 재질 슬롯에 대응한다. 생성 RGB는 1254×1254다. 갑옷에는 `DKM_Armor_RGBA.png`를 대신 사용한다. 원본 TGA 알파를 결합한 4096×4096 PNG의 알파 16,777,216개를 재검사해 차이 0개를 확인했다.
+- 동일한 대기 자세 0.5초, 조명과 카메라로 정면 3장을 촬영했다. 조정안은 lilToon의 `_BumpScale=0.16`, `_UseReflection=0`, `_ShadowBlur=0.04`로 두고 골렘 갑옷과 장비의 발광만 껐다. 골렘의 기존 눈과 가슴 발광, 양쪽 외곽선 설정은 유지했다. 검은 별도 전시했다. 일부 MCP 응답이 끊긴 후 디스크의 네 캡처를 직접 확인했다. 로그에 재질 수 경고가 있어 대상 프리팹 4개의 활성 렌더러를 조회했으며 서브메시 수와 슬롯 수 불일치는 없었다.
+- Unity Editor에서 저장된 프리팹을 다시 로드해 40개 슬롯의 서브메시 수, 재질·셰이더·텍스처 참조, 렌더 큐와 조정값을 검사했다. 전부 일치했고 9장 모두 BC7과 밉맵을 사용한다. [저장본 정면](evidence/toon-paint/applied.png)은 재질을 임시 교체하지 않고 촬영했다. 다른 테스트와 리로드 중 MCP 응답이 끊겨 유휴 상태에서 다시 확인했고, 촬영 호출의 응답 유실 후 디스크의 검사 결과와 PNG를 직접 확인했다.
+- 확인 P1 · 비교 페이지에서 마우스로 슬라이더를 움직여 골렘의 가슴 고리와 기사 흉갑의 밝은 면이 구분되는지 본다. P2 · 후면에서 망토의 찢어진 모양과 등판 경계를 확인한다. 생성 무늬는 기존 UV와 정확히 일치하지 않을 수 있다. 골렘 무릎 옆 틈은 기존 화면에도 보인다. 이상이 있으면 항목과 위치를 화면에 표시한다.
+- 다른 작업의 Play가 진행되어 저장본의 후면 재촬영은 보류했다. 비교 페이지 후면은 시안이다. 해당 Play에서 `Terrain_1_4`의 나무 원본과 ID 표 불일치 오류가 관찰됐다. 지형과 해당 세션은 변경하지 않았다.
+- 제작 PNG 10개(20,045,201바이트)와 프롬프트, 비교 자료와 적용본 캡처를 보존한다. 변환용 PNG와 임시 캡처, 입력·산출물 준비표와 임시 검사 목록은 결과 이관 후 정리했다.
+
+`docs/전달용`의 두 unitypackage를 GUID를 유지한 채 `Assets/ExternalAssets/Character/ArmoredStoneGolem`·`DarkKnight`에 풀었다(Git 제외 경로). `ExtractMe`와 데모 씬은 넣지 않았다. 각 `Toon/` 폴더에 lilToon 재질·마스크·프리팹 변형이 있고 구매 원본 재질은 그대로다. 골렘은 Skin1만 만들었고 외곽선이 없다. Dark Knight는 얇은 외곽선, 갑옷은 양면 Cutout이다.
+
+격리 Play의 RiverBasin4km에 런타임으로 세워 정지 화면을 확인했다(`output/toon-import-preview/`). 검은 촬영할 때만 손 본에 임시로 붙였으며 저장된 소켓은 없다. 남은 항목:
+
+- 골렘 `Skin1` 구매 프리팹은 텍스처 없는 FBX 기본 재질을 참조한다. `Materials/*_Skin1`을 원본으로 써야 한다.
+- 두 패키지의 Animator 기본 상태가 걷기이며, 골렘 외 스킨·액터 정의·MotionSet·전투 연결·실제 조작 확인은 미수행이다. 최종 미술 판정은 사용자 확인 대기다.
 
 ## 부산물·인계
 

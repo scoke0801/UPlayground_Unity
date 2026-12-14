@@ -1,0 +1,2500 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450ff6ab4f565db4e987ce71f2bc3f8c, type: 3}
+  m_Name: PlacementData_RiverBasin4km_FieldEncounters
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.World.WorldPlacementDataSO
+  _records:
+  - placementGuid: 7bd9650489914763b172552f44e3ae97
+    prefabId: 
+    sceneEntityGuid: ff84523f7806415aa3094629fde9d21f
+    sourceKind: 0
+    actorId: Slime
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1942.06, y: 40.418, z: 1085.394}
+    rotation: {x: 0, y: 0.80385685, z: 0, w: 0.59482276}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: A01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 1
+    monsterChaseDistance: 14
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 826f2fa428ab4bdb927d8ab3e00313ba
+    prefabId: 
+    sceneEntityGuid: 4c475e9be3cd404a9d89530f9bc07771
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1715, y: 49.668, z: 1456.82}
+    rotation: {x: 0, y: 0.90258527, z: 0, w: 0.43051115}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: A02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 4
+    monsterChaseDistance: 14
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 2ff95f395b36412099fbd39df344e660
+    prefabId: 
+    sceneEntityGuid: c13f0568b9c7474d8ff2036b68c49a30
+    sourceKind: 0
+    actorId: Plant_1
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1592.272, y: 52.134, z: 1744.344}
+    rotation: {x: 0, y: 0.9304176, z: 0, w: 0.3665012}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 3b7a988ad0f74651b433635a243b49b6
+    prefabId: 
+    sceneEntityGuid: 2bc1b9c95e4047b09f46f3a5a860de6d
+    sourceKind: 0
+    actorId: Plant_2
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1598.357, y: 51.421, z: 1741.54}
+    rotation: {x: 0, y: 0.9304176, z: 0, w: 0.3665012}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 55b60309128b4ffa98874f9ec7a64c20
+    prefabId: 
+    sceneEntityGuid: c8527ff2cd694afb99b8e53de5741366
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1428.046, y: 44.069, z: 1861.79}
+    rotation: {x: 0, y: 0.9238795, z: 0, w: 0.38268343}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 4f13e84f146246f194fedfe537f2156b
+    prefabId: 
+    sceneEntityGuid: 42fe6730b464421f8585b2cfda2a52b1
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1432.122, y: 43.206, z: 1867.108}
+    rotation: {x: 0, y: 0.9238795, z: 0, w: 0.38268343}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 2c7d7cf73b6a4d059cf92c20d103718a
+    prefabId: 
+    sceneEntityGuid: 954893fc5e8342e8932d69e04f021975
+    sourceKind: 0
+    actorId: SpiderMinion_1
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1190.328, y: 54.594, z: 1806.267}
+    rotation: {x: 0, y: 0.89493436, z: 0, w: 0.44619778}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 6
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 914aee693876467b80b8b0fbb884179a
+    prefabId: 
+    sceneEntityGuid: 5ae69dc2a7504b4190db5ada84b51773
+    sourceKind: 0
+    actorId: SpiderMinion_2
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1190.914, y: 54.992, z: 1799.592}
+    rotation: {x: 0, y: 0.8910065, z: 0, w: 0.45399052}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 6
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: d279824397cf40fe83733fe1562d3780
+    prefabId: 
+    sceneEntityGuid: 22d6a675e25f4da991b5f91361cbff70
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1020, y: 58.028, z: 1970}
+    rotation: {x: 0, y: 0.89879405, z: 0, w: 0.43837115}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 7
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: f47b1eda375a498ba3d246e58d88e919
+    prefabId: 
+    sceneEntityGuid: 5da0e2ef89174fdf82f4d273a9c095ec
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1026.7, y: 57.416, z: 1970}
+    rotation: {x: 0, y: 0.89879405, z: 0, w: 0.43837115}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 7
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: e56ef43c2cb14288be0eda47794ad370
+    prefabId: 
+    sceneEntityGuid: e60c192a739f45f4b06ae5bac198d8e2
+    sourceKind: 0
+    actorId: Ent_Normal
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1000.099, y: 80.747, z: 2204.1}
+    rotation: {x: 0, y: 0.9170601, z: 0, w: 0.39874908}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W05
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 7
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 6e5e59ad01194c989c967e0a0fafd94b
+    prefabId: 
+    sceneEntityGuid: 67323794f88f46f3a41d20261d631eb4
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1220, y: 59.97, z: 2390}
+    rotation: {x: 0, y: 0.94551855, z: 0, w: 0.32556814}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W06
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 0afaadc283e34eb78d93b39d3d033860
+    prefabId: 
+    sceneEntityGuid: d56622685e5a4a41aca0c8a088c6f02d
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1226.7, y: 59.429, z: 2390}
+    rotation: {x: 0, y: 0.94551855, z: 0, w: 0.32556814}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W06
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b1b6ca1bc706464897d9bf4ee76a8fff
+    prefabId: 
+    sceneEntityGuid: fee976f3bfb742dcb2670945de084714
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1215.059, y: 60.526, z: 2394.526}
+    rotation: {x: 0, y: 0.94551855, z: 0, w: 0.32556814}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W06
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: e27655a213d847b9afd4319e05fc537b
+    prefabId: 
+    sceneEntityGuid: cd454800d41c4ab8abce3b2d90f86eef
+    sourceKind: 0
+    actorId: Ent_Elite
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1422.65, y: 72.544, z: 2463.031}
+    rotation: {x: 0, y: 0.96363044, z: 0, w: 0.26723835}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: W07
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 9
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b3ef41615cb84bf58fcd5391d2b3d1ca
+    prefabId: 
+    sceneEntityGuid: e64fbd3d84434c42951d87da765649cf
+    sourceKind: 0
+    actorId: ImpRiver
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2474.781, y: 42.25, z: 739.076}
+    rotation: {x: 0, y: -0.2923717, z: 0, w: 0.9563048}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b523934e5a1b43f78e5404f8cfbe6f0b
+    prefabId: 
+    sceneEntityGuid: 000e8b6f64e94a1a9d641f82c0ffab41
+    sourceKind: 0
+    actorId: ImpRiver
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2468.184, y: 42.677, z: 737.908}
+    rotation: {x: 0, y: -0.28401536, z: 0, w: 0.95881975}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: e3a4bc9055e2438ab241b2c7adccb192
+    prefabId: 
+    sceneEntityGuid: 4abc2c2b8dbe40d4aadd448287cdde2f
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2590, y: 39.542, z: 600}
+    rotation: {x: 0, y: -0.309017, z: 0, w: 0.95105654}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 6
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: d1c9cc53558d4630b12e70cf451ffc5c
+    prefabId: 
+    sceneEntityGuid: 251450c120894ef8ba512f11e6a953fc
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2585.06, y: 39.477, z: 604.526}
+    rotation: {x: 0, y: -0.309017, z: 0, w: 0.95105654}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 6
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: fa6a2b14999f49ffb525cfcae08e7de3
+    prefabId: 
+    sceneEntityGuid: ec5265c5a03946d28e849c28065d84e1
+    sourceKind: 0
+    actorId: Skeleton_River_Sword
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2430, y: 25.824, z: 450}
+    rotation: {x: 0, y: -0.104528464, z: 0, w: 0.9945219}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 7
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 5a91d2a9c9254811b908373a596b6ac2
+    prefabId: 
+    sceneEntityGuid: 604455d1f5554290842debdbf0975110
+    sourceKind: 0
+    actorId: Skeleton_River_Bow
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2436.7, y: 25.559, z: 450}
+    rotation: {x: 0, y: -0.11320321, z: 0, w: 0.9935719}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 7
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 61e90cb6009b4d1a9a6e20ce1309a78a
+    prefabId: 
+    sceneEntityGuid: 43e33bd833dd4184ab8a0797d9fe46d4
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2630, y: 15.613, z: 330}
+    rotation: {x: 0, y: -0.22495104, z: 0, w: 0.97437006}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 20d15f968fd74c029674a9b6e87cd13e
+    prefabId: 
+    sceneEntityGuid: 5570a7645423426d83d70f0275005117
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2636.7, y: 15.383, z: 330}
+    rotation: {x: 0, y: -0.22495104, z: 0, w: 0.97437006}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b866b282193a4f25af1ab912ccbd5146
+    prefabId: 
+    sceneEntityGuid: 6159c758d9a44169a42268bbb9461370
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2625.06, y: 15.88, z: 334.526}
+    rotation: {x: 0, y: -0.22495104, z: 0, w: 0.97437006}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 925921adbadc4bc1a219ba0fbb4d5112
+    prefabId: 
+    sceneEntityGuid: 67558304696b418aa3395fa19705030c
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2918.046, y: 38.14, z: 441.79}
+    rotation: {x: 0, y: -0.41469324, z: 0, w: 0.9099613}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P05
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 9
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b49bd4b86c6e4796be3c2fef267b767a
+    prefabId: 
+    sceneEntityGuid: c895c59da5bc41289381178618621795
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3082.627, y: 9.272, z: 258.387}
+    rotation: {x: 0, y: -0.39874908, z: 0, w: 0.9170601}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P06
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b1e902d996ed40e59a68373e4e40c340
+    prefabId: 
+    sceneEntityGuid: f093046f417c4093b6e4e577b3d0afaf
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3084.63, y: 9.814, z: 264.781}
+    rotation: {x: 0, y: -0.39874908, z: 0, w: 0.9170601}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P06
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: c44db49708724a83a4e0801778d56bc3
+    prefabId: 
+    sceneEntityGuid: e35410318c18407a821ccf75e0470d4e
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3078.771, y: 10.089, z: 263.866}
+    rotation: {x: 0, y: -0.39874908, z: 0, w: 0.9170601}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: P06
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 80
+    monsterActivationHeight: 0
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 033008e583a9462b97d59aed263a96ee
+    prefabId: 
+    sceneEntityGuid: d64c74e5bd5f4a3b8e822f8f4f3112f2
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2680.328, y: 46.867, z: 2046.267}
+    rotation: {x: 0, y: -0.9862856, z: 0, w: 0.16504757}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: Q01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 155c4fd92bae40efbb76ce7d5a6aaaa6
+    prefabId: 
+    sceneEntityGuid: 79c500e4d6704d718e7653b3f1c133bc
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2791.613, y: 41.375, z: 2168.999}
+    rotation: {x: 0, y: -0.9832549, z: 0, w: 0.18223552}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: Q02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 6
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 5042e7307d8c473e8bcd429b42939036
+    prefabId: 
+    sceneEntityGuid: 1b3214ebf888480294c58efed97c39e2
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2785.573, y: 41.297, z: 2171.899}
+    rotation: {x: 0, y: -0.9832549, z: 0, w: 0.18223552}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: Q02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 6
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: dd7d74a8557d4d59bdc2c5f7da54e69d
+    prefabId: 
+    sceneEntityGuid: e5741af38abb47859087fbcd2a590c77
+    sourceKind: 0
+    actorId: Golem_Normal
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2946.77, y: 43.059, z: 2323.777}
+    rotation: {x: 0, y: -0.976296, z: 0, w: 0.21643965}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: Q03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 10
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 435b542d82814e54b1e2f5cd1e176cc0
+    prefabId: 
+    sceneEntityGuid: f19dbbafee4f431484e09342f8730a24
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3150, y: 51.395, z: 2400}
+    rotation: {x: 0, y: -0.9659258, z: 0, w: 0.25881907}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: Q04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 10
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 87f339cdcbe94198b81241f7eb007156
+    prefabId: 
+    sceneEntityGuid: 04398822577348b18e9b2a9ca7c70fc7
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3150.586, y: 51.146, z: 2393.326}
+    rotation: {x: 0, y: -0.9659258, z: 0, w: 0.25881907}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: Q04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 10
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 568287d210604ec7bfde16219c632689
+    prefabId: 
+    sceneEntityGuid: bb5f10b4e055490cbffd3a6a3dfa6c13
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3143.403, y: 50.786, z: 2398.832}
+    rotation: {x: 0, y: -0.9659258, z: 0, w: 0.25881907}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: Q04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 10
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: e903c49baddb4beb9a5291c45e65b55f
+    prefabId: 
+    sceneEntityGuid: ecfadd6f1e704937ab0af2f4e87e7609
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3121.835, y: 107.552, z: 1567.559}
+    rotation: {x: 0, y: -0.89493436, z: 0, w: 0.44619778}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: d81440f2f6774b7f8571d889d269811a
+    prefabId: 
+    sceneEntityGuid: 771fa1f87ac34fc3a52037e259a7de08
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3115.211, y: 107.225, z: 1568.563}
+    rotation: {x: 0, y: -0.89493436, z: 0, w: 0.44619778}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: a2acc44cbecc44a1844b4a3d58bbf5f0
+    prefabId: 
+    sceneEntityGuid: 5f014c83511043ef99977172d29d5546
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3126.042, y: 107.113, z: 1562.344}
+    rotation: {x: 0, y: -0.8910065, z: 0, w: 0.45399052}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 10
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: f562c9fa681749b69792b4b971a0049a
+    prefabId: 
+    sceneEntityGuid: 77307f769fb749aba5e8e84b80b45f96
+    sourceKind: 0
+    actorId: SpiderMinion_2
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3419.552, y: 91.842, z: 1451.603}
+    rotation: {x: 0, y: -0.83867055, z: 0, w: 0.54463905}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 11
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 838860112e714f989a54facdf523c935
+    prefabId: 
+    sceneEntityGuid: 4c6ddd183e2b4157b2facc4a853cf275
+    sourceKind: 0
+    actorId: SpiderMinion_3
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3416.635, y: 92.215, z: 1457.635}
+    rotation: {x: 0, y: -0.83867055, z: 0, w: 0.54463905}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 11
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: dd97d90e953941de907fc05fea9849e3
+    prefabId: 
+    sceneEntityGuid: 18338dc8f281438599f0c855b68d55d8
+    sourceKind: 0
+    actorId: Skeleton_Desert_Bow
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3704.216, y: 49.183, z: 1647.893}
+    rotation: {x: 0, y: -0.8480481, z: 0, w: 0.52991927}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: d2c89a846a834539afe0e2ae0a69523a
+    prefabId: 
+    sceneEntityGuid: 68c2f32d69f24048a743784ddb2e8f40
+    sourceKind: 0
+    actorId: Skeleton_Desert_Sword
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3710.209, y: 48.915, z: 1644.896}
+    rotation: {x: 0, y: -0.8480481, z: 0, w: 0.52991927}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 38dbc80539f5437f9b97b63fd5fbdc99
+    prefabId: 
+    sceneEntityGuid: 13ce6584b7804f469033f7e0543fcd26
+    sourceKind: 0
+    actorId: Skeleton_Desert_Common
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3701.756, y: 49.024, z: 1641.661}
+    rotation: {x: 0, y: -0.8480481, z: 0, w: 0.52991927}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 4af5406dcee44979bcd0ebd035d67c2f
+    prefabId: 
+    sceneEntityGuid: dab49b6fe4e54021ad3892eaeec9c396
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3803.555, y: 69.228, z: 1292.411}
+    rotation: {x: 0, y: -0.7771459, z: 0, w: 0.62932044}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 14
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 0f87c06720e44634a8d96739c7173c9c
+    prefabId: 
+    sceneEntityGuid: 62a2e367932e46a78521b559fb262516
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3806.397, y: 68.701, z: 1286.344}
+    rotation: {x: 0, y: -0.7771459, z: 0, w: 0.62932044}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 14
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 9e5cbc133d6240cd9468bd71091206f1
+    prefabId: 
+    sceneEntityGuid: c824f880d48b4c139b7b833cf566a699
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3797.759, y: 68.388, z: 1289.049}
+    rotation: {x: 0, y: -0.7771459, z: 0, w: 0.62932044}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: D04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 14
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 2dbc3f7009f349e1859c6e7700e0c1d4
+    prefabId: 
+    sceneEntityGuid: f4fda3b97ea941c08f145d8f956be295
+    sourceKind: 0
+    actorId: ImpRiver
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3388.33, y: 64.389, z: 1132.447}
+    rotation: {x: 0, y: -0.76040596, z: 0, w: 0.64944804}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 1c930f9499b24cb0994ed647a18405aa
+    prefabId: 
+    sceneEntityGuid: bc061258bc4b4e3c8aaee4d05793fcb6
+    sourceKind: 0
+    actorId: Slime
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3393.228, y: 64.524, z: 1137.019}
+    rotation: {x: 0, y: -0.76040596, z: 0, w: 0.64944804}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 5
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 8c92bbbd82b9461e9d9582b0f13e5be3
+    prefabId: 
+    sceneEntityGuid: 47a83b4c6c8d43f399c164de5e02d9ef
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2020, y: 68.003, z: 520}
+    rotation: {x: 0, y: 0.2923717, z: 0, w: 0.9563048}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 8af4160678334aaca6b936b7f2f72b87
+    prefabId: 
+    sceneEntityGuid: 3b8d46bcb4e74b9798c69e18a7b3ee23
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2026.7, y: 68.221, z: 520}
+    rotation: {x: 0, y: 0.28401536, z: 0, w: 0.95881975}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 8
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 3568383883064097b732112bea8a226e
+    prefabId: 
+    sceneEntityGuid: b95913281ca74c8b88dc0cd4b6eb4ef5
+    sourceKind: 0
+    actorId: Griffin_Normal
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2817.405, y: 41.515, z: 994.499}
+    rotation: {x: 0, y: -0.72537434, z: 0, w: 0.6883546}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 13
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 86bda2a3e5dd425ba2e96309e6d7689b
+    prefabId: 
+    sceneEntityGuid: a302f4143d4449b298086533bc0c7e79
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1070, y: 19.455, z: 955}
+    rotation: {x: 0, y: 0.70090926, z: 0, w: 0.71325046}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 1940f71402f1480082e2a2a859875990
+    prefabId: 
+    sceneEntityGuid: 43cb24da48fe42ee99c6dd00f06ac70b
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1074.076, y: 19.349, z: 960.318}
+    rotation: {x: 0, y: 0.70710677, z: 0, w: 0.70710677}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 23d715a580d2418387aa037b6b133363
+    prefabId: 
+    sceneEntityGuid: 8bc2f1b6a514455c823a30063c9f7ba4
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 1063.403, y: 19.323, z: 953.832}
+    rotation: {x: 0, y: 0.70090926, z: 0, w: 0.71325046}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: E04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 0a75d3f41621440e9e46acf2c0163831
+    prefabId: 
+    sceneEntityGuid: 8e20439bf5bd4e91aedfee1fb36cca7b
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2494.781, y: 57.916, z: 2229.076}
+    rotation: {x: 0, y: -0.9975641, z: 0, w: 0.06975651}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: c322da7171854352afa8ab2762e94db0
+    prefabId: 
+    sceneEntityGuid: b203de982d404bd7a3de2ecf3c466a28
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2491.695, y: 58.418, z: 2223.129}
+    rotation: {x: 0, y: -0.9975641, z: 0, w: 0.06975651}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: c9bb3a4f9fe44de38c35968a53853eeb
+    prefabId: 
+    sceneEntityGuid: 8480bc1c6ccf4c3db549d57019ad1d68
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2559.083, y: 49.942, z: 2490.445}
+    rotation: {x: 0, y: -0.9969173, z: 0, w: 0.078459084}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 15
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 39b367ad61764bf5adc533b06d5517e3
+    prefabId: 
+    sceneEntityGuid: 31d42e013d994b359be4317b999d817d
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2552.388, y: 50.015, z: 2490.717}
+    rotation: {x: 0, y: -0.9969173, z: 0, w: 0.078459084}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 15
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: c6a29e86b3454a51bcd8c3be0beb5ace
+    prefabId: 
+    sceneEntityGuid: 4afe17cee4dc48d5b215aa695f64828f
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2565.722, y: 50.435, z: 2491.343}
+    rotation: {x: 0, y: -0.9969173, z: 0, w: 0.078459084}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 15
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 755e4d547aaf457284d42eec0f72f068
+    prefabId: 
+    sceneEntityGuid: 935158f5d21c49248d2b10a974a66cf7
+    sourceKind: 0
+    actorId: Skeleton_Swamp_Sword
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2313.555, y: 90.981, z: 2772.411}
+    rotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 17
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 0941edd6e7cc4c10bd43fa98bd262321
+    prefabId: 
+    sceneEntityGuid: 5bd2c1d9f08b4b65b0ff9e8446792095
+    sourceKind: 0
+    actorId: Skeleton_Swamp_Bow
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2307.759, y: 90.701, z: 2769.049}
+    rotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 17
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 20557f05f94546c5b112c1b7cce2ab2d
+    prefabId: 
+    sceneEntityGuid: 9c877676aab548b491fcd23a3e99f0ab
+    sourceKind: 0
+    actorId: Skeleton_Swamp_Common
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2318.675, y: 91.134, z: 2776.732}
+    rotation: {x: 0, y: 1, z: 0, w: -0.00000004371139}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 17
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 6c52dd74d3f34ff79aced9644a54f227
+    prefabId: 
+    sceneEntityGuid: 6281edc44b554f54bfa3a5981ee1638d
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2080, y: 55.964, z: 2980}
+    rotation: {x: 0, y: 0.9981348, z: 0, w: 0.061048508}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b867c1cf245148dfb0111d97fdab658b
+    prefabId: 
+    sceneEntityGuid: 6091dcff204a4996b6643d07b2161dcd
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2086.7, y: 56.431, z: 2980}
+    rotation: {x: 0, y: 0.9981348, z: 0, w: 0.061048508}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 05b39a96481f46ce98d192c901b9573a
+    prefabId: 
+    sceneEntityGuid: 284030a023c9438c907deaca9a01ec9e
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2075.06, y: 55.147, z: 2984.526}
+    rotation: {x: 0, y: 0.9981348, z: 0, w: 0.061048508}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: N04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 7332cfec28f042f19fc4e7c9f0f4a093
+    prefabId: 
+    sceneEntityGuid: 0892e5452f9b45a484f5a0691e19ae79
+    sourceKind: 0
+    actorId: ImpFrost
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2695, y: 83.745, z: 2866.821}
+    rotation: {x: 0, y: -0.9953962, z: 0, w: 0.09584576}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 17
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: c7df923c04424ec9829c232d0504a122
+    prefabId: 
+    sceneEntityGuid: 6a1c3398727944f38f2b521f50473335
+    sourceKind: 0
+    actorId: ImpFrost
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2700.654, y: 83.784, z: 2863.226}
+    rotation: {x: 0, y: -0.9953962, z: 0, w: 0.09584576}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 17
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: e2d4257ca04643f6aa4897557ccfaa25
+    prefabId: 
+    sceneEntityGuid: cbd4de3b9ae648fabd47e5de79ea0ce0
+    sourceKind: 0
+    actorId: Enemy_Random_M_SwordShield_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2866.137, y: 71.683, z: 2973.528}
+    rotation: {x: 0, y: -0.9914448, z: 0, w: 0.13052624}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: a098f4c6ab5d4896a7bc2dbb79467026
+    prefabId: 
+    sceneEntityGuid: 79bcb473ea544cd59fce1771bd1e47cf
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2868.476, y: 71.317, z: 2967.25}
+    rotation: {x: 0, y: -0.9914448, z: 0, w: 0.13052624}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 8a391b7bf7864324b7aa5f9b20da5d0a
+    prefabId: 
+    sceneEntityGuid: 104f528348194a0ea03095fdb1ecd1c6
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2860.088, y: 71.431, z: 2970.648}
+    rotation: {x: 0, y: -0.9914448, z: 0, w: 0.13052624}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 18
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: dfd79889b996404c851051576ca57464
+    prefabId: 
+    sceneEntityGuid: 1c4c7cc0cde445028f103c9b2d600047
+    sourceKind: 0
+    actorId: Griffin_Elite
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3082.737, y: 175.084, z: 3049.789}
+    rotation: {x: 0, y: -0.9848077, z: 0, w: 0.17364822}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 19
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 76305a7c9ae84b4c8d0d68550b52f1f5
+    prefabId: 
+    sceneEntityGuid: 475453a7a2f949b7a107cc98441d3f1d
+    sourceKind: 0
+    actorId: Skeleton_Ice_Sword
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2977.841, y: 166.466, z: 3271.587}
+    rotation: {x: 0, y: -0.99026805, z: 0, w: 0.1391731}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 20
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 6ae9efb33b28429db6711fc4ca495de2
+    prefabId: 
+    sceneEntityGuid: a2dad73ec7194db3ab1366bda78d8686
+    sourceKind: 0
+    actorId: Skeleton_Ice_Bow
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2971.577, y: 166.15, z: 3269.209}
+    rotation: {x: 0, y: -0.99026805, z: 0, w: 0.1391731}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 20
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: c93c1fd5ca51422a8c5d40d04c009aa3
+    prefabId: 
+    sceneEntityGuid: 87b7f79cb4374f9c8be3b8a17e4feb20
+    sourceKind: 0
+    actorId: Skeleton_Ice_Common
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 2975.918, y: 166.163, z: 3265.169}
+    rotation: {x: 0, y: -0.99026805, z: 0, w: 0.1391731}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F04
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 0
+    monsterBaseLevel: 20
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 31a3c407aa61417c81597bc947140ee1
+    prefabId: 
+    sceneEntityGuid: 1f547041c697464781050c3fe3b61871
+    sourceKind: 0
+    actorId: Enemy_Random_M_GreatSword_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3220.237, y: 195.198, z: 3292.896}
+    rotation: {x: 0, y: -0.9832549, z: 0, w: 0.18223552}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F05
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 18
+    monsterBaseLevel: 22
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 5bbfb9a70cbb4e9ab44254b93ed7ac9f
+    prefabId: 
+    sceneEntityGuid: d75aef849c4f4cbb9cc2315af0d06684
+    sourceKind: 0
+    actorId: Enemy_Random_F_Bow_001
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3219.494, y: 196.032, z: 3299.554}
+    rotation: {x: 0, y: -0.9832549, z: 0, w: 0.18223552}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F05
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 18
+    monsterBaseLevel: 22
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 0bc1a68b95fe4f02a93298ef557ffee2
+    prefabId: 
+    sceneEntityGuid: 3699cc34559840f69872922ca6bf8b24
+    sourceKind: 0
+    actorId: Enemy_Random_M_DualSword_002
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3226.936, y: 195.63, z: 3292.781}
+    rotation: {x: 0, y: -0.9832549, z: 0, w: 0.18223552}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 
+    groupPresetId: 
+    cellId: F05
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 100
+    monsterActivationHeight: 18
+    monsterBaseLevel: 22
+    monsterChaseDistance: 22
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  spawnMonstersByProximity: 1
+  monsterSpawnCellSize: 64
+  monsterSpawnDistance: 100
+  monsterSpawnInterval: 0.25
+  monsterSpawnsPerFrame: 2
+  monsterSpawnBudgetMilliseconds: 2
+  _monsterSpawnAreas:
+  - bounds:
+      m_Center: {x: 1942.06, y: 40.418, z: 1085.394}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 00000000
+  - bounds:
+      m_Center: {x: 1715, y: 49.668, z: 1456.82}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 01000000
+  - bounds:
+      m_Center: {x: 1595.3145, y: 51.7775, z: 1742.942}
+      m_Extent: {x: 3.0425415, y: 0.35649872, z: 1.4019775}
+    recordIndices: 0200000003000000
+  - bounds:
+      m_Center: {x: 1430.084, y: 43.6375, z: 1864.449}
+      m_Extent: {x: 2.0379639, y: 0.43149948, z: 2.6589966}
+    recordIndices: 0400000005000000
+  - bounds:
+      m_Center: {x: 1190.621, y: 54.793, z: 1802.9294}
+      m_Extent: {x: 0.29296875, y: 0.1989994, z: 3.3374634}
+    recordIndices: 0600000007000000
+  - bounds:
+      m_Center: {x: 1020, y: 58.028, z: 1970}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 08000000
+  - bounds:
+      m_Center: {x: 1026.7, y: 57.416, z: 1970}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 09000000
+  - bounds:
+      m_Center: {x: 1000.099, y: 80.747, z: 2204.1}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 0a000000
+  - bounds:
+      m_Center: {x: 1223.35, y: 59.6995, z: 2390}
+      m_Extent: {x: 3.3499756, y: 0.27050018, z: 0}
+    recordIndices: 0b0000000c000000
+  - bounds:
+      m_Center: {x: 1215.059, y: 60.526, z: 2394.526}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 0d000000
+  - bounds:
+      m_Center: {x: 1422.65, y: 72.544, z: 2463.031}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 0e000000
+  - bounds:
+      m_Center: {x: 2471.4824, y: 42.4635, z: 738.492}
+      m_Extent: {x: 3.298462, y: 0.21349907, z: 0.5839844}
+    recordIndices: 0f00000010000000
+  - bounds:
+      m_Center: {x: 2587.53, y: 39.5095, z: 602.263}
+      m_Extent: {x: 2.4699707, y: 0.032499313, z: 2.2630005}
+    recordIndices: 1100000012000000
+  - bounds:
+      m_Center: {x: 2430, y: 25.824, z: 450}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 13000000
+  - bounds:
+      m_Center: {x: 2436.7, y: 25.559, z: 450}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 14000000
+  - bounds:
+      m_Center: {x: 2630.8801, y: 15.6315, z: 332.263}
+      m_Extent: {x: 5.8200684, y: 0.24849987, z: 2.2630005}
+    recordIndices: 150000001600000017000000
+  - bounds:
+      m_Center: {x: 2918.046, y: 38.14, z: 441.79}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 18000000
+  - bounds:
+      m_Center: {x: 3081.7004, y: 9.6805, z: 261.58398}
+      m_Extent: {x: 2.9294434, y: 0.40849972, z: 3.1970215}
+    recordIndices: 190000001a0000001b000000
+  - bounds:
+      m_Center: {x: 2680.328, y: 46.867, z: 2046.267}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 1c000000
+  - bounds:
+      m_Center: {x: 2788.593, y: 41.336, z: 2170.449}
+      m_Extent: {x: 3.0200195, y: 0.038999557, z: 1.4499512}
+    recordIndices: 1d0000001e000000
+  - bounds:
+      m_Center: {x: 2946.77, y: 43.059, z: 2323.777}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 1f000000
+  - bounds:
+      m_Center: {x: 3146.9946, y: 51.0905, z: 2396.663}
+      m_Extent: {x: 3.5914307, y: 0.30450058, z: 3.336914}
+    recordIndices: 200000002100000022000000
+  - bounds:
+      m_Center: {x: 3120.6265, y: 107.332504, z: 1565.4535}
+      m_Extent: {x: 5.4155273, y: 0.2195015, z: 3.109497}
+    recordIndices: 230000002400000025000000
+  - bounds:
+      m_Center: {x: 3418.0935, y: 92.0285, z: 1454.619}
+      m_Extent: {x: 1.4584961, y: 0.18649673, z: 3.0159912}
+    recordIndices: 2600000027000000
+  - bounds:
+      m_Center: {x: 3705.9824, y: 49.049, z: 1644.7771}
+      m_Extent: {x: 4.2264404, y: 0.13399887, z: 3.1160278}
+    recordIndices: 28000000290000002a000000
+  - bounds:
+      m_Center: {x: 3802.0781, y: 68.808, z: 1289.3774}
+      m_Extent: {x: 4.3189697, y: 0.41999817, z: 3.0334473}
+    recordIndices: 2b0000002c0000002d000000
+  - bounds:
+      m_Center: {x: 3388.33, y: 64.389, z: 1132.447}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 2e000000
+  - bounds:
+      m_Center: {x: 3393.228, y: 64.524, z: 1137.019}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 2f000000
+  - bounds:
+      m_Center: {x: 2023.35, y: 68.112, z: 520}
+      m_Extent: {x: 3.3499756, y: 0.10900116, z: 0}
+    recordIndices: 3000000031000000
+  - bounds:
+      m_Center: {x: 2817.405, y: 41.515, z: 994.499}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 32000000
+  - bounds:
+      m_Center: {x: 1066.7014, y: 19.389, z: 954.416}
+      m_Extent: {x: 3.298523, y: 0.065999985, z: 0.5840149}
+    recordIndices: 3300000035000000
+  - bounds:
+      m_Center: {x: 1074.076, y: 19.349, z: 960.318}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 34000000
+  - bounds:
+      m_Center: {x: 2493.238, y: 58.167, z: 2226.1025}
+      m_Extent: {x: 1.5429688, y: 0.25099945, z: 2.9735107}
+    recordIndices: 3600000037000000
+  - bounds:
+      m_Center: {x: 2555.7354, y: 49.9785, z: 2490.581}
+      m_Extent: {x: 3.3475342, y: 0.036499023, z: 0.13598633}
+    recordIndices: 3800000039000000
+  - bounds:
+      m_Center: {x: 2565.722, y: 50.435, z: 2491.343}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 3a000000
+  - bounds:
+      m_Center: {x: 2313.217, y: 90.9175, z: 2772.8906}
+      m_Extent: {x: 5.458008, y: 0.21649933, z: 3.8414307}
+    recordIndices: 3b0000003c0000003d000000
+  - bounds:
+      m_Center: {x: 2080.8801, y: 55.789, z: 2982.263}
+      m_Extent: {x: 5.8200684, y: 0.6420002, z: 2.2629395}
+    recordIndices: 3e0000003f00000040000000
+  - bounds:
+      m_Center: {x: 2697.8271, y: 83.764496, z: 2865.0234}
+      m_Extent: {x: 2.8270264, y: 0.019496918, z: 1.7974854}
+    recordIndices: 4100000042000000
+  - bounds:
+      m_Center: {x: 2864.282, y: 71.5, z: 2970.3892}
+      m_Extent: {x: 4.194092, y: 0.18299866, z: 3.1391602}
+    recordIndices: 430000004400000045000000
+  - bounds:
+      m_Center: {x: 3082.737, y: 175.084, z: 3049.789}
+      m_Extent: {x: 0, y: 0, z: 0}
+    recordIndices: 46000000
+  - bounds:
+      m_Center: {x: 2974.709, y: 166.308, z: 3268.378}
+      m_Extent: {x: 3.13208, y: 0.15800476, z: 3.2089844}
+    recordIndices: 470000004800000049000000
+  - bounds:
+      m_Center: {x: 3223.2148, y: 195.61499, z: 3296.1675}
+      m_Extent: {x: 3.7210693, y: 0.4169922, z: 3.3865967}
+    recordIndices: 4a0000004b0000004c000000

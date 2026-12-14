@@ -38,7 +38,7 @@ Unity 프리팹을 재임포트하고 63메시·151,152삼각형, 재질 6종의
 
 ## 전용 리그와 전투 동작 제작
 
-[편집용 리그와 액션](../../Tools/CreatureArt/Sandworm/Sandworm_Rigged.blend)에서 행동 8종과 예고·돌파·회복·잠수를 114프레임으로 이은 전투 클립 `Breach_Cycle`을 제작했다. 기존 모델 GUID와 외형 프리팹, 재질 6종을 유지했다. Blender에서 잠복 시작·종료 시 메시 전체가 지면보다 0.779m 낮았고 돌파 F35의 머리 각도는 29.78°였다. [돌파 정점](evidence/sandworm/rig-side-038.jpg) · [목 노출](evidence/sandworm/rig-side-045.jpg)
+[편집용 리그와 액션](../../Tools/CreatureArt/Sandworm/Sandworm_Rigged.blend)에서 행동 8종과 예고·돌파·회복·잠수를 114프레임으로 이은 전투 클립 `Breach_Cycle`을 제작했다. 기존 모델 GUID와 외형 프리팹, 재질 6종을 유지했다. Blender에서 잠복 시작·종료 시 메시 전체가 지면보다 0.779m 낮았고 돌파 F35의 머리 각도는 29.78°였다. 돌파 정점 · 목 노출
 
 Unity 격리 미리보기에서 F35의 바깥 치열 중심은 외형 프리팹 기준 전방 5.26m, 높이 0.49m였다. F45의 목 시작점은 전방 3.08m, 높이 0.32m였다. 이 위치를 기준으로 전투 프리팹의 외형 오프셋과 예고 위치를 정했다.
 
@@ -50,7 +50,7 @@ Unity 격리 미리보기에서 F35의 바깥 치열 중심은 외형 프리팹 
 
 Unity EditMode에서 샌드웜 피격·지형·사망·강경직 15건, 기존 몬스터 Ability 통합 8건이 통과했다. 선택 GAS 검사에서 오류는 없었고 돌파 Ability의 표시 아이콘 경고와 현지화 키 안내가 남았다. [Test Runner 결과](evidence/sandworm/unity-editmode.json)
 
-[30fps 동작 영상](evidence/sandworm/unity-breach-preview.mp4)과 [주요 자세 6컷](evidence/sandworm/unity-breach-sequence.jpg)은 Unity에서 임포트된 Generic 클립을 재생하고 각 프레임의 변형 메시를 샘플링한 편집용 미리보기다. 영상의 지면은 평지이며 융기 이동은 미리보기용이다.
+30fps 동작 영상과 주요 자세 6컷은 Unity에서 임포트된 Generic 클립을 재생하고 각 프레임의 변형 메시를 샘플링한 편집용 미리보기다. 영상의 지면은 평지이며 융기 이동은 미리보기용이다.
 
 ### 실제 전투 확인
 
@@ -62,18 +62,18 @@ RiverBasin4km 격리 새 게임에서 `spawnActor(Sandworm, 1, 5)`로 라온 전
 
 ## 사구의 돌파 예고
 
-30fps 기준 F0에 모래가 부풀고 F6부터 입이 올라온다. F27까지 목·몸통·등판은 지면 아래에 두고 세 겹 치열을 벌렸다 조인다. 돌파 타격은 F35부터 열린다. 출현 지점의 지면 법선에 맞춘 모래 둔덕은 사막 지형과 같은 모래 텍스처를 사용한다. 돌파 때 튄 모래 알갱이는 중력으로 떨어지고 잠복하면서 둔덕은 가라앉는다. [30fps 모션 영상](evidence/sandworm/sand-mouth-and-grains.mp4) · [연속 자세](evidence/sandworm/sand-mouth-and-grains.jpg)
+30fps 기준 F0에 모래가 부풀고 F6부터 입이 올라온다. F27까지 목·몸통·등판은 지면 아래에 두고 세 겹 치열을 벌렸다 조인다. 돌파 타격은 F35부터 열린다. 출현 지점의 지면 법선에 맞춘 모래 둔덕은 사막 지형과 같은 모래 텍스처를 사용한다. 돌파 때 튄 모래 알갱이는 중력으로 떨어지고 잠복하면서 둔덕은 가라앉는다. 30fps 모션 영상 · 연속 자세
 
-RiverBasin4km 격리 플레이에서 라온을 사구로 이동시킨 뒤 샌드웜을 소환했다. 지형의 고운 모래 가중치는 0.937이었다. 실제 카메라에서 0.410초에 입만 노출됐고, 1.185초에 돌파 자세로 이어졌다. [예고](evidence/sandworm/desert-sand-tell.jpg) · [돌파](evidence/sandworm/desert-sand-strike.jpg) · [재생 기록](evidence/sandworm/desert-sand-runtime.txt)
+RiverBasin4km 격리 플레이에서 라온을 사구로 이동시킨 뒤 샌드웜을 소환했다. 지형의 고운 모래 가중치는 0.937이었다. 실제 카메라에서 0.410초에 입만 노출됐고, 1.185초에 돌파 자세로 이어졌다. 예고 · 돌파 · [재생 기록](evidence/sandworm/desert-sand-runtime.txt)
 
 노출·모래 이벤트와 몬스터 AbilitySet 연동 EditMode 검사 26건을 통과했다. 회피 입력 시점의 체감과 미술 품질은 사용자 테스트 대기다. [검사 결과](evidence/sandworm/sand-mouth-editmode.json)
 ## 상단에서 보이는 구강 깊이
 
 입술을 세 곳에서 서로 다른 높이로 들어 올리고, 바깥 송곳니가 먼저 솟은 뒤 중앙으로 굽도록 치관을 다시 조형했다. 구강의 깊이에 따라 다른 압축률을 적용해 바깥 치열과 안쪽 치열 사이로 벽이 보인다. 인두 재질은 구강 벽의 UV 깊이를 따라 중앙으로 갈수록 어두워진다. 예고 중 머리 갑판과 등판은 지면 아래에 있다.
 
-Unity Editor에서 전투 프리팹의 돌파 클립을 13프레임에 샘플링해 같은 자세를 두 각도에서 촬영했다. FBX 클립 9개와 인두 재질의 깊이 맵 연결도 확인했다. [Unity 사선·탑뷰](evidence/sandworm/unity-raised-fangs.jpg) · [Blender 사선](evidence/sandworm/raised-fangs-oblique-013.jpg) · [Blender 탑뷰](evidence/sandworm/raised-fangs-top-013.jpg)
+Unity Editor에서 전투 프리팹의 돌파 클립을 13프레임에 샘플링해 같은 자세를 두 각도에서 촬영했다. FBX 클립 9개와 인두 재질의 깊이 맵 연결도 확인했다. Unity 사선·탑뷰 · Blender 사선 · Blender 탑뷰
 
-RiverBasin4km 격리 플레이에서 같은 사구로 이동해 샌드웜을 소환했다. 플레이어 어깨 너머로 치관이 서로 다른 높이에서 겹치는 예고 자세를 확인했다. [수정 후 전투 화면](evidence/sandworm/desert-raised-fangs.jpg) · [수정 전](evidence/sandworm/desert-sand-tell.jpg)
+RiverBasin4km 격리 플레이에서 같은 사구로 이동해 샌드웜을 소환했다. 플레이어 어깨 너머로 치관이 서로 다른 높이에서 겹치는 예고 자세를 확인했다. 수정 후 전투 화면 · 수정 전
 
 ## RiverBasin4km 사막 배치
 

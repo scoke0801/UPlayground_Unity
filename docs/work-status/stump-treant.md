@@ -14,7 +14,7 @@
 ## 2026-12-05 Blender 외형 제작
 
 - Astra 아티스트가 Blender MCP의 격리 장면에서 그루터기, 뿌리 팔과 발, 눈, 이끼, 붉은 잎을 모델링했다. 내장 ImageGen에서 만든 껍질과 절단면 알베도 두 장을 적용하고 원본에 패킹했다. [편집용 Blender 원본](../../Tools/CreatureArt/StumpTreant/StumpTreant.blend) · [껍질](../../Tools/CreatureArt/StumpTreant/T_StumpTreant_Bark.png) · [절단면](../../Tools/CreatureArt/StumpTreant/T_StumpTreant_Cut.png) · [텍스처 생성 프롬프트](evidence/stump-treant/imagegen-material-prompts.txt)
-- Blender에서 원본을 다시 열고 FBX를 재임포트했다. 파츠 63개에 UV 누락·비다양체 모서리·퇴화면이 없었다. 최종 FBX는 메시 1개, 재질 7개, 삼각형 19,070개다. 폭 1.181m, 깊이 0.544m, 높이 1.048m로, 폭은 최초 예상 상한보다 약 3cm 넓다. Blender 정면은 -Y이며 발바닥 최저점은 Z=0이다. [전면](evidence/stump-treant/blender-front.png) · [후면](evidence/stump-treant/blender-rear.png) · [메시 검사](evidence/stump-treant/blender-mesh-check.json) · [내보내기 스크립트](../../Tools/CreatureArt/StumpTreant/export_preview.py)
+- Blender에서 원본을 다시 열고 FBX를 재임포트했다. 파츠 63개에 UV 누락·비다양체 모서리·퇴화면이 없었다. 최종 FBX는 메시 1개, 재질 7개, 삼각형 19,070개다. 폭 1.181m, 깊이 0.544m, 높이 1.048m로, 폭은 최초 예상 상한보다 약 3cm 넓다. Blender 정면은 -Y이며 발바닥 최저점은 Z=0이다. 전면 · 후면 · [메시 검사](evidence/stump-treant/blender-mesh-check.json) · [내보내기 스크립트](../../Tools/CreatureArt/StumpTreant/export_preview.py)
 
 ## 2026-12-05 Unity 외형 임포트와 비교
 
@@ -28,14 +28,14 @@
 
 | 클립 | 길이 | 동작 |
 |---|---:|---|
-| [Move](evidence/stump-treant/blender-animation-Move.mp4) | 0.93초 | 뿌리 발을 번갈아 들고 몸통과 팔을 흔든다. |
-| [Hit](evidence/stump-treant/blender-animation-Hit.mp4) | 0.43초 | 짧게 뒤로 튕긴 뒤 중심을 되찾는다. |
-| [Hurt](evidence/stump-treant/blender-animation-Hurt.mp4) | 1.07초 | 옆으로 크게 휘청이고 몸을 숙였다가 일어선다. |
-| [Die](evidence/stump-treant/blender-animation-Die.mp4) | 1.87초 | 옆으로 쓰러져 마지막 자세를 유지한다. |
-| [Attack01](evidence/stump-treant/blender-animation-Attack01.mp4) | 1.10초 | 몸을 비틀었다가 한 팔로 후려친다. 접촉 자세는 0.53초다. |
-| [Attack02](evidence/stump-treant/blender-animation-Attack02.mp4) | 1.53초 | 양팔을 높이 들었다가 내려찍는다. 접촉 자세는 0.83초다. |
-| [Attack03](evidence/stump-treant/blender-animation-Attack03.mp4) | 1.27초 | 몸통을 뒤로 당겼다가 앞으로 들이받는다. 접촉 자세는 0.53초다. |
+| Move | 0.93초 | 뿌리 발을 번갈아 들고 몸통과 팔을 흔든다. |
+| Hit | 0.43초 | 짧게 뒤로 튕긴 뒤 중심을 되찾는다. |
+| Hurt | 1.07초 | 옆으로 크게 휘청이고 몸을 숙였다가 일어선다. |
+| Die | 1.87초 | 옆으로 쓰러져 마지막 자세를 유지한다. |
+| Attack01 | 1.10초 | 몸을 비틀었다가 한 팔로 후려친다. 접촉 자세는 0.53초다. |
+| Attack02 | 1.53초 | 양팔을 높이 들었다가 내려찍는다. 접촉 자세는 0.83초다. |
+| Attack03 | 1.27초 | 몸통을 뒤로 당겼다가 앞으로 들이받는다. 접촉 자세는 0.53초다. |
 
-Unity 격리 프리뷰에 같은 프리팹을 배치해 일곱 클립을 샘플링했다. 위쪽 왼쪽부터 이동·짧은 피격·큰 피격·사망, 아래쪽 왼쪽부터 공격 1·2·3이다. 실제 전투에서의 발동·타격 판정과 TPS 플레이는 미수행이다. [Unity 대표 자세](evidence/stump-treant/unity-animation-poses.png)
+Unity 격리 프리뷰에 같은 프리팹을 배치해 일곱 클립을 샘플링했다. 위쪽 왼쪽부터 이동·짧은 피격·큰 피격·사망, 아래쪽 왼쪽부터 공격 1·2·3이다. 실제 전투에서의 발동·타격 판정과 TPS 플레이는 미수행이다. Unity 대표 자세
 
 최종 FBX를 Blender에 다시 불러온 뒤 모든 프레임의 루트 이동이 0이고 사망 마지막 10프레임 구간의 정점 변위가 0임을 확인했다. Unity 프리팹에서도 본 12개, 재질 슬롯 7개를 확인했다. 모든 프레임에서 스킨 메시를 샘플링한 결과 최저점의 지면 침투량은 0.001mm 미만이었고, 이동 루프 시작·끝 자세의 최대 정점 차이도 0.001mm 미만이었다. [Blender 왕복 검사](evidence/stump-treant/blender-animation-check.json) · [Unity 클립별 검사](evidence/stump-treant/unity-animation-check.tsv)

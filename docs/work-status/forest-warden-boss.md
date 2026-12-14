@@ -46,7 +46,7 @@
 - 폭발 프레임에 채움이 다음 타격 기준으로 읽혀 0으로 깜빡였다 → 지난 판정은 가득 찬 상태로 유지.
 - 원본 엔트의 좌우 발동 거리가 달라 R 공격이 후보에서 자주 빠졌다 → 휘두르기 0.85~2.3m, 밟기 0~1.8m로 통일.
 - 저작 도구가 열린 씬을 수정 상태로 만들었다 → 미리보기 씬 사용.
-- 기존 `EnemyHeavyAttackTelegraph` FX는 훈련장에서 보이지 않았다([근거](forest-warden-boss-evidence/old-telegraph-fx-invisible.png), 구슬은 반경 2.5m 표시). 보스는 전용 장판을 쓴다.
+- 기존 `EnemyHeavyAttackTelegraph` FX는 훈련장에서 보이지 않았다(근거, 구슬은 반경 2.5m 표시). 보스는 전용 장판을 쓴다.
 
 ## 관찰·알려진 문제
 

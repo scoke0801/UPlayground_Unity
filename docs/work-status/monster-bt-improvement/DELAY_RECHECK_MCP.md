@@ -14,7 +14,7 @@
 | D02 타깃 상실 | 원본 BaitFrequentDodge 분기를 직접 구동하려 했으나 Can Activate Skill [Signature]가 시작부터 Failure | 미수행. Wait에 진입하지 않았으므로 중간 취소 검증으로 인정하지 않음 |
 | D04 근접 회귀 | 정상 소환한 Enemy_Random_M_GreatSword_001, 원본 BT, 약 4m에서 15초 | Attack 31/Circle 68/Flank 12/Chase 6/Dash 2 표본. 접근·공격 유지 확인. 좁은 문은 미수행 |
 
-MCP로 찍은 실제 [궁수 화면](mcp/delay-combat.png) · [근접 화면](mcp/delay-melee.png). 플레이어 체력/사망으로 관찰이 끊기지 않도록 기존 `PlayerActor.IsCombatTestInvincible`만 일시 사용했다. 따라서 피격 경직·생존 난이도·맞는 손맛은 평가하지 않았다. 원본 SO·BT 수치·게임 코드는 수정하지 않았다.
+MCP로 찍은 실제 궁수 화면 · 근접 화면. 플레이어 체력/사망으로 관찰이 끊기지 않도록 기존 `PlayerActor.IsCombatTestInvincible`만 일시 사용했다. 따라서 피격 경직·생존 난이도·맞는 손맛은 평가하지 않았다. 원본 SO·BT 수치·게임 코드는 수정하지 않았다.
 
 ## 원본 근거
 

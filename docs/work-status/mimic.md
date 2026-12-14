@@ -13,7 +13,7 @@ River Basin의 구조용 미믹은 접근하면 도움을 청하고, 플레이�
 
 Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`와 `StunnedLoop`는 반복, `SpitOut`은 단발이다. 원본 미믹·릴리의 재질 21개와 GUID가 일치한다. 참고 이미지에 맞춰 릴리의 머리와 손을 입 안으로 접고 허리를 앞턱에 걸쳤다. 첫 프레임에서 좌우 무릎 중심은 바닥 위 9.3cm와 10.4cm, 두 장화 메시의 최저점은 모두 바닥에서 1mm 이내다. [Unity 자세 비교](evidence/mimic/Mimic_Lili_Rescue_Unity.png)
 
-이전 방출·착지 검증 기록. 69프레임부터 미믹이 몸을 움츠렸다가 73프레임에 턱을 튕기고, 75프레임에는 측면에서 두 몸이 분리된다. 릴리의 골반은 시작 높이 0.46m에서 84프레임에 1.66m까지 오른다. 착지 후 멈출 때까지의 수평 변위는 2.82m다. Unity 프리뷰에서 세 클립을 이어 두 각도로 촬영했다. [30fps 영상](evidence/mimic/Mimic_Lili_Rescue_30fps.mp4)
+이전 방출·착지 검증 기록. 69프레임부터 미믹이 몸을 움츠렸다가 73프레임에 턱을 튕기고, 75프레임에는 측면에서 두 몸이 분리된다. 릴리의 골반은 시작 높이 0.46m에서 84프레임에 1.66m까지 오른다. 착지 후 멈출 때까지의 수평 변위는 2.82m다. Unity 프리뷰에서 세 클립을 이어 두 각도로 촬영했다. 30fps 영상
 
 실제 TPS 카메라에서 접근할 때 다리의 실루엣이 보이는지, 뱉기에서 기절 루프로 넘어갈 때 위치가 튀지 않는지는 사용자 테스트 대기다.
 
@@ -21,15 +21,15 @@ Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`�
 
 81·85프레임에서는 골반이 돌아가며 한쪽 무릎이 몸 앞으로 접힌다. 95–108프레임에는 한쪽 장화가 올라간 채 몸이 옆으로 말렸다가 다리가 차례로 내려온다. 평면 기준 첫 접촉은 99프레임 재킷이다. 장화의 최저점은 이때 바닥 위 7.3cm에서 101프레임 18.7cm로 더 올랐다가 108프레임 4mm로 내려온다. 75–151프레임의 릴리 스킨 메시 정점을 매 프레임 검사해 평면 관통이 없음을 확인했다. 수정 전 사선, 수정 후 사선, 수정 후 측면을 같은 프레임에서 비교했다. [공중·착지 수정 전후 6컷](evidence/mimic/Mimic_Lili_Rescue_Unity.png)
 
-방출할 때 펴진 채 고정되던 양손에 손목과 손가락 마디별 움직임을 추가했다. 104프레임에는 바닥을 짚는 왼손이 펴지고 오른손은 굽힌 채 따라온다. 기절 자세에서는 손가락이 느슨하게 굽는다. Unity에서 5프레임 간격으로 샘플링해 양손의 손가락 본 30개 모두 회전함을 확인했다. [손 확대 영상](evidence/mimic/Mimic_Lili_Rescue_Hands_30fps.mp4) · [손 자세 수정 전후](evidence/mimic/Mimic_Lili_Rescue_Hands.png)
+방출할 때 펴진 채 고정되던 양손에 손목과 손가락 마디별 움직임을 추가했다. 104프레임에는 바닥을 짚는 왼손이 펴지고 오른손은 굽힌 채 따라온다. 기절 자세에서는 손가락이 느슨하게 굽는다. Unity에서 5프레임 간격으로 샘플링해 양손의 손가락 본 30개 모두 회전함을 확인했다. 손 확대 영상 · 손 자세 수정 전후
 
 ### River Basin 4km 첫 동료 배치
 
 현재 배치는 [시작의 마을 동굴](river-basin-starter-cave.md)에 있다. 아래 좌표와 화면은 이전 길가 배치 검증 기록이다.
 
-현재 연출은 **엎드린 릴리 발견 → 플레이어가 살핌 → 릴리가 눈을 뜨고 팔로 상체를 일으킴 → 동행 대화 → 첫 동료 안내** 순이다. 기절 루프 끝에서 2초짜리 `Recover`를 시작한다. 몸을 일으킨 뒤에는 마지막 자세를 유지하고, 대화는 릴리의 위치에 둔 배우를 카메라 상대로 사용한다. [기절·회복 두 시점](evidence/mimic/Mimic_Lili_Recover_Unity.png) · [월드의 기절 자세](evidence/mimic/RiverBasin_Lili_Rescue_Prone.png)
+현재 연출은 **엎드린 릴리 발견 → 플레이어가 살핌 → 릴리가 눈을 뜨고 팔로 상체를 일으킴 → 동행 대화 → 첫 동료 안내** 순이다. 기절 루프 끝에서 2초짜리 `Recover`를 시작한다. 몸을 일으킨 뒤에는 마지막 자세를 유지하고, 대화는 릴리의 위치에 둔 배우를 카메라 상대로 사용한다. 기절·회복 두 시점 · 월드의 기절 자세
 
-이번 수정본의 프리팹 연결 EditMode 검사는 1/1 통과했다(작업 ID `77a3c49a927d47fe89924bbe70a561c5`). 격리된 라온 새 게임에서 두 번째 상호작용으로 회복과 대화를 시작했다. 대화를 취소하고 미영입인 것을 확인한 뒤 다시 말을 걸었다. 네 줄을 끝까지 진행하니 로스터가 라온·릴리가 되고 첫 동료 안내가 한 번 표시됐다. 전투 승리는 테스트용 처치 명령으로 진행했다. 두 번째 격리 세션에서는 이 대화 네 줄의 시선 높이를 0.75m 낮춘 측면 투샷으로 확인했다. 첫 줄과 셋째 줄에서 이름판 위로 릴리 얼굴과 상체, 라온이 함께 보인다. [첫 대사](evidence/mimic/RiverBasin_Lili_Rescue_Dialogue.png) · [동행 요청](evidence/mimic/RiverBasin_Lili_Rescue_Dialogue_Join.png) · [합류 화면](evidence/mimic/RiverBasin_Lili_Rescue_Joined.png)
+이번 수정본의 프리팹 연결 EditMode 검사는 1/1 통과했다(작업 ID `77a3c49a927d47fe89924bbe70a561c5`). 격리된 라온 새 게임에서 두 번째 상호작용으로 회복과 대화를 시작했다. 대화를 취소하고 미영입인 것을 확인한 뒤 다시 말을 걸었다. 네 줄을 끝까지 진행하니 로스터가 라온·릴리가 되고 첫 동료 안내가 한 번 표시됐다. 전투 승리는 테스트용 처치 명령으로 진행했다. 두 번째 격리 세션에서는 이 대화 네 줄의 시선 높이를 0.75m 낮춘 측면 투샷으로 확인했다. 첫 줄과 셋째 줄에서 이름판 위로 릴리 얼굴과 상체, 라온이 함께 보인다. 첫 대사 · 동행 요청 · 합류 화면
 
 시작 마을의 북서쪽 큰길에서 첫 굽이를 지난 왼쪽 노견에 배치했다. 위치는 (2231, 38.51212, 1080), 회전은 Y축 45°다. 도로 중심에서 7.6m, 가장 가까운 첫 의뢰 몬스터에서 36.4m 떨어져 있다. 배치 중심의 지형 경사는 0.78°다. 실제 RiverBasin4km 씬의 RuntimePlacementLoader가 읽는 배치 SO에 프리팹 1개를 등록했다. [월드 배치 데이터](../../Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_OpeningEncounter.asset) · [구조 프리팹](../../Assets/03.Prefabs/Story/Story_RiverBasin_LiliMimicRescue.prefab)
 
@@ -44,9 +44,9 @@ Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`�
 
 - Astra 아티스트가 Blender MCP 5.2.2로 메시·스킨·7개 클립을 제작했다. 검은 철띠와 판자, 이빨은 메시로 만들고 표면에는 ImageGen 아틀라스를 적용했다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Final.blend) · [텍스처 원본](../../Tools/ArtSource/Mimic/Mimic_Atlas.png)
 - FBX 재임포트에서 35,364삼각형, 본 10개, 30fps 클립 7개를 확인했다. 혀끝은 18프레임에 몸통 중심에서 전방 2.378m, 바닥에서 0.576m에 닿는다. 몸통박치기는 25프레임까지 1.50m 전진한다. [Blender 실측](evidence/mimic/Blender_FBX_QA.json)
-- 자세 확인 [위장](evidence/mimic/Disguise.png) · [공개](evidence/mimic/Reveal.png) · [도약](evidence/mimic/Hop.png) · [혀 채찍](evidence/mimic/TongueLash.png) · [깨물기](evidence/mimic/Bite.png) · [몸통박치기](evidence/mimic/BodySlam.png)
+- 자세 확인 위장 · 공개 · 도약 · 혀 채찍 · 깨물기 · 몸통박치기
 - Unity Generic 모델에서 7개 클립과 아바타, URP 재질 7개를 로드했다. 위장, 전투 대기, 도약을 루프로 지정했다. 아바타 루트는 `MimicRoot`다. 수동 PlayableGraph를 30fps로 평가해 몸통박치기 20프레임 0.99m, 25프레임과 마지막 프레임 1.50m의 +Z 이동 및 피치·수직 이동 0을 확인했다. [Unity FBX](../../Assets/08.Models/Characters/Mimic/Mimic.fbx)
-- 적용 화면은 Unity 격리 프리뷰에서 클립을 샘플링하고 스킨을 베이크해 촬영했다. [위장](evidence/mimic/Unity_Disguise.png) · [공개](evidence/mimic/Unity_Reveal.png) · [혀 채찍](evidence/mimic/Unity_TongueLash.png)
+- 적용 화면은 Unity 격리 프리뷰에서 클립을 샘플링하고 스킨을 베이크해 촬영했다. 위장 · 공개 · 혀 채찍
 
 ## Unity 전투 연결
 

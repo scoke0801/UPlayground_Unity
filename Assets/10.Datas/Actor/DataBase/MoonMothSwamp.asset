@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: MoonMothSwamp
+  m_EditorClassIdentifier: 
+  actorId: MoonMothSwamp
+  displayName: "\uB2AA\uC9C0 \uC6D4\uC2DD\uB098\uBC29"
+  description: "\uB2AA\uC758 \uC548\uAC1C \uC18D\uC5D0 \uB0A0\uAC1C\uB97C \uC228\uAE30\uACE0
+    \uBA39\uC787\uAC10\uC744 \uAE30\uB2E4\uB9B0\uB2E4."
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 7035218553347614927, guid: a62e96542f0097f479c0647586383d57, type: 3}
+  attributeProfile: {fileID: 11400000, guid: 89f32971d4d77f4439dba85df58d66db, type: 2}
+  poiseData: {fileID: 11400000, guid: 9953abf5cac79b541a1d116e1d7b8ead, type: 2}
+  monsterProfile: {fileID: 11400000, guid: dfaad818d9103674a8515952ef77a2dd, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 98c902c4166a975498abd346812fc357, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 93118bbebf215bb4ebad76097fb065a0, type: 2}
+  grade: 3
+  level: 1
+  combatElement: 3
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 4ad768071f57c1e4ea3e6a74a05dd177, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: be9891787abd71b4aa545642b3efea41, type: 2}
+  behaviorData: {fileID: 11400000, guid: a4061e36b0c6c5141a1450eb6aa6ee8c, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 11400000, guid: 261bef256a515bc4ca16e6dcecbfb348, type: 2}
+  recruitableAs: 0
+  expReward: 11
+  goldReward: 0

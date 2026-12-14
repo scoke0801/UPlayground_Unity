@@ -1,0 +1,212 @@
+{
+  "schemaVersion": 1,
+  "id": "Boss_DarkKnight",
+  "displayName": "흑기사",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "Assets/10.Datas/Actor/Boss/DarkKnight/BehaviorData_BossDarkKnight.asset",
+  "blackboard": {
+    "tickInterval": 0.05,
+    "enablePatrol": false,
+    "optimalCombatDistance": 2,
+    "minCombatDistance": 0,
+    "personalSpaceDistance": 0.8,
+    "preferredRange": 2,
+    "aggression": 0.85,
+    "reactionChance": 0,
+    "counterChance": 0,
+    "guardChance": 0,
+    "dodgeChance": 0,
+    "retreatChance": 0,
+    "maxComboPressureCount": 2
+  },
+  "groups": [
+    {
+      "name": "00 Survival",
+      "priority": 1000,
+      "rules": [
+        {
+          "name": "BlockedStateKeep",
+          "priority": 1000,
+          "when": [
+            {
+              "condition": "IsBlockedEnemyState"
+            }
+          ],
+          "do": [
+            {
+              "action": "KeepCurrentState"
+            }
+          ]
+        },
+        {
+          "name": "NoTargetIdle",
+          "priority": 990,
+          "when": [
+            {
+              "condition": "HasTarget",
+              "invert": true
+            }
+          ],
+          "do": [
+            {
+              "action": "PatrolOrIdle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "10 Sword",
+      "priority": 950,
+      "when": [
+        {
+          "condition": "HasTarget"
+        },
+        {
+          "condition": "ActionDelayElapsed"
+        },
+        {
+          "condition": "HasLineOfSight"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Slam",
+          "priority": 950,
+          "when": [
+            {
+              "condition": "IsEnemyPhase",
+              "value": "Judgment"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "2.65"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Signature"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Skill",
+              "abilityRole": "Signature"
+            }
+          ]
+        },
+        {
+          "name": "PunishCommitment",
+          "priority": 940,
+          "when": [
+            {
+              "condition": "IsPlayerAttacking"
+            },
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "2.35"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            }
+          ]
+        },
+        {
+          "name": "Sweep",
+          "priority": 930,
+          "when": [
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "2.6"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Basic",
+              "abilityRole": "Opener"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Basic",
+              "abilityRole": "Opener"
+            }
+          ]
+        },
+        {
+          "name": "Uppercut",
+          "priority": 920,
+          "when": [
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "2.35"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Attack",
+              "attackCategory": "Heavy",
+              "abilityRole": "Punish"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "20 Pursuit",
+      "priority": 900,
+      "when": [
+        {
+          "condition": "HasTarget"
+        }
+      ],
+      "rules": [
+        {
+          "name": "Approach",
+          "priority": 880,
+          "when": [
+            {
+              "condition": "DistanceGreater",
+              "value": "2"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Chase"
+            }
+          ]
+        },
+        {
+          "name": "Hold",
+          "priority": 870,
+          "do": [
+            {
+              "action": "KeepCurrentState"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": []
+}

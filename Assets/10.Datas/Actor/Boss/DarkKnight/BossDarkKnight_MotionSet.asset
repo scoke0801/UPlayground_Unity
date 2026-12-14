@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: BossDarkKnight_MotionSet
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: DarkKnight.Sweep
+      Value: {fileID: 11400000, guid: c6f6cea031ed4572b4b10f7d6abe6311, type: 2}
+    - Key:
+        value: DarkKnight.Uppercut
+      Value: {fileID: 11400000, guid: 77d43bc023174f68be1ccb2807cb8087, type: 2}
+    - Key:
+        value: DarkKnight.Slam
+      Value: {fileID: 11400000, guid: 0c609d82458d44d0842edad84129d3a1, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 4bc234cb4556452ab865609f277841e4, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: d125255fac994ddf9e697aa1b4ba73f0, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 06aca9f2f1a84e73a3bb75c33fa5d269, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B
+      Value: {fileID: 11400000, guid: d09fa2dd67c0462ca4957ab3eedc6220, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.F.L90
+      Value: {fileID: 11400000, guid: 4d557873b1cf40369dc8573678d6ba4f, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.F.R90
+      Value: {fileID: 11400000, guid: 3f7f9f4857684d11b6a7505fed4e14e7, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 06aca9f2f1a84e73a3bb75c33fa5d269, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 35b8f6964c5d43768cb15af88e984b17, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.B
+      Value: {fileID: 11400000, guid: 1820924862f041a48b7c4ea16d845a0d, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.L
+      Value: {fileID: 11400000, guid: 2f5c2eb6ea384efbb93244a48d60899d, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.R
+      Value: {fileID: 11400000, guid: fc5b9c737b644178ae37c471f0401f8c, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 2fdc00e535774d09a376e376a3ec5a50, type: 2}

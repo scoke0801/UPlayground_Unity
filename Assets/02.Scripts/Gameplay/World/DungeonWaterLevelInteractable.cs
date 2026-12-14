@@ -95,6 +95,7 @@ namespace UPlayGround.Gameplay.World
 
         [SerializeField] private string _alignedFlag;
         [SerializeField] private bool _autoFlow;
+        [SerializeField] private bool _showRouteClue;
         [SerializeField] private string _requiredFlag;
         [SerializeField] private string _lockedHint;
         [SerializeField] private string _clearedFlag;
@@ -123,6 +124,10 @@ namespace UPlayGround.Gameplay.World
         private Quaternion _raisedRotation;
         private Quaternion _wheelRotation;
         private StopBar[] _stops;
+        private DungeonClueLine _gaugeClue;
+        private DungeonClueLine _bridgeClue;
+        private DungeonClueLine _routeClue;
+        private DungeonClueLine[] _branchClues;
 
         private void Awake()
         {
@@ -152,6 +157,15 @@ namespace UPlayGround.Gameplay.World
                 _lowColumnScale = _waterColumn.localScale;
             _loweredRotation = _hinge.localRotation;
             _raisedRotation = _loweredRotation * Quaternion.Euler(_raisedAngles);
+            if (_showRouteClue && _feedback != null && _feedback.clueMaterial != null)
+            {
+                _gaugeClue = new DungeonClueLine(_float.parent, "TargetMark", _feedback);
+                _bridgeClue = new DungeonClueLine(_float.parent, "BridgeMark", _feedback);
+                _routeClue = new DungeonClueLine(_float.parent, "WaterRoute", _feedback);
+                _branchClues = new DungeonClueLine[_sideBridges.Length];
+                for (int i = 0; i < _branchClues.Length; i++)
+                    _branchClues[i] = new DungeonClueLine(_float.parent, "BranchMark", _feedback);
+            }
             SetLevel(_initialLevel);
         }
 
@@ -187,6 +201,7 @@ namespace UPlayGround.Gameplay.World
             StopAllCoroutines();
             if (_motion != null) SetLevel(_level);
             _motion = null;
+            HideClues();
             if (_flags == null) return;
 
             _flags.OnFlagsReloaded -= Restore;
@@ -200,7 +215,8 @@ namespace UPlayGround.Gameplay.World
 
         private void OnFlagChanged(string key, bool value)
         {
-            if (key == _alignedFlag || key == _clearedFlag || key == _bypassFlag || (key == _requiredFlag && !value))
+            if (key == _alignedFlag || key == _clearedFlag || key == _bypassFlag
+                || (_showRouteClue && key == _requiredFlag) || (key == _requiredFlag && !value))
                 Restore();
         }
 
@@ -297,6 +313,46 @@ namespace UPlayGround.Gameplay.World
             MoveStops(_deck, _stops, _level == _alignedLevel, next == _alignedLevel, progress);
             foreach (var bridge in _sideBridges)
                 bridge.Move(bridge.IsOpen(_level, _alignedLevel), bridge.IsOpen(next, _alignedLevel), progress, swing);
+            DrawClues(progress, level);
+        }
+
+        private void DrawClues(float progress, float level)
+        {
+            if (_gaugeClue == null) return;
+            bool ready = !_autoFlow || (_flags != null && HasFlag(_requiredFlag));
+            if (!ready && level != _alignedLevel)
+            {
+                HideClues();
+                return;
+            }
+
+            Vector3 towardWheel = Vector3.ProjectOnPlane(transform.position - _float.position, Vector3.up).normalized;
+            if (towardWheel == Vector3.zero) towardWheel = transform.forward;
+            Vector3 right = Vector3.Cross(Vector3.up, towardWheel).normalized;
+            Vector3 goalOffset = Vector3.up * (_rise * _alignedLevel / HighestLevel);
+            Vector3 gauge = _float.parent.TransformPoint(_lowFloatPosition + goalOffset)
+                + towardWheel * _feedback.basinClueRadius;
+            Vector3 bridgeMark = _hinge.position + Vector3.up * .65f;
+            Color gold = _feedback.brassClue;
+            _gaugeClue.Polygon(gauge, right, Vector3.up, .22f, 4, gold, startAngle: Mathf.PI / 4f);
+            _bridgeClue.Polygon(bridgeMark, right, Vector3.up, .33f, 4, gold, startAngle: Mathf.PI / 4f);
+            for (int i = 0; i < _branchClues.Length; i++)
+                _branchClues[i].Polygon(_sideBridges[i].hinge.position + Vector3.up * .65f, right,
+                    Vector3.up, .33f, i == 0 ? 3 : 6, gold * .38f);
+
+            if (progress > SwingStart)
+                _routeClue.Segment(gauge, Vector3.Lerp(gauge, bridgeMark, Phase(progress, SwingStart, SwingEnd)), gold);
+            else
+                _routeClue.Hide();
+        }
+
+        private void HideClues()
+        {
+            if (_gaugeClue == null) return;
+            _gaugeClue.Hide();
+            _bridgeClue.Hide();
+            _routeClue.Hide();
+            foreach (var mark in _branchClues) mark.Hide();
         }
 
         private float MainBridgeFraction(int level)

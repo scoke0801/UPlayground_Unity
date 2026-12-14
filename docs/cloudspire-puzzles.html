@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원형 미궁탑 퍼즐 안내</title>
+<style>
+:root{color-scheme:light;--paper:#f5f2e9;--card:#fffdf7;--ink:#222d32;--muted:#4b5b60;--line:#d7d4c6;--green:#196258}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(100% - 2rem,68rem);margin-inline:auto}
+header{background:#172d33;color:#fffdf7;border-bottom:5px solid #b99553;padding:clamp(2rem,7vw,5rem) 0}
+header p{color:#e1e9e7;max-width:42rem;margin:.6rem 0 0}
+.place{color:#efce89;font-weight:700;margin:0}
+h1,h2,h3{line-height:1.22;margin:0}
+h1{font-size:clamp(2.1rem,7vw,4rem);margin-top:.25rem}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:1.38rem}
+a{color:var(--green);text-underline-offset:.2em}
+nav{border-bottom:1px solid var(--line);padding:1rem 0}
+nav .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
+nav a,summary{font-weight:700}
+section{margin:2.5rem 0}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.45rem 1rem;margin:1rem 0 1.4rem;padding-left:1.4rem}
+.rating{display:inline-block;margin-inline-start:.35rem;font-size:.88rem;font-weight:500;color:var(--muted)}
+.grid{display:grid;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+article{border:1px solid var(--line);border-top:3px solid #5a8a80;background:var(--card);padding:clamp(1rem,3vw,1.5rem);border-radius:.35rem}
+.floor{font-weight:700;color:var(--green);margin:0 0 .3rem}
+article p{margin:.65rem 0}
+details{border-top:1px solid var(--line);margin-top:1rem;padding-top:.75rem}
+summary{cursor:pointer;color:var(--green)}
+.route{background:#e8f1ec;padding:.5rem .75rem;border-left:3px solid #5a8a80}
+dt{font-weight:700;margin-top:.65rem}
+dd{margin:0;color:var(--muted)}
+figure{margin:1rem 0 0}
+img{display:block;width:100%;height:auto;border-radius:.25rem}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:.35rem}
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:.65rem .75rem}
+thead th{background:#e0ebe5}
+tbody th{font-weight:650}
+footer{border-top:1px solid var(--line);padding:1.4rem 0 2.5rem;color:var(--muted)}
+:focus-visible{outline:3px solid #9b622d;outline-offset:3px}
+@media(max-width:44rem){.grid{grid-template-columns:1fr}th,td{padding:.45rem}}
+@media print{body,header{background:white;color:black}header p,.place{color:black}header{padding:0 0 1rem}.grid{display:block}article{margin-bottom:.7rem;break-inside:avoid}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="place">리버 베이슨 · 구름첨탑</p>
+<h1>원형 미궁탑 퍼즐 안내</h1>
+<p>정문부터 61층까지 만나는 퍼즐 10곳의 작동 원리를 설명합니다. 각 퍼즐의 풀이와 함께, 단서를 보고 유추할 수 있는지와 어떤 재미를 기대할 수 있는지 평가했습니다.</p>
+</div></header>
+<nav aria-label="문서 목차"><div class="wrap">
+<a href="#evaluation">평가 기준</a><a href="#improvements">개선안 6곳</a><a href="#puzzles">퍼즐 10곳</a><a href="#water">수조와 다리</a><a href="#seals">천구의와 관문</a><a href="#sources">확인 근거</a>
+</div></nav>
+<main class="wrap">
+<section id="evaluation">
+<h2>평가 기준</h2>
+<p>처음 등반하는 플레이어가 게임 안의 안내와 장치 반응만으로 풀어 본다고 가정했습니다. 판정은 저장 씬, 입장 안내, 기존 구간 검증을 바탕으로 한 설계 평가입니다. 첫 플레이에서 실제로 이해했는지와 재미를 느꼈는지는 사용자 테스트 대기입니다.</p>
+<dl>
+<dt>유추 가능성</dt>
+<dd><strong>높음</strong>은 단서와 반응으로 목표 및 다음 행동을 연결하기 쉬운 경우, <strong>보통</strong>은 단서를 찾아 이어 붙이거나 한 번 실험해야 하는 경우, <strong>낮음</strong>은 게임 안의 정보만으로 성공 조건을 설명하기 어려운 경우입니다.</dd>
+<dt>예상 재미</dt>
+<dd><strong>높음</strong>은 추리·조작·전술 선택을 시도하고 그 결과로 다음 행동을 바꿀 여지가 큰 경우, <strong>보통</strong>은 짧은 발견이나 성공 연출이 중심인 경우, <strong>낮음</strong>은 반복 입력이나 대기가 경험의 대부분을 차지하는 경우입니다.</dd>
+</dl>
+<h3>먼저 확인할 구간</h3>
+<ul>
+<li><a href="#gate">정문</a>과 <a href="#square">16층</a>은 각각 ‘어느 눈금인가’와 ‘어떤 행동으로 물을 올리는가’가 첫 시도에서 읽히는지 봅니다.</li>
+<li><a href="#balance">돌저울</a>과 <a href="#lamps">서로 얽힌 등불</a>은 행동 결과를 미리 생각하고 바로 확인할 수 있어 추리 재미가 가장 뚜렷합니다.</li>
+<li><a href="#race">19층</a>과 <a href="#hold">33층</a>은 제한 시간과 전투 선택으로 등반의 속도를 바꿉니다. <a href="#sight">61층</a>은 조준이 들어왔다는 반응을 알아차리는지가 체감에 영향을 줍니다.</li>
+</ul>
+<h3>첫 플레이 관찰 방법</h3>
+<p>공략을 읽기 전에 시작합니다. 각 퍼즐에서 <strong>처음 본 단서와 예상한 행동</strong>, <strong>첫 성공까지 걸린 시간과 오답 횟수</strong>, <strong>재미있거나 답답했던 순간과 이유</strong>를 기록합니다. 우연히 풀린 경우에는 성공 후 어떤 조건이 문을 열었는지 플레이어에게 설명해 달라고 합니다.</p>
+</section>
+<section id="improvements">
+<h2>개선안 · 재미 보통 6곳</h2>
+<p>현재 평가에서 재미가 ‘보통’인 여섯 곳이 대상입니다. 유추 가능성이 ‘낮음’인 곳은 0곳이며, ‘보통’인 정문과 16층을 먼저 확인합니다. 현재 Unity 저장 파일에 반영한 변경과 첫 플레이에서 확인할 항목입니다. 이번 변경의 화면·음향과 재미는 사용자 테스트 대기입니다.</p>
+<div class="grid">
+<article id="improve-gate">
+<h3>정문 · 수조와 첫 도개교</h3>
+<dl>
+<dt>걸리는 지점</dt><dd>부표를 움직여 다리를 내린다는 건 보이지만, 왜 가운데 눈금에서 멈춰야 하는지 알기 어렵다.</dd>
+<dt>반영한 변경</dt><dd>수조의 가운데 눈금과 다리 경첩 근처에 같은 황동색 네모 표시를 붙였다. 밸브를 돌리면 부표와 다리가 움직이는 동안 두 표시 사이를 빛이 잇는다.</dd>
+<dt>적용 후 확인</dt><dd>밸브를 돌리기 전에 어디까지 올려야 하는지와 그 근거를 말할 수 있는지 확인한다. 다리가 열린 뒤에는 부표와 걸쇠의 관계를 설명하는지 본다.</dd>
+</dl>
+<p><a href="#gate">현재 풀이와 평가</a></p>
+</article>
+<article id="improve-cross">
+<h3>기단 1번 계단 · 물길의 징검돌</h3>
+<dl>
+<dt>걸리는 지점</dt><dd>빛나는 돌을 따라가는 행동은 명확하다. 세 번 같은 판단이 이어져 돌 사이를 건너는 감각이 약하다.</dd>
+<dt>반영한 변경</dt><dd>정답 돌을 밟으면 석문이 열리고 바닥 가까이 금빛이 다음 정답 돌까지 뻗는다. 지나온 빛은 밝기를 낮춰 다음 돌을 향하는 빛과 구별한다.</dd>
+<dt>적용 후 확인</dt><dd>멈춰서 카메라를 다시 돌리지 않아도 다음 돌을 찾는지 확인한다. 오답 시 현재 줄의 반대편으로 바로 옮길 수 있는지도 본다.</dd>
+</dl>
+<p><a href="#cross">현재 풀이와 평가</a></p>
+</article>
+<article id="improve-echo">
+<h3>7층 · 돌의 메아리</h3>
+<dl>
+<dt>걸리는 지점</dt><dd>점등 순서를 기억하는 재미가 있지만 반대편 돌로 이동하다 가운데 판정을 밟으면 기억과 이동 중 무엇을 틀렸는지 흐려진다.</dd>
+<dt>반영한 변경</dt><dd>세 돌에 서로 다른 문양과 음을 연결했다. 시범과 정답 입력에서 같은 문양과 음을 사용하며, 각 돌의 반응 범위를 바닥 테두리로 표시한다.</dd>
+<dt>적용 후 확인</dt><dd>세 돌을 한 시야에서 구별해 순서를 설명할 수 있는지 본다. 순서를 맞게 말한 사람이 이동 중 원치 않는 발판을 밟는지도 기록한다.</dd>
+</dl>
+<p><a href="#echo">현재 풀이와 평가</a></p>
+</article>
+<article id="improve-square">
+<h3>16층 · 네모 표식과 세 갈래 다리</h3>
+<dl>
+<dt>걸리는 지점</dt><dd>조준틀에서 얻은 문양 단서를 다리에서 확인하는 재미가 있다. 수조에 가서 조작 버튼만 찾다 멈출 수 있다.</dd>
+<dt>반영한 변경</dt><dd>조준틀을 조사하면 수조 앞으로 가라는 문구를 보여 준다. 수조가 작동하면 최고 눈금의 네모 표시와 같은 문양의 다리 쪽으로 빛을 보내고, 다른 두 갈래는 다른 문양으로 표시한다.</dd>
+<dt>적용 후 확인</dt><dd>조준틀을 조사한 사람이 수조 앞에서 버튼을 찾지 않고 서는 위치를 알아보는지 확인한다. 네모 다리를 고른 이유를 설명할 수 있는지도 본다.</dd>
+</dl>
+<p><a href="#square">현재 풀이와 평가</a></p>
+</article>
+<article id="improve-leap">
+<h3>46층 · 하늘에 닿는 발</h3>
+<dl>
+<dt>걸리는 지점</dt><dd>수정이 점프 방향을 알려 준다. 발판 중심에서 벗어나 실패하면 어느 위치를 고쳐야 할지 읽기 어렵다.</dd>
+<dt>반영한 변경</dt><dd>수정이 천천히 떠오르며 회전한다. 발판 중심에 들어오면 바닥 원과 수정이 함께 밝아진다. 점프에 성공하면 차단문이 열리고 발판에서 수정 쪽으로 빛이 솟는다.</dd>
+<dt>적용 후 확인</dt><dd>첫 시도에서 수정 쪽으로 멀리 뛰는 대신 중앙에서 위로 뛰는지 확인한다. 실패한 사람도 화면 반응을 보고 중심을 다시 잡는지 본다.</dd>
+</dl>
+<p><a href="#leap">현재 풀이와 평가</a></p>
+</article>
+<article id="improve-sight">
+<h3>61층 · 별을 보는 자리</h3>
+<dl>
+<dt>걸리는 지점</dt><dd>고리를 찾아 올려다보는 재미가 있다. 조준이 들어왔는지와 유지가 끊겼는지 구별하기 어렵다.</dd>
+<dt>반영한 변경</dt><dd>고리는 중심을 고정한 채 천천히 움직인다. 관측석에 서면 바닥 원이 밝아지고, 별이 화면 중앙에 들어오면 고리에 빛이 차오른다. 시선만 벗어나면 고리의 진행 표시만 사라진다. 성공하면 차단문이 열리고 별빛이 출구로 향한다.</dd>
+<dt>적용 후 확인</dt><dd>시선을 벗어났을 때와 발판을 벗어났을 때 화면 반응의 차이를 읽는지 본다. 게임패드와 마우스에서 모두 고리와 진행 상태가 보이는지 확인한다.</dd>
+</dl>
+<p><a href="#sight">현재 풀이와 평가</a></p>
+</article>
+</div>
+</section>
+<section id="puzzles">
+<h2>층별 퍼즐</h2>
+<p>기단 계단 번호는 정문 다리 너머부터 따로 셉니다. 기단 계단을 1번부터 9번까지 오르면 탑 본체 1층에 도착합니다.</p>
+<ol class="jump">
+<li><a href="#gate">정문 · 수조와 첫 도개교</a></li>
+<li><a href="#cross">기단 1번 계단 · 물길의 징검돌</a></li>
+<li><a href="#balance">기단 4번 계단 · 돌저울</a></li>
+<li><a href="#lamps">기단 9번 계단 · 서로 얽힌 등불</a></li>
+<li><a href="#echo">7층 · 돌의 메아리</a></li>
+<li><a href="#square">16층 · 네모 표식과 세 갈래 다리</a></li>
+<li><a href="#race">19층 · 물살과 경주</a></li>
+<li><a href="#hold">33층 · 폭풍의 눈</a></li>
+<li><a href="#leap">46층 · 하늘에 닿는 발</a></li>
+<li><a href="#sight">61층 · 별을 보는 자리</a></li>
+</ol>
+<div class="grid">
+<article id="gate" aria-labelledby="gate-title">
+<p class="floor">정문</p>
+<h3 id="gate-title">수조와 첫 도개교</h3>
+<p>유리 수조의 부표와 세 눈금을 봅니다. 입구의 밸브를 조작할 때마다 수위가 한 단계씩 바뀝니다.</p>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route">낮음 → <strong>가운데</strong> → 다리 고정</p>
+<dl>
+<dt>어떻게 풀까</dt><dd>처음에는 낮은 눈금에 있으므로 밸브를 한 번 돌려 가운데 눈금에 맞춥니다.</dd>
+<dt>성공하면</dt><dd>걸쇠가 잠기고 도개교가 수평으로 고정됩니다. 다리를 건너 기단으로 들어갑니다.</dd>
+<dt>다시 시도하려면</dt><dd>낮음 → 가운데 → 높음 → 낮음으로 순환합니다. 가운데에 맞아 걸쇠가 잠기면 그 상태가 유지됩니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 보통 · 재미 보통</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>입구 밸브와 부표가 움직이는 모습을 보면 수위를 바꿔 다리를 내린다는 가설을 세울 수 있다. 세 눈금 중 가운데가 목표라는 단서가 접근 시점에 얼마나 읽히는지는 확인이 필요하다.</dd>
+<dt>예상 재미</dt><dd>손을 댄 장치가 큰 다리를 움직이는 보상이 분명하다. 첫 조작이 곧 성공하므로 수위를 맞히는 추리보다 탑의 장치를 처음 작동시키는 재미가 크다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>밸브를 돌리기 전 어느 눈금을 목표로 생각했는지, 성공 뒤 다리가 열린 이유를 스스로 설명하는지 확인한다.</dd>
+</dl>
+</details>
+<p><a href="#improve-gate">이 퍼즐의 개선안</a></p>
+</article>
+<article id="cross" aria-labelledby="cross-title">
+<p class="floor">기단 1번 계단</p>
+<h3 id="cross-title">물길의 징검돌</h3>
+<p>좌우로 짝지은 돌이 세 줄 있습니다. 한 줄씩 현재 빛나는 돌을 밟습니다.</p>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route"><strong>오른쪽 → 왼쪽 → 오른쪽</strong></p>
+<dl>
+<dt>어떻게 풀까</dt><dd>오르는 방향을 기준으로 오른쪽 → 왼쪽 → 오른쪽을 밟습니다.</dd>
+<dt>성공하면</dt><dd>맞는 돌을 밟을 때마다 석문 하나가 사라지고 다음 줄의 돌에 불이 들어옵니다.</dd>
+<dt>다시 시도하려면</dt><dd>잘못 밟으면 같은 줄의 반대쪽 돌로 옮깁니다. 이미 연 석문은 다시 열 필요가 없습니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 높음 · 재미 보통</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>‘금빛 돌을 따라 오르자’는 안내와 현재 줄의 빛이 다음 행동을 함께 알려 준다. 오답 안내도 반대편을 가리킨다.</dd>
+<dt>예상 재미</dt><dd>한 발마다 석문이 열리는 리듬이 기단 도입에 어울린다. 표시를 따라가는 구조라 스스로 결정을 내리는 순간은 적다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>첫 줄의 불빛과 다음 줄로 옮겨가는 불빛을 일반 이동 카메라에서 놓치지 않는지 본다.</dd>
+</dl>
+</details>
+<p><a href="#improve-cross">이 퍼즐의 개선안</a></p>
+</article>
+<article id="balance" aria-labelledby="balance-title">
+<p class="floor">기단 4번 계단</p>
+<h3 id="balance-title">돌저울</h3>
+<p>돌에 새긴 홈 한 줄, 두 줄, 네 줄은 각각 무게 1, 2, 4입니다. 돌에 올라설 때마다 그 돌의 불이 켜지거나 꺼집니다.</p>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route"><strong>1 + 2 = 3</strong> · 무게 4는 끄기</p>
+<dl>
+<dt>어떻게 풀까</dt><dd>홈이 한 줄인 돌과 두 줄인 돌만 켭니다. 밟는 순서는 자유입니다.</dd>
+<dt>성공하면</dt><dd>켜진 돌의 무게 합이 3이 되면 차단문이 열립니다.</dd>
+<dt>다시 시도하려면</dt><dd>잘못 켠 돌에서 내려왔다가 다시 밟으면 그 무게가 빠집니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 높음 · 재미 높음</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>안내가 목표 무게와 토글을 알려 주고, 돌의 홈과 현재 합을 비교할 수 있다. 홈이 잘 보이면 밟기 전에 조합을 생각할 수 있다.</dd>
+<dt>예상 재미</dt><dd>밟기 전의 계산을 바로 검증할 수 있고, 오답을 제자리에서 취소할 수 있다. 선택지가 적어서 짧게 끝나는 편이 잘 맞는다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>첫 입력 전 홈 개수를 읽는지, 잘못 켠 돌을 다시 밟아 빼는 규칙을 써 보는지 본다.</dd>
+</dl>
+</details>
+</article>
+<article id="lamps" aria-labelledby="lamps-title">
+<p class="floor">기단 9번 계단</p>
+<h3 id="lamps-title">서로 얽힌 등불</h3>
+<p>처음에는 가운데만 켜져 있습니다. 돌을 밟으면 그 돌과 바로 이웃한 돌의 불이 동시에 반전됩니다.</p>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route">왼쪽부터 밟을 때 · <strong>○ ● ○ → ● ○ ○ → ● ● ●</strong></p>
+<dl>
+<dt>어떻게 풀까</dt><dd>가운데 돌을 피해 양 끝을 한 번씩 밟습니다. 어느 쪽을 먼저 밟아도 됩니다.</dd>
+<dt>성공하면</dt><dd>세 곳이 동시에 켜지면 차단문이 열립니다.</dd>
+<dt>다시 시도하려면</dt><dd>방금 밟은 돌에서 내려왔다가 다시 밟으면 그 조작이 되돌아갑니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 높음 · 재미 높음</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>안내가 옆 등불도 바뀐다고 알려 준다. 한 번 밟고 세 돌의 변화를 보면 어느 범위까지 반전되는지 추론할 수 있다.</dd>
+<dt>예상 재미</dt><dd>한 돌이 주변 상태까지 바꾸므로 다음 수를 예상하는 재미가 있다. 같은 돌로 되돌릴 수 있어 실험 부담이 낮다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>한 번 움직인 뒤 켜진 개수만 보는지, 각 등불이 어떻게 바뀔지 예상하고 다음 돌을 고르는지 확인한다.</dd>
+</dl>
+</details>
+</article>
+<article id="echo" aria-labelledby="echo-title">
+<p class="floor">7층</p>
+<h3 id="echo-title">돌의 메아리</h3>
+<p>입장하면 세 돌이 0.85초 간격으로 켜집니다. 시범이 끝나고 입력 안내가 뜰 때까지 기다립니다.</p>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route"><strong>왼쪽 → 오른쪽 → 가운데</strong></p>
+<dl>
+<dt>어떻게 풀까</dt><dd>계단을 바라본 기준으로 왼쪽 → 오른쪽 → 가운데 순서로 밟습니다. 왼쪽에서 오른쪽으로 옮길 때는 바깥으로 돌아 가운데 돌을 피합니다.</dd>
+<dt>성공하면</dt><dd>순서를 모두 맞히면 시련 차단이 풀립니다. 이어서 천구의를 조작할 수 있습니다.</dd>
+<dt>다시 시도하려면</dt><dd>순서를 틀리거나 방에 다시 들어오면 처음부터 시범을 보여 줍니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 높음 · 재미 보통</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>점등 시범과 입력 시작 알림이 무엇을 외우고 언제 밟을지 알려 준다. 실제 시야에서 세 돌을 한 번에 볼 수 있어야 첫 시범이 단서가 된다.</dd>
+<dt>예상 재미</dt><dd>짧은 순서를 재현하는 만족감과 가운데를 피해 움직이는 긴장감이 있다. 정답을 기억해도 이동 중 가운데를 밟으면 오답이어서 조작 실패가 기억 실패처럼 느껴질 수 있다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>오답 때 순서를 잊었는지, 순서는 알았지만 다른 돌의 범위에 들어갔는지 구분한다.</dd>
+</dl>
+</details>
+<p><a href="#improve-echo">이 퍼즐의 개선안</a></p>
+</article>
+<article id="square" aria-labelledby="square-title">
+<p class="floor">16층</p>
+<h3 id="square-title">네모 표식과 세 갈래 다리</h3>
+<p>가운데 조준틀을 조사해 네모 문양을 확인합니다. 조사한 다음 수조 가까이 갑니다.</p>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route"><strong>조준틀 조사 → 수조 접근 → 네모 다리 → 천구의</strong></p>
+<dl>
+<dt>어떻게 풀까</dt><dd>부표가 맨 위 눈금까지 올라가면 네모 표식의 다리를 건너 천구의를 조작합니다.</dd>
+<dt>성공하면</dt><dd>수조가 맞으면 다리가 연결되고, 천구의 봉인을 풀면 17층으로 이어지는 철문이 올라갑니다.</dd>
+<dt>다시 시도하려면</dt><dd>수조가 움직이지 않으면 조준틀을 조사했는지 확인합니다. 다른 갈래에 들어섰다면 경사로로 돌아옵니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 보통 · 재미 보통</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>조준틀을 조사하면 네모 표식과 최고 수위가 안내된다. 조준틀을 먼저 발견하고 ‘부표를 올려 보자’는 안내를 수조에 접근하라는 행동으로 연결해야 한다.</dd>
+<dt>예상 재미</dt><dd>관측한 문양을 실제 길에서 확인하는 탐색의 재미가 있다. 수조 앞에서 밸브 입력만 찾게 되면 탐색이 정체될 수 있다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>조준틀을 공략 없이 발견하는지, 조사 뒤 수조 앞에서 입력을 찾는지 아니면 접근으로 다리를 열어 건너는지 확인한다.</dd>
+</dl>
+</details>
+<p><a href="#improve-square">이 퍼즐의 개선안</a></p>
+</article>
+<article id="race" aria-labelledby="race-title">
+<p class="floor">19층</p>
+<h3 id="race-title">물살과 경주</h3>
+<p>아래쪽 첫 돌을 밟으면 제한 시간이 시작되고 위쪽 목표 돌에 불이 켜집니다.</p>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route">출발 돌 → <strong>6초 안에</strong> → 도착 돌</p>
+<dl>
+<dt>어떻게 풀까</dt><dd>경사로를 따라 위쪽 돌까지 달려 6초 안에 밟습니다. 두 돌의 수평 간격은 20m입니다.</dd>
+<dt>성공하면</dt><dd>제한 시간 안에 위쪽 돌에 닿으면 차단문이 열립니다.</dd>
+<dt>다시 시도하려면</dt><dd>시간이 지나면 첫 돌로 돌아가 다시 밟습니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 높음 · 재미 높음</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>안내가 첫 불빛에서 위쪽 돌까지 달리라고 알려 주며, 출발 발판을 밟으면 도착 돌에 불이 켜진다. 경사로에서 목표 방향이 보이는지가 관건이다.</dd>
+<dt>예상 재미</dt><dd>제한 시간과 짧은 동선이 움직임에 긴장감을 준다. 첫 실패 뒤 경로를 읽거나 더 빠르게 달려 개선할 여지가 있다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>시간 초과가 길을 못 찾은 탓인지 달리기가 늦었던 탓인지 구분하고, 두 번째 시도에 경로가 달라지는지 본다.</dd>
+</dl>
+</details>
+</article>
+<article id="hold" aria-labelledby="hold-title">
+<p class="floor">33층</p>
+<h3 id="hold-title">폭풍의 눈</h3>
+<p>해골 궁수 두 명이 있는 방의 중앙 발판을 찾습니다.</p>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route"><strong>4초 사수</strong> 또는 <strong>궁수 2명 처치</strong></p>
+<dl>
+<dt>어떻게 풀까</dt><dd>중앙 발판 위에서 4초 연속 버티거나 궁수 두 명을 모두 처치합니다.</dd>
+<dt>성공하면</dt><dd>둘 중 하나를 충족하면 차단문이 열립니다. 발판으로 해결하면 남은 궁수도 물러납니다.</dd>
+<dt>다시 시도하려면</dt><dd>발판을 벗어나면 사수 시간이 초기화됩니다. 다시 올라가 4초를 채우거나 궁수를 마저 처치합니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 높음 · 재미 높음</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>입장 안내가 중앙 사수와 궁수 처치 두 방법을 모두 알려 준다. 발판의 점멸로 사수 중임을 읽을 수 있지만 남은 시간까지 감지되는지는 확인이 필요하다.</dd>
+<dt>예상 재미</dt><dd>화살을 견디며 자리를 지키는 선택과 직접 궁수를 상대하는 선택이 서로 다른 긴장을 준다. 위험이 낮으면 사수는 단순 대기로 느껴질 수 있다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>첫 선택과 이유, 발판에서 벗어났을 때 초기화를 알아차리는지 확인한다. 처치 대안의 실제 체감도 함께 기록한다.</dd>
+</dl>
+</details>
+</article>
+<article id="leap" aria-labelledby="leap-title">
+<p class="floor">46층</p>
+<h3 id="leap-title">하늘에 닿는 발</h3>
+<p>황동 날개 사이 청록 수정이 떠 있는 발판의 한가운데에 섭니다.</p>
+<figure><img src="work-status/evidence/cloudspire-field-guide/leap-tps.jpg" alt="46층 게임 카메라에서 본 도약 발판과 청록 수정" loading="lazy"><figcaption>46층 게임 카메라에서 본 도약 발판과 청록 수정</figcaption></figure>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route">중심에 서기 → <strong>기본 점프</strong> → 통과</p>
+<dl>
+<dt>어떻게 풀까</dt><dd>발판 중심에서 기본 점프로 위로 뜁니다. 발판 중심에서 수평으로 1.2m 미만인 상태로 발판보다 0.75m 이상 높아지면 됩니다.</dd>
+<dt>성공하면</dt><dd>조건을 만족하면 수정 표식이 꺼지고 차단문이 열립니다.</dd>
+<dt>다시 시도하려면</dt><dd>문이 열리지 않으면 착지한 뒤 중심에 다시 서서 위로 뛰어 봅니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 높음 · 재미 보통</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>입장 안내가 발판 위에서 뛰라고 말하고, 황동 날개와 위쪽 수정이 방향을 가리킨다. 발판 중심에서 벗어난 이유까지 화면으로 읽히는지는 확인이 필요하다.</dd>
+<dt>예상 재미</dt><dd>공간의 모양을 점프로 확인하고 바로 문을 여는 짧은 변주다. 첫 점프로 끝나는 경우 동작을 발견하는 순간에 재미가 집중된다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>수정을 향해 앞으로 뛰는지, 발판 위에서 수직으로 뛰는지 본다. 실패했을 때 스스로 발판 중심을 다시 잡는지도 확인한다.</dd>
+</dl>
+</details>
+<p><a href="#improve-leap">이 퍼즐의 개선안</a></p>
+</article>
+<article id="sight" aria-labelledby="sight-title">
+<p class="floor">61층</p>
+<h3 id="sight-title">별을 보는 자리</h3>
+<p>관측석에 올라서서 맞은편 위쪽의 황동 고리를 찾습니다. 팔각별 중앙의 청록 보석이 조준점입니다.</p>
+<figure><img src="work-status/evidence/cloudspire-field-guide/sight.jpg" alt="61층 황동 관측 고리와 팔각별 중앙의 청록 보석" loading="lazy"><figcaption>61층 황동 관측 고리와 팔각별 중앙의 청록 보석</figcaption></figure>
+<details>
+<summary>해결 방법과 재시도</summary>
+<p class="route">발판 위에서 <strong>보석을 화면 중앙에 1초</strong></p>
+<dl>
+<dt>어떻게 풀까</dt><dd>발판 위에 선 채 카메라를 들어 보석을 화면 가운데에 1초 동안 둡니다.</dd>
+<dt>성공하면</dt><dd>시선과 위치를 1초 유지하면 고리 표식이 꺼지고 차단문이 열립니다.</dd>
+<dt>다시 시도하려면</dt><dd>발판을 벗어나거나 보석이 화면 중앙 범위를 벗어나면 유지 시간이 초기화됩니다. 자세와 카메라를 맞추고 다시 1초를 채웁니다.</dd>
+</dl>
+</details>
+<details class="evaluation">
+<summary>설계 평가 <span class="rating">유추 높음 · 재미 보통</span></summary>
+<dl>
+<dt>유추 가능성</dt><dd>입장 안내가 발판에서 고리 안의 별을 화면 중앙에 맞추라고 알려 준다. 청록 보석이 조준점이지만 카메라 한계에서 충분히 잘 보이는지는 입력 장치별 확인이 필요하다.</dd>
+<dt>예상 재미</dt><dd>높은 곳의 별을 발견하고 각도를 맞추는 관측의 재미가 있다. 조준이 거의 맞았을 때의 단서가 약하면 1초 유지가 느린 입력처럼 느껴질 수 있다.</dd>
+<dt>첫 플레이에서 볼 점</dt><dd>첫 조준까지 걸린 시간과 중간에 멈춘 이유를 기록한다. 특히 발판 이탈과 화면 중앙 이탈을 플레이어가 구별하는지 본다.</dd>
+</dl>
+</details>
+<p><a href="#improve-sight">이 퍼즐의 개선안</a></p>
+</article>
+</div>
+</section>
+<section id="water">
+<h2>수조와 다리</h2>
+<p>정문에서는 밸브를 직접 돌립니다. 나머지 11곳은 필요한 조건을 갖춘 뒤 가까이 다가가면 부표와 다리가 자동으로 움직입니다. 다리가 연결된 뒤 건너세요.</p>
+<table aria-label="수조별 목표 수위와 건너는 방법">
+<thead><tr><th scope="col">위치</th><th scope="col">시작 → 목표 수위</th><th scope="col">작동 조건과 이동</th></tr></thead>
+<tbody>
+<tr><th scope="row">정문</th><td>낮음 → 가운데</td><td>밸브를 직접 돌려 첫 다리를 고정합니다.</td></tr>
+<tr><th scope="row">기단 2번 계단 끝</th><td>높음 → 낮음</td><td>접근하면 3번 계단으로 가는 다리가 연결됩니다.</td></tr>
+<tr><th scope="row">1층</th><td>가운데 → 낮음</td><td>접근하면 천구의 단상과 보급 상자 쪽으로 갈 수 있습니다.</td></tr>
+<tr><th scope="row">5층</th><td>높음 → 낮음</td><td>중간참에서 접근해 도개교를 건넙니다.</td></tr>
+<tr><th scope="row">16층</th><td>낮음 → 높음</td><td>중앙 조준틀을 조사한 뒤 수조에 접근합니다.</td></tr>
+<tr><th scope="row">21층</th><td>낮음 → 가운데</td><td>중간참에서 접근해 도개교를 건넙니다.</td></tr>
+<tr><th scope="row">32층</th><td>낮음 → 가운데</td><td>접근하면 다리가 연결되고 검사가 등장합니다. 천구의는 수위가 맞으면 조작할 수 있습니다.</td></tr>
+<tr><th scope="row">37층</th><td>가운데 → 낮음</td><td>중간참에서 접근해 도개교를 건넙니다.</td></tr>
+<tr><th scope="row">48층</th><td>낮음 → 가운데</td><td>자동으로 연결된 다리와 반대편 경사로 모두 천구의로 이어집니다.</td></tr>
+<tr><th scope="row">53층</th><td>낮음 → 높음</td><td>중간참에서 접근해 도개교를 건넙니다.</td></tr>
+<tr><th scope="row">64층</th><td>낮음 → 가운데</td><td>수조에 접근한 뒤 연결된 길로 봉인 단상에 오릅니다.</td></tr>
+<tr><th scope="row">65층</th><td>낮음 → 높음</td><td>64층 봉인을 푼 뒤 밸브 쪽으로 접근합니다. 저울팔이 다음 구간으로 이어집니다.</td></tr>
+</tbody>
+</table>
+</section>
+<section id="seals">
+<h2>천구의와 관문</h2>
+<p>봉인 조건을 충족한 뒤 천구의 받침에서 상호작용합니다. 세 고리가 알아서 정렬되고 별빛이 이동합니다. 아래 일곱 층에서는 철문이 올라가며 다음 계단이 열립니다. 해결 기록이 남아 있으면 다시 방문했을 때 열린 상태로 돌아옵니다.</p>
+<table aria-label="정규 관문 7곳의 개방 조건">
+<thead><tr><th scope="col">관문 위치</th><th scope="col">천구의 조작까지</th></tr></thead>
+<tbody>
+<tr><th scope="row">1층</th><td>수조를 정렬하고 다리를 건너 단상에서 조작합니다.</td></tr>
+<tr><th scope="row">16층</th><td>조준틀을 조사하고 수조가 만든 네모 다리를 건너 조작합니다.</td></tr>
+<tr><th scope="row">32층</th><td>수조를 정렬하고 연결된 다리를 건너 조작합니다. 주변 적 처치는 봉인의 필수 조건에 포함되지 않습니다.</td></tr>
+<tr><th scope="row">48층</th><td>자동 다리나 반대쪽 경사로를 이용해 천구의로 갑니다.</td></tr>
+<tr><th scope="row">64층</th><td>수조를 정렬한 뒤 봉인 단상에 오릅니다.</td></tr>
+<tr><th scope="row">65층</th><td>64층 봉인 해제 후 수조에 접근해 저울팔을 연결하고 65층 천구의를 조작합니다.</td></tr>
+<tr><th scope="row">66층</th><td>65층 봉인을 푼 뒤 중앙 섬의 천구의를 조작해 옥상으로 이어지는 계단을 엽니다.</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+<footer id="sources"><div class="wrap">
+<h2>확인 근거</h2>
+<p>RiverBasin4km의 저장 씬과 시련 코드, 장치 설정을 대조했습니다. 사진은 기존 등반 기록을 사용했습니다.</p>
+<ul>
+<li><a href="work-status/evidence/cloudspire-field-guide/cloudspire-66.html#puzzles">전체 등반 도감의 퍼즐 사진과 층별 길잡이</a></li>
+<li><a href="work-status/river-basin-labyrinth-tower.md#등반-시련">기존 구간별 플레이 및 검증 기록</a></li>
+<li><a href="../Assets/02.Scripts/Gameplay/World/DungeonAscentTrial.cs">발판 판정 코드</a> · <a href="../Assets/02.Scripts/Gameplay/World/DungeonWaterLevelInteractable.cs">수위 조작 코드</a> · <a href="../Assets/10.Datas/Environment/CloudspireMechanism.asset">시련 시간과 높이 설정</a></li>
+</ul>
+</div></footer>
+</body>
+</html>

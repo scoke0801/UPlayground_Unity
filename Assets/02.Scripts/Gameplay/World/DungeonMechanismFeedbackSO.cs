@@ -20,6 +20,19 @@ namespace UPlayGround.Gameplay.World
         [Min(.1f)] public float holdSeconds = 4f;
         [Min(.1f)] public float sightSeconds = 1f;
         [Min(.1f)] public float leapHeight = 0.75f;
+        [Header("등반 단서")]
+        public Material clueMaterial;
+        [ColorUsage(false, true)] public Color brassClue = new(1.8f, .92f, .22f);
+        [ColorUsage(false, true)] public Color starClue = new(.25f, 1.6f, 1.8f);
+        [Min(.005f)] public float clueWidth = .045f;
+        [Min(.05f)] public float clueTravelSeconds = .55f;
+        [Min(.05f)] public float clueReleaseSeconds = .65f;
+        [Min(0f)] public float relicHoverHeight = .14f;
+        [Min(0f)] public float relicTurnSpeed = 38f;
+        [Min(0f)] public float sightRockAngle = 12f;
+        [Min(.1f)] public float relicIdleSeconds = 3.2f;
+        [Min(.1f)] public float basinClueRadius = 2.42f;
+        [SerializeField] private AudioClip[] _echoNotes = System.Array.Empty<AudioClip>();
         [SerializeField] private AudioClip _engage;
         [SerializeField] private AudioClip _water;
         [SerializeField] private AudioClip _latch;
@@ -34,6 +47,12 @@ namespace UPlayGround.Gameplay.World
 
         /// <summary>장치가 끝 위치에 고정되는 소리.</summary>
         public void Latch(Vector3 position) => Play(_latch, position, _mechanismVolume);
+
+        public void EchoNote(int index, Vector3 position)
+        {
+            if ((uint)index < (uint)_echoNotes.Length)
+                Play(_echoNotes[index], position, _mechanismVolume);
+        }
 
         private static void Play(AudioClip clip, Vector3 position, float volume)
         {

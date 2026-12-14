@@ -17,8 +17,13 @@ namespace UPlayGround.Gameplay.World
         private float _clock;
         private bool _preview;
         private Camera _camera;
+        private DungeonAscentView _view;
+        private Coroutine _release;
+        private float _crossingStarted;
+        private int _echoBeat;
 
         private bool HasEnemies => _kind == Kind.Battle || _kind == Kind.Hold;
+        private bool HasRelic => _kind is Kind.Leap or Kind.Sight;
         [SerializeField] private string _title;
         [SerializeField] private string _hint;
         [SerializeField] private string _solved;
@@ -43,6 +48,9 @@ namespace UPlayGround.Gameplay.World
 
         private IEnumerator Run()
         {
+            if (_view == null && _feedback != null && _feedback.clueMaterial != null
+                && (_kind is Kind.Crossing or Kind.Echo || (HasRelic && _star != null)))
+                _view = new DungeonAscentView(transform, _pads, _star, _feedback, _kind == Kind.Echo);
             while (!Services.TryGet(out _flags))
                 yield return null;
 
@@ -57,14 +65,21 @@ namespace UPlayGround.Gameplay.World
                     var player = Svc.ActorQuery?.Player;
                     if (player != null && player.IsAlive)
                         Visit(player.Transform.position);
+                    else if (_inside)
+                        Leave();
                 }
-                yield return wait;
+                if (_inside && !_open && (HasRelic || _kind == Kind.Crossing))
+                    yield return null;
+                else
+                    yield return wait;
             }
         }
 
         private void OnDisable()
         {
             StopAllCoroutines();
+            _release = null;
+            _view?.Clear();
             if (_flags == null) return;
             _flags.OnFlagsReloaded -= Restore;
             _flags.OnFlagChanged -= Changed;
@@ -95,6 +110,12 @@ namespace UPlayGround.Gameplay.World
 
         private void Restore()
         {
+            if (_release != null)
+            {
+                StopCoroutine(_release);
+                _release = null;
+            }
+            _view?.Clear();
             _inside = false;
             _last = -1;
             _state = _initial;
@@ -121,9 +142,7 @@ namespace UPlayGround.Gameplay.World
             bool inside = _room.bounds.Contains(position) && _room.ClosestPoint(position) == position;
             if (!inside)
             {
-                if (_inside && _kind == Kind.Hold) _clock = 0f;
-                _inside = false;
-                _last = -1;
+                if (_inside) Leave();
                 return;
             }
             if (!_inside)
@@ -136,6 +155,9 @@ namespace UPlayGround.Gameplay.World
                 UI_Scene_Notification.ShowSystemMessage(_title, _hint);
             }
             if (_kind == Kind.Battle) return;
+            if (_kind == Kind.Crossing && _state > 0)
+                _view?.Crossing(_state, _values, Mathf.Clamp01((Time.time - _crossingStarted)
+                    / _feedback.clueTravelSeconds));
             int pad = -1;
             for (int i = 0; i < _pads.Length; i++)
             {
@@ -155,11 +177,20 @@ namespace UPlayGround.Gameplay.World
             if (pad >= 0) Step(pad);
         }
 
+        private void Leave()
+        {
+            if (_kind is Kind.Hold or Kind.Sight) _clock = 0f;
+            _view?.Clear();
+            _inside = false;
+            _last = -1;
+        }
+
         private void Replay()
         {
             _state = 0;
             _preview = true;
             _clock = Time.time;
+            _echoBeat = -1;
         }
 
         private void Challenge(Vector3 position, int pad)
@@ -172,8 +203,16 @@ namespace UPlayGround.Gameplay.World
                         float beat = (Time.time - _clock) / _feedback.echoBeat;
                         int index = Mathf.FloorToInt(beat);
                         bool playing = index < _values.Length;
+                        int shown = playing && beat - index < .75f ? _values[index] : -1;
+                        if (playing && index != _echoBeat)
+                        {
+                            _echoBeat = index;
+                            int note = _values[index];
+                            _feedback.EchoNote(note, _pads[note].position);
+                        }
                         for (int i = 0; i < _lights.Length; i++)
-                            _lights[i].SetActive(playing && _values[index] == i && beat - index < .75f);
+                            _lights[i].SetActive(shown == i);
+                        _view?.Echo(shown, 0, _values);
                         if (!playing)
                         {
                             _preview = false;
@@ -188,6 +227,8 @@ namespace UPlayGround.Gameplay.World
                             return;
                         }
                         _lights[pad].SetActive(true);
+                        _feedback.EchoNote(pad, _pads[pad].position);
+                        _view?.Echo(-1, _state + 1, _values);
                         if (++_state == _values.Length) Complete();
                     }
                     break;
@@ -206,31 +247,41 @@ namespace UPlayGround.Gameplay.World
                     }
                     if (pad == 1 && _clock > 0f) Complete();
                     break;
-                case Kind.Hold:
                 case Kind.Sight:
-                    bool valid = pad == 0;
-                    if (_kind == Kind.Sight)
-                    {
-                        if (_camera == null) break;
-                        Vector3 point = _camera.WorldToViewportPoint(_star.position);
-                        valid &= point.z > 0 && Mathf.Abs(point.x - .5f) < .1f && Mathf.Abs(point.y - .5f) < .1f;
-                    }
-                    float duration = _kind == Kind.Hold ? _feedback.holdSeconds : _feedback.sightSeconds;
-                    if (!valid) _clock = 0f;
+                    Observe(pad == 0);
+                    break;
+                case Kind.Hold:
+                    if (pad != 0) _clock = 0f;
                     else if (_clock <= 0f) _clock = Time.time;
-                    else if (Time.time - _clock >= duration)
+                    else if (Time.time - _clock >= _feedback.holdSeconds)
                     {
                         Complete();
                         return;
                     }
-                    _lights[0].SetActive(!valid || ((int)((Time.time - _clock) * 6) & 1) == 0);
+                    _lights[0].SetActive(pad != 0 || ((int)((Time.time - _clock) * 6) & 1) == 0);
                     break;
                 case Kind.Leap:
                     Vector3 delta = position - _pads[0].position;
-                    if (delta.y >= _feedback.leapHeight && delta.x * delta.x + delta.z * delta.z < 1.44f)
+                    bool centered = delta.x * delta.x + delta.z * delta.z < 1.44f;
+                    _view?.Relic(false, centered, 0f);
+                    if (delta.y >= _feedback.leapHeight && centered)
                         Complete();
                     break;
             }
+        }
+
+        private void Observe(bool onPad)
+        {
+            if (_camera == null) _camera = Camera.main;
+            if (_camera == null || _star == null) return;
+            Vector3 point = _camera.WorldToViewportPoint(_star.position);
+            bool aligned = onPad && point.z > 0 && Mathf.Abs(point.x - .5f) < .1f
+                && Mathf.Abs(point.y - .5f) < .1f;
+            if (!aligned) _clock = 0f;
+            else if (_clock <= 0f) _clock = Time.time;
+            float charge = aligned ? Mathf.Clamp01((Time.time - _clock) / _feedback.sightSeconds) : 0f;
+            _view?.Relic(true, onPad, charge);
+            if (charge >= 1f) Complete();
         }
 
         private void Step(int index)
@@ -244,6 +295,7 @@ namespace UPlayGround.Gameplay.World
                     return;
                 }
                 _bars[_state++].SetActive(false);
+                _crossingStarted = Time.time;
                 if (_state == _bars.Length) Complete();
                 else RefreshLights();
                 return;
@@ -262,7 +314,7 @@ namespace UPlayGround.Gameplay.World
 
         private void RefreshLights()
         {
-            if (_star != null) _star.gameObject.SetActive(!_open);
+            if (_star != null) _star.gameObject.SetActive(!_open || _release != null);
             for (int i = 0; i < _lights.Length; i++)
             {
                 bool lit = _kind == Kind.Crossing
@@ -276,10 +328,31 @@ namespace UPlayGround.Gameplay.World
         private void Complete()
         {
             bool announce = _inside;
+            if (announce && HasRelic && _view != null && _bars.Length > 0)
+                _release = StartCoroutine(ReleaseRelic());
+            else if (announce && _kind == Kind.Crossing)
+                _view?.Crossing(_state, _values, 1f);
             _flags.SetFlag(_solved, true);
             if (_kind == Kind.Hold && _clock > 0f && Time.time - _clock >= _feedback.holdSeconds)
                 _encounters.SetActive(false);
             if (announce && _bars.Length > 0) UI_Scene_Notification.ShowSystemMessage(_title, "길이 열렸다.");
+        }
+
+        private IEnumerator ReleaseRelic()
+        {
+            _feedback.Latch(_star.position);
+            Vector3 exit = _bars[0].transform.position;
+            float started = Time.time;
+            float progress;
+            do
+            {
+                yield return null;
+                progress = Mathf.Clamp01((Time.time - started) / _feedback.clueReleaseSeconds);
+                _view.Release(_kind == Kind.Sight, exit, progress);
+            } while (progress < 1f);
+            _release = null;
+            _view.Clear();
+            RefreshLights();
         }
     }
 }

@@ -263,6 +263,7 @@ foreach(var b in valves){
  renderer.sharedMaterials=new[]{glassMat,mats["CastBronze"]};
  renderer.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
  data.FindProperty("_autoFlow").boolValue=data.FindProperty("_alignedFlag").stringValue!="RiverBasin.Cloudspire.Floor00.Aligned";
+ data.FindProperty("_showRouteClue").boolValue=data.FindProperty("_alignedFlag").stringValue is "RiverBasin.Cloudspire.Floor00.Aligned" or "RiverBasin.Cloudspire.Floor16.Aligned";
  data.FindProperty("_feedback").objectReferenceValue=feedback;
  data.ApplyModifiedProperties();
 }

@@ -24,6 +24,21 @@ MonoBehaviour:
   holdSeconds: 4
   sightSeconds: 1
   leapHeight: 0.75
+  clueMaterial: {fileID: 2100000, guid: 93ae308aa1824ce1b233c9b637a10f14, type: 2}
+  brassClue: {r: 1.8, g: 0.92, b: 0.22, a: 1}
+  starClue: {r: 0.25, g: 1.6, b: 1.8, a: 1}
+  clueWidth: 0.045
+  clueTravelSeconds: 0.55
+  clueReleaseSeconds: 0.65
+  relicHoverHeight: 0.14
+  relicTurnSpeed: 38
+  sightRockAngle: 12
+  relicIdleSeconds: 3.2
+  basinClueRadius: 2.42
+  _echoNotes:
+  - {fileID: 8300000, guid: c9fa310db9554256943aa81ec0a3ecfa, type: 3}
+  - {fileID: 8300000, guid: f32310e4393f4b48a6bc134f15a6dbc6, type: 3}
+  - {fileID: 8300000, guid: bf12bd6fe4814f02ae585457cf1199d4, type: 3}
   _engage: {fileID: 8300000, guid: df49938a1860650418b6d5654ed436be, type: 3}
   _water: {fileID: 8300000, guid: 2a719992fcf3ab64d905058437477613, type: 3}
   _latch: {fileID: 8300000, guid: 0462feb393ce2b64b9f78c8bc9303014, type: 3}

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>석조 미궁 퍼즐 안내</title>
+<style>
+  :root { color-scheme: dark; --bg: #11191c; --panel: #1b2629; --line: #39494b; --ink: #f2f0e7; --muted: #bfcac6; --sky: #9fdbdf; --gold: #f1ca88; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.65 "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  main, footer { width: min(1060px, calc(100% - 2rem)); margin: auto; }
+  h1, h2, h3, p, figure { margin: 0; }
+  p + p { margin-top: .6rem; }
+  h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.15; letter-spacing: -.07em; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.05rem); letter-spacing: -.045em; line-height: 1.3; }
+  h3 { font-size: 1rem; }
+  a { color: var(--sky); text-underline-offset: .22em; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  header { padding: clamp(2.75rem, 8vw, 6rem) 0 2rem; }
+  header p { margin-top: .9rem; color: var(--muted); max-width: 50ch; }
+  nav { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem; border-block: 1px solid var(--line); padding: .75rem 0; margin-top: 1.6rem; }
+  section { margin-bottom: 2.8rem; scroll-margin-top: 1rem; }
+  .overview { background: var(--panel); margin-bottom: 3.7rem; padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: .7rem; }
+  .flow { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; text-align: center; margin: 1rem 0; }
+  .flow > * { padding: .65rem .4rem; background: var(--bg); border: 1px solid var(--line); border-radius: .35rem; }
+  .flow .join { grid-column: 1 / -1; }
+  .flow small { display: block; color: var(--muted); }
+  .room { border-top: 1px solid var(--line); padding-top: 1.35rem; }
+  .place { color: var(--gold); margin-bottom: .2rem; }
+  .layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem 1.5rem; align-items: start; margin-top: .95rem; }
+  img { width: 100%; height: auto; display: block; border-radius: .45rem; }
+  figcaption { color: var(--muted); font-size: .87rem; margin-top: .35rem; }
+  ol, ul { padding-left: 1.35rem; margin: .4rem 0 0; }
+  li + li { margin-top: .42rem; }
+  details { padding: .65rem .8rem; margin-top: .85rem; border: 1px solid var(--line); border-radius: .35rem; }
+  details p { margin-top: .55rem; }
+  summary { color: var(--gold); cursor: pointer; font-weight: 700; }
+  .demo { margin-top: .9rem; padding: .8rem; background: var(--panel); border-radius: .45rem; }
+  .demo p { margin: .4rem 0; }
+  .buttons { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .55rem; }
+  button { color: var(--ink); background: var(--bg); border: 1px solid #667b7c; border-radius: .3rem; font: inherit; cursor: pointer; padding: .32rem .6rem; min-height: 44px; }
+  button:hover { background: #2b3d40; }
+  button:disabled { color: var(--muted); cursor: default; opacity: .66; }
+  .state { color: var(--sky); font-weight: 700; }
+  .result { color: var(--muted); min-height: 1.65em; }
+  table { border-collapse: collapse; width: 100%; margin: .65rem 0; }
+  th, td { padding: .35rem .5rem; text-align: left; border-bottom: 1px solid var(--line); }
+  footer { color: var(--muted); font-size: .88rem; padding: 1.2rem 0 2.5rem; border-top: 1px solid var(--line); }
+  @media (max-width: 740px) { .layout { grid-template-columns: 1fr; } }
+  @media print {
+    :root { color-scheme: light; --bg: white; --panel: #f3f5f5; --line: #b2bbbd; --ink: #151a1a; --muted: #364343; --sky: #235b62; --gold: #6d450b; }
+    header { padding-top: 1rem; }
+    figure, details { break-inside: avoid; }
+    .demo, nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>석조 미궁 퍼즐 안내</h1>
+    <p>사라진 주문을 복원하고, 방패로 불꽃을 지키고, 두 고리를 맞춰 대홀을 여는 세 수호자의 시험.</p>
+    <nav aria-label="목차">
+      <a href="#mage">마법사 · 주문</a><a href="#knight">기사 · 방패</a><a href="#archer">궁수 · 고리</a><a href="#hall">대홀과 보상</a>
+    </nav>
+  </header>
+  <section class="overview" aria-labelledby="route">
+    <h2 id="route">대홀까지 가는 길</h2>
+    <div class="flow" aria-label="북쪽과 남쪽을 어느 순서로든 진행한 뒤 동쪽 시험을 풀면 대홀이 열린다">
+      <div><strong>북쪽 · 별의 기록실</strong><small>파수꾼 처치 → 주문 → 별빛 문</small></div>
+      <div><strong>남쪽 · 방패의 석관실</strong><small>방패 시험 → 다리 건너 전투 → 불꽃 문</small></div>
+      <div class="join"><strong>↓ 별빛과 불꽃을 모두 전달 ↓</strong><small>동쪽 · 양쪽 술사와 수호자 처치 → 두 고리 조준</small></div>
+      <div class="join"><strong>대홀 철창 네 개 개방</strong></div>
+    </div>
+    <p>필드에서 네 방향 모두 드나들 수 있다. 서문 전실의 전이문은 북쪽 기록실, 남쪽 석관실, 동쪽 활의 회랑을 각각 왕복한다. 북쪽과 남쪽은 어느 순서로 풀어도 된다.</p>
+    <p>별빛 문과 불꽃 문은 동쪽으로만 이어진다. 각 문을 한 번씩 지나야 빛이 전달된다. 동문으로 먼저 들어가거나 서문에서 동쪽으로 바로 전이해도 두 빛을 모아야 한다.</p>
+  </section>
+
+  <section class="room" id="mage">
+    <p class="place">북쪽 · 별의 기록실</p>
+    <h2>마법사 — 사라진 주문</h2>
+    <div class="layout">
+      <figure><img src="work-status/evidence/river-basin-seal-halls/Mage.jpg" width="1280" height="824" alt="마법사 석상 앞에 달, 별, 해 문양 발판이 놓여 있다"><figcaption>마법사 석상 앞의 달·별·해 발판.</figcaption></figure>
+      <div>
+        <ol>
+          <li>서가의 파수꾼 셋을 쓰러뜨리면 주문을 입력할 수 있다.</li>
+          <li>석상 앞 기록은 <strong>달 · 빈칸 · 해 · 빈칸</strong>이다. 두 서탁에는 별이 해 바로 앞에 오고, 첫 글자와 마지막 글자가 같은 달이라는 단서가 있다.</li>
+          <li>문양 발판과 상호작용하면 입력할 때마다 주문 중심으로 돌아온다. 맞힌 글자는 석상 앞에 표시된다. 틀린 글자를 눌러도 맞힌 곳까지 남아 그다음 글자부터 이어간다.</li>
+          <li>네 글자를 완성한 뒤 <strong>별빛 문</strong>을 지나 동쪽에 별빛을 전달한다.</li>
+        </ol>
+        <details><summary>정답 보기</summary><p><strong>달 → 별 → 해 → 달</strong></p></details>
+        <div class="demo" id="spell-demo" aria-labelledby="spell-title">
+          <h3 id="spell-title">주문 입력해 보기</h3>
+          <p class="state" aria-live="polite"></p>
+          <div class="buttons"><button type="button">달</button><button type="button">별</button><button type="button">해</button><button type="button">다시 시작</button></div>
+          <p class="result" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="knight">
+    <p class="place">남쪽 · 방패의 석관실</p>
+    <h2>기사 — 세 불꽃</h2>
+    <div class="layout">
+      <figure><img src="work-status/evidence/river-basin-seal-halls/Knight.jpg" width="1280" height="824" alt="중앙 방패만 내려와 있고 기사 석상 앞에 조작판 세 개와 푸른 돌이 놓여 있다" loading="lazy"><figcaption>중앙 방패만 내려온 초기 상태. 작은 방패 문양이 함께 움직이는 방패를 알려준다.</figcaption></figure>
+      <div>
+        <p>내려온 방패가 화로를 보호한다. 처음에는 <strong>가운데 방패만 내려와 있다.</strong> 발판 하나를 누르면 그 발판에 연결된 방패들이 각각 지금 위치의 반대로 움직인다.</p>
+        <table aria-label="발판마다 움직이는 방패">
+          <thead><tr><th scope="col">발판</th><th scope="col">함께 움직이는 방패</th></tr></thead>
+          <tbody><tr><th scope="row">왼쪽</th><td>왼쪽 · 가운데</td></tr><tr><th scope="row">가운데</th><td>왼쪽 · 가운데 · 오른쪽</td></tr><tr><th scope="row">오른쪽</th><td>가운데 · 오른쪽</td></tr></tbody>
+        </table>
+        <p>세 방패를 모두 내리고 <strong>푸른 돌</strong>에서 돌풍을 시험한다. 실패하면 방패 배치는 그대로다. <strong>보랏빛 돌</strong>은 초기 배치로 되돌린다.</p>
+        <p>성공하면 다리가 놓인다. 다리 건너 파수꾼 셋을 쓰러뜨린 뒤 <strong>불꽃 문</strong>을 지나 동쪽에 금빛을 전달한다.</p>
+        <details><summary>정답 보기</summary><p><strong>왼쪽과 오른쪽 발판을 각각 한 번</strong> 누르고 푸른 돌을 조작한다. 두 발판의 순서는 자유다.</p></details>
+        <div class="demo" id="shield-demo" aria-labelledby="shield-title">
+          <h3 id="shield-title">방패 움직여 보기</h3>
+          <p class="state" aria-live="polite"></p>
+          <div class="buttons"><button type="button">왼쪽</button><button type="button">가운데</button><button type="button">오른쪽</button><button type="button">돌풍 시험</button><button type="button">초기 배치</button></div>
+          <p class="result" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="archer">
+    <p class="place">동쪽 · 활의 회랑</p>
+    <h2>궁수 — 두 고리</h2>
+    <div class="layout">
+      <figure><img src="work-status/evidence/river-basin-seal-halls/Aligned.jpg" width="1280" height="824" alt="궁수 석상의 화살 끝에서 뻗은 빛이 별빛 고리와 금빛 고리를 지나 과녁에 닿는다" loading="lazy"><figcaption>성공하면 화살 끝의 빛이 두 고리의 중심을 지나 과녁까지 이어진다.</figcaption></figure>
+      <div>
+        <ol>
+          <li>별빛과 불꽃이 모두 도착하면 전투가 열린다. 양쪽 술사를 먼저 쓰러뜨리면 중앙 수호자의 보호가 풀린다. 세 적을 모두 쓰러뜨려야 원판을 조작할 수 있다.</li>
+          <li><strong>북쪽 원판</strong>은 별빛 고리를 좌우로, <strong>남쪽 원판</strong>은 금빛 고리를 위아래로 옮긴다. 누를 때마다 세 위치를 순환한다.</li>
+          <li>두 고리의 중심을 화살과 과녁 사이에 맞추고 <strong>궁수상 앞 보라색 발판</strong>과 상호작용해 시위를 놓는다. 장착 무기는 상관없다.</li>
+          <li>빗나가면 먼저 어긋난 고리를 알려준다. 고리 위치는 그대로이므로 해당 원판만 다시 조작하면 된다.</li>
+        </ol>
+        <details><summary>정답 보기</summary><p>초기 배치에서 <strong>북쪽 원판 한 번 · 남쪽 원판 두 번</strong>을 누른 뒤 궁수상 앞 발판을 조작한다.</p></details>
+        <div class="demo" id="ring-demo" aria-labelledby="ring-title">
+          <h3 id="ring-title">고리 맞춰 보기</h3>
+          <p class="state" aria-live="polite"></p>
+          <div class="buttons"><button type="button">북쪽 원판</button><button type="button">남쪽 원판</button><button type="button">시위 놓기</button><button type="button">다시 시작</button></div>
+          <p class="result" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="hall">
+    <h2>대홀과 보상</h2>
+    <ul>
+      <li>세 시험을 마치면 중앙 대홀의 철창 네 개가 한꺼번에 열린다. 대홀 안으로 들어가면 수호자 전투가 시작된다.</li>
+      <li>청록빛과 금빛이 교차하는 지점에 원이 생기면 원 밖으로 피한다. 빛이 터진 뒤 수호자가 잠시 빈틈을 보인다.</li>
+      <li>수호자를 쓰러뜨리면 대홀 중앙에 상자가 떨어진다. 가방이 가득 차면 자리를 비운 뒤 같은 상자에서 다시 받을 수 있다.</li>
+      <li>완료한 시험, 전달한 빛, 처치 기록과 보상 수령은 저장에 남는다. 불러오면 진행 중이던 주문 글자, 방패 배치, 고리 위치는 초기화된다. 서쪽과 북쪽 안뜰의 경비는 해당 보급함을 지킨다.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p><a href="../Assets/docs/design/world-art/open-world/RIVER_BASIN_STARTER_CAVE.md#세-수호자의-빛">던전 설계</a> · <a href="../Assets/02.Scripts/Gameplay/World/SealHallTrial.cs">시험 동작</a> · <a href="../Assets/02.Scripts/Editor/SealHallAuthoring.cs">장치와 전이문 배치</a> · <a href="../Assets/10.Datas/Environment/SealHalls.asset">시험 설정</a></p>
+</footer>
+<script>
+  function bindDemo(id, resetIndex, initialState, describe, act) {
+    const demo = document.getElementById(id);
+    const stateText = demo.querySelector('.state');
+    const resultText = demo.querySelector('.result');
+    const buttons = [...demo.querySelectorAll('button')];
+    let state = initialState();
+    function render(message) {
+      stateText.textContent = describe(state);
+      resultText.textContent = message;
+      buttons.forEach((button, index) => { button.disabled = state.done && index !== resetIndex; });
+    }
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+      if (index === resetIndex) {
+        state = initialState();
+        render('처음 상태로 돌아왔다.');
+        return;
+      }
+      render(act(state, index));
+      if (state.done) buttons[resetIndex].focus();
+    }));
+    render('');
+  }
+
+  const runes = ['달', '별', '해'];
+  const spell = [0, 1, 2, 0];
+  bindDemo('spell-demo', 3, () => ({ step: 0, done: false }),
+    state => spell.map((rune, index) => index < state.step ? runes[rune] : '□').join(' · '),
+    (state, index) => {
+      if (spell[state.step] !== index) return '다른 문양이다. 지금까지 맞힌 글자는 남아 있다.';
+      state.step += 1;
+      state.done = state.step === spell.length;
+      return state.done ? '주문 완성. 별빛 문이 열린다.' : '문양이 새겨졌다.';
+    });
+
+  const shields = ['왼쪽', '가운데', '오른쪽'];
+  bindDemo('shield-demo', 4, () => ({ mask: 2, done: false }),
+    state => shields.map((name, i) => name + ' ' + ((state.mask & (1 << i)) ? '내림' : '올림')).join(' · '),
+    (state, index) => {
+      if (index === 3) {
+        state.done = state.mask === 7;
+        return state.done ? '불꽃 세 개가 살아남았다. 다리가 놓인다.' : '바람에 불꽃이 꺼졌다. 방패를 더 내려 보자.';
+      }
+      state.mask ^= [3, 7, 6][index];
+      return '연결된 방패가 함께 움직였다.';
+    });
+
+  const next = position => position === 1 ? -1 : position + 1;
+  bindDemo('ring-demo', 3, () => ({ horizontal: -1, vertical: 1, done: false }),
+    state => '별빛 ' + ['왼쪽', '중심', '오른쪽'][state.horizontal + 1]
+      + ' · 금빛 ' + ['아래', '중심', '위'][state.vertical + 1],
+    (state, index) => {
+      if (index === 0) { state.horizontal = next(state.horizontal); return '별빛 고리가 옆으로 움직였다.'; }
+      if (index === 1) { state.vertical = next(state.vertical); return '금빛 고리의 높이가 바뀌었다.'; }
+      if (state.horizontal !== 0) return '북쪽 원판으로 별빛 고리를 맞추자.';
+      if (state.vertical !== 0) return '남쪽 원판으로 금빛 고리를 맞추자.';
+      state.done = true;
+      return '빛이 두 고리를 꿰뚫고 과녁에 닿았다.';
+    });
+</script>
+</body>
+</html>

@@ -26,8 +26,11 @@ namespace UPlayGround.Editor
                 var hub = root.transform.Find("네 수호문");
                 var halls = hub.Find("Halls");
                 var passages = hub.Find("Passages");
-                BindShell(halls, "SealVaultHalls", 5);
-                BindShell(passages, "SealVaultPassages", 4);
+                var bannerModel = AssetDatabase.LoadAssetAtPath<GameObject>(Art + "SealVaultBannerDecor.fbx");
+                if (!bannerModel) throw new InvalidOperationException("깃발 장식 모델 누락");
+                var bannerDecor = bannerModel.GetComponentsInChildren<MeshFilter>().ToDictionary(part => part.name);
+                BindShell(halls, "SealVaultHalls", 5, bannerDecor);
+                BindShell(passages, "SealVaultPassages", 4, bannerDecor);
                 FitCourtLights(passages);
                 LimitCourtHeight(hub);
                 Physics.SyncTransforms();
@@ -68,7 +71,8 @@ namespace UPlayGround.Editor
             }
         }
 
-        private static void BindShell(Transform assembly, string id, int sections)
+        private static void BindShell(Transform assembly, string id, int sections,
+            System.Collections.Generic.Dictionary<string, MeshFilter> bannerDecor)
         {
             var source = AssetDatabase.LoadAssetAtPath<GameObject>(Art + id + ".fbx");
             if (!source) throw new InvalidOperationException(id + " 모델 누락");
@@ -90,9 +94,10 @@ namespace UPlayGround.Editor
                     target.gameObject.AddComponent<MeshRenderer>();
                     target.gameObject.AddComponent<MeshCollider>();
                 }
-                var mesh = part.sharedMesh;
+                var renderPart = bannerDecor.TryGetValue(part.name, out var replacement) ? replacement : part;
+                var mesh = renderPart.sharedMesh;
                 // 면적이 넓은 채광창은 등불보다 낮은 발광량으로 창살과 유리 색을 보인다.
-                var materials = part.GetComponent<MeshRenderer>().sharedMaterials.Select(m =>
+                var materials = renderPart.GetComponent<MeshRenderer>().sharedMaterials.Select(m =>
                     AssetDatabase.LoadAssetAtPath<Material>(Art + (roof && m.name == "SH_Glass"
                         ? "SH_Skylight" : m.name) + ".mat")).ToArray();
                 if (!mesh || materials.Length != mesh.subMeshCount || materials.Any(m => !m))

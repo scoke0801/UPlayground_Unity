@@ -1,10 +1,12 @@
 """두 봉인전 원본을 읽고, 원본과 별개의 파일로 곡면 외피와 밀폐 회랑을 내보낸다."""
 from pathlib import Path
+import os
 from math import *
 from mathutils import Vector
 import bpy,bmesh,math,collections,json
 ROOT=Path(__file__).parent
 DEST=ROOT
+vault_export=os.getenv('UPLAY_SEAL_VAULT_EXPORT')
 src=(ROOT.parent/'build.py').read_text(encoding='utf-8')
 corr=(ROOT.parent/'Passages/passages.py').read_text(encoding='utf-8')
 main=src[src.index('# 평면 좌표'):src.index('# 장치 세 종류')]
@@ -24,6 +26,120 @@ for mat in mats.values():
         if node.type=='TEX_IMAGE':
             assert Path(bpy.path.abspath(node.image.filepath)).exists(),node.image.filepath
 
+cloth=bpy.data.materials.new('SH_BannerCloth')
+cloth.use_nodes=True
+cloth.diffuse_color=(.02,.05,.13,1)
+cloth.roughness=.89
+shader=cloth.node_tree.nodes.get('Principled BSDF')
+shader.inputs['Roughness'].default_value=.89
+cloth_color=cloth.node_tree.nodes.new('ShaderNodeTexImage')
+cloth_color.image=bpy.data.images.load(str(ROOT.parents[3]/'Assets/WorldBuilder/SealHallsArt/SH_BannerCloth_Color.png'),check_existing=True)
+cloth.node_tree.links.new(cloth_color.outputs['Color'],shader.inputs['Base Color'])
+mats['BannerCloth']=cloth
+cloth_uv=collections.defaultdict(dict)
+inlay_height=.006
+
+def hanging_cloth(x,y,angle,half_width,top,shoulder,tip):
+    # 윗단은 봉에 고정하고, 아래로 내려갈수록 세로 주름과 몸판의 굽힘을 키운다.
+    vertices,faces,materials=batch
+    texcoords=cloth_uv[id(batch)]
+    start=len(vertices)
+    before=len(faces)
+    columns,rows=12,6
+    for side in (-1,1):
+        for j in range(rows+1):
+            t=j/rows
+            for i in range(columns+1):
+                u=i/columns
+                a=(2*u-1)*half_width*(1-.025*t)
+                bottom=tip+(shoulder-tip)*abs(2*u-1)
+                z=top+(bottom-top)*t
+                fold=(.056*sin(tau*(2.5*u+.16*t))+.021*sin(tau*(4*u-.25*t)))*sin(pi*t*.65)
+                depth=.023+.079*t*t+fold+side*.009
+                inset=.002 if side==1 else 0
+                # 끝단 UV를 바닥 윤곽에 맞춰 접은 천과 바느질이 끊기지 않게 한다.
+                v=(z-tip)/(top-tip)
+                v=v*sin(min(1,6*(1-t))*pi/2)
+                texcoords[len(vertices)]=(.004+.992*u+inset,.004+.992*v+inset)
+                vertices.append(pt(*uv(x,y,angle,a,depth),z))
+    stride=columns+1
+    back=start+stride*(rows+1)
+    for j in range(rows):
+        for i in range(columns):
+            a=start+j*stride+i
+            b=back+j*stride+i
+            faces.extend(((a,a+1,a+stride+1,a+stride),(b,b+stride,b+stride+1,b+1)))
+        for i in (0,columns):
+            a=start+j*stride+i
+            b=back+j*stride+i
+            faces.append((a,a+stride,b+stride,b))
+    for j in (0,rows):
+        for i in range(columns):
+            a=start+j*stride+i
+            b=back+j*stride+i
+            faces.append((a,a+1,b+1,b))
+    materials.extend(['BannerCloth']*(len(faces)-before))
+
+def replace_banner(source,begin,end,cloth_line,rod_line):
+    start=source.index(begin)
+    finish=source.index(end,start)
+    return source[:start]+cloth_line+rod_line+source[finish:]
+
+def replace_floor_decor(source,begin,end,new):
+    start=source.index(begin)
+    return source[:start]+new+source[source.index(end,start):]
+
+def inlay_face(points,material):
+    # 판석 바로 위의 단면만 그려 무늬의 옆면이나 그림자가 생기지 않게 한다.
+    vertices,faces,materials=batch
+    start=len(vertices)
+    vertices.extend(pt(x,y,inlay_height) for x,y in points)
+    faces.append(tuple(range(start,len(vertices))))
+    materials.append(material)
+
+def inlay_band(x,y,radius,width,sides,angle=0,material='Slate'):
+    outer=roundpoly(x,y,radius,sides,angle)
+    inner=roundpoly(x,y,radius-width,sides,angle)
+    for i in range(sides):
+        j=(i+1)%sides
+        inlay_face((outer[i],outer[j],inner[j],inner[i]),material)
+
+def compass(x,y,radius,angle,points=4):
+    # 한 장의 나침반을 좌우 석재 조각으로 나눈다.
+    tips=roundpoly(x,y,radius,points,angle)
+    shoulders=roundpoly(x,y,.29*radius,points,angle+pi/points)
+    for i,tip in enumerate(tips):
+        inlay_face(((x,y),shoulders[i-1],tip),'Slate')
+        inlay_face(((x,y),tip,shoulders[i]),'Trim')
+
+def inlay_strip(x,y,angle,length,width,material='Slate'):
+    inlay_face([uv(x,y,angle,i*length/2,j*width/2)
+                for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))],material)
+
+# 본체 FBX의 깃발 슬롯은 유지하고 Unity용 직조 깃발은 별도 장식 FBX에 굽는다.
+if not vault_export:
+    main=replace_banner(main,"                strip(*p,ang,[(-.92",'def wall(',
+        '                hanging_cloth(*p,ang,.92,h-1,3.25,2.48)\n',
+        "                box(*p,ang,2.5,.18,h-1,h-.86,'Gold')\n")
+    walk=replace_banner(walk,"                strip(*on(k,d),ang+pi/2,[(-.94",'        for e in (0,-1):',
+        '                hanging_cloth(*on(k,d),ang+pi/2,.94,h-1,2.34,1.73)\n',
+        "                box(*on(k,d),ang,.23,2.32,h-1,h-.84,'Gold')\n")
+main=replace_floor_decor(main,'for r,w,z,m in [(19.2','group(\'Roof\')',"""# 대홀은 외곽 띠와 중앙 문양 사이를 비워 전투 중 바닥 예고가 읽히게 한다.
+inlay_band(0,0,18.8,.38,96)
+inlay_band(0,0,6.85,.27,64)
+inlay_band(0,0,6.34,.105,64,material='Trim')
+compass(0,0,5.25,0,8)
+""")
+main=replace_floor_decor(main,"    for side in [-1,1]:\n        for span,offset,m","    group('Roof')","""    for side in (-1,1):
+        spans=((-23,-10.4),(-5.6,23)) if hall=='Crypt' else ((-w+cut+1,w-cut-1),)
+        for left,right in spans:
+            x,y=P((left+right)/2,36+8.2*side)
+            inlay_strip(x,y,ang,right-left,.22)
+    # 외곽 홀마다 중앙 표식 하나. 석관실의 물길 경계(-6)와도 떨어진다.
+    x,y=P(0,36)
+    inlay_band(x,y,3.75,.26,8,ang+pi/8)
+    compass(x,y,2.65,ang)
+""")
 exec(main[:main.index('def column(')])
 # 기둥의 수직 돌 이음이 면마다 끊기지 않도록 원주 전체에 연속 UV를 매긴다.
 sides=collections.defaultdict(dict)
@@ -35,6 +151,52 @@ def lathe(x,y,profile,mat,n=12,ang=0):
         repeat=max(1,round(tau*r/3.5))
         for i in range(len(profile)*n):
             sides[id(batch)][start+i]=(i%n/n,repeat)
+def wall_lantern(x,y,base,radius):
+    # 문과 회랑의 등은 높이가 같고 지름과 벽 고정대 위치만 다르다.
+    # 두꺼운 단조 받침과 갓 안으로 유리 가장자리를 숨긴다.
+    scale=radius/.4
+    # 안쪽에 중복된 막이 남지 않도록 한 번에 회전시켜 층별로 재질만 바꾼다.
+    n=12
+    profile=[(.057,0)]
+    bands=[]
+    for material,section in (
+        ('Iron',[(.099,.11),(.156,.239),(.310,.335)]),
+        ('Gold',[(.326,.363),(.326,.387)]),
+        ('Iron',[(.248,.425),(.251,.466)]),
+        ('Gold',[(.281,.489),(.281,.523),(.215,.540)]),
+        ('Glass',[(.246,.685),(.246,.758)]),
+        ('Iron',[(.264,.766),(.264,.798),(.246,.806)]),
+        ('Glass',[(.246,.881),(.215,1.023)]),
+        ('Gold',[(.282,1.045),(.282,1.080)]),
+        ('Iron',[(.290,1.113),(.400,1.135)]),
+        ('Gold',[(.400,1.160)]),
+        ('Iron',[(.312,1.202),(.221,1.247),(.161,1.312),(.121,1.395)]),
+        ('Gold',[(.149,1.406),(.066,1.467),(.094,1.502),(.019,1.61)])):
+        profile.extend(section)
+        bands.extend([material]*(n*len(section)))
+    lathe(x,y,[(r*scale,base+z) for r,z in profile],'Iron',n)
+    batch[2][-len(bands)-1:]=['Gold']+bands
+    # 세로살은 유리의 볼록한 단면을 따른다. 네 방향의 금속 마름모가 띠를 고정한다.
+    for i in range(8):
+        angle=(i+.5)*tau/8
+        profile=[(.198,.505),(.236,.685),(.236,.881),(.198,1.06)]
+        strip(x,y,angle,[(r*scale,base+h) for r,h in profile]+
+              [((r+.035)*scale,base+h) for r,h in reversed(profile)],-.019,.019,'Iron')
+    for i in range(4):
+        angle=i*pi/2
+        for w,h,depth,metal in ((.081,.135,.283,'Gold'),(.051,.088,.292,'Iron')):
+            strip(x,y,angle,[(0,base+.782-h),(w,base+.782),(0,base+.782+h),(-w,base+.782)],
+                  .240*scale,depth*scale,metal)
+
+# 원본의 재질 순서를 수집한 뒤에만 등 몸체를 교체하고 벽 고정대는 유지한다.
+def replace_lantern(source,begin,end,call):
+    start=source.index(begin)
+    return source[:start]+call+'\n'+source[source.index(end,start):]
+main=replace_lantern(main,'            lathe(a,b,[(.1,2.23)','            box(*uv(x,y,ang,s*4.85',
+                     '            wall_lantern(a,b,2.23,.38)')
+walk=replace_lantern(walk,'                loft(k,d,[(.1,2.15)','                box(*on(x-.25*side,d)',
+                     '                wall_lantern(*on(k,d),2.15,.40)')
+
 def column(x,y,h,r=.74):
     # 원주를 잘게 나누고 주초와 주두를 완만하게 좁힌다.
     lathe(x,y,[(r*.96,0),(r,.055),(r,.29),(.88*r,.46),(.85*r,.72),(.70*r,.94),(.62*r,h-1.34),(.75*r,h-1.15),(.86*r,h-.98),(.86*r,h-.54),(.985*r,h-.33),(r,h)],'Trim',16)
@@ -175,6 +337,13 @@ def passage_roof():
     height0=h-.084
     rise={'North':5.2,'South':2.97,'East':3.82,'West':4.24}[hall]
     n=30
+    half={'North':3,'West':2,'East':5,'South':1}[hall]
+    glass_from,glass_to=3,len(curve)-4
+    glass_edge=sin(pi*half/n)
+    glass_rows=curve[glass_from:glass_to+1]
+    glass_width=glass_edge*sum((r-l)*.5+1.27 for _,l,r in glass_rows)/len(glass_rows)
+    straight_glass=hall in ('North','West')
+
     def coord(row,k,off):
         d,l,r=row
         a=pi*k/n
@@ -188,7 +357,21 @@ def passage_roof():
             crown=crown*(1-.14*f*cos(4*a))
         elif hall=='South':
             crown=crown**.71
-        return pt(*on((r+l)/2-(span+1.27)*cos(a),d),height0+off+arc*crown)
+        across=-cos(a)
+        transverse=(r+l)/2+(span+1.27)*across
+        if straight_glass:
+            # 출입축을 따라 유리 폭을 유지하고 양쪽 곡면은 기존 처마까지 잇는다.
+            width=glass_width
+            if d<glass_rows[0][0] or d>glass_rows[-1][0]:
+                width=min(width,(min(-l,r)+1.27)*glass_edge)
+            edge=l-1.27 if across<0 else r+1.27
+            t=abs(across)
+            if t<=glass_edge:
+                transverse=copysign(width*t/glass_edge,across)
+            else:
+                inner=copysign(width,across)
+                transverse=inner+(edge-inner)*(t-glass_edge)/(1-glass_edge)
+        return pt(*on(transverse,d),height0+off+arc*crown)
     # 타일간 접합부를 공유하는 1개 폐곡면, 내부 아치에도 후면 삼각형 별도 구성
     rows=[]
     for p in curve:
@@ -197,16 +380,14 @@ def passage_roof():
     faceblock(rows,'Slate')
     v,f,m=batch
     start=len(m)-len(rows[0])*(len(rows)-1)
-    half={'North':3,'West':2,'East':5,'South':1}[hall]
     for i in range(len(rows)-1):
         for j in range(n):
             idx=start+i*len(rows[0])
             tag='Slate'
-            if abs(j+.5-n/2)<half and i>=3 and i<=len(rows)-5:tag='Glass'
+            if abs(j+.5-n/2)<half and glass_from<=i<glass_to:tag='Glass'
             if j in [0,n-1]:tag='Gold'
             m[idx+j]=m[idx+2*n-j]=tag
     # 유리 단판을 내외부 공용 새시와 세로 살로 나누고, 넓은 쪽은 중간 가로살을 더한다.
-    glass_from,glass_to=3,len(curve)-4
     def rail(draw,mat):
         faceblock([[tuple(p+side*w+Vector((0,0,dz))) for w,dz in ((-r,-.109),(r,-.109),(r,.68),(-r,.68))] for p,side,r in draw],mat)
     for j in range(-half,half+1):
@@ -228,8 +409,8 @@ def passage_roof():
             rail(draw,'Iron')
     row=min(range(glass_from,glass_to+1),key=lambda i:abs(curve[i][0]-mid))
     # 중앙 장식은 처마곡의 정점에 둔다.
-    x,y=on((curve[row][1]+curve[row][2])*.5,curve[row][0])
-    z=coord(curve[row],n//2,0)[2]
+    px,py,z=coord(curve[row],n//2,0)
+    x,y=-px,-py
     size=.93 if hall=='South' else 1.45
     for r,offset,tag in [(size,.75,'Gold'),(.81*size,.82,'Iron'),(.45*size,.885,'Gold'),(.27*size,.93,'Glass')]:
         slab([uv(x,y,ang,u,v) for u,v in [(r,0),(0,r*1.4),(-r,0),(0,-r*1.4)]],z-offset+.46,z+offset,tag)
@@ -270,28 +451,66 @@ def passage_roof():
     # 마당의 천장 중앙에서 보이는 저광량 채광등
     for dp in [-4,4]:
         pos=min(curve,key=lambda p:abs(p[0]-mid-dp))
-        x,y=on((pos[1]+pos[2])*.5,pos[0])
-        base=coord(pos,n*.5,0)[2]
+        px,py,base=coord(pos,n*.5,0)
+        x,y=-px,-py
         lathe(x,y,[(.12,base-1.28),(1.14,base-.66),(1.19,base-.22)],'Glass',24)
         lathe(x,y,[(1.25,base-.26),(1.25,base-.095),(.23,base+.113)],'Gold',24)
         ring(x,y,1.92,.082,base-.12,'Gold',48)
 
 walk=walk[:walk.index("            if hall=='North':")]+walk[walk.index('            # 실내 방향'):]
 walk=walk[:walk.index('        for s in (-1,1):\n            for d in [31')]+walk[walk.index('    else:\n        x,y=on(0,mid)'):]
-exec(walk+'    passage_roof()\n')
+walk=walk[:walk.index('        for e in (0,-1):')]+"""        for end in (0,-1):
+            direction=1 if end==0 else -1
+            x,y=on(side*1.93,points[end][0]+2.25*direction)
+            inlay_strip(x,y,ang+pi/2,3.1,.19)
+    group('Decor')
+    if hall=='North':
+        x,y=on(3,mid)
+        inlay_band(x,y,6.1,.33,64)
+        inlay_band(x,y,5.57,.11,64,material='Trim')
+        compass(x,y,4.35,ang)
+    elif hall=='West':
+        for offset in (-9,2):
+            x,y=on(offset,mid)
+            inlay_band(x,y,3.85,.28,8,ang+pi/8)
+            compass(x,y,2.8,ang)
+    elif hall=='East':
+        x,y=on(0,mid)
+        inlay_band(x,y,4.65,.28,48)
+        compass(x,y,3.6,ang)
+    else:
+        # 연결로는 한가운데를 비우고 양쪽 판석에만 짧은 띠를 둔다.
+        for side in (-1,1):
+            for distance in (mid-2.1,mid+2.1):
+                x,y=on(side*4.25,distance)
+                inlay_strip(x,y,ang+pi/2,3.6,.31)
+    passage_roof()
+"""
+exec(walk)
 # 기존 형상의 재질 인덱스와 피벗을 유지해 프리팹에서 교체하기 쉽게 한다.
 scene=bpy.data.scenes.new('SealVaults_Assembly')
 scene.unit_settings.system='METRIC'
 scene.unit_settings.scale_length=1
 make=src[src.index('def make_object('):src.index('result={}\nfor k in')]
 make=make.replace("ids=list(dict.fromkeys(slots))","ids=list(dict.fromkeys(globals()['slots'].get(name,[])+slots))")
+make=make.replace("    count=sum(not e.is_manifold for e in bm.edges)", """    # 바닥 상감의 외곽만 열린 면으로 허용한다.
+    count=sum(not e.is_manifold and not (name.startswith('Decor_') and e.is_boundary
+              and all(abs(v.co.z-inlay_height)<1e-6 for v in e.verts)) for e in bm.edges)
+    if name.startswith('Decor_'):
+        for face in bm.faces:
+            if face.normal.z<0 and all(abs(v.co.z-inlay_height)<1e-6 for v in face.verts):
+                face.normal_flip()""")
 make=make.replace('    bm.to_mesh(mesh)',"""    # 재질 경계와 큰 꺾임은 남기고 돔, 원주와 보강벽의 음영을 연속화한다.
     for face in bm.faces:face.smooth=True
     for e in bm.edges:
-        e.smooth=e.calc_face_angle(0.0)<.582 and e.link_faces[0].material_index==e.link_faces[1].material_index
+        e.smooth=e.is_manifold and e.calc_face_angle(0.0)<.582 and e.link_faces[0].material_index==e.link_faces[1].material_index
     bm.to_mesh(mesh)""")
 make=make.replace("    bmesh.ops.triangulate(bm", """    cylinder=sides[id(data)]
     for f in bm.faces:
+        if ids[f.material_index]=='BannerCloth':
+            for lp in f.loops:
+                lp[uvs].uv=cloth_uv[id(data)][lp.vert.index]
+            continue
         if abs(f.normal.z)>.97:continue
         wrap=[cylinder.get(l.vert.index) for l in f.loops]
         if None in wrap:continue
@@ -311,13 +530,23 @@ try:
     exec(make)
     for key,o in objs.items():
         assert o.name==key and o.data.name==key,(key,o.name,o.data.name)
-    result={}
-    for ispass,name in ((False,'SealVaultHalls'),(True,'SealVaultPassages')):
-        chosen=[o for k,o in objs.items() if (k.split('_')[-1] in paths)==ispass]
-        result[name]=export(name,chosen)
-    bpy.data.libraries.write(str(ROOT/'SealVaults.blend'),{scene},path_remap='RELATIVE_ALL',compress=True)
-    report={**result,'objects':{k:dict(triangles=len(o.data.polygons),materials=[m.name for m in o.data.materials],uv=len(o.data.uv_layers.active.data),original_slots=slots.get(k,[])) for k,o in objs.items()}}
-    (ROOT/'Meshes.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    cloth_export=os.getenv('UPLAY_SEAL_BANNER_EXPORT')
+    banners=[o for o in objs.values() if cloth.name in o.data.materials]
+    if cloth_export:
+        DEST=Path(cloth_export)
+        print(export('SealVaultBannerDecor',banners))
+    else:
+        if vault_export:
+            DEST=Path(vault_export)
+        result={}
+        for ispass,name in ((False,'SealVaultHalls'),(True,'SealVaultPassages')):
+            chosen=[o for k,o in objs.items() if (k.split('_')[-1] in paths)==ispass]
+            result[name]=export(name,chosen)
+        if not vault_export:
+            bpy.data.libraries.write(str(ROOT/'SealVaults.blend'),{scene},path_remap='RELATIVE_ALL',compress=True)
+            report={**result,'objects':{k:dict(triangles=len(o.data.polygons),materials=[m.name for m in o.data.materials],uv=len(o.data.uv_layers.active.data),original_slots=slots.get(k,[])) for k,o in objs.items()}}
+            (ROOT/'Meshes.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+            print(export('SealVaultBannerDecor',banners))
 finally:
     for o in scene.objects:
         o.name='Vault_'+o.name

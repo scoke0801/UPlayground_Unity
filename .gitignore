@@ -1074,6 +1074,9 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 # 미믹의 게임용 모델·재질·텍스처와 GUID를 함께 보존한다.
 !/Assets/08.Models/Characters/
 /Assets/08.Models/Characters/*
+!/Assets/08.Models/Characters/BossDragons.meta
+!/Assets/08.Models/Characters/BossDragons/
+!/Assets/08.Models/Characters/BossDragons/**
 !/Assets/08.Models/Characters/Mimic.meta
 !/Assets/08.Models/Characters/Mimic/
 !/Assets/08.Models/Characters/Mimic/**
@@ -1256,6 +1259,8 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 /Assets/10.Datas/Actor/Enemy/DitchDog/Animation.meta
 /Assets/WorldBuilder/**/*.fbx
 /Assets/WorldBuilder/**/*.fbx.meta
+!/Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowCrown/*.fbx
+!/Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowCrown/*.fbx.meta
 /ArtSource/**/*.fbx
 /Tools/**/*.fbx
 /Sources/**/*.fbx
@@ -1288,3 +1293,51 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 # 석조 미궁의 건축 및 석상 시험 장치
 !/Assets/WorldBuilder/SealHallsArt/Seal*.fbx
 !/Assets/WorldBuilder/SealHallsArt/Seal*.fbx.meta
+
+# P09 기본 톤 프로파일과 실제 참조하는 얼굴·피부·홍채·헤어 재질 및 텍스처
+!/Assets/10.Datas/Actor/P09Silk.meta
+!/Assets/10.Datas/Actor/P09Silk/
+/Assets/10.Datas/Actor/P09Silk/*
+!/Assets/10.Datas/Actor/P09Silk/P09_Silk_Face_ToonLook.asset
+!/Assets/10.Datas/Actor/P09Silk/P09_Silk_Face_ToonLook.asset.meta
+!/Assets/04.Images/Character.meta
+!/Assets/04.Images/Character/
+/Assets/04.Images/Character/*
+!/Assets/04.Images/Character/P09Silk.meta
+!/Assets/04.Images/Character/P09Silk/
+/Assets/04.Images/Character/P09Silk/*
+!/Assets/04.Images/Character/P09Silk/P09_Hair_*
+!/Assets/04.Images/Character/P09Silk/Face.meta
+!/Assets/04.Images/Character/P09Silk/Face/
+!/Assets/04.Images/Character/P09Silk/Face/**
+
+# 용암 뿔마수와 월식나방의 액터 DB 참조
+!/Assets/10.Datas/Actor/DataBase/LavaBrute.asset*
+!/Assets/10.Datas/Actor/DataBase/MoonMoth*.asset*
+!/Assets/10.Datas/Actor/Enemy/LavaBrute.meta
+!/Assets/10.Datas/Actor/Enemy/LavaBrute/
+!/Assets/10.Datas/Actor/Enemy/LavaBrute/**
+!/Assets/10.Datas/Actor/Enemy/MoonMoth.meta
+!/Assets/10.Datas/Actor/Enemy/MoonMoth/
+!/Assets/10.Datas/Actor/Enemy/MoonMoth/**
+!/Assets/03.Prefabs/Actor/Monster/Monster_LavaBrute.prefab*
+!/Assets/03.Prefabs/Actor/Monster/Monster_MoonMoth*.prefab*
+
+# 흑기사 보스 전용 데이터, 휴머노이드 리그와 검격 효과
+!/Assets/10.Datas/Actor/Boss/
+/Assets/10.Datas/Actor/Boss/*
+!/Assets/10.Datas/Actor/Boss/DarkKnight.meta
+!/Assets/10.Datas/Actor/Boss/DarkKnight/
+!/Assets/10.Datas/Actor/Boss/DarkKnight/**
+!/Assets/03.Prefabs/Actor/Monster/MonsterActor_BossDarkKnight.prefab*
+!/Assets/07.Animations/Monster/DarkKnight.meta
+!/Assets/07.Animations/Monster/DarkKnight/
+!/Assets/07.Animations/Monster/DarkKnight/**
+!/Assets/03.Prefabs/FX/DarkKnight.meta
+!/Assets/03.Prefabs/FX/DarkKnight/
+!/Assets/03.Prefabs/FX/DarkKnight/**
+
+# 설산 서재 저작 스크립트만 보존한다.
+!/Tools/SnowCrown/Library/
+/Tools/SnowCrown/Library/*
+!/Tools/SnowCrown/Library/build.py

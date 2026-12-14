@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using KinematicCharacterController;
+using Unity.Profiling;
 using UnityEngine;
 using UPlayGround;
 using UPlayGround.Manager;
@@ -21,6 +22,13 @@ namespace UPlayGround.Manager
     [DefaultExecutionOrder(-99)] // KinematicCharacterSystem(-100) 직후 실행
     public class KCCSimulator : MonoBehaviour
     {
+        private static readonly ProfilerMarker PrepareMarker = new("KCC.Prepare");
+        private static readonly ProfilerMarker SnapshotMarker = new("KCC.ActiveMotors");
+        private static readonly ProfilerMarker PhaseOneMarker = new("KCC.Phase1");
+        private static readonly ProfilerMarker MovePlatformsMarker = new("KCC.MovePlatforms");
+        private static readonly ProfilerMarker PhaseTwoMarker = new("KCC.Phase2");
+        private static readonly ProfilerMarker InterpolationMarker = new("KCC.PostInterpolation");
+
         private readonly List<KinematicCharacterMotor> _activeMotors = new();
         private readonly Dictionary<KinematicCharacterMotor, float> _motorScales = new();
         private readonly Dictionary<KinematicCharacterMotor, GameActor> _actorCache = new();
@@ -62,17 +70,21 @@ namespace UPlayGround.Manager
             var motors  = KinematicCharacterSystem.CharacterMotors;
             var movers  = KinematicCharacterSystem.PhysicsMovers;
 
-            PruneInvalidMotors(motors);
+            using (PrepareMarker.Auto())
+            {
+                PruneInvalidMotors(motors);
 
-            if (KinematicCharacterSystem.Settings.Interpolate)
-                KinematicCharacterSystem.PreSimulationInterpolationUpdate(baseDt);
+                if (KinematicCharacterSystem.Settings.Interpolate)
+                    KinematicCharacterSystem.PreSimulationInterpolationUpdate(baseDt);
 
-            // ── PhysicsMover는 LocalTimeScale 개념이 없으므로 baseDt로 선처리 ──
-            for (int i = 0; i < movers.Count; i++)
-                movers[i].VelocityUpdate(baseDt);
+                // PhysicsMover는 LocalTimeScale이 없으므로 baseDt로 선처리한다.
+                for (int i = 0; i < movers.Count; i++)
+                    movers[i].VelocityUpdate(baseDt);
+            }
 
             // 원본 CharacterMotors 순서를 보존한 단일 스텝 스냅샷.
-            BuildActiveMotorSnapshot(motors);
+            using (SnapshotMarker.Auto())
+                BuildActiveMotorSnapshot(motors);
 
             // KCC의 전역 시뮬레이션 장벽을 보존한다.
             // 모든 Motor Phase 1이 끝난 뒤 Mover 위치를 확정해야 플랫폼 이동량이
@@ -83,21 +95,37 @@ namespace UPlayGround.Manager
             // 현재 모든 구현이 착지·이륙 같은 엣지 감지만 하며 deltaTime을 소비하지 않기 때문에 안전하다.
             // 이 콜백에서 타이머를 누적하면 히트스톱(LocalTimeScale) 중에도 정상 속도로 진행하므로,
             // 시간에 비례하는 로직은 반드시 Phase 2 쪽(UpdateVelocity/UpdateState)에 둘 것.
-            for (int i = 0; i < _activeMotors.Count; i++)
+            using (PhaseOneMarker.Auto())
             {
-                _activeMotors[i].UpdatePhase1(baseDt);
+                for (int i = 0; i < _activeMotors.Count; i++)
+                    _activeMotors[i].UpdatePhase1(baseDt);
             }
 
             // ── PhysicsMover 위치 확정 ──
-            for (int i = 0; i < movers.Count; i++)
+            using (MovePlatformsMarker.Auto())
             {
-                var mover = movers[i];
-                mover.Transform.SetPositionAndRotation(mover.TransientPosition, mover.TransientRotation);
-                mover.Rigidbody.position = mover.TransientPosition;
-                mover.Rigidbody.rotation = mover.TransientRotation;
+                for (int i = 0; i < movers.Count; i++)
+                {
+                    var mover = movers[i];
+                    mover.Transform.SetPositionAndRotation(mover.TransientPosition, mover.TransientRotation);
+                    mover.Rigidbody.position = mover.TransientPosition;
+                    mover.Rigidbody.rotation = mover.TransientRotation;
+                }
             }
 
             // Mover가 실제 위치로 이동한 뒤에만 모든 Motor Phase 2를 실행한다.
+            using (PhaseTwoMarker.Auto())
+                UpdateMotorPositions(baseDt);
+
+            if (KinematicCharacterSystem.Settings.Interpolate)
+            {
+                using var sample = InterpolationMarker.Auto();
+                KinematicCharacterSystem.PostSimulationInterpolationUpdate(baseDt);
+            }
+        }
+
+        private void UpdateMotorPositions(float baseDt)
+        {
             for (int i = 0; i < _activeMotors.Count; i++)
             {
                 var motor = _activeMotors[i];
@@ -109,9 +137,6 @@ namespace UPlayGround.Manager
                     motor.TransientPosition,
                     motor.TransientRotation);
             }
-
-            if (KinematicCharacterSystem.Settings.Interpolate)
-                KinematicCharacterSystem.PostSimulationInterpolationUpdate(baseDt);
         }
 
         private void PruneInvalidMotors(List<KinematicCharacterMotor> motors)

@@ -153,8 +153,9 @@ namespace UPlayGround.Manager.World
                         Transform player = _proximityActors.PlayerTransform;
                         float radius = Mathf.Max(1f, _placementData.monsterSpawnDistance);
                         if (player == null || area.GetDistanceSquared(player.position) > radius * radius) break;
-                        if (!CanSpawnEntry(_spawnEntries[recordId])) continue;
-                        if (!TrySpawnProximityEntry(_spawnEntries[recordId])) yield break;
+                        var entry = _spawnEntries[recordId];
+                        if (!entry.Record.IsWithinActivationRange(player.position) || !CanSpawnEntry(entry)) continue;
+                        if (!TrySpawnProximityEntry(entry)) yield break;
                         spawnedThisFrame++;
                         if (spawnedThisFrame >= Mathf.Max(1, _placementData.monsterSpawnsPerFrame)
                             || (Time.realtimeSinceStartupAsDouble - frameStartedAt) * 1000d

@@ -262,6 +262,9 @@ namespace UPlayGround.Manager.World
 
             if (actor is MonsterActor monster)
             {
+                // 재생성 관리자가 최초 레벨을 기록하기 전에 배치별 성장 기준을 적용한다.
+                if (record.monsterBaseLevel > 0)
+                    monster.ApplyRuntimeLevel(record.monsterBaseLevel);
                 if (record.monsterChaseDistance >= 0f)
                     monster.GetComponent<EnemyDetection>()?.SetChaseDistanceFromAnchor(record.monsterChaseDistance);
                 if (!string.IsNullOrEmpty(record.monsterDefeatedFlag))

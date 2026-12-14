@@ -108,13 +108,24 @@ namespace UPlayGround.Gameplay.World.LivingWorld
 
         /// <summary>같은 강수 스텝의 날씨는 생산자에서 한 번만 읽는다.</summary>
         internal float ReadRainForBatch(uint epoch, Vector3 position)
+            => ResolveRainAt(GetBatchRain(epoch), position);
+
+        // 건조하거나 지역 구분이 없는 날에는 수신 지점마다 Transform을 읽지 않는다.
+        internal float ReadRainForBatch(uint epoch, Transform receiver)
+        {
+            float rain = GetBatchRain(epoch);
+            if (rain <= 0 || !HasRegionalPrecipitation) return rain;
+            return ResolveRegionalRain(rain, receiver.position);
+        }
+
+        private float GetBatchRain(uint epoch)
         {
             if (_rainBatchEpoch != epoch)
             {
                 _rainBatchValue = this != null && IsReady ? GetScheduledRain() : 0;
                 _rainBatchEpoch = epoch;
             }
-            return ResolveRainAt(_rainBatchValue, position);
+            return _rainBatchValue;
         }
 
         private bool HasRegionalPrecipitation => _schedule != null && _schedule.HasRegionalPrecipitation;
@@ -126,8 +137,11 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         private float ResolveRainAt(float rain, Vector3 position)
         {
             if (rain <= 0 || !HasRegionalPrecipitation) return rain;
-            return ResolveRegionAt(position) == EnvironmentSchedule.PrecipitationRegion.Rain ? rain : 0;
+            return ResolveRegionalRain(rain, position);
         }
+
+        private float ResolveRegionalRain(float rain, Vector3 position) =>
+            ResolveRegionAt(position) == EnvironmentSchedule.PrecipitationRegion.Rain ? rain : 0;
 
         private EnvironmentSchedule.PrecipitationRegion ResolveRegionAt(Vector3 position) =>
             _schedule.ResolveRegion(WorldCoordinates.ToSource(_mapId, position));

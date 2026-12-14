@@ -28,6 +28,7 @@ namespace UPlayGround.Manager
         private float _nextRefresh;
         private string _map;
         private bool _isReady;
+        private bool _registeringPlaced;
         public GroundDropSettingsSO Settings { get; private set; }
         public event Action<string> Collected;
         public IReadOnlyList<GroundDropView> VisibleDrops => _visible;
@@ -114,7 +115,7 @@ namespace UPlayGround.Manager
                 Destroy(old.gameObject);
             _representations[id] = representation;
             _ledger.MarkAvailable(id);
-            RebuildVisible();
+            if (!_registeringPlaced) RebuildVisible();
             return id;
         }
 
@@ -212,7 +213,16 @@ namespace UPlayGround.Manager
             if (_map != map) { ClearRepresentations(); _map = map; }
             if (string.IsNullOrEmpty(map)) return;
             var placed = DropItemActor.ActiveDrops;
-            for (int i = placed.Count - 1; i >= 0; i--) placed[i]?.RegisterGroundDrop(this);
+            // 배치품마다 전체 표시 목록을 다시 만들지 않고 아래에서 런타임 드롭까지 함께 반영한다.
+            _registeringPlaced = true;
+            try
+            {
+                for (int i = placed.Count - 1; i >= 0; i--) placed[i]?.RegisterGroundDrop(this);
+            }
+            finally
+            {
+                _registeringPlaced = false;
+            }
             foreach (var record in _records.Values)
             {
                 if (record.collected || record.mapId != map || _placed.Contains(record.dropId)) continue;

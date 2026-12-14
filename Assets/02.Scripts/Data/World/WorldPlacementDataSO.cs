@@ -127,6 +127,22 @@ namespace UPlayGround.Data.World
         public bool initiallyActive = true;
         [Tooltip("Bake에서 확인한 ActorID 기반 몬스터만 인접 생성 대상으로 저장한다.")]
         public bool spawnWhenNearby;
+        [Tooltip("0은 영역 기준 유지. 양수면 영역 안에서도 개체까지의 수평 거리를 추가로 제한한다.")]
+        [Min(0f)] public float monsterActivationRadius;
+        [Tooltip("0은 층 구분 없음. 양수면 플레이어와 배치 지점의 최대 높이 차이다.")]
+        [Min(0f)] public float monsterActivationHeight;
+        [Tooltip("0은 액터 정의 유지. 재생성 성장의 기준이 되는 최초 배치 레벨.")]
+        [Min(0)] public int monsterBaseLevel;
+
+        public bool IsWithinActivationRange(Vector3 playerPosition)
+        {
+            Vector3 delta = playerPosition - position;
+            if (monsterActivationHeight > 0f && Mathf.Abs(delta.y) > monsterActivationHeight)
+                return false;
+            return monsterActivationRadius <= 0f
+                || delta.x * delta.x + delta.z * delta.z <= monsterActivationRadius * monsterActivationRadius;
+        }
+
         [Tooltip("음수면 프리팹 기본값 사용. Bake한 개체의 추격 경계를 최초 생성과 재스폰에 유지한다.")]
         public float monsterChaseDistance = -1f;
         [Tooltip("이미 처치한 퀘스트 조우의 인접 생성을 막고, 처치 시 저장할 플래그.")]

@@ -11,6 +11,14 @@ namespace UPlayGround.Manager
     public partial class WorldStateManager
     {
         private static readonly Unity.Profiling.ProfilerMarker EnvironmentTickMarker = new("ReactiveEnvironment.Tick");
+        private static readonly Unity.Profiling.ProfilerMarker EnvironmentFixedMarker = new("ReactiveEnvironment.Fixed");
+        private static readonly Unity.Profiling.ProfilerMarker EnvironmentSourcesMarker = new("ReactiveEnvironment.Sources");
+        private static readonly Unity.Profiling.ProfilerMarker EnvironmentPromoteMarker = new("ReactiveEnvironment.Promote");
+        private static readonly Unity.Profiling.ProfilerMarker EnvironmentRainCollectMarker = new("ReactiveEnvironment.RainCollect");
+        private static readonly Unity.Profiling.ProfilerMarker EnvironmentRainCompleteMarker = new("ReactiveEnvironment.RainComplete");
+        private static readonly Unity.Profiling.ProfilerMarker EnvironmentSimulateMarker = new("ReactiveEnvironment.Simulate");
+        private static readonly Unity.Profiling.ProfilerMarker EnvironmentPresentMarker = new("ReactiveEnvironment.Present");
+        private static readonly Unity.Profiling.ProfilerMarker EnvironmentRewardsMarker = new("ReactiveEnvironment.Rewards");
         private static readonly Unity.Profiling.ProfilerMarker EnvironmentSaveMarker = new("ReactiveEnvironment.Export");
         public int EnvironmentTargetCount => _environmentLookup.Count;
         public int EnvironmentRecordCount => _environmentStates.Count;
@@ -116,6 +124,7 @@ namespace UPlayGround.Manager
 
         private void FixedTickEnvironment(float seconds)
         {
+            using var profile = EnvironmentFixedMarker.Auto();
             int count = _environmentBindings.Count;
             _isTickingEnvironment = true;
             try
@@ -275,11 +284,14 @@ namespace UPlayGround.Manager
                 while (_environmentRemainder >= domainStep)
                 {
                     _environmentRemainder -= domainStep;
-                    PrepareEnvironmentSources(domainStep);
-                    PromoteTerrainTreesInHeat();
+                    using (EnvironmentSourcesMarker.Auto())
+                        PrepareEnvironmentSources(domainStep);
+                    using (EnvironmentPromoteMarker.Auto())
+                        PromoteTerrainTreesInHeat();
                     count = _environmentBindings.Count;
                     AdvanceEnvironmentReactions(domainStep, count);
                     // 모든 논리 결과를 계산한 뒤 표현·충돌 전이를 적용한다.
+                    using var presentation = EnvironmentPresentMarker.Auto();
                     for (int i = 0; i < count; i++)
                         if (_environmentBindings[i].target != null && !HasEndedEnvironmentReaction(_environmentBindings[i]))
                         {
@@ -288,6 +300,7 @@ namespace UPlayGround.Manager
                                 && _environmentBindings[i].target.HasPendingFixedTick;
                         }
                 }
+                using var rewards = EnvironmentRewardsMarker.Auto();
                 _environmentRewardsPending = false;
                 for (int i = 0; i < count; i++)
                 {
@@ -309,6 +322,16 @@ namespace UPlayGround.Manager
         private void AdvanceEnvironmentReactions(float domainStep, int count)
         {
             using var rainScope = _environmentRain.Begin();
+            using (EnvironmentRainCollectMarker.Auto())
+                CollectEnvironmentRain(domainStep, count);
+            using (EnvironmentRainCompleteMarker.Auto())
+                _environmentRain.Complete();
+            using var simulation = EnvironmentSimulateMarker.Auto();
+            SimulateEnvironment(domainStep, count);
+        }
+
+        private void CollectEnvironmentRain(float domainStep, int count)
+        {
             // 순수 샘플만 먼저 모으고 동일 tick의 물리 결과를 논리 계산 전에 확정한다.
             for (int i = 0; i < count; i++)
             {
@@ -326,7 +349,10 @@ namespace UPlayGround.Manager
                     && binding.record.tickRemainder + domainStep >= binding.target.Definition.tickSeconds)
                     binding.rainTarget.CollectRainSamples(_environmentRain);
             }
-            _environmentRain.Complete();
+        }
+
+        private void SimulateEnvironment(float domainStep, int count)
+        {
             for (int i = 0; i < count; i++)
             {
                 var binding = _environmentBindings[i];

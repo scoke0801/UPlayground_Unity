@@ -10,13 +10,18 @@ namespace UPlayGround.UI
         [SerializeField, Min(0.1f)] private float _refreshInterval = 0.5f;
         private double _sampleStartedAt;
         private int _frameCount;
+        internal static float OccupiedTop { get; private set; }
 
         private void OnEnable()
         {
+            if (_text != null && _text.transform.parent is RectTransform panel)
+                OccupiedTop = Mathf.Max(0f, panel.rect.height * panel.pivot.y - panel.anchoredPosition.y);
             _sampleStartedAt = Time.realtimeSinceStartupAsDouble;
             _frameCount = 0;
             if (_text != null) _text.SetText("-- FPS | -- ms");
         }
+
+        private void OnDisable() => OccupiedTop = 0f;
 
         private void Update()
         {

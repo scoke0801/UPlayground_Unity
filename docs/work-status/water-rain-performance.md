@@ -31,7 +31,7 @@
 - 첫 새 검사 7건 실패는 CPU 0초/GPU 전역 시계 불일치였다. Probe 재질 시계를 0으로 고정한 뒤 직접 12조건과 정식 32조건이 통과했다. [실패 원본](../../output/WaterRainPerformance/initial-test-result.json)을 보존한다.
 - 전체 Resolve 검사에서 임시 레지스터 4096 한도 초과를 발견했다. 구간 배열 병합 함수를 중복 전개하지 않게 공통 호출로 모으고 연속 물 구간은 한 번만 병합해 수정했다. 이 최종 소스로 EditMode·렌더·성능을 모두 재검증했다. 교차점 이분 탐색의 기존 8회 unroll은 유지한다.
 - 정상 import/SetPass가 120초 MCP 응답 제한을 넘긴 사례가 있었다. 반복 Refresh나 Editor 재시작 대신 동일 Editor 후속 조회로 컴파일 종료를 확인했다. 최종 [ShaderUtil 진단](../../output/WaterRainPerformance/final-source-diagnostics.json): SurfaceInfo·SceneResolve·ContractProbe·WeatherParticle 오류 0. Resolve/Probe의 기존 loop 경고 각 2건은 남아 있다.
-- 정규 LakeVillageWorld에서 임시 카메라로 320×180, MSAA4, 높이 +2/-2/0.0001m × rainIntensity 0/1의 **6조건 실제 렌더**를 실행했다. 모두 Body1/Cell94/색 샘플4, 분홍 오류 화면 없음. [절차](../../output/WaterRainPerformance/render-smoke.csx)·[반환](../../output/WaterRainPerformance/render-result.json)·[비 수면](../../output/WaterRainPerformance/render-2-1.png)·[비 수중](../../output/WaterRainPerformance/render--2-1.png)을 보관한다. 이는 Edit Mode의 강수 파문 주입이며 실제 Play의 비 입자·사용자 입력·날씨 전환 시험이 아니다.
+- 정규 LakeVillageWorld에서 임시 카메라로 320×180, MSAA4, 높이 +2/-2/0.0001m × rainIntensity 0/1의 **6조건 실제 렌더**를 실행했다. 모두 Body1/Cell94/색 샘플4, 분홍 오류 화면 없음. [절차](../../output/WaterRainPerformance/render-smoke.csx)·[반환](../../output/WaterRainPerformance/render-result.json)·비 수면·비 수중을 보관한다. 이는 Edit Mode의 강수 파문 주입이며 실제 Play의 비 입자·사용자 입력·날씨 전환 시험이 아니다.
 - 최종 씬 dirty=false·임시 카메라0. 마지막 Console 오류 조회0, `git diff --check` 통과. Hot Reload는 Edit Mode·미등록 테스트 메서드 변경이므로 적용 대상 밖이며 정상 컴파일했다. 새 Editor·Player/Addressables 빌드·커밋 미수행.
 
 ## 사용자 테스트 대기

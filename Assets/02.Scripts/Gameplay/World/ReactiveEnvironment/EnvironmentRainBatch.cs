@@ -220,6 +220,9 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             return ReferenceEquals(weather, null) ? 0 : weather.ReadRainForBatch(Epoch, position);
         }
 
+        internal float GetReceiverRain(EnvironmentController weather, Transform receiver) =>
+            ReferenceEquals(weather, null) ? 0 : weather.ReadRainForBatch(Epoch, receiver);
+
         internal Vector2Int RegisterShelterSnapshot(EnvironmentEffects.ShelterVolume[] volumes, int count)
         {
             EnsureShelterCapacity(_shelterCount + count);

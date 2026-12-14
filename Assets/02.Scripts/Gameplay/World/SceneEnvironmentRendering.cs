@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 #if UNITY_EDITOR
+using MagicaCloth2;
 using UnityEngine.Rendering.Universal;
 #endif
 
@@ -21,6 +22,16 @@ namespace UPlayGround.Gameplay.World
 #if UNITY_EDITOR
         [SerializeField, Min(0), Tooltip("에디터 Play의 내부 3D 렌더 높이 상한. 0이면 렌더 프로필을 따른다.")]
         private int _editorMaxRenderHeight;
+        [SerializeField, Range(0f, 20f), Tooltip("에디터 렌더 높이 제한이 적용될 때 GPU Resident Drawer가 생략할 작은 메시의 화면 비율(%). 0은 원본 유지.")]
+        private float _editorSmallMeshScreenPercentage;
+        [SerializeField, Range(0, 5), Tooltip("에디터 렌더 높이 제한이 적용될 때 프레임당 옷감 계산 횟수 상한. 0은 원본 유지.")]
+        private int _editorMaxClothSteps;
+        [SerializeField, Min(0), Tooltip("에디터 렌더 높이 제한이 적용될 때 배경 묶음을 표시할 거리(m). 0이면 제한하지 않는다.")]
+        private float _editorSceneryDistance;
+        [SerializeField, Min(0), Tooltip("에디터 배경 최적화 중 씬에 배치된 옷감의 최대 계산 거리(m). 0이면 원본 유지.")]
+        private float _editorSceneryClothDistance;
+        [NonSerialized] private int _previousClothSteps;
+        [NonSerialized] private int _appliedClothSteps;
         [NonSerialized] private UniversalRenderPipelineAsset _editorPipeline;
 #endif
 
@@ -143,6 +154,36 @@ namespace UPlayGround.Gameplay.World
                 UniversalRenderPipeline.minRenderScale, source.renderScale);
             if (!Mathf.Approximately(_editorPipeline.renderScale, scale))
                 _editorPipeline.renderScale = scale;
+            float threshold = scale < source.renderScale
+                ? Mathf.Max(source.smallMeshScreenPercentage, _editorSmallMeshScreenPercentage)
+                : source.smallMeshScreenPercentage;
+            if (!Mathf.Approximately(_editorPipeline.smallMeshScreenPercentage, threshold))
+                _editorPipeline.smallMeshScreenPercentage = threshold;
+            UpdateEditorClothLimit(scale < source.renderScale ? _editorMaxClothSteps : 0);
+            UpdateEditorScenery(scale < source.renderScale ? _editorSceneryDistance : 0f);
+        }
+
+        // 시뮬레이션 간격은 유지하고 느린 프레임에 누적된 계산만 제한한다.
+        private void UpdateEditorClothLimit(int limit)
+        {
+            if (limit == _appliedClothSteps) return;
+            if (MagicaManager.IsPlaying())
+            {
+                int current = MagicaManager.GetMaxSimulationCountPerFrame();
+                if (_appliedClothSteps > 0 && current == _appliedClothSteps)
+                {
+                    MagicaManager.SetMaxSimulationCountPerFrame(_previousClothSteps);
+                    current = _previousClothSteps;
+                }
+                if (limit > 0 && limit < current)
+                {
+                    _previousClothSteps = current;
+                    MagicaManager.SetMaxSimulationCountPerFrame(limit);
+                    _appliedClothSteps = limit;
+                    return;
+                }
+            }
+            _appliedClothSteps = 0;
         }
 #endif
 
@@ -207,6 +248,8 @@ namespace UPlayGround.Gameplay.World
             _runtimeSky = null;
             _previousSky = null;
 #if UNITY_EDITOR
+            UpdateEditorClothLimit(0);
+            RestoreEditorScenery();
             if (_editorPipeline != null)
             {
                 if (Application.isPlaying)

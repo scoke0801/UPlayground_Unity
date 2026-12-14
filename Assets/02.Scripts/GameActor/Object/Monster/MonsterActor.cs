@@ -126,6 +126,7 @@ namespace UPlayGround
             ResetHealthFromStats();
 
             if (_detection == null) _detection = GetComponent<EnemyDetection>();
+            if (_detection != null) _detection.OnTargetAcquiredExternally += OnCombatTargetAcquired;
             if (_groundAIController == null) _groundAIController = GetComponent<EnemyAIController>();
             if (_flyingAIController == null) _flyingAIController = GetComponent<EnemyFlyingAIController>();
             if (_combat    == null) _combat    = GetComponent<EnemyCombat>();
@@ -168,6 +169,13 @@ namespace UPlayGround
             base.Start();
         }
 
+        private void OnCombatTargetAcquired()
+        {
+            // 보스는 첫 피격 전에도 교전을 시작하면 상단에 표시한다.
+            if (Grade == MonsterActorGrade.Boss && !IsCombatExcluded && IsAlive())
+                AttachHpUI();
+        }
+
         private void AttachHpUI()
         {
             if (_uiHpBar != null || !IsHostileToActivePlayer()) return;
@@ -178,7 +186,10 @@ namespace UPlayGround
                 OnHealthChanged += _uiHpBar.UpdateHealth;
 
                 if (_poiseStat != null)
+                {
                     _poiseStat.ConnectUiBar(_uiHpBar);
+                    _uiHpBar.UpdatePoise(_poiseStat.CurrentPoise, _poiseStat.MaxPoise);
+                }
 
                 if (_breakGauge != null)
                     _breakGauge.ConnectUiBar(_uiHpBar);
@@ -1529,6 +1540,7 @@ namespace UPlayGround
 
         protected override void OnDestroy()
         {
+            if (_detection != null) _detection.OnTargetAcquiredExternally -= OnCombatTargetAcquired;
             UnsubscribeReactionAbilityTriggers();
             _lockOnSimulationLease?.Dispose();
             _lockOnSimulationLease = null;

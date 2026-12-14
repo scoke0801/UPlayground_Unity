@@ -1,4 +1,5 @@
 using UnityEngine;
+using Unity.Profiling;
 using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
@@ -25,7 +26,26 @@ namespace UPlayGround.Manager
         private readonly List<IFixedUpdatableManager> _fixedUpdatableManagers = new();
         private readonly List<ILateUpdatableManager> _lateUpdatableManagers = new();
         private readonly HashSet<IManager> _runtimeReadyManagers = new();
-        private readonly HashSet<IManager> _afterInitializedManagers = new();
+        private readonly Dictionary<IManager, TickMarkers> _afterInitializedManagers = new();
+
+        // 후처리 완료 여부를 확인하는 조회에서 마커도 함께 얻는다.
+        private readonly struct TickMarkers
+        {
+            public readonly ProfilerMarker Update;
+            public readonly ProfilerMarker FixedUpdate;
+            public readonly ProfilerMarker LateUpdate;
+
+            public TickMarkers(IManager manager) : this()
+            {
+#if ENABLE_PROFILER
+                string name = manager.GetType().Name;
+                if (manager is IUpdatableManager) Update = new ProfilerMarker($"Manager.{name}.Update");
+                if (manager is IFixedUpdatableManager) FixedUpdate = new ProfilerMarker($"Manager.{name}.FixedUpdate");
+                if (manager is ILateUpdatableManager) LateUpdate = new ProfilerMarker($"Manager.{name}.LateUpdate");
+#endif
+            }
+        }
+
         // GetManager<T> 선형 탐색 제거용 타입 캐시
         private Dictionary<System.Type, IManager> _managerLookup = new Dictionary<System.Type, IManager>();
         private readonly Dictionary<string, float> _managerInitializationMilliseconds = new();
@@ -347,12 +367,12 @@ namespace UPlayGround.Manager
         {
             if (manager == null ||
                 !_runtimeReadyManagers.Contains(manager) ||
-                _afterInitializedManagers.Contains(manager))
+                _afterInitializedManagers.ContainsKey(manager))
                 return;
 
             manager.AfterInit();
             // 후처리가 실패한 매니저에는 틱을 전달하지 않는다.
-            _afterInitializedManagers.Add(manager);
+            _afterInitializedManagers.TryAdd(manager, new TickMarkers(manager));
         }
 
         private void RunRemainingAfterInit()
@@ -382,8 +402,11 @@ namespace UPlayGround.Manager
             for (int i = 0; i < _updatableManagers.Count; i++)
             {
                 if (_updatableManagers[i] is IManager manager &&
-                    _afterInitializedManagers.Contains(manager))
+                    _afterInitializedManagers.TryGetValue(manager, out var markers))
+                {
+                    using var sample = markers.Update.Auto();
                     _updatableManagers[i].OnUpdate();
+                }
             }
         }
 
@@ -392,8 +415,11 @@ namespace UPlayGround.Manager
             for (int i = 0; i < _fixedUpdatableManagers.Count; i++)
             {
                 if (_fixedUpdatableManagers[i] is IManager manager &&
-                    _afterInitializedManagers.Contains(manager))
+                    _afterInitializedManagers.TryGetValue(manager, out var markers))
+                {
+                    using var sample = markers.FixedUpdate.Auto();
                     _fixedUpdatableManagers[i].OnFixedUpdate();
+                }
             }
         }
 
@@ -402,8 +428,11 @@ namespace UPlayGround.Manager
             for (int i = 0; i < _lateUpdatableManagers.Count; i++)
             {
                 if (_lateUpdatableManagers[i] is IManager manager &&
-                    _afterInitializedManagers.Contains(manager))
+                    _afterInitializedManagers.TryGetValue(manager, out var markers))
+                {
+                    using var sample = markers.LateUpdate.Auto();
                     _lateUpdatableManagers[i].OnLateUpdate();
+                }
             }
         }
 

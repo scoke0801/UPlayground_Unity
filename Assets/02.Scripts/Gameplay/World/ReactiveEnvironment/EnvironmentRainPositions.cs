@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.Burst;
 using Unity.Collections;
 using Unity.Collections.LowLevel.Unsafe;
-using Unity.Jobs;
+using Unity.Profiling;
 using UnityEngine;
 using UnityEngine.Jobs;
 
@@ -26,33 +26,33 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
         private readonly Stack<int> _free = new();
         private TransformAccessArray _access;
         private NativeArray<int> _nativeSlots;
-        private NativeArray<Vector4> _nativePositions;
+        private NativeArray<PositionSample> _nativePositions;
         private int[] _slots = Array.Empty<int>(), _indices = Array.Empty<int>(), _references = Array.Empty<int>();
         private Transform[] _sources = Array.Empty<Transform>();
-        private Vector4[] _positions = Array.Empty<Vector4>();
+        private PositionSample[] _positions = Array.Empty<PositionSample>();
         private int _next;
         private uint _positionEpoch;
+        private uint _generation;
+        private static readonly ProfilerMarker PositionMarker = new("ReactiveEnvironment.RainPositions");
+
+        private struct PositionSample
+        {
+            public Vector3 point;
+            public uint generation;
+        }
 
         [BurstCompile]
         private struct ReadPositions : IJobParallelForTransform
         {
             [ReadOnly] public NativeArray<int> slots;
             // 각 고유 Transform은 서로 다른 안정 슬롯에만 쓴다.
-            [WriteOnly, NativeDisableParallelForRestriction] public NativeArray<Vector4> positions;
+            [WriteOnly, NativeDisableParallelForRestriction] public NativeArray<PositionSample> positions;
+            public uint generation;
             public void Execute(int index, TransformAccess transform)
             {
                 if (!transform.isValid) return;
-                Vector3 point = transform.position;
-                positions[slots[index]] = new Vector4(point.x, point.y, point.z, 1);
+                positions[slots[index]] = new PositionSample { point = transform.position, generation = generation };
             }
-        }
-
-        // 무효 Transform은 작업 실행 자체가 생략될 수 있으므로 이전 tick의 유효 표식을 먼저 비운다.
-        [BurstCompile]
-        private struct ClearPositions : IJobParallelFor
-        {
-            [WriteOnly] public NativeArray<Vector4> positions;
-            public void Execute(int index) { positions[index] = default; }
         }
 
         internal Registration Register(Transform[] sources)
@@ -107,18 +107,21 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             if (slot < 0 || ReferenceEquals(_sources[slot], null)) return false;
             if (_positionEpoch != epoch)
             {
-                var pending = new ClearPositions { positions = _nativePositions }.Schedule(_nativePositions.Length, 128);
-                try
+                using var sample = PositionMarker.Auto();
+                // 무효 Transform 작업은 생략될 수 있다. 동일 강수 스텝 안에서도 슬롯 재등록은 새 세대로 구분한다.
+                if (_generation == uint.MaxValue)
                 {
-                    pending = new ReadPositions { slots = _nativeSlots, positions = _nativePositions }
-                        .ScheduleReadOnly(_access, 64, pending);
+                    for (int i = 0; i < _next; i++) _nativePositions[i] = default;
+                    _generation = 0;
                 }
-                finally { pending.Complete(); }
-                _nativePositions.CopyTo(_positions);
+                _generation++;
+                new ReadPositions { slots = _nativeSlots, positions = _nativePositions, generation = _generation }
+                    .ScheduleReadOnly(_access, 64, default).Complete();
+                NativeArray<PositionSample>.Copy(_nativePositions, _positions, _next);
                 _positionEpoch = epoch;
             }
-            if (_positions[slot].w == 0) return false;
-            position = _positions[slot];
+            if (_positions[slot].generation != _generation) return false;
+            position = _positions[slot].point;
             return true;
         }
 
@@ -131,10 +134,10 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             Array.Resize(ref slots, capacity); Array.Resize(ref indices, capacity);
             Array.Resize(ref references, capacity); Array.Resize(ref sources, capacity); Array.Resize(ref positions, capacity);
             var nativeSlots = new NativeArray<int>(capacity, Allocator.Persistent);
-            NativeArray<Vector4> nativePositions = default;
+            NativeArray<PositionSample> nativePositions = default;
             try
             {
-                nativePositions = new NativeArray<Vector4>(capacity, Allocator.Persistent);
+                nativePositions = new NativeArray<PositionSample>(capacity, Allocator.Persistent);
                 if (_nativeSlots.IsCreated) NativeArray<int>.Copy(_nativeSlots, nativeSlots, _access.length);
                 if (_access.isCreated) _access.capacity = capacity;
                 else _access = new TransformAccessArray(capacity);
@@ -159,8 +162,8 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             if (_nativePositions.IsCreated) _nativePositions.Dispose();
             _access = default; _nativeSlots = default; _nativePositions = default;
             _slots = _indices = _references = Array.Empty<int>();
-            _sources = Array.Empty<Transform>(); _positions = Array.Empty<Vector4>();
-            _next = 0; _positionEpoch = 0;
+            _sources = Array.Empty<Transform>(); _positions = Array.Empty<PositionSample>();
+            _next = 0; _positionEpoch = 0; _generation = 0;
         }
     }
 }

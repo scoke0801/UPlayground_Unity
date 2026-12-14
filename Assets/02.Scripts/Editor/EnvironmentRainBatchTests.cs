@@ -64,6 +64,28 @@ namespace UPlayGround.EditorTools.Tests
         }
 
         [Test]
+        public void ReusedSlotDoesNotExposeOldPositionWithinSameBatch()
+        {
+            var first = Create("이전 앵커", Origin).transform;
+            var next = Create("교체 앵커", Origin + Vector3.right).transform;
+            using var batch = new EnvironmentRainBatch();
+            const System.Reflection.BindingFlags flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic;
+            var register = typeof(EnvironmentRainBatch).GetMethod("RegisterPositions", flags);
+            var release = typeof(EnvironmentRainBatch).GetMethod("ReleasePositions", flags);
+            var read = typeof(EnvironmentRainBatch).GetMethod("TryReadPosition", flags);
+            object previous = register.Invoke(batch, new object[] { new[] { first } });
+            using (batch.Begin())
+            {
+                Assert.That(read.Invoke(batch, new object[] { previous, 0, Vector3.zero }), Is.True);
+                release.Invoke(batch, new[] { previous });
+                object replacement = register.Invoke(batch, new object[] { new[] { next } });
+                UnityEngine.Object.DestroyImmediate(next.gameObject);
+                Assert.That(read.Invoke(batch, new object[] { replacement, 0, Vector3.zero }), Is.False);
+                batch.Complete();
+            }
+        }
+
+        [Test]
         public void SharedPositionReferencesAndDisposedRegistrationsDoNotStealNewOwners()
         {
             var point = Create("공유 앵커", Origin).transform;
@@ -109,6 +131,8 @@ namespace UPlayGround.EditorTools.Tests
             var current = typeof(EnvironmentController).GetProperty("Current").GetSetMethod(true);
             var read = typeof(EnvironmentRainBatch).GetMethod("GetRain",
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var readReceiver = typeof(EnvironmentRainBatch).GetMethod("GetReceiverRain",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
             ready.Invoke(weather, new object[] { true });
             current.Invoke(weather, new object[] { new EnvironmentSchedule.Sample { Rain = 0.25f } });
             using var first = new EnvironmentRainBatch();
@@ -119,11 +143,13 @@ namespace UPlayGround.EditorTools.Tests
                 {
                     Assert.That(read.Invoke(first, new object[] { weather, Origin }), Is.EqualTo(0.25f));
                     current.Invoke(weather, new object[] { new EnvironmentSchedule.Sample { Rain = 0.75f } });
+                    Assert.That(readReceiver.Invoke(first, new object[] { weather, root.transform }), Is.EqualTo(0.25f));
                     Assert.That(read.Invoke(first, new object[] { weather, Origin }), Is.EqualTo(0.25f));
                     first.Complete();
                 }
                 using (second.Begin())
                 {
+                    Assert.That(readReceiver.Invoke(second, new object[] { weather, root.transform }), Is.EqualTo(0.75f));
                     Assert.That(read.Invoke(second, new object[] { weather, Origin }), Is.EqualTo(0.75f));
                     second.Complete();
                 }
@@ -131,6 +157,7 @@ namespace UPlayGround.EditorTools.Tests
                 using (first.Begin())
                 {
                     Assert.That(read.Invoke(first, new object[] { weather, Origin }), Is.EqualTo(0));
+                    Assert.That(readReceiver.Invoke(first, new object[] { weather, null }), Is.EqualTo(0));
                     first.Complete();
                 }
             }

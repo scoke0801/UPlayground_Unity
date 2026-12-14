@@ -310,7 +310,7 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             _rainEpoch = 0;
             if (_batchRainSamples == null || _rainSamples != null && _batchRainSamples.Length < _rainSamples.Length) return;
             _rainEpoch = batch.Epoch;
-            _batchRain = batch.GetRain(_weather, _rainReceiver.position);
+            _batchRain = batch.GetReceiverRain(_weather, _rainReceiver);
             _batchRainSampleCount = 0;
             if (_batchRain <= 0 || _rainSamples == null) return;
             for (int i = 0; i < _rainSamples.Length; i++)

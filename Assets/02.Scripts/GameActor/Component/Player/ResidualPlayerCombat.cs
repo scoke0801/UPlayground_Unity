@@ -31,6 +31,9 @@ namespace UPlayGround.Components
 
         private CompanionActor _companion;
         public bool IsCompanion => _companion != null;
+        internal bool CompanionHit { get; private set; }
+        internal bool StartedContact { get; private set; }
+        private bool _breakSoundPlayed;
         private PlayerActor _ownerPlayer;
 
         public void BindCompanion(CompanionActor owner)
@@ -45,6 +48,9 @@ namespace UPlayGround.Components
 
         public void PrepareCompanionAttack(AbilityAttackInfo info, AttackData data)
         {
+            CompanionHit = false;
+            StartedContact = false;
+            _breakSoundPlayed = false;
             EndCollision();
             _hitTargets.Clear();
             _attackInfoBase = info?.baseInfo;
@@ -140,6 +146,7 @@ namespace UPlayGround.Components
         /// </summary>
         public void BeginCollision(in CollisionRequest request)
         {
+            StartedContact = true;
             ClearHitTargets();
             SetHitPhaseIndex(request.HitPhaseIndex);
 
@@ -200,6 +207,7 @@ namespace UPlayGround.Components
 
         public void SetEnableCollision(bool enabled)
         {
+            if (enabled) StartedContact = true;
             if (enabled)
                 BeginHitboxWindow();
             else
@@ -265,28 +273,7 @@ namespace UPlayGround.Components
                 return;
             }
 
-            _attackData.hitPhaseIndex = hitPhaseIndex;
-            _attackData.environment = phase.ResolveEnvironment(_attackData.imbuedEnvironmentHeat);
-            _attackData.damage = UPlayGround.Util.ApplyRandomValue(
-                phase.damage, -0.2f, 0.2f) * _attackData.damageMultiplier;
-            _attackData.poiseDamage = phase.poiseDamage * _attackData.poiseMultiplier;
-            _attackData.breakDamage = phase.breakDamage
-                                      * _attackData.poiseMultiplier
-                                      * _attackData.breakDamageMultiplier;
-            _attackData.reactionDuration = phase.reactionDuration;
-            _attackData.forceReaction = phase.forceReaction;
-            _attackData.forceBreakExpose = phase.forceBreakExpose;
-            _attackData.reactionType = phase.reactionType;
-            _attackData.hitParticleName = phase.hitParticleName;
-            _attackData.pullForce = phase.pullForce;
-            _attackData.airborneForce = phase.airborneForce;
-            _attackData.knockbackForce = phase.knockBackForce;
-            _attackData.knockbackDrag = phase.knockBackDrag;
-            _attackData.victimForcedMotionSlot = phase.victimForcedMotionSlot;
-            _attackData.guaranteedReaction = phase.guaranteedReaction;
-            _attackData.reactionData = phase.reactionProfile?.Resolve();
-            _attackData.reactionProfile = phase.reactionProfile;
-            _attackData.motionImpact = default;
+            PlayerAttackController.ApplyHitPhase(_attackData, phase, hitPhaseIndex);
 
             if (_companion == null) Debug.Log($"[ResidualAttack] Hit phase applied. phase={hitPhaseIndex}, damage={_attackData.damage}, group={phase.hitboxGroupId}");
         }
@@ -375,7 +362,27 @@ namespace UPlayGround.Components
 
                 _hitTargets.Add(hit.Damageable);
                 CombatResult result = hit.Damageable.ReceiveHit(HitRequest.FromAttackData(_attackData));
-                if (_companion != null) continue;
+                if (_companion != null)
+                {
+                    if (result.DamageApplied && result.FinalDamage > 0f)
+                    {
+                        CompanionHit = true;
+                        CombatFeedbackDispatcher.ShowHitFx(GetHitFxKey(_attackData), hit.HitPoint, hit.AttackDirection);
+                        if (hit.Damageable is MonsterActor enemy && enemy.IsAlive() && enemy.BreakGauge != null
+                            && enemy.BreakGauge.LinkPartner == _companion && enemy.BreakGauge.IsExposed
+                            && enemy.BreakGauge.TryClaimCompanionResponse(enemy.BreakGauge.ExposureSequence))
+                        {
+                            ActorSvc.UI?.ShowDamageFloaterLabel(hit.HitPoint, "지금 공격!", result.FloaterStyle);
+                            if (!_breakSoundPlayed && Svc.Party?.ExecutionPolicy is { } policy
+                                && !string.IsNullOrEmpty(policy.exposure.sound))
+                            {
+                                _breakSoundPlayed = true;
+                                Svc.Sound?.PlaySfx(policy.exposure.sound, hit.HitPoint);
+                            }
+                        }
+                    }
+                    continue;
+                }
                 ShowDamageFloater(result);
                 ActorSvc.Objects?.ShowFX(GetHitFxKey(_attackData), hit.HitPoint);
                 OnAttackHit?.Invoke(_attackData);

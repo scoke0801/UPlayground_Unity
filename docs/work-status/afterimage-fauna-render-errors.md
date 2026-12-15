@@ -1,5 +1,9 @@
 # 잔상 텍스처 경고·환경 생물 MSAA 오류 수정
 
+## 현재 상태
+
+2026-12-14 [동료 전투 반복 검증](companion-combat.md) 중 라온 궁극기의 잔상 색상과 깊이 패스에서 서브메시 1개에 재질 2개가 연결됐다. `AfterimagePool_0`의 `AfterimagePart_3`과 `AfterimageDepth`에서 확인했다. [잔상 렌더러](../../Assets/02.Scripts/GameActor/Animation/MotionEvents/MotionEvent_Afterimage.cs)는 원본의 추가 패스용 재질을 제외하고 실제 메시 슬롯만 사용한다. 편집기 세션 `20261214_210658_027`에서 궁극기 두 번 사용. 라온 25m 이내 활성 메시 렌더러 31·33회 조회 중 베이크 잔상 누적 관찰 832·1,092건, 재질 초과 0건, 입력 중 경고 0건. 같은 렌더러의 반복 관찰을 포함한다. 잔상의 미술 품질과 RF01은 사용자 확인 대기.
+
 ## 원인과 반영 — 2026-11-15
 
 - 잔상: `ResolveMainTexture`가 `_BaseMap`·`_MainTex` 없는 VFX 머티리얼에서도 `Material.mainTexture`를 읽어 Unity 오류를 발생시켰다. 기존 두 속성 우선순위와 `[MainTexture]` 지원을 유지하면서, 대응 속성이 없으면 null을 반환한다.

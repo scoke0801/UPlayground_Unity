@@ -320,8 +320,12 @@ namespace UPlayGround.Data.Event
                     if (renderer == null || renderer is ParticleSystemRenderer)
                         continue;
 
-                    var materials = renderer.sharedMaterials;
-                    if (materials == null || materials.Length == 0)
+                    var skinnedMeshRenderer = renderer as SkinnedMeshRenderer;
+                    var meshFilter = skinnedMeshRenderer == null ? renderer.GetComponent<MeshFilter>() : null;
+                    var mesh = skinnedMeshRenderer != null ? skinnedMeshRenderer.sharedMesh : meshFilter?.sharedMesh;
+                    if (mesh == null) continue;
+                    var materials = VisibleSlots(renderer.sharedMaterials, mesh.subMeshCount);
+                    if (materials.Count == 0)
                         continue;
 
                     Material[] afterimageMaterials;
@@ -334,17 +338,21 @@ namespace UPlayGround.Data.Event
                     if (!built)
                         continue;
 
-                    if (renderer is SkinnedMeshRenderer skinnedMeshRenderer && skinnedMeshRenderer.sharedMesh != null)
+                    if (skinnedMeshRenderer != null)
                     {
                         _sourceRenderers.Add(new SourceRendererInfo(source, skinnedMeshRenderer, afterimageMaterials, depthMaterials, colorPropertyId, baseColor));
                         continue;
                     }
 
-                    var meshFilter = renderer.GetComponent<MeshFilter>();
-                    if (meshFilter != null && meshFilter.sharedMesh != null)
-                        _sourceRenderers.Add(new SourceRendererInfo(source, renderer, meshFilter, afterimageMaterials, depthMaterials, colorPropertyId, baseColor));
+                    _sourceRenderers.Add(new SourceRendererInfo(source, renderer, meshFilter, afterimageMaterials, depthMaterials, colorPropertyId, baseColor));
                 }
             }
+
+            // 원본의 추가 패스용 재질을 잔상으로 복제하면 같은 서브메시가 두 번 그려진다.
+            // 색상과 깊이 패스 모두 실제 메시 슬롯만 같은 순서로 사용한다.
+            private static ArraySegment<Material> VisibleSlots(Material[] materials, int subMeshes)
+                => materials == null || subMeshes <= 0 ? default
+                    : new ArraySegment<Material>(materials, 0, Mathf.Min(materials.Length, subMeshes));
 
             private void EnsurePool(int poolSize)
             {
@@ -384,17 +392,17 @@ namespace UPlayGround.Data.Event
                 _sourceRenderers.Clear();
             }
 
-            private static bool TryBuildAfterimageMaterials(Material[] sourceMaterials, out Material[] afterimageMaterials, out int colorPropertyId, out Color baseColor)
+            private static bool TryBuildAfterimageMaterials(ArraySegment<Material> sourceMaterials, out Material[] afterimageMaterials, out int colorPropertyId, out Color baseColor)
             {
                 afterimageMaterials = null;
                 colorPropertyId = -1;
                 baseColor = Color.white;
-                if (sourceMaterials == null || sourceMaterials.Length == 0)
+                if (sourceMaterials.Count == 0)
                     return false;
 
-                var result = new Material[sourceMaterials.Length];
+                var result = new Material[sourceMaterials.Count];
                 bool hasVisibleSlot = false;
-                for (int i = 0; i < sourceMaterials.Length; i++)
+                for (int i = 0; i < sourceMaterials.Count; i++)
                 {
                     Material source = sourceMaterials[i];
                     if (source == null)
@@ -428,19 +436,19 @@ namespace UPlayGround.Data.Event
             /// 실루엣용 색 재질과 깊이 선기록 재질을 슬롯별로 만든다.
             /// 깊이를 먼저 기록해야 반투명 단색에서도 옷 안쪽 메시가 겹쳐 보이지 않는다.
             /// </summary>
-            private static bool TryBuildSilhouetteMaterials(Material[] sourceMaterials, out Material[] colorMaterials, out Material[] depthMaterials, out int colorPropertyId, out Color baseColor)
+            private static bool TryBuildSilhouetteMaterials(ArraySegment<Material> sourceMaterials, out Material[] colorMaterials, out Material[] depthMaterials, out int colorPropertyId, out Color baseColor)
             {
                 colorMaterials = null;
                 depthMaterials = null;
                 colorPropertyId = -1;
                 baseColor = Color.white;
-                if (sourceMaterials == null || sourceMaterials.Length == 0)
+                if (sourceMaterials.Count == 0)
                     return false;
 
-                var colors = new Material[sourceMaterials.Length];
-                var depths = new Material[sourceMaterials.Length];
+                var colors = new Material[sourceMaterials.Count];
+                var depths = new Material[sourceMaterials.Count];
                 bool hasVisibleSlot = false;
-                for (int i = 0; i < sourceMaterials.Length; i++)
+                for (int i = 0; i < sourceMaterials.Count; i++)
                 {
                     Material source = sourceMaterials[i];
                     if (source == null)

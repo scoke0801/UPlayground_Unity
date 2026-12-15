@@ -16,6 +16,21 @@ namespace UPlayGround.Combat.Tests
         }
 
         [Test]
+        public void 잔상은_추가_패스를_제외하고_원본_슬롯_순서를_보존한다()
+        {
+            var runner = typeof(AfterimageEvent).GetNestedType("AfterimageEventRunner", BindingFlags.NonPublic);
+            var method = runner.GetMethod("VisibleSlots", BindingFlags.Static | BindingFlags.NonPublic);
+            var slots = new Material[2];
+            System.ArraySegment<Material> Select(int count) =>
+                (System.ArraySegment<Material>)method.Invoke(null, new object[] { slots, count });
+            Assert.AreEqual(0, Select(0).Count);
+            Assert.AreEqual(1, Select(1).Count);
+            Assert.AreEqual(2, Select(3).Count);
+            Assert.AreSame(slots, Select(1).Array);
+            Assert.AreEqual(0, Select(1).Offset);
+        }
+
+        [Test]
         public void NullMaterialReturnsNull()
         {
             Assert.IsNull(Resolve(null));

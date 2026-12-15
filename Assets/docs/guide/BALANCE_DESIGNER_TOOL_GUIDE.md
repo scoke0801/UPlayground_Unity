@@ -891,6 +891,18 @@ git status --short
 
 `MonsterStatGeneratorWindow`는 누락 생성 외에 **선택 행 덮어쓰기**를 지원한다. 체크한 몬스터(기존 statData 포함)를 커브로 재생성하며, 기존 에셋은 제자리 덮어쓰기(참조 링크 유지) + Undo + 확인 다이얼로그를 거친다. 보스 등 손튜닝 에셋은 체크 해제로 보호한다.
 
+### 권역 성장 시뮬레이션
+
+툴 런처 「게임플레이 / 밸런스 / 권역 성장 시뮬레이션」(`RegionProgressionWindow`). 월드 배치 데이터(`WorldPlacementDataSO`)의 몬스터 레벨·처치 경험치와 레벨 곡선으로 **방문 경로 × 플레이 성향**별 권역 도착 레벨을 계산하고, 도착 레벨 대비 배치 레벨 중앙값 차로 적정·어려움·벽·너무 쉬움을 판정한다. 읽기 전용이며 전투 승패는 계산하지 않는다.
+
+- 가정값은 `RegionProgressionProfileSO`(`Assets/10.Datas/Balance/`)에 둔다. 권역은 `cellId` 접두(가장 긴 일치)로 묶고, `cellId`가 빈 레코드는 가장 가까운 권역 기준점으로 귀속한다. 코드에 지역 이름을 쓰지 않는다.
+- 보상 모델 3종을 한 번에 비교한다. `LevelCurve`가 현행 런타임이다: `MonsterRespawnSettingsSO.CalculateKillExp(등급, 레벨)` = 레벨 필요 경험치 × `sameLevelKillExpRatio` × 등급 배율이며, `MonsterRespawnManager`가 배치·씬·재생성 개체에 주입한다. `DefinitionFlat`은 이 기능을 끈 이전 동작(정의 보상, 재생성만 등급 배율), `PlacementLevelScaled`는 정의 보상 × (1+율)^(배치−정의 레벨) 비교용이다. 처치 경험치 비율을 바꿀 때는 `Assets/10.Datas/Balance/MonsterRespawnSettings.asset`을 고치고 이 창으로 권역 도착 레벨을 다시 확인한다.
+- 인접 판정은 반경 안 조우 묶음끼리 최고 레벨 차가 임계 이상인 쌍을 표시한다. 높이 차가 `adjacencyMaxHeightDifference`를 넘는 다른 층과 보스(의도된 결전 지점)는 뺀다. 데이터 경고는 레벨 0 레코드, 성장 규칙 없는 종의 레벨 표기, 처치 경험치 0을 표시한다. 레벨 0 레코드는 경험치에만 넣고 레벨 통계·판정·인접 비교에서는 뺀다.
+- 경험치는 처치 단위로 파티원마다 지급하고 `LevelCurveSO`의 레벨 차 보정(`GetLevelGapMultiplier`, 런타임 `PartyManager`와 같은 식)을 곱한다. 파티 구성·합류 권역·벤치 여부는 프로필 `party`에 둔다.
+- 전투 열은 `RegionCombatModelProvider`가 계산한다. 파티원 = 기본 프로필 + 레벨까지의 스킬 포인트를 트리 전체에 고르게 투자한 기대값 + 레벨 구간 장비 밴드, 몬스터 = `MonsterStatCalculator.CalculateAtLevel`. 처치 시간은 정책대로 조작 캐릭터 단독 기준으로 판정하고 괄호에 동료 포함 값을 보인다. 위험도는 일반 등급만 합격 범위로 판정한다.
+- 종 구성은 프로필 `speciesFamilies`(접두·허용 권역)와 `maxDominantFamilyShare`로 판정한다. 배치 종을 바꿀 때는 새 GUID를 발급하고 캡슐이 기존 이하인지 확인한다.
+- 같은 계산을 `RegionProgressionWindow.BuildReportMarkdown(profile)`로 창 없이 실행할 수 있다. 계산기는 `UPlayGround.Data.Balance.RegionProgressionSimulator`이며 EditMode `RegionProgressionSimulatorTests`가 검증한다.
+
 ### 파티/캐릭터별 비교
 
 플레이어는 `CharacterActorType` 단위로 비교한다. `AbilitySetSO`와 `ActorStatSO`를 기준으로 비교하며, `PartyConfigSO`와 모델의 `CharacterModelData.abilitySet`에서 캐릭터별 시나리오를 자동 연결한다.

@@ -53,6 +53,11 @@ MonoBehaviour:
     m_SerializedLabels:
     - Database
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a7298f2ced7c9e84ea98b64fc478a340
+    m_Address: MonsterRespawnSettings
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d2d10791be7db9844ac959719e8eee6c
     m_Address: QuestDatabase
     m_ReadOnly: 0

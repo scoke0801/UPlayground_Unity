@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.MonsterActorProfileSO
   grade: 0
   level: 1
-  monsterScaling: {fileID: 0}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
   breakGaugeData: {fileID: 0}
   abilitySet: {fileID: 11400000, guid: e4ba67d84da258a42a1e4199111bc2ad, type: 2}
   combatDefensePolicy: {fileID: 0}

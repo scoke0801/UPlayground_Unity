@@ -1,5 +1,6 @@
 using UnityEngine;
 using UPlayGround.Data.EnumType;
+using UPlayGround.Data.Party;
 
 namespace UPlayGround.Data.World
 {
@@ -51,6 +52,46 @@ namespace UPlayGround.Data.World
         [Min(0f)] public float weakRewardMultiplier = 0.8f;
         [Min(0f)] public float normalRewardMultiplier = 1f;
         [Min(0f)] public float eliteRewardMultiplier = 1.35f;
+
+        [Header("레벨 곡선 처치 경험치")]
+        [Tooltip("켜면 처치 경험치를 몬스터의 현재 레벨로 계산한다. 끄면 정의 expReward(재생성 시 위 배율)를 쓴다.")]
+        public bool useLevelCurveKillExp = true;
+
+        [Tooltip("필요 경험치 곡선. 비어 있으면 PartyManager 폴백과 같은 100·L^1.5를 쓴다. 파티 성장 곡선과 같은 에셋을 지정한다.")]
+        public LevelCurveSO killExpLevelCurve;
+
+        [Tooltip("같은 레벨 일반 몬스터 1마리가 주는 경험치 = 그 레벨 필요 경험치 × 이 비율.")]
+        [Min(0f)] public float sameLevelKillExpRatio = DefaultSameLevelKillExpRatio;
+
+        [Min(0f)] public float weakKillExpMultiplier = 0.6f;
+        [Min(0f)] public float normalKillExpMultiplier = 1f;
+        [Min(0f)] public float eliteKillExpMultiplier = 2.75f;
+        [Min(0f)] public float bossKillExpMultiplier = 10f;
+
+        /// <summary>에셋 로드 전 폴백 인스턴스도 같은 값을 쓰도록 에셋 기본값과 맞춘다.</summary>
+        public const float DefaultSameLevelKillExpRatio = 0.1f;
+
+        /// <summary>레벨 곡선 기준 처치 경험치. 런타임 지급과 권역 성장 시뮬레이션이 함께 쓴다.</summary>
+        public long CalculateKillExp(MonsterActorGrade grade, int level)
+        {
+            int clamped = Mathf.Max(1, level);
+            double required = killExpLevelCurve != null
+                ? killExpLevelCurve.GetRequiredExp(clamped)
+                : System.Math.Max(1.0, System.Math.Round(FallbackCurveBaseExp * System.Math.Pow(clamped, FallbackCurveExponent), System.MidpointRounding.AwayFromZero));
+            double exp = required * sameLevelKillExpRatio * GetKillExpMultiplier(grade);
+            return (long)System.Math.Max(1.0, System.Math.Round(exp, System.MidpointRounding.AwayFromZero));
+        }
+
+        public float GetKillExpMultiplier(MonsterActorGrade grade) => grade switch
+        {
+            MonsterActorGrade.Weak => weakKillExpMultiplier,
+            MonsterActorGrade.Elite => eliteKillExpMultiplier,
+            MonsterActorGrade.Boss => bossKillExpMultiplier,
+            _ => normalKillExpMultiplier,
+        };
+
+        private const double FallbackCurveBaseExp = 100.0;
+        private const double FallbackCurveExponent = 1.5;
 
         public bool IsGradeRespawnable(MonsterActorGrade grade) => grade switch
         {

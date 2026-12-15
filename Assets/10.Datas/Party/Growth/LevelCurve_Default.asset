@@ -15,3 +15,7 @@ MonoBehaviour:
   baseExp: 100
   exponent: 1.5
   explicitTable: 
+  levelGapExpStep: 0.15
+  minLevelGapExpMultiplier: 0.3
+  maxLevelGapExpMultiplier: 2.5
+  maxBonusLevelGap: 3

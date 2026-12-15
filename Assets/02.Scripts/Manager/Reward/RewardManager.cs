@@ -85,7 +85,7 @@ namespace UPlayGround.Manager
                 if (target.ExperienceRecipient == RewardExperienceRecipient.Character)
                     party.AddExp(target.CharacterType, reward.exp);
                 else
-                    party.GrantBattleExpToRoster(reward.exp);
+                    party.GrantBattleExpToRoster(reward.exp, reward.sourceLevel);
             }
 
             PublishRewardGranted(new RewardGrantReceipt(reward, target));

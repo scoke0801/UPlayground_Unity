@@ -159,6 +159,7 @@ namespace UPlayGround.Manager
                     placedInstance = monster,
                     chaseDistance = monster.GetComponent<EnemyDetection>()?.MaxChaseDistanceFromAnchor,
                 };
+                ApplyPlacedKillReward(monster);
             }
             ApplyRespawnStatesToRegion(World.RegionOwnership.Resolve(scene));
         }
@@ -302,6 +303,7 @@ namespace UPlayGround.Manager
                 chaseDistance = monster.GetComponent<EnemyDetection>()?.MaxChaseDistanceFromAnchor,
             };
             _placements[(placement.mapId, guid)] = placement;
+            ApplyPlacedKillReward(monster);
 
             string mapId = World.RegionOwnership.Resolve(monster);
             if (WorldStateMgr != null
@@ -560,9 +562,24 @@ namespace UPlayGround.Manager
             float expMult = gradeMult * Mathf.Pow(1f + Settings.expPerLevelRate, levelDelta);
             float goldMult = gradeMult * Mathf.Pow(1f + Settings.goldPerLevelRate, levelDelta);
 
-            long exp = (long)Math.Round(monster.BaseExpReward * expMult);
+            // 레벨 곡선 보상은 등급 배율과 레벨이 이미 들어 있어 재생성 배율을 다시 곱하지 않는다.
+            long exp = Settings.useLevelCurveKillExp
+                ? Settings.CalculateKillExp(grade, targetLevel)
+                : (long)Math.Round(monster.BaseExpReward * expMult);
             int gold = Mathf.RoundToInt(monster.BaseGoldReward * goldMult);
             monster.SetRuntimeRewards(exp, gold);
+        }
+
+        /// <summary>
+        /// 첫 생성 개체의 처치 경험치를 현재 레벨(배치 레벨 적용 후) 기준으로 주입한다.
+        /// 배치 로더는 등록 전에 배치 레벨을 적용하므로 여기서 읽는 Level이 배치 레벨이다.
+        /// </summary>
+        private void ApplyPlacedKillReward(MonsterActor monster)
+        {
+            if (!Settings.useLevelCurveKillExp)
+                return;
+
+            monster.SetRuntimeRewards(Settings.CalculateKillExp(monster.Grade, monster.Level), monster.BaseGoldReward);
         }
 
         /// <summary>

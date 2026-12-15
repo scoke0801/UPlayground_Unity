@@ -1,0 +1,290 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea667e1d064c8c34c9d6e85aa8f59643, type: 3}
+  m_Name: RegionProgression_RiverBasin4km
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Balance.RegionProgressionProfileSO
+  placementData:
+  - {fileID: 11400000, guid: bc5e9127dc994f4f91bf413086adb41c, type: 2}
+  - {fileID: 11400000, guid: 24ece6b6fc19f5947a939ad069e8fd99, type: 2}
+  - {fileID: 11400000, guid: b6c413fddb41be34d9bac8882804509b, type: 2}
+  - {fileID: 11400000, guid: c0e2226e615814e48825284beec62913, type: 2}
+  - {fileID: 11400000, guid: acf41c0f516434045912011df668edb7, type: 2}
+  - {fileID: 11400000, guid: 2bda332022a839f4fb56c32820039e67, type: 2}
+  levelCurve: {fileID: 11400000, guid: d5a8ccffdeaa07b46a92429547dfdb75, type: 2}
+  respawnSettings: {fileID: 11400000, guid: a7298f2ced7c9e84ea98b64fc478a340, type: 2}
+  initialPlayerLevel: 1
+  battleMemberExpRate: 1
+  regions:
+  - regionId: A
+    displayName: "\uCCAB\uAE38\xB7\uD638\uC218 \uB9C8\uC744"
+    tier: 0
+    targetLevelMin: 1
+    targetLevelMax: 4
+    cellIdPrefixes:
+    - A
+    anchorXZ: {x: 2250, y: 1100}
+    defaultPlacementLevel: 0
+    questExp: 1920
+  - regionId: W
+    displayName: "\uC11C\uBD80\uC232"
+    tier: 1
+    targetLevelMin: 5
+    targetLevelMax: 10
+    cellIdPrefixes:
+    - W
+    anchorXZ: {x: 1250, y: 2050}
+    defaultPlacementLevel: 0
+    questExp: 0
+  - regionId: P
+    displayName: "\uB0A8\uBD80\uD56D\uAD6C"
+    tier: 1
+    targetLevelMin: 5
+    targetLevelMax: 10
+    cellIdPrefixes:
+    - P
+    anchorXZ: {x: 2700, y: 450}
+    defaultPlacementLevel: 0
+    questExp: 0
+  - regionId: Q
+    displayName: "\uCC44\uC11D\uC7A5"
+    tier: 1
+    targetLevelMin: 5
+    targetLevelMax: 10
+    cellIdPrefixes:
+    - Q
+    anchorXZ: {x: 2900, y: 2250}
+    defaultPlacementLevel: 0
+    questExp: 0
+  - regionId: ES
+    displayName: "\uB3D9\uC548"
+    tier: 1
+    targetLevelMin: 5
+    targetLevelMax: 10
+    cellIdPrefixes:
+    - E01
+    - E02
+    - E03
+    anchorXZ: {x: 3300, y: 1100}
+    defaultPlacementLevel: 0
+    questExp: 0
+  - regionId: M
+    displayName: "\uC9C0\uD558\uAC31\uB3C4"
+    tier: 2
+    targetLevelMin: 10
+    targetLevelMax: 16
+    cellIdPrefixes:
+    - M
+    anchorXZ: {x: 3220, y: 2230}
+    defaultPlacementLevel: 0
+    questExp: 0
+  - regionId: D
+    displayName: "\uB3D9\uBD80\uC0AC\uB9C9"
+    tier: 2
+    targetLevelMin: 10
+    targetLevelMax: 16
+    cellIdPrefixes:
+    - D
+    anchorXZ: {x: 3650, y: 1500}
+    defaultPlacementLevel: 0
+    questExp: 0
+  - regionId: N
+    displayName: "\uBD81\uBD80\uB2AA"
+    tier: 3
+    targetLevelMin: 17
+    targetLevelMax: 25
+    cellIdPrefixes:
+    - N
+    anchorXZ: {x: 2200, y: 2850}
+    defaultPlacementLevel: 0
+    questExp: 0
+  - regionId: IS
+    displayName: "\uC678\uACFD \uC12C"
+    tier: 3
+    targetLevelMin: 17
+    targetLevelMax: 25
+    cellIdPrefixes:
+    - E04
+    - E05
+    anchorXZ: {x: 1080, y: 900}
+    defaultPlacementLevel: 0
+    questExp: 0
+  - regionId: F
+    displayName: "\uC124\uC0B0"
+    tier: 3
+    targetLevelMin: 17
+    targetLevelMax: 25
+    cellIdPrefixes:
+    - F
+    anchorXZ: {x: 3050, y: 3150}
+    defaultPlacementLevel: 0
+    questExp: 0
+  routes:
+  - routeName: "\uC11C\uCABD \uBA3C\uC800"
+    regionOrder:
+    - A
+    - W
+    - P
+    - ES
+    - Q
+    - M
+    - D
+    - N
+    - IS
+    - F
+  - routeName: "\uB0A8\uCABD \uBA3C\uC800"
+    regionOrder:
+    - A
+    - P
+    - ES
+    - W
+    - Q
+    - D
+    - M
+    - N
+    - IS
+    - F
+  - routeName: "\uB3D9\uCABD \uBA3C\uC800"
+    regionOrder:
+    - A
+    - Q
+    - ES
+    - P
+    - W
+    - M
+    - D
+    - IS
+    - N
+    - F
+  - routeName: "\uB2AA\xB7\uC124\uC0B0 \uBA3C\uC800(\uB3CC\uC9C4)"
+    regionOrder:
+    - A
+    - N
+    - F
+    - IS
+    - D
+    - M
+    - Q
+    - ES
+    - P
+    - W
+  playStyles:
+  - styleName: "\uBCF8\uC120 \uC704\uC8FC"
+    encounterClearRatio: 0.5
+    fightsBosses: 0
+    respawnClears: 0
+    questCompletionRatio: 0.5
+  - styleName: "\uBCF4\uD1B5"
+    encounterClearRatio: 0.8
+    fightsBosses: 1
+    respawnClears: 0
+    questCompletionRatio: 0.8
+  - styleName: "\uC644\uC804 \uACF5\uB7B5+\uC7AC\uC0AC\uB0E5 1\uD68C"
+    encounterClearRatio: 1
+    fightsBosses: 1
+    respawnClears: 1
+    questCompletionRatio: 1
+  rewardModel: 2
+  placementExpPerLevelRate: 0.08
+  party:
+  - character: 1
+    joinRegionId: 
+    battleMember: 1
+  - character: 11
+    joinRegionId: A
+    battleMember: 1
+  - character: 2
+    joinRegionId: P
+    battleMember: 0
+  reserveMemberExpRate: 0.65
+  referenceLoopDps: 58.593952
+  companionDamageUptime: 0.35
+  equipmentBands:
+  - levelMin: 1
+    healthBonus: 0.335
+    attackBonus: 0.335
+    defenseAdd: 0.005
+    critAdd: 0.05
+  - levelMin: 10
+    healthBonus: 0.348
+    attackBonus: 0.35
+    defenseAdd: 0.006
+    critAdd: 0.06
+  - levelMin: 15
+    healthBonus: 0.361
+    attackBonus: 0.365
+    defenseAdd: 0.0072
+    critAdd: 0.08
+  - levelMin: 25
+    healthBonus: 0.374
+    attackBonus: 0.38
+    defenseAdd: 0.0086
+    critAdd: 0.1
+  weakTtk:
+    min: 1
+    max: 2
+  normalTtk:
+    min: 3
+    max: 6
+  eliteTtk:
+    min: 35
+    max: 60
+  bossTtk:
+    min: 90
+    max: 180
+  maxDangerIndex: 1.35
+  minDangerIndex: 0.75
+  maxLevelsPerRegion: 3
+  comfortableGap: 2
+  wallGap: 5
+  trivialGap: 5
+  adjacencyRadius: 350
+  adjacencyLevelGap: 5
+  adjacencyMaxHeightDifference: 12
+  speciesFamilies:
+  - label: "\uC778\uAC04\uD615"
+    actorIdPrefixes:
+    - Enemy_Random
+    allowedRegionIds:
+    - A
+    - W
+    - P
+    - ES
+    - F
+  - label: "\uC2A4\uCF08\uB808\uD1A4"
+    actorIdPrefixes:
+    - Skeleton
+    allowedRegionIds: []
+  - label: "\uC784\uD504"
+    actorIdPrefixes:
+    - Imp
+    allowedRegionIds: []
+  - label: "\uAC70\uBBF8"
+    actorIdPrefixes:
+    - Spider
+    allowedRegionIds: []
+  - label: "\uC2DD\uBB3C"
+    actorIdPrefixes:
+    - Plant
+    - ChildPlant
+    - RootPlant
+    - Ent
+    - StumpTreant
+    allowedRegionIds: []
+  - label: "\uADF8\uB9AC\uD540"
+    actorIdPrefixes:
+    - Griffin
+    allowedRegionIds: []
+  - label: "\uACE8\uB818"
+    actorIdPrefixes:
+    - Golem
+    allowedRegionIds: []
+  maxDominantFamilyShare: 0.5

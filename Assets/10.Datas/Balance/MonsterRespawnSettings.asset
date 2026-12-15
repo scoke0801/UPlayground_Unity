@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13e7f4cd7829daf42ae65a13464e5da8, type: 3}
+  m_Name: MonsterRespawnSettings
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.World.MonsterRespawnSettingsSO
+  weakIntervalMinutes: 240
+  normalIntervalMinutes: 360
+  eliteIntervalMinutes: 720
+  respawnWeak: 1
+  respawnNormal: 1
+  respawnElite: 1
+  respawnBoss: 0
+  levelUpPerGameDay: 0.5
+  respawnCountPerLevel: 3
+  maxRespawnLevelBonus: 20
+  minRespawnLevel: 1
+  expPerLevelRate: 0.08
+  goldPerLevelRate: 0.08
+  weakRewardMultiplier: 0.8
+  normalRewardMultiplier: 1
+  eliteRewardMultiplier: 1.35
+  useLevelCurveKillExp: 1
+  killExpLevelCurve: {fileID: 11400000, guid: d5a8ccffdeaa07b46a92429547dfdb75, type: 2}
+  sameLevelKillExpRatio: 0.1
+  weakKillExpMultiplier: 0.6
+  normalKillExpMultiplier: 1
+  eliteKillExpMultiplier: 2.75
+  bossKillExpMultiplier: 10

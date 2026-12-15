@@ -388,6 +388,8 @@ namespace UPlayGround.Manager
         bool IsCharacterUnlocked(CharacterActorType type);
         CharacterUnlockResult EnsureCharacterUnlocked(CharacterActorType type);
         void GrantBattleExpToRoster(long amount);
+        /// <summary>몬스터 처치 경험치. 캐릭터마다 sourceLevel과의 레벨 차로 성장 곡선의 보정 배율을 곱한다.</summary>
+        void GrantBattleExpToRoster(long amount, int sourceLevel);
         bool AddExp(CharacterActorType type, long amount);
         bool IsMaxLevel(CharacterActorType type);
         void HealAllParty(bool reviveDowned);

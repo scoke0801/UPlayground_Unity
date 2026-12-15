@@ -9,6 +9,10 @@
 
 > 2026-12-05부터 비행은 행글라이더 장착이 필요하다. 아래 GI·GF 확인은 3등급(바람결 행글라이더)을 장착한 상태로 진행한다. 속도·고도·순항 소모 수치는 [등급 SO](river-basin-onboarding-flow.md#구현-2단계--행글라이더-장비-기반--2026-12-05)로 옮겼다.
 
+## 치트 패널 행글라이더 장착 버튼
+
+F11 치트 패널 `아이템` 탭에서 행글라이더(601~604)를 고르면 `행글라이더 장착` 버튼이 보인다. 미보유면 지급까지 함께 처리한다(`CheatManager.EquipGlider`). `Assembly-CSharp.csproj` 빌드 오류 0. Play·development 빌드 화면 확인은 사용자 테스트 대기다.
+
 ## 자동 검증·보존
 
 - PlayerGlidingMovementTests·PlayerCharacterInputsTests의 Editor EditMode **55/55 통과**, 실패/건너뜀0([MCP 원본](../../output/GlidingInput/editmode.json)). 실제 상태 `UpdateVelocity` 경로에 W/S/무입력을 전달하고 카메라 하향각-30/18/70도에서 같은 자동 전진·상하 방향을 확인했다. 입력 제한·약한 아날로그 값, 가속 해제 후 순항 복귀, 프레임률별 수직 변위, 기존 접촉/선회/스태미나/충돌 검사도 포함한다. 실제 사용자 입력이나 Play Mode 실행으로 표현하지 않는다.

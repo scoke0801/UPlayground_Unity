@@ -19,6 +19,7 @@ namespace UPlayGround.UI.DevCheat
 
         private Image            _itemIcon;
         private TextMeshProUGUI  _itemName, _itemIdText, _itemTypeText, _itemCountText, _itemDesc, _itemQtyText;
+        private Button           _itemEquipGliderButton;
 
         private static readonly (string label, ItemType? type)[] ItemCategories =
         {
@@ -90,6 +91,10 @@ namespace UPlayGround.UI.DevCheat
             // 액션
             var grant = MakeButton(right, "생성", AccentBtn, OnGrantItem, 20);
             SetSize(grant.gameObject, minH: 48, prefH: 48);
+            // 행글라이더를 고른 경우에만 보인다. 미보유면 지급까지 한 번에 처리한다.
+            _itemEquipGliderButton = MakeButton(right, "행글라이더 장착", AccentBtn, OnEquipGlider, 20);
+            SetSize(_itemEquipGliderButton.gameObject, minH: 48, prefH: 48);
+            _itemEquipGliderButton.gameObject.SetActive(false);
             var del = MakeButton(right, "삭제", DangerBtn, OnDeleteItem, 20);
             SetSize(del.gameObject, minH: 48, prefH: 48);
             var max = MakeButton(right, "최대치 지급 (99)", BtnBg, OnGrantMax, 18);
@@ -163,6 +168,9 @@ namespace UPlayGround.UI.DevCheat
             var inv = InventoryManager.Instance;
             ItemSO item = itemManager != null ? itemManager.GetItemData(_itemSelectedId) : null;
 
+            if (_itemEquipGliderButton != null)
+                _itemEquipGliderButton.gameObject.SetActive(item is EquipmentSO { equipSlot: EquipPosition.Glider });
+
             if (item == null)
             {
                 if (_itemName != null) _itemName.text = "-";
@@ -196,6 +204,15 @@ namespace UPlayGround.UI.DevCheat
         {
             if (_itemSelectedId < 0) return;
             CheatManager.Instance?.GrantItem(_itemSelectedId, _itemQuantity);
+            RefreshItemList();
+            RefreshItemDetail();
+        }
+
+        private void OnEquipGlider()
+        {
+            if (_itemSelectedId < 0) return;
+            if (CheatManager.Instance?.EquipGlider(_itemSelectedId) != true)
+                Debug.LogWarning($"[DevCheat] 행글라이더 장착 실패: ItemID {_itemSelectedId}");
             RefreshItemList();
             RefreshItemDetail();
         }

@@ -119,6 +119,8 @@ namespace UPlayGround.UI
         event Action OnPartyHealthRefreshed;
 
         PlayerActor ActiveCharacter { get; }
+        bool TryGetRecovery(CharacterActorType member, out float progress);
+        CharacterActorType RecoveryBoostTarget { get; }
         CharacterActorType ActiveCharacterType { get; }
         CharacterActorType StoryProtagonistType { get; }
         int ActiveIndex { get; }
@@ -145,6 +147,10 @@ namespace UPlayGround.UI
         bool TryRespecSkillTree(CharacterActorType type);
         string GetEquippedSkillName(CharacterActorType type, int index);
         bool CycleEquippedSkill(CharacterActorType type, int index);
+        bool TryEquipSkill(CharacterActorType type, int index, string abilityId);
+        string GetEquippedSkillId(CharacterActorType type, int index);
+        string GetPoolSkillName(CharacterActorType type, string abilityId);
+        bool IsSkillGrantedAtStart(CharacterActorType type, string nodeId);
         bool CanSwapTo(int targetIndex);
         bool RequestSwapTo(int targetIndex);
         bool AddToBattle(CharacterActorType type);

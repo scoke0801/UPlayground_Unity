@@ -392,7 +392,6 @@ namespace UPlayGround
         public bool RescueAvailable { get; set; }
         public bool PartyDefeated { get; set; }
         public float CrisisRemaining { get; set; } = 1f;
-        public float RecoveryProgress { get; set; }
         public int RecoveryMedicine { get; set; }
         public int DownCount { get; set; }
         public Pose? SafeFooting { get; set; }

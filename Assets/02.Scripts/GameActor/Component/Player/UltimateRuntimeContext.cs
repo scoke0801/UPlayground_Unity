@@ -7,6 +7,11 @@ namespace UPlayGround.Components
 {
     public sealed class UltimateRuntimeContext
     {
+        public List<CompanionActor> Partners { get; } = new(3);
+        public float JointBonus { get; set; }
+        public float FxSpacing { get; set; }
+        public bool JointSpent { get; internal set; }
+
         public PlayerActor Caster { get; internal set; }
         public Transform PrimaryTarget { get; internal set; }
         public List<Transform> Targets { get; } = new();

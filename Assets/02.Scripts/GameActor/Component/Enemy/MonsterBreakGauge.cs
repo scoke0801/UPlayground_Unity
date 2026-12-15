@@ -34,6 +34,12 @@ namespace UPlayGround.Components
             return true;
         }
 
+        public CompanionActor LinkPartner { get; private set; }
+        public void CompleteLink(ulong sequence)
+        {
+            if (sequence == _exposureSequence) LinkPartner = null;
+        }
+
         public bool IsExposed => _isExposed;
         public ulong ExposureSequence => _exposureSequence;
         public bool IsRepeatCooldown => _repeatCooldownTimer > 0f;
@@ -149,8 +155,6 @@ namespace UPlayGround.Components
 
             float finalBreakDamage = breakDamage * (1f - Mathf.Clamp01(_data.breakResist));
             float previousGauge = _currentGauge;
-            if (source is CompanionActor)
-                finalBreakDamage = Mathf.Min(finalBreakDamage, Mathf.Max(0f, _currentGauge - 1f));
             _currentGauge = Mathf.Max(0f, _currentGauge - finalBreakDamage);
             RefreshUi();
 
@@ -194,6 +198,7 @@ namespace UPlayGround.Components
             _exposedTimer = Mathf.Max(0.1f, _data.exposedDuration);
             RefreshUi();
             OnBreakExposed?.Invoke(this);
+            LinkPartner = source as CompanionActor;
             MonsterBreakSignals.Publish(_owner, source, ++_exposureSequence);
         }
 
@@ -202,6 +207,7 @@ namespace UPlayGround.Components
             if (!_isExposed) return;
 
             _isExposed = false;
+            LinkPartner = null;
             float ratio = consumed
                 ? _data.resetGaugeRatioOnSpecialAttack
                 : _data.resetGaugeRatioOnExpire;
@@ -231,6 +237,7 @@ namespace UPlayGround.Components
         {
             _currentGauge = Mathf.Clamp(value, 0f, MaxGauge);
             _isExposed = false;
+            LinkPartner = null;
             _exposedTimer = 0f;
             _repeatCooldownTimer = 0f;
             RefreshUi();

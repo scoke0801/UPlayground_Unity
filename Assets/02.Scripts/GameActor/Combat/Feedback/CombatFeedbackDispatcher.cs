@@ -277,7 +277,7 @@ namespace UPlayGround.Combat
 
         public static void ApplyPlayerAttackHitFeedback(
             AttackData attack, in PlayerAttackHitFeedbackProfile profile, GameActor victim,
-            bool killed, bool exposed, bool external, bool victimOnly = false)
+            bool killed, bool exposed, bool external, bool victimOnly = false, PlayerImpactRole? contactRole = null)
         {
             if (attack == null) return;
             if (victimOnly && (victim == null || killed || GameCombatMgr == null
@@ -290,7 +290,7 @@ namespace UPlayGround.Combat
             float duration, scale, pulse;
             if (policy != null)
             {
-                var tier = policy.ResolveContact(attack.attackKind, counter, attack.impactRole, exposed);
+                var tier = policy.ResolveContact(attack.attackKind, counter, contactRole ?? attack.impactRole, exposed);
                 camera = new PlayerAttackHitFeedbackProfile(tier.punch, tier.punch, tier.punch,
                     tier.punchDuration, tier.punchDuration, tier.punchDuration, tier.shake, tier.shake);
                 skipCamera |= tier.skipCamera;
@@ -314,7 +314,7 @@ namespace UPlayGround.Combat
 
             if (State.ComboRouteRunner.DebugLog && !victimOnly)
                 Diagnostics.RuntimeLog.Trace(Diagnostics.RuntimeLogCategory.Combat,
-                    $"[대표 타격] 모션={attack.motionKey} 단계={attack.hitPhaseIndex} 역할={attack.impactRole} " +
+                    $"[대표 타격] 모션={attack.motionKey} 단계={attack.hitPhaseIndex} 역할={contactRole ?? attack.impactRole} " +
                     $"노출={exposed} 운동표본={attack.HasMotionImpact} 정지요청={duration:F4} 시각={Time.unscaledTime:F4}",
                     attack.attacker);
             if (!skipCamera) CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attack), camera);

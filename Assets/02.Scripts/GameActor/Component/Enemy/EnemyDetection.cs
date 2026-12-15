@@ -345,12 +345,19 @@ namespace UPlayGround.Components
                 transform.position,
                 _detectionRadius,
                 _overlapBuffer,
-                candidateLayers);
+                candidateLayers, QueryTriggerInteraction.Collide);
 
+            Transform nearest = null;
+            float best = float.PositiveInfinity;
             for (int i = 0; i < count; i++)
             {
-                Transform potentialTarget = _overlapBuffer[i].transform;
-                
+                var actor = CombatHitDetector.ResolveDamageable(_overlapBuffer[i]) as GameActor;
+                if (actor == null || actor == _owner || !actor.isActiveAndEnabled || !actor.IsCombatAvailable
+                    || !CombatRelationUtility.CanTarget(_owner, actor)) continue;
+                Transform potentialTarget = actor.transform;
+                float distance = (potentialTarget.position - transform.position).sqrMagnitude;
+                if (distance >= best || distance > _detectionRadius * _detectionRadius) continue;
+
                 // 시야각 체크
                 if (!IsInFieldOfView(potentialTarget))
                     continue;
@@ -359,11 +366,10 @@ namespace UPlayGround.Components
                 if (IsObstructed(potentialTarget))
                     continue;
                 
-                // 타겟 발견
-                AcquireTarget(potentialTarget, acquiredExternally: false);
-                // 공용 전투 레이어에는 자신·아군도 포함되므로 획득 거부 뒤 다음 후보를 계속 검사한다.
-                if (HasTarget) break;
+                nearest = actor.transform;
+                best = distance;
             }
+            if (nearest != null) AcquireTarget(nearest, acquiredExternally: false);
         }
 
         private bool IsTargetValid(Transform target)
@@ -412,7 +418,7 @@ namespace UPlayGround.Components
             targetActor = candidate != null
                 ? candidate.GetComponentInParent<GameActor>()
                 : null;
-            if (targetActor == null || targetActor == _owner)
+            if (targetActor == null || targetActor == _owner || !targetActor.isActiveAndEnabled)
                 return false;
 
             _owner ??= GetComponent<GameActor>();
@@ -456,7 +462,7 @@ namespace UPlayGround.Components
 
         private void LostTarget()
         {
-            Debug.Log($"[EnemyDetection] 타겟 상실: {_currentTarget?.name}");
+
             _currentTarget = null;
             _targetAcquiredExternally = false;
             _targetAcquiredTime = 0f;

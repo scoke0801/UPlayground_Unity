@@ -1057,6 +1057,7 @@ namespace UPlayGround.State
                     }
 
                     _abilityExecutionHandle = prepared;
+                    if ((PlayerSkillSlot)i == PlayerSkillSlot.Ultimate) _combat.BeginMotionUltimate();
                     return _currentAttack.motionAsset;
                 }
 

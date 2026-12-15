@@ -11,6 +11,138 @@ namespace UPlayGround.Ability.Tests
             "Assets/10.Datas/Party/PartyConfig.asset").companions;
 
         [Test]
+        public void 공격_후_적이_교차해도_한_보폭_밖으로_벗어나기_전까지_대기한다()
+        {
+            var rules = Rules;
+            var footwork = new CompanionFootwork();
+            float edge = rules.reach + rules.stopDistance * 0.5f;
+            Assert.IsFalse(footwork.Hold(edge * edge, true, rules));
+            foreach (float x in new[] { rules.reach, 0f, -rules.reach, -edge, -rules.reach, -edge })
+                Assert.IsTrue(footwork.Hold(x * x, true, rules));
+            Assert.IsFalse(footwork.Hold(0f, false, rules));
+            Assert.IsTrue(footwork.Hold(0f, true, rules));
+            float escaped = rules.reach + rules.stopDistance * 2;
+            Assert.IsFalse(footwork.Hold(escaped * escaped, true, rules));
+            Assert.IsFalse(footwork.Hold(edge * edge, true, rules));
+        }
+
+        [Test]
+        public void 측면은_출발한_방향을_유지하고_도착하거나_회복하면_멈춘다()
+        {
+            var rules = Rules;
+            var footwork = new CompanionFootwork();
+            Vector3 side = Vector3.right * (rules.reach - rules.stopDistance);
+            footwork.ChooseFlank(side);
+            foreach (var origin in new[] { Vector3.forward, Vector3.back, Vector3.left })
+            {
+                var target = Vector3.forward * 0.2f;
+                Assert.IsTrue(footwork.ContinueFlank(origin, target, rules.stopDistance, out var slot));
+                Assert.AreEqual(target + side, slot);
+            }
+            Assert.IsFalse(footwork.ContinueFlank(side + Vector3.up, Vector3.zero, rules.stopDistance, out _));
+            footwork.Hold(0f, true, rules);
+            Assert.IsFalse(footwork.ContinueFlank(Vector3.left, Vector3.zero, rules.stopDistance, out _));
+        }
+
+        [Test]
+        public void 복귀한_동료의_등_뒤로_붙은_적만_교대_범위_안에서_다시_상대한다()
+        {
+            var rules = Rules;
+            float gap = CompanionSteering.PursuitRange(rules, false) - rules.stopDistance;
+            float near = gap + rules.reach;
+            Assert.IsTrue(CompanionSteering.CanEngage(rules, near * near, rules.reach * rules.reach, false));
+            float far = rules.reach + rules.stopDistance;
+            Assert.IsFalse(CompanionSteering.CanEngage(rules, near * near, far * far, false));
+            Assert.IsTrue(CompanionSteering.CanEngage(rules, near * near, far * far, true));
+            float outside = rules.exchangeRange + rules.stopDistance;
+            Assert.IsFalse(CompanionSteering.CanEngage(rules, outside * outside, 1f, true));
+            Assert.IsFalse(CompanionSteering.CanEngage(rules, outside * outside, 1f, false));
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 등_뒤_표적에게_한_프레임에_돌아서서_공격하지_않는다(int fps)
+        {
+            float step = Rules.turnSpeed / fps;
+            var facing = Quaternion.identity;
+            var target = Vector3.back + Vector3.up;
+            Assert.IsFalse(CompanionSteering.CanFaceThisFrame(Vector3.forward, target, step));
+            for (int frame = 0; frame < Mathf.CeilToInt(180f / step); frame++)
+            {
+                if (CompanionSteering.CanFaceThisFrame(facing * Vector3.forward, target, step)) break;
+                facing = Quaternion.RotateTowards(facing, Quaternion.LookRotation(Vector3.back), step);
+            }
+            Assert.IsTrue(CompanionSteering.CanFaceThisFrame(facing * Vector3.forward, target, step));
+            Assert.IsFalse(CompanionSteering.CanFaceThisFrame(Vector3.forward, Vector3.up, step));
+        }
+
+        [Test]
+        public void 회피와_짧은_복귀는_적에게_등을_보이지_않는다()
+        {
+            var rules = Rules;
+            var step = Vector3.back * rules.runSpeed / 30f;
+            Assert.IsTrue(CompanionSteering.ShouldBackpedal(step, Vector3.forward * rules.reach, rules));
+            Assert.IsTrue(CompanionSteering.ShouldBackpedal(step, Vector3.forward * rules.dodgeDistance, rules));
+            Assert.IsFalse(CompanionSteering.ShouldBackpedal(step, Vector3.back, rules));
+            Assert.IsFalse(CompanionSteering.ShouldBackpedal(step, Vector3.right, rules));
+            Assert.IsFalse(CompanionSteering.ShouldBackpedal(step, Vector3.forward * rules.radius, rules));
+            Assert.IsFalse(CompanionSteering.ShouldBackpedal(step, Vector3.up, rules));
+        }
+
+        [Test]
+        public void 자동_추격은_교대_범위에서_끊고_재진입_여유를_둔다()
+        {
+            var rules = Rules;
+            float chase = CompanionSteering.PursuitRange(rules, true);
+            Assert.That(chase, Is.LessThanOrEqualTo(rules.exchangeRange));
+            Assert.That(chase, Is.LessThanOrEqualTo(rules.radius));
+            Assert.That(CompanionSteering.PursuitRange(rules, false), Is.InRange(rules.breakResponseRange, chase - rules.stopDistance));
+            var limited = new PartyConfigSO.CompanionSettings { radius = 2, exchangeRange = 0 };
+            Assert.AreEqual(2f, CompanionSteering.PursuitRange(limited, true));
+        }
+
+        [Test]
+        public void 정지_중_합류해도_세_동료는_리더와_서로의_자리를_피한다()
+        {
+            var rules = Rules;
+            var trail = new CompanionTrail();
+            trail.Sample(Vector3.zero, Vector3.right, 0f, rules);
+            for (int i = 0; i < 3; i++)
+            {
+                Vector3 offset = CompanionSteering.FormationOffset(rules, i, trail.Forward, Vector3.right);
+                Assert.Less(offset.x, -rules.meleeSpacing);
+                for (int j = 0; j < i; j++)
+                    Assert.Greater(Vector3.Distance(offset,
+                        CompanionSteering.FormationOffset(rules, j, trail.Forward, Vector3.right)), rules.meleeSpacing);
+            }
+        }
+
+        [Test]
+        public void 추격_경계에서_적을_놓치면_교대_거리_안쪽까지_복귀한다()
+        {
+            var rules = Rules;
+            bool Return(float distance, bool returning, bool lost) =>
+                CompanionSteering.NeedsCombatReturn(rules, distance * distance, returning, lost);
+            Assert.IsFalse(Return(7f, false, false));
+            Assert.IsTrue(Return(7f, false, true));
+            Assert.IsTrue(Return(8.37f, false, false));
+            Assert.IsTrue(Return(6f, true, true));
+            Assert.IsFalse(Return(5.5f, true, true));
+        }
+
+        [Test]
+        public void 준비_보폭은_정면에서_약간_벗어난_적만_사거리까지_따라간다()
+        {
+            var forward = Vector3.forward;
+            Vector3 Step(float z) => CompanionSteering.WindupStep(forward, forward * z, 2f, 0.5f);
+            Assert.AreEqual(Vector3.zero, Step(-2.2f));
+            Assert.AreEqual(Vector3.zero, Step(1.9f));
+            Assert.AreEqual(Vector3.zero, Step(2.6f));
+            Assert.AreEqual(forward * 0.25f, Step(2.25f));
+        }
+
+        [Test]
         public void 촬영_카메라는_플레이_카메라가_몸에_들어가도_동료를_표시한다()
         {
             var root = new GameObject("동료 가시성 검사");

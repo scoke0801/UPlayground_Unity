@@ -41,6 +41,25 @@ namespace UPlayGround.UI.Tests
             UnityEngine.Object.DestroyImmediate(_sprite);
         }
 
+        [Test]
+        public void 합동_컷인은_한_패널에서_참여_순서대로_전환한다()
+        {
+            var other = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 1f, 1f), Vector2.zero);
+            try
+            {
+                var request = new FaceStripRequest(_sprite, Color.blue, 0f, 3f, 0f, 0f, 0f, 0f, other, _sprite);
+                var face = _root.transform.Find("_face").GetComponent<Image>();
+                var frame = typeof(UIFaceStrip).GetMethod("ApplyFrame", BindingFlags.Instance | BindingFlags.NonPublic);
+                frame.Invoke(_strip, new object[] { request, 0.5f });
+                Assert.That(face.sprite, Is.SameAs(_sprite));
+                frame.Invoke(_strip, new object[] { request, 1.5f });
+                Assert.That(face.sprite, Is.SameAs(other));
+                frame.Invoke(_strip, new object[] { request, 2.5f });
+                Assert.That(face.sprite, Is.SameAs(_sprite));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(other); }
+        }
+
         private FaceStripRequest Request => new FaceStripRequest(
             _sprite, Color.blue, 0.2f, 0.5f, 0.1f, 0.05f, 0.01f, 0.1f);
 

@@ -3,6 +3,7 @@ using UPlayGround.Components;
 using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Party;
+using UPlayGround.Gameplay.Tag;
 using UPlayGround.State;
 
 namespace UPlayGround
@@ -19,6 +20,9 @@ namespace UPlayGround
         private bool _running;
         private bool _walking;
         private bool _canWalk;
+        private bool _canBackpedal;
+        private bool _canDodgeBack;
+        private GameplayTag _moveMotion;
         private float _speed;
         private float _outsideTime;
         private bool _presented;
@@ -85,6 +89,8 @@ namespace UPlayGround
             _combat.BindCompanion(this);
             PrepareHealth();
             _canWalk = Animator.HasMotion(MotionTags.Walk, true);
+            _canBackpedal = Animator.HasMotion(MotionTags.Run_B, true);
+            _canDodgeBack = Animator.HasMotion(MotionTags.Dodge_B, true);
             PrepareTravel();
         }
 
@@ -94,16 +100,32 @@ namespace UPlayGround
             if (residual) TakePlace(pose);
             var state = _leader.PlayerController?.CurrentState?.StateId;
             bool visible = (!confined || !IsAlive()) && _leader.gameObject.activeInHierarchy && state != null &&
-                state is not (ActorStateId.Swim or ActorStateId.SuperJumpGliding or ActorStateId.Dialogue
-                    or ActorStateId.Ultimate)
+                state is not (ActorStateId.Swim or ActorStateId.SuperJumpGliding or ActorStateId.Dialogue)
                 && !residual;
+            // 첫 배치는 시간 진행과 분리한다. 발판이 없는 동안 리더 위치에서 보이거나 맞지 않는다.
+            if (visible && !_placed) visible = TryFormationPlace(index, trail);
             if (visible != gameObject.activeSelf)
             {
+                _returning = false;
                 if (!visible) StopAttack();
                 gameObject.SetActive(visible);
                 ResetFollow();
             }
-            if (!visible || delta <= 0f) return;
+            if (!visible) return;
+
+            bool holding = IsHoldingForLeader;
+            if (holding)
+            {
+                // 진행 중인 타격도 끊는다. 연출 대상이 동료 판정에 먼저 맞으면 안 된다.
+                // 연출이 시간을 멈춰도 열린 판정이 남지 않도록 delta 검사보다 먼저 처리한다.
+                StopAttack();
+                ResetAttackChain();
+                _breakTarget = null;
+                _returning = false;
+                _guardTarget = null;
+                _hasOrder = false;
+            }
+            if (delta <= 0f) return;
 
             Transform leader = _leader.transform;
             float distanceSq = (transform.position - leader.position).sqrMagnitude;
@@ -116,31 +138,21 @@ namespace UPlayGround
             }
             bool stuck = _blocked >= _settings.stuckSeconds ||
                 distanceSq > _settings.regroupDistance * _settings.regroupDistance;
-            if (!_placed || (stuck && IsAlive() && !_attacking && Offscreen(transform.position)))
-            {
-                // 처음 합류하거나 화면 밖에서 복귀하는 경우에만 편성 순번을 사용한다.
-                Vector3 right = Vector3.Cross(Vector3.up, trail.Forward);
-                float flank = index < 2 ? (index == 0 ? -1 : 1) : 0;
-                float depth = index < 2 ? _settings.resumeDistance : _settings.departureRange.x;
-                var target = leader.position + right * flank * _settings.spacing - trail.Forward * depth;
-                if ((!_placed || Offscreen(target)) && TryGround(target, out var spawn) &&
-                    !Physics.CheckSphere(spawn + Vector3.up, _settings.bodyRadius, _settings.ground,
-                        QueryTriggerInteraction.Ignore))
-                    TakePlace(new Pose(spawn, leader.rotation));
-                if (!_placed) return;
-            }
+            if (stuck && IsAlive() && !_attacking && Offscreen(transform.position))
+                TryFormationPlace(index, trail);
             ShowDown(!IsAlive());
-            bool holding = IsLeaderFinishing;
-            if (holding)
+            // 빗나간 채 남은 모션과 마지막 이동 명령을 다음 BT 판단까지 끌고 가지 않는다.
+            if ((_attacking || (_hasOrder && !_returning && RescueTarget == null && Time.time >= _evadingUntil))
+                && (_target == null || !_target.IsCombatAvailable))
             {
-                // 진행 중인 타격도 끊는다. 처형 대상이 동료 판정에 먼저 맞으면 안 된다.
                 StopAttack();
-                _hasOrder = false;
+                FollowLeader();
+                PauseHere(leader.position);
             }
             if (_attacking || _down || Time.time < _riseUntil)
             {
                 ResetFollow();
-                if (_attacking && !_down) YieldDuringAttack(index, delta);
+                if (_attacking && !_down) AdjustAttackPosition(index, delta);
                 return;
             }
             if (holding)
@@ -150,7 +162,9 @@ namespace UPlayGround
             }
             if (_hasOrder)
             {
-                _destination = _order;
+                // BT는 접근할 자리를 정하고 두 판단 사이의 표적 이동은 매 프레임 반영한다.
+                _destination = _chaseOffset.HasValue && _target != null
+                    ? _target.transform.position + _chaseOffset.Value : _order;
                 _hasRestAnchor = false;
                 _gaze?.Release();
             }
@@ -158,8 +172,9 @@ namespace UPlayGround
             Move(index, delta, trail);
         }
 
-        private bool IsLeaderFinishing =>
-            _leader.PlayerController?.CurrentState?.StateId == ActorStateId.FinishAttack;
+        /// <summary>처형·궁극기처럼 조작 캐릭터의 연출이 진행 중인지 여부.</summary>
+        private bool IsHoldingForLeader =>
+            _leader.PlayerController?.CurrentState?.StateId is ActorStateId.FinishAttack or ActorStateId.Ultimate;
 
         private void StandBy()
         {
@@ -168,6 +183,18 @@ namespace UPlayGround
             _running = _walking = false;
             _presented = true;
             Animator?.PlayMotion(MotionTags.Idle, _settings.followBlend);
+        }
+
+        private bool TryFormationPlace(int index, CompanionTrail trail)
+        {
+            var leader = _leader.transform;
+            var target = leader.position + CompanionSteering.FormationOffset(
+                _settings, index, trail.Forward, leader.forward);
+            if ((_placed && !Offscreen(target)) || !TryGround(target, out var spawn) ||
+                Physics.CheckSphere(spawn + Vector3.up, _settings.bodyRadius, _settings.ground,
+                    QueryTriggerInteraction.Ignore)) return false;
+            TakePlace(new Pose(spawn, leader.rotation));
+            return true;
         }
 
         private bool TryGround(Vector3 point, out Vector3 result)
@@ -199,13 +226,17 @@ namespace UPlayGround
             return true;
         }
 
-        private bool TryAdvance(int index, Vector3 origin, Vector3 step, float delta, out bool straight)
+        private bool TryAdvance(int index, Vector3 origin, Vector3 step, float delta, out bool straight,
+            out GameplayTag motion)
         {
             straight = false;
-            bool joining = !_hasOrder && _travel == Travel.Joining;
+            motion = MotionTags.Run;
+            bool joining = _returning || (!_hasOrder && _travel == Travel.Joining);
             bool approaching = _hasOrder && _target != null && Time.time >= _evadingUntil && RescueTarget == null;
             Vector3 path = step;
-            if (joining || approaching)
+            // 짧은 회피 때도 동료와 리더를 가로지르지 않는다. 벽 우회는 교전 접근에만 쓴다.
+            bool avoidParty = joining || approaching || (_hasOrder && Time.time < _evadingUntil);
+            if (avoidParty)
             {
                 float gap = joining ? _settings.meleeSpacing : _settings.shoulderRoom;
                 foreach (var ally in _party.Values)
@@ -217,9 +248,26 @@ namespace UPlayGround
             bool detour = joining || approaching || (_hasOrder && RescueTarget != null);
             if (!_steering.TryStep(origin, path, step.magnitude, index, detour, _settings, out var landing))
                 return false;
-            if ((joining || approaching) && !HasRoom(origin, landing - origin, _settings.bodyRadius * 2))
+            if (avoidParty && !HasRoom(origin, landing - origin, _settings.bodyRadius * 2))
                 return false;
+            if (approaching && !CompanionSteering.CanFinishStride(origin, landing - origin,
+                    _target.transform.position, _settings.bodyRadius * 2)) return false;
+            if (approaching && _footwork.FlankChosen && !_chaseOffset.HasValue &&
+                !CompanionSteering.ClosesGap(origin, landing, _destination)) return false;
             var heading = Vector3.ProjectOnPlane(landing - origin, Vector3.up);
+            var threat = _returning ? _guardTarget : _target;
+            // 회피는 시작 때 정한 방향을 유지한다. 적이 옆을 스쳐도 도중에 달리기로 바꾸지 않는다.
+            if (_canDodgeBack && _hasOrder && Time.time < _evadingUntil)
+            {
+                heading = -heading;
+                motion = MotionTags.Dodge_B;
+            }
+            else if (_canBackpedal && _hasOrder && threat != null && (_returning || Time.time < _evadingUntil)
+                && CompanionSteering.ShouldBackpedal(heading, threat.transform.position - origin, _settings))
+            {
+                heading = -heading;
+                motion = MotionTags.Run_B;
+            }
             transform.SetPositionAndRotation(landing, Quaternion.RotateTowards(transform.rotation,
                 Quaternion.LookRotation(heading), delta * _settings.turnSpeed));
             straight = !_steering.Sliding && path == step;
@@ -231,6 +279,7 @@ namespace UPlayGround
             Vector3 origin = transform.position;
             Vector3 direction = Vector3.ProjectOnPlane(_destination - origin, Vector3.up);
             float distance = direction.magnitude;
+            var motion = MotionTags.Run;
             bool moving = distance > _settings.stopDistance && (_hasOrder || _travel != Travel.Waiting);
             if (!_hasOrder && !moving && _travel != Travel.Waiting) PauseHere(_leader.transform.position);
             _speed = moving && !_hasOrder
@@ -247,7 +296,7 @@ namespace UPlayGround
                     PauseHere(_leader.transform.position);
                     moving = false;
                 }
-                else if (TryAdvance(index, origin, step, delta, out bool straight))
+                else if (TryAdvance(index, origin, step, delta, out bool straight, out motion))
                 {
                     // 최종 보폭에서 멈춘다. 큰 월드 좌표의 반올림으로 다시 출발하지 않는다.
                     if (!_hasOrder && travel >= remaining && straight)
@@ -258,20 +307,37 @@ namespace UPlayGround
                 }
                 else
                 {
+                    if (_footwork.FlankChosen && !_chaseOffset.HasValue)
+                    {
+                        _footwork.Settle();
+                        _order = origin;
+                    }
                     _blocked += delta;
                     if (finishing) PauseHere(_leader.transform.position);
                     moving = false;
                 }
             }
             if (!moving) _steering = default;
+            var facing = _hasOrder ? _target : _guardTarget;
+            if (!moving && !_returning && RescueTarget == null && Time.time >= _evadingUntil
+                && facing != null && facing.IsCombatAvailable)
+            {
+                var toward = Vector3.ProjectOnPlane(facing.transform.position - origin, Vector3.up);
+                if (toward.sqrMagnitude > 0.001f)
+                    transform.rotation = Quaternion.RotateTowards(transform.rotation,
+                        Quaternion.LookRotation(toward), delta * _settings.turnSpeed);
+            }
             if (moving || direction.sqrMagnitude <= _settings.stopDistance * _settings.stopDistance) _blocked = 0;
             bool walk = moving && !_hasOrder && _canWalk &&
                 _speed < Mathf.Lerp(_settings.walkSpeed, _settings.runSpeed, _walking ? 0.6f : 0.3f);
-            if (_presented && moving == _running && walk == _walking) return;
+            if (!moving) motion = MotionTags.Idle;
+            else if (walk) motion = MotionTags.Walk;
+            if (_presented && moving == _running && motion == _moveMotion) return;
+            _moveMotion = motion;
             _walking = walk;
             _running = moving;
             _presented = true;
-            Animator?.PlayMotion(!moving ? MotionTags.Idle : walk ? MotionTags.Walk : MotionTags.Run,
+            Animator?.PlayMotion(motion,
                 _hasOrder ? _settings.blend : _settings.followBlend);
         }
     }

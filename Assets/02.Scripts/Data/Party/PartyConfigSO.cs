@@ -31,6 +31,16 @@ namespace UPlayGround.Data.Party
         public sealed class CompanionSettings
         {
             [Min(0)] public float breakResponseRange;
+            [Min(0)] public float linkBonus;
+            [Min(0)] public float jointBonusPerMember;
+            [Min(0)] public float jointFxSpacing;
+            public Color jointAccent;
+            [Min(0)] public float jointEntry;
+            [Min(0)] public float jointHoldPerFace;
+            [Min(0)] public float jointExit;
+            [Min(0)] public float jointFlash;
+            [Min(0)] public float targetRetention;
+            [Min(0)] public float sheatheDelay;
             [Min(0)] public float breakResponseSeconds;
             [Range(0, 180)] public float breakFlankAngle;
             public ScriptableObject behaviorTree;
@@ -47,7 +57,7 @@ namespace UPlayGround.Data.Party
             [Min(0)] public float blend;
             [Min(0)] public float spreadPenalty;
             [Min(0)] public float focusBonus;
-            [Range(0, 1)] public float threatScale;
+            [Min(0)] public float threatScale;
             [Min(0)] public float exchangeRange;
             [Min(0)] public float recoverSeconds;
             [Min(0)] public float holdSeconds;
@@ -67,9 +77,12 @@ namespace UPlayGround.Data.Party
 
             public float RecoveryRate(int helpers, bool held)
             {
-                float seconds = helpers >= 2 ? groupSeconds : helpers == 1 ? rescueSeconds
-                    : held ? holdSeconds : recoverSeconds;
-                return 1f / Mathf.Max(0.01f, seconds);
+                float seconds = helpers >= 2 ? groupSeconds : helpers == 1 ? rescueSeconds : recoverSeconds;
+                float rate = 1f / Mathf.Max(0.01f, seconds);
+                if (!held) return rate;
+                // 구조가 시작돼도 직접 누르는 동안의 추가 회복량은 유지한다.
+                float bonus = 1f / Mathf.Max(0.01f, holdSeconds) - 1f / Mathf.Max(0.01f, recoverSeconds);
+                return rate + Mathf.Max(0f, bonus);
             }
 
             public float CrisisRate(int down) => down <= 0 ? 0 :

@@ -36,6 +36,7 @@ MonoBehaviour:
   _labelSize: 20
   _captionSize: 18
   _hudInkHeader: {fileID: 21300000, guid: e28df1434a284269a92a7be09864d0cd, type: 3}
+  _revivalRing: {fileID: 21300000, guid: 8a46347fd02140c2a146af281c434931, type: 3}
   _hudInkOpacity: 0.82
   _enemyWidth: 292
   _bossWidth: 664

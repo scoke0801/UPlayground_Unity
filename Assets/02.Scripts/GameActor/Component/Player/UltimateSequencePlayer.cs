@@ -223,7 +223,8 @@ namespace UPlayGround.Components
             MotionSetAsset motionAsset,
             AbilityExecutionHandle abilityExecution,
             Transform manualTarget = null,
-            MotionKey motionKey = default)
+            MotionKey motionKey = default,
+            AbilityAttackInfo attackInfo = null)
         {
             if (!abilityExecution.IsValid)
             {
@@ -236,7 +237,7 @@ namespace UPlayGround.Components
                 motionAsset,
                 abilityExecution,
                 manualTarget,
-                motionKey);
+                motionKey, attackInfo);
         }
 
         /// <summary>
@@ -254,7 +255,8 @@ namespace UPlayGround.Components
             MotionSetAsset motionAsset,
             AbilityExecutionHandle abilityExecution,
             Transform manualTarget,
-            MotionKey motionKey = default)
+            MotionKey motionKey = default,
+            AbilityAttackInfo attackInfo = null)
         {
             if (!CanPlay(asset, motionAsset, out string error))
             {
@@ -301,6 +303,8 @@ namespace UPlayGround.Components
                 return false;
             }
 
+            if (_abilityExecution.IsValid)
+                _caster.GetCombat()?.BeginUltimateAttack(_runtimeContext, attackInfo);
             _startRoutine = StartCoroutine(BeginSequenceRoutine());
             return true;
         }

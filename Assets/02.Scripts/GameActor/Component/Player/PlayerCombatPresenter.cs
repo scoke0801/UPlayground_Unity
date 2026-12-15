@@ -36,12 +36,13 @@ namespace UPlayGround.Components
                 false, exposed, external: false, victimOnly: true);
 
         public void ApplyImpact(AttackData attackData, bool protectParryWindow, GameActor victim,
-            bool killed, bool exposed, bool external)
+            bool killed, bool exposed, bool external, Data.Combat.PlayerImpactRole? role = null)
         {
             if (attackData == null) return;
             if (protectParryWindow && !attackData.isCounterAttack && !attackData.useCounterHitFeedback)
                 return;
-            CombatFeedbackDispatcher.ApplyPlayerAttackHitFeedback(attackData, _profile, victim, killed, exposed, external);
+            CombatFeedbackDispatcher.ApplyPlayerAttackHitFeedback(attackData, _profile, victim, killed, exposed, external,
+                contactRole: role);
         }
 
         private static string ResolveHitFxKey(in HitContext hit)

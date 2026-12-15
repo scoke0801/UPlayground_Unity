@@ -120,6 +120,14 @@ namespace UPlayGround.UI
             _face.color = new Color(1f, 1f, 1f, faceAlpha);
             float holdProgress = request.HoldDuration > 0f
                 ? Mathf.Clamp01((elapsed - request.InDuration) / request.HoldDuration) : 0f;
+            // 합동 컷인은 한 패널 안에서 초상을 교체해 별도 타이머나 입력 잠금을 만들지 않는다.
+            if (request.FaceCount > 1)
+            {
+                int index = Mathf.Min(request.FaceCount - 1, (int)(holdProgress * request.FaceCount));
+                _face.sprite = index == 0 ? request.Face : index == 1 ? request.Second : request.Third;
+                holdProgress = holdProgress * request.FaceCount - index;
+                holdEnd = request.InDuration + request.HoldDuration * (index + 1) / request.FaceCount;
+            }
             _face.rectTransform.localScale = Vector3.one
                 * (1f + request.BreathScale * Mathf.Sin(holdProgress * Mathf.PI));
             float flashStart = holdEnd - request.FlashDuration;

@@ -25,6 +25,13 @@ namespace UPlayGround.Components
         private bool _preferred;
         private float _distance;
 
+        public static int Rank(bool killed, bool exposed, bool cooperation, bool guardBreak)
+            => killed ? 5 : exposed ? 4 : cooperation ? 3 : guardBreak ? 2 : 1;
+
+        public static PlayerImpactRole ContactRole(PlayerImpactRole original, bool cooperation)
+            => cooperation && original is PlayerImpactRole.Light or PlayerImpactRole.Flurry
+                ? PlayerImpactRole.Accent : original;
+
         public bool Consider(int rank, bool preferred, float distance, int id)
         {
             if (_spent || rank <= 0 || rank < _rank) return false;
@@ -57,6 +64,57 @@ namespace UPlayGround.Components
         #region Hit Detection
 
         private PlayerImpactWindow _impactWindow;
+        public event Action<UltimateRuntimeContext> OnGatherPartners;
+        public event Action<UltimateRuntimeContext> OnJointHit;
+        private AttackData _motionUltimate;
+        private UltimateRuntimeContext _motionJoint;
+
+        internal void BeginUltimateAttack(UltimateRuntimeContext context, AbilityAttackInfo info)
+        {
+            // 시퀀스 판정이 이전 평타의 공격 정보를 재사용하지 않도록 한다.
+            ClearResidualAttackContext();
+            _currentAttackData = ConvertToAttackData(info, AttackKind.SkillAttack);
+            OnGatherPartners?.Invoke(context);
+        }
+
+        public bool IsJointParticipant(AttackData attack, CharacterActorType type)
+        {
+            if (attack != _currentAttackData) return false;
+            var joint = _ultimateSequencePlayer?.RuntimeContext ?? (attack == _motionUltimate ? _motionJoint : null);
+            if (joint == null || !joint.JointSpent) return false;
+            foreach (var ally in joint.Partners)
+                if (ally != null && ally.CharacterType == type) return true;
+            return false;
+        }
+
+        internal void BeginMotionUltimate()
+        {
+            _motionUltimate = _currentAttackData;
+            _motionJoint = new UltimateRuntimeContext { Caster = _playerActor };
+            OnGatherPartners?.Invoke(_motionJoint);
+        }
+
+        private static void ShowCooperation(in CombatResult result, UltimateRuntimeContext joint)
+        {
+            var point = result.Hit.HitPoint;
+            int count = joint?.Partners.Count ?? 0;
+            string title = count switch
+            {
+                0 => "링크 어택",
+                1 => "2인 합동 궁극기",
+                2 => "3인 합동 궁극기",
+                _ => "4인 합동 궁극기"
+            };
+            ActorSvc.UI?.ShowDamageFloaterLabel(point + Vector3.up, title, result.FloaterStyle);
+            // 중앙 적중 효과는 일반 명중 처리에서 이미 출력한다.
+            if (joint == null) return;
+            for (int i = 0; i <= count; i++)
+            {
+                float offset = (i - count * 0.5f) * joint.FxSpacing;
+                if (Mathf.Approximately(offset, 0f)) continue;
+                ActorSvc.Objects?.ShowFX(FXKeyType.DefaultCombatHit.ToKey(), point + Vector3.up * offset);
+            }
+        }
 
         public void ClearHitTargets() => _hitTargets.Clear();
 
@@ -111,7 +169,7 @@ namespace UPlayGround.Components
             }
 
             CombatResult best = default;
-            bool bestExposure = false, bestKill = false;
+            bool bestExposure = false, bestKill = false, bestCooperation = false;
             bool recoveryChecked = false;
             bool anyExposure = false;
             Vector3 exposurePoint = default;
@@ -131,9 +189,38 @@ namespace UPlayGround.Components
                 _hitTargets.Add(hit.Damageable);
                 var gauge = (hit.Damageable as MonsterActor)?.BreakGauge;
                 ulong before = gauge != null ? gauge.ExposureSequence : 0;
-                CombatResult result = hit.Damageable.ReceiveHit(HitRequest.FromAttackData(_currentAttackData, groupImpact: true));
+                var joint = hit.Damageable is MonsterActor ? _ultimateSequencePlayer?.RuntimeContext : null;
+                if (joint == null && hit.Damageable is MonsterActor && _currentAttackData == _motionUltimate)
+                    joint = _motionJoint;
+                if (joint != null && !joint.JointSpent)
+                {
+                    for (int i = joint.Partners.Count - 1; i >= 0; i--)
+                    {
+                        var ally = joint.Partners[i];
+                        if (ally == null || !ally.IsAlive() || !_playerActor.IsSkillGaugeFullForCharacter(ally.CharacterType))
+                            joint.Partners.RemoveAt(i);
+                    }
+                }
+                bool combined = joint != null && joint.Partners.Count > 0;
+                var partner = joint == null && gauge != null && gauge.IsExposed ? gauge.LinkPartner : null;
+                bool link = partner != null && partner.CanLinkWith(_playerActor);
+                float bonus = combined ? joint.Partners.Count * joint.JointBonus : link ? partner.LinkBonus : 0f;
+                var request = HitRequest.FromAttackData(_currentAttackData, true, 1f + bonus);
+                CombatResult result = hit.Damageable.ReceiveHit(request);
                 if (result.DamageApplied && result.FinalDamage > 0f)
                 {
+                    bool cooperation = link || (combined && !joint.JointSpent);
+                    if (combined && !joint.JointSpent)
+                    {
+                        joint.JointSpent = true;
+                        OnJointHit?.Invoke(joint);
+                        ShowCooperation(result, joint);
+                    }
+                    else if (link)
+                    {
+                        gauge.CompleteLink(before);
+                        ShowCooperation(result, null);
+                    }
                     bool killed = !hit.Damageable.IsAlive();
                     bool exposed = gauge != null && gauge.ExposureSequence != before;
                     if (exposed && !anyExposure)
@@ -148,7 +235,8 @@ namespace UPlayGround.Components
                             || _currentAttackData.useCounterHitFeedback))
                             CombatFeedbackDispatcher.TrySpawnRecovery(_currentAttackData, hit.HitPoint);
                     }
-                    int rank = killed ? 4 : exposed ? 3 : result.DefenseOutcome == DefenseOutcome.GuardBreak ? 2 : 1;
+                    int rank = PlayerImpactWindow.Rank(killed, exposed, cooperation,
+                        result.DefenseOutcome == DefenseOutcome.GuardBreak);
                     var actor = result.Victim;
                     bool targeted = preferred != null && actor != null && actor.transform == preferred;
                     int id = actor != null ? actor.GetInstanceID() : hit.HitObject != null ? hit.HitObject.GetInstanceID() : 0;
@@ -158,6 +246,7 @@ namespace UPlayGround.Components
                             _presenter?.ApplyVictimImpact(_currentAttackData, best.Victim, bestExposure);
                         best = result;
                         bestExposure = exposed;
+                        bestCooperation = cooperation;
                         bestKill = killed;
                     }
                     else if (!killed)
@@ -178,7 +267,7 @@ namespace UPlayGround.Components
                 _currentAttackData.hitTarget = best.Hit.HitTarget;
                 _currentAttackData.hitPoint = best.Hit.HitPoint;
                 _currentAttackData.attackDirection = best.Hit.AttackDirection;
-                ApplyImpact(_currentAttackData, best, bestKill, bestExposure, false);
+                ApplyImpact(_currentAttackData, best, bestKill, bestExposure, false, bestCooperation);
             }
             // 이미 공통 충격을 쓴 뒤 다른 적이 무너졌다면 고유한 소리만 남긴다.
             if (anyExposure && !bestExposure && Svc.Party?.ExecutionPolicy is { } policy
@@ -189,11 +278,13 @@ namespace UPlayGround.Components
         private void ShowAttackHitFeedback(in CombatResult result)
             => _presenter?.ShowHit(result);
 
-        private void ApplyImpact(AttackData data, in CombatResult result, bool killed, bool exposed, bool external)
+        private void ApplyImpact(AttackData data, in CombatResult result, bool killed, bool exposed, bool external,
+            bool cooperation = false)
         {
+            var role = PlayerImpactWindow.ContactRole(data.impactRole, cooperation);
             if (result.Victim is MonsterActor monster)
-                monster.PlayGroupedImpact(result, data.impactRole, exposed);
-            _presenter?.ApplyImpact(data, IsParryCounterAvailable, result.Victim, killed, exposed, external);
+                monster.PlayGroupedImpact(result, role, exposed);
+            _presenter?.ApplyImpact(data, IsParryCounterAvailable, result.Victim, killed, exposed, external, role);
         }
 
         // ── P4: 외부 소스(투사체/AOE) attacker-side 피드백 통일 ──────────────

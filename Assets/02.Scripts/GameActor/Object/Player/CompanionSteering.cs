@@ -3,11 +3,118 @@ using UPlayGround.Data.Party;
 
 namespace UPlayGround
 {
+    // 공격 후 대기와 측면 이동은 같은 표적에 대한 연속 판단 사이에 유지한다.
+    public struct CompanionFootwork
+    {
+        private bool _holding;
+        private Vector3? _flank;
+        public bool FlankChosen { get; private set; }
+
+        public bool Hold(float distanceSq, bool recovering, PartyConfigSO.CompanionSettings rules)
+        {
+            float limit = rules.reach + (_holding ? rules.stopDistance : 0f);
+            _holding = recovering && distanceSq <= limit * limit;
+            return _holding;
+        }
+
+        // 한 번의 공격 준비에는 한 자리만 양보한다. 이동하는 적을 따라 빈자리를 계속 밀지 않는다.
+        public void ChooseFlank(Vector3 slot)
+        {
+            FlankChosen = true;
+            _flank = slot;
+        }
+
+        public void Settle() => _flank = null;
+
+        public bool ContinueFlank(Vector3 origin, Vector3 target, float reach, float stop, out Vector3 slot)
+        {
+            slot = _flank.GetValueOrDefault();
+            if (!_flank.HasValue) return false;
+            var remaining = slot - origin;
+            remaining.y = 0f;
+            var fromTarget = slot - target;
+            fromTarget.y = 0f;
+            if (remaining.sqrMagnitude > stop * stop && fromTarget.sqrMagnitude <= reach * reach)
+                return true;
+            Settle();
+            return false;
+        }
+    }
+
     // 벽을 만난 순간의 우회 방향을 유지한다. 정면에 몸 폭만큼 길이 열려야 대형으로 돌아간다.
     public struct CompanionSteering
     {
         private float _side;
         public bool Sliding => _side != 0;
+
+        // 일시 정지 중 합류하면 이동 기록이 비어 있을 수 있어 리더의 시선을 기준으로 배치한다.
+        public static Vector3 FormationOffset(PartyConfigSO.CompanionSettings rules, int index,
+            Vector3 travel, Vector3 facing)
+        {
+            var forward = Vector3.ProjectOnPlane(travel, Vector3.up);
+            if (forward.sqrMagnitude < 0.0001f) forward = Vector3.ProjectOnPlane(facing, Vector3.up);
+            forward = forward.sqrMagnitude > 0.0001f ? forward.normalized : Vector3.forward;
+            float flank = index < 2 ? (index == 0 ? -1 : 1) : 0;
+            float depth = index < 2 ? rules.resumeDistance : rules.departureRange.x;
+            return Vector3.Cross(Vector3.up, forward) * flank * rules.spacing - forward * depth;
+        }
+
+        // 자동 추격은 위치 교대가 가능한 범위에서 끝낸다. 이미 붙은 적에게만 한 보폭의 여유를 둔다.
+        public static float PursuitRange(PartyConfigSO.CompanionSettings rules, bool engaged)
+        {
+            if (rules.exchangeRange <= 0f) return rules.radius;
+            float limit = Mathf.Min(rules.radius, rules.exchangeRange);
+            return engaged ? limit : Mathf.Max(0f, limit - Mathf.Min(rules.reach, limit * 0.5f));
+        }
+
+        // 복귀 직후 따라붙은 적에게는 대응하되, 교대 범위 밖으로 다시 끌려 나가지 않는다.
+        public static bool CanEngage(PartyConfigSO.CompanionSettings rules, float fromLeaderSq,
+            float fromSelfSq, bool engaged)
+        {
+            float limit = PursuitRange(rules, engaged || fromSelfSq <= rules.reach * rules.reach);
+            return fromLeaderSq <= limit * limit;
+        }
+
+        // 큰 방향 전환은 이동 갱신에서 먼저 마친다. 마지막 한 프레임만 공격 시작 때 정렬한다.
+        public static bool CanFaceThisFrame(Vector3 forward, Vector3 toward, float rotationStep)
+        {
+            toward.y = 0f;
+            return toward.sqrMagnitude > 0.001f && Vector3.Angle(forward, toward) <= rotationStep;
+        }
+
+        public static bool ClosesGap(Vector3 origin, Vector3 landing, Vector3 slot)
+        {
+            origin.y = landing.y = slot.y;
+            return (landing - slot).sqrMagnitude < (origin - slot).sqrMagnitude;
+        }
+
+        // 근접 위협에서 멀어지는 짧은 후퇴만 뒤로 뛴다. 긴 복귀는 진행 방향을 본다.
+        public static bool ShouldBackpedal(Vector3 heading, Vector3 threat, PartyConfigSO.CompanionSettings rules)
+        {
+            threat.y = 0f;
+            float distance = rules.reach + rules.dodgeDistance;
+            return threat.sqrMagnitude <= distance * distance && Vector3.Angle(-heading, threat) <= 45f
+                && Vector3.Dot(heading, threat) < 0f;
+        }
+
+        // 표적을 놓친 뒤에는 리더가 정지 중이어도 재진입선 안쪽까지 복귀한다.
+        public static bool NeedsCombatReturn(PartyConfigSO.CompanionSettings rules, float distanceSq,
+            bool returning, bool lostTarget)
+        {
+            float range = PursuitRange(rules, !(returning || lostTarget));
+            if (returning) range = Mathf.Max(rules.stopDistance, range - rules.stopDistance);
+            return distanceSq > range * range;
+        }
+
+        // 첫 판정 전 정면의 적만 한 보폭 이내에서 따라간다. 지나간 적을 뒤돌아 쫓지 않는다.
+        public static Vector3 WindupStep(Vector3 forward, Vector3 toward, float reach, float remaining)
+        {
+            toward.y = 0f;
+            if (remaining <= 0f || Vector3.Dot(forward, toward) <= 0f) return Vector3.zero;
+            float distance = toward.magnitude;
+            if (distance <= reach || distance > reach + remaining) return Vector3.zero;
+            return toward * ((distance - reach) / distance);
+        }
 
         // 다음 보폭이 아군의 몸을 가로지를 때 접선 방향으로 걷는다.
         // 이미 겹쳤다면 바깥쪽으로 빠져나가는 동작을 허용한다.

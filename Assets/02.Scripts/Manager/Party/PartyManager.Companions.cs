@@ -40,10 +40,18 @@ namespace UPlayGround.Manager
         private readonly Dictionary<CharacterActorType, float> _recovery = new();
         private int _medicine = -1;
 
+        /// <summary>현재 구조 또는 자가 회복 입력으로 가속 중인 파티원.</summary>
+        public CharacterActorType RecoveryBoostTarget { get; private set; } = CharacterActorType.None;
+
+        /// <summary>출전 슬롯 순서와 무관하게 해당 인원의 실제 회복량을 읽는다.</summary>
+        public bool TryGetRecovery(CharacterActorType member, out float progress) =>
+            _recovery.TryGetValue(member, out progress);
+
         private void ResetRecovery()
         {
             _medicine = -1;
             _recovery.Clear();
+            RecoveryBoostTarget = CharacterActorType.None;
             if (_player == null) return;
             _player.PartyDefeated = false;
             _player.DownCount = 0;
@@ -92,12 +100,14 @@ namespace UPlayGround.Manager
 
             var input = InputManager.Instance;
             bool enabled = input != null && !input.IsPlayerActionInputSuppressed;
-            bool held = enabled && input.GetAction(InputMapNames.PlayerAction, PlayerAction.Interact)?.IsPressed() == true;
+            string action = alive ? PlayerAction.Interact : PlayerAction.Attack;
+            bool held = enabled && input.GetAction(InputMapNames.PlayerAction, action)?.IsPressed() == true;
+            if (!alive) input?.InputBuffer?.ConsumeInput(PlayerAction.Attack);
             bool drink = !alive && enabled && _medicine > 0 &&
                 input.GetAction(InputMapNames.PlayerAction, PlayerAction.HeavyAttack)?.WasPressedThisFrame() == true;
             int down = 0;
             _player.RescueAvailable = false;
-            _player.RecoveryProgress = 0;
+            RecoveryBoostTarget = CharacterActorType.None;
             foreach (var member in _battleOrder)
             {
                 if (_player.GetHealthForCharacter(member) > 0)
@@ -135,7 +145,7 @@ namespace UPlayGround.Manager
                 }
                 down++;
                 _recovery[member] = progress;
-                if (self || nearby || _player.RecoveryProgress == 0) _player.RecoveryProgress = progress;
+                if (held && (self || nearby)) RecoveryBoostTarget = member;
             }
             _player.DownCount = down;
             _player.RecoveryMedicine = _medicine;

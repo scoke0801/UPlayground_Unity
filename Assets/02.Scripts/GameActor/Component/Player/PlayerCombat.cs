@@ -802,9 +802,9 @@ namespace UPlayGround.Components
                     manualTarget,
                     payload.attackInfo != null
                         ? payload.attackInfo.motionKey
-                        : default))
+                        : default, payload.attackInfo))
             {
-                  UPlayGround.Combat.EncounterCompositionTelemetry.RecordAttack(_playerActor);
+                UPlayGround.Combat.EncounterCompositionTelemetry.RecordAttack(_playerActor);
                 return UltimateRequestStatus.Started;
             }
 
@@ -1098,6 +1098,9 @@ namespace UPlayGround.Components
 
         private void ClearResidualAttackContext()
         {
+            _motionJoint?.ReleaseFaceStrip();
+            _motionJoint = null;
+            _motionUltimate = null;
             _currentResidualHitPhases = null;
             _currentFinishTarget = null;
             _currentAttackPreferredTarget = null;

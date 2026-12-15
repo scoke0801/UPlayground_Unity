@@ -165,6 +165,7 @@ namespace UPlayGround
         }
         private void OnInputPerformedAttack(InputAction.CallbackContext obj)
         {
+            if (!IsAlive()) return;
             _attackInputCondition = InputCondition.Pressed;
         }
         private void OnInputPerformedEquipWeapon(InputAction.CallbackContext obj)  => _equipInputCondition    = InputCondition.Pressed;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -841,10 +841,16 @@ namespace UPlayGround.Manager
 
         /// <summary>출전과 벤치 비율을 적용해 보유 캐릭터 각각에게 전투 경험치를 지급한다.</summary>
         public void GrantBattleExpToRoster(long amount)
+            => GrantBattleExpToRoster(amount, 0);
+
+        /// <summary>출전·벤치 비율과 캐릭터별 레벨 차 보정(성장 곡선 소유)을 적용해 경험치를 지급한다.</summary>
+        public void GrantBattleExpToRoster(long amount, int sourceLevel)
         {
             if (amount <= 0) return;
             float battleRate = Mathf.Clamp01(_config?.battleMemberExpRate ?? 1f);
             float reserveRate = Mathf.Clamp01(_config?.reserveMemberExpRate ?? 0.5f);
+            // 지급 도중 레벨업으로 기준이 바뀌지 않도록 지급 전 최고 레벨로 고정한다.
+            int rosterTopLevel = GetRosterTopLevel();
             for (int i = 0; i < _roster.Count; i++)
             {
                 CharacterActorType type = _roster[i];
@@ -856,6 +862,7 @@ namespace UPlayGround.Manager
                 long granted = PassiveModifierCalculator.CalculateExperience(
                     amount,
                     memberRate
+                    * GetLevelGapExpMultiplier(type, sourceLevel, rosterTopLevel)
                     * GetCharacterMultiplier(type, PassiveModifierType.ExperienceGain));
                 AddExp(type, granted);
             }
@@ -898,6 +905,28 @@ namespace UPlayGround.Manager
                 OnPartyProgressionChanged?.Invoke(type);
             }
             return leveled;
+        }
+
+        private float GetLevelGapExpMultiplier(CharacterActorType type, int sourceLevel, int rosterTopLevel)
+        {
+            if (sourceLevel <= 0)
+                return 1f;
+            InitializeLevelIfMissing(type);
+            LevelCurveSO curve = _growthLookup.TryGetValue(type, out var growth) && growth != null ? growth.levelCurve : null;
+            return curve != null ? curve.GetLevelGapMultiplier(sourceLevel, GetLevel(type), rosterTopLevel) : 1f;
+        }
+
+        /// <summary>보유 캐릭터 중 최고 레벨. 레벨 차 보너스 상한의 기준이다.</summary>
+        private int GetRosterTopLevel()
+        {
+            int top = 1;
+            for (int i = 0; i < _roster.Count; i++)
+            {
+                if (_roster[i] != CharacterActorType.None && _levels.TryGetValue(_roster[i], out int level))
+                    top = Mathf.Max(top, level);
+            }
+
+            return top;
         }
 
         private int LevelCapOf(CharacterActorType type)
@@ -1578,6 +1607,38 @@ namespace UPlayGround.Manager
             CameraManager.Instance?.SetTarget(_player?.transform);
         }
 
+        private void GatherPartners(UltimateRuntimeContext context)
+        {
+            if (_config?.companions == null || context.Caster != _player) return;
+            context.JointBonus = _config.companions.jointBonusPerMember;
+            context.FxSpacing = _config.companions.jointFxSpacing;
+            foreach (var type in _battleOrder)
+                if (_companions.TryGetValue(type, out var ally) && ally != null
+                    && ally.CanLinkWith(_player) && _player.IsUltimateReadyForCharacter(type))
+                    context.Partners.Add(ally);
+        }
+
+        private void SpendJointGauge(UltimateRuntimeContext context)
+        {
+            Sprite first = null, second = null, third = null;
+            foreach (var ally in context.Partners)
+            {
+                var type = ally.CharacterType;
+                if (!_player.ConsumeFullSkillGaugeForCharacter(type)) continue;
+                OnPartySkillGaugeChanged?.Invoke(type, 0f, _player.GetMaxSkillGaugeForCharacter(type));
+                var face = GetCharacterDefinition(type)?.ultimateFaceSprite;
+                if (first == null) first = face;
+                else if (second == null) second = face;
+                else third = face;
+            }
+            if (first == null) return;
+            var rules = _config.companions;
+            int count = third != null ? 3 : second != null ? 2 : 1;
+            context.ShowFaceStrip(Svc.FaceStrip, new FaceStripRequest(first, rules.jointAccent,
+                rules.jointEntry, rules.jointHoldPerFace * count, rules.jointExit, 0f, 0f,
+                rules.jointFlash, second, third));
+        }
+
         private void SubscribeCombatEvents()
         {
             UnsubscribeCombatEvents();
@@ -1585,6 +1646,8 @@ namespace UPlayGround.Manager
             if (_subscribedCombat != null)
             {
                 _subscribedCombat.OnAttackHit += OnPlayerAttackHit;
+                _subscribedCombat.OnGatherPartners += GatherPartners;
+                _subscribedCombat.OnJointHit += SpendJointGauge;
                 _subscribedCombat.OnDefenseSucceeded += OnPlayerDefenseSucceeded;
             }
         }
@@ -1594,6 +1657,8 @@ namespace UPlayGround.Manager
             if (_subscribedCombat != null)
             {
                 _subscribedCombat.OnAttackHit -= OnPlayerAttackHit;
+                _subscribedCombat.OnGatherPartners -= GatherPartners;
+                _subscribedCombat.OnJointHit -= SpendJointGauge;
                 _subscribedCombat.OnDefenseSucceeded -= OnPlayerDefenseSucceeded;
             }
             _subscribedCombat = null;
@@ -1609,7 +1674,7 @@ namespace UPlayGround.Manager
                 CharacterActorType type = _battleOrder[i];
                 if (type == CharacterActorType.None || type == activeType) continue;
 
-                if (_partySkillGaugeChargePerPlayerHit > 0f)
+                if (_partySkillGaugeChargePerPlayerHit > 0f && !_subscribedCombat.IsJointParticipant(attackData, type))
                 {
                     float before = _player.GetSkillGaugeForCharacter(type);
                     _player.AddSkillGaugeForCharacter(type, _partySkillGaugeChargePerPlayerHit);

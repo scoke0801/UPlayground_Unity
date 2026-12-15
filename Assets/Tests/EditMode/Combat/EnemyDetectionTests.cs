@@ -45,6 +45,26 @@ namespace UPlayGround.Combat.Tests
             Assert.That(detection.CurrentTarget, Is.EqualTo(player.transform));
         }
 
+        [Test]
+        public void 가까운_동료를_먼저_발견하고_피해_위협으로_전환한다()
+        {
+            var center = Vector3.one * 20000;
+            var owner = CreateActor(ActorType.Monster, center);
+            var player = CreateActor(ActorType.Player, center + Vector3.forward * 4);
+            var ally = CreateActor(ActorType.Companion, center + Vector3.forward * 2);
+            ally.gameObject.layer = player.gameObject.layer;
+            ally.GetComponent<Collider>().isTrigger = true;
+            var detection = owner.gameObject.AddComponent<EnemyDetection>();
+            Physics.SyncTransforms();
+            typeof(EnemyDetection).GetMethod("DetectNewTarget", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(detection, null);
+            Assert.That(detection.CurrentTarget, Is.EqualTo(ally.transform));
+            detection.RegisterDamageThreat(player.transform, 10f);
+            Assert.That(detection.CurrentTarget, Is.EqualTo(player.transform));
+            detection.RegisterDamageThreat(ally.transform, 15f);
+            Assert.That(detection.CurrentTarget, Is.EqualTo(ally.transform));
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void 근접_감지형은_범위_밖_대상을_획득하지_않는다(bool acquiredExternally)

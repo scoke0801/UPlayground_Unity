@@ -152,6 +152,9 @@ namespace UPlayGround.Combat
         }
 
         public static HitRequest FromAttackData(AttackData data, bool groupImpact = false)
+            => FromAttackData(data, groupImpact, 1f);
+
+        public static HitRequest FromAttackData(AttackData data, bool groupImpact, float damageScale)
         {
             if (data == null)
                 return default;
@@ -165,7 +168,7 @@ namespace UPlayGround.Combat
                 data.attackKind,
                 data.reactionType,
                 data.defenseType,
-                data.ResolvedDamage,
+                data.ResolvedDamage * damageScale,
                 data.poiseDamage,
                 data.breakDamage,
                 data.reactionDuration,

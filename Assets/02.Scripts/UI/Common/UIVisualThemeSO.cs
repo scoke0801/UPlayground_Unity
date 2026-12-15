@@ -46,8 +46,10 @@ namespace UPlayGround.UI
 
         [Header("HUD 먹선 이름표")]
         [SerializeField] private Sprite _hudInkHeader;
+        [SerializeField] private Sprite _revivalRing;
         [SerializeField, Range(0f, 1f)] private float _hudInkOpacity = .82f;
         public Sprite HudInkHeader => _hudInkHeader;
+        public Sprite RevivalRing => _revivalRing;
         public float HudInkOpacity => _hudInkOpacity;
 
         [Header("적 체력바 (2560×1440 기준)")]

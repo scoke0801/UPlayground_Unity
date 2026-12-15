@@ -11,6 +11,44 @@ namespace UPlayGround.Combat.Tests
     public sealed class CombatTuningPolicyTests
     {
         [Test]
+        public void 동료는_스킬_다음에_기본_연계를_시도하고_브레이크에는_즉시_응답한다()
+        {
+            var rhythm = new CompanionAttackRhythm();
+            Assert.IsTrue(rhythm.PreferSkill(0, false, true));
+            rhythm.Complete(AttackKind.SkillAttack, true);
+            Assert.IsFalse(rhythm.PreferSkill(0, false, true));
+            Assert.IsTrue(rhythm.PreferSkill(0, false, false));
+            Assert.IsTrue(rhythm.PreferSkill(1, true, true));
+            rhythm.Complete(AttackKind.NormalAttack, true);
+            Assert.IsFalse(rhythm.PreferSkill(1, false, true));
+            Assert.IsTrue(rhythm.PreferSkill(0, false, true));
+        }
+
+        [Test]
+        public void 동료는_빗나간_뒤에만_더_다가가고_적중하면_복귀한다()
+        {
+            var rhythm = new CompanionAttackRhythm();
+            rhythm.Complete(AttackKind.SkillAttack, false);
+            Assert.That(rhythm.ApproachRange(1.9f, 0.5f), Is.EqualTo(1.4f).Within(0.001f));
+            Assert.That(rhythm.ApproachRange(0.6f, 0.5f), Is.EqualTo(0.5f));
+            rhythm.Complete(AttackKind.NormalAttack, true);
+            Assert.That(rhythm.ApproachRange(1.9f, 0.5f), Is.EqualTo(1.9f));
+        }
+
+        [Test]
+        public void 협공은_연타를_강조하되_강타와_노출과_처치를_덮지_않는다()
+        {
+            Assert.AreEqual(PlayerImpactRole.Accent, PlayerImpactWindow.ContactRole(PlayerImpactRole.Flurry, true));
+            Assert.AreEqual(PlayerImpactRole.Accent, PlayerImpactWindow.ContactRole(PlayerImpactRole.Light, true));
+            Assert.AreEqual(PlayerImpactRole.Heavy, PlayerImpactWindow.ContactRole(PlayerImpactRole.Heavy, true));
+            Assert.AreEqual(PlayerImpactRole.Light, PlayerImpactWindow.ContactRole(PlayerImpactRole.Light, false));
+            int rank = PlayerImpactWindow.Rank(false, false, true, false);
+            Assert.Greater(rank, PlayerImpactWindow.Rank(false, false, false, true));
+            Assert.Less(rank, PlayerImpactWindow.Rank(false, true, false, false));
+            Assert.Less(rank, PlayerImpactWindow.Rank(true, false, false, false));
+        }
+
+        [Test]
         public void 한_창에서_늦은_적중은_공통_충격을_재시작하지_않는다()
         {
             var window = new PlayerImpactWindow();
@@ -57,6 +95,43 @@ namespace UPlayGround.Combat.Tests
             Assert.That(memory.Available(3.31f), Is.False);
             memory = default;
             Assert.That(memory.Available(3.1f), Is.False);
+        }
+
+        [Test]
+        public void 동료가_마지막_게이지를_깎고_현재_노출에만_링크를_남긴다()
+        {
+            var go = new GameObject("동료 브레이크");
+            go.SetActive(false);
+            var rules = ScriptableObject.CreateInstance<global::UPlayGround.Data.Enemy.MonsterBreakGaugeSO>();
+            try
+            {
+                var ally = go.AddComponent<CompanionActor>();
+                var gauge = go.AddComponent<MonsterBreakGauge>();
+                rules.useBreakGauge = true;
+                rules.maxGauge = 10f;
+                rules.breakResist = 0f;
+                gauge.Init(rules);
+                gauge.ApplyBreakDamage(10f, ally);
+                Assert.That(gauge.IsExposed, Is.True);
+                Assert.That(gauge.LinkPartner, Is.SameAs(ally));
+                gauge.CompleteLink(gauge.ExposureSequence - 1);
+                Assert.That(gauge.LinkPartner, Is.SameAs(ally));
+                gauge.CompleteLink(gauge.ExposureSequence);
+                Assert.That(gauge.LinkPartner, Is.Null);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(rules);
+            }
+        }
+
+        [Test]
+        public void 합동_배율은_공유_공격이나_다음_대상에_누적되지_않는다()
+        {
+            var data = new AttackData { damage = 100f };
+            Assert.That(HitRequest.FromAttackData(data, true, 1.75f).Damage, Is.EqualTo(175f));
+            Assert.That(HitRequest.FromAttackData(data).Damage, Is.EqualTo(100f));
         }
 
         [Test]

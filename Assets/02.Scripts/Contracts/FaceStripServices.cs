@@ -5,15 +5,19 @@ namespace UPlayGround.Manager
     /// <summary>궁극기 얼굴 패널의 실시간 표현값. 전투 시계에는 관여하지 않는다.</summary>
     public readonly struct FaceStripRequest
     {
-        public readonly Sprite Face;
+        public readonly Sprite Face, Second, Third;
+        public int FaceCount => Third != null ? 3 : Second != null ? 2 : 1;
         public readonly Color Accent;
         public readonly float InDuration, HoldDuration, OutDuration;
         public readonly float FaceDelay, BreathScale, FlashDuration;
 
         public FaceStripRequest(Sprite face, Color accent, float inDuration, float holdDuration,
-            float outDuration, float faceDelay, float breathScale, float flashDuration)
+            float outDuration, float faceDelay, float breathScale, float flashDuration,
+            Sprite second = null, Sprite third = null)
         {
             Face = face;
+            Second = second;
+            Third = second != null ? third : null;
             Accent = accent;
             InDuration = Mathf.Max(0f, inDuration);
             HoldDuration = Mathf.Max(0f, holdDuration);

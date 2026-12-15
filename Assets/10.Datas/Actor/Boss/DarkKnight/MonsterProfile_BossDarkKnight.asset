@@ -12,6 +12,105 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48c829f4b3864e97a9c25bf96c3a1a3c, type: 3}
   m_Name: MonsterProfile_BossDarkKnight
   m_EditorClassIdentifier: 
+  intro:
+    clip: {fileID: 8993902097722301239, guid: 3e1648b64edb99f478697afc52ee9777, type: 3}
+    duration: 5.65
+    returnSeconds: 0.36
+    holdSeconds: 2
+    idleBlendSeconds: 0.48
+    titleSeconds: 2.72
+    presentation: {fileID: 4425624460580179489, guid: 1d6e94dc9735c5f43865e934010f4f13, type: 3}
+    cue: 1
+    cueWindow: {x: 0.197, y: 0.46}
+    cueOrigin: {x: 0.04, y: 0.018, z: 1.78}
+    cueSize: 0.96
+    clipRange: {x: 0.34, y: 1}
+    stance: {fileID: 8993902097722301239, guid: 2121a68a8aefc624e9c8abdb5f8ab813, type: 3}
+    motionBone: root/pelvis
+    plantedChains:
+    - thigh_l
+    - thigh_r
+    steadyChain: spine_01/spine_02/spine_03/spine_04/spine_05/neck_01/neck_02/head
+    steadyWeight: 0.86
+    steadyReference: 0.54
+    gripPosition: {x: 0.049, y: -0.052, z: 0}
+    fingerCurl: {x: -26, y: -47, z: -34}
+    propPath: root/pelvis/spine_01/spine_02/spine_03/spine_04/spine_05/clavicle_r/upperarm_r/lowerarm_r/hand_r/DarkKnight_Sword
+    contactPath: root/pelvis/spine_01/spine_02/spine_03/spine_04/spine_05/clavicle_l/upperarm_l/lowerarm_l/hand_l/middle_metacarpal_l/middle_01_l
+    contactOffset: {x: 0, y: 0.061, z: -0.012}
+    contactWindow: {x: 0.395, y: 0.47, z: 0.69, w: 0.755}
+    finale: {fileID: 8993902097722301239, guid: d8f77989597bd2d45abae397ee9df793, type: 3}
+    finaleStart: 0.46
+    finaleRange: {x: 0.42, y: 0.93}
+    finaleOffset: {x: 0, y: 0, z: -1.5}
+    strikeWindow: {x: 0.475, y: 0.573, z: 0.606, w: 0.805}
+    impactWindow: {x: 0.657, y: 0.773}
+    frames:
+    - time: 0
+      cut: 0
+      position: {x: 1.68, y: 0.79, z: 1.77}
+      focus: {x: 0, y: 1.16, z: 0.12}
+      fov: 41
+    - time: 0.23
+      cut: 0
+      position: {x: 0.77, y: 1.19, z: 1.86}
+      focus: {x: 0, y: 1.35, z: 0.17}
+      fov: 38
+    - time: 0.45
+      cut: 0
+      position: {x: -0.16, y: 1.34, z: 1.65}
+      focus: {x: 0, y: 1.44, z: 0.19}
+      fov: 35
+    - time: 0.46
+      cut: 1
+      position: {x: 1.85, y: 0.66, z: 2.6}
+      focus: {x: 0, y: 1.06, z: -0.4}
+      fov: 42
+    - time: 0.61
+      cut: 0
+      position: {x: 1.55, y: 0.64, z: 3.42}
+      focus: {x: 0, y: 1.5, z: 0.04}
+      fov: 50
+    - time: 0.625
+      cut: 0
+      position: {x: 1.52, y: 0.64, z: 3.46}
+      focus: {x: 0, y: 1.5, z: 0.04}
+      fov: 50
+    - time: 0.657
+      cut: 0
+      position: {x: 1.5, y: 0.66, z: 3.62}
+      focus: {x: 0, y: 0.81, z: 0.55}
+      fov: 39
+    - time: 0.665
+      cut: 0
+      position: {x: 1.5, y: 0.56, z: 3.66}
+      focus: {x: 0, y: 0.7, z: 0.55}
+      fov: 41
+    - time: 0.69
+      cut: 0
+      position: {x: 1.46, y: 0.66, z: 3.68}
+      focus: {x: 0, y: 0.73, z: 0.55}
+      fov: 40
+    - time: 0.8
+      cut: 0
+      position: {x: 1.09, y: 0.69, z: 3.38}
+      focus: {x: 0, y: 0.78, z: 0.48}
+      fov: 40
+    - time: 0.81
+      cut: 1
+      position: {x: 1.18, y: 0.7, z: 1.97}
+      focus: {x: 0, y: 1.14, z: 0.12}
+      fov: 39
+    - time: 0.915
+      cut: 0
+      position: {x: 0.78, y: 0.96, z: 1.69}
+      focus: {x: 0, y: 1.32, z: 0.12}
+      fov: 38
+    - time: 1
+      cut: 0
+      position: {x: 0.37, y: 1.14, z: 1.47}
+      focus: {x: 0, y: 1.42, z: 0.08}
+      fov: 36
   grade: 2
   level: 1
   monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}

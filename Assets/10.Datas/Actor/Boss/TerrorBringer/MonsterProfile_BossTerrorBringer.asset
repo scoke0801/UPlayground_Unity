@@ -12,6 +12,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48c829f4b3864e97a9c25bf96c3a1a3c, type: 3}
   m_Name: MonsterProfile_BossTerrorBringer
   m_EditorClassIdentifier: 
+  intro:
+    clip: {fileID: 7400000, guid: 44efacea9a9a1394c9a977bd6dd3972c, type: 3}
+    duration: 4.25
+    returnSeconds: 0.36
+    holdSeconds: 2
+    idleBlendSeconds: 0.65
+    stance: {fileID: 7400000, guid: 2f381863b81afe445bb3bbd18f1e90cc, type: 3}
+    titleSeconds: 2.72
+    presentation: {fileID: 4425624460580179489, guid: 1d6e94dc9735c5f43865e934010f4f13, type: 3}
+    cue: 0
+    cueWindow: {x: 0, y: 0}
+    cueOrigin: {x: 0, y: 0.15, z: 2.3}
+    cueSize: 0
+    frames:
+    - time: 0
+      cut: 0
+      position: {x: -4, y: 3, z: 7}
+      focus: {x: 0, y: 3.25, z: 1}
+      fov: 42
+    - time: 0.27
+      cut: 0
+      position: {x: -2, y: 3.5, z: 6.35}
+      focus: {x: 0, y: 3.6, z: 0.8}
+      fov: 42
+    - time: 0.52
+      cut: 0
+      position: {x: 1.8, y: 3.6, z: 6.65}
+      focus: {x: 0, y: 3.72, z: 0.7}
+      fov: 42
+    - time: 0.72
+      cut: 0
+      position: {x: 4, y: 1.75, z: 10}
+      focus: {x: 0, y: 3.12, z: 0}
+      fov: 42
+    - time: 1
+      cut: 0
+      position: {x: 5, y: 1.5, z: 12}
+      focus: {x: 0, y: 2.3, z: 0}
+      fov: 41
   grade: 2
   level: 1
   monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}

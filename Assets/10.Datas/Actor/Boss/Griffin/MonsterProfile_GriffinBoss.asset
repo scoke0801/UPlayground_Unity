@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c829f4b3864e97a9c25bf96c3a1a3c, type: 3}
+  m_Name: MonsterProfile_GriffinBoss
+  m_EditorClassIdentifier: 
+  intro:
+    clip: {fileID: 2556646596122092305, guid: 33f6f873eb5a7ff4f8cd4b21f12e97d7, type: 3}
+    duration: 3.9
+    returnSeconds: 0.36
+    holdSeconds: 2
+    idleBlendSeconds: 0.5
+    stance: {fileID: -3100369314251171874, guid: 33f6f873eb5a7ff4f8cd4b21f12e97d7, type: 3}
+    titleSeconds: 2.72
+    presentation: {fileID: 4425624460580179489, guid: 1d6e94dc9735c5f43865e934010f4f13, type: 3}
+    cue: 0
+    cueWindow: {x: 0, y: 0}
+    cueOrigin: {x: 0, y: 0.15, z: 2.3}
+    cueSize: 0
+    frames:
+    - time: 0
+      cut: 0
+      position: {x: -5, y: 9, z: 3}
+      focus: {x: 0, y: 0, z: -0.45}
+      fov: 47
+    - time: 0.33
+      cut: 0
+      position: {x: -4, y: 6, z: 5}
+      focus: {x: 0, y: 1, z: -0.4}
+      fov: 48
+    - time: 0.55
+      cut: 0
+      position: {x: -2.8, y: 3.6, z: 6}
+      focus: {x: 0, y: 1.7, z: 0}
+      fov: 49
+    - time: 0.78
+      cut: 0
+      position: {x: -1.6, y: 1.3, z: 5.2}
+      focus: {x: 0, y: 1.85, z: 0.65}
+      fov: 41
+    - time: 1
+      cut: 0
+      position: {x: -1.25, y: 1.42, z: 8.1}
+      focus: {x: 0, y: 1.18, z: 0.25}
+      fov: 41
+  grade: 2
+  level: 1
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 730882abc8e547549a9c84ac9649cd2b, type: 2}
+  abilitySet: {fileID: 11400000, guid: 2b40045a57910b544afd8efd1897c0f2, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: ebd53505aeeae2a449517c860785d285, type: 2}
+  dropTable: {fileID: 11400000, guid: 4343e958a34917c47919f689afbd089a, type: 2}
+  recruitableAs: 0
+  expReward: 50
+  goldReward: 0

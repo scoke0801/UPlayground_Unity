@@ -12,6 +12,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48c829f4b3864e97a9c25bf96c3a1a3c, type: 3}
   m_Name: MonsterProfile_BossUsurper
   m_EditorClassIdentifier: 
+  intro:
+    clip: {fileID: 7400000, guid: 16d67d90d0f2e3f4995c3c82004acb92, type: 3}
+    duration: 5.1
+    returnSeconds: 0.36
+    holdSeconds: 2
+    idleBlendSeconds: 0.65
+    stance: {fileID: 7400000, guid: f862cf09513abb14cbba0e94da9a410f, type: 3}
+    titleSeconds: 2.72
+    presentation: {fileID: 4425624460580179489, guid: 1d6e94dc9735c5f43865e934010f4f13, type: 3}
+    cue: 2
+    cueWindow: {x: 0.81, y: 1}
+    cueOrigin: {x: 0, y: 0.15, z: 2.3}
+    cueSize: 7
+    frames:
+    - time: 0
+      cut: 0
+      position: {x: -19, y: 4, z: 11}
+      focus: {x: 0, y: 8, z: 0}
+      fov: 45
+    - time: 0.36
+      cut: 0
+      position: {x: -13, y: 3.4, z: 15}
+      focus: {x: 0, y: 6.25, z: 0}
+      fov: 48
+    - time: 0.62
+      cut: 0
+      position: {x: -7, y: 5, z: 16}
+      focus: {x: 0, y: 4.15, z: 0}
+      fov: 50
+    - time: 0.76
+      cut: 0
+      position: {x: -3.5, y: 2.7, z: 15.5}
+      focus: {x: 0, y: 3, z: 0}
+      fov: 48
+    - time: 0.85
+      cut: 0
+      position: {x: -2, y: 0.8, z: 14}
+      focus: {x: 0, y: 2.18, z: 1}
+      fov: 46
+    - time: 1
+      cut: 0
+      position: {x: -1, y: 0.68, z: 12}
+      focus: {x: 0, y: 2.2, z: 2.2}
+      fov: 45
   grade: 1
   level: 1
   monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}

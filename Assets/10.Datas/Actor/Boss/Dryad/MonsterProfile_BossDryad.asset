@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c829f4b3864e97a9c25bf96c3a1a3c, type: 3}
+  m_Name: MonsterProfile_BossDryad
+  m_EditorClassIdentifier: 
+  intro:
+    clip: {fileID: 7400000, guid: 8caa71d6d23b18945b42c6d4a1f10737, type: 3}
+    duration: 5.25
+    returnSeconds: 0.36
+    holdSeconds: 2
+    idleBlendSeconds: 0.62
+    stance: {fileID: 7400000, guid: 9533288b7615e73419e07ce5fbb66ef6, type: 3}
+    titleSeconds: 2.72
+    presentation: {fileID: 4425624460580179489, guid: 1d6e94dc9735c5f43865e934010f4f13, type: 3}
+    cue: 0
+    cueWindow: {x: 0, y: 0}
+    cueOrigin: {x: 0, y: 0.15, z: 2.3}
+    cueSize: 0
+    frames:
+    - time: 0
+      cut: 0
+      position: {x: 2.95, y: 1.25, z: 1.6}
+      focus: {x: 0, y: 1.13, z: 0}
+      fov: 41
+    - time: 0.3
+      cut: 0
+      position: {x: 1.42, y: 1.5, z: 3.24}
+      focus: {x: 0, y: 1.2, z: 0}
+      fov: 41
+    - time: 0.54
+      cut: 0
+      position: {x: -0.6, y: 2.9, z: 3.65}
+      focus: {x: 0, y: 1.3, z: 0}
+      fov: 42
+    - time: 0.69
+      cut: 0
+      position: {x: -1.75, y: 3.65, z: 2.65}
+      focus: {x: 0, y: 1.08, z: 0}
+      fov: 43
+    - time: 0.84
+      cut: 0
+      position: {x: -1.45, y: 2.55, z: 3.75}
+      focus: {x: 0, y: 0.99, z: 0}
+      fov: 43
+    - time: 1
+      cut: 0
+      position: {x: 0.2, y: 2.12, z: 4.45}
+      focus: {x: 0, y: 0.88, z: 0}
+      fov: 41
+  grade: 2
+  level: 1
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: d263ee5de36205640a252287feb79ff6, type: 2}
+  abilitySet: {fileID: 11400000, guid: 8b92653976ba9d34abb40c3ffd35b488, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: 47c4cecd190b8a145a26a8ee894dbae2, type: 2}
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 600
+  goldReward: 0

@@ -169,10 +169,16 @@ namespace UPlayGround
             base.Start();
         }
 
+        private bool _introPlayed;
+
         private void OnCombatTargetAcquired()
         {
-            // 보스는 첫 피격 전에도 교전을 시작하면 상단에 표시한다.
-            if (Grade == MonsterActorGrade.Boss && !IsCombatExcluded && IsAlive())
+            if (IsCombatExcluded || !IsAlive()) return;
+            // 연출은 프로필로 선택하고 체력바는 기존 등급 규칙을 따른다.
+            if (!_introPlayed && Definition != null && Definition.monsterProfile != null
+                && Definition.monsterProfile.intro?.clip != null && IsHostileToActivePlayer())
+                _introPlayed = MonsterIntroPlayer.TryPlay(this, Definition.monsterProfile.intro);
+            if (Grade == MonsterActorGrade.Boss)
                 AttachHpUI();
         }
 
@@ -1124,6 +1130,7 @@ namespace UPlayGround
             {
                 gold = Math.Max(0, gold),
                 exp = grantedExperience,
+                sourceLevel = Level,
             };
             RewardGrantResult result = Svc.Reward?.TryGrant(
                 reward,

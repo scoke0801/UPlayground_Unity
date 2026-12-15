@@ -43,7 +43,7 @@
 | 설산 성채 | [주택 15종 43채·공동 마당 7곳·주요 건물 6동](../work-status/snow-fortress.md#주택과-눈-비탈), [시장 8종·송어와 직물 및 물약·서재 가죽 제본](../work-status/snow-fortress.md#시장과-생활-소품), [마을 모델 20종 근접 전후 비교](../work-status/snow-fortress.md#마을-곡면과-근접-소품), [본성 곡면과 왕좌·표면 세공](../work-status/snow-fortress.md#본성과-내외성) 적용. [Editor 화면·49동 지붕과 접지 검사](../work-status/snow-fortress.md#unity-적용-화면과-남은-검증) 확인. 남문 NavMesh 해상도 차이, TPS 이동·성능·미술 인수 대기 | [snow-fortress.md](../work-status/snow-fortress.md) |
 | 갈대물 늪(B2) | 샛물길·이동속도 감소 반영. 강둑의 반복 고사목을 줄이고 낮은 파편 배치. 이동 시야는 사용자 테스트 대기 | [river-basin-swamp.md](../work-status/river-basin-swamp.md) · [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_SWAMP_DESIGN.md) |
 | 빈 공간 퍼즐 | B 구역 구현·석조 마감, 꺼진 피난등은 설계만 | [river-basin-puzzle.md](../work-status/river-basin-puzzle.md) · [설계](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_PUZZLE_DESIGN.md) |
-| 전역 콘텐츠 배치 | [필드 몬스터 47곳](../../Assets/docs/design/content/RIVER_BASIN_MONSTER_PLACEMENT.html) 격리 순회. 신규 92개체 생성·레벨·지면 표본 확인, 재접근 5곳 중복 0. 누적 성능·저장 복원 대기 | [전역 상태](../work-status/river-basin-content-placement.md) · [몬스터 상태](../work-status/river-basin-monsters.md) · [조우 테스트](../work-status/river-basin-encounter-test.md) |
+| 전역 콘텐츠 배치 | [필드 몬스터 47곳](../../Assets/docs/design/content/RIVER_BASIN_MONSTER_PLACEMENT.html) 격리 순회 후 W08 드라이어드를 나무에서 떨어진 지면으로 이동. 새 위치 실전·누적 성능·저장 복원 대기 | [전역 상태](../work-status/river-basin-content-placement.md) · [몬스터 상태](../work-status/river-basin-monsters.md) · [조우 테스트](../work-status/river-basin-encounter-test.md) |
 | 벌목·반응형 식생 | 지형 수목 승격·낙하 방향·장작 드롭 연결. 실제 공격 연출 확인 대기 | [벌목](../work-status/river-basin-world.md#벌목-낙하와-장작-드롭) · [승격 설계](../../Assets/docs/design/world-art/environment/TERRAIN_TREE_PROMOTION_DESIGN.md) |
 
 ## 액터·캐릭터 아트

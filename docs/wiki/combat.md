@@ -23,6 +23,7 @@
 | Griffin | 일반 바람과 모래 회오리의 중앙 이음선을 완화하고 [Unity 프리뷰](../work-status/evidence/griffin-boss/tornado-axis-softened.jpg) 확인. 실전 가독성 사용자 확인 대기 | [보스전 상태](../work-status/griffin-boss.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md) · [회전 공격](../work-status/griffin-spin.md) |
 | 그리핀 보스 연결 | 별도 액터 `Boss_Griffin`(지상 AI·체력 구간·보스 BT)과 범용 3연속 직선 돌진 구현. Play에서 돌풍 1회·35% 돌진 발동 확인. 돌진 이동 실패(원인 미확정)와 피해 하향은 적용·재검증 대기 | [griffin-boss-encounter.md](../work-status/griffin-boss-encounter.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md#보스-구성) |
 | Dryad | 꽃밭 시전의 [진홍빛 전신과 주변 번개 영상](../work-status/evidence/dryad-combat/dryad-lightning-windup.mp4) 확인. 전용 BT에 좌우 팔·빔·발밑 원형 AOE·회전 후퇴 연결, 꽃밭 예고의 꽃 문양과 빨간 게이지을 게임 카메라에서 확인. 격리 Play 촬영까지. 실제 타격·이동 타이밍 검증 미수행 | [dryad-combat.md](../work-status/dryad-combat.md) · [dryad-motion.md](../work-status/dryad-motion.md) |
+| 필드 보스 첫 조우 | 흑기사 왼손 접촉점과 소울이터 입 안 발광점에 효과를 맞췄다. 6종 모두 최종 구도에서 각자의 대기 모션을 2초 보여준 뒤 암전. Unity 60fps 프리뷰 확인. 우서퍼·테러브링어는 고정 배치 없음. 실전 사용자 테스트 대기 | [영상과 전후 비교](../work-status/boss-intro.md#등장-영상) · [상태와 시안](../work-status/boss-intro.md) |
 | 흑기사 보스 | BossyEnemy 모션·2페이즈 BT·검격 굴절 연결. 프리뷰와 입자 검사 통과, 실전 사용자 테스트 대기 | [상태](../work-status/dark-knight.md) · [설계](../../Assets/docs/design/combat/monster/DARK_KNIGHT_DESIGN.md) |
 | 만개한 드라이어드 보스 | 일반 개체와 분리한 3페이즈 보스(`Boss_Dryad`) 데이터·BT·등록 완료. 실행 검증 미수행, 월드 배치·보스 체력바 없음 | [dryad-boss.md](../work-status/dryad-boss.md) · [설계](../../Assets/docs/design/combat/monster/DRYAD_BOSS_DESIGN.md) |
 | 범위 공격 예고(AOE 텔레그래프) | 원형 AOE 기본 방침 반영. 전용 문양과 빨간 게이지, 문양 없는 기본 표시까지 게임 카메라 확인, 실전 회피 검증 대기 | [aoe-telegraph.md](../work-status/aoe-telegraph.md) · [설계](../../Assets/docs/design/combat/AOE_TELEGRAPH_DESIGN.html) |
@@ -37,9 +38,10 @@
 
 | 주제 | 현재 판정 | 상태 문서 |
 |---|---|---|
+| 캐릭터별 스킬 트리 | 12명 독립 성장·기술 장착·궁극기 기본 지급·저장 이전 반영. 관련 EditMode 통과, 실전 조작과 밸런스 사용자 테스트 대기 | [상태](../work-status/character-skill-tree.md) · [설계](../../Assets/docs/design/combat/player/CHARACTER_SKILL_TREE_EXPANSION.md) |
 | 전투 조작감·타격감 | P0~P3 적용. 약 3타·타격 강약·정밀 마무리·회피 복귀·동료 응답 관련 EditMode 151건 통과. 전체 Ability·워프 오류 별도, F01~F10 사용자 테스트 대기 | [상태·검증](../work-status/combat-feel.md) · [설계](../../Assets/docs/design/combat/COMBAT_FEEL_DESIGN.md) · [리링크 조사](../../Assets/docs/design/combat/RELINK_COMBAT_RESEARCH.md) |
 | 카타나 전투 정의 | P1~P4 반영. 아린·라온 반복 후 마무리 Play 확인, 설아 검사 실패·처형 체감 대기 | [katana-combat.md](../work-status/katana-combat.md) · [설계](../../Assets/docs/design/combat/player/KATANA_COMBAT_DESIGN.md) |
-| 동료 동행 전투 | 조작 1명과 동료 3명. 카메라별 표시 복원·개별 감속은 마을에서 촬영. 최종 양보는 평지 3경로 재현. EditMode 46건 통과. 처형 중 동료가 사라지던 문제 수정(보인 채 대기, 컴파일 확인). 처형 장면·전멸·저장·성능·동작 품질 인수 대기 | [companion-combat.md](../work-status/companion-combat.md) · [설계](../../Assets/docs/design/combat/player/COMPANION_COMBAT_DESIGN.md) |
+| 동료 동행 전투 | 개인별 부활 링·약공격 홀드 반영, 화면·입력 사용자 테스트 대기. 스킬 직후 왕복 이동 수정. 이동 EditMode 32건 통과, 격리 재촬영 2구간에서 왕복 미재현. 복귀 후 재교전 별도 확인. 자연 링크·합동 연출 체감 사용자 테스트 대기 | [상태와 비교 영상](../work-status/companion-combat.md) · [빗나간 뒤](../work-status/evidence/companion-combat/arin-footwork.mp4) · [명중 뒤](../work-status/evidence/companion-combat/arin-footwork-hit.mp4) · [설계](../../Assets/docs/design/combat/player/COMPANION_COMBAT_DESIGN.md) |
 | 무기별 투사체 VFX | 기본 모션 16개에서 비행 효과 해제, 활 기본 화살 복구. 데이터 확인, 플레이 미확인 | [작업 상태와 이전 영상](../work-status/weapon-flight-vfx.md) |
 | 궁극기 모션 | 기존 12명 합성 모션은 **사용자 반려**. 구매 모캡 기반 재제작으로 전환해 라온·레이네·설아 연결, 나머지 진행. 실전 확인 대기 | [캐릭터별 재제작](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · [Blender 스킬](../../.claude/skills/uplayground-ultimate-animation/SKILL.md) |
 | 궁극기 FX | 라온 발도 돌진, 설아 화살비, 화린 회전 FX 교체. 실제 전투 화면 대기 | [라온](../work-status/raon-katana-ultimate-charge.md) · [설아](../work-status/seola-arrow-rain-fx.md) · [화린](../work-status/doubleaxe-whirlwind-fx.md) |
@@ -58,8 +60,9 @@
 |---|---|---|
 | 아이템·몬스터 체력 보정 | 146액터 체력 재베이크, TTK·기여도 검사 통과. 실전 품질 대기 | [item-economy-acceptance.md](../work-status/item-economy-acceptance.md) |
 | 지역 스켈레톤 15종 | 일반 등급·속성·역할별 성장과 추격 배율 적용. 135건 예상 처치 시간 통과. EditMode 14건 통과, 그리핀 1건 실패. 실전 대기 | [능력치와 검증](../work-status/skeleton-stats.md) |
+| 처치 경험치·레벨링·RiverBasin 전투 구간 | 파티 최고 레벨 +3 상한 시뮬레이션 확인. 벤치 65%와 4종 성장 규칙 반영. 보통 서쪽 Lv.23·돌진 Lv.18, 늦은 영입 격차와 본선 후반 난도 남음. Editor 점유로 재검사 보류, 실제 처치 보상 사용자 테스트 대기 | [region-progression-simulation.md](../work-status/region-progression-simulation.md) |
 | 불속성 부여 → 환경 점화 | 설계만. 런타임 미구현 | [상태](../work-status/reactive-environment.md#정규-월드-연결-확장-설계--2026-11-13) · [계약](../../Assets/docs/design/world-art/environment/REACTIVE_ENVIRONMENT_INTEGRATION.md#f-불속성-부여로-불-지르기) |
 | 번개·천둥 SFX | CC0 5종 임포트. 게임 데이터 연결·청감 미수행 | [lightning-sfx-resources.md](../work-status/lightning-sfx-resources.md) |
-| 잔상 텍스처 오류 | 수정·관련 테스트 통과. RF01 사용자 확인 대기 | [afterimage-fauna-render-errors.md](../work-status/afterimage-fauna-render-errors.md) |
+| 잔상 텍스처·재질 오류 | 텍스처 조회와 추가 패스 복제 수정. 라온 궁극기 2회 재질 초과 0건. RF01과 시각 품질 사용자 확인 대기 | [afterimage-fauna-render-errors.md](../work-status/afterimage-fauna-render-errors.md) |
 
 [위키 시작](README.md)

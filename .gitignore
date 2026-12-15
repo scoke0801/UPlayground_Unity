@@ -663,6 +663,8 @@ Assets/03.Prefabs/Environment/Scenario/*
 Assets/03.Prefabs/UI/*
 !Assets/03.Prefabs/UI/HUD/
 Assets/03.Prefabs/UI/HUD/*
+!/Assets/03.Prefabs/UI/HUD/UIBossIntro.prefab*
+!/Assets/03.Prefabs/UI/HUD/BossIntro.shader*
 !Assets/03.Prefabs/UI/HUD/UIFrameRateDisplay.prefab
 !Assets/03.Prefabs/UI/HUD/UIFrameRateDisplay.prefab.meta
 
@@ -930,6 +932,9 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI.meta
 !/Assets/04.Images/UI/
 /Assets/04.Images/UI/*
+!/Assets/04.Images/UI/Img_RevivalRing.png*
+!/Assets/04.Images/UI/BossIntroPanel.png*
+!/Assets/04.Images/UI/BossIntroPanel.png*
 !/Assets/04.Images/UI/GuildQuestPaper.png
 !/Assets/04.Images/UI/GuildQuestPaper.png.meta
 !/Assets/04.Images/UI/Portrait.meta
@@ -1318,6 +1323,15 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 # 흑기사 보스 전용 데이터, 휴머노이드 리그와 검격 효과
 !/Assets/10.Datas/Actor/Boss/
 /Assets/10.Datas/Actor/Boss/*
+# 조우 카메라와 등장 클립을 보관하는 보스 프로필
+!/Assets/10.Datas/Actor/Boss/Dryad.meta
+!/Assets/10.Datas/Actor/Boss/Dryad/
+/Assets/10.Datas/Actor/Boss/Dryad/*
+!/Assets/10.Datas/Actor/Boss/Dryad/MonsterProfile_BossDryad.asset*
+!/Assets/10.Datas/Actor/Boss/Griffin.meta
+!/Assets/10.Datas/Actor/Boss/Griffin/
+/Assets/10.Datas/Actor/Boss/Griffin/*
+!/Assets/10.Datas/Actor/Boss/Griffin/MonsterProfile_GriffinBoss.asset*
 !/Assets/10.Datas/Actor/Boss/DarkKnight.meta
 !/Assets/10.Datas/Actor/Boss/DarkKnight/
 !/Assets/10.Datas/Actor/Boss/DarkKnight/**

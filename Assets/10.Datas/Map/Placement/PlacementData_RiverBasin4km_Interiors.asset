@@ -36,7 +36,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 10
+    monsterBaseLevel: 11
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -66,7 +66,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 10
+    monsterBaseLevel: 11
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -276,7 +276,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 16
+    monsterBaseLevel: 15
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 

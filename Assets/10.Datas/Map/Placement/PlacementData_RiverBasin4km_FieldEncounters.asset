@@ -643,11 +643,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 61e90cb6009b4d1a9a6e20ce1309a78a
+  - placementGuid: 13291102ad15486eb0355f86a57047f0
     prefabId: 
-    sceneEntityGuid: 43e33bd833dd4184ab8a0797d9fe46d4
+    sceneEntityGuid: 478ef6618a6842f4af08c8c960610524
     sourceKind: 0
-    actorId: Enemy_Random_M_SwordShield_002
+    actorId: ImpRiver
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -673,11 +673,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 20d15f968fd74c029674a9b6e87cd13e
+  - placementGuid: 4d12c291abfd473bb0d9ff4160f0e72a
     prefabId: 
-    sceneEntityGuid: 5570a7645423426d83d70f0275005117
+    sceneEntityGuid: e7d752a14645464ab991dd4081c74878
     sourceKind: 0
-    actorId: Enemy_Random_M_DualSword_002
+    actorId: ImpRiver
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -703,11 +703,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: b866b282193a4f25af1ab912ccbd5146
+  - placementGuid: b15545b8dae543f284a24ccaaaf5862c
     prefabId: 
-    sceneEntityGuid: 6159c758d9a44169a42268bbb9461370
+    sceneEntityGuid: f3d7ef24517b483697ba0354416d2dca
     sourceKind: 0
-    actorId: Enemy_Random_F_Bow_001
+    actorId: Skeleton_River_Bow
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -853,11 +853,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 033008e583a9462b97d59aed263a96ee
+  - placementGuid: 4c5ac8ac413d49eaa9fbb697bc395136
     prefabId: 
-    sceneEntityGuid: d64c74e5bd5f4a3b8e822f8f4f3112f2
+    sceneEntityGuid: 06115683f2244e0e83c0f32c5d475cd1
     sourceKind: 0
-    actorId: Enemy_Random_M_SwordShield_002
+    actorId: SpiderMinion_1
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -876,18 +876,18 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 100
     monsterActivationHeight: 0
-    monsterBaseLevel: 5
+    monsterBaseLevel: 6
     monsterChaseDistance: 22
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 155c4fd92bae40efbb76ce7d5a6aaaa6
+  - placementGuid: 0392938f09fa4a0f8fa76b5405b7c671
     prefabId: 
-    sceneEntityGuid: 79c500e4d6704d718e7653b3f1c133bc
+    sceneEntityGuid: 4204e519f186462bb3a3195530eabc28
     sourceKind: 0
-    actorId: Enemy_Random_M_DualSword_002
+    actorId: Skeleton_Sword
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -913,11 +913,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 5042e7307d8c473e8bcd429b42939036
+  - placementGuid: 4daa9aab7c844937bf7e496d49d2585d
     prefabId: 
-    sceneEntityGuid: 1b3214ebf888480294c58efed97c39e2
+    sceneEntityGuid: f89622f9661847c1ac9e500b3799153a
     sourceKind: 0
-    actorId: Enemy_Random_M_DualSword_002
+    actorId: Skeleton_Common
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -973,11 +973,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 435b542d82814e54b1e2f5cd1e176cc0
+  - placementGuid: 331abe1fbb4840e79252c6ab6182113d
     prefabId: 
-    sceneEntityGuid: f19dbbafee4f431484e09342f8730a24
+    sceneEntityGuid: 7307b571089c445aae311c068869ee6c
     sourceKind: 0
-    actorId: Enemy_Random_M_SwordShield_002
+    actorId: SpiderMinion_2
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1003,11 +1003,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 87f339cdcbe94198b81241f7eb007156
+  - placementGuid: 153cda93a36b4b95988e92b76ac6cd8f
     prefabId: 
-    sceneEntityGuid: 04398822577348b18e9b2a9ca7c70fc7
+    sceneEntityGuid: c89d44d4968f4e2c9b1b81a415d853c7
     sourceKind: 0
-    actorId: Enemy_Random_F_Bow_001
+    actorId: Skeleton_Bow
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1033,11 +1033,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 568287d210604ec7bfde16219c632689
+  - placementGuid: d651f456c9cb442c92c14125ba9ff898
     prefabId: 
-    sceneEntityGuid: bb5f10b4e055490cbffd3a6a3dfa6c13
+    sceneEntityGuid: 4c88b73fbf47466a941fff6e289c729c
     sourceKind: 0
-    actorId: Enemy_Random_M_GreatSword_001
+    actorId: SpiderMinion_3
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1063,11 +1063,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: e903c49baddb4beb9a5291c45e65b55f
+  - placementGuid: 72fb07f697b54ad289069f7e0f9c86a9
     prefabId: 
-    sceneEntityGuid: ecfadd6f1e704937ab0af2f4e87e7609
+    sceneEntityGuid: 3a51b0989cdc40a298fa1cbbc4781742
     sourceKind: 0
-    actorId: Enemy_Random_M_SwordShield_002
+    actorId: Skeleton_Desert_Sword
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1093,11 +1093,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: d81440f2f6774b7f8571d889d269811a
+  - placementGuid: 4c7a29e1447c457eb3f4cf574147c97c
     prefabId: 
-    sceneEntityGuid: 771fa1f87ac34fc3a52037e259a7de08
+    sceneEntityGuid: cdc4668d07ea4d20abacbaf52675ef6d
     sourceKind: 0
-    actorId: Enemy_Random_F_Bow_001
+    actorId: ImpDune
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1123,11 +1123,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: a2acc44cbecc44a1844b4a3d58bbf5f0
+  - placementGuid: 7a18d4a4d86641df8c8ce8c204f3dc04
     prefabId: 
-    sceneEntityGuid: 5f014c83511043ef99977172d29d5546
+    sceneEntityGuid: 01264eddd2334308b8b18ece9aaad24a
     sourceKind: 0
-    actorId: Enemy_Random_M_DualSword_002
+    actorId: Skeleton_Desert_Common
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1303,11 +1303,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 4af5406dcee44979bcd0ebd035d67c2f
+  - placementGuid: 70ba02cb75b9414e839b4e1f08e6ee72
     prefabId: 
-    sceneEntityGuid: dab49b6fe4e54021ad3892eaeec9c396
+    sceneEntityGuid: 64fd289e2591406b99e51467cbccca71
     sourceKind: 0
-    actorId: Enemy_Random_M_GreatSword_001
+    actorId: ImpDune
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1333,11 +1333,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 0f87c06720e44634a8d96739c7173c9c
+  - placementGuid: dd81ae836f754e9ca11ecf33a0bc28b0
     prefabId: 
-    sceneEntityGuid: 62a2e367932e46a78521b559fb262516
+    sceneEntityGuid: 7ae573875484497a8b98cbca7963fd98
     sourceKind: 0
-    actorId: Enemy_Random_M_SwordShield_002
+    actorId: ImpDune
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1363,11 +1363,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 9e5cbc133d6240cd9468bd71091206f1
+  - placementGuid: b8fe971f9bf24c379d0f41f6b513e038
     prefabId: 
-    sceneEntityGuid: c824f880d48b4c139b7b833cf566a699
+    sceneEntityGuid: d36bd8095bd14be2a0977f052337b85d
     sourceKind: 0
-    actorId: Enemy_Random_F_Bow_001
+    actorId: Skeleton_Desert_Bow
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1416,7 +1416,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 100
     monsterActivationHeight: 0
-    monsterBaseLevel: 5
+    monsterBaseLevel: 8
     monsterChaseDistance: 22
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -1446,7 +1446,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 100
     monsterActivationHeight: 0
-    monsterBaseLevel: 5
+    monsterBaseLevel: 8
     monsterChaseDistance: 22
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -1513,11 +1513,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 3568383883064097b732112bea8a226e
+  - placementGuid: abe29bda0d7b4cdfbc6eb005cc497173
     prefabId: 
-    sceneEntityGuid: b95913281ca74c8b88dc0cd4b6eb4ef5
+    sceneEntityGuid: 5b193921f7df4e8b8bfc2c62c0e71f00
     sourceKind: 0
-    actorId: Griffin_Normal
+    actorId: Griffin_Elite
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1543,11 +1543,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 86bda2a3e5dd425ba2e96309e6d7689b
+  - placementGuid: e3e4a6abad3a47ec95891b935b4b8445
     prefabId: 
-    sceneEntityGuid: a302f4143d4449b298086533bc0c7e79
+    sceneEntityGuid: 508053e0646947d28a22e4443a12363d
     sourceKind: 0
-    actorId: Enemy_Random_M_GreatSword_001
+    actorId: Skeleton_River_Sword
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1573,11 +1573,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 1940f71402f1480082e2a2a859875990
+  - placementGuid: 7bd0f90ecd7e4bcd9bff220c5a1acf60
     prefabId: 
-    sceneEntityGuid: 43cb24da48fe42ee99c6dd00f06ac70b
+    sceneEntityGuid: 4ffc90db2459461d96cf04a9892b9669
     sourceKind: 0
-    actorId: Enemy_Random_F_Bow_001
+    actorId: Skeleton_River_Bow
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1603,11 +1603,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 23d715a580d2418387aa037b6b133363
+  - placementGuid: 89d9591b6b6e48f8b4f149d5017a65d0
     prefabId: 
-    sceneEntityGuid: 8bc2f1b6a514455c823a30063c9f7ba4
+    sceneEntityGuid: 0fda0c23c5f04f988f6b21b247932697
     sourceKind: 0
-    actorId: Enemy_Random_M_DualSword_002
+    actorId: Skeleton_Common
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1633,11 +1633,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 0a75d3f41621440e9e46acf2c0163831
+  - placementGuid: ae9a2cb68af94e779741a7c1e690bb2a
     prefabId: 
-    sceneEntityGuid: 8e20439bf5bd4e91aedfee1fb36cca7b
+    sceneEntityGuid: 658f0474e8744968af1e5d09501ae849
     sourceKind: 0
-    actorId: Enemy_Random_M_SwordShield_002
+    actorId: Skeleton_Swamp_Common
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1656,18 +1656,18 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 100
     monsterActivationHeight: 0
-    monsterBaseLevel: 12
+    monsterBaseLevel: 10
     monsterChaseDistance: 22
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: c322da7171854352afa8ab2762e94db0
+  - placementGuid: 39819dc11aa04c409262575e8c7bf063
     prefabId: 
-    sceneEntityGuid: b203de982d404bd7a3de2ecf3c466a28
+    sceneEntityGuid: e977931a4b394f19b168b889c5962684
     sourceKind: 0
-    actorId: Enemy_Random_M_DualSword_002
+    actorId: ImpMarsh
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1686,18 +1686,18 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 100
     monsterActivationHeight: 0
-    monsterBaseLevel: 12
+    monsterBaseLevel: 10
     monsterChaseDistance: 22
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: c9bb3a4f9fe44de38c35968a53853eeb
+  - placementGuid: dd49e1d827064614bb727128a1f9195c
     prefabId: 
-    sceneEntityGuid: 8480bc1c6ccf4c3db549d57019ad1d68
+    sceneEntityGuid: f2137c284c804ad8844e4d52b57144b4
     sourceKind: 0
-    actorId: Enemy_Random_M_GreatSword_001
+    actorId: ImpMarsh
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1716,18 +1716,18 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 100
     monsterActivationHeight: 0
-    monsterBaseLevel: 15
+    monsterBaseLevel: 14
     monsterChaseDistance: 22
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 39b367ad61764bf5adc533b06d5517e3
+  - placementGuid: 7d2bfa11c39247089b993c6f64c4dfa3
     prefabId: 
-    sceneEntityGuid: 31d42e013d994b359be4317b999d817d
+    sceneEntityGuid: fc94ad2dc9f64a3fb50252e782c314a4
     sourceKind: 0
-    actorId: Enemy_Random_F_Bow_001
+    actorId: Skeleton_Swamp_Bow
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1746,18 +1746,18 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 100
     monsterActivationHeight: 0
-    monsterBaseLevel: 15
+    monsterBaseLevel: 14
     monsterChaseDistance: 22
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: c6a29e86b3454a51bcd8c3be0beb5ace
+  - placementGuid: 6a1564b007304d00822e8a06a3c464b7
     prefabId: 
-    sceneEntityGuid: 4afe17cee4dc48d5b215aa695f64828f
+    sceneEntityGuid: 3c181e0efc0341b6a743c38f2c515d98
     sourceKind: 0
-    actorId: Enemy_Random_M_SwordShield_002
+    actorId: ImpMarsh
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1776,7 +1776,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 100
     monsterActivationHeight: 0
-    monsterBaseLevel: 15
+    monsterBaseLevel: 14
     monsterChaseDistance: 22
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -1873,11 +1873,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 6c52dd74d3f34ff79aced9644a54f227
+  - placementGuid: e19e4526f853409c827b697106df6297
     prefabId: 
-    sceneEntityGuid: 6281edc44b554f54bfa3a5981ee1638d
+    sceneEntityGuid: ac130acc64cb4e729eb2b40e91f511bc
     sourceKind: 0
-    actorId: Enemy_Random_M_DualSword_002
+    actorId: ImpMarsh
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1903,11 +1903,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: b867c1cf245148dfb0111d97fdab658b
+  - placementGuid: ce15a35092664f8385d4cb71d3f6fca6
     prefabId: 
-    sceneEntityGuid: 6091dcff204a4996b6643d07b2161dcd
+    sceneEntityGuid: 54e6f42679874492ae9d68b27b3b5eb6
     sourceKind: 0
-    actorId: Enemy_Random_F_Bow_001
+    actorId: Skeleton_Swamp_Bow
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}
@@ -1933,11 +1933,11 @@ MonoBehaviour:
     monsterEncounterCompletedFlag: 
     monsterEncounterCompletionExp: 0
     monsterEncounterTeachesSkillPoints: 0
-  - placementGuid: 05b39a96481f46ce98d192c901b9573a
+  - placementGuid: 3703fd05e5f6478cb4eeab0e0199a18c
     prefabId: 
-    sceneEntityGuid: 284030a023c9438c907deaca9a01ec9e
+    sceneEntityGuid: 43cbb5bd672a4885855bb708250bc049
     sourceKind: 0
-    actorId: Enemy_Random_M_GreatSword_001
+    actorId: ImpMarsh
     prefab: {fileID: 0}
     interactableData: {fileID: 0}
     itemData: {fileID: 0}

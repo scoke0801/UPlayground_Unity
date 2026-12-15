@@ -24,7 +24,7 @@ MonoBehaviour:
     itemCount: 1
     questMarkerLocationId: 
     requiresSubmergedPickup: 0
-    position: {x: 1163.318, y: 79.208, z: 2660.591}
+    position: {x: 1167.318, y: 79.236, z: 2664.591}
     rotation: {x: 0, y: 0.9563047, z: 0, w: 0.29237178}
     scale: {x: 1, y: 1, z: 1}
     groupName: 
@@ -171,7 +171,7 @@ MonoBehaviour:
   monsterSpawnBudgetMilliseconds: 2
   _monsterSpawnAreas:
   - bounds:
-      m_Center: {x: 1163.318, y: 79.208, z: 2660.591}
+      m_Center: {x: 1167.318, y: 79.236, z: 2664.591}
       m_Extent: {x: 0, y: 0, z: 0}
     recordIndices: 00000000
   - bounds:

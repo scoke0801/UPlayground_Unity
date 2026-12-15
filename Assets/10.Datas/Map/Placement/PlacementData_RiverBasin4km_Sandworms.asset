@@ -34,6 +34,9 @@ MonoBehaviour:
     randomSeed: 968569520
     initiallyActive: 1
     spawnWhenNearby: 1
+    monsterActivationRadius: 0
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -61,6 +64,9 @@ MonoBehaviour:
     randomSeed: 1701132289
     initiallyActive: 1
     spawnWhenNearby: 1
+    monsterActivationRadius: 0
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -88,6 +94,9 @@ MonoBehaviour:
     randomSeed: -1943033979
     initiallyActive: 1
     spawnWhenNearby: 1
+    monsterActivationRadius: 0
+    monsterActivationHeight: 0
+    monsterBaseLevel: 14
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -115,6 +124,9 @@ MonoBehaviour:
     randomSeed: 552646103
     initiallyActive: 1
     spawnWhenNearby: 1
+    monsterActivationRadius: 0
+    monsterActivationHeight: 0
+    monsterBaseLevel: 15
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -142,6 +154,9 @@ MonoBehaviour:
     randomSeed: 1086209483
     initiallyActive: 1
     spawnWhenNearby: 1
+    monsterActivationRadius: 0
+    monsterActivationHeight: 0
+    monsterBaseLevel: 14
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -169,6 +184,9 @@ MonoBehaviour:
     randomSeed: -1932021523
     initiallyActive: 1
     spawnWhenNearby: 1
+    monsterActivationRadius: 0
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -196,6 +214,9 @@ MonoBehaviour:
     randomSeed: -38457987
     initiallyActive: 1
     spawnWhenNearby: 1
+    monsterActivationRadius: 0
+    monsterActivationHeight: 0
+    monsterBaseLevel: 13
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -223,6 +244,9 @@ MonoBehaviour:
     randomSeed: -657559279
     initiallyActive: 1
     spawnWhenNearby: 1
+    monsterActivationRadius: 0
+    monsterActivationHeight: 0
+    monsterBaseLevel: 12
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 

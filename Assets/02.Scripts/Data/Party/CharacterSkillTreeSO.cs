@@ -29,6 +29,7 @@ namespace UPlayGround.Data.Party
         MaxRank,
         MissingTree,
         MissingNode,
+        IncompatibleSave,
     }
 
     public enum AbilityScalarKind
@@ -96,25 +97,25 @@ namespace UPlayGround.Data.Party
             int targetVersion = Mathf.Max(1, skillTreeVersion);
             while (currentVersion < targetVersion)
             {
-                for (int i = 0; i < (nodeIdMigrations?.Count ?? 0); i++)
-                {
-                    SkillNodeIdMigration migration = nodeIdMigrations[i];
-                    if (migration == null
-                        || migration.fromVersion != currentVersion
-                        || !string.Equals(
-                            migration.oldNodeId?.Trim(),
-                            migratedId,
-                            StringComparison.Ordinal))
-                    {
-                        continue;
-                    }
-
+                var migration = FindMigration(migratedId, currentVersion);
+                if (migration != null)
                     migratedId = migration.newNodeId?.Trim() ?? string.Empty;
-                    break;
-                }
                 currentVersion++;
             }
             return migratedId;
+        }
+
+        internal SkillNodeIdMigration FindMigration(string id, int version)
+        {
+            if (string.IsNullOrWhiteSpace(id)) return null;
+            for (int i = 0; i < (nodeIdMigrations?.Count ?? 0); i++)
+            {
+                var rule = nodeIdMigrations[i];
+                if (rule != null && rule.fromVersion == version &&
+                    string.Equals(rule.oldNodeId?.Trim(), id.Trim(), StringComparison.Ordinal))
+                    return rule;
+            }
+            return null;
         }
     }
 
@@ -129,6 +130,8 @@ namespace UPlayGround.Data.Party
         public Sprite icon;
         [Min(1)] public int cost = 1;
         [Min(1)] public int maxRank = 1;
+        [Tooltip("이전 세이브에 한해 유지할 기존 투자 상한. 재분배 후에는 현재 상한을 적용한다.")]
+        [Min(0)] public int legacyRankLimit;
         public List<string> requiredNodeIds = new();
         [Min(0)] public int requiredLevel;
         public Vector2 layoutPosition;
@@ -290,6 +293,8 @@ namespace UPlayGround.Data.Party
         [Min(1)] public int fromVersion = 1;
         public string oldNodeId;
         public string newNodeId;
+        [Tooltip("첫 랭크와 반복 강화를 분리할 때 두 번째 랭크부터 옮길 노드")]
+        public string remainingRanksNodeId;
     }
 
     /// <summary>레벨 외 출처에서 지급된 스킬 포인트의 원인을 보존한다.</summary>

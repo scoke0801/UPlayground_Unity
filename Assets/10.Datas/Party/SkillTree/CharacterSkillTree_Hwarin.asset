@@ -13,176 +13,390 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_Hwarin
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 2
+  skillTreeVersion: 2
+  nodeIdMigrations: []
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
+  - nodeId: Honoka.Special.BerserkerRoar
+    displayNameKey: "\uAD11\uC804\uC0AC\uC758 \uD3EC\uD6A8"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uD654\uB9B0\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8000000000000000210
+  - nodeId: Honoka.Special.Cataclysm
+    displayNameKey: "\uCC9C\uC9C0\uBD95\uAD34"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -300}
+    effects:
+    - rid: 8000000000000000213
   - nodeId: Honoka.Survival.IronBlood
-    categoryName: 생존과 회피
-    displayNameKey: 강철의 피
-    descriptionKey: 최대 체력이 랭크마다 20 증가한다.
+    displayNameKey: "\uAC15\uCCA0\uC758 \uD53C"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 20
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
+    maxRank: 4
+    legacyRankLimit: 20
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 300}
     effects:
     - rid: 8000000000000000201
   - nodeId: Honoka.Survival.RootedStance
-    categoryName: 생존과 회피
-    displayNameKey: 뿌리내린 자세
-    descriptionKey: 방어력이 랭크마다 2.5% 증가한다.
+    displayNameKey: "\uBFCC\uB9AC\uB0B4\uB9B0 \uC790\uC138"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 2.5% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 12
+    maxRank: 3
+    legacyRankLimit: 12
     requiredNodeIds:
     - Honoka.Survival.IronBlood
     requiredLevel: 0
-    layoutPosition: {x: 300, y: 300}
+    layoutPosition: {x: 300, y: 360}
     effects:
     - rid: 8000000000000000202
   - nodeId: Honoka.Survival.BattleBreath
-    categoryName: 생존과 회피
-    displayNameKey: 전장의 호흡
-    descriptionKey: 최대 스태미나가 랭크마다 6 증가한다.
+    displayNameKey: "\uC804\uC7A5\uC758 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      6 \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 12
+    maxRank: 3
+    legacyRankLimit: 12
+    requiredNodeIds:
+    - Honoka.Survival.IronBlood
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 240}
+    effects:
+    - rid: 8000000000000000203
+  - nodeId: Honoka.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Honoka.Survival.RootedStance
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 300}
+    layoutPosition: {x: 600, y: 360}
     effects:
-    - rid: 8000000000000000203
-  - nodeId: Honoka.Survival.GuardedFury
-    categoryName: 생존과 회피
-    displayNameKey: 받아치는 격노
-    descriptionKey: 완벽한 가드 뒤 잠시 방어력이 강화된다.
-    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
-    cost: 3
-    maxRank: 1
+    - rid: 8804563990568239294
+  - nodeId: Honoka.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Honoka.Survival.BattleBreath
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 300}
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239295
+  - nodeId: Honoka.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239296
+  - nodeId: Honoka.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239297
+  - nodeId: Honoka.Survival.GuardedFury
+    displayNameKey: "\uBC1B\uC544\uCE58\uB294 \uACA9\uB178"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uC644\uBCBD\uD55C \uAC00\uB4DC \uB4A4 \uC7A0\uC2DC \uBC29\uC5B4\uB825\uC774
+      \uAC15\uD654\uB41C\uB2E4."
+    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Survival.Recover
+    - Honoka.Survival.Step
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 300}
     effects:
     - rid: 8000000000000000204
   - nodeId: Honoka.Attack.RuinousStrength
-    categoryName: 공격과 연계
-    displayNameKey: 파괴의 완력
-    descriptionKey: 공격력이 랭크마다 6% 증가한다.
+    displayNameKey: "\uD30C\uAD34\uC758 \uC644\uB825"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 6% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 18
+    maxRank: 4
+    legacyRankLimit: 18
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 8000000000000000205
-  - nodeId: Honoka.Attack.BreakingArc
-    categoryName: 공격과 연계
-    displayNameKey: 파쇄의 궤적
-    descriptionKey: 네 번째 강공격의 브레이크 피해가 랭크마다 10% 증가한다.
+  - nodeId: Honoka.Attack.FourthCrash
+    displayNameKey: "\uB124 \uBC88\uC9F8 \uACA9\uB3CC"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uB124 \uBC88\uC9F8 \uB3D9\uC791\uC774
+      \uC5F4\uB9B0\uB2E4."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 10
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
     - Honoka.Attack.RuinousStrength
     requiredLevel: 0
     layoutPosition: {x: 300, y: 60}
     effects:
-    - rid: 8000000000000000206
-  - nodeId: Honoka.Attack.FourthCrash
-    categoryName: 공격과 연계
-    displayNameKey: 네 번째 격돌
-    descriptionKey: 강공격 연계에 네 번째 동작이 열린다.
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8000000000000000207
+  - nodeId: Honoka.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
-    maxRank: 1
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Honoka.Attack.RuinousStrength
     requiredLevel: 0
     layoutPosition: {x: 300, y: -60}
     effects:
-    - rid: 8000000000000000207
-  - nodeId: Honoka.Attack.FinalCollapse
-    categoryName: 공격과 연계
-    displayNameKey: 마지막 붕괴
-    descriptionKey: 강공격 연계를 여섯 번째 동작까지 이어 간다.
+    - rid: 8804563990568239298
+  - nodeId: Honoka.Attack.BreakingArc
+    displayNameKey: "\uD30C\uC1C4\uC758 \uADA4\uC801"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uB124 \uBC88\uC9F8 \uAC15\uACF5\uACA9\uC758 \uBE0C\uB808\uC774\uD06C
+      \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4 10% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
+    cost: 1
+    maxRank: 3
+    legacyRankLimit: 10
     requiredNodeIds:
     - Honoka.Attack.FourthCrash
     requiredLevel: 0
+    layoutPosition: {x: 600, y: 60}
+    effects:
+    - rid: 8000000000000000206
+  - nodeId: Honoka.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Attack.Tempo
+    requiredLevel: 0
     layoutPosition: {x: 600, y: -60}
     effects:
+    - rid: 8804563990568239299
+  - nodeId: Honoka.Attack.FinalCollapse
+    displayNameKey: "\uB9C8\uC9C0\uB9C9 \uBD95\uAD34"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC5EC\uC12F \uBC88\uC9F8
+      \uB3D9\uC791\uAE4C\uC9C0 \uC774\uC5B4 \uAC04\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Attack.BreakingArc
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 60}
+    effects:
     - rid: 8000000000000000208
+  - nodeId: Honoka.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8804563990568239300
   - nodeId: Honoka.Attack.EarthSplitter
-    categoryName: 공격과 연계
-    displayNameKey: 대지를 가르는 자
-    descriptionKey: 모든 공격의 브레이크 피해가 강화된다.
+    displayNameKey: "\uB300\uC9C0\uB97C \uAC00\uB974\uB294 \uC790"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uBAA8\uB4E0 \uACF5\uACA9\uC758 \uBE0C\uB808\uC774\uD06C \uD53C\uD574\uAC00
+      \uAC15\uD654\uB41C\uB2E4."
     icon: {fileID: 21300000, guid: bb5d4d01c336a5945b7a88700721d54f, type: 3}
     cost: 3
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Honoka.Attack.BreakingArc
     - Honoka.Attack.FinalCollapse
+    - Honoka.Attack.Edge
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 0}
+    layoutPosition: {x: 1200, y: 0}
     effects:
     - rid: 8000000000000000209
-  - nodeId: Honoka.Special.BerserkerRoar
-    categoryName: 전용 기술
-    displayNameKey: 광전사의 포효
-    descriptionKey: 화린의 전용 기술을 사용할 수 있게 된다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
+  - nodeId: Honoka.Special.CleaveArt
+    displayNameKey: "\uBC18\uB2EC \uAC00\uB974\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB3C4\uB07C\uB97C \uD718\uB458\uB7EC \uC801\uC758 \uC790\uC138\uB97C
+      \uD754\uB4E0\uB2E4."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 1
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: -300}
     effects:
-    - rid: 8000000000000000210
+    - rid: 8804563990568239301
+  - nodeId: Honoka.Special.CrushArt
+    displayNameKey: "\uAC11\uC637 \uBD80\uC218\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD55C \uBC88\uC758 \uAC15\uD0C0\uB85C \uC801\uC744 \uBE60\uB974\uAC8C
+      \uBB34\uB825\uD654\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Special.CleaveArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -240}
+    effects:
+    - rid: 8804563990568239302
+  - nodeId: Honoka.Special.TwinFangArt
+    displayNameKey: "\uC30D\uC544"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB450 \uB3C4\uB07C\uB85C \uC5F0\uB2EC\uC544 \uB450 \uBC88 \uCC0D\uB294\uB2E4."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Special.CleaveArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 8804563990568239303
+  - nodeId: Honoka.Special.SunderingArt
+    displayNameKey: "\uB300\uC9C0 \uAC00\uB974\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB450 \uD314\uC5D0 \uD798\uC744 \uC2E4\uC5B4 \uD070 \uD53C\uD574\uB97C
+      \uC900\uB2E4."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Honoka.Special.CrushArt
+    - Honoka.Special.TwinFangArt
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -240}
+    effects:
+    - rid: 8804563990568239304
   - nodeId: Honoka.Special.Overwhelm
-    categoryName: 전용 기술
-    displayNameKey: 압도
-    descriptionKey: 전용 기술의 피해가 랭크마다 10% 증가한다.
+    displayNameKey: "\uC555\uB3C4"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      10% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 6
+    legacyRankLimit: 10
     requiredNodeIds:
-    - Honoka.Special.BerserkerRoar
+    - Honoka.Special.TwinFangArt
     requiredLevel: 0
-    layoutPosition: {x: 300, y: -300}
+    layoutPosition: {x: 600, y: -360}
     effects:
     - rid: 8000000000000000211
   - nodeId: Honoka.Special.Relentless
-    categoryName: 전용 기술
-    displayNameKey: 멈추지 않는 분노
-    descriptionKey: 전용 기술의 재사용 대기가 랭크마다 3% 감소한다.
+    displayNameKey: "\uBA48\uCD94\uC9C0 \uC54A\uB294 \uBD84\uB178"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 3% \uAC10\uC18C\uD55C\uB2E4."
     icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Honoka.Special.SunderingArt
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8000000000000000212
+  - nodeId: Honoka.Special.Rhythm
+    displayNameKey: "\uB418\uCC3E\uC740 \uD750\uB984"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uBC18\uB2EC \uAC00\uB974\uAE30 \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9
+      \uB300\uAE30 -3%"
+    icon: {fileID: 21300000, guid: bb5d4d01c336a5945b7a88700721d54f, type: 3}
+    cost: 1
+    maxRank: 5
+    legacyRankLimit: 0
     requiredNodeIds:
     - Honoka.Special.Overwhelm
     requiredLevel: 0
-    layoutPosition: {x: 600, y: -300}
+    layoutPosition: {x: 900, y: -360}
     effects:
-    - rid: 8000000000000000212
-  - nodeId: Honoka.Special.Cataclysm
-    categoryName: 전용 기술
-    displayNameKey: 천지붕괴
-    descriptionKey: 전장을 뒤엎는 궁극기를 해방한다.
+    - rid: 8804563990568239305
+  - nodeId: Honoka.Special.Mastery
+    displayNameKey: "\uBD84\uB178\uC758 \uBA54\uC544\uB9AC"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uBC18\uB2EC \uAC00\uB974\uAE30 \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9
+      \uB300\uAE30 -4%"
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
+    cost: 2
+    maxRank: 5
+    legacyRankLimit: 0
     requiredNodeIds:
     - Honoka.Special.Relentless
+    - Honoka.Special.Rhythm
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: 1200, y: -300}
     effects:
-    - rid: 8000000000000000213
+    - rid: 8804563990568239306
   references:
     version: 2
     RefIds:
@@ -225,12 +439,14 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DoubleAxe.Heavy.03
-        unlockedLabel: 네 번째 강공격
+        unlockedLabel: "\uB124 \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        grantedByDefault: 0
     - rid: 8000000000000000208
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DoubleAxe.Heavy.05
-        unlockedLabel: 여섯 번째 강공격
+        unlockedLabel: "\uC5EC\uC12F \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        grantedByDefault: 0
     - rid: 8000000000000000209
       type: {class: PassiveGrantEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
@@ -239,7 +455,7 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DoubleAxe.Ability
-        unlockedLabel: 전용 기술
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
         grantedByDefault: 1
     - rid: 8000000000000000211
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -259,4 +475,83 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DoubleAxe.Ultimate
-        unlockedLabel: 궁극기
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 8804563990568239294
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239295
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239296
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239297
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239298
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239299
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239300
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239301
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DoubleAxe.Cleave
+        unlockedLabel: "\uBC18\uB2EC \uAC00\uB974\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239302
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DoubleAxe.Crush
+        unlockedLabel: "\uAC11\uC637 \uBD80\uC218\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239303
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DoubleAxe.TwinFang
+        unlockedLabel: "\uC30D\uC544"
+        grantedByDefault: 0
+    - rid: 8804563990568239304
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DoubleAxe.Sundering
+        unlockedLabel: "\uB300\uC9C0 \uAC00\uB974\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239305
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DoubleAxe.Cleave
+        kind: 2
+        operation: 1
+        valuePerRank: -0.03
+    - rid: 8804563990568239306
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DoubleAxe.Cleave
+        kind: 2
+        operation: 1
+        valuePerRank: -0.04

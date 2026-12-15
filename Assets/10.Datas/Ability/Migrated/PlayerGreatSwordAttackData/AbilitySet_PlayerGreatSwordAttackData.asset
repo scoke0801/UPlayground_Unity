@@ -21,6 +21,12 @@ MonoBehaviour:
     ability: {fileID: 11400000, guid: 5e3d2b8422ec88e4c99888e4634d92a4, type: 2}
   - slot: 1
     ability: {fileID: 11400000, guid: c1c4c77b5fd8b2042bbff47d32b7d261, type: 2}
+  skillPool:
+  - {fileID: 11400000, guid: 5e3d2b8422ec88e4c99888e4634d92a4, type: 2}
+  - {fileID: 11400000, guid: 34e84ed850c47bd408ade4c8de6e8855, type: 2}
+  - {fileID: 11400000, guid: f849ea8e48c787a4d958518abed3a529, type: 2}
+  - {fileID: 11400000, guid: 090c9be3227a19f499492f37607b59db, type: 2}
+  - {fileID: 11400000, guid: aed7d29d786573e4a86ccba256573bb2, type: 2}
   additionalAbilities:
   - {fileID: 11400000, guid: d9879278d5891554bbe26cdfbe90d3f2, type: 2}
   - {fileID: 11400000, guid: eff25bc3b861b594a8c3d5a80c42d811, type: 2}

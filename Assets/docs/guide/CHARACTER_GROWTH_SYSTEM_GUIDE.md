@@ -58,7 +58,9 @@
 
 캐릭터의 정상 조작에 필요한 기본 기술은 처음부터 사용할 수 있어야 한다. `grantedByDefault` 또는 기본 콤보 타수로 제공하고, 포인트는 플레이 방식의 전문화에 사용한다.
 
-- 캐릭터당 세 분기를 기본으로 한다.
+- [개별 트리 설계](../design/combat/player/CHARACTER_SKILL_TREE_EXPANSION.md)에 따라 캐릭터별 생존·공격·전용 기술을 분리한다. 각 경로는 유료 8개를 1·2·2·2·1개씩 배치한다. 무료 노드는 경로 밖에 둔다. 입구는 1점, 세 경로의 합은 레벨 상한 지급량 이내다.
+- 궁극기는 해당 인물의 실제 고정 슬롯 ID로 단일 기본 해금을 둔다. 맵 시작 보상으로 지급하지 않는다. 게이지와 재사용 대기는 전투 시스템이 검사한다.
+- 장착 기술 풀의 각 ID는 트리에 한 번만 연결한다. 기본 편성 외에 배우는 기술은 첫 랭크에 해금하고 반복 강화는 별도 노드에 둔다. 새 기술은 실행 모션과 타격 또는 발사 이벤트까지 확인한다.
 - 단계 입구 노드만 `requiredLevel`을 사용한다.
 - 일반 분기는 `requiredNodeIds`와 비용으로 통제한다.
 - `AbilityUnlockEffect`와 `PassiveGrantEffect`가 있는 노드는 `maxRank = 1`이다.
@@ -113,9 +115,11 @@ PartyMemberSaveEntry
    ├─ bonusPointGrants[]
    │  ├─ sourceId
    │  └─ amount
+   ├─ equippedSkillIds[]
    └─ takenNodes[]
       ├─ nodeId
-      └─ rank
+      ├─ rank
+      └─ grantedAtStart
 ```
 
 로드 시 다음 값을 다시 계산한다.
@@ -123,7 +127,7 @@ PartyMemberSaveEntry
 ```text
 levelPoints     = SkillPointRule.TotalPointsAtLevel(level)
 bonusPoints     = bonusPointGrants의 유효 amount 합
-spentPoints     = 현재 트리의 node cost × 저장 rank 합
+spentPoints     = 기본 지급을 제외한 각 노드의 비용 × 직접 취득한 랭크 수의 합
 availablePoints = max(0, levelPoints + bonusPoints - spentPoints)
 ```
 
@@ -134,6 +138,8 @@ availablePoints = max(0, levelPoints + bonusPoints - spentPoints)
 - 노드 ID와 의미는 가능한 한 영구적으로 유지한다.
 - 노드 ID를 바꾸거나 제거해야 하면 `skillTreeVersion`을 1 증가시킨다.
 - 이름 변경은 `nodeIdMigrations`에 `fromVersion / oldNodeId / newNodeId`를 기록한다.
+- 해금과 반복 강화를 분리할 때는 첫 랭크를 newNodeId에 남기고 두 번째부터 remainingRanksNodeId로 옮긴다. 상한을 내리면 기존 투자 한도를 legacyRankLimit에 기록한다. 초기화 후에는 새 상한까지만 다시 배울 수 있다.
+- 무료로 바뀐 항목은 저장된 취득 내역에서 제외하고 지출을 다시 계산한다. 환급을 보너스 원장에 중복 기록하지 않는다. 시작 보상의 첫 랭크는 재분배 후에도 남는다.
 - 여러 버전을 건너뛴 세이브는 버전 단계별 규칙을 순서대로 적용한다.
 - 삭제 노드는 `newNodeId`를 비워 명시한다. 로드 시 해당 랭크를 제거하고 비용을 자동 환불한다.
 - 비용이 바뀌면 저장된 랭크는 유지하고 현재 비용으로 `spentPoints`를 재계산한다.

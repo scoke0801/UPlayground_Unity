@@ -13,79 +13,176 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_MyoRyeong
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 9
+  skillTreeVersion: 2
+  nodeIdMigrations: []
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
+  - nodeId: Siuha.Special.AegisStrike
+    displayNameKey: "\uC774\uC9C0\uC2A4 \uAC15\uD0C0"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uBB18\uB839\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8000000000000000910
+  - nodeId: Siuha.Special.LastBastion
+    displayNameKey: "\uCD5C\uD6C4\uC758 \uC131\uCC44"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -300}
+    effects:
+    - rid: 8000000000000000913
   - nodeId: Siuha.Survival.KnightsBody
-    categoryName: 생존과 회피
-    displayNameKey: 기사의 체력
-    descriptionKey: 최대 체력이 랭크마다 20 증가한다.
+    displayNameKey: "\uAE30\uC0AC\uC758 \uCCB4\uB825"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 20
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
+    maxRank: 4
+    legacyRankLimit: 20
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 300}
     effects:
     - rid: 8000000000000000901
   - nodeId: Siuha.Survival.ShieldWall
-    categoryName: 생존과 회피
-    displayNameKey: 방패벽
-    descriptionKey: 방어력이 랭크마다 2.5% 증가한다.
+    displayNameKey: "\uBC29\uD328\uBCBD"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 2.5% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
+    maxRank: 3
+    legacyRankLimit: 20
     requiredNodeIds:
     - Siuha.Survival.KnightsBody
     requiredLevel: 0
-    layoutPosition: {x: 300, y: 300}
+    layoutPosition: {x: 300, y: 360}
     effects:
     - rid: 8000000000000000902
   - nodeId: Siuha.Survival.LongWatch
-    categoryName: 생존과 회피
-    displayNameKey: 긴 경계
-    descriptionKey: 최대 스태미나가 랭크마다 5 증가한다.
+    displayNameKey: "\uAE34 \uACBD\uACC4"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      5 \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 3
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Siuha.Survival.KnightsBody
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 240}
+    effects:
+    - rid: 8000000000000000903
+  - nodeId: Siuha.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Siuha.Survival.ShieldWall
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 300}
+    layoutPosition: {x: 600, y: 360}
     effects:
-    - rid: 8000000000000000903
-  - nodeId: Siuha.Survival.UnbrokenWill
-    categoryName: 생존과 회피
-    displayNameKey: 꺾이지 않는 의지
-    descriptionKey: 해로운 상태에서 더 빠르게 회복한다.
-    icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
-    cost: 3
-    maxRank: 1
+    - rid: 8804563990568239349
+  - nodeId: Siuha.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Siuha.Survival.LongWatch
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 300}
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239350
+  - nodeId: Siuha.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Siuha.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239351
+  - nodeId: Siuha.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Siuha.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239352
+  - nodeId: Siuha.Survival.UnbrokenWill
+    displayNameKey: "\uAEBE\uC774\uC9C0 \uC54A\uB294 \uC758\uC9C0"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD574\uB85C\uC6B4 \uC0C1\uD0DC\uC5D0\uC11C \uB354 \uBE60\uB974\uAC8C
+      \uD68C\uBCF5\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Siuha.Survival.Recover
+    - Siuha.Survival.Step
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 300}
     effects:
     - rid: 8000000000000000904
   - nodeId: Siuha.Attack.SteadyBlade
-    categoryName: 공격과 연계
-    displayNameKey: 흔들림 없는 검
-    descriptionKey: 공격력이 랭크마다 5% 증가한다.
+    displayNameKey: "\uD754\uB4E4\uB9BC \uC5C6\uB294 \uAC80"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 5% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 15
+    maxRank: 4
+    legacyRankLimit: 15
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 8000000000000000905
   - nodeId: Siuha.Attack.JudgementEye
-    categoryName: 공격과 연계
-    displayNameKey: 심판의 눈
-    descriptionKey: 치명타 확률이 랭크마다 1% 증가한다.
+    displayNameKey: "\uC2EC\uD310\uC758 \uB208"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      1% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 3
+    legacyRankLimit: 10
     requiredNodeIds:
     - Siuha.Attack.SteadyBlade
     requiredLevel: 0
@@ -93,12 +190,14 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000906
   - nodeId: Siuha.Attack.SixthShield
-    categoryName: 공격과 연계
-    displayNameKey: 여섯 번째 방패술
-    descriptionKey: 강공격 연계에 여섯 번째 동작이 열린다.
+    displayNameKey: "\uC5EC\uC12F \uBC88\uC9F8 \uBC29\uD328\uC220"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uC5EC\uC12F \uBC88\uC9F8
+      \uB3D9\uC791\uC774 \uC5F4\uB9B0\uB2E4."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
     - Siuha.Attack.SteadyBlade
     requiredLevel: 0
@@ -106,83 +205,198 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000907
   - nodeId: Siuha.Attack.CrushingGuard
-    categoryName: 공격과 연계
-    displayNameKey: 부수는 방어
-    descriptionKey: 여섯 번째 강공격의 브레이크 피해가 랭크마다 10% 증가한다.
+    displayNameKey: "\uBD80\uC218\uB294 \uBC29\uC5B4"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uC5EC\uC12F \uBC88\uC9F8 \uAC15\uACF5\uACA9\uC758 \uBE0C\uB808\uC774\uD06C
+      \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4 10% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 3
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Siuha.Attack.JudgementEye
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 60}
+    effects:
+    - rid: 8000000000000000908
+  - nodeId: Siuha.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Siuha.Attack.SixthShield
     requiredLevel: 0
     layoutPosition: {x: 600, y: -60}
     effects:
-    - rid: 8000000000000000908
+    - rid: 8804563990568239353
+  - nodeId: Siuha.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Siuha.Attack.CrushingGuard
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 60}
+    effects:
+    - rid: 8804563990568239354
+  - nodeId: Siuha.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Siuha.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8804563990568239355
   - nodeId: Siuha.Attack.NinthJudgement
-    categoryName: 공격과 연계
-    displayNameKey: 아홉 번째 심판
-    descriptionKey: 강공격 연계를 아홉 번째 동작까지 이어 간다.
+    displayNameKey: "\uC544\uD649 \uBC88\uC9F8 \uC2EC\uD310"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC544\uD649 \uBC88\uC9F8
+      \uB3D9\uC791\uAE4C\uC9C0 \uC774\uC5B4 \uAC04\uB2E4."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 3
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Siuha.Attack.JudgementEye
-    - Siuha.Attack.CrushingGuard
+    - Siuha.Attack.Tempo
+    - Siuha.Attack.Edge
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 0}
+    layoutPosition: {x: 1200, y: 0}
     effects:
     - rid: 8000000000000000909
-  - nodeId: Siuha.Special.AegisStrike
-    categoryName: 전용 기술
-    displayNameKey: 이지스 강타
-    descriptionKey: 묘령의 전용 기술을 사용할 수 있게 된다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
+  - nodeId: Siuha.Special.ReversalArt
+    displayNameKey: "\uB418\uCE58\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uAC00\uAE4C\uC774 \uBD99\uC740 \uC801\uC744 \uD55C \uBC88\uC5D0
+      \uAC15\uD558\uAC8C \uCE5C\uB2E4."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 1
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: -300}
     effects:
-    - rid: 8000000000000000910
+    - rid: 8804563990568239356
+  - nodeId: Siuha.Special.BreachArt
+    displayNameKey: "\uBC29\uBCBD \uAE68\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uBE48\uD2C8\uC744 \uD30C\uACE0\uB4E4\uC5B4 \uC801\uC744 \uBE60\uB974\uAC8C
+      \uBB34\uB825\uD654\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Siuha.Special.ReversalArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -240}
+    effects:
+    - rid: 8804563990568239357
+  - nodeId: Siuha.Special.ChainArt
+    displayNameKey: "\uC5F0\uACA9"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uAC80\uC744 \uB450 \uBC88 \uC5F0\uB2EC\uC544 \uD718\uB450\uB978\uB2E4."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Siuha.Special.ReversalArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 8804563990568239358
+  - nodeId: Siuha.Special.JudgmentArt
+    displayNameKey: "\uC2EC\uD310\uC758 \uAC80"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD55C \uBC88\uC758 \uBCA0\uAE30\uC5D0 \uD798\uC744 \uBAA8\uC544
+      \uD070 \uD53C\uD574\uB97C \uC900\uB2E4."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Siuha.Special.BreachArt
+    - Siuha.Special.ChainArt
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -240}
+    effects:
+    - rid: 8804563990568239359
   - nodeId: Siuha.Special.Retaliation
-    categoryName: 전용 기술
-    displayNameKey: 응징
-    descriptionKey: 전용 기술의 피해가 랭크마다 9% 증가한다.
+    displayNameKey: "\uC751\uC9D5"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      9% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 6
+    legacyRankLimit: 10
     requiredNodeIds:
-    - Siuha.Special.AegisStrike
+    - Siuha.Special.ChainArt
     requiredLevel: 0
-    layoutPosition: {x: 300, y: -300}
+    layoutPosition: {x: 600, y: -360}
     effects:
     - rid: 8000000000000000911
   - nodeId: Siuha.Special.ReadyAgain
-    categoryName: 전용 기술
-    displayNameKey: 다시 세운 방패
-    descriptionKey: 전용 기술의 재사용 대기가 랭크마다 4% 감소한다.
+    displayNameKey: "\uB2E4\uC2DC \uC138\uC6B4 \uBC29\uD328"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 4% \uAC10\uC18C\uD55C\uB2E4."
     icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Siuha.Special.JudgmentArt
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8000000000000000912
+  - nodeId: Siuha.Special.Rhythm
+    displayNameKey: "\uB418\uCC3E\uC740 \uD750\uB984"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB418\uCE58\uAE30 \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9 \uB300\uAE30
+      -3%"
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 5
+    legacyRankLimit: 0
     requiredNodeIds:
     - Siuha.Special.Retaliation
     requiredLevel: 0
-    layoutPosition: {x: 600, y: -300}
+    layoutPosition: {x: 900, y: -360}
     effects:
-    - rid: 8000000000000000912
-  - nodeId: Siuha.Special.LastBastion
-    categoryName: 전용 기술
-    displayNameKey: 최후의 성채
-    descriptionKey: 전장을 지키는 궁극기를 해방한다.
+    - rid: 8804563990568239360
+  - nodeId: Siuha.Special.Mastery
+    displayNameKey: "\uC218\uD638\uC790\uC758 \uB9F9\uC138"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB418\uCE58\uAE30 \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9 \uB300\uAE30
+      -4%"
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
+    cost: 2
+    maxRank: 5
+    legacyRankLimit: 0
     requiredNodeIds:
     - Siuha.Special.ReadyAgain
+    - Siuha.Special.Rhythm
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: 1200, y: -300}
     effects:
-    - rid: 8000000000000000913
+    - rid: 8804563990568239361
   references:
     version: 2
     RefIds:
@@ -224,7 +438,8 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.SwordShield.Heavy.05
-        unlockedLabel: 여섯 번째 강공격
+        unlockedLabel: "\uC5EC\uC12F \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        grantedByDefault: 0
     - rid: 8000000000000000908
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
@@ -236,12 +451,13 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.SwordShield.Heavy.08
-        unlockedLabel: 아홉 번째 강공격
+        unlockedLabel: "\uC544\uD649 \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        grantedByDefault: 0
     - rid: 8000000000000000910
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.SwordShield.Ability
-        unlockedLabel: 전용 기술
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
         grantedByDefault: 1
     - rid: 8000000000000000911
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -261,4 +477,83 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.SwordShield.Ultimate
-        unlockedLabel: 궁극기
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 8804563990568239349
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239350
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239351
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239352
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239353
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239354
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239355
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239356
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.SwordShield.Reversal
+        unlockedLabel: "\uB418\uCE58\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239357
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.SwordShield.Breach
+        unlockedLabel: "\uBC29\uBCBD \uAE68\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239358
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.SwordShield.Chain
+        unlockedLabel: "\uC5F0\uACA9"
+        grantedByDefault: 0
+    - rid: 8804563990568239359
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.SwordShield.Judgment
+        unlockedLabel: "\uC2EC\uD310\uC758 \uAC80"
+        grantedByDefault: 0
+    - rid: 8804563990568239360
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.SwordShield.Reversal
+        kind: 2
+        operation: 1
+        valuePerRank: -0.03
+    - rid: 8804563990568239361
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.SwordShield.Reversal
+        kind: 2
+        operation: 1
+        valuePerRank: -0.04

@@ -52,10 +52,31 @@ namespace UPlayGround.UI.Tests
                 Invoke(view, "RebuildAll");
                 yield return null;
                 Transform tabs = root.transform.Find("SkillTreeRuntimeRoot/Window/CharacterTabs");
+                Transform window = tabs.parent;
+                Assert.That(window.Find("Ultimate").GetComponent<TMPro.TextMeshProUGUI>().text,
+                    Does.Contain("처음부터 사용 가능"));
+                Transform graph = window.Find("Graph/Nodes");
+                Assert.That(graph.Cast<Transform>().Count(child => child.name == "Category"), Is.EqualTo(3));
+                foreach (SkillNodeDefinition node in preview.Tree.nodes)
+                    Assert.That(graph.Find("Node_" + node.NormalizedId) == null,
+                        Is.EqualTo(node.IsGrantedByDefault), node.NormalizedId);
                 Assert.That(tabs.Find("Character_H09"), Is.Null);
                 Assert.That(tabs.childCount, Is.EqualTo(1));
                 Invoke(view, "SelectCharacterTab", 0);
                 Assert.That(tabs.Find($"Character_{preview.Tree.characterType}"), Is.Not.Null);
+                var previewText = window.Find("Detail/Preview").GetComponent<TMPro.TextMeshProUGUI>();
+                Invoke(view, "Respec");
+                Assert.That(previewText.text, Does.Contain("비워질 칸"));
+                view.PerformBackFunction();
+                Assert.That(previewText.text, Does.Not.Contain("비워질 칸"));
+                typeof(UI_Scene_SkillTree).GetMethod("ChooseSlot", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .Invoke(view, new object[] { "preview" });
+                var slot = window.Find("Skill0/Label").GetComponent<TMPro.TextMeshProUGUI>();
+                Assert.That(slot.text, Does.Contain("→ 시험 기술"));
+                view.PerformBackFunction();
+                Assert.That(slot.text, Does.Not.Contain("시험 기술"));
+                Assert.That(preview.Changes, Is.Zero);
+                view.PerformBackFunction();
                 var curves = root.GetComponentsInChildren<UISkillTreeCurve>();
                 Assert.That(curves.Length, Is.GreaterThan(0));
                 Material material = curves[0].material;
@@ -65,7 +86,14 @@ namespace UPlayGround.UI.Tests
                 Assert.That(material.GetFloat("_UnscaledTime"), Is.GreaterThan(before));
                 Assert.That(root.GetComponentsInChildren<TMPro.TextMeshProUGUI>()
                     .Any(text => text.name == "Glyph"), Is.False);
+                preview.RosterTrees = AssetDatabase.FindAssets("t:CharacterSkillTreeSO", new[] { "Assets/10.Datas/Party/SkillTree" })
+                    .Select(id => AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>(AssetDatabase.GUIDToAssetPath(id)))
+                    .OrderBy(t => t.characterType).ToArray();
+                Invoke(view, "RebuildAll");
                 Canvas.ForceUpdateCanvases();
+                Assert.That(tabs.childCount, Is.EqualTo(12));
+                Assert.That(RectTransformUtility.CalculateRelativeRectTransformBounds(tabs, tabs.GetChild(11)).min.y,
+                    Is.GreaterThanOrEqualTo(((RectTransform)tabs).rect.yMin - 1f));
                 camera.Render();
                 RenderTexture previous = RenderTexture.active;
                 RenderTexture.active = texture;
@@ -101,6 +129,27 @@ namespace UPlayGround.UI.Tests
                 .Invoke(view, new object[] { index });
 
         [Test]
+        public void 목표비용은_공통선행을_한번만_더하고_이미_배운_선행을_제외한다()
+        {
+            var tree = ScriptableObject.CreateInstance<CharacterSkillTreeSO>();
+            try
+            {
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "root", cost = 2, maxRank = 3 });
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "left", cost = 1, requiredNodeIds = new() { "root" } });
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "right", cost = 3, requiredNodeIds = new() { "root" } });
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "target", cost = 4, requiredNodeIds = new() { "left", "right" } });
+                MethodInfo calculate = typeof(UI_Scene_SkillTree).GetMethod("RemainingCost",
+                    BindingFlags.Static | BindingFlags.NonPublic);
+                int Cost(string target, Func<string, int> rank) =>
+                    (int)calculate.Invoke(null, new object[] { tree, tree.FindNode(target), rank });
+                Assert.That(Cost("target", _ => 0), Is.EqualTo(10));
+                Assert.That(Cost("target", id => id == "root" ? 1 : 0), Is.EqualTo(8));
+                Assert.That(Cost("root", _ => 1), Is.EqualTo(2));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(tree); }
+        }
+
+        [Test]
         public void 모든_성장경로는_분류안에서_위에서_아래로_이어진다()
         {
             MethodInfo layout = typeof(UI_Scene_SkillTree).GetMethod("BuildHierarchyPositions",
@@ -112,24 +161,34 @@ namespace UPlayGround.UI.Tests
                 var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>(AssetDatabase.GUIDToAssetPath(guid));
                 var positions = new Dictionary<string, Vector2>();
                 layout.Invoke(null, new object[] { tree.nodes, new Vector2(1052f, 960f), positions });
-                foreach (SkillNodeDefinition node in tree.nodes)
+                var paid = tree.nodes.Where(node => !node.IsGrantedByDefault).ToList();
+                Assert.That(positions.Count, Is.EqualTo(paid.Count), tree.name);
+                Assert.That(paid.GroupBy(node => node.categoryName).Count(), Is.EqualTo(3), tree.name);
+                foreach (var lane in paid.GroupBy(node => node.categoryName))
+                {
+                    int[] widths = lane.GroupBy(node => positions[node.NormalizedId].y)
+                        .OrderByDescending(row => row.Key).Select(row => row.Count()).ToArray();
+                    Assert.That(widths, Is.EqualTo(new[] { 1, 2, 2, 2, 1 }), $"{tree.name} / {lane.Key}");
+                }
+                foreach (SkillNodeDefinition node in paid)
                 {
                     Assert.That(node.categoryName, Is.Not.Null.And.Not.Empty, tree.name);
                     Vector2 position = positions[node.NormalizedId];
-                    Assert.That(Mathf.Abs(position.x) + 77f, Is.LessThan(526f), node.NormalizedId);
-                    Assert.That(Mathf.Abs(position.y) + 88f, Is.LessThan(480f), node.NormalizedId);
+                    Assert.That(Mathf.Abs(position.x) + 72f, Is.LessThan(526f), node.NormalizedId);
+                    Assert.That(Mathf.Abs(position.y) + 64f, Is.LessThan(480f), node.NormalizedId);
                     foreach (string required in node.requiredNodeIds)
                     {
-                        Assert.That(positions[required].y - position.y, Is.GreaterThan(176f), node.NormalizedId);
-                        if (node.IsGrantedByDefault)
-                            Assert.That(tree.FindNode(required).IsGrantedByDefault, Is.True,
-                                $"{tree.name}: 기본 해금 {node.NormalizedId} 위에 잠긴 {required}");
+                        var parent = tree.FindNode(required);
+                        Assert.That(parent, Is.Not.Null, required);
+                        if (parent.IsGrantedByDefault) continue;
+                        Assert.That(parent.categoryName, Is.EqualTo(node.categoryName), node.NormalizedId);
+                        Assert.That(positions[required].y - position.y, Is.GreaterThan(128f), node.NormalizedId);
                     }
-                    foreach (SkillNodeDefinition other in tree.nodes)
+                    foreach (SkillNodeDefinition other in paid)
                     {
                         if (other == node) continue;
                         Vector2 delta = position - positions[other.NormalizedId];
-                        Assert.That(Mathf.Abs(delta.x) >= 154f || Mathf.Abs(delta.y) >= 176f,
+                        Assert.That(Mathf.Abs(delta.x) >= 144f || Mathf.Abs(delta.y) >= 128f,
                             Is.True, $"{tree.name}: {node.NormalizedId} / {other.NormalizedId}");
                     }
                 }
@@ -209,20 +268,33 @@ namespace UPlayGround.UI.Tests
     public class SkillTreePreviewParty : DispatchProxy
     {
         public CharacterSkillTreeSO Tree;
+        public CharacterSkillTreeSO[] RosterTrees;
+        public int Changes;
 
         protected override object Invoke(MethodInfo targetMethod, object[] args)
         {
             switch (targetMethod.Name)
             {
-                case "GetSkillTree": return (CharacterActorType)args[0] == Tree.characterType ? Tree : null;
+                case "GetSkillTree": return RosterTrees != null
+                    ? RosterTrees.FirstOrDefault(t => t.characterType == (CharacterActorType)args[0])
+                    : (CharacterActorType)args[0] == Tree.characterType ? Tree : null;
                 case "get_PartyMemberDataSO": return AssetDatabase.LoadAssetAtPath<PartyMemberDataSO>(
                     "Assets/10.Datas/Party/PartyMemberData.asset");
-                case "get_Roster": return new[] { CharacterActorType.H09, Tree.characterType };
+                case "get_Roster": return RosterTrees?.Select(t => t.characterType).ToArray()
+                    ?? new[] { CharacterActorType.H09, Tree.characterType };
                 case "get_ActiveCharacterType": return Tree.characterType;
                 case "GetLevel": return 18;
                 case "GetAvailableSkillPoints": return 7;
                 case "GetSkillNodeRank": return Rank((string)args[1]);
                 case "HasSpentSkillNodes": return true;
+                case "GetPoolSkillName": return (string)args[1] == "preview" ? "시험 기술" : null;
+                case "GetEquippedSkillName": return "비어 있음";
+                case "TryEquipSkill":
+                case "CycleEquippedSkill":
+                case "TryRespecSkillTree":
+                case "TryTakeSkillNode":
+                    Changes++;
+                    return false;
                 case "CanTakeSkillNode":
                     var node = Tree.FindNode((string)args[1]);
                     bool available = node.requiredNodeIds.All(id => Rank(id) > 0);

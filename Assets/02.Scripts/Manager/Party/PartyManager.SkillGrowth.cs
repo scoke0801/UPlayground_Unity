@@ -33,7 +33,55 @@ namespace UPlayGround.Manager
             _skillProgression.CanTakeNode(type, nodeId, out reason);
 
         public bool TryTakeSkillNode(CharacterActorType type, string nodeId) =>
-            _skillProgression.TryTakeNode(type, nodeId);
+            CanEditGrowth(type) && _skillProgression.TryTakeNode(type, nodeId);
+
+        private bool CanEditGrowth(CharacterActorType type) =>
+            IsCharacterUnlocked(type) && ActiveCharacter != null && !ActiveCharacter.IsInCombat;
+
+        public bool IsSkillGrantedAtStart(CharacterActorType type, string nodeId) =>
+            _skillProgression.IsGrantedAtStart(type, nodeId);
+
+        public string GetEquippedSkillId(CharacterActorType type, int index) =>
+            (uint)index < PlayerSkillLayout.EquippedCount
+                ? ResolveSkill(type, GetCharacterDefinition(type)?.abilitySet, PlayerSkillLayout.At(index))?.abilityId
+                : null;
+
+        private static int FindPoolIndex(AbilitySetSO set, string abilityId)
+        {
+            if (set == null || string.IsNullOrWhiteSpace(abilityId)) return -1;
+            int count = set.GetSkillPool().Count;
+            for (int i = 0; i < count; i++)
+                if (set.GetPoolSkill(i)?.abilityId == abilityId) return i;
+            return -1;
+        }
+
+        public string GetPoolSkillName(CharacterActorType type, string abilityId)
+        {
+            var set = GetCharacterDefinition(type)?.abilitySet;
+            int index = FindPoolIndex(set, abilityId);
+            return index < 0 ? null : GetSkillDisplayName(type, set.GetPoolSkill(index));
+        }
+
+        private string GetSkillDisplayName(CharacterActorType type, GameplayAbilitySO skill)
+        {
+            if (skill == null) return "비어 있음";
+            var tree = GetSkillTree(type);
+            if (tree?.nodes != null)
+                foreach (var node in tree.nodes)
+                    if (node?.IsGrantedByDefault == true &&
+                        node.effects[0] is AbilityUnlockEffect unlock && unlock.abilityId == skill.abilityId &&
+                        !string.IsNullOrWhiteSpace(node.displayNameKey))
+                        return node.displayNameKey;
+            return skill.presentation.displayName;
+        }
+
+        public bool TryEquipSkill(CharacterActorType type, int index, string abilityId)
+        {
+            if (!CanEditGrowth(type)) return false;
+            var set = GetCharacterDefinition(type)?.abilitySet;
+            int poolIndex = FindPoolIndex(set, abilityId);
+            return poolIndex >= 0 && _skillProgression.TryEquipSkill(type, set, index, poolIndex);
+        }
 
         public GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot) =>
             _skillProgression.ResolveSkill(type, set, slot);
@@ -42,12 +90,12 @@ namespace UPlayGround.Manager
         {
             var set = GetCharacterDefinition(type)?.abilitySet;
             if (set == null || set.GetSkillPool().Count == 0) return null;
-            return ResolveSkill(type, set, PlayerSkillLayout.At(index))?.presentation.displayName ?? "비어 있음";
+            return GetSkillDisplayName(type, ResolveSkill(type, set, PlayerSkillLayout.At(index)));
         }
 
         public bool CycleEquippedSkill(CharacterActorType type, int index)
         {
-            if (ActiveCharacter == null || ActiveCharacter.IsInCombat || (uint)index >= PlayerSkillLayout.EquippedCount)
+            if (!CanEditGrowth(type) || (uint)index >= PlayerSkillLayout.EquippedCount)
                 return false;
             var set = GetCharacterDefinition(type)?.abilitySet;
             if (set == null) return false;
@@ -69,7 +117,7 @@ namespace UPlayGround.Manager
         }
 
         public bool TryRespecSkillTree(CharacterActorType type) =>
-            _skillProgression.TryRespec(type);
+            CanEditGrowth(type) && _skillProgression.TryRespec(type);
 
         public IReadOnlyList<SkillStatModifierEntry> GetSkillStatModifiers(
             CharacterActorType type) =>

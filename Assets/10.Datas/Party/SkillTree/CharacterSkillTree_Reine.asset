@@ -13,177 +13,402 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_Reine
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 3
+  skillTreeVersion: 2
+  nodeIdMigrations: []
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
+  - nodeId: Reine.Attack.SixthThrust
+    displayNameKey: "\uC5EC\uC12F \uBC88\uC9F8 \uCC0C\uB974\uAE30"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uC5EC\uC12F \uBC88\uC9F8
+      \uB3D9\uC791\uC774 \uC5F4\uB9B0\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -60}
+    effects:
+    - rid: 8000000000000000307
+  - nodeId: Reine.Special.DragonLine
+    displayNameKey: "\uC6A9\uB9E5 \uCC0C\uB974\uAE30"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uB808\uC774\uB124\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8000000000000000309
+  - nodeId: Reine.Special.SkyPiercer
+    displayNameKey: "\uCC3D\uCC9C\uAD00\uD1B5"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -300}
+    effects:
+    - rid: 8000000000000000313
   - nodeId: Reine.Survival.WindStep
-    categoryName: 생존과 회피
-    displayNameKey: 바람의 보법
-    descriptionKey: 최대 스태미나가 랭크마다 5 증가한다.
+    displayNameKey: "\uBC14\uB78C\uC758 \uBCF4\uBC95"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      5 \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
+    maxRank: 4
+    legacyRankLimit: 20
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 300}
     effects:
     - rid: 8000000000000000301
   - nodeId: Reine.Survival.Slipstream
-    categoryName: 생존과 회피
-    displayNameKey: 흐르는 회피
-    descriptionKey: 회피 재사용 대기가 랭크마다 8% 감소한다.
+    displayNameKey: "\uD750\uB974\uB294 \uD68C\uD53C"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      8% \uAC10\uC18C\uD55C\uB2E4."
     icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 5
+    maxRank: 3
+    legacyRankLimit: 5
     requiredNodeIds:
     - Reine.Survival.WindStep
     requiredLevel: 0
-    layoutPosition: {x: 300, y: 300}
+    layoutPosition: {x: 300, y: 360}
     effects:
     - rid: 8000000000000000302
   - nodeId: Reine.Survival.PoisedHeart
-    categoryName: 생존과 회피
-    displayNameKey: 흔들리지 않는 심장
-    descriptionKey: 최대 체력이 랭크마다 15 증가한다.
+    displayNameKey: "\uD754\uB4E4\uB9AC\uC9C0 \uC54A\uB294 \uC2EC\uC7A5"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 15
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 15
+    maxRank: 3
+    legacyRankLimit: 15
+    requiredNodeIds:
+    - Reine.Survival.WindStep
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 240}
+    effects:
+    - rid: 8000000000000000303
+  - nodeId: Reine.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Reine.Survival.Slipstream
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 300}
+    layoutPosition: {x: 600, y: 360}
     effects:
-    - rid: 8000000000000000303
-  - nodeId: Reine.Survival.PiercingFocus
-    categoryName: 생존과 회피
-    displayNameKey: 관통하는 집중
-    descriptionKey: 완벽한 회피 뒤 잠시 공격력이 강화된다.
-    icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
-    cost: 3
-    maxRank: 1
+    - rid: 8804563990568239362
+  - nodeId: Reine.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Reine.Survival.PoisedHeart
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 300}
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239363
+  - nodeId: Reine.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239364
+  - nodeId: Reine.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239365
+  - nodeId: Reine.Survival.PiercingFocus
+    displayNameKey: "\uAD00\uD1B5\uD558\uB294 \uC9D1\uC911"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uC644\uBCBD\uD55C \uD68C\uD53C \uB4A4 \uC7A0\uC2DC \uACF5\uACA9\uB825\uC774
+      \uAC15\uD654\uB41C\uB2E4."
+    icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Survival.Recover
+    - Reine.Survival.Step
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 300}
     effects:
     - rid: 8000000000000000304
   - nodeId: Reine.Attack.LanceTempo
-    categoryName: 공격과 연계
-    displayNameKey: 창끝의 박자
-    descriptionKey: 공격 속도가 랭크마다 2.5% 증가한다.
+    displayNameKey: "\uCC3D\uB05D\uC758 \uBC15\uC790"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 \uB7AD\uD06C\uB9C8\uB2E4 2.5%
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 18
-    requiredNodeIds:
-    - Reine.Attack.SixthThrust
+    maxRank: 3
+    legacyRankLimit: 18
+    requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 8000000000000000305
   - nodeId: Reine.Attack.NeedleEye
-    categoryName: 공격과 연계
-    displayNameKey: 바늘구멍
-    descriptionKey: 치명타 확률이 랭크마다 1.2% 증가한다.
+    displayNameKey: "\uBC14\uB298\uAD6C\uBA4D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      1.2% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 15
+    maxRank: 3
+    legacyRankLimit: 15
     requiredNodeIds:
     - Reine.Attack.LanceTempo
     requiredLevel: 0
     layoutPosition: {x: 300, y: 60}
     effects:
     - rid: 8000000000000000306
-  - nodeId: Reine.Attack.SixthThrust
-    categoryName: 공격과 연계
-    displayNameKey: 여섯 번째 찌르기
-    descriptionKey: 약공격 연계에 여섯 번째 동작이 열린다.
-    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+  - nodeId: Reine.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
-    maxRank: 1
-    requiredNodeIds: []
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Attack.LanceTempo
     requiredLevel: 0
     layoutPosition: {x: 300, y: -60}
     effects:
-    - rid: 8000000000000000307
+    - rid: 8804563990568239366
+  - nodeId: Reine.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Attack.NeedleEye
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 60}
+    effects:
+    - rid: 8804563990568239367
+  - nodeId: Reine.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -60}
+    effects:
+    - rid: 8804563990568239368
+  - nodeId: Reine.Attack.Pressure
+    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Attack.Tempo
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 60}
+    effects:
+    - rid: 8804563990568239369
+  - nodeId: Reine.Attack.Focus
+    displayNameKey: "\uC815\uBC00\uD55C \uC77C\uACA9"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.8%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Attack.Edge
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8804563990568239370
   - nodeId: Reine.Attack.TenthThrust
-    categoryName: 공격과 연계
-    displayNameKey: 빈틈 없는 열 번째
-    descriptionKey: 약공격 연계를 열 번째 동작까지 이어 간다.
+    displayNameKey: "\uBE48\uD2C8 \uC5C6\uB294 \uC5F4 \uBC88\uC9F8"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC5F4 \uBC88\uC9F8 \uB3D9\uC791\uAE4C\uC9C0
+      \uC774\uC5B4 \uAC04\uB2E4."
     icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 3
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Reine.Attack.NeedleEye
-    - Reine.Attack.SixthThrust
+    - Reine.Attack.Pressure
+    - Reine.Attack.Focus
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 0}
+    layoutPosition: {x: 1200, y: 0}
     effects:
     - rid: 8000000000000000308
-  - nodeId: Reine.Special.DragonLine
-    categoryName: 전용 기술
-    displayNameKey: 용맥 찌르기
-    descriptionKey: 레이네의 전용 기술을 사용할 수 있게 된다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
+  - nodeId: Reine.Special.FlashArt
+    displayNameKey: "\uC12C\uAD11\uCC0C\uB974\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uCC3D\uB05D\uC73C\uB85C \uC55E\uC744 \uC7AC\uBE68\uB9AC \uCC0C\uB978\uB2E4."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 1
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: -300}
     effects:
-    - rid: 8000000000000000309
-  - nodeId: Reine.Special.DeepWound
-    categoryName: 전용 기술
-    displayNameKey: 깊은 상처
-    descriptionKey: 전용 기술의 피해가 랭크마다 8% 증가한다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239371
+  - nodeId: Reine.Special.TwinArt
+    displayNameKey: "\uC30D\uACA9"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB450 \uBC88\uC758 \uACF5\uACA9\uC744 \uC787\uB2EC\uC544 \uB0A0\uB9B0\uB2E4."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Reine.Special.DragonLine
+    - Reine.Special.FlashArt
     requiredLevel: 0
-    layoutPosition: {x: 300, y: -300}
+    layoutPosition: {x: 300, y: -240}
     effects:
-    - rid: 8000000000000000310
-  - nodeId: Reine.Special.ShatterPoint
-    categoryName: 전용 기술
-    displayNameKey: 파쇄점
-    descriptionKey: 전용 기술의 브레이크 피해가 랭크마다 10% 증가한다.
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239372
+  - nodeId: Reine.Special.PierceArt
+    displayNameKey: "\uD30C\uAC11\uCC3D"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uAC15\uD558\uAC8C \uCC14\uB7EC \uC801\uC758 \uC790\uC138\uB97C
+      \uD754\uB4E0\uB2E4."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Reine.Special.DeepWound
+    - Reine.Special.FlashArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 8804563990568239373
+  - nodeId: Reine.Special.StarArt
+    displayNameKey: "\uB099\uC131\uCC3D"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uCC3D\uC5D0 \uD798\uC744 \uC2E4\uC5B4 \uD55C \uBC88\uC5D0 \uD070
+      \uD53C\uD574\uB97C \uC900\uB2E4."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Reine.Special.TwinArt
+    - Reine.Special.PierceArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -240}
     effects:
-    - rid: 8000000000000000311
-  - nodeId: Reine.Special.ShortOpening
-    categoryName: 전용 기술
-    displayNameKey: 짧아진 빈틈
-    descriptionKey: 전용 기술의 재사용 대기가 랭크마다 4% 감소한다.
-    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239374
+  - nodeId: Reine.Special.DeepWound
+    displayNameKey: "\uAE4A\uC740 \uC0C1\uCC98"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      8% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 8
+    maxRank: 6
+    legacyRankLimit: 10
     requiredNodeIds:
-    - Reine.Special.DeepWound
+    - Reine.Special.PierceArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -360}
     effects:
+    - rid: 8000000000000000310
+  - nodeId: Reine.Special.ShatterPoint
+    displayNameKey: "\uD30C\uC1C4\uC810"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uBE0C\uB808\uC774\uD06C \uD53C\uD574\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 10% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Reine.Special.StarArt
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8000000000000000311
+  - nodeId: Reine.Special.ShortOpening
+    displayNameKey: "\uC9E7\uC544\uC9C4 \uBE48\uD2C8"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 4% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 5
+    legacyRankLimit: 8
+    requiredNodeIds:
+    - Reine.Special.DeepWound
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -360}
+    effects:
     - rid: 8000000000000000312
-  - nodeId: Reine.Special.SkyPiercer
-    categoryName: 전용 기술
-    displayNameKey: 창천관통
-    descriptionKey: 하늘까지 꿰뚫는 궁극기를 해방한다.
+  - nodeId: Reine.Special.Mastery
+    displayNameKey: "\uC0DB\uBCC4\uC758 \uADA4\uC801"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB099\uC131\uCC3D \xB7 \uC2A4\uD0AC \uD53C\uD574 +8%"
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
+    cost: 2
+    maxRank: 5
+    legacyRankLimit: 0
     requiredNodeIds:
     - Reine.Special.ShatterPoint
     - Reine.Special.ShortOpening
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: 1200, y: -300}
     effects:
-    - rid: 8000000000000000313
+    - rid: 8804563990568239375
   references:
     version: 2
     RefIds:
@@ -223,18 +448,19 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Default.Light.05
-        unlockedLabel: 여섯 번째 약공격
+        unlockedLabel: "\uC5EC\uC12F \uBC88\uC9F8 \uC57D\uACF5\uACA9"
         grantedByDefault: 1
     - rid: 8000000000000000308
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Default.Light.09
-        unlockedLabel: 열 번째 약공격
+        unlockedLabel: "\uC5F4 \uBC88\uC9F8 \uC57D\uACF5\uACA9"
+        grantedByDefault: 0
     - rid: 8000000000000000309
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Default.Ability
-        unlockedLabel: 전용 기술
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
         grantedByDefault: 1
     - rid: 8000000000000000310
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -260,5 +486,89 @@ MonoBehaviour:
     - rid: 8000000000000000313
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Default.Ultimate
-        unlockedLabel: 궁극기
+        abilityId: Player.Spear.Ultimate
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 8804563990568239362
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239363
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239364
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239365
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239366
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239367
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239368
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239369
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239370
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.008
+    - rid: 8804563990568239371
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Spear.Flash
+        unlockedLabel: "\uC12C\uAD11\uCC0C\uB974\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239372
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Spear.Twin
+        unlockedLabel: "\uC30D\uACA9"
+        grantedByDefault: 0
+    - rid: 8804563990568239373
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Spear.Pierce
+        unlockedLabel: "\uD30C\uAC11\uCC3D"
+        grantedByDefault: 0
+    - rid: 8804563990568239374
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Spear.Star
+        unlockedLabel: "\uB099\uC131\uCC3D"
+        grantedByDefault: 0
+    - rid: 8804563990568239375
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Spear.Star
+        kind: 0
+        operation: 1
+        valuePerRank: 0.08

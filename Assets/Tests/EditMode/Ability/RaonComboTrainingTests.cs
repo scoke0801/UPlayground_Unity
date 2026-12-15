@@ -92,8 +92,10 @@ namespace UPlayGround.Ability.Tests
             var sequence = Set.GetCombatSequence(PlayerCombatAbilitySlot.HeavyCombo);
             Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(3));
             Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.False);
-            foreach (string node in new[] { "Bokusei.Attack.SharpenedEdge", "Bokusei.Attack.KeenEye", "Bokusei.Attack.FlowingNinth", "Bokusei.Attack.HeavyFinisher" })
-                Assert.That(service.TryTakeNode(type, node), Is.True, node);
+            foreach (string node in new[] { "SharpenedEdge", "KeenEye", "FlowingNinth", "Accuracy", "Tempo", "Edge", "Pressure" })
+                Assert.That(service.TryTakeNode(type, "Bokusei.Attack." + node), Is.True, node);
+            Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.False);
+            Assert.That(service.TryTakeNode(type, "Bokusei.Attack.HeavyFinisher"), Is.True);
             Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(3));
             Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.True);
             Assert.That(service.TryRespec(type), Is.True);

@@ -13,176 +13,388 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_Sera
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 6
+  skillTreeVersion: 2
+  nodeIdMigrations: []
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
+  - nodeId: Sera.Special.GiantCleave
+    displayNameKey: "\uAC70\uC778 \uAC00\uB974\uAE30"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC138\uB77C\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8000000000000000609
+  - nodeId: Sera.Special.WorldSunder
+    displayNameKey: "\uC138\uACC4 \uB2E8\uC808"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -300}
+    effects:
+    - rid: 8000000000000000613
   - nodeId: Sera.Survival.ColossusBody
-    categoryName: 생존과 회피
-    displayNameKey: 거인의 육체
-    descriptionKey: 최대 체력이 랭크마다 25 증가한다.
+    displayNameKey: "\uAC70\uC778\uC758 \uC721\uCCB4"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 25
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
+    maxRank: 4
+    legacyRankLimit: 20
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 300}
     effects:
     - rid: 8000000000000000601
   - nodeId: Sera.Survival.PlateSkin
-    categoryName: 생존과 회피
-    displayNameKey: 갑주 같은 피부
-    descriptionKey: 방어력이 랭크마다 2.5% 증가한다.
+    displayNameKey: "\uAC11\uC8FC \uAC19\uC740 \uD53C\uBD80"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 2.5% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 15
+    maxRank: 3
+    legacyRankLimit: 15
     requiredNodeIds:
     - Sera.Survival.ColossusBody
     requiredLevel: 0
-    layoutPosition: {x: 300, y: 300}
+    layoutPosition: {x: 300, y: 360}
     effects:
     - rid: 8000000000000000602
   - nodeId: Sera.Survival.EnduringGrip
-    categoryName: 생존과 회피
-    displayNameKey: 버티는 손아귀
-    descriptionKey: 최대 스태미나가 랭크마다 5 증가한다.
+    displayNameKey: "\uBC84\uD2F0\uB294 \uC190\uC544\uADC0"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      5 \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 3
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Sera.Survival.ColossusBody
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 240}
+    effects:
+    - rid: 8000000000000000603
+  - nodeId: Sera.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Sera.Survival.PlateSkin
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 300}
+    layoutPosition: {x: 600, y: 360}
     effects:
-    - rid: 8000000000000000603
-  - nodeId: Sera.Survival.FortressCounter
-    categoryName: 생존과 회피
-    displayNameKey: 요새의 반격
-    descriptionKey: 완벽한 가드 뒤 잠시 방어력이 강화된다.
-    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
-    cost: 3
-    maxRank: 1
+    - rid: 8804563990568239391
+  - nodeId: Sera.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Sera.Survival.EnduringGrip
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 300}
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239392
+  - nodeId: Sera.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Sera.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239393
+  - nodeId: Sera.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Sera.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239394
+  - nodeId: Sera.Survival.FortressCounter
+    displayNameKey: "\uC694\uC0C8\uC758 \uBC18\uACA9"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uC644\uBCBD\uD55C \uAC00\uB4DC \uB4A4 \uC7A0\uC2DC \uBC29\uC5B4\uB825\uC774
+      \uAC15\uD654\uB41C\uB2E4."
+    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Sera.Survival.Recover
+    - Sera.Survival.Step
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 300}
     effects:
     - rid: 8000000000000000604
   - nodeId: Sera.Attack.OneBlow
-    categoryName: 공격과 연계
-    displayNameKey: 일격의 신념
-    descriptionKey: 공격력이 랭크마다 7% 증가한다.
+    displayNameKey: "\uC77C\uACA9\uC758 \uC2E0\uB150"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 7% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
+    maxRank: 3
+    legacyRankLimit: 20
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 8000000000000000605
   - nodeId: Sera.Attack.FourthWeight
-    categoryName: 공격과 연계
-    displayNameKey: 네 번째 무게
-    descriptionKey: 강공격 연계에 네 번째 동작이 열린다.
+    displayNameKey: "\uB124 \uBC88\uC9F8 \uBB34\uAC8C"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uB124 \uBC88\uC9F8 \uB3D9\uC791\uC774
+      \uC5F4\uB9B0\uB2E4."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
     maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Sera.Attack.OneBlow
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 60}
+    effects:
+    - rid: 8000000000000000606
+  - nodeId: Sera.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Sera.Attack.OneBlow
     requiredLevel: 0
     layoutPosition: {x: 300, y: -60}
     effects:
-    - rid: 8000000000000000606
+    - rid: 8804563990568239395
   - nodeId: Sera.Attack.CrushingWeight
-    categoryName: 공격과 연계
-    displayNameKey: 짓누르는 무게
-    descriptionKey: 네 번째 강공격의 브레이크 피해가 랭크마다 12% 증가한다.
+    displayNameKey: "\uC9D3\uB204\uB974\uB294 \uBB34\uAC8C"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uB124 \uBC88\uC9F8 \uAC15\uACF5\uACA9\uC758 \uBE0C\uB808\uC774\uD06C
+      \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4 12% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 3
+    legacyRankLimit: 10
     requiredNodeIds:
     - Sera.Attack.FourthWeight
     requiredLevel: 0
     layoutPosition: {x: 600, y: 60}
     effects:
     - rid: 8000000000000000607
-  - nodeId: Sera.Attack.SeventhExecution
-    categoryName: 공격과 연계
-    displayNameKey: 일곱 번째 처형
-    descriptionKey: 강공격 연계를 일곱 번째 동작까지 이어 간다.
+  - nodeId: Sera.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Sera.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -60}
+    effects:
+    - rid: 8804563990568239396
+  - nodeId: Sera.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Sera.Attack.CrushingWeight
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 0}
+    layoutPosition: {x: 900, y: 60}
+    effects:
+    - rid: 8804563990568239397
+  - nodeId: Sera.Attack.Pressure
+    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Sera.Attack.Tempo
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8804563990568239398
+  - nodeId: Sera.Attack.SeventhExecution
+    displayNameKey: "\uC77C\uACF1 \uBC88\uC9F8 \uCC98\uD615"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC77C\uACF1 \uBC88\uC9F8
+      \uB3D9\uC791\uAE4C\uC9C0 \uC774\uC5B4 \uAC04\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Sera.Attack.Edge
+    - Sera.Attack.Pressure
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 0}
     effects:
     - rid: 8000000000000000608
-  - nodeId: Sera.Special.GiantCleave
-    categoryName: 전용 기술
-    displayNameKey: 거인 가르기
-    descriptionKey: 세라의 전용 기술을 사용할 수 있게 된다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
+  - nodeId: Sera.Special.FractureArt
+    displayNameKey: "\uADE0\uC5F4\uCC38"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uBB35\uC9C1\uD55C \uC77C\uACA9\uC73C\uB85C \uC801\uC758 \uC790\uC138\uB97C
+      \uBB34\uB108\uB728\uB9B0\uB2E4."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 1
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: -300}
     effects:
-    - rid: 8000000000000000609
-  - nodeId: Sera.Special.FatalMass
-    categoryName: 전용 기술
-    displayNameKey: 치명적인 질량
-    descriptionKey: 전용 기술의 피해가 랭크마다 12% 증가한다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239399
+  - nodeId: Sera.Special.MoonArt
+    displayNameKey: "\uB2EC\uBE5B\uBCA0\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB450 \uBC88\uC758 \uCE7C\uC9C8\uC5D0 \uD798\uC744 \uB098\uB220
+      \uC2E3\uB294\uB2E4."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Sera.Special.GiantCleave
+    - Sera.Special.FractureArt
     requiredLevel: 0
-    layoutPosition: {x: 300, y: -300}
+    layoutPosition: {x: 300, y: -240}
     effects:
-    - rid: 8000000000000000610
-  - nodeId: Sera.Special.ArmorCrusher
-    categoryName: 전용 기술
-    displayNameKey: 갑주 파쇄
-    descriptionKey: 전용 기술의 브레이크 피해가 랭크마다 12% 증가한다.
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239400
+  - nodeId: Sera.Special.CrossArt
+    displayNameKey: "\uAD50\uCC28\uBCA0\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB300\uAC80\uC73C\uB85C \uB450 \uBC88 \uC774\uC5B4 \uBCA4\uB2E4."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Sera.Special.FatalMass
+    - Sera.Special.FractureArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 8804563990568239401
+  - nodeId: Sera.Special.RuinArt
+    displayNameKey: "\uBD95\uC0B0\uCC38"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB300\uAC80\uC758 \uBB34\uAC8C\uB97C \uC2E4\uC5B4 \uD55C \uBC88\uC5D0
+      \uD070 \uD53C\uD574\uB97C \uC900\uB2E4."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Sera.Special.MoonArt
+    - Sera.Special.CrossArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -240}
     effects:
-    - rid: 8000000000000000611
-  - nodeId: Sera.Special.GatheredForce
-    categoryName: 전용 기술
-    displayNameKey: 응축된 힘
-    descriptionKey: 전용 기술의 재사용 대기가 랭크마다 3% 감소한다.
-    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239402
+  - nodeId: Sera.Special.FatalMass
+    displayNameKey: "\uCE58\uBA85\uC801\uC778 \uC9C8\uB7C9"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      12% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 8
+    maxRank: 6
+    legacyRankLimit: 10
     requiredNodeIds:
-    - Sera.Special.FatalMass
+    - Sera.Special.CrossArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -360}
     effects:
+    - rid: 8000000000000000610
+  - nodeId: Sera.Special.ArmorCrusher
+    displayNameKey: "\uAC11\uC8FC \uD30C\uC1C4"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uBE0C\uB808\uC774\uD06C \uD53C\uD574\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 12% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Sera.Special.RuinArt
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8000000000000000611
+  - nodeId: Sera.Special.GatheredForce
+    displayNameKey: "\uC751\uCD95\uB41C \uD798"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 5
+    legacyRankLimit: 8
+    requiredNodeIds:
+    - Sera.Special.FatalMass
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -360}
+    effects:
     - rid: 8000000000000000612
-  - nodeId: Sera.Special.WorldSunder
-    categoryName: 전용 기술
-    displayNameKey: 세계 단절
-    descriptionKey: 모든 것을 가르는 궁극기를 해방한다.
+  - nodeId: Sera.Special.Mastery
+    displayNameKey: "\uC0B0\uC744 \uAC00\uB974\uB294 \uD798"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uBD95\uC0B0\uCC38 \xB7 \uC2A4\uD0AC \uD53C\uD574 +8%"
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
+    cost: 2
+    maxRank: 5
+    legacyRankLimit: 0
     requiredNodeIds:
     - Sera.Special.ArmorCrusher
     - Sera.Special.GatheredForce
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: 1200, y: -300}
     effects:
-    - rid: 8000000000000000613
+    - rid: 8804563990568239403
   references:
     version: 2
     RefIds:
@@ -218,7 +430,8 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.GreatSword.Heavy.03
-        unlockedLabel: 네 번째 강공격
+        unlockedLabel: "\uB124 \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        grantedByDefault: 0
     - rid: 8000000000000000607
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
@@ -230,12 +443,13 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.GreatSword.Heavy.06
-        unlockedLabel: 일곱 번째 강공격
+        unlockedLabel: "\uC77C\uACF1 \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        grantedByDefault: 0
     - rid: 8000000000000000609
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.GreatSword.Ability
-        unlockedLabel: 전용 기술
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
         grantedByDefault: 1
     - rid: 8000000000000000610
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -262,4 +476,82 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.GreatSword.Ultimate
-        unlockedLabel: 궁극기
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 8804563990568239391
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239392
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239393
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239394
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239395
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239396
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239397
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239398
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239399
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Fracture
+        unlockedLabel: "\uADE0\uC5F4\uCC38"
+        grantedByDefault: 0
+    - rid: 8804563990568239400
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Moon
+        unlockedLabel: "\uB2EC\uBE5B\uBCA0\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239401
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Cross
+        unlockedLabel: "\uAD50\uCC28\uBCA0\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239402
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Ruin
+        unlockedLabel: "\uBD95\uC0B0\uCC38"
+        grantedByDefault: 0
+    - rid: 8804563990568239403
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Ruin
+        kind: 0
+        operation: 1
+        valuePerRank: 0.08

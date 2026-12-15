@@ -21,6 +21,8 @@ namespace UPlayGround.Data.Party
         private readonly Dictionary<CharacterActorType, CharacterSkillProgressState> _states = new();
         private readonly Dictionary<CharacterActorType, ResolvedCharacterGrowth> _resolvedGrowth = new();
         private readonly CharacterGrowthResolver _growthResolver = new();
+        // 알 수 없는 버전이나 누락된 정의를 만난 인물만 원본을 유지한다.
+        private readonly Dictionary<CharacterActorType, CharacterSkillProgressSaveData> _preserved = new();
         private SkillPointRule _pointRule = new();
         private Func<CharacterActorType, int> _levelProvider;
         private int _resolvedGrowthVersion;
@@ -82,6 +84,10 @@ namespace UPlayGround.Data.Party
             return GetEffectiveRank(state, node);
         }
 
+        /// <summary>새 게임 선택 보상으로 첫 랭크를 유지하는지 확인한다.</summary>
+        public bool IsGrantedAtStart(CharacterActorType type, string nodeId) =>
+            FindEntry(EnsureState(type), nodeId)?.grantedAtStart == true;
+
         /// <summary>실제로 포인트를 소비해 취득한 노드가 하나라도 있는지 반환한다.</summary>
         public bool HasSpentNodes(CharacterActorType type)
         {
@@ -99,6 +105,11 @@ namespace UPlayGround.Data.Party
             string nodeId,
             out SkillNodeBlockReason reason)
         {
+            if (_preserved.ContainsKey(type))
+            {
+                reason = SkillNodeBlockReason.IncompatibleSave;
+                return false;
+            }
             CharacterSkillTreeSO tree = GetTree(type);
             if (tree == null)
             {
@@ -128,17 +139,10 @@ namespace UPlayGround.Data.Party
                 return false;
             }
 
-            if (node.requiredNodeIds != null)
+            if (!HasPrerequisites(tree, state, node, tree.nodes.Count))
             {
-                for (int i = 0; i < node.requiredNodeIds.Count; i++)
-                {
-                    SkillNodeDefinition requiredNode =
-                        tree.FindNode(node.requiredNodeIds[i]);
-                    if (GetEffectiveRank(state, requiredNode) > 0)
-                        continue;
-                    reason = SkillNodeBlockReason.MissingPrerequisite;
-                    return false;
-                }
+                reason = SkillNodeBlockReason.MissingPrerequisite;
+                return false;
             }
 
             if (GetAvailablePoints(type) < Mathf.Max(1, node.cost))
@@ -148,6 +152,20 @@ namespace UPlayGround.Data.Party
             }
 
             reason = SkillNodeBlockReason.None;
+            return true;
+        }
+
+        // 이전에 배운 기술은 유지하되 새 투자에는 변경된 선행 경로 전체를 검사한다.
+        private static bool HasPrerequisites(CharacterSkillTreeSO tree, CharacterSkillProgressState state,
+            SkillNodeDefinition node, int remaining)
+        {
+            if (remaining <= 0) return false;
+            for (int i = 0; i < (node.requiredNodeIds?.Count ?? 0); i++)
+            {
+                var parent = tree.FindNode(node.requiredNodeIds[i]);
+                if (GetEffectiveRank(state, parent) == 0 ||
+                    !HasPrerequisites(tree, state, parent, remaining - 1)) return false;
+            }
             return true;
         }
 
@@ -179,6 +197,7 @@ namespace UPlayGround.Data.Party
 
         public bool TryRespec(CharacterActorType type)
         {
+            if (_preserved.ContainsKey(type)) return false;
             CharacterSkillProgressState state = EnsureState(type);
             if (state == null)
                 return false;
@@ -192,6 +211,16 @@ namespace UPlayGround.Data.Party
             }
             state.spentPoints = 0;
             InvalidateResolvedGrowth(type);
+            // 잠금이 돌아온 기술은 다시 배울 때 예전 칸으로 자동 장착되지 않게 비운다.
+            bool anyEquipped = false;
+            for (int i = 0; i < state.equippedSkillIds.Count; i++)
+            {
+                string id = state.equippedSkillIds[i];
+                if (string.IsNullOrEmpty(id)) continue;
+                if (IsAbilityUnlocked(type, id)) anyEquipped = true;
+                else state.equippedSkillIds[i] = string.Empty;
+            }
+            if (!anyEquipped) state.equippedSkillIds.Clear();
             OnSkillProgressChanged?.Invoke(type);
             return true;
         }
@@ -350,14 +379,17 @@ namespace UPlayGround.Data.Party
             return resolved;
         }
 
-        /// <summary>레벨에서 재계산할 수 없는 보너스 포인트와 노드 랭크만 저장한다.</summary>
+        /// <summary>초기 편성과 직접 편성 모두 해당 인물의 해금 여부를 적용한다.</summary>
         public GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot)
         {
             if (set == null) return null;
             int index = PlayerSkillLayout.EquippedIndex(slot);
-            if (index < 0 || set.GetSkillPool().Count == 0) return set.GetPlayerAbility(slot);
-            if (!_states.TryGetValue(type, out var state) || state.equippedSkillIds.Count == 0)
-                return set.GetPlayerAbility(slot);
+            if (index < 0 || set.GetSkillPool().Count == 0 ||
+                !_states.TryGetValue(type, out var state) || state.equippedSkillIds.Count == 0)
+            {
+                var initial = set.GetPlayerAbility(slot);
+                return initial != null && IsAbilityUnlocked(type, initial.abilityId) ? initial : null;
+            }
             if (index >= state.equippedSkillIds.Count) return null;
             string id = state.equippedSkillIds[index];
             if (string.IsNullOrEmpty(id) || state.equippedSkillIds.IndexOf(id) != index) return null;
@@ -372,6 +404,7 @@ namespace UPlayGround.Data.Party
 
         public bool SwapSkillSlots(CharacterActorType type, AbilitySetSO set, int first, int second)
         {
+            if (_preserved.ContainsKey(type)) return false;
             if (type == CharacterActorType.None || set == null || first == second ||
                 (uint)first >= PlayerSkillLayout.EquippedCount || (uint)second >= PlayerSkillLayout.EquippedCount)
                 return false;
@@ -387,6 +420,7 @@ namespace UPlayGround.Data.Party
 
         public bool TryEquipSkill(CharacterActorType type, AbilitySetSO set, int index, int poolIndex)
         {
+            if (_preserved.ContainsKey(type)) return false;
             if (type == CharacterActorType.None || set == null || (uint)index >= PlayerSkillLayout.EquippedCount)
                 return false;
             var skill = set.GetPoolSkill(poolIndex);
@@ -408,6 +442,8 @@ namespace UPlayGround.Data.Party
         public CharacterSkillProgressSaveData ExportSaveState(CharacterActorType type)
         {
             CharacterSkillProgressState state = EnsureState(type);
+            if (_preserved.TryGetValue(type, out var original))
+                return CopySave(original, state.bonusPointGrants);
             return new CharacterSkillProgressSaveData
             {
                 skillTreeVersion = Mathf.Max(1, GetTree(type)?.skillTreeVersion ?? 1),
@@ -416,6 +452,15 @@ namespace UPlayGround.Data.Party
                 equippedSkillIds = state?.equippedSkillIds != null ? new List<string>(state.equippedSkillIds) : new(),
             };
         }
+
+        private static CharacterSkillProgressSaveData CopySave(CharacterSkillProgressSaveData original,
+            IReadOnlyList<SkillPointGrantEntry> grants) => new()
+        {
+            skillTreeVersion = original.skillTreeVersion,
+            bonusPointGrants = CloneGrants(grants),
+            takenNodes = CloneRanks(original.takenNodes),
+            equippedSkillIds = original.equippedSkillIds == null ? new() : new(original.equippedSkillIds),
+        };
 
         /// <summary>원인 기반 저장값을 현재 레벨·트리 비용 규칙으로 다시 계산한다.</summary>
         public void ImportSaveState(
@@ -434,10 +479,19 @@ namespace UPlayGround.Data.Party
                 takenNodes = CloneRanks(source.takenNodes),
                 equippedSkillIds = source.equippedSkillIds != null ? new List<string>(source.equippedSkillIds) : new(),
             };
-            MigrateRanks(
-                GetTree(type),
-                source.skillTreeVersion,
-                state.takenNodes);
+            var tree = GetTree(type);
+            MigrateRanks(tree, source.skillTreeVersion, state.takenNodes);
+            bool compatible = source.skillTreeVersion <= (tree?.skillTreeVersion ?? 1);
+            foreach (var entry in state.takenNodes)
+                if (!string.IsNullOrEmpty(entry.nodeId) && tree?.FindNode(entry.nodeId) == null)
+                    compatible = false;
+            if (!compatible)
+            {
+                _preserved[type] = CopySave(source, source.bonusPointGrants);
+                state.takenNodes.Clear();
+                state.equippedSkillIds.Clear();
+            }
+            else _preserved.Remove(type);
             state.totalPoints = GetTotalPoints(type, state);
             SanitizeRanks(state);
             RecalculateSpent(state);
@@ -448,6 +502,7 @@ namespace UPlayGround.Data.Party
         /// <summary>3.3 이하 세이브의 결과값에서 보너스 포인트 원인을 복원한다.</summary>
         public void ImportLegacyStates(IEnumerable<CharacterSkillProgressState> states)
         {
+            _preserved.Clear();
             _states.Clear();
             _resolvedGrowth.Clear();
             if (states != null)
@@ -482,16 +537,18 @@ namespace UPlayGround.Data.Party
                     amount = migratedBonusPoints,
                 });
             }
-            state.grantedUpToLevel = GetLevel(state.characterType);
-            state.totalPoints = GetTotalPoints(state.characterType, state);
-            SanitizeRanks(state);
-            RecalculateSpent(state);
-            _states.Add(state.characterType, state);
-            InvalidateResolvedGrowth(state.characterType);
+            ImportSaveState(state.characterType, new CharacterSkillProgressSaveData
+            {
+                skillTreeVersion = 1,
+                bonusPointGrants = state.bonusPointGrants,
+                takenNodes = state.takenNodes,
+                equippedSkillIds = state.equippedSkillIds,
+            });
         }
 
         public void Clear()
         {
+            _preserved.Clear();
             _states.Clear();
             _resolvedGrowth.Clear();
         }
@@ -566,6 +623,7 @@ namespace UPlayGround.Data.Party
                 if (entry == null
                     || string.IsNullOrEmpty(id)
                     || node == null
+                    || node.IsGrantedByDefault
                     || !seen.Add(id))
                 {
                     state.takenNodes.RemoveAt(i);
@@ -573,7 +631,8 @@ namespace UPlayGround.Data.Party
                 }
                 entry.nodeId = id;
                 int minimumRank = entry.grantedAtStart ? 1 : 0;
-                entry.rank = Mathf.Clamp(entry.rank, minimumRank, Mathf.Max(1, node.maxRank));
+                int limit = Mathf.Max(Mathf.Max(1, node.maxRank), node.legacyRankLimit);
+                entry.rank = Mathf.Clamp(entry.rank, minimumRank, limit);
             }
         }
 
@@ -755,15 +814,27 @@ namespace UPlayGround.Data.Party
         private static void MigrateRanks(
             CharacterSkillTreeSO tree,
             int savedVersion,
-            IReadOnlyList<SkillNodeRankEntry> ranks)
+            List<SkillNodeRankEntry> ranks)
         {
-            if (tree == null)
+            if (tree == null || ranks == null)
                 return;
-            for (int i = 0; i < (ranks?.Count ?? 0); i++)
+            for (int version = Mathf.Max(1, savedVersion); version < tree.skillTreeVersion; version++)
             {
-                SkillNodeRankEntry rank = ranks[i];
-                if (rank != null)
-                    rank.nodeId = tree.MigrateNodeId(rank.nodeId, savedVersion);
+                for (int i = ranks.Count - 1; i >= 0; i--)
+                {
+                    SkillNodeRankEntry rank = ranks[i];
+                    var rule = tree.FindMigration(rank?.nodeId, version);
+                    if (rule == null) continue;
+                    rank.nodeId = rule.newNodeId?.Trim();
+                    if (rank.rank <= 1 || string.IsNullOrWhiteSpace(rule.remainingRanksNodeId)) continue;
+                    // 첫 단계에만 시작 지급을 유지한다. 남은 단계는 모두 직접 투자한 점수다.
+                    ranks.Add(new SkillNodeRankEntry
+                    {
+                        nodeId = rule.remainingRanksNodeId.Trim(),
+                        rank = rank.rank - 1,
+                    });
+                    rank.rank = 1;
+                }
             }
         }
     }

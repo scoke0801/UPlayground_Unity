@@ -24,7 +24,8 @@ namespace UPlayGround.UI
         private static readonly Color Cyan = new(0.25f, 0.75f, 1f, 1f);
         private static readonly Color Gold = new(0.95f, 0.68f, 0.25f, 1f);
         private static readonly Color TextMuted = new(0.62f, 0.70f, 0.78f, 1f);
-        private static readonly Vector2 NodeSize = new(154f, 176f);
+        private static readonly Vector2 NodeSize = new(144f, 128f);
+        private static readonly Vector2 ReferenceSize = new(1920f, 1080f);
 
         [Header("시안 스타일")]
         [SerializeField] private Sprite _nodeFrameSprite;
@@ -40,6 +41,14 @@ namespace UPlayGround.UI
         private Tween _flowClock;
         private UITabGroup _characterTabs;
         private Image _detailIcon;
+        private Image _portrait;
+        private CanvasGroup _graphInput;
+        private RectTransform _content;
+        private TextMeshProUGUI _ultimate;
+        private readonly Dictionary<CharacterActorType, string> _lastSelection = new();
+        private string _pendingSkill;
+        private bool _detailFocused;
+        private bool InCombat => UISvc.Party?.ActiveCharacter?.IsInCombat == true;
 
         private RectTransform _tabRoot;
         private RectTransform _edgeRoot;
@@ -72,6 +81,37 @@ namespace UPlayGround.UI
         protected override void Awake()
         {
             BuildRuntimeView();
+            _content = (RectTransform)_closeButton.transform.parent.parent;
+            GameObject backdrop = NewUI("Backdrop", transform);
+            backdrop.transform.SetAsFirstSibling();
+            Stretch(backdrop);
+            backdrop.AddComponent<Image>().color = Panel;
+            _content.anchorMin = _content.anchorMax = _content.pivot = Vector2.one * 0.5f;
+            _content.anchoredPosition = Vector2.zero;
+            _content.sizeDelta = ReferenceSize;
+            OnRectTransformDimensionsChange();
+            if (!_nodeRoot.TryGetComponent(out _graphInput))
+                _graphInput = _nodeRoot.gameObject.AddComponent<CanvasGroup>();
+            Transform window = _closeButton.transform.parent;
+            _portrait = NewUI("Portrait", window).AddComponent<Image>();
+            _portrait.preserveAspect = true;
+            _portrait.raycastTarget = false;
+            SetTopLeft(_portrait.transform, new Vector2(24f, -8f), new Vector2(64f, 64f));
+            SetTopLeft(_title.transform, new Vector2(100f, -8f), new Vector2(204f, 64f));
+            ConfigureSingleLineText(_title, 16f, 26f);
+            _title.alignment = TextAlignmentOptions.MidlineLeft;
+            _ultimate = MakeText(window, "Ultimate", string.Empty, 19f,
+                new Vector2(310f, -10f), new Vector2(322f, 60f));
+            _ultimate.color = Gold;
+            _ultimate.alignment = TextAlignmentOptions.MidlineLeft;
+            _ultimate.enableAutoSizing = true;
+            _ultimate.fontSizeMin = 14f;
+            _ultimate.fontSizeMax = 19f;
+            ConfigureSingleLineText(_points, 17f, 25f);
+            _preview.enableAutoSizing = true;
+            _preview.fontSizeMin = 14f;
+            _preview.fontSizeMax = 19f;
+            ConfigureSingleLineText(_detailName, 18f, 30f);
             for (int i = 0; i < _loadout.Length; i++)
             {
                 int index = i;
@@ -85,24 +125,29 @@ namespace UPlayGround.UI
                 label.enableAutoSizing = true;
                 label.fontSizeMin = 13f;
                 label.fontSizeMax = 21f;
-                button.onClick.AddListener(() =>
-                {
-                    if (UISvc.Party?.CycleEquippedSkill(_targetType, index) != true)
-                        _preview.text = UISvc.Party?.ActiveCharacter?.IsInCombat == true
-                            ? "전투를 마친 뒤 바꿀 수 있습니다." : "다른 기술을 먼저 배워야 합니다.";
-                    if (button.isActiveAndEnabled) button.Select();
-                });
+                button.onClick.AddListener(() => ChangeSlot(index));
                 _loadout[i] = button;
             }
             _characterTabs = _tabRoot.GetComponent<UITabGroup>() ?? _tabRoot.gameObject.AddComponent<UITabGroup>();
-            ConfigureTabShortcuts(mainTabs: _characterTabs);
+            ConfigureTabShortcuts(subTabs: _characterTabs);
             _layer = CanvasLayer.Popup;
             base.Awake();
         }
 
+        // 네 장착 칸과 양쪽 패널이 화면 비율에 따라 가운데 경로를 가리지 않도록 함께 축소한다.
+        private void OnRectTransformDimensionsChange()
+        {
+            if (_content == null) return;
+            Vector2 size = ((RectTransform)transform).rect.size;
+            if (size.x <= 0f || size.y <= 0f) return;
+            _content.localScale = Vector3.one * Mathf.Min(size.x / ReferenceSize.x, size.y / ReferenceSize.y);
+        }
+
+        /// <summary>편성을 바꾸지 않고 선택한 인물의 마지막 성장 위치를 연다.</summary>
         public void Configure(CharacterActorType type)
         {
             _targetType = type;
+            ClearChoice();
             if (IsVisible)
                 RebuildAll();
         }
@@ -110,7 +155,9 @@ namespace UPlayGround.UI
         protected override void OnInit()
         {
             _characterTabs.SelectionChanged += SelectCharacterTab;
-            _closeButton.onClick.AddListener(Hide);
+            AddSelectionHandler(_acquireButton.gameObject, () => _detailFocused = true);
+            AddSelectionHandler(_respecButton.gameObject, () => _detailFocused = true);
+            _closeButton.onClick.AddListener(CloseOrCancel);
             _acquireButton.onClick.AddListener(TakeSelectedNode);
             _respecButton.onClick.AddListener(Respec);
         }
@@ -121,7 +168,7 @@ namespace UPlayGround.UI
             if (_runtimeFlowMaterial != null) Destroy(_runtimeFlowMaterial);
             if (_characterTabs != null) _characterTabs.SelectionChanged -= SelectCharacterTab;
             KillFeedbackTween();
-            if (_closeButton != null) _closeButton.onClick.RemoveListener(Hide);
+            if (_closeButton != null) _closeButton.onClick.RemoveListener(CloseOrCancel);
             if (_acquireButton != null) _acquireButton.onClick.RemoveListener(TakeSelectedNode);
             if (_respecButton != null) _respecButton.onClick.RemoveListener(Respec);
             base.OnDispose();
@@ -154,27 +201,40 @@ namespace UPlayGround.UI
                 Svc.GameTime?.SetPause(false);
                 _pausedByThisPopup = false;
             }
-            _respecArmed = false;
+            ClearChoice();
+            _targetType = CharacterActorType.None;
+            _selectedNodeId = null;
             base.OnHide();
         }
 
         private void OnProgressChanged(CharacterActorType type)
         {
-            if (type == _targetType) RebuildAll();
+            if (type != _targetType) return;
+            ClearChoice();
+            RebuildAll();
         }
 
         private void RebuildAll()
         {
+            KillFeedbackTween();
             RebuildTabs();
+            _lastSelection.TryGetValue(_targetType, out _selectedNodeId);
             RebuildGraph();
             RefreshDetail();
+            RefreshLoadout();
+            ConfigureSpatialNavigation();
+        }
+
+        private void RefreshLoadout()
+        {
+            string pendingName = _pendingSkill == null ? null : UISvc.Party.GetPoolSkillName(_targetType, _pendingSkill);
             for (int i = 0; i < _loadout.Length; i++)
             {
                 string skill = UISvc.Party?.GetEquippedSkillName(_targetType, i);
                 _loadout[i].gameObject.SetActive(skill != null);
-                SetButtonLabel(_loadout[i], $"{i + 1}  {skill}");
+                _loadout[i].interactable = !InCombat && !_respecArmed;
+                SetButtonLabel(_loadout[i], pendingName == null ? $"{i + 1}  {skill}" : $"{i + 1}  {skill}\n→ {pendingName}");
             }
-            ConfigureSpatialNavigation();
         }
 
         private void RebuildTabs()
@@ -257,12 +317,12 @@ namespace UPlayGround.UI
             outline.effectDistance = new Vector2(2f, -2f);
             outline.enabled = false;
             LayoutElement layout = go.AddComponent<LayoutElement>();
-            layout.preferredHeight = 88f;
-            layout.minHeight = 88f;
+            layout.preferredHeight = 70f;
+            layout.minHeight = 66f;
 
             Sprite portrait = UISvc.Party?.PartyMemberDataSO?.GetHeadSprite(type);
             GameObject portraitObject = NewUI("Portrait", go.transform);
-            SetTopLeft(portraitObject.transform, new Vector2(8f, -8f), new Vector2(72f, 72f));
+            SetTopLeft(portraitObject.transform, new Vector2(6f, -4f), new Vector2(60f, 60f));
             Image portraitImage = portraitObject.AddComponent<Image>();
             portraitImage.sprite = portrait;
             portraitImage.preserveAspect = true;
@@ -272,14 +332,15 @@ namespace UPlayGround.UI
             string displayName = UISvc.Party?.PartyMemberDataSO?.GetName(type);
             if (string.IsNullOrWhiteSpace(displayName)) displayName = type.ToString();
             TextMeshProUGUI name = MakeText(go.transform, "Name", displayName, 22f,
-                new Vector2(88f, -10f), new Vector2(156f, 34f));
+                new Vector2(72f, -5f), new Vector2(104f, 32f));
+            ConfigureSingleLineText(name, 15f, 22f);
             name.fontStyle = FontStyles.Bold;
             TextMeshProUGUI level = MakeText(go.transform, "Level", $"Lv. {UISvc.Party?.GetLevel(type) ?? 0}", 16f,
-                new Vector2(88f, -38f), new Vector2(156f, 24f));
+                new Vector2(178f, -10f), new Vector2(74f, 24f));
             level.color = TextMuted;
 
             TextMeshProUGUI pointBadge = MakeText(go.transform, "Points", $"성장 포인트 {points}", 16f,
-                new Vector2(88f, -62f), new Vector2(156f, 24f));
+                new Vector2(72f, -36f), new Vector2(164f, 24f));
             ConfigureSingleLineText(pointBadge, 14f, 16f);
             pointBadge.color = points > 0 ? Cyan : TextMuted;
             return button;
@@ -287,10 +348,8 @@ namespace UPlayGround.UI
 
         private void SelectCharacter(CharacterActorType type)
         {
-            _targetType = type;
-            _selectedNodeId = null;
-            _respecArmed = false;
-            RebuildAll();
+            Configure(type);
+            if (IsVisible) FindSelectedNodeButton()?.Select();
         }
 
         private void RebuildGraph()
@@ -299,7 +358,10 @@ namespace UPlayGround.UI
             ClearChildren(_nodeRoot);
             _nodes.Clear();
             CharacterSkillTreeSO tree = UISvc.Party?.GetSkillTree(_targetType);
-            _title.text = "성장 보드";
+            _title.text = $"{UISvc.Party?.PartyMemberDataSO?.GetName(_targetType)}   Lv. {UISvc.Party?.GetLevel(_targetType)}";
+            _portrait.sprite = UISvc.Party?.PartyMemberDataSO?.GetHeadSprite(_targetType);
+            _portrait.enabled = _portrait.sprite != null;
+            _ultimate.text = string.Empty;
             _points.text = $"남은 성장 포인트   {UISvc.Party?.GetAvailableSkillPoints(_targetType) ?? 0}";
             _points.color = Cyan;
             if (tree?.nodes == null || tree.nodes.Count == 0) return;
@@ -309,10 +371,9 @@ namespace UPlayGround.UI
             Dictionary<string, Vector2> displayPositions = BuildDisplayPositions(tree);
             BuildCategoryHeaders(tree);
 
-            if (string.IsNullOrWhiteSpace(_selectedNodeId)
-                || tree.FindNode(_selectedNodeId) == null)
+            if (string.IsNullOrWhiteSpace(_selectedNodeId) || !displayPositions.ContainsKey(_selectedNodeId))
             {
-                _selectedNodeId = tree.nodes[0]?.NormalizedId;
+                _selectedNodeId = tree.nodes.Find(n => n != null && !n.IsGrantedByDefault)?.NormalizedId;
             }
 
             for (int i = 0; i < tree.nodes.Count; i++)
@@ -336,8 +397,14 @@ namespace UPlayGround.UI
             {
                 SkillNodeDefinition node = tree.nodes[i];
                 if (node == null) continue;
-                if (!displayPositions.TryGetValue(node.NormalizedId, out Vector2 position))
-                    position = Vector2.zero;
+                if (node.IsGrantedByDefault)
+                {
+                    if (node.effects[0] is AbilityUnlockEffect unlock
+                        && unlock.abilityId?.EndsWith(".Ultimate", StringComparison.Ordinal) == true)
+                        _ultimate.text = $"궁극기   {node.displayNameKey}\n처음부터 사용 가능";
+                    continue;
+                }
+                if (!displayPositions.TryGetValue(node.NormalizedId, out Vector2 position)) continue;
                 Button button = MakeNodeButton(node, position);
                 Outline selection = button.targetGraphic != null
                     ? button.targetGraphic.GetComponent<Outline>()
@@ -361,14 +428,35 @@ namespace UPlayGround.UI
             GameObject frameObject = NewUI("Frame", go.transform);
             RectTransform frameRect = (RectTransform)frameObject.transform;
             frameRect.anchorMin = frameRect.anchorMax = new Vector2(0.5f, 0.5f);
-            frameRect.sizeDelta = new Vector2(112f, 112f);
-            frameRect.anchoredPosition = new Vector2(0f, 24f);
+            bool action = GrantsNewAction(node);
+            frameRect.sizeDelta = Vector2.one * (action ? 50f : 58f);
+            frameRect.anchoredPosition = new Vector2(0f, 22f);
+            if (action) frameRect.localRotation = Quaternion.Euler(0f, 0f, 45f);
             Image frame = frameObject.AddComponent<Image>();
-            frame.sprite = _nodeFrameSprite;
+            frame.sprite = action ? null : _nodeFrameSprite;
             frame.preserveAspect = true;
             frame.color = rank > 0 ? new Color(0.78f, 0.91f, 0.85f)
                 : canTake ? new Color(0.65f, 0.80f, 0.85f) : new Color(0.35f, 0.40f, 0.45f);
+            if (action) frame.color = rank > 0 ? new Color(0.04f, 0.26f, 0.23f)
+                : canTake ? new Color(0.06f, 0.22f, 0.31f) : Card;
             button.targetGraphic = frame;
+
+            if (node.requiredNodeIds?.Count > 1)
+            {
+                GameObject border = NewUI("Convergence", go.transform);
+                border.transform.SetAsFirstSibling();
+                RectTransform borderRect = (RectTransform)border.transform;
+                borderRect.anchoredPosition = frameRect.anchoredPosition;
+                borderRect.localRotation = frameRect.localRotation;
+                borderRect.sizeDelta = frameRect.sizeDelta + Vector2.one * 7f;
+                Image rim = border.AddComponent<Image>();
+                rim.sprite = frame.sprite;
+                rim.color = Panel;
+                rim.raycastTarget = false;
+                Outline outline = border.AddComponent<Outline>();
+                outline.effectColor = Gold;
+                outline.effectDistance = new Vector2(2f, -2f);
+            }
 
             Outline selection = frameObject.AddComponent<Outline>();
             selection.effectColor = Cyan;
@@ -381,7 +469,8 @@ namespace UPlayGround.UI
                 GameObject iconObject = NewUI("Icon", frameObject.transform);
                 RectTransform iconRect = (RectTransform)iconObject.transform;
                 iconRect.anchorMin = iconRect.anchorMax = new Vector2(0.5f, 0.5f);
-                iconRect.sizeDelta = new Vector2(92f, 92f);
+                if (action) iconRect.localRotation = Quaternion.Euler(0f, 0f, -45f);
+                iconRect.sizeDelta = Vector2.one * (action ? 48f : 44f);
                 Image icon = iconObject.AddComponent<Image>();
                 icon.sprite = nodeIcon;
                 icon.color = rank > 0 || canTake ? Color.white : new Color(0.55f, 0.60f, 0.65f, 0.85f);
@@ -390,23 +479,24 @@ namespace UPlayGround.UI
             }
 
             TextMeshProUGUI nameText = MakeText(go.transform, "Name", label, 16f,
-                new Vector2(0f, -43f), new Vector2(NodeSize.x, 44f));
+                Vector2.zero, new Vector2(NodeSize.x, 22f));
             RectTransform nameRect = nameText.rectTransform;
             nameRect.anchorMin = nameRect.anchorMax = new Vector2(0.5f, 0.5f);
             nameRect.pivot = new Vector2(0.5f, 0.5f);
-            nameRect.anchoredPosition = new Vector2(0f, -52f);
+            nameRect.anchoredPosition = new Vector2(0f, -31f);
             nameText.alignment = TextAlignmentOptions.Center;
             nameText.fontStyle = FontStyles.Bold;
-            ConfigureNodeNameText(nameText);
+            ConfigureSingleLineText(nameText, 12f, 16f);
 
-            string rankLabel = rank > 0 ? $"{rank} / {Mathf.Max(1, node.maxRank)}"
-                : canTake ? "터득 가능" : "잠김";
+            string rankLabel = rank > 0 ? $"습득  {rank} / {Mathf.Max(rank, node.maxRank)}"
+                : canTake ? $"배우기  {node.cost}점" : reason == SkillNodeBlockReason.InsufficientPoints
+                    ? $"{node.cost}점 필요" : "잠김";
             TextMeshProUGUI rankText = MakeText(go.transform, "Rank", rankLabel, 15f,
-                new Vector2(0f, -72f), new Vector2(NodeSize.x, 26f));
+                Vector2.zero, new Vector2(NodeSize.x, 20f));
             RectTransform rankRect = rankText.rectTransform;
             rankRect.anchorMin = rankRect.anchorMax = new Vector2(0.5f, 0.5f);
             rankRect.pivot = new Vector2(0.5f, 0.5f);
-            rankRect.anchoredPosition = new Vector2(0f, -78f);
+            rankRect.anchoredPosition = new Vector2(0f, -52f);
             rankText.alignment = TextAlignmentOptions.Center;
             rankText.color = rank > 0 ? Acquired : canTake ? Cyan : TextMuted;
             ConfigureSingleLineText(rankText, 12f, 15f);
@@ -418,6 +508,8 @@ namespace UPlayGround.UI
             {
                 Svc.Sound?.PlayUi(GameSoundKey.UiClick);
                 SelectNode(captured, button);
+                _detailFocused = true;
+                UIFocusNavigation.FirstNavigable(_acquireButton, _respecButton, _closeButton)?.Select();
             });
             return button;
         }
@@ -435,24 +527,16 @@ namespace UPlayGround.UI
             text.extraPadding = true;
         }
 
-        private static void ConfigureNodeNameText(TextMeshProUGUI text)
-        {
-            text.textWrappingMode = TextWrappingModes.Normal;
-            text.overflowMode = TextOverflowModes.Ellipsis;
-            text.enableAutoSizing = true;
-            text.fontSizeMin = 12f;
-            text.fontSizeMax = 16f;
-            text.maxVisibleLines = 2;
-            text.extraPadding = true;
-        }
-
         private void SelectNode(string nodeId, Button button)
         {
-            if (string.Equals(_selectedNodeId, nodeId, StringComparison.Ordinal))
+            _detailFocused = false;
+            if (!_respecArmed && _pendingSkill == null && string.Equals(_selectedNodeId, nodeId, StringComparison.Ordinal))
                 return;
 
             _selectedNodeId = nodeId;
-            _respecArmed = false;
+            _lastSelection[_targetType] = nodeId;
+            ClearChoice();
+            RefreshLoadout();
             RefreshNodeSelection();
             RefreshDetail();
             ConfigureSpatialNavigation();
@@ -517,10 +601,17 @@ namespace UPlayGround.UI
             int rank = UISvc.Party.GetSkillNodeRank(_targetType, node.NormalizedId);
             bool canTake = CanTakeForDisplay(node.NormalizedId, out SkillNodeBlockReason reason);
             _detailName.text = string.IsNullOrWhiteSpace(node.displayNameKey) ? node.NormalizedId : node.displayNameKey;
-            int maxRank = Mathf.Max(1, node.maxRank);
-            _detailState.text = $"랭크 {rank} / {maxRank}   │   성장 포인트 {Mathf.Max(1, node.cost)} 필요\n{StateLabel(canTake, reason)}";
+            int maxRank = Mathf.Max(rank, Mathf.Max(1, node.maxRank));
+            int available = UISvc.Party.GetAvailableSkillPoints(_targetType);
+            int cost = Mathf.Max(1, node.cost);
+            string status = InCombat ? "전투 중에는 살펴볼 수만 있습니다." : StateLabel(canTake, reason);
+            if (rank > node.maxRank) status = $"이전 단계 유지 중  /  초기화 후 최대 {node.maxRank}단계";
+            string balance = rank >= maxRank ? string.Empty : canTake
+                ? $"     {cost}점 사용 후 {available - cost}점" : $"     다음 단계 {cost}점";
+            _detailState.text = $"{rank} / {maxRank}단계{balance}\n{status}";
             _detailState.color = canTake ? Cyan : reason == SkillNodeBlockReason.LevelTooLow ? Gold : TextMuted;
-            _detailEffects.text = string.IsNullOrWhiteSpace(node.descriptionKey) ? "효과" : node.descriptionKey;
+            _detailEffects.text = string.IsNullOrWhiteSpace(node.descriptionKey) ? "효과" :
+                node.descriptionKey.Replace(" · ", "  ").Replace("랭크마다", "단계마다");
 
             var currentEffects = new List<string>();
             var nextEffects = new List<string>();
@@ -536,19 +627,18 @@ namespace UPlayGround.UI
             }
 
             var requirements = new List<string>();
-            CharacterSkillTreeSO selectedTree = UISvc.Party?.GetSkillTree(_targetType);
             if (node.requiredNodeIds != null)
             {
                 for (int i = 0; i < node.requiredNodeIds.Count; i++)
                 {
                     string requiredId = node.requiredNodeIds[i]?.Trim() ?? string.Empty;
                     if (string.IsNullOrEmpty(requiredId)) continue;
-                    SkillNodeDefinition required = selectedTree?.FindNode(requiredId);
+                    SkillNodeDefinition required = tree.FindNode(requiredId);
                     string requiredName = required != null && !string.IsNullOrWhiteSpace(required.displayNameKey)
                         ? required.displayNameKey
                         : requiredId;
                     int requiredRank = UISvc.Party?.GetSkillNodeRank(_targetType, requiredId) ?? 0;
-                    requirements.Add($"{(requiredRank > 0 ? "충족" : "미충족")}  {requiredName}   {requiredRank} / 1");
+                    requirements.Add(requiredRank > 0 ? $"습득 완료   {requiredName}" : $"먼저 배우세요   {requiredName}");
                 }
             }
             if (node.requiredLevel > 0)
@@ -556,29 +646,48 @@ namespace UPlayGround.UI
                 int level = UISvc.Party?.GetLevel(_targetType) ?? 0;
                 requirements.Add($"{(level >= node.requiredLevel ? "충족" : "미충족")}  캐릭터 레벨   {level} / {node.requiredLevel}");
             }
-            if (requirements.Count == 0) requirements.Add("선행 조건 없음");
+            if (rank < maxRank)
+            {
+                int total = RemainingCost(tree, node, id => UISvc.Party.GetSkillNodeRank(_targetType, id));
+                string goal = total == cost ? "다음 단계" : "앞선 기술 포함";
+                requirements.Add($"{goal}   {total}점" + (total > available
+                    ? $"     {total - available}점 더 필요합니다." : $"     배우고 나면 {available - total}점"));
+            }
 
             string currentText = currentEffects.Count > 0 ? string.Join("\n", currentEffects) : "아직 적용된 효과가 없습니다.";
             string nextText = nextEffects.Count > 0 ? string.Join("\n", nextEffects) : "효과 없음";
             string nextRankPreview = rank >= maxRank
-                ? "최대 랭크에 도달했습니다."
-                : $"랭크 {rank}  →  {previewRank}\n{nextText}";
+                ? "최대 단계에 도달했습니다."
+                : $"{rank}  →  {previewRank}단계\n{nextText}";
             _preview.text =
                 $"<color=#58C8FF>현재 효과</color>\n{currentText}\n\n" +
-                $"<color=#58C8FF>다음 랭크 미리보기</color>\n{nextRankPreview}\n\n" +
-                $"<color=#58C8FF>선행 조건</color>\n{string.Join("\n", requirements)}";
+                $"<color=#58C8FF>다음 단계</color>\n{nextRankPreview}" +
+                (requirements.Count == 0 ? string.Empty : $"\n\n<color=#58C8FF>배우려면</color>\n{string.Join("\n", requirements)}");
 
             if (_rankGauge != null)
                 _rankGauge.text = BuildRankGauge(rank, maxRank);
-            SetButtonLabel(
-                _acquireButton,
-                rank >= maxRank
-                    ? "터득 완료"
-                    : $"터득하기 (성장 포인트 {Mathf.Max(1, node.cost)})");
-            if (!_respecArmed) SetButtonLabel(_respecButton, "전체 초기화");
-            _acquireButton.interactable = canTake;
-            _respecButton.interactable =
-                UISvc.Party?.HasSpentSkillNodes(_targetType) == true;
+            bool canEquip = rank > 0 && FindUnequippedSkill(node) != null;
+            SetButtonLabel(_acquireButton, canEquip ? "장착할 칸 선택" : rank >= maxRank
+                ? "습득 완료" : $"배우기   {cost}점");
+            SetButtonLabel(_respecButton, "이 인물만 무료 재분배");
+            _acquireButton.interactable = !InCombat && (canTake || canEquip);
+            _respecButton.interactable = !InCombat && UISvc.Party.HasSpentSkillNodes(_targetType);
+        }
+
+        private static int RemainingCost(CharacterSkillTreeSO tree, SkillNodeDefinition target, Func<string, int> getRank)
+        {
+            var visited = new HashSet<string>(StringComparer.Ordinal);
+            return Visit(target);
+
+            int Visit(SkillNodeDefinition node)
+            {
+                if (node == null || node.IsGrantedByDefault || !visited.Add(node.NormalizedId)) return 0;
+                int cost = node != target && getRank(node.NormalizedId) > 0 ? 0 : Mathf.Max(1, node.cost);
+                if (node.requiredNodeIds != null)
+                    foreach (string id in node.requiredNodeIds)
+                        cost += Visit(tree.FindNode(id));
+                return cost;
+            }
         }
 
         private static string BuildRankGauge(int rank, int maxRank)
@@ -587,57 +696,233 @@ namespace UPlayGround.UI
             int filled = maxRank <= 1
                 ? (rank > 0 ? segments : 0)
                 : Mathf.Clamp(Mathf.CeilToInt(rank / (float)maxRank * segments), 0, segments);
-            return $"랭크 진행     <color=#58C8FF>{new string('●', filled)}</color>" +
+            return $"성장 단계     <color=#58C8FF>{new string('●', filled)}</color>" +
                    $"<color=#506070>{new string('○', segments - filled)}</color>     {rank} / {maxRank}";
         }
 
         private bool CanTakeForDisplay(
             string nodeId,
             out SkillNodeBlockReason reason) =>
-            UISvc.Party.CanTakeSkillNode(_targetType, nodeId, out reason);
+            UISvc.Party.CanTakeSkillNode(_targetType, nodeId, out reason) && !InCombat;
 
         private void TakeSelectedNode()
         {
+            if (_pendingSkill != null || _respecArmed)
+            {
+                GoBack();
+                return;
+            }
+            if (InCombat) return;
             CharacterSkillTreeSO tree = UISvc.Party?.GetSkillTree(_targetType);
             SkillNodeDefinition node = tree?.FindNode(_selectedNodeId);
-            int previousRank = node == null
-                ? 0
-                : UISvc.Party.GetSkillNodeRank(_targetType, node.NormalizedId);
-            if (node == null
-                || UISvc.Party?.TryTakeSkillNode(_targetType, _selectedNodeId) != true)
+            if (node == null || node.IsGrantedByDefault) return;
+            int previousRank = UISvc.Party.GetSkillNodeRank(_targetType, node.NormalizedId);
+            if (previousRank > 0 && FindUnequippedSkill(node) is string skill)
+            {
+                ChooseSlot(skill);
                 return;
+            }
+            CharacterActorType target = _targetType;
+            if (!CanTakeForDisplay(_selectedNodeId, out _)
+                || !UISvc.Party.TryTakeSkillNode(target, _selectedNodeId)
+                || target != _targetType)
+            {
+                RefreshDetail();
+                return;
+            }
 
             PlayFeedback(FindSelectedNodeTransform(), includePoints: true);
             if (Svc.Sound?.HasSound(GameSoundKey.LevelUp) == true)
                 Svc.Sound.PlayUi(GameSoundKey.LevelUp);
-            if (previousRank == 0 && GrantsNewAction(node))
+            if (previousRank != 0) return;
+            if (GrantsNewAction(node))
             {
                 UI_Scene_Notification.ShowSystemMessage(
                     "새 기술 획득",
-                    string.IsNullOrWhiteSpace(node.displayNameKey)
-                        ? "새로운 전투 기술을 사용할 수 있습니다."
-                        : node.displayNameKey,
+                    $"{node.displayNameKey}     남은 성장 포인트 {UISvc.Party.GetAvailableSkillPoints(target)}",
                     node.icon);
+                if (FindUnequippedSkill(node) is string learned) ChooseSlot(learned);
             }
+            else
+            {
+                var opened = new List<string>();
+                foreach (SkillNodeDefinition next in tree.nodes)
+                {
+                    if (next == null || next.IsGrantedByDefault || !GrantsNewAction(next)
+                        || next.requiredNodeIds?.Contains(node.NormalizedId) != true
+                        || UISvc.Party.GetSkillNodeRank(target, next.NormalizedId) > 0) continue;
+                    if (UISvc.Party.CanTakeSkillNode(target, next.NormalizedId, out SkillNodeBlockReason reason)
+                        || reason == SkillNodeBlockReason.InsufficientPoints)
+                        opened.Add(next.displayNameKey);
+                }
+                if (opened.Count > 0)
+                    UI_Scene_Notification.ShowSystemMessage("새 기술로 가는 길이 열렸습니다",
+                        $"{string.Join(", ", opened)}     남은 성장 포인트 {UISvc.Party.GetAvailableSkillPoints(target)}",
+                        node.icon);
+            }
+        }
+
+        private string FindUnequippedSkill(SkillNodeDefinition node)
+        {
+            if (node.effects == null) return null;
+            foreach (SkillNodeEffect effect in node.effects)
+            {
+                if (effect is not AbilityUnlockEffect unlock || string.IsNullOrEmpty(unlock.abilityId)
+                    || UISvc.Party.GetPoolSkillName(_targetType, unlock.abilityId) == null) continue;
+                bool equipped = false;
+                for (int i = 0; i < _loadout.Length; i++)
+                    if (UISvc.Party.GetEquippedSkillId(_targetType, i) == unlock.abilityId) equipped = true;
+                if (!equipped) return unlock.abilityId;
+            }
+            return null;
+        }
+
+        private void ChooseSlot(string abilityId)
+        {
+            _pendingSkill = abilityId;
+            _graphInput.blocksRaycasts = false;
+            _detailFocused = true;
+            RefreshLoadout();
+            int slot = 0;
+            for (int i = 0; i < _loadout.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(UISvc.Party.GetEquippedSkillId(_targetType, i))) continue;
+                slot = i;
+                break;
+            }
+            _preview.text = $"<color=#58C8FF>{UISvc.Party.GetPoolSkillName(_targetType, abilityId)} 장착</color>\n\n" +
+                "위에서 장착할 칸을 선택하세요.\n기존 기술을 교체해도 다시 장착할 수 있습니다.\n\n" +
+                "취소해도 배운 기술과 현재 편성은 유지됩니다.";
+            _acquireButton.interactable = true;
+            _respecButton.interactable = false;
+            SetButtonLabel(_acquireButton, "나중에 장착");
+            SetButtonLabel(_closeButton, "취소");
+            ConfigureActionNavigation(FindSelectedNodeButton());
+            _loadout[slot].Select();
+        }
+
+        private void ChangeSlot(int index)
+        {
+            if (InCombat || _respecArmed) return;
+            bool choosing = _pendingSkill != null;
+            bool changed = choosing
+                ? UISvc.Party.TryEquipSkill(_targetType, index, _pendingSkill)
+                : UISvc.Party.CycleEquippedSkill(_targetType, index);
+            if (!changed)
+            {
+                _preview.text = choosing ? "이 칸에 장착할 수 없습니다." : "다른 기술을 먼저 배워야 합니다.";
+                return;
+            }
+            ClearChoice();
+            RefreshDetail();
+            RefreshLoadout();
+            ConfigureSpatialNavigation();
+            if (choosing) FindSelectedNodeButton()?.Select();
+            else _loadout[index].Select();
+            PlayFeedback(_loadout[index].transform, includePoints: false);
+        }
+
+        private void ClearChoice()
+        {
+            if (_graphInput != null) _graphInput.blocksRaycasts = true;
+            _pendingSkill = null;
+            _detailFocused = false;
+            _respecArmed = false;
+            if (_closeButton != null) SetButtonLabel(_closeButton, "닫기");
+        }
+
+        private void CloseOrCancel()
+        {
+            if (_pendingSkill != null || _respecArmed) GoBack();
+            else Hide();
+        }
+
+        /// <summary>장착·재분배 선택과 상세를 한 단계씩 닫는다.</summary>
+        public override bool PerformBackFunction()
+        {
+            GoBack();
+            return true;
+        }
+
+        private void GoBack()
+        {
+            if (_pendingSkill != null || _respecArmed)
+            {
+                ClearChoice();
+                RefreshDetail();
+                RefreshLoadout();
+                ConfigureSpatialNavigation();
+                _detailFocused = true;
+                UIFocusNavigation.FirstNavigable(_acquireButton, _respecButton, _closeButton)?.Select();
+                return;
+            }
+            if (_detailFocused)
+            {
+                _detailFocused = false;
+                FindSelectedNodeButton()?.Select();
+                return;
+            }
+            Hide();
         }
 
         private void Respec()
         {
+            if (InCombat || _pendingSkill != null || UISvc.Party?.HasSpentSkillNodes(_targetType) != true) return;
             if (!_respecArmed)
             {
                 _respecArmed = true;
-                SetButtonLabel(_respecButton, "다시 눌러 전체 초기화");
+                _graphInput.blocksRaycasts = false;
+                _preview.text = BuildRespecPreview();
+                _acquireButton.interactable = true;
+                SetButtonLabel(_acquireButton, "취소");
+                SetButtonLabel(_respecButton, "재분배 확정");
+                SetButtonLabel(_closeButton, "취소");
+                RefreshLoadout();
+                ConfigureActionNavigation(FindSelectedNodeButton());
+                _acquireButton.Select();
                 return;
             }
             bool reset = UISvc.Party?.TryRespecSkillTree(_targetType) == true;
-            _respecArmed = false;
-            SetButtonLabel(_respecButton, "전체 초기화");
-            if (!reset) return;
+            ClearChoice();
+            if (!reset)
+            {
+                RebuildAll();
+                return;
+            }
 
             PlayFeedback(null, includePoints: true);
             UI_Scene_Notification.ShowSystemMessage(
                 "성장 초기화",
                 "사용한 포인트를 모두 돌려받았습니다.");
+        }
+
+        private string BuildRespecPreview()
+        {
+            var party = UISvc.Party;
+            var lost = new List<string>();
+            var emptied = new List<string>();
+            bool exceedsLimit = false;
+            foreach (SkillNodeDefinition node in party.GetSkillTree(_targetType).nodes)
+            {
+                if (node == null || node.IsGrantedByDefault) continue;
+                int rank = party.GetSkillNodeRank(_targetType, node.NormalizedId);
+                exceedsLimit |= rank > node.maxRank;
+                if (rank == 0 || !GrantsNewAction(node) || party.IsSkillGrantedAtStart(_targetType, node.NormalizedId))
+                    continue;
+                lost.Add(node.displayNameKey);
+                foreach (SkillNodeEffect effect in node.effects)
+                {
+                    if (effect is not AbilityUnlockEffect unlock) continue;
+                    for (int i = 0; i < _loadout.Length; i++)
+                        if (party.GetEquippedSkillId(_targetType, i) == unlock.abilityId)
+                            emptied.Add($"{i + 1}번");
+                }
+            }
+            return $"<color=#FFCB70>{party.PartyMemberDataSO?.GetName(_targetType)}의 성장 재분배</color>\n\n" +
+                "사용한 점수를 모두 돌려받습니다.\n기본 기술과 궁극기는 그대로 사용할 수 있습니다.\n\n" +
+                $"다시 배워야 할 기술\n{(lost.Count == 0 ? "없음" : string.Join(", ", lost))}\n\n" +
+                $"비워질 칸   {(emptied.Count == 0 ? "없음" : string.Join(", ", emptied))}" +
+                (exceedsLimit ? "\n\n<color=#FFCB70>현재 최대 단계를 넘긴 강화는 같은 단계까지 다시 올릴 수 없습니다.</color>" : string.Empty);
         }
 
         private static bool GrantsNewAction(SkillNodeDefinition node)
@@ -652,9 +937,10 @@ namespace UPlayGround.UI
         private static string StateLabel(bool canTake, SkillNodeBlockReason reason) => canTake ? "취득 가능" : reason switch
         {
             SkillNodeBlockReason.MaxRank => "취득 완료",
-            SkillNodeBlockReason.MissingPrerequisite => "선행 미충족",
-            SkillNodeBlockReason.LevelTooLow => "레벨 미달",
-            SkillNodeBlockReason.InsufficientPoints => "포인트 부족",
+            SkillNodeBlockReason.MissingPrerequisite => "먼저 배울 기술이 있습니다.",
+            SkillNodeBlockReason.IncompatibleSave => "저장된 성장을 읽을 수 없어 원래 기록을 유지합니다.",
+            SkillNodeBlockReason.LevelTooLow => "레벨을 더 올리세요.",
+            SkillNodeBlockReason.InsufficientPoints => "성장 포인트가 부족합니다.",
             _ => "취득 불가",
         };
 
@@ -672,7 +958,7 @@ namespace UPlayGround.UI
                 nav.selectOnRight = FindDirectional(i, Vector2.right);
                 nav.selectOnUp = FindDirectional(i, Vector2.up);
                 nav.selectOnDown = FindDirectional(i, Vector2.down);
-                if (nav.selectOnUp == null && _loadout[0].gameObject.activeSelf) nav.selectOnUp = _loadout[0];
+                if (nav.selectOnUp == null && UIFocusNavigation.IsNavigable(_loadout[0])) nav.selectOnUp = _loadout[0];
                 nav.selectOnLeft ??= selectedTab;
                 nav.selectOnRight ??= detailEntry;
                 _nodes[i].Button.navigation = nav;
@@ -693,10 +979,11 @@ namespace UPlayGround.UI
 
         private void ConfigureActionNavigation(Button selectedNode)
         {
+            if (_pendingSkill != null || _respecArmed) selectedNode = null;
             if (_acquireButton != null)
             {
                 Navigation acquire = new() { mode = Navigation.Mode.Explicit };
-                acquire.selectOnLeft = selectedNode;
+                acquire.selectOnLeft = _pendingSkill != null ? _loadout[0] : selectedNode;
                 acquire.selectOnUp = _closeButton;
                 acquire.selectOnDown = UIFocusNavigation.IsNavigable(_respecButton)
                     ? _respecButton
@@ -716,14 +1003,14 @@ namespace UPlayGround.UI
             if (_closeButton != null)
             {
                 Navigation close = new() { mode = Navigation.Mode.Explicit };
-                close.selectOnLeft = _loadout[0].gameObject.activeSelf ? _loadout[3] : selectedNode;
+                close.selectOnLeft = UIFocusNavigation.IsNavigable(_loadout[3]) ? _loadout[3] : selectedNode;
                 for (int i = 0; i < _loadout.Length; i++)
                     _loadout[i].navigation = new Navigation
                     {
                         mode = Navigation.Mode.Explicit,
-                        selectOnLeft = i > 0 ? _loadout[i - 1] : selectedNode,
+                        selectOnLeft = i > 0 ? _loadout[i - 1] : _pendingSkill == null ? selectedNode : _acquireButton,
                         selectOnRight = i < 3 ? _loadout[i + 1] : _closeButton,
-                        selectOnDown = selectedNode,
+                        selectOnDown = _pendingSkill == null ? selectedNode : _acquireButton,
                     };
                 close.selectOnDown = UIFocusNavigation.FirstNavigable(
                     _acquireButton,
@@ -758,11 +1045,16 @@ namespace UPlayGround.UI
         private Selectable FindDirectional(int sourceIndex, Vector2 direction)
         {
             Vector2 origin = _nodes[sourceIndex].Position;
+            SkillNodeDefinition source = _nodes[sourceIndex].Definition;
             float best = float.MaxValue;
             Button result = null;
             for (int i = 0; i < _nodes.Count; i++)
             {
                 if (i == sourceIndex) continue;
+                SkillNodeDefinition candidate = _nodes[i].Definition;
+                if (direction.y > 0f && source.requiredNodeIds?.Contains(candidate.NormalizedId) != true) continue;
+                if (direction.y < 0f && candidate.requiredNodeIds?.Contains(source.NormalizedId) != true) continue;
+                if (direction.x != 0f && !Mathf.Approximately(origin.y, _nodes[i].Position.y)) continue;
                 Vector2 delta = _nodes[i].Position - origin;
                 float forward = Vector2.Dot(delta, direction);
                 if (forward <= 0f) continue;
@@ -867,7 +1159,7 @@ namespace UPlayGround.UI
                 : sourceAcquired ? new Color(0.45f, 0.81f, 0.88f, 1f)
                 : new Color(0.34f, 0.43f, 0.49f, 0.65f);
             // 이름·랭크 아래에서 출발해 다음 아이콘 위로 진입한다.
-            curve.Configure(from + new Vector2(0f, -96f), to + new Vector2(0f, 80f),
+            curve.Configure(from + new Vector2(0f, -64f), to + new Vector2(0f, 54f),
                 _pathWidth, _pathBend, _pathSegments, sourceAcquired, Vector2.down);
         }
 
@@ -875,19 +1167,11 @@ namespace UPlayGround.UI
             CharacterSkillTreeSO tree)
         {
             var positions = new Dictionary<string, Vector2>(StringComparer.Ordinal);
-            var validNodes = new List<SkillNodeDefinition>();
-            for (int i = 0; i < tree.nodes.Count; i++)
-            {
-                SkillNodeDefinition node = tree.nodes[i];
-                if (node == null || string.IsNullOrWhiteSpace(node.NormalizedId)) continue;
-                validNodes.Add(node);
-            }
-
             Vector2 graphSize = _nodeRoot.rect.size;
             if (graphSize.x < 600f || graphSize.y < 400f)
                 graphSize = new Vector2(1400f, 900f);
 
-            BuildHierarchyPositions(validNodes, graphSize, positions);
+            BuildHierarchyPositions(tree.nodes, graphSize, positions);
             return positions;
         }
 
@@ -897,6 +1181,8 @@ namespace UPlayGround.UI
             Dictionary<string, Vector2> positions)
         {
             var byId = new Dictionary<string, SkillNodeDefinition>(StringComparer.Ordinal);
+            nodes = nodes.FindAll(node => node != null && !node.IsGrantedByDefault
+                && !string.IsNullOrWhiteSpace(node.NormalizedId));
             for (int i = 0; i < nodes.Count; i++) byId[nodes[i].NormalizedId] = nodes[i];
 
             var depths = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -923,7 +1209,7 @@ namespace UPlayGround.UI
             var categories = GetCategories(nodes);
             foreach (int depth in depths.Values) maxDepth = Mathf.Max(maxDepth, depth);
             float laneWidth = (graphSize.x - 48f) / Mathf.Max(1, categories.Count);
-            float usableHeight = Mathf.Max(0f, graphSize.y - NodeSize.y - 160f);
+            float usableHeight = Mathf.Max(0f, graphSize.y - NodeSize.y - 100f);
             for (int category = 0; category < categories.Count; category++)
             {
                 float centerX = (category - (categories.Count - 1) * 0.5f) * laneWidth;
@@ -956,7 +1242,7 @@ namespace UPlayGround.UI
         {
             var categories = new List<string>();
             foreach (SkillNodeDefinition node in nodes)
-                if (node != null && !categories.Contains(GetCategory(node)))
+                if (node != null && !node.IsGrantedByDefault && !categories.Contains(GetCategory(node)))
                     categories.Add(GetCategory(node));
             return categories;
         }
@@ -967,7 +1253,15 @@ namespace UPlayGround.UI
             float laneWidth = (_nodeRoot.rect.width - 48f) / Mathf.Max(1, categories.Count);
             for (int i = 0; i < categories.Count; i++)
             {
-                TextMeshProUGUI label = MakeText(_nodeRoot, "Category", categories[i], 24f,
+                int total = 0;
+                int learned = 0;
+                foreach (SkillNodeDefinition node in tree.nodes)
+                {
+                    if (node == null || node.IsGrantedByDefault || GetCategory(node) != categories[i]) continue;
+                    total++;
+                    if (UISvc.Party.GetSkillNodeRank(_targetType, node.NormalizedId) > 0) learned++;
+                }
+                TextMeshProUGUI label = MakeText(_nodeRoot, "Category", $"{categories[i]}   {learned}/{total}", 22f,
                     Vector2.zero, new Vector2(laneWidth, 40f));
                 SetTopCenter(label.transform, new Vector2((i - (categories.Count - 1) * 0.5f) * laneWidth, -20f),
                     new Vector2(laneWidth, 40f));
@@ -1103,7 +1397,7 @@ namespace UPlayGround.UI
             SetTopRight(window.Find("Points"), new Vector2(-120f, -22f), new Vector2(430f, 48f));
             window.Find("Access")?.gameObject.SetActive(false);
             SetTopRight(window.Find("Close"), new Vector2(-24f, -14f), new Vector2(58f, 58f));
-            SetTopLeft(window.Find("HeaderLine"), new Vector2(20f, -78f), new Vector2(2520f, 2f));
+            SetTopLeft(window.Find("HeaderLine"), new Vector2(20f, -78f), new Vector2(ReferenceSize.x - 40f, 2f));
 
             SetLeftStretchRect(window.Find("CharacterTabs"),
                 new Vector2(24f, 24f), new Vector2(284f, -96f));
@@ -1128,11 +1422,11 @@ namespace UPlayGround.UI
 
         private static void ConfigureTabLayout(VerticalLayoutGroup layout)
         {
-            layout.spacing = 8f;
+            layout.spacing = 5f;
             layout.padding = new RectOffset(4, 4, 4, 4);
             layout.childAlignment = TextAnchor.UpperCenter;
             layout.childControlWidth = true;
-            layout.childControlHeight = false;
+            layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = false;
         }

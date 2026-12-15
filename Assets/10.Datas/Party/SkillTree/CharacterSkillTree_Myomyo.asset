@@ -13,177 +13,403 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_Myomyo
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 10
+  skillTreeVersion: 2
+  nodeIdMigrations: []
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
+  - nodeId: Komoe.Attack.SixthCharm
+    displayNameKey: "\uC5EC\uC12F \uBC88\uC9F8 \uBD80\uC801"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uC5EC\uC12F \uBC88\uC9F8
+      \uC220\uC2DD\uC774 \uC5F4\uB9B0\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -60}
+    effects:
+    - rid: 8000000000000001007
+  - nodeId: Komoe.Special.SpiritArt
+    displayNameKey: "\uC815\uB839\uC220"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uBB18\uBB18\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8000000000000001009
+  - nodeId: Komoe.Special.GreatInvocation
+    displayNameKey: "\uB300\uAC15\uC2E0"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -300}
+    effects:
+    - rid: 8000000000000001013
   - nodeId: Komoe.Survival.CaringHeart
-    categoryName: 생존과 회피
-    displayNameKey: 보살피는 마음
-    descriptionKey: 최대 체력이 랭크마다 20 증가한다.
+    displayNameKey: "\uBCF4\uC0B4\uD53C\uB294 \uB9C8\uC74C"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 20
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 15
+    maxRank: 4
+    legacyRankLimit: 15
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 300}
     effects:
     - rid: 8000000000000001001
   - nodeId: Komoe.Survival.BarrierWeave
-    categoryName: 생존과 회피
-    displayNameKey: 결계 짜기
-    descriptionKey: 방어력이 랭크마다 2.5% 증가한다.
+    displayNameKey: "\uACB0\uACC4 \uC9DC\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 2.5% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 15
+    maxRank: 3
+    legacyRankLimit: 15
     requiredNodeIds:
     - Komoe.Survival.CaringHeart
     requiredLevel: 0
-    layoutPosition: {x: 300, y: 300}
+    layoutPosition: {x: 300, y: 360}
     effects:
     - rid: 8000000000000001002
   - nodeId: Komoe.Survival.LastingBreath
-    categoryName: 생존과 회피
-    displayNameKey: 이어지는 숨결
-    descriptionKey: 최대 스태미나가 랭크마다 5 증가한다.
+    displayNameKey: "\uC774\uC5B4\uC9C0\uB294 \uC228\uACB0"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      5 \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 12
+    maxRank: 3
+    legacyRankLimit: 12
+    requiredNodeIds:
+    - Komoe.Survival.CaringHeart
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 240}
+    effects:
+    - rid: 8000000000000001003
+  - nodeId: Komoe.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Komoe.Survival.BarrierWeave
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 300}
+    layoutPosition: {x: 600, y: 360}
     effects:
-    - rid: 8000000000000001003
-  - nodeId: Komoe.Survival.GuardianPrayer
-    categoryName: 생존과 회피
-    displayNameKey: 수호의 기도
-    descriptionKey: 완벽한 가드 뒤 잠시 방어력이 강화된다.
-    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
-    cost: 3
-    maxRank: 1
+    - rid: 8804563990568239335
+  - nodeId: Komoe.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Komoe.Survival.LastingBreath
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 300}
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239336
+  - nodeId: Komoe.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239337
+  - nodeId: Komoe.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239338
+  - nodeId: Komoe.Survival.GuardianPrayer
+    displayNameKey: "\uC218\uD638\uC758 \uAE30\uB3C4"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uC644\uBCBD\uD55C \uAC00\uB4DC \uB4A4 \uC7A0\uC2DC \uBC29\uC5B4\uB825\uC774
+      \uAC15\uD654\uB41C\uB2E4."
+    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Survival.Recover
+    - Komoe.Survival.Step
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 300}
     effects:
     - rid: 8000000000000001004
   - nodeId: Komoe.Attack.RitualTempo
-    categoryName: 공격과 연계
-    displayNameKey: 의식의 박자
-    descriptionKey: 공격 속도가 랭크마다 2.5% 증가한다.
+    displayNameKey: "\uC758\uC2DD\uC758 \uBC15\uC790"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 \uB7AD\uD06C\uB9C8\uB2E4 2.5%
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 12
-    requiredNodeIds:
-    - Komoe.Attack.SixthCharm
+    maxRank: 3
+    legacyRankLimit: 12
+    requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 8000000000000001005
   - nodeId: Komoe.Attack.FocusedCharm
-    categoryName: 공격과 연계
-    displayNameKey: 집중한 부적
-    descriptionKey: 치명타 확률이 랭크마다 1% 증가한다.
+    displayNameKey: "\uC9D1\uC911\uD55C \uBD80\uC801"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      1% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 3
+    legacyRankLimit: 10
     requiredNodeIds:
     - Komoe.Attack.RitualTempo
     requiredLevel: 0
     layoutPosition: {x: 300, y: 60}
     effects:
     - rid: 8000000000000001006
-  - nodeId: Komoe.Attack.SixthCharm
-    categoryName: 공격과 연계
-    displayNameKey: 여섯 번째 부적
-    descriptionKey: 약공격 연계에 여섯 번째 술식이 열린다.
-    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+  - nodeId: Komoe.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
-    maxRank: 1
-    requiredNodeIds: []
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Attack.RitualTempo
     requiredLevel: 0
     layoutPosition: {x: 300, y: -60}
     effects:
-    - rid: 8000000000000001007
+    - rid: 8804563990568239339
+  - nodeId: Komoe.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Attack.FocusedCharm
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 60}
+    effects:
+    - rid: 8804563990568239340
+  - nodeId: Komoe.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -60}
+    effects:
+    - rid: 8804563990568239341
+  - nodeId: Komoe.Attack.Pressure
+    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Attack.Tempo
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 60}
+    effects:
+    - rid: 8804563990568239342
+  - nodeId: Komoe.Attack.Focus
+    displayNameKey: "\uC815\uBC00\uD55C \uC77C\uACA9"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.8%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Attack.Edge
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8804563990568239343
   - nodeId: Komoe.Attack.TenthCharm
-    categoryName: 공격과 연계
-    displayNameKey: 열 겹의 부적진
-    descriptionKey: 약공격 연계를 열 번째 술식까지 이어 간다.
+    displayNameKey: "\uC5F4 \uACB9\uC758 \uBD80\uC801\uC9C4"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC5F4 \uBC88\uC9F8 \uC220\uC2DD\uAE4C\uC9C0
+      \uC774\uC5B4 \uAC04\uB2E4."
     icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 3
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Komoe.Attack.FocusedCharm
-    - Komoe.Attack.SixthCharm
+    - Komoe.Attack.Pressure
+    - Komoe.Attack.Focus
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 0}
+    layoutPosition: {x: 1200, y: 0}
     effects:
     - rid: 8000000000000001008
-  - nodeId: Komoe.Special.SpiritArt
-    categoryName: 전용 기술
-    displayNameKey: 정령술
-    descriptionKey: 묘묘의 전용 기술을 사용할 수 있게 된다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
+  - nodeId: Komoe.Special.PulseArt
+    displayNameKey: "\uD30C\uB3D9\uD0C4"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB9C8\uB825\uC758 \uD30C\uB3D9\uC73C\uB85C \uC801\uC758 \uC790\uC138\uB97C
+      \uD754\uB4E0\uB2E4."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 1
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: -300}
     effects:
-    - rid: 8000000000000001009
-  - nodeId: Komoe.Special.QuickRitual
-    categoryName: 전용 기술
-    displayNameKey: 빠른 의식
-    descriptionKey: 전용 기술의 재사용 대기가 랭크마다 4% 감소한다.
-    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239344
+  - nodeId: Komoe.Special.SparkArt
+    displayNameKey: "\uBD88\uAF43\uD0C4"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC9C0\uD321\uC774 \uB05D\uC5D0\uC11C \uC791\uC740 \uB9C8\uB825\uD0C4\uC744
+      \uC3DC\uB2E4."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Komoe.Special.SpiritArt
+    - Komoe.Special.PulseArt
     requiredLevel: 0
-    layoutPosition: {x: 300, y: -300}
+    layoutPosition: {x: 300, y: -240}
     effects:
-    - rid: 8000000000000001010
-  - nodeId: Komoe.Special.FrugalOffering
-    categoryName: 전용 기술
-    displayNameKey: 검소한 공양
-    descriptionKey: 전용 기술의 소모량이 랭크마다 4% 감소한다.
-    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239345
+  - nodeId: Komoe.Special.NovaArt
+    displayNameKey: "\uBCC4\uC758 \uD3ED\uBC1C"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC751\uCD95\uD55C \uB9C8\uB825\uC744 \uD55C\uAEBC\uBC88\uC5D0
+      \uBC29\uCD9C\uD574 \uD070 \uD53C\uD574\uB97C \uC900\uB2E4."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Komoe.Special.QuickRitual
+    - Komoe.Special.PulseArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 8804563990568239346
+  - nodeId: Komoe.Special.CometArt
+    displayNameKey: "\uD61C\uC131"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB9C8\uB825\uC744 \uD55C \uC904\uAE30\uB85C \uBAA8\uC544 \uC3D8\uC544
+      \uBCF4\uB0B8\uB2E4."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Special.SparkArt
+    - Komoe.Special.NovaArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -240}
     effects:
-    - rid: 8000000000000001011
-  - nodeId: Komoe.Special.SpiritMastery
-    categoryName: 전용 기술
-    displayNameKey: 정령의 가호
-    descriptionKey: 모든 스킬 공격의 피해가 강화된다.
-    icon: {fileID: 21300000, guid: dbab8e20d58ae174ca4ba8c00c38f805, type: 3}
-    cost: 3
-    maxRank: 1
+    - rid: 8804563990568239347
+  - nodeId: Komoe.Special.QuickRitual
+    displayNameKey: "\uBE60\uB978 \uC758\uC2DD"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 4% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 10
     requiredNodeIds:
-    - Komoe.Special.QuickRitual
+    - Komoe.Special.NovaArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -360}
     effects:
-    - rid: 8000000000000001012
-  - nodeId: Komoe.Special.GreatInvocation
-    categoryName: 전용 기술
-    displayNameKey: 대강신
-    descriptionKey: 정령을 불러내는 궁극기를 해방한다.
-    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8000000000000001010
+  - nodeId: Komoe.Special.FrugalOffering
+    displayNameKey: "\uAC80\uC18C\uD55C \uACF5\uC591"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC18C\uBAA8\uB7C9\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      4% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Komoe.Special.CometArt
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8000000000000001011
+  - nodeId: Komoe.Special.SpiritMastery
+    displayNameKey: "\uC815\uB839\uC758 \uAC00\uD638"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uBAA8\uB4E0 \uC2A4\uD0AC \uACF5\uACA9\uC758 \uD53C\uD574\uAC00
+      \uAC15\uD654\uB41C\uB2E4."
+    icon: {fileID: 21300000, guid: dbab8e20d58ae174ca4ba8c00c38f805, type: 3}
     cost: 3
     maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Komoe.Special.QuickRitual
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -360}
+    effects:
+    - rid: 8000000000000001012
+  - nodeId: Komoe.Special.Mastery
+    displayNameKey: "\uBCC4\uBE5B\uC758 \uAC00\uD638"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD61C\uC131 \xB7 \uC2A4\uD0AC \uD53C\uD574 +8%"
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 6
+    legacyRankLimit: 0
     requiredNodeIds:
     - Komoe.Special.FrugalOffering
     - Komoe.Special.SpiritMastery
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: 1200, y: -300}
     effects:
-    - rid: 8000000000000001013
+    - rid: 8804563990568239348
   references:
     version: 2
     RefIds:
@@ -225,18 +451,19 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Staff.Light.05
-        unlockedLabel: 여섯 번째 술식
+        unlockedLabel: "\uC5EC\uC12F \uBC88\uC9F8 \uC220\uC2DD"
         grantedByDefault: 1
     - rid: 8000000000000001008
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Staff.Light.09
-        unlockedLabel: 열 번째 술식
+        unlockedLabel: "\uC5F4 \uBC88\uC9F8 \uC220\uC2DD"
+        grantedByDefault: 0
     - rid: 8000000000000001009
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Staff.Ability
-        unlockedLabel: 전용 기술
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
         grantedByDefault: 1
     - rid: 8000000000000001010
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -260,4 +487,88 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Staff.Ultimate
-        unlockedLabel: 궁극기
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 8804563990568239335
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239336
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239337
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239338
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239339
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239340
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239341
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239342
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239343
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.008
+    - rid: 8804563990568239344
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Staff.Pulse
+        unlockedLabel: "\uD30C\uB3D9\uD0C4"
+        grantedByDefault: 0
+    - rid: 8804563990568239345
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Staff.Spark
+        unlockedLabel: "\uBD88\uAF43\uD0C4"
+        grantedByDefault: 0
+    - rid: 8804563990568239346
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Staff.Nova
+        unlockedLabel: "\uBCC4\uC758 \uD3ED\uBC1C"
+        grantedByDefault: 0
+    - rid: 8804563990568239347
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Staff.Comet
+        unlockedLabel: "\uD61C\uC131"
+        grantedByDefault: 0
+    - rid: 8804563990568239348
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Staff.Comet
+        kind: 0
+        operation: 1
+        valuePerRank: 0.08

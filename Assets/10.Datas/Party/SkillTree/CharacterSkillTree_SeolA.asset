@@ -13,28 +13,90 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_SeolA
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 5
+  skillTreeVersion: 2
+  nodeIdMigrations: []
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
+  - nodeId: Nenmir.Attack.ThirdArrow
+    displayNameKey: "\uC138 \uBC88\uC9F8 \uD654\uC0B4"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uC138 \uBC88\uC9F8 \uC0AC\uACA9\uC774
+      \uC5F4\uB9B0\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -60}
+    effects:
+    - rid: 8000000000000000507
+  - nodeId: Nenmir.Attack.FifthArrow
+    displayNameKey: "\uB2E4\uC12F \uBC1C\uC758 \uADA4\uC801"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uB97C \uB2E4\uC12F \uBC88\uC9F8
+      \uC0AC\uACA9\uAE4C\uC9C0 \uC774\uC5B4 \uAC04\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 0}
+    effects:
+    - rid: 8000000000000000508
+  - nodeId: Nenmir.Special.PiercingShot
+    displayNameKey: "\uAD00\uD1B5 \uC0AC\uACA9"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC124\uC544\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8000000000000000509
+  - nodeId: Nenmir.Special.FallingStars
+    displayNameKey: "\uB099\uC131\uC6B0"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -300}
+    effects:
+    - rid: 8000000000000000513
   - nodeId: Nenmir.Survival.QuietBreath
-    categoryName: 생존과 회피
-    displayNameKey: 고요한 호흡
-    descriptionKey: 최대 스태미나가 랭크마다 5 증가한다.
+    displayNameKey: "\uACE0\uC694\uD55C \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      5 \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 15
+    maxRank: 4
+    legacyRankLimit: 15
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 300}
     effects:
     - rid: 8000000000000000501
   - nodeId: Nenmir.Survival.RetreatLine
-    categoryName: 생존과 회피
-    displayNameKey: 후퇴선
-    descriptionKey: 최대 체력이 랭크마다 15 증가한다.
+    displayNameKey: "\uD6C4\uD1F4\uC120"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 15
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 12
+    maxRank: 3
+    legacyRankLimit: 12
     requiredNodeIds:
     - Nenmir.Survival.QuietBreath
     requiredLevel: 0
@@ -42,149 +104,326 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000502
   - nodeId: Nenmir.Survival.WindEscape
-    categoryName: 생존과 회피
-    displayNameKey: 바람을 타는 이탈
-    descriptionKey: 회피 재사용 대기가 랭크마다 8% 감소한다.
+    displayNameKey: "\uBC14\uB78C\uC744 \uD0C0\uB294 \uC774\uD0C8"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      8% \uAC10\uC18C\uD55C\uB2E4."
     icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 5
+    maxRank: 3
+    legacyRankLimit: 5
     requiredNodeIds:
     - Nenmir.Survival.QuietBreath
     requiredLevel: 0
     layoutPosition: {x: 300, y: 240}
     effects:
     - rid: 8000000000000000503
+  - nodeId: Nenmir.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Survival.RetreatLine
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 360}
+    effects:
+    - rid: 8804563990568239376
+  - nodeId: Nenmir.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Survival.WindEscape
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239377
+  - nodeId: Nenmir.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239378
+  - nodeId: Nenmir.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239379
   - nodeId: Nenmir.Survival.ClearBlood
-    categoryName: 생존과 회피
-    displayNameKey: 맑은 피
-    descriptionKey: 해로운 상태에서 더 빠르게 회복한다.
+    displayNameKey: "\uB9D1\uC740 \uD53C"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD574\uB85C\uC6B4 \uC0C1\uD0DC\uC5D0\uC11C \uB354 \uBE60\uB974\uAC8C
+      \uD68C\uBCF5\uD55C\uB2E4."
     icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
     cost: 3
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Nenmir.Survival.RetreatLine
-    - Nenmir.Survival.WindEscape
+    - Nenmir.Survival.Recover
+    - Nenmir.Survival.Step
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 300}
+    layoutPosition: {x: 1200, y: 300}
     effects:
     - rid: 8000000000000000504
   - nodeId: Nenmir.Attack.HawkEye
-    categoryName: 공격과 연계
-    displayNameKey: 매의 눈
-    descriptionKey: 치명타 확률이 랭크마다 1.2% 증가한다.
+    displayNameKey: "\uB9E4\uC758 \uB208"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      1.2% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
-    requiredNodeIds:
-    - Nenmir.Attack.ThirdArrow
+    maxRank: 3
+    legacyRankLimit: 20
+    requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 8000000000000000505
-  - nodeId: Nenmir.Attack.TautString
-    categoryName: 공격과 연계
-    displayNameKey: 팽팽한 시위
-    descriptionKey: 공격력이 랭크마다 5% 증가한다.
+  - nodeId: Nenmir.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 15
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
     requiredNodeIds:
     - Nenmir.Attack.HawkEye
-    - Nenmir.Attack.FifthArrow
     requiredLevel: 0
     layoutPosition: {x: 300, y: 60}
     effects:
-    - rid: 8000000000000000506
-  - nodeId: Nenmir.Attack.ThirdArrow
-    categoryName: 공격과 연계
-    displayNameKey: 세 번째 화살
-    descriptionKey: 약공격 연계에 세 번째 사격이 열린다.
-    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239380
+  - nodeId: Nenmir.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
-    maxRank: 1
-    requiredNodeIds: []
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Attack.HawkEye
     requiredLevel: 0
     layoutPosition: {x: 300, y: -60}
     effects:
-    - rid: 8000000000000000507
-  - nodeId: Nenmir.Attack.FifthArrow
-    categoryName: 공격과 연계
-    displayNameKey: 다섯 발의 궤적
-    descriptionKey: 약공격 연계를 다섯 번째 사격까지 이어 간다.
+    - rid: 8804563990568239381
+  - nodeId: Nenmir.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
-    requiredNodeIds:
-    - Nenmir.Attack.ThirdArrow
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: 0}
-    effects:
-    - rid: 8000000000000000508
-  - nodeId: Nenmir.Special.PiercingShot
-    categoryName: 전용 기술
-    displayNameKey: 관통 사격
-    descriptionKey: 설아의 전용 기술을 사용할 수 있게 된다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 60}
+    effects:
+    - rid: 8804563990568239382
+  - nodeId: Nenmir.Attack.Pressure
+    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Attack.Tempo
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -60}
+    effects:
+    - rid: 8804563990568239383
+  - nodeId: Nenmir.Attack.Focus
+    displayNameKey: "\uC815\uBC00\uD55C \uC77C\uACA9"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.8%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Attack.Edge
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 60}
+    effects:
+    - rid: 8804563990568239384
+  - nodeId: Nenmir.Attack.Draw
+    displayNameKey: "\uB05D\uC744 \uAFF0\uB6AB\uB294 \uD654\uC0B4"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uB2E4\uC12F \uBC88\uC9F8 \uD654\uC0B4\uC758 \uD53C\uD574\uAC00
+      \uB2E8\uACC4\uB9C8\uB2E4 15% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Attack.Focus
+    - Nenmir.Attack.TautString
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 0}
+    effects:
+    - rid: 8804563990568239432
+  - nodeId: Nenmir.Attack.TautString
+    displayNameKey: "\uD33D\uD33D\uD55C \uC2DC\uC704"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 2
+    legacyRankLimit: 15
+    requiredNodeIds:
+    - Nenmir.Attack.Pressure
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8000000000000000506
+  - nodeId: Nenmir.Special.SnapArt
+    displayNameKey: "\uC18D\uC0AC"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC2DC\uC704\uB97C \uC9E7\uAC8C \uB2F9\uACA8 \uD654\uC0B4 \uD55C
+      \uBC1C\uC744 \uC3DC\uB2E4."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 1
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: -300}
     effects:
-    - rid: 8000000000000000509
-  - nodeId: Nenmir.Special.LongRange
-    categoryName: 전용 기술
-    displayNameKey: 장거리 조준
-    descriptionKey: 전용 기술의 피해가 랭크마다 10% 증가한다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239386
+  - nodeId: Nenmir.Special.SplitArt
+    displayNameKey: "\uD30C\uC1C4\uC2DC"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC138 \uBC1C\uC744 \uC774\uC5B4 \uC3F4 \uC801\uC758 \uC790\uC138\uB97C
+      \uBB34\uB108\uB728\uB9B0\uB2E4."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Nenmir.Special.PiercingShot
+    - Nenmir.Special.SnapArt
     requiredLevel: 0
-    layoutPosition: {x: 300, y: -300}
+    layoutPosition: {x: 300, y: -240}
     effects:
-    - rid: 8000000000000000510
-  - nodeId: Nenmir.Special.EfficientQuiver
-    categoryName: 전용 기술
-    displayNameKey: 아끼는 화살통
-    descriptionKey: 전용 기술의 소모량이 랭크마다 4% 감소한다.
-    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239387
+  - nodeId: Nenmir.Special.FalconArt
+    displayNameKey: "\uC9D1\uC911 \uC0AC\uACA9"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD55C \uBC1C\uC5D0 \uC9D1\uC911\uD574 \uD070 \uD53C\uD574\uB97C
+      \uC900\uB2E4."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Nenmir.Special.LongRange
+    - Nenmir.Special.SnapArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 8804563990568239388
+  - nodeId: Nenmir.Special.MeteorArt
+    displayNameKey: "\uC720\uC131\uC2DC"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD654\uC0B4 \uB124 \uBC1C\uB85C \uC801\uC744 \uBAB0\uC544\uCE5C\uB2E4."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Nenmir.Special.SplitArt
+    - Nenmir.Special.FalconArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -240}
     effects:
-    - rid: 8000000000000000511
-  - nodeId: Nenmir.Special.QuickNock
-    categoryName: 전용 기술
-    displayNameKey: 빠른 시위 걸기
-    descriptionKey: 전용 기술의 재사용 대기가 랭크마다 3% 감소한다.
-    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239389
+  - nodeId: Nenmir.Special.LongRange
+    displayNameKey: "\uC7A5\uAC70\uB9AC \uC870\uC900"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      10% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 6
+    legacyRankLimit: 10
     requiredNodeIds:
-    - Nenmir.Special.LongRange
+    - Nenmir.Special.FalconArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -360}
     effects:
+    - rid: 8000000000000000510
+  - nodeId: Nenmir.Special.EfficientQuiver
+    displayNameKey: "\uC544\uB07C\uB294 \uD654\uC0B4\uD1B5"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC18C\uBAA8\uB7C9\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      4% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Nenmir.Special.MeteorArt
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8000000000000000511
+  - nodeId: Nenmir.Special.QuickNock
+    displayNameKey: "\uBE60\uB978 \uC2DC\uC704 \uAC78\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 5
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Nenmir.Special.LongRange
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -360}
+    effects:
     - rid: 8000000000000000512
-  - nodeId: Nenmir.Special.FallingStars
-    categoryName: 전용 기술
-    displayNameKey: 낙성우
-    descriptionKey: 별처럼 쏟아지는 궁극기를 해방한다.
+  - nodeId: Nenmir.Special.Mastery
+    displayNameKey: "\uBC14\uB78C\uC744 \uAC00\uB974\uB294 \uAE43"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC18D\uC0AC \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9 \uB300\uAE30
+      -4%"
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
+    cost: 2
+    maxRank: 5
+    legacyRankLimit: 0
     requiredNodeIds:
     - Nenmir.Special.EfficientQuiver
     - Nenmir.Special.QuickNock
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: 1200, y: -300}
     effects:
-    - rid: 8000000000000000513
+    - rid: 8804563990568239390
   references:
     version: 2
     RefIds:
@@ -224,19 +463,19 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Bow.Light.02
-        unlockedLabel: 세 번째 사격
+        unlockedLabel: "\uC138 \uBC88\uC9F8 \uC0AC\uACA9"
         grantedByDefault: 1
     - rid: 8000000000000000508
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Bow.Light.04
-        unlockedLabel: 다섯 번째 사격
+        unlockedLabel: "\uB2E4\uC12F \uBC88\uC9F8 \uC0AC\uACA9"
         grantedByDefault: 1
     - rid: 8000000000000000509
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Bow.Ability
-        unlockedLabel: 전용 기술
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
         grantedByDefault: 1
     - rid: 8000000000000000510
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -263,4 +502,95 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Bow.Ultimate
-        unlockedLabel: 궁극기
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 8804563990568239376
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239377
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239378
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239379
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239380
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239381
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239382
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239383
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239384
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.008
+    - rid: 8804563990568239386
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Snap
+        unlockedLabel: "\uC18D\uC0AC"
+        grantedByDefault: 0
+    - rid: 8804563990568239387
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Split
+        unlockedLabel: "\uD30C\uC1C4\uC2DC"
+        grantedByDefault: 0
+    - rid: 8804563990568239388
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Falcon
+        unlockedLabel: "\uC9D1\uC911 \uC0AC\uACA9"
+        grantedByDefault: 0
+    - rid: 8804563990568239389
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Meteor
+        unlockedLabel: "\uC720\uC131\uC2DC"
+        grantedByDefault: 0
+    - rid: 8804563990568239390
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Snap
+        kind: 2
+        operation: 1
+        valuePerRank: -0.04
+    - rid: 8804563990568239432
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Light.04
+        kind: 0
+        operation: 1
+        valuePerRank: 0.15

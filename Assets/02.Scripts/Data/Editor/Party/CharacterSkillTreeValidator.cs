@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEngine;
 using UPlayGround.Ability.Core;
 using UPlayGround.Data.Ability;
+using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Party;
 
@@ -14,6 +15,7 @@ namespace UPlayGround.Data.Editor.Party
     {
         private static readonly CharacterActorType[] RequiredPlayableCharacters =
         {
+            CharacterActorType.Arin,
             CharacterActorType.Raon,
             CharacterActorType.Hwarin,
             CharacterActorType.Reine,
@@ -87,8 +89,8 @@ namespace UPlayGround.Data.Editor.Party
             }
             if (tree.skillTreeVersion < 1)
                 issues.Add($"{path}: skillTreeVersion은 1 이상이어야 합니다.");
-            if (tree.nodes.Count < 12 || tree.nodes.Count > 15)
-                issues.Add($"{path}: v1 트리는 12~15개 노드여야 합니다. 현재 {tree.nodes.Count}개입니다.");
+            if (tree.nodes.Count < 12)
+                issues.Add($"{path}: 성장 노드가 부족합니다.");
             if (tree.initiallyUnlockedLightComboCount < 0
                 || tree.initiallyUnlockedHeavyComboCount < 0)
             {
@@ -118,14 +120,23 @@ namespace UPlayGround.Data.Editor.Party
             }
             ValidateMigrations(path, tree, nodes, issues);
 
-            int rootCount = 0;
+            var roots = new HashSet<string>();
+            var branches = new HashSet<string>();
+            var unlocks = new Dictionary<string, SkillNodeDefinition>();
             var prerequisiteIds = new HashSet<string>(StringComparer.Ordinal);
             foreach (KeyValuePair<string, SkillNodeDefinition> pair in nodes)
             {
+                var node = pair.Value;
+                foreach (var effect in node.effects ?? new List<SkillNodeEffect>())
+                    if (effect is AbilityUnlockEffect unlock && !string.IsNullOrEmpty(unlock.abilityId)
+                        && !unlocks.TryAdd(unlock.abilityId, node))
+                        issues.Add($"{path}: 기술 해금 중복 {unlock.abilityId}");
+                if (!node.IsGrantedByDefault) branches.Add(node.categoryName);
                 List<string> prerequisites = pair.Value.requiredNodeIds;
                 if (prerequisites == null || prerequisites.Count == 0)
                 {
-                    rootCount++;
+                    if (!node.IsGrantedByDefault && (!roots.Add(node.categoryName) || node.cost != 1))
+                        issues.Add($"{path}/{pair.Key}: 각 분기는 1점짜리 입구가 하나 필요합니다.");
                     continue;
                 }
                 for (int i = 0; i < prerequisites.Count; i++)
@@ -141,31 +152,23 @@ namespace UPlayGround.Data.Editor.Party
                     }
                 }
             }
-            if (rootCount != 3)
-                issues.Add($"{path}: 생존·공격·특수의 루트가 각각 하나씩 필요합니다. 현재 {rootCount}개입니다.");
+            if (roots.Count != 3 || !roots.SetEquals(branches))
+                issues.Add($"{path}: 생존·공격·특수의 루트가 각각 하나씩 필요합니다. 현재 {roots.Count}개입니다.");
 
-            int capstoneCount = 0;
+            var ends = new HashSet<string>();
             foreach (KeyValuePair<string, SkillNodeDefinition> pair in nodes)
             {
-                if (prerequisiteIds.Contains(pair.Key))
+                if (pair.Value.IsGrantedByDefault || prerequisiteIds.Contains(pair.Key))
                     continue;
-                capstoneCount++;
-                bool changesPlayStyle = false;
-                List<SkillNodeEffect> effects = pair.Value.effects;
-                for (int i = 0; i < (effects?.Count ?? 0); i++)
-                    if (effects[i] is AbilityUnlockEffect
-                        || effects[i] is PassiveGrantEffect)
-                    {
-                        changesPlayStyle = true;
-                        break;
-                    }
-                if (!changesPlayStyle && !HasOnlyDefaultUnlocks(tree, pair.Value.categoryName))
-                    issues.Add(
-                        $"{path}/{pair.Key}: 말단 핵심 노드는 Ability 해금 또는 패시브를 통해 " +
-                        "플레이 방식을 바꿔야 합니다.");
+                if (!ends.Add(pair.Value.categoryName))
+                    issues.Add($"{path}/{pair.Key}: 같은 분기에 말단이 중복됩니다.");
+                if (pair.Value.effects?.Exists(effect =>
+                    effect is AbilityUnlockEffect or PassiveGrantEffect or AbilityScalarEffect) != true)
+                    issues.Add($"{path}/{pair.Key}: 말단에는 기술 해금·강화 또는 패시브가 필요합니다.");
             }
-            if (capstoneCount != 3)
-                issues.Add($"{path}: 세 분기 말단 핵심 노드가 각각 하나씩 필요합니다. 현재 {capstoneCount}개입니다.");
+            if (!ends.SetEquals(branches))
+                issues.Add($"{path}: 세 분기 말단 핵심 노드가 각각 하나씩 필요합니다.");
+            ValidateLoadout(tree, unlocks, issues);
 
             var visiting = new HashSet<string>(StringComparer.Ordinal);
             var visited = new HashSet<string>(StringComparer.Ordinal);
@@ -173,24 +176,30 @@ namespace UPlayGround.Data.Editor.Party
                 DetectCycle(path, id, nodes, visiting, visited, issues);
         }
 
-        private static bool HasOnlyDefaultUnlocks(CharacterSkillTreeSO tree, string categoryName)
+        private static void ValidateLoadout(CharacterSkillTreeSO tree,
+            Dictionary<string, SkillNodeDefinition> unlocks, List<string> issues)
         {
-            bool hasDefaultUnlock = false;
-            foreach (SkillNodeDefinition node in tree.nodes)
+            foreach (var definition in LoadAll<PlayerCharacterDefinitionSO>())
             {
-                if (node == null || node.categoryName != categoryName)
-                    continue;
-                foreach (SkillNodeEffect effect in node.effects ?? new List<SkillNodeEffect>())
+                if (definition.characterType != tree.characterType) continue;
+                var set = definition.abilitySet;
+                var ultimate = set?.GetPlayerAbility(PlayerSkillSlot.Ultimate);
+                if (ultimate == null || !unlocks.TryGetValue(ultimate.abilityId, out var entry)
+                    || !entry.IsGrantedByDefault || entry.requiredNodeIds.Count != 0)
+                    issues.Add($"{tree.name}: 실제 궁극기 슬롯과 기본 지급을 확인하세요.");
+                if (set == null) continue;
+                var pool = new HashSet<string>();
+                for (int i = 0; i < set.GetSkillPool().Count; i++)
                 {
-                    if (effect is not AbilityUnlockEffect)
-                        continue;
-                    if (!node.IsGrantedByDefault)
-                        return false;
-                    hasDefaultUnlock = true;
+                    var skill = set.GetPoolSkill(i);
+                    if (skill == null || !pool.Add(skill.abilityId) || !unlocks.ContainsKey(skill.abilityId))
+                        issues.Add($"{tree.name}: 장착 기술 {i}번의 중복 또는 해금 정보 누락.");
                 }
+                if (pool.Count <= PlayerSkillLayout.EquippedCount)
+                    issues.Add($"{tree.name}: 장착 기술 선택지가 부족합니다.");
+                return;
             }
-            // 연계 전체가 기본 지급되는 가지는 기술을 잠그지 않고 수치 성장으로 마무리한다.
-            return hasDefaultUnlock;
+            issues.Add($"{tree.name}: 플레이어 정의가 없습니다.");
         }
 
         private static void ValidateEffects(
@@ -273,6 +282,9 @@ namespace UPlayGround.Data.Editor.Party
                     issues.Add($"{path}/{oldId}: 같은 버전의 마이그레이션이 중복입니다.");
 
                 string currentId = tree.MigrateNodeId(oldId, migration.fromVersion);
+                if (!string.IsNullOrWhiteSpace(migration.remainingRanksNodeId)
+                    && !nodes.ContainsKey(migration.remainingRanksNodeId.Trim()))
+                    issues.Add($"{path}/{oldId}: 분리한 반복 강화 노드가 없습니다.");
                 if (!string.IsNullOrEmpty(currentId) && !nodes.ContainsKey(currentId))
                 {
                     issues.Add(
@@ -372,7 +384,7 @@ namespace UPlayGround.Data.Editor.Party
                     int cheapestRootCost = int.MaxValue;
                     if (tree.nodes != null)
                         for (int i = 0; i < tree.nodes.Count; i++)
-                            if (tree.nodes[i] != null)
+                            if (tree.nodes[i] != null && !tree.nodes[i].IsGrantedByDefault)
                             {
                                 totalCost += Mathf.Max(1, tree.nodes[i].cost)
                                              * Mathf.Max(1, tree.nodes[i].maxRank);
@@ -386,10 +398,10 @@ namespace UPlayGround.Data.Editor.Party
                         || totalPoints < cheapestRootCost)
                         issues.Add(
                             $"{tree.name}: 레벨 상한 포인트({totalPoints})로 취득 가능한 루트 노드가 없습니다.");
-                    if (totalCost <= totalPoints)
+                    if (totalCost > totalPoints)
                         issues.Add(
                             $"{tree.name}: 레벨 상한 포인트({totalPoints})로 전체 노드({totalCost})를 " +
-                            "취득할 수 있어 선택 성장이 성립하지 않습니다.");
+                            "취득할 수 없습니다.");
                 }
             }
         }

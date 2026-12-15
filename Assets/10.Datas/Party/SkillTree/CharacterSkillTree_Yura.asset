@@ -13,178 +13,403 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_Yura
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 8
+  skillTreeVersion: 2
+  nodeIdMigrations: []
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
+  - nodeId: Hichi.Attack.SixthFlurry
+    displayNameKey: "\uC5EC\uC12F \uBC88\uC9F8 \uB09C\uBB34"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uC5EC\uC12F \uBC88\uC9F8
+      \uB3D9\uC791\uC774 \uC5F4\uB9B0\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -60}
+    effects:
+    - rid: 8000000000000000807
+  - nodeId: Hichi.Special.AssassinsRush
+    displayNameKey: "\uC554\uC0B4\uC790\uC758 \uC9C8\uC8FC"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC720\uB77C\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8000000000000000809
+  - nodeId: Hichi.Special.ThousandCuts
+    displayNameKey: "\uCC9C\uC12C"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -300}
+    effects:
+    - rid: 8000000000000000813
   - nodeId: Hichi.Survival.PredatorBreath
-    categoryName: 생존과 회피
-    displayNameKey: 포식자의 호흡
-    descriptionKey: 최대 스태미나가 랭크마다 5 증가한다.
+    displayNameKey: "\uD3EC\uC2DD\uC790\uC758 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      5 \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
+    maxRank: 4
+    legacyRankLimit: 20
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 300}
     effects:
     - rid: 8000000000000000801
   - nodeId: Hichi.Survival.ShadowSlip
-    categoryName: 생존과 회피
-    displayNameKey: 그림자 미끄러짐
-    descriptionKey: 회피 재사용 대기가 랭크마다 8% 감소한다.
+    displayNameKey: "\uADF8\uB9BC\uC790 \uBBF8\uB044\uB7EC\uC9D0"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      8% \uAC10\uC18C\uD55C\uB2E4."
     icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 5
-    requiredNodeIds:
-    - Hichi.Survival.PredatorBreath
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: 240}
-    effects:
-    - rid: 8000000000000000802
-  - nodeId: Hichi.Survival.HuntersPulse
-    categoryName: 생존과 회피
-    displayNameKey: 사냥꾼의 맥박
-    descriptionKey: 최대 체력이 랭크마다 15 증가한다.
-    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 10
+    maxRank: 3
+    legacyRankLimit: 5
     requiredNodeIds:
     - Hichi.Survival.PredatorBreath
     requiredLevel: 0
     layoutPosition: {x: 300, y: 360}
     effects:
+    - rid: 8000000000000000802
+  - nodeId: Hichi.Survival.HuntersPulse
+    displayNameKey: "\uC0AC\uB0E5\uAFBC\uC758 \uB9E5\uBC15"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 15
+      \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 3
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Hichi.Survival.PredatorBreath
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 240}
+    effects:
     - rid: 8000000000000000803
+  - nodeId: Hichi.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Survival.ShadowSlip
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 360}
+    effects:
+    - rid: 8804563990568239418
+  - nodeId: Hichi.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Survival.HuntersPulse
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239419
+  - nodeId: Hichi.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239420
+  - nodeId: Hichi.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239421
   - nodeId: Hichi.Survival.AfterimageFocus
-    categoryName: 생존과 회피
-    displayNameKey: 잔상의 집중
-    descriptionKey: 완벽한 회피 뒤 잠시 공격력이 강화된다.
+    displayNameKey: "\uC794\uC0C1\uC758 \uC9D1\uC911"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uC644\uBCBD\uD55C \uD68C\uD53C \uB4A4 \uC7A0\uC2DC \uACF5\uACA9\uB825\uC774
+      \uAC15\uD654\uB41C\uB2E4."
     icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
     cost: 3
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Hichi.Survival.ShadowSlip
-    - Hichi.Survival.HuntersPulse
+    - Hichi.Survival.Recover
+    - Hichi.Survival.Step
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 300}
+    layoutPosition: {x: 1200, y: 300}
     effects:
     - rid: 8000000000000000804
   - nodeId: Hichi.Attack.QuickHands
-    categoryName: 공격과 연계
-    displayNameKey: 번개 같은 손
-    descriptionKey: 공격 속도가 랭크마다 3.5% 증가한다.
+    displayNameKey: "\uBC88\uAC1C \uAC19\uC740 \uC190"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 \uB7AD\uD06C\uB9C8\uB2E4 3.5%
+      \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 20
-    requiredNodeIds:
-    - Hichi.Attack.SixthFlurry
+    maxRank: 3
+    legacyRankLimit: 20
+    requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 8000000000000000805
   - nodeId: Hichi.Attack.TwinEdge
-    categoryName: 공격과 연계
-    displayNameKey: 겹쳐진 칼끝
-    descriptionKey: 치명타 확률이 랭크마다 1.2% 증가한다.
+    displayNameKey: "\uACB9\uCCD0\uC9C4 \uCE7C\uB05D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      1.2% \uC99D\uAC00\uD55C\uB2E4."
     icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 18
+    maxRank: 3
+    legacyRankLimit: 18
     requiredNodeIds:
     - Hichi.Attack.QuickHands
     requiredLevel: 0
     layoutPosition: {x: 300, y: 60}
     effects:
     - rid: 8000000000000000806
-  - nodeId: Hichi.Attack.SixthFlurry
-    categoryName: 공격과 연계
-    displayNameKey: 여섯 번째 난무
-    descriptionKey: 약공격 연계에 여섯 번째 동작이 열린다.
-    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+  - nodeId: Hichi.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
-    maxRank: 1
-    requiredNodeIds: []
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Attack.QuickHands
     requiredLevel: 0
     layoutPosition: {x: 300, y: -60}
     effects:
-    - rid: 8000000000000000807
+    - rid: 8804563990568239422
+  - nodeId: Hichi.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Attack.TwinEdge
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 60}
+    effects:
+    - rid: 8804563990568239423
+  - nodeId: Hichi.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -60}
+    effects:
+    - rid: 8804563990568239424
+  - nodeId: Hichi.Attack.Pressure
+    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Attack.Tempo
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 60}
+    effects:
+    - rid: 8804563990568239425
+  - nodeId: Hichi.Attack.Focus
+    displayNameKey: "\uC815\uBC00\uD55C \uC77C\uACA9"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.8%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Attack.Edge
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8804563990568239426
   - nodeId: Hichi.Attack.TenthFlurry
-    categoryName: 공격과 연계
-    displayNameKey: 열 겹의 칼빛
-    descriptionKey: 약공격 연계를 열 번째 동작까지 이어 간다.
+    displayNameKey: "\uC5F4 \uACB9\uC758 \uCE7C\uBE5B"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC5F4 \uBC88\uC9F8 \uB3D9\uC791\uAE4C\uC9C0
+      \uC774\uC5B4 \uAC04\uB2E4."
     icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 3
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Hichi.Attack.TwinEdge
-    - Hichi.Attack.SixthFlurry
+    - Hichi.Attack.Pressure
+    - Hichi.Attack.Focus
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 0}
+    layoutPosition: {x: 1200, y: 0}
     effects:
     - rid: 8000000000000000808
-  - nodeId: Hichi.Special.AssassinsRush
-    categoryName: 전용 기술
-    displayNameKey: 암살자의 질주
-    descriptionKey: 유라의 전용 기술을 사용할 수 있게 된다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
+  - nodeId: Hichi.Special.SwiftArt
+    displayNameKey: "\uCF8C\uAC80"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uBE48\uD2C8\uC774 \uBCF4\uC774\uB294 \uC21C\uAC04 \uB0A0\uCE74\uB86D\uAC8C
+      \uBCA4\uB2E4."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 1
     maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
     requiredLevel: 0
     layoutPosition: {x: 0, y: -300}
     effects:
-    - rid: 8000000000000000809
-  - nodeId: Hichi.Special.BloodTrail
-    categoryName: 전용 기술
-    displayNameKey: 핏빛 궤적
-    descriptionKey: 전용 기술의 피해가 랭크마다 8% 증가한다.
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239427
+  - nodeId: Hichi.Special.CrossArt
+    displayNameKey: "\uC2ED\uC790\uBCA0\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC591\uC190\uC758 \uAC80\uC73C\uB85C \uB450 \uBC88 \uBCA4\uB2E4."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Hichi.Special.AssassinsRush
+    - Hichi.Special.SwiftArt
     requiredLevel: 0
-    layoutPosition: {x: 300, y: -300}
+    layoutPosition: {x: 300, y: -240}
     effects:
-    - rid: 8000000000000000810
-  - nodeId: Hichi.Special.EfficientKill
-    categoryName: 전용 기술
-    displayNameKey: 낭비 없는 살수
-    descriptionKey: 전용 기술의 소모량이 랭크마다 4% 감소한다.
-    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239428
+  - nodeId: Hichi.Special.FangArt
+    displayNameKey: "\uC1A1\uACF3\uB2C8"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD55C\uACF3\uC744 \uAE4A\uC774 \uBCA0\uC5B4 \uC801\uC758 \uC790\uC138\uB97C
+      \uD754\uB4E0\uB2E4."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
-    - Hichi.Special.BloodTrail
+    - Hichi.Special.SwiftArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 8804563990568239429
+  - nodeId: Hichi.Special.DanceArt
+    displayNameKey: "\uC6D4\uAD11\uB09C\uBB34"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uB450 \uCE7C\uB85C \uC138 \uBC88 \uBAB0\uC544\uCCD0 \uD070
+      \uD53C\uD574\uB97C \uC900\uB2E4."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Hichi.Special.CrossArt
+    - Hichi.Special.FangArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -240}
     effects:
-    - rid: 8000000000000000811
-  - nodeId: Hichi.Special.NoPause
-    categoryName: 전용 기술
-    displayNameKey: 멈춤 없는 추격
-    descriptionKey: 전용 기술의 재사용 대기가 랭크마다 4% 감소한다.
-    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239430
+  - nodeId: Hichi.Special.BloodTrail
+    displayNameKey: "\uD54F\uBE5B \uADA4\uC801"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      8% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 10
+    maxRank: 6
+    legacyRankLimit: 10
     requiredNodeIds:
-    - Hichi.Special.BloodTrail
+    - Hichi.Special.FangArt
     requiredLevel: 0
     layoutPosition: {x: 600, y: -360}
     effects:
+    - rid: 8000000000000000810
+  - nodeId: Hichi.Special.EfficientKill
+    displayNameKey: "\uB0AD\uBE44 \uC5C6\uB294 \uC0B4\uC218"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC18C\uBAA8\uB7C9\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      4% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Hichi.Special.DanceArt
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8000000000000000811
+  - nodeId: Hichi.Special.NoPause
+    displayNameKey: "\uBA48\uCDA4 \uC5C6\uB294 \uCD94\uACA9"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 4% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 5
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Hichi.Special.BloodTrail
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -360}
+    effects:
     - rid: 8000000000000000812
-  - nodeId: Hichi.Special.ThousandCuts
-    categoryName: 전용 기술
-    displayNameKey: 천섬
-    descriptionKey: 보이지 않는 연속 참격의 궁극기를 해방한다.
+  - nodeId: Hichi.Special.Mastery
+    displayNameKey: "\uC30D\uC6D4\uC758 \uCDA4"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC6D4\uAD11\uB09C\uBB34 \xB7 \uC2A4\uD0AC \uD53C\uD574 +8%"
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
+    cost: 2
+    maxRank: 5
+    legacyRankLimit: 0
     requiredNodeIds:
     - Hichi.Special.EfficientKill
     - Hichi.Special.NoPause
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: 1200, y: -300}
     effects:
-    - rid: 8000000000000000813
+    - rid: 8804563990568239431
   references:
     version: 2
     RefIds:
@@ -224,18 +449,19 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DualBlade.Light.05
-        unlockedLabel: 여섯 번째 약공격
+        unlockedLabel: "\uC5EC\uC12F \uBC88\uC9F8 \uC57D\uACF5\uACA9"
         grantedByDefault: 1
     - rid: 8000000000000000808
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DualBlade.Light.09
-        unlockedLabel: 열 번째 약공격
+        unlockedLabel: "\uC5F4 \uBC88\uC9F8 \uC57D\uACF5\uACA9"
+        grantedByDefault: 0
     - rid: 8000000000000000809
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DualBlade.Ability
-        unlockedLabel: 전용 기술
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
         grantedByDefault: 1
     - rid: 8000000000000000810
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -262,4 +488,88 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DualBlade.Ultimate
-        unlockedLabel: 궁극기
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 8804563990568239418
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239419
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239420
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239421
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239422
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239423
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239424
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239425
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239426
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.008
+    - rid: 8804563990568239427
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DualBlade.Swift
+        unlockedLabel: "\uCF8C\uAC80"
+        grantedByDefault: 0
+    - rid: 8804563990568239428
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DualBlade.Cross
+        unlockedLabel: "\uC2ED\uC790\uBCA0\uAE30"
+        grantedByDefault: 0
+    - rid: 8804563990568239429
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DualBlade.Fang
+        unlockedLabel: "\uC1A1\uACF3\uB2C8"
+        grantedByDefault: 0
+    - rid: 8804563990568239430
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DualBlade.Dance
+        unlockedLabel: "\uC6D4\uAD11\uB09C\uBB34"
+        grantedByDefault: 0
+    - rid: 8804563990568239431
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DualBlade.Dance
+        kind: 0
+        operation: 1
+        valuePerRank: 0.08

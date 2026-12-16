@@ -1041,6 +1041,13 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 # 스태프 원거리 BT가 사용하는 전용 행동·전략 데이터와 GUID를 보존한다.
 !/Assets/10.Datas/Actor/Enemy/
 /Assets/10.Datas/Actor/Enemy/*
+# 임프의 보폭과 발 접지 구간을 담은 모션 설정과 참조 GUID만 보존한다.
+!/Assets/10.Datas/Actor/Enemy/Imp/
+/Assets/10.Datas/Actor/Enemy/Imp/*
+!/Assets/10.Datas/Actor/Enemy/Imp/Motion/
+/Assets/10.Datas/Actor/Enemy/Imp/Motion/*
+!/Assets/10.Datas/Actor/Enemy/Imp/Motion/Imp_MotionSet.asset
+!/Assets/10.Datas/Actor/Enemy/Imp/Motion/Imp_MotionSet.asset.meta
 !/Assets/10.Datas/Actor/Enemy/BehaviorData/
 /Assets/10.Datas/Actor/Enemy/BehaviorData/*
 !/Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_Skeleton_*_*.asset

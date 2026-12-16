@@ -53,6 +53,10 @@ namespace UPlayGround.Data.Party
             [Min(0)] public float damageShare;
             [Min(0)] public float dodgeChance;
             [Min(0)] public float warning;
+            [Min(0)] public float areaReactionDelay;
+            [Range(0, 1)] public float areaEvadeChance;
+            [Tooltip("켜면 구조와 복귀보다 먼저, 끄면 일반 회피 직전에 판단한다.")]
+            public bool prioritizeAreaEvade;
             [Min(0)] public float dodgeDistance;
             [Min(0)] public float blend;
             [Min(0)] public float spreadPenalty;
@@ -90,6 +94,10 @@ namespace UPlayGround.Data.Party
             [Min(0)] public float spacing;
             [Min(0)] public float runSpeed;
             [Min(0)] public float stopDistance;
+            [Min(0)] public float restartMargin;
+            [Min(0)] public float locomotionHold;
+            [Min(0)] public float motionStartSpeed;
+            [Min(0)] public float motionStopSpeed;
             [Min(0)] public float resumeDistance;
             [Min(0)] public float courseDistance;
             [Min(0)] public float followDelay;
@@ -323,6 +331,9 @@ namespace UPlayGround.Data.Party
 
         [Tooltip("몬스터 보상 경험치 중 벤치 캐릭터가 획득하는 비율입니다. 따라잡기 규칙과 중복 적용하지 않습니다.")]
         [Range(0f, 1f)] public float reserveMemberExpRate = 0.5f;
+
+        [Tooltip("0이면 새로 합류한 캐릭터가 성장 데이터의 시작 레벨로 들어온다. 양수면 합류 시 로스터 최고 레벨에서 이 값을 뺀 레벨로 들어온다(시작 레벨보다 낮추지 않음). 이미 레벨이 있는 캐릭터와 저장 복원에는 적용하지 않는다.")]
+        [Min(0)] public int joinLevelBelowTop = 0;
 
         [Header("Elemental Imbue Ability")]
         [Tooltip("플레이어 캐릭터의 전투 속성별 공통 속성 부여 어빌리티.")]

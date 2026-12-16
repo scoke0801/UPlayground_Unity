@@ -44,6 +44,9 @@ namespace UPlayGround.State
         private bool _hasTargetContact;
         private float _nextContactCheckTime;
         private bool _hasFormationTarget;
+        private bool _arrived;
+        private float _outsideTime;
+        private CombatTurn _turn;
         private Vector3 _formationTarget;
         private float _formationArrivalTolerance;
         private float _preferredMeleeApproachDistance;
@@ -89,8 +92,11 @@ namespace UPlayGround.State
             _hasTargetContact = false;
             _nextContactCheckTime = 0f;
             _hasFormationTarget = false;
+            _turn = default;
+            _outsideTime = 0f;
             RefreshPreferredApproachDistance();
             CacheContactColliders();
+            _arrived = IsWithinStopDistance();
             UpdateChaseAnimation(0.25f);
         }
 
@@ -155,11 +161,12 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
-            if (_detection.HasTarget)
+            if (_detection.HasTarget && (_turn.Active || _lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle))
             {
-                // 타겟을 향해 회전
                 Vector3 directionToTarget = (_detection.CurrentTarget.position - motor.TransientPosition).normalized;
                 directionToTarget.y = 0; // 수평 방향만
+                if (!_turn.Active && !_arrived && !_hasTargetContact)
+                    directionToTarget = EnemyLocomotionHelper.Facing(gameActor.Animator, motor.Velocity, directionToTarget);
                 
                 if (directionToTarget.sqrMagnitude > 0.01f)
                 {
@@ -217,7 +224,20 @@ namespace UPlayGround.State
             float arrivalDistance = _hasFormationTarget
                 ? Mathf.Max(0.05f, _formationArrivalTolerance)
                 : stopDistance;
+            // 이동과 모션이 같은 도착 판정을 쓴다. 슬롯이 한 프레임 흔들려도 곧바로 뛰지 않는다.
             if (moveDistance <= arrivalDistance)
+            {
+                _arrived = true;
+                _outsideTime = 0f;
+            }
+            else if (_arrived)
+            {
+                _outsideTime += deltaTime;
+                if (_outsideTime >= TARGET_CONTACT_BREAK_TIME ||
+                    moveDistance - arrivalDistance > _chaseSpeed * TARGET_CONTACT_BREAK_TIME)
+                    _arrived = false;
+            }
+            if (_arrived)
             {
                 currentVelocity = Vector3.Lerp(
                     currentVelocity,
@@ -379,8 +399,14 @@ namespace UPlayGround.State
 
         private void UpdateChaseAnimation(float crossfade = 0.15f)
         {
-            if (_hasTargetContact || IsWithinStopDistance())
+            if (_hasTargetContact || _arrived)
             {
+                if (_detection.HasTarget && _turn.Update(gameActor.Animator, gameActor.transform,
+                        _detection.CurrentTarget.position - motor.TransientPosition, crossfade))
+                {
+                    _lastLocoKey = default;
+                    return;
+                }
                 if (_lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
                 {
                     var combatIdle = _context?.BehaviorData?.combatIdleMotion;
@@ -393,8 +419,9 @@ namespace UPlayGround.State
                 return;
             }
 
+            _turn = default;
             EnemyLocomotionHelper.UpdateAnim(gameActor, motor, ref _lastLocoKey,
-                EnemyLocomotionHelper.LocoStyle.Run, crossfade);
+                EnemyLocomotionHelper.LocoStyle.Run, controller.MaxRunMoveSpeed, crossfade);
 
             if (_lastLocoKey == default)
             {

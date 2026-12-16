@@ -52,6 +52,29 @@ namespace UPlayGround.Combat
                 context.FloaterStyle);
         }
 
+        /// <summary>판정이 확정된 동료 교전의 접촉 효과만 재생한다.</summary>
+        internal static void ShowCompanionContact(in CombatResult result)
+        {
+            var hit = result.Hit;
+            string key = ResolveContactFx(result.DefenseOutcome, result.DamageApplied, hit.HitParticleName);
+            if (key == null) return;
+            var point = hit.HitPoint == Vector3.zero ? hit.Victim.transform.position : hit.HitPoint;
+            ShowHitFx(key, point, hit.AttackDirection);
+        }
+
+        /// <summary>방어 성공은 피해량과 무관하게 방어 전용 효과를 사용한다.</summary>
+        public static string ResolveContactFx(DefenseOutcome outcome, bool appliesDamage, string particle)
+        {
+            return outcome switch
+            {
+                DefenseOutcome.Block => FXKeyType.playerGuardFX.ToKey(),
+                DefenseOutcome.PerfectGuard or DefenseOutcome.AttackClash => FXKeyType.ParryFX.ToKey(),
+                DefenseOutcome.Invincible or DefenseOutcome.PerfectDodge => null,
+                _ when !appliesDamage => null,
+                _ => string.IsNullOrWhiteSpace(particle) ? FXKeyType.DefaultCombatHit.ToKey() : particle
+            };
+        }
+
         public static void ShowHitFx(in CombatFeedbackContext context)
         {
             ShowHitFx(context.HitFxKey, context.HitPoint, context.AttackDirection);

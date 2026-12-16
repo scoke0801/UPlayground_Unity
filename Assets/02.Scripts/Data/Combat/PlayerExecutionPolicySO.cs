@@ -10,6 +10,8 @@ namespace UPlayGround.Data.Combat
     [CreateAssetMenu(menuName = "UPlayGround/전투/처형과 타격 반응")]
     public sealed class PlayerExecutionPolicySO : ScriptableObject
     {
+        [Tooltip("플레이어·동료·교대 잔상의 부착형 공격 판정 여유 거리(m)")]
+        [Min(0)] public float weaponHitPadding;
         [Min(0)] public float searchRange;
         [Range(0, 180)] public float searchAngle;
         [Range(0, 1)] public float normalHealthRate;

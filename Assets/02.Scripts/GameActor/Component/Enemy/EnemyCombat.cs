@@ -336,6 +336,20 @@ namespace UPlayGround.Components
         private float _lastTelegraphStartTime = -999f;
         private float _lastTelegraphDuration;
         public bool HasTelegraphedCurrentAttack => _lastTelegraphStartTime >= 0f;
+        internal bool UsesCircularWarning => _currentSkill != null && _currentSkill.useTelegraph
+            && _currentSkill.telegraphShape == TelegraphShape.Circle;
+
+        // 일반 교대 회피의 다음 모션 이벤트 탐색은 예고 전에도 성공할 수 있다.
+        internal bool TryReadAreaWarning(Vector3 origin, float padding, out EnemyAttackThreat threat,
+            out float started)
+        {
+            started = _lastTelegraphStartTime;
+            threat = default;
+            return UsesCircularWarning && started >= 0f && !IsPossibleCollide
+                && _telegraphHitPositions.ContainsKey(_lastTelegraphHitPhaseIndex)
+                && TryGetSwapEvadeThreat(origin, _lastTelegraphDuration, 0f, padding, out threat)
+                && threat.TimeToHit > 0f;
+        }
         private int _lastTelegraphHitPhaseIndex;
         private float _lastCollisionStartTime = -999f;
 

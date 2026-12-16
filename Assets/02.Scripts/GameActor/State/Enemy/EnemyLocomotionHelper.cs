@@ -124,16 +124,35 @@ namespace UPlayGround.State
             return default;
         }
 
-        /// <summary>
-        /// UpdateState에서 매 프레임 호출 — 키가 바뀔 때만 PlayMotion을 실행한다.
-        /// lastKey를 ref로 추적하므로 호출 측에서 별도 필드를 유지할 필요 없음.
-        /// fallbackMotionSet이 없는 액터는 자동으로 Walk/Run만 사용.
-        /// </summary>
+        /// <summary>전진 보행만 있는 리그는 이동 중 발이 미는 방향과 몸의 정면을 맞춘다.</summary>
+        public static Vector3 Facing(ActorAnimator animator, Vector3 velocity, Vector3 target)
+        {
+            velocity.y = 0f;
+            return animator.MotionSet != null && animator.MotionSet.faceTravel && velocity.sqrMagnitude >= MIN_SPEED_SQ
+                ? velocity.normalized : target;
+        }
+
+        /// <summary>방향 모션이 일부만 있는 액터도 보유한 방향을 우선 사용한다.</summary>
+        public static UPlayGround.Gameplay.Tag.GameplayTag ResolveDirection(
+            ActorAnimator animator, Vector3 velocity, Transform facing, LocoStyle style,
+            UPlayGround.Gameplay.Tag.GameplayTag current)
+        {
+            if (animator.MotionSet != null && animator.MotionSet.faceTravel)
+                return BasicKey(style);
+            var key = GetDirectionalKey(velocity, facing, style);
+            if (key == current || animator.HasMotion(key, true)) return key;
+            if (style == LocoStyle.WalkSlow)
+                return ResolveDirection(animator, velocity, facing, LocoStyle.Walk, current);
+            return BasicKey(style);
+        }
+
+        /// <summary>이동 방향이 바뀔 때만 재생하고 같은 모션 안에서도 걸음 주기를 맞춘다.</summary>
         public static void UpdateAnim(
             GameActor actor,
             KinematicCharacterController.KinematicCharacterMotor motor,
             ref UPlayGround.Gameplay.Tag.GameplayTag lastKey,
             LocoStyle style,
+            float referenceSpeed,
             float crossfade = 0.15f)
         {
             Vector3 vel = motor.Velocity;
@@ -141,14 +160,13 @@ namespace UPlayGround.State
 
             if (vel.sqrMagnitude < MIN_SPEED_SQ) return; // 감속 중 유지
 
-            UPlayGround.Gameplay.Tag.GameplayTag key = actor.Animator.HasFallbackMotionSet
-                ? GetDirectionalKey(vel, actor.transform, style)
-                : BasicKey(style);
-
-            if (key == lastKey) return;
-
-            actor.Animator.PlayMotion(key, crossfade);
-            lastKey = key;
+            var key = ResolveDirection(actor.Animator, vel, actor.transform, style, lastKey);
+            if (key != lastKey)
+            {
+                actor.Animator.PlayMotion(key, crossfade);
+                lastKey = key;
+            }
+            actor.Animator.MatchStride(key, vel.magnitude, referenceSpeed);
         }
     }
 }

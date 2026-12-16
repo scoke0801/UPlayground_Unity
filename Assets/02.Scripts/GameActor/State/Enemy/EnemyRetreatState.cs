@@ -48,8 +48,10 @@ namespace UPlayGround.State
 
             _retreatTimer = 0f;
             _retreatSpeed = controller.MaxRunMoveSpeed * RETREAT_SPEED_RATIO;
-            _lastLocoKey  = UPlayGround.Data.Actor.Animation.MotionTags.Walk_B;
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Walk_B, 0.2f);
+            _lastLocoKey = gameActor.Animator.MotionSet != null && gameActor.Animator.MotionSet.faceTravel
+                ? UPlayGround.Data.Actor.Animation.MotionTags.Run
+                : UPlayGround.Data.Actor.Animation.MotionTags.Walk_B;
+            gameActor.Animator.PlayMotion(_lastLocoKey, 0.2f);
         }
 
         public override void OnExit(GameActorState toState)
@@ -80,8 +82,10 @@ namespace UPlayGround.State
                 return;
             }
 
+            bool run = gameActor.Animator.MotionSet != null && gameActor.Animator.MotionSet.faceTravel;
             EnemyLocomotionHelper.UpdateAnim(gameActor, motor, ref _lastLocoKey,
-                EnemyLocomotionHelper.LocoStyle.Walk);
+                run ? EnemyLocomotionHelper.LocoStyle.Run : EnemyLocomotionHelper.LocoStyle.Walk,
+                run ? controller.MaxRunMoveSpeed : controller.MaxWalkMoveSpeed);
 
             if (reachedDistance || timedOut)
             {
@@ -116,6 +120,7 @@ namespace UPlayGround.State
             {
                 Vector3 dirToTarget = (_detection.CurrentTarget.position - motor.TransientPosition).normalized;
                 dirToTarget.y = 0;
+                dirToTarget = EnemyLocomotionHelper.Facing(gameActor.Animator, motor.Velocity, dirToTarget);
 
                 if (dirToTarget.sqrMagnitude > 0.01f)
                 {

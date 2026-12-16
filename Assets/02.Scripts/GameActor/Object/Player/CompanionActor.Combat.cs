@@ -14,6 +14,7 @@ using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Party;
 using UPlayGround.Gameplay.Ability;
 using UPlayGround.Manager;
+using UPlayGround.State;
 
 namespace UPlayGround
 {
@@ -44,6 +45,7 @@ namespace UPlayGround
         private MonsterActor _target;
         private MonsterActor _guardTarget;
         private ResidualPlayerCombat _combat;
+        private CompanionMotionWarp _attackWarp;
         private PlayerCombatAbilityDataView _view;
         private AbilityExecutionHandle _handle;
         private bool _attacking, _hasOrder, _drawn;
@@ -256,12 +258,15 @@ namespace UPlayGround
         {
             _enemyMask = LayerMask.GetMask("Enemy");
             _combat = gameObject.AddComponent<ResidualPlayerCombat>();
+            _attackWarp = gameObject.AddComponent<CompanionMotionWarp>();
+            _attackWarp.Initialize();
             foreach (var executor in view.GetComponentsInChildren<MotionEventExecutor>(true))
             {
                 executor.SetTargetObject(gameObject);
                 // 전역 시간·카메라·효과와 플레이어 입력용 이벤트는 동료가 실행하지 않는다.
                 executor.EventFilter = static evt => evt is Data.Event.BeginCollisionEvent
-                    or Data.Event.DisableCollisionEvent or Data.Event.WeaponGripOffsetEvent;
+                    or Data.Event.DisableCollisionEvent or Data.Event.WeaponGripOffsetEvent
+                    or Data.Event.MotionEvent_MotionWarp;
             }
             if (_settings.behaviorTree is BehaviorTreeAsset asset)
                 gameObject.AddComponent<BehaviorTreeRunner>().SetTreeAsset(asset);
@@ -275,12 +280,15 @@ namespace UPlayGround
 
         internal bool Decide(CompanionAction action)
         {
+            if (_evadingUntil > 0f)
+                CompanionFootwork.FinishDodge(Time.time, transform.position, ref _evadingUntil, ref _order);
             // 처형·궁극기는 플레이어의 것이다. BT가 따로 돌아도 새 공격·이동을 시작하지 않는다.
             if (IsHoldingForLeader) return action == CompanionAction.Hold;
             switch (action)
             {
                 case CompanionAction.Hold:
-                    return !IsAlive() || Time.time < _riseUntil || _attacking || Time.time < _evadingUntil;
+                    return !IsAlive() || Time.time < _riseUntil || _attacking || Time.time < _evadingUntil
+                        || (_settings.prioritizeAreaEvade && TryEvadeArea());
                 case CompanionAction.Rescue:
                     return Rescue();
                 case CompanionAction.Return:
@@ -291,14 +299,17 @@ namespace UPlayGround
                         < _settings.radius * _settings.radius) return false;
                     return FollowLeader();
                 case CompanionAction.Dodge:
+                    if (!_settings.prioritizeAreaEvade && TryEvadeArea()) return true;
                     _chaseOffset = null;
                     _target = SelectEnemy();
                     if (_target != null) _guardTarget = _target;
-                    if (_target == null || _target.Combat == null || Time.time < _nextDodge ||
+                    if (_target == null || _target.Combat == null || _target.Combat.UsesCircularWarning ||
+                        Time.time < _nextDodge ||
                         !_target.Combat.TryGetSwapEvadeThreat(transform.position, _settings.warning, 0,
                             _settings.stopDistance, out _)) return false;
                     _nextDodge = Time.time + _settings.rest;
                     if (Random.value >= _settings.dodgeChance) return false;
+                    _passageSide = 0;
                     _footwork = default;
                     _breakTarget = null;
                     _order = transform.position + (transform.position - _target.transform.position).normalized
@@ -316,6 +327,63 @@ namespace UPlayGround
                 default:
                     return false;
             }
+        }
+
+        private EnemyCombat _areaSource;
+        private float _areaStarted;
+        private bool _escapingArea;
+
+        private bool TryEvadeArea()
+        {
+            _escapingArea = false;
+            var origin = transform.position;
+            if (!Services.TryGet<IActorQueryService>(out var query) ||
+                query.AllActors is not IReadOnlyList<IWorldActor> actors) return false;
+            EnemyAttackThreat nearest = default;
+            float started = 0;
+            for (int i = 0; i < actors.Count; i++)
+            {
+                if (actors[i] is not MonsterActor enemy || enemy == null || !enemy.isActiveAndEnabled ||
+                    enemy.Combat == null || !enemy.Combat.TryReadAreaWarning(origin, _settings.bodyRadius,
+                        out var threat, out float start) || !CombatRelationUtility.CanTarget(this, enemy) ||
+                    !CompanionSteering.CanReactToArea(Time.time - start, threat.TimeToHit, _settings) ||
+                    (nearest.Source != null && threat.TimeToHit >= nearest.TimeToHit)) continue;
+                nearest = threat;
+                started = start;
+            }
+            if (nearest.Source == null || (_areaSource == nearest.Combat && _areaStarted == started)) return false;
+            _areaSource = nearest.Combat;
+            _areaStarted = started;
+            if (Random.value >= _settings.areaEvadeChance) return false;
+
+            Vector3 radial = Vector3.ProjectOnPlane(origin - nearest.Position, Vector3.up);
+            Vector3 outward = radial.sqrMagnitude > 0f ? radial.normalized : -transform.forward;
+            float distance = nearest.Radius + _settings.stopDistance + _settings.restartMargin;
+            Vector3 center = origin - radial;
+            float available = nearest.TimeToHit * _settings.runSpeed;
+            bool shortDodge = distance - radial.magnitude - _settings.stopDistance > available;
+            for (int i = shortDodge ? 5 : 0; i < 10; i++)
+            {
+                // 탈출 경로가 막히거나 시간이 짧으면 기존 후방 회피 거리 안에서 최대한 벗어난다.
+                int side = i % 5;
+                float turn = ((side + 1) / 2) * (side % 2 == 0 ? -1 : 1) * _settings.approachAngle;
+                Vector3 direction = Quaternion.AngleAxis(turn, Vector3.up) * outward;
+                Vector3 goal = i < 5 ? center + direction * distance
+                    : origin + direction * (Mathf.Min(available, _settings.dodgeDistance) + _settings.stopDistance);
+                if (Vector3.Dot(goal - origin, outward) <= 0f) continue;
+                if (!TryGround(goal, out var landing) || !CompanionTrail.ClearPath(origin, landing, _settings)
+                    || !HasRoom(origin, landing - origin, _settings.shoulderRoom)) continue;
+                ResetAttackChain();
+                RescueTarget = null;
+                _returning = false;
+                _breakTarget = null;
+                _order = landing;
+                _hasOrder = true;
+                _escapingArea = i < 5;
+                _evadingUntil = Time.time + nearest.TimeToHit;
+                return true;
+            }
+            return false;
         }
 
         private bool FollowLeader()
@@ -365,7 +433,9 @@ namespace UPlayGround
                 int engaged = 0;
                 foreach (var member in _party.Values)
                     if (member != this && member._target == enemy) engaged++;
-                if (engaged >= 2) score -= _settings.spreadPenalty;
+                // 이미 붙은 동료는 표적을 지키고 뒤늦게 접근하는 동료가 다른 적을 고른다.
+                if (engaged >= 2 && (enemy != _target || distanceSq > _settings.reach * _settings.reach))
+                    score -= _settings.spreadPenalty;
                 if (score <= highest) continue;
                 highest = score;
                 best = enemy;
@@ -391,6 +461,16 @@ namespace UPlayGround
         private void AdjustAttackPosition(int index, float delta)
         {
             Vector3 origin = transform.position;
+            // 구간 밖의 루트 이동을 다음 워프에 합산하지 않는다.
+            Animator.ConsumePendingRootMotion(out var root, out _);
+            if (_attackWarp.TryStep(root, delta, out var step))
+            {
+                if (_steering.TryStep(origin, step, step.magnitude, index, false, _settings, out var landing)
+                    && HasRoom(origin, landing - origin, _settings.shoulderRoom))
+                    transform.position = landing;
+                _attackWarp.CompleteStep();
+                return;
+            }
             var player = _leader.transform;
             Vector3 shift = CompanionSteering.GiveWay(origin, player.position, player.forward,
                 _settings.meleeSpacing);
@@ -423,6 +503,7 @@ namespace UPlayGround
 
         private void ResetAttackChain()
         {
+            _passageSide = 0;
             _chaseOffset = null;
             _comboTarget = null;
             _footwork = default;
@@ -450,13 +531,17 @@ namespace UPlayGround
             Vector3 direction = Vector3.ProjectOnPlane(_target.transform.position - transform.position, Vector3.up);
             _hasOrder = true;
             // 회복 중에는 빗나간 공격의 짧아진 재진입 거리나 측면 자리로 곧장 달리지 않는다.
-            if (_footwork.Hold(direction.sqrMagnitude, !answeringBreak && Time.time < _nextAttack, _settings))
+            _chaseOffset = null;
+            bool recovering = !answeringBreak && Time.time < _nextAttack;
+            if (_footwork.Hold(direction.sqrMagnitude, recovering, _settings))
             {
                 _order = transform.position;
                 return;
             }
+            float reach = _rhythm.ApproachRange(_settings.reach, _settings.stopDistance);
+            bool closing = _footwork.Approach(direction.magnitude, reach, Time.time, _settings);
             if (!answeringBreak && _footwork.ContinueFlank(transform.position, _target.transform.position,
-                    _settings.reach, _settings.stopDistance, out var flank) && IsCrowded(transform.position) && !IsCrowded(flank)
+                    reach, _settings.stopDistance, out var flank) && !IsCrowded(flank)
                 && CompanionTrail.ClearPath(transform.position, flank, _settings))
             {
                 _order = flank;
@@ -474,11 +559,10 @@ namespace UPlayGround
             var towardLeader = Vector3.ProjectOnPlane(_leader.transform.position - _target.transform.position, Vector3.up);
             if (count == 1 || towardLeader.sqrMagnitude < 0.001f) towardLeader = -direction;
             float angle = (rank - (count - 1) * 0.5f) * _settings.approachAngle;
-            float reach = _rhythm.ApproachRange(_settings.reach, _settings.stopDistance);
             _order = _target.transform.position + Quaternion.AngleAxis(angle, Vector3.up) *
                 towardLeader.normalized * Mathf.Max(0, reach - _settings.stopDistance);
             // 도착 허용 반경 끝에서 멈춰도 타격 거리 안에 들게 한다.
-            if (direction.sqrMagnitude > reach * reach)
+            if (closing)
             {
                 if (Vector3.ProjectOnPlane(_order - transform.position, Vector3.up).sqrMagnitude
                     <= _settings.stopDistance * _settings.stopDistance)
@@ -486,7 +570,12 @@ namespace UPlayGround
                 _chaseOffset = Vector3.MoveTowards(_order - _target.transform.position, Vector3.zero, _settings.bodyRadius);
                 return;
             }
-            if (!_footwork.FlankChosen && IsCrowded(transform.position))
+            if (direction.sqrMagnitude > reach * reach)
+            {
+                _order = transform.position;
+                return;
+            }
+            if (!_footwork.FlankChosen && !answeringBreak && IsCrowded(transform.position))
             {
                 // 목표 슬롯까지 막혔으면 적을 가로지르지 않고 가까운 빈 측면부터 찾는다.
                 var radial = direction.sqrMagnitude > 0.001f ? -direction.normalized : transform.forward;
@@ -494,7 +583,7 @@ namespace UPlayGround
                 {
                     float turn = ((i + 1) / 2) * (i % 2 == 0 ? -1 : 1) * _settings.approachAngle;
                     var slot = _target.transform.position + Quaternion.AngleAxis(turn, Vector3.up) *
-                        radial * (_settings.reach - _settings.stopDistance);
+                        radial * (reach - _settings.stopDistance);
                     if (IsCrowded(slot) || !CompanionTrail.ClearPath(transform.position, slot, _settings)) continue;
                     if (Vector3.ProjectOnPlane(slot - transform.position, Vector3.up).sqrMagnitude
                         <= _settings.stopDistance * _settings.stopDistance) continue;
@@ -506,7 +595,7 @@ namespace UPlayGround
             }
             _order = transform.position;
             if (Time.time < _nextAttack) return;
-            if (!CompanionSteering.CanFaceThisFrame(transform.forward, direction, Time.deltaTime * _settings.turnSpeed))
+            if (!CompanionSteering.CanFaceThisFrame(transform.forward, direction, CombatTurn.ForwardCone))
                 return;
             // 마지막 각도 보정도 AdjustAttackPosition에서만 한다. 판단과 이동의 회전량을 더하지 않는다.
             _view ??= PlayerCombatAbilityDataView.Build(Abilities.AbilitySet, Abilities);
@@ -586,6 +675,8 @@ namespace UPlayGround
             _activeKind = kind;
             _windupTravel = _settings.stopDistance;
             _combat.PrepareCompanionAttack(info, data);
+            Animator.FlushRootMotion();
+            _attackWarp.BeginAttack(_target.transform, Animator);
             _footwork = default;
             _attacking = true;
             if (Animator.PlayMotion(motion, info.motionKey, _settings.blend) == null)
@@ -603,6 +694,7 @@ namespace UPlayGround
         {
             if (!_attacking) return;
             Animator.OnMotionSetCompleted -= CompleteAttack;
+            _attackWarp.EndAttack();
             if (completed) _rhythm.Complete(_activeKind, _combat.CompanionHit);
             else ResetAttackChain();
             _combat.PrepareCompanionAttack(null, null);

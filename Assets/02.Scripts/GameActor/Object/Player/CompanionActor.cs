@@ -30,6 +30,9 @@ namespace UPlayGround
         private readonly System.Collections.Generic.List<Behaviour> _cloth = new();
         private float _blocked;
         private CompanionSteering _steering;
+        private CompanionLocomotion _locomotion;
+        private CombatTurn _turn;
+        private int _passageSide;
         private Camera _camera;
         private bool _distant;
 
@@ -126,6 +129,8 @@ namespace UPlayGround
                 _hasOrder = false;
             }
             if (delta <= 0f) return;
+            if (_evadingUntil > 0f)
+                CompanionFootwork.FinishDodge(Time.time, transform.position, ref _evadingUntil, ref _order);
 
             Transform leader = _leader.transform;
             float distanceSq = (transform.position - leader.position).sqrMagnitude;
@@ -209,6 +214,9 @@ namespace UPlayGround
 
         private void ResetFollow()
         {
+            _locomotion = default;
+            _turn = default;
+            _passageSide = 0;
             _steering = default;
             _blocked = 0;
             _hasRestAnchor = _presented = false;
@@ -236,12 +244,24 @@ namespace UPlayGround
             Vector3 path = step;
             // 짧은 회피 때도 동료와 리더를 가로지르지 않는다. 벽 우회는 교전 접근에만 쓴다.
             bool avoidParty = joining || approaching || (_hasOrder && Time.time < _evadingUntil);
-            if (avoidParty)
+            if (avoidParty && _hasOrder)
             {
                 float gap = joining ? _settings.meleeSpacing : _settings.shoulderRoom;
+                var passage = new CompanionPassage(step);
+                passage.Include(origin, _leader.transform.position, _settings.meleeSpacing);
                 foreach (var ally in _party.Values)
                     if (ally != this && ally.isActiveAndEnabled && ally.IsAlive())
-                        path = CompanionSteering.Avoid(origin, path, ally.transform.position, gap);
+                        passage.Include(origin, ally.transform.position, gap);
+                if (_blocked >= _settings.blend) _passageSide = 0;
+                path = passage.Resolve(ref _passageSide);
+                if (path == Vector3.zero) return false;
+            }
+            else if (avoidParty)
+            {
+                _passageSide = 0;
+                foreach (var ally in _party.Values)
+                    if (ally != this && ally.isActiveAndEnabled && ally.IsAlive())
+                        path = CompanionSteering.Avoid(origin, path, ally.transform.position, _settings.meleeSpacing);
                 path = CompanionSteering.Avoid(origin, path, _leader.transform.position, _settings.meleeSpacing);
             }
             // 전투 접근과 구조는 막힌 지점을 우회하되 짧은 회피와 마지막 보폭은 방향을 바꾸지 않는다.
@@ -256,13 +276,20 @@ namespace UPlayGround
                 !CompanionSteering.ClosesGap(origin, landing, _destination)) return false;
             var heading = Vector3.ProjectOnPlane(landing - origin, Vector3.up);
             var threat = _returning ? _guardTarget : _target;
+            // 마지막 보폭에서 먼저 공격 방향을 잡아 도착 뒤 몸을 따로 돌리지 않는다.
+            if (approaching && _evadingUntil <= 0f && !_escapingArea)
+            {
+                var toward = Vector3.ProjectOnPlane(_target.transform.position - landing, Vector3.up);
+                if (toward.sqrMagnitude > 0.001f && toward.sqrMagnitude <= _settings.brakeDistance * _settings.brakeDistance)
+                    heading = toward;
+            }
             // 회피는 시작 때 정한 방향을 유지한다. 적이 옆을 스쳐도 도중에 달리기로 바꾸지 않는다.
-            if (_canDodgeBack && _hasOrder && Time.time < _evadingUntil)
+            if (_canDodgeBack && !_escapingArea && _hasOrder && Time.time < _evadingUntil)
             {
                 heading = -heading;
                 motion = MotionTags.Dodge_B;
             }
-            else if (_canBackpedal && _hasOrder && threat != null && (_returning || Time.time < _evadingUntil)
+            else if (_canBackpedal && !_escapingArea && _hasOrder && threat != null && (_returning || Time.time < _evadingUntil)
                 && CompanionSteering.ShouldBackpedal(heading, threat.transform.position - origin, _settings))
             {
                 heading = -heading;
@@ -279,8 +306,11 @@ namespace UPlayGround
             Vector3 origin = transform.position;
             Vector3 direction = Vector3.ProjectOnPlane(_destination - origin, Vector3.up);
             float distance = direction.magnitude;
+            bool closing = _hasOrder && !_returning && _target != null && RescueTarget == null
+                && Time.time >= _evadingUntil;
             var motion = MotionTags.Run;
-            bool moving = distance > _settings.stopDistance && (_hasOrder || _travel != Travel.Waiting);
+            bool moving = _locomotion.CanStep(distance, delta, Time.time < _evadingUntil, _settings)
+                && (_hasOrder || _travel != Travel.Waiting);
             if (!_hasOrder && !moving && _travel != Travel.Waiting) PauseHere(_leader.transform.position);
             _speed = moving && !_hasOrder
                 ? Mathf.MoveTowards(_speed, TravelSpeed(distance, trail), _settings.acceleration * delta)
@@ -289,6 +319,12 @@ namespace UPlayGround
             {
                 float remaining = distance - _settings.stopDistance;
                 float travel = _hasOrder ? delta * _settings.runSpeed : Mathf.Min(delta * _speed, remaining);
+                if (closing)
+                {
+                    float speed = Mathf.Lerp(_settings.walkSpeed, _settings.runSpeed,
+                        Mathf.InverseLerp(_settings.stopDistance, _settings.brakeDistance, distance));
+                    travel = Mathf.Min(speed * delta, remaining);
+                }
                 Vector3 step = Vector3.ClampMagnitude(direction, travel);
                 bool finishing = !_hasOrder && _travel != Travel.Joining;
                 if (finishing && !HasRoom(origin, step, _settings.meleeSpacing))
@@ -323,22 +359,41 @@ namespace UPlayGround
                 && facing != null && facing.IsCombatAvailable)
             {
                 var toward = Vector3.ProjectOnPlane(facing.transform.position - origin, Vector3.up);
-                if (toward.sqrMagnitude > 0.001f)
+                if (_turn.Update(Animator, transform, toward, _settings.blend))
+                {
                     transform.rotation = Quaternion.RotateTowards(transform.rotation,
-                        Quaternion.LookRotation(toward), delta * _settings.turnSpeed);
+                        Quaternion.LookRotation(toward), delta * Mathf.Min(_settings.turnSpeed, _turn.DegreesPerSecond));
+                    _presented = false;
+                    _locomotion = default;
+                    return;
+                }
             }
+            _turn = default;
             if (moving || direction.sqrMagnitude <= _settings.stopDistance * _settings.stopDistance) _blocked = 0;
-            bool walk = moving && !_hasOrder && _canWalk &&
-                _speed < Mathf.Lerp(_settings.walkSpeed, _settings.runSpeed, _walking ? 0.6f : 0.3f);
+            var velocity = Vector3.ProjectOnPlane(transform.position - origin, Vector3.up) / delta;
+            float actualSpeed = velocity.magnitude;
+            moving = _locomotion.UpdateMotion(actualSpeed, delta, _settings, closing);
+            if (moving && actualSpeed <= _settings.motionStopSpeed)
+            {
+                if (_moveMotion != MotionTags.Dodge_B) return;
+                moving = false;
+            }
+            bool walk = moving && (!_hasOrder || closing) && _canWalk &&
+                actualSpeed < Mathf.Lerp(_settings.walkSpeed, _settings.runSpeed, _walking ? 0.6f : 0.3f);
             if (!moving) motion = MotionTags.Idle;
-            else if (walk) motion = MotionTags.Walk;
-            if (_presented && moving == _running && motion == _moveMotion) return;
-            _moveMotion = motion;
-            _walking = walk;
-            _running = moving;
-            _presented = true;
-            Animator?.PlayMotion(motion,
-                _hasOrder ? _settings.blend : _settings.followBlend);
+            else if (motion == MotionTags.Run && Animator != null)
+                motion = EnemyLocomotionHelper.ResolveDirection(Animator, velocity, transform,
+                    walk ? EnemyLocomotionHelper.LocoStyle.Walk : EnemyLocomotionHelper.LocoStyle.Run, _moveMotion);
+            if (!_presented || moving != _running || motion != _moveMotion)
+            {
+                _moveMotion = motion;
+                _walking = walk;
+                _running = moving;
+                _presented = true;
+                Animator?.PlayMotion(motion, _hasOrder ? _settings.blend : _settings.followBlend);
+            }
+            if (moving && motion != MotionTags.Dodge_B)
+                Animator?.MatchStride(motion, actualSpeed, walk ? _settings.walkSpeed : _settings.runSpeed);
         }
     }
 }

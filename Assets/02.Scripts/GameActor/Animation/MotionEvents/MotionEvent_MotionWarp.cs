@@ -27,7 +27,7 @@ namespace UPlayGround.Data.Event
 
         // 워프 전역 토글은 SettingsManager.Data.debugMotionWarpEnabled 로 위임.
         // SettingsManager 미로드/Data null 인 초기 프레임에는 활성 기본값.
-        private static bool IsMotionWarpEnabled
+        internal static bool IsMotionWarpEnabled
         {
             get
             {
@@ -112,7 +112,8 @@ namespace UPlayGround.Data.Event
         [Tooltip("AuthoredCurve 전용. 이동 보정 구간(종료 여유 전까지) 진행도 0~1 → 누적 보정 비율 0~1.\n" +
                  "앞쪽이 가파를수록 초반에 빠르게 들어갑니다. 비워 두면 일정한 속도입니다. 최대 속도 상한을 넘는 몫은 뒤 프레임에서 이어 소비합니다.")]
         public AnimationCurve correctionTimingCurve;
-        [Range(0f, 180f)] public float maxWarpAngle = 45f;
+        internal const float DefaultMaxWarpAngle = 45f;
+        [Range(0f, 180f)] public float maxWarpAngle = DefaultMaxWarpAngle;
         [Tooltip("정규화 시간별 위치 보정 Weight. 비어 있으면 1입니다.")]
         public AnimationCurve translationCurve;
         [Min(0f)]

@@ -38,6 +38,9 @@ MonoBehaviour:
     damageShare: 0.45
     dodgeChance: 0.6
     warning: 0.45
+    areaReactionDelay: 0.24
+    areaEvadeChance: 0.78
+    prioritizeAreaEvade: 1
     dodgeDistance: 3
     blend: 0.12
     spreadPenalty: 8
@@ -62,6 +65,10 @@ MonoBehaviour:
     spacing: 3
     runSpeed: 6.5
     stopDistance: 0.5
+    restartMargin: 0.15
+    locomotionHold: 0.1
+    motionStartSpeed: 0.32
+    motionStopSpeed: 0.12
     resumeDistance: 1.9
     courseDistance: 1.45
     followDelay: 0.12

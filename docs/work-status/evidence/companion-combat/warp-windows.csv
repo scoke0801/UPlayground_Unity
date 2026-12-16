@@ -1,0 +1,27 @@
+영상,시작 프레임,끝 프레임,공격자,표적,이동 보정 벡터 길이 합(m),회전 보정 표본 합(도),프레임 최대 수평 이동(m),프레임 최대 회전(도),시작 거리(m),끝 거리(m),첫 표본 진단
+warp-skeleton.mp4,23,32,MonsterActor_Skeleton_Sword(Clone),Player · RiverBasin4km,0,-7.35,0.079,4,1.63,1.56,저작된 회전 전용 구간
+warp-skeleton.mp4,126,136,MonsterActor_Skeleton_Sword(Clone),Companion_Arin,0,-13.34,0.072,6.32,1.66,2.36,저작된 회전 전용 구간
+warp-skeleton.mp4,132,142,Companion_Arin,MonsterActor_Skeleton_Sword(Clone),0.207,-0.9,0.036,0.27,1.35,1.91,
+warp-skeleton.mp4,159,168,MonsterActor_Skeleton_Sword(Clone),Player · RiverBasin4km,0,-2.62,0.074,1.36,1.81,1.74,저작된 회전 전용 구간
+warp-skeleton.mp4,165,172,Companion_Arin,MonsterActor_Skeleton_Sword(Clone),0,0,0.039,0,1.11,1.05,이미 유효 접촉 거리 안
+warp-skeleton.mp4,191,201,MonsterActor_Skeleton_Sword(Clone),Companion_Arin,0,-11.01,0.024,6.36,1.49,1.51,저작된 회전 전용 구간
+warp-party.mp4,27,36,Monster_Imp(Clone),Player · RiverBasin4km,0,-3.83,0.006,2.21,1.72,1.72,저작된 회전 전용 구간
+warp-party.mp4,36,47,Companion_Lian,Monster_Imp(Clone),0,0,0.026,0,1.07,0.88,이미 유효 접촉 거리 안
+warp-party.mp4,42,51,Monster_Imp(Clone),Player · RiverBasin4km,0,-2.83,0.007,1.63,1.63,1.62,저작된 회전 전용 구간
+warp-party.mp4,66,80,Companion_Hwarin,Monster_Imp(Clone),0.489,-2.31,0.22,0.37,1.68,1.28,
+warp-party.mp4,78,88,Companion_Lian,Monster_Imp(Clone),0,-1.22,0.074,0.23,1.16,0.65,이미 유효 접촉 거리 안
+warp-party.mp4,111,129,Companion_Hwarin,Monster_Imp(Clone),0.141,2.51,0.078,0.36,1.82,1.94,
+warp-party.mp4,117,131,Companion_Lian,Monster_Imp(Clone),0.446,-11.83,0.035,1.72,1.63,1.88,
+warp-party.mp4,141,150,Monster_Imp(Clone),Companion_Lian,0,-0.72,0.008,0.42,1.63,1.62,저작된 회전 전용 구간
+warp-party.mp4,168,178,Companion_Arin,Monster_Imp(Clone),0,1.69,0,0.57,0.75,0.55,이미 유효 접촉 거리 안
+warp-party.mp4,174,183,Monster_Imp(Clone),Companion_Hwarin,0,0.29,0.031,0.46,1.18,1.36,저작된 회전 전용 구간
+warp-party.mp4,174,194,Companion_Hwarin,Monster_Imp(Clone),0.631,-1.1,0.101,0.15,1.18,1.12,
+warp-party.mp4,213,220,Companion_Arin,Monster_Imp(Clone),0.107,0,0.097,0,1.04,0.88,
+warp-party.mp4,237,252,Companion_Hwarin,Monster_Imp(Clone),0.144,-11.05,0.168,1.09,1.37,1.69,
+warp-party.mp4,267,273,Companion_Arin,Monster_Imp(Clone),0.321,-6.97,0.308,3.73,1.73,1.62,
+warp-party.mp4,297,308,Companion_Lian,Monster_Imp(Clone),0,-0.17,0.026,0.03,1.38,1.2,이미 유효 접촉 거리 안
+warp-party.mp4,303,315,Companion_Arin,Monster_Imp(Clone),0,-4.7,0.045,0.61,1.91,2.45,원본 궤적 변형 허용 범위 초과
+warp-party.mp4,323,333,Monster_Imp(Clone),Companion_Hwarin,0,12.14,0.103,8.59,1.42,3.55,저작된 회전 전용 구간
+warp-party.mp4,330,340,Companion_Lian,Monster_Imp(Clone),0,2.13,0.074,0.4,1.51,2.34,이미 유효 접촉 거리 안
+warp-party.mp4,354,368,Companion_Hwarin,Monster_Imp(Clone),0.516,-0.42,0.219,0.06,1.78,1.46,
+warp-party.mp4,384,389,Monster_Imp(Clone),Companion_Hwarin,0,-5.11,0.009,5.71,1.61,1.61,저작된 회전 전용 구간

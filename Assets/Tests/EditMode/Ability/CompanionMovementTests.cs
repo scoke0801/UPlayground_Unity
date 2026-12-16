@@ -2,11 +2,202 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UPlayGround.Data.Party;
+using UPlayGround.Combat;
+using UPlayGround.Data.Path;
+using UPlayGround.Data.Event;
+using UPlayGround.MovementController;
+using UPlayGround.State;
+using UPlayGround.Data.Actor.Animation;
 
 namespace UPlayGround.Ability.Tests
 {
     public sealed class CompanionMovementTests
     {
+        [TestCase(false)]
+        [TestCase(true)]
+        public void 임프_양발의_지지_구간과_보폭은_실제_클립과_일치한다(bool run)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/Actor/Monster/Monster_Imp.prefab");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+            try
+            {
+                var body = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                var animator = body.GetComponent<global::UPlayGround.Animation.ActorAnimator>();
+                var set = animator.MotionSet;
+                Assert.That(EnemyLocomotionHelper.Facing(animator, Vector3.right, Vector3.forward),
+                    Is.EqualTo(Vector3.right));
+                var stride = run ? set.runStride : set.walkStride;
+                var clip = set.GetMotionSetAsset(run ? MotionTags.Run : MotionTags.Walk).motionSet.motions[0].motionClip;
+                Assert.That(clip.isLooping, Is.True);
+                Assert.That(set.maxPlantCorrection, Is.Positive);
+                foreach (bool left in new[] { false, true })
+                {
+                    var toe = body.transform.Find(left ? set.leftToePath : set.rightToePath);
+                    Assert.That(toe, Is.Not.Null);
+                    float touchdown = stride.stance.x + (left ? 0.5f : 0f);
+                    clip.SampleAnimation(body, touchdown * clip.length);
+                    float start = toe.position.z;
+                    float duration = stride.stance.y * clip.length;
+                    Assert.That(duration, Is.Positive);
+                    for (int i = 1; i <= 12; i++)
+                    {
+                        float elapsed = duration * i / 12f;
+                        clip.SampleAnimation(body, Mathf.Repeat(touchdown * clip.length + elapsed, clip.length));
+                        float drift = toe.position.z + elapsed * stride.speed - start;
+                        Assert.That(Mathf.Abs(drift), Is.LessThan(0.055f), toe.name);
+                    }
+                }
+            }
+            finally
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+            }
+        }
+
+        [TestCase(2f, 4f, 2f, 0.5f)]
+        [TestCase(3f, 0f, 2f, 1.5f)]
+        [TestCase(1f, 0.01f, 2f, 0.5f)]
+        [TestCase(1f, 0f, 0f, 1f)]
+        public void 걸음_주기는_실측_속도와_클립_보폭을_따른다(float speed, float clip, float fallback, float expected)
+        {
+            Assert.That(global::UPlayGround.Animation.ActorAnimator.StrideRate(speed, clip, fallback), Is.EqualTo(expected));
+        }
+
+        [Test]
+        public void 사거리_경계를_오가는_적을_따라_매번_출발하지_않고_지속_이탈에는_접근한다()
+        {
+            var rules = Rules;
+            var feet = new CompanionFootwork();
+            float reach = rules.reach;
+            float edge = reach + rules.restartMargin;
+            Assert.IsFalse(feet.Approach(reach, reach, 0f, rules));
+            for (int i = 1; i <= 10; i++)
+                Assert.IsFalse(feet.Approach(i % 2 == 0 ? reach : edge, reach, i * rules.locomotionHold, rules));
+            Assert.IsFalse(feet.Approach(edge, reach, 2f, rules));
+            Assert.IsTrue(feet.Approach(edge, reach, 2f + 2 * rules.locomotionHold, rules));
+            Assert.IsTrue(feet.Approach(reach, reach, 3f, rules));
+            Assert.IsFalse(feet.Approach(reach - rules.restartMargin, reach, 4f, rules));
+            Assert.IsTrue(feet.Approach(reach + rules.stopDistance, reach, 4f, rules));
+        }
+
+        [Test]
+        public void 공격_자리_결정_중_짧은_차단은_보행을_끊지_않는다()
+        {
+            var rules = Rules;
+            var state = new CompanionLocomotion();
+            float delta = rules.locomotionHold / 3;
+            Assert.IsTrue(state.UpdateMotion(rules.runSpeed, delta, rules, true));
+            for (int i = 0; i < 3; i++)
+                Assert.IsTrue(state.UpdateMotion(0, delta, rules, true));
+            Assert.IsTrue(state.UpdateMotion(rules.walkSpeed, delta, rules, true));
+            Assert.IsFalse(state.UpdateMotion(0, rules.blend, rules, true));
+        }
+
+        [Test]
+        public void 정면의_작은_흔들림은_무시하고_회전은_좌우와_뒤를_구분한다()
+        {
+            Assert.IsTrue(CombatTurn.Select(CombatTurn.ForwardCone) == default);
+            Assert.AreEqual(MotionTags.Stand_Idle_Turn_L45, CombatTurn.Select(-40));
+            Assert.AreEqual(MotionTags.Stand_Idle_Turn_R45, CombatTurn.Select(50));
+            Assert.AreEqual(MotionTags.Stand_Idle_Turn_L90, CombatTurn.Select(-95));
+            Assert.AreEqual(MotionTags.Stand_Idle_Turn_R90, CombatTurn.Select(85));
+            Assert.AreEqual(MotionTags.Stand_Idle_Turn_180, CombatTurn.Select(-170));
+        }
+
+        [Test]
+        public void 동료_워프는_지정한_적에_접근하고_마지막_이동_뒤_종료한다()
+        {
+            var owner = new GameObject("동료");
+            var enemy = new GameObject("표적");
+            try
+            {
+                var motion = owner.AddComponent<CompanionMotionWarp>();
+                motion.Initialize();
+                var warp = owner.GetComponent<MotionWarpController>();
+                var window = new MotionEvent_MotionWarp { targetKey = "followup" };
+                enemy.transform.position = Vector3.forward * 2f;
+                motion.BeginAttack(enemy.transform, null);
+                Assert.IsFalse(motion.TryStep(Vector3.forward, .02f, out _));
+                window.Execute(owner);
+                Assert.AreSame(enemy.transform, warp.ActiveTarget.anchor);
+                Assert.AreEqual("followup", warp.ActiveKey);
+                window.OnCompleteEvent(owner);
+                Assert.IsTrue(warp.IsPendingEnd);
+                Assert.IsTrue(motion.TryStep(Vector3.forward * 3f + Vector3.up, .02f, out var step));
+                Assert.That(step.z, Is.GreaterThan(0f).And.LessThan(2f));
+                Assert.AreEqual(0f, step.y);
+                owner.transform.position += step;
+                motion.CompleteStep();
+                Assert.IsFalse(warp.IsMotionWarping);
+                window.Execute(owner);
+                Assert.IsTrue(warp.IsMotionWarping);
+                motion.EndAttack();
+                window.OnCompleteEvent(owner);
+                Assert.IsFalse(warp.HasTarget);
+                Assert.IsFalse(warp.IsMotionWarping);
+            }
+            finally
+            {
+                Object.DestroyImmediate(owner);
+                Object.DestroyImmediate(enemy);
+            }
+        }
+
+        [Test]
+        public void 도착_경계의_한_프레임_명령은_무시하고_지속_명령과_회피에는_반응한다()
+        {
+            var rules = Rules;
+            var state = new CompanionLocomotion();
+            float edge = rules.stopDistance + rules.restartMargin / 2;
+            float delta = rules.locomotionHold / 2;
+            for (int i = 0; i < 10; i++)
+            {
+                Assert.IsFalse(state.CanStep(edge, delta, false, rules));
+                Assert.IsFalse(state.CanStep(rules.stopDistance, delta, false, rules));
+            }
+            Assert.IsFalse(state.CanStep(edge, delta, false, rules));
+            Assert.IsTrue(state.CanStep(edge, delta, false, rules));
+            Assert.IsTrue(new CompanionLocomotion().CanStep(edge, delta, true, rules));
+        }
+
+        [Test]
+        public void 실제_속도가_두_문턱_사이에_있으면_기존_모션을_유지하고_정지는_확인한다()
+        {
+            var rules = Rules;
+            var state = new CompanionLocomotion();
+            float delta = rules.locomotionHold / 2;
+            float middle = (rules.motionStopSpeed + rules.motionStartSpeed) / 2;
+            Assert.IsFalse(state.UpdateMotion(middle, delta, rules));
+            Assert.IsTrue(state.UpdateMotion(rules.runSpeed, delta, rules));
+            Assert.IsTrue(state.UpdateMotion(middle, delta, rules));
+            Assert.IsTrue(state.UpdateMotion(0, delta, rules));
+            Assert.IsFalse(state.UpdateMotion(0, delta, rules));
+        }
+
+        [Test]
+        public void 원형_예고는_반응_시간이_지나고_충돌_전일_때만_대응한다()
+        {
+            var rules = Rules;
+            Assert.That(rules.areaEvadeChance, Is.GreaterThan(0f).And.LessThan(1f));
+            Assert.IsFalse(CompanionSteering.CanReactToArea(0, 1, rules));
+            Assert.IsTrue(CompanionSteering.CanReactToArea(rules.areaReactionDelay, 1, rules));
+            Assert.IsFalse(CompanionSteering.CanReactToArea(rules.areaReactionDelay, 0, rules));
+        }
+
+        [Test]
+        public void 접촉_효과는_방어와_무효_피격을_구분한다()
+        {
+            Assert.AreEqual(FXKeyType.playerGuardFX.ToKey(),
+                CombatFeedbackDispatcher.ResolveContactFx(DefenseOutcome.Block, false, "hit"));
+            Assert.AreEqual(FXKeyType.ParryFX.ToKey(),
+                CombatFeedbackDispatcher.ResolveContactFx(DefenseOutcome.PerfectGuard, false, "hit"));
+            Assert.IsNull(CombatFeedbackDispatcher.ResolveContactFx(DefenseOutcome.Invincible, false, "hit"));
+            Assert.AreEqual("hit", CombatFeedbackDispatcher.ResolveContactFx(DefenseOutcome.None, true, "hit"));
+            Assert.AreEqual(FXKeyType.DefaultCombatHit.ToKey(),
+                CombatFeedbackDispatcher.ResolveContactFx(DefenseOutcome.None, true, ""));
+        }
+
         private static PartyConfigSO.CompanionSettings Rules => AssetDatabase.LoadAssetAtPath<PartyConfigSO>(
             "Assets/10.Datas/Party/PartyConfig.asset").companions;
 
@@ -27,7 +218,7 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 측면은_출발한_방향을_유지하고_도착하거나_회복하면_멈춘다()
+        public void 측면은_한_자리에_고정하고_도착한_뒤_표적이_움직여도_다시_출발하지_않는다()
         {
             var rules = Rules;
             var footwork = new CompanionFootwork();
@@ -36,12 +227,28 @@ namespace UPlayGround.Ability.Tests
             foreach (var origin in new[] { Vector3.forward, Vector3.back, Vector3.left })
             {
                 var target = Vector3.forward * 0.2f;
-                Assert.IsTrue(footwork.ContinueFlank(origin, target, rules.stopDistance, out var slot));
-                Assert.AreEqual(target + side, slot);
+                Assert.IsTrue(footwork.ContinueFlank(origin, target, rules.reach, rules.stopDistance, out var slot));
+                Assert.AreEqual(side, slot);
             }
-            Assert.IsFalse(footwork.ContinueFlank(side + Vector3.up, Vector3.zero, rules.stopDistance, out _));
-            footwork.Hold(0f, true, rules);
-            Assert.IsFalse(footwork.ContinueFlank(Vector3.left, Vector3.zero, rules.stopDistance, out _));
+            Assert.IsFalse(footwork.ContinueFlank(side + Vector3.up, Vector3.zero, rules.reach, rules.stopDistance, out _));
+            Assert.IsFalse(footwork.ContinueFlank(Vector3.left, Vector3.zero, rules.reach, rules.stopDistance, out _));
+            Assert.IsTrue(footwork.FlankChosen);
+        }
+
+        [Test]
+        public void 측면이_막히거나_사거리에서_벗어나면_반대편으로_되짚지_않는다()
+        {
+            var rules = Rules;
+            var footwork = new CompanionFootwork();
+            var slot = Vector3.right;
+            footwork.ChooseFlank(slot);
+            Assert.IsFalse(CompanionSteering.ClosesGap(Vector3.zero, Vector3.left, slot));
+            Assert.IsFalse(CompanionSteering.ClosesGap(Vector3.zero, Vector3.forward, slot));
+            Assert.IsTrue(CompanionSteering.ClosesGap(Vector3.zero, Vector3.right + Vector3.up, slot));
+            Assert.IsFalse(footwork.ContinueFlank(Vector3.zero, Vector3.left * rules.reach,
+                rules.reach, rules.stopDistance, out _));
+            Assert.IsTrue(footwork.FlankChosen);
+            Assert.IsFalse(footwork.ContinueFlank(Vector3.zero, Vector3.zero, rules.reach, rules.stopDistance, out _));
         }
 
         [Test]
@@ -385,6 +592,69 @@ namespace UPlayGround.Ability.Tests
             }
             Assert.That(Vector3.Distance(actor, player), Is.EqualTo(clearance).Within(0.001f));
             Assert.Less(CompanionSteering.GiveWay(actor, player, Vector3.forward, clearance).magnitude, 0.001f);
+        }
+
+        [TestCase(24)]
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 두_동료_사이에서_접근_방향을_뒤집거나_처리_순서에_따라_경로를_바꾸지_않는다(int fps)
+        {
+            var rules = Rules;
+            var origin = Vector3.zero;
+            var step = Vector3.forward * (rules.runSpeed / fps);
+            int side = 0;
+            for (int i = 0; i < fps; i++)
+            {
+                var left = new Vector3(-rules.shoulderRoom, 0, 0.3f);
+                var right = new Vector3(rules.shoulderRoom, 0, 0.3f);
+                var passage = new CompanionPassage(step);
+                var reverse = new CompanionPassage(step);
+                passage.Include(origin, left, rules.shoulderRoom);
+                passage.Include(origin, right, rules.shoulderRoom);
+                reverse.Include(origin, right, rules.shoulderRoom);
+                reverse.Include(origin, left, rules.shoulderRoom);
+                int otherSide = side;
+                var next = passage.Resolve(ref side);
+                Assert.AreEqual(reverse.Resolve(ref otherSide), next);
+                Assert.GreaterOrEqual(Vector3.Dot(next, step), 0f);
+                origin += next;
+            }
+            Assert.Greater(origin.z, rules.reach);
+        }
+
+        [Test]
+        public void 회피가_끝나면_남은_후퇴만_취소하고_다음_접근_명령을_보존한다()
+        {
+            float until = 1f;
+            var order = Vector3.back * Rules.dodgeDistance;
+            var position = Vector3.back;
+            CompanionFootwork.FinishDodge(0.99f, position, ref until, ref order);
+            Assert.AreEqual(Vector3.back * Rules.dodgeDistance, order);
+            CompanionFootwork.FinishDodge(1f, position, ref until, ref order);
+            Assert.AreEqual(position, order);
+            Assert.AreEqual(0f, until);
+            order = Vector3.forward;
+            CompanionFootwork.FinishDodge(1.03f, position, ref until, ref order);
+            Assert.AreEqual(Vector3.forward, order);
+        }
+
+        [Test]
+        public void 전방과_양옆이_막히면_뒤로_밀리지_않고_통로가_열리면_바로_출발한다()
+        {
+            var rules = Rules;
+            var step = Vector3.forward * (rules.runSpeed / 30);
+            int side = 0;
+            var passage = new CompanionPassage(step);
+            passage.Include(Vector3.zero, Vector3.forward * rules.shoulderRoom, rules.shoulderRoom);
+            Assert.IsTrue(passage.Resolve(ref side).x > 0);
+            passage.Include(Vector3.zero, Vector3.right * rules.shoulderRoom, rules.shoulderRoom);
+            Assert.AreEqual(Vector3.zero, passage.Resolve(ref side));
+            passage.Include(Vector3.zero, Vector3.left * rules.shoulderRoom, rules.shoulderRoom);
+            side = 0;
+            Assert.AreEqual(Vector3.zero, passage.Resolve(ref side));
+            var open = new CompanionPassage(step);
+            Assert.AreEqual(step, open.Resolve(ref side));
         }
 
         [TestCase(24)]

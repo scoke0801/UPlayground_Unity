@@ -18,6 +18,7 @@ namespace UPlayGround.State
         private EnemyDetection _detection;
         private bool _isRevealing;
         private bool _isDisguised = true;
+        private CombatTurn _turn;
 
         public override bool BlocksBehaviorTree => _isRevealing
             || (_isDisguised && _context?.BehaviorData?.engagementMotion != null
@@ -35,6 +36,7 @@ namespace UPlayGround.State
         public override void OnEnter(GameActorState fromState)
         {
             base.OnEnter(fromState);
+            _turn = default;
             _context ??= gameActor.GetComponent<EnemyAIContext>();
             _detection ??= gameActor.GetComponent<EnemyDetection>();
             if (_detection == null || !_detection.HasTarget)
@@ -61,6 +63,19 @@ namespace UPlayGround.State
                 return;
             }
 
+            if (!_isRevealing && _context != null && _context.FaceTargetWhileIdle &&
+                _detection != null && _detection.HasTarget && !BlocksBehaviorTree)
+            {
+                bool turning = _turn.Active;
+                if (!_turn.Update(gameActor.Animator, gameActor.transform,
+                        _detection.CurrentTarget.position - motor.TransientPosition, 0.15f) && turning)
+                    PlayIdle();
+            }
+            else if (_turn.Active)
+            {
+                _turn = default;
+                PlayIdle();
+            }
             var reveal = _context?.BehaviorData?.engagementMotion;
             if (reveal == null || _detection == null || !_context.isActiveAndEnabled)
                 return;
@@ -99,7 +114,7 @@ namespace UPlayGround.State
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             // 정지형 액터는 이동하지 않는 대신 대기 중에도 타겟을 향해 몸을 돌린다.
-            if (_context != null && _context.FaceTargetWhileIdle
+            if (_turn.Active && _context != null && _context.FaceTargetWhileIdle
                 && _detection != null && _detection.HasTarget)
             {
                 Vector3 dir = _detection.CurrentTarget.position - motor.TransientPosition;

@@ -3,16 +3,133 @@ using UPlayGround.Data.Party;
 
 namespace UPlayGround
 {
+    /// <summary>도착 경계의 짧은 명령과 한두 프레임의 보행 차단을 걸러낸다.</summary>
+    public struct CompanionLocomotion
+    {
+        private float _pending, _still;
+        private bool _moving;
+        private bool _advancing;
+
+        /// <summary>경계 안팎을 오가는 목표도 계속 멀어지면 다시 추적한다.</summary>
+        public bool CanStep(float distance, float delta, bool urgent, PartyConfigSO.CompanionSettings rules)
+        {
+            if (distance <= rules.stopDistance)
+            {
+                _pending = 0;
+                return false;
+            }
+            if (urgent || _advancing || distance >= rules.stopDistance + rules.restartMargin) return true;
+            _pending += delta;
+            return _pending >= rules.locomotionHold;
+        }
+
+        /// <summary>실제 수평 속도에 시작·정지 문턱을 따로 적용한다.</summary>
+        public bool UpdateMotion(float speed, float delta, PartyConfigSO.CompanionSettings rules, bool approaching = false)
+        {
+            _advancing = speed > (_moving ? rules.motionStopSpeed : rules.motionStartSpeed);
+            if (_advancing)
+            {
+                _moving = true;
+                _still = _pending = 0;
+            }
+            else if (_moving && (_still += delta) >= (approaching
+                         ? Mathf.Max(rules.locomotionHold, rules.blend) : rules.locomotionHold))
+                _moving = false;
+            return _moving;
+        }
+    }
+
+    // 한 걸음의 후보를 모든 동료에 대해 검사한다. 앞사람을 피한 보폭을 뒷사람이 반대로 꺾지 않는다.
+    public struct CompanionPassage
+    {
+        private readonly Vector3 _step, _right, _diagonalRight, _diagonalLeft;
+        private bool _frontBlocked, _rightBlocked, _leftBlocked, _diagonalRightBlocked, _diagonalLeftBlocked;
+
+        public CompanionPassage(Vector3 step) : this()
+        {
+            _step = step;
+            _right = Vector3.Cross(Vector3.up, step);
+            _diagonalRight = (step + _right).normalized * step.magnitude;
+            _diagonalLeft = (step - _right).normalized * step.magnitude;
+        }
+
+        public void Include(Vector3 origin, Vector3 other, float gap)
+        {
+            float range = gap + _step.magnitude;
+            if ((other - origin).sqrMagnitude >= range * range) return;
+            _frontBlocked |= !CompanionSteering.CanFinishStride(origin, _step, other, gap);
+            _rightBlocked |= !CompanionSteering.CanFinishStride(origin, _right, other, gap);
+            _leftBlocked |= !CompanionSteering.CanFinishStride(origin, -_right, other, gap);
+            _diagonalRightBlocked |= !CompanionSteering.CanFinishStride(origin, _diagonalRight, other, gap);
+            _diagonalLeftBlocked |= !CompanionSteering.CanFinishStride(origin, _diagonalLeft, other, gap);
+        }
+
+        public Vector3 Resolve(ref int side)
+        {
+            if (!_frontBlocked)
+            {
+                side = 0;
+                return _step;
+            }
+            if (side == 0)
+            {
+                if (!_diagonalRightBlocked) side = 1;
+                else if (!_diagonalLeftBlocked) side = -1;
+                else if (!_rightBlocked) side = 1;
+                else if (!_leftBlocked) side = -1;
+            }
+            if (side > 0 && !_diagonalRightBlocked) return _diagonalRight;
+            if (side < 0 && !_diagonalLeftBlocked) return _diagonalLeft;
+            if (side > 0 && !_rightBlocked) return _right;
+            if (side < 0 && !_leftBlocked) return -_right;
+            return Vector3.zero;
+        }
+    }
+
     // 공격 후 대기와 측면 이동은 같은 표적에 대한 연속 판단 사이에 유지한다.
     public struct CompanionFootwork
     {
+        // 이동과 BT 중 먼저 실행되는 쪽에서 한 번만 회피 목적지를 지운다.
+        public static void FinishDodge(float now, Vector3 position, ref float until, ref Vector3 order)
+        {
+            if (until <= 0f || now < until) return;
+            until = 0f;
+            order = position;
+        }
+
         private bool _holding;
+        private bool _closing;
+        private bool _settled;
+        private float _outsideSince;
         private Vector3? _flank;
         public bool FlankChosen { get; private set; }
 
+        // 한 번 접근하면 사거리 안쪽까지 걸어 들어간다. 도착 뒤에는 한 틱의 이탈에 재출발하지 않는다.
+        public bool Approach(float distance, float reach, float now, PartyConfigSO.CompanionSettings rules)
+        {
+            float inset = Mathf.Min(rules.restartMargin, Mathf.Max(0f, reach - rules.stopDistance));
+            // Mono에서 인자로 반올림된 거리와 뺄셈 중간값이 경계에서 달라질 수 있다.
+            float arrival = _closing ? reach - inset : reach;
+            if (distance <= arrival || (_closing && Mathf.Approximately(distance, arrival)))
+            {
+                _closing = false;
+                _settled = true;
+                _outsideSince = float.NegativeInfinity;
+                return false;
+            }
+            if (_settled && distance < reach + rules.stopDistance)
+            {
+                if (float.IsNegativeInfinity(_outsideSince)) _outsideSince = now;
+                if (now - _outsideSince < rules.locomotionHold) return false;
+            }
+            _settled = false;
+            _closing = true;
+            return true;
+        }
+
         public bool Hold(float distanceSq, bool recovering, PartyConfigSO.CompanionSettings rules)
         {
-            float limit = rules.reach + (_holding ? rules.stopDistance : 0f);
+            float limit = rules.reach + (_holding ? rules.stopDistance : _closing ? -rules.restartMargin : 0f);
             _holding = recovering && distanceSq <= limit * limit;
             return _holding;
         }
@@ -161,6 +278,10 @@ namespace UPlayGround
             return otherStep == Vector3.zero || Vector3.Dot(step, stop - origin) <= 0 ||
                 !InApproach(origin, origin + step, stop, clearance);
         }
+
+        /// <summary>예고 전과 충돌이 시작된 뒤에는 탈출 명령을 만들지 않는다.</summary>
+        public static bool CanReactToArea(float elapsed, float remaining, PartyConfigSO.CompanionSettings rules)
+            => elapsed >= rules.areaReactionDelay && remaining > 0f;
 
         /// <summary>마지막 보폭에서 다른 사람이 길을 점유하면 현재 위치를 도착점으로 인정한다.</summary>
         public static bool CanFinishStride(Vector3 origin, Vector3 step, Vector3 other, float clearance)

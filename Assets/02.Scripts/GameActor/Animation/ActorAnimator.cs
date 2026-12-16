@@ -9,6 +9,70 @@ using UPlayGround.Gameplay.Tag;
 
 namespace UPlayGround.Animation
 {
+    /// <summary>일반 리그의 발끝을 지지 구간 동안 월드에 고정하고 들 때 원래 포즈로 돌린다.</summary>
+    internal struct StrideFoot
+    {
+        private Transform _toe, _ankle, _knee, _hip;
+        private Vector3 _anchor, _offset;
+        private bool _planted;
+        private float _lastPhase;
+
+        public void Bind(Transform root, string path)
+        {
+            if (string.IsNullOrEmpty(path)) return;
+            _toe = root.Find(path);
+            _ankle = _toe?.parent;
+            _knee = _ankle?.parent;
+            _hip = _knee?.parent;
+        }
+
+        public void Release()
+        {
+            _planted = false;
+            _offset = Vector3.zero;
+        }
+
+        public void Apply(float cycle, float duration, float limit)
+        {
+            if (!_hip || duration <= 0f || limit <= 0f) return;
+            float phase = Mathf.Repeat(cycle, 1f);
+            if (phase < duration)
+            {
+                if (!_planted || phase < _lastPhase) _anchor = _toe.position;
+                _planted = true;
+                // 경사면 높이와 발끝 구름은 클립에 맡기고 수평 미끄러짐만 보정한다.
+                _offset = Vector3.ProjectOnPlane(_anchor - _toe.position, Vector3.up);
+                _offset = Vector3.ClampMagnitude(_offset, limit);
+            }
+            else
+            {
+                _planted = false;
+            }
+            _lastPhase = phase;
+            float weight = 1f - Mathf.SmoothStep(0f, 1f,
+                Mathf.InverseLerp(duration, (1f + duration) * 0.5f, phase));
+            if (weight <= 0f || _offset.sqrMagnitude < 1e-8f) return;
+
+            // 원본 무릎이 굽은 평면에 두 뼈 길이로 만든 삼각형을 다시 놓는다.
+            Vector3 a = _hip.position, b = _knee.position, c = _ankle.position;
+            Vector3 target = c + weight * _offset;
+            Vector3 axis = (target - a).normalized;
+            Vector3 bend = Vector3.ProjectOnPlane(b - a, c - a);
+            if (axis == Vector3.zero || bend.sqrMagnitude < 1e-8f) return;
+            bend = Vector3.ProjectOnPlane(bend, axis).normalized;
+            float upper = (b - a).magnitude, lower = (c - b).magnitude;
+            float reach = Mathf.Clamp((target - a).magnitude, Mathf.Abs(upper - lower) + 0.0001f,
+                upper + lower);
+            float along = (upper * upper - lower * lower + reach * reach) / (2f * reach);
+            float height = Mathf.Sqrt(Mathf.Max(0f, upper * upper - along * along));
+            Quaternion ankleRotation = _ankle.rotation;
+            _hip.rotation = Quaternion.FromToRotation(b - a, axis * along + bend * height) * _hip.rotation;
+            _knee.rotation = Quaternion.FromToRotation(_ankle.position - _knee.position,
+                a + axis * reach - _knee.position) * _knee.rotation;
+            _ankle.rotation = ankleRotation;
+        }
+    }
+
     [RequireComponent(typeof(MotionEventExecutor))]
     public class ActorAnimator : MonoBehaviour
     {
@@ -63,6 +127,9 @@ namespace UPlayGround.Animation
         private int _infiniteLoopStageIndex = -1; // 현재까지 진입한 InfiniteLoop 순번 (0-based, 미진입 시 -1)
         private bool _suppressLoopEvents; // 현재 MotionSet의 Loop/Freeze 이벤트를 전부 무시 (다음 재생 시 자동 해제)
         private float _motionTimelineSpeed = 1f;
+        private float _strideRate = 1f;
+        private StrideFoot _leftFoot, _rightFoot;
+        private ActorAnimationMotionSet.Stride _stride;
         private float _effectiveTimelineRate = 1f;
         private bool _completeAfterLateUpdate;
         private string _currentSectionId;
@@ -202,6 +269,35 @@ namespace UPlayGround.Animation
             }
         }
 
+        /// <summary>현재 이동 모션에만 실측 수평 속도를 반영한다. 제자리 클립은 이동 설정을 기준으로 한다.</summary>
+        public void MatchStride(GameplayTag slot, float speed, float referenceSpeed)
+        {
+            if (!_isPlayingMotionSet || _lastPlayedSlot != slot) return;
+            if (_motionSet != null)
+            {
+                _stride = slot == MotionTags.Walk ? _motionSet.walkStride
+                    : slot == MotionTags.Run ? _motionSet.runStride : default;
+                if (_stride.speed > 0f)
+                {
+                    _strideRate = Mathf.Clamp(speed / _stride.speed, 0.1f, 3f);
+                    return;
+                }
+            }
+            var motion = GetCurrentMotion();
+            var clip = motion?.motionClip;
+            var velocity = clip != null ? clip.averageSpeed : Vector3.zero;
+            velocity.y = 0f;
+            float authoredSpeed = velocity.magnitude * (motion?.playbackSpeed ?? 1f);
+            _strideRate = StrideRate(speed, authoredSpeed, referenceSpeed);
+        }
+
+        /// <summary>미세한 루트 흔들림은 보폭 계산에서 제외하고 극단적인 재생 배율을 제한한다.</summary>
+        public static float StrideRate(float speed, float authoredSpeed, float referenceSpeed)
+        {
+            float basis = authoredSpeed > 0.1f ? authoredSpeed : referenceSpeed;
+            return basis > 0f ? Mathf.Clamp(speed / basis, 0.35f, 1.8f) : 1f;
+        }
+
         /// <summary>
         /// MotionSet 디렉터 시간 배율. Graph.Speed와 별개이며 공격속도처럼
         /// 모션 전환, 종료, 타임라인 이벤트까지 함께 빨라져야 하는 경우 사용한다.
@@ -337,6 +433,11 @@ namespace UPlayGround.Animation
         {
             _animator      = GetComponentInChildren<AnimancerComponent>();
             _eventExecutor = GetComponent<MotionEventExecutor>();
+            if (_motionSet != null && _motionSet.maxPlantCorrection > 0f)
+            {
+                _leftFoot.Bind(transform, _motionSet.leftToePath);
+                _rightFoot.Bind(transform, _motionSet.rightToePath);
+            }
 
             if (_animator != null)
                 ApplyAnimancerSetup(_animator);
@@ -525,6 +626,13 @@ namespace UPlayGround.Animation
                 // 이번 프레임 발화가 결정된 공간 샘플링 이벤트(SlashVFX 등)를 여기서 실행해,
                 // 블레이드 본을 항상 이번 프레임 최종 포즈로 샘플링한다.
                 _eventExecutor?.FlushDeferredEvents();
+
+                if (_stride.speed > 0f && _currentState != null && !_isFrozen)
+                {
+                    float cycle = _currentState.NormalizedTime - _stride.stance.x;
+                    _leftFoot.Apply(cycle - 0.5f, _stride.stance.y, _motionSet.maxPlantCorrection);
+                    _rightFoot.Apply(cycle, _stride.stance.y, _motionSet.maxPlantCorrection);
+                }
 
                 if (_completeAfterLateUpdate && _isPlayingMotionSet)
                     CompleteMotionSet();
@@ -725,6 +833,10 @@ namespace UPlayGround.Animation
             _completeAfterLateUpdate = false;
             _effectiveTimelineRate = 1f;
             _lastPlayedSlot = slot;
+            _strideRate = 1f;
+            _stride = default;
+            _leftFoot.Release();
+            _rightFoot.Release();
             _currentMotionDisplayKey = string.IsNullOrEmpty(displayKey) ? "-" : displayKey;
             _infiniteLoopStageIndex = -1;
             _currentSectionId = null;
@@ -1320,7 +1432,7 @@ namespace UPlayGround.Animation
                 null,
                 timelineNormalized,
                 1f);
-            _effectiveTimelineRate = stretchRate *
+            _effectiveTimelineRate = stretchRate * _strideRate *
                                      Mathf.Max(0f, playbackRateCurve) *
                                      Mathf.Max(0f, stretchCurve);
             ApplyCurrentPlaybackSpeed();

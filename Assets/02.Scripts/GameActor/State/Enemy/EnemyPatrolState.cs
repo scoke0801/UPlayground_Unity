@@ -115,7 +115,7 @@ namespace UPlayGround.State
                     }
 
                     EnemyLocomotionHelper.UpdateAnim(gameActor, motor, ref _lastLocoKey,
-                        EnemyLocomotionHelper.LocoStyle.WalkSlow);
+                        EnemyLocomotionHelper.LocoStyle.WalkSlow, _patrolSpeed);
                 }
             }
         }

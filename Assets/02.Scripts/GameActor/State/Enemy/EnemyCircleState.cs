@@ -18,7 +18,7 @@ namespace UPlayGround.State
 
     /// <summary>
     /// 배회 상태 - 타겟 주변을 자연스럽게 움직이며 거리를 유지
-    /// Perlin Noise 기반 방향/속도 변화 + 간헐적 정지/방향 전환
+    /// Perlin Noise 기반 방향/속도 변화 + 방향 전환
     /// </summary>
     public class EnemyCircleState : EnemyActorState,
         IConfigurableState<EnemyCircleContext>
@@ -39,12 +39,6 @@ namespace UPlayGround.State
         private float _noiseOffsetSpeed;
         private float _noiseOffsetRadial;
 
-        // 간헐적 정지(일시 멈춤)
-        private float _pauseTimer;
-        private float _nextPauseTime;
-        private float _pauseDuration;
-        private bool _isPaused;
-
         // 방향 전환
         private float _directionChangeTimer;
         private float _nextDirectionChangeTime;
@@ -52,9 +46,9 @@ namespace UPlayGround.State
         private UPlayGround.Gameplay.Tag.GameplayTag _pendingLocoKey = default;
         private float _pendingLocoKeyTimer;
         private bool _usesFormationSlot;
-        private bool _movingToFormationSlot;
         private bool _formationSlotAcquired;
         private float _stationaryAnimTimer;
+        private CombatTurn _turn;
 
         private const float BASE_SPEED_RATIO = 0.5f;
         private const float NOISE_SPEED = 0.8f;            // 노이즈 변화 속도
@@ -97,21 +91,17 @@ namespace UPlayGround.State
             _noiseOffsetSpeed = Random.Range(0f, 1000f);
             _noiseOffsetRadial = Random.Range(0f, 1000f);
 
-            // 첫 정지 타이밍 예약
-            _pauseTimer = 0f;
-            _isPaused = false;
-            ScheduleNextPause();
-
             // 첫 방향 전환 타이밍 예약
             _directionChangeTimer = 0f;
             ScheduleNextDirectionChange();
 
             _stationaryAnimTimer = 0f;
-            _lastLocoKey = UPlayGround.Data.Actor.Animation.MotionTags.Idle;
+            _turn = default;
             _pendingLocoKey = default;
             _pendingLocoKeyTimer = 0f;
-            _movingToFormationSlot = false;
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, 0.15f);
+            // 추격에서 배회로 넘어갈 때 한 프레임만 대기 자세가 끼지 않게 한다.
+            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Walk, 0.15f);
+            _lastLocoKey = UPlayGround.Data.Actor.Animation.MotionTags.Walk;
             _usesFormationSlot = _context.TryGetFormationSlotPosition(_context.RetreatDistance, out _);
             _formationSlotAcquired = !_usesFormationSlot;
         }
@@ -124,7 +114,6 @@ namespace UPlayGround.State
 
             _usesFormationSlot = false;
             _formationSlotAcquired = false;
-            _movingToFormationSlot = false;
             _circleDuration = 0f;
         }
 
@@ -164,14 +153,12 @@ namespace UPlayGround.State
                 return;
             }
 
-            UpdatePause(deltaTime);
             UpdateDirectionChange(deltaTime);
         }
 
         public override void AfterCharacterUpdate(float deltaTime)
         {
-            if (!_isPaused)
-                UpdateLocomotionAnimation(deltaTime);
+            UpdateLocomotionAnimation(deltaTime);
         }
 
         private void UpdateLocomotionAnimation(float deltaTime)
@@ -182,7 +169,14 @@ namespace UPlayGround.State
             if (velocity.sqrMagnitude < EnemyLocomotionHelper.MIN_SPEED_SQ)
             {
                 _stationaryAnimTimer += deltaTime;
-                if (_stationaryAnimTimer >= STATIONARY_ANIM_DELAY && _lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
+                if (_stationaryAnimTimer < STATIONARY_ANIM_DELAY) return;
+                if (_detection.HasTarget && _turn.Update(gameActor.Animator, gameActor.transform,
+                        _detection.CurrentTarget.position - motor.TransientPosition, STATIONARY_ANIM_DELAY))
+                {
+                    _lastLocoKey = default;
+                    return;
+                }
+                if (_lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
                 {
                     gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, 0.15f);
                     _lastLocoKey = UPlayGround.Data.Actor.Animation.MotionTags.Idle;
@@ -193,26 +187,11 @@ namespace UPlayGround.State
             }
 
             _stationaryAnimTimer = 0f;
-
-            if (_movingToFormationSlot)
-            {
-                UpdateFormationMoveAnimation();
-                return;
-            }
-
-            float localAngle = 0f;
-            UPlayGround.Gameplay.Tag.GameplayTag nextKey;
-            if (gameActor.Animator.HasFallbackMotionSet)
-            {
-                Vector3 localVelocity = gameActor.transform.InverseTransformDirection(velocity);
-                localVelocity.y = 0f;
-                localAngle = Mathf.Atan2(localVelocity.x, localVelocity.z) * Mathf.Rad2Deg;
-                nextKey = EnemyLocomotionHelper.GetKey(localAngle, EnemyLocomotionHelper.LocoStyle.Walk);
-            }
-            else
-            {
-                nextKey = EnemyLocomotionHelper.BasicKey(EnemyLocomotionHelper.LocoStyle.Walk);
-            }
+            _turn = default;
+            var nextKey = EnemyLocomotionHelper.ResolveDirection(gameActor.Animator, velocity,
+                gameActor.transform, EnemyLocomotionHelper.LocoStyle.Walk, _lastLocoKey);
+            if (_lastLocoKey != default && _lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
+                gameActor.Animator.MatchStride(_lastLocoKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
 
             if (nextKey == _lastLocoKey)
             {
@@ -236,60 +215,10 @@ namespace UPlayGround.State
             }
 
             gameActor.Animator.PlayMotion(nextKey, 0.15f);
+            gameActor.Animator.MatchStride(nextKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
             _lastLocoKey = nextKey;
             _pendingLocoKey = default;
             _pendingLocoKeyTimer = 0f;
-        }
-
-        private void UpdateFormationMoveAnimation()
-        {
-            UPlayGround.Gameplay.Tag.GameplayTag nextKey = UPlayGround.Data.Actor.Animation.MotionTags.Walk;
-            if (_lastLocoKey == nextKey)
-            {
-                _pendingLocoKey = default;
-                _pendingLocoKeyTimer = 0f;
-                return;
-            }
-
-            gameActor.Animator.PlayMotion(nextKey, 0.15f);
-            _lastLocoKey = nextKey;
-            _pendingLocoKey = default;
-            _pendingLocoKeyTimer = 0f;
-        }
-
-        private void UpdatePause(float deltaTime)
-        {
-            if (_isPaused)
-            {
-                _pauseTimer += deltaTime;
-                if (_pauseTimer >= _pauseDuration)
-                {
-                    _isPaused = false;
-                    _pauseTimer = 0f;
-                    _stationaryAnimTimer = 0f;
-                    _lastLocoKey = default; // 재개 시 방향 재평가 강제
-                    _pendingLocoKey = default;
-                    _pendingLocoKeyTimer = 0f;
-                    _movingToFormationSlot = false;
-                    ScheduleNextPause();
-                }
-            }
-            else
-            {
-                _pauseTimer += deltaTime;
-                if (_pauseTimer >= _nextPauseTime)
-                {
-                    _isPaused = true;
-                    _pauseTimer = 0f;
-                    _stationaryAnimTimer = 0f;
-                    _pauseDuration = Random.Range(0.3f, 0.8f);
-                    gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, 0.2f);
-                    _lastLocoKey = UPlayGround.Data.Actor.Animation.MotionTags.Idle;
-                    _pendingLocoKey = default;
-                    _pendingLocoKeyTimer = 0f;
-                    _movingToFormationSlot = false;
-                }
-            }
         }
 
         private void UpdateDirectionChange(float deltaTime)
@@ -303,12 +232,6 @@ namespace UPlayGround.State
             }
         }
 
-        private void ScheduleNextPause()
-        {
-            _nextPauseTime = Random.Range(1.2f, 2.5f);
-            _pauseTimer = 0f;
-        }
-
         private void ScheduleNextDirectionChange()
         {
             _nextDirectionChangeTime = Random.Range(1.5f, 3.5f);
@@ -318,9 +241,12 @@ namespace UPlayGround.State
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             if (!_detection.HasTarget) return;
+            if (!_turn.Active && _lastLocoKey == UPlayGround.Data.Actor.Animation.MotionTags.Idle) return;
 
             Vector3 dirToTarget = (_detection.CurrentTarget.position - motor.TransientPosition).normalized;
             dirToTarget.y = 0;
+            if (!_turn.Active)
+                dirToTarget = EnemyLocomotionHelper.Facing(gameActor.Animator, motor.Velocity, dirToTarget);
 
             if (dirToTarget.sqrMagnitude > 0.01f)
             {
@@ -337,16 +263,6 @@ namespace UPlayGround.State
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
             if (!_detection.HasTarget || !motor.GroundingStatus.IsStableOnGround)
-            {
-                _movingToFormationSlot = false;
-                currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
-                return;
-            }
-
-            // 정지 중이면 감속
-            _movingToFormationSlot = false;
-            if (_isPaused)
             {
                 currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero,
                     1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
@@ -374,7 +290,6 @@ namespace UPlayGround.State
                 toFormation.y = 0f;
                 if (toFormation.sqrMagnitude > FORMATION_SLOT_ARRIVAL_DISTANCE * FORMATION_SLOT_ARRIVAL_DISTANCE)
                 {
-                    _movingToFormationSlot = true;
                     var formationVelocity = toFormation.normalized * _baseSpeed;
                     formationVelocity = motor.GetDirectionTangentToSurface(
                         formationVelocity,

@@ -40,7 +40,8 @@ namespace UPlayGround.Combat
             ISet<IDamageable> ignoredDamageables,
             ISet<IDamageable> collectedDamageables,
             List<CombatHit> results,
-            bool includeInvincibleTargets = false)
+            bool includeInvincibleTargets = false,
+            float padding = 0f)
         {
             results.Clear();
             if (hitboxes == null || overlapBuffer == null || overlapBuffer.Length == 0)
@@ -76,6 +77,7 @@ namespace UPlayGround.Combat
                     CombatHitboxShape shape = hitbox.HasPreviousShape
                         ? CombatHitboxShape.Lerp(hitbox.PreviousShape, current, t)
                         : current;
+                    shape = shape.Expanded(padding);
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                     hitbox.AddDebugDetectionSample(shape);
 #endif

@@ -12,8 +12,8 @@ namespace UPlayGround.State
     /// 몬스터 공격 상태 — 루트모션 기반 Motion Warp
     ///
     /// [이동 로직]
-    ///   타겟 있음 + IsMotionWarping: WarpRemainingTime 기반으로 속력을 역산해 타겟 방향으로 이동.
-    ///   그 외: 루트모션 원본 그대로 적용.
+    ///   이동 보정은 저작 구간과 유효한 루트 궤적이 있을 때만 적용한다.
+    ///   구간 없는 일반 근접 공격은 첫 타격 전 회전만 보정한다.
     ///
     /// [워프 구간 지정]
     ///   공격 MotionSet 타임라인에 MotionEvent_MotionWarp 이벤트 추가.
@@ -37,6 +37,7 @@ namespace UPlayGround.State
         private bool            _isAttackActive;
         private float _aimCommitTime;
         private bool _hasAuthoredRotation;
+        private MotionWarpHandle _openingWarp;
         // 브레이크로 끊을 수 있는 시전 중일 때만 값이 있다.
         private UPlayGround.Components.MonsterBreakGauge _channelGauge;
         private readonly bool _useTriggeredAbility;
@@ -91,6 +92,7 @@ namespace UPlayGround.State
             _isAttackActive = true;
             _aimCommitTime = 0f;
             _hasAuthoredRotation = false;
+            _openingWarp = default;
             _motionWarp     = controller.MotionWarp;
 
             gameActor.GetComponent<UPlayGround.Components.PoiseStat>()?.SetHyperArmor(true);
@@ -129,6 +131,7 @@ namespace UPlayGround.State
                         _aimCommitTime = gameActor.Animator.CurrentMotionSetTime
                             + Mathf.Max(0f, untilHit * gameActor.Animator.MotionTimelineSpeed - _combat.AimCommitLeadTime);
 
+                    TryBeginOpeningWarp();
                     float motionDuration = motionAsset.motionSet?.TotalDuration ?? 0f;
                     if (motionDuration > 0f)
                     {
@@ -153,6 +156,30 @@ namespace UPlayGround.State
             }
         }
 
+        private void TryBeginOpeningWarp()
+        {
+            var animator = gameActor.Animator;
+            float start = animator.CurrentMotionSetTime;
+            if (_homingTarget == null || _aimCommitTime <= start || _hasAuthoredRotation ||
+                _combat.UsesCircularWarning || _motionWarp.IsMotionWarping ||
+                !MotionEvent_MotionWarp.IsMotionWarpEnabled ||
+                animator.TryGetTimeUntilNextEvent<MotionEvent_MotionWarp>(out _) ||
+                animator.TryGetTimeUntilNextEvent<LinearRushAimEvent, LinearRushMoveEvent>(out _) ||
+                !animator.TryGetTimeUntilNextEvent<BeginCollisionEvent>(out _)) return;
+
+            // 조준이 끝나면 회피할 수 있도록 첫 판정 이전에 닫고, 다단 공격 중 재선정하지 않는다.
+            var settings = MotionWarpWindowSettings.Default(_aimCommitTime - start);
+            settings.windowStartTime = start;
+            settings.windowEndTime = _aimCommitTime;
+            settings.translationWeight = 0f;
+            settings.usePlaybackRateWarp = false;
+            settings.maxWarpAngle = MotionEvent_MotionWarp.DefaultMaxWarpAngle;
+            settings.targetPolicy = MotionWarpTargetPolicy.Live;
+            _openingWarp = _motionWarp.BeginWarpWindow(settings);
+            _hasAuthoredRotation = true;
+            _combat.BeginMotionWarp(_openingWarp);
+        }
+
         public override void OnExit(GameActorState toState)
         {
             base.OnExit(toState);
@@ -163,8 +190,6 @@ namespace UPlayGround.State
             _motionWarp?.ClearTarget();
             _isAttackActive = false;
             _homingTarget   = null;
-            _motionWarp?.EndMotionWarpForStateExit();
-            _motionWarp?.ClearTarget();
             _combat.ResetLinearRush();
             _combat.CancelCurrentAction();
             ActorWeaponTrailController.StopAttackTrails(gameActor);
@@ -191,6 +216,11 @@ namespace UPlayGround.State
             }
 
             _attackTimer += deltaTime;
+            if (_openingWarp.IsValid && gameActor.Animator.CurrentMotionSetTime >= _aimCommitTime)
+            {
+                _combat.EndMotionWarp(_openingWarp);
+                _openingWarp = default;
+            }
             _combat.UpdateTelegraphs();
             _combat.UpdateLinearRush();
 

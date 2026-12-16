@@ -70,6 +70,24 @@ namespace UPlayGround.Data.Actor.Animation
         [Tooltip("이 SO에 없는 키는 여기서 탐색 (공용 휴머노이드 모션 등)")]
         public ActorAnimationMotionSet fallbackMotionSet;
 
+        [System.Serializable]
+        public struct Stride
+        {
+            [Tooltip("원속도에서 디딘 발이 뒤로 이동하는 속도(m/s)")]
+            [Min(0)] public float speed;
+            [Tooltip("한 주기에서 오른발 착지 시점과 지지 구간 길이. 왼발은 반 주기 뒤")]
+            public Vector2 stance;
+        }
+
+        [Header("제자리 보행 접지 (좌우 대칭 클립)")]
+        [Tooltip("정면 이동 클립만 있으면 추격·배회 중 진행 방향으로 몸을 돌린다.")]
+        public bool faceTravel;
+        public Stride walkStride;
+        public Stride runStride;
+        public string leftToePath;
+        public string rightToePath;
+        [Min(0)] public float maxPlantCorrection;
+
         [Header("공격 모션")]
         [Tooltip("이 모션셋이 담당하는 공격 무기 타입입니다.")]
         public WeaponType attackWeaponType = WeaponType.NoWeapon;

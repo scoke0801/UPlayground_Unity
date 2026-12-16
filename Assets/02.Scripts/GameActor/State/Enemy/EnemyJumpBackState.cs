@@ -1,4 +1,5 @@
 using UnityEngine;
+using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Components;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Manager;
@@ -87,9 +88,9 @@ namespace UPlayGround.State
                 // Jump/Dodge 모션이 없는 몬스터도 상태 전환 성공 직후 Idle로 끝나지 않고
                 // 짧은 물리 후퇴를 수행한다. 원거리 몬스터의 최소 거리 확보를 보장한다.
                 _usesMotionFallback = true;
-                gameActor.Animator.PlayMotion(
-                    UPlayGround.Data.Actor.Animation.MotionTags.Idle,
-                    0.05f);
+                var retreat = EnemyLocomotionHelper.PickFirstAvailable(gameActor.Animator,
+                    MotionTags.Dodge_B, MotionTags.Run_B, MotionTags.Walk_B, MotionTags.Walk, MotionTags.Run);
+                if (retreat != default) gameActor.Animator.PlayMotion(retreat, 0.05f);
             }
         }
 
@@ -119,7 +120,7 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
-            if (!_detection.HasTarget)
+            if (!_detection.HasTarget || (_usesMotionFallback && !_canJumpBack))
                 return;
 
             var dirToTarget = _detection.CurrentTarget.position - motor.TransientPosition;

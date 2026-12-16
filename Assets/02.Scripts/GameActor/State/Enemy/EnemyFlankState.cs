@@ -152,16 +152,16 @@ namespace UPlayGround.State
             }
 
             EnemyLocomotionHelper.UpdateAnim(gameActor, motor, ref _lastLocoKey,
-                EnemyLocomotionHelper.LocoStyle.Run);
+                EnemyLocomotionHelper.LocoStyle.Run, controller.MaxRunMoveSpeed);
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
-            // 이동 방향이 아닌 타겟을 바라보며 이동 (게처럼 옆으로 가는 느낌)
             if (_detection.HasTarget)
             {
                 Vector3 dirToTarget = (_detection.CurrentTarget.position - motor.TransientPosition).normalized;
                 dirToTarget.y = 0;
+                dirToTarget = EnemyLocomotionHelper.Facing(gameActor.Animator, motor.Velocity, dirToTarget);
                 if (dirToTarget.sqrMagnitude > 0.01f)
                 {
                     currentRotation = Quaternion.Slerp(

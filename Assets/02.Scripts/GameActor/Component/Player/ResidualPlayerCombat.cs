@@ -341,7 +341,8 @@ namespace UPlayGround.Components
                     CombatHitDetector.IncludeEnvironmentTargets(_targetLayerMask),
                     _hitTargets,
                     _detectedHits,
-                    includeInvincibleTargets: false);
+                    includeInvincibleTargets: false,
+                    padding: Svc.Party?.ExecutionPolicy?.weaponHitPadding ?? 0f);
             }
 
             bool hitOccurred = false;
@@ -367,7 +368,6 @@ namespace UPlayGround.Components
                     if (result.DamageApplied && result.FinalDamage > 0f)
                     {
                         CompanionHit = true;
-                        CombatFeedbackDispatcher.ShowHitFx(GetHitFxKey(_attackData), hit.HitPoint, hit.AttackDirection);
                         if (hit.Damageable is MonsterActor enemy && enemy.IsAlive() && enemy.BreakGauge != null
                             && enemy.BreakGauge.LinkPartner == _companion && enemy.BreakGauge.IsExposed
                             && enemy.BreakGauge.TryClaimCompanionResponse(enemy.BreakGauge.ExposureSequence))

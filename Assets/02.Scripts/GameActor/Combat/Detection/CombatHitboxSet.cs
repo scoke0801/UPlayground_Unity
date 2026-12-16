@@ -120,7 +120,8 @@ namespace UPlayGround.Combat
             LayerMask targetLayer,
             ISet<IDamageable> ignoredTargets,
             List<CombatHit> results,
-            bool includeInvincibleTargets)
+            bool includeInvincibleTargets,
+            float padding = 0f)
         {
             _frameDamageables.Clear();
             return CombatHitDetector.DetectAttachedHits(
@@ -131,7 +132,8 @@ namespace UPlayGround.Combat
                 ignoredTargets,
                 _frameDamageables,
                 results,
-                includeInvincibleTargets);
+                includeInvincibleTargets,
+                padding);
         }
 
         private void RefreshWithoutRestore()

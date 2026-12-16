@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec172a13026f4964cb820f7217304c30, type: 3}
   m_Name: PlayerExecutionPolicy
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.PlayerExecutionPolicySO
+  weaponHitPadding: 0.35
   searchRange: 2
   searchAngle: 90
   normalHealthRate: 0.3

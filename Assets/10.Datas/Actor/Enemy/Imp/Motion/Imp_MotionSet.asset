@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Imp_MotionSet
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 1.5
+    stance: {x: 0.08333, y: 0.46}
+  runStride:
+    speed: 3
+    stance: {x: 0.04167, y: 0.29}
+  leftToePath: Armature/root/pelvis/thigh_l/calf_l/foot_l/ball_l
+  rightToePath: Armature/root/pelvis/thigh_r/calf_r/foot_r/ball_r
+  maxPlantCorrection: 0.18
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Imp.Attack.1.01
+      Value: {fileID: 11400000, guid: eafb9d5d237d01a41929a4bd4e909d09, type: 2}
+    - Key:
+        value: Imp.Attack.2.02
+      Value: {fileID: 11400000, guid: 2235ea1c2a7762b43a715baeba7d781e, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 990750a01842d344ebc074156e7f18ee, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: e36392c4dd3e9d24c9e6b3a185956327, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 8034e77f3a5733d47961e56378869a91, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 8034e77f3a5733d47961e56378869a91, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 422299fe5e1a8164ab51b860d204582d, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: b325f4b22940f9849bbaf7b548332dae, type: 2}

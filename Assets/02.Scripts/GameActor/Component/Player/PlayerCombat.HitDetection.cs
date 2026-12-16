@@ -165,7 +165,8 @@ namespace UPlayGround.Components
                     hitLayers,
                     _hitTargets,
                     _detectedHits,
-                    includeInvincibleTargets: false);
+                    includeInvincibleTargets: false,
+                    padding: Svc.Party?.ExecutionPolicy?.weaponHitPadding ?? 0f);
             }
 
             CombatResult best = default;

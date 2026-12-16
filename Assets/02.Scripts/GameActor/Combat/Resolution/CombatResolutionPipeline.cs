@@ -49,6 +49,9 @@ namespace UPlayGround.Combat
             else if (request.ProjectileContact.IsValid
                 && !request.ProjectileContact.Runtime.TryCommitHitContact(request.ProjectileContact)) return default;
             CombatResult result = resolvable.ApplyResolvedHit(request, resolved);
+            if ((result.Attacker is CompanionActor && result.Victim is MonsterActor) ||
+                (result.Attacker is MonsterActor && result.Victim is CompanionActor))
+                CombatFeedbackDispatcher.ShowCompanionContact(result);
 
             if (request.Attacker is PlayerActor player && victim is MonsterActor
                 && result.Damage.FinalDamage > 0f) player.NotifyPetBondCombatAction();

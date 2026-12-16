@@ -80,6 +80,18 @@ namespace UPlayGround.Combat
                 center,
                 radius);
 
+        /// <summary>원본과 스윕 이력을 유지하고 이번 질의의 외곽만 늘린다.</summary>
+        public CombatHitboxShape Expanded(float padding)
+        {
+            if (padding <= 0f) return this;
+            return Type switch
+            {
+                CombatHitboxShapeType.Box => Box(Center, Rotation, HalfExtents + Vector3.one * padding),
+                CombatHitboxShapeType.Capsule => Capsule(Center, Point0, Point1, Radius + padding),
+                _ => Sphere(Center, Radius + padding)
+            };
+        }
+
         public static CombatHitboxShape Lerp(
             in CombatHitboxShape from,
             in CombatHitboxShape to,

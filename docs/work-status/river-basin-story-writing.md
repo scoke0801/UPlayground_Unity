@@ -1,5 +1,9 @@
 # River Basin 4km 스토리 저작 상태
 
+## 퀘스트 시나리오와 동료 합류 구간
+
+**초안 작성 · 2026-12-15 · 데이터 변경 없음.** 시작의 마을에서 설산 폐성까지의 퀘스트 라인(기존 출발 의뢰 외 신규 본선 10개·합류 8개), 구간별 경험치 배분, 합류 장면 6곳(설아·화린·세라·레이네·유라·묘령)을 [퀘스트 시나리오](../../Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md)에 썼다. 합류자와 지역의 짝, 사정, 이름은 **신규 제안이라 확정 전**이고 Voice Profile은 초상화·모델 확인 전이라 미확정이다. 연화·묘묘·소꿉친구 합류는 합류 레벨 보정 결정 뒤로 미뤘고 리안은 미배정이다. 경험치 합계는 [밸런스 설계](../../Assets/docs/design/combat/RIVER_BASIN_PROGRESSION_BALANCE_DESIGN.md)의 프로필 `questExp`와 맞췄다. 초견 이해도와 장면 감정은 **사용자 테스트 대기**.
+
 ## 시작의 마을 생활 의뢰
 
 **구현 반영 · 2026-12-02.** 「떠날 채비」 완료와 북서 출구 재방문 경로를 선택 의뢰 「호숫가에서 사는 법」에 연결했다. 장작, 약초, 물고기를 하나씩 얻으면 25골드를 지급한다. 먼저 주운 재료도 집계하며 퀘스트를 추적하는 동안 다음 목표의 위치를 표시한다. 안내 3쪽은 기존 최초 가이드 출력과 저장 경로를 사용한다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-생활-의뢰) · [퀘스트](../../Assets/10.Datas/Quest/quest_sub_river_basin_lakeside_life.asset) · [진행 흐름](../../Assets/10.Datas/Flow/FLOW_RiverBasinComingOfAge.asset) · [가이드](../../Assets/10.Datas/Guide/GuidePopupData_RiverBasinLakesideLife.asset)

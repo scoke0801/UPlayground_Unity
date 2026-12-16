@@ -50,6 +50,7 @@
 
 | 대상 | 현재 판정 | 상태 문서 |
 |---|---|---|
+| 매화 · 한국풍 여성 캐릭터 | 얼굴 단독 3안 중 C를 선정해 B의 면 흐름으로 재조형. 기존 헤어 결합 확인, 전신·리그 미반영. 기존 전신 치마 관통과 플레이 검증 대기 | [얼굴 실험](../work-status/maehwa-face.md) · [후보 비교](../../ArtSource/Hanbok/FaceLab/Compare.html) · [전신](../work-status/maehwa.md) |
 | Usurper·TerrorBringer·SoulEater | TerrorBringer 눈썹·목의 겹비늘을 제거하고 피부 굴곡으로 통합. 18개 클립 표본 확인. 나머지 두 종은 겹비늘 유지. 미술 품질 사용자 확인 대기 | [작업 상태](../work-status/boss-dragons.md#terrorbringer-표면-수정) · [Unity 비교](../work-status/evidence/boss-dragons/TerrorBringerContour.jpg) · [포효 프리뷰](../work-status/evidence/boss-dragons/TerrorBringerContour.mp4) |
 | BossyEnemy·SwordAnimsetPro | ExternalAssets/AnimationOnly에 BossyEnemy 36개 유지·SwordAnimsetPro 123개 이동. 기존 1개 로드 실패. Raon·P09 Armor06·다크나이트 남녀 8개 동작 촬영. 실전 접지·의상 사용자 테스트 대기 | [검증 결과와 영상](../work-status/bossy-sword-humanoid.md) |
 | P09 Builder 얼굴·피부·헤어·홍채 | Silk Face 제작툴 및 기존 에셋 반영. 여성 01 조형 시제품 폐기, 기존 메시 유지. 일괄 적용 후 EditMode와 최종 미술 확인 대기 | [작업 상태](../work-status/p09-silk.md) · [적용 목록](../work-status/evidence/p09-silk/applied.csv) · [전신 36장](../P09SkinComparison/index.html) · [코끝 수정 비교](../P09SkinComparison/nose.html) · [인게임 18장](../work-status/evidence/p09-silk/game/index.html) |

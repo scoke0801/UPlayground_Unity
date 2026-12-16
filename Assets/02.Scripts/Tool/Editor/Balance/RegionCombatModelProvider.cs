@@ -18,7 +18,7 @@ namespace UPlayGround.Tool.Editor.Balance
     /// 런타임과 같은 <see cref="CharacterEffectiveStatCalculator"/>로 접고,
     /// 몬스터는 런타임 <see cref="MonsterStatCalculator.CalculateAtLevel"/> 결과를 쓴다.
     /// </summary>
-    public sealed class RegionCombatModelProvider : IRegionCombatModel
+    public sealed class RegionCombatModelProvider : IRegionCombatModel, IRegionPowerBreakdownModel
     {
         private readonly RegionProgressionProfileSO _profile;
         private readonly Dictionary<string, ActorDefinitionSO> _definitions;
@@ -48,7 +48,22 @@ namespace UPlayGround.Tool.Editor.Balance
             if (_memberCache.TryGetValue((character, level), out RegionCombatantPower cached))
                 return cached;
 
-            Dictionary<AttributeId, float> stats = CalculateMemberStats(character, level);
+            RegionCombatantPower power = ToPower(CalculateMemberStats(character, level));
+            _memberCache[(character, level)] = power;
+            return power;
+        }
+
+        /// <summary>전투력 기여 분해용. 스킬 투자나 장비 밴드를 뺀 능력치를 계산한다(캐시하지 않는다).</summary>
+        public RegionCombatantPower GetMember(CharacterActorType character, int level, bool includeSkills, bool includeEquipment)
+        {
+            level = Mathf.Max(1, level);
+            if (includeSkills && includeEquipment)
+                return GetMember(character, level);
+            return ToPower(CalculateMemberStats(character, level, includeSkills, includeEquipment));
+        }
+
+        private RegionCombatantPower ToPower(Dictionary<AttributeId, float> stats)
+        {
             float attack = Get(stats, Ids.AttackPower);
             float critRate = Mathf.Clamp01(Get(stats, Ids.CritRate));
             float critMultiplier = Mathf.Max(1f, Get(stats, Ids.CritMultiplier));
@@ -57,9 +72,7 @@ namespace UPlayGround.Tool.Editor.Balance
             float defense = Mathf.Clamp(Get(stats, Ids.Defense), 0f, 0.9f);
 
             float dps = _profile.referenceLoopDps * attack * (1f + critRate * (critMultiplier - 1f)) * attackSpeed;
-            var power = new RegionCombatantPower(dps, health / (1f - defense));
-            _memberCache[(character, level)] = power;
-            return power;
+            return new RegionCombatantPower(dps, health / (1f - defense));
         }
 
         public bool TryGetMonster(RegionEncounter encounter, int level, out RegionMonsterPower power)
@@ -98,11 +111,16 @@ namespace UPlayGround.Tool.Editor.Balance
 
         /// <summary>레벨별 기대 스탯. 포인트는 트리 전체 비용 대비 비율로 모든 스탯 노드에 고르게 투자한 것으로 본다.</summary>
         public Dictionary<AttributeId, float> CalculateMemberStats(CharacterActorType character, int level)
+            => CalculateMemberStats(character, level, true, true);
+
+        public Dictionary<AttributeId, float> CalculateMemberStats(CharacterActorType character, int level, bool includeSkills, bool includeEquipment)
         {
             _growth.TryGetValue(character, out PartyMemberGrowthSO growth);
             var modifiers = new List<SkillStatModifierEntry>();
-            AddSkillInvestment(character, level, modifiers);
-            AddEquipmentBand(level, modifiers);
+            if (includeSkills)
+                AddSkillInvestment(character, level, modifiers);
+            if (includeEquipment)
+                AddEquipmentBand(level, modifiers);
             return CharacterEffectiveStatCalculator.Calculate(PartyPowerCalculator.CalculateBaseStats(growth), null, modifiers);
         }
 

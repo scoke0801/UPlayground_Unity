@@ -101,6 +101,10 @@ Player 검증 전 MonsterRespawnSettings 등록을 반영한 Addressables 재빌
 
 `PartyManager.cs`(궁극기 합동 공격 작업 중)와 `MonsterActor.cs`(보스 등장 작업 중)에는 경험치 분배·보상 레벨 전달만 국소 수정했다. 후속 작업에서 PartyConfig의 벤치 비율만 변경했다. `FieldBosses`·보스 프로필·동료 코드는 건드리지 않았다. 배치 명세 HTML은 다른 작업의 W08 좌표 변경을 보존한 채 해당 행만 고쳤다.
 
+## 후속 확장
+
+말미 전투·톱니·동료 격차·저숙련 성향·재생성 효율·드랍 기대값 열을 추가했다. 구현·실행 결과는 [구간별 성장·전투 밸런스 설계 상태](river-basin-progression-balance.md#시뮬레이터-확장p1--구현-범위)에 있다.
+
 ## 다시 실행하는 법
 
 툴 런처 → 게임플레이 / 밸런스 / 권역 성장 시뮬레이션 → [실행]. 경험치 비율·등급 배율은 `MonsterRespawnSettings`, 레벨 차 계수는 `LevelCurve_Default`, 파티·장비 밴드·합격 기준·종 규칙은 프로필 SO에서 고친다.

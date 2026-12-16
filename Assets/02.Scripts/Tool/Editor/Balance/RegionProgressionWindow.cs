@@ -160,6 +160,7 @@ namespace UPlayGround.Tool.Editor.Balance
                 Header("획득 EXP", 80f);
                 Header("동료 레벨", 120f);
                 Header("처치 시간 단독(파티) · 위험도", 300f);
+                Header("톱니·동료격차·재생성·드랍", 330f);
                 Header("판정", 90f);
             }
 
@@ -176,6 +177,7 @@ namespace UPlayGround.Tool.Editor.Balance
                     GUILayout.Label(step.ExpGained.ToString("N0"), GUILayout.Width(80f));
                     GUILayout.Label(FormatMembers(step), GUILayout.Width(120f));
                     GUILayout.Label(FormatCombat(step), GUILayout.Width(300f));
+                    GUILayout.Label(FormatExtras(step, _profile), GUILayout.Width(330f));
                     DrawVerdict(step.Verdict, 90f);
                 }
             }
@@ -263,6 +265,32 @@ namespace UPlayGround.Tool.Editor.Balance
             return sb.ToString();
         }
 
+        /// <summary>말미 톱니(○/×), 등급별 동료 격차(한도 초과 !), 재생성 효율(상한 초과 !), 첫 처치 드랍 기대값.</summary>
+        private static string FormatExtras(RegionStepResult step, RegionProgressionProfileSO profile)
+        {
+            var sb = new StringBuilder();
+            sb.Append(step.ExitCombat == null ? "톱니 -" : step.SawtoothHolds ? "톱니 ○" : "톱니 ×");
+            if (step.Combat != null)
+            {
+                foreach (RegionGradeCombat grade in step.Combat.Grades)
+                {
+                    sb.Append("  ").Append(GradeLabel(grade.Grade)).Append(" 동료×").Append(grade.CompanionRatio.ToString("0.00"));
+                    if (!grade.CompanionGapWithinLimit)
+                        sb.Append('!');
+                }
+            }
+
+            sb.Append($"  재생 {step.RespawnExpRatio:0.00}");
+            if (step.RespawnExpRatio > profile.respawnEfficiencyMax)
+                sb.Append('!');
+            sb.Append($"  재료 {step.ExpectedMaterials:0.#}/장비 {step.ExpectedEquipment:0.#}");
+            if (step.HasPowerShare)
+                sb.Append($"  기여 스킬{step.SkillShare * 100f:0}/장비{step.EquipmentShare * 100f:0}/동료{step.CompanionShare * 100f:0}%");
+            if (step.SetChainSessions > 0f)
+                sb.Append($"  세트사슬 {step.SetChainSessions:0.0}회[설계]");
+            return sb.ToString();
+        }
+
         private static string GradeLabel(MonsterActorGrade grade) => grade switch
         {
             MonsterActorGrade.Weak => "약",
@@ -323,14 +351,14 @@ namespace UPlayGround.Tool.Editor.Balance
                 sb.AppendLine();
                 sb.AppendLine($"### {route.Route.routeName} / {route.Style.styleName} — {detailModel}");
                 sb.AppendLine();
-                sb.AppendLine("| 권역 | 목표 | 도착→이탈 | 배치 최소/중앙/최대 | 중앙 차 | 최대 차 | 획득 EXP | 동료 레벨 | 처치 시간 단독(파티)·위험도 중앙/최대 | 판정 |");
-                sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
+                sb.AppendLine("| 권역 | 목표 | 도착→이탈 | 배치 최소/중앙/최대 | 중앙 차 | 최대 차 | 획득 EXP | 동료 레벨 | 처치 시간 단독(파티)·위험도 중앙/최대 | 톱니·동료격차·재생성·드랍 | 판정 |");
+                sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|");
                 foreach (RegionStepResult step in route.Steps)
                 {
                     string levels = step.EncounterCount > 0 ? $"{step.MinLevel}/{step.MedianLevel}/{step.MaxLevel}" : "-";
                     string median = step.EncounterCount > 0 ? $"{step.MedianGap:+0;-0;0}" : "-";
                     string max = step.EncounterCount > 0 ? $"{step.MaxGap:+0;-0;0}" : "-";
-                    sb.AppendLine($"| {step.Region.displayName} ({step.Region.regionId}) | {step.Region.targetLevelMin}–{step.Region.targetLevelMax} | {step.ArrivalLevel}→{step.ExitLevel} | {levels} | {median} | {max} | {step.ExpGained:N0} | {FormatMembers(step)} | {FormatCombat(step)} | {ToKorean(step.Verdict)} |");
+                    sb.AppendLine($"| {step.Region.displayName} ({step.Region.regionId}) | {step.Region.targetLevelMin}–{step.Region.targetLevelMax} | {step.ArrivalLevel}→{step.ExitLevel} | {levels} | {median} | {max} | {step.ExpGained:N0} | {FormatMembers(step)} | {FormatCombat(step)} | {FormatExtras(step, profile)} | {ToKorean(step.Verdict)} |");
                 }
             }
 

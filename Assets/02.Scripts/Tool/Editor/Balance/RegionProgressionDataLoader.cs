@@ -162,6 +162,7 @@ namespace UPlayGround.Tool.Editor.Balance
                 level = region != null && region.defaultPlacementLevel > 0 ? region.defaultPlacementLevel : definitionLevel;
 
             MonsterActorGrade grade = definition.EffectiveGrade;
+            RegionDropEstimator.Estimate(definition.EffectiveDropTable, out float materials, out float equipment);
             return new RegionEncounter
             {
                 CellId = record.cellId,
@@ -177,6 +178,8 @@ namespace UPlayGround.Tool.Editor.Balance
                 LevelFromFallback = fallback,
                 LevelIsLabelOnly = definition.EffectiveMonsterScaling == null,
                 IsPermanent = grade == MonsterActorGrade.Boss || !string.IsNullOrEmpty(record.monsterDefeatedFlag),
+                ExpectedMaterials = materials,
+                ExpectedEquipment = equipment,
             };
         }
 

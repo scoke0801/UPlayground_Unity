@@ -62,6 +62,19 @@ namespace UPlayGround.Data.Balance
         [Range(0f, 1f), Tooltip("벤치 캐릭터 경험치 비율(PartyConfig.reserveMemberExpRate와 맞춘다).")]
         public float reserveMemberExpRate = 0.5f;
 
+        [Min(0), Tooltip("PartyConfig.joinLevelBelowTop과 맞춘다. 0이면 합류자가 시작 레벨로 들어온다(현행). 양수면 합류 시 파티 최고 레벨에서 이 값을 뺀 레벨로 들어온다.")]
+        public int joinLevelBelowTop = 0;
+
+        [Header("재생성 모델")]
+        [Min(0f), Tooltip("가정값. 재생성 한 바퀴가 도는 동안 흐르는 게임 일수. 0이면 재생성 개체가 배치 레벨 그대로라고 본다(현행 근사). 양수면 MonsterRespawnSettings의 레벨 상승식(경과일·재생성 횟수)을 적용한다.")]
+        public float respawnGameDaysPerCycle = 0f;
+
+        [Min(0f), Tooltip("MonsterRespawnSettings의 첫 재생성 경험치 배율과 맞춘다(감쇠 구현 전에는 1). 재생성 한 바퀴 경험치에 곱한다.")]
+        public float respawnExpMultiplier = 1f;
+
+        [Tooltip("true면 재생성 경험치를 올라간 레벨이 아니라 배치 레벨 기준으로 계산한다(능력치와 위험은 올라간 레벨 그대로). 구현 전 비교용 가정이며 기본 false는 현행이다.")]
+        public bool respawnExpUsesBaseLevel = false;
+
         [Header("전투 가정")]
         [Min(0f), Tooltip("공격력 1.0 캐릭터의 기본 공격 루프 DPS. 아이템 경제 기준 DPS(B1 82)와 맞춘 값.")]
         public float referenceLoopDps = 55f;
@@ -71,6 +84,23 @@ namespace UPlayGround.Data.Balance
 
         [Tooltip("레벨 구간별 장비 밴드 가정. levelMin 오름차순.")]
         public List<RegionEquipmentBand> equipmentBands = new();
+
+        [Header("동료 격차·재생성 기준")]
+        [Min(1f), Tooltip("동료 없이 처치하는 시간 ÷ 동료 포함 처치 시간의 일반·정예·약체 한도.")]
+        public float companionGapNormalMax = 1.35f;
+
+        [Min(1f), Tooltip("같은 비율의 보스 한도.")]
+        public float companionGapBossMax = 1.40f;
+
+        [Range(0f, 1f), Tooltip("재생성 한 바퀴의 경험치 ÷ 첫 처치 경험치 상한(과도한 파밍 방지). 레벨 차 보정 포함 근사.")]
+        public float respawnEfficiencyMax = 0.5f;
+
+        [Range(0f, 0.9f), Tooltip("권역 안 톱니 판정: 말미의 일반 단독 처치 시간과 위험도가 도착보다 최소 이만큼(비율) 줄어야 한다. 0이면 조금이라도 줄면 통과.")]
+        public float sawtoothMinDrop = 0.10f;
+
+        [Header("골드(설계 기대값)")]
+        [Tooltip("골드 경제는 아직 구현되지 않았다. 아이템 경제 설계 7-4절의 값을 그대로 입력한 기대값이며 실측이 아니다. levelMin 오름차순.")]
+        public List<RegionGoldBand> goldBands = new();
 
         [Header("합격 기준")]
         public RegionTimeRange weakTtk = new() { min = 1f, max = 2f };
@@ -183,6 +213,19 @@ namespace UPlayGround.Data.Balance
         public float critAdd;
     }
 
+    /// <summary>레벨 구간별 골드 수지 가정(아이템 경제 설계 7-4절 기대값).</summary>
+    [Serializable]
+    public sealed class RegionGoldBand
+    {
+        [Min(1)] public int levelMin = 1;
+        [Min(0f), Tooltip("20분 세션당 골드 유입 기대값.")]
+        public float sessionIncome = 1000f;
+        [Min(0f), Tooltip("방어구 한 부위 I~III 단계 제작 골드 합.")]
+        public float slotChainGold;
+        [Min(0f), Tooltip("무기 한 밴드 승급 골드.")]
+        public float weaponPromoteGold;
+    }
+
     /// <summary>처치 시간 허용 범위(초).</summary>
     [Serializable]
     public struct RegionTimeRange
@@ -211,5 +254,11 @@ namespace UPlayGround.Data.Balance
         [Min(0f), Tooltip("권역을 떠나기 전 재생성 조우를 추가로 몇 번 전부 처치하는가.")]
         public float respawnClears;
         [Range(0f, 1f)] public float questCompletionRatio = 0.5f;
+
+        [Range(0.1f, 1f), Tooltip("가정값. 조작 캐릭터의 실제 딜 가동률 배율(1 = 기준 DPS). 숙련이 낮으면 낮춘다. 전투 판정에만 쓰고 경험치에는 쓰지 않는다.")]
+        public float damageUptime = 1f;
+
+        [Min(0.1f), Tooltip("가정값. 피격 위험도 배율(1 = 기준). 회피·가드를 못 하면 높인다. 전투 판정에만 쓴다.")]
+        public float damageTakenMultiplier = 1f;
     }
 }

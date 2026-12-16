@@ -323,6 +323,276 @@ namespace UPlayGround.Combat.Tests
             Assert.AreEqual(3, report.Warnings.Count, "label-only, fallback level, zero exp");
         }
 
+        /// <summary>레벨에 비례해 강해지는 파티원과 고정 몬스터. 체력 100·방어 0·공격 1, Lv.1 파티원 유효 체력 100이 위험도 1이다.</summary>
+        private sealed class LinearCombatModel : IRegionCombatModel
+        {
+            public float ReferenceDanger => 0.01f;
+
+            public RegionCombatantPower GetMember(CharacterActorType character, int level)
+                => new RegionCombatantPower(10f * level, 100f * level);
+
+            public bool TryGetMonster(RegionEncounter encounter, int level, out RegionMonsterPower power)
+            {
+                power = new RegionMonsterPower(100f, 0f, 1f);
+                return true;
+            }
+        }
+
+        private RegionStepResult RunFirstStep(float uptime = 1f, float taken = 1f, bool withCompanion = false)
+        {
+            _profile.playStyles[0].damageUptime = uptime;
+            _profile.playStyles[0].damageTakenMultiplier = taken;
+            if (withCompanion)
+            {
+                _profile.party.Add(new RegionPartyMember { character = CharacterActorType.Raon, battleMember = true });
+                _profile.party.Add(new RegionPartyMember { character = CharacterActorType.Lili, battleMember = true });
+            }
+
+            var encounters = new List<RegionEncounter> { Encounter("A01", "A", 1, 250) };
+            RegionSimulationReport report = RegionProgressionSimulator.Run(
+                _profile, encounters, FlatCurve, RegionExpRewardModel.DefinitionFlat,
+                RegionProgressionSimulator.DefaultLevelCap, new LinearCombatModel());
+            return report.Routes[0].Steps[0];
+        }
+
+        [Test]
+        public void Run_ExitCombatIsStrongerThanArrival_SoSawtoothHolds()
+        {
+            RegionStepResult step = RunFirstStep();
+
+            Assert.AreEqual(1, step.ArrivalLevel);
+            Assert.AreEqual(3, step.ExitLevel);
+            Assert.AreEqual(10f, step.Combat.FindGrade(MonsterActorGrade.Normal).MedianSoloTtk, 1e-3f);
+            Assert.AreEqual(100f / 30f, step.ExitCombat.FindGrade(MonsterActorGrade.Normal).MedianSoloTtk, 1e-3f);
+            Assert.IsTrue(step.SawtoothHolds);
+        }
+
+        /// <summary>스킬 ×2 DPS, 장비 ×1.5 DPS·×2 체력으로 분해가 기대 비율을 내는지 확인하는 모델.</summary>
+        private sealed class BreakdownCombatModel : IRegionCombatModel, IRegionPowerBreakdownModel
+        {
+            public float ReferenceDanger => 0.01f;
+
+            public RegionCombatantPower GetMember(CharacterActorType character, int level) => GetMember(character, level, true, true);
+
+            public RegionCombatantPower GetMember(CharacterActorType character, int level, bool includeSkills, bool includeEquipment)
+                => new RegionCombatantPower(10f * level * (includeSkills ? 2f : 1f) * (includeEquipment ? 1.5f : 1f), 100f * level * (includeEquipment ? 2f : 1f));
+
+            public bool TryGetMonster(RegionEncounter encounter, int level, out RegionMonsterPower power)
+            {
+                power = new RegionMonsterPower(100f, 0f, 1f);
+                return true;
+            }
+        }
+
+        [Test]
+        public void Run_PowerBreakdown_SplitsSkillEquipmentAndCompanionByLogRatio()
+        {
+            RegionSimulationReport report = RegionProgressionSimulator.Run(
+                _profile, new List<RegionEncounter> { Encounter("A01", "A", 1, 250) }, FlatCurve, RegionExpRewardModel.DefinitionFlat,
+                RegionProgressionSimulator.DefaultLevelCap, new BreakdownCombatModel());
+            RegionStepResult step = report.Routes[0].Steps[0];
+
+            Assert.IsTrue(step.HasPowerShare);
+            Assert.AreEqual(0.3869f, step.SkillShare, 1e-3f, "ln√2 ÷ (ln√2 + ln√3)");
+            Assert.AreEqual(0.6131f, step.EquipmentShare, 1e-3f);
+            Assert.AreEqual(0f, step.CompanionShare, 1e-4f, "동료 없음");
+            Assert.AreEqual(1f, step.SkillShare + step.EquipmentShare + step.CompanionShare, 1e-4f);
+        }
+
+        [Test]
+        public void Run_ModelWithoutBreakdown_LeavesPowerShareEmpty()
+        {
+            Assert.IsFalse(RunFirstStep().HasPowerShare);
+        }
+
+        [Test]
+        public void Run_SawtoothRequiresMinimumRelativeDrop()
+        {
+            var encounters = new List<RegionEncounter> { Encounter("A01", "A", 1, 100) };
+            _profile.sawtoothMinDrop = 0.1f;
+            Assert.IsTrue(RegionProgressionSimulator.Run(_profile, encounters, FlatCurve, RegionExpRewardModel.DefinitionFlat,
+                RegionProgressionSimulator.DefaultLevelCap, new LinearCombatModel()).Routes[0].Steps[0].SawtoothHolds, "Lv.1→2: 처치 시간 −50%");
+
+            _profile.sawtoothMinDrop = 0.6f;
+            Assert.IsFalse(RegionProgressionSimulator.Run(_profile, encounters, FlatCurve, RegionExpRewardModel.DefinitionFlat,
+                RegionProgressionSimulator.DefaultLevelCap, new LinearCombatModel()).Routes[0].Steps[0].SawtoothHolds, "−50%는 −60% 요구에 못 미침");
+        }
+
+        [Test]
+        public void JoinLevelPolicy_FollowsRosterTopWithoutLoweringInitialOrExceedingCap()
+        {
+            Assert.AreEqual(1, PartyJoinLevelPolicy.ResolveJoinLevel(1, 100, 18, 0), "0이면 현행");
+            Assert.AreEqual(15, PartyJoinLevelPolicy.ResolveJoinLevel(1, 100, 18, 3));
+            Assert.AreEqual(5, PartyJoinLevelPolicy.ResolveJoinLevel(5, 100, 3, 3), "시작 레벨보다 낮추지 않는다");
+            Assert.AreEqual(10, PartyJoinLevelPolicy.ResolveJoinLevel(1, 10, 18, 3), "상한 클램프");
+            Assert.AreEqual(1, PartyJoinLevelPolicy.ResolveJoinLevel(1, 100, 0, 3), "최고 레벨이 없으면 1");
+        }
+
+        [Test]
+        public void Run_JoinLevelBelowTop_LiftsLateJoinerAndKeepsDefaultBehavior()
+        {
+            _profile.party.Add(new RegionPartyMember { character = CharacterActorType.Raon, battleMember = true });
+            _profile.party.Add(new RegionPartyMember { character = CharacterActorType.Lili, joinRegionId = "W", battleMember = false });
+            var encounters = new List<RegionEncounter> { Encounter("A01", "A", 1, 600), Encounter("W01", "W", 5, 0) };
+
+            int Joiner() => RegionProgressionSimulator.Run(_profile, encounters, FlatCurve, RegionExpRewardModel.DefinitionFlat)
+                .Routes[0].Steps[1].Members[1].Arrival;
+
+            Assert.AreEqual(1, Joiner(), "기본값은 시작 레벨");
+            _profile.joinLevelBelowTop = 2;
+            Assert.AreEqual(5, Joiner(), "주인공 Lv.7 − 2");
+        }
+
+        [Test]
+        public void Run_RespawnLevelModel_RaisesRespawnExpAndAppliesMultiplier()
+        {
+            var settings = ScriptableObject.CreateInstance<MonsterRespawnSettingsSO>();
+            try
+            {
+                settings.sameLevelKillExpRatio = 0.1f;
+                settings.levelUpPerGameDay = 0.5f;
+                settings.respawnCountPerLevel = 3;
+                settings.maxRespawnLevelBonus = 20;
+                _profile.respawnSettings = settings;
+                var encounters = new List<RegionEncounter> { Encounter("A01", "A", 10, 1) };
+
+                float Ratio() => RegionProgressionSimulator.Run(_profile, encounters, FlatCurve, RegionExpRewardModel.LevelCurve)
+                    .Routes[0].Steps[0].RespawnExpRatio;
+
+                Assert.AreEqual(1f, Ratio(), 1e-4f, "기본: 같은 레벨");
+                _profile.respawnGameDaysPerCycle = 10f;
+                Assert.AreEqual(581f / 316f, Ratio(), 0.02f, "Lv.10→15: 필요 경험치 비 (15/10)^1.5");
+                _profile.respawnExpMultiplier = 0.5f;
+                Assert.AreEqual(0.5f * 581f / 316f, Ratio(), 0.02f);
+                _profile.respawnExpUsesBaseLevel = true;
+                Assert.AreEqual(0.5f, Ratio(), 1e-3f, "배치 레벨 기준이면 레벨 상승이 경험치를 올리지 않는다");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
+        [Test]
+        public void Run_SetChainSessions_UsesGoldBandAtExitLevel()
+        {
+            _profile.goldBands.Add(new RegionGoldBand { levelMin = 1, sessionIncome = 1000f, slotChainGold = 190f });
+            _profile.goldBands.Add(new RegionGoldBand { levelMin = 3, sessionIncome = 1500f, slotChainGold = 620f });
+
+            RegionStepResult step = RegionProgressionSimulator.Run(
+                _profile, new List<RegionEncounter> { Encounter("A01", "A", 1, 250) }, FlatCurve, RegionExpRewardModel.DefinitionFlat).Routes[0].Steps[0];
+
+            Assert.AreEqual(3, step.ExitLevel);
+            Assert.AreEqual(5f * 620f / 1500f, step.SetChainSessions, 1e-4f);
+        }
+
+        [Test]
+        public void Run_WithoutLeveling_SawtoothDoesNotHold()
+        {
+            var encounters = new List<RegionEncounter> { Encounter("A01", "A", 1, 0) };
+            RegionSimulationReport report = RegionProgressionSimulator.Run(
+                _profile, encounters, FlatCurve, RegionExpRewardModel.DefinitionFlat,
+                RegionProgressionSimulator.DefaultLevelCap, new LinearCombatModel());
+
+            Assert.IsFalse(report.Routes[0].Steps[0].SawtoothHolds, "레벨이 그대로면 진입과 말미가 같다");
+        }
+
+        [Test]
+        public void Run_CompanionGap_MatchesSoloOverPartyAndJudgesLimit()
+        {
+            _profile.companionDamageUptime = 0.35f;
+            _profile.companionGapNormalMax = 1.3f;
+            RegionGradeCombat tight = RunFirstStep(withCompanion: true).Combat.FindGrade(MonsterActorGrade.Normal);
+            Assert.AreEqual(1.35f, tight.CompanionRatio, 1e-3f);
+            Assert.IsFalse(tight.CompanionGapWithinLimit, "1.35 > 한도 1.3");
+
+            _profile.party.Clear();
+            _profile.companionGapNormalMax = 1.35f;
+            Assert.IsTrue(RunFirstStep(withCompanion: true).Combat.FindGrade(MonsterActorGrade.Normal).CompanionGapWithinLimit, "한도와 같으면 통과");
+
+            _profile.party.Clear();
+            _profile.companionGapNormalMax = 1.4f;
+            RegionGradeCombat loose = RunFirstStep(withCompanion: true).Combat.FindGrade(MonsterActorGrade.Normal);
+            Assert.IsTrue(loose.CompanionGapWithinLimit);
+        }
+
+        [Test]
+        public void Run_DefaultStyleKeepsCombatBaseline_AndLowSkillStyleOnlyChangesCombat()
+        {
+            RegionGradeCombat baseline = RunFirstStep().Combat.FindGrade(MonsterActorGrade.Normal);
+            RegionStepResult lowSkill = RunFirstStep(uptime: 0.5f, taken: 2f);
+            RegionGradeCombat low = lowSkill.Combat.FindGrade(MonsterActorGrade.Normal);
+
+            Assert.AreEqual(baseline.MedianSoloTtk * 2f, low.MedianSoloTtk, 1e-3f, "딜 가동률 절반 → 처치 시간 2배");
+            Assert.AreEqual(baseline.MedianDanger * 2f, low.MedianDanger, 1e-3f);
+            Assert.AreEqual(3, lowSkill.ExitLevel, "숙련 가정은 경험치를 바꾸지 않는다");
+        }
+
+        [Test]
+        public void Run_RespawnRatio_ExcludesPermanentEncountersFromRespawn()
+        {
+            var boss = Encounter("A09", "A", 1, 100);
+            boss.Grade = MonsterActorGrade.Boss;
+            boss.IsPermanent = true;
+            var encounters = new List<RegionEncounter> { Encounter("A01", "A", 1, 100), boss };
+
+            RegionSimulationReport report = RegionProgressionSimulator.Run(
+                _profile, encounters, FlatCurve, RegionExpRewardModel.DefinitionFlat);
+
+            Assert.AreEqual(0.5f, report.Routes[0].Steps[0].RespawnExpRatio, 1e-4f, "일반 100 ÷ (일반 100 + 보스 100)");
+        }
+
+        [Test]
+        public void Run_ExpectedDrops_FollowClearRatioAndSkippedBosses()
+        {
+            _profile.playStyles[0].encounterClearRatio = 0.5f;
+            _profile.playStyles[0].fightsBosses = false;
+            RegionEncounter normal = Encounter("A01", "A", 1, 10);
+            normal.ExpectedMaterials = 4f;
+            normal.ExpectedEquipment = 2f;
+            RegionEncounter boss = Encounter("A09", "A", 1, 10);
+            boss.Grade = MonsterActorGrade.Boss;
+            boss.ExpectedMaterials = 100f;
+
+            RegionStepResult step = RegionProgressionSimulator.Run(
+                _profile, new List<RegionEncounter> { normal, boss }, FlatCurve, RegionExpRewardModel.DefinitionFlat).Routes[0].Steps[0];
+
+            Assert.AreEqual(2f, step.ExpectedMaterials, 1e-4f);
+            Assert.AreEqual(1f, step.ExpectedEquipment, 1e-4f);
+        }
+
+        [Test]
+        public void DropEstimator_SplitsEquipmentAndMaterialsByExpectedCount()
+        {
+            var table = ScriptableObject.CreateInstance<UPlayGround.Data.Enemy.EnemyDropTableSO>();
+            var material = ScriptableObject.CreateInstance<UPlayGround.Data.Item.ItemSO>();
+            var equipment = ScriptableObject.CreateInstance<UPlayGround.Data.Item.EquipmentSO>();
+            try
+            {
+                table.dropItems.Add(new UPlayGround.Data.Item.ItemDropList { itemData = material, rate = 50f, minimumDropCount = 1, maximumDropCount = 3 });
+                table.weightedGroups.Add(new UPlayGround.Data.Item.WeightedItemDropGroup
+                {
+                    rolls = 2,
+                    noDropWeight = 1f,
+                    entries = new List<UPlayGround.Data.Item.WeightedItemDropEntry>
+                    {
+                        new() { itemData = equipment, weight = 1f },
+                    },
+                });
+
+                RegionDropEstimator.Estimate(table, out float materials, out float equipments);
+
+                Assert.AreEqual(1f, materials, 1e-4f, "50% × 평균 2개");
+                Assert.AreEqual(1f, equipments, 1e-4f, "2회 × 1/(1+1)");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(table);
+                UnityEngine.Object.DestroyImmediate(material);
+                UnityEngine.Object.DestroyImmediate(equipment);
+            }
+        }
+
         private static RegionEncounter Encounter(string cell, string region, int level, long exp, float x = 0f, float z = 0f)
         {
             return new RegionEncounter

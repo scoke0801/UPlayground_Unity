@@ -43,7 +43,7 @@ MonoBehaviour:
     - W
     anchorXZ: {x: 1250, y: 2050}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 1600
   - regionId: P
     displayName: "\uB0A8\uBD80\uD56D\uAD6C"
     tier: 1
@@ -53,7 +53,7 @@ MonoBehaviour:
     - P
     anchorXZ: {x: 2700, y: 450}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 1600
   - regionId: Q
     displayName: "\uCC44\uC11D\uC7A5"
     tier: 1
@@ -63,7 +63,7 @@ MonoBehaviour:
     - Q
     anchorXZ: {x: 2900, y: 2250}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 1600
   - regionId: ES
     displayName: "\uB3D9\uC548"
     tier: 1
@@ -75,7 +75,7 @@ MonoBehaviour:
     - E03
     anchorXZ: {x: 3300, y: 1100}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 1600
   - regionId: M
     displayName: "\uC9C0\uD558\uAC31\uB3C4"
     tier: 2
@@ -85,7 +85,7 @@ MonoBehaviour:
     - M
     anchorXZ: {x: 3220, y: 2230}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 3300
   - regionId: D
     displayName: "\uB3D9\uBD80\uC0AC\uB9C9"
     tier: 2
@@ -95,38 +95,38 @@ MonoBehaviour:
     - D
     anchorXZ: {x: 3650, y: 1500}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 3300
   - regionId: N
     displayName: "\uBD81\uBD80\uB2AA"
     tier: 3
-    targetLevelMin: 17
-    targetLevelMax: 25
+    targetLevelMin: 15
+    targetLevelMax: 21
     cellIdPrefixes:
     - N
     anchorXZ: {x: 2200, y: 2850}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 5300
   - regionId: IS
     displayName: "\uC678\uACFD \uC12C"
     tier: 3
-    targetLevelMin: 17
-    targetLevelMax: 25
+    targetLevelMin: 16
+    targetLevelMax: 21
     cellIdPrefixes:
     - E04
     - E05
     anchorXZ: {x: 1080, y: 900}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 5300
   - regionId: F
     displayName: "\uC124\uC0B0"
     tier: 3
-    targetLevelMin: 17
+    targetLevelMin: 20
     targetLevelMax: 25
     cellIdPrefixes:
     - F
     anchorXZ: {x: 3050, y: 3150}
     defaultPlacementLevel: 0
-    questExp: 0
+    questExp: 7200
   routes:
   - routeName: "\uC11C\uCABD \uBA3C\uC800"
     regionOrder:
@@ -182,16 +182,30 @@ MonoBehaviour:
     fightsBosses: 0
     respawnClears: 0
     questCompletionRatio: 0.5
+    damageUptime: 1
+    damageTakenMultiplier: 1
   - styleName: "\uBCF4\uD1B5"
     encounterClearRatio: 0.8
     fightsBosses: 1
     respawnClears: 0
     questCompletionRatio: 0.8
+    damageUptime: 1
+    damageTakenMultiplier: 1
   - styleName: "\uC644\uC804 \uACF5\uB7B5+\uC7AC\uC0AC\uB0E5 1\uD68C"
     encounterClearRatio: 1
     fightsBosses: 1
     respawnClears: 1
     questCompletionRatio: 1
+    damageUptime: 1
+    damageTakenMultiplier: 1
+  - styleName: "\uC800\uC219\uB828(\uAC00\uC815: \uB51C \uAC00\uB3D9 75%, \uD53C\uACA9
+      \uC704\uD5D8 \xD71.4)"
+    encounterClearRatio: 0.6
+    fightsBosses: 1
+    respawnClears: 0
+    questCompletionRatio: 0.6
+    damageUptime: 0.75
+    damageTakenMultiplier: 1.4
   rewardModel: 2
   placementExpPerLevelRate: 0.08
   party:
@@ -228,6 +242,23 @@ MonoBehaviour:
     attackBonus: 0.38
     defenseAdd: 0.0086
     critAdd: 0.1
+  companionGapNormalMax: 1.35
+  companionGapBossMax: 1.4
+  respawnEfficiencyMax: 0.5
+  sawtoothMinDrop: 0.1
+  goldBands:
+  - levelMin: 1
+    sessionIncome: 550
+    slotChainGold: 190
+    weaponPromoteGold: 400
+  - levelMin: 6
+    sessionIncome: 1250
+    slotChainGold: 620
+    weaponPromoteGold: 1000
+  - levelMin: 11
+    sessionIncome: 1700
+    slotChainGold: 1630
+    weaponPromoteGold: 2400
   weakTtk:
     min: 1
     max: 2

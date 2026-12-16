@@ -1580,7 +1580,9 @@ namespace UPlayGround.Manager
             int initialLevel = _growthLookup.TryGetValue(type, out var growth) && growth != null
                 ? Mathf.Clamp(growth.initialLevel, 1, Mathf.Max(1, growth.levelCap))
                 : 1;
-            _levels[type] = initialLevel;
+            // 이 시점에 type은 아직 _levels에 없어 로스터 최고 레벨은 기존 보유자만 반영한다.
+            _levels[type] = PartyJoinLevelPolicy.ResolveJoinLevel(
+                initialLevel, LevelCapOf(type), GetRosterTopLevel(), _config?.joinLevelBelowTop ?? 0);
         }
 
         private void InitializePartyStates()

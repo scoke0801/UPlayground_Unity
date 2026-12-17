@@ -4,7 +4,15 @@
 
 ### 임프 발 접지
 
-[실제 교전](evidence/companion-combat/imp-footing-play.mp4) · [정속과 반속 좌우 비교](evidence/companion-combat/imp-footing.mp4)
+[전투 이동과 발 접지 스킬](../../.claude/skills/uplayground-locomotion/SKILL.md)과 [기록 분석 도구](../../.claude/skills/uplayground-locomotion/references/measure.md)를 등록했다. Codex 호출명은 `$uplayground-locomotion`이다. 기존 기록으로 3.00배 초과 검출과 1.30배 통과, 양발 지지 변위 재현을 확인했다. 누락 프레임·비유한 수·빈 입력은 오류로 처리한다. 저장소 원본과 사용자 등록 항목의 형식 검사를 통과했다.
+
+[속도 조정 후 교전](evidence/companion-combat/imp-pace-play.mp4) · [출발 시점을 맞춘 전후 비교](evidence/companion-combat/imp-pace-comparison.mp4)
+
+- 임프 모션 설정으로 지상 배회·순찰은 최대 1.8m/s, 추격·측면 접근·거리 확보는 최대 3.9m/s로 제한한다. 가속 12m/s², 제동 18m/s²이며 추격 시 남은 거리에 맞춰 감속한다. 1.95m/s에서 달리기를 시작하고 1.8m/s 이하에서 걷기로 복귀한다. 공격과 점프 동작은 유지한다.
+- 격리 Play `20261216_203954_430`에서 같은 맵, 라온 전방 7m에 임프 둘을 소환했다. 600프레임 기록 중 스폰 직후 2프레임을 제외해 598프레임을 720p 30fps 무음으로 저장했다. 약 4.47초에 대기에서 걷기로, 4.63초에 달리기로 전환한다. 관측 최대 배율은 걷기 1.20, 달리기 1.30이다. 공격 직전 방향을 바꾸며 3프레임 걷기와 2프레임 달리기가 이어졌다. 비교 영상은 각 4초를 정속과 반속으로 재생한다. 두 전투의 AI 경로는 다르다.
+- Unity 컴파일 오류 0건, EditMode 181건 통과(30·60·120fps 가감속 포함). 로딩 중 Terrain_1_4 나무 원본 불일치 1건, 녹화 중 추가 오류 0건. M1에서 추격 압박과 근접 방향 전환의 자연스러움은 사용자 테스트 대기.
+
+**속도 제한 전 자료** · [실제 교전](evidence/companion-combat/imp-footing-play.mp4) · [정속과 반속 좌우 비교](evidence/companion-combat/imp-footing.mp4)
 
 - [임프 모션 설정](../../Assets/10.Datas/Actor/Enemy/Imp/Motion/Imp_MotionSet.asset)에 원본 제자리 보행 1.5m/s, 달리기 3m/s와 양발 지지 구간을 기록했다. [재생과 발 보정](../../Assets/02.Scripts/GameActor/Animation/ActorAnimator.cs)은 발끝을 수평으로 고정하고 발을 들 때 보정을 풀며, 지형 높이는 보정하지 않는다. 추격·배회·측면 이동·거리 확보 중 이동 방향으로 돈다. 원본 FBX와 공격 클립은 유지했다.
 - 비교는 Unity 프리뷰에서 임프 프리팹에 같은 클립을 샘플링해 걷기 1.5m/s와 달리기 4.5m/s로 직선 이동시켰다. 왼쪽은 종전 기준 속도 3·6.5m/s, 오른쪽은 실측 보폭과 발 고정을 적용했다. 30fps 지지 구간의 첫 표본 대비 발끝 본 최대 수평 변위는 걷기 73.3cm→3.5mm, 달리기 77.5cm→3.2mm였다. 실제 교전이나 발바닥 전체의 오차 수치는 아니다.

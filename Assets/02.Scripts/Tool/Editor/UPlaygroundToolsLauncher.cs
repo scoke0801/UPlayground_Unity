@@ -72,6 +72,7 @@ namespace UPlayGround.Editor
                 Tool("액터 데이터베이스 에디터",           "UPlayGround/캐릭터/액터/액터 데이터베이스 에디터", "ActorDefinitionSO 데이터베이스를 관리합니다.", "Actor ID, 표시 이름, 타입, 프리팹, 스탯/드랍/NPC 데이터 연결을 검색하고 편집합니다. 런타임 스폰 기준 데이터의 중심 편집기입니다."),
                 Tool("액터 런타임 모니터",           "UPlayGround/캐릭터/액터/액터 런타임 모니터", "현재 씬의 액터 등록 상태를 확인합니다.", "GameObjectManager/ActorSpawnManager에 등록된 액터, ActorType 필터, 런타임 상태를 점검하는 모니터입니다."),
                 Tool("Lossy Scale 검사기",           "UPlayGround/캐릭터/액터/Lossy Scale 검사기", "선택 오브젝트 계층의 스케일 문제를 검사합니다.", "캐릭터/무기/이펙트 하위 Transform의 lossyScale을 확인해 비정상 스케일 전파를 찾습니다."),
+                Tool("렉돌 빌더",                         "UPlayGround/캐릭터/액터/렉돌 빌더", "액터 프리팹에 시체·피격 임팩트용 렉돌을 배치합니다.", "Humanoid 또는 스킨 본에서 프록시 물리 본(콜라이더·조인트)과 ActorRagdoll 컴포넌트를 프리팹에 기록합니다. 사망 시 전신 물리 시체, 피격 시 맞은 부위 출렁임 수치는 프리팹의 ActorRagdoll에서 조정합니다."),
                 Tool("애니메이션 에디터",                 "UPlayGround/캐릭터/액터/애니메이션 에디터", "MotionSet 타임라인을 편집하고 테스트합니다.", "Animancer 기반 MotionSet, MotionEvent, 캐릭터 프리뷰를 다루는 핵심 애니메이션 편집기입니다."),
                 Tool("모션셋 복제기",                    "Tools/UPlayGround/Animation/모션셋 복제기 (참조 포함)", "MotionSet과 참조 에셋을 함께 복제합니다.", "ActorAnimationMotionSet 계열 에셋을 새 캐릭터/무기용으로 복제할 때 참조 관계까지 함께 정리하는 보조 도구입니다."),
             }),
@@ -96,6 +97,7 @@ namespace UPlayGround.Editor
             }),
             ("게임플레이 / 전투", new[]
             {
+                Tool("이동 보폭 검사", "UPlayGround/게임플레이/전투/이동 보폭 검사", "이동 클립과 실제 프리팹의 보폭을 측정합니다.", "양발 지지 구간과 속도 차이를 내보내고 선택한 세트에만 보정을 적용합니다."),
                 Tool("전투 모션 분석", "UPlayGround/게임플레이/전투/전투 모션 분석", "실제 모델의 무기 궤적·판정·캔슬 경계를 검색하고 비교합니다.", "Katana 대표 공격의 Clip 원본과 MotionSet 적용 포즈를 격리 측정합니다. 오래된 결과 확인, 수동 태그 보존, HitBox 범위와 경계 자세 비교 및 기존 모션 프리뷰 이동을 제공합니다. 원본 전투 수치는 변경하지 않습니다."),
                 Tool("Ability 에디터",                    "UPlayGround/게임플레이/Ability Editor", "플레이어 AbilitySet과 Ability를 편집합니다.", "플레이어 공격·스킬·차지·교체 공격 데이터를 AbilitySetSO 중심으로 조정하고 검증합니다."),
                 Tool("Ability 양산화 Wizard",             "UPlayGround/게임플레이/Ability Production Wizard", "공용 Base Set과 특수 파생 Set을 구성합니다.", "선택 Ability를 공용 AbilitySet으로 묶고 특수 몬스터의 Replace·Add·Remove Override를 Preview 후 생성합니다. 신규 Ability가 필요하면 6종 레시피 보조 흐름을 사용합니다."),

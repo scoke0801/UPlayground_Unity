@@ -106,17 +106,22 @@ namespace UPlayGround.State
         // 장애물에 막혀도 Walk 애니메이션이 계속 재생되어 제자리 걷기로 보이는 문제를 막는다.
         private void UpdateLocomotionAnim()
         {
-            Vector3 vel = motor.Velocity;
+            Vector3 vel = motor.BaseVelocity;
             vel.y = 0f;
-            bool isMoving = vel.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ;
+            bool isMoving = vel.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ * (_isPlayingWalkAnim ? 0.5f : 1f);
 
-            if (isMoving == _isPlayingWalkAnim) return;
+            if (isMoving == _isPlayingWalkAnim)
+            {
+                if (isMoving) MatchWalk();
+                return;
+            }
             _isPlayingWalkAnim = isMoving;
 
             var motion = isMoving
                 ? UPlayGround.Data.Actor.Animation.MotionTags.Walk
                 : UPlayGround.Data.Actor.Animation.MotionTags.Idle;
             gameActor.Animator.PlayMotion(motion, 0.2f);
+            if (isMoving) MatchWalk();
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)

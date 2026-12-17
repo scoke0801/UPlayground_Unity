@@ -1,0 +1,4 @@
+interface:
+  display_name: "UPlayground 보행과 발 접지"
+  short_description: "몬스터와 동료의 발 미끄러짐과 이동 모션 급가속을 진단하고 보정합니다"
+  default_prompt: "$uplayground-locomotion 으로 대상의 보폭과 실제 이동 속도를 대조해 발 미끄러짐과 모션 급가속을 개선해 줘."

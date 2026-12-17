@@ -1,0 +1,6 @@
+﻿실패 주입 InvalidDataException 측정 후 클립 또는 구간 변경 StrideRollback_2d1cd0815de734c47953ab7afb6ebaaa / Motion.Locomotion.Walk
+두 항목 직렬화 원복 True
+실패 후 원본 파일 동일 True
+적용 2
+재적용 0
+Undo 원복 True

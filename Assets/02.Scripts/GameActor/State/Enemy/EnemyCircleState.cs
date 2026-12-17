@@ -84,6 +84,8 @@ namespace UPlayGround.State
 
             _circleTimer = 0f;
             _baseSpeed = controller.MaxRunMoveSpeed * BASE_SPEED_RATIO;
+            var set = gameActor.Animator.MotionSet;
+            if (set != null) _baseSpeed = set.LimitTravelSpeed(_baseSpeed, false, scale: gameActor.Animator.StrideScale(set));
             _circleDirection = Random.value > 0.5f ? 1f : -1f;
 
             // 인스턴스별 고유 노이즈 시드
@@ -100,8 +102,12 @@ namespace UPlayGround.State
             _pendingLocoKey = default;
             _pendingLocoKeyTimer = 0f;
             // 추격에서 배회로 넘어갈 때 한 프레임만 대기 자세가 끼지 않게 한다.
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Walk, 0.15f);
-            _lastLocoKey = UPlayGround.Data.Actor.Animation.MotionTags.Walk;
+            if (!EnemyLocomotionHelper.TryUpdateStride(gameActor.Animator, motor.BaseVelocity, ref _lastLocoKey, 0.15f))
+            {
+                _lastLocoKey = EnemyLocomotionHelper.ResolveDirection(gameActor.Animator, motor.BaseVelocity,
+                    gameActor.transform, EnemyLocomotionHelper.LocoStyle.Walk, default);
+                if (_lastLocoKey != default) gameActor.Animator.PlayMotion(_lastLocoKey, 0.15f);
+            }
             _usesFormationSlot = _context.TryGetFormationSlotPosition(_context.RetreatDistance, out _);
             _formationSlotAcquired = !_usesFormationSlot;
         }
@@ -163,13 +169,25 @@ namespace UPlayGround.State
 
         private void UpdateLocomotionAnimation(float deltaTime)
         {
-            var velocity = motor.Velocity;
+            var velocity = motor.BaseVelocity;
             velocity.y = 0f;
 
+            if (TryTurnToTravel())
+            {
+                _turn = default;
+                _lastLocoKey = default;
+                _stationaryAnimTimer = 0f;
+                return;
+            }
             if (velocity.sqrMagnitude < EnemyLocomotionHelper.MIN_SPEED_SQ)
             {
                 _stationaryAnimTimer += deltaTime;
-                if (_stationaryAnimTimer < STATIONARY_ANIM_DELAY) return;
+                if (_stationaryAnimTimer < STATIONARY_ANIM_DELAY)
+                {
+                    if (_lastLocoKey != default && _lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
+                        gameActor.Animator.MatchStride(_lastLocoKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
+                    return;
+                }
                 if (_detection.HasTarget && _turn.Update(gameActor.Animator, gameActor.transform,
                         _detection.CurrentTarget.position - motor.TransientPosition, STATIONARY_ANIM_DELAY))
                 {
@@ -188,8 +206,10 @@ namespace UPlayGround.State
 
             _stationaryAnimTimer = 0f;
             _turn = default;
+            if (EnemyLocomotionHelper.TryUpdateStride(gameActor.Animator, velocity, ref _lastLocoKey, 0.15f)) return;
             var nextKey = EnemyLocomotionHelper.ResolveDirection(gameActor.Animator, velocity,
                 gameActor.transform, EnemyLocomotionHelper.LocoStyle.Walk, _lastLocoKey);
+            if (nextKey == default) return;
             if (_lastLocoKey != default && _lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
                 gameActor.Animator.MatchStride(_lastLocoKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
 
@@ -241,17 +261,19 @@ namespace UPlayGround.State
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             if (!_detection.HasTarget) return;
-            if (!_turn.Active && _lastLocoKey == UPlayGround.Data.Actor.Animation.MotionTags.Idle) return;
+            if (!_turn.Active && !IsTurningToTravel && _lastLocoKey == UPlayGround.Data.Actor.Animation.MotionTags.Idle) return;
 
             Vector3 dirToTarget = (_detection.CurrentTarget.position - motor.TransientPosition).normalized;
             dirToTarget.y = 0;
             if (!_turn.Active)
-                dirToTarget = EnemyLocomotionHelper.Facing(gameActor.Animator, motor.Velocity, dirToTarget);
+                dirToTarget = TravelFacing(dirToTarget);
 
             if (dirToTarget.sqrMagnitude > 0.01f)
             {
                 Quaternion targetRotation = Quaternion.LookRotation(dirToTarget);
-                currentRotation = Quaternion.Slerp(
+                currentRotation = _turn.Active
+                    ? Quaternion.RotateTowards(currentRotation, targetRotation, _turn.DegreesPerSecond * deltaTime)
+                    : Quaternion.Slerp(
                     currentRotation,
                     targetRotation,
                     1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
@@ -295,10 +317,8 @@ namespace UPlayGround.State
                         formationVelocity,
                         motor.GroundingStatus.GroundNormal) * formationVelocity.magnitude;
 
-                    currentVelocity = Vector3.Lerp(
-                        currentVelocity,
-                        formationVelocity,
-                        1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                    currentVelocity = AdvanceGround(currentVelocity, formationVelocity, deltaTime,
+                        toFormation.magnitude - FORMATION_SLOT_ARRIVAL_DISTANCE);
                     return;
                 }
 
@@ -327,16 +347,16 @@ namespace UPlayGround.State
             float speedNoise = Mathf.PerlinNoise(time * NOISE_SPEED * 1.2f, _noiseOffsetSpeed);
             float speedMultiplier = Mathf.Lerp(SPEED_NOISE_MIN, SPEED_NOISE_MAX, speedNoise);
 
-            Vector3 targetVelocity = moveDir * (_baseSpeed * speedMultiplier);
+            float speed = _baseSpeed * speedMultiplier;
+            var set = gameActor.Animator.MotionSet;
+            Vector3 targetVelocity = moveDir * (set ? set.LimitTravelSpeed(speed, false,
+                scale: gameActor.Animator.StrideScale(set)) : speed);
 
             targetVelocity = motor.GetDirectionTangentToSurface(
                 targetVelocity,
                 motor.GroundingStatus.GroundNormal) * targetVelocity.magnitude;
 
-            currentVelocity = Vector3.Lerp(
-                currentVelocity,
-                targetVelocity,
-                1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+            currentVelocity = AdvanceGround(currentVelocity, targetVelocity, deltaTime);
         }
 
         public override void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint,

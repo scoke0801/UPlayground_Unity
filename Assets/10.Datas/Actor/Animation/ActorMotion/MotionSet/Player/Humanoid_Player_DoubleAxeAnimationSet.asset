@@ -13,6 +13,43 @@ MonoBehaviour:
   m_Name: Humanoid_Player_DoubleAxeAnimationSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 5.01449
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 7400000, guid: 36e26b318db1bbb468672851468c87a6, type: 3}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: a18e95f81d8cbd64f8f5885aa11ba09d, type: 3}
+    stride:
+      speed: 5.13816
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  referenceLegLength: 0.793447
+  sprintSpeed: 5.13816
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.58
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
   attackWeaponType: 11
   attackAbilitySet: {fileID: 11400000, guid: 3f8c98e9982e0d14882846fcb776b4c8, type: 2}
   abilityMotions:

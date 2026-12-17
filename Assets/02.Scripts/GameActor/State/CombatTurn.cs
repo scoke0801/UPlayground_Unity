@@ -27,19 +27,22 @@ namespace UPlayGround.State
         {
             toward.y = 0f;
             float yaw = Vector3.SignedAngle(body.forward, toward, Vector3.up);
-            if (Active && Mathf.Abs(yaw) > 1f && animator.IsPlayingMotionSet) return true;
+            if (Active && Mathf.Abs(yaw) > 1f && animator.PlayingSlot == _motion) return true;
             _motion = Select(yaw);
             if (!Active) return false;
             // 짧은 회전도 발을 딛는 자세가 섞이기 전에 끝나지 않게 한다.
             DegreesPerSecond = blend > 0f ? Mathf.Abs(yaw) / (blend * 2f) : float.PositiveInfinity;
-            if (!animator.HasMotion(_motion, true))
+            if (!animator.HasMoveClip(_motion))
             {
                 var side = yaw > 0f ? MotionTags.Walk_F_R90 : MotionTags.Walk_F_L90;
-                _motion = animator.HasMotion(side, true) ? side : MotionTags.Walk;
-                if (_motion == MotionTags.Walk && !animator.HasMotion(_motion, true))
-                    _motion = animator.HasMotion(MotionTags.Run, true) ? MotionTags.Run : default;
+                _motion = animator.HasMoveClip(side) ? side : MotionTags.Walk;
+                if (_motion == MotionTags.Walk && !animator.HasMoveClip(_motion))
+                    _motion = animator.HasMoveClip(MotionTags.Run) ? MotionTags.Run : default;
             }
             if (Active && animator.PlayMotion(_motion, blend) == null) _motion = default;
+            // 걷기를 재사용하는 턴은 직전 감속의 낮은 배율로 얼어붙지 않게 한다.
+            if (Active && animator.TryGetStridePace(_motion, out float pace, out _))
+                animator.MatchStride(_motion, pace, pace);
             return Active;
         }
     }

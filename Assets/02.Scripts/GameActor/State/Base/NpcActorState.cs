@@ -1,6 +1,8 @@
 ﻿using UPlayGround.MovementController;
 
 using UnityEngine;
+using UPlayGround.Gameplay.Tag;
+using Motions = UPlayGround.Data.Actor.Animation.MotionTags;
 
 namespace UPlayGround.State
 {
@@ -26,6 +28,22 @@ namespace UPlayGround.State
             base.OnEnter(fromState);
             npcActor = gameActor as NpcActor;
             _isGesturing = false;
+        }
+
+        protected void MatchWalk() => MatchTravel(Motions.Walk);
+
+        // 보폭만 측정한 리그도 재생 주기를 맞춘다. 발 고정 가능 여부는 Animator가 별도로 판정한다.
+        protected void MatchTravel(GameplayTag slot)
+        {
+            var animator = gameActor.Animator;
+            if (!animator || animator.PlayingSlot != slot || !motor.GroundingStatus.IsStableOnGround) return;
+            if (!animator.TryGetStridePace(slot, out _, out _) &&
+                (slot != Motions.Walk || !animator.HasStrideFeet)) return;
+
+            // 이동 발판의 속도를 빼고 경사면을 따라 실제로 전진한 거리만 사용한다.
+            bool running = slot == Motions.Run || slot == Motions.Run_B;
+            animator.MatchStride(slot, motor.BaseVelocity.magnitude,
+                running ? npcController.MaxRunMoveSpeed : npcController.MaxWalkMoveSpeed);
         }
 
         /// <summary>대기와 배회 휴식이 같은 생활 동작을 끝까지 재생하고 기본 대기로 복귀한다.</summary>

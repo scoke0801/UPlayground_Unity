@@ -1,4 +1,6 @@
 using UnityEngine;
+using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Gameplay.Tag;
 using UPlayGround.Animation;
 using UPlayGround.Data.EnumType;
 
@@ -124,6 +126,83 @@ namespace UPlayGround.State
             return default;
         }
 
+        /// <summary>보폭 제한이 설정된 액터만 지상 가속과 제동을 적용한다.</summary>
+        public static Vector3 Move(ActorAnimator animator, Vector3 current, Vector3 target,
+            float sharpness, float deltaTime)
+        {
+            var set = animator.MotionSet;
+            return set != null && set.UsesStrideLimits
+                ? set.AdvanceStride(current, target, deltaTime, animator.StrideScale(set))
+                : Vector3.Lerp(current, target, 1f - Mathf.Exp(-sharpness * deltaTime));
+        }
+
+        /// <summary>상태가 바뀌어도 현재 수평 속도에 맞는 걸음과 재생 배율을 유지한다.</summary>
+        public static bool TryUpdateStride(ActorAnimator animator, Vector3 velocity,
+            ref GameplayTag lastKey, float fade, bool stopping = false)
+        {
+            var set = animator.MotionSet;
+            if (set == null || !set.UsesStrideLimits) return false;
+            velocity.y = 0f;
+            float speed = velocity.magnitude;
+            var current = animator.PlayingSlot;
+            float scaled = speed / animator.StrideScale(set);
+            bool wasRunning = IsRunning(current);
+            bool running = stopping && wasRunning || set.ShouldRun(scaled, wasRunning);
+            var style = running ? LocoStyle.Run : LocoStyle.Walk;
+            var key = ResolveDirection(animator, velocity, animator.transform, style,
+                current == MotionTags.Sprint ? MotionTags.Run : current);
+            bool sprint = key == MotionTags.Run && set.ShouldSprint(scaled, current == MotionTags.Sprint);
+            if (sprint) key = MotionTags.Sprint;
+            if (key == default) return false;
+            if (current != key || !animator.IsPlayingMotionSet)
+            {
+                animator.PlayMotion(key, fade);
+            }
+            lastKey = key;
+            animator.MatchStride(key, speed, sprint ? set.sprintSpeed : running ? set.runStride.speed : set.walkStride.speed);
+            return true;
+        }
+
+        private const float Sector = 360f / 8f;
+
+        internal static bool IsRunning(GameplayTag key) => key == MotionTags.Sprint || IsGait(key, LocoStyle.Run);
+
+        private static bool IsGait(GameplayTag key, LocoStyle style)
+        {
+            for (int i = 0; i < 8; i++)
+                if (key == GetKey((i <= 4 ? i : i - 8) * Sector, style)) return true;
+            return false;
+        }
+
+        // 8방향 중 실제 보유한 가장 가까운 방향을 고른다. 경계에서는 이전 방향에 한 구역의 1/8만큼 여유를 준다.
+        private static GameplayTag NearestStride(ActorAnimator animator, Vector3 velocity, Transform facing,
+            LocoStyle style, GameplayTag current)
+        {
+            velocity.y = 0f;
+            if (velocity.sqrMagnitude < MIN_SPEED_SQ)
+                return IsGait(current, style) ? current : ForwardKey(style);
+
+            var local = facing.InverseTransformDirection(velocity);
+            float angle = Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg;
+            var preferred = GetKey(angle, style);
+            if (preferred == current && animator.HasMoveClip(current)) return current;
+
+            float best = float.PositiveInfinity;
+            var result = ForwardKey(style);
+            for (int i = -3; i <= 4; i++)
+            {
+                float direction = i * Sector;
+                float error = Mathf.Abs(Mathf.DeltaAngle(angle, direction));
+                var candidate = GetKey(direction, style);
+                if (candidate == current) error -= Sector / 8f;
+                if (error > best || (error == best && candidate != preferred)) continue;
+                if (!animator.HasMoveClip(candidate)) continue;
+                result = candidate;
+                best = error;
+            }
+            return result;
+        }
+
         /// <summary>전진 보행만 있는 리그는 이동 중 발이 미는 방향과 몸의 정면을 맞춘다.</summary>
         public static Vector3 Facing(ActorAnimator animator, Vector3 velocity, Vector3 target)
         {
@@ -137,13 +216,19 @@ namespace UPlayGround.State
             ActorAnimator animator, Vector3 velocity, Transform facing, LocoStyle style,
             UPlayGround.Gameplay.Tag.GameplayTag current)
         {
-            if (animator.MotionSet != null && animator.MotionSet.faceTravel)
+            if (animator.MotionSet != null && animator.MotionSet.faceTravel && animator.HasMoveClip(BasicKey(style)))
                 return BasicKey(style);
+            if (style != LocoStyle.WalkSlow && animator.HasMoveClip(ForwardKey(style)))
+                return NearestStride(animator, velocity, facing, style, current);
             var key = GetDirectionalKey(velocity, facing, style);
-            if (key == current || animator.HasMotion(key, true)) return key;
+            if (animator.HasMoveClip(key)) return key;
             if (style == LocoStyle.WalkSlow)
                 return ResolveDirection(animator, velocity, facing, LocoStyle.Walk, current);
-            return BasicKey(style);
+            if (animator.HasMoveClip(BasicKey(style))) return BasicKey(style);
+            var other = style == LocoStyle.Run ? LocoStyle.Walk : LocoStyle.Run;
+            if (animator.HasMoveClip(ForwardKey(other)))
+                return NearestStride(animator, velocity, facing, other, current);
+            return default;
         }
 
         /// <summary>이동 방향이 바뀔 때만 재생하고 같은 모션 안에서도 걸음 주기를 맞춘다.</summary>
@@ -153,14 +238,17 @@ namespace UPlayGround.State
             ref UPlayGround.Gameplay.Tag.GameplayTag lastKey,
             LocoStyle style,
             float referenceSpeed,
-            float crossfade = 0.15f)
+            float crossfade = 0.15f,
+            bool stopping = false)
         {
-            Vector3 vel = motor.Velocity;
+            Vector3 vel = motor.BaseVelocity;
             vel.y = 0f;
+            if (TryUpdateStride(actor.Animator, vel, ref lastKey, crossfade, stopping)) return;
 
             if (vel.sqrMagnitude < MIN_SPEED_SQ) return; // 감속 중 유지
 
             var key = ResolveDirection(actor.Animator, vel, actor.transform, style, lastKey);
+            if (key == default) return;
             if (key != lastKey)
             {
                 actor.Animator.PlayMotion(key, crossfade);

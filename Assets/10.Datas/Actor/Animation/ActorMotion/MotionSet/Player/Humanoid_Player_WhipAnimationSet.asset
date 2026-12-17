@@ -13,6 +13,43 @@ MonoBehaviour:
   m_Name: Humanoid_Player_WhipAnimationSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 0
+  walkStride:
+    speed: 1.46156
+    stance: {x: 0.458333, y: 0.28125}
+    leftStance: {x: 0.989583, y: 0.239583}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 5.4396
+    stance: {x: 0.427083, y: 0.166667}
+    leftStance: {x: 0.927083, y: 0.145833}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 3391666217049376543, guid: f3089b2cc91e6534085c6a8cbc7bdca9, type: 3}
+  measuredRunClip: {fileID: 1827226128182048838, guid: f3089b2cc91e6534085c6a8cbc7bdca9, type: 3}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 1792924010083316736, guid: f3089b2cc91e6534085c6a8cbc7bdca9, type: 3}
+    stride:
+      speed: 6.08817
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  referenceLegLength: 0.793447
+  sprintSpeed: 6.08817
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.58
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.11108
   attackWeaponType: 12
   attackAbilitySet: {fileID: 11400000, guid: 0939954bac6f72a468045bd152e7bc9c, type: 2}
   abilityMotions:

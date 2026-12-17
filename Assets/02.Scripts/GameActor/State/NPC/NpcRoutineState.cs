@@ -29,10 +29,14 @@ namespace UPlayGround.State
             if (_routine == null || !_routine.Tick(deltaTime))
             { npcController.TransitionToState(new NpcIdleState(npcController)); return; }
             if (_routine.IsWorking) return;
-            bool moving = motor.Velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ;
-            if (moving == _isWalking) return;
-            _isWalking = moving;
-            PlayTravelMotion(moving);
+            var velocity = Vector3.ProjectOnPlane(motor.BaseVelocity, motor.CharacterUp);
+            bool moving = velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ * (_isWalking ? 0.5f : 1f);
+            if (moving != _isWalking)
+            {
+                _isWalking = moving;
+                PlayTravelMotion(moving);
+            }
+            if (moving && _routine.TravelMotion == null) MatchWalk();
         }
 
         private void PlayTravelMotion(bool isMoving)

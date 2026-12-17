@@ -13,6 +13,25 @@ MonoBehaviour:
   m_Name: P09StaffAnimationSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 2.16484
+    stance: {x: 0.552083, y: 0.302083}
+    leftStance: {x: 0.9375, y: 0.427083}
+    cycles: 1
+  runStride:
+    speed: 5.77317
+    stance: {x: 0.864583, y: 0.166667}
+    leftStance: {x: 0.364583, y: 0.177083}
+    cycles: 1
+  measuredWalkClip: {fileID: 1827226128182048838, guid: e4f021f9e84664144b465799e241d828, type: 3}
+  measuredRunClip: {fileID: 1827226128182048838, guid: d288a95f73a0f0c43b746be8d4ab2ef4, type: 3}
+  referenceLegLength: 0.793447
+  maxStrideRate: 1.351
+  gaitThresholds: {x: 2.4809, y: 2.8516}
+  strideAcceleration: 25.999
+  strideBraking: 37.141
+  maxPlantCorrection: 0.11108
   attackWeaponType: 4
   attackAbilitySet: {fileID: 11400000, guid: 174c58e2086d0194191762c42afb11bb, type: 2}
   abilityMotions:

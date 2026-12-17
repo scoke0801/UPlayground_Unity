@@ -86,6 +86,8 @@ namespace UPlayGround.State
             base.OnEnter(fromState);
 
             _chaseSpeed = controller.MaxRunMoveSpeed * _context.ChaseSpeedMultiplier;
+            var set = gameActor.Animator.MotionSet;
+            if (set != null) _chaseSpeed = set.LimitTravelSpeed(_chaseSpeed, true, scale: gameActor.Animator.StrideScale(set));
             _strafeSign = Random.value > 0.5f ? 1f : -1f;
             _lastLocoKey = default;
             _targetContactTimer = 0f;
@@ -165,13 +167,15 @@ namespace UPlayGround.State
             {
                 Vector3 directionToTarget = (_detection.CurrentTarget.position - motor.TransientPosition).normalized;
                 directionToTarget.y = 0; // 수평 방향만
-                if (!_turn.Active && !_arrived && !_hasTargetContact)
-                    directionToTarget = EnemyLocomotionHelper.Facing(gameActor.Animator, motor.Velocity, directionToTarget);
+                if (!_turn.Active && (_arrived || _hasTargetContact)) return;
+                if (!_turn.Active) directionToTarget = TravelFacing(directionToTarget);
                 
                 if (directionToTarget.sqrMagnitude > 0.01f)
                 {
                     Quaternion targetRotation = Quaternion.LookRotation(directionToTarget);
-                    currentRotation = Quaternion.Slerp(
+                    currentRotation = _turn.Active
+                        ? Quaternion.RotateTowards(currentRotation, targetRotation, _turn.DegreesPerSecond * deltaTime)
+                        : Quaternion.Slerp(
                         currentRotation,
                         targetRotation,
                         1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
@@ -239,10 +243,7 @@ namespace UPlayGround.State
             }
             if (_arrived)
             {
-                currentVelocity = Vector3.Lerp(
-                    currentVelocity,
-                    Vector3.zero,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                currentVelocity = AdvanceGround(currentVelocity, Vector3.zero, deltaTime, 0f);
                 return;
             }
 
@@ -277,10 +278,7 @@ namespace UPlayGround.State
             targetVelocity = motor.GetDirectionTangentToSurface(targetVelocity, motor.GroundingStatus.GroundNormal)
                              * targetVelocity.magnitude;
 
-            currentVelocity = Vector3.Lerp(
-                currentVelocity,
-                targetVelocity,
-                1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+            currentVelocity = AdvanceGround(currentVelocity, targetVelocity, deltaTime, moveDistance - arrivalDistance);
         }
 
         public override void OnExit(GameActorState toState)
@@ -401,6 +399,11 @@ namespace UPlayGround.State
         {
             if (_hasTargetContact || _arrived)
             {
+                var travel = motor.BaseVelocity;
+                travel.y = 0f;
+                if (travel.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ &&
+                    EnemyLocomotionHelper.TryUpdateStride(gameActor.Animator, travel, ref _lastLocoKey,
+                        crossfade, stopping: true)) return;
                 if (_detection.HasTarget && _turn.Update(gameActor.Animator, gameActor.transform,
                         _detection.CurrentTarget.position - motor.TransientPosition, crossfade))
                 {
@@ -420,13 +423,19 @@ namespace UPlayGround.State
             }
 
             _turn = default;
+            if (TryTurnToTravel())
+            {
+                _lastLocoKey = default;
+                return;
+            }
             EnemyLocomotionHelper.UpdateAnim(gameActor, motor, ref _lastLocoKey,
-                EnemyLocomotionHelper.LocoStyle.Run, controller.MaxRunMoveSpeed, crossfade);
+                EnemyLocomotionHelper.LocoStyle.Run, controller.MaxRunMoveSpeed, crossfade, IsBrakingToStop);
 
             if (_lastLocoKey == default)
             {
-                gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Run, crossfade);
-                _lastLocoKey = UPlayGround.Data.Actor.Animation.MotionTags.Run;
+                _lastLocoKey = EnemyLocomotionHelper.ResolveDirection(gameActor.Animator, motor.BaseVelocity,
+                    gameActor.transform, EnemyLocomotionHelper.LocoStyle.Run, default);
+                if (_lastLocoKey != default) gameActor.Animator.PlayMotion(_lastLocoKey, crossfade);
             }
         }
 

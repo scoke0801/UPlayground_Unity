@@ -17,6 +17,20 @@ namespace UPlayGround.Animation
         private PlayerActor _playerActor;
         private PlayerEquipment _playerEquipment;
         private PlayerCombat _playerCombat;
+        private static readonly string EquipmentPrefix = MotionTags.Equipment.TagName + ".";
+
+        // 같은 슬롯이어도 발도·납도 시 실제 클립 소유자가 달라질 수 있다.
+        internal bool IsPlayingMoveSource(GameplayTag slot) =>
+            PlayingSlot == slot && CurrentMotionAsset == ResolveMotionSetAsset(slot);
+        internal WeaponType ActiveMovementWeapon => GetActiveWeaponTypeForMotion(MotionTags.Run);
+
+        protected override ActorAnimationMotionSet ResolveStrideSource(GameplayTag slot)
+        {
+            var map = _playerActorAnimationMotionSet;
+            if (!map || map.motionSets == null) return null;
+            var owner = map.GetActorAnimationMotionSet(ActiveMovementWeapon);
+            return owner && owner.GetMotionSetAsset(slot) ? owner : map.GetActorAnimationMotionSet(WeaponType.NoWeapon);
+        }
 
         [Header("Weapon Aim")]
         [SerializeField] private WeaponAimSettings _weaponAim = new();
@@ -104,7 +118,9 @@ namespace UPlayGround.Animation
             if (_playerEquipment == null)
                 return WeaponType.NoWeapon;
 
-            if (slot.IsChildOf(MotionTags.Equipment))
+            // 이동 방향을 매 프레임 조회하므로 접두사를 매번 합성하지 않는다.
+            if (slot == MotionTags.Equipment ||
+                slot.TagName?.StartsWith(EquipmentPrefix, System.StringComparison.Ordinal) == true)
                 return _playerEquipment.GetMainWeaponType();
 
             return _playerEquipment.IsMainWeaponEquipped

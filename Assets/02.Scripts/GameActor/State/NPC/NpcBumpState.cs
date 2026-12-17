@@ -84,6 +84,8 @@ namespace UPlayGround.State
                 && HorizontalDistance(motor.TransientPosition, _originPosition) > ReturnArrivalDistance;
             if (!isReturning)
                 npcController.TransitionToState(new NpcIdleState(npcController));
+            else
+                MatchWalk();
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)

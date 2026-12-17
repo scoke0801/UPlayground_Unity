@@ -36,6 +36,8 @@
 | Unity MCP로 C# 수정·컴파일 | [Hot Reload 운영](Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md), [MCP 연동·복구 설계](Assets/docs/design/dev-tools/UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md) | 지원 변경은 Hot Reload 우선. 차단은 원인 분류 후 도구 결함 수정·동일 작업 재검증. 미지원은 정상 컴파일, 재시작을 기본 해법으로 쓰지 않음 |
 | 전투(BT·Ability·MotionSet) | [전투 시스템](Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md), [Ability 상세](.claude/rules/gameplay-ability.md) | 판단=BT / 수치=GAS / 타이밍=MotionSet. `generate-gas-ability`·`generate-bt-json` 스킬 사용. 모션 미확정 공격은 보류 표시 |
 | Blender 궁극기 클립 편집·합성 | [궁극기 애니메이션 스킬](.claude/skills/uplayground-ultimate-animation/SKILL.md) | 구매 모캡·기존 클립 기반 편집, 실제 무기 궤적과 30fps 연속 영상 확인 |
+| 전투 이동·보행 접지·모션 급가속 | [전투 이동과 발 접지 스킬](.claude/skills/uplayground-locomotion/SKILL.md) | 실제 속도·보폭·지지 구간을 함께 확인한다. 임프 수치를 다른 액터에 일괄 적용하지 않는다. |
+| 액터 렉돌 적용·부위 피격·사망 물리 | [액터 렉돌 스킬](.claude/skills/uplayground-ragdoll/SKILL.md) | 스폰 프리팹 GUID와 기존 본별 조정을 확인한다. 프록시 배치·게임 연동·사망 자세 검증을 구분한다. |
 | 액터 외형·리깅·전용 애니메이션 | [액터 모델과 애니메이션 스킬](.claude/skills/uplayground-actor-art/SKILL.md) | TPS 실루엣·변형·접지·공격 접촉을 확인하고 Unity 프리뷰와 실제 플레이 검증을 구분 |
 | 무기 모션 이식 | [무기 모션 리타게팅](Assets/docs/guide/WEAPON_MOTION_RETARGETING_GUIDE.md) | 원본 리그·대상 모델·클립별 보정 분리. Constraint 오차만으로 정렬 완료 판정 금지 |
 | UI(HUD·Scene·Popup·WorldSpace) | [UI/UX 저작](Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md) | 모든 UI 트윈 `SetUpdate(true)`. 이미지는 `Assets/04.Images/`·`Assets/ExternalAssets/UI/`에서 조달. 게임패드 포커스·`Cancel` 탈출 |

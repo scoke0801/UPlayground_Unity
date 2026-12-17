@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: Humanoid_BowAnimationSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 1.93641
+    stance: {x: 0.3125, y: 0.3125}
+    leftStance: {x: 0.8125, y: 0.3125}
+    cycles: 2
+    extra:
+    - left: {x: 0.8125, y: 0.322917}
+      right: {x: 0.3125, y: 0.3125}
+  runStride:
+    speed: 4.17276
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 2
+  measuredWalkClip: {fileID: -816838265298742368, guid: bc62ca77bbc2b2841a010310737975d1, type: 3}
+  measuredRunClip: {fileID: -3655541920858969155, guid: a791cdf310796c546b7a968d4994db69, type: 3}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: -5245127774780936626, guid: 9f461279803de3b4cbe5bc87d60ce49d, type: 3}
+    stride:
+      speed: 6.21557
+      stance: {x: 0.4375, y: 0.166667}
+      leftStance: {x: 0.9375, y: 0.1875}
+      cycles: 2
+      extra:
+      - left: {x: 1, y: 0.125}
+        right: {x: 0.458333, y: 0.1875}
+  referenceLegLength: 0.738302
+  sprintSpeed: 6.21557
+  sprintThresholds: {x: 4.5834, y: 5.0927}
+  maxStrideRate: 1.255
+  gaitThresholds: {x: 2.0614, y: 2.3694}
+  strideAcceleration: 26
+  strideBraking: 37.143
+  maxPlantCorrection: 0.10336
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:

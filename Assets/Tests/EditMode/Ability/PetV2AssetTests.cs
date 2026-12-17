@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UPlayGround.MovementController;
 using UnityEditor;
 using UnityEngine;
 using UPlayGround.Data.Pet;
@@ -8,6 +9,34 @@ namespace UPlayGround.Ability.Tests
 {
     public sealed class PetV2AssetTests
     {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 실제_가감속_동안_달리기를_한번만_거쳐_걷고_멈춘다(int fps)
+        {
+            var p = AssetDatabase.LoadAssetAtPath<PetFollowProfileSO>("Assets/10.Datas/Pet/MonkeyFollow.asset");
+            float speed = 0f;
+            bool running = false;
+            int transitions = 0;
+            for (int i = 0; i < fps * 4; i++)
+            {
+                float target = i < fps ? p.runSpeed : i < fps * 2 ? p.walkSpeed : 0f;
+                speed = Mathf.MoveTowards(speed, target, p.acceleration / fps);
+                bool next = PetMovementController.ShouldRun(p, speed, running);
+                if (next != running) transitions++;
+                running = next;
+                if (speed >= p.walkSpeed / 2f && target == 0f)
+                    Assert.IsTrue(PetMovementController.IsMoving(speed));
+                if (i == 0) Assert.IsFalse(running);
+                if (i == fps - 1) Assert.IsTrue(running);
+                if (i == fps * 2 - 1) Assert.IsFalse(running);
+            }
+            Assert.AreEqual(2, transitions);
+            Assert.IsFalse(PetMovementController.IsMoving(speed));
+            Assert.IsFalse(PetMovementController.ShouldRun(p, p.walkSpeed + .01f, false));
+            Assert.IsTrue(PetMovementController.ShouldRun(p, p.walkSpeed + .01f, true));
+        }
+
         [Test]
         public void 앉기_자세의_중앙_접촉면이_날개_보강대에_닿는다()
         {

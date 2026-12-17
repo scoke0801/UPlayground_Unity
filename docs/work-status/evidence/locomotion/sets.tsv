@@ -1,0 +1,117 @@
+GUID	경로	폴백	표본수	판정	걷기	달리기	측정걷기	측정달리기	상한	진행회전	발고정거리
+021a5f627006c6b44b63e32c92878a21	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Skeleton/Skeleton_Bow_MotionAsset.asset	91f065285a9603b4ca92f75e5132cc32	7	긴 보폭 검토	0	0	1.465884	1.465884	0	False	0
+037062ce103a2b942a7f1816c1b4b998	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/P09_Armor06_GreatSwordAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	1	관절 검토	0	0	1.826222	4.024225	0	False	0
+04d28e9b73d0b7e42a4cf93d7c20fc37	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Sera_WeaponMotions.asset	c7a75a40195f5d94da82e7636e78c8a1	2	별도 발 IK	0	0	1.837107	4.442535	0	False	0
+09c62b22e9fc23040b574f1189a74a7f	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_WhipAnimationSet.asset		25	이동 주체 검토	0	0	1.428469	5.074649	0	False	0
+0a9640e37a7b60847bc9d964da756058	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Plant/Main/MainPlant_MotionSet.asset		9	슬롯 누락	0	0	0	0	0	False	0
+0b3a4f2a94328f948b90d1b469b7830b	Assets/10.Datas/Actor/P09VillageOutfits/V20_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+0d0948518ed0f944d86350bb0d3d4b3f	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/MotionSet_Npc_Male.asset		171	이동 주체 검토	0	0	1.920658	4.441251	0	False	0
+0e26cf39b1db5c84fb8ccc05085e0211	Assets/10.Datas/Actor/Enemy/Mimic/Mimic_Motions.asset		1	발끝 미확정	0	0	0	0	0	False	0
+0e6fb244de715aa08913c5ea8feb74ee	Assets/10.Datas/Actor/Boss/Usurper/BossUsurper_MotionSet.asset		1	발끝 미확정	0	0	0	0	0	False	0
+0fc9204824da8c74a9d99610912f20bf	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Dryad/Dryad_MotionSet.asset		1	발끝 미확정	0	0	0	0	0	False	0
+177a97ec4c5fa824894041434f2b2e9a	Assets/10.Datas/Actor/Boss/Griffin/GriffinBoss_MotionAsset.asset		1	발끝 미확정	0	0	0	0	0	False	0
+188ac109e5a3be7458b8a1dc101b2d9b	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Reine_WeaponMotions.asset	b57177864016e10418cfc68972802186	2	별도 발 IK	0	0	1.755436	4.997709	0	False	0
+1a7fa2bc716f4de40a74d6c13855a5cc	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/MotionSet_StoryLili.asset	869e343d27c4d694d8563bab03d076b6	1	관절 검토	0	0	1.949924	4.069891	0	False	0
+1f566cb3c461af7419cd12f014108db6	Assets/10.Datas/Pet/MonkeyMotions.asset		1	이동 주체 검토	0	0	0.2298954	1.410163	0	False	0
+20f54336bdf414a4e91ca538b5b320d9	Assets/10.Datas/Actor/P09VillageOutfits/V22_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+213932d84dc024043aa1f1fd45c912be	Assets/10.Datas/Actor/WorldResidents/r01/Motions/WorldResidents_Male_Aligned.asset	0d0948518ed0f944d86350bb0d3d4b3f	1	이동 주체 검토	0	0	1.920681	4.441251	0	False	0
+2167596ffc950954499be2ce8d6568bd	Assets/10.Datas/Actor/P09VillageOutfits/V19_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+27a139f4b8da9e4438af5d78aae9e101	Assets/10.Datas/Actor/Enemy/LavaBrute/LavaBrute_Motions.asset		1	발끝 미확정	0	0	0	0	0	False	0
+281588da6c12d484c9dc365d7eef8678	Assets/10.Datas/Actor/P09VillageOutfits/V16_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+2a2958d077f227745acaf376ef861ae8	Assets/10.Datas/Actor/Enemy/FoeCreature/FoeCreature_Motions.asset		1	발끝 미확정	0	0	0	0	0	False	0
+2d1cd0815de734c47953ab7afb6ebaaa	Assets/10.Datas/Actor/WorldResidents/r01/Motions/WorldResidents_Female_Aligned.asset	5992e0ba94493a14fbb3ea2be315f1df	5	이동 주체 검토	0	0	1.920681	4.441251	0	False	0
+2e19c9ad6006e92488f46a30d0feade3	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_SwordShieldAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	10	관절 검토	0	0	1.617357	3.937694	0	False	0
+3437d3b2978e3c442ac4e1ae453ca083	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_BowAnimationSet.asset		25	이동 주체 검토	0	0	0.2381036	45.57757	0	False	0
+374719c9b335292488497ca7756101b8	Assets/10.Datas/Actor/Enemy/Slime/Slime_Motions.asset		1	발끝 미확정	0	0	0	0	0	False	0
+38afa600e0c89bc47b7fcf540d85ade1	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Lich/Lich_MotionAsset.asset		4	발끝 미확정	0	0	0	0	0	False	0
+3c2b234b50e1b2d40b28db6a15bfa02a	Assets/10.Datas/Actor/P09VillageOutfits/V12_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+3cef14c00d10de742ae25c9a0658fcb0	Assets/10.Datas/Actor/P09VillageOutfits/V26_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+41e05f04fe4e3b6469d502a16fb8ae0a	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_CommonAnimationSet.asset		0	직접 연결 미확인	0	0			0	False	0
+43c785a9da14d1f41ad6cf70bec2116a	Assets/10.Datas/Actor/Animation/WeaponMotion/Whip/WhipMotionSet.asset		6	슬롯 누락	0	0	0	0	0	False	0
+48ab267db49ff784a9544d7b4d597f2a	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_DualBladeAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	10	관절 검토	0	0	1.68618	3.94439	0	False	0
+495449d927f93454795c93ff0ea10a64	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_WeaponMotions.asset	c7a75a40195f5d94da82e7636e78c8a1	2	이동 주체 검토	0	0	1.779479	3.979823	0	False	0
+4d4236ad90e56124cadd1901e75b60fa	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Training_Dummy/TraningDummy_MotionAsset.asset		0	직접 연결 미확인	0	0			0	False	0
+4ec7ceeb0f82fae4888f3abca500c8d2	Assets/10.Datas/Actor/Enemy/StumpTreant/StumpTreant_Motions.asset		1	발끝 미확정	0	0	0	0	0	False	0
+4f6148715a0c0d14da8f1c37a9456d38	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/MyoRyeong_WeaponMotions.asset	8a730459abdbe6247ad9a2c3ae5951e6	2	이동 주체 검토	0	0	1.328167	3.232849	0	False	0
+583c98cf78086c24a86a2fd90511384c	Assets/10.Datas/Actor/P09VillageOutfits/V10_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+597eac035d815b4419e7f9cc8ece81b2	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_DualBladeAnimationSet.asset		25	슬롯 누락	0	0	0	4.144975	0	False	0
+5992e0ba94493a14fbb3ea2be315f1df	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/MotionSet_Npc_Female.asset		195	이동 주체 검토	0	0	1.920658	4.441251	0	False	0
+59f0315e15e11b144bec90cc4cd31008	Assets/10.Datas/Actor/HumanoidSpear/FieldSpearAnimationSet.asset		1	관절 검토	0	0	1.790636	5.086518	0	False	0
+5f4427d5dd6059b40bdffe7bdd4eab3e	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Skeleton/Skeleton_Sword_MotionAsset.asset		7	긴 보폭 검토	0	0	1.465844	3.35958	0	False	0
+606aeeb934293e34bb9356ee45543205	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R07R08/Lucia_MotionAsset.asset	91f065285a9603b4ca92f75e5132cc32	1	관절 검토	0	0	1.044729	1.506988	0	False	0
+61d7bc2a7ee1ecf42babfa7f899fb4b0	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Lian/MonsterLian_AnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	2	발끝 미확정	0	0	0	0	0	False	0
+62be5850c2ab7aa4ead35e442e38f08e	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_WhipAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	0	직접 연결 미확인	0	0			0	False	0
+63f66dc41cd100e448d4cc93a83f33bb	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_AssassinAnimationSet.asset		0	직접 연결 미확인	0	0			0	False	0
+6480e1d606eee5d47a8a6c48caf2a874	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/MonsterRaon_KatanaAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	1	관절 검토	0	0	1.637116	4.833829	0	False	0
+648a4f0067555bf4c9addf0981fd1853	Assets/10.Datas/Ability/Actor/P09Staff/P09StaffAnimationSet.asset		14	관절 검토	0	0	2.143887	5.012045	0	False	0
+694afdb3af768ba4b8ef68f986eeb370	Assets/10.Datas/Actor/P09VillageOutfits/V11_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+6a9ee6b4437b0c94997d500113fbabd6	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Plant/Root/PlantRoot_MotionSet.asset		9	슬롯 누락	0	0	0	0	0	False	0
+6db448e1ccbd487418a9fe304647dbb0	Assets/10.Datas/Actor/P09VillageOutfits/V25_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+6e875a99fd713c34f9c4bbf6ed22ce01	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Traversal/SuperJumpGliding/Raon_Traversal_CommonAnimationSet.asset	41e05f04fe4e3b6469d502a16fb8ae0a	25	이동 주체 검토	0	0	17.43225	0.7430338	0	False	0
+744b4609d9e5513478db30704970325b	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/SpiderQueen/SpiderQueen_MotionAsset.asset		3	발끝 미확정	0	0	0	0	0	False	0
+7815b31f3332a82409c1778eab92b2b8	Assets/10.Datas/Actor/Enemy/MoonMoth/MoonMoth_Motions.asset		5	발끝 미확정	0	0	0	0	0	False	0
+78423f33aecb2da489a21dc4141e3bb4	Assets/10.Datas/Actor/P09VillageOutfits/V15_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+7a8e9c459bbc90147a5c5f7ad46afe54	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Hwarin/DoubleAxe_MotionAsset.asset	91f065285a9603b4ca92f75e5132cc32	0	직접 연결 미확인	0	0			0	False	0
+7bb099576aea4afab67700a821effa85	Assets/10.Datas/Actor/Boss/DarkKnight/BossDarkKnight_MotionSet.asset		1	지지 신뢰도 부족	0	0	1.358723	2.214246	0	False	0
+7e06af5334003214399e04ac36bd4e0f	Assets/10.Datas/Actor/P09VillageOutfits/V30_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+802383a02531f66429af8fafd9560ec5	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bokusei_KatanaAnimationSet.asset		0	직접 연결 미확인	0	0			0	False	0
+81fc411a5b369f34cbcdfe05d3725531	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Hwarin/MonsterHwarin_AnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	7	관절 검토	0	0	1.557986	4.575189	0	False	0
+82063517a78443645bad9273affc3f3a	Assets/10.Datas/Actor/P09VillageOutfits/V23_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+8498710e95b41f44e806502c82f80fd4	Assets/10.Datas/Actor/P09VillageOutfits/V06_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+869e343d27c4d694d8563bab03d076b6	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_GreatSwordAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	10	관절 검토	0	0	1.826222	4.024225	0	False	0
+876c5e2dd6d63154a85487b3b90ac151	Assets/10.Datas/Actor/P09VillageOutfits/V03_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+88db4c919c963734a8396489d97af889	Assets/10.Datas/World/Wildlife/Combat/Wolf_Motions.asset		0	직접 연결 미확인	0	0			0	False	0
+8a0aff76e778fda43bc6fef1cfdc3c5f	Assets/10.Datas/Actor/P09VillageOutfits/V01_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+8a730459abdbe6247ad9a2c3ae5951e6	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_SwordShieldAnimationSet.asset		25	이동 주체 검토	0	0	1.412522	3.916996	0	False	0
+8de66fc40fdeefe4eb3e43afccd3e73f	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_KatanaAnimationSet.asset		27	이동 주체 검토	0	0	1.536913	4.581571	0	False	0
+8e92802990994434d8a224d4dbde0f0b	Assets/10.Datas/Actor/Boss/ForestWarden/ForestWarden_MotionAsset.asset	91f065285a9603b4ca92f75e5132cc32	1	긴 보폭 검토	0	0	1.385623	2.479946	0	False	0
+8ef5ce88243b3c04fae7c8298491dc88	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Hwarin_WeaponMotions.asset	eed02eefdedcb1e4b94c2ec448674eee	2	슬롯 누락	0	0	0	5.045303	0	False	0
+9018acd77110a4d41abdaef8ebe93998	Assets/10.Datas/Actor/P09VillageOutfits/V18_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+91f065285a9603b4ca92f75e5132cc32	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/HumanoidFallbackMotionSet.asset		0	직접 연결 미확인	0	0			0	False	0
+9205c3455e4242849ba5c61e857908c3	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Arin_WeaponMotions.asset	8de66fc40fdeefe4eb3e43afccd3e73f	2	별도 발 IK	0	0	1.465445	4.257143	0	False	0
+9282568a89fa0b949b5c8c2bce7702ac	Assets/10.Datas/Actor/Enemy/Imp/Motion/Imp_MotionSet.asset		7	수동 설정 보존	1.5	3	1.296214	3.027523	1.3	True	0.18
+94a8089e057c5c84892782dbcea71577	Assets/10.Datas/Actor/Boss/SoulEater/BossSoulEater_MotionSet.asset		1	관절 검토	0	0	1.378946	3.152327	0	False	0
+950464e8e50d7224297fcfcc69b757c4	Assets/10.Datas/Actor/Enemy/GiantSnail/GiantSnail_Motions.asset		1	발끝 미확정	0	0	0	0	0	False	0
+95ee5f55e1c3c8c4094918f334073d54	Assets/10.Datas/Actor/P09VillageOutfits/V02_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+97fcd5c86580cde48952e2c616f69b2f	Assets/10.Datas/Actor/P09VillageOutfits/V04_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+98a6e26667210c443b605b6d96821db3	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yura_WeaponMotions.asset	597eac035d815b4419e7f9cc8ece81b2	2	슬롯 누락	0	0	0	3.829289	0	False	0
+9e934dfba913d5943955713d7e15c43b	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_MotionAsset.asset		2	발끝 미확정	0	0	0	0	0	False	0
+a0aa2de1957cba740886a6af236d1cf0	Assets/10.Datas/Actor/Enemy/DitchDog/DitchDog_Motions.asset		3	발끝 미확정	0	0	0	0	0	False	0
+a39b329a615789f40bb2ac1d95c4cfef	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_SpearAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	0	직접 연결 미확인	0	0			0	False	0
+a522fa8469a6f644888d178764d297be	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_KatanaAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	3	관절 검토	0	0	1.627233	4.730617	0	False	0
+a90315c79b371a04c9eb80a5175768fc	Assets/10.Datas/Actor/P09VillageOutfits/V09_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+ac12cc1ddb5c1154389efbe334da5d13	Assets/10.Datas/Actor/Enemy/Puglin/Motion/Puglin_MotionSet.asset		7	지지 신뢰도 부족	0	0	0.6473352	1.327763	0	False	0
+b18b74c2d5df97045846caf07af74000	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Plant/Child/ChildPlant_MotionSet.asset		8	발끝 미확정	0	0	0	0	0	False	0
+b4d85d158f6ad6f4f9790b9d4af22381	Assets/10.Datas/Actor/P09VillageOutfits/V28_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+b52f88575584dcf44a271206b3a3a6b6	Assets/10.Datas/Actor/Enemy/SakuraDragon/SakuraDragon_Motions.asset		1	발끝 미확정	0	0	0	0	0	False	0
+b56f748f6eea21843b87535365cba4bd	Assets/10.Datas/Actor/P09VillageOutfits/V24_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+b57177864016e10418cfc68972802186	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_SpearAnimationSet.asset		25	이동 주체 검토	0	0	1.501291	4.962605	0	False	0
+bad380e6ab127fc479fec73c0b647e9a	Assets/10.Datas/Actor/P09VillageOutfits/V29_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+be68d9355186a30499b50e44118b71c4	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_StaffAnimationSet.asset		23	이동 주체 검토	0	0	0.4124154	11.60608	0	False	0
+c452c7cafe39b4b4b8fbef9aac9ea5ae	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_BowAnimationSet.asset		10	관절 검토	0	0	2.040826	4.407367	0	False	0
+c4d2d676a771cb246b92eedd5be6e784	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/SeolA_WeaponMotions.asset	3437d3b2978e3c442ac4e1ae453ca083	2	별도 발 IK	0	0	0.2969956	41.50684	0	False	0
+c7a75a40195f5d94da82e7636e78c8a1	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_GreatSwordAnimationSet.asset		23	이동 주체 검토	0	0	1.658983	3.800293	0	False	0
+c997a56d4c40d79448d39d7bea2c418c	Assets/10.Datas/Actor/Footsteps/Motions/Set_NoWeapon.asset	41e05f04fe4e3b6469d502a16fb8ae0a	2	별도 발 IK	0	0	7.246269	1.046158	0	False	0
+ce0c4f2f63d574145af7ca7001a87bc7	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Humanoid/Humanoid_DoubleAxeAnimationSet.asset	91f065285a9603b4ca92f75e5132cc32	9	관절 검토	0	0	2.148042	4.61991	0	False	0
+d5a43e94e18da9545a58939bf33f6589	Assets/10.Datas/Actor/P09VillageOutfits/V05_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+d6746eb7c1426ed4e8b40403a059c4ab	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_AssassinAnimationSet.asset		0	직접 연결 미확인	0	0			0	False	0
+d7f49cae586e4484ba0aca6ba04d8bc0	Assets/10.Datas/Actor/P09VillageOutfits/V27_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+db0a3f63519d13349a0525e0787b9073	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/YeonHoa_WeaponMotions.asset	be68d9355186a30499b50e44118b71c4	2	별도 발 IK	0	0	1.094281	12.29637	0	False	0
+db222a0f1c689374f8852e51475ce7f6	Assets/10.Datas/Actor/P09VillageOutfits/V21_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+dbb9723da5171794ea33b5e742aea768	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/SpiderMinion/SpiderMinion_MotionAsset.asset		6	발끝 미확정	0	0	0	0	0	False	0
+dd005f36e3d57284ca912bfaec64f6fa	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Skeleton/Skeleton_Common_MotionAsset.asset		7	긴 보폭 검토	0	0	1.465885	3.359339	0	False	0
+df394461438f1834db4bd77db7c6305f	Assets/10.Datas/Actor/Enemy/Sandworm/Sandworm_Motions.asset		1	발끝 미확정	0	0	0	0	0	False	0
+e14f4f7570d069345b06cf450a900cb0	Assets/10.Datas/Actor/P09VillageOutfits/V08_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+e1782b510f447d04e9d61ec7908d5dab	Assets/10.Datas/Actor/P09VillageOutfits/V14_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+e2fc391b2c630f4478e957decd494c71	Assets/10.Datas/Actor/P09VillageOutfits/V17_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+e65aab2f7ae971b498d33356b5a7911f	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset	efc23ce2af8920e4c970872675279830	2	별도 발 IK	0	0	1.627325	4.731002	0	False	0
+e847096c9d84373468af62167e965d34	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Training_Dummy/TrainingDummy_FlinchMotionSet.asset		3	슬롯 누락	0	0	0	0	0	False	0
+e899fc3a519f3a74fa7fd1a7c80120ca	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lian_WeaponMotions.asset	09c62b22e9fc23040b574f1189a74a7f	2	발끝 미확정	0	0	0	0	0	False	0
+eab2e866e70619a4b83c73ef720926dd	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Myomyo_WeaponMotions.asset	be68d9355186a30499b50e44118b71c4	2	이동 주체 검토	0	0	11.31168	1.587634	0	False	0
+eed02eefdedcb1e4b94c2ec448674eee	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_DoubleAxeAnimationSet.asset		25	슬롯 누락	0	0	0	4.960911	0	False	0
+efc23ce2af8920e4c970872675279830	Assets/10.Datas/Actor/Footsteps/Motions/Set_Katana.asset		0	직접 연결 미확인	0	0			0	False	0
+f06c53b1833352643a1a02ac3f4b28f3	Assets/10.Datas/Actor/P09VillageOutfits/V13_Idle.asset	5992e0ba94493a14fbb3ea2be315f1df	0	직접 연결 미확인	0	0			0	False	0
+f088587469a895143a41320cde4e0c33	Assets/10.Datas/Actor/P09VillageOutfits/V07_Idle.asset	0d0948518ed0f944d86350bb0d3d4b3f	0	직접 연결 미확인	0	0			0	False	0
+f0e726889c9c89243b15024aa078b359	Assets/10.Datas/Actor/Boss/Dryad/BossDryad_MotionSet.asset		1	발끝 미확정	0	0	0	0	0	False	0
+f62045be56665694be61d243d630beaa	Assets/10.Datas/Actor/Boss/TerrorBringer/BossTerrorBringer_MotionSet.asset		1	발끝 미확정	0	0	0	0	0	False	0
+fcd407e9a55bd824e8c5fada46d49a75	Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Ent/Ent_MotionAsset.asset	91f065285a9603b4ca92f75e5132cc32	12	관절 검토	0	0	1.385623	2.479946	0	False	0

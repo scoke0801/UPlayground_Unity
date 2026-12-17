@@ -1,6 +1,8 @@
 using UnityEngine;
 using UPlayGround.Data.EnumType;
 using UPlayGround.MovementController;
+using UPlayGround.Gameplay.Tag;
+using Motions = UPlayGround.Data.Actor.Animation.MotionTags;
 
 namespace UPlayGround.State
 {
@@ -20,13 +22,15 @@ namespace UPlayGround.State
         private const float GestureSwapFadeDuration = 0.18f;
 
         /// <summary>마지막으로 확인한 대화 계층의 지정값. 매 프레임 모션을 다시 해석하지 않기 위한 기준이다.</summary>
-        private UPlayGround.Gameplay.Tag.GameplayTag _requestedMotionTag;
+        private GameplayTag _requestedMotionTag;
 
         /// <summary>실제로 재생 중인 제스처 슬롯. 폴백 때문에 지정값과 다를 수 있다.</summary>
-        private UPlayGround.Gameplay.Tag.GameplayTag _playingMotionTag;
+        private GameplayTag _playingMotionTag;
 
         private bool _hasResolvedMotion;
         private bool _isStepping;
+        private bool _facesMovement;
+        private GameplayTag _stepMotion;
 
         public NpcTalkState(NpcMovementController controller) : base(controller) { }
 
@@ -49,25 +53,35 @@ namespace UPlayGround.State
             }
 
             bool isStepping = npcActor.DialogueStepTarget != null;
-            if (isStepping && !_isStepping)
+            if (isStepping)
             {
-                var motion = npcActor.IsDialogueStepFacingMovement
-                    ? UPlayGround.Data.Actor.Animation.MotionTags.Walk
-                    : UPlayGround.Data.Actor.Animation.MotionTags.Walk_B;
-                if (!gameActor.Animator.HasMotion(motion))
-                    motion = UPlayGround.Data.Actor.Animation.MotionTags.Walk;
-                gameActor.Animator.PlayMotion(motion, GestureSwapFadeDuration);
-            }
-            if (!isStepping)
-            {
-                if (_isStepping)
+                if (!_isStepping || _facesMovement != npcActor.IsDialogueStepFacingMovement)
                 {
-                    _hasResolvedMotion = false;
-                    _playingMotionTag = default;
+                    _facesMovement = npcActor.IsDialogueStepFacingMovement;
+                    _stepMotion = ResolveStepMotion(gameActor.Animator, _facesMovement);
+                    if (_stepMotion != default)
+                    {
+                        gameActor.Animator.PlayMotion(_stepMotion, GestureSwapFadeDuration);
+                        _hasResolvedMotion = false;
+                        _playingMotionTag = default;
+                    }
                 }
-                PlayDialogueMotion(GestureSwapFadeDuration);
             }
             _isStepping = isStepping;
+            if (isStepping && _stepMotion != default)
+                MatchTravel(_stepMotion);
+            else
+                PlayDialogueMotion(GestureSwapFadeDuration);
+        }
+
+        private static GameplayTag ResolveStepMotion(UPlayGround.Animation.ActorAnimator animator, bool faceMovement)
+        {
+            if (!animator) return default;
+            // 시선 유지가 지정된 컷에서는 뒤로 물러나면서 전진 클립을 재생하거나 상대에게 등을 보이지 않는다.
+            var walk = faceMovement ? Motions.Walk : Motions.Walk_B;
+            var run = faceMovement ? Motions.Run : Motions.Run_B;
+            if (animator.HasMotion(walk)) return walk;
+            return animator.HasMotion(run) ? run : default;
         }
 
         /// <summary>

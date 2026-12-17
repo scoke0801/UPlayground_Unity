@@ -56,6 +56,7 @@ namespace UPlayGround.Components
         private float _bodyCorrectionDelay = 0.15f;
 
         private Animator _animator;
+        private UPlayGround.Animation.ActorAnimator _strideSource;
         private KinematicCharacterMotor _motor;
 
         // 외부(상태머신 등)에서 IK를 강제 비활성화.
@@ -103,7 +104,7 @@ namespace UPlayGround.Components
         private void Start()
         {
             // Animancer 내장 Foot IK 비활성화 — 커스텀 IK와 충돌 방지
-            // ActorAnimator.Awake()에서 ApplyFootIK = true로 설정하므로, Start에서 덮어씀
+            // 외부에서 구성한 Animancer 레이어도 동일한 지형 보정 경로를 사용한다.
             var animancer = GetComponentInChildren<AnimancerComponent>();
             if (animancer != null && animancer.Layers.Count > 0)
                 DisableAnimancerFootIK(animancer);
@@ -128,6 +129,7 @@ namespace UPlayGround.Components
             }
 
             _animator     = newAnimator;
+            _strideSource = newAnimator.GetComponentInParent<UPlayGround.Animation.ActorAnimator>(true);
             _initialized  = false;
 
             var animancer = _animator.GetComponent<AnimancerComponent>();
@@ -198,6 +200,9 @@ namespace UPlayGround.Components
             // ─── 1) 발 애니메이션 위치 & 레이캐스트 ───
             Vector3 leftAnimPos = _animator.GetIKPosition(AvatarIKGoal.LeftFoot);
             Vector3 rightAnimPos = _animator.GetIKPosition(AvatarIKGoal.RightFoot);
+            if (_strideSource)
+                _strideSource.AlignTerrainFeet(_animator, ref leftAnimPos, ref rightAnimPos,
+                    !_forceDisabled && _reenableTimer <= 0f && _motor && _motor.GroundingStatus.IsStableOnGround);
             float rootY = transform.position.y;
 
             bool leftHit = FootRay(leftAnimPos, rootY, out float leftGroundY, out Vector3 leftNorm);

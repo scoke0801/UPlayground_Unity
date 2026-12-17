@@ -13,6 +13,32 @@ MonoBehaviour:
   m_Name: MotionSet_Npc_Male
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  walkStride:
+    speed: 1.94
+    stance: {x: 0.572917, y: 0.302083}
+  maxStrideRate: 1.6
+  leftToePath: Skeleton_P09_Body/root/Hips/Upper_Leg_L/Lower_Leg_L/Foot_L/Toes_L
+  rightToePath: Skeleton_P09_Body/root/Hips/Upper_Leg_R/Lower_Leg_R/Foot_R/Toes_R
+  maxPlantCorrection: 0.09
+  runStride:
+    speed: 4.56477
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 2
+  measuredRunClip: {fileID: -5573034066440343057, guid: c4680a91fb32a2348a757eaa8d3c9ed9, type: 3}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Walk.B
+    clip: {fileID: 2345233360453028327, guid: cd8349de80a620544b64ad3fb79d9e80, type: 3}
+    stride:
+      speed: 1.29443
+      stance: {x: 0.25, y: 0.520833}
+      leftStance: {x: 0.822917, y: 0.427083}
+      cycles: 2
+      extra:
+      - left: {x: 0.833333, y: 0.291667}
+        right: {x: 0.260417, y: 0.53125}
+  referenceLegLength: 0.793447
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:

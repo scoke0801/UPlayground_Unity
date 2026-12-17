@@ -13,6 +13,174 @@ namespace UPlayGround.Ability.Tests
 {
     public sealed class CompanionMovementTests
     {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 보폭_상한을_쓰는_모든_셋은_출발과_제동에서_한번씩만_걸음을_바꾼다(int fps)
+        {
+            int checkedCount = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:ActorAnimationMotionSet"))
+            {
+                var set = AssetDatabase.LoadAssetAtPath<ActorAnimationMotionSet>(AssetDatabase.GUIDToAssetPath(guid));
+                if (!set || !set.UsesStrideLimits) continue;
+                checkedCount++;
+                Assert.That(set.gaitThresholds.y, Is.LessThanOrEqualTo(set.walkStride.speed * set.maxStrideRate + 0.0001f), set.name);
+                float peak = set.LimitTravelSpeed(float.PositiveInfinity, true);
+                Assert.That(peak, Is.GreaterThan(set.gaitThresholds.y), set.name);
+                float dt = 1f / fps;
+                bool run = false;
+                bool sprint = false;
+                int sprintChanges = 0;
+                int changes = 0;
+                Vector3 velocity = Vector3.zero;
+                foreach (float target in new[] { peak, 0f })
+                {
+                    int count = Mathf.CeilToInt(peak / (target > 0 ? set.strideAcceleration : set.strideBraking) * fps) + 2;
+                    for (int i = 0; i < count; i++)
+                    {
+                        velocity = set.AdvanceStride(velocity, Vector3.forward * target, dt);
+                        bool next = set.ShouldRun(velocity.magnitude, run);
+                        if (run != next) changes++;
+                        run = next;
+                        bool nextSprint = set.ShouldSprint(velocity.magnitude, sprint);
+                        if (sprint != nextSprint) sprintChanges++;
+                        sprint = nextSprint;
+                        float basis = sprint ? set.sprintSpeed : run ? set.runStride.speed : set.walkStride.speed;
+                        Assert.That(velocity.magnitude / basis, Is.LessThanOrEqualTo(set.maxStrideRate + 0.0001f), set.name);
+                    }
+                }
+                Assert.That(changes, Is.EqualTo(2), set.name);
+                Assert.That(sprintChanges, Is.EqualTo(set.HasSprintStride ? 2 : 0), set.name);
+                Assert.That(velocity, Is.EqualTo(Vector3.zero));
+            }
+            Assert.That(checkedCount, Is.Positive);
+        }
+
+        [TestCase("Assets/03.Prefabs/Actor/Monster/MonsterActor_Skeleton_Common.prefab", true)]
+        [TestCase("Assets/03.Prefabs/Actor/Monster/MonsterActor_Skeleton_Sword.prefab", true)]
+        [TestCase("Assets/03.Prefabs/Characters/GeneratedNpcAppearances/Npc/NPC_Gen_S11_F_07/NPC_Gen_S11_F_07.prefab", false)]
+        public void 지지_중_필요한_수평_보정이_다리_허용량을_넘지_않는다(string path, bool includeRun)
+        {
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+            try
+            {
+                var body = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(path), scene);
+                var actor = body.GetComponentInChildren<global::UPlayGround.Animation.ActorAnimator>();
+                var set = actor.MotionSet;
+                var rig = actor.GetComponentInChildren<Animator>();
+                Assert.That(set.UsesStrideLimits, Is.EqualTo(includeRun));
+                foreach (var slot in new[] { MotionTags.Walk, MotionTags.Run })
+                {
+                    if (slot == MotionTags.Run && !includeRun) continue;
+                    var stride = slot == MotionTags.Walk ? set.walkStride : set.runStride;
+                    var motion = set.GetMotionSet(slot).motions[0];
+                    var clip = motion.motionClip;
+                    Assert.That(stride.stance.y, Is.Positive);
+                    foreach (bool left in new[] { false, true })
+                    {
+                        var toe = actor.transform.Find(left ? set.leftToePath : set.rightToePath);
+                        Assert.That(toe, Is.Not.Null);
+                        float start = stride.stance.x + (left ? 0.5f : 0);
+                        Vector3 origin = default;
+                        for (int i = 0; i <= 32; i++)
+                        {
+                            float t = stride.stance.y * i / 32;
+                            clip.SampleAnimation(rig.gameObject, Mathf.Repeat(start + t, 1) * clip.length);
+                            var position = toe.position + actor.transform.forward * (t * clip.length * stride.speed / motion.playbackSpeed);
+                            if (i == 0) origin = position;
+                            var drift = Vector3.ProjectOnPlane(position - origin, Vector3.up);
+                            Assert.That(drift.magnitude, Is.LessThan(set.maxPlantCorrection), path);
+                        }
+                    }
+                }
+            }
+            finally { UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void 보폭을_제한해도_보유한_측면과_후진을_고르고_경계에서_떨지_않는다(bool run)
+        {
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/Actor/Monster/Monster_Imp.prefab");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+            ActorAnimationMotionSet set = null;
+            try
+            {
+                var body = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                var animator = body.GetComponent<global::UPlayGround.Animation.ActorAnimator>();
+                set = UnityEngine.Object.Instantiate(animator.MotionSet);
+                using var serialized = new SerializedObject(animator);
+                serialized.FindProperty("_motionSet").objectReferenceValue = set;
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+
+                var style = run ? EnemyLocomotionHelper.LocoStyle.Run : EnemyLocomotionHelper.LocoStyle.Walk;
+                var forward = EnemyLocomotionHelper.ForwardKey(style);
+                var side = EnemyLocomotionHelper.GetKey(90f, style);
+                var back = EnemyLocomotionHelper.GetKey(180f, style);
+                // 같은 에셋을 여러 슬롯에 연결해도 슬롯 방향과 보행 종류가 섞이지 않아야 한다.
+                var slots = (System.Collections.IDictionary)typeof(ActorAnimationMotionSet)
+                    .GetField("motionSlots").GetValue(set);
+                slots[side] = slots[back] = set.GetMotionSetAsset(forward);
+                var current = forward;
+                void Check(float angle, global::UPlayGround.Gameplay.Tag.GameplayTag expected)
+                {
+                    var velocity = Quaternion.AngleAxis(angle, Vector3.up) * body.transform.forward;
+                    current = EnemyLocomotionHelper.ResolveDirection(animator, velocity, body.transform, style, current);
+                    Assert.That(current, Is.EqualTo(expected));
+                }
+
+                Check(90f, forward);
+                set.faceTravel = false;
+                Check(46f, forward);
+                Check(55f, side);
+                Check(44f, side);
+                Check(140f, back);
+                Check(-170f, back);
+                Check(0f, forward);
+                set.maxStrideRate = 0;
+                Check(46f, forward);
+                Check(55f, side);
+                Check(44f, side);
+            }
+            finally
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+                if (set != null) UnityEngine.Object.DestroyImmediate(set);
+            }
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 임프_추격과_배회_사이에서_실제_속도에_따라_한번씩_걸음을_바꾼다(int fps)
+        {
+            var set = AssetDatabase.LoadAssetAtPath<ActorAnimationMotionSet>(
+                "Assets/10.Datas/Actor/Enemy/Imp/Motion/Imp_MotionSet.asset");
+            Assert.That(set.UsesStrideLimits, Is.True);
+            float chase = set.LimitTravelSpeed(7.8f, true);
+            float circle = set.LimitTravelSpeed(3.25f, false);
+            Assert.That(chase, Is.EqualTo(3.9f).Within(0.001f));
+            Assert.That(circle, Is.LessThan(set.gaitThresholds.y));
+            Assert.That(set.LimitTravelSpeed(chase, true, 0.1f), Is.LessThan(chase));
+            Vector3 velocity = Vector3.zero;
+            bool running = false;
+            int switches = 0;
+            for (int i = 0; i < fps * 2; i++)
+            {
+                float target = i < fps ? chase : circle;
+                velocity = set.AdvanceStride(velocity, Vector3.forward * target, 1f / fps);
+                bool next = set.ShouldRun(velocity.magnitude, running);
+                if (next != running) switches++;
+                running = next;
+                float basis = running ? set.runStride.speed : set.walkStride.speed;
+                Assert.That(velocity.magnitude / basis, Is.LessThanOrEqualTo(1.301f));
+                if (i == fps) Assert.That(running, Is.True);
+            }
+            Assert.That(switches, Is.EqualTo(2));
+            Assert.That(running, Is.False);
+        }
+
         [TestCase(false)]
         [TestCase(true)]
         public void 임프_양발의_지지_구간과_보폭은_실제_클립과_일치한다(bool run)

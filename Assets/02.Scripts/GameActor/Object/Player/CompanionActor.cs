@@ -19,9 +19,6 @@ namespace UPlayGround
         private PlayerEquipment _equipment;
         private bool _running;
         private bool _walking;
-        private bool _canWalk;
-        private bool _canBackpedal;
-        private bool _canDodgeBack;
         private GameplayTag _moveMotion;
         private float _speed;
         private float _outsideTime;
@@ -91,9 +88,6 @@ namespace UPlayGround
             Abilities.SetResourceRules(definition.abilityResourceRules);
             _combat.BindCompanion(this);
             PrepareHealth();
-            _canWalk = Animator.HasMotion(MotionTags.Walk, true);
-            _canBackpedal = Animator.HasMotion(MotionTags.Run_B, true);
-            _canDodgeBack = Animator.HasMotion(MotionTags.Dodge_B, true);
             PrepareTravel();
         }
 
@@ -187,6 +181,7 @@ namespace UPlayGround
             ResetFollow();
             _running = _walking = false;
             _presented = true;
+            _moveMotion = MotionTags.Idle;
             Animator?.PlayMotion(MotionTags.Idle, _settings.followBlend);
         }
 
@@ -220,6 +215,8 @@ namespace UPlayGround
             _steering = default;
             _blocked = 0;
             _hasRestAnchor = _presented = false;
+            _walking = _running = false;
+            _moveMotion = default;
             _gaze?.Release();
             _speed = _outsideTime = 0;
         }
@@ -284,12 +281,14 @@ namespace UPlayGround
                     heading = toward;
             }
             // 회피는 시작 때 정한 방향을 유지한다. 적이 옆을 스쳐도 도중에 달리기로 바꾸지 않는다.
-            if (_canDodgeBack && !_escapingArea && _hasOrder && Time.time < _evadingUntil)
+            if (!_escapingArea && _hasOrder && Time.time < _evadingUntil &&
+                Animator != null && Animator.HasMoveClip(MotionTags.Dodge_B))
             {
                 heading = -heading;
                 motion = MotionTags.Dodge_B;
             }
-            else if (_canBackpedal && !_escapingArea && _hasOrder && threat != null && (_returning || Time.time < _evadingUntil)
+            else if (!_escapingArea && _hasOrder && threat != null && (_returning || Time.time < _evadingUntil)
+                && Animator != null && Animator.HasMoveClip(MotionTags.Run_B)
                 && CompanionSteering.ShouldBackpedal(heading, threat.transform.position - origin, _settings))
             {
                 heading = -heading;
@@ -309,6 +308,7 @@ namespace UPlayGround
             bool closing = _hasOrder && !_returning && _target != null && RescueTarget == null
                 && Time.time >= _evadingUntil;
             var motion = MotionTags.Run;
+            bool blocked = false;
             bool moving = _locomotion.CanStep(distance, delta, Time.time < _evadingUntil, _settings)
                 && (_hasOrder || _travel != Travel.Waiting);
             if (!_hasOrder && !moving && _travel != Travel.Waiting) PauseHere(_leader.transform.position);
@@ -348,6 +348,7 @@ namespace UPlayGround
                         _footwork.Settle();
                         _order = origin;
                     }
+                    blocked = true;
                     _blocked += delta;
                     if (finishing) PauseHere(_leader.transform.position);
                     moving = false;
@@ -375,16 +376,37 @@ namespace UPlayGround
             moving = _locomotion.UpdateMotion(actualSpeed, delta, _settings, closing);
             if (moving && actualSpeed <= _settings.motionStopSpeed)
             {
-                if (_moveMotion != MotionTags.Dodge_B) return;
+                if (_moveMotion != MotionTags.Dodge_B)
+                {
+                    // 경로가 막히면 대기 전환 유예 중에 재생이 멎지 않게 한다. 자발적인 감속만 속도를 맞춘다.
+                    if (!blocked && _running && _moveMotion != MotionTags.Idle) Animator?.MatchStride(_moveMotion, actualSpeed,
+                        _walking ? _settings.walkSpeed : _settings.runSpeed);
+                    return;
+                }
                 moving = false;
             }
-            bool walk = moving && (!_hasOrder || closing) && _canWalk &&
-                actualSpeed < Mathf.Lerp(_settings.walkSpeed, _settings.runSpeed, _walking ? 0.6f : 0.3f);
+            // 출전 준비 시점에는 납도 상태다. 실제 발도 상태에서 해석되는 슬롯으로 매번 결정한다.
+            float threshold = Mathf.Lerp(_settings.walkSpeed, _settings.runSpeed, _walking ? 0.6f : 0.3f);
+            if (moving && motion == MotionTags.Run && Animator != null &&
+                Animator.TryGetStridePace(MotionTags.Walk, out float pace, out float limit) && limit > 0f)
+                threshold = Mathf.Min(threshold, _walking ? pace * limit : pace);
+            bool walk = moving && motion == MotionTags.Run && Animator != null && Animator.HasMoveClip(MotionTags.Walk) &&
+                (!Animator.HasMoveClip(MotionTags.Run) || ((!_hasOrder || closing) && actualSpeed < threshold));
             if (!moving) motion = MotionTags.Idle;
             else if (motion == MotionTags.Run && Animator != null)
                 motion = EnemyLocomotionHelper.ResolveDirection(Animator, velocity, transform,
                     walk ? EnemyLocomotionHelper.LocoStyle.Walk : EnemyLocomotionHelper.LocoStyle.Run, _moveMotion);
-            if (!_presented || moving != _running || motion != _moveMotion)
+            if (moving && Animator != null && !Animator.HasMoveClip(motion))
+            {
+                motion = walk ? MotionTags.Walk : MotionTags.Run;
+                if (!Animator.HasMoveClip(motion)) motion = MotionTags.Idle;
+            }
+            if (motion == MotionTags.Run && Animator != null && Animator.UseLongerStride(actualSpeed, velocity))
+                motion = MotionTags.Sprint;
+            bool changedSource = motion != MotionTags.Dodge_B &&
+                Animator is global::UPlayGround.Animation.PlayerActorAnimator player &&
+                !player.IsPlayingMoveSource(motion);
+            if (!_presented || moving != _running || motion != _moveMotion || changedSource)
             {
                 _moveMotion = motion;
                 _walking = walk;
@@ -392,7 +414,7 @@ namespace UPlayGround
                 _presented = true;
                 Animator?.PlayMotion(motion, _hasOrder ? _settings.blend : _settings.followBlend);
             }
-            if (moving && motion != MotionTags.Dodge_B)
+            if (moving && motion != MotionTags.Dodge_B && motion != MotionTags.Idle)
                 Animator?.MatchStride(motion, actualSpeed, walk ? _settings.walkSpeed : _settings.runSpeed);
         }
     }

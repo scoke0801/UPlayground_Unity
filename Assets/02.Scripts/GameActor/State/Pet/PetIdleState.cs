@@ -27,10 +27,10 @@ namespace UPlayGround.State
         }
         public override void UpdateRotation(ref Quaternion rotation, float deltaTime)
         {
-            PetController.RefreshDesiredVelocity();
-            if (PetController.DesiredVelocity.sqrMagnitude < 0.001f) return;
+            Vector3 travel = Vector3.ProjectOnPlane(motor.BaseVelocity, motor.CharacterUp);
+            if (!PetMovementController.IsMoving(travel.magnitude)) return;
             rotation = Quaternion.RotateTowards(rotation,
-                Quaternion.LookRotation(PetController.DesiredVelocity, motor.CharacterUp),
+                Quaternion.LookRotation(travel, motor.CharacterUp),
                 PetController.Profile.rotationSpeed * deltaTime);
         }
     }

@@ -62,7 +62,9 @@ namespace UPlayGround.State
             {
                 _reaction.ClearOrigin();
                 npcController.TransitionToState(new NpcIdleState(npcController));
+                return;
             }
+            MatchWalk();
         }
 
         private bool HasArrived() => HorizontalDistance(motor.TransientPosition, _reaction.OriginPosition) <= ArrivalDistance;

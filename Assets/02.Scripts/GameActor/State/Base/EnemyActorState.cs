@@ -1,5 +1,6 @@
 using UnityEngine;
 using UPlayGround.Combat;
+using UPlayGround.Data.Actor.Animation;
 using UPlayGround.MovementController;
 
 namespace UPlayGround.State
@@ -13,6 +14,11 @@ namespace UPlayGround.State
         /// <summary> 지면 이탈 후 Airborne 전환까지 유예 시간 (초). </summary>
         protected override float AirborneGracePeriod => 0.15f;
 
+        private Vector3 _strideTarget;
+        private CombatTurn _pivot;
+        protected bool IsTurningToTravel { get; private set; }
+        protected bool IsBrakingToStop { get; private set; }
+
         protected EnemyActorState(ActorMovementController controller) : base(controller)
         {
         }
@@ -20,10 +26,77 @@ namespace UPlayGround.State
         public override void OnEnter(GameActorState fromState)
         {
             base.OnEnter(fromState);
+            _strideTarget = Vector3.zero;
+            _pivot = default;
+            IsTurningToTravel = IsBrakingToStop = false;
             // 진입한 상태를 몬스터의 현재 리액션 상태로 반영한다(통합 취약 배율 산출용).
             // 모든 지상 적 상태가 이 베이스를 거치므로, 일반 상태로 복귀하면 자동으로 None으로 초기화된다.
             if (gameActor is MonsterActor monster)
                 monster.SetCurrentReactionState(MapReactionState(StateId));
+        }
+
+        // KCC는 회전을 먼저 갱신한다. 이전 물리 스텝의 의도를 보관해야 정지에서 역방향으로도 출발할 수 있다.
+        protected Vector3 TravelFacing(Vector3 target)
+        {
+            var set = gameActor.Animator.MotionSet;
+            if (set && set.faceTravel && _strideTarget.sqrMagnitude > 0.0001f)
+            {
+                var velocity = motor.BaseVelocity;
+                velocity.y = 0f;
+                // 반전할 때는 기존 속도를 먼저 죽이고 새로운 방향으로 디딘다.
+                if (Vector3.Dot(velocity, _strideTarget) < 0f && velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ)
+                    return velocity.normalized;
+                return _strideTarget.normalized;
+            }
+            return EnemyLocomotionHelper.Facing(gameActor.Animator, motor.BaseVelocity, target);
+        }
+
+        protected Vector3 AdvanceGround(Vector3 velocity, Vector3 target, float dt, float remaining = float.PositiveInfinity)
+        {
+            var animator = gameActor.Animator;
+            var set = animator.MotionSet;
+            _strideTarget = target;
+            _strideTarget.y = 0f;
+            IsBrakingToStop = IsTurningToTravel = false;
+            if (set && set.UsesStrideLimits)
+            {
+                float scale = animator.StrideScale(set);
+                if (!float.IsPositiveInfinity(remaining))
+                {
+                    float desired = target.magnitude;
+                    float speed = scale * set.LimitApproach(desired / scale, remaining / scale, velocity.magnitude / scale,
+                        EnemyLocomotionHelper.IsRunning(animator.PlayingSlot));
+                    IsBrakingToStop = speed < desired && speed <= velocity.magnitude;
+                    target = target.normalized * speed;
+                }
+                var forward = motor.TransientRotation * Vector3.forward;
+                // 측면과 뒷걸음은 전진 질주의 속도를 물려받지 않는다.
+                if (!set.faceTravel && target.sqrMagnitude > 0.0001f && Vector3.Dot(forward, target.normalized) < 0.924f)
+                {
+                    var slot = EnemyLocomotionHelper.ResolveDirection(animator, target, animator.transform,
+                        EnemyLocomotionHelper.LocoStyle.Run, animator.PlayingSlot);
+                    float pace = animator.TryGetStridePace(slot, out float measured, out _)
+                        ? measured : set.runStride.speed * scale;
+                    target = Vector3.ClampMagnitude(target, pace * set.maxStrideRate);
+                }
+                IsTurningToTravel = set.faceTravel && _strideTarget.sqrMagnitude > 0.0001f &&
+                    Vector3.Dot(forward, _strideTarget.normalized) < Mathf.Cos(CombatTurn.ForwardCone * Mathf.Deg2Rad);
+                target = set.AlignTravel(forward, target);
+            }
+            return EnemyLocomotionHelper.Move(animator, velocity, target, controller.StableMovementSharpness, dt);
+        }
+
+        protected bool TryTurnToTravel()
+        {
+            Vector3 travel = motor.BaseVelocity;
+            travel.y = 0f;
+            if (!IsTurningToTravel || travel.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ)
+            {
+                _pivot = default;
+                return false;
+            }
+            // 이동 전에 신체만 회전하지 않도록 제자리 턴을 우선한다.
+            return _pivot.Update(gameActor.Animator, gameActor.transform, _strideTarget, 0.1f);
         }
 
         // StateId → 행동불능 리액션 상태. 비-리액션 상태는 모두 None으로 떨어진다.

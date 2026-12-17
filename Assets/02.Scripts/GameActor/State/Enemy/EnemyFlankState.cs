@@ -57,6 +57,8 @@ namespace UPlayGround.State
             _flankTimer      = 0f;
             _hasReachedFlank = false;
             _flankSpeed      = controller.MaxRunMoveSpeed * FLANK_SPEED_RATIO;
+            var set = gameActor.Animator.MotionSet;
+            if (set != null) _flankSpeed = set.LimitTravelSpeed(_flankSpeed, true, scale: gameActor.Animator.StrideScale(set));
 
             CalculateFlankTarget();
             if (_context.TryGetFormationSlotPosition(FLANK_OFFSET_DIST, out var formationTarget))
@@ -64,8 +66,10 @@ namespace UPlayGround.State
                 _flankTarget = formationTarget;
                 _usesFormationSlot = true;
             }
-            _lastLocoKey = UPlayGround.Data.Actor.Animation.MotionTags.Run;
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Run, 0.2f);
+            if (EnemyLocomotionHelper.TryUpdateStride(gameActor.Animator, motor.BaseVelocity, ref _lastLocoKey, 0.2f)) return;
+            _lastLocoKey = EnemyLocomotionHelper.ResolveDirection(gameActor.Animator, motor.BaseVelocity,
+                gameActor.transform, EnemyLocomotionHelper.LocoStyle.Run, default);
+            if (_lastLocoKey != default) gameActor.Animator.PlayMotion(_lastLocoKey, 0.2f);
         }
 
         public override void OnExit(GameActorState toState)
@@ -151,8 +155,9 @@ namespace UPlayGround.State
                 return;
             }
 
+            if (TryTurnToTravel()) return;
             EnemyLocomotionHelper.UpdateAnim(gameActor, motor, ref _lastLocoKey,
-                EnemyLocomotionHelper.LocoStyle.Run, controller.MaxRunMoveSpeed);
+                EnemyLocomotionHelper.LocoStyle.Run, controller.MaxRunMoveSpeed, stopping: IsBrakingToStop);
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
@@ -161,7 +166,7 @@ namespace UPlayGround.State
             {
                 Vector3 dirToTarget = (_detection.CurrentTarget.position - motor.TransientPosition).normalized;
                 dirToTarget.y = 0;
-                dirToTarget = EnemyLocomotionHelper.Facing(gameActor.Animator, motor.Velocity, dirToTarget);
+            dirToTarget = TravelFacing(dirToTarget);
                 if (dirToTarget.sqrMagnitude > 0.01f)
                 {
                     currentRotation = Quaternion.Slerp(
@@ -182,17 +187,14 @@ namespace UPlayGround.State
                 return;
             }
 
-            Vector3 dirToFlank = (_flankTarget - motor.TransientPosition).normalized;
+            Vector3 dirToFlank = _flankTarget - motor.TransientPosition;
             dirToFlank.y = 0;
 
-            Vector3 targetVelocity = dirToFlank * _flankSpeed;
+            Vector3 targetVelocity = dirToFlank.normalized * _flankSpeed;
             targetVelocity = motor.GetDirectionTangentToSurface(
                 targetVelocity, motor.GroundingStatus.GroundNormal) * targetVelocity.magnitude;
 
-            currentVelocity = Vector3.Lerp(
-                currentVelocity,
-                targetVelocity,
-                1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+            currentVelocity = AdvanceGround(currentVelocity, targetVelocity, deltaTime, dirToFlank.magnitude - ARRIVAL_THRESHOLD);
         }
 
         public override void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint,

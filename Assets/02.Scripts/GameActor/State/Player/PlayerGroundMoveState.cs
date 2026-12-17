@@ -5,6 +5,7 @@ using UPlayGround.InputDefine;
 using UPlayGround.Manager;
 using UPlayGround.MovementController;
 using UPlayGround.Gameplay.Tag;
+using UPlayGround.Data.Actor.Animation;
 
 namespace UPlayGround.State
 {
@@ -15,7 +16,7 @@ namespace UPlayGround.State
     {
         public override ActorStateId StateId => ActorStateId.GroundMove;
         
-        private BaseMoveAnimType _cachedAnimType = BaseMoveAnimType.Run;
+        private bool _walking;
         
         internal PlayerGroundMoveState(ActorMovementController controller) : base(controller)
         {
@@ -31,8 +32,8 @@ namespace UPlayGround.State
             base.OnEnter(fromState);
             gameActor.Tags?.AddTag(GameplayTags.State_Move);
 
-            _cachedAnimType = gameActor.MoveAnimType;
-            gameActor.Animator.PlayMotion(GetMoveAnimKey(), 0.25f);
+            _walking = false;
+            UpdateMoveMotion();
         }
 
         public override void OnExit(GameActorState toState)
@@ -169,19 +170,97 @@ namespace UPlayGround.State
                 if (PlayerAttackState.TryEnter(playerController)) return;
             }
             
-            if (_cachedAnimType != gameActor.MoveAnimType)
+            UpdateMoveMotion();
+        }
+
+        // 스틱의 목표 속도가 걷기 범위일 때만 보행을 허용해 전력 입력의 첫 프레임에 걷기가 끼지 않게 한다.
+        private static bool ShouldWalk(BaseMoveAnimType mode, bool walking, float requested,
+            float actual, float walk, float run, float ceiling)
+        {
+            if (mode != BaseMoveAnimType.Run) return mode == BaseMoveAnimType.Walk;
+            if (walk <= 0f || walk >= run) return false;
+            // 두 클립의 상대 배율 오차가 같아지는 속도까지 유지하되 보행 상한을 넘지 않는다.
+            float startRun = Mathf.Sqrt(walk * run);
+            if (ceiling > 0f) startRun = Mathf.Min(startRun, walk * ceiling);
+            // 저속 달리기가 반속으로 남지 않게 복귀점도 두 보폭 사이에 둔다.
+            float returnWalk = Mathf.Min(startRun, Mathf.Lerp(walk, startRun, .5f));
+            return walking ? requested <= startRun : requested <= returnWalk && actual <= returnWalk;
+        }
+
+        private void UpdateMoveMotion()
+        {
+            var animator = gameActor.Animator;
+            float scale = playerActor.MoveSpeedScale;
+            float walk = controller.MaxWalkMoveSpeed;
+            float run = controller.MaxRunMoveSpeed;
+            float speed = motor.BaseVelocity.magnitude;
+            float requested = playerController.MoveInputVector.magnitude * GetMaxMovementSpeed();
+            bool blocked = controller.GroundMotionBlocked && requested > 0f;
+            bool stopped = blocked && speed * speed < EnemyLocomotionHelper.MIN_SPEED_SQ;
+            // 벽을 비스듬히 밀면 접선을 따라가는 걸음을 고른다. 정면이 완전히 막히면 제자리 달리기를 하지 않는다.
+            float actual = speed / Mathf.Max(scale, .001f);
+            var mode = blocked && gameActor.MoveAnimType == BaseMoveAnimType.Sprint
+                ? BaseMoveAnimType.Run : gameActor.MoveAnimType;
+            bool sprint = mode == BaseMoveAnimType.Sprint && animator.HasMoveClip(MotionTags.Sprint);
+            animator.TryGetStridePace(MotionTags.Walk, out float walkPace, out float limit);
+            animator.TryGetStridePace(MotionTags.Run, out float runPace, out _);
+            _walking = !stopped && !sprint && animator.HasMoveClip(MotionTags.Walk) &&
+                (!animator.HasMoveClip(MotionTags.Run) || ShouldWalk(mode, _walking,
+                    blocked ? actual : requested, actual,
+                    walkPace > 0f ? walkPace : walk, runPace > 0f ? runPace : run, limit));
+            // 락온도 자유 이동이다. 회전이 입력을 따라가는 동안에만 실제 변위가 몸의 정면과 다를 수 있다.
+            var style = _walking ? EnemyLocomotionHelper.LocoStyle.Walk : EnemyLocomotionHelper.LocoStyle.Run;
+            var key = stopped ? MotionTags.Idle : sprint ? MotionTags.Sprint : EnemyLocomotionHelper.ResolveDirection(
+                animator, motor.BaseVelocity, gameActor.transform, style, animator.PlayingSlot);
+            if (key == MotionTags.Run && animator.UseLongerStride(speed, motor.BaseVelocity))
             {
-                _cachedAnimType = gameActor.MoveAnimType;
-                gameActor.Animator.PlayMotion(GetMoveAnimKey(), 0.25f);
+                sprint = true;
+                key = MotionTags.Sprint;
+            }
+            if (!stopped && !animator.HasMoveClip(key)) key = EnemyLocomotionHelper.ForwardKey(style);
+            if (!stopped && !animator.HasMoveClip(key)) key = MotionTags.Idle;
+            if (animator.PlayingSlot != key ||
+                (animator is global::UPlayGround.Animation.PlayerActorAnimator player && !player.IsPlayingMoveSource(key)))
+            {
+                if (!animator.HasMotion(key, true)) return;
+                animator.PlayMotion(key, 0.25f);
             }
 
-            // 느려진 속도에 발걸음을 맞춘다. PlayMotion은 배율을 되돌리지 않으므로 OnExit에서 1로 복원한다.
-            gameActor.Animator.MotionTimelineSpeed = playerActor.MoveSpeedScale;
+            if (animator.PlayingSlot != key) return;
+            if (key == MotionTags.Idle || !motor.GroundingStatus.IsStableOnGround)
+            {
+                animator.MotionTimelineSpeed = key == MotionTags.Idle ? 1f : scale;
+                return;
+            }
+            // 플랫폼 이동은 빼고 지면을 따른 실제 속도를 사용한다. 장비별 보폭이 없으면 이동 설정을 쓴다.
+            float basis = sprint ? controller.MaxSprintMoveSpeed : _walking ? walk : run;
+            speed = Mathf.Min(speed, GetMaxMovementSpeed() * scale);
+            bool measured = animator.TryGetStridePace(key, out float pace, out _);
+            // 벽에 투영된 속도를 그대로 배율에 쓰지 않는다. 약한 입력과 이동 효과의 의도는 유지한다.
+            speed = ContactSpeed(speed, requested, measured ? pace : basis, scale, blocked);
+            if (measured)
+            {
+                animator.MotionTimelineSpeed = 1f;
+                animator.MatchStride(key, speed, basis);
+            }
+            else animator.MotionTimelineSpeed = scale *
+                global::UPlayGround.Animation.ActorAnimator.StrideRate(speed, 0f, basis * scale);
         }
+
+        private static float ContactSpeed(float speed, float requested, float pace, float scale, bool blocked) =>
+            blocked ? Mathf.Max(speed, Mathf.Min(requested, pace) * scale) : speed;
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             Vector3 lookDirection = playerController.LookInputVector;
+            // 전진 클립만 있을 때 벽을 보고 옆으로 미끄러지지 않도록 실제 이동을 향한다.
+            if (controller.GroundMotionBlocked && motor.BaseVelocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ &&
+                (gameActor.Animator.PlayingSlot == MotionTags.Walk || gameActor.Animator.PlayingSlot == MotionTags.Run ||
+                 gameActor.Animator.PlayingSlot == MotionTags.Sprint))
+            {
+                var tangent = Vector3.ProjectOnPlane(motor.BaseVelocity, motor.CharacterUp);
+                if (Vector3.Dot(tangent, lookDirection) > 0f) lookDirection = tangent.normalized;
+            }
             
             if (lookDirection != Vector3.zero && controller.OrientationSharpness > 0f)
             {
@@ -238,19 +317,6 @@ namespace UPlayGround.State
             }
 
             return controller.MaxRunMoveSpeed;
-        }
-        private UPlayGround.Gameplay.Tag.GameplayTag GetMoveAnimKey()
-        {
-            switch (gameActor.MoveAnimType)
-            {
-                case BaseMoveAnimType.Walk: return UPlayGround.Data.Actor.Animation.MotionTags.Walk;
-                case BaseMoveAnimType.Sprint: return UPlayGround.Data.Actor.Animation.MotionTags.Sprint;
-                case BaseMoveAnimType.Run: return UPlayGround.Data.Actor.Animation.MotionTags.Run;
-                default: break;
-            }
-
-            // 기본은 달리기
-            return UPlayGround.Data.Actor.Animation.MotionTags.Run;
         }
     }
 }

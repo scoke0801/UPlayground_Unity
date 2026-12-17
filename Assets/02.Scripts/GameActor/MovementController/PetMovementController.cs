@@ -29,9 +29,6 @@ namespace UPlayGround.MovementController
         {
             _hasWaypoint = false;
             DesiredVelocity = velocity;
-            if (_idle == null) return;
-            GameActorState state = velocity.sqrMagnitude > 0.001f ? _move : _idle;
-            if (!ReferenceEquals(CurrentState, state)) TransitionToState(state);
         }
 
         /// <summary>저주기 경로 결정을 받아 실제 방향과 제동은 KCC 주기로 갱신한다.</summary>
@@ -39,7 +36,6 @@ namespace UPlayGround.MovementController
         {
             _waypoint = waypoint; _targetSpeed = speed; _hasWaypoint = true;
             RefreshDesiredVelocity();
-            if (_move != null && !ReferenceEquals(CurrentState, _move)) TransitionToState(_move);
         }
 
         public void RefreshDesiredVelocity()
@@ -50,6 +46,32 @@ namespace UPlayGround.MovementController
             float distance = Mathf.Max(0f, direction.magnitude - Profile.cornerDistance * 0.5f);
             float speed = Mathf.Min(_targetSpeed, Mathf.Sqrt(2f * Profile.acceleration * distance));
             DesiredVelocity = direction.normalized * speed;
+        }
+
+        // 경로 갱신과 무관하게 충돌을 반영한 수평 속도로만 자세를 선택한다.
+        public override void AfterCharacterUpdate(float deltaTime)
+        {
+            base.AfterCharacterUpdate(deltaTime);
+            if (_move == null || Profile == null || deltaTime <= 0f) return;
+            float speed = Vector3.ProjectOnPlane(Motor.BaseVelocity, Motor.CharacterUp).magnitude;
+            if (IsMoving(speed))
+            {
+                if (!ReferenceEquals(CurrentState, _move)) TransitionToState(_move);
+                else _move.RefreshGait(speed);
+            }
+            else if (ReferenceEquals(CurrentState, _move)) TransitionToState(_idle);
+        }
+
+        public static bool IsMoving(float speed) => speed * speed > 0.001f;
+
+        // 걷기에서 모서리 한 구간을 더 가속한 속도를 진입점으로 삼고 걷기 속도에서 복귀한다.
+        public static bool ShouldRun(PetFollowProfileSO profile, float speed, bool running)
+        {
+            if (profile.runSpeed <= profile.walkSpeed || speed <= profile.walkSpeed) return false;
+            if (running) return true;
+            float threshold = Mathf.Sqrt(profile.walkSpeed * profile.walkSpeed
+                + 2f * profile.acceleration * profile.cornerDistance);
+            return speed >= Mathf.Min(profile.runSpeed, threshold);
         }
 
         public override bool IsColliderValidForCollisions(Collider coll)

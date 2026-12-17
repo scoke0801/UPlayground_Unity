@@ -485,6 +485,9 @@ namespace UPlayGround.MovementController
             Actor?.Animator?.FlushRootMotion();
 
             // 새 상태 설정
+            _stepVelocity = default;
+            _wallHit = false;
+            GroundMotionBlocked = false;
             _currentState = newState;
 
             // 시맨틱 상태 태그(State.Hit/Stun/...)는 상태가 아니라 컨트롤러가 소유한다.
@@ -542,6 +545,30 @@ namespace UPlayGround.MovementController
     
     public partial class ActorMovementController : MonoBehaviour, ICharacterController
     {
+        // 이동 상태가 가속과 제동을 모두 계산한 뒤, KCC가 벽 때문에 속도를 투영한 경우만 구분한다.
+        private Vector3 _stepVelocity;
+        private bool _wallHit;
+        internal bool GroundMotionBlocked { get; private set; }
+
+        private static bool OpposesGroundMotion(Vector3 velocity, Vector3 normal, Vector3 up, float slope)
+        {
+            float height = Vector3.Dot(normal, up);
+            return Mathf.Abs(height) < Mathf.Cos(slope * Mathf.Deg2Rad) &&
+                Vector3.Dot(velocity, normal) - Vector3.Dot(velocity, up) * height < -0.001f;
+        }
+
+        private bool WasBlockedOnGround()
+        {
+            if (!Motor.GroundingStatus.IsStableOnGround ||
+                Motor.BaseVelocity.sqrMagnitude + 0.0001f >= _stepVelocity.sqrMagnitude) return false;
+            if (_wallHit) return true;
+            // 이미 겹쳐 있던 면은 KCC가 OnMovementHit을 호출하기 전에 직접 투영한다.
+            for (int i = 0; i < Motor.OverlapsCount; i++)
+                if (OpposesGroundMotion(_stepVelocity, Motor.Overlaps[i].Normal,
+                    Motor.CharacterUp, Motor.MaxStableSlopeAngle)) return true;
+            return false;
+        }
+
         public virtual void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             // deltaTime은 KCCSimulator가 LocalTimeScale을 반영해서 전달
@@ -607,6 +634,8 @@ namespace UPlayGround.MovementController
                 currentVelocity = Motor.CharacterUp * Vector3.Dot(currentVelocity, Motor.CharacterUp);
             }
 
+            _wallHit = false;
+            _stepVelocity = Motor.GroundingStatus.IsStableOnGround ? currentVelocity : default;
             MotionWarp?.RecordRequestedMotorVelocity(currentVelocity, deltaTime);
         }
 
@@ -622,6 +651,7 @@ namespace UPlayGround.MovementController
 
         public virtual void AfterCharacterUpdate(float deltaTime)
         {
+            GroundMotionBlocked = WasBlockedOnGround();
             _currentState?.AfterCharacterUpdate(deltaTime);
             MotionWarp?.CompleteMotorStep(
                 Motor.TransientPosition,
@@ -659,6 +689,8 @@ namespace UPlayGround.MovementController
         public virtual void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint,
             ref HitStabilityReport hitStabilityReport)
         {
+            if (!hitStabilityReport.IsStable && !_wallHit && _stepVelocity.sqrMagnitude > 0f)
+                _wallHit = OpposesGroundMotion(_stepVelocity, hitNormal, Motor.CharacterUp, Motor.MaxStableSlopeAngle);
             _currentState?.OnMovementHit(hitCollider, hitNormal, hitPoint, ref hitStabilityReport);
         }
         

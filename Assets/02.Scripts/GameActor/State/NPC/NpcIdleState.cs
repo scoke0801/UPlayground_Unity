@@ -92,6 +92,7 @@ namespace UPlayGround.State
                             gameActor.Animator.PlayMotion(moving ? UPlayGround.Data.Actor.Animation.MotionTags.Walk
                                 : UPlayGround.Data.Actor.Animation.MotionTags.Idle, 0.25f);
                         }
+                        if (moving) MatchWalk();
                         return;
                     }
                 }

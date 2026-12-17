@@ -13,6 +13,276 @@ MonoBehaviour:
   m_Name: FieldSpearAnimationSet
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 0
+  walkStride:
+    speed: 1.77632
+    stance: {x: 0.28125, y: 0.447917}
+    leftStance: {x: 0.78125, y: 0.458333}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 4.88764
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 5cbf1bdaf90f5a14fb4c703818368ee3, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 34792884ab56e8e4ebcb1cf83a0cabb1, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Run.B
+    clip: {fileID: 7400000, guid: f0ac4795269c45b419c5b8f4ef061469, type: 2}
+    stride:
+      speed: 3.18557
+      stance: {x: 0.416667, y: 0.3125}
+      leftStance: {x: 0.9375, y: 0.3125}
+      cycles: 2
+      extra:
+      - left: {x: 0.9375, y: 0.291667}
+        right: {x: 0.458333, y: 0.291667}
+  - slot:
+      _tagName: Motion.Locomotion.Run.B.L45
+    clip: {fileID: 7400000, guid: b4ef40b2f00a2cd49a37ef8c89c53725, type: 2}
+    stride:
+      speed: 3.20405
+      stance: {x: 0.395833, y: 0.270833}
+      leftStance: {x: 0.916667, y: 0.270833}
+      cycles: 2
+      extra:
+      - left: {x: 0.9375, y: 0.291667}
+        right: {x: 0.416667, y: 0.291667}
+  - slot:
+      _tagName: Motion.Locomotion.Run.B.R45
+    clip: {fileID: 7400000, guid: c561ce1b6ffd6e44b8bbbbe625aabb06, type: 2}
+    stride:
+      speed: 3.14999
+      stance: {x: 0.333333, y: 0.375}
+      leftStance: {x: 0.020833, y: 0.145833}
+      cycles: 2
+      extra:
+      - left: {x: -0.125, y: 0.3125}
+        right: {x: 0.375, y: 0.375}
+  - slot:
+      _tagName: Motion.Locomotion.Run.F.L45
+    clip: {fileID: 7400000, guid: dc4a079adcab1de469b36f583454b7c5, type: 2}
+    stride:
+      speed: 4.02386
+      stance: {x: 0.291667, y: 0.1875}
+      leftStance: {x: 0.791667, y: 0.25}
+      cycles: 2
+      extra:
+      - left: {x: 0.791667, y: 0.229167}
+        right: {x: 0.3125, y: 0.208333}
+  - slot:
+      _tagName: Motion.Locomotion.Run.F.L90
+    clip: {fileID: 7400000, guid: 8b96d0c3a70d6734ab05dbeecadadb95, type: 2}
+    stride:
+      speed: 3.17327
+      stance: {x: 0.333333, y: 0.3125}
+      leftStance: {x: 0.875, y: 0.229167}
+      cycles: 2
+      extra:
+      - left: {x: 0.875, y: 0.229167}
+        right: {x: 0.375, y: 0.3125}
+  - slot:
+      _tagName: Motion.Locomotion.Run.F.R45
+    clip: {fileID: 7400000, guid: 5923b5dc2e28447489a3d17915d04464, type: 2}
+    stride:
+      speed: 4.69979
+      stance: {x: 0.25, y: 0.291667}
+      leftStance: {x: 0.791667, y: 0.270833}
+      cycles: 2
+      extra:
+      - left: {x: 0.8125, y: 0.166667}
+        right: {x: 0.270833, y: 0.291667}
+  - slot:
+      _tagName: Motion.Locomotion.Run.F.R90
+    clip: {fileID: 7400000, guid: ee7c36e55b332b84b8c28d7e824c9d5c, type: 2}
+    stride:
+      speed: 3.13716
+      stance: {x: 0.375, y: 0.291667}
+      leftStance: {x: 0.895833, y: 0.291667}
+      cycles: 2
+      extra:
+      - left: {x: 0.875, y: 0.291667}
+        right: {x: 0.416667, y: 0.270833}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.B
+    clip: {fileID: 7400000, guid: 070621a8a5a05744ea1c0ba0acbdb408, type: 2}
+    stride:
+      speed: 1.29443
+      stance: {x: 0.25, y: 0.520833}
+      leftStance: {x: 0.822917, y: 0.427083}
+      cycles: 2
+      extra:
+      - left: {x: 0.833333, y: 0.291667}
+        right: {x: 0.260417, y: 0.53125}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.B.L45
+    clip: {fileID: 7400000, guid: 28e7286fdee5ab544828ab82fefed7e5, type: 2}
+    stride:
+      speed: 1.3794
+      stance: {x: 0.197917, y: 0.53125}
+      leftStance: {x: 0.739583, y: 0.479167}
+      cycles: 2
+      extra:
+      - left: {x: 0.760417, y: 0.447917}
+        right: {x: 0.21875, y: 0.53125}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.B.R45
+    clip: {fileID: 7400000, guid: ea910270b48bb58469db472ce45353d9, type: 2}
+    stride:
+      speed: 1.53802
+      stance: {x: 0.21875, y: 0.479167}
+      leftStance: {x: 0.739583, y: 0.479167}
+      cycles: 2
+      extra:
+      - left: {x: 0.760417, y: 0.447917}
+        right: {x: 0.229167, y: 0.479167}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.F.L45
+    clip: {fileID: 7400000, guid: 74f4f236574e6f743adc3499e0dab950, type: 2}
+    stride:
+      speed: 1.8395
+      stance: {x: 0.260417, y: 0.385417}
+      leftStance: {x: 0.708333, y: 0.510417}
+      cycles: 2
+      extra:
+      - left: {x: 0.708333, y: 0.510417}
+        right: {x: 0.270833, y: 0.395833}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.F.L90
+    clip: {fileID: 7400000, guid: bb4933ef27c1c5c44ac2d0520742fb98, type: 2}
+    stride:
+      speed: 1.67594
+      stance: {x: 0.302083, y: 0.46875}
+      leftStance: {x: 0.8125, y: 0.46875}
+      cycles: 2
+      extra:
+      - left: {x: 0.8125, y: 0.479167}
+        right: {x: 0.3125, y: 0.46875}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.F.R45
+    clip: {fileID: 7400000, guid: 40daf16dd6b38f741974493899b9d214, type: 2}
+    stride:
+      speed: 1.94961
+      stance: {x: 0.25, y: 0.479167}
+      leftStance: {x: 0.78125, y: 0.4375}
+      cycles: 2
+      extra:
+      - left: {x: 0.791667, y: 0.427083}
+        right: {x: 0.260417, y: 0.489583}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.F.R90
+    clip: {fileID: 7400000, guid: 575ce4e1f845e4e429f27050d587e086, type: 2}
+    stride:
+      speed: 1.60304
+      stance: {x: 0.791667, y: 0.5}
+      leftStance: {x: 0.291667, y: 0.479167}
+      cycles: 2
+      extra:
+      - left: {x: 0.3125, y: 0.479167}
+        right: {x: 0.8125, y: 0.479167}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.Slow
+    clip: {fileID: 7400000, guid: daca1fcba00088e49812b318b3128db3, type: 2}
+    stride:
+      speed: 1.20307
+      stance: {x: 0.291667, y: 0.298611}
+      leftStance: {x: 0.8125, y: 0.347222}
+      cycles: 2
+      extra:
+      - left: {x: 0.819444, y: 0.180556}
+        right: {x: 0.305556, y: 0.298611}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.Slow.B
+    clip: {fileID: 7400000, guid: 98aa6d475d0927e4d9944dc0266f285b, type: 2}
+    stride:
+      speed: 0.82538
+      stance: {x: 0.284722, y: 0.465278}
+      leftStance: {x: 0.020833, y: 0.201389}
+      cycles: 2
+      extra:
+      - left: {x: -0.069444, y: 0.298611}
+        right: {x: 0.291667, y: 0.472222}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.Slow.B.L45
+    clip: {fileID: 7400000, guid: f2ff61f2604545145b17d4a22b97bd06, type: 2}
+    stride:
+      speed: 0.84469
+      stance: {x: 0.284722, y: 0.430556}
+      leftStance: {x: 0.833333, y: 0.388889}
+      cycles: 2
+      extra:
+      - left: {x: 0.840278, y: 0.375}
+        right: {x: 0.291667, y: 0.4375}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.Slow.B.R45
+    clip: {fileID: 7400000, guid: b4f6c58e31ab982458acf3ddef443481, type: 2}
+    stride:
+      speed: 0.88432
+      stance: {x: 0.340278, y: 0.326389}
+      leftStance: {x: 0.784722, y: 0.4375}
+      cycles: 2
+      extra:
+      - left: {x: 0.784722, y: 0.215278}
+        right: {x: 0.361111, y: 0.319444}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.Slow.F.L45
+    clip: {fileID: 7400000, guid: b218eb6620f1a984f930e8e94591292e, type: 2}
+    stride:
+      speed: 1.14619
+      stance: {x: 0.263889, y: 0.277778}
+      leftStance: {x: 0.708333, y: 0.472222}
+      cycles: 2
+      extra:
+      - left: {x: 0.694444, y: 0.472222}
+        right: {x: 0.277778, y: 0.284722}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.Slow.F.L90
+    clip: {fileID: 7400000, guid: 108f3e9252e00084abf98b353a9861c2, type: 2}
+    stride:
+      speed: 0.98241
+      stance: {x: 0.326389, y: 0.458333}
+      leftStance: {x: 0.805556, y: 0.479167}
+      cycles: 2
+      extra:
+      - left: {x: 0.819444, y: 0.458333}
+        right: {x: 0.340278, y: 0.451389}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.Slow.F.R45
+    clip: {fileID: 7400000, guid: c5b9ecd94e6cbfb44a88e42d17f0e6f6, type: 2}
+    stride:
+      speed: 1.11567
+      stance: {x: 0.229167, y: 0.479167}
+      leftStance: {x: 0.763889, y: 0.361111}
+      cycles: 2
+      extra:
+      - left: {x: 0.777778, y: 0.333333}
+        right: {x: 0.243056, y: 0.465278}
+  - slot:
+      _tagName: Motion.Locomotion.Walk.Slow.F.R90
+    clip: {fileID: 7400000, guid: 4d863de39b3ed204aa29415a6e07a71e, type: 2}
+    stride:
+      speed: 0.99792
+      stance: {x: 0.805556, y: 0.486111}
+      leftStance: {x: 0.3125, y: 0.458333}
+      cycles: 2
+      extra:
+      - left: {x: 0.319444, y: 0.458333}
+        right: {x: 0.819444, y: 0.486111}
+  referenceLegLength: 0.793447
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.57
+  gaitThresholds: {x: 2.3656, y: 2.7191}
+  strideAcceleration: 25.579
+  strideBraking: 36.541
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.11108
   attackWeaponType: 13
   attackAbilitySet: {fileID: 11400000, guid: 1a61d98037ff02649a27a14a3168e35e, type: 2}
   abilityMotions:

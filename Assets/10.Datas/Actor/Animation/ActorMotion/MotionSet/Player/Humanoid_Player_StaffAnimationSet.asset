@@ -13,6 +13,34 @@ MonoBehaviour:
   m_Name: Humanoid_Player_StaffAnimationSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 0
+  walkStride:
+    speed: 1.96232
+    stance: {x: 0.572917, y: 0.28125}
+    leftStance: {x: 0.989583, y: 0.375}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 5.56587
+    stance: {x: 0.885417, y: 0.145833}
+    leftStance: {x: 0.375, y: 0.166667}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 1827226128182048838, guid: e4f021f9e84664144b465799e241d828, type: 3}
+  measuredRunClip: {fileID: 1827226128182048838, guid: d288a95f73a0f0c43b746be8d4ab2ef4, type: 3}
+  slotStrides: []
+  referenceLegLength: 0.756777
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.26
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.10595
   attackWeaponType: 4
   attackAbilitySet: {fileID: 11400000, guid: f868eb7d695a392469d3b72a3d6bf7be, type: 2}
   abilityMotions:

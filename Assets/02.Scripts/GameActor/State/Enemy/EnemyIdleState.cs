@@ -123,9 +123,9 @@ namespace UPlayGround.State
                 if (dir.sqrMagnitude > 0.01f)
                 {
                     Quaternion targetRot = Quaternion.LookRotation(dir.normalized);
-                    currentRotation = Quaternion.Slerp(
-                        currentRotation, targetRot,
+                    var facing = Quaternion.Slerp(currentRotation, targetRot,
                         1f - Mathf.Exp(-_context.IdleFaceTargetSharpness * deltaTime));
+                    currentRotation = Quaternion.RotateTowards(currentRotation, facing, _turn.DegreesPerSecond * deltaTime);
                     return;
                 }
             }

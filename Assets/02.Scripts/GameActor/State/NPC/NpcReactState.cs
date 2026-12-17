@@ -23,6 +23,7 @@ namespace UPlayGround.State
         private NpcCombatReaction _reaction;
         private IDisposable _routineLease;
         private NpcReactionLevel _appliedMotionLevel;
+        private GameplayTag _fleeMotion;
         private bool _hasFinishedFlee;
         private float _stuckTimer;
         private float _stuckCheckTimer;
@@ -76,6 +77,8 @@ namespace UPlayGround.State
                 CheckFleeFinished(deltaTime);
 
             ApplyMotion(EffectiveLevel);
+            if (_appliedMotionLevel == NpcReactionLevel.Flee && _fleeMotion != default)
+                MatchTravel(_fleeMotion);
         }
 
         private void CheckFleeFinished(float deltaTime)
@@ -111,6 +114,7 @@ namespace UPlayGround.State
                 NpcReactionLevel.Cower => animator.HasMotion(Motions.Crouch_Idle) ? Motions.Crouch_Idle : Motions.Idle,
                 _ => Motions.Idle,
             };
+            _fleeMotion = level == NpcReactionLevel.Flee ? tag : default;
             animator.PlayMotion(tag, MotionFadeSeconds);
         }
 

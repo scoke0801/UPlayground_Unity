@@ -13,6 +13,36 @@ MonoBehaviour:
   m_Name: Skeleton_Sword_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 1.671
+    stance: {x: 0.072917, y: 0.4375}
+  runStride:
+    speed: 3.553
+    stance: {x: 0.03125, y: 0.270833}
+  maxStrideRate: 1.45
+  gaitThresholds: {x: 2.12, y: 2.4}
+  strideAcceleration: 17
+  strideBraking: 25
+  leftToePath: root/pelvis/thigh_l/calf_l/foot_l/ball_l
+  rightToePath: root/pelvis/thigh_r/calf_r/foot_r/ball_r
+  maxPlantCorrection: 0.09
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: -8022753674482683167, guid: 6a5ac1c4627152147a1246622dfc5d3d, type: 3}
+    stride:
+      speed: 6.2747
+      stance: {x: 0.4375, y: 0.229167}
+      leftStance: {x: 0, y: 0.125}
+      cycles: 2
+      extra:
+      - left: {x: -0.041667, y: 0.229167}
+        right: {x: 0.458333, y: 0.229167}
+  referenceLegLength: 0.773532
+  sprintSpeed: 6.2747
+  sprintThresholds: {x: 4.2431, y: 4.7145}
+  sprintOverride: {fileID: 11400000, guid: 1705ea73ac187f9bbceb193285860ce9, type: 2}
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:

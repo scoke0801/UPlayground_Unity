@@ -1,3 +1,4 @@
+using UnityEngine;
 using UPlayGround.Data.Actor.Animation;
 using UPlayGround.MovementController;
 
@@ -9,16 +10,22 @@ namespace UPlayGround.State
         private bool _isRunning;
         public PetMoveState(PetMovementController controller) : base(controller) { }
         public override ActorStateId StateId => ActorStateId.GroundMove;
-        public override void OnEnter(GameActorState fromState) => PlayMovement();
-        public override void UpdateState(float deltaTime)
+        public override void OnEnter(GameActorState fromState)
         {
-            bool running = PetController.DesiredVelocity.magnitude > PetController.Profile.walkSpeed;
-            if (running != _isRunning) PlayMovement();
+            float speed = Vector3.ProjectOnPlane(motor.BaseVelocity, motor.CharacterUp).magnitude;
+            PlayMovement(PetMovementController.ShouldRun(PetController.Profile, speed, false));
         }
-        private void PlayMovement()
+
+        internal void RefreshGait(float speed)
         {
-            _isRunning = PetController.DesiredVelocity.magnitude > PetController.Profile.walkSpeed;
-            gameActor.Animator?.PlayMotion(_isRunning ? MotionTags.Run : MotionTags.Walk);
+            bool running = PetMovementController.ShouldRun(PetController.Profile, speed, _isRunning);
+            if (running != _isRunning) PlayMovement(running);
+        }
+
+        private void PlayMovement(bool running)
+        {
+            _isRunning = running;
+            gameActor.Animator?.PlayMotion(running ? MotionTags.Run : MotionTags.Walk);
         }
     }
 }

@@ -61,6 +61,9 @@ namespace UPlayGround.Manager
         }
 
         public List<ItemInstance> GetDropItemList(EnemyDropTableSO dropTable)
+            => GetDropItemList(dropTable, 1f);
+
+        public List<ItemInstance> GetDropItemList(EnemyDropTableSO dropTable, float dropChanceScale)
         {
             if (dropTable == null)
                 return new List<ItemInstance>();
@@ -68,7 +71,8 @@ namespace UPlayGround.Manager
             return ItemDropResolver.Resolve(
                 dropTable.dropItems,
                 dropTable.weightedGroups,
-                _dropRandom);
+                _dropRandom,
+                dropChanceScale);
         }
 
         public static ItemInstance GET_ITEM(ItemSO itemData, int count)

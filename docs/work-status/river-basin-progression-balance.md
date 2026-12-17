@@ -77,7 +77,16 @@ B4 장비는 B3 종결, 늦은 합류 격차 유지로 확정. 본선 벽은 경
 
 합류 레벨 정책, 재생성 보상 감쇠, 골드 경제, 호송 동행, 알현 허가, 시뮬레이터 후속 6개 시스템을 현재 코드와 대조해 [구현 시스템 설계](../../Assets/docs/design/content/RIVER_BASIN_PROGRESSION_SYSTEMS_DESIGN.md)에 정리했다.
 
-**착수 완료 · 2026-12-15: S1 합류 레벨 정책(값 0)과 S6 일부.**
+**착수 완료 · 2026-12-16: S1(값 0)·S2(기본 감쇠 없음)·S3 코드·S5 조건 노드·S6 일부.** S4 호송과 모든 데이터 반영은 보류. 상세는 [구현 진행 표](../../Assets/docs/design/content/RIVER_BASIN_PROGRESSION_SYSTEMS_DESIGN.md#구현-진행).
+
+- S2: `MonsterRespawnSettingsSO`에 재생성 경험치 기준 레벨·경험치 감쇠·드랍 확률 감쇠 필드(기본 현행), `ItemDropResolver`의 드랍 확률 배율 오버로드, `IItemService.GetDropItemList(table, scale)`, `MonsterActor.SetRuntimeDropChanceScale`, `MonsterRespawnManager` 연결. 드랍 배율 Monte Carlo 20,000회로 독립·가중 모두 기대값 일치(배율 1·0.8·0.5·0), 기본 설정 배율 1 확인. 설정 에셋 값은 바꾸지 않았다.
+- S3: `ItemSO.vendorValue`, 장비 매입가 계산(기준가 × (1+랭크합×0.08) × 비율), 상인 카탈로그 장비 매입 설정, 판매 경로·UI. 계산값(124·62·거부 조건) `execute_code`로 확인. 데이터 미반영.
+- S5: `FlagCountCondition`(플래그 N개 이상, 중복·빈 키 무시). 서비스 없을 때 거짓 확인.
+- S4 부분: `EscortFollowPolicy`(순수 판정, 테스트 4건 작성), `IEscortFollower` 계약, `WaitEscortArriveNode`. NPC 구현체(호송 상태)는 미구현.
+- **NUnit 통과(2026-12-16)**: `ItemDropResolverTests`·`RegionProgressionSimulatorTests`·`MerchantEquipmentPricingTests`·`FlagCountConditionTests`·`EscortFollowPolicyTests` **47/47**. 첫 실행에서 `FlagCountConditionTests` 2건이 실패했다(테스트 정리에서 가짜 플래그 서비스 등록을 해제하지 않아 다음 테스트에서 중복 등록). 정리 코드를 고쳐 재실행해 통과했다. 제품 코드 결함이 아니다.
+- **전체 회귀는 보류**: S2·S3가 건드린 `MonsterActor`·`ItemManager`·`MerchantManager`·`ItemDropResolver` 이후의 전체 `Combat.Tests`(+Content·FlowGraph)는 다른 세션의 Play 점유로 완료하지 못했다. 직전 전체 실행(S2 이전)은 485건 중 477건 통과, 실패 8건은 기존 실패와 동일했다.
+
+**이전 착수 기록 · 2026-12-15: S1 합류 레벨 정책(값 0)과 S6 일부.**
 
 - S1: `PartyConfigSO.joinLevelBelowTop`(기본 0), 공용 식 `PartyJoinLevelPolicy`, `PartyManager.InitializeLevelIfMissing` 연결. 기본값에서 기존 동작과 같다. 값은 프로필·PartyConfig 어디에도 켜지 않았다.
 - S6 일부: 시뮬레이터가 같은 합류 정책을 따르고, 재생성 모델(게임 일수에 따른 레벨 상승·경험치 배율·경험치 기준 레벨)을 추가했다. 기본값은 현행 근사다.

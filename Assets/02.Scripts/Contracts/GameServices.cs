@@ -495,6 +495,10 @@ namespace UPlayGround.Manager
         ItemSO GetItemData(ItemIdType itemKey);
         List<ItemInstance> GetDropItemList(List<ItemDropList> itemDropList);
         List<ItemInstance> GetDropItemList(EnemyDropTableSO dropTable);
+
+        /// <summary>드랍 확률을 dropChanceScale(0~1)배로 줄여 추첨한다. 구현이 없으면 배율 없이 추첨한다.</summary>
+        List<ItemInstance> GetDropItemList(EnemyDropTableSO dropTable, float dropChanceScale)
+            => GetDropItemList(dropTable);
     }
 
     public interface IDialogueService : IGameService

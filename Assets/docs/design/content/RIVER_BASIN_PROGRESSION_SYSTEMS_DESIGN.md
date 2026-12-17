@@ -11,7 +11,10 @@
 |---|---|
 | S1 | **구현 반영(값 0)**. `PartyConfigSO.joinLevelBelowTop`, `PartyJoinLevelPolicy`, `PartyManager.InitializeLevelIfMissing` 연결. EditMode 통과. 기본값 0이라 게임 동작 변화 없음. 실제 값(3)은 ④·⑤ 합류를 쓸 때 사용자가 켠다 |
 | S6 일부 | **구현 반영**. 시뮬레이터 합류 레벨 정책, 재생성 레벨 상승·경험치 배율·기준 레벨 모델 |
-| S2·S3·S4·S5 | 설계 상태 |
+| S2 | **코드 구현 반영(기본값 감쇠 없음)**. `MonsterRespawnSettingsSO`에 경험치 기준 레벨·경험치 감쇠·드랍 확률 감쇠 필드와 `GetRespawnExpMultiplier`·`GetRespawnDropScale`, `ItemDropResolver.Resolve(…, dropChanceScale)`, `IItemService.GetDropItemList(table, scale)`(기본 구현 포함), `MonsterActor.SetRuntimeDropChanceScale`, `MonsterRespawnManager.ApplyLevelAndRewards` 연결. 설정 에셋 값은 아직 바꾸지 않았다(사용자 승인·보스 포함 퀘스트 후 켠다) |
+| S3 | **코드 구현 반영(데이터 미반영)**. `ItemSO.vendorValue`, `MerchantEquipmentPricing`, `MerchantCatalogSO`의 장비 매입 설정(`BuysEquipment`·`TryGetSellUnitPrice`), `MerchantManager` 판매 경로, 상인 판매 UI 연결. 기본값은 매입 꺼짐·기준가 0이라 기존 거래 동일. **미반영**: 장비 103종 `vendorValue` 채우기, 제작 골드 비용, 정수 매입가 하향, 상인 카탈로그에서 매입 켜기(데이터 대량 수정은 사용자 확인 뒤) |
+| S5 | **코드 구현 반영(데이터 미반영)**. FlowGraph `FlagCountCondition`(전역 플래그 N개 이상). 지역 공적 플래그 설정과 알현 그래프는 퀘스트 저작 때 만든다 |
+| S4 | **부분 구현**: 추종 판정 정책 `EscortFollowPolicy`(따라가기·기다리기·복귀, 히스테리시스), 계약 `IEscortFollower`, FlowGraph `WaitEscortArriveNode`(도착 대기, 취소·종료 시 호송 종료). **미구현**: NPC 쪽 구현체. NPC 이동은 `NpcActorState`·`NpcBrain` 상태 전환과 KCC를 거쳐서 호송 상태 추가·전이 검증에 Play가 필요하다(아래 사유) |
 
 ## 0. 요약과 우선순위
 
@@ -144,6 +147,8 @@
 - 위험: 매입가를 잘못 정하면 장비 판매만으로 제작 비용이 즉시 채워지는 루프가 생긴다. 판매가 : 제작 비용 = 1 : 1.4~2 [설계 7-4]를 시뮬레이터(S6)의 골드 입력으로 먼저 확인한다. 정수 매입가 하향은 기존 상인 거래를 바꾸므로 퀘스트·대화 의존 검색이 선행이다.
 
 ## 4. S4 호송 동행
+
+**보류 사유(2026-12-16).** 호송은 설아 합류 장면 하나만 필요로 하고, 그 장면의 NPC(짐꾼)·길·위치가 정해지지 않았다. 컨트롤러는 길 찾기 실패, 쓰러짐, 씬 이동, 저장 복원을 실제 Play에서 확인해야 하는데 에디터가 다른 세션의 Play로 반복 점유돼 확인할 수 없었다. 확인 없는 구현을 완료로 보고하지 않기 위해, 설아 합류 장면의 NPC와 경로가 확정되면 구현한다. 그 전까지 설아 장면은 "짐꾼 위치까지 걸어가 짐 회수" 같은 `ReachLocation`·`ItemDeliver` 목표로 대체할 수 있다.
 
 ### 4.1 현재 코드
 

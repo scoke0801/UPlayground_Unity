@@ -131,6 +131,39 @@ namespace UPlayGround.Combat.Tests
         }
 
         [Test]
+        public void RespawnDecay_DefaultsAreIdentity_AndConfiguredCurveFloorsAndClamps()
+        {
+            var settings = ScriptableObject.CreateInstance<MonsterRespawnSettingsSO>();
+            try
+            {
+                for (int n = 0; n <= 5; n++)
+                {
+                    Assert.AreEqual(1f, settings.GetRespawnExpMultiplier(n), 1e-6f, "기본값은 감쇠 없음");
+                    Assert.AreEqual(1f, settings.GetRespawnDropScale(n), 1e-6f);
+                }
+
+                settings.respawnExpFirst = 0.5f;
+                settings.respawnExpDecayPerCount = 0.8f;
+                settings.respawnExpFloor = 0.2f;
+                settings.respawnDropScaleFirst = 0.8f;
+                settings.respawnDropScaleDecayPerCount = 0.9f;
+                settings.respawnDropScaleFloor = 0.5f;
+
+                Assert.AreEqual(1f, settings.GetRespawnExpMultiplier(0), 1e-6f, "횟수 0은 첫 처치");
+                Assert.AreEqual(0.5f, settings.GetRespawnExpMultiplier(1), 1e-6f);
+                Assert.AreEqual(0.4f, settings.GetRespawnExpMultiplier(2), 1e-6f);
+                Assert.AreEqual(0.32f, settings.GetRespawnExpMultiplier(3), 1e-6f);
+                Assert.AreEqual(0.2f, settings.GetRespawnExpMultiplier(10), 1e-6f, "하한");
+                Assert.AreEqual(0.8f, settings.GetRespawnDropScale(1), 1e-6f);
+                Assert.AreEqual(0.5f, settings.GetRespawnDropScale(20), 1e-6f, "드랍 하한");
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
+        [Test]
         public void Run_ExcludesBossesWhenStyleSkipsThem_AndCountsRespawnOnlyForNonPermanent()
         {
             _profile.playStyles[0].fightsBosses = false;

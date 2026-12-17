@@ -68,6 +68,41 @@ namespace UPlayGround.Data.World
         [Min(0f)] public float eliteKillExpMultiplier = 2.75f;
         [Min(0f)] public float bossKillExpMultiplier = 10f;
 
+        [Header("재생성 보상 감쇠")]
+        [Tooltip("켜면 재생성 개체의 경험치를 올라간 레벨이 아니라 배치(기준) 레벨로 계산한다. 능력치와 위험은 올라간 레벨 그대로다. 끄면 현행(올라간 레벨 기준).")]
+        public bool respawnExpUsesBaseLevel = false;
+
+        [Tooltip("첫 재생성 개체의 경험치 배율. 1이면 감쇠 없음.")]
+        [Min(0f)] public float respawnExpFirst = 1f;
+
+        [Tooltip("재생성 횟수가 한 번 늘 때마다 경험치 배율에 곱하는 값. 1이면 감쇠 없음.")]
+        [Range(0f, 1f)] public float respawnExpDecayPerCount = 1f;
+
+        [Tooltip("경험치 배율의 하한. 0이면 하한 없음.")]
+        [Range(0f, 1f)] public float respawnExpFloor = 0f;
+
+        [Tooltip("첫 재생성 개체의 드랍 확률 배율. 1이면 감쇠 없음.")]
+        [Range(0f, 1f)] public float respawnDropScaleFirst = 1f;
+
+        [Tooltip("재생성 횟수가 한 번 늘 때마다 드랍 확률 배율에 곱하는 값. 1이면 감쇠 없음.")]
+        [Range(0f, 1f)] public float respawnDropScaleDecayPerCount = 1f;
+
+        [Tooltip("드랍 확률 배율의 하한. 0이면 하한 없음.")]
+        [Range(0f, 1f)] public float respawnDropScaleFloor = 0f;
+
+        /// <summary>재생성 횟수(1부터)에 따른 경험치 배율. 횟수가 0 이하이면 첫 처치로 보고 1이다.</summary>
+        public float GetRespawnExpMultiplier(int respawnCount)
+            => respawnCount <= 0 ? 1f : DecayedScale(respawnExpFirst, respawnExpDecayPerCount, respawnExpFloor, respawnCount);
+
+        /// <summary>재생성 횟수(1부터)에 따른 드랍 확률 배율(0~1). 횟수가 0 이하이면 1이다.</summary>
+        public float GetRespawnDropScale(int respawnCount)
+            => respawnCount <= 0
+                ? 1f
+                : Mathf.Clamp01(DecayedScale(respawnDropScaleFirst, respawnDropScaleDecayPerCount, respawnDropScaleFloor, respawnCount));
+
+        private static float DecayedScale(float first, float decay, float floor, int count)
+            => Mathf.Max(floor, first * Mathf.Pow(decay, count - 1));
+
         /// <summary>에셋 로드 전 폴백 인스턴스도 같은 값을 쓰도록 에셋 기본값과 맞춘다.</summary>
         public const float DefaultSameLevelKillExpRatio = 0.1f;
 

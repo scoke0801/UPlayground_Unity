@@ -563,11 +563,16 @@ namespace UPlayGround.Manager
             float goldMult = gradeMult * Mathf.Pow(1f + Settings.goldPerLevelRate, levelDelta);
 
             // 레벨 곡선 보상은 등급 배율과 레벨이 이미 들어 있어 재생성 배율을 다시 곱하지 않는다.
+            int expLevel = Settings.respawnExpUsesBaseLevel ? Mathf.Max(1, state.baseLevel) : targetLevel;
             long exp = Settings.useLevelCurveKillExp
-                ? Settings.CalculateKillExp(grade, targetLevel)
+                ? Settings.CalculateKillExp(grade, expLevel)
                 : (long)Math.Round(monster.BaseExpReward * expMult);
+
+            // 재생성 횟수에 따른 감쇠. 기본 설정은 배율 1이라 기존 보상과 같다.
+            exp = (long)Math.Round(exp * (double)Settings.GetRespawnExpMultiplier(state.respawnCount), MidpointRounding.AwayFromZero);
             int gold = Mathf.RoundToInt(monster.BaseGoldReward * goldMult);
             monster.SetRuntimeRewards(exp, gold);
+            monster.SetRuntimeDropChanceScale(Settings.GetRespawnDropScale(state.respawnCount));
         }
 
         /// <summary>

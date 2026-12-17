@@ -52,20 +52,33 @@ namespace UPlayGround.Data.Item
             IReadOnlyList<ItemDropList> independentDrops,
             IReadOnlyList<WeightedItemDropGroup> weightedGroups,
             IItemDropRandom random)
+            => Resolve(independentDrops, weightedGroups, random, 1f);
+
+        /// <summary>
+        /// dropChanceScale(0~1)로 드랍 확률을 줄인다. 독립 드랍은 rate에 곱하고, 가중 그룹은 아무것도 안 줄 가중치를
+        /// 드랍 확률이 배율만큼 줄도록 다시 환산한다. 1이면 기존 추첨과 난수 소비까지 같다.
+        /// </summary>
+        public static List<ItemInstance> Resolve(
+            IReadOnlyList<ItemDropList> independentDrops,
+            IReadOnlyList<WeightedItemDropGroup> weightedGroups,
+            IItemDropRandom random,
+            float dropChanceScale)
         {
             if (random == null)
                 throw new ArgumentNullException(nameof(random));
 
+            float scale = Math.Max(0.0f, Math.Min(1.0f, dropChanceScale));
             var results = new List<ItemInstance>();
-            ResolveIndependent(independentDrops, random, results);
-            ResolveWeighted(weightedGroups, random, results);
+            ResolveIndependent(independentDrops, random, results, scale);
+            ResolveWeighted(weightedGroups, random, results, scale);
             return results;
         }
 
         private static void ResolveIndependent(
             IReadOnlyList<ItemDropList> drops,
             IItemDropRandom random,
-            List<ItemInstance> results)
+            List<ItemInstance> results,
+            float scale)
         {
             if (drops == null)
                 return;
@@ -76,7 +89,7 @@ namespace UPlayGround.Data.Item
                 if (drop?.itemData == null)
                     continue;
 
-                float rate = Math.Max(0.0f, Math.Min(100.0f, drop.rate));
+                float rate = Math.Max(0.0f, Math.Min(100.0f, drop.rate)) * scale;
                 if (rate <= 0.0f || (rate < 100.0f && random.NextUnit() * 100.0 >= rate))
                     continue;
 
@@ -91,7 +104,8 @@ namespace UPlayGround.Data.Item
         private static void ResolveWeighted(
             IReadOnlyList<WeightedItemDropGroup> groups,
             IItemDropRandom random,
-            List<ItemInstance> results)
+            List<ItemInstance> results,
+            float scale)
         {
             if (groups == null)
                 return;
@@ -107,19 +121,29 @@ namespace UPlayGround.Data.Item
 
                 for (int roll = 0; roll < rolls; roll++)
                 {
-                    double totalWeight = Math.Max(0.0f, group.noDropWeight);
+                    double eligibleWeight = 0.0;
                     for (int entryIndex = 0; entryIndex < group.entries.Count; entryIndex++)
                     {
                         WeightedItemDropEntry entry = group.entries[entryIndex];
                         if (IsEligible(entry, selectedItems))
-                            totalWeight += Math.Max(0.0f, entry.weight);
+                            eligibleWeight += Math.Max(0.0f, entry.weight);
                     }
 
+                    double noDropWeight = Math.Max(0.0f, group.noDropWeight);
+                    if (scale < 1.0f && eligibleWeight > 0.0)
+                    {
+                        // 드랍 확률 p = 후보/(후보+없음)을 p×scale로 줄이는 없음 가중치.
+                        double reducedChance = eligibleWeight / (eligibleWeight + noDropWeight) * scale;
+                        if (reducedChance <= 0.0)
+                            continue;
+                        noDropWeight = eligibleWeight * (1.0 - reducedChance) / reducedChance;
+                    }
+
+                    double totalWeight = noDropWeight + eligibleWeight;
                     if (totalWeight <= 0.0)
                         break;
 
                     double cursor = random.NextUnit() * totalWeight;
-                    float noDropWeight = Math.Max(0.0f, group.noDropWeight);
                     if (cursor < noDropWeight)
                         continue;
 

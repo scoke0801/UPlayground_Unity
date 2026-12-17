@@ -124,6 +124,38 @@ namespace UPlayGround.Item.Tests
             Assert.That(result, Is.Empty);
         }
 
+        [Test]
+        public void 드랍배율_독립드랍확률을줄이고_1이면기존과같다()
+        {
+            ItemSO item = CreateItem(1);
+            var drops = new List<ItemDropList> { new() { itemData = item, rate = 100f } };
+
+            Assert.That(ItemDropResolver.Resolve(drops, null, new FakeRandom(0.6), 1f), Has.Count.EqualTo(1));
+            Assert.That(ItemDropResolver.Resolve(drops, null, new FakeRandom(0.6), 0.5f), Is.Empty, "확률 50%에서 난수 60은 실패");
+            Assert.That(ItemDropResolver.Resolve(drops, null, new FakeRandom(0.4), 0.5f), Has.Count.EqualTo(1));
+            Assert.That(ItemDropResolver.Resolve(drops, null, new FakeRandom(0.0), 0f), Is.Empty, "배율 0은 드랍 없음");
+        }
+
+        [Test]
+        public void 드랍배율_가중그룹의드랍확률을배율만큼줄인다()
+        {
+            ItemSO item = CreateItem(1);
+            var groups = new List<WeightedItemDropGroup>
+            {
+                new()
+                {
+                    groupId = "equipment",
+                    noDropWeight = 1f,
+                    entries = new List<WeightedItemDropEntry> { new() { itemData = item, weight = 1f } },
+                },
+            };
+
+            // 기본 확률 50%: 난수 0.5는 드랍. 배율 0.5면 확률 25%(없음 가중치 3)라 난수 0.5는 실패, 0.8은 드랍.
+            Assert.That(ItemDropResolver.Resolve(null, groups, new FakeRandom(0.5), 1f), Has.Count.EqualTo(1));
+            Assert.That(ItemDropResolver.Resolve(null, groups, new FakeRandom(0.5), 0.5f), Is.Empty);
+            Assert.That(ItemDropResolver.Resolve(null, groups, new FakeRandom(0.8), 0.5f), Has.Count.EqualTo(1));
+        }
+
         private ItemSO CreateItem(int id)
         {
             ItemSO item = ScriptableObject.CreateInstance<ItemSO>();

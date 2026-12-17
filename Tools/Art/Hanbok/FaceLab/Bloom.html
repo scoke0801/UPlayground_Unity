@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매화 · 얼굴 조형 비교</title>
+<style>
+body{margin:auto;padding:3vw;max-width:1400px;background:#211c25;color:#fff5ed;font:16px/1.6 system-ui}
+h1{font:normal 2rem serif}nav,main{display:flex;gap:8px}nav{flex-wrap:wrap}
+button{border:1px solid #856874;border-radius:2em;background:transparent;color:inherit;padding:.6em 1em;cursor:pointer}
+button[aria-pressed=true]{background:#ffcebb;color:#321d2b}
+figure{margin:1em 0;flex:1}img{width:100%;display:block}figcaption{padding:.5em 0}p,a{color:#e5bcb8}
+</style>
+<h1>매화　/　얼굴 조형 비교</h1>
+<nav aria-label="시점"><button>정면</button><button>−45°</button><button>+45°</button><button>측면</button>
+<label><input type="checkbox" checked> 머리장식과 헤어 표시</label></nav>
+<main>
+<figure><figcaption>기존 선정안</figcaption><a><img alt="기존 매화"></a></figure>
+<figure><figcaption>개선안 · Bloom</figcaption><a><img alt="개선한 매화"></a></figure>
+</main>
+<p>그림을 누르면 원본 크기로 열립니다.　<a href="WithHair.blend">헤어 결합본</a>　<a href="FaceOnly.blend">얼굴 단독본</a></p>
+<script>
+const buttons=document.querySelectorAll('button'), hair=document.querySelector('input')
+let angle=0
+function show(){
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===angle)))
+  const parts=hair.checked?['Matched','WithHair']:['Beauty','FaceOnly']
+  document.querySelectorAll('img').forEach((img,i)=>{
+    img.parentElement.href=img.src=parts[i]+'_'+['front','left','right','side'][angle]+'.png'
+  })
+}
+buttons.forEach((b,i)=>b.onclick=()=>{angle=i;show()})
+hair.onchange=show
+show()
+</script></html>

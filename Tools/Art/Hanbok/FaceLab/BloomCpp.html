@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>매화 · Bloom C++ 조형 비교</title>
+<style>
+*{box-sizing:border-box}body{background:#201b23;color:#fff3ed;font:16px/1.55 system-ui;margin:0 auto;max-width:1360px;padding:3vw}
+header,nav,section{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}
+h1{font:normal 36px serif;margin:8px 0}small,a{color:#efb1af}button,a{font:inherit;padding:8px 14px;border-radius:6px}
+button{background:#39313c;color:#fff;border:1px solid transparent;cursor:pointer}button[aria-pressed=true]{background:#ffc5bb;color:#301c27}
+nav{margin:16px 0}figure{position:relative;margin:0;flex:1;min-width:0}img{width:100%;display:block;border-radius:8px}
+figcaption{position:absolute;top:10px;left:10px;background:#241c29de;padding:4px 10px;border-radius:4px;font-size:14px}
+section.overlay{display:grid;max-width:860px;margin:auto}section.overlay figure{grid-area:1/1}
+.overlay figure:last-child img{clip-path:inset(0 0 0 var(--split))}
+.overlay figure:last-child figcaption{left:auto;right:10px}
+.overlay figure:last-child:after{content:"";position:absolute;left:var(--split);top:0;height:100%;border-left:1px solid white}
+input{width:100%;accent-color:#ffc5bb;margin:16px 0}p{color:#d6c7d0}footer{padding-top:16px;border-top:1px solid #514252}
+@media(max-width:650px){section:not(.overlay){display:block}figure{margin-bottom:6px}button{padding:7px 10px}}
+</style>
+<header><div><small>MAEHWA　 /　 FACE LAB</small><h1>매화 · 얼굴 조형 비교</h1></div>
+<nav id="parts"><button>헤어 결합</button><button>얼굴 단독</button></nav></header>
+<nav id="angles"><button>정면</button><button>왼쪽 45°</button><button>오른쪽 45°</button><button>측면</button><button id="toggle" style="margin-left:auto">겹쳐 보기</button></nav>
+<section id="stage" style="--split:50%">
+<figure><img id="before" alt="기존 Bloom"><figcaption>기존 Bloom</figcaption></figure>
+<figure><img id="after" alt="C++ 보정본"><figcaption>Bloom C++</figcaption></figure>
+</section>
+<input hidden id="slider" type="range" aria-label="전후 경계" value="50">
+<p id="note"></p>
+<footer>Blender 5.2 · Cycles · 정사영 · 960 × 960　 <a href="WithHair.blend">헤어 결합본</a><a href="FaceOnly.blend">얼굴 단독본</a><a href="audit.json">두상 검사</a></footer>
+<script>
+const el=id=>document.getElementById(id)
+let view=0,part=0
+function show(){
+ const file=['WithHair','FaceOnly'][part]+'_'+['front','left','right','side'][view]+'.png'
+ el('before').src='Bloom_'+file
+ el('after').src=file
+ el('note').textContent=['눈꼬리 경사와 홍채의 명암, 입꼬리에서 턱끝까지 이어지는 윤곽을 비교하세요.','볼 아래의 폭과 입술이 보이는 정도를 확인하세요.','가까운 눈의 바깥쪽과 반대편 볼의 윤곽을 비교하세요.','코끝과 입술, 턱끝의 앞뒤 간격을 비교하세요.'][view]
+ for(const [id,index] of [['parts',part],['angles',view]]){
+   Array.from(el(id).children).forEach((b,i)=>{if(!b.id)b.setAttribute('aria-pressed',i===index)})
+ }
+}
+Array.from(el('parts').children).forEach((b,i)=>b.onclick=()=>{part=i;show()})
+Array.from(el('angles').children).forEach((b,i)=>{if(!b.id)b.onclick=()=>{view=i;show()}})
+el('toggle').onclick=()=>{
+ const on=el('stage').classList.toggle('overlay')
+ el('slider').hidden=!on
+ el('toggle').textContent=on?'나란히 보기':'겹쳐 보기'
+}
+el('slider').oninput=e=>el('stage').style.setProperty('--split',e.target.value+'%')
+show()
+</script></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매화 · Silk</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1550px;padding:3vw;background:#1e1b22;color:#fff0eb;font:15px/1.6 system-ui}small,a{color:#e7adae}small{letter-spacing:4px}
+h1{font:normal 36px serif;margin:6px 0}header,nav,footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}nav{margin:16px 0}button{border:0;border-radius:6px;padding:9px 15px;background:#38323e;color:inherit;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#f8c6bb;color:#351f2d}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+main.pair{grid-template-columns:1fr 1fr}figure{margin:0}a img{display:block;width:100%;border-radius:8px}figcaption{color:#eec5bf;padding:6px 0}p{max-width:82ch;color:#d7c9cf}footer{padding-top:16px;border-top:1px solid #443a47;gap:20px}
+@media(max-width:720px){main.pair{grid-template-columns:1fr}button{padding:8px 10px}}
+</style>
+<header><div><small>MAEHWA　 /　 SILK</small><h1>매화 · 전신과 표정</h1></div><nav id="tabs"></nav></header>
+<nav id="angles"></nav><main id="shots"></main><p id="note"></p>
+<footer><a href="Portrait.mp4">표정 영상 · 4초</a><a href="Maehwa.blend">Blender 전신</a><a href="Maehwa.fbx">FBX</a><a href="audit.json">메시·의상 검사</a><a href="roundtrip.json">FBX 재검사</a></footer>
+<script>
+const sets=[
+['인물',['Cover 상반신','Merged 정면','Turn 고개와 시선','Right 오른쪽','Left 왼쪽','Profile 측면','Low 아래에서','High 위에서'],'Blender에서 촬영했습니다. 사진을 누르면 원본 크기로 볼 수 있습니다.'],
+['Unity',['Unity0 정면','Unity45 사선','Unity180 후면'],'Unity 6 Editor의 PreviewRenderUtility에서 임포트한 FBX와 lilToon 재질을 촬영했습니다. 실제 맵 조명과 플레이 카메라는 별도 확인이 필요합니다.'],
+['전후 비교',[],'같은 카메라에서 얼굴만 분리한 Arc와 전신에 연결한 Silk를 비교합니다.'],
+['표정',['Front 기본','Half 눈을 감는 중','Blink 눈을 감은 미소','Wink 윙크','Key_Smile 미소','Key_Sad 슬픔','Key_Angry 분노','Key_Surprise 놀람','Gaze_Z9 시선 ①','Gaze_Z-9 시선 ②','Gaze_X7 아래','Gaze_X-7 위'],'눈 깜빡임과 미소는 표정 키로, 시선은 눈 본 회전으로 만들었습니다.'],
+['발음',['Key_Open 입 열기','Key_A 아','Key_I 이','Key_U 우','Key_E 에','Key_O 오'],'발음별 표정 키를 최대로 적용한 정지 화면입니다.'],
+['전신과 의상',['Full 기본 자세','Run 달리기 자세','Back 뒤쪽 실루엣','Lift_Left 왼다리 들기','Lift_Right 오른다리 들기','Bust 옷깃과 목'],'직접 본을 회전하고 치마 보정 키를 함께 적용한 Blender 표본입니다. 실제 게임의 연속 동작과 물리 결과는 별도 검증이 필요합니다.']
+]
+let tab=0,angle=2
+const el=id=>document.getElementById(id)
+function buttons(id,labels,current,select){
+ el(id).replaceChildren(...labels.map((s,i)=>{const b=document.createElement('button');b.textContent=s;b.setAttribute('aria-pressed',i===current);b.onclick=()=>{select(i);draw()};return b}))
+}
+function draw(){
+ buttons('tabs',sets.map(t=>t[0]),tab,v=>tab=v)
+ buttons('angles',tab===2?['정면','왼쪽 45°','오른쪽 45°','측면']:[],angle,v=>angle=v)
+ const key=['front','left','right','side'][angle]
+ const shots=tab===2?['Arc_'+key+' 이전 · Arc','WithHair_'+key+' 현재 · Silk']:sets[tab][1]
+ el('shots').className=tab===2?'pair':''
+ el('shots').innerHTML=shots.map(s=>{const [file,...rest]=s.split(' '),title=rest.join(' ');return '<figure><a href="'+file+'.png"><img src="'+file+'.png" alt="'+title+'"></a><figcaption>'+title+'</figcaption></figure>'}).join('')
+ el('note').textContent=sets[tab][2]
+}
+draw()
+</script></html>

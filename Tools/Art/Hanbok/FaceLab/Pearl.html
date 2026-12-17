@@ -1,0 +1,31 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매화 · 옆얼굴 비교</title>
+<style>
+body{background:#1a171e;color:#fff5ec;font:16px/1.6 system-ui;margin:4vh auto;padding:0 3%;max-width:1240px}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}h1{margin:0;font-size:26px}p,small{color:#d1bac2}button,select{font:inherit;border:0;border-radius:7px;padding:8px 13px;background:#37313c;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#ffccb9;color:#2b1821}section{display:grid;grid-template-columns:1fr 1fr;gap:14px}figure{margin:16px 0 0}img{display:block;width:100%;border-radius:12px;aspect-ratio:1}figcaption{margin:5px 0;color:#ffccb9}aside{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}@media(max-width:650px){section{grid-template-columns:1fr}aside{grid-template-columns:1fr 1fr}button{padding:7px}}
+</style>
+<header><h1>매화　<small>옆얼굴 조형 비교</small></h1><select aria-label="표시 방식"><option value="Hair">헤어 결합</option><option value="Face">얼굴만</option><option value="Clay">점토</option></select></header>
+<p>콧대부터 턱끝까지 이어지는 선과 옆머리 사이로 보이는 눈매를 비교해 보세요.</p>
+<nav aria-label="촬영 각도"></nav>
+<section><figure><img id="before" alt="Silk"><figcaption>이전 · Silk</figcaption></figure><figure><img id="after" alt="Pearl"><figcaption>수정 · Pearl</figcaption></figure></section>
+<p>Blender 정사영 촬영 · 두 모델에 같은 배율과 각도 적용 · 이미지를 누르면 원본 크기로 열립니다.</p>
+<h2>Pearl 표정</h2><aside></aside>
+<script>
+const q=s=>document.querySelector(s),angles=[90,75,60,45,0,-45,-90]
+let current=90
+function show(a){
+ current=a
+ for(const b of q('nav').children)b.setAttribute('aria-pressed',+b.value===a)
+ for(const [id,v] of [['before','Silk'],['after','Pearl']]){const i=q('#'+id);i.src=v+'_'+q('select').value+a+'.png';if(i.parentNode.tagName==='A')i.parentNode.href=i.src}
+}
+for(const a of angles){
+ const b=document.createElement('button')
+ b.value=a;b.textContent=a===0?'정면':a===90?'측면 90°':a===-90?'반대 측면':a+'°'
+ b.onclick=()=>show(a);q('nav').append(b)
+}
+q('select').onchange=()=>show(current)
+show(90)
+for(const [k,t] of Object.entries({Open:'아 · 측면',Speech:'아 · 75°',Talk:'아 · 정면',Blink:'눈 감기 · 75°',Smile:'미소 · 45°',Vowel:'오 · 45°'})){
+ q('aside').insertAdjacentHTML('beforeend','<figure><img loading="lazy" src="Pearl_'+k+'.png" alt="'+t+'"><figcaption>'+t+'</figcaption></figure>')
+}
+for(const i of document.images){const a=document.createElement('a');i.before(a);a.append(i);a.href=i.src}
+</script></html>

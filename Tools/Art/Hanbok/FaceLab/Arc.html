@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>매화 · 얼굴 연구 / Arc</title>
+<style>
+*{box-sizing:border-box}body{background:#211e24;color:#f9eee9;font:15px/1.6 system-ui;margin:auto;padding:3vw;max-width:1750px}
+header,nav,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #51474e;padding-bottom:18px}
+h1{font:normal 34px serif;margin:6px 0}small,a{color:#efb9b8}small{letter-spacing:3px}
+button,select{font:inherit;background:#38333c;color:inherit;border-radius:6px;border:1px solid transparent;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#f5c7bf;color:#36262b}select{margin-left:auto}
+#angles{margin:18px 0}main{display:flex;gap:12px}figure{margin:0;flex:1;min-width:0;position:relative}img{width:100%;display:block;border-radius:6px}
+figcaption{padding:8px 0;color:#e9c2bc}p{color:#c5bac3}footer{border-top:1px solid #51474e;padding:14px 0;gap:20px}
+main.split{display:grid;max-width:850px;margin:auto}.split figure{grid-area:1/1}.split figure:last-child img{clip-path:inset(0 0 0 var(--pos))}
+.split figure:last-child figcaption{text-align:right}.split figure:last-child a:after{content:"";position:absolute;left:var(--pos);top:0;bottom:41px;border-left:1px solid white}
+input{width:100%;accent-color:#f5c7bf;margin:14px 0}main.full{max-width:850px;margin:auto}
+@media(max-width:760px){main{display:block}header nav{display:grid;grid-template-columns:1fr 1fr}button,select{padding:7px 9px}select{margin:0}}
+</style>
+<header><div><small>MAEHWA　 /　 FACE LAB</small><h1>매화　Arc</h1></div>
+<nav id="modes"><button>레퍼런스 비교</button><button>기존과 비교</button><button>겹쳐 보기</button><button>헤어 전체</button></nav></header>
+<nav id="angles"><button>정면</button><button>왼쪽 45°</button><button>오른쪽 45°</button><button>측면</button>
+<select id="style" aria-label="헤어 표시"><option value="WithHair">헤어 결합</option><option value="FaceOnly">얼굴 단독</option></select>
+<select id="ref" aria-label="비교 대상" hidden><option value="Petal_">기존 매화</option><option value="Nenmir_">아린</option><option value="Bokusei_">라온</option></select></nav>
+<main id="stage" style="--pos:50%"></main>
+<input type="range" id="slide" value="50" aria-label="전후 경계" hidden>
+<p id="note"></p>
+<details><summary>수정본의 중간 각도 확인</summary>
+<nav><a href="WithHair_-60.png">왼쪽 60°</a><a href="WithHair_-30.png">왼쪽 30°</a><a href="WithHair_30.png">오른쪽 30°</a><a href="WithHair_60.png">오른쪽 60°</a></nav></details>
+<footer><a href="WithHair.blend">헤어 결합본</a><a href="FaceOnly.blend">얼굴 단독본</a><a href="audit.json">두상 검사 결과</a>Blender 5.2 · Cycles · 정사영</footer>
+<script>
+const el=id=>document.getElementById(id),stage=el('stage')
+let mode=1,angle=2
+const titles={'Nenmir_':'아린 · Nenmir','Bokusei_':'라온 · Bokusei','Petal_':'수정 전 · Petal','':'수정 후 · Arc','Portrait_':'매화 · 전체 구도'}
+function draw(){
+ const key=['front','left','right','side'][angle]
+ const models=[['Nenmir_','','Bokusei_'],['Petal_',''],[el('ref').value,''],['Portrait_']][mode]
+ stage.className=['','pair','split','full'][mode]
+ el('slide').hidden=el('ref').hidden=mode!==2
+ el('style').hidden=mode===3
+ stage.innerHTML=models.map(m=>{
+   const path=m+(mode===3?'':el('style').value+'_')+key+'.png'
+   return '<figure><a href="'+path+'"><img src="'+path+'" alt="'+titles[m]+'"></a><figcaption>'+titles[m]+'</figcaption></figure>'
+ }).join('')
+ el('note').textContent=['원본 FBX에 얼굴과 머리카락 색상·투명도 맵을 연결했습니다. 두상 높이와 턱끝을 맞췄습니다. Unity 셰이더와 다르며 얼굴 단독에서는 헤어 안쪽의 열린 두상이 보입니다.','같은 정사영 카메라로 촬영했습니다. 좌우 45°에서 눈동자의 기울기와 볼에서 턱까지 이어지는 선을 비교하세요. 이미지를 누르면 원본 크기로 열립니다.','슬라이더로 경계를 옮기세요. 왼쪽 비교 대상을 바꿔 눈 높이와 얼굴 윤곽을 확인할 수 있습니다.','저장된 결합본을 다시 열어 촬영했습니다.'][mode]
+ for(const [id,v] of [['modes',mode],['angles',angle]])el(id).querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===v))
+}
+el('modes').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{mode=i;draw()})
+el('angles').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{angle=i;draw()})
+el('style').onchange=el('ref').onchange=draw
+el('slide').oninput=e=>stage.style.setProperty('--pos',e.target.value+'%')
+draw()
+</script></html>

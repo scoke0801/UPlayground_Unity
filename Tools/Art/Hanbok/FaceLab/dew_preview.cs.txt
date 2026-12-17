@@ -1,0 +1,72 @@
+// Unity MCP execute_code 본문. 유휴 상태를 확인한 뒤 버전별로 실행한다.
+if (UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating ||
+    UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
+    return "Editor busy";
+var version = "Dew";
+var source = "Assets/08.Models/Characters/Maehwa" + version + "/Maehwa.fbx";
+var directory = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(UnityEngine.Application.dataPath), "ArtSource/Hanbok/FaceLab/Dew");
+var model = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(source);
+if (model == null) return "Missing " + source;
+var preview = new UnityEditor.PreviewRenderUtility();
+var log = new System.Text.StringBuilder();
+try
+{
+    var go = preview.InstantiatePrefabInScene(model);
+    var animator = go.GetComponent<UnityEngine.Animator>();
+    var renderers = go.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>(true);
+    log.AppendLine(source);
+    using (var sha = System.Security.Cryptography.SHA256.Create())
+    {
+        var bytes = System.IO.File.ReadAllBytes(source);
+        log.AppendLine("SHA256="+System.BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant());
+    }
+    log.AppendLine("Unity="+UnityEngine.Application.unityVersion);
+    log.AppendLine("isHuman=" + animator.avatar.isHuman + " isValid=" + animator.avatar.isValid + " skins=" + renderers.Length);
+    if (!animator.avatar.isHuman || !animator.avatar.isValid || renderers.Length != 4) return log.ToString();
+    log.AppendLine("head=" + animator.GetBoneTransform(UnityEngine.HumanBodyBones.Head).position);
+    foreach (var eye in new UnityEngine.HumanBodyBones[]{UnityEngine.HumanBodyBones.LeftEye, UnityEngine.HumanBodyBones.RightEye})
+    {
+        var bone=animator.GetBoneTransform(eye);
+        log.AppendLine(eye.ToString()+"="+(bone==null?"not mapped":bone.name));
+    }
+    foreach (var r in renderers)
+    {
+        r.updateWhenOffscreen = true;
+        var mesh = r.sharedMesh;
+        log.AppendLine(r.name+" mesh size="+mesh.bounds.size.ToString("F5"));
+        log.AppendLine(r.name + " bones=" + r.bones.Length + " vertices=" + mesh.vertexCount + " keys=" + mesh.blendShapeCount);
+        for (var i=0; i<mesh.blendShapeCount; i++) log.AppendLine(mesh.GetBlendShapeName(i));
+        foreach (var m in r.sharedMaterials)
+            log.AppendLine(UnityEditor.AssetDatabase.GetAssetPath(m)+" "+m.shader.name+" "+UnityEditor.AssetDatabase.GetAssetPath(m.mainTexture));
+    }
+    var cam = preview.camera;
+    cam.orthographic = true;
+    cam.clearFlags = UnityEngine.CameraClearFlags.SolidColor;
+    cam.backgroundColor = new UnityEngine.Color(.265f,.26f,.3f,1f);
+    cam.nearClipPlane = .01f;
+    cam.farClipPlane = 10;
+    preview.ambientColor = new UnityEngine.Color(.78f,.75f,.77f,1);
+    preview.lights[0].intensity = 1.15f;
+    preview.lights[0].transform.rotation = UnityEngine.Quaternion.Euler(33,155,0);
+    preview.lights[1].intensity = .42f;
+    preview.lights[1].transform.rotation = UnityEngine.Quaternion.Euler(20,-40,0);
+    var angles = new int[]{0,45,75,90,-45,180,360};
+    foreach (var deg in angles)
+    {
+        var center = new UnityEngine.Vector3(0, deg==360 ? .86f : 1.53f,0);
+        cam.orthographicSize = deg==360 ? .93f : .155f;
+        cam.transform.position = center + UnityEngine.Quaternion.Euler(0,deg,0)*UnityEngine.Vector3.forward*3;
+        cam.transform.LookAt(center);
+        preview.BeginStaticPreview(new UnityEngine.Rect(0,0,1200,1200));
+        preview.Render(true);
+        var tex=preview.EndStaticPreview();
+        try
+        {
+            System.IO.File.WriteAllBytes(System.IO.Path.Combine(directory,version+"_Unity"+deg+".png"),UnityEngine.ImageConversion.EncodeToPNG(tex));
+        }
+        finally { UnityEngine.Object.DestroyImmediate(tex); }
+    }
+    System.IO.File.WriteAllText(System.IO.Path.Combine(directory, version+"_Unity.txt"),log.ToString());
+    return log.ToString();
+}
+finally { preview.Cleanup(); }

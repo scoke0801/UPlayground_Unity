@@ -1,5 +1,7 @@
 # 매화 · 한국풍 여성 캐릭터 조형 검수
 
+[Dew 23차 인계와 검증 범위](maehwa-face.md) · [23차 전신](../../ArtSource/Hanbok/FaceLab/Dew/Full.png) · [23차 회전](../../ArtSource/Hanbok/FaceLab/Dew/Orbit.mp4) · [이전 Silk 전신](../../ArtSource/Hanbok/FaceLab/Silk/Compare.html). Dew의 비교 페이지와 Unity 사진은 갱신 대기 중이며 기존 ZIP은 21차다. 아래는 별도 보존한 기존 전신의 기록이다. 기존 LOD1은 새 얼굴과 호환 검증하지 않았다.
+
 매화는 파일 식별용 가칭이다. [전달 지침](../전달용/Blender_Character_Quality_Upgrade_Handoff.html)과 [액터 작업 규칙](../../.claude/skills/uplayground-actor-art/SKILL.md)을 적용했다. 상용 인수 보류. [변경 전후와 원화 비교](../../ArtSource/Hanbok/Compare.html)에서 각 이미지를 누르면 원본 크기로 열린다.
 
 ## 파일과 복구

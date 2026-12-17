@@ -1,5 +1,114 @@
 # 매화 얼굴과 두상 조형 실험
 
+## 현재 상태
+**매화 Dew 23차 · 2026-12-17 00:04 한국 시각 인계**. Pearl을 보존한 별도 전신 모델이다. Blender 원본과 FBX, Unity에 임포트한 모델은 23차다. 사용자 요청으로 여기서 작업을 멈췄다. **다음 세션은 23차 원본을 사용한다. 기존 ZIP은 21차이므로 작업 폴더에 덮어쓰지 않는다.** 최종 미술 인수와 실제 플레이는 **사용자 테스트 대기**다.
+
+[Blender 원본](../../ArtSource/Hanbok/FaceLab/Dew/Maehwa.blend) · [게임용 FBX](../../ArtSource/Hanbok/FaceLab/Dew/Maehwa.fbx) · [Unity 모델과 재질](../../Assets/08.Models/Characters/MaehwaDew/Maehwa.fbx) · [제작·검증 절차](../../Tools/Art/Hanbok/FaceLab/Dew.md)
+
+[23차 정면](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Hair0.png) · [45°](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Hair45.png) · [75° 클레이](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Clay75.png) · [90° 클레이](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Clay90.png) · [목과 턱선](../../ArtSource/Hanbok/FaceLab/Dew/Neck.png) · [회전 7초](../../ArtSource/Hanbok/FaceLab/Dew/Orbit.mp4) · [표정 8초](../../ArtSource/Hanbok/FaceLab/Dew/Expression.mp4)
+
+### 다음 세션 시작점
+
+1. [정면 원화](../../ArtSource/Hanbok/References/front_reference.png)와 [측면 원화](../../ArtSource/Hanbok/References/profile_and_details.png), 위 23차 원본 사진을 먼저 본다. 정면 좌우 균형, 45~75°의 볼과 코, 90°의 인중·입술·턱선, 앞머리가 눈썹을 가리는 정도를 다시 판단한다. 시선을 돌린 채 눈을 완전히 감을 때 홍채·반사점이 눈꺼풀 밖으로 보이는지 별도로 확인하려던 시점에 중단했다. 이 검사는 아직 하지 않았다.
+2. 다른 세션이 Unity에서 다시 플레이를 시작해 23차 촬영은 보류했다. 기존 Editor의 플레이·테스트·컴파일·에셋 갱신이 모두 끝난 뒤 Unity MCP로 [기본](../../Tools/Art/Hanbok/FaceLab/dew_preview.cs.txt) → [표정·키](../../Tools/Art/Hanbok/FaceLab/dew_expression.cs.txt) → [조명](../../Tools/Art/Hanbok/FaceLab/dew_light.cs.txt) 순서로 격리 촬영한다. FBX 임포트는 이미 끝났다. 23차 FBX의 SHA-256은 `eee050ac34013c804d59822803c7d33b7faf2d37959c9f3ab3a1b8a8e74d0150`이다. 세 로그가 실제 사용한 FBX와 일치하는지 보고 사진을 직접 확인한다.
+3. 현재 [비교 페이지](../../ArtSource/Hanbok/FaceLab/Dew/Compare.html)와 축소 이미지, [전후 한 장](../../ArtSource/Hanbok/FaceLab/Dew/Overview.png)·[클레이 비교](../../ArtSource/Hanbok/FaceLab/Dew/Profile.png)·[Unity 전후](../../ArtSource/Hanbok/FaceLab/Dew/Engine.png)는 23차로 일괄 갱신하기 전이다. 프로젝트 루트에서 [비교 보드](../../Tools/Art/Hanbok/FaceLab/dew_board.py) → [HTML과 축소 이미지](../../Tools/Art/Hanbok/FaceLab/dew_gallery.py) → [패키지](../../Tools/Art/Hanbok/FaceLab/dew_package.py) 순으로 다시 생성한다. [기존 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Dew.zip)은 21차다. 새 압축본은 별도 폴더에서 원본·FBX·HTML 전환·영상 재생을 다시 확인한다. 아트 원본과 Unity 모델은 Git 무시 대상이다. 커밋하지 않았다.
+
+### Dew 제작
+
+[정면](../../ArtSource/Hanbok/References/front_reference.png) · [측면 원화](../../ArtSource/Hanbok/References/profile_and_details.png)와 Petal 촬영본을 대조했다. [새 스튜디오](../../Tools/Art/Hanbok/FaceLab/dew_studio.py)에서 Nenmir, Bokusei, Hichi 구매 FBX와 Pearl, Dew를 각 두상 높이의 1.24배로 정사영 촬영했다. 구매본은 얼굴 메시의 뒤통수·정수리 일부가 열려 있다. 원본 메시·텍스처는 전달본에 복사하지 않는다.
+
+[C++17 단면](../../Tools/Art/Hanbok/FaceLab/dew.cpp) · [Blender 제작](../../Tools/Art/Hanbok/FaceLab/dew.py) · [머리카락](../../Tools/Art/Hanbok/FaceLab/dew_hair.py) · [재질과 노멀](../../Tools/Art/Hanbok/FaceLab/dew_surface.py). Pearl의 본과 키 이름, 기존 정점 웨이트를 유지하고 입 안쪽 벽과 색면만 전용 UV 영역으로 옮겼다. 1차 턱 주름, 2차 발음 시 아랫입술 접힘, 3차 눈 감기 교차, 4차 홍채 우측의 흰 줄, 5~9차 옆머리 빈틈과 눈매, 10차 눈 감기와 미소 조합, 11~13차 감정별 눈꺼풀을 수정했다. 14차에 [앞머리 점선](../../ArtSource/Hanbok/FaceLab/Dew/HairMip.png)을 줄이기 위해 같은 UV와 헤어 슬롯에서 머리카락 색상을 분리했다. 15차에 이마와 눈썹, 홍채와 반사점의 간격을 줄였다. 16~19차에는 어깨와 치마를 뚫던 가닥을 재배치했다. 20차에 관자놀이에서 꺾이던 두 가닥의 폭과 곡률을 조정했고 21차에 눈을 감아도 윗주름의 두께가 남도록 했다.
+
+22차에 [금띠와 뒤꽂이](../../Tools/Art/Hanbok/FaceLab/dew_crown.py)를 손봤다. 여섯 가지 시안에서 금띠를 쪽머리 앞의 작은 매화와 양쪽 비녀까지 잇고 귀 뒤와 목덜미를 따라 머리를 올렸다. 뒤 리본의 금실이 천을 뚫고 가려지던 곳과 자락이 긴 머리에 묻히던 곳을 [후면](../../ArtSource/Hanbok/FaceLab/Dew/Back.png)에서 확인했다. 23차에는 표정 영상 16·42·96·219프레임에서 아랫속눈썹이 접히고 96프레임에서 눈꺼풀 피부가 겹치는 것을 발견했다. 감정에 따라 기울어지는 눈매가 눈을 감을 때도 같은 단면 안에서 함께 움직이도록 하고 아랫속눈썹 끝의 두께를 남겼다.
+
+[단면 수치](../../ArtSource/Hanbok/FaceLab/Dew/metrics.json)는 두상 높이를 194mm로 환산한 값이다. 비근에서 코끝까지의 깊이 차는 Pearl 11.94mm에서 Dew 16.28mm로 바뀌었다. Nenmir 18.73mm, Bokusei 18.41mm, Hichi 15.80mm다. 코끝 높이에서 중심축 옆 48.5mm 지점의 볼과 코끝의 깊이 차는 23.54mm에서 30.45mm로 바뀌었다. 콧대에서 코끝으로 완만하게 이어지도록 하고 입술 아래 굴곡과 턱끝의 둥근 부분을 구분했다. 치아와 혀는 구강 안쪽 색면에 표현했다.
+
+### 검증한 범위
+
+- [호환성](../../ArtSource/Hanbok/FaceLab/Dew/compatibility.json) · [FBX 재임포트](../../ArtSource/Hanbok/FaceLab/Dew/roundtrip.json). 스킨 메시 4개, 본 63개, 얼굴 키 14개와 치마 2개. 본 기본 자세와 기존 정점 63,612개의 웨이트를 확인했다. 구강 2,034개 면 코너의 UV만 변경했다. 전신은 143,472삼각형으로 Pearl보다 헤어와 장식 19,380삼각형이 늘었다. Blender에서 전신 기본 자세와 표정·치마 키를 모두 FBX로 왕복한 뒤 측정한 정점 위치의 최대 차이는 0.0016mm 이내였다. 좌우 피부 단면 1,995쌍의 깊이 차는 평균 0.021mm, 95백분위 0.082mm다.
+- [변형 검사](../../ArtSource/Hanbok/FaceLab/Dew/audit.json) · [옷과 머리카락](../../ArtSource/Hanbok/FaceLab/Dew/contact.json). 표정 104표본에서 피부와 얼굴 개별 부품의 자기 교차 0건, 기본 자세에서 헤어 개별 부품의 자기 교차와 뒤집힌 부품, 목덜미에 추가한 가닥·장식과 얼굴의 교차 0건. 눈가 리본의 열린 모서리 192개, 서로 다른 헤어 부품 간 중첩, 두피와 목 안쪽 겹침은 유지했다. 목과 머리를 좌우 최대 30°, 상하 최대 10°로 조합한 39표본에서 머리카락과 의상의 교차는 없었다. [표정 영상 검사](../../Tools/Art/Hanbok/FaceLab/dew_timeline.py)에서는 240프레임 모두에 본과 키를 함께 적용했다. [검사 결과](../../ArtSource/Hanbok/FaceLab/Dew/timeline.json)에서 피부와 얼굴 개별 부품의 자기 교차, 머리와 옷의 교차, 두피를 제외한 머리카락과 몸의 교차 모두 0건이다. 모든 부품 조합과 게임 물리까지 검사한 결과는 아니다.
+- [Pearl](../../ArtSource/Hanbok/FaceLab/Dew/Pearl_Unity.txt) · [Dew](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Unity.txt) · [표정·치마 키](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Unity_Keys.txt). 기존 Unity 6000.3.21f1 촬영 기록이다. Pearl과 22차 Dew의 두 Avatar 모두 Humanoid 유효, lilToon 연결 확인. 위 Dew 기본 로그는 22차이고 표정·조명 로그와 사진은 21차다. 21차 Dew에서 양 눈 본 매핑, 16개 키의 개별 정점 변화와 [눈웃음](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Unity_Joy.png) 등 12개 격리 프리뷰를 확인했다. [원근과 조명](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Lighting.txt) 검사에서는 같은 카메라의 주광·측광·[역광](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Light_Rim.png), 푸른 조명, 위에서 본 사선과 등 뒤 전신 등 6장을 추가로 확인했다. 기존 플레이어·NPC 프리팹은 교체하지 않았다.
+- 23차 FBX를 제작 폴더, 전달용 Unity 폴더와 프로젝트에 동기화했다. Unity가 유휴일 때 해당 FBX만 재임포트하고 MCP에서 `isHuman=True`, `isValid=True`를 확인했다. 스킨 메시 4개에 본 각 63개, 얼굴 키 14개, 치마 키 2개와 lilToon 재질 3개가 연결됐다. 23차의 키별 정점 변화와 Unity 화면은 아직 재확인하지 않았다.
+- 5모델 × 13각도 × 헤어 결합·얼굴 단독·클레이로 총 195장이다. 이 중 Dew 39장과 Blender 표정 27장, 상세·전신 7장을 23차로 다시 촬영하고 단면 수치를 갱신했다. 1080×1080, 30fps [회전 210프레임](../../ArtSource/Hanbok/FaceLab/Dew/Orbit.json)과 [표정 240프레임](../../ArtSource/Hanbok/FaceLab/Dew/Expression.json)을 다시 렌더링·인코딩하고 전 프레임을 디코딩해 확인했다.
+
+### 사용자 테스트 대기
+
+1. 비교 페이지의 얼굴 단독과 클레이에서 좌우 45~90°를 돌려 볼의 부피와 코끝·입술·턱의 연결을 확인한다. 눈썹이 앞머리에 가려지는 정도와 측면 눈매가 매화 원화에 맞는지 판단한다.
+2. 표정 영상에서 눈웃음과 모음 전환을 확인한다. 0부터 센 16·42·96·219프레임은 눈이 닫히는 순간이다. 눈꺼풀 틈, 입꼬리 접힘이나 반사점 노출이 보이면 시간과 각도를 기록한다.
+3. 실제 TPS 거리와 역광에서 머리카락 경계와 장신구를 확인하고 달리기·회전·급정지 시 옷을 통과하는 가닥이 있는지 본다. 게임 내 표정·치마 자동 구동, 헤어 물리, LOD와 성능은 미검증이다. Player·Addressables 빌드는 실행하지 않았다.
+
+## 이전 Pearl
+
+[Pearl 측면 비교](../../ArtSource/Hanbok/FaceLab/Pearl/Compare.html) · [Blender](../../ArtSource/Hanbok/FaceLab/Pearl/Maehwa.blend) · [Unity 모델](../../Assets/08.Models/Characters/MaehwaPearl/Maehwa.fbx) · [전달 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Pearl.zip)
+
+Silk를 보존하고 측면 원화와 기존 레퍼런스 촬영본을 기준으로 코끝과 인중, 입술 아래와 턱의 곡선을 수정했다. 관자놀이의 머리카락을 뒤로 보내 양쪽 측면에서 눈이 드러난다. 입을 벌릴 때 떠 있던 입술 빛점과 입 안쪽 색면의 깊이도 보정했다. Blender에서 동일한 정사영 카메라로 7개 각도와 3개 표시 방식을 비교하고 표정 사진 6장을 남겼다.
+
+저장소 루트에서 [C++ 조형 도구](../../Tools/Art/Hanbok/FaceLab/pearl.cpp)를 C++17로 output/pearl.exe에 빌드한다. Blender 5.2 백그라운드로 [제작 스크립트](../../Tools/Art/Hanbok/FaceLab/pearl.py)를 먼저 인수 없이 실행한 뒤 `-- Silk`로 이전 사진을 만든다. [FBX 재임포트 검사](../../Tools/Art/Hanbok/FaceLab/silk_check.py)는 `-- --pearl`을 준다.
+
+기본 얼굴 피부의 열린 경계와 자기 교차는 0건이다. FBX 재임포트에서 메시 4개, 본 63개, 얼굴 표정 14개와 치마 보정 2개를 확인했다. 머리는 29,436삼각형으로 Silk보다 1,314개 늘었다. UV 누락과 웨이트 합 오류, 퇴화면, 인접 면 방향 오류는 0건이다. 눈가 리본의 열린 모서리 192개는 유지했다.
+
+Unity에 별도 임포트했다. 기존 프리팹은 변경하지 않았다. 당시 보류한 Humanoid 유효성, 재질과 프리뷰는 Dew 제작 중에 [Unity 기록](../../ArtSource/Hanbok/FaceLab/Dew/Pearl_Unity.txt)과 [사진](../../ArtSource/Hanbok/FaceLab/Dew/Pearl_Unity45.png)으로 확인했다. Pearl의 실제 플레이 및 최종 미술 인수는 사용자 테스트 대기다.
+
+## 이전 Silk
+
+[Silk 비교와 표정](../../ArtSource/Hanbok/FaceLab/Silk/Compare.html) · [표정 영상](../../ArtSource/Hanbok/FaceLab/Silk/Portrait.mp4) · [전신 Blender](../../ArtSource/Hanbok/FaceLab/Silk/Maehwa.blend) · [Unity 모델](../../Assets/08.Models/Characters/MaehwaSilk/Maehwa.fbx) · [전달 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Silk.zip)
+
+기존 Arc와 전신을 별도로 보존했다. Silk에서 앞머리를 비대칭 곡선으로 교체하고, 얼굴·눈·헤어의 색상과 음영을 2048² 텍스처에 통합했다. 목 아래의 그늘은 2496² 의상 텍스처에 구웠다. 얼굴과 몸통은 별도 스킨 메시로 겹쳐 연결했다. 눈 회전축을 새 얼굴에 맞추고 홍채에 눈과 머리 본 웨이트를 분배했다. 최초 회전 검수에서 사라졌던 한쪽 홍채를 수정하고 좌우 9도와 상하 7도, 고개 회전에서 다시 확인했다.
+
+Blender 5.2.2에서 저장소 루트 기준으로 [제작](../../Tools/Art/Hanbok/FaceLab/silk.py), [재임포트](../../Tools/Art/Hanbok/FaceLab/silk_check.py), [영상](../../Tools/Art/Hanbok/FaceLab/silk_motion.py)을 각각 백그라운드 `-b -P`로 실행한다. Arc/WithHair.blend와 원래 전신 Maehwa.blend가 필요하다. 비교 페이지는 [Silk.html](../../Tools/Art/Hanbok/FaceLab/Silk.html)을 Compare.html로 복사하고 Arc/WithHair_*.png를 Arc_*.png로 복사한다. Unity 캡처는 별도다.
+
+[메시·치마 검사](../../ArtSource/Hanbok/FaceLab/Silk/audit.json)와 [FBX 재임포트](../../ArtSource/Hanbok/FaceLab/Silk/roundtrip.json)에서 본 63개, 메시 4개, 재질 2개, 삼각형 122,778개, 얼굴 키 14개, 치마 키 2개를 확인했다. UV 누락, 웨이트 합 오류, 퇴화면과 인접 면의 방향 불일치는 0건이다. 눈가 리본의 열린 모서리 192개는 양면 재질을 쓴다. Blender 영상 4초 30fps의 120프레임을 확인하고 그중 8프레임을 추출해 검수했다. Unity Editor에서 Humanoid Avatar의 isHuman과 isValid가 모두 참이고 두 lilToon 재질이 매핑됐다. [정면](../../ArtSource/Hanbok/FaceLab/Silk/Unity0.png) · [사선](../../ArtSource/Hanbok/FaceLab/Silk/Unity45.png) · [후면](../../ArtSource/Hanbok/FaceLab/Silk/Unity180.png)은 PreviewRenderUtility 결과다.
+
+치마 앞뒤의 중앙 주름에 보정 키를 다시 저작했다. Blender에서 기본 자세와 좌우 각 7개 다리 들기, 달리기 자세까지 16개 표본의 다리와 Chima·Facing·Apron 사이 BVH 교차 후보가 0건이었다. 다리 들기에서는 전방 허벅지 회전 20~74도 구간에 해당 방향 SkirtLift 키를 0에서 1까지 선형 적용했고 달리기 표본은 왼쪽에 1을 적용했다. Unity에서 표정과 치마 키를 자동 구동하는 로직은 연결하지 않았다. 기존 플레이어·NPC 프리팹을 교체하지 않았다. 연속 게임 동작과 물리, 실제 TPS 카메라, LOD와 성능은 미검증이다. 최종 미술·플레이 인수는 사용자 테스트 대기다.
+
+Unity 정면과 사선에서 앞머리 가는 결에 밝은 점선이 일부 보인다. 다른 Play 세션과 컴파일이 진행 중이어서 추가 텍스처 필터 재임포트와 실시간 검증을 보류했다. 페이지 이미지 43개 경로, Unity 폴더와 외부 FBX·텍스처 일치, ZIP 68개 파일의 해시를 확인했다. 페이지의 브라우저 배치는 미검증이다.
+
+## 이전 Arc
+
+[Arc 전후 비교](../../ArtSource/Hanbok/FaceLab/Arc/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Arc/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/Arc/FaceOnly.blend) · [ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Arc.zip)
+
+사용자가 지적한 Petal 정면과 양쪽 사선의 찌그러짐을 다시 확인했다. Nenmir와 Bokusei의 얼굴 단면을 두상 높이에 맞춰 측정하고, 매화의 눈 아래와 볼이 과하게 앞으로 나온 부분을 줄였다. 위아래 눈꺼풀 띠의 중앙 단면 정점 9개씩을 평균했다. 아래쪽이 위보다 5.0mm 앞에 있던 상태에서 1.5mm 뒤로 이동한 상태로 바뀌었다. 이마와 턱 외곽을 부분 평활하고 사선에서 홍채를 가리던 앞머리를 올렸다. 옆머리와 눈꼬리가 겹쳐 보이는 각도는 남아 있다.
+
+저장소 루트에서 [C++17 소스](../../Tools/Art/Hanbok/FaceLab/arc.cpp)를 output/arc.exe로 컴파일하고 Blender 5.2.2에서 `-b -P Tools/Art/Hanbok/FaceLab/arc.py`로 [보정 스크립트](../../Tools/Art/Hanbok/FaceLab/arc.py)를 실행한다. Petal 원본 2개가 필요하다. [페이지](../../Tools/Art/Hanbok/FaceLab/Arc.html)는 Arc/Compare.html로 복사한다. Petal의 참조 이미지 16장은 그대로, 기존 얼굴 단독·헤어 결합 8장은 Petal_ 접두어로 복사한다.
+
+에이전트가 결합본 정면·좌우 30°·45°·60°와 측면을 확인했다. 두 파일을 다시 열어 내장 이미지 5개와 헤어 표시를 확인했다. 장면별 오브젝트 256개, 재질 9개다. [두상 검사](../../ArtSource/Hanbok/FaceLab/Arc/audit.json)에서 두상 약 158 × 176 × 195mm, 편집용 16,014삼각형과 세분화 후 64,764삼각형 모두 비다양체·면 방향 오류·퇴화면·자기 교차 후보 0건이다. 페이지 주요 이미지 36개 경로와 ZIP 47개 항목 해시를 확인했다. 브라우저 레이아웃, 부품 간 전체 교차, 표정 변형, 전신·Unity 적용은 미확인이다. 외형은 사용자 검수 대기다.
+
+## 이전 Petal
+
+[Petal 비교 페이지](../../ArtSource/Hanbok/FaceLab/Petal/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Petal/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/Petal/FaceOnly.blend) · [전달 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Petal.zip)
+
+Blender 5.2.2에서 [아린](../../ArtSource/Hanbok/FaceLab/Petal/Nenmir_WithHair_front.png)과 [라온](../../ArtSource/Hanbok/FaceLab/Petal/Bokusei_WithHair_front.png)의 실제 FBX에 기본 얼굴·헤어 색상과 투명도 맵을 연결해 16장을 촬영했다. 정사영 범위는 각 두상 높이의 1.2배이며 턱끝을 화면 높이 90%에 맞췄다. 구매 모델은 정수리와 뒤통수 일부가 열린 구조다. 원본 메시와 텍스처는 전달본에 포함하지 않았다. Unity의 lilToon 조명과 투명도 표현은 재현하지 않았다.
+
+기존 Bloom C++에서 출발해 A~F 여섯 차례 시안을 촬영한 뒤 전체 구도와 측면을 추가 수정했다. 눈을 위와 바깥으로 옮기고 이마·볼·턱과 코의 깊이를 조정했다. 동공을 줄이고 홍채에 방사형 결을 넣었다. 앞면에 혈색을 칠하고 아래 속눈썹과 옆머리를 추가했다. 사선에서 관자놀이 가닥이 피부로 들어가던 부분과 측면에서 귀 뒤로 피부가 보이던 부분을 보완했다. [기존 정면](../../ArtSource/Hanbok/FaceLab/Petal/BloomCpp_FaceOnly_front.png)과 [수정 정면](../../ArtSource/Hanbok/FaceLab/Petal/FaceOnly_front.png)을 비교하면 눈높이와 홍채 폭이 두 참조에 가까워졌다. 매화의 눈꼬리가 더 뾰족하고 앞머리 덩어리가 굵다. 머리 장식과 묶은 머리는 매화 디자인을 유지했다.
+
+저장소 루트에서 [촬영 스크립트](../../Tools/Art/Hanbok/FaceLab/petal_reference.py)를 Blender 백그라운드로 실행한다. [C++17 소스](../../Tools/Art/Hanbok/FaceLab/petal.cpp)를 MSVC로 output/petal.exe에 빌드한다. [제작 스크립트](../../Tools/Art/Hanbok/FaceLab/petal.py)를 Blender의 `-b -P`로 실행할 때 기존 구도 촬영에는 뒤에 `-- BloomCpp_`를 붙이고 최종본은 추가 인자 없이 실행한다. [전체 구도](../../Tools/Art/Hanbok/FaceLab/petal_portrait.py)를 실행한 뒤 [비교 페이지](../../Tools/Art/Hanbok/FaceLab/Petal.html)를 Petal/Compare.html로 복사한다.
+
+두 파일을 다시 열어 헤어 표시와 내장 이미지 5개를 확인했다. 각 장면에 오브젝트 256개와 재질 9개가 있다. [두상 검사](../../ArtSource/Hanbok/FaceLab/Petal/audit.json)에서 약 164 × 176 × 197mm인 두상의 편집용 16,014삼각형과 세분화 후 64,764삼각형 모두 비다양체·면 방향 오류·퇴화면·자기 교차 후보 0건이다. 에이전트가 4방향 렌더를 확인했다. 페이지 스크립트의 이미지 경로 36개와 ZIP 45개 항목의 해시 일치를 확인했다. 브라우저 레이아웃과 부품 간 교차 전수 검사, 표정 리그·전신 접합·Unity 적용은 미수행이다. 정지 조형의 외형 유사도는 사용자 미술 검수 대기다.
+
+## 이전 Bloom C++
+
+[Bloom C++ 비교](../../ArtSource/Hanbok/FaceLab/BloomCpp/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/BloomCpp/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/BloomCpp/FaceOnly.blend) · [소스 포함 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_BloomCpp.zip)
+
+기존 Bloom을 보존한 별도 정지 조형안이다. Blender에서 MB_Nenmir.fbx와 Bokusei.fbx의 Body 기본 자세를 읽고 턱끝에서 두상 높이의 2~35%까지 3% 간격으로 수평 단면을 측정했다. 월드 Y가 두상 높이의 −12%보다 작은 교차점에서 최대 절대 X를 구했다. 높이 14%에서 반폭은 두상 높이 대비 Bloom 21.91%, Nenmir 26.74%, Bokusei 23.91%, 보정본 23.92%다. 원본 얼굴 색상 텍스처의 눈 밑 혈색과 홍채 명암을 참고했다. 구매 메시와 텍스처는 복사하지 않았다.
+
+[C++ 소스](../../Tools/Art/Hanbok/FaceLab/bloom_fit.cpp)는 단면 차이를 완만하게 보간하고 눈매·볼·입꼬리·턱끝을 주변 부품과 함께 이동한다. 저장소 루트에서 MSVC C++17로 output/bloom_fit.exe를 만든 뒤 Blender 5.2.2에서 `-b -P Tools/Art/Hanbok/FaceLab/bloom_cpp.py`로 실행한다. [Blender 스크립트](../../Tools/Art/Hanbok/FaceLab/bloom_cpp.py)가 정점색과 흰자 끝, 입술 반사를 조정하고 기존 Bloom 파일과 렌더를 이용해 [비교 페이지](../../Tools/Art/Hanbok/FaceLab/BloomCpp.html)를 구성한다.
+
+두 파일을 다시 열어 헤어 표시와 내장 이미지 2개를 확인했다. 각 장면에 오브젝트 220개, 재질 4개가 있다. 두상은 약 144 × 174 × 197mm다. [두상 검사](../../ArtSource/Hanbok/FaceLab/BloomCpp/audit.json)에서 편집용 16,014삼각형과 세분화 후 64,764삼각형 모두 비다양체·면 방향 오류·퇴화면·자기 교차 후보 0건이다. 에이전트가 4방향 렌더 8장을 검토하고 페이지의 이미지 경로 16개 및 ZIP 파일 23개의 해시 일치를 확인했다. 측면 눈꼬리의 가는 밝은 경계와 표정은 사용자 미술 검수 대기다. 부품 간 교차 전수 검사, 표정 변형, 전신 접합과 Unity 적용은 미수행이다.
+
+## 이전 Bloom
+
+[Bloom 전후 비교](../../ArtSource/Hanbok/FaceLab/Bloom/Compare.html) · [얼굴](../../ArtSource/Hanbok/FaceLab/Bloom/FaceOnly.blend) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Bloom/WithHair.blend) · [전달 압축본](../../ArtSource/Hanbok/Maehwa_FaceLab_Bloom.zip)
+
+기존 선정안에서 분리한 Blender 정지 조형 개선본이다. 정면과 양쪽 45도에서 시선과 표정, 측면에서 입술과 턱선을 사용자 검수 대기 중이다. 전신·목 접합, 표정 리그, 신규 UV, Unity 적용 및 플레이는 미수행이다. 아래 기존 선정안의 기록은 원본 기준이다.
+
+### Bloom 제작과 확인
+
+아린과 라온의 PlayerModel 프리팹 메시 GUID로 Nenmir와 Bokusei를 확인했다. 프로젝트 초상과 각 원본의 얼굴 색상 텍스처에서 홍채 상하 명도, 눈 주변과 볼의 혈색 분포를 비교했다. 참조 캐릭터의 메시·텍스처는 가져오지 않았다. 매화의 기존 WithHair에서 턱 아래 경사와 입술 깊이를 조정하고, 눈동자 안쪽에 자주색에서 살구색으로 이어지는 결을 넣었다. 앞머리 그림자는 고정 자세에서 피부 정점에 기록하므로 헤어를 바꾸면 다시 계산해야 한다.
+
+Blender 5.2.2 백그라운드에서 기존 WithHair.blend를 열고 [bloom.py](../../Tools/Art/Hanbok/FaceLab/bloom.py)를 `-P`로 실행하면 [비교 페이지](../../Tools/Art/Hanbok/FaceLab/Bloom.html)와 4방향 렌더를 Bloom 폴더에 생성한다. 기존 Beauty·Matched 이미지가 필요하다. 두 파일을 다시 열어 헤어 표시와 내장 이미지 2개를 확인했다. 에이전트가 정면·좌우 사선·측면을 검토했다. 편집 두상 8,009정점과 세분화 후 32,384정점 모두 비다양체·면 방향 오류·퇴화면·공유 정점 없는 면의 교차 후보 0건이다. [세분화 검사](../../ArtSource/Hanbok/FaceLab/Bloom/audit.json)는 두상만 대상으로 한다. 눈과 피부 등 부품 사이의 교차는 전수 검사하지 않았다.
+
+## 기존 선정안
+
 [같은 각도에서 비교](../../ArtSource/Hanbok/FaceLab/Compare.html) · [선정 얼굴 단독](../../ArtSource/Hanbok/FaceLab/FaceOnly.blend) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/WithHair.blend) · [기존 모델 기록](maehwa.md)
 
 ## 결정

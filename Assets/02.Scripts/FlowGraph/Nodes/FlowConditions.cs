@@ -59,6 +59,48 @@ namespace UPlayGround.FlowGraph
         }
     }
 
+    /// <summary>
+    /// 지정한 전역 플래그 중 켜진 것이 minCount개 이상인지 확인한다. 지역별 공적 같은 "여러 곳 중 몇 곳" 조건에 쓴다.
+    /// 플래그는 한 번 켜지면 되돌리지 않는 것을 전제로 하며, 저장 복원 뒤에도 현재 값을 읽는다.
+    /// </summary>
+    [Serializable]
+    public sealed class FlagCountCondition : FlowCondition
+    {
+        public string[] flagKeys = Array.Empty<string>();
+
+        [Min(1)] public int minCount = 1;
+
+        public override bool Evaluate(FlowContext context)
+        {
+            IGlobalFlagService flags = Svc.Flags;
+            if (flags == null || flagKeys == null || flagKeys.Length == 0)
+                return false;
+
+            int enabled = 0;
+            for (int i = 0; i < flagKeys.Length; i++)
+            {
+                // 같은 키를 두 번 적어도 한 번만 센다.
+                if (string.IsNullOrEmpty(flagKeys[i]) || IsRepeated(flagKeys, i))
+                    continue;
+                if (flags.GetFlag(flagKeys[i]))
+                    enabled++;
+            }
+
+            return enabled >= Mathf.Max(1, minCount);
+        }
+
+        private static bool IsRepeated(string[] keys, int index)
+        {
+            for (int i = 0; i < index; i++)
+            {
+                if (string.Equals(keys[i], keys[index], StringComparison.Ordinal))
+                    return true;
+            }
+
+            return false;
+        }
+    }
+
     /// <summary>퀘스트 상태 비교.</summary>
     [Serializable]
     public sealed class QuestStatusCondition : FlowCondition

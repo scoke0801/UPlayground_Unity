@@ -60,9 +60,40 @@ namespace UPlayGround.Data.Merchant
         [SerializeField] private string _displayName;
         [SerializeField] private List<MerchantOffer> _offers = new();
 
+        [Header("장비 매입")]
+        [Tooltip("켜면 오퍼가 없는 장비도 아이템의 기준가(vendorValue)로 사들인다. 오퍼가 있는 품목은 오퍼 가격이 우선이다.")]
+        [SerializeField] private bool _buysEquipment;
+        [Tooltip("기준가에 곱하는 매입 비율.")]
+        [SerializeField, Range(0f, 1f)] private float _equipmentBuyRatio = 1f;
+        [Tooltip("확정 옵션 랭크 합 1당 가산 비율. 0.08이면 랭크 합 3은 +24%.")]
+        [SerializeField, Min(0f)] private float _equipmentRollBonusPerRank = 0.08f;
+
         public string MerchantId => _merchantId;
         public string DisplayName => _displayName;
         public IReadOnlyList<MerchantOffer> Offers => _offers;
+        public bool BuysEquipment => _buysEquipment;
+
+        /// <summary>
+        /// 이 상인이 해당 인스턴스를 사들이는 개당 가격. 오퍼가 있으면 오퍼의 매입가(0이면 매입 불가)를 따르고,
+        /// 오퍼가 없으면 장비 매입이 켜진 경우에만 기준가로 계산한다.
+        /// </summary>
+        public bool TryGetSellUnitPrice(ItemInstance instance, out int unitPrice)
+        {
+            unitPrice = 0;
+            if (instance?.data == null)
+                return false;
+
+            if (TryGetOffer(instance.data.itemId, out MerchantOffer offer))
+            {
+                if (!offer.CanSell)
+                    return false;
+                unitPrice = offer.SellPrice;
+                return true;
+            }
+
+            return _buysEquipment
+                && MerchantEquipmentPricing.TryGetSellPrice(instance, _equipmentBuyRatio, _equipmentRollBonusPerRank, out unitPrice);
+        }
 
         /// <summary>아이템 ID가 일치하는 거래 조건을 찾는다.</summary>
         public bool TryGetOffer(int itemId, out MerchantOffer offer)

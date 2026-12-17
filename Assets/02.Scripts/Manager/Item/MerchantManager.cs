@@ -173,13 +173,13 @@ namespace UPlayGround.Manager
             ItemInstance instance = inventory?.GetInventoryItemBySlotKey(inventorySlotKey);
             if (instance?.data == null || instance.count < quantity)
                 return MerchantTradeResult.NotEnoughItems;
-            if (!TryGetOffer(instance.data.itemId, out MerchantOffer offer) || !offer.CanSell)
+            if (!ActiveCatalog.TryGetSellUnitPrice(instance, out int unitPrice))
                 return MerchantTradeResult.ItemUnavailable;
             if (instance.data is EquipmentSO && quantity != 1)
                 return MerchantTradeResult.InvalidQuantity;
             if (inventory.IsInventorySlotEquipped(inventorySlotKey))
                 return MerchantTradeResult.EquippedItem;
-            if (!MerchantTradeCalculator.TryCalculateTotal(offer.SellPrice, quantity, out int totalPrice))
+            if (!MerchantTradeCalculator.TryCalculateTotal(unitPrice, quantity, out int totalPrice))
                 return MerchantTradeResult.InvalidPrice;
             if (!inventory.CanAddGold(totalPrice))
                 return MerchantTradeResult.GoldCapacityExceeded;
@@ -196,8 +196,9 @@ namespace UPlayGround.Manager
 
             IInventoryService inventory = Svc.Inventory;
             ItemInstance instance = inventory.GetInventoryItemBySlotKey(inventorySlotKey);
-            MerchantOffer offer = GetRequiredOffer(instance.data.itemId);
-            MerchantTradeCalculator.TryCalculateTotal(offer.SellPrice, quantity, out int totalPrice);
+            ActiveCatalog.TryGetSellUnitPrice(instance, out int unitPrice);
+            MerchantTradeCalculator.TryCalculateTotal(unitPrice, quantity, out int totalPrice);
+            ItemSO soldItem = instance.data;
 
             if (!inventory.TryRemoveInventorySlotInstances(
                     inventorySlotKey,
@@ -213,7 +214,7 @@ namespace UPlayGround.Manager
                 return MerchantTradeResult.TransactionFailed;
             }
 
-            CompleteTrade(MerchantTradeMode.Sell, offer.Item, quantity, totalPrice);
+            CompleteTrade(MerchantTradeMode.Sell, soldItem, quantity, totalPrice);
             return MerchantTradeResult.Success;
         }
 

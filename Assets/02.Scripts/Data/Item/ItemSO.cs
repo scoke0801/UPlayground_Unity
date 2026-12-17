@@ -16,6 +16,10 @@ namespace UPlayGround.Data.Item
         public ItemRarity itemRarity;
         public Sprite icon;
 
+        [Header("Trade")]
+        [Tooltip("상인이 장비를 사들이는 기준가(골드). 0이면 품목별 오퍼가 없는 한 사들이지 않는다. 확정 옵션 랭크에 따라 가산된다.")]
+        [Min(0)] public int vendorValue;
+
         [Header("World")]
         [Tooltip("바닥 드롭용 3D 모델. 비어 있으면 장비의 장착 프리팹을 사용하고, 그마저 없으면 아이콘 메달을 쓴다. 캐릭터 고유 무기는 장착 프리팹을 재사용하지 않는다. 콜라이더·스크립트는 표시 시 제거된다.")]
         public GameObject worldPrefab;

@@ -218,9 +218,9 @@ namespace UPlayGround.UI
             _sellCandidates.Clear();
             foreach (KeyValuePair<int, ItemInstance> pair in _inventory.ItemDict)
             {
+                // 오퍼가 있는 품목은 오퍼 매입가, 오퍼가 없는 장비는 상인의 장비 매입 설정으로 가격이 정해진다.
                 if (pair.Value?.data == null
-                    || !_merchant.ActiveCatalog.TryGetOffer(pair.Value.data.itemId, out MerchantOffer offer)
-                    || !offer.CanSell)
+                    || !_merchant.ActiveCatalog.TryGetSellUnitPrice(pair.Value, out _))
                 {
                     continue;
                 }
@@ -233,6 +233,7 @@ namespace UPlayGround.UI
             {
                 KeyValuePair<int, ItemInstance> pair = _sellCandidates[i];
                 MerchantOffer offer = GetOffer(pair.Value.data.itemId);
+                _merchant.ActiveCatalog.TryGetSellUnitPrice(pair.Value, out int unitPrice);
                 bool equipped = _inventory.GetEquippingCharacters(pair.Key).Count > 0;
                 string secondary = equipped
                     ? "장착 중"
@@ -241,7 +242,7 @@ namespace UPlayGround.UI
                     offer,
                     pair.Value.data,
                     pair.Key,
-                    offer.SellPrice,
+                    unitPrice,
                     pair.Value.count,
                     secondary));
             }

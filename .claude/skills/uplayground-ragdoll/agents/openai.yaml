@@ -1,0 +1,4 @@
+interface:
+  display_name: "UPlayground 액터 렉돌"
+  short_description: "몬스터 렉돌을 배치하고 부위 피격과 사망 자세를 여러 방향에서 검증합니다"
+  default_prompt: "$uplayground-ragdoll 로 대상 몬스터의 실제 스폰 프리팹에 렉돌을 적용하고 피격과 사망 자세를 확인해 줘."

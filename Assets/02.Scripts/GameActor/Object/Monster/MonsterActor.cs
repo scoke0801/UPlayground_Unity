@@ -55,6 +55,7 @@ namespace UPlayGround
 
         // 재스폰 레벨 스케일링이 주입하는 런타임 보상. 음수면 미설정(기본 보상 사용).
         private long _runtimeExpReward = -1;
+        private float _runtimeDropChanceScale = 1f;
         private int _runtimeGoldReward = -1;
 
         [Header("AI Components")]
@@ -300,6 +301,7 @@ namespace UPlayGround
 
             _contributionLedger.Record(request, finalDamage);
             AbilitySystem.ApplyResolvedDamage(finalDamage, request.Attacker?.AbilitySystem);
+            RecordRagdollHit(request);
 
             // 충돌음은 피격자 소유. 이 지점이 몬스터가 받는 모든 피해(근접·투사체·잔류 판정)의 단일 깔때기다.
             if (finalDamage > 0f && !request.GroupImpact)
@@ -331,6 +333,8 @@ namespace UPlayGround
                 out ResourceChangeSet appliedResources);
             if (_currentHealth <= 0)
                 OnDeath();
+            else
+                PlayRagdollHitImpact(request);
             if (isGuardBroken)
             {
                 // 가드 브레이크 경직이 이번 타격의 리액션이다. 피격 트리거를 함께 내면 상태가 두 번 바뀐다.
@@ -417,6 +421,7 @@ namespace UPlayGround
                 MovementController.QueueVelocityChange(finishDir * 30.0f);
             }
             ActorSvc.Combat?.TrySpawnVitalOrb(VitalOrbTrigger.FinishAttackHit, transform.position);
+            RecordRagdollFinishHit(attackDirection);
             OnDeath();
         }
 
@@ -1043,6 +1048,7 @@ namespace UPlayGround
             GetComponent<EncounterReplayRecorder>()?.EndAndSave("death", "몬스터 사망");
             ResolveOwningGroup()?.UnregisterMember(this);
             MovementController.TransitionToState(new EnemyDeathState(MovementController));
+            BeginRagdollDeath();
 
             LastKillContext = _contributionLedger.CreateKillContext(this);
             if (!IsTrainingOpponent && LastKillContext.GrantsPlayerRewards)
@@ -1147,9 +1153,12 @@ namespace UPlayGround
         {
             if (_dropTable == null) return;
 
-            var items = Svc.Item.GetDropItemList(_dropTable);
+            var items = Svc.Item.GetDropItemList(_dropTable, _runtimeDropChanceScale);
             Services.Get<IGroundDropService>().SpawnItems(items, transform.position, source: transform);
         }
+
+        /// <summary>재생성 개체처럼 드랍 확률을 줄여야 할 때 주입한다(0~1). 미호출 시 1이다.</summary>
+        public void SetRuntimeDropChanceScale(float scale) => _runtimeDropChanceScale = Mathf.Clamp01(scale);
 
         public void SetInvincible(bool invincible) => _isInvincible = invincible;
 
@@ -1270,6 +1279,7 @@ namespace UPlayGround
         public void RestoreEncounterCombatState()
         {
             _burrowExposure?.ResetBurrow();
+            ResetRagdollForRevive();
             _isDead = false;
             LastDeathWasSpecialBreak = false;
             LastKillContext = default;

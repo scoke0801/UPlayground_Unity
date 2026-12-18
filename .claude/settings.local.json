@@ -1,6 +1,7 @@
 {
   "permissions": {
     "allow": [
+      "mcp__UnityMCP__execute_code",
       "Edit(C:\\UsingProject\\UnityProject\\UPlayground\\.claude\\skills\\generate-bt-json-workspace\\**)",
       "Bash(mkdir:*)",
       "Bash(python validate_bt_json.py:*)",

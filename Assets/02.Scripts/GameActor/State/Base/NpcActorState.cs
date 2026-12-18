@@ -28,6 +28,29 @@ namespace UPlayGround.State
             base.OnEnter(fromState);
             npcActor = gameActor as NpcActor;
             _isGesturing = false;
+            SteppingAround = false;
+        }
+
+        protected bool SteppingAround { get; set; }
+
+        // 주민이 반대 방향으로 출발할 때는 첫 디딤으로 몸을 먼저 돌린다. 작업 정렬·밀침에는 사용하지 않는다.
+        protected Vector3 ApproachOnFoot(Vector3 velocity, Vector3 target, float remaining, float dt,
+            GameplayTag step = default)
+        {
+            float sharpness = npcController.StableMovementSharpness;
+            SteppingAround = false;
+            var animator = gameActor.Animator;
+            if (animator && animator.TryGetStridePace(step.IsValid() ? step : Motions.Walk, out float pace, out float rate))
+            {
+                Vector3 forward = motor.TransientRotation * Vector3.forward;
+                float facing = Vector3.Dot(forward, Vector3.ProjectOnPlane(target, motor.CharacterUp).normalized);
+                SteppingAround = facing < .7f && target.sqrMagnitude > .001f && !controller.GroundMotionBlocked;
+                float limit = pace * rate;
+                float brake = Mathf.Sqrt(2f * sharpness * pace * Mathf.Max(0f, remaining));
+                target = Vector3.ClampMagnitude(target, Mathf.Min(limit, brake)) *
+                    Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(facing));
+            }
+            return Vector3.Lerp(velocity, target, 1f - Mathf.Exp(-sharpness * dt));
         }
 
         protected void MatchWalk() => MatchTravel(Motions.Walk);
@@ -37,12 +60,14 @@ namespace UPlayGround.State
         {
             var animator = gameActor.Animator;
             if (!animator || animator.PlayingSlot != slot || !motor.GroundingStatus.IsStableOnGround) return;
-            if (!animator.TryGetStridePace(slot, out _, out _) &&
+            if (!animator.TryGetStridePace(slot, out float pace, out _) &&
                 (slot != Motions.Walk || !animator.HasStrideFeet)) return;
 
             // 이동 발판의 속도를 빼고 경사면을 따라 실제로 전진한 거리만 사용한다.
             bool running = slot == Motions.Run || slot == Motions.Run_B;
-            animator.MatchStride(slot, motor.BaseVelocity.magnitude,
+            float speed = motor.BaseVelocity.magnitude;
+            if (SteppingAround && (slot == Motions.Walk || slot == Motions.Walk_Carry)) speed = Mathf.Max(speed, pace);
+            animator.MatchTravelStride(slot, speed,
                 running ? npcController.MaxRunMoveSpeed : npcController.MaxWalkMoveSpeed);
         }
 

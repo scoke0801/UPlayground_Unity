@@ -1,0 +1,524 @@
+{
+  "stillMps": 0.03,
+  "shortSeconds": 0.15,
+  "frames": 2665,
+  "notes": [
+    "원본 프레임 양 끝 포함. 첫 표본과 시간 중단·배속 전환은 차분에서 제외한다.",
+    "rootTravelM은 차분 가능한 화면 변위의 합이다. 상태 변화는 연속 재생 표본끼리 센다.",
+    "speed는 화면 속력, kcc는 물리 속력(m/s), accel은 화면 속력 변화율(m/s²)이다.",
+    "yawTravelDeg는 직전 프레임부터 구한 회전각 절댓값의 합이다. yawRate는 도/초다.",
+    "벽은 정속·접지 중 KCC와 실제 슬롯으로 판정한다. 이동 감속 후보는 이동 배율이 1 미만이다.",
+    "공격·회피·피격의 이동 배율 이탈은 전파 후보이며 최종 재생 속도를 뜻하지 않는다.",
+    "원본 클립 내 동일 발·시작초·해제 여부의 반복을 비교한다. 발소리 요청은 실제 음향 확인과 구분한다.",
+    "구형은 시작초만 비교한다. repeats는 최초 관측을 뺀 반복 횟수이며 해제도 포함한다.",
+    "미관측은 통과 근거가 아니다. 파일 끝만으로 녹화 완주 여부를 알 수 없다."
+  ],
+  "captures": [
+    {
+      "capture": "loc-play25",
+      "frames": 390,
+      "segments": 9,
+      "gameSeconds": 13.000000689,
+      "paused": [],
+      "scaledFrames": 0,
+      "rootDeltaSamples": 389,
+      "rootTravelM": 16.072105494222424,
+      "deathFrames": 0,
+      "gaitFrames": 121,
+      "changes": {
+        "state": 6,
+        "slot": 7,
+        "motion": 7,
+        "clip": 7,
+        "weapon": 0,
+        "set": 0,
+        "blocked": 4
+      },
+      "changeFrames": {
+        "state": [
+          93,
+          189,
+          192,
+          258,
+          261,
+          297
+        ],
+        "slot": [
+          93,
+          112,
+          192,
+          193,
+          258,
+          261,
+          297
+        ],
+        "motion": [
+          93,
+          112,
+          192,
+          193,
+          258,
+          261,
+          297
+        ],
+        "clip": [
+          93,
+          112,
+          192,
+          193,
+          258,
+          261,
+          297
+        ],
+        "weapon": [],
+        "set": [],
+        "blocked": [
+          112,
+          189,
+          193,
+          258
+        ]
+      },
+      "directGaitChanges": [
+        193
+      ],
+      "shortGaits": [
+        192
+      ],
+      "wallFrames": {
+        "정지·대기": 77,
+        "이동·1배 이상": 65
+      },
+      "wallCandidates": [],
+      "actionFrames": {
+        "attack": 0,
+        "evade": 0,
+        "hit": 0
+      },
+      "actionRateCandidates": [],
+      "eventFormat": "구형·발소리와 해제 구분 불가",
+      "eventTypes": {
+        "FootstepEvent": 25
+      },
+      "offsetEvents": 0,
+      "requests": null,
+      "releases": null,
+      "unclassified": 25,
+      "loopByKind": {
+        "구형·미분류": {
+          "repeats": 3,
+          "missingCandidates": 0,
+          "duplicateCandidates": 0
+        }
+      },
+      "repeats": 3,
+      "missingCandidates": 0,
+      "duplicateCandidates": 0
+    },
+    {
+      "capture": "loc-play26",
+      "frames": 390,
+      "segments": 6,
+      "gameSeconds": 13.000000689,
+      "paused": [],
+      "scaledFrames": 0,
+      "rootDeltaSamples": 389,
+      "rootTravelM": 23.59343067408446,
+      "deathFrames": 0,
+      "gaitFrames": 243,
+      "changes": {
+        "state": 4,
+        "slot": 5,
+        "motion": 5,
+        "clip": 5,
+        "weapon": 0,
+        "set": 0,
+        "blocked": 2
+      },
+      "changeFrames": {
+        "state": [
+          89,
+          305,
+          324,
+          351
+        ],
+        "slot": [
+          89,
+          128,
+          305,
+          324,
+          351
+        ],
+        "motion": [
+          89,
+          128,
+          305,
+          324,
+          351
+        ],
+        "clip": [
+          89,
+          128,
+          305,
+          324,
+          351
+        ],
+        "weapon": [],
+        "set": [],
+        "blocked": [
+          128,
+          305
+        ]
+      },
+      "directGaitChanges": [
+        128
+      ],
+      "shortGaits": [],
+      "wallFrames": {
+        "이동·1배 이상": 177
+      },
+      "wallCandidates": [],
+      "actionFrames": {
+        "attack": 0,
+        "evade": 0,
+        "hit": 0
+      },
+      "actionRateCandidates": [],
+      "eventFormat": "구형·발소리와 해제 구분 불가",
+      "eventTypes": {
+        "FootstepEvent": 44
+      },
+      "offsetEvents": 0,
+      "requests": null,
+      "releases": null,
+      "unclassified": 44,
+      "loopByKind": {
+        "구형·미분류": {
+          "repeats": 20,
+          "missingCandidates": 0,
+          "duplicateCandidates": 0
+        }
+      },
+      "repeats": 20,
+      "missingCandidates": 0,
+      "duplicateCandidates": 0
+    },
+    {
+      "capture": "loc-play27",
+      "frames": 540,
+      "segments": 15,
+      "gameSeconds": 18.000000954,
+      "paused": [],
+      "scaledFrames": 0,
+      "rootDeltaSamples": 539,
+      "rootTravelM": 55.47327109362804,
+      "deathFrames": 0,
+      "gaitFrames": 305,
+      "changes": {
+        "state": 10,
+        "slot": 10,
+        "motion": 10,
+        "clip": 10,
+        "weapon": 0,
+        "set": 0,
+        "blocked": 4
+      },
+      "changeFrames": {
+        "state": [
+          78,
+          134,
+          137,
+          222,
+          225,
+          300,
+          303,
+          357,
+          360,
+          395
+        ],
+        "slot": [
+          78,
+          134,
+          137,
+          222,
+          225,
+          300,
+          303,
+          357,
+          360,
+          395
+        ],
+        "motion": [
+          78,
+          134,
+          137,
+          222,
+          225,
+          300,
+          303,
+          357,
+          360,
+          395
+        ],
+        "clip": [
+          78,
+          134,
+          137,
+          222,
+          225,
+          300,
+          303,
+          357,
+          360,
+          395
+        ],
+        "weapon": [],
+        "set": [],
+        "blocked": [
+          351,
+          352,
+          372,
+          373
+        ]
+      },
+      "directGaitChanges": [],
+      "shortGaits": [],
+      "wallFrames": {
+        "이동·1배 이상": 2
+      },
+      "wallCandidates": [],
+      "actionFrames": {
+        "attack": 0,
+        "evade": 0,
+        "hit": 0
+      },
+      "actionRateCandidates": [],
+      "eventFormat": "구형·발소리와 해제 구분 불가",
+      "eventTypes": {
+        "FootstepEvent": 85
+      },
+      "offsetEvents": 0,
+      "requests": null,
+      "releases": null,
+      "unclassified": 85,
+      "loopByKind": {
+        "구형·미분류": {
+          "repeats": 46,
+          "missingCandidates": 0,
+          "duplicateCandidates": 0
+        }
+      },
+      "repeats": 46,
+      "missingCandidates": 0,
+      "duplicateCandidates": 0
+    },
+    {
+      "capture": "loc-play28",
+      "frames": 495,
+      "segments": 9,
+      "gameSeconds": 6.33600032865,
+      "paused": [
+        [
+          0,
+          303
+        ]
+      ],
+      "scaledFrames": 1,
+      "rootDeltaSamples": 188,
+      "rootTravelM": 2.375549317948,
+      "deathFrames": 0,
+      "gaitFrames": 28,
+      "changes": {
+        "state": 4,
+        "slot": 5,
+        "motion": 5,
+        "clip": 2,
+        "weapon": 1,
+        "set": 1,
+        "blocked": 0
+      },
+      "changeFrames": {
+        "state": [
+          308,
+          336,
+          363,
+          384
+        ],
+        "slot": [
+          308,
+          316,
+          336,
+          363,
+          384
+        ],
+        "motion": [
+          308,
+          316,
+          336,
+          363,
+          384
+        ],
+        "clip": [
+          308,
+          316
+        ],
+        "weapon": [
+          316
+        ],
+        "set": [
+          316
+        ],
+        "blocked": []
+      },
+      "directGaitChanges": [],
+      "shortGaits": [],
+      "wallFrames": {},
+      "wallCandidates": [],
+      "actionFrames": {
+        "attack": 0,
+        "evade": 0,
+        "hit": 21
+      },
+      "actionRateCandidates": [],
+      "eventFormat": "구형·발소리와 해제 구분 불가",
+      "eventTypes": {
+        "FootstepEvent": 3,
+        "BeginParticleEvent": 2
+      },
+      "offsetEvents": 0,
+      "requests": null,
+      "releases": null,
+      "unclassified": 3,
+      "loopByKind": {
+        "구형·미분류": {
+          "repeats": 0,
+          "missingCandidates": 0,
+          "duplicateCandidates": 0
+        }
+      },
+      "repeats": 0,
+      "missingCandidates": 0,
+      "duplicateCandidates": 0
+    },
+    {
+      "capture": "loc-play29",
+      "frames": 330,
+      "segments": 18,
+      "gameSeconds": 10.78533385485,
+      "paused": [],
+      "scaledFrames": 7,
+      "rootDeltaSamples": 315,
+      "rootTravelM": 0.0,
+      "deathFrames": 0,
+      "gaitFrames": 0,
+      "changes": {
+        "state": 3,
+        "slot": 3,
+        "motion": 3,
+        "clip": 3,
+        "weapon": 0,
+        "set": 0,
+        "blocked": 0
+      },
+      "changeFrames": {
+        "state": [
+          100,
+          179,
+          242
+        ],
+        "slot": [
+          100,
+          179,
+          242
+        ],
+        "motion": [
+          100,
+          179,
+          242
+        ],
+        "clip": [
+          100,
+          179,
+          242
+        ],
+        "weapon": [],
+        "set": [],
+        "blocked": []
+      },
+      "directGaitChanges": [],
+      "shortGaits": [],
+      "wallFrames": {},
+      "wallCandidates": [],
+      "actionFrames": {
+        "attack": 163,
+        "evade": 0,
+        "hit": 0
+      },
+      "actionRateCandidates": [],
+      "eventFormat": "구형·발소리와 해제 구분 불가",
+      "eventTypes": {
+        "BeginParticleEvent": 1,
+        "SpawnSkillEvent": 1,
+        "SpawnProjectileEvent": 1
+      },
+      "offsetEvents": 0,
+      "requests": null,
+      "releases": null,
+      "unclassified": 0,
+      "loopByKind": {},
+      "repeats": 0,
+      "missingCandidates": 0,
+      "duplicateCandidates": 0
+    },
+    {
+      "capture": "loc-play30",
+      "frames": 520,
+      "segments": 27,
+      "gameSeconds": 16.69703258953,
+      "paused": [],
+      "scaledFrames": 24,
+      "rootDeltaSamples": 0,
+      "rootTravelM": null,
+      "deathFrames": 520,
+      "gaitFrames": 0,
+      "changes": {
+        "state": 0,
+        "slot": 0,
+        "motion": 0,
+        "clip": 0,
+        "weapon": 0,
+        "set": 0,
+        "blocked": 0
+      },
+      "changeFrames": {
+        "state": [],
+        "slot": [],
+        "motion": [],
+        "clip": [],
+        "weapon": [],
+        "set": [],
+        "blocked": []
+      },
+      "directGaitChanges": [],
+      "shortGaits": [],
+      "wallFrames": {},
+      "wallCandidates": [],
+      "actionFrames": {
+        "attack": 0,
+        "evade": 0,
+        "hit": 0
+      },
+      "actionRateCandidates": [],
+      "eventFormat": "구형·발소리와 해제 구분 불가",
+      "eventTypes": {},
+      "offsetEvents": 0,
+      "requests": null,
+      "releases": null,
+      "unclassified": 0,
+      "loopByKind": {},
+      "repeats": 0,
+      "missingCandidates": 0,
+      "duplicateCandidates": 0
+    }
+  ]
+}

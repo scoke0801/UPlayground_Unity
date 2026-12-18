@@ -26,6 +26,7 @@ namespace UPlayGround.MovementController
             ? _combatAI.BehaviorData?.combatMovement : _flyingAI?.CombatMovementSettings;
         public Vector3 CombatHome => _combatDetection != null ? _combatDetection.AggroAnchorPosition : transform.position;
         public bool IsReturningHome => _returningHome;
+        internal bool IsStationary => _combatAI && _combatAI.BehaviorData && _combatAI.BehaviorData.stationary;
         public bool IsCombatReturnBlocked { get; private set; }
         public bool IsFlyingCombatant => _flyingAI != null;
         public bool IsDodgeRecovering => Time.time < _dodgeBudget.RecoveryUntil;
@@ -59,6 +60,7 @@ namespace UPlayGround.MovementController
         protected override bool CanEnterState(GameActorState next, bool evaluateTransitionGuard)
         {
             if (!base.CanEnterState(next, evaluateTransitionGuard)) return false;
+            if (IsStationary && RequiresTravel(next.StateId)) return false;
             var settings = CombatMovementSettings;
             if (settings == null) return true;
             if (next is EnemyDodgeState dodge)
@@ -80,6 +82,9 @@ namespace UPlayGround.MovementController
                 or ActorStateId.Flying_Chase or ActorStateId.Flying_Circle or ActorStateId.Flying_AirCircle
                 or ActorStateId.Flying_Patrol or ActorStateId.Flying_TakeOff;
 
+        private static bool RequiresTravel(ActorStateId id) =>
+            IsLocomotionState(id) || id is ActorStateId.ReturnHome or ActorStateId.JumpBack or ActorStateId.Dodge;
+
         private static bool IsLocomotionState(ActorStateId id)
             => id is ActorStateId.Chase or ActorStateId.Circle or ActorStateId.Retreat or ActorStateId.Flank or ActorStateId.Patrol
                 or ActorStateId.Flying_Chase or ActorStateId.Flying_Circle or ActorStateId.Flying_Retreat
@@ -93,6 +98,11 @@ namespace UPlayGround.MovementController
         public override void BeforeCharacterUpdate(float deltaTime)
         {
             base.BeforeCharacterUpdate(deltaTime);
+            if (IsStationary)
+            {
+                _returningHome = false;
+                return;
+            }
             var settings = CombatMovementSettings;
             if (settings == null || Motor == null || CurrentState == null || Actor is MonsterActor { IsDialogueStaged: true }) return;
             bool hasTarget = _combatDetection != null && _combatDetection.HasTarget;
@@ -124,7 +134,7 @@ namespace UPlayGround.MovementController
         public bool CanStartCombatDodge()
         {
             var settings = CombatMovementSettings;
-            return !_returningHome && _dodgeBudget.CanStart(Time.time, settings)
+            return !IsStationary && !_returningHome && _dodgeBudget.CanStart(Time.time, settings)
                 && _combatDetection != null && _combatDetection.HasTarget
                 && _combatDetection.DistanceToTarget <= settings.dodgeThreatDistance
                 && _combatMemory != null && (_combatMemory.IsPlayerAttacking() || _combatMemory.IsTargetCastingOrCharging);

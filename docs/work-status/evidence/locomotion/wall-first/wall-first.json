@@ -1,0 +1,137 @@
+[
+  {
+    "chapter": 1,
+    "start": 0,
+    "count": 45,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "라온  /  정면 충돌과 정지",
+      "seconds": 1.5,
+      "note": "같은 크기의 벽으로 전진합니다. 충돌 직후 제자리에서 발을 구르는지 확인합니다.",
+      "panels": [
+        {
+          "play": 12,
+          "start": 23,
+          "label": "이전"
+        },
+        {
+          "play": 22,
+          "start": 50,
+          "label": "1차 조정"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 1,
+    "start": 45,
+    "count": 90,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "라온  /  정면 충돌과 정지",
+      "seconds": 1.5,
+      "note": "같은 크기의 벽으로 전진합니다. 충돌 직후 제자리에서 발을 구르는지 확인합니다.",
+      "panels": [
+        {
+          "play": 12,
+          "start": 23,
+          "label": "이전"
+        },
+        {
+          "play": 22,
+          "start": 50,
+          "label": "1차 조정"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 2,
+    "start": 135,
+    "count": 51,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "라온  /  벽에 비스듬히 닿을 때",
+      "seconds": 1.7,
+      "note": "같은 크기의 벽과 같은 입력을 사용했습니다. 시작 위치와 촬영 방향은 다릅니다.",
+      "panels": [
+        {
+          "play": 13,
+          "start": 53,
+          "label": "이전    달리기"
+        },
+        {
+          "play": 23,
+          "start": 60,
+          "label": "1차 조정    걷기"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 2,
+    "start": 186,
+    "count": 102,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "라온  /  벽에 비스듬히 닿을 때",
+      "seconds": 1.7,
+      "note": "같은 크기의 벽과 같은 입력을 사용했습니다. 시작 위치와 촬영 방향은 다릅니다.",
+      "panels": [
+        {
+          "play": 13,
+          "start": 53,
+          "label": "이전    달리기"
+        },
+        {
+          "play": 23,
+          "start": 60,
+          "label": "1차 조정    걷기"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 3,
+    "start": 288,
+    "count": 69,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "라온  /  발끝 확대",
+      "seconds": 1.15,
+      "note": "벽을 따라 걷는 속력은 양쪽 모두 1.69m/s입니다. 바닥에 닿아 있는 동안의 발을 비교합니다.",
+      "panels": [
+        {
+          "play": 13,
+          "start": 65,
+          "rect": [
+            215,
+            130,
+            1110,
+            720
+          ],
+          "label": "이전    달리기"
+        },
+        {
+          "play": 23,
+          "start": 70,
+          "rect": [
+            235,
+            130,
+            1090,
+            720
+          ],
+          "label": "1차 조정    걷기"
+        }
+      ],
+      "halves": [
+        true
+      ]
+    }
+  }
+]

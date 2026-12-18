@@ -1,0 +1,19 @@
+guid	slot	shape	prefab	reason
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B	9e6b7c3965e5ae5a0bc0e5aed859cd0f	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Hwarin_2Handed.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B.L45	9e6b7c3965e5ae5a0bc0e5aed859cd0f	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Hwarin_2Handed.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.F.R45	9e6b7c3965e5ae5a0bc0e5aed859cd0f	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Hwarin_2Handed.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B	ba33168043a9d51222b6c99f349b3f99	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Myomyo.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B.L45	ba33168043a9d51222b6c99f349b3f99	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Myomyo.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.F.R45	ba33168043a9d51222b6c99f349b3f99	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Myomyo.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B	fa63d7212ae32a52cd8cba0b15234306	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Reien_Spear.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B.L45	fa63d7212ae32a52cd8cba0b15234306	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Reien_Spear.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.F.R45	fa63d7212ae32a52cd8cba0b15234306	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_Reien_Spear.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B	6ec32d3bae4d95f1f096a332d3203c26	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_YeonHoa_Staff.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B.L45	6ec32d3bae4d95f1f096a332d3203c26	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_YeonHoa_Staff.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.F.R45	6ec32d3bae4d95f1f096a332d3203c26	Assets/03.Prefabs/Actor/Monster/Humanoid/MonsterActor_YeonHoa_Staff.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B	1bfe663f8273cfcf81e86881274a883f	Assets/03.Prefabs/Actor/Monster/MonsterActor_Hwarin.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B.L45	1bfe663f8273cfcf81e86881274a883f	Assets/03.Prefabs/Actor/Monster/MonsterActor_Hwarin.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.F.R45	1bfe663f8273cfcf81e86881274a883f	Assets/03.Prefabs/Actor/Monster/MonsterActor_Hwarin.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B	3d943ee05b3d8dc2740fedf173a31953	Assets/03.Prefabs/Actor/Monster/MonsterActor_Sera.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.B.L45	3d943ee05b3d8dc2740fedf173a31953	Assets/03.Prefabs/Actor/Monster/MonsterActor_Sera.prefab	보폭 미설정
+81fc411a5b369f34cbcdfe05d3725531	Motion.Locomotion.Walk.Slow.F.R45	3d943ee05b3d8dc2740fedf173a31953	Assets/03.Prefabs/Actor/Monster/MonsterActor_Sera.prefab	보폭 미설정

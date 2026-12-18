@@ -61,6 +61,8 @@ namespace UPlayGround.Data.Enemy
         [Range(0f, 1f)] public float retreatChance        = 0.2f;
 
         [Header("이동")]
+        [Tooltip("뿌리처럼 자발적으로 이동하지 않는 개체. 피격, 강제 연출과 공격의 이동 처리는 유지한다.")]
+        public bool stationary;
         public float chaseSpeedMultiplier = 1.2f;
         public float circleDuration       = 2.5f;
         public float guardDuration        = 1.5f;

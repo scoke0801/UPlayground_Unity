@@ -376,6 +376,9 @@ MonoBehaviour:
   - tagName: Motion.Locomotion.Walk.B.R45
     description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Walk_B_R45"
     color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Locomotion.Walk.Carry
+    description: "\uC9D0\uC744 \uB4E4\uACE0 \uAC77\uAE30"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
   - tagName: Motion.Locomotion.Walk.F.L45
     description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Walk_F_L45"
     color: {r: 0.35, g: 0.7, b: 1, a: 1}

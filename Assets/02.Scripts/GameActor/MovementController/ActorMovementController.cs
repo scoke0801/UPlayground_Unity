@@ -549,6 +549,21 @@ namespace UPlayGround.MovementController
         private Vector3 _stepVelocity;
         private bool _wallHit;
         internal bool GroundMotionBlocked { get; private set; }
+        private Vector3 _stoppedNormal;
+        private float _stoppedAt;
+
+        // 벽을 밀다가 스틱이 잠깐 중립을 거친 직후 첫 물리 프레임의 보행 선택에만 쓴다.
+        // 위치·외력·모션 워핑은 예측값을 사용하지 않는다.
+        internal bool TryWallStart(Vector3 input, out Vector3 slide)
+        {
+            slide = default;
+            if (!Motor.GroundingStatus.IsStableOnGround || _stoppedNormal == default ||
+                Time.time < _stoppedAt || (Time.time - _stoppedAt) * StableMovementSharpness > 3f ||
+                StableMovementSharpness <= 0f || Motor.BaseVelocity.sqrMagnitude > .0001f ||
+                Vector3.Dot(input, _stoppedNormal) >= 0f) return false;
+            slide = Vector3.ProjectOnPlane(input, _stoppedNormal);
+            return true;
+        }
 
         private static bool OpposesGroundMotion(Vector3 velocity, Vector3 normal, Vector3 up, float slope)
         {
@@ -652,6 +667,13 @@ namespace UPlayGround.MovementController
         public virtual void AfterCharacterUpdate(float deltaTime)
         {
             GroundMotionBlocked = WasBlockedOnGround();
+            if (GroundMotionBlocked && Motor.BaseVelocity.sqrMagnitude <= .0001f)
+            {
+                _stoppedAt = Time.time;
+                _stoppedNormal = Vector3.ProjectOnPlane(Motor.BaseVelocity - _stepVelocity, Motor.CharacterUp).normalized;
+            }
+            else if (!Motor.GroundingStatus.IsStableOnGround || Motor.BaseVelocity.sqrMagnitude > .0001f)
+                _stoppedNormal = default;
             _currentState?.AfterCharacterUpdate(deltaTime);
             MotionWarp?.CompleteMotorStep(
                 Motor.TransientPosition,

@@ -144,6 +144,7 @@ namespace UPlayGround.Data.Actor.Animation
         public static readonly GameplayTag Run_F_R90 = GameplayTag.CreateCodeDefined("Motion.Locomotion.Run.F.R90");
         public static readonly GameplayTag Sprint = GameplayTag.CreateCodeDefined("Motion.Locomotion.Sprint");
         public static readonly GameplayTag Walk = GameplayTag.CreateCodeDefined("Motion.Locomotion.Walk");
+        public static readonly GameplayTag Walk_Carry = GameplayTag.CreateCodeDefined("Motion.Locomotion.Walk.Carry");
         public static readonly GameplayTag Walk_B = GameplayTag.CreateCodeDefined("Motion.Locomotion.Walk.B");
         public static readonly GameplayTag Walk_B_L45 = GameplayTag.CreateCodeDefined("Motion.Locomotion.Walk.B.L45");
         public static readonly GameplayTag Walk_B_R45 = GameplayTag.CreateCodeDefined("Motion.Locomotion.Walk.B.R45");

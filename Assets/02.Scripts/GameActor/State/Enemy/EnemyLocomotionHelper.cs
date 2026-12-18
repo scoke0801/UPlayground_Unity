@@ -147,7 +147,32 @@ namespace UPlayGround.State
             var current = animator.PlayingSlot;
             float scaled = speed / animator.StrideScale(set);
             bool wasRunning = IsRunning(current);
-            bool running = stopping && wasRunning || set.ShouldRun(scaled, wasRunning);
+            bool wasWalking = !wasRunning && IsGait(current, LocoStyle.Walk);
+            bool running = set.ShouldRun(scaled, wasRunning);
+            bool blocked = animator.GroundMotionBlocked;
+            if (blocked && speed * speed < MIN_SPEED_SQ && animator.HasMoveClip(MotionTags.Idle))
+            {
+                if (current != MotionTags.Idle) animator.PlayMotion(MotionTags.Idle, fade);
+                lastKey = MotionTags.Idle;
+                return true;
+            }
+
+            // 밀림·급반전으로 한두 프레임만 임계치를 넘을 때는 기존 걸음을 이어 간다.
+            // 새로 출발할 때, 벽을 타고 이동할 때, 빠른 추격에서는 현재 의도를 바로 따른다.
+            if (!blocked && (wasWalking || wasRunning))
+            {
+                if (stopping) running = wasRunning;
+                float delay = 0f;
+                if (running != wasRunning)
+                {
+                    var motion = set.GetMotionSet(MotionTags.Run)?.motions;
+                    if (motion?.Count == 1 && motion[0] != null)
+                        delay = Mathf.Min(fade, motion[0].Duration / (4f * set.runStride.Cycles * set.maxStrideRate));
+                    if (running && scaled >= set.runStride.speed)
+                        delay = Mathf.Min(delay, Time.deltaTime);
+                }
+                if (!animator.ConfirmGaitChange(running != wasRunning, delay, Time.time)) running = wasRunning;
+            }
             var style = running ? LocoStyle.Run : LocoStyle.Walk;
             var key = ResolveDirection(animator, velocity, animator.transform, style,
                 current == MotionTags.Sprint ? MotionTags.Run : current);
@@ -159,7 +184,10 @@ namespace UPlayGround.State
                 animator.PlayMotion(key, fade);
             }
             lastKey = key;
-            animator.MatchStride(key, speed, sprint ? set.sprintSpeed : running ? set.runStride.speed : set.walkStride.speed);
+            // 지지 중 짧은 감속이 오더라도 다리만 멈추지 않게 복귀 경계까지만 늦춘다.
+            if (!blocked && running && wasRunning && scaled < set.gaitThresholds.x)
+                speed = set.gaitThresholds.x * animator.StrideScale(set);
+            animator.MatchTravelStride(key, speed, sprint ? set.sprintSpeed : running ? set.runStride.speed : set.walkStride.speed);
             return true;
         }
 
@@ -243,6 +271,14 @@ namespace UPlayGround.State
         {
             Vector3 vel = motor.BaseVelocity;
             vel.y = 0f;
+            if (actor.Animator.GroundMotionBlocked && vel.sqrMagnitude < MIN_SPEED_SQ &&
+                actor.Animator.HasMoveClip(MotionTags.Idle))
+            {
+                if (actor.Animator.PlayingSlot != MotionTags.Idle)
+                    actor.Animator.PlayMotion(MotionTags.Idle, crossfade);
+                lastKey = MotionTags.Idle;
+                return;
+            }
             if (TryUpdateStride(actor.Animator, vel, ref lastKey, crossfade, stopping)) return;
 
             if (vel.sqrMagnitude < MIN_SPEED_SQ) return; // 감속 중 유지
@@ -254,7 +290,7 @@ namespace UPlayGround.State
                 actor.Animator.PlayMotion(key, crossfade);
                 lastKey = key;
             }
-            actor.Animator.MatchStride(key, vel.magnitude, referenceSpeed);
+            actor.Animator.MatchTravelStride(key, vel.magnitude, referenceSpeed);
         }
     }
 }

@@ -125,6 +125,10 @@ namespace UPlayGround.Data.Actor.Animation
                 return new Vector2(number + (cycle - number - current.x) / interval, current.y / interval);
             }
 
+            // 보행 주기 단위로 미리 진입한다. 왼발은 대칭을 가정하지 않고 실측 착지점을 쓴다.
+            public float BeforeContact(bool left, float lead) =>
+                Mathf.Repeat(((left ? Left.x : stance.x) - lead) / Cycles, 1f);
+
             public float StartAtPhase(float phase)
             {
                 float length = cycles >= 2 && extra != null && extra.Length == cycles - 1
@@ -141,6 +145,13 @@ namespace UPlayGround.Data.Actor.Animation
             public Stride stride;
         }
 
+        [System.Serializable]
+        public struct RigStride
+        {
+            public Avatar avatar;
+            public SlotStride measured;
+        }
+
         [Header("지상 이동 보폭과 접지")]
         [Tooltip("정면 이동 클립만 있으면 추격·배회 중 진행 방향으로 몸을 돌린다.")]
         public bool faceTravel;
@@ -154,6 +165,8 @@ namespace UPlayGround.Data.Actor.Animation
         public AnimationClip measuredWalkClip, measuredRunClip;
         [Tooltip("슬롯과 원본 클립이 모두 일치할 때만 사용한다. 무기·방향·질주별로 따로 측정한다.")]
         public SlotStride[] slotStrides;
+        [Tooltip("리타게팅 후 지지 시점이 달라지는 경우에만 사용한다. 같은 아바타와 클립의 표본만 적용한다.")]
+        public RigStride[] rigStrides;
         [Tooltip("같은 휴머노이드 클립을 공유할 때 기준 리그의 허벅지와 종아리 길이 합(m). 0은 크기 고정")]
         [Min(0)] public float referenceLegLength;
         [Tooltip("정면으로 달릴 때 보폭이 더 긴 별도 질주 클립의 기준 속도")]
@@ -183,6 +196,22 @@ namespace UPlayGround.Data.Actor.Animation
             if (slot == MotionTags.Walk) return Matches(slot, measuredWalkClip) ? walkStride : default;
             if (slot == MotionTags.Run) return Matches(slot, measuredRunClip) ? runStride : default;
             return slot == MotionTags.Sprint ? new Stride { speed = sprintSpeed } : default;
+        }
+
+        /// <summary>새 모델이나 교체된 클립에 다른 리그의 접지 구간이 전파되지 않게 한다.</summary>
+        public Stride GetModelStride(GameplayTag slot, Avatar avatar)
+        {
+            if (avatar && rigStrides != null)
+            {
+                foreach (var entry in rigStrides)
+                {
+                    if (entry.measured.slot != slot || entry.avatar != avatar) continue;
+                    var clip = entry.measured.clip;
+                    if (clip && Matches(slot, clip)) return entry.measured.stride;
+                    break;
+                }
+            }
+            return GetStride(slot);
         }
 
         bool Matches(GameplayTag slot, AnimationClip clip)
@@ -230,8 +259,11 @@ namespace UPlayGround.Data.Actor.Animation
             var clip = motions[0];
             float step = runStride.speed * (clip.ClipEndTime - clip.ClipStartTime) /
                          (2f * runStride.Cycles * clip.playbackSpeed);
-            float start = (gaitThresholds.y * gaitThresholds.y - currentSpeed * currentSpeed) / (2f * strideAcceleration);
-            return remaining < start + step ? Mathf.Min(limit, gaitThresholds.x) : limit;
+            // 짧은 접근에서 달리기를 막 시작한 뒤 바로 제동하지 않도록 한 발과 가감속 거리를 모두 남긴다.
+            float peak = Mathf.Min(limit, runStride.speed);
+            float start = Mathf.Max(0f, peak * peak - currentSpeed * currentSpeed) / (2f * strideAcceleration);
+            float brake = peak * peak / (2f * strideBraking);
+            return remaining < start + step + brake ? Mathf.Min(limit, gaitThresholds.x) : limit;
         }
 
         /// <summary>전진 전용은 선회 중 뒤로 밀리지 않게 정면에 가까워지는 만큼만 가속한다.</summary>

@@ -107,7 +107,7 @@ namespace UPlayGround.Animation
             Vector3 a = _hip.position, b = _knee.position, c = _ankle.position;
             float upper = (b - a).magnitude, lower = (c - b).magnitude;
             if (Mathf.Min(upper, lower) <= .0001f) return;
-            offset = LimitBend(b - a, c - b, upper, lower, offset);
+            offset = LimitBend(b - a, c - b, upper, lower, _toe.position - c, offset, out var heel);
             Vector3 target = c + offset;
             Vector3 axis = (target - a).normalized;
             Vector3 bend = Vector3.ProjectOnPlane(b - a, c - a);
@@ -119,7 +119,7 @@ namespace UPlayGround.Animation
                 upper + lower - 0.0001f);
             float along = (upper * upper - lower * lower + reach * reach) / (2f * reach);
             float height = Mathf.Sqrt(Mathf.Max(0f, upper * upper - along * along));
-            Quaternion ankleRotation = _ankle.rotation;
+            Quaternion ankleRotation = heel * _ankle.rotation;
             _hip.rotation = Quaternion.FromToRotation(b - a, axis * along + bend * height) * _hip.rotation;
             _knee.rotation = Quaternion.FromToRotation(_ankle.position - _knee.position,
                 a + axis * reach - _knee.position) * _knee.rotation;
@@ -127,9 +127,11 @@ namespace UPlayGround.Animation
         }
 
         // 접지 때문에 원래 무릎 각도가 한 번에 25도 넘게 바뀌지 않도록 한다.
-        // 높이는 움직이지 않고 수평 보정 선분과 허용 거리 구의 교점까지만 사용한다.
-        static Vector3 LimitBend(Vector3 thigh, Vector3 shin, float upper, float lower, Vector3 offset)
+        // 발끝의 높이는 유지한다. 다리가 닿지 않으면 발끝을 축으로 뒤꿈치를 소폭 들 수 있다.
+        static Vector3 LimitBend(Vector3 thigh, Vector3 shin, float upper, float lower, Vector3 foot,
+            Vector3 offset, out Quaternion heel)
         {
+            heel = Quaternion.identity;
             const float cosLimit = .9063078f;
             const float sinLimit = .4226183f;
             float product = upper * lower;
@@ -141,7 +143,45 @@ namespace UPlayGround.Animation
             Vector3 leg = thigh + shin;
             float target = (leg + offset).sqrMagnitude;
             if (target >= shortest && target <= longest) return offset;
+            Vector3 lift = Vector3.zero;
+            if (target > longest)
+            {
+                // 발의 앞뒤 축과 수직축이 만드는 평면에서만 굴린다. 발을 비틀거나 뒤꿈치를 내리지 않는다.
+                Vector3 flat = new Vector3(foot.x, 0f, foot.z);
+                float length = flat.magnitude;
+                if (length > .001f)
+                {
+                    Vector3 toe = leg + offset + foot;
+                    Vector3 forward = flat / length;
+                    float along = Vector3.Dot(forward, toe);
+                    float productLength = Mathf.Sqrt((along * along + toe.y * toe.y) * foot.sqrMagnitude);
+                    float turn = Mathf.Atan2(-toe.y, along) - Mathf.Atan2(-foot.y, length);
+                    if (productLength > .00001f && turn > 0f && turn < Mathf.PI)
+                    {
+                        float bound = (toe.sqrMagnitude + foot.sqrMagnitude - longest) / (2f * productLength);
+                        float angle = Mathf.Clamp(turn - Mathf.Acos(Mathf.Clamp(bound, -1f, 1f)), 0f, 8f * Mathf.Deg2Rad);
+                        heel = Quaternion.AngleAxis(angle * Mathf.Rad2Deg, Vector3.Cross(Vector3.up, forward));
+                        lift = foot - heel * foot;
+                        target = (leg + offset + lift).sqrMagnitude;
+                        if (target >= shortest && target <= longest) return lift + offset;
+                    }
+                }
+            }
+
+            // 보정 방향 전체를 축소하면 꽉 펴진 무릎에서 좌우 고정까지 풀린다.
+            // 발목 높이 단면의 원에서 목표와 가장 가까운 점을 찾고 원래 오차보다 멀리 보내지 않는다.
+            Vector3 desired = leg + lift + offset;
             float radiusSquared = target < shortest ? shortest : longest;
+            float radius = Mathf.Sqrt(Mathf.Max(0f, radiusSquared - desired.y * desired.y));
+            Vector3 horizontal = new Vector3(desired.x, 0f, desired.z);
+            Vector3 correction = horizontal.normalized * radius - horizontal;
+            Vector3 applied = offset + correction;
+            if (horizontal.sqrMagnitude > 1e-8f && applied.sqrMagnitude <= offset.sqrMagnitude &&
+                correction.sqrMagnitude < offset.sqrMagnitude)
+                return lift + applied;
+
+            // 투영할 방향이 없거나 안쪽 경계에 걸리면 원래 보정 선분을 벗어나지 않는다.
+            heel = Quaternion.identity;
             float a = offset.sqrMagnitude;
             float b = Vector3.Dot(leg, offset);
             float d = Mathf.Sqrt(Mathf.Max(0f, b * b - a * (leg.sqrMagnitude - radiusSquared)));
@@ -205,11 +245,16 @@ namespace UPlayGround.Animation
         private bool _suppressLoopEvents; // 현재 MotionSet의 Loop/Freeze 이벤트를 전부 무시 (다음 재생 시 자동 해제)
         private float _motionTimelineSpeed = 1f;
         private float _strideRate = 1f;
+        private float _gaitChangeSince = -1f;
         private bool _continuousGait;
+        private int _footstepCycle;
         private StrideFoot _leftFoot, _rightFoot;
         internal bool HasStrideFeet => _leftFoot.IsBound && _rightFoot.IsBound;
+        internal bool HasTerrainStride => _terrainIK && _plantLimit > 0f;
+        internal bool GroundMotionBlocked => _actor && _actor.ActorController && _actor.ActorController.GroundMotionBlocked;
         private ActorAnimationMotionSet.Stride _stride;
         private float _legLength, _plantLimit;
+        private Avatar _strideAvatar;
         private bool _previousFootIK;
         private bool _terrainIK;
         private float _effectiveTimelineRate = 1f;
@@ -357,6 +402,7 @@ namespace UPlayGround.Animation
                 _animator.Layers[0].ApplyFootIK = _previousFootIK;
             _plantLimit = 0f;
             _strideRate = 1f;
+            _gaitChangeSince = -1f;
             _stride = default;
             _leftFoot.Release();
             _rightFoot.Release();
@@ -370,7 +416,7 @@ namespace UPlayGround.Animation
             source = ResolveStrideSource(slot);
             size = 1f;
             if (source == null) return default;
-            var stride = source.GetStride(slot);
+            var stride = source.GetModelStride(slot, _strideAvatar);
             if (source.referenceLegLength > 0f)
             {
                 if (_legLength <= 0f) return default;
@@ -405,7 +451,7 @@ namespace UPlayGround.Animation
             return speed >= (PlayingSlot == MotionTags.Sprint ? back : boundary);
         }
 
-        // 단독 전구간 루프에 한해 그래프를 다시 시작하지 않는다. 공격·워프·이벤트는 기존 타임라인을 따른다.
+        // 단독 전구간 보행 루프만 이어 재생한다. 발소리 이외의 이벤트가 있으면 원래 타임라인을 따른다.
         internal static bool CanContinueGait(GameplayTag slot, MotionSet set)
         {
             if (!slot.IsValid() || !(slot == MotionTags.Walk || slot == MotionTags.Run || slot == MotionTags.Sprint ||
@@ -415,11 +461,38 @@ namespace UPlayGround.Animation
                 set.globalEvents?.Count > 0 || set.curves?.Count > 0) return false;
             var motion = set.motions[0];
             var clip = motion?.motionClip;
+            if (motion?.events != null)
+                foreach (var e in motion.events)
+                    if (e is not FootstepEvent || e.startTime != e.endTime || e.timeLink.enabled ||
+                        e.reentryPolicy != MotionEventReentryPolicy.EveryCrossing) return false;
             return clip && clip.isLooping && motion.playbackSpeed > 0f && motion.ClipStartTime == 0f &&
                    Mathf.Approximately(motion.ClipEndTime, clip.length) &&
-                   !(motion.events?.Count > 0 || motion.markers?.Count > 0) &&
+                   !(motion.markers?.Count > 0) &&
                    MotionTimelineResolver.TryGetSection(set, set.sections[0].id, out var range) &&
                    range.startTime == 0f && Mathf.Approximately(range.endTime, motion.Duration);
+        }
+
+        // 상태가 여러 번 바뀌어도 같은 보행을 이어 가면 경계를 넘은 시점은 유지한다.
+        internal bool ConfirmGaitChange(bool change, float delay, float now)
+        {
+            if (!change)
+            {
+                _gaitChangeSince = -1f;
+                return false;
+            }
+            if (_gaitChangeSince < 0f || now < _gaitChangeSince) _gaitChangeSince = now;
+            return now - _gaitChangeSince >= delay;
+        }
+
+        // AI의 이동 유예 중에는 벽 투영으로 반속까지 느려지지 않게 한다. 정지 시점은 각 상태가 결정한다.
+        internal void MatchTravelStride(GameplayTag slot, float speed, float referenceSpeed)
+        {
+            if (GroundMotionBlocked)
+            {
+                float pace = TryGetStridePace(slot, out var native, out _) ? native : referenceSpeed;
+                speed = Mathf.Max(speed, pace);
+            }
+            MatchStride(slot, speed, referenceSpeed);
         }
 
         /// <summary>현재 이동 모션에만 실측 수평 속도를 반영한다. 제자리 클립은 이동 설정을 기준으로 한다.</summary>
@@ -613,6 +686,7 @@ namespace UPlayGround.Animation
             _leftFoot = _rightFoot = default;
             _legLength = 0f;
             var rig = animancer.Animator;
+            _strideAvatar = rig && rig.isHuman ? rig.avatar : null;
             if (rig && rig.isHuman)
             {
                 var hip = rig.GetBoneTransform(HumanBodyBones.LeftUpperLeg);
@@ -808,6 +882,23 @@ namespace UPlayGround.Animation
             rightPoint += _rightFoot.Horizontal(rightPoint, right.x, right.y, _plantLimit);
         }
 
+        // 그래프가 한 바퀴 넘어갔으면 끝에 남은 발소리를 먼저 보내고 다음 바퀴의 첫 구간만 검사한다.
+        private void AdvanceFootstepCycle()
+        {
+            if (!_continuousGait || _currentState == null || !_eventExecutor ||
+                !(_currentMotionSet.motions[0].events?.Count > 0)) return;
+            int cycle = Mathf.FloorToInt(_currentState.NormalizedTime);
+            if (cycle == _footstepCycle) return;
+            if (cycle > _footstepCycle)
+            {
+                _eventExecutor.UpdateTime(_currentMotionSet.TotalDuration);
+                _eventExecutor.FlushDeferredEvents();
+            }
+            _footstepCycle = cycle;
+            _eventExecutor.ExitActiveEvents();
+            _eventExecutor.PlayMotionSet(_currentMotionSet);
+        }
+
         private void LateUpdate()
         {
             if (IsExternalPreviewActive || _simulationPaused)
@@ -820,6 +911,7 @@ namespace UPlayGround.Animation
                 // 실제 평가된 포즈 시간으로 판정한다. 그래프가 이미 이번 프레임 포즈를
                 // 만든 LateUpdate에서 _currentState.Time을 역산하므로, 히트스톱·타임스케일·
                 // 프레임 변동과 무관하게 이벤트가 항상 동일한 모션 시점에 발화한다.
+                AdvanceFootstepCycle();
                 _eventExecutor?.UpdateTime(
                     _completeAfterLateUpdate
                         ? _globalTime
@@ -1022,10 +1114,35 @@ namespace UPlayGround.Animation
 
             int effectiveLayer = ResolveBaseLayerIndex(motionSet, layerIndex);
             float resolvedFade = Mathf.Max(0f, fadeDuration);
+            bool continueGait = CanContinueGait(slot, motionSet);
+            float entry = 0f;
             float previousPhase = -1f;
             if (_continuousGait && _currentState != null && _stride.stance.y > 0f &&
                 _currentMotionLayerIndex == effectiveLayer)
                 previousPhase = Mathf.Repeat(_stride.Contact(_currentState.NormalizedTime * _stride.Cycles, false).x, 1f);
+            if (continueGait)
+            {
+                var next = ResolveStride(slot, out var source, out _);
+                if (next.stance.y > 0f)
+                {
+                    // 대기 자세가 첫 디딤까지 끌려오지 않게 최대 반 걸음 안에 전환을 끝낸다.
+                    float period = motionSet.TotalDuration / next.Cycles;
+                    resolvedFade = Mathf.Min(resolvedFade, period * .25f / Mathf.Max(1f, source.maxStrideRate));
+                    // 벽에서 달리기가 접선 걷기로 바뀔 때는 방향과 보폭이 동시에 바뀐다.
+                    // 내딛을 발은 유지하되 이전 포즈가 남아 있는 동안 새 지지 구간에 들어가지 않는다.
+                    if (previousPhase >= 0f && GroundMotionBlocked)
+                    {
+                        var phase = next.StartAtPhase(previousPhase);
+                        var left = next.Contact(phase * next.Cycles, true);
+                        float nearestLeft = Mathf.Abs(Mathf.DeltaAngle(0f, left.x * 360f));
+                        if (nearestLeft < Mathf.Abs(Mathf.DeltaAngle(0f, previousPhase * 360f)))
+                            entry = next.BeforeContact(true, resolvedFade / period);
+                        else entry = next.BeforeContact(false, resolvedFade / period);
+                    }
+                    else entry = previousPhase >= 0f ? next.StartAtPhase(previousPhase) :
+                        next.BeforeContact(false, resolvedFade / period);
+                }
+            }
             if (_isPlayingMotionSet && _currentMotionSet != null)
             {
                 bool preserveBaseLayer =
@@ -1047,7 +1164,8 @@ namespace UPlayGround.Animation
             _effectiveTimelineRate = 1f;
             _lastPlayedSlot = slot;
             ResetStride();
-            _continuousGait = CanContinueGait(slot, motionSet);
+            _continuousGait = continueGait;
+            _footstepCycle = 0;
             _currentMotionDisplayKey = string.IsNullOrEmpty(displayKey) ? "-" : displayKey;
             _infiniteLoopStageIndex = -1;
             _currentSectionId = null;
@@ -1066,16 +1184,12 @@ namespace UPlayGround.Animation
                 return null;
             }
 
-            // 달리거나 방향을 바꿔도 디디던 발로 이어간다. 독립 측정한 양발이 없는 동작은 원본 시작점을 쓴다.
-            if (_continuousGait && previousPhase >= 0f && _currentState != null)
+            // 달리거나 방향을 바꿔도 디디던 발로 이어간다. 건너뛴 발소리는 재생하지 않는다.
+            if (entry > 0f && _currentState != null)
             {
-                var next = ResolveStride(slot, out _, out _);
-                if (next.stance.y > 0f)
-                {
-                    float phase = next.StartAtPhase(previousPhase);
-                    _currentState.NormalizedTime = phase;
-                    _globalTime = _lastLocalTime = phase * motionSet.TotalDuration;
-                }
+                _currentState.NormalizedTime = entry;
+                _globalTime = _lastLocalTime = entry * motionSet.TotalDuration;
+                if (motionSet.motions[0].events?.Count > 0) _eventExecutor?.SeekTo(_globalTime);
             }
             UpdateCurrentSection(_globalTime, true);
             started = true;

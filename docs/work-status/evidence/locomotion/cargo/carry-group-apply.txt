@@ -1,0 +1,4 @@
+추가 2 재적용 0
+WorldResidents_Female_Aligned 2d1cd0815de734c47953ab7afb6ebaaa LW_CarryWalk 1.934793 (0.04167, 0.51042) (0.62500, 0.35417) dirty=False
+WorldResidents_Male_Aligned 213932d84dc024043aa1f1fd45c912be LW_CarryWalk 0 (0.50000, 0.00000) (0.00000, 0.00000) dirty=False
+MotionSet_Npc_Female 5992e0ba94493a14fbb3ea2be315f1df LW_CarryWalk 1.915884 (0.07292, 0.47917) (0.62500, 0.35417) dirty=False

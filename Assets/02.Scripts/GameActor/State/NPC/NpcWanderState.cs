@@ -108,7 +108,8 @@ namespace UPlayGround.State
         {
             Vector3 vel = motor.BaseVelocity;
             vel.y = 0f;
-            bool isMoving = vel.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ * (_isPlayingWalkAnim ? 0.5f : 1f);
+            bool isMoving = SteppingAround ||
+                vel.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ * (_isPlayingWalkAnim ? 0.5f : 1f);
 
             if (isMoving == _isPlayingWalkAnim)
             {
@@ -156,9 +157,7 @@ namespace UPlayGround.State
             targetVel = motor.GetDirectionTangentToSurface(
                 targetVel, motor.GroundingStatus.GroundNormal) * targetVel.magnitude;
 
-            currentVelocity = Vector3.Lerp(
-                currentVelocity, targetVel,
-                1 - Mathf.Exp(-npcController.StableMovementSharpness * deltaTime));
+            currentVelocity = ApproachOnFoot(currentVelocity, targetVel, dir.magnitude - _brain.WanderArrivalDistance, deltaTime);
         }
 
         // 이동 중 정면 충돌 시 새 지점으로

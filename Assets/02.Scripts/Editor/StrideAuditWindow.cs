@@ -49,6 +49,8 @@ namespace UPlayGround.Animation.Editor
                 }
                 if (GUILayout.Button("보정 계획 생성 (uv · Python · rg)")) Generate();
             }
+            if (GUILayout.Button("야생동물 지상 이동 궤적 내보내기"))
+                _message = StrideMotionSurvey.ExportWildlife();
             if (GUILayout.Button("장비별 보정 계획 열기 (plan.json)")) Read();
             if (GUILayout.Button("적용 후 30·60·120 fps 지지 구간 재생 검사"))
                 _message = StridePlaybackValidation.Run();
@@ -92,6 +94,21 @@ namespace UPlayGround.Animation.Editor
                 EditorGUILayout.LabelField($"상한 {set.maxStrideRate:F2} → {e.rate:F2}배   수평 한도 {set.maxPlantCorrection:F3} → {e.limit:F3}m");
                 foreach (var s in e.slots ?? Array.Empty<StrideCalibration.Slot>())
                     EditorGUILayout.LabelField($"   {s.tag}   {s.speed:F2} m/s   좌 {s.l:F2}+{s.dl:F2}   우 {s.r:F2}+{s.dr:F2}   {s.cycles}주기");
+                if (!(e.rigs?.Length > 0)) continue;
+                EditorGUILayout.LabelField($"   아바타별 양발 {set.rigStrides?.Length ?? 0} → {e.rigs.Length}건");
+                foreach (var s in e.rigs)
+                    EditorGUILayout.LabelField($"   {s.tag}   {s.avatar}   {s.speed:F2} m/s   좌 {s.l:F2}+{s.dl:F2}   우 {s.r:F2}+{s.dr:F2}");
+                if (set.maxStrideRate > 0f && set.referenceLegLength > 0f && e.rate > 0f &&
+                    !(set.rigStrides?.Length > 0) && !EditorUtility.IsDirty(set) &&
+                    GUILayout.Button("이 셋의 빈 접지 구간에 아바타별 측정 추가 (기존 설정 유지)"))
+                {
+                    try
+                    {
+                        _message = StrideCalibration.AddRigContacts(StrideCalibration.DefaultPath, e.guid) > 0
+                            ? "아바타별 접지 추가 완료" : "수동 설정 또는 적용 조건 확인 필요";
+                    }
+                    catch (Exception ex) { _message = ex.Message; }
+                }
             }
             EditorGUILayout.EndScrollView();
             using (new EditorGUILayout.HorizontalScope())

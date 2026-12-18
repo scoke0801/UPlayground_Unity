@@ -1,0 +1,10 @@
+적용 8
+재적용 0
+Assets/10.Datas/World/Wildlife/APD_Boar.asset 3b3a380698bb1984d94d1578eb7d7e8a
+Assets/10.Datas/World/Wildlife/APD_Deer.asset cc8daf2b3e376e44da335e6d95009d0d
+Assets/10.Datas/World/Wildlife/APD_Goat.asset fb79f808c901948489fefe2b51caa9d1
+Assets/10.Datas/World/Wildlife/APD_Wolf.asset 946c379af88958541a5f25b5d0578c07
+Assets/10.Datas/World/Wildlife/APD_Ibex.asset 15006c6f72e685649a0a4c795d4b1b12
+Assets/10.Datas/World/Wildlife/APD_Pig.asset 8d4afab14d33f354288ff2ca44cfa1d5
+Assets/10.Datas/World/Wildlife/APD_Rat.asset 878640243fc23f440a551752bdb7fa0d
+Assets/10.Datas/World/Wildlife/APD_Snail.asset a95281aa4f82f984a8a14c03cbaf4660

@@ -15,19 +15,19 @@ description: "UPlayground 몬스터·동료의 발 미끄러짐, 몸과 걸음 �
 
 ## 전체 조사와 재검사
 
-1. 저장소 루트에서 `uv run --offline --no-project python -B Tools/Locomotion/inventory.py`와 같은 명령으로 `links.py`를 이어 실행한다. `rg`가 필요하다. [조사 폴더](../../../docs/work-status/evidence/locomotion/)의 CSV에서 등록 ID, 실제 프리팹, 교대 모델, 무기표와 폴백을 구분한다. DB 경로, 빌더 입력, 씬과 외부 프리팹, 문자열만 남은 셋을 실제 출현 수로 합산하지 않는다.
-2. 유휴 편집 모드에서 툴 런처의 **게임플레이 / 전투 → 이동 보폭 검사**를 연다. **전체 방향·장비별 발 궤적 내보내기**를 누르고 `output/stride/survey.txt`의 완료 건수를 확인한다. 클립·Avatar·프리팹·상속 관계가 바뀌면 다시 추출한다. `bindings.tsv`의 set은 장비가 가리키는 셋, owner는 실제 클립 공급자, pace는 보폭 소유자다. 맨손 대체와 일반 폴백은 다른 경로다.
-3. 아래 순서로 분석한다. 에셋은 쓰지 않는다. `contacts.tsv`는 발별 후보, `fits.tsv`는 방향과 체형별 진단, `special.csv`는 비휴머노이드의 별도 판정이다. `plan.json`의 적용 후보를 `recommendations.tsv`와 대조한다.
+1. Unity MCP의 대상 Editor·컴파일·테스트·Play 유휴를 확인한다. 툴 런처의 **게임플레이 / 전투 → 이동 보폭 검사**에서 **전체 방향·장비별 발 궤적 내보내기**를 실행한다. Git 추적 여부와 관계없이 AssetDatabase의 원본·파생 프리팹을 포함한다. `output/stride/survey.txt`에서 완료 건수를 확인한다. 셋·모델·본·Avatar·클립·슬롯·폴백이 바뀌면 새로 추출한다.
+2. 비휴머노이드가 있으면 같은 추출본에 **다족·특수 리그 스킨 끝점 검사**를 이어 실행한다. **보정 계획 생성** 또는 아래 명령을 쓴다. 스킨 표를 갱신하지 않았으면 `--surface`를 생략한다. Python, uv, rg를 사용하고 에셋은 변경하지 않는다.
 
 ```powershell
-uv run --offline --no-project python -B Tools/Locomotion/curves.py
-uv run --offline --no-project python -B Tools/Locomotion/special.py
-uv run --offline --no-project python -B Tools/Locomotion/plan.py
+uv run --offline --no-project python -B Tools/Locomotion/analyze.py --surface
+uv run --offline --no-project python -B -m unittest discover -s Tools/Locomotion
 ```
 
-4. **장비별 보정 계획 열기**에서 변경 전후 속도와 착지 구간을 확인하고, 대표 셋을 먼저 적용한다. 기존 수동값과 미저장 셋은 보존한다. 저신뢰·누락·비보행은 일괄 적용에서 뺀다. GUID, 파일 해시, 원본 클립과 구간을 재확인한다. 실패 시 Undo 그룹과 저장에 진입한 파일을 모두 원복하는지 확인한다. 성공 후 같은 계획의 재적용은 0건이어야 한다.
-5. **적용 후 30·60·120 fps 지지 구간 재생 검사**의 결과는 `playback.tsv`다. 마지막 행의 완료 표시와 양발의 steps를 확인한다. 후속 비교 표본이 0개인 짧은 지지는 0mm 성공으로 세지 않는다. IK 목표와 실제 발끝, 평지 프리뷰와 교전 기록을 나눠 보고한다. 수평 이동이 줄어도 무릎이 갑자기 펴지거나 지면을 파고드는 구간은 다시 본다.
-6. 변경 후 목록을 갱신하고 `uv run --offline --no-project python -B Tools/Locomotion/report.py --out docs/work-status/evidence/locomotion`로 진행표를 만든다. `--override`에는 직접 확인한 예외와 증거 경로를 기록한 CSV를 전달한다. [기록법](references/measure.md)에 따라 실제 교전과 입력을 별도로 검증한다.
+3. `output/stride/catalog`에서 등록 ID와 프리팹, 교대 캐릭터, 무기표, 폴백, 빌더 입력, 코드 문자열과 미연결 항목을 구분한다. `bindings.tsv`의 set은 장비가 선택한 셋, owner는 실제 클립 공급자, pace는 보폭 소유자다. 맨손 대체와 일반 폴백은 경로가 다르다. 상위 셋의 `runOverride`·`sprintOverride`도 확인한다. 실험 프리팹만 보폭을 소유하는 경우에는 자동 적용을 보류한다.
+4. `contacts.tsv`의 발별 후보, `fits.tsv`의 체형·방향별 진단, `special.csv`와 `markers-study/rigs.tsv`의 독립 다리 판정을 대조한다. `recommendations.tsv`에서 권장치의 근거를 읽고 **장비별 보정 계획 열기**로 `plan.json`을 선택한다. 대표 셋을 먼저 적용한다. GUID·해시·측정 당시 클립·구간이 바뀌었거나 미저장·수동 설정이 있는 셋은 건드리지 않는다. 실패 시 Undo와 파일 원복, 성공 시 동일 계획 재적용 0건을 확인한다.
+5. 공용 셋에서 평균 보폭은 맞아도 리타게팅 후 착지가 어긋나면 **아바타별 측정 추가**를 개별 사용한다. `rigStrides`는 Avatar와 클립이 모두 일치할 때만 쓴다. 지지 구간이 검증되지 않은 슬롯에 다른 체형의 디딤을 복사하지 않는다. 기존 아바타별 수동 설정이 있으면 별도 검토한다.
+6. **적용 후 30·60·120 fps 지지 구간 재생 검사**로 `playback.tsv`와 `playback.skipped.tsv`를 얻는다. [기록법](references/measure.md)대로 마감 행, 원속과 상한, 양발의 후속 표본, 무릎·발목, IK 목표와 실제 발끝을 구분한다. 보고서 재생성에는 같은 추출본의 `--catalog output/stride/catalog --survey output/stride`를 사용한다. 예외는 [판정표](../../../docs/work-status/evidence/locomotion/exemptions.csv)의 형식을 따르고 근거를 직접 확인한다.
+7. 별도 NavMesh 야생동물은 **야생동물 지상 이동 궤적 내보내기**와 `Tools/Locomotion/wildlife.py`, `wildlife_stride.py`로 조사한다. 액터 등록 수와 독립 집계한다. 비행·부유·복부 이동에 이족 보행을 강제하지 않는다. 연출된 턴·돌진·넉백과 정지형의 자발적 이동을 구분한다.
 
 ## 보폭과 지지 구간을 측정한다
 
@@ -37,15 +37,21 @@ uv run --offline --no-project python -B Tools/Locomotion/plan.py
 - 전진 걷기와 달리기가 같은 클립이면 실제 달리기를 따로 검토한다. 기존 참조를 보존할 때 `runOverride`와 `sprintOverride`를 사용할 수 있다. 착지·손 위치·장비 충돌을 프리뷰와 실전 양쪽에서 확인한다. 긴 보폭을 적용해도 공격·회피·루트 이동 재생 배율은 별도다.
 
 1. 격리된 Unity 프리뷰에서 실제 프리팹의 걷기·달리기를 원속도로 두 주기 이상 샘플링한다. 발끝·발목의 높이와 전후 위치를 양발 모두 기록한다. 제자리 클립은 `averageSpeed`가 0일 수 있다. 지지 중 발이 몸에 대해 뒤로 움직인 거리를 지지 시간으로 나눠 기준 속도(m/s)를 구한다. 진행 축으로 투영하고, 회전·공중·착지 직전 표본은 제외한다. 클립 구간, 재생 배율과 스케일을 중복 반영하지 않는다.
-2. [ActorAnimationMotionSet](../../../Assets/02.Scripts/Data/Actor/Animation/ActorAnimationMotionSet.cs)의 `walkStride`·`runStride`에는 속도와 오른발 착지 위상·지지 길이를 한 주기 비율로 넣는다. 왼발이 반 주기 뒤인지 확인한다. 비대칭 리그나 다족 보행에는 이 가정을 적용하지 않는다.
+2. [ActorAnimationMotionSet](../../../Assets/02.Scripts/Data/Actor/Animation/ActorAnimationMotionSet.cs)의 `walkStride`·`runStride`에는 속도와 오른발 착지 위상·지지 길이를 한 주기 비율로 넣는다. 왼발은 실측한 `leftStance`에 보존한다. 기존 대칭 리그는 반 주기 관계를 검증한 뒤에만 생략한다. 비대칭 리그나 다족 보행에는 이 가정을 적용하지 않는다.
 3. [ActorAnimator](../../../Assets/02.Scripts/GameActor/Animation/ActorAnimator.cs)의 `MatchStride`와 `StrideFoot`를 확인한다. 발끝에서 부모 방향으로 발목·무릎·허벅지가 이어지는지 보고 `leftToePath`·`rightToePath`를 지정한다. 수평 접지 보정은 지지 중에만 쓰고 발을 들 때 해제한다. `maxPlantCorrection`은 무릎이 펴지거나 뒤집히지 않는 범위에서 정한다. 경사면 높이와 발바닥 회전은 별도로 검사한다.
 4. 정면 클립만 있으면 `faceTravel`을 검토한다. 회전이 공격 전조와 타깃 방향을 깨지 않는지 확인한다. 방향 클립이 있는 액터는 실제 이동 방향과 보유 키를 대조한다.
+
+## 벽과 경사면을 따로 확인한다
+
+- 벽 충돌로 진행 속도가 낮아질 때 입력까지 약해진 것으로 판단하면 전속력 달리기가 슬로 모션처럼 보인다. KCC의 실제 측면 충돌과 조작 의도를 함께 본다. 정면 차단은 정지, 사선 이동은 남은 접선과 속도에 맞는 걷기·달리기를 선택한다. 접촉 해제 후 약입력·정상 제동과 공격 전환을 다시 본다. 벽의 효과를 전역 최저 배율로 처리하지 않는다.
+- 지형 IK가 있는 Humanoid는 Animator IK에 수평 목표를 합치고, 직접 관절 보정은 중복하지 않는다. KCC 물리 위치와 표시 위치가 다르면 보간 좌표를 왕복해 같은 프레임을 사용한다. 무릎 내각과 발목 회전, 발끝 높이, 뼈 길이 변화를 함께 기록한다. 발을 들 때 해제되는지, 계단 모서리에 발뒤꿈치가 잠기는지 영상으로 확인한다.
+- 특수 리그는 BakeMesh 정점의 좌표계를 본의 바인드 좌표와 대조한다. 서로 다른 발로 보인 두 경로가 같은 정점인지 확인하고, 가중치 없는 말단의 상위 본 정점은 검토용으로 남긴다. 정점별 높이와 진행축 기울기, 주기 경계와 한 발씩 제외한 추정값을 비교한다. 속도 전용 시험 후보로 발 고정 허용 여부를 판정하지 않는다.
 
 ## 이동 속도와 걸음 주기를 함께 조정한다
 
 - [몬스터 이동](../../../Assets/02.Scripts/GameActor/State/Enemy/EnemyLocomotionHelper.cs)은 추격·배회·측면·후퇴·순찰의 진입 프레임과 지속 갱신을 모두 확인한다. [동료](../../../Assets/02.Scripts/GameActor/Object/Player/CompanionActor.cs)는 실제 변위와 동행·공격 접근 설정을 확인한다. 몬스터 전용 속도 제한이 동료에게도 적용된다고 가정하지 않는다.
 - 데이터는 해당 액터의 SO에서 조정한다. 실측 수평 속도 ÷ 기준 속도가 자연스러운 상한을 넘으면 실제 목표 속도와 보폭을 함께 조정한다. 배율만 제한하면 발이 다시 밀린다. 이동 거리를 유지해야 하면 더 긴 보폭의 클립이나 별도 이동 동작을 검토한다.
-- `UsesStrideLimits` 활성 조건과 상태별 호출을 확인한다. `0 < 걷기 복귀 속도 < 달리기 시작 속도 ≤ 걷기 기준 속도 × maxStrideRate`를 확인한다. 달리기 목표도 달리기 기준 속도 × 상한 안에 둔다. 현재 구현에서 복귀 속도는 배회·순찰 상한이기도 하다. 가속·제동을 양수로 정하고 남은 거리와 정지 거리를 대조한다.
+- `UsesStrideLimits` 활성 조건과 상태별 호출을 확인한다. `0 < 걷기 복귀 속도 < 달리기 시작 속도 ≤ 걷기 기준 속도 × maxStrideRate`를 확인한다. 질주가 있으면 달리기 상한 이전에 질주로 이행하고, 측후방에는 전진 질주 보폭을 적용하지 않는다. 원거리 추격 속도를 유지할 때는 손 사이의 거리·상대 회전과 무기 위치가 원래 자세와 맞는 긴 클립부터 시험한다. 현재 구현에서 복귀 속도는 배회·순찰 상한이기도 하다. 가속·제동을 양수로 정하고 남은 거리와 정지 거리를 대조한다.
 - 이전 모션과 실제 속도로 걸음 종류를 유지하거나 전환한다. 감속 중 상태 전환이 걷기를 강제하는지, 같은 키를 매 프레임 재시작하는지, 공격·회피로 배율이나 발 고정이 넘어가는지 확인한다. [임프 적용 사례](../../../docs/work-status/companion-combat.md#임프-발-접지)의 수치는 해당 리그에만 검증됐다.
 
 ## 검증과 전달

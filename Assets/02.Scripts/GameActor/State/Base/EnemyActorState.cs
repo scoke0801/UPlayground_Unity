@@ -43,6 +43,9 @@ namespace UPlayGround.State
             {
                 var velocity = motor.BaseVelocity;
                 velocity.y = 0f;
+                // 벽을 따라 미끄러질 때는 벽 안쪽의 목표보다 실제로 남은 접선 방향을 향한다.
+                if (gameActor.Animator.GroundMotionBlocked && velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ)
+                    return velocity.normalized;
                 // 반전할 때는 기존 속도를 먼저 죽이고 새로운 방향으로 디딘다.
                 if (Vector3.Dot(velocity, _strideTarget) < 0f && velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ)
                     return velocity.normalized;

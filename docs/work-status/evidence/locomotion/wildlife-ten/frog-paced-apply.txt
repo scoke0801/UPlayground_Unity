@@ -1,0 +1,3 @@
+적용 1
+재적용 0
+Assets/10.Datas/World/Wildlife/APD_Frog.asset 4d1b78769399f3e4287bd113972441f0

@@ -31,12 +31,14 @@ namespace UPlayGround.Animation.Editor
             public bool enabled, faceTravel;
             public float rate, leg, limit, walkBack, runStart, runBack, sprintStart, acceleration, brake;
             public Slot[] slots;
+            public Slot[] rigs;
         }
 
         [Serializable]
         public sealed class Slot
         {
             public string tag, motion, clip;
+            public string avatar, prefab, actor;
             public string fileId;
             public float speed, period, l, dl, r, dr;
             public int cycles;
@@ -67,7 +69,7 @@ namespace UPlayGround.Animation.Editor
             return plan.entries;
         }
 
-        static string Hash(string path)
+        internal static string Hash(string path)
         {
             using var sha = SHA256.Create();
             using var file = File.OpenRead(path);
@@ -82,7 +84,8 @@ namespace UPlayGround.Animation.Editor
             set.walkStride.cycles != 0 || set.runStride.cycles != 0 || set.gaitThresholds != Vector2.zero ||
             set.walkStride.extra?.Length > 0 || set.runStride.extra?.Length > 0 ||
             set.strideAcceleration != 0 || set.strideBraking != 0 || set.maxPlantCorrection != 0 ||
-            set.referenceLegLength != 0 || set.slotStrides?.Length > 0 || set.measuredWalkClip || set.measuredRunClip ||
+            set.referenceLegLength != 0 || set.slotStrides?.Length > 0 || set.rigStrides?.Length > 0 ||
+            set.measuredWalkClip || set.measuredRunClip ||
             !string.IsNullOrEmpty(set.leftToePath) || !string.IsNullOrEmpty(set.rightToePath);
 
         static Set Resolve(Entry entry)
@@ -139,20 +142,8 @@ namespace UPlayGround.Animation.Editor
                     l = w.l; r = w.r; dl = w.dl; dr = w.dr;
                 }
             }
-            var owner = set;
-            GameplayTag slot = default;
-            if (data.tag == MotionTags.Run.TagName && set.runOverride) slot = MotionTags.Run;
-            if (data.tag == MotionTags.Sprint.TagName && set.sprintOverride) slot = MotionTags.Sprint;
-            for (int i = 0; owner && i <= 8 && slot == default; i++, owner = owner.fallbackMotionSet)
-            {
-                if (owner.motionSlots == null) continue;
-                foreach (var key in owner.motionSlots.Keys)
-                {
-                    if (key.TagName != data.tag) continue;
-                    slot = key;
-                    break;
-                }
-            }
+            // 조사와 적용에서 같은 폴백 경로를 쓴다. 상위 셋의 전용 달리기·질주도 실제 슬롯이다.
+            GameplayTag slot = StrideMotionSurvey.MovementKeys(set, null).FirstOrDefault(key => key.TagName == data.tag);
             if (slot == default || !(slot == MotionTags.Walk || slot == MotionTags.Run || slot == MotionTags.Sprint ||
                 slot.IsChildOf(MotionTags.Walk) || slot.IsChildOf(MotionTags.Run)))
                 throw new InvalidDataException($"지상 이동 슬롯 아님 {set.name} / {data.tag}");
@@ -181,6 +172,32 @@ namespace UPlayGround.Animation.Editor
             };
         }
 
+        // 분석한 프리팹에서 아바타를 다시 가져온다. 모델을 바꿨거나 원본이 다른 경우에는 그룹 전체를 취소한다.
+        static Set.RigStride[] ResolveRigs(Set set, Entry e, Set.SlotStride[] measured)
+        {
+            if (e.rigs == null || e.rigs.Length == 0) return Array.Empty<Set.RigStride>();
+            if (!Positive(e.leg) || !Positive(e.limit)) throw new InvalidDataException("체형 기준 또는 접지 한도 누락");
+            var result = new List<Set.RigStride>();
+            foreach (var s in e.rigs)
+            {
+                var value = ResolveSlot(set, s);
+                if (value.stride.stance.y <= 0 || string.IsNullOrEmpty(s.avatar) || string.IsNullOrEmpty(s.prefab) ||
+                    !measured.Any(m => m.slot == value.slot && m.clip == value.clip && m.stride.stance.y == 0))
+                    throw new InvalidDataException($"공통 속도 또는 아바타별 지지 누락 {set.name} / {s.tag}");
+                var root = AssetDatabase.LoadAssetAtPath<GameObject>(s.prefab);
+                var anchor = root ? root.transform : null;
+                if (anchor && !string.IsNullOrEmpty(s.actor)) anchor = anchor.Find(s.actor);
+                var rig = anchor ? anchor.GetComponentInChildren<Animator>(true) : null;
+                var avatar = rig ? rig.avatar : null;
+                if (!avatar || !avatar.isHuman || !avatar.isValid ||
+                    AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(avatar)) != s.avatar ||
+                    result.Any(a => a.avatar == avatar && a.measured.slot == value.slot))
+                    throw new InvalidDataException($"프리팹 아바타 변경 또는 중복 {s.prefab} / {s.tag}");
+                result.Add(new Set.RigStride { avatar = avatar, measured = value });
+            }
+            return result.ToArray();
+        }
+
         static void Write(Set set, Entry e)
         {
             if (!Positive(e.rate) || e.rate > 2f || !(e.leg >= 0f) || e.leg > 10f ||
@@ -198,6 +215,7 @@ namespace UPlayGround.Animation.Editor
             set.runStride = run.stride;
             set.measuredWalkClip = walk.clip;
             set.measuredRunClip = run.clip;
+            set.rigStrides = ResolveRigs(set, e, measured);
             set.sprintSpeed = sprint.stride.speed;
             set.slotStrides = measured.Where(s => s.slot != MotionTags.Walk && s.slot != MotionTags.Run).ToArray();
             set.maxStrideRate = e.rate;
@@ -238,15 +256,113 @@ namespace UPlayGround.Animation.Editor
             return WriteGroup(changes.Keys.ToArray(), s => Write(s, changes[s]));
         }
 
+        // 개별 선택으로만 실행한다. 이미 지정한 발 위치·보폭·상한·가감속과 수동 설정은 보존한다.
+        public static int AddRigContacts(string path, string guid)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
+                throw new InvalidOperationException("유휴 편집 모드 전용");
+            var e = Read(path).Single(r => r.guid == guid);
+            var set = Resolve(e);
+            if (set.rigStrides?.Length > 0 || !(e.rigs?.Length > 0) || !Positive(set.referenceLegLength) ||
+                !Positive(set.maxStrideRate) || !Positive(e.rate) || !Positive(e.leg)) return 0;
+            if (Hash(e.path) != e.sha256) throw new InvalidDataException($"검사 후 데이터 변경 {e.path}");
+            var slots = e.slots.Select(s => ResolveSlot(set, s)).ToArray();
+            var rigs = ResolveRigs(set, e, slots);
+            float ratio = set.referenceLegLength / e.leg;
+            bool addRun = false;
+            foreach (var record in rigs)
+            {
+                var key = record.measured.slot;
+                var current = set.GetStride(key);
+                if (current.stance != Vector2.zero || current.leftStance != Vector2.zero ||
+                    current.extra?.Length > 0) return 0;
+                if (current.speed > 0f) continue;
+                // 기존 전환 설정을 활성화하지 않는 빈 정면 달리기만 추가할 수 있다.
+                if (key != MotionTags.Run || set.runStride.speed != 0 || set.measuredRunClip ||
+                    set.runStride.cycles != 0 || set.gaitThresholds != Vector2.zero ||
+                    set.slotStrides?.Any(v => v.slot == MotionTags.Run) == true) return 0;
+                addRun = true;
+            }
+            return WriteGroup(new[] { set }, target =>
+            {
+                if (addRun)
+                {
+                    var run = slots.Single(s => s.slot == MotionTags.Run);
+                    run.stride.speed *= ratio;
+                    target.runStride = run.stride;
+                    target.measuredRunClip = run.clip;
+                }
+                for (int i = 0; i < rigs.Length; i++) rigs[i].measured.stride.speed *= ratio;
+                if (target.maxPlantCorrection == 0f)
+                {
+                    if (!(e.limit <= e.leg * .25f)) throw new InvalidDataException("접지 보정 한도 초과");
+                    target.maxPlantCorrection = e.limit * ratio;
+                }
+                target.rigStrides = rigs;
+            });
+        }
+
+        /// <summary>일과에 실제로 연결된 운반 걷기의 표본을 비어 있는 전용 슬롯에만 추가한다.</summary>
+        public static int AddCarryWalk(string path, string[] guids)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
+                throw new InvalidOperationException("유휴 편집 모드 전용");
+            var entries = Read(path).ToDictionary(e => e.guid);
+            var changes = new Dictionary<Set, Entry>();
+            var key = MotionTags.Walk_Carry;
+            if (!key.IsValid()) throw new InvalidDataException("운반 걷기 태그 등록을 먼저 확인하세요.");
+            foreach (string guid in guids.Distinct())
+            {
+                var e = entries[guid];
+                if (!e.enabled) continue;
+                var set = Resolve(e);
+                // 덮어쓰기와 폴백 가리기를 모두 막는다. 재실행은 원본 해시 검사 전에 걸러진다.
+                if (set.motionSlots == null || set.motionSlots.ContainsKey(key) ||
+                    set.slotStrides?.Any(s => s.slot == key) == true ||
+                    set.rigStrides?.Any(s => s.measured.slot == key) == true) continue;
+                if (Hash(e.path) != e.sha256 || !Positive(e.leg) || !Positive(set.referenceLegLength) ||
+                    !Positive(set.maxStrideRate) || !Positive(set.maxPlantCorrection) ||
+                    e.slots?.Length != 1 || e.slots[0]?.tag != key.TagName || !(e.slots[0].dl > 0))
+                    throw new InvalidDataException($"운반 걷기 측정값 또는 대상 불일치 {set.name}");
+                var inherited = set.GetMotionSetAsset(key);
+                if (inherited && AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(inherited)) != e.slots[0].motion)
+                    continue;
+                changes.Add(set, e);
+            }
+            // 상위 셋이 이번에 같은 운반 모션을 얻는 경우에도 하위 셋에는 체형별 보폭만 저장한다.
+            int Depth(Set target)
+            {
+                int n = 0;
+                for (var basis = target.fallbackMotionSet; basis; basis = basis.fallbackMotionSet)
+                    if (++n > 8) throw new InvalidDataException($"폴백 순환 또는 탐색 범위 초과 {target.name}");
+                return n;
+            }
+            return WriteGroup(changes.Keys.OrderBy(Depth).ToArray(), set =>
+            {
+                var e = changes[set];
+                var data = e.slots[0];
+                var motion = AssetDatabase.LoadAssetAtPath<MotionSetAsset>(AssetDatabase.GUIDToAssetPath(data.motion));
+                if (!motion) throw new InvalidDataException($"운반 걷기 모션 누락 {set.name}");
+                var inherited = set.GetMotionSetAsset(key);
+                if (inherited && inherited != motion) throw new InvalidDataException($"상위 운반 모션 변경 {set.name}");
+                if (!inherited) set.motionSlots.Add(key, motion);
+                var value = ResolveSlot(set, data);
+                value.stride.speed *= set.referenceLegLength / e.leg;
+                set.slotStrides = (set.slotStrides ?? Array.Empty<Set.SlotStride>()).Append(value).ToArray();
+            });
+        }
+
         // Undo는 메모리 객체를 복원한다. 구버전 SO는 Unity가 빈 필드를 추가로 직렬화할 수 있어 파일도 복원한다.
-        internal static int WriteGroup(Set[] targets, Action<Set> write)
+        internal static int WriteGroup(Set[] targets, Action<Set> write) => WriteAssets(targets, write);
+
+        internal static int WriteAssets<T>(T[] targets, Action<T> write) where T : UnityEngine.Object
         {
             if (targets.Length == 0) return 0;
             var original = targets.ToDictionary(AssetDatabase.GetAssetPath, s => File.ReadAllBytes(AssetDatabase.GetAssetPath(s)));
             var saving = new HashSet<string>();
             Undo.IncrementCurrentGroup();
             int group = Undo.GetCurrentGroup();
-            Undo.SetCurrentGroupName("장비·방향별 보폭 적용");
+            Undo.SetCurrentGroupName("지상 이동 실측값 적용");
             try
             {
                 foreach (var set in targets)

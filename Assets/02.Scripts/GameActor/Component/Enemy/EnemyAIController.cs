@@ -86,7 +86,8 @@ namespace UPlayGround.Components
         public float ContinueAttackChance => _currentPhase?.continueAttackChance ?? data?.continueAttackChance ?? 0.3f;
         public float GuardChance          => _currentPhase?.guardChance          ?? data?.guardChance          ?? 0.25f;
         public float RetreatChance        => _currentPhase?.retreatChance        ?? data?.retreatChance        ?? 0.2f;
-        public override float ChaseSpeedMultiplier => _currentPhase?.chaseSpeedMultiplier ?? data?.chaseSpeedMultiplier ?? 1.2f;
+        public override float ChaseSpeedMultiplier => data && data.stationary ? 0f :
+            _currentPhase?.chaseSpeedMultiplier ?? data?.chaseSpeedMultiplier ?? 1.2f;
 
         public override float OptimalCombatDistance  => _effectiveOptimalCombatDistance;
         public override float MinCombatDistance      => data?.minCombatDistance      ?? 1.5f;
@@ -247,6 +248,7 @@ namespace UPlayGround.Components
                 return;
 
             _groupController?.AlertGroup(_detection.CurrentTarget, _monster);
+            if (data && data.stationary) return;
             if (_movementController.CurrentState?.BlocksBehaviorTree == true)
                 return;
 

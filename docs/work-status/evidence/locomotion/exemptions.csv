@@ -1,95 +1,103 @@
-﻿대상,키,판정,근거,증거
-셋,07dea2f559d045a4ba7793b6b74e017b,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lian_PlayerMotions.asset
-셋,0a9640e37a7b60847bc9d964da756058,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_MainPlant.asset
-셋,0b37bb2e39d632046bf8d2c7c8eb6a56,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/MyoRyeong_PlayerMotions.asset
-셋,0b3a4f2a94328f948b90d1b469b7830b,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V20.asset
-셋,0e26cf39b1db5c84fb8ccc05085e0211,해당 이동 방식에 적용 불필요,몸통 도약 Mimic_Hop을 공유. 발 고정 제외. 착지와 변형 검토는 별도,Assets/10.Datas/Actor/Enemy/Mimic/Mimic_Motions.asset
-셋,0f326cf95b410f341b52be702ee2821f,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Hwarin/Hwarin_AnimationSet.asset
-셋,0fc9204824da8c74a9d99610912f20bf,해당 이동 방식에 적용 불필요,하체는 꽃잎 본 구조. 이동은 Anim_Dryad_Move로 재생하며 양발 지지 사슬 없음,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Dryad/Dryad_MotionSet.asset
-셋,1038842554aef9e4cb1586f61a1634df,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_AnimationSet.asset
-셋,1bdf6ee00b9a059499be6e336cf701eb,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Footsteps/Raon_Footstep_PlayerAnimationSet.asset
-셋,1dae128346cb9684d8f3941fd0136412,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Sera_PlayerMotions.asset
-셋,20f54336bdf414a4e91ca538b5b320d9,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V22.asset
-셋,2167596ffc950954499be2ce8d6568bd,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V19.asset
-셋,281588da6c12d484c9dc365d7eef8678,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V16.asset
-셋,374719c9b335292488497ca7756101b8,해당 이동 방식에 적용 불필요,몸통 도약 Move_Hop을 공유. 발 고정 제외. 착지와 변형 검토는 별도,Assets/10.Datas/Actor/Enemy/Slime/Slime_Motions.asset
-셋,38afa600e0c89bc47b7fcf540d85ade1,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Lich/Lich_MotionAsset.asset
-셋,3c2b234b50e1b2d40b28db6a15bfa02a,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V12.asset
-셋,3cef14c00d10de742ae25c9a0658fcb0,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V26.asset
-셋,41e05f04fe4e3b6469d502a16fb8ae0a,해당 이동 방식에 적용 불필요,폴백 이동 클립 공급. 보폭은 클립을 요청한 일반 셋에서 설정,docs/work-status/evidence/locomotion/links-slots.csv
-셋,4239da0dc57554f49b96d53fd9265668,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Lian/Lian_AnimationSet.asset
-셋,43c785a9da14d1f41ad6cf70bec2116a,해당 이동 방식에 적용 불필요,WhipWeapon 하위 애니메이터의 대기·장비 모션. 본체의 이동 셋은 별도,docs/work-status/evidence/locomotion/links-bindings.csv
-셋,48a5330e1dfe8bf48b05e9690b687e0d,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/SeolA_PlayerMotions.asset
-셋,4d4236ad90e56124cadd1901e75b60fa,해당 이동 방식에 적용 불필요,사망·피격 슬롯만 있고 이동 키와 폴백이 없는 반응 전용 셋,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Training_Dummy/TraningDummy_MotionAsset.asset
-셋,583c98cf78086c24a86a2fd90511384c,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V10.asset
-셋,694afdb3af768ba4b8ef68f986eeb370,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V11.asset
-셋,6a9ee6b4437b0c94997d500113fbabd6,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_PlantRoot.asset
-셋,6db448e1ccbd487418a9fe304647dbb0,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V25.asset
-셋,78423f33aecb2da489a21dc4141e3bb4,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V15.asset
-셋,7e06af5334003214399e04ac36bd4e0f,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V30.asset
-셋,82063517a78443645bad9273affc3f3a,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V23.asset
-셋,8498710e95b41f44e806502c82f80fd4,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V06.asset
-셋,876c5e2dd6d63154a85487b3b90ac151,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V03.asset
-셋,88db4c919c963734a8396489d97af889,기술적 제약으로 보류,Wolf_Definition의 스폰 프리팹 GUID 미해결. 빌더 경로에 원본이 없어 지상 주행 시험 보류,Assets/10.Datas/World/Wildlife/Combat/Wolf_Definition.asset
-셋,8a0aff76e778fda43bc6fef1cfdc3c5f,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V01.asset
-셋,8ab5443134d524748acb643c879abab3,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Arin_PlayerMotions.asset
-셋,9018acd77110a4d41abdaef8ebe93998,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V18.asset
-셋,9025333fee54aa04fa854c4951edf247,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_PlayerMotions.asset
-셋,91f065285a9603b4ca92f75e5132cc32,해당 이동 방식에 적용 불필요,폴백 이동 클립 공급. 보폭은 클립을 요청한 일반 셋에서 설정,docs/work-status/evidence/locomotion/links-slots.csv
-셋,950464e8e50d7224297fcfcc69b757c4,해당 이동 방식에 적용 불필요,연속 근육발의 앞·중간·뒤 변형으로 이동. 좌우 발 고정 제외,Assets/10.Datas/Actor/Enemy/GiantSnail/GiantSnail_Motions.asset
-셋,95ee5f55e1c3c8c4094918f334073d54,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V02.asset
-셋,97cffb5dec1ec1e4f9b7182ff5a368e5,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/YeonHoa_PlayerMotions.asset
-셋,97fcd5c86580cde48952e2c616f69b2f,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V04.asset
-셋,a36fd341cc0bd9040a681d15f4e02d1b,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yura_PlayerMotions.asset
-셋,a7a3c00fb9cf94b43a6e15d77bf7288d,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Hwarin_PlayerMotions.asset
-셋,a90315c79b371a04c9eb80a5175768fc,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V09.asset
-셋,b4d85d158f6ad6f4f9790b9d4af22381,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V28.asset
-셋,b56f748f6eea21843b87535365cba4bd,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V24.asset
-셋,bad380e6ab127fc479fec73c0b647e9a,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V29.asset
-셋,bdf6b97e3580a8e45a52678dffdb3a48,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_PlayerMotions.asset
-셋,c460ab58b1b37ec489bced0b3e8d394d,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bokusei_PlayerAnimationSet.asset
-셋,d5a43e94e18da9545a58939bf33f6589,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V05.asset
-셋,d7f49cae586e4484ba0aca6ba04d8bc0,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V27.asset
-셋,db222a0f1c689374f8852e51475ce7f6,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V21.asset
-셋,df394461438f1834db4bd77db7c6305f,해당 이동 방식에 적용 불필요,Burrow_Travel 잠행 전용 이동. 발 고정 제외. 지표 관통과 노출 시점 별도,Assets/10.Datas/Actor/Enemy/Sandworm/Sandworm_Motions.asset
-셋,df6c8bcf7cccbdc49af3f3af4c62d7ae,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Myomyo_PlayerMotions.asset
-셋,e14f4f7570d069345b06cf450a900cb0,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V08.asset
-셋,e1782b510f447d04e9d61ec7908d5dab,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V14.asset
-셋,e2fc391b2c630f4478e957decd494c71,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V17.asset
-셋,e6f5563627be1694bb2bc1090e13e254,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Reine_PlayerMotions.asset
-셋,e847096c9d84373468af62167e965d34,해당 이동 방식에 적용 불필요,사망·피격 슬롯 전용 표적. DB 지정 BT에 루트가 없고 프리팹에 EnemyDetection 없음,Assets/10.Datas/AI/BehaviorTree/Generated/BT_Training_Dummy.asset
-셋,efc23ce2af8920e4c970872675279830,해당 이동 방식에 적용 불필요,폴백 이동 클립 공급. 보폭은 클립을 요청한 일반 셋에서 설정,docs/work-status/evidence/locomotion/links-slots.csv
-셋,f06c53b1833352643a1a02ac3f4b28f3,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V13.asset
-셋,f088587469a895143a41320cde4e0c33,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V07.asset
-셋,f0e726889c9c89243b15024aa078b359,해당 이동 방식에 적용 불필요,보스 하체는 꽃잎 본 구조. Anim_Dryad_Move 사용. 양발 지지 사슬 없음,Assets/10.Datas/Actor/Boss/Dryad/BossDryad_MotionSet.asset
-셋,f78c220c1cb5a324291ca5fb2e6a606e,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Traversal/SuperJumpGliding/Raon_Traversal_PlayerAnimationSet.asset
-액터,Boss_Dryad,해당 이동 방식에 적용 불필요,보스 하체는 꽃잎 본 구조. Anim_Dryad_Move 사용. 양발 지지 사슬 없음,Assets/03.Prefabs/Actor/Monster/MonsterActor_BossDryad.prefab
-액터,Dryad,해당 이동 방식에 적용 불필요,하체는 꽃잎 본 구조. 이동은 Anim_Dryad_Move로 재생하며 양발 지지 사슬 없음,Assets/03.Prefabs/Actor/Monster/Monster_Dryad.prefab
-액터,GiantSnail,해당 이동 방식에 적용 불필요,연속 근육발의 앞·중간·뒤 변형으로 이동. 좌우 발 고정 제외,Assets/03.Prefabs/Actor/Monster/Monster_GiantSnail.prefab
-액터,LakeWorld_Lich_Elite_Lv20,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Lich_Elite_Lv20/LakeWorld_Lich_Elite_Lv20.prefab
-액터,LakeWorld_Lich_Normal_Lv20,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Lich_Normal_Lv20/LakeWorld_Lich_Normal_Lv20.prefab
-액터,LakeWorld_Plant_1_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_1_Lv05/LakeWorld_Plant_1_Lv05.prefab
-액터,LakeWorld_Plant_1_Lv10,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_1_Lv10/LakeWorld_Plant_1_Lv10.prefab
-액터,LakeWorld_Plant_2_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_2_Lv05/LakeWorld_Plant_2_Lv05.prefab
-액터,LakeWorld_Plant_2_Lv10,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_2_Lv10/LakeWorld_Plant_2_Lv10.prefab
-액터,LakeWorld_Plant_3_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_3_Lv05/LakeWorld_Plant_3_Lv05.prefab
-액터,LakeWorld_Plant_3_Lv10,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_3_Lv10/LakeWorld_Plant_3_Lv10.prefab
-액터,LakeWorld_RootPlant_1_Lv03,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_1_Lv03/LakeWorld_RootPlant_1_Lv03.prefab
-액터,LakeWorld_RootPlant_1_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_1_Lv05/LakeWorld_RootPlant_1_Lv05.prefab
-액터,LakeWorld_RootPlant_2_Lv03,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_2_Lv03/LakeWorld_RootPlant_2_Lv03.prefab
-액터,LakeWorld_RootPlant_2_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_2_Lv05/LakeWorld_RootPlant_2_Lv05.prefab
-액터,LakeWorld_RootPlant_3_Lv03,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_3_Lv03/LakeWorld_RootPlant_3_Lv03.prefab
-액터,LakeWorld_RootPlant_3_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_3_Lv05/LakeWorld_RootPlant_3_Lv05.prefab
-액터,Lich_Elite,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/03.Prefabs/Actor/Monster/MonsterActor_Lich_V2.prefab
-액터,Lich_Normal,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/03.Prefabs/Actor/Monster/MonsterActor_Lich_V1.prefab
-액터,Mimic,해당 이동 방식에 적용 불필요,몸통 도약 Mimic_Hop을 공유. 발 고정 제외. 착지와 변형 검토는 별도,Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab
-액터,Plant_1,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_Plant_V1.prefab
-액터,Plant_2,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_Plant_V2.prefab
-액터,Plant_3,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_Plant_V3.prefab
-액터,RootPlant_1,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_RootPlant_V1.prefab
-액터,RootPlant_2,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_RootPlant_V2.prefab
-액터,RootPlant_3,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_RootPlant_V3.prefab
-액터,Sandworm,해당 이동 방식에 적용 불필요,Burrow_Travel 잠행 전용 이동. 발 고정 제외. 지표 관통과 노출 시점 별도,Assets/03.Prefabs/Actor/Monster/Monster_Sandworm.prefab
-액터,Slime,해당 이동 방식에 적용 불필요,몸통 도약 Move_Hop을 공유. 발 고정 제외. 착지와 변형 검토는 별도,Assets/03.Prefabs/Actor/Monster/Monster_Slime.prefab
-액터,Story_LakeRoad_Beast,해당 이동 방식에 적용 불필요,하체는 꽃잎 본 구조. 이동은 Anim_Dryad_Move로 재생하며 양발 지지 사슬 없음,Assets/03.Prefabs/Actor/Monster/Monster_Dryad.prefab
-액터,Training_Dummy,해당 이동 방식에 적용 불필요,사망·피격 슬롯 전용 표적. DB 지정 BT에 루트가 없고 프리팹에 EnemyDetection 없음,Assets/03.Prefabs/Actor/Monster/MonsterActor_Training_Dummy.prefab
+﻿대상,키,판정,근거,증거,조건
+셋,07dea2f559d045a4ba7793b6b74e017b,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lian_PlayerMotions.asset,
+셋,0a9640e37a7b60847bc9d964da756058,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_MainPlant.asset,
+셋,0b37bb2e39d632046bf8d2c7c8eb6a56,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/MyoRyeong_PlayerMotions.asset,
+셋,0b3a4f2a94328f948b90d1b469b7830b,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V20.asset,
+셋,0e26cf39b1db5c84fb8ccc05085e0211,해당 이동 방식에 적용 불필요,몸통 도약 Mimic_Hop을 공유. 발 고정 제외. 착지와 변형 검토는 별도,Assets/10.Datas/Actor/Enemy/Mimic/Mimic_Motions.asset,
+셋,0f326cf95b410f341b52be702ee2821f,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Hwarin/Hwarin_AnimationSet.asset,
+셋,0fc9204824da8c74a9d99610912f20bf,해당 이동 방식에 적용 불필요,하체는 꽃잎 본 구조. 이동은 Anim_Dryad_Move로 재생하며 양발 지지 사슬 없음,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Dryad/Dryad_MotionSet.asset,
+셋,1038842554aef9e4cb1586f61a1634df,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_AnimationSet.asset,
+셋,1bdf6ee00b9a059499be6e336cf701eb,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Footsteps/Raon_Footstep_PlayerAnimationSet.asset,
+셋,1dae128346cb9684d8f3941fd0136412,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Sera_PlayerMotions.asset,
+셋,20f54336bdf414a4e91ca538b5b320d9,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V22.asset,
+셋,2167596ffc950954499be2ce8d6568bd,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V19.asset,
+셋,281588da6c12d484c9dc365d7eef8678,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V16.asset,
+셋,374719c9b335292488497ca7756101b8,해당 이동 방식에 적용 불필요,몸통 도약 Move_Hop을 공유. 발 고정 제외. 착지와 변형 검토는 별도,Assets/10.Datas/Actor/Enemy/Slime/Slime_Motions.asset,
+셋,38afa600e0c89bc47b7fcf540d85ade1,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Lich/Lich_MotionAsset.asset,
+셋,3c2b234b50e1b2d40b28db6a15bfa02a,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V12.asset,
+셋,3cef14c00d10de742ae25c9a0658fcb0,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V26.asset,
+셋,41e05f04fe4e3b6469d502a16fb8ae0a,해당 이동 방식에 적용 불필요,폴백 이동 클립 공급. 보폭은 클립을 요청한 일반 셋에서 설정,docs/work-status/evidence/locomotion/links-slots.csv,
+셋,4239da0dc57554f49b96d53fd9265668,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Lian/Lian_AnimationSet.asset,
+셋,43c785a9da14d1f41ad6cf70bec2116a,해당 이동 방식에 적용 불필요,WhipWeapon 하위 애니메이터의 대기·장비 모션. 본체의 이동 셋은 별도,docs/work-status/evidence/locomotion/links-bindings.csv,
+셋,48a5330e1dfe8bf48b05e9690b687e0d,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/SeolA_PlayerMotions.asset,
+셋,4d4236ad90e56124cadd1901e75b60fa,해당 이동 방식에 적용 불필요,사망·피격 슬롯만 있고 이동 키와 폴백이 없는 반응 전용 셋,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Training_Dummy/TraningDummy_MotionAsset.asset,
+셋,583c98cf78086c24a86a2fd90511384c,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V10.asset,
+셋,694afdb3af768ba4b8ef68f986eeb370,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V11.asset,
+셋,6a9ee6b4437b0c94997d500113fbabd6,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_PlantRoot.asset,
+셋,6db448e1ccbd487418a9fe304647dbb0,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V25.asset,
+셋,78423f33aecb2da489a21dc4141e3bb4,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V15.asset,
+셋,7e06af5334003214399e04ac36bd4e0f,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V30.asset,
+셋,82063517a78443645bad9273affc3f3a,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V23.asset,
+셋,8498710e95b41f44e806502c82f80fd4,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V06.asset,
+셋,876c5e2dd6d63154a85487b3b90ac151,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V03.asset,
+셋,88db4c919c963734a8396489d97af889,기술적 제약으로 보류,Wolf_Definition의 스폰 프리팹 GUID 미해결. 원본 FBX와 클립은 존재하나 전투 프리팹 부재,Assets/10.Datas/World/Wildlife/Combat/Wolf_Definition.asset,
+셋,8a0aff76e778fda43bc6fef1cfdc3c5f,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V01.asset,
+셋,8ab5443134d524748acb643c879abab3,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Arin_PlayerMotions.asset,
+셋,9018acd77110a4d41abdaef8ebe93998,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V18.asset,
+셋,9025333fee54aa04fa854c4951edf247,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_PlayerMotions.asset,
+셋,91f065285a9603b4ca92f75e5132cc32,해당 이동 방식에 적용 불필요,폴백 이동 클립 공급. 보폭은 클립을 요청한 일반 셋에서 설정,docs/work-status/evidence/locomotion/links-slots.csv,
+셋,950464e8e50d7224297fcfcc69b757c4,해당 이동 방식에 적용 불필요,연속 근육발의 앞·중간·뒤 변형으로 이동. 좌우 발 고정 제외,Assets/10.Datas/Actor/Enemy/GiantSnail/GiantSnail_Motions.asset,
+셋,95ee5f55e1c3c8c4094918f334073d54,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V02.asset,
+셋,97cffb5dec1ec1e4f9b7182ff5a368e5,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/YeonHoa_PlayerMotions.asset,
+셋,97fcd5c86580cde48952e2c616f69b2f,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V04.asset,
+셋,a36fd341cc0bd9040a681d15f4e02d1b,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yura_PlayerMotions.asset,
+셋,a7a3c00fb9cf94b43a6e15d77bf7288d,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Hwarin_PlayerMotions.asset,
+셋,a90315c79b371a04c9eb80a5175768fc,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V09.asset,
+셋,b4d85d158f6ad6f4f9790b9d4af22381,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V28.asset,
+셋,b56f748f6eea21843b87535365cba4bd,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V24.asset,
+셋,bad380e6ab127fc479fec73c0b647e9a,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V29.asset,
+셋,bdf6b97e3580a8e45a52678dffdb3a48,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_PlayerMotions.asset,
+셋,c460ab58b1b37ec489bced0b3e8d394d,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bokusei_PlayerAnimationSet.asset,
+셋,d5a43e94e18da9545a58939bf33f6589,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V05.asset,
+셋,d7f49cae586e4484ba0aca6ba04d8bc0,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V27.asset,
+셋,db222a0f1c689374f8852e51475ce7f6,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V21.asset,
+셋,df394461438f1834db4bd77db7c6305f,해당 이동 방식에 적용 불필요,Burrow_Travel 잠행 전용 이동. 발 고정 제외. 지표 관통과 노출 시점 별도,Assets/10.Datas/Actor/Enemy/Sandworm/Sandworm_Motions.asset,
+셋,df6c8bcf7cccbdc49af3f3af4c62d7ae,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Myomyo_PlayerMotions.asset,
+셋,e14f4f7570d069345b06cf450a900cb0,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V08.asset,
+셋,e1782b510f447d04e9d61ec7908d5dab,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V14.asset,
+셋,e2fc391b2c630f4478e957decd494c71,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V17.asset,
+셋,e6f5563627be1694bb2bc1090e13e254,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Reine_PlayerMotions.asset,
+셋,e847096c9d84373468af62167e965d34,해당 이동 방식에 적용 불필요,사망·피격 슬롯 전용 표적. DB 지정 BT에 루트가 없고 프리팹에 EnemyDetection 없음,Assets/10.Datas/AI/BehaviorTree/Generated/BT_Training_Dummy.asset,
+셋,efc23ce2af8920e4c970872675279830,해당 이동 방식에 적용 불필요,폴백 이동 클립 공급. 보폭은 클립을 요청한 일반 셋에서 설정,docs/work-status/evidence/locomotion/links-slots.csv,
+셋,f06c53b1833352643a1a02ac3f4b28f3,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 여성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V13.asset,
+셋,f088587469a895143a41320cde4e0c33,해당 이동 방식에 적용 불필요,Editor 빌더의 외형 프리셋. 대기만 교체하며 이동은 NPC 남성 공용 셋에 위임. 생성 시 재측정,Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_V07.asset,
+셋,f0e726889c9c89243b15024aa078b359,해당 이동 방식에 적용 불필요,보스 하체는 꽃잎 본 구조. Anim_Dryad_Move 사용. 양발 지지 사슬 없음,Assets/10.Datas/Actor/Boss/Dryad/BossDryad_MotionSet.asset,
+셋,f78c220c1cb5a324291ca5fb2e6a606e,해당 이동 방식에 적용 불필요,무기별로 일반 셋을 선택하는 표. 보폭은 선택한 셋 또는 NoWeapon 셋에서 판정,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Traversal/SuperJumpGliding/Raon_Traversal_PlayerAnimationSet.asset,
+셋,802383a02531f66429af8fafd9560ec5,해당 이동 방식에 적용 불필요,실험용 체형 프리팹과 발소리 복제 입력. 라온 현행 연결과 같은 체형·표본,docs/work-status/evidence/locomotion/exemptions.md,미등록/1
+셋,63f66dc41cd100e448d4cc93a83f33bb,해당 이동 방식에 적용 불필요,참조 없는 Assassin 달리기 원본. 현행 유라는 쌍검 48ab26,docs/work-status/evidence/locomotion/exemptions.md,미등록/0
+셋,a39b329a615789f40bb2ac1d95c4cfef,해당 이동 방식에 적용 불필요,P09 창 제작 입력. 현행 생성물은 복제한 59f031 사용,docs/work-status/evidence/locomotion/exemptions.md,미등록/0
+셋,62be5850c2ab7aa4ead35e442e38f08e,해당 이동 방식에 적용 불필요,P09 채찍 제작 입력. 현행 적 리안 61d7bc와 리안 09c62b로 별도 연결,docs/work-status/evidence/locomotion/exemptions.md,미등록/0
+셋,7a8e9c459bbc90147a5c5f7ad46afe54,해당 이동 방식에 적용 불필요,프리팹이 없는 과거 화린·리안 무기표의 쌍도끼. 현행 표와 다름,docs/work-status/evidence/locomotion/exemptions.md,미등록/0
+셋,d6746eb7c1426ed4e8b40403a059c4ab,해당 이동 방식에 적용 불필요,참조 없는 플레이어 Assassin 달리기 원본. 현행 유라는 597eac,docs/work-status/evidence/locomotion/exemptions.md,미등록/0
+셋,6480e1d606eee5d47a8a6c48caf2a874,해당 이동 방식에 적용 불필요,구 씬에 남은 라온. 현행 훈련장과 대체자 프리팹은 a522fa,docs/work-status/evidence/locomotion/exemptions.md,미등록/1
+셋,b52f88575584dcf44a271206b3a3a6b6,해당 이동 방식에 적용 불필요,정의·프리팹 간 참조만 있는 사쿠라드래곤. 도입 시 비순환·지지 오차 재검사,docs/work-status/evidence/locomotion/exemptions.md,미등록/1
+액터,Boss_Dryad,해당 이동 방식에 적용 불필요,보스 하체는 꽃잎 본 구조. Anim_Dryad_Move 사용. 양발 지지 사슬 없음,Assets/03.Prefabs/Actor/Monster/MonsterActor_BossDryad.prefab,
+액터,Dryad,해당 이동 방식에 적용 불필요,하체는 꽃잎 본 구조. 이동은 Anim_Dryad_Move로 재생하며 양발 지지 사슬 없음,Assets/03.Prefabs/Actor/Monster/Monster_Dryad.prefab,
+액터,GiantSnail,해당 이동 방식에 적용 불필요,연속 근육발의 앞·중간·뒤 변형으로 이동. 좌우 발 고정 제외,Assets/03.Prefabs/Actor/Monster/Monster_GiantSnail.prefab,
+액터,LakeWorld_Lich_Elite_Lv20,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Lich_Elite_Lv20/LakeWorld_Lich_Elite_Lv20.prefab,
+액터,LakeWorld_Lich_Normal_Lv20,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Lich_Normal_Lv20/LakeWorld_Lich_Normal_Lv20.prefab,
+액터,LakeWorld_Plant_1_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_1_Lv05/LakeWorld_Plant_1_Lv05.prefab,
+액터,LakeWorld_Plant_1_Lv10,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_1_Lv10/LakeWorld_Plant_1_Lv10.prefab,
+액터,LakeWorld_Plant_2_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_2_Lv05/LakeWorld_Plant_2_Lv05.prefab,
+액터,LakeWorld_Plant_2_Lv10,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_2_Lv10/LakeWorld_Plant_2_Lv10.prefab,
+액터,LakeWorld_Plant_3_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_3_Lv05/LakeWorld_Plant_3_Lv05.prefab,
+액터,LakeWorld_Plant_3_Lv10,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_Plant_3_Lv10/LakeWorld_Plant_3_Lv10.prefab,
+액터,LakeWorld_RootPlant_1_Lv03,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_1_Lv03/LakeWorld_RootPlant_1_Lv03.prefab,
+액터,LakeWorld_RootPlant_1_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_1_Lv05/LakeWorld_RootPlant_1_Lv05.prefab,
+액터,LakeWorld_RootPlant_2_Lv03,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_2_Lv03/LakeWorld_RootPlant_2_Lv03.prefab,
+액터,LakeWorld_RootPlant_2_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_2_Lv05/LakeWorld_RootPlant_2_Lv05.prefab,
+액터,LakeWorld_RootPlant_3_Lv03,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_3_Lv03/LakeWorld_RootPlant_3_Lv03.prefab,
+액터,LakeWorld_RootPlant_3_Lv05,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/10.Datas/World/OpenWorld/Monsters/LakeWorld_RootPlant_3_Lv05/LakeWorld_RootPlant_3_Lv05.prefab,
+액터,Lich_Elite,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/03.Prefabs/Actor/Monster/MonsterActor_Lich_V2.prefab,
+액터,Lich_Normal,해당 이동 방식에 적용 불필요,척추와 꼬리 사슬 리그. 보행 키는 Walk 단일 클립을 공유하며 양발 사슬 없음,Assets/03.Prefabs/Actor/Monster/MonsterActor_Lich_V1.prefab,
+액터,Mimic,해당 이동 방식에 적용 불필요,몸통 도약 Mimic_Hop을 공유. 발 고정 제외. 착지와 변형 검토는 별도,Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab,
+액터,Plant_1,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_Plant_V1.prefab,
+액터,Plant_2,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_Plant_V2.prefab,
+액터,Plant_3,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_Plant_V3.prefab,
+액터,RootPlant_1,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_RootPlant_V1.prefab,
+액터,RootPlant_2,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_RootPlant_V2.prefab,
+액터,RootPlant_3,기술적 제약으로 보류,대기 전용 이동 슬롯. 기본 추격 0이지만 체력 40% 이하 추격 배율 1.2와 외부 감지 경로 재현 필요,Assets/03.Prefabs/Actor/Monster/Monster_RootPlant_V3.prefab,
+액터,Sandworm,해당 이동 방식에 적용 불필요,Burrow_Travel 잠행 전용 이동. 발 고정 제외. 지표 관통과 노출 시점 별도,Assets/03.Prefabs/Actor/Monster/Monster_Sandworm.prefab,
+액터,Slime,해당 이동 방식에 적용 불필요,몸통 도약 Move_Hop을 공유. 발 고정 제외. 착지와 변형 검토는 별도,Assets/03.Prefabs/Actor/Monster/Monster_Slime.prefab,
+액터,Story_LakeRoad_Beast,해당 이동 방식에 적용 불필요,하체는 꽃잎 본 구조. 이동은 Anim_Dryad_Move로 재생하며 양발 지지 사슬 없음,Assets/03.Prefabs/Actor/Monster/Monster_Dryad.prefab,
+액터,Training_Dummy,해당 이동 방식에 적용 불필요,사망·피격 슬롯 전용 표적. DB 지정 BT에 루트가 없고 프리팹에 EnemyDetection 없음,Assets/03.Prefabs/Actor/Monster/MonsterActor_Training_Dummy.prefab,

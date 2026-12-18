@@ -45,6 +45,7 @@ MonoBehaviour:
   continueAttackChance: 0.3
   guardChance: 0
   retreatChance: 0
+  stationary: 1
   chaseSpeedMultiplier: 0
   circleDuration: 0
   guardDuration: 0

@@ -13,6 +13,24 @@ namespace UPlayGround.Ability.Tests
     {
         private const string Sword = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Skeleton/Skeleton_Sword_MotionAsset.asset";
 
+        [Test]
+        public void 정지형은_자발적_이동만_제한하고_공격과_피격은_보존한다()
+        {
+            var method = typeof(global::UPlayGround.MovementController.EnemyMovementController)
+                .GetMethod("RequiresTravel", BindingFlags.NonPublic | BindingFlags.Static);
+            bool Moves(global::UPlayGround.State.ActorStateId id) => (bool)method.Invoke(null, new object[] { id });
+            foreach (var state in new[] { "Chase", "Circle", "JumpBack", "Retreat", "ReturnHome", "Dodge", "Patrol" })
+                Assert.IsTrue(Moves(Enum.Parse<global::UPlayGround.State.ActorStateId>(state)), state);
+            foreach (var state in new[] { "Idle", "Hit", "Land", "Attack", "Death", "StageApproach" })
+                Assert.IsFalse(Moves(Enum.Parse<global::UPlayGround.State.ActorStateId>(state)), state);
+            foreach (var key in new[] { "MainPlant", "PlantRoot", "ChildPlant" })
+            {
+                var behavior = AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Enemy.EnemyBehaviorSO>(
+                    $"Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_{key}.asset");
+                Assert.AreEqual(key != "ChildPlant", behavior.stationary, key);
+            }
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(120)]
@@ -132,6 +150,96 @@ namespace UPlayGround.Ability.Tests
             Assert.IsFalse((bool)method.Invoke(null, new object[] { MotionTags.Idle, motion }));
             Assert.IsFalse((bool)method.Invoke(null, new object[] { MotionTags.Run, null }));
             Assert.IsTrue((bool)method.Invoke(null, new object[] { MotionTags.Run, motion }));
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 짧은_속도_이탈은_같은_걸음을_유지하고_지속_변화만_수용한다(int fps)
+        {
+            var root = new GameObject("걸음 경계 검사");
+            root.SetActive(false);
+            try
+            {
+                var animator = root.AddComponent<ActorAnimator>();
+                var method = typeof(ActorAnimator).GetMethod("ConfirmGaitChange", BindingFlags.Instance | BindingFlags.NonPublic);
+                Assert.NotNull(method);
+                bool Change(bool active, float time) =>
+                    (bool)method.Invoke(animator, new object[] { active, .11f, time });
+                Assert.IsFalse(Change(true, 0f));
+                Assert.IsFalse(Change(false, 1f / fps));
+                Assert.IsFalse(Change(true, 1f));
+                for (int i = 1; i <= fps / 10; i++)
+                    Assert.IsFalse(Change(true, 1f + i / (float)fps));
+                Assert.IsFalse(Change(false, 1.15f));
+                Assert.IsFalse(Change(true, 1.16f));
+                Assert.IsTrue(Change(true, 1.28f));
+                Assert.IsFalse(Change(true, .01f));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        [TestCase(-.075f, .05f)]
+        [TestCase(.09f, -.06f)]
+        [TestCase(.00f, .07f)]
+        public void 펴진_무릎에서_발끝_높이와_뼈_길이를_유지하며_뒤꿈치만_굴린다(float x, float z)
+        {
+            var root = new GameObject("접지 검사");
+            try
+            {
+                Transform Add(Transform parent, string name, Vector3 offset)
+                {
+                    var child = new GameObject(name).transform;
+                    child.SetParent(parent, false);
+                    child.localPosition = offset;
+                    return child;
+                }
+                var hip = Add(root.transform, "허벅지", Vector3.up);
+                var knee = Add(hip, "무릎", new Vector3(0, -.42f, .032f));
+                var ankle = Add(knee, "발목", new Vector3(0, -.42f, -.032f));
+                var toe = Add(ankle, "발끝", new Vector3(0, -.075f, .145f));
+                var solver = new StrideFoot();
+                solver.Bind(root.transform, "허벅지/무릎/발목/발끝");
+                var anchor = toe.position;
+                float y = ankle.position.y;
+                float original = Vector3.Distance(knee.position, hip.position);
+                solver.Apply(0f, .38f, .12f);
+                root.transform.position = new Vector3(x, 0, z);
+                solver.Apply(.17f, .38f, .12f);
+                Assert.That(Vector3.Distance(anchor, toe.position), Is.LessThan(.002f));
+                Assert.That(Mathf.Abs(toe.position.y - anchor.y), Is.LessThan(.0002f));
+                Assert.That(ankle.position.y, Is.InRange(y, y + .021f));
+                Assert.That(Quaternion.Angle(Quaternion.identity, ankle.rotation), Is.LessThanOrEqualTo(8.01f));
+                Assert.That(Vector3.Distance(knee.position, hip.position), Is.EqualTo(original).Within(1e-5f));
+                Assert.That(Vector3.Distance(ankle.position, knee.position), Is.EqualTo(original).Within(1e-5f));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        [Test]
+        public void 폴백의_전용_질주와_아바타별_보폭은_실행_클립을_따른다()
+        {
+            int models = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:ActorAnimationMotionSet"))
+            {
+                var set = AssetDatabase.LoadAssetAtPath<ActorAnimationMotionSet>(AssetDatabase.GUIDToAssetPath(guid));
+                if (!set || set.maxStrideRate <= 0f) continue;
+                if (set.sprintThresholds.y > 0f)
+                    Assert.IsTrue(set.HasSprintStride, set.name);
+                if (set.rigStrides == null) continue;
+                foreach (var rig in set.rigStrides)
+                {
+                    var entry = rig.measured;
+                    Assert.IsTrue(rig.avatar && entry.clip, set.name);
+                    Assert.AreEqual(set.GetMotionSet(entry.slot).motions[0].motionClip, entry.clip, set.name);
+                    var resolved = set.GetModelStride(entry.slot, rig.avatar);
+                    Assert.AreEqual(entry.stride.stance, resolved.stance, set.name);
+                    Assert.AreEqual(entry.stride.Left, resolved.Left, set.name);
+                    Assert.AreEqual(entry.stride.speed, resolved.speed, set.name);
+                    models++;
+                }
+            }
+            TestContext.WriteLine($"아바타별 보폭 {models}건");
         }
 
         [Test]

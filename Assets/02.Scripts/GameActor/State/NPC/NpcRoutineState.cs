@@ -1,4 +1,6 @@
 using UnityEngine;
+using GameplayTag = UPlayGround.Gameplay.Tag.GameplayTag;
+using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Components.LivingWorld;
 using UPlayGround.Data.EnumType;
 using UPlayGround.MovementController;
@@ -10,6 +12,7 @@ namespace UPlayGround.State
     {
         private readonly NpcRoutine _routine;
         private bool _isWalking;
+        private GameplayTag _travelSlot;
         public override ActorStateId StateId => ActorStateId.Wander;
 
         public NpcRoutineState(NpcMovementController controller, NpcRoutine routine) : base(controller) => _routine = routine;
@@ -30,21 +33,36 @@ namespace UPlayGround.State
             { npcController.TransitionToState(new NpcIdleState(npcController)); return; }
             if (_routine.IsWorking) return;
             var velocity = Vector3.ProjectOnPlane(motor.BaseVelocity, motor.CharacterUp);
-            bool moving = velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ * (_isWalking ? 0.5f : 1f);
+            bool moving = SteppingAround || velocity.sqrMagnitude >=
+                EnemyLocomotionHelper.MIN_SPEED_SQ * (_isWalking ? 0.5f : 1f);
             if (moving != _isWalking)
             {
                 _isWalking = moving;
                 PlayTravelMotion(moving);
             }
-            if (moving && _routine.TravelMotion == null) MatchWalk();
+            if (moving && _travelSlot.IsValid()) MatchTravel(_travelSlot);
+        }
+
+        private GameplayTag ResolveTravelSlot()
+        {
+            if (!_routine.TravelMotion) return MotionTags.Walk;
+            // 명시한 실제 운반 클립과 일치할 때만 운반 보폭을 쓴다. 다른 전용 동작은 일과 설정을 따른다.
+            var animator = gameActor.Animator;
+            return animator && animator.MotionSet &&
+                   animator.MotionSet.GetMotionSetAsset(MotionTags.Walk_Carry) == _routine.TravelMotion &&
+                   animator.TryGetStridePace(MotionTags.Walk_Carry, out _, out _)
+                ? MotionTags.Walk_Carry : default;
         }
 
         private void PlayTravelMotion(bool isMoving)
         {
             var motion = isMoving ? _routine.TravelMotion : _routine.TravelIdleMotion;
-            if (motion != null) gameActor.Animator?.PlayMotion(motion, _routine.FadeSeconds);
-            else gameActor.Animator?.PlayMotion(isMoving ? UPlayGround.Data.Actor.Animation.MotionTags.Walk
-                : UPlayGround.Data.Actor.Animation.MotionTags.Idle, _routine.FadeSeconds);
+            var animator = gameActor.Animator;
+            _travelSlot = isMoving ? ResolveTravelSlot() : default;
+            if (!animator) return;
+            if (_travelSlot.IsValid()) animator.PlayMotion(_travelSlot, _routine.FadeSeconds);
+            else if (motion) animator.PlayMotion(motion, _routine.FadeSeconds);
+            else animator.PlayMotion(MotionTags.Idle, _routine.FadeSeconds);
         }
 
         public override void OnExit(GameActorState nextState)
@@ -66,6 +84,8 @@ namespace UPlayGround.State
 
         public override void UpdateVelocity(ref Vector3 velocity, float deltaTime)
         {
+            SteppingAround = false;
+            var previous = velocity;
             // 접지를 잃었을 때 컨트롤러가 누적한 중력을 다음 KCC 스텝에도 보존한다.
             velocity = motor.GroundingStatus.IsStableOnGround
                 ? Vector3.zero : Vector3.Project(velocity, motor.CharacterUp);
@@ -80,8 +100,17 @@ namespace UPlayGround.State
             Vector3 offset = Vector3.ProjectOnPlane(_routine.Target.position - motor.TransientPosition, motor.CharacterUp);
             if (offset.magnitude <= _routine.ArrivalDistance) return;
             Vector3 direction = motor.GetDirectionTangentToSurface(offset.normalized, motor.GroundingStatus.GroundNormal);
-            velocity = direction * Mathf.Min(npcController.MaxWalkMoveSpeed * _routine.SpeedMultiplier,
-                offset.magnitude / Mathf.Max(deltaTime, 0.0001f));
+            float speed = npcController.MaxWalkMoveSpeed * _routine.SpeedMultiplier;
+            var target = direction * Mathf.Min(speed, offset.magnitude / Mathf.Max(deltaTime, 0.0001f));
+            // 도착·작업 정렬은 기존 일과에 맡긴다. 경유점 간 접근에서만 방향과 실제 보폭을 반영한다.
+            var gait = ResolveTravelSlot();
+            if (!gait.IsValid())
+            {
+                velocity = target;
+                return;
+            }
+            var approach = ApproachOnFoot(previous, target, offset.magnitude - _routine.ArrivalDistance, deltaTime, gait);
+            velocity = Vector3.ClampMagnitude(approach, offset.magnitude / Mathf.Max(deltaTime, .0001f));
         }
 
         public override void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint,

@@ -1,0 +1,1 @@
+Monster_Plant_V1(Clone) 1.000 (2320.0940, 36.0671, 980.1849) True => 0.320 (2320.0940, 36.0671, 980.1849) True rawPhase 1.2 effective 0 Monster_Plant_V1(Clone) MonsterActor NoWeapon MainPlant_MotionSet 발끝 / side 30fps

@@ -21,6 +21,7 @@ from unittest.mock import patch
 import curves
 import inventory
 import links
+import loopcheck
 import plan
 import report
 import special
@@ -143,11 +144,18 @@ def generate(stage, surface):
         curves.analyse()
         with patch.object(sys, "argv", ["special", "--survey", str(stage), "--out", str(stage/"special.csv")]):
             special.main()
+        loopcheck.export(stage, stage/"loops.csv")
         if surface:
             import surface_compare
             summary, feet = surface_compare.analyse(stage)
             report.save(stage/"surface-summary.csv", summary)
             report.save(stage/"surface-feet.csv", feet)
+            import markers
+            rigs, points = markers.analyse(stage)
+            marker_dir = stage/"markers-study"
+            marker_dir.mkdir(exist_ok=True)
+            markers.save(rigs, "rigs", marker_dir)
+            markers.save(points, "points", marker_dir)
         plan.plan()
         enabled = protect(stage/"plan.json", catalog)
         with patch.object(sys, "argv", ["report", "--catalog", str(directory), "--survey", str(stage),
@@ -173,7 +181,13 @@ def run(folder, surface=False):
         (folder/"catalog").mkdir(exist_ok=True)
         for path in stage.rglob("*"):
             if path.is_file() and path.name not in (*inputs, "plan.json"):
-                path.replace(folder/path.relative_to(stage))
+                destination = folder/path.relative_to(stage)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                if not destination.exists() or path.read_bytes() != destination.read_bytes():
+                    path.replace(destination)
+                elif stamp(destination)[1] < original["survey.txt"][1]:
+                    # 새 Unity 추출과 내용이 같아도 이후 단계에서 이전 표본으로 오인하지 않는다.
+                    destination.touch()
         new = stage/"plan.json"
         if previous != new.read_bytes():
             if previous is not None:
@@ -181,6 +195,8 @@ def run(folder, surface=False):
                 backup.write_bytes(previous)
                 backup.replace(folder/backup.name)
             new.replace(target)
+        elif stamp(target)[1] < original["survey.txt"][1]:
+            target.touch()
     print(f"분석 완료 · 선택 가능 {enabled}셋 · {target}", flush=True)
 
 

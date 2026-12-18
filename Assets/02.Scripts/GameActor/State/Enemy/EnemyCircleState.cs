@@ -185,7 +185,7 @@ namespace UPlayGround.State
                 if (_stationaryAnimTimer < STATIONARY_ANIM_DELAY)
                 {
                     if (_lastLocoKey != default && _lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
-                        gameActor.Animator.MatchStride(_lastLocoKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
+                        gameActor.Animator.MatchTravelStride(_lastLocoKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
                     return;
                 }
                 if (_detection.HasTarget && _turn.Update(gameActor.Animator, gameActor.transform,
@@ -211,7 +211,7 @@ namespace UPlayGround.State
                 gameActor.transform, EnemyLocomotionHelper.LocoStyle.Walk, _lastLocoKey);
             if (nextKey == default) return;
             if (_lastLocoKey != default && _lastLocoKey != UPlayGround.Data.Actor.Animation.MotionTags.Idle)
-                gameActor.Animator.MatchStride(_lastLocoKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
+                gameActor.Animator.MatchTravelStride(_lastLocoKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
 
             if (nextKey == _lastLocoKey)
             {
@@ -235,7 +235,7 @@ namespace UPlayGround.State
             }
 
             gameActor.Animator.PlayMotion(nextKey, 0.15f);
-            gameActor.Animator.MatchStride(nextKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
+            gameActor.Animator.MatchTravelStride(nextKey, velocity.magnitude, controller.MaxWalkMoveSpeed);
             _lastLocoKey = nextKey;
             _pendingLocoKey = default;
             _pendingLocoKeyTimer = 0f;

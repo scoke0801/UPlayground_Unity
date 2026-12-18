@@ -37,7 +37,7 @@ MonoBehaviour:
     motions:
     - id: 
       motionName: MoonMoth_Run
-      motionClip: {fileID: 7400000, guid: c05c7aacba511d54695aa284b468bdd1, type: 2}
+      motionClip: {fileID: 7400000, guid: d8a45d1ffb97e9a48870af6bf2c91a31, type: 2}
       markers: []
       clipStartTime: 0
       clipEndTime: 0.6666667

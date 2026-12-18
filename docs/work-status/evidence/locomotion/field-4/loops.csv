@@ -1,0 +1,90 @@
+﻿capture,firstFrame,lastFrame,motion,clip,slot,firstCycle,lastCycle,kind,foot,start,events,eventFrames,repeats,missingCandidates,missingNearFrames,duplicateCandidates
+loc-play25,93,111,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,0.818787932,구형·미분류,,0.328638524,1,99,0,0,,0
+loc-play25,93,111,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,0.818787932,구형·미분류,,0.345070451,1,99,0,0,,0
+loc-play25,93,111,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,0.818787932,구형·미분류,,0.657277048,1,106,0,0,,0
+loc-play25,93,111,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,0.818787932,구형·미분류,,0.673709,1,106,0,0,,0
+loc-play25,93,111,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,0.818787932,구형·미분류,,0.920187831,1,111,0,0,,0
+loc-play25,93,111,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,0.818787932,구형·미분류,,0.9530517,1,111,0,0,,0
+loc-play25,192,192,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,0.0979695842,발소리 이벤트 미관측,,,,,,,,
+loc-play25,193,257,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.5998111,1.76228046,구형·미분류,,1.25602245,2,196 251,1,0,,0
+loc-play25,193,257,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.5998111,1.76228046,구형·미분류,,1.70224106,1,208,0,0,,0
+loc-play25,193,257,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.5998111,1.76228046,구형·미분류,,1.7683475,1,210,0,0,,0
+loc-play25,193,257,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.5998111,1.76228046,구형·미분류,,0.165266126,1,220,0,0,,0
+loc-play25,193,257,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.5998111,1.76228046,구형·미분류,,0.247899175,1,223,0,0,,0
+loc-play25,193,257,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.5998111,1.76228046,구형·미분류,,0.7106443,1,236,0,0,,0
+loc-play25,193,257,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.5998111,1.76228046,구형·미분류,,0.760224164,1,237,0,0,,0
+loc-play25,193,257,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.5998111,1.76228046,구형·미분류,,1.17338943,1,248,0,0,,0
+loc-play25,261,296,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.5466814,구형·미분류,,0.328638524,2,267 290,1,0,,0
+loc-play25,261,296,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.5466814,구형·미분류,,0.345070451,2,267 291,1,0,,0
+loc-play25,261,296,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.5466814,구형·미분류,,0.657277048,1,274,0,0,,0
+loc-play25,261,296,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.5466814,구형·미분류,,0.673709,1,274,0,0,,0
+loc-play25,261,296,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.5466814,구형·미분류,,0.920187831,1,279,0,0,,0
+loc-play25,261,296,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.5466814,구형·미분류,,0.9530517,1,279,0,0,,0
+loc-play25,261,296,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.5466814,구형·미분류,,0.0657277,1,285,0,0,,0
+loc-play25,261,296,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.5466814,구형·미분류,,0.08215963,1,285,0,0,,0
+loc-play26,89,127,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.672473,구형·미분류,,0.328638524,2,95 118,1,0,,0
+loc-play26,89,127,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.672473,구형·미분류,,0.345070451,2,95 119,1,0,,0
+loc-play26,89,127,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.672473,구형·미분류,,0.657277048,2,102 125,1,0,,0
+loc-play26,89,127,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.672473,구형·미분류,,0.673709,2,102 125,1,0,,0
+loc-play26,89,127,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.672473,구형·미분류,,0.920187831,1,107,0,0,,0
+loc-play26,89,127,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.672473,구형·미분류,,0.9530517,1,108,0,0,,0
+loc-play26,89,127,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.672473,구형·미분류,,0.0657277,1,113,0,0,,0
+loc-play26,89,127,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.672473,구형·미분류,,0.08215963,1,113,0,0,,0
+loc-play26,128,304,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.6672644,3.65031528,구형·미분류,,1.70224106,3,140 199 258,2,0,,0
+loc-play26,128,304,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.6672644,3.65031528,구형·미분류,,1.7683475,3,142 201 260,2,0,,0
+loc-play26,128,304,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.6672644,3.65031528,구형·미분류,,0.165266126,3,153 212 271,2,0,,0
+loc-play26,128,304,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.6672644,3.65031528,구형·미분류,,0.247899175,3,156 215 274,2,0,,0
+loc-play26,128,304,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.6672644,3.65031528,구형·미분류,,0.7106443,3,169 228 287,2,0,,0
+loc-play26,128,304,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.6672644,3.65031528,구형·미분류,,0.760224164,3,171 230 289,2,0,,0
+loc-play26,128,304,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.6672644,3.65031528,구형·미분류,,1.17338943,3,183 242 301,2,0,,0
+loc-play26,128,304,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.6672644,3.65031528,구형·미분류,,1.25602245,3,186 245 304,2,0,,0
+loc-play26,324,350,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.15630937,구형·미분류,,0.328638524,1,330,0,0,,0
+loc-play26,324,350,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.15630937,구형·미분류,,0.345070451,1,330,0,0,,0
+loc-play26,324,350,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.15630937,구형·미분류,,0.657277048,1,337,0,0,,0
+loc-play26,324,350,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.15630937,구형·미분류,,0.673709,1,337,0,0,,0
+loc-play26,324,350,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.15630937,구형·미분류,,0.920187831,1,342,0,0,,0
+loc-play26,324,350,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.15630937,구형·미분류,,0.9530517,1,343,0,0,,0
+loc-play26,324,350,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.15630937,구형·미분류,,0.0657277,1,348,0,0,,0
+loc-play26,324,350,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.15630937,구형·미분류,,0.08215963,1,348,0,0,,0
+loc-play27,78,133,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.09276108,1.05152035,구형·미분류,,0.247899175,1,80,0,0,,0
+loc-play27,78,133,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.09276108,1.05152035,구형·미분류,,0.7106443,1,94,0,0,,0
+loc-play27,78,133,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.09276108,1.05152035,구형·미분류,,0.760224164,1,96,0,0,,0
+loc-play27,78,133,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.09276108,1.05152035,구형·미분류,,1.17338943,1,108,0,0,,0
+loc-play27,78,133,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.09276108,1.05152035,구형·미분류,,1.25602245,1,110,0,0,,0
+loc-play27,78,133,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.09276108,1.05152035,구형·미분류,,1.70224106,1,123,0,0,,0
+loc-play27,78,133,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.09276108,1.05152035,구형·미분류,,1.7683475,1,125,0,0,,0
+loc-play27,137,221,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.64657187,구형·미분류,,0.328638524,4,143 166 190 213,3,0,,0
+loc-play27,137,221,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.64657187,구형·미분류,,0.345070451,4,143 167 190 213,3,0,,0
+loc-play27,137,221,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.64657187,구형·미분류,,0.657277048,4,149 173 196 220,3,0,,0
+loc-play27,137,221,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.64657187,구형·미분류,,0.673709,4,150 173 197 220,3,0,,0
+loc-play27,137,221,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.64657187,구형·미분류,,0.920187831,3,155 178 201,2,0,,0
+loc-play27,137,221,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.64657187,구형·미분류,,0.9530517,3,155 179 202,2,0,,0
+loc-play27,137,221,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.64657187,구형·미분류,,0.0657277,3,161 184 208,2,0,,0
+loc-play27,137,221,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.64657187,구형·미분류,,0.08215963,3,161 185 208,2,0,,0
+loc-play27,225,299,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.210935,구형·미분류,,0.328638524,3,231 254 278,2,0,,0
+loc-play27,225,299,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.210935,구형·미분류,,0.345070451,3,231 255 278,2,0,,0
+loc-play27,225,299,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.210935,구형·미분류,,0.657277048,3,238 261 284,2,0,,0
+loc-play27,225,299,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.210935,구형·미분류,,0.673709,3,238 261 285,2,0,,0
+loc-play27,225,299,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.210935,구형·미분류,,0.920187831,3,243 266 290,2,0,,0
+loc-play27,225,299,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.210935,구형·미분류,,0.9530517,3,244 267 290,2,0,,0
+loc-play27,225,299,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.210935,구형·미분류,,0.0657277,3,249 273 296,2,0,,0
+loc-play27,225,299,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,3.210935,구형·미분류,,0.08215963,3,250 273 296,2,0,,0
+loc-play27,303,356,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,2.10984945,구형·미분류,,0.328638524,2,309 335,1,0,,0
+loc-play27,303,356,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,2.10984945,구형·미분류,,0.345070451,2,310 335,1,0,,0
+loc-play27,303,356,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,2.10984945,구형·미분류,,0.657277048,2,317 342,1,0,,0
+loc-play27,303,356,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,2.10984945,구형·미분류,,0.673709,2,317 343,1,0,,0
+loc-play27,303,356,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,2.10984945,구형·미분류,,0.920187831,2,322 348,1,0,,0
+loc-play27,303,356,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,2.10984945,구형·미분류,,0.9530517,2,323 349,1,0,,0
+loc-play27,303,356,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,2.10984945,구형·미분류,,0.0657277,2,329 355,1,0,,0
+loc-play27,303,356,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,2.10984945,구형·미분류,,0.08215963,2,330 355,1,0,,0
+loc-play27,360,394,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.48088,구형·미분류,,0.328638524,2,366 390,1,0,,0
+loc-play27,360,394,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.48088,구형·미분류,,0.345070451,2,366 390,1,0,,0
+loc-play27,360,394,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.48088,구형·미분류,,0.657277048,1,373,0,0,,0
+loc-play27,360,394,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.48088,구형·미분류,,0.673709,1,373,0,0,,0
+loc-play27,360,394,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.48088,구형·미분류,,0.920187831,1,378,0,0,,0
+loc-play27,360,394,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.48088,구형·미분류,,0.9530517,1,379,0,0,,0
+loc-play27,360,394,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.48088,구형·미분류,,0.0657277,1,385,0,0,,0
+loc-play27,360,394,Raon_Common_Run_946f4169,Run_F,Motion.Locomotion.Run,0.0979695842,1.48088,구형·미분류,,0.08215963,1,385,0,0,,0
+loc-play28,308,315,Raon_Common_Walk_73cc146f,Walk_F,Motion.Locomotion.Walk,0.09276108,0.2280403,구형·미분류,,0.247899175,1,310,0,0,,0
+loc-play28,316,335,Katana_Run_7af40ca5,Take_001,Motion.Locomotion.Run,0.5058712,1.09050953,구형·미분류,,0.450000018,1,324,0,0,,0
+loc-play28,316,335,Katana_Run_7af40ca5,Take_001,Motion.Locomotion.Run,0.5058712,1.09050953,구형·미분류,,0.5166667,1,328,0,0,,0

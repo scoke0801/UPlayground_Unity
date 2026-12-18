@@ -88,6 +88,47 @@ namespace UPlayGround.Data.World
         [Min(0.001f)] public float WalkCycleSpeed = 0.75f;
         [Min(0.001f)] public float RunCycleSpeed = 3.5f;
         public Vector2 PlaybackSpeedRange = new(0.35f, 1.8f);
+
+        [Header("실측 지상 보행 · 원본 두 클립이 모두 일치할 때만 적용")]
+        public AnimationClip StrideMoveClip;
+        public AnimationClip StrideFleeClip;
+        [Min(0), Tooltip("1배속에서의 보행 속도(m/s). 0이면 기존 생활 설정을 유지한다.")]
+        public float StrideMoveSpeed;
+        [Min(0), Tooltip("1배속에서의 도주 속도(m/s). 0이면 기존 생활 설정을 유지한다.")]
+        public float StrideFleeSpeed;
+        [Tooltip("비켜설 때 달리기로 전환해도 각 발의 오차가 늘지 않는 종에만 쓴다.")]
+        public bool RunWhenAvoiding;
+        [Tooltip("걷기와 도주가 같은 동작일 때 도주 진입으로 걸음을 재시작하지 않는다.")]
+        public bool SharedGroundGait;
+
+        public bool HasGroundStride => !IsFlying && UseStagedResponse && Move && Flee &&
+            StrideMoveClip == Move && StrideFleeClip == Flee;
+
+        // 경계나 도주 판단은 바꾸지 않는다. 지면에서 실제로 이동한 거리로 보이는 걸음만 선택한다.
+        public bool SelectGroundRun(float speed, bool fleeing, bool avoiding, bool running, out float cycle)
+        {
+            cycle = fleeing ? RunCycleSpeed : WalkCycleSpeed;
+            if (!HasGroundStride) return fleeing;
+            float walk = StrideMoveSpeed > 0f ? StrideMoveSpeed : WalkCycleSpeed;
+            float run = StrideFleeSpeed > 0f ? StrideFleeSpeed : RunCycleSpeed;
+            cycle = walk;
+            if (SharedGroundGait || (!fleeing && !(avoiding && RunWhenAvoiding))) return false;
+
+            // 두 클립의 허용 구간 안에서 전환한다. 겹침이 없으면 미확정 도주 원본을 우선한다.
+            float high = walk * PlaybackSpeedRange.y;
+            float low = run * PlaybackSpeedRange.x;
+            bool useRun = fleeing;
+            if (run > walk && low < high)
+            {
+                float enter = fleeing ? Mathf.Clamp(Mathf.Sqrt(walk * run), (low + high) * .5f, high) : high;
+                float exit = Mathf.Max(low, (walk + enter) * .5f);
+                useRun = speed >= enter || (running && speed > exit);
+            }
+            if (useRun) cycle = run;
+            return useRun;
+        }
+
+        [Header("지면 탐색")]
         [Min(0.01f)] public float GroundHeightTolerance = 0.6f;
         [Min(0.1f)] public float PathProbeSpacing = 1;
 

@@ -1,0 +1,4 @@
+적용 2
+재적용 0
+Assets/10.Datas/Actor/Enemy/MoonMoth/MoonMoth_Walk.asset c3c055410c2580e469098ece3db7b6c2
+Assets/10.Datas/World/Wildlife/APD_Frog.asset 4d1b78769399f3e4287bd113972441f0

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Globalization;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Animations;
 using UPlayGround.Animation;
 using UPlayGround.Data.Actor.Animation;
 using Set = UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet;
@@ -58,7 +59,7 @@ public static class StrideFilm
         float speed = F(r[7]), rate = F(r[8]), h = F(r[9]), yaw = F(r[10]);
         float zoom = F(r[11]);
         int fps = int.Parse(r[12]), frames = int.Parse(r[13]);
-        var stride = set.GetStride(key);
+
         float period = clip == motion.motionClip ? motion.Duration : clip.length;
         var util = new PreviewRenderUtility();
         var pixel = new Texture2D(Width, Height, TextureFormat.RGB24, false);
@@ -70,6 +71,7 @@ public static class StrideFilm
             var obj = util.InstantiatePrefabInScene(prefab);
             var actor = obj.GetComponentInChildren<ActorAnimator>(true);
             var rig = actor.GetComponentInChildren<Animator>(true);
+            var stride = set.GetModelStride(key, rig.avatar);
             var model = rig.transform;
             var origin = model.position - actor.transform.position;
             var orientation = model.rotation;
@@ -94,8 +96,20 @@ public static class StrideFilm
                 if (clip != motion.motionClip || stride.speed <= 0f) throw new Exception("클립과 측정값 불일치");
                 rate = Mathf.Clamp(speed / (stride.speed * size), .1f, set.maxStrideRate);
             }
+            var equipment = obj.GetComponentInChildren<UPlayGround.Components.PlayerEquipment>(true);
+            if (equipment)
+            {
+                using var props = new SerializedObject(equipment);
+                foreach (string field in new[] { "_pickaxeObject", "_fishingRodObject", "_axeObject" })
+                {
+                    var item = props.FindProperty(field)?.objectReferenceValue as GameObject;
+                    if (item && item.transform.IsChildOf(obj.transform)) item.SetActive(false);
+                }
+            }
+            var mounts = obj.GetComponentsInChildren<ParentConstraint>();
             var skin = obj.GetComponentsInChildren<SkinnedMeshRenderer>().Where(s => s.enabled && s.sharedMesh).ToArray();
-            var mesh = obj.GetComponentsInChildren<MeshRenderer>().Where(m => m.enabled && m.GetComponent<MeshFilter>()).ToArray();
+            var mesh = obj.GetComponentsInChildren<MeshRenderer>().Where(m => m.enabled && m.GetComponent<MeshFilter>() &&
+                !(equipment && r.Length > 14 && r[14] == "unarmed" && m.GetComponentInParent<ParentConstraint>())).ToArray();
             baked = skin.Select(s => new Mesh()).ToArray();
             foreach (var renderer in obj.GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
             var grid = GameObject.CreatePrimitive(PrimitiveType.Cube);
@@ -132,6 +146,25 @@ public static class StrideFilm
                         feet[j].Apply(contact.x, contact.y, set.maxPlantCorrection * size);
                     var p = feet[j].Toe.position;
                     writer.WriteLine(FormattableString.Invariant($"{i}\t{j}\t{contact.x:F5}\t{contact.y:F5}\t{p.x:F5}\t{p.y:F5}\t{p.z:F5}"));
+                }
+                // SampleAnimation은 런타임 제약을 평가하지 않는다. 단독 소스의 머리와 무기 부착점만 갱신한다.
+                foreach (var mount in mounts)
+                {
+                    if (!mount.enabled || !mount.constraintActive || !Mathf.Approximately(mount.weight, 1f) ||
+                        mount.translationAxis != (Axis.X | Axis.Y | Axis.Z) ||
+                        mount.rotationAxis != (Axis.X | Axis.Y | Axis.Z)) continue;
+                    int index = -1;
+                    for (int k = 0; k < mount.sourceCount; k++)
+                    {
+                        if (mount.GetSource(k).weight <= 0) continue;
+                        if (index != -1) { index = -1; break; }
+                        index = k;
+                    }
+                    if (index < 0) continue;
+                    var source = mount.GetSource(index).sourceTransform;
+                    if (!source || !source.IsChildOf(obj.transform)) continue;
+                    mount.transform.SetPositionAndRotation(source.position + source.rotation * mount.GetTranslationOffset(index),
+                        source.rotation * Quaternion.Euler(mount.GetRotationOffset(index)));
                 }
                 var offset = Matrix4x4.Translate(Vector3.back * z);
                 util.BeginPreview(new Rect(0, 0, Width, Height), GUIStyle.none);

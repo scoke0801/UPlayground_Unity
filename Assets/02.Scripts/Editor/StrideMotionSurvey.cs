@@ -10,6 +10,7 @@ using UnityEngine;
 using UPlayGround.Components;
 using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Gameplay.Tag;
+using UPlayGround.Gameplay.World.LivingWorld;
 using UPlayGround.MovementController;
 using Set = UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet;
 
@@ -78,10 +79,98 @@ namespace UPlayGround.Animation.Editor
             asset ? AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset)) : "";
 
         /// <summary>에셋 폴더를 가정하지 않고 액터 컴포넌트나 그 파생 프리팹을 참조하는 후보를 좁힌다.</summary>
-        internal static string[] Prefabs()
+        internal static string[] Prefabs() => Prefabs(typeof(ActorAnimator));
+
+        /// <summary>독립 NavMesh 생물은 공격용 모션 셋이 없다. 프리팹 체형과 종의 실제 지상 클립을 별도 조사한다.</summary>
+        public static string ExportWildlife(string folder = Folder + "/wildlife-input")
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
+                throw new InvalidOperationException("유휴 편집 모드에서 실행하세요.");
+            Directory.CreateDirectory(folder);
+            string status = Path.Combine(folder, "survey.txt");
+            File.WriteAllText(status, "INCOMPLETE");
+            using var output = File.CreateText(Path.Combine(folder, "tracks.tsv"));
+            output.WriteLine("prefab\tspecies\tslot\tclip\tduration\tframes\tindex\tpath\tframe\tx\ty\tz");
+            var scene = EditorSceneManager.NewPreviewScene();
+            int ground = 0, flying = 0;
+            try
+            {
+                var paths = Prefabs(typeof(WildlifeCreature));
+                for (int i = 0; i < paths.Length; i++)
+                {
+                    string path = paths[i];
+                    if (EditorUtility.DisplayCancelableProgressBar("야생동물 발 궤적", path, (float)i / paths.Length))
+                        throw new OperationCanceledException("지상 표본 수집 중단");
+                    var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                    var clone = (GameObject)PrefabUtility.InstantiatePrefab(prefab, scene);
+                    try
+                    {
+                        foreach (var animal in clone.GetComponentsInChildren<WildlifeCreature>(true))
+                        {
+                            var profile = animal.Profile;
+                            if (!profile) throw new InvalidDataException($"종 설정 누락 {path}");
+                            if (profile.IsFlying) { flying++; continue; }
+                            var rig = animal.GetComponentInChildren<Animator>(true);
+                            if (!rig || !profile.Move || !profile.Flee)
+                                throw new InvalidDataException($"지상 애니메이터·걷기·도주 누락 {path}");
+                            string prefix = AssetDatabase.AssetPathToGUID(path) + "\t" +
+                                AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(profile)) + "\t";
+                            SampleAnimal(output, animal.transform, rig, prefix + "Move", profile.Move);
+                            SampleAnimal(output, animal.transform, rig, prefix + "Flee", profile.Flee);
+                            ground++;
+                        }
+                    }
+                    finally { UnityEngine.Object.DestroyImmediate(clone); }
+                }
+                if (ground == 0) throw new InvalidDataException("지상 동물 검색 실패");
+            }
+            finally
+            {
+                EditorSceneManager.ClosePreviewScene(scene);
+                EditorUtility.ClearProgressBar();
+            }
+            output.Flush();
+            string result = $"OK 지상 {ground}개체 {ground * 2}슬롯, 비행 제외 {flying}개체";
+            File.WriteAllText(status, result);
+            return result;
+        }
+
+        static void SampleAnimal(TextWriter output, Transform root, Animator rig, string prefix, AnimationClip clip)
+        {
+            int count = Math.Max(Samples, Mathf.CeilToInt(clip.length * Samples));
+            var bones = rig.GetComponentsInChildren<Transform>(true);
+            var pose = bones.Select(b => (pos: b.localPosition, rot: b.localRotation, scale: b.localScale)).ToArray();
+            var relative = Matrix4x4.Rotate(Quaternion.Inverse(root.rotation)) * Matrix4x4.Translate(-root.position);
+            string guid = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(clip));
+            var rows = new string[bones.Length];
+            for (int i = 0; i < bones.Length; i++)
+            {
+                string path = AnimationUtility.CalculateTransformPath(bones[i], rig.transform);
+                if (path.Contains('\t') || path.Contains('\n') || path.Contains('\r'))
+                    throw new InvalidDataException($"야생동물 본 경로에 구분자가 있습니다 {rig.name}");
+                rows[i] = FormattableString.Invariant($"{prefix}\t{guid}\t{clip.length:F7}\t{count}\t{i}\t{path}\t");
+            }
+            for (int frame = 0; frame < count; frame++)
+            {
+                clip.SampleAnimation(rig.gameObject, clip.length * frame / count);
+                for (int i = 0; i < bones.Length; i++)
+                {
+                    var point = relative.MultiplyPoint3x4(bones[i].position);
+                    output.Write(rows[i]);
+                    output.WriteLine(FormattableString.Invariant($"{frame}\t{point.x:F7}\t{point.y:F7}\t{point.z:F7}"));
+                }
+            }
+            for (int i = 0; i < bones.Length; i++)
+            {
+                bones[i].SetLocalPositionAndRotation(pose[i].pos, pose[i].rot);
+                bones[i].localScale = pose[i].scale;
+            }
+        }
+
+        static string[] Prefabs(Type component)
         {
             var scripts = MonoImporter.GetAllRuntimeMonoScripts()
-                .Where(s => s && typeof(ActorAnimator).IsAssignableFrom(s.GetClass()))
+                .Where(s => s && component.IsAssignableFrom(s.GetClass()))
                 .Select(AssetDatabase.GetAssetPath).ToHashSet();
             if (scripts.Count == 0) throw new InvalidDataException("액터 스크립트 검색 실패");
             var prefabs = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets" })
@@ -161,8 +250,18 @@ namespace UPlayGround.Animation.Editor
             Transform[] bones = rig.GetComponentsInChildren<Transform>(true);
             if (!rig.isHuman)
             {
+                // 같은 리그에 제어용과 변형용 발끝이 공존하면 실제 스킨 본을 우선한다.
+                // 다른 계통의 앞발이나 가중치 있는 동명 본은 별도 측정 대상으로 남긴다.
+                var skin = new HashSet<Transform>(rig.GetComponentsInChildren<SkinnedMeshRenderer>(true)
+                    .Where(r => r.enabled && r.sharedMesh).SelectMany(r => r.bones).Where(t => t));
                 foreach (var bone in bones)
-                    if (EndPoint.IsMatch(bone.name)) yield return bone;
+                {
+                    if (!EndPoint.IsMatch(bone.name)) continue;
+                    if (bone.parent && bone.parent.name.StartsWith("MCH-", StringComparison.OrdinalIgnoreCase) &&
+                        !skin.Contains(bone) && !skin.Any(b => b.IsChildOf(bone)) &&
+                        skin.Any(b => string.Equals(b.name, "DEF-" + bone.name, StringComparison.OrdinalIgnoreCase))) continue;
+                    yield return bone;
+                }
                 yield break;
             }
             foreach (var side in new[] { HumanBodyBones.LeftFoot, HumanBodyBones.RightFoot })

@@ -200,9 +200,8 @@ namespace UPlayGround.Components
             // ─── 1) 발 애니메이션 위치 & 레이캐스트 ───
             Vector3 leftAnimPos = _animator.GetIKPosition(AvatarIKGoal.LeftFoot);
             Vector3 rightAnimPos = _animator.GetIKPosition(AvatarIKGoal.RightFoot);
-            if (_strideSource)
-                _strideSource.AlignTerrainFeet(_animator, ref leftAnimPos, ref rightAnimPos,
-                    !_forceDisabled && _reenableTimer <= 0f && _motor && _motor.GroundingStatus.IsStableOnGround);
+            if (_strideSource && _strideSource.HasTerrainStride)
+                AlignStride(ref leftAnimPos, ref rightAnimPos);
             float rootY = transform.position.y;
 
             bool leftHit = FootRay(leftAnimPos, rootY, out float leftGroundY, out Vector3 leftNorm);
@@ -351,6 +350,33 @@ namespace UPlayGround.Components
             groundY = 0f;
             normal = Vector3.up;
             return false;
+        }
+
+        // Animator IK 다음에 KCC가 루트를 화면 위치로 보간한다. 접지 기준점을 그 좌표계에서 잡은 뒤
+        // 수평 보정량만 현재 IK 공간으로 돌린다. 경사와 골반은 원래의 한 번의 풀이로 처리한다.
+        private void AlignStride(ref Vector3 left, ref Vector3 right)
+        {
+            bool grounded = !_forceDisabled && _reenableTimer <= 0f && _motor && _motor.isActiveAndEnabled &&
+                _motor.GroundingStatus.IsStableOnGround;
+            if (!grounded || !KinematicCharacterSystem.Settings || !KinematicCharacterSystem.Settings.Interpolate)
+            {
+                _strideSource.AlignTerrainFeet(_animator, ref left, ref right, grounded);
+                return;
+            }
+
+            float t = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
+            var displayPosition = Vector3.Lerp(_motor.InitialTickPosition, _motor.TransientPosition, t);
+            var displayRotation = Quaternion.Slerp(_motor.InitialTickRotation, _motor.TransientRotation, t);
+            var root = _motor.Transform;
+            var rotation = displayRotation * Quaternion.Inverse(root.rotation);
+            var baseLeft = displayPosition + rotation * (left - root.position);
+            var baseRight = displayPosition + rotation * (right - root.position);
+            var goalLeft = baseLeft;
+            var goalRight = baseRight;
+            _strideSource.AlignTerrainFeet(_animator, ref goalLeft, ref goalRight, true);
+            var inverse = Quaternion.Inverse(rotation);
+            left += inverse * (goalLeft - baseLeft);
+            right += inverse * (goalRight - baseRight);
         }
 
         private Quaternion CalculateBodyTilt(Vector3 avgNormal)

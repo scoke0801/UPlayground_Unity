@@ -2,7 +2,8 @@
 
 python -B Tools/Locomotion/report.py --out output/loc-report
 --catalog와 --survey로 입력 폴더를 바꾼다. --override는 UTF-8 CSV로 열은
-대상,키,판정,근거,증거. 대상은 셋(GUID) 또는 액터(ID), 증거는 저장소 상대 파일 경로.
+대상,키,판정,근거,증거와 선택 열 조건. 대상은 셋(GUID) 또는 액터(ID), 증거는 저장소 상대 파일 경로.
+미등록/N 조건은 등록 0건과 기존 프리팹 표본 수 N이 모두 유지될 때만 예외를 허용한다.
 완료·양호 판정에는 직접 확인한 증거 파일과 검토 기록을 연결한다.
 등록·장비별 설정은 실행 가능 경로다. 프리뷰 수치를 실제 플레이 결과로 해석하지 않는다.
 """
@@ -112,6 +113,17 @@ def settings(row, plan):
         seen.add(key)
         data[key] = dict(stride(part), fileId=clip[1], clip=clip[2])
     data = {k: d for k, d in data.items() if d["speed"] > 0}
+    # 에디터에서 적용한 아바타별 지지 구간만 읽는다. 계획에 후보가 있어도 설정으로 세지 않는다.
+    rigs = {}
+    section = re.split(r"\n  \w+:", text.partition("\n  rigStrides:")[2], 1)[0]
+    for part in section.split("\n  - avatar:")[1:]:
+        avatar = re.match(r" \{fileID: -?\d+, guid: " + GUID, part)
+        key = field(part, "_tagName").removeprefix(BASE)
+        clip = re.search(r"clip: \{fileID: (-?\d+), guid: " + GUID, part)
+        if not avatar or not clip or not key or key not in data or (avatar[1], key) in rigs:
+            issues.add("아바타 중복 또는 슬롯·원본 누락")
+            continue
+        rigs[avatar[1], key] = dict(stride(part), fileId=clip[1], clip=clip[2])
     same = hashlib.sha256(payload).hexdigest() == plan.get("sha256")
     if not plan:
         diff = "계획 없음"
@@ -132,7 +144,7 @@ def settings(row, plan):
         replacement = re.search(r"^  "+name.lower()+r"Override: .*guid: "+GUID, text, re.M)
         if replacement:
             direct[name] = replacement[1]
-    return dict(**limits, slots=data, direct=direct, walk=walk, run=run, sprint=sprint, enabled=enabled, fast=fast,
+    return dict(**limits, slots=data, rigs=rigs, direct=direct, walk=walk, run=run, sprint=sprint, enabled=enabled, fast=fast,
                 left=field(text, "leftToePath"), right=field(text, "rightToePath"),
                 diff=diff, issues=issues)
 
@@ -141,6 +153,12 @@ def verify_slot(cfg, slot, binding, bones, fit):
     """보폭 설정, Unity에서 해석한 클립, 양발과 실제 리그 길이를 비교한다."""
     issues = set()
     entry = cfg["slots"].get(slot)
+    variant = cfg.get("rigs", {}).get((bones.get("0", {}).get("avatar"), slot))
+    if variant:
+        if any(variant[k] != binding[k] for k in ("clip", "fileId")):
+            issues.add("아바타 측정 클립 변경")
+        else:
+            entry = variant
     if not entry:
         return "", 0, issues
     if "clip" in entry and (binding["complex"] == "True" or
@@ -210,6 +228,14 @@ def override(records, key, group, overrides):
         r["증거"] = ""
         if not edit:
             continue
+        condition = (edit.get("조건") or "").strip()
+        if condition:
+            dormant = re.fullmatch(r"미등록/(\d+)", condition)
+            if group != "셋" or not dormant or edit["판정"] != NA:
+                raise ValueError(f"지원하지 않는 예외 조건 {edit}")
+            if (str(r["등록경로"]) != "0" or int(r["프리팹표본"]) != int(dormant[1])
+                    or r["설정"]):
+                raise ValueError(f"미사용 판정 후 등록·표본·보폭이 바뀌어 재검사 필요 {r[key]}")
         path = Path(edit["증거"])
         if edit["판정"] not in STATES or not edit["근거"].strip() or not path.is_file():
             raise ValueError(edit)
@@ -303,6 +329,11 @@ def main():
         unseen = slots.keys() - {r["slot"] for r in group}
         if unseen:
             risks.add("보폭 원본 미확인 " + join(unseen))
+        rig_keys = c.get("rigs", {})
+        matched = {(skeleton[b["prefab"], b["actor"], b["shape"]].get("0", {}).get("avatar"), r["slot"])
+                   for r in group for b in [r["binding"]]}
+        if rig_keys.keys() - matched:
+            risks.add("아바타 측정 연결 미확인")
         plan_reason = plans.get(g, {}).get("reason", "")
         if not slots and plans.get(g, {}).get("enabled"):
             plan_reason = "미적용 · " + plan_reason
@@ -329,6 +360,7 @@ def main():
             실측슬롯=coverage(observed), 전진원속도=pace, 전진원본추정최대변위mm=drift,
             원본주의=join(v for r in observed if r["fit"] for v in r["fit"]["issue"].split("|")),
             양발설정=join(r["slot"] for r in group if r["mode"] == "양발"),
+            아바타별설정=len(rig_keys), 아바타별연결=len(rig_keys.keys() & matched),
             속도만=join(r["slot"] for r in group if r["mode"] == "속도"),
             기존IK=join(r["slot"] for r in group if r["mode"] == "IK"),
             설정="|".join(f"{k}={v['speed']:g}" for k, v in sorted(slots.items())),
@@ -355,9 +387,12 @@ def main():
         for r in group:
             risks.update(r["issues"])
             c = cfg[r["source"]]
-            if request and c["enabled"]:
-                ceilings.append((c["sprint"] if c["fast"] else c["run"])*c["maxStrideRate"])
             slot = r["slot"]
+            if request and c["enabled"] and slot == ("Sprint" if c["fast"] else "Run"):
+                # 런타임 LimitTravelSpeed와 같은 기준 다리 길이 보정. 공유 셋도 프리팹별로 다르다.
+                size = (float(r["fit"]["leg"])/c["referenceLegLength"]
+                        if r["fit"] and c["referenceLegLength"] else 1.)
+                ceilings.append((c["sprint"] if c["fast"] else c["run"])*size*c["maxStrideRate"])
             if slot not in ("Walk", "Run", "Sprint") or not r["fit"]:
                 continue
             pace = float(r["fit"]["speed"])

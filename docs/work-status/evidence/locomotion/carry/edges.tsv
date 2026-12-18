@@ -1,0 +1,15 @@
+guid	shape	prefab	leg	period	sample	root
+5992e0ba94493a14fbb3ea2be315f1df	9d43d5a83ec699fea24b43d44baa1a76	Assets/03.Prefabs/Characters/EquipmentReview/DaonHead/Npc_Daon_Head.prefab	0.7934465	0.8000001	1	0
+0d0948518ed0f944d86350bb0d3d4b3f	9d43d5a83ec699fea24b43d44baa1a76	Assets/03.Prefabs/Characters/EquipmentReview/JunWorkwear/NPC_Jun_Workwear.prefab	0.7934465	0.8000001	2	0
+5992e0ba94493a14fbb3ea2be315f1df	0441e2c663d525e26643c331fe403bed	Assets/03.Prefabs/Characters/ExternalModels/Npc/NPC_External_Honoka_Traveler/NPC_External_Honoka_Traveler.prefab	0.7201051	0.8000001	3	0
+2d1cd0815de734c47953ab7afb6ebaaa	9d43d5a83ec699fea24b43d44baa1a76	Assets/03.Prefabs/Characters/WorldResidents/r01/NPC_World_Haeri.prefab	0.7934465	0.8000001	4	0
+213932d84dc024043aa1f1fd45c912be	9d43d5a83ec699fea24b43d44baa1a76	Assets/03.Prefabs/Characters/WorldResidents/r01/NPC_World_Taeon.prefab	0.7934465	0.8000001	5	0
+5992e0ba94493a14fbb3ea2be315f1df	cd6afdb865c1b708e3e46ba5a16c0bef	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R05/NPC_Arin.prefab	0.6831566	0.8000001	6	0
+5992e0ba94493a14fbb3ea2be315f1df	a14c5b1559fc98e596408dc8494ace8b	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R05/NPC_Lian.prefab	0.6831604	0.8000001	7	0
+5992e0ba94493a14fbb3ea2be315f1df	4aaffb6dd09abe000a1d7ad2263b2f0c	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R05/NPC_MyoRyeong.prefab	0.6798949	0.8000001	8	0
+5992e0ba94493a14fbb3ea2be315f1df	f3263fd9fbe3f9f1cfabd427f250bf5b	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R05/NPC_Raon.prefab	0.7968459	0.8000001	9	0
+5992e0ba94493a14fbb3ea2be315f1df	fa63d7212ae32a52cd8cba0b15234306	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R05/NPC_Reine.prefab	0.8430665	0.8000001	10	0
+5992e0ba94493a14fbb3ea2be315f1df	692288161fde5cd4a95b1da9d8a76b05	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R05/NPC_Yura.prefab	0.6998606	0.8000001	11	0
+5992e0ba94493a14fbb3ea2be315f1df	ba33168043a9d51222b6c99f349b3f99	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R06/NPC_Myomyo.prefab	0.6947175	0.8000001	12	0
+5992e0ba94493a14fbb3ea2be315f1df	3d943ee05b3d8dc2740fedf173a31953	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R06/NPC_Sera.prefab	0.8823115	0.8000001	13	0
+5992e0ba94493a14fbb3ea2be315f1df	6ec32d3bae4d95f1f096a332d3203c26	Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R06/NPC_YeonHoa.prefab	0.8027197	0.8000001	14	0

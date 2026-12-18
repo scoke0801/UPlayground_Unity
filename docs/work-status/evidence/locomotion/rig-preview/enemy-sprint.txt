@@ -1,0 +1,6 @@
+생성 Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Common/Move_Sprint_TwoHand.asset
+Humanoid_GreatSwordAnimationSet → Move_Sprint_TwoHand
+P09_Armor06_GreatSwordAnimationSet → Move_Sprint_TwoHand
+Humanoid_SwordShieldAnimationSet → Move_Sprint_OneHand
+변경 수 3
+변경 수 0

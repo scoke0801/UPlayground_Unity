@@ -663,8 +663,11 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             bool isMoving = actualSpeed > 0.001f;
             if (isMoving)
             {
-                Play(IsFleeing ? _profile.Flee : _profile.Move);
-                float cycleSpeed = IsFleeing ? _profile.RunCycleSpeed : _profile.WalkCycleSpeed;
+                var previous = _animation.States.Current;
+                bool running = previous != null && previous.Clip == _profile.Flee;
+                bool run = _profile.SelectGroundRun(actualSpeed, IsFleeing, _activity == Activity.Avoiding, running,
+                    out float cycleSpeed);
+                Play(run ? _profile.Flee : _profile.Move);
                 var state = _animation.States.Current;
                 if (state != null && _profile.UseStagedResponse) state.Speed = Mathf.Clamp(actualSpeed / Mathf.Max(0.001f, cycleSpeed),
                     _profile.PlaybackSpeedRange.x, _profile.PlaybackSpeedRange.y);

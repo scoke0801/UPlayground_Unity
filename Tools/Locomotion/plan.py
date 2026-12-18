@@ -119,6 +119,59 @@ def measure_group(variants, reference, raw):
     return result,"속도만"
 
 
+def split_avatars(variants, reference, raw, rigs, result, reason):
+    """공통 지지가 불가능한 정면 슬롯만 같은 Avatar의 모든 체형으로 다시 측정한다."""
+    first = variants[0]
+    if (len(variants)<2 or first["slot"] not in ("Walk", "Run", "Sprint") or
+            reason not in ("속도만", "양발 속도 차이")):
+        return result, reason, []
+    groups=defaultdict(list)
+    for v in variants:
+        b=rigs.get(v["shape"])
+        if not b or b["human"]!="True" or not b["avatar"]:
+            return result, reason, []
+        groups[b["avatar"]].append(v)
+    if len(groups)<2:
+        return result, reason, []
+    # 각 Avatar에는 같은 체형·스케일이 공유할 수 있는 양발 구간만 허용한다.
+    resolved=[]
+    for avatar,group in sorted(groups.items()):
+        fit,state=measure_group(group,reference,raw)
+        if state!="양발":
+            continue
+        b=rigs[group[0]["shape"]]
+        resolved.append(dict(fit,avatar=avatar,prefab=b["prefab"],actor=b["actor"]))
+    if not resolved:
+        return result, reason, []
+    if result is None:
+        # 지지 위치가 다른 체형에서도 보폭에 합의해야 한다. 약한 합의는 자동 적용하지 않는다.
+        speeds=[float(f["speed"])*reference/float(f["leg"]) for f in variants]
+        speed=stats.median(speeds)
+        gaps=[float(f["mismatch"]) for f in variants]
+        enough=(len(groups)>=5 and len(resolved)*2>=len(groups) and
+                stats.median(gaps)<=.10 and max(gaps)<=.33)
+        all_verified=(len(groups)>=3 and len(resolved)==len(groups) and
+                      all(abs(s["speed"]/speed-1)<=.10 for s in resolved))
+        if not (enough or all_verified) or any(abs(v/speed-1)>.10 for v in speeds):
+            return None, reason, []
+        result=dict(tag="Motion.Locomotion."+first["slot"],motion=first["asset"],clip=first["clip"],
+                    fileId=first["fileId"],period=float(first["period"]),speed=round(speed,5),
+                    cycles=int(first["cycles"]),l=0.,r=0.,dl=0.,dr=0.)
+    return result, f"공통 속도·아바타별 양발 {len(resolved)}/{len(groups)}", resolved
+
+
+def forward_only(bindings):
+    """실제 전진 모션 참조만 허용한다. 방향 키 이름만 다른 별칭은 전용 모션이 아니다."""
+    if not bindings or any(r.get("map") for r in bindings):
+        return False
+    forward = {r["asset"] for r in bindings if r["slot"] in ("Motion.Locomotion.Walk", "Motion.Locomotion.Run")}
+    if not forward or "" in forward:
+        return False
+    if not all(any(r["slot"] == "Motion.Locomotion." + tag for r in bindings) for tag in ("Walk", "Run")):
+        return False
+    return all(r["asset"] in forward or r["slot"] == "Motion.Locomotion.Sprint" for r in bindings)
+
+
 def plan():
     survey = (BASE / "survey.txt").read_text(encoding="utf-8-sig")
     if not survey.startswith("프리팹 ") or (BASE/"fits.tsv").stat().st_mtime < (BASE/"survey.txt").stat().st_mtime:
@@ -137,8 +190,17 @@ def plan():
         else:
             continue
         groups[fit["guid"]][fit["slot"]].append(fit)
-    maps = {b["set"] for b in read("bindings") if b["map"]}
+    bindings = list(read("bindings"))
+    maps = {b["set"] for b in bindings if b["map"]}
+    by_set = defaultdict(list)
+    for binding in bindings:
+        by_set[binding["set"]].append(binding)
+    rigs = {b["shape"]:b for b in read("bones") if b["index"]=="0"}
     ids = {r['id']:r for r in catalog('inventory-actors') if r["database"]=="1"}
+    # 무기표상 폴백 공급과 실제 보폭 소유자를 구분한다. 실험용 프리팹 단독 표본은 보존하되 자동 적용하지 않는다.
+    registered = {a["prefab"] for a in ids.values() if a["prefab"]}
+    registered.update(b["prefab"] for b in catalog("links-bindings") if b["ids"] and b["prefab"])
+    sampled = {b.get("pace", b["set"]) for b in bindings if b["prefab"] in registered and int(b["sample"])}
     plan, notes = [], []
     for setrow in inventory:
         guid = setrow["guid"]
@@ -147,7 +209,7 @@ def plan():
         data = Path(path).read_bytes()
         entry = dict(guid=guid,path=path,sha256=hashlib.sha256(data).hexdigest(),enabled=False,reason="",
                      left="",right="",leg=0.,limit=0.,rate=0.,faceTravel=False,walkBack=0.,runStart=0.,
-                     runBack=0.,sprintStart=0.,acceleration=0.,brake=0.,slots=[])
+                     runBack=0.,sprintStart=0.,acceleration=0.,brake=0.,slots=[],rigs=[])
         plan.append(entry)
         locked = float(setrow["maxStrideRate"] or 0)>0 or float(setrow["maxPlantCorrection"] or 0)>0
         if not groups[guid]:
@@ -155,11 +217,16 @@ def plan():
             continue
         rows = groups[guid]
         owners = [ids[k] for k in setrow["actorIds"].split("|") if k in ids]
+        if guid not in sampled:
+            entry["reason"]="등록 외 프리팹만 보폭 소유"
+            continue
         npc = bool(owners) and all(a["type"]=="NPC" for a in owners)
         player = guid in maps
         if not owners or (not player and any(a["type"] in ("펫","플레이어") for a in owners)):
             entry["reason"]="스폰·전용 제어 확인"
             continue
+        # 보폭 보류 중인 지상 적도 전진 전용이면 사용자가 방향만 따로 선택할 수 있다.
+        entry["forwardOnly"] = not player and not npc and forward_only(by_set[guid])
         legs = [float(f["leg"]) for variants in rows.values() for f in variants]
         if min(legs)<.25 or max(legs)>min(legs)*1.6:
             entry["reason"]="리그 체형 확인"
@@ -167,8 +234,10 @@ def plan():
         reference = round(stats.median(legs),6)
         entry["leg"]=reference
         for slot,variants in sorted(rows.items()):
-            if npc and slot not in ("Walk","Walk.B","Run","Run.B"): continue
+            if npc and slot not in ("Walk","Walk.B","Walk.Carry","Run","Run.B"): continue
             result,reason = measure_group(variants,reference,raw)
+            result,reason,overrides = split_avatars(variants,reference,raw,rigs,result,reason)
+            entry["rigs"].extend(overrides)
             notes.append(dict(guid=guid,slot=slot,shapes=len(variants),leg=reference,
                               speed=result['speed'] if result else "",reason=reason))
             if result: entry["slots"].append(result)
@@ -177,7 +246,7 @@ def plan():
             entry["reason"]="일치하는 보폭 없음"
             continue
         pinned = sum(s["dr"]>0 for s in by_key.values())
-        entry["limit"]=round(reference*.14,5) if pinned else 0
+        entry["limit"]=round(reference*.14,5) if pinned or entry["rigs"] else 0
         walk = by_key.get("Walk",{}).get("speed",0)
         run = by_key.get("Run",{}).get("speed",0)
         sprint = by_key.get("Sprint",{}).get("speed",0)
@@ -198,7 +267,7 @@ def plan():
                 entry["reason"]="긴 이동 동작 검토"
                 continue
             request=max(float(a['run'] or 0)*float(a['chaseMultiplier'] or 0) for a in owners)
-            front_only=not any(k.startswith(("Walk.","Run.")) for k in rows)
+            front_only=entry["forwardOnly"]
             has_sprint=sprint>run*1.1
             top=sprint if has_sprint else run
             if request<=0 or request>top*1.7:
@@ -213,6 +282,8 @@ def plan():
                 entry.update(runBack=round(threshold*.90,4),sprintStart=threshold)
         entry["enabled"]=not locked
         entry["reason"]=("기존 보정 보호 " if locked else "적용 후보 ")+f"{len(by_key)}슬롯, 지지 {pinned}"
+        if entry["rigs"]:
+            entry["reason"]+=f", 아바타별 지지 {len(entry['rigs'])}건"
     (BASE/"plan.json").write_text(json.dumps(dict(version=1,entries=plan),ensure_ascii=False,indent=2),encoding="utf-8")
     save(notes,"recommendations")
     print(Counter(e["reason"] for e in plan))

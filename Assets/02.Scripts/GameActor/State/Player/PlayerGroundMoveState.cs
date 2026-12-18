@@ -17,6 +17,7 @@ namespace UPlayGround.State
         public override ActorStateId StateId => ActorStateId.GroundMove;
         
         private bool _walking;
+        private float _startTime;
         
         internal PlayerGroundMoveState(ActorMovementController controller) : base(controller)
         {
@@ -33,6 +34,7 @@ namespace UPlayGround.State
             gameActor.Tags?.AddTag(GameplayTags.State_Move);
 
             _walking = false;
+            _startTime = Time.time;
             UpdateMoveMotion();
         }
 
@@ -184,7 +186,8 @@ namespace UPlayGround.State
             if (ceiling > 0f) startRun = Mathf.Min(startRun, walk * ceiling);
             // 저속 달리기가 반속으로 남지 않게 복귀점도 두 보폭 사이에 둔다.
             float returnWalk = Mathf.Min(startRun, Mathf.Lerp(walk, startRun, .5f));
-            return walking ? requested <= startRun : requested <= returnWalk && actual <= returnWalk;
+            return walking || actual * actual < EnemyLocomotionHelper.MIN_SPEED_SQ
+                ? requested <= startRun : requested <= returnWalk && actual <= returnWalk;
         }
 
         private void UpdateMoveMotion()
@@ -196,6 +199,13 @@ namespace UPlayGround.State
             float speed = motor.BaseVelocity.magnitude;
             float requested = playerController.MoveInputVector.magnitude * GetMaxMovementSpeed();
             bool blocked = controller.GroundMotionBlocked && requested > 0f;
+            // 중립을 거쳐 벽을 따라 다시 걸을 때 단 한 프레임의 달리기 삽입을 피한다.
+            if (!blocked && Time.time == _startTime && requested > 0f &&
+                controller.TryWallStart(playerController.MoveInputVector, out var slide))
+            {
+                blocked = true;
+                speed = slide.magnitude * GetMaxMovementSpeed() * scale;
+            }
             bool stopped = blocked && speed * speed < EnemyLocomotionHelper.MIN_SPEED_SQ;
             // 벽을 비스듬히 밀면 접선을 따라가는 걸음을 고른다. 정면이 완전히 막히면 제자리 달리기를 하지 않는다.
             float actual = speed / Mathf.Max(scale, .001f);
@@ -237,7 +247,11 @@ namespace UPlayGround.State
             speed = Mathf.Min(speed, GetMaxMovementSpeed() * scale);
             bool measured = animator.TryGetStridePace(key, out float pace, out _);
             // 벽에 투영된 속도를 그대로 배율에 쓰지 않는다. 약한 입력과 이동 효과의 의도는 유지한다.
-            speed = ContactSpeed(speed, requested, measured ? pace : basis, scale, blocked);
+            // KCC 1차 응답 시간 동안은 직전 정지 프레임의 속도를 새 클립에 적용하지 않는다.
+            // 약입력은 요청 속도까지만 보완한다. 감속·입력 해제·선회에는 실속도를 유지한다.
+            bool starting = controller.StableMovementSharpness > 0f &&
+                (Time.time - _startTime) * controller.StableMovementSharpness < 1f;
+            speed = ContactSpeed(speed, requested, measured ? pace : basis, scale, blocked || starting);
             if (measured)
             {
                 animator.MotionTimelineSpeed = 1f;

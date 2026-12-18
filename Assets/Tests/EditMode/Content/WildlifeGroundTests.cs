@@ -10,6 +10,82 @@ namespace UPlayGround.Content.Tests
     /// <summary>단순화된 NavMesh 높이와 실제 지면 높이를 분리하는 접지 계약을 검사한다.</summary>
     public sealed class WildlifeGroundTests
     {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 회피_보행은_검증한_종에서만_걷기_상한을_넘어_달리기로_바뀐다(int fps)
+        {
+            var profile = ScriptableObject.CreateInstance<WildlifeProfileSO>();
+            var walk = new AnimationClip();
+            var run = new AnimationClip();
+            try
+            {
+                profile.Move = profile.StrideMoveClip = walk;
+                profile.Flee = profile.StrideFleeClip = run;
+                profile.UseStagedResponse = true;
+                profile.WalkCycleSpeed = .65f;
+                profile.RunCycleSpeed = 3.2f;
+                Assert.IsFalse(profile.SelectGroundRun(1.4f, false, true, false, out _));
+                profile.RunWhenAvoiding = true;
+                bool running = false;
+                int changes = 0;
+                for (int i = 0; i < fps; i++)
+                {
+                    float speed = i == 0 ? .9f : i % 2 == 1 ? 1.18f : 1.15f;
+                    bool next = profile.SelectGroundRun(speed, false, true, running, out float basis);
+                    Assert.That(speed / basis, Is.InRange(.35f, 1.8f));
+                    if (running != next) changes++;
+                    running = next;
+                }
+                Assert.That(changes, Is.EqualTo(1));
+                Assert.IsFalse(profile.SelectGroundRun(1f, false, true, true, out _));
+                Assert.IsFalse(profile.SelectGroundRun(.5f, true, false, false, out _));
+                Assert.IsTrue(profile.SelectGroundRun(4.8f, true, false, false, out _));
+            }
+            finally
+            {
+                Object.DestroyImmediate(walk);
+                Object.DestroyImmediate(run);
+                Object.DestroyImmediate(profile);
+            }
+        }
+
+        [Test]
+        public void 원본_동작이_바뀌거나_비행이면_수동값을_쓰고_동일_곡선은_재시작하지_않는다()
+        {
+            var profile = ScriptableObject.CreateInstance<WildlifeProfileSO>();
+            var walk = new AnimationClip();
+            var run = new AnimationClip();
+            try
+            {
+                profile.Move = profile.StrideMoveClip = walk;
+                profile.Flee = profile.StrideFleeClip = run;
+                profile.StrideMoveSpeed = 1.09f;
+                profile.WalkCycleSpeed = .8f;
+                Assert.IsFalse(profile.SelectGroundRun(.8f, false, false, false, out float basis));
+                Assert.AreEqual(.8f, basis);
+                profile.UseStagedResponse = true;
+                Assert.IsFalse(profile.SelectGroundRun(1.6f, false, true, false, out basis));
+                Assert.AreEqual(1.09f, basis);
+                profile.SharedGroundGait = true;
+                Assert.IsFalse(profile.SelectGroundRun(2f, true, false, false, out basis));
+                Assert.AreEqual(1.09f, basis);
+                profile.IsFlying = true;
+                Assert.IsTrue(profile.SelectGroundRun(2f, true, false, false, out basis));
+                Assert.AreEqual(profile.RunCycleSpeed, basis);
+                profile.IsFlying = false;
+                profile.StrideFleeClip = walk;
+                Assert.IsFalse(profile.SelectGroundRun(.8f, false, false, false, out basis));
+                Assert.AreEqual(.8f, basis);
+            }
+            finally
+            {
+                Object.DestroyImmediate(walk);
+                Object.DestroyImmediate(run);
+                Object.DestroyImmediate(profile);
+            }
+        }
+
         [TestCase(0f, 0f)]
         [TestCase(0.0005f, 0f)]
         [TestCase(0.25f, 4.5f)]

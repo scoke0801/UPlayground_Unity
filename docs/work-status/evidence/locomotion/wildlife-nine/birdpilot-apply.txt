@@ -1,0 +1,3 @@
+적용 1
+재적용 0
+Assets/10.Datas/World/Wildlife/APD_Chicken.asset dc132f51d5345cb45ae5ebea32802f05

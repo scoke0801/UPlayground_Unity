@@ -25,13 +25,90 @@ namespace UPlayGround.Animation.Editor
             public string Path;
             public readonly List<Vector3> Positions = new();
             public Matrix4x4 Matrix;
+            public string Space { get; private set; }
+            public float Error { get; private set; }
+
+            // 스킨 렌더러 행렬은 루트 본의 스케일을 포함할 수 있다. 정점과 같은 단위인지 직접 대조한다.
+            readonly List<(int index, (Transform bone, Vector3 local, float weight)[] bind)> _checks = new();
+            int _blendCount;
+
+            public void SetChecks(Transform[] bones, Vector3[] vertices, BoneWeight[] weights, Matrix4x4[] poses)
+            {
+                int step = Math.Max(1, weights.Length / 24);
+                for (int start = 0; start < weights.Length; start += step)
+                {
+                    int end = Math.Min(weights.Length, start + step);
+                    for (int i = start; i < end; i++)
+                    {
+                        var w = weights[i];
+                        int index = w.boneIndex0;
+                        if (w.weight0 < .99999f || (uint)index >= (uint)bones.Length || !bones[index]) continue;
+                        _checks.Add((i, new[] { (bones[index], poses[index].MultiplyPoint3x4(vertices[i]), 1f) }));
+                        break;
+                    }
+                }
+                if (_checks.Count >= 3) return;
+
+                // 전신을 부드럽게 스키닝한 리그에는 단일 가중치 정점이 없을 수 있다.
+                // BakeMesh와 별도로 바인드 포즈에서 각 본의 월드 좌표를 복원한 뒤 가중합을 대조한다.
+                _checks.Clear();
+                _blendCount = Renderer.quality == SkinQuality.Auto
+                    ? Mathf.Min((int)QualitySettings.skinWeights, 4) : (int)Renderer.quality;
+                for (int i = 0; i < weights.Length; i += step)
+                {
+                    var w = weights[i];
+                    var indices = new[] { w.boneIndex0, w.boneIndex1, w.boneIndex2, w.boneIndex3 };
+                    var parts = new[] { w.weight0, w.weight1, w.weight2, w.weight3 };
+                    int n = 0;
+                    float sum = 0f;
+                    while (n < _blendCount && parts[n] > 0f && (uint)indices[n] < (uint)bones.Length && bones[indices[n]])
+                        sum += parts[n++];
+                    if (n == 0 || n < _blendCount && parts[n] > 0f || !float.IsFinite(sum)) continue;
+                    var bind = new (Transform, Vector3, float)[n];
+                    for (int j = 0; j < n; j++)
+                    {
+                        int index = indices[j];
+                        bind[j] = (bones[index], poses[index].MultiplyPoint3x4(vertices[i]), parts[j] / sum);
+                    }
+                    _checks.Add((i, bind));
+                }
+            }
+
+            float MaxDistance(Matrix4x4 matrix)
+            {
+                float max = 0f;
+                foreach (var check in _checks)
+                {
+                    var expected = Vector3.zero;
+                    foreach (var part in check.bind)
+                        expected += part.bone.TransformPoint(part.local) * part.weight;
+                    var actual = matrix.MultiplyPoint3x4(Positions[check.index]);
+                    max = Mathf.Max(max, (actual - expected).sqrMagnitude);
+                }
+                return Mathf.Sqrt(max);
+            }
 
             public void Bake(Mesh buffer)
             {
                 // 스케일은 정점과 행렬 중 한 번만 적용한다.
                 Renderer.BakeMesh(buffer, false);
                 buffer.GetVertices(Positions);
-                Matrix = Renderer.localToWorldMatrix;
+                if (_checks.Count < 3) throw new InvalidDataException($"스케일 검증용 바인드 정점 부족 {Path}");
+                var tr = Renderer.transform;
+                Matrix = tr.localToWorldMatrix;
+                float error = MaxDistance(Matrix);
+                Space = "Transform";
+                if (error > .001f)
+                {
+                    // 본 계층의 배율을 정점에 이미 포함한 모델도 있다.
+                    var unscaled = Matrix4x4.TRS(tr.position, tr.rotation, Vector3.one);
+                    float other = MaxDistance(unscaled);
+                    if (other < error) { Matrix = unscaled; error = other; Space = "TR"; }
+                }
+                if (!float.IsFinite(error) || error > .001f)
+                    throw new InvalidDataException($"바인드·스킨 정점 불일치 {Path} {error * 1000:F3}mm");
+                if (_blendCount > 0) Space += $"+W{_blendCount}";
+                Error = Mathf.Max(Error, error);
             }
 
             public Vector3 World(int vertex) => Matrix.MultiplyPoint3x4(Positions[vertex]);
@@ -43,6 +120,7 @@ namespace UPlayGround.Animation.Editor
             public int Vertex;
             public float Weight;
             public string Bone;
+            public int ParentDepth;
             public Vector3 Bind;
             public float[] Heights;
         }
@@ -61,14 +139,19 @@ namespace UPlayGround.Animation.Editor
             {
                 string prefix = $"{sample}\t{Index}\t{Path}\t{Status}\tBakeMesh\t";
                 var p = Selected;
-                if (p == null) return prefix + $"\t\t\t{Candidates.Count}\t0\t\t\t\t\t\t\t{Clean(Reason)}\t\t";
+                if (p == null) return prefix + $"\t\t\t{Candidates.Count}\t0\t\t\t\t\t\t\t{Clean(Reason)}\t\t\t\t\t";
                 var b = p.Bind;
-                return prefix + Invariant($"{p.Skin.Path}\t{p.Vertex}\t{p.Weight:F6}\t{Candidates.Count}\t{p.Heights.Length}\t{Near:F6}\t{LowY:F6}\t{Gap:F6}\t{b.x:F6}\t{b.y:F6}\t{b.z:F6}\t{Clean(Reason)}\t{p.Bone}\t{FloorGap:F6}");
+                return prefix + Invariant($"{p.Skin.Path}\t{p.Vertex}\t{p.Weight:F6}\t{Candidates.Count}\t{p.Heights.Length}\t{Near:F6}\t{LowY:F6}\t{Gap:F6}\t{b.x:F6}\t{b.y:F6}\t{b.z:F6}\t{Clean(Reason)}\t{p.Bone}\t{FloorGap:F6}\t{p.Skin.Space}\t{p.Skin.Error:F7}\t{p.ParentDepth}");
             }
 
             public void Choose(float[] lowest)
             {
                 int probes = lowest.Length;
+                if (Candidates.Count > 0)
+                {
+                    int bestDepth = Candidates.Min(p => p.ParentDepth);
+                    Candidates.RemoveAll(p => p.ParentDepth != bestDepth);
+                }
                 if (Candidates.Count == 0)
                 {
                     if (Reason == "") Reason = "해당 본과 자식의 가중치가 충분한 정점 없음";
@@ -100,6 +183,7 @@ namespace UPlayGround.Animation.Editor
                 Near = (float)contact.Count(i => Selected.Heights[i] - floor[i] <= 0.01f) / contact.Length;
                 if (FloorGap > 0.05f) Reason += "스킨 전체 저점보다 높음. ";
                 if (Near < 0.75f) Reason += "저점 일관성 낮음. ";
+                if (Selected.ParentDepth > 0) Reason += "끝 본 대신 상위 본 정점. ";
                 if (Selected.Weight < 0.8f) Reason += "본 가중치 낮음. ";
                 if (Candidates.Count < 3) Reason += "후보 수 적음. ";
                 Status = Reason.Length > 0 ? "review" : "ok";
@@ -121,7 +205,7 @@ namespace UPlayGround.Animation.Editor
             using var data = File.CreateText(Path.Combine(folder, "surface.tsv"));
             using var meta = File.CreateText(Path.Combine(folder, "surface-markers.tsv"));
             data.WriteLine("sample\tindex\tframe\tx\ty\tz\tax\tay\taz");
-            meta.WriteLine("sample\tindex\tpath\tstatus\tmethod\trenderer\tvertex\tweight\tcandidates\tprobes\tnear\tlowY\tgap\tbindX\tbindY\tbindZ\treason\tbindBone\tfloorGap");
+            meta.WriteLine("sample\tindex\tpath\tstatus\tmethod\trenderer\tvertex\tweight\tcandidates\tprobes\tnear\tlowY\tgap\tbindX\tbindY\tbindZ\treason\tbindBone\tfloorGap\tspace\tcheckError\tparentDepth");
             var scene = EditorSceneManager.NewPreviewScene();
             int ok = 0, review = 0, missing = 0;
             try
@@ -300,8 +384,27 @@ namespace UPlayGround.Animation.Editor
                 foreach (var marker in markers)
                 {
                     if (!marker.Bone) continue;
-                    bool[] included = bones.Select(b => b && b.IsChildOf(marker.Bone)).ToArray();
-                    if (!included.Contains(true)) continue;
+                    var target = marker.Bone;
+                    bool[] included = bones.Select(b => b && b.IsChildOf(target)).ToArray();
+                    int depth = 0;
+                    bool HasWeight()
+                    {
+                        foreach (var w in weights)
+                            if (w.weight0 >= MinimumWeight && (uint)w.boneIndex0 < (uint)included.Length && included[w.boneIndex0]) return true;
+                        return false;
+                    }
+                    if (!HasWeight())
+                    {
+                        // 일부 모델의 발끝은 정점이 없는 종단 본이다. 상위의 직접 가중치만 보조 표본으로 남긴다.
+                        for (depth = 1; depth <= 2; depth++)
+                        {
+                            target = target.parent;
+                            if (!target || target == root) break;
+                            included = bones.Select(b => b && b == target).ToArray();
+                            if (included.Contains(true) && HasWeight()) break;
+                        }
+                        if (!target || target == root || depth > 2) continue;
+                    }
                     var paths = bones.Select(b => b ? AnimationUtility.CalculateTransformPath(b, root) : "").ToArray();
                     for (int i = 0; i < weights.Length; i++)
                     {
@@ -324,13 +427,15 @@ namespace UPlayGround.Animation.Editor
                         // 바인드 좌표는 재현용이다. 추적은 전체 가중치가 적용된 BakeMesh 결과로 한다.
                         marker.Candidates.Add(new Point
                         {
-                            Skin = skin, Vertex = i, Weight = total, Bone = paths[best],
+                            Skin = skin, Vertex = i, Weight = total, Bone = paths[best], ParentDepth = depth,
                             Bind = poses[best].MultiplyPoint3x4(vertices[i]), Heights = new float[probes]
                         });
                         used = true;
                     }
                 }
-                if (used) skins.Add(skin);
+                if (!used) continue;
+                skin.SetChecks(bones, vertices, weights, poses);
+                skins.Add(skin);
             }
             return skins;
         }

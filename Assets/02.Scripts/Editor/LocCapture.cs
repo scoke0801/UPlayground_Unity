@@ -10,6 +10,7 @@ using UnityEngine;
 using UPlayGround;
 using UPlayGround.Animation;
 using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Data.Event;
 using UPlayGround.Data.EnumType;
 using Object = UnityEngine.Object;
 
@@ -21,8 +22,11 @@ public static class LocCapture
     static readonly FieldInfo Rate = typeof(ActorAnimator).GetField("_strideRate", Private);
     static readonly FieldInfo State = typeof(ActorAnimator).GetField("_currentState", Private);
     static readonly FieldInfo Stride = typeof(ActorAnimator).GetField("_stride", Private);
+    static readonly PropertyInfo Blocked = typeof(UPlayGround.MovementController.ActorMovementController)
+        .GetProperty("GroundMotionBlocked", Private);
+    static readonly PropertyInfo Playing = typeof(ActorAnimator).GetProperty("PlayingSlot", Private);
     static readonly MethodInfo ActiveWeapon = typeof(PlayerActorAnimator).GetMethod("GetActiveWeaponTypeForMotion", Private);
-    static readonly object[] WalkSlot = { MotionTags.Walk };
+    static readonly object[] WeaponSlot = new object[1];
     static readonly Vector3 Missing = Vector3.one * float.NaN;
     static ActorAnimator target;
     static GameActor actor;
@@ -36,6 +40,8 @@ public static class LocCapture
     static RenderTexture rt;
     static Texture2D pixels;
     static StreamWriter trace, raw, feet, samples;
+    static StreamWriter events, steps;
+    static MotionEventExecutor executor;
     static string dir;
     static bool running, lateral;
     static int frame, count, generation, previous;
@@ -44,12 +50,60 @@ public static class LocCapture
     static Vector3 offset;
     public static string Status { get; private set; } = "대기";
 
+    // 스폰 명령과 다음 MCP 호출 사이에 추격이 끝나지 않도록, 미리 대기시킨 뒤 첫 편집기 틱부터 기록한다.
+    static Action armed;
+    static float framing = 1f;
+    public static bool Active => running || armed != null;
+    public static string Arm(string folder, string actorNameSubstring, int frames, string mode = "side", int fps = 30,
+        float scale = 1f, double timeout = 35)
+    {
+        if (Active || !Application.isPlaying || EditorApplication.isPaused || timeout <= 0 || Directory.Exists(folder))
+            return "녹화 대기 불가 " + Status;
+        double until = EditorApplication.timeSinceStartup + timeout;
+        Status = "스폰 대기 " + actorNameSubstring;
+        armed = () =>
+        {
+            if (!Application.isPlaying || EditorApplication.timeSinceStartup >= until)
+            {
+                Status = "스폰 대기 만료";
+                Disarm();
+                return;
+            }
+            try
+            {
+                var result = Begin(folder, actorNameSubstring, frames, mode, fps, scale);
+                if (result == "액터 없음") return;
+                Status = result;
+                Disarm();
+            }
+            catch (Exception error)
+            {
+                Status = error.ToString();
+                Disarm();
+            }
+        };
+        EditorApplication.update += CheckSpawn;
+        return Status;
+    }
+    static void CheckSpawn() => armed?.Invoke();
+    static void Disarm()
+    {
+        EditorApplication.update -= CheckSpawn;
+        armed = null;
+    }
+
     public static string Start(string folder, string actorNameSubstring, int frames, bool side)
         => Start(folder, actorNameSubstring, frames, side ? "side" : "game");
 
     // game은 게임 구도, side와 feet는 시작 시점의 측면을 따라간다. data는 렌더를 생략한다.
-    public static string Start(string folder, string actorNameSubstring, int frames, string mode, int fps = 30)
+    public static string Start(string folder, string actorNameSubstring, int frames, string mode, int fps = 30,
+        float scale = 1f)
+        => armed == null ? Begin(folder, actorNameSubstring, frames, mode, fps, scale) : "이미 스폰 대기 중";
+
+    static string Begin(string folder, string actorNameSubstring, int frames, string mode, int fps, float scale)
     {
+        if (running || !(scale > 0f) || float.IsInfinity(scale)) return "촬영 크기 확인";
+        framing = Mathf.Clamp(scale, .2f, 12f);
         if (!Application.isPlaying || EditorApplication.isPaused || running || frames < 1 || fps < 1 ||
             string.IsNullOrWhiteSpace(actorNameSubstring)) return "기록 시작 불가 " + Status;
         if (mode != "game" && mode != "side" && mode != "feet" && mode != "data") return "잘못된 촬영 모드";
@@ -77,7 +131,7 @@ public static class LocCapture
             actor = owner;
             root = owner.transform;
         }
-        if (!target) return "액터 없음";
+        if (!target || !target.GetAnimancerComponent()) return "액터 없음";
         string output = Path.GetFullPath("output") + Path.DirectorySeparatorChar;
         dir = Path.GetFullPath(folder);
         if (!dir.StartsWith(output, StringComparison.OrdinalIgnoreCase) || Directory.Exists(dir))
@@ -94,6 +148,12 @@ public static class LocCapture
             selected = Resolve(target, out weapon);
             Bind();
             Directory.CreateDirectory(dir);
+            events = File.CreateText(Path.Combine(dir, "events.csv"));
+            events.WriteLine("frame,unity,motion,clipCycles,event,start,foot,release");
+            steps = File.CreateText(Path.Combine(dir, "control.csv"));
+            steps.WriteLine("frame,unity,state,blocked,slot,clipCycles");
+            executor = target.GetComponent<MotionEventExecutor>();
+            if (executor) executor.EventExecuted += RecordEvent;
             trace = File.CreateText(Path.Combine(dir, "trace.txt"));
             raw = File.CreateText(Path.Combine(dir, "bones.csv"));
             feet = File.CreateText(Path.Combine(dir, "feet.txt"));
@@ -111,6 +171,7 @@ public static class LocCapture
             offset.y = 0;
             offset = mode == "feet" ? offset.normalized * 1.65f + Vector3.up * .24f
                 : offset.normalized * 3.2f + Vector3.up * .42f;
+            offset *= framing;
             Time.captureFramerate = fps;
             EditorApplication.playModeStateChanged += Mode;
             AssemblyReloadEvents.beforeAssemblyReload += Cleanup;
@@ -129,9 +190,12 @@ public static class LocCapture
         current = WeaponType.NoWeapon;
         if (a is PlayerActorAnimator player && player.PlayerMotionSet && player.PlayerMotionSet.motionSets != null)
         {
-            current = (WeaponType)ActiveWeapon.Invoke(player, WalkSlot);
+            var slot = (UPlayGround.Gameplay.Tag.GameplayTag)Playing.GetValue(player);
+            if (!slot.IsValid()) slot = MotionTags.Walk;
+            WeaponSlot[0] = slot;
+            current = (WeaponType)ActiveWeapon.Invoke(player, WeaponSlot);
             var set = player.PlayerMotionSet.GetActorAnimationMotionSet(current);
-            if (set && set.GetMotionSetAsset(MotionTags.Walk)) return set;
+            if (set && set.GetMotionSetAsset(slot)) return set;
             return player.PlayerMotionSet.GetActorAnimationMotionSet(WeaponType.NoWeapon) ?? set;
         }
         return a.MotionSet;
@@ -205,7 +269,7 @@ public static class LocCapture
             camera.fieldOfView = 34;
             camera.nearClipPlane = .05f;
             camera.useOcclusionCulling = false;
-            float height = view == "feet" ? .32f : .75f;
+            float height = (view == "feet" ? .32f : .75f) * framing;
             camera.transform.SetPositionAndRotation(root.position + Vector3.up * height + offset, Quaternion.LookRotation(-offset));
             camera.ResetWorldToCameraMatrix();
             camera.ResetProjectionMatrix();
@@ -224,6 +288,16 @@ public static class LocCapture
     static string Triple(Vector3 v) => FormattableString.Invariant($"{v.x:R},{v.y:R},{v.z:R}");
     static string Label(string value) => Regex.Replace(string.IsNullOrEmpty(value) ? "None" : value, @"[\s(),""\r\n]+", "_");
 
+    static void RecordEvent(MotionEventBase evt)
+    {
+        if (!running || events == null || !target || evt == null) return;
+        var state = State.GetValue(target) as AnimancerState;
+        string key = Label(target.CurrentMotionAsset ? target.CurrentMotionAsset.name : target.CurrentMotionSetName);
+        // 발 떼기 힌트와 실제 발소리 요청은 같은 타입이다. 같은 프레임에 둘 다 있어도 따로 집계한다.
+        string foot = evt is FootstepEvent step ? step.foot + "," + (step.releaseOnly ? "1" : "0") : ",";
+        events.WriteLine(FormattableString.Invariant($"{frame},{Time.frameCount},{key},{state?.NormalizedTime ?? float.NaN:R},{evt.GetType().Name},{evt.startTime:R},{foot}"));
+    }
+
     static void Save()
     {
         var set = Resolve(target, out weapon);
@@ -241,6 +315,8 @@ public static class LocCapture
         var state = State.GetValue(target) as AnimancerState;
         float n = state?.NormalizedTime ?? float.NaN;
         var motor = actor.ActorController ? actor.ActorController.Motor : null;
+        var controller = actor.ActorController;
+        steps.WriteLine(FormattableString.Invariant($"{frame},{previous},{controller?.CurrentState?.StateId},{(controller && (bool)Blocked.GetValue(controller) ? 1 : 0)},{Playing.GetValue(target)},{n:R}"));
         bool active = motor && motor.enabled;
         var velocity = active ? motor.BaseVelocity : Missing;
         bool hit = active && motor.GroundingStatus.FoundAnyGround && motor.GroundingStatus.GroundCollider;
@@ -285,6 +361,7 @@ public static class LocCapture
     }
     public static string Stop()
     {
+        if (armed != null) { Disarm(); Status = "스폰 대기 취소"; }
         if (running) Status = frame == count ? $"완료 {frame}" : $"중단 {frame}/{count}";
         Cleanup();
         return Status;
@@ -293,6 +370,8 @@ public static class LocCapture
     {
         if (!running) return;
         running = false;
+        if (executor) executor.EventExecuted -= RecordEvent;
+        executor = null;
         Time.captureDeltaTime = original;
         EditorApplication.playModeStateChanged -= Mode;
         AssemblyReloadEvents.beforeAssemblyReload -= Cleanup;
@@ -309,6 +388,8 @@ public static class LocCapture
             Close(ref raw);
             Close(ref feet);
             Close(ref samples);
+            Close(ref events);
+            Close(ref steps);
         }
     }
 

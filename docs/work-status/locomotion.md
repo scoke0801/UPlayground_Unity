@@ -1,32 +1,67 @@
 # 전체 액터 이동 보폭
 
-## 재개 지점 · 2026-12-17 00시 KST
+## 작업 중단 · 2026-12-18 00시 18분 KST
 
-**사용자 요청으로 중간 저장. 전체 작업 미완료.** 다음 검증의 첫 항목은 벽을 밀 때 보행이 느려지는 문제다. 커밋, Player 빌드, Addressables 빌드는 하지 않았다. 이 작업의 마지막 격리 Play `20261216_234323_738`은 종료했다. 공유 Editor에 이외의 세션이 있으면 중단하지 않는다.
+**사용자 요청으로 중단했다. 전체 개선 완료 전이다.** [판정표](evidence/locomotion/coverage7/progress.csv) 기준 134셋 중 43셋은 사용자 테스트 대기, 69셋은 적용 불필요, 22셋은 기술 보류다. 아래 수량은 마지막 전체 조사 시점 기준이다. 이후 운반·동물·월식나방 변경은 별도 검증했고 전체 표 재생성은 남았다. Player·Addressables 빌드와 커밋을 하지 않았다.
 
-### 어디까지 반영됐나
+**재개 첫 순서**는 단일 Editor의 사용 여부와 기존 변경을 확인하고, 전진 전용 회전 정책 초안 9개 파일의 차이를 검토한 뒤 벽과 급반전을 새 격리 Play에서 재현하는 것이다. 인계용 로컬 작업 폴더는 `output/stride/handoff-1218`이다. 소스 비교용 해시, 검토 전용 패치, EditMode 그룹 필터를 보관했다. 이전 코드 파일을 통째로 덮어쓰지 않는다. 기존 격리 세션 2개는 종료했고 다른 작업자의 Play는 종료하지 않았다.
 
-- [최근 AssetDatabase 목록](evidence/locomotion/catalog-latest.tsv)은 일반 116개와 무기표 18개다. [마지막 전체 검색](evidence/locomotion/survey-latest.txt)에서 프리팹 607개, 연결 892건, 이동 슬롯 연결 4,336건, 본 조사 기준 체형 54종, 리그·클립 791조합을 추출했다. 이전 597개·844건·4,086건·769조합보다 범위가 넓다. 프리팹 수에는 교대 모델과 등록 밖 참조도 들어간다.
-- [셋 진행표](evidence/locomotion/progress-interim.csv) · [등록 ID 진행표](evidence/locomotion/registered-interim.csv) · [분류별 집계](evidence/locomotion/totals-interim.csv) · [예외 근거](evidence/locomotion/exemptions.md) · [예외 판정 입력](evidence/locomotion/exemptions.csv). 진행표와 최근 목록의 GUID 차이 0건. **진행표의 궤적과 등록 경로는 597개 프리팹 때의 중간 판정**이다. 추가 10개를 포함한 재분석 전까지 최종 판정을 유보한다.
-- 기존 임프 1개와 이번에 설정한 37개를 합쳐 38개가 보정 설정을 가진다. 이 중 36개는 적어도 한 슬롯에 양발 설정이 있다. 38개 사용자 테스트 대기, 35개 기술 보류, 61개 접지 적용 불필요로 임시 분류했다. 무기표 18개는 마지막 분류에 포함되며, 연결된 일반 셋을 따로 검사한다. 등록 534개 중 418개가 설정된 셋에 연결된다. 개별 Play 통과 수로 세지 않는다.
-- `ActorAnimationMotionSet`, `ActorAnimator`, `PlayerActorAnimator`, `FootIKController`에 실측 보폭, 양발 독립 위상과 복수 주기, 체형 배율, 장비별 대체, 접지·해제와 무릎 보정 한도를 반영했다. 적 추격·배회·순찰·후퇴, 플레이어·동료·주민·펫의 이동 상태를 수정했다. 검병·일반 스켈레톤·궁수에 별도 달리기 또는 질주를 연결했다. 기존 임프 수동 설정은 보존했다.
-- 벽 피드백 후 `ActorMovementController.GroundMotionBlocked`와 `PlayerGroundMoveState.ContactSpeed`에 KCC 충돌 전후 판별, 정면 정지, 사선의 진행 방향·걸음 선택, 느린 배율 방지를 작성했다. 동료는 길이 막힌 프레임의 정지 유예 처리를 바꿨다. **수정 후 같은 벽에서 재촬영하지 않았다.** 적·주민의 벽 처리, IK 보간 및 발소리 루프 수정안은 아래의 미적용 초안이다.
-- EditMode 169/169 통과 기록은 확대 적용과 벽 변경 전이다. 작업 ID는 `a1171dc9540646f2bb0d061b1a50aad9`이다. 이후 Data·Actor·Editor·Ability.Tests 4개 어셈블리의 로컬 컴파일은 통과했다. 최근 전체 검색은 Unity에서 실행됐다. 최종 EditMode와 Play는 남았다.
+| 구분 | 저장된 상태 | 다음 확인 |
+|---|---|---|
+| 벽 충돌 | 사선 0.39배 달리기에서 1배 걷기로 전환. 정면은 대기. [실전 전후 영상](evidence/locomotion/wall-first/wall-first.mp4) | 첫 착지 우측 307mm와 중립 직후 1프레임 달리기에 대한 후속 보정은 Play 재촬영 전 |
+| 접지 | 38셋 발끝 95백분위 86.55→44.20mm. 대검·검방패 4셋 87.62→46.44mm. 운반 4셋 80.95→0.59mm | 각기 다른 프리뷰 표본이다. 경사·계단·전투 중 전환과 실제 발바닥 높이 확인 |
+| 전진 전용 12셋 | 12개 모두 조사 당시 해시와 일치. 회전 정책 변경과 추가 벽 하한 보정은 **미적용 초안**이다. 별도 복사본에서 Roslyn 7개 어셈블리만 통과 | 방향별 별칭을 쓰는 보스 3셋 시범, 참조·타이밍·기존 속도 보존과 재적용 0건 검증 후 확대 |
+| 검증 | Python 77건 통과. Unity 확대 350/351 후 생성 환경 수정, 관련 18/18 통과 | 동일 범위 전체 재검사, 신규 테스트와 최신 SO 반영 후 전수표 재작성 |
+| 영상 | [이전 종합본](evidence/locomotion/summary.mp4)과 위 벽 영상까지 제작 | 운반·야생동물·날개 보정과 후속 벽 수정은 이 영상에 포함되지 않는다 |
 
-### 다음 작업 순서
+### 조사 기준과 적용 범위
 
-1. **벽 정면·사선과 약입력 재현.** 같은 RiverBasin4km 격리 세션에서 라온 맨손으로 시작한다. 보행 입력 0.38, 전력 입력, 입력 해제와 반전도 분리한다. 12번은 카메라 수평 정면 4.3m에 임시 벽을 두고 정면 (0, 1) 7.1초, 사선 (0.35, 1) 3.7초, 이탈 (0, −1) 1.87초다. 13번은 같은 벽에 (−0.27, 1) 11.93초·정지 0.83초·이탈 1.4초다. 벽 크기는 21×6×0.4m, 중심은 출발점보다 0.7m 높다. 임시 벽은 저장하지 않고 없앴다. 입력 시간은 벽시계 기준이라 같은 접촉 프레임을 골라 비교한다. 사선에서 0.39배 달리기 재발, 정면 제자리 달리기, 이탈 후 배율 잔류, 약입력과 경사 오판, 방향 오차와 양발 변위를 모두 확인한다.
-2. **현재 추출본으로 계획 재생성.** 툴 런처 → 게임플레이 → 전투 → 이동 보폭 검사에서 다족·특수 리그 스킨 끝점 검사를 먼저 실행하고 보정 계획을 생성한다. 현재 `output/stride/survey.txt`와 `catalog.tsv`는 새 것이고 `fits.tsv`와 `plan.json`은 이전 것이므로 그대로 적용하지 않는다. 표면 검사가 없으면 루트에서 `uv run --offline --no-project python -X utf8 -B Tools/Locomotion/analyze.py`로 기본 분석을 진행한다. 같은 추출본의 표면 검사가 끝났으면 `--surface`를 추가한다. 결과는 `output/stride/catalog`와 `output/stride/plan.json`에 기록된다. 예외 반영은 `Tools/Locomotion/report.py --catalog output/stride/catalog --survey output/stride --override docs/work-status/evidence/locomotion/exemptions.csv --out output/loc-report`로 한다. 계획을 열고 기존값·저신뢰·미저장 보호를 확인한 뒤 대표 셋을 선택한다.
-3. **선회·재출발 및 휴머노이드 보정.** 검병 15번 136프레임, 임프 14번 짧은 보행 전환, 주민 21번 180프레임, 교대 19번 313~319프레임, 라온 20번 355~370프레임을 우선 확인한다. KCC가 Animator IK 뒤에 화면 루트를 보간하는 문제와 발소리 이벤트가 있는 루프의 시간 손실을 따로 테스트한다. 발소리 중복·누락, 공격·회피·교대 배율, MotionWarp에 영향이 없는지 본다. 다리 보정 한도를 늘려 선회 오차를 가리지 않는다.
-4. **미해결 데이터.** 맨손 공통 `6e875a`의 Run 12체형과 화린 `81fc41`의 Run 6체형은 공통 오른발 지지가 너무 짧다. 리그별 측정과 속도만 적용할 조건을 구분한다. P09 대검·검방패, 보스·푸글린은 장거리 후보의 보폭과 손 자세를 먼저 확인한다. 거미·개·그리핀·문모스·펫은 실제 지지점과 주기를 따로 본다. 식물 18개 ID의 저체력 추격 가능성과 늑대 프리팹 누락을 해결하거나 보류 근거를 유지한다.
-5. **회귀와 영상.** 적용 후 30·60·120fps 재생 검사와 EditMode 재실행, 재적용 0건 및 직렬화 차이 확인. 평지·경사·계단, 교대와 동료 추격·복귀, 일반·엘리트·보스·다수 교전을 실제 Play로 재검증한다. 1차 영상은 아래에 보존했다. 최신 동일 조건 전후 비교, 발 확대·반속, 최신 교전·종합본은 아직 제작 전이다. 마무리 때 판정표·위키와 [이동 스킬](../../.claude/skills/uplayground-locomotion/SKILL.md)에 최종 기준을 반영한다.
+- [AssetDatabase](evidence/locomotion/survey-43/catalog.tsv)와 [607개 프리팹](evidence/locomotion/survey-43/survey.txt)을 대조했다. 일반 116개와 무기표 18개, [참조 892건·이동 연결 4,359건](evidence/locomotion/survey-43/bindings.tsv), [본 조사 기준 54체형](evidence/locomotion/survey-43/bones.tsv), [리그·클립 796조합](evidence/locomotion/survey-43/fits.tsv)이다. 교대 모델과 등록 외 참조를 포함한다. [셋별](evidence/locomotion/coverage7/progress.csv) · [등록별](evidence/locomotion/coverage7/registered.csv) · [수량](evidence/locomotion/coverage7/totals.csv) · [판정 입력](evidence/locomotion/exemptions.csv)
+- 43셋에 보폭 설정이 있다. 임프는 수동값을 유지했다. 사용자 테스트 대기 43셋, 기술 보류 22셋, 해당 이동 방식에 적용 불필요 69셋이다. 등록 534개 중 446개가 설정된 셋과 연결된다. 이 수량은 운반 전 조사에 미등록 판정을 갱신한 것이며 등장·플레이 통과 수와 구분한다.
+- 보폭, 양발 독립 위상과 복수 주기, 체형 배율, 장비별 대체, 접지·해제와 무릎 보정 한도를 반영했다. 적 추격·배회·순찰·후퇴, 플레이어·동료·주민·펫의 이동 상태를 수정했다. 검병·일반 스켈레톤·궁수에 별도 달리기 또는 질주를 연결했다.
+- RiverBasin4km 라온 맨손 격리 Play `20261217_203711_556`에서 임시 벽을 제거하고 세션을 종료했다. [벽 전후 영상](evidence/locomotion/wall-first/wall-first.mp4) · [12·13과 22·23·24 기록](evidence/locomotion/wall-first/capture.csv) · [동작](evidence/locomotion/wall-first/category.csv) · [조건](evidence/locomotion/wall-first/condition.csv) · [프레임](evidence/locomotion/wall-first/samples.csv). 녹화는 1280×720, 게임 시간 30fps다. 같은 벽 크기·상대 배치와 입력 시간을 사용했다. 시작 좌표·방위와 입력이 처리된 프레임은 다르다.
+- 정면 접촉 22번 81~115프레임은 대기, 사선 23번 59~111프레임은 1.69m/s에서 걷기 1배다. 이전 13번은 같은 속도에서 달리기 0.39배였다. 23번 안정 보행의 지지 중 수평 변위 95백분위는 좌 11.7mm·우 13.6mm다. 전환 포함 왼발 최대 281mm와 출발 직전 0.1배가 남아 있다. 24번 약입력 0.38은 걷기, 강입력은 6.5m/s다. 별건 오류 `Terrain_1_4의 나무 원본이 ID 표와 다릅니다`가 한 번 기록됐다.
+- 아바타별 확장·정지형·주민·귀환·벽·발소리·KCC 보간 변경 후 Unity EditMode 175/175 통과. 작업 ID `459b77d336e842eb9f43f51d1cf90d7a`, 이전 174/174는 `6e668b35b3894420a8e5f91ffb084c00`이다. 플레이 검증과 분리한다.
+- [38셋 재생 검사](evidence/locomotion/preview-38/summary.json) · [셋별](evidence/locomotion/preview-38/sets.csv) · [실측](evidence/locomotion/preview-38/wave2.tsv) · [보폭 미설정](evidence/locomotion/preview-38/wave2.skipped.tsv). 921조합 중 발끝 438과 IK 목표 186을 각각 30·60·120fps, 1배·해당 상한, 좌우 2발로 비교했다. 지지 구간별 최대 수평 변위의 95백분위는 발끝 86.55→44.20mm, IK 목표 132.73→26.06mm다. 7,488행에서 증가 0건. 실제 발끝 최대 91.77mm 잔류, 속도 전용 151조합과 미설정 146조합은 접지 통과에서 제외했다.
+- [스킨 끝점 검사](evidence/locomotion/preview-38/surface-summary.csv) · [다리별](evidence/locomotion/preview-38/surface-feet.csv). 특수 리그 30개 표본에서 보행 속도의 프리뷰 시험 후보는 두 표본이다. 낮은 신뢰도의 지지 위상을 강제로 붙이지 않는다.
 
-### 작업 공간 인계
+### 체형별 확장
 
-- Git에서 무시되는 에셋도 있다. `git status`만 보고 작업 유무를 판단하지 않는다. `output/stride/before`의 일반 셋 116개 백업은 1차 6개 적용 뒤의 상태다. 최초 원본으로 일괄 복원하지 않는다. `appliedPlan.json`은 확대 적용 시점 계획이다.
-- `output/loc-play6`부터 `output/loc-play21`까지 원본 표본, `output/stride/play-test`의 분석 결과를 보존했다. 재측정은 새 폴더에 기록한다. 분석 명령은 `Tools/Locomotion/play_report.py --out 결과폴더 기록폴더 …`다.
-- `output/stride/handoff-1217`에 **미적용·미검증** 상태의 `검토전-런타임.patch.txt`와 `검토전-대체클립.cs.txt`를 남겼다. 다음 세션에서 현재 코드와 대조한다. 전자는 IK 보간, 발소리 루프, AI 벽 처리와 테스트 초안이다. 후자는 후보 클립 측정용 초안이다. 검증 근거로 쓰지 않는다.
-- 임시 녹화용 `Assets/02.Scripts/Editor/LocCapture.cs`와 `StrideFilm.cs`, 해당 메타를 다음 촬영을 위해 유지했다. `Tools/Locomotion`의 동명 .cs.txt와 각각 SHA-256이 같다. 촬영 종료 후 임시 파일만 정리한다.
+- [화린 및 공용 시범](evidence/locomotion/rig-preview/rig-pilot-apply.txt) · [후속 다섯 셋](evidence/locomotion/rig-preview/rig-extend-apply.txt)에서 Avatar와 클립이 일치하는 68개 조합을 추가하고 재적용 변경 0건을 확인했다. [시범 프리뷰](evidence/locomotion/rig-preview/summary.json) · [셋별](evidence/locomotion/rig-preview/sets.csv). 222조합 중 실제 발끝 158조합의 95백분위는 84.37→37.24mm, IK 목표 33조합은 98.2→0mm다. IK 목표 오차로 실제 관절 변위를 판단하지 않는다.
+- [질주 연결](evidence/locomotion/rig-preview/enemy-sprint.txt) 뒤 607개 프리팹의 이동 연결 4,359건, 796조합을 다시 측정했다. [P09 대검 적용](evidence/locomotion/blade-pilot/blade-pilot-apply.txt)과 [재생 검사](evidence/locomotion/blade-pilot/summary.json)에서 25동작 300행, 95백분위 86.54→68.40mm, 후진 최대 78.35mm다. 증가 0건, 무릎 각도 차이 최대 25.001°, 뼈 길이 오차 최대 0.0028mm다.
+- 조사에서 상속한 질주 슬롯을 적용 시 누락하는 문제를 수정했다. 실패한 세 셋의 원본 바이트와 Unity 메모리 복구를 확인 후 [다시 적용](evidence/locomotion/blade-preview/blade-all-v3-apply.txt)했다. [대검·검방패 네 셋](evidence/locomotion/blade-preview/summary.json) · [셋별](evidence/locomotion/blade-preview/sets.csv) · [재생 원시값](evidence/locomotion/blade-preview/blade-4.tsv). 175조합 중 173조합 2,076행의 발끝 변위 95백분위는 87.62→60.43mm다. 증가 0행, 최대 78.35mm, 속도 전용 2조합은 별도다. 뒤꿈치 구름 조정 전의 기준이다.
+- 등록 액터와 분리한 [야생동물 조사](evidence/locomotion/wildlife-first/summary.json) · [프리팹](evidence/locomotion/wildlife-first/wildlife.csv) · [종별 속도](evidence/locomotion/wildlife-first/profiles.csv) · [클립](evidence/locomotion/wildlife-first/clips.csv). 지상 16종·24프리팹, 비행 5종·5프리팹, 지상 9종·15프리팹의 회피 속도가 걷기 상한을 초과한다. 출현과 실제 발 미끄러짐은 별도 확인한다.
+- [스킨 30개 표본](evidence/locomotion/skin-space/surface.txt) · [정점 172개](evidence/locomotion/skin-space/surface-markers.tsv) · [특수 다리별](evidence/locomotion/skin-space/points.tsv) · [셋·슬롯별](evidence/locomotion/skin-space/rigs.tsv). 스킨에 포함된 배율을 바인드 좌표에서 확인했다. 행렬을 선택한 검증점 최대 차이 0.0033mm. 직접 후보 54, 검토 112, 누락 6. 새로 찾은 상위 본 정점 14개는 검토 대상으로 남겼다. 거미 하수인 8발 2회 지지 1.744m/s, 새끼 식인 식물 달리기 4발 1회 지지 1.549m/s는 속도 전용 시험 후보이고 접지 통과에서 제외했다.
+
+- [발끝을 축으로 뒤꿈치를 드는 보정](evidence/locomotion/heel-pilot/summary.json) · [4셋 비교](evidence/locomotion/heel-pilot/sets.csv) · [원시값](evidence/locomotion/heel-pilot/heel-pilot.tsv). 같은 대검·검방패 셋의 발끝 변위 95백분위는 87.62→60.43→46.44mm, 최대 119.25→78.35→73.18mm다. 발목 각도 변화 최대 8°, 뒤꿈치 13.46mm, 발끝 높이 변화 0.53mm, 무릎 25.216°, 다리 길이 변화 0.133mm다. 속도만 측정한 2조합은 제외했다. Unity EditMode 179/179, 건너뜀 0. 작업 ID `80a3b4f298744139bdee88843220cd5e`이다.
+- [운반 보행 4셋·14조합](evidence/locomotion/carry/edges.tsv) · [발별 분석](evidence/locomotion/carry/compare.json). 전용 걷기 루트 속도 0, 실측 1.63~2.18m/s. 기존 일과가 따로 지정한 동작과 일치하는 경우만 보정한다. [독립 야생동물 48슬롯 추출](evidence/locomotion/wildlife-first/survey.txt) 후 [16종·48동작](evidence/locomotion/wildlife-before/species.csv) · [체형별](evidence/locomotion/wildlife-before/samples.csv) · [발별](evidence/locomotion/wildlife-before/contacts.csv) · [회피 전환](evidence/locomotion/wildlife-before/avoidance.csv)을 분석했다. 160발 중 148발의 지지 후보 156구간을 검출했다. 기존 평상·회피 양쪽에서 측정한 발이 하나도 악화하지 않는 걷기 시범 후보는 멧돼지·닭·사슴·염소·늑대 8체형 26발이다. 기어가기·도약·비행을 분리했다.
+
+### 벽·교전과 전환
+
+- RiverBasin4km 격리 Play `20261217_231057_748`를 종료했다. [녹화별](evidence/locomotion/field-4/capture.csv) · [조건별](evidence/locomotion/field-4/condition.csv) · [프레임별](evidence/locomotion/field-4/samples.csv) · [세션 25~30](evidence/locomotion/field-4/summary.json) · [슬롯·벽](evidence/locomotion/field-4/segments.csv) · [반복](evidence/locomotion/field-4/loops.csv). 같은 파일의 12·13과 22~24는 이전 세션이다.
+- 25번 정면 차단 112~188은 KCC 0m/s에 실제 Idle, 26번 사선 128~304는 1.69m/s에 Walk 1배였다. 25~27번 차단 중 이동 244프레임은 모두 1배 이상이다. 26번 착지부터 정속인 표본에서만 발끝 XZ 변위의 95백분위가 좌 1.70mm·우 4.42mm다. 진입 선회 중 첫 착지는 우 307mm 이상 밀린다. 25번 중립 직후 192에서만 Run이 한 프레임 끼었다. 27번 출발 1배, 최고 1.50배, 전력 6.5m/s다.
+- 28번은 시간 정지 0~303 제외, 무기 전환 뒤 317의 Run 0.548배를 확인했다. 피격 21프레임은 이동 배율 1이다. 30번은 사망 520프레임이라 락온 통과가 아니다. 치트 회복 후 HP 120/120인데 Death에 머물렀다. 사망 복귀는 별건으로 남기고 새 세션에서 재시험한다. 이 맵에서 지형 나무 ID 오류 1건도 재현됐다.
+- 29번은 [시작 체력 32%](evidence/locomotion/field-4/plant29start.txt)에서 [끝](evidence/locomotion/field-4/plant29end.txt)까지 소환과 투사체 공격 163프레임 이동 배율 1, 유효 위치 차분 315표본의 수평 이동 합계 0m다. 원본 추격 배율 1.2·실효 0이다. 32~34번은 치트 회복 후 공격 대상의 상태가 Death인 조건이다. 몬스터 자체 동작만 확인했다. 월식나방 32번의 루프 경계에서 루트를 뺀 왼발 변위가 달리기 5.02m·걷기 2.46m였다. 거미 하수인 33번 순찰 최대 3.25m/s, 새끼 식인 식물 34번 측면 접근 7.04m/s다.
+- 이후 중립 직후 첫걸음·차단 선회 시 새 착지 위상, AI의 짧은 걸음 전환, 운반 걷기와 동물 보정 필드를 반영했다. Unity EditMode 227/227 통과 `66e524f47a3448f8afbd39779af87635`. 운반·작업점 검사 확대 후 351건 중 350건 통과 `bec00bf1d67d4d4e8edaa0c83c25744a`. 신규 운반 테스트가 NPC를 생성할 때 구체 콜라이더가 없어 실패했다. 테스트용 CapsuleCollider를 추가해 NpcGroundMotionTests와 NpcWorkAlignmentTests 18/18 통과 `5ca85ccf126449329a9c9f0dbb179239`. 351건 전체 재실행은 남았다. 반복 경계와 야생동물 전환 검사를 포함한 Python 회귀 77건 통과.
+
+### 운반·야생동물·미등록 참조
+
+- 운반용 이동 태그 누락 때 저장 전 실패를 재현하고 원래 파일과 메모리가 유지됨을 확인했다. 레지스트리 보완 후 [시범 적용](evidence/locomotion/cargo/carry-new-apply.txt), [두 셋 추가](evidence/locomotion/cargo/carry-group-apply.txt), [같은 모션을 상속하는 셋의 실측값 추가](evidence/locomotion/cargo/carry-inherit-apply.txt). 재적용 변경 0건. 공용 모션을 상속한 셋의 보폭은 실제 체형에서 별도로 계산한다. 일과에 명시한 운반 모션이 정확히 같은 경우에만 보폭을 사용한다.
+- [운반 전용 재생](evidence/locomotion/cargo/carry-combined.tsv)에서 4셋 11체형의 14조합을 양발·30/60/120fps·1배와 개별 상한에서 평가했다. 지지 중 발끝 최대 수평 변위 168행의 95백분위 80.949→0.593mm, 최대 84.572→7.567mm, 악화 0, 무릎 변화 최대 24.38°, 다리 길이 오차 최대 0.0415mm. 일반 보행 포함 [시범](evidence/locomotion/cargo/pilot.json)과 [확대](evidence/locomotion/cargo/extra.json) 집계는 구분한다. [모건 화물 작업점](npc-work-alignment.md)의 잘못된 33자리 GUID와 두 참조를 함께 고쳤다.
+- 야생동물은 [시범 닭](evidence/locomotion/wildlife-nine/birdpilot-apply.txt)과 [후속 8종](evidence/locomotion/wildlife-nine/wild8-apply.txt)을 별도로 적용했다. [29개체](evidence/locomotion/wildlife-nine/inventory.json) 중 [지상 24개체의 48조합](evidence/locomotion/wildlife-nine/survey.txt)을 다시 추출했다. [회피 시 상한 초과](evidence/locomotion/wildlife-nine/avoidance.csv)는 9종에서 3종으로 감소했다. 개구리·거위·토끼는 별도 보행 검토가 필요하다. [다리별](evidence/locomotion/wildlife-nine/contacts.csv) · [종별](evidence/locomotion/wildlife-nine/species.csv) · [정속 계산](evidence/locomotion/wildlife-nine/summary.json). 실제 교차 전환과 조향은 포함하지 않았다.
+- [파생본 세 개](evidence/locomotion/wildlife-nine/planes-pre-apply.txt)로 [월식나방 달리기](evidence/locomotion/wildlife-nine/moon-run-apply.txt)와 [걷기·개구리 도주](evidence/locomotion/wildlife-nine/moon-walk-frog-apply.txt)의 자식 본 전진 중복을 제거했다. 원본과 지상 속도는 보존했다. 월식나방 달리기 96등분에서 양손의 경계 한 간격 이동량이 5.27m에서 약 8mm로 줄었다.
+- 월식나방 파생본에서 보조 날개 회전의 반복 횟수를 맞췄다. [달리기](evidence/locomotion/moon-loop/repeat-pilot-apply.txt)와 [걷기](evidence/locomotion/moon-loop/repeat-walk-apply.txt)는 각각 재적용 변경 0건. [원본 5체형](evidence/locomotion/moon-loop/before.csv) 중 [대표 한 리그](evidence/locomotion/moon-loop/bindings.tsv)를 대조했다. 달리기 보조 날개의 경계 한 간격 이동량은 [제자리화 직후](evidence/locomotion/moon-loop/moon-pilot.csv) 최대 779.28mm에서 [주기 조정 후](evidence/locomotion/moon-loop/moon-closed.csv) 73.37mm다. 양손과 날개는 주기 내부 최대치와 비슷하거나 그 이하다. 왼발 걷기와 양발 달리기 3행은 19.12~25.43mm로 남았다. 지면 미끄러짐과 구분한다.
+- [전체 반복 경계 검사](../../Tools/Locomotion/loopcheck.py)를 일괄 분석에 연결했다. 기존 원본 추출의 1,704행 중 424행이 검토 대상이다. 경계에서 한 간격 이동량이 주기 내부 최대의 1.5배를 넘고 차이도 5mm를 넘는 경우다. 한 클립을 공유하는 체형을 포함하며 최신 전수 재추출 전 수치다.
+- 개구리까지 [야생동물 보폭 10종](evidence/locomotion/wildlife-ten/inventory.json)을 적용했다. 도주만 2.021355m/s 기준으로 [재적용 변경 0건](evidence/locomotion/wildlife-ten/frog-paced-apply.txt). 목표 1m/s와 기존 수동값은 유지했다. 같은 제자리 파생본에서 [3개 외형 각 4발](evidence/locomotion/wildlife-ten/points.csv)의 정속 추정 최대 변위가 수동 기준 320.53mm에서 41.59mm로 줄었다. [회피](evidence/locomotion/wildlife-ten/avoidance.csv)의 상한 초과는 여전히 개구리·거위·토끼 3종 6개체다. [전환 검토](evidence/locomotion/wildlife-ten/transitions.csv) · [도약 모의 계산](evidence/locomotion/wildlife-ten/dynamics.csv) · [보정 한계](evidence/locomotion/wildlife-ten/bounded.csv). 회피에 도주 동작을 일괄 적용하지 않았다.
+- [현행 등록 외 경로](evidence/locomotion/exemptions.md) 9셋 중 8셋은 제작 입력·구 씬·실험 프리팹·현재 미연결이다. 예외표에 등록 수·프리팹 표본 수·설정 유무 검사를 추가했다. 나머지 전투 늑대는 원본 FBX가 있으나 스폰 프리팹 GUID가 해석되지 않는다.
+
+### 다음 순서
+
+1. `face9` 초안의 변경분을 현재 소스와 대조한다. `StrideCalibration.ApplyFacing`은 미반영이다. 임시 계획 `audit/facing9/plan.json`에서 SoulEater·TerrorBringer·Usurper의 후진 별칭을 다시 확인하고 시범 적용한다. 후속 후보는 ChildPlant·SpiderMinion·SpiderQueen·DitchDog·FoeCreature·LavaBrute·MoonMoth·Puglin·StumpTreant다. 전진 전용 회전만으로 실측 보폭이 해결됐다고 판정하지 않는다.
+2. 전체 EditMode 재실행 후 새 격리 Play에서 라온 정면·사선 벽과 약입력·급반전부터 25~27번과 대조한다. 첫 착지와 중립 재입력, 무기 전환 0.548배, 락온 후진·측면·공격·회피, 경사·계단, 교대·동료 접근·복귀·다수 교전, AI 벽 대응·발소리를 확인한다. 정지와 사망 표본은 분리한다. 녹화 35번부터 빈 번호를 확인한다.
+3. 다족 7셋 9개 리그·클립 조합의 입력을 별도로 보존했다. 33·34번은 발 좌표 표본이 없어 실전 속도만 유효하다. 기존 스킨 속도 후보는 거미 하수인 1.744m/s와 새끼 식인 식물 1.549m/s다. 중복 본을 제거해 다시 추출하고 각 발의 지지 순서·보폭·변형을 비교한다. 그리핀, 펫 원숭이, 늑대 누락 참조와 별도 후보, 보스·푸글린·화린과 맨손 리그의 장거리 후보·손 자세, 고정 식물의 나머지 저체력 상태도 남았다.
+4. 최신 AssetDatabase와 스킨 끝점을 전수 재추출하고 보정 재적용 0건, 30·60·120fps, 발끝·IK 목표 구분, 제외 사유와 등록별 수량을 갱신한다. [이동 스킬](../../.claude/skills/uplayground-locomotion/SKILL.md)에 추가 검사와 최종 절차를 반영한다. 현재 종합본과 별도로 최신 전후 정속·0.5배속, 측면 확대와 교전 영상을 제작한다.
+5. Git에서 무시되는 에셋이 있다. 일반 셋 116개 작업용 백업은 1차 6개 적용 뒤의 상태다. 최초 원본으로 일괄 복원하지 않는다. 기존 미커밋 변경과 다른 작업자의 Editor 세션을 보존한다.
 
 ## 조사 경과
 

@@ -1,0 +1,1 @@
+Monster_Plant_V1(Clone) 0.320 (2320.0940, 36.0671, 980.1849) False => 0.320 (2320.0940, 36.0671, 980.1849) False rawPhase 1.2 effective 0 check

@@ -101,10 +101,8 @@ namespace UPlayGround.State
 
             Vector3 direction = motor.GetDirectionTangentToSurface(
                 GetDirectionToOrigin(), motor.GroundingStatus.GroundNormal);
-            currentVelocity = Vector3.Lerp(
-                currentVelocity,
-                direction * (npcController.MaxWalkMoveSpeed * WalkSpeedScale),
-                1f - Mathf.Exp(-npcController.StableMovementSharpness * deltaTime));
+            currentVelocity = ApproachOnFoot(currentVelocity, direction * (npcController.MaxWalkMoveSpeed * WalkSpeedScale),
+                HorizontalDistance(motor.TransientPosition, _reaction.OriginPosition) - ArrivalDistance, deltaTime);
         }
 
         private Vector3 GetDirectionToOrigin()

@@ -51,6 +51,11 @@ namespace UPlayGround.State
 
             if (_landAnimDone)
             {
+                if (controller is EnemyMovementController { IsStationary: true })
+                {
+                    controller.TransitionToState(ActorStateId.Idle);
+                    return;
+                }
                 controller.TransitionToState(
                     ActorStateId.Chase,
                     EnemyChaseContext.Default);

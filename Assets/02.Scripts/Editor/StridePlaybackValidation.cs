@@ -22,7 +22,7 @@ namespace UPlayGround.Animation.Editor
         {
             public StrideFoot solver;
             public int index;
-            public float before, after, lengthError, bendChange, correction;
+            public float before, after, lengthError, bendChange, correction, ankleAngle, toeHeight, heelLift;
             Vector3 _before, _after;
             int _last = int.MinValue;
             public int windows, steps;
@@ -48,8 +48,13 @@ namespace UPlayGround.Animation.Editor
                 }
                 else
                 {
+                    var original = ankle.rotation;
+                    float height = ankle.position.y;
                     solver.Apply(phase, contact.y, limit);
                     result = toe.position;
+                    toeHeight = Mathf.Max(toeHeight, Mathf.Abs(result.y - source.y));
+                    heelLift = Mathf.Max(heelLift, ankle.position.y - height);
+                    ankleAngle = Mathf.Max(ankleAngle, Quaternion.Angle(original, ankle.rotation));
                     lengthError = Mathf.Max(lengthError, Mathf.Abs(Vector3.Distance(hip.position, knee.position) - upper));
                     lengthError = Mathf.Max(lengthError, Mathf.Abs(Vector3.Distance(ankle.position, knee.position) - lower));
                     bendChange = Mathf.Max(bendChange, Mathf.Abs(Vector3.Angle(hip.position - knee.position,
@@ -89,9 +94,9 @@ namespace UPlayGround.Animation.Editor
 
         static void Check(StreamWriter writer, ActorAnimator actor, Set set, GameplayTag key, string label)
         {
-            var stride = set.GetStride(key);
             var motion = set.GetMotionSet(key)?.motions?.FirstOrDefault();
             var rig = actor.GetComponentInChildren<Animator>(true);
+            var stride = set.GetModelStride(key, rig ? rig.avatar : null);
             if (stride.speed <= 0f) return;
             if (!rig || motion?.motionClip == null || motion.Duration <= 0f)
             {
@@ -145,22 +150,23 @@ namespace UPlayGround.Animation.Editor
                 foreach (var f in feet)
                 {
                     string mode = terrain ? "IK 목표" : "발끝";
-                    writer.WriteLine(FormattableString.Invariant($"{label}\t{mode}\t{fps}\t{rate}\t{f.index}\t{stride.speed * size:F5}\t{f.windows}\t{f.steps}\t{1000 * f.before:F3}\t{1000 * f.after:F3}\t{1000 * f.correction:F3}\t{1000 * f.lengthError:F4}\t{f.bendChange:F3}"));
+                    writer.WriteLine(FormattableString.Invariant($"{label}\t{mode}\t{fps}\t{rate}\t{f.index}\t{stride.speed * size:F5}\t{f.windows}\t{f.steps}\t{1000 * f.before:F3}\t{1000 * f.after:F3}\t{1000 * f.correction:F3}\t{1000 * f.lengthError:F4}\t{f.bendChange:F3}\t{f.ankleAngle:F3}\t{1000 * f.toeHeight:F4}\t{1000 * f.heelLift:F4}"));
                 }
             }
         }
 
-        public static string Run(string[] selected = null, string output = "output/stride/playback.tsv")
+        public static string Run(string[] selected = null, string output = "output/stride/playback.tsv",
+            string survey = "output/stride")
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling)
                 throw new InvalidOperationException("유휴 편집 모드에서 실행하세요.");
             // 같은 골격이어도 지형 IK와 이동 설정이 다르면 별도 프리팹으로 확인한다.
             var profiles = new Dictionary<(string, string), string>();
-            foreach (var b in File.ReadLines("output/stride/bones.tsv").Skip(1).Select(s => s.Split('\t')))
+            foreach (var b in File.ReadLines(Path.Combine(survey, "bones.tsv")).Skip(1).Select(s => s.Split('\t')))
                 profiles.TryAdd((b[0], b[1]), string.Join("\t", b, 5, 6));
             var jobs = new Dictionary<(string, string, string, string), string[]>();
             var sets = new Dictionary<string, Set>();
-            foreach (var r in File.ReadLines("output/stride/bindings.tsv").Skip(1).Select(s => s.Split('\t')))
+            foreach (var r in File.ReadLines(Path.Combine(survey, "bindings.tsv")).Skip(1).Select(s => s.Split('\t')))
             {
                 string guid = r.Length > 20 ? r[20] : r[5];
                 if (selected != null && !selected.Contains(guid)) continue;
@@ -170,7 +176,9 @@ namespace UPlayGround.Animation.Editor
                 jobs.TryAdd((guid, r[7], r[2], profiles[(r[0], r[1])]), r);
             }
             using var writer = File.CreateText(output);
-            writer.WriteLine("guid\tslot\tshape\tprefab\tmode\tfps\trate\tfoot\tspeed\twindows\tsteps\tbefore_mm\tafter_mm\toffset_mm\tlength_mm\tangle_delta");
+            using var skipped = File.CreateText(Path.ChangeExtension(output, "skipped.tsv"));
+            skipped.WriteLine("guid\tslot\tshape\tprefab\treason");
+            writer.WriteLine("guid\tslot\tshape\tprefab\tmode\tfps\trate\tfoot\tspeed\twindows\tsteps\tbefore_mm\tafter_mm\toffset_mm\tlength_mm\tangle_delta\tankle_delta\theight_mm\theel_mm");
             var scene = EditorSceneManager.NewPreviewScene();
             int done = 0;
             try
@@ -190,10 +198,25 @@ namespace UPlayGround.Animation.Editor
                             var actor = (row[1] == "" ? clone.transform : clone.transform.Find(row[1]))?.GetComponent<ActorAnimator>();
                             var set = sets[guid];
                             var key = StrideMotionSurvey.MovementKeys(set, null).FirstOrDefault(k => k.TagName == tag);
-                            if (key == default) continue;
+                            string label = $"{guid}\t{tag}\t{shape}\t{path}";
+                            if (key == default)
+                            {
+                                skipped.WriteLine(label + "\t슬롯 키 없음");
+                                continue;
+                            }
                             if (!actor || AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(set.GetMotionSetAsset(key))) != row[8])
                                 throw new InvalidDataException("적용 후 방향별 궤적을 다시 내보내세요. " + path + " " + tag);
-                            Check(writer, actor, set, key, $"{guid}\t{tag}\t{shape}\t{path}");
+                            // 같은 모션 에셋 안에서 클립만 교체한 경우에도 구형 표본으로 합격 처리하지 않는다.
+                            var clip = set.GetMotionSet(key)?.motions?.FirstOrDefault()?.motionClip;
+                            if (!clip || !AssetDatabase.TryGetGUIDAndLocalFileIdentifier(clip, out string clipId, out long fileId) ||
+                                clipId != row[9] || fileId.ToString(CultureInfo.InvariantCulture) != row[10])
+                                throw new InvalidDataException("클립 교체 후 표본을 갱신하세요. " + path + " " + tag);
+                            if (set.GetStride(key).speed <= 0f)
+                            {
+                                skipped.WriteLine(label + "\t보폭 미설정");
+                                continue;
+                            }
+                            Check(writer, actor, set, key, label);
                         }
                         writer.Flush();
                     }

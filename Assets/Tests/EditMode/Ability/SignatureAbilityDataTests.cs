@@ -124,7 +124,7 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 화살비와_토네이도는_독립된지면장판이며_최대틱수와_사망회수를_가진다()
+        public void 보존한_화살비원본과_토네이도는_지면장판의_최대틱수와_사망회수를_가진다()
         {
             foreach (var expected in new[]
             {
@@ -266,8 +266,41 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 새궁극기는_원본의_타격페이즈별횟수와_투사체정의를_보존한다()
+        public void 활_궁극기는_한발이_지면에_멈춘_뒤_폭발할때만_범위피해를_준다()
         {
+            var ability = Definition("SeolA").abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate);
+            var payload = (UPlayGroundMotionAbilityPayloadSO)ability.variants.Single().executionPayload;
+            var phase = payload.attackInfo.baseInfo.hitPhases.Single();
+            var spawn = AllEvents(LiveMotion("SeolA").motionSet).OfType<SpawnProjectileEvent>().Single();
+            var definition = Projectile("Projectile_SeolA_Dive");
+            Assert.That(spawn.projectileDefinition, Is.SameAs(definition));
+            Assert.That(phase.projectileDefinition, Is.SameAs(definition));
+            Assert.That(spawn.spawnPattern, Is.TypeOf<SingleShotPattern>());
+            Assert.That(spawn.projectTargetToGround, Is.True);
+            Assert.That(spawn.targetMode, Is.EqualTo(ProjectileTargetMode.TargetPosition));
+            Assert.That(definition.motion, Is.TypeOf<ArcProjectileMotion>());
+            var arc = (ArcProjectileMotion)definition.motion;
+            Assert.That(arc.flightTimeMode, Is.EqualTo(ProjectileArcFlightTimeMode.Fixed));
+            Assert.That(arc.arcHeight, Is.Zero);
+            Assert.That(definition.lifetime, Is.GreaterThan(arc.fixedFlightTime));
+            // 화살이 박힌 뒤 마지막 0.1초 동안 착탄점에 머물고 만료 시 폭발한다.
+            Assert.That(arc.progressCurve.Evaluate(.5f), Is.InRange(0.01f, .99f));
+            Assert.That(arc.progressCurve.Evaluate(1f - .1f / arc.fixedFlightTime), Is.EqualTo(1f).Within(.001f));
+            Assert.That(arc.progressCurve.Evaluate(1f), Is.EqualTo(1f).Within(.001f));
+            Assert.That(definition.ignoreFlightContacts, Is.True);
+            Assert.That(definition.behaviors.Single(), Is.TypeOf<DetonateProjectileBehavior>());
+            var impact = definition.GetBehavior<DetonateProjectileBehavior>();
+            Assert.That(impact.onHit, Is.False);
+            Assert.That(impact.onExpire, Is.True);
+            Assert.That(impact.radius, Is.EqualTo(4f));
+            Assert.That(definition.detonationEffectKey, Is.Not.Empty);
+        }
+
+        [Test]
+        public void 새궁극기는_원본의_타격페이즈별횟수와_지정한_투사체정의를_사용한다()
+        {
+            var rain = Projectile("Projectile_BowSignatureRain");
+            var dive = Projectile("Projectile_SeolA_Dive");
             foreach (string character in Characters)
             {
                 string weapon = Definition(character).defaultWeaponType.ToString();
@@ -276,7 +309,8 @@ namespace UPlayGround.Ability.Tests
                 MotionEventBase[] after = AllEvents(LiveMotion(character).motionSet).ToArray();
                 CollectionAssert.AreEquivalent(before.OfType<BeginCollisionEvent>().Select(e => e.hitPhaseIndex),
                     after.OfType<BeginCollisionEvent>().Select(e => e.hitPhaseIndex), character + " 충돌 페이즈/횟수");
-                CollectionAssert.AreEquivalent(before.OfType<SpawnProjectileEvent>().Select(e => (e.hitPhaseIndex, e.projectileDefinition)),
+                CollectionAssert.AreEquivalent(before.OfType<SpawnProjectileEvent>().Select(e =>
+                        (e.hitPhaseIndex, e.projectileDefinition == rain ? dive : e.projectileDefinition)),
                     after.OfType<SpawnProjectileEvent>().Select(e => (e.hitPhaseIndex, e.projectileDefinition)), character + " 투사체 페이즈/횟수/정의");
             }
         }

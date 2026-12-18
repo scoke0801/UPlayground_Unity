@@ -67,6 +67,9 @@ MonoBehaviour:
   - key: LootArrival
     prefab: {fileID: 4231482995727018640, guid: cd799f62aab418c4d8efed7992b9f568, type: 3}
     description: "\uC804\uB9AC\uD488 \uBB36\uC74C \uB3C4\uCC29 \uAC15\uC870"
+  - key: SeolA_DiveImpact
+    prefab: {fileID: 4290252731621433424, guid: a52e403683efdb24684f28611d4411ef, type: 3}
+    description: 설아 궁극기 단발 착탄
   - key: Signature_Spear_Impact
     prefab: {fileID: 4792987936871264497, guid: 923924679ce0cfb489719e9062043439, type: 3}
     description: "\uC2DC\uADF8\uB2C8\uCC98 \uC9C0\uC810 \uCC29\uD0C4"

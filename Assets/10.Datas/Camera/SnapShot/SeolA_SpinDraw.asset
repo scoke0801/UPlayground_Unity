@@ -1,0 +1,392 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da1d9ec314ca4058b30cca730609487e, type: 3}
+  m_Name: SeolA_SpinDraw
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.CameraSnapshotProfile
+  sequenceName: "\uC124\uC544 \uD68C\uC804 \uC0AC\uACA9"
+  useUnscaledTime: 0
+  restorePreviousModeOnFinish: 1
+  lockCameraInput: 1
+  releaseLockOnOnEnter: 0
+  applyFirstShotImmediately: 1
+  useCollision: 0
+  entryBlendDuration: 0
+  entryBlendCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  playbackSpeed: 1
+  priority: 0
+  interruptPolicy: 0
+  actorAnchor:
+    enabled: 1
+    useActivePlayerWhenEmpty: 1
+    actorIdType: 0
+    actorId: 
+    socketType: 0
+  lookAtTarget:
+    enabled: 0
+    useActivePlayerWhenEmpty: 0
+    actorIdType: 0
+    actorId: 
+    socketType: 0
+  shots:
+  - shotName: "\uB3C4\uC57D \uC900\uBE44"
+    space: 1
+    position: {x: 3.6, y: 1.05, z: -2.4}
+    rotationEuler: {x: 358.676, y: 303.69006, z: 0}
+    fieldOfView: 44
+    duration: 0.13333334
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uD68C\uC804 \uC0C1\uC2B9"
+    space: 1
+    position: {x: 4.4, y: 2.15, z: -1.2}
+    rotationEuler: {x: 340.11057, y: 285.25513, z: -0.0000018158619}
+    fieldOfView: 50
+    duration: 0.5
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uC815\uC810"
+    space: 1
+    position: {x: 3.55, y: 4.22, z: 0.28}
+    rotationEuler: {x: 354.69272, y: 267.90277, z: 0}
+    fieldOfView: 42
+    duration: 0.33333334
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uC7A5\uC804"
+    space: 1
+    position: {x: 1.87, y: 4.39, z: 1.32}
+    rotationEuler: {x: 349.92407, y: 243.94086, z: 0.00000043357397}
+    fieldOfView: 35
+    duration: 0.33333334
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uB9CC\uC791"
+    space: 1
+    position: {x: 1.19, y: 4.29, z: 1.72}
+    rotationEuler: {x: 343.6705, y: 221.91235, z: -0.0000013344929}
+    fieldOfView: 32
+    duration: 0.8666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uBC18\uB3D9"
+    space: 1
+    position: {x: 1.58, y: 4.41, z: 1.69}
+    rotationEuler: {x: 349.8594, y: 231.43164, z: 0}
+    fieldOfView: 37
+    duration: 0.1
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uBE44\uD589"
+    space: 1
+    position: {x: 2.6, y: 5.65, z: -4.55}
+    rotationEuler: {x: 19.884256, y: 339.21515, z: -0.0000002269753}
+    fieldOfView: 49
+    duration: 0.033333335
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uAD00\uD1B5"
+    space: 1
+    position: {x: 1.6, y: 3.95, z: -4.05}
+    rotationEuler: {x: 12.057648, y: 350.63348, z: 0}
+    fieldOfView: 45
+    duration: 0.26666668
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uD3ED\uBC1C"
+    space: 1
+    position: {x: 1.48, y: 3.8, z: -4.05}
+    rotationEuler: {x: 14.567721, y: 351.32486, z: 0.00000022053335}
+    fieldOfView: 48
+    duration: 0.13333334
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uBCF5\uADC0"
+    space: 1
+    position: {x: 0.5, y: 3.05, z: -4.35}
+    rotationEuler: {x: 13.720834, y: 355.99982, z: 0}
+    fieldOfView: 52
+    duration: 0.3
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0

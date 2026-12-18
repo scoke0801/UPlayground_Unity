@@ -1,6 +1,6 @@
 # 설아 궁극기 화살비 FX 개편
 
-2026-11-29. 설아 궁극기 발사 경로에 신규 화살비를 연결했다. 실제 전투 카메라에서의 가독성과 연출 톤은 사용자 테스트 대기다. [전투 위키](../wiki/combat.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#설아-화살비-fx) · [발사 모션 작업](weapon-signature/PER_CHARACTER_REBUILD.md#설아-bow)
+이 문서는 이전 화살비 제작 기록이다. 현재 실행 경로는 [설아 단발 착탄](weapon-signature/PER_CHARACTER_REBUILD.md#설아-bow)과 [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#설아-단발-착탄)를 따른다.
 
 ## 연출 피드백과 적용
 

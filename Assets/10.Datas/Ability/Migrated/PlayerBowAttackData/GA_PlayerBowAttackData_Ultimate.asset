@@ -134,11 +134,11 @@ MonoBehaviour:
           heatImpulse: 0
           waterImpulse: 0
         receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.16666667
-        damage: 23.166668
-        poiseDamage: 69.5
-        breakDamage: 24.833334
-        projectileDefinition: {fileID: 11400000, guid: e0e76331bf49f0a47985eee882db536d, type: 2}
+        imbuedHeatWeight: 1
+        damage: 139
+        poiseDamage: 417
+        breakDamage: 149
+        projectileDefinition: {fileID: 11400000, guid: ec2aa8ef6cb76f448b768ed26cacd859, type: 2}
         reactionType: 1
         reactionDuration: 0
         forceReaction: 0

@@ -23,7 +23,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 |---|---|---|
 | 1 | 라온(구 Bokusei) | A+전진·실루엣 잔상 **실행 연결 완료**. 자동 검사·MotionWarp·MotionImpact 검증 통과, **사용자 실전 확인 대기**(R01~R06) |
 | 2 | 레이네(Spear) | 도약 조준 투척 `Reine_LeapThrow` **실행 연결 완료**. 자동 검사·MotionWarp·MotionImpact 검증 통과, **사용자 실전 확인 대기**(N01~N06) |
-| 3 | 설아(Bow) | 사용자 판정 "F 채택 / 당긴 자세 +0.3초" → 하늘 사격 `SeolA_SkyShot` **실행 연결 완료**(2026-11-28). 자동 검사·MotionWarp·MotionImpact 검증 통과, **사용자 실전 확인 대기**(S01~S07) |
+| 3 | 설아(Bow) | 회전 도약·만작 뒤 화살 한 발을 내려꽂는 단일 착탄. [실전](../evidence/seola-airshot/SeolA-Dive-Gameplay.mp4) · [측면](../evidence/seola-airshot/SeolA-Dive-Side.mp4) 확인, 사용자 테스트 대기 |
 | 4~ | 나머지 9명 | 미착수 |
 
 ## 라온
@@ -246,6 +246,34 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 리드 제안(판정 아님): 순차 가속을 갖춘 원본은 A뿐이다. 설계 전체(도약 투척)는 원본 하나로 나오지 않는다. 다음 조합을 Blender에서 레이네 리그(`Spear_RestBind.fbx`)로 리타깃해 만드는 것을 2차 후보로 제안한다: 창 대기 → C의 웅크림·도약 하체(루트 높이 제거, KCC 담당) + A의 상체 투척 궤적 → A의 팔로스루 → C의 착지 회수. 지상판(A + 창 대기 블렌드 + 손목·창끝 보정)도 함께 만들어 비교한다.
 
 ## 설아 (Bow)
+
+### 현재 상태
+
+[설아 단발 착탄 설계](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#설아-단발-착탄)에 맞춰 화살비를 실행 경로에서 제외했다. 회전 도약과 만작 클로즈업을 유지하고 [클립](../../../Assets/07.Animations/Player/UltimateRedesign/SeolA_SpinShot.anim)의 장전용 화살을 해제 시점에 숨긴다. [MotionSet](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/SeolA_Ultimate.asset)과 [활 궁극기](../../../Assets/10.Datas/Ability/Migrated/PlayerBowAttackData/GA_PlayerBowAttackData_Ultimate.asset)가 같은 [발사체](../../../Assets/10.Datas/Projectile/Signature/Projectile_SeolA_Dive.asset)를 가리킨다.
+
+- 61프레임에 AirShotArrow에서 [화살 한 발](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/SeolA_DiveArrow.prefab)을 쏜다. 비행 중 접촉을 무시하고 10프레임 뒤 목표 지면에서 [착탄 효과](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/SeolA_DiveImpact.prefab)와 반경 4m 피해를 한 번 발생시킨다. 기본 피해 139, 경직 417, 브레이크 149는 기존 여섯 타의 합이다. 실제 수치는 방어와 타격별 보정에 따라 달라진다. 화살 메시와 Cartoon FX Remaster 재질을 재사용했다.
+- RiverBasin4km 격리 Play 20261218_001504_498에서 설아 해금·교대와 게이지 충전, 해골 궁수 한 명 소환 후 SkillUltimate 입력. [프레임 기록](../evidence/seola-airshot/SeolA-Dive-frames.txt)은 원본 프레임 번호, 발사체 ID와 플레이어 기준 위치(m), 적 ID와 HP 순이다. 89~98프레임에 발사체 하나가 보이고 99프레임에 HP 129.4 → 0, [피해 숫자 136](../evidence/seola-airshot/SeolA-Dive-Impact.jpg)을 확인했다. 촬영 중 logMark 16 이후 오류·경고 0건. 로딩 중 Terrain_1_4 나무 ID 불일치는 별도 문제다.
+- [실전](../evidence/seola-airshot/SeolA-Dive-Gameplay.mp4)과 [측면](../evidence/seola-airshot/SeolA-Dive-Side.mp4)은 원본 18~161프레임, 720p 30fps 무음, 합계 7.72MB. 두 영상 디코딩 통과. [궁극기 데이터 EditMode](../../../Assets/Tests/EditMode/Ability/SignatureAbilityDataTests.cs) 14/14 통과. 여러 적 동시 피격과 이동 표적·벽 주변 카메라, 피격 취소는 사용자 테스트 대기. Player 빌드 미수행.
+
+### 이전 회전 사격 기록
+
+기존 공중 사격은 도약 높이와 역동성이 부족하다는 사용자 피드백으로 교체했다. [넥슨 공지](https://mabinogi.nexon.com/page/news/notice_view.asp?id=4890851)의 트라이 어설트는 직선 공격을 최대 세 번 잇는 기술이다. [프로젝트 설계](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#설아-단발-착탄)는 한 발로 목표 주변에 화살비를 유도한다.
+
+- [Blender 작업본](../../../ArtSource/Animation/SeolARebuild/SpinShot/SeolA_SpinShot.blend)과 [전달값](../../../ArtSource/Animation/SeolARebuild/SpinShot/transfer.txt)은 구매 모캡 Bow_Attack_Jump_F_InPlace의 원본 프레임, 하향 회전, 추가 높이, 수직축 회전, 기울기를 기록한다. 각도 단위는 rad, 높이는 m다. [실행 클립](../../../Assets/07.Animations/Player/UltimateRedesign/SeolA_SpinShot.anim)은 30fps 0~101프레임이다. 반대로 24도 몸을 실었다가 35프레임까지 정면 기준 한 바퀴를 완성한다. 60프레임의 화살 뒤끝은 모델 기준 2.68m에서 4.91m로 높아졌다. KCC 접지는 유지한다.
+- [MotionSet](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/SeolA_Ultimate.asset)의 [카메라](../../../Assets/10.Datas/Camera/SnapShot/SeolA_SpinDraw.asset)는 0.2~2.7초에 상승과 만작, 발사 후 전장을 보여 준다. [화살 효과](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/SeolA_SpinCharge.prefab)는 AirShotArrow에 1.1~2.4초 부착한다. Cartoon FX Remaster의 flare add와 proc glow soft add 재질을 사용했다. 61프레임에 시위를 놓고 0.6초 뒤 첫 피해가 들어간다. 화살의 짧은 비행은 클립에 구운 연출이며 실제 피해 지점은 기존 목표 탐색과 반경 4m 화살비가 담당한다.
+- 첫 촬영에서 시위가 눈을 가리고 잔광이 점선으로 끊겨 시점과 입자 밀도·감쇠를 수정했다. RiverBasin4km 격리 Play 20261218_000655_581에서 설아 해금·교대, 게이지 충전, 9m 전방 해골 궁수 둘 소환 후 SkillUltimate 입력으로 [실전](../evidence/seola-airshot/SeolA-Spin-Gameplay.mp4) · [측면](../evidence/seola-airshot/SeolA-Spin-Side.mp4) · [만작](../evidence/seola-airshot/SeolA-Spin-Draw.jpg)을 확인했다. 720p 무음 30fps 165프레임 각각 전체 디코딩 통과, 영상 합계 10.14MB. 로딩 중 Terrain_1_4 나무 ID 불일치 1건, 촬영 중 logMark 9 이후 오류·경고 0건. 모션 이벤트 9개 시간 범위와 에셋 GUID 연결 검사 통과.
+- 사용자 테스트 대기. 근거리·이동 표적의 시각 궤적, 벽 근처 카메라 가림, 피격·취소·교대를 확인한다. 별도 EditMode·MotionWarp·MotionImpact 재검사와 Player 빌드는 미수행이다.
+
+### 이전 공중 사격 기록
+
+[설계](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#설아-단발-착탄) 반영. [넥슨 알케믹 스팅어 공지](https://mabinogi.nexon.com/page/news/notice_view.asp?id=4890851)의 트라이 어설트를 참고했다. 도약과 공중 장전, 하향 단발은 사용자 요청에 맞춰 구성했다.
+
+- [Blender 작업본](../../../ArtSource/Animation/SeolARebuild/AirShot/SeolA_AirShot.blend)에서 구매 클립 `Bow_Attack_Jump_F_InPlace`를 0~79프레임으로 편집했다. [전달값](../../../ArtSource/Animation/SeolARebuild/AirShot/transfer.txt)은 각 프레임의 원본 프레임 번호·하향 회전(rad)·추가 높이(m)다. 동일 모캡의 Unity 휴머노이드 커브에 적용하고 [설아](../../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_SeolA.prefab)의 왼손 제약과 오른손 중지를 기준으로 시위와 장전 화살을 베이크했다.
+- [클립](../../../Assets/07.Animations/Player/UltimateRedesign/SeolA_AirShot.anim) · [MotionSet](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/SeolA_Ultimate.asset) · `Bow.Ultimate`. 2.633초, 44프레임에 해제. 공중 이동은 포즈에만 적용해 KCC는 접지 상태다. 화살 메시는 해제 직후까지 보여 준다. 적까지 비행하는 충돌체는 없으며 기존 목표 지점 화살비가 반경 4m에 0.6초 후부터 0.3초 간격으로 최대 6회 피해를 준다. 컷인을 0.53초로 단축했다.
+- RiverBasin4km 격리 Play `20261217_234412_910`에서 설아 해금·교대, 게이지 충전, 9m 전방 해골 궁수 둘 소환 후 SkillUltimate 입력. [기본 화면](../evidence/seola-airshot/SeolA-Gameplay.mp4)과 [촬영용 측면 카메라](../evidence/seola-airshot/SeolA-Side.mp4)에서 도약·만작·해제·착지·연속 피해를 확인했다. 각 1280×720 무음 30fps 165프레임, 합계 8.92MB. 두 MP4 디코딩 통과. 로딩 중 Terrain_1_4 나무 원본 ID 불일치 오류가 있었고 촬영 중 logMark 17 이후 오류·경고 0건이다.
+- 사용자 테스트 대기. 기본 후방 시점에서 장전 가독성, 이동 표적과 경사지, 피격·취소·교대 복귀를 확인한다. 이번 클립의 EditMode·MotionWarp·MotionImpact 검사와 Player 빌드는 미수행이다.
+
+### 이전 하늘 사격 기록
 
 2026-11-29 화살비 시각 개편은 [별도 작업 상태](../seola-arrow-rain-fx.md)에 기록했다. 아래의 발사 모션과 첫 타격·카메라 동기 기준을 이어서 사용한다.
 

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UPlayGround.Data.EnumType;
 
 namespace UPlayGround.Data.Combat
 {
@@ -6,6 +7,28 @@ namespace UPlayGround.Data.Combat
     [CreateAssetMenu(fileName = "RagdollDeathSettings", menuName = "UPlayGround/전투/렉돌 사망")]
     public sealed class RagdollDeathSettingsSO : ScriptableObject
     {
+        [Header("피격과 사망 충격")]
+        [Min(0.01f)] public float fullPowerForce;
+        [Range(0f, 1f)] public float criticalBonus;
+        public Vector2 hitStrengthRange;
+        [Tooltip("최대 위력에서 전신에 더할 속도(m/s). 부위별 회전 충격은 유지한다.")]
+        [Min(0f)] public float maxLaunchSpeed;
+
+        /// <summary>모션 속도와 실제 반응에 쓰이는 힘 중 큰 값을 사용한다.</summary>
+        public float ResolvePower(float? motionPower, AttackReactionType reaction, float knockback,
+            float airborne, float pull, bool critical)
+        {
+            float force = reaction switch
+            {
+                AttackReactionType.Airborne => airborne,
+                AttackReactionType.KnockBack => knockback,
+                AttackReactionType.Pull => pull,
+                _ => 0f
+            };
+            float power = Mathf.Max(motionPower ?? 0f, force / Mathf.Max(fullPowerForce, 0.01f));
+            return Mathf.Clamp01(power + (critical ? criticalBonus : 0f));
+        }
+
         [Tooltip("전신 물리 전환 후에도 남기는 회전 스프링 비율. 0이면 감쇠만 남긴다.")]
         [Range(0f, 1f)] public float deadMuscleWeight;
 

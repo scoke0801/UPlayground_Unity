@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UPlayGround.Components;
+using UPlayGround.Data.Actor;
 using UPlayGround.Data.Combat;
+using UPlayGround.Data.EnumType;
 
 namespace UPlayGround.Combat.Tests
 {
@@ -11,6 +14,109 @@ namespace UPlayGround.Combat.Tests
     public class ActorRagdollDeathTests
     {
         private const BindingFlags Instance = BindingFlags.Instance | BindingFlags.NonPublic;
+
+        [Test]
+        public void MonsterPrefabsSupportRepeatedImpactDeathAndReset()
+        {
+            var database = AssetDatabase.LoadAssetAtPath<ActorDatabase>("Assets/10.Datas/Actor/DataBase/ActorDatabase.asset");
+            Assert.That(database, Is.Not.Null);
+            var registered = new HashSet<ActorDefinitionSO>(database.All);
+            var paths = new HashSet<string>();
+            var failures = new List<string>();
+            var definitions = new HashSet<ActorDefinitionSO>(registered);
+            foreach (string guid in AssetDatabase.FindAssets("t:ActorDefinitionSO", new[] { "Assets/10.Datas" }))
+                definitions.Add(AssetDatabase.LoadAssetAtPath<ActorDefinitionSO>(AssetDatabase.GUIDToAssetPath(guid)));
+            foreach (var definition in definitions)
+            {
+                if (definition == null || (definition.actorType & ActorType.Monster) == 0)
+                    continue;
+
+                if (definition.prefab == null && !registered.Contains(definition))
+                {
+                    TestContext.WriteLine($"{definition.actorId} 미등록 정의의 원본 프리팹 누락으로 검사 불가");
+                    continue;
+                }
+
+                if (definition.prefab == null || !definition.prefab.TryGetComponent<MonsterActor>(out _))
+                {
+                    failures.Add(definition.actorId + " 스폰 프리팹 또는 MonsterActor 누락");
+                    continue;
+                }
+
+                string path = AssetDatabase.GetAssetPath(definition.prefab);
+                if (!paths.Add(path))
+                    continue;
+
+                try
+                {
+                    CheckMonsterPrefab(path);
+                }
+                catch (System.Exception e)
+                {
+                    failures.Add(definition.actorId + " " + e.Message);
+                }
+            }
+
+            TestContext.WriteLine($"몬스터 프리팹 {paths.Count}개, 각 2회 피격·사망·복원 검사");
+            Assert.That(paths, Is.Not.Empty);
+            Assert.That(failures, Is.Empty, string.Join("\n", failures));
+        }
+
+        private static void CheckMonsterPrefab(string path)
+        {
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var actor = root.GetComponent<ActorRagdoll>();
+                Assert.That(actor != null && actor.HasBones && actor.UseHitImpact && actor.UseDeathRagdoll, Is.True);
+                Assert.That(root.GetComponents<ActorRagdoll>().Length, Is.EqualTo(1));
+                Assert.That(actor.ProxyRoot, Is.EqualTo(root.transform.Find("RagdollProxy")));
+                Assert.That(actor.Bones.Count, Is.GreaterThanOrEqualTo(3));
+                Assert.That(actor.ProxyRoot.childCount, Is.EqualTo(actor.Bones.Count));
+                var sources = new HashSet<Transform>();
+                var bodies = new HashSet<Rigidbody>();
+                for (int i = 0; i < actor.Bones.Count; i++)
+                {
+                    RagdollBone bone = actor.Bones[i];
+                    Assert.That(bone.source != null && sources.Add(bone.source) && bone.source.IsChildOf(root.transform), Is.True);
+                    Assert.That(bone.body != null && bodies.Add(bone.body) && bone.body.transform.parent == actor.ProxyRoot, Is.True);
+                    Assert.That(bone.body.isKinematic && bone.body.TryGetComponent<Collider>(out _), Is.True);
+                    Assert.That(bone.parentIndex, Is.InRange(i == 0 ? -1 : 0, i - 1));
+                    if (i == 0)
+                        Assert.That(bone.joint == null, Is.True);
+                    else
+                        Assert.That(bone.joint.connectedBody, Is.EqualTo(actor.Bones[bone.parentIndex].body));
+                }
+
+                // 미리보기 씬에서는 전역 레이어와 실제 액터 모터를 수정하는 초기화를 생략한다.
+                typeof(ActorRagdoll).GetMethod("AllocateBoneState", Instance).Invoke(actor, null);
+                typeof(ActorRagdoll).GetField("_initialized", Instance).SetValue(actor, true);
+                for (int cycle = 0; cycle < 2; cycle++)
+                {
+                    RagdollBone target = actor.Bones[cycle == 0 ? 1 : actor.Bones.Count - 1];
+                    Vector3 point = target.source.TransformPoint(target.localCenter);
+                    Vector3 direction = cycle == 0 ? Vector3.right : Vector3.up;
+                    Assert.That(actor.ApplyHitImpact(point, direction, 1f), Is.True);
+                    Assert.That(actor.Mode, Is.EqualTo(RagdollMode.Impact));
+                    Assert.That(actor.BeginDeath(point, direction, 1f), Is.True);
+                    Assert.That(actor.Mode, Is.EqualTo(RagdollMode.Dead));
+                    Assert.That(actor.Bones[0].body.isKinematic, Is.EqualTo(actor.AnchorRootOnDeath));
+                    Assert.That(actor.Bones[1].body.isKinematic, Is.False);
+                    if (cycle == 0)
+                    {
+                        typeof(ActorRagdoll).GetMethod("FreezeCorpse", Instance).Invoke(actor, null);
+                        Assert.That(actor.Mode, Is.EqualTo(RagdollMode.Frozen));
+                    }
+                    actor.ResetToAnimated();
+                    Assert.That(actor.Mode, Is.EqualTo(RagdollMode.Off));
+                    Assert.That(actor.ProxyRoot.gameObject.activeSelf, Is.False);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
 
         [Test]
         public void DeathKeepsLastPoseWhenAnimationChanges()
@@ -151,6 +257,20 @@ namespace UPlayGround.Combat.Tests
                 UnityEngine.Object.DestroyImmediate(root);
                 UnityEngine.Object.DestroyImmediate(settings);
             }
+        }
+
+        [Test]
+        public void PowerUsesOnlyActiveReactionAndCapsCriticalLaunch()
+        {
+            var settings = Resources.Load<RagdollDeathSettingsSO>("RagdollDeathSettings");
+            float force = settings.fullPowerForce;
+            Assert.That(settings.ResolvePower(null, AttackReactionType.Hit, force, force, force, false), Is.Zero);
+            Assert.That(settings.ResolvePower(0.2f, AttackReactionType.Airborne, force, force / 2f, force, false),
+                Is.EqualTo(0.5f));
+            Assert.That(settings.ResolvePower(null, AttackReactionType.KnockBack, force * 2f, 0f, 0f, true),
+                Is.EqualTo(1f));
+            Assert.That(settings.ResolvePower(0.5f, AttackReactionType.Hit, 0f, 0f, 0f, true),
+                Is.GreaterThan(0.5f));
         }
 
         [Test]

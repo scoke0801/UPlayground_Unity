@@ -104,6 +104,8 @@ namespace UPlayGround.Components
 
         [Header("사망 시체")]
         [SerializeField] private bool _useDeathRagdoll = true;
+        [Tooltip("잠복형처럼 일부만 노출되는 리그는 지하에 연결된 첫 본을 사망 위치에 고정한다.")]
+        [SerializeField] private bool _anchorRootOnDeath;
         [Tooltip("사망 후 전신 물리 전환까지 기다리는 시간(초). 0이면 즉시.")]
         [Min(0f)] [SerializeField] private float _deathDelaySeconds = 0f;
         [Tooltip("물리 자세로 완전히 넘어가는 데 걸리는 시간(초).")]
@@ -139,6 +141,11 @@ namespace UPlayGround.Components
         private float _lastImpactTime = -10f;
         private Vector3 _pendingPoint;
         private Vector3 _pendingDirection;
+        private float _pendingPower;
+        private SkinnedMeshRenderer[] _skins;
+        private bool[] _originalOffscreenUpdates;
+        private Bounds[] _originalBounds;
+        internal RagdollDeathSettingsSO Settings => s_deathSettings;
         private bool _initialized;
         private bool _proxyDetached;
         private KinematicCharacterMotor _ownMotor;
@@ -149,6 +156,7 @@ namespace UPlayGround.Components
         public bool HasBones => _bones != null && _bones.Count > 1 && _proxyRoot != null;
         public bool UseHitImpact => _useHitImpact;
         public bool UseDeathRagdoll => _useDeathRagdoll;
+        public bool AnchorRootOnDeath => _anchorRootOnDeath;
         public Transform ProxyRoot => _proxyRoot;
         public IReadOnlyList<RagdollBone> Bones => _bones;
 
@@ -186,6 +194,9 @@ namespace UPlayGround.Components
             if (s_deathSettings == null)
                 s_deathSettings = Resources.Load<RagdollDeathSettingsSO>("RagdollDeathSettings");
 
+            _skins = GetComponentsInChildren<SkinnedMeshRenderer>(true);
+            _originalOffscreenUpdates = new bool[_skins.Length];
+            _originalBounds = new Bounds[_skins.Length];
             AllocateBoneState();
             Animator animator = _bones[0].source != null ? _bones[0].source.GetComponentInParent<Animator>() : null;
             if (animator != null && animator.isHuman)
@@ -275,7 +286,7 @@ namespace UPlayGround.Components
         }
 
         /// <summary>사망 시체 렉돌을 시작한다. 지연 시간 동안은 사망 애니메이션이 계속 재생된다.</summary>
-        public bool BeginDeath(Vector3 worldPoint, Vector3 direction)
+        public bool BeginDeath(Vector3 worldPoint, Vector3 direction, float power = 0f)
         {
             if (!_useDeathRagdoll || !HasBones)
                 return false;
@@ -288,6 +299,7 @@ namespace UPlayGround.Components
 
             _pendingPoint = worldPoint;
             _pendingDirection = direction;
+            _pendingPower = Mathf.Clamp01(power);
             if (_deathDelaySeconds > 0f)
             {
                 _pendingDelay = _deathDelaySeconds;
@@ -307,6 +319,10 @@ namespace UPlayGround.Components
                 return;
 
             DeactivateProxy();
+            // 부활 직후의 첫 공격은 이전 생명의 연타 제한과 무관하다.
+            _lastImpactTime = float.NegativeInfinity;
+            _pendingDelay = 0f;
+            _pendingPower = 0f;
         }
 
         // ── 단계 전환 ───────────────────────────────────────────────
@@ -388,6 +404,15 @@ namespace UPlayGround.Components
 
             _mode = RagdollMode.Dead;
             _deadAge = 0f;
+            // 골반이 액터 루트에서 멀어져도 움직이는 스킨의 범위를 다시 계산한다.
+            for (int i = 0; _skins != null && i < _skins.Length; i++)
+            {
+                var skin = _skins[i];
+                if (skin == null) continue;
+                _originalOffscreenUpdates[i] = skin.updateWhenOffscreen;
+                _originalBounds[i] = skin.localBounds;
+                skin.updateWhenOffscreen = true;
+            }
             if (s_deathSettings != null)
                 SetSpineLimits(s_deathSettings.spineLimitDegrees);
             // 첫 물리 스텝 전에 목표를 확정한다. 이후 Die 모션과 직전에 쓴 물리 자세를 다시 추종하지 않는다.
@@ -401,6 +426,8 @@ namespace UPlayGround.Components
 
             RefreshBodyModes();
             Vector3 dir = _pendingDirection.sqrMagnitude > 1e-6f ? _pendingDirection.normalized : -transform.forward;
+            // 추가 속도를 전신에 동일하게 적용해 강타에도 피격 관절만 과도하게 꺾이지 않게 한다.
+            float launch = s_deathSettings == null ? 0f : s_deathSettings.maxLaunchSpeed * _pendingPower * _pendingPower;
             int hitIndex = FindNearestBone(_pendingPoint);
             for (int i = 0; i < _count; i++)
             {
@@ -408,11 +435,11 @@ namespace UPlayGround.Components
                 if (body == null || body.isKinematic)
                     continue;
 
-                body.linearVelocity = dir * (_deathImpulse * _deathBodyShare);
+                body.linearVelocity = dir * (_deathImpulse * _deathBodyShare + launch);
                 body.angularVelocity = Vector3.zero;
             }
 
-            if (hitIndex >= 0 && _bones[hitIndex].body != null)
+            if (hitIndex >= 0 && _bones[hitIndex].body != null && !_bones[hitIndex].body.isKinematic)
             {
                 _bones[hitIndex].body.AddForceAtPosition(
                     dir * (_deathImpulse * (1f - _deathBodyShare)), _pendingPoint, ForceMode.VelocityChange);
@@ -424,6 +451,14 @@ namespace UPlayGround.Components
         {
             if (_mode == RagdollMode.Dead || _mode == RagdollMode.Frozen)
             {
+                for (int i = 0; _skins != null && i < _skins.Length; i++)
+                {
+                    var skin = _skins[i];
+                    if (skin == null) continue;
+                    skin.updateWhenOffscreen = _originalOffscreenUpdates[i];
+                    if (!_originalOffscreenUpdates[i])
+                        skin.localBounds = _originalBounds[i];
+                }
                 SetSpineLimits(0f);
                 if (_settleWeight > 0f)
                 {
@@ -445,10 +480,22 @@ namespace UPlayGround.Components
                 if (body == null)
                     continue;
 
-                body.linearVelocity = Vector3.zero;
-                body.angularVelocity = Vector3.zero;
-                body.isKinematic = true;
+                if (!body.isKinematic)
+                {
+                    body.linearVelocity = Vector3.zero;
+                    body.angularVelocity = Vector3.zero;
+                    body.isKinematic = true;
+                }
                 _dynamic[i] = false;
+            }
+            // 정착한 시체는 마지막 물리 자세의 표시 범위만 유지한다.
+            for (int i = 0; _skins != null && i < _skins.Length; i++)
+            {
+                var skin = _skins[i];
+                if (skin == null || _originalOffscreenUpdates[i]) continue;
+                Bounds settled = skin.localBounds;
+                skin.updateWhenOffscreen = false;
+                skin.localBounds = settled;
             }
             _mode = RagdollMode.Frozen;
         }
@@ -674,7 +721,8 @@ namespace UPlayGround.Components
                     continue;
 
                 bool wantDynamic = _mode == RagdollMode.Dead
-                    || (bone.parentIndex >= 0 && _impactWeight[i] >= DynamicWeightCutoff);
+                    ? !_anchorRootOnDeath || bone.parentIndex >= 0
+                    : bone.parentIndex >= 0 && _impactWeight[i] >= DynamicWeightCutoff;
                 if (wantDynamic == _dynamic[i])
                     continue;
 
@@ -701,7 +749,9 @@ namespace UPlayGround.Components
             for (int i = 0; i < _count; i++)
             {
                 RagdollBone bone = _bones[i];
-                if (bone.source == null)
+                if (bone.source == null || bone.body == null
+                    || (bone.parentIndex < 0 && (_mode == RagdollMode.Impact || _anchorRootOnDeath))
+                    || (_mode == RagdollMode.Impact && bone.impactScale <= 0f))
                     continue;
 
                 Vector3 center = bone.source.TransformPoint(bone.localCenter);
@@ -822,8 +872,9 @@ namespace UPlayGround.Components
 
 #if UNITY_EDITOR
         /// <summary>렉돌 빌더가 프록시 계층과 본 목록을 프리팹에 기록할 때 쓴다.</summary>
-        public void EditorAssignProxy(Transform proxyRoot, List<RagdollBone> bones)
+        public void EditorAssignProxy(Transform proxyRoot, List<RagdollBone> bones, bool anchorRoot = false)
         {
+            _anchorRootOnDeath = anchorRoot;
             _proxyRoot = proxyRoot;
             _bones = bones;
         }

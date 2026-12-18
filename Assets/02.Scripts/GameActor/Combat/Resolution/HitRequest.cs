@@ -46,6 +46,7 @@ namespace UPlayGround.Combat
         public readonly ProjectileDamageSource ProjectileDamageSource;
         public readonly Vector3 HitPoint;
         public readonly Vector3 AttackDirection;
+        public readonly float? MotionPower;
         public readonly GameObject HitTarget;
         public readonly string HitParticleName;
         public readonly float PullForce;
@@ -106,9 +107,10 @@ namespace UPlayGround.Combat
             CombatTargetPolicy targetPolicy = CombatTargetPolicy.Hostile,
             UPlayGround.Data.ReactiveEnvironment.EnvironmentHitPayload environment = default,
             ProjectileContact projectileContact = default, ProjectileDamageSource projectileDamageSource = null,
-            bool groupImpact = false)
+            bool groupImpact = false, float? motionPower = null)
         {
             GroupImpact = groupImpact;
+            MotionPower = motionPower;
             Attacker = attacker;
             MotionAsset = motionAsset;
             AbilityId = abilityId;
@@ -196,7 +198,8 @@ namespace UPlayGround.Combat
                 motionKey: data.motionKey,
                 environment: data.environment,
                 projectileContact: data.projectileContact,
-                projectileDamageSource: data.projectileDamageSource, groupImpact: groupImpact);
+                projectileDamageSource: data.projectileDamageSource, groupImpact: groupImpact,
+                motionPower: data.HasMotionImpact ? data.motionImpact.Power : null);
         }
 
         private static float ResolveCriticalMultiplier(AttackData data)

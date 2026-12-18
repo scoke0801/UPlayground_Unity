@@ -12,6 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74f4373db3f14fb5bc418dfe03454821, type: 3}
   m_Name: RagdollDeathSettings
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.RagdollDeathSettingsSO
+  fullPowerForce: 16
+  criticalBonus: 0.25
+  hitStrengthRange: {x: 0.55, y: 1.4}
+  maxLaunchSpeed: 7
   deadMuscleWeight: 0.1
   spineLimitDegrees: 11
   settleDelaySeconds: 0.66

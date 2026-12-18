@@ -18,7 +18,7 @@ namespace UPlayGround.Actor.Editor
         public const string RagdollLayerName = "Ragdoll";
 
         private static readonly Regex GenericExclude = new Regex(
-            "finger|thumb|index|middle|ring|pinky|twist|ik_|toe|ball|eye|jaw|weapon|socket|hpbar|vfx|helper|prop|hair|cloth|cape|skirt|tail_0[2-9]",
+            "finger|thumb|index|middle|ring|pinky|twist|ik_|_ik|_fk|^mch-|^org-|toe|ball|eye|jaw|weapon|socket|hpbar|vfx|helper|prop|hair|cloth|cape|skirt|cloak|leaf|petal|chain|^rag[0-9]|sword|shield|armor|tail_0[2-9]",
             RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         [Serializable]
@@ -70,6 +70,15 @@ namespace UPlayGround.Actor.Editor
                 List<Candidate> candidates = animator.isHuman
                     ? CollectHumanoid(animator)
                     : CollectGeneric(root, animator);
+                // 잠복 자세의 지하 꼬리까지 동적으로 만들면 노출된 머리도 지면 아래로 끌려간다.
+                var burrow = root.GetComponent<BurrowExposure>();
+                if (burrow != null)
+                {
+                    Transform exposed = burrow.ExposedBone;
+                    if (exposed == null || !candidates.Exists(c => c.transform == exposed))
+                        return new BuildResult(false, "잠복 액터의 노출 피격 본을 찾지 못했습니다.");
+                    candidates.RemoveAll(c => c.transform != exposed.parent && !c.transform.IsChildOf(exposed));
+                }
                 if (candidates.Count < 3)
                     return new BuildResult(false, $"렉돌에 쓸 본이 {candidates.Count}개뿐입니다.");
 
@@ -86,7 +95,7 @@ namespace UPlayGround.Actor.Editor
                 ActorRagdoll ragdoll = root.GetComponent<ActorRagdoll>();
                 if (ragdoll == null)
                     ragdoll = root.AddComponent<ActorRagdoll>();
-                ragdoll.EditorAssignProxy(proxyRoot, bones);
+                ragdoll.EditorAssignProxy(proxyRoot, bones, burrow != null);
                 EditorUtility.SetDirty(ragdoll);
 
                 PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
@@ -209,17 +218,45 @@ namespace UPlayGround.Actor.Editor
                 }
             }
 
-            // 말단 잔가지가 너무 많으면 최상위 쪽 본만 남긴다.
+            // Rigify의 조작 본과 변형 본을 동시에 물리화하면 같은 관절에 중복 충격이 걸린다.
+            if (list.FindAll(c => c.id.StartsWith("DEF-", StringComparison.OrdinalIgnoreCase)).Count >= 3)
+                list.RemoveAll(c => !c.id.StartsWith("DEF-", StringComparison.OrdinalIgnoreCase));
+
+            // 바닥의 이동 기준점과 골반이 모두 스킨에 포함되면 골반을 물리 루트로 쓴다.
+            Candidate pelvis = list.Find(c => string.Equals(c.id, "pelvis", StringComparison.OrdinalIgnoreCase));
+            if (pelvis != null && list.Count > 3 && list.TrueForAll(c =>
+                    c.transform.IsChildOf(pelvis.transform) || c.transform == pelvis.transform.parent))
+                list.RemoveAll(c => c.transform == pelvis.transform.parent);
+
+            // 긴 꼬리나 날개가 머리·몸통보다 얕은 리그도 있다. 물리 본을 추린 뒤 부모 순서는 다시 정렬한다.
             const int MaxGenericBones = 22;
             if (list.Count > MaxGenericBones)
             {
-                list.Sort((a, b) => Depth(a.transform).CompareTo(Depth(b.transform)));
+                int rootDepth = int.MaxValue;
+                foreach (Candidate c in list)
+                {
+                    c.depth = Depth(c.transform);
+                    rootDepth = Mathf.Min(rootDepth, c.depth);
+                }
+                list.Sort((a, b) =>
+                {
+                    int priority = GenericPriority(a, rootDepth).CompareTo(GenericPriority(b, rootDepth));
+                    return priority != 0 ? priority : a.depth.CompareTo(b.depth);
+                });
                 list.RemoveRange(MaxGenericBones, list.Count - MaxGenericBones);
             }
 
-            if (list.Count > 0)
-                list[0].region = RagdollRegion.Root;
             return list;
+        }
+
+        private static int GenericPriority(Candidate bone, int rootDepth)
+        {
+            if (bone.depth == rootDepth || bone.region == RagdollRegion.Spine || bone.region == RagdollRegion.Head)
+                return 0;
+            if (bone.id.IndexOf("tail", StringComparison.OrdinalIgnoreCase) >= 0
+                || bone.id.IndexOf("wing", StringComparison.OrdinalIgnoreCase) >= 0)
+                return 2;
+            return 1;
         }
 
         private static RagdollRegion GuessRegion(string boneName)
@@ -227,7 +264,7 @@ namespace UPlayGround.Actor.Editor
             string n = boneName.ToLowerInvariant();
             if (Regex.IsMatch(n, "head|neck|skull")) return RagdollRegion.Head;
             if (Regex.IsMatch(n, "pelvis|hips|spine|chest|torso|body|trunk")) return RagdollRegion.Spine;
-            if (Regex.IsMatch(n, "arm|hand|clav|shoulder|wing|claw")) return RagdollRegion.Arm;
+            if (Regex.IsMatch(n, "arm|hand|clav|shoulder|wing|claw|elbow|wrist|scapula")) return RagdollRegion.Arm;
             if (Regex.IsMatch(n, "leg|thigh|calf|knee|foot|shin|paw|tail")) return RagdollRegion.Leg;
             return RagdollRegion.Other;
         }

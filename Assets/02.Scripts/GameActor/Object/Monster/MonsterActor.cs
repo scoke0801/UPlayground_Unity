@@ -118,6 +118,7 @@ namespace UPlayGround
         protected override void Awake()
         {
             base.Awake();
+            _ragdoll = GetComponent<ActorRagdoll>();
             _dissolveController?.PrepareSurfaceDeathDissolve();
             _burrowExposure = GetComponent<BurrowExposure>();
             _dialogueFace?.Initialize(transform);
@@ -301,7 +302,6 @@ namespace UPlayGround
 
             _contributionLedger.Record(request, finalDamage);
             AbilitySystem.ApplyResolvedDamage(finalDamage, request.Attacker?.AbilitySystem);
-            RecordRagdollHit(request);
 
             // 충돌음은 피격자 소유. 이 지점이 몬스터가 받는 모든 피해(근접·투사체·잔류 판정)의 단일 깔때기다.
             if (finalDamage > 0f && !request.GroupImpact)
@@ -316,7 +316,10 @@ namespace UPlayGround
                 return appliedCombatResult;
 
             if (request.IsSpecialBreak)
+            {
+                ApplyRagdollHit(request, appliedCombatResult);
                 return ApplySpecialBreakResult(request, appliedCombatResult);
+            }
 
             _detection?.RegisterDamageThreat(
                 appliedCombatResult.Hit.Attacker?.transform,
@@ -331,10 +334,9 @@ namespace UPlayGround
                 combatResult.Hit,
                 isGuardBroken,
                 out ResourceChangeSet appliedResources);
+            ApplyRagdollHit(request, appliedCombatResult);
             if (_currentHealth <= 0)
                 OnDeath();
-            else
-                PlayRagdollHitImpact(request);
             if (isGuardBroken)
             {
                 // 가드 브레이크 경직이 이번 타격의 리액션이다. 피격 트리거를 함께 내면 상태가 두 번 바뀐다.

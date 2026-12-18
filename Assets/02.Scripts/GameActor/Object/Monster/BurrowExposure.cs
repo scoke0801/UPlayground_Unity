@@ -31,6 +31,9 @@ namespace UPlayGround
         private bool _hiddenAtDeath;
 
         internal bool IsExposed => isActiveAndEnabled && _neckHurtbox != null && _neckHurtbox.enabled;
+        internal bool HiddenAtDeath => _hiddenAtDeath;
+        /// <summary>노출 피격 판정을 지지하는 본. 렉돌 빌더가 지하 구간을 구분할 때 쓴다.</summary>
+        public Transform ExposedBone => _neckHurtbox != null ? _neckHurtbox.transform.parent : null;
         internal bool AllowsCollider(Collider candidate) => candidate == _neckHurtbox;
 
         private void Awake()

@@ -47,6 +47,7 @@ namespace UPlayGround.Combat
                 HasDirection = hasDirection,
                 WorldDirection = hasDirection ? rotation * velocity.normalized : default,
                 MeanSpeed = window.meanSpeed,
+                Power = profile.NormalizeSpeed(window.meanSpeed),
             };
         }
     }
@@ -55,7 +56,7 @@ namespace UPlayGround.Combat
     public struct MotionImpactResult
     {
         public bool HasValue, HasDirection;
-        public float DamageMultiplier, HitStopDuration, HitStopScale, MeanSpeed;
+        public float DamageMultiplier, HitStopDuration, HitStopScale, MeanSpeed, Power;
         public Vector3 WorldDirection;
     }
 }

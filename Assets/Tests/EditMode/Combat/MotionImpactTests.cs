@@ -179,6 +179,19 @@ namespace UPlayGround.Combat.Tests
         }
 
         [Test]
+        public void RequestCapturesSwingPowerAndDirectionOnlyForMelee()
+        {
+            var attack = new AttackData { motionImpact = Evaluate(0.2f), attackDirection = Vector3.down };
+            var melee = HitRequest.FromAttackData(attack);
+            attack.isProjectile = true;
+            var projectile = HitRequest.FromAttackData(attack);
+            Assert.That(melee.MotionPower, Is.EqualTo(0.2f).Within(0.001f));
+            Assert.That(melee.AttackDirection, Is.EqualTo(Vector3.right));
+            Assert.That(projectile.MotionPower, Is.Null);
+            Assert.That(projectile.AttackDirection, Is.EqualTo(Vector3.down));
+        }
+
+        [Test]
         public void PhaseChange_ClearsPreviousMotionResult()
         {
             var attack = new AttackData { motionImpact = Evaluate(0.2f) };

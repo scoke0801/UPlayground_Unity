@@ -2,6 +2,9 @@
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 out=Path('ArtSource/Hanbok/FaceLab/Dew')
+edition='50차'
+previous='Before26/Dew'
+before='26차'
 bold='C:/Windows/Fonts/malgunbd.ttf'
 regular='C:/Windows/Fonts/malgun.ttf'
 def font(size,weight=False):
@@ -27,6 +30,15 @@ def board(file,versions,shots,title):
                 sheet.paste(src.convert('RGB').resize((size,size),Image.Resampling.LANCZOS),(x,top+60))
     sheet.save(out/file)
 if __name__=='__main__':
+    revision=[(previous,'수정 전 · '+before),('Dew','수정 후 · '+edition)]
+    board('Revision.png',revision,
+          [('Hair0','정면'),('Hair45','45°'),('Hair75','75°'),('Hair90','90°')],'매화 · 눈매와 옆얼굴')
+    board('UnityRevision.png',revision,
+          [('Unity0','정면'),('Unity45','45°'),('Unity75','75°'),('Unity90','90°')],'Unity · 같은 카메라와 조명')
+    board('Portraits.png',[('Dew','매화 · '+edition)],
+          [('Card_Calm0','정면'),('Card_Petal22','미소'),('Card_Calm90','측면')],'매화 · 꽃비녀')
+    board('Feelings.png',[('Dew','매화 · '+edition)],
+          [('Card_Kind18','미소'),('Card_Joy20','눈웃음'),('Card_Sad-24','슬픔'),('Card_Frown30','분노')],'매화 · 표정')
     both=[('Pearl','Pearl'),('Dew','Dew')]
     board('Overview.png',both,[('Hair0','정면'),('Hair45','45°'),('Clay75','75° 클레이'),('Hair90','90°')],'매화의 눈매와 옆얼굴')
     board('Profile.png',[('Nenmir','아린 · Nenmir'),('Bokusei','라온 · Bokusei')]+both,

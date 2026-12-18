@@ -1,10 +1,11 @@
 """Pearl의 스킨과 표정 키를 유지하며 Dew를 별도 제작한다."""
 from pathlib import Path
-import bpy,numpy as np,sys,subprocess,json,shutil
+import bpy,numpy as np,sys,subprocess,json
 from mathutils.bvhtree import BVHTree
 from collections import Counter
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import dew_studio as studio
+import dew_portrait
 assert bpy.app.background
 out=studio.out
 src=out.parent/'Pearl'
@@ -192,14 +193,49 @@ def contact(v):
     for start in [10107,12845]:
         for row in v[start:start+136].reshape(17,8,3):fit(face,row,.42,.32)
 def catchlights(v):
+    # 홍채의 현재 모양에서 매번 곡면을 다시 구한다. 작은 고리의 깊이를 거듭 압축하지 않는다.
+    lat=np.linspace(.075,np.pi-.075,8)[:,None]
+    az=np.arange(12)[None,:]*(np.pi/6)
+    constants=[(-.432,.287,.147,.139),(.431,-.41,.062,.059),(-.136,-.679,.035,.049)]
     for offset in (0,2738):
         tris=[list(t.vertices) for t in mesh.loop_triangles if 8441+offset<=min(t.vertices)<8873+offset]
         iris=BVHTree.FromPolygons(v,tris,all_triangles=True)
-        for start in [8873,8969,9065]:
+        surface=v[8441+offset:8873+offset]
+        center=.5*(surface.min(0)+surface.max(0))
+        radius=np.ptp(surface,axis=0)*.5
+        for start,(cx,cz,rx,rz) in zip([8873,8969,9065],constants):
             row=v[start+offset:start+offset+96]
-            # 광택 면의 앞뒤 두께를 유지하면서 홍채에 밀착시킨다.
-            delta=np.array([iris.ray_cast((x,-200,z),(0,1,0))[0].y-y for x,y,z in row])
-            row[:,1]+=delta-.28-.28*(delta-delta.mean())
+            row[:,0]=center[0]+radius[0]*(cx+rx*np.sin(lat)*np.cos(az)).ravel()
+            row[:,2]=center[2]+radius[2]*(cz+rz*np.cos(lat)).repeat(12)
+            depth=np.array([iris.ray_cast((x,-200,z),(0,1,0))[0].y for x,y,z in row])
+            # 삼각형 경계에서 광점의 극점이 접히지 않도록 국소 접평면 위에 얹는다.
+            plane=np.column_stack((row[:,0],row[:,2],np.ones(len(row))))
+            estimate=plane@np.linalg.lstsq(plane,depth,rcond=None)[0]
+            row[:,1]=estimate+np.min(depth-estimate)-.238+(.146*np.sin(lat)*np.sin(az)).ravel()
+def silhouette(v):
+    # mm 단위의 연속 변형장을 피부와 눈 부품, 모든 표정에 공통 적용한다.
+    x,y,z=v.T
+    u=abs(x)
+    h=z-1458
+    front=ease((-y+6)/50)
+    eye=front*ease(u/15)*ease((74-u)/17)*ease((h-48)/16)*ease((118-h)/22)
+    jaw=ease((-y+21)/49)*ease((128-h)/60)
+    # 눈 사이 간격을 보존하면서 눈꼬리와 볼의 바깥선을 안쪽으로 모은다.
+    dx=-.092*u*jaw-.037*u*front*gauss((h-79)/29)
+    dx-=eye*(.158*(u-36)+1.1)
+    dz=-.258*(h-79)*eye-1.2*front*gauss(h/24)
+    # 광대 옆면과 눈두덩은 뒤로, 턱끝은 아랫입술 아래에서부터 앞으로 잇는다.
+    depth=front*(-4.6*gauss((u-51)/21)*gauss((h-54)/28)
+                 -2.2*gauss((h-80)/14)*gauss((u-34)/25)
+                 +4.9*gauss((h-10)/14)*gauss(u/26)
+                 +1.25*gauss((h-27)/4)*gauss(u/14)
+                 -1.65*gauss((h-35)/5)*gauss(u/15)
+                 -2.5*gauss((h-54)/8)*gauss(u/10)
+                 +1.35*gauss((h-69)/11)*gauss(u/10))
+    x+=np.sign(x)*dx
+    y-=depth
+    z+=dz
+
 def features():
     base=relax(coords(keys[0].data).astype(float)*1000)
     # 원래 피부 UV를 공유하던 입술 안쪽 벽만 구강 전용 칸에 넣는다.
@@ -235,7 +271,6 @@ def features():
     for i in [10107,12845]:
         row=base[i:i+136]
         row[:,2]-=1.95*gauss((abs(row[:,0])-25)/21)
-    catchlights(base)
     original=coords(keys[0].data)
     for key in keys:
         v=base.copy()
@@ -259,7 +294,10 @@ def features():
         for start in [10107,12845]:
             sl=slice(start,start+136)
             v[sl]+=(coords(key.data)[sl]-original[sl])*1000
+        silhouette(v)
+        dew_portrait.contour(v,key.name)
         contact(v)
+        catchlights(v)
         key.data.foreach_set('co',(v*.001).astype('f').ravel())
     mesh.vertices.foreach_set('co',coords(keys[0].data).ravel())
     mesh.update();bpy.context.view_layer.update()
@@ -284,15 +322,15 @@ def save():
     for ob in packed+[rig]:ob.select_set(True)
     bpy.context.view_layer.objects.active=rig
     if tag=='Dew':
-        shutil.copyfile(src/'Silk_Garment.png',out/'Silk_Garment.png')
-        for im in bpy.data.images:
-            if im.name=='Albedo.006':
-                im.filepath=str(out/'Silk_Garment.png')
+        from dew_portraits import paper
+        paper(sc)
         studio.camera(sc.camera,1.458,.194,18)
-        sc.camera.data.ortho_scale=.365
-        sc.camera.location.z-=.037
+        sc.camera.data.ortho_scale=.394
+        sc.camera.location.z-=.029
         sc.render.resolution_x=sc.render.resolution_y=1440
-        sc.cycles.samples=12
+        sc.cycles.samples=24
+        sc.cycles.transparent_max_bounces=64
+        sc.view_settings.view_transform='Standard'
         sc.render.filepath='//Portrait.png'
         sc.render.fps=30
     path=out/'Maehwa.blend' if tag=='Dew' else tmp/(tag+'.blend')
@@ -309,29 +347,26 @@ def export():
     for r in result['meshes'].values():
         assert r['uv']==1 and not any(r[k] for k in ['weights','flipped','degenerate','nonmanifold'])
     (out/'audit.json').write_text(json.dumps(result,indent=2))
-    for name in ['Silk_Garment','Silk_Portrait','Dew_Hair']:
-        nt=bpy.data.materials[name].node_tree
-        nt.nodes.clear()
-        tx=nt.nodes.new('ShaderNodeTexImage')
-        tx.image=bpy.data.images.load(str(out/(name+'.png')),check_existing=False)
-        bs=nt.nodes.new('ShaderNodeBsdfPrincipled')
-        bs.inputs['Roughness'].default_value=.78
-        nt.links.new(tx.outputs[0],bs.inputs['Base Color'])
-        nt.links.new(bs.outputs[0],nt.nodes.new('ShaderNodeOutputMaterial').inputs[0])
-    assert 'FINISHED' in bpy.ops.export_scene.fbx(filepath=str(out/'Maehwa.fbx'),use_selection=True,
-        axis_forward='-Z',axis_up='Y',add_leaf_bones=False,bake_anim=False,
-        use_mesh_modifiers=False,path_mode='RELATIVE',apply_scale_options='FBX_SCALE_UNITS')
+    from dew_export import fbx
+    fbx(out)
 run()
 features()
-import dew_surface,dew_hair,dew_crown
+import dew_surface,dew_hair,dew_crown,dew_fringe
 dew_surface.atlas(out if tag=="Dew" else tmp)
-dew_hair.refine(hair)
+dew_surface.collar(out if tag=='Dew' else tmp)
+lines=dew_hair.refine(hair)
 dew_crown.place(hair)
+dew_fringe.comb(hair)
 dew_surface.split_hair(hair,out if tag=="Dew" else tmp)
 dew_surface.normals(mesh)
+import dew_ink
+dew_ink.install(head,hair,lines)
 hits=inspect()
 save()
-if tag!='Dew':
+if tag!='Dew' and '--cards' in sys.argv:
+    import dew_portraits
+    dew_portraits.shoot(tag,sys.argv[sys.argv.index('--cards')+1:])
+elif tag!='Dew':
     studio.render(tag,720,True)
     import dew_pose
     dew_pose.shoot(tag)

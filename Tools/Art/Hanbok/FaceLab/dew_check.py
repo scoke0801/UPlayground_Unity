@@ -22,6 +22,14 @@ def points(obj):
     return result
 result={}
 fbx={}
+strokes={}
+def mask(mesh):
+    colors=mesh.color_attributes.active_color
+    assert colors is not None,mesh.name
+    alpha=np.array([c.color[3] for c in colors.data])
+    if colors.domain=='POINT':alpha=alpha[[l.vertex_index for l in mesh.loops]]
+    assert alpha.min()==0 and alpha.max()==1 and np.any((alpha>0)&(alpha<1))
+    return alpha
 for name,data in stats['meshes'].items():
     o=sc.objects[name]
     fbx[name]=points(o)
@@ -42,6 +50,11 @@ for name,data in stats['meshes'].items():
     for k in ['degenerate','boundary','nonmanifold','flipped']:assert result[name][k]==data[k],(name,k)
     assert [m.name for m in mesh.materials]==data['materials']
     assert mesh.has_custom_normals
+    if name in ('MH_Head','MH_Hair'):
+        assert list(mesh.color_attributes.keys())==['Stroke']
+        strokes[name]=mask(mesh)
+        red=np.array([c.color_srgb[0] for c in mesh.color_attributes['Stroke'].data])
+        assert np.allclose(red,strokes[name],atol=1/255+1e-6),name
     bm.free()
 for m in bpy.data.materials:
     if not m.users:continue
@@ -63,6 +76,11 @@ for name,imported in fbx.items():
         errors[key]=round(float(1000*np.linalg.norm(p-imported[key],axis=1).max()),7)
     result[name]['max_error_mm']=errors
     assert max(errors.values())<.005,(name,errors)
+    if name in strokes:
+        alpha=mask(bpy.context.scene.objects[name].data)
+        error=float(np.abs(strokes[name]-alpha).max())
+        assert error<=1/255+1e-6,(name,error)
+        result[name]['stroke_alpha_max_error']=error
 assert all(i.packed_file and i.size[0]>0 for i in bpy.data.images)
 print(result)
 (out/'roundtrip.json').write_text(json.dumps(result,indent=2))

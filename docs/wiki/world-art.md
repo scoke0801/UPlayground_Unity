@@ -50,7 +50,10 @@
 
 | 대상 | 현재 판정 | 상태 문서 |
 |---|---|---|
-| 매화 · 한국풍 여성 캐릭터 | Dew 23차 · [측면](../../ArtSource/Hanbok/FaceLab/Dew/Neck.png) · [표정 영상](../../ArtSource/Hanbok/FaceLab/Dew/Expression.mp4). Pearl·Dew Humanoid 유효. 23차 Unity 촬영, 비교 페이지와 ZIP 갱신 대기. 기존 ZIP은 21차. 실제 플레이와 미술 인수는 사용자 테스트 대기 | [다음 세션 인계](../work-status/maehwa-face.md) · [기존 전신](../work-status/maehwa.md) |
+| 해월 · 한국풍 한복 캐릭터 | 사용자 지시로 폐기. Unity 미반영 | [폐기 기록](../work-status/haewol.md) |
+| 검은 매화 · 카타나 검객 | [새 흉상](../../ArtSource/BlackPlum/04_review/hero/face_portrait.png) · [원화·이전본 비교](../../ArtSource/BlackPlum/head.html) · r002 미채택, r004 독립 두상 검수 대기. 고정 표정, 전신 통합·Unity 미수행 | [진행 상태](../work-status/black-plum.md) |
+| 나루 · Tripo 다중 시점 | [원화와 모델 비교](../../ArtSource/Naru/04_review/compare.html) · 초도 반입과 촬영 통과. 얼굴·손 재제작 필요, Unity 미검증 | [검수 상태](../work-status/naru-tripo.md) |
+| 매화 · 한국풍 여성 캐릭터 | [홍매 검객 4면도](../../ArtSource/Hanbok/FaceLab/Concepts/RedPlumViews.png) 조형 참고용 · 기존 Dew 50차 · [26차와 비교](../../ArtSource/Hanbok/FaceLab/Dew/Revision.png) · [Unity 전후](../../ArtSource/Hanbok/FaceLab/Dew/UnityRevision.png) · [회전과 표정](../../ArtSource/Hanbok/FaceLab/Dew/Compare.html). 볼과 눈 폭, 코·입·턱선, 앞머리와 비녀를 조정했다. Unity 격리 프리뷰와 전달 ZIP 검증 통과. 실제 플레이와 최종 미술 인수는 사용자 테스트 대기 | [얼굴 검증](../work-status/maehwa-face.md) · [기존 전신](../work-status/maehwa.md) |
 | Usurper·TerrorBringer·SoulEater | TerrorBringer 눈썹·목의 겹비늘을 제거하고 피부 굴곡으로 통합. 18개 클립 표본 확인. 나머지 두 종은 겹비늘 유지. 미술 품질 사용자 확인 대기 | [작업 상태](../work-status/boss-dragons.md#terrorbringer-표면-수정) · [Unity 비교](../work-status/evidence/boss-dragons/TerrorBringerContour.jpg) · [포효 프리뷰](../work-status/evidence/boss-dragons/TerrorBringerContour.mp4) |
 | BossyEnemy·SwordAnimsetPro | ExternalAssets/AnimationOnly에 BossyEnemy 36개 유지·SwordAnimsetPro 123개 이동. 기존 1개 로드 실패. Raon·P09 Armor06·다크나이트 남녀 8개 동작 촬영. 실전 접지·의상 사용자 테스트 대기 | [검증 결과와 영상](../work-status/bossy-sword-humanoid.md) |
 | P09 Builder 얼굴·피부·헤어·홍채 | Silk Face 제작툴 및 기존 에셋 반영. 여성 01 조형 시제품 폐기, 기존 메시 유지. 일괄 적용 후 EditMode와 최종 미술 확인 대기 | [작업 상태](../work-status/p09-silk.md) · [적용 목록](../work-status/evidence/p09-silk/applied.csv) · [전신 36장](../P09SkinComparison/index.html) · [코끝 수정 비교](../P09SkinComparison/nose.html) · [인게임 18장](../work-status/evidence/p09-silk/game/index.html) |

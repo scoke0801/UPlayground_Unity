@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import imageio_ffmpeg as ff
 import numpy as np
-import subprocess,json,sys,dew_frames
+import subprocess,json,sys,shutil,hashlib,dew_frames
 tmp=Path('output/dew')
 out=Path('ArtSource/Hanbok/FaceLab/Dew')
 for name in sys.argv[1:]:
@@ -40,5 +40,10 @@ for name in sys.argv[1:]:
     assert len(errors)==n and m['fps']==30 and m['source_size']==(1080,1080)
     info=dict(frames=n,fps=30,width=1080,height=1080,seconds=n/30,mean_change=float(diff.mean()),max_change=float(diff.max()),
               fastest=int(diff.argmax()),loop_change=float(diff[0]),max_codec_error=max(errors),max_dark=float(dark.max()))
+    # 재생 전에도 프레임 표시와 같은 시점의 표정과 카메라를 보여 준다.
+    first=folder/'0000.png'
+    shutil.copyfile(first,out/(name+'Start.png'))
+    info['frame0_sha256']=hashlib.sha256(first.read_bytes()).hexdigest()
+    info['mp4_sha256']=hashlib.sha256(dst.read_bytes()).hexdigest()
     print(name,info)
     (out/(name+'.json')).write_text(json.dumps(info,indent=2))

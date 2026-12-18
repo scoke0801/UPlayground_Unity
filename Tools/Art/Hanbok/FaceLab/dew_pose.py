@@ -18,14 +18,19 @@ def shoot(name):
     test=name.startswith('trial')
     dst=Path('output/dew').resolve() if test else out
     sc.render.resolution_x=sc.render.resolution_y=640 if test else 1200
-    sc.cycles.samples=4 if test else 10
+    sc.cycles.samples=4 if test else 20
     items=[('Blink',0),('Half',0),('Smile',0),('A',0),('A',75),('Blink',75),('O',45),('Sad',0),('Look',35),('LookBack',-35),('Angry',0),('Surprise',0),('Joy',20)]
     if not test:items+=[(k,0) for k in ('Open','I','U','E','O','BrowUp','BrowDown','Blink_Left','Blink_Right')]+[('Smile',60),('Blink',45),('Speech',35),('LookUp',0),('LookDown',0)]
+    if not test:
+        items.extend((key,az) for key in ('ClosedLeft','ClosedRight') for az in (0,75,-75))
     for key,az in items:
         expr={key:1}
         if key in ('Blink','Half','Joy'):expr=dict(Blink_Left=.5 if key=='Half' else 1,Blink_Right=.5 if key=='Half' else 1,Smile=float(key=='Joy'))
         if key=='Speech':expr=dict(A=.7,Smile=.28,BrowUp=.3)
         gaze={'Look':(9,3),'LookBack':(-9,-4),'LookUp':(0,-7),'LookDown':(0,7)}.get(key,(0,0))
+        if key.startswith('Closed'):
+            expr=dict(Blink_Left=1,Blink_Right=1)
+            gaze=(-9,-4) if key=='ClosedLeft' else (9,3)
         pose(sc,expr,gaze)
         for o in hair:o.hide_render=test
         camera(sc.camera,low,H,az)

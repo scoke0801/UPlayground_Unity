@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 out=Path('ArtSource/Hanbok/FaceLab/Dew')
 stats={}
-for name in ['Nenmir','Bokusei','Hichi','Pearl','Dew']:
+for name in ['Nenmir','Bokusei','Hichi','Pearl','Before26/Dew','Dew']:
     data=json.loads((out/(name+'.json')).read_text())
     a=np.array(data['depth'],float)*.194
     z=.194*np.arange(1,len(a)+1)

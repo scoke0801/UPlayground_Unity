@@ -1,9 +1,31 @@
 """Dew의 아틀라스와 얼굴 노멀. Pearl의 UV와 재질 슬롯을 유지한다."""
 import bpy
 import numpy as np
-def rgb(code):return np.array(list(bytes.fromhex(code)),dtype='f')/255
-def blend(a,col,w):
-    a+=(rgb(col)-a)*np.clip(w,0,1)[...,None]
+from dew_paint import color as rgb, tint as blend, ramp
+
+def collar(dst):
+    # 몸과 장신구가 쓰는 아틀라스 중 목 전용 칸이다. 귀에서 목으로 이어지는 그늘의 경계를 그린다.
+    src=bpy.data.images['Albedo.006']
+    assert tuple(src.size)==(2496,2496)
+    pixels=np.empty(2496*2496*4,'f')
+    src.pixels.foreach_get(pixels)
+    band=pixels.reshape(2496,2496,4)[1056:1152,192:288,:3]
+    u=(np.arange(96,dtype='f')[None,:]-48)/44
+    v=np.arange(96,dtype='f')[:,None]
+    band[:]=rgb('ffebe3')
+    edge=53-32*ramp(np.abs(u)*2.)
+    shade=1-ramp((v-edge+3)/7)
+    blend(band,'f1bcb3',.45*np.exp(-((v-edge)/20)**2)+.09*abs(u))
+    blend(band,'e79e98',.64*shade)
+    blend(band,'ae525b',.48*shade*np.exp(-((v-23)/20)**2))
+    # 내장 원본과 게임용 PNG에 같은 색을 쓴다. Pearl 파일에는 저장하지 않는다.
+    im=bpy.data.images.new('Dew_Collar',2496,2496,alpha=False)
+    im.colorspace_settings.name='sRGB'
+    im.pixels.foreach_set(pixels)
+    im.filepath_raw=str(dst/'Silk_Garment.png')
+    im.file_format='PNG';im.save();im.pack()
+    src.user_remap(im)
+    bpy.data.images.remove(src)
 def atlas(dst):
     src=bpy.data.images['Silk_Portrait']
     pixels=np.empty(2048*2048*4,'f')
@@ -12,50 +34,11 @@ def atlas(dst):
     a=p[:,:,:3]
     def grid(u,v,n,m):return np.meshgrid(np.linspace(*u,n,dtype='f'),np.linspace(*v,m,dtype='f'))
     def spot(u,v,w,h):return np.exp(-((x-u)/w)**2-((y-v)/h)**2)
-    # 눈가 혈색은 가로로 풀고 코 하단에만 옅은 반사광을 둔다.
-    x,y=grid((0,42),(136,32),1008,2032)
-    face=a[8:2040,8:1016]
-    blend(face,'ffebe2',.25*spot(19,98,12,11)+.19*spot(2,104,3,3))
-    blend(face,'e68d88',.22*spot(25,98.5,7.9,4.4)+.11*spot(14,97.7,5,1.5))
-    blend(face,'ac5662',.20*spot(22,84,9,2.55)+.14*spot(30.3,89,4.7,3.8))
-    blend(face,'d07b77',.04*spot(4,90,2,5)+.13*spot(13,78,14,3.2))
-    blend(face,'f08e91',.24*spot(1,117.4,5,1.33))
-    blend(face,'fff6ed',.6*spot(0,103,1,.67))
-    blend(face,'ce766f',.19*spot(0,105.2,.65,.75))
-    blend(face,'fffbef',.7*spot(24.6,99.2,.29,.145)+.8*spot(23.9,99.39,.115,.086))
-    a[:,:1024]=np.pad(face,((8,8),(8,8),(0,0)),mode='edge')
-    # 홍채는 포도색 테두리와 아래쪽의 살구빛 반사층으로 분리한다.
-    x,y=grid((-1,1),(1,-1),512,512)
-    r=np.hypot(x,y);theta=np.arctan2(y,x)
-    iris=a[8:520,1040:1552]
-    blend(iris,'37213f',.45*spot(0,-.52,.96,.68))
-    blend(iris,'b9728a',.52*spot(0,.38,.72,.51))
-    blend(iris,'ffce9e',.59*spot(0,.68,.6,.19))
-    blend(iris,'ffedf0',.26*np.exp(-((r-.70)/.035)**2)*np.maximum(y,0))
-    ray=(.5+.5*np.cos(49*theta+np.sin(11*theta)+3*r))**8
-    blend(iris,'ffd6b0',ray*.4*np.exp(-((r-.59)/.19)**2)*np.maximum(y,0))
-    pupil=np.hypot(x/.283,(y+.04)/.332)
-    blend(iris,'2a172e',np.clip((1.07-pupil)*15,0,1))
-    blend(iris,'63314d',.85*spot(0,.19,.205,.144))
-    blend(iris,'b797de',.52*spot(.41,-.31,.28,.064)+.3*spot(-.44,-.42,.15,.059))
-    blend(iris,'ffe9b7',.95*spot(-.3,.48,.047,.066)+.83*spot(.32,.55,.056,.044))
-    blend(iris,'271932',.83*np.clip((r-.82)*7,0,1))
-    # Pearl에서 홍채의 바깥쪽 UV가 오른쪽 여백을 16픽셀 넘었다.
-    a[:560,1024:1590]=np.pad(iris,((8,40),(16,38),(0,0)),mode='edge')
-    # 정면 광택은 흐름을 따라 굵기와 높이가 달라지는 여러 띠로 둔다.
-    x,y=grid((0,1),(151,27),992,1360)
-    u=x+.014*np.sin(y*.108+4*x)
-    comb=.51+.24*np.cos(6.283*(u-.49))+.09*np.cos(19*u)+.072*np.sin(31*u+1.2)
-    c=a[680:2040,1040:2032];c[:]=rgb('1a1626')
-    blend(c,'463040',comb)
-    blend(c,'241e32',.53*spot(.49,82,.89,9)+.42*spot(.6,39,1,9))
-    t=60.9+2.9*np.cos(6*u)+1.18*np.sin(32*u)+.49*np.sin(71*u)
-    blend(c,'91687b',(.35+.07*np.cos(u*21))*np.exp(-((y-t)/10.9)**2))
-    blend(c,'e0abb1',(.18+.09*np.cos(22*u)+.051*np.sin(51*u))*np.exp(-((y-t)/2.1)**2))
-    blend(c,'ab768e',.18*np.exp(-((y-t-4.35)/1.1)**2))
-    blend(c,'674259',.48*spot(.45,111,.89,16))
-    c+=(.008*np.sin(43*u)+.009*np.cos(65*u)+.015*np.maximum(0,np.cos(83*u))**8)[:,:,None]
-    a[640:,1024:]=np.pad(c,((40,8),(16,16),(0,0)),mode='edge')
+    import dew_paint
+    dew_paint.skin(a)
+    dew_paint.iris(a)
+    dew_paint.accents(a)
+    dew_paint.strands(a)
     # 작은 칸 사이의 흰 빈틈이 밉맵으로 섞이지 않게 가장자리 색을 확장한다.
     for j in range(5):
         for i in range(5):
@@ -93,7 +76,7 @@ def atlas(dst):
     ramp.color_ramp.elements[1].position=.62
     ramp.color_ramp.interpolation='EASE'
     nt.links.new(dot.outputs['Value'],ramp.inputs[0])
-    mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.78
+    mix=nt.nodes.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=.085
     nt.links.new(tx.outputs[0],mix.inputs[1]);nt.links.new(ramp.outputs[0],mix.inputs[2])
     nt.links.new(mix.outputs[0],next(n for n in nt.nodes if n.type=='EMISSION').inputs[0])
     normal.location=(-1050,-330);dot.location=(-820,-330);ramp.location=(-600,-330)
@@ -119,8 +102,26 @@ def split_hair(hair,dst):
     im.file_format='PNG';im.save();im.pack()
     mat=m.materials[1].copy()
     mat.name='Dew_Hair'
+    next(n for n in mat.node_tree.nodes if n.type=='MIX_RGB' and n.blend_type=='MULTIPLY').inputs[0].default_value=.89
     next(n for n in mat.node_tree.nodes if n.type=='TEX_IMAGE').image=im
     m.materials[1]=mat
+    # 머리의 모서리에 얇은 자줏빛 반사광을 두어 안쪽 묶음과 겉가닥을 구분한다.
+    nt=mat.node_tree
+    facing=nt.nodes.new('ShaderNodeLayerWeight')
+    facing.location=(-570,-574)
+    edge=nt.nodes.new('ShaderNodeValToRGB');edge.location=(-305,-575)
+    edge.color_ramp.elements[0].position=.79
+    edge.color_ramp.elements[1].position=.92
+    edge.color_ramp.interpolation='EASE'
+    nt.links.new(facing.outputs['Facing'],edge.inputs[0])
+    shine=nt.nodes.new('ShaderNodeMixRGB');shine.blend_type='ADD'
+    shine.inputs[2].default_value=(.084,.038,.047,1)
+    nt.links.new(edge.outputs[0],shine.inputs[0])
+    nt.links.new(next(n for n in nt.nodes if n.type=='MIX_RGB' and n.blend_type=='MULTIPLY').outputs[0],shine.inputs[1])
+    nt.links.new(shine.outputs[0],next(n for n in nt.nodes if n.type=='EMISSION').inputs[0])
+    shine.location=(-54,12)
+    next(n for n in nt.nodes if n.type=='EMISSION').location=(182,12)
+    next(n for n in nt.nodes if n.type=='OUTPUT_MATERIAL').location=(406,12)
 def normals(mesh):
     # 눈 옆과 입꼬리의 작은 삼각형에 조명이 몰리지 않도록 타원체 방향을 섞는다.
     v=np.array([p.co for p in mesh.vertices])
@@ -130,7 +131,7 @@ def normals(mesh):
     u/=np.linalg.norm(u,axis=1)[:,None].clip(.0001)
     mask=np.clip((-v[:,1]-.018)/.032,0,1)*np.clip((1.6-v[:,2])/.053,0,1)
     mask[8009:14245]=0
-    mask*=.64-.32*np.exp(-(v[:,0]/.012)**2-((v[:,2]-1.511)/.013)**2)
+    mask*=.995
     a=n+(u-n)*mask[:,None]
     a/=np.linalg.norm(a,axis=1)[:,None].clip(.0001)
     mesh.normals_split_custom_set_from_vertices(a.tolist())

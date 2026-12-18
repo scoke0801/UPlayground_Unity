@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tripo × Blender MCP 캐릭터 제작 작업 명세서</title>
+<style>
+:root{--ink:#202941;--muted:#526078;--line:#dce2ec;--paper:#f4f6fa;--accent:#273f9e;--tint:#edf1ff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 system-ui,"Malgun Gothic",sans-serif}main{max-width:1150px;margin:auto;padding:28px 24px 64px}header,section{padding:clamp(18px,4vw,36px);border:1px solid var(--line);border-radius:16px;background:white;margin:0 0 18px}header{background:#172544;color:#fff;border:0;padding-block:42px}h1,h2,h3{line-height:1.25;word-break:keep-all}h1{font-size:clamp(27px,5vw,48px);margin:.2em 0 .4em}h2{font-size:clamp(22px,3vw,31px);margin:0 0 .65em}h3{margin:1.35em 0 .4em;font-size:1.15rem}p,ol,ul{margin:.5em 0 .9em}li{margin:.28em 0}header p{color:#dce6ff;max-width:77ch}header small{color:#ccd9ff;letter-spacing:.04em}nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}nav a{background:white;border:1px solid var(--line);border-radius:9px;padding:5px 11px;text-decoration:none}a{color:var(--accent)}a:hover{text-decoration:underline}.note{background:var(--tint);border-left:4px solid var(--accent);padding:12px 16px;margin:14px 0}.flow{display:grid;grid-template-columns:repeat(5,1fr);padding:0;list-style:none;gap:10px}.flow li{border:1px solid #cdd6fc;border-radius:10px;background:var(--tint);padding:12px;position:relative}.flow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);z-index:1;color:var(--accent);font-weight:900}.flow strong,.flow span{display:block}.flow span,.muted,caption{color:var(--muted);font-size:.92rem}.scroll{overflow-x:auto;margin:12px 0 18px}table{width:100%;border-collapse:collapse;font-size:.95rem}caption{text-align:left;margin-bottom:5px}th,td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}th{background:#eff2f8}th:first-child{min-width:100px}pre{border-radius:10px;background:#172544;color:#f1f5ff;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;font: .9rem/1.6 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;overflow-wrap:anywhere}p code,td code,li code{background:#edf0f7;border-radius:4px;padding:1px 4px}dl{margin:.5em 0}dt{font-weight:750;margin-top:.6em}dd{margin-left:0}.status{font-weight:750;color:var(--accent)}@media(max-width:700px){main{padding:12px} .flow{grid-template-columns:1fr}.flow li:not(:last-child)::after{content:"↓";top:auto;bottom:-19px;right:16px}.scroll table{min-width:580px}}@media print{body{background:white}main{padding:0}header,section{border-radius:0}header,pre{background:white;color:#141414;border:1px solid #bbb}header p,header small{color:#222}nav{display:none}tr,pre,.note{break-inside:avoid}}
+
+.diagnosis{display:grid;grid-template-columns:minmax(190px,300px) minmax(0,1fr);gap:24px;align-items:start}
+.diag-image{position:relative;margin:0}.diag-image img{display:block;width:100%;height:auto;border-radius:10px}
+.mark{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);border:2px solid white;background:#273f9e;color:white;border-radius:50%;width:25px;height:25px;text-align:center;font-weight:800;font-size:13px;line-height:21px}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:7px}
+.diagnosis dd{margin-bottom:.8em}
+@media(max-width:700px){.diagnosis{grid-template-columns:1fr}.diag-image{max-width:250px;margin-inline:auto}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>캐릭터 아트 파이프라인 · 작업 명세 v1.1 · Astra 6.3 보정 지침</small>
+<h1>Tripo × Blender MCP<br>서브컬처 캐릭터 제작</h1>
+<p>정면·좌측·후면·우측 원화를 Tripo에 입력해 3D 초안을 얻고, Blender에서 얼굴·헤어·의상·변형용 메시를 완성한다. Unity 6 URP에서 기존 툰 머티리얼을 적용하고 TPS 카메라와 대화 클로즈업에서 최종 확인한다.</p>
+</header>
+<nav aria-label="목차">
+<a href="#diagnosis">현재 모델 판정</a><a href="#cases">Astra 작업 사례</a><a href="#pilot">첫 보정 작업</a><a href="#flow">작업 흐름</a><a href="#input">4면도 규격</a><a href="#tripo">Tripo 생성</a><a href="#blender">Blender 작업</a><a href="#lookdev">아트 기준</a><a href="#unity">Unity 반입</a><a href="#accept">인수 검수</a><a href="#handoff">Codex 지시문</a><a href="#sources">출처</a>
+</nav>
+
+
+<section id="diagnosis">
+<h2>현재 Tripo 모델 판정</h2>
+<p><strong>Tripo 생성 → Blender 보정 순서는 맞다. 현재 모델은 몸과 복장 실루엣의 출발점으로 채택하고, 얼굴·눈·앞머리는 별도의 작업 단위로 평가한다.</strong> 망토형 어깨 칼라, 중앙 브로치, 허리 벨트, 스커트와 롱부츠가 정면에서 한눈에 구분된다. 첫 화면의 인상을 바꾸는 곳은 얼굴과 헤어의 경계다.</p>
+<div class="diagnosis">
+<figure class="diag-image">
+<img src="data:image/webp;base64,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" alt="사용자가 제공한 Tripo 생성 모델의 정면 Blender 솔리드 화면. 얼굴, 앞머리, 복장, 손을 번호로 표시했다.">
+<span class="mark" style="--x:62%;--y:20%" aria-hidden="true">1</span>
+<span class="mark" style="--x:65%;--y:12%" aria-hidden="true">2</span>
+<span class="mark" style="--x:67%;--y:43%" aria-hidden="true">3</span>
+<span class="mark" style="--x:89%;--y:57%" aria-hidden="true">4</span>
+<figcaption>사용자 제공 화면 · 번호는 검토할 부위의 위치</figcaption>
+</figure>
+<div>
+<dl>
+<dt>1. 얼굴과 눈 · 최우선</dt><dd>정면 솔리드에서 눈이 밝고 평평한 조형처럼 읽히고 코·볼·턱의 면이 강하게 드러난다. 홍채/눈동자가 소재나 텍스처로 들어있는지는 Material Preview로 확인한다. 얼굴과 눈 사이 메시가 실제로 붙었는지는 와이어와 단면을 본 뒤 판단한다. 원화의 눈매·눈 간격·턱 폭·코 깊이가 다르면 헤드만 재작업한다.</dd>
+<dt>2. 앞머리와 옆머리 · 얼굴 다음</dt><dd>정면에서 번·앞머리·옆머리 윤곽은 읽힌다. 가운데 앞머리가 반복적인 골 형태로 보이고 일부 끝부분이 얼굴과 가깝다. 먼저 얼굴 프레이밍을 만드는 가닥을 골라 섹션별 폭, 뿌리 방향, 끝 높이와 겹침을 원화의 눈썹·관자 기준으로 맞춘다. 뒷머리와 번은 후면 대조 후 채택한다.</dd>
+<dt>3. 칼라·브로치·벨트·스커트·부츠 · 형상 유지 후보</dt><dd>캡처에서 주요 복장 요소의 위치와 비율이 명확하다. 앞면 기준으로 채택하고, 측·후면에서 두께와 층을 확인한다. 오브젝트 분리 여부와 관절 웨이트는 실제 파일로 확인해야 한다.</dd>
+<dt>4. 손·팔꿈치·무릎 · 애니메이션 전 확인</dt><dd>정면에서 손가락 끝과 일부 관절 굴곡이 보인다. 손바닥과 손가락 사이, 팔꿈치 안쪽과 무릎 뒤의 루프를 확인한다. 기존 손 토폴로지가 변형에 부적합하면 팀의 검증된 손이나 베이스 바디를 이식할 수 있다.</dd>
+</dl>
+<p class="muted">제공된 자료는 정면 솔리드 캡처 한 장이다. 정확한 원화 유사도, UV와 텍스처 유무, 옆·후면, 실제 메시 링과 스킨 상태는 미검증이다. 회색 화면 자체는 텍스처 누락의 근거로 사용하지 않는다.</p>
+</div>
+</div>
+</section>
+
+<section id="cases">
+<h2>Astra 6.3 공개 작업 사례</h2>
+<p>2026년 12월 17일 기준. 게시자가 공개한 화면과 제작 설명에서 확인되는 작업만 인용했다.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">사례</th><th scope="col">공개된 작업과 검증 범위</th><th scope="col">이번 모델에 적용</th></tr></thead>
+<tbody>
+<tr><td>StudioYebisu · Tripo P2.0 + Astra 6.3</td><td>머리와 몸을 따로 생성해 얼굴 디테일을 확보하고, Blender/Codex로 메시·재질·조명·모션을 편집했다. Tripo 자동 리깅을 썼고 공개 결과는 말하고 춤추는 영상이다. Unity Avatar와 TPS 변형 테스트는 공개 자료에서 확인되지 않는다. <a href="https://karasukami.com/news/studio-yebisu-gpt63-astra-tripo-studio-p2-blender-codex-3d-character-dance/">제작 과정 기사</a> · <a href="https://x.com/studio_yebisu/status/2131918171502522832">원 게시물</a></td><td>몸과 복장을 활용하면서 얼굴만 별도 작업한다. Blender에서 수리와 재구성을 비교한 다음 필요한 경우에만 머리 전용 Tripo 후보를 만든다.</td></tr>
+<tr><td>Kurenai · 2D 마스터를 맞춘 애니풍 캐릭터</td><td>제작자는 Astra 6.3 Max로 약 24시간, 약 40개 리비전 후 기준 원화 대비 약 88/100으로 작업을 마쳤다고 기록했다. 점수는 제작자 자체 평가이고 구체적인 모델링 절차, 인풋 모델과 편집 파일, 스킨 동작 검증은 확인하지 못했다. <a href="https://www.whatpeoplemade.com/i/gpt-astra-6-3-max-turned-a-2d-master-image-into-a-3d-mod-834248.html">게시 내용 재수록</a> · <a href="https://www.evalcases.com/cases/anime-3d-character-model-turnaround-astra">턴어라운드</a></td><td>승인 원화를 고정하고, 매 리비전에 같은 카메라 캡처와 다음에 고칠 항목을 남긴다. 점수 대신 구체적인 얼굴·실루엣 결함으로 완료를 판정한다.</td></tr>
+<tr><td>coder · Blender MCP 애니풍 3D 재구성</td><td>Tripo가 큐레이션한 사례는 주어진 3D 레퍼런스를 옆·뒤까지 관찰하고 별도 컬렉션에 편집용 모델을 만드는 공개 지시문과 비교 뷰를 제공한다. 이 사례의 입력에는 이미 3D 기준이 있었다. <a href="https://www.tripo3d.ai/3d-prompts/anime-character-blender-reconstruction">작업 지시문과 비교 뷰</a></td><td><code>TRIPO_RAW</code>를 형상 비교용으로 잠그고 작업 컬렉션에서 보정한다. 이 캐릭터의 얼굴 정체성은 Tripo 메시가 어긋날 수 있으므로 승인 원화에서 읽는다.</td></tr>
+<tr><td>But Can AI? · Astra 6.3 Blender 로봇 머리</td><td>회전 검수에서 머리 아래 틈을 발견한 뒤 변경 범위를 좁혀 블록아웃을 수정하고, 저장한 Blender 파일을 다시 열어 여러 각도에서 확인했다. 고정 카메라·고정 조명으로 비교하는 제작자 지시문이 공개됐다. 로봇 머리 조형 사례다. <a href="https://www.youtube.com/watch?v=QL4cSSXVwxc">제작자 영상과 지시문</a></td><td>얼굴 정면 외에 프로필, 3/4, 목 아래쪽을 같은 카메라로 확인한다. 색상으로 눈매를 비교하는 패스와 무채색으로 표면을 검수하는 패스를 함께 남긴다.</td></tr>
+</tbody></table></div>
+<p class="muted">버전이 명시된 위 사례와 별개로, baku의 Astra × Tripo × Blender 작업에서는 생성 의상을 기존 리깅·페이셜 베이스에 맞추고, UV와 텍스처를 다시 손봤다. 검증된 베이스가 프로젝트에 있을 때 활용할 수 있는 대안이다. <a href="https://karasukami.com/en/news/baku-tripo-mcp-blender-codex-weekend-3d-character-braids/">baku 제작 과정</a></p>
+</section>
+
+<section id="pilot">
+<h2>첫 Blender 작업 · 얼굴과 앞머리 파일럿</h2>
+<p>Tripo 모델이 이미 있으므로 현재 작업은 아래 단계에서 시작한다. 원본 GLB/FBX와 제작에 사용한 4면도가 필요하다. 얼굴 원화 크롭은 같은 원화에서 뽑고, 3/4 원화가 있을 때만 해당 각도의 유사도를 평가한다. 3/4 원화가 없으면 생성된 3D의 연결과 볼륨을 점검한다.</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">패스</th><th scope="col">Astra에 시킬 일</th><th scope="col">검수와 다음 결정</th></tr></thead>
+<tbody>
+<tr><td>P0 · 측정과 재현</td><td>원본에서 수량, 경계, 머리·안구·앞머리 분리 여부, 연결 요소, UV·컬러 맵·리그 유무를 읽어 보고한다. 정면·왼쪽 3/4·오른쪽 3/4·프로필/후면 카메라를 작업 파일에 저장한다. 원본과 작업본은 카메라, 초점 대상, 크롭, 조명을 공유한다. 원화와 정면 렌더의 머리 중심선·눈 높이·턱·귀 위치를 같은 배율로 대조한다.</td><td>정면/3·4 얼굴 시트, 전신 4면, 얼굴 와이어, 텍스처 인벤토리. 이 단계에서 소재 문제와 기하 문제를 구분하고 변경할 지점을 세 개 이내로 기록한다.</td></tr>
+<tr><td>P1 · 기존 헤드 보정</td><td>작업 복제본에서 눈꼬리·눈꺼풀·볼·턱 등 P0에서 확인된 항목만 수정한다. 원화에서 보이는 경우 베이스 컬러에서 홍채·흰자·눈썹·윗 속눈썹의 명도 관계를 재현한다. 눈꺼풀이 실제 눈 표면을 따라가는지 프로필과 3/4에서 확인한다. 색상 비교용 임시 툰 프리뷰와 무채색 형상 프리뷰를 함께 남긴다.</td><td>눈 위치는 맞지만 눈꺼풀이 안구를 감싸지 못하거나 입꼬리가 터지는 경우 그 부위 재구성. 눈매와 턱이 여러 뷰에서 맞고 관절 문제도 없으면 기존 머리 채택.</td></tr>
+<tr><td>P2 · 조건부 헤드 재구성</td><td>P1에서 구조 결함이 해결되지 않으면, 팀에 승인된 애니풍 헤드가 있을 때 눈·입 루프와 Shape Key가 달린 베이스를 Fit 후보로 쓴다. 없으면 미러 베이스 헤드, 양안, 눈꺼풀 경계를 별도로 구축한다. 안구 중심은 승인 원화에서 맞추고, 얼굴 정면을 당겨서 옆모습을 잃지 않도록 코끝·입 돌출·턱 깊이를 프로필로 조정한다. 머리 전용 Tripo 재생성은 명시된 예산 내에서만 비교 후보로 사용한다.</td><td>원본·P1·P2 비교 시트를 만들고 한 후보를 채택한다. 목 링과 중심을 몸에 맞춘 상태에서 고개 좌우·위아래 굴곡을 확인한다. 헤어는 채택한 헤드 기준으로 가닥을 다시 맞춘다.</td></tr>
+<tr><td>P3 · 의상·전신 제작</td><td>얼굴 승인을 받은 뒤 칼라·브로치·허리 벨트·스커트·부츠의 원화 골격을 유지하면서 토폴로지와 웨이트를 정리한다. 스커트는 보폭과 골반 회전, 칼라·브로치는 상체 회전, 부츠는 발목·무릎 굽힘에서 각각 확인한다.</td><td>파일럿에서 바로 프로젝트 최종 FBX를 교체하지 않는다. 정식 납품은 후속 리깅과 Unity 게임뷰 기준을 모두 검증하고 진행한다.</td></tr>
+</tbody></table></div>
+<h3>얼굴 승인 규칙</h3>
+<ul>
+<li><strong>얼굴 형태.</strong> 정면에서 눈 중심선·내외안각·턱끝이 맞고, 프로필에서 이마·코끝·입·턱 깊이가 원화에 맞아야 한다. 초도 진단은 머리 폭으로 정규화한 편차와 방향을 기록한다. 얼굴처럼 민감한 부위는 전신 신장 2% 허용치를 적용하지 않는다.</li>
+<li><strong>시선과 표정.</strong> 정면 시선에서 좌우 홍채가 같은 곳을 향하고, 양쪽 3/4에서 눈꺼풀 옆 틈이나 돌출이 없다. 스킨/표정이 생긴 리비전에서 눈 감기·입 열기·목 굴곡을 확인한다.</li>
+<li><strong>인상과 재현성.</strong> 무채색과 임시 툰 프리뷰에서 같은 실루엣을 확인한다. 승인되지 않은 원화나 생성 이미지를 기준 원화로 교체하지 않는다. 각 패스는 변경 전후 캡처와 편집 가능한 <code>.blend</code>로 증빙한다. 대상 부위가 개선되지 않으면 이전 채택본을 기준으로 다른 방법을 비교한다.</li>
+</ul>
+<p class="note"><strong>파일럿 산출물.</strong> <code>head_pilot_r001.blend</code>, <code>head_compare_clay.png</code>, <code>head_compare_toon.png</code>, <code>head_wire.png</code>, <code>face_findings.md</code>. <code>face_findings.md</code>에는 부위, 원화 근거, 관찰 뷰, 작업 변경, 합격/수정 필요/미검증 여부를 한 행씩 남긴다.</p>
+</section>
+
+<section id="flow">
+<h2>완료 조건과 작업 흐름</h2>
+<p>대상은 조작 가능한 휴머노이드 캐릭터 1종, 기본 복장 1벌이다. 최종 납품은 편집 가능한 <code>.blend</code>, Unity용 스킨 메시 <code>.fbx</code>, 텍스처 원본, 검수 렌더와 실행 기록이다. 기준 원화의 정체성, 실제 애니메이션 변형, Unity 조명에서의 외관을 모두 확인해야 제작 완료로 판정한다.</p>
+<ol class="flow">
+<li><strong>4면도 정리</strong><span>방향·높이·비대칭 확인</span></li>
+<li><strong>Tripo 생성</strong><span>다중 시점 → 원본 파일 추출</span></li>
+<li><strong>Blender 모델링</strong><span>실루엣 → 얼굴·헤어 → 재토폴로지</span></li>
+<li><strong>캐릭터 마감</strong><span>UV·툰 맵 → 리그·표정</span></li>
+<li><strong>Unity 검수</strong><span>Avatar → 실제 클립과 카메라</span></li>
+</ol>
+<div class="note"><strong>초도 검증과 최종 제작을 구분한다.</strong> 이미 생성한 모델은 곧바로 얼굴·앞머리 파일럿으로 넘긴다. 새 캐릭터의 최초 테스트는 다중 시점 생성 1회, 원본 파일 수신, Blender 반입과 고정 카메라 검수까지 진행한다. 얼굴과 실루엣을 판정한 뒤 최종 제작으로 넘어간다. 초도 통과는 캐릭터 품질 승인과 별개로 기록한다.</div>
+<p class="muted">프로젝트 가정은 UPlayground의 Unity 6 URP와 기존 iToon 계열 캐릭터 머티리얼이다. 실제 골격, 셰이더 프로퍼티, 카메라, 애니메이션 클립은 작업 시작 시 프로젝트에서 확인한다. 원화·브리프·엔진 검수 장면은 이 명세를 실행할 때 제공한다.</p>
+</section>
+
+<section id="input">
+<h2>4면도 입력 규격</h2>
+<div class="scroll"><table>
+<caption>정면과 좌우 방향은 캐릭터 자신의 기준으로 적고, 업로드 직전 도구의 슬롯 표기와 대조한다.</caption>
+<thead><tr><th scope="col">파일</th><th scope="col">확인할 정보</th><th scope="col">반려 사례</th></tr></thead>
+<tbody>
+<tr><td><code>front.png</code></td><td>양눈과 턱선, 어깨·골반 너비, 의상 절개와 앞 장식 위치</td><td>정면에서 골반이 돌아가거나 팔이 몸통을 가림</td></tr>
+<tr><td><code>left.png</code></td><td>캐릭터 왼쪽 면, 코·턱 깊이, 가슴과 등 곡선, 헤어 볼륨</td><td>우측을 반전해 왼쪽 장식이 잘못 나타남</td></tr>
+<tr><td><code>back.png</code></td><td>뒷머리 흐름과 길이, 뒷판 봉제선, 비대칭 장식, 후면 실루엣</td><td>정면과 머리 끝·밑단·장식 높이가 다름</td></tr>
+<tr><td><code>right.png</code></td><td>캐릭터 오른쪽 면, 옆머리·신발·장비의 반대편 구조</td><td>3/4 각도이거나 좌우에 서로 다른 복장 버전이 들어감</td></tr>
+</tbody></table></div>
+<ul>
+<li><strong>정렬.</strong> 네 장 모두 같은 비율·캔버스·정투영·복장·중립 표정. 발바닥 기준선과 정수리 높이를 맞추고 눈, 턱, 어깨, 팔꿈치, 골반, 무릎, 발목 높이를 함께 비교한다. 머리카락이나 장신구가 화면 밖으로 잘리지 않게 여백을 둔다.</li>
+<li><strong>포즈.</strong> 중립 A포즈를 기본으로 삼고 팔과 몸통 사이, 양다리 사이에 틈을 확보한다. 손가락은 자연스럽게 펴고 정·후면에서 양손이 식별되어야 한다. 기존 모델 기준이 T포즈라면 네 면 전체에 같은 포즈를 쓴다.</li>
+<li><strong>이미지 가공.</strong> PNG, 긴 변 1536~2048px를 제작 초기값으로 사용한다. Tripo의 파일당 20 MiB 미만 조건을 확인한다. 한 장에 네 면이 있는 경우 개별 파일로 잘라 같은 배율로 재배치한다. 턴어라운드 표기·치수선·강한 배경 그림자는 업로드 이미지 바깥의 검수용 복사본에만 둔다. <a href="https://www.tripo3d.ai/help/mcp/how-to-use-tripo-studio-mcp">Tripo 이미지 요건</a></li>
+<li><strong>얼굴 및 블로킹 브리프.</strong> 얼굴 정면·3/4 크롭, 컬러칩, 헤어 가르마와 앞머리 가닥 방향, 좌우 장식 표, 지정 신장, 셰이더·스켈레톤 예시를 준비한다. 얼굴 크롭과 3/4 이미지는 Blender 대조용으로 사용한다. 네 면이 충돌하면 어떤 이미지가 우선인지 부위별로 기록한다.</li>
+</ul>
+</section>
+
+<section id="tripo">
+<h2>Tripo 생성과 원본 인계</h2>
+<h3>도구 연결과 실행 순서</h3>
+<pre><code>codex mcp add tripo --url https://msapi.tripo3d.ai/mcp
+# 등록 직후 인증이 시작되지 않은 경우
+codex mcp login tripo
+codex mcp add blender -- uvx mcp-for-blender
+codex mcp list</code></pre>
+<p>로컬 Codex에서 Tripo Studio 계정 OAuth를 완료한다. 같은 PC의 Blender에서 공식 Blender MCP 저장소의 애드온을 설치·활성화하고 연결을 시작한 뒤, 새 Codex 세션에서 두 서버의 도구를 확인한다. Blender는 작업용 파일을 열고 scene 조회로 현재 파일명과 활성 씬을 대조한다. 예시 명령은 <code>uvx</code>가 있는 환경과 <code>mcp-for-blender</code> 배포판 기준이다. 최초 정상 실행 후 Blender·애드온·MCP 버전을 기록한다. <a href="https://github.com/Tripo-Developer/Tripo-Studio-MCP/blob/main/INSTALL.md">Tripo 설치</a> · <a href="https://github.com/ahujasid/mcp-for-blender">Blender MCP 설치</a></p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">순서</th><th scope="col">실행</th><th scope="col">기록</th></tr></thead>
+<tbody>
+<tr><td>업로드</td><td>네 파일을 각각 업로드하고 입력 방향과 이미지 식별자를 대응시킨다. 클라이언트에서 실제 파일 전송을 못 하면 Studio 웹의 Multi-view에 같은 파일을 넣고, 추출 파일부터 Blender에 인계한다.</td><td>파일명, SHA-256, 방향, 이미지 ID 또는 웹 입력 기록</td></tr>
+<tr><td>생성 1회</td><td><code>tripo_multiview_to_model</code> 사용. 호출 직전 현재 Studio MCP 스키마에서 방향 필드, 모델 옵션, 입력/출력 형식을 확인한다. 기초 소스는 형상 대조용이므로 제공되는 경우 HD부터 평가한다. 예상 크레딧은 실행 화면이나 도구가 제공할 때 기록한다.</td><td>선택 옵션, 제출 시각, 작업 ID, 지원 시 idempotency key</td></tr>
+<tr><td>상태 조회</td><td><code>tripo_get_model_task</code> 또는 progress 도구로 완료까지 확인한다. HTTP 응답 유실이나 타임아웃이면 기존 작업 ID, idempotency key 또는 최근 작업 목록을 확인한다. 결과를 알 수 없는 제출을 자동 반복하지 않는다.</td><td>완료·실패 상태, 사유, 사용량 조회 결과</td></tr>
+<tr><td>다운로드</td><td>모델 에셋 조회에서 원본 GLB를 제공하면 먼저 확보한다. Blender에서는 GLB에 glTF 임포터, FBX에 FBX 임포터를 쓴다. 필요한 포맷이 없으면 <code>tripo_export_model</code>로 GLB 또는 FBX를 요청한다. GLB는 초기 형상·텍스처 확인, FBX는 필요한 경우 교환용으로 사용한다. 다운로드 파일을 실제로 열고 텍스처가 내장됐는지 동봉됐는지 확인한다.</td><td>asset/export ID, 로컬 경로, 포맷, 파일 크기, 해시</td></tr>
+</tbody></table></div>
+<p>Studio MCP는 Studio 크레딧을 쓰며 생성·리깅·텍스처링 같은 후속 작업은 개별로 과금될 수 있다. 작업 기록에는 내려받은 로컬 경로와 식별자를 남긴다. MCP 결과는 Studio 웹의 에셋 목록에서 보이지 않을 수 있으므로 에이전트의 에셋 조회로 회수한다. <a href="https://www.tripo3d.ai/product-doc/studio/mcp/mcp-guide">Studio MCP 도구·크레딧·결과 조회</a></p>
+<h3>원본 채택 판정</h3>
+<div class="scroll"><table>
+<thead><tr><th scope="col">판정</th><th scope="col">관찰 기준</th><th scope="col">조치</th></tr></thead>
+<tbody>
+<tr><td>보정해 사용</td><td>네 면의 몸통·사지 방향과 복장 부피가 일치하고, 얼굴·손·장식 결함이 국소적</td><td>실루엣을 유지하며 부위별 재작업. 구워진 색과 광원은 재질 단계에서 점검.</td></tr>
+<tr><td>부위 재제작</td><td>머리·눈·손 또는 의상 한 부위가 합쳐졌지만, 신체 비율과 상·하체 덩어리는 활용 가능</td><td>채택 부위와 재제작 부위를 명시. 원본은 고정 비교 레이어에 두고 해당 파트를 별도로 모델링.</td></tr>
+<tr><td>입력 확인 후 재생성</td><td>좌우 반전, 앞뒤 뒤섞임, 큰 부위 누락, 여러 뷰에서 몸통 비율 붕괴</td><td>슬롯·포즈·원화 불일치를 수정. 수정한 입력과 추가 크레딧을 기록하고 합의된 실행 횟수 안에서 재시도.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="blender">
+<h2>Blender MCP 작업 순서</h2>
+<p>각 단계는 <strong>현재 파일·대상 오브젝트 확인 → 수정 전 캡처 → 범위가 좁은 수정 → 동일 카메라로 비교 → 새 리비전 저장</strong> 순서로 진행한다. 도구명이 버전에 따라 달라질 수 있으므로 실제 목록에서 조회, 코드 실행, 렌더 조회 기능을 확인한다. 검증된 배포판의 예는 <code>get_scene_info</code>, <code>execute_blender_code</code>, <code>look</code>이다. 수정 코드는 활성 선택 상태에 기대지 않고 대상 컬렉션과 오브젝트를 확인한다. 명시적인 오브젝트·카메라가 없는 작업은 실패 경로를 남겨 다시 실행할 때 중복 생성을 막는다. <a href="https://github.com/ahujasid/mcp-for-blender">Blender MCP 도구 목록</a></p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">단계</th><th scope="col">작업 지시</th><th scope="col">다음 단계 진입 조건</th></tr></thead>
+<tbody>
+<tr><td>01 · 정규화</td><td><code>REF</code>, <code>TRIPO_RAW</code>, <code>WORK</code>, <code>RIG</code>, <code>QA</code> 컬렉션을 만든다. 원본 파일과 씬 컬렉션을 보존한다. 작업 복제본에서 캐릭터 신장·발바닥·중심선·전방을 맞춘다. 씬 단위와 Blender 전방 축을 기록. 고정 정투영 4면, 얼굴 정면/양쪽 3/4, 후면 3/4 카메라를 만든다.</td><td>지정 신장·발바닥·방향이 기록됐고, 4면 원화와 원본 메시를 같은 화면 크기로 겹쳐 볼 수 있다.</td></tr>
+<tr><td>02 · 실루엣</td><td>머리·흉곽·골반·사지·머리카락 부피 순으로 보정한다. 중립 포즈에서 관절 위치를 기준 원화에 맞추고, 후면에서 잘 읽히는 머리 덩어리와 상체·하체 경계를 정리한다. 장식은 실제 좌우 위치를 고정한 뒤 부착한다.</td><td>정투영 4면과 후면 3/4에서 같은 캐릭터로 보이고, 어깨·허리·스커트 밑단·신발 실루엣이 원화 기준과 맞는다.</td></tr>
+<tr><td>03 · 부위 모델링</td><td>얼굴·안구·눈꺼풀·헤어·몸·의상·장식을 기능에 따라 분리한다. 융합된 손은 분리된 손가락과 주먹 변형을 전제로 재제작. 의상은 카라, 소매 끝, 스커트 밑단처럼 실루엣이나 겹침에 영향을 주는 곳에 두께를 둔다.</td><td>얼굴 양쪽 3/4, 손 클로즈업, 의상 층 분리 캡처로 변경을 확인했다.</td></tr>
+<tr><td>04 · 재토폴로지·UV</td><td>변형 메시에는 눈·입 주변과 어깨·팔꿈치·손가락·골반·무릎을 따라 루프를 구성한다. 폴은 접히는 관절 중심과 입꼬리를 피한다. 투영 전후로 눈꺼풀·손가락·옷 겹침을 검사한다. 경직된 작은 장식은 필요한 곳에만 단순화 적용. UV 체크 패턴으로 얼굴·몸·의상 밀도, 섬 경계, 스트레치, 의도적 겹침을 확인한다.</td><td>와이어프레임과 UV 캡처, 평가 메시와 최종 FBX의 트라이 수를 남겼다. 접힘 확인용 테스트 포즈에서 관절 루프가 유지된다.</td></tr>
+<tr><td>05 · 표면·리그</td><td>깨끗한 베이스 컬러와 필요한 맵을 만든다. 고정된 토폴로지에서만 표정 키를 제작한다. 팀 스켈레톤이 있으면 우선 적용하고, 없으면 휴머노이드 변형 골격으로 바인드한다. 웨이트 누락·반대편 오염·좌우 반전을 검사한다.</td><td>고정 카메라 색상 비교와 기본 자세·큰 관절 동작·표정 검수 결과가 모두 있다.</td></tr>
+</tbody></table></div>
+<p class="note">형상 수정으로 이전 팀의 캐릭터와 닮는 문제가 생기거나, 얼굴 정체성이 흐려지면 재질이나 라이트로 가리기 전에 원화 오버레이를 다시 확인한다. 수정 시도 후 동일 뷰에 결함이 이어지면 얼굴·손·헤어 중 문제가 있는 파트만 별도 재모델링하는 작업으로 전환한다.</p>
+</section>
+
+<section id="lookdev">
+<h2>서브컬처 캐릭터 마감 기준</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">부위</th><th scope="col">작업 명세</th><th scope="col">화면에서 확인하는 기준</th></tr></thead>
+<tbody>
+<tr><td>얼굴</td><td>눈 크기, 눈꼬리 각도, 눈썹과 눈의 간격, 코 돌출, 입 폭, 턱 실루엣을 원화에서 고정한다. 평평한 큰 얼굴 텍스처에 눈·입 정보를 모두 의존하지 않도록 안구·눈꺼풀·입 라인을 각도와 표정 요구에 맞게 구축한다. 속눈썹·눈썹·홍채 색 경계를 관리한다.</td><td>정면과 좌우 3/4에서 눈 크기가 튀거나 안구가 돌출하지 않는다. 옆면의 코와 턱이 자연스럽고, 깜빡일 때 틈·교차가 없다.</td></tr>
+<tr><td>헤어</td><td>두개골을 덮는 베이스 볼륨 위에 앞머리·옆머리·후면 덩어리, 마지막에 보조 가닥을 쌓는다. 가닥을 뿌리에서 끝으로 좁혀 방향성을 준다. 알파가 필요한 경우 먼저 기존 헤어 셰이더와 정렬을 확인한다. 하이라이트 띠는 실제 흐름을 따라 맵/셰이더로 제어한다.</td><td>후면 3/4에서 두개골이 드러나거나 가닥이 바늘처럼 흩어지지 않는다. 중립 표정에서 눈·눈썹이 승인 원화만큼 읽힌다.</td></tr>
+<tr><td>의상과 장식</td><td>큰 색 면, 절개 방향, 의상 층, 좌우 비대칭을 먼저 재현한다. 실루엣에 영향 없는 봉제·문양은 표면으로 처리한다. 장식의 부착점과 웨이트 정책을 정하고 허리·골반·어깨와 겹치는 부위를 큰 동작에서 확인한다.</td><td>TPS 기본 거리에서 머리·상체·하체가 분리되어 보인다. 걷기·달리기·공격 포즈에서 중요한 장식이 뒤집히거나 몸을 관통하지 않는다.</td></tr>
+<tr><td>툰 맵과 셰이딩</td><td>베이스 컬러에서 Tripo 원본의 강한 광원·가짜 AO·하이라이트를 제거한다. 얼굴 그림자 맵/SDF, 헤어 마스크, 림·스펙·아웃라인 마스크는 기존 프로젝트 셰이더가 받는 채널과 기준에 맞춘다. 마스크·노멀과 색 텍스처의 색공간을 구분한다. 얼굴 노멀과 헤어 하이라이트는 좌·정면·우 광원 회전으로 조정한다.</td><td>광원 이동 시 얼굴 그림자가 튀거나 이중 그림자가 생기지 않는다. 머리카락 외곽선과 속눈썹 두께가 클로즈업과 TPS 거리에서 각각 자연스럽다.</td></tr>
+<tr><td>스킨과 표정</td><td>사용 리그의 rest pose·scale을 고정하고 머리·눈·턱·손가락 및 의상 보조 본을 검수한다. 기존 표정 명명 규칙을 우선 적용한다. 초도 표정 목표는 좌/우 깜빡임, 미소, A 계열 입 열기. 머리카락·의상 물리 적용은 별도 요구가 있을 때 진행한다.</td><td>눈꺼풀과 안구가 함께 접히지 않고 입이 열릴 때 경계가 깨지지 않는다. 어깨를 올리고 팔꿈치를 굽힐 때 부피가 과하게 줄어들지 않는다.</td></tr>
+</tbody></table></div>
+<p><strong>초도 제작 예산 가정.</strong> PC용 주역 1종의 LOD0 시작값은 장비 제외 4만~6만 트라이, 머리/얼굴·헤어·의상 위주 3~5 재질 슬롯, 주요 컬러 맵 2K를 기준으로 잡는다. 실제 프로젝트의 기존 주역 캐릭터와 프로파일링 결과가 우선이다. 머티리얼 슬롯·실제 렌더 패스·드로우콜은 각각 기록한다. 목표값을 맞추기 위해 얼굴과 관절 루프를 먼저 줄이면 안 된다.</p>
+</section>
+
+<section id="unity">
+<h2>Unity 6 URP 반입과 검증</h2>
+<ol>
+<li><strong>FBX.</strong> LOD0 메시, 변형용 Armature, 웨이트와 필요한 Shape Key를 선택하여 내보낸다. 원화, 비교용 원본, 카메라, 조명, 작업용 컨트롤러는 선택에서 제외한다. 애니메이션 베이크는 모델 납품과 별개로 두고, 내보낸 FBX를 깨끗한 씬에서 재임포트해 메시·표정·계층을 확인한다. 축과 단위는 팀 프리셋을 우선 적용하고 Unity에서 전방·루트 높이·스케일을 수치로 재확인한다.</li>
+<li><strong>Rig.</strong> 모델 Importer의 Rig를 <code>Humanoid</code>, Avatar Definition을 <code>Create From This Model</code>로 열어 필수/선택 본 대응과 T포즈를 검사한다. 동일 골격 기반의 별도 애니메이션 파일만 기존 Avatar 복사 경로를 사용한다. 발바닥·루트 위치와 클립의 Root Motion은 기존 캐릭터와 같은 재생 조건에서 비교한다. <a href="https://docs.unity3d.com/6000.0/Documentation/Manual/ConfiguringtheAvatar.html">Unity 6 Humanoid 문서</a></li>
+<li><strong>Material.</strong> 기존 iToon 계열의 캐릭터 프리셋을 복제해 머리·얼굴·헤어·의상 슬롯을 재할당한다. 실제 프로퍼티 이름과 채널 계약은 프로젝트 머티리얼/셰이더에서 읽어 납품 기록에 적는다. sRGB, Normal Map, 마스크 선형 설정, 알파 모드와 노멀 접선이 올바른지 확인한다.</li>
+<li><strong>Animation.</strong> 기존 Animancer v8·MotionSet 환경에서 Idle, Walk/Run, 좌우 턴, 회피, 대표 근접 공격을 각 1개 이상 재생한다. Idle과 발 접지, 달리기의 스커트/머리 교차, 회피 시 무릎과 팔꿈치, 공격 시 손가락과 손목 및 장비 방향을 본다. 적용할 클립이나 검증 씬이 없으면 해당 항목을 <code>미검증</code>으로 남긴다.</li>
+<li><strong>Camera.</strong> 프로젝트 Explore/Combat/Lock-on의 실제 세팅으로 동일 이동 구간을 찍는다. 대화 카메라 또는 고정 얼굴 클로즈업도 검수한다. 밝은 야외, 그늘, 측광에서 피부 그림자와 아웃라인 두께를 확인한다. Blender의 머티리얼 프리뷰는 참고컷으로 사용하고 URP 게임뷰 캡처를 최종 외관 증빙으로 첨부한다.</li>
+</ol>
+</section>
+
+<section id="accept">
+<h2>인수 검수와 납품 구조</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">검사</th><th scope="col">합격 기준</th><th scope="col">필수 증빙</th></tr></thead>
+<tbody>
+<tr><td>4면 정합</td><td>대응점과 비대칭 장식 방향이 합의한 원화와 일치. 초도 기준으로 주요 랜드마크 편차가 지정 신장의 2%를 넘으면 수동 확인하고 허용 예외 기록.</td><td>원화·Tripo 초안·Blender 최종의 4면 비교, 같은 정투영/바닥/크롭</td></tr>
+<tr><td>얼굴과 실루엣</td><td>얼굴 정체성이 전 시점에서 유지. 눈·손·헤어·의상에 구조 결함 없음. 화면에서 장식 위치와 머리 덩어리가 읽힘.</td><td>정면·좌우 3/4 얼굴, 전신 후면 3/4, 색상과 단색 셰이딩</td></tr>
+<tr><td>메시와 맵</td><td>누락·깨진 텍스처 0, 미승인 UV 겹침 0. 중복 면·뒤집힌 면 및 열린 경계는 의도된 부위만 허용. 디폼 메시 미할당 웨이트 0. 최대 본 영향 수는 프로젝트 Importer 기준과 일치.</td><td>와이어프레임, 체크 패턴, 메시 집계 수치, 텍스처 슬롯/채널 기록</td></tr>
+<tr><td>변형과 표정</td><td>리타게팅 시 필수 본 오류 0. 테스트 포즈와 실제 클립에서 눈·입·어깨·손·무릎에 노출되는 찢어짐, 큰 관통, 뒤집힘 없음.</td><td>클립별 캡처나 영상, Avatar Configure, 표정 스트립, 문제가 생긴 경우 클립/시간·부위 기록</td></tr>
+<tr><td>실시간 외관</td><td>기존 Unity 툰 재질에 연결돼 베이크 그림자 중첩이나 외곽선 붕괴가 보이지 않음. TPS와 대화 클로즈업에서 합격.</td><td>Unity Game View의 실제 카메라 캡처, 머티리얼/맵 매핑 표, 성능 수치</td></tr>
+</tbody></table></div>
+<p>각 항목은 <span class="status">합격 / 수정 필요 / 미검증</span>으로 남긴다. 자동 스크립트는 파일 열기, 링크, 수치, 버텍스 그룹, 카메라 캡처를 맡는다. 원화 유사도와 얼굴 인상, 툰 조명, 동작 실루엣은 동일 조건의 렌더를 검토하고 결과를 기록한다. 실행을 중단했다면 마지막 정상 리비전·실패 단계·다음 재개 위치를 기록한다.</p>
+<pre><code>&lt;character_id&gt;/
+  00_reference/        front.png, left.png, back.png, right.png, brief.md
+  01_tripo/            source.glb 또는 source.fbx, 동봉 텍스처, generation.json
+  02_blender/          &lt;id&gt;_r001.blend … &lt;id&gt;_final.blend
+  03_delivery/         SK_&lt;id&gt;.fbx, Textures/, material_mapping.md
+  04_review/           turnarounds/, face/, topology/, poses/, unity/, acceptance.md</code></pre>
+<p><code>generation.json</code>에는 이미지 해시와 방향, 작업 ID, 고른 옵션, 조회 상태, 선택된 원본 파일 해시, 가능한 경우 크레딧 사용량을 남긴다. <code>acceptance.md</code>에는 Blender·MCP·Unity 버전, 적용 스켈레톤·셰이더, Blender/FBX/Unity의 메시·재질 수치, 증빙 상대경로, 미해결 항목을 남긴다. 최종 <code>.blend</code>는 텍스처를 패킹하거나 제공 폴더 기준 상대경로로 연결하고 다른 위치에서 열어 확인한다.</p>
+</section>
+
+<section id="handoff">
+<h2>Codex에 붙여넣을 실행 지시문</h2>
+<pre><code>첨부한 캐릭터 작업 명세서와 작업 폴더를 읽고 실행해.
+캐릭터 ID: &lt;ID&gt;
+4면도 폴더: &lt;경로&gt;
+브리프와 얼굴 크롭: &lt;경로&gt;
+Blender 작업 폴더: &lt;경로&gt;
+Unity 프로젝트와 기준 캐릭터: &lt;경로 또는 이름&gt;
+실행 범위: 현재 모델 얼굴·앞머리 파일럿 / 새 모델 초도 검증 / 최종 제작
+허용한 Tripo 생성 횟수와 크레딧: &lt;횟수와 상한&gt;
+파일 인계에 필요한 GLB/FBX 추출은 사용 가능한 모델 링크를 먼저 확인해.
+
+1. 기존 Tripo GLB/FBX와 승인 4면도를 찾아. 모델이 있으면 새 Tripo 생성 없이
+   Blender MCP로 사용자 제공 캡처의 캐릭터와 실제 파일이 같은지 대조해.
+   도구·애드온 버전과 활성 .blend 경로를 기록하고 TRIPO_RAW는 그대로 보존해.
+2. 파일럿이면 정면·좌우 3/4·프로필·후면의 비교 카메라를 저장하고 눈/헤어의
+   메시 분리 여부, UV·컬러 맵을 확인해. 참조가 없는 각도는 형상만 검수해.
+   동일 배율의 원화 대조에서 눈꼬리와 눈꺼풀, 턱·코 깊이, 앞머리 분할 중
+   차이가 큰 세 항목 이내를 선정해 각각 수정 전후를 비교해.
+3. 의상과 몸체 형상은 이 패스의 고정 비교 대상으로 둬. 첫 보정이 실패하면
+   검수된 베이스 헤드 피팅이나 부위 재모델링의 편집본을 비교해.
+   얼굴용 크레딧 사용은 합의된 범위 안에서 별도 후보가 필요할 때만 실행해.
+   파일럿 납품은 head_pilot_r001.blend, clay·toon 비교 시트, 얼굴 와이어,
+   face_findings.md까지야. 채택 후보와 남은 결함을 기록해.
+4. 새 모델 초도 검증이 요청됐을 때만 Tripo 도구에서 네 장의 입력 방향, 옵션,
+   예산을 확인하고 다중 시점 생성을 실행해. 제출 후에는 작업 ID로 결과를 회수해.
+5. 최종 제작 범위에서는 채택한 얼굴을 기준으로 전신의 변형용 메시, UV·툰 맵,
+   웨이트·표정을 정리해. 기존 Unity Avatar, iToon 계열 재질, Animancer v8 클립으로
+   검수하고 .blend, FBX, 텍스처, 검수 기록을 납품해.</code></pre>
+</section>
+
+<section id="sources">
+<h2>공식 문서와 구현 저장소</h2>
+<ul>
+<li><a href="https://studio.tripo3d.ai/mcp">Tripo Studio MCP 연결 페이지</a> · OAuth 접속과 연결 안내</li>
+<li><a href="https://www.tripo3d.ai/product-doc/studio/mcp/mcp-guide">Tripo Studio MCP 사용 가이드</a> · 생성, 에셋 조회, 내보내기, 크레딧</li>
+<li><a href="https://www.tripo3d.ai/help/mcp/how-to-use-tripo-studio-mcp">Tripo 이미지 전송과 입력 규격</a> · 지원 형식, 클라이언트 전송 제약, Studio 웹 인계</li>
+<li><a href="https://github.com/ahujasid/mcp-for-blender">MCP for Blender 저장소</a> · 애드온, Codex 연결, 씬·뷰포트·Python 도구</li>
+<li><a href="https://docs.unity3d.com/6000.0/Documentation/Manual/ConfiguringtheAvatar.html">Unity 6 Humanoid 모델 임포트</a> · Avatar 매핑 및 포즈 확인</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

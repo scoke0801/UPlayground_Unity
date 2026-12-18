@@ -4,9 +4,9 @@ from math import sin,cos,pi
 from mathutils import Vector
 
 # 좌우 금띠의 단면 중심을 뒤쪽 옥 장식부터 머리 위까지 기록한다. 단위는 mm다.
-route=np.array([(0,166,1550),(31.2,144.7,1559),(54.25,120,1573),(64.6,94,1586),
-    (77.5,68,1598),(88.2,39,1607),(78,18,1629),(63,3,1645.8),
-    (45,-8,1657.85),(25,-12.5,1663.8),(0,-11,1662.7)],float)
+route=np.array([(0,166,1550),(22,131,1557),(47,107,1572),(62,87,1585),
+    (76,63,1598),(89,39,1607),(78,18,1629),(63,3,1645.8),
+    (45,-8,1656.9),(25,-12.5,1661.5),(0,-11,1661.)],float)
 def place(hair):
     mesh=hair.data
     bm=bmesh.new()
@@ -101,10 +101,60 @@ def place(hair):
         bud((sin(a)*5.3,-12,1664.5+cos(a)*5.3),(sin(a)*4.7,0,cos(a)*4.7),
             (cos(a)*3.4,0,-sin(a)*3.4),(0,2.8,0),gold)
     bud((0,-14.5,1664.5),(0,0,3.9),(3.9,0,0),(0,3.65,0),pearl)
+    # 뒷머리와 옥 장식 사이를 자주색 비단으로 묶는다. 90도에서도 매듭이 머리에 닿는다.
+    silk=(.90385,.32692)
+    bud((0,150,1540),(0,22,2),(19,0,0),(0,-1.2,12.5),silk)
     for s in [-1,1]:
+        bud((s*11,151,1544),(s*6,20,-5),(8,-s*3,0),(0,1.2,6),silk)
+        bud((s*9,162,1541),(s*12,3,7),(s*2,0,-5),(0,4,0),silk)
         bud((88*s,60.2,1470.1),(0,0,3.2),(3.7,0,0),(0,3.55,0),gold)
         bud((14*s,-12.25,1664.35),(s*6.4,.55,1.8),(-s*.60,0,2.24),(0,2.25,0),gold,True)
         bud((23*s,-12.6,1664),(s*2.45,0,0),(0,0,2.45),(0,2.45,0),jade)
+        # 중앙 매화 바깥의 작은 꽃받침과 띠를 따라 누운 금박 잎.
+        bud((9.7*s,-8,1669),(s*3.24,.65,4.2),(-2.45*s,0,1.9),(.17,2.18,0),gold,True)
+        bud((7.5*s,-10,1667),(s*1.8,0,.8),(-.8*s,0,1.8),(0,1.9,0),pearl)
+        bud((31*s,-12.7,1660),(s*6.6,1,-1.95),(.81*s,0,2.6),(-.3*s,2,0),gold,True)
+        bud((41*s,-10.45,1658.6),(s*4.5,1,-1.3),(.6*s,0,1.8),(0,1.7,0),gold,True)
+    # 비녀의 매화는 꽃받침을 감싸는 둥근 다섯 잎과 자개 꽃술로 구성한다.
+    for side,offset in [(-1,0),(1,1717)]:
+        bm.verts.ensure_lookup_table()
+        center=Vector((99*side,35,1604))
+        normal=Vector((.737*side,-.676,0)).normalized()
+        axis=Vector((.676*side,.737,0)).normalized()
+        up=Vector((0,0,1))
+        for i in range(5):
+            a=(i+.038)*2*pi/5
+            radial=axis*cos(a)-up*sin(a)
+            across=radial.cross(normal).normalized()
+            # 기존의 5개 단면을 재배열해 꽃잎에 굽은 면과 도톰한 끝을 남긴다.
+            for j,(span,w,t,bend) in enumerate([(1.3,2.75,.99,-2.4),(9.2,7,2.35,-1.7),
+                    (17.5,9.4,2.3,0),(23.2,7.3,2.1,2.5),(26.3,1.6,.53,3.35)]):
+                for k in range(8):
+                    angle=k*pi/4
+                    u=cos(angle)
+                    height=bend+t*sin(angle)+1.7*u*u+.68*u*sin(a*2)
+                    point=center+radial*span+across*(w*u)+normal*height
+                    bm.verts[9828+offset+90*i+8*j+k].co=point*.001
+        for i in range(10228+offset,10336+offset):
+            vert=bm.verts[i]
+            vert.co=((vert.co*1000-Vector((98*side,36,1604)))*.79+center+normal*1.12)*.001
+        for i in range(8):
+            a=i*pi/4
+            p=center+normal*4.8+(axis*cos(a)+up*sin(a))*4.35
+            bud(p,axis*1.19,up*1.19,normal*1.26,pearl if i%2 else gold)
+        bud(center+normal*6.1,axis*2.68,up*2.68,normal*1.6,pearl)
+        # 작은 금색 잎은 가지 밑부분을 꽃잎 속에 묻고, 길이와 각도를 번갈아 준다.
+        for a,r in [(.61,26),(1.94,23),(-.6,24)]:
+            radial=axis*cos(a)+up*sin(a)
+            cross=normal.cross(radial).normalized()
+            bud(center+radial*(r*.6)-normal*3.2,radial*(r*.69),cross*2.75,normal*1.18,gold,True)
+            bud(center+radial*(r*1.21)-normal*3.2,radial*2.6,cross*1.6,normal*1.56,pearl)
+        # 뒤꽂이 아래와 위의 짧은 꽃술을 다르게 뻗어 옆에서 보이는 꽃판에 깊이를 준다.
+        for a,r in [(1.01,26),(.29,34),(-.3,29),(-.97,24)]:
+            radial=axis*cos(a)+up*sin(a)
+            cross=normal.cross(radial).normalized()
+            bud(center+radial*(r*.58)-normal*1.2,radial*(r*.59),cross*.91,normal*.88,gold)
+            bud(center+radial*(r*1.12)-normal*1.2,radial*2.72,cross*1.7,normal*1.75,gold if r>28 else pearl)
     bmesh.ops.recalc_face_normals(bm,faces=made)
     bm.to_mesh(mesh)
     bm.free()

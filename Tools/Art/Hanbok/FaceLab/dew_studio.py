@@ -1,5 +1,5 @@
 """매화와 구매 얼굴의 정사영 스튜디오. 백그라운드 프로세스에서만 사용한다."""
-import bpy,sys,json
+import bpy,sys,json,os
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from math import radians,sin,cos
@@ -10,6 +10,19 @@ out=Path('ArtSource/Hanbok/FaceLab/Dew').resolve()
 out.mkdir(exist_ok=True)
 refs={'Nenmir':'Nenmir/FBX/MB_Nenmir.fbx','Bokusei':'ROKO SHOP/Bokusei/00_FBX/Bokusei.fbx','Hichi':'Hichi/FBX/Hichi.fbx'}
 angles=[0,45,75,90,60,-90,-75,-60,-45,30,-30,'up','down']
+def configure(sc):
+    sc.render.engine='CYCLES'
+    sc.cycles.transparent_max_bounces=64
+    sc.cycles.use_adaptive_sampling=False
+    sc.cycles.use_denoising=False
+    backend=os.environ.get('DEW_DEVICE')
+    if not backend:return
+    prefs=bpy.context.preferences.addons['cycles'].preferences
+    prefs.compute_device_type=backend
+    prefs.refresh_devices()
+    assert any(d.type==backend for d in prefs.devices),backend
+    for d in prefs.devices:d.use=d.type==backend
+    sc.cycles.device='GPU'
 def camera(cam,low,H,deg):
     az,elev=(25,24) if deg=='up' else ((25,-22) if deg=='down' else (deg,0))
     a,b=radians(az),radians(elev)
@@ -90,9 +103,7 @@ def load(name):
     vs=np.array([h.matrix_world@v.co for v in h.data.vertices])
     low=vs[:,2].min();H=vs[:,2].max()-low
     sc.world=bpy.data.worlds.new('Studio');sc.world.color=(.137,.144,.17)
-    sc.render.engine='CYCLES';sc.cycles.use_denoising=False
-    sc.cycles.use_adaptive_sampling=False
-    sc.cycles.transparent_max_bounces=24
+    configure(sc)
     sc.view_settings.view_transform='Standard'
     sc.render.resolution_percentage=100
     sc.render.film_transparent=False
@@ -120,6 +131,7 @@ def render(name,size=1440,test=False):
     sc.render.resolution_x=sc.render.resolution_y=size
     dst=Path('output/dew').resolve() if test else out
     for style in ['Clay','Face','Hair']:
+        if 'Dew Line' in h.modifiers:h.modifiers['Dew Line'].show_render=style!='Clay'
         if style=='Clay':
             # 클레이에서는 사용자가 지정한 노멀을 제거하고 실제 면의 평활 노멀을 사용한다.
             backup=h.data
@@ -132,7 +144,7 @@ def render(name,size=1440,test=False):
             h.data=backup
             for slot,m in zip(h.material_slots,orig):slot.material=m
         for o in hair:o.hide_render=style!='Hair'
-        sc.cycles.samples=4 if test else (12 if style=='Clay' else 10)
+        sc.cycles.samples=4 if test else (16 if style=='Clay' else 24)
         for angle in ([0,45,75,90] if test else angles):
             file=dst/f'{name}_{style}{angle}.png'
             if file.exists() and name in refs.keys()|{'Pearl'}:continue

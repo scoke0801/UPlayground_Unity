@@ -21,6 +21,8 @@ try
         log.AppendLine("SHA256="+System.BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-","").ToLowerInvariant());
     }
     log.AppendLine("Unity="+UnityEngine.Application.unityVersion);
+    var importer = (UnityEditor.ModelImporter)UnityEditor.AssetImporter.GetAtPath(source);
+    log.AppendLine("normals="+importer.importNormals+" blendShapeNormals="+importer.importBlendShapeNormals);
     log.AppendLine("isHuman=" + animator.avatar.isHuman + " isValid=" + animator.avatar.isValid + " skins=" + renderers.Length);
     if (!animator.avatar.isHuman || !animator.avatar.isValid || renderers.Length != 4) return log.ToString();
     log.AppendLine("head=" + animator.GetBoneTransform(UnityEngine.HumanBodyBones.Head).position);
@@ -35,9 +37,16 @@ try
         var mesh = r.sharedMesh;
         log.AppendLine(r.name+" mesh size="+mesh.bounds.size.ToString("F5"));
         log.AppendLine(r.name + " bones=" + r.bones.Length + " vertices=" + mesh.vertexCount + " keys=" + mesh.blendShapeCount);
+        log.AppendLine(r.name+" vertexColor="+mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.Color));
         for (var i=0; i<mesh.blendShapeCount; i++) log.AppendLine(mesh.GetBlendShapeName(i));
         foreach (var m in r.sharedMaterials)
+        {
             log.AppendLine(UnityEditor.AssetDatabase.GetAssetPath(m)+" "+m.shader.name+" "+UnityEditor.AssetDatabase.GetAssetPath(m.mainTexture));
+            if (m.HasProperty("_UseOutline") && m.GetFloat("_UseOutline") > 0f)
+                log.AppendLine(m.name+" pen="+m.GetFloat("_OutlineWidth").ToString("0.000",System.Globalization.CultureInfo.InvariantCulture)+
+                    " mask="+m.GetFloat("_OutlineVertexR2Width")+" supported="+m.shader.isSupported+
+                    " queue="+m.renderQueue+" zwrite="+m.GetFloat("_ZWrite"));
+        }
     }
     var cam = preview.camera;
     cam.orthographic = true;

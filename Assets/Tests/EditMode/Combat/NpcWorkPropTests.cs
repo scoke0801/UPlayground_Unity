@@ -1,5 +1,6 @@
 using System.Reflection;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UPlayGround.Components.LivingWorld;
 using UPlayGround.Data.Actor.NPC;
@@ -142,6 +143,22 @@ namespace UPlayGround.Combat.Tests
     public sealed class NpcWorkAlignmentTests
     {
         private NpcWorkAlignmentSO _settings;
+
+        [Test]
+        public void 모건_운반_두_작업점은_실제_정렬_설정을_공유하고_휴식점은_쓰지_않는다()
+        {
+            var alignment = AssetDatabase.LoadAssetAtPath<NpcWorkAlignmentSO>(
+                "Assets/10.Datas/NpcLife/Profiles/CargoWorkAlignment.asset");
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/LivingWorld/NPC/MorganRoutine.prefab");
+            Assert.That(alignment, Is.Not.Null);
+            Assert.That(prefab, Is.Not.Null);
+            var points = prefab.GetComponentsInChildren<NpcWorkPoint>(true);
+            NpcWorkPoint Point(string id) => System.Array.Find(points, p => p.PointId == id);
+            Assert.That(Point("lake.transport.cart").Alignment, Is.SameAs(alignment));
+            Assert.That(Point("lake.transport.inspect").Alignment, Is.SameAs(alignment));
+            Assert.That(Point("lake.transport.rest").Alignment, Is.Null);
+        }
 
         [SetUp]
         public void SetUp() => _settings = ScriptableObject.CreateInstance<NpcWorkAlignmentSO>();

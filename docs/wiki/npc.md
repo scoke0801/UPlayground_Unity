@@ -24,7 +24,7 @@
 
 - 2026-11-28 River Basin 명성 반응 설계 초안. 같은 NPC의 인사·안내·면담 수락이 지역 공적에 따라 달라지는 후보를 정리했다. [설계](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#재방문에서-체감하는-명성) · [작업 상태](../work-status/river-basin-story-writing.md)
 
-- 2026-11-17 [NPC 정렬 후속 확대](../work-status/npc-work-alignment.md#다른-npc-확대--2026-11-17): 조이·헤이즐·모건 작업점 4곳과 소담 고정 작업에 재생 전 정렬을 연결했다. SO 4개·프리팹 참조 5곳·정규 월드 상속 확인, 관련 테스트 어셈블리까지 보조 C# 컴파일 오류 0. Unity 연결 종료로 확대본 회귀 실행은 미수행이며 연목의 기존 56/56을 승계하지 않는다. 실제 접촉·반복·중단/재개는 사용자 테스트 대기다.
+- [NPC 작업점 정렬](../work-status/npc-work-alignment.md)과 [운반 보폭](../work-status/locomotion.md#운반야생동물미등록-참조). 조이·헤이즐·모건 4개 작업점과 소담 고정 작업에 정렬 연결. 모건 화물 두 작업점의 끊어진 참조를 복구해 Unity에서 확인했다. 운반 4셋 11체형 프리뷰 검사, 실제 접촉·중단·재개는 사용자 테스트 대기다.
 
 - 2026-11-17 [NPC 접촉 전 KCC 정렬 구현](../work-status/npc-work-alignment.md): 연목 수선점의 선택적 SO·시작 모션 기반 정렬·모터 소비 후 도착 검사·원격 집기 차단을 반영했다. 원본 프리팹·재생성 입력과 정규 씬 상속 연결 확인, Unity 정상 컴파일·신규 정렬 12건 포함 관련 EditMode **56/56 통과**. 실제 손 접촉·발 미끄러짐·중단/재개·정규 월드 Play는 사용자 테스트 대기다. [설계](../../Assets/docs/design/npc/NPC_WORK_ALIGNMENT.md).
 

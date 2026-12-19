@@ -41,13 +41,13 @@ Unity 정상 컴파일 후 Console 오류 0건을 확인했다. 격리 프리뷰
 열린 Unity 6000.3.21f1의 AssetDatabase로 검토 목록 32개를 다시 로드했다. 연결이 일시적으로 끊겼으나 재연결 후 조회했다. 기존 LakeVillageWorld는 Play·일시정지 상태였으며 조사 중 씬 저장·전환은 하지 않았다.
 
 - MeshRenderer/SkinnedMeshRenderer의 몸체·장비 919슬롯, 고유 재질 34개: URP/Lit 30, lilToonMulti 1, 전용 Graph 3. 일반 28개·Dryad 1개·Stone Golem 3개라는 분류가 현재 에셋과 일치했다. 비활성·LOD·파괴 조각을 포함한 참조 수이며 동시 드로우 수가 아니다.
-- 원본 프로퍼티를 재조회했다. 일반군은 모두 Surface=0, AlphaClip=0, Cull=2. 식물도 Opaque 유지. Ent V1의 queue=1970도 보존 대상이다.
+- 원본 프로퍼티를 재조회했다. 일반군은 모두 Surface=0, AlphaClip=0, Cull=2. 식물도 Opaque 유지. Ent V1의 queue=1970도 보존 대상이다(Ent는 이후 [잎 배경 수정](#ent-잎-배경-수정-2026-12-18)에서 Cutout으로 변경).
 - URP metallic 맵 R과 smoothness A를 lilToon metallic R·smoothness R로 분리해야 한다. 맵이 있으면 URP의 scalar metallic=0을 그대로 곱하지 않는다.
 - AO는 lilToon의 그림자 경계 마스크로 이관하여 공동·틈의 어두움을 유지한다. URP 간접광 AO와 동일한 광학 결과는 아니다.
 - 기존 계층 변환기는 공유 원본을 바꾸며, P09ToonLookProfileSO.ValidateBindings는 같은 셰이더를 요구한다. 둘 다 이번 일괄 전환에 사용하지 않는다.
 - 플레이어 Raon과 NPC Jun의 실제 재질에서 그림자 경계·명도 하한·외곽선 설정을 조회했다. 피부용 그림자색은 몬스터에 복사하지 않는다.
 
-근거: [실제 슬롯 목록](../../output/non-humanoid-toon/inventory-before.tsv), [프로퍼티 조회](../../output/non-humanoid-toon/materials-before.tsv), [Graph 연결 추적](../../output/non-humanoid-toon/stone-graph.txt).
+근거: 실제 슬롯 목록, 프로퍼티 조회, Graph 연결 추적.
 
 Stone Graph는 단순 스크롤이 아니라 Time×0.05가 용암 보조 텍스처의 UV **타일링**에 연결되어 있다. 눈·용암·적설·거미줄 발광이 별도로 합산된다. 정지 베이크만으로 Inferno를 동등하게 바꿀 수 없으므로 이 표현을 제거하는 교체는 하지 않는다. 후속 제작에서 정적 합성과 동적 합성을 구분한다.
 
@@ -55,7 +55,7 @@ Stone Graph는 단순 스크롤이 아니라 Time×0.05가 용암 보조 텍스�
 
 ## 2단계 — 대표 복제본 비교
 
-프로젝트 소유 [복제 재질 폴더](../../Assets/11.Material/NonHumanoidToon)에서 Golem·Griffin Brown·Main Plant V1·Spider Minion V1 재질 4개를 제작했다. [원본 대응](../../output/non-humanoid-toon/material-map-representatives.tsv). [제작 스크립트](../../ArtSource/NonHumanoidToon/create-materials.csx)는 MCP 메서드 본문으로 사용하며 새 런타임 시스템을 추가하지 않는다.
+프로젝트 소유 [복제 재질 폴더](../../Assets/11.Material/NonHumanoidToon)에서 Golem·Griffin Brown·Main Plant V1·Spider Minion V1 재질 4개를 제작했다. 원본 대응. [제작 스크립트](../../ArtSource/NonHumanoidToon/create-materials.csx)는 MCP 메서드 본문으로 사용하며 새 런타임 시스템을 추가하지 않는다.
 
 [비교 촬영](../../ArtSource/NonHumanoidToon/render-comparison.csx)은 행동 컴포넌트 없는 시각 복제본을 Unity PreviewScene에서 렌더한다. Raon(오른쪽)·Jun(왼쪽)을 같은 조명·카메라에 배치했다. 55도 perspective, 1280×720, Golem/Plant/Spider는 거리7m, Griffin10.889m. 조명0=낮,1=밤,2=역광. 원본과 복제본을 각각 촬영해 총24장. 메인 씬·리그·Animator·MotionSet·액터 스크립트는 변경하지 않았다.
 
@@ -72,18 +72,18 @@ Stone Graph는 단순 스크롤이 아니라 Time×0.05가 용암 보조 텍스�
 
 ## 3단계 — 정규 프리팹 반영과 예외
 
-[제작 원본과 재현 절차](../../ArtSource/NonHumanoidToon/README.md) · [원본/복제 GUID·사용 프리팹 manifest](../../output/non-humanoid-toon/manifest.json) · [최종 슬롯 조회](../../output/non-humanoid-toon/inventory-after.tsv).
+[제작 원본과 재현 절차](../../ArtSource/NonHumanoidToon/README.md) · 원본/복제 GUID·사용 프리팹 manifest · 최종 슬롯 조회.
 
 | 범위 | 적용 | 대응·실제 슬롯 기록 |
 |---|---|---|
-| Plant/Child/Root9, Griffin2, Spider6, Lich2, Ent2, Skeleton3, 일반 Golem1, 허수아비1, 카메라 시험2 | 28개 / 복제 재질30개 / 903슬롯 | [원본→복제](../../output/non-humanoid-toon/material-map-all.tsv), [프리팹별 수](../../output/non-humanoid-toon/applied-material-map-all.tsv) |
-| Stone Black·Normal | 2개 / 복제 재질2개 / 10슬롯 | [원본→복제](../../output/non-humanoid-toon/material-map-stone.tsv), [프리팹별 수](../../output/non-humanoid-toon/applied-material-map-stone.tsv) |
+| Plant/Child/Root9, Griffin2, Spider6, Lich2, Ent2, Skeleton3, 일반 Golem1, 허수아비1, 카메라 시험2 | 28개 / 복제 재질30개 / 903슬롯 | 원본→복제, 프리팹별 수 |
+| Stone Black·Normal | 2개 / 복제 재질2개 / 10슬롯 | 원본→복제, 프리팹별 수 |
 | Dryad | 기존 lilToonMulti 유지 | 동일 조명 비교. 꽃/의상의 높은 명도는 원본 특성으로 남겼고 임의 교체하지 않았다 |
 | Stone Inferno | 원본 Graph 및 5슬롯 유지 | 아래 동적 용암 예외. 표현 제거 없음 |
 
 합계30개 프리팹·32개 복제 재질·913슬롯 교체. 현재 몸체/장비919슬롯은 lilToon계열914(Dryad1 포함), Inferno Graph5다. 고유 재질 수는 여전히34개다. VFX·AlwaysVisible·파티클은 교체 대상에서 제외했다. 중첩 카메라 시험 모델은 대상 액터에 재질 슬롯 override만 추가했다.
 
-원본 BaseMap/색/UV, 노멀/강도, 발광/HDR RGB, metallic R, smoothness A→R, AO G→그림자 경계 마스크, Cull/큐를 이관했다. 추가 레이어/UV/렌더 모드가 조사 범위를 벗어나면 스크립트가 중단한다. 원본 발광 맵에 alpha 채널이 없음을 확인했고, URP에서 사용하지 않는 발광 색 alpha는1로 정규화했다. [BaseMap alpha 검사](../../output/non-humanoid-toon/base-alpha.tsv)에서는 Griffin·Plant 등의 실제 alpha0을 확인했다. 불투명 원본이 무시하던 alpha가 사망 Cutout 전환 때 구멍으로 되살아나지 않도록 복제본의 AlphaMaskMode=1/Scale=0/Value=1을 명시했다.
+원본 BaseMap/색/UV, 노멀/강도, 발광/HDR RGB, metallic R, smoothness A→R, AO G→그림자 경계 마스크, Cull/큐를 이관했다. 추가 레이어/UV/렌더 모드가 조사 범위를 벗어나면 스크립트가 중단한다. 원본 발광 맵에 alpha 채널이 없음을 확인했고, URP에서 사용하지 않는 발광 색 alpha는1로 정규화했다. BaseMap alpha 검사에서는 Griffin·Plant 등의 실제 alpha0을 확인했다. 불투명 원본이 무시하던 alpha가 사망 Cutout 전환 때 구멍으로 되살아나지 않도록 복제본의 AlphaMaskMode=1/Scale=0/Value=1을 명시했다.
 
 Golem·Stone Golem은 실루엣과 반사 표현을 유지하면서 외곽선 없는 lilToon으로 최종 조정했다. 나머지는 얇은 Outline 변형을 사용한다. 피부 MatCap/얼굴 그림자는 복사하지 않았다. Spider에만 낮은 림을 추가했고, 표면의 금속/거칠기 구분은 원본 마스크를 유지했다.
 
@@ -103,14 +103,14 @@ Graph는 Lava(UV0) + Snow(UV0×0.05×Time)×Lava.R을 발광에 합산한다. �
 
 | 검사 | 확인 주체·방식 | 결과·한계 |
 |---|---|---|
-| 원본 재질34 + 기존 meta66 | SHA256 자동 비교 | [100/100 보존](../../output/non-humanoid-toon/preservation-results.json). 구매 원본·대상 GUID 유지 |
+| 원본 재질34 + 기존 meta66 | SHA256 자동 비교 | 100/100 보존. 구매 원본·대상 GUID 유지 |
 | 대상32개 재질 외 직렬화 | 작업 전 사본 대조 | 32/32 보존. Unity 저장이 추가한6개 일반군과2개 Stone의 자동 필드만 분리 제거. 행동·리그·MotionSet·전투 데이터 유지 |
 | 최종32개 프리팹 재로드 | 열린 Unity AssetDatabase | 몸체/장비919슬롯, 누락 참조·Missing Script0 |
 | 셰이더 | Unity ShaderUtil | 복제본 lilToon/Outline 및 베이크 셰이더 오류0 |
-| 기존 관련 EditMode | Test Runner | [18/18 통과](../../output/non-humanoid-toon/existing-tests.json): ActorColorChanger·ActorCameraProximityDither·ActorOutlineLod |
-| 최종 복제 재질32개 | 실제 컴포넌트의 Editor 상태 주입/API | [32/32 통과](../../output/non-humanoid-toon/feedback-materials.tsv): 피격 MPB 적용/원복, 사망 Cutout/디더 재질 생성, 메인/발광 텍스처 유지. 실제 전투·풀 수명·시간 진행 화면을 대신하지 않는다 |
+| 기존 관련 EditMode | Test Runner | 18/18 통과: ActorColorChanger·ActorCameraProximityDither·ActorOutlineLod |
+| 최종 복제 재질32개 | 실제 컴포넌트의 Editor 상태 주입/API | 32/32 통과: 피격 MPB 적용/원복, 사망 Cutout/디더 재질 생성, 메인/발광 텍스처 유지. 실제 전투·풀 수명·시간 진행 화면을 대신하지 않는다 |
 | 대표4종 낮/밤/역광 | Unity PreviewScene 정지 화면 | 전후24장, 최종 Golem 외곽선 제거 후 교체 화면 갱신. 이동·공격·LOD 전환 미수행 |
-| 정규 월드 조명 | LakeVillageWorld 실제 카메라의 임시 구도·시각 복제본 | [전](../../output/non-humanoid-toon/Golem_world_before.png) / [후](../../output/non-humanoid-toon/Golem_world_after.png). Raon/Jun과 같은 프레임 조명으로 촬영. 이2장은 외곽선 제거 **전 단계**의 톤 확인 근거다. 최종 외곽선 제거 뒤에는 Play 카메라가 없어 월드 재촬영하지 못했으며 최종 Preview는 위에 별도 보존했다. 실제 조작 TPS 통과가 아니다 |
+| 정규 월드 조명 | LakeVillageWorld 실제 카메라의 임시 구도·시각 복제본 | 전 / 후. Raon/Jun과 같은 프레임 조명으로 촬영. 이2장은 외곽선 제거 **전 단계**의 톤 확인 근거다. 최종 외곽선 제거 뒤에는 Play 카메라가 없어 월드 재촬영하지 못했으며 최종 Preview는 위에 별도 보존했다. 실제 조작 TPS 통과가 아니다 |
 | 최종 미술·긴 플레이 | 사용자 | 사용자 테스트 대기 |
 
 월드 최초 촬영의 수관 가림은 비교 근거로 채택하지 않고 열린 구도 촬영으로 교체했다. 화면 상단의 기존 배경 차폐 영역은 이번에 수정하지 않았다. 정규 프리팹 반영 전부터 ActorDatabase 준비 timeout3건이 Console에 조회됐고, 세션 중 반응형 환경 저장 호환 오류1건도 관찰했다. 재질 이외의 원인은 이번에 수정하지 않았으며, Console 전체 오류0·월드 초기화/실제 플레이 통과를 주장하지 않는다.
@@ -121,9 +121,9 @@ Graph는 Lava(UV0) + Snow(UV0×0.05×Time)×Lava.R을 발광에 합산한다. �
 
 | 판본 | 중앙값 | p95 | 원본 기록 |
 |---|---:|---:|---|
-| URP 원본 | 2.8259ms | 3.6832ms | [40표본](../../output/non-humanoid-toon/Golem_cpu_before.tsv) |
-| 초기 Outline 교체본 | 4.9398ms | 5.3517ms | [40표본](../../output/non-humanoid-toon/Golem_cpu_after-outline.tsv) |
-| 최종 Golem 외곽선 제거 | 3.1164ms | 3.6512ms | [40표본](../../output/non-humanoid-toon/Golem_cpu_after.tsv) |
+| URP 원본 | 2.8259ms | 3.6832ms | 40표본 |
+| 초기 Outline 교체본 | 4.9398ms | 5.3517ms | 40표본 |
+| 최종 Golem 외곽선 제거 | 3.1164ms | 3.6512ms | 40표본 |
 
 최종 중앙값은 원본보다 약0.29ms 높다. 단일 Editor 표본이므로 성능 개선이나 전체 프레임 예산 통과를 주장하지 않는다. 다른 종·다수 전투·GPU/메모리/실기 비교는 NH08 대기다.
 
@@ -165,8 +165,16 @@ Graph는 Lava(UV0) + Snow(UV0×0.05×Time)×Lava.R을 발광에 합산한다. �
 - 골렘 `Skin1` 구매 프리팹은 텍스처 없는 FBX 기본 재질을 참조한다. `Materials/*_Skin1`을 원본으로 써야 한다.
 - 두 패키지의 Animator 기본 상태가 걷기이며, 골렘 외 스킨·액터 정의·MotionSet·전투 연결·실제 조작 확인은 미수행이다. 최종 미술 판정은 사용자 확인 대기다.
 
+## Ent 잎 배경 수정 (2026-12-18)
+
+Ent 알베도는 잎 주변만 알파 0인 단일 아틀라스라 Opaque 재질에서 잎 카드 배경이 검게 그려졌다. 위의 "Opaque 유지·queue 1970 보존" 결정은 Ent에 한해 대체한다.
+
+- 툰 복제본 2종(`Ent_1_Material_1b1b8b73`, `Ent_2_Material_849d00f1`): `lilToonCutoutOutline`, Cutoff 0.5, AlphaMaskMode 0(Replace 상태면 알파가 1로 덮여 잘리지 않음), queue 2420/2450.
+- `LakeWorld_Ent_*` 4종(툰 전환에서 빠져 URP/Lit 원본을 직접 참조)은 `Assets/11.Material/Ent/Ent_{1,2}_Material_LeafClip.mat` 복제본(Alpha Clip, queue 2420/2450)으로 교체했다. 구매 원본 재질은 그대로다. 프리팹은 Git 추적 밖이라 교체 전 사본을 `output/ent-leaf-fix/backup/`에 두었다.
+- 확인: Editor 프리뷰 렌더로 V1 정면, V2 앞·뒤, LakeWorld Lv15·Elite 정면. 실제 플레이의 근접 디더·사망 디졸브·원거리 잎은 `사용자 테스트 대기`.
+
 ## 부산물·인계
 
 원본 모델/텍스처·기존 미커밋·GUID/meta 보존. 커밋·Player·Addressables 빌드 없음. 새 런타임 분기·프레임워크 없음. 새 준비표는 output/harness/20261113-152338-bcf23f78이다.
 
-최종 복제 재질32개·파생 마스크18PNG·Stone4EXR와 meta는 납품 에셋으로 총167,286,239바이트다. 캡처31장 약6MB·조회/검사 로그·제작 스크립트는 재개/검증 근거로 보존한다. 프리팹 상당수가 gitignore 대상이므로 [교체 전 사본](../../output/non-humanoid-toon/prefab-baseline)30개/9,207,964바이트는 원래 상태의 유일한 복구 근거일 수 있어 삭제하지 않는다. 이번에 만든 중복 베이크2개 및 meta만 제거했고 임시 Preview/월드 복제 객체는 매 촬영 후 정리했다. [관련 문서 로컬 링크](../../output/non-humanoid-toon/link-check.json)147개 누락0과 변경 diff의 공백 검사를 확인했다.
+최종 복제 재질32개·파생 마스크18PNG·Stone4EXR와 meta는 납품 에셋으로 총167,286,239바이트다. 캡처31장 약6MB·조회/검사 로그·제작 스크립트는 재개/검증 근거로 보존한다. 프리팹 상당수가 gitignore 대상이므로 교체 전 사본30개/9,207,964바이트는 원래 상태의 유일한 복구 근거일 수 있어 삭제하지 않는다. 이번에 만든 중복 베이크2개 및 meta만 제거했고 임시 Preview/월드 복제 객체는 매 촬영 후 정리했다. 관련 문서 로컬 링크147개 누락0과 변경 diff의 공백 검사를 확인했다.

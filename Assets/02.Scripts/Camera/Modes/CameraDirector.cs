@@ -12,6 +12,13 @@ namespace UPlayGround.CameraSystem
         private readonly Dictionary<CameraModeType, ICameraBehavior> _modes = new Dictionary<CameraModeType, ICameraBehavior>();
         private readonly Stack<ICameraBehavior> _modeStack = new Stack<ICameraBehavior>();
         private readonly CameraContext _context;
+        private Transform _returnTarget;
+        private Vector3 _returnLocalOffset;
+        private Quaternion _returnRotation;
+        private float _returnFov;
+        private float _returnElapsed;
+        private float _returnDuration;
+        private bool _returnUnscaled;
 
         public ICameraBehavior CurrentMode { get; private set; }
         public CameraModeType CurrentModeType => CurrentMode?.ModeType ?? CameraModeType.InGame;
@@ -37,6 +44,7 @@ namespace UPlayGround.CameraSystem
                 return false;
             }
 
+            _returnTarget = null;
             if (CurrentMode == nextMode)
             {
                 _context.ActiveEnterParams = enterParams ?? CameraModeEnterParams.Empty;
@@ -66,6 +74,7 @@ namespace UPlayGround.CameraSystem
                 return true;
             }
 
+            _returnTarget = null;
             if (CurrentMode != null)
                 _modeStack.Push(CurrentMode);
 
@@ -82,6 +91,30 @@ namespace UPlayGround.CameraSystem
                 return SetMode(CameraModeType.InGame, enterParams);
 
             ICameraBehavior previousMode = _modeStack.Pop();
+            _returnTarget = null;
+            if (previousMode.ModeType == CameraModeType.InGame &&
+                CurrentMode is CameraSnapshotSequenceBehavior snapshot &&
+                snapshot.IsCompleted && snapshot.ActiveProfile != null &&
+                _context.Target != null && _context.MainCamera != null)
+            {
+                var profile = snapshot.ActiveProfile;
+                var camera = _context.MainCamera;
+                if (profile.keepFinalViewDirection)
+                {
+                    // 연출 종료 후에도 마지막 카메라가 향한 방향에서 조작을 이어간다.
+                    Vector3 angles = camera.transform.eulerAngles;
+                    _context.State.CurrentYaw = angles.y;
+                    _context.State.CurrentPitch = Mathf.DeltaAngle(0f, angles.x);
+                }
+                if (profile.returnBlendDuration > 0f)
+                    _returnTarget = _context.Target;
+                _returnRotation = camera.transform.rotation;
+                _returnLocalOffset = Quaternion.Inverse(_returnRotation) * (camera.transform.position - _context.Target.position);
+                _returnFov = camera.fieldOfView;
+                _returnElapsed = -profile.returnHoldDuration;
+                _returnDuration = profile.returnBlendDuration;
+                _returnUnscaled = profile.useUnscaledTime;
+            }
             CurrentMode?.OnExit(_context);
             CurrentMode = previousMode;
             _context.ActiveEnterParams = enterParams ?? CameraModeEnterParams.Empty;
@@ -109,9 +142,44 @@ namespace UPlayGround.CameraSystem
 
         public CameraPose EvaluatePose(float deltaTime, CameraEffectState effectState)
         {
-            return CurrentMode != null
-                ? CurrentMode.EvaluatePose(_context, deltaTime, effectState)
+            var mode = CurrentMode;
+            CameraPose pose = mode != null
+                ? mode.EvaluatePose(_context, deltaTime, effectState)
                 : default;
+
+            // 마지막 샷 평가 중 모드가 바뀌면 다음 프레임부터 실제 추적 포즈로 복귀한다.
+            if (mode != CurrentMode || _returnTarget == null)
+                return pose;
+
+            float previous = Mathf.SmoothStep(0f, 1f, _returnElapsed / _returnDuration);
+            _returnElapsed += _returnUnscaled ? Time.unscaledDeltaTime : deltaTime;
+            if (_returnTarget != _context.Target || _returnElapsed >= _returnDuration)
+            {
+                _returnTarget = null;
+                return pose;
+            }
+
+            // 카메라 공간에서 거리를 보간해 반대편 시점으로 돌아갈 때 인물을 관통하지 않는다.
+            // 직전 회전에서 남은 각도를 줄여 도중에 입력 방향이 바뀌어도 공전 방향이 튀지 않게 한다.
+            float t = Mathf.SmoothStep(0f, 1f, _returnElapsed / _returnDuration);
+            float step = previous < 1f ? (t - previous) / (1f - previous) : 1f;
+            Vector3 anchor = _returnTarget.position;
+            Vector3 localOffset = Quaternion.Inverse(pose.CameraRotation) * (pose.CameraPosition - anchor);
+            _returnRotation = Quaternion.Slerp(_returnRotation, pose.CameraRotation, step);
+            pose.CameraRotation = _returnRotation;
+            pose.CameraPosition = anchor + _returnRotation * Vector3.Lerp(_returnLocalOffset, localOffset, t);
+            pose.FieldOfView = Mathf.Lerp(_returnFov, pose.FieldOfView, t);
+
+            // 추적용 충돌 거리의 감쇠는 한 번만 진행하고 실제 공전 경로의 장애물만 추가 확인한다.
+            Vector3 arm = pose.CameraPosition - pose.PivotPosition;
+            float length = arm.magnitude;
+            if (_context.Collision != null && length > 0.001f)
+            {
+                Vector3 direction = arm / length;
+                float available = _context.Collision.GetAvailableDistance(pose.PivotPosition, direction, length);
+                pose.CameraPosition = pose.PivotPosition + direction * Mathf.Min(length, available);
+            }
+            return pose;
         }
     }
 }

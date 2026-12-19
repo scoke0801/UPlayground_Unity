@@ -81,8 +81,32 @@ MonoBehaviour:
         _tagName: Motion.Action.Dodge
       Value: {fileID: 11400000, guid: 0b47e76103f3a03468368ac84355d521, type: 2}
     - Key:
+        _tagName: Motion.Action.Dodge.F
+      Value: {fileID: 11400000, guid: 3430a5f2d5d9d7245b88707d830366ec, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.B
+      Value: {fileID: 11400000, guid: 632aabbc54a7c744e9bdfb4404d6eeb5, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.L
+      Value: {fileID: 11400000, guid: 112c5df9e345e87498ef232f6887438e, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.R
+      Value: {fileID: 11400000, guid: 49fb3a4c8b09de347bbac3e69e335083, type: 2}
+    - Key:
         _tagName: Motion.Action.Dash
       Value: {fileID: 11400000, guid: 8b41b5ca6f1eea944986895c60439353, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.F
+      Value: {fileID: 11400000, guid: 56b5a8c0d6daa0f4bb5b339790ca2b00, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.B
+      Value: {fileID: 11400000, guid: 5eff7803616dffd4c875afcca3ef3315, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.L
+      Value: {fileID: 11400000, guid: 27b87bb80ba81504b9665c4477df0422, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.R
+      Value: {fileID: 11400000, guid: 4292cf7e6d35d2143a9466ed7054cec2, type: 2}
     - Key:
         _tagName: Motion.Reaction.Hit.F
       Value: {fileID: 11400000, guid: 02243d7bd2837ac41918d63c74418f30, type: 2}

@@ -1,0 +1,623 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da1d9ec314ca4058b30cca730609487e, type: 3}
+  m_Name: CameraSnapshot_YuraEclipse
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.CameraSnapshotProfile
+  sequenceName: Ultimate.YuraEclipse
+  useUnscaledTime: 0
+  restorePreviousModeOnFinish: 1
+  lockCameraInput: 1
+  releaseLockOnOnEnter: 0
+  applyFirstShotImmediately: 1
+  useCollision: 0
+  entryBlendDuration: 0
+  entryBlendCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  playbackSpeed: 1
+  priority: 0
+  interruptPolicy: 0
+  actorAnchor:
+    enabled: 1
+    useActivePlayerWhenEmpty: 1
+    actorIdType: 0
+    actorId: 
+    socketType: 0
+  lookAtTarget:
+    enabled: 0
+    useActivePlayerWhenEmpty: 0
+    actorIdType: 0
+    actorId: 
+    socketType: 0
+  shots:
+  - shotName: Tempest0
+    space: 1
+    position: {x: 1.1, y: 1.56, z: -3.6}
+    rotationEuler: {x: 8.907, y: -12.2883, z: 0}
+    fieldOfView: 41.112
+    duration: 0.1333333
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest21
+    space: 1
+    position: {x: 0.8, y: 1.2, z: -3.25}
+    rotationEuler: {x: 5.0345, y: -9.6599, z: 4}
+    fieldOfView: 41.112
+    duration: 0.5666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest42
+    space: 1
+    position: {x: 0.3, y: 0.97, z: -3.0}
+    rotationEuler: {x: 2.4393, y: -3.8568, z: 0}
+    fieldOfView: 41.112
+    duration: 0.7
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest59
+    space: 1
+    position: {x: -0.2, y: 0.92, z: -2.8}
+    rotationEuler: {x: 1.8846, y: 2.6943, z: 0}
+    fieldOfView: 41.112
+    duration: 0.5666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest64
+    space: 1
+    position: {x: -0.76, y: 0.49, z: -2.12}
+    rotationEuler: {x: -9.9453, y: 12.018, z: -10}
+    fieldOfView: 41.112
+    duration: 0.1666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest82
+    space: 1
+    position: {x: -0.1, y: 0.56, z: -2.42}
+    rotationEuler: {x: -7.9409, y: 1.4802, z: 12}
+    fieldOfView: 41.112
+    duration: 0.6
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest97
+    space: 1
+    position: {x: 0.56, y: 0.69, z: -2.12}
+    rotationEuler: {x: -7.8777, y: -8.9149, z: -9}
+    fieldOfView: 41.112
+    duration: 0.5
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest112
+    space: 1
+    position: {x: 0.95, y: 0.45, z: -2.39}
+    rotationEuler: {x: -5.9174, y: -13.8957, z: 11}
+    fieldOfView: 41.112
+    duration: 0.5
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest131
+    space: 1
+    position: {x: 0.36, y: 0.48, z: -2.24}
+    rotationEuler: {x: -8.7403, y: -5.5722, z: -12}
+    fieldOfView: 41.112
+    duration: 0.6333333
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest147
+    space: 1
+    position: {x: -0.66, y: 0.72, z: -2.46}
+    rotationEuler: {x: -8.0384, y: 9.5811, z: 10}
+    fieldOfView: 41.112
+    duration: 0.5333333
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest161
+    space: 1
+    position: {x: -0.4, y: 0.52, z: -2.2}
+    rotationEuler: {x: -10.7933, y: 6.254, z: -7}
+    fieldOfView: 41.112
+    duration: 0.4666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest169
+    space: 1
+    position: {x: 0.45, y: 0.72, z: -3.29}
+    rotationEuler: {x: -2.5254, y: -5.4232, z: -2}
+    fieldOfView: 41.112
+    duration: 0.2666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest179
+    space: 1
+    position: {x: 0.66, y: 0.79, z: -2.92}
+    rotationEuler: {x: -1.4258, y: -8.5885, z: 0}
+    fieldOfView: 41.112
+    duration: 0.3333333
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest184
+    space: 1
+    position: {x: 0.5, y: 0.81, z: -3.3}
+    rotationEuler: {x: -1.5591, y: -6.009, z: 0}
+    fieldOfView: 41.112
+    duration: 0.1666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest193
+    space: 1
+    position: {x: 0.24, y: 2.92, z: -5.12}
+    rotationEuler: {x: 17.5, y: -2.09, z: 0}
+    fieldOfView: 46
+    duration: 0.3
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest197
+    space: 1
+    position: {x: 0, y: 3.2, z: -5.52}
+    rotationEuler: {x: 18.7, y: 0, z: 0}
+    fieldOfView: 47
+    duration: 0.1333333
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Tempest206
+    space: 1
+    position: {x: -0.1, y: 2.95, z: -5.34}
+    rotationEuler: {x: 17.95, y: 0.84, z: 0}
+    fieldOfView: 46
+    duration: 0.3
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0

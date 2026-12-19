@@ -19,9 +19,11 @@ namespace UPlayGround.Components
             public bool[] visibleStates = Array.Empty<bool>();
             public int requestCount;
 
-            public void Cache(GameObject root)
+            public void Cache(GameObject root, Transform exclude = null)
             {
                 renderers = root != null ? root.GetComponentsInChildren<Renderer>(true) : Array.Empty<Renderer>();
+                if (exclude != null)
+                    renderers = Array.FindAll(renderers, renderer => !renderer.transform.IsChildOf(exclude));
                 visibleStates = new bool[renderers.Length];
             }
 
@@ -89,6 +91,7 @@ namespace UPlayGround.Components
         /// <summary>모델 비활성화·교체·사망 시 모션 종료 여부와 무관하게 외형을 복구한다.</summary>
         public void RestoreHiddenWeaponSlots()
         {
+            EndSweep(_sweep);
             RestoreWeaponGripOffsets();
             _signatureVisibilityRequests.Clear();
             _signatureMainSlot.RestoreAll();
@@ -102,8 +105,12 @@ namespace UPlayGround.Components
         {
             _signatureMainSlot.Cache(_mainWeaponConstraint != null
                 ? _mainWeaponConstraint.gameObject : _currentMainWeaponObj);
-            _signatureSubSlot.Cache(_subWeaponConstraint != null
-                ? _subWeaponConstraint.gameObject : _currentSubWeaponObj);
+            GameObject sub = _subWeaponConstraint != null ? _subWeaponConstraint.gameObject : _currentSubWeaponObj;
+            // 별도 보조 소켓이 없는 내장 무기는 RestoreBuiltInSubWeapons와 같은 범위를 사용한다.
+            if (sub == null && _weaponRoot != null && _mainWeaponConstraint != null)
+                _signatureSubSlot.Cache(_weaponRoot.gameObject, _mainWeaponConstraint.transform);
+            else
+                _signatureSubSlot.Cache(sub);
         }
 
         private void RegisterSignatureVisibility()

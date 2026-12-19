@@ -18,7 +18,7 @@ MonoBehaviour:
   lockCameraInput: 1
   releaseLockOnOnEnter: 0
   applyFirstShotImmediately: 1
-  useCollision: 1
+  useCollision: 0
   entryBlendDuration: 0
   entryBlendCurve:
     serializedVersion: 2
@@ -44,6 +44,7 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  returnBlendDuration: 0.26
   playbackSpeed: 1
   priority: 0
   interruptPolicy: 0
@@ -54,18 +55,18 @@ MonoBehaviour:
     actorId: 
     socketType: 0
   lookAtTarget:
-    enabled: 1
+    enabled: 0
     useActivePlayerWhenEmpty: 1
     actorIdType: 0
     actorId: 
     socketType: 3
   shots:
-  - shotName: Anticipation
+  - shotName: Close
     space: 1
-    position: {x: 1.5, y: 3.4, z: -3.4}
-    rotationEuler: {x: 32.85537, y: 336.19406, z: -0.0000010163455}
-    fieldOfView: 50
-    duration: 0.32
+    position: {x: -0.92, y: 1.48, z: 1.65}
+    rotationEuler: {x: 6.3316, y: 149.3088, z: 0}
+    fieldOfView: 34
+    duration: 0.1666667
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -92,13 +93,13 @@ MonoBehaviour:
       m_RotationOrder: 4
     moveType: 0
     orbitDirection: 0
-    keepLookAtTargetDuringBlend: 1
-  - shotName: Entry
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Prayer
     space: 1
-    position: {x: 1.5, y: 3.4, z: -3.4}
-    rotationEuler: {x: 32.85537, y: 336.19406, z: -0.0000010163455}
-    fieldOfView: 50
-    duration: 0.64
+    position: {x: -0.63, y: 1.39, z: 1.5}
+    rotationEuler: {x: 8, y: 155.4623, z: 0}
+    fieldOfView: 39
+    duration: 0.4666667
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -125,13 +126,13 @@ MonoBehaviour:
       m_RotationOrder: 4
     moveType: 0
     orbitDirection: 0
-    keepLookAtTargetDuringBlend: 1
-  - shotName: Development
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Circle
     space: 1
-    position: {x: -1.5, y: 3.7, z: -3.4}
-    rotationEuler: {x: 36.000366, y: 23.805943, z: -0.0000005276636}
-    fieldOfView: 50
-    duration: 2.1599998
+    position: {x: -1.7, y: 3.75, z: 3.48}
+    rotationEuler: {x: 40.5, y: 153.9642, z: -9}
+    fieldOfView: 47
+    duration: 0.5333333
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -158,13 +159,13 @@ MonoBehaviour:
       m_RotationOrder: 4
     moveType: 0
     orbitDirection: 0
-    keepLookAtTargetDuringBlend: 1
-  - shotName: Finish
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Seal
     space: 1
-    position: {x: 0.6, y: 1.1, z: -2.89}
-    rotationEuler: {x: 1.9404175, y: 348.2713, z: 0.000000013347868}
-    fieldOfView: 50
-    duration: 0.68000007
+    position: {x: -1.25, y: 3.68, z: 3.37}
+    rotationEuler: {x: 41.5, y: 159.6492, z: -10}
+    fieldOfView: 44
+    duration: 0.3
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -191,13 +192,13 @@ MonoBehaviour:
       m_RotationOrder: 4
     moveType: 0
     orbitDirection: 0
-    keepLookAtTargetDuringBlend: 1
-  - shotName: Recovery
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Lift
     space: 1
-    position: {x: 0, y: 1.4, z: -4}
-    rotationEuler: {x: 5.710593, y: 0, z: 0}
-    fieldOfView: 50
-    duration: 0.20000005
+    position: {x: 0.48, y: 1.02, z: 3.52}
+    rotationEuler: {x: -7.8172, y: -173.2902, z: -11}
+    fieldOfView: 48
+    duration: 0.6
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -224,4 +225,169 @@ MonoBehaviour:
       m_RotationOrder: 4
     moveType: 0
     orbitDirection: 0
-    keepLookAtTargetDuringBlend: 1
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Gather
+    space: 1
+    position: {x: 1.46, y: 0.84, z: 2.94}
+    rotationEuler: {x: -19.4965, y: -154.6446, z: -15}
+    fieldOfView: 46
+    duration: 0.6666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Aim
+    space: 1
+    position: {x: 2.65, y: 1.38, z: 0.62}
+    rotationEuler: {x: -8.7, y: -97.2369, z: -9}
+    fieldOfView: 51
+    duration: 0.4
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Release
+    space: 1
+    position: {x: 1.64, y: 1.62, z: -2.74}
+    rotationEuler: {x: 6.2297, y: -21.8982, z: 0}
+    fieldOfView: 49
+    duration: 0.2666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Beam
+    space: 1
+    position: {x: 2.12, y: 2.01, z: -3.54}
+    rotationEuler: {x: 7.8166, y: -20.2711, z: 0}
+    fieldOfView: 48
+    duration: 1.3333333
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: Recover
+    space: 1
+    position: {x: 0.52, y: 1.59, z: -3.42}
+    rotationEuler: {x: 5.5285, y: -6.4218, z: 0}
+    fieldOfView: 51
+    duration: 0.4666667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0

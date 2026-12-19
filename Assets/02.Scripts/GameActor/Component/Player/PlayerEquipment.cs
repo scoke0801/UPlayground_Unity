@@ -207,7 +207,7 @@ namespace UPlayGround.Components
 
         private void OnDestroy()
         {
-            // OnDisable에서 이미 해제되므로 추가 처리 불필요
+            _bladeSurface?.Dispose();
         }
 
         public int GetActiveEquipmentKey(EquipArmorType type)

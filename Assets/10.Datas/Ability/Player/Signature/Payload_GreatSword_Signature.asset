@@ -24,12 +24,12 @@ MonoBehaviour:
           heatImpulse: 0
           waterImpulse: 0
         receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.8
-        damage: 112.8
-        poiseDamage: 27.2
-        breakDamage: 17.6
+        imbuedHeatWeight: 0.2
+        damage: 28.2
+        poiseDamage: 6.8
+        breakDamage: 4.4
         projectileDefinition: {fileID: 0}
-        reactionType: 8
+        reactionType: 2
         reactionDuration: 0
         forceReaction: 0
         forceBreakExpose: 0
@@ -78,8 +78,8 @@ MonoBehaviour:
             overrideImpactTime: 0
             impactTime: 0
             overrideHitStop: 1
-            hitStopDuration: 0
-            hitStopScale: 0.3
+            hitStopDuration: 0.07
+            hitStopScale: 0.05
             overrideCamera: 1
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
@@ -101,7 +101,7 @@ MonoBehaviour:
         poiseDamage: 6.8
         breakDamage: 4.4
         projectileDefinition: {fileID: 0}
-        reactionType: 4
+        reactionType: 2
         reactionDuration: 0
         forceReaction: 0
         forceBreakExpose: 0
@@ -115,7 +115,7 @@ MonoBehaviour:
         knockBackDrag: 20
         grabDuration: 1.5
         victimForcedMotionSlot:
-          _tagName: 
+          _tagName: ""
         guaranteedReaction: 0
         reactionProfile:
           motionResponse: {fileID: 0}
@@ -150,8 +150,80 @@ MonoBehaviour:
             overrideImpactTime: 0
             impactTime: 0
             overrideHitStop: 1
+            hitStopDuration: 0.08
+            hitStopScale: 0.05
+            overrideCamera: 1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 1
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+      - environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 1
+        imbuedHeatWeight: 0.6
+        damage: 84.6
+        poiseDamage: 20.4
+        breakDamage: 13.2
+        projectileDefinition: {fileID: 0}
+        reactionType: 8
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: MainWeapon
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 10
+        airborneForce: 8
+        knockBackForce: 10
+        knockBackDrag: 20
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName:
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
             hitStopDuration: 0
-            hitStopScale: 0.3
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 1
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 1
+            hitStopDuration: 0.135
+            hitStopScale: 0.05
             overrideCamera: 1
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0

@@ -210,7 +210,7 @@ MonoBehaviour:
         damage: 9.975
         poiseDamage: 9.916667
         breakDamage: 6.5333333
-        projectileDefinition: {fileID: 11400000, guid: f9c6ffb133753114da72b67a951b606c, type: 2}
+        projectileDefinition: {fileID: 11400000, guid: ecc0d763d3b459f0838cf1128b8d4c57, type: 2}
         reactionType: 1
         reactionDuration: 0
         forceReaction: 0

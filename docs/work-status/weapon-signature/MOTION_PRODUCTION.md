@@ -16,8 +16,8 @@
 
 - 컷인: 등장0.24초·유지1.1초(화린1.05초)·퇴장0.3초. 화린 연속 회전과 F122 피니시, 레이네 F49 발사·무기 숨김, 세라/릴리 별도 동작·타격 타이밍을 적용했다.
 - 설아: 시위 위치3곡선으로 F8~18 손 접점 연결, F45 해제와 감쇠 복귀. F42 변형 메시의 시위 가중치 정점 중심과 중지 근위지골 거리0.0004326982m를 MCP로 측정했다. 이 수치는 리드 직접 수신 기록이며 독립 측정 원문 파일은 없다. 근접 화면은 자연스러운 연속 해제 판정과 구분한다.
-- 리안: 몸과 독립 무기 클립 동시 샘플 후 실제 Sword_Root 축을 손목에 적용. F70 전방 스냅 [측정](../../../output/ultimate-redesign/lian-snap-axis.txt) forward dot=1. 연화·묘묘 지팡이 머리가 뒤를 향하던 문제도 수정했다. 당시 독립 QA가 수정 화면을 재확인했으나 이후 사용자 품질 반려가 있으므로 이 확인을 모션 품질 합격이나 결함 부재로 해석하지 않는다.
-- [12명 537프레임 검수 뷰어](../../../output/ultimate-redesign/final-models/index.html): 실제 장비만 표시하고 매 프레임 BakeMesh·bounds 갱신. 리안 몸/무기 동시 재생. 정지 샘플은 FX·KCC·창/방패 숨김 이벤트를 실행하지 않으므로 전투 영상으로 취급하지 않는다. 이전 contact/board는 구버전 비교본이며 최신 근거는 개별 PNG와 뷰어다.
+- 리안: 몸과 독립 무기 클립 동시 샘플 후 실제 Sword_Root 축을 손목에 적용. F70 전방 스냅 측정 forward dot=1. 연화·묘묘 지팡이 머리가 뒤를 향하던 문제도 수정했다. 당시 독립 QA가 수정 화면을 재확인했으나 이후 사용자 품질 반려가 있으므로 이 확인을 모션 품질 합격이나 결함 부재로 해석하지 않는다.
+- 12명 537프레임 검수 뷰어: 실제 장비만 표시하고 매 프레임 BakeMesh·bounds 갱신. 리안 몸/무기 동시 재생. 정지 샘플은 FX·KCC·창/방패 숨김 이벤트를 실행하지 않으므로 전투 영상으로 취급하지 않는다. 이전 contact/board는 구버전 비교본이며 최신 근거는 개별 PNG와 뷰어다.
 
 접지·시위 반영 후 [EditMode20/20 원문](REDESIGN_EDITMODE_FINAL.json), [이전 관련 PlayMode7/7 실행 기록](REDESIGN_PLAYMODE_RECEIPT.json), Console 오류0 확인. PlayMode 상세 개별 결과는 domain reload 후 result:null이며 작업 성공·완료7건만 복원됐다. 지팡이/채찍 축 수정 후 추가 데이터13건 재검사는 Editor가 Play 모드로 전환되어 시작 거부(0건, job `3c0f4d55e4f8464ab300891d87f4b970`)됐다. 사용 중인 Play를 임의로 종료하지 않았다. 자동검사와 [UR01~16 직접 검수](USER_TEST_REDESIGN.md)를 구분한다. 현재 모션 미술 품질은 사용자 반려이며 개별 실전 기능 항목은 미확정이다.
 
@@ -62,7 +62,7 @@ Blender 쪽에서도 손목·자루 축 저작 부족을 발견해 재저작 중
 
 `models.png`와 `r2`~`r8`의 GPU skin 프리뷰는 최신 본 변형을 반영하지 않아 손·부츠가 잘못 보였다. source/target 손 위치와 HumanPose를 대조하고 `SkinnedMeshRenderer.BakeMesh`를 프레임마다 수행해 원인을 확인했다. **그 화면만으로 대상 모델의 스킨·부츠 결함을 확정한 추정은 철회한다.** 초기 importer 경로 비교 기록은 진단 이력이며 최종 미술 판정에 승계하지 않는다.
 
-현재 유효한 근거는 [실제 모델·무기 12Hz 연속 프리뷰](../../../output/ultimate-redesign/baked-sequence/index.html)와 [접촉 시트](../../../output/ultimate-redesign/baked-sequence/contact.png)다. 매프레임 메시 베이크한 정지 샘플 연속 표시이며, 실제 전투 PlayMode 녹화가 아니다. 창은 해제 후에도 손에 붙어 있고 KCC 상승을 합성하지 않았다. 모델 프리팹에는 저장 변경이 없다.
+현재 유효한 근거는 실제 모델·무기 12Hz 연속 프리뷰와 접촉 시트다. 매프레임 메시 베이크한 정지 샘플 연속 표시이며, 실제 전투 PlayMode 녹화가 아니다. 창은 해제 후에도 손에 붙어 있고 KCC 상승을 합성하지 않았다. 모델 프리팹에는 저장 변경이 없다.
 
 ### 남은 제작·인수
 
@@ -94,4 +94,4 @@ QA 최종: 화린 내려찍기 축 수정 확인. 정점 날끝이 잘린 촬영
 
 선택 검증: SignatureMotionEventTests EditMode7/7. SignatureImpactCameraTests + SignatureProjectileLifetimeTests PlayMode7/7(진영 미설정 픽스처2건 수정 후). 테스트 스텁에 Player/Monster를 명시했으며 사용자 기존 ProjectileRuntime 진영 폴백 변경은 보존했다. 첫 PlayMode 호출의 잘못된 namespace로 실행 결과를 얻지 못한 작업은 통과로 집계하지 않는다. 실제12모델 신규매핑과 타격·비용·공유원본 보존 검사13건을 갱신하고 실행 중이다.
 
-최종 적용 파일 해시 준비표: [20261115-134814-043721c1](../../../output/harness/20261115-134814-043721c1/review.md). 준비표 자체는 검증 통과 증명이 아니다.
+최종 적용 파일 해시 준비표: 20261115-134814-043721c1. 준비표 자체는 검증 통과 증명이 아니다.

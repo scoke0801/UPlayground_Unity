@@ -15,6 +15,17 @@ namespace UPlayGround.CameraSystem
         private bool _completed;
         private bool _isEntryBlending;
         private float _entryBlendElapsed;
+        private float _sequenceTime;
+        private Transform _inputTarget;
+        private bool _restoreActions;
+        private bool _restoreTarget;
+        private static Camera _splitCamera;
+        private static int _splitFrame;
+        private static Vector4 _splitParameters;
+
+        // 해당 샷을 평가한 프레임의 월드 카메라에만 절단 효과를 전달한다.
+        public static Vector4 ScreenSplit(Camera camera) =>
+            _splitFrame == Time.frameCount && camera == _splitCamera ? _splitParameters : Vector4.zero;
 
         public CameraModeType ModeType => CameraModeType.CameraSnapshotSequence;
         public int Priority => 100;
@@ -29,7 +40,19 @@ namespace UPlayGround.CameraSystem
 
         public void OnEnter(CameraContext context, CameraModeEnterParams enterParams)
         {
+            // 같은 모드에서 시퀀스가 교체되면 OnExit 없이 재진입한다.
+            RestoreActions();
             _profile = enterParams.SnapshotProfile;
+            if (_profile != null && _profile.suppressPlayerActions && context.Target != null)
+            {
+                var runtime = CameraRuntimeServices.Adapter;
+                _inputTarget = context.Target;
+                _restoreActions = !runtime.IsPlayerActionInputSuppressed;
+                _restoreTarget = !runtime.IsTargetInputSuppressed(_inputTarget);
+                if (_restoreActions) runtime.SetPlayerActionInputSuppressed(true);
+                if (_restoreTarget) runtime.SetTargetInputSuppressed(_inputTarget, true);
+                runtime.ClearBufferedInput();
+            }
             _actorAnchor = enterParams.HasSnapshotActorAnchorOverride
                 ? enterParams.SnapshotActorAnchor
                 : _profile != null
@@ -41,6 +64,7 @@ namespace UPlayGround.CameraSystem
                     ? _profile.lookAtTarget
                     : CameraSnapshotActorReference.None();
             _shotIndex = 0;
+            _sequenceTime = 0f;
             _shotElapsed = 0f;
             _completed = false;
             _hasPose = false;
@@ -67,7 +91,22 @@ namespace UPlayGround.CameraSystem
 
         public void OnExit(CameraContext context)
         {
+            RestoreActions();
+            if (_splitCamera == context.MainCamera)
+                _splitCamera = null;
             context.IsModeInputLocked = false;
+        }
+
+        private void RestoreActions()
+        {
+            if (!_restoreActions && !_restoreTarget) return;
+            var runtime = CameraRuntimeServices.Adapter;
+            if (_restoreTarget && _inputTarget != null)
+                runtime.SetTargetInputSuppressed(_inputTarget, false);
+            if (_restoreActions) runtime.SetPlayerActionInputSuppressed(false);
+            runtime.ClearBufferedInput();
+            _inputTarget = null;
+            _restoreTarget = _restoreActions = false;
         }
 
         public void HandleInput(CameraContext context, float deltaTime)
@@ -87,6 +126,16 @@ namespace UPlayGround.CameraSystem
                 return EvaluateEntryBlend(context, effectState, dt);
 
             _shotElapsed += Mathf.Max(0f, dt);
+            _sequenceTime += Mathf.Max(0f, dt);
+            float elapsed = _sequenceTime - _profile.splitStart;
+            if (_profile.splitGap > 0f && elapsed >= 0f && elapsed < _profile.splitDuration)
+            {
+                float angle = _profile.splitAngle * Mathf.Deg2Rad;
+                _splitParameters = new Vector4(Mathf.Cos(angle), Mathf.Sin(angle),
+                    elapsed / _profile.splitDuration, _profile.splitGap);
+                _splitCamera = context.MainCamera;
+                _splitFrame = Time.frameCount;
+            }
             AdvanceCompletedShots(context, effectState);
 
             if (_completed)

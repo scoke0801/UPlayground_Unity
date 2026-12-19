@@ -111,14 +111,16 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 창_착탄은_비어있던Default대신_대검기준의_한번짜리_피해를쓴다()
+        public void 창_진입과_급강하_다섯타의_합계는_대검기준을_유지한다()
         {
             var original = Load<UPlayGroundMotionAbilityPayloadSO>(AbilityRoot + "SourcePayload_Spear.asset");
             Assert.That(original.attackInfo.baseInfo.hitPhases, Is.Empty, "기존 Default 궁극기의 빈 페이즈를 보존해야 합니다.");
             var reference = Load<UPlayGroundMotionAbilityPayloadSO>(AbilityRoot + "SourcePayload_GreatSword.asset");
             var spear = Payload("Spear");
-            Assert.That(spear.attackInfo.baseInfo.hitPhases, Has.Count.EqualTo(1));
-            Assert.That(spear.attackInfo.baseInfo.hitPhases[0].damage, Is.EqualTo(141f).Within(.001f));
+            var phases = spear.attackInfo.baseInfo.hitPhases;
+            Assert.That(phases, Has.Count.EqualTo(5));
+            Assert.That(phases.Sum(phase => phase.damage), Is.EqualTo(141f).Within(.001f));
+            Assert.That(phases.All(phase => phase.projectileDefinition == null), Is.True);
             AssertVector(Totals(spear.attackInfo.baseInfo.hitPhases), Totals(reference.attackInfo.baseInfo.hitPhases), "Spear");
             Assert.That(spear.attackInfo.motionKey, Is.EqualTo(new MotionKey("Spear.Ultimate")));
         }
@@ -151,7 +153,7 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 창과방패는_비행접촉으로_중복피해없이_지정시간에_한번폭발한다()
+        public void 보관한_창과_실행중인_방패_투사체는_지정시간에_한번폭발한다()
         {
             foreach (var expected in new[] { (weapon: "Spear", duration: .3f, distance: 8f), (weapon: "SwordShield", duration: .9f, distance: 6f) })
             {
@@ -166,8 +168,9 @@ namespace UPlayGround.Ability.Tests
                 Assert.That(detonate, Is.Not.Null);
                 Assert.That(detonate.onHit, Is.False);
                 Assert.That(detonate.onExpire, Is.True);
-                if (expected.weapon == "SwordShield") Assert.That(definition.landingTelegraphPrefab, Is.Not.Null);
-                var spawn = AllEvents(LiveMotion(expected.weapon == "Spear" ? "Reine" : "MyoRyeong").motionSet).OfType<SpawnProjectileEvent>().Single();
+                if (expected.weapon == "Spear") continue;
+                Assert.That(definition.landingTelegraphPrefab, Is.Not.Null);
+                var spawn = AllEvents(LiveMotion("MyoRyeong").motionSet).OfType<SpawnProjectileEvent>().Single();
                 Assert.That(spawn.projectileDefinition, Is.SameAs(definition));
                 Assert.That(spawn.projectTargetToGround, Is.True);
                 Assert.That(spawn.playerTargetFallbackDistance, Is.EqualTo(expected.distance));
@@ -307,6 +310,21 @@ namespace UPlayGround.Ability.Tests
                 MotionSet source = Motion(character == "Raon" ? "Katana_Raon" : weapon).motionSet;
                 MotionEventBase[] before = AllEvents(source).ToArray();
                 MotionEventBase[] after = AllEvents(LiveMotion(character).motionSet).ToArray();
+                if (character == "Reine")
+                {
+                    Assert.That(after.OfType<SpawnProjectileEvent>(), Is.Empty);
+                    Assert.That(after.OfType<WeaponSlotVisibilityEvent>(), Is.Empty);
+                    var set = LiveMotion(character).motionSet;
+                    var hits = after.OfType<BeginCollisionEvent>().OrderBy(e => EventStart(set, e)).ToArray();
+                    CollectionAssert.AreEqual(new[] { 0, 1, 2, 3, 4 }, hits.Select(e => e.hitPhaseIndex));
+                    CollectionAssert.AreEqual(new[] { 26, 129, 136, 143, 154 },
+                        hits.Select(e => Mathf.RoundToInt(EventStart(set, e) * 30f)));
+                    var clip = set.motions.Single().motionClip;
+                    Assert.That(clip, Is.Not.Null);
+                    Assert.That(clip.humanMotion, Is.True);
+                    Assert.That(AssetDatabase.GetAssetPath(clip), Does.EndWith("/Reine_Breaker.fbx"));
+                    continue;
+                }
                 CollectionAssert.AreEquivalent(before.OfType<BeginCollisionEvent>().Select(e => e.hitPhaseIndex),
                     after.OfType<BeginCollisionEvent>().Select(e => e.hitPhaseIndex), character + " 충돌 페이즈/횟수");
                 CollectionAssert.AreEquivalent(before.OfType<SpawnProjectileEvent>().Select(e =>
@@ -336,10 +354,6 @@ namespace UPlayGround.Ability.Tests
                     Assert.That(EventStart(set, gravity[i]), Is.GreaterThanOrEqualTo(previousEnd - .001f), character + " 중력 구간 중첩");
                 }
             }
-            MotionSet spear = LiveMotion("Reine").motionSet;
-            var spawn = AllEvents(spear).OfType<SpawnProjectileEvent>().Single();
-            var visibility = AllEvents(spear).OfType<WeaponSlotVisibilityEvent>().Single();
-            Assert.That(EventStart(spear, visibility), Is.EqualTo(EventStart(spear, spawn)).Within(.001f), "창은 발사 순간에 손에서 사라져야 합니다.");
         }
 
         private static MotionSetAsset LiveMotion(string character)

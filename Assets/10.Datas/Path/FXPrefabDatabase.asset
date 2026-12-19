@@ -71,7 +71,7 @@ MonoBehaviour:
     prefab: {fileID: 4290252731621433424, guid: a52e403683efdb24684f28611d4411ef, type: 3}
     description: 설아 궁극기 단발 착탄
   - key: Signature_Spear_Impact
-    prefab: {fileID: 4792987936871264497, guid: 923924679ce0cfb489719e9062043439, type: 3}
+    prefab: {fileID: 3407677716088049748, guid: 01ba96aa1bbc48a88cbf8f9844d88519, type: 3}
     description: "\uC2DC\uADF8\uB2C8\uCC98 \uC9C0\uC810 \uCC29\uD0C4"
   - key: Signature_SwordShield_Impact
     prefab: {fileID: 5225220227115147446, guid: 475a82de78e5fe14a864acbb711d7080, type: 3}

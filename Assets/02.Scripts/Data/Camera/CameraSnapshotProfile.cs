@@ -135,6 +135,14 @@ namespace UPlayGround.Data
         public bool applyFirstShotImmediately = true;
         public bool useCollision = false;
         public float entryBlendDuration = 0f;
+        [Min(0f)] public float returnHoldDuration;
+        [Min(0f)] public float returnBlendDuration;
+        public bool keepFinalViewDirection;
+        public bool suppressPlayerActions;
+        [Min(0f)] public float splitStart;
+        [Min(0f)] public float splitDuration;
+        [Range(0f, 0.15f)] public float splitGap;
+        public float splitAngle;
         public AnimationCurve entryBlendCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
         public float playbackSpeed = 1f;
         public int priority = 0;

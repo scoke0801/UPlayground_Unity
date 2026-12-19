@@ -44,6 +44,25 @@ namespace UPlayGround.Combat.Tests
         }
 
         [Test]
+        public void 길이보정은_원본비율을_기준으로_중첩과_중단을_복구한다()
+        {
+            var original = new Vector3(2f, .5f, 3f);
+            _main.transform.localScale = original;
+            int first = _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.zero);
+            _equipment.SetGripLengthScale(first, 2f);
+            Assert.That(_main.transform.localScale, Is.EqualTo(new Vector3(2f, 1f, 3f)));
+            int second = _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.up);
+            Assert.That(_main.transform.localScale, Is.EqualTo(original));
+            _equipment.SetGripLengthScale(first, 1.5f);
+            Assert.That(_main.transform.localScale, Is.EqualTo(original));
+            _equipment.RestoreWeaponGripOffset(second);
+            Assert.That(_main.transform.localScale.y, Is.EqualTo(.75f));
+            _equipment.RestoreHiddenWeaponSlots();
+            _equipment.SetGripLengthScale(first, 2f);
+            Assert.That(_main.transform.localScale, Is.EqualTo(original));
+        }
+
+        [Test]
         public void 모델정리뒤_이전토큰은_새보정을해제하지않는다()
         {
             int old = _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.right);
@@ -66,6 +85,22 @@ namespace UPlayGround.Combat.Tests
             typeof(PlayerEquipment).GetMethod("OnSignatureOwnerHealthChanged", PrivateInstance).Invoke(_equipment, new object[] { 0f, 100f });
             Assert.That(_main.GetTranslationOffset(0), Is.EqualTo(Baseline));
             Assert.That(_sub.GetTranslationOffset(0), Is.EqualTo(Baseline));
+        }
+
+        [Test]
+        public void 회전보정은_위치전용요청과_독립적으로_중단복구한다()
+        {
+            _main.SetRotationOffset(0, Vector3.up * 25f);
+            int first = _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.left, Vector3.up * 80f);
+            int next = _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.right, Vector3.zero);
+            _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.forward);
+            Assert.That(_main.GetRotationOffset(0).y, Is.EqualTo(0f).Within(.001f));
+            _equipment.RestoreWeaponGripOffset(next);
+            Assert.That(_main.GetRotationOffset(0).y, Is.EqualTo(80f).Within(.001f));
+            _equipment.RestoreHiddenWeaponSlots();
+            _equipment.RestoreWeaponGripOffset(first);
+            Assert.That(_main.GetRotationOffset(0).y, Is.EqualTo(25f).Within(.001f));
+            Assert.That(_main.GetTranslationOffset(0), Is.EqualTo(Baseline));
         }
 
         private ParentConstraint CreateConstraint(string name)

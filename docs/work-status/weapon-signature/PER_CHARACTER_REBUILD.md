@@ -2,6 +2,93 @@
 
 2026-11-25 사용자 승인으로 시작. [설계 정본](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · [이전 제작 이력](MOTION_PRODUCTION.md) · [전투 위키](../../wiki/combat.md).
 
+## 연화·묘묘 스태프
+
+[연화 실전](../evidence/staff-impulse/YeonHoa-CircleImpulse.mp4) · [묘묘 실전](../evidence/staff-impulse/Myomyo-CircleImpulse.mp4) · [연화 기록](../evidence/staff-impulse/YeonHoa-CircleImpulse.txt) · [묘묘 기록](../evidence/staff-impulse/Myomyo-CircleImpulse.txt)
+
+[연화 측면 동작](../evidence/staff-impulse/TidalImpulse-RiteSide.mp4) · [Blender 손·무기 끝 기록](../evidence/staff-impulse/RiteTip.csv) · [참고 영상](../../전달용/ref_영상/도르카임펄스.mp4)
+
+연화와 묘묘의 `Staff.Ultimate`는 같은 [원본 FBX](../../../Assets/07.Animations/Player/UltimateRedesign/TidalImpulse.fbx)에 각각 `Body/Inori_Blink`, `Face/Fcl_EYE_Close` 표정 곡선을 결합한 전용 클립을 사용한다. 이전 4.9초 영상은 현재본의 검증 근거로 쓰지 않는다. 구매 `Stander@Staff_Skill5_Pull` 하체를 편집한 작업본에서 새 프레임 0/12/42/59/80/87/94/99/103/174를 기존 하체 0/3/4/1/1/10/32/60/76/147에 맞췄다. 두 손 간격과 팔꿈치 궤적을 풀고 손목과 왼손 손가락·척추·목을 다시 키로 구웠다. 오른손 전용 파지 레이어를 유지한다.
+
+| 클립 프레임과 시간 | 모션과 카메라 | VFX·사운드·피해 |
+|---|---|---|
+| 0~11 · 0~0.37초 | 눈을 감고 가슴 앞에서 양손으로 잡음 | 근접 구도, 피해 없음 |
+| 11~44 · 0.37~1.47초 | 눈을 감은 채 시점이 위로 이동 | 발밑에서 물·숲 마법진 재생 후 종료 |
+| 45~61 · 1.50~2.03초 | 눈을 뜨며 양손으로 머리 위까지 들어 올림 | 충전 전 대기 |
+| 62~102 · 2.07~3.40초 | 높은 자세를 유지하다 왼손을 풀고 전방 조준 | 지팡이 끝 중심광과 수렴 입자 |
+| 103~144 · 3.43~4.80초 | 후방 시점에서 빔 발사, 반동 | 발사음·진동. 103/108/113/118/123/128/133 기본 피해 각 20.571428, 140에 36. 합계 180 유지 |
+| 145~174 · 4.83~5.80초 | 회수와 기본 시점 복귀 | 148/159에 취소 창 시작 |
+
+마법진은 Hovl Studio의 물과 숲 궁수 효과를 복제했다. 빔의 바깥 폭 배율은 2.15에서 4.8, 중심부는 0.73에서 2.45로 키웠다. 공격 범위는 기존 1.6×1.6×18m를 유지한다.
+
+Blender 재임포트 175프레임에서 손·발·머리·골반 최대 오차 0.002mm 미만. 측면 영상은 별도 렌더 1280×720 무음 30fps, 전체 디코딩 통과. CSV는 Blender 월드 m, 전방 −Y, 위 +Z. Unity에서 Humanoid 유효, 30fps 5.8초 및 양쪽 전용 클립·각 20개 이벤트 연결 확인. 촬영 시각 설정을 원래대로 복원했다.
+
+RiverBasin4km 격리 세션 `20261218_200144_085`에서 해금·교대, 게이지 충전, 훈련 표적 소환 후 가상 게임패드 SkillUltimate 입력. 두 영상 모두 1600×900 무음 30fps 225프레임 연속 촬영으로 상하 방향 보정과 H.264 인코딩만 적용했다. 프레임 연속성 및 전체 디코딩 통과. 기록은 촬영 번호, Unity 프레임, 게임 시간, 게이지, 카메라 상대 위치, 지팡이 끝 로컬 위치, 눈 감기 값, 자루 기준 왼손 중지 첫 마디 좌표, 표적과 HP 순이다. 손가락 값은 피부 접촉 거리로 해석하지 않는다.
+
+두 캐릭터 모두 촬영 31프레임에 눈 감기 값 100, 82프레임에 0. 기도 자세에서 들어 올렸을 때 지팡이 끝 높이는 연화 2.12→2.56m, 묘묘 1.82→2.35m다. 124·129·135·141·147·153·159·167프레임에 표적 HP가 감소했다. 연화 약 8.35m에서 780.9948→595.587, 묘묘 9m에서 960.7817→780.9948. 공격 종료 뒤 기본 카메라·Idle 복귀 확인. 전방 판정이며 옆으로 벗어난 비록온 표적을 자동 추적하지 않는다.
+
+연화로 교대할 때 교체 특수 공격의 협주 게이지 소모 실패 1건과 무게 프로필 누락 경고가 있었다. 세션 로그에 Terrain_1_4 나무 ID 불일치와 Play 중 별도 테스트의 씬 생성 오류도 있다. 이 작업에서 해당 시스템은 수정하지 않았다. EditMode와 MotionWarp·MotionImpact 전체 검사는 미수행. 벽 주변 카메라 가림·취소 입력·사운드와 손맛은 사용자 테스트 대기.
+
+## 세라·릴리 대검 교차 참격
+
+### 현재 상태
+
+사용자가 제공한 영상 `_B2kZ3XubbQ`의 7~13.5초 구간에서 검을 몸 앞에 당기는 자세, 대각선 교차 베기, 도약과 지면 강타를 분석했다. 앞선 모캡 편집안은 철회했다. [릴리 모델](../../../Assets/ExternalAssets/Character/lili/Models/lili.fbx)과 [대검](../../../Assets/ExternalAssets/Prop/Weapon/Blink/Art/Weapons/LowPoly%201/FreeRPGWeapons/FreeSwords/Sword4/Sword4_FBX.fbx)만 애니메이션 없이 불러와 0~200프레임의 자세를 새로 만들었다. 7초대 진입 타격은 별도 피해로 넣지 않고 낮은 자세에서 시작한다. 몸이 가려진 베기 사이의 전환은 회전 스텝으로 해석했다.
+
+[연출 영상](../evidence/greatsword-cross/EmberVault-Lili.mp4) · [효과 없는 측면](../evidence/greatsword-cross/EmberVault-Side.mp4). 릴리의 Blender 프리뷰로 각각 1280×720, 960×540이며 30fps 201프레임, 무음, 후반 속도 변경 없음. 검광·파편·무대는 프리뷰용이다. 게임에서는 속성 검광과 캐릭터별 일곱 구간의 전용 프리팹을 사용한다.
+
+- [신규 키 작성](../../../ArtSource/Animation/GreatSwordCross/EmberVault.py) · [작업본](../../../ArtSource/Animation/GreatSwordCross/EmberVault.blend) · [검 궤적](../../../ArtSource/Animation/GreatSwordCross/Blade.csv) · [내보내기 검사](../../../ArtSource/Animation/GreatSwordCross/export_check.py) · [영상 렌더](../../../ArtSource/Animation/GreatSwordCross/preview.py). 궤적 열은 프레임, 손잡이 XYZ, 검 끝 XYZ, 왼손 목표와의 거리(m)다. 오른손은 릴리 프리팹의 장착 오프셋을 적용했다.
+- [실행 FBX](../../../Assets/07.Animations/Player/UltimateRedesign/GreatSword_EmberVault.fbx)와 [18개 카메라 구도](../../../Assets/10.Datas/Camera/SnapShot/GreatSword_CrossFall.asset)를 `GreatSword.Ultimate`의 [릴리](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Lili_Ultimate.asset) · [세라](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Sera_Ultimate.asset) · [공용](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/GreatSword_Signature.asset)에 연결했다. 원거리 낙검을 근접 두 번과 전방 2.3m에 떨어지는 반경 4m 강타로 변경했다.
+- [실행 능력](../../../Assets/10.Datas/Ability/Migrated/PlayerGreatSwordAttackData/GA_PlayerGreatSwordAttackData_Ultimate.asset)과 [공용 페이로드](../../../Assets/10.Datas/Ability/Player/Signature/Payload_GreatSword_Signature.asset)는 합계 피해 141, 경직 34, 브레이크 22, 열 가중치 1을 유지한다. 기존 비용·쿨다운 유지.
+
+| 프레임 | 초 | 검 끝 전방 거리 | 피해 | 동작과 효과음 |
+|---|---|---|---|---|
+| 61 | 2.03 | 2.45m | 28.2 | 대각선 내리베기, 약공격음 |
+| 99 | 3.30 | 2.43m | 28.2 | 회전 후 올려베기, 강공격음 |
+| 165 | 5.50 | 2.32m | 84.6 | 도약 강타, 마무리음·착지 효과·진동 |
+| 185 / 188 | 6.17 / 6.27 | — | — | 두 취소 창 개방 |
+
+### 대검 무게감과 검증
+
+[측면 비교](../evidence/greatsword-cross/EmberVault-Weight.mp4)는 왼쪽이 직전 버전, 오른쪽이 수정 후다. [제이슨 드 헤라스의 근접 전투 분석](https://www.jasondeheras.com/gamedesign/2021/4/23/how-do-3rd-person-melee-combat-games-communicate-game-and-hit-feel)을 참고해 검을 낮게 끌다가 발과 골반으로 먼저 당기고, 첫 베기 뒤 몸이 검을 따라 낮아지도록 했다. 검 끝이 지면에서 약 2.5cm까지 내려오고, 버틴 뒤 회전하며 올려벤다. 둘째 판정·검광·소리를 12프레임 늦췄다. 첫 타와 강타 시점, 취소 창, 전체 길이는 유지했다.
+
+[사쿠라이의 히트스톱 설명](https://www.youtube.com/watch?v=OdVkEOzdCPw)을 참고해 앞 두 참격의 허공 정지를 없앴다. 적중 감속은 70·80·135ms와 속도 배율 0.05로 설정했다. 실전 정책에 따라 제한될 수 있다. Blender 영상에는 적중 감속이 없다.
+
+- FBX 재임포트 검 끝 최대 편차 0.006mm 미만. Unity에서 휴머노이드 6.666667초, 파일 ID 7400000, 세 MotionSet 클립과 둘째 판정 3.30초, 두 능력의 감속 시간을 확인했다.
+- Unity 릴리 프리뷰에서 장착 오프셋과 검 길이로 201프레임을 계산했다. 165→169프레임 골반 높이 0.69→0.43m, 검 끝 높이 0.02→0.01m다. 왼손 본 원점과 보조 그립 표본 간격은 약 7cm로 손가락 접촉은 별도 확인이 필요하다.
+- 세라의 기본 검은 로컬 -Z축으로 뻗는다. 세라 궁극기에서만 WeaponGripOffsetEvent로 위치와 회전을 지정했다. 위치 전용 요청과 회전 요청을 독립적으로 복구한다. WeaponGripOffsetTests 6/6 통과.
+
+### 궁극기 전용 효과
+
+[도약 전후 비교 영상](../evidence/greatsword-cross/EmberVault-VFX-Compare.mp4)은 왼쪽이 제거 전, 오른쪽이 제거 후다. 릴리와 세라의 MotionSet에서 139프레임의 Crown 이벤트를 제거했다. 날개와 월식 프리팹 원본은 보존했다. 도약 파동과 강타 시 화염·흑수정의 순차 분출에는 [입체 효과 셰이더](../../../Assets/06.Shaders/EmberVaultRelief.shader)를 계속 사용한다.
+
+[릴리 화염](../evidence/greatsword-cross/Lili-Firebird-Preview.mp4) · [세라 흑수정](../evidence/greatsword-cross/Sera-Eclipse-Preview.mp4)는 Unity 격리 프리뷰다. 캐릭터별 MotionSet의 실제 클립과 파지·검광·파티클 설정, 카메라 프로필을 30fps로 샘플링했다. 조명 보정과 단색 검수 무대를 사용했다. 각 720p 201프레임 무음, 실전의 피격·히트스톱·물리·HUD는 포함하지 않는다.
+
+- [연출 프리팹](../../../Assets/03.Prefabs/Effects/Signature/EmberVault) 중 12개와 [전용 셰이더](../../../Assets/06.Shaders/EmberVaultApparition.shader)를 새로 만들었다. 기존 단일 착지 이벤트를 교체하고 두 캐릭터의 MotionSet에 BeginParticleEvent를 각각 6개 연결했다. 기존 검광, 3타 판정, 취소 창, 공용 폴백은 유지한다.
+- 2프레임에 발밑 인장이 켜지고 22프레임에 손잡이 부근에서 빛이 모인다. 61프레임의 사선에 99프레임의 반대쪽 절단선이 겹친다. 119프레임에 도약 파동을 준비하고 139~164프레임에는 캐릭터 뒤에 별도 효과를 띄우지 않는다. 165프레임에 전방 2.3m 지면에 화염 기둥 또는 흑수정과 충격파가 솟는다.
+- 재질·셰이더 참조와 프리팹 연결, 프레임·영상 디코딩을 확인했다. 프리뷰 초기에 재생 중 시드를 변경해 Unity 콘솔에 오류가 남았다. 촬영 도구가 정지 후 초기화하도록 수정하고 재촬영했다. 기존 플레이 세션을 보존해 이번 전용 효과는 실전 미확인이다. 프리팹과 MotionSet은 현재 저장소의 Git 제외 경로에 있다.
+- 사용자 테스트 대기. RiverBasin4km에서 각 캐릭터로 근접 표적에 궁극기를 발동하고 방향을 바꿔 재발동한다. 정점의 얼굴·검 가림, 경사면 착지 위치, 교대·취소 뒤 잔류, 밝은 배경 가독성과 GPU 성능을 확인한다.
+
+### 전용 효과 추가 전 속성 검광 실전 기록
+
+[릴리 불](../evidence/greatsword-cross/Lili-Element.mp4) · [릴리 기록](../evidence/greatsword-cross/Lili-Element.txt) · [세라 어둠](../evidence/greatsword-cross/Sera-Element.mp4) · [세라 기록](../evidence/greatsword-cross/Sera-Element.txt) · [전후 비교](../evidence/greatsword-cross/BladeSweep-Compare.mp4)
+
+- 세 MotionSet에서 정면 고정 SlashVFXEvent 세 개를 제거하고 [칼날 궤적 이벤트](../../../Assets/02.Scripts/GameActor/Animation/MotionEvents/MotionEvent_BladeSweep.cs) 한 개에 세 구간을 지정했다. 일반 공격 트레일을 멈추고 [장비의 실제 날 양끝](../../../Assets/02.Scripts/GameActor/Component/Player/PlayerEquipment.BladeSweep.cs)을 제약 평가 후 읽는다. 월드 궤적은 날 회전을 보간하고 다음 베기와 연결하지 않는다. 충돌·캔슬·게이지·착지 프리팹은 그대로다.
+- [전용 URP 셰이더](../../../Assets/06.Shaders/BladeSweep.shader)와 [재질](../../../Assets/11.Material/BladeSweep.mat)은 현재 속성을 사용한다. 릴리는 붉은 화염과 금색 이중선, 세라는 먹빛 중심과 보라색 균열을 적용했다. 파편은 검 끝에서 발광 정점에 방출하며 피해 판정과 독립적이다.
+- RiverBasin4km 격리 세션에서 전방 1.95m 훈련 표적에 가상 패드로 각각 두 차례 발동했다. 최종 영상은 각각 30fps 225프레임, 무음 720p이며 비교 영상은 좌측 이전, 우측 교체 후 타격 구간만 1/3속도로 편집했다. 기록 마지막 두 열은 활성 속성과 궤적 렌더러 활성 여부다.
+- 두 캐릭터 모두 촬영 57~72, 96~112, 161~180프레임에만 렌더러가 활성화됐고 62·101·168프레임에 표적 체력이 감소했다. 릴리 768.19→618.44, 세라 799.59→647.37. 대기 복귀 후 활성 궤적 0개를 확인했다. 비교 촬영은 위치와 파티 구성이 서로 다르다.
+- 촬영 중 그래픽 링 버퍼 부족, 캐릭터 무게 프로필 기본 배율 사용 경고가 있었다. 원인과 GPU 성능은 미확인이다. 다른 장비·전투 중 속성 전환·중단과 미술 품질은 사용자 테스트 대기. 훈련 표적 옆에서 방향을 바꿔 헛스윙하고 취소 후 일반 공격으로 이어갈 때, 이전 위치와 새 검이 연결되거나 파란 고정 참격이 중복되면 실패다.
+
+### 검광 교체 전 게임 적용 확인
+
+RiverBasin4km 격리 세션에서 해금·교대 후 게이지를 채우고 전방 1.95m에 훈련 표적을 소환했다. 가상 게임패드 SkillUltimate로 발동했다. 녹화는 게임 화면 1280×720, 30fps, 무음이며 크기 변경과 인코딩만 했다.
+
+- [릴리 실전](../evidence/greatsword-cross/Lili-EmberVault.mp4) · [기록](../evidence/greatsword-cross/Lili-EmberVault.txt) 226프레임. 훈련 표적 HP 960.7817 → 936.8588 → 907.0714 → 818.5898.
+- [세라 실전](../evidence/greatsword-cross/Sera-EmberVault.mp4) · [기록](../evidence/greatsword-cross/Sera-EmberVault.txt) 225프레임. 훈련 표적 HP 917.1097 → 891.4199 → 866.9742 → 794.2662.
+- 두 영상 모두 촬영 62·101·168프레임에 체력이 줄고 시간 배율은 각각 0.05·0.05·0.02였다. 각 감속은 촬영에서 한 프레임씩 관측되어 실시간 지속 시간과 체감은 별도 확인이 필요하다. 강타 직후 검 끝은 캐릭터 기준면 아래 약 8cm까지 내려갔다. 두 캐릭터 모두 대기와 시야각 55도로 복귀하고 세라의 기본 회전과 위치도 복구됐다.
+- 기록 열은 촬영 번호, Unity 프레임, 게임 시간, 게이지, 표적 체력, 시간 배율, 상태, 시야각, 캐릭터 기준 검 끝, 표적 뷰포트 좌표다. 세라에는 회전과 위치 오프셋이 추가된다. 연속 프레임과 전체 영상 디코딩을 확인했다.
+- 로딩 중 Terrain_1_4 나무 원본 ID 불일치 오류가 있었다. 다른 장비, 헛스윙, 실전 취소, 벽 가림, 소리와 조작감은 사용자 테스트 대기. 작업본·FBX와 일부 MotionSet은 기존 Git 제외 경로에 있다.
+
 ## 원인 진단과 방식 전환
 
 12명 실행 클립(`Assets/07.Animations/Player/UltimateRedesign/*_GripRevision.anim`)은 모두 각자의 `UltimateRedesign/*_Ultimate.asset`에 연결돼 있다(GUID 대조). 이 클립들은 다음 방식으로 만들어졌다(`ArtSource/Animation/UltimateRedesign/author_ultimate.py`, `author_remaining.py`).
@@ -22,9 +109,71 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 | 순서 | 캐릭터 | 상태 |
 |---|---|---|
 | 1 | 라온(구 Bokusei) | A+전진·실루엣 잔상 **실행 연결 완료**. 자동 검사·MotionWarp·MotionImpact 검증 통과, **사용자 실전 확인 대기**(R01~R06) |
-| 2 | 레이네(Spear) | 도약 조준 투척 `Reine_LeapThrow` **실행 연결 완료**. 자동 검사·MotionWarp·MotionImpact 검증 통과, **사용자 실전 확인 대기**(N01~N06) |
-| 3 | 설아(Bow) | 회전 도약·만작 뒤 화살 한 발을 내려꽂는 단일 착탄. [실전](../evidence/seola-airshot/SeolA-Dive-Gameplay.mp4) · [측면](../evidence/seola-airshot/SeolA-Dive-Side.mp4) 확인, 사용자 테스트 대기 |
-| 4~ | 나머지 9명 | 미착수 |
+| 2 | 레이네(Spear) | 창 돌진과 공중 청룡 휘두르기, 강하 후 물 폭발. [실전](../evidence/reine-breaker/Reine-Azure-Gameplay.mp4) · [청룡 1/3 속도](../evidence/reine-breaker/Reine-Azure-Slow.mp4)에서 5회 적중·카메라와 무기 길이 복원 확인. 사용자 테스트 대기 |
+| 3 | 설아(Bow) | 회전 도약과 만작 연장 후 한 발을 꽂아 자연 속성 폭발. [실전](../evidence/seola-airshot/SeolA-Nature-Gameplay.mp4) · [측면](../evidence/seola-airshot/SeolA-Nature-Side.mp4) 확인, 사용자 테스트 대기 |
+| 4 | 묘령(검방패) | [탑승 자세 수정 실전](../evidence/myoryeong-penance/Penance-Stance-Gameplay.mp4) · [전후 비교](../evidence/myoryeong-penance/Penance-Stance-InGame.mp4). 골반·검·접지 조정 후 탑승판 전환, 회수와 정면 마무리 확인. 사용자 테스트 대기 |
+| 5 | 유라(쌍검) | [어둠 속성 검기 실전](../evidence/yura-eclipse/Yura-Tempest-Dark.mp4) · [색상 변경 전후 ¼배속](../evidence/yura-eclipse/Yura-Tempest-Dark-Compare.mp4). 사용자 테스트 대기 |
+| 6~ | 나머지 7명 | 미착수 |
+
+### 유라 쌍검 현재 상태
+
+[지정 영상 분석](../evidence/yura-eclipse/Yura-Reference-Study.mp4)과 [동선](../evidence/yura-eclipse/Yura-Reference-Path.jpg)에서 2분 17.583초부터 17.700초까지 약 7프레임(60fps) 안에 지면을 가로질러 화면을 벗어나는 구간을 확인했다. 19.43초 무렵 전경 착지 후 교차 베기와 지연 충격이 이어진다.
+
+[Blender 원본](../../../ArtSource/Animation/UltimateRedesign/Yura/Yura_Tempest.blend)은 Hichi를 애니메이션 없이 불러와 전신과 손가락을 새로 키잉했다. DualBlade.Ultimate의 [매핑](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yura_WeaponMotions.asset)과 기존 양손 그립 보정은 유지했다. [MotionSet](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Yura_Ultimate.asset)의 기존 7구간을 [새 FBX](../../../Assets/07.Animations/Player/UltimateRedesign/Yura_Tempest.fbx) 하나로 교체했다. 두 경로는 Git 추적 제외 대상이다.
+
+30fps 기준 21프레임 회전 베기, 33~61 눈 컷인, 63 도약, 72~160 사이 8프레임마다 12회 횡단, 169 전경 착지, 181 교차 참격, 194 충격, 202부터 순차 취소 허용으로 구성했다. [골반과 검 끝 좌표](../evidence/yura-eclipse/Tempest-path.csv)에서 골반 좌우 폭 8.59m, 깊이 4.37m, 최고 높이 4.05m다. 골반 이동을 포즈에 구웠고 컨트롤러는 제자리에 두도록 설정했다. [카메라](../../../Assets/10.Datas/Combat/WeaponPresentation/CameraSnapshots/CameraSnapshot_YuraEclipse.asset)는 머리 추적을 끄고 전방 1.45m를 중심으로 구도를 잡는다. [연타 영역](../../../Assets/10.Datas/Projectile/Signature/Projectile_YuraEclipse.asset)은 대상당 최대 12회다.
+
+클립 GUID와 ID, 카메라·투사체·참격 참조, 전역 이벤트 29개 및 패턴 1개와 시간 범위를 정적으로 검사했다. [Blender 재임포트](../evidence/yura-eclipse/Tempest-roundtrip.json)에서 217프레임의 검 끝 위치 최대 오차는 0.004mm 미만이다. 세 영상 모두 1280×720 30fps로 전체 디코딩했다. 연출 영상은 별도 렌더러에서 컷인·잔상·검광·효과음을 합성했다. 고정 시점 두 편은 효과와 소리를 뺐다.
+
+Unity에서 7.2초 Humanoid 클립과 유효한 Avatar, MotionSet 참조를 확인했다. 첫 녹화에서 카메라가 지면으로 당겨져 유라 궁극기 프로필의 충돌 보정을 끄고, 깨진 참격과 원형 효과는 구매 원본을 유지한 채 유라 전용 재질 7개와 대응 URP 셰이더로 교체했다. 첫 셰이더 로딩 시 일시적으로 청록 사각형이 보였고 재촬영 때 사라졌다.
+
+마지막 원형 검기가 수평으로 겹치며 큰 검은 입자와 굴절이 몸을 가리는 문제를 수정했다. [카메라](../../../Assets/10.Datas/Combat/WeaponPresentation/CameraSnapshots/CameraSnapshot_YuraEclipse.asset) 193·197·206프레임에서 검기 중심을 내려다보는 각도는 각각 16.28°·17.52°·16.02°다. [원형 검기](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Yura_TempestCircle.prefab)의 본체는 유지하고 왜곡을 끈 뒤 보조 입자 6개의 화면 크기 상한을 0.022로 설정했다. 연타 영역과 마무리가 같은 프리팹을 쓴다. 정적 검사에서 샷 합계 206프레임, 검기 본체 활성과 왜곡 비활성, 입자 상한, 타이밍·참조를 확인했다.
+
+[파티 데이터](../../../Assets/10.Datas/Party/PartyMemberData.asset)의 유라(type 8)는 어둠(combatElement 5)이다. [속성 표시색](../../../Assets/02.Scripts/UI/Common/UICombatElementDisplay.cs)의 #B076FF를 기준으로 유라 전용 참격과 원형 검기 재질, 파편의 붉은색을 남보라와 연보라로 바꿨다. 표적의 공통 피격 표시, 피해와 카메라는 유지했다.
+
+RiverBasin4km 격리 Play 20261218_195614_400에서 유라 교대와 게이지 충전, 훈련용 표적 소환 후 SkillUltimate 입력으로 촬영했다. [프레임 기록](../evidence/yura-eclipse/Yura-Tempest-Dark.txt)과 영상에서 첫 타·연타·교차·마지막 검기의 보라색과 Idle 복귀를 확인했다. 촬영 중 logMark 14 이후 오류·경고 0건. 무음 1600×900 30fps 276프레임과 마지막 타격 비교본 전체 디코딩 통과. 비교본은 왼쪽이 이전 빨간색, 오른쪽이 수정한 보라색이며 표적 수와 방향은 다르다.
+
+색상 변경 전 RiverBasin4km 격리 Play 20261218_193546_175에서 유라 교대, 게이지 충전과 전방 1.1m 훈련용 표적 소환 뒤 록온과 SkillUltimate 입력으로 재촬영했다. [프레임 기록](../evidence/yura-eclipse/Yura-Tempest-Circle.txt)과 1600×900 무음 30fps 276프레임에서 검기 전체가 타원으로 보이고 큰 검은 입자와 굴절은 재현되지 않았다. 작은 검은 파편은 남는다. 기본 카메라와 Idle 복귀 확인. 비교 영상은 왼쪽이 수정 전, 오른쪽이 수정 후이며 촬영 방향과 주변 액터는 다르다. 두 영상 전체 디코딩 통과. 로딩 중 테스트 실행·씬 생성 오류와 Terrain_1_4 나무 ID 불일치가 기록됐고 촬영 중 logMark 14 이후 새 오류와 경고는 없었다.
+
+수정 전 RiverBasin4km 격리 Play 20261218_182110_732에서 해금·교대, 게이지 충전, 훈련용 표적 소환 후 록온과 SkillUltimate 입력을 사용했다. [근접 기록](../evidence/yura-eclipse/Yura-Tempest-Near.txt)과 [거리 비교 기록](../evidence/yura-eclipse/Yura-Tempest-Gameplay.txt)은 촬영 번호, Unity 프레임, 게임 시간, 게이지, 플레이어 위치, 골반 상대 위치, 골반 뷰포트 좌표, 카메라 상대 위치 순이다. 발동 후 63~168프레임 중 골반이 화면 밖에 있는 프레임은 각각 48개와 51개였다. 근접에서 첫 타와 연타, 마무리 피격을 확인했고 두 촬영 모두 기본 카메라와 Idle 상태로 복귀했다. 1600×900 무음 30fps 각 276프레임 연속 녹화 및 전체 디코딩 통과. 촬영 중 logMark 20 이후 오류·경고 0건. 로딩 시 Terrain_1_4 나무 ID 불일치는 별도 문제다. 벽 주변 카메라 가림, 취소 입력, 실제 사운드와 손맛은 사용자 테스트 대기. SignatureAbilityDataTests 미수행.
+
+## 묘령 검방패
+
+[탑승 자세 비교](../evidence/myoryeong-penance/Penance-Stance-Compare.jpg)는 위가 기존, 아래가 수정본이며 각각 56·60·66프레임이다. [오프라인 영상](../evidence/myoryeong-penance/Penance-Stance-Preview.mp4)은 예정 카메라 경로로 렌더한 무음 30fps 검수본이다. 50~77프레임에 양발을 고정하고 골반을 최대 약 12.5cm 낮춰 착지 충격을 받는다. 오른팔은 팔꿈치를 굽혀 검을 어깨 뒤에 두고 강타 직전 다시 들어 올린다. 방패와 함께 커지던 손잡이 5개 부품은 32~96프레임 전용 `MyoRyeong_PenanceDeck`에서 제외했다. 장착·투척·회수 방패 원본은 유지한다.
+
+로컬 작업본은 `ArtSource/Animation/UltimateRedesign/MyoRyeong/Penance/Stance/PenanceStance.blend`다. Blender 재임포트에서 35~104프레임 장화와 방패판 교차 0건, 54~72프레임 양쪽 밑창과 판의 최소 간격은 각 1.5~2.1mm였다. Unity의 139프레임 골반 최대 오차는 0.003mm 이내였다. 총 19개 이벤트 중 강타 판정은 기존 2.6초 1회 유지. 투척·백덤블링과 카메라 설정은 그대로다.
+
+[인게임 전체 영상](../evidence/myoryeong-penance/Penance-Stance-Gameplay.mp4)과 [기록](../evidence/myoryeong-penance/Penance-Stance-Gameplay.txt)은 RiverBasin4km에서 해금·게이지 충전 후 표적 없이 촬영했다. 1280×720, 30fps 무음 148프레임 원속도다. [사진](../evidence/myoryeong-penance/Penance-Stance-InGame.jpg)과 [1/3속도 비교](../evidence/myoryeong-penance/Penance-Stance-InGame.mp4)는 발동 시점을 맞춘 확대본으로 왼쪽이 기존, 오른쪽이 수정본이다. 1294프레임에 같은 위치의 방패 오브젝트 2개가 한 프레임 기록됐다. 1295부터 탑승판 1개, 1360에 원래 방패 1개, 1377에 왼손 장착 복원, 1400에 대기 진입 확인. 이번 수정 후 적중은 재검증하지 않았다. 첫 세션은 테스트 오류가 함께 발생하며 맵 로딩 실패, 재시도에서 촬영 성공. 지형 나무 데이터 오류는 기존과 동일하다. 자세와 조작감은 사용자 테스트 대기.
+
+**자세 조정 전 기록**
+
+[선행 투척·도약·백덤블링 측면 영상](../evidence/myoryeong-penance/Penance-Leap-Side.mp4)과 [정면 마무리 구도 시안](../evidence/myoryeong-penance/Penance-Leap-Front.mp4)은 1280×720, 30fps, 139프레임의 무음 오프라인 검수본이다. 기존 동작의 36프레임 상체 투척과 34프레임 하체 지지를 새 25프레임에 합치고 31프레임에 무릎을 한 번 더 굽힌 뒤 35프레임부터 도약한다. 54~87프레임 탑승과 강타 시각은 유지했다. 88~104프레임은 골반을 축으로 뒤로 한 바퀴 돌며 무릎을 접었다 펴고 114프레임에 방패를 받는다. 로컬 원본은 `ArtSource/Animation/UltimateRedesign/MyoRyeong/Penance/Leap/PenanceLeap.blend`이다. 두 FBX 재임포트에서 골반 오차 0.002mm 이내, 35~104프레임 장화와 방패의 메시 교차 0건, 투척·회수 시 손잡이와 장착점 일치. 76~104프레임 손잡이에서 18cm 이상 떨어진 검 부분과 몸·방패의 교차 0건.
+
+Unity의 기존 클립 GUID를 유지해 교체했다. `MyoRyeong_Ultimate`의 투척음은 0.8초, 충전 종료와 방패 교대는 25/30초, 강타는 2.6초, 회수는 3.8초다. 139프레임의 골반 최대 차이는 0.003mm 이내다. 35프레임에 방패가 전방 2.78m, 높이 4.12m에서 2.48배로 펼쳐진 뒤 그 위치에서 기다리고 54프레임에 묘령이 올라탄다. 96프레임에 머리 높이 2.28m, 골반 2.51m로 반전된다. 정면 전신 시점은 4.17초에 도달한다. `keepFinalViewDirection`을 켜 정면을 유지하고, 잠시 뒤 게임 시야각과 거리로 부드럽게 전환한다.
+
+[정면 마무리 실전 영상](../evidence/myoryeong-penance/Penance-Leap-Gameplay.mp4)과 [프레임 기록](../evidence/myoryeong-penance/Penance-Leap-Gameplay.txt)은 표적 없이 발동해 3551프레임 대기 진입까지 담았다. 종료 후 1초까지 추가 관찰해 수평각 129.82° 유지를 확인했다. 두 실전 영상은 1280×720, 30fps 무음이며 앞뒤만 잘라 각각 148·155프레임 연속으로 인코딩했다. 건물 인접 시 가림과 조작감은 사용자 테스트 대기다.
+
+[적중 촬영](../evidence/myoryeong-penance/Penance-Leap-Hit.mp4)과 [측정값](../evidence/myoryeong-penance/Penance-Leap-Hit.txt)은 RiverBasin4km 격리 저장에서 캐릭터 해금·게이지 충전·적 생성 후 게임 입력으로 촬영했다. 2764프레임에 발동해 2842에 방패가 6.6배로 닿으며 궁수 HP가 47.67에서 0으로 떨어졌다. 동료의 선행 타격이 있었고 회수 때 동료가 화면 일부를 가렸다. 2902에 대기로 복귀했고 2932까지 카메라 수평각 69.26°를 유지했다.
+
+**이전 시안과 검증 기록**
+
+참회.mp4의 상승광과 지면 폭발을 묘령의 방패 투척, 공중 탑승, 낙하 강타와 반동 회수로 연결했다. Suiha와 P09 Sword_005·Shield_005에 Platform_Animation Sword&Shield의 Skill7_Around 역재생, Skill8_Air, Attack3을 편집한 1차 작업본을 리타임했다. 두 발을 방패 표면에 맞추고 뒤로 도약해 왼손으로 받는 동작을 추가했다. 세 영상 모두 오프라인 1280×720, 30fps, 139프레임이다. 연출본은 카메라 이동과 빛·충격파·파편·합성 음향을 포함하며 정면과 측면은 무음이다.
+
+| 프레임 | 동작 | 확인 결과 |
+|---|---|---|
+| 36~53 | 왼손 투척 후 방패가 회전하며 수평으로 펼쳐짐 | 43프레임 높이 5.12m |
+| 54~77 | 손잡이 쪽 뒷면을 딛고 검을 든 채 함께 하강 | 탑승 시 2.7배, 충돌 직전 6.58배 |
+| 78~87 | 방패로 지면을 찍으며 몸을 낮춤 | 최대 6.6배, 문양이 있는 앞면이 지면에 닿음 |
+| 88~113 | 뒤로 뛰어내리고 방패는 작아지며 튀어 오름 | 92프레임부터 상승, 98프레임 원래 크기 |
+| 114~138 | 왼손으로 받아 팔을 접고 전투 자세 복귀 | 114프레임 방패 중심과 왼손 장착 기준점 일치 |
+
+[방패 중심 XYZ(m)와 배율](../evidence/myoryeong-penance/FaceDown-shield.csv)은 첫 행이 0프레임이다. 로컬 작업본은 `ArtSource/Animation/UltimateRedesign/MyoRyeong/Penance/FaceDown/`의 `PenanceRide.blend`, `MyoRyeong_Ride.fbx`, `Ride_Shield.fbx`와 제작·검증 스크립트다. 기존 Git 제외 경로다. 두 FBX를 Blender에 재임포트해 139프레임의 골반·방패 중심과 크기를 대조했다. 골반 위치 최대 차이 0.002mm 이내. 48~100프레임 장화와 방패 삼각형 교차 0건. 78~92프레임 앞면이 아래를 향하고 최저점은 바닥에서 0.1mm 이내다. 114프레임 왼손 장착 기준점과 손잡이 중심 일치.
+
+Unity에서 `SwordShield.Ultimate` → `MyoRyeong_WeaponMotions` → `MyoRyeong_Ultimate`에 4.6초 `MyoRyeong_PenanceRide`를 연결했다. 모델의 `PenanceShieldSocket`에 비행 방패를 붙이고 투척부터 회수까지 장착 방패를 숨긴다. 보조 소켓 없는 내장 무기도 주 무기를 제외하고 숨김 목록에 등록한다. 이동은 클립에 포함하고 착지 뒤 원래 위치로 뛰어내린다. 139프레임 Unity 샘플에서 골반 최대 오차 0.003mm 이내, 탑승·강타 때 방패 앞면 방향 (0, −1, 0). 전용 카메라의 지면 충돌 보정은 껐다. 지형과 구조물에 따른 가림은 사용자 테스트 대기.
+
+기존 유도 투사체 발사를 제거하고 2.6초에 전방 2.78m, 반경 4.5m 구체로 0번 피해 단계를 한 번 실행한다. 비용·기본 피해·쿨다운 유지. 취소 창은 4.14초부터 열린다. MotionSet 검사 이상 없음. 전체 MotionWarp 검사 통과(미매핑 경고 12건), MotionImpact 검사는 `Player.Katana.Light.00` 재베이크 필요로 실패했다. Ability 전체 검사 오류 8건은 다른 데이터에서 발생했고 검방패 궁극기는 아이콘 경고와 현지화 안내가 남았다.
+
+[RiverBasin4km 실전 영상](../evidence/myoryeong-penance/Penance-Gameplay.mp4)과 [프레임 기록](../evidence/myoryeong-penance/Penance-Gameplay.txt)은 1280×720, 30fps, 연속 163프레임, 무음이다. 격리 저장에서 묘령 해금·게이지 충전·궁수 배치 후 게임 입력으로 발동했다. Unity 6290프레임에 발동하고 6326에 장착 방패를 숨겨 비행 방패로 전환했다. 6368에 6.6배로 지면을 찍으며 표적 HP가 한 번에 129.36에서 0으로 감소했다. 6406에 장착 방패가 다시 보이고 6429에 대기 상태로 돌아왔다. 개활지 촬영이며 건물 근처에서는 연출 카메라가 벽 안으로 들어가는 경우를 확인했다. 취소 입력·경사면·손맛은 미검증이다. 세션 시작 시 별도 지형 오류(`Terrain_1_4` 나무 원본과 ID 표 불일치)가 기록됐다.
 
 ## 라온
 
@@ -127,6 +276,57 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 
 ## 레이네 (Spear)
 
+### 현재 적용본 Reine_Breaker
+
+[실전](../evidence/reine-breaker/Reine-Azure-Gameplay.mp4) · [청룡 1/3 속도](../evidence/reine-breaker/Reine-Azure-Slow.mp4) · [프레임별 실전 수치](../evidence/reine-breaker/Reine-Azure-Gameplay.txt)
+
+청룡 추가 전 별도 렌더 — [전후 비교](../evidence/reine-breaker/Reine-Breaker-Compare.mp4) · [연출 영상](../evidence/reine-breaker/Reine-Breaker-Preview.mp4) · [효과 없는 측면](../evidence/reine-breaker/Reine-Breaker-Side.mp4) · [프레임별 위치](../evidence/reine-breaker/trajectory.csv) · [로컬 작업본](../../../ArtSource/Animation/ReineBreaker/)
+
+사용자 제공 영상 `_B2kZ3XubbQ` 시작부를 60fps로 분석했다. 두 차례의 세로 창 회전, 낮은 직선 찌르기, 얼굴 강조, 급상승, 사선 강하와 연속 폭발을 읽었다. 섬광 너머의 자세와 실제 타격 수는 화면에서 확정하기 어려워 레이네가 창을 쥐고 직접 내려찍은 후 수압으로 파동을 일으키도록 정했다.
+
+`reien_fbx`와 `Spear1h`는 애니메이션 없이 가져왔다. Blender의 57개 제어 키에서 179프레임을 베이크했다. FBX 0은 레스트, 1~179가 실행 구간이다. 기존 투척 클립과 구매 동작은 사용하지 않았다. `AbilitySet_PlayerSpear` → `GA_PlayerSpear_Ultimate` → `Payload_Spear_Signature` → `Spear.Ultimate` → `Reine_WeaponMotions` → `Reine_Ultimate` → `Reine_Breaker.fbx`. 수평 이동은 클립, 상승·하강은 KCC가 맡는다. 무기 숨김과 투사체는 제거했다.
+
+| 원본 60fps | 새 동작 30fps | 시간 | 동작·카메라·효과 | 판정 |
+|---|---|---|---|---|
+| 8~44 | 0~23 | 0~0.77초 | 낮춰 잡고 세로 회전, 물고리, 돌진음 | 없음 |
+| 48~91 | 24~47 | 0.8~1.57초 | 창끝을 앞으로 뻗고 돌진, 잔상 | 26~38 이동 경로에서 23 |
+| 99~171 | 48~86 | 1.6~2.87초 | 정면 두 번째 회전, 얼굴 클로즈업과 압축 | 없음 |
+| 182~255 | 87~128 | 2.9~4.27초 | 창을 따라 청룡이 솟고 휘돌며 급강하. 실측 상승 5.29m | 없음 |
+| 261~320 | 129~154 | 4.3~5.13초 | 창끝 고정, 물 폭발, 첫 충돌음과 마지막 파열음 | 129·136·143·154에서 26·12·12·68 |
+| 336~361 | 155~178 | 5.17~5.93초 | 159까지 창끝 고정 후 뽑고 반동 흡수, 160·166 캔슬 시작, 168 카메라 복귀 | 없음 |
+
+전부 명중할 때 피해·강인도 피해·파괴 피해 합계 141·34·22 유지. 비용과 쿨다운 유지. 5회 분배는 이번 연출을 위한 선택이며 상태 이상과 타격당 부가 효과는 실전 확인 대상이다.
+
+[우슈 창술의 직선 찌르기](https://wushuontario.ca/?page_id=2462), [가속과 감속의 프레임 간격](https://www.animationmentor.com/blog/Slow-in-and-slow-out-the-12-basic-principles-of-animation/), [사쿠라이의 히트스톱 설명](https://www.youtube.com/watch?v=OdVkEOzdCPw)을 참고했다. 길이와 시간은 레이네에 맞춰 정했다.
+
+- 23프레임에 무릎을 접고 뒷손을 당긴 뒤 앞손을 따라 창대를 밀어낸다. 양손 기준점 간격은 23→27프레임에서 57→7cm다. 26~34프레임 창끝 높이의 최대 편차는 9.9→2.4cm로 줄었다. 129~159프레임에는 창끝을 지면 위 1.2cm에 고정하고 몸을 뒤늦게 일으킨다. 수치는 Blender 좌표 기준이다.
+- 파지 이벤트의 무기 로컬 Y축 배율을 처음 10프레임 동안 1→1.54로 조절해 창 길이를 1.37→2.11m로 늘리고 166~178프레임에 복구한다. 착지 판정과 효과 중심을 전방 1.25→1.61m로 이동했다. 반경은 유지했다. 첫 찌르기·착지·마지막 파열 적중 시 각각 60·85·105ms 동안 8% 속도를 적용한다.
+- 이전 프리뷰 세 편은 레이네 모델로 별도 렌더했다. 연출 영상의 배경과 물 효과는 시각화했고 효과음은 게임 음원을 합성했다. 적중 감속은 2·2·3프레임 정지로 근사했다. 무음 측면은 원속도이며 비교 영상은 원속도 뒤 찌르기와 착지를 1/3 속도로 반복한다. 위치표는 미터 단위이며 Z가 높이다.
+- 세 영상 전체 디코드, FBX 재임포트 골반 오차 0.003mm 미만, 이벤트 30개 참조·시간, 판정 5회와 합계를 확인했다. Unity 휴머노이드 30fps·5.933334초 확인. Unity에서 레이네 정의부터 창 궁극기 페이로드까지 세 참조와 `Spear.Ultimate` 실행 키, 플레이어 모델부터 전용 모션·카메라·물 효과까지의 직접 참조를 각각 조회했다. 모션 이벤트 30개가 로드되고 길이 곡선 중간값은 1.54다. 임포트된 RootT.z는 시작 0.033, 1.5초에 3.031, 4.3초에 5.540을 기록했다. 실제 지형 이동과 워프는 별도 확인 대상이다. Combat 테스트 프로젝트 컴파일 오류 0, 경고 26건. Unity EditMode WeaponGripOffsetTests 5/5 통과. 이전 SignatureAbilityDataTests 11/14 통과, 대검·채찍 빈 시퀀스와 유라·라온 기대값 불일치 3건은 재검사하지 않았다.
+- 2.90~4.367초에 공중 물고리를 청룡으로 교체했다. Hovl Studio의 프로젝트 보유 DragonHead.fbx를 사용했다. 물줄기와 뿔·수염을 더하고 26개 본으로 휘어지는 궤적을 만들었다. 액터에 부착한 전용 애니메이션으로 창의 회전 시점에 맞춘다. 적중 판정은 추가하지 않았다. 창끝과 용 머리는 각각 움직인다.
+- 첫 실전에서 지면과 카메라 충돌로 시점이 발밑으로 밀려 창 스냅샷에서만 충돌을 껐다. 물 효과에서 GrabTexture 오류가 발생해 Stylized VFX Shuriken의 원본 재질을 보존하고 전용 복제본 12개에 대응 URP 셰이더를 연결했다. 회전과 얼굴 구도, 급강하 카메라를 조정했다. 청룡 셰이더 오류 0. 에셋 이름 경고 3건은 이름 일치 후 재촬영했다.
+- RiverBasin4km 격리 Play에서 해금·편성·시간·위치·게이지를 조정하고 3.65m 앞에 훈련 표적을 소환했다. 가상 게임패드 SkillUltimate 입력으로 발동했다. 활성 플레이어에서 Spear.Ultimate → Reine_Ultimate → Reine_Breaker.fbx 경로 확인. 마지막 촬영에서 게이지 100→0, 표적 HP 873.44→744.71로 다섯 번 감소, 창 1→1.54→1배, 시야각 55도 복귀와 대기 상태, 활성 청룡 0개, 새 오류·경고 0건을 확인했다. 원속도 228프레임과 느린 재생 180프레임을 전체 디코드했다. 둘 다 720p 30fps 무음 게임 카메라 캡처로 HUD를 제외했다.
+- 사용자 테스트 대기. 창 궁극기를 좁은 벽 옆과 경사면에서 발동해 지형·동료가 인물과 청룡을 가리는지, 착지 창끝과 양손 정렬, 타격감·사운드·취소 후 잔류를 확인한다. 장시간 성능은 미측정이다. FBX·MotionSet·청룡과 전용 재질은 Git 제외 경로라 로컬 ArtSource에도 메타와 함께 보존했다.
+
+### 이전 시안 Reine_Tide
+
+제공 영상 `_B2kZ3XubbQ`의 0~6.2초에서 창 회전, 얼굴 강조, 수직 상승과 사선 강하를 참고했다. 레이네는 기존 물 속성 단발 투척을 유지한다. 선행 돌진과 연타 피해는 추가하지 않았다. `Player.Spear.Ultimate` → `Payload_Spear_Signature` → `Spear.Ultimate` → `Reine_WeaponMotions` → `Reine_Ultimate` → `Reine_Tide`. 원본·피해·비용·쿨다운 및 0.4~0.85초 회전 워프 유지. [로컬 백업과 원본 프레임 대응표](../../../ArtSource/Animation/ReineLeapThrowRebuild/Tide/)는 Git 제외 대상이다.
+
+| 30fps 기준 | 시각 | 동작과 이벤트 |
+|---|---|---|
+| 0~25 | 0~0.85초 | 창 준비, 얼굴 패널을 줄이고 0.72초부터 전용 카메라 |
+| 26~44 | 0.85~1.47초 | 위로 11.2m/s, 회전 360도, 물고리. 중력 45 기준 1.55초에 3.92m 예상 |
+| 41~51 | 1.37~1.70초 | 얼굴과 창을 당기는 자세 강조 후 목표 방향으로 전환 |
+| 55 | 1.833초 | 원본 43프레임. 창 숨김과 투사체 1개 생성 동시 |
+| 64 | 2.133초 | 0.3초 비행 후 반경 3.5m 단발 폭발 예상. 기존 착탄 키에 물 효과 연결, 사운드 변경 없음 |
+| 66~100 | 2.2~3.35초 | 예상 착지, 2.85초 창 복원·카메라 종료·첫 캔슬, 3.05초 두 번째 캔슬 |
+
+[연출 프리뷰](../evidence/reine-tide/Reine-Tide-Preview.mp4) · [측면 프리뷰](../evidence/reine-tide/Reine-Tide-Side.mp4)는 720p 30fps 101프레임 무음이다. Blender에서 레이네와 창 FBX에 Skill02와 Item_Throw_1을 다시 맞추고 같은 리타임과 계산 높이를 적용했다. 배경·카메라·물 효과·6m 표적 궤적은 별도 렌더이며 실제 Unity 화면과 차이가 있다. 측면은 효과 제외. 후시녹음과 재생 속도 편집 없음.
+
+Unity에서 초기 클립·프리팹 임포트, MotionSet 직접 참조, 카메라 8개 샷 및 모델 손·머리 위치 샘플 확인. 기존 라온 일시정지 세션 유지 중 격리 렌더에서 PreviewRenderUtility 오류 후 Camera.Render 호출 중 MCP 연결 단절. Editor 강제 종료·재시작 없음. 이후 33→34프레임 회전 부호 보정, 연속 쿼터니언 내적 최솟값 0.956, 관리 참조 15쌍과 발사 1회, 영상 전체 디코드 통과. 최종 재임포트, EditMode·워프·임팩트 검사, 실제 창끝·착지·카메라 복귀·효과음·대상별 HP 및 인게임 촬영 미검증. 사용자 테스트 대기.
+
+### 이전 적용본 Reine_LeapThrow 기록
+
 설계 요구: 창끝·목표 정렬 → 반대 손을 떼고 창을 머리 뒤로 싣기 → 도약하며 골반·가슴 역회전(활 모양) → 골반→가슴→팔꿈치→손 순서 투척 → 놓은 뒤에도 팔·몸통이 목표 쪽으로 따라감 → 착지로 회수. 손 위치·발사 프레임 이동만으로 완료 금지.
 
 ### 원본 조사 (2026-11-26, Blender MCP)
@@ -171,7 +371,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 - 1차 연결본의 결함 두 가지를 고쳤다. 하나는 런지 최저가 공중 1.62초(이론 높이 약 1.15m)에 오던 문제이고, 다른 하나는 선형 보정으로 접지 발이 0.28~0.38m, 끝 블렌드에서 약 1m 미끄러지던 문제다. 착지 직전 다리 전환은 0.24초로 늘려 발끝 속도를 13.5 → 8.1m/s로 낮췄다(공중 구간).
 - 손목: 0.80~1.44초 창끝(+Y, 히트박스 중심 +0.28·위쪽 끝이 더 넓음으로 판정)이 싣기 때 앞·위(0,0.25,1), 해제 때 앞·아래(0,-0.35,1)를 향하도록 오른 전완 비틀기·손목 두 축을 탐색했다. 최대 오차 131.4° → 5.7°. 탐색 뒤 3탭 평활했다.
 - 클립: `Assets/07.Animations/Player/UltimateRedesign/Reine_LeapThrow.anim` GUID `9a8ea1f0d73983946846a5333850182f`, 2.95초, 30fps, 근육 95 + RootT/RootQ. 저장 클립 재샘플과 합성 포즈의 골반 위치 차이 0. IK 목표 커브는 넣지 않았다(공격 중 발 IK 비활성). 기존 `Reine_GripRevision.anim`은 보존했다.
-- 영상: 도약 투척 · 시트 · [렌더 입력값](../../../output/ultimate-redesign/reine-candidates/L_LeapThrow_render.txt). 실제 모델·창. 에셋의 AddForce·중력 이벤트 값으로 계산한 KCC 이론 궤적(정점 1.35초 1.8m, 착지 1.80초)을 모델 위치에 적용했고, 에셋의 창 숨김 1.433~2.45초를 반영했다. 빨간 원은 6m 앞 목표 표시다. KCC·투사체·FX를 실제로 실행한 것은 아니며, 리드는 주요 프레임만 확인했다(영상 전체 재생 검수 아님).
+- 영상: 도약 투척 · 시트 · 렌더 입력값. 실제 모델·창. 에셋의 AddForce·중력 이벤트 값으로 계산한 KCC 이론 궤적(정점 1.35초 1.8m, 착지 1.80초)을 모델 위치에 적용했고, 에셋의 창 숨김 1.433~2.45초를 반영했다. 빨간 원은 6m 앞 목표 표시다. KCC·투사체·FX를 실제로 실행한 것은 아니며, 리드는 주요 프레임만 확인했다(영상 전체 재생 검수 아님).
 
 **실행 연결.** `Reine_Ultimate.asset`의 클립을 교체하고 이벤트 12개를 새 동작에 맞췄다. 이벤트 수·종류, 투사체 정의·피해·targetMode, Ability/Payload/MotionKey, 비용·쿨다운은 바꾸지 않았다. 백업: [변경 전](../../../ArtSource/Animation/ReineLeapThrowRebuild/Before/) sha256 `79c00268…`, [변경 후](../../../ArtSource/Animation/ReineLeapThrowRebuild/After/) 에셋 `251a71d7…`·클립 `94b080cc…`.
 
@@ -221,7 +421,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 | 6m | 26.6° → 0.0° | 43° → 21° |
 | 3.5m | 30.8° → 0.0° | 57° → 42°(팔 보정 한계 30°에 걸림) |
 
-영상: 보정 전·6m·3.5m 나란히 · 6m · 3.5m · [측정 원문](../../../output/ultimate-redesign/reine-candidates/L2_Aim_render.txt). 정면 3/4 카메라라 위아래 각도 차이가 화면에서 크게 보이지 않는다. 회전 워프는 미리보기에 반영되지 않았다.
+영상: 보정 전·6m·3.5m 나란히 · 6m · 3.5m · 측정 원문. 정면 3/4 카메라라 위아래 각도 차이가 화면에서 크게 보이지 않는다. 회전 워프는 미리보기에 반영되지 않았다.
 
 **검증.** 컴파일 오류 0(새 직렬화 필드라 일반 컴파일). EditMode `WeaponAimTests`(옵트인·억제 우선·폴백 조준점 신규 검사 포함) + `SignatureAbilityDataTests` + `KatanaMotionWarpTests` 63/63 통과. MotionWarp 누락 프로필 준비 후 `TryValidateMappedProfiles` 통과(미매핑 경고 12건은 기존 모션), MotionImpact 전체 검증 통과 [원문](reine-rebuild/aim-warp-validate.txt). 미수행: PlayMode 실전(실제 IK·워프·보조 대상 선택), Player 빌드.
 
@@ -248,6 +448,14 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 ## 설아 (Bow)
 
 ### 현재 상태
+
+[설계](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#설아-단발-착탄)와 [파티 데이터](../../../Assets/10.Datas/Party/PartyMemberData.asset)의 자연 속성에 맞춰 설아 전용 효과 세 개를 수정했다. [만작](../evidence/seola-airshot/SeolA-Nature-Draw.jpg)에서 잎이 금빛 화살촉으로 모이고 한 발이 연두색 궤적을 남긴다. 땅에 박힌 화살에서 [폭발](../evidence/seola-airshot/SeolA-Nature-Burst.jpg)이 일어나며 바닥에 잎맥이 펼쳐지고 작은 잎이 위와 바깥으로 흩어진다. 구매 원본과 속성 판정은 유지했다.
+
+- [Blender 편집본](../../../ArtSource/Animation/SeolARebuild/DrawHold/SeolA_DrawHold.blend)과 [전달값](../../../ArtSource/Animation/SeolARebuild/DrawHold/transfer.txt) 기준 30fps 0~111프레임. 당기는 구간을 10프레임 늘리고 [근접 카메라](../../../Assets/10.Datas/Camera/SnapShot/SeolA_SpinDraw.asset)를 0.53초에서 0.87초로 연장했다. 71프레임 발사, 80프레임 지면 도달, 84프레임 폭발과 반경 4m 단발 피해, 카메라 진동을 맞췄다. [궁극기 모션 제작](../../../.claude/skills/uplayground-ultimate-animation/SKILL.md)에 이 작업의 프레임 대조 예시를 수록했다. Blender 원본과 GripRevision 효과 프리팹은 저장소 제외 경로에 있다.
+- RiverBasin4km 격리 Play 20261218_131650_460에서 설아 교대와 게이지 충전, 해골 궁수 한 명 소환 후 LockOn과 SkillUltimate 입력. [기록](../evidence/seola-airshot/SeolA-Nature-frames.txt)의 첫 열은 원본 프레임, 이어서 발사체 ID와 상대 위치(m), 주변 적 ID와 HP다. 129~141에 발사체 하나, 138~141에 동일 위치, 142에 HP 104.5 → 0과 화면 피해 120을 확인했다. 로딩 시 Terrain_1_4 나무 ID 불일치 오류 1건, 촬영 중 logMark 26 유지.
+- [실전](../evidence/seola-airshot/SeolA-Nature-Gameplay.mp4)과 [동시 촬영한 측면 모션](../evidence/seola-airshot/SeolA-Nature-Side.mp4)은 원본 44~223프레임, 720p 30fps 6초. 측면은 캐릭터 중심이라 착탄점이 화면 밖이다. 무음 Editor에서 촬영해 프리팹의 폭발음만 142프레임에 별도로 맞췄다. 두 영상 전체 디코딩 통과. 효과 교체 전 궁극기 데이터 EditMode 14/14 통과. 다중 표적과 벽 주변 시야, 실제 사운드 믹스와 연출 체감은 사용자 테스트 대기. Player 빌드 미수행.
+
+### 이전 단발 착탄 기록
 
 [설아 단발 착탄 설계](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#설아-단발-착탄)에 맞춰 화살비를 실행 경로에서 제외했다. 회전 도약과 만작 클로즈업을 유지하고 [클립](../../../Assets/07.Animations/Player/UltimateRedesign/SeolA_SpinShot.anim)의 장전용 화살을 해제 시점에 숨긴다. [MotionSet](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/SeolA_Ultimate.asset)과 [활 궁극기](../../../Assets/10.Datas/Ability/Migrated/PlayerBowAttackData/GA_PlayerBowAttackData_Ultimate.asset)가 같은 [발사체](../../../Assets/10.Datas/Projectile/Signature/Projectile_SeolA_Dive.asset)를 가리킨다.
 
@@ -302,7 +510,7 @@ RPG Animations Pack 활 클립 약 20개를 실제 설아 모델에 30Hz로 샘�
 
 ### 1차 후보 영상
 
-`output/ultimate-redesign/seola-candidates/`: A Skill_8 · B Skill_6 · C Skill_2 · D Attack_A_1_All 원본 · **F = D + 측굴 상향** · **G = A_3 Start→만작 0.3초→End + 측굴** · 현재 GripRevision · 동시 비교 2×3(위 A·B·C, 아래 D·F·현재. 짧은 클립은 끝 프레임 유지. A~C는 이동 범위를 담느라 캐릭터가 작게 보이는 참고용, G는 이 비교에 없음) · 시트 `*_sheet.png` · [렌더 기록](../../../output/ultimate-redesign/seola-candidates/render_log.txt).
+`output/ultimate-redesign/seola-candidates/`: A Skill_8 · B Skill_6 · C Skill_2 · D Attack_A_1_All 원본 · **F = D + 측굴 상향** · **G = A_3 Start→만작 0.3초→End + 측굴** · 현재 GripRevision · 동시 비교 2×3(위 A·B·C, 아래 D·F·현재. 짧은 클립은 끝 프레임 유지. A~C는 이동 범위를 담느라 캐릭터가 작게 보이는 참고용, G는 이 비교에 없음) · 시트 `*_sheet.png` · 렌더 기록.
 
 조건: 720px·30fps, 실제 `PlayerModel_SeolA` + Bow(ParentConstraint 오프셋 매 프레임 수동 적용, `WeaponGripOffsetEvent` 미적용), 정면 우측 3/4 고정 카메라, 1m 바닥선, 전방 6m 빨간 원(목표 예시), 노란 선 = 시위 결합 중 오른손→왼손 조준 방향. 시위는 현재본만 클립 커브이고, 구매 원본은 메모리 안 근사(손가락 접촉 → 추종 → 해제 후 감쇠)이며 클립에 저장하지 않았다. A~C 연사 구간의 시위 해제 시점은 근사라 1~2프레임 어긋날 수 있다. FX·KCC·MotionWarp·컷인 미실행. Play가 꺼진 Editor에서 PreviewRenderUtility 격리 장면으로 렌더했다. 재현 본문: [`Tools/UltimateRedesign/RenderSeolACandidates.cs.txt`](../../../Tools/UltimateRedesign/RenderSeolACandidates.cs.txt). 프레임 PNG 폴더 정리는 셸 삭제 권한이 거부되어 남아 있다(영상과 무관한 중간 산출물).
 

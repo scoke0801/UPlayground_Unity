@@ -64,7 +64,7 @@ Astra가 AbilitySet → 궁극기 Payload.MotionKey → 실제 플레이어 모�
 - [P3 최초 검사](evidence/p3-initial-editmode.json)는2통과/2실패. DB/얼굴 저장과 Undo 그룹 문제를 복구한 뒤 실제 디스크 연결·검사 후 메모리 유지까지 확인했다.
 - [Play 초기화 차단](evidence/p1-playmode-initialization-block.json)은 외부 ProjectileAttackDataTests 구문 오류로0건 실행이었다. 원 작성자가 복구했으며 리드는 그 파일을 변경하지 않았다. 기존 StaffMagicProjectilePlayModeTests 상대 namespace 오류는 Astra 검증 후 global:: 한정자 한 줄만 추가해 컴파일을 복구했다.
 - 최초18건 후에는 얼굴/프로필/카메라 연결·저장 상태를 확인했다. 이후 사용자 화면에서 구도 실패가 확인돼 자동 카메라 연결은 해제했다. 이번 회귀 검사6건 후 얼굴/프로필/기존 이벤트 유지, cameraProfile=null, dirty=false, managed reference 누락0, 컴파일 실패 없음 확인. 요청 시작 시 CombatTestMap 씬·sceneDirty=false·Play 종료 상태로 복원했다.
-- [Play 테스트 씬 합성 캡처](../../../output/weapon-ultimate-presentation/face-strip-playmode.png)는 리드와 독립 QA가 열어 실제 렌더를 확인했다. 실제 전투/T2 화면 품질의 인수 근거로 승격하지 않았다.
+- Play 테스트 씬 합성 캡처는 리드와 독립 QA가 열어 실제 렌더를 확인했다. 실제 전투/T2 화면 품질의 인수 근거로 승격하지 않았다.
 - 독립 QA가 계약·diff·디스크 GUID·검사 원본을 검토했다. 이전 연결 누락/카메라 입력 검증 누락은 해소됐고 최종 실제 모션 차이도 보정했다.
 
 ## 사용자 테스트와 남은 범위
@@ -79,4 +79,4 @@ Astra가 AbilitySet → 궁극기 Payload.MotionKey → 실제 플레이어 모�
 
 신규 임시 프로젝트/빌드/캐시 설치는 없고 삭제할 제작 부산물도 없다. Test Runner가 만든 이번 임시 씬은 종료 시 정리됐으며, 기존 날짜의 다른 InitTestScene은 보존했다. PNG2종·meta·SO·프리팹·제작 원본·검사 JSON·합성 캡처·미커밋 원본 비교 자료를 보존한다. ImageGen 제작 원본은 IMAGE_PROMPTS.md에 기록한 generated_images 위치에 있다. 최초 준비표는 output/harness/20261114-150355-6a29c523이며 최종 준비표/링크 검사는 파일 인수 목록과 최종 검증 기록을 따른다.
 
-[최종 소스 준비표/단계 인수](../../../output/harness/20261114-160148-b7ea5252/review.md)의 지정 입력 해시 동일 확인과 git diff --check를 통과했다. 해시 동일은 실행 검증을 대신하지 않으며 실행 근거는 위 검사 JSON이다. 변경 문서의 로컬 링크도 파일 존재와 대조한다. PNG2종 합계3,631,492B, 합성 캡처250,925B를 보존했다.
+최종 소스 준비표/단계 인수의 지정 입력 해시 동일 확인과 git diff --check를 통과했다. 해시 동일은 실행 검증을 대신하지 않으며 실행 근거는 위 검사 JSON이다. 변경 문서의 로컬 링크도 파일 존재와 대조한다. PNG2종 합계3,631,492B, 합성 캡처250,925B를 보존했다.

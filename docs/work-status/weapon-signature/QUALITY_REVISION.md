@@ -42,9 +42,9 @@ Unity MCP 일시 timeout은 재요청으로 복구됐다. 현재 연결 차단 �
 ## 후속 검증과 남은 인수
 
 - Unity 컴파일 실패 false. 최종 EditMode **17/17** 통과: SignatureAbilityDataTests와 SignatureMotionEventTests, job `9a8c85216c324958ab35b39f0a99f6d3`.
-- 화린 회전부 120Hz 301샘플: yaw 정지·역행0, 각속도289.21~710.21도/초, 누적1538.24도. [측정](../../../output/ultimate-quality/validation.txt). 이는 무피격 클립 샘플이며 실전 검증은 아니다. 5회 타격과 실제 회전수는 서로 다른 수치다.
-- Ability 전수 검사 오류7, Signature 경로 오류0. [오류 원문](../../../output/ultimate-quality/ability-errors.txt). 기존 공유 Default 및 패시브 오류로 전체 통과를 주장하지 않는다.
-- [카메라 변경 전](../../../output/ultimate-quality/camera-before.txt), [화린 모션 변경 전](../../../output/ultimate-quality/doubleaxe-before.json), [창 변경 전](../../../output/ultimate-quality/spear-before.json)을 보존한다. payload 변경 전 백업 요청은 통신 실패로 생성되지 않았으며 수정은 hitstop0.01→0 한 필드다.
+- 화린 회전부 120Hz 301샘플: yaw 정지·역행0, 각속도289.21~710.21도/초, 누적1538.24도. 측정. 이는 무피격 클립 샘플이며 실전 검증은 아니다. 5회 타격과 실제 회전수는 서로 다른 수치다.
+- Ability 전수 검사 오류7, Signature 경로 오류0. 오류 원문. 기존 공유 Default 및 패시브 오류로 전체 통과를 주장하지 않는다.
+- 카메라 변경 전, 화린 모션 변경 전, 창 변경 전을 보존한다. payload 변경 전 백업 요청은 통신 실패로 생성되지 않았으며 수정은 hitstop0.01→0 한 필드다.
 - PlayMode 실전 발동·카메라 프레이밍·FX 합성·Spear 도약/투척 동작 자연스러움은 미수행/사용자 테스트 대기. 창의 발사점 교정만으로 투척 연기 전체가 해결됐다고 보고하지 않는다. 신규 클립·FX 제작은 하지 않았다.
 - 기존 사용자 변경·씬·프리팹은 보존했다. Player/Addressables 빌드·커밋 없음. 포즈 캡처는 제한이 명시된 조사 근거로 보존한다.
 

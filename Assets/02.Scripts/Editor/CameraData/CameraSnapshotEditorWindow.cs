@@ -149,6 +149,14 @@ namespace UPlayGround.Data.Editor
             _profile.useCollision = EditorGUILayout.Toggle("충돌 보정 사용", _profile.useCollision);
             _profile.entryBlendDuration = Mathf.Max(0f, EditorGUILayout.FloatField("진입 블렌드 시간", _profile.entryBlendDuration));
             _profile.entryBlendCurve = EditorGUILayout.CurveField("진입 블렌드 커브", _profile.entryBlendCurve);
+            _profile.returnHoldDuration = Mathf.Max(0f, EditorGUILayout.FloatField("복귀 전 구도 유지 시간", _profile.returnHoldDuration));
+            _profile.returnBlendDuration = Mathf.Max(0f, EditorGUILayout.FloatField("플레이 시점 복귀 시간", _profile.returnBlendDuration));
+            _profile.keepFinalViewDirection = EditorGUILayout.Toggle("마지막 시선 유지", _profile.keepFinalViewDirection);
+            _profile.suppressPlayerActions = EditorGUILayout.Toggle("연출 중 캐릭터 조작 차단", _profile.suppressPlayerActions);
+            _profile.splitStart = Mathf.Max(0f, EditorGUILayout.FloatField("화면 절단 시작(초)", _profile.splitStart));
+            _profile.splitDuration = Mathf.Max(0f, EditorGUILayout.FloatField("화면 절단 길이(초)", _profile.splitDuration));
+            _profile.splitGap = EditorGUILayout.Slider("화면 높이 대비 간격", _profile.splitGap, 0f, 0.15f);
+            _profile.splitAngle = EditorGUILayout.FloatField("절단선 각도(도)", _profile.splitAngle);
             _profile.playbackSpeed = Mathf.Max(0.01f, EditorGUILayout.FloatField("재생 속도", _profile.playbackSpeed));
             _profile.priority = EditorGUILayout.IntField("우선순위", _profile.priority);
             _profile.interruptPolicy = (CameraSnapshotInterruptPolicy)EditorGUILayout.EnumPopup("인터럽트 정책", _profile.interruptPolicy);

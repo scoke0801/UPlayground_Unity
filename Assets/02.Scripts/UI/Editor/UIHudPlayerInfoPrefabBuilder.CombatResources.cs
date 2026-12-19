@@ -49,7 +49,7 @@ namespace UPlayGround.UI.HUD.EditorTools
             panel.gameObject.SetActive(false);
         }
 
-        /// <summary>체력과 피해 잔상을 은색 외곽선의 절삭형 바에 표시하고 숫자를 내부에 배치한다.</summary>
+        /// <summary>먹선 위에 비취색 체력과 피해 잔상, 수치를 표시한다.</summary>
         private static void ApplyHealthFrame(GameObject root)
         {
             var panel = root.transform.Find("HpPanel");
@@ -62,19 +62,21 @@ namespace UPlayGround.UI.HUD.EditorTools
             var background = panel.Find("BG")?.GetComponent<Image>();
             if (fill == null || trail == null || background == null) return;
 
-            const string shape = LayerLabSkin + "Slider/Slider_Border_Tapered_03_";
-            background.sprite = LoadSprite(shape + "FillArea.png");
+            const string ink = "Assets/04.Images/UI/HudItemInk.png";
+            background.sprite = LoadSprite(ink);
             background.type = Image.Type.Sliced;
             background.material = null;
-            background.color = new Color(.10f, .12f, .10f, .72f);
-            background.pixelsPerUnitMultiplier = 1f;
-            Place(background.rectTransform, new Vector2(480f, 22f), Vector2.zero);
+            background.color = Color.white;
+            background.pixelsPerUnitMultiplier = 7f;
+            EnsureComponent<UIHealthInkEdge>(background.gameObject);
+            Place(background.rectTransform, new Vector2(520f, 36f), Vector2.zero);
             background.transform.SetAsFirstSibling();
 
-            var area = MakeImage("HpFillArea", panel, shape + "FillArea.png",
+            var area = MakeImage("HpFillArea", panel, ink,
                 new Vector2(480f, 22f), Vector2.zero);
             area.type = Image.Type.Sliced;
-            area.pixelsPerUnitMultiplier = 1f;
+            area.pixelsPerUnitMultiplier = 10f;
+            EnsureComponent<UIHealthInkEdge>(area.gameObject);
             area.preserveAspect = false;
             area.color = Color.white;
             area.transform.SetSiblingIndex(1);
@@ -88,35 +90,26 @@ namespace UPlayGround.UI.HUD.EditorTools
             Place(trail.rectTransform, new Vector2(480f, 22f), Vector2.zero);
             Place(fill.rectTransform, new Vector2(480f, 22f), Vector2.zero);
             fill.sprite = trail.sprite = LoadSprite(LayerLabSkin + "Slider/Slider_Level_Slider_Fill_Bg.png");
-            fill.material = trail.material = null;
+            trail.material = null;
+            fill.material = AssetDatabase.LoadAssetAtPath<Material>("Assets/10.Datas/UI/HealthWater.mat")
+                ?? throw new System.InvalidOperationException("체력 물결 재질이 없습니다.");
             fill.type = trail.type = Image.Type.Filled;
             fill.fillMethod = trail.fillMethod = Image.FillMethod.Horizontal;
             fill.fillOrigin = trail.fillOrigin = 0;
-            fill.color = new Color(.52f, .77f, .28f, 1f);
-            trail.color = new Color(1f, .78f, .53f, 1f);
-            // 원본의 22px 채움·28px 안쪽선·32px 바깥선 간격을 유지해야 절삭 모서리가 맞는다.
-            var inner = MakeImage("HpInnerBorder", panel, shape + "BorderInner.png",
-                new Vector2(486f, 28f), Vector2.zero);
-            inner.type = Image.Type.Sliced;
-            inner.pixelsPerUnitMultiplier = 1f;
-            inner.preserveAspect = false;
-            inner.material = null;
-            inner.color = new Color(.08f, .11f, .13f, 1f);
-            inner.enabled = true;
-            inner.transform.SetAsLastSibling();
-            var border = MakeImage("HpBorder", panel, shape + "Border.png",
-                new Vector2(490f, 32f), Vector2.zero);
-            border.type = Image.Type.Sliced;
-            border.pixelsPerUnitMultiplier = 1f;
-            border.preserveAspect = false;
-            border.material = null;
-            border.color = new Color(.78f, .84f, .87f, 1f);
-            border.enabled = true;
-            border.transform.SetAsLastSibling();
+            fill.color = Color.white;
+            trail.color = new Color(.94f, .51f, .42f, .82f);
+            // 기존 프리팹을 다시 저작할 때 금속 테두리가 먹선을 덮지 않게 한다.
+            foreach (var child in new[] { "HpInnerBorder", "HpBorder" })
+            {
+                var edge = panel.Find(child)?.GetComponent<Image>();
+                if (edge != null) edge.enabled = false;
+            }
+            ApplyUltimateInk(root.transform.Find("EnergyRail"), ink);
             if (text != null)
             {
                 Place(text.rectTransform, new Vector2(480f, 24f), Vector2.zero);
-                text.fontSize = 16f;
+                text.enableAutoSizing = false;
+                text.fontSize = 19f;
                 text.color = new Color(.9f, .95f, .94f, 1f);
                 text.alignment = TextAlignmentOptions.Center;
                 text.transform.SetAsLastSibling();
@@ -124,27 +117,65 @@ namespace UPlayGround.UI.HUD.EditorTools
             ApplyCharacterIdentity(root, data, text);
         }
 
+        private static void ApplyUltimateInk(Transform rail, string ink)
+        {
+            if (rail == null) return;
+            var brush = LoadSprite(ink);
+            // 키 조합의 영역을 확보하고 등장 시 확대돼도 속성 아이콘과 겹치지 않게 한다.
+            SetRailPart("Frame", 0f, -4f, 9f, new Vector2(0f, 0f));
+            SetRailPart("KeyPrompt", 124f, 38f, 16f, new Vector2(320f, 20f));
+            // 두 장치 모두 기본 조합은 두 버튼이다. 구분자 자리만큼 밀린 아이콘 중심을 보정한다.
+            if (rail.Find("KeyPrompt/KeyCap/ComboGlyphs") is RectTransform combo)
+            {
+                combo.localScale = new Vector3(1.16f, 1.16f, 1f);
+                combo.anchoredPosition = new Vector2(-3f * combo.localScale.x, 0f);
+            }
+            SetRailPart("ReadyGlow", -34f, 5f);
+            SetRailPart("FillArea", -30f, 10f);
+            SetRailPart("FillArea/Energy", 0f, 14f);
+            SetRailPart("FillArea/Head", 18f, 12f);
+            SetRailPart("FillArea/Marker_1", 16f, 16f);
+            SetRailPart("FillArea/Marker_2", 16f, 16f);
+            SetRailPart("Glint_L", 20f, 20f);
+            SetRailPart("Glint_R", 20f, 20f);
+            SetRailPart("Sparks", -40f, 32f);
+
+            void SetRailPart(string path, float width, float height, float ppu = 0f, Vector2 position = default)
+            {
+                if (rail.Find(path) is not RectTransform part) return;
+                part.sizeDelta = new Vector2(width, height);
+                if (ppu <= 0f) return;
+                part.anchoredPosition = position;
+                var image = part.GetComponent<Image>();
+                image.sprite = brush;
+                image.type = Image.Type.Sliced;
+                image.preserveAspect = false;
+                image.pixelsPerUnitMultiplier = ppu;
+                EnsureComponent<UIHealthInkEdge>(part.gameObject);
+            }
+        }
+
         /// <summary>체력 바 옆에 레벨과 속성 표시를 만들고 속성별 아이콘 목록을 연결한다.</summary>
         private static void ApplyCharacterIdentity(GameObject root, SerializedObject data, TMP_Text fontSource)
         {
-            var panel = EnsureRect("LevelPanel", root.transform, new Vector2(84f, 64f), new Vector2(294f, 14f));
+            var panel = EnsureRect("LevelPanel", root.transform, new Vector2(84f, 64f), new Vector2(330f, 14f));
             var level = MakeText("LevelText", panel, fontSource, new Vector2(84f, 28f), new Vector2(0f, -14f));
             level.fontSize = 20f;
             level.enableAutoSizing = false;
             level.textWrappingMode = TextWrappingModes.NoWrap;
             level.text = "LV 1";
-            var element = MakeText("ElementText", panel, fontSource, new Vector2(84f, 24f), new Vector2(0f, 22f));
+            var element = MakeText("ElementText", panel, fontSource, new Vector2(84f, 24f), new Vector2(-44f, -14f));
             element.fontSize = 18f;
             element.enableAutoSizing = false;
             element.textWrappingMode = TextWrappingModes.NoWrap;
             element.text = "무속성";
             SetRef(data, "_levelText", level);
             SetRef(data, "_elementText", element);
-            var frame = MakeImage("ElementFrame", panel, LayerLabSkin + "Frame/BorderFrame_Circle.png",
-                new Vector2(36f, 36f), new Vector2(0f, 22f));
+            var frame = MakeImage("ElementFrame", panel, "Assets/04.Images/UI/HudInkCircle.png",
+                new Vector2(42f, 42f), new Vector2(-44f, -14f));
             const string iconFolder = LayerLabSkin + "Icon_PictoIcons/Original/function_icon_";
             var icon = MakeImage("ElementIcon", panel, iconFolder + "diamond.png",
-                new Vector2(22f, 22f), new Vector2(0f, 22f));
+                new Vector2(25f, 25f), new Vector2(-44f, -14f));
             SetRef(data, "_elementFrame", frame);
             SetRef(data, "_elementIcon", icon);
             string[] iconNames = { "diamond", "fire", "water", "leaf", "sun", "moon" };

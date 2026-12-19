@@ -18,8 +18,9 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _swapCooldownText;
         [Tooltip("대상 파티원이 현재 필드에 스폰되어 있을 때 켜는 UI")]
         [SerializeField] private GameObject _spawnedObject;
-        [Tooltip("대상 파티원이 Ultimate를 사용할 수 있을 때 켜는 UI")]
-        [SerializeField] private GameObject _glowObject;
+        [Tooltip("선택 여부와 무관하게 각 파티원의 스킬 게이지가 가득 차면 표시하는 물길")]
+        [SerializeField] private RectTransform _gaugeFlow;
+        private bool _gaugeFull;
 
         [Header("협주 / 교체 특수")]
         [Tooltip("교체 특수 공격 자원의 진행도를 표시하는 Fill 이미지")]
@@ -66,7 +67,7 @@ namespace UPlayGround.UI
 
             if (_hpFill != null) _hpFill.fillAmount = 1f;
             SetSpawned(false);
-            SetUltimateReady(false);
+            SetGaugeFull(false);
             SetConcerto(0f, 1f, false, false);
             SetSwapCooldown(0f, 0f);
             SetDead(false);
@@ -79,7 +80,7 @@ namespace UPlayGround.UI
             _boundType = CharacterActorType.None;
 
             SetSpawned(false);
-            SetUltimateReady(false);
+            SetGaugeFull(false);
             SetConcerto(0f, 1f, false, false);
             SetSwapCooldown(0f, 0f);
             SetDead(false);
@@ -108,16 +109,13 @@ namespace UPlayGround.UI
             _isDead = isDead;
 
             CanvasGroup.alpha = isDead ? _deadDimAlpha : 1f;
-            if (isDead)
-            {
-                SetUltimateReady(false);
-                SetConcertoReady(false);
-            }
+            RefreshGaugeFlow();
+            if (isDead) SetConcertoReady(false);
         }
 
         public void SetSkillGauge(float current, float max)
         {
-            SetUltimateReady(max > 0f && current >= max);
+            SetGaugeFull(max > 0f && current >= max);
         }
 
         public void SetSelected(bool selected)
@@ -131,10 +129,19 @@ namespace UPlayGround.UI
                 _spawnedObject.SetActive(spawned);
         }
 
-        public void SetUltimateReady(bool ready)
+        public void SetGaugeFull(bool full)
         {
-            if (_glowObject != null)
-                _glowObject.SetActive(!_isDead && ready);
+            _gaugeFull = full;
+            RefreshGaugeFlow();
+        }
+
+        private void OnEnable() => RefreshGaugeFlow();
+
+        private void RefreshGaugeFlow()
+        {
+            if (_gaugeFlow == null) return;
+            bool visible = _gaugeFull && !_isDead && isActiveAndEnabled;
+            _gaugeFlow.gameObject.SetActive(visible);
         }
 
         public void SetConcerto(

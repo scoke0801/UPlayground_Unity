@@ -166,7 +166,7 @@ DOTween.To(() => _rect.anchoredPosition, v => _rect.anchoredPosition = v, end, d
 
 ### HUD 이름표와 조작 안내
 
-FPS 표시와 같은 먹선 배경을 HUD의 짧은 이름표와 조작 안내에 사용한다. 기본·청자 테마의 `HudInkHeader`는 `Assets/04.Images/UI/Img_HudInkStrip.png`의 금선이 있는 조각이다. 흰색에 테마의 `HudInkOpacity`를 적용하고 9슬라이스로 양끝 붓결을 보존한다. 글자는 흰색을 기본으로 하고 현재 선택한 조작만 금색으로 강조한다. 아이콘과 짧은 설명은 한 줄로 배치하고 아래로 번지는 먹선을 제외한 안쪽에 글자를 맞춘다. 좁은 전투 이름표는 `UI_HUD_Skill.StyleInkLabel`을 참고한다.
+FPS 표시와 같은 먹선 배경을 HUD의 짧은 이름표와 조작 안내에 사용한다. 기본·청자 테마의 `HudInkHeader`는 `Assets/04.Images/UI/Img_HudInkStrip.png`의 금선이 있는 조각이다. 흰색에 테마의 `HudInkOpacity`를 적용하고 9슬라이스로 양끝 붓결을 보존한다. 글자는 흰색을 기본으로 하고 현재 선택한 조작만 금색으로 강조한다. 아이콘과 짧은 설명은 한 줄로 배치하고 아래로 번지는 먹선을 제외한 안쪽에 글자를 맞춘다. 공격·기술 HUD는 공용 원형 배경(`CombatPanel`) 위에 이름을 직접 표시한다. `UI_HUD_Skill.StyleCombatLabel`로 간격을 맞추고 슬롯의 입력 트윈 대상과 클릭 영역은 유지한다.
 
 **필요한 이미지는 아래 폴더에서 직접 찾아 쓴다.** 새로 그리거나 외부에서 받아오지 않는다.
 

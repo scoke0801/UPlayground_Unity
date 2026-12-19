@@ -150,7 +150,7 @@ namespace UPlayGround.UI.HUD.EditorTools
                 root,
                 "HpPanel",
                 Vector2.zero,
-                new Vector2(600f, 40f));
+                new Vector2(520f, 32f));
             SetResourcePanelLayout(
                 root,
                 "SkillPanel",

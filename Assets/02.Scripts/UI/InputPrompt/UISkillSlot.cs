@@ -89,20 +89,65 @@ namespace UPlayGround.UI.InputPrompt
         internal TextMeshProUGUI Label => _labelText;
         internal string SharedModifier { get; set; }
 
-        // 프레임과 쿨다운은 정중앙에 두고 기본 문양의 투명 여백만 보정한다.
-        public void AlignCombatIcons()
+        public void AlignCombatIcons(UIVisualThemeSO theme)
         {
             if (_keyIcon != null)
-                ((RectTransform)_keyIcon.transform).anchoredPosition = new Vector2(0, 64);
-            if (_iconImage == null) return;
-            _iconImage.rectTransform.anchoredPosition = _token switch
+                ((RectTransform)_keyIcon.transform).anchoredPosition = new Vector2(0, 44);
+            // 입력 펀치의 부모와 클릭 영역은 유지하고 마름모 배경만 투명하게 한다.
+            if (_tweenTarget != null && _tweenTarget.TryGetComponent<Image>(out var frame))
             {
-                ComboInputToken.LightAttack => new Vector2(-2, 3),
-                ComboInputToken.HeavyAttack => new Vector2(-1, 5),
-                ComboInputToken.Dash => new Vector2(-3, 2),
-                ComboInputToken.Jump => new Vector2(-1, 3),
-                _ => Vector2.zero
-            };
+                frame.color = Color.clear;
+            }
+            if (theme != null)
+            {
+                if (_cooldownFill != null)
+                {
+                    _cooldownFill.sprite = theme.CombatPanel;
+                    _cooldownFill.rectTransform.sizeDelta = Vector2.one * 60;
+                }
+                if (_comboGlow != null && _comboGlow.TryGetComponent<Image>(out var glow))
+                {
+                    glow.sprite = theme.RevivalRing;
+                    glow.rectTransform.sizeDelta = Vector2.one * 60;
+                }
+                if (_availableEffect != null)
+                {
+                    _availableEffect.sprite = theme.RevivalRing;
+                    _availableEffect.rectTransform.sizeDelta = Vector2.one * 60;
+                }
+            }
+            if (_iconImage == null) return;
+            _iconImage.rectTransform.sizeDelta = Vector2.one * 48;
+            _iconImage.rectTransform.anchoredPosition = Vector2.zero;
+        }
+
+        // 슬롯이 소유해 연속 입력에도 오브젝트가 쌓이지 않는다. 펀치와 독립된 크기로 퍼진다.
+        internal void PreparePaintBloom(UIVisualThemeSO theme)
+        {
+            if (_paintBloom != null || theme == null || theme.PaintBloom == null) return;
+            _paintBloom = new GameObject("PaintBloom", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            _paintBloom.rectTransform.SetParent(transform, false);
+            _paintBloom.rectTransform.SetAsFirstSibling();
+            _paintBloom.rectTransform.sizeDelta = Vector2.one * theme.BloomSize;
+            _paintBloom.sprite = theme.PaintBloom;
+            _paintBloom.raycastTarget = false;
+            _paintBloom.canvasRenderer.SetAlpha(0f);
+            _bloomDuration = theme.BloomDuration;
+        }
+
+        private void PaintAt(float progress)
+        {
+            // 처음에는 빠르게 스며들고 외곽이 퍼지는 동안 잔색을 걷어낸다.
+            float remaining = 1f - progress;
+            _paintBloom.rectTransform.localScale = Vector3.one * (1f - remaining * remaining * remaining);
+            _paintBloom.canvasRenderer.SetAlpha(remaining * remaining);
+        }
+
+        internal void StopPaintBloom()
+        {
+            _bloomTween?.Kill();
+            _bloomTween = null;
+            if (_paintBloom != null) _paintBloom.canvasRenderer.SetAlpha(0f);
         }
 
         /// <summary>이 슬롯이 게이지를 요구하는지(스킬 슬롯).</summary>
@@ -573,6 +618,9 @@ namespace UPlayGround.UI.InputPrompt
         private bool _prevReady;
         private Vector3 _baseScale = Vector3.one;
         private Tween _slotTween;
+        private Image _paintBloom;
+        private Tween _bloomTween;
+        private float _bloomDuration;
         private Tween _entryTween;
         private Tween _availableTween;
 
@@ -646,6 +694,14 @@ namespace UPlayGround.UI.InputPrompt
                 return;
 
             Punch(ref _slotTween, ScaleTarget, _usePunch, _useDuration);
+            if (_paintBloom != null)
+            {
+                if (_bloomTween == null)
+                    _bloomTween = DOVirtual.Float(0f, 1f, _bloomDuration, PaintAt)
+                        .SetEase(Ease.Linear).SetUpdate(true).SetAutoKill(false);
+                else
+                    _bloomTween.Restart();
+            }
         }
 
         // 공용 펀치 스케일. 대상이 비활성이면 건너뛰고, 직전 펀치는 원복(complete:true)한 뒤 새로 시작한다.
@@ -676,6 +732,7 @@ namespace UPlayGround.UI.InputPrompt
 
         private void KillTweens()
         {
+            StopPaintBloom();
             _entryTween?.Kill(true);
             _entryTween = null;
             // complete:true로 종료해 펀치를 시작(클린) 스케일로 스냅한다.

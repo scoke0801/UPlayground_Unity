@@ -18,8 +18,10 @@ namespace UPlayGround.UI
     {
         [SerializeField] private List<UIHudPartyEntry> _entries = new();
 
-        private const int UltimateSkillSlot = (int)UPlayGround.Data.Combat.PlayerSkillSlot.Ultimate;
         private PlayerActor _subscribedPlayer;
+        private static readonly int WaterPhaseId = Shader.PropertyToID("_UPlayPartyWaterPhase");
+        private float _waterPhase;
+        private CharacterActorType _displayedActiveType = CharacterActorType.None;
         private bool _isSubscribedToPartyEvents;
         private bool _hasSwapCooldownVisible;
         private RectTransform _recoveryRoot;
@@ -62,9 +64,7 @@ namespace UPlayGround.UI
 
             var fontSource = GetComponentInChildren<TextMeshProUGUI>(true);
             var keySource = GetComponentInChildren<UIInputPromptIcon>(true);
-            _hint = CreateImage(_recoveryRoot, "Hold", new Vector2(354, 74), theme?.HudInkHeader,
-                theme != null && theme.HudInkHeader != null ? new Color(1, 1, 1, theme.HudInkOpacity) : Color.black);
-            _hint.type = Image.Type.Sliced;
+            _hint = CreateImage(_recoveryRoot, "Hold", Vector2.zero, null, Color.black);
             _hint.rectTransform.anchoredPosition = Vector2.down * 106;
             _label = new GameObject("Action", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
             _label.rectTransform.SetParent(_hint.transform, false);
@@ -135,11 +135,17 @@ namespace UPlayGround.UI
             }
 
             _crisis.rectTransform.sizeDelta = new Vector2(202 * player.CrisisRemaining, 6);
-            int mode = player.IsAlive() ? (player.RescueAvailable ? 1 : 0) : player.RecoveryMedicine > 0 ? 3 : 2;
+            int mode = player.IsAlive() ? (player.ContextAction == UPlayGround.Core.Input.ContextActionKind.Revive ? 1 : 0) : player.RecoveryMedicine > 0 ? 3 : 2;
             if (_hintMode != mode)
             {
                 _hintMode = mode;
                 _hint.gameObject.SetActive(mode != 0);
+                // 구조 전용 그림은 투명 여백을 포함한다. 본인 회복 안내는 기존 먹선으로 되돌린다.
+                bool rescue = mode == 1 && theme != null && theme.RescueInk != null;
+                _hint.sprite = rescue ? theme.RescueInk : theme?.HudInkHeader;
+                _hint.type = rescue ? Image.Type.Simple : Image.Type.Sliced;
+                _hint.rectTransform.sizeDelta = rescue ? new Vector2(390, 158) : new Vector2(354, 74);
+                _hint.color = _hint.sprite == null ? Color.black : new Color(1, 1, 1, rescue ? 1f : theme.HudInkOpacity);
                 if (_key != null) _key.SetAction(InputMapNames.PlayerAction, mode == 1 ? PlayerAction.Interact : PlayerAction.Attack);
                 _label.text = mode == 1 ? "길게 눌러 구조" : mode == 3 ? "길게 눌러 일어나기\n강공격으로 소생약 사용" : "길게 눌러 일어나기";
             }
@@ -239,9 +245,26 @@ namespace UPlayGround.UI
         protected override void Update()
         {
             base.Update();
-            if (IsVisible && _recoveryRoot != null) UpdateRecovery();
+            if (!IsVisible) return;
+            // 파티 전체가 같은 물결 시계를 쓴다. 모션 축소 시 현재 물빛을 유지한다.
+            var theme = UIVisualThemeProvider.Current;
+            if (theme != null && UISvc.Settings?.Data?.reduceHudMotion != true)
+                _waterPhase = Mathf.Repeat(_waterPhase + Time.unscaledDeltaTime / theme.PartyFlowPeriod, 1f);
+            Shader.SetGlobalFloat(WaterPhaseId, _waterPhase * (2f * Mathf.PI));
+            var party = UISvc.Party;
+            // 첫 편성 알림보다 늦게 준비되는 액터와 선택 정보를 한 번 더 반영한다.
+            if (party != null && (!_isSubscribedToPartyEvents || party.ActiveCharacter != _subscribedPlayer))
+            {
+                SubscribePartyEvents();
+                Refresh();
+            }
+            else if (party?.ActiveCharacter != null && party.ActiveCharacterType != _displayedActiveType)
+            {
+                RefreshEntryValues();
+            }
+            if (_recoveryRoot != null) UpdateRecovery();
 
-            if (IsVisible && (_hasSwapCooldownVisible || UISvc.Party?.IsSwapOnCooldown == true))
+            if (_hasSwapCooldownVisible || party?.IsSwapOnCooldown == true)
                 RefreshSwapCooldown();
         }
 
@@ -252,8 +275,6 @@ namespace UPlayGround.UI
             _subscribedPlayer                    = player;
             player.OnHpChanged                  += OnActiveHpChanged;
             player.OnSkillGaugeChanged          += OnActiveSkillGaugeChanged;
-            if (player.SkillGauge != null)
-                player.SkillGauge.OnCooldownChanged += OnActiveSkillCooldownChanged;
         }
 
         private void UnsubscribePlayer()
@@ -261,8 +282,6 @@ namespace UPlayGround.UI
             if (_subscribedPlayer == null) return;
             _subscribedPlayer.OnHpChanged         -= OnActiveHpChanged;
             _subscribedPlayer.OnSkillGaugeChanged -= OnActiveSkillGaugeChanged;
-            if (_subscribedPlayer.SkillGauge != null)
-                _subscribedPlayer.SkillGauge.OnCooldownChanged -= OnActiveSkillCooldownChanged;
             _subscribedPlayer = null;
         }
 
@@ -289,40 +308,17 @@ namespace UPlayGround.UI
 
         private void OnActiveSkillGaugeChanged(float current, float max)
         {
-            RefreshUltimateReady(UISvc.Party?.ActiveCharacterType ?? CharacterActorType.None);
-        }
-
-        private void OnActiveSkillCooldownChanged(int skillSlot, float remaining, float duration)
-        {
-            if (skillSlot == UltimateSkillSlot)
-                RefreshUltimateReady(UISvc.Party?.ActiveCharacterType ?? CharacterActorType.None);
-        }
-
-        private void RefreshUltimateReady(CharacterActorType type)
-        {
-            if (type == CharacterActorType.None) return;
-
-            var player = UISvc.Party?.ActiveCharacter;
-            foreach (var entry in _entries)
-            {
-                if (entry != null && entry.BoundType == type)
-                {
-                    entry.SetUltimateReady(player != null && player.IsUltimateReadyForCharacter(type));
-                    break;
-                }
-            }
+            OnPartySkillGaugeChanged(UISvc.Party?.ActiveCharacterType ?? CharacterActorType.None, current, max);
         }
 
         private void OnPartySkillGaugeChanged(CharacterActorType type, float current, float max)
         {
+            if (type == CharacterActorType.None) return;
             foreach (var entry in _entries)
             {
                 if (entry != null && entry.BoundType == type)
                 {
-                    var player = UISvc.Party?.ActiveCharacter;
-                    entry.SetUltimateReady(player != null
-                        ? player.IsUltimateReadyForCharacter(type)
-                        : max > 0f && current >= max);
+                    entry.SetSkillGauge(current, max);
                     break;
                 }
             }
@@ -373,7 +369,7 @@ namespace UPlayGround.UI
                 entry.SetHealth(
                     player.GetHealthForCharacter(type),
                     player.GetMaxHealthForCharacter(type));
-                entry.SetUltimateReady(player.IsUltimateReadyForCharacter(type));
+                entry.SetGaugeFull(player.IsSkillGaugeFullForCharacter(type));
                 entry.SetConcerto(
                     player.GetConcertoForCharacter(type),
                     player.GetMaxConcertoForCharacter(type),
@@ -389,6 +385,11 @@ namespace UPlayGround.UI
         private void RefreshSpawnedState()
         {
             var activeType = UISvc.Party?.ActiveCharacterType ?? CharacterActorType.None;
+            _displayedActiveType = activeType;
+            // 모델 준비 전에도 단독 출전인 경우 선택 대상이 명확하다.
+            var order = UISvc.Party?.BattleOrder;
+            if (activeType == CharacterActorType.None && order?.Count == 1)
+                activeType = order[0];
             for (int i = 0; i < _entries.Count; i++)
             {
                 var entry = _entries[i];

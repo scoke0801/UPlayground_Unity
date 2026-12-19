@@ -13,16 +13,69 @@ namespace UPlayGround.UI.Tests
     {
         [TestCase("UIVisualTheme")]
         [TestCase("UIVisualTheme_Celadon")]
-        public void 전투_이름표는_FPS와_같은_먹선과_투명도를_쓴다(string themeName)
+        public void 전투_패널과_강조_링이_연결되고_FPS_먹선은_유지된다(string themeName)
         {
             var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<UIVisualThemeSO>(
                 $"Assets/10.Datas/UI/{themeName}.asset");
             var fps = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
                 "Assets/03.Prefabs/UI/HUD/UIFrameRateDisplay.prefab").transform.Find("Panel").GetComponent<Image>();
+            Assert.That(theme.CombatPanel, Is.Not.Null);
+            Assert.That(theme.ModifierRing, Is.Not.Null);
+            Assert.That(theme.SkillLandscape, Is.Not.Null);
+            Assert.That(theme.SkillLandscape, Is.Not.SameAs(theme.CombatPanel));
+            Assert.That(theme.PaintBloom, Is.Not.Null);
+            Assert.That(theme.RevivalRing, Is.Not.Null);
+            Assert.That(theme.RescueInk, Is.Not.Null);
+            Assert.That(theme.RescueInk, Is.Not.SameAs(theme.HudInkHeader));
             Assert.That(theme.HudInkHeader, Is.Not.Null);
             Assert.That(theme.HudInkHeader, Is.SameAs(fps.sprite));
             Assert.That(theme.HudInkOpacity, Is.EqualTo(fps.color.a).Within(.001f));
             Assert.That(theme.HudInkHeader.border, Is.Not.EqualTo(Vector4.zero));
+        }
+
+        [Test]
+        public void 파티_선택과_각자_스킬_완충은_독립적으로_표시된다()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/UI/HUD/Party/UIHudPartyEntry.prefab");
+            var root = new GameObject("파티 표시 검사", typeof(RectTransform));
+            try
+            {
+                var main = Object.Instantiate(prefab, root.transform).GetComponent<UIHudPartyEntry>();
+                var ally = Object.Instantiate(prefab, root.transform).GetComponent<UIHudPartyEntry>();
+                var ring = main.transform.Find("SelectionCirlcle/Circle_fx_1").GetComponent<Image>();
+                var flow = main.transform.Find("SkillGaugeFlow").GetComponent<Image>();
+                var other = ally.transform.Find("SkillGaugeFlow").gameObject;
+                Assert.That(ring.sprite.name, Is.EqualTo("HudPartyInkRing"));
+                Assert.That(flow.sprite, Is.SameAs(ring.sprite));
+                Assert.That(flow.material.shader.name, Is.EqualTo("UPlayGround/UI/PartyGaugeWater"));
+                Assert.That(UnityEditor.ShaderUtil.ShaderHasError(flow.material.shader), Is.False);
+                Assert.That(flow.rectTransform.rect.width, Is.EqualTo(flow.rectTransform.rect.height));
+                var frame = (RectTransform)ring.rectTransform.parent;
+                Assert.That(flow.rectTransform.anchoredPosition, Is.EqualTo(frame.anchoredPosition));
+                Assert.That(flow.rectTransform.rect.size, Is.EqualTo(frame.rect.size));
+                Assert.That(flow.raycastTarget, Is.False);
+                main.SetSelected(true);
+                ally.SetSelected(false);
+                main.SetSkillGauge(99, 100);
+                ally.SetSkillGauge(100, 100);
+                Assert.That(ring.gameObject.activeInHierarchy, Is.True);
+                Assert.That(flow.gameObject.activeSelf, Is.False);
+                Assert.That(other.activeInHierarchy, Is.True);
+                main.SetSkillGauge(100, 100);
+                main.SetSelected(false);
+                Assert.That(ring.gameObject.activeInHierarchy, Is.False);
+                Assert.That(flow.gameObject.activeInHierarchy, Is.True);
+                ally.SetDead(true);
+                Assert.That(other.activeSelf, Is.False);
+                ally.SetDead(false);
+                Assert.That(other.activeSelf, Is.True);
+                main.SetSkillGauge(0, 0);
+                Assert.That(flow.gameObject.activeSelf, Is.False);
+                ally.Unbind();
+                Assert.That(other.activeSelf, Is.False);
+            }
+            finally { Object.DestroyImmediate(root); }
         }
 
         [Test]
@@ -41,15 +94,44 @@ namespace UPlayGround.UI.Tests
                 const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
                 typeof(UI_HUD_Skill).GetMethod("EnsureModifierPrompt", flags).Invoke(hud, new object[] { theme });
                 var center = (RectTransform)root.transform.Find("SkillModifier");
+                var ink = root.transform.Find("CombatInk").GetComponent<Image>();
+                Assert.That(ink.sprite, Is.SameAs(theme.CombatPanel));
+                Assert.That(ink.raycastTarget, Is.False);
+                Assert.That(ink.transform.GetSiblingIndex(), Is.Zero);
+                var landscape = root.transform.Find("SkillLandscape").GetComponent<Image>();
+                Assert.That(landscape.sprite, Is.SameAs(theme.SkillLandscape));
+                Assert.That(landscape.raycastTarget, Is.False);
+                Assert.That(landscape.transform.GetSiblingIndex(), Is.EqualTo(1));
+                var blend = typeof(UI_HUD_Skill).GetMethod("SetLandscapeBlend", flags);
+                foreach (float t in new[] { 1f, .5f, 0f })
+                {
+                    blend.Invoke(hud, new object[] { t });
+                    Assert.That(landscape.canvasRenderer.GetAlpha(), Is.EqualTo(t).Within(.001f));
+                    float back = ink.canvasRenderer.GetAlpha() * theme.HudInkOpacity;
+                    Assert.That(t * theme.HudInkOpacity + back * (1f - t * theme.HudInkOpacity),
+                        Is.EqualTo(theme.HudInkOpacity).Within(.001f));
+                }
+                Assert.That(center.GetComponent<Image>().sprite, Is.SameAs(theme.ModifierRing));
                 var bounds = new Rect(center.anchoredPosition - center.sizeDelta * .5f, center.sizeDelta);
                 foreach (var slot in root.GetComponentsInChildren<UISkillSlot>(true))
                 {
                     var position = UI_HUD_Skill.SlotPosition(slot.Token);
+                    var bloom = slot.transform.Find("PaintBloom").GetComponent<Image>();
+                    Assert.That(bloom.sprite, Is.SameAs(theme.PaintBloom));
+                    Assert.That(bloom.raycastTarget, Is.False);
+                    Assert.That(bloom.transform.GetSiblingIndex(), Is.Zero);
                     var key = (RectTransform)slot.transform.Find("KeyCap");
                     var label = (RectTransform)slot.transform.Find("LabelRibbon");
                     var frame = (RectTransform)slot.transform.Find("Diamond");
-                    Assert.That(key.anchoredPosition.y + key.rect.yMin, Is.GreaterThanOrEqualTo(frame.rect.yMax));
-                    foreach (var element in new[] { key, label, frame })
+                    var icon = (RectTransform)frame.Find("Icon");
+                    var data = new UnityEditor.SerializedObject(slot);
+                    Assert.That(data.FindProperty("_enableTween").boolValue, Is.True);
+                    Assert.That(data.FindProperty("_tweenTarget").objectReferenceValue, Is.SameAs(frame));
+                    Assert.That(frame.GetComponent<Image>().color.a, Is.Zero);
+                    Assert.That(label.GetComponent<Image>().enabled, Is.False);
+                    Assert.That(key.anchoredPosition.y + key.rect.yMin, Is.GreaterThanOrEqualTo(icon.rect.yMax));
+                    Assert.That(label.anchoredPosition.y + label.rect.yMax, Is.LessThanOrEqualTo(icon.rect.yMin));
+                    foreach (var element in new[] { key, label, icon })
                     {
                         var rect = new Rect(position + element.anchoredPosition + element.rect.min, element.rect.size);
                         Assert.IsFalse(bounds.Overlaps(rect), $"{slot.name}/{element.name}");

@@ -46,7 +46,27 @@ namespace UPlayGround.UI
 
         [Header("HUD 먹선 이름표")]
         [SerializeField] private Sprite _hudInkHeader;
+        [SerializeField] private Sprite _combatPanel;
+        [SerializeField] private Sprite _modifierRing;
+        public Sprite CombatPanel => _combatPanel;
+        public Sprite ModifierRing => _modifierRing;
+        [Header("전투 HUD 채색과 물감 번짐")]
+        [SerializeField] private Sprite _skillLandscape;
+        [SerializeField] private Sprite _paintBloom;
+        [SerializeField, Min(.01f)] private float _landscapeDuration = .22f;
+        [SerializeField, Min(.01f)] private float _bloomDuration = .42f;
+        [SerializeField, Min(1f)] private float _bloomSize = 110f;
+        public Sprite SkillLandscape => _skillLandscape;
+        public Sprite PaintBloom => _paintBloom;
+        public float LandscapeDuration => _landscapeDuration;
+        public float BloomDuration => _bloomDuration;
+        public float BloomSize => _bloomSize;
         [SerializeField] private Sprite _revivalRing;
+        [SerializeField] private Sprite _rescueInk;
+        public Sprite RescueInk => _rescueInk;
+        [Tooltip("파티 스킬 완충 붓결이 한 바퀴 도는 시간(초)")]
+        [SerializeField, Min(.1f)] private float _partyFlowPeriod = 2.4f;
+        public float PartyFlowPeriod => Mathf.Max(.1f, _partyFlowPeriod);
         [SerializeField, Range(0f, 1f)] private float _hudInkOpacity = .82f;
         public Sprite HudInkHeader => _hudInkHeader;
         public Sprite RevivalRing => _revivalRing;
@@ -56,6 +76,15 @@ namespace UPlayGround.UI
         [SerializeField] private float _enemyWidth = 292f;
         [SerializeField] private float _bossWidth = 664f;
         [SerializeField] private float _bossTop = 32f;
+        [Tooltip("일반 적 이름 먹선의 체력바 대비 폭")]
+        [SerializeField, Range(0f, 1.2f)] private float _enemyNameInkRatio = 1f;
+        [Tooltip("보스 이름 먹선의 체력바 대비 폭")]
+        [SerializeField, Range(0f, 1.2f)] private float _bossNameInkRatio = .85f;
+        [Tooltip("이름 양옆 여백의 합. 먹선 끝의 흐린 장식에 글자가 걸리지 않게 한다")]
+        [SerializeField, Min(0f)] private float _nameInkPadding = 96f;
+        public float EnemyNameInkRatio => _enemyNameInkRatio;
+        public float BossNameInkRatio => _bossNameInkRatio;
+        public float NameInkPadding => _nameInkPadding;
         [Tooltip("무속성, 불, 물, 자연, 빛, 어둠 순서")]
         [SerializeField] private Sprite[] _enemyElements;
         public float EnemyWidth => _enemyWidth;

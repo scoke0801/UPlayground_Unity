@@ -165,13 +165,13 @@ namespace UPlayGround.UI.HUD.EditorTools
             cooldownText.gameObject.SetActive(false);
 
             var theme = AssetDatabase.LoadAssetAtPath<UIVisualThemeSO>(UPlayGround.UI.EditorTools.UIVisualThemeSetupTool.ThemePath);
-            if (theme == null || theme.HudInkHeader == null)
-                throw new FileNotFoundException("HUD 테마의 먹선 이름표 연결을 확인하세요.");
+            if (theme == null || !theme.CombatPanel || !theme.ModifierRing || !theme.RevivalRing)
+                throw new FileNotFoundException("HUD 테마의 원형 패널과 강조 링 연결을 확인하세요.");
             var ribbon = NewUI("LabelRibbon", go.transform);
-            var strip = AddImage(ribbon, Color.white, theme.HudInkHeader, true);
+            var strip = AddImage(ribbon, Color.clear);
             var ribbonText = AddText(NewUI("Label", ribbon.transform), label, 19, Color.white, TextAlignmentOptions.Center);
             Stretch(ribbonText.gameObject);
-            UI_HUD_Skill.StyleInkLabel(strip, ribbonText, theme);
+            UI_HUD_Skill.StyleCombatLabel(strip, ribbonText, theme);
             ribbonText.enableAutoSizing = true;
             ribbonText.fontSizeMin = 13;
             ribbonText.textWrappingMode = TextWrappingModes.NoWrap;
@@ -236,7 +236,7 @@ namespace UPlayGround.UI.HUD.EditorTools
             SetRef(slotSo, "_cooldownText", cooldownText);
             SetRef(slotSo, "_tweenTarget", Rt(diamond));
             slotSo.ApplyModifiedPropertiesWithoutUndo();
-            slot.AlignCombatIcons();
+            slot.AlignCombatIcons(theme);
             return slot;
         }
 

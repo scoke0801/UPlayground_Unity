@@ -47,6 +47,10 @@ namespace UPlayGround.UI.InputPrompt
         private TMPro.TextMeshProUGUI _modifierLabel;
         private RectTransform _modifierKey;
         private Tween _modifierTween;
+        private UnityEngine.UI.Image _inkBackground;
+        private UnityEngine.UI.Image _skillBackground;
+        private Tween _landscapeTween;
+        private float _landscapeBlend;
 
         private void RefreshBladeEnergy()
         {
@@ -177,6 +181,9 @@ namespace UPlayGround.UI.InputPrompt
 
         private void Teardown()
         {
+            _landscapeTween?.Kill();
+            _landscapeTween = null;
+            foreach (var slot in _slots) slot?.StopPaintBloom();
             _modifierTween?.Kill();
             _modifierTween = null;
             if (_layoutInput != null) _layoutInput.OnBindingStructureChanged -= ResolveModifier;
@@ -202,72 +209,101 @@ namespace UPlayGround.UI.InputPrompt
             foreach (var slot in _slots)
             {
                 if (slot == null) continue;
-                slot.AlignCombatIcons();
+                slot.AlignCombatIcons(theme);
+                slot.PreparePaintBloom(theme);
                 bool skill = IsSkillSlot(slot.Token);
                 if (skill) slot.SharedModifier = PlayerAction.SkillModifier;
                 if (slot.Label == null || !slot.Label.transform.parent.TryGetComponent<UnityEngine.UI.Image>(out var ribbon))
                     continue;
-                if (theme != null && theme.HudInkHeader != null)
-                    StyleInkLabel(ribbon, slot.Label, theme);
+                if (theme != null)
+                    StyleCombatLabel(ribbon, slot.Label, theme);
                 slot.Label.color = skill && theme != null ? Color.Lerp(theme.Warning, Color.white, .55f) : Color.white;
             }
 
-            // 중앙은 키와 글자를 한 줄로 배치한다. 먹선의 아래쪽 번짐은 글자 기준선 밖에 둔다.
+            // 배경은 전환 키 바인딩과 무관하게 두 입력 레이어가 공유한다.
+            var background = new GameObject("CombatInk", typeof(RectTransform), typeof(UnityEngine.UI.Image))
+                .GetComponent<UnityEngine.UI.Image>();
+            background.rectTransform.SetParent(source.transform.parent, false);
+            background.rectTransform.SetAsFirstSibling();
+            background.rectTransform.sizeDelta = CombatHudSize;
+            background.raycastTarget = false;
+            background.sprite = theme != null ? theme.CombatPanel : null;
+            background.enabled = background.sprite != null;
+            if (theme != null) background.color = new Color(1, 1, 1, theme.HudInkOpacity);
+            _inkBackground = background;
+            if (theme != null && theme.SkillLandscape != null)
+            {
+                _skillBackground = Instantiate(background, background.transform.parent);
+                _skillBackground.name = "SkillLandscape";
+                _skillBackground.transform.SetSiblingIndex(1);
+                _skillBackground.sprite = theme.SkillLandscape;
+                SetLandscapeBlend(0f);
+            }
+
             var panel = new GameObject("SkillModifier", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(CanvasGroup));
             panel.GetComponent<CanvasGroup>().blocksRaycasts = false;
             _modifierPanel = panel.GetComponent<UnityEngine.UI.Image>();
             _modifierPanel.raycastTarget = false;
-            if (source.Label.transform.parent.TryGetComponent<UnityEngine.UI.Image>(out var backing))
-            {
-                _modifierPanel.sprite = backing.sprite;
-                _modifierPanel.type = backing.type;
-                _modifierPanel.color = backing.color;
-                _modifierPanel.pixelsPerUnitMultiplier = 1.65f;
-            }
+            _modifierPanel.sprite = theme != null ? theme.ModifierRing : null;
+            _modifierPanel.enabled = _modifierPanel.sprite != null;
             var rect = _modifierPanel.rectTransform;
             rect.SetParent(source.transform.parent, false);
-            rect.SetAsFirstSibling();
             rect.anchorMin = rect.anchorMax = Vector2.right;
-            rect.sizeDelta = new Vector2(100, 40);
-            rect.anchoredPosition = (SlotPosition(ComboInputToken.LightAttack) + SlotPosition(ComboInputToken.Dash)) / 2
-                + Vector2.down * 3;
+            rect.sizeDelta = Vector2.one * 88;
+            rect.anchoredPosition = PanelCenter;
             var key = Instantiate(source.KeyIcon, rect);
             _modifierKey = (RectTransform)key.transform;
-            _modifierKey.anchoredPosition = new Vector2(-20, 1);
+            _modifierKey.anchoredPosition = new Vector2(0, 15);
             key.SetAction(InputMapNames.PlayerAction, PlayerAction.SkillModifier);
             _modifierLabel = Instantiate(source.Label, rect);
             var label = _modifierLabel.rectTransform;
             label.anchorMin = label.anchorMax = Vector2.one * .5f;
             label.sizeDelta = new Vector2(44, 28);
-            label.anchoredPosition = new Vector2(16, 1);
+            label.anchoredPosition = new Vector2(0, -15);
             _modifierLabel.text = "기술";
         }
 
-        // 프리팹 생성 시와 기존 프리팹을 처음 표시할 때 같은 여백과 금선 두께를 적용한다.
-        public static void StyleInkLabel(UnityEngine.UI.Image ribbon, TMPro.TextMeshProUGUI label, UIVisualThemeSO theme)
+        // 프리팹 생성 시와 기존 프리팹을 처음 표시할 때 같은 이름표 여백를 적용한다.
+        public static void StyleCombatLabel(UnityEngine.UI.Image ribbon, TMPro.TextMeshProUGUI label, UIVisualThemeSO theme)
         {
-            ribbon.sprite = theme.HudInkHeader;
-            ribbon.type = UnityEngine.UI.Image.Type.Sliced;
-            ribbon.pixelsPerUnitMultiplier = 1.35f;
-            ribbon.color = new Color(1, 1, 1, theme.HudInkOpacity);
-            // 마름모 끝에서 금선까지 여백을 주고 한글의 중심을 먹선 중앙에 맞춘다.
-            ribbon.rectTransform.sizeDelta = new Vector2(112, 36);
-            ribbon.rectTransform.anchoredPosition = new Vector2(0, -64);
-            label.rectTransform.sizeDelta = new Vector2(-16, -8);
+            ribbon.enabled = false;
+            ribbon.rectTransform.sizeDelta = new Vector2(108, 28);
+            ribbon.rectTransform.anchoredPosition = new Vector2(0, -40);
+            label.rectTransform.sizeDelta = Vector2.zero;
             label.rectTransform.anchoredPosition = Vector2.zero;
             label.fontSizeMax = theme.LabelSize;
+        }
+
+        private void SetLandscapeBlend(float blend)
+        {
+            _landscapeBlend = blend;
+            // 앞쪽 채색이 가리는 양을 반영해 전환 중에도 바탕의 불투명도를 유지한다.
+            float alpha = _inkBackground.color.a;
+            _skillBackground.canvasRenderer.SetAlpha(blend);
+            _inkBackground.canvasRenderer.SetAlpha(blend >= 1f ? 0f : (1f - blend) / (1f - alpha * blend));
         }
 
         private void UpdateModifierPrompt(bool held, bool immediate, UIVisualThemeSO theme)
         {
             if (_modifierPanel == null) return;
+            bool instant = immediate || theme == null || UISvc.Settings?.Data?.reduceHudMotion == true;
+            if (_skillBackground != null)
+            {
+                _landscapeTween?.Kill();
+                _landscapeTween = null;
+                float target = held ? 1f : 0f;
+                if (instant) SetLandscapeBlend(target);
+                else
+                    _landscapeTween = DOTween.To(() => _landscapeBlend, SetLandscapeBlend, target, theme.LandscapeDuration)
+                        .SetEase(Ease.OutCubic).SetUpdate(true).SetLink(gameObject);
+            }
             _modifierTween?.Kill();
             _modifierTween = null;
             _modifierPanel.gameObject.SetActive(_skillModifier != null);
             _modifierLabel.color = held && theme != null ? theme.Warning : Color.white;
             var rect = _modifierKey;
             var scale = Vector3.one * (held && theme != null ? theme.PressedScale : 1f);
-            if (immediate || theme == null || UISvc.Settings?.Data?.reduceHudMotion == true)
+            if (instant)
             {
                 rect.localScale = Vector3.one;
                 return;
@@ -306,15 +342,16 @@ namespace UPlayGround.UI.InputPrompt
         public static bool IsSkillSlot(ComboInputToken token) =>
             ComboTokenInput.TryGetAction(token, out _, out string action, out _) && PlayerAction.IsSkill(action);
 
-        public static Vector2 CombatHudSize => new(306, 384);
+        public static Vector2 CombatHudSize => new(400, 400);
+        private static Vector2 PanelCenter => new(-CombatHudSize.x * .5f, CombatHudSize.y * .5f);
 
         // 위 칸의 이름표와 아래 칸의 키캡 사이에 전환 안내가 오도록 배치한다.
         public static Vector2 SlotPosition(ComboInputToken token) => token switch
         {
-            ComboInputToken.LightAttack or ComboInputToken.Skill1 => new(-244, 190),
-            ComboInputToken.HeavyAttack or ComboInputToken.Equipped2 => new(-142, 298),
-            ComboInputToken.Dash or ComboInputToken.Equipped3 => new(-40, 190),
-            ComboInputToken.Jump or ComboInputToken.Equipped4 => new(-142, 76),
+            ComboInputToken.LightAttack or ComboInputToken.Skill1 => PanelCenter + Vector2.left * 112,
+            ComboInputToken.HeavyAttack or ComboInputToken.Equipped2 => PanelCenter + Vector2.up * 106,
+            ComboInputToken.Dash or ComboInputToken.Equipped3 => PanelCenter + Vector2.right * 112,
+            ComboInputToken.Jump or ComboInputToken.Equipped4 => PanelCenter + Vector2.down * 106,
             _ => Vector2.zero,
         };
 

@@ -43,8 +43,8 @@ Material:
     m_Floats:
     - _Aspect: 10
     - _ColorMask: 15
-    - _Density: 1.7
-    - _Intensity: 1
+    - _Density: 0.55
+    - _Intensity: 0.78
     - _RiseSpeed: 0.5
     - _Stencil: 0
     - _StencilComp: 8

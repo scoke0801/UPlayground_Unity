@@ -147,16 +147,18 @@ namespace UPlayGround.UI
             Place(_fillPoiseDelayImage.rectTransform, 0, 0, secondary - 2, small);
 
             _levelText.fontSize = _isBoss ? (_theme?.BodySize ?? 24f) : (_theme?.LabelSize ?? 20f);
-            _levelText.alignment = _isBoss ? TextAlignmentOptions.Center : TextAlignmentOptions.MidlineLeft;
+            _levelText.alignment = TextAlignmentOptions.Center;
             _levelText.text = string.IsNullOrWhiteSpace(displayName) ? $"Lv.{level}" : $"Lv.{level}  {displayName}";
+            float inkPadding = _theme?.NameInkPadding ?? 96f;
+            float inkRatio = _isBoss ? (_theme?.BossNameInkRatio ?? .85f) : (_theme?.EnemyNameInkRatio ?? 1f);
             float labelWidth = Mathf.Min(bar - 10, _levelText.preferredWidth + 6);
-            float labelX = _isBoss ? 0 : x + (labelWidth - bar) * .5f + 5;
+            float inkWidth = Mathf.Max(labelWidth + inkPadding, bar * inkRatio);
             float labelY = _isBoss ? 26 : 21;
-            Place(_levelText.rectTransform, labelX, labelY, labelWidth, _levelText.fontSize + 10);
+            Place(_levelText.rectTransform, x, labelY, labelWidth, _levelText.fontSize + 10);
             _ink.sprite = _theme?.HudInkHeader;
             _ink.type = Image.Type.Sliced;
             _ink.color = _ink.sprite != null ? new Color(1, 1, 1, _theme.HudInkOpacity) : Track;
-            Place(_ink.rectTransform, labelX, labelY, labelWidth + 32, _levelText.fontSize + 12);
+            Place(_ink.rectTransform, x, labelY, inkWidth, _levelText.fontSize + 12);
 
             float left = (icon - width) * .5f;
             float side = icon * .7071f;

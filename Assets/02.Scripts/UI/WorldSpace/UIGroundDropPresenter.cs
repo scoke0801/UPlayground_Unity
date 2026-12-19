@@ -55,7 +55,7 @@ namespace UPlayGround.UI
             if (_focused == null || !_entries.TryGetValue(_focused, out var focused) || !focused.Visible
                 || !_drops.CanPlayerCollect(_focused))
                 FocusNearest();
-            foreach (var pair in _entries) pair.Value.Label.SetFocused(pair.Key == _focused && _input?.ActiveDevice == ActiveInputDevice.Gamepad);
+            foreach (var pair in _entries) pair.Value.Label.SetFocused(pair.Key == _focused && _input?.ActiveDevice == ActiveInputDevice.Gamepad && IsPickupSelected());
         }
         private bool CanPresent() => _drops?.Settings?.labelPrefab != null && _camera != null
             && _input != null && _input.CurrentLayer == InputLayer.Level_0
@@ -190,17 +190,30 @@ namespace UPlayGround.UI
             }
             return false;
         }
+        // 대화·조사 대상이 곁에 있으면 줍기를 양보한다.
+        public bool HasInteractionCandidate => CanPresent() && _input.ActiveDevice == ActiveInputDevice.Gamepad
+            && HasCollectableFocus()
+            && ActorSvc.Objects?.InteractionHandler?.CurrentClosestInteractable is null or DropItemActor;
+
         public bool TryConsumeInteraction(bool performed, bool preferNearestItem = false)
         {
-            if (!CanPresent()) return false;
-            if (preferNearestItem) FocusNearest();
-            if ((!preferNearestItem && _input.ActiveDevice != ActiveInputDevice.Gamepad) || _focused == null
-                || !_entries.TryGetValue(_focused, out var entry) || !entry.Visible || !_drops.CanPlayerCollect(_focused)) return false;
-            var target = ActorSvc.Objects?.InteractionHandler?.CurrentClosestInteractable;
-            if (!preferNearestItem && target != null && target is not DropItemActor) return false;
+            if (preferNearestItem)
+            {
+                // 패드 조합키 줍기는 전용 입력이라 상호작용 승자를 따지지 않는다.
+                if (!CanPresent()) return false;
+                FocusNearest();
+                if (!HasCollectableFocus()) return false;
+            }
+            else if (!IsPickupSelected() || !HasInteractionCandidate) return false;
             if (performed) _drops.TryPlayerCollect(_focused);
             return true;
         }
+
+        private bool HasCollectableFocus() => _focused != null
+            && _entries.TryGetValue(_focused, out var entry) && entry.Visible && _drops.CanPlayerCollect(_focused);
+
+        private static bool IsPickupSelected() => ActorSvc.Objects?.Player is { } player
+            && player.ContextAction == UPlayGround.Core.Input.ContextActionKind.Pickup;
         public void HideAll()
         {
             _enabled = false;

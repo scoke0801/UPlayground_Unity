@@ -2,7 +2,18 @@
 
 ## 현재 상태
 
-키 그림과 마름모를 분리하고 기본 동작 그림과 먹선 이름표의 중심을 보정했다. [최종 Unity 프리뷰](evidence/combat-input-hud/InkHudAlignedUnity.png)와 EditMode 56건 통과. 실제 필드의 가독성과 실물 입력은 사용자 테스트 대기다.
+[플레이어 하단 HUD](../../Assets/03.Prefabs/UI/HUD/UI_HUD_PlayerInfo.prefab)는 480×22 체력 표시 폭을 유지하고 먹선 배경과 고정 마스크에 [비취색 재질](../../Assets/10.Datas/UI/HealthWater.mat)을 연결했다. [체력 셰이더](../../Assets/06.Shaders/UI/HealthWaterFunctions.hlsl)는 광택선을 없애고 청록과 연녹의 농담과 붓결을 원본 UV에 고정했다. 수치 뒤를 어둡게 하고 색 경계만 느리게 움직인다. 피해 잔상은 산호색, 수치는 19pt로 조정했다. [먹선 양끝 처리](../../Assets/02.Scripts/UI/HUD/UIHealthInkEdge.cs)는 체력 배경·마스크와 궁극기 레일·키 안내에만 오른쪽 끝을 반전해 적용한다. [재생성 도구](../../Assets/02.Scripts/UI/Editor/UIHudPlayerInfoPrefabBuilder.CombatResources.cs)에도 18 높이의 먹선, 얇은 금빛과 속성 아이콘 위 124×38 조합키 영역을 반영했다. [Unity 미리보기](evidence/combat-input-hud/SmallRail.jpg)와 [확대본](evidence/combat-input-hud/InkRailFinal.jpg)은 별도 씬에서 기본 Ctrl + R과 LT + RT 아이콘, 완충과 피해 잔상을 직접 지정했다. UI 편집기 보조 컴파일, 프리팹 참조 정적 확인 통과. 궁극기 셰이더 오류 없음. 변경 후 EditMode 미수행. 실제 장치 전환·발동·모션 축소는 사용자 테스트 대기다.
+
+[선택 먹선](../../Assets/04.Images/UI/HudPartyInkRing.png)과 [물결 셰이더](../../Assets/06.Shaders/UI/PartyGaugeWater.shader)는 동일한 136×136 스프라이트와 중심을 사용한다. 원본의 투명도가 물빛의 경계를 정한다. 금분과 붓결의 밝기에 따라 짧은 물마루와 긴 잔광이 지나간다. 주기는 2.4초다. 선택과 무관하게 각자 완충 시 켜고 사망·소비 시 숨긴다. 모션 축소 시 흐름이 멈춘다. 협주 표시는 유지한다. [아이템 먹선](../../Assets/04.Images/UI/HudItemInk.png)은 필드 드롭 이름표와 획득 알림에 연결했다.
+
+[Unity 실시간 영상](evidence/combat-input-hud/PartyInkFlow.mp4)은 Game 뷰에서 완충 표시를 잠시 켠 104프레임을 시간 간격에 맞게 인코딩했다. [60fps 비교 영상](evidence/combat-input-hud/PartyInkFlow60.mp4)은 Unity 연결 중단으로 정지 캡처와 셰이더 수식을 사용해 별도 렌더링했다. 실제 프레임 성능 측정에는 사용하지 않는다. 프리팹 중심·크기·이미지 일치와 셰이더 오류 0건 확인. UI 테스트 프로젝트 보조 컴파일 통과. 변경 후 EditMode 재실행은 미수행이다. 실전 완충·소비, 모션 축소와 물빛 품질은 사용자 테스트 대기다.
+[이전 임시 미리보기](evidence/combat-input-hud/FramePreview.jpg)의 네 프레임 중 [구조 먹선](../../Assets/04.Images/UI/HudRescueInk.png)만 기본·청자 테마에 연결했다. 동료의 ‘길게 눌러 구조’에만 390×158로 표시한다. 본인 회복 안내는 기존 표시를 유지한다. 미리보기의 보스와 구조는 예시 상태였다. 동료 구조 후 본인 회복 안내 전환은 사용자 테스트 대기다.
+
+[기본 동작 배치 시안](evidence/combat-input-hud/InkLayout.png)에 맞춰 기본·청자 테마에 [ImageGen 원형 배경](../../Assets/04.Images/UI/HudInkCircle.png)과 [시안의 중앙 링](../../Assets/04.Images/UI/HudModifierRing.png)을 연결했다. HUD 표시 시 400×400 패널에 키와 이름을 배치한다. 마름모는 투명한 클릭·펀치 대상으로 남기고 입력, 충전, 전환 트윈과 모션 축소 분기를 유지했다.
+
+ImageGen으로 만든 [채색 산수화](../../Assets/04.Images/UI/HudSkillLandscape.png)와 [청록 물감](../../Assets/04.Images/UI/HudPaintBloom.png)을 두 테마에 연결했다. T/LT를 누르고 떼면 현재 농도에서 0.22초 동안 배경을 전환한다. 사용 가능한 슬롯을 클릭하거나 대응 키를 누르면 아이콘 뒤에서 0.42초 동안 물감이 번진다. 연타 시 같은 효과를 다시 시작한다. 모션 축소 시 번짐 없이 배경만 즉시 교체한다.
+
+UI 테스트·에디터 프로젝트 보조 컴파일 오류 0건. PNG 투명 모서리와 두 테마의 GUID를 확인했다. 기존 Play 세션은 변경 전 코드로 실행 중이며 새 이미지 임포트·Unity 컴파일·EditMode·화면 검증은 미수행이다. 연속 입력, T/LT 전환과 복귀, 충전, 모션 축소 및 필드 가독성은 사용자 테스트 대기다. [이전 프리뷰](evidence/combat-input-hud/InkHudAlignedUnity.png)와 아래 검증 기록은 원형 패널 반영 전 결과다.
 
 ## 구현 반영
 

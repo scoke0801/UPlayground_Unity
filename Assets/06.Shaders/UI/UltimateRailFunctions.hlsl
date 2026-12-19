@@ -36,11 +36,12 @@ void UltimateRailEnergy_float(float4 UV, float Clock, float FlowSpeed, float Asp
     float detail = UltimateRailNoise(flowUv * float2(1.7, 1.3) + float2(-phase * 0.57, 9.3));
     float noiseValue = broad * 0.6 + detail * 0.4;
     float glow = smoothstep(0.35, 0.8, noiseValue);
-    // 선의 상하 이동을 없애고 면 내부의 명암만 흘려 연속된 광선처럼 보이지 않게 한다.
-    float core = 1.0 - smoothstep(0.04, 0.52 + aa, abs(y));
+    // 고정된 붓털 사이로만 빛을 흘려 완충 때도 먹선 바깥으로 번지지 않게 한다.
+    float bristle = UltimateRailNoise(float2(UV.x * 14.0, y * 4.0 + 7.0));
+    float core = 1.0 - smoothstep(0.22, 0.62 + aa * 0.5 + (bristle - 0.5) * 0.3, abs(y));
     float contrast = saturate(WaveAmplitude);
     float ready = saturate(Ready);
-    float shape = core * lerp(0.72, 1.0, glow);
+    float shape = core * lerp(0.7, 1.0, bristle);
 
     float sweep = (1.0 - smoothstep(0.0, 0.06, abs(UV.x - SweepPosition))) * step(0.0, SweepPosition);
 

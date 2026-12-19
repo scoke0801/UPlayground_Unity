@@ -663,6 +663,12 @@ Assets/03.Prefabs/Environment/Scenario/*
 Assets/03.Prefabs/UI/*
 !Assets/03.Prefabs/UI/HUD/
 Assets/03.Prefabs/UI/HUD/*
+!Assets/03.Prefabs/UI/HUD/Party/
+!Assets/03.Prefabs/UI/HUD/Party.meta
+Assets/03.Prefabs/UI/HUD/Party/*
+!Assets/03.Prefabs/UI/HUD/Party/UIHudPartyEntry.prefab*
+!Assets/03.Prefabs/UI/HUD/UI_HUD_PlayerInfo.prefab*
+!Assets/03.Prefabs/UI/UI_HUD_ItemAcquisitionEntry.prefab*
 !/Assets/03.Prefabs/UI/HUD/UIBossIntro.prefab*
 !/Assets/03.Prefabs/UI/HUD/BossIntro.shader*
 !Assets/03.Prefabs/UI/HUD/UIFrameRateDisplay.prefab
@@ -933,6 +939,14 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI/
 /Assets/04.Images/UI/*
 !/Assets/04.Images/UI/Img_RevivalRing.png*
+!/Assets/04.Images/UI/HudInkCircle.png*
+!/Assets/04.Images/UI/HudModifierRing.png*
+!/Assets/04.Images/UI/HudSkillLandscape.png*
+!/Assets/04.Images/UI/HudPaintBloom.png*
+!/Assets/04.Images/UI/HudRescueInk.png*
+!/Assets/04.Images/UI/HudPartyInkRing.png*
+!/Assets/04.Images/UI/HudPartyInkFlow.png*
+!/Assets/04.Images/UI/HudItemInk.png*
 !/Assets/04.Images/UI/BossIntroPanel.png*
 !/Assets/04.Images/UI/BossIntroPanel.png*
 !/Assets/04.Images/UI/GuildQuestPaper.png
@@ -1366,3 +1380,6 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 *.blend1.meta
 *.glb
 *.glb.meta
+
+# 전달용 참고 영상은 추적하지 않는다.
+/docs/전달용/ref_영상/

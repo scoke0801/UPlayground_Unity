@@ -71,6 +71,8 @@
 | [보스 다단계 행동 계획(Hierarchical Plan) 설계 문서](../../Assets/docs/design/combat/monster/BOSS_HIERARCHICAL_PLAN_DESIGN.md) · `design/combat/monster/BOSS_HIERARCHICAL_PLAN_DESIGN.md` | 전투 | 추가 |
 | [캐릭터 스왑 회피 / 카운터 시스템 설계 문서](../../Assets/docs/design/combat/player/CHARACTER_SWAP_EVADE_SYSTEM_DESIGN.md) · `design/combat/player/CHARACTER_SWAP_EVADE_SYSTEM_DESIGN.md` | 전투 | 추가 |
 | [캐릭터 스왑 잔류 공격 시스템 설계 문서](../../Assets/docs/design/combat/player/CHARACTER_SWAP_RESIDUAL_ATTACK_SYSTEM_DESIGN.md) · `design/combat/player/CHARACTER_SWAP_RESIDUAL_ATTACK_SYSTEM_DESIGN.md` | 전투 | 추가 |
+| [플레이어블 전투·모션 레퍼런스 분석 (초안)](../../Assets/docs/design/combat/player/COMBAT_MOTION_REFERENCE_DRAFT.md) · `design/combat/player/COMBAT_MOTION_REFERENCE_DRAFT.md` | 전투 | 추가 |
+| [리링크 전투 구도 분석과 구현 방향 (초안)](../../Assets/docs/design/combat/encounter/RELINK_COMBAT_COMPOSITION_ANALYSIS.md) · `design/combat/encounter/RELINK_COMBAT_COMPOSITION_ANALYSIS.md` | 전투 | 추가 |
 | [전투 구도 개선 설계 — 소탕전·결투전·카메라 구도 (이름은 GUIDE이나 설계·상태 혼합)](../../Assets/docs/design/combat/encounter/COMBAT_ENCOUNTER_COMPOSITION_GUIDE.md) · `design/combat/encounter/COMBAT_ENCOUNTER_COMPOSITION_GUIDE.md` | 전투 | 추가 |
 | [적 스태미나 모델 설계 문서](../../Assets/docs/design/combat/monster/ENEMY_STAMINA_MODEL_DESIGN.md) · `design/combat/monster/ENEMY_STAMINA_MODEL_DESIGN.md` | 전투 | 추가 |
 | [휴머노이드 캐릭터 보스전 설계 — Bokusei / Siuha / Lian / Hichi / Lili](../../Assets/docs/design/combat/monster/HUMANOID_CHARACTER_BOSS_FIGHT_DESIGN.md) · `design/combat/monster/HUMANOID_CHARACTER_BOSS_FIGHT_DESIGN.md` | 전투 | 추가 |

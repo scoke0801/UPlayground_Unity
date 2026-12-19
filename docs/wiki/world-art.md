@@ -51,7 +51,7 @@
 | 대상 | 현재 판정 | 상태 문서 |
 |---|---|---|
 | 해월 · 한국풍 한복 캐릭터 | 사용자 지시로 폐기. Unity 미반영 | [폐기 기록](../work-status/haewol.md) |
-| 검은 매화 · 카타나 검객 | [새 흉상](../../ArtSource/BlackPlum/04_review/hero/face_portrait.png) · [원화·이전본 비교](../../ArtSource/BlackPlum/head.html) · r002 미채택, r004 독립 두상 검수 대기. 고정 표정, 전신 통합·Unity 미수행 | [진행 상태](../work-status/black-plum.md) |
+| 검은 매화 · 카타나 검객 | **25번 Adult형 채택**. 얼굴·머리카락·저고리 개선본을 Unity 프리팹에 반영. 대기·방어·전환 228장 검사. 실제 플레이와 미술 검수는 사용자 테스트 대기 | [기준 모델·리그와 Unity 사진](../work-status/black-plum.md) · [기존 착의본·Arin 비교](../../ArtSource/BlackPlum/Modular/04_review/portrait25/compare.html) |
 | 나루 · Tripo 다중 시점 | [원화와 모델 비교](../../ArtSource/Naru/04_review/compare.html) · 초도 반입과 촬영 통과. 얼굴·손 재제작 필요, Unity 미검증 | [검수 상태](../work-status/naru-tripo.md) |
 | 매화 · 한국풍 여성 캐릭터 | [홍매 검객 4면도](../../ArtSource/Hanbok/FaceLab/Concepts/RedPlumViews.png) 조형 참고용 · 기존 Dew 50차 · [26차와 비교](../../ArtSource/Hanbok/FaceLab/Dew/Revision.png) · [Unity 전후](../../ArtSource/Hanbok/FaceLab/Dew/UnityRevision.png) · [회전과 표정](../../ArtSource/Hanbok/FaceLab/Dew/Compare.html). 볼과 눈 폭, 코·입·턱선, 앞머리와 비녀를 조정했다. Unity 격리 프리뷰와 전달 ZIP 검증 통과. 실제 플레이와 최종 미술 인수는 사용자 테스트 대기 | [얼굴 검증](../work-status/maehwa-face.md) · [기존 전신](../work-status/maehwa.md) |
 | Usurper·TerrorBringer·SoulEater | TerrorBringer 눈썹·목의 겹비늘을 제거하고 피부 굴곡으로 통합. 18개 클립 표본 확인. 나머지 두 종은 겹비늘 유지. 미술 품질 사용자 확인 대기 | [작업 상태](../work-status/boss-dragons.md#terrorbringer-표면-수정) · [Unity 비교](../work-status/evidence/boss-dragons/TerrorBringerContour.jpg) · [포효 프리뷰](../work-status/evidence/boss-dragons/TerrorBringerContour.mp4) |
@@ -69,6 +69,7 @@
 | 고블린 3병종·도토리 방패 전사 | 미술 품질 실패로 **폐기** | [goblin-art.md](../work-status/goblin-art.md) |
 | GolemMonster·Fantasy Monster 09 툰 외형 | 골렘 승인. 월식나방 기본·늪지·숲·서리·사막 5종 몸통 보정 후 액터 DB 등록. 클립 경로 누락 0건, 공격 모션 10건 조회 통과. 최종 미술·전투 확인 대기 | [09 몸통 전후](../work-status/monster09-torso.html) · [골렘 비교](../work-status/monster-toon-pair.html) · [작업 기록](../work-status/monster-toon-pair.md) |
 | Armored Stone Golem·Dark Knight 툰 외형 | ImageGen 9장과 추천 재질을 툰 프리팹 4개에 반영. Unity 저장본 정면 확인, 인게임·미술 판정은 사용자 테스트 대기 | [non-humanoid-toon-migration.md](../work-status/non-humanoid-toon-migration.md) |
+| Ent 잎 배경 | 툰·오픈월드 Ent 재질에 알파 컷 적용, 프리뷰 확인. 인게임 근접·디졸브는 사용자 테스트 대기 | [non-humanoid-toon-migration.md](../work-status/non-humanoid-toon-migration.md) |
 | 몬스터 사망 디졸브 | Plant V1·골렘 시범 적용. 실제 처치 화면·군집 비용 확인 대기 | [non-humanoid-toon-migration.md](../work-status/non-humanoid-toon-migration.md) |
 | 라온 캐릭터 툰 | **원본 A(lilToon) 유지**가 사용자 결정. 얼굴은 "재질 + 코·턱 노멀"(F) 조합 선호, 실제 모델 미반영 | [character-toon.md](../work-status/character-toon.md) |
 

@@ -24,7 +24,7 @@
 - 같은 Editor `UPlayground@fddd0702`에서 정상 컴파일 시작 `1794707498478`, 종료 `1794707513053`, 리로드 후 `1794707523533`을 확인했고 후속 MCP 조회가 성공했다. 처음 Play 일시정지 상태에서는 변경 메서드가 Hot Reload allowlist 밖이라 컴파일하지 않았으며, 편집 모드 전환을 관측한 뒤 요청했다.
 - EditMode `c20b35a61e064f6b90946ed9742d55fa`: 잔상 신규 4건과 Fauna 데이터 기존 18건, 총 **22/22 Passed**, 실패·건너뜀 0.
 - PlayMode `eaa927ff24f941149e14b385cfd05775`: 단일 샘플·MSAA4 렌더 검사 **2/2 Passed**, 실패·건너뜀 0. 격리 Fauna 씬의 색상 픽셀 출력과 오류 부재를 확인했으며 본편 전투 플레이 검증은 아니다.
-- [MCP 검사 원본](afterimage-fauna-render-errors.results.json). 기존 GPU 검사가 갱신한 [픽셀 결과](../../output/AmbientFauna/Visibility/render-check.json)·[진단](../../output/AmbientFauna/Visibility/render-diagnostics.txt)·출력 전·출력 후는 보존했다. 공용 파일은 테스트마다 덮어쓰므로 마지막 단일 샘플 결과(144픽셀)이며 두 조건의 성공 근거는 MCP 결과다.
+- [MCP 검사 원본](afterimage-fauna-render-errors.results.json). 기존 GPU 검사가 갱신한 픽셀 결과·진단·출력 전·출력 후는 보존했다. 공용 파일은 테스트마다 덮어쓰므로 마지막 단일 샘플 결과(144픽셀)이며 두 조건의 성공 근거는 MCP 결과다.
 - 검사 뒤 `LakeVillageWorld` 편집 모드로 복귀, Console Error 0, `Assets/10.Datas/`·`Assets/03.Prefabs/` 추가 변경 없음. `git diff --check` 통과. 새 임시 씬·보조 빌드 산출물은 없으며 기존 미추적 씬은 작업 전부터 있어 보존했다.
 
 ## 사용자 테스트 대기

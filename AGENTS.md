@@ -35,7 +35,7 @@
 | Unity MCP로 플레이 확인·입력·치트·맵 검증·연결 진단 | [UPlayground Unity MCP 검증 스킬](.claude/skills/uplayground-playtest/SKILL.md) | `uplay_*`와 격리 저장 우선. Editor를 다른 작업이 쓰면 Play 진입 보류. 도구 누락·응답 끊김은 스킬의 Editor 운영 절차 확인 |
 | Unity MCP로 C# 수정·컴파일 | [Hot Reload 운영](Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md), [MCP 연동·복구 설계](Assets/docs/design/dev-tools/UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md) | 지원 변경은 Hot Reload 우선. 차단은 원인 분류 후 도구 결함 수정·동일 작업 재검증. 미지원은 정상 컴파일, 재시작을 기본 해법으로 쓰지 않음 |
 | 전투(BT·Ability·MotionSet) | [전투 시스템](Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md), [Ability 상세](.claude/rules/gameplay-ability.md) | 판단=BT / 수치=GAS / 타이밍=MotionSet. `generate-gas-ability`·`generate-bt-json` 스킬 사용. 모션 미확정 공격은 보류 표시 |
-| Blender 궁극기 클립 편집·합성 | [궁극기 애니메이션 스킬](.claude/skills/uplayground-ultimate-animation/SKILL.md) | 구매 모캡·기존 클립 기반 편집, 실제 무기 궤적과 30fps 연속 영상 확인 |
+| Blender 궁극기 클립 편집·합성 | [궁극기 모션 제작](.claude/skills/uplayground-ultimate-animation/SKILL.md) | 구매 모캡·기존 클립 기반 편집, 실제 무기 궤적과 30fps 연속 영상 확인 |
 | 전투 이동·보행 접지·모션 급가속 | [전투 이동과 발 접지 스킬](.claude/skills/uplayground-locomotion/SKILL.md) | 실제 속도·보폭·지지 구간을 함께 확인한다. 임프 수치를 다른 액터에 일괄 적용하지 않는다. |
 | 액터 렉돌 적용·부위 피격·사망 물리 | [액터 렉돌 스킬](.claude/skills/uplayground-ragdoll/SKILL.md) | 스폰 프리팹 GUID와 기존 본별 조정을 확인한다. 프록시 배치·게임 연동·사망 자세 검증을 구분한다. |
 | 액터 외형·리깅·전용 애니메이션 | [액터 모델과 애니메이션 스킬](.claude/skills/uplayground-actor-art/SKILL.md) | TPS 실루엣·변형·접지·공격 접촉을 확인하고 Unity 프리뷰와 실제 플레이 검증을 구분 |

@@ -12,7 +12,7 @@
 - 각 병·단지·그릇 바로 아래 실제 메시를 Raycast하여 간격 3mm를 확인했다(작업면 y=63.2682~63.2786). 전체 SceneEntityId 전후 동일. [접촉 검사](../../../output/NpcDailyAnimations/FloatingTrays/applied.txt), [이전 대상 상태·메시 GUID/local ID](../../../output/NpcDailyAnimations/FloatingTrays/before-targets.txt), [수정 후 근접 화면](../../../output/NpcDailyAnimations/FloatingTrays/after-care-table-close.png).
 - 원본 재사용·증분 재현 입력: [repair-lake-care-workstation.csx](../../../Tools/OpenWorld/repair-lake-care-workstation.csx). 구매 원본·모델 파일·코드·NPC 행동·전체 월드 생성기는 수정하지 않았다. 씬의 해당 시각 연결만 저장했다. 새 Player/Addressables 빌드나 C# 컴파일은 필요하지 않아 실행하지 않았다.
 - 현재 판정: **대상 식별·저장 반영·네 소품의 정적 접촉 검사·Unity 근접 화면 확인**. 재생 요청과 플레이어 근접 이동은 응답받았지만 캡처 후 상태는 편집 모드(time=0, 두 NPC motion=none)였다. `play-care-table.png`는 이름과 달리 실제 일과 재생의 통과 근거가 아니다. [상태 원본](../../../output/NpcDailyAnimations/FloatingTrays/play-status.txt). 최종 NPC 작업 접촉·사용자 미술 확인은 별도로 남긴다. 후속 촬영·재생 요청 이후 현재 씬 dirty=true를 확인했으나 추가 저장하지 않아 미저장 상태를 보존했다. 시각 수정 자체는 앞선 적용 단계에서 저장 완료했다.
-- 이번 수정의 이전 상태는 해당 기능 루트 5개의 Transform·메시 GUID/local ID·머티리얼 경로만 소형 기록으로 보존했다. 기존 씬 사본·사용자 변경·원본 자산은 유지했고 새 전체 씬 사본은 만들지 않았다. 검사 임시 MeshCollider 오브젝트는 제거했다. [준비표·검수 기록](../../../output/harness/20261115-163359-d7ca856d/review.md).
+- 이번 수정의 이전 상태는 해당 기능 루트 5개의 Transform·메시 GUID/local ID·머티리얼 경로만 소형 기록으로 보존했다. 기존 씬 사본·사용자 변경·원본 자산은 유지했고 새 전체 씬 사본은 만들지 않았다. 검사 임시 MeshCollider 오브젝트는 제거했다. 준비표·검수 기록.
 
 ## 사용자 지적에 따른 전수 확대
 
@@ -30,7 +30,7 @@
 - 준비 중 미저장 연결 씬을 저장하고 닫는 정리 요청은 자동 승인 검토에서 거절됐다(기존 사용자 변경을 함께 저장할 수 있다는 이유). 해당 저장·닫기는 수행하지 않았다. 이후 열린 상태를 보존한 채 Play 검증을 진행하고 편집 모드로 종료했다. 종료 후 4개 씬 모두 dirty=false를 실제 확인하고, 저장 호출 없이 깨끗한 조사용 연결 씬 3개만 닫아 원래 LakeVillageWorld 한 씬 구성으로 복원했다. 요청하지 않은 커밋·Player/Addressables 빌드 없음.
 - 새 작업 전 씬 사본 4개 총 377,472,269바이트는 Git 추적 밖 사용자 현장 변경을 포함하므로 [백업](../../../output/NpcDailyAnimations/WorldActivityPass/backup/)에 보존한다. 코드·검사 meta, 개체별 계획, 적용·검사 근거도 보존한다. 임시 플레이 관찰 콜백은 제한 시간/Play 종료 시 해제되며 새 패키지·빌드 캐시는 없다.
 
-최종 [변경 준비표·검수 기록](../../../output/harness/20261115-161120-e951e534/review.md). 해시는 지정 파일 식별용이며 미술·실제 플레이 전체 통과 증거가 아니다.
+최종 변경 준비표·검수 기록. 해시는 지정 파일 식별용이며 미술·실제 플레이 전체 통과 증거가 아니다.
 
 ### 전수 변경 사용자 확인
 

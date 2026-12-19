@@ -61,13 +61,13 @@
 - Unity API로 GA/GE·HUD 이전 후 실제 그룹과 HUD 컴포넌트 조회 성공. 실행 응답 연결이 중간에 닫혔지만 디스크 diff와 후속 Unity 조회로 적용을 확인했으며 중복 실행하지 않았다.
 - AbilitySet 역참조 조사: 펫 GA를 참조하는 정규 AbilitySet 0개. 기존 임시 부여 경로를 유지한다.
 - FX `PlayerHeal`·`playerGuardFX`·`playerFullChargeFX`는 모두 존재하며 파티클 loop=false 확인. 시각적 적합성은 사용자 확인 대기다.
-- 첫 EditMode는 43건 중 42 통과·1 실패였다. 방어를 100→118로 기대한 기존 테스트가 레지스트리 방어 상한 0.6과 맞지 않아 실패했다. 효과를 바꾸지 않고 기준값 0.2→0.236 검사로 수정했다. [첫 실행 원본](../../../output/harness/20261114-145934-b51e08a6/editmode-first.json). 최종 재검증 결과는 아래에 갱신한다.
-- 저장 경계 최종 보완 전 관련 EditMode **46/46 통과**, 실패·건너뜀 0건. [Test Runner 원본](../../../output/harness/20261114-145934-b51e08a6/editmode-before-save-fix.json). 대상: PetV2RulesTests·PetSaveRulesTests·PetSupportAbilityTests·PetUpgradeTransactionTests·PetV2AssetTests.
-- 펫 GA/GE 선택 검사 **30개·오류 0건**. [원본](../../../output/harness/20261114-145934-b51e08a6/pet-data-validation.txt).
-- 전체 GAS 검사는 **오류 7·경고 599로 실패**. 모두 펫 폴더 밖 오류이며 자동 Fix·범위 밖 수정은 하지 않았다. [전체 원본](../../../output/harness/20261114-145934-b51e08a6/gas-validation.txt). 오류: PlayerDefaultAttackData의 Ability/Ultimate HitPhase 누락 2건, CharacterPassiveDatabase의 패시브 ID 중복 4건·Triggered Effect 참조 누락 1건.
-- PlayMode는 초기화 대기·동시 외부 테스트·리로드가 겹쳤다. 펫 필터로 요청한 MCP job `7c9250a596ec451bbdc562c9430d453e`에 FaceStripPlayModeTests 2건 완료가 연결되어 [필터 불일치 원본](../../../output/harness/20261114-145934-b51e08a6/playmode-mismatched-result.json)을 보존했으며 펫 통과로 인정하지 않았다. 이후 실행 상태를 읽기 전용으로 확인하고 펫 필터로 재실행했다. `clear_stuck`·강제 Play 종료·Editor 재시작·전역 설정 수동 변경은 하지 않았다.
-- 실제 첫 펫 PlayMode 실행은 9/9건이 준비 단계에서 실패했다. 테스트용 PetBrain 생성 시 숨김으로 꺼지는 모터를 안전 지상 합류 상태로 복구하지 않았던 픽스처 오류다. 테스트 준비만 수정했으며 [첫 실패 관측 요약](../../../output/harness/20261114-145934-b51e08a6/playmode-first.json)을 보존한다. 원본 상세는 리로드 뒤 복원되지 않아 관측 요약과 원본을 구분한다.
-- 저장 경계 최종 보완 전 펫 PlayMode **9/9 통과**, 실패·건너뜀 0건. [Test Runner 작업 기록](../../../output/harness/20261114-145934-b51e08a6/playmode-before-save-fix.json), job `5d91685358404984ab0577d84d74e024`. 리로드 후 상세 result는 복원되지 않았으나 `succeeded`·completed=total=9·실패 목록 0·마지막 펫 fixture 이름이 보존되어 확인됐다. 완벽 회피/가드→기세, 35% 경계→회복, 큰 피격→버팀, 지원 불가 신호 폐기, 파티 교체 효과 유지·지원별/전역 간격, 활성 효과 재발동 거절, 구독 해제, 저장 복원을 검사했다. 합성 접지·이벤트 기반 수직 검사이며 실제 전투 입력/시각 품질 인수는 아니다.
+- 첫 EditMode는 43건 중 42 통과·1 실패였다. 방어를 100→118로 기대한 기존 테스트가 레지스트리 방어 상한 0.6과 맞지 않아 실패했다. 효과를 바꾸지 않고 기준값 0.2→0.236 검사로 수정했다. 첫 실행 원본. 최종 재검증 결과는 아래에 갱신한다.
+- 저장 경계 최종 보완 전 관련 EditMode **46/46 통과**, 실패·건너뜀 0건. Test Runner 원본. 대상: PetV2RulesTests·PetSaveRulesTests·PetSupportAbilityTests·PetUpgradeTransactionTests·PetV2AssetTests.
+- 펫 GA/GE 선택 검사 **30개·오류 0건**. 원본.
+- 전체 GAS 검사는 **오류 7·경고 599로 실패**. 모두 펫 폴더 밖 오류이며 자동 Fix·범위 밖 수정은 하지 않았다. 전체 원본. 오류: PlayerDefaultAttackData의 Ability/Ultimate HitPhase 누락 2건, CharacterPassiveDatabase의 패시브 ID 중복 4건·Triggered Effect 참조 누락 1건.
+- PlayMode는 초기화 대기·동시 외부 테스트·리로드가 겹쳤다. 펫 필터로 요청한 MCP job `7c9250a596ec451bbdc562c9430d453e`에 FaceStripPlayModeTests 2건 완료가 연결되어 필터 불일치 원본을 보존했으며 펫 통과로 인정하지 않았다. 이후 실행 상태를 읽기 전용으로 확인하고 펫 필터로 재실행했다. `clear_stuck`·강제 Play 종료·Editor 재시작·전역 설정 수동 변경은 하지 않았다.
+- 실제 첫 펫 PlayMode 실행은 9/9건이 준비 단계에서 실패했다. 테스트용 PetBrain 생성 시 숨김으로 꺼지는 모터를 안전 지상 합류 상태로 복구하지 않았던 픽스처 오류다. 테스트 준비만 수정했으며 첫 실패 관측 요약을 보존한다. 원본 상세는 리로드 뒤 복원되지 않아 관측 요약과 원본을 구분한다.
+- 저장 경계 최종 보완 전 펫 PlayMode **9/9 통과**, 실패·건너뜀 0건. Test Runner 작업 기록, job `5d91685358404984ab0577d84d74e024`. 리로드 후 상세 result는 복원되지 않았으나 `succeeded`·completed=total=9·실패 목록 0·마지막 펫 fixture 이름이 보존되어 확인됐다. 완벽 회피/가드→기세, 35% 경계→회복, 큰 피격→버팀, 지원 불가 신호 폐기, 파티 교체 효과 유지·지원별/전역 간격, 활성 효과 재발동 거절, 구독 해제, 저장 복원을 검사했다. 합성 접지·이벤트 기반 수직 검사이며 실제 전투 입력/시각 품질 인수는 아니다.
 
 ### 최종 저장 경계 보완·이전 재검증 차단 기록
 
@@ -81,22 +81,22 @@
 
 - 사용자 재개 요청 후 현재 변경을 다시 확인했다. 기존 펫 소스·데이터의 최종 준비표 입력 해시가 그대로 일치한다. 다른 전투·UI 작업 변경은 보존한다.
 - 새로 열린 동일 프로젝트 Editor(PID 31180)의 초기화가 끝나고 MCP `UPlayground@fddd0702` 연결이 등록됐다. 추가 Editor를 실행하거나 기존 Editor를 종료하지 않았다. 실제 프로젝트 경로·Edit Mode·컴파일 완료·`scriptCompilationFailed=false`와 Console 오류 0을 확인한 후 검사를 시작했다.
-- **최종 저장 보완 후 EditMode 46/46 통과**, 실패·건너뜀 0. job `09a40fe374a841649e0ca0f11fe6540a`. [최신 실행 원본](../../../output/harness/pet-v3-p1-recheck-20261114/editmode.json). 준비된 지원의 사용 가능 횟수 보존 단언을 포함한다.
-- **펫 GA/GE 30개 오류 0**, 정책/GA 쿨다운 일치, 전역 간격 8초, HUD 아이콘·상태 참조 유효. [최신 데이터/HUD 검사](../../../output/harness/pet-v3-p1-recheck-20261114/data-hud.json). 저장·재직렬화 없이 읽기 전용으로 검사했다.
+- **최종 저장 보완 후 EditMode 46/46 통과**, 실패·건너뜀 0. job `09a40fe374a841649e0ca0f11fe6540a`. 최신 실행 원본. 준비된 지원의 사용 가능 횟수 보존 단언을 포함한다.
+- **펫 GA/GE 30개 오류 0**, 정책/GA 쿨다운 일치, 전역 간격 8초, HUD 아이콘·상태 참조 유효. 최신 데이터/HUD 검사. 저장·재직렬화 없이 읽기 전용으로 검사했다.
 - 결과 회수 시 사용자가 CombatTestMap을 플레이 중인 상태가 확인됐다. 현행 에이전트 Play 종료 제한을 존중해 강제 종료하지 않고 직접 종료를 요청했다. 이후 실제 Edit Mode 복귀·컴파일 오류 없음을 확인한 뒤 동일 Editor의 Test Runner로 진행했다.
-- **최종 저장 보완 후 PlayMode 9/9 통과**, 실패·건너뜀 0. job `c261f67c44ab4de69591c1d77fc44519`. [최신 실행 원본](../../../output/harness/pet-v3-p1-recheck-20261114/playmode.json). 펫 fixture의 마지막 테스트명과 9건 전체 성공을 확인했다. 전역 간격 종료 후 저장 당시 준비된 버팀이 실제 발동하는 최종 추가 단언도 포함한다. 이전 9/9의 승계가 아닌 최신 소스 재실행 결과다.
+- **최종 저장 보완 후 PlayMode 9/9 통과**, 실패·건너뜀 0. job `c261f67c44ab4de69591c1d77fc44519`. 최신 실행 원본. 펫 fixture의 마지막 테스트명과 9건 전체 성공을 확인했다. 전역 간격 종료 후 저장 당시 준비된 버팀이 실제 발동하는 최종 추가 단언도 포함한다. 이전 9/9의 승계가 아닌 최신 소스 재실행 결과다.
 - 최종 후속 MCP 조회에서 Edit Mode·컴파일 중 아님·`scriptCompilationFailed=false`를 재확인했다. 소스 변경 없이 검증만 수행했다.
-- **전수 GAS 재검사: 오류 7·경고 599로 실패.** [최신 원본](../../../output/harness/pet-v3-p1-recheck-20261114/gas-validation.txt). 오류 7건은 기존과 동일하게 PlayerDefaultAttackData의 HitPhase 누락 2건과 CharacterPassiveDatabase의 중복 ID 4건·Triggered Effect 참조 누락 1건이며 펫 폴더 밖이다. 사용자 범위를 넘는 수정을 하지 않았다. P1 범위 검사 통과와 프로젝트 전수 검사 실패를 구분한다.
+- **전수 GAS 재검사: 오류 7·경고 599로 실패.** 최신 원본. 오류 7건은 기존과 동일하게 PlayerDefaultAttackData의 HitPhase 누락 2건과 CharacterPassiveDatabase의 중복 ID 4건·Triggered Effect 참조 누락 1건이며 펫 폴더 밖이다. 사용자 범위를 넘는 수정을 하지 않았다. P1 범위 검사 통과와 프로젝트 전수 검사 실패를 구분한다.
 - **재개 단계 종료:** 이전 Editor/MCP 차단과 최종 저장 보완의 자동 재검증 미완료 항목은 해소했다. 남은 P1 인수는 PV01~06의 실제 입력·반응 체감·FX/HUD 시각 품질이며 모두 사용자 테스트 대기다. P2·P3와 범위 밖 GAS 오류 수정은 이번 재개 범위에 포함하지 않았다.
-- [재개 검증 인계·부산물 보존 기록](../../../output/harness/pet-v3-p1-recheck-20261114/review.md). 재생성/삭제할 임시 산출물은 없으며 기존 사용자 변경·추적 밖 HUD와 meta·다른 작업의 InitTestScene을 보존했다. 이번 검사로 기존 최종 준비표 입력 해시는 변하지 않았다. 설계 변경·코드/에셋 추가 수정·커밋·Player/Addressables 빌드는 없다.
+- 재개 검증 인계·부산물 보존 기록. 재생성/삭제할 임시 산출물은 없으며 기존 사용자 변경·추적 밖 HUD와 meta·다른 작업의 InitTestScene을 보존했다. 이번 검사로 기존 최종 준비표 입력 해시는 변하지 않았다. 설계 변경·코드/에셋 추가 수정·커밋·Player/Addressables 빌드는 없다.
 
 ### 변경 파일과 부산물
 
-- [전체 변경 파일 목록](../../../output/harness/20261114-145934-b51e08a6/changed-files.txt). 런타임: PetSkillCatalogSO·PetSaveData·PetSupportController·PetManager 3파일·PetServices. UI: 펫 메뉴 3파일·UIPetSupportIndicator. 저작: PetSystemAuthoring.V2/V3. 데이터: PetSkills·기존 15 GA/15 GE. 테스트: 관련 EditMode 5 fixture·신규 PlayMode fixture·Content/PlayMode asmdef 참조. 설계·이 상태·플레이어 위키.
+- 전체 변경 파일 목록. 런타임: PetSkillCatalogSO·PetSaveData·PetSupportController·PetManager 3파일·PetServices. UI: 펫 메뉴 3파일·UIPetSupportIndicator. 저작: PetSystemAuthoring.V2/V3. 데이터: PetSkills·기존 15 GA/15 GE. 테스트: 관련 EditMode 5 fixture·신규 PlayMode fixture·Content/PlayMode asmdef 참조. 설계·이 상태·플레이어 위키.
 - `Assets/03.Prefabs/UI/HUD/UI_HUD_PlayerInfo.prefab`은 기존 `.gitignore:661`의 로컬 대상이다. HUD 지원 아이콘을 Unity API로 추가했으며 원본·`.meta`를 보존한다. Git 추적 파일이라고 보고하지 않는다. `PetSystem.ApplyV3P1`이 기존 HUD를 보존하면서 빠진 아이콘만 추가하는 재적용 경로다.
 - GA/GE 저장 때 생긴 무관한 기본값 필드(environmentHeatImpulse 등)와 줍기 2종의 기본 정책 재직렬화만 식별해 원복했다. 지원 정책·표시 이름·쿨다운·회복량은 유지한다.
 - 준비표·첫 실패·최종 결과·검증 원본은 `output/harness/20261114-145934-b51e08a6/`에 위키 근거로 보존한다. 새 테스트 씬은 Test Runner가 정리하며 다른 작업의 InitTestScene·사용자 파일은 임의 삭제하지 않는다. 별도 중간 에셋·구매 원본·클립 생성은 없다.
-- [최종 검증 인계·정리 기록](../../../output/harness/20261114-145934-b51e08a6/review.md), [저장 보완 전 스냅샷](../../../output/harness/20261114-153556-5bbb0b8b/plan.json), [최종 소스 스냅샷](../../../output/harness/20261114-154227-560d8e68/plan.json). 최종 스냅샷 입력 해시 일치와 관련 diff --check를 확인했다. 해시 일치를 검증 통과로 해석하지 않는다.
+- 최종 검증 인계·정리 기록, 저장 보완 전 스냅샷, 최종 소스 스냅샷. 최종 스냅샷 입력 해시 일치와 관련 diff --check를 확인했다. 해시 일치를 검증 통과로 해석하지 않는다.
 
 ### 사용자 테스트 명세 (모두 사용자 테스트 대기)
 
@@ -130,7 +130,7 @@
 
 ### 전체 검증과 남은 사용자 확인
 
-- 현재 검증 원본: [P2·P3 근거 폴더](../../../output/harness/pet-v3-p2-p3-20261114/review.md). 아래 결과는 P1 과거 기록과 구별한다.
+- 현재 검증 원본: P2·P3 근거 폴더. 아래 결과는 P1 과거 기록과 구별한다.
 - EditMode: 핵심 규칙·저장·거래와 UI 합계72/72 통과. 마지막 UI 안내 보완 후 UI7/7 재통과. 유대 한도/감쇠·방치 시간 제외·날짜 변경·원장 사본·단계 경계·구형 v3 이전·정책 해시·기존 지원·작은 해상도 클릭을 검사했다.
 - PlayMode: 기존 신호/저장과 퀘스트·교전 실제 이벤트, 브레이크 효과, AI 결정/주의 수명까지 합계16/16 통과. 실제 퀘스트 EventManager 발행→구독→완료 중복 방지·UI 중단 중 적립·TimeScale0/동행 해제 거절·해제 후 미반응을 검사했다. 교전 서비스 이벤트와 지원 성공→동행 비율 보너스도 검사했다.
 - 펫 GA/GE42개 검사: 오류0·경고0. 전수 GAS 검사는 범위 밖 오류7·경고599로 실패했다. PlayerDefaultAttackData HitPhase 누락2, CharacterPassiveDatabase 중복ID4·Triggered Effect 누락1이며 이번 작업에서 고치지 않았다.
@@ -151,7 +151,7 @@
 - 공중 선택 함수의 호출은 EnemyFlyingAirCircleState의 새 사격 선택과 EnemyFlyingAIController의 급강하 선택 두 경로뿐임을 실제 참조로 확인했다. 이미 진행 중인 모션을 중단하는 호출은 추가하지 않았다.
 - 예약 뒤 신호가 온 경우에는 미확정 슬롯만 반환하고, Attack/Flying_GroundAttack/Flying_Dive에서 실행 중인 슬롯은 유지한다. 공용 Resolve와 지상/비행 슬롯 경계·기존 상태 유지·만료 후 정상 재판단을 PlayMode에서 추가 단언한다.
 
-- 공격 보조 경로 보완 후 기존 EnemyAbilitySelectionPolicyTests **27/27** 통과, 최종 펫 PlayMode **16/16** 재통과. 최종 job은 각각 `f4449c21c00747a091fc1d4f596521b4`, `ba84a1d2c00f411f91b6a7f065a82159`이며 [통합 근거](../../../output/harness/pet-v3-p2-p3-20261114/review.md)에 연결했다. 타입·필드 추가는 Hot Reload 미지원이라 기존 단일 Editor 정상 컴파일을 사용했다.
+- 공격 보조 경로 보완 후 기존 EnemyAbilitySelectionPolicyTests **27/27** 통과, 최종 펫 PlayMode **16/16** 재통과. 최종 job은 각각 `f4449c21c00747a091fc1d4f596521b4`, `ba84a1d2c00f411f91b6a7f065a82159`이며 통합 근거에 연결했다. 타입·필드 추가는 Hot Reload 미지원이라 기존 단일 Editor 정상 컴파일을 사용했다.
 
 - 정리 결과: 이번 근거 폴더 19개 파일 약55KB를 최종·실패 이력으로 보존했다. 최종 로컬 문서 링크51개는 깨진 대상0개다. 이번 단계에서 생성한 삭제 대상 임시 코드·별도 빌드는 없다. 구매 원본·다른 작업 씬·Library/Temp는 보존했다. 기존30 GA/GE에 자동 재직렬화 diff는 없고, Pickup2종의 기본 필드 재직렬화만 되돌렸다.
 

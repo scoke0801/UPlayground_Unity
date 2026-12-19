@@ -105,7 +105,7 @@ Unity **6000.3.21f1 / URP 17.3.0 / Direct3D11 / RTX 3060 Ti** Editor에서 확�
 
 ## 일반화 구현 — 연결부 반영 단계 (2026-11-13)
 
-- 준비표: [20261113-113845-66a6796a](../../output/harness/20261113-113845-66a6796a/review.md). 기존 사용자 변경을 확인하고 보존한다.
+- 준비표: 20261113-113845-66a6796a. 기존 사용자 변경을 확인하고 보존한다.
 - 개체의 비파괴 바인딩과 명시 Renderer/슬롯/제외 검사, PropertyBlock 표현, 채집 입력의 환경 원장 위임을 반영 중이다. 파괴 대상만 원형/잔해/레시피를 요구한다.
 - Terrain Detail 현재 경로는 LakeVillageGroundDetailTool의 인스턴싱·SetDetailLayer다. Terrain당 어댑터 하나와 순수 C# 셀로 중앙 계산/전파/저장에 연결한다. 원본 TerrainData는 런타임 복제하고 원복한다.
 - 컴파일/신규 회귀 검사·실제 보유 에셋 적용·샘플 삭제는 이 단계에서 아직 미확정이다. 과거 55/55는 이 변경의 검증 근거가 아니다.
@@ -153,7 +153,7 @@ RE-G01~14/RE-C01~03은 **사용자 테스트 대기**다. 실제 아트·절단 
 
 Terrain Tree의 자동 GameObject 인계는 미구현이며 현재 Tree 0과 구분한다. 향후 원형 표시/내장 충돌 해제 → 같은 ID/보상 원장의 단일 실물 생성 순서를 지켜야 한다. 원거리 proxy/catch-up·전체 월드 자동 부착·인접 맵 전파·독립 자식 엔티티·낙목 접촉 피해·전체 콘텐츠 게이트는 별도 범위다. 범위 없는 직격 전용 투사체의 풀 반응은 emitter/범위 입력을 저작해야 한다. 낚시/시간 재성장과 환경의 통합 정책도 별도다.
 
-검증용 preview 객체·fixture 프리팹·runtime 재질/텍스처/TerrainData·임시 관찰자 C#/meta는 반환/정리했다. 시작 시 존재한 InitTestScene07609c79-7301-45ee-a1dc-19f869958af6과 다른 작업 변경은 보존했다. Player/Addressables 빌드·커밋은 실행하지 않았다. [분야 위키](../wiki/world-art.md)와 [준비표](../../output/harness/20261113-113845-66a6796a/review.md)로 인계한다.
+검증용 preview 객체·fixture 프리팹·runtime 재질/텍스처/TerrainData·임시 관찰자 C#/meta는 반환/정리했다. 시작 시 존재한 InitTestScene07609c79-7301-45ee-a1dc-19f869958af6과 다른 작업 변경은 보존했다. Player/Addressables 빌드·커밋은 실행하지 않았다. [분야 위키](../wiki/world-art.md)와 준비표로 인계한다.
 
 최종 정리 후 [컴파일 검사](../../output/ReactiveEnvironment/Generalization/compile-checks.json)는 compilationFailed=false·셰이더 오류 0·임시 관찰자 타입 미존재였다. [산출물/소스 해시](../../output/ReactiveEnvironment/Generalization/snapshot-manifest.json) 112파일의 누락/meta 누락 0, [문서 링크](../../output/ReactiveEnvironment/Generalization/document-links.json) 122건의 경로 누락 0을 확인했다. 이 수치는 아트/성능 인수가 아니다.
 
@@ -203,7 +203,7 @@ Terrain Tree의 자동 GameObject 인계는 미구현이며 현재 Tree 0과 구
 
 이번 검증은 소스/에셋 정적 대조, 1차 웹 자료 조사, 명시 조건의 수식 검산, 문서 4개의 로컬 링크 122건 경로/Markdown 앵커 누락 0, 신규 문서 meta 존재 및 UTF-8 대체문자 0 확인이다. Unity 컴파일·EditMode·Play Mode·렌더링·실기 성능 검사는 설계 전용 범위이므로 **미수행**이다. 실제 벌목/KCC/Nav·비 소화·연기/전파·아트 품질은 후속 구현 후 사용자 테스트 대기다. 물 MSAA/RenderGraph의 최근 별도 수정 기록은 [물 상태](toon-water-world.md)를 따르며 이번 화면에서 오류가 남았는지/해결됐는지 확인하지 않았다.
 
-[월드 위키](../wiki/world-art.md)와 [준비표](../../output/harness/20261113-132204-2ac83e3c/review.md)로 인계한다. 임시 테스트/캡처는 만들지 않았고 준비표는 문서 변경 범위와 검증 한계의 근거로 보존한다. Player/Addressables 빌드·커밋은 실행하지 않았다.
+[월드 위키](../wiki/world-art.md)와 준비표로 인계한다. 임시 테스트/캡처는 만들지 않았고 준비표는 문서 변경 범위와 검증 한계의 근거로 보존한다. Player/Addressables 빌드·커밋은 실행하지 않았다.
 
 ## 연출 구현 — 진단·연결 단계 (2026-11-13)
 
@@ -215,7 +215,7 @@ Terrain Tree의 자동 GameObject 인계는 미구현이며 현재 Tree 0과 구
 - P_Fire는 URP였고 P_Smoke/먼지는 레거시였다. 프로젝트 복사본의 URP 재질·입자 상한·world-space·무자동재생을 저작했다. 기존 GameObjectManager FX 갱신에서 대여/자연 반환을 처리한다. 파일 존재만으로 미술 인수하지 않는다.
 - 같은 snapshot의 연소 표현, 명중/채집 공용 피드백, 시각 자식 반응, 국소 3단계 상처, 가속 낙하의 실제 각도 substep, Terrain 패치 VFX를 연결했다. 효과·소리는 상태/보상을 작성하지 않는다. 모델 절단 접합·이펙트·사운드 최종 품질과 KCC/Nav는 사용자 테스트 대기다.
 
-준비표: [20261113-132753-64b92438](../../output/harness/20261113-132753-64b92438/review.md). 연출 프로필·효과 wrapper 저작 후 현재 변경본 검증을 진행한다. 과거 77/77은 현재 통과 수에 합산하지 않는다.
+준비표: 20261113-132753-64b92438. 연출 프로필·효과 wrapper 저작 후 현재 변경본 검증을 진행한다. 과거 77/77은 현재 통과 수에 합산하지 않는다.
 
 ## 연출 구현 최종 검증 — 2026-11-13
 
@@ -251,7 +251,7 @@ Unity 6000.3.21f1의 현재 소스 관련 EditMode **64/64, 실패/건너뜀 0**
 
 물 MSAA/RenderGraph 오류는 이 물 없는 preview에서 재현하지 않았다. 실제 물 월드 렌더링 인수는 미수행이며 오류 프레임은 입자/깊이/알파 인수 근거에서 제외한다. 별도 물 작업을 해결한 것으로 보고하지 않는다.
 
-이번 작업은 임시 C# 관찰자·샘플 씬·Player 사본을 만들지 않았다. preview 객체/런타임 효과/서비스는 반환·정리했다. 시작 시 미커밋 상태 기록과 수정 전 프로젝트 자산 사본, 테스트 상세/작은 촬영/원본 출처·해시·링크 결과를 보존한다. 사용자 변경이 든 사본은 커밋되지 않아 삭제하지 않는다. Player/Addressables 빌드·커밋은 실행하지 않았다. [월드 위키](../wiki/world-art.md)와 [준비표](../../output/harness/20261113-132753-64b92438/review.md)로 인계한다.
+이번 작업은 임시 C# 관찰자·샘플 씬·Player 사본을 만들지 않았다. preview 객체/런타임 효과/서비스는 반환·정리했다. 시작 시 미커밋 상태 기록과 수정 전 프로젝트 자산 사본, 테스트 상세/작은 촬영/원본 출처·해시·링크 결과를 보존한다. 사용자 변경이 든 사본은 커밋되지 않아 삭제하지 않는다. Player/Addressables 빌드·커밋은 실행하지 않았다. [월드 위키](../wiki/world-art.md)와 준비표로 인계한다.
 
 문서/준비표 7종의 로컬 링크/Markdown 앵커 **174건, 경로·앵커 누락 0**을 확인했다([링크 결과](../../output/ReactiveEnvironment/Presentation/document-links.json)). 최종 소스·자산·meta는 [해시 목록](../../output/ReactiveEnvironment/Presentation/snapshot-manifest.json), 자산 보존/출처는 [목록](../../output/ReactiveEnvironment/Presentation/assets.txt)을 따른다.
 
@@ -364,7 +364,7 @@ GAS 전수 검사는 오류7·경고599: PlayerDefault의 빈 Ability/Ultimate �
 정규 씬은 저장하거나 변환하지 않았고 최종 조회 dirty=False, Edit Mode다. 씬151MB와 기존 사용자 변경이 포함된 before 보호 사본, 전수 조사 JSON, 결과 JSON은 output/ReactiveEnvironment/WorldIntegration-20261113에 재개·복구 근거로 보존한다. 새 Player/Addressables 빌드·임시 프로젝트 사본·추가 Editor는 만들지 않았다. 기존 사용자 InitTestScene 파일은 보존했다. 실제 RE-W01~08/F01~06/L01~07의 일반 입력·정규 폭풍·지역 왕복·저장·KCC/Nav·목표 기기 성능·최종 미술/청감은 사용자 테스트 대기 또는 W 전환 미수행이다.
 
 
-최종 재검증: 수면 접점/열0, 미리보기 전환 뒤에도 이미 확정한 실제 섬광 접점 유지, 명시 Terrain 논리층 우선·다른 지역 수면 모호성 거부를 반영했다. 현재 소스의 EditMode38/38와 PlayMode2/2 통과. 기존 Staff 단독 fixture에는 IActorObjectService 미등록 경고1이 남아 있으며, 새 낙뢰 fixture 출력은 비어 있다. 경고까지0이라고 보고하지 않는다. [실제 에셋/천둥 연결 조회](../../output/ReactiveEnvironment/WorldIntegration-20261113/asset-audit.txt), [GAS 오류 원본](../../output/ReactiveEnvironment/WorldIntegration-20261113/gas-validation.txt), [최종 준비표](../../output/harness/20261113-165936-dcee960a/review.md). 기존 사용자 변경과 전환 재개 자료 약205MB를 보존하고 초기/잘못된 준비표3개만 정리했다([기록](../../output/ReactiveEnvironment/WorldIntegration-20261113/cleanup.json)).
+최종 재검증: 수면 접점/열0, 미리보기 전환 뒤에도 이미 확정한 실제 섬광 접점 유지, 명시 Terrain 논리층 우선·다른 지역 수면 모호성 거부를 반영했다. 현재 소스의 EditMode38/38와 PlayMode2/2 통과. 기존 Staff 단독 fixture에는 IActorObjectService 미등록 경고1이 남아 있으며, 새 낙뢰 fixture 출력은 비어 있다. 경고까지0이라고 보고하지 않는다. [실제 에셋/천둥 연결 조회](../../output/ReactiveEnvironment/WorldIntegration-20261113/asset-audit.txt), [GAS 오류 원본](../../output/ReactiveEnvironment/WorldIntegration-20261113/gas-validation.txt), 최종 준비표. 기존 사용자 변경과 전환 재개 자료 약205MB를 보존하고 초기/잘못된 준비표3개만 정리했다([기록](../../output/ReactiveEnvironment/WorldIntegration-20261113/cleanup.json)).
 
 문서 종료 검사: 갱신 문서5개의 로컬 링크/앵커208건 누락0, git diff --check 통과. 최종 Console 오류 조회0건이며 Staff fixture의 별도 서비스 경고1은 위 기록을 유지한다.
 
@@ -428,7 +428,7 @@ Terrain은 실제 `WorldThemesABC/Terrain.asset`의 10층·각 1024×1024 픽셀
 
 LakeVillageWorld 디스크 SHA256은 이전 보호 사본과 동일한 `0C0209FAD870C1CA7E08FB2618FFF3B5CB2B5D061FF78E47BA0A12733D00FC69`다. 열린 씬 dirty=False·Edit Mode를 확인했으며 원본·구매 에셋·기존 `.meta`·배치/저장 ID는 수정하지 않았다. 시작 상태는 [기록](../../output/ReactiveEnvironment/Continuation-20261113/start-status.txt)에 보존했다. 다른 작업의 콘텐츠/셰이더/도구 변경을 원복하지 않았다. Player/Addressables 빌드·커밋·추가 Editor는 실행하지 않았다. 복구 후보와 보호 사본은 확인/재개 자료로 보존하며, 이번 중복 초기 조사 JSON만 정리 대상으로 삼는다.
 
-후속 종료 확인: 최종 조사기(채집 검토 분리 포함)에서 EditMode107/107을 다시 확인했다. Console의 저장 호환 거부 오류1은 `TerrainRangeBurnSaveReloadAndPartitionFailurePreserveSource`의 `LogAssert.Expect`에 대응하는 예상 오류이며, 전체 Console 오류0으로 보고하지 않는다. 문서4개 로컬 링크/앵커211건 누락0·잘못된 앵커0, 대상 diff --check 통과. [최종 준비표](../../output/harness/20261113-174714-05f6f43c/review.md)와 [부산물 정리](../../output/ReactiveEnvironment/Continuation-20261113/cleanup.json)를 보존했다. 이번 중복 초기 조사본42MB만 삭제했고, 이번 재개 자료는 약172MB다. 기존 WorldIntegration 보호 사본에는 손대지 않았다.
+후속 종료 확인: 최종 조사기(채집 검토 분리 포함)에서 EditMode107/107을 다시 확인했다. Console의 저장 호환 거부 오류1은 `TerrainRangeBurnSaveReloadAndPartitionFailurePreserveSource`의 `LogAssert.Expect`에 대응하는 예상 오류이며, 전체 Console 오류0으로 보고하지 않는다. 문서4개 로컬 링크/앵커211건 누락0·잘못된 앵커0, 대상 diff --check 통과. 최종 준비표와 [부산물 정리](../../output/ReactiveEnvironment/Continuation-20261113/cleanup.json)를 보존했다. 이번 중복 초기 조사본42MB만 삭제했고, 이번 재개 자료는 약172MB다. 기존 WorldIntegration 보호 사본에는 손대지 않았다.
 ## LakeVillageWorld 식생 반응 연결 재확인 — 2026-11-14
 
 사용자의 식생 적용 여부 질문에 따라 열린 LakeVillageWorld의 현재 Play Mode 상태를 Unity MCP 읽기 전용 조회로 확인했다. 플레이를 정지하거나 씬·프리팹·TerrainData를 변경/저장하지 않았다.
@@ -507,7 +507,7 @@ Collect의 전환 단위 후보는16,065개다. 이 수를 검수 완료한 독�
 
 최종 씬273,555,090바이트, 원본 보호 사본151,817,598바이트와 전수 조사61,860,705바이트는 사용자 미커밋/원본 대응을 보존하므로 유지한다. 일회성 비용 측정2개·시작/최종 적용 조립 스크립트2개와 재생성 가능한 중간 ShaderGraph 출력4개만 제거했다. 원본·메타·현재 산출물·실행/실패 근거와 재사용 감사 스크립트는 보존했다. 다른 작업의 파일·Editor 사용을 보존하고 테스트/컴파일/Play 중에는 대기했다. Player/Addressables 빌드·커밋·잠금/Library/Temp 삭제는 하지 않았다. [월드 위키](../wiki/world-art.md).
 
-최종 [준비표/단계 인계](../../output/harness/20261114-194121-292da023/review.md)·[정리 기록](../../output/ReactiveEnvironment/VegetationConversion-20261114/cleanup.json)·[Terrain 원본 dependency/밀도 최종 대조](../../output/ReactiveEnvironment/VegetationConversion-20261114/terrain-original-final.txt)를 연결한다. Terrain GUID/dependency hash는 전환 전과 같고10층 밀도 합520,856·Tree0을 유지한다.
+최종 준비표/단계 인계·[정리 기록](../../output/ReactiveEnvironment/VegetationConversion-20261114/cleanup.json)·[Terrain 원본 dependency/밀도 최종 대조](../../output/ReactiveEnvironment/VegetationConversion-20261114/terrain-original-final.txt)를 연결한다. Terrain GUID/dependency hash는 전환 전과 같고10층 밀도 합520,856·Tree0을 유지한다.
 
 ## 성능 검증 게이트 진행 — 2026-11-14
 

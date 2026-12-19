@@ -5,12 +5,12 @@
 - 사용자 요청: 웹 조사 후 명시적인 상승·하강 키 매핑 없이 현재 조작 개선.
 - 조사 단계 완료: [ABZÛ 개발진 원문](https://giantsquidstudios.com/Fluid-Motion-in-ABZU)의 조작 지연과 상승·하강 보정 설명을 확인했다. 프로젝트 채택 범위와 초기 조정값은 [통합 설계](../../Assets/docs/design/world-art/environment/TOON_WATER_EXISTING_INTEGRATION.md#시선-기반-수직-반응-개선)에 반영했다. 기존 자동 카메라 리센터는 접지 조건을 요구하므로 수영 중 자동 정렬 문제로 단정하거나 카메라 코드를 수정하지 않는다.
 - 판정: 구현 반영·정상 컴파일·관련 EditMode89/89·Unity 실제 연결17/17 통과. 실제 조작 감각은 SS01~SS05 사용자 테스트 대기.
-- 구현: [공통 SO](../../Assets/10.Datas/Player/PlayerSwimSteeringSettings.asset)로 수평 여유6→4도·배율1.6→2.6·진입대기0.25→0.1초·수직수렴10→14/s를 적용했다. Player 계열4개와 Preview13개 프리팹에 같은 SO를 연결했다. 프리팹은 Git 추적 밖이며 [연결 목록](../../output/SwimSteeringImprovement/prefab-paths.json)으로 범위를 보존한다. 기존 개별 직렬화 값은 프로필 없는 콘텐츠의 호환값으로 보존한다. 모션·스태미나 진입 조건과 기존 키 계약은 유지한다.
+- 구현: [공통 SO](../../Assets/10.Datas/Player/PlayerSwimSteeringSettings.asset)로 수평 여유6→4도·배율1.6→2.6·진입대기0.25→0.1초·수직수렴10→14/s를 적용했다. Player 계열4개와 Preview13개 프리팹에 같은 SO를 연결했다. 프리팹은 Git 추적 밖이며 연결 목록으로 범위를 보존한다. 기존 개별 직렬화 값은 프로필 없는 콘텐츠의 호환값으로 보존한다. 모션·스태미나 진입 조건과 기존 키 계약은 유지한다.
 - 연결: Unity MCP Edit Mode·정규 LakeVillageWorld 조회 성공. 새 필드·SO와 allowlist 밖 수영 메서드 수정은 Hot Reload 미지원이므로 정상 컴파일 대상이다. 실제 조작 인수는 아직 사용자 테스트 대기다.
-- 1차 검증: 정상 컴파일·Domain Reload 후 MCP 복귀 확인. 관련 EditMode88건 중87통과·1실패·건너뜀0([원본 결과](../../output/SwimSteeringImprovement/editmode-initial.json)). 쿼터니언에서 복원한22도 시선이 경계보다 미세하게 커져 잠수 의도가 켜지는 실패였다. `IsDiveIntent`에 `Mathf.Approximately` 경계 동등성 검사를 추가했고, 공통 SO가 기존 개별6개 값보다 우선하는 검사와 경계 반올림 회귀 케이스도 보완했다.
-- 최종 검증: 후속 정상 컴파일·Domain Reload 완료와 MCP 복귀, Console 오류0, `scriptCompilationFailed=false`를 확인했다. PlayerSwimTests·PlayerCharacterInputsTests·WaterfallCurrentTests·WaterSurfaceQueryTests의 EditMode **89/89 통과**, 실패/건너뜀0([MCP 원본 결과](../../output/SwimSteeringImprovement/editmode-final.json)). NUnit XML을 별도 확보하거나 Play Mode 입력을 실행한 결과가 아니다.
-- Unity 연결: 실제 로드한 공통 SO와 프리팹17개 모두 동일 참조, 현재 정규 LakeVillageWorld의 Player도 동일 참조임을 확인했다([Unity 원본 조회](../../output/SwimSteeringImprovement/unity-prefab-audit.json)). 씬·SO 모두 dirty=false이며 씬 저장은 하지 않았다. [파일·meta·해시 검사](../../output/SwimSteeringImprovement/prefab-file-audit.json), `git diff --check` 통과. 검증 중 기존 SO/프리팹을 저장·재직렬화하지 않았다.
-- 범위·정리: [최종 준비표](../../output/harness/20261114-114444-2f633adb/review.md). 최초/중간 준비표는 단계 기록으로 보존하며 최종 범위는 Rules·프로필·테스트와 프리팹17개를 포함한다. `output/SwimSteeringImprovement/`의 결과 JSON·연결 목록만 근거로 보존하고 삭제할 임시 소스·빌드·캐시·캡처는 만들지 않았다. 기존 미추적 아트·씬·scratchpad와 작업 도중 나타난 다른 문서 변경은 보존했다. Player/Addressables 빌드·커밋은 실행하지 않았다.
+- 1차 검증: 정상 컴파일·Domain Reload 후 MCP 복귀 확인. 관련 EditMode88건 중87통과·1실패·건너뜀0(원본 결과). 쿼터니언에서 복원한22도 시선이 경계보다 미세하게 커져 잠수 의도가 켜지는 실패였다. `IsDiveIntent`에 `Mathf.Approximately` 경계 동등성 검사를 추가했고, 공통 SO가 기존 개별6개 값보다 우선하는 검사와 경계 반올림 회귀 케이스도 보완했다.
+- 최종 검증: 후속 정상 컴파일·Domain Reload 완료와 MCP 복귀, Console 오류0, `scriptCompilationFailed=false`를 확인했다. PlayerSwimTests·PlayerCharacterInputsTests·WaterfallCurrentTests·WaterSurfaceQueryTests의 EditMode **89/89 통과**, 실패/건너뜀0(MCP 원본 결과). NUnit XML을 별도 확보하거나 Play Mode 입력을 실행한 결과가 아니다.
+- Unity 연결: 실제 로드한 공통 SO와 프리팹17개 모두 동일 참조, 현재 정규 LakeVillageWorld의 Player도 동일 참조임을 확인했다(Unity 원본 조회). 씬·SO 모두 dirty=false이며 씬 저장은 하지 않았다. 파일·meta·해시 검사, `git diff --check` 통과. 검증 중 기존 SO/프리팹을 저장·재직렬화하지 않았다.
+- 범위·정리: 최종 준비표. 최초/중간 준비표는 단계 기록으로 보존하며 최종 범위는 Rules·프로필·테스트와 프리팹17개를 포함한다. `output/SwimSteeringImprovement/`의 결과 JSON·연결 목록만 근거로 보존하고 삭제할 임시 소스·빌드·캐시·캡처는 만들지 않았다. 기존 미추적 아트·씬·scratchpad와 작업 도중 나타난 다른 문서 변경은 보존했다. Player/Addressables 빌드·커밋은 실행하지 않았다.
 
 ### 사용자 직접 확인 — SS01~SS05 모두 사용자 테스트 대기
 
@@ -56,7 +56,7 @@
 - 시계열 실제 렌더: 동일 카메라·MSAA4·1280×720에서 [0초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-00.png)·[3초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-03.png)·[6초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-06.png)·[9초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-09.png)·[12초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-12.png)5건 통과. 모두 색4/깊이4·Body1/Cell94·자홍색0·카메라 전역 플래그 복구. PNG를 직접 열어 흰 띠 없이 지형을 따라 물선이 이동함을 확인했다. [메타데이터](../../output/ToonWaterWorld/ShoreWaveResearch/phase-captures.json). EditMode에서 속도/시계 비를 임시 조정해 위상을 주입하고 finally에서 SO 속도2.4/1.8을 복구했다. 실제 플레이 녹화나 동일 날씨/TPS 구도의 인수 결과가 아니다. 렌더 요청 CPU 시간은 GPU/FPS 측정이 아니다.
 - 성능/인수 경계: 시각 수면 삼각형이 기존 대비약4.46배다. GPU 광학 셀94와 CPU 쿼리 원본은 유지하지만 실기 GPU 비용·최대 해상도/장시간 성능은 미측정이다. 이번에 Editor Play Mode 입력·실제 비 상태의 최종 미술·수영 경계 체감은 수행하지 않았다. Player/Addressables 빌드·커밋은 실행하지 않았다.
 - 인수 절차 **WS07**: 정규 호수의 사용자 지적 물가(대략 x980,z745)에서 카메라를 고정하고15초 관찰한다. 물선이 지형 경사에 따라 조금씩 전진/후퇴하고 옆 구간이 동시에 같은 모양으로 움직이지 않아야 한다. 흰 테두리·등간격 scallop·톱니/깜빡임·색 띠가 보이면 실패. 맑은 날/비, 눈높이/상부 시점에서 각각 확인하고 얕은 물 걷기→수영 진입도 확인한다. 결과는 `WS07 / 통과·실패·미수행 / 날씨·위치·입력 / 실제 증상·화면`으로 회신한다. **사용자 테스트 대기**.
-- 보존·정리: [최종 준비표](../../output/harness/20261113-143722-554a9768/review.md), [조사 단계 준비표](../../output/harness/20261113-143142-4ae1b6b1/review.md). 수정 전 정규 씬150,984,854바이트와 SO는 `output/ToonWaterWorld/ShoreWaveResearch/`에 보존했다(기존 미커밋 상태 포함). 원본 시각 메시·쿼리·구매 자산·다른 작업 변경은 보존한다. 검사 카메라/RT는 finally에서 해제했고 빌드·캐시·임시 검사 소스는 만들지 않았다. 최초 자연 시계 촬영 Shore-A는 구도 탐색 근거, 최종 위상 판정은 Phase 파일을 사용한다.
+- 보존·정리: 최종 준비표, 조사 단계 준비표. 수정 전 정규 씬150,984,854바이트와 SO는 `output/ToonWaterWorld/ShoreWaveResearch/`에 보존했다(기존 미커밋 상태 포함). 원본 시각 메시·쿼리·구매 자산·다른 작업 변경은 보존한다. 검사 카메라/RT는 finally에서 해제했고 빌드·캐시·임시 검사 소스는 만들지 않았다. 최초 자연 시계 촬영 Shore-A는 구도 탐색 근거, 최종 위상 판정은 Phase 파일을 사용한다.
 
 ### 물가 경계 사용자 재지적
 
@@ -90,7 +90,7 @@
 
 - 기존 다수 미커밋 변경은 보존한다. 구매 원본·물고기 애니메이션은 수정하지 않는다.
 - 정규 씬은 Git 추적 밖이므로 수정 전 `output/ToonWaterWorld/SwimInteractionFix/LakeVillageWorld.before.unity`(150,903,933바이트)를 보관한다. 기존 사용자 상태를 포함하므로 자동 삭제하지 않는다.
-- 최종 범위 준비표: [review](../../output/harness/20261113-133359-d3a26ca6/review.md). 최초 [준비표](../../output/harness/20261113-132339-c9d2270c/review.md)는 조사 단계 근거로 유지한다. Player·Addressables 빌드와 커밋은 실행하지 않는다.
+- 최종 범위 준비표: review. 최초 준비표는 조사 단계 근거로 유지한다. Player·Addressables 빌드와 커밋은 실행하지 않는다.
 - 중간 Rain-On/Off PNG와 최종 PNG는 원거리 과도한 반짝임 수정 전후 비교 근거로 보존한다. 최종 판정은 `Final` 파일을 사용한다. 검사 카메라·임시 재질/RT는 기존 검사기의 finally에서 해제했고 강수 주입은 복구했다. 삭제할 빌드·프로젝트 사본·도구 캐시는 만들지 않았다.
 
 ## 사용자 직접 테스트 — 사용자 테스트 대기

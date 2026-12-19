@@ -22,7 +22,7 @@
 
 최종 씬 저장은 15:40:49 파일 시각으로 확인했다. Editor의 import/reload와 stdio 응답 유실이 반복되어 단일 호출의 반환만으로 성공을 판단하지 않았으며 실제 저장 파일과 검사 TSV를 대조했다. 두 번째 모션은 기존 씬 인스턴스 override가 남아 있던 것을 마지막 저장에서 명시적으로 다시 연결했다. 이후 실제 일과 재생은 미검증이다.
 
-마지막 Unity 조회에서 `playing=false`, 두 번째 작업점 `Motion=LW_CargoInspect_MorganCart`, `scene.isDirty=false`를 확인했다. 씬은 프리팹 상속 참조를 사용하므로 씬 텍스트에 새 MotionSet GUID가 직접 나타나는지로 연결 성공을 판단하지 않는다. [준비표·인계](../../../output/harness/20261115-152541-7ff4bfe7/review.md).
+마지막 Unity 조회에서 `playing=false`, 두 번째 작업점 `Motion=LW_CargoInspect_MorganCart`, `scene.isDirty=false`를 확인했다. 씬은 프리팹 상속 참조를 사용하므로 씬 텍스트에 새 MotionSet GUID가 직접 나타나는지로 연결 성공을 판단하지 않는다. 준비표·인계.
 
 이 수치는 정해진 작업점에서 재생한 모델의 손바닥 중심 오차다. 실제 접근 오차·블렌드·KCC 높이·장갑 전체·손가락 관통을 자동으로 통과시키는 수치가 아니다. 실제 일과 관찰 결과는 아래에 별도로 기록한다. 사용자 미술 인수·대화/중단/전체 동선은 별도다.
 

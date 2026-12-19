@@ -60,7 +60,7 @@
 
 ### 검증·제한
 
-최종 `dotnet build UPlayGround.Combat.Tests.csproj --no-restore --nologo -v:q`는 오류 0·경고 26, 11.92초로 통과했다. Data/Actor/관련 테스트 어셈블리의 소스 컴파일이며 Unity 정상 컴파일·테스트 실행을 대체하지 않는다. [원본 로그](../../output/harness/20261117-221549-4bd8e873/compile-final.log) · [검증 구분](npc-work-alignment-expansion-validation.json).
+최종 `dotnet build UPlayGround.Combat.Tests.csproj --no-restore --nologo -v:q`는 오류 0·경고 26, 11.92초로 통과했다. Data/Actor/관련 테스트 어셈블리의 소스 컴파일이며 Unity 정상 컴파일·테스트 실행을 대체하지 않는다. 원본 로그 · [검증 구분](npc-work-alignment-expansion-validation.json).
 
 [저장 연결 검사](npc-work-alignment-expansion-bindings.json): SO 4개·프리팹 참조 5개·GUID·재생 전 모드 일치 확인. Joy/Hazel/Morgan의 추적 프리팹 변경은 각각 1/1/2줄이다. 소담 원본 프리팹은 Git 무시 대상이므로 Git diff에 나타나지 않지만 Brain 참조 1줄이 실제 파일에 반영되어 있음을 검사했다. 해당 prefab/meta와 기존 외형은 보존하며 강제 Git 추가하지 않았다.
 

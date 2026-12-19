@@ -797,7 +797,7 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 
 ## 권역 공간 재작업
 
-**2026-11-26 구현 반영.** 사용자가 기존 17장 전체를 블록아웃 미만으로 판단했다. 사진을 다시 보고 개발사 공개 자료에서 지역별 공간 기준을 조사했다. 중앙 본선과 여덟 권역의 주요 접근 지점에 적용했다. [기존 사진 보고서](../../output/RiverBasinWorld/Acceptance/river-basin-work-area.html) · [지역별 참고 사례와 에셋 선택](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_REGION_CONCEPT_DESIGN.md#상용-월드-사례와-재작업-기준) · [수정 전후 14구도와 12시·19시 4구도](river-basin-redress-evidence/index.html)
+**2026-11-26 구현 반영.** 사용자가 기존 17장 전체를 블록아웃 미만으로 판단했다. 사진을 다시 보고 개발사 공개 자료에서 지역별 공간 기준을 조사했다. 중앙 본선과 여덟 권역의 주요 접근 지점에 적용했다. 기존 사진 보고서 · [지역별 참고 사례와 에셋 선택](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_REGION_CONCEPT_DESIGN.md#상용-월드-사례와-재작업-기준) · [수정 전후 14구도와 12시·19시 4구도](river-basin-redress-evidence/index.html)
 
 | 구간 | 저장한 변경과 확인 사항 |
 |---|---|
@@ -835,7 +835,7 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 
 **RB-B1-ART-01 · 사용자 테스트 대기.** 대상 씬의 낮 기본 TPS에서 B3 쪽으로부터 석교에 접근한다. 걷거나 달릴 때 목서 사이에서 길과 교량이 함께 보이는지, 양안 접속부에서 발이나 카메라가 걸리는지 확인한다. 이어서 지도·마커 없이 성채 방향을 고른다. 해질녘·안개에서도 표지와 회색 오르막이 구분되는지 확인한다. `RB-B1-ART-01 / 시간·구간 / 통과·실패·미수행 / 실제 결과 / 화면`으로 기록한다.
 
-**백업과 Editor 상태.** 작업 전 [디스크 씬](../../output/river-basin-b1-art-20261125/disk-before.unity)과 [열린 씬](../../output/river-basin-b1-art-20261125/open-before.unity)을 각각 백업했다. Editor Play를 종료하고 저장 데이터를 대조했다. 구매 원본은 기존 참조를 사용했고 변경한 판석은 파생 에셋에 저장했다. Player·Addressables 빌드와 커밋은 미수행이다. [종료 상태와 해시 대조](river-basin-b1-art-evidence/editor-session.txt)
+**백업과 Editor 상태.** 작업 전 디스크 씬과 열린 씬을 각각 백업했다. Editor Play를 종료하고 저장 데이터를 대조했다. 구매 원본은 기존 참조를 사용했고 변경한 판석은 파생 에셋에 저장했다. Player·Addressables 빌드와 커밋은 미수행이다. [종료 상태와 해시 대조](river-basin-b1-art-evidence/editor-session.txt)
 
 ### B3 현수교와 E2 갈림길 아트 패스
 
@@ -860,7 +860,7 @@ Unity 반영과 확인 항목은 [산정호와 세계수 마을 구현](#산정�
 
 **RB-B3-ART-01 · 사용자 테스트 대기.** 대상 씬의 기본 TPS로 마을에서 B3 방향을 따라 간다. 지도와 마커를 끄고 갈림길에서 다리와 하강로를 각각 찾는다. 다리 입구와 발판 사이에서 지표가 끊겨 보이거나 조작이 걸리는지 확인한다. E2로 내려갔다가 같은 갈림길로 돌아오며 방향을 놓친 지점을 남긴다. 야간과 안개에서 이정표 및 하강로 가독성은 별도 확인한다. `RB-B3-ART-01 / 시간·구간 / 통과·실패·미수행 / 실제 결과 / 화면`으로 기록한다.
 
-**백업과 Editor 상태.** 작업 전 [디스크 씬](../../output/river-basin-b3-art-20261125/disk-before.unity)과 [열린 씬](../../output/river-basin-b3-art-20261125/open-before.unity)을 각각 백업했다. 새 판재와 길 메시를 권역용 에셋에 저장했다. 기존 씬 인스턴스에만 발판, 이정표, 관목 보정을 적용했다. 작업 중 시작한 Play를 종료했고 종료 전후 Console 오류는 0건이다. Player·Addressables 빌드는 미수행이다. [Editor 종료 상태와 저장 데이터 해시 대조](river-basin-b3-art-evidence/editor-session.txt)
+**백업과 Editor 상태.** 작업 전 디스크 씬과 열린 씬을 각각 백업했다. 새 판재와 길 메시를 권역용 에셋에 저장했다. 기존 씬 인스턴스에만 발판, 이정표, 관목 보정을 적용했다. 작업 중 시작한 Play를 종료했고 종료 전후 Console 오류는 0건이다. Player·Addressables 빌드는 미수행이다. [Editor 종료 상태와 저장 데이터 해시 대조](river-basin-b3-art-evidence/editor-session.txt)
 
 ### 시작의 마을 몬스터 외형 테스트 배치
 
@@ -1011,7 +1011,7 @@ Unity 임시 장면에서 카메라와 배치를 고정해 기존 Farm 계열 �
 - **BUG-SV-01 · S3 · 사용자 제보.** “시작의 마을 진입 후, 보여지는 식생들이 파괴 가능한 환경 식생이 아니야.” 시작 마을에 들어가 일반 수목과 관목에 접근해 기본 공격했을 때 기존 벌목·환경 파괴가 동작하는 것이 기대 결과다. 사용자 캡처 1건을 받았으며 재현 빈도, 회귀 시점, 사용 무기·저장 슬롯·입력 장치는 미확인이다.
 
 - **구현 반영.** 시작 필드 계층 전체와 마을·서안길 인접 구간(X 2200~2520, Z 875~1125)의 직접 배치 식생을 점검했다. 목서 4종 99그루는 기존 반응형 벌목 프리팹으로 교체했다. 관목 67개와 꽃·갈대·억새 31개는 기존 인스턴스에 환경 반응을 연결했다. 꽃·갈대에 기존 바람·알파 설정을 복사한 반응형 재질 2개를 추가했다. 충돌체가 있는 갈대의 형상은 연료 소진 후에도 유지된다. 같은 구간에 지형 수목 인스턴스는 없었고, 실물 메시가 없는 키 큰 풀 인스턴스 4개는 전환 대상에서 제외했다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [목서 프리팹](../../Assets/03.Prefabs/Environment/ReactiveTrees) · [식생 저작 지침](../../Assets/docs/guide/REACTIVE_ENVIRONMENT_AUTHORING_GUIDE.md)
-- **Editor 구성 검사 통과.** 교체 전후 목서의 월드 변환, LOD 메시와 전환 높이가 일치했다. 저장 후 씬을 다시 열어 대상 197개의 날씨·표면·피격 구성과 씬 배치 ID를 검사했다. 구성 오류와 중복 ID는 0건이었다. [적용 후 Scene View](../../output/harness/20261129-111026-0aec023a/starter-vegetation-scene-view.png)
+- **Editor 구성 검사 통과.** 교체 전후 목서의 월드 변환, LOD 메시와 전환 높이가 일치했다. 저장 후 씬을 다시 열어 대상 197개의 날씨·표면·피격 구성과 씬 배치 ID를 검사했다. 구성 오류와 중복 ID는 0건이었다. 적용 후 Scene View
 - **사용자 테스트 대기.** `SV-01` 테스트 슬롯으로 시작의 마을에 들어가 우물·서안길 목서 줄기를 기본 공격한다. 피격과 벌목이 진행되고 쓰러진 자리와 이동 충돌이 일치하는지 확인한다. `SV-02` 같은 경로에서 관목·갈대에 불과 비가 닿을 때 젖음·연소·그을림을 확인한다. 실패 시 항목 ID, 시작 상태와 입력 장치, 위치, 화면 또는 Console 로그를 남긴다.
 
 - **BUG-SV-01 · 구현 반영.** 기본 시작 맵 RiverBasin4km에서 관목에는 연소·젖음만 연결돼 있었고, 서안의 나무 3그루와 B3 방향 단구의 나무 80그루가 기존 전환 범위에서 빠져 있었다. 해당 나무를 기존 벌목 목서 프리팹으로 교체하고 배치 위치·회전·수관 높이를 맞췄다. 호숫가 큰 나무와 자작나무는 벌목 가능한 목서로 교체되어 외형이 달라진다. 기존 목서 관목 67개와 서안 관목 1개는 원래 외형을 유지하고 내구도가 소진되면 지상부가 사라지도록 연결했다. 기존 관목의 저장 정의 ID와 배치 ID를 유지했다. [시작 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [목서 관목 프로필](../../Assets/10.Datas/Environment/Profiles/BreakableOsmanthusShrub.asset) · [서안 관목 프로필](../../Assets/10.Datas/Environment/Profiles/BreakableValleyShrub.asset)
@@ -1089,7 +1089,7 @@ Unity 임시 장면에서 카메라와 배치를 고정해 기존 Farm 계열 �
 
 **RB-LAKE-ART-01 · 사용자 테스트 대기.** 지정 프리뷰를 직접 열어 기본 TPS로 Play한다. 12:00에 우물 곁에서 두 출구를 각각 찾고, 18:33에 어부집과 가게의 입구가 구별되는지 본다. 22:00에는 지도와 마커 없이 새로 시작해 먼저 물가를 찾고 마을로 돌아와 B3 쪽 흙길에 접속한다. 목적지를 놓치거나 지도를 열게 된 첫 위치를 화면과 함께 남긴다. 결과는 `RB-LAKE-ART-01 / 시간대·구간 / 통과·실패·미수행 / 실제 결과 / 화면`으로 기록한다.
 
-**백업과 Editor 상태.** 작업 전 디스크와 열린 씬을 각각 [디스크 백업](../../output/river-basin-lake-village-20261125/RiverBasin4km.disk-before.unity), [열린 씬 백업](../../output/river-basin-lake-village-20261125/RiverBasin4km.open-before.unity)에 저장했다. 시작 시 열린 씬은 대상 한 개, Edit Mode, 미저장 변경 0건이었으며 두 백업의 SHA-256이 같다. 새 메시만 권역용 에셋에 넣어 구매 원본을 보존했다. 작업 중 시작한 Play를 종료했고 마지막 씬 사본의 해시가 디스크와 일치한다. 종료 직전과 직후 Console 오류는 각각 0건이다. [작업 종료 상태와 저장 슬롯 해시 비교](river-basin-lake-village-evidence/editor-session.txt)
+**백업과 Editor 상태.** 작업 전 디스크와 열린 씬을 각각 디스크 백업, 열린 씬 백업에 저장했다. 시작 시 열린 씬은 대상 한 개, Edit Mode, 미저장 변경 0건이었으며 두 백업의 SHA-256이 같다. 새 메시만 권역용 에셋에 넣어 구매 원본을 보존했다. 작업 중 시작한 Play를 종료했고 마지막 씬 사본의 해시가 디스크와 일치한다. 종료 직전과 직후 Console 오류는 각각 0건이다. [작업 종료 상태와 저장 슬롯 해시 비교](river-basin-lake-village-evidence/editor-session.txt)
 
 ### 4km 지역 콘셉트 재검토
 
@@ -1332,7 +1332,7 @@ Play를 종료하고 대상 씬 한 개, 미저장 변경 0건, 기존 저장 �
 ### 4km B1 수중 합성 개선
 
 - **구현 반영.** 수면 아래의 Fresnel 반사율을 물과 공기의 굴절률로 계산해 임계각에서 전반사로 연속적으로 이어지게 했다. 반사 방향에 따라 먼 물의 산란색에서 얕은 물의 색으로 이어진다. 이 계산은 관리 수역의 공통 셰이더에 적용된다. B1이 사용하는 [UpperOptics](../../Assets/10.Datas/World/ToonWater/UpperOptics.asset)는 남색 위주의 산란과 흡수를 청록 쪽으로 보정하고 기존 집광 무늬(Caustics) 세기를 0.12에서 0.22로 올렸다. 이 프로필과 메타는 기존 저장소의 월드 데이터 제외 규칙에 속한다.
-- **Editor 고정 카메라 확인.** B1 좌표 X 1655 / Z 1961의 수평 잠수, 올려다보기, 수면 위 구도에서 수정 전후 각 3장(640×360, MSAA 1배)을 촬영했다. 최종 3장 모두 카메라당 합성 1회, 수역 1개·셀 11개, 거절·자홍색 픽셀 0이었다. 위를 바라볼 때 반사 영역의 밝기 변화와 하늘 경계의 전이를 확인했다. 카메라는 같으며 시간과 조명 상태는 고정하지 않았다. [수평 전](../../output/RiverBasinWorld/UnderwaterReview/under-level-before.png) · [수평 후](../../output/RiverBasinWorld/UnderwaterReview/under-level-final.png) · [위쪽 전](../../output/RiverBasinWorld/UnderwaterReview/under-up-before.png) · [위쪽 후](../../output/RiverBasinWorld/UnderwaterReview/under-up-final.png) · [수면 위 전](../../output/RiverBasinWorld/UnderwaterReview/above-before.png) · [수면 위 후](../../output/RiverBasinWorld/UnderwaterReview/above-final.png)
+- **Editor 고정 카메라 확인.** B1 좌표 X 1655 / Z 1961의 수평 잠수, 올려다보기, 수면 위 구도에서 수정 전후 각 3장(640×360, MSAA 1배)을 촬영했다. 최종 3장 모두 카메라당 합성 1회, 수역 1개·셀 11개, 거절·자홍색 픽셀 0이었다. 위를 바라볼 때 반사 영역의 밝기 변화와 하늘 경계의 전이를 확인했다. 카메라는 같으며 시간과 조명 상태는 고정하지 않았다. 수평 전 · 수평 후 · 위쪽 전 · 위쪽 후 · 수면 위 전 · 수면 위 후
 - **자동 검사.** 수치 검사에서 반사율의 0~1 범위, 단조성, 임계각 연속성과 수직 입사 약 2.04%를 확인했다. Unity `WaterRenderingContractTests`는 Play Mode 전환 중 실행 요청이 거절되어 미수행이다.
 - **사용자 테스트 대기.** `FEEL-RIVER-BASIN-01`의 B1 수영로에서 잠수하고 시선을 수평에서 위로 올린 뒤 재부상한다. 수면 아래 반사의 톤 변화, 바닥과 물빛 구분, 재부상 시 급격한 색 점프 유무를 확인한다. 실제 입력·밤·비·GPU 시간은 미수행. 수정 전후 비교에 쓴 사진 6장은 보존했고 중간본 3장은 정리했다.
 
@@ -1340,14 +1340,14 @@ Play를 종료하고 대상 씬 한 개, 미저장 변경 0건, 기존 저장 �
 
 2026-11-22 **제작 씬 반영·저장 · 가상 패드 Play 3경로 통과 / 미술·청감 사용자 테스트 대기.** 사용자 요청("RiverBasin4km에 폭포 연결해줘. 게임적으로 예쁘게 어울리게")으로 설계 순서(본선 → B2~B4 → 폭포)보다 앞당겨 제작했다.
 
-- **위치 결정.** 설계의 X 2800 / Z 3300 부근은 폭 150m가 넘는 평탄한 초원이라 낙차를 만들면 보(洑)처럼 읽힌다. 반면 본류 상류 끝(계획 첫 제어점 X 2850 / Z 3360)은 초원 한가운데서 사각 수면으로 뚝 끊겨 있었다([작업 전](../../output/RiverBasinWorld/NorthFalls/before-downstream.png)). 그래서 그 바로 북쪽 산체 계곡 입구(립 X 2844 / Z 3418)에 폭포를 두었다. 이곳은 양옆 사면이 폭포를 감싸고, 폭포가 강이 시작되는 지점이 된다. 하류 방향은 (−0.08, 0, −1)이다.
+- **위치 결정.** 설계의 X 2800 / Z 3300 부근은 폭 150m가 넘는 평탄한 초원이라 낙차를 만들면 보(洑)처럼 읽힌다. 반면 본류 상류 끝(계획 첫 제어점 X 2850 / Z 3360)은 초원 한가운데서 사각 수면으로 뚝 끊겨 있었다(작업 전). 그래서 그 바로 북쪽 산체 계곡 입구(립 X 2844 / Z 3418)에 폭포를 두었다. 이곳은 양옆 사면이 폭포를 감싸고, 폭포가 강이 시작되는 지점이 된다. 하류 방향은 (−0.08, 0, −1)이다.
 - **구성.** 바위 틈 샘(수위 156.6) → 상단 폭포 약 9.4m(폭 6m) → 얕은 립 웅덩이(147.2, 수심 0.6m로 걸어서 건넌다) → 본 폭포 11.2m(폭 13~14m, 던짐 4m) → 낙수 웅덩이(136.04, 폭 약 26m, 중심 수심 4.0~4.2m) → 기존 본류 머리(136.04에서 하류로 0.09m/m 하강)로 이어진다. 웅덩이 서쪽 s 12~32는 17° 자갈 출구로 비워 두었고, 하류는 10° 이하로 얕아져 본류로 걸어 나간다.
 - **지형.** Terrain_5_6 한 장의 X 2817~2865 / Z 3361~3452(3,249표본, 최대 절토 12.67m·성토 3.51m)만 바꿨다. 네이티브 높이를 고친 뒤 `WorldTerrainAuthoringSession.CaptureSculpt`로 **지형 명령 스택 7번째(AddDelta, 소유자 없음)**로 기록했다. 그래서 WorldBuilder 지형 재생성에도 유지된다. 적용 후 `EnsureReadyForBake`에서 미캡처 변경이 없음을 확인했다. alphamap은 4m 해상도(128²)라 급경사 NorthCliff·Rock, 립 하상 WeatheredRock, 물가 0.9m Shore만 칠했다.
-- **수면·낙수.** 수면은 기존 본류와 같은 `Surface.mat`(Lake Water)의 1m 격자 3장(샘·립 웅덩이·낙수 웅덩이)이다. 모두 `FootstepWaterSurface`에 등록해 웅덩이는 수영, 립 웅덩이·샘은 얕은 물 걷기가 된다. 낙수는 호수 폭포 R3의 양면 중력 곡선 방식을 따른다. 재질은 `Lake Wide Fall` 복제본에 강 합성 값을 `Surface.mat`에서 복사했고, 몸통 색을 강의 탁한 초록으로 맞췄다(첫 청록은 렌더 비교에서 어긋났다). 상·하 폭포에는 `WaterfallLink`를 연결했다. 본류 머리 `Water_5_6`은 원본 WaterJoined 자산을 두고, 세 꼭짓점이 모두 웅덩이 안인 삼각형 32개만 뺀 파생 메시로 교체했다. 웅덩이 수면은 본류가 아직 136.04로 평평한 s 48까지 덮는다. 하류 하상은 본류의 실제 수면(s 46부터 하강)에서 깊이를 빼서 만들었고, 서쪽 굴착 폭은 본류 서안(q≈+3)에 맞췄다. 첫 시도에서는 평평한 웅덩이 수위 기준으로 대칭 굴착해, 수면 없는 갈색 오목지와 수심 0의 투명 띠가 생겼다([진단: 웅덩이만 끔](../../output/RiverBasinWorld/NorthFalls/diag-junction-poolOff.png)).
+- **수면·낙수.** 수면은 기존 본류와 같은 `Surface.mat`(Lake Water)의 1m 격자 3장(샘·립 웅덩이·낙수 웅덩이)이다. 모두 `FootstepWaterSurface`에 등록해 웅덩이는 수영, 립 웅덩이·샘은 얕은 물 걷기가 된다. 낙수는 호수 폭포 R3의 양면 중력 곡선 방식을 따른다. 재질은 `Lake Wide Fall` 복제본에 강 합성 값을 `Surface.mat`에서 복사했고, 몸통 색을 강의 탁한 초록으로 맞췄다(첫 청록은 렌더 비교에서 어긋났다). 상·하 폭포에는 `WaterfallLink`를 연결했다. 본류 머리 `Water_5_6`은 원본 WaterJoined 자산을 두고, 세 꼭짓점이 모두 웅덩이 안인 삼각형 32개만 뺀 파생 메시로 교체했다. 웅덩이 수면은 본류가 아직 136.04로 평평한 s 48까지 덮는다. 하류 하상은 본류의 실제 수면(s 46부터 하강)에서 깊이를 빼서 만들었고, 서쪽 굴착 폭은 본류 서안(q≈+3)에 맞췄다. 첫 시도에서는 평평한 웅덩이 수위 기준으로 대칭 굴착해, 수면 없는 갈색 오목지와 수심 0의 투명 띠가 생겼다(진단: 웅덩이만 끔).
 - **P05 대신 수작업 수면을 쓴 이유.** (1) 잇는 본류가 P05가 아닌 기존 Lake Water 수면이라, 폭포의 립 합성이 같은 셰이더 계열이어야 경계가 남지 않는다. (2) P05 수계를 재생성하면 B1 계층과 수영 어댑터를 지우고 다시 만들어 B1 재검증이 필요하다. (3) P05 폭포 curtain은 립→착지를 잇는 평평한 직선 띠다. 지형만 WorldBuilder 명령 스택에 기록했다.
 - **암반·식생·연출.** 월드가 쓰는 Polyart EastLands 바위·절벽 17개는 낙구 양끝의 사각 윤곽과 지형 모서리를 덮는 기둥 바위, 웅덩이를 감싸는 절벽, 샘 바위, 물가 바위, 웅덩이 출구 여울의 반쯤 잠긴 강돌 3개다(총 20개). 목서·관목·갈대 12개도 함께 배치했다. 물보라·미스트 14개는 기존 RiverBasinWorld 입자를 복제했다. 소리는 B1 강바닥 루프와 구분되는 저역 굉음 12초 루프를 결정적 합성해 본 폭포(10~110m)와 상단 폭포(5~45m)에 붙였다.
 - **Play 검증(가상 패드, 1920×1080).** [웅덩이 횡단 왕복](../../Tools/RiverBasinWorld/Rebuild/NorthFalls_PoolCross_PlayMode.txt): 동쪽 둑 → 수영 → 서쪽 자갈 출구 → 역방향, 수영 진입·이탈 각 2회, 막힘 0. [하류 출구](../../Tools/RiverBasinWorld/Rebuild/NorthFalls_Downstream_PlayMode.txt): 웅덩이 수영 → 본류 쪽 걸음 전환, 막힘 0. [립 낙하](../../Tools/RiverBasinWorld/Rebuild/NorthFalls_LipJump_PlayMode.txt): 동쪽 사면 → 립 웅덩이 걷기 → 낙구 낙하 약 14m → 수영 → 서쪽 상륙, 막힘 0. 당시에는 낙하 피해가 없었다. 이후 추가한 [낙하 피해](fall-system.md)에서도 깊은 물 착지는 안전하지만 이 동선은 다시 확인해야 한다. Play 중 Console 오류는 0이다. 실제 입력·카메라 체감은 대신하지 않는다.
-- **화면.** [하류 TPS](../../output/RiverBasinWorld/NorthFalls/play-tps-downstream-final.png) · [서쪽 출구 TPS](../../output/RiverBasinWorld/NorthFalls/play-tps-west-beach.png) · [정면](../../output/RiverBasinWorld/NorthFalls/v2-front.png) · [측면](../../output/RiverBasinWorld/NorthFalls/v2-side.png) · [조망](../../output/RiverBasinWorld/NorthFalls/v2-vista.png) · [수중](../../output/RiverBasinWorld/NorthFalls/v2-underwater.png) · [하류 접합부 TPS 구도](../../output/RiverBasinWorld/NorthFalls/junction-final-tps.png) · [하류 접합부 서쪽](../../output/RiverBasinWorld/NorthFalls/junction-final-west.png)
+- **화면.** 하류 TPS · 서쪽 출구 TPS · 정면 · 측면 · 조망 · 수중 · 하류 접합부 TPS 구도 · 하류 접합부 서쪽
 - **남은 확인·주의.** (1) 하류에서는 본류 수면이 출구 여울(s≈49)에서 웅덩이 쪽으로 완만하게 오르는 경사 꺾임이 보인다. 여울 강돌로 자연 지형처럼 보이게 했으나, 미술 인수는 사용자 확인이 필요하다. (2) 기존 본류 `Water_5_6`에는 수면 등록이 없어 웅덩이를 벗어나면 수영이 아니라 걷기다(작업 전부터 같은 상태). (3) 물소리는 합성 임시 음원이며 청감 인수 대기다. (4) 성능·밤·비 미계측. (5) 작업 후 검사에서 B1 P05 수계 계층 지문이 P05 수면 재질 값 차이로 불일치했다. 작업 전 상태는 확인하지 않았다. 이번 작업에서 해당 재질을 바꾸지 않았고 git 기준 변경도 없다. P05 재생성 전에 확인해야 한다.
 - **재생성 시 유지 범위.** 지형은 명령 스택 7번째라 WorldBuilder 지형 재생성에도 남는다. P05 수계 재생성은 이 폭포를 건드리지 않는다. 다음 경우에는 표시된 단계를 다시 실행해야 한다. 본류 수면(WaterJoined)을 다시 생성하면 잘라낸 `Water_5_6`이 원본으로 돌아가 웅덩이 위에 사각 머리가 다시 겹치므로 `north-falls-trim`을 다시 실행한다. P06 생태 등으로 alphamap을 다시 쓰면 `north-falls-paint`를 다시 실행한다(paint는 작업 전 백업 기준이라 그 백업도 갱신해야 한다). 수작업 메시·바위·입자는 지형 높이가 바뀌면 water 이후 단계를 다시 실행한다.
 - **저작 기록·되돌리기.** [Tools/RiverBasinWorld/Rebuild/north-falls-*.cs.txt](../../Tools/RiverBasinWorld/Rebuild/north-falls-run.cs.txt)를 `north-falls-run.cs.txt`가 공용 형상 정의와 함께 terrain → paint → water → trim → dress → fx → capture 순으로 실행한다. `north-falls-reset`은 이번 Sculpt 명령만 지형 스택에서 빼고 「북부 폭포」 계층·생성 메시·재질·본류 메시·alphamap을 작업 전으로 되돌린다. 작업 전 사본은 `output/RiverBasinWorld/NorthFalls/backup/`(Terrain_5_6·씬·월드 정의·alphamap)에 있다. 제작 반복 중 생긴 미참조 Sculpt 패치·세션 4벌은 지웠다(그 반복들에 대한 Editor Undo는 쓸 수 없다). 최종 패치 `86ff23fc…`와 세션 스냅샷 `c1920703…`(84MB, 미추적)만 남겼다. 기존 작업들도 세션 스냅샷을 보존해 왔다. 다만 100MB 미만이라 커밋할 때 함께 포함될 수 있다.

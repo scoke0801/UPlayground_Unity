@@ -15,9 +15,9 @@ F11 치트 패널 `아이템` 탭에서 행글라이더(601~604)를 고르면 `�
 
 ## 자동 검증·보존
 
-- PlayerGlidingMovementTests·PlayerCharacterInputsTests의 Editor EditMode **55/55 통과**, 실패/건너뜀0([MCP 원본](../../output/GlidingInput/editmode.json)). 실제 상태 `UpdateVelocity` 경로에 W/S/무입력을 전달하고 카메라 하향각-30/18/70도에서 같은 자동 전진·상하 방향을 확인했다. 입력 제한·약한 아날로그 값, 가속 해제 후 순항 복귀, 프레임률별 수직 변위, 기존 접촉/선회/스태미나/충돌 검사도 포함한다. 실제 사용자 입력이나 Play Mode 실행으로 표현하지 않는다.
-- [Unity SO 조회](../../output/GlidingInput/settings-audit.json): 저장된 SO 로드·유효값 검사 통과, 상승4·하강1.6·순항10·수렴0.22 확인, 카메라 피치 필드3개 제거 확인. 컴파일 실패=false·진행 중=false·씬/SO dirty=false. 씬을 저장하거나 다른 SO/프리팹을 검증 과정에서 재직렬화하지 않았다. 실제 SO diff는 최저 전진속도 제거·기존 상승 기본값4의 명시뿐이다.
-- [최종 준비표](../../output/harness/20261114-115314-13133612/review.md): 코드5개·실행 SO1개와 meta 해시 확인. `git diff --check` 통과. 최초 준비표는 조사 단계 기록으로 보존한다.
+- PlayerGlidingMovementTests·PlayerCharacterInputsTests의 Editor EditMode **55/55 통과**, 실패/건너뜀0(MCP 원본). 실제 상태 `UpdateVelocity` 경로에 W/S/무입력을 전달하고 카메라 하향각-30/18/70도에서 같은 자동 전진·상하 방향을 확인했다. 입력 제한·약한 아날로그 값, 가속 해제 후 순항 복귀, 프레임률별 수직 변위, 기존 접촉/선회/스태미나/충돌 검사도 포함한다. 실제 사용자 입력이나 Play Mode 실행으로 표현하지 않는다.
+- Unity SO 조회: 저장된 SO 로드·유효값 검사 통과, 상승4·하강1.6·순항10·수렴0.22 확인, 카메라 피치 필드3개 제거 확인. 컴파일 실패=false·진행 중=false·씬/SO dirty=false. 씬을 저장하거나 다른 SO/프리팹을 검증 과정에서 재직렬화하지 않았다. 실제 SO diff는 최저 전진속도 제거·기존 상승 기본값4의 명시뿐이다.
+- 최종 준비표: 코드5개·실행 SO1개와 meta 해시 확인. `git diff --check` 통과. 최초 준비표는 조사 단계 기록으로 보존한다.
 - `output/GlidingInput/` JSON2개27,413바이트는 검증 근거로 보존한다. 삭제할 임시 스크립트·빌드·캐시·캡처는 생성하지 않았다. 새 설계 문서와 Unity 생성 meta를 보존하고 기존 미추적 아트·씬·다른 문서 변경은 수정하지 않았다. Player/Addressables 빌드·커밋 미실행.
 
 ## 사용자 직접 확인 — 모두 사용자 테스트 대기

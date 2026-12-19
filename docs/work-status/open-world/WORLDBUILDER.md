@@ -108,14 +108,14 @@ P02 진행은 아래 기록을 따른다. P03 이후는 미구현. Player/Addres
 
 ### 부산물
 
-보존: 두 월드의 원본 사본·TerrainData/표면·씬·meta(다음 단계 입력), 프로필2개, `output/WorldBuilder/`의 소형 XML/JSON/로그/캡처(검증 근거), [준비표](../../../output/harness/20261116-214158-58d364b7/review.md). 원본 전달 폴더·구매/Blender 파일은 그대로다. 재생성 임시 프로젝트·보조 DLL·Player 빌드는 만들지 않았다. 불필요한 초기 로그 전문은 정리하고 컴파일 요약을 보존한다. 마지막 측정 용량과 씬 복원 결과는 아래 최종 확인에 기록한다.
+보존: 두 월드의 원본 사본·TerrainData/표면·씬·meta(다음 단계 입력), 프로필2개, `output/WorldBuilder/`의 소형 XML/JSON/로그/캡처(검증 근거), 준비표. 원본 전달 폴더·구매/Blender 파일은 그대로다. 재생성 임시 프로젝트·보조 DLL·Player 빌드는 만들지 않았다. 불필요한 초기 로그 전문은 정리하고 컴파일 요약을 보존한다. 마지막 측정 용량과 씬 복원 결과는 아래 최종 확인에 기록한다.
 
 ## P01 최종 확인
 
 - [최종 Editor 상태](../../../output/WorldBuilder/final-editor.json): Play/컴파일 중 아님. 시작 때의 LakeVillageWorld 하나만 열림, `dirty=false`. 새 미리보기2개는 임시 촬영 상태를 저장하지 않고 닫았다.
 - 월드 파생 자산·Source/meta **34,650,367바이트(약33.05MiB)**, 검증 근거 폴더 **5,876,390바이트(약5.60MiB)** 보존. 삭제는 이번 작업의 불필요한 초기 로그 전문1개뿐이다.
 - 로컬 문서 링크65개 존재 확인, B24파일 SHA 재확인 통과. 기존 tracked 변경 목록에 새로 섞인 씬·프리팹·패키지 변경 없음. 사용자 기존 변경은 그대로다.
-- [최종 산출물 준비표](../../../output/harness/20261116-220737-eac23e19/review.md). P00/P01 결과를 [월드 위키](../../wiki/world-art.md)에 연결했다.
+- 최종 산출물 준비표. P00/P01 결과를 [월드 위키](../../wiki/world-art.md)에 연결했다.
 
 ## P02 · 비파괴 저작 레이어 · 구현·자동 검사 통과 / 사용자 테스트 대기 (2026-11-16)
 
@@ -172,7 +172,7 @@ P02 진행은 아래 기록을 따른다. P03 이후는 미구현. Player/Addres
 - 테스트가 만든 UUID 월드/자산·RAW/JSON은 각 TearDown에서 정리했다. `Assets/WorldBuilder/Worlds/`에는 기존 B/C 두 폴더만 남는다. C의 원본·프로필·TerrainData·씬을 덮어쓰지 않고 별도 저작 SO1개만 추가했다.
 - `output/WorldBuilder/P02/`의 실패/성공 XML·JSON·소형 로그는 재검증 근거로 보존한다. 임시 프로젝트·보조 DLL·설치 캐시·Player 빌드는 만들지 않았다.
 - `Library/WorldBuilder/`의74파일/22,521,504바이트는 현재 C의 정상 적용 복원 캐시(약20MiB)와 작은 검사 캐시다. 기존 Library 보존 규칙에 따라 임의 삭제하지 않았다. 이 캐시는 저작 Base나 Published가 아니다.
-- [P02 준비표·최종 결과](../../../output/harness/20261116-232400-d08f82d1/review.md)에 위키 연결·검증 범위·정리/보존 내역을 기록했다. 원본 실행 로그는 `output/WorldBuilder/P02/`에 유지한다.
+- P02 준비표·최종 결과에 위키 연결·검증 범위·정리/보존 내역을 기록했다. 원본 실행 로그는 `output/WorldBuilder/P02/`에 유지한다.
 - **다음은 P03** 후보 격자·안정 ID·공간 해시·필터·Override다. 실제 식생 재생성 보존(T08 확장)과 건물/물 Undo(T10 확장)는 해당 기능 구현 단계에 이어 검증한다.
 
 ## 사용자 제보 · 미리보기 지형 광택 수정 (2026-11-16)
@@ -231,7 +231,7 @@ T10의 높이·Hole 각20회는 P02 범위다. 건물 이동/삭제·물 경로 
 - 테스트 UUID 월드·SO·RAW는 TearDown/실패 정리에서 제거했다. 최종 `Assets/WorldBuilder/Worlds/`는 기존 B/C + 별도 P03 한 폴더다. 합성 검증 씬·SO·프리팹·원본/meta는 재현용으로 보존한다. 새 임시 프로젝트·보조 DLL·패키지 설치 캐시·빌드는 만들지 않았다.
 - 기존 `Library/WorldBuilder/`는 최종193파일/45,988,368바이트로 Undo 적용 복원 캐시이며 삭제하지 않았다([실측](../../../output/WorldBuilder/P03/library-cache-size.json)). 원본·Published가 아니다. P03 결과 JSON·소형 캡처·QA 기록은 인용 근거로 보존한다.
 - **다음 P04 범위:** Region/POI/Reservation 계획, Plot/RoadGrade, 건물 metadata, 도로·교량 연결과 T13 접근/필수 동선 검증. 이번 요청에서는 착수하지 않는다. 실제 식생 아트·수계 제작도 수행하지 않았다.
-- [P03 최종 준비표·검증/정리 인계](../../../output/harness/20261117-222549-a8744117/review.md). 최종 산출물/meta SHA와 링크를 대조했고, 준비표 확인 시 입력 변경0을 확인했다. 이후 상태 문서에는 이 인계 링크만 추가했다.
+- P03 최종 준비표·검증/정리 인계. 최종 산출물/meta SHA와 링크를 대조했고, 준비표 확인 시 입력 변경0을 확인했다. 이후 상태 문서에는 이 인계 링크만 추가했다.
 - 최종 P03 관련 로컬 링크·앵커 **44개/실패0**, `git diff --check` 통과, 마지막 Console 오류0을 확인했다. 결과는 `output/WorldBuilder/P03/link-check.json`에 있다. 검증 자산 두 폴더 내부55파일/18,599,785바이트(상위 폴더 meta 별도)와 작은 실행 근거 약330KB를 보존했다.
 
 <a id="p04-planning"></a>
@@ -286,7 +286,7 @@ T10의 높이·Hole 각20회는 P02 범위다. 건물 이동/삭제·물 경로 
 - 단계 종료 후 월드 폴더는 기존 B/C/P03 + 별도 P04만, 저작 데이터는 P03/P04 검증 폴더만 남았다. 최종 테스트 UUID 자료는 TearDown에서 정리했고, 중단 fixture도 별도 기록과 함께 정리했다. 기존/출처가 불명확한 다른 작업 자료·구매 원본·Library/Temp는 삭제하지 않았다.
 - 하네스 자체 검사43개 통과(열린 Unity 실행/빌드 없음), 변경 범위 `git diff --check` 통과. 문서 링크·최종 준비표 인계는 마지막 기록으로 연결한다.
 
-- [P04 최종 준비표·검증/정리 인계](../../../output/harness/20261118-210915-ed233200/review.md). 지정 입력에는 코드·데이터·저작 지침·설계를 포함했고 위키/상태는 별도 링크 검사로 확인한다.
+- P04 최종 준비표·검증/정리 인계. 지정 입력에는 코드·데이터·저작 지침·설계를 포함했고 위키/상태는 별도 링크 검사로 확인한다.
 
 - 마지막 P04 관련 로컬 링크/앵커63개 검사 실패0 (`output/WorldBuilder/P04/link-check.json`), 최종 준비표219입력 누락0·지문 변경0을 확인했다. 이후 이 문장만 상태에 추가했으며 코드/데이터/저작 지침·설계 입력은 바꾸지 않았다.
 
@@ -333,7 +333,7 @@ Core 수계 타입·유한 비용장 제안·선형 수위/동일 삼각형 물�
 - Play Mode에서 실제 수면·폭포 curtain·포말·물보라를 렌더했다. 물리 query와 probe에서 주강/바다, 제외 체적, 청크 경계, curtain 비포함을 확인했다. 실제 AudioClip 재생 상태, 근거리 중복 제한, 거리별 방출률·음량, 먼 곳에서 입자0 및 frustum 밖 bounds를 확인했다. 입수 효과음을 검증용으로 반복 재생한다. 전용 폭포 환경음은 미확보이며 청감은 사용자 테스트 대기다. [테스트 구역 화면](../../../output/WorldBuilder/P05/sector-overview.png), [최종 폭포 화면](../../../output/WorldBuilder/P05/waterfall-play-near-final.png), [포말 보완 후 Play 근거](../../../output/WorldBuilder/P05/play-foam-final.json), [물리 조회 원문](../../../output/WorldBuilder/P05/play-query.json), [거리·입자·오디오 원문](../../../output/WorldBuilder/P05/play-vfx-distance-audio.json).
 - 독립 QA에서 확인한 폭포 연결 수역의 이동 문제를 수정했다. 선택 수역의 이동과 소켓 이동을 하나의 Undo 작업으로 적용하며, 반대 수역·교량의 기존 계약을 검사한다. 프리셋 원본 재질 조정은 재생성에 반영되고 불변 파생 재질의 수동 편집은 막는다. QA가 최종 XML 28건, 저장 씬과 Play 증거를 읽기 대조했고 추가 확정 결함은 없었다.
 - 저장한 씬을 재개방해 수계 재평가와 SO canonical 해시 일치, 실제/기록 native Terrain 해시 일치, Conflict 0, URP 수면·포말 컴파일 메시지 0, 미리보기 smoothness 0을 확인했다. 포말 재질과 씬의 GUID 및 씬 내부 객체 ID를 유지했다. 재개 당시 Editor 설정인 DisableDomainReload, 시작 씬 지정 없음과 P05 씬 Edit Mode로 돌아왔다. [저장 씬 검사](../../../output/WorldBuilder/P05/scene-final.json), [포말 변경 대조](../../../output/WorldBuilder/P05/refinement-preservation.json).
-- 시작 지문 3,473개 중 갱신한 설계·위키·작업 상태만 달라졌고 누락은 0개다. B/C·전달 원본·P03/P04 씬/SO·NavMesh 및 사용자 파일의 SHA를 보존했다. P05 임시 테스트 월드는 TearDown으로 정리했다. [보존 원문](../../../output/WorldBuilder/P05/preservation-final.json), [검증 준비표](../../../output/harness/20261119-210016-930b2cff/review.md), [하네스 자체 검사 43건](../../../output/WorldBuilder/P05/harness-final.txt).
+- 시작 지문 3,473개 중 갱신한 설계·위키·작업 상태만 달라졌고 누락은 0개다. B/C·전달 원본·P03/P04 씬/SO·NavMesh 및 사용자 파일의 SHA를 보존했다. P05 임시 테스트 월드는 TearDown으로 정리했다. [보존 원문](../../../output/WorldBuilder/P05/preservation-final.json), 검증 준비표, [하네스 자체 검사 43건](../../../output/WorldBuilder/P05/harness-final.txt).
 - 실제 KCC 수영, 저작 창 UX, 자연 지형에서의 미술·청감 인수는 사용자 테스트 대기다. 활성 Sculpt 세션의 실제 도메인 리로드 복원과 작업 중 디스크 실패는 미수행이다. 정식 Published/Bake, 게임 로더와 스트리밍은 후속 범위다.
 - P06 예정 범위는 모듈 동굴·Terrain Holes·바이옴·식생/제외 규칙과 T14/T24/T26이다. P06은 미착수다.
 
@@ -352,7 +352,7 @@ Core 수계 타입·유한 비용장 제안·선형 수위/동일 삼각형 물�
 - T26은 PC URP 카메라의 1440×810 [구역](../../../output/WorldBuilder/P06/t26-sector.png) · [입구](../../../output/WorldBuilder/P06/t26-entrance.png) · [내부](../../../output/WorldBuilder/P06/t26-interior.png) · [Terrain Detail 근접](../../../output/WorldBuilder/P06/t26-detail.png)으로 확인했다. 동일 카메라의 [Detail 거리 0 대조](../../../output/WorldBuilder/P06/t26-detail-control.png)에서 풀 메시가 사라진다. 캡처 뒤 거리와 카메라 값을 복원했다. 입구의 직선 벽과 지표 경계는 검증용 메시의 모양이 드러나며 미술 인수는 사용자 테스트 대기다.
 - 결합 EditMode 첫 실행은 **34/35**, 실패1·건너뜀0이었다. T14의 복수 소유 cut, 한 cut의 네이티브 타일 경계, 이동·삭제·Undo/Redo·재개방, 실패 주입 3건, P04 Core 13건, T15/T16 포함 P05 Core 15건을 통과했다. 작은 fixture의 촘촘한 P03 자동 소품이 나무 시험 후보를 전부 거절한 한 건은 해당 fixture에서 자동 소품만 끄고 기존 Pin과 P04/P05 예약을 유지했다. 재실행 **5/5**, 실패0·건너뜀0으로 타일 순서·native 식생·미캡처 계층과 P04/P05 구조물·물리 쿼리·폭포·Sculpt 회귀 4건을 통과했다. [첫 결합 job](../../../output/WorldBuilder/P06/EditMode-P06-P04-P05.json) · [재실행 job](../../../output/WorldBuilder/P06/EditMode-targeted-rerun.json) · [Test Runner XML](../../../output/WorldBuilder/P06/EditMode-targeted-rerun.xml).
 - [독립 QA 대조](../../../output/WorldBuilder/P06/qa-review.md) 판단으로 최종 Hole의 내부 피복 재검증, P03 갱신의 입구 Collider 검사 및 TerrainData 저장을 추가했다. [하네스 자체 검사](../../../output/WorldBuilder/P06/harness-check.txt)는 43건 통과다.
-- [씬 재개방 검사](../../../output/WorldBuilder/P06/scene-reopened.json)는 최초 씬 검사와 같은 결과였다. 테스트 UUID 자산은 TearDown에서 정리했다. 별도 검증 씬 및 데이터 폴더의 251파일·20,900,237바이트와 [산출물 지문](../../../output/WorldBuilder/P06/deliverables-hashes.json)을 보관한다. [보존 대조](../../../output/WorldBuilder/P06/preservation-final.json)에서 B/C·전달 RAW·P03/P04/P05 자산의 변경은 0건이었다. 별도 WorldToon 테스트 파일과 시작부터 미커밋 상태였던 Mobile RP Asset의 작업 중 지문 차이는 그대로 두었다. Mobile RP Asset은 최종 Git HEAD와 일치하며 P06 캡처는 PC RP를 사용했다. 시작 시 열려 있던 P05 씬과 Edit Mode로 [복원](../../../output/WorldBuilder/P06/editor-restored.json)했고 [마지막 Console](../../../output/WorldBuilder/P06/console-final.json) 오류는 0건이다. [검증 준비표](../../../output/harness/20261119-215647-842eb797/review.md)와 [링크 검사](../../../output/WorldBuilder/P06/link-check.json)를 보관한다.
+- [씬 재개방 검사](../../../output/WorldBuilder/P06/scene-reopened.json)는 최초 씬 검사와 같은 결과였다. 테스트 UUID 자산은 TearDown에서 정리했다. 별도 검증 씬 및 데이터 폴더의 251파일·20,900,237바이트와 [산출물 지문](../../../output/WorldBuilder/P06/deliverables-hashes.json)을 보관한다. [보존 대조](../../../output/WorldBuilder/P06/preservation-final.json)에서 B/C·전달 RAW·P03/P04/P05 자산의 변경은 0건이었다. 별도 WorldToon 테스트 파일과 시작부터 미커밋 상태였던 Mobile RP Asset의 작업 중 지문 차이는 그대로 두었다. Mobile RP Asset은 최종 Git HEAD와 일치하며 P06 캡처는 PC RP를 사용했다. 시작 시 열려 있던 P05 씬과 Edit Mode로 [복원](../../../output/WorldBuilder/P06/editor-restored.json)했고 [마지막 Console](../../../output/WorldBuilder/P06/console-final.json) 오류는 0건이다. 검증 준비표와 [링크 검사](../../../output/WorldBuilder/P06/link-check.json)를 보관한다.
 - 실제 KCC·저작 UX·미술·청감은 사용자 테스트 대기다. 활성 Sculpt 세션의 실제 도메인 리로드와 중간 디스크 실패는 미수행이다. 다음 P07 인계는 정식 Navigation 어댑터·Bake·Publish/Rollback이다.
 - 동굴 프리팹 6종과 암석 collar, TerrainLayer 복제본, 기존 장식 나무/풀/관목 참조를 확보했다. 완성 미술용 동굴 키트와 실제 플레이어가 초기화된 P06 플레이 씬은 미확보다. 저장 씬의 입구·직선과 EditMode fixture의 끝막이에서 지지·충돌을 검증했다. 곡선·분기·방의 실제 횡단은 미수행이다.
 
@@ -364,7 +364,7 @@ Core 수계 타입·유한 비용장 제안·선형 수위/동일 삼각형 물�
 - 독립 QA가 HoleCut 직접 쓰기에 부분 파일이 남아 재시도가 차단되는 결함을 확인했다. 이제 같은 폴더의 임시 파일을 쓰고 닫은 뒤 최종 경로로 옮긴다. 복구 중 재저장도 실패하면 최초 오류와 복구 오류를 함께 반환한다. 저장된 검증 씬과 데이터 251파일의 SHA는 유지했다. [산출물 보존 대조](../../../output/WorldBuilder/P06/close-deliverables-preservation.json).
 - 수정 후 생태 EditMode **9/9**, 실패·건너뜀 0건. 최종 씬 적용 직전의 파일 생성 충돌과 HoleCut 임시 파일 쓰기 중의 배타 핸들 충돌을 각각 재현했다. 뒤의 경우 기존 파일 목록이 일치했고 같은 이동의 재시도까지 성공했다. 볼륨 고갈이나 Unity 에셋 재저장의 지속적 실패는 미수행이다. [MCP 원문](../../../output/WorldBuilder/P06/EditMode-ecology-close.json) · [Test Runner XML](../../../output/WorldBuilder/P06/EditMode-ecology-close.xml).
 - 활성 Sculpt 세션에 저장된 native 높이 편집 한 점을 남긴 상태에서 같은 Editor의 실제 스크립트 리로드를 실행했다. 리로드 전후 도메인 식별자가 달랐고 세션 ID와 원본 revision은 일치했다. Capture 후 연산은 10→11개, 활성 세션은 해제됐으며 높이·Hole 지문은 편집 시점과 같았다. Test Runner 재개 과정에서 임시 월드 ID가 사라진 두 실행은 실패로 남기고, 리로드 전후를 분리한 검증에서 성공했다. [검증 코드](../../../Assets/Tests/WorldBuilder/EditMode/WorldEcologyReloadValidation.cs) · [리로드 전 상태](../../../output/WorldBuilder/P06/close-sculpt-before.json) · [실행 결과](../../../output/WorldBuilder/P06/close-sculpt-result.txt) · [Test Runner 첫 시도](../../../output/WorldBuilder/P06/EditMode-sculpt-reload-first.json) · [재개 실패](../../../output/WorldBuilder/P06/EditMode-sculpt-reload-resume-failed.json).
-- 원본·기존 프리팹 764파일과 P06 산출물 251파일에 지문 차이가 없었다. 테스트 임시 월드는 정리했고, 시작 상태였던 P06 단독 씬과 Edit Mode로 복원했다. 최종 Console 오류는 0건이다. KCC 검증에서 잠시 닫은 Build Manager는 다시 열었고 이전 도킹 위치는 대조하지 않았다. [원본 보존](../../../output/WorldBuilder/P06/close-originals-preservation.json) · [Editor 상태](../../../output/WorldBuilder/P06/close-editor.json) · [준비표](../../../output/harness/20261119-223433-08020d56/review.md) · [하네스 43건](../../../output/WorldBuilder/P06/close-harness.txt).
+- 원본·기존 프리팹 764파일과 P06 산출물 251파일에 지문 차이가 없었다. 테스트 임시 월드는 정리했고, 시작 상태였던 P06 단독 씬과 Edit Mode로 복원했다. 최종 Console 오류는 0건이다. KCC 검증에서 잠시 닫은 Build Manager는 다시 열었고 이전 도킹 위치는 대조하지 않았다. [원본 보존](../../../output/WorldBuilder/P06/close-originals-preservation.json) · [Editor 상태](../../../output/WorldBuilder/P06/close-editor.json) · 준비표 · [하네스 43건](../../../output/WorldBuilder/P06/close-harness.txt).
 - 본편 캐릭터 입력·카메라, 저작 창 조작, 미술·청감은 **사용자 테스트 대기**다. 검증용 키트와 모터 설정을 사용했으며 완성 미술용 키트와 본편 플레이어가 초기화된 검증 씬은 미확보다. T24와 T26의 저장 씬 증거는 산출물 지문 대조와 함께 유지한다. P07 정식 Navigation 어댑터·Bake·Publish/Rollback은 인계 범위다.
 
 <a id="p07-bake"></a>
@@ -420,7 +420,7 @@ Core 수계 타입·유한 비용장 제안·선형 수위/동일 삼각형 물�
 - 실제 패드·키보드 입력으로 고속 이동과 카메라 체감, 최초 오류 안내·재시도 UI, 원경 전환의 시각 품질, 저작 UX는 사용자 테스트 대기다. T21 Player와 T22 standalone Addressables는 별도 사용자 지시 대기다.
 
 - Tile 32개의 최종 재개방에서 alphamap까지 저작 원본과 값이 같음을 확인했다. [최종 Editor 대조](../../../output/WorldBuilder/P08/T21-final.txt).
-- P08 미발행 실패·취소 산출물 두 개는 발행·보존 지정·Addressables 참조를 확인한 뒤 `output/WorldBuilder/P08/rejected-revisions/`에 옮겨 receipt와 함께 보관했다. Test Runner 임시 씬을 정리했다. 시작 때 열었던 P06Validation 단독 씬, Edit Mode, 시작 씬 지정 없음으로 복원했다. [정리·복원 원문](../../../output/WorldBuilder/P08/cleanup-editor.txt) · [검증 준비표](../../../output/harness/20261120-002945-7d3352eb/review.md).
+- P08 미발행 실패·취소 산출물 두 개는 발행·보존 지정·Addressables 참조를 확인한 뒤 `output/WorldBuilder/P08/rejected-revisions/`에 옮겨 receipt와 함께 보관했다. Test Runner 임시 씬을 정리했다. 시작 때 열었던 P06Validation 단독 씬, Edit Mode, 시작 씬 지정 없음으로 복원했다. [정리·복원 원문](../../../output/WorldBuilder/P08/cleanup-editor.txt) · 검증 준비표.
 
 <a id="p09-validation"></a>
 ## P09 · 통합 인수 검증

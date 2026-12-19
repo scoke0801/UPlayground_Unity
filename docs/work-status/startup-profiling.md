@@ -244,7 +244,7 @@ CPU·Rendering·Memory·Physics 영역, Deep Profile 및 할당 호출 스택 �
 - **NPC재질:** 고정 외형 정리의 같은 조건 분리 이득과 실제 생성 수 감소는 확인했으나 아직1,346회 생성 비용이 남는다. 페이드 격리를 위해 액터별 가변 재질은 유지한다. 다음은 실제 원본/CRC별 재사용 횟수와 템플릿 최초 비용까지 포함한 A/B/A다. 작은 조회/복제 개선을 전체 로딩 개선으로 보고하지 않는다.
 - **렌더제출:** URP Lit 정적 결합 분할은 보존 검사 뒤 개선했다. Impostor는DOTS 변형의 화면 차이와 일반 인스턴싱의 CPU 이득 부재를 기록했다. 다음은 프로젝트 소유 shader/material 사본에서 DOTS의 다각도/광원별 차이 원인을 분리하고 같은 세션 CPU를 대조하는 것이다. 구매 원본·품질 설정은 보존했다. Editor 비용을 Player 성능으로 판정하지 않는다.
 - **사람 확인:** P01~P03 및 아래 P04는 사용자 테스트 대기다. 미술/조작 승인과 자동 검증을 합쳐 완료 처리하지 않는다. Player/Addressables 빌드·커밋은 수행하지 않았다.
-- 최종 [Editor 상태](../../Logs/StartupProfiling/phase13-final-editor-state.json)는 단일 원래 LakeVillageWorld·비 dirty·Play/Profiler/Deep off·원래 영역·관찰 hook 해제, Console 오류0이었다. [이번 준비표/검증 기록](../../output/harness/20261113-211253-f4424d82/review.md)은 보조 기록이며 현재 판단의 정본은 이 상태 문서다. ZIP 원문을 자기 임시 경로로 꺼내 정규 씬과 엄격 YAML 검사를 다시 실행해 같은106,484문서/9,283대상/허용 밖 차이0을 확인한 뒤 임시150,984,854bytes 입력만 제거했다. 검사기는 별도 원문/정규 경로를 인수로 받을 수 있어 사본 씬 삭제 후에도 재검사가 가능하다. 압축 해제 해시 검증 뒤 R2 전환의 비압축 중복도 제거했다.
+- 최종 [Editor 상태](../../Logs/StartupProfiling/phase13-final-editor-state.json)는 단일 원래 LakeVillageWorld·비 dirty·Play/Profiler/Deep off·원래 영역·관찰 hook 해제, Console 오류0이었다. 이번 준비표/검증 기록은 보조 기록이며 현재 판단의 정본은 이 상태 문서다. ZIP 원문을 자기 임시 경로로 꺼내 정규 씬과 엄격 YAML 검사를 다시 실행해 같은106,484문서/9,283대상/허용 밖 차이0을 확인한 뒤 임시150,984,854bytes 입력만 제거했다. 검사기는 별도 원문/정규 경로를 인수로 받을 수 있어 사본 씬 삭제 후에도 재검사가 가능하다. 압축 해제 해시 검증 뒤 R2 전환의 비압축 중복도 제거했다.
 
 ## 사용자 확인 명세
 

@@ -2,9 +2,11 @@
 
 | 주제 | 현재 판정 | 작업 상태 |
 |---|---|---|
-| 적 체력 HUD | 일반·정예 머리 위 추적, 보스 상단 고정, 속성 아이콘 연동. 오프라인 컴파일 통과, Unity MCP 연결 시간 초과로 EditMode 미실행, 플레이 사용자 테스트 대기 | [상태와 HP01~04](../work-status/enemy-hp-hud.md) |
+| 콘솔 게임식 메뉴 (아이콘 제거·탭 메뉴) | 설계 완료, 구현 전. 패드 배치·정지·전투 중 소모품 결정 대기 | [설계](../../Assets/docs/design/ui-player/CONSOLE_MENU_DESIGN.md) · [상태](../work-status/console-menu.md) |
+| 적 체력 HUD | 일반·정예 머리 위 추적, 보스 상단 고정, 속성 아이콘 연동. 이름 먹선을 체력바 폭 기준으로 늘림(EditMode UI 검사 통과, 화면 미확인), 플레이 사용자 테스트 대기 | [상태와 HP01~05](../work-status/enemy-hp-hud.md) |
+| 상호작용 입력 우선순위 (브레이크·구조·줍기·대화) | 브레이크→구조→줍기→대화(전멸 직전 구조 우선) 구현, Unity EditMode 1811/1818 통과(실패 7건은 데이터·수영 회복 검사), 플레이 IP01~09 사용자 테스트 대기 | [설계](../../Assets/docs/design/ui-player/INTERACTION_PRIORITY_DESIGN.md) · [상태](../work-status/interaction-priority.md) |
 | 보스 등장 이름 패널 | 먹선과 금색 장식, 한국어 이름을 화면 오버레이에 고정하고 대기 모션이 재생되는 2초간 이름을 유지한 뒤 암전. 6종 프리뷰 확인, 실제 조우와 전투 화면 복귀는 사용자 테스트 대기 | [영상과 검증 범위](../work-status/boss-intro.md#등장-영상) |
-| 공격·스킬 HUD | 키·기본 아이콘·먹선 이름표 정렬 · Unity 프리뷰와 EditMode 56/56 통과, 필드 가독성 사용자 테스트 대기 | [상태](../work-status/combat-input-hud.md) |
+| 공격·스킬 HUD | 수묵 패널과 구조 안내, 선택 먹선에 겹쳐 흐르는 개별 완충 물빛, 아이템 먹선 반영. 체력·궁극기 먹끝 대칭, 완충 금빛 축소, 조합키 위치 조정. [키보드·패드 Unity 미리보기](../work-status/evidence/combat-input-hud/SmallRail.jpg) 확인, 실제 장치 전환 미확인. 변경 후 EditMode 미수행. 실전 완충·모션 축소·아이템 가독성 사용자 테스트 대기 | [상태와 Unity 화면](../work-status/combat-input-hud.md) · [물결 MP4](../work-status/evidence/combat-input-hud/PartyInkFlow.mp4) |
 
 > 이 페이지는 아직 옛 작업 일지 형식이다. 새 기록은 [분야 페이지 작성 규칙](README.md#분야-페이지-작성-규칙)대로 작업당 한 행으로 쓰고, 이 페이지를 수정할 때 [월드와 아트](world-art.md)처럼 표 형식으로 바꾼다.
 

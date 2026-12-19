@@ -12,7 +12,7 @@
 
 [비교 페이지](../../ArtSource/Hanbok/FaceLab/Dew/Compare.html) · [대표 사진](../../ArtSource/Hanbok/FaceLab/Dew/Portraits.png) · [표정 모음](../../ArtSource/Hanbok/FaceLab/Dew/Feelings.png) · [26차와 50차 비교](../../ArtSource/Hanbok/FaceLab/Dew/Revision.png) · [Unity 전후](../../ArtSource/Hanbok/FaceLab/Dew/UnityRevision.png)
 
-[회전 7초](../../ArtSource/Hanbok/FaceLab/Dew/Orbit.mp4) · [표정과 발음 8초](../../ArtSource/Hanbok/FaceLab/Dew/Expression.mp4) · [Blender 원본](../../ArtSource/Hanbok/FaceLab/Dew/Maehwa.blend) · [FBX](../../ArtSource/Hanbok/FaceLab/Dew/Maehwa.fbx) · [전달 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Dew.zip) · [재현 절차](../../Tools/Art/Hanbok/FaceLab/Dew.md)
+[회전 7초](../../ArtSource/Hanbok/FaceLab/Dew/Orbit.mp4) · [표정과 발음 8초](../../ArtSource/Hanbok/FaceLab/Dew/Expression.mp4) · [Blender 원본](../../ArtSource/Hanbok/FaceLab/Dew/Maehwa.blend) · [FBX](../../ArtSource/Hanbok/FaceLab/Dew/Maehwa.fbx) · 전달 ZIP(2026-12-18 삭제, 내용은 [Dew 폴더](../../ArtSource/Hanbok/FaceLab/Dew/)에 보존) · [재현 절차](../../Tools/Art/Hanbok/FaceLab/Dew.md)
 
 ### 26차에서 달라진 인상
 

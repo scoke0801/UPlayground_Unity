@@ -98,7 +98,6 @@ namespace UPlayGround.Components
 
         public Transform FindSpecialBreakAttackTarget()
         {
-            if (_playerActor != null && _playerActor.RescueAvailable) return null;
             Vector3 origin = transform.position;
             Vector3 forward = transform.forward;
             float searchRange = _specialBreakAttackData != null

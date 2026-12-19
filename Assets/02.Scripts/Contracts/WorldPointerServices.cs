@@ -6,6 +6,8 @@ namespace UPlayGround.Manager
     public interface IWorldPointerInputService : IGameService
     {
         bool TryConsume(Vector2 position, bool performed);
+        /// <summary>상호작용 버튼으로 주울 수 있는 초점 아이템이 있는지.</summary>
+        bool HasInteractionCandidate { get; }
         bool TryConsumeInteraction(bool performed, bool preferNearestItem = false);
         bool TryConsumeDirection(Vector2 direction, bool performed);
     }

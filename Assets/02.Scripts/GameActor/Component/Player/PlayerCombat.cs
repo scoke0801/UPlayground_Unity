@@ -659,6 +659,10 @@ namespace UPlayGround.Components
             if (_equipment != null && _playerActor != null && UsesBladeEnergy)
                 _equipment.RefreshBladeLight(BladeEnergy, _playerActor.Abilities.AbilitySet);
             UpdateBreakInteractionTarget();
+            SetBreakInteractionTarget(_playerActor != null
+                && _playerActor.ContextAction == UPlayGround.Core.Input.ContextActionKind.Break
+                    ? _breakCandidate
+                    : null);
         }
 
         private void LateUpdate()
@@ -674,6 +678,10 @@ namespace UPlayGround.Components
         // '노출된 모든 적'이 아니라 '지금 F를 누르면 실제로 브레이크될 단일 적'에게만
         // 상호작용 UI를 표시한다. 선정 기준은 FindSpecialBreakAttackTarget과 동일 소스를 사용한다.
         private MonsterActor _currentBreakInteractionTarget;
+        private MonsterActor _breakCandidate;
+
+        /// <summary>지금 브레이크할 수 있는 단일 적. 0.1초 주기로 갱신한다.</summary>
+        public MonsterActor BreakCandidate => _breakCandidate;
         private float _breakInteractionTickTimer;
         private const float BreakInteractionTickInterval = 0.1f;
 
@@ -687,7 +695,7 @@ namespace UPlayGround.Components
             // 노출된 적이 하나도 없으면 물리 탐색 없이 즉시 정리(상시 비용 0).
             if (MonsterActor.ExposedMonsters.Count == 0)
             {
-                SetBreakInteractionTarget(null);
+                _breakCandidate = null;
                 return;
             }
 
@@ -696,15 +704,14 @@ namespace UPlayGround.Components
             if (playerState is ActorStateId.Hit or ActorStateId.Stun or ActorStateId.Death
                 or ActorStateId.Grabbed or ActorStateId.Knockdown)
             {
-                SetBreakInteractionTarget(null);
+                _breakCandidate = null;
                 return;
             }
 
             Transform targetTf = FindSpecialBreakAttackTarget();
-            MonsterActor target = targetTf != null
+            _breakCandidate = targetTf != null
                 ? targetTf.GetComponent<MonsterActor>() ?? targetTf.GetComponentInParent<MonsterActor>()
                 : null;
-            SetBreakInteractionTarget(target);
         }
 
         private void OnApplicationFocus(bool focused)
@@ -722,6 +729,7 @@ namespace UPlayGround.Components
             ForgetDodge();
             UnsubscribeAbilityTriggers();
             // 컷씬·씬 전환 등으로 비활성화될 때 상호작용 UI가 남지 않도록 정리.
+            _breakCandidate = null;
             SetBreakInteractionTarget(null);
             // 명시적 판정 세션이 디버그 레지스트리에 남지 않도록 반드시 닫는다.
             _collisionSession.End();

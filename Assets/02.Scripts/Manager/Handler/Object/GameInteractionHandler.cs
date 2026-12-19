@@ -78,7 +78,11 @@ namespace UPlayGround.Manager.Handler
             FindClosestInteractable(_player.transform.position);
            
             if (_currentClosestInteractable != null
-                && (_currentClosestInteractable.CanInteract() || _currentClosestInteractable.IsInteracting()))
+                && (_currentClosestInteractable.IsInteracting()
+                    || (_currentClosestInteractable.CanInteract()
+                        // 브레이크·구조가 버튼을 가지면 상호작용 안내를 숨긴다.
+                        && _player.ContextAction is UPlayGround.Core.Input.ContextActionKind.Interact
+                            or UPlayGround.Core.Input.ContextActionKind.Pickup)))
             {
                 Transform interactionTransform = _currentClosestInteractable.GetInteractionTransform();
                 if (interactionTransform != null)

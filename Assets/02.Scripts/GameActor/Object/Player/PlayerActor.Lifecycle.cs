@@ -100,10 +100,13 @@ namespace UPlayGround
 
             if (IsInputSuppressed)
             {
+                _contextSelector.Reset();
                 ClearAllInputState();
                 PlayerMovementPlayerController?.ClearInputAll();
                 return;
             }
+
+            UpdateContextAction();
 
             if (_chargeAttackHeld)
                 _chargeHoldTime += DeltaTime;

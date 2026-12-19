@@ -26,6 +26,8 @@ namespace UPlayGround.Data.Party
         public string playerActorId = "Player";
         public PlayerExecutionPolicySO executionPolicy;
         public CompanionSettings companions = new();
+        [Tooltip("상호작용 버튼이 겹칠 때의 우선순위")]
+        public UPlayGround.Core.Input.ContextActionRules contextActions = new();
 
         [System.Serializable]
         public sealed class CompanionSettings

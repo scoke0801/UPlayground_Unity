@@ -83,6 +83,7 @@ namespace UPlayGround.Manager
             if (_player == null || !_isPlayerPreparationReady || _config?.companions == null ||
                 Time.deltaTime <= 0 || _storyProtagonistPresentationHolds > 0) return;
             var rules = _config.companions;
+            _player.SetContextActionRules(_config.contextActions);
             if (_medicine < 0) _medicine = rules.medicine;
             bool alive = _player.IsAlive();
             if (_player.PartyDefeated)
@@ -108,6 +109,7 @@ namespace UPlayGround.Manager
             int down = 0;
             _player.RescueAvailable = false;
             RecoveryBoostTarget = CharacterActorType.None;
+            bool rescueSelected = _player.ContextAction == UPlayGround.Core.Input.ContextActionKind.Revive;
             foreach (var member in _battleOrder)
             {
                 if (_player.GetHealthForCharacter(member) > 0)
@@ -127,8 +129,11 @@ namespace UPlayGround.Manager
                 if (nearby)
                 {
                     _player.RescueAvailable = true;
-                    input?.InputBuffer?.ConsumeInput(PlayerAction.Interact);
-                    if (held) helpers++;
+                    if (rescueSelected)
+                    {
+                        input?.InputBuffer?.ConsumeInput(PlayerAction.Interact);
+                        if (held) helpers++;
+                    }
                 }
                 _recovery.TryGetValue(member, out float progress);
                 progress += Time.deltaTime * rules.RecoveryRate(helpers, self && held);
@@ -145,7 +150,7 @@ namespace UPlayGround.Manager
                 }
                 down++;
                 _recovery[member] = progress;
-                if (held && (self || nearby)) RecoveryBoostTarget = member;
+                if (held && (self || (nearby && rescueSelected))) RecoveryBoostTarget = member;
             }
             _player.DownCount = down;
             _player.RecoveryMedicine = _medicine;

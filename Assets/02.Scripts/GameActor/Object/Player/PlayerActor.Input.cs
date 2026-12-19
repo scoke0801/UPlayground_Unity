@@ -1,4 +1,5 @@
 using System;
+using UPlayGround.Core.Input;
 using System.Collections.Generic;
 using AYellowpaper.SerializedCollections;
 using UnityEngine;
@@ -219,7 +220,7 @@ namespace UPlayGround
         {
             _interactionInputCondition = InputCondition.Pressed;
 
-            if (GetCombat()?.FindSpecialBreakAttackTarget() != null)
+            if (ContextAction == ContextActionKind.Break)
                 InputMgr.InputBuffer.AddInput(
                     PlayerAction.Interact,
                     bufferTime: PlayerInputBufferPolicy.GetDuration(PlayerAction.Interact));
@@ -272,9 +273,9 @@ namespace UPlayGround
 
         private bool CanInputInteract()
         {
-            if (RescueAvailable || !IsAlive()) return false;
+            if (ContextAction == ContextActionKind.Revive || !IsAlive()) return false;
             if (!CanInputGlidingRestrictedAction()) return false;
-            if (GetCombat()?.FindSpecialBreakAttackTarget() != null)
+            if (ContextAction == ContextActionKind.Break)
                 return true;
 
             if (GameObjectMgr.InteractionHandler?.CurrentClosestInteractable?.IsInteracting() == true)
@@ -285,7 +286,9 @@ namespace UPlayGround
 
         public bool CanStartInteraction()
         {
-            return GameObjectMgr != null && GameObjectMgr.CanInteract();
+            // 화면에 안내가 없는 상호작용은 실행하지 않는다.
+            return GameObjectMgr != null && GameObjectMgr.CanInteract()
+                   && ContextAction is ContextActionKind.Interact or ContextActionKind.Pickup;
         }
 
         private void ClearAllInputState()

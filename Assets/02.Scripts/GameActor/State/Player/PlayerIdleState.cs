@@ -51,8 +51,7 @@ namespace UPlayGround.State
             // 인터렉션 상태로 전환
             if (playerController.HasInteractInput())
             {
-                PlayerCombat combat = playerActor.GetCombat();
-                Transform breakTarget = combat != null ? combat.FindSpecialBreakAttackTarget() : null;
+                Transform breakTarget = playerActor.FindBreakTargetForInput();
                 if (breakTarget != null)
                 {
                     Svc.Input.InputBuffer.ConsumeInput(PlayerAction.Interact);

@@ -1,0 +1,301 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: da1d9ec314ca4058b30cca730609487e, type: 3}
+  m_Name: Raon_LightDraw
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.CameraSnapshotProfile
+  sequenceName: 빛의 교차
+  useUnscaledTime: 0
+  restorePreviousModeOnFinish: 1
+  lockCameraInput: 1
+  releaseLockOnOnEnter: 0
+  applyFirstShotImmediately: 1
+  useCollision: 0
+  entryBlendDuration: 0
+  returnHoldDuration: 0
+  returnBlendDuration: 0.62
+  keepFinalViewDirection: 1
+  suppressPlayerActions: 1
+  splitStart: 2.14
+  splitDuration: 0.96
+  splitGap: 0.083
+  splitAngle: -15
+  entryBlendCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  playbackSpeed: 1
+  priority: 0
+  interruptPolicy: 0
+  actorAnchor:
+    enabled: 1
+    useActivePlayerWhenEmpty: 1
+    actorIdType: 0
+    actorId: 
+    socketType: 0
+  lookAtTarget:
+    enabled: 0
+    useActivePlayerWhenEmpty: 0
+    actorIdType: 0
+    actorId: 
+    socketType: 0
+  shots:
+  - shotName: 준비
+    space: 1
+    position: {x: 2.6, y: 1.32, z: -3}
+    rotationEuler: {x: 3.4793541534172605, y: -35.83765295427829, z: -3}
+    fieldOfView: 46
+    duration: 0.08
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: 응축
+    space: 1
+    position: {x: 1.63, y: 0.85, z: -1.63}
+    rotationEuler: {x: 0, y: -45, z: -3}
+    fieldOfView: 46
+    duration: 0.76
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: 발도
+    space: 1
+    position: {x: 3.65, y: 1.25, z: -2.4}
+    rotationEuler: {x: 2.2, y: -45, z: -3}
+    fieldOfView: 51
+    duration: 0.38
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: 통과
+    space: 1
+    position: {x: 2.6, y: 1.1, z: 3}
+    rotationEuler: {x: 0.6004690222770457, y: -146.97613244420336, z: -3}
+    fieldOfView: 54
+    duration: 0.01
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: 검선
+    space: 1
+    position: {x: 1.65, y: 0.92, z: 2.85}
+    rotationEuler: {x: -1, y: -148, z: -3}
+    fieldOfView: 49
+    duration: 0.81
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: 섬광
+    space: 1
+    position: {x: 2.3, y: 1.25, z: 3.6}
+    rotationEuler: {x: 2.227004051900042, y: -153.434948822922, z: -3}
+    fieldOfView: 54
+    duration: 0.32
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: 파편
+    space: 1
+    position: {x: 2.3, y: 1.25, z: 3.6}
+    rotationEuler: {x: 2.227004051900042, y: -153.434948822922, z: -3}
+    fieldOfView: 54
+    duration: 0.74
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0

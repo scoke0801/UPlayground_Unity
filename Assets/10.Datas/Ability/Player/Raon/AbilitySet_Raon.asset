@@ -23,6 +23,14 @@ MonoBehaviour:
     operation: 0
     replacementAbility: {fileID: 11400000, guid: 53eb44a95a49429409790d5c8072b81e, type: 2}
   playerSlots: []
+  skillPool:
+  - {fileID: 11400000, guid: c13bb1202a8365343abb6795cac8cef1, type: 2}
+  - {fileID: 11400000, guid: d0964b7f19a5fac4e9192a164d6386ce, type: 2}
+  - {fileID: 11400000, guid: 5c25c4595fdcf514c9027c07283b4f41, type: 2}
+  - {fileID: 11400000, guid: cb1fba7cdf95ecc4286adbcd797c17a1, type: 2}
+  - {fileID: 11400000, guid: 56ab2cdcabc4131419a7509cda87c392, type: 2}
+  - {fileID: 11400000, guid: 395574bf6207a2e4199c36a17447e71e, type: 2}
+  - {fileID: 11400000, guid: cf8e258771bb4d3ba4430b5a1d090446, type: 2}
   additionalAbilities: []
   combatBindings: []
   overrideCharge: 0

@@ -85,6 +85,19 @@ MonoBehaviour:
     layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 9100000000000000014
+  - nodeId: Raon.Special.Iai
+    displayNameKey: 발도 일섬
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: 적을 스쳐 베고 칼을 거두며 한 번 더 벤다.
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 0}
+    effects:
+    - rid: 9100000000000000015
   - nodeId: Bokusei.Survival.Vitality
     displayNameKey: "\uAC15\uAC74\uD55C \uBAB8"
     categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
@@ -624,4 +637,10 @@ MonoBehaviour:
       data:
         abilityId: Player.Katana.Ultimate
         unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 9100000000000000015
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Raon.Iai
+        unlockedLabel: 발도 일섬
         grantedByDefault: 1

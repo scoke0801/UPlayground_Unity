@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UPlayGround.Animation;
 using UPlayGround.Data.Event;
 using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
@@ -17,6 +18,7 @@ namespace UPlayGround.State
         public override bool GrantsInvincibility => Time.time <= _invincibilityEndsAt;
         private float _invincibilityEndsAt;
         private bool _dodgeStarted;
+        private RootMotionStepDistributor _travel;
         
         private readonly List<Collider> _ignoredOnDodge = new();
         private readonly List<EnemyMovementController> _enemyControllers = new();
@@ -42,6 +44,7 @@ namespace UPlayGround.State
                 return;
             }
             _dodgeStarted = true;
+            _travel = default;
             playerActor.CancelHeldHeavyAttack();
             PlayerAttackInputArbiter.TryConsumeAttackInput(out _);
             Svc.EventPublisher?.Send(GameMilestoneEvent.Dodged);
@@ -80,8 +83,10 @@ namespace UPlayGround.State
         
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
+            var animator = gameActor.Animator;
+            Vector3 step = _travel.Consume(animator.RootMotionStepDeltaPosition, animator.RootMotionStepDuration, deltaTime);
             currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(
-                gameActor.Animator.GetRootMotionStepVelocity(deltaTime),
+                deltaTime > 0f ? step / deltaTime : Vector3.zero,
                 currentVelocity,
                 motor.CharacterUp);
         }

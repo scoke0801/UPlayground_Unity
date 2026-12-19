@@ -59,6 +59,14 @@ def read_trace(folder):
 def reading(panel, index):
     if "play" in panel and panel.get("metrics", True):
         row = read_trace(source_folder(panel))[index]
+        if panel.get("metrics") == "evade":
+            origin = int(panel["origin"])
+            ref = read_trace(source_folder(panel))[origin]
+            distance = math.hypot(*(float(row["root" + axis]) - float(ref["root" + axis]) for axis in "XZ"))
+            if index <= origin:
+                return "회피 직전"
+            contact = "접지" if int(row["stable"]) else "공중"
+            return f"시작점에서  {distance:.2f} m     {contact}"
         velocity = math.hypot(float(row["kccX"]), float(row["kccZ"]))
         scale = float(row["timeScale"])
         metrics = f"KCC  {velocity:.2f} m/s     보폭 배율  {float(row['strideRate']):.2f}×"

@@ -68,7 +68,7 @@ namespace UPlayGround.Animation.Editor
                 var path = AssetDatabase.GUIDToAssetPath(e.guid);
                 _assets.TryGetValue(e.guid, out var set);
                 bool safe = set && path == e.path && !EditorUtility.IsDirty(set) &&
-                    !StrideCalibration.HasSettings(set) && e.enabled;
+                    !StrideCalibration.HasSettings(set, e.faceTravel) && e.enabled;
                 if (!safe) _selected.Remove(e.guid);
                 if ((_availableOnly && !safe) || (!string.IsNullOrEmpty(_filter) &&
                     e.path.IndexOf(_filter, StringComparison.OrdinalIgnoreCase) < 0 &&
@@ -84,7 +84,7 @@ namespace UPlayGround.Animation.Editor
                     using (new EditorGUI.DisabledScope(!safe))
                         Toggle(_selected, e.guid, EditorGUILayout.Toggle(_selected.Contains(e.guid), GUILayout.Width(20)));
                     string status = EditorUtility.IsDirty(set) ? "저장하지 않음" :
-                        StrideCalibration.HasSettings(set) ? "기존 설정 보존" : e.reason;
+                        StrideCalibration.HasSettings(set, e.faceTravel) ? "기존 설정 보존" : e.reason;
                     Toggle(_expanded, e.guid, EditorGUILayout.Foldout(_expanded.Contains(e.guid),
                         $"{set.name}    {status}", true));
                     if (GUILayout.Button("선택", GUILayout.Width(50))) EditorGUIUtility.PingObject(set);
@@ -94,6 +94,16 @@ namespace UPlayGround.Animation.Editor
                 EditorGUILayout.LabelField($"상한 {set.maxStrideRate:F2} → {e.rate:F2}배   수평 한도 {set.maxPlantCorrection:F3} → {e.limit:F3}m");
                 foreach (var s in e.slots ?? Array.Empty<StrideCalibration.Slot>())
                     EditorGUILayout.LabelField($"   {s.tag}   {s.speed:F2} m/s   좌 {s.l:F2}+{s.dl:F2}   우 {s.r:F2}+{s.dr:F2}   {s.cycles}주기");
+                if (e.forwardOnly && !EditorUtility.IsDirty(set) && !StrideCalibration.HasSettings(set) &&
+                    GUILayout.Button("지상 전진 전용 확인 후 진행 방향 회전만 적용"))
+                {
+                    try
+                    {
+                        _message = StrideCalibration.ApplyFacing(StrideCalibration.DefaultPath, new[] { e.guid }) > 0
+                            ? "진행 방향 회전 적용. 기존 이동 속도와 보폭은 유지됩니다." : "기존 설정과 지원 슬롯 확인 필요";
+                    }
+                    catch (Exception ex) { _message = ex.Message; }
+                }
                 if (!(e.rigs?.Length > 0)) continue;
                 EditorGUILayout.LabelField($"   아바타별 양발 {set.rigStrides?.Length ?? 0} → {e.rigs.Length}건");
                 foreach (var s in e.rigs)

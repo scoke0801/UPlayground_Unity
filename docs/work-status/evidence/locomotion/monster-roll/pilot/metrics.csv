@@ -1,0 +1,13 @@
+﻿capture,set,state,slot,first,last,kcc_m,clip_m,angle_deg,phase_mae_pp,phase_max_pp,airborne,moving_frames,stalled_frames,protected_frames,torso_turn_deg,hip_min_m
+72,Humanoid_SwordShieldAnimationSet,JumpBack,Motion.Action.Dodge,8,30,2.126,3.074,170.42,23.51,54.0,8,20,9,,-361.52,0.105
+82,Humanoid_SwordShieldAnimationSet,JumpBack,Motion.Action.Dodge.B,8,30,2.089,2.624,0.14,3.98,10.35,0,20,13,0,357.87,0.116
+73,Humanoid_SwordShieldAnimationSet,Dodge,Motion.Action.Dodge.B,6,27,2.253,2.607,0.66,19.56,41.38,0,20,11,,355.5,0.116
+83,Humanoid_SwordShieldAnimationSet,Dodge,Motion.Action.Dodge.B,8,29,2.119,2.607,0.62,4.22,12.0,0,20,14,5,355.48,0.116
+74,P09StaffAnimationSet,JumpBack,Motion.Action.Dodge,7,31,6.274,2.554,176.48,9.52,20.25,7,21,0,,-723.53,-0.082
+84,P09StaffAnimationSet,JumpBack,Motion.Action.Dodge.B,8,25,2.418,2.453,0.21,5.24,12.12,0,16,12,0,351.71,0.133
+75,P09StaffAnimationSet,Dodge,Motion.Action.Dodge,6,29,2.324,2.564,179.94,37.24,67.84,0,21,14,,-732.25,-0.082
+85,P09StaffAnimationSet,Dodge,Motion.Action.Dodge.B,8,24,1.973,2.418,0.78,5.76,12.14,0,15,11,5,347.43,0.133
+77,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.B,8,62,2.253,4.167,0.13,19.55,78.79,0,26,19,,353.67,0.172
+87,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.B,8,62,2.15,4.183,0.25,2.71,7.27,0,26,18,5,356.45,0.172
+79,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.R,7,61,2.253,5.123,29.9,22.03,76.4,0,28,20,,357.87,0.144
+88,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.L,7,61,2.144,4.934,0.64,2.11,6.08,0,27,18,5,,0.144

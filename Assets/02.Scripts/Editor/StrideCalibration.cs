@@ -28,7 +28,7 @@ namespace UPlayGround.Animation.Editor
         public sealed class Entry
         {
             public string guid, path, sha256, reason, left, right;
-            public bool enabled, faceTravel;
+            public bool enabled, faceTravel, forwardOnly;
             public float rate, leg, limit, walkBack, runStart, runBack, sprintStart, acceleration, brake;
             public Slot[] slots;
             public Slot[] rigs;
@@ -76,8 +76,9 @@ namespace UPlayGround.Animation.Editor
             return BitConverter.ToString(sha.ComputeHash(file)).Replace("-", "").ToLowerInvariant();
         }
 
-        internal static bool HasSettings(Set set) =>
-            set.faceTravel || set.sprintSpeed != 0 || set.sprintThresholds != Vector2.zero ||
+        // 먼저 진행 방향만 설정한 뒤 보폭을 추가해도 기존 방향은 유지해야 한다.
+        internal static bool HasSettings(Set set, bool keepFacing = false) =>
+            set.faceTravel && !keepFacing || set.sprintSpeed != 0 || set.sprintThresholds != Vector2.zero ||
             set.maxStrideRate != 0 || set.walkStride.speed != 0 || set.runStride.speed != 0 ||
             set.walkStride.stance != Vector2.zero || set.runStride.stance != Vector2.zero ||
             set.walkStride.leftStance != Vector2.zero || set.runStride.leftStance != Vector2.zero ||
@@ -249,11 +250,48 @@ namespace UPlayGround.Animation.Editor
                 if (!entries.TryGetValue(guid, out var e)) throw new InvalidDataException($"계획에 없는 GUID {guid}");
                 if (!e.enabled) continue;
                 var set = Resolve(e);
-                if (HasSettings(set)) continue;
+                if (HasSettings(set, e.faceTravel)) continue;
                 if (Hash(e.path) != e.sha256) throw new InvalidDataException($"검사 후 데이터 변경 {e.path}");
                 changes.Add(set, e);
             }
             return WriteGroup(changes.Keys.ToArray(), s => Write(s, changes[s]));
+        }
+
+        // 정면 슬롯과 동일한 모션을 가리키는 키는 독립 방향 모션으로 취급하지 않는다.
+        // 폴백에서 다른 방향이 하나라도 추가되면 지난 조사로 회전 정책을 켤 수 없다.
+        static bool HasOnlyForward(Set set)
+        {
+            var walk = set.GetMotionSetAsset(MotionTags.Walk);
+            var run = set.GetMotionSetAsset(MotionTags.Run);
+            if (!walk || !run || !CanSampleBase(walk.motionSet) || !CanSampleBase(run.motionSet) ||
+                !walk.motionSet.motions[0]?.motionClip || !run.motionSet.motions[0]?.motionClip) return false;
+            foreach (var slot in StrideMotionSurvey.MovementKeys(set, null))
+            {
+                if (slot == MotionTags.Walk || slot == MotionTags.Run || slot == MotionTags.Sprint) continue;
+                var motion = set.GetMotionSetAsset(slot);
+                if (motion && motion != walk && motion != run) return false;
+            }
+            return true;
+        }
+
+        /// <summary>실측 보폭과 별도로, 지상 전진 전용임을 확인한 대상만 선택 적용한다.</summary>
+        public static int ApplyFacing(string path, string[] guids)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
+                throw new InvalidOperationException("유휴 편집 모드 전용");
+            var entries = Read(path).ToDictionary(e => e.guid);
+            var changes = new List<Set>();
+            foreach (string guid in guids.Distinct())
+            {
+                var entry = entries[guid];
+                if (!entry.forwardOnly) continue;
+                var set = Resolve(entry);
+                if (HasSettings(set)) continue;
+                if (Hash(entry.path) != entry.sha256 || !HasOnlyForward(set))
+                    throw new InvalidDataException($"전진 전용 근거 재검사 필요 {entry.path}");
+                changes.Add(set);
+            }
+            return WriteGroup(changes.ToArray(), set => set.faceTravel = true);
         }
 
         // 개별 선택으로만 실행한다. 이미 지정한 발 위치·보폭·상한·가감속과 수동 설정은 보존한다.

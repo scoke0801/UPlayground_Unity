@@ -1,0 +1,17 @@
+﻿capture,set,state,slot,first,last,kcc_m,clip_m,angle_deg,phase_mae_pp,phase_max_pp,airborne,moving_frames,stalled_frames,protected_frames,torso_turn_deg,hip_min_m
+94,Humanoid_BowAnimationSet,JumpBack,Motion.Action.Dodge.B,8,63,3.964,4.078,0.73,2.74,4.67,0,27,0,0,352.89,0.172
+95,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.B,8,62,2.148,4.135,0.57,2.3,4.37,0,26,0,5,355.85,0.172
+96,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.R,6,60,2.149,5.07,0.82,1.44,4.65,0,27,0,5,363.25,0.144
+119,Trial_common,JumpBack,Motion.Action.Dodge.B,6,23,2.609,2.458,1.82,7.51,16.06,0,16,0,0,357.94,0.133
+120,Trial_common,Dodge,Motion.Action.Dodge.B,6,22,2.133,2.577,2.41,3.46,8.74,0,15,0,5,355.44,0.133
+121,Trial_common,Dodge,Motion.Action.Dodge.R,6,22,2.147,2.705,2.72,1.36,4.17,0,15,0,5,359.87,0.158
+122,Trial_paired,JumpBack,Motion.Action.Dodge.B,8,30,2.614,2.679,1.05,2.86,6.86,0,21,0,0,367.96,0.139
+123,Trial_paired,Dodge,Motion.Action.Dodge.B,6,27,2.141,2.585,1.52,2.35,5.67,0,20,0,5,365.52,0.139
+124,Trial_paired,Dodge,Motion.Action.Dodge.R,8,29,2.15,2.674,2.48,3.48,9.65,0,19,0,5,355.06,0.142
+125,Trial_sword,JumpBack,Motion.Action.Dodge.B,8,30,2.615,2.733,1.11,1.53,3.06,0,21,0,0,367.84,0.116
+126,Trial_sword,Dodge,Motion.Action.Dodge.B,6,27,2.145,2.565,1.87,3.19,8.14,0,20,0,5,362.96,0.116
+127,Trial_sword,Dodge,Motion.Action.Dodge.R,6,27,2.149,2.677,2.06,1.83,5.62,0,19,0,5,355.02,0.123
+128,Trial_bow-step,JumpBack,Motion.Action.Dodge.B,7,26,2.628,2.719,3.81,4.65,7.41,0,18,0,0,-7.01,0.648
+129,Trial_bow-step,Dodge,Motion.Action.Dodge.B,8,26,2.135,2.785,3.31,3.73,6.18,0,17,0,5,-13.49,0.648
+130,Trial_heavy,JumpBack,Motion.Action.Dodge.B,6,66,1.659,1.751,0.51,2.83,5.6,0,34,0,0,353.77,0.113
+131,Trial_heavy,Dodge,Motion.Action.Dodge.B,8,67,2.149,1.667,1.61,3.95,8.8,0,35,0,5,351.22,0.113

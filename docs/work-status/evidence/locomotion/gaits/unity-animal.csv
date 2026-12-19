@@ -1,0 +1,7 @@
+﻿clip,prefabCount,bones,frames,jointMedianMm,jointMaxMm,repeatMm
+Griffin_Stride_Walk,3,6,192,0.0005,0.0012,0.0
+Griffin_Stride_Run,3,6,192,0.0005,0.0012,0.0
+Griffin_Stride_Sprint,3,6,192,0.0005,0.0015,0.0
+Monkey_Stride_Walk,1,2,192,0.0451,0.0689,0.0
+Monkey_Stride_Run,1,2,192,0.5189,0.7572,0.0
+Monkey_Stride_Sprint,1,2,192,0.5462,0.753,0.0

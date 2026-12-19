@@ -21,7 +21,90 @@ MonoBehaviour:
       startTime: 0
       defaultNextId: 
       endPolicy: 1
-    curves: []
+    curves:
+    - id: evade_8fbb980ea55e50b4c91e6a2f276eac55_7400000
+      displayName: "\uC9C0\uC0C1 \uD68C\uD53C \uC9C4\uD589\uB960"
+      channel: 7
+      targetId:
+      enabled: 1
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 137
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.016666668
+          value: 0.036496844
+          inSlope: 2.2621403
+          outSlope: 2.2621403
+          tangentMode: 137
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.041666668
+          value: 0.09425585
+          inSlope: 2.2144961
+          outSlope: 2.2144961
+          tangentMode: 137
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.11666667
+          value: 0.25794646
+          inSlope: 1.5911084
+          outSlope: 1.5911084
+          tangentMode: 137
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.39166668
+          value: 0.65114385
+          inSlope: 1.1340855
+          outSlope: 1.1340855
+          tangentMode: 137
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.55
+          value: 0.77400315
+          inSlope: 0.82743555
+          outSlope: 0.82743555
+          tangentMode: 137
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.73333335
+          value: 0.933851
+          inSlope: 0.50221527
+          outSlope: 0.50221527
+          tangentMode: 137
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 137
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
     sync:
       groupId: 
       role: 0

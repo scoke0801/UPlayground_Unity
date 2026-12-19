@@ -1,0 +1,7 @@
+﻿clip,vertices,tracked,speed,floorLowMm,floorHighMm,contactLowMm,contactHighMm,contactPeakMm,unityBakePeakMm,repeatMm,seamAngle,peakAngle
+Griffin_Stride_Walk,41176,4,1.52,2.021,4.104,2.021,4.357,3.041,0.00109,0.0,4.72,7.54
+Griffin_Stride_Run,41176,4,3.2,2.904,33.017,2.904,4.207,5.573,0.00122,0.0,4.45,6.13
+Griffin_Stride_Sprint,41176,4,5.48,2.892,69.615,2.892,4.206,4.14,0.00103,0.0,4.94,7.85
+Monkey_Stride_Walk,2319,2,0.4,2.883,11.672,2.883,2.965,0.07,9e-05,0.0,2.95,12.22
+Monkey_Stride_Run,2319,2,1.73,2.284,68.442,5.933,6.974,0.187,9e-05,0.0,5.22,11.19
+Monkey_Stride_Sprint,2319,2,4.48,2.968,104.365,3.934,5.128,0.107,9e-05,0.0,5.22,13.89

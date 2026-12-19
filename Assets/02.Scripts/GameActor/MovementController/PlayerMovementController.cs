@@ -81,6 +81,38 @@ namespace UPlayGround.MovementController
     // BeforeCharacterUpdate -> UpdateRotation / UpdateVelocity -> KCC Motor -> AfterCharacterUpdate
     public partial class PlayerMovementController : ActorMovementController
     {
+        private readonly RaycastHit[] _startHits = new RaycastHit[KinematicCharacterMotor.MaxHitsBudget];
+
+        // 첫 물리 스텝에 닿을 거리도 포함한다. 중립 전에 다른 방향으로 움직이던 잔속은 제외한다.
+        internal bool TryWallStart(Vector3 input, float requestedSpeed, out Vector3 slide)
+        {
+            slide = input;
+            if (!Motor.GroundingStatus.IsStableOnGround || input.sqrMagnitude < .0001f) return false;
+
+            int count = Motor.CharacterCollisionsSweep(Motor.TransientPosition, Motor.TransientRotation,
+                input.normalized, StartProbeDistance(requestedSpeed, StableMovementSharpness, Time.fixedDeltaTime),
+                out _, _startHits);
+            bool blocked = false;
+            for (int i = 0; i < count; i++)
+            {
+                blocked |= ProjectStartOnWall(ref slide, _startHits[i].normal, Motor.CharacterUp, Motor.MaxStableSlopeAngle);
+            }
+            return blocked;
+        }
+
+        internal static float GroundResponse(float sharpness, float dt) =>
+            Mathf.Clamp01(1f - Mathf.Exp(-sharpness * dt));
+
+        private static float StartProbeDistance(float requested, float sharpness, float dt) =>
+            KinematicCharacterMotor.CollisionOffset * 2f + Mathf.Max(0f, requested) * GroundResponse(sharpness, dt) * dt;
+
+        private static bool ProjectStartOnWall(ref Vector3 slide, Vector3 normal, Vector3 up, float slope)
+        {
+            if (!OpposesGroundMotion(slide, normal, up, slope)) return false;
+            slide = Vector3.ProjectOnPlane(slide, Vector3.ProjectOnPlane(normal, up));
+            return true;
+        }
+
         [Header("Dash Cooldown")]
         [SerializeField] private float _dashCooldown = 1.5f;
 

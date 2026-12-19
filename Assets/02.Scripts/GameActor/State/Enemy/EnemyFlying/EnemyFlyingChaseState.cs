@@ -29,7 +29,9 @@ namespace UPlayGround.State
             base.OnEnter(fromState);
             motor.SetGroundSolvingActivation(true); // 공중 State에서 꺼졌을 수 있으므로 복구
             _chaseSpeed = controller.MaxRunMoveSpeed * _brain.ChaseSpeedMultiplier;
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Run, 0.25f);
+            var set = gameActor.Animator.MotionSet;
+            if (set) _chaseSpeed = set.LimitTravelSpeed(_chaseSpeed, true, scale: gameActor.Animator.StrideScale(set));
+            UpdateGroundGait(_chaseSpeed, true);
         }
 
         public override void UpdateState(float deltaTime)
@@ -50,6 +52,8 @@ namespace UPlayGround.State
 
             // Brain에 판단 위임 (거리 진입 → 공격, 시간 초과 → 이륙)
             _brain.EvaluateChase();
+            if (controller.CurrentState == this) UpdateGroundGait(_chaseSpeed, true,
+                _brain.Detection.DistanceToTarget <= _brain.ChaseStopDistance);
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
@@ -60,7 +64,7 @@ namespace UPlayGround.State
             dir.y = 0;
             if (dir.sqrMagnitude < 0.01f) return;
 
-            Quaternion target = Quaternion.LookRotation(dir.normalized);
+            Quaternion target = Quaternion.LookRotation(TravelFacing(dir.normalized));
             currentRotation = Quaternion.Slerp(
                 currentRotation, target,
                 1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
@@ -71,8 +75,7 @@ namespace UPlayGround.State
         {
             if (!_brain.Detection.HasTarget || !motor.GroundingStatus.IsStableOnGround)
             {
-                currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                currentVelocity = AdvanceGround(currentVelocity, Vector3.zero, deltaTime);
                 return;
             }
 
@@ -82,8 +85,7 @@ namespace UPlayGround.State
 
             if (dist <= _brain.ChaseStopDistance)
             {
-                currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                currentVelocity = AdvanceGround(currentVelocity, Vector3.zero, deltaTime);
                 return;
             }
 
@@ -91,8 +93,7 @@ namespace UPlayGround.State
             targetVel = motor.GetDirectionTangentToSurface(targetVel, motor.GroundingStatus.GroundNormal)
                         * targetVel.magnitude;
 
-            currentVelocity = Vector3.Lerp(currentVelocity, targetVel,
-                1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+            currentVelocity = AdvanceGround(currentVelocity, targetVel, deltaTime, dist - _brain.ChaseStopDistance);
         }
     }
 }

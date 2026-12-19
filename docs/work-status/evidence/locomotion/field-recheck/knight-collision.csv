@@ -1,0 +1,4 @@
+﻿capture,actor,excluded_body_colliders,frames,idle,chase,home,peakMotorMps,maxOffsetM
+308,MonsterActor_BossDarkKnight(Clone),0,35,35,0,0,0.0,17.1359
+330,MonsterActor_BossDarkKnight(Clone),7,163,163,0,0,0.0,0.0
+331,MonsterActor_BossDarkKnight(Clone),7,181,1,88,92,6.5,19.834

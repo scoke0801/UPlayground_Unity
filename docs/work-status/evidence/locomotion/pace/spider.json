@@ -1,0 +1,68 @@
+{
+    "version":  1,
+    "entries":  [
+                    {
+                        "guid":  "dbb9723da5171794ea33b5e742aea768",
+                        "path":  "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/SpiderMinion/SpiderMinion_MotionAsset.asset",
+                        "sha256":  "3776d6bec5f621be5fe41f06bfa7c1e46671e71f70a2ed64fa7da27a07e32904",
+                        "enabled":  true,
+                        "reason":  "전진 클립 하나를 공유하는 8개 다리 스킨 속도 전용, 접지 없음",
+                        "left":  "",
+                        "right":  "",
+                        "leg":  0,
+                        "limit":  0.0,
+                        "rate":  1.57,
+                        "faceTravel":  true,
+                        "walkBack":  0.0,
+                        "runStart":  0.0,
+                        "runBack":  0.0,
+                        "sprintStart":  0.0,
+                        "acceleration":  0.0,
+                        "brake":  0.0,
+                        "slots":  [
+                                      {
+                                          "r":  0,
+                                          "dr":  0,
+                                          "dl":  0,
+                                          "cycles":  1,
+                                          "period":  0.8000002,
+                                          "clip":  "3715cc768253471448c35495796eed13",
+                                          "tag":  "Motion.Locomotion.Run",
+                                          "motion":  "9cff23db8edbcb349b114055aa413236",
+                                          "speed":  1.744012,
+                                          "fileId":  "2667949614841947897",
+                                          "l":  0
+                                      },
+                                      {
+                                          "r":  0,
+                                          "dr":  0,
+                                          "dl":  0,
+                                          "cycles":  1,
+                                          "period":  0.8000002,
+                                          "clip":  "3715cc768253471448c35495796eed13",
+                                          "tag":  "Motion.Locomotion.Sprint",
+                                          "motion":  "9cff23db8edbcb349b114055aa413236",
+                                          "speed":  1.744012,
+                                          "fileId":  "2667949614841947897",
+                                          "l":  0
+                                      },
+                                      {
+                                          "r":  0,
+                                          "dr":  0,
+                                          "dl":  0,
+                                          "cycles":  1,
+                                          "period":  0.8000002,
+                                          "clip":  "3715cc768253471448c35495796eed13",
+                                          "tag":  "Motion.Locomotion.Walk",
+                                          "motion":  "9cff23db8edbcb349b114055aa413236",
+                                          "speed":  1.744012,
+                                          "fileId":  "2667949614841947897",
+                                          "l":  0
+                                      }
+                                  ],
+                        "rigs":  [
+
+                                 ]
+                    }
+                ]
+}

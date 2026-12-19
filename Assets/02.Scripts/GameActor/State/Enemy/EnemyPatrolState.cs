@@ -189,7 +189,7 @@ namespace UPlayGround.State
                 
                 if (directionToTarget.sqrMagnitude > 0.01f)
                 {
-                    Quaternion targetRotation = Quaternion.LookRotation(directionToTarget);
+                    Quaternion targetRotation = Quaternion.LookRotation(TravelFacing(directionToTarget));
                     currentRotation = Quaternion.Slerp(
                         currentRotation,
                         targetRotation,

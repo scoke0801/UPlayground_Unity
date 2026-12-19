@@ -1,0 +1,58 @@
+[
+  {
+    "chapter": 1,
+    "start": 0,
+    "count": 50,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "라온  /  사선 벽 진입과 첫 착지",
+      "seconds": 1.66666667,
+      "halves": [
+        false,
+        true
+      ],
+      "note": "벽 접촉을 맞춰 재생합니다. 진입 동작과 모션 셋이 달라 두 표본의 차이만 비교할 수 있습니다.",
+      "panels": [
+        {
+          "play": 26,
+          "start": 102,
+          "label": "이전  /  달리기 → 걷기"
+        },
+        {
+          "play": 35,
+          "start": 25,
+          "label": "재측정  /  질주 → 걷기"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 1,
+    "start": 50,
+    "count": 100,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "라온  /  사선 벽 진입과 첫 착지",
+      "seconds": 1.66666667,
+      "halves": [
+        false,
+        true
+      ],
+      "note": "벽 접촉을 맞춰 재생합니다. 진입 동작과 모션 셋이 달라 두 표본의 차이만 비교할 수 있습니다.",
+      "panels": [
+        {
+          "play": 26,
+          "start": 102,
+          "label": "이전  /  달리기 → 걷기"
+        },
+        {
+          "play": 35,
+          "start": 25,
+          "label": "재측정  /  질주 → 걷기"
+        }
+      ]
+    }
+  }
+]

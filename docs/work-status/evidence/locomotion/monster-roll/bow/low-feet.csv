@@ -1,0 +1,17 @@
+﻿capture,table,state,slot,clip,ticks,turnDeg,entryMm,recoveryMm
+94,Humanoid_BowAnimationSet,JumpBack,Motion.Action.Dodge.B,Humanoid_Bow_Dodge_B,56,352.89,499.13,404.02
+95,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.B,Humanoid_Bow_Dodge_B,55,355.85,335.12,401.37
+96,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.R,Humanoid_Bow_Dodge_R,55,363.25,257.88,408.31
+119,Trial_common,JumpBack,Motion.Action.Dodge.B,Humanoid_Common_Dodge_B,18,357.94,798.35,151.41
+120,Trial_common,Dodge,Motion.Action.Dodge.B,Humanoid_Common_Dodge_B,17,355.44,573.64,148.49
+121,Trial_common,Dodge,Motion.Action.Dodge.R,Humanoid_Common_Dodge_R,17,359.87,471.4,919.92
+122,Trial_paired,JumpBack,Motion.Action.Dodge.B,Dodge_B,23,367.96,650.94,59.41
+123,Trial_paired,Dodge,Motion.Action.Dodge.B,Dodge_B,22,365.52,449.44,67.14
+124,Trial_paired,Dodge,Motion.Action.Dodge.R,Dodge_R,22,355.06,389.24,123.71
+125,Trial_sword,JumpBack,Motion.Action.Dodge.B,Humanoid_SwordShield_Dodge_B,23,367.84,599.34,62.36
+126,Trial_sword,Dodge,Motion.Action.Dodge.B,Humanoid_SwordShield_Dodge_B,22,362.96,496.76,72.83
+127,Trial_sword,Dodge,Motion.Action.Dodge.R,Humanoid_SwordShield_Dodge_R,22,355.02,500.43,305.1
+128,Trial_bow-step,JumpBack,Motion.Action.Dodge.B,Humanoid_Bow_Step_B,20,-7.01,558.57,71.75
+129,Trial_bow-step,Dodge,Motion.Action.Dodge.B,Humanoid_Bow_Step_B,19,-13.49,473.17,100.2
+130,Trial_heavy,JumpBack,Motion.Action.Dodge.B,Trial_bowHeavy_B,61,353.77,292.5,734.97
+131,Trial_heavy,Dodge,Motion.Action.Dodge.B,Trial_bowHeavy_B,60,351.22,276.43,732.05

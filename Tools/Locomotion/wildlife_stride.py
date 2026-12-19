@@ -88,7 +88,10 @@ def catalog(folder):
         species, prefab = item["종GUID"], item["프리팹GUID"]
         if item["연결검토"] or guid(Path(item["프리팹경로"])) != prefab:
             raise ValueError(f"프리팹 연결 재검사 필요 {item['프리팹']}")
-        for slot in ("Move", "Flee"):
+        slots = ["Move", "Flee"]
+        if profiles[species].get("전용회피적용") == "1":
+            slots.append("StrideAvoidClip")
+        for slot in slots:
             clip = clips[species, slot]
             key = (prefab, species, slot, clip["클립GUID"])
             if key in cases or clip["확인사항"]:
@@ -343,13 +346,17 @@ def simultaneous(feet, frames):
 def speeds(case, measured):
     profile = case.profile
     walking = case.label["키"] == "Move"
-    name = "걷기" if walking else "달리기"
+    name = "회피" if case.label["키"] == "StrideAvoidClip" else "걷기" if walking else "달리기"
     source = profile[name + "기준mps"]
     row = {"기존기준mps": "", "기존동작비교": profile["동작비교"], "기준대비차이율": "",
            "수동기준mps": profile.get("수동" + name + "기준mps", source),
            "기준출처": profile.get(name + "기준출처", "WalkCycleSpeed" if walking else "RunCycleSpeed"),
            "보폭활성": profile.get("보폭활성", 0), "보폭판정": profile.get("보폭판정", "보폭 필드 없는 조사표"),
            "지상선택상태": "", "회피선택키": "", "도주선택키": ""}
+    if name == "회피":
+        source = profile["StrideAvoidSpeed"]
+        row["수동기준mps"] = ""
+        row["기준출처"] = "StrideAvoidSpeed"
     if str(profile.get("지상배율적용", 1)) != "1":
         row["보폭판정"] = "비단계 지상 배율 대상 외"
         return row
@@ -430,6 +437,8 @@ def avoid_speed(profile, basis):
 
 def trial_speed(case, summary, legs):
     """속도 신뢰도와 실제 데이터 적용 가능성을 따로 판정한다."""
+    if case.label["키"] == "StrideAvoidClip":
+        return "", "독립 회피는 기존 걷기의 지지 변위와 발별 비교"
     pace = summary["추정속도mps"]
     if summary["루프불연속발수"]:
         return "", "루프 전진·되감기 수정 전 보류"
@@ -694,18 +703,21 @@ def gait_window(profile, walk, run):
     result = {"걷기기준mps": walk, "달리기기준mps": run, "걷기상한mps": walk * high,
               "달리기하한mps": run * low, "겹침mps": top - bottom, "회피허용키": "정지", "회피선택키": ""}
     for task, slot in selected.items():
-        ceiling = (walk if slot == "Move" else run) * high
+        ceiling = (float(profile["StrideAvoidSpeed"]) if slot == "StrideAvoidClip" else walk if slot == "Move" else run) * high
         result[task + "선택키"] = slot
         result[task + "상한mps"] = ceiling
         result[task + "상한초과mps"] = max(0., float(profile[task + "목표mps"]) - ceiling)
     if profile["회피목표mps"]:
         avoid = float(profile["회피목표mps"])
         allowed = []
-        for key, speed in (("Move", walk), ("Flee", run)):
+        candidates = [("Move", walk), ("Flee", run)]
+        if str(profile.get("전용회피적용", 0)) == "1":
+            candidates.append(("StrideAvoidClip", float(profile["StrideAvoidSpeed"])))
+        for key, speed in candidates:
             ratio = avoid / speed
             result["회피" + key + "필요배율"] = ratio
             if (low <= ratio <= high or math.isclose(ratio, low) or math.isclose(ratio, high)) and (
-                    key == "Move" or selected["도주"] == "Flee"):
+                    key in ("Move", "StrideAvoidClip") or selected["도주"] == "Flee"):
                 allowed.append(key)
         result["회피허용키"] = "+".join(allowed) or "없음"
     return result

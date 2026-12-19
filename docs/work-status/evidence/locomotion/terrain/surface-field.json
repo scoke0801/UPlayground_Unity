@@ -1,0 +1,450 @@
+[
+  {
+    "chapter": 1,
+    "start": 0,
+    "count": 103,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "계단을 올라갈 때  ·  맨손 걷기",
+      "note": "18cm 계단 8칸입니다. 윗단을 디딜 때 앞발과 뒷발 높이를 따로 맞춥니다.",
+      "seconds": 3.43,
+      "panels": [
+        {
+          "play": 203,
+          "start": 23,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "지지 중 최대 159mm 묻힘"
+        },
+        {
+          "play": 283,
+          "start": 23,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "지지 중 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 1,
+    "start": 103,
+    "count": 206,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "계단을 올라갈 때  ·  맨손 걷기",
+      "note": "18cm 계단 8칸입니다. 윗단을 디딜 때 앞발과 뒷발 높이를 따로 맞춥니다.",
+      "seconds": 3.43,
+      "panels": [
+        {
+          "play": 203,
+          "start": 23,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "지지 중 최대 159mm 묻힘"
+        },
+        {
+          "play": 283,
+          "start": 23,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "지지 중 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 2,
+    "start": 309,
+    "count": 103,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "계단을 내려갈 때  ·  맨손 걷기",
+      "note": "뒤꿈치가 윗단을 떠나는 순간부터 아랫단에 닿을 때까지 발목을 따라가 보세요.",
+      "seconds": 3.43,
+      "panels": [
+        {
+          "play": 204,
+          "start": 22,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "발끝 최대 65mm 묻힘"
+        },
+        {
+          "play": 284,
+          "start": 22,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "발끝 최대 3mm 묻힘"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 2,
+    "start": 412,
+    "count": 206,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "계단을 내려갈 때  ·  맨손 걷기",
+      "note": "뒤꿈치가 윗단을 떠나는 순간부터 아랫단에 닿을 때까지 발목을 따라가 보세요.",
+      "seconds": 3.43,
+      "panels": [
+        {
+          "play": 204,
+          "start": 22,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "발끝 최대 65mm 묻힘"
+        },
+        {
+          "play": 284,
+          "start": 22,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "발끝 최대 3mm 묻힘"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 3,
+    "start": 618,
+    "count": 52,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "계단을 올라갈 때  ·  카타나",
+      "note": "앞발이 닿기 직전 상체가 급하게 낮아지지 않는지 함께 보세요.",
+      "seconds": 1.73,
+      "panels": [
+        {
+          "play": 207,
+          "start": 2,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "지지 중 최대 128mm 묻힘"
+        },
+        {
+          "play": 287,
+          "start": 2,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "지지 중 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 3,
+    "start": 670,
+    "count": 104,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "계단을 올라갈 때  ·  카타나",
+      "note": "앞발이 닿기 직전 상체가 급하게 낮아지지 않는지 함께 보세요.",
+      "seconds": 1.73,
+      "panels": [
+        {
+          "play": 207,
+          "start": 2,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "지지 중 최대 128mm 묻힘"
+        },
+        {
+          "play": 287,
+          "start": 2,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "지지 중 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 4,
+    "start": 774,
+    "count": 52,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "계단을 내려갈 때  ·  카타나",
+      "note": "발끝이 모서리에 걸리는 구간을 비교합니다. 실제 모터는 양쪽 모두 지면을 유지했습니다.",
+      "seconds": 1.73,
+      "panels": [
+        {
+          "play": 208,
+          "start": 2,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "지지 중 최대 63mm 묻힘"
+        },
+        {
+          "play": 290,
+          "start": 2,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "지지 중 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 4,
+    "start": 826,
+    "count": 104,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "계단을 내려갈 때  ·  카타나",
+      "note": "발끝이 모서리에 걸리는 구간을 비교합니다. 실제 모터는 양쪽 모두 지면을 유지했습니다.",
+      "seconds": 1.73,
+      "panels": [
+        {
+          "play": 208,
+          "start": 2,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "지지 중 최대 63mm 묻힘"
+        },
+        {
+          "play": 290,
+          "start": 2,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "지지 중 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 5,
+    "start": 930,
+    "count": 120,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "경사로를 올라갈 때  ·  맨손 걷기",
+      "note": "약 15도 오르막에서 평지로 돌아갈 때까지, 발끝과 경사면 사이를 보세요.",
+      "seconds": 3.99,
+      "panels": [
+        {
+          "play": 201,
+          "start": 23,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "발끝 최대 47mm 묻힘"
+        },
+        {
+          "play": 281,
+          "start": 23,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "발끝 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 5,
+    "start": 1050,
+    "count": 239,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "경사로를 올라갈 때  ·  맨손 걷기",
+      "note": "약 15도 오르막에서 평지로 돌아갈 때까지, 발끝과 경사면 사이를 보세요.",
+      "seconds": 3.99,
+      "panels": [
+        {
+          "play": 201,
+          "start": 23,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "발끝 최대 47mm 묻힘"
+        },
+        {
+          "play": 281,
+          "start": 23,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "발끝 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 6,
+    "start": 1289,
+    "count": 119,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "경사로를 내려갈 때  ·  맨손 걷기",
+      "note": "왼발과 오른발을 번갈아 디딜 때 발목 각도가 경사를 따라가는지 확인하세요.",
+      "seconds": 3.96,
+      "panels": [
+        {
+          "play": 202,
+          "label": "수정 전",
+          "start": 21,
+          "metrics": false,
+          "value": "발끝 최대 4mm 묻힘"
+        },
+        {
+          "play": 289,
+          "label": "수정 후",
+          "start": 21,
+          "metrics": false,
+          "value": "발끝 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 6,
+    "start": 1408,
+    "count": 238,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "경사로를 내려갈 때  ·  맨손 걷기",
+      "note": "왼발과 오른발을 번갈아 디딜 때 발목 각도가 경사를 따라가는지 확인하세요.",
+      "seconds": 3.96,
+      "panels": [
+        {
+          "play": 202,
+          "label": "수정 전",
+          "start": 21,
+          "metrics": false,
+          "value": "발끝 최대 4mm 묻힘"
+        },
+        {
+          "play": 289,
+          "label": "수정 후",
+          "start": 21,
+          "metrics": false,
+          "value": "발끝 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 7,
+    "start": 1646,
+    "count": 57,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "경사로를 올라갈 때  ·  카타나",
+      "note": "칼을 든 채 경사로에 진입합니다. 발끝과 발목을 각각 측정했습니다.",
+      "seconds": 1.9,
+      "panels": [
+        {
+          "play": 205,
+          "label": "수정 전",
+          "start": 1,
+          "metrics": false,
+          "value": "발끝 최대 60mm 묻힘"
+        },
+        {
+          "play": 285,
+          "label": "수정 후",
+          "start": 1,
+          "metrics": false,
+          "value": "발끝 묻힘 1mm 미만"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 7,
+    "start": 1703,
+    "count": 114,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "경사로를 올라갈 때  ·  카타나",
+      "note": "칼을 든 채 경사로에 진입합니다. 발끝과 발목을 각각 측정했습니다.",
+      "seconds": 1.9,
+      "panels": [
+        {
+          "play": 205,
+          "label": "수정 전",
+          "start": 1,
+          "metrics": false,
+          "value": "발끝 최대 60mm 묻힘"
+        },
+        {
+          "play": 285,
+          "label": "수정 후",
+          "start": 1,
+          "metrics": false,
+          "value": "발끝 묻힘 1mm 미만"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 8,
+    "start": 1817,
+    "count": 57,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "경사로를 내려갈 때  ·  카타나",
+      "note": "지면과 발끝 본 사이의 높이를 측정했습니다. 신발의 두께는 포함하지 않습니다.",
+      "seconds": 1.9,
+      "panels": [
+        {
+          "play": 206,
+          "start": 1,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "발끝 최대 9mm 묻힘"
+        },
+        {
+          "play": 286,
+          "start": 1,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "발끝 묻힘 없음"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 8,
+    "start": 1874,
+    "count": 114,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "경사로를 내려갈 때  ·  카타나",
+      "note": "지면과 발끝 본 사이의 높이를 측정했습니다. 신발의 두께는 포함하지 않습니다.",
+      "seconds": 1.9,
+      "panels": [
+        {
+          "play": 206,
+          "start": 1,
+          "label": "수정 전",
+          "metrics": false,
+          "value": "발끝 최대 9mm 묻힘"
+        },
+        {
+          "play": 286,
+          "start": 1,
+          "label": "수정 후",
+          "metrics": false,
+          "value": "발끝 묻힘 없음"
+        }
+      ]
+    }
+  }
+]

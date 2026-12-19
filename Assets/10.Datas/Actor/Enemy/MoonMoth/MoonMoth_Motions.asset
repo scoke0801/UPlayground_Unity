@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: MoonMoth_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: 4ad768071f57c1e4ea3e6a74a05dd177, type: 2}
   abilityMotions:

@@ -1,0 +1,50 @@
+[
+  {
+    "chapter": 1,
+    "start": 0,
+    "count": 54,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "라온 카타나 · 공격 후 이동",
+      "seconds": 1.8,
+      "note": "같은 입력 0.46 · 실제 이동 속도 약 2.72 m/s",
+      "panels": [
+        {
+          "play": 40,
+          "start": 37,
+          "label": "변경 전 · 달리기 0.57배"
+        },
+        {
+          "play": 47,
+          "start": 37,
+          "label": "변경 후 · 걷기 1.56배"
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 1,
+    "start": 54,
+    "count": 108,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "라온 카타나 · 공격 후 이동",
+      "seconds": 1.8,
+      "note": "같은 입력 0.46 · 실제 이동 속도 약 2.72 m/s",
+      "panels": [
+        {
+          "play": 40,
+          "start": 37,
+          "label": "변경 전 · 달리기 0.57배"
+        },
+        {
+          "play": 47,
+          "start": 37,
+          "label": "변경 후 · 걷기 1.56배"
+        }
+      ]
+    }
+  }
+]

@@ -12,20 +12,22 @@ namespace UPlayGround.State
         public override ActorStateId StateId => ActorStateId.GroundMove;
         public override void OnEnter(GameActorState fromState)
         {
-            float speed = Vector3.ProjectOnPlane(motor.BaseVelocity, motor.CharacterUp).magnitude;
-            PlayMovement(PetMovementController.ShouldRun(PetController.Profile, speed, false));
+            _isRunning = false;
+            RefreshGait(Vector3.ProjectOnPlane(motor.BaseVelocity, motor.CharacterUp).magnitude);
         }
 
         internal void RefreshGait(float speed)
         {
-            bool running = PetMovementController.ShouldRun(PetController.Profile, speed, _isRunning);
-            if (running != _isRunning) PlayMovement(running);
-        }
-
-        private void PlayMovement(bool running)
-        {
-            _isRunning = running;
-            gameActor.Animator?.PlayMotion(running ? MotionTags.Run : MotionTags.Walk);
+            var animator = gameActor.Animator;
+            if (!animator) return;
+            bool calibrated = animator.TryMeasuredGait(speed, _isRunning, out bool run);
+            _isRunning = calibrated ? run : PetMovementController.ShouldRun(PetController.Profile, speed, _isRunning);
+            var slot = _isRunning ? MotionTags.Run : MotionTags.Walk;
+            if (calibrated && _isRunning && animator.UseLongerStride(speed, motor.BaseVelocity))
+                slot = MotionTags.Sprint;
+            if (animator.PlayingSlot != slot) animator.PlayMotion(slot);
+            if (calibrated) animator.MatchStride(slot, speed,
+                _isRunning ? PetController.Profile.runSpeed : PetController.Profile.walkSpeed);
         }
     }
 }

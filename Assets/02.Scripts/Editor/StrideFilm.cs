@@ -107,9 +107,12 @@ public static class StrideFilm
                 }
             }
             var mounts = obj.GetComponentsInChildren<ParentConstraint>();
-            var skin = obj.GetComponentsInChildren<SkinnedMeshRenderer>().Where(s => s.enabled && s.sharedMesh).ToArray();
+            // 모델 프리팹만 열면 장비 컴포넌트가 없을 수 있다. 맨손 촬영은 두 종류의 장착 렌더러를 모두 제외한다.
+            bool unarmed = r.Length > 14 && r[14].Trim() == "unarmed";
+            var skin = obj.GetComponentsInChildren<SkinnedMeshRenderer>().Where(s => s.enabled && s.sharedMesh &&
+                !(unarmed && s.GetComponentInParent<ParentConstraint>())).ToArray();
             var mesh = obj.GetComponentsInChildren<MeshRenderer>().Where(m => m.enabled && m.GetComponent<MeshFilter>() &&
-                !(equipment && r.Length > 14 && r[14] == "unarmed" && m.GetComponentInParent<ParentConstraint>())).ToArray();
+                !(unarmed && m.GetComponentInParent<ParentConstraint>())).ToArray();
             baked = skin.Select(s => new Mesh()).ToArray();
             foreach (var renderer in obj.GetComponentsInChildren<Renderer>(true)) renderer.enabled = false;
             var grid = GameObject.CreatePrimitive(PrimitiveType.Cube);

@@ -1,6 +1,7 @@
 using UnityEngine;
 using UPlayGround.Components;
-using UPlayGround.Data.EnumType;
+using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Gameplay.Tag;
 using UPlayGround.MovementController;
 
 namespace UPlayGround.State
@@ -8,7 +9,7 @@ namespace UPlayGround.State
     /// <summary>
     /// 액션성 회피 상태.
     /// 짧은 무적 시간 동안 타겟 공격 축에서 벗어난다.
-    /// 계산된 방향의 Dodge_F/B/L/R 모션을 우선 사용하고, 없으면 기본 Dodge 모션으로 실행한다.
+    /// 검증된 경로의 축과 실제 회피 클립의 진행 방향을 일치시킨다.
     /// </summary>
     public class EnemyDodgeState : EnemyActorState
     {
@@ -21,13 +22,14 @@ namespace UPlayGround.State
 
         private readonly EnemyAIContext _context;
         private readonly EnemyDetection _detection;
-        private UPlayGround.Gameplay.Tag.GameplayTag _motionKey;
+        private GameplayTag _motionKey;
 
         private Vector3 _dodgeDirection;
         private float _dodgeTimer;
         private bool _motionEnded;
         private float _motionLockDuration;
         private float _movementDuration;
+        private EnemyEvadeMotion _evade;
 
         private const float DODGE_DURATION = 0.32f;
         private const float FALLBACK_DODGE_LOCK_DURATION = 0.45f;
@@ -41,11 +43,11 @@ namespace UPlayGround.State
         {
             var animator = actor?.Animator;
             if (animator == null) return false;
-            return animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dodge_F)
-                || animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dodge_B)
-                || animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dodge_L)
-                || animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dodge_R)
-                || animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dodge);
+            return animator.HasMotion(MotionTags.Dodge_F)
+                || animator.HasMotion(MotionTags.Dodge_B)
+                || animator.HasMotion(MotionTags.Dodge_L)
+                || animator.HasMotion(MotionTags.Dodge_R)
+                || animator.HasMotion(MotionTags.Dodge);
         }
 
         public static bool TryResolveDodgeMotion(
@@ -54,25 +56,10 @@ namespace UPlayGround.State
             EnemyDetection detection,
             Vector3 actorPosition,
             out Vector3 dodgeDirection,
-            out UPlayGround.Gameplay.Tag.GameplayTag motionKey)
+            out GameplayTag motionKey)
         {
             dodgeDirection = CalculateDodgeDirection(actor, context, detection, actorPosition);
-            motionKey = EnemyLocomotionHelper.ResolveDirectionalKey(
-                dodgeDirection,
-                actor.transform,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dodge_F,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dodge_B,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dodge_L,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dodge_R);
-
-            if (actor.Animator == null)
-                return false;
-
-            if (actor.Animator.HasMotion(motionKey))
-                return true;
-
-            motionKey = UPlayGround.Data.Actor.Animation.MotionTags.Dodge;
-            return actor.Animator.HasMotion(motionKey);
+            return EnemyEvadeMotion.TryChoose(actor, dodgeDirection, out motionKey);
         }
 
         public EnemyDodgeState(
@@ -80,7 +67,7 @@ namespace UPlayGround.State
             EnemyAIContext context,
             EnemyDetection detection,
             Vector3 dodgeDirection,
-            UPlayGround.Gameplay.Tag.GameplayTag motionKey) : base(controller)
+            GameplayTag motionKey) : base(controller)
         {
             _context = context;
             _detection = detection;
@@ -93,15 +80,9 @@ namespace UPlayGround.State
         /// <summary>직접 상태 요청도 실행 직전에 구역과 모션을 다시 확인한다.</summary>
         public bool TryPrepareExecution()
         {
-            if (controller is not EnemyMovementController movement || movement.CombatMovementSettings == null) return true;
-            if (!movement.TryChooseCombatDodgeDirection(_dodgeDirection, out _dodgeDirection)) return false;
-            _motionKey = EnemyLocomotionHelper.ResolveDirectionalKey(_dodgeDirection, gameActor.transform,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dodge_F, UPlayGround.Data.Actor.Animation.MotionTags.Dodge_B,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dodge_L, UPlayGround.Data.Actor.Animation.MotionTags.Dodge_R);
-            if (gameActor.Animator == null) return false;
-            if (gameActor.Animator.HasMotion(_motionKey)) return true;
-            _motionKey = UPlayGround.Data.Actor.Animation.MotionTags.Dodge;
-            return gameActor.Animator.HasMotion(_motionKey);
+            if (controller is EnemyMovementController movement
+                && !movement.TryChooseCombatDodgeDirection(_dodgeDirection, out _dodgeDirection)) return false;
+            return EnemyEvadeMotion.TryChoose(gameActor, _dodgeDirection, out _motionKey);
         }
 
         public override bool CanTransitionState(ActorStateId fromState)
@@ -132,7 +113,10 @@ namespace UPlayGround.State
                     : FALLBACK_DODGE_LOCK_DURATION;
 
                 gameActor.Animator.OnMotionSetCompleted += OnDodgeMotionCompleted;
-                gameActor.Animator.PlayMotion(_motionKey, 0.05f);
+                var speedRatio = _context?.BehaviorData?.combatMovement?.dodgeSpeedRatio ?? DODGE_SPEED_RATIO;
+                float travel = EnemyCombatMovementPolicy.DodgeDistance(controller.MaxRunMoveSpeed, speedRatio, _movementDuration);
+                _evade.Begin(gameActor.Animator, _motionKey, _dodgeDirection, travel);
+                if (gameActor.Animator.PlayMotion(_motionKey, EnemyEvadeMotion.Fade) == null) _motionEnded = true;
             }
             else
             {
@@ -188,19 +172,7 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
-            if (!_detection.HasTarget)
-                return;
-
-            var dirToTarget = _detection.CurrentTarget.position - motor.TransientPosition;
-            dirToTarget.y = 0f;
-            if (dirToTarget.sqrMagnitude <= 0.01f)
-                return;
-
-            currentRotation = Quaternion.Slerp(
-                currentRotation,
-                Quaternion.LookRotation(dirToTarget.normalized),
-                1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
-            currentRotation = currentRotation.normalized;
+            if (!_motionEnded) currentRotation = _evade.Turn(currentRotation, deltaTime);
         }
 
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
@@ -211,18 +183,8 @@ namespace UPlayGround.State
                 return;
             }
 
-            var normalizedTime = Mathf.Clamp01(_dodgeTimer / _movementDuration);
-            var speedScale = 1f - normalizedTime * normalizedTime;
-            float speedRatio = _context?.BehaviorData?.combatMovement?.dodgeSpeedRatio ?? DODGE_SPEED_RATIO;
-            var targetVelocity = _dodgeDirection * (controller.MaxRunMoveSpeed * speedRatio * speedScale);
-
-            targetVelocity = motor.GetDirectionTangentToSurface(
-                targetVelocity,
-                motor.GroundingStatus.GroundNormal) * targetVelocity.magnitude;
-
-            var verticalVelocity = currentVelocity.y;
-            currentVelocity = targetVelocity;
-            currentVelocity.y = verticalVelocity;
+            currentVelocity = _motionEnded ? Vector3.zero :
+                _evade.Velocity(gameActor.Animator, motor.TransientRotation, motor.GroundingStatus.GroundNormal, deltaTime);
         }
 
         public override void OnMovementHit(
@@ -231,16 +193,9 @@ namespace UPlayGround.State
             Vector3 hitPoint,
             ref KinematicCharacterController.HitStabilityReport hitStabilityReport)
         {
-            var dot = Vector3.Dot(_dodgeDirection, hitNormal);
-            if (dot >= WALL_REDIRECT_MIN_DOT)
-                return;
-
-            _dodgeDirection = Vector3.ProjectOnPlane(_dodgeDirection, hitNormal).normalized;
-            if (_dodgeDirection.sqrMagnitude <= 0.01f)
-                _dodgeDirection = CalculateDodgeDirection(gameActor, _context, _detection, motor.TransientPosition);
-            if (controller is EnemyMovementController movement && movement.CombatMovementSettings != null
-                && !movement.TryChooseCombatDodgeDirection(_dodgeDirection, out _dodgeDirection))
-                _dodgeDirection = Vector3.zero;
+            // 뒤늦게 경로에 들어온 장애물로 인해 구르는 중에 반대편으로 튕기지 않게 한다.
+            if (!hitStabilityReport.IsStable && Vector3.Dot(_dodgeDirection, hitNormal) < WALL_REDIRECT_MIN_DOT)
+                _evade.Stop();
         }
 
         private static Vector3 CalculateDodgeDirection(

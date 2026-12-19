@@ -1,0 +1,9 @@
+﻿capture,weapon,hz,frames,maxKcc,side,frame,peakMm,mode
+248,NoWeapon,30,112,6.5,left,13,45.52,baseline
+249,Katana,60,192,6.5,left,120,578.0,baseline
+324,Katana,60,192,9.999,left,123,371.62,applied
+325,NoWeapon,30,192,6.5,left,85,81.58,applied
+326,Katana,60,192,6.5,right,127,455.68,applied
+327,Katana,60,192,6.5,right,43,589.38,trial
+328,Katana,60,192,6.5,right,42,355.9,trial
+329,Katana,60,192,6.5,right,127,380.83,trial

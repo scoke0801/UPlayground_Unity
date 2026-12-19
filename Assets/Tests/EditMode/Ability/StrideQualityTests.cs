@@ -11,6 +11,107 @@ namespace UPlayGround.Ability.Tests
     /// <summary>실측 이동 설정의 슬롯, 제동 거리, 급반전과 양발 지지의 경계 조건을 검사한다.</summary>
     public sealed class StrideQualityTests
     {
+        [Test]
+        public void 등록된_몬스터의_회피는_클립_방향과_진행률이_일치한다()
+        {
+            var actors = AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Actor.ActorDatabase>(
+                "Assets/10.Datas/Actor/DataBase/ActorDatabase.asset");
+            var seen = new System.Collections.Generic.HashSet<ActorAnimationMotionSet>();
+            var slots = new[]
+            {
+                MotionTags.Dodge_F, MotionTags.Dodge_B, MotionTags.Dodge_L, MotionTags.Dodge_R,
+                MotionTags.Dash_F, MotionTags.Dash_B, MotionTags.Dash_L, MotionTags.Dash_R
+            };
+            var axes = new[] { Vector3.forward, Vector3.back, Vector3.left, Vector3.right };
+            int clips = 0;
+            foreach (var def in actors.All)
+            {
+                if (!def || !def.prefab || (def.actorType & global::UPlayGround.Data.EnumType.ActorType.Monster) == 0) continue;
+                var animator = def.prefab.GetComponentInChildren<ActorAnimator>(true);
+                if (!animator || !animator.MotionSet || !seen.Add(animator.MotionSet)) continue;
+                var set = animator.MotionSet;
+                bool rolls = set.GetMotionSetAsset(MotionTags.Dodge) || set.GetMotionSetAsset(MotionTags.Dodge_B);
+                for (int i = 0; i < slots.Length; i++)
+                {
+                    var motion = set.GetMotionSet(slots[i]);
+                    if (motion == null && (i >= axes.Length || !rolls)) continue;
+                    string context = set.name + " " + slots[i];
+                    Assert.That(motion, Is.Not.Null, context);
+                    Assert.That(motion.motions.Count, Is.EqualTo(1), context);
+                    var source = motion.motions[0].motionClip;
+                    Assert.That(Vector3.Dot(Vector3.ProjectOnPlane(source.averageSpeed, Vector3.up).normalized, axes[i % axes.Length]), Is.GreaterThan(.95f), context);
+                    var track = motion.curves.Find(t => t.channel == MotionCurveChannel.TravelProgress && t.enabled);
+                    Assert.That(track, Is.Not.Null, context);
+                    Assert.IsTrue(AssetDatabase.TryGetGUIDAndLocalFileIdentifier(source, out string guid, out long fileId));
+                    Assert.That(track.id, Is.EqualTo($"evade_{guid}_{fileId}"), context);
+                    Assert.That(track.Evaluate(0f), Is.Zero.Within(.0001f), context);
+                    float prev = 0f;
+                    for (int j = 1; j <= 240; j++)
+                    {
+                        float progress = track.Evaluate(j / 240f);
+                        Assert.That(progress, Is.GreaterThanOrEqualTo(prev - .00001f), context);
+                        prev = progress;
+                    }
+                    Assert.That(prev, Is.EqualTo(1f).Within(.0001f), context);
+                    clips++;
+                }
+            }
+            Assert.That(clips, Is.GreaterThan(0));
+        }
+
+        [Test]
+        public void 휴머노이드_보행과_지상_회피의_파생_클립은_양발_IK_위치와_회전이_있다()
+        {
+            // SampleAnimation에서는 발 목표가 없어도 자연스럽다. 실시간 발 IK가 켜지면 발목이 몸 중심으로 끌려간다.
+            var checkedClips = new System.Collections.Generic.HashSet<AnimationClip>();
+            var slots = new[]
+            {
+                MotionTags.Walk, MotionTags.Run, MotionTags.Sprint, MotionTags.Idle,
+                MotionTags.Dodge_F, MotionTags.Dodge_B, MotionTags.Dodge_L, MotionTags.Dodge_R,
+                MotionTags.Dash_F, MotionTags.Dash_B, MotionTags.Dash_L, MotionTags.Dash_R
+            };
+            foreach (string guid in AssetDatabase.FindAssets("t:ActorAnimationMotionSet", new[] { "Assets/10.Datas" }))
+            {
+                var set = AssetDatabase.LoadAssetAtPath<ActorAnimationMotionSet>(AssetDatabase.GUIDToAssetPath(guid));
+                if (!set || !set.UsesStrideLimits) continue;
+                foreach (var slot in slots)
+                {
+                    if (!set.groundRetreat && set.GetStride(slot).speed <= 0f) continue;
+                    var motions = set.GetMotionSet(slot)?.motions;
+                    if (motions == null || motions.Count == 0) continue;
+                    var clip = motions[0].motionClip;
+                    if (!clip || !clip.humanMotion ||
+                        !AssetDatabase.GetAssetPath(clip).EndsWith(".anim", StringComparison.OrdinalIgnoreCase) ||
+                        !checkedClips.Add(clip)) continue;
+
+                    var targets = new System.Collections.Generic.HashSet<string>();
+                    foreach (var binding in AnimationUtility.GetCurveBindings(clip))
+                        if (binding.type == typeof(Animator) && string.IsNullOrEmpty(binding.path))
+                            targets.Add(binding.propertyName);
+                    foreach (string foot in new[] { "LeftFoot", "RightFoot" })
+                    foreach (string axis in new[] { "T.x", "T.y", "T.z", "Q.x", "Q.y", "Q.z", "Q.w" })
+                        Assert.That(targets.Contains(foot + axis), Is.True, $"{set.name} {clip.name} {foot}{axis}");
+                }
+            }
+            Assert.That(checkedClips, Is.Not.Empty);
+        }
+
+        [TestCase(2.32f, 2.149f, true, 2.149f)]
+        [TestCase(1.76f, 2.149f, true, 0f)]
+        [TestCase(1.76f, 1.144f, true, 1.144f)]
+        [TestCase(.8f, 1.144f, true, 0f)]
+        [TestCase(1.76f, 0f, true, 0f)]
+        [TestCase(1.76f, 2.149f, false, 1.76f)]
+        public void 전용_지상_회피는_착지할_거리가_모자라면_짧은_동작에_양보한다(
+            float available, float distance, bool full, float expected)
+        {
+            var type = typeof(global::UPlayGround.State.EnemyDodgeState).Assembly
+                .GetType("UPlayGround.State.EnemyEvadeMotion", true);
+            var method = type.GetMethod("TravelDistance", BindingFlags.Static | BindingFlags.NonPublic);
+            var result = method.Invoke(null, new object[] { available, distance, full });
+            Assert.AreEqual(expected, (float)result, .0001f);
+        }
+
         private const string Sword = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Skeleton/Skeleton_Sword_MotionAsset.asset";
 
         [Test]
@@ -19,7 +120,7 @@ namespace UPlayGround.Ability.Tests
             var method = typeof(global::UPlayGround.MovementController.EnemyMovementController)
                 .GetMethod("RequiresTravel", BindingFlags.NonPublic | BindingFlags.Static);
             bool Moves(global::UPlayGround.State.ActorStateId id) => (bool)method.Invoke(null, new object[] { id });
-            foreach (var state in new[] { "Chase", "Circle", "JumpBack", "Retreat", "ReturnHome", "Dodge", "Patrol" })
+            foreach (var state in new[] { "Chase", "Circle", "JumpBack", "Retreat", "ReturnHome", "Dodge", "Dash", "Patrol" })
                 Assert.IsTrue(Moves(Enum.Parse<global::UPlayGround.State.ActorStateId>(state)), state);
             foreach (var state in new[] { "Idle", "Hit", "Land", "Attack", "Death", "StageApproach" })
                 Assert.IsFalse(Moves(Enum.Parse<global::UPlayGround.State.ActorStateId>(state)), state);
@@ -74,10 +175,30 @@ namespace UPlayGround.Ability.Tests
                 var request = set.AlignTravel(heading, desired);
                 v = set.AdvanceStride(v, request, dt);
                 if (Vector3.Dot(heading, desired) <= 0f) Assert.AreEqual(0f, v.magnitude);
+                if (v.sqrMagnitude > .01f)
+                    Assert.LessOrEqual(Vector3.Angle(heading, v), ActorAnimationMotionSet.ForwardCone);
                 Assert.GreaterOrEqual(Vector3.Dot(heading, v), 0f);
                 if (i == fps / 2) Assert.Greater(v.magnitude, desired.magnitude * .9f);
             }
             Assert.That(v.z, Is.EqualTo(desired.z).Within(.001f));
+        }
+
+        [Test]
+        public void 방향만_검증된_리그도_후진을_전진으로_재생하며_밀리지_않는다()
+        {
+            var set = ScriptableObject.CreateInstance<ActorAnimationMotionSet>();
+            try
+            {
+                var desired = Vector3.back * 7.65f;
+                Assert.IsFalse(set.UsesStrideLimits);
+                Assert.AreEqual(desired, set.AlignTravel(Vector3.forward, desired));
+                set.faceTravel = true;
+                Assert.AreEqual(Vector3.zero, set.AlignTravel(Vector3.forward, desired));
+                Assert.AreEqual(Vector3.zero, set.AlignTravel(Vector3.right, desired));
+                Assert.AreEqual(desired, set.AlignTravel(Vector3.back, desired));
+                Assert.AreEqual(desired.magnitude, set.LimitTravelSpeed(desired.magnitude, true));
+            }
+            finally { UnityEngine.Object.DestroyImmediate(set); }
         }
 
         [Test]

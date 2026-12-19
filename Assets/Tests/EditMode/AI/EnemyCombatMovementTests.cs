@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 using UPlayGround.Data.Enemy;
+using UPlayGround.Data.Actor.Animation;
 using UPlayGround.MovementController;
 using UPlayGround.Components;
 using UPlayGround.State;
@@ -10,6 +11,131 @@ namespace UPlayGround.AI.Tests
 {
     public sealed class EnemyCombatMovementTests
     {
+        [TestCase("MonsterActor_BossSoulEater", true, false)]
+        [TestCase("MonsterActor_BossTerrorBringer", true, false)]
+        [TestCase("MonsterActor_BossUsurper", true, false)]
+        [TestCase("MonsterActor_BossDarkKnight", false, false)]
+        [TestCase("Humanoid/MonsterActor_Field_Spear_001", false, true)]
+        public void 좁은_후퇴는_진짜_뒷걸음이_있을_때만_정면을_유지한다(string path, bool turn, bool backRun)
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"Assets/03.Prefabs/Actor/Monster/{path}.prefab");
+            Assert.IsNotNull(prefab);
+            var animator = prefab.GetComponentInChildren<global::UPlayGround.Animation.ActorAnimator>(true);
+            var walk = EnemyJumpBackState.RetreatGait(animator, false, out bool walkTurn);
+            var run = EnemyJumpBackState.RetreatGait(animator, true, out bool runTurn);
+            Assert.AreEqual(turn, walkTurn);
+            Assert.AreEqual(turn, runTurn);
+            Assert.AreEqual(turn ? MotionTags.Walk : MotionTags.Walk_B, walk);
+            Assert.AreEqual(turn ? MotionTags.Run : backRun ? MotionTags.Run_B : MotionTags.Walk_B, run);
+        }
+
+        [TestCase(.271752f, 1.314602f, 1.8f)]
+        [TestCase(.910451f, 1.548918f, 1.57f)]
+        [TestCase(2.855f, 7.356f, 1.3f)]
+        public void 추격_속도를_바꾸지_않고_실측한_보폭으로_걷기와_달리기를_고른다(float walk, float run, float ceiling)
+        {
+            bool IsRunning(float speed, bool wasRunning) =>
+                global::UPlayGround.Animation.ActorAnimator.SelectMeasuredRun(speed, wasRunning, walk, run, ceiling);
+            float boundary = Mathf.Min(walk * ceiling, Mathf.Sqrt(walk * run));
+            Assert.IsFalse(IsRunning(walk, false));
+            Assert.IsTrue(IsRunning(boundary, false));
+            Assert.IsTrue(IsRunning(boundary * .99f, true));
+            Assert.IsFalse(IsRunning(boundary * .99f, false));
+            Assert.IsFalse(IsRunning(walk, true));
+            Assert.IsTrue(IsRunning(run * 2f, false));
+        }
+
+        [TestCase(0f, -1f)]
+        [TestCase(0f, 1f)]
+        [TestCase(1f, 0f)]
+        [TestCase(-1f, 0f)]
+        [TestCase(-0.13f, -0.99f)]
+        public void 회피_클립의_이동축이_확정된_월드_경로를_따라간다(float x, float z)
+        {
+            var travel = new Vector3(0.14f, 0f, 0.86f).normalized;
+            var axis = new Vector3(x, 0f, z).normalized;
+            var facing = EnemyEvadeMotion.Facing(travel, axis);
+            Assert.That(Vector3.Dot(facing * axis, travel), Is.GreaterThan(0.99999f));
+        }
+
+        [TestCase(30)]
+        [TestCase(50)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 회피_이동은_프레임률과_무관하게_검사한_경로_길이만_소비한다(int fps)
+        {
+            float distance = EnemyCombatMovementPolicy.DodgeDistance(6.5f, 1.55f, 0.32f);
+            float traveled = 0f, total = 0f;
+            for (int i = 0; i <= fps; i++)
+            {
+                float step = EnemyEvadeMotion.Consume(Mathf.SmoothStep(0f, 1f, (float)i / fps), distance, ref traveled);
+                Assert.That(step, Is.GreaterThanOrEqualTo(0f));
+                total += step;
+            }
+            Assert.That(total, Is.EqualTo(2.149333f).Within(0.00001f));
+            Assert.That(EnemyEvadeMotion.Consume(.8f, distance, ref traveled), Is.Zero);
+            Assert.That(EnemyEvadeMotion.Consume(1.1f, distance, ref traveled), Is.Zero);
+        }
+
+        [Test]
+        public void 구르는_도중_막힌_거리를_다음_틱에_다시_적용하지_않는다()
+        {
+            float spent = 0f;
+            EnemyEvadeMotion.Consume(.55f, 2f, ref spent);
+            Assert.That(EnemyEvadeMotion.Consume(.41f, 2f, ref spent), Is.Zero);
+            Assert.That(EnemyEvadeMotion.Consume(.60f, 2f, ref spent), Is.EqualTo(.10f).Within(.0001f));
+        }
+
+        [TestCase("MainPlant")]
+        [TestCase("PlantRoot")]
+        public void 저체력_페이즈와_외부_감지에서도_정지형은_이동하지_않는다(string key)
+        {
+            var data = UnityEditor.AssetDatabase.LoadAssetAtPath<EnemyBehaviorSO>(
+                $"Assets/10.Datas/Actor/Enemy/BehaviorData/BehaviorData_{key}.asset");
+            var root = new GameObject("StationaryCombatTest");
+            root.SetActive(false);
+            var target = new GameObject("StationaryCombatTarget");
+            var random = Random.state;
+            try
+            {
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                var ai = root.AddComponent<EnemyAIController>();
+                var movement = root.AddComponent<EnemyMovementController>();
+                var detection = root.AddComponent<EnemyDetection>();
+                typeof(EnemyAIController).GetField("_behaviorData", flags).SetValue(ai, data);
+                typeof(EnemyAIController).GetField("_movementController", flags).SetValue(ai, movement);
+                typeof(EnemyAIController).GetField("_detection", flags).SetValue(ai, detection);
+                typeof(EnemyMovementController).GetField("_combatAI", flags).SetValue(movement, ai);
+                typeof(EnemyDetection).GetField("_currentTarget", flags).SetValue(detection, target.transform);
+                var idle = new IdleProbeState(movement);
+                Assert.IsTrue(movement.TransitionToState(idle));
+                ai.UpdatePhase(.39f);
+                Assert.NotNull(ai.CurrentPhase);
+                Assert.IsTrue(detection.HasTarget);
+                Assert.That(ai.ChaseSpeedMultiplier, Is.Zero);
+                typeof(EnemyAIController).GetMethod("HandleTargetAcquired", flags).Invoke(ai, null);
+                Assert.AreSame(idle, movement.CurrentState);
+                foreach (var id in new[] { ActorStateId.Chase, ActorStateId.Circle, ActorStateId.Dash,
+                             ActorStateId.Retreat, ActorStateId.JumpBack, ActorStateId.Dodge })
+                {
+                    var request = new EntryProbeState(movement, id);
+                    Assert.IsFalse(movement.TransitionToState(request), id.ToString());
+                    Assert.IsFalse(request.Entered);
+                }
+                Assert.AreSame(idle, movement.CurrentState);
+                var attack = new EntryProbeState(movement, ActorStateId.Attack);
+                Assert.IsTrue(movement.TransitionToState(attack));
+                Assert.IsTrue(attack.Entered);
+            }
+            finally
+            {
+                Random.state = random;
+                Object.DestroyImmediate(target);
+                Object.DestroyImmediate(root);
+            }
+        }
+
         [TestCase(19, true)]
         [TestCase(0, false)]
         public void 이동_경로는_모터의_비충돌_레이어를_제외하고_실제_장애물은_막는다(int obstacleLayer, bool expectedClear)
@@ -65,6 +191,14 @@ namespace UPlayGround.AI.Tests
                 Assert.That(exit.Entered, Is.True);
             }
             finally { UnityEngine.Object.DestroyImmediate(root); UnityEngine.Object.DestroyImmediate(behavior); }
+        }
+
+        // 같은 타입 재진입 차단이 정지형의 이동 거부를 대신하지 않도록 대기는 별도 상태로 둔다.
+        private sealed class IdleProbeState : GameActorState
+        {
+            public IdleProbeState(ActorMovementController controller) : base(controller) { }
+            public override ActorStateId StateId => ActorStateId.Idle;
+            public override bool CanTransitionState(ActorStateId fromState) => true;
         }
 
         private sealed class ProtectedProbeState : GameActorState

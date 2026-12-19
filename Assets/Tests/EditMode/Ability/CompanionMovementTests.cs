@@ -13,6 +13,53 @@ namespace UPlayGround.Ability.Tests
 {
     public sealed class CompanionMovementTests
     {
+        [TestCase(-1f)]
+        [TestCase(1f)]
+        public void 벽_접선_잔속이_정지_경계를_오가도_몸이_목표로_튀지_않는다(float side)
+        {
+            var tangent = Vector3.right * side;
+            var target = Vector3.forward + Vector3.up;
+            Vector3 Facing(float speed) => EnemyLocomotionHelper.SlideFacing(target, tangent * speed + Vector3.down);
+            Assert.AreEqual(Vector3.forward, Facing(0f));
+            Assert.AreEqual(tangent, Facing(0.5f));
+            foreach (float speed in new[] { 0.29892f, 0.37463f, 0.33672f, 0.38101f, 0.33237f })
+            {
+                var facing = Facing(speed);
+                Assert.That(facing.y, Is.Zero);
+                Assert.That(Vector3.Angle(facing, tangent), Is.LessThan(CombatTurn.ForwardCone));
+            }
+        }
+
+        [Test]
+        public void 벽을_따라_추격할_때_잔속이_출발_경계를_오가도_선회를_다시_시작하지_않는다()
+        {
+            Assert.IsFalse(EnemyLocomotionHelper.ContinuesSlide(0.46f * 0.46f, MotionTags.Idle));
+            Assert.IsTrue(EnemyLocomotionHelper.ContinuesSlide(0.25f, MotionTags.Idle));
+            var slot = MotionTags.Run;
+            foreach (float speed in new[] { 0.49f, 0.55f, 0.44f, 0.51f, 0.43f, 0.64f })
+            {
+                Assert.IsTrue(EnemyLocomotionHelper.ContinuesSlide(speed * speed, slot));
+                slot = MotionTags.Walk;
+            }
+            Assert.IsFalse(EnemyLocomotionHelper.ContinuesSlide(0.34f * 0.34f, slot));
+            Assert.IsFalse(EnemyLocomotionHelper.ContinuesSlide(0f, slot));
+        }
+
+        [Test]
+        public void 추격_중_벽_접촉이_잠깐_풀려도_실제_가속_뒤에_달린다()
+        {
+            var slot = MotionTags.Run;
+            foreach (var (blocked, speed) in new[] { (true, 0.6f), (false, 0.95f), (true, 0.79f),
+                         (false, 0.6f), (true, 1.37f), (false, 1.87f), (true, 2.48f) })
+            {
+                Assert.IsTrue(EnemyLocomotionHelper.PreferWalk(blocked, slot, speed * speed, 3f));
+                slot = MotionTags.Walk;
+            }
+            Assert.IsFalse(EnemyLocomotionHelper.PreferWalk(false, slot, 3.85f * 3.85f, 3f));
+            Assert.IsFalse(EnemyLocomotionHelper.PreferWalk(false, MotionTags.Idle, 1f, 3f));
+            Assert.IsFalse(EnemyLocomotionHelper.PreferWalk(true, slot, 1f, 0f));
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(120)]

@@ -664,10 +664,17 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             if (isMoving)
             {
                 var previous = _animation.States.Current;
-                bool running = previous != null && previous.Clip == _profile.Flee;
-                bool run = _profile.SelectGroundRun(actualSpeed, IsFleeing, _activity == Activity.Avoiding, running,
-                    out float cycleSpeed);
-                Play(run ? _profile.Flee : _profile.Move);
+                bool avoiding = _activity == Activity.Avoiding;
+                var lastClip = previous?.Clip as AnimationClip;
+                var clipToPlay = _profile.SelectGroundClip(actualSpeed, IsFleeing, avoiding, lastClip, out float cycleSpeed);
+                // 짧은 걸음과 긴 걸음은 같은 발부터 착지한다. 교체 시 처음으로 되감지 않는다.
+                bool preserveCycle = _profile.HasAvoidStride && lastClip != clipToPlay &&
+                    (lastClip == _profile.Flee || lastClip == _profile.StrideAvoidClip) &&
+                    (clipToPlay == _profile.Flee || clipToPlay == _profile.StrideAvoidClip);
+                float phase = preserveCycle ? Mathf.Repeat(previous.NormalizedTime, 1f) : 0f;
+                Play(clipToPlay);
+                if (preserveCycle && _animation.States.Current is { } next && next.Clip == clipToPlay)
+                    next.NormalizedTime = phase;
                 var state = _animation.States.Current;
                 if (state != null && _profile.UseStagedResponse) state.Speed = Mathf.Clamp(actualSpeed / Mathf.Max(0.001f, cycleSpeed),
                     _profile.PlaybackSpeedRange.x, _profile.PlaybackSpeedRange.y);

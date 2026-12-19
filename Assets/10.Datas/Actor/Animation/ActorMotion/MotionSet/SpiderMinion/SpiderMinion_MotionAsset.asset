@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: SpiderMinion_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 1.744012
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 2
+    extra: []
+  runStride:
+    speed: 3.1
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 2
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 02fe8ae347eb54ba949c0f27b10096a8, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 0032ffa58ca150a9852bfe32ff18153e, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 09337a66caf55da196d6fa1bac08b752, type: 2}
+    stride:
+      speed: 5.65
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 2
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.65
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.4
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -27,13 +63,13 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 9d1a3f13905768a43911c5a63372732d, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: 9cff23db8edbcb349b114055aa413236, type: 2}
+      Value: {fileID: 11400000, guid: 15361d0e54025201965c5b231abe7c42, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: 9cff23db8edbcb349b114055aa413236, type: 2}
+      Value: {fileID: 11400000, guid: 7da79bdbffc458c9a4b9f93faa662bf0, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Sprint
-      Value: {fileID: 11400000, guid: 9cff23db8edbcb349b114055aa413236, type: 2}
+      Value: {fileID: 11400000, guid: 29f88ad4c8f6585cbdd3e348019c48ca, type: 2}
     - Key:
         _tagName: Motion.Reaction.Death
       Value: {fileID: 11400000, guid: 083b85b5e82938a4e865e1727a61cc9a, type: 2}

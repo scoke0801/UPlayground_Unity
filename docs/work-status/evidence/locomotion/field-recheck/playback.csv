@@ -1,0 +1,166 @@
+﻿id,instance,owner,leader,state,motion,first,last,n,slot,minRate,maxRate
+214,-4942234,Player · RiverBasin4km,Raon,Idle,Raon_Common_Idle,0,31,32,Motion.Locomotion.Idle,1.0,1.0
+214,-4942234,Player · RiverBasin4km,Hwarin,Idle,Raon_Common_Idle,32,44,13,Motion.Locomotion.Idle,1.0,1.0
+214,-4942234,Player · RiverBasin4km,Hwarin,GroundMove,Raon_Common_Run,45,74,30,Motion.Locomotion.Run,1.0,1.41582
+214,-4942234,Player · RiverBasin4km,Hwarin,Idle,Raon_Common_Idle,75,93,19,Motion.Locomotion.Idle,1.0,1.0
+214,-4942234,Player · RiverBasin4km,Raon,Idle,Raon_Common_Idle,94,96,3,Motion.Locomotion.Idle,1.0,1.0
+214,-4942234,Player · RiverBasin4km,Raon,GroundMove,Raon_Common_Run_946f4169,97,107,11,Motion.Locomotion.Run,0.60393,0.77739
+214,-4942234,Player · RiverBasin4km,Raon,Idle,Raon_Common_Idle,108,153,46,Motion.Locomotion.Idle,1.0,1.0
+214,-5180460,Companion_Hwarin,Raon,,Raon_Common_Walk,0,4,5,Motion.Locomotion.Walk,0.29267,1.46075
+214,-5180460,Companion_Hwarin,Raon,,Raon_Common_Run,5,31,27,Motion.Locomotion.Run,0.76903,1.56248
+214,-5183842,Companion_Raon,Hwarin,,Raon_Common_Idle,35,56,22,Motion.Locomotion.Idle,1.0,1.0
+214,-5183842,Companion_Raon,Hwarin,,Raon_Common_Walk_73cc146f,57,61,5,Motion.Locomotion.Walk,0.2678,1.33942
+214,-5183842,Companion_Raon,Hwarin,,Raon_Common_Run_946f4169,62,93,32,Motion.Locomotion.Run,0.73758,1.49889
+214,-5186408,Companion_Hwarin,Raon,,Raon_Common_Idle,95,153,59,Motion.Locomotion.Idle,1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Idle,Raon_Common_Idle,0,12,13,Motion.Locomotion.Idle,1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,13,20,8,Motion.Locomotion.Idle,1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,GroundMove,Katana_Run_7af40ca5,21,41,21,Motion.Locomotion.Run,0.58998,0.75943
+215,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,42,44,3,Motion.Locomotion.Idle,1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,GroundMove,Katana_Run_7af40ca5,45,69,25,Motion.Locomotion.Run,0.92166,1.18522
+215,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,70,72,3,Motion.Locomotion.Idle,1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Dash,Katana_Step_F,73,84,12,Motion.Action.Dash.F,1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,85,87,3,Motion.Locomotion.Idle,1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_00_Flow,88,101,14,(없음),1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_01_Flow,102,111,10,(없음),1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Attack,Raon_Katana_Light_02,112,124,13,(없음),1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_03_Flow,125,166,42,(없음),1.0,1.0
+215,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,167,196,30,Motion.Locomotion.Idle,1.0,1.0
+215,-5186408,Companion_Hwarin,Raon,,Raon_Common_Walk,0,4,5,Motion.Locomotion.Walk,0.2922,1.46223
+215,-5186408,Companion_Hwarin,Raon,,Raon_Common_Run,5,17,13,Motion.Locomotion.Run,0.76948,1.56176
+215,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Run,18,37,20,Motion.Locomotion.Run,0.5744,1.29895
+215,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Attack_1,38,77,40,(없음),1.0,1.0
+215,-5186408,Companion_Hwarin,Raon,,Raon_Common_Walk,78,80,3,Motion.Locomotion.Walk,1.0,1.0
+215,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Run,81,82,2,Motion.Locomotion.Run,0.58447,0.62921
+215,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Attack_2,83,130,48,(없음),1.0,1.0
+215,-5186408,Companion_Hwarin,Raon,,Raon_Common_Walk,131,133,3,Motion.Locomotion.Walk,1.0,1.0
+215,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Attack_3,134,184,51,(없음),1.0,1.0
+215,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Idle,185,187,3,Motion.Locomotion.Idle,1.0,1.0
+215,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_HeavyAttack_1,188,196,9,(없음),1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Patrol,Humanoid_SwordShield_Walk,0,0,1,Motion.Locomotion.Walk,0.1,0.1
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Patrol,Humanoid_Walk_F_L45,1,4,4,Motion.Locomotion.Walk.F.L45,0.30806,0.94972
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Chase,Humanoid_SwordShield_Walk,5,5,1,Motion.Locomotion.Walk,1.06794,1.06794
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Guard,Humanoid_SwordShield_Guard,6,50,45,Motion.Reaction.Guard,1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Idle,Humanoid_SwordShield_Idle,51,53,3,Motion.Locomotion.Idle,1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Chase,Humanoid_SwordShield_Walk,54,54,1,Motion.Locomotion.Walk,0.1,0.1
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Chase,Humanoid_Walk_F_L90,55,55,1,Motion.Locomotion.Walk.F.L90,1.05556,1.05556
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Chase,Humanoid_Stand_Idle_Turn_R90,56,62,7,Motion.Turn.Idle.R90,1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Dash,Humanoid_SwordShield_Step_R,63,76,14,Motion.Action.Dash.R,1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_SwordShield_Walk,77,77,1,Motion.Locomotion.Walk,0.1,0.1
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B,78,79,2,Motion.Locomotion.Walk.B,0.93864,0.95683
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,80,99,20,Motion.Locomotion.Walk.B.L45,0.79206,0.89975
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_F_L90,100,102,3,Motion.Locomotion.Walk.F.L90,0.68724,0.68889
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,103,103,1,Motion.Locomotion.Walk.B.L45,1.259,1.259
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_F_L90,104,115,12,Motion.Locomotion.Walk.F.L90,0.58223,0.84796
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Chase,Humanoid_SwordShield_Idle,116,116,1,Motion.Locomotion.Idle,1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Guard,Humanoid_SwordShield_Guard,117,155,39,Motion.Reaction.Guard,1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Chase,Humanoid_SwordShield_Idle,156,158,3,Motion.Locomotion.Idle,1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Attack,Humanoid_SwordShield_HeavyAttack_2,159,195,37,(없음),1.0,1.0
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Idle,Humanoid_SwordShield_Idle,196,196,1,Motion.Locomotion.Idle,1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,0,4,5,Motion.Locomotion.Idle,1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,GroundMove,Katana_Sprint_91fb7bea,5,16,12,Motion.Locomotion.Sprint,1.0,1.34131
+216,-4942234,Player · RiverBasin4km,Raon,Stop,Raon_Move_Stop_Sprinting,17,30,14,Motion.Stop.Sprinting.F,1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_00_Flow,31,44,14,(없음),1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_01_Flow,45,54,10,(없음),1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Attack,Raon_Katana_Light_02,55,67,13,(없음),1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Dash,Katana_Step_F,68,79,12,Motion.Action.Dash.F,1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,80,83,4,Motion.Locomotion.Idle,1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_00_Flow,84,99,16,(없음),1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_01_Flow,100,112,13,(없음),1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Attack,Raon_Katana_Light_02,113,130,18,(없음),1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_03_Flow,131,157,27,(없음),1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Attack,Motion_Raon_Light_04_Flow,158,197,40,(없음),1.0,1.0
+216,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,198,200,3,Motion.Locomotion.Idle,1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Attack_1,0,25,26,(없음),1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Idle,26,29,4,Motion.Locomotion.Idle,1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Run,30,37,8,Motion.Locomotion.Run,0.41822,0.8568
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Attack_2,38,85,48,(없음),1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Idle,86,88,3,Motion.Locomotion.Idle,1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Attack_3,89,111,23,(없음),1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Raon_Common_Idle,112,113,2,Motion.Locomotion.Idle,1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Raon_Common_Walk,114,129,16,Motion.Locomotion.Walk,1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Idle,130,149,20,Motion.Locomotion.Idle,1.0,1.0
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Run,150,156,7,Motion.Locomotion.Run,0.48687,0.83689
+216,-5186408,Companion_Hwarin,Raon,,Raon_Common_Walk,157,160,4,Motion.Locomotion.Walk,0.1,0.79699
+216,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Attack_1,161,200,40,(없음),1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Patrol,Humanoid_Walk,0,0,1,Motion.Locomotion.Walk,0.1,0.1
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Walk_F_L90,1,1,1,Motion.Locomotion.Walk.F.L90,0.39211,0.39211
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Stand_Idle_Turn_180,2,2,1,Motion.Turn.Idle.180,1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Attack,Attack_1,3,39,37,(없음),1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Idle,Idle,40,44,5,Motion.Locomotion.Idle,1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk,45,48,4,Motion.Locomotion.Walk,0.1,1.491
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R90,49,50,2,Motion.Locomotion.Walk.F.R90,0.1,1.15535
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_L90,51,53,3,Motion.Locomotion.Walk.F.L90,1.0,1.09253
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_B_L45,54,55,2,Motion.Locomotion.Walk.B.L45,1.16759,1.491
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_L90,56,57,2,Motion.Locomotion.Walk.F.L90,0.29265,1.22876
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_B_R45,58,58,1,Motion.Locomotion.Walk.B.R45,1.40425,1.40425
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R90,59,64,6,Motion.Locomotion.Walk.F.R90,1.14693,1.491
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_B_R45,65,69,5,Motion.Locomotion.Walk.B.R45,1.491,1.491
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Run_B_R45,70,73,4,Motion.Locomotion.Run.B.R45,0.86605,1.48275
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Run_F_R45,74,74,1,Motion.Locomotion.Run.F.R45,0.55523,0.55523
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,JumpBack,Idle,75,85,11,Motion.Locomotion.Idle,1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Walk,86,91,6,Motion.Locomotion.Walk,0.1,1.26478
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Walk_F_L45,92,93,2,Motion.Locomotion.Walk.F.L45,1.45773,1.45773
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Idle,94,94,1,Motion.Locomotion.Idle,1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Walk,95,96,2,Motion.Locomotion.Walk,0.1,0.42737
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Idle,97,104,8,Motion.Locomotion.Idle,1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk,105,105,1,Motion.Locomotion.Walk,0.1,0.1
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_L45,106,108,3,Motion.Locomotion.Walk.F.L45,0.1,1.03299
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R45,109,111,3,Motion.Locomotion.Walk.F.R45,0.36383,1.40115
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R90,112,113,2,Motion.Locomotion.Walk.F.R90,1.491,1.491
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R45,114,116,3,Motion.Locomotion.Walk.F.R45,1.491,1.491
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R90,117,119,3,Motion.Locomotion.Walk.F.R90,1.491,1.491
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Run_F_R90,120,122,3,Motion.Locomotion.Run.F.R90,0.8486,1.49016
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Attack,Counter_Attack_1,123,184,62,(없음),1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Idle,Idle,185,185,1,Motion.Locomotion.Idle,1.0,1.0
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),Raon,Guard,Guard,186,200,15,Motion.Reaction.Guard,1.0,1.0
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Patrol,Humanoid_Walk,0,0,1,Motion.Locomotion.Walk,0.1,0.1
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Patrol,Humanoid_Walk_F_L90,1,1,1,Motion.Locomotion.Walk.F.L90,0.39211,0.39211
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Walk_F_L45,2,3,2,Motion.Locomotion.Walk.F.L45,0.72762,1.03299
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_L90,4,4,1,Motion.Locomotion.Walk.F.L90,0.55032,0.55032
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_B,5,5,1,Motion.Locomotion.Walk.B,1.39536,1.39536
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_B_R45,6,7,2,Motion.Locomotion.Walk.B.R45,1.491,1.491
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R90,8,22,15,Motion.Locomotion.Walk.F.R90,1.491,1.491
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R45,23,30,8,Motion.Locomotion.Walk.F.R45,1.13706,1.40115
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_F_R90,31,37,7,Motion.Locomotion.Walk.F.R90,1.491,1.491
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Flank,Humanoid_Walk_B_R45,38,42,5,Motion.Locomotion.Walk.B.R45,1.491,1.491
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Attack,Counter_Attack_1,43,104,62,(없음),1.0,1.0
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Idle,Idle,105,110,6,Motion.Locomotion.Idle,1.0,1.0
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk,111,111,1,Motion.Locomotion.Walk,0.1,0.1
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_B_R45,112,112,1,Motion.Locomotion.Walk.B.R45,0.41107,0.41107
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_F_R90,113,137,25,Motion.Locomotion.Walk.F.R90,0.84244,1.22068
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,138,140,3,Motion.Locomotion.Walk.B.L45,0.57492,1.06644
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_F_L90,141,143,3,Motion.Locomotion.Walk.F.L90,0.94013,0.98301
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,144,144,1,Motion.Locomotion.Walk.B.L45,1.37993,1.37993
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_F_L90,145,151,7,Motion.Locomotion.Walk.F.L90,0.91761,1.17194
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,152,152,1,Motion.Locomotion.Walk.B.L45,1.491,1.491
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_F_L90,153,169,17,Motion.Locomotion.Walk.F.L90,1.02618,1.25084
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,170,170,1,Motion.Locomotion.Walk.B.L45,0.96501,0.96501
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_F_L90,171,176,6,Motion.Locomotion.Walk.F.L90,0.87487,0.97472
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_F_L45,177,178,2,Motion.Locomotion.Walk.F.L45,0.624,0.79635
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Circle,Humanoid_Walk_F_L90,179,187,9,Motion.Locomotion.Walk.F.L90,0.81129,0.84846
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Walk_F_L45,188,188,1,Motion.Locomotion.Walk.F.L45,0.74564,0.74564
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,JumpBack,Idle,189,199,11,Motion.Locomotion.Idle,1.0,1.0
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),Raon,Chase,Humanoid_Walk,200,200,1,Motion.Locomotion.Walk,0.1,0.1
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Attack,Humanoid_SwordShield_Skill_1,0,24,25,(없음),1.0,1.0
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Idle,Humanoid_SwordShield_Idle,25,25,1,Motion.Locomotion.Idle,1.0,1.0
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Guard,Humanoid_SwordShield_Guard,26,56,31,Motion.Reaction.Guard,1.0,1.0
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Chase,Humanoid_SwordShield_Idle,57,58,2,Motion.Locomotion.Idle,1.0,1.0
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_SwordShield_Walk,59,59,1,Motion.Locomotion.Walk,0.1,0.1
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,60,62,3,Motion.Locomotion.Walk.B.L45,0.78568,0.93232
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B_R45,63,63,1,Motion.Locomotion.Walk.B.R45,0.96926,0.96926
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B,64,64,1,Motion.Locomotion.Walk.B,0.8959,0.8959
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,65,74,10,Motion.Locomotion.Walk.B.L45,0.97273,1.11237
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B_R45,75,75,1,Motion.Locomotion.Walk.B.R45,0.66847,0.66847
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_F_R90,76,94,19,Motion.Locomotion.Walk.F.R90,0.71546,1.0
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_B_L45,95,108,14,Motion.Locomotion.Walk.B.L45,0.65985,0.76733
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Circle,Humanoid_Walk_F_L90,109,110,2,Motion.Locomotion.Walk.F.L90,0.62232,0.63001
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),Raon,Death,Humanoid_SwordShield_Die,111,189,79,Motion.Reaction.Death,1.0,1.0
+217,-4942234,Player · RiverBasin4km,Raon,Idle,Katana_Idle,0,22,23,Motion.Locomotion.Idle,1.0,1.0
+217,-4942234,Player · RiverBasin4km,Raon,GroundMove,Katana_Sprint_91fb7bea,23,34,12,Motion.Locomotion.Sprint,1.0,1.32315
+217,-4942234,Player · RiverBasin4km,Raon,Stop,Raon_Move_Stop_Sprinting,35,170,136,Motion.Stop.Sprinting.F,1.0,1.0
+217,-5186408,Companion_Hwarin,Raon,,Humanoid_DoubleAxeAxeAnimationSet_Attack_1,0,2,3,(없음),1.0,1.0
+217,-5186408,Companion_Hwarin,Raon,,Raon_Common_Walk,3,3,1,Motion.Locomotion.Walk,1.0,1.0
+217,-5186408,Companion_Hwarin,Raon,,Raon_Common_Run,4,32,29,Motion.Locomotion.Run,0.1,1.56278
+217,-5186408,Companion_Hwarin,Raon,,Raon_Common_Idle,33,170,138,Motion.Locomotion.Idle,1.0,1.0
+217,-5202574,MonsterActor_BossSoulEater(Clone),Raon,Idle,SoulEater_Idle,0,34,35,Motion.Locomotion.Idle,1.0,1.0
+217,-5202574,MonsterActor_BossSoulEater(Clone),Raon,Chase,SoulEater_Stride_Run_Motion,35,170,136,Motion.Locomotion.Run,1.0,1.0

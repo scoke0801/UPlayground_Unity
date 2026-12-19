@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: ChildPlant_MotionSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 1.31
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 2.6
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: ea242591114358a3bf44665511c29c94, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 476f659bd81350678a4f3160991f2519, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 77c62946e8595e388169d89e0ae5aa30, type: 2}
+    stride:
+      speed: 5.35
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.35
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.46
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -30,10 +66,13 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: a0d6058f769fc194ba9d804a2c81ad91, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: eed650ad4c86de2448bf6effcff813c7, type: 2}
+      Value: {fileID: 11400000, guid: b47cea9af7a35ce79e7e7fb70f31eb14, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: ae56a5fc5b553a044b0e7df9e418d29f, type: 2}
+      Value: {fileID: 11400000, guid: d39c45c730f25e44a4390a81dbe9c49b, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: f375887c6ec65c2b99269fd692bd5ff8, type: 2}
     - Key:
         _tagName: Motion.Air.Jump
       Value: {fileID: 11400000, guid: 14b65c0531a1c3e4daa40dafdd80ecf6, type: 2}

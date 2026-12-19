@@ -1,7 +1,26 @@
 """동일 전진 참조와 실제 방향 키를 구분한다."""
 import unittest
 
-from plan import forward_only
+from plan import forward_only, player_rate
+
+
+class PlayerRateTests(unittest.TestCase):
+    def test_walk_reaches_weak_input(self):
+        rate = player_rate(1.73964, 4.76097, 7.42173)
+        self.assertEqual(rate, 1.58)
+        self.assertGreater(1.73964 * rate, 2.722)
+
+    def test_transition_uses_relative_rate(self):
+        self.assertEqual(player_rate(2, 4.5, 7), 1.5)
+
+    def test_faster_gait_still_sets_ceiling(self):
+        self.assertEqual(player_rate(2.54994, 4.32483, 0), 1.503)
+        self.assertEqual(player_rate(3, 5, 6.5), 1.538)
+
+    def test_missing_gaits(self):
+        self.assertEqual(player_rate(0, 5, 0), 1.3)
+        self.assertEqual(player_rate(2, 0, 0), 1.5)
+        self.assertEqual(player_rate(0, 0, 0), 0)
 
 
 def motion(key, asset, weapon=""):

@@ -37,7 +37,9 @@ namespace UPlayGround.State
             _timer = 0f;
             _circleDir = Random.value > 0.5f ? 1f : -1f;
             _baseSpeed = controller.MaxRunMoveSpeed * 0.5f;
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Walk, 0.25f);
+            var set = gameActor.Animator.MotionSet;
+            if (set) _baseSpeed = set.LimitTravelSpeed(_baseSpeed, false, scale: gameActor.Animator.StrideScale(set));
+            UpdateGroundGait(_baseSpeed, false);
         }
 
         public override void UpdateState(float deltaTime)
@@ -60,7 +62,9 @@ namespace UPlayGround.State
             {
                 // Circle 종료 → Chase 복귀 (Brain이 다음 판단)
                 controller.TransitionToState(ActorStateId.Flying_Chase);
+                return;
             }
+            UpdateGroundGait(_baseSpeed, false);
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
@@ -71,7 +75,7 @@ namespace UPlayGround.State
             if (dir.sqrMagnitude > 0.01f)
             {
                 currentRotation = Quaternion.Slerp(currentRotation,
-                    Quaternion.LookRotation(dir.normalized),
+                    Quaternion.LookRotation(TravelFacing(dir.normalized)),
                     1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
             }
             currentRotation = currentRotation.normalized;
@@ -81,8 +85,7 @@ namespace UPlayGround.State
         {
             if (!_brain.Detection.HasTarget || !motor.GroundingStatus.IsStableOnGround)
             {
-                currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                currentVelocity = AdvanceGround(currentVelocity, Vector3.zero, deltaTime);
                 return;
             }
 
@@ -100,8 +103,7 @@ namespace UPlayGround.State
 
             Vector3 vel = moveDir * _baseSpeed;
             vel = motor.GetDirectionTangentToSurface(vel, motor.GroundingStatus.GroundNormal) * vel.magnitude;
-            currentVelocity = Vector3.Lerp(currentVelocity, vel,
-                1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+            currentVelocity = AdvanceGround(currentVelocity, vel, deltaTime);
         }
     }
 }

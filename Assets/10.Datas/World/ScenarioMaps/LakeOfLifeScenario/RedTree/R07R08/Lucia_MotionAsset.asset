@@ -13,6 +13,43 @@ MonoBehaviour:
   m_Name: Lucia_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 11400000, guid: 91f065285a9603b4ca92f75e5132cc32, type: 2}
+  faceTravel: 1
+  groundRetreat: 1
+  walkStride:
+    speed: 2.08
+    stance: {x: 0.979166667, y: 0.479166667}
+    leftStance: {x: 0.479166667, y: 0.479166667}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 4.08
+    stance: {x: 0.0104166667, y: 0.364583333}
+    leftStance: {x: 0.510416667, y: 0.364583333}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 38a90271895d5d84a3c2a9df8dbe0c8a, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 5359c91206985013a95c40416f45f86a, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: a2a52b75022253a4abf15ffbd9eaff2b, type: 2}
+    stride:
+      speed: 5.85
+      stance: {x: 0.03125, y: 0.3125}
+      leftStance: {x: 0.53125, y: 0.3125}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.85
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.48
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: 9d48858c0e611c24296f9e26c84bf201, type: 2}
   abilityMotions:
@@ -26,17 +63,47 @@ MonoBehaviour:
   motionSlots:
     _serializedList:
     - Key:
+        _tagName: Motion.Action.Dash
+      Value: {fileID: 11400000, guid: a3cbc88bc7245e56b284bca72d594150, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.B
+      Value: {fileID: 11400000, guid: 033e48a9bda75e9592ee64a8bfd580a6, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.F
+      Value: {fileID: 11400000, guid: a3cbc88bc7245e56b284bca72d594150, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.L
+      Value: {fileID: 11400000, guid: c2a517042c3755dcbc98e9eede1de5cd, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.R
+      Value: {fileID: 11400000, guid: 205cfe56463c5244b7e783732bca284f, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge
+      Value: {fileID: 11400000, guid: 99ab1654b57d58aea99f22fa6b6299a8, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.B
+      Value: {fileID: 11400000, guid: 7e3d4d5c10c85916afc1a42adb721b83, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.F
+      Value: {fileID: 11400000, guid: 99ab1654b57d58aea99f22fa6b6299a8, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.L
+      Value: {fileID: 11400000, guid: 1c03997b0cf45217b8dca7dd06331856, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.R
+      Value: {fileID: 11400000, guid: 0681fcd2928959ce88a955a8a6ae80dc, type: 2}
+    - Key:
         _tagName: Motion.Locomotion.Idle
-      Value: {fileID: 11400000, guid: 03ae2e2a76524724f9f3120603058fc6, type: 2}
+      Value: {fileID: 11400000, guid: dbbf7a89844b5c688436d09dfb8d42e3, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: 9b5e5b4936f85ce48b2095b940a5e160, type: 2}
+      Value: {fileID: 11400000, guid: 8f80757f0ab85051b63882809b3277a1, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: bc508894dfa179147bfebe6cba3ac8f6, type: 2}
+      Value: {fileID: 11400000, guid: 05cc60f043c05a3cb42257cdbced2d37, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Sprint
-      Value: {fileID: 11400000, guid: bc508894dfa179147bfebe6cba3ac8f6, type: 2}
+      Value: {fileID: 11400000, guid: 3173371074b4527dac1c0df677519e53, type: 2}
     - Key:
         _tagName: Motion.Air.Jump
       Value: {fileID: 11400000, guid: dfa1df14a8a7e6b4b974addfc3c314f0, type: 2}

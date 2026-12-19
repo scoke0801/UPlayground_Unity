@@ -9,7 +9,7 @@ namespace UPlayGround.State
     public struct CombatTurn
     {
         // 8방향 이동의 전방 구역 안에서는 작은 표적 흔들림을 따라 발을 바꾸지 않는다.
-        public const float ForwardCone = 22.5f;
+        public const float ForwardCone = ActorAnimationMotionSet.ForwardCone;
         private GameplayTag _motion;
         public float DegreesPerSecond { get; private set; }
         public bool Active => _motion != default;

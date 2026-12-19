@@ -1,0 +1,11 @@
+﻿capture,set,state,slot,first,last,kcc_m,clip_m,angle_deg,phase_mae_pp,phase_max_pp,airborne,moving_frames,stalled_frames,protected_frames,torso_turn_deg,hip_min_m
+311,Lucia_MotionAsset,JumpBack,Motion.Action.Dash.B,6,18,1.144,1.142,0.05,3.25,6.03,0,10,0,0,-0.72,1.273
+312,Lucia_MotionAsset,Dodge,Motion.Action.Dodge.B,7,23,2.149,2.149,0.0,3.97,6.94,0,13,0,5,-0.32,1.215
+314,ForestWarden_MotionAsset,Dodge,Motion.Action.Dodge.B,6,22,2.149,2.149,0.0,5.23,9.13,0,13,0,5,-1.32,1.369
+316,Golem_GroundMotionSet,Dodge,Motion.Action.Dodge.B,6,22,2.149,2.149,0.0,4.12,7.2,0,13,0,5,-0.5,1.215
+317,Golem_GroundMotionSet,Dodge,Motion.Action.Dodge.L,7,23,2.149,2.149,0.0,4.45,7.78,0,13,0,5,-0.33,1.215
+318,Golem_GroundMotionSet,Dodge,Motion.Action.Dodge.R,7,23,2.148,2.149,0.0,3.42,5.98,0,13,0,5,-0.02,1.215
+319,Golem_GroundMotionSet,Dodge,Motion.Action.Dodge.F,6,22,2.148,2.149,0.0,2.43,4.25,0,13,0,5,1.69,1.215
+320,ForestWarden_MotionAsset,JumpBack,Motion.Action.Dodge.B,6,23,2.149,2.149,0.01,4.93,9.11,0,13,0,0,0.55,1.369
+322,ForestWarden_MotionAsset,JumpBack,Motion.Action.Dash.B,7,19,1.144,1.142,0.05,6.41,11.95,0,10,0,0,0.31,1.427
+323,Golem_GroundMotionSet,JumpBack,Motion.Action.Dash.B,7,19,1.144,1.142,0.05,4.27,7.93,0,10,0,0,-1.64,1.273

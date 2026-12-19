@@ -33,12 +33,14 @@ namespace UPlayGround.State
             base.OnEnter(fromState);
             motor.SetGroundSolvingActivation(true);
             _patrolSpeed = controller.MaxRunMoveSpeed * 0.5f;
+            var set = gameActor.Animator.MotionSet;
+            if (set) _patrolSpeed = set.LimitTravelSpeed(_patrolSpeed, false, scale: gameActor.Animator.StrideScale(set));
             _isWaiting = false;
             _waitTimer = 0f;
             _stuckTimer = 0f;
             _lastPos = motor.TransientPosition;
             SetNewTarget();
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Walk, 0.25f);
+            UpdateGroundGait(_patrolSpeed, false);
         }
 
         public override void UpdateState(float deltaTime)
@@ -64,7 +66,6 @@ namespace UPlayGround.State
                 {
                     _isWaiting = false;
                     SetNewTarget();
-                    gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Walk, 0.25f);
                 }
             }
             else
@@ -89,6 +90,7 @@ namespace UPlayGround.State
                     else { _lastPos = motor.TransientPosition; _stuckTimer = 0f; }
                 }
             }
+            UpdateGroundGait(_patrolSpeed, false, _isWaiting);
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
@@ -98,7 +100,7 @@ namespace UPlayGround.State
             if (dir.sqrMagnitude > 0.01f)
             {
                 currentRotation = Quaternion.Slerp(currentRotation,
-                    Quaternion.LookRotation(dir.normalized),
+                    Quaternion.LookRotation(TravelFacing(dir.normalized)),
                     1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
             }
             currentRotation = currentRotation.normalized;
@@ -108,22 +110,20 @@ namespace UPlayGround.State
         {
             if (_isWaiting || !motor.GroundingStatus.IsStableOnGround)
             {
-                currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                currentVelocity = AdvanceGround(currentVelocity, Vector3.zero, deltaTime);
                 return;
             }
             Vector3 dir = (_targetPos - motor.TransientPosition); dir.y = 0;
             Vector3 vel = dir.normalized * _patrolSpeed;
             vel = motor.GetDirectionTangentToSurface(vel, motor.GroundingStatus.GroundNormal) * vel.magnitude;
-            currentVelocity = Vector3.Lerp(currentVelocity, vel,
-                1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+            currentVelocity = AdvanceGround(currentVelocity, vel, deltaTime, dir.magnitude - ArrivalDist);
         }
 
         private void StartWait()
         {
             _isWaiting = true;
             _waitTimer = 0f;
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, 0.25f);
+            UpdateGroundGait(_patrolSpeed, false, stopping: true);
         }
 
         private void SetNewTarget()

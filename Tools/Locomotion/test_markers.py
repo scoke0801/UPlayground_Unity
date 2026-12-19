@@ -34,6 +34,15 @@ def group(tracks, slot="Motion.Locomotion.Walk", markers=None):
 
 
 class MarkerTests(unittest.TestCase):
+    def test_only_unskinned_control_alias_is_removed(self):
+        markers = {0: metadata(0, "rear/MCH-toe.L/toe.L"), 1: metadata(1, "rear/DEF-Toe.L"),
+                   2: metadata(2, "front/toe.L")}
+        self.assertEqual(m.chains(markers), {0: 0, 1: 1, 2: 2})
+        markers[0]["status"] = markers[2]["status"] = "missing"
+        self.assertEqual(m.chains(markers), {1: 1, 2: 2})
+        markers[1]["status"] = "missing"
+        self.assertEqual(m.chains(markers), {0: 0, 1: 1, 2: 2})
+
     def test_independent_steps_and_seam(self):
         points = track(40, 1.8, repeat=2)
         steps = m.spans(points, 1., (0, 1))

@@ -17,6 +17,35 @@ namespace UPlayGround.State
         // 속도가 이 이하면 방향 갱신 생략 (감속 중 애니메이션 전환 방지)
         public const float MIN_SPEED_SQ = 0.25f; // 0.5 m/s
 
+        // NPC 보행과 같이 이동 중에는 출발보다 낮은 속도에서 멈춘다.
+        private const float SlideStopSq = MIN_SPEED_SQ * 0.5f;
+
+        public static bool ContinuesSlide(float speedSq, GameplayTag slot) =>
+            speedSq >= MIN_SPEED_SQ || (speedSq >= SlideStopSq &&
+                (slot == MotionTags.Run || slot == MotionTags.Walk || slot == MotionTags.Sprint));
+
+        // 정지 경계에서 목표와 벽 접선이 번갈아 선택되지 않게 수평각만 부드럽게 돌린다.
+        public static Vector3 SlideFacing(Vector3 target, Vector3 velocity)
+        {
+            target.y = velocity.y = 0f;
+            if (velocity.sqrMagnitude >= SlideStopSq) return velocity.normalized;
+            if (velocity.sqrMagnitude <= 0.0001f) return target.normalized;
+            float weight = Mathf.SmoothStep(0f, 1f, velocity.magnitude / Mathf.Sqrt(SlideStopSq));
+            float angle = Vector3.SignedAngle(target, velocity, Vector3.up);
+            return Quaternion.AngleAxis(angle * weight, Vector3.up) * target.normalized;
+        }
+
+        internal static bool Sliding(ActorAnimator animator, float speedSq)
+        {
+            var set = animator.MotionSet;
+            return animator.GroundMotionBlocked && set && set.faceTravel && !set.UsesStrideLimits &&
+                   ContinuesSlide(speedSq, animator.PlayingSlot);
+        }
+
+        // 충돌 플래그가 한 프레임 풀리더라도 실제로 걷기 속도를 넘기 전에는 달리기를 다시 시작하지 않는다.
+        public static bool PreferWalk(bool sliding, GameplayTag slot, float speedSq, float walk) =>
+            (sliding || slot == MotionTags.Walk) && walk > 0f && speedSq <= walk * walk;
+
         /// <summary>
         /// 로컬 각도(deg, −180~180, 오른쪽 양수)를 UPlayGround.Gameplay.Tag.GameplayTag로 변환한다.
         /// </summary>
@@ -271,7 +300,8 @@ namespace UPlayGround.State
         {
             Vector3 vel = motor.BaseVelocity;
             vel.y = 0f;
-            if (actor.Animator.GroundMotionBlocked && vel.sqrMagnitude < MIN_SPEED_SQ &&
+            bool sliding = Sliding(actor.Animator, vel.sqrMagnitude);
+            if (!sliding && actor.Animator.GroundMotionBlocked && vel.sqrMagnitude < MIN_SPEED_SQ &&
                 actor.Animator.HasMoveClip(MotionTags.Idle))
             {
                 if (actor.Animator.PlayingSlot != MotionTags.Idle)
@@ -281,15 +311,33 @@ namespace UPlayGround.State
             }
             if (TryUpdateStride(actor.Animator, vel, ref lastKey, crossfade, stopping)) return;
 
-            if (vel.sqrMagnitude < MIN_SPEED_SQ) return; // 감속 중 유지
+            if (!sliding && vel.sqrMagnitude < MIN_SPEED_SQ) return; // 감속 중 유지
 
-            var key = ResolveDirection(actor.Animator, vel, actor.transform, style, lastKey);
-            if (key == default) return;
-            if (key != lastKey)
+            var set = actor.Animator.MotionSet;
+            bool measured = set && set.maxStrideRate > 0f && style != LocoStyle.WalkSlow;
+            if (measured && actor.Animator.TryMeasuredGait(vel.magnitude, IsRunning(actor.Animator.PlayingSlot), out bool run))
             {
-                actor.Animator.PlayMotion(key, crossfade);
-                lastKey = key;
+                style = run ? LocoStyle.Run : LocoStyle.Walk;
+                referenceSpeed = run ? actor.ActorController.MaxRunMoveSpeed : actor.ActorController.MaxWalkMoveSpeed;
             }
+            else if (style == LocoStyle.Run && set && set.faceTravel)
+            {
+                float walk = actor.ActorController.MaxWalkMoveSpeed;
+                if (PreferWalk(sliding, actor.Animator.PlayingSlot, vel.sqrMagnitude, walk) &&
+                    actor.Animator.HasMoveClip(MotionTags.Walk))
+                {
+                    style = LocoStyle.Walk;
+                    referenceSpeed = walk;
+                }
+            }
+
+            var key = measured && style == LocoStyle.Run && actor.Animator.UseLongerStride(vel.magnitude, vel)
+                ? MotionTags.Sprint : ResolveDirection(actor.Animator, vel, actor.transform, style, lastKey);
+            if (key == default) return;
+            // 제자리 선회나 다른 상태가 끼어들면 마지막 이동 키와 실제 재생 슬롯이 다를 수 있다.
+            if (key != actor.Animator.PlayingSlot)
+                actor.Animator.PlayMotion(key, crossfade);
+            lastKey = key;
             actor.Animator.MatchTravelStride(key, vel.magnitude, referenceSpeed);
         }
     }

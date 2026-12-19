@@ -97,9 +97,17 @@ def dominant(events):
 def chains(markers):
     """동일 사슬의 부모와 자식을 한 표로 센다. 자식 스킨이 누락된 경우에만 조상을 참고한다."""
     paths = {i: m["path"] for i, m in markers.items()}
-    names = {p.split("/")[-1] for p in paths.values()}
-    leaves = [i for i, p in paths.items() if not any(q.startswith(p+"/") for q in paths.values())
-              and "DEF-"+p.split("/")[-1] not in names]
+    skinned = {p.rsplit("/", 1)[-1].casefold() for i, p in paths.items() if markers[i]["status"] != "missing"}
+    leaves = []
+    for i, path in paths.items():
+        if any(q.startswith(path + "/") for q in paths.values()):
+            continue
+        # Unity 추출기처럼 스킨이 없는 제어용 말단만 제외한다. 다른 사슬의 실제 정점은 이름으로 지우지 않는다.
+        parts = path.casefold().rsplit("/", 2)
+        if (markers[i]["status"] == "missing" and len(parts) >= 2 and parts[-2].startswith("mch-")
+                and "def-" + parts[-1] in skinned):
+            continue
+        leaves.append(i)
     selected = {}
     for i in leaves:
         available = [j for j, p in paths.items() if markers[j]["status"] != "missing"

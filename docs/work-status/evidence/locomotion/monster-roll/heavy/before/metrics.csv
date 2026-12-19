@@ -1,0 +1,8 @@
+﻿capture,set,state,slot,first,last,kcc_m,clip_m,angle_deg,phase_mae_pp,phase_max_pp,airborne,moving_frames,stalled_frames,protected_frames,torso_turn_deg,hip_min_m
+155,MonsterHwarin_AnimationSet,Dodge,Motion.Action.Dodge.B,7,23,2.131,2.753,1.1,0.56,1.77,0,15,0,5,347.09,0.089
+157,Lucia_MotionAsset,Dodge,Motion.Action.Dodge.B,8,24,2.135,4.474,1.88,3.72,7.55,0,15,0,5,356.63,0.058
+159,ForestWarden_MotionAsset,Dodge,Motion.Action.Dodge.B,7,23,2.129,4.953,2.09,1.41,3.78,0,15,0,5,347.77,0.243
+161,Ent_MotionAsset,Dodge,Motion.Action.Dodge.B,8,24,2.132,4.479,1.89,3.19,6.57,0,15,0,5,356.25,0.058
+162,Ent_MotionAsset,Dodge,Motion.Action.Dodge.L,8,24,2.118,4.382,1.09,3.44,8.7,0,15,0,5,349.3,0.595
+163,Ent_MotionAsset,Dodge,Motion.Action.Dodge.R,8,24,2.147,4.651,0.52,2.06,5.39,0,16,0,5,,0.208
+164,Ent_MotionAsset,Dodge,Motion.Action.Dodge.F,8,24,2.112,4.994,1.05,4.3,9.49,0,16,0,5,355.49,0.124

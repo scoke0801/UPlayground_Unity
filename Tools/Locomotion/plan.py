@@ -8,6 +8,19 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from curves import BASE, DATA, read, samples, axis, save
 
+def player_rate(walk, run, sprint):
+    """실측한 앞걸음만 사용하고, 약입력에서 걷기 상한 때문에 달리기가 너무 일찍 나오지 않게 한다."""
+    demand = max(6.5 / run if run else 0, 10 / sprint if sprint > run else 0)
+    if 0 < walk < run:
+        # PlayerGroundMoveState.ShouldWalk와 같은 전환 속도 sqrt(walk * run)를 걷기 배율로 환산한다.
+        demand = max(demand, math.sqrt(run / walk))
+    if not demand:
+        if not walk:
+            return 0.
+        demand = 3 / walk
+    return round(max(1.26, min(1.58, demand)), 3)
+
+
 def catalog(name):
     with (DATA / (name + ".csv")).open(encoding="utf-8-sig") as stream:
         return list(csv.DictReader(stream))
@@ -259,9 +272,7 @@ def plan():
             if not run and not walk and not sprint:
                 entry["reason"]="장비 기본 동작 확인"
                 continue
-            # 전력 질주 상한과 일반 달리기의 요구 배율을 함께 비교한다.
-            demand = max(6.5/run if run else 0, 10/sprint if sprint and sprint>run else 0)
-            entry["rate"]=round(max(1.26,min(1.58,demand if demand else 3/walk)),3)
+            entry["rate"] = player_rate(walk, run, sprint)
         else:
             if not walk or run<walk*1.18:
                 entry["reason"]="긴 이동 동작 검토"

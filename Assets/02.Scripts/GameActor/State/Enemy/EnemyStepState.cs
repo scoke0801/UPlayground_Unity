@@ -1,6 +1,7 @@
 using UnityEngine;
 using UPlayGround.Components;
-using UPlayGround.Data.EnumType;
+using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Gameplay.Tag;
 using UPlayGround.MovementController;
 
 namespace UPlayGround.State
@@ -19,9 +20,10 @@ namespace UPlayGround.State
 
         private readonly EnemyAIContext _context;
         private readonly EnemyDetection _detection;
-        private readonly UPlayGround.Gameplay.Tag.GameplayTag _motionKey;
+        private GameplayTag _motionKey;
+        private EnemyEvadeMotion _evade;
 
-        private Vector3 _stepDirection;
+        private readonly Vector3 _stepDirection;
         private float _stepTimer;
         private bool _motionEnded;
         private float _motionLockDuration;
@@ -37,7 +39,7 @@ namespace UPlayGround.State
             EnemyAIContext context,
             EnemyDetection detection,
             Vector3 stepDirection,
-            UPlayGround.Gameplay.Tag.GameplayTag motionKey) : base(controller)
+            GameplayTag motionKey) : base(controller)
         {
             _context = context;
             _detection = detection;
@@ -54,10 +56,10 @@ namespace UPlayGround.State
         {
             var animator = actor?.Animator;
             if (animator == null) return false;
-            return animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dash_F)
-                || animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dash_B)
-                || animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dash_L)
-                || animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Dash_R);
+            return animator.HasMotion(MotionTags.Dash_F)
+                || animator.HasMotion(MotionTags.Dash_B)
+                || animator.HasMotion(MotionTags.Dash_L)
+                || animator.HasMotion(MotionTags.Dash_R);
         }
 
         public static bool TryResolveStepMotion(
@@ -66,18 +68,20 @@ namespace UPlayGround.State
             EnemyDetection detection,
             Vector3 actorPosition,
             out Vector3 stepDirection,
-            out UPlayGround.Gameplay.Tag.GameplayTag motionKey)
+            out GameplayTag motionKey)
         {
             stepDirection = CalculateStepDirection(actor, context, detection, actorPosition);
-            motionKey = EnemyLocomotionHelper.ResolveDirectionalKey(
-                stepDirection,
-                actor.transform,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dash_F,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dash_B,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dash_L,
-                UPlayGround.Data.Actor.Animation.MotionTags.Dash_R);
+            return EnemyEvadeMotion.TryChooseStep(actor, stepDirection, out motionKey);
+        }
 
-            return actor.Animator != null && actor.Animator.HasMotion(motionKey);
+        internal static float StepDistance(float speed) =>
+            EnemyCombatMovementPolicy.DodgeDistance(speed, STEP_SPEED_RATIO, STEP_DURATION);
+
+        internal bool TryPrepareExecution()
+        {
+            if (controller is EnemyMovementController movement &&
+                !movement.CanTravelOnGround(_stepDirection, StepDistance(controller.MaxRunMoveSpeed))) return false;
+            return EnemyEvadeMotion.TryChooseStep(gameActor, _stepDirection, out _motionKey);
         }
 
         public override bool CanTransitionState(ActorStateId fromState)
@@ -102,7 +106,8 @@ namespace UPlayGround.State
                     : FALLBACK_STEP_LOCK_DURATION;
 
                 gameActor.Animator.OnMotionSetCompleted += OnStepMotionCompleted;
-                gameActor.Animator.PlayMotion(_motionKey, 0.05f);
+                _evade.Begin(gameActor.Animator, _motionKey, _stepDirection, StepDistance(controller.MaxRunMoveSpeed));
+                if (gameActor.Animator.PlayMotion(_motionKey, EnemyEvadeMotion.Fade) == null) _motionEnded = true;
             }
             else
             {
@@ -157,19 +162,7 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
-            if (!_detection.HasTarget)
-                return;
-
-            var dirToTarget = _detection.CurrentTarget.position - motor.TransientPosition;
-            dirToTarget.y = 0f;
-            if (dirToTarget.sqrMagnitude <= 0.01f)
-                return;
-
-            currentRotation = Quaternion.Slerp(
-                currentRotation,
-                Quaternion.LookRotation(dirToTarget.normalized),
-                1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
-            currentRotation = currentRotation.normalized;
+            if (!_motionEnded) currentRotation = _evade.Turn(currentRotation, deltaTime);
         }
 
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
@@ -180,17 +173,8 @@ namespace UPlayGround.State
                 return;
             }
 
-            var normalizedTime = Mathf.Clamp01(_stepTimer / _movementDuration);
-            var speedScale = 1f - normalizedTime * normalizedTime;
-            var targetVelocity = _stepDirection * (controller.MaxRunMoveSpeed * STEP_SPEED_RATIO * speedScale);
-
-            targetVelocity = motor.GetDirectionTangentToSurface(
-                targetVelocity,
-                motor.GroundingStatus.GroundNormal) * targetVelocity.magnitude;
-
-            var verticalVelocity = currentVelocity.y;
-            currentVelocity = targetVelocity;
-            currentVelocity.y = verticalVelocity;
+            currentVelocity = _motionEnded ? Vector3.zero :
+                _evade.Velocity(gameActor.Animator, motor.TransientRotation, motor.GroundingStatus.GroundNormal, deltaTime);
         }
 
         public override void OnMovementHit(
@@ -199,13 +183,8 @@ namespace UPlayGround.State
             Vector3 hitPoint,
             ref KinematicCharacterController.HitStabilityReport hitStabilityReport)
         {
-            var dot = Vector3.Dot(_stepDirection, hitNormal);
-            if (dot >= WALL_REDIRECT_MIN_DOT)
-                return;
-
-            _stepDirection = Vector3.ProjectOnPlane(_stepDirection, hitNormal).normalized;
-            if (_stepDirection.sqrMagnitude <= 0.01f)
-                _stepDirection = CalculateStepDirection(gameActor, _context, _detection, motor.TransientPosition);
+            if (!hitStabilityReport.IsStable && Vector3.Dot(_stepDirection, hitNormal) < WALL_REDIRECT_MIN_DOT)
+                _evade.Stop();
         }
 
         private static Vector3 CalculateStepDirection(

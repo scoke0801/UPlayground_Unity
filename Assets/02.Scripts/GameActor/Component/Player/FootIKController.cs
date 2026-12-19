@@ -83,6 +83,7 @@ namespace UPlayGround.Components
         private Quaternion _bodyRotOffset = Quaternion.identity;
 
         private float _leftFootY, _rightFootY;
+        private float _leftToeReach, _rightToeReach;
         private Vector3 _leftNormal = Vector3.up;
         private Vector3 _rightNormal = Vector3.up;
 
@@ -128,7 +129,9 @@ namespace UPlayGround.Components
                 if (oldRelay != null) oldRelay.Owner = null;
             }
 
-            _animator     = newAnimator;
+            _animator = newAnimator;
+            _leftToeReach = ToeReach(HumanBodyBones.LeftFoot, HumanBodyBones.LeftToes);
+            _rightToeReach = ToeReach(HumanBodyBones.RightFoot, HumanBodyBones.RightToes);
             _strideSource = newAnimator.GetComponentInParent<UPlayGround.Animation.ActorAnimator>(true);
             _initialized  = false;
 
@@ -198,14 +201,19 @@ namespace UPlayGround.Components
             float footWeightDt = _footWeightSpeed * dt;
 
             // ─── 1) 발 애니메이션 위치 & 레이캐스트 ───
-            Vector3 leftAnimPos = _animator.GetIKPosition(AvatarIKGoal.LeftFoot);
-            Vector3 rightAnimPos = _animator.GetIKPosition(AvatarIKGoal.RightFoot);
+            bool grounded = !_forceDisabled && _reenableTimer <= 0f && _motor && _motor.isActiveAndEnabled &&
+                _motor.GroundingStatus.IsStableOnGround;
+            var space = new FootSpace(_motor, grounded);
+            Vector3 leftAnimPos = space.DisplayPoint(_animator.GetIKPosition(AvatarIKGoal.LeftFoot));
+            Vector3 rightAnimPos = space.DisplayPoint(_animator.GetIKPosition(AvatarIKGoal.RightFoot));
             if (_strideSource && _strideSource.HasTerrainStride)
-                AlignStride(ref leftAnimPos, ref rightAnimPos);
-            float rootY = transform.position.y;
+                _strideSource.AlignTerrainFeet(_animator, ref leftAnimPos, ref rightAnimPos, grounded);
+            float rootY = space.DisplayPoint(transform.position).y;
 
-            bool leftHit = FootRay(leftAnimPos, rootY, out float leftGroundY, out Vector3 leftNorm);
-            bool rightHit = FootRay(rightAnimPos, rootY, out float rightGroundY, out Vector3 rightNorm);
+            bool leftHit = ProbeSole(AvatarIKGoal.LeftFoot, leftAnimPos, grounded ? _leftToeReach : 0f,
+                space, rootY, out float leftGroundY, out Vector3 leftNorm, out float leftToeDrop);
+            bool rightHit = ProbeSole(AvatarIKGoal.RightFoot, rightAnimPos, grounded ? _rightToeReach : 0f,
+                space, rootY, out float rightGroundY, out Vector3 rightNorm, out float rightToeDrop);
 
 #if UNITY_EDITOR
             _dbgLeftOrigin = new Vector3(leftAnimPos.x, rootY + _rayOriginHeight, leftAnimPos.z);
@@ -289,6 +297,14 @@ namespace UPlayGround.Components
                 _globalWeight = Mathf.MoveTowards(_globalWeight, 1f, _currentGlobalFadeSpeed * dt);
             }
 
+            if (grounded && _resumeTargetBlendTimer <= 0f)
+            {
+                if (leftHit && leftNorm.y >= _minNormalY)
+                    ClearFloor(leftAnimPos.y, leftTargetY, ref _leftFootY, ref _leftFootWeight);
+                if (rightHit && rightNorm.y >= _minNormalY)
+                    ClearFloor(rightAnimPos.y, rightTargetY, ref _rightFootY, ref _rightFootWeight);
+            }
+
             float appliedLeft = _leftFootWeight * _globalWeight;
             float appliedRight = _rightFootWeight * _globalWeight;
 
@@ -327,13 +343,20 @@ namespace UPlayGround.Components
                                          * _animator.bodyRotation;
             }
 
-            SetFootWeight(AvatarIKGoal.LeftFoot, appliedLeft);
-            SetFootWeight(AvatarIKGoal.RightFoot, appliedRight);
+            // 아랫단으로 몸이 내려간 뒤에도 뒷발은 윗단에 남는다. 이때 발목을 끌어내리지 않고 발끝만 편다.
+            float leftRotation = appliedLeft, rightRotation = appliedRight;
+            if (grounded && _resumeTargetBlendTimer <= 0f)
+            {
+                leftRotation = Mathf.Max(leftRotation, _globalWeight * ToeWeight(leftAnimPos.y - leftTargetY, leftToeDrop));
+                rightRotation = Mathf.Max(rightRotation, _globalWeight * ToeWeight(rightAnimPos.y - rightTargetY, rightToeDrop));
+            }
+            SetFootWeight(AvatarIKGoal.LeftFoot, appliedLeft, leftRotation);
+            SetFootWeight(AvatarIKGoal.RightFoot, appliedRight, rightRotation);
 
-            if (appliedLeft > 0.001f)
-                ApplyFootPosition(AvatarIKGoal.LeftFoot, leftAnimPos, _leftFootY, _leftNormal);
-            if (appliedRight > 0.001f)
-                ApplyFootPosition(AvatarIKGoal.RightFoot, rightAnimPos, _rightFootY, _rightNormal);
+            if (leftRotation > 0.001f)
+                ApplyFootPosition(AvatarIKGoal.LeftFoot, leftAnimPos, _leftFootY, _leftNormal, space);
+            if (rightRotation > 0.001f)
+                ApplyFootPosition(AvatarIKGoal.RightFoot, rightAnimPos, _rightFootY, _rightNormal, space);
         }
 
         private bool FootRay(Vector3 footPos, float rootY, out float groundY, out Vector3 normal)
@@ -352,31 +375,77 @@ namespace UPlayGround.Components
             return false;
         }
 
-        // Animator IK 다음에 KCC가 루트를 화면 위치로 보간한다. 접지 기준점을 그 좌표계에서 잡은 뒤
-        // 수평 보정량만 현재 IK 공간으로 돌린다. 경사와 골반은 원래의 한 번의 풀이로 처리한다.
-        private void AlignStride(ref Vector3 left, ref Vector3 right)
+        // 물리 갱신 뒤의 본은 아직 이전 위치에 있다. 접지와 높이 추적은 렌더 위치에서 하고
+        // IK를 쓸 때만 애니메이터 좌표로 되돌려 단차에서 루트 상승량이 두 번 적용되지 않게 한다.
+        private readonly struct FootSpace
         {
-            bool grounded = !_forceDisabled && _reenableTimer <= 0f && _motor && _motor.isActiveAndEnabled &&
-                _motor.GroundingStatus.IsStableOnGround;
-            if (!grounded || !KinematicCharacterSystem.Settings || !KinematicCharacterSystem.Settings.Interpolate)
+            private readonly Vector3 _root;
+            private readonly Vector3 _display;
+            private readonly Quaternion _rotation;
+            private readonly Quaternion _inverse;
+
+            public FootSpace(KinematicCharacterMotor motor, bool grounded)
             {
-                _strideSource.AlignTerrainFeet(_animator, ref left, ref right, grounded);
-                return;
+                _root = _display = Vector3.zero;
+                _rotation = _inverse = Quaternion.identity;
+                if (!grounded || !KinematicCharacterSystem.Settings || !KinematicCharacterSystem.Settings.Interpolate)
+                    return;
+
+                float t = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
+                _root = motor.Transform.position;
+                _display = Vector3.Lerp(motor.InitialTickPosition, motor.TransientPosition, t);
+                _rotation = Quaternion.Slerp(motor.InitialTickRotation, motor.TransientRotation, t)
+                            * Quaternion.Inverse(motor.Transform.rotation);
+                _inverse = Quaternion.Inverse(_rotation);
             }
 
-            float t = Mathf.Clamp01((Time.time - Time.fixedTime) / Time.fixedDeltaTime);
-            var displayPosition = Vector3.Lerp(_motor.InitialTickPosition, _motor.TransientPosition, t);
-            var displayRotation = Quaternion.Slerp(_motor.InitialTickRotation, _motor.TransientRotation, t);
-            var root = _motor.Transform;
-            var rotation = displayRotation * Quaternion.Inverse(root.rotation);
-            var baseLeft = displayPosition + rotation * (left - root.position);
-            var baseRight = displayPosition + rotation * (right - root.position);
-            var goalLeft = baseLeft;
-            var goalRight = baseRight;
-            _strideSource.AlignTerrainFeet(_animator, ref goalLeft, ref goalRight, true);
-            var inverse = Quaternion.Inverse(rotation);
-            left += inverse * (goalLeft - baseLeft);
-            right += inverse * (goalRight - baseRight);
+            public Vector3 DisplayPoint(Vector3 p) => _display + _rotation * (p - _root);
+            public Vector3 DisplayAxis(Vector3 v) => _rotation * v;
+            public Vector3 AnimatorPoint(Vector3 p) => _root + _inverse * (p - _display);
+            public Vector3 AnimatorAxis(Vector3 v) => _inverse * v;
+        }
+
+        private float ToeReach(HumanBodyBones foot, HumanBodyBones toes)
+        {
+            if (!_animator.isHuman || !_animator.isInitialized) return 0f;
+            var ankle = _animator.GetBoneTransform(foot);
+            var end = _animator.GetBoneTransform(toes);
+            // 발끝 본은 발가락의 뿌리에 있다. 발바닥 두께에 비례해 발가락 앞쪽까지 검사한다.
+            return ankle && end ? Vector3.Distance(ankle.position, end.position) + _footBottomHeight * 0.5f : 0f;
+        }
+
+        // 경사는 이미 발 회전으로 맞춘다. 발끝 쪽에 별도의 디딤면이 있을 때 그 단차만 올린다.
+        private static float SupportHeight(float ankle, float toe, Vector3 offset, Vector3 normal, float maxStep)
+        {
+            if (normal.y <= 0f || toe <= ankle || toe - ankle > maxStep) return ankle;
+            float rise = -Vector3.Dot(offset, normal) / normal.y;
+            return Mathf.Max(ankle, toe - rise);
+        }
+
+        private bool ProbeSole(AvatarIKGoal goal, Vector3 ankle, float reach, in FootSpace space, float rootY,
+            out float groundY, out Vector3 normal, out float toeDrop)
+        {
+            toeDrop = 0f;
+            if (!FootRay(ankle, rootY, out groundY, out normal)) return false;
+            if (reach <= 0f || normal.y < _minNormalY) return true;
+
+            var forward = space.DisplayAxis(_animator.GetIKRotation(goal) * Vector3.forward);
+            var offset = Vector3.ProjectOnPlane(forward, Vector3.up).normalized * reach;
+            if (FootRay(ankle + offset, rootY, out float toe, out var toeNormal) && toeNormal.y >= _minNormalY)
+                groundY = SupportHeight(groundY, toe, offset, normal, _motor.MaxStepHeight);
+            if (groundY > rootY && forward.y < 0f)
+                toeDrop = -forward.y * reach;
+            return true;
+        }
+
+        private static float ToeWeight(float clearance, float drop)
+            => drop > 0f ? Mathf.Clamp01(1f - clearance / drop) : 0f;
+
+        // 발이 디딤면 안으로 들어갈 때만 지연을 제거한다. 내리막과 공격 후 복귀는 원래 보간한다.
+        private static void ClearFloor(float footY, float target, ref float filtered, ref float weight)
+        {
+            filtered = Mathf.Max(filtered, target);
+            if (target > footY) weight = 1f;
         }
 
         private Quaternion CalculateBodyTilt(Vector3 avgNormal)
@@ -387,9 +456,10 @@ namespace UPlayGround.Components
             return Quaternion.AngleAxis(angle, axis.normalized);
         }
 
-        private void ApplyFootPosition(AvatarIKGoal goal, Vector3 animPos, float targetY, Vector3 normal)
+        private void ApplyFootPosition(AvatarIKGoal goal, Vector3 animPos, float targetY, Vector3 normal, in FootSpace space)
         {
-            _animator.SetIKPosition(goal, new Vector3(animPos.x, targetY, animPos.z));
+            _animator.SetIKPosition(goal, space.AnimatorPoint(new Vector3(animPos.x, targetY, animPos.z)));
+            normal = space.AnimatorAxis(normal);
 
             Quaternion rot = _animator.GetIKRotation(goal);
             Vector3 axis = Vector3.Cross(rot * Vector3.up, normal);
@@ -398,10 +468,10 @@ namespace UPlayGround.Components
                     Quaternion.AngleAxis(Vector3.Angle(rot * Vector3.up, normal), axis) * rot);
         }
 
-        private void SetFootWeight(AvatarIKGoal goal, float w)
+        private void SetFootWeight(AvatarIKGoal goal, float position, float rotation)
         {
-            _animator.SetIKPositionWeight(goal, w);
-            _animator.SetIKRotationWeight(goal, w);
+            _animator.SetIKPositionWeight(goal, position);
+            _animator.SetIKRotationWeight(goal, rotation);
         }
     }
 

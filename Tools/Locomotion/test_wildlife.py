@@ -29,6 +29,33 @@ def calibrated(**changes):
 
 
 class WildlifeTests(unittest.TestCase):
+    def test_accelerating_escape_bridges_two_non_overlapping_speeds(self):
+        def chosen(speed):
+            row = wildlife.speeds(calibrated(StrideMoveSpeed=.18, StrideFleeSpeed=2.021355,
+                                            StrideAvoidClip=clip(5, "c"), StrideAvoidSpeed=.36,
+                                            RunWhenAvoiding=1, FleeSpeed=speed))
+            return row["도주선택키"], row["도주기준mps"]
+        self.assertEqual(chosen(.22), ("Move", .18))
+        self.assertEqual(chosen(.4), ("StrideAvoidClip", .36))
+        self.assertEqual(chosen(.95), ("Flee", 2.021355))
+
+    def test_short_hop_keeps_full_escape_pace(self):
+        row = wildlife.speeds(calibrated(MoveSpeed=.18, WalkCycleSpeed=.18, StrideMoveSpeed=0,
+                                        AvoidSpeed=.4, FleeSpeed=1, StrideFleeSpeed=2.021355,
+                                        StrideAvoidClip=clip(5, "c"), StrideAvoidSpeed=.36, RunWhenAvoiding=1))
+        self.assertEqual(row["회피선택키"], "StrideAvoidClip")
+        self.assertEqual(row["회피선택클립fileID"], "5")
+        self.assertEqual(row["회피상한초과mps"], 0)
+        self.assertEqual(row["회피기준mps"], .36)
+        self.assertEqual(row["도주선택키"], "Flee")
+        self.assertEqual(row["도주기준mps"], 2.021355)
+
+    def test_missing_short_hop_does_not_claim_a_correction(self):
+        row = wildlife.speeds(calibrated(StrideAvoidClip=clip(5), StrideAvoidSpeed=0, RunWhenAvoiding=1))
+        self.assertEqual(row["전용회피적용"], 0)
+        self.assertNotEqual(row["회피선택키"], "StrideAvoidClip")
+        self.assertIn("회피", row["미적용보폭검토"])
+
     def test_avoid_uses_walk_and_flee_uses_run(self):
         row = wildlife.speeds(profile())
         self.assertEqual(row["회피필요배율"], 2.133333)

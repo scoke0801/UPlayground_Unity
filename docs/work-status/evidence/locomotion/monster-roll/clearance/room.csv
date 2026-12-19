@@ -1,0 +1,6 @@
+﻿capture,startRangeM,rearWallM,first,last,slot,maxDisplacementM,towardWallM,airborne,protectedFrames
+90,1.4,,8,30,Motion.Action.Dodge.B,2.0999,,0,0
+100,2.35,,8,22,Motion.Action.Dash.B,1.1438,,0,0
+101,3.35,,8,18,Motion.Locomotion.Idle,0.0,,0,0
+103,1.4,1.76,8,22,Motion.Action.Dash.B,1.1439,1.129,0,0
+104,1.4,0.68,8,18,Motion.Locomotion.Idle,0.0,0.0,0,0

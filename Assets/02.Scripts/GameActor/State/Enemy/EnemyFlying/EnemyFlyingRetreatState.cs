@@ -31,7 +31,9 @@ namespace UPlayGround.State
             motor.SetGroundSolvingActivation(true);
             _timer = 0f;
             _retreatSpeed = controller.MaxRunMoveSpeed * 0.65f;
-            gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Walk, 0.2f);
+            var set = gameActor.Animator.MotionSet;
+            if (set) _retreatSpeed = set.LimitTravelSpeed(_retreatSpeed, true, scale: gameActor.Animator.StrideScale(set));
+            UpdateGroundGait(_retreatSpeed, false);
         }
 
         public override void UpdateState(float deltaTime)
@@ -56,19 +58,21 @@ namespace UPlayGround.State
             if (reached || _timer >= Timeout)
             {
                 controller.TransitionToState(ActorStateId.Flying_Chase);
+                return;
             }
+            UpdateGroundGait(_retreatSpeed, false);
         }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             if (!_brain.Detection.HasTarget) return;
-            // 타겟을 바라보면서 뒷걸음
+            // 뒷걸음이 있는 리그는 타겟을 바라보고, 전진 전용은 탈출 방향을 향한다.
             Vector3 dir = (_brain.Detection.CurrentTarget.position - motor.TransientPosition);
             dir.y = 0;
             if (dir.sqrMagnitude > 0.01f)
             {
                 currentRotation = Quaternion.Slerp(currentRotation,
-                    Quaternion.LookRotation(dir.normalized),
+                    Quaternion.LookRotation(TravelFacing(dir.normalized)),
                     1 - Mathf.Exp(-controller.OrientationSharpness * deltaTime));
             }
             currentRotation = currentRotation.normalized;
@@ -78,8 +82,7 @@ namespace UPlayGround.State
         {
             if (!_brain.Detection.HasTarget || !motor.GroundingStatus.IsStableOnGround)
             {
-                currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                currentVelocity = AdvanceGround(currentVelocity, Vector3.zero, deltaTime);
                 return;
             }
 
@@ -87,13 +90,13 @@ namespace UPlayGround.State
             away.y = 0;
             Vector3 vel = away.normalized * _retreatSpeed;
             vel = motor.GetDirectionTangentToSurface(vel, motor.GroundingStatus.GroundNormal) * vel.magnitude;
-            currentVelocity = Vector3.Lerp(currentVelocity, vel,
-                1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+            currentVelocity = AdvanceGround(currentVelocity, vel, deltaTime, _brain.RetreatDistance - _brain.Detection.DistanceToTarget);
         }
 
         public override void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint,
             ref KinematicCharacterController.HitStabilityReport hitStabilityReport)
         {
+            if (!_brain.Detection.HasTarget) return;
             // 벽에 막히면 바로 Chase로
             Vector3 retreatDir = (motor.TransientPosition - _brain.Detection.CurrentTarget.position).normalized;
             retreatDir.y = 0;

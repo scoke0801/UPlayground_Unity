@@ -435,6 +435,23 @@ namespace UPlayGround.Animation
             return speed > 0f;
         }
 
+        // 이동 속도가 추격이나 동행 규칙으로 정해져 있을 때 보폭에 맞춰 보이는 걸음만 바꾼다.
+        internal bool TryMeasuredGait(float speed, bool running, out bool run)
+        {
+            run = running;
+            if (!TryGetStridePace(MotionTags.Walk, out float walk, out float rate) || rate <= 0f ||
+                !TryGetStridePace(MotionTags.Run, out float fast, out _) || fast <= walk) return false;
+            run = SelectMeasuredRun(speed, running, walk, fast, rate);
+            return true;
+        }
+
+        internal static bool SelectMeasuredRun(float speed, bool running, float walk, float fast, float rate)
+        {
+            float enter = Mathf.Min(walk * rate, Mathf.Sqrt(walk * fast));
+            float exit = Mathf.Sqrt(walk * enter);
+            return running ? speed > exit : speed >= enter;
+        }
+
         internal float StrideScale(ActorAnimationMotionSet set) =>
             _legLength > 0f && set && set.referenceLegLength > 0f ? _legLength / set.referenceLegLength : 1f;
 
@@ -487,12 +504,15 @@ namespace UPlayGround.Animation
         // AI의 이동 유예 중에는 벽 투영으로 반속까지 느려지지 않게 한다. 정지 시점은 각 상태가 결정한다.
         internal void MatchTravelStride(GameplayTag slot, float speed, float referenceSpeed)
         {
-            if (GroundMotionBlocked)
-            {
-                float pace = TryGetStridePace(slot, out var native, out _) ? native : referenceSpeed;
-                speed = Mathf.Max(speed, pace);
-            }
+            bool blocked = GroundMotionBlocked;
             MatchStride(slot, speed, referenceSpeed);
+            // 미측정 클립도 내부 루트 속도가 이동 설정보다 빠를 수 있다. 실제로 재생 중인 슬롯에만 적용한다.
+            if (blocked && _strideRate < 1f && _isPlayingMotionSet && _lastPlayedSlot == slot)
+            {
+                var source = ResolveStrideSource(slot);
+                float ceiling = source ? source.maxStrideRate : 0f;
+                _strideRate = ceiling > 0f ? Mathf.Min(1f, ceiling) : 1f;
+            }
         }
 
         /// <summary>현재 이동 모션에만 실측 수평 속도를 반영한다. 제자리 클립은 이동 설정을 기준으로 한다.</summary>
@@ -559,6 +579,7 @@ namespace UPlayGround.Animation
         // OnAnimatorMove가 여러 번 호출돼도 다음 KCC 스텝에서 정확히 한 번 소비한다.
         private RootMotionStepBuffer _rootMotionBuffer = RootMotionStepBuffer.Create();
         public Vector3 RootMotionStepDeltaPosition => _rootMotionBuffer.StepPosition;
+        public float RootMotionStepDuration => _rootMotionBuffer.StepDuration;
         public Quaternion RootMotionStepDeltaRotation => _rootMotionBuffer.StepRotation;
 
 #if UNITY_EDITOR
@@ -2349,7 +2370,7 @@ namespace UPlayGround.Animation
             // 원본 델타는 프리뷰/비물리 소비자 호환을 위해 유지한다.
             DeltaPosition = _animator.Animator.deltaPosition;
             DeltaRotation = _animator.Animator.deltaRotation;
-            _rootMotionBuffer.Accumulate(DeltaPosition, DeltaRotation);
+            _rootMotionBuffer.Accumulate(DeltaPosition, DeltaRotation, Time.deltaTime);
 
 #if UNITY_EDITOR
             Vector3 horizontalDelta = new Vector3(DeltaPosition.x, 0f, DeltaPosition.z);

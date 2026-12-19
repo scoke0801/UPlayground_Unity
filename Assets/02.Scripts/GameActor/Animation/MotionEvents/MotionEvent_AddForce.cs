@@ -42,7 +42,9 @@ namespace UPlayGround.Data.Event
 
         private void HandleMonsterActor(MonsterActor actor)
         {
-            if (actor == null)
+            // 회피 상태가 이미 검증한 이동 거리에 공유 클립의 추가 추진력을 중복 적용하지 않는다.
+            if (actor == null || actor.ActorController?.CurrentState is EnemyDodgeState or EnemyStepState or
+                EnemyJumpBackState { UsesGroundEvade: true })
             {
                 return;
             }

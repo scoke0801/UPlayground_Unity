@@ -40,7 +40,13 @@ public static class LocCapture
     static RenderTexture rt;
     static Texture2D pixels;
     static StreamWriter trace, raw, feet, samples;
-    static StreamWriter events, steps;
+    static StreamWriter events, steps, pose;
+    static readonly HumanBodyBones[] landmarks =
+    {
+        HumanBodyBones.Head, HumanBodyBones.Neck, HumanBodyBones.Chest, HumanBodyBones.Hips,
+        HumanBodyBones.LeftHand, HumanBodyBones.RightHand, HumanBodyBones.LeftShoulder, HumanBodyBones.RightShoulder
+    };
+    static readonly Transform[] upperBody = new Transform[landmarks.Length];
     static MotionEventExecutor executor;
     static string dir;
     static bool running, lateral;
@@ -157,6 +163,13 @@ public static class LocCapture
             trace = File.CreateText(Path.Combine(dir, "trace.txt"));
             raw = File.CreateText(Path.Combine(dir, "bones.csv"));
             feet = File.CreateText(Path.Combine(dir, "feet.txt"));
+            if (target.GetAnimator && target.GetAnimator.isHuman)
+            {
+                pose = File.CreateText(Path.Combine(dir, "pose.csv"));
+                pose.Write("unity,invincible,animX,animY,animZ,odometerX,odometerY,odometerZ");
+                foreach (var bone in landmarks) pose.Write($",{bone}X,{bone}Y,{bone}Z");
+                pose.WriteLine();
+            }
             raw.WriteLine("frame,unity,timeScale,foot,x,y,z,normalized,contact,duration,yaw,clipCycles");
             samples = File.CreateText(Path.Combine(dir, "frames.csv"));
             samples.WriteLine("frame,unity,timeScale,dt,unscaledDt,motion,weapon,set,clip,clipTime,stateRate,graphRate,strideRate,rootX,rootY,rootZ,yaw,dx,dy,dz,kccX,kccZ,scaleX,scaleY,scaleZ,stable,slope,groundY,leftToeX,leftToeY,leftToeZ,leftAnkleX,leftAnkleY,leftAnkleZ,leftKneeX,leftKneeY,leftKneeZ,leftHipX,leftHipY,leftHipZ,rightToeX,rightToeY,rightToeZ,rightAnkleX,rightAnkleY,rightAnkleZ,rightKneeX,rightKneeY,rightKneeZ,rightHipX,rightHipY,rightHipZ");
@@ -204,6 +217,8 @@ public static class LocCapture
     static void Bind()
     {
         Animator rig = target.GetAnimancerComponent() ? target.GetAnimator : target.GetComponentInChildren<Animator>();
+        for (int i = 0; i < landmarks.Length; i++)
+            upperBody[i] = rig && rig.isHuman ? rig.GetBoneTransform(landmarks[i]) : null;
         for (int i = 0; i < 2; i++)
         {
             bool l = i == 0;
@@ -317,6 +332,14 @@ public static class LocCapture
         var motor = actor.ActorController ? actor.ActorController.Motor : null;
         var controller = actor.ActorController;
         steps.WriteLine(FormattableString.Invariant($"{frame},{previous},{controller?.CurrentState?.StateId},{(controller && (bool)Blocked.GetValue(controller) ? 1 : 0)},{Playing.GetValue(target)},{n:R}"));
+        // 같은 프레임에서 애니메이터 원본 이동과 모터 위치를 짝지어 후퇴 방향 및 진행률을 비교한다.
+        if (pose != null)
+        {
+            int invincible = controller?.CurrentState?.GrantsInvincibility == true ? 1 : 0;
+            pose.Write($"{previous},{invincible},{Triple(target.DeltaPosition)},{Triple(target.RootMotionWorldOdometer)}");
+            foreach (var bone in upperBody) pose.Write("," + Triple(bone ? bone.position : Missing));
+            pose.WriteLine();
+        }
         bool active = motor && motor.enabled;
         var velocity = active ? motor.BaseVelocity : Missing;
         bool hit = active && motor.GroundingStatus.FoundAnyGround && motor.GroundingStatus.GroundCollider;
@@ -390,6 +413,8 @@ public static class LocCapture
             Close(ref samples);
             Close(ref events);
             Close(ref steps);
+            Close(ref pose);
+            Array.Clear(upperBody, 0, upperBody.Length);
         }
     }
 

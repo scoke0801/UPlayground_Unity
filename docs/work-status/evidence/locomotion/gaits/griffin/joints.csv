@@ -1,0 +1,10 @@
+﻿clip,fps,rate,peakJoint,angleDeg,angleP95
+Griffin_Stride_Walk,30,1.44,calf_r,25.85,23.98
+Griffin_Stride_Walk,60,1.44,calf_r,15.02,12.22
+Griffin_Stride_Walk,120,1.44,calf_r,8.09,6.11
+Griffin_Stride_Run,30,1.44,calf_l,36.43,35.36
+Griffin_Stride_Run,60,1.44,calf_l,19.45,17.56
+Griffin_Stride_Run,120,1.44,calf_l,10.13,8.85
+Griffin_Stride_Sprint,30,1.44,lowerarm_l,44.52,42.87
+Griffin_Stride_Sprint,60,1.44,foot_r,26.02,24.32
+Griffin_Stride_Sprint,120,1.44,foot_r,14.41,12.67

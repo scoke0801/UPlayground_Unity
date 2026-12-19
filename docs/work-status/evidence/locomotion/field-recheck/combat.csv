@@ -1,0 +1,16 @@
+﻿id,instance,who,role,frames,first,last,dropped,locked,fromHp,toHp,xz,hitStop,timeStopped,motions
+214,-4942234,Player · RiverBasin4km,PlayerActor,154,0,153,0,0,,,15.58212,0,0,3
+214,-5180460,Companion_Hwarin,CompanionActor,32,0,31,0,,,,5.33331,0,0,2
+214,-5183842,Companion_Raon,CompanionActor,59,35,93,0,,,,6.5669,0,0,3
+214,-5186408,Companion_Hwarin,CompanionActor,59,95,153,0,,,,0.0,0,0,1
+215,-4942234,Player · RiverBasin4km,PlayerActor,197,0,196,0,182,,,12.90037,5,0,8
+215,-5186408,Companion_Hwarin,CompanionActor,197,0,196,0,,,,9.39133,0,0,8
+215,-5189172,Enemy_Random_M_SwordShield_002(Clone),MonsterActor,197,0,196,0,,485.1043,423.7135,4.53976,0,0,10
+216,-4942234,Player · RiverBasin4km,PlayerActor,201,0,200,0,111,,,13.79791,12,0,9
+216,-5186408,Companion_Hwarin,CompanionActor,201,0,200,0,,,,4.07988,0,0,7
+216,-5196540,Enemy_Random_M_DualSword_002(Clone),MonsterActor,201,0,200,0,,388.0835,133.6785,7.44723,6,0,15
+216,-5194190,Enemy_Random_M_DualSword_002(Clone),MonsterActor,201,0,200,0,,388.0835,200.4163,9.18944,6,0,10
+216,-5189172,Enemy_Random_M_SwordShield_002(Clone),MonsterActor,190,0,189,0,,152.0411,0,2.3869,6,0,10
+217,-4942234,Player · RiverBasin4km,PlayerActor,171,0,170,0,0,,,3.23799,0,136,3
+217,-5186408,Companion_Hwarin,CompanionActor,171,0,170,0,,,,5.8502,0,136,4
+217,-5202574,MonsterActor_BossSoulEater(Clone),MonsterActor,171,0,170,0,,8610,8610,3e-05,0,136,2

@@ -1,0 +1,8 @@
+﻿table,path,body,groundRetreat,faceTravel,maxRate,slots,sha256
+fcd407e9a55bd824e8c5fada46d49a75,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Ent/Ent_MotionAsset.asset,Ent,1,1,1.49,14,91a60fa6c5dd5240ccd00b3ef30507f18aee45ead56bea3cb5ca6b13e29d4351
+8e92802990994434d8a224d4dbde0f0b,Assets/10.Datas/Actor/Boss/ForestWarden/ForestWarden_MotionAsset.asset,Ent,1,1,1.49,14,8fbaae44e55e16845c6a60e3b6ea5838483813207ea4ef75cd81510191d46810
+caa8d5d2ce015867b2f4fe295046d6e8,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Ent/Golem_GroundMotionSet.asset,Golem,1,1,1.48,14,cc5347224a7907be550a99914196578c5738b1cf3fc49618e4c16d6d4e93df5e
+606aeeb934293e34bb9356ee45543205,Assets/10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R07R08/Lucia_MotionAsset.asset,Golem,1,1,1.48,14,e3ebb6aea3332df8206fb9cbbe8b325ef9b7a2951793aa10847bf0d936334ed5
+020be0859fc15686b3f8a0bda2aa0b4a,Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Ent/StoneGolem_GroundMotionSet.asset,Rock,1,1,1.48,14,d9f093a60233b5fbe3c44cf0f4158bf339e0f831d4c133d9fadbe79b7a1358f7
+ac12cc1ddb5c1154389efbe334da5d13,Assets/10.Datas/Actor/Enemy/Puglin/Motion/Puglin_MotionSet.asset,Pug,0,1,1.63,3,dce0ee59d1b5e4129501a89a5bc510146fe2bcc148ee9f6d6a4c78a29cbf4bf4
+7bb099576aea4afab67700a821effa85,Assets/10.Datas/Actor/Boss/DarkKnight/BossDarkKnight_MotionSet.asset,Knight,0,0,1.49,3,9e1f1a7f4c8008b6b412801efe7b6ca2396837f7ac56f887eb8d5a5f2b40d749

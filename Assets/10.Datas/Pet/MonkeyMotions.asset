@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: MonkeyMotions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 0
+  walkStride:
+    speed: 0.4
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 1.73
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 206ad590cd3a58d6b75cb362c9a623dd, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 73743c1f858456b1b0d1ec141b76ae6f, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: e36ca7c86773540480196b0bcffd98e1, type: 2}
+    stride:
+      speed: 4.48
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 4.48
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.8
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -25,7 +61,10 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 3a71839e0cdf7574cbb5a54c7cb95cbd, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: d2158b8f02314544d8456f2eadb29379, type: 2}
+      Value: {fileID: 11400000, guid: f54b262a7aeb58f0898040ded0115ca6, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: cff6b62408d245943a72f5bed07e19ed, type: 2}
+      Value: {fileID: 11400000, guid: cab30e8daa3b57f48a92838b6a6b7a06, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 47839499f95659c1a47001b8d383f981, type: 2}

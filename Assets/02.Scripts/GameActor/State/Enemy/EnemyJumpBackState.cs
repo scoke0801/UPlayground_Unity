@@ -1,14 +1,15 @@
 using UnityEngine;
 using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Components;
-using UPlayGround.Data.EnumType;
+using UPlayGround.Animation;
+using UPlayGround.Gameplay.Tag;
 using UPlayGround.Manager;
 using UPlayGround.MovementController;
 
 namespace UPlayGround.State
 {
     /// <summary>
-    /// 타겟과 너무 붙었거나 압박 루프를 끊어야 할 때 쓰는 짧은 후방 점프.
+    /// 타겟과 너무 붙었거나 압박 루프를 끊어야 할 때 쓰는 후방 점프 또는 지상 회피.
     /// 일반 Retreat보다 빠르게 압박만 끊고 착지 후 BT가 다음 패턴을 고르게 한다.
     /// </summary>
     public class EnemyJumpBackState : EnemyActorState
@@ -27,6 +28,10 @@ namespace UPlayGround.State
         private bool _canJumpBack;
         private bool _launchStarted;
         private bool _usesMotionFallback;
+        private bool _turnToWalk;
+        private GameplayTag _retreatGait;
+        private EnemyEvadeMotion _evade;
+        internal bool UsesGroundEvade { get; private set; }
         private bool _motionEnded;
         private float _motionLockDuration;
         private float _maxSafeTargetDistance;
@@ -71,27 +76,81 @@ namespace UPlayGround.State
             _motionEnded = false;
             _jumpDirection = CalculateJumpDirection();
             _maxSafeTargetDistance = ResolveMaxSafeTargetDistance();
-            _canJumpBack = HasRetreatRoom();
-
+            float room = RetreatRoom();
+            _canJumpBack = room >= MIN_RETREAT_ROOM;
+            UsesGroundEvade = _turnToWalk = false;
             _memory?.NotifyRetreated();
-            var motionKey = ResolveMotionKey();
-            var duration = gameActor.Animator.GetMotionSetDuration(motionKey);
-            _motionLockDuration = duration > 0f
-                ? Mathf.Max(FALLBACK_RETREAT_DURATION, duration + MOTION_COMPLETION_GRACE)
-                : FALLBACK_RETREAT_DURATION;
 
-            gameActor.Animator.OnMotionSetCompleted += OnMotionCompleted;
-            if (gameActor.Animator.PlayMotion(motionKey, 0.05f) == null)
+            var animator = gameActor.Animator;
+            bool groundOnly = animator.MotionSet && animator.MotionSet.groundRetreat;
+            if (_canJumpBack && !groundOnly && animator.HasMotion(MotionTags.Jump) && Play(MotionTags.Jump)) return;
+
+            // 일반 구르기는 한 바퀴 돌 공간이 필요하다. 체형에 맞춘 지상 동작은 실제 이동 거리를 재서 고른다.
+            if (_canJumpBack && (groundOnly || room >= motor.Capsule.height) &&
+                EnemyEvadeMotion.TryChoose(gameActor, _jumpDirection, out var roll) &&
+                TryGroundEvade(roll, room, groundOnly)) return;
+
+            // 한 바퀴 구를 자리가 모자라면 같은 축의 짧은 스텝을 먼저 시도한다.
+            if (_canJumpBack && (groundOnly || room >= motor.Capsule.radius * 2f) &&
+                EnemyEvadeMotion.TryChooseStep(gameActor, _jumpDirection, out var stepKey) &&
+                TryGroundEvade(stepKey, groundOnly ? room : Mathf.Min(room, EnemyStepState.StepDistance(controller.MaxRunMoveSpeed)), groundOnly)) return;
+
+            _usesMotionFallback = true;
+            _motionLockDuration = FALLBACK_RETREAT_DURATION;
+            float step = controller.MaxRunMoveSpeed * FALLBACK_SPEED_RATIO * FALLBACK_RETREAT_DURATION * 0.5f;
+            _canJumpBack = _canJumpBack && CanTravel(Mathf.Min(step, room));
+            _retreatGait = MotionTags.Idle;
+            if (_canJumpBack)
             {
-                gameActor.Animator.OnMotionSetCompleted -= OnMotionCompleted;
-
-                // Jump/Dodge 모션이 없는 몬스터도 상태 전환 성공 직후 Idle로 끝나지 않고
-                // 짧은 물리 후퇴를 수행한다. 원거리 몬스터의 최소 거리 확보를 보장한다.
-                _usesMotionFallback = true;
-                var retreat = EnemyLocomotionHelper.PickFirstAvailable(gameActor.Animator,
-                    MotionTags.Dodge_B, MotionTags.Run_B, MotionTags.Walk_B, MotionTags.Walk, MotionTags.Run);
-                if (retreat != default) gameActor.Animator.PlayMotion(retreat, 0.05f);
+                float meanSpeed = Mathf.Min(step, room) / FALLBACK_RETREAT_DURATION;
+                bool run = meanSpeed > controller.MaxWalkMoveSpeed;
+                if (animator.TryMeasuredGait(meanSpeed, false, out bool measuredRun)) run = measuredRun;
+                _retreatGait = RetreatGait(animator, run, out _turnToWalk);
+                _canJumpBack = _retreatGait != MotionTags.Idle;
             }
+            animator.PlayMotion(_retreatGait, EnemyEvadeMotion.Fade);
+        }
+
+        // 전진 전용 리그의 후진 키는 정방향과 같은 클립일 수 있다.
+        internal static GameplayTag RetreatGait(ActorAnimator animator, bool run, out bool turn)
+        {
+            turn = false;
+            if (!animator.MotionSet || !animator.MotionSet.faceTravel)
+            {
+                if (run && animator.HasMoveClip(MotionTags.Run_B)) return MotionTags.Run_B;
+                if (animator.HasMoveClip(MotionTags.Walk_B)) return MotionTags.Walk_B;
+                if (animator.HasMoveClip(MotionTags.Run_B)) return MotionTags.Run_B;
+            }
+
+            turn = true;
+            if (run && animator.HasMoveClip(MotionTags.Run)) return MotionTags.Run;
+            if (animator.HasMoveClip(MotionTags.Walk)) return MotionTags.Walk;
+            return animator.HasMoveClip(MotionTags.Run) ? MotionTags.Run : MotionTags.Idle;
+        }
+
+        private bool TryGroundEvade(GameplayTag key, float room, bool fullTravel)
+        {
+            float travel = _evade.Begin(gameActor.Animator, key, _jumpDirection, room,
+                limitToClip: true, requireFullTravel: fullTravel);
+            if (travel <= 0f || !CanTravel(travel)) return false;
+            UsesGroundEvade = true;
+            if (Play(key)) return true;
+            UsesGroundEvade = false;
+            return false;
+        }
+
+        private bool CanTravel(float distance) =>
+            controller is not EnemyMovementController movement || movement.CanTravelOnGround(_jumpDirection, distance);
+
+        private bool Play(GameplayTag key)
+        {
+            var animator = gameActor.Animator;
+            _motionLockDuration = Mathf.Max(FALLBACK_RETREAT_DURATION,
+                animator.GetMotionSetDuration(key) + MOTION_COMPLETION_GRACE);
+            animator.OnMotionSetCompleted += OnMotionCompleted;
+            if (animator.PlayMotion(key, EnemyEvadeMotion.Fade) != null) return true;
+            animator.OnMotionSetCompleted -= OnMotionCompleted;
+            return false;
         }
 
         public override void OnExit(GameActorState toState)
@@ -105,9 +164,9 @@ namespace UPlayGround.State
         {
             _timer += deltaTime;
 
-            if (_usesMotionFallback && _timer >= FALLBACK_RETREAT_DURATION)
+            if ((UsesGroundEvade || _usesMotionFallback) && ShouldTransitionToAirborne(deltaTime))
             {
-                ChangeToNextState();
+                controller.TransitionToState(ActorStateId.Airborne, EnemyAirborneContext.Natural);
                 return;
             }
 
@@ -120,10 +179,14 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
-            if (!_detection.HasTarget || (_usesMotionFallback && !_canJumpBack))
+            if (UsesGroundEvade)
+            {
+                currentRotation = _evade.Turn(currentRotation, deltaTime);
                 return;
+            }
+            if (!_canJumpBack || !_turnToWalk && (_detection == null || !_detection.HasTarget)) return;
 
-            var dirToTarget = _detection.CurrentTarget.position - motor.TransientPosition;
+            var dirToTarget = _turnToWalk ? _jumpDirection : _detection.CurrentTarget.position - motor.TransientPosition;
             dirToTarget.y = 0f;
             if (dirToTarget.sqrMagnitude <= 0.01f)
                 return;
@@ -137,34 +200,34 @@ namespace UPlayGround.State
 
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
-            if (!_canJumpBack)
-            {
-                currentVelocity = Vector3.Lerp(
-                    currentVelocity,
-                    Vector3.zero,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
-                return;
-            }
-
-            if (_usesMotionFallback)
+            if (UsesGroundEvade || _usesMotionFallback)
             {
                 if (!motor.GroundingStatus.IsStableOnGround)
                 {
                     currentVelocity += controller.Gravity * deltaTime;
                     return;
                 }
-
-                float fallbackScale = 1f - Mathf.Clamp01(_timer / FALLBACK_RETREAT_DURATION);
-                var fallbackVelocity =
-                    _jumpDirection
-                    * (controller.MaxRunMoveSpeed * FALLBACK_SPEED_RATIO * fallbackScale);
-                fallbackVelocity = motor.GetDirectionTangentToSurface(
-                    fallbackVelocity,
-                    motor.GroundingStatus.GroundNormal) * fallbackVelocity.magnitude;
-
-                var fallbackVerticalVelocity = currentVelocity.y;
-                currentVelocity = fallbackVelocity;
-                currentVelocity.y = fallbackVerticalVelocity;
+                if (UsesGroundEvade)
+                {
+                    currentVelocity = _evade.Velocity(gameActor.Animator, motor.TransientRotation,
+                        motor.GroundingStatus.GroundNormal, deltaTime);
+                }
+                else
+                {
+                    float scale = 1f - Mathf.Clamp01(_timer / FALLBACK_RETREAT_DURATION);
+                    float speed = Mathf.Min(controller.MaxRunMoveSpeed * FALLBACK_SPEED_RATIO * scale,
+                        2f * RetreatRoom() / Mathf.Max(deltaTime, FALLBACK_RETREAT_DURATION - _timer));
+                    if (!_canJumpBack || (_turnToWalk && Vector3.Dot(motor.TransientRotation * Vector3.forward, _jumpDirection) < 0.9f))
+                        speed = 0f;
+                    currentVelocity = motor.GetDirectionTangentToSurface(_jumpDirection, motor.GroundingStatus.GroundNormal) * speed;
+                }
+                currentVelocity = LimitTravel(currentVelocity, deltaTime);
+                if (_usesMotionFallback && _retreatGait != MotionTags.Idle)
+                {
+                    float reference = EnemyLocomotionHelper.IsRunning(_retreatGait)
+                        ? controller.MaxRunMoveSpeed : controller.MaxWalkMoveSpeed;
+                    gameActor.Animator.MatchStride(_retreatGait, currentVelocity.magnitude, reference);
+                }
                 return;
             }
 
@@ -210,6 +273,16 @@ namespace UPlayGround.State
             Vector3 hitPoint,
             ref KinematicCharacterController.HitStabilityReport hitStabilityReport)
         {
+            if (UsesGroundEvade || _usesMotionFallback)
+            {
+                if (!hitStabilityReport.IsStable && Vector3.Dot(_jumpDirection, hitNormal) < WALL_REDIRECT_MIN_DOT)
+                {
+                    _evade.Stop();
+                    _canJumpBack = false;
+                }
+                return;
+            }
+
             var dot = Vector3.Dot(_jumpDirection, hitNormal);
             if (dot >= WALL_REDIRECT_MIN_DOT)
                 return;
@@ -221,7 +294,7 @@ namespace UPlayGround.State
 
         private Vector3 CalculateJumpDirection()
         {
-            if (!_detection.HasTarget)
+            if (_detection == null || !_detection.HasTarget)
                 return -gameActor.transform.forward;
 
             var away = motor.TransientPosition - _detection.CurrentTarget.position;
@@ -234,14 +307,6 @@ namespace UPlayGround.State
             var lateral = Vector3.Cross(Vector3.up, -awayDir).normalized * side;
             var direction = (awayDir * 0.86f + lateral * 0.14f).normalized;
             return direction.sqrMagnitude > 0.01f ? direction : awayDir;
-        }
-
-        private UPlayGround.Gameplay.Tag.GameplayTag ResolveMotionKey()
-        {
-            if (_canJumpBack && gameActor.Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Jump))
-                return UPlayGround.Data.Actor.Animation.MotionTags.Jump;
-
-            return UPlayGround.Data.Actor.Animation.MotionTags.Dodge;
         }
 
         private float ResolveMaxSafeTargetDistance()
@@ -269,14 +334,20 @@ namespace UPlayGround.State
             return safeDistance > 0.1f ? safeDistance : LOCK_ON_SAFE_DISTANCE_FALLBACK;
         }
 
-        private bool HasRetreatRoom()
+        private float RetreatRoom()
         {
-            if (_detection == null || !_detection.HasTarget)
-                return true;
+            if (_detection == null || !_detection.HasTarget) return _maxSafeTargetDistance;
+            float distance = EnemyCombatMovementPolicy.PlanarDistance(motor.TransientPosition, _detection.CurrentTarget.position);
+            return Mathf.Max(0f, _maxSafeTargetDistance - distance);
+        }
 
+        private Vector3 LimitTravel(Vector3 velocity, float deltaTime)
+        {
+            if (_detection == null || !_detection.HasTarget || deltaTime <= 0f) return velocity;
             var away = motor.TransientPosition - _detection.CurrentTarget.position;
             away.y = 0f;
-            return _maxSafeTargetDistance - away.magnitude >= MIN_RETREAT_ROOM;
+            if (Vector3.Dot(velocity, away) <= 0f) return velocity;
+            return Vector3.ClampMagnitude(velocity, RetreatRoom() / deltaTime);
         }
 
         private void ClampHorizontalVelocityToSafeDistance(ref Vector3 horizontalVelocity, float deltaTime)
@@ -315,7 +386,7 @@ namespace UPlayGround.State
 
             gameActor.Animator.OnMotionSetCompleted -= OnMotionCompleted;
 
-            if (!_detection.HasTarget)
+            if (_detection == null || !_detection.HasTarget)
             {
                 controller.TransitionToState(ActorStateId.Idle);
                 return;

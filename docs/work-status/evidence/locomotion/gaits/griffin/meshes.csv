@@ -1,0 +1,4 @@
+﻿clip,triangles,vertexCount,supportPlanned,supportMeasured,priorCount,priorAtSameSpeedMm,savedAtSameSpeedMm,floorLowMm,floorHighMm,jointRoundtripMm,maxLoopSeamMm
+Griffin_Stride_Walk,63920,31968,4,4,0,,2.619,1.951,4.039,0.1308,0.0
+Griffin_Stride_Run,63920,31968,4,4,0,,8.642,2.64,32.927,0.2369,0.0
+Griffin_Stride_Sprint,63920,31968,4,4,0,,9.725,2.627,69.547,0.2369,0.0

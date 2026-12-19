@@ -1,0 +1,14 @@
+﻿capture,set,state,slot,first,last,kcc_m,clip_m,angle_deg,phase_mae_pp,phase_max_pp,airborne,moving_frames,stalled_frames,protected_frames,torso_turn_deg,hip_min_m
+132,Humanoid_KatanaAnimationSet,Dodge,Motion.Action.Dodge.F,7,30,2.149,2.936,0.0,1.99,8.0,0,18,1,5,361.6,0.108
+140,Humanoid_BowAnimationSet,JumpBack,Motion.Action.Dodge.B,8,30,2.614,2.58,1.13,4.65,11.37,0,20,0,0,366.42,0.139
+141,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.B,8,29,2.142,2.683,1.27,1.25,2.87,0,21,0,5,365.95,0.139
+142,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.L,8,29,2.148,2.554,0.29,3.87,9.9,0,19,0,5,363.49,0.322
+143,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.R,7,28,2.15,2.685,2.57,3.31,9.71,0,19,0,5,355.76,0.142
+145,Humanoid_BowAnimationSet,Dodge,Motion.Action.Dodge.F,8,30,2.13,2.948,1.65,2.85,8.23,0,20,0,5,343.85,0.139
+146,MotionSet_StoryLili,JumpBack,Motion.Action.Dash.B,8,23,1.144,1.297,2.94,6.31,18.75,0,12,0,0,3.27,0.624
+147,MotionSet_StoryLili,Dodge,Motion.Action.Dodge.B,7,31,2.149,2.648,1.72,2.82,5.01,0,22,0,5,363.99,0.11
+148,Humanoid_KatanaAnimationSet,Dodge,Motion.Action.Dodge.F,6,29,2.148,2.936,0.0,2.38,7.96,0,18,1,5,360.18,0.095
+149,Humanoid_KatanaAnimationSet,Dodge,Motion.Action.Dodge.F,8,30,2.149,2.939,0.0,3.09,10.15,0,18,0,5,360.32,0.095
+150,Humanoid_KatanaAnimationSet,Dodge,Motion.Action.Dodge.F,13,60,2.149,2.926,0.0,0.83,3.07,0,26,0,10,360.86,0.095
+151,Humanoid_KatanaAnimationSet,Dodge,Motion.Action.Dodge.B,8,30,2.149,2.513,0.76,1.91,4.38,0,13,0,5,359.89,0.11
+152,Humanoid_KatanaAnimationSet,Dodge,Motion.Action.Dodge.L,8,30,2.149,2.519,0.0,3.68,9.83,0,15,0,5,357.89,0.285

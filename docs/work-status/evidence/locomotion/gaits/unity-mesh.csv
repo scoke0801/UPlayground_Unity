@@ -1,0 +1,12 @@
+﻿clip,sample,feet,jointMedianMm,jointMaxMm,repeatMm,vertexMedianMm,stancePlanned,stanceFound,peakMm,lowMm,highMm
+SpiderMinion_Stride_Walk,9,8,0.0,0.001,0.0,0.84,16,16,4.199,-0.047,1.643
+SpiderMinion_Stride_Run,10,8,0.0,0.001,0.0,0.84,16,16,7.319,-0.03,1.624
+SpiderMinion_Stride_Sprint,11,8,0.0,0.001,0.0,0.84,16,16,17.276,-0.026,1.617
+SpiderQueen_Stride_Walk,1,8,0.001,0.001,0.0,3.704,8,8,3.268,0.142,5.517
+SpiderQueen_Stride_Run,2,8,0.001,0.001,0.0,3.704,8,8,8.086,-0.011,5.386
+SpiderQueen_Stride_Sprint,3,8,0.001,0.001,0.0,3.704,8,8,14.258,0.068,5.384
+ChildPlant_Stride_Walk,6,4,0.0,0.001,0.0,6.889,4,4,9.469,2.79,2.963
+ChildPlant_Stride_Run,7,4,0.0,0.001,0.0,0.676,4,4,6.593,3.68,3.891
+ChildPlant_Stride_Sprint,8,4,0.0,0.001,0.0,0.676,4,4,23.217,3.777,3.891
+StumpTreant_Stride_Walk,4,2,0.0,0.001,0.0,48.533,2,2,3.043,1.633,1.642
+StumpTreant_Stride_Run,5,2,0.0,0.001,0.0,48.533,2,2,11.474,1.632,1.638

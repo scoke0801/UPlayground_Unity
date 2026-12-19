@@ -129,7 +129,7 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: b5f6cc90780b21e488e756e567167e9b, type: 2}
     - Key:
         _tagName: Motion.Action.Dodge
-      Value: {fileID: 11400000, guid: a9a65f67a4dff8e47b56313c3f2ccf11, type: 2}
+      Value: {fileID: 11400000, guid: c0b521af3b921bc48a3ae91f08474ca8, type: 2}
     - Key:
         _tagName: Motion.Action.Dash
       Value: {fileID: 11400000, guid: ec002f29ca944814abf747c94caa93bf, type: 2}
@@ -141,16 +141,16 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 7dfd60fc2b9ff234b996e18d6ebaf2f7, type: 2}
     - Key:
         _tagName: Motion.Action.Dodge.F
-      Value: {fileID: 11400000, guid: a9a65f67a4dff8e47b56313c3f2ccf11, type: 2}
+      Value: {fileID: 11400000, guid: c0b521af3b921bc48a3ae91f08474ca8, type: 2}
     - Key:
         _tagName: Motion.Action.Dodge.B
-      Value: {fileID: 11400000, guid: a460b98f46bd2bd499aeebf0f2dfc3da, type: 2}
+      Value: {fileID: 11400000, guid: 0acdd6ad89415a244ae4286c15d9d47f, type: 2}
     - Key:
         _tagName: Motion.Action.Dodge.L
-      Value: {fileID: 11400000, guid: d9d4908204887204791f942acbb1522a, type: 2}
+      Value: {fileID: 11400000, guid: 3f74cbd95dca14543963c5142d6566ad, type: 2}
     - Key:
         _tagName: Motion.Action.Dodge.R
-      Value: {fileID: 11400000, guid: a1be0450db64c684f8900a05dfcfc0b0, type: 2}
+      Value: {fileID: 11400000, guid: 722d9db4df3701b4f81c62330842b1ac, type: 2}
     - Key:
         _tagName: Motion.Action.Dash.F
       Value: {fileID: 11400000, guid: 4bc661ef2bce994428fca3da937f583b, type: 2}

@@ -1,0 +1,506 @@
+[
+  {
+    "chapter": 1,
+    "start": 0,
+    "count": 48,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "검과 방패  ·  근접 후퇴",
+      "note": "앞으로 몸을 던지면서 뒤로 뜨던 동작을 뒤구르기로 바꿨습니다.",
+      "seconds": 1.59,
+      "panels": [
+        {
+          "play": 72,
+          "label": "수정 전  ·  앞구르기와 점프",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        },
+        {
+          "play": 90,
+          "label": "수정 후  ·  지상 뒤구르기",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 1,
+    "start": 48,
+    "count": 95,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "검과 방패  ·  근접 후퇴",
+      "note": "앞으로 몸을 던지면서 뒤로 뜨던 동작을 뒤구르기로 바꿨습니다.",
+      "seconds": 1.59,
+      "panels": [
+        {
+          "play": 72,
+          "label": "수정 전  ·  앞구르기와 점프",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        },
+        {
+          "play": 90,
+          "label": "수정 후  ·  지상 뒤구르기",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 2,
+    "start": 143,
+    "count": 52,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "지팡이  ·  근접 후퇴",
+      "note": "몸이 바닥 아래로 꺼지던 장면입니다. 회전 횟수와 일어설 때 발의 위치를 비교하세요.",
+      "seconds": 1.75,
+      "panels": [
+        {
+          "play": 74,
+          "label": "수정 전  ·  기본 앞구르기",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 92,
+          "label": "수정 후  ·  후방 전용 동작",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 2,
+    "start": 195,
+    "count": 105,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "지팡이  ·  근접 후퇴",
+      "note": "몸이 바닥 아래로 꺼지던 장면입니다. 회전 횟수와 일어설 때 발의 위치를 비교하세요.",
+      "seconds": 1.75,
+      "panels": [
+        {
+          "play": 74,
+          "label": "수정 전  ·  기본 앞구르기",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 92,
+          "label": "수정 후  ·  후방 전용 동작",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 3,
+    "start": 300,
+    "count": 48,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "지팡이  ·  공격을 피할 때",
+      "note": "같은 후방 회피 요청입니다. 굴러가는 방향과 실제 이동이 맞는지 확인하세요.",
+      "seconds": 1.6,
+      "panels": [
+        {
+          "play": 75,
+          "label": "수정 전  ·  전방 클립",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        },
+        {
+          "play": 93,
+          "label": "수정 후  ·  후방 클립",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 3,
+    "start": 348,
+    "count": 96,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "지팡이  ·  공격을 피할 때",
+      "note": "같은 후방 회피 요청입니다. 굴러가는 방향과 실제 이동이 맞는지 확인하세요.",
+      "seconds": 1.6,
+      "panels": [
+        {
+          "play": 75,
+          "label": "수정 전  ·  전방 클립",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        },
+        {
+          "play": 93,
+          "label": "수정 후  ·  후방 클립",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 4,
+    "start": 444,
+    "count": 52,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "활  ·  근접 후퇴",
+      "note": "뒤로 물러나며 한 바퀴 구르고 바로 일어납니다. 이동 거리가 7.72m에서 2.61m로 줄었습니다.",
+      "seconds": 1.7333333333333334,
+      "panels": [
+        {
+          "play": 76,
+          "label": "수정 전  ·  전방 회피와 점프",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 140,
+          "label": "수정 후  ·  후방 회피",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 4,
+    "start": 496,
+    "count": 104,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "활  ·  근접 후퇴",
+      "note": "뒤로 물러나며 한 바퀴 구르고 바로 일어납니다. 이동 거리가 7.72m에서 2.61m로 줄었습니다.",
+      "seconds": 1.7333333333333334,
+      "panels": [
+        {
+          "play": 76,
+          "label": "수정 전  ·  전방 회피와 점프",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 140,
+          "label": "수정 후  ·  후방 회피",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 5,
+    "start": 600,
+    "count": 52,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "활  ·  공격을 피할 때",
+      "note": "후방 회피의 끝에서 발이 밀리던 구간을 줄였습니다. 공격을 피할 수 있는 시간은 그대로입니다.",
+      "seconds": 1.7333333333333334,
+      "panels": [
+        {
+          "play": 77,
+          "label": "수정 전  ·  초반에 이동 종료",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        },
+        {
+          "play": 141,
+          "label": "수정 후  ·  구르는 동안 이동",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 5,
+    "start": 652,
+    "count": 104,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "활  ·  공격을 피할 때",
+      "note": "후방 회피의 끝에서 발이 밀리던 구간을 줄였습니다. 공격을 피할 수 있는 시간은 그대로입니다.",
+      "seconds": 1.7333333333333334,
+      "panels": [
+        {
+          "play": 77,
+          "label": "수정 전  ·  초반에 이동 종료",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        },
+        {
+          "play": 141,
+          "label": "수정 후  ·  구르는 동안 이동",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 6,
+    "start": 756,
+    "count": 53,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "활  ·  오른쪽 회피",
+      "note": "몸을 던진 방향과 실제 이동 방향의 차이가 29.9°에서 2.6°로 줄었습니다.",
+      "seconds": 1.7666666666666666,
+      "panels": [
+        {
+          "play": 79,
+          "label": "수정 전  ·  오른쪽으로 비껴 감",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 143,
+          "label": "수정 후  ·  회전과 이동 일치",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 6,
+    "start": 809,
+    "count": 106,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "활  ·  오른쪽 회피",
+      "note": "몸을 던진 방향과 실제 이동 방향의 차이가 29.9°에서 2.6°로 줄었습니다.",
+      "seconds": 1.7666666666666666,
+      "panels": [
+        {
+          "play": 79,
+          "label": "수정 전  ·  오른쪽으로 비껴 감",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 143,
+          "label": "수정 후  ·  회전과 이동 일치",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 7,
+    "start": 915,
+    "count": 48,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "검과 방패  ·  공격을 피할 때",
+      "note": "뒤로 눕는 순간과 일어나는 순간을 비교하세요. 같은 거리 제한 안에서 이동 속도가 달라집니다.",
+      "seconds": 1.6,
+      "panels": [
+        {
+          "play": 73,
+          "label": "수정 전  ·  시간에 따른 감속",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        },
+        {
+          "play": 91,
+          "label": "수정 후  ·  동작에 맞춘 이동",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 7,
+    "start": 963,
+    "count": 96,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "검과 방패  ·  공격을 피할 때",
+      "note": "뒤로 눕는 순간과 일어나는 순간을 비교하세요. 같은 거리 제한 안에서 이동 속도가 달라집니다.",
+      "seconds": 1.6,
+      "panels": [
+        {
+          "play": 73,
+          "label": "수정 전  ·  시간에 따른 감속",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        },
+        {
+          "play": 91,
+          "label": "수정 후  ·  동작에 맞춘 이동",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 8,
+    "start": 1059,
+    "count": 49,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "카타나  ·  근접 후퇴",
+      "note": "뒤로 회피할 때 전방 회피의 추진력이 더해지지 않습니다.",
+      "seconds": 1.62,
+      "panels": [
+        {
+          "play": 80,
+          "label": "수정 전  ·  앞구르기와 점프",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 97,
+          "label": "수정 후  ·  지상 뒤구르기",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 8,
+    "start": 1108,
+    "count": 97,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "카타나  ·  근접 후퇴",
+      "note": "뒤로 회피할 때 전방 회피의 추진력이 더해지지 않습니다.",
+      "seconds": 1.62,
+      "panels": [
+        {
+          "play": 80,
+          "label": "수정 전  ·  앞구르기와 점프",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 97,
+          "label": "수정 후  ·  지상 뒤구르기",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 9,
+    "start": 1205,
+    "count": 48,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "카타나  ·  전방 회피",
+      "note": "추진력을 두 번 더하던 문제를 고쳤습니다. 피격 순간 함께 멈췄다가 구르기를 마칩니다.",
+      "seconds": 1.6,
+      "panels": [
+        {
+          "play": 81,
+          "label": "수정 전  ·  두 번 가속",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        },
+        {
+          "play": 148,
+          "label": "수정 후  ·  한 번 가속",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 9,
+    "start": 1253,
+    "count": 96,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "카타나  ·  전방 회피",
+      "note": "추진력을 두 번 더하던 문제를 고쳤습니다. 피격 순간 함께 멈췄다가 구르기를 마칩니다.",
+      "seconds": 1.6,
+      "panels": [
+        {
+          "play": 81,
+          "label": "수정 전  ·  두 번 가속",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        },
+        {
+          "play": 148,
+          "label": "수정 후  ·  한 번 가속",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        }
+      ]
+    }
+  }
+]

@@ -12,6 +12,71 @@ namespace UPlayGround.Ability.Tests
 {
     public sealed class PartyGroundMotionTests
     {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 급반전은_속도가_상쇄돼도_발을_떼고_정면_감속과_무입력은_보존한다(int fps)
+        {
+            var method = typeof(PlayerGroundMoveState).GetMethod("TurnSpeed", BindingFlags.Static | BindingFlags.NonPublic);
+            float Choose(float speed, float requested, Vector3 forward, Vector3 look) =>
+                (float)method.Invoke(null, new object[] { speed, requested, forward, look });
+
+            Vector3 body = Vector3.forward;
+            Assert.AreEqual(6.5f, Choose(.15f, 6.5f, body, Vector3.back));
+            Assert.AreEqual(.75f, Choose(.15f, .75f, body, Vector3.left));
+            Assert.AreEqual(.15f, Choose(.15f, 6.5f, body, body));
+            Assert.AreEqual(.15f, Choose(.15f, 0f, body, Vector3.back));
+            Assert.AreEqual(.15f, Choose(.15f, 6.5f, body, Vector3.zero));
+            float prior = 6.5f;
+            for (int i = 1; i <= fps; ++i)
+            {
+                body = Quaternion.AngleAxis(180f * i / fps, Vector3.up) * Vector3.forward;
+                float speed = Choose(.15f, 6.5f, body, Vector3.back);
+                Assert.That(speed, Is.InRange(.15f, prior));
+                prior = speed;
+            }
+            Assert.AreEqual(.15f, prior);
+        }
+
+        [TestCase(-.03f, .13f, 1f)]
+        [TestCase(.03f, .12f, .75f)]
+        [TestCase(.13f, .12f, 0f)]
+        [TestCase(-.13f, 0f, 0f)]
+        public void 계단에_닿는_발끝만_발목과_별도로_편다(float clearance, float drop, float expected)
+        {
+            var method = typeof(FootIKController).GetMethod("ToeWeight", BindingFlags.Static | BindingFlags.NonPublic);
+            float actual = (float)method.Invoke(null, new object[] { clearance, drop });
+            Assert.That(actual, Is.EqualTo(expected).Within(.0001f));
+        }
+
+        [TestCase(0f, 0f, 0f)]
+        [TestCase(.18f, 0f, .18f)]
+        [TestCase(-.18f, 0f, 0f)]
+        [TestCase(.41f, 0f, 0f)]
+        [TestCase(.04f, .04f, 0f)]
+        [TestCase(.22f, .04f, .18f)]
+        public void 발끝_단차에서_경사분과_넘을_수_없는_높이를_제외한다(float toe, float rise, float expected)
+        {
+            var method = typeof(FootIKController).GetMethod("SupportHeight", BindingFlags.Static | BindingFlags.NonPublic);
+            var offset = Vector3.forward * .16f;
+            var normal = new Vector3(0f, offset.z, -rise).normalized;
+            var result = method.Invoke(null, new object[] { 2f, 2f + toe, offset, normal, .4f });
+            Assert.That((float)result, Is.EqualTo(2f + expected).Within(.0001f));
+        }
+
+        [TestCase(.04f, .26f, .08f, .26f, 1f)]
+        [TestCase(.34f, .26f, .08f, .26f, .3f)]
+        [TestCase(.34f, .08f, .26f, .26f, .3f)]
+        public void 상승_디딤면에_발이_묻힐_때만_무게를_즉시_적용한다(
+            float ankle, float target, float filtered, float height, float weight)
+        {
+            var method = typeof(FootIKController).GetMethod("ClearFloor", BindingFlags.Static | BindingFlags.NonPublic);
+            var args = new object[] { ankle, target, filtered, .3f };
+            method.Invoke(null, args);
+            Assert.AreEqual(height, (float)args[2], .0001f);
+            Assert.AreEqual(weight, (float)args[3], .0001f);
+        }
+
         [TestCase(true, .113f)]
         [TestCase(false, .722f)]
         public void 벽에_닿을_때_두_걸음_클립의_실측_착지보다_한_전환_앞서_시작한다(bool left, float expected)
@@ -45,6 +110,40 @@ namespace UPlayGround.Ability.Tests
             Assert.IsFalse(Step(2.51f, 2.5f));
             Assert.IsFalse(Step(1f, 1f, BaseMoveAnimType.Sprint));
             Assert.IsTrue(Step(5f, 5f, BaseMoveAnimType.Walk));
+        }
+
+        [TestCase(6.5f, 10f, .02f)]
+        [TestCase(1.5f, 10f, .02f)]
+        [TestCase(6.5f, 15f, .01f)]
+        [TestCase(6.5f, 0f, .02f)]
+        public void 벽_앞_첫_입력은_첫_물리_스텝_이동만큼만_멀리_검사한다(float speed, float sharpness, float dt)
+        {
+            var method = typeof(global::UPlayGround.MovementController.PlayerMovementController)
+                .GetMethod("StartProbeDistance", BindingFlags.Static | BindingFlags.NonPublic);
+            float Distance(float v) => (float)method.Invoke(null, new object[] { v, sharpness, dt });
+            float start = Distance(0f);
+            float first = Mathf.Lerp(0f, speed, 1f - Mathf.Exp(-sharpness * dt)) * dt;
+            Assert.That(Distance(speed), Is.EqualTo(start + first).Within(.000001f));
+            if (sharpness == 10f && speed > 6f)
+                Assert.That(Distance(speed), Is.InRange(.04f, .06f));
+        }
+
+        [Test]
+        public void 벽_앞_재출발은_접선_입력만_남기고_경사와_이탈은_보존한다()
+        {
+            var method = typeof(global::UPlayGround.MovementController.PlayerMovementController)
+                .GetMethod("ProjectStartOnWall", BindingFlags.Static | BindingFlags.NonPublic);
+            void Check(Vector3 input, Vector3 normal, bool blocked, Vector3 expected)
+            {
+                var args = new object[] { input, normal.normalized, Vector3.up, 50f };
+                Assert.AreEqual(blocked, method.Invoke(null, args));
+                Assert.Less(Vector3.Distance(expected, (Vector3)args[0]), .0001f);
+            }
+            var diagonal = new Vector3(.26f, 0f, .966f);
+            Check(Vector3.forward, Vector3.back, true, Vector3.zero);
+            Check(diagonal, Vector3.back, true, Vector3.right * .26f);
+            Check(diagonal, Vector3.up + Vector3.back, false, diagonal);
+            Check(-diagonal, Vector3.back, false, -diagonal);
         }
 
         [Test]

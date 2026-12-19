@@ -8,6 +8,8 @@ namespace UPlayGround.MovementController
 {
     public partial class EnemyMovementController
     {
+        // 전투 범위 설정이 없는 연출용 생성체도 벽과 낭떠러지는 검사한다.
+        private static readonly EnemyCombatMovementSettings GeometryOnly = new() { territoryRadius = 0f };
         private EnemyAIContext _combatAI;
         private EnemyFlyingAIContext _flyingAI;
         private EnemyDetection _combatDetection;
@@ -62,9 +64,11 @@ namespace UPlayGround.MovementController
             if (!base.CanEnterState(next, evaluateTransitionGuard)) return false;
             if (IsStationary && RequiresTravel(next.StateId)) return false;
             var settings = CombatMovementSettings;
-            if (settings == null) return true;
             if (next is EnemyDodgeState dodge)
-                return CanStartCombatDodge() && dodge.TryPrepareExecution();
+                return (settings == null || CanStartCombatDodge()) && dodge.TryPrepareExecution();
+            if (next is EnemyStepState step)
+                return (settings == null || !(_returningHome || IsDodgeRecovering)) && step.TryPrepareExecution();
+            if (settings == null) return true;
             // 회피·반격 모션의 정상 종료 전환까지 거절하면 보호 상태에 갇힌다.
             // 보행 상태로의 인계는 허용하고 다음 모터 틱에서 귀환이 우선한다.
             if (_returningHome && IsLocomotionState(next.StateId)
@@ -83,7 +87,7 @@ namespace UPlayGround.MovementController
                 or ActorStateId.Flying_Patrol or ActorStateId.Flying_TakeOff;
 
         private static bool RequiresTravel(ActorStateId id) =>
-            IsLocomotionState(id) || id is ActorStateId.ReturnHome or ActorStateId.JumpBack or ActorStateId.Dodge;
+            IsLocomotionState(id) || id is ActorStateId.ReturnHome or ActorStateId.JumpBack or ActorStateId.Dodge or ActorStateId.Dash;
 
         private static bool IsLocomotionState(ActorStateId id)
             => id is ActorStateId.Chase or ActorStateId.Circle or ActorStateId.Retreat or ActorStateId.Flank or ActorStateId.Patrol
@@ -161,53 +165,70 @@ namespace UPlayGround.MovementController
         public bool TryChooseCombatDodgeDirection(Vector3 proposed, out Vector3 direction)
         {
             direction = default;
-            var settings = CombatMovementSettings;
-            if (settings == null || Motor == null) return false;
+            var settings = CombatMovementSettings ?? GeometryOnly;
+            if (!Motor || !Motor.GroundingStatus.IsStableOnGround) return false;
             Vector3 inward = CombatHome - Motor.TransientPosition;
             inward.y = 0f;
             if (inward.sqrMagnitude <= Mathf.Epsilon) inward = -transform.forward;
             inward.Normalize();
             Vector3 tangent = Vector3.Cross(Vector3.up, inward);
-            float travel = MaxRunMoveSpeed * settings.dodgeSpeedRatio * settings.dodgeMovementDuration * (2f / 3f);
+            float travel = EnemyCombatMovementPolicy.DodgeDistance(MaxRunMoveSpeed, settings.dodgeSpeedRatio, settings.dodgeMovementDuration);
             for (int i = 0; i < 4; i++)
             {
                 Vector3 candidate = i switch { 0 => proposed, 1 => tangent, 2 => -tangent, _ => inward };
                 candidate.y = 0f;
                 if (candidate.sqrMagnitude <= Mathf.Epsilon) continue;
                 candidate.Normalize();
-                Vector3 end = Motor.TransientPosition + candidate * travel;
-                float limit = Mathf.Max(0f, settings.territoryRadius - settings.boundaryMargin);
-                if (settings.territoryRadius > 0f && EnemyCombatMovementPolicy.PlanarDistance(end, CombatHome) > limit) continue;
-                if (!HasClearCombatPath(candidate, travel + settings.collisionClearance, settings)) continue;
-                if (!HasCombatGroundSupport(candidate, travel, settings)) continue;
+                if (!CanTravelOnGround(candidate, travel) || !EnemyEvadeMotion.TryChoose(Actor, candidate, out _)) continue;
                 direction = candidate;
                 return true;
             }
             return false;
         }
 
-        private bool HasCombatGroundSupport(Vector3 direction, float distance, EnemyCombatMovementSettings settings)
+        internal bool CanTravelOnGround(Vector3 direction, float travel)
+        {
+            if (!Motor || travel <= 0f || !Motor.GroundingStatus.IsStableOnGround) return false;
+            var settings = CombatMovementSettings ?? GeometryOnly;
+            Vector3 end = Motor.TransientPosition + direction * travel;
+            float limit = Mathf.Max(0f, settings.territoryRadius - settings.boundaryMargin);
+            if (settings.territoryRadius > 0f && EnemyCombatMovementPolicy.PlanarDistance(end, CombatHome) > limit) return false;
+            return HasClearCombatPath(direction, travel + settings.collisionClearance, settings)
+                && HasCombatGroundSupport(direction, travel, settings, true);
+        }
+
+        private bool HasCombatGroundSupport(Vector3 direction, float distance, EnemyCombatMovementSettings settings, bool rolling = false)
         {
             float radius = Motor.Capsule.radius;
             int steps = Mathf.CeilToInt(distance / Mathf.Max(radius, settings.collisionClearance));
             if (steps > _returnCorners.Length) return false;
+            if (steps == 0) return true;
+            float lastHeight = Motor.TransientPosition.y;
+            float maxRise = rolling ? Mathf.Max(Motor.MaxStepHeight, distance / steps *
+                Mathf.Tan(Mathf.Min(Motor.MaxStableSlopeAngle, 89f) * Mathf.Deg2Rad)) : 0f;
+            float castHeight = Mathf.Max(radius, maxRise + settings.collisionClearance);
+            float stable = Mathf.Cos(Motor.MaxStableSlopeAngle * Mathf.Deg2Rad);
             for (int step = 1; step <= steps; step++)
             {
-                Vector3 origin = Motor.TransientPosition + direction * (distance * step / steps) + Vector3.up * radius;
+                Vector3 origin = Motor.TransientPosition + direction * (distance * step / steps);
+                origin.y = lastHeight + castHeight;
                 int count = Physics.RaycastNonAlloc(origin, Vector3.down, _combatCastHits,
-                    settings.dodgeGroundProbeDepth + radius, settings.movementObstacleMask & Motor.CollidableLayers, QueryTriggerInteraction.Ignore);
+                    settings.dodgeGroundProbeDepth + castHeight, settings.movementObstacleMask & Motor.CollidableLayers, QueryTriggerInteraction.Ignore);
                 if (count == _combatCastHits.Length) return false;
-                bool supported = false;
+                float ground = float.NegativeInfinity;
                 for (int i = 0; i < count; i++)
                 {
                     var hit = _combatCastHits[i];
                     if (hit.collider == null || hit.collider.transform.IsChildOf(transform)) continue;
                     if (!IsColliderValidForCollisions(hit.collider) || Physics.GetIgnoreCollision(Motor.Capsule, hit.collider)) continue;
-                    if (_combatDetection.HasTarget && hit.collider.transform.IsChildOf(_combatDetection.CurrentTarget)) continue;
-                    if (Vector3.Dot(hit.normal, Vector3.up) >= Mathf.Cos(Motor.MaxStableSlopeAngle * Mathf.Deg2Rad))
-                    { supported = true; break; }
+                    if (_combatDetection != null && _combatDetection.HasTarget && hit.collider.transform.IsChildOf(_combatDetection.CurrentTarget)) continue;
+                    if (Vector3.Dot(hit.normal, Vector3.up) >= stable) ground = Mathf.Max(ground, hit.point.y);
                 }
-                if (!supported) return false;
+                if (float.IsNegativeInfinity(ground)) return false;
+                if (!rolling) continue;
+                // 1회 하강 허용치를 매 측정점에서 확인한다. 완만한 오르막은 이전 지면부터 잰다.
+                if (Mathf.Abs(ground - lastHeight) > maxRise + settings.collisionClearance) return false;
+                lastHeight = ground;
             }
             return true;
         }

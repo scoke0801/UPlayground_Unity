@@ -1,0 +1,13 @@
+﻿clip,leg,vertex,contactYmm,planned,prior_found,prior_peak_mm,prior_peak_speed,prior_stance,saved_found,saved_peak_mm,saved_peak_speed,saved_stance
+Griffin_Stride_Walk,hand_l,26196,3.9977,1,0,,,,1,2.421,1.515,2+41
+Griffin_Stride_Walk,foot_l,8109,4.0659,1,0,,,,1,2.619,1.515,87+42
+Griffin_Stride_Walk,hand_r,368,3.9889,1,0,,,,1,2.37,1.515,50+41
+Griffin_Stride_Walk,foot_r,2828,4.1608,1,0,,,,1,2.004,1.52,39+41
+Griffin_Stride_Run,hand_l,3081,4.0018,1,0,,,,1,4.744,3.18,14+33
+Griffin_Stride_Run,foot_l,5011,4.0025,1,0,,,,1,2.782,3.188,73+32
+Griffin_Stride_Run,hand_r,7458,3.9825,1,0,,,,1,4.781,3.18,35+33
+Griffin_Stride_Run,foot_r,2181,2.9727,1,0,,,,1,8.642,3.192,57+33
+Griffin_Stride_Sprint,hand_l,3081,4.0029,1,0,,,,1,8.933,5.423,18+25
+Griffin_Stride_Sprint,foot_l,5011,4.0015,1,0,,,,1,5.3,5.445,77+24
+Griffin_Stride_Sprint,hand_r,7458,3.9897,1,0,,,,1,8.792,5.424,39+25
+Griffin_Stride_Sprint,foot_r,2181,3.0208,1,0,,,,1,9.725,5.465,61+25

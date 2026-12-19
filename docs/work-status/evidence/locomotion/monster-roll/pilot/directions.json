@@ -1,0 +1,170 @@
+[
+  {
+    "chapter": 1,
+    "start": 0,
+    "count": 48,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "검과 방패  ·  근접 후퇴",
+      "note": "앞으로 몸을 던지면서 뒤로 뜨던 동작을 뒤구르기로 바꿨습니다.",
+      "seconds": 1.59,
+      "panels": [
+        {
+          "play": 72,
+          "label": "수정 전  ·  앞구르기와 점프",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        },
+        {
+          "play": 82,
+          "label": "수정 후  ·  지상 뒤구르기",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 1,
+    "start": 48,
+    "count": 95,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "검과 방패  ·  근접 후퇴",
+      "note": "앞으로 몸을 던지면서 뒤로 뜨던 동작을 뒤구르기로 바꿨습니다.",
+      "seconds": 1.59,
+      "panels": [
+        {
+          "play": 72,
+          "label": "수정 전  ·  앞구르기와 점프",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        },
+        {
+          "play": 82,
+          "label": "수정 후  ·  지상 뒤구르기",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 2,
+    "start": 143,
+    "count": 52,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "지팡이  ·  근접 후퇴",
+      "note": "지팡이를 든 채 뒤로 구릅니다. 바닥 아래로 꺼지던 골반과 일어설 때 발의 위치를 비교하세요.",
+      "seconds": 1.75,
+      "panels": [
+        {
+          "play": 74,
+          "label": "수정 전  ·  기본 앞구르기",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 84,
+          "label": "수정 후  ·  후방 전용 동작",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 2,
+    "start": 195,
+    "count": 105,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "지팡이  ·  근접 후퇴",
+      "note": "지팡이를 든 채 뒤로 구릅니다. 바닥 아래로 꺼지던 골반과 일어설 때 발의 위치를 비교하세요.",
+      "seconds": 1.75,
+      "panels": [
+        {
+          "play": 74,
+          "label": "수정 전  ·  기본 앞구르기",
+          "start": 1,
+          "metrics": "evade",
+          "origin": 6
+        },
+        {
+          "play": 84,
+          "label": "수정 후  ·  후방 전용 동작",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 3,
+    "start": 300,
+    "count": 48,
+    "fps": 30,
+    "playback": 1,
+    "source": {
+      "title": "지팡이  ·  공격을 피할 때",
+      "note": "같은 후방 회피 요청입니다. 굴러가는 방향과 실제 이동이 맞는지 확인하세요.",
+      "seconds": 1.6,
+      "panels": [
+        {
+          "play": 75,
+          "label": "수정 전  ·  전방 클립",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        },
+        {
+          "play": 85,
+          "label": "수정 후  ·  후방 클립",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  },
+  {
+    "chapter": 3,
+    "start": 348,
+    "count": 96,
+    "fps": 30,
+    "playback": 0.5,
+    "source": {
+      "title": "지팡이  ·  공격을 피할 때",
+      "note": "같은 후방 회피 요청입니다. 굴러가는 방향과 실제 이동이 맞는지 확인하세요.",
+      "seconds": 1.6,
+      "panels": [
+        {
+          "play": 75,
+          "label": "수정 전  ·  전방 클립",
+          "start": 0,
+          "metrics": "evade",
+          "origin": 5
+        },
+        {
+          "play": 85,
+          "label": "수정 후  ·  후방 클립",
+          "start": 2,
+          "metrics": "evade",
+          "origin": 7
+        }
+      ]
+    }
+  }
+]

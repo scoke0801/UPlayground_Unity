@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: BossUsurper_MotionSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 1.94
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 4.62
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 0d4cdd799b1f5258bc5689116664cabc, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: aaa8d994f4fc5e4fbf733302b8d3b965, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 927e967ed05c5703a53c581efb4ab3d7, type: 2}
+    stride:
+      speed: 5.28
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.28
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.52
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -43,13 +79,13 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 307b7802e52b59fcbdd82e118cd21a3d, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: b16b7926c4e65e0f84da35d1878822da, type: 2}
+      Value: {fileID: 11400000, guid: 666ee42d1a935681a0eaec4e7685f873, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: 5dd38e89bd245731bf971877998e3c41, type: 2}
+      Value: {fileID: 11400000, guid: 123de7ff09a959c2939cdf91a7f9b365, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Sprint
-      Value: {fileID: 11400000, guid: 5dd38e89bd245731bf971877998e3c41, type: 2}
+      Value: {fileID: 11400000, guid: 90e57266ca805873b0411d5da5c36b3d, type: 2}
     - Key:
         _tagName: Motion.Reaction.Hit.F
       Value: {fileID: 11400000, guid: f64bfef0b97953c4b4ab7ed8ab4e2c70, type: 2}
@@ -58,4 +94,4 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 6217747d43035beeb46530e940068b49, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk.B
-      Value: {fileID: 11400000, guid: b16b7926c4e65e0f84da35d1878822da, type: 2}
+      Value: {fileID: 11400000, guid: 666ee42d1a935681a0eaec4e7685f873, type: 2}

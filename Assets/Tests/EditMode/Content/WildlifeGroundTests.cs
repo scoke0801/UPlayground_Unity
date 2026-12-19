@@ -10,6 +10,87 @@ namespace UPlayGround.Content.Tests
     /// <summary>단순화된 NavMesh 높이와 실제 지면 높이를 분리하는 접지 계약을 검사한다.</summary>
     public sealed class WildlifeGroundTests
     {
+        [Test]
+        public void 짧은_도약과_긴_도약을_구분하고_원본_교체에는_보정을_해제한다()
+        {
+            var profile = ScriptableObject.CreateInstance<WildlifeProfileSO>();
+            var walk = new AnimationClip();
+            var run = new AnimationClip();
+            var hop = new AnimationClip();
+            try
+            {
+                profile.Move = profile.StrideMoveClip = walk;
+                profile.Flee = profile.StrideFleeClip = run;
+                profile.UseStagedResponse = profile.RunWhenAvoiding = true;
+                profile.StrideAvoidClip = hop;
+                profile.StrideAvoidSpeed = .36f;
+                profile.WalkCycleSpeed = .18f;
+                profile.StrideFleeSpeed = 1.0875f;
+                Assert.IsTrue(profile.SelectGroundRun(.4f, false, true, false, out var cycle));
+                Assert.AreEqual(.36f, cycle);
+                Assert.AreSame(hop, profile.SelectGroundClip(.4f, false, true, walk, out _));
+                Assert.IsTrue(profile.SelectGroundRun(1f, true, false, false, out cycle));
+                Assert.AreEqual(1.0875f, cycle);
+                Assert.AreSame(run, profile.SelectGroundClip(1f, true, true, hop, out _));
+                profile.Move = run;
+                Assert.IsFalse(profile.SelectGroundRun(.4f, false, true, true, out cycle));
+                Assert.AreEqual(.18f, cycle);
+                Assert.AreSame(run, profile.SelectGroundClip(.4f, false, true, hop, out _));
+            }
+            finally
+            {
+                Object.DestroyImmediate(hop);
+                Object.DestroyImmediate(run);
+                Object.DestroyImmediate(walk);
+                Object.DestroyImmediate(profile);
+            }
+        }
+
+        [TestCase(.26f, .52f, 1.45f, .9f, 2.6f)]
+        [TestCase(.57f, 1.8f, 2.7f, 1.4f, 4.8f)]
+        [TestCase(.18f, .36f, 1.0875f, .4f, 1f)]
+        public void 도주_가속과_감속_중_짧은_걸음을_거쳐_한_번씩만_전환한다(
+            float walkSpeed, float avoidCycle, float runSpeed, float avoidSpeed, float fleeSpeed)
+        {
+            var profile = ScriptableObject.CreateInstance<WildlifeProfileSO>();
+            var walk = new AnimationClip();
+            var small = new AnimationClip();
+            var run = new AnimationClip();
+            try
+            {
+                profile.Move = profile.StrideMoveClip = walk;
+                profile.Flee = profile.StrideFleeClip = run;
+                profile.StrideAvoidClip = small;
+                profile.UseStagedResponse = profile.RunWhenAvoiding = true;
+                profile.StrideMoveSpeed = walkSpeed;
+                profile.StrideAvoidSpeed = avoidCycle;
+                profile.StrideFleeSpeed = runSpeed;
+                Assert.AreSame(small, profile.SelectGroundClip(avoidSpeed, false, true, walk, out float cycle));
+                Assert.AreEqual(avoidCycle, cycle);
+                var previous = walk;
+                int changes = 0;
+                for (int i = 0; i <= 240; i++)
+                {
+                    float speed = (120 - Mathf.Abs(120 - i)) * fleeSpeed / 120f;
+                    var clip = profile.SelectGroundClip(speed, true, false, previous, out cycle);
+                    if (i == 120) Assert.AreSame(run, clip);
+                    if (clip != previous) changes++;
+                    if (clip == run) Assert.AreEqual(runSpeed, cycle);
+                    else Assert.AreEqual(clip == small ? avoidCycle : walkSpeed, cycle);
+                    previous = clip;
+                }
+                Assert.AreEqual(4, changes);
+                Assert.AreSame(walk, previous);
+            }
+            finally
+            {
+                Object.DestroyImmediate(run);
+                Object.DestroyImmediate(small);
+                Object.DestroyImmediate(walk);
+                Object.DestroyImmediate(profile);
+            }
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(120)]

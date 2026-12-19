@@ -6,6 +6,10 @@ namespace UPlayGround.MovementController
     /// <summary>수평 전투 구역과 회피 실행 예산을 실제 이동 경로와 같은 식으로 판정한다.</summary>
     public static class EnemyCombatMovementPolicy
     {
+        // 기존 회피의 감속 곡선 1 - t²의 면적을 경로 검사와 실제 이동이 공유한다.
+        public static float DodgeDistance(float runSpeed, float speedRatio, float duration)
+            => Mathf.Max(0f, runSpeed * speedRatio * duration * (2f / 3f));
+
         public static float PlanarDistance(Vector3 a, Vector3 b)
         {
             var delta = a - b;

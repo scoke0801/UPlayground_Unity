@@ -25,7 +25,7 @@ namespace UPlayGround.Animation.Editor
             @"^(ball_[lr]|Toes?_[lr]|Toes?_(Left|Right)|LeftToeBase|RightToeBase|toes?_01\.[lr]|toe\.[lr]|" +
             @"DEF-(front_)?toe\.[LR]|FrontLeg3(1)?_[LR]|MiddleLeg3_[LR]|BackLeg[37]_[LR]|" +
             @"(Front|Back|Right)Leg4_[LRM]|MiddleToe0?3_[LR]|Toe2_L( 1)?|Fingers?1_[LR]|fingers_[LR]|" +
-            @"hand(_dupli_00[12])?\.[LR]|finger01\.[LR]|Foot_[LR]|ForeFoot|HindFoot|" +
+            @"hand(_dupli_00[12])?\.[LR]|finger01\.[LR]|Foot_[LR]|ForeFoot|HindFoot|(Front|Hind)\.[LR]_Foot|" +
             @"Be_[01]|Feet_L 1|Finger1_L 1)$",
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
@@ -92,7 +92,7 @@ namespace UPlayGround.Animation.Editor
             using var output = File.CreateText(Path.Combine(folder, "tracks.tsv"));
             output.WriteLine("prefab\tspecies\tslot\tclip\tduration\tframes\tindex\tpath\tframe\tx\ty\tz");
             var scene = EditorSceneManager.NewPreviewScene();
-            int ground = 0, flying = 0;
+            int ground = 0, flying = 0, extra = 0;
             try
             {
                 var paths = Prefabs(typeof(WildlifeCreature));
@@ -117,6 +117,11 @@ namespace UPlayGround.Animation.Editor
                                 AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(profile)) + "\t";
                             SampleAnimal(output, animal.transform, rig, prefix + "Move", profile.Move);
                             SampleAnimal(output, animal.transform, rig, prefix + "Flee", profile.Flee);
+                            if (profile.HasAvoidStride)
+                            {
+                                SampleAnimal(output, animal.transform, rig, prefix + "StrideAvoidClip", profile.StrideAvoidClip);
+                                extra++;
+                            }
                             ground++;
                         }
                     }
@@ -130,7 +135,7 @@ namespace UPlayGround.Animation.Editor
                 EditorUtility.ClearProgressBar();
             }
             output.Flush();
-            string result = $"OK 지상 {ground}개체 {ground * 2}슬롯, 비행 제외 {flying}개체";
+            string result = $"OK 지상 {ground}개체 {ground * 2 + extra}슬롯, 비행 제외 {flying}개체";
             File.WriteAllText(status, result);
             return result;
         }

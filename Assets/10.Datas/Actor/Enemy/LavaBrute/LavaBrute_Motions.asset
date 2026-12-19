@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: LavaBrute_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 1.51
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 2.49
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: dd925ff6b201524991ca29b291226ed9, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 68de14c473df5de4948b3b7b54215794, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 68de14c473df5de4948b3b7b54215794, type: 2}
+    stride:
+      speed: 2.49
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 2.49
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.32
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: 072f11963f9cfab4ab2300c497881c3e, type: 2}
   abilityMotions:
@@ -31,13 +67,13 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 1b171c54cf96841448a02218c0ba3c9c, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: 408ba79a3d59c7642a05671a0b7a397a, type: 2}
+      Value: {fileID: 11400000, guid: 1b6e514bbe0f5ae1856c898b8af26697, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: 408ba79a3d59c7642a05671a0b7a397a, type: 2}
+      Value: {fileID: 11400000, guid: aa3e3bb203a15f4f9de53bcbc4225261, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Sprint
-      Value: {fileID: 11400000, guid: 408ba79a3d59c7642a05671a0b7a397a, type: 2}
+      Value: {fileID: 11400000, guid: aa3e3bb203a15f4f9de53bcbc4225261, type: 2}
     - Key:
         _tagName: Motion.Reaction.Death
       Value: {fileID: 11400000, guid: 55fe7ac15af8a23428c203f67bc9c8cd, type: 2}

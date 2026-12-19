@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: Griffin_MotionAsset
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 1.52
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 3.2
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 5143f9c34e7858fa8c5dd3f65eb16fac, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 887912cc8fa4562c94fb7e977598823f, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: ac0c2e0925275a44a7daf46f17dc0a6b, type: 2}
+    stride:
+      speed: 5.48
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.48
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.44
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -42,13 +78,13 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: b2e462b6f67349744a3936b8b3e12bcb, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: 08034e0538c84c4439ca82f90457d750, type: 2}
+      Value: {fileID: 11400000, guid: 4e009e5661d359f297f5f05d0fe374e2, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: e77eef10346ce4a4183e064a628bfb97, type: 2}
+      Value: {fileID: 11400000, guid: e6c11aff74bd5f87830087a43f0bf047, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Sprint
-      Value: {fileID: 11400000, guid: e77eef10346ce4a4183e064a628bfb97, type: 2}
+      Value: {fileID: 11400000, guid: 17ed5bfd82685b53927c62b360543c8b, type: 2}
     - Key:
         _tagName: Motion.Air.Jump
       Value: {fileID: 11400000, guid: c29339d2f7019954992a9fa3ea71417c, type: 2}

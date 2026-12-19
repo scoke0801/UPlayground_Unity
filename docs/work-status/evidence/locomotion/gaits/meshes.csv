@@ -1,0 +1,12 @@
+﻿clip,triangles,vertexCount,supportPlanned,supportMeasured,priorCount,priorAtSameSpeedMm,savedAtSameSpeedMm,floorLowMm,floorHighMm,jointRoundtripMm,maxLoopSeamMm
+SpiderMinion_Stride_Walk,20499,10471,16,16,16,27.509,4.357,0.162,0.436,0.0167,0.0
+SpiderMinion_Stride_Run,20499,10471,16,16,16,287.252,7.482,0.195,15.722,0.0146,0.0
+SpiderMinion_Stride_Sprint,20499,10471,16,16,16,818.502,17.458,0.209,33.231,0.0153,0.0
+SpiderQueen_Stride_Walk,94619,48398,8,8,8,237.668,2.779,0.048,0.868,0.0761,0.0
+SpiderQueen_Stride_Run,94619,48398,8,8,8,853.387,7.564,0.013,4.472,0.0798,0.0
+SpiderQueen_Stride_Sprint,94619,48398,8,8,8,2121.942,13.756,0.008,17.789,0.0935,0.0
+ChildPlant_Stride_Walk,23908,13149,4,4,4,287.64,7.038,2.621,3.04,0.0261,0.0
+ChildPlant_Stride_Run,23908,13149,4,4,4,359.91,4.07,3.738,109.676,0.02,0.0
+ChildPlant_Stride_Sprint,23908,13149,4,4,4,1257.479,23.369,3.763,138.189,0.0186,0.0
+StumpTreant_Stride_Walk,19070,9661,2,2,2,173.456,3.043,1.689,2.282,0.0171,0.0
+StumpTreant_Stride_Run,19070,9661,2,2,2,575.956,11.474,1.688,16.491,0.017,0.0

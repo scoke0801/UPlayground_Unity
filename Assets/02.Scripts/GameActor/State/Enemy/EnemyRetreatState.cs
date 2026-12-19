@@ -125,7 +125,7 @@ namespace UPlayGround.State
             {
                 Vector3 dirToTarget = (_detection.CurrentTarget.position - motor.TransientPosition).normalized;
                 dirToTarget.y = 0;
-            dirToTarget = TravelFacing(dirToTarget);
+                dirToTarget = TravelFacing(dirToTarget);
 
                 if (dirToTarget.sqrMagnitude > 0.01f)
                 {

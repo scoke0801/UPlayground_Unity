@@ -25,8 +25,8 @@ PREFABS = Path("Assets/03.Prefabs")
 CREATURE = Path("Assets/02.Scripts/Gameplay/World/LivingWorld/WildlifeCreature.cs")
 PROFILE = Path("Assets/02.Scripts/Data/World/WildlifeProfileSO.cs")
 DOCUMENT = re.compile(r"^--- !u!(\d+) &(-?\d+)(?: stripped)?$", re.M)
-CLIP_KEYS = ("Idle", "Move", "Flee", "Hop", "Feed", "Observe", "Rest", "Threaten", "Death")
-TRAVEL = ("Move", "Flee", "Hop")
+CLIP_KEYS = ("Idle", "Move", "Flee", "StrideAvoidClip", "Hop", "Feed", "Observe", "Rest", "Threaten", "Death")
+TRAVEL = ("Move", "Flee", "StrideAvoidClip", "Hop")
 TASKS = ("평상", "회피", "도주")
 
 
@@ -111,7 +111,7 @@ def profile_clips(data, paths, cache):
         details, targets, issue = cache[key, local_id]
         if slot in TRAVEL and details:
             bindings[slot] = targets
-        if slot in ("Move", "Flee") and details and details["반복"] != "1":
+        if slot in ("Move", "Flee", "StrideAvoidClip") and details and details["반복"] != "1":
             issue = "이동 반복 설정 확인"
         rows[slot] = {"키": slot, "클립GUID": key, "클립fileID": local_id,
                       "클립경로": path.as_posix() if path else "", **details, "확인사항": issue}
@@ -143,28 +143,40 @@ def animator_paths(objects, animator):
 
 
 def selected_slots(profile, walk, run, running=False):
-    """WildlifeProfileSO.SelectGroundRun과 같은 전환을 계산한다. 기본은 정지에서 목표까지 가속한 경우다."""
+    """WildlifeProfileSO.SelectGroundClip의 정속 판정. 기본은 정지에서 목표까지 가속한 경우다."""
     if str(profile.get("지상배율적용", 1)) != "1":
         return {}
     shared = str(profile.get("보행공유적용", 0)) == "1"
     result = {"평상": "Move", "도주": "Move" if shared else "Flee"}
     active = str(profile.get("보폭활성", 1)) == "1" and not shared
-    low, high = run * float(profile["배율하한"]), walk * float(profile["배율상한"])
-    overlap = active and run > walk and low < high and not math.isclose(low, high, rel_tol=1e-7)
+    high = walk * float(profile["배율상한"])
     for label in ("회피", "도주"):
         if profile.get(label + "목표mps", "") == "":
             continue
         fleeing = label == "도주"
         target = float(profile[label + "목표mps"])
+        separate = active and str(profile.get("전용회피적용", 0)) == "1"
+        if fleeing and separate and run > float(profile["StrideAvoidSpeed"]):
+            short = float(profile["StrideAvoidSpeed"])
+            short_high = short * float(profile["배율상한"])
+            full_low = run * float(profile["배율하한"])
+            enter = max(full_low, min(math.sqrt(short * run), short_high))
+            leave = short_high if full_low >= short_high else max(full_low, (short + enter) * .5)
+            fleeing = (target >= enter or math.isclose(target, enter, rel_tol=1e-7) or
+                       (running and target > leave and not math.isclose(target, leave, rel_tol=1e-7)))
         if not fleeing:
             result[label] = "Move"
+        override = not fleeing and separate
+        basis = float(profile["StrideAvoidSpeed"]) if override else run
+        low = basis * float(profile["배율하한"])
+        overlap = active and basis > walk and low < high and not math.isclose(low, high, rel_tol=1e-7)
         if not overlap or (not fleeing and str(profile.get("회피달리기적용", 0)) != "1"):
             continue
-        enter = min(high, max(math.sqrt(walk * run), (low + high) * .5)) if fleeing else high
+        enter = min(high, max(math.sqrt(walk * basis), (low + high) * .5)) if fleeing else high
         leave = max(low, (walk + enter) * .5)
         starts = target >= enter or math.isclose(target, enter, rel_tol=1e-7)
         stays = running and target > leave and not math.isclose(target, leave, rel_tol=1e-7)
-        result[label] = "Flee" if starts or stays else "Move"
+        result[label] = ("StrideAvoidClip" if override else "Flee") if starts or stays else "Move"
     return result
 
 
@@ -197,6 +209,15 @@ def stride_settings(data, staged):
                 "미적용보폭검토": reason if configured and not active else "",
                 "보행공유적용": int(active and switches["SharedGroundGait"]),
                 "회피달리기적용": int(active and switches["RunWhenAvoiding"] and not switches["SharedGroundGait"])})
+    clip, local_id = ref(data, "StrideAvoidClip"), file_id(data, "StrideAvoidClip")
+    speed = float(field(data, "StrideAvoidSpeed") or 0)
+    if not math.isfinite(speed) or speed < 0:
+        raise ValueError("회피 전용 보폭 수치 오류")
+    linked = bool(clip and clip != "0" * 32 and local_id not in ("", "0"))
+    row.update(StrideAvoidSpeed=speed, StrideAvoidClipGUID=clip, StrideAvoidClipfileID=local_id,
+               전용회피적용=int(row["회피달리기적용"] and linked and speed > 0))
+    if linked != (speed > 0):
+        row["미적용보폭검토"] = "회피 전용 클립과 보폭을 함께 지정해야 합니다"
     for slot, name, manual in (("Move", "걷기", "WalkCycleSpeed"), ("Flee", "달리기", "RunCycleSpeed")):
         measured = "Stride" + slot + "Speed"
         value = float(row[measured] or 0)
@@ -255,6 +276,7 @@ def speeds(data):
     selected = selected_slots(row, walk, run)
     row["회피선택근거"] = (
         "회피 목표 없음" if not avoid else "공유 보행" if row["보행공유적용"] else
+        "회피 전용 보폭" if selected["회피"] == "StrideAvoidClip" else
         "회피 달리기 미사용" if not row["회피달리기적용"] else
         "전환 가능 구간 없음" if run <= walk or walk * high <= run * low else
         "걷기 상한 도달" if selected["회피"] == "Flee" else "전환 경계 미달")
@@ -263,7 +285,7 @@ def speeds(data):
         if not slot:
             continue
         speed = row[label + "목표mps"]
-        cycle = walk if slot == "Move" else run
+        cycle = row["StrideAvoidSpeed"] if slot == "StrideAvoidClip" else walk if slot == "Move" else run
         previous = number("RunCycleSpeed" if label == "도주" else "WalkCycleSpeed")
         row[label + "선택클립GUID"] = ref(data, slot)
         row[label + "선택클립fileID"] = file_id(data, slot)

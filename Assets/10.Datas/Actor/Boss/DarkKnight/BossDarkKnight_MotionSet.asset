@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: BossDarkKnight_MotionSet
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 0
+  walkStride:
+    speed: 1.94
+    stance: {x: 0.71875, y: 0.447916667}
+    leftStance: {x: 0.21875, y: 0.447916667}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 3.86
+    stance: {x: 0.8125, y: 0.3125}
+    leftStance: {x: 0.322916667, y: 0.302083333}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 6875dbcbd41d534db2f70766cdb412a7, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: c576de9386a550398caed3a6541369a1, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: d7af3deef7da5bf388d2ff7be7cbb857, type: 2}
+    stride:
+      speed: 5.72
+      stance: {x: 0.833333333, y: 0.270833333}
+      leftStance: {x: 0.333333333, y: 0.270833333}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.72
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.49
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -34,10 +70,10 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 4bc234cb4556452ab865609f277841e4, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: d125255fac994ddf9e697aa1b4ba73f0, type: 2}
+      Value: {fileID: 11400000, guid: 8868ac55ee6c58229a09329d04f0cb59, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: 06aca9f2f1a84e73a3bb75c33fa5d269, type: 2}
+      Value: {fileID: 11400000, guid: 47d985ae7aac542384666b2e9231f1ca, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk.B
       Value: {fileID: 11400000, guid: d09fa2dd67c0462ca4957ab3eedc6220, type: 2}
@@ -49,7 +85,7 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 3f7f9f4857684d11b6a7505fed4e14e7, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Sprint
-      Value: {fileID: 11400000, guid: 06aca9f2f1a84e73a3bb75c33fa5d269, type: 2}
+      Value: {fileID: 11400000, guid: 15c4e0a9d41a5fc0a094d188f2d6b9d6, type: 2}
     - Key:
         _tagName: Motion.Reaction.Hit.F
       Value: {fileID: 11400000, guid: 35b8f6964c5d43768cb15af88e984b17, type: 2}

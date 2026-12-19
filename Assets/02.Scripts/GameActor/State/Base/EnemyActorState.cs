@@ -44,8 +44,11 @@ namespace UPlayGround.State
                 var velocity = motor.BaseVelocity;
                 velocity.y = 0f;
                 // 벽을 따라 미끄러질 때는 벽 안쪽의 목표보다 실제로 남은 접선 방향을 향한다.
-                if (gameActor.Animator.GroundMotionBlocked && velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ)
-                    return velocity.normalized;
+                if (gameActor.Animator.GroundMotionBlocked)
+                {
+                    if (!set.UsesStrideLimits) return EnemyLocomotionHelper.SlideFacing(_strideTarget, velocity);
+                    if (velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ) return velocity.normalized;
+                }
                 // 반전할 때는 기존 속도를 먼저 죽이고 새로운 방향으로 디딘다.
                 if (Vector3.Dot(velocity, _strideTarget) < 0f && velocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ)
                     return velocity.normalized;
@@ -82,18 +85,47 @@ namespace UPlayGround.State
                         ? measured : set.runStride.speed * scale;
                     target = Vector3.ClampMagnitude(target, pace * set.maxStrideRate);
                 }
-                IsTurningToTravel = set.faceTravel && _strideTarget.sqrMagnitude > 0.0001f &&
-                    Vector3.Dot(forward, _strideTarget.normalized) < Mathf.Cos(CombatTurn.ForwardCone * Mathf.Deg2Rad);
+            }
+            // 방향만 확인된 리그도 선회 중에는 먼저 몸을 돌린다. 최고 속도와 제동 수치는 따로 실측한다.
+            if (set && set.faceTravel && _strideTarget.sqrMagnitude > 0.0001f)
+            {
+                var forward = motor.TransientRotation * Vector3.forward;
+                IsTurningToTravel = Vector3.Dot(forward, _strideTarget.normalized) <
+                    Mathf.Cos(CombatTurn.ForwardCone * Mathf.Deg2Rad);
                 target = set.AlignTravel(forward, target);
+                if (motor.GroundingStatus.IsStableOnGround && target.sqrMagnitude > 0.0001f)
+                    target = motor.GetDirectionTangentToSurface(target, motor.GroundingStatus.GroundNormal) * target.magnitude;
             }
             return EnemyLocomotionHelper.Move(animator, velocity, target, controller.StableMovementSharpness, dt);
+        }
+
+        // 비행형도 착륙 후에는 지상 이동 중인 모터의 속도와 진행 방향에 맞춰 보폭을 고른다.
+        protected void UpdateGroundGait(float speed, bool running, bool stopping = false)
+        {
+            if (!stopping && TryTurnToTravel()) return;
+            var animator = gameActor.Animator;
+            var current = animator.PlayingSlot;
+            var velocity = motor.BaseVelocity;
+            velocity.y = 0f;
+            if (velocity.sqrMagnitude < EnemyLocomotionHelper.MIN_SPEED_SQ &&
+                !EnemyLocomotionHelper.Sliding(animator, velocity.sqrMagnitude))
+            {
+                if (current != MotionTags.Idle && animator.HasMoveClip(MotionTags.Idle))
+                    animator.PlayMotion(MotionTags.Idle, 0.15f);
+                return;
+            }
+
+            var style = running ? EnemyLocomotionHelper.LocoStyle.Run : EnemyLocomotionHelper.LocoStyle.Walk;
+            EnemyLocomotionHelper.UpdateAnim(gameActor, motor, ref current, style, speed,
+                stopping: stopping || IsBrakingToStop);
         }
 
         protected bool TryTurnToTravel()
         {
             Vector3 travel = motor.BaseVelocity;
             travel.y = 0f;
-            if (!IsTurningToTravel || travel.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ)
+            if (!IsTurningToTravel || travel.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ ||
+                EnemyLocomotionHelper.Sliding(gameActor.Animator, travel.sqrMagnitude))
             {
                 _pivot = default;
                 return false;

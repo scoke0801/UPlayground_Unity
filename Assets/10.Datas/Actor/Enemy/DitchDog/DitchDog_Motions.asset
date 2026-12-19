@@ -13,6 +13,42 @@ MonoBehaviour:
   m_Name: DitchDog_Motions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 0}
+  faceTravel: 1
+  walkStride:
+    speed: 0.505
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 0.677
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: f023726f6a17593a85dcc9bb805c262a, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 39c1bf71daf75a448ddcee2984a9b2d4, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 39c1bf71daf75a448ddcee2984a9b2d4, type: 2}
+    stride:
+      speed: 0.677
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0.677
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.4
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: b0fc274172f80bb469585aa509a9130d, type: 2}
   abilityMotions:
@@ -28,13 +64,13 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 2df50ad4492fd1043b88a457d5a80d4b, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Walk
-      Value: {fileID: 11400000, guid: 698bc3a6bba57e74a996f3b9a19eb773, type: 2}
+      Value: {fileID: 11400000, guid: aa875381a3d259a888a2bfb865109114, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Run
-      Value: {fileID: 11400000, guid: 698bc3a6bba57e74a996f3b9a19eb773, type: 2}
+      Value: {fileID: 11400000, guid: 676f4f544ecd5de1a6069085780ff975, type: 2}
     - Key:
         _tagName: Motion.Locomotion.Sprint
-      Value: {fileID: 11400000, guid: 698bc3a6bba57e74a996f3b9a19eb773, type: 2}
+      Value: {fileID: 11400000, guid: 676f4f544ecd5de1a6069085780ff975, type: 2}
     - Key:
         _tagName: Motion.Reaction.Hit.F
       Value: {fileID: 11400000, guid: f742f8e21befb2345abbcf76c476e2f8, type: 2}

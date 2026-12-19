@@ -98,11 +98,41 @@ namespace UPlayGround.Data.World
         public float StrideFleeSpeed;
         [Tooltip("비켜설 때 달리기로 전환해도 각 발의 오차가 늘지 않는 종에만 쓴다.")]
         public bool RunWhenAvoiding;
+        [Tooltip("비켜서는 속도에 맞춘 짧은 걸음 또는 도약. 미지정이면 기존 달리기를 쓴다.")]
+        public AnimationClip StrideAvoidClip;
+        [Min(0), Tooltip("비켜설 때 쓰는 클립의 1배속 보폭 속도(m/s)")]
+        public float StrideAvoidSpeed;
         [Tooltip("걷기와 도주가 같은 동작일 때 도주 진입으로 걸음을 재시작하지 않는다.")]
         public bool SharedGroundGait;
 
         public bool HasGroundStride => !IsFlying && UseStagedResponse && Move && Flee &&
             StrideMoveClip == Move && StrideFleeClip == Flee;
+
+        public bool HasAvoidStride => HasGroundStride && RunWhenAvoiding && !SharedGroundGait
+            && StrideAvoidClip && StrideAvoidSpeed > 0f;
+
+        // 경계·도주 판단은 그대로 두고, 가속 중 아직 따라갈 수 없는 긴 보폭만 늦게 시작한다.
+        public AnimationClip SelectGroundClip(float speed, bool fleeing, bool avoiding,
+            AnimationClip previous, out float cycle)
+        {
+            bool shortStep = HasAvoidStride;
+            bool running = previous && (previous == Flee || (shortStep && previous == StrideAvoidClip));
+            if (shortStep && fleeing)
+            {
+                float full = StrideFleeSpeed > 0f ? StrideFleeSpeed : RunCycleSpeed;
+                if (full > StrideAvoidSpeed)
+                {
+                    float low = full * PlaybackSpeedRange.x;
+                    float high = StrideAvoidSpeed * PlaybackSpeedRange.y;
+                    float enter = low >= high ? low : Mathf.Clamp(Mathf.Sqrt(full * StrideAvoidSpeed), low, high);
+                    float exit = low >= high ? high : Mathf.Max(low, (StrideAvoidSpeed + enter) * .5f);
+                    fleeing = speed >= enter || (previous == Flee && speed > exit);
+                    avoiding = !fleeing;
+                }
+            }
+            bool run = SelectGroundRun(speed, fleeing, avoiding, running, out cycle);
+            return !run ? Move : shortStep && avoiding && !fleeing ? StrideAvoidClip : Flee;
+        }
 
         // 경계나 도주 판단은 바꾸지 않는다. 지면에서 실제로 이동한 거리로 보이는 걸음만 선택한다.
         public bool SelectGroundRun(float speed, bool fleeing, bool avoiding, bool running, out float cycle)
@@ -115,6 +145,7 @@ namespace UPlayGround.Data.World
             if (SharedGroundGait || (!fleeing && !(avoiding && RunWhenAvoiding))) return false;
 
             // 두 클립의 허용 구간 안에서 전환한다. 겹침이 없으면 미확정 도주 원본을 우선한다.
+            if (!fleeing && avoiding && HasAvoidStride) run = StrideAvoidSpeed;
             float high = walk * PlaybackSpeedRange.y;
             float low = run * PlaybackSpeedRange.x;
             bool useRun = fleeing;

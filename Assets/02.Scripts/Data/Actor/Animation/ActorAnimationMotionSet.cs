@@ -155,6 +155,8 @@ namespace UPlayGround.Data.Actor.Animation
         [Header("지상 이동 보폭과 접지")]
         [Tooltip("정면 이동 클립만 있으면 추격·배회 중 진행 방향으로 몸을 돌린다.")]
         public bool faceTravel;
+        [Tooltip("제자리 도약 대신 방향별 지상 회피로 거리를 벌린다. 점프 슬롯은 일반 점프에만 쓴다.")]
+        public bool groundRetreat;
         public Stride walkStride;
         public Stride runStride;
         [Tooltip("공용 슬롯의 원본을 보존하고 이 셋에서만 긴 보폭으로 달린다.")]
@@ -266,14 +268,24 @@ namespace UPlayGround.Data.Actor.Animation
             return remaining < start + step + brake ? Mathf.Min(limit, gaitThresholds.x) : limit;
         }
 
-        /// <summary>전진 전용은 선회 중 뒤로 밀리지 않게 정면에 가까워지는 만큼만 가속한다.</summary>
+        // 8방향 이동의 전방 구역과 제자리 선회가 같은 반각을 쓴다.
+        public const float ForwardCone = 360f / 8f / 2f;
+
+        /// <summary>전진 전용은 몸이 돌아서는 진행 방향을 따라 곡선으로 가속한다.</summary>
         public Vector3 AlignTravel(Vector3 forward, Vector3 target)
         {
-            if (!faceTravel || !UsesStrideLimits || target.sqrMagnitude < 0.0001f) return target;
-            var planar = new Vector3(target.x, 0f, target.z).normalized;
-            float alignment = Mathf.Clamp01(Vector3.Dot(forward, planar));
-            // 회전 오차가 큰 동안 먼저 발을 옮기고, 작은 오차에서는 직진 속도를 유지한다.
-            return target * Mathf.SmoothStep(0f, 1f, alignment * alignment);
+            if (!faceTravel || target.sqrMagnitude < 0.0001f) return target;
+            forward.y = 0f;
+            forward.Normalize();
+            var planar = new Vector3(target.x, 0f, target.z);
+            var direction = planar.normalized;
+            float alignment = Vector3.Dot(forward, direction);
+            if (alignment <= 0f) return Vector3.zero;
+            // 회전 중에는 발이 가슴보다 전방 구역의 절반만큼만 먼저 나가게 한다.
+            Vector3 aim = Vector3.RotateTowards(forward, direction, ForwardCone * 0.5f * Mathf.Deg2Rad, 0f);
+            var velocity = aim * planar.magnitude;
+            velocity.y = target.y;
+            return velocity * Mathf.SmoothStep(0f, 1f, alignment * alignment);
         }
 
         /// <summary>급반전은 감속으로 처리해 발이 몸을 따라 끌려가는 시간을 줄인다.</summary>

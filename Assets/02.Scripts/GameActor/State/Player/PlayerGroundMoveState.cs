@@ -86,8 +86,7 @@ namespace UPlayGround.State
 
             if (playerController.HasInteractInput())
             {
-                PlayerCombat combat = playerActor.GetCombat();
-                Transform breakTarget = combat != null ? combat.FindSpecialBreakAttackTarget() : null;
+                Transform breakTarget = playerActor.FindBreakTargetForInput();
                 if (breakTarget != null)
                 {
                     Svc.Input.InputBuffer.ConsumeInput(PlayerAction.Interact);
@@ -199,9 +198,11 @@ namespace UPlayGround.State
             float speed = motor.BaseVelocity.magnitude;
             float requested = playerController.MoveInputVector.magnitude * GetMaxMovementSpeed();
             bool blocked = controller.GroundMotionBlocked && requested > 0f;
-            // 중립을 거쳐 벽을 따라 다시 걸을 때 단 한 프레임의 달리기 삽입을 피한다.
-            if (!blocked && Time.time == _startTime && requested > 0f &&
-                controller.TryWallStart(playerController.MoveInputVector, out var slide))
+            bool starting = controller.StableMovementSharpness > 0f &&
+                (Time.time - _startTime) * controller.StableMovementSharpness < 1f;
+            // 중립 직후에는 이전 방향의 잔속이 남아 있다. 첫 응답 구간만 현재 입력의 접선으로 걸음을 고른다.
+            if ((Time.time == _startTime || starting) && requested > 0f &&
+                playerController.TryWallStart(playerController.MoveInputVector, requested * scale, out var slide))
             {
                 blocked = true;
                 speed = slide.magnitude * GetMaxMovementSpeed() * scale;
@@ -248,10 +249,10 @@ namespace UPlayGround.State
             bool measured = animator.TryGetStridePace(key, out float pace, out _);
             // 벽에 투영된 속도를 그대로 배율에 쓰지 않는다. 약한 입력과 이동 효과의 의도는 유지한다.
             // KCC 1차 응답 시간 동안은 직전 정지 프레임의 속도를 새 클립에 적용하지 않는다.
-            // 약입력은 요청 속도까지만 보완한다. 감속·입력 해제·선회에는 실속도를 유지한다.
-            bool starting = controller.StableMovementSharpness > 0f &&
-                (Time.time - _startTime) * controller.StableMovementSharpness < 1f;
+            // 반대 방향으로 꺾을 때 두 속도가 상쇄돼도 디딘 발은 몸이 도는 동안 떼어야 한다.
             speed = ContactSpeed(speed, requested, measured ? pace : basis, scale, blocked || starting);
+            if (measured && !blocked && controller.OrientationSharpness > 0f)
+                speed = TurnSpeed(speed, requested * scale, motor.CharacterForward, playerController.LookInputVector);
             if (measured)
             {
                 animator.MotionTimelineSpeed = 1f;
@@ -263,6 +264,15 @@ namespace UPlayGround.State
 
         private static float ContactSpeed(float speed, float requested, float pace, float scale, bool blocked) =>
             blocked ? Mathf.Max(speed, Mathf.Min(requested, pace) * scale) : speed;
+
+        // 방향 차이가 직각 이상이면 요청한 보폭을 유지하고 정면으로 돌아오며 실제 속도에 맞춘다.
+        // 몸과 발의 방향 전환에만 쓰고 모터 가속과 감속에는 적용하지 않는다.
+        internal static float TurnSpeed(float speed, float requested, Vector3 forward, Vector3 look)
+        {
+            if (requested <= speed || look.sqrMagnitude <= 0f) return speed;
+            float turn = Mathf.Clamp01(1f - Vector3.Dot(forward, look));
+            return Mathf.Max(speed, requested * turn);
+        }
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
@@ -313,7 +323,7 @@ namespace UPlayGround.State
                 currentVelocity = Vector3.Lerp(
                     currentVelocity, 
                     targetMovementVelocity, 
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                    PlayerMovementController.GroundResponse(controller.StableMovementSharpness, deltaTime));
             }
         }
 

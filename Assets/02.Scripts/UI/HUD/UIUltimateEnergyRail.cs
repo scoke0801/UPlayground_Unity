@@ -13,12 +13,17 @@ namespace UPlayGround.UI
     /// </summary>
     public sealed class UIUltimateEnergyRail : MonoBehaviour
     {
-        /// <summary>레일 위 눈금 하나. 기본 금빛 마름모 위에 충전 시 켜지는 발광을 겹친다.</summary>
+        /// <summary>구름 문양은 유지하고 한 칸이 차면 별빛과 불티를 겹친다.</summary>
         [Serializable]
         private struct Marker
         {
             public RectTransform root;
+            public Graphic seal;
             public Graphic lit;
+            public Graphic sparks;
+            [NonSerialized] public float blend;
+            [NonSerialized] public bool charged;
+            [NonSerialized] public Tween transition;
         }
 
         [Header("구성")]
@@ -32,6 +37,7 @@ namespace UPlayGround.UI
         [SerializeField] private Graphic _readyGlow;
         [Tooltip("배열 순서와 무관하게 레일을 (개수 + 1)등분한 위치에 배치된다.")]
         [SerializeField] private Marker[] _markers = Array.Empty<Marker>();
+        [SerializeField] private Color _emptySealTint = new Color(.58f, .65f, .78f, 1f);
         [SerializeField] private TMP_Text _cooldownText;
         [SerializeField] private CanvasGroup _group;
 
@@ -70,27 +76,26 @@ namespace UPlayGround.UI
         private static readonly int SweepId = Shader.PropertyToID("_SweepPosition");
         private static readonly int AspectId = Shader.PropertyToID("_Aspect");
 
-        private Material _energyMaterial, _sparksMaterial;
+        private Material _energyMaterial, _sparksMaterial, _sealMaterial;
         private Tween _fillTween, _trailTween, _readyTween, _sweepTween, _promptTween;
         private Tween[] _markerTweens = Array.Empty<Tween>();
         private float _target, _displayed, _trail;
         private float _readyBlend, _sweepPosition = -1f;
         private int _cooldownSignature = int.MinValue;
-        private bool _isReady, _isSealed, _reduceMotion;
+        private bool _isReady, _isFull, _isSealed, _reduceMotion;
 
         private bool CanAnimate => !_reduceMotion && isActiveAndEnabled && Application.isPlaying;
 
         /// <summary>캐릭터 속성 색을 에너지와 충전 연출에 적용한다.</summary>
         public void SetElementColor(Color color)
         {
+            // 눈금과 별빛은 원본 금빛을 유지해 채움 위에서도 점등 여부를 구분한다.
             SetTint(_energyFill, color);
             SetTint(_trailFill, color);
             SetTint(_readyGlow, color);
             SetTint(_sparks, color);
+            for (int i = 0; i < _markers.Length; i++) SetTint(_markers[i].sparks, color);
             if (_head != null) SetTint(_head.GetComponent<Graphic>(), color);
-            for (int i = 0; i < _markers.Length; i++) SetTint(_markers[i].lit, color);
-            for (int i = 0; i < _glints.Length; i++)
-                if (_glints[i] != null) SetTint(_glints[i].GetComponent<Graphic>(), color);
         }
 
         private static void SetTint(Graphic graphic, Color color)
@@ -104,6 +109,14 @@ namespace UPlayGround.UI
         {
             _energyMaterial = CreateMaterialInstance(_energyFill);
             _sparksMaterial = CreateMaterialInstance(_sparks);
+            for (int i = 0; i < _markers.Length; i++)
+            {
+                Graphic sparks = _markers[i].sparks;
+                if (sparks == null) continue;
+                if (_sealMaterial == null) _sealMaterial = CreateMaterialInstance(sparks);
+                else sparks.material = _sealMaterial;
+            }
+            if (_sealMaterial != null) _sealMaterial.SetFloat(AspectId, 1f);
             LayoutMarkers();
             Clear();
         }
@@ -126,7 +139,7 @@ namespace UPlayGround.UI
             _trailTween?.Kill();
             if (immediate || !CanAnimate)
             {
-                ApplyDisplayed(_target, punchCrossedMarkers: false);
+                ApplyDisplayed(_target, animateMarkers: false);
                 _trail = _target;
                 ApplyTrail();
                 return;
@@ -144,7 +157,7 @@ namespace UPlayGround.UI
                 return;
             }
 
-            ApplyDisplayed(_target, punchCrossedMarkers: false);
+            ApplyDisplayed(_target, animateMarkers: true);
             _trailTween = DOTween.To(() => _trail, value => { _trail = value; ApplyTrail(); },
                     _target, _trailDuration)
                 .SetDelay(_trailDelay)
@@ -184,9 +197,19 @@ namespace UPlayGround.UI
         /// <summary>셰이더 시계와 준비 연출을 진행한다. 연출 감소 시에는 움직임 없이 최종 모습만 둔다.</summary>
         public void Tick(float unscaledTime, bool reduceMotion)
         {
+            if (reduceMotion && !_reduceMotion)
+            {
+                _readyTween?.Kill();
+                _readyBlend = _isFull ? 1f : 0f;
+                for (int i = 0; i < _markers.Length; i++)
+                {
+                    _markers[i].transition?.Kill();
+                    _markers[i].blend = _markers[i].charged ? 1f : 0f;
+                }
+            }
             _reduceMotion = reduceMotion;
-            PushMaterialState(reduceMotion ? 0f : unscaledTime);
             UpdateReadyFx(unscaledTime);
+            PushMaterialState(reduceMotion ? 0f : unscaledTime);
             if (!_isReady || _readyGlow == null) return;
             float wave = reduceMotion ? 1f : 0.5f + 0.5f * Mathf.Sin(unscaledTime * Mathf.PI * 2f / _readyPulsePeriod);
             Color color = _readyGlow.color;
@@ -201,10 +224,10 @@ namespace UPlayGround.UI
             _target = _trail = 0f;
             _readyBlend = 0f;
             _sweepPosition = -1f;
-            _isReady = false;
+            _isReady = _isFull = false;
             SetSealed(false);
             _cooldownSignature = int.MinValue;
-            ApplyDisplayed(0f, punchCrossedMarkers: false);
+            ApplyDisplayed(0f, animateMarkers: false);
             ApplyTrail();
             for (int i = 0; i < _markers.Length; i++)
                 if (_markers[i].root != null) _markers[i].root.localScale = Vector3.one;
@@ -225,16 +248,24 @@ namespace UPlayGround.UI
             if (_sealMark != null) _sealMark.SetActive(sealedState);
         }
 
-        private void EnterReady()
+        // 공용 게이지의 완충은 궁극기 습득 여부나 재사용 대기와 무관하다.
+        private void SetFull(bool full)
         {
+            if (_isFull == full) return;
+            _isFull = full;
             _readyTween?.Kill();
+            float target = full ? 1f : 0f;
             if (CanAnimate)
-                _readyTween = DOTween.To(() => _readyBlend, value => _readyBlend = value, 1f, _readyMorphDuration)
-                    .SetEase(Ease.OutCubic)
+                _readyTween = DOTween.To(() => _readyBlend, value => _readyBlend = value, target,
+                        full ? _readyMorphDuration : _readyExitDuration)
+                    .SetEase(full ? Ease.OutCubic : Ease.InCubic)
                     .SetUpdate(true);
             else
-                _readyBlend = 1f;
+                _readyBlend = target;
+        }
 
+        private void EnterReady()
+        {
             if (_keyPrompt == null) return;
             _promptTween?.Kill();
             _keyPrompt.gameObject.SetActive(true);
@@ -248,15 +279,8 @@ namespace UPlayGround.UI
         // 에너지를 소비하면 키 안내를 즉시 끄고 발광은 짧게 되돌린다.
         private void ExitReady()
         {
-            _readyTween?.Kill();
             _promptTween?.Kill();
             if (_keyPrompt != null) _keyPrompt.gameObject.SetActive(false);
-            if (CanAnimate)
-                _readyTween = DOTween.To(() => _readyBlend, value => _readyBlend = value, 0f, _readyExitDuration)
-                    .SetEase(Ease.InCubic)
-                    .SetUpdate(true);
-            else
-                _readyBlend = 0f;
         }
 
         private void PlaySweep(float endPosition)
@@ -271,33 +295,48 @@ namespace UPlayGround.UI
 
         private void UpdateReadyFx(float unscaledTime)
         {
-            bool showFx = _readyBlend > 0.001f;
-            if (_sparks != null)
-            {
-                bool showSparks = showFx && !_reduceMotion;
-                if (_sparks.gameObject.activeSelf != showSparks) _sparks.gameObject.SetActive(showSparks);
-                if (showSparks)
-                {
-                    Color color = _sparks.color;
-                    color.a = _readyBlend;
-                    _sparks.color = color;
-                }
-            }
-
+            UpdateSparks(_sparks, _readyBlend);
             for (int i = 0; i < _glints.Length; i++)
+                UpdateGlint(_glints[i], i, _readyBlend, unscaledTime);
+            for (int i = 0; i < _markers.Length; i++)
             {
-                RectTransform glint = _glints[i];
-                if (glint == null) continue;
-                if (glint.gameObject.activeSelf != showFx) glint.gameObject.SetActive(showFx);
-                if (!showFx) continue;
-                float pulse = _reduceMotion ? 1f : 1f + _glintPulse * Mathf.Sin(unscaledTime * 4f + i * 1.7f);
-                glint.localScale = Vector3.one * (_readyBlend * pulse);
-                glint.localRotation = Quaternion.Euler(0f, 0f, _reduceMotion ? 0f : unscaledTime * _glintSpinSpeed * (i % 2 == 0 ? 1f : -1f));
+                ref Marker marker = ref _markers[i];
+                UpdateSeal(ref marker, i, unscaledTime);
             }
+        }
+
+        private void UpdateSeal(ref Marker marker, int index, float clock)
+        {
+            if (marker.seal != null) marker.seal.color = Color.Lerp(_emptySealTint, Color.white, marker.blend);
+            UpdateSparks(marker.sparks, marker.blend);
+            if (marker.lit != null) UpdateGlint(marker.lit.rectTransform, index, marker.blend, clock);
+        }
+
+        private void UpdateSparks(Graphic sparks, float blend)
+        {
+            if (sparks == null) return;
+            bool visible = blend > 0.001f && !_reduceMotion;
+            if (sparks.gameObject.activeSelf != visible) sparks.gameObject.SetActive(visible);
+            if (!visible) return;
+            Color color = sparks.color;
+            color.a = blend;
+            sparks.color = color;
+        }
+
+        private void UpdateGlint(RectTransform glint, int index, float blend, float clock)
+        {
+            if (glint == null) return;
+            bool visible = blend > 0.001f;
+            if (glint.gameObject.activeSelf != visible) glint.gameObject.SetActive(visible);
+            if (!visible) return;
+            float pulse = _reduceMotion ? 1f : 1f + _glintPulse * Mathf.Sin(clock * 4f + index * 1.7f);
+            glint.localScale = Vector3.one * (blend * pulse);
+            glint.localRotation = Quaternion.Euler(0f, 0f, _reduceMotion ? 0f : clock * _glintSpinSpeed * (index % 2 == 0 ? 1f : -1f));
         }
 
         private void PushMaterialState(float clock)
         {
+            if (_sealMaterial != null) _sealMaterial.SetFloat(ClockId, clock);
             if (_energyMaterial != null)
             {
                 _energyMaterial.SetFloat(ClockId, clock);
@@ -313,10 +352,11 @@ namespace UPlayGround.UI
             }
         }
 
-        private void ApplyDisplayed(float value, bool punchCrossedMarkers)
+        private void ApplyDisplayed(float value, bool animateMarkers)
         {
             float previous = _displayed;
             _displayed = value;
+            SetFull(value >= 1f);
             if (_energyFill != null) _energyFill.fillAmount = value;
             ApplyTrail();
             if (_head != null)
@@ -332,11 +372,28 @@ namespace UPlayGround.UI
             for (int i = 0; i < _markers.Length; i++)
             {
                 float ratio = MarkerRatio(i);
-                bool isLit = value >= ratio;
-                Graphic lit = _markers[i].lit;
-                if (lit != null && lit.gameObject.activeSelf != isLit) lit.gameObject.SetActive(isLit);
-                if (punchCrossedMarkers && previous < ratio && isLit) PunchMarker(i);
+                bool isLit = value >= ratio || Mathf.Approximately(value, ratio);
+                if (_markers[i].charged != isLit || !animateMarkers)
+                    SetMarkerCharge(i, isLit, CanAnimate && animateMarkers);
+                if (animateMarkers && previous < ratio && isLit) PunchMarker(i);
             }
+        }
+
+        private void SetMarkerCharge(int index, bool charged, bool animate)
+        {
+            ref Marker marker = ref _markers[index];
+            marker.charged = charged;
+            marker.transition?.Kill();
+            float target = charged ? 1f : 0f;
+            if (animate && marker.blend != target)
+            {
+                marker.transition = DOTween.To(() => _markers[index].blend, v => _markers[index].blend = v,
+                        target, charged ? _readyMorphDuration : _readyExitDuration)
+                    .SetEase(charged ? Ease.OutCubic : Ease.InCubic).SetUpdate(true);
+                return;
+            }
+            marker.blend = target;
+            UpdateSeal(ref marker, index, 0f);
         }
 
         private void ApplyTrail()
@@ -398,6 +455,7 @@ namespace UPlayGround.UI
             _promptTween?.Kill();
             _fillTween = _trailTween = _readyTween = _sweepTween = _promptTween = null;
             for (int i = 0; i < _markerTweens.Length; i++) _markerTweens[i]?.Kill();
+            for (int i = 0; i < _markers.Length; i++) _markers[i].transition?.Kill();
         }
 
         private static Material CreateMaterialInstance(Graphic graphic)
@@ -427,6 +485,7 @@ namespace UPlayGround.UI
             KillTweens();
             if (_energyMaterial != null) Destroy(_energyMaterial);
             if (_sparksMaterial != null) Destroy(_sparksMaterial);
+            if (_sealMaterial != null) Destroy(_sealMaterial);
         }
     }
 }

@@ -135,12 +135,15 @@ namespace UPlayGround.UI.InputPrompt
             _bloomDuration = theme.BloomDuration;
         }
 
-        private void PaintAt(float progress)
+        private void PaintAt(float progress) => ApplyPaintBloom(_paintBloom, progress);
+
+        /// <summary>번짐 FX의 진행도별 크기·투명도를 적용한다. 화면 클릭 FX와 공유한다.</summary>
+        internal static void ApplyPaintBloom(Image bloom, float progress)
         {
             // 처음에는 빠르게 스며들고 외곽이 퍼지는 동안 잔색을 걷어낸다.
             float remaining = 1f - progress;
-            _paintBloom.rectTransform.localScale = Vector3.one * (1f - remaining * remaining * remaining);
-            _paintBloom.canvasRenderer.SetAlpha(remaining * remaining);
+            bloom.rectTransform.localScale = Vector3.one * (1f - remaining * remaining * remaining);
+            bloom.canvasRenderer.SetAlpha(remaining * remaining);
         }
 
         internal void StopPaintBloom()

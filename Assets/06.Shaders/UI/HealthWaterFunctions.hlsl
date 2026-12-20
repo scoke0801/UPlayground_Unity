@@ -25,14 +25,13 @@ void HealthWater_float(UnityTexture2D MainTex, float4 UV, float4 SpriteRect,
     float y = localUV.y + 0.075 * sin(x * 10.0 + 0.8) + 0.03 * sin(x * 23.0);
     float wash = HealthInkNoise(float2(x * 6.0, y * 2.5) + 5.4);
     float strands = HealthInkNoise(float2(x * 11.0, y * 13.0));
-    float grain = HealthInkNoise(localUV * float2(170.0, 9.0));
     float drift = WaveHeight * sin(phase - x * 8.0);
     float stroke = smoothstep(0.40, 0.48, y + drift + (wash - 0.5) * 0.45);
-    float tone = 0.18 + 0.40 * wash + stroke * 0.23;
-    tone += Detail * (strands - 0.5 + (grain - 0.5) * 0.45);
+    float tone = 0.45 + 0.13 * wash + stroke * 0.10;
     // 양 끝에 마른 붓 자국을 남기고 중앙 수치 뒤는 살짝 어둡게 한다.
     float ends = smoothstep(0.40, 0.50, abs(x - 0.5));
-    tone -= ends * (0.85 - strands);
+    tone += Detail * (strands - 0.5) * lerp(0.12, 1.0, ends);
+    tone -= ends * 0.18;
     tone -= 0.14 * (1.0 - smoothstep(0.0, 0.16, abs(x - 0.5)));
     Color = lerp(DeepColor.rgb, SurfaceColor.rgb, saturate(tone));
     Alpha = SAMPLE_TEXTURE2D(MainTex.tex, MainTex.samplerstate, UV.xy).a;

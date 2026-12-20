@@ -28,7 +28,6 @@ void UltimateRailEnergy_float(float4 UV, float Clock, float FlowSpeed, float Asp
 {
     float x = UV.x * Aspect;
     float y = UV.y * 2.0 - 1.0;
-    float aa = max(fwidth(y), 0.001);
 
     float phase = Clock * FlowSpeed;
     float2 flowUv = float2(x * WaveFrequency, y * 2.5);
@@ -36,47 +35,64 @@ void UltimateRailEnergy_float(float4 UV, float Clock, float FlowSpeed, float Asp
     float detail = UltimateRailNoise(flowUv * float2(1.7, 1.3) + float2(-phase * 0.57, 9.3));
     float noiseValue = broad * 0.6 + detail * 0.4;
     float glow = smoothstep(0.35, 0.8, noiseValue);
-    // 고정된 붓털 사이로만 빛을 흘려 완충 때도 먹선 바깥으로 번지지 않게 한다.
-    float bristle = UltimateRailNoise(float2(UV.x * 14.0, y * 4.0 + 7.0));
-    float core = 1.0 - smoothstep(0.22, 0.62 + aa * 0.5 + (bristle - 0.5) * 0.3, abs(y));
+    // 작은 화면에서도 잔량 경계는 고정하고, 밝기만 채움 안에서 움직인다.
     float contrast = saturate(WaveAmplitude);
     float ready = saturate(Ready);
-    float shape = core * lerp(0.7, 1.0, bristle);
 
     float sweep = (1.0 - smoothstep(0.0, 0.06, abs(UV.x - SweepPosition))) * step(0.0, SweepPosition);
 
-    float brightness = (0.8 + (glow - 0.35) * contrast + ready * 0.15)
-        * (Intensity + sweep * 0.4);
-    Color = brightness.xxx;
-    float endFade = smoothstep(0.0, 0.035, UV.x) * smoothstep(0.0, 0.035, 1.0 - UV.x);
-    Alpha = saturate(shape + sweep * core * 0.8) * endFade;
+    // 속성색은 Canvas가 곱한다. 두 물줄기의 간격을 바꿔 붓 안에 밝은 결을 남긴다.
+    float bend = sin(x * WaveFrequency - phase * 1.8) * contrast;
+    float crest = y - bend - (broad - 0.5) * 0.32;
+    float silk = 1.0 - smoothstep(0.04, 0.46, abs(crest));
+    float ripple = 1.0 - smoothstep(0.0, 0.32, abs(y + bend * 0.65 - 0.44));
+    float wash = 0.48 + glow * contrast + silk * 0.46 + ripple * 0.21;
+    // 준비되면 짧은 물마루가 흘러간다. 모션 축소 시에도 결의 대비는 유지한다.
+    float front = frac(phase * 0.38) * 1.5 - 0.25;
+    float wave = 1.0 - smoothstep(0.0, 0.22, abs(UV.x - front + crest * 0.035));
+    float light = sweep + ready * (0.12 + silk * 0.55 + wave * (0.55 + silk * 3.2));
+    Color = (wash + light) * Intensity;
+
+    // 양 끝을 구름 안으로 가늘게 모은다. 충전 중인 선두 위치는 Filled에 맡긴다.
+    float tip = smoothstep(0.0, 0.045, min(UV.x, 1.0 - UV.x));
+    float edge = 0.44 + 0.48 * tip + (detail - 0.5) * 0.2;
+    Alpha = 1.0 - smoothstep(edge - 0.16, edge + 0.1, abs(y));
 }
 
-// 레일 위로 솟아 사라지는 불티. 칸마다 불티 하나가 서로 다른 속도·위상으로 반복한다.
-// 이웃 칸까지 함께 계산해 흔들림으로 칸 경계를 넘어도 잘리지 않게 한다.
+// 좌우 구름의 소용돌이를 따라 도는 빛과 바깥으로 흩어지는 불티.
 void UltimateRailSparks_float(float4 UV, float Clock, float Aspect, float Density,
     float RiseSpeed, float Intensity, out float3 Color, out float Alpha)
 {
-    float cellWidth = 1.0 / max(Density, 0.01);
-    float x = UV.x * Aspect;
-    float cell = floor(x / cellWidth);
-    float glow = 0.0;
-    float core = 0.0;
-    for (int i = -1; i <= 1; i++)
+    // 396×48 영역에서 별빛 중심은 양끝에서 27, 바닥에서 20만큼 안쪽이다.
+    // 정사각형 눈금은 중앙에 한 개, 가로로 긴 레일은 양끝에 한 개씩 그린다.
+    bool singleSeal = Aspect < 2.0;
+    float2 p = float2(singleSeal ? UV.x - 0.5 : 27.0 / 48.0 - min(UV.x, 1.0 - UV.x) * Aspect,
+        UV.y - 20.0 / 48.0);
+    if (abs(p.x) > 0.55)
     {
-        float c = cell + i;
-        float seed = UltimateRailHash(c);
-        float seed2 = UltimateRailHash(c + 17.31);
-        float t = frac(Clock * RiseSpeed * (0.6 + seed2 * 0.8) + seed);
-        float drift = sin(t * 6.2831 + seed * 12.0) * 0.15;
-        float2 spark = float2((c + 0.2 + seed * 0.6 + drift) * cellWidth, t);
-        float distance = length(float2(x - spark.x, (UV.y - spark.y) * 1.0));
-        float radius = 0.04 + seed2 * 0.035;
-        float fade = sin(saturate(t) * 3.14159) * (1.0 - t * 0.35);
-        glow += (1.0 - smoothstep(0.0, radius * 3.0, distance)) * fade * 0.55;
-        core += (1.0 - smoothstep(radius * 0.3, radius, distance)) * fade;
+        Color = 0.0;
+        Alpha = 0.0;
+        return;
     }
-    Color = lerp(0.7, 1.0, saturate(core)).xxx * Intensity;
+    float phase = Clock * RiseSpeed;
+    float r = length(p);
+    float2 axis = float2(cos(phase * 5.0 - r * 9.0), sin(phase * 5.0 - r * 9.0));
+    float arc = saturate(dot(axis, p) / max(r, 0.001));
+    float core = (1.0 - smoothstep(0.01, 0.065, abs(r - 0.17))) * arc * arc;
+    float glow = (1.0 - smoothstep(0.0, 0.38, r)) * (0.52 + 0.14 * sin(phase * 8.0));
+    [unroll]
+    for (int i = 0; i < 5; i++)
+    {
+        float seed = UltimateRailHash(i + 7.0 + (singleSeal ? 0.0 : step(0.5, UV.x) * 13.0));
+        float t = frac(phase * (1.0 + seed) + i * 0.2);
+        float2 spark = float2(lerp(-0.16, 0.39, seed) * (0.5 + t * 0.5)
+            + sin(t * 5.0 + seed * 6.28) * 0.07, 0.06 + t * 0.46);
+        float d = length(p - spark);
+        float fade = sin(t * 3.14159) * saturate(Density * 10.0 - i);
+        glow += (1.0 - smoothstep(0.0, 0.09, d)) * fade * 0.55;
+        core += (1.0 - smoothstep(0.01, 0.042, d)) * fade;
+    }
+    Color = (1.0 + 4.0 * saturate(core)) * Intensity;
     Alpha = saturate(core + glow);
 }
 #endif

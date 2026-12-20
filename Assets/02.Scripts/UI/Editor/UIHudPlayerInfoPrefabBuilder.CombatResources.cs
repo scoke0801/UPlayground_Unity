@@ -121,8 +121,23 @@ namespace UPlayGround.UI.HUD.EditorTools
         {
             if (rail == null) return;
             var brush = LoadSprite(ink);
-            // 키 조합의 영역을 확보하고 등장 시 확대돼도 속성 아이콘과 겹치지 않게 한다.
-            SetRailPart("Frame", 0f, -4f, 9f, new Vector2(0f, 0f));
+            // 프레임 양 끝의 장식은 고정하고 내부 잔량만 수평으로 채운다.
+            SetRailPart("Frame", -88f, 18f);
+            if (rail.Find("Frame")?.GetComponent<Image>() is Image frame)
+            {
+                frame.sprite = LoadSprite("Assets/04.Images/UI/UltimateRail/Rail_CloudInk.png");
+                frame.type = Image.Type.Sliced;
+                frame.pixelsPerUnitMultiplier = 8.4f;
+                frame.color = Color.white;
+                if (frame.TryGetComponent<UIHealthInkEdge>(out var edge)) edge.enabled = false;
+            }
+            if (rail.Find("FillArea/EmptyStroke")?.GetComponent<Image>() is Image stroke)
+                stroke.enabled = false;
+            if (rail.Find("CooldownText")?.GetComponent<TMP_Text>() is TMP_Text timer)
+            {
+                timer.rectTransform.anchoredPosition = new Vector2(-230f, 0f);
+                timer.alignment = TextAlignmentOptions.Right;
+            }
             SetRailPart("KeyPrompt", 124f, 38f, 16f, new Vector2(320f, 20f));
             // 두 장치 모두 기본 조합은 두 버튼이다. 구분자 자리만큼 밀린 아이콘 중심을 보정한다.
             if (rail.Find("KeyPrompt/KeyCap/ComboGlyphs") is RectTransform combo)
@@ -130,22 +145,39 @@ namespace UPlayGround.UI.HUD.EditorTools
                 combo.localScale = new Vector3(1.16f, 1.16f, 1f);
                 combo.anchoredPosition = new Vector2(-3f * combo.localScale.x, 0f);
             }
-            SetRailPart("ReadyGlow", -34f, 5f);
-            SetRailPart("FillArea", -30f, 10f);
-            SetRailPart("FillArea/Energy", 0f, 14f);
-            SetRailPart("FillArea/Head", 18f, 12f);
-            SetRailPart("FillArea/Marker_1", 16f, 16f);
-            SetRailPart("FillArea/Marker_2", 16f, 16f);
-            SetRailPart("Glint_L", 20f, 20f);
-            SetRailPart("Glint_R", 20f, 20f);
-            SetRailPart("Sparks", -40f, 32f);
+            SetRailPart("ReadyGlow", -174f, 5f);
+            SetRailPart("FillArea", -174f, 8f);
+            SetRailPart("FillArea/Energy", 0f, 8f);
+            SetRailPart("FillArea/Head", 12f, 14f);
+            var railData = new SerializedObject(rail.GetComponent<UIUltimateEnergyRail>());
+            var markers = railData.FindProperty("_markers");
+            for (int i = 1; i <= 2; i++)
+            {
+                string path = $"FillArea/Marker_{i}";
+                var seal = rail.Find(path).GetComponent<Image>();
+                seal.gameObject.SetActive(true);
+                seal.sprite = LoadSprite("Assets/04.Images/UI/UltimateRail/Rail_CloudSeal.png");
+                seal.color = railData.FindProperty("_emptySealTint").colorValue;
+                SetRailPart(path, 20f, 20f, position: new Vector2((i - 1.5f) * 316f / 3f, 0f));
+                var glint = seal.transform.Find("Lit").GetComponent<Image>();
+                glint.sprite = rail.Find("Glint_L").GetComponent<Image>().sprite;
+                glint.transform.localScale = Vector3.one;
+                SetRailPart(path + "/Sparks", 36f, 36f, position: new Vector2(0f, 3f));
+                var marker = markers.GetArrayElementAtIndex(i - 1);
+                marker.FindPropertyRelative("seal").objectReferenceValue = seal;
+                marker.FindPropertyRelative("sparks").objectReferenceValue = seal.transform.Find("Sparks").GetComponent<Image>();
+            }
+            railData.ApplyModifiedPropertiesWithoutUndo();
+            SetRailPart("Glint_L", 26f, 26f, position: new Vector2(-171f, 4f));
+            SetRailPart("Glint_R", 26f, 26f, position: new Vector2(171f, 4f));
+            SetRailPart("Sparks", -94f, 48f, position: new Vector2(0f, -16f));
 
             void SetRailPart(string path, float width, float height, float ppu = 0f, Vector2 position = default)
             {
                 if (rail.Find(path) is not RectTransform part) return;
                 part.sizeDelta = new Vector2(width, height);
-                if (ppu <= 0f) return;
                 part.anchoredPosition = position;
+                if (ppu <= 0f) return;
                 var image = part.GetComponent<Image>();
                 image.sprite = brush;
                 image.type = Image.Type.Sliced;

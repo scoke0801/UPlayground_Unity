@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-[플레이어 하단 HUD](../../Assets/03.Prefabs/UI/HUD/UI_HUD_PlayerInfo.prefab)는 480×22 체력 표시 폭을 유지하고 먹선 배경과 고정 마스크에 [비취색 재질](../../Assets/10.Datas/UI/HealthWater.mat)을 연결했다. [체력 셰이더](../../Assets/06.Shaders/UI/HealthWaterFunctions.hlsl)는 광택선을 없애고 청록과 연녹의 농담과 붓결을 원본 UV에 고정했다. 수치 뒤를 어둡게 하고 색 경계만 느리게 움직인다. 피해 잔상은 산호색, 수치는 19pt로 조정했다. [먹선 양끝 처리](../../Assets/02.Scripts/UI/HUD/UIHealthInkEdge.cs)는 체력 배경·마스크와 궁극기 레일·키 안내에만 오른쪽 끝을 반전해 적용한다. [재생성 도구](../../Assets/02.Scripts/UI/Editor/UIHudPlayerInfoPrefabBuilder.CombatResources.cs)에도 18 높이의 먹선, 얇은 금빛과 속성 아이콘 위 124×38 조합키 영역을 반영했다. [Unity 미리보기](evidence/combat-input-hud/SmallRail.jpg)와 [확대본](evidence/combat-input-hud/InkRailFinal.jpg)은 별도 씬에서 기본 Ctrl + R과 LT + RT 아이콘, 완충과 피해 잔상을 직접 지정했다. UI 편집기 보조 컴파일, 프리팹 참조 정적 확인 통과. 궁극기 셰이더 오류 없음. 변경 후 EditMode 미수행. 실제 장치 전환·발동·모션 축소는 사용자 테스트 대기다.
+[플레이어 하단 HUD](../../Assets/03.Prefabs/UI/HUD/UI_HUD_PlayerInfo.prefab)는 480×22 체력 표시 폭을 유지하고 먹선 배경과 고정 마스크에 [비취색 재질](../../Assets/10.Datas/UI/HealthWater.mat)을 연결했다. [체력 셰이더](../../Assets/06.Shaders/UI/HealthWaterFunctions.hlsl)는 광택선을 없애고 청록과 연녹의 농담과 붓결을 원본 UV에 고정했다. 수치 뒤를 어둡게 하고 색 경계만 느리게 움직인다. 피해 잔상은 산호색, 수치는 19pt로 조정했다. [먹선 양끝 처리](../../Assets/02.Scripts/UI/HUD/UIHealthInkEdge.cs)는 체력 배경·마스크와 키 안내에만 오른쪽 끝을 반전해 적용한다. 체력 중앙의 입자를 덜고 붓결을 양끝에 집중했다.
+
+궁극기 게이지는 ImageGen으로 만든 [금빛 구름 먹선](../../Assets/04.Images/UI/UltimateRail/Rail_CloudInk.png)을 프리팹과 [재생성 도구](../../Assets/02.Scripts/UI/Editor/UIHudPlayerInfoPrefabBuilder.CombatResources.cs)에 연결했다. 402×40 프레임의 좌우 360px을 8.4배로 나눠 기존 316×8 채움과 맞췄다. [속성색 셰이더](../../Assets/06.Shaders/UI/UltimateRailFunctions.hlsl)는 잔량 안에 두 줄의 결을 만들고 준비 상태에서 밝은 물마루를 흘린다. 기존 모션 축소 시계와 소비 잔상, 키 안내를 유지한다.
+
+[공용 게이지](../../Assets/02.Scripts/UI/HUD/UIUltimateEnergyRail.cs)는 ⅓·⅔에 ImageGen으로 제작한 [구름 문양](../../Assets/04.Images/UI/UltimateRail/Rail_CloudSeal.png)을 20×20으로 배치한다. 비활성일 때 먹선과 어두운 금색을 유지하고, 한 칸이 차면 양끝과 같은 별빛·회전 광륜·속성색 불티를 켠다. 각 눈금은 양끝과 같은 점등·소등 시간을 쓰며 36×36 불티 영역에 공통 셰이더를 적용한다. 기본 기술과 속성 부여의 최대치 ⅓ 비용을 기준으로 삼았다. 개별 기술의 비용과 발동 조건은 유지한다. 게이지가 가득 차면 궁극기 습득 여부와 관계없이 양쪽 구름에 별빛·회전 광륜·불티를 켠다. 모션 축소 시 정지한 별빛만 남긴다. 발동 키와 재사용 시간은 기존 궁극기 상태를 따른다.
+
+[구름 눈금의 비활성·한 칸·완충 비교](evidence/combat-input-hud/CloudSealStates.png)는 0%, 46%, 100%를 2배 크기로 그린 별도 시안이다. 키 안내와 선두 광원은 제외했다. [이전 프레임](evidence/combat-input-hud/CloudInkStudy.png)과 [이전 눈금](evidence/combat-input-hud/CloudInkSegments.png)은 비교용이다. 프리팹 내부 참조와 두 눈금의 스프라이트 GUID를 확인했다. UI·UI.Editor·UI.Tests 보조 컴파일과 채움·불티 HLSL 단독 ps_5_0 컴파일 통과. [눈금·완충·소비·모션 축소 검사](../../Assets/Tests/EditMode/UI/UltimateEnergyRailTests.cs)를 추가했다. RiverBasin4km 플레이 전환 중이어서 Unity EditMode 실행과 실제 화면 확인은 미수행이다. 한 칸씩 소비할 때 점등 수, 완충 후 양끝 효과, 모션 축소와 가독성은 사용자 테스트 대기다.
 
 [선택 먹선](../../Assets/04.Images/UI/HudPartyInkRing.png)과 [물결 셰이더](../../Assets/06.Shaders/UI/PartyGaugeWater.shader)는 동일한 136×136 스프라이트와 중심을 사용한다. 원본의 투명도가 물빛의 경계를 정한다. 금분과 붓결의 밝기에 따라 짧은 물마루와 긴 잔광이 지나간다. 주기는 2.4초다. 선택과 무관하게 각자 완충 시 켜고 사망·소비 시 숨긴다. 모션 축소 시 흐름이 멈춘다. 협주 표시는 유지한다. [아이템 먹선](../../Assets/04.Images/UI/HudItemInk.png)은 필드 드롭 이름표와 획득 알림에 연결했다.
 
@@ -12,6 +18,8 @@
 [기본 동작 배치 시안](evidence/combat-input-hud/InkLayout.png)에 맞춰 기본·청자 테마에 [ImageGen 원형 배경](../../Assets/04.Images/UI/HudInkCircle.png)과 [시안의 중앙 링](../../Assets/04.Images/UI/HudModifierRing.png)을 연결했다. HUD 표시 시 400×400 패널에 키와 이름을 배치한다. 마름모는 투명한 클릭·펀치 대상으로 남기고 입력, 충전, 전환 트윈과 모션 축소 분기를 유지했다.
 
 ImageGen으로 만든 [채색 산수화](../../Assets/04.Images/UI/HudSkillLandscape.png)와 [청록 물감](../../Assets/04.Images/UI/HudPaintBloom.png)을 두 테마에 연결했다. T/LT를 누르고 떼면 현재 농도에서 0.22초 동안 배경을 전환한다. 사용 가능한 슬롯을 클릭하거나 대응 키를 누르면 아이콘 뒤에서 0.42초 동안 물감이 번진다. 연타 시 같은 효과를 다시 시작한다. 모션 축소 시 번짐 없이 배경만 즉시 교체한다.
+
+화면 클릭 FX(`UICursorClickEffect`)도 청록색 리플 대신 같은 물감 번짐을 쓴다. 그림·크기·시간은 테마 값을 공유한다. UI 컴파일 오류 0건이며, Editor가 Play 중이라 `SkillSlotChargeEffectTests`는 미수행이다. 실제 화면과, 슬롯 클릭 시 번짐 두 개가 겹쳐 보이는 느낌은 사용자 테스트 대기다. 화면 클릭 FX는 기존처럼 모션 축소 설정을 따르지 않는다.
 
 UI 테스트·에디터 프로젝트 보조 컴파일 오류 0건. PNG 투명 모서리와 두 테마의 GUID를 확인했다. 기존 Play 세션은 변경 전 코드로 실행 중이며 새 이미지 임포트·Unity 컴파일·EditMode·화면 검증은 미수행이다. 연속 입력, T/LT 전환과 복귀, 충전, 모션 축소 및 필드 가독성은 사용자 테스트 대기다. [이전 프리뷰](evidence/combat-input-hud/InkHudAlignedUnity.png)와 아래 검증 기록은 원형 패널 반영 전 결과다.
 

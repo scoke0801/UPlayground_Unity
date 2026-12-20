@@ -178,6 +178,69 @@ namespace UPlayGround.UI.Tests
             Assert.That(prompt.activeSelf, Is.True);
         }
 
+        [Test]
+        public void 공용_게이지는_한_칸마다_점등하고_완충하면_양끝을_밝힌다()
+        {
+            var data = new SerializedObject(_rail);
+            var markers = data.FindProperty("_markers");
+            Assert.That(markers.arraySize, Is.EqualTo(2));
+            for (int i = 0; i < markers.arraySize; i++)
+            {
+                var root = (RectTransform)markers.GetArrayElementAtIndex(i).FindPropertyRelative("root").objectReferenceValue;
+                Assert.That(root.gameObject.activeSelf, Is.True);
+                Assert.That(root.anchoredPosition.x, Is.EqualTo((i - .5f) * root.parent.GetComponent<RectTransform>().rect.width / 3f).Within(.01f));
+            }
+            _rail.SetResource(1f, 3f, true);
+            Assert.That(Lit(markers, 0).activeSelf, Is.True);
+            Assert.That(Lit(markers, 1).activeSelf, Is.False);
+            _rail.SetResource(2f, 3f, true);
+            Assert.That(Lit(markers, 1).activeSelf, Is.True);
+            var sparks = ((Graphic)data.FindProperty("_sparks").objectReferenceValue).gameObject;
+            _rail.Tick(1f, false);
+            Assert.That(sparks.activeSelf, Is.False);
+            _rail.SetResource(3f, 3f, true);
+            _rail.SetAbilityState(true, State(false, AbilityActivationResult.Locked));
+            _rail.Tick(2f, false);
+            Assert.That(sparks.activeSelf, Is.True);
+            _rail.Tick(3f, true);
+            Assert.That(sparks.activeSelf, Is.False);
+            foreach (string name in new[] { "Glint_L", "Glint_R" })
+                Assert.That(_rail.transform.Find(name).gameObject.activeSelf, Is.True);
+            _rail.SetResource(2f, 3f, true);
+            _rail.Tick(4f, false);
+            Assert.That(sparks.activeSelf, Is.False);
+            foreach (string name in new[] { "Glint_L", "Glint_R" })
+                Assert.That(_rail.transform.Find(name).gameObject.activeSelf, Is.False);
+        }
+
+        [Test]
+        public void 구름_눈금은_각_칸의_충전과_소비에_따라_별빛과_불티를_전환한다()
+        {
+            var data = new SerializedObject(_rail);
+            var markers = data.FindProperty("_markers");
+            var ends = (Graphic)data.FindProperty("_sparks").objectReferenceValue;
+            for (int i = 0; i < markers.arraySize; i++)
+            {
+                var marker = markers.GetArrayElementAtIndex(i);
+                var root = (RectTransform)marker.FindPropertyRelative("root").objectReferenceValue;
+                var fx = (Graphic)marker.FindPropertyRelative("sparks").objectReferenceValue;
+                Assert.That(root.GetComponent<Image>().sprite.name, Is.EqualTo("Rail_CloudSeal"));
+                Assert.That(fx.material.shader, Is.EqualTo(ends.material.shader));
+                Assert.That(fx.transform.parent, Is.EqualTo(root));
+                _rail.SetResource(i + 1, 3f, true);
+                _rail.Tick(1f, false);
+                Assert.That(fx.gameObject.activeSelf, Is.True);
+                _rail.Tick(2f, true);
+                Assert.That(fx.gameObject.activeSelf, Is.False);
+                Assert.That(Lit(markers, i).activeSelf, Is.True);
+                _rail.SetResource(i, 3f, true);
+                _rail.Tick(3f, false);
+                Assert.That(fx.gameObject.activeSelf, Is.False);
+                Assert.That(Lit(markers, i).activeSelf, Is.False);
+                Assert.That(root.gameObject.activeSelf, Is.True);
+            }
+        }
+
         private Image EnergyFill() =>
             (Image)new SerializedObject(_rail).FindProperty("_energyFill").objectReferenceValue;
 

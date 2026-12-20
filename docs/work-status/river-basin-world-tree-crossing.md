@@ -61,4 +61,6 @@ RiverBasin4km 프리뷰에 생활 시설 5채를 저장했다. 촌장의 집은 
 
 Unity Edit Mode에서 건물 진입 표본 492개와 기존 회랑 표본 1,161개를 확인했다. 지지면 누락과 보행 캡슐 간섭은 모두 0건이다. 실제 TPS 통행과 미술 인수는 사용자 확인 대기다. 이번 배치는 공간과 소품까지이며 거래와 의뢰 기능은 미연동이다. [건물 진입 검사](river-basin-world-tree-crossing/elf-civic-checks.txt) · [기존 회랑 회귀 검사](river-basin-world-tree-crossing/elf-civic-canopy-checks.txt)
 
+**메시 파일 분리.** Git의 100MB 제한 때문에 `ElfCivicDecks`·`ElfCanopyDecks`·`ElfCanopyJoinery` 메시를 파일 하나에 메시 하나씩으로 나눴다. 주 메시는 원래 파일에, 나머지는 같은 이름의 하위 폴더에 있다. 씬이 참조하지 않던 `ElfCanopyJoined_Rail_LOD0~2`는 삭제했다. 메시 본문 일치와 씬 참조 23건은 파일 검사로 확인했고, Unity 화면 확인은 미수행이다. `ElfCanopyDecks`의 원본 난간·널판 LOD0~2(약 113MB)는 비활성 오브젝트에만 연결돼 있으며, 합친 메시를 다시 만드는 원본이라 보존했다. 위 `place`·`elf-canopy`·`join-elf-canopy` 스크립트를 다시 실행하면 합친 대용량 파일이 다시 생기므로 재분리가 필요하다.
+
 [마을 조감](river-basin-world-tree-crossing/civic-placed-overview.jpg) · [촌장의 집](river-basin-world-tree-crossing/civic-placed-chief-front.jpg) · [의뢰소 실내](river-basin-world-tree-crossing/civic-placed-commission-inside.jpg) · [아이템샵 실내](river-basin-world-tree-crossing/civic-placed-shop-inside.jpg) · [대장간 실내](river-basin-world-tree-crossing/civic-placed-smithy-inside.jpg) · [주민 집 실내](river-basin-world-tree-crossing/civic-placed-home-inside.jpg)

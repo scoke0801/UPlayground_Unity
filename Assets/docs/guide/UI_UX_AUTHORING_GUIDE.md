@@ -231,8 +231,8 @@ FPS 표시와 같은 먹선 배경을 HUD의 짧은 이름표와 조작 안내�
 | 확인·실행 | `Submit` | 남쪽 버튼(A / ✕). 항상 "진행" |
 | 취소·뒤로 | `Cancel` | 동쪽 버튼(B / ○). 항상 "한 단계 뒤로". **어느 화면에서든 반드시 동작해야 한다** |
 | 이동 | `Navigate` | D-Pad와 왼쪽 스틱 **양쪽** 지원 |
-| 메인 메뉴 전환 | `MainTabPrevious` / `MainTabNext` | 숄더(LB/RB). 대분류 페이지 이동 |
-| 서브 탭 전환 | `SubTabPrevious` / `SubTabNext` | 트리거(LT/RT). 페이지 내 탭 이동 |
+| 메인 메뉴 전환 | `MainTabPrevious` / `MainTabNext` | 트리거(LT/RT) 또는 Q/E로 대분류 페이지 이동 |
+| 서브 탭 전환 | `SubTabPrevious` / `SubTabNext` | 숄더(LB/RB) 또는 Z/C로 페이지 내 탭 이동 |
 | 공간 지시 | `VirtualCursorMove` | 오른쪽 스틱. 지도처럼 좌표를 직접 가리켜야 할 때만 |
 
 - **`Cancel`로 빠져나갈 수 없는 화면을 만들지 않는다.** 이것이 패드 UI에서 가장 흔하고 치명적인 결함이다.

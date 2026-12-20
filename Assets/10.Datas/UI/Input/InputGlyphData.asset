@@ -29,6 +29,8 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 2d9053eb9447cab4fa35f70225db5c5e, type: 3}
   - controlPath: z
     sprite: {fileID: 21300000, guid: 3079b4fa226369c4a818ee695bfa775f, type: 3}
+  - controlPath: c
+    sprite: {fileID: 21300000, guid: b5f053621a89c5647add397dd05e92d0, type: 3}
   - controlPath: g
     sprite: {fileID: 21300000, guid: d0afd106e7a11e74088a34986f24dd0a, type: 3}
   - controlPath: middleButton

@@ -6,12 +6,11 @@ using UnityEngine.UI;
 namespace UPlayGround.UI.Crafting.EditorTools
 {
     /// <summary>
-    /// 제작 UI(UI_Scene_CraftMenu) 프리팹 초안을 코드로 생성하고 모든 SerializeField를 자동 연결하는 에디터 툴.
+    /// 제작 UI(UI_Scene_CraftMenu) 프리팹을 코드로 생성하고 모든 SerializeField를 자동 연결하는 에디터 툴.
     ///
     /// - 기존 UI_Scene_CraftMenu.prefab의 루트/스크립트(guid)는 유지한 채, 자식 계층만 재구성한다.
     /// - 레시피 슬롯 / 재료 슬롯 서브 프리팹도 함께 생성해 참조를 연결한다.
-    /// - 재실행 가능(idempotent): 실행할 때마다 자식을 지우고 동일한 초안으로 다시 만든다.
-    /// - 시안 재현이 아니라 "동작하는 회색 초안"이 목표. 색/스프라이트/폰트는 Unity에서 다듬는다.
+    /// - 가방과 같은 종이·붓결·입력 아이콘을 연결한다.
     /// </summary>
     public static class UICraftMenuPrefabBuilder
     {
@@ -19,18 +18,15 @@ namespace UPlayGround.UI.Crafting.EditorTools
         private const string RecipeSlotPrefabPath = "Assets/03.Prefabs/UI/Scene/Craft/UICraftingRecipeSlot.prefab";
         private const string IngrSlotPrefabPath   = "Assets/03.Prefabs/UI/Scene/Craft/UICraftingIngredientSlot.prefab";
 
-        // ──── 색상 팔레트(초안용) ────
-        private static readonly Color Dim        = new Color(0f, 0f, 0f, 0.6f);
-        private static readonly Color WindowBg   = new Color(0.07f, 0.09f, 0.12f, 0.98f);
-        private static readonly Color PanelBg    = new Color(0.11f, 0.14f, 0.18f, 1f);
-        private static readonly Color SlotBg     = new Color(0.16f, 0.19f, 0.24f, 1f);
-        private static readonly Color BtnBg      = new Color(0.20f, 0.28f, 0.34f, 1f);
-        private static readonly Color AccentBtn  = new Color(0.18f, 0.45f, 0.55f, 1f);
+        private static readonly Color Ink = new Color32(32, 35, 49, 255);
+        private static readonly Color Red = new Color32(174, 51, 40, 255);
+        private static readonly Color Gold = new Color32(255, 217, 144, 255);
+        private static readonly Color BtnBg      = new Color(0.28f, 0.28f, 0.31f, 1f);
+        private static readonly Color AccentBtn  = new Color(0.70f, 0.21f, 0.14f, 1f);
         private static readonly Color TextMain   = new Color(0.90f, 0.92f, 0.95f, 1f);
-        private static readonly Color TextSub    = new Color(0.65f, 0.70f, 0.76f, 1f);
-        private static readonly Color Green      = new Color(0.30f, 0.85f, 0.40f, 1f);
+        private static readonly Color TextSub    = new Color(0.79f, 0.83f, 0.89f, 1f);
+        private static readonly Color Green      = new Color32(25, 99, 74, 255);
 
-        private static Sprite UISprite => AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
 
         public static void Build()
         {
@@ -58,49 +54,36 @@ namespace UPlayGround.UI.Crafting.EditorTools
 
                 ClearChildren(root.transform);
 
-                // ── 딤 배경 ──
-                var dim = NewUI("Dim", root.transform);
-                Stretch(dim);
-                AddImage(dim, Dim);
-
-                // ── 윈도우 (전체 화면) ──
                 var window = NewUI("Window", root.transform);
                 Stretch(window);
-                AddImage(window, WindowBg, UISprite, sliced: true);
-                var winV = AddVLG(window, spacing: 8, pad: 16);
-                winV.childForceExpandHeight = false;
-
-                // ── 헤더 ──
-                var header = NewUI("Header", window.transform);
-                SetHeight(header, 64);
-                var headerTitle = NewUI("Title", header.transform);
-                Stretch(headerTitle);
-                AddText(headerTitle, "제작", 34, TextMain, TextAlignmentOptions.Center);
-                var btnClose = MakeButton("BtnClose", header.transform, "X", out _);
-                AnchorTopRight(Rt(btnClose.gameObject), 48, 48);
-
-                // ── 본문(좌/우 분할) ──
+                MenuBodyArt.Paper(AddImage(window, Color.white));
                 var body = NewUI("Body", window.transform);
-                AddFlexible(body, flexH: 1);
-                var bodyH = AddHLG(body, spacing: 12, pad: 0);
-                bodyH.childForceExpandHeight = true;
+                Stretch(body);
+                AddHLG(body, spacing: 0, pad: 0);
 
-                // ================= 좌측 =================
                 var left = NewUI("LeftPanel", body.transform);
-                AddImage(left, PanelBg, UISprite, sliced: true);
-                AddFlexibleW(left, 2f);
-                var leftV = AddVLG(left, spacing: 8, pad: 10);
-                leftV.childForceExpandHeight = false;
+                AddFlexibleW(left, 52f);
+                AddVLG(left, spacing: 14, pad: 26);
+                var header = NewUI("Header", left.transform);
+                SetHeight(header, 84);
+                AddHLG(header, spacing: 10, pad: 0);
+                var title = AddText(NewUI("Title", header.transform), "제작", 42, Ink, TextAlignmentOptions.Left);
+                title.fontStyle = FontStyles.Bold;
+                AddFlexibleW(title.gameObject, 1f);
+                var btnClose = MakeButton("BtnClose", header.transform, "닫기", out _);
+                SetWidth(btnClose.gameObject, 160);
 
-                // 탭 5개
                 var tabs = NewUI("Tabs", left.transform);
-                SetHeight(tabs, 44);
-                AddHLG(tabs, spacing: 4, pad: 0).childForceExpandWidth = true; // 5개 균등 분할
+                SetHeight(tabs, 68);
+                var tabLayout = AddHLG(tabs, spacing: 4, pad: 0);
+                tabLayout.childForceExpandWidth = true;
+                tabLayout.padding = new RectOffset(110, 110, 0, 0);
                 var tabAll        = MakeTab("TabAll",        tabs.transform, "전체");
                 var tabConsumable = MakeTab("TabConsumable", tabs.transform, "소비");
                 var tabEquipment  = MakeTab("TabEquipment",  tabs.transform, "장비");
                 var tabMaterial   = MakeTab("TabMaterial",   tabs.transform, "재료");
                 var tabSpecial    = MakeTab("TabSpecial",    tabs.transform, "특수");
+                MenuBodyArt.SubTabKeys(tabs.transform, 46);
 
                 // 탭 그룹(단일 선택 관리) — 배치 순서는 UI_Scene_CraftMenu.TabCategories와 반드시 일치
                 var tabGroup = tabs.AddComponent<UITabGroup>();
@@ -111,54 +94,80 @@ namespace UPlayGround.UI.Crafting.EditorTools
                 AddFlexible(recipeScroll, flexH: 1);
                 var recipeContent = BuildVerticalScroll(recipeScroll, out _);
 
+                var empty = NewUI("EmptyState", recipeScroll.transform);
+                Stretch(empty);
+                var emptyLayout = AddVLG(empty, spacing: 12, pad: 24);
+                emptyLayout.childAlignment = TextAnchor.MiddleCenter;
+                var emptyView = empty.AddComponent<UIEmptyStateView>();
+                emptyView.Configure(
+                    AddText(NewUI("Title", empty.transform), "", 28, Ink, TextAlignmentOptions.Center),
+                    AddText(NewUI("Hint", empty.transform), "", 22, Ink, TextAlignmentOptions.Center));
+                empty.SetActive(false);
+
                 // ================= 우측 =================
                 var right = NewUI("RightColumn", body.transform);
-                AddFlexibleW(right, 3f);
-                var rightV = AddVLG(right, spacing: 8, pad: 0);
+                AddFlexibleW(right, 48f);
+                MenuBodyArt.Detail(AddImage(right, Color.white));
+                var rightV = AddVLG(right, spacing: 12, pad: 26);
                 rightV.childForceExpandHeight = false;
 
                 // 상세 패널(선택 전 비활성)
                 var detail = NewUI("DetailPanel", right.transform);
-                AddImage(detail, PanelBg, UISprite, sliced: true);
                 AddFlexible(detail, flexH: 1);
-                var detailV = AddVLG(detail, spacing: 8, pad: 14);
-                detailV.childForceExpandHeight = false;
+                var detailScroll = BuildVerticalScroll(detail, out _);
+                var detailRect = detail.GetComponent<ScrollRect>();
+                detailRect.viewport.offsetMax = new Vector2(-28, 0);
+                var track = NewUI("ScrollBar", detail.transform);
+                Stretch(track);
+                Rt(track).anchorMin = new Vector2(1, 0);
+                Rt(track).sizeDelta = new Vector2(24, 0);
+                AddImage(track, Color.clear);
+                var handle = NewUI("Handle", track.transform);
+                Stretch(handle);
+                Rt(handle).sizeDelta = new Vector2(-18, 0);
+                var bar = track.AddComponent<Scrollbar>();
+                bar.targetGraphic = AddImage(handle, Gold);
+                bar.handleRect = Rt(handle);
+                bar.direction = Scrollbar.Direction.BottomToTop;
+                detailRect.verticalScrollbar = bar;
+                detailRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+                detailScroll.GetComponent<VerticalLayoutGroup>().spacing = 22;
 
                 // 결과 행: 아이콘 + (이름/배지)
-                var resultRow = NewUI("ResultRow", detail.transform);
-                SetHeight(resultRow, 110);
+                var resultRow = NewUI("ResultRow", detailScroll.transform);
+                SetHeight(resultRow, 168);
                 AddHLG(resultRow, spacing: 12, pad: 0);
                 var resultIconGo = NewUI("ResultIcon", resultRow.transform);
-                SetWidth(resultIconGo, 110);
-                AddImage(resultIconGo, SlotBg, UISprite, sliced: true);
+                SetWidth(resultIconGo, 168);
                 var resultIconImageGo = NewUI("ResultIconImage", resultIconGo.transform);
-                InsetStretch(Rt(resultIconImageGo), 6);
+                InsetStretch(Rt(resultIconImageGo), 8);
                 var imgResultIcon = AddImage(resultIconImageGo, Color.white);
+                imgResultIcon.preserveAspect = true;
                 var nameCol = NewUI("NameCol", resultRow.transform);
                 AddFlexibleW(nameCol, 1f);
                 AddVLG(nameCol, spacing: 4, pad: 4);
-                var txtResultName   = AddText(NewUI("ResultName", nameCol.transform), "결과 아이템", 28, TextMain, TextAlignmentOptions.Left);
-                SetHeight(txtResultName.gameObject, 40);
-                var txtCategoryBadge = AddText(NewUI("CategoryBadge", nameCol.transform), "장비", 20, Green, TextAlignmentOptions.Left);
-                SetHeight(txtCategoryBadge.gameObject, 26);
+                var txtResultName   = AddText(NewUI("ResultName", nameCol.transform), "결과 아이템", 35, TextMain, TextAlignmentOptions.Left);
+                SetHeight(txtResultName.gameObject, 68);
+                var txtCategoryBadge = AddText(NewUI("CategoryBadge", nameCol.transform), "장비", 22, Gold, TextAlignmentOptions.Left);
+                SetHeight(txtCategoryBadge.gameObject, 52);
+                MenuBodyArt.Divider(detailScroll.transform, "ResultRule");
 
-                var txtDescription = AddText(NewUI("Description", detail.transform), "아이템 설명", 20, TextSub, TextAlignmentOptions.TopLeft);
-                SetHeight(txtDescription.gameObject, 56);
+                var txtDescription = AddText(NewUI("Description", detailScroll.transform), "아이템 설명", 20, TextSub, TextAlignmentOptions.TopLeft);
+                txtDescription.enableAutoSizing = false;
+                txtDescription.fontSize = 35;
 
-                AddText(NewUI("IngredientTitle", detail.transform), "필요 재료", 22, TextMain, TextAlignmentOptions.Left);
+                MenuBodyArt.Divider(detailScroll.transform, "IngredientRule");
+                AddText(NewUI("IngredientTitle", detailScroll.transform), "필요 재료    (보유 / 필요)", 22, Gold, TextAlignmentOptions.Left);
 
                 // 재료 컨테이너
-                var ingrBox = NewUI("IngredientBox", detail.transform);
-                AddImage(ingrBox, SlotBg, UISprite, sliced: true);
-                AddFlexible(ingrBox, flexH: 1);
-                var ingrContent = NewUI("Content", ingrBox.transform);
-                Stretch(ingrContent);
+                var ingrContent = NewUI("IngredientBox", detailScroll.transform);
+
                 var ingrVlg = AddVLG(ingrContent, spacing: 4, pad: 8);
                 ingrVlg.childForceExpandHeight = false;
                 ingrVlg.childAlignment = TextAnchor.UpperCenter;
 
                 // 비용 / 시간
-                var costRow = NewUI("CostRow", detail.transform);
+                var costRow = NewUI("CostRow", detailScroll.transform);
                 SetHeight(costRow, 40);
                 AddHLG(costRow, spacing: 20, pad: 0);
                 var txtCost     = AddText(NewUI("Cost", costRow.transform), "비용 0 G", 22, TextMain, TextAlignmentOptions.Left);
@@ -168,40 +177,40 @@ namespace UPlayGround.UI.Crafting.EditorTools
 
                 // 하단 조작 패널
                 var bottom = NewUI("BottomPanel", right.transform);
-                AddImage(bottom, PanelBg, UISprite, sliced: true);
-                SetHeight(bottom, 140);
+                SetHeight(bottom, 192);
                 var bottomV = AddVLG(bottom, spacing: 8, pad: 12);
                 bottomV.childForceExpandHeight = false;
 
                 // 수량 + 제작 행
                 var qtyRow = NewUI("QtyRow", bottom.transform);
-                SetHeight(qtyRow, 60);
+                SetHeight(qtyRow, 96);
                 AddHLG(qtyRow, spacing: 8, pad: 0);
                 var qtyLabel = AddText(NewUI("QtyLabel", qtyRow.transform), "제작 수량", 22, TextSub, TextAlignmentOptions.Center);
-                SetWidth(qtyLabel.gameObject, 120);
+                SetWidth(qtyLabel.gameObject, 170);
                 var btnMinus = MakeButton("BtnMinus", qtyRow.transform, "-", out _);
-                SetWidth(btnMinus.gameObject, 60);
+                SetWidth(btnMinus.gameObject, 104);
                 var txtQtyGo = NewUI("QtyValue", qtyRow.transform);
                 SetWidth(txtQtyGo, 90);
-                AddImage(txtQtyGo, SlotBg, UISprite, sliced: true);
                 var txtQty = AddText(NewUI("Value", txtQtyGo.transform), "1", 26, TextMain, TextAlignmentOptions.Center);
                 Stretch(txtQty.gameObject);
                 var btnPlus = MakeButton("BtnPlus", qtyRow.transform, "+", out _);
-                SetWidth(btnPlus.gameObject, 60);
-                var btnMax = MakeButton("BtnMax", qtyRow.transform, "MAX", out _);
-                SetWidth(btnMax.gameObject, 90);
+                SetWidth(btnPlus.gameObject, 104);
+                var btnMax = MakeButton("BtnMax", qtyRow.transform, "최대", out _);
+                SetWidth(btnMax.gameObject, 156);
                 var btnCraft = MakeButton("BtnCraft", qtyRow.transform, "제작", out var txtCraftButton, AccentBtn);
                 AddFlexibleW(btnCraft.gameObject, 1f);
 
                 // 진행 바 행
                 var progRow = NewUI("ProgressRow", bottom.transform);
                 AddFlexible(progRow, flexH: 1);
+                AddHLG(progRow, spacing: 20, pad: 0);
                 var barBgGo = NewUI("BarBg", progRow.transform);
-                Stretch(barBgGo);
-                AddImage(barBgGo, SlotBg, UISprite, sliced: true);
+                AddFlexibleW(barBgGo, 1);
+                MenuBodyArt.Brush(AddImage(barBgGo, Color.white), false);
                 var barFillGo = NewUI("BarFill", barBgGo.transform);
                 Stretch(barFillGo);
-                var imgProgressBar = AddImage(barFillGo, AccentBtn, UISprite, sliced: true);
+                var imgProgressBar = AddImage(barFillGo, Color.white);
+                MenuBodyArt.Brush(imgProgressBar, true);
                 imgProgressBar.type = Image.Type.Filled;
                 imgProgressBar.fillMethod = Image.FillMethod.Horizontal;
                 imgProgressBar.fillAmount = 0f;
@@ -209,10 +218,10 @@ namespace UPlayGround.UI.Crafting.EditorTools
                 Stretch(percentGo);
                 var txtProgressPercent = AddText(percentGo, "0%", 20, TextMain, TextAlignmentOptions.Center);
                 txtProgressPercent.raycastTarget = false;
-                var statusGo = NewUI("StatusText", barBgGo.transform);
-                AnchorRight(Rt(statusGo), 160, 30);
-                var txtCraftStatus = AddText(statusGo, "대기 중", 18, TextSub, TextAlignmentOptions.Right);
-                txtCraftStatus.raycastTarget = false;
+                barBgGo.SetActive(false);
+                var statusGo = NewUI("StatusText", progRow.transform);
+                SetWidth(statusGo, 410);
+                var txtCraftStatus = AddText(statusGo, "", 19, Gold, TextAlignmentOptions.Right);
 
                 // 3) 필드 자동 연결
                 var so = new SerializedObject(menu);
@@ -235,6 +244,7 @@ namespace UPlayGround.UI.Crafting.EditorTools
                 SetRef(so, "_btnQtyPlus",      btnPlus);
                 SetRef(so, "_btnQtyMax",       btnMax);
                 SetRef(so, "_txtQty",          txtQty);
+                SetRef(so, "_progressRoot",    barBgGo);
                 SetRef(so, "_imgProgressBar",  imgProgressBar);
                 SetRef(so, "_txtProgressPercent", txtProgressPercent);
                 SetRef(so, "_txtCraftStatus",  txtCraftStatus);
@@ -242,15 +252,13 @@ namespace UPlayGround.UI.Crafting.EditorTools
                 so.ApplyModifiedPropertiesWithoutUndo();
 
                 PrefabUtility.SaveAsPrefabAsset(root, MainPrefabPath);
-                Debug.Log("[CraftBuilder] UI_Scene_CraftMenu 프리팹 초안 생성 완료.");
+                Debug.Log("[CraftBuilder] UI_Scene_CraftMenu 프리팹 생성 완료.");
             }
             finally
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
 
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
             Selection.activeObject = AssetDatabase.LoadAssetAtPath<GameObject>(MainPrefabPath);
         }
 
@@ -260,30 +268,37 @@ namespace UPlayGround.UI.Crafting.EditorTools
         private static UICraftingRecipeSlot BuildRecipeSlotPrefab()
         {
             var go = NewUI("UICraftingRecipeSlot", null);
-            SetHeight(go, 64);
-            AddImage(go, SlotBg, UISprite, sliced: true);
+            SetHeight(go, 132);
+            MenuBodyArt.Card(AddImage(go, Color.white));
+            go.AddComponent<Button>().transition = Selectable.Transition.None;
             var slot = go.AddComponent<UICraftingRecipeSlot>();
             AddHLG(go, spacing: 8, pad: 8);
 
             var iconGo = NewUI("Icon", go.transform);
-            SetWidth(iconGo, 48);
+            SetWidth(iconGo, 76);
             var img = AddImage(iconGo, new Color(1, 1, 1, 1));
+            img.preserveAspect = true;
 
-            var name = AddText(NewUI("Name", go.transform), "레시피", 22, TextMain, TextAlignmentOptions.Left);
+            var name = AddText(NewUI("Name", go.transform), "레시피", 24, Ink, TextAlignmentOptions.Left);
             AddFlexibleW(name.gameObject, 1f);
 
             var status = AddText(NewUI("Status", go.transform), "제작 가능", 18, Green, TextAlignmentOptions.Right);
-            SetWidth(status.gameObject, 120);
+            SetWidth(status.gameObject, 210);
 
             var dotGo = NewUI("CraftableDot", go.transform);
-            SetWidth(dotGo, 16);
+            SetWidth(dotGo, 5);
             var dot = AddImage(dotGo, Green);
 
             var overlay = NewUI("SelectOverlay", go.transform);
             Stretch(overlay);
-            var overlayImg = AddImage(overlay, new Color(0.35f, 0.75f, 0.85f, 0.18f));
+            var overlayImg = AddImage(overlay, new Color(0.7f, 0.2f, 0.14f, 0.08f));
             overlayImg.raycastTarget = false;
             overlay.AddComponent<LayoutElement>().ignoreLayout = true; // HLG 레이아웃에서 제외(오버레이)
+            var stripe = NewUI("Selection", overlay.transform);
+            Stretch(stripe);
+            Rt(stripe).anchorMax = new Vector2(0, 1);
+            Rt(stripe).sizeDelta = new Vector2(7, 0);
+            AddImage(stripe, Red).raycastTarget = false;
             overlay.transform.SetAsFirstSibling();
             overlay.SetActive(false);
 
@@ -291,6 +306,8 @@ namespace UPlayGround.UI.Crafting.EditorTools
             SetRef(so, "_imgResultIcon", img);
             SetRef(so, "_txtRecipeName", name);
             SetRef(so, "_imgCraftable",  dot);
+            SetColor(so, "_colorCraftable", Green);
+            SetColor(so, "_colorStatusFail", Red);
             SetRef(so, "_txtStatus",     status);
             SetRef(so, "_selectOverlay", overlay);
             so.ApplyModifiedPropertiesWithoutUndo();
@@ -303,31 +320,25 @@ namespace UPlayGround.UI.Crafting.EditorTools
         private static UICraftingIngredientSlot BuildIngredientSlotPrefab()
         {
             var go = NewUI("UICraftingIngredientSlot", null);
-            SetHeight(go, 48);
+            SetHeight(go, 82);
             var slot = go.AddComponent<UICraftingIngredientSlot>();
             AddHLG(go, spacing: 8, pad: 6);
 
             var iconGo = NewUI("Icon", go.transform);
-            SetWidth(iconGo, 40);
+            SetWidth(iconGo, 70);
             var img = AddImage(iconGo, new Color(1, 1, 1, 1));
+            img.preserveAspect = true;
 
             var name = AddText(NewUI("Name", go.transform), "재료", 20, TextMain, TextAlignmentOptions.Left);
             AddFlexibleW(name.gameObject, 1f);
 
-            var countBgGo = NewUI("CountBg", go.transform);
-            SetWidth(countBgGo, 90);
-            var countBg = AddImage(countBgGo, new Color(0.2f, 0.8f, 0.3f, 0.85f), UISprite, sliced: true);
-            var count = AddText(NewUI("Count", countBgGo.transform), "0/0", 20, TextMain, TextAlignmentOptions.Center);
-            Stretch(count.gameObject);
+            var count = AddText(NewUI("Count", go.transform), "", 20, TextMain, TextAlignmentOptions.Right);
+            SetWidth(count.gameObject, 474);
 
             var so = new SerializedObject(slot);
             SetRef(so, "_imgIcon",    img);
             SetRef(so, "_txtName",    name);
             SetRef(so, "_txtCount",   count);
-            SetRef(so, "_imgCountBg", countBg);
-            SetColor(so, "_colorSufficientBg", new Color(0.2f, 0.8f, 0.3f, 0.85f));
-            SetColor(so, "_colorInsufficientBg", new Color(0.9f, 0.25f, 0.25f, 0.85f));
-            SetColor(so, "_colorCountText", TextMain);
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var asset = PrefabUtility.SaveAsPrefabAsset(go, IngrSlotPrefabPath);
@@ -380,22 +391,10 @@ namespace UPlayGround.UI.Crafting.EditorTools
             rt.anchoredPosition = new Vector2(-8, -8);
         }
 
-        private static void AnchorRight(RectTransform rt, float w, float h)
-        {
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 0.5f);
-            rt.sizeDelta = new Vector2(w, h);
-            rt.anchoredPosition = new Vector2(-8, 0);
-        }
-
-        private static Image AddImage(GameObject go, Color color, Sprite sprite = null, bool sliced = false)
+        private static Image AddImage(GameObject go, Color color)
         {
             var img = go.AddComponent<Image>();
             img.color = color;
-            if (sprite != null)
-            {
-                img.sprite = sprite;
-                img.type = sliced ? Image.Type.Sliced : Image.Type.Simple;
-            }
             return img;
         }
 
@@ -406,14 +405,21 @@ namespace UPlayGround.UI.Crafting.EditorTools
             t.fontSize = size;
             t.color = color;
             t.alignment = align;
-            if (TMP_Settings.defaultFontAsset != null) t.font = TMP_Settings.defaultFontAsset;
+            t.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+                AssetDatabase.GUIDToAssetPath("e88fd27ae7a659a499a5588366bd6a47"));
+            t.fontSizeMax = size < 40 ? size * 1.65f : 56f;
+            t.fontSizeMin = Mathf.Min(26f, t.fontSizeMax);
+            t.enableAutoSizing = true;
+            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.raycastTarget = false;
             return t;
         }
 
         private static Button MakeButton(string name, Transform parent, string label, out TextMeshProUGUI labelText, Color? bg = null)
         {
             var go = NewUI(name, parent);
-            var img = AddImage(go, bg ?? BtnBg, UISprite, sliced: true);
+            var img = AddImage(go, Color.white);
+            MenuBodyArt.Brush(img, bg == AccentBtn);
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
             var lblGo = NewUI("Label", go.transform);
@@ -428,16 +434,30 @@ namespace UPlayGround.UI.Crafting.EditorTools
         {
             var btn = MakeButton(name, parent, label, out var lbl, BtnBg);
 
-            // 선택 시 배경=AccentBtn/라벨=TextMain, 비선택 시 배경=BtnBg/라벨=TextSub
+            btn.image.color = Color.clear;
+            lbl.color = Ink;
             var tab = btn.gameObject.AddComponent<UITabButton>();
             tab.Configure(
                 btn,
                 btn.targetGraphic as Image,
                 lbl,
-                normalBg:     BtnBg,
-                selectedBg:   AccentBtn,
-                normalText:   TextSub,
+                normalBg:     Color.clear,
+                selectedBg:   Color.white,
+                normalText:   Ink,
                 selectedText: TextMain);
+            var line = NewUI("Selected", btn.transform);
+            Stretch(line);
+            Rt(line).anchorMin = new Vector2(.12f, 0);
+            Rt(line).anchorMax = new Vector2(.88f, 0);
+            Rt(line).sizeDelta = new Vector2(0, 10);
+            MenuBodyArt.Brush(AddImage(line, Color.white), true);
+            line.SetActive(false);
+            // 공통 팝업 색이 종이 위의 탭 글자를 덮지 않도록 밑줄만 전환한다.
+            var style = new SerializedObject(tab);
+            style.FindProperty("_tintBackground").boolValue = false;
+            style.FindProperty("_tintLabel").boolValue = false;
+            SetRef(style, "_selectedIndicator", line);
+            style.ApplyModifiedPropertiesWithoutUndo();
             return tab;
         }
 
@@ -483,27 +503,29 @@ namespace UPlayGround.UI.Crafting.EditorTools
         private static void AddFlexible(GameObject go, float flexH)
         {
             var le = go.GetComponent<LayoutElement>() ?? go.AddComponent<LayoutElement>();
+            le.minHeight = le.preferredHeight = 0;
             le.flexibleHeight = flexH;
         }
 
         private static void AddFlexibleW(GameObject go, float flexW)
         {
             var le = go.GetComponent<LayoutElement>() ?? go.AddComponent<LayoutElement>();
+            le.minWidth = le.preferredWidth = 0;
             le.flexibleWidth = flexW;
         }
 
         /// <summary> ScrollRect + Viewport(Mask) + Content(VLG+Fitter) 구성. Content Transform 반환. </summary>
         private static GameObject BuildVerticalScroll(GameObject scrollGo, out ScrollRect scrollRect)
         {
-            AddImage(scrollGo, new Color(0.05f, 0.06f, 0.08f, 1f), UISprite, sliced: true);
+            AddImage(scrollGo, Color.clear);
             scrollRect = scrollGo.AddComponent<ScrollRect>();
             scrollRect.horizontal = false;
             scrollRect.vertical = true;
+            scrollRect.scrollSensitivity = 42f;
             scrollRect.movementType = ScrollRect.MovementType.Clamped;
 
             var viewport = NewUI("Viewport", scrollGo.transform);
             Stretch(viewport);
-            var vpImg = AddImage(viewport, new Color(1, 1, 1, 0.01f));
             viewport.AddComponent<RectMask2D>();
 
             var content = NewUI("Content", viewport.transform);
@@ -513,7 +535,7 @@ namespace UPlayGround.UI.Crafting.EditorTools
             crt.pivot = new Vector2(0.5f, 1f);
             crt.anchoredPosition = Vector2.zero;
             crt.sizeDelta = new Vector2(0, 0);
-            var cv = AddVLG(content, spacing: 4, pad: 6);
+            var cv = AddVLG(content, spacing: 10, pad: 6);
             cv.childForceExpandHeight = false;
             var fitter = content.AddComponent<ContentSizeFitter>();
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;

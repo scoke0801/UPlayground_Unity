@@ -129,6 +129,7 @@ namespace UPlayGround.UI
         private readonly Dictionary<int,          MinimapEntityIcon> _userMarkerIconMap   = new();
 
         // 카테고리별 표시 여부 (범례/필터). 기본 전부 표시.
+        private TextMeshProUGUI _filterAction;
         private readonly Dictionary<MapMarkerCategory, bool> _categoryVisible = new();
 
         // 우클릭으로 마커를 제거할 때 사용하는 픽셀 거리 임계값
@@ -162,7 +163,11 @@ namespace UPlayGround.UI
             BindToggle(_toggleNpc,    MapMarkerCategory.Npc);
             BindToggle(_toggleStatic, MapMarkerCategory.StaticMarker);
             // 유저 마커는 범례/필터에서 제외한다(우클릭 배치 기능은 유지, 항상 표시).
-            if (_clearAllButton != null) _clearAllButton.onClick.AddListener(OnClearAllFilters);
+            if (_clearAllButton != null)
+            {
+                _filterAction = _clearAllButton.GetComponentInChildren<TextMeshProUGUI>(true);
+                _clearAllButton.onClick.AddListener(OnClearAllFilters);
+            }
 
             HookBrowseUI();
 
@@ -298,17 +303,6 @@ namespace UPlayGround.UI
             _fogOverlay.Release();
         }
 
-        protected override void RegisterInputEvents()
-        {
-            Svc.Input.RegisterInputEvent(InputMapNames.UI, UIAction.Map,
-                null, OnPerformedMap, null, null, null, InputLayer.Level_1);
-        }
-
-        protected override void UnRegisterInputEvents()
-        {
-            Svc.Input?.UnRegisterInputEvent(InputMapNames.UI, UIAction.Map,
-                null, OnPerformedMap, null);
-        }
 
         private void LateUpdate()
         {
@@ -412,17 +406,26 @@ namespace UPlayGround.UI
         {
             if (toggle == null) return;
             toggle.SetIsOnWithoutNotify(true);
-            toggle.onValueChanged.AddListener(v => SetCategoryVisible(category, v));
+            toggle.onValueChanged.AddListener(v =>
+            {
+                SetCategoryVisible(category, v);
+                if (_filterAction != null)
+                    _filterAction.text = HasVisibleFilter ? "전체 해제" : "전체 표시";
+            });
         }
+
+        private bool HasVisibleFilter =>
+            Cat(MapMarkerCategory.Player) || Cat(MapMarkerCategory.QuestTarget) ||
+            Cat(MapMarkerCategory.Enemy) || Cat(MapMarkerCategory.Npc) || Cat(MapMarkerCategory.StaticMarker);
 
         private void OnClearAllFilters()
         {
-            // 모든 토글 끄기 → 각 콜백이 카테고리를 숨김 처리
-            if (_togglePlayer != null) _togglePlayer.isOn = false;
-            if (_toggleQuest  != null) _toggleQuest.isOn  = false;
-            if (_toggleEnemy  != null) _toggleEnemy.isOn  = false;
-            if (_toggleNpc    != null) _toggleNpc.isOn    = false;
-            if (_toggleStatic != null) _toggleStatic.isOn = false;
+            bool show = !HasVisibleFilter;
+            if (_togglePlayer != null) _togglePlayer.isOn = show;
+            if (_toggleQuest != null) _toggleQuest.isOn = show;
+            if (_toggleEnemy != null) _toggleEnemy.isOn = show;
+            if (_toggleNpc != null) _toggleNpc.isOn = show;
+            if (_toggleStatic != null) _toggleStatic.isOn = show;
         }
 
         // ── 지역 정보 ────────────────────────────────────────────
@@ -433,10 +436,8 @@ namespace UPlayGround.UI
 
             // 상단 헤더는 continentName을 표시하되, showContinentName 플래그가 허용한 지역만 노출(끄면 빈 문자열).
             if (_headerRegionText != null)
-                _headerRegionText.text = _regionInfo != null
-                                         && _regionInfo.showContinentName
-                    ? regionLabel
-                    : string.Empty;
+                _headerRegionText.text = _regionInfo != null && _regionInfo.showContinentName &&
+                                         !string.IsNullOrWhiteSpace(regionLabel) ? regionLabel : "지도";
 
             if (_regionNameText != null) _regionNameText.text = regionLabel;
 
@@ -563,9 +564,23 @@ namespace UPlayGround.UI
             ZoomAtMouse(_currentZoom + e.scrollDelta.y * _scrollZoomSpeed, e.position);
         }
 
+        internal override bool HasMenuOverlay =>
+            (_confirmPanel != null && _confirmPanel.activeSelf)
+            || (_regionDetailPanel != null && _regionDetailPanel.activeSelf);
+
+        public override bool PerformBackFunction()
+        {
+            if (_confirmPanel != null && _confirmPanel.activeSelf)
+                HideConfirm();
+            else if (_regionDetailPanel != null && _regionDetailPanel.activeSelf)
+                HideRegionDetail();
+            else
+                return base.PerformBackFunction();
+            return true;
+        }
+
         private void OnCloseClicked() => UISvc.UI.HideUI(UIKeyType.Map);
 
-        private void OnPerformedMap(InputAction.CallbackContext obj) => UISvc.UI.HideUI(UIKeyType.Map);
 
         // ── 플레이어 아이콘 ──────────────────────────────────────
 

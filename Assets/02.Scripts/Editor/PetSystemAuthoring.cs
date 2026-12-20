@@ -94,8 +94,6 @@ namespace UPlayGround.EditorTools
             var uiDatabase = FindSingle<UIPrefabDatabase>();
             if (!uiDatabase.HasKey(UI_Scene_PetMenu.UIKey))
                 uiDatabase.AddPrefab(UI_Scene_PetMenu.UIKey, menu, CanvasLayer.Scene, "동행 펫과 외형 선택");
-            AddMenuButton();
-            RepairMenuFooter();
             RegisterAddress(catalog, PetManager.CatalogKey);
             RegisterAddress(drops, GroundDropManager.SettingsKey);
             foreach (var asset in new ScriptableObject[] { follow, loot, animation, actorDefinition, definition, catalog, drops, actorDatabase, uiDatabase })
@@ -217,32 +215,6 @@ namespace UPlayGround.EditorTools
             finally { UnityEngine.Object.DestroyImmediate(root); }
         }
 
-        private static void AddMenuButton()
-        {
-            const string path = "Assets/03.Prefabs/UI/HUD/UI_Scene_MenuPanel.prefab";
-            string original = File.ReadAllText(path).Replace("\r\n", "\n");
-            var root = PrefabUtility.LoadPrefabContents(path);
-            try
-            {
-                var menu = root.GetComponent<UI_Scene_MenuPanel>();
-                var serialized = new SerializedObject(menu);
-                var previous = serialized.FindProperty("_petButton").objectReferenceValue as Button;
-                if (previous != null && (previous.name == "PetMenuButton" || previous.name == "PetButton")) return;
-                if (previous != null) throw new InvalidOperationException("기존 펫 메뉴 버튼은 자동 교체하지 않습니다.");
-                var exit = (Button)serialized.FindProperty("_exitButton").objectReferenceValue;
-                var tile = UnityEngine.Object.Instantiate(exit.gameObject, exit.transform.parent);
-                tile.name = "PetMenuButton";
-                foreach (var text in tile.GetComponentsInChildren<TextMeshProUGUI>(true)) text.text = "동행 펫";
-                var button = tile.GetComponent<Button>();
-                button.onClick = new Button.ButtonClickedEvent();
-                SetReference(menu, "_petButton", button);
-                var rect = (RectTransform)tile.transform;
-                rect.anchoredPosition = ((RectTransform)exit.transform).anchoredPosition + new Vector2(-220f, 0f);
-                PrefabUtility.SaveAsPrefabAsset(root, path);
-            }
-            finally { PrefabUtility.UnloadPrefabContents(root); }
-            PreserveMenuObjects(path, original);
-        }
 
         /// <summary>기존 오브젝트의 값과 순서를 보존하고 새 버튼의 참조 두 곳만 반영한다.</summary>
         private static void PreserveMenuObjects(string path, string original)

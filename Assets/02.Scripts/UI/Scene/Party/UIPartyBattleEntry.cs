@@ -18,14 +18,13 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI    _characterNameText;
         [SerializeField] private TextMeshProUGUI    _characterLevelText;
         [SerializeField] private GameObject         _partyOrderRoot;
+        [SerializeField] private GameObject         _activeBadge;
         [SerializeField] private TextMeshProUGUI    _partyOrderText;
 
-        [SerializeField] private Image      _weaponIcon;
         [SerializeField] private GameObject _selectedImage;
         [SerializeField] private Button     _slotButton;
 
         [Header("HP")]
-        [SerializeField] private Image           _hpFill;
         [SerializeField] private TextMeshProUGUI _hpText;
         [SerializeField] private GameObject      _deadText;   // "전투 불능"
 
@@ -46,31 +45,31 @@ namespace UPlayGround.UI
             _slotButton?.onClick.AddListener(OnSlotButtonClicked);
         }
 
-        public void Bind(CharacterActorType type, PartyMemberDataSO memberData, int slotIndex, bool canRemove)
+        public void Bind(CharacterActorType type, PartyMemberDataSO memberData, int slotIndex, bool selected)
         {
             _boundType = type;
 
-            if (_characterIcon != null && memberData != null)
-                _characterIcon.sprite = memberData.GetFullBodySprite(type);
+            if (_characterIcon != null)
+            {
+                _characterIcon.sprite = memberData?.GetFullBodySprite(type);
+                _characterIcon.enabled = _characterIcon.sprite != null;
+            }
 
             if (_characterNameText != null && memberData != null)
                 _characterNameText.text = memberData.GetName(type);
 
             RefreshLevelText();
 
-            if (_weaponIcon != null && memberData != null)
-                _weaponIcon.sprite = memberData.GetWeaponIcon(type);
-
             if (_partyOrderRoot != null) _partyOrderRoot.SetActive(true);
             if (_partyOrderText != null) _partyOrderText.text = (slotIndex + 1).ToString();
 
-            bool isActive = UISvc.Party != null &&
-                            UISvc.Party.ActiveCharacterType == type;
-            if (_selectedImage != null) _selectedImage.SetActive(isActive);
+            // 붉은 번호는 조작 중인 동료, 밑줄은 현재 상세를 보고 있는 동료다.
+            if (_activeBadge != null) _activeBadge.SetActive(UISvc.Party?.ActiveCharacterType == type);
+            if (_selectedImage != null) _selectedImage.SetActive(selected);
 
             RefreshHp();
 
-            if (_slotButton != null) _slotButton.interactable = true; // 클릭=선택(항상 가능)
+            if (_slotButton != null) _slotButton.interactable = true;
 
             if (_contentRoot != null) _contentRoot.SetActive(true);
             if (_emptyRoot != null)   _emptyRoot.SetActive(false);
@@ -84,17 +83,21 @@ namespace UPlayGround.UI
             float cur = player != null ? player.GetHealthForCharacter(_boundType)    : 0f;
             float max = player != null ? player.GetMaxHealthForCharacter(_boundType) : 0f;
 
-            if (_hpFill != null) _hpFill.fillAmount = max > 0f ? Mathf.Clamp01(cur / max) : 0f;
-            if (_hpText != null) _hpText.text = $"{Mathf.RoundToInt(cur)} / {Mathf.RoundToInt(max)}";
-            if (_deadText != null) _deadText.SetActive(cur <= 0f);
+            bool defeated = max > 0f && cur <= 0f;
+            if (_hpText != null)
+            {
+                _hpText.gameObject.SetActive(!defeated);
+                _hpText.text = max > 0f ? $"체력  {Mathf.RoundToInt(cur):N0} / {Mathf.RoundToInt(max):N0}" : "체력  -";
+            }
+            if (_deadText != null) _deadText.SetActive(defeated);
         }
 
         public void Unbind()
         {
             _boundType = CharacterActorType.None;
 
-            // 슬롯 자체는 활성 상태로 두어 레이아웃 폭을 유지하고(편성 1명일 때 늘어짐 방지),
-            // 캐릭터 내용 대신 "빈 슬롯" 플레이스홀더를 표시한다.
+            // 빈자리도 편성 폭은 유지하지만 포커스와 클릭은 받지 않는다.
+            if (_slotButton != null) _slotButton.interactable = false;
             if (_contentRoot != null) _contentRoot.SetActive(false);
             if (_emptyRoot != null)   _emptyRoot.SetActive(true);
             gameObject.SetActive(true);

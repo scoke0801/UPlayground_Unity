@@ -41,15 +41,12 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
         private const float CardWidth  = 180f;
         private const float CardHeight = 230f;
 
-        private static readonly Color Dim       = new Color(0f, 0f, 0f, 0.72f);
-        private static readonly Color PanelBg   = new Color(0.09f, 0.11f, 0.16f, 0.96f);
-        private static readonly Color CardBg    = new Color(0.14f, 0.17f, 0.23f, 1f);
-        private static readonly Color RowBg     = new Color(0.12f, 0.15f, 0.20f, 1f);
-        private static readonly Color PreviewBg = new Color(0.06f, 0.07f, 0.10f, 1f);
-        private static readonly Color BtnBg     = new Color(0.20f, 0.27f, 0.34f, 1f);
-        private static readonly Color Accent    = new Color(0.35f, 0.80f, 0.90f, 1f);
-        private static readonly Color TextMain  = new Color(0.90f, 0.92f, 0.95f, 1f);
-        private static readonly Color TextSub   = new Color(0.62f, 0.68f, 0.74f, 1f);
+        private static readonly Color Dim = new Color(0f, 0f, 0f, 0.72f);
+        private static readonly Color PanelBg = new Color(.14f, .17f, .17f);
+        private static readonly Color RowBg = new Color(.02f, .03f, .03f, .44f);
+        private static readonly Color Accent = new Color(1f, .78f, .36f);
+        private static readonly Color TextMain = new Color(1f, .94f, .8f);
+        private static readonly Color TextSub = new Color(.88f, .83f, .72f);
 
         private static Sprite UISprite => AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
 
@@ -61,8 +58,16 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
                 AssetDatabase.Refresh();
             }
 
-            var cardPrefab = BuildCardPrefab();
-            var mainPrefab = BuildMainPrefab(cardPrefab);
+            // 원화가 누락되면 기존 프리팹을 덮어쓰기 전에 중단한다.
+            const string art = "Assets/04.Images/UI/";
+            var paper = AssetDatabase.LoadAssetAtPath<Sprite>(art + "MenuHanji.png");
+            var ink = System.Array.Find(AssetDatabase.LoadAllAssetsAtPath(art + "Img_HudInkStrip.png"),
+                asset => asset is Sprite && asset.name == "HudInkHeader") as Sprite;
+            if (paper == null || ink == null)
+                throw new System.InvalidOperationException("캐릭터 선택에 필요한 한지 또는 먹선이 없습니다.");
+
+            var cardPrefab = BuildCardPrefab(paper, ink);
+            var mainPrefab = BuildMainPrefab(cardPrefab, paper, ink);
             bool registered = RegisterInDatabase(mainPrefab);
 
             AssetDatabase.SaveAssets();
@@ -101,13 +106,13 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
         // ──────────────────────────────────────────────────────────
         #region 카드 프리팹
 
-        private static UICharacterSelectCard BuildCardPrefab()
+        private static UICharacterSelectCard BuildCardPrefab(Sprite paper, Sprite ink)
         {
             var root = NewUI("UICharacterSelectCard", null);
             Rt(root).sizeDelta = new Vector2(CardWidth, CardHeight);
 
             var cg = root.AddComponent<CanvasGroup>();
-            var rootImg = AddImage(root, CardBg, UISprite, sliced: true);
+            var rootImg = AddImage(root, Color.white, paper);
             var btn = root.AddComponent<Button>();
             btn.targetGraphic = rootImg;
 
@@ -141,7 +146,7 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
 
             var nameBar = NewUI("NameBar", content.transform);
             AnchorBottomStretch(nameBar, 44);
-            AddImage(nameBar, new Color(0f, 0f, 0f, 0.6f)).raycastTarget = false;
+            AddImage(nameBar, Color.white, ink).raycastTarget = false;
             var nameText = AddText(NewUI("Name", nameBar.transform), "이름", 22, TextMain, TextAlignmentOptions.Center);
             Stretch(nameText.gameObject);
             nameText.raycastTarget = false;
@@ -150,7 +155,7 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
             var lockedGo = NewUI("LockedOverlay", content.transform);
             Stretch(lockedGo);
             AddImage(lockedGo, new Color(0f, 0f, 0f, 0.62f), UISprite, sliced: true).raycastTarget = false;
-            var lockLabel = AddText(NewUI("LockLabel", lockedGo.transform), "LOCKED", 22, new Color(0.85f, 0.86f, 0.9f, 1f), TextAlignmentOptions.Center);
+            var lockLabel = AddText(NewUI("LockLabel", lockedGo.transform), "잠김", 22, TextMain, TextAlignmentOptions.Center);
             Stretch(lockLabel.gameObject);
             lockLabel.raycastTarget = false;
             lockedGo.SetActive(false);
@@ -175,7 +180,8 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
         // ──────────────────────────────────────────────────────────
         #region 메인 프리팹
 
-        private static GameObject BuildMainPrefab(UICharacterSelectCard cardPrefab)
+        private static GameObject BuildMainPrefab(UICharacterSelectCard cardPrefab,
+            Sprite paper, Sprite ink)
         {
             var root = NewUI("UI_Scene_CharacterSelect", null);
 
@@ -197,10 +203,10 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
             Stretch(root);
             root.transform.localScale = Vector3.one;
 
-            // 배경 딤
+            // 배경 이미지 없이 반투명 딤만 깔아 뒤의 월드가 비치게 한다.
             var dim = NewUI("Dim", root.transform);
             Stretch(dim);
-            AddImage(dim, Dim);
+            dim.AddComponent<RawImage>().color = Dim;
 
             // 타이틀
             var title = NewUI("Title", root.transform);
@@ -253,11 +259,11 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
             detailGroup.alpha = 0f;
             detailGroup.interactable = false;
             detailGroup.blocksRaycasts = false;
-            AddImage(detail, PanelBg, UISprite, sliced: true);
+            AddImage(detail, PanelBg, paper);
             detail.SetActive(false);
 
             var detailContent = NewUI("Content", detail.transform);
-            StretchInset(detailContent, 24, 24, 24, 24);
+            StretchInset(detailContent, 44, 98, 44, 98);
             AddVLG(detailContent, spacing: 12, pad: 0).childForceExpandHeight = false;
 
             var nameText = AddText(NewUI("Name", detailContent.transform), "이름", 36, TextMain, TextAlignmentOptions.Left);
@@ -278,19 +284,19 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
             AddText(passiveEmpty, "대표 패시브 정보 없음", 17, TextSub, TextAlignmentOptions.Left);
 
             // 하단 버튼 — 카드 스트립 바로 위 중앙에 두어 선택과 확정 흐름을 한 축에 모은다.
-            var cancelBtn = MakeButton("CancelButton", root.transform, "취소", out _, BtnBg);
+            var cancelBtn = MakeButton("CancelButton", root.transform, "취소", ink);
             var crt = Rt(cancelBtn.gameObject);
             crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0f);
             crt.pivot = new Vector2(0.5f, 0f);
-            crt.sizeDelta = new Vector2(210, 62);
-            crt.anchoredPosition = new Vector2(-115, 380);
+            crt.sizeDelta = new Vector2(250, 76);
+            crt.anchoredPosition = new Vector2(-136, 380);
 
-            var confirmBtn = MakeButton("ConfirmButton", root.transform, "시작", out _, Accent);
+            var confirmBtn = MakeButton("ConfirmButton", root.transform, "시작", ink);
             var cfrt = Rt(confirmBtn.gameObject);
             cfrt.anchorMin = cfrt.anchorMax = new Vector2(0.5f, 0f);
             cfrt.pivot = new Vector2(0.5f, 0f);
-            cfrt.sizeDelta = new Vector2(210, 62);
-            cfrt.anchoredPosition = new Vector2(115, 380);
+            cfrt.sizeDelta = new Vector2(250, 76);
+            cfrt.anchoredPosition = new Vector2(136, 380);
 
             confirmBtn.interactable = false;
 
@@ -349,7 +355,7 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
         {
             var root = NewUI($"PassiveRow{index + 1}", parent);
             SetHeight(root, 92);
-            AddImage(root, RowBg, UISprite, sliced: true);
+            AddImage(root, RowBg);
             AddHLG(root, spacing: 10, pad: 8).childAlignment = TextAnchor.MiddleLeft;
 
             var iconGo = NewUI("Icon", root.transform);
@@ -437,7 +443,7 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
         {
             var div = NewUI("Divider", parent);
             SetHeight(div, 2);
-            AddImage(div, new Color(1f, 1f, 1f, 0.12f)).raycastTarget = false;
+            AddImage(div, new Color(.95f, .76f, .4f, .65f)).raycastTarget = false;
         }
 
         private static TextMeshProUGUI AddText(GameObject go, string text, float size, Color color, TextAlignmentOptions align)
@@ -448,16 +454,22 @@ namespace UPlayGround.UI.CharacterSelect.EditorTools
             return t;
         }
 
-        private static Button MakeButton(string name, Transform parent, string label, out TextMeshProUGUI labelText, Color? bg = null)
+        private static Button MakeButton(string name, Transform parent, string label, Sprite ink)
         {
             var go = NewUI(name, parent);
-            var img = AddImage(go, bg ?? BtnBg, UISprite, sliced: true);
+            AddImage(go, Color.white, ink);
             var btn = go.AddComponent<Button>();
-            btn.targetGraphic = img;
             var lblGo = NewUI("Label", go.transform);
             Stretch(lblGo);
-            labelText = AddText(lblGo, label, 24, TextMain, TextAlignmentOptions.Center);
+            var labelText = AddText(lblGo, label, 24, Color.white, TextAlignmentOptions.Center);
             labelText.raycastTarget = false;
+            btn.targetGraphic = labelText;
+            var colors = btn.colors;
+            colors.normalColor = TextMain;
+            colors.highlightedColor = colors.selectedColor = Accent;
+            colors.pressedColor = new Color(1f, .55f, .25f);
+            colors.disabledColor = new Color(.78f, .74f, .68f, .6f);
+            btn.colors = colors;
             return btn;
         }
 

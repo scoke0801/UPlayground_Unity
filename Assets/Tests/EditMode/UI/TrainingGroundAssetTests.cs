@@ -119,14 +119,11 @@ namespace UPlayGround.UI.Tests
         }
 
         [Test]
-        public void 게임_메뉴는_훈련장_설정과_버튼을_갖는다()
+        public void 게임_메뉴는_훈련장_설정을_참조한다()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/03.Prefabs/UI/HUD/UI_Scene_MenuPanel.prefab");
-            var serialized = new SerializedObject(prefab.GetComponent<UI_Scene_MenuPanel>());
-            Assert.That(serialized.FindProperty("_trainingButton").objectReferenceValue, Is.Not.Null);
-            Assert.That(serialized.FindProperty("_trainingConfig").objectReferenceValue,
-                Is.EqualTo(AssetDatabase.LoadAssetAtPath<TrainingGroundConfigSO>(ConfigPath)));
+            var menu = AssetDatabase.LoadAssetAtPath<UPlayGround.Data.Path.UIPrefabDatabase>(
+                "Assets/10.Datas/Path/UIPrefabDatabase.asset");
+            Assert.That(menu.menuTraining, Is.EqualTo(AssetDatabase.LoadAssetAtPath<TrainingGroundConfigSO>(ConfigPath)));
         }
     }
 }

@@ -18,7 +18,6 @@ namespace UPlayGround.UI.Growth.EditorTools
         {
             PrefabPath,
             DatabasePath,
-            UPlayGround.UI.EditorTools.UIMenuPanelPrefabBuilder.PrefabPath,
         };
 
         [UPlayGround.EditorTools.UPlaygroundTool(
@@ -94,7 +93,6 @@ namespace UPlayGround.UI.Growth.EditorTools
             }
 
             Register(AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath));
-            UPlayGround.UI.EditorTools.UIMenuPanelPrefabBuilder.Build();
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
             Debug.Log("[UISkillTreePrefabBuilder] SkillTree 프리팹 계층, UI DB, 메뉴 진입점 등록 완료");

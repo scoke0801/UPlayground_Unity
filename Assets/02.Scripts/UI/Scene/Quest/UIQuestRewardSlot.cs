@@ -6,12 +6,13 @@ using UPlayGround.Manager;
 namespace UPlayGround.UI
 {
     /// <summary>
-    /// 퀘스트 상세 — 보상 아이템 1개 슬롯 (아이콘 + 수량).
+    /// 임무 상세에서 물품의 그림과 이름, 수량을 한 줄에 표시한다.
     /// 골드/경험치는 별도 고정 필드로 표시하고, 이 슬롯은 아이템 보상 목록에만 쓴다.
     /// </summary>
     public class UIQuestRewardSlot : MonoBehaviour
     {
         [SerializeField] private Image           _imgIcon;
+        [SerializeField] private TextMeshProUGUI _txtName;
         [SerializeField] private TextMeshProUGUI _txtCount;
 
         public void Init(int itemId, int count)
@@ -27,8 +28,8 @@ namespace UPlayGround.UI
                 _imgIcon.enabled = false;
             }
 
-            if (_txtCount != null)
-                _txtCount.text = count > 1 ? count.ToString() : string.Empty;
+            _txtName.text = itemData != null ? itemData.itemName : "물품";
+            _txtCount.text = $"{count:N0}개";
         }
     }
 }

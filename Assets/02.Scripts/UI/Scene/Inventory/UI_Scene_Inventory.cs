@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using DG.Tweening;
@@ -11,15 +10,12 @@ using UPlayGround;
 using UPlayGround.Ability.Core;
 using UPlayGround.Components;
 using UPlayGround.Data.EnumType;
-using UPlayGround.Data.Event;
 using UPlayGround.Data.Item;
 using UPlayGround.Data.Party;
 using UPlayGround.Data.Path;
 using UPlayGround.Data.Sound;
 using UPlayGround.Data.Stat;
-using UPlayGround.InputDefine;
 using UPlayGround.Manager;
-using UPlayGround.UI.InputPrompt;
 using Image = UnityEngine.UI.Image;
 
 namespace UPlayGround.UI
@@ -27,18 +23,9 @@ namespace UPlayGround.UI
     /// <summary>
     /// 인벤토리 UI
     /// </summary>
-    public class UI_Scene_Inventory : UI_SceneBase
+    public partial class UI_Scene_Inventory : UI_SceneBase
     {
-        // 빌더/HUD와 동일한 시계 방향 슬롯 순서: 위 → 오른쪽 → 아래 → 왼쪽.
-        private static readonly string[] QuickSlotActionNames =
-        {
-            PlayerAction.QuickSlot_Up,
-            PlayerAction.QuickSlot_Right,
-            PlayerAction.QuickSlot_Down,
-            PlayerAction.QuickSlot_Left,
-        };
-
-        // 매니저 참조 캐싱 — 반복 Instance 조회(락 경합) 방지, 파괴 시 fake-null로 재조회
+        // 화면에서 사용하는 서비스 참조를 보관한다.
         private IUIInventoryService _cachedInventoryManager;
         private IUIInventoryService InventoryMgr => _cachedInventoryManager != null ? _cachedInventoryManager : (_cachedInventoryManager = UISvc.Inventory);
         private IUIPartyService _cachedPartyManager;
@@ -52,11 +39,7 @@ namespace UPlayGround.UI
         [SerializeField] private Image _imgWeightFill;
         [SerializeField] private TextMeshProUGUI _txtWeight;
 
-        [Header("Slot Setting")]
-        [SerializeField] private int _slotCountPerRow = 14;
-        [SerializeField] private int _startRowCount = 9;
-
-        [Header("Select Detail Panel")]
+        [Header("선택한 물품")]
         [SerializeField] private GameObject _selectedItemPrefab;
         [SerializeField] private Image _selectedItemImage;
         [SerializeField] private TextMeshProUGUI _selectedItemCountText;
@@ -64,7 +47,7 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _selectedItemTypeText;
         [SerializeField] private TextMeshProUGUI _selectedItemDescText;
 
-        [Header("Selected Item Actions")]
+        [Header("물품 행동")]
         [SerializeField] private UICommonButton _useButton;
         [SerializeField] private UICommonButton _equipButton;
         [SerializeField] private UICommonButton _dropButton;
@@ -73,41 +56,35 @@ namespace UPlayGround.UI
         [Tooltip("퀵슬롯 등록 라벨과 방향별 버튼을 함께 숨기기 위한 루트.")]
         [SerializeField] private GameObject _quickSlotRegistrationRoot;
 
-        [Header("Category Tabs")]
+        [Header("분류")]
         // 탭 하이라이트/단일 선택은 UITabGroup이 관리한다. 인덱스 순서는 TabCategories와 일치.
         [SerializeField] private UITabGroup _tabGroup;
 
-        [Header("Header / Footer")]
+        [Header("정렬과 요약")]
         [SerializeField] private TextMeshProUGUI _txtItemCount; // "전체 38 / 120"
         [SerializeField] private TextMeshProUGUI _txtGold;      // 골드
-        [SerializeField] private TMP_Dropdown    _sortDropdown; // 정렬 드롭다운 (선택)
         [SerializeField] private UICommonButton  _sortButton;   // 하단 정렬 버튼 (선택, 클릭 시 순환)
-        [SerializeField] private TextMeshProUGUI _sortModeText; // "정렬 : 최근 획득순"
-        [SerializeField] private TextMeshProUGUI _txtPlayTime;
+        [SerializeField] private TextMeshProUGUI _sortModeText;
 
         [Header("빈 상태")]
         [SerializeField] private UIEmptyStateView _emptyState;
 
-        [Header("Detail - Extended")]
+        [Header("효과와 장비 비교")]
         [SerializeField] private TextMeshProUGUI _selectedRarityText;
         [SerializeField] private TextMeshProUGUI _selectedWeightText;
-        [SerializeField] private TextMeshProUGUI _selectedEquipSlotText;
         [SerializeField] private GameObject      _statPanel;
-        [SerializeField] private TextMeshProUGUI _statAttackText;
-        [SerializeField] private TextMeshProUGUI _statCritText;
-        [SerializeField] private TextMeshProUGUI _statCritDmgText;
-        [SerializeField] private TextMeshProUGUI _statAtkSpeedText;
+        [SerializeField] private TextMeshProUGUI _statTemplate;
         [SerializeField] private GameObject _comparisonPanel;
         [SerializeField] private TextMeshProUGUI _comparisonItemNameText;
         [SerializeField] private TextMeshProUGUI _comparisonStatsText;
 
-        [Header("Party Equipment")]
+        [Header("동료 장비")]
         [SerializeField] private Transform _partySelectorContainer;                 // 파티원 선택 버튼 컨테이너
         [SerializeField] private UIPartyEquipSelectorEntry _partyEntryPrefab;       // 파티원 선택 버튼 프리팹
         [SerializeField] private UIEquipmentSlot[] _equipmentSlots;                 // 선택 캐릭터 장비 슬롯(주/보조 무기 + 방어구 5) + 파티 행글라이더
         [SerializeField] private TextMeshProUGUI _selectedCharacterNameText;        // 선택 캐릭터 이름
 
-        [Header("Selected Character Summary")]
+        [Header("동료 능력치")]
         [SerializeField] private Image _selectedCharacterPortrait;
         [SerializeField] private TextMeshProUGUI _selectedCharacterLevelText;
         [SerializeField] private Image _selectedCharacterExpFill;
@@ -118,7 +95,7 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _selectedCharacterDefenseText;
         [SerializeField] private TextMeshProUGUI _selectedCharacterCritText;
 
-        [Header("Etc")]
+        [Header("메뉴")]
         [SerializeField] private Button              _btnClose;
 
         private enum InventorySortMode { Default = 0, Name = 1, Rarity = 2, Weight = 3 }
@@ -126,7 +103,7 @@ namespace UPlayGround.UI
         private readonly List<UIPartyEquipSelectorEntry> _partyEntries = new List<UIPartyEquipSelectorEntry>();
         private CharacterActorType _selectedCharacter = CharacterActorType.None;
 
-        private List<UIInventorySlot> _uiSlots = new List<UIInventorySlot>();
+        private readonly List<UIInventorySlot> _uiSlots = new List<UIInventorySlot>();
         private readonly List<TextMeshProUGUI> _statRows = new List<TextMeshProUGUI>();
         private ItemSO _selectedItemData;
         private int _selectedItemCount;
@@ -135,292 +112,108 @@ namespace UPlayGround.UI
         private InventorySortMode _sortMode = InventorySortMode.Default;
         private int _visibleItemCount;
         private float _lastGridWidth = -1f;
-        private float _nextPlayTimeRefresh;
-        private IInputService _inputService;
-        private Coroutine _gridLayoutRefreshCoroutine;
         private Tween _goldTween;
         private int _displayedGold;
+        private int _selectedIndex = -1;
 
-        public GameObject _itemClickTap;
+        [Header("물품 상세와 퀵슬롯")]
+        [SerializeField] private TextMeshProUGUI _feedback;
+        [SerializeField] private ScrollRect _detailScroll;
+        [SerializeField] private RectTransform _readingArea;
+        [SerializeField] private UIInventoryDetailScroll _detailFocus;
+        [SerializeField] private GameObject _detailEmpty;
+        [SerializeField] private GameObject[] _quickMarks;
+        [SerializeField] private Image[] _quickIcons;
+
+        [Header("버리기 확인")]
+        [SerializeField] private CanvasGroup _body;
+        [SerializeField] private GameObject _dropConfirm;
+        [SerializeField] private TextMeshProUGUI _dropQuestion;
+        [SerializeField] private UICommonButton _dropCancel;
+        [SerializeField] private UICommonButton _dropAccept;
+        private ItemInstance _pendingDrop;
+
+        protected override bool BlocksLowerInput => true;
+        internal override bool HasMenuOverlay => _dropConfirm != null && _dropConfirm.activeSelf;
 
         protected override void Awake()
         {
             base.Awake();
-
-            _emptyState ??= GetComponentInChildren<UIEmptyStateView>(true);
-
-            Init();
             BindActionButtons();
-            BindCategoryTabs();
-            BindSortControls();
+            _tabGroup.SelectionChanged += OnTabSelected;
+            _sortButton.BindClickResult(OnClickCycleSort);
+            _dropCancel.BindClickResult(CancelDrop);
+            _dropAccept.BindClickResult(ConfirmDrop);
+            foreach (var slot in _equipmentSlots)
+                slot.SetClickHandler(OnClickEquipmentSlot);
             ConfigureTabShortcuts(subTabs: _tabGroup);
             ConfigureMainPageShortcut(UIKeyType.Inventory);
         }
 
-        protected override void Update()
-        {
-            base.Update();
-
-            if (!IsVisible || Time.unscaledTime < _nextPlayTimeRefresh)
-                return;
-
-            _nextPlayTimeRefresh = Time.unscaledTime + 1f;
-            RefreshPlayTime();
-        }
-
-        // 입력 레이어 상승/복원은 UI_Base가 BlocksLowerInput 기준으로 일괄 처리한다.
-        protected override bool BlocksLowerInput => true;
-
         protected override void OnDispose()
         {
+            if (_tabGroup != null) _tabGroup.SelectionChanged -= OnTabSelected;
+            Unsubscribe();
             base.OnDispose();
-            StopResponsiveGridRefresh();
+        }
 
-            if (_tabGroup != null)
-                _tabGroup.SelectionChanged -= OnTabSelected;
-
-            if (InventoryMgr != null)
+        private void Unsubscribe()
+        {
+            if (_cachedInventoryManager != null)
             {
-                InventoryMgr.OnPartyEquipmentChanged -= OnPartyEquipmentChanged;
-                InventoryMgr.OnGoldChanged -= OnGoldChanged;
+                _cachedInventoryManager.OnPartyEquipmentChanged -= OnPartyEquipmentChanged;
+                _cachedInventoryManager.OnGoldChanged -= OnGoldChanged;
             }
-
             KillGoldTween();
-
-            UnbindInputDeviceChanged();
         }
 
         protected override void OnShow()
         {
             base.OnShow();
-
+            Unsubscribe();
+            InventoryMgr.OnPartyEquipmentChanged += OnPartyEquipmentChanged;
+            InventoryMgr.OnGoldChanged += OnGoldChanged;
             _categoryFilter = null;
-            _sortMode       = InventorySortMode.Default;
-            if (_sortDropdown != null) _sortDropdown.SetValueWithoutNotify(0);
+            _tabGroup.Select(0, notify: false);
             RefreshSortLabel();
-            BindInputDeviceChanged();
-            RefreshPlayTime();
-            _nextPlayTimeRefresh = Time.unscaledTime + 1f;
-
-            // "전체" 탭(인덱스 0) 하이라이트만 갱신 (리스트 채우기는 아래에서 직접 수행하므로 notify:false)
-            _tabGroup?.Select(0, notify: false);
-
-            var inv = InventoryMgr;
-            if (inv != null)
-            {
-                inv.OnPartyEquipmentChanged -= OnPartyEquipmentChanged;
-                inv.OnPartyEquipmentChanged += OnPartyEquipmentChanged;
-                inv.OnGoldChanged -= OnGoldChanged;
-                inv.OnGoldChanged += OnGoldChanged;
-            }
-
-            var items = RefreshDictItem();
-            RequestResponsiveGridRefresh();
-            SetInventory();
-            InitPlayerEquipmentSlot();
-
-            var firstItem = items.FirstOrDefault();
-            if (firstItem != null)
-                ShowSelectedItemDetail(firstItem.data, firstItem.count, firstItem.inventorySlotKey);
-            else
-                ClearSelectedItemDetail();
-
-            // 키보드/게임패드 네비게이션 시작점: 아이템이 있으면 첫 아이템 슬롯을 선택 상태로 둔다.
-            SetInitialItemSlotFocus(items);
+            _selectedInventorySlotKey = -1;
+            _selectedItemData = null;
+            _selectedIndex = -1;
+            BuildPartySelector();
+            SelectCharacter(PartyMgr?.ActiveCharacterType is { } active && active != CharacterActorType.None
+                ? active : _partyEntries.Count > 0 ? _partyEntries[0].Type : CharacterActorType.None);
+            _lastGridWidth = -1f;
+            RefreshItems(true);
+            SetFocusTarget(CurrentItemOrTab);
         }
 
         protected override void OnHide()
         {
-            StopResponsiveGridRefresh();
-            UnbindInputDeviceChanged();
-            KillGoldTween();
-            if (InventoryMgr != null)
-                InventoryMgr.OnGoldChanged -= OnGoldChanged;
+            Unsubscribe();
+            if (HasMenuOverlay) DismissDrop();
             base.OnHide();
-        }
-
-        private void BindInputDeviceChanged()
-        {
-            UnbindInputDeviceChanged();
-            _inputService = Svc.Input;
-            if (_inputService != null)
-            {
-                _inputService.OnActiveDeviceChanged += OnActiveInputDeviceChanged;
-                RefreshQuickSlotBindingLabels(_inputService.ActiveDevice);
-            }
-        }
-
-        private void UnbindInputDeviceChanged()
-        {
-            if (_inputService == null)
-                return;
-
-            _inputService.OnActiveDeviceChanged -= OnActiveInputDeviceChanged;
-            _inputService = null;
-        }
-
-        private void OnActiveInputDeviceChanged(ActiveInputDevice device)
-            => RefreshQuickSlotBindingLabels(device);
-
-        /// <summary>
-        /// 구 빌더 산출물(숫자 5~8 라벨)도 프리팹 재생성 전부터 실제 액션 바인딩을 표시한다.
-        /// 신 빌더 산출물에서는 UIInputPromptIcon이 스프라이트 글리프를 우선 표시한다.
-        /// </summary>
-        private void RefreshQuickSlotBindingLabels(ActiveInputDevice device)
-        {
-            if (_quickSlotButtons == null)
-                return;
-
-            int count = Mathf.Min(_quickSlotButtons.Length, QuickSlotActionNames.Length);
-            for (int i = 0; i < count; i++)
-            {
-                TMP_Text label = _quickSlotButtons[i]?.Text;
-                if (label == null)
-                    continue;
-
-                InputGlyphResult result = InputGlyphResolver.Resolve(
-                    InputMapNames.PlayerAction,
-                    QuickSlotActionNames[i],
-                    device,
-                    _inputService?.GamepadBrand ?? GamepadBrand.Generic,
-                    null);
-                label.text = result.Count > 0
-                    ? result.GetDisplayText(" + ")
-                    : QuickSlotActionNames[i];
-            }
-        }
-
-        private void RefreshPlayTime()
-        {
-            if (_txtPlayTime == null)
-                return;
-
-            string formatted = Svc.GameTime?.FormatPlayTime();
-            _txtPlayTime.text = string.IsNullOrWhiteSpace(formatted)
-                ? "플레이 시간  --:--:--"
-                : $"플레이 시간  {formatted}";
-        }
-
-        /// <summary> 인벤토리를 열 때 첫 아이템 슬롯을 EventSystem 포커스로 지정한다(네비게이션 시작점). </summary>
-        private void SetInitialItemSlotFocus(IReadOnlyList<ItemInstance> items)
-        {
-            if (EventSystem.current == null) return;
-            if (items == null || items.Count == 0) return;
-            if (_uiSlots.Count == 0) return;
-
-            var first = _uiSlots[0];
-            if (first == null || !first.HasItem) return;
-
-            RebuildItemNavigation();
-            SetDefaultFocus(first.Selectable);
-
-            // 같은 슬롯이 이전 선택으로 남아 있으면 OnSelect가 다시 호출되지 않을 수 있어 한 번 해제 후 지정한다.
-            EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(first.gameObject);
-            first.SetFocus(true);
-        }
-
-        private void RebuildItemNavigation()
-        {
-            int columns = _itemGrid != null
-                ? Mathf.Max(1, _itemGrid.constraintCount)
-                : 1;
-            List<Selectable> selectables = _uiSlots
-                .Where(slot => slot != null && slot.HasItem && slot.Selectable != null)
-                .Select(slot => slot.Selectable)
-                .ToList();
-            UIFocusNavigation.ConfigureGrid(selectables, columns);
-
-            var tabs = new List<Selectable>();
-            if (_tabGroup != null)
-            {
-                for (int i = 0; i < _tabGroup.TabCount; i++)
-                {
-                    Button button = _tabGroup.GetTab(i)?.Button;
-                    if (button != null)
-                        tabs.Add(button);
-                }
-                // 왼쪽 레일은 시각 배치와 동일하게 상/하로 이동한다.
-                UIFocusNavigation.ConfigureVertical(tabs, wrap: true);
-            }
-
-            var actions = new List<Selectable>
-            {
-                _useButton?.Button,
-                _equipButton?.Button,
-                _dropButton?.Button,
-                _sortDropdown,
-                _sortButton?.Button,
-                _btnClose
-            };
-            if (_quickSlotButtons != null)
-            {
-                foreach (UICommonButton button in _quickSlotButtons)
-                    if (button?.Button != null)
-                        actions.Add(button.Button);
-            }
-            UIFocusNavigation.ConfigureVertical(actions);
-
-            Selectable firstItem = selectables.Count > 0 ? selectables[0] : null;
-            Selectable firstTab = tabs.Count > 0 ? tabs[0] : null;
-            Selectable selectedTab = _tabGroup?.GetTab(_tabGroup.SelectedIndex)?.Button;
-            Selectable firstAction = UIFocusNavigation.FirstNavigable(actions.ToArray());
-
-            foreach (Selectable tab in tabs)
-            {
-                Navigation navigation = tab.navigation;
-                navigation.selectOnRight = firstItem ?? firstAction;
-                tab.navigation = navigation;
-            }
-
-            for (int i = 0; i < selectables.Count; i++)
-            {
-                Navigation navigation = selectables[i].navigation;
-                if (i < columns)
-                    navigation.selectOnUp = firstTab;
-                if (i % columns == 0)
-                    navigation.selectOnLeft = selectedTab ?? firstTab;
-                if (navigation.selectOnRight == null)
-                    navigation.selectOnRight = firstAction;
-                if (navigation.selectOnDown == null)
-                    navigation.selectOnDown = firstAction;
-                selectables[i].navigation = navigation;
-            }
-
-            foreach (Selectable action in actions)
-            {
-                if (action == null)
-                    continue;
-                Navigation navigation = action.navigation;
-                navigation.selectOnLeft = firstItem;
-                action.navigation = navigation;
-            }
-
-            SetDefaultFocus(firstItem ?? firstTab ?? firstAction, IsVisible);
         }
 
         public override bool PerformBackFunction()
         {
-            // ESC 키 입력 시 닫는다.
+            if (HasMenuOverlay)
+            {
+                CancelDrop();
+                return true;
+            }
             Hide();
             return false;
         }
 
-        public void SetInventory()
+        private void RefreshSummary()
         {
-            foreach (var t in _uiSlots)
-            {
-                t.RefreshUI();
-            }
-
-            _imgWeightFill.fillAmount = InventoryMgr.GetTotalWeight() / InventoryMgr.MaxWeight;
-            _txtWeight.text =
-                $"{InventoryMgr.GetTotalWeight():0.0} / {InventoryMgr.MaxWeight:0.0} kg";
-
+            float weight = InventoryMgr.GetTotalWeight();
+            float capacity = InventoryMgr.MaxWeight;
+            _imgWeightFill.fillAmount = capacity > 0f ? Mathf.Clamp01(weight / capacity) : 0f;
+            _txtWeight.text = $"{weight:0.#} / {capacity:0.#} kg";
             RefreshGoldDisplay(animate: false);
-
-            if (_txtItemCount != null)
-                _txtItemCount.text = $"{GetCategoryLabel()}  {_visibleItemCount} / {InventoryMgr.MaxSlots}";
+            string slots = $"{InventoryMgr.ItemDict.Count} / {InventoryMgr.MaxSlots}";
+            _txtItemCount.text = _categoryFilter.HasValue ? $"{slots}       분류 {_visibleItemCount}" : slots;
         }
 
         private void OnGoldChanged()
@@ -462,83 +255,29 @@ namespace UPlayGround.UI
         }
 
 
-        // 장착 부위별 표시 라벨 + 슬롯 매핑에 쓰는 순서(빌더의 _equipmentSlots 배열 순서와 동일).
-        private static readonly EquipPosition[] EquipmentSlotOrder =
-        {
-            EquipPosition.RightHand, EquipPosition.LeftHand,
-            EquipPosition.Head, EquipPosition.Chest, EquipPosition.Pants,
-            EquipPosition.Shoes, EquipPosition.Gloves, EquipPosition.Glider
-        };
-
-        private void InitPlayerEquipmentSlot()
-        {
-            BuildPartySelector();
-
-            // 장비 슬롯 클릭 → 채워진 슬롯 해제 / 빈 슬롯에 선택 아이템 장착
-            if (_equipmentSlots != null)
-            {
-                foreach (var slot in _equipmentSlots)
-                {
-                    if (slot == null) continue;
-                    var captured = slot; // 클로저 캡처 안전
-                    captured.SetClickHandler(OnClickEquipmentSlot);
-                }
-            }
-
-            // 기본 선택 대상: 현재 활성 캐릭터
-            CharacterActorType initial = PartyMgr?.ActiveCharacterType ?? CharacterActorType.None;
-            if (initial == CharacterActorType.None)
-            {
-                var roster = PartyMgr?.Roster;
-                if (roster != null && roster.Count > 0) initial = roster[0];
-            }
-            SelectCharacter(initial);
-        }
-
-        // 보유(Roster) 전체를 파티원 선택 버튼으로 구성한다.
         private void BuildPartySelector()
         {
-            if (_partySelectorContainer == null || _partyEntryPrefab == null)
-                return;
-
-            foreach (var e in _partyEntries)
-                if (e != null) Destroy(e.gameObject);
-            _partyEntries.Clear();
-
-            IReadOnlyList<CharacterActorType> roster = PartyMgr?.Roster;
-            var memberData = PartyMgr?.PartyMemberDataSO;
-            if (roster == null) return;
-
-            IReadOnlyList<CharacterActorType> displayed = PartyMgr?.BattleOrder;
-            if (displayed == null || displayed.Count == 0)
-                displayed = roster;
-
-            int maxBattleSize = Mathf.Max(1, PartyMgr?.MaxBattleSize ?? 4);
-            int createdCount = 0;
-            for (int i = 0; i < displayed.Count && createdCount < maxBattleSize; i++)
+            var party = PartyMgr;
+            var members = party?.PartyMemberDataSO;
+            var order = party?.BattleOrder;
+            if (order == null || order.Count == 0) order = party?.Roster;
+            int count = 0;
+            if (order != null)
             {
-                var type = displayed[i];
-                if (type == CharacterActorType.None) continue;
-
-                var entry = Instantiate(_partyEntryPrefab, _partySelectorContainer);
-                Sprite portrait = memberData != null ? memberData.GetHeadSprite(type) : null;
-                string charName = memberData != null ? memberData.GetName(type) : type.ToString();
-                if (string.IsNullOrWhiteSpace(charName))
-                    charName = type.ToString();
-                entry.Bind(type, portrait, charName, SelectCharacter);
-                entry.SetMeta(createdCount + 1, PartyMgr?.GetLevel(type) ?? 1, type == PartyMgr?.ActiveCharacterType);
-                _partyEntries.Add(entry);
-                createdCount++;
+                foreach (var type in order)
+                {
+                    if (type == CharacterActorType.None) continue;
+                    if (count == _partyEntries.Count)
+                        _partyEntries.Add(Instantiate(_partyEntryPrefab, _partySelectorContainer));
+                    var entry = _partyEntries[count++];
+                    entry.gameObject.SetActive(true);
+                    entry.Bind(type, members?.GetHeadSprite(type), members?.GetName(type) ?? "동료",
+                        type == party.ActiveCharacterType, SelectCharacter);
+                    if (count >= party.MaxBattleSize) break;
+                }
             }
-
-            for (int i = createdCount; i < maxBattleSize; i++)
-            {
-                var lockedEntry = Instantiate(_partyEntryPrefab, _partySelectorContainer);
-                lockedEntry.Bind(CharacterActorType.None, null, "빈 슬롯", null);
-                lockedEntry.SetMeta(i + 1, 1, false);
-                lockedEntry.SetLocked(true);
-                _partyEntries.Add(lockedEntry);
-            }
+            for (int i = count; i < _partyEntries.Count; i++)
+                _partyEntries[i].gameObject.SetActive(false);
         }
 
         /// <summary> 장비 편집 대상 캐릭터를 선택한다. </summary>
@@ -552,12 +291,14 @@ namespace UPlayGround.UI
             if (_selectedCharacterNameText != null)
             {
                 var memberData = PartyMgr?.PartyMemberDataSO;
-                _selectedCharacterNameText.text = memberData != null ? memberData.GetName(type) : type.ToString();
+                _selectedCharacterNameText.text = type == CharacterActorType.None ? "동료 없음" : memberData?.GetName(type) ?? "동료";
             }
 
             RefreshEquipmentPanel();
             RefreshSelectedCharacterSummary();
+            if (_selectedItemData is EquipmentSO equipment) RefreshEquipmentComparison(equipment);
             RefreshActionButtons();
+            RebuildItemNavigation();
         }
 
         private void RefreshSelectedCharacterSummary()
@@ -632,9 +373,7 @@ namespace UPlayGround.UI
                 var slot = _equipmentSlots[i];
                 if (slot == null) continue;
 
-                EquipPosition pos = slot.Slot != EquipPosition.None
-                    ? slot.Slot
-                    : (i < EquipmentSlotOrder.Length ? EquipmentSlotOrder[i] : EquipPosition.None);
+                EquipPosition pos = slot.Slot;
 
                 slot.SetLabel(pos.ToDisplayString());
 
@@ -649,97 +388,91 @@ namespace UPlayGround.UI
             }
         }
 
-        // 장비 슬롯 클릭: 채워진 슬롯이면 해제, 빈 슬롯이면 현재 선택한 아이템을 그 슬롯에 장착 시도.
-        // (쌍검 캐릭터가 검을 주/보조 손에 각각 지정 장착하는 경로)
+        // 착용 중인 장비를 고르면 같은 종류의 다른 장비가 아닌 실제 착용한 칸을 펼친다.
         private void OnClickEquipmentSlot(EquipPosition slot)
         {
-            if (_selectedCharacter == CharacterActorType.None)
-                return;
-
-            var inv = InventoryMgr;
-            if (inv == null)
-                return;
-
-            // 채워진 슬롯 → 해제
-            if (inv.GetEquippedItem(_selectedCharacter, slot) >= 0)
+            if (_selectedCharacter == CharacterActorType.None || HasMenuOverlay) return;
+            int key = InventoryMgr.GetEquippedItem(_selectedCharacter, slot);
+            if (key >= 0)
             {
-                inv.TryUnequipItem(_selectedCharacter, slot);
+                RevealEquipment(key);
                 return;
             }
 
-            // 빈 슬롯 → 선택한 아이템을 이 슬롯에 지정 장착 (호환 불가 시 내부에서 거부됨)
-            if (_selectedItemData == null || _selectedItemCount <= 0)
+            if (_selectedItemData is EquipmentSO equip && InventoryMgr.CanEquipItem(_selectedCharacter, equip, slot))
+            {
+                var result = InventoryMgr.TryEquipInventorySlot(_selectedCharacter, _selectedInventorySlotKey, slot);
+                _feedback.text = result == InventoryActionResult.Success ? "장착했습니다." : FailureText(result);
                 return;
+            }
 
-            inv.TryEquipInventorySlot(_selectedCharacter, _selectedInventorySlotKey, slot);
-            // 레지스트리 변경은 OnPartyEquipmentChanged로 UI 일괄 갱신됨
+            foreach (var item in InventoryMgr.ItemDict.Values)
+            {
+                if (item?.data is not EquipmentSO candidate ||
+                    !InventoryMgr.CanEquipItem(_selectedCharacter, candidate, slot)) continue;
+                RevealEquipment(item.inventorySlotKey);
+                _feedback.text = $"{slot.ToDisplayString()}에 장착할 장비를 선택하세요.";
+                return;
+            }
+            _feedback.text = $"{slot.ToDisplayString()}에 맞는 장비가 없습니다.";
+        }
+
+        private void RevealEquipment(int key)
+        {
+            _categoryFilter = ItemType.EQUIPMENT;
+            _tabGroup.Select(Array.IndexOf(TabCategories, _categoryFilter), notify: false);
+            _selectedInventorySlotKey = key;
+            RefreshItems(true);
+            SetFocusTarget(CurrentItemOrTab);
         }
 
         private void OnPartyEquipmentChanged()
         {
             RefreshEquipmentPanel();
-            SetInventory();            // 아이템 슬롯 장착중 뱃지 갱신
+            RefreshSelectedCharacterSummary();
+            for (int i = 0; i < _visibleItemCount; i++) _uiSlots[i].RefreshStatus();
+            if (_selectedItemData is EquipmentSO equipment) RefreshEquipmentComparison(equipment);
             RefreshActionButtons();
+            RebuildItemNavigation();
         }
 
-        public void SetItemClickAnimation(UIInventorySlot slot)
+        private void RefreshItems(bool resetScroll)
         {
-            _itemClickTap.gameObject.SetActive(true);
-            _itemClickTap.transform.SetParent(slot.transform);
-            if (_itemClickTap.transform is RectTransform highlight)
-            {
-                highlight.anchorMin = Vector2.zero;
-                highlight.anchorMax = Vector2.one;
-                highlight.offsetMin = new Vector2(2f, 2f);
-                highlight.offsetMax = new Vector2(-2f, -2f);
-                highlight.localScale = Vector3.one;
-            }
-        }
-
-        public void OnSlotPointerExit()
-        {
-            _itemClickTap.gameObject.SetActive(false);
-        }
-
-        private void Init()
-        {
-            AddSlot(_startRowCount);
-        }
-
-        private List<ItemInstance> RefreshDictItem()
-        {
-            var items = GetFilteredSortedItems();
+            List<ItemInstance> items = GetFilteredSortedItems();
+            int previousIndex = _selectedIndex;
+            _selectedIndex = -1;
             _visibleItemCount = items.Count;
-
-            int value = 0;
-            foreach (var inst in items)
+            for (int i = 0; i < items.Count; i++)
             {
-                if (_uiSlots.Count <= value)
-                {
-                    AddSlot(1);
-                }
-                _uiSlots[value++].Init(inst.data, inst.count, inst.enhancementLevel, inst.inventorySlotKey);
+                if (i == _uiSlots.Count)
+                    _uiSlots.Add(Instantiate(_itemPanelPrefab, _content));
+                _uiSlots[i].Bind(this, items[i]);
+                if (items[i].inventorySlotKey == _selectedInventorySlotKey) _selectedIndex = i;
             }
+            for (int i = items.Count; i < _uiSlots.Count; i++)
+                _uiSlots[i].gameObject.SetActive(false);
 
-            for (int i = value; i < _uiSlots.Count; i++)
-            {
-                _uiSlots[i].Clear();
-            }
-
+            RefreshSummary();
+            RefreshResponsiveGrid();
+            if (resetScroll) UIFocusNavigation.ResetScrollToTop(_itemScrollRect);
             if (items.Count == 0)
             {
-                _emptyState?.Show(
-                    _categoryFilter.HasValue ? "이 분류에 물품이 없습니다" : "가방이 비어 있습니다",
-                    _categoryFilter.HasValue
-                        ? "다른 분류를 확인해 보세요."
-                        : "탐험하며 얻은 물품이 이곳에 모입니다.");
+                _emptyState.Show(_categoryFilter.HasValue ? "이 분류에 물품이 없습니다" : "가방이 비어 있습니다",
+                    _categoryFilter.HasValue ? "다른 분류를 확인해 보세요." : "탐험하며 얻은 물품이 이곳에 모입니다.");
+                ClearSelectedItemDetail();
+                return;
             }
-            else
+            _emptyState.Hide(immediate: true);
+            if (_selectedIndex < 0)
+                _selectedIndex = resetScroll ? 0 : Mathf.Clamp(previousIndex, 0, items.Count - 1);
+            var selected = items[_selectedIndex];
+            ShowSelectedItemDetail(selected.data, selected.count, selected.inventorySlotKey);
+            if (resetScroll && _selectedIndex > 0)
             {
-                _emptyState?.Hide();
+                LayoutRebuilder.ForceRebuildLayoutImmediate(_itemScrollRect.content);
+                _itemScrollRect.normalizedPosition = UIFocusScope.CalculateNormalizedPositionFor(
+                    _itemScrollRect, (RectTransform)_uiSlots[_selectedIndex].transform, 10f);
             }
-
-            return items;
         }
 
         /// <summary> 현재 카테고리 필터 + 정렬을 적용한 아이템 목록을 반환한다. </summary>
@@ -777,184 +510,47 @@ namespace UPlayGround.UI
             ItemType.IMPORTANT,
         };
 
-        private void BindCategoryTabs()
-        {
-            if (_tabGroup != null)
-                _tabGroup.SelectionChanged += OnTabSelected;
-        }
-
-        // UITabGroup 선택 콜백 (탭 클릭 및 초기 Select 모두 여기로 들어온다)
         private void OnTabSelected(int index)
         {
-            if (index < 0 || index >= TabCategories.Length) return;
-            SetCategory(TabCategories[index]);
-        }
-
-        private void SetCategory(ItemType? type)
-        {
-            _categoryFilter = type;
-            var items = RefreshDictItem();
-            SetInventory();
-            RefreshSelectionForItems(items);
-        }
-
-        private void BindSortControls()
-        {
-            if (_sortDropdown != null)
-                _sortDropdown.onValueChanged.AddListener(OnSortDropdownChanged);
-
-            _sortButton?.BindClickResult(OnClickCycleSort);
-        }
-
-        private void OnSortDropdownChanged(int index)
-        {
-            _sortMode = (InventorySortMode)Mathf.Clamp(index, 0, 3);
-            RefreshSortLabel();
-            var items = RefreshDictItem();
-            SetInventory();
-            RefreshSelectionForItems(items);
+            if (HasMenuOverlay || index < 0 || index >= TabCategories.Length) return;
+            if (_categoryFilter == TabCategories[index]) return;
+            _categoryFilter = TabCategories[index];
+            _selectedInventorySlotKey = -1;
+            RefreshItems(true);
+            var system = EventSystem.current;
+            if (system != null && !system.alreadySelecting)
+            {
+                bool fromTab = system.currentSelectedGameObject != null &&
+                    system.currentSelectedGameObject.transform.IsChildOf(_tabGroup.transform);
+                SetFocusTarget(fromTab ? CurrentTab : CurrentItemOrTab);
+            }
         }
 
         private UICommonButtonClickResult OnClickCycleSort()
         {
             _sortMode = (InventorySortMode)(((int)_sortMode + 1) % 4);
-            if (_sortDropdown != null) _sortDropdown.SetValueWithoutNotify((int)_sortMode);
             RefreshSortLabel();
-            var items = RefreshDictItem();
-            SetInventory();
-            RefreshSelectionForItems(items);
+            RefreshItems(true);
             return UICommonButtonClickResult.Success;
         }
 
         private void RefreshSortLabel()
         {
-            if (_sortModeText == null)
-                return;
-
             _sortModeText.text = _sortMode switch
             {
-                InventorySortMode.Name => "정렬 : 이름순",
-                InventorySortMode.Rarity => "정렬 : 등급순",
-                InventorySortMode.Weight => "정렬 : 무게순",
-                _ => "정렬 : 최근 획득순",
+                InventorySortMode.Name => "정렬   이름순",
+                InventorySortMode.Rarity => "정렬   등급순",
+                InventorySortMode.Weight => "정렬   무게순",
+                _ => "정렬   기본순",
             };
-        }
-
-        private string GetCategoryLabel()
-        {
-            return _categoryFilter.HasValue
-                ? _categoryFilter.Value.ToDisplayString()
-                : "전체";
-        }
-
-        private void RefreshSelectionForItems(IReadOnlyList<ItemInstance> items)
-        {
-            if (items == null || items.Count == 0)
-            {
-                ClearSelectedItemDetail();
-                RebuildItemNavigation();
-                return;
-            }
-
-            if (_selectedItemData != null)
-            {
-                for (int i = 0; i < items.Count; i++)
-                {
-                    var inst = items[i];
-                    if (inst?.data == null)
-                        continue;
-
-                    if (_selectedInventorySlotKey >= 0 && inst.inventorySlotKey != _selectedInventorySlotKey)
-                        continue;
-
-                    if (_selectedInventorySlotKey < 0 && inst.data.itemId != _selectedItemData.itemId)
-                        continue;
-
-                    ShowSelectedItemDetail(inst.data, inst.count, inst.inventorySlotKey);
-                    RebuildItemNavigation();
-                    return;
-                }
-            }
-
-            var first = items[0];
-            ShowSelectedItemDetail(first.data, first.count, first.inventorySlotKey);
-            RebuildItemNavigation();
-        }
-
-        private void AddSlot(int count)
-        {
-            for (int i = 0; i < count; ++i)
-            {
-                for (int j = 0; j < _slotCountPerRow; ++j)
-                {
-                    var go = Instantiate(_itemPanelPrefab, _content);
-                    _uiSlots.Add(go);
-                    go.SetParent(this);
-                }
-            }
-        }
-
-        private void RequestResponsiveGridRefresh()
-        {
-            StopResponsiveGridRefresh();
-
-            // 같은 프레임에도 가능한 한 먼저 맞추고, LayoutGroup/ScrollRect가 최종 폭을
-            // 확정하는 다음 프레임들에서 다시 계산해 첫 진입과 재진입 결과를 동일하게 만든다.
-            ForceRefreshResponsiveGrid();
-            ResetItemScrollToTop();
-            _gridLayoutRefreshCoroutine = StartCoroutine(RefreshResponsiveGridAfterLayout());
-        }
-
-        private IEnumerator RefreshResponsiveGridAfterLayout()
-        {
-            const int stabilizationFrames = 2;
-            for (int i = 0; i < stabilizationFrames; i++)
-            {
-                yield return null;
-                ForceRefreshResponsiveGrid();
-                ResetItemScrollToTop();
-            }
-
-            _gridLayoutRefreshCoroutine = null;
-        }
-
-        private void ResetItemScrollToTop()
-        {
-            if (_itemScrollRect == null && _content != null)
-                _itemScrollRect = _content.GetComponentInParent<ScrollRect>();
-
-            UIFocusNavigation.ResetScrollToTop(_itemScrollRect);
-        }
-
-        private void ForceRefreshResponsiveGrid()
-        {
-            Canvas.ForceUpdateCanvases();
-            if (_rectTransform != null)
-                LayoutRebuilder.ForceRebuildLayoutImmediate(_rectTransform);
-
-            _lastGridWidth = -1f;
-            RefreshResponsiveGrid();
-        }
-
-        private void StopResponsiveGridRefresh()
-        {
-            if (_gridLayoutRefreshCoroutine == null)
-                return;
-
-            StopCoroutine(_gridLayoutRefreshCoroutine);
-            _gridLayoutRefreshCoroutine = null;
         }
 
         private void OnRectTransformDimensionsChange()
         {
-            if (isActiveAndEnabled)
+            if (isActiveAndEnabled && IsVisible)
                 RefreshResponsiveGrid();
         }
 
-        /// <summary>
-        /// 중앙 패널 폭에 따라 8~12열을 선택해 셀을 약 118px 수준으로 유지한다.
-        /// 남는 폭은 선택된 열 수로 다시 균등 분배해 우측에 큰 공백도 남기지 않는다.
-        /// </summary>
         private void RefreshResponsiveGrid()
         {
             if (_itemGrid == null || _content == null)
@@ -972,9 +568,9 @@ namespace UPlayGround.UI
                 return;
 
             _lastGridWidth = width;
-            const float preferredCellSize = 118f;
-            const int minColumns = 8;
-            const int maxColumns = 12;
+            const float preferredCellSize = 194f;
+            const int minColumns = 3;
+            const int maxColumns = 9;
 
             float horizontalPadding = _itemGrid.padding.left + _itemGrid.padding.right;
             float usableWidth = Mathf.Max(0f, width - horizontalPadding);
@@ -986,59 +582,49 @@ namespace UPlayGround.UI
             float horizontalSpacing = _itemGrid.spacing.x * (columns - 1);
             float cellSize = Mathf.Max(72f, Mathf.Floor((usableWidth - horizontalSpacing) / columns));
             _itemGrid.constraintCount = columns;
-            _itemGrid.cellSize = new Vector2(cellSize, cellSize);
+            _itemGrid.cellSize = new Vector2(cellSize, cellSize * 1.14f);
             RebuildItemNavigation();
         }
 
-        public void ShowSelectedItemDetail(ItemSO itemData, int count, int inventorySlotKey = -1)
+        internal void SelectSlot(ItemSO data, int count, int key)
         {
-            if (itemData == null)
+            if (HasMenuOverlay || key == _selectedInventorySlotKey) return;
+            for (int i = 0; i < _visibleItemCount; i++)
             {
-                ClearSelectedItemDetail();
+                if (_uiSlots[i].SlotKey != key) continue;
+                _selectedIndex = i;
+                ShowSelectedItemDetail(data, count, key);
                 return;
             }
+        }
 
+        private void ShowSelectedItemDetail(ItemSO itemData, int count, int inventorySlotKey)
+        {
             _selectedItemData = itemData;
             _selectedItemCount = count;
             _selectedInventorySlotKey = inventorySlotKey;
+            for (int i = 0; i < _visibleItemCount; i++)
+                _uiSlots[i].SetSelected(i == _selectedIndex);
 
-            // 강화 레벨 조회 (장비 인스턴스에서)
-            int enhance = 0;
-            var inst = InventoryMgr.GetInventoryItemBySlotKey(inventorySlotKey) ??
-                       InventoryMgr.GetItem(itemData.itemId);
-            if (inst != null)
-                enhance = inst.enhancementLevel;
-
+            var inst = InventoryMgr.GetInventoryItemBySlotKey(inventorySlotKey);
             var equip = itemData as EquipmentSO;
             bool isEquip = equip != null;
-
+            _detailEmpty.SetActive(false);
             _selectedItemPrefab.SetActive(true);
             _selectedItemImage.sprite = itemData.icon;
-            _selectedItemImage.color = Color.white;
-            _selectedItemImage.enabled = true;
-            _selectedItemCountText.text = "보유: " + count.ToString();
-            _selectedItemNameText.text = (isEquip && enhance > 0)
-                ? $"{itemData.itemName} +{enhance}"
+            _selectedItemImage.enabled = itemData.icon != null;
+            _selectedItemCountText.text = $"보유  {count:N0}개";
+            _selectedItemNameText.text = isEquip && inst?.enhancementLevel > 0
+                ? $"{itemData.itemName} +{inst.enhancementLevel}"
                 : itemData.itemName;
-            _selectedItemTypeText.text = itemData.itemType.ToDisplayString();
+            _selectedItemTypeText.text = isEquip
+                ? equip.equipSlot.ToDisplayString(equip.weaponType)
+                : itemData.itemType.ToDisplayString();
+            _selectedItemDescText.gameObject.SetActive(!string.IsNullOrWhiteSpace(itemData.itemDescription));
             _selectedItemDescText.text = itemData.itemDescription;
-
-            // 등급 / 무게
-            if (_selectedRarityText != null)
-            {
-                _selectedRarityText.text  = itemData.itemRarity.ToDisplayString();
-                _selectedRarityText.color = itemData.itemRarity.ToColor();
-            }
-            if (_selectedWeightText != null)
-                _selectedWeightText.text = $"{itemData.weight:0.0}";
-
-            // 장착 부위
-            if (_selectedEquipSlotText != null)
-            {
-                SetEquipSlotRowActive(isEquip);
-                if (isEquip)
-                    _selectedEquipSlotText.text = equip.equipSlot.ToDisplayString(equip.weaponType);
-            }
+            _selectedRarityText.text = itemData.itemRarity.ToDisplayString();
+            _selectedRarityText.color = Color.Lerp(itemData.itemRarity.ToColor(), Color.white, 0.32f);
+            _selectedWeightText.text = $"무게  {itemData.weight:0.##} kg";
 
             // 능력치 (장비) / 회복량 (소비)
             if (isEquip)
@@ -1059,30 +645,19 @@ namespace UPlayGround.UI
             }
 
             RefreshActionButtons();
+            UIFocusNavigation.ResetScrollToTop(_detailScroll);
+            RebuildItemNavigation();
         }
 
-        public void ClearSelectedItemDetail()
+        private void ClearSelectedItemDetail()
         {
             _selectedItemData = null;
             _selectedItemCount = 0;
             _selectedInventorySlotKey = -1;
-
-            _selectedItemImage.sprite = null;
-            _selectedItemImage.enabled = false;
-            _selectedItemCountText.text = string.Empty;
-            _selectedItemNameText.text = string.Empty;
-            _selectedItemTypeText.text = string.Empty;
-            _selectedItemDescText.text = string.Empty;
-
-            if (_selectedRarityText != null)    _selectedRarityText.text = string.Empty;
-            if (_selectedWeightText != null)    _selectedWeightText.text = string.Empty;
-            SetEquipSlotRowActive(false);
-            if (_statPanel != null)             _statPanel.SetActive(false);
-            SetComparisonPanelActive(false);
-            ClearSelectedEquipmentStats();
-
             _selectedItemPrefab.SetActive(false);
+            _detailEmpty.SetActive(true);
             RefreshActionButtons();
+            RebuildItemNavigation();
         }
 
         private void RefreshSelectedEquipmentStats(EquipmentSO equip, ItemInstance instance)
@@ -1153,7 +728,7 @@ namespace UPlayGround.UI
 
             SetComparisonPanelActive(true);
             if (_comparisonItemNameText != null)
-                _comparisonItemNameText.text = $"현재: {equipped.itemName}  →  선택: {selected.itemName}";
+                _comparisonItemNameText.text = $"착용 중   {equipped.itemName}";
             if (_comparisonStatsText != null)
             {
                 ItemInstance selectedInstance =
@@ -1194,8 +769,9 @@ namespace UPlayGround.UI
 
             foreach (var key in orderedKeys)
             {
-                equippedValues.TryGetValue(key, out float current);
-                selectedValues.TryGetValue(key, out float next);
+                float baseline = key.modifier == AttributeModifierOperation.Multiply ? 1f : 0f;
+                if (!equippedValues.TryGetValue(key, out float current)) current = baseline;
+                if (!selectedValues.TryGetValue(key, out float next)) next = baseline;
                 float delta = next - current;
                 rows.Add(
                     $"{StatDisplayFormatter.GetDisplayName(key.attribute)}  " +
@@ -1316,7 +892,7 @@ namespace UPlayGround.UI
             string color = delta > 0f ? "#78D86B" : "#F06B67";
             string sign = delta > 0f ? "+" : string.Empty;
             string value = modifier == AttributeModifierOperation.Percent ||
-                           IsRatioAttribute(attributeId)
+                           (modifier != AttributeModifierOperation.Multiply && IsRatioAttribute(attributeId))
                 ? $"{sign}{delta * 100f:0.#}%"
                 : $"{sign}{delta:0.##}";
             return $"<color={color}>{marker} {value}</color>";
@@ -1396,95 +972,13 @@ namespace UPlayGround.UI
 
         private void EnsureStatRows(int requiredCount)
         {
-            if (_statRows.Count == 0)
-            {
-                AddStatRowReference(_statAttackText);
-                AddStatRowReference(_statCritText);
-                AddStatRowReference(_statCritDmgText);
-                AddStatRowReference(_statAtkSpeedText);
-            }
-
-            TextMeshProUGUI template = _statRows.Count > 0 ? _statRows[0] : null;
-            while (_statRows.Count < requiredCount && template != null)
-            {
-                Transform templateRow = template.transform.parent != null
-                    ? template.transform.parent
-                    : template.transform;
-                Transform parent = templateRow.parent;
-                if (parent == null)
-                    break;
-
-                var clone = Instantiate(templateRow.gameObject, parent);
-                clone.name = $"StatOptionRow_{_statRows.Count + 1}";
-
-                TextMeshProUGUI cloneText = FindStatValueText(clone);
-                if (cloneText == null)
-                    break;
-
-                _statRows.Add(cloneText);
-                ConfigureStatRow(cloneText);
-            }
-
-            for (int i = 0; i < _statRows.Count; i++)
-            {
-                if (_statRows[i] != null)
-                    ConfigureStatRow(_statRows[i]);
-            }
-        }
-
-        private void AddStatRowReference(TextMeshProUGUI text)
-        {
-            if (text == null || _statRows.Contains(text))
-                return;
-
-            _statRows.Add(text);
-        }
-
-        private static TextMeshProUGUI FindStatValueText(GameObject row)
-        {
-            var texts = row.GetComponentsInChildren<TextMeshProUGUI>(true);
-            for (int i = 0; i < texts.Length; i++)
-            {
-                if (texts[i] != null && texts[i].name == "Value")
-                    return texts[i];
-            }
-
-            return texts.Length > 0 ? texts[texts.Length - 1] : null;
-        }
-
-        private static void ConfigureStatRow(TextMeshProUGUI valueText)
-        {
-            if (valueText == null)
-                return;
-
-            Transform row = valueText.transform.parent;
-            if (row != null)
-            {
-                var texts = row.GetComponentsInChildren<TextMeshProUGUI>(true);
-                for (int i = 0; i < texts.Length; i++)
-                {
-                    if (texts[i] != valueText)
-                        texts[i].gameObject.SetActive(false);
-                }
-            }
-
-            valueText.alignment = TextAlignmentOptions.Left;
-            LayoutElement layout = valueText.GetComponent<LayoutElement>();
-            if (layout == null)
-                layout = valueText.gameObject.AddComponent<LayoutElement>();
-            layout.minWidth = 0f;
-            layout.preferredWidth = -1f;
-            layout.flexibleWidth = 1f;
+            if (_statRows.Count == 0) _statRows.Add(_statTemplate);
+            while (_statRows.Count < requiredCount)
+                _statRows.Add(Instantiate(_statTemplate, _statTemplate.transform.parent));
         }
 
         private static void SetStatRowActive(TextMeshProUGUI valueText, bool active)
-        {
-            Transform row = valueText != null && valueText.transform.parent != null
-                ? valueText.transform.parent
-                : valueText?.transform;
-            if (row != null)
-                row.gameObject.SetActive(active);
-        }
+            => valueText.gameObject.SetActive(active);
 
         private void BindActionButtons()
         {
@@ -1504,140 +998,158 @@ namespace UPlayGround.UI
             _btnClose?.onClick.AddListener(Hide);
         }
 
+        private bool InCombat => UISvc.Actors?.Player?.GetCombat()?.IsInCombat == true;
+
         private void RefreshActionButtons()
         {
             bool hasItem = _selectedItemData != null && _selectedItemCount > 0;
-            // 장착은 선택된 파티원 대상으로 판정
-            bool canEquip = hasItem && _selectedCharacter != CharacterActorType.None &&
-                            InventoryMgr.CanEquipItem(_selectedCharacter, _selectedItemData.itemId);
+            bool worn = hasItem && InventoryMgr.IsInventorySlotEquipped(_selectedInventorySlotKey);
+            bool equipment = hasItem && _selectedItemData is EquipmentSO;
+            bool canEquip = equipment && _selectedCharacter != CharacterActorType.None &&
+                InventoryMgr.CanEquipItem(_selectedCharacter, _selectedItemData.itemId);
+            bool canRemove = worn && FindWornPosition() != EquipPosition.None;
+            _equipButton.Text.text = canRemove ? "장착 해제" : worn ? "옮겨 장착" : "장착";
+            var consumable = _selectedItemData as ConsumableSO;
+            bool canUse = hasItem && consumable != null &&
+                (!consumable.RequiresCharacterTarget || _selectedCharacter != CharacterActorType.None);
+            bool battle = canUse && InCombat;
+            _useButton.gameObject.SetActive(canUse && !battle);
+            _equipButton.gameObject.SetActive(canEquip || canRemove);
+            _dropButton.gameObject.SetActive(hasItem && !worn && _selectedItemData.itemType != ItemType.QUEST);
+            _quickSlotRegistrationRoot.SetActive(hasItem && consumable != null && consumable.IsQuickSlotCompatible);
+            _readingArea.anchorMin = new Vector2(0f, _quickSlotRegistrationRoot.activeSelf ? .322f : .195f);
+            _feedback.text = battle
+                ? consumable.IsQuickSlotCompatible ? "전투 중에는 퀵슬롯에서만 사용할 수 있습니다." : "전투 중에는 사용할 수 없습니다."
+                : canRemove ? "착용 중인 장비입니다."
+                : worn ? "다른 동료가 착용 중입니다."
+                : equipment && !canEquip ? "이 동료는 장착할 수 없습니다." : string.Empty;
+            RefreshQuickSlots();
+        }
 
-            bool canUse = hasItem
-                          && _selectedItemData is ConsumableSO consumable
-                          && (!consumable.RequiresCharacterTarget
-                              || _selectedCharacter != CharacterActorType.None);
-            SetActionButtonActive(_useButton, canUse);
-            SetActionButtonActive(_equipButton, canEquip);
-            SetActionButtonActive(_dropButton, hasItem && _selectedItemData.itemType != ItemType.QUEST);
-            bool canAssignQuickSlot = hasItem
-                                      && _selectedItemData is ConsumableSO
-                                      {
-                                          IsQuickSlotCompatible: true,
-                                      };
-
-            if (_quickSlotRegistrationRoot != null)
+        private void RefreshQuickSlots()
+        {
+            if (!_quickSlotRegistrationRoot.activeSelf) return;
+            for (int i = 0; i < _quickSlotButtons.Length; i++)
             {
-                _quickSlotRegistrationRoot.SetActive(canAssignQuickSlot);
-            }
-            else if (_quickSlotButtons != null)
-            {
-                // 구 프리팹 호환: 전용 루트가 없으면 버튼만 개별 제어한다.
-                for (int i = 0; i < _quickSlotButtons.Length; i++)
-                    SetActionButtonActive(_quickSlotButtons[i], canAssignQuickSlot);
+                int id = UIQuickSlotAssignments.GetItemId(i);
+                _quickMarks[i].SetActive(id == _selectedItemData.itemId);
+                var icon = id == 0 ? null : InventoryMgr.GetItem(id)?.data?.icon;
+                _quickIcons[i].sprite = icon;
+                _quickIcons[i].enabled = icon != null;
             }
         }
 
         private UICommonButtonClickResult OnClickAssignQuickSlot(int slotIndex)
         {
-            if (_selectedItemData == null
-                || _selectedItemData.itemType != ItemType.CONSUMABLE)
-                return UICommonButtonClickResult.Failed;
-
-            return UIQuickSlotAssignments.Assign(slotIndex, _selectedItemData)
-                ? UICommonButtonClickResult.Success
-                : UICommonButtonClickResult.Failed;
-        }
-
-        private static void SetActionButtonActive(UICommonButton button, bool active)
-        {
-            if (button != null)
-            {
-                button.gameObject.SetActive(active);
-            }
+            if (_selectedItemData == null) return UICommonButtonClickResult.Failed;
+            bool clearing = UIQuickSlotAssignments.GetItemId(slotIndex) == _selectedItemData.itemId;
+            bool changed = clearing ? UIQuickSlotAssignments.Clear(slotIndex)
+                : UIQuickSlotAssignments.Assign(slotIndex, _selectedItemData);
+            if (!changed) return UICommonButtonClickResult.Failed;
+            RefreshQuickSlots();
+            _feedback.text = clearing ? "퀵슬롯에서 해제했습니다." : "등록했습니다. 다시 누르면 해제합니다.";
+            return UICommonButtonClickResult.Success;
         }
 
         private UICommonButtonClickResult OnClickUseSelectedItem()
         {
-            if (_selectedItemData == null)
+            if (_selectedItemData == null || InCombat)
             {
+                RefreshActionButtons();
                 return UICommonButtonClickResult.Failed;
             }
 
-            InventoryActionResult result = InventoryMgr.TryUseItem(
-                _selectedItemData.itemId,
-                _selectedCharacter);
-
-            // 소모품 사용이 실제로 성공(회복 발생)했을 때 회복 사운드 재생
-            if (result == InventoryActionResult.Success
-                && _selectedItemData is ConsumableSO { IsHealingEffect: true })
+            InventoryActionResult result = InventoryMgr.TryUseItem(_selectedItemData.itemId, _selectedCharacter);
+            if (result == InventoryActionResult.Success && _selectedItemData is ConsumableSO { IsHealingEffect: true })
                 Svc.Sound?.PlayUi(GameSoundKey.Heal);
+            return RefreshAfterAction(result, "사용했습니다.");
+        }
 
-            return RefreshAfterAction(result);
+        private EquipPosition FindWornPosition()
+        {
+            if (_selectedCharacter == CharacterActorType.None || _selectedInventorySlotKey < 0)
+                return EquipPosition.None;
+            foreach (var slot in _equipmentSlots)
+                if (InventoryMgr.GetEquippedItem(_selectedCharacter, slot.Slot) == _selectedInventorySlotKey)
+                    return slot.Slot;
+            return EquipPosition.None;
         }
 
         private UICommonButtonClickResult OnClickEquipSelectedItem()
         {
-            if (_selectedItemData == null ||
-                _selectedCharacter == CharacterActorType.None ||
-                !InventoryMgr.CanEquipItem(_selectedCharacter, _selectedItemData.itemId))
-            {
+            if (_selectedItemData is not EquipmentSO || _selectedCharacter == CharacterActorType.None)
                 return UICommonButtonClickResult.Failed;
-            }
-
-            InventoryActionResult result = _selectedInventorySlotKey >= 0
+            EquipPosition worn = FindWornPosition();
+            var result = worn == EquipPosition.None
                 ? InventoryMgr.TryEquipInventorySlot(_selectedCharacter, _selectedInventorySlotKey)
-                : InventoryMgr.TryEquipItem(_selectedCharacter, _selectedItemData.itemId);
-            return RefreshAfterAction(result);
-        }
-
-        private void SetEquipSlotRowActive(bool active)
-        {
-            if (_selectedEquipSlotText == null)
-            {
-                return;
-            }
-
-            Transform row = _selectedEquipSlotText.transform.parent;
-            if (row != null)
-            {
-                row.gameObject.SetActive(active);
-            }
-            else
-            {
-                _selectedEquipSlotText.gameObject.SetActive(active);
-            }
+                : InventoryMgr.TryUnequipItem(_selectedCharacter, worn);
+            if (result != InventoryActionResult.Success) return Fail(result);
+            _feedback.text = worn == EquipPosition.None ? "장착했습니다." : "장비를 해제했습니다.";
+            return UICommonButtonClickResult.Success;
         }
 
         private UICommonButtonClickResult OnClickDropSelectedItem()
         {
-            if (_selectedItemData == null)
-            {
-                return UICommonButtonClickResult.Failed;
-            }
-
-            InventoryActionResult result = InventoryMgr.TryDropItem(_selectedItemData.itemId);
-            return RefreshAfterAction(result);
+            if (HasMenuOverlay || _selectedItemData == null) return UICommonButtonClickResult.Failed;
+            _pendingDrop = InventoryMgr.GetInventoryItemBySlotKey(_selectedInventorySlotKey);
+            if (_pendingDrop == null) return Fail(InventoryActionResult.InvalidItem);
+            _dropQuestion.text = $"{_selectedItemNameText.text}  1개를 버릴까요?";
+            _body.interactable = false;
+            _body.blocksRaycasts = false;
+            _dropConfirm.SetActive(true);
+            SetFocusTarget(_dropCancel.Button);
+            return UICommonButtonClickResult.Success;
         }
 
-        private UICommonButtonClickResult RefreshAfterAction(InventoryActionResult result)
+        private void DismissDrop()
         {
-            if (result != InventoryActionResult.Success)
-            {
-                Debug.LogWarning($"[UI_Scene_Inventory] 아이템 액션 실패: {result}");
-                return UICommonButtonClickResult.Failed;
-            }
+            _pendingDrop = null;
+            _dropConfirm.SetActive(false);
+            _body.interactable = true;
+            _body.blocksRaycasts = true;
+        }
 
-            var items = RefreshDictItem();
-            SetInventory();
+        private UICommonButtonClickResult CancelDrop()
+        {
+            DismissDrop();
+            SetFocusTarget(_dropButton.Button);
+            return UICommonButtonClickResult.Success;
+        }
 
-            if (_selectedItemData != null && InventoryMgr.HasItem(_selectedItemData.itemId))
-            {
-                RefreshSelectionForItems(items);
-            }
-            else
-            {
-                RefreshSelectionForItems(items);
-            }
+        private UICommonButtonClickResult ConfirmDrop()
+        {
+            var item = _pendingDrop;
+            DismissDrop();
+            SetFocusTarget(CurrentItemOrTab);
+            if (item == null || !ReferenceEquals(item, InventoryMgr.GetInventoryItemBySlotKey(item.inventorySlotKey)))
+                return Fail(InventoryActionResult.InvalidItem);
+            return RefreshAfterAction(InventoryMgr.TryDropInventorySlot(item.inventorySlotKey), "버렸습니다.");
+        }
 
+        private static string FailureText(InventoryActionResult result) => result switch
+        {
+            InventoryActionResult.NoEffect => "지금은 효과가 없습니다.",
+            InventoryActionResult.OnCooldown => "아직 다시 사용할 수 없습니다.",
+            InventoryActionResult.EquippedItem => "먼저 장착을 해제하세요.",
+            InventoryActionResult.NotEquippable => "장착할 수 없는 물품입니다.",
+            InventoryActionResult.NotDroppable => "버릴 수 없는 물품입니다.",
+            InventoryActionResult.InvalidItem or InventoryActionResult.NotEnoughCount => "물품이 부족합니다.",
+            _ => "지금은 사용할 수 없습니다.",
+        };
+
+        private UICommonButtonClickResult Fail(InventoryActionResult result)
+        {
+            _feedback.text = FailureText(result);
+            return UICommonButtonClickResult.Failed;
+        }
+
+        private UICommonButtonClickResult RefreshAfterAction(InventoryActionResult result, string message)
+        {
+            if (result != InventoryActionResult.Success) return Fail(result);
+            RefreshSelectedCharacterSummary();
+            RefreshItems(false);
+            _feedback.text = message;
+            SetFocusTarget(CurrentItemOrTab);
             return UICommonButtonClickResult.Success;
         }
     }

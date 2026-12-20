@@ -6,7 +6,7 @@ namespace UPlayGround.UI
 {
     /// <summary>
     /// Dim 배경 + 중앙 Panel 구조의 팝업 UI 공통 베이스.
-    /// 표시 시 Dim 페이드 인 + Panel 스케일 팝인, 숨길 때 그 반대 트윈을 재생한다.
+    /// 표시 시 Dim 페이드 인 + Panel 스케일 팝인, 숨길 때 팝업 전체 페이드 아웃 + Panel 축소를 재생한다.
     /// 히트스톱/일시정지(timeScale=0)에도 동작하도록 모든 트윈은 SetUpdate(true)로 갱신한다.
     /// 트윈 사용 여부는 인스펙터에서 켜고 끌 수 있으며 기본값은 사용이다.
     /// </summary>
@@ -154,8 +154,10 @@ namespace UPlayGround.UI
         protected virtual void PlayOpenTween()
         {
             KillPopupTween();
+            // 닫기 트윈이 낮춘 루트 알파를 되돌린다.
+            if (_canvasGroup != null) _canvasGroup.alpha = 1f;
 
-            if (!_playOpenTween || _openDuration <= 0f)
+            if (ConsoleMenuSession.ConsumeTabSwap(this) || !_playOpenTween || _openDuration <= 0f)
             {
                 if (_dim != null) _dim.alpha = 1f;
                 if (_panel != null) _panel.localScale = Vector3.one;
@@ -167,7 +169,7 @@ namespace UPlayGround.UI
             if (_dim != null)
             {
                 _dim.alpha = 0f;
-                _popupSequence.Join(FadeDim(1f, _openDuration));
+                _popupSequence.Join(FadeGroup(_dim, 1f, _openDuration));
             }
 
             if (_panel != null)
@@ -178,7 +180,7 @@ namespace UPlayGround.UI
         }
 
         /// <summary>
-        /// Dim 페이드 아웃 + Panel 축소 후 onComplete를 호출한다.
+        /// 팝업 전체(콘솔 메뉴 페이지는 프레임 포함) 페이드 아웃 + Panel 축소 후 onComplete를 호출한다.
         /// 트윈할 대상이 없거나 비활성/지속시간이 0이면 즉시 onComplete를 호출한다.
         /// </summary>
         protected virtual void PlayCloseTween(Action onComplete)
@@ -193,8 +195,12 @@ namespace UPlayGround.UI
 
             _popupSequence = DOTween.Sequence().SetUpdate(true);
 
-            if (_dim != null)
-                _popupSequence.Join(FadeDim(0f, _closeDuration));
+            // Dim만 흐리면 Panel이 불투명한 채 남았다가 사라지므로 전체를 함께 흐린다.
+            CanvasGroup fadeGroup = ConsoleMenuSession.CloseFadeGroup(this);
+            if (fadeGroup == null)
+                fadeGroup = _canvasGroup;
+            if (fadeGroup != null)
+                _popupSequence.Join(FadeGroup(fadeGroup, 0f, _closeDuration));
 
             if (_panel != null)
                 _popupSequence.Join(_panel.DOScale(_panelStartScale, _closeDuration).SetEase(_closeEase));
@@ -204,9 +210,9 @@ namespace UPlayGround.UI
 
         // 이 프로젝트의 UI asmdef는 프리컴파일 DOTween.dll만 참조하므로 CanvasGroup.DOFade
         // 확장(DOTweenModuleUI)을 쓸 수 없다. 기존 UI 코드와 동일하게 DOTween.To로 알파를 트윈한다.
-        private Tween FadeDim(float endAlpha, float duration)
+        private static Tween FadeGroup(CanvasGroup group, float endAlpha, float duration)
         {
-            return DOTween.To(() => _dim.alpha, value => _dim.alpha = value, endAlpha, duration);
+            return DOTween.To(() => group.alpha, value => group.alpha = value, endAlpha, duration);
         }
 
         private void KillPopupTween()

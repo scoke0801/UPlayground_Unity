@@ -62,7 +62,6 @@ namespace UPlayGround.UI
                 _tabGroup.SelectionChanged += OnTabSelected;
 
             ConfigureTabShortcuts(subTabs: _tabGroup);
-            ConfigureMainPageShortcut(UIKeyType.Config);
             BindFooterButtons();
         }
 
@@ -411,13 +410,6 @@ namespace UPlayGround.UI
             return false;
         }
 
-        protected override bool TryCloseForMainPageSwitch()
-        {
-            if (_isApplying || Svc.Input?.IsRebindCaptureActive == true)
-                return false;
-            OnCancel();
-            return true;
-        }
 
         // ---- Data → UI 동기화 ----
 

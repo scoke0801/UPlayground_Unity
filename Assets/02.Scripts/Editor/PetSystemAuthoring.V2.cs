@@ -15,7 +15,6 @@ using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Data.Pet;
 using UPlayGround.Data.Stat;
 using UPlayGround.UI;
-using UPlayGround.UI.InputPrompt;
 
 namespace UPlayGround.EditorTools
 {
@@ -56,7 +55,7 @@ namespace UPlayGround.EditorTools
             sit.motionSet.motions.Add(new UPlayGround.Animation.Motion { id = Guid.NewGuid().ToString("N"), motionName = "Sit", motionClip = sitClip });
             foreach (var definition in catalog.definitions) { definition.seatedMotion = sit; Save(definition); }
             Save(sit); Save(motions); Save(skills); Save(catalog);
-            AuthorSeat(); ExtendMenu(skills); AddTabPrompts(); ApplyGraphLayout(); RepairMenuFooter();
+            AuthorSeat(); ExtendMenu(skills); AddTabPrompts(); ApplyGraphLayout();
             AssetDatabase.Refresh();
         }
 
@@ -242,48 +241,13 @@ namespace UPlayGround.EditorTools
                         commonData.ApplyModifiedPropertiesWithoutUndo();
                     }
                 }
-                var tabs = root.transform.Find("PetTabs");
-                for (int i = 0; i < 2; i++)
-                {
-                    string name = "TabPrompt" + i;
-                    if (tabs.Find(name) != null) continue;
-                    var icon = RectObject(name, tabs, new Vector2(36, 36), new Vector2(i == 0 ? -420 : 420, 0)).AddComponent<Image>();
-                    var prompt = icon.gameObject.AddComponent<UIInputPromptIcon>();
-                    var serialized = new SerializedObject(prompt);
-                    serialized.FindProperty("_mapName").stringValue = "UI";
-                    serialized.FindProperty("_actionName").stringValue = i == 0 ? "MainTabPrevious" : "MainTabNext";
-                    serialized.FindProperty("_deviceFilter").enumValueIndex = (int)DevicePromptFilter.GamepadOnly;
-                    serialized.FindProperty("_iconImage").objectReferenceValue = icon;
-                    serialized.ApplyModifiedPropertiesWithoutUndo();
-                }
+                MenuBodyArt.SubTabKeys(root.transform.Find("PetTabs"), -50);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }
         }
 
         /// <summary>기존 나가기 영역을 두 버튼으로 나누고 이미 분리된 배치는 보존한다.</summary>
-        private static void RepairMenuFooter()
-        {
-            const string path = "Assets/03.Prefabs/UI/HUD/UI_Scene_MenuPanel.prefab";
-            var root = PrefabUtility.LoadPrefabContents(path);
-            try
-            {
-                var menu = new SerializedObject(root.GetComponent<UI_Scene_MenuPanel>());
-                var exit = (menu.FindProperty("_exitButton").objectReferenceValue as Button)?.transform as RectTransform;
-                var pet = (menu.FindProperty("_petButton").objectReferenceValue as Button)?.transform as RectTransform;
-                if (exit == null || pet == null || exit.parent != pet.parent) return;
-                float distance = Mathf.Abs(exit.anchoredPosition.x - pet.anchoredPosition.x);
-                if (distance >= (exit.sizeDelta.x + pet.sizeDelta.x) * .5f) return;
-                const float gap = 40f;
-                Vector2 center = exit.anchoredPosition;
-                float width = (exit.sizeDelta.x - gap) * .5f;
-                exit.sizeDelta = pet.sizeDelta = new Vector2(width, exit.sizeDelta.y);
-                exit.anchoredPosition = center + Vector2.right * ((width + gap) * .5f);
-                pet.anchoredPosition = center - Vector2.right * ((width + gap) * .5f);
-                PrefabUtility.SaveAsPrefabAsset(root, path);
-            }
-            finally { PrefabUtility.UnloadPrefabContents(root); }
-        }
 
         private static void ExtendMenu(PetSkillCatalogSO skills)
         {

@@ -17,28 +17,27 @@ namespace UPlayGround.EditorTools
         {
             var parent = root.transform;
             s_font = root.GetComponentsInChildren<TextMeshProUGUI>(true).First(t => t.font != null).font;
-            Pin(parent.Find("Title"), new Vector2(0, 1), new Vector2(96, -76), new Vector2(480, 76), new Vector2(0, .5f));
+            Pin(parent.Find("Title"), new Vector2(0, 1), new Vector2(54, -52), new Vector2(480, 76), new Vector2(0, .5f));
             StyleText(parent.Find("Title"), 56, TextAlignmentOptions.MidlineLeft);
-            Pin(parent.Find("PetName"), new Vector2(0, 1), new Vector2(100, -146), new Vector2(480, 48), new Vector2(0, .5f));
+            Pin(parent.Find("PetName"), new Vector2(0, 1), new Vector2(54, -115), new Vector2(640, 48), new Vector2(0, .5f));
             StyleText(parent.Find("PetName"), 30, TextAlignmentOptions.MidlineLeft);
-            Pin(parent.Find("Bond"), new Vector2(1, 1), new Vector2(-96, -90), new Vector2(640, 50), new Vector2(1, .5f));
+            Pin(parent.Find("Bond"), new Vector2(1, 1), new Vector2(-54, -80), new Vector2(640, 50), new Vector2(1, .5f));
             StyleText(parent.Find("Bond"), 30, TextAlignmentOptions.MidlineRight);
-            Pin(parent.Find("PetTabs"), new Vector2(.5f, 1), new Vector2(0, -124), new Vector2(920, 76));
+            Pin(parent.Find("PetTabs"), new Vector2(.5f, 1), new Vector2(0, -80), new Vector2(920, 76));
             for (int i = 0; i < 2; i++)
             {
                 var tab = parent.Find("PetTabs/Tab" + i);
                 Place(tab, new Vector2(i == 0 ? -232 : 232, 0), new Vector2(432, 76));
                 StyleText(tab.GetComponentInChildren<TextMeshProUGUI>().transform, 32, TextAlignmentOptions.Center);
             }
-            Place(parent.Find("PetTabs/TabPrompt0"), new Vector2(-510, 0), new Vector2(44, 44));
-            Place(parent.Find("PetTabs/TabPrompt1"), new Vector2(510, 0), new Vector2(44, 44));
-            AddRule(parent, "HeaderRule", 1f, -216f, theme);
-            AddRule(parent, "FooterRule", 0f, 166f, theme);
-            Pin(parent.Find("Accompany"), Vector2.zero, new Vector2(96, 76), new Vector2(384, 76), new Vector2(0, .5f));
-            Pin(parent.Find("Close"), new Vector2(1, 0), new Vector2(-96, 76), new Vector2(320, 76), new Vector2(1, .5f));
-            Pin(parent.Find("Status"), Vector2.zero, new Vector2(96, 204), new Vector2(1700, 50), new Vector2(0, .5f));
+            MenuBodyArt.SubTabKeys(parent.Find("PetTabs"), -50);
+            AddRule(parent, "HeaderRule", 1f, -155f, theme);
+            AddRule(parent, "FooterRule", 0f, 118f, theme);
+            Pin(parent.Find("Accompany"), Vector2.zero, new Vector2(54, 62), new Vector2(384, 76), new Vector2(0, .5f));
+            Pin(parent.Find("Close"), new Vector2(1, 0), new Vector2(-54, 62), new Vector2(320, 76), new Vector2(1, .5f));
+            Pin(parent.Find("Status"), Vector2.zero, new Vector2(54, 150), new Vector2(1840, 46), new Vector2(0, .5f));
             StyleText(parent.Find("Status"), 28, TextAlignmentOptions.MidlineLeft);
-            Pin(parent.Find("RetrySave"), new Vector2(1, 0), new Vector2(-96, 204), new Vector2(340, 64), new Vector2(1, .5f));
+            Pin(parent.Find("RetrySave"), new Vector2(1, 0), new Vector2(-54, 150), new Vector2(340, 56), new Vector2(1, .5f));
             foreach (var button in root.GetComponentsInChildren<Button>(true))
             {
                 if (button.name == "SkillTemplate") continue;
@@ -49,7 +48,7 @@ namespace UPlayGround.EditorTools
             var model = parent.Find("V2ModelPage");
             var skill = parent.Find("V2SkillPage");
             foreach (var page in new[] { model, skill })
-                Stretch(page, Vector2.zero, Vector2.one, new Vector2(96, 260), new Vector2(-96, -256));
+                Stretch(page, Vector2.zero, Vector2.one, new Vector2(54, 186), new Vector2(-54, -162));
             var preview = model.Find("Preview");
             Stretch(preview, new Vector2(.025f, .10f), new Vector2(.56f, .97f), Vector2.zero, Vector2.zero);
             var previewData = new SerializedObject(preview.GetComponent<UICharacterPreviewRenderer>());
@@ -63,21 +62,18 @@ namespace UPlayGround.EditorTools
             previewData.FindProperty("_textureSize").intValue = 1536;
             previewData.FindProperty("_cameraDistanceScale").floatValue = .86f;
             previewData.ApplyModifiedPropertiesWithoutUndo();
-            var orbit = EnsureImage(model, "PreviewOrnament", AssetDatabase.LoadAssetAtPath<Sprite>("Assets/ExternalAssets/UI/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/Sprites/Component/Frame/BorderFrame_Circle.png"));
-            Stretch(orbit.transform, new Vector2(.035f, .10f), new Vector2(.55f, .97f), Vector2.zero, Vector2.zero);
-            orbit.preserveAspect = true; orbit.color = new Color(.68f, .79f, .74f, .10f);
-            orbit.type = Image.Type.Simple;
-            orbit.transform.SetAsFirstSibling();
+            var ornament = model.Find("PreviewOrnament");
+            if (ornament != null) UnityEngine.Object.DestroyImmediate(ornament.gameObject);
             Pin(model.Find("Model"), new Vector2(.29f, 0), new Vector2(0, 38), new Vector2(420, 72));
             var looks = EnsureImage(model, "AppearancePanel", theme.CardFrame);
             Stretch(looks.transform, new Vector2(.59f, 0), Vector2.one, Vector2.zero, Vector2.zero);
             looks.transform.SetAsFirstSibling();
             var looksTitle = EnsureText(model, "AppearanceTitle", "외형 선택", 38);
-            Pin(looksTitle.transform, new Vector2(.62f, 1), new Vector2(0, -64), new Vector2(700, 56), new Vector2(0, .5f));
+            Pin(looksTitle.transform, new Vector2(.62f, 1), new Vector2(0, -56), new Vector2(700, 56), new Vector2(0, .5f));
             var looksHint = EnsureText(model, "AppearanceHint", "마음에 드는 모습을 골라 보세요.", 26);
             looksHint.color = theme.TextSub;
-            Pin(looksHint.transform, new Vector2(.62f, 1), new Vector2(0, -126), new Vector2(760, 44), new Vector2(0, .5f));
-            Stretch(model.Find("Appearances"), new Vector2(.62f, .18f), new Vector2(.97f, .79f), Vector2.zero, Vector2.zero);
+            Pin(looksHint.transform, new Vector2(.62f, 1), new Vector2(0, -110), new Vector2(760, 44), new Vector2(0, .5f));
+            Stretch(model.Find("Appearances"), new Vector2(.62f, .155f), new Vector2(.97f, .835f), Vector2.zero, Vector2.zero);
             var grid = model.Find("Appearances").GetComponent<GridLayoutGroup>();
             grid.spacing = new Vector2(20, 18); grid.childAlignment = TextAnchor.MiddleCenter;
             grid.cellSize = new Vector2(390, 110);
@@ -96,19 +92,20 @@ namespace UPlayGround.EditorTools
             Pin(model.Find("Apply"), new Vector2(.795f, 0), new Vector2(0, 66), new Vector2(760, 76));
 
             var graph = skill.Find("SkillList");
-            Stretch(graph, Vector2.zero, new Vector2(.66f, 1), Vector2.zero, new Vector2(-32, 0));
+            Stretch(graph, Vector2.zero, new Vector2(.625f, 1), Vector2.zero, new Vector2(-32, 0));
             var art = graph.Find("GraphArt");
             Stretch(art, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             foreach (var curve in art.GetComponentsInChildren<UISkillTreeCurve>(true))
                 Stretch(curve.transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            Vector2[] anchors = { new(.3f, .73f), new(.7f, .73f), new(.16f, .22f), new(.5f, .22f), new(.84f, .22f) };
+            Vector2[] anchors = { new(.3f, .73f), new(.7f, .73f), new(.125f, .24f), new(.375f, .24f), new(.625f, .24f), new(.875f, .24f) };
             for (int i = 0; i < anchors.Length; i++)
-                Pin(graph.Find("Slot" + i), anchors[i], Vector2.zero, new Vector2(250, 248));
+                if (graph.Find("Slot" + i) is Transform slot)
+                    Pin(slot, anchors[i], Vector2.zero, new Vector2(250, 248));
             Pin(art.Find("Explore"), new Vector2(.5f, .96f), Vector2.zero, new Vector2(520, 56));
             Pin(art.Find("Support"), new Vector2(.5f, .45f), Vector2.zero, new Vector2(520, 56));
             StyleText(art.Find("Explore"), 36, TextAlignmentOptions.Center);
             StyleText(art.Find("Support"), 36, TextAlignmentOptions.Center);
-            art.Find("Support").GetComponent<TextMeshProUGUI>().text = "전투 지원 / 하나 선택";
+            art.Find("Support").GetComponent<TextMeshProUGUI>().text = "함께 받는 도움";
             Pin(art.Find("Hint"), new Vector2(.5f, 0), new Vector2(0, 8), new Vector2(1100, 44));
             StyleText(art.Find("Hint"), 26, TextAlignmentOptions.Center);
             var node = graph.Find("SkillTemplate");
@@ -121,11 +118,53 @@ namespace UPlayGround.EditorTools
             Place(node.Find("Rank"), new Vector2(0, -122), new Vector2(310, 36));
             StyleText(node.Find("Rank"), 25, TextAlignmentOptions.Center);
             var detail = skill.Find("DetailPanel");
-            Stretch(detail, new Vector2(.69f, 0), Vector2.one, Vector2.zero, Vector2.zero);
-            Stretch(detail.Find("SkillDetail"), Vector2.zero, Vector2.one, new Vector2(48, 240), new Vector2(-48, -54));
+            Stretch(detail, new Vector2(.635f, 0), Vector2.one, Vector2.zero, Vector2.zero);
+            Stretch(detail.Find("SkillDetail"), Vector2.zero, Vector2.one, new Vector2(44, 282), new Vector2(-44, -36));
             StyleText(detail.Find("SkillDetail"), 30, TextAlignmentOptions.TopLeft);
-            Stretch(detail.Find("SelectSkill"), Vector2.zero, new Vector2(1, 0), new Vector2(48, 142), new Vector2(-48, 220));
-            Stretch(detail.Find("Upgrade"), Vector2.zero, new Vector2(1, 0), new Vector2(48, 42), new Vector2(-48, 120));
+            Stretch(detail.Find("SelectSkill"), Vector2.zero, new Vector2(1, 0), new Vector2(48, 195), new Vector2(-48, 262));
+            Stretch(detail.Find("Upgrade"), Vector2.zero, new Vector2(1, 0), new Vector2(48, 25), new Vector2(-48, 92));
+            if (detail.Find("SelectSecondSkill") is Transform second)
+                Stretch(second, Vector2.zero, new Vector2(1, 0), new Vector2(48, 110), new Vector2(-48, 177));
+
+            MenuBodyArt.Paper(parent.Find("SceneFrame").GetComponent<Image>());
+            MenuBodyArt.Detail(looks);
+            MenuBodyArt.Detail(detail.GetComponent<Image>());
+            Color ink = new Color32(36, 35, 49, 255);
+            foreach (var name in new[] { "Title", "PetName", "Bond", "Status" })
+                parent.Find(name).GetComponent<TextMeshProUGUI>().color = ink;
+            foreach (var label in graph.GetComponentsInChildren<TextMeshProUGUI>(true))
+                label.color = ink;
+            var description = detail.Find("SkillDetail").GetComponent<TextMeshProUGUI>();
+            description.enableAutoSizing = true;
+            description.fontSizeMin = 22;
+            description.fontSizeMax = 32;
+            description.overflowMode = TextOverflowModes.Ellipsis;
+            foreach (var button in root.GetComponentsInChildren<Button>(true))
+            {
+                if (button.name == "SkillTemplate") continue;
+                var plate = button.GetComponent<Image>();
+                if (button.transform == template)
+                {
+                    MenuBodyArt.Card(plate);
+                    labelTransform.GetComponent<TextMeshProUGUI>().color = ink;
+                    equipped.color = new Color32(156, 44, 28, 255);
+                }
+                else
+                {
+                    MenuBodyArt.Brush(plate, button.name == "Apply" || button.name == "Upgrade");
+                    if (button.TryGetComponent<UITabButton>(out var tab))
+                    {
+                        var accent = EnsureImage(button.transform, "SelectedBrush", null);
+                        MenuBodyArt.Brush(accent, true);
+                        Stretch(accent.transform, new Vector2(.12f, -.1f), new Vector2(.88f, .07f), Vector2.zero, Vector2.zero);
+                        accent.raycastTarget = false;
+                        accent.gameObject.SetActive(button.name == "Tab0");
+                        SetReference(tab, "_selectedIndicator", accent.gameObject);
+                        if (button.name == "Tab0") button.GetComponentInChildren<TextMeshProUGUI>(true).text = "외형";
+                    }
+                }
+                plate.raycastTarget = true;
+            }
             Canvas.ForceUpdateCanvases();
         }
 

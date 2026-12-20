@@ -15,10 +15,6 @@ namespace UPlayGround.UI
     /// </summary>
     public class UI_Scene_PauseMenu : UI_PopupBase, IUIFocusPresentation
     {
-        private static readonly Color DefaultButtonColor = new Color(0.10f, 0.13f, 0.17f, 1f);
-        private static readonly Color DefaultSelectedButtonColor = new Color(0.10f, 0.30f, 0.36f, 1f);
-        private static readonly Color DefaultDangerButtonColor = new Color(0.30f, 0.10f, 0.12f, 1f);
-
         [Header("UI 버튼")]
         [SerializeField] private Button resumeButton;   // 재개
         [SerializeField] private Button saveButton;     // 저장
@@ -26,18 +22,26 @@ namespace UPlayGround.UI
         [SerializeField] private Button exitButton;     // 게임 종료
 
         [Header("표시 (선택)")]
-        [SerializeField] private TMPro.TextMeshProUGUI playTimeText;   // "플레이 시간 HH:MM:SS"
         [SerializeField] private TMPro.TextMeshProUGUI pauseStatusText; // "게임이 일시정지되었습니다"
 
-        private Image _resumeButtonImage;
-        private Image _saveButtonImage;
-        private Image _gotoTitleButtonImage;
-        private Image _exitButtonImage;
-        private RectTransform _selectionHighlight;
         private Button _focusedButton;
-        private Color _normalButtonColor = DefaultButtonColor;
-        private Color _selectedButtonColor = DefaultSelectedButtonColor;
-        private Color _dangerButtonColor = DefaultDangerButtonColor;
+        [SerializeField] private Button _settings;
+        [SerializeField] private Button _training;
+
+        [System.Serializable]
+        private struct HeroArt
+        {
+            public CharacterActorType character;
+            public Texture2D sheet;
+            public Rect uv;
+        }
+
+        [Header("갈림길 원화")]
+        [SerializeField] private RawImage _hero;
+        [SerializeField] private GameObject _foreground;
+        [SerializeField] private HeroArt[] _heroArt = System.Array.Empty<HeroArt>();
+        private Button[] _choices;
+        private TMPro.TMP_Text[] _labels;
 
         public bool SuppressGlobalFocusIndicator => true;
         public RectTransform GlobalFocusIndicatorTarget => null;
@@ -45,17 +49,37 @@ namespace UPlayGround.UI
         protected override void Awake()
         {
             base.Awake();
-
+            ConfigureMainPageShortcut(UIKeyType.PauseMenu);
+            _settings.onClick.AddListener(() => UISvc.UI.ShowUI(UIKeyType.Config));
+            _training.onClick.AddListener(OpenTraining);
+            _choices = new[] { resumeButton, saveButton, _settings, _training, gotoTitleButton, exitButton };
+            _labels = new TMPro.TMP_Text[_choices.Length];
+            for (int i = 0; i < _choices.Length; i++)
+            {
+                var choice = _choices[i];
+                _labels[i] = choice.GetComponentInChildren<TMPro.TMP_Text>(true);
+                choice.transition = Selectable.Transition.None;
+                EnsureSelectOnPointerEnter(choice);
+            }
             if (resumeButton != null)    resumeButton.onClick.AddListener(OnResumeClicked);
             if (saveButton != null)      saveButton.onClick.AddListener(OnSaveClicked);
             if (gotoTitleButton != null) gotoTitleButton.onClick.AddListener(OnGoToTitleClicked);
             if (exitButton != null)      exitButton.onClick.AddListener(OnGameExitClicked);
 
-            EnsureSelectOnPointerEnter(resumeButton);
-            EnsureSelectOnPointerEnter(saveButton);
-            EnsureSelectOnPointerEnter(gotoTitleButton);
-            EnsureSelectOnPointerEnter(exitButton);
-            CacheSelectionVisuals();
+        }
+
+        private static readonly string[] Hints =
+        {
+            "모험을 계속합니다.", "진행 상황을 저장할 곳을 고릅니다.", "화면과 소리, 조작을 조정합니다.",
+            "수련장으로 이동합니다.", "저장하지 않은 진행 상황을 잃을 수 있습니다.", "저장하지 않은 진행 상황을 잃을 수 있습니다."
+        };
+
+        private void OpenTraining()
+        {
+            var config = ConsoleMenuSession.Data.menuTraining;
+            if (!TrainingGroundTravel.CanEnter(config)) return;
+            ConsoleMenuSession.Close();
+            TrainingGroundTravel.Enter(config);
         }
 
         private static void EnsureSelectOnPointerEnter(Button button)
@@ -85,17 +109,32 @@ namespace UPlayGround.UI
 
         protected override void OnShow()
         {
+            RefreshHero(UISvc.Party?.ActiveCharacterType ?? CharacterActorType.None);
+            _openDuration = ConsoleMenuSession.Data.menuTransition;
             base.OnShow();
 
-            Svc.GameTime.SetPause(true);
+            _training.gameObject.SetActive(TrainingGroundTravel.CanEnter(ConsoleMenuSession.Data.menuTraining));
+            UIFocusNavigation.ConfigureVertical(_choices);
+            _focusedButton = null;
 
-            if (playTimeText != null)
-                playTimeText.text = $"플레이 시간 {Svc.GameTime.FormatPlayTime()}";
-
-            if (pauseStatusText != null)
-                pauseStatusText.text = "게임이 일시정지되었습니다";
-
+            SetDefaultFocus(resumeButton);
             SetInitialButtonFocus();
+        }
+
+        private void RefreshHero(CharacterActorType current)
+        {
+            if (_hero == null || _foreground == null) return;
+
+            // 파티 미생성 또는 원화 미등록 시 이전 주인공과 발밑 그림자를 함께 숨긴다.
+            foreach (var art in _heroArt)
+            {
+                if (art.character != current || art.sheet == null) continue;
+                _hero.texture = art.sheet;
+                _hero.uvRect = art.uv;
+                _foreground.SetActive(true);
+                return;
+            }
+            _foreground.SetActive(false);
         }
 
         /// <summary> 일시정지 메뉴를 열 때 키보드/게임패드 네비게이션 시작 버튼을 지정한다. </summary>
@@ -123,25 +162,6 @@ namespace UPlayGround.UI
             return null;
         }
 
-        private void CacheSelectionVisuals()
-        {
-            _resumeButtonImage = GetButtonImage(resumeButton);
-            _saveButtonImage = GetButtonImage(saveButton);
-            _gotoTitleButtonImage = GetButtonImage(gotoTitleButton);
-            _exitButtonImage = GetButtonImage(exitButton);
-
-            if (_saveButtonImage != null)
-                _normalButtonColor = _saveButtonImage.color;
-            if (_resumeButtonImage != null)
-                _selectedButtonColor = _resumeButtonImage.color;
-            if (_exitButtonImage != null)
-                _dangerButtonColor = _exitButtonImage.color;
-
-            _selectionHighlight = resumeButton != null
-                ? resumeButton.transform.Find("Highlight") as RectTransform
-                : null;
-        }
-
         private static Image GetButtonImage(Button button)
         {
             return button != null ? button.targetGraphic as Image : null;
@@ -153,15 +173,13 @@ namespace UPlayGround.UI
                 return;
 
             var selected = EventSystem.current.currentSelectedGameObject;
-            var selectedButton = selected != null ? selected.GetComponent<Button>() : null;
-
-            if (selectedButton == resumeButton
-                || selectedButton == saveButton
-                || selectedButton == gotoTitleButton
-                || selectedButton == exitButton)
-            {
-                ApplyFocusedButton(selectedButton);
-            }
+            if (selected == null || (_focusedButton && selected == _focusedButton.gameObject)) return;
+            foreach (var choice in _choices)
+                if (selected == choice.gameObject)
+                {
+                    ApplyFocusedButton(choice);
+                    return;
+                }
         }
 
         private void ApplyFocusedButton(Button button)
@@ -169,46 +187,18 @@ namespace UPlayGround.UI
             if (button == null)
                 return;
 
-            bool changed = _focusedButton != button;
-            if (changed)
-                _focusedButton = button;
-
-            SetButtonColor(_resumeButtonImage, button == resumeButton ? _selectedButtonColor : _normalButtonColor);
-            SetButtonColor(_saveButtonImage, button == saveButton ? _selectedButtonColor : _normalButtonColor);
-            SetButtonColor(_gotoTitleButtonImage, button == gotoTitleButton ? _selectedButtonColor : _normalButtonColor);
-            SetButtonColor(_exitButtonImage, button == exitButton ? _selectedButtonColor : _dangerButtonColor);
-
-            if (changed)
+            if (button == _focusedButton) return;
+            _focusedButton = button;
+            for (int i = 0; i < _choices.Length; i++)
             {
-                MoveSelectionChild(_selectionHighlight, button.transform);
+                bool selected = button == _choices[i];
+                var image = GetButtonImage(_choices[i]);
+                if (selected) pauseStatusText.text = Hints[i];
+                image.color = selected ? Color.white : Color.clear;
+                _labels[i].color = selected ? Color.white :
+                    _choices[i] == exitButton ? new Color32(255, 160, 143, 255) : new Color32(240, 230, 206, 255);
             }
-        }
 
-        private static void SetButtonColor(Image image, Color color)
-        {
-            if (image != null)
-                image.color = color;
-        }
-
-        private static void MoveSelectionChild(RectTransform child, Transform parent)
-        {
-            if (child == null || parent == null)
-                return;
-
-            child.SetParent(parent, false);
-            child.gameObject.SetActive(true);
-
-            child.anchorMin = Vector2.zero;
-            child.anchorMax = Vector2.one;
-            child.offsetMin = Vector2.zero;
-            child.offsetMax = Vector2.zero;
-            child.SetAsFirstSibling();
-        }
-
-        protected override void OnHide()
-        {
-            Svc.GameTime?.SetPause(false);
-            base.OnHide();
         }
 
         private void OnResumeClicked()
@@ -218,7 +208,6 @@ namespace UPlayGround.UI
 
         private void OnGoToTitleClicked()
         {
-            // 타이틀로 나가기 전 timeScale 복구는 GameTimeManager.Dispose에서 처리됨
             UISvc.Scene.LoadScene(SceneName.Title);
         }
 

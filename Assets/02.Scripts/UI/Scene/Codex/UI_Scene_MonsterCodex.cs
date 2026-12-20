@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -33,15 +34,30 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _bonuses;
         [SerializeField] private Button _closeButton;
 
+        // 항목 생성 비용이 커서 한 프레임에 모두 만들면 탭 전환이 멈춘다. 화면에 보이는 수보다 크게 잡는다.
+        private const int SlotsPerFrame = 12;
+
         private readonly List<UIMonsterCodexSlot> _spawned = new();
+        private readonly List<UIMonsterCodexSlot> _pool = new();
+        private readonly List<MonsterCodexEntryView> _filtered = new();
+        private Coroutine _fillRoutine;
         private IReadOnlyList<MonsterCodexEntryView> _entries = Array.Empty<MonsterCodexEntryView>();
         private string _selectedActorId;
+        private UIInventoryDetailScroll _notes;
+        private ScrollRect _notesScroll;
+        private Selectable _activeSlot;
+
+        internal override bool HasMenuOverlay =>
+            (_gradeFilter != null && _gradeFilter.IsExpanded) ||
+            (_elementFilter != null && _elementFilter.IsExpanded);
 
         protected override bool BlocksLowerInput => true;
 
         protected override void Awake()
         {
             base.Awake();
+            _notes = GetComponentInChildren<UIInventoryDetailScroll>(true);
+            _notesScroll = _notes != null ? _notes.GetComponent<ScrollRect>() : null;
             _emptyState ??= GetComponentInChildren<UIEmptyStateView>(true);
             ConfigureMainPageShortcut(UIKeyType.MonsterCodex);
             NormalizeFullScreenLayout();
@@ -57,10 +73,8 @@ namespace UPlayGround.UI
             base.OnShow();
             _entries = Svc.MonsterCodex?.GetAllEntries() ??
                        Array.Empty<MonsterCodexEntryView>();
-            _selectedActorId = null;
             SetDetailVisible(false);
             RefreshList();
-            RebuildLayout();
         }
 
         protected override void OnDispose()
@@ -73,8 +87,18 @@ namespace UPlayGround.UI
 
         public override bool PerformBackFunction()
         {
-            Hide();
-            return false;
+            if (HasMenuOverlay)
+            {
+                _gradeFilter?.Hide();
+                _elementFilter?.Hide();
+                return true;
+            }
+            if (_notes != null && UnityEngine.EventSystems.EventSystem.current?.currentSelectedGameObject == _notes.gameObject && _activeSlot != null)
+            {
+                _activeSlot.Select();
+                return true;
+            }
+            return base.PerformBackFunction();
         }
 
         private void BuildFilterOptions()
@@ -109,19 +133,25 @@ namespace UPlayGround.UI
 
         private void RefreshList()
         {
-            ClearSlots();
-            MonsterCodexEntryView first = null;
+            if (_fillRoutine != null)
+                StopCoroutine(_fillRoutine);
+            _fillRoutine = null;
+            _spawned.Clear();
+            _activeSlot = null;
 
+            _filtered.Clear();
             foreach (MonsterCodexEntryView view in _entries)
             {
-                if (view == null || !MatchesFilters(view))
-                    continue;
-
-                UIMonsterCodexSlot slot = Instantiate(_slotPrefab, _listContent);
-                slot.Bind(view, Select);
-                _spawned.Add(slot);
-                first ??= view;
+                if (view != null && MatchesFilters(view))
+                    _filtered.Add(view);
             }
+
+            // 이미 만든 항목은 다시 묶기만 하므로 한 번에 처리한다.
+            ShowSlots(Mathf.Max(SlotsPerFrame, _pool.Count));
+            for (int i = _spawned.Count; i < _pool.Count; i++)
+                _pool[i].gameObject.SetActive(false);
+
+            MonsterCodexEntryView first = _filtered.Count > 0 ? _filtered[0] : null;
 
             if (_spawned.Count == 0)
             {
@@ -136,12 +166,12 @@ namespace UPlayGround.UI
 
             if (!string.IsNullOrEmpty(_selectedActorId))
             {
-                foreach (MonsterCodexEntryView view in _entries)
+                foreach (MonsterCodexEntryView view in _filtered)
                 {
-                    if (view?.actorId == _selectedActorId && MatchesFilters(view))
+                    if (view.actorId == _selectedActorId)
                     {
-                        Select(view);
-                        return;
+                        first = view;
+                        break;
                     }
                 }
             }
@@ -153,6 +183,44 @@ namespace UPlayGround.UI
 
             RebuildNavigation();
             RebuildLayout();
+
+            if (_spawned.Count < _filtered.Count)
+                _fillRoutine = StartCoroutine(FillRemainingSlots());
+        }
+
+        private void ShowSlots(int count)
+        {
+            count = Mathf.Min(count, _filtered.Count);
+            while (_spawned.Count < count)
+            {
+                int index = _spawned.Count;
+                if (index == _pool.Count)
+                    _pool.Add(Instantiate(_slotPrefab, _listContent));
+
+                UIMonsterCodexSlot slot = _pool[index];
+                slot.gameObject.SetActive(true);
+                slot.Bind(_filtered[index], Select);
+                _spawned.Add(slot);
+
+                // 선택해 둔 기록이 나중 묶음에 있으면 만들어질 때 표시한다.
+                if (slot.ActorId == _selectedActorId)
+                {
+                    slot.SetSelected(true);
+                    _activeSlot = slot.Selectable;
+                }
+            }
+        }
+
+        private IEnumerator FillRemainingSlots()
+        {
+            while (_spawned.Count < _filtered.Count)
+            {
+                yield return null;
+                ShowSlots(_spawned.Count + SlotsPerFrame);
+            }
+
+            RebuildNavigation();
+            _fillRoutine = null;
         }
 
         private void RebuildNavigation()
@@ -173,10 +241,18 @@ namespace UPlayGround.UI
             {
                 Navigation navigation = slot.navigation;
                 navigation.selectOnUp ??= firstFilter;
+                navigation.selectOnRight = _notes;
                 slot.navigation = navigation;
             }
 
-            Selectable initial = slots.Count > 0 ? slots[0] : firstFilter;
+            Selectable initial = _activeSlot ?? firstFilter;
+            foreach (Selectable filter in filters)
+            {
+                if (filter == null) continue;
+                Navigation navigation = filter.navigation;
+                navigation.selectOnDown = _activeSlot;
+                filter.navigation = navigation;
+            }
             SetDefaultFocus(initial, IsVisible);
         }
 
@@ -204,7 +280,7 @@ namespace UPlayGround.UI
 
             if (_sceneContent != null)
             {
-                const float safeInset = 28f;
+                const float safeInset = 0f;
                 _sceneContent.anchorMin = Vector2.zero;
                 _sceneContent.anchorMax = Vector2.one;
                 _sceneContent.pivot = new Vector2(0.5f, 0.5f);
@@ -239,17 +315,32 @@ namespace UPlayGround.UI
         {
             _selectedActorId = view.actorId;
             foreach (UIMonsterCodexSlot slot in _spawned)
-                slot.SetSelected(slot.ActorId == view.actorId);
+            {
+                bool selected = slot.ActorId == view.actorId;
+                slot.SetSelected(selected);
+                if (selected) _activeSlot = slot.Selectable;
+            }
+            if (_notes != null)
+            {
+                _notes.navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnLeft = _activeSlot,
+                    selectOnUp = _closeButton
+                };
+                UIFocusNavigation.ResetScrollToTop(_notesScroll);
+            }
 
             SetDetailVisible(true);
             bool discovered = view.discovered;
             if (_portrait != null)
             {
                 _portrait.sprite = view.portrait;
+                _portrait.enabled = view.portrait != null;
                 _portrait.color = discovered ? Color.white : Color.black;
             }
-            if (_name != null) _name.text = discovered ? view.displayName : "???";
-            if (_description != null) _description.text = discovered ? view.description : "???";
+            if (_name != null) _name.text = discovered ? view.displayName : "미발견";
+            if (_description != null) _description.text = discovered ? view.description : "아직 만난 적이 없습니다.";
             if (_progress != null)
             {
                 _progress.text = discovered
@@ -274,7 +365,7 @@ namespace UPlayGround.UI
                     ? $"경험치 +{(view.ExpMultiplier - 1f) * 100f:0.#}%\n" +
                       $"가하는 피해 +{(view.DamageDealtMultiplier - 1f) * 100f:0.#}%\n" +
                       $"입는 피해 {(view.DamageTakenMultiplier - 1f) * 100f:0.#}%"
-                    : "???";
+                    : string.Empty;
             }
         }
 
@@ -285,17 +376,6 @@ namespace UPlayGround.UI
             _detailGroup.alpha = visible ? 1f : 0f;
             _detailGroup.interactable = visible;
             _detailGroup.blocksRaycasts = visible;
-        }
-
-        private void ClearSlots()
-        {
-            foreach (UIMonsterCodexSlot slot in _spawned)
-            {
-                if (slot == null) continue;
-                slot.gameObject.SetActive(false);
-                Destroy(slot.gameObject);
-            }
-            _spawned.Clear();
         }
     }
 }

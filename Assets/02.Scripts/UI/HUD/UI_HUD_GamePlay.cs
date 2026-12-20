@@ -25,7 +25,6 @@ namespace UPlayGround.UI
         private const string HudWorldMarkerKey = "HudWorldMarker";
         private const string HudBreathWarningKey = "HudBreathWarning";
 
-        [SerializeField] Button _menuButton;
 
         [Tooltip("퀘스트 길안내 연출 프로필. 비워 두면 길안내 입력을 받지 않는다.")]
         [SerializeField] private GuideProfileSO _guideProfile;
@@ -52,7 +51,6 @@ namespace UPlayGround.UI
         protected override void Awake()
         {
             base.Awake();
-            _menuButton.onClick.AddListener(OnClickedMenuButton);
         }
 
         protected override void OnShow()
@@ -281,7 +279,7 @@ namespace UPlayGround.UI
 
         private void OnPerformedMenuPanel(InputAction.CallbackContext obj)
         {
-            OnClickedMenuButton();
+            ConsoleMenuSession.Open();
         }
 
     #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -302,18 +300,6 @@ namespace UPlayGround.UI
         }
     #endif
 
-        private void OnClickedMenuButton()
-        {
-            UI_Scene_MenuPanel party = UIMgr.GetActiveUI(UIKeyType.MenuPanel)?.GetComponent<UI_Scene_MenuPanel>();
-            if (party == null || party.IsVisible == false)
-            {
-                UIMgr.ShowUI(UIKeyType.MenuPanel);
-            }
-            else
-            {
-                UIMgr.HideUI(UIKeyType.MenuPanel);
-            }
-        }
         #endregion
 
         #region EventCallback

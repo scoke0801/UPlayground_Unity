@@ -6,29 +6,20 @@ using UnityEngine.UI;
 namespace UPlayGround.UI.Map.EditorTools
 {
     /// <summary>
-    /// 맵 UI(UI_Scene_Map)에 시안 패널(헤더/범례·필터/지역정보/줌 슬라이더·%)을 "추가"하는 에디터 툴.
-    ///
-    /// ⚠ 다른 빌더와 달리 자식 전체를 지우지 않는다.
-    ///   맵 코어 스캐폴드(MapViewport/MapContainer/MapBackground/컨테이너/기존 버튼)는 절대 건드리지 않고,
-    ///   새 패널 GameObject만 이름 기준으로 찾아 교체(GetOrReplace)한다. → 좌표 로직 보존.
-    ///
-    /// 범례/필터는 현재 아이콘 시스템이 구분 가능한 6개 그룹(MapMarkerCategory)으로 실제 동작한다.
-    /// 지역 탭(다중 지역 전환)은 내비게이션 시스템이 없어 생성하지 않는다.
+    /// 지도 좌표계와 기존 버튼 참조를 보존하고 지도 패널을 배치한다.
     /// </summary>
     public static class UIMapPanelsBuilder
     {
         private const string MainPrefabPath = "Assets/03.Prefabs/UI/Scene/Map/UI_Scene_Map.prefab";
 
         private static readonly Color PanelBg  = new Color(0.06f, 0.09f, 0.13f, 0.92f);
-        private static readonly Color SlotBg   = new Color(0.14f, 0.17f, 0.22f, 1f);
-        private static readonly Color BtnBg    = new Color(0.18f, 0.24f, 0.30f, 1f);
         private static readonly Color TextMain = new Color(0.90f, 0.92f, 0.95f, 1f);
         private static readonly Color TextSub  = new Color(0.62f, 0.68f, 0.74f, 1f);
         private static readonly Color Gold     = new Color(0.90f, 0.78f, 0.45f, 1f);
         private static readonly Color Accent   = new Color(0.35f, 0.80f, 0.90f, 1f);
 
-        private static Sprite UISprite => AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
-        private static Sprite Checkmark=> AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/Checkmark.psd");
+        private static Sprite Checkmark => AssetDatabase.LoadAssetAtPath<Sprite>(
+            "Assets/ExternalAssets/UI/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/Sprites/Component/Icon_PictoIcons/128/function_icon_check.png");
 
         public static void Build()
         {
@@ -70,7 +61,9 @@ namespace UPlayGround.UI.Map.EditorTools
                         new Vector2(0.5f, 0.5f),
                         new Vector2(32f, 32f),
                         Vector2.zero);
-                    var cursorImage = AddImage(cursorGo, Gold, UISprite, sliced: true);
+                    var cursorImage = AddImage(cursorGo, Gold);
+                    MenuBodyArt.Card(cursorImage);
+                    cursorImage.color = Gold;
                     cursorImage.raycastTarget = false;
                     var outline = cursorGo.AddComponent<Outline>();
                     outline.effectColor = new Color(0.02f, 0.04f, 0.06f, 0.95f);
@@ -91,48 +84,45 @@ namespace UPlayGround.UI.Map.EditorTools
                 // UI_Scene_Map은 전체 화면 맵 스캐폴드 위에 코너 패널을 얹는 구조라 슬라이드시킬 단일 창이 없다.
                 // 따라서 UI_SceneBase._sceneContent는 의도적으로 비워 두고 루트 CanvasGroup 페이드만 사용한다.
 
-                // ── 좌상단 타이틀 칩 (시안: 좌상단 "지도" 장식 라벨) ──
-                var titleChip = GetOrReplace(root, "MapTitleChip");
-                SetAnchored(Rt(titleChip), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                            new Vector2(150, 48), new Vector2(20, -18));
-                AddImage(titleChip, PanelBg, UISprite, sliced: true);
-                var chipLabel = AddText(NewUI("Label", titleChip.transform), "지도", 26, TextMain, TextAlignmentOptions.Center);
-                Stretch(chipLabel.gameObject);
+                MenuBodyArt.Paper(root.transform.Find("BackgroundImage").GetComponent<Image>());
+                ArrangeTools(root.transform.Find("Buttons").gameObject);
 
-                // ── 헤더(상단 중앙: 타이틀 + 지역 브레드크럼) ──
+                var chip = root.transform.Find("MapTitleChip");
+                if (chip != null) UnityEngine.Object.DestroyImmediate(chip.gameObject);
                 var header = GetOrReplace(root, "MapHeaderPanel");
-                SetAnchored(Rt(header), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
-                            new Vector2(760, 48), new Vector2(0, -22));
-                var headerHlg = AddHLG(header, spacing: 40, pad: 0);
-                headerHlg.childForceExpandWidth = false;
-                headerHlg.childAlignment = TextAnchor.MiddleCenter;
-                AddText(NewUI("MapTitle", header.transform), "지도", 28, TextMain, TextAlignmentOptions.Center);
-                var headerRegion = AddText(NewUI("Region", header.transform), "벨리안 대륙    그레이우드 평원", 24, Gold, TextAlignmentOptions.Center);
+                var topLeft = new Vector2(0f, 1f);
+                SetAnchored(Rt(header), topLeft, topLeft, topLeft,
+                    new Vector2(400, 56), new Vector2(16, -14));
+                MenuBodyArt.Brush(AddImage(header, PanelBg), false);
+                var headerRegion = AddText(NewUI("Region", header.transform), "지도", 23, TextMain, TextAlignmentOptions.Center);
+                Stretch(headerRegion.gameObject);
+                headerRegion.margin = new Vector4(20, 0, 20, 0);
+                headerRegion.enableAutoSizing = true;
+                headerRegion.fontSizeMin = 16;
+                headerRegion.fontSizeMax = 32;
                 SetRef(so, "_headerRegionText", headerRegion);
 
                 // ── 범례/필터 패널(우상단, 콘텐츠 맞춤 컴팩트 높이) ──
                 var legend = GetOrReplace(root, "MapLegendPanel");
                 SetAnchored(Rt(legend), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f),
-                            new Vector2(300, 0), new Vector2(-20, -70));
-                AddImage(legend, PanelBg, UISprite, sliced: true);
+                            new Vector2(428, 0), new Vector2(-28, -24));
+                MenuBodyArt.Detail(AddImage(legend, PanelBg));
                 AddVLG(legend, spacing: 4, pad: 12).childForceExpandHeight = false;
                 // 세로축은 자식 콘텐츠 합에 맞춤(시안처럼 상단 우측에 컴팩트하게)
                 FitPreferredHeight(legend);
 
-                var tabRow = NewUI("Tabs", legend.transform);
-                SetHeight(tabRow, 40);
-                AddHLG(tabRow, spacing: 4, pad: 0).childForceExpandWidth = true;
-                MakeStaticTab(tabRow.transform, "범례", true);
-                MakeStaticTab(tabRow.transform, "필터", false);
+                var heading = AddText(NewUI("Title", legend.transform), "지도에 표시", 22, Gold, TextAlignmentOptions.Left);
+                SetHeight(heading.gameObject, 40);
+                heading.fontStyle = FontStyles.Bold;
 
-                var tPlayer = MakeLegendRow(legend.transform, "플레이어",            Accent);
-                var tQuest  = MakeLegendRow(legend.transform, "퀘스트 목표",          Gold);
+                var tPlayer = MakeLegendRow(legend.transform, "내 위치",            Accent);
+                var tQuest  = MakeLegendRow(legend.transform, "임무 목표",          Gold);
                 var tEnemy  = MakeLegendRow(legend.transform, "적",                  new Color(0.85f, 0.30f, 0.30f));
-                var tNpc    = MakeLegendRow(legend.transform, "NPC / 상인 / 채집",     new Color(0.55f, 0.80f, 0.45f));
-                var tStatic = MakeLegendRow(legend.transform, "포탈 / 거점 / 던전",     new Color(0.55f, 0.75f, 0.95f));
+                var tNpc    = MakeLegendRow(legend.transform, "주민 / 상인 / 채집",     new Color(0.55f, 0.80f, 0.45f));
+                var tStatic = MakeLegendRow(legend.transform, "차원문 / 거점 / 던전",     new Color(0.55f, 0.75f, 0.95f));
 
-                var clearBtn = MakeButton("ClearAllButton", legend.transform, "전체 해제", out _, BtnBg);
-                SetHeight(clearBtn.gameObject, 44);
+                var clearBtn = MakeButton("ClearAllButton", legend.transform, "전체 해제", out _);
+                SetHeight(clearBtn.gameObject, 60);
 
                 SetRef(so, "_togglePlayer", tPlayer);
                 SetRef(so, "_toggleQuest",  tQuest);
@@ -144,17 +134,18 @@ namespace UPlayGround.UI.Map.EditorTools
                 // ── 지역 정보 패널(좌하단) ──
                 var region = GetOrReplace(root, "MapRegionPanel");
                 SetAnchored(Rt(region), new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(0f, 0f),
-                            new Vector2(320, 280), new Vector2(20, 20));
-                AddImage(region, PanelBg, UISprite, sliced: true);
+                            new Vector2(430, 288), new Vector2(28, 28));
+                MenuBodyArt.Detail(AddImage(region, PanelBg));
                 AddVLG(region, spacing: 6, pad: 12).childForceExpandHeight = false;
                 var regionName = AddText(NewUI("Name", region.transform), "지역명", 24, TextMain, TextAlignmentOptions.Left);
-                SetHeight(regionName.gameObject, 32);
+                SetHeight(regionName.gameObject, 48);
                 var regionLevel = AddText(NewUI("Level", region.transform), "권장 레벨  Lv. 1 ~ 1", 18, Gold, TextAlignmentOptions.Left);
-                SetHeight(regionLevel.gameObject, 24);
+                SetHeight(regionLevel.gameObject, 36);
                 var regionDesc = AddText(NewUI("Desc", region.transform), "지역 설명", 16, TextSub, TextAlignmentOptions.TopLeft);
+                regionDesc.overflowMode = TextOverflowModes.Ellipsis;
                 AddFlexible(regionDesc.gameObject, 1);
-                var regionInfoBtn = MakeButton("RegionInfoButton", region.transform, "지역 정보", out _, BtnBg);
-                SetHeight(regionInfoBtn.gameObject, 42);
+                var regionInfoBtn = MakeButton("RegionInfoButton", region.transform, "지역 정보", out _, primary: true);
+                SetHeight(regionInfoBtn.gameObject, 64);
 
                 SetRef(so, "_regionNameText",  regionName);
                 SetRef(so, "_regionLevelText", regionLevel);
@@ -171,29 +162,40 @@ namespace UPlayGround.UI.Map.EditorTools
                 // ── 줌 % (우하단 코너, 확대/축소 버튼 바 아래). 라벨+값 세로 스택 ──
                 var zpct = GetOrReplace(root, "MapZoomPercent");
                 SetAnchored(Rt(zpct), new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(1f, 0f),
-                            new Vector2(150, 56), new Vector2(-20, 20));
-                AddImage(zpct, PanelBg, UISprite, sliced: true);
+                            new Vector2(148, 80), new Vector2(-28, 28));
+                MenuBodyArt.Brush(AddImage(zpct, PanelBg), false);
                 AddVLG(zpct, spacing: 0, pad: 4).childForceExpandHeight = true;
-                var zoomLabel = AddText(NewUI("Label", zpct.transform), "줌 배율", 13, TextSub, TextAlignmentOptions.Center);
-                SetHeight(zoomLabel.gameObject, 16);
+                var zoomLabel = AddText(NewUI("Label", zpct.transform), "배율", 15, TextSub, TextAlignmentOptions.Center);
+                SetHeight(zoomLabel.gameObject, 26);
                 var zoomText = AddText(NewUI("Text", zpct.transform), "200%", 22, TextMain, TextAlignmentOptions.Center);
                 SetRef(so, "_zoomText", zoomText);
 
                 // ── 지역 선택 패널(좌측, 타이틀 칩 아래). 런타임에 DB 지역으로 채워짐 ──
                 var regionSel = GetOrReplace(root, "MapRegionSelectorPanel");
                 SetAnchored(Rt(regionSel), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f),
-                            new Vector2(210, 0), new Vector2(20, -76));
-                AddImage(regionSel, PanelBg, UISprite, sliced: true);
+                            new Vector2(240, 0), new Vector2(20, -76));
+                MenuBodyArt.Detail(AddImage(regionSel, PanelBg));
                 AddVLG(regionSel, spacing: 4, pad: 10).childForceExpandHeight = false;
-                FitPreferredHeight(regionSel);
+                Rt(regionSel).anchorMin = Vector2.zero;
+                Rt(regionSel).offsetMin = new Vector2(20f, 330f);
 
                 var regionSelTitle = AddText(NewUI("Title", regionSel.transform), "지역 이동", 18, Gold, TextAlignmentOptions.Left);
                 SetHeight(regionSelTitle.gameObject, 26);
 
-                var regionContent = NewUI("Content", regionSel.transform);
+                var regionViewport = NewUI("Viewport", regionSel.transform);
+                regionViewport.AddComponent<RectMask2D>();
+                AddFlexible(regionViewport, 1f);
+                var regionScroll = regionViewport.AddComponent<ScrollRect>();
+                regionScroll.horizontal = false;
+                regionScroll.viewport = Rt(regionViewport);
+                regionScroll.scrollSensitivity = 40;
+                var regionContent = NewUI("Content", regionViewport.transform);
+                regionScroll.content = Rt(regionContent);
+                SetAnchored(regionScroll.content, topLeft, Vector2.one, new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
+                FitPreferredHeight(regionContent);
                 AddVLG(regionContent, spacing: 4, pad: 0).childForceExpandHeight = false;
-                var regionTemplate = MakeButton("RegionButtonTemplate", regionContent.transform, "지역", out _, BtnBg);
-                SetHeight(regionTemplate.gameObject, 36);
+                var regionTemplate = MakeButton("RegionButtonTemplate", regionContent.transform, "지역", out _);
+                SetHeight(regionTemplate.gameObject, 54);
                 regionTemplate.gameObject.SetActive(false);   // 복제용 템플릿
 
                 SetRef(so, "_regionSelectorPanel", regionSel);
@@ -208,7 +210,7 @@ namespace UPlayGround.UI.Map.EditorTools
                 var confirmBox = NewUI("Box", confirm.transform);
                 SetAnchored(Rt(confirmBox), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                             new Vector2(520, 220), Vector2.zero);
-                AddImage(confirmBox, PanelBg, UISprite, sliced: true);
+                MenuBodyArt.Detail(AddImage(confirmBox, PanelBg));
 
                 var confirmMsg = AddText(NewUI("Message", confirmBox.transform), "이동하시겠습니까?", 22, TextMain, TextAlignmentOptions.Center);
                 SetAnchored(Rt(confirmMsg.gameObject), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
@@ -218,8 +220,8 @@ namespace UPlayGround.UI.Map.EditorTools
                 SetAnchored(Rt(confirmBtnRow), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
                             new Vector2(440, 60), new Vector2(0, 30));
                 AddHLG(confirmBtnRow, spacing: 20, pad: 0).childForceExpandWidth = true;
-                var yesBtn = MakeButton("YesButton", confirmBtnRow.transform, "확인", out _, new Color(0.20f, 0.45f, 0.30f, 1f));
-                var noBtn  = MakeButton("NoButton",  confirmBtnRow.transform, "취소", out _, BtnBg);
+                var yesBtn = MakeButton("YesButton", confirmBtnRow.transform, "확인", out _, primary: true);
+                var noBtn  = MakeButton("NoButton",  confirmBtnRow.transform, "취소", out _);
 
                 SetRef(so, "_confirmPanel",       confirm);
                 SetRef(so, "_confirmMessageText", confirmMsg);
@@ -235,7 +237,7 @@ namespace UPlayGround.UI.Map.EditorTools
                 var detailBox = NewUI("Box", detail.transform);
                 SetAnchored(Rt(detailBox), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                             new Vector2(560, 440), Vector2.zero);
-                AddImage(detailBox, PanelBg, UISprite, sliced: true);
+                MenuBodyArt.Detail(AddImage(detailBox, PanelBg));
 
                 var detailTitle = AddText(NewUI("Title", detailBox.transform), "지역 정보", 26, Gold, TextAlignmentOptions.Center);
                 SetAnchored(Rt(detailTitle.gameObject), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f),
@@ -246,7 +248,7 @@ namespace UPlayGround.UI.Map.EditorTools
                 detailBodyRt.anchorMin = new Vector2(0f, 0f); detailBodyRt.anchorMax = new Vector2(1f, 1f);
                 detailBodyRt.offsetMin = new Vector2(24, 80); detailBodyRt.offsetMax = new Vector2(-24, -80);
 
-                var detailClose = MakeButton("CloseButton", detailBox.transform, "닫기", out _, BtnBg);
+                var detailClose = MakeButton("CloseButton", detailBox.transform, "닫기", out _);
                 SetAnchored(Rt(detailClose.gameObject), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f),
                             new Vector2(220, 52), new Vector2(0, 24));
 
@@ -265,45 +267,70 @@ namespace UPlayGround.UI.Map.EditorTools
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
-
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
-            Selection.activeObject = AssetDatabase.LoadAssetAtPath<GameObject>(MainPrefabPath);
         }
 
         // ──────────────────────────────────────────────────────────
         #region 위젯 헬퍼
 
-        private static void MakeStaticTab(Transform parent, string label, bool active)
+        private static void ArrangeTools(GameObject bar)
         {
-            var go = NewUI(label, parent);
-            AddImage(go, active ? Accent : BtnBg, UISprite, sliced: true);
-            var lbl = AddText(NewUI("Label", go.transform), label, 20, active ? Color.black : TextMain, TextAlignmentOptions.Center);
-            Stretch(lbl.gameObject);
+            Vector2 corner = new Vector2(1f, 0f);
+            SetAnchored(Rt(bar), corner, corner, corner, new Vector2(600, 80), new Vector2(-188, 28));
+            var layout = bar.GetComponent<HorizontalLayoutGroup>();
+            if (layout == null) layout = AddHLG(bar, 6, 0);
+            layout.childControlWidth = layout.childControlHeight = true;
+            layout.childForceExpandHeight = true;
+            layout.childForceExpandWidth = false;
+            string[] names = { "ZoomOutButton", "ZoomInButton", "FindMeButton", "CloseButton" };
+            foreach (string key in names)
+            {
+                var button = bar.transform.Find(key).GetComponent<Button>();
+                button.transform.SetAsLastSibling();
+                SetWidth(button.gameObject, 142);
+                MenuBodyArt.Brush(button.image, key == "FindMeButton");
+                var label = button.GetComponentInChildren<TextMeshProUGUI>(true);
+                label.font = MenuFont;
+                label.fontSize = 29;
+                label.color = TextMain;
+                label.text = label.text.Trim();
+                label.alignment = TextAlignmentOptions.Center;
+                Stretch(label.gameObject);
+            }
         }
 
-        /// <summary> 아이콘 + 라벨 + 체크박스(Toggle) 한 줄. Toggle 반환. </summary>
+        private static TMP_FontAsset MenuFont => AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+            AssetDatabase.GUIDToAssetPath("e88fd27ae7a659a499a5588366bd6a47"));
+
         private static Toggle MakeLegendRow(Transform parent, string label, Color iconColor)
         {
             var row = NewUI(label + "Row", parent);
-            SetHeight(row, 44);
+            SetHeight(row, 56);
             AddHLG(row, spacing: 8, pad: 4);
 
             var icon = NewUI("Icon", row.transform);
-            SetWidth(icon, 28);
-            AddImage(icon, iconColor, UISprite, sliced: true);
+            SetWidth(icon, 14);
+            var stripe = AddImage(icon, iconColor);
+            MenuBodyArt.Card(stripe);
+            stripe.color = iconColor;
+            stripe.raycastTarget = false;
 
             var lbl = AddText(NewUI("Label", row.transform), label, 18, TextMain, TextAlignmentOptions.Left);
             AddFlexibleW(lbl.gameObject, 1f);
 
-            // Toggle
+            // 관련 색상은 왼쪽에 두고 체크의 모양으로 켜짐과 꺼짐을 구분한다.
             var toggleGo = NewUI("Toggle", row.transform);
-            SetWidth(toggleGo, 30);
-            var bg = AddImage(toggleGo, SlotBg, UISprite, sliced: true);
-            var toggle = toggleGo.AddComponent<Toggle>();
+            SetWidth(toggleGo, 48);
+            var bg = AddImage(toggleGo, Color.white);
+            MenuBodyArt.Card(bg);
+            bg.color = new Color32(60, 67, 92, 255);
+            AddImage(row, Color.clear);
+            var toggle = row.AddComponent<Toggle>();
             var check = NewUI("Checkmark", toggleGo.transform);
             Stretch(check);
-            var checkImg = AddImage(check, Accent, Checkmark != null ? Checkmark : UISprite, sliced: false);
+            var checkImg = AddImage(check, Gold);
+            checkImg.sprite = Checkmark;
+            checkImg.preserveAspect = true;
+            checkImg.raycastTarget = false;
             toggle.targetGraphic = bg;
             toggle.graphic = checkImg;
             toggle.isOn = true;
@@ -344,26 +371,27 @@ namespace UPlayGround.UI.Map.EditorTools
             rt.sizeDelta = size; rt.anchoredPosition = pos;
         }
 
-        private static Image AddImage(GameObject go, Color color, Sprite sprite = null, bool sliced = false)
+        private static Image AddImage(GameObject go, Color color)
         {
             var img = go.AddComponent<Image>();
             img.color = color;
-            if (sprite != null) { img.sprite = sprite; img.type = sliced ? Image.Type.Sliced : Image.Type.Simple; }
             return img;
         }
 
         private static TextMeshProUGUI AddText(GameObject go, string text, float size, Color color, TextAlignmentOptions align)
         {
             var t = go.AddComponent<TextMeshProUGUI>();
-            t.text = text; t.fontSize = size; t.color = color; t.alignment = align;
-            if (TMP_Settings.defaultFontAsset != null) t.font = TMP_Settings.defaultFontAsset;
+            t.text = text; t.fontSize = size * 1.45f; t.color = color; t.alignment = align;
+            t.enableAutoSizing = true; t.fontSizeMin = size; t.fontSizeMax = size * 1.45f;
+            t.font = MenuFont;
             return t;
         }
 
-        private static Button MakeButton(string name, Transform parent, string label, out TextMeshProUGUI labelText, Color bg)
+        private static Button MakeButton(string name, Transform parent, string label, out TextMeshProUGUI labelText, bool primary = false)
         {
             var go = NewUI(name, parent);
-            var img = AddImage(go, bg, UISprite, sliced: true);
+            var img = AddImage(go, Color.white);
+            MenuBodyArt.Brush(img, primary);
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
             var lblGo = NewUI("Label", go.transform);

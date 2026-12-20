@@ -40,7 +40,6 @@ namespace UPlayGround.UI
         private readonly List<Button> _skillButtons = new();
         private string _selectedSkillId = PetSkillCatalogSO.Heal;
         private string _previewAppearanceId;
-        private bool _inDetail;
         private int _shownLevel;
         private int _shownCost;
         private int _shownRevision;
@@ -55,6 +54,7 @@ namespace UPlayGround.UI
             _toggle.onClick.AddListener(ToggleAccompanying);
             _close.onClick.AddListener(Hide);
             _appearanceTemplate.gameObject.SetActive(false);
+            ConfigureMainPageShortcut(UPlayGround.Data.Path.UIKeyType.PetMenu);
             InitializeV2();
         }
         protected override void OnShow()
@@ -66,7 +66,7 @@ namespace UPlayGround.UI
             if (_inventory != null) _inventory.OnGoldChanged += Refresh;
             Refresh();
             var saved = _pets?.GetSnapshot();
-            if (saved != null) _selectedSkillId = saved.SelectedSupportId;
+            if (saved != null && !string.IsNullOrEmpty(saved.SelectedSupportId)) _selectedSkillId = saved.SelectedSupportId;
             _previewAppearanceId = null;
             RefreshSkills();
             if (_tabs != null) _tabs.Select(_tabs.SelectedIndex < 0 ? 0 : _tabs.SelectedIndex);
@@ -89,7 +89,13 @@ namespace UPlayGround.UI
         }
         public override bool PerformBackFunction()
         {
-            if (_inDetail) { _inDetail = false; FocusCurrentItem(); return false; }
+            var selected = EventSystem.current?.currentSelectedGameObject;
+            if (selected != null && (selected == _apply?.gameObject || selected == _selectSkill?.gameObject ||
+                selected == _selectSecondSkill?.gameObject || selected == _upgrade?.gameObject))
+            {
+                FocusCurrentItem();
+                return true;
+            }
             Hide(); return false;
         }
         private void Refresh()
@@ -101,7 +107,7 @@ namespace UPlayGround.UI
                     if (candidate.petId == save.selectedPetId) { owned = candidate; break; }
             if (owned == null && save?.owned.Count > 0) owned = save.owned[0];
             PetDefinitionSO definition = _pets?.Catalog?.Find(owned?.petId);
-            _name.text = definition?.actor != null ? definition.actor.displayName : "아직 동행하는 친구가 없어요";
+            _name.text = definition?.actor != null ? definition.actor.displayName + (save.isAccompanying ? "    동행 중" : "    쉬는 중") : "아직 동행하는 친구가 없어요";
             _bond.text = owned != null ? $"외형 {definition?.appearances.Count ?? 0}종    /    {_inventory?.Gold ?? 0:N0} G" : string.Empty;
             if (save != null && _pets?.Catalog?.skills?.bondProgression is { } progression)
             {
@@ -113,7 +119,13 @@ namespace UPlayGround.UI
             _status.text = _pets?.State == PetRuntimeState.Failed ? "지금은 함께할 수 없어요. 잠시 후 다시 불러 주세요." : string.Empty;
             _toggle.interactable = definition != null;
             _toggle.GetComponentInChildren<TextMeshProUGUI>().text = save?.isAccompanying == true ? "쉬게 하기" : "함께 다니기";
-            if (definition == null || owned == null) return;
+            if (definition == null || owned == null)
+            {
+                foreach (var item in _appearanceButtons) item.gameObject.SetActive(false);
+                if (_apply != null) _apply.interactable = false;
+                _preview?.HidePreview();
+                return;
+            }
             if (_displayedPetId != definition.petId)
             {
                 foreach (var button in _appearanceButtons) Destroy(button.gameObject);
@@ -133,8 +145,7 @@ namespace UPlayGround.UI
                     button.onClick.AddListener(() =>
                     {
                         _previewAppearanceId = id; RefreshPreview();
-                        _inDetail = true;
-                        if (_apply.interactable) SetDefaultFocus(_apply, true);
+                        if (_apply.interactable) FocusPetItem(_apply);
                     });
                     _appearanceButtons.Add(button);
                 }
@@ -143,7 +154,11 @@ namespace UPlayGround.UI
                 var portrait = button.transform.Find("Portrait")?.GetComponent<Image>();
                 if (portrait != null) portrait.sprite = appearance.portrait;
                 var equipped = button.transform.Find("Equipped");
-                if (equipped != null) equipped.gameObject.SetActive(owned.appearanceId == id);
+                if (equipped != null)
+                {
+                    equipped.gameObject.SetActive(owned.appearanceId == id);
+                    equipped.GetComponent<TextMeshProUGUI>().text = save.isAccompanying ? "동행 중" : "현재 모습";
+                }
                 visibleIndex++;
             }
             RefreshAppearanceLayout();
@@ -178,7 +193,7 @@ namespace UPlayGround.UI
             int rows = Mathf.CeilToInt((float)_appearanceButtons.Count / columns);
             float width = (rect.rect.width - _appearanceLayout.padding.horizontal - _appearanceLayout.spacing.x * (columns - 1)) / columns;
             float height = (rect.rect.height - _appearanceLayout.padding.vertical - _appearanceLayout.spacing.y * (rows - 1)) / rows;
-            _appearanceLayout.cellSize = new Vector2(Mathf.Max(1f, width), Mathf.Max(1f, height));
+            _appearanceLayout.cellSize = new Vector2(Mathf.Max(1f, width), Mathf.Clamp(height, 1f, 154f));
         }
     }
 }

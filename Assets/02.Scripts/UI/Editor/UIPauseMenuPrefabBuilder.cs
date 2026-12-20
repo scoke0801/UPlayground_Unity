@@ -2,274 +2,158 @@ using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
+using UPlayGround.Data.EnumType;
 
 namespace UPlayGround.UI.PauseMenu.EditorTools
 {
-    /// <summary>
-    /// 일시정지 메뉴(UI_Scene_PauseMenu) 프리팹 초안을 코드로 생성하고 SerializeField를 자동 연결하는 에디터 툴.
-    ///
-    /// - 기존 UI_Scene_PauseMenu.prefab의 루트/스크립트(guid)는 유지한 채 자식 계층만 재구성(덮어쓰기).
-    /// - 재실행 가능(idempotent). "동작하는 회색 초안"이 목표이며 아이콘/스프라이트/폰트는 Unity에서 다듬는다.
-    /// - 버튼 4종(재개/저장/타이틀/종료) + 플레이 시간 + 상태 문구를 배선한다.
-    /// </summary>
+    /// <summary>게임 화면의 원화와 여섯 행동을 기존 루트에 연결한다.</summary>
     public static class UIPauseMenuPrefabBuilder
     {
-        private const string MainPrefabPath = "Assets/03.Prefabs/UI/Scene/UI_Scene_PauseMenu.prefab";
-
-        private static readonly Color Dim      = new Color(0f, 0f, 0f, 0.55f);
-        private static readonly Color PanelBg  = new Color(0.06f, 0.09f, 0.13f, 0.98f);
-        private static readonly Color BtnBg    = new Color(0.10f, 0.13f, 0.17f, 1f);
-        private static readonly Color ResumeBg = new Color(0.10f, 0.30f, 0.36f, 1f);
-        private static readonly Color DangerBg = new Color(0.30f, 0.10f, 0.12f, 1f);
-        private static readonly Color TextMain = new Color(0.90f, 0.92f, 0.95f, 1f);
-        private static readonly Color TextSub  = new Color(0.62f, 0.68f, 0.74f, 1f);
-        private static readonly Color Accent   = new Color(0.35f, 0.80f, 0.90f, 1f);
-        private static readonly Color Danger   = new Color(0.90f, 0.40f, 0.40f, 1f);
-        private static readonly Color IconTint = new Color(0.80f, 0.85f, 0.90f, 1f);
-
-        private static Sprite UISprite => AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        private const string Path = "Assets/03.Prefabs/UI/Scene/UI_Scene_PauseMenu.prefab";
+        private const string Art = "Assets/04.Images/UI/";
 
         public static void Build()
         {
-            if (!System.IO.File.Exists(MainPrefabPath))
-            {
-                EditorUtility.DisplayDialog("일시정지 메뉴 빌더",
-                    $"대상 프리팹을 찾을 수 없습니다:\n{MainPrefabPath}", "확인");
-                return;
-            }
-
-            var root = PrefabUtility.LoadPrefabContents(MainPrefabPath);
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            var root = PrefabUtility.LoadPrefabContents(Path);
             try
             {
-                var menu = root.GetComponent<UI_Scene_PauseMenu>();
-                if (menu == null)
+                using var so = new SerializedObject(root.GetComponent<UI_Scene_PauseMenu>());
+                void Bind(string key, Object value) => so.FindProperty(key).objectReferenceValue = value;
+                for (int i = root.transform.childCount - 1; i >= 0; --i)
+                    Object.DestroyImmediate(root.transform.GetChild(i).gameObject);
+
+                var vista = Node(root.transform, "Dim", 0, 0, .66f, 1);
+                Bind("_dim", vista.gameObject.AddComponent<CanvasGroup>());
+                var art = Node(vista, "Vista", 0, 0, 1, 1);
+                var painting = art.gameObject.AddComponent<RawImage>();
+                BindVista(so, painting);
+                // 저장 시 부모 크기가 0이어도 비율을 다시 계산하지 않도록 비활성 상태에서 설정한다.
+                art.gameObject.SetActive(false);
+                var fit = art.gameObject.AddComponent<AspectRatioFitter>();
+                fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+                fit.aspectRatio = 1.5f;
+                art.gameObject.SetActive(true);
+                vista.gameObject.AddComponent<RectMask2D>();
+                var panel = Node(root.transform, "Panel", .66f, 0, 1, 1);
+                Bind("_panel", panel);
+                panel.gameObject.AddComponent<Image>().color = new Color32(32, 35, 49, 255);
+                var night = Node(panel, "Night", 0, 0, 1, 1).gameObject.AddComponent<Image>();
+                MenuBodyArt.Night(night);
+                night.color = new Color32(159, 192, 255, 186);
+                night.raycastTarget = false;
+                var title = Label(panel, "Title", "일시정지", .08f, .845f, .92f, .96f, 62);
+                title.fontStyle = FontStyles.Bold;
+                Bind("pauseStatusText", Label(panel, "Status", "모험을 계속합니다.", .08f, .03f, .92f, .14f, 34));
+                var line = Node(panel, "Rule", .09f, .16f, .91f, .162f);
+                line.gameObject.AddComponent<Image>().color = new Color32(255, 214, 151, 195);
+                var list = Node(panel, "Actions", .07f, .19f, .93f, .83f);
+                var layout = list.gameObject.AddComponent<VerticalLayoutGroup>();
+                layout.childControlHeight = layout.childControlWidth = true;
+                layout.childForceExpandHeight = layout.childForceExpandWidth = true;
+                layout.spacing = 12;
+                string[] ids = { "resumeButton", "saveButton", "_settings", "_training", "gotoTitleButton", "exitButton" };
+                string[] titles = { "재개", "저장", "설정", "수련장", "타이틀로 이동", "게임 종료" };
+                var icons = AssetDatabase.LoadAssetAtPath<Texture2D>(Art + "GameActions.png");
+                for (int i = 0; i < ids.Length; i++)
                 {
-                    Debug.LogError("[PauseBuilder] 루트에 UI_Scene_PauseMenu 컴포넌트가 없습니다. 중단.");
-                    return;
+                    var row = Node(list, ids[i], 0, 0, 1, 1);
+                    var image = row.gameObject.AddComponent<Image>();
+                    MenuBodyArt.Brush(image, true);
+                    image.color = i == 0 ? Color.white : Color.clear;
+                    var button = row.gameObject.AddComponent<Button>();
+                    button.transition = Selectable.Transition.None;
+                    button.targetGraphic = image;
+                    row.gameObject.AddComponent<UISelectOnPointerEnter>();
+                    Bind(ids[i], button);
+                    var icon = Node(row, "Icon", .1f, .19f, .26f, .81f).gameObject.AddComponent<RawImage>();
+                    icon.texture = icons;
+                    icon.uvRect = new Rect(i % 3 / 3f, i < 3 ? .5f : 0, 1f / 3, .5f);
+                    icon.raycastTarget = false;
+                    var ratio = icon.gameObject.AddComponent<AspectRatioFitter>();
+                    ratio.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
+                    ratio.aspectRatio = 1;
+                    Label(row, "Label", titles[i], .30f, .08f, .91f, .92f, 44).alignment = TextAlignmentOptions.Left;
                 }
-
-                ClearChildren(root.transform);
-
-                var dim = NewUI("Dim", root.transform);
-                Stretch(dim);
-                AddImage(dim, Dim);
-                // 팝업 오픈/클로즈 트윈이 알파를 페이드하는 대상. UI_PopupBase._dim에 연결한다.
-                var dimGroup = dim.AddComponent<CanvasGroup>();
-
-                // 중앙 패널
-                var panel = NewUI("Panel", root.transform);
-                Center(Rt(panel), 560, 780);
-                AddImage(panel, PanelBg, UISprite, sliced: true);
-                AddVLG(panel, spacing: 12, pad: 24).childForceExpandHeight = false;
-
-                // 제목
-                var title = NewUI("Title", panel.transform);
-                SetHeight(title, 50);
-                AddText(title, "메뉴", 34, TextMain, TextAlignmentOptions.Center);
-
-                // 플레이 시간 (아이콘 + 텍스트)
-                var timeRow = NewUI("PlayTimeRow", panel.transform);
-                SetHeight(timeRow, 30);
-                AddHLG(timeRow, spacing: 6, pad: 0).childAlignment = TextAnchor.MiddleCenter;
-                var clock = NewUI("ClockIcon", timeRow.transform);
-                SetWidth(clock, 24);
-                AddImage(clock, IconTint, UISprite, sliced: true);
-                var playTime = AddText(NewUI("PlayTime", timeRow.transform), "플레이 시간 00:00:00", 20, TextSub, TextAlignmentOptions.Left);
-                SetWidth(playTime.gameObject, 260);
-
-                // 구분 여백
-                var gap = NewUI("Gap", panel.transform);
-                SetHeight(gap, 8);
-
-                // 버튼 4종
-                var resumeBtn = MakeMenuButton("ResumeButton",    panel.transform, "재개",        ResumeBg, TextMain, highlight: true);
-                var saveBtn   = MakeMenuButton("SaveButton",      panel.transform, "저장",        BtnBg,    TextMain);
-                var titleBtn  = MakeMenuButton("GotoTitleButton", panel.transform, "타이틀로 이동", BtnBg,    TextMain);
-                var exitBtn   = MakeMenuButton("ExitButton",      panel.transform, "게임 종료",     DangerBg, Danger);
-
-                // 구분선
-                var divider = NewUI("Divider", panel.transform);
-                SetHeight(divider, 12);
-
-                // 상태 문구
-                var status = NewUI("StatusText", panel.transform);
-                SetHeight(status, 28);
-                var statusText = AddText(status, "게임이 일시정지되었습니다", 18, TextSub, TextAlignmentOptions.Center);
-
-                // ── 필드 연결 ──
-                var so = new SerializedObject(menu);
-                SetRef(so, "resumeButton",    resumeBtn);
-                SetRef(so, "saveButton",      saveBtn);
-                SetRef(so, "gotoTitleButton", titleBtn);
-                SetRef(so, "exitButton",      exitBtn);
-                SetRef(so, "playTimeText",    playTime);
-                SetRef(so, "pauseStatusText", statusText);
-                // UI_PopupBase 트윈 대상: Dim 페이드 + Panel 스케일
-                SetRef(so, "_dim",   dimGroup);
-                SetRef(so, "_panel", Rt(panel));
+                so.FindProperty("_layer").intValue = (int)Manager.CanvasLayer.Scene;
                 so.ApplyModifiedPropertiesWithoutUndo();
-
-                PrefabUtility.SaveAsPrefabAsset(root, MainPrefabPath);
-                Debug.Log("[PauseBuilder] UI_Scene_PauseMenu 프리팹 초안 생성 완료.");
+                PrefabUtility.SaveAsPrefabAsset(root, Path);
             }
-            finally
+            finally { PrefabUtility.UnloadPrefabContents(root); }
+        }
+
+        private static void BindVista(SerializedObject so, RawImage painting)
+        {
+            Texture2D Load(string path) => AssetDatabase.LoadAssetAtPath<Texture2D>(path)
+                ?? throw new System.IO.FileNotFoundException("일시정지 원화 누락", path);
+
+            painting.texture = Load(Art + "PauseCrossroads.png");
+            var parent = painting.transform.parent;
+            var layer = Node(parent, "Foreground", .265f, .145f, .265f, .725f);
+            layer.SetAsLastSibling();
+            var fit = layer.gameObject.AddComponent<AspectRatioFitter>();
+            fit.aspectMode = AspectRatioFitter.AspectMode.HeightControlsWidth;
+            fit.aspectRatio = 496f / 1024;
+            so.FindProperty("_foreground").objectReferenceValue = layer.gameObject;
+
+            var shadow = Node(layer, "Shadow", -.25f, -.026f, 1.1f, .075f).gameObject.AddComponent<RawImage>();
+            shadow.texture = Load(AssetDatabase.GUIDToAssetPath("a14382567192c4fc98d48eaef7301e12"));
+            shadow.color = new Color32(36, 27, 46, 130);
+            shadow.raycastTarget = false;
+            var hero = Node(layer, "Hero", 0, 0, 1, 1).gameObject.AddComponent<RawImage>();
+            hero.raycastTarget = false;
+            so.FindProperty("_hero").objectReferenceValue = hero;
+
+            var entries = so.FindProperty("_heroArt");
+            entries.ClearArray();
+            void Sheet(string file, params CharacterActorType[] characters)
             {
-                PrefabUtility.UnloadPrefabContents(root);
+                var sheet = Load(Art + file);
+                // 세 번째 시트의 머리카락까지 포함하도록 투명한 열에서 자른다.
+                int[] starts = { 0, 496, 1024 };
+                for (int i = 0; i < characters.Length; i++)
+                {
+                    int index = entries.arraySize;
+                    entries.arraySize = index + 1;
+                    var entry = entries.GetArrayElementAtIndex(index);
+                    entry.FindPropertyRelative("character").intValue = (int)characters[i];
+                    entry.FindPropertyRelative("sheet").objectReferenceValue = sheet;
+                    var uv = new Rect(starts[i] / 1536f, 0, 496f / 1536, 1);
+                    entry.FindPropertyRelative("uv").rectValue = uv;
+                    if (index != 0) continue;
+                    hero.texture = sheet;
+                    hero.uvRect = uv;
+                }
             }
-
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
-            Selection.activeObject = AssetDatabase.LoadAssetAtPath<GameObject>(MainPrefabPath);
+            Sheet("PauseHeroes1.png", CharacterActorType.Raon, CharacterActorType.Hwarin, CharacterActorType.Reine);
+            Sheet("PauseHeroes2.png", CharacterActorType.Lian, CharacterActorType.SeolA, CharacterActorType.Sera);
+            Sheet("PauseHeroes3.png", CharacterActorType.YeonHoa, CharacterActorType.Yura, CharacterActorType.MyoRyeong);
+            Sheet("PauseHeroes4.png", CharacterActorType.Myomyo, CharacterActorType.Lili, CharacterActorType.Arin);
         }
 
-        // ──────────────────────────────────────────────────────────
-        #region 빌드 헬퍼
-
-        /// <summary> 아이콘 + 라벨을 가진 메뉴 버튼. highlight=true면 재개 하이라이트(테두리+좌측 포인터). </summary>
-        private static Button MakeMenuButton(string name, Transform parent, string label, Color bg, Color labelColor,
-                                             bool highlight = false)
+        private static RectTransform Node(Transform parent, string name, float x, float y, float right, float top)
         {
-            var go = NewUI(name, parent);
-            SetHeight(go, 84);
-            var img = AddImage(go, bg, UISprite, sliced: true);
-            var btn = go.AddComponent<Button>();
-            btn.targetGraphic = img;
-            go.AddComponent<UISelectOnPointerEnter>();
-
-            AddHLG(go, spacing: 16, pad: 20).childAlignment = TextAnchor.MiddleLeft;
-
-            var iconGo = NewUI("Icon", go.transform);
-            SetWidth(iconGo, 40);
-            AddImage(iconGo, IconTint, UISprite, sliced: true);
-
-            var lbl = AddText(NewUI("Label", go.transform), label, 26, labelColor, TextAlignmentOptions.Left);
-            AddFlexibleW(lbl.gameObject, 1f);
-            lbl.raycastTarget = false;
-
-            if (highlight)
-            {
-                // 청록 테두리(오버레이). 좌측 포인터는 사용하지 않는다.
-                var outline = NewUI("Highlight", go.transform);
-                Stretch(outline);
-                var ol = AddImage(outline, new Color(Accent.r, Accent.g, Accent.b, 0.16f), UISprite, sliced: true);
-                ol.raycastTarget = false;
-                outline.AddComponent<LayoutElement>().ignoreLayout = true;
-                outline.transform.SetAsFirstSibling();
-            }
-
-            return btn;
+            var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
+            rect.SetParent(parent, false);
+            rect.anchorMin = new Vector2(x, y);
+            rect.anchorMax = new Vector2(right, top);
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            return rect;
         }
 
-        private static RectTransform Rt(GameObject go) => go.GetComponent<RectTransform>();
-
-        private static GameObject NewUI(string name, Transform parent)
+        private static TextMeshProUGUI Label(Transform parent, string name, string text,
+            float x, float y, float right, float top, float size)
         {
-            var go = new GameObject(name, typeof(RectTransform));
-            if (parent != null) go.transform.SetParent(parent, false);
-            return go;
+            var label = Node(parent, name, x, y, right, top).gameObject.AddComponent<TextMeshProUGUI>();
+            label.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+                AssetDatabase.GUIDToAssetPath("e88fd27ae7a659a499a5588366bd6a47"));
+            label.text = text;
+            label.fontSize = label.fontSizeMax = size;
+            label.fontSizeMin = 30;
+            label.enableAutoSizing = true;
+            label.alignment = TextAlignmentOptions.Center;
+            label.raycastTarget = false;
+            return label;
         }
-
-        private static void Stretch(GameObject go)
-        {
-            var rt = Rt(go);
-            rt.anchorMin = Vector2.zero;
-            rt.anchorMax = Vector2.one;
-            rt.offsetMin = Vector2.zero;
-            rt.offsetMax = Vector2.zero;
-        }
-
-        private static void Center(RectTransform rt, float w, float h)
-        {
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(w, h);
-            rt.anchoredPosition = Vector2.zero;
-        }
-
-        private static Image AddImage(GameObject go, Color color, Sprite sprite = null, bool sliced = false)
-        {
-            var img = go.AddComponent<Image>();
-            img.color = color;
-            if (sprite != null)
-            {
-                img.sprite = sprite;
-                img.type = sliced ? Image.Type.Sliced : Image.Type.Simple;
-            }
-            return img;
-        }
-
-        private static TextMeshProUGUI AddText(GameObject go, string text, float size, Color color, TextAlignmentOptions align)
-        {
-            var t = go.AddComponent<TextMeshProUGUI>();
-            t.text = text;
-            t.fontSize = size;
-            t.color = color;
-            t.alignment = align;
-            if (TMP_Settings.defaultFontAsset != null) t.font = TMP_Settings.defaultFontAsset;
-            return t;
-        }
-
-        private static VerticalLayoutGroup AddVLG(GameObject go, float spacing, int pad)
-        {
-            var v = go.AddComponent<VerticalLayoutGroup>();
-            v.spacing = spacing;
-            v.padding = new RectOffset(pad, pad, pad, pad);
-            v.childControlWidth = true;
-            v.childControlHeight = true;
-            v.childForceExpandWidth = true;
-            v.childForceExpandHeight = false;
-            return v;
-        }
-
-        private static HorizontalLayoutGroup AddHLG(GameObject go, float spacing, int pad)
-        {
-            var h = go.AddComponent<HorizontalLayoutGroup>();
-            h.spacing = spacing;
-            h.padding = new RectOffset(pad, pad, pad, pad);
-            h.childControlWidth = true;
-            h.childControlHeight = true;
-            h.childForceExpandWidth = false;
-            h.childForceExpandHeight = true;
-            h.childAlignment = TextAnchor.MiddleCenter;
-            return h;
-        }
-
-        private static void SetHeight(GameObject go, float hgt)
-        {
-            var le = go.GetComponent<LayoutElement>() ?? go.AddComponent<LayoutElement>();
-            le.minHeight = le.preferredHeight = hgt;
-            le.flexibleHeight = 0;
-        }
-
-        private static void SetWidth(GameObject go, float w)
-        {
-            var le = go.GetComponent<LayoutElement>() ?? go.AddComponent<LayoutElement>();
-            le.minWidth = le.preferredWidth = w;
-            le.flexibleWidth = 0;
-        }
-
-        private static void AddFlexibleW(GameObject go, float flexW)
-        {
-            var le = go.GetComponent<LayoutElement>() ?? go.AddComponent<LayoutElement>();
-            le.flexibleWidth = flexW;
-        }
-
-        private static void SetRef(SerializedObject so, string propName, UnityEngine.Object value)
-        {
-            var p = so.FindProperty(propName);
-            if (p == null)
-            {
-                Debug.LogWarning($"[PauseBuilder] 직렬화 프로퍼티를 찾을 수 없음: {propName}");
-                return;
-            }
-            p.objectReferenceValue = value;
-        }
-
-        private static void ClearChildren(Transform t)
-        {
-            for (int i = t.childCount - 1; i >= 0; i--)
-                UnityEngine.Object.DestroyImmediate(t.GetChild(i).gameObject);
-        }
-
-        #endregion
     }
 }

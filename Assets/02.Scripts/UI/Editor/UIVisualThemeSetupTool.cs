@@ -271,7 +271,9 @@ namespace UPlayGround.UI.EditorTools
                     foreach (UI_Base ui in root.GetComponentsInChildren<UI_Base>(true))
                     {
                         changed |= ApplyStandardStructure(ui, theme);
-                        changed |= ApplyControlTheme(ui.gameObject, theme);
+                        // 수묵 화면은 전용 먹선과 글자 포커스를 유지한다.
+                        if (ui is not (UI_Scene_Inventory or UI_Scene_TitleMenu or UI_Scene_CharacterSelect))
+                            changed |= ApplyControlTheme(ui.gameObject, theme);
                     }
 
                     if (!changed)

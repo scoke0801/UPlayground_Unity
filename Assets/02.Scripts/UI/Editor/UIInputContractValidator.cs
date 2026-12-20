@@ -79,11 +79,12 @@ namespace UPlayGround.UI.EditorTools
                 (UIAction.Submit, true, true),
                 (UIAction.Cancel, true, true),
                 (UIAction.MenuPanel, true, true),
+                (UIAction.Map, true, true),
                 (UIAction.DialogueNext, true, true),
-                (UIAction.MainTabPrevious, false, true),
-                (UIAction.MainTabNext, false, true),
-                (UIAction.SubTabPrevious, false, true),
-                (UIAction.SubTabNext, false, true),
+                (UIAction.MainTabPrevious, true, true),
+                (UIAction.MainTabNext, true, true),
+                (UIAction.SubTabPrevious, true, true),
+                (UIAction.SubTabNext, true, true),
             };
 
             foreach ((string actionName, bool keyboardMouse, bool gamepad) in required)

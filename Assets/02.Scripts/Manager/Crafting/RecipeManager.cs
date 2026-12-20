@@ -93,7 +93,11 @@ namespace UPlayGround.Manager
         public void OnUpdate()
         {
             if (_craftingRecipeID != -1)
-                TickCrafting(Time.deltaTime);
+            {
+                // 제작 화면에서만 월드 정지와 무관하게 제작 시간을 계산한다.
+                bool inMenu = UI.UISvc.UI?.GetUI<UI.UI_Scene_CraftMenu>() != null;
+                TickCrafting(inMenu ? Time.unscaledDeltaTime : Time.deltaTime);
+            }
         }
 
         public void OnFixedUpdate() { }

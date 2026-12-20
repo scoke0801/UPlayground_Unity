@@ -24,7 +24,6 @@ namespace UPlayGround.UI
         [SerializeField] private GameObject         _partyOrderRoot;
         [SerializeField] private TextMeshProUGUI    _partyOrderText;
         [SerializeField] private GameObject         _selectedImage;
-        [SerializeField] private Image              _weaponIcon;
 
         public event Action<CharacterActorType> OnToggleRequested;
         public event Action<CharacterActorType> OnFocusRequested;
@@ -55,18 +54,17 @@ namespace UPlayGround.UI
             if (data == null) return false;
 
             _characterIcon.sprite = data.GetHeadSprite(type);
+            _characterIcon.enabled = _characterIcon.sprite != null;
 
-            if (_weaponIcon != null)        _weaponIcon.sprite      = data.GetWeaponIcon(type);
             if (_characterNameText != null) _characterNameText.text = data.GetName(type);
-            RefreshLevelText(pm.Roster.Contains(type));
-
             bool isUnlocked = pm.Roster.Contains(type);
+            RefreshLevelText(isUnlocked);
             _dimmedImage.SetActive(!isUnlocked);
 
             return true;
         }
 
-        /// <summary>초안 BattleOrder와 상세 선택 대상을 받아 뱃지·선택 상태를 갱신한다.</summary>
+        /// <summary>초안 BattleOrder와 상세 선택 대상을 받아 번호·선택 상태를 갱신한다.</summary>
         public void RefreshBattleStatus(IReadOnlyList<CharacterActorType> pendingOrder, CharacterActorType selectedType)
         {
             var pm = UISvc.Party;

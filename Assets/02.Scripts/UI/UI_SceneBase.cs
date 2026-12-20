@@ -98,6 +98,8 @@ namespace UPlayGround.UI
         {
             base.OnShow();
             _closeTweening = false;
+            if (ConsoleMenuSession.IsPage(this))
+                _openDuration = ConsoleMenuSession.Data.menuTransition;
             PlayOpenTween();
         }
 
@@ -159,7 +161,7 @@ namespace UPlayGround.UI
             CacheContentHome();
             KillSceneTween();
 
-            if (!_playOpenTween || _openDuration <= 0f)
+            if (ConsoleMenuSession.ConsumeTabSwap(this) || !_playOpenTween || _openDuration <= 0f)
             {
                 SnapToOpenState();
                 return;
@@ -170,7 +172,7 @@ namespace UPlayGround.UI
             if (_canvasGroup != null)
             {
                 _canvasGroup.alpha = 0f;
-                _sceneSequence.Join(FadeCanvas(1f, _openDuration));
+                _sceneSequence.Join(FadeCanvas(_canvasGroup, 1f, _openDuration));
             }
 
             if (_sceneContent != null)
@@ -197,8 +199,11 @@ namespace UPlayGround.UI
 
             _sceneSequence = DOTween.Sequence().SetUpdate(true);
 
-            if (_canvasGroup != null)
-                _sceneSequence.Join(FadeCanvas(0f, _closeDuration));
+            CanvasGroup fadeGroup = ConsoleMenuSession.CloseFadeGroup(this);
+            if (fadeGroup == null)
+                fadeGroup = _canvasGroup;
+            if (fadeGroup != null)
+                _sceneSequence.Join(FadeCanvas(fadeGroup, 0f, _closeDuration));
 
             if (_sceneContent != null)
                 _sceneSequence.Join(TweenAnchoredPos(_sceneContentHomePosition + _slideOffset, _closeDuration, _closeEase));
@@ -216,9 +221,9 @@ namespace UPlayGround.UI
         // 이 프로젝트의 UI asmdef는 프리컴파일 DOTween.dll만 참조하므로 CanvasGroup.DOFade /
         // RectTransform.DOAnchorPos(DOTweenModuleUI)를 쓸 수 없다. 기존 UI 코드와 동일하게
         // DOTween.To로 알파와 anchoredPosition을 직접 트윈한다.
-        private Tween FadeCanvas(float endAlpha, float duration)
+        private static Tween FadeCanvas(CanvasGroup group, float endAlpha, float duration)
         {
-            return DOTween.To(() => _canvasGroup.alpha, value => _canvasGroup.alpha = value, endAlpha, duration);
+            return DOTween.To(() => group.alpha, value => group.alpha = value, endAlpha, duration);
         }
 
         private Tween TweenAnchoredPos(Vector2 end, float duration, Ease ease)

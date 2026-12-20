@@ -182,6 +182,8 @@ namespace UPlayGround.UI
 
             if (await party.SetBattleOrderAsync(_pendingOrder))
                 Hide();
+            else if (_battleMemberCountText != null)
+                _battleMemberCountText.text = "저장 실패";
         }
 
         private void OnAutoOrganizationClicked()
@@ -218,6 +220,13 @@ namespace UPlayGround.UI
         private void OnSkillTreeClicked()
         {
             if (_selectedType == CharacterActorType.None) return;
+            // 하위 화면의 포커스 복귀 지점을 현재 동료로 지정한다.
+            foreach (var entry in _menuEntries)
+            {
+                if (entry.Type != _selectedType) continue;
+                entry.Selectable.Select();
+                break;
+            }
             GameObject instance = UISvc.UI?.ShowUI(UI_Scene_SkillTree.UIKey, CanvasLayer.Popup);
             instance?.GetComponent<UI_Scene_SkillTree>()?.Configure(_selectedType);
         }
@@ -352,50 +361,62 @@ namespace UPlayGround.UI
             var actions = new Selectable[]
             {
                 _autoOrganizationButton,
+                _skillTreeButton,
                 _disbandBattleButton,
                 _disbandPartyButton,
-                _skillTreeButton,
                 _saveButton,
                 _closeButton
             };
             UIFocusNavigation.ConfigureHorizontal(actions);
-
             Selectable firstBattle = battle.Count > 0 ? battle[0] : null;
             Selectable firstAction = UIFocusNavigation.FirstNavigable(actions);
-            foreach (Selectable entry in menu)
+            if (menu.Count > 0)
             {
-                Navigation navigation = entry.navigation;
-                navigation.selectOnRight = firstBattle ?? firstAction;
-                entry.navigation = navigation;
+                var last = menu[menu.Count - 1];
+                var nav = last.navigation;
+                nav.selectOnDown = firstAction;
+                last.navigation = nav;
             }
 
-            foreach (Selectable entry in battle)
+            // 명단 순서와 출전 순서는 다를 수 있다. 미편성 동료도 선택을 유지한 채 하단 행동으로 간다.
+            Selectable selectedRow = null;
+            Selectable selectedCard = null;
+            foreach (var entry in _menuEntries)
             {
-                Navigation navigation = entry.navigation;
-                navigation.selectOnLeft = menu.Count > 0 ? menu[0] : null;
-                navigation.selectOnDown = firstAction;
-                entry.navigation = navigation;
-            }
-
-            foreach (Selectable action in actions)
-            {
-                if (action == null)
-                    continue;
-                Navigation navigation = action.navigation;
-                navigation.selectOnUp = firstBattle ?? (menu.Count > 0 ? menu[0] : null);
-                action.navigation = navigation;
-            }
-
-            Selectable initial = null;
-            foreach (UIPartyMenuEntry entry in _menuEntries)
-            {
-                if (entry != null && entry.Type == _selectedType)
+                if (entry == null || entry.Selectable == null) continue;
+                Selectable card = null;
+                foreach (var candidate in _partyBattleEntries)
                 {
-                    initial = entry.Selectable;
+                    if (candidate == null || candidate.BoundType != entry.Type ||
+                        !UIFocusNavigation.IsNavigable(candidate.Selectable))
+                        continue;
+
+                    card = candidate.Selectable;
+                    var cardNavigation = card.navigation;
+                    if (card == firstBattle) cardNavigation.selectOnLeft = entry.Selectable;
+                    cardNavigation.selectOnUp = entry.Selectable;
+                    cardNavigation.selectOnDown = firstAction;
+                    card.navigation = cardNavigation;
                     break;
                 }
+
+                var rowNavigation = entry.Selectable.navigation;
+                rowNavigation.selectOnRight = card ?? firstAction;
+                entry.Selectable.navigation = rowNavigation;
+                if (entry.Type != _selectedType) continue;
+                selectedRow = entry.Selectable;
+                selectedCard = card;
             }
-            initial ??= menu.Count > 0 ? menu[0] : firstBattle ?? firstAction;
+
+            var initial = selectedRow ?? (menu.Count > 0 ? menu[0] : firstBattle ?? firstAction);
+            foreach (var action in actions)
+            {
+                if (action == null) continue;
+                var navigation = action.navigation;
+                navigation.selectOnUp = selectedCard ?? initial;
+                if (action == firstAction) navigation.selectOnLeft = selectedRow;
+                action.navigation = navigation;
+            }
             SetDefaultFocus(initial, IsVisible);
         }
 
@@ -410,11 +431,21 @@ namespace UPlayGround.UI
             if (_battlePartyCountText != null)
                 _battlePartyCountText.text = $"{_pendingOrder.Count} / {max}";
             if (_battleMemberCountText != null)
-                _battleMemberCountText.text = $"{_pendingOrder.Count} / {max}";
+            {
+                var saved = pm.BattleOrder;
+                bool matches = saved.Count == _pendingOrder.Count;
+                for (int i = 0; matches && i < saved.Count; i++)
+                    matches = saved[i] == _pendingOrder[i];
+                _battleMemberCountText.text = matches ? "저장됨" : "저장 전";
+            }
         }
 
         private void RefreshDetail()
         {
+            if (_disbandBattleButton != null)
+                _disbandBattleButton.interactable = _pendingOrder.Count > 1 && _pendingOrder.Contains(_selectedType);
+            if (_disbandPartyButton != null)
+                _disbandPartyButton.interactable = _pendingOrder.Count > 1;
             if (_detailPanel == null) return;
 
             if (_selectedType == CharacterActorType.None)
@@ -436,12 +467,11 @@ namespace UPlayGround.UI
         private void RefreshBattleEntries()
         {
             var memberData = PartyMgr?.PartyMemberDataSO;
-            bool canRemove = _pendingOrder.Count > 1;
 
             for (int i = 0; i < _partyBattleEntries.Count; i++)
             {
                 if (i < _pendingOrder.Count)
-                    _partyBattleEntries[i].Bind(_pendingOrder[i], memberData, i, canRemove);
+                    _partyBattleEntries[i].Bind(_pendingOrder[i], memberData, i, _pendingOrder[i] == _selectedType);
                 else
                     _partyBattleEntries[i].Unbind();
             }

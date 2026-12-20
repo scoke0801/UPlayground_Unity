@@ -18,6 +18,8 @@ namespace UPlayGround.UI
     /// </summary>
     public class UI_Scene_SaveSlotMenu : UI_SceneBase
     {
+        protected override bool BlocksLowerInput => true;
+
         public enum SaveSlotMode { Save, Load }
 
         /// <summary>

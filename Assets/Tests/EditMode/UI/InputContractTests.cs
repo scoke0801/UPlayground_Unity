@@ -9,6 +9,61 @@ namespace UPlayGround.UI.Tests
 {
     public sealed class InputContractTests
     {
+        [TestCase("<Gamepad>/start", "MenuPanel")]
+        [TestCase("<Gamepad>/select", "Map")]
+        [TestCase("<Keyboard>/q", "MainTabPrevious")]
+        [TestCase("<Keyboard>/e", "MainTabNext")]
+        [TestCase("<Keyboard>/z", "SubTabPrevious")]
+        [TestCase("<Keyboard>/c", "SubTabNext")]
+        public void 메뉴와_지도는_각각_한_액션만_실행한다(string path, string action)
+        {
+            var asset = InputActionAsset.FromJson(File.ReadAllText(
+                "Assets/Resources/Input/PlayerInputActions.inputactions"));
+            try
+            {
+                int count = 0;
+                foreach (var binding in asset.FindActionMap("UI", true).bindings)
+                {
+                    if (binding.path != path) continue;
+                    Assert.That(binding.action, Is.EqualTo(action));
+                    count++;
+                }
+                Assert.That(count, Is.EqualTo(1));
+            }
+            finally { Object.DestroyImmediate(asset); }
+        }
+
+        [Test]
+        public void 메뉴_정지는_중첩_요청과_기존_감속을_보존한다()
+        {
+            float original = Time.timeScale;
+            var host = new GameObject("MenuPauseTest");
+            host.SetActive(false);
+            try
+            {
+                var type = System.Type.GetType("UPlayGround.Manager.GameTimeManager, Assembly-CSharp", true);
+                var clock = (UPlayGround.Manager.IGameTimeService)host.AddComponent(type);
+                int slow = clock.Request(0.5f);
+                int menu = clock.RequestPause();
+                int other = clock.RequestPause();
+                clock.SetPause(true);
+                clock.ReleasePause(menu);
+                clock.ReleasePause(menu);
+                Assert.That(Time.timeScale, Is.Zero);
+                clock.ReleasePause(other);
+                Assert.That(clock.IsPaused, Is.True);
+                clock.SetPause(false);
+                Assert.That(Time.timeScale, Is.EqualTo(0.5f));
+                clock.Release(slow);
+                Assert.That(Time.timeScale, Is.EqualTo(1f));
+            }
+            finally
+            {
+                Object.DestroyImmediate(host);
+                Time.timeScale = original;
+            }
+        }
+
         [Test]
         public void UI입력계약을만족한다()
         {

@@ -49,14 +49,15 @@ namespace UPlayGround.UI
             if (_portrait != null)
             {
                 _portrait.sprite = view?.portrait;
+                _portrait.enabled = _portrait.sprite != null;
                 _portrait.color = discovered ? Color.white : Color.black;
             }
             if (_name != null)
-                _name.text = discovered ? view.displayName : "???";
+                _name.text = discovered ? view.displayName : "미발견";
             if (_progressFill != null)
-                _progressFill.fillAmount = view?.recordRatio ?? 0f;
+                _progressFill.fillAmount = discovered ? view.recordRatio : 0f;
             if (_progressLabel != null)
-                _progressLabel.text = $"{(view?.recordRatio ?? 0f) * 100f:0}%";
+                _progressLabel.text = discovered ? $"기록 {view.recordRatio * 100f:0}%" : "기록 없음";
 
             SetSelected(false);
         }

@@ -84,7 +84,12 @@ namespace UPlayGround.Manager
         }
 
         public void AfterInit() { }
-        public void Dispose() => SetPause(false);
+        public void Dispose()
+        {
+            _pauseTokens.Clear();
+            _manualPause = false;
+            RefreshPause();
+        }
         public void OnFixedUpdate() { }
         public void OnLateUpdate()  { }
         public void OnSceneChanged(string sceneType) { }
@@ -222,17 +227,41 @@ namespace UPlayGround.Manager
 
         #region Pause
 
+        private readonly HashSet<int> _pauseTokens = new();
+        private int _nextPause;
+        private bool _manualPause;
+
         public void SetPause(bool pause)
         {
-            if (IsPaused == pause) return;
-
-            IsPaused = pause;
-            // Pause가 최우선 — 재개 시엔 활성 요청 scale로 복구
-            Time.timeScale = pause ? 0f : _activeScale;
-            OnPauseChanged?.Invoke(IsPaused);
+            if (_manualPause == pause) return;
+            _manualPause = pause;
+            RefreshPause();
         }
 
-        public void TogglePause() => SetPause(!IsPaused);
+        /// <summary>요청자가 반납할 때까지 다른 해제 요청과 무관하게 정지한다.</summary>
+        public int RequestPause()
+        {
+            int token = ++_nextPause;
+            _pauseTokens.Add(token);
+            RefreshPause();
+            return token;
+        }
+
+        public void ReleasePause(int token)
+        {
+            if (_pauseTokens.Remove(token)) RefreshPause();
+        }
+
+        private void RefreshPause()
+        {
+            bool paused = _manualPause || _pauseTokens.Count > 0;
+            if (IsPaused == paused) return;
+            IsPaused = paused;
+            Time.timeScale = paused ? 0f : _activeScale;
+            OnPauseChanged?.Invoke(paused);
+        }
+
+        public void TogglePause() => SetPause(!_manualPause);
 
         #endregion
 

@@ -60,6 +60,7 @@ namespace UPlayGround.UI
         [SerializeField] private Button              _btnQtyPlus;
         [SerializeField] private Button              _btnQtyMax;
         [SerializeField] private TextMeshProUGUI     _txtQty;
+        [SerializeField] private GameObject          _progressRoot;
         [SerializeField] private Image               _imgProgressBar;
         [SerializeField] private TextMeshProUGUI     _txtProgressPercent; // 진행바 위 "0%" 퍼센트 표시
         [SerializeField] private TextMeshProUGUI     _txtCraftStatus;
@@ -76,9 +77,16 @@ namespace UPlayGround.UI
         // ──────────────────────────────────────────────────────────
         #region UI_Base 생명주기
 
+        private ScrollRect _detailScroll;
+        private UIEmptyStateView _emptyState;
+        private float _clearAt;
+        private int _lastPercent = -1;
+
         protected override void Awake()
         {
             base.Awake();
+            _detailScroll = _detailPanel?.GetComponent<ScrollRect>();
+            _emptyState = GetComponentInChildren<UIEmptyStateView>(true);
 
             _btnCraft.onClick.AddListener(OnClickCraft);
             _btnQtyMinus.onClick.AddListener(() => ChangeQuantity(-1));
@@ -127,8 +135,8 @@ namespace UPlayGround.UI
             InventoryMgr.OnInventoryChanged += OnInventoryChanged;
             InventoryMgr.OnGoldChanged += OnInventoryChanged;
 
-            SetProgress(0f);
-            _txtCraftStatus.text       = string.Empty;
+            _clearAt = 0;
+            ClearCraftStatus();
             _selectedRecipeID          = -1;
             _quantity                  = 1;
 
@@ -195,6 +203,11 @@ namespace UPlayGround.UI
         protected override void Update()
         {
             base.Update();
+            if (_clearAt > 0 && Time.unscaledTime >= _clearAt)
+            {
+                _clearAt = 0;
+                ClearCraftStatus();
+            }
 
             if (RecipeMgr.IsCrafting())
                 SetProgress(RecipeMgr.GetCraftingProgress());
@@ -205,10 +218,13 @@ namespace UPlayGround.UI
         /// </summary>
         private void SetProgress(float progress01)
         {
+            if (!_progressRoot.activeSelf) _progressRoot.SetActive(true);
             progress01 = Mathf.Clamp01(progress01);
             _imgProgressBar.fillAmount = progress01;
-            if (_txtProgressPercent != null)
-                _txtProgressPercent.text = $"{Mathf.RoundToInt(progress01 * 100f)}%";
+            int percent = Mathf.RoundToInt(progress01 * 100f);
+            if (_lastPercent == percent) return;
+            _lastPercent = percent;
+            _txtProgressPercent.SetText("{0}%", percent);
         }
 
         #endregion
@@ -227,7 +243,11 @@ namespace UPlayGround.UI
             }
             _spawnedRecipeSlots.Clear();
 
-            if (!RecipeMgr.IsDBLoaded) return;
+            if (!RecipeMgr.IsDBLoaded)
+            {
+                ShowEmptyRecipes();
+                return;
+            }
 
             var ids = RecipeMgr.GetUnlockedRecipeIDs();
 
@@ -254,12 +274,30 @@ namespace UPlayGround.UI
                 }
             }
 
+            if (_spawnedRecipeSlots.Count == 0)
+            {
+                ShowEmptyRecipes();
+                return;
+            }
+            _emptyState?.Hide(true);
+            _btnCraft.transform.parent.parent.gameObject.SetActive(true);
+            SetCraftingControlsLocked(RecipeMgr.IsCrafting());
             RefreshAllSlotCraftability();
 
             // 현재 선택이 목록에 없으면(최초 진입/카테고리 전환 등) 첫 번째 레시피를 자동 선택한다.
             if (!selectionStillVisible && _spawnedRecipeSlots.Count > 0)
                 OnRecipeSlotClicked(_spawnedRecipeSlots[0].RecipeID);
 
+            RefreshCraftButton();
+            RebuildNavigation(resetFocus: true);
+        }
+
+        private void ShowEmptyRecipes()
+        {
+            _selectedRecipeID = -1;
+            _detailPanel.SetActive(false);
+            _btnCraft.transform.parent.parent.gameObject.SetActive(false);
+            _emptyState?.Show("아직 배운 제작법이 없습니다", "다른 분류를 살펴보세요.");
             RebuildNavigation(resetFocus: true);
         }
 
@@ -289,6 +327,11 @@ namespace UPlayGround.UI
                 slot.SetSelected(slot.RecipeID == recipeID);
 
             _selectedRecipeID = recipeID;
+            if (_detailScroll != null)
+            {
+                _detailScroll.StopMovement();
+                _detailScroll.content.anchoredPosition = Vector2.zero;
+            }
             _quantity         = 1;
 
             ShowRecipeDetail(recipeID);
@@ -323,7 +366,6 @@ namespace UPlayGround.UI
                 _btnQtyPlus,
                 _btnQtyMax,
                 _btnCraft,
-                _btnClose
             };
             UIFocusNavigation.ConfigureHorizontal(actionSelectables);
 
@@ -341,7 +383,7 @@ namespace UPlayGround.UI
                 Navigation navigation = recipeSelectables[i].navigation;
                 if (i == 0)
                     navigation.selectOnUp = selectedTab ?? (tabs.Count > 0 ? tabs[0] : null);
-                navigation.selectOnRight = firstAction;
+                navigation.selectOnRight = firstAction ?? _detailScroll?.verticalScrollbar;
                 recipeSelectables[i].navigation = navigation;
             }
 
@@ -355,12 +397,23 @@ namespace UPlayGround.UI
                 }
             }
 
+            var scrollBar = _detailScroll?.verticalScrollbar;
+            if (scrollBar != null)
+            {
+                scrollBar.navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnLeft = selectedRecipe
+                };
+            }
+
             foreach (Selectable action in actionSelectables)
             {
                 if (action == null)
                     continue;
                 Navigation navigation = action.navigation;
                 navigation.selectOnLeft ??= selectedRecipe;
+                navigation.selectOnUp = scrollBar;
                 action.navigation = navigation;
             }
 
@@ -468,6 +521,18 @@ namespace UPlayGround.UI
         private void UpdateQuantityText()
         {
             _txtQty.text = _quantity.ToString();
+            UpdateResultTotals();
+        }
+
+        private void UpdateResultTotals()
+        {
+            if (_selectedRecipeID == -1) return;
+            var recipe = RecipeMgr.GetRecipeData(_selectedRecipeID);
+            if (recipe == null) return;
+            int owned = InventoryMgr.GetItemCount(recipe.resultItemID);
+            _txtCategoryBadge.text = $"{GetCategoryLabel(recipe.category)}    보유 {owned:N0}개    제작 {(long)recipe.resultQuantity * _quantity:N0}개";
+            _txtCost.text = recipe.costType == CostType.Free
+                ? "무료" : $"비용  {(long)recipe.costAmount * _quantity:N0} G";
         }
 
         private void RefreshIngredientCounts()
@@ -562,6 +627,7 @@ namespace UPlayGround.UI
         private void OnInventoryChanged()
         {
             RefreshAllSlotCraftability();
+            UpdateResultTotals();
             RefreshIngredientCounts();
             RefreshCraftButton();
         }
@@ -569,7 +635,8 @@ namespace UPlayGround.UI
         private void OnCraftingStarted(int recipeID)
         {
             SetProgress(0f);
-            _txtCraftStatus.text       = "제작 중...";
+            _clearAt = 0;
+            _txtCraftStatus.text = "제작 중…";
             _txtCraftButton.text       = "취소";
 
             SetCraftingControlsLocked(true);
@@ -579,26 +646,24 @@ namespace UPlayGround.UI
         private void OnCraftingCompleted(int recipeID, int resultCount)
         {
             SetProgress(1f);
-            _txtCraftStatus.text       = "제작 완료!";
+            _txtCraftStatus.text = $"제작 완료  +{resultCount:N0}";
             SetCraftingControlsLocked(false);
 
             // 새 레시피는 해금 이벤트에서 목록에 반영한다.
             OnInventoryChanged();
 
             // 완료 메시지 1.5초 후 초기화
-            CancelInvoke(nameof(ClearCraftStatus));
-            Invoke(nameof(ClearCraftStatus), 1.5f);
+            _clearAt = Time.unscaledTime + 1.5f;
         }
 
         private void OnCraftingCancelled()
         {
-            SetProgress(0f);
+            _progressRoot.SetActive(false);
             _txtCraftStatus.text       = "취소됨";
             SetCraftingControlsLocked(false);
             RefreshCraftButton();
 
-            CancelInvoke(nameof(ClearCraftStatus));
-            Invoke(nameof(ClearCraftStatus), 1f);
+            _clearAt = Time.unscaledTime + 1f;
         }
 
         /// <summary>
@@ -617,6 +682,7 @@ namespace UPlayGround.UI
 
         private void ClearCraftStatus()
         {
+            _progressRoot.SetActive(false);
             _txtCraftStatus.text = string.Empty;
         }
 

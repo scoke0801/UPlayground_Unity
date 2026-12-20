@@ -330,6 +330,8 @@ namespace UPlayGround.Combat.Tests
             public void UpdateRequestScale(int id, float scale) { }
             public void Release(int id) { }
             public void SetPause(bool pause) { }
+            public int RequestPause() => 1;
+            public void ReleasePause(int token) { }
             public string FormatPlayTime() => "";
         }
 

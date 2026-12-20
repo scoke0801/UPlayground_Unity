@@ -93,17 +93,17 @@ namespace UPlayGround.UI.Tests
         }
 
         [Test]
-        public void 동행펫은_다른_메뉴와_같은_아이콘_타일이다()
+        public void 메뉴의_여덟_페이지와_수묵_이미지가_연결된다()
         {
-            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/UI/HUD/UI_Scene_MenuPanel.prefab");
-            var menu = new SerializedObject(prefab.GetComponent<UI_Scene_MenuPanel>());
-            var pet = (RectTransform)((Button)menu.FindProperty("_petButton").objectReferenceValue).transform;
-            var exit = (RectTransform)((Button)menu.FindProperty("_exitButton").objectReferenceValue).transform;
-            var party = (Button)menu.FindProperty("_partyButton").objectReferenceValue;
-            Assert.That(pet.parent.parent, Is.EqualTo(party.transform.parent.parent));
-            Assert.That(pet.sizeDelta, Is.EqualTo(((RectTransform)party.transform).sizeDelta));
-            Assert.That(pet.GetChild(0).GetComponent<Image>().sprite, Is.Not.Null);
-            Assert.That(pet.parent, Is.Not.EqualTo(exit.parent));
+            var menu = AssetDatabase.LoadAssetAtPath<UPlayGround.Data.Path.UIPrefabDatabase>(
+                "Assets/10.Datas/Path/UIPrefabDatabase.asset");
+            CollectionAssert.AreEqual(new[] { "지도", "가방", "제작", "임무", "동료", "펫", "도감", "게임" }, menu.menuLabels);
+            Assert.That(menu.menuPaper, Is.Not.Null);
+            Assert.That(menu.menuIcons, Is.Not.Null);
+            Assert.That(menu.menuLandscape, Is.Not.Null);
+            menu.Initialize();
+            foreach (string key in new[] { "Map", "Inventory", "Craft", "Quest", "Party", "PetMenu", "MonsterCodex", "PauseMenu" })
+                Assert.That(menu.GetPrefabEntry(key)?.prefab, Is.Not.Null, key);
         }
 
         [Test]
@@ -115,9 +115,10 @@ namespace UPlayGround.UI.Tests
             Assert.That(rect.anchorMax, Is.EqualTo(Vector2.one));
             Assert.That(rect.sizeDelta, Is.EqualTo(Vector2.zero));
             Assert.That(prefab.GetComponent<Image>().color.a, Is.EqualTo(1f));
-            var theme = AssetDatabase.LoadAssetAtPath<UIVisualThemeSO>("Assets/10.Datas/UI/UIVisualTheme_Celadon.asset");
-            Assert.That(prefab.transform.Find("SceneFrame").GetComponent<Image>().sprite, Is.SameAs(theme.PanelFrame));
-            Assert.That(prefab.transform.Find("Close").GetComponent<Image>().sprite, Is.SameAs(theme.ButtonFrame));
+            var paper = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/04.Images/UI/InventoryPaper.png");
+            Assert.That(paper, Is.Not.Null);
+            Assert.That(prefab.transform.Find("SceneFrame").GetComponent<Image>().sprite, Is.SameAs(paper));
+            Assert.That(prefab.transform.Find("Close").GetComponent<Image>().sprite.name, Is.EqualTo("InkStroke"));
         }
     }
 }

@@ -1,0 +1,184 @@
+{
+  "scope": "Unity 편집기 미리보기 장면",
+  "center": [
+    {
+      "width": 1280,
+      "height": 720,
+      "imageCenterPx": [
+        640,
+        360
+      ],
+      "nameCenterPx": [
+        640,
+        109.76
+      ],
+      "screenshot": "MonsterCodex.jpg",
+      "approxVisibleBoundsInclusivePx": [
+        453,
+        259,
+        826,
+        459
+      ],
+      "approxVisibleCenterPx": [
+        640,
+        359.5
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "imageCenterPx": [
+        512,
+        384
+      ],
+      "nameCenterPx": [
+        512,
+        117.08
+      ],
+      "screenshot": "codex-4x3.jpg",
+      "approxVisibleBoundsInclusivePx": [
+        357,
+        301,
+        666,
+        466
+      ],
+      "approxVisibleCenterPx": [
+        512,
+        384
+      ]
+    },
+    {
+      "width": 2100,
+      "height": 900,
+      "imageCenterPx": [
+        1050,
+        450
+      ],
+      "nameCenterPx": [
+        1050,
+        137.21
+      ],
+      "screenshot": "codex-wide.jpg",
+      "approxVisibleBoundsInclusivePx": [
+        816,
+        324,
+        1283,
+        574
+      ],
+      "approxVisibleCenterPx": [
+        1050,
+        449.5
+      ]
+    },
+    {
+      "width": 1600,
+      "height": 900,
+      "imageCenterPx": [
+        800,
+        450
+      ],
+      "nameCenterPx": [
+        800,
+        137.21
+      ],
+      "screenshot": "codex-tall.jpg",
+      "approxVisibleBoundsInclusivePx": [
+        633,
+        216,
+        966,
+        683
+      ],
+      "approxVisibleCenterPx": [
+        800,
+        450
+      ]
+    }
+  ],
+  "dropdown": [
+    {
+      "width": 1280,
+      "height": 720,
+      "filter": "ElementFilter",
+      "contentHeight": 476,
+      "viewportHeight": 476,
+      "options": 7,
+      "toggles": 7
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "filter": "GradeFilter",
+      "contentHeight": 340,
+      "viewportHeight": 340,
+      "options": 5,
+      "toggles": 5
+    },
+    {
+      "width": 2100,
+      "height": 900,
+      "filter": "ElementFilter",
+      "contentHeight": 476,
+      "viewportHeight": 476,
+      "options": 7,
+      "toggles": 7
+    }
+  ],
+  "scroll": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollDelta": {
+        "Map/Viewport": 2484,
+        "Inventory/Items": 5381,
+        "Inventory/Description": 3573,
+        "Craft/RecipeScroll": 2434,
+        "Craft/DetailPanel": 3246,
+        "Quest/QuestScroll": 2434,
+        "Quest/DetailPanel": 3256,
+        "Party/RosterScroll": 2384,
+        "Party/InspectorScroll": 3297,
+        "MonsterCodex/Scroll": 2313,
+        "MonsterCodex/Notes": 2798
+      },
+      "movedButtons": []
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "scrollDelta": {
+        "Map/Viewport": 2004,
+        "Inventory/Items": 5079,
+        "Inventory/Description": 3411,
+        "Craft/RecipeScroll": 1954,
+        "Craft/DetailPanel": 2766,
+        "Quest/QuestScroll": 1954,
+        "Quest/DetailPanel": 2776,
+        "Party/RosterScroll": 1904,
+        "Party/InspectorScroll": 2817,
+        "MonsterCodex/Scroll": 1833,
+        "MonsterCodex/Notes": 2318
+      },
+      "movedButtons": []
+    },
+    {
+      "width": 2100,
+      "height": 900,
+      "scrollDelta": {
+        "Map/Viewport": 2484,
+        "Inventory/Items": 5381,
+        "Inventory/Description": 3573,
+        "Craft/RecipeScroll": 2434,
+        "Craft/DetailPanel": 3246,
+        "Quest/QuestScroll": 2434,
+        "Quest/DetailPanel": 3256,
+        "Party/RosterScroll": 2384,
+        "Party/InspectorScroll": 3297,
+        "MonsterCodex/Scroll": 2313,
+        "MonsterCodex/Notes": 2798
+      },
+      "movedButtons": []
+    }
+  ],
+  "method": "세로 목록에 높이 120인 임시 행 28개를 더하고 가방 격자에는 120칸을 더했다. 처음과 끝의 콘텐츠 위치 차이를 UI 기준 단위로 반올림했다. 콘텐츠 밖 버튼의 이동 거리가 월드 좌표 한 단위를 넘는 경우를 기록했다.",
+  "visibleBoundsMethod": "왼쪽 위 원점. 캡처 중앙 열의 가로 32~68%, 세로 18~82%에서 RGB 평균이 175 미만인 픽셀의 외곽 사각형을 구했다. 배열은 왼쪽·위·오른쪽·아래 순이며 중심은 픽셀 한 칸의 폭을 포함한다."
+}

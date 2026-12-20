@@ -289,6 +289,8 @@ namespace UPlayGround.UI
             CharacterActorType target,
             int count = 1);
         InventoryActionResult TryDropItem(int itemId, int count = 1);
+        InventoryActionResult TryDropInventorySlot(int inventorySlotKey);
+        bool IsInventorySlotEquipped(int inventorySlotKey);
     }
 
     public interface IUIRecipeService : IGameService

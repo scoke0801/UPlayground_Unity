@@ -12,11 +12,11 @@ namespace UPlayGround.UI
         {
             if (_tabs != null)
             {
-                ConfigureTabShortcuts(_tabs, _tabs);
+                ConfigureTabShortcuts(subTabs: _tabs);
                 _tabs.SelectionChanged += SelectTab;
             }
             _model?.onClick.AddListener(() =>
-            { RefreshPreview(); _inDetail = true; if (_apply.interactable) SetDefaultFocus(_apply, true); });
+            { RefreshPreview(); if (_apply.interactable) FocusPetItem(_apply); });
             _apply?.onClick.AddListener(ApplyModel);
             _selectSkill?.onClick.AddListener(SelectSkill);
             _selectSecondSkill?.onClick.AddListener(() => SelectSupportSlot(1));
@@ -26,27 +26,45 @@ namespace UPlayGround.UI
         }
         private void SelectTab(int index)
         {
-            _inDetail = false;
             _modelPage?.SetActive(index == 0); _skillPage?.SetActive(index == 1);
             if (index == 1) StartSkillFlow(); else StopSkillFlow();
             if (index == 0) RefreshPreview(); else _preview?.HidePreview();
             RefreshSkills(); ConfigureFocusNavigation();
             FocusCurrentItem();
         }
+        private void FocusPetItem(Button item)
+        {
+            SetDefaultFocus(item);
+            if (UIFocusNavigation.IsNavigable(item)) item.Select();
+        }
+
         private void FocusCurrentItem()
         {
             if (_tabs?.SelectedIndex == 1 && _pets?.Catalog?.skills != null)
             {
                 var skills = _pets.Catalog.skills.skills;
                 for (int i = 0; i < skills.Count && i < _skillButtons.Count; i++)
-                    if (skills[i].skillId == _selectedSkillId) { SetDefaultFocus(_skillButtons[i], true); return; }
+                    if (skills[i].skillId == _selectedSkillId) { FocusPetItem(_skillButtons[i]); return; }
             }
             if (_appearanceButtons.Count > 0)
             {
                 var save = _pets?.GetSnapshot();
                 var owned = save?.owned.Find(entry => entry.petId == save.selectedPetId);
-                int index = _pets?.Catalog?.Find(owned?.petId)?.appearances.FindIndex(entry => entry.appearanceId == owned?.appearanceId) ?? 0;
-                if (index >= 0 && index < _appearanceButtons.Count) { SetDefaultFocus(_appearanceButtons[index], true); return; }
+                var definition = _pets?.Catalog?.Find(owned?.petId);
+                if (definition != null && owned != null)
+                {
+                    int index = 0;
+                    foreach (var appearance in definition.appearances)
+                    {
+                        if (appearance == null || !owned.unlockedAppearances.Contains(appearance.appearanceId)) continue;
+                        if (appearance.appearanceId == (_previewAppearanceId ?? owned.appearanceId) && index < _appearanceButtons.Count)
+                        {
+                            FocusPetItem(_appearanceButtons[index]);
+                            return;
+                        }
+                        index++;
+                    }
+                }
             }
             SetDefaultFocus(_toggle.interactable ? _toggle : _close, true);
         }
@@ -55,6 +73,7 @@ namespace UPlayGround.UI
             var save = _pets?.GetSnapshot();
             var owned = save?.owned.Find(entry => entry.petId == save.selectedPetId);
             var definition = _pets?.Catalog?.Find(owned?.petId);
+            if (definition == null) { _preview?.HidePreview(); return; }
             if (_previewAppearanceId == null) _previewAppearanceId = owned?.appearanceId;
             if (_preview != null && !_preview.ShowPetPreview(definition, _previewAppearanceId))
                 _status.text = "지금은 모습을 미리 볼 수 없어요.";
@@ -70,7 +89,7 @@ namespace UPlayGround.UI
                 if (!save.isAccompanying) _pets.SetAccompanying(true);
                 _feedback = "이 모습으로 함께 다녀요.";
             }
-            Refresh(); SetDefaultFocus(_apply, true);
+            Refresh(); FocusPetItem(_apply);
         }
         private void RefreshSkills()
         {
@@ -85,9 +104,9 @@ namespace UPlayGround.UI
                     string id = skill.skillId;
                     button.onClick.AddListener(() =>
                     {
-                        _selectedSkillId = id; _inDetail = true; RefreshSkills();
-                        if (_selectSkill.interactable) SetDefaultFocus(_selectSkill, true);
-                        else if (_upgrade.interactable) SetDefaultFocus(_upgrade, true);
+                        _selectedSkillId = id; RefreshSkills(); ConfigureFocusNavigation();
+                        if (_selectSkill.interactable) FocusPetItem(_selectSkill);
+                        else if (_upgrade.interactable) FocusPetItem(_upgrade);
                         else FocusCurrentItem();
                     });
                     _skillButtons.Add(button);
@@ -108,12 +127,12 @@ namespace UPlayGround.UI
             var next = selected.GetLevel(_shownLevel + 1);
             _shownCost = current?.upgradeCost ?? 0;
             _shownRevision = selected.GetRevision();
-            _skillDetail.text = $"<size=44><b>{selected.displayName}</b></size>   Lv.{_shownLevel}\n\n<color=#8DCDBE>현재 효과</color>\n"
+            _skillDetail.text = $"<size=38><b>{selected.displayName}</b></size>   Lv.{_shownLevel}\n<color=#F5D598>현재 효과</color>\n"
                 + "  " + Describe(_selectedSkillId, current)
-                + (next != null ? "\n\n<color=#8DCDBE>다음 단계</color>\n" + Describe(_selectedSkillId, next) + $"\n\n강화 비용   {_shownCost:N0} G" : "\n\n최대 레벨이에요.");
-            if (_selectedSkillId == PetSkillCatalogSO.PickupRange) _skillDetail.text += "\n\n아이템 줍기를 켜면 늘어난 범위를 사용해요.";
+                + (next != null ? "\n<color=#F5D598>다음 단계</color>\n" + Describe(_selectedSkillId, next) + $"\n강화 비용   {_shownCost:N0} G" : "\n최대 레벨이에요.");
+            if (_selectedSkillId == PetSkillCatalogSO.PickupRange) _skillDetail.text += "\n아이템 줍기를 켜면 늘어난 범위를 사용해요.";
             if (selected.supportAbility != null && selected.triggerPolicy != null)
-                _skillDetail.text += "\n\n" + DescribeTrigger(selected.triggerPolicy);
+                _skillDetail.text += "\n" + DescribeTrigger(selected.triggerPolicy);
             bool canEdit = _pets.CanEdit(out _);
             _upgrade.interactable = canEdit && next != null && (_inventory?.Gold ?? 0) >= _shownCost;
             if (next != null && !_upgrade.interactable && canEdit) _skillDetail.text += "\n골드가 부족해요.";
@@ -134,8 +153,9 @@ namespace UPlayGround.UI
             if (selected.supportAbility != null)
             {
                 string first = catalog.Find(state.SelectedSupportId)?.displayName ?? "비어 있음";
-                string second = state.supportSlots.Count > 1 ? catalog.Find(state.supportSlots[1])?.displayName ?? "비어 있음" : "비어 있음";
-                _skillDetail.text += $"\n\n함께 받는 도움   {first} / {second}";
+                bool locked = (catalog.bondProgression?.GetSlotCount(state.sharedBondPoints) ?? 1) < 2;
+                string second = locked ? "잠김" : state.supportSlots.Count > 1 ? catalog.Find(state.supportSlots[1])?.displayName ?? "비어 있음" : "비어 있음";
+                _skillDetail.text += $"\n첫 번째 도움    {first}\n두 번째 도움    {second}";
                 _skillDetail.text += "\n다른 종류의 도움을 하나씩 고를 수 있어요.";
                 _skillDetail.text += DescribeSignature(catalog, (catalog.bondProgression?.GetStage(state.sharedBondPoints) ?? 1) >= 3);
             }
@@ -178,7 +198,7 @@ namespace UPlayGround.UI
             if (_selectedSkillId == PetSkillCatalogSO.Pickup) _pets.TrySetAutoPickup(!_pets.IsAutoPickupEnabled);
             else if (!_pets.TrySetSupport(_selectedSkillId)) _feedback = "같은 종류의 도움은 하나만 고를 수 있어요.";
             else _feedback = "함께 받을 도움을 골랐어요.";
-            Refresh(); SetDefaultFocus(_selectSkill, true);
+            Refresh(); FocusPetItem(_selectSkill);
         }
         private void SelectSupportSlot(int slot)
         {

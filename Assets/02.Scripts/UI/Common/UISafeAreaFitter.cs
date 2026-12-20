@@ -31,6 +31,17 @@ namespace UPlayGround.UI
             Apply(force: true);
         }
 
+        /// <summary>상위 프레임이 이미 안전 영역을 적용한다. 단독 표시 때의 보정을 돌려놓는다.</summary>
+        internal void UseParentArea()
+        {
+            if (_anchorsCached)
+            {
+                _rect.anchorMin = _authoredAnchorMin;
+                _rect.anchorMax = _authoredAnchorMax;
+            }
+            enabled = false;
+        }
+
         private void LateUpdate()
         {
             Apply(force: false);

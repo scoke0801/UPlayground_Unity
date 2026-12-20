@@ -1,0 +1,231 @@
+{
+  "job_id": "fcb9a82b5c0a408881bfa74d3e5d98aa",
+  "mode": "EditMode",
+  "started_unix_ms": 1797654706222,
+  "finished_unix_ms": 1797654755896,
+  "summary": {
+    "total": 43,
+    "passed": 43,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 16.453206,
+    "resultState": "Passed"
+  },
+  "results": [
+    {
+      "fullName": "UPlayGround.EditorTools.Tests.GliderGrantRuleTests.씬직접실행은_한번만지급하고_새게임은_맵데이터가_없으면_지급하지않는다",
+      "state": "Passed",
+      "durationSeconds": 0.0347218
+    },
+    {
+      "fullName": "UPlayGround.EditorTools.Tests.InventoryDropSelectionTests.같은_종류_중_지정한_장비만_사라지고_착용_중인_글라이더는_보호된다",
+      "state": "Passed",
+      "durationSeconds": 0.0072568
+    },
+    {
+      "fullName": "UPlayGround.EditorTools.Tests.InventoryDropSelectionTests.소모품은_한_개만_버리고_퀘스트_물품은_수량을_유지한다",
+      "state": "Passed",
+      "durationSeconds": 0.0007303
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.ConsoleMenuFrameTests.가방_프리팹은_동료와_장비_그리고_모든_행동을_연결한다",
+      "state": "Passed",
+      "durationSeconds": 2.4621958
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.ConsoleMenuFrameTests.가방을_열어도_여덟_탭이_가려지지_않고_클릭이_전달된다(1280,720)",
+      "state": "Passed",
+      "durationSeconds": 2.6741565
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.ConsoleMenuFrameTests.가방을_열어도_여덟_탭이_가려지지_않고_클릭이_전달된다(1024,768)",
+      "state": "Passed",
+      "durationSeconds": 0.0545485
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.ConsoleMenuFrameTests.가방을_열어도_여덟_탭이_가려지지_않고_클릭이_전달된다(2100,900)",
+      "state": "Passed",
+      "durationSeconds": 0.055826
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.UI입력계약을만족한다",
+      "state": "Passed",
+      "durationSeconds": 0.0174142
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.메뉴_정지는_중첩_요청과_기존_감속을_보존한다",
+      "state": "Passed",
+      "durationSeconds": 0.0022388
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.메뉴와_지도는_각각_한_액션만_실행한다(\"<Gamepad>/start\",\"MenuPanel\")",
+      "state": "Passed",
+      "durationSeconds": 0.0027005
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.메뉴와_지도는_각각_한_액션만_실행한다(\"<Gamepad>/select\",\"Map\")",
+      "state": "Passed",
+      "durationSeconds": 0.0017148
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.메뉴와_지도는_각각_한_액션만_실행한다(\"<Keyboard>/q\",\"MainTabPrevious\")",
+      "state": "Passed",
+      "durationSeconds": 0.0017716
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.메뉴와_지도는_각각_한_액션만_실행한다(\"<Keyboard>/e\",\"MainTabNext\")",
+      "state": "Passed",
+      "durationSeconds": 0.0017981
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.메뉴와_지도는_각각_한_액션만_실행한다(\"<Keyboard>/z\",\"SubTabPrevious\")",
+      "state": "Passed",
+      "durationSeconds": 0.00167
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.메뉴와_지도는_각각_한_액션만_실행한다(\"<Keyboard>/c\",\"SubTabNext\")",
+      "state": "Passed",
+      "durationSeconds": 0.0015733
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.실제_기본_키맵의_중복은_계속_실패한다(\"UI\",\"Cancel\",\"<Gamepad>/buttonSouth\")",
+      "state": "Passed",
+      "durationSeconds": 0.0077836
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.실제_기본_키맵의_중복은_계속_실패한다(\"UI\",\"Cancel\",\"<Gamepad>/select\")",
+      "state": "Passed",
+      "durationSeconds": 0.0042717
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.실제_기본_키맵의_중복은_계속_실패한다(\"PlayerAction\",\"SuperJump\",\"<Gamepad>/buttonSouth\")",
+      "state": "Passed",
+      "durationSeconds": 0.003222
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.장착_기술만_키보드_전환키를_쓰고_패드는_LT를_공유한다(\"SkillAbility\",\"<Keyboard>/1\",\"buttonWest\")",
+      "state": "Passed",
+      "durationSeconds": 0.0026608
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.장착_기술만_키보드_전환키를_쓰고_패드는_LT를_공유한다(\"SkillAbility2\",\"<Keyboard>/2\",\"buttonNorth\")",
+      "state": "Passed",
+      "durationSeconds": 0.0022137
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.장착_기술만_키보드_전환키를_쓰고_패드는_LT를_공유한다(\"SkillAbility3\",\"<Keyboard>/3\",\"buttonEast\")",
+      "state": "Passed",
+      "durationSeconds": 0.0019735
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.장착_기술만_키보드_전환키를_쓰고_패드는_LT를_공유한다(\"SkillAbility4\",\"<Keyboard>/4\",\"buttonSouth\")",
+      "state": "Passed",
+      "durationSeconds": 0.0019872
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.장착_기술만_키보드_전환키를_쓰고_패드는_LT를_공유한다(\"SkillUltimate\",\"<Keyboard>/r\",\"rightTrigger\")",
+      "state": "Passed",
+      "durationSeconds": 0.00192
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.장착_기술만_키보드_전환키를_쓰고_패드는_LT를_공유한다(\"ElementBuff\",\"<Keyboard>/t\",\"rightShoulder\")",
+      "state": "Passed",
+      "durationSeconds": 0.0019834
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.InputContractTests.폐지한_키는_비우고_슈퍼점프와_줍기는_두_장치를_지원한다",
+      "state": "Passed",
+      "durationSeconds": 0.00274
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.PetMenuInputTests.메뉴의_여덟_페이지와_수묵_이미지가_연결된다",
+      "state": "Passed",
+      "durationSeconds": 0.001336
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.PetMenuInputTests.펫_스킬은_고정_노드와_스킬트리_흐름_머티리얼을_사용한다",
+      "state": "Passed",
+      "durationSeconds": 0.0022763
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.PetMenuInputTests.펫_화면은_전체화면을_덮고_공용_스킨을_사용한다",
+      "state": "Passed",
+      "durationSeconds": 0.0009236
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.PetMenuInputTests.펫_화면의_자체_Canvas가_닫기_버튼_클릭을_받는다(1280,720)",
+      "state": "Passed",
+      "durationSeconds": 0.0176643
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.PetMenuInputTests.펫_화면의_자체_Canvas가_닫기_버튼_클릭을_받는다(633,425)",
+      "state": "Passed",
+      "durationSeconds": 0.0111128
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.TrainingGroundAssetTests.게임_메뉴는_훈련장_설정을_참조한다",
+      "state": "Passed",
+      "durationSeconds": 0.000509
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.TrainingGroundAssetTests.모든_난이도는_동일한_무기와_유효한_상대에_연결된다",
+      "state": "Passed",
+      "durationSeconds": 0.0057832
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.TrainingGroundAssetTests.씬_목록에_훈련_맵이_있을_때_메뉴에서_진입한다(null,null,False)",
+      "state": "Passed",
+      "durationSeconds": 0.0008477
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.TrainingGroundAssetTests.씬_목록에_훈련_맵이_있을_때_메뉴에서_진입한다(\"Boot\",null,True)",
+      "state": "Passed",
+      "durationSeconds": 0.0005398
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.TrainingGroundAssetTests.씬_목록에_훈련_맵이_있을_때_메뉴에서_진입한다(null,\"Boot\",True)",
+      "state": "Passed",
+      "durationSeconds": 0.0001468
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.TrainingGroundAssetTests.씬에_설정이_없어도_화면의_설정으로_소환_세션을_준비한다",
+      "state": "Passed",
+      "durationSeconds": 0.0016398
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.TrainingGroundAssetTests.훈련_맵과_복귀_지역은_빌드_설정의_씬_목록에_켜져_있다",
+      "state": "Passed",
+      "durationSeconds": 0.0016324
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.TrainingGroundAssetTests.훈련_화면의_조작_참조가_누락되지_않는다",
+      "state": "Passed",
+      "durationSeconds": 0.002004
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.UIFocusNavigationTests.ConfigureGrid_열수에맞춰상하좌우를연결한다",
+      "state": "Passed",
+      "durationSeconds": 0.008262
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.UIFocusNavigationTests.ConfigureHorizontal_순환옵션이면양끝을연결한다",
+      "state": "Passed",
+      "durationSeconds": 0.0018664
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.UIFocusNavigationTests.ConfigureVertical_비활성항목을건너뛴다",
+      "state": "Passed",
+      "durationSeconds": 0.0021974
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.UIFocusNavigationTests.MapInputReceiver_좌클릭과우클릭을서로다른지도동작으로전달한다",
+      "state": "Passed",
+      "durationSeconds": 0.0013158
+    },
+    {
+      "fullName": "UPlayGround.UI.Tests.UIFocusNavigationTests.SelectRelative_비활성탭을건너뛰고순환한다",
+      "state": "Passed",
+      "durationSeconds": 0.0033545
+    }
+  ]
+}

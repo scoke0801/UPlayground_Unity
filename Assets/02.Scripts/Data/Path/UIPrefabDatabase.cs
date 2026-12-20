@@ -11,6 +11,15 @@ namespace UPlayGround.Data.Path
     [CreateAssetMenu(fileName = "UIPrefabDatabase", menuName = "UPlayGround/데이터베이스/UI Prefab")]
     public class UIPrefabDatabase : ScriptableObject
     {
+        [Header("수묵 메뉴")]
+        public GameObject menuFrame;
+        public Sprite menuPaper;
+        public Texture2D menuIcons;
+        public Texture2D menuLandscape;
+        public string[] menuLabels;
+        public UPlayGround.Data.UI.TrainingGroundConfigSO menuTraining;
+        [Range(0.05f, 0.3f)] public float menuTransition = 0.14f;
+
         [System.Serializable]
         public class UIPrefabEntry
         {

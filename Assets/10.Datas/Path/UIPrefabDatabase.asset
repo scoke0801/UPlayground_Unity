@@ -12,6 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8b76b694d66f0f740a397600f0df8257, type: 3}
   m_Name: UIPrefabDatabase
   m_EditorClassIdentifier: 
+  menuFrame: {fileID: 6953397307488913174, guid: 551b40bf8b2eb8b45a4860da13a997b8, type: 3}
+  menuPaper: {fileID: 21300000, guid: 2f6acba2b4c34a159eae99a0b55afecc, type: 3}
+  menuIcons: {fileID: 2800000, guid: 6c91ef5a4b744ad1b878018802196800, type: 3}
+  menuLandscape: {fileID: 2800000, guid: dbc780300608429284fe7c73f81c09f2, type: 3}
+  menuLabels:
+  - "\uC9C0\uB3C4"
+  - "\uAC00\uBC29"
+  - "\uC81C\uC791"
+  - "\uC784\uBB34"
+  - "\uB3D9\uB8CC"
+  - "\uD3AB"
+  - "\uB3C4\uAC10"
+  - "\uAC8C\uC784"
+  menuTraining: {fileID: 11400000, guid: e08bdf26e1232c551fd5603ce6bef330, type: 2}
+  menuTransition: 0.14
   prefabs:
   - key: InteractionKeyUI
     prefab: {fileID: 3283549912916363737, guid: 938097543b101ed4493ab914714a1d17, type: 3}
@@ -96,10 +111,6 @@ MonoBehaviour:
   - key: Quest
     prefab: {fileID: 1264189882321688561, guid: c74790e75d2760147bb8f190ffa9a820, type: 3}
     defaultLayer: 1000
-    description: 
-  - key: MenuPanel
-    prefab: {fileID: 4957169336068208073, guid: 0d71899e030444d439e3844dbf734bac, type: 3}
-    defaultLayer: 0
     description: 
   - key: Config
     prefab: {fileID: 6723849809703534315, guid: f34656fb017f70f44b993a01ddb72657, type: 3}

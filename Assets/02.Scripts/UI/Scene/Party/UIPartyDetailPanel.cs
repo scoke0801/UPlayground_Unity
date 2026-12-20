@@ -16,7 +16,6 @@ namespace UPlayGround.UI
     /// <summary>
     /// 동료(파티) 화면 우측 상세 패널.
     /// 선택된 캐릭터의 초상/등급/레벨·EXP/무기/전투력/HP/능력치/역할을 표시한다.
-    /// (스킬·궁극기 아이콘은 아직 데이터 미연동 — 프리팹 플레이스홀더)
     /// </summary>
     public class UIPartyDetailPanel : MonoBehaviour
     {
@@ -28,15 +27,12 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _nameText;
         [SerializeField] private TextMeshProUGUI _starsText;
         [SerializeField] private TextMeshProUGUI _levelText;
-        [SerializeField] private Image           _expFill;
         [SerializeField] private TextMeshProUGUI _expText;
 
         [Header("무기 / 전투력 / HP")]
-        [SerializeField] private Image           _weaponIcon;
         [SerializeField] private TextMeshProUGUI _weaponNameText;
         [SerializeField] private TextMeshProUGUI _combatPowerText;
         [SerializeField] private TextMeshProUGUI _hpText;
-        [SerializeField] private Image           _hpFill;
 
         [Header("능력치")]
         [SerializeField] private TextMeshProUGUI _statAttackText;
@@ -46,10 +42,8 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _statCritDmgText;
         [SerializeField] private TextMeshProUGUI _statAtkSpeedText;
 
-        [Header("역할 하이라이트")]
-        [SerializeField] private GameObject _roleMelee;
-        [SerializeField] private GameObject _roleBalanced;
-        [SerializeField] private GameObject _roleMobility;
+        [Header("역할")]
+        [SerializeField] private TextMeshProUGUI _roleText;
 
         [Header("속성")]
         [FormerlySerializedAs("_weightClassText")]
@@ -58,7 +52,9 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _elementDescriptionText;
 
         [Header("패시브")]
-        [SerializeField] private GameObject[] _passiveSlots;
+        [SerializeField] private GameObject _passiveGroup;
+        [SerializeField] private TextMeshProUGUI[] _passiveNames;
+        [SerializeField] private Image[] _passiveIcons;
 
         [Header("설정")]
         [SerializeField] private int _maxLevel = 40;
@@ -83,8 +79,8 @@ namespace UPlayGround.UI
             // 초상 / 이름 / 등급
             if (_portrait != null)
             {
-                _portrait.sprite  = data.GetFullBodySprite(type);
-                _portrait.enabled = _portrait.sprite != null;
+                _portrait.sprite  = data.GetHeadSprite(type);
+                _portrait.gameObject.SetActive(_portrait.sprite != null);
             }
             if (_nameText != null)  _nameText.text  = data.GetName(type);
             if (_starsText != null) _starsText.text = new string('★', data.GetRarity(type));
@@ -94,11 +90,9 @@ namespace UPlayGround.UI
             long exp   = pm.GetExp(type);
             long req   = pm.GetRequiredExp(type);
             if (_levelText != null) _levelText.text = $"Lv.{level} / {_maxLevel}";
-            if (_expFill != null)   _expFill.fillAmount = req > 0 ? Mathf.Clamp01((float)exp / req) : 1f;
             if (_expText != null)   _expText.text = $"{exp:N0} / {req:N0}";
 
             // 무기
-            if (_weaponIcon != null)     _weaponIcon.sprite = data.GetWeaponIcon(type);
             if (_weaponNameText != null) _weaponNameText.text = data.GetWeaponName(type);
 
             // 전투력
@@ -112,7 +106,6 @@ namespace UPlayGround.UI
                 ? player.GetMaxHealthForCharacter(type)
                 : Attribute(cp.Stats, global::UPlayGround.Data.Stat.Attributes.Vital.MaxHealth);
             if (_hpText != null) _hpText.text = $"{Mathf.RoundToInt(curHp):N0} / {Mathf.RoundToInt(maxHp):N0}";
-            if (_hpFill != null) _hpFill.fillAmount = maxHp > 0f ? Mathf.Clamp01(curHp / maxHp) : 0f;
 
             // 능력치
             var s = cp.Stats;
@@ -123,11 +116,14 @@ namespace UPlayGround.UI
             if (_statCritDmgText != null) _statCritDmgText.text = StatDisplayFormatter.FormatValue(global::UPlayGround.Data.Stat.Attributes.Combat.CritMultiplier, Attribute(s, global::UPlayGround.Data.Stat.Attributes.Combat.CritMultiplier));
             if (_statAtkSpeedText != null) _statAtkSpeedText.text = StatDisplayFormatter.FormatValue(global::UPlayGround.Data.Stat.Attributes.Combat.AttackSpeed, Attribute(s, global::UPlayGround.Data.Stat.Attributes.Combat.AttackSpeed));
 
-            // 역할 하이라이트
-            var role = data.GetRole(type);
-            if (_roleMelee != null)    _roleMelee.SetActive(role == PartyRole.Melee);
-            if (_roleBalanced != null) _roleBalanced.SetActive(role == PartyRole.Balanced);
-            if (_roleMobility != null) _roleMobility.SetActive(role == PartyRole.Mobility);
+            if (_roleText != null)
+                _roleText.text = data.GetRole(type) switch
+                {
+                    PartyRole.Melee => "근접",
+                    PartyRole.Balanced => "균형",
+                    PartyRole.Mobility => "기동",
+                    _ => "—"
+                };
 
             RefreshElement(type, data);
             RefreshPassives(type);
@@ -142,90 +138,36 @@ namespace UPlayGround.UI
             {
                 _elementText.text = UICombatElementDisplay.Label(element);
                 _elementText.color = UICombatElementDisplay.Color(element);
-                TextMeshProUGUI title = _elementText.transform.parent != null
-                    ? _elementText.transform.parent.Find("WeightTitle")
-                        ?.GetComponent<TextMeshProUGUI>()
-                    : null;
-                if (title != null) title.text = "속성";
             }
             if (_elementDescriptionText != null)
                 _elementDescriptionText.text =
                     element == CombatElement.None
-                        ? "속성 상성에 따른 추가 효과 없음"
-                        : "유리한 상성 공격 시 추가 피해";
+                        ? "속성에 따른 추가 피해가 없습니다."
+                        : "상성이 유리하면 피해가 늘어납니다.";
         }
 
         private void RefreshPassives(CharacterActorType type)
         {
-            EnsurePassiveSlots();
+            if (_passiveGroup == null) return;
+
             CharacterPassiveSetSO set = Svc.Passives?.GetPassiveSet(type);
-            for (int i = 0; i < _passiveSlots.Length; i++)
+            bool hasPassive = false;
+            for (int i = 0; i < _passiveNames.Length; i++)
             {
-                GameObject slot = _passiveSlots[i];
-                PassiveAbilitySO passive =
-                    set?.passives != null && i < set.passives.Count
-                        ? set.passives[i]
-                        : null;
-                if (slot == null) continue;
-                slot.SetActive(passive != null);
+                PassiveAbilitySO passive = set?.passives != null && i < set.passives.Count
+                    ? set.passives[i]
+                    : null;
+                var label = _passiveNames[i];
+                label.transform.parent.gameObject.SetActive(passive != null);
                 if (passive == null) continue;
 
-                TextMeshProUGUI label =
-                    slot.GetComponentInChildren<TextMeshProUGUI>(true);
-                if (label != null)
-                    label.text = passive.presentation?.displayName ?? passive.name;
-
-                Transform iconTransform = FindDeepChild(slot.transform, "Icon");
-                Image icon = iconTransform != null
-                    ? iconTransform.GetComponent<Image>()
-                    : null;
-                if (icon != null)
-                {
-                    icon.sprite = passive.presentation?.icon;
-                    icon.enabled = icon.sprite != null;
-                }
+                hasPassive = true;
+                label.text = passive.presentation?.displayName ?? "특성";
+                var icon = _passiveIcons[i];
+                icon.sprite = passive.presentation?.icon;
+                icon.gameObject.SetActive(icon.sprite != null);
             }
-        }
-
-        private void EnsurePassiveSlots()
-        {
-            if (_passiveSlots != null && _passiveSlots.Length > 0)
-                return;
-
-            Transform skills = _root != null
-                ? FindDeepChild(_root.transform, "Skills")
-                : null;
-            if (skills == null)
-            {
-                _passiveSlots = System.Array.Empty<GameObject>();
-                return;
-            }
-
-            Transform title = FindDeepChild(skills, "SkillTitle");
-            TextMeshProUGUI titleText =
-                title != null ? title.GetComponent<TextMeshProUGUI>() : null;
-            if (titleText != null) titleText.text = "패시브";
-
-            var slots = new List<GameObject>();
-            for (int i = 1; i <= 4; i++)
-            {
-                Transform slot = skills.Find($"Skill{i}");
-                if (slot != null) slots.Add(slot.gameObject);
-            }
-            _passiveSlots = slots.ToArray();
-        }
-
-        private static Transform FindDeepChild(Transform root, string objectName)
-        {
-            if (root == null) return null;
-            for (int i = 0; i < root.childCount; i++)
-            {
-                Transform child = root.GetChild(i);
-                if (child.name == objectName) return child;
-                Transform nested = FindDeepChild(child, objectName);
-                if (nested != null) return nested;
-            }
-            return null;
+            _passiveGroup.SetActive(hasPassive);
         }
 
         private static float Attribute(

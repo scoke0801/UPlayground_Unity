@@ -20,7 +20,7 @@
 | --- | --- | --- | --- |
 | `PlayerAction` | `InputMapNames.PlayerAction` | 29 | 인게임 이동·전투 |
 | `System` | `InputMapNames.System` | 4 | 시스템 공통 (ESC/커서) |
-| `UI` | `InputMapNames.UI` | 13 | UI 패널·네비게이션 |
+| `UI` | `InputMapNames.UI` | 26 | UI 패널·네비게이션 |
 | `Gamepad` | `InputMapNames.Gamepad` | 11 | 물리 버튼 원시 참조 |
 
 ## InputLayer 우선순위
@@ -63,7 +63,6 @@
 | `CharacterSwap_4` | Button | 4 | D-Pad ← | |
 | `LockOnSwitchRight` | Button | Tab | 우스틱 → | |
 | `LockOnSwitchLeft` | Button | — | 우스틱 ← | 키보드 미바인딩 |
-| `BossAssist` | Button | Q | Select (View/Share), 그룹 `Gamepad` | |
 | `QuickSlot_Up` | Button | F1 | LB + D-Pad ↑ | `QuickSlotUpChord` |
 | `QuickSlot_Right` | Button | F2 | LB + D-Pad → | `QuickSlotRightChord` |
 | `QuickSlot_Down` | Button | F3 | LB + D-Pad ↓ | `QuickSlotDownChord` |
@@ -85,16 +84,20 @@
 | --- | --- | --- | --- | --- |
 | `Navigate` | PassThrough (Vector2) | W / A / S / D | — | 2DVector 컴포짓 |
 | `Submit` | Button | Enter | — | |
-| `Cancel` | Button | Esc | B / ○, Start | 플레이 중 B / ○는 대시, Start는 일시정지 메뉴 |
+| `Cancel` | Button | Esc | B / ○ | 메뉴에서 한 단계 뒤로. 플레이 중 Esc는 메뉴 열기, B / ○는 대시 |
 | `Point` | PassThrough (Vector2) | 마우스 위치 | — | |
 | `CursorClick` | Button | — | A (`buttonSouth`) | 가상 커서 클릭 |
 | `CursorMove` | Value (Vector2) | — | 좌스틱 | 가상 커서 이동 |
 | `Inventory` | Button | I | — | |
 | `EquipInventory` | Button | O | — | |
 | `DialogueNext` | Button | Space | A / ✕ | 선택지 확인은 Submit이 담당하며 진행 버튼과 같은 프레임의 중복 발화를 막는다. |
-| `Map` | Button | M | — | |
+| `Map` | Button | M | Select / View | 지도 열기 또는 닫기 |
 | `Party` | Button | P | — | |
-| `MenuPanel` | Button | ` (backquote) | Select / View | 메인 메뉴 |
+| `MenuPanel` | Button | ` (backquote) | Start | 메뉴 열기 또는 닫기 |
+| `MainTabPrevious` | Button | Q | LT | 이전 메뉴 |
+| `MainTabNext` | Button | E | RT | 다음 메뉴 |
+| `SubTabPrevious` | Button | Z | LB | 이전 분류 |
+| `SubTabNext` | Button | C | RB | 다음 분류 |
 | `CheatPanel` | Button | F11 | — | 치트 패널 |
 | `ToggleFrameRate` | Button | F12 | — | 전역 FPS 표시 토글. `UIManager`가 `InputLayer.Level_Top`으로 받아 메뉴·팝업·로딩 중에도 동작한다. 키 설정에서 변경 가능(Steam 오버레이 기본 스크린샷 키와 같다) |
 | `DialogueSkip` | Button | Ctrl | RT (`rightTrigger`) | 대화 스킵(선택지·End까지 빨리감기) |

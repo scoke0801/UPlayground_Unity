@@ -366,6 +366,7 @@ namespace UPlayGround.UI
                 if (UIFocusNavigation.IsNavigable(region.btn))
                     regions.Add(region.btn);
             }
+            if (UIFocusNavigation.IsNavigable(_regionInfoButton)) regions.Add(_regionInfoButton);
             UIFocusNavigation.ConfigureVertical(regions);
 
             var filters = new Selectable[]
@@ -385,7 +386,6 @@ namespace UPlayGround.UI
                 _zoomSlider,
                 _zoomInButton,
                 _findMeButton,
-                _regionInfoButton,
                 _closeButton
             };
             UIFocusNavigation.ConfigureHorizontal(tools);
@@ -408,6 +408,7 @@ namespace UPlayGround.UI
                 Navigation navigation = filter.navigation;
                 navigation.selectOnLeft = firstRegion;
                 navigation.selectOnRight = firstTool;
+                navigation.selectOnDown ??= firstTool;
                 filter.navigation = navigation;
             }
 
@@ -417,6 +418,8 @@ namespace UPlayGround.UI
                     continue;
                 Navigation navigation = tool.navigation;
                 navigation.selectOnDown = firstRegion ?? firstFilter;
+                navigation.selectOnUp = firstFilter;
+                navigation.selectOnLeft ??= firstRegion;
                 tool.navigation = navigation;
             }
 

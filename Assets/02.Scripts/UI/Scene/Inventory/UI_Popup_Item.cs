@@ -122,6 +122,11 @@ namespace UPlayGround.UI
             }
             else if (_bottomButtonType == BottomButtonType.Use)
             {
+                if (UISvc.Actors?.Player?.GetCombat()?.IsInCombat == true)
+                {
+                    _itemDescText.text = "전투 중에는 퀵슬롯에서만 사용할 수 있습니다.";
+                    return UICommonButtonClickResult.Failed;
+                }
                 result = HandleUse();
             }
 

@@ -30,7 +30,7 @@ namespace UPlayGround.UI
                 var hub = _skillHubs[i < 2 ? 0 : 1];
                 var path = _skillPaths[i];
                 path.material = _runtimeSkillFlow;
-                path.color = new Color(.55f, .83f, .75f);
+                path.color = new Color32(99, 116, 151, 255);
                 path.Configure((Vector2)path.rectTransform.InverseTransformPoint(hub.position) + Vector2.down * 28f,
                     (Vector2)path.rectTransform.InverseTransformPoint(_skillSlots[i].position) + _skillNodeConnectionOffset,
                     _skillPathWidth, .5f, 40, true, Vector2.down);
@@ -55,10 +55,10 @@ namespace UPlayGround.UI
             bool equipped = id == PetSkillCatalogSO.Pickup ? save.isAutoPickupEnabled
                 : id == PetSkillCatalogSO.PickupRange ? save.isAutoPickupEnabled : save.supportSlots.Contains(id);
             rank.text = $"Lv.{level} / 5" + (equipped ? "   적용 중" : "");
-            rank.color = equipped ? new Color(.55f, .85f, .7f) : new Color(.62f, .7f, .78f);
+            rank.color = equipped ? new Color32(145, 48, 30, 255) : new Color32(85, 86, 102, 255);
             var frame = button.transform.Find("NodeFrame")?.GetComponent<Image>();
-            if (frame != null) frame.color = id == _selectedSkillId ? new Color(.95f, .77f, .4f)
-                : equipped ? new Color(.55f, .85f, .7f) : new Color(.5f, .6f, .66f);
+            if (frame != null) frame.color = id == _selectedSkillId ? new Color32(180, 48, 34, 255)
+                : equipped ? new Color32(145, 48, 30, 255) : new Color(.5f, .6f, .66f);
         }
 
         private void ConfigureSkillGraphNavigation(Selectable action)

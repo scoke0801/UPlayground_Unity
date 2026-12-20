@@ -1176,6 +1176,19 @@ namespace UPlayGround.Manager
 
         #endregion
 
+        /// <summary>가방에서 확인한 한 칸만 버린다. 같은 종류의 다른 강화 장비로 대체하지 않는다.</summary>
+        public InventoryActionResult TryDropInventorySlot(int inventorySlotKey)
+        {
+            ItemInstance item = GetInventoryItemBySlotKey(inventorySlotKey);
+            if (item?.data == null) return InventoryActionResult.InvalidItem;
+            if (item.data.itemType == ItemType.QUEST) return InventoryActionResult.NotDroppable;
+            if (IsInventorySlotEquipped(inventorySlotKey)) return InventoryActionResult.EquippedItem;
+
+            return TryRemoveInventorySlotInstances(inventorySlotKey, 1, out _)
+                ? InventoryActionResult.Success
+                : InventoryActionResult.Failed;
+        }
+
         public InventoryActionResult TryDropItem(int itemId, int count = 1)
         {
             if (count <= 0)

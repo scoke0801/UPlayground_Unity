@@ -21,20 +21,14 @@ namespace UPlayGround.UI.Party.EditorTools
         private const string BattleEntryPrefabPath = "Assets/03.Prefabs/UI/Scene/Party/UIPartyBattleEntry.prefab";
 
         private static readonly Color Dim       = new Color(0f, 0f, 0f, 0.52f);
-        private static readonly Color WindowBg  = new Color(0.07f, 0.09f, 0.13f, 0.98f);
-        private static readonly Color PanelBg   = new Color(0.10f, 0.13f, 0.18f, 1f);
-        private static readonly Color SlotBg    = new Color(0.15f, 0.19f, 0.25f, 1f);
-        private static readonly Color FieldBg   = new Color(0.08f, 0.10f, 0.14f, 1f);
-        private static readonly Color BtnBg     = new Color(0.20f, 0.27f, 0.34f, 1f);
-        private static readonly Color DangerBg  = new Color(0.35f, 0.12f, 0.14f, 1f);
         private static readonly Color TextMain  = new Color(0.90f, 0.92f, 0.95f, 1f);
         private static readonly Color TextSub   = new Color(0.62f, 0.68f, 0.74f, 1f);
         private static readonly Color Gold      = new Color(0.95f, 0.78f, 0.35f, 1f);
-        private static readonly Color Accent    = new Color(0.35f, 0.80f, 0.90f, 1f);
-        private static readonly Color HpGreen   = new Color(0.35f, 0.85f, 0.45f, 1f);
-        private static readonly Color Danger    = new Color(0.90f, 0.35f, 0.35f, 1f);
+        private static readonly Color Accent    = new Color32(171, 47, 31, 255);
+        private static readonly Color Danger    = new Color32(164, 37, 26, 255);
 
-        private static Sprite UISprite => AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
+        private static readonly Color Ink = new Color32(36, 35, 49, 255);
+        private static readonly Color Muted = new Color32(87, 86, 99, 255);
 
         public static void Build()
         {
@@ -67,7 +61,7 @@ namespace UPlayGround.UI.Party.EditorTools
                 // 윈도우는 전체 화면을 채운다.
                 var window = NewUI("Window", root.transform);
                 Stretch(window);
-                AddImage(window, WindowBg, UISprite, sliced: true);
+                MenuBodyArt.Paper(AddImage(window, Color.white));
 
                 var contentRoot = NewUI("Content", window.transform);
                 StretchInset(contentRoot, 12, 12, 12, 12);
@@ -75,12 +69,12 @@ namespace UPlayGround.UI.Party.EditorTools
 
                 // 헤더
                 var header = NewUI("Header", contentRoot.transform);
-                SetHeight(header, 46);
+                SetHeight(header, 72);
                 var title = NewUI("Title", header.transform);
-                Stretch(title);
-                AddText(title, "동료", 30, TextMain, TextAlignmentOptions.Center);
-                var btnClose = MakeButton("BtnClose", header.transform, "X", out _);
-                AnchorTopRight(Rt(btnClose.gameObject), 42, 42);
+                StretchInset(title, 20, 0, 180, 0);
+                AddText(title, "동료", 50, Ink, TextAlignmentOptions.Left).fontStyle = FontStyles.Bold;
+                var btnClose = MakeButton("BtnClose", header.transform, "닫기", out _);
+                AnchorTopRight(Rt(btnClose.gameObject), 156, 65);
 
                 // 본문
                 var body = NewUI("Body", contentRoot.transform);
@@ -91,37 +85,26 @@ namespace UPlayGround.UI.Party.EditorTools
 
                 // ===== 좌: 보유 동료 =====
                 var left = NewUI("RosterPanel", body.transform);
-                AddImage(left, PanelBg, UISprite, sliced: true);
-                SetWidth(left, 440);
+                SetWidth(left, 470);
                 AddVLG(left, spacing: 8, pad: 10).childForceExpandHeight = false;
-                var rosterHeader = NewUI("RosterHeader", left.transform);
-                SetHeight(rosterHeader, 32);
-                AddHLG(rosterHeader, spacing: 8, pad: 0);
-                AddText(NewUI("Label", rosterHeader.transform), "보유 동료", 22, TextMain, TextAlignmentOptions.Left);
-                var rosterCount = AddText(NewUI("Count", rosterHeader.transform), "0", 20, TextSub, TextAlignmentOptions.Right);
-                AddFlexibleW(rosterCount.gameObject, 1f);
+                var rosterCount = BuildHeading(left.transform, "RosterHeader", "보유 동료", "0");
                 var rosterScroll = NewUI("RosterScroll", left.transform);
                 AddFlexible(rosterScroll, 1);
                 var rosterContent = BuildVerticalScroll(rosterScroll);
 
                 // ===== 중: 출전 파티 =====
                 var center = NewUI("BattlePanel", body.transform);
-                AddImage(center, PanelBg, UISprite, sliced: true);
+                SetWidth(center, 0);
                 AddFlexibleW(center, 1f);
-                AddVLG(center, spacing: 10, pad: 16).childForceExpandHeight = false;
-                var battleHeader = NewUI("BattleHeader", center.transform);
-                SetHeight(battleHeader, 38);
-                AddHLG(battleHeader, spacing: 8, pad: 0);
-                AddText(NewUI("Label", battleHeader.transform), "출전 파티", 22, TextMain, TextAlignmentOptions.Left);
-                var battleCount = AddText(NewUI("Count", battleHeader.transform), "0 / 4", 20, TextSub, TextAlignmentOptions.Right);
-                AddFlexibleW(battleCount.gameObject, 1f);
+                AddVLG(center, spacing: 10, pad: 10).childForceExpandHeight = false;
+                var battleCount = BuildHeading(center.transform, "BattleHeader", "출전 파티", "0 / 4");
 
                 // 카드 영역을 상/하 스페이서로 감싸 세로 중앙에 배치(해상도 독립적).
                 var battleBlankTop = NewUI("BattleBlankTop", center.transform);
                 AddFlexible(battleBlankTop, 1f);
 
                 var cardsRow = NewUI("Cards", center.transform);
-                SetHeight(cardsRow, 420);       // 최소 높이 보장
+                SetHeight(cardsRow, 580);       // 최소 높이 보장
                 AddFlexible(cardsRow, 1f);       // 남는 세로 공간을 카드가 함께 채움
                 var cardsLayout = AddHLG(cardsRow, spacing: 14, pad: 0);
                 cardsLayout.childForceExpandWidth = true;
@@ -132,27 +115,31 @@ namespace UPlayGround.UI.Party.EditorTools
 
                 // 출전 파티 속성 구성 요약
                 var elementSummary = AddText(NewUI("ElementSummary", center.transform),
-                    "속성 없음", 18, TextSub, TextAlignmentOptions.Left);
-                SetHeight(elementSummary.gameObject, 26);
+                    "속성 없음", 18, Muted, TextAlignmentOptions.Left);
+                SetHeight(elementSummary.gameObject, 50);
 
                 var battleBlank = NewUI("BattleBlank", center.transform);
                 AddFlexible(battleBlank, 1f);
 
                 // ===== 상세 =====
-                var detail = BuildDetailPanel(body.transform, out var detailComp);
+            BuildDetailPanel(body.transform, out var detailComp);
 
                 // ── 하단 바 ──
                 var bottom = NewUI("BottomBar", contentRoot.transform);
-                SetHeight(bottom, 70);
-                AddHLG(bottom, spacing: 12, pad: 4);
-                var cpText = BuildStatBox(bottom.transform, "총 파티 전투력", "0", Gold, 240);
-                var memText = BuildStatBox(bottom.transform, "출전 인원", "0 / 4", TextMain, 180);
+                SetHeight(bottom, 108);
+                AddImage(bottom, new Color32(253, 251, 246, 224)).raycastTarget = false;
+                AddHLG(bottom, spacing: 12, pad: 8);
+                var cpText = BuildStatBox(bottom.transform, "파티 전투력", "0", Accent, 300);
+                var memText = BuildStatBox(bottom.transform, "편성 상태", "저장됨", Ink, 300);
                 var spacer = NewUI("Spacer", bottom.transform);
                 AddFlexibleW(spacer, 1f);
-                var btnAuto  = MakeButton("AutoButton",   bottom.transform, "자동 편성", out _, BtnBg);    SetWidth(btnAuto.gameObject, 170);
-                var btnSave  = MakeButton("SaveButton",   bottom.transform, "저장",     out _, Accent);   SetWidth(btnSave.gameObject, 150);
-                var btnDisB  = MakeButton("DisbandBattle",bottom.transform, "출전 해제", out _, BtnBg);    SetWidth(btnDisB.gameObject, 170);
-                var btnDisP  = MakeButton("DisbandParty", bottom.transform, "파티 해제", out _, DangerBg); SetWidth(btnDisP.gameObject, 170);
+                var btnAuto  = MakeButton("AutoButton",   bottom.transform, "자동 편성", out _);    SetWidth(btnAuto.gameObject, 270);
+                var btnTree = MakeButton("SkillTreeButton", bottom.transform, "스킬 트리", out _);
+                SetWidth(btnTree.gameObject, 330);
+                var btnSave  = MakeButton("SaveButton",   bottom.transform, "저장",     out _, primary: true);   SetWidth(btnSave.gameObject, 290);
+                var btnDisB  = MakeButton("DisbandBattle",bottom.transform, "출전 해제", out _);    SetWidth(btnDisB.gameObject, 270);
+                var btnDisP  = MakeButton("DisbandParty", bottom.transform, "파티 해제", out _); SetWidth(btnDisP.gameObject, 270);
+                btnSave.transform.SetAsLastSibling();
 
                 // ── 필드 연결 ──
                 var so = new SerializedObject(menu);
@@ -160,6 +147,7 @@ namespace UPlayGround.UI.Party.EditorTools
                 SetRef(so, "_content",               rosterContent.transform);
                 SetRef(so, "_partyMenuEntryPrefab",  entryPrefab);
                 SetArray(so, "_partyBattleEntries",  battleEntries);
+                SetRef(so, "_skillTreeButton",       btnTree);
                 SetRef(so, "_saveButton",            btnSave);
                 SetRef(so, "_autoOrganizationButton",btnAuto);
                 SetRef(so, "_disbandBattleButton",   btnDisB);
@@ -180,10 +168,6 @@ namespace UPlayGround.UI.Party.EditorTools
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
-
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
-            Selection.activeObject = AssetDatabase.LoadAssetAtPath<GameObject>(MainPrefabPath);
         }
 
         // ──────────────────────────────────────────────────────────
@@ -192,50 +176,43 @@ namespace UPlayGround.UI.Party.EditorTools
         private static UIPartyMenuEntry BuildMenuEntryPrefab()
         {
             var go = NewUI("UIPartyMenuEntry", null);
-            SetHeight(go, 64);
-            var img = AddImage(go, SlotBg, UISprite, sliced: true);
+            SetHeight(go, 116);
+            var img = AddImage(go, Color.white);
+            MenuBodyArt.Card(img);
+            img.raycastTarget = true;
             var entry = go.AddComponent<UIPartyMenuEntry>();
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
             AddHLG(go, spacing: 8, pad: 6);
 
             var iconGo = NewUI("Icon", go.transform);
-            SetWidth(iconGo, 50);
+            SetWidth(iconGo, 92);
             var icon = AddImage(iconGo, Color.white);
             icon.preserveAspect = true;
 
             var col = NewUI("Col", go.transform);
             AddFlexibleW(col, 1f);
-            AddVLG(col, spacing: 2, pad: 2).childForceExpandHeight = false;
-            var name = AddText(NewUI("Name", col.transform), "이름", 20, TextMain, TextAlignmentOptions.Left);
-            var level = AddText(NewUI("Level", col.transform), "Lv. 1", 15, TextSub, TextAlignmentOptions.Left);
-
-            var weaponGo = NewUI("Weapon", go.transform);
-            SetWidth(weaponGo, 28);
-            var weapon = AddImage(weaponGo, TextSub);
+            AddVLG(col, spacing: 4, pad: 2).childAlignment = TextAnchor.MiddleLeft;
+            var name = AddText(NewUI("Name", col.transform), "이름", 20, Ink, TextAlignmentOptions.Left);
+            var level = AddText(NewUI("Level", col.transform), "Lv. 1", 15, Muted, TextAlignmentOptions.Left);
 
             var orderRoot = NewUI("OrderBadge", go.transform);
-            SetWidth(orderRoot, 30);
-            AddImage(orderRoot, Accent, UISprite, sliced: true);
-            var orderText = AddText(NewUI("Text", orderRoot.transform), "1", 18, Color.black, TextAlignmentOptions.Center);
+            SetWidth(orderRoot, 78);
+            var stamp = NewUI("Ink", orderRoot.transform);
+            Rt(stamp).sizeDelta = new Vector2(66, 56);
+            MenuBodyArt.Brush(AddImage(stamp, Color.white), false);
+            var orderText = AddText(NewUI("Text", stamp.transform), "1", 18, Color.white, TextAlignmentOptions.Center);
             Stretch(orderText.gameObject);
             orderRoot.SetActive(false);
 
-            var selected = NewUI("Selected", go.transform);
-            Stretch(selected);
-            var selImg = AddImage(selected, new Color(Accent.r, Accent.g, Accent.b, 0.12f));
-            selImg.raycastTarget = false;
-            AddOutline(selected, new Color(Accent.r, Accent.g, Accent.b, 0.95f), new Vector2(3f, -3f));
-            selected.AddComponent<LayoutElement>().ignoreLayout = true;
-            selected.transform.SetAsFirstSibling();
-            selected.SetActive(false);
+            var selected = AddSelection(go.transform);
 
             var dimmed = NewUI("Dimmed", go.transform);
             Stretch(dimmed);
             var dimImg = AddImage(dimmed, new Color(0f, 0f, 0f, 0.42f));
             dimImg.raycastTarget = false;
             dimmed.AddComponent<LayoutElement>().ignoreLayout = true;
-            dimmed.SetActive(true);
+            dimmed.SetActive(false);
 
             var so = new SerializedObject(entry);
             SetRef(so, "_characterIcon",     icon);
@@ -246,7 +223,6 @@ namespace UPlayGround.UI.Party.EditorTools
             SetRef(so, "_partyOrderRoot",    orderRoot);
             SetRef(so, "_partyOrderText",    orderText);
             SetRef(so, "_selectedImage",     selected);
-            SetRef(so, "_weaponIcon",        weapon);
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var asset = PrefabUtility.SaveAsPrefabAsset(go, EntryPrefabPath);
@@ -270,12 +246,17 @@ namespace UPlayGround.UI.Party.EditorTools
         private static UIPartyBattleEntry BuildBattleCard(Transform parent, string cardName, int index, bool addFlexibleWidth)
         {
             var card = NewUI(cardName, parent);
-            SetWidth(card, 172);
+            SetWidth(card, 190);
             if (addFlexibleWidth)
                 AddFlexibleW(card, 1f);
-            var img = AddImage(card, SlotBg, UISprite, sliced: true);
+            var img = AddImage(card, Color.white);
+            MenuBodyArt.Card(img);
+            img.raycastTarget = true;
             var entry = card.AddComponent<UIPartyBattleEntry>();
             var btn = card.AddComponent<Button>();
+            var colors = btn.colors;
+            colors.disabledColor = Color.white;
+            btn.colors = colors;
             btn.targetGraphic = img;
 
             // ── 편성된 캐릭터 내용 (미편성 슬롯에서는 숨김) ──
@@ -285,69 +266,47 @@ namespace UPlayGround.UI.Party.EditorTools
 
             var portrait = NewUI("Portrait", content.transform);
             AddFlexible(portrait, 1);
-            AddImage(portrait, FieldBg, UISprite, sliced: true);
             var portraitImageGo = NewUI("Image", portrait.transform);
             StretchInset(portraitImageGo, 8, 6, 8, 6);
             var portImg = AddImage(portraitImageGo, Color.white);
             portImg.preserveAspect = true;
 
-            var name = AddText(NewUI("Name", content.transform), "이름", 22, TextMain, TextAlignmentOptions.Center);
-            SetHeight(name.gameObject, 30);
-            var level = AddText(NewUI("Level", content.transform), "Lv. 1", 17, TextSub, TextAlignmentOptions.Center);
-            SetHeight(level.gameObject, 22);
+            var name = AddText(NewUI("Name", content.transform), "이름", 23, Ink, TextAlignmentOptions.Center);
+            name.fontStyle = FontStyles.Bold;
+            SetHeight(name.gameObject, 50);
+            var level = AddText(NewUI("Level", content.transform), "Lv. 1", 17, Muted, TextAlignmentOptions.Center);
+            SetHeight(level.gameObject, 40);
 
-            var hpBar = NewUI("HpBar", content.transform);
-            SetHeight(hpBar, 12);
-            AddImage(hpBar, new Color(0.08f, 0.10f, 0.13f, 1f), UISprite, sliced: true);
-            var hpFillGo = NewUI("Fill", hpBar.transform);
-            Stretch(hpFillGo);
-            var hpFill = AddImage(hpFillGo, HpGreen, UISprite, sliced: true);
-            hpFill.type = Image.Type.Filled;
-            hpFill.fillMethod = Image.FillMethod.Horizontal;
-            hpFill.fillAmount = 1f;
-            var hpText = AddText(NewUI("HpText", content.transform), "0 / 0", 16, TextMain, TextAlignmentOptions.Center);
-            SetHeight(hpText.gameObject, 20);
+            var hpText = AddText(NewUI("HpText", content.transform), "체력  -", 18, Ink, TextAlignmentOptions.Center);
+            SetHeight(hpText.gameObject, 44);
+            var dead = NewUI("DeadText", content.transform);
+            SetHeight(dead, 44);
+            AddText(dead, "전투 불능", 18, Danger, TextAlignmentOptions.Center).fontStyle = FontStyles.Bold;
+            dead.SetActive(false);
 
             // 오버레이들 (content 하위 — 미편성 시 캐릭터 내용과 함께 숨김)
             var orderRoot = NewUI("OrderBadge", content.transform);
-            AnchorTopLeft(Rt(orderRoot), 32, 32);
-            AddImage(orderRoot, Accent, UISprite, sliced: true);
+            AnchorTopLeft(Rt(orderRoot), 66, 56);
+            MenuBodyArt.Brush(AddImage(orderRoot, Color.white), false);
             orderRoot.AddComponent<LayoutElement>().ignoreLayout = true;
-            var orderText = AddText(NewUI("Text", orderRoot.transform), "1", 18, Color.black, TextAlignmentOptions.Center);
+            var active = NewUI("Active", orderRoot.transform);
+            Stretch(active);
+            MenuBodyArt.Brush(AddImage(active, Color.white), true);
+            active.SetActive(false);
+            var orderText = AddText(NewUI("Text", orderRoot.transform), "1", 18, Color.white, TextAlignmentOptions.Center);
             Stretch(orderText.gameObject);
 
-            var weaponGo = NewUI("Weapon", content.transform);
-            AnchorTopRight(Rt(weaponGo), 28, 28);
-            var weapon = AddImage(weaponGo, TextSub);
-            weaponGo.AddComponent<LayoutElement>().ignoreLayout = true;
-
-            var dead = NewUI("DeadText", content.transform);
-            AnchorCenter(Rt(dead), 140, 30);
-            var deadTxt = AddText(dead, "전투 불능", 20, Danger, TextAlignmentOptions.Center);
-            deadTxt.raycastTarget = false;
-            dead.AddComponent<LayoutElement>().ignoreLayout = true;
-            dead.SetActive(false);
-
-            var selected = NewUI("Selected", content.transform);
-            Stretch(selected);
-            var selImg = AddImage(selected, new Color(Accent.r, Accent.g, Accent.b, 0.10f));
-            selImg.raycastTarget = false;
-            AddOutline(selected, new Color(Accent.r, Accent.g, Accent.b, 0.95f), new Vector2(4f, -4f));
-            selected.AddComponent<LayoutElement>().ignoreLayout = true;
-            selected.transform.SetAsFirstSibling();
-            selected.SetActive(false);
+            var selected = AddSelection(content.transform);
 
             // ── 빈 슬롯 플레이스홀더 (미편성 슬롯에서만 표시) ──
             var empty = NewUI("Empty", card.transform);
             Stretch(empty);
             empty.AddComponent<LayoutElement>().ignoreLayout = true;
-            var emptyBg = AddImage(empty, new Color(0f, 0f, 0f, 0.20f), UISprite, sliced: true);
-            emptyBg.raycastTarget = false; // 클릭은 뒤쪽 카드 버튼으로 통과(선택 없음)
-            AddOutline(empty, new Color(TextSub.r, TextSub.g, TextSub.b, 0.28f), new Vector2(2f, -2f));
+            AddImage(empty, new Color32(253, 251, 246, 161)).raycastTarget = false;
             var emptyLabelGo = NewUI("Label", empty.transform);
             Stretch(emptyLabelGo);
-            var emptyLabel = AddText(emptyLabelGo, "+\n빈 슬롯", 22,
-                new Color(TextSub.r, TextSub.g, TextSub.b, 0.65f), TextAlignmentOptions.Center);
+            var emptyLabel = AddText(emptyLabelGo, "빈자리", 22,
+                Muted, TextAlignmentOptions.Center);
             emptyLabel.raycastTarget = false;
             empty.SetActive(false); // 기본은 비활성(런타임 Unbind에서 켬)
 
@@ -356,11 +315,10 @@ namespace UPlayGround.UI.Party.EditorTools
             SetRef(so, "_characterNameText",  name);
             SetRef(so, "_characterLevelText", level);
             SetRef(so, "_partyOrderRoot",     orderRoot);
+            SetRef(so, "_activeBadge",        active);
             SetRef(so, "_partyOrderText",     orderText);
-            SetRef(so, "_weaponIcon",         weapon);
             SetRef(so, "_selectedImage",      selected);
             SetRef(so, "_slotButton",         btn);
-            SetRef(so, "_hpFill",             hpFill);
             SetRef(so, "_hpText",             hpText);
             SetRef(so, "_deadText",           dead);
             SetRef(so, "_contentRoot",        content);
@@ -375,113 +333,94 @@ namespace UPlayGround.UI.Party.EditorTools
         // ──────────────────────────────────────────────────────────
         #region 상세 패널
 
-        private static GameObject BuildDetailPanel(Transform parent, out UIPartyDetailPanel comp)
+        private static void BuildDetailPanel(Transform parent, out UIPartyDetailPanel comp)
         {
             var detail = NewUI("DetailPanel", parent);
-            AddImage(detail, PanelBg, UISprite, sliced: true);
-            SetWidth(detail, 530);
+            MenuBodyArt.Detail(AddImage(detail, Color.white));
+            SetWidth(detail, 744);
             comp = detail.AddComponent<UIPartyDetailPanel>();
-            var detailLayout = AddVLG(detail, spacing: 10, pad: 12);
-            detailLayout.childAlignment = TextAnchor.UpperLeft;
 
-            // 상단: 캐릭터 프리뷰
-            var preview = NewUI("Preview", detail.transform);
-            SetHeight(preview, 390);
-            AddImage(preview, FieldBg, UISprite, sliced: true);
-            var portraitGo = NewUI("Portrait", preview.transform);
-            StretchInset(portraitGo, 28, 18, 28, 18);
-            portraitGo.AddComponent<LayoutElement>().ignoreLayout = true;
-            AddImage(portraitGo, FieldBg, UISprite, sliced: true);
-            var portraitImageGo = NewUI("Image", portraitGo.transform);
-            StretchInset(portraitImageGo, 10, 8, 10, 8);
-            var portrait = AddImage(portraitImageGo, Color.white);
-            portrait.preserveAspect = true;
-
-            // 하단: 선택 캐릭터 정보. 내용이 늘어나도 상세 패널 밖으로 그려지지 않도록 마스크된 스크롤 영역으로 둔다.
+            // 전신은 출전 카드에만 둔다. 짧은 요약과 능력치, 특성은 같은 수묵 배경을 공유한다.
             var inspectorScroll = NewUI("InspectorScroll", detail.transform);
-            AddFlexible(inspectorScroll, 1f);
+            StretchInset(inspectorScroll, 38, 26, 38, 26);
             var inspector = BuildVerticalScroll(inspectorScroll);
-            var inspectorLayout = inspector.GetComponent<VerticalLayoutGroup>();
-            inspectorLayout.spacing = 7;
-            inspectorLayout.padding = new RectOffset(0, 0, 0, 0);
+            var layout = inspector.GetComponent<VerticalLayoutGroup>();
+            layout.spacing = 8;
+            layout.padding = new RectOffset();
 
+            var identity = NewUI("Identity", inspector.transform);
+            SetHeight(identity, 134);
+            AddHLG(identity, spacing: 20, pad: 0);
+            var portraitGo = NewUI("Portrait", identity.transform);
+            SetWidth(portraitGo, 134);
+            var portrait = AddImage(portraitGo, Color.white);
+            portrait.preserveAspect = true;
+            portrait.raycastTarget = false;
+
+            var summary = NewUI("Summary", identity.transform);
+            AddFlexibleW(summary, 1f);
+            AddVLG(summary, spacing: 2, pad: 0).childAlignment = TextAnchor.MiddleLeft;
+            var name = AddText(NewUI("Name", summary.transform), "이름", 52, TextMain, TextAlignmentOptions.Left);
+            name.fontStyle = FontStyles.Bold;
+            SetHeight(name.gameObject, 66);
+            var stars = AddText(NewUI("Stars", summary.transform), "★★★★★", 19, Gold, TextAlignmentOptions.Left);
+            SetHeight(stars.gameObject, 44);
+            var level = AddText(NewUI("Level", identity.transform), "Lv.1 / 40", 20, TextMain, TextAlignmentOptions.Right);
+            SetWidth(level.gameObject, 196);
+
+            MenuBodyArt.Divider(inspector.transform, "InfoRule");
             var info = NewUI("Info", inspector.transform);
-            AddImage(info, FieldBg, UISprite, sliced: true);
-            AddVLG(info, spacing: 4, pad: 10).childForceExpandHeight = false;
-            var name = AddText(NewUI("Name", info.transform), "이름", 26, TextMain, TextAlignmentOptions.Left); SetHeight(name.gameObject, 34);
-            var stars = AddText(NewUI("Stars", info.transform), "★★★★★", 20, Gold, TextAlignmentOptions.Left); SetHeight(stars.gameObject, 26);
-            var level = AddText(NewUI("Level", info.transform), "Lv.1 / 40", 20, TextMain, TextAlignmentOptions.Left); SetHeight(level.gameObject, 26);
-            var expBar = NewUI("ExpBar", info.transform); SetHeight(expBar, 10); AddImage(expBar, SlotBg, UISprite, sliced: true);
-            var expFillGo = NewUI("Fill", expBar.transform); Stretch(expFillGo);
-            var expFill = AddImage(expFillGo, Accent, UISprite, sliced: true); expFill.type = Image.Type.Filled; expFill.fillMethod = Image.FillMethod.Horizontal; expFill.fillAmount = 0f;
-            var expText = AddText(NewUI("Exp", info.transform), "0 / 0", 15, TextSub, TextAlignmentOptions.Right); SetHeight(expText.gameObject, 20);
+            AddVLG(info, spacing: 2, pad: 0);
+            var expText = BuildStatRow(info.transform, "경험치", "0 / 0");
             var weaponVal = BuildStatRow(info.transform, "무기", "-");
-            var cpVal = BuildStatRow(info.transform, "전투력", "0"); cpVal.color = Gold;
-            var hpVal = BuildStatRow(info.transform, "HP", "0 / 0");
-            var hpBar = NewUI("HpBar", info.transform); SetHeight(hpBar, 10); AddImage(hpBar, SlotBg, UISprite, sliced: true);
-            var hpFillGo = NewUI("Fill", hpBar.transform); Stretch(hpFillGo);
-            var hpFill = AddImage(hpFillGo, HpGreen, UISprite, sliced: true); hpFill.type = Image.Type.Filled; hpFill.fillMethod = Image.FillMethod.Horizontal; hpFill.fillAmount = 1f;
-            var weaponIconGo = NewUI("WeaponIcon", info.transform); SetHeight(weaponIconGo, 1); // 아이콘은 무기 행 옆에 두기 어려워 별도 최소 배치
-            var weaponIcon = AddImage(weaponIconGo, TextSub); weaponIcon.enabled = false;
+            var cpVal = BuildStatRow(info.transform, "전투력", "0");
+            cpVal.color = Gold;
+            var hpVal = BuildStatRow(info.transform, "체력", "0 / 0");
 
-            // 능력치
-            AddText(NewUI("StatTitle", inspector.transform), "능력치", 20, TextMain, TextAlignmentOptions.Left);
+            MenuBodyArt.Divider(inspector.transform, "StatsRule");
             var statBox = NewUI("Stats", inspector.transform);
-            AddImage(statBox, FieldBg, UISprite, sliced: true);
-            AddVLG(statBox, spacing: 2, pad: 8).childForceExpandHeight = false;
-            var atk    = BuildStatRow(statBox.transform, "공격력", "0");
-            var def    = BuildStatRow(statBox.transform, "방어력", "0");
-            var hp     = BuildStatRow(statBox.transform, "체력", "0");
-            var crit   = BuildStatRow(statBox.transform, "치명타 확률", "0%");
-            var critDmg= BuildStatRow(statBox.transform, "치명타 피해", "0%");
+            AddVLG(statBox, spacing: 2, pad: 0);
+            var atk = BuildStatRow(statBox.transform, "공격력", "0");
+            var def = BuildStatRow(statBox.transform, "방어력", "0");
+            var hp = BuildStatRow(statBox.transform, "최대 체력", "0");
+            var crit = BuildStatRow(statBox.transform, "치명타 확률", "0%");
+            var critDmg = BuildStatRow(statBox.transform, "치명타 피해", "0%");
             var atkSpd = BuildStatRow(statBox.transform, "공격 속도", "-");
 
-            // 역할 태그
-            AddText(NewUI("RoleTitle", inspector.transform), "역할/특성", 20, TextMain, TextAlignmentOptions.Left);
-            var roleRow = NewUI("Roles", inspector.transform);
-            SetHeight(roleRow, 46);
-            AddHLG(roleRow, spacing: 8, pad: 0).childForceExpandWidth = true;
-            var roleMelee = BuildRoleTag(roleRow.transform, "근접");
-            var roleBal   = BuildRoleTag(roleRow.transform, "균형");
-            var roleMob   = BuildRoleTag(roleRow.transform, "기동");
+            MenuBodyArt.Divider(inspector.transform, "TraitsRule");
+            var traits = NewUI("Traits", inspector.transform);
+            AddVLG(traits, spacing: 2, pad: 0);
+            var role = BuildStatRow(traits.transform, "역할", "-");
+            var elementText = BuildStatRow(traits.transform, "속성", "-");
+            var elementDescription = AddText(NewUI("Description", traits.transform),
+                "", 16, TextSub, TextAlignmentOptions.Right);
+            SetHeight(elementDescription.gameObject, 42);
 
-            // 속성
-            AddText(NewUI("ElementTitle", inspector.transform), "속성", 20, TextMain, TextAlignmentOptions.Left);
-            var elementBox = NewUI("Element", inspector.transform);
-            AddImage(elementBox, FieldBg, UISprite, sliced: true);
-            AddVLG(elementBox, spacing: 2, pad: 8).childForceExpandHeight = false;
-            var elementText = BuildStatRow(elementBox.transform, "속성", "-");
-            var elementDescription = AddText(NewUI("Description", elementBox.transform),
-                "-", 15, TextSub, TextAlignmentOptions.Left);
-            SetHeight(elementDescription.gameObject, 44);
-
-            // 패시브
-            AddText(NewUI("PassiveTitle", inspector.transform), "패시브", 20, TextMain, TextAlignmentOptions.Left);
-            var passiveRow = NewUI("Passives", inspector.transform);
-            SetHeight(passiveRow, 70);
-            var passiveLayout = AddHLG(passiveRow, spacing: 8, pad: 0);
-            passiveLayout.childForceExpandWidth = false;
-            passiveLayout.childAlignment = TextAnchor.MiddleLeft;
-            var passiveSlots = new GameObject[4];
-            for (int i = 0; i < 4; i++)
+            var passives = NewUI("Passives", inspector.transform);
+            AddVLG(passives, spacing: 6, pad: 0);
+            MenuBodyArt.Divider(passives.transform, "PassivesRule");
+            var passiveGrid = NewUI("Skills", passives.transform).AddComponent<GridLayoutGroup>();
+            passiveGrid.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+            passiveGrid.constraintCount = 2;
+            passiveGrid.cellSize = new Vector2(324, 60);
+            passiveGrid.spacing = new Vector2(20, 4);
+            var passiveNames = new TextMeshProUGUI[4];
+            var passiveIcons = new Image[4];
+            for (int i = 0; i < passiveNames.Length; i++)
             {
-                var slot = NewUI($"Passive{i + 1}", passiveRow.transform);
-                passiveSlots[i] = slot;
-                SetWidth(slot, 112);
-                AddImage(slot, SlotBg, UISprite, sliced: true);
-                AddHLG(slot, spacing: 5, pad: 5).childForceExpandWidth = false;
-
+                var slot = NewUI($"Passive{i + 1}", passiveGrid.transform);
+                AddHLG(slot, spacing: 10, pad: 0);
                 var iconGo = NewUI("Icon", slot.transform);
-                SetWidth(iconGo, 34);
-                var icon = AddImage(iconGo, TextSub, UISprite, sliced: true);
+                SetWidth(iconGo, 54);
+                var icon = AddImage(iconGo, Color.white);
                 icon.preserveAspect = true;
-                icon.enabled = false;
-
-                var label = AddText(NewUI("Label", slot.transform), "-", 14,
-                    TextMain, TextAlignmentOptions.MidlineLeft);
+                icon.raycastTarget = false;
+                passiveIcons[i] = icon;
+                var label = AddText(NewUI("Label", slot.transform), "", 17, Gold, TextAlignmentOptions.Left);
                 AddFlexibleW(label.gameObject, 1f);
-                label.textWrappingMode = TextWrappingModes.Normal;
+                passiveNames[i] = label;
             }
+            passives.SetActive(false);
 
             var so = new SerializedObject(comp);
             SetRef(so, "_root",            detail);
@@ -489,42 +428,56 @@ namespace UPlayGround.UI.Party.EditorTools
             SetRef(so, "_nameText",        name);
             SetRef(so, "_starsText",       stars);
             SetRef(so, "_levelText",       level);
-            SetRef(so, "_expFill",         expFill);
             SetRef(so, "_expText",         expText);
-            SetRef(so, "_weaponIcon",      weaponIcon);
             SetRef(so, "_weaponNameText",  weaponVal);
             SetRef(so, "_combatPowerText", cpVal);
             SetRef(so, "_hpText",          hpVal);
-            SetRef(so, "_hpFill",          hpFill);
             SetRef(so, "_statAttackText",   atk);
             SetRef(so, "_statDefenseText",  def);
             SetRef(so, "_statHealthText",   hp);
             SetRef(so, "_statCritRateText", crit);
             SetRef(so, "_statCritDmgText",  critDmg);
             SetRef(so, "_statAtkSpeedText", atkSpd);
-            SetRef(so, "_roleMelee",    roleMelee);
-            SetRef(so, "_roleBalanced", roleBal);
-            SetRef(so, "_roleMobility", roleMob);
+            SetRef(so, "_roleText", role);
             SetRef(so, "_elementText",            elementText);
             SetRef(so, "_elementDescriptionText", elementDescription);
-            SetArray(so, "_passiveSlots",         passiveSlots);
+            SetRef(so, "_passiveGroup", passives);
+            SetArray(so, "_passiveNames", passiveNames);
+            SetArray(so, "_passiveIcons", passiveIcons);
             so.ApplyModifiedPropertiesWithoutUndo();
-
-            return detail;
         }
 
-        private static GameObject BuildRoleTag(Transform parent, string label)
+        private static TextMeshProUGUI BuildHeading(Transform parent, string name, string title, string initialCount)
         {
-            var tag = NewUI(label + "Tag", parent);
-            AddImage(tag, BtnBg, UISprite, sliced: true);
-            var lbl = AddText(NewUI("Label", tag.transform), label, 18, TextMain, TextAlignmentOptions.Center);
-            Stretch(lbl.gameObject);
-            var hl = NewUI("Highlight", tag.transform);
-            Stretch(hl);
-            var hlImg = AddImage(hl, new Color(Accent.r, Accent.g, Accent.b, 0.30f));
-            hlImg.raycastTarget = false;
-            hl.SetActive(false);
-            return hl;
+            var row = NewUI(name, parent);
+            SetHeight(row, 68);
+            AddHLG(row, spacing: 8, pad: 0);
+            var ink = NewUI("Heading", row.transform);
+            SetWidth(ink, 298);
+            var brush = AddImage(ink, Color.white);
+            MenuBodyArt.Brush(brush, false);
+            brush.raycastTarget = false;
+            var label = AddText(NewUI("Label", ink.transform), title, 21, TextMain, TextAlignmentOptions.Center);
+            Stretch(label.gameObject);
+            var count = AddText(NewUI("Count", row.transform), initialCount, 20, Muted, TextAlignmentOptions.Right);
+            AddFlexibleW(count.gameObject, 1f);
+            return count;
+        }
+
+        private static GameObject AddSelection(Transform parent)
+        {
+            var selected = NewUI("Selected", parent);
+            selected.AddComponent<LayoutElement>().ignoreLayout = true;
+            var rect = Rt(selected);
+            rect.anchorMin = new Vector2(.025f, 0);
+            rect.anchorMax = new Vector2(.975f, 0);
+            rect.sizeDelta = new Vector2(0, 12);
+            rect.anchoredPosition = Vector2.zero;
+            var line = AddImage(selected, Color.white);
+            MenuBodyArt.Brush(line, true);
+            line.raycastTarget = false;
+            selected.SetActive(false);
+            return selected;
         }
 
         #endregion
@@ -556,20 +509,6 @@ namespace UPlayGround.UI.Party.EditorTools
             rt.offsetMax = new Vector2(-right, -top);
         }
 
-        private static void Center(RectTransform rt, float w, float h)
-        {
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(w, h);
-            rt.anchoredPosition = Vector2.zero;
-        }
-
-        private static void AnchorCenter(RectTransform rt, float w, float h)
-        {
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.sizeDelta = new Vector2(w, h);
-            rt.anchoredPosition = Vector2.zero;
-        }
-
         private static void AnchorTopRight(RectTransform rt, float w, float h)
         {
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 1f);
@@ -584,34 +523,33 @@ namespace UPlayGround.UI.Party.EditorTools
             rt.anchoredPosition = new Vector2(6, -6);
         }
 
-        private static Image AddImage(GameObject go, Color color, Sprite sprite = null, bool sliced = false)
+        private static Image AddImage(GameObject go, Color color)
         {
             var img = go.AddComponent<Image>();
             img.color = color;
-            if (sprite != null) { img.sprite = sprite; img.type = sliced ? Image.Type.Sliced : Image.Type.Simple; }
             return img;
-        }
-
-        private static Outline AddOutline(GameObject go, Color color, Vector2 distance)
-        {
-            var outline = go.AddComponent<Outline>();
-            outline.effectColor = color;
-            outline.effectDistance = distance;
-            return outline;
         }
 
         private static TextMeshProUGUI AddText(GameObject go, string text, float size, Color color, TextAlignmentOptions align)
         {
             var t = go.AddComponent<TextMeshProUGUI>();
             t.text = text; t.fontSize = size; t.color = color; t.alignment = align;
-            if (TMP_Settings.defaultFontAsset != null) t.font = TMP_Settings.defaultFontAsset;
+            t.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+                AssetDatabase.GUIDToAssetPath("e88fd27ae7a659a499a5588366bd6a47"));
+            t.raycastTarget = false;
+            t.fontSize = t.fontSizeMax = size < 30 ? size * 1.65f : size;
+            t.fontSizeMin = Mathf.Min(24f, t.fontSizeMax);
+            t.enableAutoSizing = true;
+            t.overflowMode = TextOverflowModes.Ellipsis;
             return t;
         }
 
-        private static Button MakeButton(string name, Transform parent, string label, out TextMeshProUGUI labelText, Color? bg = null)
+        private static Button MakeButton(string name, Transform parent, string label, out TextMeshProUGUI labelText, bool primary = false)
         {
             var go = NewUI(name, parent);
-            var img = AddImage(go, bg ?? BtnBg, UISprite, sliced: true);
+            var img = AddImage(go, Color.white);
+            MenuBodyArt.Brush(img, primary);
+            img.raycastTarget = true;
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
             var lblGo = NewUI("Label", go.transform);
@@ -625,12 +563,12 @@ namespace UPlayGround.UI.Party.EditorTools
         private static TextMeshProUGUI BuildStatRow(Transform parent, string label, string value)
         {
             var row = NewUI(label + "Row", parent);
-            SetHeight(row, 28);
+            SetHeight(row, 50);
             AddHLG(row, spacing: 6, pad: 0);
-            var lbl = AddText(NewUI("Label", row.transform), label, 17, TextSub, TextAlignmentOptions.Left);
+            var lbl = AddText(NewUI("Label", row.transform), label, 19, TextSub, TextAlignmentOptions.Left);
             AddFlexibleW(lbl.gameObject, 1f);
-            var val = AddText(NewUI("Value", row.transform), value, 17, TextMain, TextAlignmentOptions.Right);
-            SetWidth(val.gameObject, 110);
+            var val = AddText(NewUI("Value", row.transform), value, 19, TextMain, TextAlignmentOptions.Right);
+            SetWidth(val.gameObject, 354);
             return val;
         }
 
@@ -640,21 +578,21 @@ namespace UPlayGround.UI.Party.EditorTools
             var box = NewUI(label + "Box", parent);
             SetWidth(box, width);
             AddVLG(box, spacing: 2, pad: 4);
-            AddText(NewUI("Label", box.transform), label, 15, TextSub, TextAlignmentOptions.Left);
+            AddText(NewUI("Label", box.transform), label, 15, Muted, TextAlignmentOptions.Left);
             var val = AddText(NewUI("Value", box.transform), value, 26, valueColor, TextAlignmentOptions.Left);
             return val;
         }
 
         private static GameObject BuildVerticalScroll(GameObject scrollGo)
         {
-            AddImage(scrollGo, new Color(0.05f, 0.06f, 0.08f, 1f), UISprite, sliced: true);
+            AddImage(scrollGo, Color.clear);
             var scrollRect = scrollGo.AddComponent<ScrollRect>();
             scrollRect.horizontal = false; scrollRect.vertical = true;
             scrollRect.movementType = ScrollRect.MovementType.Clamped;
 
             var viewport = NewUI("Viewport", scrollGo.transform);
             Stretch(viewport);
-            AddImage(viewport, new Color(1, 1, 1, 0.01f));
+            scrollRect.scrollSensitivity = 36f;
             viewport.AddComponent<RectMask2D>();
 
             var content = NewUI("Content", viewport.transform);

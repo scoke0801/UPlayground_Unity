@@ -538,9 +538,6 @@ namespace UPlayGround.Editor.UI
             Add("HUD", "월드 마커", "인게임 월드 마커 HUD 패널과 마커 아이콘 프리팹 초안을 생성합니다.",
                 UPlayGround.UI.EditorTools.WorldMarkerUIBuilder.Build,
                 requiresConfirmation: false);
-            Add("HUD", "인게임 메뉴 패널",
-                "도감·스킬 트리를 포함한 메뉴 타일과 4x2 배치, 직렬화 참조를 갱신합니다.",
-                UPlayGround.UI.EditorTools.UIMenuPanelPrefabBuilder.Build);
 
             Add("화면 UI", "신규 게임 캐릭터 선택", "캐릭터 선택 카드와 메인 UI 프리팹을 생성하거나 갱신합니다.",
                 UPlayGround.UI.CharacterSelect.EditorTools.UICharacterSelectPrefabBuilder.Build);

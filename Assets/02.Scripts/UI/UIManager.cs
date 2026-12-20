@@ -126,6 +126,7 @@ namespace UPlayGround.Manager
 
         public void Dispose()
         {
+            ConsoleMenuSession.Dispose();
             _faceStrip?.Dispose();
             _faceStrip = null;
             UnRegisterInputEvents();
@@ -175,8 +176,11 @@ namespace UPlayGround.Manager
         }
         public void OnFixedUpdate() { }
         public void OnLateUpdate()  { }
+        public void CloseConsoleMenu() => ConsoleMenuSession.Close();
+
         public void OnSceneChanged(string sceneType)
         {
+            ConsoleMenuSession.Close();
             _faceStrip?.HideCurrent();
             EnsureEventSystem();
         }
@@ -191,6 +195,7 @@ namespace UPlayGround.Manager
             (_uiPrefabDatabase, _floaterConfig) = await UniTask.WhenAll(databaseTask, floaterConfigTask);
 
             _uiPrefabDatabase.Initialize();
+            ConsoleMenuSession.Configure(_uiPrefabDatabase);
             IsInitialized = true;
 
             _worldSpaceHudLayer.SetHpBarPrefab(GetUIPrefabEntry(UIKeyType.ActorHpBar.ToKey()));
@@ -593,7 +598,11 @@ namespace UPlayGround.Manager
         {
             if (_activeUIObjects.TryGetValue(uiName, out var uiObject))
             {
-                UI_Base ui = uiObject.GetComponentInChildren<UI_Base>();
+                // 메뉴를 다시 열 때는 비활성 프레임 안에 저장된 페이지도 찾아야 한다.
+                if (!_activeUIComponents.TryGetValue(uiName, out var ui))
+                    ui = uiObject.GetComponentInChildren<UI_Base>(true);
+                if (ui != null) _uiByType[ui.GetType()] = ui;
+                if (ui != null && ui.Layer == CanvasLayer.Scene) uiObject.transform.SetAsLastSibling();
                 ui?.Initialize();
                 ui?.Show();
                 return uiObject;
@@ -917,8 +926,13 @@ namespace UPlayGround.Manager
 
             var toRemove = new List<string>();
             foreach (var kvp in _activeUIObjects)
-                if (kvp.Value != null && kvp.Value.transform.parent == targetCanvas.transform)
+            {
+                if (kvp.Value == null) continue;
+                if (kvp.Value.transform.parent == targetCanvas.transform ||
+                    (_activeUIComponents.TryGetValue(kvp.Key, out var view) && ConsoleMenuSession.IsPage(view)
+                     && kvp.Value.transform.IsChildOf(targetCanvas.transform)))
                     toRemove.Add(kvp.Key);
+            }
 
             foreach (var name in toRemove) HideUI(name);
         }
@@ -1029,12 +1043,10 @@ namespace UPlayGround.Manager
             if (obj.control?.device is Gamepad gamepad && obj.control == gamepad.buttonEast)
                 return;
 
-            // 열린 UI가 없을 때만 PauseMenu 토글
+            // 열린 UI가 없을 때만 마지막 페이지로 진입
             if (UISvc.Scene?.CurrentSceneType == SceneType.GamePlay)
             {
-                UI_Base ui = GetActiveUI(UIKeyType.PauseMenu)?.GetComponent<UI_Base>();
-                if (ui == null || !ui.IsVisible) ShowUI(UIKeyType.PauseMenu);
-                else HideUI(UIKeyType.PauseMenu);
+                ConsoleMenuSession.Open();
             }
         }
 

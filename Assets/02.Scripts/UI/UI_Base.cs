@@ -8,7 +8,6 @@ using UPlayGround.Data.Path;
 using UPlayGround.Data.EnumType;
 using UPlayGround.InputDefine;
 using UnityEngine.InputSystem;
-using Cysharp.Threading.Tasks;
 using UPlayGround.Diagnostics;
 
 namespace UPlayGround.UI
@@ -36,7 +35,6 @@ namespace UPlayGround.UI
         private Coroutine _fadeCoroutine;
         private UIKeyType _mainPageKey;
         private bool _navigationShortcutsRegistered;
-        private bool _mainPageSwitching;
         // Data 어셈블리의 UIAction 상수와 같은 액션 이름. UI asmdef 단독 보조 컴파일 시
         // 생성된 Data dll이 아직 갱신되지 않아도 이 파일을 검증할 수 있도록 로컬에 둔다.
         private const string MainTabPreviousAction = "MainTabPrevious";
@@ -44,15 +42,16 @@ namespace UPlayGround.UI
         private const string SubTabPreviousAction = "SubTabPrevious";
         private const string SubTabNextAction = "SubTabNext";
 
-        private static readonly UIKeyType[] MainPageOrder =
+        internal static readonly UIKeyType[] MainPageOrder =
         {
             UIKeyType.Map,
             UIKeyType.Inventory,
             UIKeyType.Craft,
             UIKeyType.Quest,
             UIKeyType.Party,
+            UIKeyType.PetMenu,
             UIKeyType.MonsterCodex,
-            UIKeyType.Config,
+            UIKeyType.PauseMenu,
         };
 
         #endregion
@@ -79,6 +78,9 @@ namespace UPlayGround.UI
         /// ESC 키로 닫기 가능 여부
         /// </summary>
         [SerializeField] protected bool _canCloseWithEsc = true;
+
+        /// <summary>본문 안의 확인창이 열려 있는 동안에는 상위 메뉴 입력을 받지 않는다.</summary>
+        internal virtual bool HasMenuOverlay => false;
 
         public bool IsCanCloseWithEsc => _canCloseWithEsc;
         #endregion
@@ -197,9 +199,9 @@ namespace UPlayGround.UI
             if (IsVisible)
                 return;
 
-            _mainPageSwitching = false;
             gameObject.SetActive(true);
             IsVisible = true;
+            ConsoleMenuSession.Shown(this, _mainPageKey);
 
             // Scene(Level_1) 이상 모달 UI가 열려 있는 동안 커서를 표시한다(스택 push).
             // _cursorVisiblePushed로 1회만 push해 중복 Show로 스택이 새는 것을 방지.
@@ -257,7 +259,9 @@ namespace UPlayGround.UI
         /// <summary>
         /// UI 숨김
         /// </summary>
-        public virtual void Hide()
+        public virtual void Hide() => FinishHide();
+
+        internal void FinishHide()
         {
             if (!IsVisible && !_cursorVisiblePushed && !_inputLayerRaised)
                 return;
@@ -297,6 +301,7 @@ namespace UPlayGround.UI
             _focusScope?.DeactivateScope();
             StopFadeCoroutine();
             OnHide();
+            ConsoleMenuSession.Hidden(this);
 
             RuntimeLog.Trace(
                 RuntimeLogCategory.UI,
@@ -374,6 +379,12 @@ namespace UPlayGround.UI
             }
 
             InputLayer layer = (InputLayer)(int)_layer;
+            if (_mainPageKey != UIKeyType.None)
+            {
+                foreach (string action in ConsoleMenuSession.Shortcuts)
+                    Svc.Input.RegisterInputEvent(InputMapNames.UI, action,
+                        null, OnMenuShortcut, null, null, null, layer);
+            }
             if (_mainTabGroup != null || _mainPageKey != UIKeyType.None)
             {
                 Svc.Input.RegisterInputEvent(InputMapNames.UI, MainTabPreviousAction,
@@ -396,6 +407,12 @@ namespace UPlayGround.UI
         {
             if (!_navigationShortcutsRegistered)
                 return;
+
+            if (_mainPageKey != UIKeyType.None)
+            {
+                foreach (string action in ConsoleMenuSession.Shortcuts)
+                    Svc.Input?.UnRegisterInputEvent(InputMapNames.UI, action, null, OnMenuShortcut, null);
+            }
 
             if (_mainTabGroup != null || _mainPageKey != UIKeyType.None)
             {
@@ -437,64 +454,21 @@ namespace UPlayGround.UI
 
         private void OnSubTabPrevious(InputAction.CallbackContext context)
         {
-            if (Svc.Input?.IsRebindCaptureActive != true)
+            if (!HasMenuOverlay && Svc.Input?.IsRebindCaptureActive != true)
                 _subTabGroup?.SelectRelative(-1);
         }
 
         private void OnSubTabNext(InputAction.CallbackContext context)
         {
-            if (Svc.Input?.IsRebindCaptureActive != true)
+            if (!HasMenuOverlay && Svc.Input?.IsRebindCaptureActive != true)
                 _subTabGroup?.SelectRelative(1);
         }
 
-        private void SwitchMainPage(int direction)
-        {
-            if (_mainPageSwitching
-                || _mainPageKey == UIKeyType.None
-                || UISvc.Scene?.CurrentSceneType != SceneType.GamePlay
-                || direction == 0)
-            {
-                return;
-            }
+        private void OnMenuShortcut(InputAction.CallbackContext context) =>
+            ConsoleMenuSession.Shortcut(this, context.action.name);
 
-            int current = System.Array.IndexOf(MainPageOrder, _mainPageKey);
-            if (current < 0)
-                return;
-
-            int next = (current + (direction < 0 ? -1 : 1) + MainPageOrder.Length)
-                       % MainPageOrder.Length;
-            SwitchMainPageAsync(MainPageOrder[next]).Forget();
-        }
-
-        private async UniTaskVoid SwitchMainPageAsync(UIKeyType target)
-        {
-            _mainPageSwitching = true;
-
-            // 닫힘 트윈 중 같은 입력을 다시 받거나 새 화면까지 같은 프레임 콜백 목록에
-            // 들어오는 것을 막기 위해 의미 단축키만 먼저 해제한다.
-            UnRegisterNavigationShortcutEvents();
-            if (!TryCloseForMainPageSwitch())
-            {
-                _mainPageSwitching = false;
-                RegisterNavigationShortcutEvents();
-                return;
-            }
-
-            await UniTask.WaitUntil(() => this == null || !IsVisible);
-            if (this == null)
-                return;
-
-            UISvc.UI?.ShowUI(target);
-        }
-
-        /// <summary>
-        /// 메인 페이지 전환 전에 파생 UI가 저장/취소 처리하거나 전환을 거부할 수 있다.
-        /// </summary>
-        protected virtual bool TryCloseForMainPageSwitch()
-        {
-            Hide();
-            return true;
-        }
+        private void SwitchMainPage(int direction) =>
+            ConsoleMenuSession.Step(this, direction);
 
         public virtual bool PerformBackFunction()
         {

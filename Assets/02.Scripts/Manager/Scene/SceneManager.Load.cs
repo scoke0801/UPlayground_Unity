@@ -191,6 +191,7 @@ namespace UPlayGround.Manager
             }
 
             _isLoading = true;
+            UIManager.Instance?.CloseConsoleMenu();
             LoadState = request.UseTransitionScene
                 ? SceneLoadState.LoadingTransitionScene
                 : SceneLoadState.Activating;

@@ -164,6 +164,7 @@ namespace UPlayGround.EditorTools
                 var hub = (RectTransform)data.FindProperty("_skillHubs").GetArrayElementAtIndex(1).objectReferenceValue;
                 hub.GetComponent<TextMeshProUGUI>().text = "함께 받는 도움";
                 data.ApplyModifiedPropertiesWithoutUndo();
+                ApplySceneSkin(root);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally { PrefabUtility.UnloadPrefabContents(root); }

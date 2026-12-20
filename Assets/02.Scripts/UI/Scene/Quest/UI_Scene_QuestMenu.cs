@@ -44,6 +44,8 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _txtQuestDesc;
         [SerializeField] private Transform             _objectiveContent;
         [SerializeField] private UIQuestObjectiveSlot  _objectiveSlotPrefab;
+        [SerializeField] private GameObject      _rewards;
+        [SerializeField] private GameObject      _rewardTotals;
         [SerializeField] private TextMeshProUGUI _txtRewardGold;
         [SerializeField] private TextMeshProUGUI _txtRewardExp;
         [SerializeField] private Transform          _rewardItemContent;
@@ -78,9 +80,28 @@ namespace UPlayGround.UI
         // ──────────────────────────────────────────────────────────
         #region UI_Base 생명주기
 
+        private ScrollRect _detailScroll;
+        private GameObject _confirm;
+        private Button _cancel;
+        private Button _accept;
+        private TextMeshProUGUI _question;
+        private string _pendingQuest;
+        internal override bool HasMenuOverlay => _pendingQuest != null;
+
         protected override void Awake()
         {
             base.Awake();
+            _detailScroll = _detailPanel?.GetComponent<ScrollRect>();
+            _confirm = transform.Find("AbandonConfirm")?.gameObject;
+            if (_confirm != null)
+            {
+                _question = _confirm.transform.Find("Panel/Question").GetComponent<TextMeshProUGUI>();
+                var choices = _confirm.transform.Find("Panel/Choices");
+                _cancel = choices.Find("Cancel").GetComponent<Button>();
+                _accept = choices.Find("Accept").GetComponent<Button>();
+                _cancel.onClick.AddListener(() => ResolveAbandon(false));
+                _accept.onClick.AddListener(() => ResolveAbandon(true));
+            }
 
             _emptyState ??= GetComponentInChildren<UIEmptyStateView>(true);
 
@@ -100,17 +121,19 @@ namespace UPlayGround.UI
         protected override void OnShow()
         {
             base.OnShow();
+            _pendingQuest = null;
+            _confirm?.SetActive(false);
 
             _selectedQuestId = null;
-            _currentTab      = QuestStatus.Available;
+            _currentTab = UISvc.Quest != null && CountEnumerable(UISvc.Quest.GetActiveQuests()) > 0
+                ? QuestStatus.Active : QuestStatus.Available;
 
             SetDetailVisible(false);
             RefreshTabCounts();
 
-            // "수락 가능" 탭(인덱스 0)을 선택 상태로 시작 → SelectionChanged → SetTab이 리스트를 채운다.
             if (_tabGroup != null)
             {
-                _tabGroup.Select(IndexOfTab(QuestStatus.Available));
+                _tabGroup.Select(IndexOfTab(_currentTab));
             }
             else
             {
@@ -128,6 +151,11 @@ namespace UPlayGround.UI
 
         public override bool PerformBackFunction()
         {
+            if (HasMenuOverlay)
+            {
+                ResolveAbandon(false);
+                return true;
+            }
             Hide();
             return false;
         }
@@ -235,19 +263,19 @@ namespace UPlayGround.UI
 
         private static string EmptyStateTitle(QuestStatus status) => status switch
         {
-            QuestStatus.Available => "새로 시작할 여정이 없습니다",
-            QuestStatus.Active => "진행 중인 여정이 없습니다",
-            QuestStatus.Completed => "완료한 여정이 아직 없습니다",
-            QuestStatus.Failed => "놓친 여정이 없습니다",
-            _ => "표시할 여정이 없습니다",
+            QuestStatus.Available => "새로 시작할 임무가 없습니다",
+            QuestStatus.Active => "진행 중인 임무가 없습니다",
+            QuestStatus.Completed => "아직 완료한 임무가 없습니다",
+            QuestStatus.Failed => "놓친 임무가 없습니다",
+            _ => "표시할 임무가 없습니다",
         };
 
         private static string EmptyStateHint(QuestStatus status) => status switch
         {
             QuestStatus.Available => "세계를 탐험하고 사람들의 이야기에 귀 기울여 보세요.",
-            QuestStatus.Active => "수락 가능한 여정에서 새로운 목표를 선택할 수 있습니다.",
-            QuestStatus.Completed => "여정을 마치면 이곳에 기록됩니다.",
-            QuestStatus.Failed => "현재 놓친 여정은 없습니다.",
+            QuestStatus.Active => "수락 가능한 임무에서 새로운 목표를 선택할 수 있습니다.",
+            QuestStatus.Completed => "임무를 마치면 이곳에 기록됩니다.",
+            QuestStatus.Failed => string.Empty,
             _ => string.Empty,
         };
 
@@ -268,16 +296,23 @@ namespace UPlayGround.UI
 
         public void OnQuestSlotClicked(string questId, QuestStatus status)
         {
+            if (HasMenuOverlay || _selectedQuestId == questId) return;
             _selectedQuestId = questId;
             _selectedStatus  = status;
+            if (_detailScroll != null)
+            {
+                _detailScroll.StopMovement();
+                _detailScroll.content.anchoredPosition = Vector2.zero;
+            }
 
             foreach (var slot in _spawnedSlots)
                 slot.SetSelected(slot.QuestId == questId);
 
             ShowDetail(questId, status);
+            RebuildNavigation(false);
         }
 
-        private void RebuildNavigation()
+        private void RebuildNavigation(bool reset = true)
         {
             var tabs = new List<Selectable>();
             if (_tabGroup != null)
@@ -304,9 +339,8 @@ namespace UPlayGround.UI
                 _btnTrack,
                 _btnComplete,
                 _btnAbandon,
-                _btnClose
             };
-            UIFocusNavigation.ConfigureVertical(actions);
+            UIFocusNavigation.ConfigureHorizontal(actions);
             Selectable firstAction = UIFocusNavigation.FirstNavigable(actions);
             Selectable firstSlot = slotSelectables.Count > 0 ? slotSelectables[0] : null;
             Selectable selectedTab = _tabGroup?.GetTab(_tabGroup.SelectedIndex)?.Button;
@@ -323,7 +357,7 @@ namespace UPlayGround.UI
                 Navigation navigation = slot.navigation;
                 if (i == 0)
                     navigation.selectOnUp = selectedTab ?? (tabs.Count > 0 ? tabs[0] : null);
-                navigation.selectOnRight = firstAction;
+                navigation.selectOnRight = firstAction ?? _detailScroll?.verticalScrollbar;
                 slot.navigation = navigation;
             }
 
@@ -337,18 +371,29 @@ namespace UPlayGround.UI
                 }
             }
 
+            var scrollBar = _detailScroll?.verticalScrollbar;
+            if (scrollBar != null)
+            {
+                scrollBar.navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnLeft = selectedSlot
+                };
+            }
+
             foreach (Selectable action in actions)
             {
                 if (action == null)
                     continue;
                 Navigation navigation = action.navigation;
-                navigation.selectOnLeft = selectedSlot;
+                navigation.selectOnLeft ??= selectedSlot;
+                navigation.selectOnUp = scrollBar;
                 action.navigation = navigation;
             }
 
-            Selectable initial = firstSlot
-                ?? (tabs.Count > 0 ? tabs[0] : firstAction);
-            SetDefaultFocus(initial, IsVisible);
+            Selectable initial = selectedSlot ?? firstSlot
+                ?? selectedTab ?? (tabs.Count > 0 ? tabs[0] : firstAction);
+            SetDefaultFocus(initial, reset && IsVisible);
         }
 
         private void ShowDetail(string questId, QuestStatus status)
@@ -384,19 +429,33 @@ namespace UPlayGround.UI
                 _spawnedObjectives.Add(slot);
             }
 
-            // 보상
-            if (_txtRewardGold != null) _txtRewardGold.text = so.reward.gold.ToString("N0");
-            if (_txtRewardExp != null)  _txtRewardExp.text  = so.reward.exp.ToString("N0");
-
-            ClearRewards();
-            foreach (var item in so.reward.items)
-            {
-                var slot = Instantiate(_rewardItemSlotPrefab, _rewardItemContent);
-                slot.Init(item.itemId, item.count);
-                _spawnedRewards.Add(slot);
-            }
-
+            RefreshRewards(so.reward);
             RefreshDetailButtons(so, status, runtime);
+        }
+
+        private void RefreshRewards(QuestRewardData reward)
+        {
+            ClearRewards();
+            bool gold = reward != null && reward.gold > 0;
+            bool exp = reward != null && reward.exp > 0;
+            _rewardTotals.SetActive(gold || exp);
+            _txtRewardGold.transform.parent.gameObject.SetActive(gold);
+            _txtRewardExp.transform.parent.gameObject.SetActive(exp);
+            if (gold) _txtRewardGold.text = reward.gold.ToString("N0");
+            if (exp) _txtRewardExp.text = reward.exp.ToString("N0");
+
+            if (reward?.items != null)
+            {
+                foreach (var item in reward.items)
+                {
+                    if (item == null || item.count <= 0) continue;
+                    var slot = Instantiate(_rewardItemSlotPrefab, _rewardItemContent);
+                    slot.Init(item.itemId, item.count);
+                    _spawnedRewards.Add(slot);
+                }
+            }
+            _rewardItemContent.gameObject.SetActive(_spawnedRewards.Count > 0);
+            _rewards.SetActive(gold || exp || _spawnedRewards.Count > 0);
         }
 
         private static int ResolveObjectiveProgress(QuestRuntimeData runtime, QuestObjectiveData obj, QuestStatus status)
@@ -457,9 +516,22 @@ namespace UPlayGround.UI
 
         private void OnClickAbandon()
         {
-            if (string.IsNullOrEmpty(_selectedQuestId)) return;
+            if (HasMenuOverlay || _confirm == null || string.IsNullOrEmpty(_selectedQuestId)) return;
+            _pendingQuest = _selectedQuestId;
+            _question.text = $"‘{_txtQuestTitle.text}’ 임무를 포기할까요?\n지금까지 진행한 내용을 잃게 됩니다.";
+            _confirm.SetActive(true);
+            UIFocusNavigation.ConfigureHorizontal(new Selectable[] { _cancel, _accept });
+            _cancel.Select();
+        }
 
-            if (UISvc.Quest != null && UISvc.Quest.AbandonQuest(_selectedQuestId))
+        private void ResolveAbandon(bool accepted)
+        {
+            string quest = _pendingQuest;
+            _pendingQuest = null;
+            _confirm.SetActive(false);
+            _btnAbandon.Select();
+            if (accepted && quest == _selectedQuestId && !string.IsNullOrEmpty(quest)
+                && UISvc.Quest != null && UISvc.Quest.AbandonQuest(quest))
             {
                 RefreshTabCounts();
                 RefreshList();
@@ -495,7 +567,11 @@ namespace UPlayGround.UI
 
         private void SetDetailVisible(bool visible)
         {
+            if (_btnTrack != null)
+                _btnTrack.transform.parent.gameObject.SetActive(visible);
             if (_detailPanel == null) return;
+            _detailScroll?.gameObject.SetActive(visible);
+            if (_detailScroll != null) return;
 
             if (_detailPanelGroup == null)
                 _detailPanelGroup = _detailPanel.GetComponent<CanvasGroup>();
@@ -535,7 +611,11 @@ namespace UPlayGround.UI
         private void ClearRewards()
         {
             foreach (var s in _spawnedRewards)
-                if (s != null) Destroy(s.gameObject);
+            {
+                if (s == null) continue;
+                s.gameObject.SetActive(false);
+                Destroy(s.gameObject);
+            }
             _spawnedRewards.Clear();
         }
 

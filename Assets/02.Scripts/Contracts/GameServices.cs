@@ -235,6 +235,8 @@ namespace UPlayGround.Manager
         void UpdateRequestScale(int id, float scale);
         void Release(int id);
         void SetPause(bool pause);
+        int RequestPause();
+        void ReleasePause(int token);
         string FormatPlayTime();
     }
 

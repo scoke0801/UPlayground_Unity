@@ -85,7 +85,7 @@
   </tbody>
 </table>
 </div>
-<p class="note">대부분의 바인딩은 스킴 그룹이 비어 있어 두 디바이스 모두에서 활성이다. 그룹이 <code>Gamepad</code>로 명시된 것은 조합(chord) 바인딩과 <code>BossAssist</code>의 게임패드 바인딩뿐이다.</p>
+<p class="note">메인 탭은 LT/RT와 Q/E, 하위 탭은 LB/RB와 Z/C로 이동한다. 키를 바꾸면 화면 안내가 바뀐다.</p>
 
 <div class="scroll">
 <table>
@@ -93,7 +93,7 @@
   <tbody>
     <tr><td><code>PlayerAction</code></td><td><code>InputMapNames.PlayerAction</code></td><td>29</td><td>인게임 이동·전투</td></tr>
     <tr><td><code>System</code></td><td><code>InputMapNames.System</code></td><td>4</td><td>시스템 공통 (ESC/커서)</td></tr>
-    <tr><td><code>UI</code></td><td><code>InputMapNames.UI</code></td><td>13</td><td>UI 패널·네비게이션</td></tr>
+    <tr><td><code>UI</code></td><td><code>InputMapNames.UI</code></td><td>26</td><td>UI 패널·네비게이션</td></tr>
     <tr><td><code>Gamepad</code></td><td><code>InputMapNames.Gamepad</code></td><td>11</td><td>물리 버튼 원시 참조</td></tr>
   </tbody>
 </table>
@@ -142,7 +142,6 @@
     <tr><td><code>CharacterSwap_4</code></td><td>Button</td><td><span class="kbd">4</span></td><td><span class="pad">D-Pad ←</span></td><td></td></tr>
     <tr><td><code>LockOnSwitchRight</code></td><td>Button</td><td><span class="kbd">Tab</span></td><td><span class="pad">우스틱 →</span></td><td></td></tr>
     <tr><td><code>LockOnSwitchLeft</code></td><td>Button</td><td class="none">—</td><td><span class="pad">우스틱 ←</span></td><td><span class="tag">키보드 미바인딩</span></td></tr>
-    <tr><td><code>BossAssist</code></td><td>Button</td><td><span class="kbd">Q</span></td><td><span class="pad">Select</span></td><td>그룹 <code>Gamepad</code></td></tr>
     <tr><td><code>QuickSlot_Up</code></td><td>Button</td><td><span class="kbd">F1</span></td><td><span class="pad">LB</span> + <span class="pad">D-Pad ↑</span></td><td><code>QuickSlotUpChord</code></td></tr>
     <tr><td><code>QuickSlot_Right</code></td><td>Button</td><td><span class="kbd">F2</span></td><td><span class="pad">LB</span> + <span class="pad">D-Pad →</span></td><td><code>QuickSlotRightChord</code></td></tr>
     <tr><td><code>QuickSlot_Down</code></td><td>Button</td><td><span class="kbd">F3</span></td><td><span class="pad">LB</span> + <span class="pad">D-Pad ↓</span></td><td><code>QuickSlotDownChord</code></td></tr>
@@ -172,16 +171,20 @@
   <tbody>
     <tr><td><code>Navigate</code></td><td>PassThrough (Vector2)</td><td><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span></td><td class="none">—</td><td>2DVector 컴포짓</td></tr>
     <tr><td><code>Submit</code></td><td>Button</td><td><span class="kbd">Enter</span></td><td class="none">—</td><td></td></tr>
-    <tr><td><code>Cancel</code></td><td>Button</td><td><span class="kbd">Esc</span></td><td><span class="pad">B / ○, Start</span></td><td>플레이 중 B / ○는 대시, Start는 일시정지 메뉴</td></tr>
+    <tr><td><code>Cancel</code></td><td>Button</td><td><span class="kbd">Esc</span></td><td><span class="pad">B / ○</span></td><td>메뉴에서 한 단계 뒤로. 플레이 중 Esc는 메뉴 열기, B / ○는 대시</td></tr>
     <tr><td><code>Point</code></td><td>PassThrough (Vector2)</td><td><span class="kbd">마우스 위치</span></td><td class="none">—</td><td></td></tr>
     <tr><td><code>CursorClick</code></td><td>Button</td><td class="none">—</td><td><span class="pad">A</span></td><td>가상 커서 클릭</td></tr>
     <tr><td><code>CursorMove</code></td><td>Value (Vector2)</td><td class="none">—</td><td><span class="pad">좌스틱</span></td><td>가상 커서 이동</td></tr>
     <tr><td><code>Inventory</code></td><td>Button</td><td><span class="kbd">I</span></td><td class="none">—</td><td></td></tr>
     <tr><td><code>EquipInventory</code></td><td>Button</td><td><span class="kbd">O</span></td><td class="none">—</td><td></td></tr>
     <tr><td><code>DialogueNext</code></td><td>Button</td><td><span class="kbd">Space</span></td><td class="none">—</td><td></td></tr>
-    <tr><td><code>Map</code></td><td>Button</td><td><span class="kbd">M</span></td><td class="none">—</td><td></td></tr>
+    <tr><td><code>Map</code></td><td>Button</td><td><span class="kbd">M</span></td><td><span class="pad">Select / View</span></td><td>지도 열기 또는 닫기</td></tr>
     <tr><td><code>Party</code></td><td>Button</td><td><span class="kbd">P</span></td><td class="none">—</td><td></td></tr>
-    <tr><td><code>MenuPanel</code></td><td>Button</td><td><span class="kbd">`</span></td><td><span class="pad">Select / View</span></td><td>메인 메뉴</td></tr>
+    <tr><td><code>MenuPanel</code></td><td>Button</td><td><span class="kbd">`</span></td><td><span class="pad">Start</span></td><td>메뉴 열기 또는 닫기</td></tr>
+    <tr><td><code>MainTabPrevious</code></td><td>Button</td><td><span class="kbd">Q</span></td><td><span class="pad">LT</span></td><td>이전 메뉴</td></tr>
+    <tr><td><code>MainTabNext</code></td><td>Button</td><td><span class="kbd">E</span></td><td><span class="pad">RT</span></td><td>다음 메뉴</td></tr>
+    <tr><td><code>SubTabPrevious</code></td><td>Button</td><td><span class="kbd">Z</span></td><td><span class="pad">LB</span></td><td>이전 분류</td></tr>
+    <tr><td><code>SubTabNext</code></td><td>Button</td><td><span class="kbd">C</span></td><td><span class="pad">RB</span></td><td>다음 분류</td></tr>
     <tr><td><code>CheatPanel</code></td><td>Button</td><td><span class="kbd">F11</span></td><td class="none">—</td><td>치트 패널</td></tr>
     <tr><td><code>ToggleFrameRate</code></td><td>Button</td><td><span class="kbd">F12</span></td><td class="none">—</td><td>전역 FPS 표시 토글. 메뉴·팝업·로딩 중에도 동작, 키 설정에서 변경 가능</td></tr>
     <tr><td><code>DialogueSkip</code></td><td>Button</td><td><span class="kbd">Ctrl</span></td><td><span class="pad">RT</span></td><td>대화 스킵(선택지·End까지 빨리감기)</td></tr>

@@ -6,11 +6,11 @@ using UnityEngine.UI;
 namespace UPlayGround.UI.Quest.EditorTools
 {
     /// <summary>
-    /// 퀘스트 UI(UI_Scene_QuestMenu) 프리팹 초안을 코드로 생성하고 SerializeField를 자동 연결하는 에디터 툴.
+    /// 퀘스트 UI(UI_Scene_QuestMenu) 프리팹을 코드로 생성하고 SerializeField를 자동 연결하는 에디터 툴.
     ///
     /// - 기존 UI_Scene_QuestMenu.prefab의 루트/스크립트(guid)는 유지한 채 자식 계층만 재구성.
     /// - 퀘스트/목표/보상 슬롯 서브 프리팹도 함께 생성해 참조를 연결.
-    /// - 재실행 가능(idempotent). "동작하는 회색 초안"이 목표이며 색/폰트/스프라이트는 Unity에서 다듬는다.
+    /// - 목록과 우측 상세는 가방의 원화와 공통 입력 안내를 사용한다.
     /// </summary>
     public static class UIQuestMenuPrefabBuilder
     {
@@ -19,19 +19,17 @@ namespace UPlayGround.UI.Quest.EditorTools
         private const string ObjectiveSlotPath = "Assets/03.Prefabs/UI/Scene/Quest/UIQuestObjectiveSlot.prefab";
         private const string RewardSlotPath   = "Assets/03.Prefabs/UI/Scene/Quest/UIQuestRewardSlot.prefab";
 
-        private static readonly Color Dim       = new Color(0f, 0f, 0f, 0.6f);
-        private static readonly Color WindowBg  = new Color(0.07f, 0.09f, 0.12f, 0.98f);
-        private static readonly Color PanelBg   = new Color(0.11f, 0.14f, 0.18f, 1f);
-        private static readonly Color SlotBg    = new Color(0.16f, 0.19f, 0.24f, 1f);
-        private static readonly Color BtnBg     = new Color(0.20f, 0.28f, 0.34f, 1f);
-        private static readonly Color AccentBtn = new Color(0.18f, 0.45f, 0.55f, 1f);
+        private static readonly Color Ink = new Color32(32, 35, 49, 255);
+        private static readonly Color Red = new Color32(174, 51, 40, 255);
+        private static readonly Color Gold = new Color32(255, 217, 144, 255);
+        private static readonly Color BtnBg     = new Color(0.28f, 0.28f, 0.31f, 1f);
+        private static readonly Color AccentBtn = new Color(0.70f, 0.21f, 0.14f, 1f);
         private static readonly Color DangerBtn = new Color(0.45f, 0.18f, 0.18f, 1f);
         private static readonly Color TextMain  = new Color(0.90f, 0.92f, 0.95f, 1f);
-        private static readonly Color TextSub   = new Color(0.65f, 0.70f, 0.76f, 1f);
+        private static readonly Color TextSub   = new Color(0.79f, 0.83f, 0.89f, 1f);
         private static readonly Color Accent    = new Color(0.95f, 0.60f, 0.20f, 1f);
         private static readonly Color Green     = new Color(0.35f, 0.85f, 0.45f, 1f);
 
-        private static Sprite UISprite => AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
 
         public static void Build()
         {
@@ -58,44 +56,35 @@ namespace UPlayGround.UI.Quest.EditorTools
 
                 ClearChildren(root.transform);
 
-                var dim = NewUI("Dim", root.transform);
-                Stretch(dim);
-                AddImage(dim, Dim);
-
-                // 윈도우는 전체 화면을 채운다.
                 var window = NewUI("Window", root.transform);
                 Stretch(window);
-                AddImage(window, WindowBg, UISprite, sliced: true);
-                AddVLG(window, spacing: 8, pad: 16).childForceExpandHeight = false;
-
-                // ── 헤더 ──
-                var header = NewUI("Header", window.transform);
-                SetHeight(header, 64);
-                var title = NewUI("Title", header.transform);
-                Stretch(title);
-                AddText(title, "퀘스트", 34, TextMain, TextAlignmentOptions.Center);
-                var btnClose = MakeButton("BtnClose", header.transform, "X", out _);
-                AnchorTopRight(Rt(btnClose.gameObject), 48, 48);
-
-                // ── 본문 ──
+                MenuBodyArt.Paper(AddImage(window, Color.white));
                 var body = NewUI("Body", window.transform);
-                AddFlexible(body, 1);
-                var bodyH = AddHLG(body, spacing: 12, pad: 0);
-                bodyH.childForceExpandHeight = true;
+                Stretch(body);
+                AddHLG(body, spacing: 0, pad: 0);
 
-                // ===== 좌측 =====
                 var left = NewUI("LeftPanel", body.transform);
-                AddImage(left, PanelBg, UISprite, sliced: true);
-                SetWidth(left, 560);
-                AddVLG(left, spacing: 8, pad: 10).childForceExpandHeight = false;
+                AddFlexibleW(left, 52f);
+                AddVLG(left, spacing: 14, pad: 26);
+                var header = NewUI("Header", left.transform);
+                SetHeight(header, 84);
+                AddHLG(header, spacing: 10, pad: 0);
+                var title = AddText(NewUI("Title", header.transform), "임무", 42, Ink, TextAlignmentOptions.Left);
+                title.fontStyle = FontStyles.Bold;
+                AddFlexibleW(title.gameObject, 1f);
+                var btnClose = MakeButton("BtnClose", header.transform, "닫기", out _);
+                SetWidth(btnClose.gameObject, 160);
 
                 var tabs = NewUI("Tabs", left.transform);
-                SetHeight(tabs, 48);
-                AddHLG(tabs, spacing: 4, pad: 0).childForceExpandWidth = true;
+                SetHeight(tabs, 68);
+                var tabLayout = AddHLG(tabs, spacing: 4, pad: 0);
+                tabLayout.childForceExpandWidth = true;
+                tabLayout.padding = new RectOffset(110, 110, 0, 0);
                 var tabAvail = MakeTab("TabAvailable", tabs.transform, "수락 가능", out var cntAvail);
                 var tabActive = MakeTab("TabActive",   tabs.transform, "진행 중",  out var cntActive);
                 var tabDone  = MakeTab("TabCompleted", tabs.transform, "완료",     out var cntDone);
                 var tabFail  = MakeTab("TabFailed",    tabs.transform, "실패",     out var cntFail);
+                MenuBodyArt.SubTabKeys(tabs.transform, 46);
 
                 // 탭 그룹(단일 선택 관리) — 배치 순서는 UI_Scene_QuestMenu.TabOrder와 반드시 일치
                 var tabGroup = tabs.AddComponent<UITabGroup>();
@@ -105,60 +94,86 @@ namespace UPlayGround.UI.Quest.EditorTools
                 AddFlexible(scroll, 1);
                 var listContent = BuildVerticalScroll(scroll);
 
+                var empty = NewUI("EmptyState", scroll.transform);
+                Stretch(empty);
+                var emptyLayout = AddVLG(empty, spacing: 12, pad: 24);
+                emptyLayout.childAlignment = TextAnchor.MiddleCenter;
+                var emptyView = empty.AddComponent<UIEmptyStateView>();
+                emptyView.Configure(
+                    AddText(NewUI("Title", empty.transform), "", 28, Ink, TextAlignmentOptions.Center),
+                    AddText(NewUI("Hint", empty.transform), "", 22, Ink, TextAlignmentOptions.Center));
+                empty.SetActive(false);
+
                 // ===== 우측 =====
                 var right = NewUI("RightColumn", body.transform);
-                AddFlexibleW(right, 1f);
-                AddVLG(right, spacing: 8, pad: 0).childForceExpandHeight = false;
+                AddFlexibleW(right, 48f);
+                MenuBodyArt.Detail(AddImage(right, Color.white));
+                AddVLG(right, spacing: 12, pad: 26).childForceExpandHeight = false;
 
                 // 상세 패널
                 var detail = NewUI("DetailPanel", right.transform);
-                AddImage(detail, PanelBg, UISprite, sliced: true);
                 var detailGroup = detail.AddComponent<CanvasGroup>();
                 AddFlexible(detail, 1);
-                AddVLG(detail, spacing: 8, pad: 14).childForceExpandHeight = false;
+                var detailScroll = BuildVerticalScroll(detail);
+                var detailRect = detail.GetComponent<ScrollRect>();
+                detailRect.viewport.offsetMax = new Vector2(-28, 0);
+                var track = NewUI("ScrollBar", detail.transform);
+                Stretch(track);
+                Rt(track).anchorMin = new Vector2(1, 0);
+                Rt(track).sizeDelta = new Vector2(24, 0);
+                AddImage(track, Color.clear);
+                var handle = NewUI("Handle", track.transform);
+                Stretch(handle);
+                Rt(handle).sizeDelta = new Vector2(-18, 0);
+                var bar = track.AddComponent<Scrollbar>();
+                bar.targetGraphic = AddImage(handle, Gold);
+                bar.handleRect = Rt(handle);
+                bar.direction = Scrollbar.Direction.BottomToTop;
+                detailRect.verticalScrollbar = bar;
+                detailRect.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.AutoHide;
+                detailScroll.GetComponent<VerticalLayoutGroup>().spacing = 24;
 
                 // 제목 + 상태 배지
-                var titleRow = NewUI("TitleRow", detail.transform);
-                SetHeight(titleRow, 46);
+                var titleRow = NewUI("TitleRow", detailScroll.transform);
+                SetHeight(titleRow, 76);
                 AddHLG(titleRow, spacing: 10, pad: 0);
-                var txtTitle = AddText(NewUI("QuestTitle", titleRow.transform), "퀘스트 제목", 30, TextMain, TextAlignmentOptions.Left);
+                var txtTitle = AddText(NewUI("QuestTitle", titleRow.transform), "임무", 30, TextMain, TextAlignmentOptions.Left);
+                txtTitle.fontStyle = FontStyles.Bold;
                 AddFlexibleW(txtTitle.gameObject, 1f);
                 var badgeGo = NewUI("StatusBadge", titleRow.transform);
                 SetWidth(badgeGo, 150);
-                AddImage(badgeGo, SlotBg, UISprite, sliced: true);
-                var txtBadge = AddText(NewUI("Value", badgeGo.transform), "진행 중", 20, Accent, TextAlignmentOptions.Center);
+                var txtBadge = AddText(NewUI("Value", badgeGo.transform), "진행 중", 20, Accent, TextAlignmentOptions.Right);
                 Stretch(txtBadge.gameObject);
+                MenuBodyArt.Divider(detailScroll.transform, "TitleRule");
 
-                var txtDesc = AddText(NewUI("Description", detail.transform), "퀘스트 설명", 20, TextSub, TextAlignmentOptions.TopLeft);
-                SetHeight(txtDesc.gameObject, 64);
+                var txtDesc = AddText(NewUI("Description", detailScroll.transform), "퀘스트 설명", 20, TextSub, TextAlignmentOptions.TopLeft);
+                txtDesc.enableAutoSizing = false;
+                txtDesc.fontSize = 35;
+                txtDesc.lineSpacing = 12;
 
-                AddText(NewUI("ObjectiveTitle", detail.transform), "목표", 22, TextMain, TextAlignmentOptions.Left);
+                MenuBodyArt.Divider(detailScroll.transform, "ObjectiveRule");
+                AddText(NewUI("ObjectiveTitle", detailScroll.transform), "목표", 24, Gold, TextAlignmentOptions.Left);
+                var objContent = NewUI("ObjectiveBox", detailScroll.transform);
+                AddVLG(objContent, spacing: 12, pad: 0).childForceExpandHeight = false;
 
-                var objBox = NewUI("ObjectiveBox", detail.transform);
-                AddImage(objBox, SlotBg, UISprite, sliced: true);
-                AddFlexible(objBox, 1);
-                var objContent = NewUI("Content", objBox.transform);
-                Stretch(objContent);
-                AddVLG(objContent, spacing: 4, pad: 8).childForceExpandHeight = false;
+                var rewards = NewUI("Rewards", detailScroll.transform);
+                AddVLG(rewards, spacing: 18, pad: 0);
+                MenuBodyArt.Divider(rewards.transform, "RewardRule");
+                AddText(NewUI("RewardTitle", rewards.transform), "보상", 24, Gold, TextAlignmentOptions.Left);
 
-                AddText(NewUI("RewardTitle", detail.transform), "보상", 22, TextMain, TextAlignmentOptions.Left);
-
-                var rewardRow = NewUI("RewardRow", detail.transform);
+                var rewardRow = NewUI("RewardRow", rewards.transform);
                 SetHeight(rewardRow, 96);
-                AddHLG(rewardRow, spacing: 10, pad: 0);
+                AddHLG(rewardRow, spacing: 10, pad: 0).childAlignment = TextAnchor.MiddleLeft;
                 var txtGold = BuildRewardStatBox("GoldBox", rewardRow.transform, "골드", "0");
                 var txtExp  = BuildRewardStatBox("ExpBox",  rewardRow.transform, "경험치", "0");
-                var itemBox = NewUI("ItemBox", rewardRow.transform);
-                AddImage(itemBox, SlotBg, UISprite, sliced: true);
-                AddFlexibleW(itemBox, 1f);
-                var rewardItemContent = NewUI("Content", itemBox.transform);
-                Stretch(rewardItemContent);
-                var rewardHlg = AddHLG(rewardItemContent, spacing: 6, pad: 8);
-                rewardHlg.childAlignment = TextAnchor.MiddleLeft;
+                // 물품은 개수만큼 아래로 늘려 수량이 아이콘을 가리거나 오른쪽에서 잘리지 않게 한다.
+                var rewardItemContent = NewUI("RewardItems", rewards.transform);
+                AddVLG(rewardItemContent, spacing: 6, pad: 0);
+                rewardItemContent.SetActive(false);
 
                 // 하단 버튼
                 var buttons = NewUI("Buttons", right.transform);
-                SetHeight(buttons, 60);
+                SetHeight(buttons, 100);
                 AddHLG(buttons, spacing: 8, pad: 0);
                 var btnTrack = MakeButton("BtnTrack", buttons.transform, "추적", out var txtTrack, AccentBtn);
                 AddFlexibleW(btnTrack.gameObject, 1f);
@@ -167,9 +182,26 @@ namespace UPlayGround.UI.Quest.EditorTools
                 var btnAbandon = MakeButton("BtnAbandon", buttons.transform, "포기", out _, DangerBtn);
                 AddFlexibleW(btnAbandon.gameObject, 1f);
 
+                var confirm = NewUI("AbandonConfirm", root.transform);
+                Stretch(confirm);
+                AddImage(confirm, new Color(0, 0, 0, .72f));
+                var panel = NewUI("Panel", confirm.transform);
+                Center(Rt(panel), 740, 310);
+                MenuBodyArt.Night(AddImage(panel, Color.white));
+                AddVLG(panel, 24, 40);
+                var question = AddText(NewUI("Question", panel.transform), "", 28, TextMain, TextAlignmentOptions.Center);
+                SetHeight(question.gameObject, 136);
+                var choices = NewUI("Choices", panel.transform);
+                SetHeight(choices, 70);
+                AddHLG(choices, 16, 0);
+                AddFlexibleW(MakeButton("Cancel", choices.transform, "취소", out _).gameObject, 1f);
+                AddFlexibleW(MakeButton("Accept", choices.transform, "임무 포기", out _, AccentBtn).gameObject, 1f);
+                confirm.SetActive(false);
+
                 // ── 필드 연결 ──
                 var so = new SerializedObject(menu);
                 SetRef(so, "_sceneContent",  window.GetComponent<RectTransform>()); // Scene 열기/닫기 슬라이드 대상
+                SetRef(so, "_emptyState", emptyView);
                 SetRef(so, "_tabGroup",      tabGroup);
                 SetRef(so, "_txtCountAvailable", cntAvail);
                 SetRef(so, "_txtCountActive",    cntActive);
@@ -184,6 +216,8 @@ namespace UPlayGround.UI.Quest.EditorTools
                 SetRef(so, "_txtQuestDesc",    txtDesc);
                 SetRef(so, "_objectiveContent",    objContent.transform);
                 SetRef(so, "_objectiveSlotPrefab", objSlot);
+                SetRef(so, "_rewards",         rewards);
+                SetRef(so, "_rewardTotals",    rewardRow);
                 SetRef(so, "_txtRewardGold",   txtGold);
                 SetRef(so, "_txtRewardExp",    txtExp);
                 SetRef(so, "_rewardItemContent",    rewardItemContent.transform);
@@ -196,15 +230,13 @@ namespace UPlayGround.UI.Quest.EditorTools
                 so.ApplyModifiedPropertiesWithoutUndo();
 
                 PrefabUtility.SaveAsPrefabAsset(root, MainPrefabPath);
-                Debug.Log("[QuestBuilder] UI_Scene_QuestMenu 프리팹 초안 생성 완료.");
+                Debug.Log("[QuestBuilder] UI_Scene_QuestMenu 프리팹 생성 완료.");
             }
             finally
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
 
-            AssetDatabase.SaveAssets();
-            AssetDatabase.Refresh();
             Selection.activeObject = AssetDatabase.LoadAssetAtPath<GameObject>(MainPrefabPath);
         }
 
@@ -214,38 +246,56 @@ namespace UPlayGround.UI.Quest.EditorTools
         private static UIQuestSlot BuildQuestSlotPrefab()
         {
             var go = NewUI("UIQuestSlot", null);
-            SetHeight(go, 72);
-            AddImage(go, SlotBg, UISprite, sliced: true);
+            SetHeight(go, 132);
+            MenuBodyArt.Card(AddImage(go, Color.white));
+            go.AddComponent<Button>().transition = Selectable.Transition.None;
             var slot = go.AddComponent<UIQuestSlot>();
             AddHLG(go, spacing: 10, pad: 8);
 
             var iconGo = NewUI("Icon", go.transform);
-            SetWidth(iconGo, 44);
-            var icon = AddImage(iconGo, new Color(0.45f, 0.70f, 0.95f, 1f), UISprite, sliced: true);
+            SetWidth(iconGo, 9);
+            var icon = AddImage(iconGo, new Color(0.45f, 0.70f, 0.95f, 1f));
 
             var textCol = NewUI("TextCol", go.transform);
             AddFlexibleW(textCol, 1f);
             AddVLG(textCol, spacing: 2, pad: 2).childForceExpandHeight = false;
-            var name = AddText(NewUI("Name", textCol.transform), "퀘스트 이름", 22, TextMain, TextAlignmentOptions.Left);
-            SetHeight(name.gameObject, 30);
-            var summary = AddText(NewUI("Summary", textCol.transform), "짧은 부제", 16, TextSub, TextAlignmentOptions.Left);
-            SetHeight(summary.gameObject, 22);
+            var name = AddText(NewUI("Name", textCol.transform), "임무 이름", 24, Ink, TextAlignmentOptions.Left);
+            SetHeight(name.gameObject, 52);
+            var summary = AddText(NewUI("Summary", textCol.transform), "짧은 부제", 19, Ink, TextAlignmentOptions.Left);
+            SetHeight(summary.gameObject, 42);
 
             var trackGo = NewUI("TrackIndicator", go.transform);
-            SetWidth(trackGo, 32);
-            AddImage(trackGo, Accent, UISprite, sliced: true);
+            SetWidth(trackGo, 178);
+            var brush = NewUI("Brush", trackGo.transform);
+            Stretch(brush);
+            Rt(brush).anchorMin = new Vector2(0, .20f);
+            Rt(brush).anchorMax = new Vector2(1, .80f);
+            MenuBodyArt.Brush(AddImage(brush, Color.white), false);
+            var tracking = NewUI("Tracking", trackGo.transform);
+            Stretch(tracking);
+            AddText(tracking, "추적 중", 17, Gold, TextAlignmentOptions.Center);
             trackGo.SetActive(false);
 
             var overlay = NewUI("SelectOverlay", go.transform);
             Stretch(overlay);
-            var ov = AddImage(overlay, new Color(0.35f, 0.75f, 0.85f, 0.18f));
+            var ov = AddImage(overlay, new Color(0.7f, 0.2f, 0.14f, 0.08f));
             ov.raycastTarget = false;
             overlay.AddComponent<LayoutElement>().ignoreLayout = true;
+            var stripe = NewUI("Selection", overlay.transform);
+            Stretch(stripe);
+            Rt(stripe).anchorMax = new Vector2(0, 1);
+            Rt(stripe).sizeDelta = new Vector2(7, 0);
+            AddImage(stripe, Red).raycastTarget = false;
             overlay.transform.SetAsFirstSibling();
             overlay.SetActive(false);
 
             var so = new SerializedObject(slot);
             SetRef(so, "_imgIcon",        icon);
+            so.FindProperty("_colorNormal").colorValue = Ink;
+            so.FindProperty("_colorMain").colorValue = Red;
+            so.FindProperty("_colorSub").colorValue = new Color32(90, 111, 149, 255);
+            so.FindProperty("_colorCompleted").colorValue = new Color32(25, 99, 74, 255);
+            so.FindProperty("_colorFailed").colorValue = Red;
             SetRef(so, "_txtName",        name);
             SetRef(so, "_txtSummary",     summary);
             SetRef(so, "_trackIndicator", trackGo);
@@ -260,19 +310,21 @@ namespace UPlayGround.UI.Quest.EditorTools
         private static UIQuestObjectiveSlot BuildObjectiveSlotPrefab()
         {
             var go = NewUI("UIQuestObjectiveSlot", null);
-            SetHeight(go, 40);
+            go.AddComponent<LayoutElement>().minHeight = 48;
             var slot = go.AddComponent<UIQuestObjectiveSlot>();
             AddHLG(go, spacing: 8, pad: 4);
 
             var checkGo = NewUI("Check", go.transform);
-            SetWidth(checkGo, 24);
-            var check = AddImage(checkGo, Green, UISprite, sliced: true);
+            SetWidth(checkGo, 6);
+            var check = AddImage(checkGo, Green);
 
             var desc = AddText(NewUI("Description", go.transform), "목표 설명", 20, TextMain, TextAlignmentOptions.Left);
             AddFlexibleW(desc.gameObject, 1f);
+            desc.enableAutoSizing = false;
+            desc.fontSize = 33;
 
             var progress = AddText(NewUI("Progress", go.transform), "0 / 0", 20, Green, TextAlignmentOptions.Right);
-            SetWidth(progress.gameObject, 110);
+            SetWidth(progress.gameObject, 190);
 
             var so = new SerializedObject(slot);
             SetRef(so, "_imgCheck",       check);
@@ -288,22 +340,24 @@ namespace UPlayGround.UI.Quest.EditorTools
         private static UIQuestRewardSlot BuildRewardSlotPrefab()
         {
             var go = NewUI("UIQuestRewardSlot", null);
-            SetWidth(go, 64);
-            SetHeight(go, 64);
-            AddImage(go, SlotBg, UISprite, sliced: true);
+            SetHeight(go, 78);
+            AddHLG(go, spacing: 16, pad: 4);
             var slot = go.AddComponent<UIQuestRewardSlot>();
 
             var iconGo = NewUI("Icon", go.transform);
-            Stretch(iconGo);
-            var icon = AddImage(iconGo, new Color(1, 1, 1, 1));
+            SetWidth(iconGo, 70);
+            var icon = AddImage(iconGo, Color.white);
+            icon.preserveAspect = true;
+            icon.raycastTarget = false;
 
-            var countGo = NewUI("Count", go.transform);
-            AnchorBottomRight(Rt(countGo), 30, 24);
-            var count = AddText(countGo, "1", 18, TextMain, TextAlignmentOptions.BottomRight);
-            count.raycastTarget = false;
+            var itemName = AddText(NewUI("Name", go.transform), "", 20, TextMain, TextAlignmentOptions.Left);
+            AddFlexibleW(itemName.gameObject, 1f);
+            var count = AddText(NewUI("Count", go.transform), "", 20, Gold, TextAlignmentOptions.Right);
+            SetWidth(count.gameObject, 244);
 
             var so = new SerializedObject(slot);
             SetRef(so, "_imgIcon",  icon);
+            SetRef(so, "_txtName",  itemName);
             SetRef(so, "_txtCount", count);
             so.ApplyModifiedPropertiesWithoutUndo();
 
@@ -349,22 +403,10 @@ namespace UPlayGround.UI.Quest.EditorTools
             rt.anchoredPosition = new Vector2(-8, -8);
         }
 
-        private static void AnchorBottomRight(RectTransform rt, float w, float h)
-        {
-            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(1f, 0f);
-            rt.sizeDelta = new Vector2(w, h);
-            rt.anchoredPosition = new Vector2(-4, 2);
-        }
-
-        private static Image AddImage(GameObject go, Color color, Sprite sprite = null, bool sliced = false)
+        private static Image AddImage(GameObject go, Color color)
         {
             var img = go.AddComponent<Image>();
             img.color = color;
-            if (sprite != null)
-            {
-                img.sprite = sprite;
-                img.type = sliced ? Image.Type.Sliced : Image.Type.Simple;
-            }
             return img;
         }
 
@@ -375,19 +417,27 @@ namespace UPlayGround.UI.Quest.EditorTools
             t.fontSize = size;
             t.color = color;
             t.alignment = align;
-            if (TMP_Settings.defaultFontAsset != null) t.font = TMP_Settings.defaultFontAsset;
+            t.font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+                AssetDatabase.GUIDToAssetPath("e88fd27ae7a659a499a5588366bd6a47"));
+            t.fontSizeMax = size < 40 ? size * 1.65f : 56f;
+            t.fontSizeMin = Mathf.Min(26f, t.fontSizeMax);
+            t.enableAutoSizing = true;
+            t.overflowMode = TextOverflowModes.Ellipsis;
+            t.raycastTarget = false;
             return t;
         }
 
         private static Button MakeButton(string name, Transform parent, string label, out TextMeshProUGUI labelText, Color? bg = null)
         {
             var go = NewUI(name, parent);
-            var img = AddImage(go, bg ?? BtnBg, UISprite, sliced: true);
+            var img = AddImage(go, Color.white);
+            MenuBodyArt.Brush(img, bg == AccentBtn);
             var btn = go.AddComponent<Button>();
             btn.targetGraphic = img;
             var lblGo = NewUI("Label", go.transform);
             Stretch(lblGo);
             labelText = AddText(lblGo, label, 22, TextMain, TextAlignmentOptions.Center);
+            if (bg == DangerBtn) labelText.color = new Color32(255, 177, 151, 255);
             labelText.raycastTarget = false;
             return btn;
         }
@@ -397,20 +447,36 @@ namespace UPlayGround.UI.Quest.EditorTools
         {
             var btn = MakeButton(name, parent, label, out var labelText, BtnBg);
             var badge = NewUI("Count", btn.transform);
-            AnchorTopRight(Rt(badge), 30, 24);
-            countText = AddText(badge, "0", 16, Accent, TextAlignmentOptions.Center);
+            AnchorTopRight(Rt(badge), 32, 32);
+            labelText.rectTransform.offsetMax = new Vector2(-31, 0);
+            countText = AddText(badge, "0", 16, Red, TextAlignmentOptions.Center);
             countText.raycastTarget = false;
 
-            // 선택 시 배경=AccentBtn/라벨=TextMain, 비선택 시 배경=BtnBg/라벨=TextSub
+            btn.image.color = Color.clear;
+            countText.color = Ink;
+            labelText.color = Ink;
             var tab = btn.gameObject.AddComponent<UITabButton>();
             tab.Configure(
                 btn,
                 btn.targetGraphic as Image,
                 labelText,
-                normalBg:     BtnBg,
-                selectedBg:   AccentBtn,
-                normalText:   TextSub,
-                selectedText: TextMain);
+                normalBg:     Color.clear,
+                selectedBg:   new Color(1f, 1f, 1f, .18f),
+                normalText:   Ink,
+                selectedText: Red);
+            var line = NewUI("Selected", btn.transform);
+            Stretch(line);
+            Rt(line).anchorMin = new Vector2(.12f, 0);
+            Rt(line).anchorMax = new Vector2(.88f, 0);
+            Rt(line).sizeDelta = new Vector2(0, 10);
+            MenuBodyArt.Brush(AddImage(line, Color.white), true);
+            line.SetActive(false);
+            // 공통 팝업 색이 종이 위의 탭 글자를 덮지 않도록 밑줄만 전환한다.
+            var style = new SerializedObject(tab);
+            style.FindProperty("_tintBackground").boolValue = false;
+            style.FindProperty("_tintLabel").boolValue = false;
+            SetRef(style, "_selectedIndicator", line);
+            style.ApplyModifiedPropertiesWithoutUndo();
             return tab;
         }
 
@@ -418,11 +484,10 @@ namespace UPlayGround.UI.Quest.EditorTools
         private static TextMeshProUGUI BuildRewardStatBox(string name, Transform parent, string label, string value)
         {
             var box = NewUI(name, parent);
-            SetWidth(box, 150);
-            AddImage(box, SlotBg, UISprite, sliced: true);
-            AddVLG(box, spacing: 2, pad: 8);
-            AddText(NewUI("Label", box.transform), label, 16, TextSub, TextAlignmentOptions.Center);
-            var val = AddText(NewUI("Value", box.transform), value, 24, TextMain, TextAlignmentOptions.Center);
+            SetWidth(box, 186);
+            AddVLG(box, spacing: 4, pad: 0);
+            AddText(NewUI("Label", box.transform), label, 18, TextSub, TextAlignmentOptions.Left);
+            var val = AddText(NewUI("Value", box.transform), value, 25, TextMain, TextAlignmentOptions.Left);
             return val;
         }
 
@@ -468,26 +533,28 @@ namespace UPlayGround.UI.Quest.EditorTools
         private static void AddFlexible(GameObject go, float flexH)
         {
             var le = go.GetComponent<LayoutElement>() ?? go.AddComponent<LayoutElement>();
+            le.minHeight = le.preferredHeight = 0;
             le.flexibleHeight = flexH;
         }
 
         private static void AddFlexibleW(GameObject go, float flexW)
         {
             var le = go.GetComponent<LayoutElement>() ?? go.AddComponent<LayoutElement>();
+            le.minWidth = le.preferredWidth = 0;
             le.flexibleWidth = flexW;
         }
 
         private static GameObject BuildVerticalScroll(GameObject scrollGo)
         {
-            AddImage(scrollGo, new Color(0.05f, 0.06f, 0.08f, 1f), UISprite, sliced: true);
+            AddImage(scrollGo, Color.clear);
             var scrollRect = scrollGo.AddComponent<ScrollRect>();
             scrollRect.horizontal = false;
             scrollRect.vertical = true;
+            scrollRect.scrollSensitivity = 42f;
             scrollRect.movementType = ScrollRect.MovementType.Clamped;
 
             var viewport = NewUI("Viewport", scrollGo.transform);
             Stretch(viewport);
-            AddImage(viewport, new Color(1, 1, 1, 0.01f));
             viewport.AddComponent<RectMask2D>();
 
             var content = NewUI("Content", viewport.transform);
@@ -497,7 +564,7 @@ namespace UPlayGround.UI.Quest.EditorTools
             crt.pivot = new Vector2(0.5f, 1f);
             crt.anchoredPosition = Vector2.zero;
             crt.sizeDelta = Vector2.zero;
-            AddVLG(content, spacing: 4, pad: 6).childForceExpandHeight = false;
+            AddVLG(content, spacing: 10, pad: 6).childForceExpandHeight = false;
             content.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
             scrollRect.viewport = Rt(viewport);

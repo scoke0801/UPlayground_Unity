@@ -2,6 +2,172 @@
 
 ## 현재 상태
 
+**사용자 외형 조형 검수 통과** · [월드와 아트 위키](../wiki/world-art.md)
+
+**BlackPlum25 Adult형 전신·헤어 정본 · Lite25**
+
+사용자 지정에 따라 이후 편집과 비교는 Lite25를 기준으로 한다. 정본과 모든 이전 버전을 보존하고 후속 수정은 별도 사본에서 진행한다. [후속 작업 요청문](../전달용/BlackPlum25_hair_next_prompt.md)
+
+- [정본 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Lite25/BlackPlum25_Lite.prefab)의 표시 렌더러 14개 합계를 Unity에서 확인했다. 삼각형 214,763 → 71,567개(33.32% 유지), 정점 177,516 → 74,247개다. 헤어는 45,380 → 12,900개다. 이전 버전 Veil25와 Mist25, 숨긴 메시, 실제 스폰은 유지했다. 자동 LOD 전환은 추가하지 않았다.
+- [전신](../../ArtSource/BlackPlum/Modular/04_review/lite25/Overview.jpg) · [정수리](../../ArtSource/BlackPlum/Modular/04_review/lite25/Crown.jpg) · [측면](../../ArtSource/BlackPlum/Modular/04_review/lite25/Side.jpg)은 왼쪽 Mist25, 오른쪽 Lite25다. [Unity 대기 회전 영상](../../ArtSource/BlackPlum/Modular/04_review/lite25/Idle360.mp4)은 Lite25 단독이다. 재감량 때 소매 경계와 신발 입구를 보호해 검은 얼룩과 돌출을 줄였다. 신발과 치마 윤곽, 가는 머리카락에는 미세한 차이가 남는다.
+- [부위별 수치](../../ArtSource/BlackPlum/Modular/04_review/lite25/Budget.csv) · [Blender 표면 검사](../../ArtSource/BlackPlum/Modular/04_review/lite25/Surface.txt) · [재생성 절차](../../ArtSource/BlackPlum/Modular/02_blender/lite25/README.md). 감량 후 퇴화면 0개. 기본 자세에서 원본 정점과 감량 표면 간 거리의 95백분위는 얼굴 0.449 mm, 헤어 0.599 mm, 의상 1.094 mm다. 의상 최대 오차는 8.86 mm다. 프리뷰는 천 물리를 끈 상태다. 실플레이 변형, MagicaCloth, FPS는 미검증이며 사용자 테스트 대기다.
+
+## 이전 버전과 당시 검증 기록
+
+**Mist25 · 정수리와 가르마 보정 · 감량 전 원본**
+
+[정수리 확대](../../ArtSource/BlackPlum/Modular/04_review/mist25/StudioCrown.jpg) · [측면과 사선](../../ArtSource/BlackPlum/Modular/04_review/mist25/StudioSide.jpg) · [정면과 후면](../../ArtSource/BlackPlum/Modular/04_review/mist25/StudioOverview.jpg) · [Blender 회전](../../ArtSource/BlackPlum/Modular/04_review/mist25/Studio360.mp4) · [편집본](../../ArtSource/BlackPlum/Modular/02_blender/mist25/Mist25.blend) · [생성기](../../ArtSource/BlackPlum/Modular/02_blender/mist25/mist.py) · [검수 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Mist25/BlackPlum25_Mist.prefab) · [FBX](../../Assets/08.Models/Characters/BlackPlum25/Mist25/Mist25.fbx)
+
+- 왼쪽 Fiber25, 오른쪽 Mist25. 정수리 겹친 면을 함께 낮추고 사선에서 솟은 가르마 모서리를 다듬었다. 가닥 38개의 정점색·법선을 바탕 모발과 섞었다. 고정 자세 회전은 30fps 180프레임이다. 후방 사선에서 가르마 사이의 짧은 틈과 평평한 끝이 일부 남는다.
+- [FBX 대조](../../ArtSource/BlackPlum/Modular/04_review/mist25/FBX.txt)에서 Fiber25 대비 삼각형·UV·본 웨이트와 눈앞 위치·색 일치. face_r02는 88,161삼각형, Silk11은 45,380삼각형으로 유지했다. [Blender 21자세](../../ArtSource/BlackPlum/Modular/04_review/mist25/Poses.txt)에서 윗머리 자기 교차와 검사 대상 옷·꽃 관통 0건. 잔머리끼리의 교차는 제외했다. 정본과 스폰은 유지했다.
+- 새 프리팹의 두 메시 GUID와 기존 재질·천 연결을 파일에서 대조했다. Unity 자동 임포트 후 face_r02와 Silk11이 Mist25.fbx를 사용하고 기존 재질·본 67개·탄젠트를 유지하는 것을 조회했다. 표시량은 214,763삼각형 유지, 정점은 177,515 → 177,516개다. 다른 Play 세션 사용으로 Mist25의 Unity 촬영과 실시간 천 검증은 대기 중이다.
+**Fiber25 · 측두부 단면과 잔머리 개선 · 사용자 검수 대기**
+
+[Unity 확대 비교](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Side.jpg) · [네 단계 비교](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Iterations.jpg) · [정면·정수리·후면](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Overview.jpg) · [대기 회전](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Idle360.mp4) · [RiverBasin4km](../../ArtSource/BlackPlum/Modular/04_review/fiber25/InGame.jpg) · [근접 원본](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Game90.png) · [후면 원본](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Game181.png)
+
+[Blender 편집본](../../ArtSource/BlackPlum/Modular/02_blender/fiber25/Fiber25.blend) · [생성기](../../ArtSource/BlackPlum/Modular/02_blender/fiber25/fiber.py) · [검수 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Fiber25/BlackPlum25_Fiber.prefab) · [FBX](../../Assets/08.Models/Characters/BlackPlum25/Fiber25/Fiber25.fbx) · [FBX 대조](../../ArtSource/BlackPlum/Modular/04_review/fiber25/FBX.txt) · [21자세](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Poses.txt)
+
+- 확대 비교 왼쪽은 Luster25, 오른쪽은 Fiber25다. 네 단계 비교는 Veil25, Luster25, Fiber25 초안, 최종 검수본 순서다. 카타나 대기 0.5초로 맞췄다. 꽃 반대편 다발에 굴곡을 만들고 잔머리 38개를 추가했다. 초안의 굵은 줄을 가늘게 다듬고 뒤로 뜨던 끝을 안쪽으로 감았다. 가까이서 보면 가르마 옆 모서리와 가는 선이 일부 남는다.
+- Veil25 대비 기존 정점의 UV·본 웨이트와 눈앞 위치·색 일치. 뒤쪽 끝을 포함해 최대 이동 11.08 mm. Blender 21자세에서 윗머리 자기 교차와 검사 대상 의상·꽃 관통 0건. 바탕과 잔머리의 겹침 허용, 잔머리끼리는 제외. Unity 두 메시 모두 Fiber25.fbx, 기존 재질과 본 67개, 탄젠트 확인. 전체 212,103 → 214,763삼각형, 174,777 → 177,515정점. Silk11은 42,720 → 45,380삼각형, 27,179 → 29,915정점. 정본·실제 스폰 변경 없음.
+- Unity 프리뷰는 천을 끈 대기 두 주기 30fps 190프레임과 [방어·정지·달리기·공격 표본](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Motion.jpg)이다. RiverBasin4km 격리 세션의 촬영용 복제본에서 Magica Cloth 5개 활성·유효 확인. [실시간 천 24컷](../../ArtSource/BlackPlum/Modular/04_review/fiber25/Cloth.jpg)은 위 두 줄이 75도, 아래 두 줄이 145도다. 각 각도에서 달리기 2장, 정지 4장, 방어 4장, 공격 2장 순이다. 클립 직접 재생으로 실제 조작과 연속 관통·떨림 판정은 사용자 테스트 대기. 복제본 생성 전 맵 로딩에서 Terrain_1_4 나무 원본 ID 불일치 오류 1건이 발생했다.
+
+**Luster25 · 꽃 장식 반대편 옆머리 검수본 · 사용자 검수 대기**
+
+[Blender 전후](../../ArtSource/BlackPlum/Modular/04_review/luster25/Studio.jpg) · [고정 조명 회전](../../ArtSource/BlackPlum/Modular/04_review/luster25/Studio360.mp4) · [무채색](../../ArtSource/BlackPlum/Modular/04_review/luster25/Clay.jpg) · [와이어](../../ArtSource/BlackPlum/Modular/04_review/luster25/Wire.jpg) · [Unity 1차 비교](../../ArtSource/BlackPlum/Modular/04_review/luster25/UnityFirstPass.jpg) · [편집본](../../ArtSource/BlackPlum/Modular/02_blender/luster25/Luster25.blend) · [생성기](../../ArtSource/BlackPlum/Modular/02_blender/luster25/luster.py) · [검수 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Luster25/BlackPlum25_Luster.prefab) · [FBX](../../Assets/08.Models/Characters/BlackPlum25/Luster25/Luster25.fbx)
+
+- 각 쌍의 왼쪽은 Veil25, 오른쪽은 Luster25다. 얼굴과 한 메시인 옆머리에서 면 단위 요철과 구운 흰 띠가 겹쳤다. 정점은 최대 1.15 mm 이완하고 법선과 정점색의 텍스처 혼합률을 조정했다. 앞쪽 가는 반사선과 다발 사이 골은 남겼다. 공용 셰이더·재질·스폰 변경 없음.
+- [FBX 재수입 대조](../../ArtSource/BlackPlum/Modular/04_review/luster25/FBX.txt)에서 삼각형 인덱스·UV·웨이트 일치. 눈 앞쪽 위치·색과 Silk11 위치 변화 없음. [Blender 21자세](../../ArtSource/BlackPlum/Modular/04_review/luster25/Poses.txt)에서 윗머리 자기 교차와 윗머리·외곽 가닥의 검사 대상 옷·꽃 관통 0건. 외곽 가닥과 바탕의 겹침은 허용하며 가닥끼리의 교차는 미판정.
+- Unity 1차 프리뷰는 카타나 대기 0.5초, 천 꺼짐. 두 메시 모두 Luster25.fbx와 기존 재질, 본 67개, 탄젠트 확인. 표시량은 212,103삼각형 유지, 174,777 → 174,780정점. Silk11은 42,720삼각형·27,179정점 유지. 윗머리 포함 face_r02는 88,161삼각형, 71,738 → 71,741정점. 이후 정수리 교차와 잔머리 투영을 보정했다. 최종 비교와 회전은 Blender 고정 자세다. 다른 작업의 Play 사용으로 최종 Unity 재임포트 수치·Idle 회전·RiverBasin4km 촬영·실시간 천과 방어·전환·이동·공격은 미검증.
+
+**이전 헤어 정본 · Veil25**
+
+Veil25는 이전 헤어 비교용으로 보존한다.
+
+[후면 확대](../../ArtSource/BlackPlum/Modular/04_review/veil25/Rear.jpg) · [Unity 비교](../../ArtSource/BlackPlum/Modular/04_review/veil25/UnityCompare.jpg) · [대기 회전](../../ArtSource/BlackPlum/Modular/04_review/veil25/Idle360.mp4) · [Blender 검사](../../ArtSource/BlackPlum/Modular/04_review/veil25/Blender.txt) · [편집본](../../ArtSource/BlackPlum/Modular/02_blender/veil25/Veil25.blend) · [생성기](../../ArtSource/BlackPlum/Modular/02_blender/veil25/veil.py) · [Unity 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Veil25/BlackPlum25_Veil.prefab) · [FBX](../../Assets/08.Models/Characters/BlackPlum25/Veil25/Veil25.fbx)
+
+- 왼쪽 Wisp25와 오른쪽 Veil25를 카타나 대기 0.5초에 비교했다. 측후면에 떠 있는 다발을 가늘게 다듬고 끝과 뿌리의 밝은 경계를 법선과 색으로 완화했다. 회전 시 겹치던 구간은 폭을 유지했다. 후면 오른쪽 윤곽에는 짧은 한 가닥이 남는다.
+- 정면 정점 변위 0. 목선과 기존 스폰은 유지했다. Blender 21자세에서 바탕 메시 자기 교차와 검사 대상 의상·꽃 관통 0건. 외곽 가닥과 바탕 모발은 겹치며 가닥 사이 교차는 판정에서 제외했다.
+- Unity에서 face_r02와 Silk11 모두 Veil25 FBX와 본 67개를 확인했다. Silk11은 43,656 → 42,720삼각형, 전체는 212,103삼각형과 174,777정점이다. 영상은 천 물리를 끈 Unity 프리뷰 30fps 190프레임이다. RiverBasin4km 실플레이와 Magica Cloth 이동·공격 변형은 미검증이다.
+
+## 이전 헤어 작업 기록
+
+**Wisp25 · 측후면 모발과 끝단 분리**
+[Unity 후면 확대](../../ArtSource/BlackPlum/Modular/04_review/wisp25/Rear.jpg) · [Unity 여덟 각도](../../ArtSource/BlackPlum/Modular/04_review/wisp25/UnityCompare.jpg) · [Unity 대기 회전](../../ArtSource/BlackPlum/Modular/04_review/wisp25/Idle360.mp4) · [Blender 비교](../../ArtSource/BlackPlum/Modular/04_review/wisp25/Comparison.jpg) · [편집본](../../ArtSource/BlackPlum/Modular/02_blender/wisp25/Wisp25.blend) · [생성기](../../ArtSource/BlackPlum/Modular/02_blender/wisp25/wisp.py) · [Unity 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Wisp25/BlackPlum25_Wisp.prefab) · [FBX](../../Assets/08.Models/Characters/BlackPlum25/Wisp25/Wisp25.fbx)
+
+- 왼쪽 Strand25, 오른쪽 Wisp25. 등 뒤 바탕 모발을 좁히고 끝을 짧게 거뒀다. 정수리에서 귀 뒤로 감기는 40개와 등 뒤에서 갈라지는 64개의 얇은 가닥을 더했다. 뿌리는 두상 안에 넣고 끝의 폭·방향·길이를 달리했다. 기본 다발과 외곽 가닥 사이에 겹침이 있으며 가까이에서 일부 굵은 다발 경계가 보인다.
+- Unity에서 검수 프리팹의 Silk11만 Wisp25로 교체했다. face_r02는 Strand25를 그대로 참조하며 목, 의상, 꽃, 재질, 텍스처, 스폰은 유지했다. Silk11은 29,688 → 43,656삼각형, 16,086 → 27,660정점이다. 윗머리 추정치를 합치면 약 105,134삼각형이다. 표시 스킨 합계는 199,071 → 213,039삼각형, 163,684 → 175,258정점이다. 본과 바인드 포즈는 67개다.
+- [Blender 검사 기록](../../ArtSource/BlackPlum/Modular/04_review/wisp25/Blender.txt)에서 바탕 메시 고개 21자세 자기 교차 0건, [별도 외곽 가닥 검사](../../ArtSource/BlackPlum/Modular/02_blender/wisp25/check.py)에서 같은 21자세의 저고리·겹깃·꽃 장식 교차 0건. 추가 후 UV 면적 0과 겹침 0건. Unity 프리뷰는 카타나 대기 0.5초 비교와 대기 2주기 회전 30fps 190프레임이다. 천 물리는 껐다. 실시간 Magica Cloth, 실제 TPS 거리의 가는 가닥 깜빡임과 달리기·공격 관통은 검증하지 않았다.
+
+**Strand25 · 헤어만 경량화·명암 수정 · 사용자 검수 대기**
+[Curve25 왼쪽과 Strand25 오른쪽 비교](../../ArtSource/BlackPlum/Modular/04_review/strand25/Comparison.jpg) · [정수리](../../ArtSource/BlackPlum/Modular/04_review/strand25/StudioStrand360.jpg) · [Blender 회전](../../ArtSource/BlackPlum/Modular/04_review/strand25/Hair360.mp4) · [편집본](../../ArtSource/BlackPlum/Modular/02_blender/strand25/Strand25.blend) · [생성기](../../ArtSource/BlackPlum/Modular/02_blender/strand25/strand.py) · [Unity 검수 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Strand25/BlackPlum25_Strand.prefab) · [FBX](../../Assets/08.Models/Characters/BlackPlum25/Strand25/Strand25.fbx)
+
+- 기존 Curve25 제작 단계를 재현한 뒤 윗머리에서 짧은 모서리를 합치고 긴 머리의 완만한 단면을 줄였다. 정수리·측후면에 구워진 각진 명암은 모발 내부 정점색과 텍스처 혼합 비율을 조절해 완화했다. 일부 밝은 다발의 경계는 보인다. 원본 텍스처와 셰이더는 유지했다.
+- Silk11은 47,882 → 29,688삼각형, 얼굴과 윗머리가 합쳐진 face_r02는 104,691 → 88,161삼각형이다. 헤어에서 총 34,724삼각형을 줄였다. 제작기의 면 분류 기준으로 윗머리 후보 61,478개를 합치면 약 91,166삼각형이다. 이는 피부가 섞인 경계가 있는 추정치다.
+- [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/strand25/Blender.txt)에서 Blender 고개 21자세 교차 0건, UV 면적 0·겹침 0건, FBX 재임포트 본 67개. Curve25와 비교한 얼굴 통합 메시의 잔존 44,299정점은 위치와 본 웨이트가 일치했다. 목 4,448정점 위치와 턱선 4,788정점, 눈 주변 앞머리 색을 보존했다.
+- 프리팹은 이름과 두 메시의 FBX 참조만 바꿨다. 실제 스폰 미변경. 비교와 영상은 Blender 고정 자세 촬영이며 30fps 6초, 천 물리 꺼짐. 다른 작업이 Unity 플레이 중이라 강제 임포트하지 않았다. Unity 로드 및 실시간 변형, 기존 이동·공격 관통 재검증은 미수행이다.
+
+**Curve25 · 헤어 곡면 검수본 · 미술 사용자 검수 대기**
+[RiverBasin4km 비교](../../ArtSource/BlackPlum/Modular/04_review/curve25/Comparison.jpg) · [정면](../../ArtSource/BlackPlum/Modular/04_review/curve25/Curve0.jpg) · [정수리](../../ArtSource/BlackPlum/Modular/04_review/curve25/Curve360.jpg) · [후면](../../ArtSource/BlackPlum/Modular/04_review/curve25/Curve181.jpg) · [인게임 대기 회전](../../ArtSource/BlackPlum/Modular/04_review/curve25/Idle360.mp4) · [Blender 비교](../../ArtSource/BlackPlum/Modular/04_review/curve25/Studio.jpg) · [Blender 회전](../../ArtSource/BlackPlum/Modular/04_review/curve25/Studio360.mp4) · [무채색](../../ArtSource/BlackPlum/Modular/04_review/curve25/Clay.jpg) · [와이어](../../ArtSource/BlackPlum/Modular/04_review/curve25/Wire.jpg)
+
+- [편집본](../../ArtSource/BlackPlum/Modular/02_blender/curve25/Curve25.blend)과 [생성기](../../ArtSource/BlackPlum/Modular/02_blender/curve25/curve.py)는 Smooth25 제작 데이터를 사용한다. Blender 5.2에서 smooth25/BlackPlum_tripo25.blend를 배경으로 열고 생성기에 `-- verify export`를 전달하면 curve25의 편집본과 FBX만 다시 쓴다. [Unity 검수 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Curve25/BlackPlum25_Curve.prefab)에서 두 메시를 [Curve25.fbx](../../Assets/08.Models/Characters/BlackPlum25/Curve25/Curve25.fbx)로 교체했다. 원래 face_r02는 Smooth25, Silk11은 Flow25를 참조했다. 두 Flow25 재질, 공용 셰이더, 원본 텍스처, 스폰과 목 메시는 유지했다.
+- 정면과 높이 1,480mm 이하의 face_r02 위치 차이는 0이다. 윗머리 7,195개 정점을 최대 1.45mm 이동하고 다발별 법선을 완화했다. 긴 머리의 굴곡에는 단면을 더 남기고 끝단 깊이와 폭을 조정했다. 무채색에서도 보이던 뒤통수의 거친 반사광이 완화됐다. 밝은 사선에서는 정수리의 구운 명암과 가닥 경계가 여전히 각져 보인다. 텍스처와 셰이더의 기여도는 분리 측정하지 않았다.
+- 표시 합계는 233,023 → 233,795삼각형, 180,779 → 181,196정점이다. 긴 머리 전용 Silk11은 47,110 → 47,882삼각형, 24,919 → 25,333정점이다. 윗머리와 얼굴이 공유하는 face_r02는 104,691삼각형 유지, 80,000 → 80,003정점이다. 양쪽 모두 바인드 포즈 67개, UV0·정점색·탄젠트 수가 정점 수와 일치한다. 법선과 탄젠트 내적 절댓값 최대치는 Silk11 0.00025 이내, face_r02는 기존과 같은 0.976으로 일부 직교 오차가 남는다.
+- [Blender 검사](../../ArtSource/BlackPlum/Modular/04_review/curve25/Blender.txt)에서 고개 21자세 교차 0건, UV 면적 0과 겹침 0건. [Unity 스킨 검사](../../ArtSource/BlackPlum/Modular/04_review/curve25/Unity.txt)는 천 물리와 셰이더 변위 제외. 대기 95·방어 89·회전 보간 전환 44프레임 교차 0건. 헤어 612점, 목 139점 이음 최대 오차는 전 검사에서 0.00074mm 미만이다. 별도 휴머노이드 Run과 Double Slash 클립에서 검사 대상 간 교차가 각각 9/15 → 8/15, 84/91 → 84/91프레임이다. 달리기에서는 다발 자기 교차와 옷깃, 베기에서는 긴 머리·머리·목과 의상 관통까지 남는다. 실전 공격 합격 보류.
+- 비교 왼쪽은 Smooth25, 오른쪽은 Curve25다. RiverBasin4km 격리 플레이 중 촬영용 복제본에 카타나 대기 0.5초를 적용했다. 인게임 영상은 카메라 한 바퀴 동안 대기 2주기를 30fps로 표본화했다. Blender 영상은 같은 Unity 스킨 변위를 편집본에 대응시킨 고정 조명 검수용이며 의상은 근사 대응이다. 두 영상 모두 천 물리 꺼짐. 실제 TPS 조작과 미술 합격은 사용자 테스트 대기다.
+- [각도별 전후 겹쳐 보기](../../ArtSource/BlackPlum/Modular/04_review/curve25/index.html)에서 같은 위치를 확대 비교할 수 있다. 동영상 2개 모두 디코딩 기준 190프레임, 6.33초다. 정면의 앞머리 가림과 목선은 유지됐다. 회전 표본에서 뒤통수의 큰 돌출은 보이지 않았고, 모든 프레임의 반사광 연속성이나 끝단 떨림까지 판정한 것은 아니다.
+- Magica Cloth 2는 원본과 수정본 모두 활성 BoneCloth 5개다. MC2_Hair는 HairRoot, MC2_Locks는 LeftLock·RightLock, 각각 콜라이더 7개로 연결됐다. 실시간 물리 검사는 Editor 연결 중단으로 실행 기록을 얻지 못했고 다른 작업의 플레이 세션을 보존했다. 실시간 다발 벌어짐·끝단 떨림·어깨와 깃 관통 검증은 남았다.
+- 검증 도중 Editor의 TextureStreamingManager 네이티브 충돌 후 연결이 복구됐다. 촬영 세션에서 Terrain_1_4의 나무 원본과 ID 표 불일치가 기록됐고 이후 씬 전환 중 Title 복구 오류도 발생했다. 헤어 변경과의 인과관계는 미확인이다. 원본과 검수 아트는 기존 Git 제외 경로에 있어 로컬 파일 보관이 필요하다.
+
+**Smooth25 · 목 곡면과 피부 명암 검수본** · [Smooth25 인게임 6컷](../../ArtSource/BlackPlum/Modular/04_review/smooth25/InGame.png) · [Unity 비교 왼쪽 Neck25, 오른쪽 Smooth25](../../ArtSource/BlackPlum/Modular/04_review/smooth25/Comparison.png) · [Unity 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Smooth25/BlackPlum25_Smooth.prefab) · [Blender 편집본](../../ArtSource/BlackPlum/Modular/02_blender/smooth25/C/BlackPlum_retopo25.blend)
+
+- 턱선 정점을 고정하고 목 윗부분 4구간을 반분했다. 얼굴과 목의 접합부를 함께 계산해 법선을 부드럽게 하고, 목 옆의 급격한 명암 변화를 정점색으로 완화했다. 동정 안쪽 118개 정점은 최대 0.81mm 조정했다. 기존 헤어, 공용 셰이더, 원본 텍스처와 스폰 참조를 유지했다. Unity 표시량은 231,911 → 233,023삼각형, 180,219 → 180,779정점이다.
+- [Blender 21자세·UV 검사](../../ArtSource/BlackPlum/Modular/04_review/smooth25/Blender.txt)와 [Unity 대기 95·방어 89·전환 44프레임](../../ArtSource/BlackPlum/Modular/04_review/smooth25/Unity.txt) 검사 범위에서 교차 0건. Unity 프리뷰에서 같은 조명과 대기 0.5초로 비교했다. RiverBasin4km 플레이 중 촬영용 복제본에 같은 자세를 적용해 전신·근접·후면을 촬영했다. 전신과 후면은 촬영 높이를 18mm 낮췄다. 가까이서 보면 동정 끝의 좁은 틈이 남는다. 천 물리와 오간자 셰이더 변위는 제외했다. 실제 TPS 이동·전투 및 미술 품질은 사용자 테스트 대기다.
+
+
+**Neck25 · 목과 동정 수정본** · [왼쪽 Flow25, 오른쪽 Neck25](../../ArtSource/BlackPlum/Modular/04_review/neck25/Comparison.png) · [Unity 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Neck25/BlackPlum25_Neck.prefab) · [Blender 편집본](../../ArtSource/BlackPlum/Modular/02_blender/neck25/C/BlackPlum_retopo25.blend)
+
+- 옷을 숨긴 무채색 모델에서도 턱 밑 목선이 급격히 벌어졌다. 목 옆면의 폭을 높이에 따라 조정하고 안쪽 깃을 목에 가깝게 감았다. 턱선 정점, 헤어, 재질, 실제 스폰 참조는 유지했다. Unity 표시량은 231,911삼각형과 180,219정점으로 동일하다.
+- [Blender 21자세](../../ArtSource/BlackPlum/Modular/04_review/neck25/Blender.txt)와 [Unity 대기 95·방어 89·전환 44프레임](../../ArtSource/BlackPlum/Modular/04_review/neck25/Unity.txt)에서 검사한 교차 0건. 접합 정점 간격 최대 0.000617mm. Unity 프리뷰에서 같은 조명과 대기 0.5초로 비교했다. RiverBasin4km 플레이 중 촬영용 복제본에 같은 자세를 적용해 전신·근접·후면을 촬영했다. 전신과 후면은 촬영 높이를 18mm 낮췄다. 깃 끝에 작은 여유가 남는다. 천 물리와 오간자 셰이더 변위는 검사에서 제외했다. 이동·전투와 미술 품질은 사용자 테스트 대기다.
+
+
+**Flow25 · 목선과 측후면 헤어 검수 후보** · [전후 비교](../../ArtSource/BlackPlum/Modular/04_review/flow25/compare.html) · [회전 영상](../../ArtSource/BlackPlum/Modular/04_review/flow25/Idle360.mp4) · [Unity 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Flow25/BlackPlum25_Flow.prefab) · [Blender 편집본](../../ArtSource/BlackPlum/Modular/02_blender/flow25/C/BlackPlum_retopo25.blend)
+
+- 무채색에서도 목 양쪽의 삼각형이 보였다. 목과 동정 사이로 어두운 안쪽이 드러나며 밝은 동정과 대비된다. 몸판 교차와 큰 고개 회전을 고려해 깃 안쪽만 최대 2.35mm 좁히고 최대 1.65mm 높였다. 목과 깃이 붙지 않도록 여유를 남겼다.
+- Silk25의 얼굴·앞머리 메시, 조형과 머리 원본 텍스처를 유지했다. 측후면의 긴 다발을 휘고 가는 다발과 끝단을 분리했다. 굴곡이 큰 구간은 단면을 더 남기고 결을 다시 베이크했다. 전용 재질의 측후면 모발 결 값은 0.84, 공용 CharacterSilk의 기본값은 0이다. 표시 메시 14개, 정점 179,324 → 180,219개, 삼각형 230,187 → 231,911개. 실제 스폰 참조는 유지했다.
+- [Blender 21자세 및 UV](../../ArtSource/BlackPlum/Modular/04_review/flow25/Blender.txt) · [Unity 대기 95·방어 89·왕복 전환 44프레임](../../ArtSource/BlackPlum/Modular/04_review/flow25/Unity.txt). 검사 범위의 자기 교차와 저고리·겹깃·장식 교차 0건, 최대 경계 틈 0.000617mm. 오간자 셰이더의 정점 이동은 검사에서 제외했다. RiverBasin4km 비교 촬영과 스킨 검사는 복제본의 천 물리를 끈 상태다. 변경한 머리와 깃의 실시간 물리·전투 중 관통 및 미술 품질은 사용자 테스트 대기다.
+
+**Silk25 · 피부와 오간자 검수 후보** · [Unity 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Silk25/BlackPlum25_Silk.prefab) · [인게임 전후 비교](../../ArtSource/BlackPlum/Modular/04_review/polish25/Silk/compare.html) · [회전 영상](../../ArtSource/BlackPlum/Modular/04_review/polish25/Silk/Idle360.mp4)
+
+- Polish25에서 분리했다. 기존 스폰과 합격본 참조는 유지한다. CharacterSilk의 피부 반사광·볼 혈색 기본값은 0이다. 얼굴·목은 반사광 0.63, 혈색 0.68, 손과 팔은 반사광 0.48로 설정했다. 홍채·헤어와 장식은 밝기 보정에서 제외하도록 피부색을 판별한다.
+- 원래 치마와 자수는 불투명하게 유지한다. OutfitLayers는 원래 의상 정점과 본을 공유하는 세 번째 서브메시다. 겉감은 최대 7mm 띄워 그리며 오간자 알파는 주름과 시선에 따라 달라진다. 텍스처 추가 없이 셰이더에서 결을 만든다. 표시 정점 179,324개, 표시 삼각형 226,924 → 230,187개(+1.44%). 추가 투명 패스 한 번과 의상 메시 사본 비용이 있다.
+- RiverBasin4km에서 같은 자세로 6개 구도를 촬영했다. 대기 모션 190프레임은 임시 카메라와 물리를 끈 복제본을 사용했다. 빠른 이동 중 관통과 야간 조명 및 미술 검수는 사용자 테스트 대기다. 아래 228프레임 교차 결과는 Polish25 기준이다.
+- [Silk25 리그와 Magica Cloth 2 실행 기록](../../ArtSource/BlackPlum/Modular/04_review/polish25/Silk/ClothLive.txt) — 휴머노이드 Avatar와 카타나 컨트롤러 유효, 스킨 메시 40개 본 참조·바인드 포즈 수 일치. 의상과 긴 머리의 보조 본 15개에 가중치 확인. BoneCloth 5개와 공유 캡슐 7개가 이미 연결돼 프리팹은 유지했다. RiverBasin4km 플레이에서 물리를 켠 임시 복제본으로 170프레임 동안 대기→방어→대기를 요청했고 측정 구간 131프레임 모두 5그룹이 활성 실행됐다. 기존 영상은 여전히 물리를 끈 촬영본이다.
+
+[인게임 대기 모션 360도 영상](../../ArtSource/BlackPlum/Modular/04_review/polish25/Idle360.mp4) · [사선 사진](../../ArtSource/BlackPlum/Modular/04_review/polish25/Idle.jpg) — RiverBasin4km 플레이 중 임시 카메라로 Polish25의 카타나 대기 두 주기를 30fps, 190프레임으로 촬영했다. 천 물리와 HUD는 제외했다.
+
+**Polish25 후보 · 사용자 미술 검수 대기** · [단계별 전후 비교와 Unity 8시점](../../ArtSource/BlackPlum/Modular/04_review/polish25/compare.html) · [회전 영상](../../ArtSource/BlackPlum/Modular/04_review/polish25/C/Turntable.mp4) · [Blender 편집본](../../ArtSource/BlackPlum/Modular/02_blender/finish25/C/BlackPlum_retopo25.blend) · [Unity 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Polish25/BlackPlum25_Portrait.prefab)
+
+[제작 요청](../전달용/BlackPlum25_next_prompt.md)에 따라 [합격본 사본](../../ArtSource/BlackPlum/Modular/02_blender/finish25/approved/)을 분리했다. 원래 Unity 폴더의 기존 파일과 사본은 해시가 일치한다. 후보만 새 GUID를 사용하며 기존 게임 참조를 교체하지 않았다.
+
+| Unity 표시 비용 | 합격본 | 후보 | 감소율 |
+|---|---:|---:|---:|
+| 삼각형 | 229,874 | 226,924 | 1.28% |
+| 정점 | 180,871 | 179,324 | 0.86% |
+| 긴 머리 삼각형 | 48,336 | 45,386 | 6.10% |
+| 긴 머리 정점 | 25,571 | 24,024 | 6.05% |
+| 표시 메시 | 14 | 14 | 0% |
+| BC7 두 장의 Editor 메모리 합계 | 31,459,200 B | 31,459,200 B | 0% |
+
+- 얼굴과 윗머리의 편집용 사각 면을 14,889개에서 16,992개로 늘렸다. 아래 얼굴의 3,836개와 게임용 분할·UV를 보존했다. 머리 104,691삼각형·80,000정점은 동일하다. 이음부의 UV 분리와 법선·정점색·가중치를 유지했다.
+- 긴 머리의 인접 단면 중점 오차 한도 0.08/0.18/0.4mm에서 각각 920/2,950/14,940삼각형을 줄일 수 있었다. 끝단과 뿌리를 고정하고 0.18mm를 택했다. 0.4mm 시험본은 거리별 LOD 후보로만 비교했다. LOD 전환과 GPU 시간은 미검증이다.
+- 피부의 저대비 얼룩을 완화하고 홍채·입술 색과 가는 경계의 대비를 소폭 조정했다. 긴 머리의 결 방향과 하이라이트, 광택을 조정했다. Unity BC7 13/12단계 밉맵 프리뷰에서 어두운 머리의 결이 약하고 속눈썹 가장자리에 계단이 남는다. 실제 이동 시 반짝임과 이음새, TPS 플레이·천 물리 및 새 미술 품질은 사용자 테스트 대기다.
+- Blender 21자세에서 경계 최대 틈 0.000245mm, 자기 교차·의상 및 장식 교차 0건. 머리·목·긴 머리 UV 면적 0 및 겹침 0건. FBX 재수입 본 67개, Unity 스킨 메시 40개, 휴머노이드 Avatar 유효, 누락·셰이더 진단 0건.
+- [Unity 변형 검사](../../ArtSource/BlackPlum/Modular/04_review/polish25/checks.json) · [표본 기록](../../ArtSource/BlackPlum/Modular/04_review/polish25/idle-guard.txt). 격리 프리뷰에서 대기 95·방어 89·왕복 전환 44프레임을 새로 구워 31쌍씩 검사했다. 머리·목·긴 머리 자기 교차와 저고리·깃·브로치 간섭 등 7,068건 중 교차 0건, 최대 틈 0.000617mm. 각 동작 첫 표본의 세 메시 퇴화 면 0건.
+
+## 합격본 기준과 이전 검증
+
+**25번 Adult형 · Tripo 원형 유지와 광대 아래 재토폴로지** · [전후 비교와 면 배치](../../ArtSource/BlackPlum/Modular/04_review/retopo25/compare.html) · [한 장으로 본 옆선](../../ArtSource/BlackPlum/Modular/04_review/retopo25/LowerFace.png) · [아래에서 본 턱선](../../ArtSource/BlackPlum/Modular/04_review/retopo25/Cheek-70.png) · [회전 영상](../../ArtSource/BlackPlum/Modular/04_review/retopo25/Turntable.mp4) · [Unity 정면](../../ArtSource/BlackPlum/Modular/04_review/retopo25/Unity0.png) · [Unity 사선](../../ArtSource/BlackPlum/Modular/04_review/retopo25/Unity40.png) · [Unity 측면](../../ArtSource/BlackPlum/Modular/04_review/retopo25/Unity94.png)
+
+[사용자 제공 흉상](../전달용/anime%20girl%203d%20model.glb)의 얼굴, 앞머리와 정수리 표면을 직접 사용했다. 옆에서 광대 아래가 삼각형으로 패이고 귀밑에서 턱끝까지 주름처럼 보이던 구간을 원형에 다시 맞췄다. 입을 둘러싼 고리부터 양쪽 볼과 턱 아래까지 [사각 면 3,836개](../../ArtSource/BlackPlum/Modular/04_review/retopo25/Topology.png)를 배치했다. 윗머리는 같은 삼각 분할과 UV를 유지할 수 있는 곳을 [사각 면 11,053개](../../ArtSource/BlackPlum/Modular/04_review/retopo25/HairTopology.png)로 묶었다. 눈가와 가느다란 머리끝을 포함한 나머지는 삼각 면과 섞여 있다.
+
+- [Blender 편집본](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_retopo25.blend)은 얼굴을 선택한 상태로 열린다. 조각 모드에서 `face_r02`의 볼과 턱, 주변 피부, 머리카락을 면 세트로 구분했다. 원형의 눈·입·윗머리는 같은 메시이며 독립 표정이나 시선 제어용 리그는 없다. 흉상 아래의 목과 긴 머리 14다발은 저고리와 어깨에 맞춰 연결했다. `Silk11`도 다발별로 면 세트를 나눴다.
+- Unity에서는 [Portrait 프리팹](../../Assets/08.Models/Characters/BlackPlum25/BlackPlum25_Portrait.prefab)을 사용한다. [게임용 FBX](../../Assets/08.Models/Characters/BlackPlum25/BlackPlumPortrait25.fbx)는 기존 GUID `a47aa06c3891a524e83df13bd5221bd5`를 유지한다. 중복되는 옛 머리카락과 장식 렌더러 26개는 프리팹에서 껐다. FBX 단독으로 열면 이들이 함께 표시될 수 있다. 원형의 귀걸이와 머리핀, 기존 저고리의 꽃 장식을 사용한다.
+- [CharacterSilk 셰이더](../../Assets/06.Shaders/CharacterSilk.shader)의 `BakedPortrait`를 머리, 목, 긴 머리 재질에 적용했다. [머리 텍스처](../../Assets/08.Models/Characters/BlackPlum25/BlackPlumHead25.png)와 [연장부 텍스처](../../Assets/08.Models/Characters/BlackPlum25/BlackPlumLengths25.png)가 만나는 곳은 정점색, 법선, 본 가중치를 공유한다. 목과 머리카락의 절단면에 누웠던 삼각형 5개는 경계 정점을 그대로 두고 옆면으로 이어지게 분할했다.
+
+### 검증 범위
+
+[측정값과 파일 해시](../../ArtSource/BlackPlum/Modular/04_review/retopo25/checks.json)에서 부위와 동작별 수치를 확인할 수 있다. 아래 거리는 원형 정점에서 Unity용 FBX를 다시 불러온 뒤 가장 가까운 삼각 면까지 잰 값이다. 단위는 mm다. 목과 어깨에 맞춘 부분에는 이 수치를 적용하지 않는다.
+
+| 구간 | 표본 수 | 중앙값 | 95백분위 | 최댓값 |
+|---|---:|---:|---:|---:|
+| 광대 아래 중앙 | 19,454 | 0.017 | 0.053 | 0.110 |
+| 턱 아래 | 7,041 | 0.014 | 0.049 | 0.126 |
+| 얼굴 정면부 | 76,184 | 0.026 | 0.140 | 1.038 |
+| 앞머리 주변 | 214,635 | 0.036 | 0.128 | 0.688 |
+
+- Blender 5.2에서 재구성한 머리는 정점 52,564개, 삼각형 104,691개다. UV 분리 후 Unity 머리는 정점 80,000개다. 재수입한 FBX에서 비정상 모서리와 퇴화 면은 없었다. 머리·목·긴 머리의 편집본과 게임용 메시에서 UV 겹침 및 면적 0인 UV가 없었다. 고개를 돌리고 숙인 21자세에서 자기 교차와 의상·장식 8개와의 교차는 0건, 경계 751점의 최대 틈은 0.00025mm 이하다.
+- Unity 프리뷰에서 휴머노이드 Avatar 유효, 본 67개, 스킨 메시 40개, 누락 스크립트·본과 셰이더 진단 0건을 확인했다. 표시 메시 14개의 삼각형 합계는 **229,874개**다. 전체 FBX는 238,934개로 이전의 144,791개보다 늘었다. LOD와 기기별 성능은 확인하지 않았다.
+- Unity 프리뷰의 대기 95프레임과 방어 89프레임을 30fps로, 양방향 전환 44프레임을 60fps로 표본 추출했다. 각 프레임에 `BakeMesh`로 구한 정점을 사용했다. 인접 삼각형은 제외하고 머리·목·긴 머리의 자기 교차와 서로의 교차, 저고리·겹깃·브로치 각 부분과의 교차, 저고리와 겹깃의 교차를 검사했다. 31쌍 × 228프레임에서 교차 0건, 경계와 UV 분리점의 최대 간격 0.00062mm 이하다. 실시간 천 물리는 포함하지 않았다.
+- 대기·방어 184프레임은 마지막 경계 수정 뒤 다시 추출했다. 수정 전후 FBX의 본 67개와 정점 155,017개의 위치·가중치가 같고, Unity의 대응 정점 좌표도 184프레임 모두 일치했다. 전환 44프레임은 수정 직전의 Unity 좌표에 최종 삼각 분할을 적용해 다시 검사했다. Unity 사진은 경계 5곳의 대각선 수정 전, Blender 사진과 회전 영상은 수정 후다.
+- **사용자 테스트 대기** · 실제 TPS 카메라와 플레이, 실시간 천 물리. 새 텍스처의 미술 검수는 개선 후 별도로 진행한다. Player와 Addressables 빌드는 실행하지 않았다.
+
+### 편집본과 재생성
+
+[조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/retopo25/build.py)는 [이전 편집본](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_tripo25.blend), [재구성한 표면과 UV](../../ArtSource/BlackPlum/Modular/02_blender/retopo25/shape.npz), 같은 폴더의 텍스처 2장을 입력으로 사용한다. `02_blender`에서 `blender -b BlackPlum_tripo25.blend --python-exit-code 1 -P retopo25/build.py -- verify`로 검사한다. `verify editable`은 편집본만, `verify export`는 편집본과 [내보낸 FBX](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlumRetopo25.fbx)를 다시 쓴다. Unity 경로에 자동으로 복사하지 않는다. 이전 [FBX, 프리팹과 재질](../../ArtSource/BlackPlum/Modular/02_blender/retopo25/Before/)은 별도 보관한다. 아트 파일과 검수 자료는 로컬 보관 대상이다.
+
+## 이전 Tripo 참고 조형
+
+**25번 Adult형 · Tripo 참고 조형** · [Unity 전후 비교](../../ArtSource/BlackPlum/Modular/04_review/tripo25/compare.html) · [정면](../../ArtSource/BlackPlum/Modular/04_review/tripo25/After0.png) · [사선](../../ArtSource/BlackPlum/Modular/04_review/tripo25/After40.png) · [측면](../../ArtSource/BlackPlum/Modular/04_review/tripo25/After94.png) · [대기](../../ArtSource/BlackPlum/Modular/04_review/tripo25/Pose0.png) · [방어](../../ArtSource/BlackPlum/Modular/04_review/tripo25/Pose1.png)
+
+[사용자 제공 흉상](../전달용/anime%20girl%203d%20model.glb)의 정점 투영과 제공 이미지를 참고해 눈의 세로 폭, 코끝, 입 폭, 턱 길이와 볼 윤곽을 조정했다. 가르마를 올리고 앞머리를 눈 사이로 갈라지게 만들었으며 옆머리의 외곽 폭을 줄였다. 기존 체형·의상·재질과 본을 유지했다.
+
+[편집본](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_tripo25.blend) · [이전 FBX 백업](../../ArtSource/BlackPlum/Modular/02_blender/BeforeTripoPortrait25.fbx) · [Unity 프리팹](../../Assets/08.Models/Characters/BlackPlum25/BlackPlum25_Portrait.prefab). 아래 스크립트로 Blender 5.2에서 `-b BlackPlum_finish25.blend --python-exit-code 1 -P portrait25.py -- tripo verify export`를 실행하고 같은 폴더의 BlackPlumTripo25.fbx를 기존 BlackPlumPortrait25.fbx에 복사했다. 메타와 GUID는 유지했다. 아트 파일은 로컬 보관한다.
+
+- Blender에서 목 경계 58점과 회전 21자세의 기존 5쌍 교차 검사를 통과했다. 기본 자세에서 꽃잎과 머리카락 교차 0건. 핀 고정축은 제외했다. FBX 재수입 결과 본 67개, 메시 40개, 삼각형 144,791개다.
+- Unity에서 휴머노이드 Avatar 유효성, 렌더러 40개의 메시·본 수와 누락 본을 확인했다. 대기와 방어는 각 클립 중간 한 자세씩 BakeMesh로 확인했다. 측면에서는 가느다란 앞머리 끝에 계단 현상이 보인다. 이전 228장 연속 검사는 이번 조형에 재실행하지 않았다. 천 물리, 전환 중 관통, 실제 TPS 플레이와 미술 검수는 **사용자 테스트 대기**다.
+
+## 이전 Portrait 기준과 검증 기록
+
 **25번 Adult형 · 얼굴·헤어·저고리 개선본** · [기존 착의본·Arin과 비교](../../ArtSource/BlackPlum/Modular/04_review/portrait25/compare.html) · [정면](../../ArtSource/BlackPlum/Modular/04_review/portrait25/Front.png) · [사선](../../ArtSource/BlackPlum/Modular/04_review/portrait25/Turn.png) · [뒷머리](../../ArtSource/BlackPlum/Modular/04_review/portrait25/Rear.png) · [필드 전신](../../ArtSource/BlackPlum/Modular/04_review/portrait25/Field.png) · [필드 상체](../../ArtSource/BlackPlum/Modular/04_review/portrait25/FieldPortrait.png) · [방어](../../ArtSource/BlackPlum/Modular/04_review/portrait25/GuardDetail.png)
 
 [기준 체형](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy25.blend)과 피부 원본, 21~24번 비교본은 유지했다. 25번의 [기존 착의본](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_finish25.blend)을 바탕으로 [편집본](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait25.blend)과 [검사·내보내기 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/portrait25.py)를 만들었다. 원본 메시 섬 순서를 사용한다. Blender 5.2에서 `-b BlackPlum_finish25.blend --python-exit-code 1 -P portrait25.py -- verify export`로 실행한다.

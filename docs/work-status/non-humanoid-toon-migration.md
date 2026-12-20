@@ -170,8 +170,8 @@ Graph는 Lava(UV0) + Snow(UV0×0.05×Time)×Lava.R을 발광에 합산한다. �
 Ent 알베도는 잎 주변만 알파 0인 단일 아틀라스라 Opaque 재질에서 잎 카드 배경이 검게 그려졌다. 위의 "Opaque 유지·queue 1970 보존" 결정은 Ent에 한해 대체한다.
 
 - 툰 복제본 2종(`Ent_1_Material_1b1b8b73`, `Ent_2_Material_849d00f1`): `lilToonCutoutOutline`, Cutoff 0.5, AlphaMaskMode 0(Replace 상태면 알파가 1로 덮여 잘리지 않음), queue 2420/2450.
-- `LakeWorld_Ent_*` 4종(툰 전환에서 빠져 URP/Lit 원본을 직접 참조)은 `Assets/11.Material/Ent/Ent_{1,2}_Material_LeafClip.mat` 복제본(Alpha Clip, queue 2420/2450)으로 교체했다. 구매 원본 재질은 그대로다. 프리팹은 Git 추적 밖이라 교체 전 사본을 `output/ent-leaf-fix/backup/`에 두었다.
-- 확인: Editor 프리뷰 렌더로 V1 정면, V2 앞·뒤, LakeWorld Lv15·Elite 정면. 실제 플레이의 근접 디더·사망 디졸브·원거리 잎은 `사용자 테스트 대기`.
+- `LakeWorld_Ent_*` 4종(툰 전환에서 빠져 URP/Lit 원본을 직접 참조)은 위 툰 복제본으로 교체했다(2026-12-19, 프리팹당 29슬롯. Lv03·15·20은 Ent_1, Elite는 Ent_2). 구매 원본 재질은 그대로다. 프리팹은 Git 추적 밖이라 교체 전 사본을 `output/ent-leaf-fix/backup/`에 두었다.
+- 확인: Editor 프리뷰 렌더로 V1 정면, V2 앞·뒤, LakeWorld Lv15·Elite 툰 정면. 실제 플레이의 근접 디더·사망 디졸브·원거리 잎은 `사용자 테스트 대기`.
 
 ## 부산물·인계
 

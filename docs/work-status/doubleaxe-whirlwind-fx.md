@@ -7,7 +7,7 @@
 | 입력 | 실행 모션과 연출 범위 |
 |---|---|
 | 일반 스킬 `DoubleAxe.Ability` | [Hwarin_WhirlwindSkill](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Hwarin_WhirlwindSkill.asset) 0.87~1.78초. 도끼 끝의 높이·각도에 맞춘 청회색 바람 두 줄기. |
-| 궁극기 `DoubleAxe.Ultimate` | [Hwarin_Ultimate](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Hwarin_Ultimate.asset) 0.79~3.62초. 반복 불꽃 호 다섯 개를 금빛 바람 세 줄기로 교체했다. 기존 바닥 먼지와 4.07초 마무리 충격을 함께 사용한다. |
+| [일반 스킬로 이관](weapon-signature/PER_CHARACTER_REBUILD.md#화린-양날도끼) `Hwarin.Inferno` | [Hwarin_Ultimate](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Hwarin_Ultimate.asset) 0.79~3.62초. 반복 불꽃 호 다섯 개를 금빛 바람 세 줄기로 교체했다. 기존 바닥 먼지와 4.07초 마무리 충격을 함께 사용한다. |
 
 [화린 무기 바인딩](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Hwarin_WeaponMotions.asset)이 두 모션을 해석한다. 일반 스킬은 공유 모션을 복제해 화린 모델의 `Hips` 본에 맞췄다. 기존 `BeginParticleEvent`가 회전 중 본을 따라가고 이벤트 종료·중단 시 인스턴스를 제거한다. 피해·판정·클립·캔슬·카메라 데이터는 기존 값을 사용한다.
 

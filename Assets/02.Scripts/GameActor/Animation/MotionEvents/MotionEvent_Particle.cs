@@ -26,6 +26,8 @@ namespace UPlayGround.Data.Event
         public float particleLifeTime = 0f;
         [Tooltip("비부착 생성 위치를 아래 지면에 맞춥니다. 지면이 없으면 생성하지 않습니다.")]
         public bool projectToGround;
+        [Tooltip("비부착 효과를 현재 공격으로 맞힌 대상의 위치에 생성한다. 대상이 없으면 기존 오프셋을 쓴다.")]
+        public bool useCurrentHitTarget;
         [Tooltip("플레이어 주변 생성 거리(최소·최대). 최대가 0이면 기존 생성점을 사용한다.")]
         public Vector2 playerGroundRadius;
         [Min(0.01f)] public float groundProbeDistance = 2f;
@@ -94,6 +96,12 @@ namespace UPlayGround.Data.Event
             else
             {
                 Vector3 worldPos = spawnPoint.position + spawnPoint.TransformDirection(offset);
+                if (useCurrentHitTarget && !useStagePresentation)
+                {
+                    var victim = SignatureMotionEventTarget.ResolvePlayer(target)?.GetCombat()?.CurrentAttackData?.hitTarget;
+                    if (victim != null && victim.activeInHierarchy)
+                        worldPos = victim.transform.position;
+                }
                 Quaternion baseRot = useSpawnRotation ? spawnPoint.rotation : Quaternion.identity;
                 Quaternion finalRot = baseRot * Quaternion.Euler(rotationOffset);
 

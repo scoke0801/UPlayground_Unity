@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da1d9ec314ca4058b30cca730609487e, type: 3}
   m_Name: GreatSword_CrossFall
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.CameraSnapshotProfile
-  sequenceName: 대검 교차 참격과 낙하
+  sequenceName: "\uB300\uAC80 \uAD50\uCC28 \uCC38\uACA9\uACFC \uB099\uD558"
   useUnscaledTime: 0
   restorePreviousModeOnFinish: 1
   lockCameraInput: 1
@@ -20,6 +20,15 @@ MonoBehaviour:
   applyFirstShotImmediately: 1
   useCollision: 0
   entryBlendDuration: 0
+  returnHoldDuration: 0.2
+  returnBlendDuration: 0.6
+  keepFinalViewDirection: 0
+  returnBehindTarget: 1
+  suppressPlayerActions: 0
+  splitStart: 0
+  splitDuration: 0
+  splitGap: 0
+  splitAngle: 0
   entryBlendCurve:
     serializedVersion: 2
     m_Curve:
@@ -60,7 +69,7 @@ MonoBehaviour:
     actorId: 
     socketType: 0
   shots:
-  - shotName: 진입
+  - shotName: "\uC9C4\uC785"
     space: 1
     position: {x: 2.57, y: 1.01, z: 2.42}
     rotationEuler: {x: 1.6544, y: -132.07332, z: 0}
@@ -93,7 +102,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 낮은자세
+  - shotName: "\uB0AE\uC740\uC790\uC138"
     space: 1
     position: {x: 2.28, y: 0.76, z: 1.91}
     rotationEuler: {x: -0.1985, y: -127.82275, z: 0}
@@ -126,10 +135,10 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 응시
+  - shotName: "\uC751\uC2DC"
     space: 1
     position: {x: 0.94, y: 1.17, z: 1.45}
-    rotationEuler: {x: 2.51113, y: -143.91984, z: -3}
+    rotationEuler: {x: 2.51113, y: -143.91985, z: -3}
     fieldOfView: 30
     duration: 0.4666667
     blendCurve:
@@ -159,7 +168,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 당기기
+  - shotName: "\uB2F9\uAE30\uAE30"
     space: 1
     position: {x: 0.56, y: 1.29, z: 1.51}
     rotationEuler: {x: 4.69375, y: -157.4706, z: 1}
@@ -192,7 +201,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 반동
+  - shotName: "\uBC18\uB3D9"
     space: 1
     position: {x: 0.52, y: 1.24, z: 1.54}
     rotationEuler: {x: 3.87926, y: -159.35301, z: 3}
@@ -225,7 +234,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 전환
+  - shotName: "\uC804\uD658"
     space: 1
     position: {x: 3.33, y: 0.75, z: -1.44}
     rotationEuler: {x: -5.57847, y: -64.61685, z: 5}
@@ -258,7 +267,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 내리베기
+  - shotName: "\uB0B4\uB9AC\uBCA0\uAE30"
     space: 1
     position: {x: 2.43, y: 0.59, z: -2.94}
     rotationEuler: {x: -2.51437, y: -34.16752, z: 2}
@@ -291,7 +300,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 역베기
+  - shotName: "\uC5ED\uBCA0\uAE30"
     space: 1
     position: {x: 1.73, y: 0.53, z: -3.26}
     rotationEuler: {x: -3.8366, y: -24.47803, z: -3}
@@ -324,7 +333,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 회전
+  - shotName: "\uD68C\uC804"
     space: 1
     position: {x: 3.36, y: 0.67, z: -0.31}
     rotationEuler: {x: -10.01664, y: -81.53595, z: -3}
@@ -357,7 +366,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 전개
+  - shotName: "\uC804\uAC1C"
     space: 1
     position: {x: 2.14, y: 0.67, z: 1.89}
     rotationEuler: {x: -6.45658, y: -128.62714, z: 0}
@@ -390,7 +399,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 모으기
+  - shotName: "\uBAA8\uC73C\uAE30"
     space: 1
     position: {x: 1.64, y: 0.5, z: 2.02}
     rotationEuler: {x: -10.41628, y: -139.05101, z: -3}
@@ -423,7 +432,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 도약
+  - shotName: "\uB3C4\uC57D"
     space: 1
     position: {x: 3.5, y: 0.4, z: 0.85}
     rotationEuler: {x: -22.21291, y: -101.78136, z: 5}
@@ -456,7 +465,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 정점
+  - shotName: "\uC815\uC810"
     space: 1
     position: {x: 3.72, y: 0.53, z: -0.51}
     rotationEuler: {x: -22.51693, y: -79.19447, z: 4}
@@ -489,7 +498,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 낙하
+  - shotName: "\uB099\uD558"
     space: 1
     position: {x: 3.7, y: 0.48, z: -0.96}
     rotationEuler: {x: -18.0988, y: -68.46608, z: 0}
@@ -522,7 +531,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 충격
+  - shotName: "\uCDA9\uACA9"
     space: 1
     position: {x: 3.34, y: 0.4, z: -1.22}
     rotationEuler: {x: -4.61208, y: -57.35156, z: -4}
@@ -555,7 +564,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 잔향
+  - shotName: "\uC794\uD5A5"
     space: 1
     position: {x: 3.54, y: 0.53, z: -1.43}
     rotationEuler: {x: -3.23704, y: -56.53462, z: 0}
@@ -588,7 +597,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 이탈
+  - shotName: "\uC774\uD0C8"
     space: 1
     position: {x: 2.98, y: 0.55, z: -2.23}
     rotationEuler: {x: -3.6352, y: -44.52334, z: 0}
@@ -621,7 +630,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 복귀
+  - shotName: "\uBCF5\uADC0"
     space: 1
     position: {x: 1.38, y: 1.79, z: -3.84}
     rotationEuler: {x: 8.18404, y: -16.23235, z: 0}

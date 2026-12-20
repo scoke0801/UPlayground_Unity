@@ -24,10 +24,10 @@ MonoBehaviour:
           heatImpulse: 0
           waterImpulse: 0
         receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.120000005
-        damage: 24.240002
-        poiseDamage: 16.32
-        breakDamage: 10.8
+        imbuedHeatWeight: 0.3
+        damage: 60.6
+        poiseDamage: 40.8
+        breakDamage: 27
         projectileDefinition: {fileID: 0}
         reactionType: 1
         reactionDuration: 0

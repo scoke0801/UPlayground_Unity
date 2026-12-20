@@ -20,6 +20,15 @@ MonoBehaviour:
   applyFirstShotImmediately: 1
   useCollision: 0
   entryBlendDuration: 0
+  returnHoldDuration: 0.2
+  returnBlendDuration: 0.7
+  keepFinalViewDirection: 0
+  returnBehindTarget: 1
+  suppressPlayerActions: 0
+  splitStart: 0
+  splitDuration: 0
+  splitGap: 0
+  splitAngle: 0
   entryBlendCurve:
     serializedVersion: 2
     m_Curve:
@@ -128,7 +137,7 @@ MonoBehaviour:
     keepLookAtTargetDuringBlend: 0
   - shotName: Tempest42
     space: 1
-    position: {x: 0.3, y: 0.97, z: -3.0}
+    position: {x: 0.3, y: 0.97, z: -3}
     rotationEuler: {x: 2.4393, y: -3.8568, z: 0}
     fieldOfView: 41.112
     duration: 0.7

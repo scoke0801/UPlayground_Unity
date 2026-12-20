@@ -9,6 +9,7 @@ namespace UPlayGround.CameraSystem
     /// </summary>
     public class CameraDirector
     {
+
         private readonly Dictionary<CameraModeType, ICameraBehavior> _modes = new Dictionary<CameraModeType, ICameraBehavior>();
         private readonly Stack<ICameraBehavior> _modeStack = new Stack<ICameraBehavior>();
         private readonly CameraContext _context;
@@ -94,25 +95,34 @@ namespace UPlayGround.CameraSystem
             _returnTarget = null;
             if (previousMode.ModeType == CameraModeType.InGame &&
                 CurrentMode is CameraSnapshotSequenceBehavior snapshot &&
-                snapshot.IsCompleted && snapshot.ActiveProfile != null &&
+                snapshot.ActiveProfile != null &&
                 _context.Target != null && _context.MainCamera != null)
             {
                 var profile = snapshot.ActiveProfile;
                 var camera = _context.MainCamera;
-                if (profile.keepFinalViewDirection)
+                // 중단(피격 등)은 연출 구도를 붙잡거나 시점을 바꾸지 않고 짧게만 되돌린다.
+                bool finishing = snapshot.IsFinishing;
+                if (finishing && profile.returnBehindTarget)
+                {
+                    _context.State.CurrentYaw = _context.Target.eulerAngles.y;
+                }
+                else if (finishing && profile.keepFinalViewDirection)
                 {
                     // 연출 종료 후에도 마지막 카메라가 향한 방향에서 조작을 이어간다.
                     Vector3 angles = camera.transform.eulerAngles;
                     _context.State.CurrentYaw = angles.y;
                     _context.State.CurrentPitch = Mathf.DeltaAngle(0f, angles.x);
                 }
-                if (profile.returnBlendDuration > 0f)
+                float duration = finishing
+                    ? profile.returnBlendDuration
+                    : Mathf.Min(profile.returnBlendDuration, profile.interruptedReturnDuration);
+                if (duration > 0f)
                     _returnTarget = _context.Target;
                 _returnRotation = camera.transform.rotation;
                 _returnLocalOffset = Quaternion.Inverse(_returnRotation) * (camera.transform.position - _context.Target.position);
                 _returnFov = camera.fieldOfView;
-                _returnElapsed = -profile.returnHoldDuration;
-                _returnDuration = profile.returnBlendDuration;
+                _returnElapsed = finishing ? -profile.returnHoldDuration : 0f;
+                _returnDuration = duration;
                 _returnUnscaled = profile.useUnscaledTime;
             }
             CurrentMode?.OnExit(_context);

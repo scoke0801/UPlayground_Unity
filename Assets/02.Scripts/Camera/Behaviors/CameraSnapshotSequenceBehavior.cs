@@ -38,6 +38,13 @@ namespace UPlayGround.CameraSystem
         public int ActivePriority => _profile != null ? _profile.priority : 0;
         public bool IsCompleted => _completed;
 
+        /// <summary>
+        /// 완료했거나 마지막 샷을 재생 중인지. 모션 이벤트 길이가 시퀀스 길이와 같으면 한 프레임 차이로
+        /// 외부 정지가 먼저 올 수 있어, 마지막 샷 중의 정지는 정상 종료로 본다.
+        /// </summary>
+        public bool IsFinishing => _completed
+            || (_profile != null && _profile.shots != null && _shotIndex >= _profile.shots.Count - 1);
+
         public void OnEnter(CameraContext context, CameraModeEnterParams enterParams)
         {
             // 같은 모드에서 시퀀스가 교체되면 OnExit 없이 재진입한다.

@@ -138,6 +138,10 @@ namespace UPlayGround.Data
         [Min(0f)] public float returnHoldDuration;
         [Min(0f)] public float returnBlendDuration;
         public bool keepFinalViewDirection;
+        /// <summary>복귀 시 시전 전 시점 대신 대상 캐릭터의 등 뒤로 돌아온다. 마지막 시선 유지보다 우선한다.</summary>
+        public bool returnBehindTarget;
+        /// <summary>마지막 샷 전에 중단됐을 때의 최대 복귀 시간. 복귀 시간이 0이면 쓰지 않는다.</summary>
+        [Min(0f)] public float interruptedReturnDuration = 0.2f;
         public bool suppressPlayerActions;
         [Min(0f)] public float splitStart;
         [Min(0f)] public float splitDuration;

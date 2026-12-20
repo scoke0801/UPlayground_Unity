@@ -20,6 +20,15 @@ MonoBehaviour:
   applyFirstShotImmediately: 1
   useCollision: 0
   entryBlendDuration: 0
+  returnHoldDuration: 0.1
+  returnBlendDuration: 0.45
+  keepFinalViewDirection: 0
+  returnBehindTarget: 1
+  suppressPlayerActions: 0
+  splitStart: 0
+  splitDuration: 0
+  splitGap: 0
+  splitAngle: 0
   entryBlendCurve:
     serializedVersion: 2
     m_Curve:
@@ -44,7 +53,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  returnBlendDuration: 0.26
   playbackSpeed: 1
   priority: 0
   interruptPolicy: 0

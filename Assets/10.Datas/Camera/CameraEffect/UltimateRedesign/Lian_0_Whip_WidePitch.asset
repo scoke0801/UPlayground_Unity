@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Camera::UPlayGround.Data.RotationCameraEffectData
   effectKey: UltimateRedesign.Lian.0.1
   priority: 20
-  duration: 2.4333334
+  duration: 3.4
   blendInDuration: 0.16
   blendOutDuration: 0.24
   blendInCurve:

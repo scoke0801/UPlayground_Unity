@@ -2,6 +2,7 @@ using UnityEngine;
 using UPlayGround.Ability.Core;
 using UPlayGround.Ability.UPlayGround;
 using UPlayGround.Data.EnumType;
+using UPlayGround.Data.Event;
 using UPlayGround.Animation;
 using UPlayGround.Components;
 using UPlayGround.Data;
@@ -96,6 +97,7 @@ namespace UPlayGround.State
         private PlayerActorAnimator _playerActorAnimator;
 
         // 호밍 타겟 (Motion Warp + 회전 보정 공통)
+        private Transform _ultimateTarget;
         private Transform _homingTarget;
         private Transform _dodgeCounterTarget;
         private MotionWarpController _motionWarp;
@@ -117,6 +119,71 @@ namespace UPlayGround.State
 
         internal bool IgnoresEnemyBody(Collider collider)
             => _enemyBodyPassThroughSource != null && collider.gameObject.layer == _enemyBodyLayer;
+
+        private AttackExcursionEvent _excursion;
+        private Vector3 _excursionStart;
+        private Vector3 _excursionForward;
+        private float _excursionDistance;
+        private readonly System.Collections.Generic.List<Renderer> _hiddenMeshes = new();
+        private bool _excursionHidden;
+
+        internal void BeginExcursion(AttackExcursionEvent source)
+        {
+            SetExcursionHidden(false);
+            _excursion = source;
+            _excursionStart = motor.TransientPosition;
+            _excursionForward = Vector3.ProjectOnPlane(motor.TransientRotation * Vector3.forward, motor.CharacterUp).normalized;
+            _excursionForward = Quaternion.AngleAxis(source.yawDegrees, motor.CharacterUp) * _excursionForward;
+            _excursionDistance = 0f;
+        }
+
+        internal void UpdateExcursion(AttackExcursionEvent source, float distance, bool hidden)
+        {
+            if (!ReferenceEquals(_excursion, source)) return;
+            _excursionDistance = distance;
+            SetExcursionHidden(hidden);
+        }
+
+        // 파티클과 판정은 계속 실행하고, 이미 다른 이유로 가려진 메시의 상태는 건드리지 않는다.
+        private void SetExcursionHidden(bool hidden)
+        {
+            if (_excursionHidden == hidden) return;
+            _excursionHidden = hidden;
+            if (hidden)
+            {
+                gameActor.GetComponentsInChildren(false, _hiddenMeshes);
+                for (int i = _hiddenMeshes.Count - 1; i >= 0; --i)
+                {
+                    var mesh = _hiddenMeshes[i];
+                    if (mesh.forceRenderingOff || !(mesh is MeshRenderer || mesh is SkinnedMeshRenderer))
+                        _hiddenMeshes.RemoveAt(i);
+                    else
+                        mesh.forceRenderingOff = true;
+                }
+                return;
+            }
+            foreach (var mesh in _hiddenMeshes)
+                if (mesh) mesh.forceRenderingOff = false;
+            _hiddenMeshes.Clear();
+        }
+
+        internal void EndExcursion(AttackExcursionEvent source)
+        {
+            if (ReferenceEquals(_excursion, source))
+            {
+                SetExcursionHidden(false);
+                _excursion = null;
+            }
+        }
+
+        // 밀려나거나 벽에 막혔을 때도 누적 속도 대신 실제 위치에서 남은 거리만 이동한다.
+        private Vector3 GetExcursionVelocity(float deltaTime)
+        {
+            if (deltaTime <= 0f) return Vector3.zero;
+            Vector3 target = _excursionStart + _excursionForward * _excursionDistance;
+            Vector3 remaining = Vector3.ProjectOnPlane(target - motor.TransientPosition, motor.CharacterUp);
+            return Vector3.ClampMagnitude(remaining / deltaTime, Mathf.Max(0f, _excursion.maxSpeed));
+        }
 
         private object _inputMovementSource;
         private float _inputMovementSpeedMultiplier;
@@ -566,6 +633,8 @@ namespace UPlayGround.State
 
         public override void OnExit(GameActorState toState)
         {
+            SetExcursionHidden(false);
+            _excursion = null;
             EndInputMovement(_inputMovementSource);
             EndGravityOverride(_gravityOverrideSource);
             if (toState?.StateId == ActorStateId.Dodge && motor.GroundingStatus.IsStableOnGround)
@@ -577,6 +646,7 @@ namespace UPlayGround.State
             // 공격 종료 시 열린 채 남은 캔슬 윈도우 정리(다음 상태로 누수 방지).
             _combat.ResetCancelWindows();
             _combat.ClearHitTargets();
+            _combat.EndMotionUltimate();
             gameActor.Animator.OnMotionSetCompleted -= ChangeToNextState;
             _playerActorAnimator.IsOpenedComboWindow = false;
             gameActor.Animator.MotionTimelineSpeed = 1f;
@@ -779,6 +849,7 @@ namespace UPlayGround.State
                 _abilityExecutionHandle = default;
             }
             _combat.ClearHitTargets();
+            _combat.EndMotionUltimate(completed: true);
             _attackTimer = 0f;
             _hasActiveHitFired = false;
             _lastActiveHitEndTime = -1f;
@@ -893,6 +964,7 @@ namespace UPlayGround.State
 
         private MotionSetAsset GetMotion()
         {
+            _ultimateTarget = null;
             // 강제 입력은 AttackState 진입을 확정한 최초 공격에만 적용한다.
             // 막타 뒤 pending 입력으로 새 체인을 시작하면 같은 상태 인스턴스에서 후속 콤보도
             // 재생되므로, 필드를 계속 참조하면 승인된 2타 이후에도 매번 1타(false)로 실행된다.
@@ -1023,6 +1095,10 @@ namespace UPlayGround.State
                 if (playerActor.Abilities != null
                     && playerActor.Abilities.HasPlayerAbility((PlayerSkillSlot)i))
                 {
+                    // 입력 예약과 실제 발동 사이에 적이 죽을 수 있다. 실패 시 기본 공격도 시작하지 않는다.
+                    bool ultimate = (PlayerSkillSlot)i == PlayerSkillSlot.Ultimate;
+                    Transform target = ultimate ? _combat.FindUltimateTarget() : null;
+                    if (ultimate && target == null) return null;
                     bool grounded = playerController.Motor == null
                                     || playerController.Motor.GroundingStatus.IsStableOnGround;
                     AbilityActivationResult prepareResult =
@@ -1057,7 +1133,12 @@ namespace UPlayGround.State
                     }
 
                     _abilityExecutionHandle = prepared;
-                    if ((PlayerSkillSlot)i == PlayerSkillSlot.Ultimate) _combat.BeginMotionUltimate();
+                    if (ultimate)
+                    {
+                        _ultimateTarget = target;
+                        _combat.FaceUltimateTarget(target);
+                        _combat.BeginMotionUltimate();
+                    }
                     return _currentAttack.motionAsset;
                 }
 
@@ -1079,10 +1160,11 @@ namespace UPlayGround.State
         {
             // 0초 이벤트보다 먼저 빈 선택까지 확정한다. 콤보도 같은 진입점을 사용한다.
             _motionWarp.EndMotionWarpForStateExit();
-            _motionWarp.BeginTargetLock(CameraManager.Instance.GetLockOnTarget() != null
+            _motionWarp.BeginTargetLock(_ultimateTarget != null || CameraManager.Instance.GetLockOnTarget() != null
                 ? Vector3.zero : playerController.MoveInputVector, alignSelectedTarget: true);
-            Transform selectedAttackTarget = FindHomingTarget(motionAsset);
-            _homingTarget = _combat.GetAttackWarpTarget(selectedAttackTarget, _combat.AttackAssistSearchRange);
+            Transform selectedAttackTarget = _ultimateTarget != null ? _ultimateTarget : FindHomingTarget(motionAsset);
+            _homingTarget = _ultimateTarget != null ? _ultimateTarget
+                : _combat.GetAttackWarpTarget(selectedAttackTarget, _combat.AttackAssistSearchRange);
             _motionWarp.SetTarget(_homingTarget);
             // 상체·투사체 조준 사거리는 지상 발 위치 보정의 접근 반경과 다르다.
             _playerActorAnimator?.SetWeaponAimTarget(selectedAttackTarget);
@@ -1154,6 +1236,8 @@ namespace UPlayGround.State
             ApplyAttackSpeed();
 
             Vector3 rootVelocity = gameActor.Animator.GetRootMotionStepVelocity(deltaTime);
+            if (_excursion != null && !_combat.IsMotionWarping)
+                rootVelocity = GetExcursionVelocity(deltaTime);
             currentVelocity = _motionWarp.EvaluateVelocity(
                 rootVelocity,
                 motor.TransientPosition,

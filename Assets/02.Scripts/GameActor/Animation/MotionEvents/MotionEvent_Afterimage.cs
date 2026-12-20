@@ -317,12 +317,15 @@ namespace UPlayGround.Data.Event
 
                 foreach (var renderer in source.GetComponentsInChildren<Renderer>(includeInactive: false))
                 {
-                    if (renderer == null || renderer is ParticleSystemRenderer)
+                    // 궤적·선·입자는 복제할 메시가 없다. 파괴된 Unity 객체도 실제 null과 함께 거른다.
+                    if (renderer == null || renderer is not (SkinnedMeshRenderer or MeshRenderer))
                         continue;
 
                     var skinnedMeshRenderer = renderer as SkinnedMeshRenderer;
-                    var meshFilter = skinnedMeshRenderer == null ? renderer.GetComponent<MeshFilter>() : null;
-                    var mesh = skinnedMeshRenderer != null ? skinnedMeshRenderer.sharedMesh : meshFilter?.sharedMesh;
+                    MeshFilter meshFilter = null;
+                    if (skinnedMeshRenderer == null && !renderer.TryGetComponent(out meshFilter))
+                        continue;
+                    var mesh = skinnedMeshRenderer != null ? skinnedMeshRenderer.sharedMesh : meshFilter.sharedMesh;
                     if (mesh == null) continue;
                     var materials = VisibleSlots(renderer.sharedMaterials, mesh.subMeshCount);
                     if (materials.Count == 0)

@@ -46,6 +46,19 @@ MonoBehaviour:
     layoutPosition: {x: 900, y: -300}
     effects:
     - rid: 8000000000000000213
+  - nodeId: Honoka.Special.Inferno
+    displayNameKey: 불꽃 회오리
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: 도끼를 휘두르며 다섯 번 돌고 힘껏 내려찍는다.
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 1350, y: -300}
+    effects:
+    - rid: 9100000000000000015
   - nodeId: Honoka.Survival.IronBlood
     displayNameKey: "\uAC15\uCCA0\uC758 \uD53C"
     categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
@@ -555,3 +568,9 @@ MonoBehaviour:
         kind: 2
         operation: 1
         valuePerRank: -0.04
+    - rid: 9100000000000000015
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Hwarin.Inferno
+        unlockedLabel: 불꽃 회오리
+        grantedByDefault: 1

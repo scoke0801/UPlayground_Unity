@@ -2,6 +2,107 @@
 
 2026-11-25 사용자 승인으로 시작. [설계 정본](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · [이전 제작 이력](MOTION_PRODUCTION.md) · [전투 위키](../../wiki/combat.md).
 
+## 화린 양날도끼
+
+[클로즈업과 올려치기 비교](../evidence/hwarin-solar/Hwarin-FlameLift.mp4)는 왼쪽이 수정 전, 오른쪽이 수정 후다. 클로즈업은 0.5배속, 올려치기는 0.25배속이다. 기존 1.7초의 날 끝 섬광을 [자루 불꽃](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Hwarin_SolarKindle.prefab)으로 교체했다. Cartoon FX Remaster의 CFXR Fire에서 불꽃과 불씨만 파생해 1.60~3.03초에 DoubleAxe를 따라간다. 공중 섬광은 유지했다.
+
+RiverBasin4km에서 화린이 양날도끼를 들고 훈련 표적 약 2m 앞에서 궁극기를 쓴다. 얼굴을 가리지 않고 불꽃이 자루에서 솟는지, 낮은 수평 베기에서 무릎을 펴고 날을 세워 뛰어오를 때 손이 튀거나 도끼가 멈추지 않는지 확인한다. 30·60fps 적중과 30fps 헛스윙을 촬영했고 대기 복귀 후 자루 불꽃은 0개였다. 강제 중단 시 잔류와 GPU 부하, 장시간 플레이 및 동작의 자연스러움은 사용자 테스트 대기.
+
+[인게임 60fps](../evidence/hwarin-solar/Hwarin-SolarFall60.mp4) · [흔들림 비교 0.25배속](../evidence/hwarin-solar/Hwarin-Stability.mp4)에서 왼쪽은 수정 전, 오른쪽은 수정 후다. 비교본은 공격 시작을 기준으로 88~219프레임을 4배 길게 재생한다. 영상 보간은 하지 않았다.
+
+[파지 처리](../../../Assets/02.Scripts/GameActor/Component/Player/PlayerEquipment.GripOffsets.cs)는 손이 단독으로 무기를 제어할 때 본 평가 후 받은 파지 표본을 즉시 적용한다. 회전 베기와 복귀 구간의 팔 곡선도 다듬었다. [이전 기록](../evidence/hwarin-solar/Hwarin-BeforeSync.txt)과 30fps 적중 기록에서 공격 시작을 0으로 두고 캐릭터 기준 도끼날 위치를 비교했다. 108~136프레임은 한 프레임 이동 벡터의 연속 차이 최댓값이 38.1cm에서 17.3cm로 줄었다. 프레임 간 최대 이동은 공중 156~175에서 11→5.8cm, 복귀 196~207에서 49.7→8.6cm다. 별도 [60fps 기록](../evidence/hwarin-solar/Hwarin-SolarFall60.txt)은 483프레임 중 81·283·384에 적중하고 455에 대기로 돌아왔다. 체공 뒤 가속하는 내려찍기는 30fps에서 최대 한 프레임에 1.83m를 이동한다.
+
+[착지 후면 0.5배속](../evidence/hwarin-solar/Hwarin-Rear.mp4)은 앞선 파지 검증 세션에서 고정 카메라로 별도 촬영한 [기록](../evidence/hwarin-solar/Hwarin-Rear.txt)의 198~252번이다. 겉옷 입자 반경을 0.043m로 넓히고 월드 관성과 각도 복원 강도를 각각 0.24와 0.56으로 맞춰 일어설 때 안쪽 치마가 겉옷을 뚫는 현상을 줄였다. 프리팹에 저장한 값을 다시 로드해 확인했다. 파티 교체 직후와 촬영 후 Editor 오류 누계는 1건으로 같았다. 콘솔에는 Terrain_1_4 나무 원본 불일치가 표시됐다.
+
+[회전 베기·착지 비교 0.5배속](../evidence/hwarin-solar/Hwarin-Finish.mp4)는 왼쪽이 수정 전, 오른쪽이 수정 후다. 101~130프레임은 도끼날의 양 끝을 수평으로 맞췄다. 정점 이후 양손 파지 목표 간격을 13cm에서 19cm로 넓혔다. 착지 후 골반이 급하게 틀어지지 않게 복귀를 앞당겼다. 화린 모델의 치마·겉옷 관성을 줄이고 골반과 양쪽 허벅지 충돌 범위를 넓혔다.
+
+[도입부 0.5배속 비교](../evidence/hwarin-solar/Hwarin-Opening.mp4)는 왼쪽이 수정 전, 오른쪽이 수정 후다. [수정 전 기록](../evidence/hwarin-solar/Hwarin-Before.txt)과 적중 기록에서 공격 진입 직후 30프레임 동안 캐릭터 기준 도끼날의 최대 프레임 간 이동은 0.68m에서 0.17m로 줄었다. 지면을 짚을 때 오른손을 약 30cm 높여 팔뚝과 자루가 겹치던 자세를 폈다.
+
+화린 기본 모델에서 의상 안쪽의 상완·전완·허리·허벅지 피부를 조절했다. 허벅지는 웅크릴 때 벨트 아래가 비지 않도록 hide_upperleg1을 10으로 두었다. 모든 동작에 적용되며 동작별 옷자락과 다른 시점의 관통 여부는 사용자 테스트 대기.
+
+[팔 동작 확대 0.5배속](../evidence/hwarin-solar/Hwarin-Joints.mp4)은 적중 영상 중앙을 잘라 원본 프레임을 초당 15장씩 보여 준다. 공중 섬광은 도끼 끝에서 함께 움직인다.
+
+[궁극기 적중](../evidence/hwarin-solar/Hwarin-SolarFall.mp4) · [헛스윙](../evidence/hwarin-solar/Hwarin-Miss.mp4) · [일반 스킬](../evidence/hwarin-solar/Hwarin-Inferno.mp4)
+
+[Blender 카메라](../evidence/hwarin-solar/Hwarin-Camera.mp4) · [Blender 측면](../evidence/hwarin-solar/Hwarin-Side.mp4) · [작업본과 Git 제외 에셋](../evidence/hwarin-solar/Solar-source.zip) · [설계](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md#화린-회전-fx)
+
+화린의 [무기 매핑](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Hwarin_WeaponMotions.asset)에서 `DoubleAxe.Ultimate`는 [천지붕괴](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Hwarin_SolarFall.asset), `Hwarin.Inferno`는 이전 회전 궁극기를 쓴다. [불꽃 회오리](../../../Assets/10.Datas/Ability/Player/GA_Hwarin_Inferno.asset)는 기본 해금, 기존 편성 유지. 일반 강공 기술 Crush의 게이지 20%와 기존 재사용 12초를 적용했다. 별도 회전기 DoubleAxe.Ability는 유지했다.
+
+전달 영상 15~21초를 기준으로 Honoka.fbx와 axe1_2h.fbx를 애니메이션 없이 불러와 새 동작을 만들었다. Blender 두 편은 Unity 클립을 역으로 샘플링한 무음 영상이며 실제 게임의 옷감·카메라·손 보정은 다를 수 있다. 30fps에서 [카메라](../../../Assets/10.Datas/Camera/SnapShot/Hwarin_SolarFall.asset)와 Firebird 효과 및 [도끼 궤적](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Hwarin_SolarTrail.prefab)를 맞췄다.
+
+| 프레임 | 초 | 동작·연출 | 기본 피해 |
+|---|---|---|---|
+| 0~30 | 0~1.00 | 대기 자세에서 8프레임 동안 자루에 왼손을 붙이고 양손으로 들어 올린다 | 없음 |
+| 34 | 1.13 | 오른손 역수로 자루 끝을 발앞에 수직으로 찍고 발밑에 충격을 준다 | 60.6 |
+| 46~99 | 1.53~3.30 | 도끼 자루에 불꽃이 일며 얼굴을 보여 주고 86~98프레임에 오른손 안에서 도끼를 돌려 잡는다 | 없음 |
+| 100~134 | 3.33~4.47 | 골반을 낮추고 몸통에 이어 수평으로 날을 휘두른다. 128프레임에서 낮게 버티고 무릎과 골반을 펴며 날을 세운다 | 없음 |
+| 135 | 4.50 | 도약 직전 올려치기 | 60.6 |
+| 141~185 | 4.70~6.17 | [불씨와 섬광](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Hwarin_SolarFocus.prefab)을 날 끝에 모으면서 정점 체공을 0.8초 늘린다 | 없음 |
+| 186 | 6.20 | 공중에서 전방으로 0.43m 이동해 머리 뒤로 넘긴 도끼를 양손 간격을 벌려 내리찍는다. 착지 충격을 측면에서 보여 준다 | 80.8 |
+| 214~222 | 7.13~7.40 | 시점과 조작 복귀 | 없음 |
+
+이전 회전 5×24.24와 강타 80.8을 합친 기본 피해 202를 유지했다. 도끼 휘두르는 소리 3회에 첫 타격음과 착지 폭발음을 더했다. 첫 버전에서 흑골렘이 시전을 끊어 카메라 이벤트와 같은 구간에 무적을 적용했다. 불꽃 회오리는 이전 클립·판정 6회를 유지하고 얼굴 컷을 뺐다.
+
+- 손목을 기준으로 양손 위치와 팔꿈치가 몸 밖을 향하는 방향을 함께 보정한다. 30fps 기준 파지 자세 223개를 손 로컬 좌표에 저장했다. 클립에서 전완과 손목에서 중지 뿌리로 가는 방향의 각도는 오른쪽 최대 32도, 왼쪽 최대 23도다. 8~46 및 99~222프레임에 왼손 중심과 자루 축의 최대 거리는 약 4.7cm다. 186프레임의 도끼날 기준점은 전방 1.97m다.
+- RiverBasin4km 격리 세션에서 화린을 해금해 단독 편성했다. 훈련 표적 소환·위치 조정·게이지 충전 후 가상 패드로 실행했다. 1280×720, 30fps, 캡처 상하 방향 보정, 배속 변경 없음. 궁극기 두 영상은 이벤트에 지정한 원음 5개를 후시녹음했고 일반기는 무음이다.
+- [적중 248프레임](../evidence/hwarin-solar/Hwarin-SolarFall.txt)에서 12에 공격 시작, 47·148·198에 HP 873.4379 → 799.3819 → 713.5179 → 628.8719, 234에 대기 복귀. [헛스윙 248프레임](../evidence/hwarin-solar/Hwarin-Miss.txt)에서 HP 61.01506 유지. [일반기 234프레임](../evidence/hwarin-solar/Hwarin-Inferno.txt)에서 게이지 100 → 80, 여섯 차례 피해, 162에 대기 복귀. 각 기록 열은 영상 번호(1부터), 엔진 프레임, 시간, 게이지, 상태, 표적 ID·HP, 골반·날 위치, 왼손 중지 근위 관절과 축의 거리, 표적 위치, 화각이다. 궁극기 두 편은 자루 끝, 양날을 잇는 축, 오른손 새끼손가락에서 검지로 향하는 벡터와 자루 방향의 내적을 덧붙였다.
+- 성장 트리 검사 지적 0건, 최종 모션 참조 29건 및 시간 범위 검사 통과. WeaponGripOffsetTests의 10개 사례를 Editor에서 직접 호출해 통과했다. Test Runner 결과는 별도로 확인하지 못했다. 성문 벽 바로 옆에서 카메라가 가려졌다. 충돌 보정을 켜면 지면 아래가 노출돼 기존 설정을 유지했다. 협소한 곳의 구도와 손맛은 사용자 테스트 대기. Player·Addressables 빌드 미수행.
+- 중간 캡처와 반복본은 정리하고 최종 영상과 프레임 기록, Blender 저작 스크립트·베이크 도구·Git 제외 에셋 및 메타만 근거로 보관한다.
+
+## 리안 채찍 개화
+
+[인게임 원본](../evidence/lian-tempest/Lian-Counter.mp4) · [⅓배속 이동과 카메라 높이](../evidence/lian-tempest/Lian-Counter-Flow.mp4) · [효과음 합성본](../evidence/lian-tempest/Lian-Counter-SFX.mp4) · [프레임 기록](../evidence/lian-tempest/Lian-Counter.txt)
+
+- **돌진 종점 추적과 복귀 횡타 적용. 사용자 테스트 대기.** [카메라](../../../Assets/10.Datas/Combat/WeaponPresentation/CameraSnapshots/CameraSnapshot_Ultimate_Whip.asset)는 돌진하는 쪽에서 리안을 따라가며 끝 자세를 잡는다. 14프레임이던 소실은 4프레임으로 줄이고 그 자리에 잔상을 남긴다. 돌아오며 적을 베는 순간 [교차 효과](../../../Assets/03.Prefabs/Effects/Signature/EmberVault/Eclipse_Cross.prefab)와 타격을 맞추고 착지 후 채찍을 내려친다. 전체 화면의 흰 섬광은 없다.
+- [궁극기](../../../Assets/10.Datas/Ability/Migrated/PlayerWhipAttackData/GA_PlayerWhipAttackData_Ultimate.asset)와 [전용 페이로드](../../../Assets/10.Datas/Ability/Player/Signature/Payload_Whip_Signature.asset)에서 두 번째 타격을 왕복으로 나눴다. 기본 피해 합 257, 경직 피해 합 237, 파괴 피해 합 157 유지. 개별 피해 보정과 적중 횟수에 반응하는 효과는 달라질 수 있다.
+- [몸 제작](../../../Tools/UltimateRedesign/LianRecoil.py) · [작업본](../../../ArtSource/Animation/UltimateRedesign/Lian/LianRecoil.blend) · [FBX](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_Recoil.fbx) · [메타](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_Recoil.fbx.meta) · [채찍 베이크](../../../Tools/UltimateRedesign/BakeLianRecoil.cs.txt) · [체인](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_RecoilChain.anim) · [메타](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_RecoilChain.anim.meta). 바인드 자세에서 만든 키를 다시 편집했다.
+- [공격 왕복 이벤트](../../../Assets/02.Scripts/GameActor/Animation/MotionEvents/MotionEvent_AttackExcursion.cs)와 [공격 상태](../../../Assets/02.Scripts/GameActor/State/Player/PlayerAttackState.cs)가 [리안 타임라인](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Lian_Ultimate.asset)의 거리 곡선을 읽는다. KCC가 지형과 충돌을 처리한다. 고정 거리를 뺄 때 생기는 초과 복귀를 막기 위해 매번 시작점 기준 목표 위치와 실제 위치의 수평 차이를 계산한다. 상태를 벗어나면 이동을 종료한다.
+- [화면 셰이더](../../../Assets/06.Shaders/Camera/PetalRush.shader) · [속도선](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Lian_RecoilFlash.prefab) · [회오리](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Lian_RecoilSpiral.prefab) · [돌진 타격](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Lian_RecoilSurge.prefab) · [개화](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Lian_RecoilBloom.prefab). 앞 버전의 잎과 발광 재질을 사용했다. 잔상이 궤적 렌더러의 MeshFilter를 찾으며 예외를 낸 문제는 [메시 렌더러만 복제](../../../Assets/02.Scripts/GameActor/Animation/MotionEvents/MotionEvent_Afterimage.cs)하도록 수정했다.
+- 돌진 7.54m, 진행각 왼쪽 10.4도. 전진과 귀환은 서로 반대 방향으로 회전한다. 발이 뜨는 높이는 클립에서, 평면 이동은 KCC에서 처리한다. 전방 4.5m 표적 기준 연출로, 적을 자동 추적해 이동 거리를 바꾸지는 않는다.
+- [파티클 이벤트](../../../Assets/02.Scripts/GameActor/Animation/MotionEvents/MotionEvent_Particle.cs)의 비부착 옵션으로 현재 공격이 맞힌 대상 위치에 효과를 띄운다. 대상이 없으면 지정 오프셋을 쓴다. 3타는 출발점으로 돌아와 한 박자 뒤 채찍 끝이 위에서 떨어질 때 발생한다.
+- 격리 세션에서 리안 해금·교체와 훈련 표적 소환 후 30fps 연속 촬영. 65~72프레임 머리가 화면 중앙 부근에 있고 73~76프레임 잔상이 이어진다. 18·56·85·106프레임에 표적 체력이 감소했다. 복귀 횡타 때 810.55에서 782.76으로 감소했다. 전방 변위 최대 7.42m, 94프레임 원점 도착, 126프레임 Idle. 기존 Terrain_1_4 나무 ID 불일치 오류 1건.
+- 효과음 합성본은 녹화 후 소리를 배치했다. Player·Addressables 빌드와 전체 EditMode 검사는 하지 않았다.
+- 근접 촬영 시 지면 아래로 내려가는 문제로 연출 카메라 충돌 보정을 껐다. 벽 앞 가림, 낭떠러지, 강제 중단, 실제 소리와 조작감은 사용자 테스트 대기. 강제 중단 시 그 자리에서 이동이 끝난다.
+
+### 이전 횡타안 (교체됨)
+
+[수정본 효과음 합성](../evidence/lian-tempest/Lian-Thorn-SFX.mp4) · [인게임 원속도](../evidence/lian-tempest/Lian-Thorn.mp4) · [적중 기록](../evidence/lian-tempest/Lian-Thorn.txt) · [헛스윙](../evidence/lian-tempest/Lian-Thorn-Miss.mp4) · [헛스윙 기록](../evidence/lian-tempest/Lian-Thorn-Miss.txt)
+
+- **이전 안.** 첫 버전의 제자리 회전 도약과 길게 치켜든 팔을 제거했다. 제공 영상 02:07~02:11의 첫 휘두르기 → 낮은 자세 → 표적 급접근 → 재등장과 횡타 → 왼팔을 뻗고 개화 순으로 다시 키를 잡았다. 소실은 카메라가 캐릭터 옆으로 전진해 구현했다. 원본의 카드와 흑백 전환은 재현하지 않았고 리안의 자연 속성에 맞춰 잎과 빛을 사용했다.
+- [블렌더 작업본](../../../ArtSource/Animation/UltimateRedesign/Lian/LianThorn.blend) · [키 제작](../../../Tools/UltimateRedesign/LianThorn.py) · [몸](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_Thorn.fbx) · [메타](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_Thorn.fbx.meta) · [채찍 생성](../../../Tools/UltimateRedesign/BakeLianThorn.cs.txt) · [체인](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_ThornChain.anim) · [메타](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_ThornChain.anim.meta). 바인드 자세만 가져왔다. Blender 재임포트 127프레임 골반·오른손·양발 오차 0.002mm 미만. Unity 휴머노이드 30fps 4.2초 확인.
+- [몸 타임라인](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Lian_Ultimate.asset) · [무기 타임라인](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Lian_Weapon_Ultimate.asset) · [12개 카메라 구간](../../../Assets/10.Datas/Combat/WeaponPresentation/CameraSnapshots/CameraSnapshot_Ultimate_Whip.asset) · [회오리](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Lian_ThornSpiral.prefab). 기존 잎·빛 재질을 사용했다. 채찍 끝 지연을 최대 5.2프레임으로 늘리고 접촉 때 팽팽하게 폈다. 피해 계수는 유지했다.
+- RiverBasin4km 격리 세션, 단독 편성·게이지·방향 설정, 4.4m 훈련용 표적, SkillUltimate 입력. 적중 기록 31~192, 헛스윙 16~177을 30fps 무편속으로 상하 반전 보정했다. 두 원본은 무음이며 별도 합성본은 이벤트에 연결된 효과음 5회를 덧입혔다. 세 영상 전체 디코드와 프레임 연속성 확인. HP 변화로 대조했으며 직접 피해 콜백은 수집하지 않았다.
+
+| 원본 | 클립 프레임 | 동작과 효과 | 촬영 기록 |
+|---|---|---|---|
+| 02:07~08 | 0~30 | 뒷발에 체중을 싣고 앞발을 내딛어 횡타, 손을 넘겨 반동 흡수 | 62번 HP 873.44 → 803.61, 골반 높이 15~20f 약 0.70 → 0.55m |
+| 02:08~09.5 | 31~75 | 낮게 숙인 뒤 카메라 전진, 표적을 감싸는 회오리 | 96번 HP 803.61 → 735.32 |
+| 02:09.5~11 | 76~120 | 뒤로 당겨 97f 횡타, 왼팔을 뻗고 105f 수직 섬광 | 141번 HP 735.32 → 619.57, 170번 Idle |
+
+- 촬영 뒤 마지막 판정을 3.20초에서 3.22초로 늦추고 시점을 캐릭터 뒤로 복귀시키도록 변경했다. 재촬영 중 다른 작업이 캐릭터를 교체해 해당 테이크는 제외했다. 두 조정의 최종 재검증과 벽 근처 시야, 사운드, 무게감은 사용자 테스트 대기. 초기 FBX의 리그 이름을 바로잡아 Avatar 유효성을 확인했다. 세션 로그에 지형 ID 불일치와 플레이 중 테스트 오류가 있었고 궁극기 입력 중 추가 오류는 없었다. 전체 검사는 아래 초안 기준이며 이번 수정 후 미수행했다.
+
+### 초안 기록 (교체됨)
+
+
+
+[적중 영상](../evidence/lian-tempest/Lian-Tempest.mp4) · [적중 기록](../evidence/lian-tempest/Lian-Tempest.txt) · [헛스윙 영상](../evidence/lian-tempest/Lian-Miss.mp4) · [헛스윙 기록](../evidence/lian-tempest/Lian-Miss.txt)
+
+- **초안 폐기.** 사용자가 지정한 Umi × Mobius 트레일러 02:07~02:11의 횡회전·지면 폭발·수직 섬광을 리안의 자연 속성으로 변형했다. 원본의 소실과 장면 전환 구간은 낮은 회전 도약으로 이어 캐릭터와 표적이 계속 보이게 했다. 30fps 0~126프레임, 4.2초. 원본 영상이나 기존 궁극기 동작을 클립에 넣지 않았다.
+- [작업본](../../../ArtSource/Animation/UltimateRedesign/Lian/LianTempest.blend)을 보존했다. FBX를 Blender에 다시 불러와 127개 프레임에서 골반·오른손·오른발 위치를 대조했다. 최대 오차는 0.006mm 미만이다.
+- [Blender 키 제작](../../../Tools/UltimateRedesign/LianTempest.py)은 Lian_RestBind의 자세만 사용한다. [몸 FBX](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_Tempest.fbx)와 [메타](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_Tempest.fbx.meta)는 기존 리그의 휴머노이드 매핑만 공유한다. [채찍 베이크](../../../Tools/UltimateRedesign/BakeLianTempest.cs.txt)는 PlayerModel_Lian의 손 제약과 Sword_Blade01~11을 사용한다. [채찍 클립](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_TempestChain.anim) · [메타](../../../Assets/07.Animations/Player/UltimateRedesign/Lian_TempestChain.anim.meta)
+- Whip.Ultimate → [리안 몸](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Lian_Ultimate.asset) · [채찍](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Lian_Weapon_Ultimate.asset) · [카메라](../../../Assets/10.Datas/Combat/WeaponPresentation/CameraSnapshots/CameraSnapshot_Ultimate_Whip.asset). Lian_WhipTrace와 SeolA_DiveImpact를 복제해 [잔상](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Lian_TempestTrace.prefab), [회전 개화](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Lian_TempestSurge.prefab), [수직 잎맥](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Lian_TempestBloom.prefab)을 제작했다. 원본 유지. 관련 에셋과 메타 중 일부는 저장소에서 추적하지 않는다.
+- 격리 RiverBasin4km, 리안 단독 편성 및 게이지 충전, 훈련용 표적 4.6m 스폰 후 SkillUltimate 입력. 촬영은 1280×720 30fps, 무음, 상하 방향 보정 및 앞뒤 대기 구간 정리만 했다. 적중은 기록 47~208, 헛스윙은 23~184. 연속 프레임과 MP4 전체 디코드, 이벤트 19개 시간 및 이펙트 참조 확인. 별도 피해 이벤트 콜백은 미수집했다.
+
+| 참조 구간 | 클립 프레임 | 연출·효과음 | 적중 기록 번호와 채찍 끝 전방 거리 | 표적 HP |
+|---|---|---|---|---|
+| 02:07~08 | 0~32 | 뒤로 감아 가로치기, 14f Heavy, 17f 판정, 18f 개화 | 78 · 5.50m | 873.44 → 813.04 |
+| 02:08~09.5 | 33~74 | 낮은 시점에서 원회전, 46f Light, 50f 판정, 51f 잎 확산 | 112 · 5.25m | 813.04 → 732.66 |
+| 02:09.5~11 | 75~110 | 어깨를 당겨 직선 타격, 101f Heavy, 105f Finish·판정·빛기둥 | 166 · 7.09m | 732.66 → 624.23 |
+| 복귀 | 111~126 | 112·118f 취소 창, 카메라 복귀 | 186 · Idle | 추가 감소 없음 |
+
+- 헛스윙도 36~162에서 Attack → Idle 확인. 판정별 피해 계수·비용·쿨다운 유지. 조작 재입력, 소리, 실전 난전과 벽 근처 시야는 사용자 테스트 대기. 지면 기준 충돌 계산 때 카메라가 땅 아래로 들어가 Whip 시퀀스의 충돌 보정을 껐다. 별도 월드 오류로 Terrain_1_4 나무 원본과 ID 표 불일치가 기록됐다. Player·Addressables 빌드 미수행.
+- 격리 세션 종료 후 몸·채찍·카메라와 19개 이벤트가 유지됐다. Whip 전용 CombatMotionCatalog 없음. [전체 검사](../evidence/lian-tempest/Validation.txt)에서 MotionWarp 통과(미매핑 경고 12건). MotionImpact는 Player.Katana.Light.00 데이터 노후로 실패했다. 카타나 원본은 수정하지 않았다.
+
 ## 연화·묘묘 스태프
 
 [연화 실전](../evidence/staff-impulse/YeonHoa-CircleImpulse.mp4) · [묘묘 실전](../evidence/staff-impulse/Myomyo-CircleImpulse.mp4) · [연화 기록](../evidence/staff-impulse/YeonHoa-CircleImpulse.txt) · [묘묘 기록](../evidence/staff-impulse/Myomyo-CircleImpulse.txt)
@@ -112,7 +213,7 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 | 2 | 레이네(Spear) | 창 돌진과 공중 청룡 휘두르기, 강하 후 물 폭발. [실전](../evidence/reine-breaker/Reine-Azure-Gameplay.mp4) · [청룡 1/3 속도](../evidence/reine-breaker/Reine-Azure-Slow.mp4)에서 5회 적중·카메라와 무기 길이 복원 확인. 사용자 테스트 대기 |
 | 3 | 설아(Bow) | 회전 도약과 만작 연장 후 한 발을 꽂아 자연 속성 폭발. [실전](../evidence/seola-airshot/SeolA-Nature-Gameplay.mp4) · [측면](../evidence/seola-airshot/SeolA-Nature-Side.mp4) 확인, 사용자 테스트 대기 |
 | 4 | 묘령(검방패) | [탑승 자세 수정 실전](../evidence/myoryeong-penance/Penance-Stance-Gameplay.mp4) · [전후 비교](../evidence/myoryeong-penance/Penance-Stance-InGame.mp4). 골반·검·접지 조정 후 탑승판 전환, 회수와 정면 마무리 확인. 사용자 테스트 대기 |
-| 5 | 유라(쌍검) | [어둠 속성 검기 실전](../evidence/yura-eclipse/Yura-Tempest-Dark.mp4) · [색상 변경 전후 ¼배속](../evidence/yura-eclipse/Yura-Tempest-Dark-Compare.mp4). 사용자 테스트 대기 |
+| 5 | 유라(쌍검) | [타격 섬광과 원형 폭발](../evidence/yura-eclipse/Yura-Tempest-Impact.mp4) · [교체 전 어둠 속성 검기 실전](../evidence/yura-eclipse/Yura-Tempest-Dark.mp4) · [색상 변경 전후 ¼배속](../evidence/yura-eclipse/Yura-Tempest-Dark-Compare.mp4). 사용자 테스트 대기 |
 | 6~ | 나머지 7명 | 미착수 |
 
 ### 유라 쌍검 현재 상태
@@ -127,7 +228,11 @@ GripRevision은 이 몸 동작 위에서 손 위치만 고쳤으므로 어색함
 
 Unity에서 7.2초 Humanoid 클립과 유효한 Avatar, MotionSet 참조를 확인했다. 첫 녹화에서 카메라가 지면으로 당겨져 유라 궁극기 프로필의 충돌 보정을 끄고, 깨진 참격과 원형 효과는 구매 원본을 유지한 채 유라 전용 재질 7개와 대응 URP 셰이더로 교체했다. 첫 셰이더 로딩 시 일시적으로 청록 사각형이 보였고 재촬영 때 사라졌다.
 
-마지막 원형 검기가 수평으로 겹치며 큰 검은 입자와 굴절이 몸을 가리는 문제를 수정했다. [카메라](../../../Assets/10.Datas/Combat/WeaponPresentation/CameraSnapshots/CameraSnapshot_YuraEclipse.asset) 193·197·206프레임에서 검기 중심을 내려다보는 각도는 각각 16.28°·17.52°·16.02°다. [원형 검기](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Yura_TempestCircle.prefab)의 본체는 유지하고 왜곡을 끈 뒤 보조 입자 6개의 화면 크기 상한을 0.022로 설정했다. 연타 영역과 마무리가 같은 프리팹을 쓴다. 정적 검사에서 샷 합계 206프레임, 검기 본체 활성과 왜곡 비활성, 입자 상한, 타이밍·참조를 확인했다.
+마지막 원형 검기가 수평으로 겹치며 큰 검은 입자와 굴절이 몸을 가리는 문제를 수정했다. [카메라](../../../Assets/10.Datas/Combat/WeaponPresentation/CameraSnapshots/CameraSnapshot_YuraEclipse.asset) 193·197·206프레임에서 검기 중심을 내려다보는 각도는 각각 16.28°·17.52°·16.02°다. [원형 검기](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Yura_TempestCircle.prefab)의 본체는 유지하고 왜곡을 끈 뒤 보조 입자 6개의 화면 크기 상한을 0.022로 설정했다. 연타 영역에만 기존 고리를 유지한다. 아래 실전 녹화는 마무리 교체 전 자료다.
+
+194프레임(6.4667초)의 마지막 BeginParticleEvent에 [폭발 전용 프리팹](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Yura_TempestBurst.prefab)을 연결했다. 액터 중심 높이 0.65m에서 타격과 동시에 섬광과 방사형 검기를 터뜨린다. 0.047초에 외곽 파동, 0.055초에 파편이 이어지며 0.065초에 주 검기가 반경 약 2.2m에 도달한다. Eric VFX Studio의 구매 에셋 FX_Purple_Hit_02에서 입자 7종을 복제해 0.83배 크기, 1.55배 속도로 적용했다. 같은 폴더의 Yura_BurstRing 텍스처는 Unity에서 수식으로 직접 생성했고 URP 파티클 재질과 기존 유라 전용 Radial_01 및 Radial_01_AB 재질을 사용한다. 구매 원본과 판정은 유지했다.
+
+[Unity 타격 프리뷰 정상·⅓배속](../evidence/yura-eclipse/Yura-Tempest-Impact.mp4)과 [섬광 추가 전 ½배속](../evidence/yura-eclipse/Yura-Tempest-Burst.mp4)은 고정 시드로 1/60초 간격을 샘플링했다. 타격 프리뷰 60fps 256프레임 전체 디코딩, 재로드 후 전역 이벤트 29개 중 마지막 연결과 클립·재질 확인. 0.083초 입자 102개, 0.6초 0개, 강제 정리 후 재발화 확인. 격리 Play 도구가 노출되지 않아 실전과 GPU 비용은 미검증이다. RiverBasin4km에서 유라로 훈련 표적 앞에서 궁극기를 사용해 연타 중 폭발이 없고 마지막에 한 번만 터지는지, 몸이 가려지거나 회피 취소 후 잔상이 남지 않는지 사용자 테스트 대기. 이전 정적 검사에서 샷 합계 206프레임, 검기 본체 활성과 왜곡 비활성, 입자 상한, 타이밍·참조를 확인했다.
 
 [파티 데이터](../../../Assets/10.Datas/Party/PartyMemberData.asset)의 유라(type 8)는 어둠(combatElement 5)이다. [속성 표시색](../../../Assets/02.Scripts/UI/Common/UICombatElementDisplay.cs)의 #B076FF를 기준으로 유라 전용 참격과 원형 검기 재질, 파편의 붉은색을 남보라와 연보라로 바꿨다. 표적의 공통 피격 표시, 피해와 카메라는 유지했다.
 

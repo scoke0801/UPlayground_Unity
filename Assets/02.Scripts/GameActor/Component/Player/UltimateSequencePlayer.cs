@@ -264,29 +264,39 @@ namespace UPlayGround.Components
                 return false;
             }
 
+            var context = new UltimateRuntimeContext { Caster = _caster, Asset = asset };
+            if (!UltimateTargetResolver.TryResolve(_caster, asset.targetPolicy, manualTarget, context, out error))
+            {
+                if (!abilityExecution.IsValid) Debug.LogWarning(error, this);
+                return false;
+            }
+
+            // 편집기 미리보기는 대상 없이도 가능하다. 실전은 잠금과 비용 처리 전에 판정한다.
+            if (abilityExecution.IsValid)
+            {
+                var combat = _caster.GetCombat();
+                for (int i = context.Targets.Count - 1; i >= 0; --i)
+                    if (combat.GetAttackWarpTarget(context.Targets[i], combat.UltimateAssistRange) == null)
+                        context.Targets.RemoveAt(i);
+
+                if (context.Targets.Count == 0)
+                {
+                    if (asset.targetPolicy?.requireTarget == true) return false;
+                    Transform fallback = combat.FindUltimateTarget(manualTarget);
+                    if (fallback == null) return false;
+                    context.Targets.Add(fallback);
+                }
+                context.PrimaryTarget = context.Targets[0];
+            }
+
             _abilityExecution = abilityExecution;
             _activeAsset = asset;
             _activeMotionAsset = motionAsset;
             _activeMotionKey = motionKey;
             _activeMotionSet = motionAsset.motionSet;
-            _runtimeContext = new UltimateRuntimeContext
-            {
-                Caster = _caster,
-                Asset = asset
-            };
+            _runtimeContext = context;
             _executedTimelineEvents.Clear();
             _activeTimelineEvents.Clear();
-
-            if (!UltimateTargetResolver.TryResolve(
-                    _caster,
-                    asset.targetPolicy,
-                    manualTarget,
-                    _runtimeContext,
-                    out error))
-            {
-                FailStart(error);
-                return false;
-            }
 
             _lockContext.Acquire(
                 _caster,
@@ -304,7 +314,10 @@ namespace UPlayGround.Components
             }
 
             if (_abilityExecution.IsValid)
-                _caster.GetCombat()?.BeginUltimateAttack(_runtimeContext, attackInfo);
+            {
+                _caster.GetCombat().FaceUltimateTarget(_runtimeContext.PrimaryTarget);
+                _caster.GetCombat().BeginUltimateAttack(_runtimeContext, attackInfo);
+            }
             _startRoutine = StartCoroutine(BeginSequenceRoutine());
             return true;
         }
@@ -519,7 +532,8 @@ namespace UPlayGround.Components
 
             _lockContext.Release();
             _placementContext.Restore();
-            if (_abilityExecution.IsValid)
+            bool wasGameplay = _abilityExecution.IsValid;
+            if (wasGameplay)
             {
                 _caster?.Abilities?.EndAbility(
                     _abilityExecution,
@@ -551,6 +565,7 @@ namespace UPlayGround.Components
             }
 
             _isRestoring = false;
+            if (wasGameplay) _caster?.GetCombat()?.EndSequenceUltimate(reason == UltimateSequenceEndReason.Completed);
             OnSequenceEnded?.Invoke(endedAsset, reason);
         }
 

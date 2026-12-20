@@ -10,6 +10,8 @@
 - 78프레임에 절단 시작. 87프레임에 이동 입력 후 107까지 좌표가 같고 두 잠금이 유지됐다. 108에서 화면 효과와 두 잠금이 함께 종료됐다. 120에 같은 입력으로 가상 패드 검사에서 약 0.9m 이동했다. 108과 173의 카메라 수평각은 모두 270.06도다.
 - 카메라 렌더링 모듈 CLI 빌드 오류 0개, 경고 14개. Unity 최종 셰이더 2패스 오류 없음. 맵 로딩 시 기존 지형 나무 ID 예외가 발생했다. 근접 벽·락온·일반 기술 편성과 실기 조작감은 사용자 테스트 대기.
 
+아린은 전용 복사본 [Arin_LightDraw](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Arin_LightDraw.asset)를 [전용 매핑](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Arin_WeaponMotions.asset)의 `Katana.Ultimate`에 연결했다. 애니메이션 클립·카메라·VFX·소리는 라온과 공유하고, 0.75~1.1초 칼날 응축 VFX의 부착 지점만 아린 칼 원점의 `[HitBox] MainWeapon`으로 바꿨다. `Raon_LightDraw`의 이후 이벤트 수정은 아린에게 자동 반영되지 않는다. 라온 전용 칼날·칼집 본 트랙은 아린에게 적용되지 않는다. 두 파일은 Git 제외 대상이며 되돌리려면 `Katana.Ultimate`를 `Arin_Ultimate`(`bb0e8c1d5abad76469564bd19075ab30`)로 연결한다. Unity 임포트와 참조 검사는 통과, 아린 플레이 확인은 **사용자 테스트 대기**.
+
 ## 이전 2.6초 버전 기록
 
 [수정 전 왼쪽 · 수정 후 오른쪽 비교](evidence/raon-light-draw/Raon-Return-Compare.mp4) · [수정 후 실전](evidence/raon-light-draw/Raon-Return-Combat.mp4) · [카메라 위치·회전·화각](evidence/raon-light-draw/Raon-Return-Combat.txt)

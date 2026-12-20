@@ -31,6 +31,21 @@ namespace UPlayGround.Combat.Tests
         [TearDown]
         public void TearDown() => UnityEngine.Object.DestroyImmediate(_root);
 
+        [Test]
+        public void 파지표본은_구간밖을_고정하고_중간자세를_보간한다()
+        {
+            var grip = new UPlayGround.Data.Event.WeaponGripOffsetEvent
+            {
+                translationOffset = Vector3.up
+            };
+            Assert.That(grip.SampleGrip(.5f).position, Is.EqualTo(Vector3.up));
+            grip.gripPoses = new[] { Pose.identity, new Pose(Vector3.right, Quaternion.Euler(0, 90, 0)) };
+            Assert.That(grip.SampleGrip(-1).position, Is.EqualTo(Vector3.zero));
+            Assert.That(grip.SampleGrip(2).position, Is.EqualTo(Vector3.right));
+            Assert.That(grip.SampleGrip(.5f).position, Is.EqualTo(Vector3.right * .5f));
+            Assert.That(Quaternion.Angle(grip.SampleGrip(.5f).rotation, Quaternion.Euler(0, 45, 0)), Is.LessThan(.1f));
+        }
+
         [TestCase(true)]
         [TestCase(false)]
         public void 겹친보정을_어느순서로끝내도_마지막에원래파지를복구한다(bool oldestFirst)
@@ -41,6 +56,23 @@ namespace UPlayGround.Combat.Tests
             Assert.That(_main.GetTranslationOffset(0), Is.EqualTo(oldestFirst ? Vector3.up : Vector3.right));
             _equipment.RestoreWeaponGripOffset(oldestFirst ? second : first);
             Assert.That(_main.GetTranslationOffset(0), Is.EqualTo(Baseline));
+        }
+
+        [Test]
+        public void 파지전환중_위치만_덮으면_회전과_복구가_유지된다()
+        {
+            var original = _main.GetRotationOffset(0);
+            int first = _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.zero, Vector3.zero);
+            int second = _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.up);
+            var rotation = new Vector3(25f, 40f, 10f);
+            _equipment.SetGripPose(first, Vector3.forward, rotation);
+            Assert.That(_main.GetTranslationOffset(0), Is.EqualTo(Vector3.up));
+            Assert.That(Quaternion.Angle(Quaternion.Euler(_main.GetRotationOffset(0)), Quaternion.Euler(rotation)), Is.LessThan(.1f));
+            _equipment.RestoreWeaponGripOffset(second);
+            Assert.That(_main.GetTranslationOffset(0), Is.EqualTo(Vector3.forward));
+            _equipment.RestoreWeaponGripOffset(first);
+            Assert.That(_main.GetTranslationOffset(0), Is.EqualTo(Baseline));
+            Assert.That(_main.GetRotationOffset(0), Is.EqualTo(original));
         }
 
         [Test]
@@ -101,6 +133,32 @@ namespace UPlayGround.Combat.Tests
             _equipment.RestoreWeaponGripOffset(first);
             Assert.That(_main.GetRotationOffset(0).y, Is.EqualTo(25f).Within(.001f));
             Assert.That(_main.GetTranslationOffset(0), Is.EqualTo(Baseline));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void 파지표본은_완전한_손고정에서만_같은프레임에_적용된다(bool fixedGrip)
+        {
+            var source = new GameObject("파지 기준");
+            try
+            {
+                _main.transform.SetParent(source.transform);
+                _main.SetSource(0, new ConstraintSource { sourceTransform = source.transform, weight = 1f });
+                _main.AddSource(new ConstraintSource { sourceTransform = _root.transform, weight = fixedGrip ? 0f : .3f });
+                _main.constraintActive = true;
+                source.transform.SetPositionAndRotation(new Vector3(1, 2, 3), Quaternion.Euler(20, 80, 10));
+                int token = _equipment.OverrideWeaponGripOffset(WeaponVisibilitySlot.Main, Vector3.zero, Vector3.zero);
+                var before = _main.transform.localPosition;
+                var rotation = _main.transform.localRotation;
+                var angles = new Vector3(30, 60, 90);
+                _equipment.SetGripPose(token, Vector3.forward, angles);
+                Assert.That(Vector3.Distance(_main.transform.localPosition, fixedGrip ? Vector3.forward : before), Is.LessThan(.001f));
+                Assert.That(Quaternion.Angle(_main.transform.localRotation, fixedGrip ? Quaternion.Euler(angles) : rotation), Is.LessThan(.1f));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(source);
+            }
         }
 
         private ParentConstraint CreateConstraint(string name)

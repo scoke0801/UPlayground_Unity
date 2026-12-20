@@ -62,6 +62,62 @@ namespace UPlayGround.Components
             ApplyLength(request);
         }
 
+        // 현재 평가된 손 기준으로 환산해 투척 중에도 기존 파지 요청의 우선순위와 복구 경로를 유지한다.
+        public Pose BlendFlightPose(int token, Pose grip, Pose flight, float weight)
+        {
+            if (!_gripOffsetRequests.TryGetValue(token, out var request) || request.constraint == null ||
+                request.constraint.sourceCount == 0) return grip;
+            Transform hand = request.constraint.GetSource(0).sourceTransform;
+            if (hand == null) return grip;
+            Quaternion inverse = Quaternion.Inverse(hand.rotation);
+            Vector3 offset = inverse * (transform.TransformPoint(flight.position) - hand.position);
+            Quaternion rotation = inverse * transform.rotation * flight.rotation;
+            return new Pose(Vector3.Lerp(grip.position, offset, weight),
+                Quaternion.Slerp(grip.rotation, rotation, weight));
+        }
+
+        // 위치 전용 요청이 겹치면 아래 요청의 회전은 계속 반영한다.
+        public void SetGripPose(int token, Vector3 offset, Vector3 rotation)
+        {
+            if (!_gripOffsetRequests.TryGetValue(token, out var request) || request.constraint == null ||
+                !request.rotation.HasValue || request.constraint.sourceCount == 0) return;
+            request.offset = offset;
+            request.rotation = rotation;
+            _gripOffsetRequests[token] = request;
+            bool applyPosition = true;
+            foreach (var entry in _gripOffsetRequests)
+            {
+                if (entry.Key <= token || entry.Value.constraint != request.constraint) continue;
+                if (entry.Value.rotation.HasValue) return;
+                applyPosition = false;
+            }
+            if (applyPosition) request.constraint.SetTranslationOffset(0, offset);
+            request.constraint.SetRotationOffset(0, rotation);
+            SyncEvaluatedGrip(request.constraint, applyPosition, offset, rotation);
+        }
+
+        // 파지 표본은 ParentConstraint 평가가 끝난 LateUpdate에 도착한다.
+        // 손에 완전히 고정된 경우에만 현재 프레임의 본과 표본을 즉시 맞춘다.
+        private static void SyncEvaluatedGrip(ParentConstraint constraint, bool applyPosition,
+            Vector3 offset, Vector3 rotation)
+        {
+            const Axis all = Axis.X | Axis.Y | Axis.Z;
+            if (!constraint.isActiveAndEnabled || !constraint.constraintActive || constraint.weight != 1f ||
+                constraint.rotationAxis != all || constraint.translationAxis != all) return;
+
+            ConstraintSource hand = constraint.GetSource(0);
+            if (hand.sourceTransform == null || hand.weight != 1f) return;
+            for (int i = 1; i < constraint.sourceCount; i++)
+                if (constraint.GetSource(i).weight != 0f) return;
+
+            Transform source = hand.sourceTransform;
+            Quaternion orientation = source.rotation * Quaternion.Euler(rotation);
+            if (applyPosition)
+                constraint.transform.SetPositionAndRotation(source.position + source.rotation * offset, orientation);
+            else
+                constraint.transform.rotation = orientation;
+        }
+
         private static void ApplyLength(GripOffsetRequest request)
         {
             Vector3 scale = request.baseScale;

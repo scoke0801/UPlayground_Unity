@@ -152,6 +152,8 @@ namespace UPlayGround.Data.Editor
             _profile.returnHoldDuration = Mathf.Max(0f, EditorGUILayout.FloatField("복귀 전 구도 유지 시간", _profile.returnHoldDuration));
             _profile.returnBlendDuration = Mathf.Max(0f, EditorGUILayout.FloatField("플레이 시점 복귀 시간", _profile.returnBlendDuration));
             _profile.keepFinalViewDirection = EditorGUILayout.Toggle("마지막 시선 유지", _profile.keepFinalViewDirection);
+            _profile.returnBehindTarget = EditorGUILayout.Toggle("캐릭터 등 뒤로 복귀", _profile.returnBehindTarget);
+            _profile.interruptedReturnDuration = Mathf.Max(0f, EditorGUILayout.FloatField("중단 시 복귀 시간", _profile.interruptedReturnDuration));
             _profile.suppressPlayerActions = EditorGUILayout.Toggle("연출 중 캐릭터 조작 차단", _profile.suppressPlayerActions);
             _profile.splitStart = Mathf.Max(0f, EditorGUILayout.FloatField("화면 절단 시작(초)", _profile.splitStart));
             _profile.splitDuration = Mathf.Max(0f, EditorGUILayout.FloatField("화면 절단 길이(초)", _profile.splitDuration));

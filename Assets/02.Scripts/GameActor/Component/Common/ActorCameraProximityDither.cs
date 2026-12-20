@@ -32,6 +32,7 @@ namespace UPlayGround.Components
         }
 
         private ActorPresentation _presentation;
+        private GameActor _actor;
         private NpcActor _npc;
         private NpcOutlineLodSettingsSO _outlineLodSettings;
         private readonly ActorOutlineLod _outlineLod = new();
@@ -114,6 +115,7 @@ namespace UPlayGround.Components
         private void Awake()
         {
             _presentation = GetComponent<ActorPresentation>();
+            _actor = GetComponent<GameActor>();
             if (TryGetComponent(out _npc))
                 _outlineLodSettings = Resources.Load<NpcOutlineLodSettingsSO>("Config/NpcOutlineLodSettings");
             RefreshRenderers();
@@ -225,6 +227,7 @@ namespace UPlayGround.Components
         private void UpdateSuppression()
         {
             bool shouldSuppress = _externalSuppressionCount > 0
+                                  || (_actor != null && _actor.IsCameraProximityDitherSuppressed)
                                   || (TryGetCameraMode(out CameraModeType cameraMode)
                                       && IsDialogueCameraMode(cameraMode));
             if (_isSuppressed == shouldSuppress)

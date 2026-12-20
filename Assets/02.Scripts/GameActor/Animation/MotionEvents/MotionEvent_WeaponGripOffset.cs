@@ -15,6 +15,26 @@ namespace UPlayGround.Data.Event
         [Tooltip("손에 대한 무기의 회전도 이 구간에만 지정한다.")]
         public bool overrideRotation;
         public Vector3 rotationOffset;
+        [Tooltip("회전 보정 시 사용하는 손 로컬 파지 자세. 구간 전체를 등간격으로 샘플링하며 비우면 고정 파지를 쓴다.")]
+        public Pose[] gripPoses;
+        [Tooltip("투척 시작 표본 번호. 비행 자세는 파지와 같은 간격의 액터 로컬 좌표다.")]
+        public int flightStartFrame;
+        public Pose[] flightPoses;
+        [Tooltip("비행 진행률에 따른 손에서의 분리 비율")]
+        public AnimationCurve flightWeight;
+
+        public Pose SampleGrip(float progress)
+        {
+            if (gripPoses == null || gripPoses.Length == 0)
+                return new Pose(translationOffset, Quaternion.Euler(rotationOffset));
+            float frame = Mathf.Clamp01(progress) * (gripPoses.Length - 1);
+            int index = Mathf.FloorToInt(frame);
+            if (index >= gripPoses.Length - 1) return gripPoses[gripPoses.Length - 1];
+            Pose from = gripPoses[index], to = gripPoses[index + 1];
+            float t = frame - index;
+            return new Pose(Vector3.Lerp(from.position, to.position, t),
+                Quaternion.Slerp(from.rotation, to.rotation, t));
+        }
         [Tooltip("진행률에 따른 무기 로컬 Y축 길이 배율. 비워 두면 원본 크기를 유지한다.")]
         public AnimationCurve lengthScale;
 
@@ -41,8 +61,25 @@ namespace UPlayGround.Data.Event
 
         public void Tick(GameObject target, float normalizedTime, float deltaTime)
         {
-            if (lengthScale == null || lengthScale.length == 0 || target == null) return;
-            if (_requests.TryGetValue(target.GetInstanceID(), out var request) && request.equipment != null)
+            if (target == null || !_requests.TryGetValue(target.GetInstanceID(), out var request) ||
+                request.equipment == null) return;
+            if (overrideRotation && gripPoses != null && gripPoses.Length > 0)
+            {
+                Pose pose = SampleGrip(normalizedTime);
+                float frame = normalizedTime * (gripPoses.Length - 1) - flightStartFrame;
+                if (flightPoses != null && flightPoses.Length > 1 && frame >= 0 && frame <= flightPoses.Length - 1)
+                {
+                    int i = Mathf.Min((int)frame, flightPoses.Length - 2);
+                    Pose a = flightPoses[i], b = flightPoses[i + 1];
+                    Pose flight = new Pose(Vector3.Lerp(a.position, b.position, frame - i),
+                        Quaternion.Slerp(a.rotation, b.rotation, frame - i));
+                    float weight = flightWeight != null && flightWeight.length > 0
+                        ? flightWeight.Evaluate(frame / (flightPoses.Length - 1)) : 1f;
+                    pose = request.equipment.BlendFlightPose(request.token, pose, flight, weight);
+                }
+                request.equipment.SetGripPose(request.token, pose.position, pose.rotation.eulerAngles);
+            }
+            if (lengthScale != null && lengthScale.length > 0)
                 request.equipment.SetGripLengthScale(request.token, lengthScale.Evaluate(Mathf.Clamp01(normalizedTime)));
         }
 

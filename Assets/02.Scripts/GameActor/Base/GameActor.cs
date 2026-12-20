@@ -231,7 +231,10 @@ namespace UPlayGround
 
         /// <summary>플레이 카메라 기준으로 재질을 바꾸는 근접 페이드 사용 여부.</summary>
         protected virtual bool UsesCameraProximityDither => true;
-        
+
+        /// <summary>연출처럼 카메라가 몸에 붙어도 액터를 온전히 보여야 하는 동안 참.</summary>
+        internal virtual bool IsCameraProximityDitherSuppressed => false;
+
         protected virtual void Awake()
         {
             AbilitySystem = gameObject.GetOrAddComponent<AbilitySystemComponent>();

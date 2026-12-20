@@ -2,11 +2,13 @@
 
 | 주제 | 현재 판정 | 작업 상태 |
 |---|---|---|
-| 콘솔 게임식 메뉴 (아이콘 제거·탭 메뉴) | 설계 완료, 구현 전. 패드 배치·정지·전투 중 소모품 결정 대기 | [설계](../../Assets/docs/design/ui-player/CONSOLE_MENU_DESIGN.md) · [상태](../work-status/console-menu.md) |
+| 게임 탭 원화 | RiverBasin4km 갈림길의 카툰풍 배경을 흐린 낮 색감으로 조정했다. 배경 참조와 12명 합성 확인. 기존 프리팹의 캐릭터 전환과 미등록 처리는 유지했다. 실제 재진입과 미술은 사용자 테스트 대기 | [적용과 검증](../work-status/console-menu.md#게임-탭-원화) · [12명 미리보기](../work-status/evidence/console-menu/pause-layers.jpg) |
+| 타이틀과 주인공 선택 | 타이틀 왼쪽 메뉴의 선택 항목에만 먹선 표시. 주인공 선택은 배경 이미지 없이 기존 딤을 쓰고 카드·상세에 한지 적용. 프리팹 참조 검사 통과. 새 배치와 실제 조작은 사용자 테스트 대기 | [적용 범위와 검증](../work-status/title-character-menu.md) |
+| 콘솔 게임식 수묵 메뉴 | 도감 그림 중앙 정렬, 동료 상세 잘림과 전신 중복 수정, 원형 강조와 옛 회색 배경 제거, 닫을 때 패널이 남는 현상과 탭 전환 끊김 수정. 편집기 검사 통과. 실제 조작과 미술은 사용자 테스트 대기 | [설계](../../Assets/docs/design/ui-player/CONSOLE_MENU_DESIGN.md) · [제보 반영](../work-status/console-menu.md#사용자-제보-반영) · [여덟 화면과 검증](../work-status/console-menu.md#일곱-본문-검증) · [닫기 수정](../work-status/console-menu.md#닫을-때-패널이-남는-현상-수정) · [탭 전환 수정](../work-status/console-menu.md#탭-전환-끊김-수정) |
 | 적 체력 HUD | 일반·정예 머리 위 추적, 보스 상단 고정, 속성 아이콘 연동. 이름 먹선을 체력바 폭 기준으로 늘림(EditMode UI 검사 통과, 화면 미확인), 플레이 사용자 테스트 대기 | [상태와 HP01~05](../work-status/enemy-hp-hud.md) |
 | 상호작용 입력 우선순위 (브레이크·구조·줍기·대화) | 브레이크→구조→줍기→대화(전멸 직전 구조 우선) 구현, Unity EditMode 1811/1818 통과(실패 7건은 데이터·수영 회복 검사), 플레이 IP01~09 사용자 테스트 대기 | [설계](../../Assets/docs/design/ui-player/INTERACTION_PRIORITY_DESIGN.md) · [상태](../work-status/interaction-priority.md) |
 | 보스 등장 이름 패널 | 먹선과 금색 장식, 한국어 이름을 화면 오버레이에 고정하고 대기 모션이 재생되는 2초간 이름을 유지한 뒤 암전. 6종 프리뷰 확인, 실제 조우와 전투 화면 복귀는 사용자 테스트 대기 | [영상과 검증 범위](../work-status/boss-intro.md#등장-영상) |
-| 공격·스킬 HUD | 수묵 패널과 구조 안내, 선택 먹선에 겹쳐 흐르는 개별 완충 물빛, 아이템 먹선 반영. 체력·궁극기 먹끝 대칭, 완충 금빛 축소, 조합키 위치 조정. [키보드·패드 Unity 미리보기](../work-status/evidence/combat-input-hud/SmallRail.jpg) 확인, 실제 장치 전환 미확인. 변경 후 EditMode 미수행. 실전 완충·모션 축소·아이템 가독성 사용자 테스트 대기 | [상태와 Unity 화면](../work-status/combat-input-hud.md) · [물결 MP4](../work-status/evidence/combat-input-hud/PartyInkFlow.mp4) |
+| 공격·스킬 HUD | 수묵 패널과 구조 안내, 선택 먹선에 겹쳐 흐르는 개별 완충 물빛, 아이템 먹선 반영. 화면 클릭 FX를 스킬 슬롯의 물감 번짐으로 통일(화면 확인은 사용자 테스트 대기). 공용 게이지 ⅓·⅔ 구름 눈금과 양끝에 동일한 별빛·광륜·불티 적용. [상태별 별도 렌더 시안](../work-status/evidence/combat-input-hud/CloudSealStates.png) 확인, UI·편집기·테스트 보조 컴파일 및 HLSL 단독 컴파일 통과. Unity 화면·EditMode 미확인. 실전 완충·모션 축소·아이템 가독성 사용자 테스트 대기 | [상태와 Unity 화면](../work-status/combat-input-hud.md) · [물결 MP4](../work-status/evidence/combat-input-hud/PartyInkFlow.mp4) |
 
 > 이 페이지는 아직 옛 작업 일지 형식이다. 새 기록은 [분야 페이지 작성 규칙](README.md#분야-페이지-작성-규칙)대로 작업당 한 행으로 쓰고, 이 페이지를 수정할 때 [월드와 아트](world-art.md)처럼 표 형식으로 바꾼다.
 

@@ -435,7 +435,7 @@ namespace UPlayGround.Editor
                 if (item?.icon != null)
                 {
                     var r = GUILayoutUtility.GetRect(24, 24, GUILayout.Width(24), GUILayout.Height(24));
-                    GUI.DrawTexture(r, item.icon.texture, ScaleMode.ScaleToFit);
+                    UPlayGround.EditorTools.EditorSpritePreview.Draw(r, item.icon);
                 }
 
                 // 아이템 이름 표시 + 피커
@@ -534,7 +534,7 @@ namespace UPlayGround.Editor
                 if (item.icon != null)
                 {
                     var r = GUILayoutUtility.GetRect(18, 18, GUILayout.Width(18), GUILayout.Height(18));
-                    GUI.DrawTexture(r, item.icon.texture, ScaleMode.ScaleToFit);
+                    UPlayGround.EditorTools.EditorSpritePreview.Draw(r, item.icon);
                 }
                 if (GUILayout.Button($"[{item.itemId}] {item.itemName}", EditorStyles.miniButton))
                 {

@@ -135,7 +135,7 @@ namespace UPlayGround.Editor
                 // 아이템 아이콘
                 Rect iconRect = GUILayoutUtility.GetRect(32, 32, GUILayout.Width(32), GUILayout.Height(32));
                 if (item?.icon != null)
-                    GUI.DrawTexture(iconRect, item.icon.texture, ScaleMode.ScaleToFit);
+                    UPlayGround.EditorTools.EditorSpritePreview.Draw(iconRect, item.icon);
                 else
                     GUI.Box(iconRect, "?");
 
@@ -263,7 +263,7 @@ namespace UPlayGround.Editor
                 if (item.icon != null)
                 {
                     Rect r = GUILayoutUtility.GetRect(20, 20, GUILayout.Width(20), GUILayout.Height(20));
-                    GUI.DrawTexture(r, item.icon.texture, ScaleMode.ScaleToFit);
+                    UPlayGround.EditorTools.EditorSpritePreview.Draw(r, item.icon);
                 }
                 if (GUILayout.Button($"[{item.itemId}] {item.itemName}", EditorStyles.miniButton))
                 {

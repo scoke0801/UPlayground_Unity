@@ -154,7 +154,7 @@ namespace UPlayGround.Tool.Editor.Map
             if (item.icon != null)
             {
                 Rect iconRect = new Rect(rect.xMax - 32f, rect.y + 5f, 24f, 24f);
-                GUI.DrawTexture(iconRect, item.icon.texture, ScaleMode.ScaleToFit, true);
+                UPlayGround.EditorTools.EditorSpritePreview.Draw(iconRect, item.icon);
             }
 
             if (Event.current.type == EventType.MouseDown && rect.Contains(Event.current.mousePosition))

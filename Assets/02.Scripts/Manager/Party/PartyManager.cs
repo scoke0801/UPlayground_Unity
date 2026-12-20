@@ -288,6 +288,7 @@ namespace UPlayGround.Manager
         {
             UpdateCompanions();
             UpdateRecovery();
+            AdvanceUltimateChain();
             if (!CanSwap()) return;
 
             var buffer = InputManager.Instance?.InputBuffer;
@@ -1282,12 +1283,14 @@ namespace UPlayGround.Manager
 
         public bool CanSwap()
         {
+            if (_ultimateOrder.Count != 0) return false;
             if (_player?.PlayerController?.IsTraversing == true) return false;
             if (_storyProtagonistPresentationHolds > 0) return false;
             if (_isSwapping)             return false;
             if (_battleOrder.Count < 2) return false;
 
             var currentState = _player?.PlayerController?.CurrentState;
+            if (currentState is UPlayGround.State.PlayerSpecialBreakAttackState { IsDashing: true }) return false;
             if (currentState is UPlayGround.State.PlayerFinishAttackState { IsTransitionLocked: true })
                 return false;
 
@@ -1609,58 +1612,135 @@ namespace UPlayGround.Manager
             CameraManager.Instance?.SetTarget(_player?.transform);
         }
 
-        private void GatherPartners(UltimateRuntimeContext context)
+        // 캐릭터 교체 시 동료 액터가 교체되므로 순서는 캐릭터 ID로 보관한다.
+        private readonly List<CharacterActorType> _ultimateOrder = new(4);
+        private int _ultimateIndex;
+        private bool _advanceUltimate;
+        private int _pendingUltimateFrame;
+
+        private void OnUltimateStarted()
         {
-            if (_config?.companions == null || context.Caster != _player) return;
-            context.JointBonus = _config.companions.jointBonusPerMember;
-            context.FxSpacing = _config.companions.jointFxSpacing;
+            if (_ultimateOrder.Count > 0)
+            {
+                _pendingUltimateFrame = 0;
+                return;
+            }
+            if (_config?.companions == null || _player == null) return;
+            _ultimateOrder.Add(ActiveCharacterType);
             foreach (var type in _battleOrder)
-                if (_companions.TryGetValue(type, out var ally) && ally != null
-                    && ally.CanLinkWith(_player) && _player.IsUltimateReadyForCharacter(type))
-                    context.Partners.Add(ally);
+            {
+                if (_ultimateOrder.Count >= 4) break;
+                if (type != ActiveCharacterType && _player.GetHealthForCharacter(type) > 0
+                    && _player.IsUltimateReadyForCharacter(type) && _playerSwap?.GetModelData(type) != null)
+                    _ultimateOrder.Add(type);
+            }
+            if (_ultimateOrder.Count < 2)
+            {
+                ResetUltimateChain();
+                return;
+            }
+            Sprite Face(int slot) => slot < _ultimateOrder.Count
+                ? GetCharacterDefinition(_ultimateOrder[slot])?.ultimateFaceSprite : null;
+            var rules = _config.companions;
+            Svc.FaceStrip?.Show(new FaceStripRequest(Face(0), rules.jointAccent, rules.jointEntry,
+                rules.jointHold, rules.jointExit, rules.jointStagger, 0f, rules.jointFlash,
+                Face(1), Face(2), Face(3)));
         }
 
-        private void SpendJointGauge(UltimateRuntimeContext context)
+        private void OnUltimateEnded(bool completed)
         {
-            Sprite first = null, second = null, third = null;
-            foreach (var ally in context.Partners)
+            if (_ultimateOrder.Count == 0) return;
+            if (!completed) ResetUltimateChain();
+            else _advanceUltimate = true;
+        }
+
+        private void ResetUltimateChain()
+        {
+            _ultimateOrder.Clear();
+            _ultimateIndex = _pendingUltimateFrame = 0;
+            _advanceUltimate = false;
+        }
+
+        private void AdvanceUltimateChain()
+        {
+            if (_ultimateOrder.Count == 0 || Time.timeScale <= 0) return;
+            if (!_player || !_player.IsAlive() || ActiveCharacterType != _ultimateOrder[_ultimateIndex])
             {
-                var type = ally.CharacterType;
-                if (!_player.ConsumeFullSkillGaugeForCharacter(type)) continue;
-                OnPartySkillGaugeChanged?.Invoke(type, 0f, _player.GetMaxSkillGaugeForCharacter(type));
-                var face = GetCharacterDefinition(type)?.ultimateFaceSprite;
-                if (first == null) first = face;
-                else if (second == null) second = face;
-                else third = face;
+                ResetUltimateChain();
+                return;
             }
-            if (first == null) return;
-            var rules = _config.companions;
-            int count = third != null ? 3 : second != null ? 2 : 1;
-            context.ShowFaceStrip(Svc.FaceStrip, new FaceStripRequest(first, rules.jointAccent,
-                rules.jointEntry, rules.jointHoldPerFace * count, rules.jointExit, 0f, 0f,
-                rules.jointFlash, second, third));
+            // 입력과 상태 전환이 다른 틱에서 처리될 수 있다. 시작 거절 시 교대 잠금을 남기지 않는다.
+            if (_pendingUltimateFrame > 0 && Time.frameCount > _pendingUltimateFrame)
+            {
+                _pendingUltimateFrame = 0;
+                _advanceUltimate = true;
+            }
+            if (!_advanceUltimate) return;
+            if (_player.PlayerController.CurrentState?.StateId is not
+                (UPlayGround.State.ActorStateId.Idle or UPlayGround.State.ActorStateId.GroundMove))
+            {
+                ResetUltimateChain();
+                return;
+            }
+            _advanceUltimate = false;
+            // 공격할 적이 사라졌으면 빈 교대를 반복하지 않고 원래 조작 캐릭터로 돌아간다.
+            bool hasTarget = _subscribedCombat != null && _subscribedCombat.FindUltimateTarget() != null;
+            while (hasTarget && ++_ultimateIndex < _ultimateOrder.Count)
+            {
+                var next = _ultimateOrder[_ultimateIndex];
+                if (!_player.IsUltimateReadyForCharacter(next) || !SwitchUltimateCaster(next)) continue;
+                _pendingUltimateFrame = Time.frameCount + 4;
+                if (_player.RequestPartyUltimate()) return;
+                _pendingUltimateFrame = 0;
+            }
+            SwitchUltimateCaster(_ultimateOrder[0]);
+            ResetUltimateChain();
+        }
+
+        private bool SwitchUltimateCaster(CharacterActorType type)
+        {
+            int index = _battleOrder.IndexOf(type);
+            if (index < 0 || _player.GetHealthForCharacter(type) <= 0 || !_playerSwap
+                || _playerSwap.GetModelData(type) == null) return false;
+            if (type == ActiveCharacterType) return true;
+            var previous = ActiveCharacterType;
+            _companions.TryGetValue(type, out var incoming);
+            var place = incoming ? new Pose(incoming.transform.position, incoming.transform.rotation)
+                : new Pose(_player.transform.position, _player.transform.rotation);
+            if (incoming) incoming.StoreForSwap();
+            // 시전 지점은 유지하고 일반 교대의 등장 공격·회피·잔류 공격을 발생시키지 않는다.
+            if (!_playerSwap.SwapTo(type, false, false)) return false;
+            ReleaseCompanion(type);
+            _handoffs[previous] = place;
+            _activeIndex = index;
+            NotifyActivePlayerChanged();
+            OnSwapCompleted?.Invoke(_player);
+            return true;
         }
 
         private void SubscribeCombatEvents()
         {
             UnsubscribeCombatEvents();
+            _player?.BindFieldCompanions(_companions);
             _subscribedCombat = _player?.GetCombat();
             if (_subscribedCombat != null)
             {
                 _subscribedCombat.OnAttackHit += OnPlayerAttackHit;
-                _subscribedCombat.OnGatherPartners += GatherPartners;
-                _subscribedCombat.OnJointHit += SpendJointGauge;
+                _subscribedCombat.UltimateStarted += OnUltimateStarted;
+                _subscribedCombat.UltimateEnded += OnUltimateEnded;
                 _subscribedCombat.OnDefenseSucceeded += OnPlayerDefenseSucceeded;
             }
         }
 
         private void UnsubscribeCombatEvents()
         {
+            ResetUltimateChain();
+            if (_player) _player.BindFieldCompanions(null);
             if (_subscribedCombat != null)
             {
                 _subscribedCombat.OnAttackHit -= OnPlayerAttackHit;
-                _subscribedCombat.OnGatherPartners -= GatherPartners;
-                _subscribedCombat.OnJointHit -= SpendJointGauge;
+                _subscribedCombat.UltimateStarted -= OnUltimateStarted;
+                _subscribedCombat.UltimateEnded -= OnUltimateEnded;
                 _subscribedCombat.OnDefenseSucceeded -= OnPlayerDefenseSucceeded;
             }
             _subscribedCombat = null;
@@ -1676,7 +1756,7 @@ namespace UPlayGround.Manager
                 CharacterActorType type = _battleOrder[i];
                 if (type == CharacterActorType.None || type == activeType) continue;
 
-                if (_partySkillGaugeChargePerPlayerHit > 0f && !_subscribedCombat.IsJointParticipant(attackData, type))
+                if (_partySkillGaugeChargePerPlayerHit > 0f && !_ultimateOrder.Contains(type))
                 {
                     float before = _player.GetSkillGaugeForCharacter(type);
                     _player.AddSkillGaugeForCharacter(type, _partySkillGaugeChargePerPlayerHit);

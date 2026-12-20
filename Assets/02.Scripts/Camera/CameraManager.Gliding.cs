@@ -12,13 +12,14 @@ namespace UPlayGround.Manager
             CameraMotionContext motion = CameraMotionContext.Unavailable;
             if (_targetMotion != null) _targetMotion.TryGetCameraMotionContext(out motion);
             UpdateRadialBlur(canShow && _mainCamera != null, motion);
-            bool isVisible = canShow && settings != null && settings.enableGlidingSpeedFeedback
-                && motion.IsGliding && _mainCamera != null;
-            if (_glidingSpeedLines == null && isVisible && motion.SpeedFeedback > 0f
+            bool isVisible = canShow && settings != null && _mainCamera != null
+                && (_approachLines > 0 || (settings.enableGlidingSpeedFeedback && motion.IsGliding));
+            float strength = _approachLines > 0 ? _approachLines : motion.SpeedFeedback;
+            if (_glidingSpeedLines == null && isVisible && strength > 0f
                 && settings.glidingSpeedLineMaterial != null)
                 _glidingSpeedLines = new GlidingSpeedLines(_mainCamera, settings);
-            _glidingSpeedLines?.Advance(isVisible ? motion.SpeedFeedback : 0f,
-                motion.PlanarVelocity, Time.deltaTime, isVisible);
+            _glidingSpeedLines?.Advance(isVisible ? strength : 0f,
+                motion.PlanarVelocity, Time.deltaTime, isVisible, _approachLines > 0f);
         }
 
         private void DisposeGlidingFeedback()

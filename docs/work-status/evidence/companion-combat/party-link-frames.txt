@@ -1,0 +1,140 @@
+﻿[duo]
+Raon:100 Hwarin:0 Arin:0 Reine:0 0 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 967.40) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:0 Reine:0 20 1 Attack Interact (2317.40, 36.01, 965.00) (2317.27, 36.01, 967.08) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:0 Reine:0 40 1 Attack None (2317.40, 36.01, 965.01) (2317.27, 36.01, 967.08) 441.3735 0 False False
+Raon:0 Hwarin:0 Arin:5 Reine:5 60 1 Attack None (2316.96, 36.01, 972.21) (2317.19, 36.01, 967.32) 0 0.9495834 False True
+75 1 Attack None (2316.96, 36.01, 972.21) (2317.19, 36.01, 967.32) 0 0.8245835 False True
+76 1 Attack None (2316.96, 36.01, 972.21) (2317.19, 36.01, 967.32) 0 0.8162501 False True
+77 1 Attack None (2316.96, 36.01, 972.21) (2317.19, 36.01, 967.32) 0 0.8079168 False True
+78 1 Attack None (2316.96, 36.01, 972.21) (2317.19, 36.01, 967.32) 0 0.7995835 False True
+Raon:0 Hwarin:0 Arin:5 Reine:5 80 1 Attack None (2316.96, 36.01, 972.21) (2317.19, 36.01, 967.32) 0 0.7829168 False False
+90 1 Attack None (2316.96, 36.01, 972.21) (2317.19, 36.01, 967.32) 0 0.7054169 False False
+Raon:0 Hwarin:0 Arin:5 Reine:5 100 1 Attack None (2316.96, 36.01, 972.21) (2317.19, 36.01, 967.32) 0 0.6220837 False False
+[trio]
+Raon:0 Hwarin:0 Arin:5 Reine:5 0 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 967.40) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:5 20 1 Attack Interact (2317.40, 36.01, 965.00) (2317.27, 36.01, 967.08) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:5 40 1 Attack None (2317.40, 36.01, 965.01) (2317.23, 36.01, 967.00) 426.5286 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:10 60 1 Attack None (2316.79, 36.01, 972.20) (2317.35, 36.01, 967.24) 0 0.9416667 False True
+75 1 Attack None (2316.79, 36.01, 972.20) (2317.35, 36.01, 967.24) 0 0.8166668 False True
+76 1 Attack None (2316.79, 36.01, 972.20) (2317.35, 36.01, 967.24) 0 0.8083335 False True
+77 1 Attack None (2316.79, 36.01, 972.20) (2317.35, 36.01, 967.24) 0 0.8000002 False True
+78 1 Attack None (2316.79, 36.01, 972.20) (2317.35, 36.01, 967.24) 0 0.7916669 False True
+Raon:0 Hwarin:0 Arin:0 Reine:10 80 1 Attack None (2316.79, 36.01, 972.20) (2317.35, 36.01, 967.24) 0 0.7750002 False True
+90 1 Attack None (2316.79, 36.01, 972.20) (2317.35, 36.01, 967.24) 0 0.7033336 False True
+Raon:0 Hwarin:0 Arin:0 Reine:10 100 1 Attack None (2316.79, 36.01, 972.20) (2317.35, 36.01, 967.24) 0 0.6200004 False False
+[quartet]
+Raon:0 Hwarin:100 Arin:100 Reine:100 0 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 967.40) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 20 1 Attack Interact (2317.40, 36.01, 965.00) (2317.27, 36.01, 967.08) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 40 1 Attack None (2317.40, 36.01, 965.01) (2317.25, 36.01, 967.04) 438.3244 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 60 1 Attack None (2316.87, 36.01, 972.20) (2317.49, 36.01, 967.03) 0 0.9416667 False True
+75 1 Attack None (2316.87, 36.01, 972.20) (2317.49, 36.01, 967.03) 0 0.8166668 False True
+76 1 Attack None (2316.87, 36.01, 972.20) (2317.49, 36.01, 967.03) 0 0.8083335 False True
+77 1 Attack None (2316.87, 36.01, 972.20) (2317.49, 36.01, 967.03) 0 0.8000002 False True
+78 1 Attack None (2316.87, 36.01, 972.20) (2317.49, 36.01, 967.03) 0 0.7916669 False True
+Raon:0 Hwarin:0 Arin:0 Reine:0 80 1 Attack None (2316.87, 36.01, 972.20) (2317.49, 36.01, 967.03) 0 0.7750002 False True
+90 1 Attack None (2316.87, 36.01, 972.20) (2317.49, 36.01, 967.03) 0 0.6975003 False True
+Raon:0 Hwarin:0 Arin:0 Reine:0 100 1 Attack None (2316.87, 36.01, 972.20) (2317.49, 36.01, 967.03) 0 0.614167 False False
+[miss]
+Raon:100 Hwarin:100 Arin:100 Reine:100 0 1 Idle Interact (2317.40, 36.01, 965.00) (2317.49, 35.97, 997.00) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 20 1 Attack Interact (2317.40, 36.01, 965.00) (2317.51, 18.11, 997.00) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 40 1 Attack None (2317.40, 36.01, 965.01) (2317.51, -30.82, 997.00) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 60 1 Attack None (2317.40, 36.01, 972.22) (2317.51, -108.82, 997.00) 441.3735 0 False False
+75 1 Attack None (2317.40, 36.01, 972.22) (2317.51, -185.26, 997.00) 441.3735 0 False False
+76 1 Attack None (2317.40, 36.01, 972.22) (2317.51, -190.89, 997.00) 441.3735 0 False False
+77 1 Attack None (2317.40, 36.01, 972.22) (2317.51, -196.57, 997.00) 441.3735 0 False False
+78 1 Attack None (2317.40, 36.01, 972.22) (2317.51, -202.32, 997.00) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 80 1 Attack None (2317.40, 36.01, 972.22) (2317.51, -214.01, 997.00) 441.3735 0 False False
+90 1 Attack None (2317.40, 36.01, 972.22) (2317.51, -271.69, 997.00) 441.3735 0 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 100 1 Attack None (2317.40, 36.01, 972.22) (2317.51, -339.65, 997.00) 441.3735 0 False False
+[ten]
+dash=False swap=True victim=Idle 35 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7583336 False False
+dash=False swap=True victim=Idle 36 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7500002 False False
+dash=False swap=True victim=Idle 37 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 False False
+dash=True swap=False victim=Idle 38 1 SpecialBreakAttack None (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 39 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.17) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 40 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.74) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 41 1 SpecialBreakAttack Interact (2317.40, 36.01, 966.67) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 42 1 SpecialBreakAttack Interact (2317.40, 36.01, 967.81) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 43 1 SpecialBreakAttack Interact (2317.40, 36.01, 969.08) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 44 1 SpecialBreakAttack Interact (2317.40, 36.01, 970.37) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 45 1 SpecialBreakAttack None (2317.40, 36.01, 971.56) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 46 1 SpecialBreakAttack None (2317.40, 36.01, 972.55) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 47 1 SpecialBreakAttack None (2317.40, 36.01, 973.22) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 48 1 SpecialBreakAttack None (2317.40, 36.01, 973.49) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 49 1 SpecialBreakAttack None (2317.40, 36.01, 973.51) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 50 1 SpecialBreakAttack None (2317.40, 36.01, 973.52) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 51 1 SpecialBreakAttack None (2317.40, 36.01, 973.52) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 52 1 SpecialBreakAttack None (2317.40, 36.01, 973.53) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 53 1 SpecialBreakAttack None (2317.40, 36.01, 973.53) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+75 1 SpecialBreakAttack None (2317.40, 36.01, 973.53) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+76 0.02 SpecialBreakAttack None (2317.40, 36.01, 973.53) (2317.40, 36.01, 975.00) 353.0988 0 False False
+77 1 SpecialBreakAttack None (2317.40, 36.01, 973.53) (2317.40, 36.01, 975.00) 353.0988 0 False False
+78 1 SpecialBreakAttack None (2317.40, 36.01, 973.53) (2317.40, 36.01, 975.37) 353.0988 0 False False
+90 1 Idle None (2317.40, 36.01, 973.53) (2317.40, 36.01, 976.98) 353.0988 0 False False
+119 1 Idle None (2317.40, 36.01, 973.53) (2317.40, 36.01, 976.98) 353.0988 0 False False
+[approach]
+dash=False swap=True victim=Idle 35 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7583336 False False
+dash=False swap=True victim=Idle 36 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7500002 False False
+dash=False swap=True victim=Idle 37 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 False False
+dash=True swap=False victim=Idle 38 1 SpecialBreakAttack None (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 39 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.08) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 40 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.56) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 41 1 SpecialBreakAttack Interact (2317.40, 36.01, 966.40) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 42 1 SpecialBreakAttack Interact (2317.40, 36.01, 967.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 43 1 SpecialBreakAttack Interact (2317.40, 36.01, 968.75) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 44 1 SpecialBreakAttack Interact (2317.40, 36.01, 970.04) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 45 1 SpecialBreakAttack None (2317.40, 36.01, 971.27) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 46 1 SpecialBreakAttack None (2317.40, 36.01, 972.31) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 47 1 SpecialBreakAttack None (2317.40, 36.01, 973.09) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 48 1 SpecialBreakAttack None (2317.40, 36.01, 973.47) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 49 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 50 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 51 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 52 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim 53 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+75 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 431.5455 0.7416669 True False
+76 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 431.5455 0.7416669 True False
+77 0.02 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 343.2708 0 False False
+78 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 343.2708 0 False False
+90 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 343.2708 0 False False
+119 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 326.4305 0 False False
+[lost]
+dash=False swap=True victim=Idle 35 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 432.9957 0.7583336 False False
+dash=False swap=True victim=Idle 36 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 432.9957 0.7500002 False False
+dash=False swap=True victim=Idle 37 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 432.9957 0.7416669 False False
+dash=True swap=False victim=Idle 38 1 SpecialBreakAttack None (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 432.9957 0.7416669 True False
+dash=True swap=False victim=Idle 39 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.24) (2317.40, 36.01, 975.00) 432.9957 0.7416669 True False
+dash=True swap=False victim=Idle 40 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.87) (2317.40, 36.01, 975.00) 432.9957 0.7416669 True False
+dash=True swap=False victim=Death 41 1 SpecialBreakAttack Interact (2317.40, 36.01, 966.83) (2317.40, 36.01, 975.00) 0 0.7416669 True False
+dash=False swap=True victim=Death 42 1 Idle Interact (2317.40, 36.01, 968.01) (2317.40, 36.01, 975.00) 0 0.7333336 False False
+dash=False swap=True victim=Death 43 1 Idle Interact (2317.40, 36.01, 968.99) (2317.40, 36.01, 975.00) 0 0.7250003 False False
+dash=False swap=True victim=Death 44 1 Idle Interact (2317.40, 36.01, 969.58) (2317.40, 36.01, 975.00) 0 0.7166669 False False
+dash=False swap=True victim=Death 45 1 Idle None (2317.40, 36.01, 969.93) (2317.40, 36.01, 975.00) 0 0.7083336 False False
+dash=False swap=True victim=Death 46 1 Idle None (2317.40, 36.01, 970.14) (2317.40, 36.01, 975.00) 0 0.7000003 False False
+dash=False swap=True victim=Death 47 1 Idle None (2317.40, 36.01, 970.27) (2317.40, 36.01, 975.00) 0 0.691667 False False
+dash=False swap=True victim=Death 48 1 Idle None (2317.40, 36.01, 970.35) (2317.40, 36.01, 975.00) 0 0.6833336 False False
+dash=False swap=True victim=Death 49 1 Idle None (2317.40, 36.01, 970.40) (2317.40, 36.01, 975.00) 0 0.6750003 False False
+dash=False swap=True victim=Death 50 1 Idle None (2317.40, 36.01, 970.43) (2317.40, 36.01, 975.00) 0 0.666667 False False
+dash=False swap=True victim=Death 51 1 Idle None (2317.40, 36.01, 970.45) (2317.40, 36.01, 975.00) 0 0.6583337 False False
+dash=False swap=True victim=Death 52 1 Idle None (2317.40, 36.01, 970.46) (2317.40, 36.01, 975.00) 0 0.6500003 False False
+dash=False swap=True victim=Death 53 1 Idle None (2317.40, 36.01, 970.46) (2317.40, 36.01, 975.00) 0 0.641667 False False
+[blocked]
+dash=False swap=True victim=Idle 35 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7583336 False False
+dash=False swap=True victim=Idle 36 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7500002 False False
+dash=False swap=True victim=Idle 37 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 False False
+dash=True swap=False victim=Idle 38 1 SpecialBreakAttack None (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 39 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.15) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 40 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.71) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 41 1 SpecialBreakAttack Interact (2317.40, 36.01, 966.63) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 42 1 SpecialBreakAttack Interact (2317.40, 36.01, 967.76) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 43 1 SpecialBreakAttack Interact (2317.40, 36.01, 969.03) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 44 1 SpecialBreakAttack Interact (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 45 1 SpecialBreakAttack None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 46 1 SpecialBreakAttack None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle 47 1 SpecialBreakAttack None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=Idle 48 1 Idle None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7333336 False False
+dash=False swap=True victim=Idle 49 1 Idle None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7250003 False False
+dash=False swap=True victim=Idle 50 1 Idle None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7166669 False False
+dash=False swap=True victim=Idle 51 1 Idle None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7083336 False False
+dash=False swap=True victim=Idle 52 1 Idle None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.7000003 False False
+dash=False swap=True victim=Idle 53 1 Idle None (2317.40, 36.01, 969.14) (2317.40, 36.01, 975.00) 441.3735 0.691667 False False

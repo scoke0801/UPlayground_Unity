@@ -25,6 +25,35 @@ namespace UPlayGround.Data.Combat
         [Min(0f)] public float maxSlideSpeed = 18f;
         [Min(0f)] public float slideDuration = 0.25f;
 
+        [System.Serializable]
+        public sealed class LinkDash
+        {
+            [Min(0)] public float range = 12, height = 1.5f;
+            [Min(.01f)] public float speed = 26, minTime = .18f, maxTime = .4f;
+            [Min(0)] public float tolerance = .35f;
+            public AnimationCurve progress = AnimationCurve.EaseInOut(0, 0, 1, 1);
+            public bool invincible = true;
+            [Min(0)] public float anticipation = .085f, arrivalPause = .04f;
+            [Min(.01f)] public float echoInterval = .065f;
+            [Min(0)] public float speedLines = 2.1f, fov = 10f;
+            [Min(0)] public float impactStop = .19f, globalStop = .105f, slowDuration = .29f;
+            [Range(.01f, 1)] public float slowScale = .32f;
+            [Min(0)] public float punch = .52f, punchDuration = .22f;
+            [Min(.1f)] public float partnerDuration = .85f;
+            [Min(0)] public float followDelay = .045f;
+
+            public float TravelTime(float distance) => Mathf.Max(minTime, Duration(distance) - anticipation);
+
+            public float Duration(float distance) => Mathf.Clamp(distance / Mathf.Max(.01f, speed),
+                minTime, Mathf.Max(minTime, maxTime));
+
+            public bool Allows(Vector3 delta, bool linked, bool grounded, bool blocked) =>
+                linked && grounded && !blocked && Mathf.Abs(delta.y) <= height
+                && delta.x * delta.x + delta.z * delta.z <= range * range;
+        }
+
+        public LinkDash linkDash = new();
+
         [Header("Target Reaction")]
         [Tooltip("특수 브레이크 피해자 모션 시작 시 공격자 반대 방향으로 밀려나는 거리.")]
         [Min(0f)] public float victimKnockbackDistance = 0.75f;

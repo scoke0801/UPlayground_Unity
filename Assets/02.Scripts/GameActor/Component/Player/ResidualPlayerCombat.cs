@@ -372,7 +372,6 @@ namespace UPlayGround.Components
                             && enemy.BreakGauge.LinkPartner == _companion && enemy.BreakGauge.IsExposed
                             && enemy.BreakGauge.TryClaimCompanionResponse(enemy.BreakGauge.ExposureSequence))
                         {
-                            ActorSvc.UI?.ShowDamageFloaterLabel(hit.HitPoint, "지금 공격!", result.FloaterStyle);
                             if (!_breakSoundPlayed && Svc.Party?.ExecutionPolicy is { } policy
                                 && !string.IsNullOrEmpty(policy.exposure.sound))
                             {

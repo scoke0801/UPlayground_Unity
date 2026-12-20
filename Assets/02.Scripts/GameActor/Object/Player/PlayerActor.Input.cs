@@ -183,16 +183,18 @@ namespace UPlayGround
         private void OnInputPerformedSkill_1(InputAction.CallbackContext obj)      => _skillInputCondition[0] = InputCondition.Pressed;
         private void OnInputCanceledSkill_1(InputAction.CallbackContext obj) => SetSkillReleased(0);
         private void OnInputStartedSkill_2(InputAction.CallbackContext obj) => SetSkillHeld(1, true);
-        private void OnInputPerformedSkill_2(InputAction.CallbackContext obj)
-        {
-            // Ultimate Variant Payload가 시퀀스를 소유한다. 구성되지 않은 기존 Ability만
-            // 일반 Skill 2 공격 상태 경로로 폴백한다.
-            UltimateRequestStatus status = GetCombat()?.RequestUltimate()
-                                           ?? UltimateRequestStatus.NotConfigured;
-            if (status != UltimateRequestStatus.NotConfigured)
-                return;
+        private void OnInputPerformedSkill_2(InputAction.CallbackContext obj) => RequestPartyUltimate();
 
-            _skillInputCondition[1] = InputCondition.Pressed;
+        /// <summary>수동 시전과 연속 시전 모두 현재 캐릭터의 시퀀스 또는 궁극기 슬롯을 사용한다.</summary>
+        public bool RequestPartyUltimate()
+        {
+            var combat = GetCombat();
+            if (combat == null || combat.IsUltimatePlaying) return false;
+            var status = combat.RequestUltimate();
+            if (status != UltimateRequestStatus.NotConfigured)
+                return status == UltimateRequestStatus.Started;
+            _skillInputCondition[(int)PlayerSkillSlot.Ultimate] = InputCondition.Pressed;
+            return true;
         }
         private void OnInputCanceledSkill_2(InputAction.CallbackContext obj) => SetSkillReleased(1);
         private void OnInputStartedElementalImbue(InputAction.CallbackContext obj)
@@ -220,7 +222,7 @@ namespace UPlayGround
         {
             _interactionInputCondition = InputCondition.Pressed;
 
-            if (ContextAction == ContextActionKind.Break)
+            if (HasBreakAction)
                 InputMgr.InputBuffer.AddInput(
                     PlayerAction.Interact,
                     bufferTime: PlayerInputBufferPolicy.GetDuration(PlayerAction.Interact));
@@ -275,7 +277,7 @@ namespace UPlayGround
         {
             if (ContextAction == ContextActionKind.Revive || !IsAlive()) return false;
             if (!CanInputGlidingRestrictedAction()) return false;
-            if (ContextAction == ContextActionKind.Break)
+            if (HasBreakAction)
                 return true;
 
             if (GameObjectMgr.InteractionHandler?.CurrentClosestInteractable?.IsInteracting() == true)

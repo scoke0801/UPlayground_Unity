@@ -59,11 +59,55 @@ namespace UPlayGround.UI
             _groundDrops = new UIGroundDropPresenter(transform, _parentCanvasRect, _mainCamera);
         }
 
+        private UnityEngine.UI.Image _breakFace;
+        private float _faceUntil, _faceDuration;
+        private UnityEngine.UI.Image _breakBand;
+
+        private void OnEnable() => Components.MonsterBreakSignals.Exposed += ShowPartner;
+
+        private void ShowPartner(MonsterActor target, GameActor source, ulong sequence)
+        {
+            var ally = target.BreakGauge.LinkPartner;
+            if (ally == null || UIFaceStrip.JointVisible || Time.unscaledTime < _faceUntil) return;
+            var face = UISvc.Party?.GetCharacterDefinition(ally.CharacterType)?.ultimateFaceSprite;
+            if (face == null) return;
+            if (!_breakFace)
+            {
+                _breakBand = UIBreakInteraction.MakeImage(transform, "BreakBand", 410, 146);
+                _breakBand.rectTransform.anchorMin = _breakBand.rectTransform.anchorMax = new Vector2(0, .62f);
+                _breakFace = UIBreakInteraction.MakeImage(_breakBand.transform, "BreakPartner", 420, 224);
+                _breakFace.rectTransform.anchoredPosition = Vector2.up * 39;
+                var edge = UIBreakInteraction.MakeImage(_breakBand.transform, "Accent", 410, 5);
+                edge.rectTransform.anchoredPosition = Vector2.down * 73;
+                edge.color = new Color(.3f, .9f, 1f);
+            }
+            _breakFace.sprite = face;
+            _faceDuration = UISvc.Party?.ActiveCharacter?.GetCombat()?.SpecialBreakAttackData?.linkDash?.partnerDuration ?? .5f;
+            _faceUntil = Time.unscaledTime + _faceDuration;
+            _breakBand.gameObject.SetActive(true);
+        }
+
         private void LateUpdate()
         {
             float deltaTime = Time.deltaTime;
             float unscaledTime = Time.unscaledTime;
 
+            if (_breakFace && _breakFace.sprite)
+            {
+                float left = _faceUntil - unscaledTime;
+                if (left <= 0 || UIFaceStrip.JointVisible)
+                {
+                    _breakBand.gameObject.SetActive(false);
+                    _breakFace.sprite = null;
+                }
+                else
+                {
+                    float alpha = Mathf.Clamp01(Mathf.Min(_faceDuration - left, left) * 7);
+                    _breakBand.color = new Color(.025f, .11f, .19f, alpha * .84f);
+                    _breakFace.color = new Color(1, 1, 1, alpha);
+                    _breakBand.rectTransform.anchoredPosition = Vector2.right * Mathf.Lerp(-215, 205, 1 - Mathf.Pow(1 - alpha, 3));
+                }
+            }
             TickHpBars(_activeHpBars, Time.unscaledDeltaTime);
             TickActive(_activeDangerRings, deltaTime, unscaledTime);
             TickActive(_activeBreakInteractions, deltaTime, unscaledTime);
@@ -73,7 +117,7 @@ namespace UPlayGround.UI
         }
 
         private void OnDestroy() { _ambientSpeech?.Dispose(); _groundDrops?.Dispose(); }
-        private void OnDisable() { _ambientSpeech?.HideAll(); _groundDrops?.HideAll(); }
+        private void OnDisable() { Components.MonsterBreakSignals.Exposed -= ShowPartner; _ambientSpeech?.HideAll(); _groundDrops?.HideAll(); }
 
         // ── HP Bar ────────────────────────────────────────────────────────
 

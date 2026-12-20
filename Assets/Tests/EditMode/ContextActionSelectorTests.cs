@@ -19,6 +19,13 @@ namespace UPlayGround.Core.Tests
             float delta = .02f) => selector.Update(mask, held, crisis, delta, _rules);
 
         [Test]
+        public void 연계는_구조_다음이며_줍기보다_앞선다()
+        {
+            Assert.That(Step(new(), Mask(Kind.LinkBreak, Kind.Revive)), Is.EqualTo(Kind.Revive));
+            Assert.That(Step(new(), Mask(Kind.LinkBreak, Kind.Pickup)), Is.EqualTo(Kind.LinkBreak));
+        }
+
+        [Test]
         public void 브레이크_구조_줍기_대화_순서로_고른다()
         {
             var selector = new ContextActionSelector();

@@ -408,6 +408,11 @@ namespace UPlayGround.Manager
             SyncCameraContext();
             SyncRigStateFromFields();
             CameraEffectState fx = _effectManager.UpdateAndComputeState(Time.deltaTime);
+            if (_approachDelay.HasValue)
+            {
+                fx.positionSmoothTimeOverride = _approachDelay;
+                fx.fovDelta += _approachFov;
+            }
             CameraPose pose = _modeController != null
                 ? _modeController.EvaluatePose(Time.deltaTime, fx)
                 : CameraPose.FromCamera(_mainCamera, _cameraPivot, _currentYaw, _currentPitch, _targetDistance);
@@ -1296,6 +1301,17 @@ namespace UPlayGround.Manager
             }
             _rotTransition.Start(_currentYaw, _currentPitch, yaw, pitch, duration,
                 curve, unlockOnComplete);
+        }
+
+        private float? _approachDelay;
+        private float _approachFov, _approachLines;
+
+        /// <summary>접근 연출 동안만 추적 지연과 추가 화각을 적용한다.</summary>
+        public void SetApproachFeedback(float? delay, float fov, float lines = 0)
+        {
+            _approachDelay = delay;
+            _approachFov = fov;
+            _approachLines = lines;
         }
 
         public void SetCameraOffset(Vector3 offset)            => _cameraOffset  = offset;

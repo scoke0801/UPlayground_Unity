@@ -5,6 +5,43 @@ namespace UPlayGround.MovementController
 {
     public partial class MotionWarpController
     {
+        /// <summary>제자리 대시도 쓸 수 있도록 모터 이동을 목표점에 맞춰 시간 곡선으로 보정한다.</summary>
+        public struct ApproachWarp
+        {
+            private Vector3 _origin;
+            private Transform _target;
+            private float _standOff;
+            private AnimationCurve _curve;
+            public float Duration { get; private set; }
+            public float Elapsed { get; private set; }
+
+            internal ApproachWarp(Vector3 origin, Transform target, float standOff, float duration, AnimationCurve curve)
+            {
+                _origin = origin;
+                _target = target;
+                _standOff = standOff;
+                _curve = curve;
+                Duration = duration;
+                Elapsed = 0;
+            }
+
+            public Vector3 Step(Vector3 position, float dt)
+            {
+                if (!_target || dt <= 0 || Elapsed >= Duration) return Vector3.zero;
+                Elapsed = Mathf.Min(Duration, Elapsed + dt);
+                Vector3 path = Vector3.ProjectOnPlane(_target.position - _origin, Vector3.up);
+                Vector3 end = _origin + path.normalized * Mathf.Max(0, path.magnitude - _standOff);
+                Vector3 desired = Vector3.Lerp(_origin, end, _curve.Evaluate(Elapsed / Duration));
+                return Vector3.ProjectOnPlane(desired - position, Vector3.up) / dt;
+            }
+        }
+
+        public ApproachWarp BeginApproach(Transform target, float standOff, float duration, AnimationCurve curve)
+        {
+            ClearTarget();
+            return new ApproachWarp(transform.position, target, standOff, duration, curve);
+        }
+
         private Vector3 _sessionStartPosition;
         private Vector3 _endpointCorrection;
         private Vector3 _arrivalPosition;

@@ -78,6 +78,7 @@ namespace UPlayGround.Editor
                 EditorGUILayout.PropertyField(_startDistance, new GUIContent("시작 거리"));
                 EditorGUILayout.PropertyField(_maxSlideSpeed, new GUIContent("최대 슬라이드 속도"));
                 EditorGUILayout.PropertyField(_slideDuration, new GUIContent("슬라이드 시간"));
+                EditorGUILayout.PropertyField(serializedObject.FindProperty("linkDash"), new GUIContent("연계 돌진"), true);
             }
 
             DrawSection("피해 / 피드백", new Color(1f, 0.45f, 0.25f));

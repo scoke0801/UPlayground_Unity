@@ -1,0 +1,679 @@
+﻿[cast]
+Raon:0 Hwarin:0 Arin:0 Reine:0 Raon True 0 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 967.40) 20000 0 False False
+Raon True 1 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 967.40) 20000 0 False False
+Raon True 2 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 967.40) 20000 0 False False
+Raon True 3 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 967.40) 20000 0 False False
+Raon True 4 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 967.40) 20000 0 False False
+Raon True 5 1 Idle Interact (2317.40, 36.01, 965.00) (2317.41, 36.01, 967.38) 20000 0 False False
+Raon True 6 1 Idle Interact (2317.40, 36.01, 965.00) (2317.44, 36.01, 967.31) 20000 0 False False
+Raon True 7 1 Idle Interact (2317.40, 36.01, 965.00) (2317.48, 36.01, 967.21) 20000 0 False False
+Raon True 8 1 Idle Interact (2317.40, 36.01, 965.00) (2317.52, 36.01, 967.11) 20000 0 False False
+Raon True 9 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 10 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 11 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 12 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 13 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 14 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 15 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 16 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 17 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 18 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 19 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Raon True 20 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 21 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 22 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 23 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon True 24 1 Idle Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False False
+Raon False 25 1 Attack Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 26 1 Attack Interact (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 27 1 Attack None (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 28 1 Attack None (2317.40, 36.01, 965.00) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 29 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 30 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 31 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 32 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 33 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 34 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 35 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 36 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 37 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 38 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 39 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon:0 Hwarin:100 Arin:100 Reine:100 Raon False 40 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 41 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 42 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 43 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 44 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 45 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 46 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 47 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 48 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 49 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 50 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 51 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 52 1 Attack None (2317.40, 36.01, 965.01) (2317.53, 36.01, 967.08) 20000 0 False True
+Raon False 53 1 Attack None (2317.46, 36.01, 965.90) (2317.53, 36.01, 967.08) 19662.54 1 False False
+Raon False 54 1 Attack None (2317.59, 36.01, 968.10) (2317.55, 36.01, 967.44) 19662.54 0.9895833 False False
+Raon False 55 1 Attack None (2317.72, 36.01, 970.12) (2317.54, 36.01, 967.24) 19662.54 0.9791666 False False
+Raon False 56 1 Attack None (2317.82, 36.01, 971.72) (2317.54, 36.01, 967.24) 19662.54 0.9687499 False False
+Raon False 57 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.9583333 False False
+Raon False 58 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.9479166 False False
+Raon False 59 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.9374999 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 Raon False 60 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.9270832 False False
+Raon False 61 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.9166665 False False
+Raon False 62 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.9062498 False False
+Raon False 63 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.8958331 False False
+Raon False 64 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.8854164 False False
+Raon False 65 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19662.54 0.8749998 False False
+Raon False 66 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19649.43 0.8645831 False False
+Raon False 67 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19649.43 0.8541664 False False
+Raon False 68 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19649.43 0.8437497 False False
+Raon False 69 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19649.43 0.833333 False False
+Raon False 70 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.8229163 False False
+Raon False 71 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.8124996 False False
+Raon False 72 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.802083 False False
+Raon False 73 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7916663 False False
+Raon False 74 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7812496 False False
+Raon False 75 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7708329 False False
+Raon False 76 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7604162 False False
+Raon False 77 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7499995 False False
+Raon False 78 0.3 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7395828 False False
+Raon False 79 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7364578 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 Raon False 80 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7260411 False False
+Raon False 81 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7156245 False False
+Raon False 82 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.7052078 False False
+Raon False 83 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.6947911 False False
+Raon False 84 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.6843744 False False
+Raon False 85 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.6739577 False False
+Raon False 86 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19632.88 0.663541 False False
+Raon False 87 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.6531243 False False
+Raon False 88 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.6427076 False False
+Raon False 89 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.632291 False False
+Raon False 90 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.6218743 False False
+Raon False 91 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.6114576 False False
+Raon False 92 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.6010409 False False
+Raon False 93 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5906242 False False
+Raon False 94 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5802075 False False
+Raon False 95 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5697908 False False
+Raon False 96 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5593742 False False
+Raon False 97 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5489575 False False
+Raon False 98 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5385408 False False
+Raon False 99 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5281241 False False
+Raon:0 Hwarin:100 Arin:100 Reine:100 Raon False 100 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5177074 False False
+Raon False 101 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.5072907 False False
+Raon False 102 1 Idle None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4968741 False False
+Hwarin False 103 1 Idle None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4864574 False False
+Hwarin False 104 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4760408 False False
+Hwarin False 105 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4656241 False False
+Hwarin False 106 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4552074 False False
+Hwarin False 107 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4447908 False False
+Hwarin False 108 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4343741 False False
+Hwarin False 109 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4239575 False False
+Hwarin False 110 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4135408 False False
+Hwarin False 111 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.4031242 False False
+Hwarin False 112 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3927075 False False
+Hwarin False 113 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3822908 False False
+Hwarin False 114 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3718742 False False
+Hwarin False 115 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3614575 False False
+Hwarin False 116 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3510409 False False
+Hwarin False 117 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3406242 False False
+Hwarin False 118 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3302076 False False
+Hwarin False 119 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3197909 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 120 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.3093742 False False
+Hwarin False 121 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.2989576 False False
+Hwarin False 122 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.2885409 False False
+Hwarin False 123 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19629.66 0.2781243 False False
+Hwarin False 124 1 Attack None (2317.85, 36.01, 972.21) (2317.54, 36.01, 967.24) 19624.87 0.2677076 False False
+Hwarin False 125 1 Attack None (2317.85, 36.01, 972.21) (2317.56, 36.01, 967.27) 19624.87 0.257291 False False
+Hwarin False 126 1 Attack None (2317.85, 36.01, 972.21) (2317.58, 36.01, 967.28) 19624.87 0.2468743 False False
+Hwarin False 127 1 Attack None (2317.85, 36.01, 972.21) (2317.58, 36.01, 967.28) 19624.87 0.2364576 False False
+Hwarin False 128 1 Attack None (2317.85, 36.01, 972.21) (2317.58, 36.01, 967.28) 19624.87 0.2260409 False False
+Hwarin False 129 1 Attack None (2317.85, 36.01, 972.21) (2317.58, 36.01, 967.28) 19617.96 0.2156243 False False
+Hwarin False 130 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.30) 19617.96 0.2052076 False False
+Hwarin False 131 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.31) 19617.96 0.1947909 False False
+Hwarin False 132 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.31) 19617.96 0.1843743 False False
+Hwarin False 133 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.31) 19617.96 0.1739576 False False
+Hwarin False 134 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.31) 19613.67 0.1635409 False False
+Hwarin False 135 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.31) 19613.67 0.1531242 False False
+Hwarin False 136 1 Attack None (2317.85, 36.01, 972.21) (2317.68, 36.01, 967.31) 19613.67 0.1427076 False False
+Hwarin False 137 1 Attack None (2317.85, 36.01, 972.21) (2317.68, 36.01, 967.31) 19613.67 0.1322909 False False
+Hwarin False 138 1 Attack None (2317.85, 36.01, 972.21) (2317.68, 36.01, 967.31) 19595.99 0.1218742 False False
+Hwarin False 139 1 Attack None (2317.85, 36.01, 972.21) (2317.57, 36.01, 967.45) 19595.99 0.1114576 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 140 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.1010409 False False
+Hwarin False 141 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.09062424 False False
+Hwarin False 142 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.08020758 False False
+Hwarin False 143 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.06979091 False False
+Hwarin False 144 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.05937425 False False
+Hwarin False 145 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.04895758 False False
+Hwarin False 146 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.03854091 False False
+Hwarin False 147 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.02812424 False False
+Hwarin False 148 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.01770758 False False
+Hwarin False 149 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0.007290908 False False
+Hwarin False 150 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 151 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 152 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 153 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 154 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 155 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 156 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 157 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 158 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 159 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 160 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 161 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19595.99 0 False False
+Hwarin False 162 1 Attack None (2317.85, 36.01, 972.21) (2317.53, 36.01, 967.49) 19590.6 0 False False
+Hwarin False 163 1 Attack None (2317.85, 36.01, 972.21) (2317.56, 36.01, 967.52) 19590.6 0 False False
+Hwarin False 164 1 Attack None (2317.85, 36.01, 972.21) (2317.57, 36.01, 967.52) 19590.6 0 False False
+Hwarin False 165 1 Attack None (2317.85, 36.01, 972.21) (2317.57, 36.01, 967.52) 19590.6 0 False False
+Hwarin False 166 1 Attack None (2317.85, 36.01, 972.21) (2317.57, 36.01, 967.52) 19585.59 0 False False
+Hwarin False 167 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.54) 19585.59 0 False False
+Hwarin False 168 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 169 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 170 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 171 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 172 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 173 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 174 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 175 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 176 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 177 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 178 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 179 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 180 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 181 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 182 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 183 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 184 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 185 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 186 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 187 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 188 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 189 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 190 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 191 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 192 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 193 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 194 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19585.59 0 False False
+Hwarin False 195 1 Attack None (2317.85, 36.01, 972.21) (2317.62, 36.01, 967.55) 19577.68 0 False False
+Hwarin False 196 1 Attack None (2317.85, 36.01, 972.21) (2317.64, 36.01, 967.51) 19577.68 0 False False
+Hwarin False 197 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Hwarin False 198 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Hwarin False 199 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 200 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Hwarin False 201 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Hwarin False 202 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Hwarin False 203 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Hwarin False 204 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Hwarin False 205 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19577.68 0 False False
+Hwarin False 206 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.49) 19573.11 0 False False
+Hwarin False 207 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.53) 19573.11 0 False False
+Hwarin False 208 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 209 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 210 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 211 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 212 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 213 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 214 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 215 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 216 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 217 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 218 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Hwarin False 219 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19573.11 0 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 220 1 Attack None (2317.85, 36.01, 972.21) (2317.63, 36.01, 967.55) 19570.26 0 False False
+Hwarin False 221 1 Attack None (2317.85, 36.01, 972.21) (2317.65, 36.01, 967.58) 19570.26 0 False False
+Hwarin False 222 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19570.26 0 False False
+Hwarin False 223 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19570.26 0 False False
+Hwarin False 224 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19570.26 0 False False
+Hwarin False 225 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19570.26 0 False False
+Hwarin False 226 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19570.26 0 False False
+Hwarin False 227 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19570.26 0 False False
+Hwarin False 228 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19570.26 0 False False
+Hwarin False 229 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19570.26 0 False False
+Hwarin False 230 1 Attack None (2317.85, 36.01, 972.21) (2317.66, 36.01, 967.60) 19560.15 0 False False
+Hwarin False 231 1 Attack None (2317.85, 36.01, 972.21) (2317.81, 36.01, 967.58) 19560.15 0 False False
+Hwarin False 232 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19560.15 0 False False
+Hwarin False 233 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19560.15 0 False False
+Hwarin False 234 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19560.15 0 False False
+Hwarin False 235 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19560.15 0 False False
+Hwarin False 236 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19560.15 0 False False
+Hwarin False 237 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19560.15 0 False False
+Hwarin False 238 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19560.15 0 False False
+Hwarin False 239 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19560.15 0 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 240 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.57) 19553.95 0 False False
+Hwarin False 241 1 Attack None (2317.85, 36.01, 972.21) (2317.85, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 242 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 243 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 244 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 245 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 246 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 247 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 248 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 249 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 250 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 251 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19553.95 0 False False
+Hwarin False 252 1 Attack None (2317.85, 36.01, 972.21) (2317.84, 36.01, 967.60) 19551.06 0 False False
+Hwarin False 253 1 Attack None (2317.85, 36.01, 972.21) (2317.83, 36.01, 967.65) 19551.06 0 False False
+Hwarin False 254 1 Attack None (2317.85, 36.01, 972.21) (2317.83, 36.01, 967.65) 19551.06 0 False False
+Hwarin False 255 1 Attack None (2317.85, 36.01, 972.21) (2317.83, 36.01, 967.65) 19551.06 0 False False
+Hwarin False 256 1 Attack None (2317.85, 36.01, 972.21) (2317.83, 36.01, 967.65) 19551.06 0 False False
+Hwarin False 257 1 Attack None (2317.85, 36.01, 972.21) (2317.83, 36.01, 967.65) 19551.06 0 False False
+Hwarin False 258 1 Attack None (2317.85, 36.01, 972.21) (2317.83, 36.01, 967.65) 19551.06 0 False False
+Hwarin False 259 1 Attack None (2317.85, 36.01, 972.21) (2317.83, 36.01, 967.65) 19551.06 0 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 260 1 Attack None (2317.85, 36.01, 972.21) (2317.83, 36.01, 967.65) 19547.41 0 False False
+Hwarin False 261 1 Attack None (2317.85, 36.01, 972.21) (2317.87, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 262 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 263 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 264 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 265 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 266 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 267 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 268 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 269 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 270 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 271 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 272 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 273 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 274 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 275 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 276 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 277 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19547.41 0 False False
+Hwarin False 278 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.67) 19540.73 0 False False
+Hwarin False 279 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.71) 19540.73 0 False False
+Raon:0 Hwarin:0 Arin:100 Reine:100 Hwarin False 280 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19540.73 0 False False
+Hwarin False 281 1 Idle None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19540.73 0 False False
+Arin False 282 1 Idle None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19540.73 0 False False
+Arin False 283 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19540.73 0 False False
+Arin False 284 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19540.73 0 False False
+Arin False 285 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19540.73 0 False False
+Arin False 286 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19540.73 0 False False
+Arin False 287 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19540.73 0 False False
+Arin False 288 1 Attack None (2317.85, 36.01, 972.21) (2317.89, 36.01, 967.73) 19534.57 0 False False
+Arin False 289 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.75) 19534.57 0 False False
+Arin False 290 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.75) 19534.57 0 False False
+Arin False 291 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.75) 19534.57 0 False False
+Arin False 292 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.75) 19534.57 0 False False
+Arin False 293 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.75) 19534.57 0 False False
+Arin False 294 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.75) 19534.57 0 False False
+Arin False 295 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.75) 19534.57 0 False False
+Arin False 296 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.75) 19523.2 0 False False
+Arin False 297 1 Attack None (2317.85, 36.01, 972.21) (2317.99, 36.01, 967.76) 19523.2 0 False False
+Arin False 298 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 299 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:100 Arin False 300 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 301 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 302 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 303 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 304 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 305 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 306 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 307 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 308 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 309 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 310 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 311 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 312 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 313 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 314 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 315 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 316 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 317 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 318 0.3 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 319 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:100 Arin False 320 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 321 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 322 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19523.2 0 False False
+Arin False 323 1 Attack None (2317.85, 36.01, 972.21) (2318.00, 36.01, 967.76) 19514.67 0 False False
+Arin False 324 1 Attack None (2317.85, 36.01, 972.21) (2317.95, 36.01, 967.93) 19514.67 0 False False
+Arin False 325 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 326 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 327 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 328 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 329 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 330 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 331 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 332 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 333 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 334 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 335 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 336 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 337 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 338 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 339 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:100 Arin False 340 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 341 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 342 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 343 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 344 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 345 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 346 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19514.67 0 False False
+Arin False 347 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 967.99) 19511.95 0 False False
+Arin False 348 1 Attack None (2317.85, 36.01, 972.21) (2317.94, 36.01, 968.03) 19511.95 0 False False
+Arin False 349 1 Attack None (2317.85, 36.01, 972.21) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Arin False 350 1 Idle None (2317.85, 36.01, 972.21) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 351 1 Idle None (2317.85, 36.01, 972.21) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 352 1 Attack None (2317.85, 36.01, 972.21) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 353 1 Attack None (2317.88, 36.01, 972.33) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 354 1 Attack None (2317.88, 36.01, 972.33) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 355 1 Attack None (2317.88, 36.01, 972.32) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 356 1 Attack None (2317.87, 36.01, 972.32) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 357 1 Attack None (2317.87, 36.01, 972.32) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 358 1 Attack None (2317.86, 36.01, 972.31) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 359 1 Attack None (2317.86, 36.01, 972.31) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Reine False 360 1 Attack None (2317.86, 36.01, 972.31) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 361 1 Attack None (2317.87, 36.01, 972.31) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 362 1 Attack None (2317.88, 36.01, 972.32) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 363 1 Attack None (2317.88, 36.01, 972.33) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 364 1 Attack None (2317.87, 36.01, 972.35) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 365 1 Attack None (2317.88, 36.01, 972.37) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 366 1 Attack None (2317.88, 36.01, 972.37) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 367 1 Attack None (2317.89, 36.01, 972.34) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 368 1 Attack None (2317.89, 36.01, 972.31) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 369 1 Attack None (2317.88, 36.01, 972.28) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 370 1 Attack None (2317.87, 36.01, 972.27) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 371 1 Attack None (2317.86, 36.01, 972.27) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 372 1 Attack None (2317.86, 36.01, 972.24) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 373 1 Attack None (2317.87, 36.01, 972.06) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 374 1 Attack None (2317.89, 36.01, 971.48) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 375 1 Attack None (2317.90, 36.01, 970.73) (2317.95, 36.01, 968.04) 19511.95 0 False False
+Reine False 376 0.08 Attack None (2317.91, 36.01, 970.19) (2317.95, 36.01, 968.04) 19486.3 0 False False
+Reine False 377 1 Attack None (2317.91, 36.01, 970.19) (2317.95, 36.01, 968.04) 19486.3 0 False False
+Reine False 378 1 Attack None (2317.92, 36.01, 969.81) (2317.95, 36.01, 967.81) 19486.3 0 False False
+Reine False 379 1 Attack None (2317.92, 36.01, 969.60) (2317.95, 36.01, 967.75) 19486.3 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Reine False 380 1 Attack None (2317.93, 36.01, 969.47) (2317.95, 36.01, 967.75) 19486.3 0 False False
+Reine False 381 1 Attack None (2317.93, 36.01, 969.37) (2317.95, 36.01, 967.75) 19472.51 0 False False
+Reine False 382 1 Attack None (2317.94, 36.01, 969.29) (2317.92, 36.01, 967.73) 19472.51 0 False False
+Reine False 383 1 Attack None (2317.94, 36.01, 969.25) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 384 1 Attack None (2317.94, 36.01, 969.24) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 385 1 Attack None (2317.94, 36.01, 969.24) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 386 1 Attack None (2317.93, 36.01, 969.25) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 387 1 Attack None (2317.92, 36.01, 969.27) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 388 1 Attack None (2317.90, 36.01, 969.28) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 389 1 Attack None (2317.90, 36.01, 969.29) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 390 1 Attack None (2317.92, 36.01, 969.31) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 391 1 Attack None (2317.92, 36.01, 969.33) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 392 1 Attack None (2317.93, 36.01, 969.35) (2317.91, 36.01, 967.72) 19472.51 0 False False
+Reine False 393 1 Attack None (2317.92, 36.01, 969.36) (2317.91, 36.01, 967.72) 19459.13 0 False False
+Reine False 394 1 Attack None (2317.92, 36.01, 969.36) (2318.02, 36.01, 967.86) 19459.13 0 False False
+Reine False 395 1 Attack None (2317.91, 36.01, 969.36) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 396 1 Attack None (2317.90, 36.01, 969.35) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 397 1 Attack None (2317.90, 36.01, 969.35) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 398 1 Attack None (2317.90, 36.01, 969.35) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 399 1 Attack None (2317.90, 36.01, 969.36) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Reine False 400 1 Attack None (2317.91, 36.01, 969.36) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 401 1 Attack None (2317.92, 36.01, 969.35) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 402 1 Attack None (2317.93, 36.01, 969.34) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 403 1 Attack None (2317.94, 36.01, 969.34) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 404 1 Attack None (2317.94, 36.01, 969.33) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 405 1 Attack None (2317.94, 36.01, 969.32) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 406 1 Attack None (2317.94, 36.01, 969.32) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 407 1 Attack None (2317.94, 36.01, 969.31) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 408 1 Attack None (2317.94, 36.01, 969.31) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 409 1 Attack None (2317.94, 36.01, 969.31) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 410 1 Attack None (2317.94, 36.01, 969.31) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 411 1 Attack None (2317.94, 36.01, 969.31) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 412 1 Attack None (2317.94, 36.01, 969.31) (2318.09, 36.01, 967.96) 19459.13 0 False False
+Reine False 413 1 Attack None (2317.93, 36.01, 969.30) (2318.09, 36.01, 967.96) 19451.31 0 False False
+Reine False 414 1 Attack None (2317.93, 36.01, 969.30) (2317.90, 36.01, 968.09) 19451.31 0 False False
+Reine False 415 1 Attack None (2317.93, 36.01, 969.30) (2317.85, 36.01, 968.13) 19451.31 0 False False
+Reine False 416 1 Attack None (2317.93, 36.01, 969.30) (2317.85, 36.01, 968.13) 19451.31 0 False False
+Reine False 417 1 Attack None (2317.93, 36.01, 969.30) (2317.85, 36.01, 968.13) 19451.31 0 False False
+Reine False 418 1 Attack None (2317.92, 36.01, 969.30) (2317.85, 36.01, 968.13) 19434.32 0 False False
+Reine False 419 1 Attack None (2317.92, 36.01, 969.29) (2318.12, 36.01, 968.25) 19434.32 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Reine False 420 1 Attack None (2317.91, 36.01, 969.28) (2318.26, 36.01, 968.30) 19434.32 0 False False
+Reine False 421 1 Attack None (2317.90, 36.01, 969.27) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 422 1 Attack None (2317.89, 36.01, 969.25) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 423 1 Attack None (2317.90, 36.01, 969.25) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 424 1 Attack None (2317.92, 36.47, 969.30) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 425 1 Attack None (2317.91, 36.96, 969.34) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 426 1 Attack None (2317.90, 37.42, 969.32) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 427 1 Attack None (2317.90, 37.84, 969.27) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 428 1 Attack None (2317.90, 38.24, 969.22) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 429 1 Attack None (2317.90, 38.61, 969.18) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 430 1 Attack None (2317.91, 38.96, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 431 1 Attack None (2317.91, 39.28, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 432 1 Attack None (2317.91, 39.58, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 433 1 Attack None (2317.91, 39.86, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 434 1 Attack None (2317.91, 40.11, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 435 1 Attack None (2317.91, 40.34, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 436 1 Attack None (2317.91, 40.54, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 437 1 Attack None (2317.91, 40.72, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 438 1 Attack None (2317.91, 40.87, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 439 1 Attack None (2317.91, 41.00, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Reine False 440 1 Attack None (2317.91, 41.10, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 441 1 Attack None (2317.91, 41.18, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 442 1 Attack None (2317.91, 41.24, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 443 1 Attack None (2317.91, 41.27, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 444 1 Attack None (2317.91, 41.26, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 445 1 Attack None (2317.91, 41.19, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 446 1 Attack None (2317.91, 41.06, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 447 1 Attack None (2317.91, 40.87, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 448 1 Attack None (2317.91, 40.63, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 449 1 Attack None (2317.91, 40.33, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 450 1 Attack None (2317.91, 39.96, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 451 1 Attack None (2317.91, 39.54, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 452 1 Attack None (2317.91, 39.06, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 453 1 Attack None (2317.91, 38.53, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 454 1 Attack None (2317.91, 37.93, 969.17) (2318.27, 36.01, 968.31) 19434.32 0 False False
+Reine False 455 1 Attack None (2317.91, 37.27, 969.17) (2318.27, 36.01, 968.31) 19428.42 0 False False
+Reine False 456 1 Attack None (2317.91, 36.56, 969.17) (2318.27, 36.01, 968.31) 19428.42 0 False False
+Reine False 457 0.08 Attack None (2317.91, 36.02, 969.17) (2318.27, 36.01, 968.31) 19399.59 0 False False
+Reine False 458 1 Attack None (2317.91, 36.01, 969.17) (2318.27, 36.01, 968.31) 19399.59 0 False False
+Reine False 459 1 Attack None (2317.91, 36.01, 969.17) (2318.27, 36.01, 968.31) 19399.59 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Reine False 460 1 Attack None (2317.91, 36.01, 969.17) (2318.27, 36.01, 968.31) 19399.59 0 False False
+Reine False 461 1 Attack None (2317.91, 36.01, 969.17) (2318.27, 36.01, 968.31) 19399.59 0 False False
+Reine False 462 1 Attack None (2317.91, 36.01, 969.17) (2318.27, 36.01, 968.31) 19399.59 0 False False
+Reine False 463 1 Attack None (2317.90, 36.01, 969.17) (2318.27, 36.01, 968.31) 19384.72 0 False False
+Reine False 464 1 Attack None (2317.90, 36.01, 969.17) (2318.27, 36.01, 968.31) 19384.72 0 False False
+Reine False 465 1 Attack None (2317.90, 36.01, 969.17) (2318.27, 36.01, 968.31) 19384.72 0 False False
+Reine False 466 1 Attack None (2317.90, 36.01, 969.17) (2318.27, 36.01, 968.31) 19384.72 0 False False
+Reine False 467 1 Attack None (2317.90, 36.01, 969.18) (2318.27, 36.01, 968.31) 19384.72 0 False False
+Reine False 468 1 Attack None (2317.90, 36.01, 969.18) (2318.27, 36.01, 968.31) 19384.72 0 False False
+Reine False 469 1 Attack None (2317.90, 36.01, 969.18) (2318.27, 36.01, 968.31) 19371.34 0 False False
+Reine False 470 1 Attack None (2317.90, 36.01, 969.18) (2318.27, 36.01, 968.31) 19371.34 0 False False
+Reine False 471 1 Attack None (2317.89, 36.01, 969.18) (2318.27, 36.01, 968.31) 19371.34 0 False False
+Reine False 472 1 Attack None (2317.89, 36.01, 969.18) (2318.27, 36.01, 968.31) 19371.34 0 False False
+Reine False 473 1 Attack None (2317.89, 36.01, 969.18) (2318.27, 36.01, 968.31) 19363.96 0 False False
+Reine False 474 1 Attack None (2317.89, 36.01, 969.19) (2318.27, 36.01, 968.31) 19363.96 0 False False
+Reine False 475 1 Attack None (2317.89, 36.01, 969.19) (2318.27, 36.01, 968.31) 19363.96 0 False False
+Reine False 476 1 Attack None (2317.89, 36.01, 969.19) (2318.27, 36.01, 968.31) 19363.96 0 False False
+Reine False 477 1 Attack None (2317.89, 36.01, 969.19) (2318.27, 36.01, 968.31) 19363.96 0 False False
+Reine False 478 0.02 Attack None (2317.89, 36.01, 969.18) (2318.27, 36.01, 968.31) 19281.96 0 False False
+Reine False 479 1 Attack None (2317.89, 36.01, 969.18) (2318.27, 36.01, 968.31) 19281.96 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Reine False 480 1 Attack None (2317.90, 36.01, 969.18) (2318.27, 36.01, 968.31) 19281.96 0 False False
+Reine False 481 1 Attack None (2317.90, 36.01, 969.18) (2318.27, 36.01, 968.31) 19281.96 0 False False
+Reine False 482 1 Attack None (2317.89, 36.01, 969.18) (2318.27, 36.01, 968.31) 19281.96 0 False False
+Reine False 483 1 Attack None (2317.89, 36.01, 969.18) (2318.27, 36.01, 968.31) 19281.96 0 False False
+Reine False 484 1 Attack None (2317.88, 36.01, 969.20) (2318.27, 36.01, 968.31) 19281.96 0 False False
+Reine False 485 1 Attack None (2317.86, 36.01, 969.21) (2318.27, 36.01, 968.31) 19276.36 0 False False
+Reine False 486 1 Attack None (2317.86, 36.01, 969.23) (2318.26, 36.01, 968.34) 19276.36 0 False False
+Reine False 487 1 Attack None (2317.86, 36.01, 969.26) (2318.25, 36.01, 968.36) 19276.36 0 False False
+Reine False 488 1 Attack None (2317.88, 36.01, 969.27) (2318.25, 36.01, 968.36) 19276.36 0 False False
+Reine False 489 1 Attack None (2317.89, 36.01, 969.28) (2318.25, 36.01, 968.36) 19267.27 0 False False
+Reine False 490 1 Attack None (2317.89, 36.01, 969.29) (2318.29, 36.01, 968.38) 19267.27 0 False False
+Reine False 491 1 Attack None (2317.89, 36.01, 969.29) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Reine False 492 1 Attack None (2317.89, 36.01, 969.28) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Reine False 493 1 Attack None (2317.89, 36.01, 969.27) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Reine False 494 1 Attack None (2317.89, 36.01, 969.27) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Reine False 495 1 Attack None (2317.89, 36.01, 969.27) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Reine False 496 1 Attack None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Reine False 497 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon True 498 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon True 499 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 Raon True 500 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon True 501 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon True 502 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon True 503 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon True 504 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon True 505 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19267.27 0 False False
+Raon True 506 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.39) 19264.48 0 False False
+Raon True 507 1 Idle None (2317.89, 36.01, 969.26) (2318.26, 36.01, 968.38) 19264.48 0 False False
+Raon True 508 1 Idle None (2317.89, 36.01, 969.26) (2318.26, 36.01, 968.38) 19264.48 0 False False
+Raon True 509 1 Idle None (2317.89, 36.01, 969.26) (2318.26, 36.01, 968.38) 19264.48 0 False False
+Raon True 510 1 Idle None (2317.89, 36.01, 969.26) (2318.26, 36.01, 968.38) 19264.48 0 False False
+Raon True 511 1 Idle None (2317.89, 36.01, 969.26) (2318.26, 36.01, 968.38) 19264.48 0 False False
+Raon True 512 1 Idle None (2317.89, 36.01, 969.26) (2318.26, 36.01, 968.38) 19264.48 0 False False
+Raon True 513 1 Idle None (2317.89, 36.01, 969.26) (2318.26, 36.01, 968.38) 19264.48 0 False False
+Raon True 514 1 Idle None (2317.89, 36.01, 969.26) (2318.26, 36.01, 968.38) 19257.72 0 False False
+Raon True 515 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.37) 19257.72 0 False False
+Raon True 516 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.36) 19257.72 0 False False
+Raon True 517 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.36) 19257.72 0 False False
+Raon True 518 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.36) 19257.72 0 False False
+Raon True 519 1 Idle None (2317.89, 36.01, 969.26) (2318.30, 36.01, 968.36) 19257.72 0 False False
+Raon:0 Hwarin:0 Arin:0 Reine:0 
+[dash]
+FOV=57 lines=False 0 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0 False False
+FOV=57 lines=False 1 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0 False False
+FOV=57 lines=False 2 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0 False False
+FOV=57 lines=False 3 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0 False False
+FOV=57 lines=False 4 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0 False False
+FOV=57 lines=False 5 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0 False False
+FOV=57 lines=False 6 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 1 False False
+FOV=57 lines=False 7 1 Idle Interact (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9916667 False False
+FOV=57 lines=False 8 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9833333 False False
+FOV=57 lines=False 9 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.975 False False
+FOV=57 lines=False 10 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9666667 False False
+FOV=57 lines=False 11 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9583334 False False
+FOV=57 lines=False 12 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.95 False False
+FOV=57 lines=False 13 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9416667 False False
+FOV=57 lines=False 14 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9333334 False False
+FOV=57 lines=False 15 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9250001 False False
+FOV=57 lines=False 16 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9166667 False False
+FOV=57 lines=False 17 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9083334 False False
+FOV=57 lines=False 18 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.9000001 False False
+FOV=57 lines=False 19 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8916668 False False
+FOV=57 lines=False 20 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8833334 False False
+FOV=57 lines=False 21 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8750001 False False
+FOV=57 lines=False 22 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8666668 False False
+FOV=57 lines=False 23 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8583335 False False
+FOV=57 lines=False 24 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8500001 False False
+FOV=57 lines=False 25 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8416668 False False
+FOV=57 lines=False 26 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8333335 False False
+FOV=57 lines=False 27 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8250002 False False
+FOV=57 lines=False 28 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8166668 False False
+FOV=57 lines=False 29 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8083335 False False
+FOV=57 lines=False 30 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.8000002 False False
+FOV=57 lines=False 31 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7916669 False False
+FOV=57 lines=False 32 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7833335 False False
+FOV=57 lines=False 33 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7750002 False False
+FOV=57 lines=False 34 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7666669 False False
+dash=False swap=True victim=Idle FOV=57 lines=False 35 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7583336 False False
+dash=False swap=True victim=Idle FOV=57 lines=False 36 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7500002 False False
+dash=False swap=True victim=Idle FOV=57 lines=False 37 1 Idle LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 False False
+dash=True swap=False victim=Idle FOV=57 lines=False 38 1 SpecialBreakAttack LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=57 lines=False 39 1 SpecialBreakAttack LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=57 lines=False 40 1 SpecialBreakAttack LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=57 lines=False 41 1 SpecialBreakAttack LinkBreak (2317.40, 36.01, 965.00) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=61.96391 lines=True 42 1 SpecialBreakAttack Interact (2317.40, 36.01, 965.24) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=64.02678 lines=True 43 1 SpecialBreakAttack Interact (2317.40, 36.01, 966.19) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=66.63181 lines=True 44 1 SpecialBreakAttack Interact (2317.40, 36.01, 967.66) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=66.69594 lines=True 45 1 SpecialBreakAttack Interact (2317.40, 36.01, 969.37) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=65.74229 lines=True 46 1 SpecialBreakAttack Interact (2317.40, 36.01, 971.07) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=62.17913 lines=True 47 1 SpecialBreakAttack Interact (2317.40, 36.01, 972.47) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=57.24971 lines=True 48 1 SpecialBreakAttack None (2317.40, 36.01, 973.34) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=True swap=False victim=Idle FOV=57 lines=False 49 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim FOV=57 lines=False 50 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim FOV=57 lines=False 51 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim FOV=57 lines=False 52 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+dash=False swap=True victim=SpecialBreakVictim FOV=57 lines=False 53 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 54 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 55 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 56 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 57 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 58 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 59 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 60 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 61 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 62 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 63 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 64 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 65 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 66 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 67 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 68 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 69 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 70 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 71 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 72 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 73 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 74 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 75 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 76 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 77 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 441.3735 0.7416669 True False
+FOV=57 lines=False 78 0.02 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 353.0988 0 False False
+FOV=57 lines=False 79 0.32 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 353.0988 0 False False
+FOV=57.01719 lines=False 80 0.9955413 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.00) 353.0988 0 False False
+FOV=57.37834 lines=False 81 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.31) 353.0988 0 False False
+FOV=57.95972 lines=False 82 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.65) 353.0988 0 False False
+FOV=58.5551 lines=False 83 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 975.95) 353.0988 0 False False
+FOV=58.94744 lines=False 84 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.21) 353.0988 0 False False
+FOV=59 lines=False 85 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.43) 353.0988 0 False False
+FOV=58.62277 lines=False 86 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.62) 353.0988 0 False False
+FOV=57.83402 lines=False 87 1 SpecialBreakAttack None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.76) 353.0988 0 False False
+FOV=57.14815 lines=False 88 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.87) 353.0988 0 False False
+FOV=57 lines=False 89 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.94) 353.0988 0 False False
+FOV=57 lines=False 90 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 91 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 92 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 93 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 94 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 95 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 96 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 97 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 98 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 99 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 100 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 101 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 102 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 103 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 104 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 105 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 106 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 107 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 108 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 109 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 110 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 111 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 112 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 113 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 353.0988 0 False False
+FOV=57 lines=False 114 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 349.5992 0 False False
+FOV=57 lines=False 115 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 349.5992 0 False False
+FOV=57 lines=False 116 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 335.6201 0 False False
+FOV=57 lines=False 117 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 335.6201 0 False False
+FOV=57 lines=False 118 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 335.6201 0 False False
+FOV=57 lines=False 119 1 Idle None (2317.40, 36.01, 973.50) (2317.40, 36.01, 976.98) 335.6201 0 False False
+[repeat]
+Raon ready=True
+Hwarin ready=True
+Arin ready=True
+Reine ready=True
+1830 Raon Idle swap:True Raon=100 Hwarin=100 Arin=100 Reine=100
+1831 start Raon
+1831 Raon Attack swap:False Raon=0 Hwarin=100 Arin=100 Reine=100
+1878 end True Raon
+1879 Hwarin Idle swap:False Raon=0 Hwarin=100 Arin=100 Reine=100
+1880 start Hwarin
+1880 Hwarin Attack swap:False Raon=0 Hwarin=0 Arin=100 Reine=100
+2017 end True Hwarin
+2018 Arin Idle swap:False Raon=0 Hwarin=0 Arin=100 Reine=100
+2019 start Arin
+2019 Arin Attack swap:False Raon=0 Hwarin=0 Arin=0 Reine=100
+2062 end True Arin
+2063 Reine Idle swap:False Raon=0 Hwarin=0 Arin=0 Reine=100
+2064 start Reine
+2064 Reine Attack swap:False Raon=0 Hwarin=0 Arin=0 Reine=0
+2112 end True Reine
+2113 Raon Idle swap:True Raon=0 Hwarin=0 Arin=0 Reine=0
+[pair]
+Raon ready=True
+Hwarin ready=False
+Arin ready=True
+Reine ready=False
+2286 Raon Idle swap:True Raon=100 Hwarin=35 Arin=100 Reine=0
+2287 start Raon
+2287 Raon Attack swap:False Raon=0 Hwarin=35 Arin=100 Reine=0
+2321 end True Raon
+2322 Arin Idle swap:False Raon=0 Hwarin=35 Arin=100 Reine=0
+2323 start Arin
+2323 Arin Attack swap:False Raon=0 Hwarin=35 Arin=0 Reine=0
+2354 end True Arin
+2355 Raon Idle swap:True Raon=0 Hwarin=35 Arin=0 Reine=0

@@ -41,23 +41,25 @@ namespace UPlayGround.UI.Tests
             UnityEngine.Object.DestroyImmediate(_sprite);
         }
 
-        [Test]
-        public void 합동_컷인은_한_패널에서_참여_순서대로_전환한다()
+        [TestCase(2)]
+        [TestCase(3)]
+        [TestCase(4)]
+        public void 합동_컷인은_시전자와_참여자를_동시에_표시한다(int count)
         {
-            var other = Sprite.Create(Texture2D.whiteTexture, new Rect(0f, 0f, 1f, 1f), Vector2.zero);
-            try
+            var request = new FaceStripRequest(_sprite, Color.blue, .12f, .6f, .16f, .06f, 0f, 0f,
+                _sprite, count >= 3 ? _sprite : null, count == 4 ? _sprite : null);
+            long token = _strip.Show(request);
+            Assert.That(_strip.Show(Request), Is.Zero, "단독 초상이 참여자 띠를 가리지 않는다");
+            typeof(UIFaceStrip).GetMethod("ApplyFrame", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(_strip, new object[] { request, .4f });
+            for (int i = 0; i < count; i++)
             {
-                var request = new FaceStripRequest(_sprite, Color.blue, 0f, 3f, 0f, 0f, 0f, 0f, other, _sprite);
-                var face = _root.transform.Find("_face").GetComponent<Image>();
-                var frame = typeof(UIFaceStrip).GetMethod("ApplyFrame", BindingFlags.Instance | BindingFlags.NonPublic);
-                frame.Invoke(_strip, new object[] { request, 0.5f });
-                Assert.That(face.sprite, Is.SameAs(_sprite));
-                frame.Invoke(_strip, new object[] { request, 1.5f });
-                Assert.That(face.sprite, Is.SameAs(other));
-                frame.Invoke(_strip, new object[] { request, 2.5f });
-                Assert.That(face.sprite, Is.SameAs(_sprite));
+                var slot = _root.transform.Find("Joint" + i).GetComponent<Image>();
+                Assert.That(slot.sprite, Is.SameAs(_sprite));
+                Assert.That(slot.color.a, Is.EqualTo(1f));
             }
-            finally { UnityEngine.Object.DestroyImmediate(other); }
+            _strip.Hide(token);
+            Assert.That(_root.transform.Find("Joint0").gameObject.activeSelf, Is.False);
         }
 
         private FaceStripRequest Request => new FaceStripRequest(

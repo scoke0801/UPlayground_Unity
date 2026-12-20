@@ -1,4 +1,8 @@
 using UnityEngine;
+using UnityEngine.UI;
+using UPlayGround.Components;
+using UPlayGround.InputDefine;
+using UPlayGround.UI.InputPrompt;
 using UPlayGround;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Manager;
@@ -6,13 +10,7 @@ using UPlayGround.Manager;
 namespace UPlayGround.UI
 {
     /// <summary>
-    /// 적의 Break 게이지가 가득 차 '브레이크 공격 가능' 상태(노출)가 되었을 때
-    /// 적 몸통(Center 소켓) 위에 표시되는 입력 상호작용 표시(F키 아이콘 등).
-    ///
-    /// 노출 상태 동안에만 활성화되며, 대여/반환은 <see cref="MonsterActor"/>가
-    /// <c>MonsterBreakGauge.OnBreakExposed / OnBreakRecovered</c> 이벤트로 제어한다.
-    /// 위치 추적·카메라 뒤 처리는 UIActorHpBar / UIDangerRing 패턴을 그대로 따른다.
-    /// Screen Space Canvas(UIWorldSpaceHudLayer) 아래에 부착된다.
+    /// 선택한 노출 대상의 남은 시간과 입력 그림을 표시하고 화면 밖에서는 방향을 가리킨다.
     /// </summary>
     public class UIBreakInteraction : MonoBehaviour, IActorBreakInteractionView
     {
@@ -36,6 +34,25 @@ namespace UPlayGround.UI
         private bool          _isInitialized;
         private UIWorldSpaceHudLayer _owner;
 
+        [SerializeField] private Sprite _ringSprite;
+        [SerializeField] private InputGlyphDataSO _glyphData;
+        private Image _ring, _button, _portrait, _arrow;
+        private MonsterBreakGauge _gauge;
+        private ActiveInputDevice _device;
+        private GamepadBrand _brand;
+        private bool _resolved;
+        private float _start;
+
+        internal static Image MakeImage(Transform parent, string label, float width, float height)
+        {
+            var image = new GameObject(label, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            image.transform.SetParent(parent, false);
+            image.rectTransform.sizeDelta = new Vector2(width, height);
+            image.raycastTarget = false;
+            image.preserveAspect = true;
+            return image;
+        }
+
         private void Awake()
         {
             _rect = GetComponent<RectTransform>();
@@ -43,7 +60,24 @@ namespace UPlayGround.UI
             if (_canvasGroup == null)
                 _canvasGroup = gameObject.AddComponent<CanvasGroup>();
 
-            if (_rect != null) _baseScale = _rect.localScale;
+            _baseScale = _rect.localScale;
+            _canvasGroup.blocksRaycasts = false;
+            _ring = MakeImage(transform, "Remaining", 100, 100);
+            _ring.sprite = _ringSprite;
+            _ring.type = Image.Type.Filled;
+            _ring.fillMethod = Image.FillMethod.Radial360;
+            _ring.fillOrigin = (int)Image.Origin360.Top;
+            _ring.color = new Color(.4f, .95f, 1f);
+            _button = MakeImage(transform, "Action", 64, 64);
+            _portrait = MakeImage(transform, "Partner", 128, 96);
+            _portrait.rectTransform.anchoredPosition = Vector2.left * 108;
+            _arrow = MakeImage(transform, "Direction", 0, 0);
+            for (int side = -1; side <= 1; side += 2)
+            {
+                var line = MakeImage(_arrow.transform, "Edge", 20, 6).rectTransform;
+                line.anchoredPosition = Vector2.up * (side * 6);
+                line.localRotation = Quaternion.Euler(0, 0, -side * 40);
+            }
         }
 
         public void Init(
@@ -53,6 +87,9 @@ namespace UPlayGround.UI
             UIWorldSpaceHudLayer owner)
         {
             _owner = owner;
+            _start = Time.unscaledTime;
+            _gauge = (actor as MonsterActor)?.BreakGauge;
+            _resolved = false;
             _target = actor != null ? actor.transform : null;
             _socket = actor != null ? actor.GetSocket(ActorSocketType.Center) : null;
 
@@ -76,6 +113,22 @@ namespace UPlayGround.UI
                 return false;
             }
 
+            _ring.fillAmount = _gauge != null ? _gauge.ExposureRemaining : 0f;
+            var partner = _gauge != null ? _gauge.LinkPartner : null;
+            _portrait.sprite = partner != null
+                ? UISvc.Party?.GetCharacterDefinition(partner.CharacterType)?.ultimateFaceSprite : null;
+            _portrait.enabled = _portrait.sprite != null;
+            var input = Svc.Input;
+            if (input != null && (!_resolved || _device != input.ActiveDevice || _brand != input.GamepadBrand))
+            {
+                _device = input.ActiveDevice;
+                _brand = input.GamepadBrand;
+                var result = InputGlyphResolver.Resolve(InputMapNames.PlayerAction, PlayerAction.Interact,
+                    _device, _brand, _glyphData);
+                _button.sprite = result.Parts[0].Sprite;
+                _resolved = result.IsValid;
+                _button.enabled = _button.sprite != null;
+            }
             UpdatePosition();
             UpdatePulse(unscaledTime);
             return true;
@@ -83,30 +136,36 @@ namespace UPlayGround.UI
 
         private void UpdatePosition()
         {
-            if (_mainCamera == null) _mainCamera = Camera.main;
             if (_mainCamera == null || _parentCanvasRect == null) return;
 
             Vector3 worldPos = (_socket != null ? _socket.position : _target.position) + _worldOffset;
             Vector3 screenPos = _mainCamera.WorldToScreenPoint(worldPos);
 
-            // 카메라 뒤면 숨김 (SetActive 토글 대신 alpha — UIActorHpBar / UIDangerRing과 동일)
-            bool behindCamera = screenPos.z < 0f;
-            _canvasGroup.alpha = behindCamera ? 0f : 1f;
-            if (behindCamera) return;
-
-            // UI_HUD_InteractionKey와 같은 방식으로 화면 좌표를 직접 반영한다.
-            // 현재 프리팹 루트가 좌하단 anchor/pivot이므로 anchoredPosition에
-            // 부모 로컬 좌표를 넣으면 기준점 차이만큼 위치가 밀린다.
-            _rect.position = screenPos;
+            Vector2 center = new Vector2(Screen.width, Screen.height) * .5f;
+            Vector2 delta = (Vector2)screenPos - center;
+            if (screenPos.z < 0f) delta = -delta;
+            if (screenPos.z < 0f && delta.sqrMagnitude < .01f) delta = Vector2.down;
+            float margin = 90f * _parentCanvasRect.lossyScale.x;
+            float ratio = Mathf.Max(Mathf.Abs(delta.x) / Mathf.Max(1, center.x - margin),
+                Mathf.Abs(delta.y) / Mathf.Max(1, center.y - margin));
+            bool outside = ratio > 1 || screenPos.z < 0f;
+            _rect.position = center + (outside ? delta / Mathf.Max(.0001f, ratio) : delta);
+            _portrait.rectTransform.anchoredPosition = Vector2.right * (delta.x < 0 ? 108 : -108);
+            _arrow.gameObject.SetActive(outside);
+            if (outside)
+            {
+                _arrow.rectTransform.anchoredPosition = delta.normalized * 66;
+                _arrow.transform.right = delta;
+            }
         }
 
         private void UpdatePulse(float unscaledTime)
         {
-            if (_pulseAmplitude <= 0f || _rect == null) return;
+            float entry = Mathf.Clamp01(1 - (unscaledTime - _start) / .2f);
 
             // 히트스톱/일시정지(Time.timeScale)와 무관하게 항상 눈에 띄도록 unscaledTime 사용.
             float s = 1f + Mathf.Sin(unscaledTime * _pulseFrequency * Mathf.PI * 2f) * _pulseAmplitude;
-            _rect.localScale = _baseScale * s;
+            _rect.localScale = _baseScale * (s + .4f * entry * entry);
         }
 
         public void Release()

@@ -34,11 +34,10 @@ namespace UPlayGround.Data.Party
         {
             [Min(0)] public float breakResponseRange;
             [Min(0)] public float linkBonus;
-            [Min(0)] public float jointBonusPerMember;
-            [Min(0)] public float jointFxSpacing;
             public Color jointAccent;
             [Min(0)] public float jointEntry;
-            [Min(0)] public float jointHoldPerFace;
+            [Min(0)] public float jointHold;
+            [Min(0)] public float jointStagger;
             [Min(0)] public float jointExit;
             [Min(0)] public float jointFlash;
             [Min(0)] public float targetRetention;

@@ -34,6 +34,13 @@ namespace UPlayGround.State
         private MonsterActor _targetMonster;
         private SpecialBreakAttackAsset _attackData;
         private bool _applied;
+        private MotionWarpController.ApproachWarp _approach;
+        private MonsterBreakGauge _lockedGauge;
+        private ulong _sequence;
+        private float _windup, _arrival, _nextEcho;
+        private bool _linked;
+        public bool IsDashing { get; private set; }
+        public override bool GrantsInvincibility => IsDashing && _attackData.linkDash.invincible;
         private float _remainingDuration;
         private float _elapsedTime;
         private Vector3 _targetPosition;
@@ -65,11 +72,41 @@ namespace UPlayGround.State
                 return;
             }
 
-            controller.MotionWarp?.ClearTarget();
             var combat = playerActor.GetCombat();
             combat?.RefreshCombatState();
             _attackData = combat?.SpecialBreakAttackData;
-            combat?.SetupSpecialBreakAttackData(_attackData, _targetMonster);
+            if (combat != null && combat.IsRemote(_targetMonster))
+            {
+                var gauge = _targetMonster.BreakGauge;
+                _sequence = gauge.ExposureSequence;
+                if (!combat.CanReachBreak(_targetMonster) || !gauge.TryLockExposure(_sequence))
+                {
+                    Finish();
+                    return;
+                }
+                _lockedGauge = gauge;
+                IsDashing = _linked = true;
+                var dash = _attackData.linkDash;
+                _windup = dash.anticipation;
+                float distance = Vector3.ProjectOnPlane(_target.position - playerActor.transform.position, Vector3.up).magnitude;
+                _approach = controller.MotionWarp.BeginApproach(_target, StartDistance,
+                    dash.TravelTime(distance - StartDistance), dash.progress);
+                playerActor.GetPlayerEquipment()?.SetMainWeaponDrawn(true);
+                FaceTarget();
+                var animator = playerActor.Animator;
+                var key = animator.HasMotion(MotionTags.Dash_F) ? MotionTags.Dash_F : MotionTags.Dash;
+                animator.PlayMotion(key, .05f);
+                FreezeSurroundingEnemies();
+                return;
+            }
+            controller.MotionWarp?.ClearTarget();
+            FreezeSurroundingEnemies();
+            BeginAttack(true);
+        }
+
+        private void BeginAttack(bool slide)
+        {
+            playerActor.GetCombat()?.SetupSpecialBreakAttackData(_attackData, _targetMonster);
 
             _elapsedTime = 0f;
             _remainingDuration = Duration;
@@ -78,7 +115,7 @@ namespace UPlayGround.State
 
             playerActor.GetPlayerEquipment()?.SetMainWeaponDrawn(true);
             FaceTarget();
-            PrepareSlideTarget();
+            if (slide) PrepareSlideTarget();
             PlayCameraSequence();
 
             var targetController = _targetMonster.GetComponent<ActorMovementController>();
@@ -94,8 +131,6 @@ namespace UPlayGround.State
             var animState = playerActor.Animator.PlayMotion(GetMotionKey(), 0.15f);
             if (animState != null)
                 animState.OwnedEvents.OnEnd = Finish;
-
-            FreezeSurroundingEnemies();
         }
 
         public override void OnExit(GameActorState toState)
@@ -103,6 +138,9 @@ namespace UPlayGround.State
             if (_cameraSequenceStarted && _attackData?.cameraProfile != null)
                 CameraManager.Instance.StopCameraSnapshotSequence(_attackData.cameraProfile);
 
+            if (_lockedGauge) _lockedGauge.UnlockExposure(_sequence);
+            if (IsDashing) CameraManager.Instance.SetApproachFeedback(null, 0);
+            IsDashing = false;
             UnfreezeSurroundingEnemies();
 
             base.OnExit(toState);
@@ -110,6 +148,48 @@ namespace UPlayGround.State
 
         public override void UpdateState(float deltaTime)
         {
+            if (IsDashing)
+            {
+                if (!_targetMonster || !_targetMonster.isActiveAndEnabled || !_targetMonster.IsAlive()
+                    || !_lockedGauge || !_lockedGauge.ExposureLocked || _lockedGauge.ExposureSequence != _sequence)
+                {
+                    Finish();
+                    return;
+                }
+                var dash = _attackData.linkDash;
+                if (_windup > 0)
+                {
+                    _windup = Mathf.Max(0, _windup - deltaTime);
+                    return;
+                }
+                float t = _approach.Elapsed / _approach.Duration;
+                float peak = Mathf.Sin(t * Mathf.PI);
+                CameraManager.Instance.SetApproachFeedback(dash.followDelay, dash.fov * peak, dash.speedLines * peak);
+                if (t < 1)
+                {
+                    if (_approach.Elapsed >= _nextEcho)
+                    {
+                        playerActor.ShowDashAfterimage();
+                        _nextEcho += dash.echoInterval;
+                    }
+                    return;
+                }
+                _arrival += deltaTime;
+                if (_arrival < dash.arrivalPause) return;
+                Vector3 delta = _target.position - motor.TransientPosition;
+                if (Mathf.Abs(delta.y) > dash.height || Vector3.ProjectOnPlane(delta, Vector3.up).magnitude
+                    > StartDistance + dash.tolerance || !motor.GroundingStatus.IsStableOnGround
+                    || Physics.Linecast(motor.TransientPosition + Vector3.up, _target.position + Vector3.up,
+                        playerActor.GetCombat().BreakObstacleMask, QueryTriggerInteraction.Ignore))
+                {
+                    Finish();
+                    return;
+                }
+                IsDashing = false;
+                CameraManager.Instance.SetApproachFeedback(null, 0);
+                BeginAttack(false);
+                return;
+            }
             _elapsedTime += deltaTime;
 
             if (!_applied && _elapsedTime >= FallbackHitTime)
@@ -136,6 +216,11 @@ namespace UPlayGround.State
 
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
+            if (IsDashing)
+            {
+                currentVelocity = _windup > 0 ? Vector3.zero : _approach.Step(motor.TransientPosition, deltaTime);
+                return;
+            }
             if (_isSliding && _targetMonster != null)
             {
                 Vector3 toTarget = _targetPosition - gameActor.transform.position;
@@ -166,7 +251,7 @@ namespace UPlayGround.State
         private void ApplySpecialBreakAttack()
         {
             // 모션 이벤트와 폴백 타이머가 동일 임팩트를 중복 적용하는 것을 차단.
-            if (_applied) return;
+            if (IsDashing || _applied) return;
             _applied = true;
             if (_targetMonster == null || !_targetMonster.IsAlive()) return;
 
@@ -176,17 +261,21 @@ namespace UPlayGround.State
                 FixedDamage,
                 MinReferenceHealth);
 
+            var feedback = _linked ? _attackData.linkDash : null;
             CombatFeedbackDispatcher.ApplyPlayerSpecialBreakImpactFeedback(
                 playerActor,
                 _targetMonster,
                 _targetMonster.transform.position,
-                HitStopDuration,
+                feedback?.impactStop ?? HitStopDuration,
                 HitStopScale,
-                GlobalHitStopDuration,
+                feedback?.globalStop ?? GlobalHitStopDuration,
                 GlobalHitStopScale,
                 CameraShakeKey,
-                CameraPunchStrength,
-                CameraPunchDuration);
+                feedback?.punch ?? CameraPunchStrength,
+                feedback?.punchDuration ?? CameraPunchDuration);
+            // 전역 정지가 먼저 풀리면 남은 시간 동안 약한 슬로만 유지된다.
+            if (feedback != null)
+                ActorSvc.Combat?.ExecuteHitStop(feedback.slowDuration, feedback.slowScale);
         }
 
         private void FaceTarget()
@@ -258,7 +347,7 @@ namespace UPlayGround.State
             if (combat == null)
                 return;
 
-            combat.FillEnemyAIControllersInRadius(FREEZE_RADIUS, _frozenEnemyControllers);
+            combat.FillEnemyAIControllersInRadius(FREEZE_RADIUS, _frozenEnemyControllers, _target.position);
 
             var targetController = _targetMonster != null ? _targetMonster.AIController : null;
             for (int i = _frozenEnemyControllers.Count - 1; i >= 0; i--)

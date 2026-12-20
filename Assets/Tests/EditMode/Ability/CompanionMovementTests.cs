@@ -13,6 +13,55 @@ namespace UPlayGround.Ability.Tests
 {
     public sealed class CompanionMovementTests
     {
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 연계_워프는_프레임률과_무관하게_도착한다(int fps)
+        {
+            var dash = new global::UPlayGround.Data.Combat.SpecialBreakAttackAsset.LinkDash();
+            var actor = new GameObject();
+            var target = new GameObject();
+            try
+            {
+                target.transform.position = Vector3.back * 12;
+                var warp = actor.AddComponent<MotionWarpController>().BeginApproach(target.transform, 1.5f,
+                    dash.TravelTime(10.5f), dash.progress);
+                Vector3 position = Vector3.zero;
+                for (int i = 0; i < fps; i++) position += warp.Step(position, 1f / fps) / fps;
+                Assert.That(position.z, Is.EqualTo(-10.5f).Within(.001f));
+                Assert.That(dash.anticipation + warp.Elapsed, Is.EqualTo(.4f).Within(.001f));
+                Assert.That(dash.anticipation + warp.Elapsed + dash.arrivalPause, Is.LessThanOrEqualTo(.45f));
+                Assert.That(dash.Allows(target.transform.position, true, true, false), Is.True);
+                Assert.That(dash.Allows(Vector3.back * 13, true, true, false), Is.False);
+                Assert.That(dash.Allows(Vector3.up * 2, true, true, false), Is.False);
+                Assert.That(dash.Allows(Vector3.back, false, true, false), Is.False);
+                Assert.That(dash.Allows(Vector3.back, true, true, true), Is.False);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(actor);
+                UnityEngine.Object.DestroyImmediate(target);
+            }
+        }
+
+        [Test]
+        public void 노출_잠금은_같은_회차만_해제한다()
+        {
+            var actor = new GameObject();
+            try
+            {
+                var gauge = actor.AddComponent<global::UPlayGround.Components.MonsterBreakGauge>();
+                typeof(global::UPlayGround.Components.MonsterBreakGauge).GetField("_isExposed",
+                    System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).SetValue(gauge, true);
+                Assert.That(gauge.TryLockExposure(0), Is.True);
+                gauge.UnlockExposure(1);
+                Assert.That(gauge.ExposureLocked, Is.True);
+                gauge.UnlockExposure(0);
+                Assert.That(gauge.ExposureLocked, Is.False);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(actor); }
+        }
+
         [TestCase(-1f)]
         [TestCase(1f)]
         public void 벽_접선_잔속이_정지_경계를_오가도_몸이_목표로_튀지_않는다(float side)

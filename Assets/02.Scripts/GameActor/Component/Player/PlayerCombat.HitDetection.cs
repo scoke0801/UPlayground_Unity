@@ -64,56 +64,40 @@ namespace UPlayGround.Components
         #region Hit Detection
 
         private PlayerImpactWindow _impactWindow;
-        public event Action<UltimateRuntimeContext> OnGatherPartners;
-        public event Action<UltimateRuntimeContext> OnJointHit;
+        public event Action UltimateStarted;
+        public event Action<bool> UltimateEnded;
         private AttackData _motionUltimate;
-        private UltimateRuntimeContext _motionJoint;
 
         internal void BeginUltimateAttack(UltimateRuntimeContext context, AbilityAttackInfo info)
         {
             // 시퀀스 판정이 이전 평타의 공격 정보를 재사용하지 않도록 한다.
             ClearResidualAttackContext();
             _currentAttackData = ConvertToAttackData(info, AttackKind.SkillAttack);
-            OnGatherPartners?.Invoke(context);
+            UltimateStarted?.Invoke();
         }
 
-        public bool IsJointParticipant(AttackData attack, CharacterActorType type)
+        internal void EndSequenceUltimate(bool completed) => UltimateEnded?.Invoke(completed);
+
+        // _motionUltimate는 잔류 타격 판정용이라 모션이 끝나도 남으므로, 재생 구간은 따로 추적한다.
+        private bool _isMotionUltimatePlaying;
+
+        /// <summary>시퀀스형 또는 모션형 궁극기를 재생하는 중인지 여부.</summary>
+        internal bool IsUltimatePlaying =>
+            _isMotionUltimatePlaying
+            || (_ultimateSequencePlayer != null && _ultimateSequencePlayer.IsPlaying);
+
+        internal void EndMotionUltimate(bool completed = false)
         {
-            if (attack != _currentAttackData) return false;
-            var joint = _ultimateSequencePlayer?.RuntimeContext ?? (attack == _motionUltimate ? _motionJoint : null);
-            if (joint == null || !joint.JointSpent) return false;
-            foreach (var ally in joint.Partners)
-                if (ally != null && ally.CharacterType == type) return true;
-            return false;
+            if (!_isMotionUltimatePlaying) return;
+            _isMotionUltimatePlaying = false;
+            UltimateEnded?.Invoke(completed);
         }
 
         internal void BeginMotionUltimate()
         {
+            _isMotionUltimatePlaying = true;
             _motionUltimate = _currentAttackData;
-            _motionJoint = new UltimateRuntimeContext { Caster = _playerActor };
-            OnGatherPartners?.Invoke(_motionJoint);
-        }
-
-        private static void ShowCooperation(in CombatResult result, UltimateRuntimeContext joint)
-        {
-            var point = result.Hit.HitPoint;
-            int count = joint?.Partners.Count ?? 0;
-            string title = count switch
-            {
-                0 => "링크 어택",
-                1 => "2인 합동 궁극기",
-                2 => "3인 합동 궁극기",
-                _ => "4인 합동 궁극기"
-            };
-            ActorSvc.UI?.ShowDamageFloaterLabel(point + Vector3.up, title, result.FloaterStyle);
-            // 중앙 적중 효과는 일반 명중 처리에서 이미 출력한다.
-            if (joint == null) return;
-            for (int i = 0; i <= count; i++)
-            {
-                float offset = (i - count * 0.5f) * joint.FxSpacing;
-                if (Mathf.Approximately(offset, 0f)) continue;
-                ActorSvc.Objects?.ShowFX(FXKeyType.DefaultCombatHit.ToKey(), point + Vector3.up * offset);
-            }
+            UltimateStarted?.Invoke();
         }
 
         public void ClearHitTargets() => _hitTargets.Clear();
@@ -190,38 +174,16 @@ namespace UPlayGround.Components
                 _hitTargets.Add(hit.Damageable);
                 var gauge = (hit.Damageable as MonsterActor)?.BreakGauge;
                 ulong before = gauge != null ? gauge.ExposureSequence : 0;
-                var joint = hit.Damageable is MonsterActor ? _ultimateSequencePlayer?.RuntimeContext : null;
-                if (joint == null && hit.Damageable is MonsterActor && _currentAttackData == _motionUltimate)
-                    joint = _motionJoint;
-                if (joint != null && !joint.JointSpent)
-                {
-                    for (int i = joint.Partners.Count - 1; i >= 0; i--)
-                    {
-                        var ally = joint.Partners[i];
-                        if (ally == null || !ally.IsAlive() || !_playerActor.IsSkillGaugeFullForCharacter(ally.CharacterType))
-                            joint.Partners.RemoveAt(i);
-                    }
-                }
-                bool combined = joint != null && joint.Partners.Count > 0;
-                var partner = joint == null && gauge != null && gauge.IsExposed ? gauge.LinkPartner : null;
+                bool ultimate = _ultimateSequencePlayer?.RuntimeContext != null || _currentAttackData == _motionUltimate;
+                var partner = !ultimate && gauge != null && gauge.IsExposed ? gauge.LinkPartner : null;
                 bool link = partner != null && partner.CanLinkWith(_playerActor);
-                float bonus = combined ? joint.Partners.Count * joint.JointBonus : link ? partner.LinkBonus : 0f;
+                float bonus = link ? partner.LinkBonus : 0f;
                 var request = HitRequest.FromAttackData(_currentAttackData, true, 1f + bonus);
                 CombatResult result = hit.Damageable.ReceiveHit(request);
                 if (result.DamageApplied && result.FinalDamage > 0f)
                 {
-                    bool cooperation = link || (combined && !joint.JointSpent);
-                    if (combined && !joint.JointSpent)
-                    {
-                        joint.JointSpent = true;
-                        OnJointHit?.Invoke(joint);
-                        ShowCooperation(result, joint);
-                    }
-                    else if (link)
-                    {
-                        gauge.CompleteLink(before);
-                        ShowCooperation(result, null);
-                    }
+                    bool cooperation = link;
+                    if (link) gauge.CompleteLink(before);
                     bool killed = !hit.Damageable.IsAlive();
                     bool exposed = gauge != null && gauge.ExposureSequence != before;
                     if (exposed && !anyExposure)

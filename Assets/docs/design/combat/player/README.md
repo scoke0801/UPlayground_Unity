@@ -7,6 +7,7 @@
 | 문서 | 제목 |
 |---|---|
 | [COMPANION_COMBAT_DESIGN.md](COMPANION_COMBAT_DESIGN.md) | 동료 동행 전투 설계 |
+| [PARTY_LINK_PRESENTATION_DESIGN.md](PARTY_LINK_PRESENTATION_DESIGN.md) | 파티 연계 연출 설계 (합동 컷인·브레이크 안내·연계 돌진) |
 | [COMBAT_MOTION_REFERENCE_DRAFT.md](COMBAT_MOTION_REFERENCE_DRAFT.md) | 플레이어블 전투·모션 레퍼런스 분석 (영상 9편, 초안) |
 | [KATANA_COMBAT_DESIGN.md](KATANA_COMBAT_DESIGN.md) | 카타나 전투 설계 (콤보·가드·반격·처형·스킬 4장착) |
 | [CHARACTER_SWAP_EVADE_SYSTEM_DESIGN.md](CHARACTER_SWAP_EVADE_SYSTEM_DESIGN.md) | 캐릭터 스왑 회피 / 카운터 시스템 설계 문서 |

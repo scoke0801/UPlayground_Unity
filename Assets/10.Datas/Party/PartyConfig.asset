@@ -14,14 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerActorId: Player_Main
   executionPolicy: {fileID: 11400000, guid: 3264b93da0b13ad4aa0460dfa3974446, type: 2}
+  contextActions:
+    order: 0100000002000000050000000300000004000000
+    crisisReviveThreshold: 0.35
+    fallbackDelay: 0.15
   companions:
     breakResponseRange: 5
     linkBonus: 0.6
-    jointBonusPerMember: 0.25
-    jointFxSpacing: 0.55
     jointAccent: {r: 0.22, g: 0.76, b: 1, a: 1}
     jointEntry: 0.12
-    jointHoldPerFace: 0.32
+    jointHold: 0.6
+    jointStagger: 0.06
     jointExit: 0.16
     jointFlash: 0.07
     targetRetention: 3

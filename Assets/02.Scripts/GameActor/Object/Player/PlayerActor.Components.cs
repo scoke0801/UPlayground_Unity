@@ -33,6 +33,7 @@ namespace UPlayGround
 
         public PlayerEquipment GetPlayerEquipment() => _equipment;
         public PlayerCombat    GetCombat()          => _combat;
+        internal override bool IsCameraProximityDitherSuppressed => _combat != null && _combat.IsUltimatePlaying;
 
         // 연계 라우트 입력 토큰 스트림. 상태(대시/점프/공격)가 발동 확정 시 토큰을 push하고,
         // PlayerAttackState가 Resolve로 라우트를 판정한다. 상태 전환을 넘어 생존한다.
@@ -762,10 +763,20 @@ namespace UPlayGround
             data.attributes.Add(new AttributeSaveEntry(attributeId.Value, value));
         }
 
+        private IReadOnlyDictionary<CharacterActorType, CompanionActor> _fieldCompanions;
+
+        /// <summary>동행 중에는 교대 직전 저장값 대신 현재 전투에서 경과한 재사용 시간을 조회한다.</summary>
+        public void BindFieldCompanions(IReadOnlyDictionary<CharacterActorType, CompanionActor> companions)
+            => _fieldCompanions = companions;
+
         private float GetStoredCooldownRemaining(
             CharacterActorType type,
             string groupId)
         {
+            if (_fieldCompanions != null && _fieldCompanions.TryGetValue(type, out var ally)
+                && ally && ally.AbilitySystem?.Runtime?.Cooldowns is { } cooldowns)
+                return cooldowns.GetRemaining(groupId);
+
             if (!_characterAbilitySystemMap.TryGetValue(
                     type, out AbilitySystemSaveData data)
                 || data?.cooldowns == null)

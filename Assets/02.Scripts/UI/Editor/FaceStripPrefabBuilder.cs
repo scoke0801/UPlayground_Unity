@@ -77,6 +77,7 @@ namespace UPlayGround.UI.EditorTools
                 serialized.FindProperty("_group").objectReferenceValue = group;
                 serialized.FindProperty("_background").objectReferenceValue = background;
                 serialized.FindProperty("_backgroundOpacity").floatValue = 0.55f;
+                serialized.FindProperty("_jointHeight").floatValue = 0.26f;
                 serialized.FindProperty("_face").objectReferenceValue = face;
                 serialized.FindProperty("_flash").objectReferenceValue = flash;
                 serialized.ApplyModifiedPropertiesWithoutUndo();

@@ -21,11 +21,13 @@ namespace UPlayGround
         }
 
         /// <summary>브레이크가 승자일 때만 화면에 표시한 그 대상을 돌려준다.</summary>
+        internal bool HasBreakAction => ContextAction is ContextActionKind.Break or ContextActionKind.LinkBreak;
+
         public Transform FindBreakTargetForInput()
         {
-            if (ContextAction != ContextActionKind.Break) return null;
+            if (!HasBreakAction) return null;
             MonsterActor candidate = GetCombat()?.BreakCandidate;
-            return candidate != null && candidate.BreakGauge != null && candidate.BreakGauge.IsExposed
+            return candidate != null && ContextAction == GetCombat().BreakKind && GetCombat().CanReachBreak(candidate)
                 ? candidate.transform
                 : null;
         }
@@ -47,7 +49,7 @@ namespace UPlayGround
 
             int available = 0;
             if (CanExecuteBreakNow() && GetCombat()?.BreakCandidate != null)
-                available |= ContextActionSelector.Bit(ContextActionKind.Break);
+                available |= ContextActionSelector.Bit(GetCombat().BreakKind);
             if (RescueAvailable)
                 available |= ContextActionSelector.Bit(ContextActionKind.Revive);
             if (target != null && target.CanInteract())

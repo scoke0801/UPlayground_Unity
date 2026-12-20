@@ -318,6 +318,12 @@ namespace UPlayGround
         internal void PrepareEvadeAfterimage()
             => _swapBehaviour?.PrepareEvadeAfterimage();
 
+        internal void ShowDashAfterimage()
+        {
+            _swapBehaviour?.PrepareEvadeAfterimage();
+            _swapBehaviour?.RevealEvadeAfterimage();
+        }
+
         internal void CancelEvadeAfterimage()
             => _swapBehaviour?.CancelEvadeAfterimage();
 

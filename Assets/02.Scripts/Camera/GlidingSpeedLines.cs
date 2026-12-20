@@ -53,11 +53,12 @@ namespace UPlayGround.CameraSystem
         }
 
         /// <summary>실제 이동의 카메라 방향 성분을 궤적에 반영하며 연출 모드에서는 즉시 숨긴다.</summary>
-        public void Advance(float target, Vector3 velocity, float deltaTime, bool canShow)
+        public void Advance(float target, Vector3 velocity, float deltaTime, bool canShow, bool immediate = false)
         {
             if (_camera == null || _root == null) return;
-            _intensity = canShow ? Mathf.Lerp(target, _intensity,
-                Mathf.Exp(-deltaTime / Mathf.Max(0.01f, _settings.glidingFeedbackBlendTime))) : 0f;
+            // 지상 돌진은 활공의 보간 시간보다 짧아 이동 곡선을 그대로 따른다.
+            _intensity = !canShow ? 0f : immediate ? target : Mathf.Lerp(target, _intensity,
+                Mathf.Exp(-deltaTime / Mathf.Max(0.01f, _settings.glidingFeedbackBlendTime)));
             _root.SetActive(_intensity > 0.001f);
             if (_intensity <= 0.001f || deltaTime <= 0f) return;
             _time += deltaTime;

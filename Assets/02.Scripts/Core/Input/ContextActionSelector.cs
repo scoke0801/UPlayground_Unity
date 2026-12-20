@@ -10,6 +10,7 @@ namespace UPlayGround.Core.Input
         Revive,
         Pickup,
         Interact,
+        LinkBreak,
     }
 
     /// <summary>행동 순서와 예외 수치. 파티 설정에서 조정한다.</summary>
@@ -19,7 +20,7 @@ namespace UPlayGround.Core.Input
         /// <summary>앞에 있을수록 우선한다.</summary>
         public ContextActionKind[] order =
         {
-            ContextActionKind.Break, ContextActionKind.Revive, ContextActionKind.Pickup, ContextActionKind.Interact,
+            ContextActionKind.Break, ContextActionKind.Revive, ContextActionKind.LinkBreak, ContextActionKind.Pickup, ContextActionKind.Interact,
         };
         /// <summary>전멸 유예 잔량(0~1)이 이 값보다 적으면 구조가 가장 앞선다.</summary>
         public float crisisReviveThreshold = .35f;

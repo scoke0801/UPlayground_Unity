@@ -128,14 +128,14 @@ namespace UPlayGround.Components
             return hit.transform != target && !hit.transform.IsChildOf(target);
         }
 
-        public void FillEnemyControllers(float radius, LayerMask targetLayer, List<IEnemyAIController> result)
+        public void FillEnemyControllers(float radius, LayerMask targetLayer, List<IEnemyAIController> result, Vector3? origin = null)
         {
             if (result == null) return;
             result.Clear();
-            int count = Physics.OverlapSphereNonAlloc(_owner.position, radius, _overlapBuffer, targetLayer);
+            int count = Physics.OverlapSphereNonAlloc(origin ?? _owner.position, radius, _overlapBuffer, targetLayer);
             if (count == _overlapBuffer.Length)
             {
-                Collider[] saturatedHits = Physics.OverlapSphere(_owner.position, radius, targetLayer);
+                Collider[] saturatedHits = Physics.OverlapSphere(origin ?? _owner.position, radius, targetLayer);
                 CollectEnemyControllers(saturatedHits, saturatedHits.Length, result);
                 return;
             }

@@ -12,7 +12,45 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5799a00c1c8648ba806e637aa8180f5d, type: 3}
   m_Name: SpecialBreakAttack
   m_EditorClassIdentifier: 
-  animKey: 695
+  motionSlot:
+    _tagName: Motion.Action.BreakAttack
+  linkDash:
+    range: 12
+    height: 1.5
+    speed: 26
+    minTime: 0.18
+    maxTime: 0.4
+    tolerance: 0.35
+    invincible: 1
+    anticipation: 0.085
+    arrivalPause: 0.04
+    echoInterval: 0.065
+    speedLines: 2.1
+    fov: 10
+    impactStop: 0.19
+    globalStop: 0.105
+    slowDuration: 0.29
+    slowScale: 0.32
+    punch: 0.52
+    punchDuration: 0.22
+    partnerDuration: 0.85
+    followDelay: 0.045
+    progress:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
   duration: 1.2
   fallbackHitTime: 1
   cameraProfile: {fileID: 0}

@@ -660,7 +660,8 @@ namespace UPlayGround.Components
                 _equipment.RefreshBladeLight(BladeEnergy, _playerActor.Abilities.AbilitySet);
             UpdateBreakInteractionTarget();
             SetBreakInteractionTarget(_playerActor != null
-                && _playerActor.ContextAction == UPlayGround.Core.Input.ContextActionKind.Break
+                && _playerActor.HasBreakAction && BreakCandidate != null
+                && _playerActor.ContextAction == BreakKind
                     ? _breakCandidate
                     : null);
         }
@@ -681,7 +682,12 @@ namespace UPlayGround.Components
         private MonsterActor _breakCandidate;
 
         /// <summary>지금 브레이크할 수 있는 단일 적. 0.1초 주기로 갱신한다.</summary>
-        public MonsterActor BreakCandidate => _breakCandidate;
+        public MonsterActor BreakCandidate => _breakCandidate != null && _breakCandidate.BreakGauge != null
+            && _breakCandidate.BreakGauge.IsExposed && !_breakCandidate.BreakGauge.ExposureLocked
+            && (!IsRemote(_breakCandidate) || _breakCandidate.BreakGauge.LinkPartner != null)
+                ? _breakCandidate : null;
+        public Core.Input.ContextActionKind BreakKind => _breakCandidate && IsRemote(_breakCandidate)
+            ? Core.Input.ContextActionKind.LinkBreak : Core.Input.ContextActionKind.Break;
         private float _breakInteractionTickTimer;
         private const float BreakInteractionTickInterval = 0.1f;
 
@@ -702,16 +708,13 @@ namespace UPlayGround.Components
             // 플레이어가 F를 누를 수 없는 상태(피격·스턴·사망·잡힘)에선 상호작용 UI도 숨긴다.
             ActorStateId? playerState = _playerActor.PlayerController?.CurrentState?.StateId;
             if (playerState is ActorStateId.Hit or ActorStateId.Stun or ActorStateId.Death
-                or ActorStateId.Grabbed or ActorStateId.Knockdown)
+                or ActorStateId.Grabbed or ActorStateId.Knockdown or ActorStateId.SpecialBreakAttack)
             {
                 _breakCandidate = null;
                 return;
             }
 
-            Transform targetTf = FindSpecialBreakAttackTarget();
-            _breakCandidate = targetTf != null
-                ? targetTf.GetComponent<MonsterActor>() ?? targetTf.GetComponentInParent<MonsterActor>()
-                : null;
+            _breakCandidate = SelectBreakTarget();
         }
 
         private void OnApplicationFocus(bool focused)
@@ -743,6 +746,9 @@ namespace UPlayGround.Components
         /// </summary>
         public UltimateRequestStatus RequestUltimate(Transform manualTarget = null)
         {
+            if (FindUltimateTarget(manualTarget) == null)
+                return UltimateRequestStatus.Rejected;
+
             if (_ultimateSequencePlayer == null)
                 _ultimateSequencePlayer = GetComponent<UltimateSequencePlayer>();
 
@@ -1106,9 +1112,8 @@ namespace UPlayGround.Components
 
         private void ClearResidualAttackContext()
         {
-            _motionJoint?.ReleaseFaceStrip();
-            _motionJoint = null;
             _motionUltimate = null;
+            EndMotionUltimate();
             _currentResidualHitPhases = null;
             _currentFinishTarget = null;
             _currentAttackPreferredTarget = null;

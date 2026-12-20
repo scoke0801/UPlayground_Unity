@@ -40,6 +40,21 @@ namespace UPlayGround.Components
             if (sequence == _exposureSequence) LinkPartner = null;
         }
 
+        public float ExposureRemaining => _isExposed && _data != null
+            ? Mathf.Clamp01(_exposedTimer / Mathf.Max(.1f, _data.exposedDuration)) : 0f;
+        public bool ExposureLocked { get; private set; }
+
+        public bool TryLockExposure(ulong sequence)
+        {
+            if (!IsExposed || ExposureLocked || sequence != ExposureSequence) return false;
+            return ExposureLocked = true;
+        }
+
+        public void UnlockExposure(ulong sequence)
+        {
+            if (sequence == ExposureSequence) ExposureLocked = false;
+        }
+
         public bool IsExposed => _isExposed;
         public ulong ExposureSequence => _exposureSequence;
         public bool IsRepeatCooldown => _repeatCooldownTimer > 0f;
@@ -109,7 +124,7 @@ namespace UPlayGround.Components
 
             if (!_isExposed) return;
 
-            _exposedTimer -= deltaTime;
+            if (!ExposureLocked) _exposedTimer -= deltaTime;
             UpdateUiAsTimer();
 
             if (_exposedTimer <= 0f)
@@ -206,6 +221,7 @@ namespace UPlayGround.Components
         {
             if (!_isExposed) return;
 
+            ExposureLocked = false;
             _isExposed = false;
             LinkPartner = null;
             float ratio = consumed
@@ -236,6 +252,7 @@ namespace UPlayGround.Components
         private void ResetGauge(float value)
         {
             _currentGauge = Mathf.Clamp(value, 0f, MaxGauge);
+            ExposureLocked = false;
             _isExposed = false;
             LinkPartner = null;
             _exposedTimer = 0f;

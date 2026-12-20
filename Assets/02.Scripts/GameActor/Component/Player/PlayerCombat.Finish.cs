@@ -96,52 +96,61 @@ namespace UPlayGround.Components
             return poise != null && poise.IsPoiseBroken;
         }
 
-        public Transform FindSpecialBreakAttackTarget()
+        public Transform FindSpecialBreakAttackTarget() => SelectBreakTarget()?.transform;
+
+        internal LayerMask BreakObstacleMask => _attackAssistObstacleLayers;
+
+        internal bool IsRemote(MonsterActor enemy)
         {
-            Vector3 origin = transform.position;
-            Vector3 forward = transform.forward;
-            float searchRange = _specialBreakAttackData != null
-                ? _specialBreakAttackData.searchRange
-                : _specialBreakAttackSearchRange;
-            float searchAngle = _specialBreakAttackData != null
-                ? _specialBreakAttackData.searchAngle
-                : _specialBreakAttackSearchAngle;
-            Collider[] hits = Physics.OverlapSphere(origin, searchRange, _targetLayerMask);
+            Vector3 delta = enemy.transform.position - transform.position;
+            delta.y = 0;
+            return delta.magnitude > (_specialBreakAttackData != null
+                ? _specialBreakAttackData.searchRange : _specialBreakAttackSearchRange);
+        }
 
-            Transform bestTarget = null;
-            float bestDistSq = float.MaxValue;
-            Transform lockOnTarget = CameraManager.Instance.GetLockOnTarget();
+        internal bool CanReachBreak(MonsterActor enemy)
+        {
+            if (!enemy || !enemy.isActiveAndEnabled || !enemy.CanTakeDamage()
+                || !enemy.BreakGauge || !enemy.BreakGauge.IsExposed || enemy.BreakGauge.ExposureLocked) return false;
+            Vector3 delta = enemy.transform.position - transform.position;
+            Vector3 flat = new Vector3(delta.x, 0, delta.z);
+            if (flat.sqrMagnitude <= .001f) return false;
+            bool linked = enemy.BreakGauge.LinkPartner != null;
+            if (!IsRemote(enemy) && !linked)
+                return Vector3.Angle(transform.forward, flat) <= (_specialBreakAttackData != null
+                    ? _specialBreakAttackData.searchAngle : _specialBreakAttackSearchAngle);
+            var dash = _specialBreakAttackData?.linkDash;
+            var motor = _playerActor.PlayerController.Motor;
+            if (dash == null || !dash.Allows(delta, linked, motor.GroundingStatus.IsStableOnGround, false))
+                return false;
+            float radius = motor.Capsule.radius;
+            Vector3 bottom = transform.position + Vector3.up * (radius + .15f);
+            Vector3 top = transform.position + Vector3.up * (motor.Capsule.height - radius);
+            return !Physics.CapsuleCast(bottom, top, radius, delta.normalized, delta.magnitude,
+                _attackAssistObstacleLayers, QueryTriggerInteraction.Ignore);
+        }
 
-            foreach (var hit in hits)
+        private MonsterActor SelectBreakTarget()
+        {
+            var exposed = MonsterActor.ExposedMonsters;
+            Transform locked = CameraManager.Instance.GetLockOnTarget();
+            MonsterActor best = null;
+            bool remote = true, preferred = false;
+            float nearest = float.MaxValue;
+            for (int i = 0; i < exposed.Count; i++)
             {
-                if (hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
-
-                MonsterActor monsterActor = hit.GetComponent<MonsterActor>()
-                                            ?? hit.GetComponentInParent<MonsterActor>();
-                if (monsterActor == null
-                    || !monsterActor.CanTakeDamage()
-                    || monsterActor.BreakGauge == null
-                    || !monsterActor.BreakGauge.IsExposed)
-                    continue;
-
-                Vector3 dir = monsterActor.transform.position - origin;
-                dir.y = 0f;
-                if (dir.sqrMagnitude <= 0.001f) continue;
-                if (Vector3.Angle(forward, dir) > searchAngle) continue;
-
-                if (lockOnTarget != null &&
-                    (monsterActor.transform == lockOnTarget || lockOnTarget.IsChildOf(monsterActor.transform)))
-                    return monsterActor.transform;
-
-                float distSq = dir.sqrMagnitude;
-                if (distSq < bestDistSq)
-                {
-                    bestDistSq = distSq;
-                    bestTarget = monsterActor.transform;
-                }
+                var enemy = exposed[i];
+                if (!CanReachBreak(enemy)) continue;
+                bool far = IsRemote(enemy);
+                bool focus = locked && (locked == enemy.transform || locked.IsChildOf(enemy.transform));
+                float distance = (enemy.transform.position - transform.position).sqrMagnitude;
+                if (best && (far != remote ? far : focus != preferred ? !focus : distance >= nearest)) continue;
+                best = enemy;
+                remote = far;
+                nearest = distance;
+                preferred = focus;
             }
-
-            return bestTarget;
+            return best;
         }
 
         public List<IEnemyAIController> GetEnemyAIControllersInRadius(float radius)
@@ -151,9 +160,9 @@ namespace UPlayGround.Components
             return result;
         }
 
-        public void FillEnemyAIControllersInRadius(float radius, List<IEnemyAIController> result)
+        public void FillEnemyAIControllersInRadius(float radius, List<IEnemyAIController> result, Vector3? origin = null)
         {
-            _targetingController?.FillEnemyControllers(radius, _targetLayerMask, result);
+            _targetingController?.FillEnemyControllers(radius, _targetLayerMask, result, origin);
         }
 
         #endregion
@@ -167,6 +176,29 @@ namespace UPlayGround.Components
         /// <summary>접근 공격의 입력 방향에 맞는 대상을 선택한다.</summary>
         public Transform FindDashAttackFacingTarget()
             => FindAttackFacingTarget(DashAttackAssistSearchRange, _attackAssistSearchAngle);
+
+        // 워프의 물리적 상한만으로 멀리 있는 적까지 선택하지 않는다.
+        internal float UltimateAssistRange => Mathf.Min(WarpMaxDistance, DashAttackAssistSearchRange);
+
+        // 앞선 시전자가 적을 통과한 경우도 포함한다. 이동 입력으로 궁극기 방향을 덮지 않는다.
+        public Transform FindUltimateTarget(Transform preferred = null)
+        {
+            if (preferred == null) preferred = CameraManager.Instance?.GetLockOnTarget();
+            if (preferred != null && preferred.gameObject.activeInHierarchy
+                && GetAttackWarpTarget(preferred, UltimateAssistRange) != null)
+                return preferred;
+
+            return _targetingController?.FindAttackTarget(UltimateAssistRange, 180f, Vector3.zero,
+                _targetLayerMask, _attackAssistObstacleLayers, _attackAssistMaxHeightDifference);
+        }
+
+        internal void FaceUltimateTarget(Transform target)
+        {
+            var motor = _playerActor.PlayerController.Motor;
+            Vector3 direction = Vector3.ProjectOnPlane(target.position - motor.TransientPosition, motor.CharacterUp);
+            if (direction.sqrMagnitude > 0.0001f)
+                motor.SetRotation(Quaternion.LookRotation(direction, motor.CharacterUp));
+        }
 
         /// <summary>명시적 조준 대상도 해당 공격의 접근 반경 밖이면 이동 워프에서 제외한다.</summary>
         public Transform GetAttackWarpTarget(Transform target, float searchRange)

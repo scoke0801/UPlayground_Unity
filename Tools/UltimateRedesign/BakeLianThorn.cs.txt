@@ -1,0 +1,28 @@
+﻿var go=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Lian.prefab"));try{var an=go.GetComponent<Animator>();var we=go.transform.Find("Weapon");var c=we.GetComponent<UnityEngine.Animations.ParentConstraint>();c.enabled=false;var hand=c.GetSource(0).sourceTransform;var wp=we.Find("WhipWeapon");var root=wp.Find("hand_r_Align/Sword_Root");var clip=AssetDatabase.LoadAllAssetsAtPath("Assets/07.Animations/Player/UltimateRedesign/Lian_Thorn.fbx").OfType<AnimationClip>().First(v=>!v.name.StartsWith("__"));
+var output=new AnimationClip{name="Lian_ThornChain",frameRate=30};
+var yaw=new AnimationCurve();var elev=new AnimationCurve();var reach=new AnimationCurve();
+float[,] keys={{0,59,-33,.95f},{8,155,5,2.5f},{13,159,31,3.6f},{16,65,13,4.6f},{18,6,4,5.1f},{21,-86,-4,5.1f},{28,-132,-6,3.1f},{35,-66,-5,2.2f},{42,69,-2,1.7f},{47,126,14,3.9f},{51,2,0,5.1f},{55,-99,2,4.5f},{62,-140,-5,3.5f},{70,-56,2,2.5f},{77,81,-3,3.4f},{84,155,10,4.1f},{91,161,23,4.4f},{94,89,9,5.3f},{97,4,3,6.54f},{100,-86,-1,5.3f},{105,-138,0,3.1f},{110,-175,-4,1.8f},{119,-282,-23,1.2f},{126,-301,-33,.95f}};
+for(int j=0;j<keys.GetLength(0);j++){yaw.AddKey(keys[j,0],keys[j,1]);elev.AddKey(keys[j,0],keys[j,2]);reach.AddKey(keys[j,0],keys[j,3]);}
+var report="";var tr=root;var bindings=new System.Collections.Generic.List<EditorCurveBinding>();var curves=new System.Collections.Generic.List<AnimationCurve>();
+for(int j=0;j<=11;j++){
+var path=AnimationUtility.CalculateTransformPath(tr,wp);var rot=tr.localRotation;
+var cc=Enumerable.Range(0,7).Select(i=>new AnimationCurve()).ToArray();var prev=Quaternion.identity;
+for(int f=0;f<=126;f++){
+float t=f/30f;clip.SampleAnimation(go,t);we.SetPositionAndRotation(hand.TransformPoint(new Vector3(.025385235f,-.08021744f,-.08437736f)),hand.rotation*Quaternion.Euler(c.GetRotationOffset(0)));
+float distance=Mathf.Min(Mathf.Abs(f-18),Mathf.Abs(f-51),Mathf.Abs(f-97));
+float delay=Mathf.Lerp(.12f,5.2f,Mathf.SmoothStep(0,1,Mathf.Clamp01(distance/6f)));
+System.Func<int,Quaternion> axis=i=>Quaternion.Euler(-elev.Evaluate(f-delay*i/11f)-Mathf.Sin(i*.55f-f*.29f)*Mathf.Min(9,distance*2),yaw.Evaluate(f-delay*i/11f)+Mathf.Sin(i*.41f-f*.22f)*Mathf.Min(15,distance*3),0);
+var q=rot;
+if(j>0){var world=axis(j)*Quaternion.Euler(0,90,0);var parent=j==1?root.rotation:axis(j-1)*Quaternion.Euler(0,90,0);q=Quaternion.Inverse(parent)*world;}
+if(Quaternion.Dot(prev,q)<0)q=new Quaternion(-q.x,-q.y,-q.z,-q.w);prev=q;
+for(int k=0;k<4;k++)cc[k].AddKey(t,q[k]);
+var pos=j<=1?tr.localPosition:new Vector3(-(reach.Evaluate(f)-.43f)/10,0,0);
+for(int k=0;k<3;k++)cc[k+4].AddKey(t,pos[k]);
+}
+for(int k=0;k<7;k++){bindings.Add(EditorCurveBinding.FloatCurve(path,typeof(Transform),(k<4?"m_LocalRotation.":"m_LocalPosition.")+"xyzw"[k%4]));curves.Add(cc[k]);}
+if(j<11)tr=tr.Find("Sword_Blade"+(j+1).ToString("00"));
+}
+AnimationUtility.SetEditorCurves(output,bindings.ToArray(),curves.ToArray());output.EnsureQuaternionContinuity();
+for(int f=0;f<=126;f++){clip.SampleAnimation(go,f/30f);we.SetPositionAndRotation(hand.TransformPoint(new Vector3(.025385235f,-.08021744f,-.08437736f)),hand.rotation*Quaternion.Euler(c.GetRotationOffset(0)));output.SampleAnimation(wp.gameObject,f/30f);if(f%5==0||f==18||f==51||f==97||f==96||f==98)report+=f+" "+tr.Find("Line Tip").position+"\n";}
+var outpath="Assets/07.Animations/Player/UltimateRedesign/Lian_ThornChain.anim";var old=AssetDatabase.LoadAssetAtPath<AnimationClip>(outpath);if(old==null)AssetDatabase.CreateAsset(output,outpath);else{EditorUtility.CopySerialized(output,old);AssetDatabase.SaveAssetIfDirty(old);}return report;
+}finally{UnityEngine.Object.DestroyImmediate(go);}

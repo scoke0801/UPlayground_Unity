@@ -173,6 +173,15 @@ namespace UPlayGround
 
         private bool _introPlayed;
 
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        public void ResetFilmEncounter()
+        {
+            if (TryGetComponent<MonsterIntroPlayer>(out var intro)) intro.enabled = false;
+            _detection?.ForceResetTarget();
+            _introPlayed = false;
+        }
+#endif
+
         private void OnCombatTargetAcquired()
         {
             if (IsCombatExcluded || !IsAlive()) return;

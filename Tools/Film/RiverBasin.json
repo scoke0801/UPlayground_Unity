@@ -1,0 +1,26 @@
+{
+  "character": "Raon",
+  "fps": 30, "width": 2560, "height": 1440,
+  "shots": [
+    {"name": "_preroll", "settle": 450, "frames": 30},
+    {
+      "name": "01_Guild",
+      "settle": 30, "frames": 150, "hideUI": true,
+      "teleport":[2361,73,1767], "from":[2346,82,1750], "to":[2351,79,1753],
+      "look":[2360,76,1763], "fov":55
+    },
+    {
+      "name": "02_Desk",
+      "settle": 15, "frames": 120, "hideUI": true,
+      "from":[2362,74.6,1763], "to":[2360,74.2,1765], "look":[2361.9,74,1767], "fov":55
+    },
+    {
+      "name": "03_Departure",
+      "settle": 60, "frames": 150, "hideUI": false,
+      "inputs": [
+        {"start": 15, "frames": 75, "y": 0.85},
+        {"start": 95, "frames": 35, "pan": 0.45}
+      ]
+    }
+  ]
+}

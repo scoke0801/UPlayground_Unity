@@ -52,7 +52,21 @@ namespace UPlayGround.Manager
         public static void ApplyGraphics(SettingsData data)
         {
             Application.runInBackground = data.runInBackground;
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            // 촬영 실행은 시작 시 지정한 화면 모드와 해상도를 유지한다.
+            if (System.Array.IndexOf(System.Environment.GetCommandLineArgs(), "-filmPlan") >= 0)
+                Application.runInBackground = true;
+            else
+#endif
+                ApplyDisplay(data);
 
+            ApplyQualityPreset(data.qualityIndex);
+            ApplyViewDistance(data.qualityIndex);
+            ApplyFrameTiming(data);
+        }
+
+        private static void ApplyDisplay(SettingsData data)
+        {
             int width = data.resolutionWidth;
             int height = data.resolutionHeight;
             if (width <= 0 || height <= 0)
@@ -72,8 +86,38 @@ namespace UPlayGround.Manager
                 _appliedFullScreenMode = fullScreenMode;
             }
 
-            ApplyQualityPreset(data.qualityIndex);
-            ApplyFrameTiming(data);
+        }
+
+        /// <summary>
+        /// 품질 프리셋에 맞춰 오브젝트·풀·그림자가 나타나는 거리를 넓혀 팝인을 줄인다. Player 빌드 전용이다.
+        /// 에디터 Play는 EditorPlayModeFrameLimiter·EditorPlayModeShadowReducer가 GPU 부하를 위해 값을 제한하고,
+        /// URP 에셋 값을 바꾸면 디스크 에셋이 오염되므로 에디터에서는 아무것도 하지 않는다.
+        /// 지형은 씬마다 새로 생기므로 씬 전환 뒤에도 다시 호출해야 한다. 저작된 값보다 줄이지는 않는다.
+        /// </summary>
+        public static void ApplyViewDistance(int qualityIndex)
+        {
+#if !UNITY_EDITOR
+            int preset = Mathf.Clamp(qualityIndex, 0, 3);
+
+            // 소품·건물의 LOD 전환·컬링 거리. 낮음은 기존 값(1)을 유지한다.
+            QualitySettings.lodBias = preset switch { 0 => 1f, 1 => 1.5f, 2 => 2f, _ => 3f };
+
+            // URP는 그림자 거리를 QualitySettings가 아니라 파이프라인 에셋에서 읽는다.
+            if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline
+                is UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset urpAsset)
+            {
+                urpAsset.shadowDistance = preset switch { 0 => 20f, 1 => 40f, 2 => 60f, _ => 100f };
+            }
+
+            // 풀·디테일 상한은 250이다. 낮음(0)은 저작된 값을 그대로 둔다.
+            float detailDistance = preset switch { 0 => 0f, 1 => 100f, 2 => 160f, _ => 250f };
+            float treeDistance = preset switch { 0 => 0f, 1 => 800f, 2 => 1500f, _ => 3000f };
+            foreach (Terrain terrain in Terrain.activeTerrains)
+            {
+                terrain.detailObjectDistance = Mathf.Max(terrain.detailObjectDistance, detailDistance);
+                terrain.treeDistance = Mathf.Max(terrain.treeDistance, treeDistance);
+            }
+#endif
         }
 
         private static void ApplyQualityPreset(int qualityIndex)

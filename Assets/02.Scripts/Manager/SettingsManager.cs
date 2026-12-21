@@ -107,7 +107,12 @@ namespace UPlayGround.Manager
         public void OnUpdate() { }
         public void OnFixedUpdate() { }
         public void OnLateUpdate() { }
-        public void OnSceneChanged(string sceneType) { }
+        public void OnSceneChanged(string sceneType)
+        {
+            // 새 씬의 Terrain에는 저작된 거리가 들어 있으므로 프리셋 시야 거리를 다시 적용한다.
+            if (IsLoaded && Data != null)
+                SettingsApplier.ApplyViewDistance(Data.qualityIndex);
+        }
 
         private async UniTask LoadSettingsDataAsync(CancellationToken cancellationToken)
         {

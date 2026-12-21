@@ -1,0 +1,17 @@
+{
+  "character":"Raon", "fps":30, "width":2560, "height":1440,
+  "party":["Raon","Hwarin","Arin","Reine"],
+  "shots":[
+    {"name":"_preroll","settle":450,"frames":30},
+    {"name":"HUD","action":"hud","teleport":[2370,64.8,1792],"frames":120,"settle":90},
+    {"name":"Map","action":"menu","subject":"Map","settle":18,"frames":105},
+    {"name":"Inventory","action":"menu","subject":"Inventory","settle":18,"frames":105},
+    {"name":"Craft","action":"menu","subject":"Craft","settle":18,"frames":105},
+    {"name":"Quest","action":"menu","subject":"Quest","settle":18,"frames":105},
+    {"name":"Party","action":"menu","subject":"Party","settle":18,"frames":105},
+    {"name":"PetMenu","action":"menu","subject":"PetMenu","settle":18,"frames":105},
+    {"name":"MonsterCodex","action":"menu","subject":"MonsterCodex","settle":18,"frames":105},
+    {"name":"PauseMenu","action":"menu","subject":"PauseMenu","settle":18,"frames":105},
+    {"name":"Config","action":"menu","subject":"Config","settle":18,"frames":105}
+  ]
+}

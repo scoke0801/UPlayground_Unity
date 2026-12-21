@@ -70,6 +70,10 @@ namespace UPlayGround.Manager
 
         private static string ResolveSaveFolder()
         {
+#if DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            if (Array.IndexOf(Environment.GetCommandLineArgs(), "-filmPlan") >= 0)
+                return Path.Combine(Application.persistentDataPath, "FilmSessions", Guid.NewGuid().ToString("N"));
+#endif
 #if UNITY_EDITOR
             string overridden = UnityEditor.SessionState.GetString(EditorSaveFolderOverrideKey, string.Empty);
             if (!string.IsNullOrEmpty(overridden))

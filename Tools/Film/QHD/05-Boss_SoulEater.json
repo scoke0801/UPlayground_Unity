@@ -1,0 +1,7 @@
+{
+  "character":"Raon", "fps":30, "width":2560, "height":1440,
+  "shots":[
+    {"name":"_preroll","settle":450,"frames":30},
+    {"name":"Boss_SoulEater","action":"intro","subject":"Boss_SoulEater","teleport":[1829,72,3150],"frames":360}
+  ]
+}

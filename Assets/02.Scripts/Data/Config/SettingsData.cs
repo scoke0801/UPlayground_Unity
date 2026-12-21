@@ -61,12 +61,22 @@ namespace UPlayGround.Data.Config
             _ => 1.4f
         };
 
+        // 빌드 첫 실행 기본 해상도는 QHD, 에디터는 기존대로 FHD를 유지한다.
+        // 저장된 설정(PlayerPrefs)이 있으면 그 값이 우선하므로 기존 사용자 선택은 바뀌지 않는다.
+#if UNITY_EDITOR
+        private const int DefaultResolutionWidth = 1920;
+        private const int DefaultResolutionHeight = 1080;
+#else
+        private const int DefaultResolutionWidth = 2560;
+        private const int DefaultResolutionHeight = 1440;
+#endif
+
         [Header("그래픽")]
         public int resolutionIndex = 0;
         [Tooltip("선택한 해상도 너비. resolutionIndex는 UI 표시용이며 실제 적용에는 이 값을 사용합니다.")]
-        public int resolutionWidth = 1920;
+        public int resolutionWidth = DefaultResolutionWidth;
         [Tooltip("선택한 해상도 높이. resolutionIndex는 UI 표시용이며 실제 적용에는 이 값을 사용합니다.")]
-        public int resolutionHeight = 1080;
+        public int resolutionHeight = DefaultResolutionHeight;
         public int windowModeIndex = 1; // 0=전체화면, 1=경계없는 창, 2=창 화면
         public bool fullscreen = true;
         public int qualityIndex = 2; // 0=낮음 ~ 3=최고
@@ -128,7 +138,7 @@ namespace UPlayGround.Data.Config
             languageIndex = 0;
             dialogueTypingSpeedIndex = 1; dialogueAutoDelayIndex = 1;
             cameraShakeScale = 1f; combatCameraAutoCorrection = 1f; combatCameraSequenceIntensity = 1f;
-            resolutionIndex = 0; resolutionWidth = 1920; resolutionHeight = 1080;
+            resolutionIndex = 0; resolutionWidth = DefaultResolutionWidth; resolutionHeight = DefaultResolutionHeight;
             windowModeIndex = 1; fullscreen = true; qualityIndex = 2; targetFrameRate = 60; brightness = 5;
             runInBackground = false;
             masterVolume = 8; bgmVolume = 7; sfxVolume = 9; voiceVolume = 8;

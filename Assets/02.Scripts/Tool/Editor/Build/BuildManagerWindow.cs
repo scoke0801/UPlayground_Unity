@@ -42,11 +42,22 @@ namespace UPlayGround.Tool.Editor.Build
             window.Show();
         }
 
+        internal static BuildManagerProfileSO SelectedProfile
+        {
+            get
+            {
+                var windows = Resources.FindObjectsOfTypeAll<BuildManagerWindow>();
+                return windows.Length > 0 ? windows[0]._profile : LoadLastProfile();
+            }
+        }
+
+        private static BuildManagerProfileSO LoadLastProfile() =>
+            AssetDatabase.LoadAssetAtPath<BuildManagerProfileSO>(
+                AssetDatabase.GUIDToAssetPath(EditorPrefs.GetString(ProfilePrefKey, string.Empty)));
+
         private void OnEnable()
         {
-            if (_profile == null)
-                _profile = AssetDatabase.LoadAssetAtPath<BuildManagerProfileSO>(
-                    AssetDatabase.GUIDToAssetPath(EditorPrefs.GetString(ProfilePrefKey, string.Empty)));
+            if (_profile == null) _profile = LoadLastProfile();
             Undo.undoRedoPerformed += OnUndoRedo;
             InvalidateStatus();
         }

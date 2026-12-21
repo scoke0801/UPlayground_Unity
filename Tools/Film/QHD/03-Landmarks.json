@@ -1,0 +1,9 @@
+{
+  "character":"Raon", "fps":30, "width":2560, "height":1440,
+  "shots":[
+    {"name":"_preroll","settle":450,"frames":30},
+    {"name":"Labyrinth","freeCamera":true,"from":[2567,103,1450],"to":[2641,87,1488],"look":[2720,59,1532],"frames":210,"hideUI":true,"settle":90},
+    {"name":"Tower","freeCamera":true,"from":[2690,410,1840],"to":[2640,475,1900],"look":[2148,360,2281],"frames":270,"hideUI":true,"settle":90,"endLook":[2148,610,2281],"fov":76},
+    {"name":"SnowOrbit","action":"sky","subject":"snow","startMinute":840,"endMinute":840,"freeCamera":true,"from":[3160,315,3270],"look":[3201,218,3319],"frames":540,"hideUI":true,"settle":150,"orbit":360,"fov":68}
+  ]
+}

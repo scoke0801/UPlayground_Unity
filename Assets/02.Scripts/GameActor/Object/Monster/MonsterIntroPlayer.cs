@@ -25,6 +25,7 @@ namespace UPlayGround
         private IInputService _input;
         private int _request;
         private float _elapsed;
+        public bool ReachedEnd => _intro != null && _elapsed >= _intro.EndTime + _intro.returnSeconds;
         private Quaternion _basis;
         private Pose _gamePose;
         private float _gameFov;
@@ -73,7 +74,7 @@ namespace UPlayGround
         {
             if (_actor == null || !_actor.IsAlive() || _actor.IsCombatExcluded || _animator == null
                 || _camera == null || !_camera.isActiveAndEnabled || _clock.IsPaused
-                || _input.CurrentLayer != InputLayer.Level_0 || _elapsed >= _intro.EndTime + _intro.returnSeconds)
+                || _input.CurrentLayer != InputLayer.Level_0 || ReachedEnd)
             {
                 enabled = false;
                 return;

@@ -81,11 +81,18 @@ namespace UPlayGround.CameraSystem
                 distance, _queryLayers, QueryTriggerInteraction.Ignore);
             for (int i = 0; i < count; i++)
                 RegisterDesired(_hits[i].collider);
+
+            // 줄기 충돌체 위로 시선이 지나가는 경우에도 형제 메시를 포함한 지정 그룹만 흐린다.
+            float parentRadius = _settings.occlusionNameRules?.parentProbeRadius ?? 0f;
+            if (parentRadius <= radius) return;
+            count = Physics.OverlapCapsuleNonAlloc(cameraPosition, cameraPosition + toAim.normalized * distance,
+                parentRadius, _overlaps, _queryLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+                if (_classifier.Classify(_overlaps[i]).FadeParent) RegisterDesired(_overlaps[i]);
         }
 
         /// <summary>
-        /// 플레이어가 지붕 밖에 있는데 카메라 끝점이 지붕 아래(건물 내부)에 들어가면 암을 지붕 밖까지 줄인다.
-        /// 벽을 통과해 건물 뒤의 열린 공간으로 나가는 것은 허용하고, 실내로 파고드는 것만 막는다.
+        /// 실외 피벗에서 첫 지붕 경계까지만 허용해 거리 복귀 중에도 실내를 지나지 않게 한다.
         /// </summary>
         /// <returns>제한된 암 길이. 가드가 꺼져 있거나 제한이 필요 없으면 요청 길이 그대로.</returns>
         public float LimitInterior(Vector3 pivot, Vector3 direction, float desiredDistance)
@@ -95,10 +102,28 @@ namespace UPlayGround.CameraSystem
             if (IsCovered(pivot)) return desiredDistance;
 
             float step = Mathf.Max(0.1f, _settings.occlusionInteriorStep);
-            float minDistance = Mathf.Max(0f, _settings.minDistance);
-            for (float distance = desiredDistance; distance > minDistance; distance -= step)
-                if (!IsCovered(pivot + direction * distance)) return distance;
-            return Mathf.Min(desiredDistance, minDistance);
+            float clearance = Mathf.Max(0f, _settings.cameraRadius) + Mathf.Max(0f, _settings.collisionSkinWidth);
+            float end = desiredDistance + clearance;
+            float safe = 0f;
+            while (safe < end)
+            {
+                float next = Mathf.Min(safe + step, end);
+                if (!IsCovered(pivot + direction * next))
+                {
+                    safe = next;
+                    continue;
+                }
+
+                // 가까운 벽에서는 평상시 최소 거리보다 더 접고, 조사 간격에 따른 계단 현상을 줄인다.
+                for (int i = 0; i < 5; i++)
+                {
+                    float middle = (safe + next) * 0.5f;
+                    if (IsCovered(pivot + direction * middle)) next = middle;
+                    else safe = middle;
+                }
+                return Mathf.Max(0f, safe - clearance);
+            }
+            return desiredDistance;
         }
 
         /// <summary>등록된 시야선 결과로 가시율을 진행하고 슬롯 상태를 발행한다. 프레임당 한 번 호출한다.</summary>
@@ -148,9 +173,13 @@ namespace UPlayGround.CameraSystem
             for (int i = 0; i < CoverOffsets.Length; i++)
             {
                 Vector3 origin = point + CoverOffsets[i] * spread + Vector3.up * 0.1f;
-                if (HasCeiling(origin, height)) coveredCount++;
+                if (HasCeiling(origin, height))
+                {
+                    if (++coveredCount >= CoverRayThreshold) return true;
+                }
+                else if (i == 0) return false; // 중심이 비어 있으면 옆 건물 사이의 골목이다.
             }
-            return coveredCount >= CoverRayThreshold;
+            return false;
         }
 
         private bool HasCeiling(Vector3 origin, float height)

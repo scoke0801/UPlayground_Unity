@@ -30,10 +30,15 @@ namespace UPlayGround.Data
             [Tooltip("지붕·천장 콜라이더에 켠다. 카메라 실내 가드가 이 아래로 카메라가 들어가는 것을 막는다.")]
             public bool coversInterior;
 
+            [Tooltip("작은 자식 충돌체가 형제 메시까지 대표할 때 부모 전체를 페이드한다.")]
+            public bool fadeParent;
+
             [Tooltip("지정 근거. 측정 결과나 판단 이유를 남긴다.")]
             public string note;
         }
 
+        [Tooltip("부모 전체 페이드 규칙 전용 시야선 반경(m). 0이면 기본 검사만 사용한다.")]
+        [Min(0f)] public float parentProbeRadius;
         [SerializeField] private List<Rule> _rules = new();
 
         /// <summary>지정 목록. 앞에 있는 규칙이 먼저 일치한다.</summary>

@@ -34,7 +34,7 @@ CameraOccluderFadeFeature (URP RendererFeature, AfterRenderingOpaques)
 | 순서 | 조건 | 결과 |
 |---|---|---|
 | 1 | `CameraOccluder` 컴포넌트, 없으면 이름 규칙 | 지정값(Solid/Fade/Ignore, Auto면 아래 계속) |
-| 2 | `TerrainCollider`, `Ground` 레이어(`CameraConfig.SolidObstacleLayer`) | Solid |
+| 2 | 지붕 제공이 켜진 Auto(하위 벽 포함), `TerrainCollider`, `Ground` 레이어(`CameraConfig.SolidObstacleLayer`) | Solid |
 | 3 | 페이드할 `MeshRenderer` 또는 `SkinnedMeshRenderer`가 없음 (보이지 않는 벽) | Solid |
 | 4 | 두께 ≤ 0.6m, 가로 ≥ 2m, 가로/두께 ≥ 4 (바닥·슬랩) | Solid |
 | 5 | 그룹 렌더러 수 > 64 (월드 전체를 흐리는 사고 방지) | Solid |
@@ -49,14 +49,13 @@ CameraOccluderFadeFeature (URP RendererFeature, AfterRenderingOpaques)
 Fade 벽은 카메라가 통과하므로, 막지 않으면 카메라가 **지붕 아래 실내에 들어앉는** 문제가 생긴다.
 `CollisionCameraModifier`가 `Collision.Evaluate` 전에 요청 거리를 한 번 제한한다.
 
-- 플레이어(피벗)가 지붕 밖이고 카메라 끝점이 지붕 아래면, 끝점에서 피벗 쪽으로 0.5m씩 되짚어 **지붕 밖 첫 지점**까지 암을 줄인다.
-- 지붕 판정은 지점 위로 40m, 사방 5개 레이 중 2개 이상이 **'지붕 제공'으로 표시된 콜라이더**에 맞는지로 한다. 표시되지 않은 콜라이더(나무 캐노피, 처마 소품 등)는 지붕으로 보지 않는다. 자동 감지를 쓰지 않는 이유는 월드의 나무 프리팹 수백 개가 캐노피 콜라이더를 가져 나무 아래에서 카메라가 불필요하게 당겨지기 때문이다.
-- 플레이어도 지붕 아래(실내, 처마 밑)면 제한하지 않는다.
-- 벽을 통과해 건물 **뒤쪽 열린 공간**으로 나가는 것은 허용한다. 이것이 Fade의 본래 목적이다.
+- 실외 피벗에서 카메라 쪽으로 0.5m씩 조사한다. 건물 뒤가 열려 있어도 첫 지붕 경계를 이분 탐색하고 카메라 반경과 여유 폭을 뺀다. 필요하면 기본 최소 거리보다 짧게 접는다.
+- 위로 40m 안에서 중심과 사방 중 한 곳 이상이 지붕 제공 콜라이더에 맞아야 한다. 골목 양쪽 처마만 맞거나 표시 없는 나무 캐노피가 맞아도 제한하지 않는다.
+- 피벗이 실내면 지붕 탐색을 생략한다. 지붕 제공 Auto 건물의 벽은 실내외 모두 물리 충돌로 막는다. 명시적 Fade는 그대로 유지한다.
 - 제한은 `CameraCollision`의 즉시 축소·지연 복귀 스무딩을 그대로 따르므로 가장자리에서 튀지 않는다.
 - 끄려면 `CameraSettings.enableOcclusionInteriorGuard`를 해제한다.
 
-한계: 지붕 콜라이더가 없는 건물과 지붕 없는 담장 안뜰은 실내로 판정할 수 없다. 이런 곳은 Solid로 지정한다(`CameraOccluder` 또는 아래 "이름 규칙").
+지붕 콜라이더가 없거나 조사 간격보다 좁은 구조물은 지붕 탐색에서 빠질 수 있다. 통과하면 안 되는 벽은 아래 이름 규칙에서 Solid로 지정한다.
 
 `LakeVillageWorld`의 집 4채 실측(자동 감지 시절): 카메라가 집 중심으로 7.8m 파고들려 할 때 4.1~5.3m로 제한됐다(8개 중 7개).
 

@@ -27,11 +27,14 @@ namespace UPlayGround.CameraSystem
             /// <summary>실내 가드가 이 콜라이더를 지붕·천장으로 인정하는지 여부(저작 데이터로만 켜진다).</summary>
             public readonly bool ProvidesCover;
 
-            public Entry(OccluderKind kind, OccluderGroup group, bool providesCover = false)
+            public readonly bool FadeParent;
+
+            public Entry(OccluderKind kind, OccluderGroup group, bool providesCover = false, bool fadeParent = false)
             {
                 Kind = kind;
                 Group = group;
                 ProvidesCover = providesCover;
+                FadeParent = fadeParent;
             }
         }
 
@@ -80,6 +83,7 @@ namespace UPlayGround.CameraSystem
             CameraOccluder authoring = collider.GetComponentInParent<CameraOccluder>();
             OccluderMode mode = OccluderMode.Auto;
             bool providesCover = false;
+            bool fadeParent = false;
             if (authoring != null)
             {
                 mode = authoring.Mode;
@@ -89,17 +93,22 @@ namespace UPlayGround.CameraSystem
             {
                 mode = rule.mode;
                 providesCover = rule.coversInterior;
+                fadeParent = mode == OccluderMode.Fade && rule.fadeParent && collider.transform.parent != null
+                    && CameraOccluderNameRulesSO.Matches(rule, collider.name);
             }
 
             if (mode == OccluderMode.Ignore) return IgnoreEntry;
             if (mode == OccluderMode.Solid) return CreateSolidEntry(providesCover);
-            if (mode == OccluderMode.Auto && IsAutoSolid(collider)) return CreateSolidEntry(providesCover);
+            // 건물 하위 벽도 지붕 규칙을 상속한다. 페이드로 충돌을 건너뛰면 처마 아래에서 벽을 통과한다.
+            if (mode == OccluderMode.Auto && (providesCover || IsAutoSolid(collider)))
+                return CreateSolidEntry(providesCover);
 
             Transform root = authoring != null && authoring.FadeWholeHierarchy
                 ? authoring.transform
                 : collider.transform;
             // 몸 충돌체와 메시가 형제인 리그도 같은 페이드 그룹으로 묶는다.
-            if (authoring == null)
+            if (fadeParent) root = collider.transform.parent;
+            else if (authoring == null)
             {
                 Animator animator = collider.GetComponentInParent<Animator>();
                 if (animator != null) root = animator.transform;
@@ -107,7 +116,7 @@ namespace UPlayGround.CameraSystem
             OccluderGroup group = ResolveGroup(root, collider);
             return group == null
                 ? CreateSolidEntry(providesCover)
-                : new Entry(OccluderKind.Fade, group, providesCover);
+                : new Entry(OccluderKind.Fade, group, providesCover, fadeParent);
         }
 
         /// <summary>콜라이더 오브젝트부터 조상 방향으로 올라가며 이름 규칙과 일치하는 첫 지정을 찾는다.</summary>

@@ -46,6 +46,29 @@ namespace UPlayGround.CameraOcclusion.Tests
             Object.DestroyImmediate(_rules);
         }
 
+        [Test]
+        public void 줄기_위를_보면_형제_메시만_흐려지고_벗어나면_복원한다()
+        {
+            _settings.occlusionNameRules = AssetDatabase.LoadAssetAtPath<CameraOccluderNameRulesSO>(RulesAssetPath);
+            var root = new GameObject("Intact");
+            _spawned.Add(root);
+            var trunk = CreateBox("StandingTrunk_1", new Vector3(0, 0.5f, -3), Vector3.one, root.transform);
+            trunk.layer = LayerMask.NameToLayer("Ground");
+            Object.DestroyImmediate(trunk.GetComponent<MeshRenderer>());
+            var tree = CreateBox("Visual", new Vector3(0, 2, -3), Vector3.one, root.transform);
+            Object.DestroyImmediate(tree.GetComponent<Collider>());
+            var other = CreateBox("Other", new Vector3(1, 0.5f, -3), Vector3.one);
+            using var fader = new CameraOcclusionFader(_settings, null, ~0, 1 << trunk.layer, _proxyLayer);
+            Assert.IsFalse(fader.IsBlocking(trunk.GetComponent<Collider>()));
+            fader.Probe(new Vector3(0, 2, -6), new Vector3(0, 2, 0));
+            fader.Advance(0.5f);
+            Assert.AreEqual(1, fader.ActiveGroupCount);
+            Assert.AreEqual(ShadowCastingMode.ShadowsOnly, tree.GetComponent<Renderer>().shadowCastingMode);
+            Assert.AreNotEqual(ShadowCastingMode.ShadowsOnly, other.GetComponent<Renderer>().shadowCastingMode);
+            for (int i = 0; i < 30; i++) fader.Advance(0.1f);
+            Assert.AreEqual(ShadowCastingMode.On, tree.GetComponent<Renderer>().shadowCastingMode);
+        }
+
         private CameraOcclusionFader CreateFader()
             => new CameraOcclusionFader(_settings, null, ~0, 0, _proxyLayer);
 
@@ -114,6 +137,24 @@ namespace UPlayGround.CameraOcclusion.Tests
             Assert.IsTrue(fader.IsBlocking(root.GetComponent<Collider>()), "이름 규칙 Solid는 카메라를 막아야 한다.");
             Assert.IsTrue(fader.IsBlocking(child.GetComponent<Collider>()), "조상 이름의 규칙도 적용돼야 한다.");
             Assert.IsFalse(fader.IsBlocking(unrelated.GetComponent<Collider>()), "규칙에 없는 오브젝트는 자동 판정(Fade)이다.");
+        }
+
+        [Test]
+        public void Classifier_BuildingWallBlocksArmWithoutCreatingFadeProxy()
+        {
+            _rules.SetRules(new List<CameraOccluderNameRulesSO.Rule>
+            {
+                MakeRule("House_", true, OccluderMode.Auto, cover: true),
+            });
+            using var fader = CreateFader();
+            var wall = CreateBox("House_A", new Vector3(0, 1.5f, -2), new Vector3(6, 4, 0.3f));
+            using var collision = new CameraCollision(_settings, null, ~0, 6f, fader);
+            Vector3 pivot = new Vector3(0, 1.5f, 0);
+            Assert.IsTrue(fader.IsBlocking(wall.GetComponent<Collider>()));
+            Assert.That(collision.Evaluate(pivot, Vector3.back, 6f, 0.016f), Is.InRange(0.1f, 1.85f));
+            fader.Probe(pivot, pivot + Vector3.back * 6f);
+            fader.Advance(0.1f);
+            Assert.AreEqual(0, fader.ActiveGroupCount);
         }
 
         [Test]

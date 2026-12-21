@@ -12,7 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 311fc333423b597419891fcd40092488, type: 3}
   m_Name: CameraOccluderNameRules
   m_EditorClassIdentifier: UPlayGround.Camera::UPlayGround.Data.CameraOccluderNameRulesSO
+  parentProbeRadius: 1.8
   _rules:
+  - namePattern: StandingTrunk_
+    isPrefix: 1
+    mode: 2
+    coversInterior: 0
+    fadeParent: 1
+    note: "반응형 나무의 짧은 줄기 충돌체와 온전한 나무 메시가 같은 부모 아래에 있다."
   - namePattern: CaveChamber
     isPrefix: 0
     mode: 0

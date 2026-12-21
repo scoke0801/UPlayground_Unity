@@ -23,13 +23,13 @@ namespace UPlayGround.Data
         [Range(1, 8)] public int occlusionMaxGroups = 6;
         [Tooltip("오브젝트 이름으로 Solid/Fade/지붕 제공을 지정하는 규칙. 직접 붙인 CameraOccluder가 없는 오브젝트에 적용된다.")]
         public CameraOccluderNameRulesSO occlusionNameRules;
-        [Tooltip("켜면 플레이어는 지붕 밖인데 카메라 끝점이 지붕 아래(건물 내부)에 들어갈 때 암을 지붕 밖까지만 줄인다. 플레이어도 지붕 아래면 적용하지 않는다. 지붕은 '지붕 제공'으로 지정된 콜라이더(CameraOccluder 또는 이름 규칙)만 인정한다.")]
+        [Tooltip("실외 피벗에서 첫 지붕 경계 앞까지 카메라를 제한한다. 건물 본체 충돌은 별도로 유지된다.")]
         public bool enableOcclusionInteriorGuard = true;
         [Tooltip("위쪽에 천장이 있는지 확인하는 레이캐스트 길이(m). 키 큰 성채·탑의 지붕까지 닿아야 한다.")]
         [Min(1f)] public float occlusionCoverCheckHeight = 40f;
-        [Tooltip("천장 판정 레이를 중심에서 사방으로 벌리는 거리(m). 5개 중 2개 이상이 맞으면 지붕 아래로 본다.")]
+        [Tooltip("천장 판정 레이를 중심에서 사방으로 벌리는 거리(m). 중심과 사방 중 한 곳 이상이 맞으면 지붕 아래로 본다.")]
         [Min(0f)] public float occlusionCoverSpread = 0.8f;
-        [Tooltip("카메라 끝점에서 피벗 쪽으로 지붕 밖 지점을 찾는 간격(m).")]
+        [Tooltip("피벗에서 카메라 쪽으로 첫 지붕을 찾는 간격(m).")]
         [Min(0.1f)] public float occlusionInteriorStep = 0.5f;
         [Tooltip("한 덩어리가 포함할 수 있는 렌더러 상한. 초과하면 월드 전체를 흐리는 사고를 막기 위해 Solid로 취급한다.")]
         [Min(1)] public int occlusionMaxRenderersPerGroup = 64;

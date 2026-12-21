@@ -292,7 +292,7 @@ namespace UPlayGround.CameraOcclusion.Tests
         }
 
         [Test]
-        public void LimitInterior_DoesNotLimitWhenPlayerIsAlsoUnderRoofOrCameraEndsInOpenAir()
+        public void LimitInterior_StopsBeforeFirstRoofEvenWhenFarEndpointIsOpen()
         {
             using var fader = CreateFader();
             MarkCover(CreateBox("Roof", new Vector3(0, 4f, -5f), new Vector3(10, 0.3f, 10)));
@@ -304,7 +304,17 @@ namespace UPlayGround.CameraOcclusion.Tests
             Assert.AreEqual(3f, endsOutside, 0.001f, "끝점이 열린 공간이면 제한하지 않는다.");
 
             float throughToFarSide = fader.LimitInterior(new Vector3(0, 1.2f, 5f), Vector3.back, 16f);
-            Assert.AreEqual(16f, throughToFarSide, 0.001f, "건물 뒤쪽 열린 공간으로 나가는 것은 허용한다.");
+            Assert.That(throughToFarSide, Is.InRange(4f, 5f), "복귀 경로가 지붕 아래를 가로지르면 안 된다.");
+        }
+
+        [Test]
+        public void LimitInterior_CanRetractBelowMinimumDistance()
+        {
+            using var fader = CreateFader();
+            _settings.minDistance = 3f;
+            MarkCover(CreateBox("Roof", new Vector3(0, 4f, -5f), new Vector3(10, 0.3f, 10)));
+            float distance = fader.LimitInterior(new Vector3(0, 1.2f, 1.3f), Vector3.back, 3f);
+            Assert.That(distance, Is.GreaterThan(0f).And.LessThanOrEqualTo(1.3f - _settings.cameraRadius));
         }
 
         [Test]

@@ -22,7 +22,7 @@ namespace UPlayGround.EditorTools
             var report = new List<string>();
             foreach (string weapon in new[] { "Bow", "Staff", "Spear", "SwordShield", "Katana" })
             {
-                string sourceFolder = "ArtSource/Animation/Signature/" + weapon;
+                string sourceFolder = "docs/ArtSource/Animation/Signature/" + weapon;
                 Card card = JsonUtility.FromJson<Card>(File.ReadAllText(sourceFolder + "/production-card.json"));
                 string source = sourceFolder + "/" + weapon + "_Signature.fbx";
                 string folder = Root + "/" + weapon;

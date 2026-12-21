@@ -7,7 +7,7 @@ from pathlib import Path
 from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / 'ArtSource/CameraTestMap/Monsters'
+SOURCE = ROOT / 'docs/ArtSource/CameraTestMap/Monsters'
 EXPORT = ROOT / 'Assets/05.Models/CameraTestMap/Monsters'
 SOURCE.mkdir(parents=True, exist_ok=True)
 EXPORT.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,8 @@
+# 기존 카메라 시험장 원본 두 파일은 이동 후에도 추적한다.
+!/CameraTestMap/CameraTestMap.blend
+!/CameraTestMap/Monsters/CameraTestMonsters.blend
+
+# 시그니처 제작 자료는 기존처럼 로컬에 보관하고 경로를 사용하는 스크립트만 추적한다.
+/Animation/Signature/*
+!/Animation/Signature/author_signature.py
+!/Animation/Signature/preview_signature.py

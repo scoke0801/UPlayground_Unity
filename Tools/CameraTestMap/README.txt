@@ -52,7 +52,7 @@
 몬스터 표적
 - 두 종류 모두 Blender로 제작한 카메라 시험용 무적·비공격 몬스터다.
   공중 추격/공격 AI를 새로 구현한 전투 몬스터는 아니다. 기존 훈련 액터의 초기화와 Freeze 계약을 사용한다.
-- 원본: ArtSource/CameraTestMap/Monsters/CameraTestMonsters.blend
+- 원본: docs/ArtSource/CameraTestMap/Monsters/CameraTestMonsters.blend
 - 제작 미리보기: 같은 폴더의 CameraTestMonsters_preview.png
 - FBX·URP 재질·대기 Animator Controller: Assets/05.Models/CameraTestMap/Monsters/
 - 독립 프리팹 Variant: Assets/03.Prefabs/Actor/Monster/CameraTestMap/
@@ -67,8 +67,8 @@
 - 공용 Training Dummy, BT, GAS, CameraSettings는 이 추가 작업에서 수정하지 않는다.
 
 블렌더 연결
-- 원본: ArtSource/CameraTestMap/CameraTestMap.blend
-- 전체 조감도: ArtSource/CameraTestMap/CameraTestMap_overview.png
+- 원본: docs/ArtSource/CameraTestMap/CameraTestMap.blend
+- 전체 조감도: docs/ArtSource/CameraTestMap/CameraTestMap_overview.png
 - Unity 모델: Assets/05.Models/CameraTestMap/CameraTestMap.fbx
 - 배치 원본: Assets/05.Models/CameraTestMap/CameraTestMap.layout.json
 - 생성 스크립트: Tools/CameraTestMap/build_camera_test_map.py

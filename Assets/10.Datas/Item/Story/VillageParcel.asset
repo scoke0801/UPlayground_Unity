@@ -18,5 +18,5 @@ MonoBehaviour:
   weight: 0
   itemType: 5
   itemRarity: 1
-  icon: {fileID: 21300000, guid: 1b5cdbcd2092f4f899f7881fb26c6755, type: 3}
-  worldPrefab: {fileID: 2228514636571173628, guid: 1b9249fd94c9dc240859ce8366c34ef2, type: 3}
+  icon: {fileID: 21300000, guid: 08b3459f10434fa6825087e532f6421f, type: 3}
+  worldPrefab: {fileID: 5883268682518345960, guid: bcffd24f3e1684f49a3e0994780307a3, type: 3}

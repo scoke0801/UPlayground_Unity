@@ -19,8 +19,8 @@ MonoBehaviour:
   weight: 0.2
   itemType: 2
   itemRarity: 2
-  icon: {fileID: 21300002, guid: f6aafd7b9a82f8f3ab51f38b1625cefd, type: 3}
-  worldPrefab: {fileID: 3546653914672196234, guid: ef1e16befbe83a24a86495426839fad9, type: 3}
+  icon: {fileID: 21300000, guid: 1b80b8e63e0447d3861d0b5d1611d2ae, type: 3}
+  worldPrefab: {fileID: 9055329418912920070, guid: b4fb23ae4f272724e903cf9c137ddf8c, type: 3}
   effectType: 3
   amount: 0
   experienceAmount: 500

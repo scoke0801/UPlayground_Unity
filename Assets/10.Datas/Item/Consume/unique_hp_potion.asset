@@ -19,10 +19,11 @@ MonoBehaviour:
   weight: 0.5
   itemType: 2
   itemRarity: 4
-  icon: {fileID: 21300000, guid: bc65ecf08b4764a3693d194d1d28a2ee, type: 3}
-  worldPrefab: {fileID: 2795884191475087652, guid: a4e7faa43e7b78b47a0b60958a323149, type: 3}
+  icon: {fileID: 21300000, guid: 806a4b69c44a4ec1a59b51c1eda67ede, type: 3}
+  worldPrefab: {fileID: 8877386522090551581, guid: 394c00b350807394080883ff67632b34, type: 3}
   effectType: 2
   amount: 0.75
   experienceAmount: 0
   requireEffectiveUse: 1
+  cooldownGroup: {fileID: 11400000, guid: 7357f7ba1c0442d3b29e50404ebce1da, type: 2}
   cooldownDuration: 5

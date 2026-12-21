@@ -1,0 +1,247 @@
+# 적발 창술사
+
+## Blender 작업 정본
+
+착의 제작 정본은 오른쪽 귀 위 옆머리까지 수정한 r18이다. [6단계 구동 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Humanoid.blend)과 [Unity 모델 프리팹](../../Assets/08.Models/Characters/RedLancer/RedLancer.prefab)을 분리했다. 기본 몸체는 r08을 유지한다. r17은 이전 착의 정본, r16은 경량 비교본, r15는 셰이프 키가 있는 조형본으로 보존한다.
+
+| 용도 | 채택 시 SHA-256 |
+|---|---|
+| [착의 r18](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r18.blend) | `655B90029B8CA5B3BA4A1C876332EA0BD8897DCAB00EA259F7A801FE9D339181` |
+| [이전 착의 r17](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r17.blend) | `21E9496E3FA42BBF3A6B31DDE847DD7EC264F079E902454B1A049505574536AB` |
+| [이전 착의 r15](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r15.blend) | `1C026CBBDC049E0769D27ABA43C413279D55D40C4173CBFEECAD64EF0B0079B6` |
+| [이전 착의 r09](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r09.blend) | `F84C6B0F617E11B7CD09EE5AB8768B0B8FE86C20AE2C1FE9B9E3A0712BA574A2` |
+| [기본 몸체 r08](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_TPose_r08.blend) | `DEEB557F2FFB9EA0E82024B525C44E2C8194B84A4488C9401ACCB1192C95F070` |
+
+[정본과 이전 버전 비교](../../ArtSource/RedLancer/Modular/04_review/index.html)에서 전신과 상체를 확인한다. 아래 버전별 검수 상태는 당시 기록이다.
+
+## 장비 착용 T포즈
+
+[사진 8장과 원본 저장](../../ArtSource/RedLancer/Modular/04_review/equipped/RedLancer_TPose.html) · [촬영 스크립트](../../ArtSource/RedLancer/Modular/02_blender/equipped.py) · [HTML 묶기](../../ArtSource/RedLancer/Modular/02_blender/packEquipped.cjs)
+
+RedLancer_Sash21.blend의 장비 착용 모델과 전용 창으로 정면·사선·좌우·후면, 상의·허리 장식·창과 장갑을 촬영했다. 창을 세워 들도록 촬영 사본에서만 오른손과 창 위치를 조정했다. 좌우는 얼굴과 창의 겹침을 피하도록 비스듬히 본다. Blender 정지 렌더로 실제 Unity 파지·툰 재질·천 시뮬레이션 검증과 구분한다.
+
+## 허리 천 충돌
+
+- [현재 구동 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Sash21.blend)과 [모델 프리팹](../../Assets/08.Models/Characters/RedLancer/RedLancer.prefab)을 사용한다. 이전 구동 사본과 [수정 전 Unity 파일](../../ArtSource/RedLancer/Modular/04_review/sash21/base/)은 보존했다. 아래 6단계 설정은 이전 버전이다.
+- 골반에 매달린 6본 한 줄을 왼쪽 대퇴골 기준 앞·중앙·뒤 9본씩 총 27본으로 바꿨다. 허리 매듭은 골반과 대퇴골 사이에서 가중치를 보간한다. Magica Cloth의 연속된 세 줄을 면으로 연결하고 가장자리 충돌을 사용한다. 골반·양쪽 허벅지·양쪽 종아리 캡슐 5개를 연결했다. 땋은 머리 설정은 유지했다.
+- 재생성은 [Blender 스크립트](../../ArtSource/RedLancer/Modular/02_blender/sash21.py)를 이전 RedLancer_Humanoid.blend에서 실행하고 -- 뒤에 내보낼 폴더를 준다. 기존 FBX의 메타와 재질을 보존해 [임포트](../../ArtSource/RedLancer/Modular/02_blender/Import21.cs.txt)와 [빌드](../../ArtSource/RedLancer/Modular/02_blender/Build21.cs.txt)를 적용한다. Unity 편집 모드에서 유효한 Avatar 51본, 누락 스킨 본 0개, 천 루트 3개와 충돌체 5개를 확인했다.
+- [수정 전 공격](../../ArtSource/RedLancer/Modular/04_review/sash21/BeforeDetail.png) · [1차 수정 공격](../../ArtSource/RedLancer/Modular/04_review/sash21/AfterDetail.png) · [1차 바깥쪽](../../ArtSource/RedLancer/Modular/04_review/sash21/AfterOuter.png). [정적 촬영](../../ArtSource/RedLancer/Modular/02_blender/Verify21.cs.txt)에서 대기·걷기·달리기·공격 1·공격 2 순으로 각 21시점을 기록하고 [교차 검사](../../ArtSource/RedLancer/Modular/02_blender/check21.py)로 천 가중치가 세 꼭짓점 모두 0.2를 초과하는 삼각형과 나머지 의상 중 천 가중치가 없는 삼각형, 장화를 비교한다. 가중치에 따라 검사 면 수가 달라지며 삼각형 쌍 수는 관통 깊이나 화면상 면적이 아니다.
+- [수정 전](../../ArtSource/RedLancer/Modular/04_review/sash21/Before.csv)과 [1차](../../ArtSource/RedLancer/Modular/04_review/sash21/After.csv) 비교 후 허리 고정부와 밑단 여유를 추가 조정했다. [최종 가중치의 오프라인 추정](../../ArtSource/RedLancer/Modular/04_review/sash21/Estimate.csv)은 1차 Unity BakeMesh 결과와 기준 자세에서 대퇴골·골반 변환을 최소제곱으로 복원해 새 정점에 적용했다. 창 공격 1의 45%에서 의상 교차는 286쌍에서 22쌍으로 줄었고 남은 쌍은 기준 자세 높이 90cm 이상 고정부에 모였다. 105시점 중 장화 교차는 7시점에서 0으로 감소했다. 다른 자세에서 의상 교차가 남는다.
+- 실시간 물리 미검증. 격리 세션은 타이틀에서 컴파일 대기 상태로 종료했다. 준비 전 검사는 자동 승인 검토가 거부했다. 이후 MCP 응답이 끊겨 최종 FBX 재촬영과 물리 검사가 남았다. 격리 Play가 READY인 경우에만 [물리 확인](../../ArtSource/RedLancer/Modular/02_blender/Live21.cs.txt)으로 구동 여부와 천 끝 위치를 기록한다. 실제 TPS에서 다리 벌리기, 두 번째 찌르기, 달리기 직후 방향 전환 때 천이 다리 안쪽에 걸리거나 뚫리는지 확인한다.
+
+## 툰 재질
+
+[원화](../../ArtSource/RedLancer/Modular/00_reference/r02/assembly.png) · [5개 구도 전후 비교](../../ArtSource/RedLancer/Modular/04_review/toon20/index.html) · [촬영 스크립트](../../ArtSource/RedLancer/Modular/02_blender/Toon20.cs.txt) · [조정 전 재질 보관본](../../ArtSource/RedLancer/Modular/04_review/toon20/base/)
+
+- [모델 폴더](../../Assets/08.Models/Characters/RedLancer/)의 전용 재질 13개를 수정했다. 얼굴은 따뜻한 그림자와 부드러운 경계, 머리는 구리빛 하이라이트와 림라이트, 천은 무광, 가죽과 창 장식은 서로 다른 반사 강도로 조정했다. 의상 한 장에 포함된 갑옷과 자수는 기존 색 지도를 공유한다. 원본 텍스처 참조와 프리팹은 유지했다.
+- Unity 편집 모드에서 저장본을 다시 읽어 lilToon 8개와 외곽선 변형 5개 모두 지원 확인. 외곽선 대상은 얼굴·머리·의상·장화·창이다. 첫 시안에서 과한 머리 채도와 역광 암부를 낮췄다. 정면·사선·역광·창 공격·후면을 각 1280×1280으로 비교했다. 아래 리깅 단계 이미지는 재질 변경 전이다.
+- 사용자 테스트 대기. 실제 TPS의 순광과 역광에서 눈매·턱선, 카메라 회전 중 가는 잔머리의 깜빡임, 달릴 때 자수와 창 장식의 반사 강도를 확인한다. 편집 모드 촬영은 실제 맵 조명과 물리 실행을 포함하지 않는다.
+
+## 6단계 Humanoid와 창
+
+- [리깅과 FBX 추출](../../ArtSource/RedLancer/Modular/02_blender/rig19.py)은 저장소 루트에서 Blender 백그라운드로 r18을 열어 실행한다. 원본 해시 일치 확인. 공용 축을 사용한 51본과 땋은 머리 5본, 왼쪽 허리 천 6본을 구성했다. 창은 r18에 숨겨진 전용 메시를 분리했다. 파지점 단면의 지름은 약 34mm다.
+- Unity 편집 모드에서 [Avatar](../../ArtSource/RedLancer/Modular/02_blender/Avatar19.cs.txt), [프리팹 구성](../../ArtSource/RedLancer/Modular/02_blender/Build19.cs.txt), [검사와 촬영](../../ArtSource/RedLancer/Modular/02_blender/Verify19.cs.txt) 순으로 MCP execute_code에서 실행한다. 재생성 시 기존 프리팹 수동 조정을 먼저 대조한다. 모델과 제작 자료는 로컬 Git 제외 경로다.
+- Unity에서 유효한 Humanoid Avatar 51본, 스킨 11개와 창 렌더러 1개, Magica Cloth 2개를 확인했다. 머리는 가슴·왼팔, 허리 천은 양쪽 허벅지·왼쪽 종아리 캡슐과 충돌하도록 설정했다. [정지 프리뷰](../../ArtSource/RedLancer/Modular/04_review/rig19/Rest.png).
+- 오른손 ParentConstraint가 기존 창병의 추가 본 경로를 구동한다. 무기 곡선이 포함된 [창병 모션](../../Assets/10.Datas/Actor/HumanoidSpear/Motions/)을 사용한다. 전용 창은 오른손에 고정하고 RotationConstraint로 Spear_Root 회전만 받는다. 걷기 클립에서 창이 축소되던 현상을 수정했다. 상시 파지 모델이므로 장착 해제나 손 안에서 창대가 미끄러지는 이동 키는 반영하지 않는다. 실제 액터나 장비 등록, 전투 판정 변경은 하지 않았다.
+- 편집 모드 재검사에서 스킨 정점 73,410개, 렌더러 12개의 재질 수와 서브메시 수 일치. 허리 천은 바지와 겹친 부분까지 연결 성분 510정점으로 분리해 가중치를 지정했다. 창병 클립 49개에서 검색한 무기 경로 4개가 프리팹과 일치했다.
+- [대기](../../ArtSource/RedLancer/Modular/04_review/rig19/Idle.png) · [걷기](../../ArtSource/RedLancer/Modular/04_review/rig19/Walk.png) · [달리기](../../ArtSource/RedLancer/Modular/04_review/rig19/Run.png) · [공격 1](../../ArtSource/RedLancer/Modular/04_review/rig19/Attack_1.png) · [공격 2](../../ArtSource/RedLancer/Modular/04_review/rig19/Attack_2.png) · [오른손 확대](../../ArtSource/RedLancer/Modular/04_review/rig19/IdleGrip.png). 5개 클립 각 21시점에서 제약 변환을 직접 계산하고 BakeMesh로 자세를 확인했다. 창 배율 1, 설정한 파지점에서 축까지 0.0mm. 실제 손 접촉 오차와 구분한다. 반지름 약 17mm인 창대 축에 가장 가까운 오른손 부근 몸체 정점 거리는 0.9~10.9mm로 일부 파고듦이 남는다. 실시간 제약 순서와 Magica Cloth 실행은 미검증이다.
+- 사용자 테스트 대기. 실제 TPS에서 달리기와 급정지 중 땋은 머리와 천의 복귀, 다리 관통, 공격 전환에서 양손과 창대의 접촉을 확인한다.
+
+## 오른쪽 귀 위 옆머리 r18
+
+**사용자 지정으로 Blender 착의 정본 채택.** [표시 부위 확대와 측면 50%·100% 비교](../../ArtSource/RedLancer/Modular/04_review/fit18/index.html) · [r18 착의 정본](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r18.blend) · [수정 스크립트](../../ArtSource/RedLancer/Modular/02_blender/fit18.py) · [저장본 검사](../../ArtSource/RedLancer/Modular/04_review/fit18/audit.json) · [시험 자세](../../ArtSource/RedLancer/Modular/02_blender/skin18.py)
+
+r17 사본에서 오른쪽 관자와 귀 위 모발 정점 395개를 조정했다. 귀 위 748개 지점에 측면으로 광선을 쏴 피부가 먼저 보이는 곳을 세면 717개에서 13개로 줄었다. 귀·눈썹 검사 영역 교차와 면 뒤집힘은 0건이다. 헤어의 면 구성·UV와 나머지 메시 11개의 정점 위치를 대조했다. 전체 머리와 모발 교차는 573쌍 남았다. r18 SHA-256은 `655B90029B8CA5B3BA4A1C876332EA0BD8897DCAB00EA259F7A801FE9D339181`이다.
+
+## 5단계 윤곽과 텍스처 수정 r17
+
+**이전 Blender 착의 정본.** [21개 구도와 시험 자세 비교](../../ArtSource/RedLancer/Modular/04_review/fit17/index.html) · [r17 착의본](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r17.blend) · [부위별 비용과 베이크](../../ArtSource/RedLancer/Modular/04_review/fit17/audit.json) · [저장본 검사](../../ArtSource/RedLancer/Modular/04_review/fit17/r17check.json)
+
+r15와 r16은 해시를 대조해 보존을 확인했다. r17 SHA-256은 `21E9496E3FA42BBF3A6B31DDE847DD7EC264F079E902454B1A049505574536AB`이다. 창을 제외한 착의 기준으로 실루엣과 명암을 우선해 r16보다 삼각형을 8,918개 더 사용했다. 표시 메시 11개, 삼각형 64,658개, Blender 정점 38,007개, UV·법선 분리 조합 72,939개다. Unity 임포트 정점과 성능은 미측정이다.
+
+1. [형상 재구성](../../ArtSource/RedLancer/Modular/02_blender/lite17.py)에서 r15의 표시 상태를 기준으로 리토폴로지를 다시 적용했다. 정수리·옆머리·땋은 머리, 팔과 소매, 장갑·손가락, 무릎 주름과 장화 곡선에 면을 더 배분했다. 여섯 주요 메시에 가까운 원형의 법선을 보간하고 표시 면 전체에 부드러운 음영을 적용했다. 귀와 눈썹 교차 0쌍, 모발 자체 3,046쌍, 머리와 모발 584쌍, 몸체와 의상 227쌍이다. 내부 교차는 남아 있다.
+2. [UV 재배치와 색 전사](../../ArtSource/RedLancer/Modular/02_blender/surface17.py)에서 모발·의상 2048², 장화·몸체 1536², 손목 장갑 1024²로 색을 다시 구웠다. 겹치는 UV를 분리하고 가장자리에 7픽셀까지 색을 확장했다. 다섯 맵의 중복 기록 픽셀은 0개다. 얼굴은 기존 눈과 입의 UV 및 색을 유지하고 보간을 바꿨다. 손가락에는 기존 피부색을 혼합해 색이 사각형으로 끊기는 현상을 줄였다. 손톱 대비도 낮아졌다.
+3. [재개방 검사](../../ArtSource/RedLancer/Modular/02_blender/check17.py)에서 고립 정점·극소 면·평면 음영 면·검증 수정 0건이다. 세 면 이상이 공유하는 변 253개는 남았다. [시험 스킨](../../ArtSource/RedLancer/Modular/02_blender/skin17.py)의 어깨 영향 범위를 보정했다. [최대 굽힘](../../ArtSource/RedLancer/Modular/04_review/fit17/skin.json)에서 의상 최대 길이 비율은 허벅지 뒤쪽(39, 100, 695mm) 1.819배다. 원래 길이 하한은 2mm다.
+4. [비교 촬영](../../ArtSource/RedLancer/Modular/02_blender/review17.py)에서 r16과 21쌍, r15와 기존 11쌍을 제공한다. 정수리 잔가닥, 귀 위와 땋은 머리, 손끝, 등 자수, 허리 장식과 장화 주름을 확대 확인한다. 극단적인 확대와 움직임에서 남는 각짐, Unity 셰이더에서의 색·법선 재현과 공용 모션은 별도 확인 대상이다.
+
+## 5단계 경량 후보 r16
+
+[동일 구도 11쌍과 시험 자세](../../ArtSource/RedLancer/Modular/04_review/fit16/index.html) · [착의 사본](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r16.blend) · [부위별 집계](../../ArtSource/RedLancer/Modular/04_review/fit16/audit.json) · [원본 검사](../../ArtSource/RedLancer/Modular/04_review/fit16/r15check.json) · [경량본 검사](../../ArtSource/RedLancer/Modular/04_review/fit16/r16check.json)
+
+**이전 경량 비교본.** r15의 표시 상태를 고정한 착의 전용 사본이다. 편집용 셰이프 키는 r15, 기본 몸체는 r08에서 관리한다. r16 SHA-256은 `f4f135415e36fe2c6f0a5adab2592f0adb8d007e75d4d51ed821601e532bf1bc`다.
+
+| 창 제외 | r15 | r16 |
+|---|---:|---:|
+| 삼각형 | 183,064 | 55,740 |
+| Blender 정점 | 99,364 | 35,730 |
+| 정점·UV·법선 조합 | 159,731 | 62,860 |
+| 표시 메시와 재질 슬롯 | 29 | 11 |
+| 고유 재질 | 11 | 11 |
+
+- [제작](../../ArtSource/RedLancer/Modular/02_blender/lite16.py)에서 두피 951면과 모발 601면을 가림 검사로 제외했다. 몸체는 기존 마스크 이후 추가 삭제 조건을 충족한 면이 없었다. 소매와 목 접합부를 유지했다. 같은 검사에서 모발 자체 교차 5,084→2,887쌍, 머리와 모발 788→577쌍, 몸체와 의상 358→216쌍이다. 면 수가 달라 교차 면적 감소율로 해석할 수 없다. 귀와 눈썹은 0쌍이다.
+- 눈매와 얼굴 앞쪽 UV 경계를 보호하고 고정 채색된 입과 눈은 절개하지 않았다. 어깨·팔꿈치·골반·무릎에 단면을 추가했다. 장화와 장갑 색상 맵만 2048²에서 1024²로 줄였다. [저장본 검사](../../ArtSource/RedLancer/Modular/02_blender/check16.py)에서 고립 정점·극소 면·Blender 검증 수정은 0건이나 세 면 이상이 연결된 변은 256→254개로 남았다.
+- [촬영](../../ArtSource/RedLancer/Modular/02_blender/review16.py)에서 눈꼬리와 턱의 얼룩이 보이는 중간 후보를 제외했다. 가르마와 잔가닥, 땋은 머리의 각짐과 상의 격자 무늬 차이는 확대 비교가 필요하다. [시험 스킨](../../ArtSource/RedLancer/Modular/02_blender/skin16.py)은 임시 골격으로 중간·최대 굽힘을 비교했다. [모서리 길이 비율](../../ArtSource/RedLancer/Modular/04_review/fit16/skin.json)은 원래 길이에 2mm 하한을 적용했다. 좌우 다리 가중치를 골반 중앙에서 혼합한 후 최대 굽힘의 의상 최대치는 6.576배에서 1.972배로 줄었다. 최종 최대 위치는 무릎 뒤쪽(43, 68, 530mm)이다.
+- Unity Editor가 Play 중이라 임포트·Unity 정점 실측은 보류했다. 6단계에서 Humanoid, 공용 모션, 천과 장비, 실제 카메라 및 성능을 확인한다.
+
+## 4단계 귀 위 헤어라인 r15
+
+**2026-12-21 사용자 검수 완료.** 귀 위 헤어라인 수정까지 반영한 착의 r15의 Blender 정지 T포즈 외형이 검수 범위다. 후속 착의 제작 기준으로 등록했다.
+
+[검수 완료본 r15](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r15.blend) · [귀 확대와 7개 구도 비교](../../ArtSource/RedLancer/Modular/04_review/fit15/index.html) · [조립 스크립트](../../ArtSource/RedLancer/Modular/02_blender/fit15.py) · [저장본 검사](../../ArtSource/RedLancer/Modular/04_review/fit15/audit.json)
+
+r14 사본에서 사용자가 표시한 귀 위 피부가 덮이도록 연결된 옆머리 정점 174개를 최대 14mm 아래로, 2mm 바깥으로 옮겼다. `귀 위 헤어라인` 셰이프 키를 0으로 되돌리면 r14 위치가 복원된다. SHA-256은 `1C026CBBDC049E0769D27ABA43C413279D55D40C4173CBFEECAD64EF0B0079B6`이다.
+
+저장본 재개방 후 정수리 높이와 헤어 외 28개 메시 정점 위치 유지, 면 뒤집힘 0건, 귀와 눈썹 검사 영역 교차 0쌍을 확인했다. 모발 내부 5,085쌍과 머리·모발 사이 788쌍의 교차는 남는다. 가르마는 r14와 같으며 리깅·동작·Unity는 미검증이다.
+
+## 4단계 헤어 높이 조정 r14
+
+[착의 후보](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r14.blend) · [r13과 9개 시점 비교](../../ArtSource/RedLancer/Modular/04_review/fit14/index.html) · [조립 스크립트](../../ArtSource/RedLancer/Modular/02_blender/fit14.py) · [저장본 검사](../../ArtSource/RedLancer/Modular/04_review/fit14/audit.json)
+
+r13에서 머리가 위로 뜬 인상을 줄이기 위해 배율을 유지하고 귀 기준 X축 −1° 회전과 8mm 하향 이동을 적용했다. 관자와 가르마를 국소 조정하고 땋은 머리 하단을 유지했다. 최고점은 8.06mm 내려갔다. SHA-256은 `849FAAC49DDACEDF8BC45CF167A6C1AEF3875FB73ACEBE6F3783E8D33EC625E8`이다.
+
+재개방 후 헤어 외 28개 메시의 정점 위치 일치, 헤어 면 뒤집힘 0건, 귀 양쪽과 눈썹 검사 영역 교차 0쌍을 확인했다. 모발 내부 교차는 5,077쌍에서 5,088쌍으로, 머리와 모발 교차는 680쌍에서 788쌍으로 늘었다. 확대하면 가르마 안쪽에 각진 경계가 일부 남는다. 정지 T포즈 후보로 유지하며 리깅·동작·Unity는 미검증이다.
+
+## 4단계 원본 헤어 재조립 r13
+
+[착의 후보](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r13.blend) · [r12와 8쌍 비교 및 원형 분리 화면](../../ArtSource/RedLancer/Modular/04_review/fit13/index.html) · [원형 촬영](../../ArtSource/RedLancer/Modular/02_blender/inspect13.py) · [재조립](../../ArtSource/RedLancer/Modular/02_blender/fit13.py) · [저장본 검사](../../ArtSource/RedLancer/Modular/04_review/fit13/audit.json)
+
+사용자가 지적한 r12의 눌린 앞머리와 뾰족한 가르마를 다시 조립했다. r12는 비교용으로 보존한다. 원형 보존본의 얼굴과 헤어를 분리해 관자·귀·두피와 헤어 안쪽을 대조했다. r02의 높이 1,524mm 위 헤어 정점 14,870개는 조립 전 원형과 최대 0.00025mm 이내로 일치했다.
+
+r09에서 파생한 r10 착의 사본에서 얼굴과 의상을 유지했다. 원형 헤어의 배율을 유지하고 X축 −7.5°, Y축 −2° 회전과 후방 이동으로 맞췄다. 관자와 귀 뒤 접촉부를 보정하고 독립된 잔머리는 뿌리에서 회전했다. 아래쪽 땋은 머리는 기존 옷깃 위치에 이었다. r13 SHA-256은 `D0F4AE185514305267ECDC29649BD5F064377C46B2229F2DD03FEB896DB50141`이다.
+
+저장본 재개방 후 얼굴 정점 유지, 귀 양쪽과 눈썹 검사 영역의 모발 교차 0쌍, 조립 기준 대비 면 뒤집힘 0건을 확인했다. 모발 내부 5,077쌍과 머리·모발 사이 680쌍의 교차가 남는다. 정지 T포즈에서 정면·양쪽 사선·측면·후면과 옷깃 연결을 확인했다. 리깅·동작·Unity 적용 미수행. r09·r08 정본 유지.
+
+## 4단계 앞머리 깊이와 귀 위 옆선 r12
+
+[착의 후보](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r12.blend) · [r11과 8쌍 비교](../../ArtSource/RedLancer/Modular/04_review/hair12/index.html) · [생성기](../../ArtSource/RedLancer/Modular/02_blender/hair12.py) · [저장본 검사](../../ArtSource/RedLancer/Modular/04_review/hair12/audit.json)
+
+사용자가 표시한 사선·측면·귀 위를 기준으로 r11 사본의 모발에 ‘앞머리 뿌리와 옆선’ 셰이프 키를 추가했다. 이마 위(높이 1.64~1.70m)와 가르마 쪽(1.70~1.76m)의 가장 앞선 지점이 각각 25.06mm와 36.98mm 뒤로 이동했다. 땋은 머리 쪽 귀 위 다발도 뒤로 넘겼다. r12 SHA-256은 `EE53F89B1B5EDF8BCCD355DC761DAA2B6C6ECF52DAACB355DB24630574297E3E`이다.
+
+재개방 후 정면·사선·양 측면·후면·전신을 확인했다. 모발 자체 교차 면 쌍은 5,103에서 5,048로 줄고 머리와 모발 사이의 751쌍은 유지됐다. 신규 교차와 면 뒤집힘은 0건이다. 기존 교차는 남아 있다. 정본 r09·r08과 r11의 해시를 재확인했다. 정지 T포즈 후보이며 리깅과 Unity 적용은 미검증이다.
+
+## 4단계 앞머리와 관자 보정 r11
+
+[착의 후보](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r11.blend) · [사선·측면 등 8쌍](../../ArtSource/RedLancer/Modular/04_review/hair11/index.html) · [생성기](../../ArtSource/RedLancer/Modular/02_blender/hair11.py) · [저장본 검사](../../ArtSource/RedLancer/Modular/04_review/hair11/audit.json)
+
+r10의 사선과 오른쪽을 보는 측면에서 눈과 뺨을 가로지르던 잔머리를 귀 쪽으로 돌렸다. 앞머리 셰이프 키로 높이 1.59~1.68m 구간에서 가장 앞선 정점을 기준으로 돌출량을 23.5mm 줄였다. 가닥 사이 두피에는 모근 색을 적용하고 공중에 분리된 정점 20개는 마스크로 숨겼다. r11 SHA-256은 `85C3F7A8F2F04B87D583742FBFD71D6B05E43F14FB0D8047071D7307CC35B982`이다.
+
+저장본을 다시 열어 정면·양쪽 사선·측면과 전신을 확인했다. r10 대비 모발 내부와 머리 메시 사이에 새 교차 면 쌍과 모발 면 뒤집힘은 0건이다. 기존 겹침은 남아 있다. r08·r09 정본과 r10 파일 해시 유지. 정지 T포즈 후보이며 동작과 Unity에서의 마스크·재질 재현은 미검증이다.
+
+## 4단계 부위별 세분화 r10
+
+[착의 후보](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r10.blend) · [r09와 14개 시점 비교](../../ArtSource/RedLancer/Modular/04_review/detail10/index.html) · [생성기](../../ArtSource/RedLancer/Modular/02_blender/detail10.py) · [저장본 검사](../../ArtSource/RedLancer/Modular/04_review/detail10/audit.json)
+
+r09를 Blender 5.2.2에서 읽고 사본으로 저장했다. 후보 SHA-256은 `85E9D7B58E833B84427D8FD9C3169C33E6497E2609563A307FC6223B2C378D00`이다. r09와 r08의 정본 지정은 유지한다.
+
+- 눈 안쪽을 가리던 앞머리 끝과 미소를 별도 셰이프 키로 조정했다. 얼굴은 최대 0.82mm, 모발은 최대 17.99mm 이동했다. 홍채와 코끝·입술, 금사와 황동은 재질 노드에서 조정하고 흰 소맷단은 금색 처리에서 제외했다.
+- 사선에서 양팔이 톱니 모양으로 끊겨 보였다. 기존 가림 그룹을 보존하고 새 그룹으로 팔 앞쪽의 가림 경계를 소매 안으로 옮겼다. 뒤쪽의 가림은 유지해 재킷을 뚫고 나오는 피부를 막았다. 두 소매의 열린 가장자리를 따라 각각 23개 사각면으로 안감을 덧댔다. 기존 몸체와 의상 정점은 유지했다.
+- 재개방 검사에서 기존 메시 27개의 면 인덱스·UV와 내장 이미지 8장의 해시가 일치했다. 머리와 모발에 새로 교차한 비인접 면 쌍·뒤집힌 면·새 퇴화면은 0건이다. 안감 자체 교차와 퇴화 삼각형은 없고 가장자리 정점 오차는 0.001mm 미만이다. 기존 메시 내부의 겹침까지 제거한 것은 아니다.
+- 정지 T포즈의 양쪽 사선·소매 안쪽·전신 4면을 확인했다. 사용자 미술 판정 대기. 5단계에서 기존 교차 부위와 안감 연결을 점검한다. 리깅·동작·Unity 재질 이식·소비 프리팹 적용은 미수행이다.
+
+## 기준 원화
+
+사용자가 다시 첨부한 [전신 일러스트](../../ArtSource/RedLancer/00_reference/approved.png)를 기준 원화로 채택했다. 적발 창술사는 작업용 명칭이다.
+
+붉은 단발과 한쪽으로 길게 땋은 머리, 금빛 눈과 자신감 있는 미소를 유지한다. 짧은 붉은 재킷 아래 검은 비늘 갑옷을 입고 금빛 맹금 장식으로 긴 허리띠를 고정한다. 창은 붉은 자루와 수술, 금색 능선이 있는 검은 마름모꼴 창날이 특징이다.
+
+첨부본과 보관본의 SHA-256 일치를 확인했다.
+
+## 파생 시안 1차
+
+세 파일 모두 생성본과 보관본의 SHA-256이 일치한다. ArtSource는 Git 추적 밖이다. 새 시안은 사용자 미술 검수 대기다.
+
+- [창 수정안](../../ArtSource/RedLancer/00_reference/falcon.png)은 같은 자세에서 창날을 길게 좁히고 매의 날개를 붙였다. 창끝 반대쪽은 장화와 겹친다.
+- [초상화](../../ArtSource/RedLancer/00_reference/portrait.png)는 중성광에서 정면과 사선의 눈매와 왼쪽 땋은 머리를 비교했다. 원화보다 귀걸이가 크다.
+- [전신 4면도](../../ArtSource/RedLancer/00_reference/sheet.png)는 무기 없이 같은 높이로 정렬했다. 왼쪽 허리띠와 오른쪽 갑주를 유지했다. 원화에 없던 후면 매 자수는 제안이며 오른쪽 옆모습에서 반대편 허리띠 끝이 생략됐다.
+
+## 가슴 의상 균형 r09
+
+[전신 및 상체 비교](../../ArtSource/RedLancer/Modular/04_review/index.html) · [착의 정본](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r09.blend)
+
+머리와 목은 유지하고 의상 셰이프 키 ‘재킷 앞섶과 가슴 중심’으로 가슴 중앙과 양옆을 각각 최대 5.8mm, 9.6mm 화면 오른쪽으로 옮겼다. 재개방 후 1,240~1,320mm의 다섯 단면에서 의상 외곽 중심의 최대 절대 편차는 14.72mm에서 5.12mm로 줄었다. 가장 아래 단면은 왼쪽 5.19mm에서 오른쪽 4.15mm로 바뀌었다. 착의 정본으로 채택했다. 동작과 Unity 미검증.
+
+## 구레나룻과 앞깃 r08
+
+[전신 비교 HTML](../../ArtSource/RedLancer/Modular/04_review/r08.html) · [착의본](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r08.blend) · [기본 몸체](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_TPose_r08.blend)
+
+왼쪽 구레나룻을 귀 앞으로 옮기고 관자놀이 쪽으로 붙였다. 두 파일 재개방 후 왼쪽 귀 검사 영역에서 헤어와 교차한 얼굴 면은 0개다. 앞깃 여밈 중심 편차는 1,480±3mm 높이의 안쪽 정점 기준 3.64mm에서 0.39mm로 줄었다. 착의본 목 아래 단면은 오른쪽으로 1.31mm, 위 세 단면은 0mm다. 두 눈 하이라이트 높이는 1,598mm로 같다. 머리 회전과 목 위치, 비대칭 장식은 유지했다. 정지 자세 미술 검수 대기. 리깅·Unity 미검증.
+
+## 귀 주변과 전신 정렬 r07
+
+[전신 검토 HTML](../../ArtSource/RedLancer/Modular/04_review/r07.html)에서 옷깃 수정 전과 현재 정면, 후면을 같은 배율로 전환하고 중심선을 켜거나 끌 수 있다. 목과 얼굴 위치는 유지했다.
+
+[착의본](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r07.blend)과 [기본 몸체](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_TPose_r07.blend)에 헤어 셰이프 키 ‘왼쪽 귀 뒤 정리’를 적용했다. 두 파일을 다시 열어 머리와 몸체 메시가 유지되고 왼쪽 귀 검사 범위에서 헤어와 교차하는 얼굴 면이 137개에서 0개로 줄었음을 확인했다. 정지 자세 미술 검수 대기. 리깅과 모발 물리, Unity 표시는 미검증이다.
+
+## T포즈 r06
+
+- [기본 몸체](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_TPose_r06.blend)에서 상복부의 과도한 함몰 두 점을 보정했다. UVMap을 유지하고 Abdomen UV와 1024² 내장 명암 맵을 추가했다. 피부 재질의 ‘복근 명암 강도’ 곱셈 노드 기본값은 0.79다. [이전](../../ArtSource/RedLancer/Modular/04_review/abs06/before.png) · [정면](../../ArtSource/RedLancer/Modular/04_review/abs06/after.png) · [사선](../../ArtSource/RedLancer/Modular/04_review/abs06/after-angle.png). 재개방 후 내장 이미지와 기존 조형 키 3종을 확인했다.
+- [착의본](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r06.blend)은 목과 얼굴을 유지하고 옷깃 위쪽을 화면 오른쪽으로 6.37mm 옮겼다. 분리된 견장 장식도 소매에 맞췄다. [이전](../../ArtSource/RedLancer/Modular/04_review/collar06/before.png) · [정면](../../ArtSource/RedLancer/Modular/04_review/collar06/after.png) · [사선](../../ArtSource/RedLancer/Modular/04_review/collar06/after-angle.png). [옷깃 외곽 6개 단면](../../ArtSource/RedLancer/Modular/04_review/collar06/audit.json)의 최대 중심 오차는 6.595mm에서 0.225mm로 감소했다.
+
+각각 대응하는 r05를 보존한 별도 사본이다. 복근 재질은 기본 몸체에서만 확인했다. Blender 정지 화면 미술 검수 대기. Unity 재질 변환과 동작은 미검증이다.
+
+## T포즈 r05
+
+[기본 몸체](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_TPose_r05.blend)는 r04의 조형 키 3종을 유지하고 [착의본](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r05.blend)은 r03에서 별도로 만들었다. [변환 스크립트](../../ArtSource/RedLancer/Modular/02_blender/tpose05.py)에서 어깨·팔꿈치·손목 기준으로 팔을 펴고 전완 회전을 분산했다. 손등은 위, 손바닥은 아래, 엄지는 앞을 향한다. 창은 착의본에서 숨겼다.
+
+[기본형 정면](../../ArtSource/RedLancer/Modular/04_review/tpose05/base-front.png) · [손등](../../ArtSource/RedLancer/Modular/04_review/tpose05/base-top.png) · [손바닥](../../ArtSource/RedLancer/Modular/04_review/tpose05/base-bottom.png) · [착의 정면](../../ArtSource/RedLancer/Modular/04_review/tpose05/front.png) · [후면](../../ArtSource/RedLancer/Modular/04_review/tpose05/rear.png). [기본형 검사](../../ArtSource/RedLancer/Modular/04_review/tpose05/base-audit.json)와 [착의 검사](../../ArtSource/RedLancer/Modular/04_review/tpose05/audit.json)에서 양 손목 구역의 비다양체 모서리와 인접 면 방향 불일치는 모두 0개다. 정지 메시 검수 대기. 리깅과 Humanoid 동작 검사는 미수행이다.
+
+## Adult형 기본 몸체 r04
+
+[의상 미착용 Blender r04](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_r04.blend)는 r03 기본 몸체의 흉부와 골반만 국소 분할했다. 검은 매화 Contour 25의 하부 곡률과 흉곽 연결 방식을 참고하고 적발 창술사의 실측 단면에 맞췄다. 외음부는 독립적으로 단순화한 외부 윤곽이다. body의 흉곽과 가슴 윤곽·가슴 표면·외음부 윤곽 키는 기본값 1이며 모두 0이면 보정 전 형태다. 표면색은 뒤의 두 키를 따라간다.
+
+[정면](../../ArtSource/RedLancer/Modular/04_review/adult_r04/front.png) · [사선](../../ArtSource/RedLancer/Modular/04_review/adult_r04/angle.png) · [측면](../../ArtSource/RedLancer/Modular/04_review/adult_r04/profile.png) · [검사 결과](../../ArtSource/RedLancer/Modular/04_review/adult_r04/audit.json). 기본형 대비 7개 활성 조합 모두 방향 반전 및 변형부 퇴화 삼각형 0개. 저장본 재개방 후 정점 좌표와 재질 드라이버 2개 확인. 원본 r03 해시 동일. 미술 검수 대기. 착의 재피팅·리깅·Unity 적용은 미수행이다.
+
+## 조형 보정 r03
+
+[의상 미착용 기본 몸체](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_r03.blend)는 의상·반장갑·장화·귀걸이·창과 피부 가림 마스크를 제거한 별도 사본이다. [정면](../../ArtSource/RedLancer/Modular/04_review/base_r03/front.png) · [측면](../../ArtSource/RedLancer/Modular/04_review/base_r03/side.png) · [후면](../../ArtSource/RedLancer/Modular/04_review/base_r03/rear.png) 확인. [재검사](../../ArtSource/RedLancer/Modular/04_review/base_r03/audit.json)에서 착의 원본 파일과 몸체·얼굴·헤어 정점 좌표의 해시가 각각 제작 전과 일치했다. 땋은 머리는 착의 자세를 유지해 측면에서 몸과 간격이 있다.
+
+r03 단계의 비교 대상은 [Blender 조형 수정본](../../ArtSource/RedLancer/Modular/02_blender/Adult_r03.blend)이다. 승인 전신 원화와 초상화에 맞춰 r02 사본에서 수정했다. [6방향 전후 비교](../../ArtSource/RedLancer/Modular/04_review/r03/index.html) · [정면](../../ArtSource/RedLancer/Modular/04_review/r03/face.png) · [사선](../../ArtSource/RedLancer/Modular/04_review/r03/left.png) · [전신](../../ArtSource/RedLancer/Modular/04_review/r03/front.png) · [후면](../../ArtSource/RedLancer/Modular/04_review/r03/rear.png). r02와 입력 GLB는 보존했다.
+
+- 얼굴은 눈꺼풀 주변과 코끝, 입꼬리를 국소 조정했다. 앞머리와 홍채 간격을 바꾸고 귀 위치에 맞춰 붉은 귀걸이를 추가했다. [측면](../../ArtSource/RedLancer/Modular/04_review/r03/profile.png)에서 납작하던 땋은 머리의 기존 무늬를 유지하고 단면과 길이를 보정했다. 카메라는 전후 동일하며 Cycles 수정본은 모발 그림자 투사를 끄고 재질과 노출을 바꿨다.
+- 팔과 손을 각각 절단한 뒤 양쪽 연결면을 만들고 피부색을 보간했다. [손등](../../ArtSource/RedLancer/Modular/04_review/r03/wrist.png) · [손바닥](../../ArtSource/RedLancer/Modular/04_review/r03/palm.png) · [장갑](../../ArtSource/RedLancer/Modular/04_review/r03/glove.png). 반장갑 엄지의 피부 관통을 절단선으로 수정하고 손등에 금속 징을 더했다. 손목의 색 보정은 Blender 정점 속성 WristBlend를 사용하므로 Unity에서 재현하려면 별도 확인이 필요하다.
+- [보정 스크립트](../../ArtSource/RedLancer/Modular/02_blender/refine.py)는 r02를 열어 실행한다. [저장본 검사](../../ArtSource/RedLancer/Modular/02_blender/check_r03.py)는 r03에서 실행한다. [검사 결과](../../ArtSource/RedLancer/Modular/04_review/r03/audit.json)의 몸체 -1과 1 배열은 손목별 반경 5cm 안의 검사 모서리 수, 비다양체 모서리 수, 면 방향 불일치 수 순이다. 전신 리깅이나 변형 검사는 포함하지 않는다.
+
+미술 검수 대기. 원화의 동작과 휘날리는 허리띠는 재현하지 않은 정지 자세이며 귀걸이와 땋은 머리의 동작 중 접촉, 손목 변형, Unity 음영은 미검증이다.
+
+## Adult형 Tripo와 Blender 조립 r02
+
+[착의 조립본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Adult_r02.blend)과 [원형 보존 비교본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Original.blend)을 분리했다. [전신과 장창](../../ArtSource/RedLancer/Modular/04_review/front.png) · [사선](../../ArtSource/RedLancer/Modular/04_review/threequarter.png) · [후면](../../ArtSource/RedLancer/Modular/04_review/rear.png) · [얼굴](../../ArtSource/RedLancer/Modular/04_review/portrait.png) · [사선 얼굴](../../ArtSource/RedLancer/Modular/04_review/angle.png) · [측면](../../ArtSource/RedLancer/Modular/04_review/profile.png). 창은 별도 오브젝트다.
+
+1. [입력 23장](../../ArtSource/RedLancer/Modular/00_reference/submit02)에서 Nexus v2의 기본 2K 텍스처로 [GLB 8종](../../ArtSource/RedLancer/Modular/01_tripo)을 생성했다. [작업 ID 및 설정](../../ArtSource/RedLancer/Modular/01_tripo/generation.json)의 입력 파일명은 submit02 기준이다. 실제 크레딧은 미확인이다.
+2. [원본 검사](../../ArtSource/RedLancer/Modular/04_review/raw.json)와 [저장본 재검사](../../ArtSource/RedLancer/Modular/04_review/verify.json)에서 입력과 GLB 해시, 원형 보존본의 정점·면·UV 레이어 수, 내장 텍스처를 확인했다. 길이 0.9 미만 정점 법선은 원본 92개, 조립본 0개다. 조립본은 13개 메시 오브젝트 210,645면으로 모디파이어 적용 전 수치다.
+3. Blender 5.2.2 Cycles 중성광에서 [목](../../ArtSource/RedLancer/Modular/04_review/skin-neck.png) · [손목](../../ArtSource/RedLancer/Modular/04_review/skin-arm.png) · [발목](../../ArtSource/RedLancer/Modular/04_review/skin-ankle.png)을 대조했다. [UV 경계 표본](../../ArtSource/RedLancer/Modular/04_review/skin.json)은 재질 노드 보정 전 텍스처 값이다. 얼굴·몸체·손의 경계 법선 각도 95백분위는 각각 0.03도다. RGB 최대 채널 차이의 95백분위는 49·20·26이다. 손의 붉은 기를 줄이고 얼굴과 몸체 밝기를 조정했다. 맨손의 손목 단차와 색 경계가 남아 있어 연속 스킨 판정은 보류한다.
+4. [조립 스크립트](../../ArtSource/RedLancer/Modular/02_blender/assemble.py)는 [가져오기](../../ArtSource/RedLancer/Modular/02_blender/inspect_parts.py) 후 원형을 저장하고 작업 사본에 목·머리·옷·장화 피팅과 가림 마스크를 적용한다. [반장갑](../../ArtSource/RedLancer/Modular/04_review/wrist.png)은 손가락 구멍이 맞지 않아 손 메시로 가죽을 만들고 원본 손목 보호대와 버클을 살렸다. 재실행하면 같은 경로에 산출물을 다시 쓰므로 수작업 수정본은 별도 보관한다. [재검사](../../ArtSource/RedLancer/Modular/02_blender/verify.py)는 두 저장본을 다시 읽는다.
+
+정지 조립본 사용자 미술 검수 대기. 원화 귀걸이는 미포함이고 측면 땋은 머리 두께와 옷깃 간격은 추가 조정 대상이다. 리깅·창 파지·동작 관통과 Unity 적용은 미수행이다.
+
+## Adult형 피부 원화 r02
+
+현재 제작 입력은 [r02 묶음](../../ArtSource/RedLancer/Modular/00_reference/r02/RedLancer-Adult-r02.zip)의 부품 8종이다. 상반신 비교본은 조립 대조용이다. [입력 순서와 지시문](../../ArtSource/RedLancer/Modular/00_reference/r02/prompts.json)을 함께 보관했다.
+
+기존 A자 자세와 목·손목 경계를 유지한 [Adult형 몸체](../../ArtSource/RedLancer/Modular/00_reference/r02/body.png)에는 피팅복과 양말을 넣지 않았다. 얼굴의 따뜻한 피부색을 참고한 단순화된 셀 채색이다. [맨손](../../ArtSource/RedLancer/Modular/00_reference/r02/hand.png)과 [반장갑](../../ArtSource/RedLancer/Modular/00_reference/r02/glove.png)은 분리했다. 얼굴·헤어·의상·장화·창·상반신은 r01을 유지한다.
+
+신규 3장의 생성본과 저장본 해시, 압축본 9개 항목을 확인했다. 미술 검수 대기.
+
+## 3단계 조립용 일러스트 r01 (이전 비교본)
+
+[상반신 비교본](../../ArtSource/RedLancer/Modular/00_reference/r01/assembly.png)은 정면·사선·측면에서 눈매와 앞머리, 땋은 머리와 옷깃의 겹침을 확인하는 그림이다. 중성광과 흰 배경을 사용했다. [입력 순서와 지시문](../../ArtSource/RedLancer/Modular/00_reference/r01/prompts.json)은 같은 폴더 기준이다.
+
+- 4면도는 정면, 화면 왼쪽을 보는 측면, 후면, 반대 측면 순이다. [얼굴](../../ArtSource/RedLancer/Modular/00_reference/r01/head.png)과 [헤어](../../ArtSource/RedLancer/Modular/00_reference/r01/hair.png)를 따로 맞춘다. 땋은 머리는 왼쪽 한 가닥이다. [수정 전](../../ArtSource/RedLancer/Modular/00_reference/r01/draft/hair.png) 마지막 측면의 누락과 얼굴선을 보완했다.
+- [피팅복 몸체](../../ArtSource/RedLancer/Modular/00_reference/r01/body.png)와 [의상](../../ArtSource/RedLancer/Modular/00_reference/r01/outfit.png)은 어깨·허리·무릎에 맞춘다. [수정 전](../../ArtSource/RedLancer/Modular/00_reference/r01/draft/outfit.png) 마지막 측면에 빠진 허리띠를 추가했다. [상반신 초안](../../ArtSource/RedLancer/Modular/00_reference/r01/draft/assembly.png)의 왼쪽 갑주를 줄였으나 정면 매듭 뒤에 테두리가 남았다. 갑주는 의상 정면과 후면대로 본인 오른쪽에만 둔다.
+- [반장갑 착용 손](../../ArtSource/RedLancer/Modular/00_reference/r01/hand.png)은 손등 한 컷, [장화](../../ArtSource/RedLancer/Modular/00_reference/r01/boot.png)는 바깥쪽 버클이 있는 한 짝 4면도다. [장창](../../ArtSource/RedLancer/Modular/00_reference/r01/spear.png)은 매 장식 수정안을 사용했다.
+
+생성본과 저장본 11장의 SHA-256 일치 확인. 각 시트 배율은 독립적이다. 미술 검수 대기. Tripo 생성과 Blender 조립·피팅은 미수행이다.
+
+## 입력 순서와 생성 지시
+
+창 수정안은 승인 원화 한 장을 사용했다. 지시문 번역은 다음과 같다.
+
+> 원화의 인물과 구도, 화풍을 보존하고 창만 편집한다. 허리 버클의 금빛 매를 반영해 검은 강철 창날을 길고 뾰족하게 하고 금빛 능선을 넣는다. 창날 아래 3분의 1을 감싸는 금빛 매의 날개와 작은 석류석, 붉은 말총과 매듭, 곧은 적색 자루의 황동 띠, 장화와 구분되는 금테 강철 끝장식을 그린다. 글자 없음.
+
+초상화 입력은 승인 원화, 캐릭터 제작 스킬의 illustration.png 순이다.
+
+> 첫 이미지의 성인 여성 창술사 본인을 두 번째 이미지의 화풍과 구도로 그린 가로 3:2 고해상도 초상화 한 쌍. 왼쪽 정확한 정면 오른쪽 코가 화면 왼쪽을 향한 3/4 사선. 두 얼굴의 크기와 눈높이 동일, 정수리 전체와 쇄골 아래까지, 서늘한 밝은 회색 배경. 첫 원화의 뾰족하고 날렵한 황금 호박색 눈, 자신만만한 옅은 미소, 따뜻한 피부, 구릿빛 적갈색의 바람결이 살아있는 층진 단발과 이마 위 비대칭 가르마, 본인 왼쪽 귀 뒤에서만 시작해 왼쪽 가슴 앞으로 늘어지는 한 가닥 긴 땋은 머리(두 컷 모두 화면 오른쪽), 붉은 드롭 귀걸이, 금색 테두리 적색 재킷과 검은 비늘 갑옷의 높은 깃, 가죽 사선 벨트와 황동 버클을 그대로 유지. 두 번째 이미지의 섬세한 유색 윤곽선, 얇은 무광 입선, 명확한 윗눈꺼풀과 작은 눈 반사점, 큰 겹다발과 끊어진 머리 반사광, 턱 아래와 앞머리의 절제된 셀 명암을 적용. 흑발 캐릭터의 장식은 가져오지 말 것. 무기, 글자, 구분선 없음.
+
+4면도 입력은 초상화, 승인 원화, 같은 스킬의 sheet.png 순이다.
+
+> 가로 2:1 고해상도 정투영 캐릭터 전신 4면도. 첫 번째 이미지의 적발 성인 여성 얼굴과 머리, 두 번째 이미지의 적발 여성 전신 의상과 길고 날씬한 체형을 정확히 결합한다. 세 번째는 배치와 자세만 참조. 순백색 배경에 동일 인물 네 명을 한 줄로 정확히 정면, 코가 왼쪽을 향한 90도 옆모습, 완전 후면, 코가 오른쪽을 향한 90도 옆모습 순서로 전신을 같은 크기로 나열. 머리와 부츠 바닥을 맞추고 위아래에 여백. 팔을 몸에서 조금 벌린 편안한 A포즈, 손 펴기, 양발 약간 벌리기. 창과 소품, 글자, 칸 구분선, 그림자 없음. 첫 초상화의 호박색 날카로운 눈과 미소, 적갈색 단발, 한 가닥 땋은 머리는 본인 왼쪽 귀 뒤에서 왼쪽 가슴 앞으로만 드리움(정면 화면 오른쪽과 두번째 컷에 보이고 반대쪽에서는 가림). 짧은 붉은 금장 재킷, 금빛 맹금 자수, 팔꿈치까지 접은 흰 안감, 검은 비늘 갑옷과 사선 가죽띠, 갈색 반장갑, 황금 매 버클, 본인 오른쪽 골반 가죽 갑주, 본인 왼쪽 옆구리에 매듭지은 긴 붉은 금실 자수 허리띠 두 자락은 바람 없이 중력대로 왼쪽 허벅지 뒤쪽에서 종아리까지 늘어진다. 짙은 회갈색 바지, 버클 달린 무릎 아래 가죽 장화. 후면은 짧은 재킷에 금색 매 문양. 일관된 섬세한 유색선과 셀 명암, 중성 조명.

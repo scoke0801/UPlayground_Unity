@@ -1,0 +1,142 @@
+# 은백발·적안 궁수
+
+## 현재 상태
+
+[경량화본 r01](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Retopo_r01.blend) · [장비 결합본](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Armed_r01.blend) · [10개 시점 전후 비교](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/compare.html) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/angle.png) · [화살통](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/quiver.png) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/audit.json) · [조립과 감량](../../ArtSource/ArcherConcepts/Modular/02_blender/armed01.py)
+
+승인 정본은 착의 r01까지다. 장비 결합본과 경량화본은 사용자 미술 검수 대기. 이전 SilverArcher.blend의 활과 쥔 손을 왼쪽 보호대에 맞추고 몸체 피부 재질을 적용했다. 펼친 왼손은 장비 결합본에서 마스크로 숨긴다. 활은 BowGrip.L, 화살통과 지지대·걸쇠·화살 5개는 Quiver.Belt 아래에 둔 정지 조립이다.
+
+Blender에서 촬영 배경을 제외한 착용 상태의 전체 삼각형을 314,725개에서 89,037개로 줄였다. 경량화본은 착의 마스크와 형상을 적용해 옷 속 피부를 제외했다. 얼굴 24,178개와 구레나룻 524개는 유지하고 부위별 자동 감량, UV 보정과 화살대 팔각 단면 재구성을 적용했다. 전신 관절용 사각 루프 재구성은 하지 않았다.
+
+재개방 후 정본 해시와 얼굴 좌표·인덱스·UV, 내장 이미지, 장비 부모, 교차를 확인했다. 화살 간 교차와 화살통·머리카락 교차는 없다. 손과 손잡이, 손목과 보호대, 의상 겹침부와 지지대에는 맞물림이 남는다. 경량화본은 확대 시 앞머리와 옆머리의 하이라이트가 일부 각져 보이고 옷 주름에 가는 경계가 보인다. 리깅·웨이트·활 당기기·표정·물리·Unity 검증은 미수행이다.
+
+## 착의 정본
+
+사용자가 승인한 착의 정본은 SilverArcher_Dressed_r01.blend다. SHA-256 `98e0a9cf7676ed084f828083b587a40f45dec6dd4fdaa21d1b96731fe0a7db2a`. 궁술 장비와 리토폴로지는 이 정본의 사본에서 진행했다.
+
+[착의본 r01](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Dressed_r01.blend) · [전신과 세부 사진 11장](../../ArtSource/ArcherConcepts/Modular/04_review/dressed01/SilverArcher_Dressed_r01.html) · [정면](../../ArtSource/ArcherConcepts/Modular/04_review/dressed01/front.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/dressed01/angle.png) · [후면](../../ArtSource/ArcherConcepts/Modular/04_review/dressed01/back.png) · [조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/dressed01.py) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/dressed01/audit.json)
+
+헤어 r03 정본의 사본에 이전 SilverArcher.blend의 학 문양 겉옷·바지·허리띠·매듭·좌우 팔 보호대와 장화를 맞췄다. 활·화살통은 제외했다. 목과 손목에 맞게 깃·소매·보호대를 정렬하고 옷 아래 피부는 몸체의 마스크로 숨겼다. 머리의 기본 좌표는 유지했고 착의 시에만 ‘착의 여유’ 셰이프 키를 1로 사용한다. 의상 컬렉션을 끌 때는 몸체의 ‘착의 · 가려지는 피부’ 모디파이어도 끄고 셰이프 키를 0으로 되돌린다.
+
+저장 후 재개방해 두 정본 파일 해시, 몸체·얼굴·모발의 기본 좌표와 UV, 내장 텍스처를 확인했다. 정지 자세에서 의상 8개와 마스크 적용 후 노출 피부·얼굴·헤어·구레나룻·밑머리 간 교차는 0건이다. 겉옷과 허리띠·매듭·팔 보호대, 바지와 장화 사이에는 맞물린 면이 남아 있다. 착의본 정지 외형은 사용자 승인을 받았다. 리깅·물리·Unity·동작 검증 미수행.
+
+## 헤어 정본
+
+사용자가 승인한 헤어 정본은 `SilverArcher_Hair_r03.blend`다. SHA-256 `2be908725a0752fc4419093a11d2b8ed47a30dc12cf604b4f446e2ff5ce3f274`. 기본 몸체 r03과 헤어 r03을 보존하고 착의는 헤어 정본의 사본에서 진행한다.
+
+[헤어 조립본 r03](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Hair_r03.blend) · [r02와 비교](../../ArtSource/ArcherConcepts/Modular/04_review/hair03/compare.html) · [측면](../../ArtSource/ArcherConcepts/Modular/04_review/hair03/side.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/hair03/angle.png) · [양쪽 귀 확대](../../ArtSource/ArcherConcepts/Modular/04_review/hair03/ear.png) · [반대편](../../ArtSource/ArcherConcepts/Modular/04_review/hair03/reverse.png) · [보정 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/hair03.py)
+
+r02에서 등 쪽 다발만 높이별로 당기고 귀 주변의 굵은 끝을 뒤로 넘겼다. r01의 가는 구레나룻 네 다발을 UV·재질과 함께 옮겼다. [재개방 검사](../../ArtSource/ArcherConcepts/Modular/04_review/hair03/audit.json)에서 얼굴·몸체와 리본 구간 좌표를 보존했다. 등 중앙 좌우 80mm 안에서 각 높이 ±6mm에 속하는 뒷머리 정점과 몸체의 최단 거리 10백분위는 높이 1.16m에서 77.0→33.7mm, 1.22m에서 73.6→39.0mm다.
+
+정지 자세에서 헤어·구레나룻·밑머리와 머리 및 몸체 사이, 헤어·구레나룻과 밑머리 사이의 교차는 0건이다. 구레나룻과 겉머리끼리는 연결부 등에서 230면 쌍이 겹친다. 정지 외형 사용자 승인. 물리·동작·Unity 검증 미수행.
+
+## 이전 헤어 r02
+
+[헤어 조립본 r02](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Hair_r02.blend) · [r01·r02 여덟 각도 비교](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/compare.html) · [정면](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/angle.png) · [후면](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/back.png)
+
+[새 헤어 전용 4면도](../../ArtSource/ArcherConcepts/Modular/00_reference/hair02/sheet.png)에서 정면·왼쪽·후면·오른쪽을 분리해 Tripo HD v3.5 표준 형상과 2K 텍스처로 한 번 생성했다. [입력·옵션·작업과 해시 기록](../../ArtSource/ArcherConcepts/Modular/01_tripo/hair02.json) · [새 GLB](../../ArtSource/ArcherConcepts/Modular/01_tripo/hair02.glb) · [조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/hair02.py). 실제 크레딧 차감량 미확인. 앞머리 중앙의 늘어난 면을 좁히고 양쪽 리본 다발을 뒷머리와 분리해 몸체에 맞췄다. 뒤쪽 V자 묶음과 다발의 층이 선명해졌다. 앞머리 끝이 원화보다 굵고 측면에서 뒷머리가 등에서 떨어져 보여 착의 후 여유 확인이 필요하다.
+
+[재개방 검사](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/audit.json)에서 r03 정본 해시, 몸체와 얼굴의 좌표·변환·인덱스·UV·셰이프 키 및 새 헤어의 인덱스·UV 보존 확인. 헤어 119,560삼각형, 밑머리 3,204삼각형. 헤어 인접 면 방향 불일치 0개. 정지 상태의 몸체와 헤어·밑머리 교차 및 얼굴 중앙 구간 교차 0건. 머리 메시와의 교차는 귀·두피 등 2,035면 쌍으로 분리 경계와 함께 후속 확인 대상이다. r02는 외형 검수 대기. 의상·장비, 최적화, 리깅·모발 물리·Unity 검증 미수행.
+
+## 이전 헤어 r01
+
+[헤어 조립본 r01](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Hair_r01.blend) · [조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/hair01.py) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/audit.json). 기본 몸체 r03 사본에서 [헤어 4면도](../../ArtSource/ArcherConcepts/Modular/00_reference/hair.png)와 [Tripo 헤어](../../ArtSource/ArcherConcepts/Modular/01_tripo/hair.glb)를 사용했다. 앞머리를 눈 위로 맞추고 양쪽 리본과 긴 다발을 어깨·몸통 밖으로 배치했다. 은회색 밑머리는 별도 메시다.
+
+[얼굴 정면](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/angle.png) · [앞](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/front.png) · [왼쪽](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/side.png) · [뒤](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/back.png) · [오른쪽](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/other.png) · [후면 사선](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/rear_angle.png) · [전신](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/full.png)
+
+재개방 검사에서 r03 파일 해시, 몸체와 얼굴의 좌표·면 인덱스·UV·변환 및 몸체 셰이프 키, 헤어 원본의 면 인덱스·UV를 확인했다. 헤어 29,419삼각형, 밑머리 3,204삼각형. 정지 자세에서 두 메시 각각 몸체와 교차 0건. 얼굴 중앙 검사 구간은 0건이나 귀·관자놀이와 두개부 등 머리 메시에는 교차 1,365쌍이 남는다. Tripo 헤어의 인접 면 방향 불일치 72개와 측면의 작은 어두운 틈은 후속 정리 대상이다. 헤어 인상·리본 위치 사용자 검수 대기. 의상·장비와의 간섭, 모발 물리·리깅·Unity 검증 미수행.
+
+## 기본 몸체 정본
+
+사용자가 승인한 **기본 몸체 정본은 SilverArcher_Adult_r03.blend**다. 얼굴·피부·체형·목과 양손 보정을 포함한다. SHA-256 `7B713746255A3BF41FA3FA837FB5AA3F62BA9E94332CD968D08D8068AAE5928C`. 후속 조립은 별도 사본에서 진행한다.
+
+[성인형 r03](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Adult_r03.blend) · [r02 기반 보정](../../ArtSource/ArcherConcepts/Modular/02_blender/adult03.py) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/audit.json) · [전신](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/front.png) · [측면](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/side.png)
+
+- 목 [수정 전](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/before_neck.png) · [수정 후](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/neck.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/three.png) · [후면](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/rear_neck.png). 목 위를 후두부까지 연장하고 턱 아래의 색과 접합부 양쪽의 반사 방향을 보간했다. 얼굴 정점·면 인덱스·UV 해시는 r02와 일치한다. 얼굴과 몸은 분리 상태다.
+- 손목 [수정 전](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/before_hand.png) · [수정 후](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/hand.png) · [반대쪽](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/other.png) · [정면 사선](../../ArtSource/ArcherConcepts/Modular/04_review/adult03/palm.png). 양손 회전을 팔목까지 분산해 측면에서 아래팔과 손이 같은 방향으로 이어지도록 조정했다.
+- 재개방 후 몸체 단일 연결 확인. 비매니폴드 모서리·인접 면 방향 불일치와 목·손목 국소 자체 교차 검출 0건. Blender 정지 외형 승인. Unity 이식 시 접합부 재질과 목 회전·손목 굽힘 재검증 필요. 리깅·Unity·플레이 미수행.
+
+## 이전 성인형 r02
+
+[이전 작업본 r02](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Adult_r02.blend) · [재조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/adult02.py) · [표시 부위 확대](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/torso.png) · [전신](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/front.png) · [옆](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/side.png) · [뒤](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/back.png) · [얼굴](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/angle.png)
+
+r01과 같은 원본에서 목을 29mm 늘리고 팔 폭을 줄였다. 오른쪽 화면의 팔을 높이 1.08m ±2mm에서 측정한 폭은 67.4→54.7mm, 1.19m에서는 62.8→55.6mm다. 손과 팔을 이어 붙이고 어깨·흉골·복부·골반을 다듬었다. 몸체에 남은 원본 사용자 지정 법선을 제거해 봉제선처럼 보이던 음영을 정리했다. 외음부 중앙선의 상단 범위·폭·색 대비를 줄였다. 피부 재질과 얼굴 원형은 유지했다.
+
+[재개방 검사](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/audit.json)에서 몸체는 손 포함 단일 연결 메시로 비매니폴드 모서리와 인접 면 방향 불일치가 0개다. 전체 422,666삼각형. 얼굴 정점·면 인덱스·UV는 초기 해시와 일치하며 얼굴의 분리 경계는 유지했다. Blender 정지 화면 6장 확인. 사선 턱 아래 경계와 손목 굽힘은 후속 검토 대상이다. 사용자 미술 검수 대기. UV 재작업·리깅·Unity·플레이 검증 미수행.
+
+## 이전 성인형 r01
+
+[월드·아트 위키](../wiki/world-art.md) · [전달용 제작 기록과 사진 83장](../전달용/SilverArcher.html) · [제작 기준](../../.claude/skills/uplayground-character-production/SKILL.md)
+
+이전 작업본은 [성인형 r01](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Adult_r01.blend)이다. 기존 착의본과 HTML은 이전 비교용으로 보존했다. 얼굴 인상이 다르다는 피드백에 따라 [재조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/adult.py)에서 Tripo 얼굴·몸체·손을 다시 반입했다. 이전 얼굴 폭 축소와 턱·눈·입 변형은 제외했다. 목을 몸체 쪽에서 연장하고 피팅복 재질을 제거했다. 맨발은 RedLancer의 Adult_Base_TPose_r08.blend에서 발만 추출해 궁수 체형에 맞췄다. 가슴과 유두, 외음부, 복부는 각각 셰이프 키로 조정한다. 얼굴과 몸에 옅은 혈색과 차가운 흰색, 부드러운 광택을 적용했다.
+
+[원화](../../ArtSource/ArcherConcepts/00_reference/r001/colors/silver.png) · [얼굴 정면](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/angle.png) · [전신 정면](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/front.png) · [옆](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/side.png) · [뒤](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/back.png)
+
+[저장 후 재검사](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/audit.json)에서 얼굴 정점·면 인덱스·UV 해시가 반입 기록과 일치했다. 전체 378,162 삼각형, 몸체 329,480 삼각형에 비매니폴드 모서리 0개. 얼굴·손은 분리 경계가 있다. 사선 턱끝과 눈매의 원화 일치, 피부톤은 사용자 미술 검수 대기. 손목 단차와 어깨 요철, 턱 아래 접합부가 남았다. 다음은 원형을 유지한 채 헤어와 대조하고 접합부를 정리한다. 몸체 UV 재작업·리깅·Unity 프리팹·플레이 검증은 미수행이다.
+
+## Blender 조립과 전달용 문서
+
+- [원형 배치 비교본](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_SourceFit.blend)과 [작업 조립본](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher.blend)을 따로 보존했다. [조립](../../ArtSource/ArcherConcepts/Modular/02_blender/assemble.py) 때 원본 13종과 입력 52장의 해시를 대조했다. [맞춤](../../ArtSource/ArcherConcepts/Modular/02_blender/fitting.py)은 사본에 적용했다. 체형은 위치 확인용으로 숨기고 목과 밑머리를 보완했다. 눈꼬리를 낮추고 턱 끝을 올렸으며 중복 장식을 덜어낸 자리에 별도 매듭과 허리띠를 맞췄다.
+- 장화·손·보호대를 양쪽에 배치했다. 왼손은 활을 쥔 모양과 편 모양을 구분했다. 화살통은 등 오른쪽에 걸고 화살 다섯 발을 넣었다. [조명](../../ArtSource/ArcherConcepts/Modular/02_blender/studio.py)과 [촬영](../../ArtSource/ArcherConcepts/Modular/02_blender/photograph.py)에 사용한 장면을 다시 열어 장비 착용 전신, 얼굴 정면·사선, 비무장 4면과 세부 사진 등 14장을 촬영했다.
+- [검사기](../../ArtSource/ArcherConcepts/Modular/02_blender/check.py)와 [검사 결과](../../ArtSource/ArcherConcepts/Modular/02_blender/audit.json)에서 보관 원형의 정점·인덱스·UV·텍스처가 [반입 기록](../../ArtSource/ArcherConcepts/Modular/02_blender/signatures.json)과 일치했다. 텍스처 13장 내장. 촬영 배경을 제외한 삼각형은 장비 착용 시 192,194개, 미착용 시 162,884개다. 활과 겉옷의 교차는 없었다. 뒷머리와 화살통의 일부 겹침, 손잡이와 손가락의 맞물림, 열린 메시 경계와 면 방향은 추가 보정 대상이다. 앞트임 안쪽의 학 문양과 허리띠 뒤쪽 붉은 끈도 원화와 다르다.
+- [문서 생성기](../../ArtSource/ArcherConcepts/Modular/build_gallery.mjs)가 [서식](../../ArtSource/ArcherConcepts/Modular/gallery.css)과 [사진 넘기기](../../ArtSource/ArcherConcepts/Modular/gallery_viewer.js)를 HTML에 내장한다. 기준 원화 2장, 부위 원화 13장, 구조 원화 2장, 초기 모델 사진 52장은 기존 비교 문서와 순서와 바이트가 일치하며 조립 사진 14장도 촬영 원본과 일치한다. GLB와 외부 의존성은 포함하지 않았다.
+- HTML만 빈 폴더에 복사해 Chrome 오프라인 환경에서 확인했다. PC 1216×814와 모바일 모의 화면 390×844 각각 83장 디코딩·확대·닫기, 목차 이동, 사진 넘기기, 닫은 뒤 원위치 복귀 통과. 외부 요청과 브라우저 오류는 없었다. 스크립트를 끈 상태에서도 기본 확대·닫기를 확인했다.
+- 기존 부위 비교 문서와 원본을 유지했다. 재촬영용 Blender 장면 두 개는 합계 36.45MB, 재생성에 필요한 `04_review/gallery`의 촬영 원본과 기록은 5.77MB, 전달용 HTML은 51.20MB다. 이번 조립의 시험 촬영 40장과 단면 분석용 임시 파일, 브라우저 임시 캡처는 검사 후 정리했다.
+
+## 부위별 원화와 Tripo 초도 모델
+
+[사진 비교 HTML과 GLB 개별 저장](../../ArtSource/ArcherConcepts/Modular/review.html) · [입력 순서와 분리 지시](../../ArtSource/ArcherConcepts/Modular/00_reference/prompts.json) · [보조 원화 지시](../../ArtSource/ArcherConcepts/Modular/00_reference/layers.json) · [생성 옵션과 해시](../../ArtSource/ArcherConcepts/Modular/01_tripo/generation.json)
+
+3단계에서 얼굴, 머리, 체형, 손, 겉옷, 바지, 장화, 팔 보호대, 매듭, 허리띠, 활, 화살, 화살통의 4면도에서 52장을 분리했다. 머리와 겉옷은 한 벌씩 생성하고 [앞머리·묶음·뒷머리](../../ArtSource/ArcherConcepts/Modular/00_reference/hair_layers.png)와 [상의·겉치마](../../ArtSource/ArcherConcepts/Modular/00_reference/robe_layers.png)는 조립 참고용으로 추가 분리했다. 활과 화살통은 원화에 가려진 부분을 새로 디자인했다.
+
+4단계에서 Tripo Smart Mesh Nexus v2 표준 텍스처로 13종 생성·GLB 내보내기 성공. 크레딧 차감량은 미확인이다. [Blender 5.2 촬영](../../ArtSource/ArcherConcepts/Modular/review_render.py)에서 원본 반입, UV와 텍스처, 정면·사선·측면·후면 52장을 확인했다. 촬영 장면만 색을 밝게 보정했다. [문서 생성기](../../ArtSource/ArcherConcepts/Modular/build_review.mjs)로 만든 HTML의 그림 69개와 GLB 13개는 원본과 바이트가 일치한다. Chrome에서 그림 69개 로드, 얼굴 확대와 닫기, 얼굴 GLB 저장 및 원본 대조 통과.
+
+초기 모델의 사선 눈꼬리와 턱, 목 접합부, 앞머리 아래 공간, 겉옷과 중복되는 장식은 조립 단계에서 보정했다. 위 비교 문서에는 부위별 초기 상태를 그대로 남겼다.
+
+## 전신 4면도
+
+사용자가 선택한 [은백발·적안 포트레이트](../../ArtSource/ArcherConcepts/00_reference/r001/colors/silver.png)로 [초안](../../ArtSource/ArcherConcepts/00_reference/r002/draft.png)을 만들고 초안만 입력해 [전신 시트](../../ArtSource/ArcherConcepts/00_reference/r002/sheet.png)를 수정했다. 정면, 화면 왼쪽을 보는 측면, 후면, 화면 오른쪽을 보는 측면 순이다. 1774×887 PNG로 저장했으며 생성 원본과 SHA-256이 일치한다.
+
+정수리와 발바닥 높이, 붉은 눈과 흰 리본을 대조했다. 초안의 화살통 위치가 정면과 후면에서 달라 활과 화살통은 시트에서 제외했다. 뒷자락은 학과 물결이 이어지는 한 폭으로 수정했다. 소매 보호대와 장화, 겉옷 길이는 이번 제안이다. 가슴 매듭 위치는 본인 왼쪽으로 정면을 우선한다. 사용자 지시로 이 시트를 부위 분리 기준으로 사용했다.
+
+### 초안 생성 지시 원문
+
+Beautiful production-quality orthographic full-body four-view character turnaround for 3D modeling of the SAME adult silver-haired ruby-eyed Korean fantasy archer woman in the attached approved portrait. Highest detail, 2:1 wide pure white sheet. Exactly FOUR standing full-length figures in one horizontal row, evenly spaced, identical scale, crowns, belts, hems, knees and soles aligned. Left to right: straight-on FRONT looking at viewer, perfect side profile with nose pointing screen LEFT, straight BACK showing back of hair, opposite strict side profile with nose pointing screen RIGHT. Upright relaxed low A pose, arms slightly away from body, elbows straight, relaxed hands five fingers, feet hip width, balanced weight. No perspective, no head tilt. Entire hair and boots visible with small clear white margins above and below. No text, lines, labels, insets or extra objects.
+Prioritize precise likeness of the attached face even at small scale: graceful adult, compact softly rounded cheeks, short midface, tiny nose, short delicate chin, calm narrow horizontal vivid ruby red eyes with dark lashes, and gentle closed smile. Luminous silver-white hair with cool pearl lavender shadow planes, airy parted wispy straight bangs. Two thick front locks tied with ivory bows at clavicles falling to waist. Rest of hair cascades loose in elegant tapered locks to back waist. Elegant realistic anime proportions about 7.5 heads tall, graceful neck, natural shoulders, slender athletic build, balanced torso, long shapely legs.
+Faithfully continue her powder blue Korean hanbok inspired silk jacket with white cranes, broad white brocade crossed collar with fine vermilion piping and tiny red knot with twin tassels on HER LEFT chest (viewer right in front). Powder blue sleeves softly gathered into sleek midnight navy archery bracers with subtle gold edging. Bare hands. High fitted deep indigo sash with a slender red silk cord and small gold clasp. Flowing layered split riding skirt, shorter pleated dark navy inner skirt ending just above knees, open-front pale blue outer panels flowing to mid-calf behind, embroidered with a graceful white flying crane above silver mist near hem, fine scarlet lining. Slim dark riding trousers tucked into fitted indigo flat-soled knee boots with ivory and gold trim. A slim cylindrical deep red lacquer quiver with ivory feather arrows suspended at her anatomical RIGHT rear hip, visible on viewer left from front and viewer right from back, visible in right-facing profile, hidden in left-facing profile. No bow in hands so silhouette remains unobstructed. Preserve exact garment construction, lengths, decorations between views. Exquisite Korean anime illustration, same polished fine colored lines, gentle skin and cel shading, sophisticated soft fabric as portrait.
+
+### 전신 수정 지시 원문
+
+Edit this exact four-view model sheet for costume consistency. Remove ALL arrows, fletchings, straps for arrows and red cylindrical quivers from ALL figures including behind the front view shoulder and at the hips. No weapons anywhere. In the THIRD figure only (the back view), fix the back of the blue robe: a continuous CLOSED ankle-skimming blue back panel falling in long graceful folds from waist all the way down to the lowest existing curved hem at lower calf, covering the dark skirt, knees and upper boots. Keep white cranes and silver wave embroidery along the hem. Back of boots is plain navy with a simple heel seam, no frontal emblems. Keep the open front of the FIRST figure and both profiles unchanged. Preserve exact face, silver hair, red eyes, proportions, height, hand positions, white background, outfit color, original image aspect 2:1 with all four figures from crown to soles. No text.
+
+## 초기 포트레이트
+
+[공통 화풍](../../.claude/skills/uplayground-character-production/assets/illustration.png)만 참고한 [네 후보](../../ArtSource/ArcherConcepts/00_reference/r001/portraits.png) 중 사용자가 왼쪽 위를 선택했다. [사용자 지정 정면](../../ArtSource/ArcherConcepts/00_reference/r001/source.png)만 입력해 [정면과 사선](../../ArtSource/ArcherConcepts/00_reference/r001/face.png)을 제작했다.
+
+양쪽에서 푸른 홍채와 옅은 미소, 긴 흑발과 흰 리본, 본인 왼쪽의 붉은 매듭과 학 문양을 대조했다. 사선은 턱 끝이 더 뾰족해 보인다. 얼굴 비율은 지정 정면을 우선한다.
+
+## 머리와 눈 색상 후보
+
+각각 r001/face.png만 입력했다. 정면과 사선에서 눈과 머리의 색이 일치하고 흰 리본과 학 문양, 붉은 매듭이 유지되는지 확인했다. 피부와 잔머리 표현에는 미세한 차이가 있다. 은백발과 루비색 눈을 채택했다.
+
+| 시안 | HAIR | EYES |
+|---|---|---|
+| [달빛 은발 · 루비색](../../ArtSource/ArcherConcepts/00_reference/r001/colors/silver.png) | luminous pale silver-white hair with cool pearl grey shadows | rich ruby red |
+| [샴페인 금발 · 보라색](../../ArtSource/ArcherConcepts/00_reference/r001/colors/blonde.png) | pale champagne blonde hair with warm wheat lowlights | clear amethyst violet |
+| [버건디 · 호박색](../../ArtSource/ArcherConcepts/00_reference/r001/colors/plum.png) | deep dark plum burgundy hair with visible wine-red reflections | luminous golden amber |
+| [밤갈색 · 비취색](../../ArtSource/ArcherConcepts/00_reference/r001/colors/brown.png) | warm chestnut brown hair with soft cocoa lowlights | bright jade green |
+
+Strict color edit of the provided two-view portrait. ONLY recolor all of her hair including bangs, side locks and rear lengths to HAIR and both irises to EYES in BOTH views. Maintain dark upper iris, visibly colored lower iris, black pupils, tiny catchlights and dark lashes. Preserve the exact face geometry, expression, gaze, skin tone, linework, hair shape and value detail. Keep both full busts, same positions and scale, entire crowns, front on left, three-quarter on right, wide 2:1 canvas. Preserve ivory ribbons, pale blue crane patterned robe, scarlet knots, white arrows, gold and red bow and grey backdrop unchanged. No text.
+
+## 얼굴 쌍 생성 지시 원문
+
+Extend this square portrait into a wide 2:1 paired reference sheet. Preserve the original portrait on the LEFT as closely as possible, identical front face, same expression and proportions, remove thin top border. Add on the RIGHT the exact same adult woman rotated 35 degrees facing screen left, looking gently toward camera. Same crown height with clear top margin, same eye level, same chin height. Match uploaded art exactly, delicate compact soft cheeks, small chin, relaxed horizontal deep sapphire blue eyes, translucent fine straight parted bangs, subtle closed smile, long flowing ink blue hair loose behind with two thick front locks tied low with ivory bows. Preserve powder blue crane patterned silk, white brocade collar edged with a fine red cord, red decorative knot and two tassels on HER LEFT chest (viewer right in both), white feather arrows behind HER right shoulder and vermilion gold crane bow behind HER left. Same light cool grey background and soft front upper left daylight. No labels, no dividing line, no added accessories. Two bust portraits only.
+
+## 후보 생성 지시 원문
+
+Fresh original fantasy RPG archer casting board. Use the reference ONLY as a guide to the delicate hand-painted Korean anime rendering, not its character, costume, layout or hairstyle. Square canvas, 2 by 2 grid of FOUR DIFFERENT exceptionally charming adult women, each a separate head-and-shoulders character illustration. Clear light cool gray backdrop, no writing or borders. Each portrait shows full crown with comfortable breathing space above it and collarbones, charming compact faces, short midfaces, delicate noses, naturally soft cheeks, individually expressive sparkling eyes with crisp upper lashes, beautiful nuanced expressions. Different facial structures and distinct silhouettes. Refined restrained cel shadows with softly luminous skin, finely tapered detailed hair clumps. A few distinctive arrow fletchings peek behind one shoulder of each, a small section of a matching bow at the outside edge, faces take priority.
+TOP LEFT: a poised crane shrine archer, front view, cool porcelain skin, soft round cheeks, serene dark blue doe eyes, faint gentle closed smile. Very long sleek midnight blue hair with eyebrow grazing straight airy bangs and blunt sidelocks, low ivory silk ties and a tiny scarlet knotted cord ornament. White wrap collar over mist blue with a thin red cord. White crane feather arrows, vermilion lacquered bow.
+TOP RIGHT: a radiant sun coast huntress, 3/4 turned left, warm golden brown skin, broad cheekbones, expressive thick dark brows, honey amber cat eyes, playful confident grin. Thick dark espresso curls in a high voluminous messy puff with gold cuffs, loose curly tendrils. Gold hoops, rich lapis cloth with ochre geometric trim, carved horn bow, ochre arrows.
+BOTTOM LEFT: dreamy winter star astronomer archer, 3/4 turned right. Soft pale blush pink long hair in two low flowing tails, side swept curtain bangs, a delicate silver four-point star clip, luminous periwinkle eyes with slightly downturned outer corners, wistful parted lips, heart-shaped face. Pearl grey and deep indigo velvet celestial mantle, crystalline star bow and pale blue arrows.
+BOTTOM RIGHT: fearless steppe horse archer with a direct challenging gaze, compact angular face, smoky grey eyes, confident asymmetrical smirk, windblown short layered raven pixie haircut swept up away from brow with one long thin temple braid threaded with red beads. Red and charcoal lamellar leather armor, fur edged shoulder, black and red arrows, dark recurve bow.
+No flower accessories, no green capes, no blonde bobs, no long chins. No text or labels.

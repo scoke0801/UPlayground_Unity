@@ -20,29 +20,8 @@ namespace UPlayGround.UI
         public static void Night(Image image) => Set(image, AssetDatabase.LoadAssetAtPath<Sprite>(Root + "InventoryNight.png"));
 
         /// <summary>가방과 같은 남색 바탕 위에 반투명 수묵을 얹는다.</summary>
-        public static void Detail(Image panel)
-        {
-            panel.sprite = null;
-            panel.type = Image.Type.Simple;
-            panel.color = new Color32(32, 35, 49, 255);
-            // 펫 화면처럼 기존 패널을 다시 꾸미는 경우에도 수묵 레이어는 하나만 유지한다.
-            var rect = panel.transform.Find("InkWash") as RectTransform;
-            if (rect == null)
-            {
-                var layer = new GameObject("InkWash", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
-                rect = (RectTransform)layer.transform;
-                rect.SetParent(panel.transform, false);
-            }
-            rect.GetComponent<LayoutElement>().ignoreLayout = true;
-            rect.SetAsFirstSibling();
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-            var wash = rect.GetComponent<Image>();
-            Night(wash);
-            wash.color = new Color32(159, 192, 255, 186);
-            wash.raycastTarget = false;
-        }
+        public static void Detail(Image panel) =>
+            ConsoleMenuFrame.ApplyDetail(panel, AssetDatabase.LoadAssetAtPath<Sprite>(Root + "InventoryNight.png"));
 
         public static void Card(Image image) => Set(image, Frame("IvoryTile"));
         public static void Brush(Image image, bool red) => Set(image, Frame(red ? "RedStroke" : "InkStroke"));

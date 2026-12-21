@@ -2,12 +2,10 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UnityEngine.Video;
 using UPlayGround.Data.Path;
 using UPlayGround.Data.UI;
-using UPlayGround.InputDefine;
 using UPlayGround.Manager;
 
 namespace UPlayGround.UI
@@ -59,6 +57,8 @@ namespace UPlayGround.UI
             }
 
             base.Awake();
+            MenuSheet.Apply(this, _nextButton);
+            LayoutPage(true);
 
             if (_previousButton != null) _previousButton.onClick.AddListener(ShowPreviousPage);
             if (_nextButton != null) _nextButton.onClick.AddListener(ShowNextPageOrClose);
@@ -94,21 +94,6 @@ namespace UPlayGround.UI
             base.OnHide();
         }
 
-        protected override void RegisterInputEvents()
-        {
-            Svc.Input?.RegisterInputEvent(InputMapNames.UI, UIAction.DialogueNext,
-                null, OnInputNext, null, null, null, InputLayer.Level_2);
-        }
-
-        protected override void UnRegisterInputEvents()
-        {
-            if (Svc.Input == null)
-                return;
-
-            Svc.Input?.UnRegisterInputEvent(InputMapNames.UI, UIAction.DialogueNext,
-                null, OnInputNext, null);
-        }
-
         public override bool PerformBackFunction()
         {
             ClosePopup();
@@ -137,9 +122,41 @@ namespace UPlayGround.UI
             Refresh();
         }
 
-        private void OnInputNext(InputAction.CallbackContext ctx)
+        private void LayoutPage(bool media)
         {
-            ShowNextPageOrClose();
+            if (!_panel || !_guideImage) return;
+            _panel.sizeDelta = new Vector2(1480, 850);
+            _panel.Find("GuideIcon").gameObject.SetActive(false);
+            var frame = (RectTransform)_guideImage.transform.parent;
+            frame.gameObject.SetActive(media);
+            MenuSheet.Place(frame, -.04f, .20f, .47f, .86f);
+            if (_guideVideoImage)
+            {
+                // 동영상은 그림과 같은 영역에서 재생하되 출력 텍스처의 비율을 유지한다.
+                var video = _guideVideoImage.rectTransform;
+                video.anchorMin = video.anchorMax = video.pivot = new Vector2(.5f, .5f);
+                video.anchoredPosition = Vector2.zero;
+                float width = frame.rect.width - 48f;
+                video.sizeDelta = new Vector2(width, width * 9f / 16f);
+            }
+            float center = media ? .745f : .5f;
+            float halfWidth = media ? .22f : .30f;
+            float left = center - halfWidth, right = center + halfWidth;
+            if (_panel.Find("PagePaper") is RectTransform paper)
+                MenuSheet.Place(paper, left - .065f, .014f, right + .065f, 1.018f);
+            // 왼쪽 아래 산 그림이 짙어지는 구간은 비워 둔다.
+            MenuSheet.Place(_titleText.rectTransform, left, .728f, right - .035f, .822f);
+            MenuSheet.Place((RectTransform)_panel.Find("Divider"), left, .714f, right, .718f);
+            MenuSheet.Place(_bodyText.rectTransform, left + .022f, .368f, right, .682f);
+            _titleText.alignment = _bodyText.alignment = TextAlignmentOptions.TopLeft;
+            _titleText.enableAutoSizing = _bodyText.enableAutoSizing = true;
+            _titleText.fontSizeMax = 42;
+            _bodyText.fontSizeMax = 30;
+            _bodyText.fontSizeMin = 20;
+            MenuSheet.Place((RectTransform)_closeButton.transform, right - .025f, .752f, right + .018f, .827f);
+            MenuSheet.Place((RectTransform)_previousButton.transform, center - .20f, .208f, center - .064f, .29f);
+            MenuSheet.Place(_pageText.rectTransform, center - .06f, .208f, center + .06f, .29f);
+            MenuSheet.Place((RectTransform)_nextButton.transform, center + .064f, .208f, center + .2f, .29f);
         }
 
         private void ShowPreviousPage()
@@ -196,6 +213,7 @@ namespace UPlayGround.UI
 
             if (showVideo)
                 PlayVideo(page);
+            LayoutPage(showVideo || page?.Image != null);
 
             if (_titleText != null)
                 _titleText.text = hasPage ? page.Title : string.Empty;
@@ -204,16 +222,20 @@ namespace UPlayGround.UI
                 _bodyText.text = hasPage ? page.Body : string.Empty;
 
             if (_pageText != null)
-                _pageText.text = hasPage ? $"{_pageIndex + 1}/{_pages.Count}" : "0/0";
+                _pageText.text = _pages.Count > 1 ? $"{_pageIndex + 1}/{_pages.Count}" : string.Empty;
 
             if (_previousButton != null)
+            {
+                _previousButton.gameObject.SetActive(_pages.Count > 1);
                 _previousButton.interactable = _pageIndex > 0;
+            }
 
             if (_nextButton != null)
             {
                 var label = _nextButton.GetComponentInChildren<TextMeshProUGUI>(true);
                 if (label != null)
-                    label.text = hasPage && _pageIndex >= _pages.Count - 1 ? "닫기" : "다음";
+                    label.text = hasPage && _pageIndex >= _pages.Count - 1 && _closeOnLastNext ? "닫기" : "다음";
+                _nextButton.interactable = !hasPage || _pageIndex < _pages.Count - 1 || _closeOnLastNext;
             }
 
             SelectDefaultButton();
@@ -255,9 +277,11 @@ namespace UPlayGround.UI
             if (!IsVisible || EventSystem.current == null)
                 return;
 
-            Button target = _nextButton != null && _nextButton.interactable ? _nextButton : _closeButton;
-            if (target != null)
-                EventSystem.current.SetSelectedGameObject(target.gameObject);
+            var target = UIFocusNavigation.FirstNavigable(_nextButton, _closeButton);
+            SetDefaultFocus(target);
+            if (target && (!_previousButton || !_previousButton.interactable ||
+                EventSystem.current.currentSelectedGameObject != _previousButton.gameObject))
+                target.Select();
         }
 
         protected override void OnDispose()

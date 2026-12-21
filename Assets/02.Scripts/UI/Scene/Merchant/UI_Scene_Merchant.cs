@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UPlayGround.Data.Item;
 using UPlayGround.Data.Merchant;
@@ -61,6 +62,7 @@ namespace UPlayGround.UI
         protected override void Awake()
         {
             base.Awake();
+            MenuSheet.Apply(this, _tradeButton);
             _closeButton.onClick.AddListener(CloseSession);
             _quantityMinusButton.onClick.AddListener(DecreaseQuantity);
             _quantityPlusButton.onClick.AddListener(IncreaseQuantity);
@@ -280,7 +282,6 @@ namespace UPlayGround.UI
             _detailPanel.SetActive(true);
             _detailName.text = listing.Item.itemName;
             _detailDescription.text = listing.Item.itemDescription;
-            _detailPrice.text = $"개당 {listing.UnitPrice:N0} G";
             _detailIcon.sprite = listing.Item.icon;
             _detailIcon.enabled = listing.Item.icon != null;
             _detailAvailability.text = GetAvailabilityLabel(listing);
@@ -296,12 +297,14 @@ namespace UPlayGround.UI
             MerchantListing listing = _listings[_selectedIndex];
             int maximum = GetMaximumQuantity(listing);
             _quantityText.text = _quantity.ToString("N0");
+            _detailPrice.text = $"개당 {listing.UnitPrice:N0} G    합계 {(long)listing.UnitPrice * _quantity:N0} G";
             _quantityMinusButton.interactable = _quantity > 1;
             _quantityPlusButton.interactable = maximum > 0 && _quantity < maximum;
             _quantityMaxButton.interactable = maximum > 1 && _quantity < maximum;
 
             MerchantTradeResult availability = GetAvailability(listing, _quantity);
             _tradeButton.interactable = availability == MerchantTradeResult.Success;
+            LinkActions();
             _tradeButtonText.text = _mode == MerchantTradeMode.Buy ? "구매" : "판매";
             if (availability != MerchantTradeResult.Success)
                 SetStatus(GetResultMessage(availability), false);
@@ -440,18 +443,8 @@ namespace UPlayGround.UI
             }
             UIFocusNavigation.ConfigureVertical(itemSelectables, true);
 
-            Selectable[] actions =
-            {
-                _quantityMinusButton,
-                _quantityPlusButton,
-                _quantityMaxButton,
-                _tradeButton,
-                _closeButton,
-            };
-            UIFocusNavigation.ConfigureHorizontal(actions);
-
-            Selectable firstItem = itemSelectables.Count > 0 ? itemSelectables[0] : null;
-            Selectable firstAction = UIFocusNavigation.FirstNavigable(actions);
+            Selectable firstItem = itemSelectables.Count > 0 ? itemSelectables[_selectedIndex] : null;
+            Selectable firstAction = LinkActions();
             Selectable selectedTab = _tradeTabs.GetTab(_tradeTabs.SelectedIndex)?.Button;
             for (int i = 0; i < tabs.Count; i++)
             {
@@ -467,16 +460,43 @@ namespace UPlayGround.UI
                 navigation.selectOnRight = firstAction;
                 itemSelectables[i].navigation = navigation;
             }
-            for (int i = 0; i < actions.Length; i++)
-            {
-                if (actions[i] == null)
-                    continue;
-                Navigation navigation = actions[i].navigation;
-                navigation.selectOnLeft = firstItem;
-                actions[i].navigation = navigation;
-            }
-
             SetDefaultFocus(firstItem ?? selectedTab ?? firstAction, IsVisible);
+        }
+
+        // 수량 상한과 하한을 지날 때마다 사용할 수 있는 버튼만 다시 연결한다.
+        private Selectable LinkActions()
+        {
+            Selectable[] actions = { _quantityMinusButton, _quantityPlusButton, _quantityMaxButton, _tradeButton };
+            UIFocusNavigation.ConfigureHorizontal(actions);
+            Selectable first = UIFocusNavigation.FirstNavigable(actions) ?? _closeButton;
+            Selectable item = _selectedIndex >= 0 && _selectedIndex < _spawnedSlots.Count
+                ? _spawnedSlots[_selectedIndex].Selectable : null;
+            GameObject focused = EventSystem.current?.currentSelectedGameObject;
+            foreach (var action in actions)
+            {
+                if (!UIFocusNavigation.IsNavigable(action))
+                {
+                    if (action.gameObject == focused) first.Select();
+                    continue;
+                }
+                Navigation navigation = action.navigation;
+                if (action == first) navigation.selectOnLeft = item;
+                navigation.selectOnUp = _closeButton;
+                navigation.selectOnDown = item;
+                action.navigation = navigation;
+            }
+            var close = _closeButton.navigation;
+            close.mode = Navigation.Mode.Explicit;
+            close.selectOnDown = first != _closeButton ? first : item;
+            close.selectOnLeft = _tradeTabs.GetTab(_tradeTabs.SelectedIndex)?.Button;
+            _closeButton.navigation = close;
+            if (item != null && item.navigation.mode == Navigation.Mode.Explicit)
+            {
+                var navigation = item.navigation;
+                navigation.selectOnRight = first;
+                item.navigation = navigation;
+            }
+            return first;
         }
 
         private ListingIdentity GetSelectedIdentity()
@@ -508,13 +528,13 @@ namespace UPlayGround.UI
             if (_mode == MerchantTradeMode.Buy)
             {
                 return listing.AvailableQuantity < 0
-                    ? $"보유 {_inventory.GetItemCount(listing.Item.itemId):N0} · 재고 제한 없음"
-                    : $"보유 {_inventory.GetItemCount(listing.Item.itemId):N0} · 남은 수량 {listing.AvailableQuantity:N0}";
+                    ? $"보유 {_inventory.GetItemCount(listing.Item.itemId):N0} / 재고 제한 없음"
+                    : $"보유 {_inventory.GetItemCount(listing.Item.itemId):N0} / 남은 수량 {listing.AvailableQuantity:N0}";
             }
 
             bool equipped = _inventory.GetEquippingCharacters(listing.InventorySlotKey).Count > 0;
             return equipped
-                ? $"보유 {listing.AvailableQuantity:N0} · 장착 중"
+                ? $"보유 {listing.AvailableQuantity:N0} / 장착 중"
                 : $"판매 가능 {listing.AvailableQuantity:N0}";
         }
 

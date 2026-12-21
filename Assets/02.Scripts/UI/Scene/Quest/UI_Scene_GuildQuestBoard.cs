@@ -32,6 +32,7 @@ namespace UPlayGround.UI
 
         private const int DefaultPageSize = 3;
         private readonly List<Button> _offerButtons = new();
+        private readonly List<Image> _selectionMarks = new();
         private readonly List<QuestSO> _availableOffers = new();
         private readonly List<QuestSO> _pageOffers = new();
         private readonly List<(QuestSO Quest, Image Icon, Vector2 Uv, Color Color)> _mapPins = new();
@@ -50,10 +51,37 @@ namespace UPlayGround.UI
         protected override void Awake()
         {
             base.Awake();
+            MenuSheet.Apply(this, _accept);
+            LayoutPosting();
             _accept.onClick.AddListener(Accept);
             _close.onClick.AddListener(Hide);
             _previousPage.onClick.AddListener(() => ChangePage(-1));
             _nextPage.onClick.AddListener(() => ChangePage(1));
+        }
+
+        private void LayoutPosting()
+        {
+            var panel = (RectTransform)_accept.transform.parent;
+            MenuSheet.Place(panel, .553f, .117f, .96f, .883f);
+            void Area(string name, float x, float y, float right, float top) =>
+                MenuSheet.Place((RectTransform)panel.Find(name), x, y, right, top);
+
+            Area("Heading", .08f, .885f, .435f, .965f);
+            Area("HeaderRule", .08f, .867f, .92f, .87f);
+            Area("OfferViewport", .08f, .572f, .595f, .842f);
+            Area("MapFrame", .615f, .572f, .92f, .842f);
+            Area("Pagination", .08f, .507f, .595f, .562f);
+            Area("DetailRule", .08f, .492f, .92f, .495f);
+            MenuSheet.Place(_title.rectTransform, .08f, .416f, .92f, .481f);
+            MenuSheet.Place(_posting.rectTransform, .08f, .367f, .92f, .414f);
+            MenuSheet.Place(_description.rectTransform, .08f, .235f, .92f, .355f);
+            MenuSheet.Place(_objective.rectTransform, .08f, .167f, .57f, .226f);
+            MenuSheet.Place(_reward.rectTransform, .57f, .167f, .92f, .226f);
+            _reward.alignment = TextAlignmentOptions.Right;
+            _reward.color = MenuSheet.Frame ? MenuSheet.Frame.Red : Color.black;
+            _objective.fontStyle = FontStyles.Bold;
+            Area("Accept", .125f, .049f, .57f, .137f);
+            Area("Close", .61f, .049f, .87f, .137f);
         }
 
         protected override void OnShow()
@@ -70,7 +98,7 @@ namespace UPlayGround.UI
             _desk = desk;
             _restorePresentation = restorePresentation;
             _pageIndex = 0;
-            _pageSize = desk != null && desk.Capacity > 0 ? desk.Capacity : DefaultPageSize;
+            _pageSize = desk != null && desk.Capacity > 0 ? Mathf.Min(desk.Capacity, DefaultPageSize) : DefaultPageSize;
 
             var availableIds = new HashSet<string>(StringComparer.Ordinal);
             var available = UISvc.Quest?.GetAvailableQuests();
@@ -137,7 +165,18 @@ namespace UPlayGround.UI
             foreach (QuestSO quest in _pageOffers)
             {
                 Button button = Instantiate(_offerTemplate, _offerList);
-                button.GetComponentInChildren<TextMeshProUGUI>(true).text = quest.questName;
+                // 행 사이의 간격까지 포함해 세 의뢰가 모두 보이도록 한다.
+                button.GetComponent<LayoutElement>().preferredHeight = Mathf.Floor(
+                    (((RectTransform)_offerList.parent).rect.height - 16f) / DefaultPageSize);
+                if (!button.TryGetComponent<UISelectOnPointerEnter>(out _))
+                    button.gameObject.AddComponent<UISelectOnPointerEnter>();
+                var label = button.GetComponentInChildren<TextMeshProUGUI>(true);
+                label.text = quest.questName;
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 18;
+                label.fontSizeMax = 29;
+                if (MenuSheet.Frame) label.color = MenuSheet.Frame.Ink;
+                _selectionMarks.Add(MenuSheet.Row(button));
                 button.onClick.AddListener(() =>
                 {
                     PlayDefaultButtonSound();
@@ -163,14 +202,24 @@ namespace UPlayGround.UI
         private void Select(QuestSO quest)
         {
             _selected = quest;
+            for (int i = 0; i < _offerButtons.Count; i++)
+            {
+                if (!_selectionMarks[i]) continue;
+                bool selected = _pageOffers[i] == quest;
+                _selectionMarks[i].enabled = selected;
+                var label = _offerButtons[i].GetComponentInChildren<TextMeshProUGUI>(true);
+                label.color = selected ? MenuSheet.Frame.Red : MenuSheet.Frame.Ink;
+                label.fontStyle = selected ? FontStyles.Bold : FontStyles.Normal;
+            }
             _title.text = quest != null ? quest.questName : "받을 수 있는 의뢰가 없습니다.";
-            _posting.text = GuildQuestOfferText.Details(quest);
+            _posting.text = GuildQuestOfferText.Details(quest).Replace("\n", "       ");
             _description.text = quest != null ? quest.questDescription : string.Empty;
             _objective.text = quest != null && quest.objectives.Count > 0
-                ? quest.objectives[0].description
+                ? "목표   " + quest.objectives[0].description
                 : string.Empty;
             _reward.text = GuildQuestOfferText.Reward(quest);
             _accept.interactable = quest != null;
+            _map.transform.parent.gameObject.SetActive(quest != null);
 
             if (_desk != null)
                 _desk.Select(_pageOffers.IndexOf(quest));
@@ -227,7 +276,18 @@ namespace UPlayGround.UI
             }
 
             if (_mapPins.Count == 0)
+            {
+                // 목표를 찾지 못한 경우에도 지도를 표시 영역에 맞춰 찌그러뜨리지 않는다.
+                Canvas.ForceUpdateCanvases();
+                var area = _map.rectTransform.rect;
+                float ratio = area.width / Mathf.Max(1f, area.height) / _mapConfig.GetBackgroundAspect();
+                if (ratio > 0)
+                {
+                    var crop = new Vector2(Mathf.Min(1, ratio), Mathf.Min(1, 1 / ratio));
+                    _map.uvRect = new Rect((Vector2.one - crop) * .5f, crop);
+                }
                 return;
+            }
 
             Canvas.ForceUpdateCanvases();
             Vector2 displaySize = _map.rectTransform.rect.size;
@@ -253,6 +313,15 @@ namespace UPlayGround.UI
             }
         }
 
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        public bool FilmAcceptSelected()
+        {
+            if (_selected == null || !_accept.isActiveAndEnabled || !_accept.interactable) return false;
+            _accept.onClick.Invoke();
+            return _accepted;
+        }
+#endif
+
         private void Accept()
         {
             if (_accepted || _selected == null)
@@ -263,6 +332,7 @@ namespace UPlayGround.UI
             {
                 _description.text = "지금은 이 의뢰를 받을 수 없습니다.";
                 _accept.interactable = false;
+                _close.Select();
                 return;
             }
 
@@ -275,6 +345,12 @@ namespace UPlayGround.UI
 
         public override bool PerformBackFunction()
         {
+            int index = _pageOffers.IndexOf(_selected);
+            if (index >= 0 && EventSystem.current?.currentSelectedGameObject == _accept.gameObject)
+            {
+                _offerButtons[index].Select();
+                return true;
+            }
             Hide();
             return false;
         }
@@ -301,6 +377,7 @@ namespace UPlayGround.UI
                 Destroy(button.gameObject);
             }
             _offerButtons.Clear();
+            _selectionMarks.Clear();
             foreach (var pin in _mapPins)
             {
                 pin.Icon.gameObject.SetActive(false);

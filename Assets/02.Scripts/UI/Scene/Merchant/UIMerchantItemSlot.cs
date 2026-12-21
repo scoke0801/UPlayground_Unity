@@ -19,18 +19,35 @@ namespace UPlayGround.UI
         [SerializeField] private RectTransform _visualTarget;
 
         private Button _button;
+        private Image _selectionMark;
         private UI_Scene_Merchant _owner;
         private int _listingIndex;
         private Vector3 _baseScale;
         private Tween _focusTween;
 
         public Selectable Selectable => _button;
-        public bool SuppressGlobalFocusIndicator => _selectedOverlay != null;
+        public bool SuppressGlobalFocusIndicator => true;
         public RectTransform GlobalFocusIndicatorTarget => _visualTarget;
 
         private void Awake()
         {
             _button = GetComponent<Button>();
+            _selectionMark = MenuSheet.Row(_button);
+            if (_selectedOverlay) _selectedOverlay.SetActive(false);
+            var menu = MenuSheet.Frame;
+            if (menu)
+            {
+                if (_itemIcon && _itemIcon.transform.parent.TryGetComponent(out Image frame))
+                    MenuSheet.Paint(frame, null, Color.clear);
+                _itemName.font = _price.font = _secondary.font = menu.Font;
+                _itemName.enableAutoSizing = true;
+                _itemName.fontSizeMin = 18;
+                _itemName.fontSizeMax = 25;
+                if (_price.TryGetComponent(out LayoutElement priceWidth))
+                    priceWidth.minWidth = priceWidth.preferredWidth = 124;
+                _itemName.color = _price.color = menu.Ink;
+                _secondary.color = new Color32(78, 82, 96, 255);
+            }
             _visualTarget ??= transform as RectTransform;
             _baseScale = _visualTarget != null ? _visualTarget.localScale : Vector3.one;
             _button.onClick.AddListener(SelectListing);
@@ -62,8 +79,7 @@ namespace UPlayGround.UI
         /// <summary>현재 상세 선택과 일치하는지 시각적으로 표시한다.</summary>
         public void SetSelected(bool selected, bool animate = true)
         {
-            if (_selectedOverlay != null)
-                _selectedOverlay.SetActive(selected);
+            if (_selectionMark) _selectionMark.enabled = selected;
 
             if (_visualTarget == null)
                 return;

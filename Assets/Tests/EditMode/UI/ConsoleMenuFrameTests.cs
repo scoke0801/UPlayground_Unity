@@ -25,6 +25,22 @@ namespace UPlayGround.UI.Tests
             UIKeyType.Party, UIKeyType.PetMenu, UIKeyType.MonsterCodex, UIKeyType.PauseMenu
         };
 
+        [TestCase("_paper", "InventoryPaper")]
+        [TestCase("_night", "InventoryNight")]
+        [TestCase("_tile", "IvoryTile")]
+        [TestCase("_redStroke", "RedStroke")]
+        [TestCase("_inkStroke", "InkStroke")]
+        public void 독립_메뉴가_가방과_같은_원화를_참조한다(string field, string expected)
+        {
+            var db = AssetDatabase.LoadAssetAtPath<UIPrefabDatabase>(DatabasePath);
+            using var frame = new SerializedObject(db.menuFrame.GetComponent<ConsoleMenuFrame>());
+            var sprite = frame.FindProperty(field).objectReferenceValue as Sprite;
+            Assert.That(sprite, Is.Not.Null);
+            Assert.That(sprite.name, Is.EqualTo(expected));
+            string asset = field == "_paper" || field == "_night" ? expected : "BagInkFrames";
+            Assert.That(AssetDatabase.GetAssetPath(sprite), Is.EqualTo($"Assets/04.Images/UI/{asset}.png"));
+        }
+
         private static IEnumerable<TestCaseData> PageCases()
         {
             foreach (var key in Pages)

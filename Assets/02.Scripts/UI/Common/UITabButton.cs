@@ -49,6 +49,16 @@ namespace UPlayGround.UI
 
         private Vector3 _baseScale;
         private Tween _scaleTween;
+        private bool _useLocalPalette;
+
+        internal void SetPalette(Color normalText, Color selectedText)
+        {
+            _useLocalPalette = true;
+            _normalBg = _selectedBg = Color.clear;
+            _normalText = normalText;
+            _selectedText = selectedText;
+            if (didAwake) ApplyVisual(false);
+        }
 
         // 에디터에서 컴포넌트 추가 시 참조 자동 채움
         private void Reset()
@@ -104,12 +114,13 @@ namespace UPlayGround.UI
             UIVisualThemeSO theme = _theme != null
                 ? _theme
                 : UIVisualThemeProvider.Current;
-            Color normalBg = theme != null ? theme.Surface : _normalBg;
-            Color selectedBg = theme != null
+            bool themed = theme != null && !_useLocalPalette;
+            Color normalBg = themed ? theme.Surface : _normalBg;
+            Color selectedBg = themed
                 ? Color.Lerp(theme.SurfaceRaised, theme.Focus, 0.18f)
                 : _selectedBg;
-            Color normalText = theme != null ? theme.TextSub : _normalText;
-            Color selectedText = theme != null ? theme.TextMain : _selectedText;
+            Color normalText = themed ? theme.TextSub : _normalText;
+            Color selectedText = themed ? theme.TextMain : _selectedText;
 
             if (_tintBackground && _background != null)
                 _background.color = IsSelected ? selectedBg : normalBg;

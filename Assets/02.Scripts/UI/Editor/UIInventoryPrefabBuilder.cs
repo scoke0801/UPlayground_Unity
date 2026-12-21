@@ -202,13 +202,7 @@ namespace UPlayGround.UI.Inventory.EditorTools
             image.canvasRenderer.cullTransparentMesh = false;
             var button = Ensure<Button>(rect);
             button.targetGraphic = image;
-            button.transition = Selectable.Transition.ColorTint;
-            var colors = ColorBlock.defaultColorBlock;
-            colors.highlightedColor = new Color32(247, 218, 192, 255);
-            colors.selectedColor = new Color32(251, 223, 197, 255);
-            colors.pressedColor = new Color32(224, 167, 146, 255);
-            colors.fadeDuration = .09f;
-            button.colors = colors;
+            ConsoleMenuFrame.ApplyButtonTint(button);
             button.navigation = new Navigation { mode = pointerOnly ? Navigation.Mode.None : Navigation.Mode.Explicit };
             return button;
         }

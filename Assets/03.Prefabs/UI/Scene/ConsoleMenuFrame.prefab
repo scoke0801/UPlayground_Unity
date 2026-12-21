@@ -4581,6 +4581,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.UI::UPlayGround.UI.ConsoleMenuFrame
   _pageHost: {fileID: 718151942610883436}
   _landscape: {fileID: 8932213492919402800}
+  _paper: {fileID: 21300000, guid: c3717ffb2e5d4a538b7d53ad032311c2, type: 3}
+  _night: {fileID: 21300000, guid: 0d91cb5e18534c83a3d875c0eef8adc8, type: 3}
+  _tile: {fileID: 21300004, guid: fc8dfde399cc4f4b964fffd00c8fbead, type: 3}
+  _inkStroke: {fileID: 21300002, guid: fc8dfde399cc4f4b964fffd00c8fbead, type: 3}
+  _redStroke: {fileID: 21300000, guid: fc8dfde399cc4f4b964fffd00c8fbead, type: 3}
   _tabs:
   - {fileID: 8436470793280325460}
   - {fileID: 5803925297901183889}

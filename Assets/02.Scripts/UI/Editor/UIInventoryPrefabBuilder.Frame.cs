@@ -10,6 +10,11 @@ namespace UPlayGround.UI.Inventory.EditorTools
         private void BuildFrame(RectTransform root)
         {
             using var so = new SerializedObject(Ensure<ConsoleMenuFrame>(root));
+            Ref(so, "_paper", Load<Sprite>(Art + "InventoryPaper.png"));
+            Ref(so, "_night", Load<Sprite>(Art + "InventoryNight.png"));
+            Ref(so, "_tile", _tile);
+            Ref(so, "_inkStroke", _inkStroke);
+            Ref(so, "_redStroke", _redStroke);
             Paint(root, Ink).raycastTarget = true;
             var safe = Node(root, "SafeArea");
             Ensure<UISafeAreaFitter>(safe);

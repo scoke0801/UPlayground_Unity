@@ -14,6 +14,52 @@ namespace UPlayGround.UI
     {
         [SerializeField] private RectTransform _pageHost;
         [SerializeField] private RawImage _landscape;
+        [SerializeField] private Sprite _paper, _night, _tile, _inkStroke, _redStroke;
+
+        internal TMP_FontAsset Font => _footer.font;
+        internal Color Ink => _ink;
+        internal Color Red => _selected;
+        internal Color PaperColor => _footer.color;
+        internal Sprite Paper => _paper;
+        internal Sprite Tile => _tile;
+        internal Sprite Stroke(bool primary) => primary ? _redStroke : _inkStroke;
+        internal void Detail(Image panel) => ApplyDetail(panel, _night);
+
+        public static void ApplyDetail(Image panel, Sprite night)
+        {
+            panel.sprite = null;
+            panel.type = Image.Type.Simple;
+            panel.color = new Color32(32, 35, 49, 255);
+            // 펫 화면처럼 기존 패널을 다시 꾸미는 경우에도 수묵 레이어는 하나만 유지한다.
+            var rect = panel.transform.Find("InkWash") as RectTransform;
+            if (rect == null)
+            {
+                var layer = new GameObject("InkWash", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+                rect = (RectTransform)layer.transform;
+                rect.SetParent(panel.transform, false);
+            }
+            rect.GetComponent<LayoutElement>().ignoreLayout = true;
+            rect.SetAsFirstSibling();
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var wash = rect.GetComponent<Image>();
+            wash.sprite = night;
+            wash.type = Image.Type.Simple;
+            wash.color = new Color32(159, 192, 255, 186);
+            wash.raycastTarget = false;
+        }
+
+        public static void ApplyButtonTint(Button button)
+        {
+            button.transition = Selectable.Transition.ColorTint;
+            var colors = ColorBlock.defaultColorBlock;
+            colors.highlightedColor = new Color32(247, 218, 192, 255);
+            colors.selectedColor = new Color32(251, 223, 197, 255);
+            colors.pressedColor = new Color32(224, 167, 146, 255);
+            colors.fadeDuration = .09f;
+            button.colors = colors;
+        }
         [SerializeField] private Button[] _tabs;
         [SerializeField] private RawImage[] _icons;
         [SerializeField] private TMP_Text[] _labels;

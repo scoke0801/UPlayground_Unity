@@ -21,7 +21,7 @@ namespace UPlayGround.UI
         [SerializeField] private Button _invincibleButton, _stopButton, _partyButton;
         [Tooltip("아직 배우지 않은 기술도 훈련장 안에서만 쓰게 하는 토글.")]
         [SerializeField] private Button _allSkillsButton;
-        [Tooltip("혼합 대련 배치 패널과 자리를 나눠 쓰므로 패널이 열리면 숨긴다.")]
+        [Tooltip("훈련 시작 전 반복 연습을 안내한다.")]
         [SerializeField] private GameObject _practiceHint;
         [SerializeField] private Button _targetButton, _attackButton;
         [SerializeField] private Button _startButton, _restartButton, _returnButton, _closeButton;
@@ -42,6 +42,7 @@ namespace UPlayGround.UI
         protected override void Awake()
         {
             base.Awake();
+            MenuSheet.Apply(this, _startButton);
             _distance = _config.singleDistance;
             _formation = (Vector2[])_config.formation.Clone();
             _modeButton.onClick.AddListener(() => { if (_selectingMap) { _cameraTestMap = !_cameraTestMap; Refresh(); return; }
@@ -65,7 +66,7 @@ namespace UPlayGround.UI
                 if (_selectingMap) { HideImmediately(); TrainingGroundTravel.Return(_config); return; }
                 _selectingMap = true;
                 _cameraTestMap = TrainingGroundTravel.IsCameraTraining;
-                _statusText.text = "훈련할 맵을 선택하세요.";
+                _statusText.text = "훈련할 장소를 고르세요.";
                 Refresh();
                 FocusTrainingAction();
             });
@@ -93,7 +94,7 @@ namespace UPlayGround.UI
                 _time.SetPause(true);
                 _didPauseGame = true;
             }
-            _statusText.text = _selectingMap ? "훈련할 맵을 선택하세요." : "상대를 고르고 훈련을 시작하세요.";
+            _statusText.text = _selectingMap ? "훈련할 장소를 고르세요." : "상대를 고르고 훈련을 시작하세요.";
             RefreshAttacks();
             Refresh();
             FocusTrainingAction();
@@ -190,6 +191,35 @@ namespace UPlayGround.UI
 
         private void Refresh()
         {
+            var panel = (RectTransform)_modeButton.transform.parent;
+            panel.sizeDelta = _selectingMap ? new Vector2(1040, 670) : new Vector2(1560, 1050);
+            if (MenuSheet.Frame && panel.TryGetComponent(out Image sheet))
+            {
+                sheet.sprite = ConsoleMenuSession.Data.menuPaper;
+                sheet.type = Image.Type.Simple;
+            }
+            void Position(string child, float x, float y, float homeX, float homeY)
+            {
+                ((RectTransform)panel.Find(child)).anchoredPosition = _selectingMap
+                    ? new Vector2(x, y) : new Vector2(homeX, homeY);
+            }
+            Position("TrainingIcon", -105, 153, -610, 321);
+            Position("Title", 240, 153, -265, 323);
+            bool canLeave = _session != null;
+            Position("PromptSubmit", canLeave ? -268 : -95, canLeave ? -166 : -190, 320, 323);
+            Position("PromptCancel", canLeave ? 268 : 110, canLeave ? -166 : -190, 525, 323);
+            Position("Close", 165, -97, 500, -326);
+            Position("Return", 0, -165, -490, -326);
+            panel.Find("LeftTitle").gameObject.SetActive(!_selectingMap);
+            panel.Find("RightTitle").gameObject.SetActive(!_selectingMap);
+            panel.Find("PreparationHint").gameObject.SetActive(!_selectingMap);
+            panel.Find("Subtitle").gameObject.SetActive(false);
+            panel.Find("Title").GetComponent<TMP_Text>().text = _selectingMap ? "훈련장" : "대련장";
+            if (_selectingMap && _practiceHint) _practiceHint.SetActive(false);
+            ((RectTransform)_modeButton.transform).anchoredPosition = _selectingMap ? new Vector2(0, -15) : new Vector2(-340, 164);
+            _statusText.rectTransform.anchoredPosition = _selectingMap ? new Vector2(0, 70) : new Vector2(340, -230);
+            _statusText.alignment = _selectingMap ? TextAlignmentOptions.Center : TextAlignmentOptions.Left;
+            ((RectTransform)_startButton.transform).anchoredPosition = _selectingMap ? new Vector2(-165, -97) : new Vector2(170, -326);
             foreach (var button in new[] { _tierButton, _weaponButton, _bossButton, _distanceDownButton,
                 _distanceUpButton, _invincibleButton, _stopButton, _allSkillsButton, _partyButton, _targetButton,
                 _attackButton, _restartButton })
@@ -197,21 +227,22 @@ namespace UPlayGround.UI
             _returnButton.gameObject.SetActive(!_selectingMap || _session != null);
             _distanceText.gameObject.SetActive(!_selectingMap);
             SetLabel(_startButton, _selectingMap ? "입장" : "훈련 시작");
-            SetLabel(_returnButton, _selectingMap ? "훈련장 나가기" : "맵 변경 / 나가기");
+            SetLabel(_returnButton, _selectingMap ? "훈련장 나가기" : "장소 변경 / 나가기");
             if (_selectingMap)
             {
                 _formationPanel.SetActive(false);
                 bool standard = TrainingGroundTravel.CanLoadMap(_config.sceneName);
                 bool camera = TrainingGroundTravel.CanLoadMap(_config.cameraTestSceneName);
                 _cameraTestMap = camera && (_cameraTestMap || !standard);
-                string mapLabel = _cameraTestMap ? "카메라 테스트 맵" : "기존 맵";
+                string mapLabel = _cameraTestMap ? "카메라 연습장" : "대련장";
                 _modeButton.interactable = standard && camera;
                 _startButton.interactable = standard || camera;
                 SetLabel(_modeButton, _startButton.interactable
-                    ? "훈련 맵     " + mapLabel + (_modeButton.interactable ? "  >" : "")
+                    ? mapLabel + (_modeButton.interactable ? "     >" : "")
                     : "이용할 수 있는 훈련 맵이 없습니다.");
                 return;
             }
+            ArrangeEncounter(panel);
             bool ready = _session != null;
             bool canPrepare = ready;
             SetLabel(_modeButton, "훈련 방식     " + (_mode == TrainingEncounter.Single ? "개인 대련" : _mode == TrainingEncounter.Mixed ? "혼합 대련" : "보스 대련") + "  >");
@@ -219,9 +250,9 @@ namespace UPlayGround.UI
             SetLabel(_weaponButton, "상대 무기     " + _config.weaponLabels[_weapon] + "  >");
             SetLabel(_bossButton, "대련 상대     " + (_config.bosses[_boss]?.displayName ?? "없음") + "  >");
             _distanceText.text = $"시작 거리   {_distance:0} m";
-            SetLabel(_invincibleButton, "피해 받지 않기     " + (_session?.IsInvincible == true ? "켜짐" : "꺼짐"));
-            SetLabel(_stopButton, "상대 행동 멈추기     " + (_session?.IsEnemyStopped == true ? "켜짐" : "꺼짐"));
-            SetLabel(_allSkillsButton, "모든 기술 사용     " + (_session?.IsAllSkillsUnlocked == true ? "켜짐" : "꺼짐"));
+            SetToggle(_invincibleButton, "피해 받지 않기", _session?.IsInvincible == true);
+            SetToggle(_stopButton, "상대 행동 멈추기", _session?.IsEnemyStopped == true);
+            SetToggle(_allSkillsButton, "모든 기술 사용", _session?.IsAllSkillsUnlocked == true);
             SetLabel(_targetButton, CurrentTarget != null && CurrentTarget.IsAlive() ? $"연습 상대     {_target + 1}번  >" : "연습 상대     없음");
             string attackName = _attack == 0 ? "모든 공격" : $"공격 {_attack}";
             if (_attack > 0 && !string.IsNullOrWhiteSpace(_attacks[_attack - 1].presentation?.displayName)
@@ -238,16 +269,87 @@ namespace UPlayGround.UI
             _targetButton.interactable = ready && _session.Opponents.Count > 1;
             _attackButton.interactable = CurrentTarget != null && CurrentTarget.IsAlive() && _attacks.Count > 0;
             _formationPanel.SetActive(_mode == TrainingEncounter.Mixed);
-            if (_practiceHint != null) _practiceHint.SetActive(_mode != TrainingEncounter.Mixed);
+
             for (int i = 0; i < _lateralButtons.Length; i++)
             {
-                SetLabel(_lateralButtons[i], $"좌우 {_formation[i].x:0} m  >");
-                SetLabel(_forwardButtons[i], $"전방 {_formation[i].y:0} m  >");
+                float x = _formation[i].x;
+                SetPositionLabel(_lateralButtons[i], x == 0 ? "중앙  >" : $"{(x < 0 ? "왼쪽" : "오른쪽")} {Mathf.Abs(x):0} m  >");
+                SetPositionLabel(_forwardButtons[i], $"전방 {_formation[i].y:0} m  >");
                 _lateralButtons[i].interactable = _forwardButtons[i].interactable = canPrepare;
             }
         }
 
-        private static void SetLabel(Button button, string value) => button.GetComponentInChildren<TMP_Text>().text = value;
+        private void ArrangeEncounter(RectTransform panel)
+        {
+            bool mixed = _mode == TrainingEncounter.Mixed;
+            bool boss = _mode == TrainingEncounter.Boss;
+            bool running = _session?.HasEncounter == true;
+            void Row(Button button, bool visible, float x, float y)
+            {
+                button.gameObject.SetActive(visible);
+                if (visible) ((RectTransform)button.transform).anchoredPosition = new Vector2(x, y);
+            }
+
+            Row(_tierButton, !boss, -340, 95);
+            Row(_weaponButton, !mixed && !boss, -340, 26);
+            Row(_bossButton, boss, -340, 95);
+            Row(_distanceDownButton, !mixed, -586, boss ? 26 : -43);
+            Row(_distanceUpButton, !mixed, -94, boss ? 26 : -43);
+            _distanceText.gameObject.SetActive(!mixed);
+            _distanceText.rectTransform.anchoredPosition = new Vector2(-340, boss ? 26 : -43);
+            Row(_partyButton, true, -340, mixed ? -211 : boss ? -50 : -118);
+            Row(_invincibleButton, true, 340, 164);
+            Row(_stopButton, true, 340, 95);
+            Row(_allSkillsButton, true, 340, 26);
+            Row(_targetButton, running, 340, -53);
+            Row(_attackButton, running, 340, -122);
+            Row(_restartButton, running, -170, -326);
+            ((RectTransform)_formationPanel.transform).anchoredPosition = new Vector2(-296, -57);
+
+            var left = panel.Find("LeftTitle").GetComponent<TMP_Text>();
+            left.text = mixed ? "상대 배치" : "대련 상대";
+            left.rectTransform.anchoredPosition = new Vector2(-325, 229);
+            ((RectTransform)panel.Find("RightTitle")).anchoredPosition = new Vector2(355, 229);
+            var hint = panel.Find("PreparationHint").GetComponent<TMP_Text>();
+            hint.gameObject.SetActive(!mixed);
+            hint.rectTransform.anchoredPosition = new Vector2(-248, boss ? -145 : -202);
+            hint.text = boss ? "거리를 바꿔 첫 공격을 피하는 연습을 해 보세요." :
+                "상대의 수준과 무기를 바꿔 다양한 공격에 대비하세요.";
+            if (_practiceHint)
+            {
+                _practiceHint.SetActive(!running);
+                var practice = _practiceHint.GetComponent<TMP_Text>();
+                practice.rectTransform.anchoredPosition = new Vector2(340, -93);
+                practice.text = "대련을 시작하면 상대를 고르고 원하는 공격을 반복해 연습할 수 있습니다.";
+            }
+            if (!running) ((RectTransform)_returnButton.transform).anchoredPosition = new Vector2(-340, -326);
+        }
+
+        private static void SetPositionLabel(Button button, string value)
+        {
+            var text = button.GetComponentInChildren<TMP_Text>(true);
+            text.enableAutoSizing = true;
+            text.fontSizeMin = 16;
+            text.fontSizeMax = 21;
+            text.text = value;
+            var frame = MenuSheet.Frame;
+            if (!frame) return;
+            button.image.sprite = frame.Tile;
+            text.color = frame.Ink;
+        }
+
+        private static void SetToggle(Button button, string label, bool enabled)
+        {
+            var frame = MenuSheet.Frame;
+            if (frame)
+            {
+                button.image.sprite = enabled ? frame.Stroke(true) : frame.Tile;
+                button.GetComponentInChildren<TMP_Text>(true).color = enabled ? frame.PaperColor : frame.Ink;
+            }
+            SetLabel(button, label + (enabled ? "      켜짐" : "      꺼짐"));
+        }
+
+        private static void SetLabel(Button button, string value) => button.GetComponentInChildren<TMP_Text>(true).text = value;
     }
 
     /// <summary>훈련장 왕복 위치를 플레이 세션 동안만 보관한다.</summary>

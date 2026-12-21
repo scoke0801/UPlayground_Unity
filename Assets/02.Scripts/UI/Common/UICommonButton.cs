@@ -85,6 +85,13 @@ namespace UPlayGround.UI
             ApplyVisual(animate: false);
         }
 
+        internal void UseMenuFeedback()
+        {
+            // 가방 행동 버튼과 같이 공용 포커스와 Button의 색 전환만 사용한다.
+            _tintBackground = false;
+            _animateScale = false;
+        }
+
         private void LateUpdate()
         {
             bool interactable = _button == null || _button.interactable;

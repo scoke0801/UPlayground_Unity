@@ -4,6 +4,7 @@
 
 | 날짜 | 정리 | 남은 영향 |
 |---|---|---|
+| 2026-12-20 | [AI 작업 부산물 정리와 제작 도구 경로 이전](../work-status/output-cleanup-20261220.md). 프로젝트 촬영·Codex·Claude 부산물 32,895개(5.59GiB), ArtSource 부산물 80개(22.5MiB) 삭제 | 시그니처·카메라 시험장 39개 파일을 `docs/ArtSource`로 이전. BlackPlum·Hanbok 보존. Codex 사본 269개 확인. 삭제 프레임은 재촬영이 필요할 수 있음 |
 | 2026-12-18 | 사용자 승인으로 P09 촬영 원시 `surface.bin`·`poses.bin`(7.76GiB), 문서가 인용하던 `output/`의 24시간 지난 파일(4.77GiB), 전달 ZIP 4개(매화 Dew·Naru·BlackPlum 2개, 0.63GiB) 삭제. 상태 문서 28개의 끊긴 링크 272개를 설명으로 바꿈. 목록은 `output/OutputCleanup_20261218/manifest_2.csv`(ZIP 일부 포함) | Git으로 복구 불가. 지난 P09 촬영의 천 교차 재분석과 삭제한 씬 백업 비교는 다시 촬영·생성해야 함 |
 | 2026-12-18 | 문서가 인용하지 않는 `output/` 폴더, `output/dew`의 중간 렌더, `ArtSource/`의 `.blend1` 16,303개(6.18GiB) 삭제. Git 무시 파일 중 수정 후 24시간이 지난 것만 대상. 목록은 `output/OutputCleanup_20261218/manifest.csv`(Git 무시) | Git으로 복구 불가. 참조 영상, P09 촬영 원시 `.bin`, 전달 ZIP, 문서가 인용하는 `output/` 폴더는 보존 |
 | 2026-12-13 | 중간 산출물 4,424개(1.17GiB) 정리 후 사용자 요청으로 수정 후 24시간 이상 지난 검증 사진 3,314개·영상 64개 추가 삭제(988MiB). 상태 문서 46개에서 링크 967개를 설명으로 바꾸고 삭제 대상 잔여 0건 확인 | 추가 삭제분 중 `docs/work-status/` 1,319개는 정리 전 Git 이력에서 조회 가능. `output/` 2,059개는 Git 미추적. 검수 대기 표시가 있는 자료, 설계 원본, 씬 백업과 실행 중인 Unity의 `Temp/` 보존 |

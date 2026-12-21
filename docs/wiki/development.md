@@ -24,8 +24,10 @@
 
 | 주제 | 현재 판정 | 상태 문서 |
 |---|---|---|
-| Unity MCP `uplay_*` 래퍼 | 6개 도구 구현·Play 검증. 지역 이동 치트 완료·불러오기 성공 경로·맵 `validate` 미확인, `plan`/`apply` 미지원 | [unity-mcp-uplay.md](../work-status/unity-mcp-uplay.md) · [설계](../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md) |
+| P09 캐릭터 프리팹 빌더 | 지팡이 미지정 시 창 생성 예외 수정. Editor 선택·해제 확인, 런처 직접 조작 대기 | [지팡이 선택 검증](../work-status/p09-builder-staff.md) |
+| Unity MCP `uplay_*` 래퍼 | 6개 도구 구현·기존 Play 검증. [인게임 품질 검수](../../Assets/docs/guide/INGAME_QUALITY_REVIEW_GUIDE.md)와 재미 검증·증거 판정 절차 반영·사용자 테스트 대기. 지역 이동 치트 완료·불러오기 성공 경로·맵 `validate` 미확인, `plan`/`apply` 미지원 | [unity-mcp-uplay.md](../work-status/unity-mcp-uplay.md) · [설계](../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md) |
 | Unity Hot Reload | `IMPLEMENTED_UNVERIFIED`. 필수 45개 중 PASS 36·FAIL 0. Player 빌드·soak·Play 중 관찰 남음. D1~D4 확장 미구현 | [unity-hot-reload.md](../work-status/unity-hot-reload.md) · [설계 원문](../전달용/Unity_HotReload_Agent_Handoff/DESIGN_SPEC.md) |
+| 개발용 자동 촬영 | 빌드 매니저 QHD 30fps. 단일 실행 35장면 연속 촬영·재시도·자동 편집 지원. 보조 컴파일과 합성 영상 누락·복구 검사 통과. 독점 전체화면 및 실게임 연속 촬영은 새 빌드 검증 대기 | [촬영 상태](../work-status/film.md) · [사용법](../../Tools/Film/README.md) |
 | 빌드 매니저·번들 분리 | 구현·EditMode 통과. Development 전체 빌드 약 2시간 5분 실측, Grass 셰이더 키워드 축소 반영. 실제 빌드 시간 재측정 대기 | [build-manager.md](../work-status/build-manager.md) · [설계](../../Assets/docs/design/dev-tools/BUILD_BUNDLE_SEPARATION_DESIGN.md) |
 | 시작 경로 프로파일링 | 13단계까지 진행. 외곽선 재질 공유·NPC 메시 정리·static batching 정규 반영. Boot 60초 시간 초과 원인 미확정, Impostor 정규 반영 보류, 전체 로딩 개선율 미확정 | [startup-profiling.md](../work-status/startup-profiling.md) |
 | 코드 관계 그래프 | C# 2,172개 인덱싱, asmdef 순환 0. 몬스터↔전투 컴포넌트, 카메라 매니저↔전투 카메라 라우터 양방향 참조가 개선 후보 | [GRAPH_REPORT](../work-status/code-graph/GRAPH_REPORT.md) |

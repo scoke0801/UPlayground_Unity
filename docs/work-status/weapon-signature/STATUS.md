@@ -49,7 +49,7 @@ TimedPropEvent에 선택적 MPB 디졸브 곡선, ProjectileDefinitionSO/Runtime
 
 ## 보존·정리
 
-ArtSource/Animation/Signature의 FBX·blend·제작 대장과 [아트 출처](FX_SOURCES.txt), 애니메이션·프리팹·meta·측정 CSV·검증 영수증은 산출물/다음 단계 입력으로 보존한다. 주요 아트 경로120파일 약79.2MB(보강 후). 초기 무효 정지CSV는 유효 실측으로 대체했다. 실패 BUILD_B/BUILD_C/SPEAR_BUILD_RECEIPT는 후속 성공 영수증으로 대체해 제거했다. SDK sources.targets는 Editor 프로젝트 갱신 전 보조 컴파일 입력으로 보존한다. 하네스: output/harness/20261114-222231-8a9c915f/.
+docs/ArtSource/Animation/Signature의 FBX·blend·제작 대장과 [아트 출처](FX_SOURCES.txt), 애니메이션·프리팹·meta·측정 CSV·검증 영수증은 산출물/다음 단계 입력으로 보존한다. 주요 아트 경로120파일 약79.2MB(보강 후). 초기 무효 정지CSV는 유효 실측으로 대체했다. 실패 BUILD_B/BUILD_C/SPEAR_BUILD_RECEIPT는 후속 성공 영수증으로 대체해 제거했다. SDK sources.targets는 Editor 프로젝트 갱신 전 보조 컴파일 입력으로 보존한다. 하네스: output/harness/20261114-222231-8a9c915f/.
 ## 최종 완료 대조
 
 | 요구 | 실제 근거·판정 |

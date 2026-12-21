@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da1d9ec314ca4058b30cca730609487e, type: 3}
   m_Name: Hwarin_SolarFall
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.CameraSnapshotProfile
-  sequenceName: 천지붕괴
+  sequenceName: "\uCC9C\uC9C0\uBD95\uAD34"
   useUnscaledTime: 0
   restorePreviousModeOnFinish: 1
   lockCameraInput: 1
@@ -23,6 +23,8 @@ MonoBehaviour:
   returnHoldDuration: 0
   returnBlendDuration: 0.34
   keepFinalViewDirection: 1
+  returnBehindTarget: 0
+  interruptedReturnDuration: 0.2
   suppressPlayerActions: 1
   splitStart: 0
   splitDuration: 0
@@ -68,7 +70,7 @@ MonoBehaviour:
     actorId: 
     socketType: 0
   shots:
-  - shotName: 끌어당기기
+  - shotName: "\uB04C\uC5B4\uB2F9\uAE30\uAE30"
     space: 1
     position: {x: 2.3, y: 1.15, z: -3.3}
     rotationEuler: {x: 1.91566, y: -30.8542, z: -3}
@@ -101,7 +103,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 치켜들기
+  - shotName: "\uCE58\uCF1C\uB4E4\uAE30"
     space: 1
     position: {x: 3.84, y: 1.11, z: -0.6}
     rotationEuler: {x: -1.3, y: -75.4, z: -2}
@@ -134,7 +136,7 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 첫 충격
+  - shotName: "\uCCAB \uCDA9\uACA9"
     space: 1
     position: {x: 3.76, y: 0.75, z: -0.14}
     rotationEuler: {x: -0.75, y: -81.2, z: 1}
@@ -167,12 +169,12 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 불씨
+  - shotName: "\uBD88\uC528"
     space: 1
     position: {x: 3.58, y: 0.81, z: 0.32}
     rotationEuler: {x: 0, y: -88.7, z: 0}
     fieldOfView: 42
-    duration: 0.43
+    duration: 0.03000009
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -200,12 +202,12 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 눈빛
+  - shotName: "\uC790\uB8E8 \uBC11\uB3D9"
     space: 1
-    position: {x: -0.62, y: 1.28, z: 1.25}
-    rotationEuler: {x: -5.64462, y: 151.876, z: -8}
+    position: {x: -0.67, y: 0.34, z: 1.54}
+    rotationEuler: {x: 4.866336, y: 142.86403, z: 0.00000010710779}
     fieldOfView: 39
-    duration: 0.02
+    duration: 0.016666634
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -233,12 +235,54 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 응축
+  - shotName: "\uBD88\uAE38\uACFC \uC2DC\uC120"
     space: 1
-    position: {x: -0.32, y: 1.49, z: 0.9}
-    rotationEuler: {x: 1.95201, y: 158.682, z: -3}
-    fieldOfView: 34
-    duration: 1.42
+    position: {x: -0.57, y: 1.435, z: 1.23}
+    rotationEuler: {x: -4.4, y: 154, z: -6}
+    fieldOfView: 37
+    duration: 0.7933333
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0.56
+        outSlope: 0.56
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.43
+        value: 0.26
+        inSlope: 0.83
+        outSlope: 0.83
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uB0A0 \uB05D"
+    space: 1
+    position: {x: -1.04, y: 1.88, z: 1.68}
+    rotationEuler: {x: 356.60046, y: 138.97417, z: 0}
+    fieldOfView: 45
+    duration: 0.46666667
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -266,12 +310,177 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 반전
+  - shotName: "\uBC1C\uD654"
     space: 1
-    position: {x: 2.64, y: 1.43, z: -2.86}
-    rotationEuler: {x: 5.25325, y: -38.491, z: 4}
+    position: {x: -1.3, y: 1.65, z: 1.91}
+    rotationEuler: {x: 358.33145, y: 137.5579, z: -0.000000053383488}
+    fieldOfView: 45
+    duration: 0.56666666
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uD5C8\uB9AC \uB0AE\uCD94\uAE30"
+    space: 1
+    position: {x: 2.87, y: 1.25, z: -2.42}
+    rotationEuler: {x: 3.6253693, y: 314.5893, z: 0}
+    fieldOfView: 45
+    duration: 0.0166667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uD6A1\uBCA0\uAE30 \uC900\uBE44"
+    space: 1
+    position: {x: -2.88, y: 1.09, z: -2.59}
+    rotationEuler: {x: 3.1025662, y: 45.199635, z: -0.00000010687837}
+    fieldOfView: 41
+    duration: 0.9166667
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uAC00\uC18D"
+    space: 1
+    position: {x: -3.57, y: 0.85, z: -1.83}
+    rotationEuler: {x: 359.45282, y: 58.47316, z: 0}
+    fieldOfView: 40
+    duration: 0.46666664
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uC774\uB959"
+    space: 1
+    position: {x: -2.64, y: 0.84, z: -3.29}
+    rotationEuler: {x: 343.20645, y: 36.482777, z: -0.0000004459037}
+    fieldOfView: 46
+    duration: 0.2666666
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 0
+  - shotName: "\uACF5\uC911 \uD68C\uC804"
+    space: 1
+    position: {x: -3.58, y: 1.75, z: -2.9}
+    rotationEuler: {x: 338.13022, y: 48.22104, z: -0.0000009199822}
     fieldOfView: 43
-    duration: 0.035
+    duration: 0.40000018
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -299,177 +508,12 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 횡단
+  - shotName: "\uD22C\uCC99"
     space: 1
-    position: {x: -2.5, y: 1.15, z: -3.06}
-    rotationEuler: {x: 1.44851, y: 35.0783, z: -4}
-    fieldOfView: 43
-    duration: 0.84
-    blendCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    moveType: 0
-    orbitDirection: 0
-    keepLookAtTargetDuringBlend: 0
-  - shotName: 발구르기
-    space: 1
-    position: {x: -2.88, y: 1.08, z: -2.56}
-    rotationEuler: {x: 1.09635, y: 43.5461, z: -5}
-    fieldOfView: 43
-    duration: 0.49
-    blendCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    moveType: 0
-    orbitDirection: 0
-    keepLookAtTargetDuringBlend: 0
-  - shotName: 도약
-    space: 1
-    position: {x: -3.41, y: 1.03, z: -3.69}
-    rotationEuler: {x: -13.3635, y: 41.6057, z: -5}
-    fieldOfView: 54
-    duration: 0.35
-    blendCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    moveType: 0
-    orbitDirection: 0
-    keepLookAtTargetDuringBlend: 0
-  - shotName: 정점
-    space: 1
-    position: {x: -3.33, y: 0.98, z: -3.22}
-    rotationEuler: {x: -19.6846, y: 44.4884, z: 0}
-    fieldOfView: 51
-    duration: 1.17
-    blendCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    moveType: 0
-    orbitDirection: 0
-    keepLookAtTargetDuringBlend: 0
-  - shotName: 낙하
-    space: 1
-    position: {x: -3.87, y: 1.05, z: -1.43}
-    rotationEuler: {x: -0.63993, y: 59.8265, z: 3}
-    fieldOfView: 50
-    duration: 0.24
-    blendCurve:
-      serializedVersion: 2
-      m_Curve:
-      - serializedVersion: 3
-        time: 0
-        value: 0
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      - serializedVersion: 3
-        time: 1
-        value: 1
-        inSlope: 0
-        outSlope: 0
-        tangentMode: 0
-        weightedMode: 0
-        inWeight: 0
-        outWeight: 0
-      m_PreInfinity: 2
-      m_PostInfinity: 2
-      m_RotationOrder: 4
-    moveType: 0
-    orbitDirection: 0
-    keepLookAtTargetDuringBlend: 0
-  - shotName: 붕괴
-    space: 1
-    position: {x: -3.88, y: 0.93, z: -1.4}
-    rotationEuler: {x: 1.53257, y: 59.8907, z: 0}
+    position: {x: -3.24, y: 3.11, z: 0.91}
+    rotationEuler: {x: 343.35007, y: 92.65069, z: 0.00000089113615}
     fieldOfView: 48
-    duration: 0.16
+    duration: 0.3666663
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -497,12 +541,12 @@ MonoBehaviour:
     moveType: 0
     orbitDirection: 0
     keepLookAtTargetDuringBlend: 0
-  - shotName: 복귀
+  - shotName: "\uBC18\uB3D9"
     space: 1
-    position: {x: -0.65, y: 1.55, z: -3.55}
-    rotationEuler: {x: 7.12775, y: 8.49856, z: 0}
-    fieldOfView: 48
-    duration: 0.67
+    position: {x: -5.13, y: 3.21, z: 1.3}
+    rotationEuler: {x: 354.87796, y: 91.56324, z: 0}
+    fieldOfView: 46
+    duration: 0.2666671
     blendCurve:
       serializedVersion: 2
       m_Curve:
@@ -529,4 +573,169 @@ MonoBehaviour:
       m_RotationOrder: 4
     moveType: 0
     orbitDirection: 0
-    keepLookAtTargetDuringBlend: 0
+    keepLookAtTargetDuringBlend: 1
+  - shotName: "\uACF5\uC911\uC81C\uBE44"
+    space: 1
+    position: {x: -5.31, y: 2.31, z: 2.17}
+    rotationEuler: {x: 355.07703, y: 96.12693, z: 0.0000002142337}
+    fieldOfView: 45
+    duration: 0.23333308
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 1
+  - shotName: "\uCC29\uD0C4"
+    space: 1
+    position: {x: -5.18, y: 1.03, z: 2.85}
+    rotationEuler: {x: 359.89096, y: 99.64159, z: 0.0000000033350593}
+    fieldOfView: 42
+    duration: 0.2333333
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 1
+  - shotName: "\uC5EC\uC9C4"
+    space: 1
+    position: {x: -5.04, y: 0.92, z: 2.97}
+    rotationEuler: {x: 359.88824, y: 100.56473, z: 0.0000000033350598}
+    fieldOfView: 43
+    duration: 0.2000002
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 1
+  - shotName: "\uD68C\uC218"
+    space: 1
+    position: {x: -4.02, y: 1.28, z: 0.19}
+    rotationEuler: {x: 1.8894538, y: 71.30888, z: 0}
+    fieldOfView: 46
+    duration: 0.3666666
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 1
+  - shotName: "\uBC1B\uAE30"
+    space: 1
+    position: {x: -2.73, y: 1.53, z: -2.45}
+    rotationEuler: {x: 7.4846888, y: 42.588974, z: 0.00000043055525}
+    fieldOfView: 42
+    duration: 0.26666644
+    blendCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    moveType: 0
+    orbitDirection: 0
+    keepLookAtTargetDuringBlend: 1

@@ -452,7 +452,7 @@ Blender 5.2.2 LTS, 저장 안 된 빈 씬(Camera·Cube·Light), 아마추어·�
 
 1. 대상 확인: `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_<캐릭터>.prefab`의 원본 FBX·Avatar를 GUID로 해석하고, 무기 메시·소켓과 라온 `Weapon_Blade`를 기록한다.
 2. 원본 프로필: 리그·축·단위·FPS.
-3. 제작 파일: 사용자 씬을 건드리지 않고 `ArtSource/Animation/Signature/<무기>/<무기>_Signature.blend`(신규 예정 경로)와 제작 카드를 쓴다.
+3. 사용자 씬을 건드리지 않고 `docs/ArtSource/Animation/Signature/<무기>/<무기>_Signature.blend`와 같은 폴더의 제작 카드 `production-card.json`을 쓴다.
 4. 저작: 키포즈 → 체중·접지 → 무기 그립. Spear·SwordShield는 해제 이후 손을 비운 포즈를 만든다.
 5. 익스포트: `unity-export` 스킬, 선택 아마추어·액션만, 베이크, Leaf Bone 제외.
 6. Unity 임포트: `Assets/07.Animations/Player/Signature/<무기>/`(신규 예정 경로), 대상 Avatar, 회전 Bake 정책. 구매 원본·Importer·Avatar는 변경하지 않는다.

@@ -4,6 +4,36 @@
 
 ## 화린 양날도끼
 
+[천지붕괴 실전](../evidence/hwarin-solar/Hwarin-VFX-Gameplay.mp4) · [이전·현재 비교](../evidence/hwarin-solar/Hwarin-VFX-Compare.mp4) · [이전 투척 0.5배속](../evidence/hwarin-solar/Hwarin-Dual-Slow.mp4) · [HP와 날 위치](../evidence/hwarin-solar/Hwarin-VFX-Gameplay.txt) · [효과를 끈 측면](../evidence/hwarin-solar/Hwarin-Dual-Side.mp4) · [현재 에셋·효과 저작·계측](../evidence/hwarin-solar/Solar-VFX.zip) · [이전 모션 저작](../evidence/hwarin-solar/Solar-Dual.zip)
+
+### 화염 효과
+
+[Riot 전투 가독성](https://www.leagueoflegends.com/en-us/news/dev/clarity-in-league/)의 중요도 구분과 [80 Level 화염 연출](https://80.lv/articles/using-unreal-engine-to-make-an-anime-inspired-stylized-fire-beam-vfx)의 소멸 시차를 참고했다. 외부 에셋 도입 없이 기존 프로젝트 재질을 사용했다. SolarKindle은 지연과 반경이 다른 세 갈래 불길에 짧은 궤적을 붙였다. SolarMeteor는 날에 붙은 불꽃과 공중에 남는 잔불을 구분했다. SolarImpact는 폭심에서 바깥으로 불기둥이 퍼지고 회수 전에 지면 문양이 옅어진다. 릴리와 공유하던 Firebird_Rupture는 보존했다. 이전 양손 투척판과 비교해 모션·카메라 해시가 같고 MotionSet은 28번 효과의 프리팹 참조만 달라졌다.
+
+[연출 설계](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md)에 따라 Hwarin_SolarFall 클립과 MotionSet, 카메라, SolarKindle과 투척 전용 SolarMeteor을 수정했다. 기존 상승 동작과 RPG Animations Pack의 Item_Throw_1, Bow_Skill_2, Block_B_Hit_1 표본을 Blender에서 합성하고 Unity에서 손과 발을 보정했다. 구매 원본은 유지했다. 스크립트는 이전 Solar-Throw.zip의 original.txt·edit.txt와 구매 FBX 근육 곡선을 사용한 작업 기록이다.
+
+| 클립 프레임 | 동작과 판정 |
+|---|---|
+| 34~88 | 자루 끝을 찍으며 첫 타. 각각 반경과 속도가 다른 세 줄의 불길이 아래에서부터 자루를 감아 날까지 올라간다. 얼굴과 자루를 잡은 카메라가 불길을 따라 위로 움직인다. |
+| 111~135 | 날의 이동 거리에 맞춰 가속한다. 측면 표본에서 날 끝 평균 속도는 가슴 앞 114~120 약 6.3m/s, 낮은 궤도 128~132 약 13m/s다. 올려치며 두 번째 타격. |
+| 135~165 | 도약하며 오른손 옆에서 도끼를 두 바퀴 돌린다. 155부터 양손으로 자루를 약 14cm 간격으로 잡고 머리 위에서 당긴 뒤 165에 두 팔로 던진다. Unity 포즈 표본에서 왼손 중지 기준점과 자루 축 사이 최대 거리는 약 1cm였다. |
+| 165~192 | 도끼날이 회전하며 21프레임 동안 불씨를 흩뿌린다. 투척 직후 몸이 뒤로 밀려 공중에서 돌며 [공격 이동](../../../Assets/02.Scripts/GameActor/Animation/MotionEvents/MotionEvent_AttackExcursion.cs)으로 1.85m 물러나 착지한다. 186에 도끼가 시전 지점 앞 1.98m에 꽂혀 마지막 피해를 준다. |
+| 193~222 | 204에 자루를 잡고 상체로 반동을 받는다. 회수 피해는 없고 214부터 기존 취소 창을 유지한다. |
+
+MotionSetValidation.Collect 지적 0건. RiverBasin4km 격리 세션에서 화린 해금·단독 편성·게이지 충전 후 2m 앞 훈련 표적에 가상 패드 SkillUltimate를 사용했다. 무음 원속도 30fps 실전 272프레임과 오프라인 측면 223프레임을 기록했다. 실전 영상 0부터 세어 4에 시전, 39·140·190에 HP 873.4379 → 788.459 → 705.7896 → 610.4636, 226에 Idle. 영상 169에 투척하고 170부터 후퇴했다. 174까지 약 0.75m 후퇴했다. 루트 Z는 958.80에서 956.95로 변했다. 마지막 피해 시 날 끝은 액터 기준 (0.020, −0.032, 3.830)m였다.
+
+세 프리팹 재로드 후 스크립트·재질·셰이더·루프 설정 검사 통과. 같은 표적에 후퇴한 위치에서 재시전해 착탄 1회 명중과 이전 불길·잔상 소멸을 확인했다. 비교 영상은 왼쪽이 이전, 오른쪽이 현재이며 하늘과 광량은 다르다. 세션에 그래픽 링 버퍼 부족 경고가 있었다. 효과별 GPU 비용은 미측정이다. 사용자 테스트는 같은 맵에서 궁극기 게이지를 채우고 표적 전방 2m에서 시전해 불길이 얼굴과 손을 가리지 않는지, 착탄 뒤 회수할 때 날이 보이는지 확인한다. 재시전 시 이전 위치에 잔상이 이어지면 실패다.
+
+벽으로 후퇴가 막히면 액터 기준 착탄점이 밀릴 수 있다. 도끼 자체의 벽 충돌과 비탈 추적은 없다. 벽·비탈·중단 복구·무게감·의상 가림은 사용자 테스트 대기. 로딩 중 Terrain_1_4 나무 원본과 ID 표 불일치 오류 1건. Player·Addressables 빌드는 미수행.
+
+[이전 한 손 투척](../evidence/hwarin-solar/Hwarin-Sky-Gameplay.mp4) · [이전 지상 투척](../evidence/hwarin-solar/Hwarin-Mocap-Gameplay.mp4) · [이전 저작 자료](../evidence/hwarin-solar/Solar-Mocap.zip)
+
+### 첫 투척 시안과 이전 자료
+
+[첫 투척 시안](../evidence/hwarin-solar/Hwarin-Throw-Preview.mp4) · [이전 표본](../evidence/hwarin-solar/Solar-Throw.zip). 아래 기록은 현행 검증에서 제외한다.
+
+### 투척 적용 전 내려찍기 버전
+
 [클로즈업과 올려치기 비교](../evidence/hwarin-solar/Hwarin-FlameLift.mp4)는 왼쪽이 수정 전, 오른쪽이 수정 후다. 클로즈업은 0.5배속, 올려치기는 0.25배속이다. 기존 1.7초의 날 끝 섬광을 [자루 불꽃](../../../Assets/03.Prefabs/Effects/Signature/GripRevision/Hwarin_SolarKindle.prefab)으로 교체했다. Cartoon FX Remaster의 CFXR Fire에서 불꽃과 불씨만 파생해 1.60~3.03초에 DoubleAxe를 따라간다. 공중 섬광은 유지했다.
 
 RiverBasin4km에서 화린이 양날도끼를 들고 훈련 표적 약 2m 앞에서 궁극기를 쓴다. 얼굴을 가리지 않고 불꽃이 자루에서 솟는지, 낮은 수평 베기에서 무릎을 펴고 날을 세워 뛰어오를 때 손이 튀거나 도끼가 멈추지 않는지 확인한다. 30·60fps 적중과 30fps 헛스윙을 촬영했고 대기 복귀 후 자루 불꽃은 0개였다. 강제 중단 시 잔류와 GPU 부하, 장시간 플레이 및 동작의 자연스러움은 사용자 테스트 대기.
@@ -288,7 +318,7 @@ Unity에서 `SwordShield.Ultimate` → `MyoRyeong_WeaponMotions` → `MyoRyeong_
 
 라온 전용 Frank 무기 본 이식 클립(`Assets/07.Animations/Player/Raon/FrankWeapon/`)이 이미 칼날(`Weapon_Blade`)·칼집(`Sword_Case`) 트랙을 갖고 있다. 재설계 전 라온 궁극기 `Katana_Skill_Ultimate_RaonWeapon`은 이 중 `S3_Skill02`를 구간 체인으로 썼다. 변환된 Frank 클립 중 칼집에 넣은 상태로 시작하는 것은 S3 계열뿐이다. 미변환 Frank `S3_Attack01~03`, `Stance1_to_3`은 후속 후보다. Anime Katana Combat Pack·Grruzam Katana의 칼집 트랙 여부는 **미확인**이다(Anime `Charge_Attack` FBX 1개에서만 칼집 이름 문자열 미검출). 아린 후보 조사 때 확인한다.
 
-이력 주의: 11-15에 반려된 시그니처 라온 클립(`Signature/Katana/Katana_Raon_Signature.anim`, `WeaponSignatureClipImport.cs`)은 `S3_Skill02`에서 **칼날·칼집 트랙만** 가져왔다. 몸 동작은 `ArtSource/Animation/Signature/author_signature.py`의 같은 절차 합성(`animation_data_clear` + smoothstep)이다. 따라서 S3 모캡의 몸 동작은 재설계 이후 실행본으로 쓰인 적이 없다. 재설계 이전 실행본(B 계열)에 대한 사용자 평가는 기록에 없다.
+이력 주의: 11-15에 반려된 시그니처 라온 클립(`Signature/Katana/Katana_Raon_Signature.anim`, `WeaponSignatureClipImport.cs`)은 `S3_Skill02`에서 **칼날·칼집 트랙만** 가져왔다. 몸 동작은 `docs/ArtSource/Animation/Signature/author_signature.py`의 같은 절차 합성(`animation_data_clear` + smoothstep)이다. 따라서 S3 모캡의 몸 동작은 재설계 이후 실행본으로 쓰인 적이 없다. 재설계 이전 실행본(B 계열)에 대한 사용자 평가는 기록에 없다.
 
 라온 모델에 30Hz 샘플링해 측정했다(Editor 메모리 샘플, 게임 이벤트·KCC 미실행). 칼날 속도는 클립의 `Weapon_Blade` 본 원점 기준이며, 현재본의 `WeaponGripOffsetEvent` 보정과 ParentConstraint 오프셋은 적용하지 않았다. 수치 대비는 유효하지만 실제 칼끝 속도와 같지 않다.
 

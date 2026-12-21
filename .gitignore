@@ -553,11 +553,17 @@ Assets/01.Scenes/GameLogic/*
 !Assets/01.Scenes/GameLogic/Title.unity.meta
 !Assets/05.Models/
 Assets/05.Models/*
+!Assets/05.Models/FieldDrops.meta
+!Assets/05.Models/FieldDrops/
+!Assets/05.Models/FieldDrops/**
 !Assets/05.Models/CameraTestMap/
 !Assets/05.Models/CameraTestMap.meta
 !Assets/05.Models/CameraTestMap/**
 !Assets/03.Prefabs/
 Assets/03.Prefabs/*
+!Assets/03.Prefabs/FieldDrops.meta
+!Assets/03.Prefabs/FieldDrops/
+!Assets/03.Prefabs/FieldDrops/**
 !Assets/03.Prefabs/Actor/
 Assets/03.Prefabs/Actor/*
 !Assets/03.Prefabs/Actor/Monster/
@@ -825,7 +831,17 @@ Assets/04.Images/Environment/*
 /Assets/03.Prefabs/Environment
 /Assets/04.Images
 /Assets/03.Prefabs/Characters
-/Assets/10.Datas/World
+/Assets/10.Datas/World/*
+!/Assets/10.Datas/World/LakeVillage/
+/Assets/10.Datas/World/LakeVillage/*
+!/Assets/10.Datas/World/LakeVillage/MinimapConfig.asset*
+!/Assets/10.Datas/World/WorldCities/
+/Assets/10.Datas/World/WorldCities/*
+!/Assets/10.Datas/World/WorldCities/SaltwindHarbor/
+!/Assets/10.Datas/World/WorldCities/StonegateCitadel/
+/Assets/10.Datas/World/WorldCities/*/*
+!/Assets/10.Datas/World/WorldCities/SaltwindHarbor/MinimapConfig.asset*
+!/Assets/10.Datas/World/WorldCities/StonegateCitadel/MinimapConfig.asset*
 
 # P09 톤 조정의 제작 절차와 적용 프리팹만 보존한다.
 !/ArtSource/P09ToonLook/
@@ -938,6 +954,12 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI.meta
 !/Assets/04.Images/UI/
 /Assets/04.Images/UI/*
+!/Assets/04.Images/UI/FieldIcons.meta
+!/Assets/04.Images/UI/FieldIcons/
+!/Assets/04.Images/UI/GeneralIcons.meta
+!/Assets/04.Images/UI/GeneralIcons/
+!/Assets/04.Images/ItemAtlas.spriteatlasv2
+!/Assets/04.Images/ItemAtlas.spriteatlasv2.meta
 !/Assets/04.Images/UI/Img_RevivalRing.png*
 !/Assets/04.Images/UI/HudInkCircle.png*
 !/Assets/04.Images/UI/UltimateRail.meta
@@ -949,6 +971,11 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI/UltimateRail/Rail_Solid.png*
 !/Assets/04.Images/UI/UltimateRail/Rail_Head.png*
 !/Assets/04.Images/UI/UltimateRail/Rail_Energy.png*
+!/Assets/04.Images/UI/SkillIcon.meta
+!/Assets/04.Images/UI/SkillIcon/
+/Assets/04.Images/UI/SkillIcon/*
+!/Assets/04.Images/UI/SkillIcon/HudBreak.png*
+!/Assets/04.Images/UI/SkillIcon/HudChainUltimate.png*
 !/Assets/04.Images/UI/HudModifierRing.png*
 !/Assets/04.Images/UI/HudSkillLandscape.png*
 !/Assets/04.Images/UI/HudPaintBloom.png*
@@ -1287,6 +1314,8 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 # 모델 원본(FBX)은 폴더 경로 단위로 추적하지 않는다. 앞선 폴더 예외보다 우선하도록 파일 끝에 둔다.
 /Assets/05.Models/**/*.fbx
 /Assets/05.Models/**/*.fbx.meta
+!/Assets/05.Models/FieldDrops/*.fbx
+!/Assets/05.Models/FieldDrops/*.fbx.meta
 /Assets/08.Models/**/*.fbx
 /Assets/08.Models/**/*.fbx.meta
 /Assets/10.Datas/**/*.fbx
@@ -1313,6 +1342,22 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/
 /Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_Gust*
+
+# 연쇄 궁극기 초상 띠
+!/Assets/03.Prefabs/UI/Common.meta
+!/Assets/03.Prefabs/UI/Common/
+/Assets/03.Prefabs/UI/Common/*
+!/Assets/03.Prefabs/UI/Common/UIFaceStrip.prefab*
+!/Assets/03.Prefabs/UI/Common/JointPortrait.mat*
+
+# 연쇄 궁극기 합동 마무리 전용 이펙트
+!/Assets/03.Prefabs/Effects/Signature.meta
+!/Assets/03.Prefabs/Effects/Signature/
+/Assets/03.Prefabs/Effects/Signature/*
+!/Assets/03.Prefabs/Effects/Signature/PartyFinale.meta
+!/Assets/03.Prefabs/Effects/Signature/PartyFinale/
+!/Assets/03.Prefabs/Effects/Signature/PartyFinale/*.prefab*
+!/Assets/03.Prefabs/Effects/Signature/PartyFinale/*.mat*
 
 # 미궁탑 조작 동작
 !/Assets/07.Animations/Player/
@@ -1444,3 +1489,52 @@ Assets/03.Prefabs/UI/Scene/Party/*
 !/Assets/03.Prefabs/UI/Scene/Codex/
 Assets/03.Prefabs/UI/Scene/Codex/*
 !/Assets/03.Prefabs/UI/Scene/Codex/*.prefab*
+
+# 일반 아이콘을 직접 참조하는 UI 프리팹과 메타
+!/Assets/03.Prefabs/UI/List.prefab*
+!/Assets/03.Prefabs/UI/Dialogue.meta
+!/Assets/03.Prefabs/UI/Dialogue/
+/Assets/03.Prefabs/UI/Dialogue/*
+!/Assets/03.Prefabs/UI/Dialogue/UIDialogueChoiceButton.prefab*
+!/Assets/03.Prefabs/UI/HUD/UI_HUD_Minimap.prefab*
+!/Assets/03.Prefabs/UI/HUD/WorldMarker.meta
+!/Assets/03.Prefabs/UI/HUD/WorldMarker/
+/Assets/03.Prefabs/UI/HUD/WorldMarker/*
+!/Assets/03.Prefabs/UI/HUD/WorldMarker/UIWorldMarkerIcon.prefab*
+!/Assets/03.Prefabs/UI/WorldSpace/UIActorHpBar.prefab*
+
+# P09 상위 창병의 등급별 프리팹·재질·전투 데이터와 메타
+!/Assets/03.Prefabs/Characters/
+/Assets/03.Prefabs/Characters/*
+!/Assets/03.Prefabs/Characters/Enemy/
+/Assets/03.Prefabs/Characters/Enemy/*
+!/Assets/03.Prefabs/Characters/Enemy/Armor_??/
+/Assets/03.Prefabs/Characters/Enemy/Armor_??/*
+!/Assets/03.Prefabs/Characters/Enemy/Armor_??/Enemy_P09_Armor??_Spear.meta
+!/Assets/03.Prefabs/Characters/Enemy/Armor_??/Enemy_P09_Armor??_Spear/
+!/Assets/03.Prefabs/Characters/Enemy/Armor_??/Enemy_P09_Armor??_Spear/*.prefab*
+!/Assets/10.Datas/Actor/P09Progression/
+/Assets/10.Datas/Actor/P09Progression/*
+!/Assets/10.Datas/Actor/P09Progression/Spear_?.mat*
+!/Assets/10.Datas/Actor/P09Progression/Generated/
+/Assets/10.Datas/Actor/P09Progression/Generated/*
+!/Assets/10.Datas/Actor/P09Progression/Generated/Enemy_P09_Armor??_Spear.meta
+!/Assets/10.Datas/Actor/P09Progression/Generated/Enemy_P09_Armor??_Spear/
+!/Assets/10.Datas/Actor/P09Progression/Generated/Enemy_P09_Armor??_Spear/**
+!/Assets/08.Models/P09Spears.meta
+!/Assets/08.Models/P09Spears/
+!/Assets/08.Models/P09Spears/**
+!/ArtSource/
+/ArtSource/*
+!/ArtSource/P09Spears/
+!/ArtSource/P09Spears/**
+!/ArtSource/P09Arsenal/
+!/ArtSource/P09Arsenal/**
+!/Assets/08.Models/P09Arsenal.meta
+!/Assets/08.Models/P09Arsenal/
+!/Assets/08.Models/P09Arsenal/**
+
+# P09 머리 장비 원본과 남녀 착용 메시, 재질 및 메타
+!/Assets/08.Models/Equipment/P09Millinery.meta
+!/Assets/08.Models/Equipment/P09Millinery/
+!/Assets/08.Models/Equipment/P09Millinery/**

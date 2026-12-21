@@ -123,12 +123,24 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             _lightningLight.enabled = strength * lightVisibility > 0;
         }
 
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN)
+        // 촬영용 섬광은 화면 안에 배치하고 월드 피해나 저장 상태는 변경하지 않는다.
+        internal void FilmStrike(Vector3 observer, Vector3 direction, float storm)
+        {
+            DrawStrike(observer, storm, Vector3.ProjectOnPlane(direction, Vector3.up).normalized);
+        }
+#endif
+
         private void BeginStrike(Vector3 observer, float storm)
         {
-            _hasWorldStrike = false;
             float angle = (float)_stormRandom.NextDouble() * Mathf.PI * 2;
+            DrawStrike(observer, storm, new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle)));
+        }
+
+        private void DrawStrike(Vector3 observer, float storm, Vector3 horizontal)
+        {
+            _hasWorldStrike = false;
             float distance = ChooseRange(_strikeDistance, 1);
-            Vector3 horizontal = new(Mathf.Cos(angle), 0, Mathf.Sin(angle));
             Vector3 top = observer + horizontal * distance + Vector3.up * _strikeHeight;
             Vector3 bottom = top - Vector3.up * (_strikeHeight * 0.8f);
             BuildBolt(_lightningBolt, _boltPositions, top, bottom, _boltJitter);

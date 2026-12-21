@@ -1174041,8 +1174041,228 @@ PrefabInstance:
       value: EnvironmentEffects
       objectReference: {fileID: 0}
     - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeDistance
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeCapacity
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeVolume.x
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeVolume.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeVolume.z
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeSize.x
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeSize.y
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeColor.g
+      value: 0.87
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeColor.b
+      value: 0.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeColor.a
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandHazeScreenLimit
+      value: 0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandstormGroundClearance
+      value: 0.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _blizzardThreshold
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _blizzardRate
+      value: 350
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _blizzardWindSpeed
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
       propertyPath: _dustRate
-      value: 70
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _followRegionalView
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandstormViewDistance
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandstormOffset.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _sandstormWindSpeed
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _snowOffset.y
+      value: 2.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: _snowRate
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 546428359699382957, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startLifetime.minScalar
+      value: 3.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 546428359699382957, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 4.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 546428359699382957, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.09
+      objectReference: {fileID: 0}
+    - target: {fileID: 546428359699382957, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 546428359699382957, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: ShapeModule.m_Scale.x
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 546428359699382957, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: ShapeModule.m_Scale.y
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 546428359699382957, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: ShapeModule.m_Scale.z
+      value: 17
+      objectReference: {fileID: 0}
+    - target: {fileID: 7662821595130421868, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 0.035
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.size3D
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSizeY.minScalar
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSizeY.scalar
+      value: 0.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSizeZ.minScalar
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSizeZ.scalar
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startRotation.scalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: VelocityModule.y.scalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: ForceModule.enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: ShapeModule.m_Rotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: ShapeModule.m_Scale.x
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: ShapeModule.m_Scale.y
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: ShapeModule.m_Scale.z
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSize.minMaxState
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 4.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.265
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.085
+      objectReference: {fileID: 0}
+    - target: {fileID: 1730331803739547906, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8921602397922111520, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value:
+      objectReference: {fileID: 2100000, guid: a7d08e42ab704ad391c2e46138aef362, type: 2}
+    - target: {fileID: 8921602397922111520, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8921602397922111520, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: m_LengthScale
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8921602397922111520, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: m_VelocityScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8921602397922111520, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
+      propertyPath: m_MaxParticleSize
+      value: 0.46
       objectReference: {fileID: 0}
     - target: {fileID: 8169537461810651507, guid: a6ba0112d3d31bf4597cd3c07c2af160, type: 3}
       propertyPath: _roofLayers.m_Bits

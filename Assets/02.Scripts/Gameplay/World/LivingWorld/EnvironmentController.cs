@@ -16,6 +16,14 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         [SerializeField] private EnvironmentEffects _effects;
         [SerializeField] private Transform _observer;
         private Transform _regionObserver;
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN)
+        public Transform FilmObserver { get; set; }
+        private Transform ViewObserver => FilmObserver ? FilmObserver : _observer;
+        private Transform RegionObserver => FilmObserver ? FilmObserver : _regionObserver;
+#else
+        private Transform ViewObserver => _observer;
+        private Transform RegionObserver => _regionObserver;
+#endif
         private EnvironmentSchedule.PrecipitationRegion _region;
         private EnvironmentSchedule.Sample _scheduledWeather;
         [SerializeField] private Transform _rainAnchor;
@@ -37,11 +45,11 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         private readonly EnvironmentShaderState _shaderState = new();
         private bool _hasOwnership, _hasFocus;
         private long _publishedMinute = -1;
-#if UNITY_EDITOR
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN)
         private bool _hasWeatherPreview;
         private EnvironmentSchedule.Sample _weatherPreview;
 
-        /// <summary>에셋과 저장 시각을 바꾸지 않고 에디터의 날씨 미리보기를 적용한다.</summary>
+        /// <summary>에셋을 바꾸지 않고 미리보기와 개발용 촬영에 사용할 날씨를 적용한다.</summary>
         public void SetWeatherPreview(EnvironmentSchedule.Sample sample)
         {
             if (_schedule == null) return;
@@ -61,6 +69,14 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             _hasWeatherPreview = true;
         }
 
+        public bool FilmSkyLightning(Vector3 cameraPosition, Vector3 direction)
+        {
+            if (!_hasWeatherPreview || !IsReady || !_effects || Current.Storm <= 0) return false;
+            _effects.FilmStrike(cameraPosition, direction, Current.Storm);
+            return true;
+        }
+
+#if UNITY_EDITOR
         /// <summary>명시적인 실제 낙뢰 시험은 정규 첫 표면·입력 경로를 사용한다.</summary>
         public bool TryRequestLightningAt(Vector3 worldPosition, out UPlayGround.Data.Save.EnvironmentLightningStrike strike)
         {
@@ -90,6 +106,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
         }
 
         /// <summary>시간표를 다시 사용하고 남은 미리보기 섬광과 천둥을 정리한다.</summary>
+#endif
         public void ClearWeatherPreview()
         {
             _hasWeatherPreview = false;
@@ -203,7 +220,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             if (!EvaluateAt(time.CurrentDay, time.MinuteOfDay)) return;
             bool worldLightning = _lightningProfile != null;
             worldLightning &= !HasRegionalPrecipitation || Current.Rain > 0;
-#if UNITY_EDITOR
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN)
             worldLightning &= !_hasWeatherPreview;
 #endif
             if (_effects != null) _effects.SetWorldLightning(worldLightning);
@@ -212,13 +229,14 @@ namespace UPlayGround.Gameplay.World.LivingWorld
                     (double)time.CurrentDay * 1440 + time.MinuteOfDay, Current.Storm, out var strike)
                 && _effects != null)
             {
-                _effects.PresentLightning(strike, _observer != null ? _observer.position : strike.Point, Current.Storm);
+                _effects.PresentLightning(strike, ViewObserver != null ? ViewObserver.position : strike.Point, Current.Storm);
                 _effects.PresentLightningContact(strike, _lightningProfile);
             }
             bool hasDialogue = Services.TryGet<IDialogueService>(out var dialogue) && dialogue.IsDialogueActive;
-            if (_observer != null && _rainAnchor != null) _rainAnchor.position = _observer.position + _rainOffset;
-            if (_effects != null) _effects.Apply(Current, _observer != null ? _observer.position : default,
-                _observer != null, _hasFocus || hasDialogue, HasRegionalPrecipitation);
+            var view = ViewObserver;
+            if (view != null && _rainAnchor != null) _rainAnchor.position = view.position + _rainOffset;
+            if (_effects != null) _effects.Apply(Current, view != null ? view.position : default,
+                view != null, _hasFocus || hasDialogue, HasRegionalPrecipitation);
         }
 
         private void LateUpdate()
@@ -255,7 +273,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
                 ClearPresentation();
                 return false;
             }
-#if UNITY_EDITOR
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN)
             if (_hasWeatherPreview) sample = _weatherPreview;
 #endif
             _scheduledWeather = sample;
@@ -263,7 +281,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
             if (HasRegionalPrecipitation)
             {
                 _shaderState.ApplyBuildingWeather(sample);
-                var observer = _regionObserver != null ? _regionObserver : _observer;
+                var observer = RegionObserver != null ? RegionObserver : ViewObserver;
                 if (observer != null) region = ResolveRegionAt(observer.position);
                 sample = EnvironmentSchedule.ApplyRegion(sample, region);
             }
@@ -300,7 +318,7 @@ namespace UPlayGround.Gameplay.World.LivingWorld
 
         private void OnDisable()
         {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN)
             _hasWeatherPreview = false;
 #endif
             if (Services.TryGet<IEnvironmentLightningService>(out var lightning)) lightning.SuspendLightning(_mapId);

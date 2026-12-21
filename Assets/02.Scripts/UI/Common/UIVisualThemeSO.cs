@@ -48,6 +48,23 @@ namespace UPlayGround.UI
         [SerializeField] private Sprite _hudInkHeader;
         [SerializeField] private Sprite _combatPanel;
         [SerializeField] private Sprite _modifierRing;
+        [SerializeField] private Sprite _breakIcon;
+        [SerializeField] private Sprite _chainUltimateIcon;
+        [SerializeField, Range(0f, 1f)] private float _chainIdleAlpha = .32f;
+        public float ChainIdleAlpha => _chainIdleAlpha;
+        [Header("소모품 원형 HUD")]
+        [SerializeField, Range(0f, 1f)] private float _quickSlotIdleAlpha = .45f;
+        [SerializeField, Range(0f, 1f)] private float _quickSlotCombatAlpha = .8f;
+        [SerializeField, Range(.5f, 1f)] private float _quickSlotIdleScale = .85f;
+        [SerializeField, Range(1f, 1.5f)] private float _quickSlotFocusScale = 1.15f;
+        [SerializeField, Range(0f, 1f)] private float _quickSlotLowHealth = .3f;
+        public float QuickSlotIdleAlpha => _quickSlotIdleAlpha;
+        public float QuickSlotCombatAlpha => _quickSlotCombatAlpha;
+        public float QuickSlotIdleScale => _quickSlotIdleScale;
+        public float QuickSlotFocusScale => _quickSlotFocusScale;
+        public float QuickSlotLowHealth => _quickSlotLowHealth;
+        public Sprite BreakIcon => _breakIcon;
+        public Sprite ChainUltimateIcon => _chainUltimateIcon;
         public Sprite CombatPanel => _combatPanel;
         public Sprite ModifierRing => _modifierRing;
         [Header("전투 HUD 채색과 물감 번짐")]

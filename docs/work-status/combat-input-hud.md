@@ -1,6 +1,28 @@
 # 공격과 스킬 HUD
 
+## 연쇄 초상 띠
+
+[4인 게임 화면](evidence/companion-combat/chain-finale/12_JointPortrait.png)에서 기존 캐릭터 컷인과 HUD 금선 먹선(`Img_HudInkStrip`)을 함께 사용한다. [합동 초상 셰이더](../../Assets/06.Shaders/JointPortrait.shader)로 눈매 중심의 사선 구도를 만들고, 2~4명 모두 높이를 화면의 최대 17%로 제한한다. 합류 시 앞선 얼굴은 그대로 보이고 새 얼굴만 들어온다. 마무리에는 금선을 밝힌 뒤 위로 걷는다. 단독 초상과 입력 경로는 유지한다.
+
+초상 띠·궁극기·파티 관련 EditMode 24/24 통과. 격리 Play 1366×768에서 2인·4인 합류와 마무리를 확인했다. 다른 화면비와 실물 패드·키보드로 전투 중 시야가 충분한지는 사용자 테스트 대기다. [조작권 복귀와 연쇄 영상](companion-combat.md#합동-마무리-거리-보정)
+
+## 소모품 퀵슬롯
+
+[UI 저작 규약](../../Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md)에 따라 [게임플레이 HUD](../../Assets/02.Scripts/UI/HUD/UI_HUD_GamePlay.cs)가 기존 [퀵슬롯 HUD](../../Assets/02.Scripts/UI/HUD/QuickSlot/UI_HUD_QuickSlot.cs)를 열고 닫는다. 입력 등록과 초기 물약 배정은 퀵슬롯에서만 처리한다. 좌측 원의 전투 중 지름은 우측의 75%(300), 아이콘 한 변은 60이다. 양쪽 원의 중심을 하단에서 226으로 맞추고 내부 그룹만 확대한다. UI 테스트 프로젝트 보조 컴파일과 두 테마의 탐험·전투·LT 확대 여백 계산 통과. 변경 후 실제 화면 가독성은 사용자 테스트 대기. 네 방향이 실제 십자키 방향과 일치하고 조합 버튼이 같을 때만 중앙에 공통 버튼을 표시한다. 그 외에는 각 칸에 현재 장치의 바인딩을 표시한다.
+
+[기본 입력](../../Assets/Resources/Input/PlayerInputActions.inputactions)은 패드 LT+십자키로 소모품 사용, 십자키 단독으로 파티 교체, LB로 가드한다. 키보드 F1~F4는 위·오른쪽·아래·왼쪽을 즉시 사용한다. 키보드 T는 스킬만 전환하며 소모품 사용 성공 시 해당 칸만 강조한다. 패드 LT는 양쪽 HUD를 강조한다. 사용자 재매핑은 유지한다.
+
+기본·청자 테마의 소모품 크기와 불투명도는 탐험 85%·45%, 전투 100%·80%, 패드 전환 키 유지 115%·100%다. 사용한 칸은 짧게 빛나며 패드에서 체력 30% 이하에서는 바로 쓸 수 있는 회복약에 금색 테두리를 표시한다. 모션 축소 시 확대를 생략한다.
+
+[인벤토리](../../Assets/02.Scripts/Manager/Item/InventoryManager.cs)는 효과 적용과 수량 차감 성공 후 [계열별 대기시간](../../Assets/02.Scripts/Data/Item/ConsumableCooldownGroupSO.cs)을 시작한다. [회복 물약 5종](../../Assets/10.Datas/Item/HealingPotionCooldown.asset)은 5초, [음식 2종](../../Assets/10.Datas/Item/FoodCooldown.asset)은 10초를 각각 공유한다. 계열 간에는 독립적이며 계열이 없으면 아이템 ID별로 처리한다. [저작 규칙](../../Assets/docs/guide/CONTENT_SYSTEM_AUTHORING_GUIDE.md)에 맞춰 편집기와 사냥 연결 도구를 갱신했다. 등록된 같은 계열 모두에 남은 초와 원형 게이지가 표시되고 사용한 칸만 빛난다. 소진된 칸은 비운다.
+
+[공유 대기시간 검사](../../Assets/Tests/EditMode/Content/RewardSystemDataTests.cs)를 추가했다. AI가 콘텐츠 테스트·데이터 편집기·Assembly-CSharp-Editor 보조 컴파일을 확인했다. 에셋 7개의 GUID와 시간을 읽어 Unity 데이터 객체를 대체한 Mono 검사에서 같은 계열 공유, 서로 다른 만료 시점, 초기화, 개별 대기와 0초를 확인했다. Unity가 플레이 전환 중이라 실제 에셋 로드와 EditMode 실행은 미확인이다. **사용자 테스트 대기**. 물약의 마지막 한 개를 사용한 직후 다른 등급으로 교체해도 남은 시간이 유지되고 음식은 바로 사용 가능한지, 실패 시 소모나 시간 연장이 없는지 확인한다.
+
+AI가 입력 파일과 생성 코드의 네 방향을 대조했다. UI 테스트·입력 테스트·UI 편집기 보조 컴파일 통과. [입력 중재 테스트](../../Assets/Tests/EditMode/Input/InputChordArbiterTests.cs) 중 십자키 조합과 단독 입력 두 건을 Mono에서 직접 실행해 통과했다. 키보드 단일 칸 강조와 대기 표시 변경 후 UI 테스트 프로젝트 보조 컴파일 통과(경고 33건, 오류 0건). Unity 상태가 최신으로 확인되지 않아 Test Runner 및 실화면은 미확인이다. **사용자 테스트 대기**. 키보드·패드 전환, 재매핑, 소모품 1회 소비와 파티 교체 분리, 저체력·재사용 대기·소진 시 강조 및 수량 가독성을 확인한다.
+
 ## 현재 상태
+
+대시를 아래로 옮기고 기존 점프 안내 자리를 오른쪽 상황별 안내로 사용한다. 점프 조작은 유지한다. 평상시에는 브레이크 방패·상호작용 키·브레이크 이름을 모두 불투명도 32%로 표시하고 클릭을 막는다. 브레이크가 가능하면 세 요소를 함께 밝힌다. 연쇄 입력이 열리면 네 검으로 바꾸고 한 번 확대해 복원한다. 키와 이름표는 고정하며 원형 시간 표시를 함께 둔다. 모션 축소 시 확대를 생략한다. [파티 연계 상태](companion-combat.md#파티-연계-연출). 배치 변경 당시 Unity EditMode `SkillSlotChargeEffectTests` 10/10 통과. 이후 기본·청자 테마에 깨진 방패와 네 방향에서 중앙으로 모이는 검격 전용 스프라이트를 연결했다. 플레이어를 포함한 최대 4인 파티를 상징하며, 26픽셀 축소 미리보기에서 네 검을 확인했다. [공격·강공격·대시·브레이크·연쇄 궁극기 비교](evidence/combat-input-hud/ContextIcons.png). UI 테스트 프로젝트 컴파일과 두 테마 GUID 대조 통과. 대기 중 키 바인딩·이름·공통 투명도·클릭 차단을 검사하도록 테스트를 갱신했다. UI·Editor·테스트 개별 컴파일 통과. Editor 상태 수신이 불안정해 변경 후 EditMode 검사는 미실행. 키보드·패드와 실화면 가독성은 사용자 테스트 대기.
 
 [플레이어 하단 HUD](../../Assets/03.Prefabs/UI/HUD/UI_HUD_PlayerInfo.prefab)는 480×22 체력 표시 폭을 유지하고 먹선 배경과 고정 마스크에 [비취색 재질](../../Assets/10.Datas/UI/HealthWater.mat)을 연결했다. [체력 셰이더](../../Assets/06.Shaders/UI/HealthWaterFunctions.hlsl)는 광택선을 없애고 청록과 연녹의 농담과 붓결을 원본 UV에 고정했다. 수치 뒤를 어둡게 하고 색 경계만 느리게 움직인다. 피해 잔상은 산호색, 수치는 19pt로 조정했다. [먹선 양끝 처리](../../Assets/02.Scripts/UI/HUD/UIHealthInkEdge.cs)는 체력 배경·마스크와 키 안내에만 오른쪽 끝을 반전해 적용한다. 체력 중앙의 입자를 덜고 붓결을 양끝에 집중했다.
 

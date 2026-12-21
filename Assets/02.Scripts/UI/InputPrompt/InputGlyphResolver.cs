@@ -157,6 +157,22 @@ namespace UPlayGround.UI.InputPrompt
             return BuildResult(action, bindingIndex, device, brand, glyphData);
         }
 
+        // 방향이 바뀐 재매핑은 십자 배치로 추론할 수 없으므로 전체 조합을 표시한다.
+        internal static string GetDirectionalModifier(InputAction action, string direction)
+        {
+            if (action == null) return null;
+            int root = FindBindingIndexForDevice(action, ActiveInputDevice.Gamepad);
+            var bindings = action.bindings;
+            if (root < 0 || !bindings[root].isComposite || root + 2 >= bindings.Count)
+                return null;
+
+            string path = bindings[root + 1].effectivePath;
+            return !string.IsNullOrEmpty(path)
+                && CollapseSharedModifier(action, root, path) == root + 2
+                && string.Equals(bindings[root + 2].effectivePath, direction, StringComparison.OrdinalIgnoreCase)
+                ? path : null;
+        }
+
         // 중앙에 표시한 전환키와 실제 경로가 같은 두 키 조합만 줄인다.
         private static int CollapseSharedModifier(InputAction action, int root, string sharedPath)
         {

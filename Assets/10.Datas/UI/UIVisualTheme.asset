@@ -37,6 +37,14 @@ MonoBehaviour:
   _captionSize: 18
   _hudInkHeader: {fileID: 21300000, guid: e28df1434a284269a92a7be09864d0cd, type: 3}
   _combatPanel: {fileID: 21300000, guid: ae8780637dfe4efbaf153045ee603bc5, type: 3}
+  _breakIcon: {fileID: 21300000, guid: 1659f8cee74c4534a1d2ba2e63cc85a8, type: 3}
+  _chainIdleAlpha: 0.32
+  _quickSlotIdleAlpha: 0.45
+  _quickSlotCombatAlpha: 0.8
+  _quickSlotIdleScale: 0.85
+  _quickSlotFocusScale: 1.15
+  _quickSlotLowHealth: 0.3
+  _chainUltimateIcon: {fileID: 21300000, guid: a74180fadf54495b89c5e51ef3a72d8e, type: 3}
   _modifierRing: {fileID: 21300000, guid: 4d6c0c630c314c229216633e69ed5076, type: 3}
   _skillLandscape: {fileID: 21300000, guid: bf20f21993a24c12afc53f506634fd7c, type: 3}
   _paintBloom: {fileID: 21300000, guid: c317bd8884cb49e3a125dfd3237a46a6, type: 3}

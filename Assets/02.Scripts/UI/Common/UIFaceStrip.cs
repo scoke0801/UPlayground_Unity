@@ -17,7 +17,8 @@ namespace UPlayGround.UI
         [SerializeField] private Image _face;
         [SerializeField] private Image _flash;
 
-        [SerializeField] private float _jointHeight = 0.26f;
+        [SerializeField] private float _jointHeight = 0.17f;
+        [SerializeField] private Material _jointPortrait;
         private readonly Image[] _slots = new Image[4];
         private Vector2 _soloMin, _soloMax;
         private bool _joint;
@@ -29,46 +30,37 @@ namespace UPlayGround.UI
             _joint = JointVisible = true;
             _soloMin = _panel.anchorMin;
             _soloMax = _panel.anchorMax;
-            _panel.anchorMin = new Vector2(.06f, .94f - _jointHeight);
-            _panel.anchorMax = new Vector2(.94f, .94f);
             _face.enabled = false;
-            float width = 1f / (request.FaceCount + .15f);
+            _background.enabled = false;
+            _flash.enabled = false;
+            // 칸을 기울인 여백만 겹친다. 참여자가 적을 때도 초상의 종횡비를 유지한다.
+            var parent = (RectTransform)_panel.parent;
+            float aspect = parent && parent.rect.height > 0 ? parent.rect.width / parent.rect.height : 16f / 9f;
+            const float stride = .832f;
+            float units = 1f + stride * (request.FaceCount - 1);
+            float height = Mathf.Min(_jointHeight, .82f * aspect / (units * 2.45f));
+            float halfWidth = units * height * 2.45f / aspect * .5f;
+            _panel.anchorMin = new Vector2(.5f - halfWidth, .957f - height);
+            _panel.anchorMax = new Vector2(.5f + halfWidth, .957f);
             for (int i = 0; i < request.FaceCount; i++)
             {
                 if (!_slots[i])
                 {
-                    var divider = new GameObject("Divider", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-                    divider.transform.SetParent(_panel, false);
-                    divider.raycastTarget = false;
-                    divider.color = new Color(.68f, .94f, 1f, .85f);
-                    var line = divider.rectTransform;
-                    line.anchorMin = new Vector2(i * width, 0f);
-                    line.anchorMax = new Vector2(i * width, 1f);
-                    line.sizeDelta = new Vector2(4f, 0f);
-                    line.localRotation = Quaternion.Euler(0f, 0f, -14f);
-                    _slots[i] = Instantiate(_face, _panel);
-                    _slots[i].name = "Joint" + i;
-                    _slots[i].enabled = true;
-                    _slots[i].rectTransform.sizeDelta = Vector2.zero;
-                    _slots[i].transform.SetAsLastSibling();
-                    _flash.transform.SetAsLastSibling();
-                    _dividers[i] = divider;
+                    var image = _slots[i] = Instantiate(_face, _panel);
+                    image.name = "Joint" + i;
+                    image.enabled = true;
+                    image.raycastTarget = false;
+                    image.preserveAspect = false;
+                    image.material = _jointPortrait;
+                    image.rectTransform.sizeDelta = Vector2.zero;
                 }
-                float start = i == 0 ? 0 : (i + .15f) * width;
-                var bar = _dividers[i].rectTransform;
-                bar.anchorMin = new Vector2(start, 0);
-                bar.anchorMax = new Vector2(start, 1);
-                bar.anchoredPosition = Vector2.zero;
-                _dividers[i].enabled = i > 0;
                 var slot = _slots[i];
                 slot.gameObject.SetActive(true);
                 slot.sprite = i switch { 0 => request.Face, 1 => request.Second, 2 => request.Third, _ => request.Fourth };
-                slot.rectTransform.anchorMin = new Vector2(start, 0);
-                slot.rectTransform.anchorMax = new Vector2((i + 1.15f) * width, 1);
+                slot.rectTransform.anchorMin = new Vector2(i * stride / units, 0f);
+                slot.rectTransform.anchorMax = new Vector2((i * stride + 1f) / units, 1f);
             }
         }
-
-        private readonly Image[] _dividers = new Image[4];
         private long _token;
         private Tween _timer;
         private bool _isDisposed;
@@ -92,7 +84,7 @@ namespace UPlayGround.UI
             if (request.FaceCount > 1)
             {
                 PrepareJoint(request);
-                duration += (request.FaceCount - 1) * request.FaceDelay;
+                duration += request.LastEntryDelay;
             }
             long token = Interlocked.Increment(ref _nextToken);
             _token = token;
@@ -132,11 +124,12 @@ namespace UPlayGround.UI
                 _panel.anchorMin = _soloMin;
                 _panel.anchorMax = _soloMax;
                 _face.enabled = true;
+                _background.enabled = true;
+                _flash.enabled = true;
                 for (int i = 0; i < _slots.Length && _slots[i]; i++)
                 {
                     _slots[i].sprite = null;
                     _slots[i].gameObject.SetActive(false);
-                    _dividers[i].enabled = false;
                 }
             }
             _token = 0;
@@ -175,7 +168,8 @@ namespace UPlayGround.UI
         {
             float entered = request.InDuration > 0f
                 ? Mathf.Clamp01(elapsed / request.InDuration) : 1f;
-            float holdEnd = request.InDuration + request.HoldDuration + (request.FaceCount - 1) * request.FaceDelay;
+            float holdEnd = request.InDuration + request.HoldDuration
+                + (request.FaceCount > 1 ? request.LastEntryDelay : 0f);
             float exited = elapsed >= holdEnd
                 ? (request.OutDuration > 0f
                     ? Mathf.Clamp01((elapsed - holdEnd) / request.OutDuration) : 1f)
@@ -193,13 +187,18 @@ namespace UPlayGround.UI
             // 합동 컷인은 한 패널 안에서 초상을 교체해 별도 타이머나 입력 잠금을 만들지 않는다.
             if (_joint)
             {
-                _panel.anchoredPosition = Vector2.left * (_panel.rect.width * exited);
+                _group.alpha = 1f - exited;
+                _panel.anchoredPosition = Vector2.up * (_panel.rect.height * .24f * exited * exited);
+                float glint = request.FlashDuration > 0f
+                    ? Mathf.Clamp01((elapsed - holdEnd + request.FlashDuration) / request.FlashDuration) : 0f;
                 for (int i = 0; i < request.FaceCount; i++)
                 {
-                    float t = Mathf.Clamp01((elapsed - i * request.FaceDelay) / Mathf.Max(.001f, request.InDuration));
-                    _slots[i].color = new Color(1, 1, 1, t);
-                    _slots[i].rectTransform.anchoredPosition = Vector2.left
-                        * (_slots[i].rectTransform.rect.width * Mathf.Pow(1 - t, 3));
+                    float t = i < request.SettledFaces ? 1f
+                        : Mathf.Clamp01((elapsed - request.EntryDelay(i)) / Mathf.Max(.001f, request.InDuration));
+                    // 셰이더의 청색 채널은 금선 밝기다. 기존 얼굴은 고정하고 새 칸만 짧게 밀어 넣는다.
+                    _slots[i].color = new Color(1f, 1f, 1f - Mathf.Max(1f - t, glint), t);
+                    _slots[i].rectTransform.anchoredPosition = Vector2.right
+                        * (_slots[i].rectTransform.rect.width * .16f * Mathf.Pow(1f - t, 3));
                 }
             }
             _face.rectTransform.localScale = Vector3.one

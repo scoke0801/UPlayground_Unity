@@ -21,6 +21,10 @@ namespace UPlayGround.UI.Tests
                 "Assets/03.Prefabs/UI/HUD/UIFrameRateDisplay.prefab").transform.Find("Panel").GetComponent<Image>();
             Assert.That(theme.CombatPanel, Is.Not.Null);
             Assert.That(theme.ModifierRing, Is.Not.Null);
+            Assert.That(theme.BreakIcon, Is.Not.Null);
+            Assert.That(theme.ChainUltimateIcon, Is.Not.Null);
+            Assert.That(theme.BreakIcon.name, Is.EqualTo("HudBreak"));
+            Assert.That(theme.ChainUltimateIcon.name, Is.EqualTo("HudChainUltimate"));
             Assert.That(theme.SkillLandscape, Is.Not.Null);
             Assert.That(theme.SkillLandscape, Is.Not.SameAs(theme.CombatPanel));
             Assert.That(theme.PaintBloom, Is.Not.Null);
@@ -141,10 +145,81 @@ namespace UPlayGround.UI.Tests
             finally { Object.DestroyImmediate(parent); }
         }
 
+        [Test]
+        public void 대기_중에도_브레이크_방패와_키와_이름이_함께_흐리게_남는다()
+        {
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/UI/HUD/Skill/UI_HUD_Skill.prefab");
+            var theme = UnityEditor.AssetDatabase.LoadAssetAtPath<UIVisualThemeSO>(
+                "Assets/10.Datas/UI/UIVisualTheme.asset");
+            var parent = new GameObject("연쇄 안내 검사", typeof(RectTransform));
+            parent.SetActive(false);
+            try
+            {
+                var root = Object.Instantiate(prefab, parent.transform);
+                var slot = System.Array.Find(root.GetComponentsInChildren<UISkillSlot>(true),
+                    item => item.Token == ComboInputToken.Jump);
+                const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
+                var idle = typeof(UISkillSlot).GetMethod("SetContextIdle", flags);
+                var group = (CanvasGroup)typeof(UISkillSlot).GetField("_dimGroup", flags).GetValue(slot);
+                var key = slot.transform.Find("KeyCap").gameObject;
+                var hud = root.GetComponent<UI_HUD_Skill>();
+                typeof(UI_HUD_Skill).GetField("_contextSlot", flags).SetValue(hud, slot);
+                typeof(UI_HUD_Skill).GetMethod("SetContextPrompt", flags).Invoke(hud, new object[] { null, theme });
+                typeof(UISkillSlot).GetMethod("SetStateAlpha", flags).Invoke(slot, new object[] { 1f });
+                slot.SetLayerVisible(false);
+                Assert.That(group.alpha, Is.Zero);
+                slot.SetLayerVisible(true);
+                Assert.That(group.alpha, Is.EqualTo(theme.ChainIdleAlpha).And.InRange(.01f, .99f));
+                var icon = (Image)typeof(UISkillSlot).GetField("_iconImage", flags).GetValue(slot);
+                Assert.That(icon.sprite, Is.SameAs(theme.BreakIcon));
+                Assert.That(group.blocksRaycasts, Is.False);
+                Assert.That(key.activeSelf, Is.True);
+                var prompt = key.GetComponent<UIInputPromptIcon>();
+                Assert.That(typeof(UIInputPromptIcon).GetField("_actionName", flags).GetValue(prompt),
+                    Is.EqualTo(UPlayGround.InputDefine.PlayerAction.Interact));
+                var label = (TMPro.TextMeshProUGUI)typeof(UISkillSlot).GetField("_labelText", flags).GetValue(slot);
+                Assert.That(label.enabled, Is.True);
+                Assert.That(label.text, Is.EqualTo("브레이크"));
+                Assert.That(key.transform.IsChildOf(group.transform), Is.True);
+                Assert.That(label.transform.IsChildOf(group.transform), Is.True);
+                idle.Invoke(slot, new object[] { false, theme });
+                Assert.That(group.alpha, Is.EqualTo(1f));
+                Assert.That(group.blocksRaycasts, Is.True);
+                Assert.That(key.activeSelf, Is.True);
+            }
+            finally { Object.DestroyImmediate(parent); }
+        }
+
+        [Test]
+        public void 대시는_아래에_상황별_안내는_오른쪽에_둔다()
+        {
+            var center = Vector2.Scale(UI_HUD_Skill.CombatHudSize, new Vector2(-.5f, .5f));
+            var dash = UI_HUD_Skill.SlotPosition(ComboInputToken.Dash) - center;
+            var prompt = UI_HUD_Skill.SlotPosition(ComboInputToken.Jump) - center;
+            Assert.That(dash.x, Is.Zero);
+            Assert.That(dash.y, Is.LessThan(0));
+            Assert.That(prompt.x, Is.GreaterThan(0));
+            Assert.That(prompt.y, Is.Zero);
+        }
+
+        [Test]
+        public void 연쇄_대기와_완주_인원별_보상은_파티_설정을_따른다()
+        {
+            var rules = UnityEditor.AssetDatabase.LoadAssetAtPath<UPlayGround.Data.Party.PartyConfigSO>(
+                "Assets/10.Datas/Party/PartyConfig.asset").companions;
+            Assert.That(rules.chainWindowSeconds, Is.Positive);
+            Assert.That(rules.chainTimeScale, Is.InRange(.001f, .999f));
+            Assert.That(rules.burstRadius, Is.Positive);
+            Assert.That(rules.BurstMultiplier(1), Is.Zero);
+            for (int count = 2; count <= 4; count++)
+                Assert.That(rules.BurstMultiplier(count), Is.GreaterThan(rules.BurstMultiplier(count - 1)));
+        }
+
         [TestCase(ComboInputToken.LightAttack, ComboInputToken.Skill1)]
         [TestCase(ComboInputToken.HeavyAttack, ComboInputToken.Equipped2)]
-        [TestCase(ComboInputToken.Dash, ComboInputToken.Equipped3)]
-        [TestCase(ComboInputToken.Jump, ComboInputToken.Equipped4)]
+        [TestCase(ComboInputToken.Dash, ComboInputToken.Equipped4)]
+        [TestCase(ComboInputToken.Jump, ComboInputToken.Equipped3)]
         public void 조합키를_눌러도_슬롯이_이동하지_않는다(ComboInputToken normal, ComboInputToken skill)
         {
             Assert.That(UI_HUD_Skill.SlotPosition(normal), Is.Not.EqualTo(Vector2.zero));

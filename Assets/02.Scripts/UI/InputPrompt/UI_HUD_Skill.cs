@@ -113,7 +113,6 @@ namespace UPlayGround.UI.InputPrompt
 
             RegisterSkillInput(input, PlayerAction.Attack, OnLightAttack);
             RegisterSkillInput(input, PlayerAction.HeavyAttack, OnHeavyAttack);
-            RegisterSkillInput(input, PlayerAction.Jump, OnJump);
             RegisterSkillInput(input, PlayerAction.Dash, OnDash);
             RegisterSkillInput(input, PlayerAction.SkillAbility, OnAbility);
             RegisterSkillInput(input, PlayerAction.SkillAbility2, OnAbility2);
@@ -131,7 +130,6 @@ namespace UPlayGround.UI.InputPrompt
 
             UnRegisterSkillInput(input, PlayerAction.Attack, OnLightAttack);
             UnRegisterSkillInput(input, PlayerAction.HeavyAttack, OnHeavyAttack);
-            UnRegisterSkillInput(input, PlayerAction.Jump, OnJump);
             UnRegisterSkillInput(input, PlayerAction.Dash, OnDash);
             UnRegisterSkillInput(input, PlayerAction.SkillAbility, OnAbility);
             UnRegisterSkillInput(input, PlayerAction.SkillAbility2, OnAbility2);
@@ -318,16 +316,62 @@ namespace UPlayGround.UI.InputPrompt
             RefreshLayer(true);
         }
 
+        // 기존 프리팹의 점프 칸을 상황별 안내로 재사용한다. 실제 점프 입력은 유지한다.
+        private string _contextAction;
+        private UISkillSlot _contextSlot;
+        private Sprite _breakIcon, _chainIcon;
+        private UnityEngine.UI.Image _chainRing;
+
+        private void SetContextPrompt(string action, UIVisualThemeSO theme)
+        {
+            _contextAction = action;
+            if (_contextSlot == null) return;
+            bool chain = action == PlayerAction.SkillUltimate;
+            _contextSlot.SetContextIdle(action == null, theme);
+            _contextSlot.KeyIcon?.SetAction(InputMapNames.PlayerAction, action ?? PlayerAction.Interact);
+            _contextSlot.SetDefaultLabel(chain ? "연쇄 궁극기" : "브레이크");
+            // 연쇄 대기에서는 누르면 나설 동료의 얼굴을 보여 줘 누구에게 넘길지 바로 읽히게 한다.
+            Sprite nextFace = chain ? _player?.UltimateChainNextFace : null;
+            Sprite icon = nextFace != null ? nextFace : chain ? theme?.ChainUltimateIcon : theme?.BreakIcon;
+            _contextSlot.SetIcon(icon != null ? icon : (chain ? _chainIcon : _breakIcon), nextFace != null);
+            if (_chainRing == null && chain && theme != null && theme.ModifierRing != null)
+            {
+                _chainRing = new GameObject("ChainTimer", typeof(RectTransform), typeof(UnityEngine.UI.Image))
+                    .GetComponent<UnityEngine.UI.Image>();
+                _chainRing.rectTransform.SetParent(_contextSlot.transform, false);
+                _chainRing.rectTransform.sizeDelta = Vector2.one * 64f;
+                _chainRing.sprite = theme.ModifierRing;
+                _chainRing.raycastTarget = false;
+                _chainRing.type = UnityEngine.UI.Image.Type.Filled;
+                _chainRing.fillMethod = UnityEngine.UI.Image.FillMethod.Radial360;
+                _chainRing.fillOrigin = (int)UnityEngine.UI.Image.Origin360.Top;
+            }
+            if (_chainRing != null)
+            {
+                _chainRing.enabled = chain;
+                _chainRing.fillAmount = chain ? _player.UltimateWindowRemaining : 0f;
+            }
+        }
+
         private void RefreshLayer(bool force = false)
         {
             bool held = _skillModifier != null && _skillModifier.IsPressed()
                 && _layoutInput.CurrentLayer == InputLayer.Level_0
                 && !_layoutInput.IsPlayerActionInputSuppressed && !_layoutInput.IsRebindCaptureActive;
-            if (!force && held == _showSkills) return;
+            bool chain = _player != null && _player.UltimateWindowRemaining > 0f;
+            if (chain) held = false;
+            string action = chain ? PlayerAction.SkillUltimate :
+                !held && _player != null && !_player.UltimateChainActive && !_player.IsInputSuppressed
+                && _player.FindBreakTargetForInput() != null ? PlayerAction.Interact : null;
+            if (chain && _chainRing != null) _chainRing.fillAmount = _player.UltimateWindowRemaining;
+            if (!force && held == _showSkills && action == _contextAction) return;
 
+            bool layerChanged = held != _showSkills;
+            bool chainOpened = chain && _contextAction != PlayerAction.SkillUltimate;
             _showSkills = held;
             var theme = UIVisualThemeProvider.Current;
-            UpdateModifierPrompt(held, force, theme);
+            SetContextPrompt(action, theme);
+            if (force || layerChanged) UpdateModifierPrompt(held, force, theme);
             foreach (var slot in _slots)
             {
                 if (slot == null) continue;
@@ -335,7 +379,9 @@ namespace UPlayGround.UI.InputPrompt
                     rect.anchoredPosition = SlotPosition(slot.Token);
                 bool visible = SlotPosition(slot.Token) != Vector2.zero && IsSkillSlot(slot.Token) == held;
                 slot.SetLayerVisible(visible);
-                if (visible && !force) slot.PlayLayerEntry(theme);
+                if (!visible) continue;
+                if (slot == _contextSlot && chainOpened) slot.PlayChainReady();
+                else if (!force && (slot == _contextSlot ? action != null : layerChanged)) slot.PlayLayerEntry(theme);
             }
         }
 
@@ -350,8 +396,8 @@ namespace UPlayGround.UI.InputPrompt
         {
             ComboInputToken.LightAttack or ComboInputToken.Skill1 => PanelCenter + Vector2.left * 112,
             ComboInputToken.HeavyAttack or ComboInputToken.Equipped2 => PanelCenter + Vector2.up * 106,
-            ComboInputToken.Dash or ComboInputToken.Equipped3 => PanelCenter + Vector2.right * 112,
-            ComboInputToken.Jump or ComboInputToken.Equipped4 => PanelCenter + Vector2.down * 106,
+            ComboInputToken.Jump or ComboInputToken.Equipped3 => PanelCenter + Vector2.right * 112,
+            ComboInputToken.Dash or ComboInputToken.Equipped4 => PanelCenter + Vector2.down * 106,
             _ => Vector2.zero,
         };
 
@@ -403,8 +449,7 @@ namespace UPlayGround.UI.InputPrompt
         private void OnHeavyAttack(InputAction.CallbackContext context) =>
             PlayUseFeedback(ComboInputToken.HeavyAttack);
 
-        private void OnJump(InputAction.CallbackContext context) =>
-            PlayUseFeedback(ComboInputToken.Jump);
+
 
         private void OnDash(InputAction.CallbackContext context) =>
             PlayUseFeedback(ComboInputToken.Dash);
@@ -435,6 +480,13 @@ namespace UPlayGround.UI.InputPrompt
         {
             if (_player == null || slot == null)
                 return;
+
+            if (slot == _contextSlot)
+            {
+                RefreshLayer();
+                if (_contextAction != null) _layoutInput?.TryPerformPlayerAction(_contextAction);
+                return;
+            }
 
             if (!ComboTokenInput.TryGetAction(slot.Token, out _, out string actionName, out _))
                 return;
@@ -477,6 +529,7 @@ namespace UPlayGround.UI.InputPrompt
             }
 
             // 대시 슬롯의 쿨타임 소스를 이동 컨트롤러에 배선(게이지와 무관).
+            RefreshLayer(true);
             WireDashCooldownSource();
             if (_movement != null)
                 _movement.OnDashCooldownChanged += OnDashCooldownChanged;
@@ -630,6 +683,7 @@ namespace UPlayGround.UI.InputPrompt
             {
                 var slot = _slots[i];
                 if (slot == null) continue;
+                if (slot == _contextSlot) continue;
                 string hintLabel = GetHintLabel(slot.Token);
                 slot.SetComboHint(!string.IsNullOrEmpty(hintLabel));
                 slot.SetHintLabel(hintLabel);
@@ -696,7 +750,14 @@ namespace UPlayGround.UI.InputPrompt
             EnsureEquippedSlot(ComboInputToken.Equipped4, PlayerAction.SkillAbility4);
 
             for (int i = 0; i < _slots.Count; i++)
-                _slots[i]?.SetClickHandler(OnSlotClicked);
+            {
+                var slot = _slots[i];
+                if (slot == null) continue;
+                slot.SetClickHandler(OnSlotClicked);
+                if (slot.Token == ComboInputToken.Jump) _contextSlot = slot;
+                if (slot.Token == ComboInputToken.HeavyAttack) _breakIcon = slot.DefaultIcon;
+                if (slot.Token == ComboInputToken.Skill1) _chainIcon = slot.DefaultIcon;
+            }
         }
 
         private void EnsureEquippedSlot(ComboInputToken token, string action)

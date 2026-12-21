@@ -68,6 +68,7 @@ namespace UPlayGround.UI.InputPrompt
         // OnDisable에서 안전하게 구독 해제하기 위해 캐시. (Instance getter는 null이면 새로 생성하므로 직접 호출 금지)
         private IInputService _inputManager;
         private string _sharedModifier;
+        private bool _showModifierOnly;
         private readonly List<UIInputPromptGlyphItem> _comboPool = new();
         public bool IsVisible { get; private set; }
 
@@ -126,6 +127,12 @@ namespace UPlayGround.UI.InputPrompt
             Refresh();
         }
 
+        internal void SetModifierOnly(bool modifierOnly)
+        {
+            _showModifierOnly = modifierOnly;
+            Refresh();
+        }
+
         public void Refresh()
         {
             if (_inputManager == null)
@@ -146,7 +153,9 @@ namespace UPlayGround.UI.InputPrompt
                 return;
 
             bool canRenderCombo = result.Count > 1 && _comboContainer != null && _comboItemTemplate != null;
-            if (canRenderCombo)
+            if (_showModifierOnly && result.Count == 2)
+                RenderSingle(result.Primary);
+            else if (canRenderCombo)
                 RenderCombo(result.Parts);
             else if (result.Count > 1 && _fallbackLabel != null)
                 RenderComboFallback(result);

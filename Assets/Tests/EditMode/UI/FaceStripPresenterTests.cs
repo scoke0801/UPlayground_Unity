@@ -41,6 +41,36 @@ namespace UPlayGround.UI.Tests
             UnityEngine.Object.DestroyImmediate(_sprite);
         }
 
+        [Test]
+        public void 연쇄_합류_띠는_앞선_얼굴을_그대로_두고_새_얼굴만_늦게_들인다()
+        {
+            var request = new FaceStripRequest(_sprite, Color.blue, .12f, .6f, .16f, .1f, 0f, 0f,
+                _sprite, _sprite, null, 2);
+            Assert.That(request.SettledFaces, Is.EqualTo(2));
+            Assert.That(request.EntryDelay(0), Is.Zero);
+            Assert.That(request.EntryDelay(1), Is.Zero);
+            Assert.That(request.EntryDelay(2), Is.EqualTo(.1f).Within(1e-5f));
+
+            _strip.Show(request);
+            Assert.That(_group.alpha, Is.EqualTo(1f), "합류 시 기존 얼굴은 다시 페이드인하지 않는다");
+            Assert.That(_root.transform.Find("_background").GetComponent<Image>().enabled, Is.False);
+            typeof(UIFaceStrip).GetMethod("ApplyFrame", BindingFlags.Instance | BindingFlags.NonPublic)
+                .Invoke(_strip, new object[] { request, .05f });
+            Assert.That(_root.transform.Find("Joint0").GetComponent<Image>().color.a, Is.EqualTo(1f));
+            Assert.That(_root.transform.Find("Joint1").GetComponent<Image>().color.a, Is.EqualTo(1f));
+            Assert.That(_root.transform.Find("Joint2").GetComponent<Image>().color.a, Is.Zero, "새 얼굴은 아직 들어오지 않았다");
+        }
+
+        [Test]
+        public void 자리_잡은_얼굴_수는_새_얼굴을_하나_이상_남긴다()
+        {
+            var solo = new FaceStripRequest(_sprite, Color.blue, .12f, .6f, .16f, .1f, 0f, 0f, settledFaces: 3);
+            Assert.That(solo.SettledFaces, Is.Zero);
+            var pair = new FaceStripRequest(_sprite, Color.blue, .12f, .6f, .16f, .1f, 0f, 0f, _sprite, settledFaces: 5);
+            Assert.That(pair.SettledFaces, Is.EqualTo(1));
+            Assert.That(pair.LastEntryDelay, Is.EqualTo(.1f).Within(1e-5f));
+        }
+
         [TestCase(2)]
         [TestCase(3)]
         [TestCase(4)]
@@ -60,6 +90,8 @@ namespace UPlayGround.UI.Tests
             }
             _strip.Hide(token);
             Assert.That(_root.transform.Find("Joint0").gameObject.activeSelf, Is.False);
+            Assert.That(_root.transform.Find("_background").GetComponent<Image>().enabled, Is.True);
+            Assert.That(_root.transform.Find("_flash").GetComponent<Image>().enabled, Is.True);
         }
 
         private FaceStripRequest Request => new FaceStripRequest(

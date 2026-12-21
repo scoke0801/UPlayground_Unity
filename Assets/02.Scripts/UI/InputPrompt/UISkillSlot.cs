@@ -85,6 +85,7 @@ namespace UPlayGround.UI.InputPrompt
         [SerializeField] private float _overlayDuration = 0.25f;
 
         public ComboInputToken Token => _token;
+        internal Sprite DefaultIcon => _icon;
         internal UIInputPromptIcon KeyIcon => _keyIcon;
         internal TextMeshProUGUI Label => _labelText;
         internal string SharedModifier { get; set; }
@@ -165,6 +166,23 @@ namespace UPlayGround.UI.InputPrompt
         private bool _unavailable;
         private bool _layerVisible = true;
         private float _stateAlpha = 1f;
+        private bool _contextIdle;
+        private float _contextAlpha = 1f;
+
+        // 슬롯 전체에 같은 투명도를 적용해 대기 중에도 키와 이름을 함께 읽을 수 있게 한다.
+        internal void SetContextIdle(bool idle, UIVisualThemeSO theme)
+        {
+            _contextIdle = idle;
+            _contextAlpha = idle ? theme?.ChainIdleAlpha ?? _dimAlpha : 1f;
+            if (idle) _entryTween?.Kill(true);
+            SetLayerVisible(_layerVisible);
+        }
+
+        internal void PlayChainReady()
+        {
+            if (!_contextIdle && CanAnimate && _iconImage != null)
+                Punch(ref _entryTween, _iconImage.rectTransform, _readyPunch, _readyDuration);
+        }
 
         // 숨긴 동안에도 쿨다운과 키 표시를 갱신해 전환 첫 프레임부터 정확한 상태를 보여 준다.
         public void SetLayerVisible(bool visible)
@@ -176,8 +194,8 @@ namespace UPlayGround.UI.InputPrompt
             }
             _layerVisible = visible;
             if (_dimGroup == null) return;
-            _dimGroup.blocksRaycasts = visible && !_unavailable;
-            _dimGroup.alpha = visible ? _stateAlpha : 0f;
+            _dimGroup.blocksRaycasts = visible && !_unavailable && !_contextIdle;
+            _dimGroup.alpha = visible ? _stateAlpha * _contextAlpha : 0f;
         }
 
         private void SetStateAlpha(float alpha)
@@ -193,7 +211,7 @@ namespace UPlayGround.UI.InputPrompt
 
         public void OnPointerClick(PointerEventData eventData)
         {
-            if (_unavailable || !_layerVisible || eventData.button != PointerEventData.InputButton.Left)
+            if (_contextIdle || _unavailable || !_layerVisible || eventData.button != PointerEventData.InputButton.Left)
                 return;
 
             _clickHandler?.Invoke(this);
@@ -272,11 +290,18 @@ namespace UPlayGround.UI.InputPrompt
 
         public void SetPresentationIcon(Sprite icon) => SetIcon(icon != null ? icon : _icon);
 
-        public void SetIcon(Sprite icon)
+        public void SetIcon(Sprite icon) => SetIcon(icon, false);
+
+        private bool? _iconDefaultPreserveAspect;
+
+        /// <summary>초상처럼 비율이 정사각형이 아닌 그림은 비율을 유지해 찌그러지지 않게 한다.</summary>
+        public void SetIcon(Sprite icon, bool preserveAspect)
         {
             if (_iconImage == null)
                 return;
+            _iconDefaultPreserveAspect ??= _iconImage.preserveAspect;
             _iconImage.sprite = icon;
+            _iconImage.preserveAspect = preserveAspect || _iconDefaultPreserveAspect.Value;
             RefreshIconVisibility();
         }
 

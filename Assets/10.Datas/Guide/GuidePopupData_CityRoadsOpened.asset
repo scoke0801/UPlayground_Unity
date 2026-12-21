@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   _pages:
   - _mediaType: 0
-    _image: {fileID: 21300000, guid: 8dd2e4f91e6af489990c8ad79bd3dd4e, type: 3}
+    _image: {fileID: 21300000, guid: a7c45be5d6204d7ab590c61218e5b23d, type: 3}
     _video: {fileID: 0}
     _loopVideo: 0
     _title: "마을 밖으로 이어진 길"

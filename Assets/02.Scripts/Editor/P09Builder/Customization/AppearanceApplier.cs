@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using P09.Modular.Humanoid.Data;
+using UnityEditor;
 using UnityEngine;
 
 namespace UPlayGround.Editor.P09Builder
@@ -94,7 +95,49 @@ namespace UPlayGround.Editor.P09Builder
             }
             // 전용 프로파일과 교체 얼굴이 남긴 공용 재질까지 마지막에 한 번 처리한다.
             standard.Apply(prefabRoot);
+            ApplyHeadwear(allTransforms, rootTransform);
         }
+
+        // 슬롯과 본 배열은 유지한다. 미착용 장비까지 연결하면 주민마다 모든 모자와 원단이 로드된다.
+        private static void ApplyHeadwear(Transform[] transforms, Transform root)
+        {
+            const string folder = "Assets/08.Models/Equipment/P09Millinery/";
+            const string sourceGuid = "e5da2379dc44b4e4d9a3b9a9eac5e5b9";
+            foreach (var part in transforms)
+            {
+                if (!part || !part.gameObject.activeSelf || !part.name.EndsWith("_Head", System.StringComparison.Ordinal))
+                    continue;
+                var parent = part.parent;
+                while (parent && parent != root && parent.gameObject.activeSelf)
+                    parent = parent.parent;
+                if (parent != root || !part.TryGetComponent(out SkinnedMeshRenderer renderer))
+                    continue;
+
+                var match = HeadwearName.Match(part.name);
+                if (!match.Success) continue;
+                string meshPath = folder + part.name + ".asset";
+                string sourcePath = AssetDatabase.GetAssetPath(renderer.sharedMesh);
+                if (sourcePath != meshPath && AssetDatabase.AssetPathToGUID(sourcePath) != sourceGuid)
+                    continue; // 별도 제작한 외형은 보존한다.
+
+                var mesh = AssetDatabase.LoadAssetAtPath<Mesh>(meshPath);
+                var prop = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Hat" + match.Groups[1].Value + ".prefab");
+                var material = prop ? prop.GetComponent<MeshRenderer>()?.sharedMaterial : null;
+                var bones = renderer.bones;
+                if (!mesh || !material || !material.mainTexture || mesh.bindposeCount != bones.Length ||
+                    bones.Length <= 6 || !bones[6] || bones[6].name != "Head")
+                    throw new System.InvalidOperationException($"P09 머리 장비 또는 머리 본 연결 오류: {part.name}");
+
+                renderer.sharedMesh = mesh;
+                renderer.sharedMaterial = material;
+                // 기존 끈의 사전 계산 데이터는 구매 메시의 정점 번호에만 유효하다.
+                var pendant = part.Find("Physics_Pend");
+                if (pendant) pendant.gameObject.SetActive(false);
+            }
+        }
+
+        private static readonly Regex HeadwearName =
+            new Regex(@"^(?:Male|Fem)_Armor_0(0[2-9]|1[0-2])_Head$", RegexOptions.Compiled);
 
         // 성별 그룹 토글: 베이스 프리팹 안의 "Male" / "Female" 최상위 그룹을 선택된 성별에 맞게 활성화한다.
         // - Male 선택: "Male" 활성, "Female" 비활성. (반대편 그룹 안의 모든 자식 메시도 함께 꺼짐.)

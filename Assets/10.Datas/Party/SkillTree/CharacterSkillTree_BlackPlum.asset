@@ -1,0 +1,616 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8020801c51a4a5aa58d9cf7f5c10101, type: 3}
+  m_Name: CharacterSkillTree_BlackPlum
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
+  characterType: 14
+  skillTreeVersion: 2
+  nodeIdMigrations: []
+  initiallyUnlockedLightComboCount: 6
+  initiallyUnlockedHeavyComboCount: 3
+  nodes:
+  - nodeId: BlackPlum.Attack.FlowingSixth
+    displayNameKey: "\uC774\uC5B4\uC9C0\uB294 \uC5EC\uC12F\uC9F8 \uCE7C"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uC5EC\uC12F \uBC88\uC9F8
+      \uB3D9\uC791\uC774 \uC5F4\uB9B0\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -60}
+    effects:
+    - rid: 9100000000000000007
+  - nodeId: BlackPlum.Special.DrawnBlade
+    displayNameKey: "\uBC1C\uB3C4"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "검은 매화\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 9100000000000000010
+  - nodeId: BlackPlum.Special.Rush
+    displayNameKey: "\uC9C8\uD48D \uC774\uC5F0"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uCC98\uC74C\uBD80\uD130 \uC0AC\uC6A9 \uAC00\uB2A5"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 0}
+    effects:
+    - rid: 8804563990568239268
+  - nodeId: BlackPlum.Special.Ultimate
+    displayNameKey: "\uCC9C\uAC80\uC758 \uACBD\uC9C0"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 0}
+    effects:
+    - rid: 9100000000000000014
+  - nodeId: BlackPlum.Survival.Vitality
+    displayNameKey: "\uAC15\uAC74\uD55C \uBAB8"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 20
+      \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 4
+    legacyRankLimit: 20
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 300}
+    effects:
+    - rid: 9100000000000000001
+  - nodeId: BlackPlum.Survival.Endurance
+    displayNameKey: "\uC9C0\uCE58\uC9C0 \uC54A\uB294 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      5 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 3
+    legacyRankLimit: 20
+    requiredNodeIds:
+    - BlackPlum.Survival.Vitality
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 360}
+    effects:
+    - rid: 9100000000000000002
+  - nodeId: BlackPlum.Survival.EvasionRhythm
+    displayNameKey: "\uD68C\uD53C\uC758 \uB9AC\uB4EC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C\uAC00 \uB05D\uB09C \uB4A4 \uB2E4\uC2DC \uC6C0\uC9C1\uC77C
+      \uC218 \uC788\uB294 \uAC04\uACA9\uC744 \uB7AD\uD06C\uB9C8\uB2E4 8% \uC904\uC778\uB2E4."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 3
+    legacyRankLimit: 5
+    requiredNodeIds:
+    - BlackPlum.Survival.Vitality
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 240}
+    effects:
+    - rid: 9100000000000000003
+  - nodeId: BlackPlum.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Survival.Endurance
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 360}
+    effects:
+    - rid: 8804563990568239269
+  - nodeId: BlackPlum.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Survival.EvasionRhythm
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239270
+  - nodeId: BlackPlum.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239271
+  - nodeId: BlackPlum.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239272
+  - nodeId: BlackPlum.Survival.FocusedEvasion
+    displayNameKey: "\uCC30\uB098\uC758 \uC9D1\uC911"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uC644\uBCBD\uD55C \uD68C\uD53C\uC5D0 \uC131\uACF5\uD558\uBA74
+      \uC7A0\uC2DC \uACF5\uACA9\uB825\uC774 \uAC15\uD654\uB41C\uB2E4."
+    icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Survival.Recover
+    - BlackPlum.Survival.Step
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 300}
+    effects:
+    - rid: 9100000000000000004
+  - nodeId: BlackPlum.Attack.SharpenedEdge
+    displayNameKey: "\uBCBC\uB9B0 \uCE7C\uB0A0"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 4
+    legacyRankLimit: 20
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 0}
+    effects:
+    - rid: 9100000000000000005
+  - nodeId: BlackPlum.Attack.KeenEye
+    displayNameKey: "\uC608\uB9AC\uD55C \uB208"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 3
+    legacyRankLimit: 20
+    requiredNodeIds:
+    - BlackPlum.Attack.SharpenedEdge
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 60}
+    effects:
+    - rid: 9100000000000000006
+  - nodeId: BlackPlum.Attack.FlowingNinth
+    displayNameKey: "\uCC30\uB098\uC758 \uC77C\uACA9"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uB4A4 \uBC15\uC790\uC5D0 \uB9DE\uCDB0 \uAC15\uACF5\uACA9\uC744
+      \uB204\uB974\uBA74 \uB9C8\uBB34\uB9AC\uAC00 \uAC15\uD574\uC9C4\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Attack.SharpenedEdge
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -60}
+    effects:
+    - rid: 9100000000000000008
+  - nodeId: BlackPlum.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Attack.KeenEye
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 60}
+    effects:
+    - rid: 8804563990568239273
+  - nodeId: BlackPlum.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Attack.FlowingNinth
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -60}
+    effects:
+    - rid: 8804563990568239274
+  - nodeId: BlackPlum.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 60}
+    effects:
+    - rid: 8804563990568239275
+  - nodeId: BlackPlum.Attack.Pressure
+    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Attack.Tempo
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8804563990568239276
+  - nodeId: BlackPlum.Attack.HeavyFinisher
+    displayNameKey: "\uAC11\uC637 \uAC00\uB974\uAE30"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC138 \uBC88 \uB4A4 \uAC15\uACF5\uACA9\uC73C\uB85C
+      \uC801\uC758 \uBC29\uC5B4\uB97C \uBB34\uB108\uB728\uB9B0\uB2E4."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Attack.Edge
+    - BlackPlum.Attack.Pressure
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 0}
+    effects:
+    - rid: 9100000000000000009
+  - nodeId: BlackPlum.Special.ShortBreath
+    displayNameKey: "\uC12C\uAD11\uB09C\uBB34"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC12C\uAD11\uB09C\uBB34 \uC2B5\uB4DD \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9
+      \uB300\uAE30 -4%"
+    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 9100000000000000012
+    - rid: 8804563943153729688
+  - nodeId: BlackPlum.Special.StormEdge
+    displayNameKey: "\uD30C\uC1C4\uCC38"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD30C\uC1C4\uCC38 \uC2B5\uB4DD \xB7 \uC2A4\uD0AC \uD53C\uD574
+      +8%"
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Special.ShortBreath
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -240}
+    effects:
+    - rid: 9100000000000000011
+    - rid: 8804563943153729687
+  - nodeId: BlackPlum.Special.EfficientFlow
+    displayNameKey: "\uC2B9\uCC9C\uCC38"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC2B9\uCC9C\uCC38 \uC2B5\uB4DD \xB7 \uC2A4\uD0AC \uD53C\uD574
+      +5%"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Special.ShortBreath
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 9100000000000000013
+    - rid: 8804563943153729689
+  - nodeId: BlackPlum.Special.HeavenlyBlade
+    displayNameKey: "\uC74C\uC591\uCC38"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC74C\uC591\uCC38\uC744 \uBC30\uC6B4\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Special.StormEdge
+    - BlackPlum.Special.EfficientFlow
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -240}
+    effects:
+    - rid: 8804563943153729690
+  - nodeId: BlackPlum.Special.StormEdgeMastery
+    displayNameKey: "\uD3ED\uD48D\uC758 \uCE7C\uB05D"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC2A4\uD0AC \uD53C\uD574 +8%"
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 9
+    requiredNodeIds:
+    - BlackPlum.Special.EfficientFlow
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -360}
+    effects:
+    - rid: 8804563990568239277
+  - nodeId: BlackPlum.Special.ShortBreathMastery
+    displayNameKey: "\uC9E7\uC544\uC9C4 \uD638\uD761"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC2A4\uD0AC \uC7AC\uC0AC\uC6A9 \uB300\uAE30 -4%"
+    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 9
+    requiredNodeIds:
+    - BlackPlum.Special.HeavenlyBlade
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8804563990568239278
+  - nodeId: BlackPlum.Special.EfficientFlowMastery
+    displayNameKey: "\uAE4A\uC740 \uC0C1\uCC98"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC2A4\uD0AC \uD53C\uD574 +5%"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 5
+    legacyRankLimit: 9
+    requiredNodeIds:
+    - BlackPlum.Special.StormEdgeMastery
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -360}
+    effects:
+    - rid: 8804563990568239279
+  - nodeId: BlackPlum.Special.Mastery
+    displayNameKey: "\uBC14\uB78C\uC758 \uAC80\uBB34"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC12C\uAD11\uB09C\uBB34 \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9
+      \uB300\uAE30 -4%"
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 5
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - BlackPlum.Special.ShortBreathMastery
+    - BlackPlum.Special.EfficientFlowMastery
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: -300}
+    effects:
+    - rid: 8804563990568239280
+  references:
+    version: 2
+    RefIds:
+    - rid: 8804563943153729687
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Shatter
+        unlockedLabel: "\uD30C\uC1C4\uCC38"
+        grantedByDefault: 0
+    - rid: 8804563943153729688
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Flurry
+        unlockedLabel: "\uC12C\uAD11\uB09C\uBB34"
+        grantedByDefault: 0
+    - rid: 8804563943153729689
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Ascend
+        unlockedLabel: "\uC2B9\uCC9C\uCC38"
+        grantedByDefault: 0
+    - rid: 8804563943153729690
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Storm
+        unlockedLabel: "\uC74C\uC591\uCC38"
+        grantedByDefault: 0
+    - rid: 8804563990568239268
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Rush
+        unlockedLabel: "\uC9C8\uD48D \uC774\uC5F0"
+        grantedByDefault: 1
+    - rid: 8804563990568239269
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239270
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239271
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239272
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239273
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239274
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239275
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239276
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239277
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Ability
+        kind: 0
+        operation: 1
+        valuePerRank: 0.08
+    - rid: 8804563990568239278
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Ability
+        kind: 2
+        operation: 1
+        valuePerRank: -0.04
+    - rid: 8804563990568239279
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Shatter
+        kind: 0
+        operation: 1
+        valuePerRank: 0.05
+    - rid: 8804563990568239280
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Flurry
+        kind: 2
+        operation: 1
+        valuePerRank: -0.04
+    - rid: 9100000000000000001
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 20
+    - rid: 9100000000000000002
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 5
+    - rid: 9100000000000000003
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.08
+    - rid: 9100000000000000004
+      type: {class: PassiveGrantEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        passive: {fileID: 11402012, guid: e5500000000000000000000000000001, type: 2}
+    - rid: 9100000000000000005
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.05
+    - rid: 9100000000000000006
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 9100000000000000007
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Light.05
+        unlockedLabel: "\uC5EC\uC12F \uBC88\uC9F8 \uC57D\uACF5\uACA9"
+        grantedByDefault: 1
+    - rid: 9100000000000000008
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Light.08
+        unlockedLabel: "\uCC30\uB098\uC758 \uC77C\uACA9"
+        grantedByDefault: 0
+    - rid: 9100000000000000009
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Heavy.05
+        unlockedLabel: "\uAC11\uC637 \uAC00\uB974\uAE30"
+        grantedByDefault: 0
+    - rid: 9100000000000000010
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Ability
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
+        grantedByDefault: 1
+    - rid: 9100000000000000011
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Ability
+        kind: 0
+        operation: 1
+        valuePerRank: 0.08
+    - rid: 9100000000000000012
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Ability
+        kind: 2
+        operation: 1
+        valuePerRank: -0.04
+    - rid: 9100000000000000013
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Shatter
+        kind: 0
+        operation: 1
+        valuePerRank: 0.05
+    - rid: 9100000000000000014
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Katana.Ultimate
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1

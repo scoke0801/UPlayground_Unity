@@ -2,15 +2,154 @@
 
 ## 현재 상태
 
-**사용자 외형 조형 검수 통과** · [월드와 아트 위키](../wiki/world-art.md)
+**현재 작업 정본 · [Sway25 Humanoid (Arin 체격)](#여성형-humanoid-기준)** · [월드와 아트 위키](../wiki/world-art.md)
 
-**BlackPlum25 Adult형 전신·헤어 정본 · Lite25**
+2026-12-20 사용자 지정으로 Arin 체격과 모션 보정에 뒷머리 하단과 바로 위 연결부 수정까지 반영한 버전을 작업 정본으로 확정했다. 후속 작업은 아래 정본에서 이어간다. 남은 이슈와 최종 미술 검수 대기 상태를 유지한다.
 
-사용자 지정에 따라 이후 편집과 비교는 Lite25를 기준으로 한다. 정본과 모든 이전 버전을 보존하고 후속 수정은 별도 사본에서 진행한다. [후속 작업 요청문](../전달용/BlackPlum25_hair_next_prompt.md)
+[캐릭터 제작·검수 스킬](../../.claude/skills/uplayground-character-production/SKILL.md)에서 대상별 시작점과 재현 절차를 확인한다. [단계별 아트 자료](../../.claude/skills/uplayground-character-production/references/resources.md)는 원화 분리, Tripo 원본, Blender 조립과 부위별 세분화, 게임 검수를 구분한다. [Lite25](../../Assets/08.Models/Characters/BlackPlum25/Lite25/BlackPlum25_Lite.prefab)는 조형 비교용이다.
+
+### 재현 기준 확인
+
+성인 캐릭터의 스킨은 [Adult형 직접 제작 절차](../../.claude/skills/uplayground-character-production/references/production.md#성인용-스킨과-의상-분리)를 따른다. 검은 매화는 기존 25번 체형과 피부를 재사용한다. 피팅복이 포함된 초도 Tripo 몸체는 제작 이력과 원본 대조용으로 보존한다. 이번 변경은 제작 지침에만 적용했다.
+
+[리토폴로지와 최적화 지침](../../.claude/skills/uplayground-character-production/references/topology.md)에 국소 면 재구성, 속성 전사, 감량·LOD와 프로젝트 모션 회귀 검사를 분리했다. Codex가 [Lite25 집계표](../../ArtSource/BlackPlum/Modular/04_review/lite25/Budget.csv)의 렌더러 14개를 다시 합산해 원본과 경량본의 삼각형·정점 합계가 각각 기록과 일치함을 확인했다. 이번 지침 변경에서 메시를 수정하거나 Unity 성능을 새로 측정하지 않았다.
+
+사용자가 지정한 [정면·사선 일러스트](../../.claude/skills/uplayground-character-production/assets/illustration.png)는 기존 r003 얼굴과 SHA-256이 같다. [전신 4면도](../../.claude/skills/uplayground-character-production/assets/sheet.png)와 [두 단계 원문](../../.claude/skills/uplayground-character-production/assets/prompts.txt)을 스킬에 함께 보존했다. [화풍 유지 절차](../../.claude/skills/uplayground-character-production/references/style.md)에 따라 정면·사선의 인상을 전신과 게임 화면에서 대조한다. 캐릭터 간에는 표현 방식을 공유하고 고유 디자인은 대상 원화를 따른다. 이번 변경으로 새 캐릭터를 제작하거나 실시간 화풍을 검증한 이력은 없다.
+
+2026-12-20 [Humanoid 제작과 대상 모션 비교](../../.claude/skills/uplayground-character-production/references/review.md#humanoid-제작과-대상-모션-비교)를 공통 절차로 지정했다. Codex가 Arin02·Equal02의 대기·달리기·질주·방어·일반 공격·강공격 클립 경로에서 읽은 메타 GUID를 현재 Player/Katana MotionSet 6종의 motionClip과 대조해 양쪽 12건 일치를 확인했다. 이전 촬영 자료를 재검사한 결과이며 현행 정본의 Unity 재생·물리 검수는 남아 있다.
+
+구버전 정적 GLB 22개(헤어 05~10, 착의 13~18·20, 피팅 18·20·21, 양말 20·21, 체형 21~24)와 18·19단계 임시 촬영 PNG 129개·미리보기 HTML 1개를 정리했다. 합계 582,660,008바이트다. 과거 GLB 링크는 정리 표시로 바꿨다. 재출력에는 해당 Blender 편집본과 제작 스크립트를 쓴다. 19번 GLB는 후속 스크립트 입력이라 유지했다. Tripo 원본, 승인본, 25번 계열과 Unity 에셋은 보존했다.
+
+Codex가 `check.py --sources`로 초도 7종과 얼굴 r02의 입력 이미지 29장·원본 GLB 8개를 생성 기록과 대조했다. SHA-256이 모두 일치했다. 최종 얼굴과 윗머리에 사용한 별도 제공 흉상은 이 검사 범위에서 제외한다.
+
+2026-12-20 Codex가 [정적 검사](../../.claude/skills/uplayground-character-production/scripts/check.py)로 로컬 제작 자료 일부, 정본의 Avatar·메시 참조와 물리 컴포넌트 수, [플레이어 변형](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_BlackPlum.prefab)의 부모·정의, 주소·성장·노드 ID, [얼굴](../../Assets/04.Images/UI/Portrait/Player_BlackPlum_SmallIcon.png)과 [전신](../../Assets/04.Images/UI/Portrait/Player_BlackPlum_Full.png) 연결을 확인했다. 임시 폴더에서 공유 Silk11로 뒷머리를 재생성해 저장본과 일치했고 기존 면 반전은 0개였다. 이번 스킬 정리에서는 Unity와 Blender를 다시 실행하지 않았다. 변경 후 TPS 물리와 해금·교대·저장 복원, UI와 미술 판정은 사용자 테스트 대기다.
+
+## 인게임 액터 발급
+
+검은 매화는 별도 플레이어 캐릭터 `BlackPlum`(14)이다. [모델 변형 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_BlackPlum.prefab)은 Sway25 Humanoid 정본을 상속하고 [전용 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_BlackPlum.asset)를 연결한다. 주소는 `Player/Definition/BlackPlum`과 `Player/Model/BlackPlum`이다. 아린의 카타나 기술과 성장 기준을 공유하며 성장 기록과 스킬 노드 ID는 분리했다. 사용자 제공 정면 원화를 ImageGen으로 편집한 [투명 초상화](../../Assets/04.Images/UI/Portrait/Player_BlackPlum_SmallIcon.png)를 파티 얼굴과 궁극기 얼굴에 연결했다. 사용자 제공 전신 원화의 정면을 ImageGen으로 편집한 [전신 스프라이트](../../Assets/04.Images/UI/Portrait/Player_BlackPlum_Full.png)(887×1774, 투명 PNG)를 파티에 연결했다. Unity에서 아린과 검은 매화의 전신·얼굴 참조가 각각 분리된 것을 확인했다. 게이지는 아린 자료를 임시 사용한다. 실제 UI 크기에서 얼굴 잘림과 가장자리는 사용자 검수 대기다. 기존 스폰과 새 게임 선택지는 그대로다.
+
+Unity 정상 컴파일 후 카탈로그와 두 주소 연결, 유효한 Humanoid, MagicaCloth 5개, 스크립트 누락 0개, 스킬 트리 검증 오류 0건을 확인했다. 격리 프리뷰 인스턴스에서 ID 14, 정본 뒷머리 17,524정점, 성장·스킬 트리 각 1개 연결을 확인했다.
+
+**사용자 테스트 대기** — Boot 씬에 미저장 변경이 있어 Play에 진입하지 않았다. 격리 저장에서 아린으로 시작해 개발 치트 `unlockCharacter`에 `BlackPlum`을 지정한다. 파티 편성 후 두 캐릭터를 교대로 조작하고 저장·로드 후 성장과 장비가 섞이지 않는지 확인한다. TPS 달리기·급정지·급회전·카타나 공격에서 머리 연결부 벌어짐, 떨림, 의상 관통과 접지를 확인한다. 최종 미술 판정은 별도다.
+
+
+**Lite25 · 전신·헤어 비교 정본 (사용자 외형 조형 검수 통과)**. 이전 버전과 실제 스폰 설정은 보존한다. [이전 리그 요청 기록](../전달용/BlackPlum25_hair_next_prompt.md)
 
 - [정본 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Lite25/BlackPlum25_Lite.prefab)의 표시 렌더러 14개 합계를 Unity에서 확인했다. 삼각형 214,763 → 71,567개(33.32% 유지), 정점 177,516 → 74,247개다. 헤어는 45,380 → 12,900개다. 이전 버전 Veil25와 Mist25, 숨긴 메시, 실제 스폰은 유지했다. 자동 LOD 전환은 추가하지 않았다.
 - [전신](../../ArtSource/BlackPlum/Modular/04_review/lite25/Overview.jpg) · [정수리](../../ArtSource/BlackPlum/Modular/04_review/lite25/Crown.jpg) · [측면](../../ArtSource/BlackPlum/Modular/04_review/lite25/Side.jpg)은 왼쪽 Mist25, 오른쪽 Lite25다. [Unity 대기 회전 영상](../../ArtSource/BlackPlum/Modular/04_review/lite25/Idle360.mp4)은 Lite25 단독이다. 재감량 때 소매 경계와 신발 입구를 보호해 검은 얼룩과 돌출을 줄였다. 신발과 치마 윤곽, 가는 머리카락에는 미세한 차이가 남는다.
 - [부위별 수치](../../ArtSource/BlackPlum/Modular/04_review/lite25/Budget.csv) · [Blender 표면 검사](../../ArtSource/BlackPlum/Modular/04_review/lite25/Surface.txt) · [재생성 절차](../../ArtSource/BlackPlum/Modular/02_blender/lite25/README.md). 감량 후 퇴화면 0개. 기본 자세에서 원본 정점과 감량 표면 간 거리의 95백분위는 얼굴 0.449 mm, 헤어 0.599 mm, 의상 1.094 mm다. 의상 최대 오차는 8.86 mm다. 프리뷰는 천 물리를 끈 상태다. 실플레이 변형, MagicaCloth, FPS는 미검증이며 사용자 테스트 대기다.
+
+## 여성형 Humanoid 기준
+
+**뒷머리 하단과 연결부까지 정본 반영 · 물리 동작 검수 대기**
+
+[Unity 후면](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/RearJoin.png) · [사선](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/RearJoinSide.png)의 왼쪽은 [하단 통과본](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/RearTips2.png), 오른쪽은 연결부 수정본이다. 굵은 옆머리를 위에서부터 안으로 모으고 가는 다발의 시작점을 좁혀 가로 단차를 줄였다. 메시 로컬 높이 1.110m 이하 정점의 위치·속성·스킨 데이터는 통과본과 동일하다. 물리 미구동 정지 프리뷰이며 아래 인게임 영상은 수정 전이다.
+
+공유 Silk11에서 [정본 전용 메시](../../Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/Silk11_Rear.asset)와 [메타](../../Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/Silk11_Rear.asset.meta)를 분리했다. [재생성 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Humanoid/rear_tips.py)가 후면 하단의 두꺼운 면을 안쪽으로 줄이고 248개 모발 다발을 추가한다. 기존 5열 40본으로 후면 하단과 새 모발의 웨이트를 보간했다. Unity에서 17,524정점(+4,960), 21,917삼각형(+4,464), 본 119개, 블렌드셰이프 6개, 서브메시 1개 확인. 정지 기준 기존 면 반전과 퇴화면 0개. 재생성 해시 일치. 앞머리, Tall과 이전 버전, 스폰 유지. 사선에서 가는 결의 계단 현상이 남아 있다. 실제 TPS에서 달리기와 급회전 후 물리 변형, 치마 관통, 깜빡임과 성능을 확인한다.
+
+[현재 정본 프리팹 · Arin 체격](../../Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/PlayerModel_BlackPlum25.prefab) · [기존 체격 사본](../../Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/PlayerModel_BlackPlum25_Tall.prefab) · [Blender와 재현 절차](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Humanoid/README.md)
+
+[인게임 비교 영상](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/Game.mp4) · [연속 촬영](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/Continuous.mp4) · [체격 변경 전후](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/BeforeAfter.mp4) · [비교 이미지](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/Game.jpg) · [310프레임 측정표](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/InGamePairs.csv)
+
+- Sway25 전용 Humanoid에 Arin의 관절 중심과 축을 반영했다. 손가락 길이는 Sway25를 유지한다. Unity 매핑 51개 누락 0개, 표시 스킨 14개, MagicaCloth 5개. 검은 Arin의 오른손·가슴 제약과 같은 오프셋, 월드 배율 1이다. 루트 배율은 0.857156, 실효 humanScale은 Arin 0.8303174, Sway25 0.8303181이다. 프리팹은 비활성이고 검수 인스턴스에만 Arin 정의를 할당한다. 발소리·장비·글라이더 컴포넌트를 연결했으나 상호작용 장비와 전체 교체 기능은 검증하지 않았다.
+- RiverBasin4km 격리 새 게임에서 실제 플레이어 모델만 교체했다. 가상 패드 입력, 공용 모션·IK와 물리, 별도 관찰 카메라를 사용했다. 플레이 중 조정한 값을 종료 후 프리팹에 반영하고 다시 읽었다. 최종 촬영 Equal02·03·Rear 총 1,619프레임에서 물리 5/5 실행. 세션 오류 1건이 기록됐다. 천 교차 판정이나 최종 TPS 카메라 검수는 별도다. 시간대·입력 지속 프레임이 다르며 연속 영상은 첫 공격을 맞췄다.
+- 일반 공격 29, 방어 36, 강공격 39프레임에서 양손·검 소켓 위치 차이 중앙값은 각각 0.1mm 미만이다. 일반 공격 진입 구간을 포함하면 왼손 최대 14.88mm 차이가 있다. 두 모델 모두 전력 전진 시 카타나 달리기 8프레임 후 질주한다. 영상은 동작 진입을 맞추고 원속도를 유지했다. 달리기·질주 검 소켓 차이 중앙값은 26.6·33.9mm다. 후면 일반 달리기는 첫 정규화 시간이 0.097819와 0으로 달라 발이 어긋난다. [근접 시간 비교](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/ArinRear_EqualRear.csv)에서도 62쌍의 발목 차이 중앙값은 humanScale 보정 후 좌 0.050·우 0.043이다. 완전 일치 미달.
+- 평지 대기 첫 60프레임 밑창 중앙값은 이전 Sway01 좌우 −15.93/−16.19mm에서 Equal03 −0.04/−0.01mm로 개선됐다. Equal03 111 달리기 시작 왼쪽 −42.11mm, Equal02 309 강공격 오른쪽 −23.96mm, EqualRear 104 일반 달리기 왼쪽 −12.38mm는 남는다. Arin03 148도 왼발 끝이 기준점 아래 22.56mm다. 지면과 구두 검사로 양말·구두 사이 교차를 판정할 수 없다.
+- **사용자 자세·미술 검수 대기.** 새 리그의 이동 위상과 동적 접지, 양말·무릎·치마·노리개 교차, 머리 끝과 흔들림, 얼굴·그림자·가슴 및 전신 메시 검수는 남았다. 이전 1,582프레임과 편집 모드 프리뷰는 이 리그의 통과 근거로 쓰지 않는다. Lite25, 이전 Sway와 실제 스폰은 유지한다.
+
+## Sway25 검수 사본
+
+[Sway25 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Sway25/BlackPlum25_Sway.prefab) · [메타데이터](../../Assets/08.Models/Characters/BlackPlum25/Sway25/BlackPlum25_Sway.prefab.meta) · [Blender 편집본](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Sway25.blend) · [재생성·검사 절차](../../ArtSource/BlackPlum/Modular/02_blender/sway25/README.md) · [전신](../../ArtSource/BlackPlum/Modular/04_review/sway25/Overview.jpg) · [원본과 비교](../../ArtSource/BlackPlum/Modular/04_review/sway25/BodyPair.jpg)
+
+**이전 리그 기록.** [기존 42개 실패 프레임 재검사](../../ArtSource/BlackPlum/Modular/04_review/sway25/Recheck.csv)에서 교차가 사라졌으나 전용 모션의 자세가 공용 여성형과 달라 시험을 중단했다. Arin·Honoka의 다발을 참고해 머리끝 3,679점의 층과 폭을 조정했다. 왼발 안쪽 68점과 노리개 웨이트 66점을 수정했다. Lite25에서 파생한 Arc25와 감량 전 Mist25 원본을 이용했다. 정본, 이전 버전, 실제 스폰과 원본 애니메이션은 유지했다. Unity에서 표시 렌더러 14개를 다시 읽어 본·재질·스크립트 누락 0개와 Humanoid 아바타 연결을 확인했다.
+
+| 표시 범위 | Lite25 | Sway25 | 증감 |
+|---|---:|---:|---:|
+| 전신 삼각형 | 71,567 | 86,370 | +14,803 |
+| 전신 정점 | 74,247 | 85,353 | +11,106 |
+| 긴 머리 Silk11 삼각형 | 12,900 | 17,453 | +4,553 |
+| 긴 머리 Silk11 정점 | 9,245 | 12,564 | +3,319 |
+
+### 머리와 그림자
+
+[같은 조명과 자세의 얼굴·정수리·후면](../../ArtSource/BlackPlum/Modular/04_review/sway25/HeadPair.jpg) · [조명 방향별 비교](../../ArtSource/BlackPlum/Modular/04_review/sway25/FaceLight.jpg) · [그림자 단계 비교](../../ArtSource/BlackPlum/Modular/04_review/sway25/ShadowSteps.jpg)
+
+- 뒷머리 5열 × 8본을 연결하고 양옆 2열 × 6본은 따로 흔들리게 했다. 52개 본에 MagicaCloth 2의 관성과 복원력, 회전 제한, 충돌체를 적용했다. [위팔 위치에 따른 보정](../../Assets/02.Scripts/Manager/Actor/ActorClothContactShapes.cs)으로 긴 머리 6개와 목덜미 2개의 셰이프를 구동한다. [접합부](../../ArtSource/BlackPlum/Modular/02_blender/sway25/join.py)는 감량 전 공통 경계 612지점의 바인드 포즈와 웨이트를 일치시켰다. 회전 중 가늘게 접히던 잔가닥의 정점 199개는 0.420 mm 이내에서 폭을 보정했다.
+- [전용 셰이더](../../Assets/06.Shaders/CharacterSilkShadow.shader)가 머리의 전방과 우측을 기준으로 [얼굴 SDF 16장](../../Assets/08.Models/Characters/BlackPlum25/Sway25/FaceSDF.png)을 보간한다. Blender에서 광선으로 계산한 [앞머리의 가림](../../Assets/08.Models/Characters/BlackPlum25/Sway25/FringeOcclusion.png)은 수평 5방향과 고도 3개에 대응한다. 모발에는 다발 사이 가림과 빛 방향에 따른 명암을 적용했다. 정면과 양쪽 측광에서 효과별 픽셀 차이를 확인했다.
+
+### 저고리와 치맛단
+
+[가슴 부위 기본·단색 재질 비교](../../ArtSource/BlackPlum/Modular/04_review/sway25/Tailoring.jpg) · [단면 9방향](../../ArtSource/BlackPlum/Modular/04_review/sway25/Profile.csv) · [메시별 검사](../../ArtSource/BlackPlum/Modular/04_review/sway25/Topology.csv)
+
+- 왼쪽 Lite25, 오른쪽 Sway25다. 카타나 대기 0.5초, 천 물리를 정지한 Unity 프리뷰다. 감량 전 몸판과 소매를 복원하고 동정과 허리띠를 유지하면서 [앞판](../../ArtSource/BlackPlum/Modular/02_blender/sway25/blouse.py)을 둥글게 다듬었다. 6 mm 구간의 윤곽 기울기 변화는 모든 방향에서 줄었으며 최댓값은 52.22°에서 14.43°가 됐다. 어깨와 팔꿈치도 펼쳐 몸판에 파고드는 소매를 정리했다.
+- 오른쪽 자수 위의 구멍을 두 겹 모두 메웠다. [치맛단 지지 본 12개](../../Assets/02.Scripts/Manager/Actor/ActorClothHem.cs)가 올라오는 무릎을 따라 열리며 양쪽 물리 본의 움직임을 나눠 받는다. 고름과 노리개의 웨이트를 조정하고 구두와 장식의 중복 삼각형을 정리했다. 손과 무릎의 웨이트를 다듬고 양말과 구두에 같은 발목 회전 비율을 써서 뒤축이 접히거나 양말이 뚫고 나오는 현상을 줄였다.
+- 재질별 퇴화·동일 위치 중복 삼각형과 인덱스 기준 세 면 이상 공유 변·방향 오류는 0개다. UV 절개와 독립된 겹단, 장식을 하나로 용접하면 의상과 신발에서 다중 공유 변과 방향 차이가 남는다. 위치 병합 결과는 별도 열에 기록했다.
+
+### 대기와 방어 접지
+
+[전용 컨트롤러](../../Assets/08.Models/Characters/BlackPlum25/Sway25/BlackPlum25_Sway_Katana.controller) · [대기](../../Assets/08.Models/Characters/BlackPlum25/Sway25/BlackPlum25_Sway_KatanaIdle.anim) · [방어](../../Assets/08.Models/Characters/BlackPlum25/Sway25/BlackPlum25_Sway_Guard.anim) · [동일 시점의 위치 비교](../../ArtSource/BlackPlum/Modular/04_review/sway25/Stance.csv)
+
+- 원본의 근육 곡선과 양방향 0.18초 전환을 유지하고 복제한 두 클립의 발 IK 목표만 다시 계산했다. 프리팹 루트의 평면을 기준으로 하며 월드 지형을 추종하는 설정은 변경하지 않았다.
+- Unity 프리뷰에서 각 프리팹에 같은 입력을 60fps로 560프레임씩 적용했다. 대기·방어·두 전환을 포함한 밑창의 최대 높이 오차는 Lite25 51.802 mm, Sway25 0.005 mm 미만이다. 방어 자세를 유지할 때 좌우 발목과 발끝의 수평 변위 상한은 7.825 mm에서 0.035 mm 미만으로 줄었다. 양손과 머리, 가슴 본의 위치는 모두 일치했다.
+
+### 이전 리그의 발 IK 적용 직후 실패 기록
+
+[1,102프레임의 검사 기록](../../ArtSource/BlackPlum/Modular/04_review/sway25/Retest.csv)에는 0부터 시작하는 프레임 번호와 부위별 교차 삼각형 쌍의 수를 담았다. 대기와 방어는 전용 클립이다. 달리기와 강공격은 임시 컨트롤러에서 보유 팩의 외부 클립을 방어 상태에 넣은 변형 시험이다. 모두 MagicaCloth 5개가 유효했고 긴 머리·목덜미와 상의 교차, 몸판·소매의 자가 교차, 모발 접합 오차가 없었다.
+
+| 조건 | 프레임 | 판정 |
+|---|---:|---|
+| 고개 회전 30fps | 190 | 9개 항목 통과 |
+| 급회전·순간이동 24fps | 192 | 9개 항목 통과 |
+| 달리기·방어·강공격 30fps | 240 | 왼쪽 양말과 구두 3프레임, 무릎과 치마 7프레임에서 교차 |
+| 고속 동작 60fps | 480 | 왼쪽 양말과 구두 6프레임, 무릎과 치마 14프레임, 치마와 노리개 17프레임에서 교차 |
+
+- 세 항목 중 하나라도 겹친 프레임은 중복을 빼면 42개다. 치맛단 열림 한계를 높인 오프라인 실험에서는 30fps 강공격의 무릎 관통이 사라졌다. 이 값은 사본에 아직 반영하지 않았다. 노리개와의 간격, 구두 입구의 변형을 함께 다듬고 두 방향 회전까지 다시 확인해야 한다. 외부 달리기·강공격을 전용 발 IK에 그대로 넣으면 발높이 편차도 크다. 실제 전투용 모션으로 연결하지 않았다.
+- 맵 초기화 때 `Terrain_1_4`의 나무 원본과 ID 표 불일치가 발생했다. 사본 생성 이후 새 오류는 0건이며 기존 CharacterSilk 재질 Enum 표시와 그래픽 링 버퍼 부족 경고가 각각 한 번 있었다.
+- 기존 영상은 발 IK 적용 전이다. Sway25.blend와 ReviewMotion.npz는 이후 교차 보정본의 FinalN 240프레임으로 갱신했다. 새 Humanoid 골격은 별도 파일이다.
+
+### Sway25 교차 재현 조건
+
+RiverBasin4km 격리 저장 세션에서 검수용 인스턴스만 사용했다. 카타나 대기에서 시작해 루트 모션은 끄고 1초간 예열했다. 아래 두 시험은 각각 8초다. [전용 컨트롤러](../../Assets/08.Models/Characters/BlackPlum25/Sway25/BlackPlum25_Sway_Katana.controller)의 메모리상 오버라이드에서 `Guard` 상태의 클립만 [달리기](../../Assets/ExternalAssets/AnimationOnly/Anime%20Katana%20Combat%20Pack/Animations/In_Place/AS_Anime_KC_Run.fbx) → 전용 방어 → [강공격](../../Assets/ExternalAssets/AnimationOnly/Anime%20Katana%20Combat%20Pack/Animations/In_Place/AS_Anime_KC_Charge_Attack.fbx) 순서로 교체했다. 두 상태의 발 IK와 0.18초 전환은 유지했다. 프레임 번호는 0부터 시작하며 각 프레임을 기록한 뒤 아래 입력을 적용했다.
+
+| 조건 | 시작 위치와 최대 속도 | 달리기 켬·끔 | 방어 교체·켬·끔 | 강공격 교체·켬·끔 |
+|---|---|---|---|---|
+| 동작 촬영 30fps | (2319.75, 36.01, 954.5), 3.8 m/s | 22·75 | 90·97·120 | 135·142·185 |
+| 고속 동작 60fps | (2319.6, 36.08, 953), 5.6 m/s | 45·150 | 180·195·240 | 270·285·371 |
+
+- 시간 `t`는 프레임 번호를 fps로 나눈 초다. `S(x) = Mathf.SmoothStep(0, 1, x)`로 두면 전방 속도는 최대 속도에 `S((t-0.75)/0.22) × S((2.65-t)/0.23)`을 곱한 값이다. 매 프레임 아래의 각도로 먼저 회전하고 전방 속도를 fps로 나눈 거리만큼 전진했다.
+- 30fps의 Y축 회전각은 도 단위로 `50S((t-1.35)/0.58) − 80S((t-2)/0.57) + 30S((t-3.5)/0.6)`이다. 촬영용 인스턴스의 오른손 손가락은 23–95, 142–209프레임에 대기 그립을 유지했다. 남은 반대 회전과 넓은 회전은 각각 이 회전각의 −1배와 1.5배, 최고 속도 4.25와 4.8 m/s를 쓴다.
+- 60fps는 `−70S((t-1.32)/0.51) + 115S((t-1.97)/0.47) − 45S((t-3.5)/0.5)`이다. 오른손 보정은 적용하지 않았다.
+- [검사 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/sway25/verify_motion.py)의 순서대로 본 119개, 치맛단 본 12개, 표시 메시 6개의 베이크 정점은 프리팹 로컬 좌표로 기록했다. 셰이프 가중치 8개와 재질에 전달한 월드 공간 머리 전방·우측 벡터도 프레임마다 기록했다. [집계 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/sway25/metrics.py)는 여섯 동작의 기록과 개별 검사 결과를 모두 읽는다. 새 측정과 기존 실패 기록은 구분한다.
+- 실패 당시 `liftLimit`은 1.45, `idleAngle`은 0.126이었다. 보정 후에는 1.57과 0.113이다. 임시 계산에서 두 값을 1.57과 0.113으로 바꾸면 30fps의 164–175프레임에서 무릎과 치마가 겹치지 않았다. 이후 노리개 웨이트도 함께 조정했다. 값은 라디안이며 [실시간 치맛단](../../Assets/02.Scripts/Manager/Actor/ActorClothHem.cs)과 [Blender 계산](../../ArtSource/BlackPlum/Modular/02_blender/sway25/hem.py)의 대응 변수는 각각 `limit`, `dead`다.
+
+### 발 IK 적용 전 검수 자료
+
+[고정 조명 360도](../../ArtSource/BlackPlum/Modular/04_review/sway25/Idle360.mp4) · [실시간 물리 8초](../../ArtSource/BlackPlum/Modular/04_review/sway25/SwayPlay.mp4) · [고개 회전 6.33초](../../ArtSource/BlackPlum/Modular/04_review/sway25/HeadTurn.mp4) · [앞 사선 원본](../../ArtSource/BlackPlum/Modular/04_review/sway25/PlayFront.jpg) · [뒤 원본](../../ArtSource/BlackPlum/Modular/04_review/sway25/PlayRear.jpg) · [동작별 수치](../../ArtSource/BlackPlum/Modular/04_review/sway25/Motion.csv) · [프레임별 수치](../../ArtSource/BlackPlum/Modular/04_review/sway25/Frames.csv)
+
+아래 본문 수치와 영상은 접지 사본 연결 전의 검사다. Motion.csv와 Frames.csv는 이후 교차 보정본의 기록이다. RiverBasin4km 격리 저장 세션에서 검수용 인스턴스를 별도 카메라로 촬영했다. 대기와 방어는 기존 클립이다. 달리기와 강공격은 보유 카타나 팩의 클립을 임시 컨트롤러에서 재생했다. 촬영본은 오른손 손가락에 대기 그립을 유지했다. 고개 돌리기는 대기 클립의 메모리 사본에서 머리·목 근육만 변경했다. 실제 파티 조작, 공격 판정, 무기 모션 이식과 프레임 성능은 검증 범위에 포함하지 않았다.
+
+- 30fps 동작 세 번과 고개 회전, 60fps 빠른 달리기, 24fps 급회전과 순간이동을 합쳐 1,582프레임이다. 누락 없이 다섯 MagicaCloth가 유효했다. 촬영본에서 상체에 고정한 위치 대비 뒷머리 끝의 최대 변위는 달리기 114.05 mm, 감속 79.54 mm, 강공격 84.41 mm다.
+- Unity에서 직접 베이크한 정점으로 [교차 검사](../../ArtSource/BlackPlum/Modular/02_blender/sway25/verify_motion.py)를 실행했다. 긴 머리·목덜미와 상의, 치마 본판·자수와 다리, 치마와 노리개 가동부, 고름과 앞판, 소매까지 이어진 몸판 7,244면 내부의 교차가 모두 0건이다. 고정 매듭과 독립된 겹단은 제외한다. 헤어 접합 오차는 0 mm다. Blender에서 같은 240프레임을 재생하면 접합 오차는 0.001 mm 미만이며 Unity 스킨과의 최대 차이는 0.42 mm다.
+- 첫 맵 진입 중 사본 생성 전에 Editor가 한 번 종료됐다. Unity 복구 사본과 기존 Boot 씬의 내용이 같음을 확인하고 보존했다. 이후 정상 세션에서 사본을 띄우기 전 발생한 `Terrain_1_4`의 나무 원본과 ID 표 불일치는 월드 쪽 미해결 건이다. 검수 사본 생성부터 촬영 종료까지 새 오류와 경고는 0건이었다. 세션 종료와 Boot 편집 모드 복귀를 확인했다.
+
+사용자 검수에서는 회전할 때 모발의 반사광, 감속 후 잔진동, 눈가의 그림자, 옆에서 본 앞판의 부드러움을 확인한다. Player·Addressables 빌드는 실행하지 않았다.
+
+## Arc25 헤어 검수 사본
+
+[Arc25 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Arc25/BlackPlum25_Arc.prefab) · [Blender 편집용 메시](../../ArtSource/BlackPlum/Modular/02_blender/arc25/Arc25.blend) · [재생성](../../ArtSource/BlackPlum/Modular/02_blender/arc25/README.md) · [토폴로지 수치](../../ArtSource/BlackPlum/Modular/04_review/arc25/Audit.txt) · [와이어](../../ArtSource/BlackPlum/Modular/04_review/arc25/Wire.jpg)
+
+Lite25가 전신·헤어 정본이다. Arc25는 미술 검수 대기로 스폰에 연결하지 않았다. 원래 위치와 UV·본 웨이트 조합의 누락은 두 메시 모두 0개다. Lite25의 감량 전 자료에서 접힌 부분의 이웃을 복원하고 정수리·옆머리·등 뒤 다발의 법선과 정점색을 완화했다. 두 메시의 삼각형 연결은 다시 구성했다. 프리팹은 이름과 두 메시 참조만 다르다. 기존 재질과 나머지 렌더러는 그대로 쓴다.
+
+| Unity 표시 대상 | Lite25 삼각형 / 정점 | Arc25 삼각형 / 정점 |
+|---|---:|---:|
+| face_r02 (얼굴과 윗머리) | 24,120 / 23,350 | 29,100 / 27,283 |
+| Silk11 (긴 머리와 잔가닥) | 12,900 / 9,245 | 16,300 / 11,490 |
+| 전신 | 71,567 / 74,247 | 79,947 / 80,425 |
+
+- 같은 위치를 합쳐 검사한 두 메시에서 중복 면 쌍 55 → 0, 세 면 이상이 공유하는 변 96 → 0, 퇴화면과 방향 오류 0. 열린 변은 각각 190개와 5,284개다. 가는 가닥과 절개가 포함되며 모든 열린 경계와 자기 교차를 판정한 결과는 아니다. 감량 전 Mist25 선택 영역 정점에서 각 메시 표면까지 로컬 거리 95백분위는 윗머리 1.954 → 1.550 mm, 뒷머리 0.608 → 0.435 mm다. 윗머리 최대 4.429 mm가 남는다.
+- Unity에서 Arc25 메시 두 개, 기존 재질, 본 각 67개, 정점 수와 같은 탄젠트 수를 확인했다. 카타나 대기 0.5초, 왼쪽 Lite25, 오른쪽 Arc25다. [정면](../../ArtSource/BlackPlum/Modular/04_review/arc25/Front.jpg) · [사선 A](../../ArtSource/BlackPlum/Modular/04_review/arc25/Right.jpg) · [사선 B](../../ArtSource/BlackPlum/Modular/04_review/arc25/Left.jpg) · [측면 A](../../ArtSource/BlackPlum/Modular/04_review/arc25/SideA.jpg) · [측면 B](../../ArtSource/BlackPlum/Modular/04_review/arc25/SideB.jpg) · [정수리](../../ArtSource/BlackPlum/Modular/04_review/arc25/Crown.jpg) · [후면 근접](../../ArtSource/BlackPlum/Modular/04_review/arc25/Rear.jpg) · [후면](../../ArtSource/BlackPlum/Modular/04_review/arc25/Back.jpg)
+- [대기 회전](../../ArtSource/BlackPlum/Modular/04_review/arc25/Idle360.mp4)은 천을 끈 Unity 프리뷰 30fps 95프레임이다. [스킨 표본](../../ArtSource/BlackPlum/Modular/04_review/arc25/Motion.jpg)은 대기·방어·달리기·차지 공격 순이다. 단독 클립 표본 일부에서 검과 손이 떨어져 보인다. 장착과 전투 연동은 변경하지 않았다.
+- RiverBasin4km 격리 Play에서 촬영용 복제본과 별도 카메라로 확인한 [근접](../../ArtSource/BlackPlum/Modular/04_review/arc25/Game0.png) · [후면](../../ArtSource/BlackPlum/Modular/04_review/arc25/Game1.png) · [천 물리 16컷](../../ArtSource/BlackPlum/Modular/04_review/arc25/Cloth.jpg). 위부터 달리기·대기·방어·차지 공격이다. 클립 직접 전환 전후 Magica Cloth 5개가 활성·유효였다. 표본에서 큰 다발 이탈은 보이지 않았다. 복제본 생성 전 Terrain_1_4 나무 원본 ID 불일치 오류 1건이 발생했고 촬영 뒤 같은 오류 수를 확인했다. 실제 조작 중 연속 관통·끝단 떨림, 근접 하이라이트, 성능과 미술 품질은 사용자 테스트 대기다.
 
 ## 이전 버전과 당시 검증 기록
 
@@ -257,31 +396,31 @@ Blender 재개방 후 기준 몸체 정점 일치. 정지 자세에서 전체 �
 
 22번 몸체에 추가한 `Contour 25` 값 0은 22번, 1은 25번이다. 헤어와 모든 정점의 좌우 위치를 유지했다. 상체 앞면 최대 깊이는 두 모델 모두 131.35mm이며 고정 경계 안의 삼각형으로 계산한 체적 차이는 −0.031㎣다. 높이 1,170mm와 1,210mm의 ±2mm 구간에서 앞면 깊이가 각각 112.40→117.25mm, 129.62→127.08mm로 바뀌었다. Blender 재개방 후 정지 자세에서 몸체 자체 교차와 헤어 관통은 0건이다. GLB 재반입 시 메시 37개, 몸체 정점 최근접 거리 최댓값은 0mm다. 의상 피팅·리깅·Unity 검증은 미수행이다.
 
-**24번 비교용 보존** · [세 각도 비교](../../ArtSource/BlackPlum/Modular/04_review/r24/index.html) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy24.blend) · [정적 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy24.glb) · [제작 및 검사](../../ArtSource/BlackPlum/Modular/02_blender/volume24.py)
+**24번 비교용 보존** · [세 각도 비교](../../ArtSource/BlackPlum/Modular/04_review/r24/index.html) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy24.blend) · 정적 GLB(구버전 출력물 정리) · [제작 및 검사](../../ArtSource/BlackPlum/Modular/02_blender/volume24.py)
 
 [Proko의 인체 조형 강의](https://www.proko.com/course-lesson/how-to-draw-breasts-form-and-motion/)에서 대흉근과 겨드랑이로 이어지는 흐름을, [하부 주름 해부 연구](https://pubmed.ncbi.nlm.nih.gov/34998682/)에서 하부 경계의 구조를 참고했다. 23번에서 앞쪽 돌출이 두드러진다는 의견에 따라 22번의 상부 경사와 하부 곡률, 바깥쪽 폭을 각각 조절했다. 수치는 이 모델에서 정한 조형값이다.
 
 22번의 기존 키는 유지하고 몸체 `Contour 24`와 헤어 `Contour Fit 24`를 함께 0으로 두면 22번, 1로 두면 24번이다. 몸체 정점 3,241개를 수정했다. 앞면 최대 깊이는 131.35→133.56mm다. 높이 1,170mm와 1,210mm의 ±2mm 구간에서 가장 앞선 정점 깊이는 각각 112.40→122.64mm, 129.62→128.54mm다. Blender 재개방 후 정지 자세의 몸체 자체 교차와 헤어 관통은 0건이다. GLB 재반입 시 메시 37개, 몸체 정점의 최근접 거리 최댓값은 0mm였다. 의상 피팅·리깅·Unity 검증은 미수행이다.
 
-**23번 비교용 보존** · [22·23 비교](../../ArtSource/BlackPlum/Modular/04_review/r23/index.html) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy23.blend) · [정적 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy23.glb) · [제작 및 검사 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/volume23.py)
+**23번 비교용 보존** · [22·23 비교](../../ArtSource/BlackPlum/Modular/04_review/r23/index.html) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy23.blend) · 정적 GLB(구버전 출력물 정리) · [제작 및 검사 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/volume23.py)
 
 21번 기준 앞쪽 최대 19mm, 양옆 각각 최대 6mm 늘렸다. 몸체의 `Bust Volume 23`과 헤어의 `Bust Fit 23`을 함께 1로 설정했다. Blender 재개방 후 정지 자세의 몸체 자체 교차와 헤어 관통은 0건이다. GLB 재반입 시 메시 37개, 몸체 정점의 최근접 거리 최댓값은 0mm였다. 의상 피팅·리깅·Unity 적용은 미수행이다.
 
-**22번 비교용 보존** · [정면·사선 비교](../../ArtSource/BlackPlum/Modular/04_review/r22/index.html) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy22.blend) · [정적 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy22.glb) · [제작 및 검사 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/volume22.py)
+**22번 비교용 보존** · [정면·사선 비교](../../ArtSource/BlackPlum/Modular/04_review/r22/index.html) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy22.blend) · 정적 GLB(구버전 출력물 정리) · [제작 및 검사 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/volume22.py)
 
 21번 Adult형의 몸체에 상대 셰이프 키 `Bust Volume 22`를 추가했다. 0은 기존 형태, 1은 수정본이다. 정점 2,589개를 앞쪽 최대 7mm, 좌우 바깥쪽 각각 최대 2.1mm 이동했다. Blender 재개방 시 목표 위치와 일치했고 정지 자세에서 몸체 자체 교차와 몸체·헤어 교차는 0건이다. GLB 재반입 시 메시 37개, 몸체 정점의 최근접 거리 최댓값은 0mm였다. 비교 화면만 무채색 재질을 썼다. 의상 피팅·리깅·Unity 적용은 미수행이다.
 
-**21번 Adult형은 이전 기준으로 보존한다.** [21번 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy21.blend) · [21번 정적 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy21.glb). 피팅형과 니삭스형은 비교용으로, 20번 착의본은 의상 참조용으로 보존한다.
+**21번 Adult형은 이전 기준으로 보존한다.** [21번 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy21.blend) · 21번 정적 GLB(구버전 출력물 정리). 피팅형과 니삭스형은 비교용으로, 20번 착의본은 의상 참조용으로 보존한다.
 
 [월드와 아트 위키](../wiki/world-art.md) · [전신 21 검수 화면](../../ArtSource/BlackPlum/Modular/04_review/r21/index.html)
 
 ## 전신 21 · 스킨 연결과 배꼽 조형
 
-[수정 전후와 전신 검수](../../ArtSource/BlackPlum/Modular/04_review/r21/index.html) · [배꼽 비교](../../ArtSource/BlackPlum/Modular/04_review/r21/navel.png) · [전신 비교](../../ArtSource/BlackPlum/Modular/04_review/r21/compare.png) · [피팅형 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting21.blend) · [피팅형 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting21.glb) · [니삭스 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_socks21.glb)
+[수정 전후와 전신 검수](../../ArtSource/BlackPlum/Modular/04_review/r21/index.html) · [배꼽 비교](../../ArtSource/BlackPlum/Modular/04_review/r21/navel.png) · [전신 비교](../../ArtSource/BlackPlum/Modular/04_review/r21/compare.png) · [피팅형 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting21.blend) · 피팅형 GLB(구버전 출력물 정리) · 니삭스 GLB(구버전 출력물 정리)
 
 20번의 목둘레, 양팔, 허리, 허벅지 마감선을 제거했다. 내장 ImageGen으로 만든 [피부](../../ArtSource/BlackPlum/Modular/02_blender/Textures20/Skin20_Source.png)와 [원단](../../ArtSource/BlackPlum/Modular/02_blender/Textures20/Fit20_Source.png)을 한 재질로 연결해 [발목 양말](../../ArtSource/BlackPlum/Modular/02_blender/Textures21/BP21_Ankle.png)과 [니삭스](../../ArtSource/BlackPlum/Modular/02_blender/Textures21/BP21_Knee.png)용 색상 맵을 2,100×4,500으로 구웠다. 기존 마감선 중심과 5단위 안쪽의 RGB 채널별 평균 절대 차이가 부위별 27.14~29.11에서 0.89~0.94로 감소했다. 로퍼 자체에 검은 발목 부분이 포함되어 피팅형에는 짧은 양말을 남겼다.
 
-기존 배꼽의 위치를 유지하고 세 가지 깊이를 정면과 사선으로 비교했다. 피팅형은 정점 126개를 앞뒤로 최대 2.79mm 조절했다. 앞뒤가 같은 UV를 쓰므로 배꼽 안쪽 음영은 앞면 정점색에 넣었다. 당시 채택한 [Adult형 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy21.blend)와 [Adult형 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy21.glb)에는 가슴과 외음부의 외부 윤곽과 색을 간략하게 더했다. 피팅형과 [20번 착의본](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled20.blend)은 해당 조형과 분리했다. Blender에서는 재질 미리보기로 확인한다. 셰이프 키가 형태를 제어하며 `NeckTint`가 음영과 혈색을 보관한다.
+기존 배꼽의 위치를 유지하고 세 가지 깊이를 정면과 사선으로 비교했다. 피팅형은 정점 126개를 앞뒤로 최대 2.79mm 조절했다. 앞뒤가 같은 UV를 쓰므로 배꼽 안쪽 음영은 앞면 정점색에 넣었다. 당시 채택한 [Adult형 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_anatomy21.blend)와 Adult형 GLB(구버전 출력물 정리)에는 가슴과 외음부의 외부 윤곽과 색을 간략하게 더했다. 피팅형과 [20번 착의본](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled20.blend)은 해당 조형과 분리했다. Blender에서는 재질 미리보기로 확인한다. 셰이프 키가 형태를 제어하며 `NeckTint`가 음영과 혈색을 보관한다.
 
 Blender 파일 2개를 다시 열고 GLB 3개를 새 씬에 재반입했다. GLB는 각각 메시 37개, 삼각형 161,454개다. 19번과 몸체의 UV와 인덱스가 같고, 나머지 메시 36개의 위치·노멀·UV·인덱스도 같다. 최종 형태와 GLB의 몸체·헤어 정점 위치가 일치했다. 턱·목 접점 58곳에서 최대 간격은 0.001mm 미만, 최대 색 차이는 sRGB 2.51/255 이내다. 몸체 자체 교차와 몸체·헤어 사이 교차는 0건이다. 기존 옷 내부와 헤어 가닥 사이의 교차는 이번 수정 범위에 포함하지 않았다. Chrome에서 수정 전·후·나란히 보기, 접힌 패널과 이미지 로딩을 넓은 화면과 좁은 화면에서 확인했다.
 
@@ -291,7 +430,7 @@ Blender 파일 2개를 다시 열고 GLB 3개를 새 씬에 재반입했다. GLB
 
 ## 전신 20 · 피부와 살구색 피팅복
 
-[전신 비교](../../ArtSource/BlackPlum/Modular/04_review/r20/compare.png) · [모델과 검수 화면](../../ArtSource/BlackPlum/Modular/04_review/r20/index.html) · [피팅복 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting20.blend) · [발목 양말 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting20.glb) · [니삭스 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_socks20.glb) · [착의 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled20.blend) · [착의 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled20.glb)
+[전신 비교](../../ArtSource/BlackPlum/Modular/04_review/r20/compare.png) · [모델과 검수 화면](../../ArtSource/BlackPlum/Modular/04_review/r20/index.html) · [피팅복 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting20.blend) · 발목 양말 GLB(구버전 출력물 정리) · 니삭스 GLB(구버전 출력물 정리) · [착의 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled20.blend) · 착의 GLB(구버전 출력물 정리)
 
 내장 ImageGen으로 재질 12의 피부를 참조한 [피부](../../ArtSource/BlackPlum/Modular/02_blender/Textures20/Skin20_Source.png)와 [피팅복 원단](../../ArtSource/BlackPlum/Modular/02_blender/Textures20/Fit20_Source.png)을 제작했다. 기존 UV 배치에 맞춰 Blender에서 2,100×4,500 색상 맵 두 장을 구웠다. 턱·목의 58개 접점마다 같은 위치에서 갈라지는 모든 UV의 색 범위를 구해 목 정점색을 보정했다. 노출된 손과 팔꿈치, 무릎에 옅은 혈색을 더했다. 기존 얼굴, 헤어, 겉옷, 로퍼의 텍스처는 유지했다. 피팅복 재질은 `BP20_Fit_Ankle`과 `BP20_Fit_Knee`로 교체할 수 있다.
 
@@ -325,7 +464,7 @@ Blender 저장본 2개와 GLB 3개를 재반입했다. GLB의 정점 위치·노
 
 ## 전신 18 · 목과 쇄골 연결, 허리와 골반 윤곽 수정
 
-[17·18 정면과 측면](../../ArtSource/BlackPlum/Modular/04_review/r18/compare.png) · [윤곽 겹쳐 보기와 확대 비교](../../ArtSource/BlackPlum/Modular/04_review/r18/index.html) · [피팅복 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting18.blend) · [피팅복 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting18.glb) · [착의 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled18.blend) · [착의 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled18.glb)
+[17·18 정면과 측면](../../ArtSource/BlackPlum/Modular/04_review/r18/compare.png) · [윤곽 겹쳐 보기와 확대 비교](../../ArtSource/BlackPlum/Modular/04_review/r18/index.html) · [피팅복 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting18.blend) · 피팅복 GLB(구버전 출력물 정리) · [착의 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled18.blend) · 착의 GLB(구버전 출력물 정리)
 
 17번에서 목이 두껍고 허리와 골반의 구분이 약하다는 피드백을 반영했다. 아린·화린·라온·유라의 원본 FBX에서 어깨와 고관절을 기준으로 단면을 비교했다. 17번의 자세와 승인된 얼굴·헤어를 유지했다. 피팅복에서는 몸체의 목 부분을 위로 연장하고, 착의용 목도 같은 턱·뒷목 경계점 58개에 맞췄다. 목 쪽 정점에 얼굴 경계의 색과 노멀을 반영했다.
 
@@ -344,7 +483,7 @@ Blender 저장본 2개와 GLB 3개를 재반입했다. GLB의 정점 위치·노
 
 ## 전신 17 · 휴머노이드 본 회전과 팔다리 윤곽 수정
 
-[16·17 비교와 관절 표시](../../ArtSource/BlackPlum/Modular/04_review/r17/index.html) · [피팅복 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting17.blend) · [착의 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled17.blend) · [착의 GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled17.glb) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble17.py) · [네 모델 기준 자세](../../ArtSource/BlackPlum/Modular/04_review/r17/reference.json) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r17/audit.json)
+[16·17 비교와 관절 표시](../../ArtSource/BlackPlum/Modular/04_review/r17/index.html) · [피팅복 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_fitting17.blend) · [착의 Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled17.blend) · 착의 GLB(구버전 출력물 정리) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble17.py) · [네 모델 기준 자세](../../ArtSource/BlackPlum/Modular/04_review/r17/reference.json) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r17/audit.json)
 
 16번에서 정점 높이에 따라 팔다리를 옮긴 변형을 제거했다. 라온·아린·화린·유라의 원본 FBX에서 좌우 어깨·팔꿈치·손목과 고관절·무릎·발목 위치를 측정했다. 아린의 원본 본을 회전해 대칭 자세를 잡고 1.13배로 균일하게 확대했다. 자세 전후 뼈 길이 차이는 확대 후 최대 0.00014mm다. 이 수치는 자세를 만들 때 사용한 본 기준이다. 피팅복의 겨드랑이와 허리, 골반, 무릎과 종아리 표면을 추가로 다듬었다.
 
@@ -352,7 +491,7 @@ Blender 저장본 2개와 GLB 3개를 재반입했다. GLB의 정점 위치·노
 
 ## 전신 16 · 목과 팔의 자세, 무릎과 발목 연결
 
-[15·16 비교와 전신 4방향](../../ArtSource/BlackPlum/Modular/04_review/r16/index.html) · [피팅복 전신](../../ArtSource/BlackPlum/Modular/04_review/r16/body.png) · [겉옷 전신](../../ArtSource/BlackPlum/Modular/04_review/r16/front.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled16.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled16.glb) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble16.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r16/audit.json)
+[15·16 비교와 전신 4방향](../../ArtSource/BlackPlum/Modular/04_review/r16/index.html) · [피팅복 전신](../../ArtSource/BlackPlum/Modular/04_review/r16/body.png) · [겉옷 전신](../../ArtSource/BlackPlum/Modular/04_review/r16/front.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled16.blend) · GLB(구버전 출력물 정리) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble16.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r16/audit.json)
 
 머리와 헤어의 자체 형상을 보존하고 위치를 30mm 낮췄다. 팔을 내리고 팔꿈치와 손가락을 굽혔다. 골반을 옆으로 옮기고 한 발을 내밀었다. 허리와 소매는 자세에 맞췄다. 아린 기본 몸체를 발목까지 사용하고 스타킹은 다리 표면에 채색했다. Tripo 신발은 발목 부근에서 연결했다.
 
@@ -360,7 +499,7 @@ Blender 저장본 2개와 GLB 3개를 재반입했다. GLB의 정점 위치·노
 
 ## 체형 15 · 라온과 아린의 체형 비교 및 기본 몸체 교체
 
-[14·15 비교와 전신 4방향](../../ArtSource/BlackPlum/Modular/04_review/r15/index.html) · [피팅복 전신](../../ArtSource/BlackPlum/Modular/04_review/r15/body.png) · [겉옷 전신](../../ArtSource/BlackPlum/Modular/04_review/r15/front.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled15.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled15.glb) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble15.py) · [기준 모델 측정](../../ArtSource/BlackPlum/Modular/04_review/r15/reference.json) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r15/audit.json)
+[14·15 비교와 전신 4방향](../../ArtSource/BlackPlum/Modular/04_review/r15/index.html) · [피팅복 전신](../../ArtSource/BlackPlum/Modular/04_review/r15/body.png) · [겉옷 전신](../../ArtSource/BlackPlum/Modular/04_review/r15/front.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled15.blend) · GLB(구버전 출력물 정리) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble15.py) · [기준 모델 측정](../../ArtSource/BlackPlum/Modular/04_review/r15/reference.json) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r15/audit.json)
 
 [라온](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab)과 [아린](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Arin.prefab)의 메시 GUID에서 Bokusei의 PlusHead와 MB_Nenmir의 MaruBody_Sotai_Nenmirnew를 확인했다. 양쪽 기준 자세에서 관절 위치를 읽고 어깨 높이 1,300mm로 환산한 단면을 비교했다. 15번은 아린의 기본 몸체에서 팔과 손가락을 회전한 결과를 복사해 상체부터 무릎까지 사용했다. 라온은 비율 비교에만 사용했다. Tripo 스타킹과 신발은 굵기와 방향을 조정했다. 피팅복과 팔·다리의 피부색은 체형 검수용으로 새로 지정했다.
 
@@ -370,7 +509,7 @@ Blender 저장본 2개와 GLB 3개를 재반입했다. GLB의 정점 위치·노
 
 ## 몸통 14 · 체형과 손목 수정
 
-[13·14 비교 및 전신 검수](../../ArtSource/BlackPlum/Modular/04_review/r14/index.html) · [피팅복 정면](../../ArtSource/BlackPlum/Modular/04_review/r14/fit.png) · [손목 확대](../../ArtSource/BlackPlum/Modular/04_review/r14/wrist_fit.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled14.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled14.glb) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble14.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r14/audit.json)
+[13·14 비교 및 전신 검수](../../ArtSource/BlackPlum/Modular/04_review/r14/index.html) · [피팅복 정면](../../ArtSource/BlackPlum/Modular/04_review/r14/fit.png) · [손목 확대](../../ArtSource/BlackPlum/Modular/04_review/r14/wrist_fit.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled14.blend) · GLB(구버전 출력물 정리) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble14.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r14/audit.json)
 
 Tripo 원본에서 다시 시작해 어깨와 위팔의 볼륨을 늘리고 골반 위치를 높여 허리 길이와 허벅지 비율을 조정했다. 손과 팔의 끝을 잘라 양쪽 손목을 연결하고 경계에서 추출한 색을 보간했다. 소매를 숨기고 확대하면 손목에 옅은 색 경계가 보인다. 승인된 헤어 11과 재질 12, 겉옷 형상은 유지했다.
 
@@ -380,7 +519,7 @@ Tripo 원본에서 다시 시작해 어깨와 위팔의 볼륨을 늘리고 골�
 
 ## 전신 조립 13 · 몸통 결합
 
-[전신 4방향과 접합부 확대](../../ArtSource/BlackPlum/Modular/04_review/r13/index.html) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled13.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled13.glb) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble13.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r13/audit.json)
+[전신 4방향과 접합부 확대](../../ArtSource/BlackPlum/Modular/04_review/r13/index.html) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_assembled13.blend) · GLB(구버전 출력물 정리) · [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/assemble13.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r13/audit.json)
 
 헤어 11과 재질 12가 적용된 승인본에 Tripo 몸통·손·스타킹과 신발을 결합했다. 작업용 몸통의 어깨·겨드랑이·허리·허벅지를 의상에 맞추고 스타킹 안쪽에서 다리를 잘라 중복되는 하퇴와 맨발을 제거했다. 목과 손목은 깃과 소매 안에서 겹치는 별도 메시로 유지했다. 새로 추가한 신체 부위는 Tripo 원본 텍스처를 사용한다.
 
@@ -408,7 +547,7 @@ Tripo 원본에서 다시 시작해 어깨와 위팔의 볼륨을 늘리고 골�
 
 ## 헤어 10 · 원화의 가르마와 귀 주변
 
-[기준 원화와 09·10 비교](../../ArtSource/BlackPlum/Modular/04_review/r10/index.html) · [정면 확대](../../ArtSource/BlackPlum/Modular/04_review/r10/detail.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait10.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait10.glb) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair10.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r10/audit.json)
+[기준 원화와 09·10 비교](../../ArtSource/BlackPlum/Modular/04_review/r10/index.html) · [정면 확대](../../ArtSource/BlackPlum/Modular/04_review/r10/detail.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait10.blend) · GLB(구버전 출력물 정리) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair10.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r10/audit.json)
 
 첨부 원화에 맞춰 가르마 양쪽의 높이를 다르게 잡고 중앙 앞머리를 화면 왼쪽으로 휘게 했다. 한쪽 겉머리는 바깥으로 뻗고 반대편은 매화핀 뒤로 모이게 했다. 귀 앞 가닥을 짧게 줄여 귀걸이를 드러내고 기존 꽃잎에 홈을 내고 은가지와 봉오리를 추가했다. 08 머릿결과 기존 얼굴·의상 유지. 09 보존.
 
@@ -416,7 +555,7 @@ Tripo 원본에서 다시 시작해 어깨와 위팔의 볼륨을 늘리고 골�
 
 ## 헤어 09 · 측면 윤곽과 눈썹 위 앞머리
 
-[08·09 앞머리와 07~09 여섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r09/index.html) · [확대](../../ArtSource/BlackPlum/Modular/04_review/r09/detail.png) · [측면](../../ArtSource/BlackPlum/Modular/04_review/r09/side.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait09.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait09.glb) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair09.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r09/audit.json)
+[08·09 앞머리와 07~09 여섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r09/index.html) · [확대](../../ArtSource/BlackPlum/Modular/04_review/r09/detail.png) · [측면](../../ArtSource/BlackPlum/Modular/04_review/r09/side.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait09.blend) · GLB(구버전 출력물 정리) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair09.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r09/audit.json)
 
 07의 측면을 기준으로 08에서 솟은 앞쪽 뿌리를 낮췄다. 눈썹 위 가닥의 길이와 간격을 달리하고 속머리가 이마로 드러나지 않게 조정했다. 08의 ImageGen 머릿결을 유지했다. 07·08 원본 보존. 여섯 방향과 정면 확대에서 비교했으며 가르마의 가는 경계는 남아 있다.
 
@@ -424,7 +563,7 @@ Tripo 원본에서 다시 시작해 어깨와 위팔의 볼륨을 늘리고 골�
 
 ## 헤어 08 · 가르마와 앞머리 뿌리
 
-[07과 여섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r08/index.html) · [텍스처 전](../../ArtSource/BlackPlum/Modular/04_review/r08/plain.png) · [적용 후](../../ArtSource/BlackPlum/Modular/04_review/r08/detail.png) · [ImageGen 원본](../../ArtSource/BlackPlum/Modular/02_blender/Hair08_Fibers.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait08.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait08.glb) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair08.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r08/audit.json)
+[07과 여섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r08/index.html) · [텍스처 전](../../ArtSource/BlackPlum/Modular/04_review/r08/plain.png) · [적용 후](../../ArtSource/BlackPlum/Modular/04_review/r08/detail.png) · [ImageGen 원본](../../ArtSource/BlackPlum/Modular/02_blender/Hair08_Fibers.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait08.blend) · GLB(구버전 출력물 정리) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair08.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r08/audit.json)
 
 표시된 세 곳을 확대해 뿌리 구간의 면을 세분화하고 좌우 시작점과 겉가닥을 엇갈리게 배치했다. 앞머리 시작 높이와 매화핀 위치를 조정했다. 같은 형상에서 비교한 결과 ImageGen의 세로 결을 정점 색에 곱했을 때 가는 결이 더 잘 보여 채택했다. UV는 가닥마다 다른 폭과 시작 위치로 겹쳐 쓴다. Blender와 GLB에 텍스처를 내장했다.
 
@@ -432,7 +571,7 @@ Tripo 원본에서 다시 시작해 어깨와 위팔의 볼륨을 늘리고 골�
 
 ## 헤어 07 · 정수리에서 뒷머리까지 이어지는 가닥
 
-[06과 여섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r07/index.html) · [매화핀 쪽](../../ArtSource/BlackPlum/Modular/04_review/r07/side.png) · [반대쪽](../../ArtSource/BlackPlum/Modular/04_review/r07/profile.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait07.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait07.glb) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair07.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r07/audit.json)
+[06과 여섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r07/index.html) · [매화핀 쪽](../../ArtSource/BlackPlum/Modular/04_review/r07/side.png) · [반대쪽](../../ArtSource/BlackPlum/Modular/04_review/r07/profile.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait07.blend) · GLB(구버전 출력물 정리) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair07.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r07/audit.json)
 
 사용자가 첨부한 06 양쪽 측면에서 정수리의 넓은 가닥 끝이 노출되고 귀 위에서 여러 면이 뭉쳐 보였다. 05 흉상 복제본에서 06 제작 방식을 수정해 가르마부터 뒤로 이어지는 곡면을 따라 가닥을 배치했다. 귀 주변 잔머리와 속머리를 조절하고 매화핀을 바깥으로 옮겼다. 네 차례 시험 렌더 후 900×900 여섯 방향을 확인했다. 측면의 사각 단차와 귀 위의 넓은 면 경계가 보이지 않는다. 뒷머리 아래쪽은 결이 비교적 일정하다.
 
@@ -440,7 +579,7 @@ Blender 저장본 재개봉 시 새 헤어 정점 일치. GLB 재반입 시 29�
 
 ## 헤어 06 · Blender 가닥 재제작 시안
 
-[05와 다섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r06/index.html) · [정면](../../ArtSource/BlackPlum/Modular/04_review/r06/front.png) · [후면](../../ArtSource/BlackPlum/Modular/04_review/r06/back.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait06.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait06.glb) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair06.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r06/audit.json)
+[05와 다섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r06/index.html) · [정면](../../ArtSource/BlackPlum/Modular/04_review/r06/front.png) · [후면](../../ArtSource/BlackPlum/Modular/04_review/r06/back.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait06.blend) · GLB(구버전 출력물 정리) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair06.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r06/audit.json)
 
 사용자가 05의 뭉친 질감을 지적했다. [헤어 원화](../../ArtSource/BlackPlum/Modular/00_reference/hair.png)의 가는 끝과 달리 05에는 둥근 다발이 남았다. [기존 생성](../../ArtSource/BlackPlum/Modular/01_tripo/generation.json)은 이미 4면 입력이었다. 눈썹 사이 틈·가닥 폭·광택을 직접 조절하기 위해 Blender에서 05의 헤어와 옆머리를 숨기고 납작한 양면 가닥을 겹쳤다. Tripo 재생성은 실행하지 않았다. 기존 얼굴과 의상은 유지했다.
 
@@ -448,7 +587,7 @@ Blender 저장본 재개봉 시 새 헤어 정점 일치. GLB 재반입 시 29�
 
 ## 헤어 05 · 앞머리와 보조 옆머리
 
-[04와 다섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r05/index.html) · [정면](../../ArtSource/BlackPlum/Modular/04_review/r05/front.png) · [사선](../../ArtSource/BlackPlum/Modular/04_review/r05/angle.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait05.blend) · [GLB](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait05.glb) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair05.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r05/audit.json)
+[04와 다섯 방향 비교](../../ArtSource/BlackPlum/Modular/04_review/r05/index.html) · [정면](../../ArtSource/BlackPlum/Modular/04_review/r05/front.png) · [사선](../../ArtSource/BlackPlum/Modular/04_review/r05/angle.png) · [Blender](../../ArtSource/BlackPlum/Modular/02_blender/BlackPlum_portrait05.blend) · GLB(구버전 출력물 정리) · [제작 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/hair05.py) · [검사 기록](../../ArtSource/BlackPlum/Modular/04_review/r05/audit.json)
 
 04의 얼굴·의상·재질을 유지하고 중앙 앞머리를 내렸다. 눈 위로 지나던 가닥은 바깥으로 옮기고 보조 옆머리 두 개의 뿌리와 굵기를 조정했다. Blender에서 hair와 두 Side lock의 Fringe_05를 0으로 내리고 보조 옆머리의 Soft curve를 끄면 이전 형태를 볼 수 있다. GLB에는 조정 결과를 고정했다.
 

@@ -16,6 +16,7 @@ namespace UPlayGround.Data.Editor.Party
         private static readonly CharacterActorType[] RequiredPlayableCharacters =
         {
             CharacterActorType.Arin,
+            CharacterActorType.BlackPlum,
             CharacterActorType.Raon,
             CharacterActorType.Hwarin,
             CharacterActorType.Reine,

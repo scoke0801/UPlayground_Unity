@@ -39,6 +39,7 @@
 
         H09 = 12, // 안쓸거임
         Arin = 13,
+        BlackPlum = 14,
     }
 
     /// <summary>세이브에 기록된 캐릭터 이름을 현재 enum 값으로 복원한다.</summary>

@@ -130,6 +130,7 @@ MonoBehaviour:
     - PlayerModel.Lili
     - PlayerModel.H09
     - PlayerModel.Arin
+    - PlayerModel.BlackPlum
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: 0723af438dbab0a42bbc1bcefa401a68, type: 2}

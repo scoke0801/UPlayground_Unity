@@ -52,3 +52,6 @@ MonoBehaviour:
   - characterType: 13
     definitionAddress: Player/Definition/Arin
     keepModelResident: 1
+  - characterType: 14
+    definitionAddress: Player/Definition/BlackPlum
+    keepModelResident: 0

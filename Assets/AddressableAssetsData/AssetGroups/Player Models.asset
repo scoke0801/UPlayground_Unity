@@ -39,6 +39,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - PlayerModel.Arin
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: dd73ccb6e339466588a4e2f3ea2fdc7f
+    m_Address: Player/Model/BlackPlum
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.BlackPlum
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 503eccf6ebaffaf44bb044bc97b7833d
     m_Address: Player/Model/Lian
     m_ReadOnly: 0

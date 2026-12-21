@@ -60,6 +60,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 63d83687263449a1916a3f92ee4d2695
+    m_Address: Player/Definition/BlackPlum
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b95a883cad49ace44b3032ef6e1d43cb
     m_Address: Player/Definition/SeolA
     m_ReadOnly: 0

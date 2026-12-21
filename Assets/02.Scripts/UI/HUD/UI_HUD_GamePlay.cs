@@ -21,7 +21,6 @@ namespace UPlayGround.UI
         private IUIRuntimeService UIMgr => _cachedUIManager != null ? _cachedUIManager : (_cachedUIManager = UISvc.UI);
 
 
-        private const string HudQuickSlotKey = "HudQuickSlot";
         private const string HudWorldMarkerKey = "HudWorldMarker";
         private const string HudBreathWarningKey = "HudBreathWarning";
 
@@ -35,7 +34,6 @@ namespace UPlayGround.UI
         private GuidanceController _guidance;
         private UIGuideHintLine _guideHint;
 
-        private IUIInventoryService _quickSlotInventory;
         private PlayerActor _playerActor;
 
         private PlayerCombat _playerCombat;
@@ -68,10 +66,9 @@ namespace UPlayGround.UI
 
             _hudSkill = UIMgr.ShowUI(UIKeyType.HudSkill)?.GetComponent<UI_HUD_Skill>();
 
-            UIMgr.HideUI(HudQuickSlotKey);
-            _quickSlotInventory = UISvc.Inventory;
-            if (_quickSlotInventory != null) _quickSlotInventory.OnInventoryChanged += EnsureQuickSlotAssignment;
-            EnsureQuickSlotAssignment();
+            var quickSlot = UIMgr.ShowUI(UIKeyType.HudQuickSlot)?.GetComponent<UI_HUD_QuickSlot>();
+            if (quickSlot != null && _hudSkill != null)
+                quickSlot.AlignWithCombatHud((RectTransform)_hudSkill.transform);
 
             if (UIMgr.GetUIPrefabEntry(UIKeyType.Notification.ToKey()) != null)
             {
@@ -111,8 +108,6 @@ namespace UPlayGround.UI
         protected override void OnHide()
         {
             SetGuideHint(null);
-            if (_quickSlotInventory != null) _quickSlotInventory.OnInventoryChanged -= EnsureQuickSlotAssignment;
-            _quickSlotInventory = null;
             var uiManager = UIMgr;
             if (uiManager != null)
             {
@@ -121,7 +116,7 @@ namespace UPlayGround.UI
                 uiManager.HideUI(UIKeyType.HudParty);
                 uiManager.HideUI(UIKeyType.HudQuest);
                 uiManager.HideUI(UIKeyType.HudSkill);
-                uiManager.HideUI(HudQuickSlotKey);
+                uiManager.HideUI(UIKeyType.HudQuickSlot);
                 uiManager.HideUI(UIKeyType.Notification);
                 uiManager.HideUI(UIKeyType.OffscreenThreatIndicator);
                 uiManager.HideUI(HudWorldMarkerKey);
@@ -148,15 +143,6 @@ namespace UPlayGround.UI
             var inputManager = Svc.Input;
             if (inputManager == null)
                 return;
-
-            inputManager.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.QuickSlot_Up,
-                null, OnQuickSlotUp, null, null, null, InputLayer.Level_0);
-            inputManager.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.QuickSlot_Right,
-                null, OnQuickSlotRight, null, null, null, InputLayer.Level_0);
-            inputManager.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.QuickSlot_Down,
-                null, OnQuickSlotDown, null, null, null, InputLayer.Level_0);
-            inputManager.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.QuickSlot_Left,
-                null, OnQuickSlotLeft, null, null, null, InputLayer.Level_0);
 
             inputManager.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Guide,
                 null, OnPerformedGuide, null, null, null, InputLayer.Level_0);
@@ -185,11 +171,6 @@ namespace UPlayGround.UI
             if (inputManager == null)
                 return;
 
-            inputManager.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.QuickSlot_Up, null, OnQuickSlotUp, null);
-            inputManager.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.QuickSlot_Right, null, OnQuickSlotRight, null);
-            inputManager.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.QuickSlot_Down, null, OnQuickSlotDown, null);
-            inputManager.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.QuickSlot_Left, null, OnQuickSlotLeft, null);
-
             inputManager.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Guide, null, OnPerformedGuide, null);
             inputManager.UnRegisterInputEvent(InputMapNames.UI, UIAction.Inventory, null, OnPerformedInventory, null);
             inputManager.UnRegisterInputEvent(InputMapNames.UI, UIAction.Map, null, OnPerformedMap, null);
@@ -203,18 +184,6 @@ namespace UPlayGround.UI
         #endregion
 
         #region InputCallback
-
-        private void EnsureQuickSlotAssignment() => UIQuickSlotAssignments.TryAssignStartingPotion(_quickSlotInventory);
-        private void OnQuickSlotUp(InputAction.CallbackContext context) => UseQuickSlot(0);
-        private void OnQuickSlotRight(InputAction.CallbackContext context) => UseQuickSlot(1);
-        private void OnQuickSlotDown(InputAction.CallbackContext context) => UseQuickSlot(2);
-        private void OnQuickSlotLeft(InputAction.CallbackContext context) => UseQuickSlot(3);
-
-        private void UseQuickSlot(int index)
-        {
-            int itemId = UIQuickSlotAssignments.GetItemId(index);
-            if (itemId > 0) _quickSlotInventory?.TryUseItem(itemId);
-        }
 
         private void ToggleMap()
         {

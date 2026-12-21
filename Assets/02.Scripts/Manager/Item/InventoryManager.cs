@@ -104,19 +104,7 @@ namespace UPlayGround.Manager
 
         private Dictionary<int, ItemInstance> _itemPair = new Dictionary<int, ItemInstance>();
         private int _nextInventorySlotKey = int.MaxValue;
-        private readonly Dictionary<int, ConsumableCooldownState> _consumableCooldowns = new();
-
-        private readonly struct ConsumableCooldownState
-        {
-            public readonly float EndTime;
-            public readonly float Duration;
-
-            public ConsumableCooldownState(float endTime, float duration)
-            {
-                EndTime = endTime;
-                Duration = duration;
-            }
-        }
+        private readonly ConsumableCooldowns _consumableCooldowns = new();
 
         // itemId → 해당 아이템을 담고 있는 인벤토리 슬롯 키 목록(역인덱스).
         // 장비가 인스턴스별 슬롯 키로 쪼개지면서 itemId 조회가 _itemPair 전체 선형 스캔(O(n))이 되는 것을 막는다.
@@ -583,7 +571,7 @@ namespace UPlayGround.Manager
                 return InventoryActionResult.NotUsable;
             }
 
-            if (TryGetConsumableCooldown(itemId, out _, out _))
+            if (_consumableCooldowns.TryGet(consumableData, Time.time, out _, out _))
             {
                 return InventoryActionResult.OnCooldown;
             }
@@ -599,7 +587,7 @@ namespace UPlayGround.Manager
                 return InventoryActionResult.Failed;
             }
 
-            StartConsumableCooldown(itemId, consumableData.cooldownDuration);
+            _consumableCooldowns.Start(consumableData, Time.time);
 
             // 소모품 효과 적용과 Drink 모션 재생은 독립적이다.
             // 전투 또는 다른 행동 중에는 사용만 완료하고, 비전투 Idle 상태에서만 모션을 시작한다.
@@ -616,37 +604,10 @@ namespace UPlayGround.Manager
             return InventoryActionResult.Success;
         }
 
-        public bool TryGetConsumableCooldown(int itemId, out float remaining, out float duration)
-        {
-            if (!_consumableCooldowns.TryGetValue(itemId, out ConsumableCooldownState state))
-            {
-                remaining = 0f;
-                duration = 0f;
-                return false;
-            }
-
-            remaining = Mathf.Max(0f, state.EndTime - Time.time);
-            duration = state.Duration;
-            if (remaining > 0f)
-                return true;
-
-            _consumableCooldowns.Remove(itemId);
-            remaining = 0f;
-            return false;
-        }
-
-        private void StartConsumableCooldown(int itemId, float duration)
-        {
-            duration = Mathf.Max(0f, duration);
-            if (duration <= 0f)
-            {
-                _consumableCooldowns.Remove(itemId);
-                return;
-            }
-
-            _consumableCooldowns[itemId] =
-                new ConsumableCooldownState(Time.time + duration, duration);
-        }
+        /// <summary>소진한 아이템도 원본 데이터로 계열을 확인해 같은 대기시간을 반환한다.</summary>
+        public bool TryGetConsumableCooldown(int itemId, out float remaining, out float duration) =>
+            _consumableCooldowns.TryGet(GetItemDataForInventory(itemId) as ConsumableSO,
+                Time.time, out remaining, out duration);
 
         // ──────────────────────────────────────────────────────────
         #region 파티원 장비 (per-character)

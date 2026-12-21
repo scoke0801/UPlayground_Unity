@@ -281,7 +281,14 @@ namespace UPlayGround.Data.Editor.Authoring
             };
             section.Add(experienceField);
             AddProperty(section, "requireEffectiveUse", "효과 없으면 소모 안 함");
-            AddProperty(section, "cooldownDuration", "재사용 대기시간 (초)");
+            AddProperty(section, "cooldownGroup", "공유 대기시간 계열");
+            var individual = new PropertyField { bindingPath = "cooldownDuration", label = "개별 대기시간 (초)" };
+            section.Add(individual);
+            var group = serializedObject.FindProperty("cooldownGroup");
+            void UpdateCooldown(SerializedProperty property) =>
+                individual.style.display = property.objectReferenceValue == null ? DisplayStyle.Flex : DisplayStyle.None;
+            UpdateCooldown(group);
+            section.TrackPropertyValue(group, UpdateCooldown);
             detail.Add(section);
 
             SerializedProperty effectProperty = serializedObject.FindProperty("effectType");

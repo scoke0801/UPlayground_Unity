@@ -21,7 +21,9 @@ namespace UPlayGround.Data.Item
         public bool requireEffectiveUse = true;
 
         [Header("Cooldown")]
-        [Tooltip("사용 성공 후 같은 소비 아이템을 다시 사용할 수 있을 때까지의 시간(초).")]
+        [Tooltip("같은 계열의 모든 아이템이 대기시간을 공유한다. 비워 두면 아이템별로 적용한다.")]
+        public ConsumableCooldownGroupSO cooldownGroup;
+        [Tooltip("계열이 없는 아이템에만 적용하는 개별 대기시간(초).")]
         [Min(0f)] public float cooldownDuration = 5f;
 
         public bool RequiresCharacterTarget =>

@@ -896,7 +896,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1385365918072149679}
-  - component: {fileID: 2040896844270477781}
   m_Layer: 0
   m_Name: thigh_l
   m_TagString: Untagged
@@ -922,29 +921,6 @@ Transform:
   - {fileID: 1541779859332928268}
   m_Father: {fileID: 8928723667547216587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &2040896844270477781
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 801136282177163330}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.09384038
-  m_Height: 0.48978454
-  m_Direction: 0
-  m_Center: {x: 0.18287563, y: -0.02323323, z: 0.018673759}
 --- !u!1 &875076819553876536
 GameObject:
   m_ObjectHideFlags: 0
@@ -2858,7 +2834,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7989326940473431631}
-  - component: {fileID: 724452252195378487}
   m_Layer: 0
   m_Name: spine_04
   m_TagString: Untagged
@@ -2882,29 +2857,6 @@ Transform:
   - {fileID: 3832593610391527401}
   m_Father: {fileID: 6316845795213922464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &724452252195378487
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2470286929600339046}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.14558423
-  m_Height: 0.3531945
-  m_Direction: 2
-  m_Center: {x: -0.066172235, y: 0.020838488, z: 0.00082839315}
 --- !u!1 &2478643194566650818
 GameObject:
   m_ObjectHideFlags: 0
@@ -2914,7 +2866,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6398962055026850419}
-  - component: {fileID: 8122873269838528605}
   m_Layer: 0
   m_Name: thigh_r
   m_TagString: Untagged
@@ -2940,29 +2891,6 @@ Transform:
   - {fileID: 1015578102888181741}
   m_Father: {fileID: 8928723667547216587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &8122873269838528605
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2478643194566650818}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.097893916
-  m_Height: 0.4489746
-  m_Direction: 0
-  m_Center: {x: -0.19067809, y: 0.011128792, z: -0.015686994}
 --- !u!1 &2490839425775649833
 GameObject:
   m_ObjectHideFlags: 0
@@ -3685,7 +3613,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6316845795213922464}
-  - component: {fileID: 2631174308134107624}
   m_Layer: 0
   m_Name: spine_03
   m_TagString: Untagged
@@ -3709,29 +3636,6 @@ Transform:
   - {fileID: 7989326940473431631}
   m_Father: {fileID: 6015375189656085553}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &2631174308134107624
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3767686504058036343}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.13278677
-  m_Height: 0.3531945
-  m_Direction: 2
-  m_Center: {x: -0.057826217, y: 0.016387051, z: 0.0008283922}
 --- !u!1 &3798807202368594185
 GameObject:
   m_ObjectHideFlags: 0
@@ -6208,9 +6112,9 @@ Cloth:
   - maxDistance: 0.8
     collisionSphereDistance: 3.4028235e+38
   m_CapsuleColliders:
-  - {fileID: 8882057242910024710}
-  - {fileID: 2040896844270477781}
-  - {fileID: 8122873269838528605}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   m_SphereColliders: []
   m_SelfCollisionDistance: 0
   m_SelfCollisionStiffness: 0.2
@@ -6454,7 +6358,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3832593610391527401}
-  - component: {fileID: 9081350526135896064}
   m_Layer: 0
   m_Name: spine_05
   m_TagString: Untagged
@@ -6481,29 +6384,6 @@ Transform:
   - {fileID: 69515332743884781}
   m_Father: {fileID: 7989326940473431631}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &9081350526135896064
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4345192758742483682}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.1445086
-  m_Height: 0.5120365
-  m_Direction: 2
-  m_Center: {x: 0.022385472, y: -0.0027888385, z: -0.010368079}
 --- !u!1 &4381249437481371528
 GameObject:
   m_ObjectHideFlags: 0
@@ -7329,7 +7209,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8928723667547216587}
-  - component: {fileID: 8882057242910024710}
   m_Layer: 0
   m_Name: pelvis
   m_TagString: Untagged
@@ -7355,29 +7234,6 @@ Transform:
   - {fileID: 6398962055026850419}
   m_Father: {fileID: 3220782104796593591}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &8882057242910024710
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5383641768831091525}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.11384827
-  m_Height: 0.33878696
-  m_Direction: 2
-  m_Center: {x: 0.028292224, y: -0.0069462, z: 0.006433159}
 --- !u!1 &5497388259740191629
 GameObject:
   m_ObjectHideFlags: 0
@@ -8685,10 +8541,10 @@ Cloth:
   - maxDistance: 0.8
     collisionSphereDistance: 3.4028235e+38
   m_CapsuleColliders:
-  - {fileID: 724452252195378487}
-  - {fileID: 2631174308134107624}
-  - {fileID: 7850694333712172159}
-  - {fileID: 9081350526135896064}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   m_SphereColliders: []
   m_SelfCollisionDistance: 0
   m_SelfCollisionStiffness: 0.2
@@ -15002,6 +14858,7 @@ MonoBehaviour:
   _impactMinDrive: 0.05
   _minImpactInterval: 0.06
   _useDeathRagdoll: 1
+  _anchorRootOnDeath: 0
   _deathDelaySeconds: 0
   _deathBlendSeconds: 0.1
   _deathDriveFadeSeconds: 0.3
@@ -15265,7 +15122,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3737895904427673772}
-  - component: {fileID: 7850694333712172159}
   m_Layer: 0
   m_Name: spine_01
   m_TagString: Untagged
@@ -15289,29 +15145,6 @@ Transform:
   - {fileID: 6015375189656085553}
   m_Father: {fileID: 8928723667547216587}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!136 &7850694333712172159
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7249603326847540618}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.13278677
-  m_Height: 0.3531945
-  m_Direction: 2
-  m_Center: {x: -0.057826217, y: 0.016387051, z: 0.0008283922}
 --- !u!1 &7302624724975865205
 GameObject:
   m_ObjectHideFlags: 0

@@ -11516,6 +11516,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: -1853094968961178454, guid: e40ed5606eeadbf4198cdb423f645f88, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e40ed5606eeadbf4198cdb423f645f88, type: 3}
       propertyPath: m_Name
       value: DitchDoggy

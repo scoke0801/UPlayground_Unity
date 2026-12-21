@@ -29,6 +29,7 @@ namespace UPlayGround.Manager.World
         private bool _clearBeforeSpawn = true;
 
         private readonly List<GameObject> _instances = new();
+        private readonly List<GameObject> _runtimeGroupObjects = new();
         private Dictionary<string, MonsterGroupController> _groupLookupByName;
         private Dictionary<string, MonsterGroupController> _groupLookupByGuid;
         private HashSet<string> _ambiguousGroupNames;
@@ -139,6 +140,8 @@ namespace UPlayGround.Manager.World
             _groupLookupByGuid = null;
             _ambiguousGroupNames = null;
             _ambiguousGroupGuids = null;
+            // 인접 생성이 나중에 그룹을 조회하므로 레코드 생성 전에 런타임 그룹을 조회표에 넣어 둔다.
+            CreateRuntimeGroups();
 
             // 이미 존재하는 PlayerActor(선행 확보된 플레이어)는 레코드마다 재탐색하지 않고 루프 밖에서 1회만 캐싱한다.
             var existingPlayer = FindFirstObjectByType<PlayerActor>();
@@ -435,6 +438,66 @@ namespace UPlayGround.Manager.World
             }
 
             _instances.Clear();
+            DestroyRuntimeGroups();
+        }
+
+        /// <summary>
+        /// 배치 데이터의 런타임 그룹을 만들어 GUID 조회표에 등록한다. 씬에 같은 GUID의 그룹이 있으면 씬 그룹을 쓴다.
+        /// 그룹은 배치와 함께 지우고 다시 만들어 재생성 관리자가 사라진 그룹을 붙잡지 않게 한다.
+        /// </summary>
+        private void CreateRuntimeGroups()
+        {
+            if (_placementData == null || _placementData.RuntimeGroups.Count == 0)
+                return;
+
+            // 배치를 지우지 않고 다시 생성하면 기존 런타임 그룹이 씬 조회에서 그대로 잡혀 재사용된다.
+            EnsureGroupLookup();
+            foreach (WorldPlacementGroup definition in _placementData.RuntimeGroups)
+            {
+                if (definition == null || string.IsNullOrEmpty(definition.groupGuid))
+                    continue;
+                if (_groupLookupByGuid.ContainsKey(definition.groupGuid) || _ambiguousGroupGuids.Contains(definition.groupGuid))
+                    continue;
+
+                MonsterGroupController group = CreateRuntimeGroup(transform, definition);
+                _runtimeGroupObjects.Add(group.gameObject);
+                _groupLookupByGuid.Add(definition.groupGuid, group);
+            }
+        }
+
+        internal static MonsterGroupController CreateRuntimeGroup(Transform parent, WorldPlacementGroup definition)
+        {
+            var groupObject = new GameObject(string.IsNullOrEmpty(definition.displayName)
+                ? $"RuntimeGroup_{definition.groupGuid}"
+                : $"RuntimeGroup_{definition.displayName}");
+            groupObject.transform.SetParent(parent, false);
+            groupObject.transform.position = definition.position;
+            groupObject.AddComponent<SceneEntityId>().RuntimeSetGuid(definition.groupGuid);
+            return groupObject.AddComponent<MonsterGroupController>();
+        }
+
+        private void DestroyRuntimeGroups()
+        {
+            foreach (GameObject groupObject in _runtimeGroupObjects)
+            {
+                if (groupObject == null)
+                    continue;
+
+                // Destroy는 프레임 끝에 처리되므로 같은 프레임의 그룹 조회가 사라질 그룹을 다시 잡지 않게 GUID부터 즉시 뗀다.
+                if (groupObject.TryGetComponent(out SceneEntityId entityId))
+                    DestroyImmediate(entityId);
+                groupObject.SetActive(false);
+                if (Application.isPlaying)
+                    Destroy(groupObject);
+                else
+                    DestroyImmediate(groupObject);
+            }
+
+            _runtimeGroupObjects.Clear();
+            _groupLookupByName = null;
+            _groupLookupByGuid = null;
+            _ambiguousGroupNames = null;
+            _ambiguousGroupGuids = null;
         }
 
         private bool HasActorIdRecords()

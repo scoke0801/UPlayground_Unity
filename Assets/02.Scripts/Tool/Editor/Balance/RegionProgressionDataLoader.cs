@@ -156,10 +156,7 @@ namespace UPlayGround.Tool.Editor.Balance
                 profile, record.cellId, record.position.x, record.position.z);
 
             int definitionLevel = definition.EffectiveLevel;
-            bool fallback = record.monsterBaseLevel <= 0;
-            int level = record.monsterBaseLevel;
-            if (fallback)
-                level = region != null && region.defaultPlacementLevel > 0 ? region.defaultPlacementLevel : definitionLevel;
+            int level = RegionProgressionSimulator.ResolvePlacementLevel(region, record.monsterBaseLevel, definitionLevel, out bool fallback);
 
             MonsterActorGrade grade = definition.EffectiveGrade;
             RegionDropEstimator.Estimate(definition.EffectiveDropTable, out float materials, out float equipment);
@@ -168,7 +165,7 @@ namespace UPlayGround.Tool.Editor.Balance
                 CellId = record.cellId,
                 RegionId = region?.regionId,
                 ActorId = record.actorId,
-                PlacementLevel = Mathf.Max(1, level),
+                PlacementLevel = level,
                 DefinitionLevel = definitionLevel,
                 Grade = grade,
                 BaseExp = definition.EffectiveExpReward,

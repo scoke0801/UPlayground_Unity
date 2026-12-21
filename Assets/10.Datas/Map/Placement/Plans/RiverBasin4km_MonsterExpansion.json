@@ -1,0 +1,150 @@
+{
+  "planId": "rb4km_expansion_v1",
+  "worldScenePath": "Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity",
+  "regionProfilePath": "Assets/10.Datas/Balance/RegionProgression_RiverBasin4km.asset",
+  "fieldAssetPath": "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_FieldEncounters.asset",
+  "bossAssetPath": "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_FieldBosses.asset",
+  "interiorAssetPath": "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_Interiors.asset",
+  "openingAssetPath": "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_OpeningEncounter.asset",
+  "remapAssetPaths": [
+    "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_FieldEncounters.asset",
+    "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_FieldBosses.asset",
+    "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_Interiors.asset",
+    "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_Sandworms.asset",
+    "Assets/10.Datas/Map/Placement/PlacementData_RiverBasin4km_ExternalCreatures.asset"
+  ],
+  "levelOrigin": { "x": 2300, "z": 1100 },
+
+  "previousBands": [
+    { "region": "A", "min": 1, "max": 4 },
+    { "region": "W", "min": 5, "max": 10 },
+    { "region": "P", "min": 5, "max": 10 },
+    { "region": "Q", "min": 5, "max": 10 },
+    { "region": "ES", "min": 5, "max": 10 },
+    { "region": "M", "min": 10, "max": 16 },
+    { "region": "D", "min": 10, "max": 16 },
+    { "region": "N", "min": 15, "max": 21 },
+    { "region": "IS", "min": 16, "max": 21 },
+    { "region": "F", "min": 20, "max": 25 }
+  ],
+  "bands": [
+    { "region": "A", "min": 1, "max": 5, "cellPrefix": "A" },
+    { "region": "W", "min": 6, "max": 12, "cellPrefix": "W" },
+    { "region": "P", "min": 6, "max": 12, "cellPrefix": "P" },
+    { "region": "Q", "min": 9, "max": 16, "cellPrefix": "Q" },
+    { "region": "ES", "min": 9, "max": 16, "cellPrefix": "E03" },
+    { "region": "M", "min": 16, "max": 26, "cellPrefix": "M" },
+    { "region": "D", "min": 16, "max": 26, "cellPrefix": "D" },
+    { "region": "N", "min": 26, "max": 38, "cellPrefix": "N" },
+    { "region": "IS", "min": 30, "max": 40, "cellPrefix": "E05", "reach": 230 },
+    { "region": "F", "min": 38, "max": 50, "cellPrefix": "F" }
+  ],
+
+  "rules": {
+    "gridStep": 22,
+    "regionReach": 480,
+    "regionBoundaryMargin": 120,
+    "edgeMargin": 150,
+    "spreadCap": 200,
+    "siteSpacing": 75,
+    "existingSpacing": 60,
+    "settlementSpacing": 95,
+    "openingSpacing": 130,
+    "bossSpacing": 320,
+    "groupFlatRadius": 8,
+    "groupMaxHeightDelta": 2.2,
+    "bossFlatRadius": 16,
+    "bossMaxHeightDelta": 2.6,
+    "treeClearance": 2.4,
+    "requireNavMesh": false,
+    "memberClearanceRadius": 0.6,
+    "activationRadius": 80,
+    "bossActivationRadius": 100,
+    "activationHeights": [ { "region": "F", "height": 18 }, { "region": "M", "height": 10 }, { "region": "Q", "height": 10 } ],
+    "chaseDistance": 16,
+    "bossChaseDistance": 30,
+    "interiorActivationRadius": 13,
+    "interiorActivationHeight": 3.5,
+    "interiorChaseDistance": 7,
+    "interiorSpacing": 18
+  },
+
+  "humanoid": {
+    "idFormat": "Enemy_P09_Armor{0}_{1}",
+    "armorByLevel": [
+      { "maxLevel": 12, "armor": "06" },
+      { "maxLevel": 17, "armor": "07" },
+      { "maxLevel": 22, "armor": "08" },
+      { "maxLevel": 28, "armor": "09" },
+      { "maxLevel": 35, "armor": "10" },
+      { "maxLevel": 45, "armor": "11" },
+      { "maxLevel": 99, "armor": "12" }
+    ],
+    "memberArmorMax": "07",
+    "leaderWeapons": [ "GreatSword", "SwordShield", "Spear" ],
+    "memberWeapons": [ "SwordShield", "Spear", "DualSword", "Bow", "DualAxe", "Staff_M", "GreatSword", "Spear", "Staff_F" ],
+    "spearActorId": "Enemy_Field_Spear_001",
+    "spearMaxLevel": 5
+  },
+
+  "speciesFamilyUpdates": [
+    { "label": "인간형", "actorIdPrefixes": [ "Enemy_Random", "Enemy_P09", "Enemy_Field" ], "allowedRegionIds": [] },
+    { "label": "퍼글린", "actorIdPrefixes": [ "Puglin" ], "allowedRegionIds": [] },
+    { "label": "월식나방", "actorIdPrefixes": [ "MoonMoth" ], "allowedRegionIds": [] },
+    { "label": "리치", "actorIdPrefixes": [ "Lich" ], "allowedRegionIds": [] },
+    { "label": "도롱뇽", "actorIdPrefixes": [ "DitchDog" ], "allowedRegionIds": [] },
+    { "label": "드라이어드", "actorIdPrefixes": [ "Dryad" ], "allowedRegionIds": [] }
+  ],
+
+  "encounters": [
+    { "region": "A", "kind": "humanoid", "count": 2, "size": [ 3, 3 ] },
+    { "region": "W", "kind": "humanoid", "count": 5, "size": [ 3, 4 ] },
+    { "region": "P", "kind": "humanoid", "count": 4, "size": [ 3, 4 ] },
+    { "region": "Q", "kind": "humanoid", "count": 3, "size": [ 3, 5 ] },
+    { "region": "ES", "kind": "humanoid", "count": 4, "size": [ 3, 5 ] },
+    { "region": "D", "kind": "humanoid", "count": 5, "size": [ 4, 5 ] },
+    { "region": "N", "kind": "humanoid", "count": 5, "size": [ 4, 5 ] },
+    { "region": "IS", "kind": "humanoid", "count": 2, "size": [ 4, 5 ] },
+    { "region": "F", "kind": "humanoid", "count": 5, "size": [ 4, 5 ] },
+
+    { "region": "A", "kind": "pack", "count": 1, "members": [ { "actorId": "Puglin", "count": 3 } ] },
+    { "region": "W", "kind": "pack", "count": 1, "members": [ { "actorId": "PuglinRiver", "count": 3 } ] },
+    { "region": "W", "kind": "pack", "count": 1, "members": [ { "actorId": "Puglin", "count": 2 }, { "actorId": "PuglinRiver", "count": 1 } ] },
+    { "region": "P", "kind": "pack", "count": 1, "members": [ { "actorId": "PuglinBlue", "count": 3 } ] },
+    { "region": "P", "kind": "pack", "count": 1, "members": [ { "actorId": "PuglinRiver", "count": 4 } ] },
+    { "region": "ES", "kind": "pack", "count": 1, "members": [ { "actorId": "PuglinRed", "count": 3 } ] },
+    { "region": "D", "kind": "pack", "count": 2, "members": [ { "actorId": "PuglinDune", "count": 4 } ] },
+    { "region": "N", "kind": "pack", "count": 2, "members": [ { "actorId": "PuglinMarsh", "count": 4 } ] },
+    { "region": "F", "kind": "pack", "count": 2, "members": [ { "actorId": "PuglinFrost", "count": 4 } ] },
+
+    { "region": "A", "kind": "pack", "count": 1, "members": [ { "actorId": "MoonMoth", "count": 2 } ] },
+    { "region": "P", "kind": "pack", "count": 1, "members": [ { "actorId": "MoonMoth", "count": 3 } ] },
+    { "region": "W", "kind": "pack", "count": 2, "members": [ { "actorId": "MoonMothForest", "count": 3 } ] },
+    { "region": "D", "kind": "pack", "count": 2, "members": [ { "actorId": "MoonMothDesert", "count": 3 } ] },
+    { "region": "N", "kind": "pack", "count": 2, "members": [ { "actorId": "MoonMothSwamp", "count": 3 } ] },
+    { "region": "F", "kind": "pack", "count": 2, "members": [ { "actorId": "MoonMothIce", "count": 3 } ] },
+
+    { "region": "W", "kind": "pack", "count": 1, "members": [ { "actorId": "ImpGreen", "count": 3 } ] },
+    { "region": "P", "kind": "pack", "count": 1, "members": [ { "actorId": "ImpBlue", "count": 3 } ] },
+    { "region": "IS", "kind": "pack", "count": 1, "members": [ { "actorId": "ImpBlue", "count": 3 } ] },
+    { "region": "ES", "kind": "pack", "count": 1, "members": [ { "actorId": "Imp", "count": 3 } ] },
+
+    { "region": "P", "kind": "pack", "count": 1, "members": [ { "actorId": "Skeleton_River_Common", "count": 2 }, { "actorId": "Skeleton_River_Sword", "count": 1 }, { "actorId": "Skeleton_River_Bow", "count": 1 } ] },
+
+    { "region": "W", "kind": "pack", "count": 2, "members": [ { "actorId": "Plant_3", "count": 2 }, { "actorId": "Plant_1", "count": 1 } ] },
+    { "region": "W", "kind": "pack", "count": 1, "members": [ { "actorId": "Dryad", "count": 1 }, { "actorId": "Plant_2", "count": 2 } ], "levelT": 0.85 },
+    { "region": "W", "kind": "pack", "count": 1, "members": [ { "actorId": "DitchDogMoss", "count": 2 } ] },
+    { "region": "D", "kind": "pack", "count": 1, "members": [ { "actorId": "DitchDogAmber", "count": 2 } ] },
+    { "region": "N", "kind": "pack", "count": 1, "members": [ { "actorId": "Lich_Normal", "count": 1 }, { "actorId": "Skeleton_Swamp_Common", "count": 2 }, { "actorId": "Skeleton_Swamp_Bow", "count": 1 } ] },
+    { "region": "F", "kind": "pack", "count": 1, "members": [ { "actorId": "Lich_Normal", "count": 2 }, { "actorId": "Skeleton_Ice_Common", "count": 2 } ] },
+
+    { "region": "M", "kind": "interior", "count": 2, "members": [ { "actorId": "Skeleton_Cinder_Common", "count": 1 }, { "actorId": "Skeleton_Cinder_Sword", "count": 1 }, { "actorId": "Skeleton_Cinder_Bow", "count": 1 } ] },
+    { "region": "M", "kind": "interior", "count": 1, "members": [ { "actorId": "Golem_Inferno", "count": 1 }, { "actorId": "Skeleton_Cinder_Common", "count": 2 } ], "levelT": 0.9 },
+
+    { "region": "Q", "kind": "boss", "count": 1, "members": [ { "actorId": "SpiderQueen_2", "count": 1 }, { "actorId": "SpiderMinion_2", "count": 2 } ], "levelT": 1.0 },
+    { "region": "N", "kind": "boss", "count": 1, "members": [ { "actorId": "SpiderQueen_3", "count": 1 }, { "actorId": "SpiderMinion_3", "count": 2 } ], "levelT": 0.9 },
+    { "region": "D", "kind": "boss", "count": 1, "members": [ { "actorId": "LavaBrute", "count": 1 } ], "levelT": 0.9 },
+    { "region": "D", "kind": "boss", "count": 1, "members": [ { "actorId": "Boss_Usurper", "count": 1 } ], "levelT": 1.0 },
+    { "region": "F", "kind": "boss", "count": 1, "members": [ { "actorId": "Boss_TerrorBringer", "count": 1 } ], "levelT": 1.0 }
+  ]
+}

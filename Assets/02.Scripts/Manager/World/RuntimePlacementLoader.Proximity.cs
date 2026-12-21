@@ -9,6 +9,12 @@ namespace UPlayGround.Manager.World
 {
     public sealed partial class RuntimePlacementLoader
     {
+#if UNITY_EDITOR || (DEVELOPMENT_BUILD && UNITY_STANDALONE_WIN)
+        public Transform FilmObserver { get; set; }
+        private Transform SpawnObserver => FilmObserver ? FilmObserver : _proximityActors?.PlayerTransform;
+#else
+        private Transform SpawnObserver => _proximityActors?.PlayerTransform;
+#endif
         private sealed class SpawnEntry
         {
             public WorldPlacementRecord Record;
@@ -136,13 +142,13 @@ namespace UPlayGround.Manager.World
             float nextEvaluation = 0f;
             while (!HasSpawnFailed)
             {
-                if (Time.timeScale <= 0f || Time.unscaledTime < nextEvaluation || _proximityActors?.PlayerTransform == null)
+                if (Time.timeScale <= 0f || Time.unscaledTime < nextEvaluation || SpawnObserver == null)
                 {
                     yield return null;
                     continue;
                 }
 
-                CollectNearbySpawnAreas(_proximityActors.PlayerTransform.position);
+                CollectNearbySpawnAreas(SpawnObserver.position);
                 int spawnedThisFrame = 0;
                 double frameStartedAt = Time.realtimeSinceStartupAsDouble;
                 foreach (int areaId in _candidateAreas)
@@ -150,7 +156,7 @@ namespace UPlayGround.Manager.World
                     var area = _placementData.MonsterSpawnAreas[areaId];
                     foreach (int recordId in area.recordIndices)
                     {
-                        Transform player = _proximityActors.PlayerTransform;
+                        Transform player = SpawnObserver;
                         float radius = Mathf.Max(1f, _placementData.monsterSpawnDistance);
                         if (player == null || area.GetDistanceSquared(player.position) > radius * radius) break;
                         var entry = _spawnEntries[recordId];

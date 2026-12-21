@@ -30,8 +30,19 @@ namespace UPlayGround.Data.World
 
         [SerializeField] private List<WorldPlacementSpawnArea> _monsterSpawnAreas = new();
 
+        [Tooltip("씬에 그룹 오브젝트 없이 로더가 런타임에 만드는 몬스터 그룹. 레코드의 groupGuid가 이 GUID를 가리킨다.")]
+        [SerializeField] private List<WorldPlacementGroup> _runtimeGroups = new();
+
         public IReadOnlyList<WorldPlacementRecord> Records => _records;
         public IReadOnlyList<WorldPlacementSpawnArea> MonsterSpawnAreas => _monsterSpawnAreas;
+        public IReadOnlyList<WorldPlacementGroup> RuntimeGroups => _runtimeGroups;
+
+        public void SetRuntimeGroups(IEnumerable<WorldPlacementGroup> groups)
+        {
+            _runtimeGroups = groups != null
+                ? new List<WorldPlacementGroup>(groups)
+                : new List<WorldPlacementGroup>();
+        }
 
         public void SetRecords(IEnumerable<WorldPlacementRecord> records)
         {
@@ -64,6 +75,19 @@ namespace UPlayGround.Data.World
                 area.recordIndices.Add(i);
             }
         }
+    }
+
+    /// <summary>
+    /// 런타임에 만드는 몬스터 그룹 하나. 그룹 컨트롤러가 공격 순번·진형·경보를 조율한다.
+    /// 컨트롤러 설정은 컴포넌트 기본값을 쓴다. 씬에 같은 GUID의 그룹이 있으면 씬 그룹을 우선한다.
+    /// </summary>
+    [Serializable]
+    public sealed class WorldPlacementGroup
+    {
+        [Tooltip("SceneEntityId로 쓰는 고정 GUID. 저장·재생성이 이 값으로 그룹을 다시 찾으므로 바꾸지 않는다.")]
+        public string groupGuid;
+        public string displayName;
+        public Vector3 position;
     }
 
     /// <summary>몬스터 편대 또는 공간 셀 하나의 생성 경계와 원본 레코드 인덱스.</summary>

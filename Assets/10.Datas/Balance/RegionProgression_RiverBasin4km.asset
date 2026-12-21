@@ -28,7 +28,7 @@ MonoBehaviour:
     displayName: "\uCCAB\uAE38\xB7\uD638\uC218 \uB9C8\uC744"
     tier: 0
     targetLevelMin: 1
-    targetLevelMax: 4
+    targetLevelMax: 5
     cellIdPrefixes:
     - A
     anchorXZ: {x: 2250, y: 1100}
@@ -37,8 +37,8 @@ MonoBehaviour:
   - regionId: W
     displayName: "\uC11C\uBD80\uC232"
     tier: 1
-    targetLevelMin: 5
-    targetLevelMax: 10
+    targetLevelMin: 6
+    targetLevelMax: 12
     cellIdPrefixes:
     - W
     anchorXZ: {x: 1250, y: 2050}
@@ -47,8 +47,8 @@ MonoBehaviour:
   - regionId: P
     displayName: "\uB0A8\uBD80\uD56D\uAD6C"
     tier: 1
-    targetLevelMin: 5
-    targetLevelMax: 10
+    targetLevelMin: 6
+    targetLevelMax: 12
     cellIdPrefixes:
     - P
     anchorXZ: {x: 2700, y: 450}
@@ -57,8 +57,8 @@ MonoBehaviour:
   - regionId: Q
     displayName: "\uCC44\uC11D\uC7A5"
     tier: 1
-    targetLevelMin: 5
-    targetLevelMax: 10
+    targetLevelMin: 9
+    targetLevelMax: 16
     cellIdPrefixes:
     - Q
     anchorXZ: {x: 2900, y: 2250}
@@ -67,8 +67,8 @@ MonoBehaviour:
   - regionId: ES
     displayName: "\uB3D9\uC548"
     tier: 1
-    targetLevelMin: 5
-    targetLevelMax: 10
+    targetLevelMin: 9
+    targetLevelMax: 16
     cellIdPrefixes:
     - E01
     - E02
@@ -79,8 +79,8 @@ MonoBehaviour:
   - regionId: M
     displayName: "\uC9C0\uD558\uAC31\uB3C4"
     tier: 2
-    targetLevelMin: 10
-    targetLevelMax: 16
+    targetLevelMin: 16
+    targetLevelMax: 26
     cellIdPrefixes:
     - M
     anchorXZ: {x: 3220, y: 2230}
@@ -89,8 +89,8 @@ MonoBehaviour:
   - regionId: D
     displayName: "\uB3D9\uBD80\uC0AC\uB9C9"
     tier: 2
-    targetLevelMin: 10
-    targetLevelMax: 16
+    targetLevelMin: 16
+    targetLevelMax: 26
     cellIdPrefixes:
     - D
     anchorXZ: {x: 3650, y: 1500}
@@ -99,8 +99,8 @@ MonoBehaviour:
   - regionId: N
     displayName: "\uBD81\uBD80\uB2AA"
     tier: 3
-    targetLevelMin: 15
-    targetLevelMax: 21
+    targetLevelMin: 26
+    targetLevelMax: 38
     cellIdPrefixes:
     - N
     anchorXZ: {x: 2200, y: 2850}
@@ -109,8 +109,8 @@ MonoBehaviour:
   - regionId: IS
     displayName: "\uC678\uACFD \uC12C"
     tier: 3
-    targetLevelMin: 16
-    targetLevelMax: 21
+    targetLevelMin: 30
+    targetLevelMax: 40
     cellIdPrefixes:
     - E04
     - E05
@@ -120,8 +120,8 @@ MonoBehaviour:
   - regionId: F
     displayName: "\uC124\uC0B0"
     tier: 3
-    targetLevelMin: 20
-    targetLevelMax: 25
+    targetLevelMin: 38
+    targetLevelMax: 50
     cellIdPrefixes:
     - F
     anchorXZ: {x: 3050, y: 3150}
@@ -219,6 +219,10 @@ MonoBehaviour:
     joinRegionId: P
     battleMember: 0
   reserveMemberExpRate: 0.65
+  joinLevelBelowTop: 0
+  respawnGameDaysPerCycle: 0
+  respawnExpMultiplier: 1
+  respawnExpUsesBaseLevel: 0
   referenceLoopDps: 58.593952
   companionDamageUptime: 0.35
   equipmentBands:
@@ -284,12 +288,9 @@ MonoBehaviour:
   - label: "\uC778\uAC04\uD615"
     actorIdPrefixes:
     - Enemy_Random
-    allowedRegionIds:
-    - A
-    - W
-    - P
-    - ES
-    - F
+    - Enemy_P09
+    - Enemy_Field
+    allowedRegionIds: []
   - label: "\uC2A4\uCF08\uB808\uD1A4"
     actorIdPrefixes:
     - Skeleton
@@ -317,5 +318,25 @@ MonoBehaviour:
   - label: "\uACE8\uB818"
     actorIdPrefixes:
     - Golem
+    allowedRegionIds: []
+  - label: "\uD37C\uAE00\uB9B0"
+    actorIdPrefixes:
+    - Puglin
+    allowedRegionIds: []
+  - label: "\uC6D4\uC2DD\uB098\uBC29"
+    actorIdPrefixes:
+    - MoonMoth
+    allowedRegionIds: []
+  - label: "\uB9AC\uCE58"
+    actorIdPrefixes:
+    - Lich
+    allowedRegionIds: []
+  - label: "\uB3C4\uB871\uB1FD"
+    actorIdPrefixes:
+    - DitchDog
+    allowedRegionIds: []
+  - label: "\uB4DC\uB77C\uC774\uC5B4\uB4DC"
+    actorIdPrefixes:
+    - Dryad
     allowedRegionIds: []
   maxDominantFamilyShare: 0.5

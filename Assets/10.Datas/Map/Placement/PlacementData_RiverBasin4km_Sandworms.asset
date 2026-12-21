@@ -36,7 +36,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 12
+    monsterBaseLevel: 19
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -66,7 +66,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 12
+    monsterBaseLevel: 19
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -96,7 +96,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 14
+    monsterBaseLevel: 23
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -126,7 +126,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 15
+    monsterBaseLevel: 24
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -156,7 +156,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 14
+    monsterBaseLevel: 23
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -186,7 +186,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 12
+    monsterBaseLevel: 19
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -216,7 +216,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 13
+    monsterBaseLevel: 21
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -246,7 +246,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 12
+    monsterBaseLevel: 19
     monsterChaseDistance: 38
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -292,3 +292,4 @@ MonoBehaviour:
       m_Center: {x: 3900, y: 78.01648, z: 795}
       m_Extent: {x: 0, y: 0, z: 0}
     recordIndices: 07000000
+  _runtimeGroups: []

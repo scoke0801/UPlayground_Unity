@@ -36,7 +36,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 16
+    monsterBaseLevel: 28
     monsterChaseDistance: -1
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -66,7 +66,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 0
     monsterActivationHeight: 0
-    monsterBaseLevel: 16
+    monsterBaseLevel: 28
     monsterChaseDistance: -1
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -88,3 +88,4 @@ MonoBehaviour:
       m_Center: {x: 2024, y: 83.77855, z: 2714}
       m_Extent: {x: 0, y: 0, z: 0}
     recordIndices: 01000000
+  _runtimeGroups: []

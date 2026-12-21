@@ -36,7 +36,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 11
+    monsterBaseLevel: 18
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -66,7 +66,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 11
+    monsterBaseLevel: 18
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -96,7 +96,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 11
+    monsterBaseLevel: 18
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -126,7 +126,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 11
+    monsterBaseLevel: 18
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -156,7 +156,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 12
+    monsterBaseLevel: 19
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -186,7 +186,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 12
+    monsterBaseLevel: 19
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -216,7 +216,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 12
+    monsterBaseLevel: 19
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -246,7 +246,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 14
+    monsterBaseLevel: 23
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -276,7 +276,7 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 13
     monsterActivationHeight: 3.5
-    monsterBaseLevel: 15
+    monsterBaseLevel: 24
     monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
@@ -306,8 +306,278 @@ MonoBehaviour:
     spawnWhenNearby: 1
     monsterActivationRadius: 16
     monsterActivationHeight: 4
-    monsterBaseLevel: 23
+    monsterBaseLevel: 45
     monsterChaseDistance: 10
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: aff13648b5e7a8c7a77ceeb30d799b4a
+    prefabId: 
+    sceneEntityGuid: aff13648b5e7a8c7a77ceeb30d799b4a
+    sourceKind: 0
+    actorId: Skeleton_Cinder_Common
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3247.6287, y: 86.08483, z: 2199.7246}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: ecd38174c467ee9f356a1f195ace0cf9
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 21
+    monsterChaseDistance: 7
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: d2e149e5aba25b43051b40f0bcadd916
+    prefabId: 
+    sceneEntityGuid: d2e149e5aba25b43051b40f0bcadd916
+    sourceKind: 0
+    actorId: Skeleton_Cinder_Sword
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3246.5286, y: 85.76362, z: 2201.63}
+    rotation: {x: 0, y: -0.2588357, z: 0, w: 0.96592134}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: ecd38174c467ee9f356a1f195ace0cf9
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 21
+    monsterChaseDistance: 7
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 61ef4ac79c6cec9f08a1ae83b15e9dcb
+    prefabId: 
+    sceneEntityGuid: 61ef4ac79c6cec9f08a1ae83b15e9dcb
+    sourceKind: 0
+    actorId: Skeleton_Cinder_Bow
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3249.8286, y: 86.41179, z: 2199.7246}
+    rotation: {x: 0, y: 0.70710677, z: 0, w: 0.70710677}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: ecd38174c467ee9f356a1f195ace0cf9
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx01
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 21
+    monsterChaseDistance: 7
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 5f3d8682ac71bdf00ab5ceaec047d4ef
+    prefabId: 
+    sceneEntityGuid: 5f3d8682ac71bdf00ab5ceaec047d4ef
+    sourceKind: 0
+    actorId: Skeleton_Cinder_Common
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3263.9858, y: 85.69959, z: 2229.9282}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 06177fcbbe2cfd1682ea30fd2843c96c
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 21
+    monsterChaseDistance: 7
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: b6194296fb31b53faf015799653cc1d9
+    prefabId: 
+    sceneEntityGuid: b6194296fb31b53faf015799653cc1d9
+    sourceKind: 0
+    actorId: Skeleton_Cinder_Sword
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3262.8857, y: 85.20024, z: 2231.8335}
+    rotation: {x: 0, y: -0.2588357, z: 0, w: 0.96592134}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 06177fcbbe2cfd1682ea30fd2843c96c
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 21
+    monsterChaseDistance: 7
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 6d24d9087bbb33fa9a87c358a4d5c8fc
+    prefabId: 
+    sceneEntityGuid: 6d24d9087bbb33fa9a87c358a4d5c8fc
+    sourceKind: 0
+    actorId: Skeleton_Cinder_Bow
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3262.8857, y: 85.65275, z: 2228.023}
+    rotation: {x: 0, y: -0.9659214, z: 0, w: 0.25883564}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: 06177fcbbe2cfd1682ea30fd2843c96c
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx02
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 21
+    monsterChaseDistance: 7
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 0db93ce0c557f2a4aa3dd938f0264c21
+    prefabId: 
+    sceneEntityGuid: 0db93ce0c557f2a4aa3dd938f0264c21
+    sourceKind: 0
+    actorId: Golem_Inferno
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3230.747, y: 86.04732, z: 2243.6067}
+    rotation: {x: 0, y: 0, z: 0, w: 1}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: c93ffcbaf70dcc3897050b04361a9e23
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 25
+    monsterChaseDistance: 7
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 703844c69330805095a27637d299953f
+    prefabId: 
+    sceneEntityGuid: 703844c69330805095a27637d299953f
+    sourceKind: 0
+    actorId: Skeleton_Cinder_Common
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3229.647, y: 86.064575, z: 2245.512}
+    rotation: {x: 0, y: -0.2588357, z: 0, w: 0.96592134}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: c93ffcbaf70dcc3897050b04361a9e23
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 25
+    monsterChaseDistance: 7
+    monsterDefeatedFlag: 
+    monsterDefeatedQuestEventId: 
+    monsterEncounterCompletedFlag: 
+    monsterEncounterCompletionExp: 0
+    monsterEncounterTeachesSkillPoints: 0
+  - placementGuid: 14ada908c8ee095614e115358961a95d
+    prefabId: 
+    sceneEntityGuid: 14ada908c8ee095614e115358961a95d
+    sourceKind: 0
+    actorId: Skeleton_Cinder_Common
+    prefab: {fileID: 0}
+    interactableData: {fileID: 0}
+    itemData: {fileID: 0}
+    itemCount: 1
+    questMarkerLocationId: 
+    requiresSubmergedPickup: 0
+    position: {x: 3229.647, y: 86.0976, z: 2241.7014}
+    rotation: {x: 0, y: -0.9659214, z: 0, w: 0.25883564}
+    scale: {x: 1, y: 1, z: 1}
+    groupName: 
+    groupGuid: c93ffcbaf70dcc3897050b04361a9e23
+    groupPresetId: rb4km_expansion_v1
+    cellId: Mx03
+    randomSeed: 0
+    initiallyActive: 1
+    spawnWhenNearby: 1
+    monsterActivationRadius: 13
+    monsterActivationHeight: 3.5
+    monsterBaseLevel: 25
+    monsterChaseDistance: 7
     monsterDefeatedFlag: 
     monsterDefeatedQuestEventId: 
     monsterEncounterCompletedFlag: 
@@ -352,3 +622,25 @@ MonoBehaviour:
       m_Center: {x: 3304, y: 233.31, z: 3348}
       m_Extent: {x: 0, y: 0, z: 0}
     recordIndices: 09000000
+  - bounds:
+      m_Center: {x: 3248.1787, y: 86.08771, z: 2200.6772}
+      m_Extent: {x: 1.6500244, y: 0.32408524, z: 0.9526367}
+    recordIndices: 0a0000000b0000000c000000
+  - bounds:
+      m_Center: {x: 3263.4358, y: 85.44992, z: 2229.9282}
+      m_Extent: {x: 0.5500488, y: 0.24967957, z: 1.9052734}
+    recordIndices: 0d0000000e0000000f000000
+  - bounds:
+      m_Center: {x: 3230.197, y: 86.072464, z: 2243.6067}
+      m_Extent: {x: 0.5500488, y: 0.02514267, z: 1.9052734}
+    recordIndices: 100000001100000012000000
+  _runtimeGroups:
+  - groupGuid: ecd38174c467ee9f356a1f195ace0cf9
+    displayName: rb4km_expansion_v1:Mx01
+    position: {x: 3247.6287, y: 86.00483, z: 2199.7246}
+  - groupGuid: 06177fcbbe2cfd1682ea30fd2843c96c
+    displayName: rb4km_expansion_v1:Mx02
+    position: {x: 3263.9858, y: 85.61959, z: 2229.9282}
+  - groupGuid: c93ffcbaf70dcc3897050b04361a9e23
+    displayName: rb4km_expansion_v1:Mx03
+    position: {x: 3230.747, y: 85.967316, z: 2243.6067}

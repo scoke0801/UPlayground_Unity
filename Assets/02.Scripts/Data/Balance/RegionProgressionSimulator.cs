@@ -170,6 +170,19 @@ namespace UPlayGround.Data.Balance
             return best ?? FindNearestRegion(profile, x, z);
         }
 
+        /// <summary>
+        /// 배치 레코드의 실제 레벨. 레코드 값이 있으면 그 값, 없으면 권역 기본값, 그것도 없으면 정의 레벨이다.
+        /// 성장 시뮬레이터와 진행 지도가 같은 규칙을 쓰도록 한곳에 둔다.
+        /// </summary>
+        public static int ResolvePlacementLevel(RegionProgressionRegion region, int recordLevel, int definitionLevel, out bool isFallback)
+        {
+            isFallback = recordLevel <= 0;
+            int level = recordLevel;
+            if (isFallback)
+                level = region != null && region.defaultPlacementLevel > 0 ? region.defaultPlacementLevel : definitionLevel;
+            return Math.Max(1, level);
+        }
+
         public static RegionSimulationReport Run(
             RegionProgressionProfileSO profile,
             IReadOnlyList<RegionEncounter> encounters,

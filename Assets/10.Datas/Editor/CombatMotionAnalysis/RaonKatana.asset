@@ -31,7 +31,7 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-12-12T17:06:53.4681833Z
+      generatedUtc: 2026-12-20T13:02:11.0553609Z
       fingerprint: be24fc04a0cab66ba57a2d8d8787f064
       motionKey: Katana.Light.00
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
@@ -2884,7 +2884,7 @@ MonoBehaviour:
       - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         guid: e65aab2f7ae971b498d33356b5a7911f
         localFileId: 11400000
-        dependencyHash: 3fdedfb18fe6718d60005de357a2ac2f
+        dependencyHash: d641ee30d66cfa048d6a6ed51d2d16b6
       - path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_01.anim
         guid: 07f2cc325eb09f843a51e6d2774bb452
         localFileId: 7400000
@@ -6366,7 +6366,7 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-12-12T17:06:53.7207178Z
+      generatedUtc: 2026-12-20T13:02:15.5397341Z
       fingerprint: 1b19bb749d5b18462a29e48962c6dcb9
       motionKey: Katana.Light.01
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
@@ -9610,7 +9610,7 @@ MonoBehaviour:
       - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         guid: e65aab2f7ae971b498d33356b5a7911f
         localFileId: 11400000
-        dependencyHash: 3fdedfb18fe6718d60005de357a2ac2f
+        dependencyHash: d641ee30d66cfa048d6a6ed51d2d16b6
       - path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_02.anim
         guid: a6582065adb856846a679203d38e4ba7
         localFileId: 7400000
@@ -13553,7 +13553,7 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-12-12T17:06:53.8625382Z
+      generatedUtc: 2026-12-20T13:02:15.6662983Z
       fingerprint: 6a59e4562419e8c8f04a6e0b97f7c422
       motionKey: Katana.Light.02
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
@@ -16567,7 +16567,7 @@ MonoBehaviour:
       - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         guid: e65aab2f7ae971b498d33356b5a7911f
         localFileId: 11400000
-        dependencyHash: 3fdedfb18fe6718d60005de357a2ac2f
+        dependencyHash: d641ee30d66cfa048d6a6ed51d2d16b6
       - path: Assets/07.Animations/Player/Raon/FrankWeapon/Raon_Frank_RPG_Katana_S1_Combo01_03.anim
         guid: 4bc12ba15bb0acd4481811ecd8b42801
         localFileId: 7400000
@@ -20342,7 +20342,7 @@ MonoBehaviour:
     reviewNotes: 
     measurement:
       version: 2
-      generatedUtc: 2026-12-12T17:06:54.0003310Z
+      generatedUtc: 2026-12-20T13:02:15.7952393Z
       fingerprint: 9ae9fc1b29b27d98997585beb1173456
       motionKey: Katana.Heavy.00
       resolvedOwner: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
@@ -24115,7 +24115,7 @@ MonoBehaviour:
       - path: Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset
         guid: e65aab2f7ae971b498d33356b5a7911f
         localFileId: 11400000
-        dependencyHash: 3fdedfb18fe6718d60005de357a2ac2f
+        dependencyHash: d641ee30d66cfa048d6a6ed51d2d16b6
       - path: Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Katana/FBX_Animation/Root_Motion/Frank_RPG_Katana_S2_Attack01.FBX
         guid: 1178df9bdaf56c248a6b08ba49ae2806
         localFileId: 100022

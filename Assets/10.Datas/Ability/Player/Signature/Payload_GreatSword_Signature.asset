@@ -115,7 +115,7 @@ MonoBehaviour:
         knockBackDrag: 20
         grabDuration: 1.5
         victimForcedMotionSlot:
-          _tagName: ""
+          _tagName:
         guaranteedReaction: 0
         reactionProfile:
           motionResponse: {fileID: 0}

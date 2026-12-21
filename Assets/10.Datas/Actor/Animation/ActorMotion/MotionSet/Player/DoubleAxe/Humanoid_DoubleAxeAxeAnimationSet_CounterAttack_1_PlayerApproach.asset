@@ -185,6 +185,13 @@ MonoBehaviour:
         maxCorrectionDistance: 0.65
         maxCorrectionRatio: 8
         correctionLimitPolicy: 1
+        correctionTiming: 0
+        correctionTimingCurve:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
         maxWarpAngle: 45
         translationCurve:
           serializedVersion: 2
@@ -1630,6 +1637,242 @@ MonoBehaviour:
           playModeReferenceCumulativeLocalPositions: []
           playModeReferenceCumulativePathLengths: []
           playModeReferenceCumulativeYaw: []
+        - formatVersion: 3
+          fromPlayMode: 0
+          avatar: {fileID: 9000000, guid: bf4c32446df87964fafb780e6128e0d2, type: 3}
+          animatorScale: {x: 0.85715574, y: 0.85715574, z: 0.85715574}
+          localTotal: {x: -0.05560046, y: 0, z: 1.140708}
+          pathLen: 1.4713007
+          sourceFingerprint: ef21bd9e11b0f1595731d06f196701d9
+          runtimeSourceSignature: e9059b7091e12e53e8e435bc35809b12
+          sourceClips:
+          - {fileID: 7400000, guid: fbb0deca098b8c04090df31f66c37d68, type: 3}
+          cumulativeLocalPositions:
+          - {x: 0, y: 0, z: 0}
+          - {x: -0.005236772, y: 0, z: -0.019764187}
+          - {x: -0.010607683, y: 0, z: -0.039745443}
+          - {x: -0.016984642, y: 0, z: -0.061354645}
+          - {x: -0.023092674, y: 0, z: -0.08277785}
+          - {x: -0.028326707, y: 0, z: -0.10359661}
+          - {x: -0.028174633, y: 0, z: -0.11926936}
+          - {x: -0.01814806, y: 0, z: -0.12550779}
+          - {x: -0.009028193, y: 0, z: -0.13106453}
+          - {x: -0.0009283577, y: 0, z: -0.13585442}
+          - {x: 0.0056322697, y: 0, z: -0.12230381}
+          - {x: 0.011115479, y: 0, z: -0.09591487}
+          - {x: 0.016215134, y: 0, z: -0.06831552}
+          - {x: 0.021154977, y: 0, z: -0.040211864}
+          - {x: 0.025731307, y: 0, z: -0.013609265}
+          - {x: 0.03022974, y: 0, z: 0.012671682}
+          - {x: 0.03520215, y: 0, z: 0.018290164}
+          - {x: 0.039942473, y: 0, z: 0.02410735}
+          - {x: 0.040495403, y: 0, z: 0.05376414}
+          - {x: 0.040513497, y: 0, z: 0.09567063}
+          - {x: 0.038035706, y: 0, z: 0.1947422}
+          - {x: 0.03380893, y: 0, z: 0.30256534}
+          - {x: 0.025384683, y: 0, z: 0.43139124}
+          - {x: 0.016416779, y: 0, z: 0.56287086}
+          - {x: 0.0066722357, y: 0, z: 0.69814134}
+          - {x: -0.005699192, y: 0, z: 0.79772776}
+          - {x: -0.020405643, y: 0, z: 0.8655955}
+          - {x: -0.044071298, y: 0, z: 0.9183214}
+          - {x: -0.07262365, y: 0, z: 0.962788}
+          - {x: -0.08586658, y: 0, z: 0.99682593}
+          - {x: -0.094399065, y: 0, z: 1.0276551}
+          - {x: -0.07674554, y: 0, z: 1.0825753}
+          - {x: -0.05560046, y: 0, z: 1.140708}
+          cumulativePathLengths:
+          - 0
+          - 0.020446194
+          - 0.04113716
+          - 0.063667655
+          - 0.08594583
+          - 0.10741246
+          - 0.12407829
+          - 0.13588718
+          - 0.14656708
+          - 0.1559772
+          - 0.17392801
+          - 0.20088059
+          - 0.22894837
+          - 0.25748286
+          - 0.28447622
+          - 0.31113937
+          - 0.3186999
+          - 0.32666966
+          - 0.35633162
+          - 0.39824256
+          - 0.49734515
+          - 0.6052603
+          - 0.73436135
+          - 0.86614686
+          - 1.0017679
+          - 1.1023531
+          - 1.1717961
+          - 1.2301837
+          - 1.283028
+          - 1.3197117
+          - 1.3516998
+          - 1.4094418
+          - 1.4713007
+          cumulativeYaw:
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          playModeReferenceFormatVersion: 0
+          playModeReferenceLocalTotal: {x: 0, y: 0, z: 0}
+          playModeReferencePathLen: 0
+          playModeReferenceCumulativeLocalPositions: []
+          playModeReferenceCumulativePathLengths: []
+          playModeReferenceCumulativeYaw: []
+        - formatVersion: 3
+          fromPlayMode: 0
+          avatar: {fileID: 9000000, guid: bf4c32446df87964fafb780e6128e0d2, type: 3}
+          animatorScale: {x: 1, y: 1, z: 1}
+          localTotal: {x: -0.064866215, y: 0, z: 1.330806}
+          pathLen: 1.7164916
+          sourceFingerprint: 4a198e8335bb606c38a25badc348a02e
+          runtimeSourceSignature: e9059b7091e12e53e8e435bc35809b12
+          sourceClips:
+          - {fileID: 7400000, guid: fbb0deca098b8c04090df31f66c37d68, type: 3}
+          cumulativeLocalPositions:
+          - {x: 0, y: 0, z: 0}
+          - {x: -0.006109475, y: 0, z: -0.023057872}
+          - {x: -0.012375444, y: 0, z: -0.046368986}
+          - {x: -0.019815117, y: 0, z: -0.071579345}
+          - {x: -0.026941046, y: 0, z: -0.09657271}
+          - {x: -0.033047326, y: 0, z: -0.12086091}
+          - {x: -0.032869905, y: 0, z: -0.13914552}
+          - {x: -0.021172414, y: 0, z: -0.14642356}
+          - {x: -0.010532727, y: 0, z: -0.15290634}
+          - {x: -0.001083062, y: 0, z: -0.15849447}
+          - {x: 0.006570888, y: 0, z: -0.14268565}
+          - {x: 0.01296787, y: 0, z: -0.11189902}
+          - {x: 0.018917378, y: 0, z: -0.07970026}
+          - {x: 0.024680443, y: 0, z: -0.04691315}
+          - {x: 0.030019414, y: 0, z: -0.01587725}
+          - {x: 0.035267506, y: 0, z: 0.014783392}
+          - {x: 0.041068565, y: 0, z: 0.021338189}
+          - {x: 0.04659886, y: 0, z: 0.028124806}
+          - {x: 0.047243934, y: 0, z: 0.06272387}
+          - {x: 0.047265038, y: 0, z: 0.11161404}
+          - {x: 0.044374324, y: 0, z: 0.22719581}
+          - {x: 0.03944316, y: 0, z: 0.35298756}
+          - {x: 0.02961502, y: 0, z: 0.5032822}
+          - {x: 0.019152623, y: 0, z: 0.6566727}
+          - {x: 0.007784159, y: 0, z: 0.81448597}
+          - {x: -0.006648956, y: 0, z: 0.9306683}
+          - {x: -0.023806224, y: 0, z: 1.0098461}
+          - {x: -0.051415738, y: 0, z: 1.0713587}
+          - {x: -0.08472631, y: 0, z: 1.1232357}
+          - {x: -0.10017616, y: 0, z: 1.162946}
+          - {x: -0.11013058, y: 0, z: 1.1989129}
+          - {x: -0.08953511, y: 0, z: 1.2629856}
+          - {x: -0.064866215, y: 0, z: 1.330806}
+          cumulativePathLengths:
+          - 0
+          - 0.023853535
+          - 0.04799263
+          - 0.07427781
+          - 0.10026863
+          - 0.12531264
+          - 0.14475583
+          - 0.15853266
+          - 0.17099236
+          - 0.18197069
+          - 0.20291296
+          - 0.23435716
+          - 0.26710242
+          - 0.30039215
+          - 0.33188394
+          - 0.36299053
+          - 0.371811
+          - 0.38110894
+          - 0.415714
+          - 0.46460938
+          - 0.5802273
+          - 0.70612645
+          - 0.856742
+          - 1.0104896
+          - 1.1687118
+          - 1.2860594
+          - 1.3670747
+          - 1.4351926
+          - 1.4968433
+          - 1.5396403
+          - 1.5769594
+          - 1.644324
+          - 1.7164916
+          cumulativeYaw:
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          - 0
+          playModeReferenceFormatVersion: 0
+          playModeReferenceLocalTotal: {x: 0, y: 0, z: 0}
+          playModeReferencePathLen: 0
+          playModeReferenceCumulativeLocalPositions: []
+          playModeReferenceCumulativePathLengths: []
+          playModeReferenceCumulativeYaw: []
     - rid: 7432452544598638616
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -1650,6 +1893,7 @@ MonoBehaviour:
         suppressWeaponAim: 0
         weaponAimBlendIn: 0.15
         weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
         hitPhaseIndex: 0
         collisionSource: 0
         hitboxGroupId: MainWeapon

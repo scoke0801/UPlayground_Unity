@@ -1,0 +1,126 @@
+"""저장소 루트에서 실행한다. --replay는 임시 사본으로만 뒷머리를 재생성한다."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--replay", action="store_true")
+parser.add_argument("--sources", action="store_true", help="Tripo 입력과 원본만 생성 기록에 대조")
+args = parser.parse_args()
+src = Path("ArtSource/BlackPlum/Modular")
+tools = src / "02_blender/sway25/Humanoid"
+models = Path("Assets/08.Models/Characters/BlackPlum25")
+h = models / "Sway25/Humanoid"
+rear = h / "Silk11_Rear.asset"
+shared = h.parent / "Silk11.asset"
+base = h / "PlayerModel_BlackPlum25.prefab"
+variant = Path("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_BlackPlum.prefab")
+party = Path("Assets/10.Datas/Party")
+definition = party / "PlayerCharacters/PlayerCharacterDefinition_BlackPlum.asset"
+icons = Path("Assets/04.Images/UI/Portrait")
+groups = Path("Assets/AddressableAssetsData/AssetGroups")
+errors = []
+
+
+def check(ok, label):
+    if not ok:
+        errors.append(str(label))
+
+
+def read(path):
+    if not path.is_file():
+        check(False, f"누락 {path}")
+        return ""
+    return path.read_text(encoding="utf-8-sig")
+
+
+if args.sources:
+    folder = src / "01_tripo"
+    parts = json.loads(read(folder / "generation.json"))["parts"]
+    parts.append(json.loads(read(folder / "face_r02.json")))
+    expected = {"body", "hand", "footwear", "latex", "outfit", "hair", "face", "face_r02"}
+    check(len(parts) == 8 and {p["source"]["file"] for p in parts} ==
+          {name + ".glb" for name in expected}, "원본 8종")
+    count = 0
+    for part in parts:
+        original = part["source"]
+        check(len(part["inputs"]) == (1 if original["file"] == "hand.glb" else 4),
+              original["file"] + " 입력 수")
+        for item in [*part["inputs"], original]:
+            path = folder / (item["file"] if item is original else item["path"])
+            check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()
+                  == item["sha256"].lower(), path)
+        count += len(part["inputs"])
+    if errors:
+        sys.exit("Tripo 자료 불일치\n" + "\n".join(errors))
+    print(f"Tripo 입력 {count}개와 GLB {len(parts)}개 해시 일치")
+    sys.exit(0)
+
+
+def guid(path):
+    check(path.is_file(), path)
+    match = re.search(r"^guid: ([a-f0-9]{32})$", read(Path(str(path) + ".meta")), re.M)
+    check(match, f"GUID {path}")
+    return match[1] if match else "MISSING"
+
+
+def field(data, name, value):
+    check(re.search(r"^ +"+name+r": .*guid: "+value+r"\b", data, re.M), name)
+
+
+for path in [tools / "Sway25_Humanoid.blend", tools / "Build.cs.txt", tools / "rear_tips.py",
+             src / "02_blender/BlackPlum_anatomy25.blend", src / "02_blender/lite25/Mist25.zip",
+             src / "04_review/lite25/Overview.jpg", src / "04_review/sway25/Humanoid/RearJoin.png"]:
+    check(path.is_file(), path)
+guid(models / "Lite25/BlackPlum25_Lite.prefab")
+model = read(base)
+field(model, "m_Avatar", guid(h / "Sway25_Humanoid.fbx"))
+field(model, "m_Mesh", guid(rear))
+field(read(h / "PlayerModel_BlackPlum25_Tall.prefab"), "m_Mesh", guid(shared))
+check(model.count("::MagicaCloth2.MagicaCloth\n") == 5, "MagicaCloth 5개")
+mesh = read(rear)
+check(re.findall(r"^ +indexCount: (\d+)", mesh, re.M) == ["65751"], "뒷머리 인덱스")
+check("m_VertexCount: 17524\n" in mesh, "뒷머리 정점")
+check(hashlib.sha256(mesh.encode()).hexdigest() ==
+      "83427e7f7a2ab86a82489a2185a5b39d40d5abad4eeee86b67d7c457e51419b0", "뒷머리 기준 해시")
+v = read(variant)
+field(v, "m_SourcePrefab", guid(base))
+check(re.search(r"propertyPath: _definition\n +value: *\n +objectReference: .*guid: "+guid(definition), v),
+      "변형 프리팹의 정의")
+for group, path, address in [("Player Models", variant, "Model"),
+                             ("Player Character Definitions", definition, "Definition")]:
+    check(f"m_GUID: {guid(path)}\n    m_Address: Player/{address}/BlackPlum\n"
+          in read(groups / (group + ".asset")), group)
+check(read(party / "PlayerCharacterCatalog.asset").count(
+    "characterType: 14\n    definitionAddress: Player/Definition/BlackPlum\n") == 1, "카탈로그")
+d = read(definition)
+check("modelAddress: Player/Model/BlackPlum\n" in d, "모델 주소")
+tree = party / "SkillTree/CharacterSkillTree_BlackPlum.asset"
+for path in [definition, party / "Growth/PartyMemberGrowth_BlackPlum.asset", tree]:
+    guid(path)
+    check("characterType: 14\n" in read(path), path)
+nodes = re.findall(r"- nodeId: (.+)", read(tree), re.M)
+check(nodes and len(set(nodes)) == len(nodes) and all(n.startswith("BlackPlum.") for n in nodes),
+      "전용 노드 ID")
+head = guid(icons / "Player_BlackPlum_SmallIcon.png")
+field(d, "ultimateFaceSprite", head)
+rows = re.findall(r"^  - type: 14\n(.*?)(?=^  - type: |\Z)", read(party / "PartyMemberData.asset"), re.M | re.S)
+check(len(rows) == 1, "파티 14")
+row = "".join(rows)
+field(row, "headSprite", head)
+field(row, "fullBodySprite", guid(icons / "Player_BlackPlum_Full.png"))
+if args.replay and not errors:
+    with tempfile.TemporaryDirectory() as tmp:
+        dst = Path(tmp) / shared
+        dst.parent.joinpath("Humanoid").mkdir(parents=True)
+        dst.write_bytes(shared.read_bytes())
+        subprocess.run([sys.executable, str((tools / "rear_tips.py").resolve())], cwd=tmp, check=True)
+        check(read(Path(tmp) / rear) == mesh, "뒷머리 재생성 결과")
+if errors:
+    sys.exit("기준과 다름\n" + "\n".join(errors))
+print("BlackPlum 정적 검사 통과" + (" / 뒷머리 재생성 일치" if args.replay else ""))

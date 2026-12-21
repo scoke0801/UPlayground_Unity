@@ -4,6 +4,8 @@
 
 ## 제작 경로
 
+소품(Prop)은 [형태·재질·접촉 검수](../../../.claude/skills/uplayground-environment-assets/references/props.md)에서 대상별 기준과 비교 촬영 절차를 확인한다. 바닥 드롭은 [월드 모델 연결](../../../.claude/skills/drop-item-world-model/SKILL.md)도 확인한다.
+
 건물 신축·증축 브리프에는 [건물 제작과 근접 검수](../../../.claude/skills/uplayground-environment-assets/references/buildings.md)를 포함한다. 접근로에서 보이는 현관과 플레이어가 멈춰 서는 실내 지점을 지정하면 아티스트와 리드가 같은 거리에서 결과를 비교할 수 있다.
 
 1. 리드가 **Astra 모델 아티스트**에게 제작을 맡긴다. 브리프에 플레이어가 읽어야 할 형태와 단서, 화면 거리, 피벗·치수, 기존 충돌과 상호작용 경계, 소유 경로를 적는다. [역할 분담 하네스](../../../Tools/Harness/ROLES.md)

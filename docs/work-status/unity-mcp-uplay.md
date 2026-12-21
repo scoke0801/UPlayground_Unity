@@ -4,6 +4,13 @@
 - 코드: `Assets/02.Scripts/Tool/Editor/AgentMcp/` (MCP 어댑터는 하위 `Mcp/`), 공용 시작 순서 `Assets/02.Scripts/UI/Scene/NewGameStartFlow.cs`
 - 사용자 결정(2026-12-01): 설계 8절 권장안 4개를 채택했고 "끝까지 진행" 지시를 받아 0~4단계를 범위로 한다. 5단계는 사용 빈도 확인 뒤다.
 
+## 인게임 검증과 품질 인수
+
+- [전달 설계](../전달용/Unity_MCP_Runtime_Validation_Design.html)와 현행 입력 파서·실행 결과·응답 어댑터·캡처 범위를 대조해 [검증 스킬](../../.claude/skills/uplayground-playtest/SKILL.md)에 [실행과 판정 절차](../../.claude/skills/uplayground-playtest/references/runtime.md)를 연결했다. 전달 원문은 현재 Git 미추적 상태다. 설계의 `validation_*`와 QA Player는 이번 구현 범위에 포함하지 않았다.
+- [인게임 품질 검수 지침](../../Assets/docs/guide/INGAME_QUALITY_REVIEW_GUIDE.md)에 분야별 합격선, 증거 요건, 결함 등급과 사용자 명세를 정리했다. 평지 이동·약공 대조·문 앞 락온은 절차 예시다. 실제 게임의 품질 판정은 사용자 테스트 대기다.
+- 재미 검증에 초행과 재방문 구분, 자발적 선택과 발언 대조, 강적 반격 사례를 반영했다. 실제 재미 가설은 사용자 테스트 대기다.
+- 스킬 형식 검사, 입력 예시 JSON 파싱, 관련 문서의 로컬 경로, 하네스 자체 검사 44건 통과. 문서 작업으로 Unity 컴파일·Play·Player 및 Addressables 빌드는 미수행이다.
+
 ## 래퍼 검증 스킬 개선 (2026-12-05)
 
 - 기존 [프로젝트 스킬](../../.claude/skills/uplayground-playtest/SKILL.md)에 [래퍼 변경 검증](../../.claude/skills/uplayground-playtest/references/wrapper.md)을 연결했다. CoplayDev의 현재 스키마 대조, Unity Open MCP의 작업별 참조 문서, Unity MCP Efficient의 본문 결과 판정과 재전송 방지 방식을 현행 어댑터에 맞췄다. Becool3000의 브리지 진단은 기존 Editor 운영과 역할이 겹치고, Efficient 스킬은 별도 HTTP 프록시를 전제로 해서 외부 스킬 설치는 생략했다. [CoplayDev](https://github.com/CoplayDev/unity-mcp/blob/beta/unity-mcp-skill/SKILL.md) · [Unity Open MCP](https://github.com/AlexeyPerov/Unity-Open-MCP/blob/master/docs/skills.md) · [Unity MCP Efficient](https://github.com/Vangardo/unity-mcp-efficient#problems-handled-at-the-boundary) · [Unity Dev Assistant](https://github.com/becool3000/unity-dev-assistant-skills).

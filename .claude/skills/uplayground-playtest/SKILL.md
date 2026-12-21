@@ -1,6 +1,6 @@
 ---
 name: uplayground-playtest
-description: UPlayground에서 Unity MCP 래퍼(uplay_*)의 스키마·응답·등록을 변경하거나 검증할 때, 또는 격리 Play, 상태·로그 조회, 게임패드 입력, 치트 재현, 맵·Editor 검증과 연결 진단을 할 때 사용한다.
+description: UPlayground 인게임 검증·상용 품질 검수·회귀 재현·플레이 증거 판정, Unity MCP 래퍼(uplay_*) 변경·검증, 격리 Play, 상태·로그 조회, 게임패드 입력, 치트 재현, 맵·Editor 검증과 연결 진단에 사용한다.
 ---
 
 # UPlayground Unity MCP 검증
@@ -8,6 +8,12 @@ description: UPlayground에서 Unity MCP 래퍼(uplay_*)의 스키마·응답·�
 UPlayground의 `uplay_*`를 우선 사용한다. [프로젝트 설계](../../../Assets/docs/design/dev-tools/UNITY_MCP_PROJECT_PORTING_DESIGN.md)와 [작업 상태](../../../docs/work-status/unity-mcp-uplay.md)에서 지원 범위와 이전 검증 결과를 확인한다. 일반 MCP 호출, 컴파일·테스트, 연결 복구가 필요하면 [Editor 운영](references/editor.md)을 연다.
 
 래퍼의 도구 이름·인자·응답·등록·재시도 동작을 변경하거나 검증할 때는 [래퍼 변경 검증](references/wrapper.md)을 연다.
+
+인게임 동작·회귀를 판정할 때는 [시나리오와 증거 판정](references/runtime.md)을 먼저 읽는다. 체감·화면·사운드·완성도 검수에는 [인게임 품질 검수 지침](../../../Assets/docs/guide/INGAME_QUALITY_REVIEW_GUIDE.md)을 함께 적용한다. 사용자 직접 테스트 운영과 빌드 제한은 [테스트 작업 지침](../../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md)을 따른다.
+
+실행 전에 확인할 플레이어 행동과 실패 조건을 정한다. 호출 성공, 입력 완료, 게임 결과, 사용자 품질 판정을 각각 기록한다. 설계안의 `validation_*`를 호출하거나 없는 관측값을 추정하지 않는다.
+
+재미·몰입·지루함·재도전 의욕을 검토할 때는 [재미 검증](../../../Assets/docs/guide/INGAME_QUALITY_REVIEW_GUIDE.md#재미-검증)을 적용한다. 기대하는 경험과 반대 증거를 먼저 정하고, 실제 선택과 사용자 발언을 근거로 지지·반증·보류를 기록한다. 자동 입력만 있으면 재미는 사용자 테스트 대기다.
 
 ## 작업에 맞는 시작점
 

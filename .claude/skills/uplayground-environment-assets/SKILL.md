@@ -1,6 +1,6 @@
 ---
 name: uplayground-environment-assets
-description: "UPlayground Unity 월드의 건물 신축·증축·근접 아트 재작업과 월드 배치에 사용한다. Blender MCP에서 외관·실내를 제작하고 Unity에서 시야·통행·재질을 검수한다. 환경 소품, 가구·시설물, 차양, 식생과 MagicaCloth2 천의 제작·교체·배치도 다룬다."
+description: "UPlayground Unity의 3D 소품(Prop), 드롭 아이템과 아이콘 대응 모델, 가구·시설물의 제작·교체·품질 개선 및 다각도 검수에 사용한다. 건물 신축·증축, 근접 아트 재작업, 차양·식생·MagicaCloth2 천, Blender MCP 제작과 Unity 월드 배치·통행 검수도 다룬다."
 ---
 
 # UPlayground 환경 에셋 제작
@@ -8,6 +8,8 @@ description: "UPlayground Unity 월드의 건물 신축·증축·근접 아트 �
 요청한 장소에서 물건의 용도가 읽히고, 플레이어가 다가갔을 때 형태·재질·움직임과 통행이 자연스러워야 한다. 이 스킬은 Blender 원본과 Unity 적용을 잇는다.
 
 ## 작업 범위
+
+- 소품을 만들거나 다듬을 때 [소품 제작과 사진 비교](references/props.md)를 먼저 읽는다. 바닥 드롭이면 프로젝트의 `.claude/skills/drop-item-world-model/SKILL.md`에서 실제 연결과 재생성 경로를 확인한다. 독립 모델만 다루는 경우 아래 월드 배치 검사는 생략한다.
 
 - 저장소 루트에서 `AGENTS.md`, `docs/wiki/world-art.md`, `Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md`의 환경 배치 검수 기준, `Tools/Harness/README.md`의 아트 인수 조건을 확인한다. 구조물·지형을 건드리면 해당 저작 지침을 추가로 읽는다.
 - 스크린샷만으로 에셋을 단정하기 전에 씬 계층, 원본 프리팹·메시, 실제 월드 좌표, 콜라이더, 기존 시각·물리 연결을 확인한다. 현재 배치의 잘못과 모델 품질 문제를 구별한다. 작업 전 사용자 변경과 원본을 보존하고 같은 카메라로 기준 화면을 남긴다.

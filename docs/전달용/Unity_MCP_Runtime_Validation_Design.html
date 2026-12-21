@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Unity 6 인게임 자동 검증 시스템 기술 설계서</title>
+<style>
+:root{--ink:#142436;--muted:#536478;--blue:#175f9a;--line:#dce4ed;--bg:#f1f5f9;--green:#0b765e;--orange:#a64d16}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 system-ui,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}a{color:var(--blue)}header{background:#142b40;color:#fff;padding:52px max(6vw,24px) 46px}header p{color:#c7dae9;max-width:850px}header h1{font-size:clamp(30px,4vw,48px);line-height:1.25;margin:16px 0}header .tag{color:#8ed7c6;font-size:14px;font-weight:700;letter-spacing:1px}
+.layout{max-width:1460px;margin:auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px;padding:30px 28px 60px}nav{position:sticky;top:20px;align-self:start;max-height:90vh;overflow:auto;background:white;border:1px solid var(--line);border-radius:10px;padding:20px}nav a{display:block;text-decoration:none;font-size:13px;padding:5px 0;color:#41546a}nav a:hover{text-decoration:underline}main{min-width:0}section{background:white;border:1px solid var(--line);border-radius:12px;padding:30px;margin-bottom:22px;scroll-margin-top:18px}h2{font-size:26px;line-height:1.35;margin:0 0 20px;border-bottom:2px solid #e8eef5;padding-bottom:12px}h3{font-size:19px;margin:25px 0 9px}h4{font-size:16px;margin-bottom:4px}p{margin:8px 0 14px}ul,ol{padding-left:24px}li{margin:4px 0}table{width:100%;border-collapse:collapse;font-size:14px;margin:15px 0 20px}td,th{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}th{background:#eaf1f8;color:#203e58}tbody tr:nth-child(even){background:#f8fafc}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#152637;color:#e5eff6;padding:18px;border-radius:8px;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:2}code{font:0.9em ui-monospace,Consolas,monospace;background:#edf2f7;padding:2px 4px;border-radius:3px}pre code{background:none;padding:0;color:inherit}.note,.warn,.ok{border-left:4px solid #287ab8;background:#eff7fd;padding:13px 16px;margin:16px 0;border-radius:5px}.warn{background:#fff5e9;border-color:#da842a}.ok{background:#eaf8f2;border-color:#269174}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.card{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:15px}.card strong{display:block;font-size:16px;margin-bottom:6px}.diagram{background:#f7fafc;border:1px solid var(--line);border-radius:9px;padding:18px;margin:18px 0;text-align:center}.node{border:1px solid #9db9d1;border-radius:7px;background:white;padding:11px 13px;font-weight:700;line-height:1.35;min-width:0}.node small{display:block;font-weight:400;color:var(--muted);margin-top:6px;font-size:13px}.node.ai{background:#243e56;color:white;border-color:#243e56}.node.ai small{color:#d4e2ee}.node.runtime{background:#e5f5ef;border-color:#83bda9}.node.report{background:#eef1fd;border-color:#a9b2da}.arrow{font-size:20px;color:#557b99;line-height:1.3;font-weight:bold}.branch{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lane{border:1px dashed #b0c5d5;padding:12px;border-radius:8px}.flow{display:flex;align-items:stretch;gap:5px;flex-wrap:wrap;justify-content:center}.flow .node{flex:1 1 120px;font-size:14px}.flow .arrow{align-self:center}.caption{font-size:13px;color:var(--muted);margin-top:10px}.pill{display:inline-block;border-radius:4px;background:#e1f3ee;color:#126d54;font-size:12px;padding:2px 8px;font-weight:700}.muted{color:var(--muted);font-size:14px}.checklist{list-style:none;padding-left:0}.checklist li:before{content:"□ ";color:var(--blue);font-weight:700}.sources li{margin:12px 0}footer{text-align:center;color:var(--muted);font-size:13px;padding:12px}
+@media(max-width:900px){.layout{display:block;padding:14px}nav{position:static;max-height:none;margin-bottom:14px;columns:2}section{padding:20px}.cards{grid-template-columns:1fr}.branch{gap:7px}.diagram{padding:10px}}@media print{header{padding:24px;background:#fff;color:#142436}header p{color:#536478}nav{display:none}.layout{display:block;padding:0}section{border:0;padding:12px;break-inside:auto}table,tr,.diagram,pre{break-inside:avoid}body{background:white;font-size:12px}a{color:inherit}h2{break-after:avoid}}
+</style></head><body>
+<header><div class="tag">TECHNICAL DESIGN / IMPLEMENTATION HANDOFF · v1.0 · 2026-12-17</div><h1>Unity 6 인게임 자동 검증 시스템</h1><p>Unity MCP + Runtime Test Harness + Validation Pipeline<br>TPS 싱글 플레이 액션 게임을 위한 AI 기반 구현 → 실행 → 검증 → 수정 폐루프</p><p>대상: Unity 6 (6000.0.60f1) · URP · New Input System · Animancer v8 · UI Toolkit · Windows 개발 환경 우선</p></header>
+<div class="layout"><nav aria-label="목차"><strong>목차</strong>
+<a href="#goal">01. 목표 및 설계 원칙</a><a href="#architecture">02. 전체 아키텍처</a><a href="#modules">03. 모듈 / 클래스 / 폴더</a><a href="#api">04. MCP Tool API</a><a href="#lifecycle">05. Play Mode / Reload</a><a href="#runner">06. 시나리오 및 비동기 실행</a><a href="#input">07. New Input System</a><a href="#observe">08. 게임 상태 / Animancer</a><a href="#telemetry">09. 시계열 / 성능 수집</a><a href="#visual">10. 캡처 / 시각 검증</a><a href="#assert">11. 판정 / 보고서</a><a href="#replay">12. 실패 재현 / 격리</a><a href="#build">13. 실제 빌드 / CI</a><a href="#cases">14. TPS 테스트 명세</a><a href="#agent">15. Codex / Claude 작업 지침</a><a href="#phases">16. 단계별 구현 및 인수 기준</a><a href="#sources">17. 출처 및 적용 전 확인</a></nav>
+<main>
+<section id="goal"><h2>01. 목표 및 설계 원칙</h2>
+<p>기능을 구현한 AI가 컴파일 성공으로 작업을 종료하지 않고 <strong>실제 게임을 실행해 기능의 정상 동작과 플레이 결과를 검증한 뒤</strong> 근거를 남기도록 만드는 개발 인프라다. 기존 에디터 MCP의 Scene/Prefab/Asset 편집 기능은 그대로 사용한다.</p>
+<div class="cards"><div class="card"><strong>MCP = 연결</strong>AI가 실행 요청, 상태 조회, 취소 및 증거 조회를 수행한다.</div><div class="card"><strong>Harness = 게임 조작·관측</strong>게임 실제 입력 경로를 통해 플레이하고 내부 상태와 화면을 읽는다.</div><div class="card"><strong>Pipeline = 검증 절차</strong>준비, 실행, 판정, 정리, 증거 저장, 회귀 실행을 일관되게 관리한다.</div></div>
+<div class="ok"><strong>결정:</strong> MCP를 테스트 프레임 루프에 넣지 않는다. 하나의 실행 요청 이후 Unity가 로컬에서 입력·시나리오·관측을 처리한다. MCP가 끊겨도 실행 결과를 조회할 수 있어야 한다. CLI/CI에서도 같은 시나리오와 판정기를 사용한다.</div>
+<h3>범위 및 비목표</h3><ul><li>전투, 조작, 애니메이션, 카메라, AI, UI, 환경의 통합 검증. 실제 Windows Player 빌드까지 확장.</li><li>게임 메인 로직을 테스트 코드로 복제하거나 테스트 전용 분기로 성공하게 만들지 않는다.</li><li>테스트용 준비(스폰, 초기 체력 등)와 실제 플레이 입력을 구분한다. 직접 능력 호출은 통합 입력 테스트의 대체물이 아니다.</li><li>모든 상황의 완전 결정론, 자동 플레이의 재미 평가, 임의의 AI 스크립트 실행은 목표가 아니다. 성능·시각 품질 기준은 실제 측정 후 확정한다.</li></ul>
+<h3>기존 Unity Test Framework와 역할 분담</h3>
+<table><tr><th>계층</th><th>검증</th><th>실행</th></tr><tr><td>EditMode</td><td>피해 공식, 데이터 파싱, 판정기 단위 테스트</td><td>NUnit / UTF</td></tr><tr><td>PlayMode</td><td>컴포넌트·물리·이벤트 통합</td><td>UTF, 단일 테스트 씬</td></tr><tr><td>Scenario Validation</td><td>게임 부팅부터 조작 및 플레이 결과까지</td><td>커스텀 Harness + Pipeline</td></tr><tr><td>Player Validation</td><td>IL2CPP/플랫폼·렌더링·입력 차이 및 성능</td><td>QA 전용 Player + 외부 실행기</td></tr></table>
+</section>
+<section id="architecture"><h2>02. 전체 아키텍처</h2>
+<div class="diagram" role="img" aria-label="MCP와 CLI가 공통 검증 서비스에 연결되고 런타임 하네스가 게임과 상호작용해 결과를 저장하는 구조">
+<div class="node ai">Codex / Claude Code<small>코드 수정 · 시나리오 선택 · 실패 분석</small></div><div class="arrow">↕</div>
+<div class="branch"><div class="node">기존 Unity MCP<small>에디터 조작 · 씬/에셋 준비</small></div><div class="node">Validation MCP Adapter<small>run / status / cancel / artifacts</small></div></div><div class="arrow">↕</div>
+<div class="branch"><div class="lane"><div class="node">Editor Lifecycle Bridge<small>컴파일 · PlayMode 진입 · Reload 복구</small></div><div class="arrow">↓</div><div class="node runtime">Editor PlayMode Host</div></div><div class="lane"><div class="node">CLI / CI Launcher<small>같은 요청 파일 · 빌드 프로세스 제어</small></div><div class="arrow">↓</div><div class="node runtime">QA Player Host</div></div></div><div class="arrow">↓ 공통 계약 ↓</div>
+<div class="node runtime">Runtime Test Harness<small>Scenario Runner · Input Driver · Fixture · Probes · Assertion · Capture</small></div><div class="arrow">↕</div><div class="node">실제 Game Runtime<small>입력 → 캐릭터 상태 → 전투 / 애니메이션 / AI / 카메라 / UI</small></div><div class="arrow">↓</div>
+<div class="node report">Artifact Store + Validation Report<small>manifest · result.json · events.jsonl · samples · screenshots · replay</small></div><div class="caption">MCP 서버에서 런타임 API를 직접 호출하지 않는다. 실행 요청은 호스트를 통해 Unity 메인 스레드에서 처리한다.</div></div>
+<h3>통신 방식 결정</h3><table><tr><th>안</th><th>장단점</th><th>결정</th></tr><tr><td>Unity MCP 내부에 전 기능 구현</td><td>간단하지만 서버 종속 및 Reload 취약</td><td>비권장</td></tr><tr><td>기존 MCP 확장 + 파일 기반 RunStore</td><td>외부 프로세스 생존, 재조회, CI 공용. 로컬 원자적 쓰기 필요</td><td>MVP 채택</td></tr><tr><td>별도 검증 MCP + 로컬 IPC</td><td>기존 MCP 수정 불가 시 독립 확장, 추가 서비스 운영</td><td>대안</td></tr></table>
+<p>현재 프로젝트의 MCP 구현체가 특정되지 않았으므로 도구 등록 어댑터는 추상화한다. 파일 기반 요청/상태 저장소를 공통 계약으로 두되, 런타임이 프레임마다 디스크를 조회하지 않는다. Editor 호스트만 저빈도로 요청을 감지하고 실행 중에는 메모리에서 구동한다. Player 실행기는 직접 요청 파일을 전달한다.</p>
+<div class="diagram"><div class="flow"><div class="node">준비 / 컴파일</div><span class="arrow">→</span><div class="node">Play 진입</div><span class="arrow">→</span><div class="node runtime">시나리오 실행</div><span class="arrow">→</span><div class="node">판정 / 정리</div><span class="arrow">→</span><div class="node report">증거 분석</div></div><div class="caption">실패 원인이 게임 코드면 수정 후 새 runId로 재실행. 인프라 실패면 도구를 복구한 뒤 동일 요청을 재실행.</div></div></section>
+<section id="modules"><h2>03. 모듈별 책임 / 클래스 구조</h2>
+<table><tr><th>클래스 / 인터페이스 (신규 제안)</th><th>책임</th><th>경계</th></tr>
+<tr><td>ValidationToolAdapter</td><td>스키마 검증, 요청 저장, status 반환, 파일 조회</td><td>Unity 오브젝트 접근 금지</td></tr>
+<tr><td>EditorValidationHost / MainThreadDispatcher</td><td>EditorApplication.update에서 요청 수신, dirty scene 보호, 상태 머신, Play 모드 실행</td><td>Editor 전용</td></tr>
+<tr><td>RunStore / RunLease</td><td>request/manifest/result 원자 저장, runId, 호스트 lease, heartbeat</td><td>Unity 의존 없는 계약</td></tr>
+<tr><td>ValidationRuntimeHost</td><td>부팅 및 런타임 준비 신호, 테스트 실행 소유권, 종료</td><td>QA 전용 런타임 진입점</td></tr>
+<tr><td>ScenarioRunner / StepRegistry</td><td>ScenarioDefinition 검증, step 실행·타임아웃·취소</td><td>Unity 메인 스레드</td></tr>
+<tr><td>FixtureService / IEntityResolver</td><td>씬 로드·스폰·세이브 격리·안정적 entityId 해석</td><td>기존 게임 생성 서비스 재사용</td></tr>
+<tr><td>IInputDriver / VirtualGamepadDriver / SemanticInputDriver</td><td>실제 가상 디바이스 입력, 도메인 단위 입력(별도 모드)</td><td>입력 맵·페어링 관리</td></tr>
+<tr><td>IStateProbe / ProbeRegistry</td><td>전투·Animancer·카메라·AI·UI read-only snapshot</td><td>도메인별 어댑터, DTO만 출력</td></tr>
+<tr><td>ValidationEventBus / TelemetryRecorder</td><td>일회성 이벤트와 시계열, 시각 동기화, bounded buffer</td><td>데이터 생산과 저장 분리</td></tr>
+<tr><td>AssertionEngine / MetricEvaluator</td><td>형식화된 관측과 예상 결과 비교</td><td>순수 C#, 별도 단위 테스트</td></tr>
+<tr><td>FrameCaptureService / PerformanceProbe</td><td>실제 게임 프레임·렌더링 모드 확인·profiling</td><td>Unavailable 명시</td></tr>
+<tr><td>ArtifactWriter / ReportBuilder / ReplayLoader</td><td>결과 저장·사후 통계·재현 요청 생성</td><td>파일 I/O, 완료 barrier</td></tr>
+<tr><td>PlayerValidationLauncher</td><td>빌드, 프로세스 실행·종료·watchdog·회수</td><td>외부 CLI 또는 CI</td></tr></table>
+<h3>권장 파일 및 assembly 구조</h3>
+<pre>Assets/Game/Validation/
+  Contracts/                     Game.Validation.Contracts.asmdef
+    RunRequest.cs, RunResult.cs, ScenarioDefinition.cs
+    InputSample.cs, ProbeSample.cs, ValidationEvent.cs
+  Runtime/                       Game.Validation.Runtime.asmdef
+    ValidationRuntimeHost.cs, ScenarioRunner.cs
+    Steps/, Fixtures/, Input/, Probes/, Capture/, Telemetry/
+  GameAdapters/                  Game.Validation.Adapters.asmdef
+    CombatProbe.cs, AnimancerProbe.cs, CameraProbe.cs
+    AIProbe.cs, UIProbe.cs, GameFixtureAdapter.cs
+  Editor/                        Game.Validation.Editor.asmdef
+    EditorValidationHost.cs, McpAdapter.cs, BuildValidationEntry.cs
+  Tests/EditMode/                Game.Validation.EditModeTests.asmdef
+  Tests/PlayMode/                Game.Validation.PlayModeTests.asmdef
+  Scenarios/
+    Combat/LightAttack.json, Camera/LockOnSwitch.json
+  Scenes/ValidationArena.unity
+Tools/Validation/                # CLI, adapters, schema, report tool
+  schemas/, launch.py, AGENT_VALIDATION.md
+ValidationRuns/                  # gitignore, QA run artifacts</pre>
+<p>Contracts → 외부 의존 최소화. Runtime은 Contracts를 참조, GameAdapters는 Runtime 및 게임 어셈블리와 Animancer v8을 참조한다. 게임 코어는 Validation에 의존하지 않는 것을 원칙으로 한다. 관측 인터페이스가 필요하면 게임의 정상 진단 API 또는 이벤트를 제공한다. Editor assembly는 RuntimeHost와 Contracts를 참조하며 Player에서 제외한다. Runtime/Adapters는 QA 빌드 전용 define(예: GAME_VALIDATION)으로 제한하고, 일반 릴리스에서 컴파일 결과와 씬 포함 여부를 검증한다. 테스트 assembly는 UTF 전용이다.</p>
+<div class="diagram"><div class="flow"><div class="node">ScenarioRunner</div><span class="arrow">→</span><div class="node">IScenarioStep</div><span class="arrow">→</span><div class="node runtime">IInputDriver / Fixture</div></div><div class="arrow">↓</div><div class="flow"><div class="node">ProbeRegistry</div><span class="arrow">→</span><div class="node">AssertionEngine</div><span class="arrow">→</span><div class="node report">ArtifactWriter</div></div><div class="caption">ScenarioRunner는 각 게임 클래스의 상세 구현을 알지 않는다. 게임별 Adapter가 책임진다.</div></div>
+<pre> // 인터페이스 설계 스케치 (완성 구현이 아님)
+ public interface IScenarioStep {
+     IEnumerator Execute(RunContext ctx, StepDefinition step);
+ }
+ public interface IInputDriver : IDisposable {
+     void Apply(InputFrame frame); // Unity main thread
+     void ReleaseAll();
+ }
+ public interface IStateProbe {
+     string Id { get; }
+     void Sample(in SampleContext ctx, ISampleSink sink);
+ }
+ public interface IAssertion {
+     AssertionResult Evaluate(ObservationWindow observations);
+ }
+ // RunContext: RunId, EntityResolver, Input, Probes, Cancellation,
+ // Clock, EventSink, ArtifactWriter; 게임 오브젝트는 어댑터 내부에서 해석.</pre>
+</section>
+<section id="api"><h2>04. MCP Tool API 계약</h2>
+<p>접두어 <code>validation_</code>를 사용해 기존 MCP의 일반 에디터 도구와 구분한다. 이름은 구현 제안이며 실제 MCP의 SDK·등록 방식은 프로젝트에서 확인한다. 모든 호출은 빠르게 응답하고 진행 상태는 별도 조회한다. 각 도구는 inputSchema와 가능한 경우 outputSchema를 제공한다. JSON 객체 형태의 응답을 기본으로 한다. <a href="#s-mcp">[8]</a></p>
+<table><tr><th>Tool</th><th>입력</th><th>응답 / 정책</th></tr>
+<tr><td>validation_get_capabilities</td><td>{}</td><td>protocolVersion, projectId, supportedHosts, probes, inputModes, captureModes, limits, editorState</td></tr>
+<tr><td>validation_list_scenarios</td><td>tags?, cursor?, limit≤50</td><td>id, version, requires, estimatedDuration, nextCursor</td></tr>
+<tr><td>validation_validate_scenario</td><td>scenarioId, parameters</td><td>valid, errors, warnings, requiredCapabilities</td></tr>
+<tr><td>validation_run</td><td>scenarioId, host, seed, parameters, profile, idempotencyKey</td><td>runId, status=QUEUED, acceptedAt; 실행 완료까지 대기하지 않음</td></tr>
+<tr><td>validation_status</td><td>runId</td><td>status, currentStep, totalSteps, heartbeatAt, progress, errorCode</td></tr>
+<tr><td>validation_cancel</td><td>runId</td><td>cancelRequested, status; 반복 호출 안전</td></tr>
+<tr><td>validation_get_report</td><td>runId</td><td>terminal 여부, result, summary, 실패 목록, artifactIds</td></tr>
+<tr><td>validation_list_artifacts</td><td>runId, type?, cursor?</td><td>id, type, size, sha256, frame, nextCursor</td></tr>
+<tr><td>validation_read_artifact</td><td>runId, artifactId, offset?, limit?</td><td>텍스트 페이지 혹은 제한 크기 PNG 콘텐츠; 초과 시 로컬 artifact 참조</td></tr>
+<tr><td>validation_replay</td><td>sourceRunId, idempotencyKey, mode?</td><td>새 runId, 원본 runId, 환경 차이 경고</td></tr></table>
+<h3>요청 예시 및 스키마</h3>
+<pre>{
+  "name": "validation_run",
+  "inputSchema": {
+    "type": "object", "additionalProperties": false,
+    "required": ["scenarioId","host","seed","idempotencyKey"],
+    "properties": {
+      "scenarioId": {"type":"string","pattern":"^[A-Za-z0-9_.-]{1,100}$"},
+      "host": {"enum":["editor","player"]},
+      "seed": {"type":"integer","minimum":0,"maximum":2147483647},
+      "idempotencyKey": {"type":"string","minLength":1,"maxLength":100},
+      "profile": {"enum":["smoke","diagnostic","visual","performance"]},
+      "parameters": {"type":"object"}
+    }
+  }
+}
+// tools/call arguments (example)
+{"scenarioId":"camera.lockon.switch","host":"editor","seed":42,
+ "idempotencyKey":"lockon-change-001","profile":"diagnostic",
+ "parameters":{"targetCount":2}} 
+// immediate structured result (example)
+{"runId":"r-8f20","status":"QUEUED","acceptedAt":"2026-12-17T00:00:00Z"}</pre>
+<ul><li>프로필 미지정 시 smoke, parameters는 시나리오별 스키마로 2차 검증. seed의 의미는 게임 랜덤 서비스의 초기 시드이며 전 엔진 결정론을 보장하지 않는다.</li><li>동일 idempotencyKey + 동일 canonical request는 동일 runId 반환. payload 다르면 CONFLICT. 프로젝트 단위 active lease 1개로 시작하며 busy면 명확히 거부하거나 명시적 큐를 사용한다.</li><li>도구 실패(잘못된 인자, 통신 불능)와 시나리오 FAIL(유효 실행의 검증 실패)을 분리한다. 후자는 정상적인 조회 응답이다.</li><li>권한: localhost/stdio 우선, 프로젝트 범위·등록 시나리오만 실행. 임의 reflection, 파일 경로, C# eval, production 세이브 조작 도구 금지. 파일 접근은 artifactId로 변환하여 root 이탈/symlink 검사.</li></ul>
+<h3>상태 / 오류 코드</h3><pre>QUEUED → PREPARING → ENTERING_PLAY → WAITING_READY → RUNNING
+       → FINALIZING → CLEANUP → TERMINAL
+terminal verdict: PASS | FAIL | ERROR | CANCELED | SKIPPED | INCONCLUSIVE
+
+예: COMPILE_ERROR, DIRTY_SCENE, HOST_BUSY, HOST_LOST,
+    UNSUPPORTED_CAPABILITY, READY_TIMEOUT, STEP_TIMEOUT,
+    ASSERTION_FAILED, INPUT_NOT_CONSUMED, CAPTURE_UNAVAILABLE,
+    ARTIFACT_WRITE_FAILED, CLEANUP_FAILED, RELOAD_INTERRUPTED</pre>
+<p>상태 전이는 runId, hostEpoch, monotonically increasing revision을 포함해 기록한다. Terminal은 불변이며 정리 완료 및 필수 산출물 저장 후에만 발행한다.</p>
+</section>
+<section id="lifecycle"><h2>05. Play Mode 및 Domain Reload 대응</h2>
+<p>Unity의 Domain Reload가 켜져 있으면 Play 진입 시 정적 상태가 소실되고, 꺼져 있으면 정적 필드와 이벤트 구독이 남는다. 두 경우 모두 처리해야 한다. <a href="#s-domain">[1]</a></p>
+<div class="diagram"><div class="flow"><div class="node">Editor idle<br><small>dirty 확인, compile 완료</small></div><span class="arrow">→</span><div class="node">Persist request<br><small>expected reload, lease</small></div><span class="arrow">→</span><div class="node">EnterPlayMode<br><small>domain reload 가능</small></div><span class="arrow">→</span><div class="node runtime">Runtime Ready<br><small>실제 게임 부팅 완료</small></div></div><div class="arrow">↓</div><div class="flow"><div class="node runtime">RUNNING</div><span class="arrow">→</span><div class="node">Finalize + release input</div><span class="arrow">→</span><div class="node">Exit / restore scene</div><span class="arrow">→</span><div class="node report">Terminal report</div></div></div>
+<ol><li>Editor 메인 스레드에서 프로젝트 ID, active lease, 저장 안 된 씬, 컴파일, AssetDatabase 갱신, 현재 Play 상태를 검사한다. 자동 저장/강제 종료 금지; dirty scene이면 준비 실패. MVP는 이미 Play 중이면 거부한다.</li><li>원본 SceneSetup과 임시 변경 설정을 별도 manifest에 저장한다. fixture scene은 전용 테스트 씬 또는 실제 씬의 QA 부팅 경로로 연다.</li><li>runId, launchToken, 예상되는 lifecycle phase, requestHash, hostEpoch를 디스크에 기록한 뒤 Play 진입. SessionState는 같은 Editor 프로세스의 보조 표식만 사용한다.</li><li><code>EditorApplication.playModeStateChanged</code>에서 EnteredPlayMode를 확인하되 이를 게임 로딩 완료로 간주하지 않는다. RuntimeHost는 Addressables/플레이어/카메라/입력/fixture 준비 완료 후 Ready(runId, token)를 송신한다.</li><li>런타임 정적 초기화는 <code>RuntimeInitializeOnLoadMethod(SubsystemRegistration)</code>, Editor 정적 초기화는 <code>InitializeOnEnterPlayMode</code>와 명시적 구독 해제로 관리한다. <code>InitializeOnLoad</code>에서는 가벼운 복구만 수행하고 asset 로드는 import 완료 이후에 처리한다.</li><li>정상 Reload 구간은 저장된 phase와 launchToken이 일치할 때만 재연결한다. RUNNING 중 스크립트 컴파일/예상치 못한 Reload는 기존 테스트를 ERROR(RELOAD_INTERRUPTED)로 마감하며 중간 재개하지 않는다. 새로운 run으로 재시도한다.</li><li>완료/실패/취소 시 런타임 입력 중립화, probe 해제, recorder dispose, artifact flush 후 Play 종료. EnteredEditMode에서 씬 및 세션 설정 복구 후 terminal 게시. Editor kill 시 외부 watchdog이 lease 만료/프로세스 식별을 통해 HOST_LOST 기록 후 다음 실행 전에 복구한다.</li></ol>
+<pre>// Editor lifecycle wiring sketch (Editor assembly)
+[InitializeOnLoad]
+static class EditorValidationBootstrap {
+    static EditorValidationBootstrap() {
+        EditorApplication.update -= Tick;
+        EditorApplication.update += Tick;
+        EditorApplication.playModeStateChanged -= OnPlayState;
+        EditorApplication.playModeStateChanged += OnPlayState;
+        AssemblyReloadEvents.beforeAssemblyReload -= BeforeReload;
+        AssemblyReloadEvents.beforeAssemblyReload += BeforeReload;
+        // Rehydrate manifest at a safe later update; no asset loading here.
+    }
+    [InitializeOnEnterPlayMode]
+    static void ResetEditorStatics(EnterPlayModeOptions options) {
+        // clear ephemeral callbacks and stale object references, not RunStore
+    }
+    // Tick/OnPlayState/BeforeReload delegate to lifecycle state machine.
+}</pre>
+<table><tr><th>검증 매트릭스</th><th>기대 결과</th></tr><tr><td>Domain/Scene Reload 모두 On</td><td>정상 복구, cold start 검증 기준</td></tr><tr><td>Domain Off / Scene On</td><td>이전 실행의 static/event 잔존 없음</td></tr><tr><td>Domain On / Scene Off</td><td>fixture 재구성, 이전 object reference 금지</td></tr><tr><td>Domain/Scene 모두 Off</td><td>명시적 씬·싱글턴·서비스 초기화 검증. 불가능하면 미지원 표시 및 cold start 요구</td></tr><tr><td>실행 중 수동 Stop, Pause, 컴파일, Unity 강제 종료</td><td>명확한 취소/ERROR 및 lease 회수. PASS 금지</td></tr></table>
+</section>
+<section id="runner"><h2>06. 시나리오 데이터 및 비동기 실행</h2>
+<p>시나리오 파일은 허용된 step과 assertion의 선언적 DSL로 구성한다. 일반 C# 코드를 입력으로 실행하지 않는다. version/hash와 필수 관측 채널을 명시하며 테스트마다 fixture를 초기화한다.</p>
+<pre>{
+  "schemaVersion": 1,
+  "id": "camera.lockon.switch",
+  "version": 1,
+  "fixture": "arena.two_enemies",
+  "requires": ["input.virtualGamepad","camera","combat","eventBus"],
+  "timeoutWallSec": 45,
+  "steps": [
+    {"id":"ready","type":"WaitUntil","predicate":"fixture.ready","timeoutSec":15},
+    {"id":"lock","type":"Tap","binding":"lockOn","durationFrames":2},
+    {"id":"confirm","type":"WaitUntil","predicate":"camera.targetIs.enemyA","timeoutSec":2},
+    {"id":"switch","type":"Tap","binding":"targetNext","durationFrames":2},
+    {"id":"settle","type":"Observe","durationSec":1.5},
+    {"id":"check","type":"Assert","assertion":"lockon.switch.contract"}
+  ],
+  "assertions": [
+    {"id":"lockon.switch.contract","type":"All","checks":[
+      {"type":"EventOrder","events":["LockOnAcquired","TargetChanged"],"scope":"player"},
+      {"type":"Eventually","path":"camera.targetId","equals":"enemyB","withinSec":1.0,"afterStep":"switch"},
+      {"type":"Max","path":"camera.angularVelocityDegPerSec","lte":240,"window":"switch..settle"},
+      {"type":"Max","path":"camera.playerOutsideViewportFrames","lte":0,"window":"settle"}
+    ]}
+  ],
+  "capture":{"atSteps":["confirm","settle"],"onFailure":true}
+}</pre>
+<p>위 수치 및 binding은 예시이며 실제 조작 설정과 테스트 기준으로 치환한다. <code>lockOn</code>, <code>targetNext</code>는 프로젝트별 binding alias registry에서 구체적인 Gamepad control로 해석한다. predicate/metric 이름은 사전 등록된 경로만 허용한다. Step ID 범위의 관측 window는 시작/종료 timestamp를 명시한다.</p>
+<table><tr><th>기본 Step</th><th>의미</th></tr><tr><td>LoadFixture / Spawn</td><td>테스트 준비 단계만 허용, 게임의 정식 factory 사용</td></tr><tr><td>Tap / Hold / SetAxis / ReleaseAll</td><td>프레임 또는 초 단위 입력, release 보장</td></tr><tr><td>WaitUntil / Observe</td><td>조건 대기 / 정해진 관측창, 실시간 timeout 필수</td></tr><tr><td>Checkpoint / Capture</td><td>상태 snapshot과 캡처 시점 기록</td></tr><tr><td>Assert / Repeat</td><td>등록 판정기 실행 / 작은 상한 내 반복</td></tr></table>
+<h3>비동기 실행 모델</h3>
+<p>Coroutine 기반 Runner를 MVP로 선택한다. 게임 코드가 UniTask 등을 사용하더라도 새 라이브러리를 필수 도입하지 않는다. Editor.update와 runtime PlayerLoop가 독립적으로 진행하며 네트워크 응답과 게임 프레임은 분리한다. 모든 Unity API는 메인 스레드에서 사용, DTO 직렬화 및 파일 I/O만 워커로 이관 가능하다.</p>
+<pre>// Architecture pseudocode: guarded nested IEnumerator execution required.
+Run(request):
+  verify_schema_and_capabilities()
+  acquire_lease_and_prepare()
+  try:
+    await host_ready_with_wall_timeout()
+    foreach step in scenario.steps:
+      mark_step_start()
+      execute_guarded_step(step)  // frame-by-frame, exceptions & timeouts tracked
+      sample_and_mark_step_end()
+      if fatal_failure: break
+    evaluate_required_assertions()
+  on cancel: verdict = CANCELED
+  on infrastructure exception: verdict = ERROR
+  finally:
+    release_input_and_wait_for_consumption_if_possible()
+    unsubscribe_probes_and_dispose_recorders()
+    flush_artifacts_with_deadline()
+    restore_fixture_and_host_settings()
+    publish_terminal_result_atomically()</pre>
+<p>실제 C# IEnumerator에서는 catch와 yield를 무리하게 혼용하지 않는다. nested enumerator를 가드하는 step pump 또는 명시적 상태 머신에서 MoveNext 예외를 처리하며, StopCoroutine/OnDisable/OnDestroy/Editor 종료 경로에 독립적 cleanup 서비스를 연결한다. 타임아웃이 걸린 yield도 취소할 수 있도록 runner는 frame-by-frame tick 또는 별도 watchdog을 사용한다. cleanup은 멱등적이어야 한다.</p>
+<h3>시간 및 중단 제어</h3><ul><li>게임 시간(스케일 적용), 실제 경과 시간(unscaled monotonic), 렌더 frameIndex, 물리 tickIndex를 별도로 기록. <code>Time.timeScale=0</code>이어도 wall watchdog은 진행한다.</li><li>입력 유지 시간은 시나리오의 frame count 또는 simulation sec으로 명시하며 실제 소비 frame을 기록한다. Editor 수동 pause는 MVP에서 ERROR 또는 사용자 취소 처리.</li><li>고정 프레임 모드는 별도 진단 실행(필요 시 captureDeltaTime 등)으로만 운용한다. 실제 체감/성능 실행은 정상 게임 시간 및 render loop를 유지한다.</li><li>async 요청은 run status polling(초기 0.5~1초, 최대 3초 backoff)로 조회. 동기 MCP 호출을 장시간 점유하지 않는다. 외부 프로세스 watchdog은 마지막 heartbeat와 실제 host 상태를 함께 확인한다.</li></ul>
+</section>
+<section id="input"><h2>07. New Input System 입력 주입</h2>
+<p>가장 중요한 인수 조건은 테스트 입력이 <strong>실제 InputAction → 게임 입력 처리 → 게임 로직</strong>으로 흘러간다는 점이다.</p>
+<div class="diagram"><div class="flow"><div class="node">Scenario</div><span class="arrow">→</span><div class="node">Virtual device</div><span class="arrow">→</span><div class="node runtime">Input System</div><span class="arrow">→</span><div class="node">InputAction / PlayerInput</div><span class="arrow">→</span><div class="node">Game Controller</div></div><div class="caption">실제 binding, processor, interaction, action map 및 UI routing을 검증한다. 게임 컨트롤러 직접 호출은 이 경로를 검증하지 못한다.</div></div>
+<table><tr><th>모드</th><th>사용 목적</th><th>검증 한계</th></tr><tr><td>VirtualDevice (기본)</td><td>가상 Gamepad / Keyboard / Mouse, 실제 바인딩/조작 테스트</td><td>물리 하드웨어, OS 드라이버, 진동·패드 스피커는 별도 실제 장치 검증</td></tr><tr><td>SemanticInput</td><td>게임의 정상 command/input façade 사용, 빠른 도메인 테스트</td><td>InputAction 및 rebinding 검증 아님. 결과에 injectionMode 명시</td></tr><tr><td>InputTestFixture</td><td>UTF 테스트에서 입력 환경 격리·상태 주입</td><td>실제 Player Harness 기본 드라이버에 포함하지 않음</td></tr></table>
+<h3>가상 Gamepad 구현 예시</h3>
+<pre>using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+
+// 핵심 API 예시. 실제 프로젝트 버전에 맞춰 컴파일 확인.
+// 반드시 input-update 이전에 호출. Setup/cleanup은 별도 lifecycle 소유.
+public sealed class VirtualPad : IDisposable {
+    readonly Gamepad pad;
+    GamepadState state;
+    public Gamepad Device =&gt; pad;
+    public VirtualPad() {
+        pad = InputSystem.AddDevice&lt;Gamepad&gt;();
+        state = new GamepadState();
+    }
+    public void Apply(Vector2 move, Vector2 look, bool southPressed) {
+        state.leftStick = move;
+        state.rightStick = look;
+        state = state.WithButton(GamepadButton.South, southPressed);
+        InputSystem.QueueStateEvent(pad, state);
+    }
+    public void ReleaseAll() {
+        state = new GamepadState();
+        InputSystem.QueueStateEvent(pad, state);
+    }
+    public void Dispose() {
+        // Normal path: ReleaseAll and wait for action cancellation first.
+        if (pad.added) InputSystem.RemoveDevice(pad);
+    }
+}
+// PlayerInput 사용 시: 기존 scheme/devices 저장 후
+// playerInput.SwitchCurrentControlScheme("Gamepad", virtualPad.Device);
+// 실제 scheme 이름은 프로젝트에서 확인.</pre>
+<p>이 예시는 가상 일반 Gamepad용 상태 포맷을 사용하는 기본 예다. 실제 DualSense 전용 layout/터치패드 입력 검증은 별도 driver를 두고, 해당 기종·layout의 포맷을 확인한다. Keyboard는 KeyboardState 또는 StateEvent, Mouse는 버튼/position/delta/scroll 상태를 명시적으로 유지한다. <a href="#s-input">[2]</a></p>
+<h3>정확한 입력 타이밍</h3>
+<div class="diagram"><div class="flow"><div class="node">InputSystem.onBeforeUpdate<small>현재 step의 입력 상태 enqueue</small></div><span class="arrow">→</span><div class="node runtime">Input update<small>action started/performed/canceled</small></div><span class="arrow">→</span><div class="node">Gameplay Update / FixedUpdate</div><span class="arrow">→</span><div class="node">Camera + animation</div><span class="arrow">→</span><div class="node report">Sample / Capture</div></div><div class="caption">Dynamic Update를 기본으로 하되 프로젝트 InputSettings.updateMode에 맞추어 주입 지점을 검증한다. 물리 tick과 render frame은 1:1이 아니다.</div></div>
+<ul><li>onBeforeUpdate 핸들러에서 목표 update type에만 주입하고 재진입 방지. InputAction 소비(canceled/performed 포함)를 이벤트로 기록하고 step이 실제 소비되었는지 확인한다. 동일 업데이트에 press/release를 몰아서 넣지 않는다.</li><li>정상 PlayerLoop에서는 임의로 InputSystem.Update를 반복 호출하지 않는다. Manual 모드는 별도 통제된 테스트에서만 사용하며 기존 설정을 복원한다.</li><li>PlayerInput이 있으면 기존 scheme, paired device, action map, auto-switch 설정을 백업하고 가상 device만 명시적으로 페어링. 게임이 직접 InputActionAsset을 사용하면 실제 사용하는 asset/action instance에 device restriction을 적용하는 adapter 필요.</li><li>실물 입력이 섞이지 않도록 QA 세션에서 명시적 device 제한 및 자동 scheme 전환 차단. UI Toolkit 및 InputSystemUIInputModule 등 프로젝트 UI 경로가 동일 virtual device를 사용하는지 확인. UI 테스트는 포커스와 action map 전환까지 검증한다.</li><li>종료 시 모든 버튼/스틱 중립화 → input update 소비 확인 → 구독 해제 → 기존 페어링과 맵 복구 → virtual device 제거. 강제 종료 시에도 device 제거/초기화 및 상태 복구 시도.</li></ul>
+<div class="warn">실물 DualSense 터치패드, 햅틱, 스피커는 일반 가상 Gamepad로는 동일하게 검증할 수 없다. 가상 테스트가 PASS여도 해당 장치 지원을 보장하지 않는다.</div>
+</section>
+<section id="observe"><h2>08. 게임 런타임 및 Animancer v8 관측</h2>
+<p>Probe는 관측을 위해서만 존재한다. AI가 임의로 HP를 변경하거나 애니메이션을 직접 재생시키는 방식으로 실제 결과를 조작해서는 안 된다. 가능하면 게임의 기존 domain event와 공개 read-only API를 사용한다.</p>
+<table><tr><th>Probe</th><th>연속 상태</th><th>이벤트</th></tr><tr><td>Player / Movement</td><td>position, velocity, grounded, movement mode, current action</td><td>Jump, Land, DodgeBegin/End</td></tr><tr><td>Combat</td><td>HP, stamina, invulnerable, comboIndex, cooldowns, active attack</td><td>AttackStarted, HitConfirmed, DamageApplied, Death (correlationId)</td></tr><tr><td>Animation</td><td>motionId, layer, state, time, weight, speed, root motion delta</td><td>MotionStarted/Ended, hit window, cancel window</td></tr><tr><td>Camera</td><td>position/rotation, FOV, targetId, viewport coords, obstacle hit</td><td>LockOnAcquired, TargetChanged, CameraCollision</td></tr><tr><td>AI / EQS</td><td>BT state, targetId, nav status, selected position, score, query generation</td><td>QueryFinished, TargetChanged, AttackDecision</td></tr><tr><td>UI</td><td>visible view, focused element ID, interactable, HUD model, current action map</td><td>UIOpened, FocusChanged, CommandExecuted</td></tr></table>
+<h3>Animancer v8 adapter 설계</h3>
+<p>현재 프로젝트의 MotionSet/MotionSetPlayer가 있다면 MotionId, 실행 sequenceId, combo/hit window 이벤트를 우선 연결한다. Animancer 상태는 실제 재생 상태에 대한 추가 관측으로 활용한다. Animancer 문서에서 <code>animancer.States.Current</code>와 <code>animancer.Layers[x].CurrentState</code>를 확인할 수 있다. <a href="#s-animancer">[3]</a></p>
+<pre>// 읽기 전용 관측 예시. 버전별 API 및 layer 순회는 설치된 v8.x로 검증.
+using Animancer;
+public static class AnimancerSampling {
+    public static void SampleCurrent(AnimancerComponent animancer, int layer,
+                                    IAnimSampleSink sink) {
+        var state = animancer.Layers[layer].CurrentState;
+        if (state == null) {
+            sink.WriteMissing(layer);
+            return;
+        }
+        sink.Write(layer, state.Time, state.NormalizedTime,
+                   state.Weight, state.Speed, state.IsPlaying);
+    }
+}
+// CurrentState는 최근 Play 요청 상태이며 모든 blending state를 뜻하지 않는다.
+// IAnimSampleSink는 프로젝트 정의 어댑터 인터페이스.</pre>
+<ul><li>블렌딩 시 outgoing/incoming state를 각각 기록해야 한다. 설치된 v8.x의 layer/graph 내 실제 상태 열거 API를 확인하여 weighted states를 수집한다. API 이름을 추정해서 적용하지 말 것.</li><li>정규화 시간은 1을 넘을 수 있고 loop/reverse가 존재한다. floor/fract를 단순 종료 조건으로 사용하지 않는다. 실제 motion end event와 sequence ID를 조합한다. <a href="#s-animtime">[4]</a></li><li>state instance가 재사용될 수 있으므로 state 이름 또는 reference만으로 공격 재실행을 구분하지 않는다. MotionSet에서 실행 ID/시작 sample을 기록한다.</li><li>루트모션은 원본 deltaPosition/deltaRotation과 충돌 보정 후 캐릭터 실제 이동량을 비교한다. 기존 root motion 처리 위치에서 읽기 전용 이벤트를 내보내고, 관측 모듈에 별도 OnAnimatorMove를 추가해 기본 적용 동작을 바꾸지 않는다.</li><li>이벤트 관측을 위해 Animancer의 기존 OnEnd/이벤트 핸들러를 덮어쓰지 않는다. 기존 도메인 이벤트 또는 안전한 다중 구독 방식을 사용한다. 관측용으로 state.Time을 설정하거나 Play를 호출하지 않는다.</li></ul>
+<h3>애니메이션 / 카메라 정확한 샘플 시점</h3><p>물리 이동은 FixedUpdate tick, 도메인 이벤트는 발생 즉시, 애니메이션·카메라 포즈는 실제 평가 및 카메라 LateUpdate 이후 시점에서 수집한다. Script Execution Order만 맹신하지 않고 프로젝트의 평가 루프와 실제 frame stamp를 instrumentation으로 확인한다. 카메라 viewport는 최종 카메라 matrix 기준, screenshot과 같은 render frame에 연결한다.</p>
+</section>
+<section id="telemetry"><h2>09. 시계열 수집 및 성능 검증</h2>
+<div class="diagram"><div class="flow"><div class="node">게임 이벤트<small>lossless 필요 채널</small></div><div class="node">Frame probes<small>30~60Hz 또는 매프레임</small></div><div class="node">Fixed tick probes<small>물리 tick</small></div></div><div class="arrow">↓</div><div class="node runtime">Bounded buffers + trigger ring<small>공통 timestamp / frame / eventSeq / entityId</small></div><div class="arrow">↓</div><div class="flow"><div class="node">JSONL / CSV 저장</div><div class="node">Metrics / assertions</div><div class="node report">실패 직전·직후 증거</div></div></div>
+<pre>// events.jsonl (예시, 한 줄에 한 이벤트)
+{"seq":1,"tReal":0.75,"tGame":0.74,"frame":46,"tick":36,"type":"AttackStarted","entityId":"player","correlationId":"atk-1","motionId":"katana.light.1"}
+{"seq":2,"tReal":1.02,"tGame":1.01,"frame":62,"tick":50,"type":"DamageApplied","entityId":"enemyA","correlationId":"atk-1","amount":25}
+// samples/camera.csv
+frame,tReal,tGame,targetId,fov,angularVelocityDegPerSec,playerViewportX,playerViewportY
+100,1.667,1.667,enemyA,50,16,0.40,0.54
+101,1.683,1.683,enemyB,50,215,0.41,0.54</pre>
+<p>메트릭 정의 예: angularVelocity = Quaternion.Angle(previousRotation, currentRotation) / 실제 샘플간 게임 시간(초). pause 또는 dt=0은 invalid로 표시. 목표 조작감 검증에서는 unscaled 기준도 같이 제공. viewport는 z&gt;0 및 가시 범위와 bounding proxy를 분리하여 평가한다. 입력 지연은 input consumed event부터 game action event까지 frame/time으로 계산하고, 화면 표시 지연은 별도 측정한다.</p>
+<table><tr><th>프로필</th><th>정책 (초기 권장값)</th></tr><tr><td>smoke</td><td>핵심 이벤트, 10~20Hz 상태, 실패 캡처 1~3장</td></tr><tr><td>diagnostic</td><td>카메라/animation 매 프레임, 물리 per tick, 전후 3초 ring</td></tr><tr><td>visual</td><td>주요 checkpoint + 5~10fps 짧은 이미지 시퀀스, 그래픽 활성</td></tr><tr><td>performance</td><td>이미지·고비용 probes Off, warmup 후 프레임 시간/GC 수집</td></tr></table>
+<ul><li>구조체·preallocated ring buffer를 사용하고 문자열 생성/JSON serialize를 hot loop에서 분리한다. 큐가 넘치면 droppedSamples를 기록. 필수 이벤트 손실 또는 필수 sample coverage 미달은 INCONCLUSIVE/ERROR, 절대 PASS 처리하지 않는다.</li><li>최대 run 120초(프로필별 조정), 진단 파일 기본 128MB, 캡처 최대 60장, 텍스트 조회 페이지 크기 제한을 초기값으로 둔다. timeout/size 정책은 capability에 노출하며 초과 시 truncation을 기록한다.</li><li><code>ProfilerRecorder</code>로 목표 플랫폼에서 유효한 counter를 탐색한다. Frame time, GC Allocated In Frame, Main Thread/GPU 등은 availability와 unit을 검증한 뒤 기록한다. <a href="#s-profiler">[7]</a> 값이 없으면 null + reason이며 0으로 대체하지 않는다. recorder는 dispose.</li><li>성능 판정: 평균 FPS보다 frame time median/p95/p99, hitch count, GC allocation distribution 및 메모리 추이를 우선. warmup/로딩 제외 구간을 명시하고 동일 해상도·quality·VSync/target FPS·GPU·빌드·seed 기준 비교. Editor와 Player의 수치는 분리한다.</li><li>검증 자체의 오버헤드: 같은 Player에서 recorder on/off A/B 후 목표 예산 정의. MVP 초기 목표는 telemetry의 추가 main-thread p95 ≤ 0.5ms(임시 목표, 실제 측정으로 조정). 시각 캡처와 성능 테스트는 별 run으로 분리한다.</li></ul>
+</section>
+<section id="visual"><h2>10. Screenshot / 시각 및 시간 흐름 검증</h2>
+<p>카메라 구도·UI·클리핑·블렌딩은 상태값만으로 평가하기 어렵다. 동일한 frameId로 화면과 상태를 연결해 AI가 비교할 수 있게 한다.</p>
+<div class="diagram"><div class="branch"><div class="lane"><div class="node">정상 프레임 요청</div><div class="arrow">↓</div><div class="node runtime">Game View / Player frame</div><div class="arrow">↓</div><div class="node">PNG + frame metadata</div></div><div class="lane"><div class="node">실패 트리거</div><div class="arrow">↓</div><div class="node runtime">과거 ring + 후속 capture</div><div class="arrow">↓</div><div class="node">Contact sheet + telemetry</div></div></div><div class="caption">과거 장면은 미리 기록한 경우에만 복구할 수 있다. 실패 후 요청만으로 지난 프레임을 재구성할 수 없다.</div></div>
+<table><tr><th>방식</th><th>장점 / 제약</th></tr><tr><td>ScreenCapture.CaptureScreenshotAsTexture</td><td>Game View 최종 화면. 렌더 완료 후 호출, Texture2D 파기. Editor GameView focus 및 캡처 timeout 주의.</td></tr><tr><td>CaptureScreenshotIntoRenderTexture + AsyncGPUReadback</td><td>짧은 연속 캡처의 stall 감소 고려. 포맷/GPU readback 지원 및 수명 관리 필요.</td></tr><tr><td>별도 Camera RenderTexture</td><td>진단용 카메라·마스크, 실제 최종 URP/UI 합성이 보장되지 않음. capturedSource 명시.</td></tr><tr><td>Headless / -nographics</td><td>실제 화면 판정 미지원. 논리 테스트만 수행, visual 필수 scenario는 실행 전 거부.</td></tr></table>
+<pre>// 단발성 캡처 예시: interactive editor / graphics player
+IEnumerator CaptureAtFrame(string safePath) {
+    yield return new WaitForEndOfFrame();
+    Texture2D texture = ScreenCapture.CaptureScreenshotAsTexture();
+    try {
+        byte[] png = texture.EncodeToPNG();
+        // bounded writer queue with frame metadata and completion ack
+        EnqueuePng(safePath, png);
+    } finally {
+        UnityEngine.Object.Destroy(texture);
+    }
+}</pre>
+<p><code>WaitForEndOfFrame</code>은 Editor batchmode에서 동작하지 않으며 Game View에서 Scene View로 전환하면 지연될 수 있다. 따라서 캡처 capability를 분리하고, wall-time watchdog을 두며, 시각 검증은 그래픽 활성 Player 또는 실제 Game View에서 실행한다. <a href="#s-capture">[5]</a></p>
+<h3>시각 평가 흐름</h3>
+<div class="diagram" role="img" aria-label="락온 카메라 전환 전후의 개념 예시">
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<div><svg viewBox="0 0 180 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="104" rx="5" fill="#253b4b"/><path d="M0 76 L180 76 M30 104 L90 54 L150 104" fill="none" stroke="#638594" stroke-width="1"/><circle cx="60" cy="72" r="10" fill="#9cdbff"/><path d="M60 82v14" stroke="#9cdbff" stroke-width="5"/><circle cx="108" cy="42" r="9" fill="#eead74"/><circle cx="145" cy="47" r="8" fill="#dbe2da"/><circle cx="108" cy="42" r="15" stroke="#fff" fill="none" stroke-width="2"/></svg><strong>전환 전</strong><div class="caption">enemyA 선택</div></div>
+<div><svg viewBox="0 0 180 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="104" rx="5" fill="#253b4b"/><path d="M0 76 L180 76 M15 104 L75 54 L135 104" fill="none" stroke="#638594" stroke-width="1"/><circle cx="49" cy="72" r="10" fill="#9cdbff"/><path d="M49 82v14" stroke="#9cdbff" stroke-width="5"/><circle cx="80" cy="43" r="9" fill="#dbe2da"/><circle cx="128" cy="46" r="9" fill="#eead74"/><circle cx="128" cy="46" r="15" stroke="#fff" fill="none" stroke-width="2"/></svg><strong>전환 중</strong><div class="caption">각속도·가림 관찰</div></div>
+<div><svg viewBox="0 0 180 104" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="104" rx="5" fill="#253b4b"/><path d="M0 76 L180 76 M30 104 L90 54 L150 104" fill="none" stroke="#638594" stroke-width="1"/><circle cx="67" cy="72" r="10" fill="#9cdbff"/><path d="M67 82v14" stroke="#9cdbff" stroke-width="5"/><circle cx="60" cy="42" r="9" fill="#dbe2da"/><circle cx="112" cy="41" r="9" fill="#eead74"/><circle cx="112" cy="41" r="15" stroke="#fff" fill="none" stroke-width="2"/></svg><strong>전환 후</strong><div class="caption">enemyB 안정화</div></div></div><div class="caption">개념 도식(실제 게임 캡처가 아님). 파란 점은 플레이어, 원형 마커는 락온 대상.</div></div>
+<ul><li>고정 기준 비교: 동일 fixture/해상도/quality/카메라/seed 기준으로 baseline과 current를 비교. UI 위치·오브젝트 프레이밍은 픽셀 diff보다 viewport 위치/레이아웃 경계/가시성 지표 우선. TAA, 파티클 등 변동 지역은 별도 mask 및 tolerance 필요.</li><li>AI review는 frame id/근거 설명/심각도/확신 정도를 기록하고 정량 판정과 분리한다. 시각 review가 필수인데 확인하지 못한 경우 INCONCLUSIVE. 미학 또는 실제 재미·손맛은 사람의 테스트를 최종 관문으로 둔다.</li><li>스크린샷 캡처 중 게임 입력/성능 측정을 방해할 수 있다. 캡처 작업과 성능 판정 구간은 분리한다. 비동기 GPU readback이면 요청 frame과 반환 frame을 구분하여 저장한다.</li></ul>
+</section>
+<section id="assert"><h2>11. 자동 판정 및 검증 보고서</h2>
+<h3>판정 종류</h3><table><tr><th>Assertion</th><th>정의</th><th>예시</th></tr><tr><td>Equals / Range</td><td>지정된 관측 시점 값 비교</td><td>피격 후 HP 75</td></tr><tr><td>Eventually</td><td>지정 시간 안에 충족</td><td>타겟 전환 1초 내 완료</td></tr><tr><td>Always / Never</td><td>관측 window 전체에 대해 유지 / 미발생</td><td>회피 무적 구간 내 피해 이벤트 없음</td></tr><tr><td>EventCount / EventOrder</td><td>상관 ID 및 entity별 사건 횟수/순서</td><td>AttackStarted → HitConfirmed → DamageApplied, 피해 정확히 1회</td></tr><tr><td>Metric</td><td>window 내 max/min/p95 등</td><td>카메라 최대 각속도 제한</td></tr><tr><td>Delta / Tolerance</td><td>전후 값 차, 허용 오차</td><td>stamina 소모량, 루트모션 실제 거리</td></tr><tr><td>VisualReview</td><td>별도 평가자의 증거 기반 결과</td><td>UI 가림·카메라 프레이밍</td></tr></table>
+<p>Always/Never는 수집이 비어 있는 창에서 성공하면 안 된다. 최소 sampleCount, 최대 sample gap, dropCount, event subscription 시작 시점, input consumption 확인을 포함한 증거 유효성을 먼저 판정한다. event ordering은 동일 attackId/run entity를 통해 연결하고 이벤트 순번으로 판단한다. 허용 오차와 기간은 명세에서 정의하고 baseline을 자동으로 덮어쓰지 않는다.</p>
+<table><tr><th>최종 결과</th><th>의미</th></tr><tr><td><span class="pill">PASS</span></td><td>모든 필수 assertion 통과, 필수 증거 존재, 치명적 로그 없음, 정상 정리 완료</td></tr><tr><td>FAIL</td><td>유효한 실행에서 게임 기능 기대값 불충족</td></tr><tr><td>ERROR</td><td>컴파일/환경/도구/로그·artifact 오류 등으로 실행이 신뢰할 수 없음</td></tr><tr><td>INCONCLUSIVE</td><td>필수 관측 누락, 하드웨어/시각 검토 보류 등으로 판단 불가</td></tr><tr><td>CANCELED / SKIPPED</td><td>명시적 취소 / 미지원 또는 필터에 의한 미실행. 통과로 계산 금지</td></tr></table>
+<p>terminal verdict 우선순위: cleanup/infrastructure ERROR가 있으면 ERROR(기존 기능 FAIL도 상세 보존); 취소 CANCELED; 신뢰 가능한 기능 실패가 있으면 FAIL; 필수 결과 미확정이면 INCONCLUSIVE; 전부 통과 후에만 PASS. 미지원 capability가 사전 확인되면 SKIPPED를 표기하지만 필수 gate에는 실패로 간주한다. 예상된 오류 로그는 사전에 좁은 allowlist로 선언한다.</p>
+<h3>결과 보고서 예시 (가상의 락온 테스트)</h3>
+<div class="card"><strong>camera.lockon.switch / FAIL</strong><p class="muted">runId r-8f20 · seed 42 · Editor · diagnostic · 예시 데이터</p><div class="cards"><div class="card"><strong style="font-size:26px;color:#0b765e">3 / 4</strong>필수 assertion 통과</div><div class="card"><strong style="font-size:26px;color:#a64d16">420°/s</strong>최대 각속도 / 기준 240°/s</div><div class="card"><strong style="font-size:26px">0</strong>예외 로그</div></div>
+<svg viewBox="0 0 550 220" width="100%" role="img" aria-label="예시 카메라 각속도가 0.7초에 허용 기준을 초과하는 차트" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="550" height="220" rx="6" fill="#f6f9fc"/><g stroke="#dce4ed"><path d="M65 25H525 M65 69H525 M65 113H525 M65 157H525 M65 190H525"/></g>
+<path d="M65 25V190H525" stroke="#587087" fill="none"/><path d="M65 102H525" stroke="#bb672e" stroke-width="2" stroke-dasharray="5 4"/><text x="520" y="95" text-anchor="end" font-size="12" fill="#a64d16">허용 기준 240°/s</text><polyline points="65,183 120,178 185,162 275,36 335,100 400,155 460,179 525,185" fill="none" stroke="#175f9a" stroke-width="3"/><circle cx="275" cy="36" r="5" fill="#a64d16"/><text x="285" y="28" fill="#a64d16" font-size="13">420°/s</text><g font-size="11" fill="#536478"><text x="22" y="29">450</text><text x="22" y="194">0</text><text x="60" y="207">0초</text><text x="260" y="207">0.7초</text><text x="495" y="207">1.5초</text></g></svg>
+<table><tr><th>항목</th><th>결과</th></tr><tr><td>대상 전환 이벤트 순서</td><td>PASS</td></tr><tr><td>enemyB로 전환 완료</td><td>PASS (0.26초)</td></tr><tr><td>회전 속도 상한</td><td>FAIL (420 &gt; 240°/s)</td></tr><tr><td>안정화 후 플레이어 viewport 유지</td><td>PASS</td></tr></table><p>원인 분석 후보: 대상 전환 시 카메라 보간 초기 상태 불연속. 단, 그래프만으로 원인을 확정하지 않는다. 전환 전후의 최종 camera rotation, desired rotation, damping state, input event를 추가 비교한다.</p></div>
+<pre>{
+ "schemaVersion":1,"runId":"r-8f20","scenarioId":"camera.lockon.switch",
+ "verdict":"FAIL","execution":{"host":"editor","seed":42,"inputMode":"virtualDevice"},
+ "checks":[{"id":"angularVelocity","status":"FAIL","actual":420,
+   "expected":{"lte":240},"unit":"deg/s","evidence":{"frame":142,"artifactId":"cameraCsv"}}],
+ "coverage":{"requiredSamples":90,"receivedSamples":90,"droppedEvents":0},
+ "visualReview":{"status":"NOT_REQUIRED"},
+ "cleanup":{"status":"OK"},"artifacts":[{"id":"cameraCsv","file":"samples/camera.csv"}]
+}</pre>
+<p>실제 result에는 모든 check, 시작/종료 시각, 환경 manifest, 로그 심각도/예외 및 capture references를 포함한다. 위 JSON은 축약 예시다. PASS를 생성하는 코드는 Test Harness/AssertionEngine 안에만 존재해야 하며 에이전트가 result.json을 직접 수정하지 않는다.</p>
+</section>
+<section id="replay"><h2>12. 실패 재현 및 테스트 격리</h2>
+<pre>ValidationRuns/r-8f20/
+  request.json             # immutable, schemaVersion / idempotencyKey
+  manifest.json            # git commit + dirty diff hash, engine/package versions,
+                           # scene/fixture hash, input map hash, OS/GPU/quality
+  status.json              # revision, heartbeat, hostEpoch, currentStep
+  input.jsonl              # intended + consumed input, step/frame/tick/time
+  events.jsonl             # actorId + correlationId + seq
+  samples/camera.csv
+  samples/animation.csv
+  screenshots/frame-000142.png
+  screenshots/index.json   # frame/time/capture source
+  game.log
+  replay.json              # scenario version, seed, input schedule, environment
+  result.json              # terminal + checks, evidence IDs, cleanup
+  artifacts.json           # sha256/size/mimeType for collected artifacts</pre>
+<h3>재현 수준</h3><table><tr><th>수준</th><th>방법</th><th>한계</th></tr><tr><td>Scenario Replay (기본)</td><td>동일 scenario version, seed, fixture, 파라미터</td><td>물리/AI의 미세 타이밍 차이 가능</td></tr><tr><td>Input Replay</td><td>기록된 action/device state 및 frame/tick 스케줄 재생</td><td>게임 version과 초기 상태가 같아야 의미 있음</td></tr><tr><td>State snapshot</td><td>정식 세이브/fixture 재구성을 사용하여 근접한 실패 지점 복원</td><td>엔진 내부 전체 상태 복원은 별도 기능, MVP 제외</td></tr></table>
+<p>UnityEngine.Random, AI별 RNG, 스폰 RNG 등 프로젝트의 난수원을 문서화하고 가능한 한 명시적 게임 RNG seed를 사용한다. Physics/Job scheduling/CPU-GPU/Addressables/프레임 시간 때문에 플랫폼 간 bit-exact 결과는 보장할 수 없다. replay는 새 run으로 실행하고 원본을 보존하며 환경 차이를 기록한다. 성공률이 낮으면 flaky로 분류하고 원인 추적이지 무한 재시도로 통과 처리하지 않는다.</p>
+<h3>데이터·씬·런타임 격리</h3><ul><li>전용 QA save namespace/path를 게임 세이브 서비스에 주입한다. 원본 유저 저장 파일, PlayerPrefs 키, 운영 계정/서버, 실제 결제 등 접근 금지. 해당 경로를 격리할 수 없다면 실행 전 거부.</li><li>각 fixture는 실제 gameplay bootstrap/Addressables 경로를 재사용한다. 리소스 로딩 완료 barrier, 생성 factory, AI/NavMesh ready 여부를 명시한다. 안정 ID player / enemyA 등을 registry에 등록하고 Unity InstanceID를 재현 키로 사용하지 않는다.</li><li>정리: spawned objects, async tasks, pooled objects, static events, input device, ActionMap, timeScale, fixedDeltaTime, Physics settings(수정했을 경우), UI state, Audio settings, Addressables handles. 초기에는 run마다 Play exit 또는 Player 새로 실행한다.</li><li>전용 디렉터리 접근 제어, 저장 상한, artifact index. 비밀번호·토큰·개인 데이터 로그 저장 금지. 결과 파일은 temp 후 atomic replace(동일 볼륨), writer는 stage별 소유자 제한. 동시 실행은 서로 다른 run root 및 독립 Unity 프로세스에서만.</li></ul>
+</section>
+<section id="build"><h2>13. 실제 빌드 검증 및 CI</h2>
+<p>Editor PlayMode를 통과해도 실제 Player에서 stripping, IL2CPP, shader variant, Addressables 초기화, Input System 또는 GPU 동작 차이가 발생할 수 있다. 동일한 Harness와 scenario 계약을 QA 전용 빌드에서 실행한다.</p>
+<div class="diagram"><div class="flow"><div class="node">변경 코드</div><span class="arrow">→</span><div class="node">EditMode / PlayMode</div><span class="arrow">→</span><div class="node">QA Build</div><span class="arrow">→</span><div class="node runtime">Player scenario</div><span class="arrow">→</span><div class="node report">CI result + artifacts</div></div></div>
+<table><tr><th>실행 경로</th><th>목적</th><th>그래픽</th></tr><tr><td>Editor interactive</td><td>개발 중 빠른 반복 및 Game View 확인</td><td>활성</td></tr><tr><td>Editor batch UTF</td><td>단위 및 논리 통합 회귀</td><td>시각 캡처 제외</td></tr><tr><td>QA Windows Player</td><td>실제 bootstrap, 입력, 렌더, scene 전환</td><td>활성, 필요시 디스플레이/가상 디스플레이 검증</td></tr><tr><td>QA headless</td><td>서버형/논리 시나리오 (플랫폼 지원 확인)</td><td>시각/렌더 성능 제외</td></tr><tr><td>Release build smoke</td><td>QA 도구 미포함·부팅·최종 실행 검증</td><td>실제 release 조건, 외부 테스트</td></tr></table>
+<h3>CLI 예시 (Windows PowerShell, 경로 및 메서드는 프로젝트에 맞게 교체)</h3>
+<pre># Unity Test Framework (설치 버전의 옵션 확인)
+&amp; $Unity -batchmode -projectPath $Project -runTests `
+  -testPlatform EditMode -testResults "$Out/editmode.xml" `
+  -logFile "$Out/editmode.log"
+# PlayMode도 같은 방식으로 -testPlatform PlayMode
+# 테스트 runner가 종료하도록 두고 XML과 process exit 모두 확인한다.
+
+# 제안: 커스텀 Editor 동기 빌드 entry, QA profile 활성
+&amp; $Unity -batchmode -quit -projectPath $Project `
+  -executeMethod Game.Validation.Editor.BuildValidationEntry.BuildWindows `
+  -logFile "$Out/build.log"
+# BuildPipeline.BuildPlayer 반환 BuildReport 검사 및 실패 exit 처리
+
+# 제안: QA Player 커스텀 파라미터 (Unity 기본 플래그 아님)
+&amp; "$Out/QA/Game.exe" --validation-request "$Run/request.json" `
+  --validation-output "$Run" -logFile "$Run/player.log" `
+  -screen-width 1920 -screen-height 1080 -screen-fullscreen 0</pre>
+<p>UTF의 <code>-testPlatform</code>은 Editor의 EditMode/PlayMode뿐 아니라 설치 버전에 따라 BuildTarget 열거형의 Player 실행도 사용할 수 있다. <a href="#s-utf">[6]</a> 자체 Player Harness는 별도 실행 경로이며 UTF Player 테스트와 동일한 개념으로 혼동하지 않는다. 커스텀 빌드는 graphics capture와 무관하여 batchmode 가능. 실제 Player visual 실행에는 -nographics를 사용하지 않는다. 같은 프로젝트를 동시에 두 Editor에서 열어 실행하지 말고 별도 checkout/workspace를 사용한다.</p>
+<h3>CI gate</h3><ul><li>BuildReport 성공 + 실행 프로세스 정상 종료 + terminal result.json 존재 + request/runId 일치 + 필수 assertion PASS의 조합을 확인한다.</li><li>QA Player는 테스트 종료 시 <code>Application.Quit(code)</code>로 결과 전달: 0 PASS, 1 FAIL, 2 ERROR, 3 CANCELED, 4 INCONCLUSIVE/SKIPPED (제안). 프로세스 crash/timeout/result 누락은 별도 infra failure.</li><li>매 변경: 관련 unit 및 smoke; PR: 관련 시나리오 + 대표 회귀 suite; nightly: 전체 scenario + graphics/performance + flaky 탐지. 빌드 cache는 source/package/target/define hash 기반.</li><li>QA build define, include scene, command bootstrap은 release에서 제외한다. 실제 release의 assembly/씬/CLI 옵션으로 Harness가 활성화되지 않음을 확인. IL2CPP stripping/AOT는 QA 환경에서도 실제 release와 유사하게 적용하고 필요한 serializer type 보존을 제한적으로 구성.</li><li>GPU 성능 테스트는 고정 agent/driver/quality에서 반복 측정. 결과를 서로 다른 사양과 직접 비교해 regression으로 판정하지 않는다.</li></ul>
+</section>
+<section id="cases"><h2>14. TPS 액션 게임 테스트 시나리오 카탈로그</h2>
+<p>아래 명세는 우선 구축할 baseline이다. 게임의 실제 입력 맵, 공격 수치, 의도된 타이밍을 확정하여 assertion을 등록한다. 수치가 확정되지 않은 기능에는 가짜 한계값을 production gate로 적용하지 않는다.</p>
+<table><tr><th>시나리오 / 준비</th><th>실제 입력 및 진행</th><th>필수 판정</th><th>근거</th></tr>
+<tr><td>combat.light.hit<br>플레이어·정면 고정 적, 거리 및 HP 설정</td><td>약공 1회, 모션 완료 대기</td><td>input consumed → AttackStarted → Hit/Damage 1회; 실제 HP 감소 = 기대 공식; 공격 종료 후 이동 가능</td><td>damage event, animation sample, HP snapshot</td></tr>
+<tr><td>combat.light.miss<br>사거리 밖 적</td><td>동일 약공</td><td>공격은 시작, 대상 피해 0, cooldown/상태 정상</td><td>hit window, damage count</td></tr>
+<tr><td>combat.combo.window<br>2단 콤보 등록</td><td>허용 window 내 / 바깥에서 각각 후속 공격</td><td>유효 입력은 2단 전이, 무효 입력은 정책에 따라 버퍼/무시; 의도치 않은 중복 피해 없음</td><td>input consumption, motion executionId, cancel/buffer events</td></tr>
+<tr><td>combat.dodge.iframes<br>적의 확정 타격 fixture</td><td>회피 타이밍을 무적 구간 안/밖으로 변경</td><td>무적 구간 내 피해 없음, 밖에서는 정책에 맞는 피해; stamina와 회피 종료 상태 정상</td><td>attackId, invulnerability interval, HP</td></tr>
+<tr><td>movement.rootmotion<br>평지/벽 fixture</td><td>대시 공격 혹은 회피</td><td>이동 방향 및 거리 허용 오차, 벽 관통 없음, 종료 후 정상 제어</td><td>root delta, 실제 transform, collider 결과</td></tr>
+<tr><td>animation.interrupt<br>공격 중 피격 가능 구간</td><td>공격 시작 후 적 공격 유도</td><td>피격 정책에 맞게 transition, outgoing/incoming weights, 공격 이벤트 중복 없음</td><td>layer samples, motion seq, hit event</td></tr>
+<tr><td>camera.lockon.switch<br>두 적, 고정 배치</td><td>락온 → 타겟 전환 → 이동/회피</td><td>타겟 정확, 카메라 회전 안정화, viewport 정책, 회전 spike 제한</td><td>camera.csv + 3 checkpoint frames</td></tr>
+<tr><td>camera.lockon.death<br>락온 대상 제거</td><td>치명타 공격</td><td>사망 타겟 참조 해제, 다음 타겟 선택/해제 정책, 카메라 튐 없음</td><td>death + lock events, rotation trace</td></tr>
+<tr><td>camera.obstacle<br>벽/기둥 통과 경로</td><td>후퇴·벽 따라 이동·장애물 탈출</td><td>카메라 충돌 제한/복귀, 화면 캐릭터 가시성 기준, clipping 없음</td><td>obstacle hit, distance, frames</td></tr>
+<tr><td>ai.eqs.position<br>막힌 경로/유효 공격점 혼합</td><td>플레이어 실제 이동으로 AI 유도</td><td>EQS winner 유효, 이동 가능, invalid option 제외, 재질의 timeout, 예산 준수</td><td>queryId/result, NavMesh state, timing</td></tr>
+<tr><td>ui.inventory.gamepad<br>아이템 및 여러 셀 UI</td><td>열기, D-pad navigation, 선택/취소</td><td>실제 focus ID 전이, disabled 요소 정책, UI action map, 닫은 뒤 gameplay 복귀</td><td>focus events, action map, screenshot</td></tr>
+<tr><td>world.scene.transition<br>QA 세이브</td><td>이동 또는 상호작용으로 로드</td><td>로딩 바리어, 플레이어·HUD·카메라 유효, addressable handle 정리, 저장 격리</td><td>load events, resource stats, boot state</td></tr></table>
+<h3>필수 수직 슬라이스 (MVP)</h3>
+<p><strong>약공이 적에게 정확히 한 번 피해를 준다</strong>는 기능을 첫 E2E로 선택한다. fixture로 적을 한 명 배치하고, 가상 패드 실제 약공 바인딩을 2 input update 동안 누르고 release한다. 공격 시작 및 피해 이벤트 correlationId가 동일한지 확인하고 체력 감소량을 비교한다. 입력 소비가 없는 상태나 피해를 직접 적용한 상태는 실패 또는 인프라 오류다. 사거리 밖 적을 둔 음성 대조군에서 피해 0임을 확인한다. 두 번의 반복 실행과 함께 의도적으로 잘못된 assertion을 한 번 실행하여 FAIL 검출, 실행 후 입력/씬 복구를 증명한다.</p>
+</section>
+<section id="agent"><h2>15. Codex / Claude Code 작업 지침</h2>
+<p>아래 내용은 <code>AGENT_VALIDATION.md</code> 또는 프로젝트의 AGENTS.md / CLAUDE.md에 적용할 수 있는 지침이다. 저장소 실제 구조와 기존 도구를 우선 조사하고 수정한다.</p>
+<pre>당신은 Unity 6 TPS 액션 게임의 구현 및 검증 담당이다.
+목표: 구현 코드의 실제 게임 플레이 결과를 증거로 확인한다.
+
+[작업 시작]
+1. 기존 AGENTS.md/CLAUDE.md, asmdef, package manifest/lock,
+   InputAction asset, MotionSet/Animancer v8, 게임 bootstrap,
+   MCP 구현체, 기존 UTF tests 및 세이브 경로를 확인한다.
+2. 변경 범위와 테스트 대상, 기대 동작/수치/허용 오차를 결정한다.
+   명세에 없는 기준은 추정임을 표시하고 임의 확정하지 않는다.
+3. validation_get_capabilities 도구로 host/probe/input 기능을 확인한다.
+   도구 부재 시 기존 CLI/RunStore 경로를 조사한다.
+
+[구현]
+4. 실제 게임 코드와 QA validation 코드를 분리한다.
+   기존 시스템을 가능한 한 재사용하고 Game 코어에 QA 의존을 추가하지 않는다.
+5. 새 기능에 대응하는 scenario 및 필요한 최소 read-only probe를 작성한다.
+   단위 테스트와 음성(negative) 사례도 추가한다.
+6. 컴파일 완료 및 관련 UTF 테스트를 확인한다.
+
+[인게임 검증]
+7. dirty scene/진행 중 세션을 무단 저장·종료하지 않는다.
+8. validation_validate_scenario 후 validation_run 호출.
+   runId를 확보하고 status를 조회한다. 프레임별 MCP polling 금지.
+9. 결과 verdict와 모든 필수 check, log, capture/coverage를 확인한다.
+   FAIL이면 evidence와 correlationId/frame을 분석하고 원인 가설을 세운다.
+10. 작은 코드 수정 후 새 runId로 재검증한다.
+    원본 실패 결과·시나리오·baseline을 삭제하거나 결과 파일을 편집하지 않는다.
+11. 고칠 수 없거나 미지원/timeout이면 차단 원인과 증거를 보고한다.
+    기본 자동 수정 시도 상한 3회. 범위 확대/기준 변경은 별도 승인 요청.
+
+[완료]
+12. 구현 성공과 테스트 성공을 구별한다. 실제 PASS 근거가 없다면
+    “검증되지 않음” 또는 FAIL/ERROR/INCONCLUSIVE로 보고한다.
+13. 보고 내용: 변경 파일, 실행 시나리오, runId, host, verdict,
+    주요 수치, artifact 경로, 남은 위험, 실제 Player 검증 여부.
+14. 테스트를 통과시키려고 assert 삭제, 허용치 완화, 입력/피해 직접 호출,
+    게임 로직 스킵, 로그 무시, 임의 재시도를 하는 행위를 금지한다.</pre>
+<h3>AI 폐루프의 분기 기준</h3>
+<div class="diagram"><div class="flow"><div class="node ai">AI 코드 변경</div><span class="arrow">→</span><div class="node">Compile + 테스트</div><span class="arrow">→</span><div class="node runtime">Run scenario</div><span class="arrow">→</span><div class="node report">Verdict + artifacts</div></div><div class="arrow">↓</div><div class="cards" style="margin:4px 0"><div class="card"><strong>PASS</strong>관련 회귀 및 완료 보고</div><div class="card"><strong>FAIL</strong>증거 분석 → 코드 수정 → 새 run</div><div class="card"><strong>ERROR / 보류</strong>인프라 해결 또는 사람이 확인</div></div></div>
+<h3>작업 완료 보고 양식</h3><pre>기능: 카메라 타겟 전환
+변경 파일: ...
+정량 테스트: camera.lockon.switch / r-... / editor / PASS
+회귀: camera.lockon.death / r-... / editor / PASS
+증거: 최대 각속도 ... (기준 ...), input consumed event, screenshot ...
+실제 Player: 실행 여부 및 결과
+시각 검토: 완료/보류, 근거 frame
+미확인: 실제 DualSense, 실제 성능/조작감 등</pre>
+</section>
+<section id="phases"><h2>16. 단계별 구현 계획 및 인수 기준</h2>
+<table><tr><th>Phase</th><th>구현 내용</th><th>Exit criteria (다음 단계 진입 조건)</th></tr>
+<tr><td>0. 기존 시스템 조사</td><td>유니티/패키지 정확한 버전, MCP SDK, 입력 경로, 게임 부팅, Animancer adapter 지점, scene/save 정책</td><td>의존성 및 API 실측 문서, 테스트 씬·실제 게임 부팅 방식 확정</td></tr>
+<tr><td>1. 실행 뼈대</td><td>Contracts, RunStore, MCP 도구 5개(목록/run/status/cancel/report), lifecycle host, Ready handshake</td><td>dummy scenario 반복 10회, Domain Reload On/Off, 취소·컴파일·Stop 처리, 중복 실행 방지, dirty scene 변경 없음</td></tr>
+<tr><td>2. 실제 입력 수직 슬라이스</td><td>Fixture, virtual Gamepad, event bus, 약공 hit/miss, typed assertion</td><td>실제 input consumed와 damage event 확인, positive/negative 사례 통과, 고의 assertion FAIL 검출; 10회 반복 및 디바이스 누출 없음</td></tr>
+<tr><td>3. 관측/증거</td><td>Combat/Animation/Camera probes, 시계열, 캡처, artifact pagination, replay</td><td>run별 frame/event 연결, 실패 전후 기록, 누락 검출, 동일 seed로 원인 재현 시도, 시각 미지원 명시</td></tr>
+<tr><td>4. 안정화</td><td>Reload matrix, watchdog, cancellation, cleanup, save 격리, logging budget</td><td>프로세스 kill, 디스크 오류, step hang, 예상치 못한 reload 등의 fault injection에서 거짓 PASS 없음</td></tr>
+<tr><td>5. Player 및 CI</td><td>QA build, CLI, Windows graphics 실행, 성능 profile, CI gates</td><td>동일 scenario Editor/Player 각각 결과 확보, crash/result missing 감지, 실제 게임 release QA 기능 미포함</td></tr>
+<tr><td>6. 도메인 확장</td><td>AI/EQS·UI·Movement·World 검증, Agent 자동 검증 지침</td><td>기능별 필수 회귀 suite 구축, baseline 버전 관리, 자동 수정 제한 및 결과 요약</td></tr></table>
+<h3>핵심 인수 체크리스트</h3><ul class="checklist">
+<li>기존 MCP Scene 작업 기능을 훼손하지 않고 validation 도구를 등록했다.</li>
+<li>AI가 run 요청 1회로 Unity에서 전체 시나리오를 진행할 수 있다.</li>
+<li>가상 기기의 실제 InputAction 소비와 game event를 둘 다 증명한다.</li>
+<li>Domain/Scene reload 정책별 초기화가 검증되고 미지원 조합은 명시한다.</li>
+<li>실패, 취소, timeout, 컴파일 오류, 강제 종료가 PASS가 되지 않는다.</li>
+<li>게임 상태, 애니메이션 상태, 시계열과 render frame이 연결되는 증거를 저장한다.</li>
+<li>필수 관측이 누락된 경우 성공으로 처리하지 않는다.</li>
+<li>원본 씬/설정/세이브 및 input pairing을 보호하며 정리한다.</li>
+<li>동일 요청·seed에 대한 재실행 근거가 남아 있고 flaky를 구분한다.</li>
+<li>Player 검증과 Editor 검증 및 성능 결과를 분리한다.</li>
+<li>일반 release에 실행 가능한 QA test endpoint/scene이 없음을 검사한다.</li></ul>
+<div class="ok"><strong>우선순위:</strong> Phase 1~2를 먼저 완성한다. 실제 약공 E2E가 성공하기 전에는 영상 평가, 고급 리플레이, 대규모 시나리오 제작으로 범위를 확대하지 않는다. 이 구조의 가치가 있는지는 가장 작은 실제 기능의 자동 검증 성공으로 확인할 수 있다.</div>
+</section>
+<section id="sources"><h2>17. 공식 자료 및 적용 전 확인 사항</h2>
+<p>다음 링크는 API의 역할과 제약을 확인한 공식 문서다. 이 문서의 클래스·도구·스키마·경계값은 설계 제안이며 공식 제품의 완성 기능이 아니다. 프로젝트 코드를 제공받지 않았으므로 샘플은 실제 컴파일/플레이 검증을 거치지 않았다. 패키지별 정확한 버전은 프로젝트 manifest/lock으로 확인한다.</p>
+<ol class="sources">
+<li id="s-domain"><a href="https://docs.unity3d.com/kr/6000.0/Manual/domain-reloading.html">Unity 6.0 — Domain Reloading</a> · <a href="https://docs.unity3d.com/kr/6000.0/ScriptReference/InitializeOnEnterPlayModeAttribute.html">InitializeOnEnterPlayMode</a> · <a href="https://docs.unity3d.com/ja/6000.0/ScriptReference/InitializeOnLoadAttribute.html">InitializeOnLoad</a>. 정적 필드/구독 초기화 및 import 타이밍.</li>
+<li id="s-input"><a href="https://docs.unity3d.com/ja/Packages/com.unity.inputsystem%401.4/api/UnityEngine.InputSystem.InputSystem.html">InputSystem API</a> · <a href="https://docs.unity3d.com/ja/Packages/com.unity.inputsystem%401.4/api/UnityEngine.InputSystem.LowLevel.GamepadState.html">GamepadState</a> · <a href="https://docs.unity3d.com/ja/Packages/com.unity.inputsystem%401.4/api/UnityEngine.InputSystem.PlayerInput.html">PlayerInput</a> · <a href="https://docs.unity3d.com/ja/Packages/com.unity.inputsystem%401.4/api/UnityEngine.InputSystem.InputTestFixture.html">InputTestFixture</a>. API 역할 확인용 1.4 문서. 실제 설치된 Input System 버전의 API/동작을 우선 검증.</li>
+<li id="s-animancer"><a href="https://kybernetik.com.au/animancer/docs/manual/playing/states">Animancer — States</a> · <a href="https://kybernetik.com.au/animancer/docs/">Animancer Documentation / v8.x changelog</a>. state 재사용, layer별 현재 state 관측. 현재 설치된 v8.x minor를 고정.</li>
+<li id="s-animtime"><a href="https://kybernetik.com.au/animancer/api/Animancer/AnimancerState/617EFC91">AnimancerState.NormalizedTime</a>. 시간 증가, 이벤트/루트모션 관련 제약.</li>
+<li id="s-capture"><a href="https://docs.unity3d.com/kr/current/ScriptReference/ScreenCapture.CaptureScreenshotAsTexture.html">ScreenCapture.CaptureScreenshotAsTexture</a> · <a href="https://docs.unity3d.com/kr/current/ScriptReference/WaitForEndOfFrame.html">WaitForEndOfFrame</a> · <a href="https://docs.unity3d.com/ja/6000.0/ScriptReference/ScreenCapture.html">ScreenCapture API</a>. 렌더 이후 캡처 및 batchmode 제약.</li>
+<li id="s-utf"><a href="https://docs.unity3d.com/kr/Packages/com.unity.test-framework%402.0/manual/reference-command-line.html">Unity Test Framework command line</a> · <a href="https://docs.unity3d.com/kr/Packages/com.unity.test-framework%402.0/manual/workflow-run-test.html">Run Tests Workflow</a>. 확인한 문서는 2.0 experimental 계열이며 프로젝트의 실제 UTF 버전으로 옵션 재확인.</li>
+<li id="s-profiler"><a href="https://docs.unity3d.com/cn/6000.0/ScriptReference/Unity.Profiling.ProfilerRecorderOptions.html">ProfilerRecorderOptions — Unity 6</a>. recorder 옵션 및 샘플 수집/해제 정책.</li>
+<li id="s-mcp"><a href="https://php.sdk.modelcontextprotocol.io/servers/tools/">MCP SDK — Tools</a> · <a href="https://blog.modelcontextprotocol.io/posts/2026-07-28-release-candidate/">MCP specification release candidate notes</a>. tool schema/structured response의 버전 차이 참고. 현재 프로젝트 MCP 클라이언트·서버가 협상하는 버전을 적용하고 특정 신규 기능을 강제하지 않는다.</li></ol>
+<h3>아직 프로젝트에서 확정할 항목</h3><ul><li>기존 MCP의 확장 등록 방식과 서버가 Unity 프로세스 외부인지 여부.</li><li>실제 New Input System 업데이트 모드, action map, PlayerInput 사용 여부, 패드 키맵과 UI 경로.</li><li>MotionSetPlayer의 이벤트 및 Animancer v8 minor API, 카메라 평가 순서, 실제 전투 수치·품질 기준.</li><li>QA save 격리와 실제 Addressables bootstrap, 빌드 프로필/IL2CPP 조건.</li></ul><p>본 설계는 단일 Unity Editor 세션 + 한 개의 active run + Windows QA Player를 기본 선택으로 삼았다. 추가 플랫폼·멀티플레이는 별도 설계가 필요하다.</p>
+</section></main></div><footer>Unity MCP + Runtime Test Harness + Validation Pipeline · Implementation Handoff v1.0</footer></body></html>

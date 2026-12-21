@@ -32,6 +32,7 @@
 |---|---|---|
 | C# 코드 작성·구조 변경 | [코드 작성](Assets/docs/guide/CODE_AUTHORING_GUIDE.md), [아키텍처](.claude/rules/architecture.md), [코드 컨벤션](.claude/rules/code-conventions.md) | 핫패스 할당·`GetComponent` 금지, 하위 모듈에서 매니저 싱글톤 신규 참조 금지, 스크립트 이동 시 `.meta` 동반, 사람용 도구만 툴 런처 등록 |
 | 테스트·검증 | [테스트 작업](Assets/docs/guide/TEST_VALIDATION_GUIDE.md) | 상단 사용자 직접 테스트 운영이 하단 Player 표보다 우선 |
+| 인게임 품질 검수·인수 | [인게임 품질 검수](Assets/docs/guide/INGAME_QUALITY_REVIEW_GUIDE.md) | 실제 TPS 시점에서 첫 경험·압박·복귀·반복을 확인하고 기능 성공과 사용자 품질 판정을 분리 |
 | Unity MCP로 플레이 확인·입력·치트·맵 검증·연결 진단 | [UPlayground Unity MCP 검증 스킬](.claude/skills/uplayground-playtest/SKILL.md) | `uplay_*`와 격리 저장 우선. Editor를 다른 작업이 쓰면 Play 진입 보류. 도구 누락·응답 끊김은 스킬의 Editor 운영 절차 확인 |
 | Unity MCP로 C# 수정·컴파일 | [Hot Reload 운영](Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md), [MCP 연동·복구 설계](Assets/docs/design/dev-tools/UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md) | 지원 변경은 Hot Reload 우선. 차단은 원인 분류 후 도구 결함 수정·동일 작업 재검증. 미지원은 정상 컴파일, 재시작을 기본 해법으로 쓰지 않음 |
 | 전투(BT·Ability·MotionSet) | [전투 시스템](Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md), [Ability 상세](.claude/rules/gameplay-ability.md) | 판단=BT / 수치=GAS / 타이밍=MotionSet. `generate-gas-ability`·`generate-bt-json` 스킬 사용. 모션 미확정 공격은 보류 표시 |
@@ -39,8 +40,9 @@
 | 전투 이동·보행 접지·모션 급가속 | [전투 이동과 발 접지 스킬](.claude/skills/uplayground-locomotion/SKILL.md) | 실제 속도·보폭·지지 구간을 함께 확인한다. 임프 수치를 다른 액터에 일괄 적용하지 않는다. |
 | 액터 렉돌 적용·부위 피격·사망 물리 | [액터 렉돌 스킬](.claude/skills/uplayground-ragdoll/SKILL.md) | 스폰 프리팹 GUID와 기존 본별 조정을 확인한다. 프록시 배치·게임 연동·사망 자세 검증을 구분한다. |
 | 액터 외형·리깅·전용 애니메이션 | [액터 모델과 애니메이션 스킬](.claude/skills/uplayground-actor-art/SKILL.md) | TPS 실루엣·변형·접지·공격 접촉을 확인하고 Unity 프리뷰와 실제 플레이 검증을 구분 |
+| 휴머노이드 캐릭터 제작·검수 | [캐릭터 제작 스킬](.claude/skills/uplayground-character-production/SKILL.md) | 작업 정본·외형 비교본·실제 플레이어 프리팹을 구분하고 캐릭터별 기준으로 검수 |
 | 무기 모션 이식 | [무기 모션 리타게팅](Assets/docs/guide/WEAPON_MOTION_RETARGETING_GUIDE.md) | 원본 리그·대상 모델·클립별 보정 분리. Constraint 오차만으로 정렬 완료 판정 금지 |
-| UI(HUD·Scene·Popup·WorldSpace) | [UI/UX 저작](Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md) | 모든 UI 트윈 `SetUpdate(true)`. 이미지는 `Assets/04.Images/`·`Assets/ExternalAssets/UI/`에서 조달. 게임패드 포커스·`Cancel` 탈출 |
+| UI 신규·개선(HUD·Scene·Popup·WorldSpace) | [UI/UX 저작 규약 정본](Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md) | 3.4~3.5절 공용 메뉴·팝업과 하위 화면, 7~8절 양쪽 입력·사진 검수. 모든 UI 트윈 `SetUpdate(true)`. 이미지는 `Assets/04.Images/`·`Assets/ExternalAssets/UI/`에서 조달 |
 | 스토리 플롯 | [게임 스토리 작성 스킬](.claude/skills/uplayground-story-writing/SKILL.md), [스토리 플롯](Assets/docs/guide/STORY_PLOT_AUTHORING_GUIDE.md) | 이해·공감·몰입 3원칙. 장면별 플레이어 행동·발견 순서 확인 |
 | 대사(스토리·퀘스트·NPC) | [자연스러운 한국어 대사](Assets/docs/guide/game_dialogue_natural_korean_guide.md) | 구어체. Voice Profile·관계·발화 동기 먼저. 보이는 것 설명·억지 질문·앵무새 대꾸 금지 |
 | 컨텐츠(퀘스트·대화·아이템·제작·트리거·FlowGraph) | [컨텐츠 시스템](Assets/docs/guide/CONTENT_SYSTEM_AUTHORING_GUIDE.md) | 기존 ID·GUID 보존. 예상 밖 진행 순서와 저장/로드에서 진행 불능 방지 |

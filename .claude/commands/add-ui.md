@@ -1,5 +1,7 @@
 # UI 파일 생성
 
+생성 전에 [UI/UX 저작 규약 정본](../../Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md)을 읽는다. 생성 후 화면 구성과 검수도 같은 정본을 따른다.
+
 사용자가 제공한 인자(`$ARGUMENTS`)를 파싱하여 이 Unity 프로젝트에 UI 파일을 생성한다.
 
 ## 인자 파싱 규칙

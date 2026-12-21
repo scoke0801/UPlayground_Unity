@@ -1,6 +1,8 @@
 # 드롭 아이템 월드 모델 제작 지침
 
-바닥에 떨어진 아이템을 아이콘 메달이 아니라 **실제 3D 모델**로 보여 주기 위한 제작·연결·검증·검수 지침이다. 모델은 Blender MCP, 텍스처는 Codex CLI, 연결과 검수는 Unity MCP로 하며, **제작부터 검수까지 한 세션에서 끊김 없이 끝낸다.**
+바닥에 떨어진 아이템의 3D 모델 제작·연결·검증·검수 지침이다. [공통 제작 경로](WORLD_OBJECT_PRODUCTION_GUIDE.md)와 [소품 품질 기준](../../../.claude/skills/uplayground-environment-assets/references/props.md)을 적용한다.
+
+**FieldDrops 적용 범위** — 해당 폴더를 참조하는 아이템과 같은 계열의 신규 모델에는 [현행 드롭 스킬](../../../.claude/skills/drop-item-world-model/SKILL.md)의 제작·연결 규약과 [작업 상태](../../../docs/work-status/icon-review.md)를 우선한다. 아래 개별 타일용 CLI·원본 경로·바닥 피벗·파일럿 절차는 기존 개별 모델의 재현용이다. FieldDrops는 Astra의 Blender MCP와 ImageGen, 바운드 중심 피벗과 공유 아틀라스를 사용한다. 삼각형 수는 목표 화면에서 윤곽을 확인하고 동시 노출 비용과 함께 기록한다.
 
 > 조사 기준: 2026-11-11. 대상 목록과 경로는 조사 시점 기준이므로 Phase 0에서 다시 확인한다.
 

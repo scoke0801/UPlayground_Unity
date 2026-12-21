@@ -1,0 +1,85 @@
+// Unity MCP execute_code용 메서드 본문. 정적 프리팹 경로와 비교 단계만 변경한다.
+var paths = new string[] { "Assets/03.Prefabs/FieldDrops/FisherWaterStone.prefab" };
+string stage = "before";
+if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode)
+    return "편집기 유휴 상태에서 다시 실행";
+if (stage != "before" && stage != "after") return "비교 단계 오류";
+var report = new System.Collections.Generic.List<string>();
+var preview = new PreviewRenderUtility();
+try
+{
+    foreach (var path in paths)
+    {
+        var obj = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (!obj || !path.StartsWith("Assets/") || !path.EndsWith(".prefab")) return "프리팹 확인 " + path;
+        if (obj.GetComponentInChildren<SkinnedMeshRenderer>(true) || obj.GetComponentInChildren<LODGroup>(true))
+            return "스킨과 LOD는 별도 촬영 " + path;
+        var filters = obj.GetComponentsInChildren<MeshFilter>();
+        var bounds = new Bounds();
+        int parts = 0, triangles = 0;
+        foreach (var f in filters)
+        {
+            var r = f.GetComponent<MeshRenderer>();
+            var mesh = f.sharedMesh;
+            if (!r || !r.enabled || !mesh || mesh.subMeshCount != r.sharedMaterials.Length
+                || !mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0))
+                return "메시·UV·재질 슬롯 확인 " + path;
+            for (int i = 0; i < mesh.subMeshCount; ++i)
+            {
+                var mat = r.sharedMaterials[i];
+                if (!mat || !mat.shader || !mat.shader.isSupported || mat.shader.name == "Hidden/InternalErrorShader")
+                    return "재질 또는 셰이더 확인 " + path;
+                triangles += (int)mesh.GetIndexCount(i) / 3;
+            }
+            if (parts++ == 0) bounds = r.bounds;
+            else bounds.Encapsulate(r.bounds);
+        }
+        float length = Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z);
+        if (parts == 0 || length < .0001f) return "유효한 크기의 메시 없음 " + path;
+        var dir = "output/prop-preview/" + AssetDatabase.AssetPathToGUID(path) + "/" + stage;
+        System.IO.Directory.CreateDirectory(dir);
+        foreach (int yaw in new int[] { -24, 65, 156 })
+        {
+            preview.BeginPreview(new Rect(0, 0, 420, 420), GUIStyle.none);
+            var cam = preview.camera;
+            cam.orthographic = true;
+            cam.orthographicSize = .71f;
+            cam.nearClipPlane = .01f;
+            cam.farClipPlane = 20;
+            cam.transform.rotation = Quaternion.Euler(23, yaw, 0);
+            cam.transform.position = -cam.transform.forward * 4;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(.31f, .38f, .43f, 1);
+            preview.lights[0].transform.rotation = Quaternion.Euler(39, yaw + 22, 0);
+            preview.lights[0].intensity = 2.55f;
+            preview.lights[1].transform.rotation = Quaternion.Euler(12, yaw - 56, 0);
+            preview.lights[1].intensity = 1.5f;
+            preview.ambientColor = Color.gray;
+            foreach (var f in filters)
+            {
+                var mats = f.GetComponent<MeshRenderer>().sharedMaterials;
+                var matrix = Matrix4x4.Scale(Vector3.one / length) * Matrix4x4.Translate(-bounds.center) * f.transform.localToWorldMatrix;
+                for (int i = 0; i < mats.Length; ++i) preview.DrawMesh(f.sharedMesh, matrix, mats[i], i);
+            }
+            preview.Render(true);
+            var rt = (RenderTexture)preview.EndPreview();
+            var prev = RenderTexture.active;
+            var shot = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+            try
+            {
+                RenderTexture.active = rt;
+                shot.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
+                shot.Apply();
+                System.IO.File.WriteAllBytes(dir + "/" + yaw + ".png", shot.EncodeToPNG());
+            }
+            finally
+            {
+                RenderTexture.active = prev;
+                UnityEngine.Object.DestroyImmediate(shot);
+            }
+        }
+        report.Add(path + " | " + parts + " meshes | " + triangles + " tris | " + length + " m | " + dir);
+    }
+}
+finally { preview.Cleanup(); }
+return report;

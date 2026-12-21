@@ -1,0 +1,4 @@
+interface:
+  display_name: "캐릭터 제작과 검수"
+  short_description: "일러스트 화풍을 유지하며 캐릭터를 제작하고 공용 모션으로 검수합니다"
+  default_prompt: "$uplayground-character-production으로 기준 일러스트와 대상 캐릭터를 대조하고, 화풍을 유지하며 요청한 작업을 진행해 줘."

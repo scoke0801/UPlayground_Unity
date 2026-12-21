@@ -36,7 +36,8 @@ namespace UPlayGround.Tool.Editor
         private PartyConfigSO _partyConfig;
         private static bool _isPreparingParty;
         private const string ProgressionRoot = "Assets/10.Datas/Actor/P09Progression";
-        private static readonly string[] Weapons = { "SwordShield", "GreatSword", "DualSword", "DualAxe", "Bow", "Staff_M" };
+        private static readonly string[] DefaultWeapons = { "SwordShield", "GreatSword", "DualSword", "DualAxe", "Bow", "Staff_M" };
+        private string[] Weapons { get; set; } = DefaultWeapons;
         [Serializable] private sealed class Progression { public Tier[] tiers; }
         [Serializable] private sealed class Tier { public int armor; public int level; public string label; }
         private Tier[] _tiers = Array.Empty<Tier>();
@@ -145,13 +146,26 @@ namespace UPlayGround.Tool.Editor
             EditorApplication.update += RefreshCheats;
             const string folder = "Assets/10.Datas/Actor/DataBase/";
             if (_boss == null) _boss = AssetDatabase.LoadAssetAtPath<ActorDefinitionSO>(folder + "Humanoid/MonsterRaon.asset");
-            if (_members == null || _members.Length != 6)
+            // 발급 도중에도 기존 혼합전 구성을 사용할 수 있게 전 등급이 준비된 뒤 확장한다.
+            Weapons = _tiers.Length > 0 && _tiers.All(tier =>
             {
-                string[] weapons = { "SwordShield", "GreatSword", "DualSword", "DualAxe", "Bow", "Staff_M" };
-                _members = new ActorDefinitionSO[weapons.Length];
-                for (int i = 0; i < weapons.Length; i++)
+                string id = $"Enemy_P09_Armor{tier.armor:00}_Spear";
+                return File.Exists($"{ProgressionRoot}/Generated/{id}/{id}_ActorDef.asset");
+            }) ? DefaultWeapons.Append("Spear").ToArray() : DefaultWeapons;
+            if (_positions.Length != Weapons.Length)
+            {
+                Array.Resize(ref _positions, Weapons.Length);
+                if (Weapons.Length > DefaultWeapons.Length)
+                    _positions[Weapons.Length - 1] = new Vector2(0, 12);
+            }
+            if (_members == null || _members.Length != Weapons.Length)
+            {
+                int previous = _members?.Length ?? 0;
+                Array.Resize(ref _members, Weapons.Length);
+                int armor = _tiers.Length > 0 ? _tiers[_tierIndex].armor : 6;
+                for (int i = previous; i < Weapons.Length; i++)
                 {
-                    string id = "Enemy_P09_Armor06_" + weapons[i];
+                    string id = $"Enemy_P09_Armor{armor:00}_{Weapons[i]}";
                     _members[i] = AssetDatabase.LoadAssetAtPath<ActorDefinitionSO>(
                         $"Assets/10.Datas/Actor/P09Progression/Generated/{id}/{id}_ActorDef.asset");
                 }
@@ -197,7 +211,7 @@ namespace UPlayGround.Tool.Editor
             }
             _members = members;
             _tierIndex = index;
-            _result = $"혼합 그룹을 {_tierLabels[index]} 프리팹 6종으로 교체했습니다.";
+            _result = $"혼합 그룹을 {_tierLabels[index]} 프리팹 {Weapons.Length}종으로 교체했습니다.";
             return true;
         }
 
@@ -382,7 +396,7 @@ namespace UPlayGround.Tool.Editor
                     EditorGUI.BeginChangeCheck();
                     int tier = EditorGUILayout.Popup("P09 혼합전 레벨", _tierIndex, _tierLabels);
                     if (EditorGUI.EndChangeCheck()) ApplyProgressionTier(tier);
-                    if (GUILayout.Button("선택 레벨의 P09 6종 적용")) ApplyProgressionTier(_tierIndex);
+                    if (GUILayout.Button($"선택 레벨의 P09 {Weapons.Length}종 적용")) ApplyProgressionTier(_tierIndex);
                 }
                 EditorGUILayout.LabelField("혼합 그룹: 무기별 1명 (좌우 X / 전방 Y 거리)");
                 for (int i = 0; i < _members.Length; i++)
@@ -623,7 +637,7 @@ namespace UPlayGround.Tool.Editor
 
         private bool CanSpawnGroup(CheatManager cheat)
         {
-            if (_members == null || _members.Length != 6 || _positions == null
+            if (_members == null || _members.Length != Weapons.Length || _positions == null
                 || _positions.Length != _members.Length)
                 return false;
             for (int i = 0; i < _members.Length; i++)

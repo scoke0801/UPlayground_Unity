@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Enemy_P09_Armor07_Spear_ActorDef
+  m_EditorClassIdentifier: 
+  actorId: Enemy_P09_Armor07_Spear
+  displayName: "\uC120\uBD09 \uCC3D\uBCD1"
+  description: 
+  actorType: 18
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  prefab: {fileID: 759576204792222826, guid: 831005de89f9a7f47ae55e89bbd1cddf, type: 3}
+  attributeProfile: {fileID: 11400000, guid: b93af7684f88b8b41b083bd54558818d, type: 2}
+  poiseData: {fileID: 11400000, guid: f3e4788989d6ae6409fbcbeca624c0ad, type: 2}
+  monsterProfile: {fileID: 11400000, guid: c3bcfd0899f131a419a4d8195798322e, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: e8faf214b8f513e4db83c1631d45b0f4, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  grade: 0
+  level: 15
+  combatElement: 0
+  elementAssignmentMode: 1
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 1a61d98037ff02649a27a14a3168e35e, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: be9891787abd71b4aa545642b3efea41, type: 2}
+  behaviorData: {fileID: 11400000, guid: f7e5ae9b00442224ba894fcee17c9fd1, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 11400000, guid: 68c3c4c5a6e945c4ba35eb6e4628c793, type: 2}
+  recruitableAs: 0
+  expReward: 1046
+  goldReward: 0

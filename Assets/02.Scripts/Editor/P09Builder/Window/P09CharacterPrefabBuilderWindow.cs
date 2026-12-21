@@ -332,7 +332,9 @@ namespace UPlayGround.Editor.P09Builder
             if (_config.StaffSo != null && !choices.Contains(_config.StaffSo)) choices.Add(_config.StaffSo);
             string Label(ScriptableObject asset) => asset == null ? "없음" :
                 (asset as P09.Modular.Humanoid.Data.IEditPartData)?.MeshName ?? asset.name;
-            var picker = new PopupField<ScriptableObject>("Staff", choices, _config.StaffSo, Label, Label);
+            // 기본값 생성자는 null을 거부하므로 '없음'도 선택할 수 있게 인덱스로 초기화한다.
+            int selectedIndex = _config.StaffSo == null ? 0 : choices.IndexOf(_config.StaffSo);
+            var picker = new PopupField<ScriptableObject>("Staff", choices, selectedIndex, Label, Label);
             var property = _serializedWindow.FindProperty("_config.StaffSo");
             picker.TrackPropertyValue(property, value => picker.SetValueWithoutNotify(value.objectReferenceValue as ScriptableObject));
             picker.RegisterValueChangedCallback(evt =>

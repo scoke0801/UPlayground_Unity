@@ -117075,7 +117075,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 848263661e7550f40829ba31160ff1cf, type: 2}
+  - {fileID: 2100000, guid: 42535ee4a9bed39478c1ec00fbb5ebcd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -117102,7 +117102,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: -2482259472580172096, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+  m_Mesh: {fileID: 4300000, guid: 780f9c9876d5c9f449857773b25e7b3a, type: 2}
   m_Bones:
   - {fileID: 2709742977269326688}
   - {fileID: 7269214838003772414}

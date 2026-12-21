@@ -19,14 +19,16 @@ namespace UPlayGround.Editor.P09Builder
 
         /// <summary>새 몬스터의 실제 외형을 촬영해 도감에 연결한다. 생성된 초상화는 재사용한다.</summary>
         [UPlayGround.EditorTools.UPlaygroundTool("UPlayGround/캐릭터/P09/상위 장비 몬스터 초상화 촬영", priority = 1102)]
-        public static void CapturePortraits()
+        public static void CapturePortraits() => CaptureRolePortraits(null);
+
+        public static void CaptureRolePortraits(string roleKey)
         {
-            var recipe = JsonUtility.FromJson<Recipe>(File.ReadAllText(RecipePath));
+            var recipe = ReadRecipe(roleKey);
             var catalog = new P09AssetCatalog();
             catalog.Refresh();
             var database = Require<UPlayGround.Data.Actor.ActorDatabase>(DatabasePath);
             var codex = Require<MonsterCodexDatabaseSO>(CodexPath);
-            Validate();
+            ValidateRole(roleKey);
             foreach (Entry entry in Prepare(recipe, catalog, database, codex))
             {
                 string path = entry.Folder + "/Portrait.png";

@@ -1,0 +1,57 @@
+// Unity Editor MCP 실행 본문. 원본 창의 본별 가중치를 축 방향으로 보간한다.
+if(EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return "busy";
+string dir="Assets/08.Models/P09Spears/";
+string data="Assets/10.Datas/Actor/P09Progression/";
+var original=AssetDatabase.LoadAssetAtPath<GameObject>(UPlayGround.Editor.HumanoidSpearAuthoring.SourceRigPath);
+var reference=System.Array.Find(original.GetComponentsInChildren<SkinnedMeshRenderer>(true),x=>x.name=="Weapon_Spear").sharedMesh;
+var bind=reference.bindposes;
+var points=reference.vertices;
+var skin=reference.boneWeights;
+var samples=new System.Collections.Generic.SortedDictionary<float,Vector3>();
+for(int j=0;j<points.Length;j++){
+    float distance=Mathf.Round(bind[0].MultiplyPoint3x4(points[j]).z*10000)/10000;
+    var w=skin[j];var weights=Vector3.zero;
+    weights[w.boneIndex0]=w.weight0;weights[w.boneIndex1]+=w.weight1;weights[w.boneIndex2]+=w.weight2;
+    samples[distance]=weights;
+}
+var keys=new System.Collections.Generic.List<float>(samples.Keys);
+var albedo=AssetDatabase.LoadAssetAtPath<Texture2D>(dir+"P09_Spear_Albedo.png");
+var mask=AssetDatabase.LoadAssetAtPath<Texture2D>(dir+"P09_Spear_Metallic.png");
+if(keys.Count<4 || !albedo || !mask || keys[0]>-.97f || keys[keys.Count-1]<1.55f)return "input error";
+string report="";
+for(int tier=1;tier<=5;tier++){
+    string id="P09_Spear_0"+tier;
+    var src=AssetDatabase.LoadAssetAtPath<GameObject>(dir+id+".fbx").GetComponentInChildren<MeshFilter>().sharedMesh;
+    if(src.subMeshCount!=1 || Mathf.Abs(src.bounds.size.y-2)>.001f)return "model error";
+    var m=UnityEngine.Object.Instantiate(src);
+    m.name=id+"_Skin";
+    var vertices=m.vertices;var normals=m.normals;var weights=new BoneWeight[vertices.Length];
+    float stretch=(keys[keys.Count-1]-keys[0])/2f;
+    for(int j=0;j<vertices.Length;j++){
+        var v=vertices[j];var n=normals[j];
+        float z=keys[0]+(v.y+1)*stretch;
+        vertices[j]=bind[0].inverse.MultiplyPoint3x4(new Vector3(v.z,v.x,z));
+        normals[j]=bind[0].inverse.MultiplyVector(new Vector3(n.z,n.x,n.y/stretch)).normalized;
+        int upper=1;while(upper<keys.Count-1 && keys[upper]<z)upper++;
+        float a=keys[upper-1],b=keys[upper];
+        var blend=Vector3.Lerp(samples[a],samples[b],Mathf.InverseLerp(a,b,z));
+        var w=new BoneWeight();
+        int first=blend.x>=blend.y && blend.x>=blend.z?0:(blend.y>=blend.z?1:2);
+        int second=(first+1)%3,third=(first+2)%3;
+        if(blend[third]>blend[second]){int temp=second;second=third;third=temp;}
+        w.boneIndex0=first;w.weight0=blend[first];w.boneIndex1=second;w.weight1=blend[second];w.boneIndex2=third;w.weight2=blend[third];weights[j]=w;
+    }
+    m.vertices=vertices;m.normals=normals;m.bindposes=bind;m.boneWeights=weights;m.RecalculateTangents();m.RecalculateBounds();
+    string path=dir+m.name+".asset";
+    var old=AssetDatabase.LoadAssetAtPath<Mesh>(path);
+    if(old){EditorUtility.CopySerialized(m,old);EditorUtility.SetDirty(old);AssetDatabase.SaveAssetIfDirty(old);UnityEngine.Object.DestroyImmediate(m);}
+    else AssetDatabase.CreateAsset(m,path);
+    string matPath=data+"Spear_"+tier+".mat";
+    var mat=AssetDatabase.LoadAssetAtPath<Material>(matPath);
+    if(!mat){mat=new Material(Shader.Find("Universal Render Pipeline/Lit"));AssetDatabase.CreateAsset(mat,matPath);}
+    mat.color=Color.white;mat.SetTexture("_BaseMap",albedo);mat.SetTexture("_MetallicGlossMap",mask);
+    mat.EnableKeyword("_METALLICSPECGLOSSMAP");mat.SetFloat("_Smoothness",.85f);mat.SetFloat("_Metallic",1);
+    EditorUtility.SetDirty(mat);AssetDatabase.SaveAssetIfDirty(mat);
+    report+=tier+" "+AssetDatabase.AssetPathToGUID(path)+" "+vertices.Length+"\n";
+}
+return report;

@@ -1,0 +1,22 @@
+// Unity 편집 모드에서 첫 생성 시 사용한다. 기존 스킨과 재질의 GUID를 보존한다.
+if(EditorApplication.isPlayingOrWillChangePlaymode||EditorApplication.isCompiling)return "busy";
+var p=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Bow/Enemy_P09_Armor06_Bow.prefab");
+// 활의 몸체는 Bow_Root, 당김 단면은 String에 연결한다.
+string dir="Assets/08.Models/P09Arsenal/";
+var r=p.transform.Find("Weapon/Bow/Bow_004").GetComponent<SkinnedMeshRenderer>();
+var skin=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<Mesh>(dir+"Bow_05.fbx"));
+skin.name="Bow_05_Skin";
+var points=skin.vertices;var weights=new BoneWeight[points.Length];int count=0;
+for(int i=0;i<points.Length;i++){
+    bool draw=Vector3.Distance(points[i],new Vector3(.15f,-.03f,0))<.005f;
+    if(draw)count++;
+    weights[i]=new BoneWeight{boneIndex0=draw?1:0,weight0=1};
+}
+if(count!=16||r.bones[1].name!="String")return "check draw ring";
+skin.bindposes=r.sharedMesh.bindposes;skin.boneWeights=weights;skin.RecalculateBounds();
+var shared=new Material(AssetDatabase.LoadAssetAtPath<Material>("Assets/10.Datas/Actor/P09Progression/Spear_5.mat"));
+shared.name="GuardArsenal";
+if(System.IO.File.Exists(dir+"Bow_05_Skin.asset")||System.IO.File.Exists(dir+"GuardArsenal.mat"))return "이미 생성됨";
+AssetDatabase.CreateAsset(skin,dir+"Bow_05_Skin.asset");
+AssetDatabase.CreateAsset(shared,dir+"GuardArsenal.mat");
+return count;

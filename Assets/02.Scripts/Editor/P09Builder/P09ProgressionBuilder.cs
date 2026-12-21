@@ -50,6 +50,11 @@ namespace UPlayGround.Editor.P09Builder
         {
             public string key;
             public string source;
+            public string sourceGuid;
+            public string weaponRendererPath;
+            public string weaponVariantPrefix;
+            public string armorSourceRole;
+            public WeaponFinish[] finishes;
             public BuilderSex sex;
             public string label;
             public string[] weaponSlots;
@@ -57,8 +62,20 @@ namespace UPlayGround.Editor.P09Builder
             public string eliteAbilitySetGuid;
         }
 
+        [Serializable] private sealed class WeaponFinish
+        {
+            public int weapon;
+            public int template;
+            public string materialGuid;
+            public string meshGuid;
+        }
+
         private sealed class Entry
         {
+            public Material Finish;
+            public Mesh WeaponMesh;
+            public string WeaponPath;
+            public string TemplatePath;
             public Tier Tier;
             public Role Role;
             public ActorDefinitionSO Source;
@@ -71,11 +88,22 @@ namespace UPlayGround.Editor.P09Builder
 
         /// <summary>새 조합만 제작한다. 기존 결과는 검증만 하여 수동 튜닝과 GUID를 보존한다.</summary>
         [UPlayGround.EditorTools.UPlaygroundTool(ToolId, priority = 1101)]
-        public static void Build()
+        public static void Build() => BuildRole(null);
+
+        private static Recipe ReadRecipe(string roleKey)
+        {
+            var recipe = Newtonsoft.Json.JsonConvert.DeserializeObject<Recipe>(File.ReadAllText(RecipePath));
+            if (roleKey != null)
+                recipe.roles = new[] { recipe.roles.Single(r => r.key == roleKey) };
+            return recipe;
+        }
+
+        /// <summary>지정 병종의 전 등급만 제작하고 동일 범위를 검증한다.</summary>
+        public static void BuildRole(string roleKey)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Play Mode에서는 제작할 수 없습니다.");
-            var recipe = JsonUtility.FromJson<Recipe>(File.ReadAllText(RecipePath));
+            var recipe = ReadRecipe(roleKey);
             var database = Require<ActorDatabase>(DatabasePath);
             var codex = Require<MonsterCodexDatabaseSO>(CodexPath);
             var catalog = new P09AssetCatalog();
@@ -115,7 +143,7 @@ namespace UPlayGround.Editor.P09Builder
                     codex.AddEntry(entry);
                 Save(database);
                 Save(codex);
-                Validate();
+                ValidateRole(roleKey);
                 Debug.Log($"[P09Progression] 신규 {definitions.Count}개 제작·등록 완료");
             }
             catch
@@ -144,7 +172,11 @@ namespace UPlayGround.Editor.P09Builder
             foreach (Tier tier in recipe.tiers)
             foreach (Role role in recipe.roles)
             {
-                var source = Require<ActorDefinitionSO>($"Assets/10.Datas/Actor/DataBase/{role.source}_ActorDef.asset");
+                var source = Require<ActorDefinitionSO>(string.IsNullOrEmpty(role.sourceGuid)
+                    ? $"Assets/10.Datas/Actor/DataBase/{role.source}_ActorDef.asset"
+                    : AssetDatabase.GUIDToAssetPath(role.sourceGuid));
+                if (source.actorId != role.source)
+                    throw new InvalidOperationException($"원본 액터 ID 불일치: {role.source}");
                 if (source.prefab == null || source.monsterProfile == null || source.poiseData == null
                     || source.EffectiveBreakGaugeData == null || source.EffectiveMonsterScaling == null
                     || source.EffectiveBehaviorData?.behaviorTree == null || source.EffectiveDropTable == null)
@@ -168,6 +200,7 @@ namespace UPlayGround.Editor.P09Builder
                     typeof(CharacterBuildConfig).GetField(slot + "So").SetValue(config, part);
                 }
                 var entry = new Entry { Tier = tier, Role = role, Source = source, Config = config };
+                PrepareWeapon(entry);
                 if (!ids.Add(entry.Id))
                     throw new InvalidOperationException($"제작표 ID 중복: {entry.Id}");
                 ActorDefinitionSO existing = AssetDatabase.LoadAssetAtPath<ActorDefinitionSO>(entry.DefinitionPath);
@@ -186,16 +219,24 @@ namespace UPlayGround.Editor.P09Builder
         {
             PathConfig.EnsureFolderExists(entry.Folder);
             PathConfig.EnsureFolderExists(Path.GetDirectoryName(entry.PrefabPath).Replace('\\', '/'));
-            var definition = Clone(entry.Source, entry.DefinitionPath, created);
+            // 에셋을 만들 때 다른 에셋이 재임포트될 수 있어 복제를 모두 끝낸 뒤 값을 지정한다.
+            var profile = Clone(entry.Source.monsterProfile, entry.Folder + "/Profile.asset", created);
+            var poise = Clone(entry.Source.poiseData, entry.Folder + "/Poise.asset", created);
+            var gauge = Clone(entry.Source.EffectiveBreakGaugeData, entry.Folder + "/BreakGauge.asset", created);
+            var curve = Require<LevelCurveSO>("Assets/10.Datas/Party/Growth/LevelCurve_Default.asset");
+            if (File.Exists(entry.DefinitionPath))
+                throw new InvalidOperationException($"정의 경로 충돌: {entry.Id}");
+            var definition = UnityEngine.Object.Instantiate(entry.Source);
+            definition.name = Path.GetFileNameWithoutExtension(entry.DefinitionPath);
             definition.actorId = entry.Id;
             definition.displayName = entry.Tier.label + " " + entry.Role.label;
             definition.grade = entry.Tier.grade;
             definition.level = entry.Tier.level;
             definition.attributeProfile = null;
             definition.prefab = null;
-            definition.monsterProfile = Clone(entry.Source.monsterProfile, entry.Folder + "/Profile.asset", created);
-            definition.poiseData = Clone(entry.Source.poiseData, entry.Folder + "/Poise.asset", created);
-            definition.breakGaugeData = Clone(entry.Source.EffectiveBreakGaugeData, entry.Folder + "/BreakGauge.asset", created);
+            definition.monsterProfile = profile;
+            definition.poiseData = poise;
+            definition.breakGaugeData = gauge;
             definition.monsterScaling = entry.Source.EffectiveMonsterScaling;
             definition.abilitySet = ResolveAbilitySet(entry.Role, entry.Tier.grade, entry.Source);
             definition.behaviorData = entry.Source.EffectiveBehaviorData;
@@ -204,13 +245,12 @@ namespace UPlayGround.Editor.P09Builder
             definition.expReward = MonsterExperienceRewardService.Calculate(definition,
                 new MonsterExperienceRewardService.Options
                 {
-                    LevelCurve = Require<LevelCurveSO>("Assets/10.Datas/Party/Growth/LevelCurve_Default.asset"),
+                    LevelCurve = curve,
                     PlayerLevel = entry.Tier.level,
                     SameLevelNormalRewardRatio = recipe.experienceRatio,
                     EliteMultiplier = recipe.eliteExperienceMultiplier,
                     RecordUndo = false,
                 }).Reward;
-            var profile = definition.monsterProfile;
             profile.grade = definition.grade;
             profile.abilitySet = definition.abilitySet;
             profile.level = definition.level;
@@ -222,6 +262,14 @@ namespace UPlayGround.Editor.P09Builder
             var policy = definition.breakGaugeData.gradePolicy;
             policy.weakGaugeMultiplier = policy.normalGaugeMultiplier = 1f;
             policy.eliteGaugeMultiplier = policy.bossGaugeMultiplier = 1f;
+            Save(gauge);
+            Save(profile);
+            created.Add(entry.DefinitionPath);
+            AssetDatabase.CreateAsset(definition, entry.DefinitionPath);
+            if (definition.actorId != entry.Id || definition.attributeProfile != null ||
+                definition.poiseData != poise || definition.EffectiveBreakGaugeData != gauge ||
+                definition.monsterProfile != profile)
+                throw new InvalidOperationException($"스탯 생성 전 원본 분리 실패: {entry.Id} / {definition.actorId}, {definition.attributeProfile}, {definition.poiseData == poise}, {definition.EffectiveBreakGaugeData == gauge}, {definition.monsterProfile == profile}");
             string statPath = entry.Folder + "/AttributeProfile_" + entry.Id + ".asset";
             created.Add(statPath);
             MonsterStatBakeService.Bake(definition, new MonsterStatBakeService.Options
@@ -244,10 +292,12 @@ namespace UPlayGround.Editor.P09Builder
             {
                 EnsureNoMissingScripts(root);
                 root.name = entry.Id;
+                if (!string.IsNullOrEmpty(entry.Role.armorSourceRole))
+                    CopyArmor(root, entry);
                 AppearanceApplier.Apply(root, entry.Config, catalog);
-                // 활은 카탈로그에 없으므로 원본의 활·화살·전용 바인딩을 그대로 보존한다.
                 if (entry.Role.weaponSlots.Length > 0)
                     ApplyWeaponStep.Apply(root, entry.Config, catalog);
+                ApplyProgressionWeapon(root, entry);
                 foreach (ParentConstraint constraint in root.GetComponentsInChildren<ParentConstraint>(true))
                 {
                     if (!constraint.gameObject.activeInHierarchy || constraint.sourceCount < 2) continue;
@@ -276,9 +326,11 @@ namespace UPlayGround.Editor.P09Builder
         }
 
         /// <summary>제작된 데이터·프리팹·도감·공격 연결을 읽기 전용으로 전수 확인한다.</summary>
-        public static void Validate()
+        public static void Validate() => ValidateRole(null);
+
+        public static void ValidateRole(string roleKey)
         {
-            var recipe = JsonUtility.FromJson<Recipe>(File.ReadAllText(RecipePath));
+            var recipe = ReadRecipe(roleKey);
             var catalog = new P09AssetCatalog();
             catalog.Refresh();
             var database = Require<ActorDatabase>(DatabasePath);
@@ -293,8 +345,9 @@ namespace UPlayGround.Editor.P09Builder
                 report.Add($"{entry.Id}: Lv{definition.EffectiveLevel} {definition.EffectiveGrade}, EXP {definition.EffectiveExpReward}, 공격 {ValidateCombat(definition)}개");
             }
             Directory.CreateDirectory("Logs");
-            File.WriteAllLines(ReportPath, report);
-            Debug.Log($"[P09Progression] {report.Count}개 연결 검증 통과: {ReportPath}");
+            string path = roleKey == null ? ReportPath : $"Logs/P09-progression-{roleKey}-validation.txt";
+            File.WriteAllLines(path, report);
+            Debug.Log($"[P09Progression] {report.Count}개 연결 검증 통과: {path}");
         }
 
         /// <summary>공유 GAS의 기존 경고와 신규 경고를 비교할 전수 보고서를 저장한다.</summary>
@@ -304,6 +357,114 @@ namespace UPlayGround.Editor.P09Builder
             File.WriteAllLines("Logs/P09-ability-validation.txt", issues.Select(x =>
                 $"{x.Severity}: {AssetDatabase.GetAssetPath(x.Context)}: {x.Message}"));
             Debug.Log($"[P09Progression] 전체 GAS 오류 {issues.Count(x => x.Severity == AbilityValidationSeverity.Error)}, 경고 {issues.Count(x => x.Severity == AbilityValidationSeverity.Warning)}");
+        }
+
+        // 사용하지 않는 갑옷이 제거된 원본에는 같은 체형의 완성된 장비 한 벌만 이식한다.
+        private static void CopyArmor(GameObject root, Entry entry)
+        {
+            var donor = new Entry { Tier = entry.Tier, Role = new Role { key = entry.Role.armorSourceRole } };
+            var source = Require<GameObject>(donor.PrefabPath);
+            string group = $"Armor_{entry.Tier.armor:000}";
+            var armor = source.GetComponentsInChildren<Transform>(true)
+                .Single(t => t.name == group && IsActiveBelowRoot(t, source.transform));
+            Transform Map(Transform bone)
+            {
+                string path = AnimationUtility.CalculateTransformPath(bone, source.transform);
+                return root.transform.Find(path) ?? throw new InvalidOperationException($"장비 본 누락: {entry.Id}/{path}");
+            }
+            var parent = Map(armor.parent);
+            if (parent.Find(group) != null) return;
+            var copy = UnityEngine.Object.Instantiate(armor, parent, false);
+            copy.name = group;
+            foreach (var skin in copy.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+            {
+                skin.bones = skin.bones.Select(Map).ToArray();
+                if (skin.rootBone != null) skin.rootBone = Map(skin.rootBone);
+            }
+        }
+
+        private static Mesh MeshOf(Renderer renderer) => renderer is SkinnedMeshRenderer skin
+            ? skin.sharedMesh : renderer.GetComponent<MeshFilter>()?.sharedMesh;
+
+        private static void PrepareWeapon(Entry entry)
+        {
+            var role = entry.Role;
+            if (string.IsNullOrEmpty(role.weaponRendererPath) && string.IsNullOrEmpty(role.weaponVariantPrefix)) return;
+            var finish = role.finishes?.SingleOrDefault(f => f.weapon == entry.Tier.weapon)
+                ?? throw new InvalidOperationException($"무기 단계 누락: {entry.Id}");
+            entry.WeaponPath = string.IsNullOrEmpty(role.weaponVariantPrefix)
+                ? role.weaponRendererPath : role.weaponVariantPrefix + finish.weapon.ToString("000");
+            entry.TemplatePath = finish.template > 0
+                ? role.weaponVariantPrefix + finish.template.ToString("000") : entry.WeaponPath;
+            var source = entry.Source.prefab.transform.Find(entry.TemplatePath);
+            if (!source || !source.TryGetComponent(out Renderer renderer))
+                throw new InvalidOperationException($"무기 원본 누락: {entry.Id}/{entry.TemplatePath}");
+            entry.Finish = string.IsNullOrEmpty(finish.materialGuid) ? renderer.sharedMaterial
+                : Require<Material>(AssetDatabase.GUIDToAssetPath(finish.materialGuid));
+            entry.WeaponMesh = string.IsNullOrEmpty(finish.meshGuid) ? MeshOf(renderer)
+                : Require<Mesh>(AssetDatabase.GUIDToAssetPath(finish.meshGuid));
+            if (!entry.Finish || !entry.WeaponMesh || entry.WeaponMesh.subMeshCount != 1)
+                throw new InvalidOperationException($"무기 메시 또는 재질 누락: {entry.Id}");
+            if (renderer is SkinnedMeshRenderer skin && (!skin.sharedMesh
+                || entry.WeaponMesh.bindposeCount != skin.bones.Length
+                || !entry.WeaponMesh.bindposes.SequenceEqual(skin.sharedMesh.bindposes)))
+                throw new InvalidOperationException($"전용 무기 바인드 포즈 불일치: {entry.Id}");
+        }
+
+        private static IEnumerable<Transform> Variants(Transform target, Entry entry)
+        {
+            if (string.IsNullOrEmpty(entry.Role.weaponVariantPrefix)) yield break;
+            string prefix = Path.GetFileName(entry.Role.weaponVariantPrefix);
+            foreach (Transform child in target.parent)
+                if (child.name.StartsWith(prefix, StringComparison.Ordinal)
+                    && int.TryParse(child.name.Substring(prefix.Length), out _))
+                    yield return child;
+        }
+
+        // 무기 그룹의 다른 소품과 전용 본, 타격 판정은 보존한다.
+        private static void ApplyProgressionWeapon(GameObject root, Entry entry)
+        {
+            if (entry.WeaponPath == null) return;
+            var target = root.transform.Find(entry.WeaponPath);
+            if (!target && entry.TemplatePath != entry.WeaponPath)
+            {
+                var template = root.transform.Find(entry.TemplatePath);
+                target = UnityEngine.Object.Instantiate(template, template.parent, false);
+                target.name = Path.GetFileName(entry.WeaponPath);
+            }
+            if (!target) throw new InvalidOperationException($"무기 슬롯 누락: {entry.Id}");
+            foreach (var child in Variants(target, entry))
+                child.gameObject.SetActive(child == target);
+            var renderer = target.GetComponent<Renderer>();
+            if (renderer is SkinnedMeshRenderer skin)
+            {
+                if (skin.sharedMesh != entry.WeaponMesh)
+                {
+                    var bounds = skin.localBounds;
+                    var toRoot = entry.WeaponMesh.bindposes[0];
+                    foreach (var vertex in entry.WeaponMesh.vertices)
+                        bounds.Encapsulate(toRoot.MultiplyPoint3x4(vertex));
+                    skin.sharedMesh = entry.WeaponMesh;
+                    skin.localBounds = bounds;
+                }
+            }
+            else target.GetComponent<MeshFilter>().sharedMesh = entry.WeaponMesh;
+            renderer.sharedMaterials = new[] { entry.Finish };
+            ValidateProgressionWeapon(root, entry);
+        }
+
+        private static void ValidateProgressionWeapon(GameObject root, Entry entry)
+        {
+            if (entry.WeaponPath == null) return;
+            var target = root.transform.Find(entry.WeaponPath);
+            if (!target || !target.TryGetComponent(out Renderer weapon) || !weapon.enabled
+                || !IsActiveBelowRoot(target, root.transform)
+                || Variants(target, entry).Any(child => child != target && child.gameObject.activeSelf)
+                || MeshOf(weapon) != entry.WeaponMesh || weapon.sharedMaterials.Length != 1
+                || weapon.sharedMaterial != entry.Finish
+                || weapon is SkinnedMeshRenderer skin && (skin.bones.Length != entry.WeaponMesh.bindposeCount
+                    || skin.bones.Any(bone => !bone || !bone.IsChildOf(root.transform))))
+                throw new InvalidOperationException($"무기 연결 불일치: {entry.Id}/{entry.WeaponPath}");
         }
 
         private static void ValidateDefinition(ActorDefinitionSO definition, Entry entry, P09AssetCatalog catalog)
@@ -332,6 +493,7 @@ namespace UPlayGround.Editor.P09Builder
             if (poise.FindProperty("_data").objectReferenceValue != definition.poiseData)
                 throw new InvalidOperationException($"강인도 프리팹 연결 오류: {entry.Id}");
             EnsureNoMissingScripts(definition.prefab);
+            ValidateProgressionWeapon(definition.prefab, entry);
             ValidateCombat(definition);
             var transforms = definition.prefab.GetComponentsInChildren<Transform>(true);
             foreach (string slot in entry.Role.weaponSlots)

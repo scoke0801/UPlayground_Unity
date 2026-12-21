@@ -57,6 +57,13 @@
       "sex": 1,
       "label": "궁수",
       "weaponSlots": [],
+      "weaponVariantPrefix": "Weapon/Bow/Bow_",
+      "finishes": [
+        { "weapon": 2 },
+        { "weapon": 3 },
+        { "weapon": 4 },
+        { "weapon": 5, "template": 4, "meshGuid": "7450b7dfdfe7a134f924ab40f98bd9da", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" }
+      ],
       "normalAbilitySetGuid": "5590013435708824992c30e301e46351",
       "eliteAbilitySetGuid": "eb12a7e03a45fbb44ab3823d34161c8a"
     },
@@ -65,6 +72,13 @@
       "source": "Enemy_Random_F_DualAxe_002",
       "sex": 1,
       "label": "쌍도끼병",
+      "weaponVariantPrefix": "Weapon/DualAxe/DualAxe_",
+      "finishes": [
+        { "weapon": 2, "meshGuid": "9c192048c97320d4985796e9144ab77e", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" },
+        { "weapon": 3, "meshGuid": "1c332653bb851e84ca599daf80a6a087", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" },
+        { "weapon": 4, "meshGuid": "8383dfd01a04ecb4394050f835671d7d", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" },
+        { "weapon": 5, "meshGuid": "7bf0fc504c207ed4e88613158d85751b", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" }
+      ],
       "weaponSlots": [
         "DualAxe"
       ],
@@ -88,11 +102,34 @@
       "source": "Enemy_Random_M_GreatSword_002",
       "sex": 0,
       "label": "대검병",
+      "weaponVariantPrefix": "Weapon/GreatSword/GreatSword_",
+      "finishes": [
+        { "weapon": 2, "meshGuid": "3428d9aa503ef5c46aeb0f3a89e2c84d", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" },
+        { "weapon": 3, "meshGuid": "445adcf05604570448ca956d9db7553d", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" },
+        { "weapon": 4, "meshGuid": "dec0250aff2036d4aabb26ebaea97b06", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" },
+        { "weapon": 5, "meshGuid": "d52343d05a43f2f4da8bc10c8654aa2b", "materialGuid": "eb2d5af5ee31e654b8c38c08fab5b0e9" }
+      ],
       "weaponSlots": [
         "GreatSword"
       ],
       "normalAbilitySetGuid": "a912396243a1cdf439b78541ba997326",
       "eliteAbilitySetGuid": "81e1125378964804596f23aefe3ddd64"
+    },
+    {
+      "key": "Spear",
+      "source": "Enemy_Field_Spear_001",
+      "sourceGuid": "2190f887cca674d4f9cd35dc1ec3bc24",
+      "sex": 0,
+      "label": "창병",
+      "weaponSlots": [],
+      "weaponRendererPath": "Weapon_Spear",
+      "armorSourceRole": "GreatSword",
+      "finishes": [
+        { "weapon": 2, "meshGuid": "f4f8f28483ff9ce4c97e4e2888312cfb", "materialGuid": "b0b3e657fff4eec4ebac5c3031389a17" },
+        { "weapon": 3, "meshGuid": "7d7db934cb72678478fab3467b4964d8", "materialGuid": "66e7a8ee54002f840b57088c79f37d29" },
+        { "weapon": 4, "meshGuid": "ad4ba429d13d3ba43b59cab93c0e6921", "materialGuid": "b79bb64f7f7c4b344b43239e577ce595" },
+        { "weapon": 5, "meshGuid": "c5741615ba6170942b168a74d735599a", "materialGuid": "833ad472f7830f04bb814af1ac9ffa21" }
+      ]
     },
     {
       "key": "SwordShield",

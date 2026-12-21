@@ -2640,7 +2640,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1418660068155642633}
-  m_Mesh: {fileID: 2427691155043905151, guid: 775c96f25b29a464c96e04f3e961ff06, type: 3}
+  m_Mesh: {fileID: 4257617032370211379, guid: 7bf0fc504c207ed4e88613158d85751b, type: 3}
 --- !u!23 &5036284597629284352
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2666,7 +2666,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 007295a94cd95394c8a5c0a717ba0812, type: 2}
+  - {fileID: 2100000, guid: eb2d5af5ee31e654b8c38c08fab5b0e9, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18226,7 +18226,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 9a4f40c627111ab4fbf72818295e0e72, type: 2}
+  - {fileID: 2100000, guid: 2b6e77653643b9f4286e08b37a9e3edb, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18253,7 +18253,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: -551540713755897977, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+  m_Mesh: {fileID: 4300000, guid: 4e992b6dc04cb4e47aed0f846ff21770, type: 2}
   m_Bones:
   - {fileID: 2709742977269326688}
   - {fileID: 7269214838003772414}

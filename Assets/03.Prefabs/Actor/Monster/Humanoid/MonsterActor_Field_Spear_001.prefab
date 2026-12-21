@@ -1899,8 +1899,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100006, guid: 32795ed0342fa5d4a8fd17e23fb9c07f, type: 3}
-  - {fileID: 2100008, guid: 32795ed0342fa5d4a8fd17e23fb9c07f, type: 3}
+  - {fileID: 2100000, guid: aecded784f4680e449440aa4c54864d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1927,7 +1926,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 1
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300006, guid: 32795ed0342fa5d4a8fd17e23fb9c07f, type: 3}
+  m_Mesh: {fileID: 4300000, guid: 44b0303193c2aef45bef501c10493887, type: 2}
   m_Bones:
   - {fileID: 6921885920189598703}
   - {fileID: 5445346421510605206}
@@ -1935,8 +1934,8 @@ SkinnedMeshRenderer:
   m_BlendShapeWeights: []
   m_RootBone: {fileID: 6921885920189598703}
   m_AABB:
-    m_Center: {x: -0.00000021606684, y: 0.0000007301569, z: 0.2935856}
-    m_Extent: {x: 0.020984177, y: 0.0432649, z: 1.2753594}
+    m_Center: {x: 0.000000074505806, y: 0, z: 0.29357207}
+    m_Extent: {x: 0.034000013, y: 0.053999998, z: 1.275372}
   m_DirtyAABB: 0
 --- !u!1 &759576204792222826
 GameObject:
@@ -21586,7 +21585,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2e94bc95d12d6804c8eeda62828ab9d1, type: 2}
+  - {fileID: 2100000, guid: 42535ee4a9bed39478c1ec00fbb5ebcd, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -21613,7 +21612,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: -6147105866127357406, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+  m_Mesh: {fileID: 4300000, guid: 3325fcfb59b69054e93e81752755a38a, type: 2}
   m_Bones:
   - {fileID: 5889990165937741663}
   - {fileID: 3352525260545496286}

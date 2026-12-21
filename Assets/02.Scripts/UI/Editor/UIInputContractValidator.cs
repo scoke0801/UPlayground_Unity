@@ -154,17 +154,12 @@ namespace UPlayGround.UI.EditorTools
                     new HashSet<string>(actions, StringComparer.Ordinal);
             }
 
-            Add(InputMapNames.PlayerAction, "<Gamepad>/leftShoulder",
-                PlayerAction.Pickup,
-                PlayerAction.Guard,
-                PlayerAction.QuickSlot_Left,
-                PlayerAction.QuickSlot_Down,
-                PlayerAction.QuickSlot_Right,
-                PlayerAction.QuickSlot_Up);
             string[] skillLayer =
             {
                 PlayerAction.SkillModifier, PlayerAction.SkillAbility, PlayerAction.SkillAbility2,
-                PlayerAction.SkillAbility3, PlayerAction.SkillAbility4, PlayerAction.SkillUltimate, PlayerAction.ElementBuff
+                PlayerAction.SkillAbility3, PlayerAction.SkillAbility4, PlayerAction.SkillUltimate, PlayerAction.ElementBuff,
+                PlayerAction.QuickSlot_Left, PlayerAction.QuickSlot_Down,
+                PlayerAction.QuickSlot_Right, PlayerAction.QuickSlot_Up
             };
             Add(InputMapNames.PlayerAction, "<Keyboard>/ctrl", PlayerAction.SkillUltimate, PlayerAction.ElementBuff);
             Add(InputMapNames.PlayerAction, "<Keyboard>/t",
@@ -180,7 +175,6 @@ namespace UPlayGround.UI.EditorTools
             Add(InputMapNames.PlayerAction, "<Gamepad>/buttonEast", PlayerAction.Dash, PlayerAction.SkillAbility3);
             Add(InputMapNames.PlayerAction, "<Gamepad>/buttonSouth", PlayerAction.Jump, PlayerAction.SkillAbility4);
             Add(InputMapNames.PlayerAction, "<Gamepad>/rightShoulder",
-                PlayerAction.Pickup,
                 PlayerAction.SuperJump,
                 PlayerAction.ElementBuff);
             Add(InputMapNames.PlayerAction, "<Gamepad>/rightTrigger",

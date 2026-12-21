@@ -20,7 +20,7 @@ namespace UPlayGround.Core.Input
         /// <summary>앞에 있을수록 우선한다.</summary>
         public ContextActionKind[] order =
         {
-            ContextActionKind.Break, ContextActionKind.Revive, ContextActionKind.LinkBreak, ContextActionKind.Pickup, ContextActionKind.Interact,
+            ContextActionKind.Break, ContextActionKind.Revive, ContextActionKind.LinkBreak, ContextActionKind.Interact, ContextActionKind.Pickup,
         };
         /// <summary>전멸 유예 잔량(0~1)이 이 값보다 적으면 구조가 가장 앞선다.</summary>
         public float crisisReviveThreshold = .35f;

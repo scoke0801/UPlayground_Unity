@@ -57,7 +57,7 @@ namespace UPlayGround.Manager
 
                         if (!string.IsNullOrWhiteSpace(modifier) && !string.IsNullOrWhiteSpace(trigger))
                             _chordArbiter.RegisterChord(map.name, action.name, modifier, trigger,
-                                modifierFirst: PlayerAction.IsSkill(action.name) || action.name == PlayerAction.Pickup);
+                                modifierFirst: PlayerAction.IsSkill(action.name));
                     }
                 }
             }
@@ -139,14 +139,6 @@ namespace UPlayGround.Manager
                     break;
 
                 case InputArbiterPhase.Performed:
-                    // 조합 중재가 가드와 슈퍼 점프를 정리한 뒤 가장 가까운 아이템을 한 번만 줍는다.
-                    if (evt.MapName == InputMapNames.PlayerAction && evt.ActionName == PlayerAction.Pickup)
-                    {
-                        if (CurrentLayer == InputLayer.Level_0 && !IsPlayerActionCurrentlySuppressed()
-                            && Services.TryGet<IWorldPointerInputService>(out var nearbyItems))
-                            nearbyItems.TryConsumeInteraction(true, preferNearestItem: true);
-                        return;
-                    }
                     TryBufferPlayerAction(evt);
                     ExecuteCallbacksForAction(
                         evt.Context, performCallbackDict, evt.MapName, evt.ActionName, evt.Phase);

@@ -110,7 +110,7 @@ namespace UPlayGround.UI.Tests
         }
 
         [Test]
-        public void 폐지한_키는_비우고_슈퍼점프와_줍기는_두_장치를_지원한다()
+        public void 폐지한_키는_비우고_줍기는_상호작용_키를_공유한다()
         {
             var asset = InputActionAsset.FromJson(File.ReadAllText(
                 "Assets/Resources/Input/PlayerInputActions.inputactions"));
@@ -124,13 +124,11 @@ namespace UPlayGround.UI.Tests
                 Assert.That(jump[0].path, Is.EqualTo("<Keyboard>/b"));
                 Assert.That(jump[1].path, Is.EqualTo("<Gamepad>/rightShoulder"));
                 Assert.IsFalse(jump[1].isPartOfComposite);
-                var pickup = map.FindAction("Pickup", true).bindings;
-                Assert.That(pickup.Count, Is.EqualTo(4));
-                Assert.That(pickup[0].isComposite, Is.True);
-                Assert.That(pickup[0].path, Is.EqualTo("OneModifier"));
-                Assert.That(pickup[1].path, Is.EqualTo("<Gamepad>/leftShoulder"));
-                Assert.That(pickup[2].path, Is.EqualTo("<Gamepad>/rightShoulder"));
-                Assert.That(pickup[3].path, Is.EqualTo("<Keyboard>/n"));
+                Assert.That(map.FindAction("Pickup"), Is.Null);
+                var interact = map.FindAction("Interact", true).bindings;
+                Assert.That(interact.Count, Is.EqualTo(2));
+                Assert.That(interact[0].path, Is.EqualTo("<Keyboard>/f"));
+                Assert.That(interact[1].path, Is.EqualTo("<Gamepad>/rightTrigger"));
             }
             finally
             {

@@ -81,8 +81,7 @@ namespace UPlayGround.Manager.Handler
                 && (_currentClosestInteractable.IsInteracting()
                     || (_currentClosestInteractable.CanInteract()
                         // 브레이크·구조가 버튼을 가지면 상호작용 안내를 숨긴다.
-                        && _player.ContextAction is UPlayGround.Core.Input.ContextActionKind.Interact
-                            or UPlayGround.Core.Input.ContextActionKind.Pickup)))
+                        && _player.IsSelectedInteraction(_currentClosestInteractable))))
             {
                 Transform interactionTransform = _currentClosestInteractable.GetInteractionTransform();
                 if (interactionTransform != null)
@@ -153,6 +152,7 @@ namespace UPlayGround.Manager.Handler
                 _player.InteractionRadius, _player.InteractionLayer);
             
             IInteractable bestTarget = null;
+            int bestPriority = int.MaxValue;
             float closestDistanceSqr = Mathf.Infinity;
 
             foreach (var collider in colliders)
@@ -166,8 +166,10 @@ namespace UPlayGround.Manager.Handler
                 Vector3 directionToTarget = collider.transform.position - playerPosition;
                 float dSqrToTarget = directionToTarget.sqrMagnitude;
 
-                if (dSqrToTarget < closestDistanceSqr)
+                int priority = _player.GetInteractionPriority(interactable);
+                if (priority < bestPriority || (priority == bestPriority && dSqrToTarget < closestDistanceSqr))
                 {
+                    bestPriority = priority;
                     closestDistanceSqr = dSqrToTarget;
                     bestTarget = interactable;
                 }

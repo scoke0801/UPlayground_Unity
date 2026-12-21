@@ -43,15 +43,6 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "Pickup",
-                    "type": "Button",
-                    "id": "eca08629-045a-4541-8964-e23cec72b782",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "Walk",
                     "type": "Button",
                     "id": "c2ef1723-b718-4294-becd-356167f36ba9",
@@ -425,39 +416,6 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "One Modifier",
-                    "id": "23fee9d9-9497-46f7-821d-10ec9a2b9b45",
-                    "path": "OneModifier",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Pickup",
-                    "isComposite": true,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "modifier",
-                    "id": "a341cf52-a592-4232-ac03-71cfad272f50",
-                    "path": "<Gamepad>/leftShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Pickup",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "binding",
-                    "id": "512df5ef-a304-463a-b920-c77b3dd28d8b",
-                    "path": "<Gamepad>/rightShoulder",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "Gamepad",
-                    "action": "Pickup",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
                     "name": "",
                     "id": "3838dffb-1036-474a-a81b-011d31cda57a",
                     "path": "<Mouse>/leftButton",
@@ -621,17 +579,6 @@
                     "action": "SkillUltimate",
                     "isComposite": false,
                     "isPartOfComposite": true
-                },
-                {
-                    "name": "",
-                    "id": "7e97e882-4317-4874-a24d-5b00cb3c0d15",
-                    "path": "<Keyboard>/n",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Pickup",
-                    "isComposite": false,
-                    "isPartOfComposite": false
                 },
                 {
                     "name": "",
@@ -856,7 +803,7 @@
                 {
                     "name": "modifier",
                     "id": "37c0dbff-8cd5-4b08-a9fb-f36860986499",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
@@ -900,7 +847,7 @@
                 {
                     "name": "modifier",
                     "id": "eaff5b8c-73e9-4e33-81a5-8f8a2990e479",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
@@ -933,7 +880,7 @@
                 {
                     "name": "modifier",
                     "id": "492675c2-343e-469d-a0ff-4ee3d70c305b",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",
@@ -977,7 +924,7 @@
                 {
                     "name": "modifier",
                     "id": "fcadc2f6-5ab0-4d45-a163-19a77a35af8b",
-                    "path": "<Gamepad>/leftShoulder",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad",

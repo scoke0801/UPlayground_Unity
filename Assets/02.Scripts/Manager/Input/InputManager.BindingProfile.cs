@@ -173,9 +173,7 @@ namespace UPlayGround.Manager
                 "무기에 원소를 부여해 속성 피해를 더합니다.", InputBindingCategory.Skill),
 
             new(InputMapNames.PlayerAction, PlayerAction.Interact, "상호작용",
-                "대화, 채집, 장치 조작 등 상황에 맞는 행동을 합니다.", InputBindingCategory.Interaction),
-            new(InputMapNames.PlayerAction, PlayerAction.Pickup, "아이템 줍기",
-                "가까운 아이템을 하나 줍습니다.", InputBindingCategory.Interaction),
+                "대화, 채집, 장치 조작, 아이템 줍기 등 상황에 맞는 행동을 합니다.", InputBindingCategory.Interaction),
             new(InputMapNames.PlayerAction, PlayerAction.Guide, "길 안내",
                 "추적 중인 목표까지 가는 길을 보여 줍니다.", InputBindingCategory.Interaction),
 

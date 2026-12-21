@@ -32,6 +32,20 @@ namespace UPlayGround
                 : null;
         }
 
+        /// <summary>월드 대상끼리 겹칠 때도 파티 설정의 행동 순서를 따른다.</summary>
+        public int GetInteractionPriority(IInteractable target)
+        {
+            int index = System.Array.IndexOf(_contextRules.order, InteractionKind(target));
+            return index < 0 ? int.MaxValue : index;
+        }
+
+        private static ContextActionKind InteractionKind(IInteractable target) =>
+            target is DropItemActor ? ContextActionKind.Pickup : ContextActionKind.Interact;
+
+        /// <summary>안내 전환 대기 중 다른 종류의 대상에 입력이 넘어가지 않게 한다.</summary>
+        public bool IsSelectedInteraction(IInteractable target) =>
+            target != null && ContextAction == InteractionKind(target);
+
         private void UpdateContextAction()
         {
             _contextSelector.Update(CollectContextActions(), IsInputActionHeld(PlayerAction.Interact),
@@ -53,8 +67,7 @@ namespace UPlayGround
             if (RescueAvailable)
                 available |= ContextActionSelector.Bit(ContextActionKind.Revive);
             if (target != null && target.CanInteract())
-                available |= ContextActionSelector.Bit(
-                    target is DropItemActor ? ContextActionKind.Pickup : ContextActionKind.Interact);
+                available |= ContextActionSelector.Bit(InteractionKind(target));
             if (Services.TryGet<IWorldPointerInputService>(out var worldItems) && worldItems.HasInteractionCandidate)
                 available |= ContextActionSelector.Bit(ContextActionKind.Pickup);
             return available;

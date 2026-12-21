@@ -26,14 +26,15 @@ namespace UPlayGround.Core.Tests
         }
 
         [Test]
-        public void 브레이크_구조_줍기_대화_순서로_고른다()
+        public void 브레이크_구조_대화_줍기_순서로_고른다()
         {
             var selector = new ContextActionSelector();
             Assert.That(Step(selector, Mask(Kind.Break, Kind.Revive, Kind.Pickup, Kind.Interact)), Is.EqualTo(Kind.Break));
             selector.Reset();
             Assert.That(Step(selector, Mask(Kind.Revive, Kind.Pickup, Kind.Interact)), Is.EqualTo(Kind.Revive));
             selector.Reset();
-            Assert.That(Step(selector, Mask(Kind.Pickup, Kind.Interact)), Is.EqualTo(Kind.Pickup));
+            Assert.That(Step(selector, Mask(Kind.Pickup, Kind.Interact)), Is.EqualTo(Kind.Interact));
+            Assert.That(Step(selector, Mask(Kind.Pickup), delta: .2f), Is.EqualTo(Kind.Pickup));
         }
 
         [Test]

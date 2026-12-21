@@ -10,7 +10,7 @@ namespace UPlayGround.Input.Tests
     /// 카탈로그는 §19.1의 필수 조합 테스트와 같은 구성을 사용한다.
     ///
     ///   Dodge       = LB + East      (조합)
-    ///   QuickSlotUp = LB + D-pad Up  (조합)
+    ///   QuickSlotUp = LT + D-pad Up  (조합)
     ///   Dash        = East           (단일)
     ///   Guard       = LB             (단일, hold)
     ///   Swap1       = D-pad Up       (단일)
@@ -19,6 +19,7 @@ namespace UPlayGround.Input.Tests
     {
         private const string Map = "PlayerAction";
         private const string LeftShoulder = "<Gamepad>/leftShoulder";
+        private const string LeftTrigger = "<Gamepad>/leftTrigger";
         private const string East = "<Gamepad>/buttonEast";
         private const string DpadUp = "<Gamepad>/dpad/up";
 
@@ -38,7 +39,7 @@ namespace UPlayGround.Input.Tests
             };
 
             _arbiter.RegisterChord(Map, "Dodge", LeftShoulder, East);
-            _arbiter.RegisterChord(Map, "QuickSlot_Up", LeftShoulder, DpadUp);
+            _arbiter.RegisterChord(Map, "QuickSlot_Up", LeftTrigger, DpadUp);
         }
 
         [Test]
@@ -227,7 +228,7 @@ namespace UPlayGround.Input.Tests
         [Test]
         public void Dpad_조합은_캐릭터_교체를_억제한다()
         {
-            PressButton("Guard", LeftShoulder, 0f);
+            PressButton("SkillModifier", LeftTrigger, 0f);
             PressButton("QuickSlot_Up", DpadUp, 0.03f);
             PressButton("CharacterSwap_1", DpadUp, 0.03f);
 

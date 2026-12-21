@@ -41,12 +41,29 @@ namespace UPlayGround
     {
         private readonly Collider[] _nearby = new Collider[48];
         private Dictionary<CharacterActorType, CompanionActor> _party;
-        private Transform _lock;
+
         private MonsterActor _target;
+        private readonly List<MonsterActor> _candidates = new(16);
+        private int _candidateFrame = -1;
+        private readonly List<(MonsterActor enemy, float until)> _attackers = new(8);
         private MonsterActor _guardTarget;
         private ResidualPlayerCombat _combat;
         private CompanionMotionWarp _attackWarp;
         private PlayerCombatAbilityDataView _view;
+        private bool _usesShots;
+        private bool IsFiring => _usesShots && _attacking;
+        internal Data.Projectile.ProjectileDefinitionSO GetShotDefinition(int index) =>
+            _combat.GetShotDefinition(index);
+        private float ApproachReach => _usesShots
+            ? Mathf.Max(_settings.reach, _settings.projectileReach)
+            : _rhythm.ApproachRange(_settings.reach, _settings.stopDistance);
+
+        internal Transform ShotTarget => IsFiring && _target != null && _target.CanTakeDamage()
+            && CombatRelationUtility.CanTarget(this, _target) ? _target.transform : null;
+
+        /// <summary>발사 시점의 동료 피해 배율과 히트 페이즈를 투사체에 복사한다.</summary>
+        public AttackData CreateProjectileAttackData(int phase) =>
+            IsFiring ? _combat.CreateCompanionShot(phase) : null;
         private AbilityExecutionHandle _handle;
         private bool _attacking, _hasOrder, _drawn;
         private Vector3 _order;
@@ -60,6 +77,7 @@ namespace UPlayGround
         private bool _returning;
         private static readonly ComboInputToken[] HeavyInput = { ComboInputToken.HeavyAttack };
         private float _nextAttack, _evadingUntil, _nextDodge;
+        private float _reengageUntil;
         private MonsterActor _breakTarget;
         private ulong _breakSequence;
         private float _breakUntil;
@@ -240,7 +258,18 @@ namespace UPlayGround
         public CombatResult ApplyResolvedHit(in HitRequest request, in CombatResult resolved)
         {
             SetHealth(GetCurrentHealth() - resolved.FinalDamage);
-            if (!IsAlive()) StopAttack();
+            if (!IsAlive())
+            {
+                _attackers.Clear();
+                StopAttack();
+            }
+            else if (resolved.FinalDamage > 0f && resolved.Hit.Attacker is MonsterActor attacker)
+            {
+                for (int i = _attackers.Count - 1; i >= 0; i--)
+                    if (_attackers[i].enemy == attacker || _attackers[i].until <= Time.time)
+                        _attackers.RemoveAt(i);
+                _attackers.Add((attacker, Time.time + _settings.retaliationSeconds));
+            }
             return resolved;
         }
 
@@ -266,17 +295,15 @@ namespace UPlayGround
                 // 전역 시간·카메라·효과와 플레이어 입력용 이벤트는 동료가 실행하지 않는다.
                 executor.EventFilter = static evt => evt is Data.Event.BeginCollisionEvent
                     or Data.Event.DisableCollisionEvent or Data.Event.WeaponGripOffsetEvent
-                    or Data.Event.MotionEvent_MotionWarp;
+                    or Data.Event.MotionEvent_MotionWarp
+                    || evt is Data.Event.SpawnProjectileEvent shot && shot.IsCompanionShot;
             }
             if (_settings.behaviorTree is BehaviorTreeAsset asset)
                 gameObject.AddComponent<BehaviorTreeRunner>().SetTreeAsset(asset);
         }
 
-        public void SetParty(Dictionary<CharacterActorType, CompanionActor> party, Transform locked)
-        {
-            _party = party;
-            _lock = locked;
-        }
+        /// <summary>동료들이 현재 맡은 상대를 확인할 수 있도록 파티를 연결한다.</summary>
+        public void SetParty(Dictionary<CharacterActorType, CompanionActor> party) => _party = party;
 
         internal bool Decide(CompanionAction action)
         {
@@ -292,33 +319,30 @@ namespace UPlayGround
                 case CompanionAction.Rescue:
                     return Rescue();
                 case CompanionAction.Return:
-                    if (_returning && _lock == null && _breakTarget == null) return FollowLeader();
+                    if (_returning && _breakTarget == null) return FollowLeader();
                     _returning = false;
-                    if ((_leader.IsInCombat || _target != null || _guardTarget != null || _lock != null || _breakTarget != null) &&
+                    if ((_leader.IsInCombat || _target != null || _guardTarget != null || _breakTarget != null) &&
                         (_leader.transform.position - transform.position).sqrMagnitude
                         < _settings.radius * _settings.radius) return false;
                     return FollowLeader();
                 case CompanionAction.Dodge:
                     if (!_settings.prioritizeAreaEvade && TryEvadeArea()) return true;
                     _chaseOffset = null;
-                    _target = SelectEnemy();
-                    if (_target != null) _guardTarget = _target;
-                    if (_target == null || _target.Combat == null || _target.Combat.UsesCircularWarning ||
-                        Time.time < _nextDodge ||
-                        !_target.Combat.TryGetSwapEvadeThreat(transform.position, _settings.warning, 0,
-                            _settings.stopDistance, out _)) return false;
+                    if (Time.time < _nextDodge || !TryFindIncomingAttack(out var source)) return false;
                     _nextDodge = Time.time + _settings.rest;
                     if (Random.value >= _settings.dodgeChance) return false;
                     _passageSide = 0;
                     _footwork = default;
                     _breakTarget = null;
-                    _order = transform.position + (transform.position - _target.transform.position).normalized
+                    _order = transform.position + (transform.position - source.transform.position).normalized
                         * _settings.dodgeDistance;
                     _evadingUntil = Time.time + _settings.dodgeDistance / Mathf.Max(0.01f, _settings.runSpeed);
                     _hasOrder = true;
                     return true;
                 case CompanionAction.Attack:
                     if (TryAnswerBreak()) return true;
+                    _target = SelectEnemy();
+                    if (_target != null) _guardTarget = _target;
                     if (_target == null) return false;
                     Engage();
                     return true;
@@ -389,7 +413,7 @@ namespace UPlayGround
         private bool FollowLeader()
         {
             if (_returning || _drawn || _comboTarget != null)
-                _returning = _lock == null && _breakTarget == null &&
+                _returning = _breakTarget == null &&
                     CompanionSteering.NeedsCombatReturn(_settings,
                         (_leader.transform.position - transform.position).sqrMagnitude, _returning, true);
             ResetAttackChain();
@@ -409,38 +433,94 @@ namespace UPlayGround
             return true;
         }
 
-        private MonsterActor SelectEnemy()
+        private bool CanContinueExchange(MonsterActor enemy)
         {
+            if (enemy == null || enemy != _comboTarget) return false;
+            var leader = _leader.transform.position;
+            var ally = transform.position;
+            var target = enemy.transform.position;
+            return CompanionSteering.CanContinueExchange(_settings, (leader - ally).sqrMagnitude,
+                (leader - target).sqrMagnitude, (ally - target).sqrMagnitude, Time.time < _reengageUntil);
+        }
+
+        private void GatherEnemies()
+        {
+            if (_candidateFrame == Time.frameCount) return;
+            _candidateFrame = Time.frameCount;
+            _candidates.Clear();
             var center = _leader.transform.position;
             int count = Physics.OverlapSphereNonAlloc(center, _settings.radius, _nearby, _enemyMask,
                 QueryTriggerInteraction.Collide);
-            MonsterActor best = null;
-            float highest = float.NegativeInfinity;
             for (int i = 0; i < count; i++)
             {
                 if (CombatHitDetector.ResolveDamageable(_nearby[i]) is not MonsterActor enemy ||
                     enemy == null || !enemy.CanTakeDamage() || enemy.Detection == null ||
                     !CombatRelationUtility.CanTarget(this, enemy) ||
                     (enemy.transform.position - center).sqrMagnitude > _settings.radius * _settings.radius) continue;
-                if (_lock != null && _lock.IsChildOf(enemy.transform)) return enemy;
+                if (!_candidates.Contains(enemy)) _candidates.Add(enemy);
+            }
+        }
+
+        private bool TryFindIncomingAttack(out MonsterActor source)
+        {
+            GatherEnemies();
+            source = null;
+            float earliest = float.PositiveInfinity;
+            foreach (var enemy in _candidates)
+            {
+                if (enemy.Combat == null || enemy.Combat.UsesCircularWarning ||
+                    !enemy.Combat.TryGetSwapEvadeThreat(transform.position, _settings.warning, 0,
+                        _settings.stopDistance, out var threat) || threat.TimeToHit >= earliest) continue;
+                earliest = threat.TimeToHit;
+                source = enemy;
+            }
+            return source != null;
+        }
+
+        private MonsterActor SelectEnemy()
+        {
+            GatherEnemies();
+            var center = _leader.transform.position;
+            MonsterActor best = null;
+            float highest = float.NegativeInfinity;
+            int fighting = 0;
+            foreach (var enemy in _candidates)
+                if (enemy.Detection.HasTarget) fighting++;
+
+            foreach (var enemy in _candidates)
+            {
+
                 if (!enemy.Detection.HasTarget) continue;
+                // 자율 교전 중에는 리더 이동으로 콤보를 바꾸지 않는다.
+                if (CanContinueExchange(enemy)) return enemy;
                 float distanceSq = (enemy.transform.position - transform.position).sqrMagnitude;
                 if (!CompanionSteering.CanEngage(_settings, (enemy.transform.position - center).sqrMagnitude,
                         distanceSq, enemy == _target)) continue;
-                float score = -Mathf.Sqrt(distanceSq);
-                if (enemy.Detection.CurrentTarget == _leader.transform) score += _settings.focusBonus;
-                if (enemy == _target) score += _settings.targetRetention;
                 int engaged = 0;
                 foreach (var member in _party.Values)
-                    if (member != this && member._target == enemy) engaged++;
-                // 이미 붙은 동료는 표적을 지키고 뒤늦게 접근하는 동료가 다른 적을 고른다.
-                if (engaged >= 2 && (enemy != _target || distanceSq > _settings.reach * _settings.reach))
-                    score -= _settings.spreadPenalty;
+                    if (member != null && member != this && member.IsCombatAvailable && member._target == enemy)
+                        engaged++;
+                float remaining = 0f;
+                foreach (var hit in _attackers)
+                    if (hit.enemy == enemy) remaining = hit.until - Time.time;
+                float score = ScoreEnemy(_settings, Mathf.Sqrt(distanceSq), enemy == _target,
+                    enemy.Detection.CurrentTarget == _leader.transform, remaining, fighting, engaged);
                 if (score <= highest) continue;
                 highest = score;
                 best = enemy;
             }
             return best;
+        }
+
+        /// <summary>피격 직후 반격 의지는 시간이 지나면서 줄고, 교전 중인 상대에는 유지 가점을 준다.</summary>
+        public static float ScoreEnemy(PartyConfigSO.CompanionSettings settings, float distance,
+            bool current, bool threatensLeader, float remaining, int fighting, int engaged)
+        {
+            float retaliation = settings.retaliationSeconds > 0f
+                ? Mathf.Clamp01(remaining / settings.retaliationSeconds) * settings.retaliationBonus : 0f;
+            return -distance + retaliation + (current ? settings.targetRetention : 0f)
+                + (threatensLeader ? settings.focusBonus : 0f)
+                - EnemyAggroPolicy.CrowdCost(fighting, settings.spreadFrom, engaged, settings.spreadPenalty);
         }
 
         private bool IsCrowded(Vector3 point)
@@ -483,7 +563,7 @@ namespace UPlayGround
                 {
                     transform.rotation = Quaternion.RotateTowards(transform.rotation,
                         Quaternion.LookRotation(toward), delta * _settings.turnSpeed);
-                    if (!yielding)
+                    if (!yielding && !IsFiring)
                         shift = CompanionSteering.WindupStep(transform.forward, toward, _settings.reach,
                             _windupTravel);
                 }
@@ -506,6 +586,7 @@ namespace UPlayGround
             _passageSide = 0;
             _chaseOffset = null;
             _comboTarget = null;
+            _reengageUntil = 0f;
             _footwork = default;
             _step = 0;
             _rhythm = default;
@@ -513,7 +594,8 @@ namespace UPlayGround
 
         private void Engage(bool answeringBreak = false)
         {
-            if (!answeringBreak && _lock == null && CompanionSteering.NeedsCombatReturn(_settings,
+            if (!answeringBreak && !CanContinueExchange(_target) &&
+                CompanionSteering.NeedsCombatReturn(_settings,
                 (_leader.transform.position - transform.position).sqrMagnitude, false, false))
             {
                 _returning = true;
@@ -538,7 +620,15 @@ namespace UPlayGround
                 _order = transform.position;
                 return;
             }
-            float reach = _rhythm.ApproachRange(_settings.reach, _settings.stopDistance);
+            if (_view == null)
+            {
+                _view = PlayerCombatAbilityDataView.Build(Abilities.AbilitySet, Abilities);
+                if (_view == null) return;
+                _usesShots = _view.liteComboAttackList.Count > 0 &&
+                    ActorAbilityMotionResolver.TryResolve(this, _view.liteComboAttackList[0], out var first) &&
+                    IsShotMotion(first);
+            }
+            float reach = ApproachReach;
             bool closing = _footwork.Approach(direction.magnitude, reach, Time.time, _settings);
             if (!answeringBreak && _footwork.ContinueFlank(transform.position, _target.transform.position,
                     reach, _settings.stopDistance, out var flank) && !IsCrowded(flank)
@@ -575,7 +665,7 @@ namespace UPlayGround
                 _order = transform.position;
                 return;
             }
-            if (!_footwork.FlankChosen && !answeringBreak && IsCrowded(transform.position))
+            if (!_usesShots && !_footwork.FlankChosen && !answeringBreak && IsCrowded(transform.position))
             {
                 // 목표 슬롯까지 막혔으면 적을 가로지르지 않고 가까운 빈 측면부터 찾는다.
                 var radial = direction.sqrMagnitude > 0.001f ? -direction.normalized : transform.forward;
@@ -598,9 +688,19 @@ namespace UPlayGround
             if (!CompanionSteering.CanFaceThisFrame(transform.forward, direction, CombatTurn.ForwardCone))
                 return;
             // 마지막 각도 보정도 AdjustAttackPosition에서만 한다. 판단과 이동의 회전량을 더하지 않는다.
-            _view ??= PlayerCombatAbilityDataView.Build(Abilities.AbilitySet, Abilities);
-            if (_view == null) return;
             int comboLength = Mathf.Min(_settings.comboLength, _view.liteComboAbilities.Count);
+            if (_usesShots && comboLength > 0)
+            {
+                if (_step >= comboLength) _step = 0;
+                if (TryAttack(_view.liteComboAbilities[_step], AttackKind.NormalAttack))
+                    _step = (_step + 1) % comboLength;
+                else
+                {
+                    _step = 0;
+                    _nextAttack = Time.time + _settings.rest;
+                }
+                return;
+            }
             bool skillFirst = _rhythm.PreferSkill(_step, answeringBreak, comboLength > 0);
             if (skillFirst && TryEquippedSkill()) return;
             if (_step < comboLength &&
@@ -640,6 +740,19 @@ namespace UPlayGround
             return false;
         }
 
+        private static bool IsShotMotion(MotionSetAsset motion)
+        {
+            var parts = motion?.motionSet?.motions;
+            if (parts == null || HasDirectHit(motion)) return false;
+            foreach (var part in parts)
+            {
+                if (part?.events == null) continue;
+                foreach (var evt in part.events)
+                    if (evt is Data.Event.SpawnProjectileEvent shot && shot.IsCompanionShot) return true;
+            }
+            return false;
+        }
+
         private static bool HasDirectHit(MotionSetAsset motion)
         {
             var parts = motion?.motionSet?.motions;
@@ -658,7 +771,8 @@ namespace UPlayGround
             if (ability == null || Abilities.TryPrepareAbility(ability, true, _target, out _handle, out var variant)
                 != AbilityActivationResult.Success) return false;
             if (!UPlayGroundAbilityPayloadResolver.TryResolveAttackInfo(variant, out var info) ||
-                !ActorAbilityMotionResolver.TryResolve(this, info, out var motion) || !HasDirectHit(motion) ||
+                !ActorAbilityMotionResolver.TryResolve(this, info, out var motion) ||
+                !(_usesShots ? IsShotMotion(motion) : HasDirectHit(motion)) ||
                 Abilities.Commit(_handle) != AbilityActivationResult.Success)
             {
                 Abilities.EndAbility(_handle, false);
@@ -695,7 +809,12 @@ namespace UPlayGround
             if (!_attacking) return;
             Animator.OnMotionSetCompleted -= CompleteAttack;
             _attackWarp.EndAttack();
-            if (completed) _rhythm.Complete(_activeKind, _combat.CompanionHit);
+            if (completed)
+            {
+                _rhythm.Complete(_activeKind, _combat.CompanionHit);
+                // 타격 중 적이 밀려난 경우 다음 공격을 준비하는 동안 거리를 다시 좁힐 기회를 준다.
+                _reengageUntil = Time.time + _settings.rest + _settings.linkDelay;
+            }
             else ResetAttackChain();
             _combat.PrepareCompanionAttack(null, null);
             Abilities.EndAbility(_handle, completed);

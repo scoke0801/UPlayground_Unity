@@ -2,7 +2,71 @@
 
 ## 현재 상태
 
+### 개별 어그로와 표적 분산
+
+- [설계](../../Assets/docs/design/combat/player/COMPANION_COMBAT_DESIGN.md#자율-교전과-표적-분산) 격리 Play에서 표적 분산 확인, 조작 체감 사용자 테스트 대기. [PartyConfig](../../Assets/10.Datas/Party/PartyConfig.asset)의 분산 시작 3마리, 인원당 비용 8, 반격 가점 7과 감쇠 시간 5초를 초기값으로 둔다.
+- [몬스터 탐지](../../Assets/02.Scripts/GameActor/Component/Enemy/EnemyDetection.cs)는 자율 탐지와 지상 추격에 주변 교전 인원을 반영한다. 그룹 경보·외부 지시와 피격 선택은 보존한다. [동료 전투](../../Assets/02.Scripts/GameActor/Object/Player/CompanionActor.Combat.cs)는 피격 상대별 반격과 회피·공격 판단 분리를 적용했다. 기존 BT 노드 순서는 유지한다.
+- Unity 컴파일 오류 0건. [어그로 정책](../../Assets/Tests/EditMode/AI/EnemyAggroPolicyTests.cs)과 [동료 교전·이동](../../Assets/Tests/EditMode/Ability/CompanionMovementTests.cs) EditMode 105/105 통과. 소수전·분산 비용·재분배·반격 감쇠를 포함한다. Player·Addressables 빌드는 미수행.
+- 격리 Play `20261221_081319_887`에서 RiverBasin4km 시작 지점 (2317.4, 36, 958.8), 라온 정지·조준 해제, 화린·설아·리안 해금, 회복·임프 소환 치트와 안내창 취소 입력을 사용했다. 첫 세션은 타이틀 컴파일 대기로 종료했다. 월드 로딩 중 기존 Terrain_1_4 나무 원본 불일치 1건, 전투 기준점 26 이후 오류·경고 0건.
+- [실제 표적 표본](evidence/companion-combat/aggro-imp.csv)은 약 0.25초 간격으로 관찰한 게임 시간, 체력, 동료별 표적 ID와 회피 여부, 임프별 표적(R은 라온)을 담았다. 같은 게임 시간은 한 번만 기록했다. 표적 수는 생존하고 대상이 있는 개체 기준이다. 표본 사이 전환과 공격 원인까지 확정하지 않는다.
+- 전방 6m 2마리전은 두 마리가 표적을 가진 43개 중 23개에서 같은 인물을 노렸다. [6m 5마리전](evidence/companion-combat/aggro-five.png)은 4~5마리가 표적을 가진 105개 모두 2~3명에게 분산했으며 4대1로 쏠리기도 했다. [4m 4마리전](evidence/companion-combat/aggro-four.png)은 넷 모두 표적을 가진 68개 중 67개에서 2명, 1개에서 1명을 노렸다. 동료 셋은 해당 68개 모두 서로 다른 적을 유지했다. 임프 한 마리는 약 0.8초 만에 이전 표적으로 복귀한 사례가 있다.
+### 락온 독립과 사격 검수
+
+- [파티 연결](../../Assets/02.Scripts/Manager/Party/PartyManager.Companions.cs)에서 카메라 표적 전달과 동료의 강제 선택·복귀 예외를 제거했다. RiverBasin4km 시작 좌표에서 같은 4인 편성으로 6m 전방에 임프 4마리를 소환했다. 안내창 취소, 락온, 전진, 약공격, 표적 전환, 횡이동, 가드, 후퇴, 재진입, 강공격까지 21단계를 실행했다. 격리 저장·해금·회복·소환 치트와 가상 입력을 사용했다. AI와 프레임 시간은 고정하지 않았다.
+- [활 수정 전](evidence/companion-combat/lock-before-shot.mp4) 세션 `20261221_082623_217`에서 설아가 따라가기만 하고 공격 시작 0회였다. `20261221_083342_480`에서 발사까지 연결한 뒤에도 동료의 공격 레이어가 0이라 빗나갔다. [액터 기본 레이어](../../Assets/02.Scripts/GameActor/Base/GameActor.cs), [직접 사격](../../Assets/02.Scripts/GameActor/Animation/MotionEvents/MotionEvent_SpawnProjectile.cs), [피해 복사](../../Assets/02.Scripts/GameActor/Component/Player/ResidualPlayerCombat.cs), [투사체 생성](../../Assets/02.Scripts/Manager/ProjectileManager.cs)에 반영했다.
+- [수정 후 전투](evidence/companion-combat/lock-shot.mp4) 세션 `20261221_084024_312`에서 [상태 변화 기록](evidence/companion-combat/lock-shot.csv)의 시간 기준은 녹화 시작이며 영상은 앞부분 약 3초를 잘랐다. 325개 표본 중 리더 락온과 동료 셋의 표적이 모두 있던 218개 전부에서 최소 한 명이 다른 적을 맡았다. 설아 공격 시작 12회, 락온과 다른 임프에 설아 위협도 상승과 체력 126.5→117.46→106.35를 확인했다. 임프 4마리 처치 후 동료 표적이 모두 해제됐다. 전투 중 신규 오류·경고 0건. 두 영상은 게임 카메라 960×540 무음, 초당 약 10개 원본 표본을 시간에 맞춰 30fps로 저장했다. 오버레이 UI는 포함하지 않았다.
+- 후퇴 시 나무가 화면을 가려 [줄기 규칙](../../Assets/10.Datas/Camera/CameraOccluderNameRules.asset)과 [가림 검사](../../Assets/02.Scripts/Camera/Occlusion/CameraOcclusionFader.cs)를 추가했다. 전투 영상에는 수정 전 가림이 남아 있다. 별도 세션 `20261221_084929_902`에서 같은 나무의 시야선 (2301.8, 38.5, 962.05)→(2311, 37.25, 962.15)를 게임 카메라에 주입해 [가림 중](evidence/companion-combat/tree-fade.png)·[복원 후](evidence/companion-combat/tree-restored.png)를 확인했다. 그룹 0→1→0, 카메라 충돌 차단 없음. 실제 조작으로 같은 후퇴 경로를 다시 밟은 결과는 아니다.
+- 최종 EditMode 동료·어그로·투사체·카메라 가림 5개 테스트 클래스 159/159 통과(`94b6ecc1cd774d9ba6f2d8a95c2d1a8c`, 초기화 시간 초과 후 재시도). 그룹 지시, 측면 회피·반격 인과, 다른 무기와 적 조합, 사운드·조작 체감은 미확인이다.
+
+### 동료 통행과 근접 교전 유지
+
+- [리링크 공식 전투 소개](https://relink.granbluefantasy.jp/en/gameplay/)의 4인 연계와 [루시퍼전 동료 운용 사례](https://www.reddit.com/r/GranblueFantasyRelink/comments/1begkth)에서 동료가 위협에 스스로 대응하고 연계 기회를 이어가는 경험을 참고했다. 거리 기준은 프로젝트의 PartyConfig 설정을 사용한다.
+- 합류 중에도 모든 동료의 위치를 한 번에 고려한다. [대칭 회피 사례](https://forum.arongranberg.com/t/ai-characters-always-turning-right-in-2d-game/17164)를 참고해 양쪽이 같으면 각자 오른쪽을 먼저 고르고, 막히면 반대편도 확인한다. 길이 없을 때만 동료 간격을 동행 1.05m·교전 0.8m에서 몸 지름 0.64m까지 좁힌다. 리더 간격과 지형 검사는 유지한다.
+- 기존 교전 상대가 2.4m 이내(사거리 1.9m + 정지 여유 0.5m)면 교대 한도 8m를 넘어도 리더 중심 탐색 반경 15m 안에서 교전을 이어간다. 대상이 멀어지면 일반 추격 기준을 적용한다. 교대 가능 거리, 명시적 조준, 구조와 위험 회피 우선순위는 유지한다.
+- 공격을 마치면 휴식과 연계 지연을 합친 1.32초 동안 기존 상대에게 사거리와 제동 거리를 합친 4.1m까지 재접근한다. 표적 전환·공격 취소 시 초기화한다. 벽 접선이 막히면 반대편, 양쪽이 막히면 바깥 사선을 검사한다.
+- 긴 프레임은 몸 반경(0.32m) 이하로 나눠 남은 거리와 우회 방향을 다시 계산한다. 적도 경로 후보 검사에 넣고 보폭 중간의 최소 간격까지 검사한다. 후반 구간이 막혀도 안전한 변위는 유지하고 BT의 접근 완료 범위에 닿으면 정지한다.
+- Unity 컴파일 오류 0건. CompanionMovementTests EditMode 91/91 통과, 실패·건너뜀 0건. 30·60·120fps와 실측 0.159·0.298·0.333초 간격의 밀집 교전, 보폭 중간 관통, 동료 사이 통과·우회·모퉁이 탈출과 교전 유지·해제 경계를 검사했다.
+- RiverBasin4km 격리 Play에서 라온·화린·아린·리안과 임프를 사용했다. [구간별 기록](evidence/companion-combat/party-passage.csv)과 [공격·복귀 전환 발췌](evidence/companion-combat/party-exchange.csv). A·E·G·H는 이동, C·D·F·J·K는 전투다. 안내창 중단 구간은 제외했다. A~F는 세션 20261220_105740_506, G~K는 20261220_110720_467이다. 표적 ID는 두 번째 세션부터 기록했다.
+- F에서 리안이 상점 모퉁이 (2334.502, 36.007, 964.270)에 1.893초 정체했다. Play 중 동일 좌표에서 월드 오른쪽 기준 0~90°를 15°씩 돌려 0.19m 한 걸음을 재검사했다. 수정 전 0·15°만 통과, 수정 후 7/7 통과. 전체 경로 재현과 구분한다. G의 6방향 입력에서 최소 동료 간격 1.061m, 이동 차단 0초였다.
+- J에서 아린이 리더와 8.08~9.63m 떨어져 같은 임프(-1520644)에게 4회 공격을 시작했다. K에서 리더가 18.3m 이동한 뒤 3명 모두 복귀했다. 복귀 종료 거리 리안 4.10m, 아린 5.16m, 화린 4.47m. K의 리안은 11.632~11.930초 관측 2프레임에 차단 누적 0.632초, 12.089초 이동 재개, 12.258초 공격 시작. 두 세션 모두 맵 로딩 시 기존 Terrain_1_4 나무 ID 오류가 발생했고 재검증 중 추가 오류는 없었다.
+- 세션 20261220_165649_740에서 [K 밀집 배치 재검사](evidence/companion-combat/party-stride.csv)를 두 번 실행했다. 적 위치는 세 동료와의 거리에서 추정한 리안 기준 (-1.34, 0, 0.722)m다. 같은 지형에서 실제 동료의 TryAdvance에 각 간격을 독립적으로 입력했다. 0.333·0.298초 모두 직진 착지 시 적과 0.349m로 몸 지름보다 가까워지지만 수정 후 0.289m 전진하고 적과 1.242m, 이웃과 0.946m를 남겨 접근 완료했다. 6조건 모두 두 차례 같은 결과였다. 연속 저프레임의 전체 전투와는 구분한다.
+- 같은 세션에서 L은 6회 방향 전환(차단 0초, 최소 동료 간격 0.650m), N·O는 임프 전투(최대 차단 각각 0.035·0.040초, 최소 동료 간격 0.800·0.728m)다. N의 리안은 12.028초에 리더와 11.96m, 적과 2.70m 떨어져 있었다. 12.497초에 리더와 13.76m 떨어져 같은 적(-4458794)에게 다시 공격을 시작했다. O에서 리더가 23.6m 이동한 뒤 세 명 모두 5.01~5.53m까지 복귀했다. 맵 진입 시 기존 Terrain_1_4 오류 외에 측정 중 새 오류는 없었다.
+- **사용자 테스트 대기** 좁은 길에서 방향 전환 시 밀집감과 저프레임의 발걸음·공격 연결 체감을 확인한다.
+
 ### 파티 연계 연출
+
+**수동 연쇄 궁극기** — 시전 후 준비된 동료와 적이 있으면 1.25초 동안 0.15배속으로 기다린다. 다시 누르면 편성 순서로 한 명만 합류한다. 연쇄 무적·주변 AI 정지와 중단 복귀를 연결했다.
+
+**연쇄 연출 개편** — 사용자 피드백 "연쇄가 다 끝난 다음 컷씬이 나와 어색하다"에 대응했다. 변경 전에는 마지막 시전의 후딜과 대기 시간이 끝난 뒤, 이미 본 얼굴을 다시 띄우는 띠와 연출 없는 피해, 첫 캐릭터 교체가 같은 프레임에 일어났다.
+
+- 합류 순간: 단독 초상 대신 앞선 얼굴 옆에 새 얼굴이 들어오는 누적 띠를 띄운다(`FaceStripRequest.SettledFaces`). 인원이 진행 중에 쌓인다.
+- 대기 구간: 연쇄 버튼 칸에 누르면 나설 동료의 얼굴을 표시한다(`PlayerActor.UltimateChainNextFace`).
+- 합동 마무리: 2명 이상 완주하면 연쇄 보호를 유지한 채 실시간 단계로 진행한다. 전투 시간 0.08배 → 참여자 일격(게이지 색)과 얼굴이 0.16초 간격으로 들어옴 → 모두 모인 띠의 섬광과 함께 폭발·피해 → 0.8초 뒤 처음 캐릭터로 복귀. 수치와 효과는 `PartyConfig.companions`의 `finale*`·`linkStripHold`에 둔다. 쓰지 않게 된 `jointHold`·`jointStagger`는 제거했다.
+- 카메라: 마무리 시작 시 플레이어에서 대상 방향과 카메라 방향이 25° 이상 다르면 0.3초(실시간)에 걸쳐 대상 쪽으로 돌린다(`finaleCameraTurn`·`finaleCameraMinAngle`, `CameraManager.SetRotationSmooth`).
+- 합류 실패: 다음 동료의 시전이 시작되지 못하면(대상 소멸 등) 보상 없이 끝나던 것을, 이미 완주한 인원의 마무리는 주도록 바꿨다. 시전 도중 중단은 기존대로 보상을 생략한다. 늦게 시작된 합류가 마무리 도중 들어오면 마무리를 거두고 연쇄를 잇는다.
+- 검증: Unity 컴파일 오류 0건. EditMode `FaceStripPresenterTests`·`UltimateFaceStripTests`·`SkillSlotChargeEffectTests`·`WeaponPresentationTests`·`SignatureMotionEventTests` 44/44, PlayMode `FaceStripPlayModeTests` 2/2 통과(누적 띠 검사 2건 추가). 격리 Play(라온·화린·아린·리안, 임프 체력 200,000·AI 끔)에서 프레임별 상태를 기록했다. 4인 완주 시 리안 시전 종료 0.09초 뒤 마무리 시작(대기 없음), 카메라 52° 회전, 1.10초 뒤 폭발(0.08배 → 1배), 0.74초 뒤 라온 복귀. 대기 만료 경로는 시작 → 폭발 0.866초 → 복귀 0.865초.
+- 영상(실시간 촬영, 오버레이 UI 포함, 무음). 1번은 고정 30fps 캡처라 실시간으로 흐르는 대기·띠가 실제보다 짧게 보이고 2인이다. 2·3번만 카메라 회전·버그 수정 후 촬영이다.
+  1. [변경 전 2인 연쇄](evidence/companion-combat/chain-finale/1_Before_Chain2.mp4)
+  2. [4인 완주 → 즉시 마무리](evidence/companion-combat/chain-finale/2_After_Chain4_Natural.mp4) · 3. [그 마무리 1/4배속, 4인 누적 띠](evidence/companion-combat/chain-finale/3_After_Finale4_Quarter.mp4)
+  4. [3인 연쇄 → 대기 만료 마무리](evidence/companion-combat/chain-finale/4_After_Chain3_Timeout.mp4) · 5. [근거리 마무리 1/4배속](evidence/companion-combat/chain-finale/5_After_Finale3_Close_Quarter.mp4)
+  6. [대상이 화면 밖인 마무리(카메라 회전 추가 전)](evidence/companion-combat/chain-finale/6_After_Timeout_OffscreenTarget.mp4) · 7. [대기 중 다음 합류자 얼굴 1/2배속](evidence/companion-combat/chain-finale/7_After_ChainPrompt_HUD.mp4)
+- 촬영 도구 [UiFilmCapture](../../Assets/02.Scripts/Editor/UiFilmCapture.cs)는 실제 경과 시간을 담은 ffconcat 목록을 남긴다. 프레임이 위아래로 뒤집혀 저장되므로 `vflip`으로 인코딩한다. 촬영 부하로 9~20fps다.
+
+#### 합동 마무리 거리 보정
+
+- [신규 합동 마무리 정속](evidence/companion-combat/chain-finale/10_Chain_Sunder.mp4) · [기존 왼쪽과 신규 오른쪽 ¼배속](evidence/companion-combat/chain-finale/11_Chain_Finale_Compare.mp4). 별도 4인 촬영이라 구도와 날씨는 다르다. UI 포함 무음. 1~9번은 전용 효과 적용 전 기록이다.
+- 노란 반구와 별 입자를 제거했다. [전용 프리팹과 재질](../../Assets/03.Prefabs/Effects/Signature/PartyFinale/)의 ChainStrike는 게이지 색을 입힌 칼날, ChainSunder는 은빛 주 참격과 짧은 역방향 금빛 절단면·지면 파열·잔편이다. [전용 셰이더](../../Assets/06.Shaders/PartyFinale.shader)는 입자 수명에 따라 섬광과 잔광을 분리한다. 첫 시안의 대칭 교차와 둥근 고리는 제거했다.
+- 대상 깊이에서 보이는 화면 세로 길이 7m까지 원본 크기를 유지하고 이후 일격 최대 1.65배, 마무리 최대 1.4배로 제한한다. `PartyConfig.companions`의 `finaleReferenceHeight`, `finaleStrikeMaxScale`, `finaleBlastMaxScale`로 조정한다.
+- 일격은 화면 좌우에서 중심으로 좁혀 오고 마지막 타격은 폭발과 수평 위치를 맞춘다. 좌우 화면 밖이나 뒤를 향해 회전할 때만 첫 일격 준비를 0.18초에서 0.3초로 늘린다. 피해 반경 6m와 배율, 복귀 시점은 유지한다.
+- Unity에서 프리팹 참조 확인, 셰이더 오류 0건. 입자 시스템 일격 1개·마무리 3개, 전부 비반복이며 지연 포함 최대 수명 0.86초, 생성본 정리 1.2초다. RiverBasin4km 격리 Play에서 임프 체력·AI 조정과 합류 입력 주입으로 재현했다. 도중 1.47초 프레임 공백이 있던 회차는 제외했다. 새 영상에서 섬광·검광·지면 파열과 라온 복귀를 확인했다. 기존 지형 나무 ID 불일치와 메시 재질 개수 오류가 콘솔에 남았다. GPU 비용과 실전 가독성은 사용자 테스트 대기다.
+- 복귀 시 첫 캐릭터와 마지막 시전자의 위치·방향을 각자 유지하며 조작권만 넘긴다. 첫 캐릭터에게 같은 프레임에 AI 이동을 더하지 않는다. 마지막 시전자는 그 자리에서 대기 자세를 바로 평가하고 다음 프레임부터 동료 행동을 재개한다. 첫 캐릭터가 사망하거나 비활성·발판·공간 검사에 실패하면 마지막 시전자 조작을 유지한다. 복귀 교대 효과는 생략한다. CameraDirector가 0.62초(`PartyConfig.companions.finaleReturnBlend`) 동안 충돌을 확인하며 시점을 잇고 조작은 잠그지 않는다.
+- [4인 정속](evidence/companion-combat/chain-finale/8_Chain4_Return.mp4) · [별도 촬영한 마무리와 복귀 ¼배속](evidence/companion-combat/chain-finale/9_Finale_Return_Quarter.mp4). Unity 컴파일 성공. RiverBasin4km 격리 Play에서 임프 5마리의 체력 20만, 지상 AI 비활성, 게이지 충전과 합류 요청 자동 주입으로 재현했다. 두 영상은 UI 포함 무음이며 실제 캡처 간격이 불규칙하다. ¼배속은 앞부분 안내 팝업을 제외한 연속 구간이다.
+- 8~11번은 위치 보존과 초상 개편 이전 기록이다. [새 초상 구성](combat-input-hud.md#연쇄-초상-띠)은 HUD 먹선과 금선을 사용한다. [최종 4인 연쇄 정속](evidence/companion-combat/chain-finale/13_Chain_Control.mp4) · [복귀 ¼배속](evidence/companion-combat/chain-finale/14_Control_Quarter.mp4). RiverBasin4km 격리 Play, 임프 5마리 체력 20만·AI 정지 요청, 게이지 충전·합류 입력 주입, 1366×768 UI 포함 무음이다.
+- 2972→2973프레임에서 리안→라온으로 조작권 변경. 라온 (2319.755, 35.997, 972.060) 203.8°, 리안 (2317.762, 36.007, 972.465) 126.3°로 양쪽 모두 직전과 동일했다. 첫 동료 자세의 하체가 땅에 묻히는 현상은 대기 모션 즉시 평가 후 재촬영에서 해소했다. 카메라는 전환 프레임에 약 4cm 이동했고 화각 57°와 회전은 유지했다. 이후 동료는 정상적으로 이동한다. 사망·발판 실패 예외와 다른 지형의 복귀는 플레이 미검증이다.
+- **사용자 테스트 대기** 2·3인 대기 만료, 벽 앞 복귀, 복귀 중 직접 시점 입력과 근거리 섬광 가림을 확인한다. 첫 타격이 화면 밖에서 지나가거나 복귀 시 시점이 꺾이거나 적의 다음 동작이 가려지면 재조정한다.
+- **사용자 테스트 대기** 마무리 길이·폭발 효과의 멋, 카메라 회전의 멀미, 누적 띠의 가독성, 대기 중 얼굴 아이콘 크기, 실물 패드 조작감.
+
+#### 자동 시전 당시의 검증 기록
 
 **궁극기 조준 보정** — 시전 전에 유효한 락온을 우선하고, 없으면 뒤쪽을 포함해 높이·시야·거리·피해 조건을 통과하는 가장 가까운 적을 찾는다. 시전 직전 몸을 돌리고 워프와 무기 조준을 같은 대상에 고정한다. 첫 입력 때 대상이 없으면 시작하지 않는다. 각 차례에 다시 탐색해 남은 적이 없으면 연출·비용 없이 종료하고 원래 캐릭터로 복귀한다.
 
@@ -209,7 +273,7 @@ Boot 씬에서 키보드와 마우스로 별도 테스트 슬롯을 사용한다
 **사용자 테스트 대기**
 
 1. 동료가 마지막 브레이크 피해를 준 적에게 노출 중 연타한다. 첫 유효타에만 링크 표시가 떠야 한다. 만료 후와 다른 적에게는 적용되지 않아야 한다.
-2. 동료 1~3명의 궁극기를 채우고 기존 궁극기를 사용한다. 편성 순서대로 초상이 나오고 다단·광역 적중에도 첫 타에 한 번만 게이지가 소모되는지 본다. 첫 타 전 취소·빗나감과 교대 후 잔량도 비교한다.
+2. 동료 1~3명의 궁극기를 채우고 한 번만 누르기, 매 차례 재입력, 도중 중단을 비교한다. 시전자만 게이지를 소모하고 완주 인원에 맞는 초상과 마무리 타격이 한 번 나오며 처음 캐릭터로 복귀하는지 본다.
 3. 전열 동료를 먼저 발견한 몬스터가 플레이어의 집중 공격으로 표적을 바꾸는지 본다. 좁은 통로에서 동료 명중 빈도와 마지막 적 처치 후 제자리 달리기·무기 전환 반복을 확인한다. 프레임 끊김은 같은 조우에서 Profiler의 Party.CompanionTick과 메인 스레드 시간을 비교해야 한다.
 
 ## C2

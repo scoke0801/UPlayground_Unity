@@ -128,6 +128,20 @@ namespace UPlayGround.Components
             return hit.transform != target && !hit.transform.IsChildOf(target);
         }
 
+        internal void CollectBurstTargets(Vector3 center, float radius, LayerMask layer, List<MonsterActor> targets)
+        {
+            targets.Clear();
+            int count = Physics.OverlapSphereNonAlloc(center, radius, _overlapBuffer, layer);
+            var hits = count == _overlapBuffer.Length ? Physics.OverlapSphere(center, radius, layer) : _overlapBuffer;
+            if (hits != _overlapBuffer) count = hits.Length;
+            for (int i = 0; i < count; i++)
+            {
+                var monster = hits[i]?.GetComponentInParent<MonsterActor>();
+                if (monster && monster.CanTakeDamage() && IsHostile(monster) && !targets.Contains(monster))
+                    targets.Add(monster);
+            }
+        }
+
         public void FillEnemyControllers(float radius, LayerMask targetLayer, List<IEnemyAIController> result, Vector3? origin = null)
         {
             if (result == null) return;

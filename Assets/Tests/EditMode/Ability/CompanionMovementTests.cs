@@ -13,6 +13,198 @@ namespace UPlayGround.Ability.Tests
 {
     public sealed class CompanionMovementTests
     {
+        [Test]
+        public void 액터_정의가_없는_동료도_투사체가_적을_감지한다()
+        {
+            var root = new GameObject();
+            root.SetActive(false);
+            try
+            {
+                var companion = root.AddComponent<CompanionActor>();
+                var serialized = new SerializedObject(companion);
+                serialized.FindProperty("_actorType").intValue =
+                    (int)(Data.EnumType.ActorType.Companion | Data.EnumType.ActorType.Combat);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+                Assert.AreNotEqual(0, companion.GetAttackTargetLayerMask().value & LayerMask.GetMask("Enemy"));
+                Assert.Greater(Rules.projectileReach, Rules.reach);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [Test]
+        public void 소수전은_리더를_돕고_다수전은_비어있는_적을_맡는다()
+        {
+            var rules = Rules;
+            float free = CompanionActor.ScoreEnemy(rules, 3, false, false, 0, 3, 0);
+            Assert.Greater(CompanionActor.ScoreEnemy(rules, 2, false, true, 0, 2, 1), free);
+            Assert.Less(CompanionActor.ScoreEnemy(rules, 2, false, true, 0, 3, 1), free);
+        }
+
+        [Test]
+        public void 피격_당사자의_반격_우선도는_시간에_따라_사라진다()
+        {
+            var rules = Rules;
+            float Score(float remaining) => CompanionActor.ScoreEnemy(rules, 3, false, false, remaining, 3, 0);
+            float protect = CompanionActor.ScoreEnemy(rules, 3, false, true, 0, 3, 0);
+            Assert.Greater(Score(rules.retaliationSeconds), protect);
+            Assert.Less(Score(rules.retaliationSeconds / 2), Score(rules.retaliationSeconds));
+            Assert.Less(Score(0), protect);
+            Assert.AreEqual(Score(0), Score(-1));
+        }
+
+        [Test]
+        public void 도착점이_비어도_도중에_아군을_관통할_수_없다()
+        {
+            float diameter = Rules.bodyRadius * 2f;
+            var step = Vector3.forward * (diameter * 3f);
+            Assert.IsFalse(CompanionSteering.CanFinishStride(Vector3.zero, step, step * 0.5f, diameter));
+            Assert.IsFalse(CompanionSteering.CanFinishStride(Vector3.zero, step, step * 0.1f, diameter));
+            Assert.IsTrue(CompanionSteering.CanFinishStride(Vector3.zero, -step, step * 0.1f, diameter));
+        }
+
+        [TestCase(0.333f)]
+        [TestCase(0.298f)]
+        [TestCase(0.159f)]
+        [TestCase(1f / 30f)]
+        [TestCase(1f / 60f)]
+        [TestCase(1f / 120f)]
+        public void 밀집_교전에서_긴_프레임에도_적과_동료_사이로_접근한다(float delta)
+        {
+            var rules = Rules;
+            // 실전 정체 시점의 상대 좌표다. 표적은 세 동료와의 거리로 추정했다.
+            var enemy = new Vector3(-1.34f, 0, 0.722f);
+            var near = new Vector3(-0.6f, 0, 0.965f);
+            var far = new Vector3(-0.467f, 0, 2.137f);
+            var goal = enemy + new Vector3(-3.516f, 0, -1.397f).normalized *
+                (rules.reach - rules.stopDistance * 2 - rules.bodyRadius);
+            float speed = Mathf.Lerp(rules.walkSpeed, rules.runSpeed,
+                Mathf.InverseLerp(rules.stopDistance, rules.brakeDistance, goal.magnitude));
+            float distance = Mathf.Min(speed * delta, goal.magnitude - rules.stopDistance);
+            int count = CompanionSteering.StrideCount(distance, rules.bodyRadius);
+            var point = Vector3.zero;
+            int side = 0;
+            float diameter = rules.bodyRadius * 2;
+            var footwork = new CompanionFootwork();
+            float reach = rules.reach - rules.stopDistance;
+            Assert.IsTrue(footwork.Approach(enemy.magnitude, reach, 0f, rules));
+            for (int i = 0; i < count; i++)
+            {
+                var stride = (goal - point).normalized * (distance / count);
+                var passage = new CompanionPassage(stride);
+                var tight = new CompanionPassage(stride);
+                foreach (var other in new[] { near, far, enemy })
+                {
+                    passage.Include(point, other, other == enemy ? diameter : rules.shoulderRoom);
+                    tight.Include(point, other, diameter);
+                }
+                var path = passage.ResolveWithClearance(ref side, tight);
+                Assert.Greater(path.magnitude, 0f);
+                Assert.LessOrEqual(path.magnitude, rules.bodyRadius + 0.0001f);
+                point += path;
+                Assert.GreaterOrEqual(Vector3.Distance(point, enemy), diameter);
+                Assert.GreaterOrEqual(Vector3.Distance(point, near), diameter);
+                Assert.GreaterOrEqual(Vector3.Distance(point, far), diameter);
+                if (footwork.HasArrived(Vector3.Distance(point, enemy), reach, rules)) break;
+            }
+            if (delta >= 0.298f)
+            {
+                Assert.IsFalse(footwork.Approach(Vector3.Distance(point, enemy), reach, delta, rules));
+                Assert.Greater(Vector3.Distance(point, enemy), rules.shoulderRoom);
+            }
+            Assert.Less(Vector3.Distance(point, goal), goal.magnitude);
+            Assert.Less(Vector3.Distance(point, enemy), enemy.magnitude);
+            Assert.LessOrEqual(point.magnitude, distance + 0.0001f);
+        }
+
+        [Test]
+        public void 교대_거리_밖에서는_붙어_싸우던_적만_유지하고_이탈하면_놓는다()
+        {
+            var rules = Rules;
+            float gap = rules.exchangeRange + rules.reach;
+            float radius = rules.radius;
+            float reach = rules.reach;
+            float far = reach + 2 * rules.stopDistance;
+            Assert.IsFalse(CompanionSteering.CanEngage(rules, gap * gap, reach * reach, false));
+            Assert.IsTrue(CompanionSteering.CanContinueExchange(rules, gap * gap, gap * gap, reach * reach));
+            Assert.IsFalse(CompanionSteering.CanContinueExchange(rules, gap * gap, gap * gap, far * far));
+            Assert.IsTrue(CompanionSteering.CanContinueExchange(rules, gap * gap, gap * gap, far * far, true));
+            float escaped = reach + rules.brakeDistance + rules.stopDistance;
+            Assert.IsFalse(CompanionSteering.CanContinueExchange(rules, gap * gap, gap * gap, escaped * escaped, true));
+            Assert.IsFalse(CompanionSteering.CanContinueExchange(rules, radius * radius, gap * gap, far * far, true));
+            Assert.IsFalse(CompanionSteering.CanContinueExchange(rules, radius * radius, gap * gap, reach * reach));
+            Assert.IsFalse(CompanionSteering.CanContinueExchange(rules, gap * gap, radius * radius + 1, reach * reach));
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 모퉁이에서_첫_우회가_막히면_열린_쪽으로_계속_나간다(int fps)
+        {
+            var rules = Rules;
+            var root = new GameObject("동료 모퉁이 검사");
+            try
+            {
+                var start = new Vector3(2300, 8000, 987);
+                var floor = root.AddComponent<BoxCollider>();
+                floor.center = start - Vector3.up;
+                floor.size = new Vector3(20, 2, 20);
+                float step = rules.runSpeed / fps;
+                float offset = rules.bodyRadius + step * 0.5f + 0.5f;
+                var front = root.AddComponent<BoxCollider>();
+                front.center = start + Vector3.up + Vector3.forward * offset;
+                front.size = new Vector3(8, 2, 1);
+                var right = root.AddComponent<BoxCollider>();
+                right.center = start + Vector3.up + Vector3.right * offset;
+                right.size = new Vector3(1, 2, 8);
+                Physics.SyncTransforms();
+                var steering = new CompanionSteering();
+                var point = start;
+                for (int i = 0; i < 5; i++)
+                {
+                    Assert.IsTrue(steering.TryStep(point, Vector3.forward, step, 1, true, rules, out var next));
+                    Assert.Less(next.x, point.x);
+                    point = next;
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+            }
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 합류와_교전_중_두_동료_사이에서_몸이_통과할_폭이면_빠져나간다(int fps)
+        {
+            var rules = Rules;
+            float diameter = rules.bodyRadius * 2;
+            foreach (float gap in new[] { rules.meleeSpacing, rules.shoulderRoom })
+            {
+                float offset = (diameter + gap) * 0.5f;
+                var origin = Vector3.back * 2;
+                int side = 0;
+                var step = Vector3.forward * (rules.runSpeed / fps);
+                for (int i = 0; i < fps; i++)
+                {
+                    var passage = new CompanionPassage(step);
+                    var tight = new CompanionPassage(step);
+                    foreach (var other in new[] { Vector3.left * offset, Vector3.right * offset })
+                    {
+                        passage.Include(origin, other, gap);
+                        tight.Include(origin, other, diameter);
+                    }
+                    origin += passage.ResolveWithClearance(ref side, tight);
+                    Assert.GreaterOrEqual(Vector3.Distance(origin, Vector3.right * offset), diameter);
+                    Assert.GreaterOrEqual(Vector3.Distance(origin, Vector3.left * offset), diameter);
+                }
+                Assert.Greater(origin.z, rules.reach);
+            }
+        }
+
         [TestCase(30)]
         [TestCase(60)]
         [TestCase(120)]
@@ -930,15 +1122,19 @@ namespace UPlayGround.Ability.Tests
                 "Assets/10.Datas/Party/PartyConfig.asset").companions;
             var point = Vector3.back * 3;
             var goal = Vector3.forward * 3;
+            int side = 0;
             for (int i = 0; i < fps * 2; i++)
             {
                 var step = Vector3.ClampMagnitude(goal - point, rules.runSpeed / fps);
-                point += CompanionSteering.Avoid(point, step, Vector3.zero, rules.meleeSpacing);
+                var passage = new CompanionPassage(step);
+                passage.Include(point, Vector3.zero, rules.meleeSpacing);
+                point += passage.Resolve(ref side);
                 Assert.GreaterOrEqual(point.magnitude, rules.meleeSpacing - 0.001f);
             }
             Assert.Less((point - goal).magnitude, rules.stopDistance);
-            Assert.AreEqual(Vector3.back, CompanionSteering.Avoid(Vector3.zero, Vector3.back,
-                Vector3.forward * 0.1f, rules.meleeSpacing));
+            var retreat = new CompanionPassage(Vector3.back);
+            retreat.Include(Vector3.zero, Vector3.forward * 0.1f, rules.meleeSpacing);
+            Assert.AreEqual(Vector3.back, retreat.Resolve(ref side));
         }
 
         [TestCase(24, 0)]

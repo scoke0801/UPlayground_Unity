@@ -182,8 +182,44 @@ namespace UPlayGround
         private void OnInputStartedSkill_1(InputAction.CallbackContext obj) => SetSkillHeld(0, true);
         private void OnInputPerformedSkill_1(InputAction.CallbackContext obj)      => _skillInputCondition[0] = InputCondition.Pressed;
         private void OnInputCanceledSkill_1(InputAction.CallbackContext obj) => SetSkillReleased(0);
-        private void OnInputStartedSkill_2(InputAction.CallbackContext obj) => SetSkillHeld(1, true);
-        private void OnInputPerformedSkill_2(InputAction.CallbackContext obj) => RequestPartyUltimate();
+        private void OnInputStartedSkill_2(InputAction.CallbackContext obj)
+        {
+            if (!UltimateChainActive) SetSkillHeld(1, true);
+        }
+
+        /// <summary>연쇄 중에는 새로 누른 궁극기 입력만 파티에 전달한다.</summary>
+        public event Action UltimateFollowupPressed;
+        public bool UltimateChainActive { get; private set; }
+        public float UltimateWindowRemaining { get; set; }
+        /// <summary>연쇄 대기 중 누르면 합류할 동료의 얼굴. 대기 밖에서는 비어 있다.</summary>
+        public Sprite UltimateChainNextFace { get; set; }
+
+        public void SetUltimateChainActive(bool active)
+        {
+            UltimateChainNextFace = null;
+            // 연쇄 호출은 한 번의 누름이다. 키를 뗄 때 다음 모션의 대기 입력을 지우지 않는다.
+            _skillInputHeld[(int)PlayerSkillSlot.Ultimate] = false;
+            _skillInputCondition[(int)PlayerSkillSlot.Ultimate] = InputCondition.None;
+            UltimateChainActive = active;
+            UltimateWindowRemaining = 0f;
+        }
+
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        // 빌드 촬영도 실제 입력과 같은 연계 허용 시간과 강공격 버퍼를 거친다.
+        public void FilmUltimatePress() => OnInputPerformedSkill_2(default);
+        public void FilmHeavyPress(bool held)
+        {
+            if (held) OnHeavyAttackStarted(default);
+            else OnHeavyAttackCanceled(default);
+        }
+#endif
+
+        private void OnInputPerformedSkill_2(InputAction.CallbackContext obj)
+        {
+            if (!UltimateChainActive) RequestPartyUltimate();
+            else if (UltimateWindowRemaining > 0f && Time.timeScale > 0f)
+                UltimateFollowupPressed?.Invoke();
+        }
 
         /// <summary>수동 시전과 연속 시전 모두 현재 캐릭터의 시퀀스 또는 궁극기 슬롯을 사용한다.</summary>
         public bool RequestPartyUltimate()
@@ -196,7 +232,10 @@ namespace UPlayGround
             _skillInputCondition[(int)PlayerSkillSlot.Ultimate] = InputCondition.Pressed;
             return true;
         }
-        private void OnInputCanceledSkill_2(InputAction.CallbackContext obj) => SetSkillReleased(1);
+        private void OnInputCanceledSkill_2(InputAction.CallbackContext obj)
+        {
+            if (!UltimateChainActive) SetSkillReleased(1);
+        }
         private void OnInputStartedElementalImbue(InputAction.CallbackContext obj)
             => SetSkillHeld((int)PlayerSkillSlot.ElementalImbue, true);
         private void OnInputPerformedElementalImbue(InputAction.CallbackContext obj)
@@ -290,7 +329,7 @@ namespace UPlayGround
         {
             // 화면에 안내가 없는 상호작용은 실행하지 않는다.
             return GameObjectMgr != null && GameObjectMgr.CanInteract()
-                   && ContextAction is ContextActionKind.Interact or ContextActionKind.Pickup;
+                   && IsSelectedInteraction(GameObjectMgr.InteractionHandler?.CurrentClosestInteractable);
         }
 
         private void ClearAllInputState()

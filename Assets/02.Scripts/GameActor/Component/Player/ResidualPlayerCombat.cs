@@ -56,6 +56,20 @@ namespace UPlayGround.Components
             _attackInfoBase = info?.baseInfo;
             _attackData = data;
         }
+        internal Data.Projectile.ProjectileDefinitionSO GetShotDefinition(int index) =>
+            _attackInfoBase?.GetHitPhase(index)?.projectileDefinition;
+
+        internal AttackData CreateCompanionShot(int index)
+        {
+            var phase = _attackInfoBase?.GetHitPhase(index);
+            if (_companion == null || _attackData == null || phase == null) return null;
+            var shot = PlayerAttackController.Copy(_attackData);
+            PlayerAttackController.ApplyHitPhase(shot, phase, index);
+            shot.isProjectile = true;
+            StartedContact = true;
+            return shot;
+        }
+
         private UPlayGround.Animation.ActorAnimator _motionAnimator;
         private AttackData _attackData;
         private AttackInfoBase _attackInfoBase;

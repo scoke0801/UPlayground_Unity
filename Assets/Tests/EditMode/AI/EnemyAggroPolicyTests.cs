@@ -5,6 +5,24 @@ namespace UPlayGround.AI.Tests
 {
     public sealed class EnemyAggroPolicyTests
     {
+        [TestCase(2, 0, true)]
+        [TestCase(2, 1, false)]
+        [TestCase(1, 1, false)]
+        [TestCase(3, 1, true)]
+        public void 추격자가_이동해도_쏠림만_반대로_바뀌면_유지한다(int current, int other, bool change)
+        {
+            Assert.AreEqual(change, EnemyAggroPolicy.CanRedistribute(current, other));
+        }
+
+        [TestCase(2, 1, 0)]
+        [TestCase(3, 0, 0)]
+        [TestCase(3, 1, 8)]
+        [TestCase(4, 2, 16)]
+        public void 대규모_교전에서만_이미_붙은_아군_수만큼_분산한다(int monsters, int engaged, int cost)
+        {
+            Assert.AreEqual(cost, EnemyAggroPolicy.CrowdCost(monsters, 3, engaged, 8));
+        }
+
         [Test]
         public void 직접_감지한_타겟은_추적_반경을_벗어나면_해제한다()
         {

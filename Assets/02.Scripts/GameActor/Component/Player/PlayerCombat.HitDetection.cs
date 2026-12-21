@@ -100,6 +100,39 @@ namespace UPlayGround.Components
             UltimateStarted?.Invoke();
         }
 
+        private readonly List<MonsterActor> _burstTargets = new();
+
+        /// <summary>마지막 시전자 공격력으로 적마다 한 번 타격하고 화면 충격은 한 번만 준다.</summary>
+        public void ApplyUltimateBurst(Vector3 center, float radius, float multiplier)
+        {
+            if (radius <= 0f || multiplier <= 0f || _targetingController == null) return;
+            _targetingController.CollectBurstTargets(center, radius, _targetLayerMask, _burstTargets);
+            var attack = new AttackData
+            {
+                attacker = _playerActor, attackKind = AttackKind.SkillAttack,
+                damage = multiplier, breakDamage = 0f, poiseDamage = 0f,
+                useCounterHitFeedback = true
+            };
+            bool presented = false;
+            foreach (var target in _burstTargets)
+            {
+                if (!target || !target.CanTakeDamage()) continue;
+                attack.hitTarget = target.gameObject;
+                attack.hitPoint = target.transform.position;
+                attack.attackDirection = (attack.hitPoint - transform.position).normalized;
+                var result = target.ReceiveHit(HitRequest.FromAttackData(attack, true));
+                if (!result.DamageApplied) continue;
+                ShowAttackHitFeedback(result);
+                if (!presented)
+                {
+                    ApplyImpact(attack, result, !target.IsAlive(), false, true, cooperation: true);
+                    presented = true;
+                }
+                else _presenter?.ApplyVictimImpact(attack, target, false);
+            }
+            _burstTargets.Clear();
+        }
+
         public void ClearHitTargets() => _hitTargets.Clear();
 
         public void PerformHitDetection()

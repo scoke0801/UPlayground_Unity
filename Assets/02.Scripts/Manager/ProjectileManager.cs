@@ -61,7 +61,8 @@ namespace UPlayGround.Manager
 
         public void Spawn(ProjectileSpawnRequest request)
         {
-            QueueSpawn(request, ResolveAttackData(request));
+            var attack = ResolveAttackData(request);
+            if (attack != null) QueueSpawn(request, attack);
         }
 
         private void QueueSpawn(ProjectileSpawnRequest request, AttackData attackData)
@@ -232,6 +233,11 @@ namespace UPlayGround.Manager
             {
                 if (actor is PlayerActor player)
                     data = player.GetCombat()?.CreateProjectileAttackData(request.hitPhaseIndex);
+                else if (actor is CompanionActor companion)
+                {
+                    data = companion.CreateProjectileAttackData(request.hitPhaseIndex);
+                    if (data == null) return null;
+                }
                 else
                     data = actor != null
                         ? actor.GetComponent<Components.EnemyCombat>()

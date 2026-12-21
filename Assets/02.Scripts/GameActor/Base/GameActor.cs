@@ -207,6 +207,10 @@ namespace UPlayGround
             if (_definition != null && _definition.targetLayerMask.value != 0)
                 return _definition.targetLayerMask.value | combatantLayers;
 
+            // 파티에서 생성한 동료는 별도 액터 정의가 없어도 투사체가 적을 감지해야 한다.
+            if (HasActorType(ActorType.Companion))
+                return LayerMask.GetMask(PlayerDefaultTargetLayerName);
+
             if (HasActorType(ActorType.Player) || HasActorType(ActorType.Monster))
                 return combatantLayers;
 

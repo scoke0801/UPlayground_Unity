@@ -298,13 +298,6 @@ namespace UPlayGround.Components
             _executedTimelineEvents.Clear();
             _activeTimelineEvents.Clear();
 
-            _lockContext.Acquire(
-                _caster,
-                _caster.GetCombat(),
-                _runtimeContext,
-                asset.lockSettings,
-                asset.uiSettings);
-
             if (_abilityExecution.IsValid
                 && _caster.Abilities.Commit(_abilityExecution)
                 != AbilityActivationResult.Success)
@@ -318,6 +311,13 @@ namespace UPlayGround.Components
                 _caster.GetCombat().FaceUltimateTarget(_runtimeContext.PrimaryTarget);
                 _caster.GetCombat().BeginUltimateAttack(_runtimeContext, attackInfo);
             }
+            _lockContext.Acquire(
+                _caster,
+                _caster.GetCombat(),
+                _runtimeContext,
+                asset.lockSettings,
+                asset.uiSettings);
+
             _startRoutine = StartCoroutine(BeginSequenceRoutine());
             return true;
         }

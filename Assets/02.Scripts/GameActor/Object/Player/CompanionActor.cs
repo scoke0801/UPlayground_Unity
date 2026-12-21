@@ -48,15 +48,15 @@ namespace UPlayGround
             _placed = true;
         }
 
-        public bool CanExchange()
+        public bool CanExchange(bool requireApproach = true)
         {
             if (!isActiveAndEnabled || !_placed || !IsAlive()) return false;
             Vector3 from = _leader.transform.position;
             Vector3 to = transform.position;
-            return (from - to).sqrMagnitude <= _settings.exchangeRange * _settings.exchangeRange
-                && TryGround(to, out var ground) && Mathf.Abs(ground.y - to.y) <= _settings.stopDistance
+            return (!requireApproach || ((from - to).sqrMagnitude <= _settings.exchangeRange * _settings.exchangeRange
                 && !Physics.Linecast(from + Vector3.up, to + Vector3.up, _settings.ground,
-                    QueryTriggerInteraction.Ignore)
+                    QueryTriggerInteraction.Ignore)))
+                && TryGround(to, out var ground) && Mathf.Abs(ground.y - to.y) <= _settings.stopDistance
                 && !Physics.CheckCapsule(to + Vector3.up * 0.4f, to + Vector3.up * 1.45f,
                     _settings.bodyRadius, _settings.ground, QueryTriggerInteraction.Ignore);
         }
@@ -175,6 +175,16 @@ namespace UPlayGround
         private bool IsHoldingForLeader =>
             _leader.PlayerController?.CurrentState?.StateId is ActorStateId.FinishAttack or ActorStateId.Ultimate;
 
+        // 동료 갱신 뒤 조작권을 넘겨받은 프레임에도 바인드 자세가 노출되지 않게 한다.
+        public void ShowHandoffPose()
+        {
+            if (Animator is Animation.PlayerActorAnimator animator && animator.TryPlayPresentationIdle())
+            {
+                _presented = true;
+                _moveMotion = MotionTags.Idle;
+            }
+        }
+
         private void StandBy()
         {
             if (_presented && !_running) return;
@@ -231,39 +241,41 @@ namespace UPlayGround
             return true;
         }
 
-        private bool TryAdvance(int index, Vector3 origin, Vector3 step, float delta, out bool straight,
-            out GameplayTag motion)
+        private bool TryFindLanding(int index, Vector3 origin, Vector3 step, bool joining, bool approaching,
+            out Vector3 landing, out bool straight)
         {
+            landing = origin;
             straight = false;
-            motion = MotionTags.Run;
-            bool joining = _returning || (!_hasOrder && _travel == Travel.Joining);
-            bool approaching = _hasOrder && _target != null && Time.time >= _evadingUntil && RescueTarget == null;
             Vector3 path = step;
-            // 짧은 회피 때도 동료와 리더를 가로지르지 않는다. 벽 우회는 교전 접근에만 쓴다.
             bool avoidParty = joining || approaching || (_hasOrder && Time.time < _evadingUntil);
-            if (avoidParty && _hasOrder)
+            if (avoidParty)
             {
                 float gap = joining ? _settings.meleeSpacing : _settings.shoulderRoom;
+                float diameter = _settings.bodyRadius * 2;
                 var passage = new CompanionPassage(step);
+                var tight = new CompanionPassage(step);
                 passage.Include(origin, _leader.transform.position, _settings.meleeSpacing);
+                tight.Include(origin, _leader.transform.position, _settings.meleeSpacing);
                 foreach (var ally in _party.Values)
-                    if (ally != this && ally.isActiveAndEnabled && ally.IsAlive())
-                        passage.Include(origin, ally.transform.position, gap);
-                if (_blocked >= _settings.blend) _passageSide = 0;
-                path = passage.Resolve(ref _passageSide);
+                {
+                    if (ally == this || !ally.isActiveAndEnabled || !ally.IsAlive()) continue;
+                    var other = ally.transform.position;
+                    passage.Include(origin, other, gap);
+                    tight.Include(origin, other, diameter);
+                }
+                // 적을 가로지르는 접근도 후보 단계에서 제외해야 다른 쪽으로 돌아갈 수 있다.
+                if (approaching)
+                {
+                    var enemy = _target.transform.position;
+                    passage.Include(origin, enemy, diameter);
+                    tight.Include(origin, enemy, diameter);
+                }
+                path = passage.ResolveWithClearance(ref _passageSide, tight);
                 if (path == Vector3.zero) return false;
-            }
-            else if (avoidParty)
-            {
-                _passageSide = 0;
-                foreach (var ally in _party.Values)
-                    if (ally != this && ally.isActiveAndEnabled && ally.IsAlive())
-                        path = CompanionSteering.Avoid(origin, path, ally.transform.position, _settings.meleeSpacing);
-                path = CompanionSteering.Avoid(origin, path, _leader.transform.position, _settings.meleeSpacing);
             }
             // 전투 접근과 구조는 막힌 지점을 우회하되 짧은 회피와 마지막 보폭은 방향을 바꾸지 않는다.
             bool detour = joining || approaching || (_hasOrder && RescueTarget != null);
-            if (!_steering.TryStep(origin, path, step.magnitude, index, detour, _settings, out var landing))
+            if (!_steering.TryStep(origin, path, step.magnitude, index, detour, _settings, out landing))
                 return false;
             if (avoidParty && !HasRoom(origin, landing - origin, _settings.bodyRadius * 2))
                 return false;
@@ -271,7 +283,51 @@ namespace UPlayGround
                     _target.transform.position, _settings.bodyRadius * 2)) return false;
             if (approaching && _footwork.FlankChosen && !_chaseOffset.HasValue &&
                 !CompanionSteering.ClosesGap(origin, landing, _destination)) return false;
+            straight = !_steering.Sliding && path == step;
+            return true;
+        }
+
+        private bool TryAdvance(int index, Vector3 origin, Vector3 step, float delta, out bool straight,
+            out GameplayTag motion)
+        {
+            motion = MotionTags.Run;
+            bool joining = _returning || (!_hasOrder && _travel == Travel.Joining);
+            bool approaching = _hasOrder && _target != null && Time.time >= _evadingUntil && RescueTarget == null;
+            if (_blocked >= _settings.blend) _passageSide = -_passageSide;
+
+            // 긴 프레임에서 뒤쪽 구간이 막혀도 앞서 확보한 이동은 버리지 않는다.
+            // 회전과 모션은 최종 변위로 한 번만 갱신한다.
+            float distance = step.magnitude;
+            int count = CompanionSteering.StrideCount(distance, _settings.bodyRadius);
+            float strideLength = distance / count;
+            var landing = origin;
+            straight = true;
+            for (int i = 0; i < count; i++)
+            {
+                var stride = i == 0 ? step / count :
+                    Vector3.ClampMagnitude(Vector3.ProjectOnPlane(_destination - landing, Vector3.up), strideLength);
+                if (!TryFindLanding(index, landing, stride, joining, approaching, out var next, out bool direct))
+                {
+                    straight = false;
+                    break;
+                }
+                straight &= direct;
+                landing = next;
+                // 접근 자리가 적 너머에 있더라도 타격 거리 안으로 들어오면 다음 판단까지 멈춘다.
+                if (approaching && _chaseOffset.HasValue)
+                {
+                    var toward = Vector3.ProjectOnPlane(_target.transform.position - landing, Vector3.up);
+                    float reach = ApproachReach;
+                    if (_footwork.HasArrived(toward.magnitude, reach, _settings))
+                    {
+                        _chaseOffset = null;
+                        _order = landing;
+                        break;
+                    }
+                }
+            }
             var heading = Vector3.ProjectOnPlane(landing - origin, Vector3.up);
+            if (heading == Vector3.zero) return false;
             var threat = _returning ? _guardTarget : _target;
             // 마지막 보폭에서 먼저 공격 방향을 잡아 도착 뒤 몸을 따로 돌리지 않는다.
             if (approaching && _evadingUntil <= 0f && !_escapingArea)
@@ -296,7 +352,6 @@ namespace UPlayGround
             }
             transform.SetPositionAndRotation(landing, Quaternion.RotateTowards(transform.rotation,
                 Quaternion.LookRotation(heading), delta * _settings.turnSpeed));
-            straight = !_steering.Sliding && path == step;
             return true;
         }
 

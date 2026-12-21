@@ -43,11 +43,10 @@ namespace UPlayGround.Data.Event
             // 주변 모든 적 Freeze
             _frozenEnemyControllers ??= new List<IEnemyAIController>();
             combat.FillEnemyAIControllersInRadius(30.0f, _frozenEnemyControllers);
+            // 연쇄나 시퀀스가 먼저 멈춘 적은 이 이벤트가 해제하지 않는다.
+            _frozenEnemyControllers.RemoveAll(brain => brain is not Behaviour b || !b || !b.enabled);
             foreach (var brain in _frozenEnemyControllers)
-            {
-                if (IsValidAIController(brain))
-                    brain.Freeze();
-            }
+                brain.Freeze();
         }
 
         public override void OnCompleteEvent(GameObject target)

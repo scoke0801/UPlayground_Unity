@@ -183,6 +183,8 @@ namespace UPlayGround.Manager
             bool confined = !_player.IsInCombat && Physics.Raycast(_player.transform.position + Vector3.up,
                 Vector3.up, Mathf.Max(0, rules.indoorClearance - 1f), rules.ground, QueryTriggerInteraction.Ignore);
             int index = 0;
+            bool transferring = _chainPhase == ChainPhase.Finale && _finaleBlasted &&
+                _finaleClock + Time.unscaledDeltaTime >= FinaleBlastTime(rules) + rules.finaleRecover;
             for (int i = 0; i < _battleOrder.Count && index < _maxBattleSize - 1; i++)
             {
                 var type = _battleOrder[i];
@@ -190,20 +192,31 @@ namespace UPlayGround.Manager
                     || resident.ModelData == null || resident.AssetLease?.Asset == null) continue;
                 if (!_companions.TryGetValue(type, out var actor))
                 {
-                    using var prepare = CompanionPrepare.Auto();
-                    var root = new GameObject($"Companion_{type}");
-                    root.SetActive(false);
-                    root.transform.SetPositionAndRotation(_player.transform.position, _player.transform.rotation);
-                    actor = root.AddComponent<CompanionActor>();
-                    actor.Prepare(_player, resident.ModelData.Definition, resident.AssetLease.Asset, _config.companions);
-                    if (_handoffs.Remove(type, out var pose)) actor.TakePlace(pose);
-                    actor.HealthChanged += RefreshCompanionHealth;
-                    _companions.Add(type, actor);
+                    actor = PrepareCompanion(type, resident);
                 }
                 using var follow = CompanionFollow.Auto();
-                actor.SetParty(_companions, CameraManager.Instance?.GetLockOnTarget());
-                actor.Follow(index++, Time.deltaTime, confined, _trail);
+                actor.SetParty(_companions);
+                // 조작권을 받을 동료가 같은 프레임에 AI 이동까지 한 번 더 하지 않도록 한다.
+                if (!transferring || type != _ultimateOrder[0])
+                    actor.Follow(index, Time.deltaTime, confined, _trail);
+                index++;
             }
+        }
+
+        private CompanionActor PrepareCompanion(CharacterActorType type, ResidentPlayerModel resident)
+        {
+            using var prepare = CompanionPrepare.Auto();
+            var root = new GameObject($"Companion_{type}");
+            root.SetActive(false);
+            bool placed = _handoffs.Remove(type, out var pose);
+            if (!placed) pose = new Pose(_player.transform.position, _player.transform.rotation);
+            root.transform.SetPositionAndRotation(pose.position, pose.rotation);
+            var actor = root.AddComponent<CompanionActor>();
+            actor.Prepare(_player, resident.ModelData.Definition, resident.AssetLease.Asset, _config.companions);
+            if (placed) actor.TakePlace(pose);
+            actor.HealthChanged += RefreshCompanionHealth;
+            _companions.Add(type, actor);
+            return actor;
         }
 
         private void ReleaseCompanion(CharacterActorType type)

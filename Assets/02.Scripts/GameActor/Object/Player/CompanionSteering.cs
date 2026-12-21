@@ -64,6 +64,16 @@ namespace UPlayGround
             _diagonalLeftBlocked |= !CompanionSteering.CanFinishStride(origin, _diagonalLeft, other, gap);
         }
 
+        /// <summary>선호 간격으로 길이 없으면 몸이 통과하는 폭까지 좁힌다.</summary>
+        public Vector3 ResolveWithClearance(ref int side, CompanionPassage tight)
+        {
+            var path = Resolve(ref side);
+            if (path != Vector3.zero) return path;
+            side = 0;
+            path = Resolve(ref side);
+            return path != Vector3.zero ? path : tight.Resolve(ref side);
+        }
+
         public Vector3 Resolve(ref int side)
         {
             if (!_frontBlocked)
@@ -104,13 +114,19 @@ namespace UPlayGround
         private Vector3? _flank;
         public bool FlankChosen { get; private set; }
 
-        // 한 번 접근하면 사거리 안쪽까지 걸어 들어간다. 도착 뒤에는 한 틱의 이탈에 재출발하지 않는다.
-        public bool Approach(float distance, float reach, float now, PartyConfigSO.CompanionSettings rules)
+        /// <summary>접근 도중에는 재출발 여유만큼 사거리 안으로 들어가야 정지한다.</summary>
+        public bool HasArrived(float distance, float reach, PartyConfigSO.CompanionSettings rules)
         {
             float inset = Mathf.Min(rules.restartMargin, Mathf.Max(0f, reach - rules.stopDistance));
             // Mono에서 인자로 반올림된 거리와 뺄셈 중간값이 경계에서 달라질 수 있다.
             float arrival = _closing ? reach - inset : reach;
-            if (distance <= arrival || (_closing && Mathf.Approximately(distance, arrival)))
+            return distance <= arrival || (_closing && Mathf.Approximately(distance, arrival));
+        }
+
+        // 도착 뒤에는 한 틱의 이탈에 재출발하지 않는다.
+        public bool Approach(float distance, float reach, float now, PartyConfigSO.CompanionSettings rules)
+        {
+            if (HasArrived(distance, reach, rules))
             {
                 _closing = false;
                 _settled = true;
@@ -192,6 +208,15 @@ namespace UPlayGround
             return fromLeaderSq <= limit * limit;
         }
 
+        /// <summary>기존 근접 교전만 유지하고 공격 직후에는 제동 거리까지 재접근을 허용한다.</summary>
+        public static bool CanContinueExchange(PartyConfigSO.CompanionSettings rules, float leaderToAllySq,
+            float leaderToEnemySq, float allyToEnemySq, bool afterAttack = false)
+        {
+            float radiusSq = rules.radius * rules.radius;
+            float contact = rules.reach + (afterAttack ? Mathf.Max(rules.stopDistance, rules.brakeDistance) : rules.stopDistance);
+            return leaderToAllySq < radiusSq && leaderToEnemySq <= radiusSq && allyToEnemySq <= contact * contact;
+        }
+
         // 큰 방향 전환은 이동 갱신에서 먼저 마친다. 마지막 한 프레임만 공격 시작 때 정렬한다.
         public static bool CanFaceThisFrame(Vector3 forward, Vector3 toward, float rotationStep)
         {
@@ -233,21 +258,6 @@ namespace UPlayGround
             return toward * ((distance - reach) / distance);
         }
 
-        // 다음 보폭이 아군의 몸을 가로지를 때 접선 방향으로 걷는다.
-        // 이미 겹쳤다면 바깥쪽으로 빠져나가는 동작을 허용한다.
-        public static Vector3 Avoid(Vector3 origin, Vector3 step, Vector3 other, float clearance)
-        {
-            Vector3 toward = other - origin;
-            if (Mathf.Abs(toward.y) > clearance) return step;
-            toward.y = 0;
-            float forward = Vector3.Dot(toward, step);
-            if (forward <= 0) return step;
-            var nearest = step * Mathf.Min(1, forward / step.sqrMagnitude);
-            if ((toward - nearest).sqrMagnitude >= clearance * clearance) return step;
-            var right = Vector3.Cross(Vector3.up, toward.normalized);
-            return right * (Vector3.Dot(right, step) < 0 ? -step.magnitude : step.magnitude);
-        }
-
         /// <summary>플레이어의 진입 경로 안쪽에서 긴 모션을 시작하지 않도록 검사한다.</summary>
         public static bool InApproach(Vector3 player, Vector3 enemy, Vector3 seat, float width)
         {
@@ -283,12 +293,18 @@ namespace UPlayGround
         public static bool CanReactToArea(float elapsed, float remaining, PartyConfigSO.CompanionSettings rules)
             => elapsed >= rules.areaReactionDelay && remaining > 0f;
 
-        /// <summary>마지막 보폭에서 다른 사람이 길을 점유하면 현재 위치를 도착점으로 인정한다.</summary>
+        /// <summary>한 프레임에 몸 반경보다 멀리 이동하면 구간마다 우회 방향을 다시 판단한다.</summary>
+        public static int StrideCount(float distance, float bodyRadius) =>
+            bodyRadius > 0f ? Mathf.Max(1, Mathf.CeilToInt(distance / bodyRadius)) : 1;
+
+        /// <summary>보폭 전체의 최소 간격을 확인하되 이미 겹친 경우 멀어지는 이동은 허용한다.</summary>
         public static bool CanFinishStride(Vector3 origin, Vector3 step, Vector3 other, float clearance)
         {
-            Vector3 next = origin + step;
-            return (next - other).sqrMagnitude >= clearance * clearance ||
-                (next - other).sqrMagnitude > (origin - other).sqrMagnitude;
+            Vector3 toward = other - origin;
+            float projection = Vector3.Dot(step, toward);
+            if (projection <= 0f) return step.sqrMagnitude > 0f || toward.sqrMagnitude >= clearance * clearance;
+            float fraction = Mathf.Min(1f, projection / step.sqrMagnitude);
+            return (toward - step * fraction).sqrMagnitude >= clearance * clearance;
         }
 
         /// <summary>한 보폭의 장애물과 착지 가능 여부를 함께 확인한다.</summary>
@@ -314,8 +330,23 @@ namespace UPlayGround
                 _side = Mathf.Abs(alignment) > 0.01f ? Mathf.Sign(alignment) : rank % 2 == 0 ? -1 : 1;
             }
             var along = tangent * _side;
-            if (Blocked(origin, along, length, rules, out _)) return false;
-            return Land(origin, along * length, rules, out landing);
+            if (TrySlide(origin, along, length, rules, out landing)) return true;
+            // 모서리에서 첫 벽의 접선이 다음 벽을 향하면 열린 반대쪽을 기억한다.
+            if (TrySlide(origin, -along, length, rules, out landing))
+            {
+                _side = -_side;
+                return true;
+            }
+            var outward = Vector3.Cross(Vector3.up, tangent);
+            return TrySlide(origin, (along + outward).normalized, length, rules, out landing);
+        }
+
+        private static bool TrySlide(Vector3 origin, Vector3 direction, float length,
+            PartyConfigSO.CompanionSettings rules, out Vector3 landing)
+        {
+            landing = origin;
+            return !Blocked(origin, direction, length, rules, out _) &&
+                Land(origin, direction * length, rules, out landing);
         }
 
         private static bool Blocked(Vector3 origin, Vector3 heading, float length,

@@ -34,12 +34,61 @@ namespace UPlayGround.Data.Party
         {
             [Min(0)] public float breakResponseRange;
             [Min(0)] public float linkBonus;
+            [Min(0.01f)] public float chainWindowSeconds;
+            [Range(.001f, 1f)] public float chainTimeScale;
+            [Min(0f)] public float chainFreezeRadius;
+            [Min(0f)] public float burstRadius;
+            [Tooltip("완주 인원 2·3·4명 순서의 마무리 공격력 배율")]
+            public Vector3 burstMultipliers;
+
+            public float BurstMultiplier(int completed) =>
+                completed is >= 2 and <= 4 ? Mathf.Max(0f, burstMultipliers[completed - 2]) : 0f;
+
             public Color jointAccent;
             [Min(0)] public float jointEntry;
-            [Min(0)] public float jointHold;
-            [Min(0)] public float jointStagger;
             [Min(0)] public float jointExit;
             [Min(0)] public float jointFlash;
+            [Tooltip("연쇄에 합류할 때 쌓인 초상 띠를 유지하는 실시간 초")]
+            [Min(0)] public float linkStripHold;
+
+            [Header("연쇄 합동 마무리 (실시간 초)")]
+            [Tooltip("마지막 시전이 끝난 뒤 첫 일격까지")]
+            [Min(0)] public float finaleLead;
+            [Tooltip("참여자 일격 사이 간격. 초상도 같은 간격으로 들어온다")]
+            [Min(0.01f)] public float finaleStrikeInterval;
+            [Tooltip("마지막 일격 뒤 모든 얼굴이 모인 채 폭발까지 기다리는 시간")]
+            [Min(0)] public float finaleBlastDelay;
+            [Tooltip("폭발 뒤 처음 캐릭터로 복귀하고 조작을 돌려주기까지")]
+            [Min(0)] public float finaleRecover;
+            [Tooltip("일격 구간의 전투 시간 배율. 폭발 순간 원래 속도로 돌아온다")]
+            [Range(.01f, 1f)] public float finaleTimeScale;
+            [Tooltip("참여자 일격 효과. 참여자 게이지 색으로 물든다")]
+            public GameObject finaleStrikeVfx;
+            [Tooltip("마무리 폭발 효과")]
+            public GameObject finaleBlastVfx;
+            [Min(0)] public float finaleVfxLifetime;
+            [Tooltip("대상 깊이에서 화면 세로가 이 길이(m)를 넘으면 마무리 효과를 확대한다. 0이면 보정하지 않는다")]
+            [Min(0)] public float finaleReferenceHeight;
+            [Tooltip("원거리 일격과 폭발의 최대 확대 배율. 근거리는 원본 크기를 유지한다")]
+            [Min(1)] public float finaleStrikeMaxScale;
+            [Min(1)] public float finaleBlastMaxScale;
+
+            public float FinaleScale(float viewHeight, bool blast)
+            {
+                float limit = blast ? finaleBlastMaxScale : finaleStrikeMaxScale;
+                return finaleReferenceHeight > 0f && limit > 1f
+                    ? Mathf.Clamp(viewHeight / finaleReferenceHeight, 1f, limit)
+                    : 1f;
+            }
+
+            [Tooltip("일격 효과를 대상 둘레에 흩뜨리는 반경(m)")]
+            [Min(0)] public float finaleStrikeSpread;
+            [Tooltip("마무리 대상 쪽으로 카메라를 돌리는 실시간 초. 0이면 돌리지 않는다")]
+            [Min(0)] public float finaleCameraTurn;
+            [Tooltip("합동 마무리 후 첫 캐릭터의 추적 구도로 이어지는 실시간 초. 0이면 즉시 전환")]
+            [Min(0)] public float finaleReturnBlend;
+            [Tooltip("카메라 방향과 대상 방향의 차이가 이 각도(도) 미만이면 돌리지 않는다")]
+            [Range(0, 180)] public float finaleCameraMinAngle;
             [Min(0)] public float targetRetention;
             [Min(0)] public float sheatheDelay;
             [Min(0)] public float breakResponseSeconds;
@@ -47,6 +96,8 @@ namespace UPlayGround.Data.Party
             public ScriptableObject behaviorTree;
             [Min(0)] public float radius;
             [Min(0)] public float reach;
+            [Tooltip("기본 연계가 직접 사격인 동료의 교전 거리(m)")]
+            [Min(0)] public float projectileReach;
             [Range(0, 90)] public float approachAngle;
             [Min(0)] public float rest;
             [Min(0)] public float linkDelay;
@@ -60,6 +111,10 @@ namespace UPlayGround.Data.Party
             public bool prioritizeAreaEvade;
             [Min(0)] public float dodgeDistance;
             [Min(0)] public float blend;
+            [Tooltip("자율 교전에서 표적 분산을 시작할 몬스터 수")]
+            [Min(2)] public int spreadFrom;
+            [Min(0)] public float retaliationSeconds;
+            [Min(0)] public float retaliationBonus;
             [Min(0)] public float spreadPenalty;
             [Min(0)] public float focusBonus;
             [Min(0)] public float threatScale;

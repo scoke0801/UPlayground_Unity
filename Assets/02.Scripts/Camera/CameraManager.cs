@@ -915,6 +915,8 @@ namespace UPlayGround.Manager
             SyncCameraContext();
         }
 
+        public void BlendToGameplay(float duration) => _modeController?.BlendToGameplay(duration);
+
         /// <summary>
         /// 캐릭터 스왑 중 컴포넌트 참조 갱신으로 전투 상태 판정이 잠깐 흔들려도
         /// 카메라가 일반/전투 오프셋 사이를 왕복하지 않도록 현재 전투 상태를 짧게 고정한다.

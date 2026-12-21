@@ -173,7 +173,7 @@ namespace UPlayGround
         public FootIKController            FootIK                => _footIK;
         public bool                        IsInputSuppressed     =>
             _isInputSuppressed || _swapBehaviour?.IsVisualReady != true;
-        public bool                        IsInvincible          => _isInvincible;
+        public bool                        IsInvincible          => _isInvincible || UltimateChainActive;
         public bool                        IsSwapEvadeInvincible => ActorTime <= _swapEvadeInvincibleEndTime;
         public bool                        IsSwapEvadeCounterAvailable => ActorTime <= _swapEvadeCounterInputEndTime;
         public bool                        IsStaggerImmune       => ActorTime <= _staggerImmuneEndTime;

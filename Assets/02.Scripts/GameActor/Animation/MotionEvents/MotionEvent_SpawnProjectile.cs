@@ -95,6 +95,9 @@ namespace UPlayGround.Data.Event
         public LayerMask targetHitLayer;
         public string hitParticleName;
 
+        internal bool IsCompanionShot => hitPhaseIndex >= 0 && !projectTargetToGround
+            && targetMode is ProjectileTargetMode.Forward or ProjectileTargetMode.LockOnTarget;
+
         public override string GetDisplayName() => "Projectile";
 
         public override string GetShortLabel()
@@ -110,6 +113,7 @@ namespace UPlayGround.Data.Event
         {
             var actor = target.GetComponent<GameActor>();
             if (actor == null) return;
+            if (actor is CompanionActor companion && (!IsCompanionShot || companion.ShotTarget == null)) return;
             ProjectileDefinitionSO resolvedDefinition = ResolveDefinition(actor);
             bool usesLegacyCompatibility = false;
             if (resolvedDefinition == null && projectilePrefab != null && Svc.Projectile != null)
@@ -118,7 +122,6 @@ namespace UPlayGround.Data.Event
                 usesLegacyCompatibility = resolvedDefinition != null;
             }
             if (resolvedDefinition == null && projectilePrefab == null) return;
-            target.GetComponent<UPlayGround.MovementController.MotionWarpController>()?.CommitTargetTracking();
             target.GetComponent<UPlayGround.MovementController.MotionWarpController>()?.CommitTargetTracking();
 
             // 스폰 기준점 (무기 본/트랜스폼)
@@ -230,6 +233,13 @@ namespace UPlayGround.Data.Event
         {
             position = default;
             aimTarget = null;
+            if (actor is CompanionActor companion)
+            {
+                aimTarget = companion.ShotTarget;
+                if (aimTarget == null) return false;
+                position = GetActorTargetPosition(aimTarget, true);
+                return true;
+            }
             return !suppressWeaponAim && !projectTargetToGround
                 && (targetMode == ProjectileTargetMode.Forward || targetMode == ProjectileTargetMode.LockOnTarget)
                 && actor.Animator is PlayerActorAnimator animator
@@ -244,6 +254,8 @@ namespace UPlayGround.Data.Event
                 return null;
             if (actor is PlayerActor player)
                 return player.GetCombat()?.GetProjectileDefinition(hitPhaseIndex);
+            if (actor is CompanionActor companion)
+                return companion.GetShotDefinition(hitPhaseIndex);
             return actor.GetComponent<EnemyCombat>()?.GetProjectileDefinition(hitPhaseIndex);
         }
 
@@ -260,7 +272,7 @@ namespace UPlayGround.Data.Event
             Transform targetTransform = ResolveTargetTransform(actor);
 
             // 플레이어 지면 지정은 위에서 결정한 보조 대상·폴백 좌표를 끝까지 유지한다.
-            if (!UsesPlayerTargetFallback(actor) && actor.Abilities != null
+            if (actor is not CompanionActor && !UsesPlayerTargetFallback(actor) && actor.Abilities != null
                 && actor.Abilities.TryGetPrimaryTargetReservation(
                     out AbilityTargetReservation reservation)
                 && reservation.IsConfirmed
@@ -371,6 +383,7 @@ namespace UPlayGround.Data.Event
 
         private Transform ResolveTargetTransform(GameActor actor)
         {
+            if (actor is CompanionActor companion) return companion.ShotTarget;
             if (UsesPlayerTargetFallback(actor))
                 return ResolvePlayerAssistedTarget((PlayerActor)actor);
             if (targetMode == ProjectileTargetMode.LockOnTarget)
@@ -388,6 +401,8 @@ namespace UPlayGround.Data.Event
             if (actor == null || hitPhaseIndex < 0)
                 return null;
 
+            if (actor is CompanionActor companion)
+                return companion.CreateProjectileAttackData(hitPhaseIndex);
             if (actor is PlayerActor playerActor)
                 return playerActor.GetCombat()?.CreateProjectileAttackData(hitPhaseIndex);
 
@@ -400,6 +415,7 @@ namespace UPlayGround.Data.Event
         private bool TryResolveTargetPosition(GameActor actor, Vector3 spawnPosition, Vector3 fallbackDirection, out Vector3 position)
         {
             position = spawnPosition + fallbackDirection.normalized * Mathf.Max(0f, speed);
+            if (actor is CompanionActor) return false;
             Vector3 resolvedPosition;
 
             switch (targetMode)

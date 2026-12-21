@@ -98,7 +98,7 @@ namespace UPlayGround
 
             if (MovementController == null) return;
 
-            if (IsInputSuppressed)
+            if (IsInputSuppressed || UltimateWindowRemaining > 0f)
             {
                 _contextSelector.Reset();
                 ClearAllInputState();

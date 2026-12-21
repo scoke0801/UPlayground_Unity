@@ -354,6 +354,8 @@ namespace UPlayGround.Manager
     public interface IPartyService : IGameService
     {
         float EnemyHealthScale { get; }
+        int SpreadFromMonsterCount { get; }
+        float TargetSpreadPenalty { get; }
         CharacterActorType ActiveCharacterType { get; }
         CharacterActorType StoryProtagonistType { get; }
         bool SwapEvadeEnableHitStop { get; }

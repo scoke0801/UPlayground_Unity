@@ -138,7 +138,7 @@ namespace UPlayGround
 #if UNITY_EDITOR
                && !IsCombatTestInvincible
 #endif
-               && !_isInvincible
+               && !IsInvincible
                && !IsSwapEvadeInvincible
                && !MovementController.CurrentState.GrantsInvincibility;
 

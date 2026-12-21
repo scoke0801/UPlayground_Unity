@@ -10,6 +10,14 @@ namespace UPlayGround.Components
 {
     public static class EnemyAggroPolicy
     {
+        /// <summary>소수 교전은 허용하고, 이미 같은 표적을 맡은 인원이 많을수록 접근 비용을 높인다.</summary>
+        public static float CrowdCost(int monsterCount, int spreadFrom, int engaged, float penalty)
+            => spreadFrom >= 2 && monsterCount >= spreadFrom ? engaged * penalty : 0f;
+
+        /// <summary>추격자를 한 명 옮겨도 두 대상의 인원 차가 줄어드는 경우만 허용한다.</summary>
+        public static bool CanRedistribute(int currentLoad, int candidateLoad)
+            => currentLoad > candidateLoad + 1;
+
         public static bool ShouldSwitchTarget(
             float currentThreat,
             float candidateThreat,
@@ -121,6 +129,9 @@ namespace UPlayGround.Components
         private GameActor _owner;
         private readonly Dictionary<int, ThreatEntry> _threatEntries = new();
         private IAggroLockSource _aggroLock;
+        private bool _autonomousTarget;
+        private readonly List<MonsterActor> _engagedAllies = new(8);
+        private readonly List<GameActor> _visibleTargets = new(8);
         
         public Transform CurrentTarget => _currentTarget;
         public bool HasTarget => _currentTarget != null;
@@ -266,6 +277,8 @@ namespace UPlayGround.Components
             }
 
             bool wasWithoutTarget = !HasTarget;
+            // 외부 경보의 거리 유예가 끝나도 지시와 피격으로 선택한 대상은 유지한다.
+            _autonomousTarget = !acquiredExternally;
             _currentTarget = targetActor.transform;
             if (wasWithoutTarget)
             {
@@ -305,7 +318,14 @@ namespace UPlayGround.Components
             {
                 // 기존 타겟 유효성 검증
                 if (IsTargetValid(_currentTarget))
+                {
+                    // 경보·피격으로 정해진 대상과 공격 동작은 자율 재배치에서 제외한다.
+                    if (_autonomousTarget && !IsAggroLocked && _owner is MonsterActor monster &&
+                        monster.ActorController?.CurrentState is { BlocksBehaviorTree: false, StateId: State.ActorStateId.Chase } &&
+                        monster.GroundAIController != null && DistanceToTarget > monster.GroundAIController.ChaseStopDistance)
+                        DetectNewTarget();
                     return;
+                }
 
                 LostTarget();
                 // 잠금 구간은 어그로 공백을 허용하지 않는다 — 같은 틱에 대체 타깃을 채운다.
@@ -338,6 +358,14 @@ namespace UPlayGround.Components
         private void DetectNewTarget()
         {
             _owner ??= GetComponent<GameActor>();
+            if (HasTarget)
+            {
+                // 추격 중에는 같은 대상을 맡은 아군이 충분할 때만 시야를 다시 검사한다.
+                int threshold = Svc.Party?.SpreadFromMonsterCount ?? 0;
+                if (threshold < 2) return;
+                CollectEngagedAllies();
+                if (CountAttackers(_currentTarget) < threshold - 1) return;
+            }
             LayerMask candidateLayers = _owner != null
                 ? _owner.GetAttackTargetLayerMask()
                 : _targetLayer;
@@ -347,8 +375,7 @@ namespace UPlayGround.Components
                 _overlapBuffer,
                 candidateLayers, QueryTriggerInteraction.Collide);
 
-            Transform nearest = null;
-            float best = float.PositiveInfinity;
+            _visibleTargets.Clear();
             for (int i = 0; i < count; i++)
             {
                 var actor = CombatHitDetector.ResolveDamageable(_overlapBuffer[i]) as GameActor;
@@ -356,7 +383,7 @@ namespace UPlayGround.Components
                     || !CombatRelationUtility.CanTarget(_owner, actor)) continue;
                 Transform potentialTarget = actor.transform;
                 float distance = (potentialTarget.position - transform.position).sqrMagnitude;
-                if (distance >= best || distance > _detectionRadius * _detectionRadius) continue;
+                if (distance > _detectionRadius * _detectionRadius || _visibleTargets.Contains(actor)) continue;
 
                 // 시야각 체크
                 if (!IsInFieldOfView(potentialTarget))
@@ -366,10 +393,76 @@ namespace UPlayGround.Components
                 if (IsObstructed(potentialTarget))
                     continue;
                 
-                nearest = actor.transform;
-                best = distance;
+                _visibleTargets.Add(actor);
             }
-            if (nearest != null) AcquireTarget(nearest, acquiredExternally: false);
+
+            if (_visibleTargets.Count == 0) return;
+            if (_visibleTargets.Count == 1)
+            {
+                if (!HasTarget) AcquireTarget(_visibleTargets[0].transform, false);
+                return;
+            }
+
+            var party = Svc.Party;
+            int spreadFrom = party?.SpreadFromMonsterCount ?? 0;
+            float penalty = party?.TargetSpreadPenalty ?? 0f;
+            if (!HasTarget)
+            {
+                _engagedAllies.Clear();
+                if (spreadFrom >= 2 && penalty > 0f && _owner is MonsterActor)
+                    CollectEngagedAllies();
+            }
+            else if (penalty <= 0f) return;
+
+            int currentLoad = CountAttackers(_currentTarget);
+
+            Transform best = null;
+            float bestCost = float.PositiveInfinity;
+            foreach (var actor in _visibleTargets)
+            {
+                var candidate = actor.transform;
+                int load = CountAttackers(candidate);
+                // 실질적으로 쏠림이 줄어들 때만 추격 방향을 바꾼다.
+                if (HasTarget && candidate != _currentTarget &&
+                    !EnemyAggroPolicy.CanRedistribute(currentLoad, load)) continue;
+                float cost = Vector3.Distance(transform.position, candidate.position)
+                    + EnemyAggroPolicy.CrowdCost(_engagedAllies.Count + 1, spreadFrom, load, penalty);
+                if (cost >= bestCost) continue;
+                best = candidate;
+                bestCost = cost;
+            }
+            if (best == null || best == _currentTarget) return;
+            if (HasTarget)
+            {
+                // 재배치는 피해 위협을 누적하거나 경보를 다시 전파하지 않는다.
+                _currentTarget = best;
+                _lastLineOfSightTime = Time.time;
+                _targetAcquiredTime = Time.time;
+            }
+            else AcquireTarget(best, false);
+        }
+
+        private void CollectEngagedAllies()
+        {
+            _engagedAllies.Clear();
+            int count = Physics.OverlapSphereNonAlloc(transform.position, _allyDetectionRadius, _overlapBuffer,
+                _allyLayer.value | (1 << _owner.gameObject.layer), QueryTriggerInteraction.Collide);
+            for (int i = 0; i < count; i++)
+            {
+                if (CombatHitDetector.ResolveDamageable(_overlapBuffer[i]) is MonsterActor ally &&
+                    ally != null && ally != _owner && ally.IsCombatAvailable && ally.Detection != null &&
+                    ally.Detection.HasTarget && !_engagedAllies.Contains(ally) &&
+                    CombatRelationUtility.GetRelation(_owner, ally) == Data.Combat.CombatRelation.Ally)
+                    _engagedAllies.Add(ally);
+            }
+        }
+
+        private int CountAttackers(Transform target)
+        {
+            int count = 0;
+            foreach (var ally in _engagedAllies)
+                if (ally.Detection.CurrentTarget == target) count++;
+            return count;
         }
 
         private bool IsTargetValid(Transform target)

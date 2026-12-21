@@ -116,14 +116,7 @@ namespace UPlayGround.CameraSystem
                 float duration = finishing
                     ? profile.returnBlendDuration
                     : Mathf.Min(profile.returnBlendDuration, profile.interruptedReturnDuration);
-                if (duration > 0f)
-                    _returnTarget = _context.Target;
-                _returnRotation = camera.transform.rotation;
-                _returnLocalOffset = Quaternion.Inverse(_returnRotation) * (camera.transform.position - _context.Target.position);
-                _returnFov = camera.fieldOfView;
-                _returnElapsed = finishing ? -profile.returnHoldDuration : 0f;
-                _returnDuration = duration;
-                _returnUnscaled = profile.useUnscaledTime;
+                CaptureReturnPose(duration, finishing ? profile.returnHoldDuration : 0f, profile.useUnscaledTime);
             }
             CurrentMode?.OnExit(_context);
             CurrentMode = previousMode;
@@ -136,6 +129,26 @@ namespace UPlayGround.CameraSystem
         {
             _modeStack.Clear();
             return SetMode(modeType, enterParams);
+        }
+
+        // 같은 플레이어 루트에서 모델만 교체할 때도 마지막 렌더 구도에서 추적을 이어간다.
+        public void BlendToGameplay(float duration)
+        {
+            if (CurrentModeType == CameraModeType.InGame && duration > 0f)
+                CaptureReturnPose(duration, 0f, true);
+        }
+
+        private void CaptureReturnPose(float duration, float hold, bool unscaled)
+        {
+            var camera = _context.MainCamera;
+            if (duration <= 0f || !camera || !_context.Target) return;
+            _returnTarget = _context.Target;
+            _returnRotation = camera.transform.rotation;
+            _returnLocalOffset = Quaternion.Inverse(_returnRotation) * (camera.transform.position - _returnTarget.position);
+            _returnFov = camera.fieldOfView;
+            _returnElapsed = -hold;
+            _returnDuration = duration;
+            _returnUnscaled = unscaled;
         }
 
         public void HandleInput(float deltaTime)

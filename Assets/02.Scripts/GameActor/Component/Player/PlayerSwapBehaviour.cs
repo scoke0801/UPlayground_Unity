@@ -19,6 +19,7 @@ namespace UPlayGround.Components
         private enum CharacterSwitchPurpose
         {
             Gameplay,
+            ControlTransfer,
             DialoguePresentation
         }
 
@@ -127,6 +128,9 @@ namespace UPlayGround.Components
                 spawnResidualAttack: false,
                 CharacterSwitchPurpose.DialoguePresentation);
 
+        public bool TakeControl(CharacterActorType type) =>
+            SwitchTo(type, false, false, CharacterSwitchPurpose.ControlTransfer);
+
         private bool SwitchTo(
             CharacterActorType type,
             bool preserveAnimation,
@@ -151,7 +155,7 @@ namespace UPlayGround.Components
                 ? _playerActor?.Animator?.CaptureMovementPlaybackSnapshot()
                   ?? ActorAnimator.MotionPlaybackSnapshot.Empty
                 : ActorAnimator.MotionPlaybackSnapshot.Empty;
-            if (purpose == CharacterSwitchPurpose.Gameplay)
+            if (purpose != CharacterSwitchPurpose.DialoguePresentation)
             {
                 bool wasInCombat = _playerActor?.GetCombat()?.IsInCombat ?? false;
                 CameraManager.Instance?.PreserveCombatStateForCharacterSwap(wasInCombat);

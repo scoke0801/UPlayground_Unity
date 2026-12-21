@@ -107,6 +107,8 @@ namespace UPlayGround.Manager
             : CharacterActorType.None;
         public float EnemyHealthScale => 1f + Mathf.Max(0, _battleOrder.Count - 1)
             * (_config?.companions?.enemyHealthPerMember ?? 0f);
+        public int SpreadFromMonsterCount => _config?.companions?.spreadFrom ?? 0;
+        public float TargetSpreadPenalty => _config?.companions?.spreadPenalty ?? 0f;
         public CharacterActorType        StoryProtagonistType =>
             _storyProtagonistType != CharacterActorType.None
                 ? _storyProtagonistType
@@ -1614,90 +1616,332 @@ namespace UPlayGround.Manager
 
         // 캐릭터 교체 시 동료 액터가 교체되므로 순서는 캐릭터 ID로 보관한다.
         private readonly List<CharacterActorType> _ultimateOrder = new(4);
-        private int _ultimateIndex;
-        private bool _advanceUltimate;
+        private enum ChainPhase { None, Casting, Completed, Waiting, Starting, Interrupted, Finale }
+        private ChainPhase _chainPhase;
+        private readonly UltimateGameplayLockContext _chainLock = new();
+        private readonly UltimateGameplayLockSettings _chainSettings = new()
+        {
+            lockPlayerInput = false, lockCameraInput = false, ignoreCasterDamage = false
+        };
         private int _pendingUltimateFrame;
+        private int _chainSlow = -1;
+        private bool _followupPressed;
+        private Vector3 _burstCenter;
+        private float _finaleClock;
+        private float _finaleLead;
+        private int _finaleStrikes;
+        private bool _finaleBlasted;
+        private int _finaleSlow = -1;
+        private long _chainStripToken;
 
         private void OnUltimateStarted()
         {
-            if (_ultimateOrder.Count > 0)
+            if (_config?.companions == null || !_player) return;
+            // 늦게 시작된 합류 시전이 마무리를 덮으면 마무리를 거두고 연쇄를 이어 간다.
+            if (_chainPhase == ChainPhase.Finale) CancelChainFinale();
+            if (_chainPhase == ChainPhase.None)
             {
-                _pendingUltimateFrame = 0;
-                return;
+                _player.SetUltimateChainActive(true);
+                _chainSettings.enemyFreezeRadius = _config.companions.chainFreezeRadius;
+                _chainLock.Acquire(_player, _subscribedCombat, null, _chainSettings, null);
             }
-            if (_config?.companions == null || _player == null) return;
             _ultimateOrder.Add(ActiveCharacterType);
-            foreach (var type in _battleOrder)
-            {
-                if (_ultimateOrder.Count >= 4) break;
-                if (type != ActiveCharacterType && _player.GetHealthForCharacter(type) > 0
-                    && _player.IsUltimateReadyForCharacter(type) && _playerSwap?.GetModelData(type) != null)
-                    _ultimateOrder.Add(type);
-            }
-            if (_ultimateOrder.Count < 2)
-            {
-                ResetUltimateChain();
-                return;
-            }
-            Sprite Face(int slot) => slot < _ultimateOrder.Count
-                ? GetCharacterDefinition(_ultimateOrder[slot])?.ultimateFaceSprite : null;
+            _chainPhase = ChainPhase.Casting;
+            _burstCenter = _subscribedCombat.FindUltimateTarget()?.position ?? _player.transform.position;
+            if (_ultimateOrder.Count >= 2) ShowChainLinkStrip();
+        }
+
+        private Sprite ChainFace(int slot) => slot < _ultimateOrder.Count
+            ? GetCharacterDefinition(_ultimateOrder[slot])?.ultimateFaceSprite : null;
+
+        // 합류한 동료의 단독 초상 대신 앞선 얼굴 옆에 새 얼굴을 붙인다. 띠가 보이는 동안 단독 요청은 무시된다.
+        private void ShowChainLinkStrip()
+        {
             var rules = _config.companions;
-            Svc.FaceStrip?.Show(new FaceStripRequest(Face(0), rules.jointAccent, rules.jointEntry,
-                rules.jointHold, rules.jointExit, rules.jointStagger, 0f, rules.jointFlash,
-                Face(1), Face(2), Face(3)));
+            int count = _ultimateOrder.Count;
+            _chainStripToken = Svc.FaceStrip?.Show(new FaceStripRequest(ChainFace(0), rules.jointAccent,
+                rules.jointEntry, rules.linkStripHold, rules.jointExit, rules.jointEntry, 0f, rules.jointFlash,
+                ChainFace(1), ChainFace(2), ChainFace(3), count - 1)) ?? 0;
         }
 
         private void OnUltimateEnded(bool completed)
         {
-            if (_ultimateOrder.Count == 0) return;
-            if (!completed) ResetUltimateChain();
-            else _advanceUltimate = true;
+            if (_chainPhase != ChainPhase.Casting) return;
+            _chainPhase = completed ? ChainPhase.Completed : ChainPhase.Interrupted;
+        }
+
+        private CharacterActorType NextUltimateCaster()
+        {
+            if (_ultimateOrder.Count < 4 && _playerSwap)
+                foreach (var type in _battleOrder)
+                    if (!_ultimateOrder.Contains(type) && _player.GetHealthForCharacter(type) > 0
+                        && _player.IsUltimateReadyForCharacter(type) && _playerSwap.GetModelData(type) != null)
+                        return type;
+            return CharacterActorType.None;
+        }
+
+        private void OnFollowupPressed()
+        {
+            if (_chainPhase == ChainPhase.Waiting) _followupPressed = true;
+        }
+
+        private void CloseUltimateWindow()
+        {
+            if (_chainSlow >= 0) GameTimeManager.Instance?.Release(_chainSlow);
+            _chainSlow = -1;
+            if (_player)
+            {
+                _player.UltimateWindowRemaining = 0f;
+                _player.UltimateChainNextFace = null;
+            }
+            _followupPressed = false;
+        }
+
+        private void ReleaseFinaleSlow()
+        {
+            if (_finaleSlow >= 0) GameTimeManager.Instance?.Release(_finaleSlow);
+            _finaleSlow = -1;
         }
 
         private void ResetUltimateChain()
         {
+            CloseUltimateWindow();
+            // 폭발 전에 끊긴 마무리는 얼굴만 남지 않도록 띠를 거둔다.
+            if (_chainPhase == ChainPhase.Finale) CancelChainFinale();
+            ReleaseFinaleSlow();
+            _chainStripToken = 0;
+            _chainLock.Release();
+            if (_player && _player.UltimateChainActive) _player.SetUltimateChainActive(false);
             _ultimateOrder.Clear();
-            _ultimateIndex = _pendingUltimateFrame = 0;
-            _advanceUltimate = false;
+            _chainPhase = ChainPhase.None;
+        }
+
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        public void EndFilmChain()
+        {
+            if (_player && _player.UltimateChainActive) FinishUltimateChain(false);
+        }
+#endif
+
+        private void FinishUltimateChain(bool reward)
+        {
+            CloseUltimateWindow();
+            if (reward && _ultimateOrder.Count >= 2 && _chainPhase != ChainPhase.Finale)
+            {
+                BeginChainFinale();
+                return;
+            }
+            try
+            {
+                if (_player && _player.IsAlive() && _ultimateOrder.Count > 0)
+                {
+                    if (ActiveCharacterType != _ultimateOrder[0] &&
+                        SwitchUltimateCaster(_ultimateOrder[0], transferControl: true))
+                        CameraManager.Instance?.BlendToGameplay(_config.companions.finaleReturnBlend);
+                }
+            }
+            finally { ResetUltimateChain(); }
+        }
+
+        // 연쇄 보호와 적 정지를 유지한 채 참여자 일격 → 폭발 → 복귀를 실시간으로 연출한다.
+        private void CancelChainFinale()
+        {
+            ReleaseFinaleSlow();
+            if (!_finaleBlasted) Svc.FaceStrip?.Hide(_chainStripToken);
+            _chainStripToken = 0;
+        }
+
+        private void BeginChainFinale()
+        {
+            ReleaseFinaleSlow();
+            _chainPhase = ChainPhase.Finale;
+            _finaleClock = 0f;
+            _finaleStrikes = 0;
+            _finaleBlasted = false;
+            _finaleSlow = GameTimeManager.Instance?.Request(_config.companions.finaleTimeScale) ?? -1;
+            var target = _subscribedCombat?.FindUltimateTarget();
+            if (target) _burstCenter = target.position;
+            _finaleLead = _config.companions.finaleLead;
+            TurnCameraToFinale(_config.companions);
+        }
+
+        // 대기 만료처럼 대상이 화면 밖에 있을 때 일격과 폭발이 보이도록 플레이어 뒤에서 대상 쪽을 보게 한다.
+        private void TurnCameraToFinale(PartyConfigSO.CompanionSettings rules)
+        {
+            var camera = CameraManager.Instance;
+            if (camera == null || rules.finaleCameraTurn <= 0f) return;
+            Vector3 toward = _burstCenter - _player.transform.position;
+            toward.y = 0f;
+            if (toward.sqrMagnitude < 1f) return;
+            float yaw = Mathf.Atan2(toward.x, toward.z) * Mathf.Rad2Deg;
+            if (Mathf.Abs(Mathf.DeltaAngle(camera.GetCurrentYaw(), yaw)) < rules.finaleCameraMinAngle) return;
+            // 화면 밖에서 첫 일격을 소모하지 않도록 회전과 준비 시간을 겹친다.
+            var lens = camera.GetMainCamera();
+            if (lens)
+            {
+                Vector3 point = lens.WorldToViewportPoint(_burstCenter + Vector3.up);
+                if (point.z <= 0f || point.x < 0f || point.x > 1f)
+                    _finaleLead = Mathf.Max(_finaleLead, rules.finaleCameraTurn);
+            }
+            // 카메라 회전은 전투 시간으로 흐르므로 느려진 배율만큼 줄여 실시간 길이를 맞춘다.
+            camera.SetRotationSmooth(yaw, camera.GetCurrentPitch(), rules.finaleCameraTurn * rules.finaleTimeScale);
+        }
+
+        private float FinaleBlastTime(PartyConfigSO.CompanionSettings rules) =>
+            _finaleLead + (_ultimateOrder.Count - 1) * rules.finaleStrikeInterval + rules.finaleBlastDelay;
+
+        private void AdvanceChainFinale()
+        {
+            var rules = _config.companions;
+            _finaleClock += Time.unscaledDeltaTime;
+            while (_finaleStrikes < _ultimateOrder.Count
+                   && _finaleClock >= _finaleLead + _finaleStrikes * rules.finaleStrikeInterval)
+            {
+                if (_finaleStrikes == 0) ShowChainFinaleStrip(rules);
+                SpawnFinaleStrike(rules, _finaleStrikes++);
+            }
+
+            float blastTime = FinaleBlastTime(rules);
+            if (!_finaleBlasted && _finaleClock >= blastTime) DetonateChainFinale(rules);
+            if (_finaleBlasted && _finaleClock >= blastTime + rules.finaleRecover) FinishUltimateChain(false);
+        }
+
+        // 얼굴이 일격과 같은 박자로 들어오고, 모두 모인 띠의 섬광이 폭발과 겹치도록 유지 시간을 맞춘다.
+        private void ShowChainFinaleStrip(PartyConfigSO.CompanionSettings rules)
+        {
+            float entry = Mathf.Max(rules.jointEntry, rules.finaleStrikeInterval);
+            float flash = Mathf.Max(rules.jointFlash, .01f);
+            float hold = Mathf.Max(flash, rules.finaleBlastDelay + flash - entry);
+            _chainStripToken = Svc.FaceStrip?.Show(new FaceStripRequest(ChainFace(0), rules.jointAccent,
+                entry, hold, rules.jointExit, rules.finaleStrikeInterval, 0f, flash,
+                ChainFace(1), ChainFace(2), ChainFace(3))) ?? 0;
+        }
+
+        private float FinaleViewHeight(UnityEngine.Camera lens)
+        {
+            if (!lens) return 0f;
+            if (lens.orthographic) return 2f * lens.orthographicSize;
+            float depth = Vector3.Dot(_burstCenter - lens.transform.position, lens.transform.forward);
+            return 2f * depth * Mathf.Tan(lens.fieldOfView * Mathf.Deg2Rad * .5f);
+        }
+
+        private void SpawnFinaleStrike(PartyConfigSO.CompanionSettings rules, int slot)
+        {
+            var type = _ultimateOrder[slot];
+            Vector3 origin = _companions.TryGetValue(type, out var ally) && ally ? ally.transform.position
+                : _player.transform.position;
+            var lens = CameraManager.Instance?.GetMainCamera();
+            float scale = rules.FinaleScale(FinaleViewHeight(lens), false);
+            // 화면 좌우에서 번갈아 좁혀 온다. 마지막 일격과 지면 폭발의 중심을 맞춘다.
+            Vector3 right = lens ? Vector3.ProjectOnPlane(lens.transform.right, Vector3.up).normalized : Vector3.right;
+            float remaining = 1f - (float)slot / (_ultimateOrder.Count - 1);
+            float spread = Mathf.Min(rules.burstRadius, rules.finaleStrikeSpread * scale);
+            Vector3 offset = right * ((slot % 2 == 0 ? -1f : 1f) * remaining * spread);
+            Vector3 position = _burstCenter + offset + Vector3.up;
+            Vector3 toward = _burstCenter - origin;
+            toward.y = 0f;
+            var rotation = toward.sqrMagnitude > .01f ? Quaternion.LookRotation(toward) : Quaternion.identity;
+            var tint = GetCharacterDefinition(type)?.gaugeVisualProfile;
+            SpawnFinaleVfx(rules.finaleStrikeVfx, position, rotation, rules.finaleVfxLifetime,
+                tint ? tint.energyColor : (Color?)null, scale);
+        }
+
+        private void DetonateChainFinale(PartyConfigSO.CompanionSettings rules)
+        {
+            _finaleBlasted = true;
+            ReleaseFinaleSlow();
+            float scale = rules.FinaleScale(FinaleViewHeight(CameraManager.Instance?.GetMainCamera()), true);
+            SpawnFinaleVfx(rules.finaleBlastVfx, _burstCenter, Quaternion.identity, rules.finaleVfxLifetime, null, scale);
+            // 처음 캐릭터 복귀는 폭발이 끝난 뒤(finaleRecover)로 미룬다. 교체 순간의 카메라 이동이 폭발을 화면 밖으로 밀어낸다.
+            _subscribedCombat?.ApplyUltimateBurst(_burstCenter, rules.burstRadius,
+                rules.BurstMultiplier(_ultimateOrder.Count));
+        }
+
+        // 마무리는 연쇄당 한 번이므로 풀 대신 생성 후 수명 만료로 정리한다. 전투 시간이 느려도 효과는 실시간으로 흐른다.
+        private static void SpawnFinaleVfx(GameObject prefab, Vector3 position, Quaternion rotation,
+            float lifetime, Color? tint, float scale)
+        {
+            if (!prefab) return;
+            var instance = UnityEngine.Object.Instantiate(prefab, position, rotation);
+            instance.transform.localScale *= scale;
+            foreach (var particles in instance.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var main = particles.main;
+                // 구매 효과의 Local 입자는 루트 확대를 무시하므로 생성본만 계층 배율을 따른다.
+                if (scale > 1f && main.scalingMode == ParticleSystemScalingMode.Local)
+                    main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+                main.useUnscaledTime = true;
+                // 단색 입자만 곱해 물들인다. 그라데이션 층은 원래 색 대비를 유지한다.
+                if (tint.HasValue && main.startColor.mode == ParticleSystemGradientMode.Color)
+                {
+                    var color = main.startColor.color;
+                    var target = tint.Value;
+                    main.startColor = new Color(color.r * target.r, color.g * target.g, color.b * target.b, color.a);
+                }
+            }
+            UnityEngine.Object.Destroy(instance, Mathf.Max(.1f, lifetime));
         }
 
         private void AdvanceUltimateChain()
         {
-            if (_ultimateOrder.Count == 0 || Time.timeScale <= 0) return;
-            if (!_player || !_player.IsAlive() || ActiveCharacterType != _ultimateOrder[_ultimateIndex])
+            if (_chainPhase == ChainPhase.None) return;
+            if (!_player || !_player.IsAlive() || _chainPhase == ChainPhase.Interrupted)
             {
-                ResetUltimateChain();
+                FinishUltimateChain(false);
                 return;
             }
-            // 입력과 상태 전환이 다른 틱에서 처리될 수 있다. 시작 거절 시 교대 잠금을 남기지 않는다.
-            if (_pendingUltimateFrame > 0 && Time.frameCount > _pendingUltimateFrame)
+            if (Time.timeScale <= 0f) return;
+            if (_chainPhase == ChainPhase.Finale)
             {
-                _pendingUltimateFrame = 0;
-                _advanceUltimate = true;
+                AdvanceChainFinale();
+                return;
             }
-            if (!_advanceUltimate) return;
-            if (_player.PlayerController.CurrentState?.StateId is not
+            // 합류가 시작되지 못한 것(대상 소멸 등)은 시전 중단이 아니다. 이미 완주한 인원의 마무리는 지킨다.
+            if (_chainPhase == ChainPhase.Starting)
+            {
+                if (Time.frameCount > _pendingUltimateFrame) FinishUltimateChain(true);
+                return;
+            }
+            if (ActiveCharacterType != _ultimateOrder[^1])
+            {
+                FinishUltimateChain(false);
+                return;
+            }
+            if (_chainPhase == ChainPhase.Casting) return;
+            var next = NextUltimateCaster();
+            var target = _subscribedCombat.FindUltimateTarget();
+            if (target) _burstCenter = target.position;
+            if (!target || next == CharacterActorType.None || _player.PlayerController.CurrentState?.StateId is not
                 (UPlayGround.State.ActorStateId.Idle or UPlayGround.State.ActorStateId.GroundMove))
             {
-                ResetUltimateChain();
+                FinishUltimateChain(true);
                 return;
             }
-            _advanceUltimate = false;
-            // 공격할 적이 사라졌으면 빈 교대를 반복하지 않고 원래 조작 캐릭터로 돌아간다.
-            bool hasTarget = _subscribedCombat != null && _subscribedCombat.FindUltimateTarget() != null;
-            while (hasTarget && ++_ultimateIndex < _ultimateOrder.Count)
+
+            var rules = _config.companions;
+            if (_chainPhase == ChainPhase.Completed)
             {
-                var next = _ultimateOrder[_ultimateIndex];
-                if (!_player.IsUltimateReadyForCharacter(next) || !SwitchUltimateCaster(next)) continue;
-                _pendingUltimateFrame = Time.frameCount + 4;
-                if (_player.RequestPartyUltimate()) return;
-                _pendingUltimateFrame = 0;
+                _chainPhase = ChainPhase.Waiting;
+                _chainSlow = GameTimeManager.Instance.Request(rules.chainTimeScale);
+                _player.UltimateChainNextFace = GetCharacterDefinition(next)?.ultimateFaceSprite;
+                _player.UltimateWindowRemaining = 1f;
+                return;
             }
-            SwitchUltimateCaster(_ultimateOrder[0]);
-            ResetUltimateChain();
+            if (!_followupPressed)
+            {
+                _player.UltimateWindowRemaining -= Time.unscaledDeltaTime / Mathf.Max(.01f, rules.chainWindowSeconds);
+                if (_player.UltimateWindowRemaining <= 0f) FinishUltimateChain(true);
+                return;
+            }
+
+            CloseUltimateWindow();
+            _chainPhase = ChainPhase.Starting;
+            _pendingUltimateFrame = Time.frameCount + 4;
+            if (!SwitchUltimateCaster(next) || !_player.RequestPartyUltimate())
+                FinishUltimateChain(true);
         }
 
-        private bool SwitchUltimateCaster(CharacterActorType type)
+        private bool SwitchUltimateCaster(CharacterActorType type, bool transferControl = false)
         {
             int index = _battleOrder.IndexOf(type);
             if (index < 0 || _player.GetHealthForCharacter(type) <= 0 || !_playerSwap
@@ -1705,14 +1949,32 @@ namespace UPlayGround.Manager
             if (type == ActiveCharacterType) return true;
             var previous = ActiveCharacterType;
             _companions.TryGetValue(type, out var incoming);
+            // 복귀는 각자의 자리에서 조작권만 넘긴다. 안전하게 설 수 없으면 마지막 시전자를 유지한다.
+            if (transferControl && (!incoming || !incoming.CanExchange(requireApproach: false))) return false;
             var place = incoming ? new Pose(incoming.transform.position, incoming.transform.rotation)
                 : new Pose(_player.transform.position, _player.transform.rotation);
             if (incoming) incoming.StoreForSwap();
-            // 시전 지점은 유지하고 일반 교대의 등장 공격·회피·잔류 공격을 발생시키지 않는다.
-            if (!_playerSwap.SwapTo(type, false, false)) return false;
+            if (transferControl)
+            {
+                var outgoing = new Pose(_player.transform.position, _player.transform.rotation);
+                if (!_playerSwap.TakeControl(type)) return false;
+                var motor = _player.ActorController?.Motor;
+                if (motor != null) motor.SetPositionAndRotation(place.position, place.rotation);
+                else _player.transform.SetPositionAndRotation(place.position, place.rotation);
+                place = outgoing;
+            }
+            else if (!_playerSwap.SwapTo(type, false, false)) return false;
             ReleaseCompanion(type);
             _handoffs[previous] = place;
             _activeIndex = index;
+            // 이번 프레임의 동료 갱신은 이미 끝났으므로 마지막 시전자를 바로 복원한다.
+            if (transferControl && _residentPlayerModels.TryGetValue(previous, out var resident)
+                && resident.ModelData != null && resident.AssetLease?.Asset != null)
+            {
+                var lastCaster = PrepareCompanion(previous, resident);
+                lastCaster.SetParty(_companions);
+                lastCaster.ShowHandoffPose();
+            }
             NotifyActivePlayerChanged();
             OnSwapCompleted?.Invoke(_player);
             return true;
@@ -1726,6 +1988,7 @@ namespace UPlayGround.Manager
             if (_subscribedCombat != null)
             {
                 _subscribedCombat.OnAttackHit += OnPlayerAttackHit;
+                _player.UltimateFollowupPressed += OnFollowupPressed;
                 _subscribedCombat.UltimateStarted += OnUltimateStarted;
                 _subscribedCombat.UltimateEnded += OnUltimateEnded;
                 _subscribedCombat.OnDefenseSucceeded += OnPlayerDefenseSucceeded;
@@ -1735,6 +1998,7 @@ namespace UPlayGround.Manager
         private void UnsubscribeCombatEvents()
         {
             ResetUltimateChain();
+            if (_player) _player.UltimateFollowupPressed -= OnFollowupPressed;
             if (_player) _player.BindFieldCompanions(null);
             if (_subscribedCombat != null)
             {

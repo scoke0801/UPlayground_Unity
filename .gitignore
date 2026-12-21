@@ -1537,6 +1537,10 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 !/Assets/08.Models/Equipment/P09Millinery/
 !/Assets/08.Models/Equipment/P09Millinery/**
 
+# 라온 납도 제작 원본 ZIP은 Blender 원본이 들어 있어 로컬에만 보관한다.
+/docs/work-status/evidence/raon-light-draw/Glass-source.zip
+/docs/work-status/evidence/raon-light-draw/LightDraw-source.zip
+
 # GLB는 어느 폴더에서도 추적하지 않는다. 위의 폴더 예외보다 우선하도록 항상 파일 끝에 둔다.
 *.glb
 *.glb.meta

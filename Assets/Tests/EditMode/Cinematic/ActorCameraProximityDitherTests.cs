@@ -1,6 +1,7 @@
 using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UPlayGround.Components;
 
 namespace UPlayGround.Cinematic.Tests
@@ -83,6 +84,32 @@ namespace UPlayGround.Cinematic.Tests
             Set("_fullyVisibleEvaluationTimer", 1f);
             Call("LateUpdate");
             Assert.That(_renderer.forceRenderingOff, Is.True);
+        }
+
+        [TestCase(ShadowCastingMode.Off, false)]
+        [TestCase(ShadowCastingMode.TwoSided, true)]
+        public void 합성중_다른_카메라의_종료는_무시하고_렌더러_교체전에도_원래_그림자를_복원한다(
+            ShadowCastingMode original, bool refresh)
+        {
+            var camera = _cameraObject.GetComponent<Camera>();
+            var type = typeof(ActorCameraProximityDither);
+            var infos = (System.Collections.IList)type.GetField("_rendererInfos", PrivateInstance).GetValue(_dither);
+            var info = infos[0];
+            info.GetType().GetField("SavedCasting").SetValue(info, original);
+            info.GetType().GetField("InComposite").SetValue(info, true);
+            Set("_drawingCamera", camera);
+            _renderer.shadowCastingMode = ShadowCastingMode.ShadowsOnly;
+            var end = type.GetMethod("EndPlayerFade", PrivateInstance);
+            end.Invoke(_dither, new object[] { default(ScriptableRenderContext), null });
+            Assert.That(_renderer.shadowCastingMode, Is.EqualTo(ShadowCastingMode.ShadowsOnly));
+
+            if (refresh)
+                _dither.RefreshRenderers();
+            else
+                end.Invoke(_dither, new object[] { default(ScriptableRenderContext), camera });
+            Assert.That(_renderer.shadowCastingMode, Is.EqualTo(original));
+            Assert.That(_renderer.sharedMaterial, Is.SameAs(_original));
+            Assert.That(type.GetField("_drawingCamera", PrivateInstance).GetValue(_dither), Is.Null);
         }
 
         [TestCase("lilToon")]

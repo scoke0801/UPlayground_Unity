@@ -26,12 +26,4 @@ half ClipDeathDissolve(float3 positionWS)
  }
  return edgeIntensity;
 }
-void ClipCameraFade(float2 pixel)
-{
- if (_ActorCameraVisibility < 1)
- {
-  int2 cell=int2(fmod(floor(pixel),max(_DitherTex_TexelSize.zw,1)));
-  half threshold=(LOAD_TEXTURE2D(_DitherTex,cell).r*255+1)/257;
-  clip(_ActorCameraVisibility-threshold);
- }
-}
+#include "CharacterCameraFade.hlsl"

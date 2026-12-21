@@ -56,7 +56,7 @@ Shader "UPlayground/Character/CharacterToon"
   _FabricRegions("테두리·직조 무늬·등 자수",2D)="black"{}
   _ThreadColor("자수 실 색",Color)=(0.72,0.56,0.36,1)
   [HideInInspector] _ActorCameraVisibility("카메라 가시도",Range(0,1))=1
-  [Toggle] _UseActorDissolve("머터리얼 유지 사망 디졸브",Float)=0
+  [Toggle] _UseActorDissolve("머터리얼 유지 사망 디졸브",Float)=1
   [HideInInspector] _ActorDissolve("사망 디졸브 진행도와 높이",Vector)=(0,0,1,0)
   [HDR] _ActorDissolveEdgeColor("사망 디졸브 경계색",Color)=(1.3,0.83,0.42,1)
   [HideInInspector] _DitherTex("카메라 디더",2D)="white"{}
@@ -164,15 +164,7 @@ Shader "UPlayground/Character/CharacterToon"
    clip(distanceToEdge);
    return 1-smoothstep(0,0.06,distanceToEdge);
   }
-  void ClipCameraFade(float2 pixel)
-  {
-   if (_ActorCameraVisibility < 1)
-   {
-    int2 cell=int2(fmod(floor(pixel),max(_DitherTex_TexelSize.zw,1)));
-    half threshold=(LOAD_TEXTURE2D(_DitherTex,cell).r*255+1)/257;
-    clip(_ActorCameraVisibility-threshold);
-   }
-  }
+  #include "CharacterCameraFade.hlsl"
   ENDHLSL
   Pass
   {

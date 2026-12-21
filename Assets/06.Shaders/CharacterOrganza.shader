@@ -60,7 +60,6 @@ Shader "UPlayground/Character/Organza"
             }
             half4 Frag(Interp i):SV_Target
             {
-                ClipCameraFade(i.pos.xy);
                 ClipDeathDissolve(i.world);
                 float z=i.rest.z;
                 float mask=smoothstep(.559,.59,z)*(1-smoothstep(.79,.925,z));
@@ -77,6 +76,7 @@ Shader "UPlayground/Character/Organza"
                 silk*=.64+.36*pleat+.08*grain;
                 silk+=half3(.11,.095,.16)*rim;
                 half opacity=saturate(_BaseColor.a*mask*(.53+.32*pleat+.4*rim+.08*grain));
+                if (_ActorCameraVisibility < 1) opacity *= CameraCoverage(i.pos.xy);
                 return half4(MixFog(silk,i.fog),opacity);
             }
             ENDHLSL

@@ -8,6 +8,8 @@ Shader "UPlayGround/Environment/Sandworm Disturbed Sand"
         _BumpScale ("모래결 깊이", Range(0, 1)) = 0.38
         [Enum(Travel,0,Breach,1,Grains,2)] _SandMotion ("움직임", Float) = 0
         _Lift ("융기 높이(m)", Float) = 0.4
+        [HideInInspector] _UseActorDissolve ("표면 디졸브", Float) = 1
+        [HideInInspector] _ActorDissolve ("진행도와 높이", Vector) = (0,0,1,0)
     }
     SubShader
     {
@@ -15,10 +17,12 @@ Shader "UPlayGround/Environment/Sandworm Disturbed Sand"
         HLSLINCLUDE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/Resources/Rendering/ActorSurfaceClip.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
             CBUFFER_START(UnityPerMaterial)
                 float _MetersPerTile, _BumpScale, _SandMotion, _Lift;
+                float4 _ActorDissolve;
             CBUFFER_END
             struct Attributes
             {
@@ -85,6 +89,9 @@ Shader "UPlayGround/Environment/Sandworm Disturbed Sand"
             }
             void ClipLooseEdge(Varyings i)
             {
+                float alpha;
+                ActorSurfaceClip_float(i.positionWS, _ActorDissolve, alpha);
+                clip(alpha - 0.5);
                 // 지면과 만나는 가장자리를 월드 좌표의 고정된 모래알 단위로 흩뜨린다.
                 float3 h = frac(floor(i.positionWS.xzx*82)*0.1031);
                 h += dot(h, h.yzx+33.33);

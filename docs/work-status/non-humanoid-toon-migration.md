@@ -4,7 +4,41 @@
 
 [분야 위키](../wiki/world-art.md) · [최초 검토와 32개 목록](non-humanoid-toon-shader-review.md) · [검증 지침](../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md)
 
-## 몬스터 머터리얼과 사망 디졸브 조회
+## 전체 액터 디졸브 색상 보존
+
+[수정 후 비교 영상](evidence/actor-dissolve-recheck.mp4) · [프레임별 측정](evidence/actor-dissolve-frames.csv) · [수정 전 영상](evidence/actor-dissolve-preview.mp4)
+
+**최종 인수 보류**. 원본의 색·광택·발광과 형상이 전환 순간에 유지되고, 중간에도 경계 밖의 탈색·장비 잔류·윤곽선 이상·관통 등 다른 아트 결함이 없어야 통과다. 끝에 모델이 사라지는 것만으로 통과시키지 않는다. 기본 자세에서 동시에 장비 여러 개가 노출되는 화린은 실제 플레이에서 장비 선택과 손 정렬을 따로 확인한다.
+
+- [컨트롤러](../../Assets/02.Scripts/GameActor/Component/Common/DissolveController.cs)가 원본 재질을 복제하고 [URP Lit](../../Assets/Resources/Rendering/ActorLitDissolve.shader), [돌·용암](../../Assets/Resources/Rendering/ActorStoneDissolve.shadergraph), [소품](../../Assets/Resources/Rendering/ActorPropDissolve.shadergraph)용 변형에 연결한다. [모래](../../Assets/06.Shaders/Environment/SandwormDisturbedSand.shader)도 [같은 절단 함수](../../Assets/Resources/Rendering/ActorSurfaceClip.hlsl)를 쓴다. 원본 패키지와 구매 그래프는 유지했다. 원본이 갱신되면 변형과 대조한다.
+- lilToon은 스킨 메시의 루트 본과 일반 메시의 렌더 행렬로 절단면과 경계 폭을 변환한다. Multi는 기존 셰이더를 유지하고 [키워드 보존 재질](../../Assets/Resources/Rendering/LilToonMultiDissolveKeepAlive.mat)을 추가했다. 혼합 모델은 외곽선이 바뀌지 않도록 초기화 때 속성 블록을 준비한다. 군집 배칭 비용은 측정 대기다.
+- 동일 시점과 조명의 Unity 격리 프리뷰에서 기본 자세를 렌더링했다. 원본 및 진행도 0~100%까지 90등분한 91장씩 총 828장을 측정했다. 480×360 무손실 캡처의 원본 배경과 채널 차이가 8을 넘는 픽셀을 대상으로 평균 RGB 절대 차이를 계산했다. CSV의 step -1은 원본이며 changed_overlap은 양쪽에 남은 영역에서 한 채널이라도 25를 초과해 달라진 픽셀 수다. 발광 경계와 시간에 따라 움직이는 광택도 포함된다.
+- 비교 영상은 원본·수정 전·수정 후 순이다. 준비 경로와 진행도 함수를 직접 구동했으며 실제 전투 사망 코루틴·TPS 카메라·움직이는 렉돌·재소환은 미확인이다. Player 빌드는 실행하지 않았다.
+- 중간 검증에서 혼합 재질 외곽선과 눈·도구 일부가 달라졌다. 초기 속성 블록을 준비하고 불투명 표면의 알파를 유지하며, 마스크가 없을 때 노이즈를 껐다. 최종 캡처에서 화린·MonsterHonoka·NPC 준·검 스켈레톤의 원본과 진행도 0은 모든 RGB 픽셀이 일치했다.
+
+| 영상 시작 | 대상 | 시작 차이 수정 전 → 후 (0~255) | 격리 프리뷰 재검증 |
+|---|---|---:|---|
+| 00:00 | 미믹 | 15.80 → 0.00 | 앞면과 잠금장치 유지 |
+| 00:05 | 용암 골렘 | 28.90 → 0.01 | 붉은 균열 발광 유지 |
+| 00:10 | NPC 준 | 0.00 → 0.00 | 중간 구간의 전신 백화 해소. 발광은 절단 경계에 남음 |
+| 00:15 | 거대 달팽이 | 4.74 → 0.02 | 껍데기와 몸체 명암 유지 |
+| 00:20 | MonsterHonoka | 9.91 → 0.00 | 도끼의 금속색과 눈 주변 색 유지 |
+| 00:25 | 플레이어 화린 | 8.13 → 0.00 | 도구의 갑작스러운 소실과 시작 시 윤곽 변화 해소 |
+| 00:30 | 검 스켈레톤 | 0.00 → 0.00 | 중간에 검만 남는 현상 해소 |
+| 00:35 | 슬라임 | 0.19 → 0.20 | 시간에 따른 젤 광택 변화 |
+| 00:40 | 달나방 | 0.00 → 0.00 | 날개와 갑옷 색 유지 |
+
+최종 프레임에서 9종 모두 배경과 구분되는 픽셀이 없다. 별도로 MonsterBokusei, NPC_Citadel_Dam, Sandworm을 원본과 진행 7단계에서 표본 확인했다. Actor 모듈 컴파일 오류 0건, 경고 2건. Unity에서 추가 변형 3개의 셰이더 오류는 없으나 Lit 모션 벡터 패스의 패키지 include에서 pragma 무시 경고 4종이 남는다. 빌드 시 변형 보존과 모션 벡터는 미검증이다.
+
+[수정 전 Unity 조회 목록](evidence/actor-dissolve.csv)은 [ActorDatabase](../../Assets/10.Datas/Actor/DataBase/ActorDatabase.asset)의 534개 항목(프리팹 519개)과 플레이어 모델 주소 13개를 담는다. 몬스터 196, NPC 336, 플레이어 루트 1, 펫 1이다. 비활성 자식까지 포함하고 파티클과 VFX 렌더러는 제외했다. 플레이어 루트에는 모델이 없고 펫은 전투 시각 효과를 생성하지 않는다. DB 412개 항목과 플레이어 모델 6개에 URP/Lit이 있다. 재질 포함 여부로 실제 사망 연출 실행 여부를 판단할 수는 없다.
+
+- [DissolveController](../../Assets/02.Scripts/GameActor/Component/Common/DissolveController.cs)는 지원 슬롯에서 원본 표면을 유지한다. 혼합 재질인 거대 달팽이도 같은 진행도를 공유한다. [CharacterToon](../../Assets/06.Shaders/CharacterToon.shader) 기본값과 명시적으로 비활성이던 재질 6개를 켰다. 변경 전 27개 DB 항목 중 8개가 비활성이었다.
+- [공용 그래프](../../Assets/11.Material/ShaderGraph/DissolveShader.shadergraph)는 기본색과 텍스처를 곱한다. 원본의 UV 배율과 오프셋을 전달한다. lilToon 투명·컷아웃은 명시적 변환 규칙이 없으면 기존 셰이더와 블렌딩을 유지한다. 공용 경로에서 원본 전용 조명과 복합 발광까지 재현하지는 않는다.
+- 자동 검사에서 Actor 모듈 컴파일 오류 0건, 경고 2건. 그래프 객체 107개와 연결 20개의 참조, 기본색 곱셈 입력을 확인했다.
+- Unity에서 기존 Actor 어셈블리 설정 재임포트 후 변경 메서드 로드와 두 셰이더 오류 없음을 확인했다. 임시 URP/Lit 재질을 공용 재질로 변환해 색·텍스처·UV 배율·오프셋 4개 값이 일치했다. 전체 재조회가 시간 초과되어 최초 조사에서 CharacterToon을 사용한 27개 항목을 다시 조회했다. 27개 활성, 비활성 슬롯 0개다.
+- **사용자 테스트 대기**. TPS에서 슬라임·거대 달팽이·인간형 무기·용암 골렘의 처치 직전과 소멸 첫 프레임을 비교한다. NPC 대역의 등장과 퇴장, 플레이어 교대 잔상과 무기 재장착도 확인한다. 경계 밖의 탈색, 불투명해진 머리카락, 사라지지 않는 장비와 그림자, 다음 등장에 남는 절단이 실패 조건이다. 군집 비용과 특수 재질의 시각 차이는 미확인이다.
+
+## 이전 몬스터 머터리얼과 사망 디졸브 조회
 
 2026-12-07에 Unity AssetDatabase로 `Assets/03.Prefabs/Actor/Monster`의 MonsterActor 프리팹을 로드해 MeshRenderer와 SkinnedMeshRenderer의 머터리얼을 조회했다. 비활성 장비와 보조 렌더러도 포함했다.
 

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using UPlayGround.CameraSystem;
 using UPlayGround.Manager;
 using UPlayGround.MovementController;
@@ -12,11 +13,11 @@ using UPlayGround.Data.Config;
 namespace UPlayGround.Components
 {
     /// <summary>
-    /// 카메라가 액터의 lilToon 렌더러에 가까워질 때 Cutout 디더로 가시성을 낮춘다.
-    /// 카메라가 액터 시각 중심에 실제로 진입했을 때만 lilToon 렌더러 드로우를 중단한다.
+    /// 플레이어의 근접 전환은 전신을 합성하고 다른 액터와 미지원 렌더러는 컷아웃 디더를 쓴다.
+    /// 몸 안에 진입하면 렌더러를 숨기고 이탈할 때 기존 숨김 상태를 보존한다.
     /// </summary>
     [DisallowMultipleComponent]
-    public sealed class ActorCameraProximityDither : MonoBehaviour
+    public sealed partial class ActorCameraProximityDither : MonoBehaviour
     {
         private static readonly Unity.Profiling.ProfilerMarker RefreshMarker = new("UPlayGround.CameraDither.RefreshRenderers");
         private static readonly Unity.Profiling.ProfilerMarker PrepareMarker = new("UPlayGround.CameraDither.PrepareMaterials");
@@ -29,6 +30,8 @@ namespace UPlayGround.Components
             public Material[] RuntimeMaterials;
             public bool OriginalForceRenderingOff;
             public bool HasRuntimeMaterials;
+            public ShadowCastingMode SavedCasting;
+            public bool InComposite;
         }
 
         private ActorPresentation _presentation;
@@ -49,7 +52,7 @@ namespace UPlayGround.Components
         private const string LilToonCutoutPassShaderName = "Hidden/ltspass_cutout";
         private const string KeepAliveResourcePath = "Rendering/LilToonDissolveKeepAlive";
         private const string MultiDitherKeepAliveResourcePath = "Rendering/LilToonMultiDitherKeepAlive";
-        private const string DitherResourcePath = "Rendering/CameraDitherNoise";
+        private const string DitherResourcePath = "Rendering/CameraBlueNoise";
         private const string DitherKeyword = "ETC1_EXTERNAL_ALPHA";
         private const string AlphaMaskKeyword = "_COLOROVERLAY_ON";
         private const string MultiCutoutKeyword = "UNITY_UI_ALPHACLIP";
@@ -76,7 +79,7 @@ namespace UPlayGround.Components
         private static Shader _baseCutoutShader;
         private static Material _multiDitherTemplate;
         private static Shader _baseCutoutPassShader;
-        private static Texture2D _ditherTexture;
+        private const int NoiseSize = 64;
         private static readonly Dictionary<int, Texture2D> ScaledDitherTextures = new();
 
         [Header("카메라 근접 디더")]
@@ -105,6 +108,7 @@ namespace UPlayGround.Components
         private float _fullyVisibleEvaluationTimer;
         private float _lastAppliedVisibility = float.NaN;
         private int _appliedDitherPixelScale;
+
         private bool _isCameraInside;
         private bool _isSuppressed;
         private int _externalSuppressionCount;
@@ -118,11 +122,13 @@ namespace UPlayGround.Components
             _actor = GetComponent<GameActor>();
             if (TryGetComponent(out _npc))
                 _outlineLodSettings = Resources.Load<NpcOutlineLodSettingsSO>("Config/NpcOutlineLodSettings");
+            EnablePlayerFade();
             RefreshRenderers();
         }
 
         private void OnEnable()
         {
+            EnablePlayerFade();
             ResolveCamera();
             _fullyVisibleEvaluationTimer = Mathf.Max(0.02f, _fullyVisibleEvaluationInterval);
             _lastAppliedVisibility = float.NaN;
@@ -166,7 +172,7 @@ namespace UPlayGround.Components
                 _fullyVisibleEvaluationTimer = 0f;
             }
 
-            UpdateDitherPixelScale();
+            UpdateDitherTexture();
 
             Vector3 cameraPosition = _camera.transform.position;
             UpdateOutlineLod(cameraPosition);
@@ -181,14 +187,15 @@ namespace UPlayGround.Components
 
             if (IsCameraInsideActor(cameraPosition, visualCenter))
             {
-                EnsureRuntimeMaterials();
                 _visibility = 0f;
                 ApplyVisibility(0f, true);
                 return;
             }
 
             float targetVisibility = EvaluateTargetVisibility(cameraDistance);
-            if (targetVisibility < 0.999f)
+            if (CanComposite && _hasAppliedRuntimeMaterials)
+                RestoreOriginalMaterials();
+            else if (!CanComposite && targetVisibility < 0.999f)
                 EnsureRuntimeMaterials();
 
             _visibility = _fadeSpeed <= 0f
@@ -435,6 +442,7 @@ namespace UPlayGround.Components
             StopWarmup();
             RestoreOriginalMaterials();
             ReleaseRuntimeMaterials();
+            DisablePlayerFade();
             _isSuppressed = false;
             _runtimePrepared = false;
             _fullyVisibleEvaluationTimer = 0f;
@@ -502,6 +510,7 @@ namespace UPlayGround.Components
 
         private void ResetRendererBindings()
         {
+            EndPlayerFade(default, _drawingCamera);
             _outlineLod.Dispose();
             StopWarmup();
             RestoreOriginalMaterials();
@@ -524,7 +533,7 @@ namespace UPlayGround.Components
 
             // 카메라 근접 디더는 런타임 전용이다. Prefab/Inspector 프리뷰 같은
             // 비재생 컨텍스트에서는 임시 머티리얼을 만들지 않는다.
-            if (!Application.isPlaying)
+            if (!Application.isPlaying || CanComposite)
                 return;
 
             int pixelScale = Mathf.Clamp(_ditherPixelScale, 1, 4);
@@ -533,7 +542,7 @@ namespace UPlayGround.Components
             {
                 Debug.LogError(
                     "[ActorCameraProximityDither] " +
-                    "CameraDitherNoise 텍스처를 불러오지 못했습니다.",
+                    "CameraBlueNoise 텍스처를 불러오지 못했습니다.",
                     this);
                 return;
             }
@@ -663,6 +672,9 @@ namespace UPlayGround.Components
         private void ResolveCamera()
         {
             _camera = Camera.main;
+            _cameraData = null;
+            if (_playerFade != null && _camera != null)
+                _camera.TryGetComponent(out _cameraData);
         }
 
         private void UpdateOutlineLod(Vector3 cameraPosition)
@@ -984,28 +996,19 @@ namespace UPlayGround.Components
                 material.SetKeyword(keyword, enabled);
         }
 
-        private void UpdateDitherPixelScale()
+        private void UpdateDitherTexture()
         {
-            if (!_runtimePrepared)
-                return;
-
             int pixelScale = Mathf.Clamp(_ditherPixelScale, 1, 4);
-            if (_appliedDitherPixelScale == pixelScale)
+            if (!_runtimePrepared || _appliedDitherPixelScale == pixelScale)
                 return;
-
-            Texture2D ditherTexture = GetDitherTexture(pixelScale);
-            if (ditherTexture == null)
+            var texture = GetDitherTexture(pixelScale);
+            if (texture == null)
                 return;
-
-            foreach (RuntimeMaterialInfo runtimeInfo in _runtimeMaterials)
-            {
-                if (runtimeInfo?.Material != null)
-                    runtimeInfo.Material.SetTexture(DitherTexID, ditherTexture);
-            }
-
+            foreach (var runtime in _runtimeMaterials)
+                if (runtime.Material != null)
+                    runtime.Material.SetTexture(DitherTexID, texture);
             _appliedDitherPixelScale = pixelScale;
         }
-
         private static Texture2D GetDitherTexture(int pixelScale)
         {
             pixelScale = Mathf.Clamp(pixelScale, 1, 4);
@@ -1015,19 +1018,16 @@ namespace UPlayGround.Components
                 cachedTexture != null)
                 return cachedTexture;
 
-            if (_ditherTexture == null)
-                _ditherTexture =
-                    Resources.Load<Texture2D>(DitherResourcePath);
-
-            if (_ditherTexture == null)
+            TextAsset noise = Resources.Load<TextAsset>(DitherResourcePath);
+            if (noise == null)
                 return null;
 
-            Color32[] sourcePixels = _ditherTexture.GetPixels32();
-            byte[] sourceThresholds = BuildDitherThresholds(sourcePixels);
-            int sourceWidth = _ditherTexture.width;
-            int sourceHeight = _ditherTexture.height;
-            int scaledWidth = sourceWidth * pixelScale;
-            int scaledHeight = sourceHeight * pixelScale;
+            // 미리 계산한 순환 블루노이즈 순위표를 모든 캐릭터 재질에서 공유한다.
+            var sourceThresholds = noise.GetData<byte>();
+            if (sourceThresholds.Length != NoiseSize * NoiseSize)
+                return null;
+            int scaledWidth = NoiseSize * pixelScale;
+            int scaledHeight = NoiseSize * pixelScale;
             var scaledPixels = new byte[scaledWidth * scaledHeight];
             for (int y = 0; y < scaledHeight; y++)
             {
@@ -1036,7 +1036,7 @@ namespace UPlayGround.Components
                 {
                     int sourceX = x / pixelScale;
                     scaledPixels[y * scaledWidth + x] =
-                        sourceThresholds[sourceY * sourceWidth + sourceX];
+                        sourceThresholds[sourceY * NoiseSize + sourceX];
                 }
             }
 
@@ -1048,7 +1048,7 @@ namespace UPlayGround.Components
                 true)
             {
                 name =
-                    $"{_ditherTexture.name} Pixel Scale {pixelScale}",
+                    $"{noise.name} Pixel Scale {pixelScale}",
                 filterMode = FilterMode.Point,
                 wrapMode = TextureWrapMode.Repeat,
                 hideFlags = HideFlags.DontSave
@@ -1057,44 +1057,6 @@ namespace UPlayGround.Components
             scaledTexture.Apply(false, true);
             ScaledDitherTextures[pixelScale] = scaledTexture;
             return scaledTexture;
-        }
-
-        private static byte[] BuildDitherThresholds(Color32[] sourcePixels)
-        {
-            // 생성 이미지의 명암 분포는 확률 분포가 아니다. 밝기 순위를 균등한 8비트
-            // 임계값으로 바꿔 visibility 0.5가 실제로 절반의 픽셀을 남기도록 한다.
-            var nextRanks = new int[256];
-            var indices = new int[sourcePixels.Length];
-            for (int i = 0; i < sourcePixels.Length; i++)
-            {
-                nextRanks[sourcePixels[i].r]++;
-                indices[i] = i;
-            }
-
-            int rank = 0;
-            for (int i = 0; i < nextRanks.Length; i++)
-            {
-                int count = nextRanks[i];
-                nextRanks[i] = rank;
-                rank += count;
-            }
-
-            // 동률 픽셀을 행 순서대로 나누면 가로 띠가 생긴다. 고정 시드로 분산하며
-            // UnityEngine.Random 상태나 매 프레임의 패턴에는 영향을 주지 않는다.
-            var random = new System.Random(0);
-            for (int i = indices.Length - 1; i > 0; i--)
-            {
-                int other = random.Next(i + 1);
-                (indices[i], indices[other]) = (indices[other], indices[i]);
-            }
-
-            var thresholds = new byte[sourcePixels.Length];
-            for (int i = 0; i < indices.Length; i++)
-            {
-                int index = indices[i];
-                thresholds[index] = (byte)(nextRanks[sourcePixels[index].r]++ * 256 / indices.Length);
-            }
-            return thresholds;
         }
 
         private void RestoreOriginalMaterials()

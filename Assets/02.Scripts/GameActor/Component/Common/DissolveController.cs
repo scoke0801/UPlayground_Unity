@@ -21,11 +21,10 @@ namespace UPlayGround.Components
         private struct MaterialSlotInfo
         {
             public Material originalMaterial;
-            public Texture baseMap;
-            public Texture mainTex;
-            public bool isParticleMaterial;
+            public bool supportsSurfaceDissolve;
+            public bool isProjectedShadow;
+            public Shader surfaceVariant;
             public bool supportsLilToonDissolve;
-            public Vector4 originalDissolveParams;
         }
 
         private struct RuntimeMaterialInfo
@@ -35,6 +34,8 @@ namespace UPlayGround.Components
             public Vector4 lilToonDissolvePosition;
             public float lilToonStartRange;
             public float lilToonEndRange;
+            public float lilToonBlur;
+            public bool isProjectedShadow;
         }
         
         private const string DissolveMaterialAddress = "DissolveMaterial";
@@ -47,6 +48,12 @@ namespace UPlayGround.Components
         private static readonly int UseActorDissolveID = Shader.PropertyToID("_UseActorDissolve");
         private static readonly int BaseMapID = Shader.PropertyToID("_BaseMap");
         private static readonly int MainTexID = Shader.PropertyToID("_MainTex");
+        private static readonly int ColorMapID = Shader.PropertyToID("_ColorMap");
+        private static readonly int BaseColorID = Shader.PropertyToID("_BaseColor");
+        private static readonly int ColorID = Shader.PropertyToID("_Color");
+        private static readonly int InvisibleID = Shader.PropertyToID("_Invisible");
+        private static readonly int FakeShadowVectorID = Shader.PropertyToID("_FakeShadowVector");
+        private static readonly int BaseID = Shader.PropertyToID("_Base");
         private static readonly int LilDissolveParamsID = Shader.PropertyToID("_DissolveParams");
         private static readonly int LilDissolvePosID = Shader.PropertyToID("_DissolvePos");
         private static readonly int LilDissolveColorID = Shader.PropertyToID("_DissolveColor");
@@ -65,6 +72,9 @@ namespace UPlayGround.Components
         private static Material _dissolveSourceMaterial;
         private static bool _isDissolveMaterialLoading;
         private static Shader _lilToonCutoutShader;
+        private static Shader _litSurfaceShader;
+        private static Shader _stoneSurfaceShader;
+        private static Shader _propSurfaceShader;
         private static bool _reportedMissingLilToonCutoutShader;
 
         [Header("lilToon Dissolve")]
@@ -153,6 +163,8 @@ namespace UPlayGround.Components
         public void InitializeRendererData()
         {
             _rendererInfos.Clear();
+            bool hasSurfaceVariant = false;
+            bool hasLilToon = false;
 
             foreach (var r in GetComponentsInChildren<Renderer>())
             {
@@ -173,13 +185,15 @@ namespace UPlayGround.Components
                     slots[i] = new MaterialSlotInfo
                     {
                         originalMaterial = material,
-                        baseMap = GetTextureIfExists(material, BaseMapID),
-                        mainTex = GetTextureIfExists(material, MainTexID),
-                        isParticleMaterial = false,
-                        supportsLilToonDissolve = supportsLilToonDissolve,
-                        originalDissolveParams = supportsLilToonDissolve ? material.GetVector(LilDissolveParamsID) : Vector4.zero
+                        supportsSurfaceDissolve = SupportsSurfaceDissolve(material),
+                        isProjectedShadow = material != null && material.HasProperty(FakeShadowVectorID)
+                            && material.HasProperty(InvisibleID) && !supportsLilToonDissolve,
+                        surfaceVariant = ResolveSurfaceVariant(material),
+                        supportsLilToonDissolve = supportsLilToonDissolve
                     };
 
+                    hasSurfaceVariant |= slots[i].surfaceVariant != null;
+                    hasLilToon |= supportsLilToonDissolve;
                     if (material != null)
                         hasRenderableSlot = true;
                 }
@@ -192,6 +206,13 @@ namespace UPlayGround.Components
                     originalSharedMaterials = sharedMaterials,
                     slots = slots
                 });
+            }
+
+            // 장비가 섞인 모델도 교대·등장 순간에 본체의 배칭 경로가 달라지지 않게 한다.
+            if (hasSurfaceVariant && hasLilToon)
+            {
+                _surfaceProperties ??= new MaterialPropertyBlock();
+                SetSurfaceDissolveProgress(0f);
             }
         }
         
@@ -259,7 +280,7 @@ namespace UPlayGround.Components
             if (_rendererInfos.Count == 0)
                 InitializeRendererData();
 
-            if (!TryGetSurfaceDeathBounds(out _))
+            if (!TryGetSurfaceDeathBounds(out _, requireAll: false))
                 return;
 
             // 사망 순간에 SRP Batcher 경로가 바뀌면 진행도 0에서도 명암이 달라질 수 있다.
@@ -283,10 +304,37 @@ namespace UPlayGround.Components
             return true;
         }
 
-        private bool TryGetSurfaceDeathBounds(out Bounds bounds)
+        // 원본의 조명·텍스처·발광 계산을 유지하는 변형만 연결한다.
+        private static Shader ResolveSurfaceVariant(Material material)
+        {
+            if (material == null || material.shader == null)
+                return null;
+
+            switch (material.shader.name)
+            {
+                case "Universal Render Pipeline/Lit":
+                    return _litSurfaceShader ??= Resources.Load<Shader>("Rendering/ActorLitDissolve");
+                case "Shader Graphs/Stone_Golem_ShaderGraph":
+                    return _stoneSurfaceShader ??= Resources.Load<Shader>("Rendering/ActorStoneDissolve");
+                case "Polyart/Dreamscape/Props":
+                    return _propSurfaceShader ??= Resources.Load<Shader>("Rendering/ActorPropDissolve");
+                default:
+                    return null;
+            }
+        }
+
+        private static bool SupportsSurfaceDissolve(Material material)
+        {
+            return material != null && material.HasProperty(ActorDissolveID) &&
+                   (material.shader == _litSurfaceShader || material.shader == _stoneSurfaceShader || material.shader == _propSurfaceShader ||
+                    (material.HasProperty(UseActorDissolveID) && material.GetFloat(UseActorDissolveID) >= 0.5f));
+        }
+
+        private bool TryGetSurfaceDeathBounds(out Bounds bounds, bool requireAll = true)
         {
             bounds = default;
             bool hasBounds = false;
+            bool hasSurface = false;
             foreach (var info in _rendererInfos)
             {
                 var renderer = info.renderer;
@@ -296,8 +344,9 @@ namespace UPlayGround.Components
                 renderer.GetSharedMaterials(_surfaceMaterials);
                 foreach (var material in _surfaceMaterials)
                 {
-                    if (material != null &&
-                        (!material.HasProperty(UseActorDissolveID) || material.GetFloat(UseActorDissolveID) < 0.5f))
+                    if (SupportsSurfaceDissolve(material))
+                        hasSurface = true;
+                    else if (requireAll && material != null)
                         return false;
                 }
 
@@ -308,7 +357,7 @@ namespace UPlayGround.Components
                 hasBounds = true;
             }
 
-            return hasBounds;
+            return hasBounds && hasSurface;
         }
 
         private IEnumerator SurfaceDeathDissolveRoutine(float duration)
@@ -412,12 +461,7 @@ namespace UPlayGround.Components
             StopAllCoroutines();
             StopSurfaceDeathDissolve();
 
-            if (_rendererInfos.Count > 0 && _dissolveSourceMaterial != null)
-            {
-                PrepareDissolveMaterials(assignToRenderers: true);
-                SetDissolveAmount(1f);
-            }
-            else if (_rendererInfos.Count > 0 && HasLilToonDissolveSlots())
+            if (_rendererInfos.Count > 0)
             {
                 PrepareDissolveMaterials(assignToRenderers: true);
                 SetDissolveAmount(1f);
@@ -440,7 +484,7 @@ namespace UPlayGround.Components
                 waitTime += Time.unscaledDeltaTime;
                 if (waitTime > 1.5f)
                 {
-                    if (!HasLilToonDissolveSlots())
+                    if (!HasNativeDissolveSlots())
                     {
                         Debug.LogWarning("[DissolveController] DissolveMaterial 로드 지연/실패 — 즉시 파괴 처리.");
                         onComplete?.Invoke();
@@ -448,7 +492,7 @@ namespace UPlayGround.Components
                         yield break;
                     }
 
-                    Debug.LogWarning("[DissolveController] DissolveMaterial 로드 지연/실패 — lilToon 슬롯만 디졸브 처리.");
+                    Debug.LogWarning("[DissolveController] DissolveMaterial 로드 지연/실패 — 자체 지원 슬롯만 디졸브 처리.");
                     break;
                 }
                 yield return null;
@@ -488,7 +532,7 @@ namespace UPlayGround.Components
                 waitTime += Time.unscaledDeltaTime;
                 if (waitTime > 1.5f)
                 {
-                    if (!HasLilToonDissolveSlots())
+                    if (!HasNativeDissolveSlots())
                     {
                         Debug.LogWarning("[DissolveController] DissolveMaterial 로드 지연/실패 — 즉시 노출 처리.");
                         ResetDissolve();
@@ -496,17 +540,14 @@ namespace UPlayGround.Components
                         yield break;
                     }
 
-                    Debug.LogWarning("[DissolveController] DissolveMaterial 로드 지연/실패 — lilToon 슬롯만 리빌 처리.");
+                    Debug.LogWarning("[DissolveController] DissolveMaterial 로드 지연/실패 — 자체 지원 슬롯만 리빌 처리.");
                     break;
                 }
                 yield return null;
             }
 
             if (!_isDissolvePrepared)
-                PrepareDissolveMaterials(assignToRenderers: true);
-            else
-                ApplyPreparedMaterials();
-
+                PrepareDissolveMaterials(assignToRenderers: false);
             RestoreOriginalSharedMaterials(enableRenderers: true);
             ApplyPreparedMaterials();
             SetDissolveAmount(1f);
@@ -547,9 +588,35 @@ namespace UPlayGround.Components
                         continue;
                     }
 
-                    if (slot.isParticleMaterial)
+                    if (slot.supportsSurfaceDissolve)
                     {
                         mats[i] = slot.originalMaterial;
+                        continue;
+                    }
+
+                    if (slot.surfaceVariant != null)
+                    {
+                        var surface = new Material(slot.originalMaterial);
+                        DetachMaterialVariant(surface);
+                        surface.shader = slot.surfaceVariant;
+                        if (slot.surfaceVariant == _propSurfaceShader)
+                        {
+                            surface.SetFloat("_AlphaClip", 1f);
+                            surface.EnableKeyword("_ALPHATEST_ON");
+                        }
+                        mats[i] = surface;
+                        _instancedMaterials.Add(surface);
+                        continue;
+                    }
+
+                    // 얼굴 스텐실에 곱하는 그림자를 불투명 메시로 바꾸면 앞머리가 한 겹 더 생긴다.
+                    if (slot.isProjectedShadow)
+                    {
+                        var shadow = new Material(slot.originalMaterial);
+                        DetachMaterialVariant(shadow);
+                        mats[i] = shadow;
+                        _instancedMaterials.Add(shadow);
+                        _runtimeMaterialInfos.Add(new RuntimeMaterialInfo { material = shadow, isProjectedShadow = true });
                         continue;
                     }
 
@@ -565,9 +632,9 @@ namespace UPlayGround.Components
 
                     mats[i] = instance;
                     _instancedMaterials.Add(instance);
-                    GetLilToonRange(info.renderer, globalStartRange, globalEndRange, out float startRange, out float endRange, out Vector4 dissolvePosition);
+                    GetLilToonRange(info.renderer, globalStartRange, globalEndRange, out float startRange, out float endRange, out Vector4 dissolvePosition, out float blur);
                     if (slot.supportsLilToonDissolve)
-                        SetLilToonDissolve(instance, startRange, dissolvePosition);
+                        SetLilToonDissolve(instance, startRange, dissolvePosition, blur);
 
                     _runtimeMaterialInfos.Add(new RuntimeMaterialInfo
                     {
@@ -575,14 +642,16 @@ namespace UPlayGround.Components
                         supportsLilToonDissolve = slot.supportsLilToonDissolve,
                         lilToonDissolvePosition = dissolvePosition,
                         lilToonStartRange = startRange,
-                        lilToonEndRange = endRange
+                        lilToonEndRange = endRange,
+                        lilToonBlur = blur
                     });
                 }
 
                 _preparedMaterialSets[info.renderer] = mats;
-                if (assignToRenderers)
-                    info.renderer.sharedMaterials = mats;
             }
+
+            if (assignToRenderers)
+                ApplyPreparedMaterials();
 
             _isDissolvePrepared = !HasFallbackDissolveSlots() || _dissolveSourceMaterial != null;
         }
@@ -591,10 +660,16 @@ namespace UPlayGround.Components
         {
             foreach (var pair in _preparedMaterialSets)
             {
-                if (pair.Key == null || pair.Value == null)
-                    continue;
+                if (pair.Key != null && pair.Value != null)
+                    pair.Key.sharedMaterials = pair.Value;
+            }
 
-                pair.Key.sharedMaterials = pair.Value;
+            // 혼합 재질은 지원 슬롯의 표면을 유지하고 나머지 슬롯만 교체한다.
+            if (TryGetSurfaceDeathBounds(out var bounds, requireAll: false))
+            {
+                _surfaceProperties ??= new MaterialPropertyBlock();
+                _surfaceDissolve = new Vector4(0f, bounds.min.y, 1f / Mathf.Max(bounds.size.y, 0.01f), 0f);
+                _surfaceDissolveActive = true;
             }
         }
 
@@ -614,6 +689,11 @@ namespace UPlayGround.Components
 
         private void RestoreOriginalMaterialsAndReleaseInstances()
         {
+            if (_surfaceDissolveActive)
+            {
+                SetSurfaceDissolveProgress(0f);
+                _surfaceDissolveActive = false;
+            }
             RestoreOriginalSharedMaterials();
             ReleaseInstancedMaterials();
             _preparedMaterialSets.Clear();
@@ -631,14 +711,21 @@ namespace UPlayGround.Components
 
         private void SetDissolveAmount(float amount)
         {   
+            if (_surfaceDissolveActive)
+                SetSurfaceDissolveProgress(amount);
+
             foreach (var info in _runtimeMaterialInfos)
             {
                 if (info.material == null) continue;
 
-                if (info.supportsLilToonDissolve)
+                if (info.isProjectedShadow)
+                {
+                    info.material.SetFloat(InvisibleID, amount >= 1f ? 1f : 0f);
+                }
+                else if (info.supportsLilToonDissolve)
                 {
                     float lilToonRange = Mathf.Lerp(info.lilToonStartRange, info.lilToonEndRange, amount);
-                    SetLilToonDissolve(info.material, lilToonRange, info.lilToonDissolvePosition);
+                    SetLilToonDissolve(info.material, lilToonRange, info.lilToonDissolvePosition, info.lilToonBlur);
                 }
                 else if (info.material.HasProperty(DissolveAmountID))
                 {
@@ -660,7 +747,6 @@ namespace UPlayGround.Components
             // 디졸브 키워드는 인스턴스 수명 동안 불변이므로 생성 시 1회만 활성화한다.
             EnableLilToonDissolveKeyword(instance);
 
-            SetLilToonDissolve(instance, _lilToonStartRange);
             if (instance.HasProperty(LilDissolveColorID))
                 instance.SetColor(LilDissolveColorID, _lilToonDissolveColor);
             ApplyLilToonDissolveNoise(instance);
@@ -675,129 +761,65 @@ namespace UPlayGround.Components
             if (!_useRendererBoundsRange)
                 return;
 
-            Vector3 direction = new Vector3(_lilToonDissolvePosition.x, _lilToonDissolvePosition.y, _lilToonDissolvePosition.z);
-            if (direction.sqrMagnitude <= 0.0001f)
-                direction = Vector3.up;
-
-            direction.Normalize();
-            bool hasBounds = false;
-            float minRange = float.PositiveInfinity;
-            float maxRange = float.NegativeInfinity;
+            Vector3 axis = GetDissolveAxis();
+            Vector3 extentAxis = new Vector3(Mathf.Abs(axis.x), Mathf.Abs(axis.y), Mathf.Abs(axis.z));
+            float min = float.PositiveInfinity;
+            float max = float.NegativeInfinity;
             foreach (var info in _rendererInfos)
             {
-                if (info.renderer == null || !HasLilToonDissolveSlot(info))
+                if (info.renderer == null)
                     continue;
 
-                if (!TryGetLocalBounds(info.renderer, out var bounds))
-                    continue;
-
-                EncapsulateProjectedBounds(info.renderer, bounds, direction, ref minRange, ref maxRange);
-                hasBounds = true;
+                Bounds bounds = info.renderer.bounds;
+                float center = Vector3.Dot(bounds.center, axis);
+                float extent = Vector3.Dot(bounds.extents, extentAxis);
+                min = Mathf.Min(min, center - extent);
+                max = Mathf.Max(max, center + extent);
             }
 
-            if (!hasBounds)
+            if (min >= max)
                 return;
 
             float padding = Mathf.Max(0f, _lilToonRangePadding + _lilToonBlur);
-            startRange = minRange - padding;
-            endRange = maxRange + padding;
-
-            if (Mathf.Approximately(startRange, endRange))
-                endRange = startRange + 0.01f;
+            startRange = min - padding;
+            endRange = max + padding;
         }
 
-        private void GetLilToonRange(Renderer renderer, float globalStartRange, float globalEndRange, out float startRange, out float endRange, out Vector4 dissolvePosition)
+        private Vector3 GetDissolveAxis()
+        {
+            Vector3 direction = _lilToonDissolvePosition;
+            return direction.sqrMagnitude > 0.0001f ? direction.normalized : Vector3.up;
+        }
+
+        private void GetLilToonRange(Renderer renderer, float globalStartRange, float globalEndRange,
+            out float startRange, out float endRange, out Vector4 dissolvePosition, out float blur)
         {
             startRange = _lilToonStartRange;
             endRange = _lilToonEndRange;
             dissolvePosition = _lilToonDissolvePosition;
+            blur = _lilToonBlur;
             if (!_useRendererBoundsRange || renderer == null)
                 return;
 
-            Vector3 rootDirection = new Vector3(_lilToonDissolvePosition.x, _lilToonDissolvePosition.y, _lilToonDissolvePosition.z);
-            if (rootDirection.sqrMagnitude <= 0.0001f)
-                rootDirection = Vector3.up;
-
-            rootDirection.Normalize();
-            Vector3 rendererOriginInRoot = transform.InverseTransformPoint(renderer.transform.TransformPoint(Vector3.zero));
-            float offset = Vector3.Dot(rendererOriginInRoot, rootDirection);
-            Vector3 coefficient = new Vector3(
-                Vector3.Dot(transform.InverseTransformPoint(renderer.transform.TransformPoint(Vector3.right)), rootDirection) - offset,
-                Vector3.Dot(transform.InverseTransformPoint(renderer.transform.TransformPoint(Vector3.up)), rootDirection) - offset,
-                Vector3.Dot(transform.InverseTransformPoint(renderer.transform.TransformPoint(Vector3.forward)), rootDirection) - offset);
-
-            float scale = coefficient.magnitude;
-            if (scale <= 0.0001f)
+            // 스키닝 후 정점은 루트 본 기준이다. 장비와 몸체에 같은 월드 절단면을 투영한다.
+            Matrix4x4 matrix = renderer is SkinnedMeshRenderer skin && skin.rootBone != null
+                ? skin.rootBone.localToWorldMatrix
+                : renderer.localToWorldMatrix;
+            Vector3 axis = GetDissolveAxis();
+            Vector3 normal = matrix.transpose.MultiplyVector(axis);
+            float scale = normal.magnitude;
+            if (scale <= 0.000001f)
                 return;
 
-            Vector3 localDirection = coefficient / scale;
-            dissolvePosition = new Vector4(localDirection.x, localDirection.y, localDirection.z, _lilToonDissolvePosition.w);
+            float offset = Vector3.Dot(matrix.GetColumn(3), axis);
+            dissolvePosition = normal / scale;
+            dissolvePosition.w = _lilToonDissolvePosition.w;
             startRange = (globalStartRange - offset) / scale;
             endRange = (globalEndRange - offset) / scale;
-
-            if (Mathf.Approximately(startRange, endRange))
-                endRange = startRange + 0.01f;
+            blur = Mathf.Max(0.000001f, _lilToonBlur / scale);
         }
 
-        private void EncapsulateProjectedBounds(Renderer renderer, Bounds bounds, Vector3 direction, ref float minRange, ref float maxRange)
-        {
-            Vector3 center = bounds.center;
-            Vector3 extents = bounds.extents;
-            for (int x = -1; x <= 1; x += 2)
-            {
-                for (int y = -1; y <= 1; y += 2)
-                {
-                    for (int z = -1; z <= 1; z += 2)
-                    {
-                        Vector3 localCorner = center + Vector3.Scale(extents, new Vector3(x, y, z));
-                        Vector3 rootCorner = transform.InverseTransformPoint(renderer.transform.TransformPoint(localCorner));
-                        float projected = Vector3.Dot(rootCorner, direction);
-                        minRange = Mathf.Min(minRange, projected);
-                        maxRange = Mathf.Max(maxRange, projected);
-                    }
-                }
-            }
-        }
-
-        private static bool HasLilToonDissolveSlot(RendererInfo info)
-        {
-            if (info.slots == null)
-                return false;
-
-            foreach (var slot in info.slots)
-            {
-                if (slot.originalMaterial != null && !slot.isParticleMaterial && slot.supportsLilToonDissolve)
-                    return true;
-            }
-
-            return false;
-        }
-
-        private static bool TryGetLocalBounds(Renderer renderer, out Bounds bounds)
-        {
-            bounds = default;
-            if (renderer is SkinnedMeshRenderer skinnedRenderer)
-            {
-                bounds = skinnedRenderer.localBounds;
-                return true;
-            }
-
-            var meshFilter = renderer.GetComponent<MeshFilter>();
-            if (meshFilter != null && meshFilter.sharedMesh != null)
-            {
-                bounds = meshFilter.sharedMesh.bounds;
-                return true;
-            }
-
-            return false;
-        }
-
-        private void SetLilToonDissolve(Material material, float range)
-        {
-            SetLilToonDissolve(material, range, _lilToonDissolvePosition);
-        }
-
-        private void SetLilToonDissolve(Material material, float range, Vector4 dissolvePosition)
+        private void SetLilToonDissolve(Material material, float range, Vector4 dissolvePosition, float blur)
         {
             // 키워드 활성화는 머티리얼 인스턴스 생성 시 1회만 수행한다(CreateLilToonDissolveInstance).
             // 이 메서드는 디졸브 진행 중 매 프레임 호출되므로 여기서 키워드를 만지면 헛수고가 반복된다.
@@ -813,7 +835,7 @@ namespace UPlayGround.Components
                 _lilToonDissolveMode,
                 _lilToonDissolveShape,
                 range,
-                _lilToonBlur));
+                blur));
 
             if (material.HasProperty(LilDissolvePosID))
                 material.SetVector(LilDissolvePosID, dissolvePosition);
@@ -847,8 +869,17 @@ namespace UPlayGround.Components
 
         private void ApplyLilToonDissolveNoise(Material material)
         {
-            if (!_overrideLilToonDissolveNoise || material == null)
+            if (material == null)
                 return;
+
+            // 마스크가 없으면 Multi의 기본 샘플이 작은 장비 전체의 절단면을 밀어낸다.
+            if (!_overrideLilToonDissolveNoise)
+            {
+                if (material.HasProperty(LilDissolveNoiseStrengthID) &&
+                    (!material.HasTexture(LilDissolveNoiseMaskID) || material.GetTexture(LilDissolveNoiseMaskID) == null))
+                    material.SetFloat(LilDissolveNoiseStrengthID, 0f);
+                return;
+            }
 
             if (material.HasProperty(LilDissolveNoiseMaskID))
                 material.SetTexture(LilDissolveNoiseMaskID, _lilToonDissolveNoiseMask);
@@ -866,11 +897,19 @@ namespace UPlayGround.Components
                 return null;
 
             var instance = new Material(_dissolveSourceMaterial);
-            if (slot.baseMap != null && instance.HasProperty(BaseMapID))
-                instance.SetTexture(BaseMapID, slot.baseMap);
+            var source = slot.originalMaterial;
+            int map = source.HasTexture(BaseMapID) && source.GetTexture(BaseMapID) != null ? BaseMapID
+                : source.HasTexture(ColorMapID) ? ColorMapID : MainTexID;
+            if (source.HasTexture(map) && instance.HasTexture(BaseMapID))
+            {
+                instance.SetTexture(BaseMapID, source.GetTexture(map));
+                instance.SetTextureScale(BaseMapID, source.GetTextureScale(map));
+                instance.SetTextureOffset(BaseMapID, source.GetTextureOffset(map));
+            }
 
-            if (slot.mainTex != null && instance.HasProperty(MainTexID))
-                instance.SetTexture(MainTexID, slot.mainTex);
+            int tint = source.HasColor(BaseColorID) ? BaseColorID : source.HasColor(ColorID) ? ColorID : BaseID;
+            if (source.HasColor(tint) && instance.HasColor(BaseColorID))
+                instance.SetColor(BaseColorID, source.GetColor(tint));
 
             if (instance.HasProperty(LilDissolveColorID))
                 instance.SetColor(LilDissolveColorID, _lilToonDissolveColor);
@@ -892,11 +931,40 @@ namespace UPlayGround.Components
                 return;
             }
 
+            // 이미 알파 처리가 있는 변형은 원래의 블렌딩과 외곽선을 유지한다.
+            string shaderName = sourceMaterial.shader.name;
+            if (shaderName.Contains("Cutout") || shaderName.Contains("Transparent"))
+                return;
+
+            // Multi는 원래 셰이더의 키워드로 전환한다. 불투명 재질의 텍스처 알파는
+            // 별도 마스크 데이터일 수 있어 디졸브 전의 불투명도를 먼저 복원한다.
+            if (shaderName == "_lil/lilToonMulti" || shaderName == "Hidden/lilToonMultiOutline")
+            {
+                if (material.GetFloat(TransparentModeID) == 0f)
+                {
+                    ApplyCutoutRenderState(material, _fallbackTransparentMode);
+                    material.DisableKeyword("UNITY_UI_CLIP_RECT");
+                    material.EnableKeyword("UNITY_UI_ALPHACLIP");
+                    material.EnableKeyword("_COLOROVERLAY_ON");
+                    KeepOpaqueAlpha(material);
+                }
+                return;
+            }
+
             Shader cutoutShader = ResolveLilToonCutoutShader(sourceMaterial);
             if (cutoutShader != null)
                 material.shader = cutoutShader;
 
             ApplyCutoutRenderState(material, _fallbackTransparentMode);
+            if (shaderName == "lilToon")
+                KeepOpaqueAlpha(material);
+        }
+
+        private static void KeepOpaqueAlpha(Material material)
+        {
+            material.SetFloat("_AlphaMaskMode", 1f);
+            material.SetFloat("_AlphaMaskScale", 0f);
+            material.SetFloat("_AlphaMaskValue", 1f);
         }
 
         private bool TryGetProfileRule(Material material, out LilToonDissolveShaderConversionProfile.ShaderConversionRule rule)
@@ -1027,7 +1095,8 @@ namespace UPlayGround.Components
                 if (info.slots == null) continue;
                 foreach (var slot in info.slots)
                 {
-                    if (slot.originalMaterial != null && !slot.isParticleMaterial && !slot.supportsLilToonDissolve)
+                    if (slot.originalMaterial != null && !slot.isProjectedShadow && slot.surfaceVariant == null &&
+                        !slot.supportsSurfaceDissolve && !slot.supportsLilToonDissolve)
                         return true;
                 }
             }
@@ -1035,14 +1104,15 @@ namespace UPlayGround.Components
             return false;
         }
 
-        private bool HasLilToonDissolveSlots()
+        private bool HasNativeDissolveSlots()
         {
             foreach (var info in _rendererInfos)
             {
                 if (info.slots == null) continue;
                 foreach (var slot in info.slots)
                 {
-                    if (slot.originalMaterial != null && !slot.isParticleMaterial && slot.supportsLilToonDissolve)
+                    if (slot.originalMaterial != null && (slot.surfaceVariant != null ||
+                        slot.supportsSurfaceDissolve || slot.supportsLilToonDissolve))
                         return true;
                 }
             }
@@ -1062,21 +1132,6 @@ namespace UPlayGround.Components
             }
 
             return false;
-        }
-
-        private Texture GetTextureIfExists(Material material, int propertyId)
-        {
-            foreach (var current in EnumerateMaterialAndParents(material))
-            {
-                if (current == null || !current.HasProperty(propertyId))
-                    continue;
-
-                var texture = current.GetTexture(propertyId);
-                if (texture != null)
-                    return texture;
-            }
-
-            return null;
         }
 
         private static IEnumerable<Material> EnumerateMaterialAndParents(Material material)

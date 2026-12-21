@@ -112,7 +112,7 @@ Material:
     - _ShadowKeyRetention: 1
     - _Smoothness: 0.65
     - _SrcBlend: 1
-    - _UseActorDissolve: 0
+    - _UseActorDissolve: 1
     - _UseFabric: 0
     - _UseFringe: 0
     - _UseInk: 0

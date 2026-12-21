@@ -15,7 +15,9 @@
     "Kybernetik.Animancer",
     "KinematicCharacterController",
     "MotionWarping.Runtime",
-    "WeaponTrail"
+    "WeaponTrail",
+    "Unity.RenderPipelines.Universal.Runtime",
+    "Unity.RenderPipelines.Core.Runtime"
   ],
   "autoReferenced": true
 }

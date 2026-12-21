@@ -92,6 +92,7 @@
 
 - **모든 보상은 쓸 데가 있어야 한다.** 쓸 데 없는 아이템을 주면 보상이 아니라 인벤토리 부담이다.
 - 새 아이템을 추가할 때 **획득처와 소비처를 동시에 만든다.** 한쪽만 있으면 미완성이다.
+- 같은 종류의 소모품은 `ConsumableSO.cooldownGroup`에 같은 계열 에셋을 연결한다. 회복 물약은 [물약 계열](../../10.Datas/Item/HealingPotionCooldown.asset), 음식은 [음식 계열](../../10.Datas/Item/FoodCooldown.asset)을 쓴다. 초 단위 대기시간은 계열 에셋에서 한 번만 조정한다. 별도 계열은 `ConsumableCooldownGroupSO`를 만들어 연결하고, 아이템별로만 제한할 때는 계열을 비워 `cooldownDuration`을 사용한다.
 - 성장·해금·소비 재화는 성격이 다르다. 섞어서 주지 않는다.
 
 ### 4.5 플레이어 노출 텍스트

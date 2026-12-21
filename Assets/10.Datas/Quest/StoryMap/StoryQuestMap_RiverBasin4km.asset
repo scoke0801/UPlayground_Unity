@@ -1,0 +1,365 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 230f1ec1dc66453a9e20d1eac24f94b3, type: 3}
+  m_Name: StoryQuestMap_RiverBasin4km
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.StoryMap.StoryQuestMapProfileSO
+  mapId: RiverBasin4km
+  worldScenePath: Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity
+  minimap: {fileID: 11400000, guid: e575c1f5e6d9a4441af49c36a204ec98, type: 2}
+  placementSource: {fileID: 11400000, guid: 64ee95a9ee24905458abd1af65ae1973, type: 2}
+  mismatchDistance: 700
+  htmlExportPath: docs/work-status/river-basin-story-quest-map.html
+  segments:
+  - number: 1
+    title: "출발"
+    regions: "시작의 마을 · 큰길 · 동굴 · 성채 길드"
+  - number: 2
+    title: "길 위의 이름"
+    regions: "서부 숲 · 남부 항구 · 채석장 · 동쪽 물가"
+  - number: 3
+    title: "왕의 부탁"
+    regions: "성채 알현 · 지하 갱도 · 동부 사막"
+  - number: 4
+    title: "불어난 물"
+    regions: "북부 늪 · 섬"
+  - number: 5
+    title: "닫힌 문"
+    regions: "설산 폐성 · 시작의 마을"
+  entries:
+  - questId: quest_main_river_basin_prepare
+    title:
+    kind: 0
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 2
+    note: "라온 새 슬롯에서 우물가~경비병을 패드로 진행했다. 아린 슬롯과 이어하기는 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-story-writing.md
+  - questId: quest_main_river_basin_road
+    title:
+    kind: 0
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 2
+    note: "첫 굽이 전투, 릴리 구조·합류, 길드 보고까지 격리 Play(위치 이동·레벨 조정 보조 포함). 보조 없는 완주는 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-onboarding-flow.md
+  - questId: quest_sub_river_basin_pet_parcel
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 2
+    note: "라온 새 슬롯·아린 격리 실행으로 반납까지 확인. 보조 없는 완주는 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-onboarding-flow.md
+  - questId: quest_sub_river_basin_lakeside_life
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 1
+    note: "정적 검사와 보조 컴파일만 통과. EditMode·플레이 미수행."
+    docPath: docs/work-status/river-basin-story-writing.md
+  - questId: quest_sub_river_basin_fisher_swim
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 2
+    note: "격리 Play에서 패드로 완주, 저장 복원 확인. 키보드 수영 입력은 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-onboarding-flow.md
+  - questId: quest_sub_river_basin_camp_medicine
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 2
+    note: "격리 Play에서 정수 수급~제작 완료 확인. 길목 정리 뒤 추가 수급은 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-onboarding-flow.md
+  - questId: quest_sub_river_basin_carrier
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 2
+    note: "라온·아린·릴리 1등급 활공 착지와 저장 복원 확인. 체감은 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-onboarding-flow.md
+  - questId: quest_sub_river_basin_road_sign
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 1
+    note: "퀘스트 DB·그래프 정적 검사, EditMode 19/19. 실제 진행은 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-story-writing.md
+  - questId: quest_sub_river_basin_market_cargo
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 1
+    note: "정적 검사·EditMode 통과. 상태 문서의 완료 좌표는 성채 이동 전 값이다."
+    docPath: docs/work-status/river-basin-story-writing.md
+  - questId: quest_sub_river_basin_bridge
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 2
+    note: "막기 피해 0, 처치·저장 복원 확인(보조 포함). 보조 없는 완료는 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-onboarding-flow.md
+  - questId: quest_sub_river_basin_guild_fish
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 1
+    note: "길드 의뢰판 표시만 Unity Editor에서 확인. 수락~완료 플레이는 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-guild-quest-board.md
+  - questId: quest_sub_river_basin_guild_herb
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 1
+    note: "길드 의뢰판 표시만 Unity Editor에서 확인. 수락~완료 플레이는 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-guild-quest-board.md
+  - questId: quest_sub_river_basin_guild_wood
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 1
+    note: "길드 의뢰판 표시만 Unity Editor에서 확인. 수락~완료 플레이는 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-guild-quest-board.md
+  - questId: quest_sub_river_basin_island_net
+    title:
+    kind: 2
+    segment: 1
+    design: 3
+    anchorXZ: {x: 0, y: 0}
+    plannedBossActorId:
+    verification: 1
+    note: "씬 참조 확인. 실제 획득·저장 복원은 사용자 테스트 대기."
+    docPath: docs/work-status/river-basin-world.md
+  - questId: quest_main_rb_forest_stream
+    title: "끊긴 개울길"
+    kind: 0
+    segment: 2
+    design: 2
+    anchorXZ: {x: 1310, y: 2060}
+    plannedBossActorId: Boss_Dryad
+    verification: 0
+    note: "짐꾼 사정을 듣고 고목 분지의 상대를 쓰러뜨려 개울길을 되연다. 900 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_join_seola
+    title: "활을 든 길잡이 (설아)"
+    kind: 1
+    segment: 2
+    design: 2
+    anchorXZ: {x: 1252, y: 2200}
+    plannedBossActorId:
+    verification: 0
+    note: "의뢰형 합류. 인물·장소 짝은 가안이고 Voice Profile 미확정. 700 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_harbor_cargo
+    title: "부두에 남은 짐"
+    kind: 0
+    segment: 2
+    design: 2
+    anchorXZ: {x: 2790, y: 270}
+    plannedBossActorId:
+    verification: 0
+    note: "늦어진 짐의 이유를 찾아 부두 책임자와 출항편을 맞춘다. 900 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_join_hwarin
+    title: "약속한 짐 (화린)"
+    kind: 1
+    segment: 2
+    design: 2
+    anchorXZ: {x: 2700, y: 200}
+    plannedBossActorId:
+    verification: 0
+    note: "호송형 합류. 호송 진행·저장 복원 설계가 필요하다. 700 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_quarry_cart
+    title: "멈춘 수레"
+    kind: 0
+    segment: 2
+    design: 2
+    anchorXZ: {x: 3200, y: 2204}
+    plannedBossActorId:
+    verification: 0
+    note: "갈림길에서 멈춘 수레를 움직이게 할 길을 찾는다. 900 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_join_sera
+    title: "큰 칼의 값 (세라)"
+    kind: 1
+    segment: 2
+    design: 2
+    anchorXZ: {x: 3146, y: 2140}
+    plannedBossActorId:
+    verification: 0
+    note: "대치형 합류. 낙석 위험을 책임자에게 전하고 함께 길을 연다. 700 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_eastshore_tracks
+    title: "물가의 발자국"
+    kind: 0
+    segment: 2
+    design: 2
+    anchorXZ: {x: 3328, y: 1000}
+    plannedBossActorId:
+    verification: 0
+    note: "배회하는 큰 그리핀의 자취를 따라 물가 마을의 불안을 푼다. 배회 그리핀 개체는 아직 지정하지 않았다. 900 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_join_reine
+    title: "끝나지 않은 순찰 (레이네)"
+    kind: 1
+    segment: 2
+    design: 2
+    anchorXZ: {x: 3420, y: 1080}
+    plannedBossActorId:
+    verification: 0
+    note: "추적형 합류. 700 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_audience
+    title: "현장을 아는 사람 (왕 알현)"
+    kind: 0
+    segment: 3
+    design: 1
+    anchorXZ: {x: 2390, y: 1815}
+    plannedBossActorId:
+    verification: 0
+    note: "② 두 곳 이상과 한 사람의 소개로 열린다(조건 수치 미정). ③~⑤ 의뢰는 알현 뒤에 열린다."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_mine_route
+    title: "갱도의 옛 길"
+    kind: 0
+    segment: 3
+    design: 2
+    anchorXZ: {x: 3210, y: 2202}
+    plannedBossActorId: SpiderQueen_1
+    verification: 0
+    note: "옛 운반길을 열고 가장 깊은 곳의 거미 여왕을 쓰러뜨린다. 2,000 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_join_yura
+    title: "어둠 속의 두 칼 (유라)"
+    kind: 1
+    segment: 3
+    design: 2
+    anchorXZ: {x: 3170, y: 2174}
+    plannedBossActorId:
+    verification: 0
+    note: "구조형 합류. 1,300 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_desert_caravan
+    title: "모래 길 호송"
+    kind: 0
+    segment: 3
+    design: 2
+    anchorXZ: {x: 3632, y: 1512}
+    plannedBossActorId: Boss_Griffin
+    verification: 0
+    note: "사막 마을 수레를 지키고 둥지의 그리핀을 쓰러뜨린다. 2,000 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_join_myoryeong
+    title: "방패 뒤의 약속 (묘령)"
+    kind: 1
+    segment: 3
+    design: 2
+    anchorXZ: {x: 3664, y: 1472}
+    plannedBossActorId:
+    verification: 0
+    note: "대치형 합류. 1,300 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_marsh_water
+    title: "불어난 물길"
+    kind: 0
+    segment: 4
+    design: 1
+    anchorXZ: {x: 2008, y: 2710}
+    plannedBossActorId: Boss_SoulEater
+    verification: 0
+    note: "물막이를 되살리고 물가를 삼키는 상대를 쓰러뜨린다. 장면 미작성. 3,300 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_join_yeonhoa_myomyo
+    title: "둘이 읽는 물 (연화·묘묘)"
+    kind: 1
+    segment: 4
+    design: 4
+    anchorXZ: {x: 2085, y: 2688}
+    plannedBossActorId:
+    verification: 0
+    note: "합류 레벨 보정 정책이 정해지기 전에는 쓰지 않는다."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_island_guardian
+    title: "섬의 지킴이"
+    kind: 0
+    segment: 4
+    design: 1
+    anchorXZ: {x: 3380, y: 940}
+    plannedBossActorId: Boss_ForestWarden
+    verification: 0
+    note: "시나리오는 외곽 섬, 전역 배치 설계는 동안·남안·외곽 섬을 3328/1000에 묶었다. 실제 숲의 수호자는 서남쪽 호수 섬에 있다. 어느 섬인지 결정 필요. 5,300 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_main_rb_keep_gate
+    title: "눈 아래 닫힌 문"
+    kind: 0
+    segment: 5
+    design: 1
+    anchorXZ: {x: 3198, y: 3300}
+    plannedBossActorId: Boss_DarkKnight
+    verification: 0
+    note: "시나리오는 폐성 문 앞, 실제 다크나이트는 설산 본성 중앙 홀에 있다. 장면 미작성. 5,200 EXP."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  - questId: quest_join_friend
+    title: "다시 묻는 길 (소꿉친구)"
+    kind: 1
+    segment: 5
+    design: 4
+    anchorXZ: {x: 2300, y: 945}
+    plannedBossActorId:
+    verification: 0
+    note: "합류 레벨 보정 결정 대기. 우물가 소꿉친구는 선택하지 않은 주인공이다."
+    docPath: Assets/docs/design/content/RIVER_BASIN_QUEST_SCENARIO.md
+  pendingDecisions:
+  - "합류자·지역 짝, 사정, 지역 책임자 이름 확정 (시나리오 §14)"
+  - "합류 레벨 보정 정책. 정해지지 않으면 ④·⑤ 합류(연화·묘묘·소꿉친구)는 쓰지 않는다"
+  - "리안(채찍) 합류 지점 미배정"
+  - "알현 조건(② 두 곳 이상 + 소개)의 수치"
+  - "섬의 지킴이가 어느 섬인지, 마지막 상대가 폐성 문인지 본성 홀인지"
+  - "전역 콘텐츠 배치 설계 D1~D8 (드롭표·배치 레벨·재생성·휴식 지점)"
+  - "합류자별 초상화·모델 확인 → Voice Profile → 대사 원고"

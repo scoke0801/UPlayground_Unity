@@ -6,6 +6,7 @@ using UPlayGround.Data.Actor;
 using UPlayGround.Data.Path;
 using UPlayGround.Data.Quest;
 using UPlayGround.Data.Story;
+using UPlayGround.Data.World;
 using UPlayGround.Dialogue;
 using UPlayGround.FlowGraph;
 using UPlayGround.TriggerSystem;
@@ -230,9 +231,17 @@ namespace UPlayGround.Editor.Quest
             return signals;
         }
 
+        /// <summary>
+        /// 마커 지점 ID 집합. 런타임이 마커를 설치하는 경로(씬 마커, 씬 NPC, 영입 조우, 배치 레코드와 배치 프리팹 안 마커)는
+        /// 진행 지도와 같은 <see cref="QuestMarkerLocationIndex"/>로 모으고, 씬이 열려 있지 않아도 알 수 있는
+        /// NPC·영입 조우 데이터의 ID는 에셋에서 직접 더한다.
+        /// </summary>
         private static HashSet<string> CollectMarkerPoints()
         {
-            var points = new HashSet<string>();
+            string[] placementPaths = System.Array.ConvertAll(
+                AssetDatabase.FindAssets($"t:{nameof(WorldPlacementDataSO)}"),
+                AssetDatabase.GUIDToAssetPath);
+            HashSet<string> points = QuestMarkerLocationIndex.CollectLocationIds(placementPaths);
 
             foreach (NpcActorSO npc in LoadAll<NpcActorSO>())
             {
@@ -244,15 +253,6 @@ namespace UPlayGround.Editor.Quest
             {
                 if (!string.IsNullOrWhiteSpace(encounter.QuestMarkerLocationId))
                     points.Add(encounter.QuestMarkerLocationId);
-            }
-
-            MinimapMarkerRegistrar[] sceneMarkers = UnityEngine.Object.FindObjectsByType<MinimapMarkerRegistrar>(
-                FindObjectsInactive.Include,
-                FindObjectsSortMode.None);
-            foreach (MinimapMarkerRegistrar marker in sceneMarkers)
-            {
-                if (!string.IsNullOrWhiteSpace(marker.LocationId))
-                    points.Add(marker.LocationId);
             }
 
             return points;

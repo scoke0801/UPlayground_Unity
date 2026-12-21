@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#10151c;--panel:#161d26;--panel2:#1b2430;--line:#263241;--text:#e6edf3;--mute:#8b98a7;
+  --npc:#338ced;--inter:#00a888;--out:#dc3c3d;--seq:51,140,237}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);
+  font:14px/1.5 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+header{padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:19px;font-weight:700}
+.sub{color:var(--mute);font-size:12.5px;margin-top:2px}
+.tabs{display:flex;gap:4px;margin-top:12px}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:7px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--panel2);color:var(--text);border-color:#3b4a5e;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer}
+.card:hover{border-color:#3b4a5e}.card.on{border-color:var(--accent,#fbbf24);box-shadow:inset 0 0 0 1px var(--accent,#fbbf24)}
+.card b{font-size:13.5px}.card .w{color:var(--mute);font-size:11.5px}
+.card .st{font-size:12px;margin-top:4px;font-weight:600}
+.chip{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.grades{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;margin-top:4px}
+.grades span{display:inline-flex;align-items:center;gap:4px}
+.grades svg{width:11px;height:11px}
+.zero{color:var(--mute)}
+.rl span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rl{display:grid;grid-template-columns:78px 1fr 40px;align-items:center;gap:6px;font-size:11px;color:#c3ccd6;margin-top:3px}
+.rl svg{width:100%;height:10px;display:block}
+.rl .n{color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.warn{color:#f19494;font-size:11.5px;margin-top:3px}
+main{display:flex;flex:1;min-height:520px}
+#mapwrap{flex:1;position:relative;overflow:hidden;background:#0b1016;cursor:grab}
+#mapwrap.drag{cursor:grabbing}
+#map{width:100%;height:100%;display:block;user-select:none}
+.ctl{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px}
+.ctl button{width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:16px;cursor:pointer}
+.legend{position:absolute;left:12px;bottom:12px;background:rgba(16,21,28,.88);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;max-height:calc(100% - 140px);overflow:auto;min-width:190px}
+.legend .h{color:var(--mute);font-size:11px;margin:6px 0 1px}.legend .h:first-child{margin-top:0}
+.legend label{display:flex;align-items:center;gap:7px;cursor:pointer;margin:2px 0}
+.legend label .c{margin-left:auto;color:var(--mute);font-variant-numeric:tabular-nums;padding-left:8px}
+.legend svg{width:16px;height:16px;flex:none}
+.ramp{display:flex;gap:2px;margin:3px 0 2px}.ramp span{flex:1;font-size:10.5px;text-align:center;border-radius:3px;padding:0 2px;color:#0b0b0b;font-weight:700}
+.hint{position:absolute;right:12px;bottom:12px;color:var(--mute);font-size:11.5px;background:rgba(16,21,28,.85);padding:4px 8px;border-radius:6px}
+#tip{position:fixed;pointer-events:none;background:#0b1016;border:1px solid #3b4a5e;border-radius:6px;padding:6px 9px;font-size:12px;max-width:280px;display:none;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#tip b{font-size:12.5px}#tip .k{color:var(--mute)}
+aside{width:420px;border-left:1px solid var(--line);background:var(--panel);overflow:auto}
+.sec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.sec h2{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.sec .note{color:var(--mute);font-size:11.5px;margin-top:6px}
+#detail .t{font-size:16px;font-weight:700;margin-bottom:4px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:10px;margin:0 4px 3px 0;border:1px solid}
+#detail p{margin:8px 0}
+#detail .ev{background:#0f141b;border-left:3px solid #34d399;padding:6px 10px;border-radius:4px;font-size:13px}
+#detail code{font-size:12px;color:#93c5fd;word-break:break-all}
+#detail a{color:#7dd3fc}
+.item{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer}
+.item:hover,.item.sel{background:#1f2935}
+.item svg{flex:none;width:12px;height:12px;margin-top:5px}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:5px}
+.item .k{color:var(--mute);font-size:11.5px}
+.grp{font-size:12px;color:var(--mute);margin:10px 0 2px}
+ul{margin:0;padding-left:18px}li{margin:3px 0;font-size:13px}
+table.mx{width:100%;border-collapse:separate;border-spacing:2px;font-size:12px}
+.mx th{color:var(--mute);font-weight:600;font-size:11px;padding:2px 4px;text-align:center}
+.mx th:first-child{text-align:left}
+.mx td{text-align:center;padding:4px 2px;border-radius:4px;font-variant-numeric:tabular-nums;cursor:pointer}
+.mx td.rh{text-align:left;cursor:pointer;white-space:nowrap}
+.mx td:hover{outline:1px solid #6b7c90}.mx td.on{outline:2px solid #fff}
+.mx td.z{color:#4b5868}
+#strip svg{width:100%;display:block}
+.lbl{font-weight:700;paint-order:stroke;stroke:#0b1016;stroke-linejoin:round;fill:#fff;pointer-events:none}
+.rlab{font-weight:700;paint-order:stroke;stroke:#0b1016;stroke-linejoin:round;pointer-events:none;opacity:.9}
+.mk{cursor:pointer}
+@media (max-width:1100px){main{flex-direction:column}#mapwrap{height:70vh;flex:none}aside{width:auto}}
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITLE__</h1>
+  <div class="sub" id="sub"></div>
+  <div class="tabs"><button id="tabStory">스토리 진행</button><button id="tabPlace">배치 · 난이도 구간</button></div>
+  <div class="cards" id="cards"></div>
+</header>
+<main>
+  <div id="mapwrap">
+    <svg id="map" viewBox="0 0 4096 4096" preserveAspectRatio="xMidYMid meet">
+      <image href="data:image/jpeg;base64,__MAP__" x="0" y="0" width="4096" height="4096"/>
+      <g id="regions"></g><g id="links"></g><g id="marks"></g><g id="labels"></g>
+    </svg>
+    <div class="ctl"><button id="zin" title="확대">+</button><button id="zout" title="축소">−</button><button id="zreset" title="전체">⤢</button></div>
+    <div class="legend" id="legend"></div>
+    <div class="hint">휠 확대 · 드래그 이동 · 표식 클릭 상세</div>
+  </div>
+  <aside>
+    <div class="sec" id="matrixSec"><h2>난이도 구간 × 등급 <span style="font-weight:400">— 칸을 누르면 그 조합만 표시</span></h2><div id="matrix"></div></div>
+    <div class="sec" id="stripSec"><h2>권역별 배치 레벨</h2><div id="strip"></div>
+      <div class="note">옅은 띠 = 권역 목표 레벨 · 점 = 몬스터 한 개체(등급 모양) · 빨간 테두리 = 목표 밖 · 속이 빈 점 = 레벨 미지정(판정 제외)</div></div>
+    <div class="sec" id="detail"></div>
+    <div class="sec"><h2>목록 <span id="cnt"></span></h2><div id="list"></div></div>
+    <div class="sec"><h2>데이터 경고</h2><ul id="issues"></ul></div>
+    <div class="sec" id="pendingSec"><h2>결정 대기</h2><ul id="pending"></ul></div>
+  </aside>
+</main>
+<div id="tip"></div>
+<script>
+// 이 파일은 Unity 툴 런처의 "스토리 진행 지도" 창에서 내보낸다. 손으로 고치지 말고 다시 내보낸다.
+const DATA = __DATA__;
+DATA.pl = DATA.pl || []; DATA.tiers = DATA.tiers || [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NS='http://www.w3.org/2000/svg', svg=document.getElementById('map');
+const el=(t,a,parent)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);parent&&parent.appendChild(e);return e};
+const $=id=>document.getElementById(id);
+let mode='story', sel=null, vb={x:0,y:0,w:4096,h:4096};
+
+// ── 스토리 진행 ──────────────────────────────────────────────
+const HEX = {impl:'#34d399',implS:'#34d399',boss:'#f87171',wired:'#60a5fa',main:'#fbbf24',todo:'#94a3b8'};
+const LAYERS = [['impl','퀘스트 데이터 · 격리 Play 기록'],['implS','퀘스트 데이터 · 그 외 기록'],['wired','보스 · 퀘스트 연결'],
+  ['boss','보스 · 배치만'],['main','계획 (데이터 없음)'],['todo','보류 · 시작 전']];
+const show = {impl:true,implS:true,wired:true,boss:true,main:true,todo:true};
+const segLabel = n => n > 0 && n <= 9 ? '①②③④⑤⑥⑦⑧⑨'[n-1] : '미분류';
+let seg = 0;
+const tone = p => p.layer==='impl' ? (p.ev==='iso'?'impl':'implS') : p.layer==='boss' ? (p.kind.includes('연결')?'wired':'boss') : p.layer==='draft' ? 'main' : 'todo';
+const col = p => HEX[tone(p)];
+const vis = p => show[tone(p)] && (!seg || p.seg===seg);
+
+// ── 배치 · 난이도 구간 ──────────────────────────────────────
+// 구간 색은 한 색상(주황)의 명도 단계, 등급은 모양·크기. NPC 파랑 · 상호작용 청록은 구간 색과 다른 색상.
+const GRADES=[['boss','보스'],['elite','정예'],['normal','일반'],['weak','약체']];
+const GSIZE={boss:1.45,elite:1.05,normal:.75,weak:.5};
+const GORDER={weak:1,normal:2,elite:3,boss:4};
+const TIERCOL=t=>{const x=DATA.tiers.find(q=>q.t===t);return x?x.color:'#94a3b8'};
+const tierLabel=t=>t<0?'구간 밖':'T'+t;
+const CATS=(()=>{const m=new Map();for(const p of DATA.pl)if(p.k==='i'){const c=m.get(p.cat)||{label:p.catL,n:0};c.n++;m.set(p.cat,c)}return [...m.entries()].sort((a,b)=>b[1].n-a[1].n)})();
+const GLYPH={gathering:'채',item:'템',chest:'상',rest:'휴',travel:'이',puzzle:'퍼',inspect:'조',control:'기',device:'장'};
+const hide=new Set(); let tierF=null, gradeF=null, outlineOut=true;
+const pkey=p=>p.k==='m'?'g:'+p.g:p.k==='n'?'npc':'c:'+p.cat;
+const pcol=p=>p.k==='m'?TIERCOL(p.t):p.k==='n'?'#338ced':'#00a888';
+// 난이도 구간·등급 필터는 몬스터에만 건다. NPC·상호작용 품목은 cellId가 없어 구간을 정하지 않는다.
+const pvis=p=>!hide.has(pkey(p)) && (p.k!=='m' || ((tierF===null||p.t===tierF) && (!gradeF||p.g===gradeF)));
+const ptitle=p=>p.k==='m'?`${p.name} Lv.${p.lv}`:p.name;
+function shapePath(kind,x,y,s){
+  if(kind==='boss') return `M${x} ${y-s*1.2}L${x+s*1.2} ${y}L${x} ${y+s*1.2}L${x-s*1.2} ${y}Z`;
+  if(kind==='elite') return `M${x} ${y-s*1.15}L${x+s*1.05} ${y+s*.75}L${x-s*1.05} ${y+s*.75}Z`;
+  if(kind==='sq') return `M${x-s*.85} ${y-s*.85}h${s*1.7}v${s*1.7}h${-s*1.7}Z`;
+  return `M${x-s} ${y}a${s} ${s} 0 1 0 ${s*2} 0a${s} ${s} 0 1 0 ${-s*2} 0Z`;
+}
+const pshape=p=>p.k==='m'?(p.g==='boss'?'boss':p.g==='elite'?'elite':'circle'):p.k==='i'?'sq':'circle';
+const psize=p=>p.k==='m'?GSIZE[p.g]||.75:.7;
+function icon(kind,c,size=16,ring,scale=1){const s=size*.36*scale,h=size/2;return `<svg viewBox="0 0 ${size} ${size}"><path d="${shapePath(kind,h,h,s)}" fill="${c}" stroke="${ring||'#0b1016'}" stroke-width="${ring?2:1}"/></svg>`}
+
+function render(){
+  svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+  for(const id of ['regions','links','marks','labels']) $(id).innerHTML='';
+  mode==='story'?renderStory():renderPlace();
+}
+function renderStory(){
+  const k=vb.w/4096, r=50*Math.max(k,.15), sw=7*Math.max(k,.15);
+  const gL=$('links'), gM=$('marks'), gT=$('labels');
+  for(const p of DATA.points){
+    if(!vis(p)) continue;
+    const c=col(p), t=tone(p);
+    if(p.line && (p.layer==='boss' || p.id===sel)) el('polyline',{points:p.line.map(a=>a.join(',')).join(' '),fill:'none',stroke:p.id===sel?'#fff':c,'stroke-width':sw*.9,'stroke-dasharray':`${sw*2} ${sw*2}`,'stroke-opacity':.85},gL);
+    const x=p.px, y=p.py, g=el('g',{class:'mk'},gM), big=p.id===sel?1.45:1;
+    if(t==='boss'||t==='wired'){const s=r*1.15*big;el('path',{d:`M${x} ${y-s}L${x+s} ${y}L${x} ${y+s}L${x-s} ${y}Z`,fill:c,stroke:'#1a0b0b','stroke-width':sw},g);}
+    else if(t==='impl') el('circle',{cx:x,cy:y,r:r*.8*big,fill:c,stroke:'#062b1d','stroke-width':sw},g);
+    else if(t==='implS') el('circle',{cx:x,cy:y,r:r*.8*big,fill:'#0b1016',stroke:c,'stroke-width':sw*1.6},g);
+    else el('circle',{cx:x,cy:y,r:r*.95*big,fill:'rgba(11,16,22,.55)',stroke:c,'stroke-width':sw*1.3,'stroke-dasharray':`${sw*2} ${sw*1.2}`},g);
+    if(t!=='impl'&&t!=='implS'&&p.seg>0) el('text',{x,y:y+r*.36,'text-anchor':'middle','font-size':r*.95,class:'lbl','stroke-width':sw*.8},g).textContent=segLabel(p.seg);
+    g.addEventListener('click',e=>{e.stopPropagation();pick(p.id,false)});
+    hover(g,()=>`<b>${esc(p.title)}</b><div class="k">${esc(p.kind)} · 구간 ${segLabel(p.seg)}</div>`);
+    if(k<.6 || p.id===sel) el('text',{x:x+r*1.3,y:y+r*.35,'font-size':r*(p.id===sel?1.05:.85),class:'lbl','stroke-width':sw*1.2},gT).textContent=p.title;
+  }
+}
+function renderPlace(){
+  const k=vb.w/4096, r=34*Math.max(k,.12), sw=5*Math.max(k,.12);
+  const gR=$('regions'), gM=$('marks'), gT=$('labels');
+  // 권역 이름: 구간 색 글자로 지역 기준점에 둔다. 기준점이 가까운 권역은 이미 놓인 이름을 피해 아래로 내린다.
+  const placed=[];
+  for(const t of DATA.tiers){ if(tierF!==null&&t.t!==tierF) continue;
+    for(const rg of t.regions){ if(rg.px===undefined) continue;
+      const fs=Math.max(56*Math.max(k,.25),22), text=`${rg.name} · ${tierLabel(t.t)}`, w=text.length*fs*.9;
+      let y=rg.py;
+      while(placed.some(b=>Math.abs(b.x-rg.px)<(b.w+w)/2 && Math.abs(b.y-y)<fs*1.15)) y+=fs*1.2;
+      placed.push({x:rg.px,y,w});
+      const tx=el('text',{x:rg.px,y,'text-anchor':'middle','font-size':fs,class:'rlab',fill:t.color,stroke:'#0b1016','stroke-width':fs*.22,opacity:k<.5?.45:.85},gR);
+      tx.textContent=text; } }
+  const pts=DATA.pl.filter(pvis).sort((a,b)=>(GORDER[a.g]||0)-(GORDER[b.g]||0));
+  for(const p of pts){
+    const x=p.px,y=p.py,s=r*psize(p)*(p.id===sel?1.5:1), c=pcol(p), g=el('g',{class:'mk'},gM);
+    if(outlineOut&&p.out) el('circle',{cx:x,cy:y,r:s*1.55,fill:'none',stroke:'#dc3c3d','stroke-width':sw*1.1},g);
+    el('path',{d:shapePath(pshape(p),x,y,s),fill:c,stroke:'#0b1016','stroke-width':sw*.8},g);
+    if(p.k==='i' && k<.35) el('text',{x,y:y+s*.4,'text-anchor':'middle','font-size':s*1.1,fill:'#0b1016','font-weight':700,'pointer-events':'none'},g).textContent=GLYPH[p.cat]||'장';
+    if(p.id===sel) el('circle',{cx:x,cy:y,r:s*1.9,fill:'none',stroke:'#fff','stroke-width':sw},g);
+    g.addEventListener('click',e=>{e.stopPropagation();pickP(p.id,false)});
+    hover(g,()=>ptip(p));
+    if(p.id===sel || (k<.25 && (p.g==='boss'||p.g==='elite')) || k<.1) el('text',{x:x+s*1.6,y:y+s*.4,'font-size':Math.max(r*.8,14),class:'lbl','stroke-width':sw*1.1},gT).textContent=ptitle(p);
+  }
+}
+function ptip(p){
+  const band=p.k!=='m'?'':p.t>=0?`<div>${tierLabel(p.t)} ${esc(p.regN)} · 목표 Lv.${p.tmin}–${p.tmax}</div>`:'<div>권역 없음</div>';
+  return `<b>${esc(ptitle(p))}</b><div class="k">${esc(p.catL)}${p.story?' · 퀘스트 조우':''}</div>${band}${p.out?'<div style="color:#f19494">목표 레벨 밖</div>':''}${p.k==='m'&&p.lf?'<div class="k">레벨 미지정 · 판정 제외</div>':''}`;
+}
+const tip=$('tip');
+function hover(g,html){g.addEventListener('pointerenter',e=>{tip.innerHTML=html();tip.style.display='block';moveTip(e)});g.addEventListener('pointermove',moveTip);g.addEventListener('pointerleave',()=>tip.style.display='none');}
+function moveTip(e){tip.style.left=Math.min(e.clientX+14,innerWidth-300)+'px';tip.style.top=(e.clientY+14)+'px';}
+
+// ── 선택·상세 ────────────────────────────────────────────────
+function pick(id,center){
+  sel=id; const p=DATA.points.find(q=>q.id===id), c=col(p);
+  $('detail').innerHTML=`<h2>선택한 지점</h2>
+   <div class="t">${esc(p.title)}</div>
+   <span class="tag" style="color:${c};border-color:${c}">${esc(p.kind)}</span><span class="tag" style="color:#cbd5e1;border-color:#475569">구간 ${segLabel(p.seg)}</span><span class="tag" style="color:#cbd5e1;border-color:#475569">${p.x} / ${p.z}</span>
+   <p>${esc(p.status)}</p>
+   ${p.note?`<div class="ev" style="border-color:${c}">${esc(p.note)}</div>`:''}
+   ${p.quest?`<p>데이터 · <code>${esc(p.quest)}</code></p>`:''}
+   ${p.links.length?`<p>${p.links.map(([n,h])=>`<a href="${esc(h)}">${esc(n)}</a>`).join(' · ')}</p>`:''}`;
+  if(center) focusOn(p.px,p.py,1400);
+  render(); list();
+}
+function pickP(id,center){
+  sel=id; const p=DATA.pl.find(q=>q.id===id), c=pcol(p);
+  const lvSrc=p.lf?'레벨 미지정: 권역 기본값 또는 정의 레벨로 대신 표시, 목표 판정 제외':'배치 레코드 레벨';
+  const where=p.k!=='m'?'':p.t>=0?`<span class="tag" style="color:#cbd5e1;border-color:#475569">${tierLabel(p.t)} ${esc(p.regN)}</span>`:'<span class="tag" style="color:#cbd5e1;border-color:#475569">권역 없음</span>';
+  $('detail').innerHTML=`<h2>선택한 배치</h2>
+   <div class="t">${esc(ptitle(p))}</div>
+   <span class="tag" style="color:${c};border-color:${c}">${esc(p.catL)}</span>${where}<span class="tag" style="color:#cbd5e1;border-color:#475569">${p.x} / ${p.z}</span>
+   ${p.k==='m'&&p.t>=0?`<p>권역 목표 Lv.${p.tmin}–${p.tmax} · 배치 Lv.${p.lv} (${lvSrc})</p>`:''}
+   ${p.k!=='m'?`<p style="color:var(--mute)">난이도 구간은 몬스터만 센다. 씬 대상은 권역을 정할 cellId가 없다.</p>`:''}
+   ${p.out?`<div class="ev" style="border-color:#dc3c3d">목표 레벨 밖 배치입니다.</div>`:''}
+   ${p.story?`<p>처치 플래그·스토리 이벤트가 걸린 퀘스트 조우입니다.</p>`:''}
+   <p>${p.aid?`<code>${esc(p.aid)}</code> · `:''}${p.cell?`<code>${esc(p.cell)}</code> · `:''}${esc(p.src)}</p>`;
+  if(center) focusOn(p.px,p.py,900);
+  render(); list();
+}
+function focusOn(x,y,w){w=Math.min(vb.w,w);vb={x:x-w/2,y:y-w/2,w,h:w};}
+function emptyDetail(){$('detail').innerHTML=`<h2>선택한 항목</h2><div style="color:var(--mute)">지도 표식이나 목록을 누르면 상태와 근거가 나온다.</div>`;}
+
+// ── 목록 ─────────────────────────────────────────────────────
+function list(){
+  const L=$('list'); L.innerHTML=''; let n=0;
+  if(mode==='story'){
+    const groups=[...DATA.segs.map(s=>({n:s.n,title:`${s.name} · ${s.where}`})),{n:0,title:'미분류'}];
+    for(const s of groups){
+      if(seg && s.n!==seg) continue;
+      const items=DATA.points.filter(p=>p.seg===s.n&&vis(p)); if(!items.length) continue;
+      L.insertAdjacentHTML('beforeend',`<div class="grp">${esc(s.title)}</div>`);
+      for(const p of items){n++;
+        const d=document.createElement('div'); d.className='item'+(p.id===sel?' sel':'');
+        d.innerHTML=`<span class="dot" style="background:${tone(p)==='implS'?'transparent':col(p)};border:2px solid ${col(p)}"></span><div>${esc(p.title)}<div class="k">${esc(p.kind)}${p.quest?' · '+esc(p.quest):''}</div></div>`;
+        d.onclick=()=>pick(p.id,true); L.appendChild(d);}
+    }
+  } else {
+    const groups=new Map();
+    for(const p of DATA.pl.filter(pvis)){const key=p.k==='m'?`${String(p.t<0?98:p.t).padStart(2,'0')}|${p.reg}`:`99|${p.catL}`;(groups.get(key)||groups.set(key,[]).get(key)).push(p);}
+    for(const key of [...groups.keys()].sort()){
+      const items=groups.get(key).sort((a,b)=>(GORDER[b.g]||0)-(GORDER[a.g]||0)||b.lv-a.lv), f=items[0];
+      const head=f.k!=='m'?`<span class="chip" style="background:${pcol(f)};border-radius:2px"></span>${esc(f.catL)}`
+        :`<span class="chip" style="background:${TIERCOL(f.t)}"></span>${f.t>=0?`${tierLabel(f.t)} · ${esc(f.regN)} · 목표 Lv.${f.tmin}–${f.tmax}`:'권역 없음'}`;
+      L.insertAdjacentHTML('beforeend',`<div class="grp">${head} · ${items.length}</div>`);
+      for(const p of items){n++;
+        const d=document.createElement('div'); d.className='item'+(p.id===sel?' sel':'');
+        d.innerHTML=`${icon(pshape(p),pcol(p),12,p.out&&outlineOut?'#dc3c3d':null)}<div>${esc(ptitle(p))}<div class="k">${esc(p.catL)}${p.out?' · 목표 레벨 밖':''}${p.k==='m'&&p.lf?' · 레벨 미지정':''}${p.story?' · 퀘스트 조우':''}</div></div>`;
+        d.onclick=()=>pickP(p.id,true); L.appendChild(d);}
+    }
+  }
+  $('cnt').textContent=`(${n})`;
+}
+
+// ── 상단 카드 ────────────────────────────────────────────────
+const MAXLV=Math.max(1,...DATA.tiers.flatMap(t=>[t.max,...t.regions.map(r=>r.pmax)]));
+function levelBar(rg,c){
+  const X=l=>Math.max(0,Math.min(100,(l-1)/Math.max(1,MAXLV-1)*100));
+  const pc=rg.out?'#dc3c3d':c;
+  return `<svg viewBox="0 0 100 10" preserveAspectRatio="none"><rect x="0" y="4.5" width="100" height="1" fill="rgba(255,255,255,.12)"/>
+    <rect x="${X(rg.min)}" y="1" width="${Math.max(1.5,X(rg.max)-X(rg.min))}" height="8" rx="2" fill="${c}" fill-opacity=".28"/>
+    ${rg.ln?`<rect x="${X(rg.pmin)}" y="3" width="${Math.max(2,X(rg.pmax)-X(rg.pmin))}" height="4" rx="2" fill="${pc}"/>`:''}</svg>`;
+}
+function cards(){
+  const C=$('cards'); C.innerHTML='';
+  if(mode==='story'){
+    for(const s of DATA.segs){
+      const d=document.createElement('div'); d.className='card'+(seg===s.n?' on':'');
+      d.innerHTML=`<b>${esc(s.name)}</b> <span class="w">${esc(s.where)}</span><div class="st" style="color:${HEX[s.tone]}">${esc(s.count)}</div>`;
+      d.onclick=()=>{seg=seg===s.n?0:s.n;cards();render();list();}; C.appendChild(d);}
+    return;
+  }
+  for(const t of DATA.tiers){
+    const d=document.createElement('div'); d.className='card'+(tierF===t.t?' on':''); d.style.setProperty('--accent',t.color);
+    const total=GRADES.reduce((a,[g])=>a+t.grades[g],0);
+    d.innerHTML=`<b><span class="chip" style="background:${t.color}"></span>${tierLabel(t.t)} · 목표 Lv.${t.min}–${t.max}</b>
+      <div class="grades">${GRADES.map(([g,n])=>`<span class="${t.grades[g]?'':'zero'}">${icon(g==='boss'?'boss':g==='elite'?'elite':'circle',t.grades[g]?t.color:'#4b5868',11,null,{boss:1.05,elite:1,normal:.8,weak:.55}[g])}${n} ${t.grades[g]}</span>`).join('')}</div>
+      <div class="w">몬스터 ${total}${t.unset?` · 레벨 미지정 ${t.unset}(판정 제외)`:''}</div>
+      ${t.regions.map(rg=>`<div class="rl" title="목표 Lv.${rg.min}–${rg.max} · 몬스터 ${rg.n}${rg.ln?` · 배치 Lv.${rg.pmin}–${rg.pmax}`:''}${rg.unset?` · 레벨 미지정 ${rg.unset}`:''}"><span>${esc(rg.name)}</span>${levelBar(rg,t.color)}<span class="n">${rg.ln?`${rg.pmin}–${rg.pmax}`:'—'}</span></div>`).join('')}
+      ${t.out?`<div class="warn">목표 레벨 밖 몬스터 ${t.out}</div>`:''}`;
+    d.onclick=()=>{tierF=tierF===t.t?null:t.t;gradeF=null;refreshPlace();}; C.appendChild(d);}
+}
+
+// ── 범례 ─────────────────────────────────────────────────────
+function legend(){
+  const G=$('legend'); G.innerHTML='';
+  if(mode==='story'){
+    for(const [k,n] of LAYERS){
+      const l=document.createElement('label'), c=HEX[k];
+      const ic=(k==='boss'||k==='wired')?`<path d="M8 2L14 8L8 14L2 8Z" fill="${c}"/>`: k==='impl'?`<circle cx="8" cy="8" r="5.5" fill="${c}"/>`: k==='implS'?`<circle cx="8" cy="8" r="5" fill="none" stroke="${c}" stroke-width="2.5"/>`:`<circle cx="8" cy="8" r="5.5" fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="3 2"/>`;
+      l.innerHTML=`<input type="checkbox" ${show[k]?'checked':''}><svg viewBox="0 0 16 16">${ic}</svg>${n}`;
+      l.querySelector('input').onchange=e=>{show[k]=e.target.checked;render();list();}; G.appendChild(l);}
+    return;
+  }
+  const cnt=f=>DATA.pl.filter(p=>f(p)&&(p.k!=='m'||tierF===null||p.t===tierF)).length;
+  const row=(key,svgIcon,name,n)=>{const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${hide.has(key)?'':'checked'}>${svgIcon}${name}<span class="c">${n}</span>`;
+    l.querySelector('input').onchange=e=>{e.target.checked?hide.delete(key):hide.add(key);refreshPlace(false);};G.appendChild(l);};
+  G.insertAdjacentHTML('beforeend','<div class="h">난이도 구간 (색)</div><div class="ramp">'+DATA.tiers.map(t=>`<span style="background:${t.color}">${tierLabel(t.t)}</span>`).join('')+'</div>');
+  G.insertAdjacentHTML('beforeend','<div class="h">몬스터 등급 (모양)</div>');
+  const LSCALE={boss:1.05,elite:1,normal:.8,weak:.55};
+  for(const [g,n] of GRADES) row('g:'+g,icon(g==='boss'?'boss':g==='elite'?'elite':'circle','#fb923c',16,null,LSCALE[g]),n,cnt(p=>p.k==='m'&&p.g===g));
+  G.insertAdjacentHTML('beforeend','<div class="h">NPC · 상호작용 품목</div>');
+  row('npc',icon('circle','#338ced'),'NPC',cnt(p=>p.k==='n'));
+  for(const [cat,c] of CATS) row('c:'+cat,icon('sq','#00a888'),`${esc(c.label)} <span style="color:var(--mute)">(${GLYPH[cat]||'장'})</span>`,cnt(p=>p.k==='i'&&p.cat===cat));
+  const l=document.createElement('label');l.innerHTML=`<input type="checkbox" ${outlineOut?'checked':''}><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#dc3c3d" stroke-width="2"/></svg>목표 레벨 밖 강조`;
+  l.querySelector('input').onchange=e=>{outlineOut=e.target.checked;render();list();};G.insertAdjacentHTML('beforeend','<div class="h">판정</div>');G.appendChild(l);
+}
+
+// ── 구간 × 등급 표 ───────────────────────────────────────────
+function matrix(){
+  const cols=GRADES;
+  const val=(t,c)=>t.grades[c];
+  const max=Math.max(1,...DATA.tiers.flatMap(t=>cols.map(([c])=>val(t,c))));
+  let h=`<table class="mx"><tr><th>구간</th>${cols.map(([,n])=>`<th>${n}</th>`).join('')}<th>목표 밖</th></tr>`;
+  for(const t of DATA.tiers){
+    h+=`<tr><td class="rh ${tierF===t.t&&!gradeF?'on':''}" data-t="${t.t}"><span class="chip" style="background:${t.color}"></span>${tierLabel(t.t)} <span style="color:var(--mute)">Lv.${t.min}–${t.max}</span></td>`;
+    for(const [c] of cols){const v=val(t,c),a=v?(.14+.6*v/max):0;
+      h+=`<td class="${v?'':'z'} ${tierF===t.t&&gradeF===c?'on':''}" data-t="${t.t}" data-g="${c}" style="background:rgba(var(--seq),${a.toFixed(2)})">${v}</td>`;}
+    h+=`<td class="${t.out?'':'z'}" data-t="${t.t}" style="color:${t.out?'#f19494':''}">${t.out}</td></tr>`;
+  }
+  $('matrix').innerHTML=h+'</table><div class="note">NPC·상호작용 품목은 cellId가 없어 구간을 정하지 않는다. 지도와 범례에서 분류별로 켜고 끈다.</div>';
+  $('matrix').querySelectorAll('td').forEach(td=>td.onclick=()=>{const t=+td.dataset.t,g=td.dataset.g||null;
+    if(tierF===t&&gradeF===g){tierF=null;gradeF=null}else{tierF=t;gradeF=g} refreshPlace();});
+}
+
+// ── 권역별 레벨 분포 (띠 + 개체 점) ──────────────────────────
+function strip(){
+  const W=380,L=104,R=8,rowH=22,regs=DATA.tiers.flatMap(t=>t.regions.map(r=>({...r,t:t.t,c:t.color})));
+  const H=regs.length*rowH+22, X=l=>L+(l-1)/Math.max(1,MAXLV-1)*(W-L-R);
+  const s=el('svg',{viewBox:`0 0 ${W} ${H}`});
+  for(let lv=1;lv<=MAXLV;lv+=MAXLV>20?5:2){el('line',{x1:X(lv),x2:X(lv),y1:4,y2:H-16,stroke:'rgba(255,255,255,.06)'},s);el('text',{x:X(lv),y:H-4,'text-anchor':'middle','font-size':9,fill:'#8b98a7'},s).textContent=lv;}
+  regs.forEach((rg,i)=>{const y=6+i*rowH, cy=y+rowH/2-2, dim=tierF!==null&&rg.t!==tierF;
+    const g=el('g',{opacity:dim?.3:1},s);
+    el('text',{x:0,y:cy+3.5,'font-size':10.5,fill:'#c3ccd6'},g).textContent=`${tierLabel(rg.t)} ${rg.name}`;
+    el('rect',{x:X(rg.min),y:cy-7,width:Math.max(3,X(rg.max)-X(rg.min)),height:14,rx:3,fill:rg.c,'fill-opacity':.22},g);
+    const ms=DATA.pl.filter(p=>p.k==='m'&&p.reg===rg.id&&!hide.has(pkey(p))&&(!gradeF||p.g===gradeF));
+    const stack={};
+    for(const p of ms){const n=stack[p.lv]=(stack[p.lv]||0)+1, off=((n%3)-1)*4;
+      // 레벨 미지정 개체는 대체 레벨 자리에 속이 빈 표식으로 둔다(판정 제외).
+      const m=el('path',{d:shapePath(pshape(p),X(p.lv),cy+off,p.g==='boss'?5:p.g==='elite'?4.2:p.g==='weak'?2.4:3.2),fill:p.lf?'none':rg.c,stroke:p.out?'#dc3c3d':p.lf?rg.c:'#0b1016','stroke-width':p.out?1.6:p.lf?1.1:.8,class:'mk'},g);
+      hover(m,()=>ptip(p)); m.addEventListener('click',()=>pickP(p.id,true));}
+  });
+  $('strip').innerHTML=''; $('strip').appendChild(s);
+}
+
+// ── 지도 조작 ────────────────────────────────────────────────
+function zoom(f,cx,cy){const nw=Math.min(4096,Math.max(220,vb.w*f));cx??=vb.x+vb.w/2;cy??=vb.y+vb.h/2;vb={x:cx-(cx-vb.x)*nw/vb.w,y:cy-(cy-vb.y)*nw/vb.h,w:nw,h:nw};render();}
+const toWorld=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse());};
+svg.addEventListener('wheel',e=>{e.preventDefault();const w=toWorld(e);zoom(e.deltaY>0?1.2:1/1.2,w.x,w.y);},{passive:false});
+let drag=null; const wrap=$('mapwrap');
+svg.addEventListener('pointerdown',e=>{drag={p:toWorld(e)};wrap.classList.add('drag');});
+window.addEventListener('pointermove',e=>{if(!drag)return;const w=toWorld(e);vb.x-=w.x-drag.p.x;vb.y-=w.y-drag.p.y;render();});
+window.addEventListener('pointerup',()=>{drag=null;wrap.classList.remove('drag');});
+$('zin').onclick=()=>zoom(1/1.4); $('zout').onclick=()=>zoom(1.4); $('zreset').onclick=()=>{vb={x:0,y:0,w:4096,h:4096};render();};
+
+// ── 보기 전환 ────────────────────────────────────────────────
+function refreshPlace(full=true){ if(full){cards();matrix();} legend(); strip(); render(); list(); }
+function setMode(m){
+  mode=m; sel=null; emptyDetail();
+  $('tabStory').classList.toggle('on',m==='story'); $('tabPlace').classList.toggle('on',m==='place');
+  $('matrixSec').style.display=$('stripSec').style.display=m==='place'?'':'none';
+  $('pendingSec').style.display=m==='story'?'':'none';
+  $('sub').textContent=m==='story'
+    ? `${DATA.generated} 내보냄 · 퀘스트·마커·보스 배치는 데이터에서 계산, 설계·검증 기록은 프로필의 수동 기록 · 완료 판정 아님`
+    : `${DATA.generated} 내보냄 · 몬스터는 배치 데이터, NPC·상호작용 품목은 월드 씬과 배치 프리팹에서 읽음 · 난이도 구간과 목표 레벨은 지역 진행 데이터`;
+  if(m==='story'){cards();legend();render();list();} else refreshPlace();
+}
+$('tabStory').onclick=()=>setMode('story'); $('tabPlace').onclick=()=>setMode('place');
+$('pending').innerHTML=DATA.pending.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>없음</li>';
+$('issues').innerHTML=DATA.issues.map(t=>`<li>${esc(t)}</li>`).join('')||'<li>없음</li>';
+setMode(location.hash==='#place'?'place':'story');
+</script>
+</body>
+</html>

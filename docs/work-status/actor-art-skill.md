@@ -6,6 +6,8 @@
 
  [리토폴로지와 최적화](../../.claude/skills/uplayground-character-production/references/topology.md#얼굴-외형과-인상-보존)에 원본 얼굴의 외형과 인상 보존을 채택 조건으로 명시했다. 실제 모델 비교는 미수행이다.
 
+[기본 몸체와 의상 레이어](../../.claude/skills/uplayground-character-production/SKILL.md#기본-몸체와-의상-레이어)에 T포즈 몸체의 리깅·가중치·동작 검사를 두상과 헤어 조립보다 앞에 두었다. [착탈 검수](../../.claude/skills/uplayground-character-production/references/production.md#레이어별-착탈-검수)에 언더레이어와 겉옷의 독립 전환, 전체 해제 시 몸체 복원, 재착의와 LOD 확인을 반영했다. 스킬 문서만 변경했으며 실제 모델 전환은 미검증이다.
+
 ## 근거
 
 2026-12-05 Codex 세션의 사용자 요청과 단계별 완료 보고를 아래 작업 상태 및 Unity FBX 임포터·스폰 프리팹 경로와 대조했다. 세션 ID는 로컬 Codex 기록 조회용이다.

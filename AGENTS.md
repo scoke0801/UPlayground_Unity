@@ -41,6 +41,7 @@
 | 액터 렉돌 적용·부위 피격·사망 물리 | [액터 렉돌 스킬](.claude/skills/uplayground-ragdoll/SKILL.md) | 스폰 프리팹 GUID와 기존 본별 조정을 확인한다. 프록시 배치·게임 연동·사망 자세 검증을 구분한다. |
 | 액터 외형·리깅·전용 애니메이션 | [액터 모델과 애니메이션 스킬](.claude/skills/uplayground-actor-art/SKILL.md) | TPS 실루엣·변형·접지·공격 접촉을 확인하고 Unity 프리뷰와 실제 플레이 검증을 구분 |
 | 휴머노이드 캐릭터 제작·검수 | [캐릭터 제작 스킬](.claude/skills/uplayground-character-production/SKILL.md) | 작업 정본·외형 비교본·실제 플레이어 프리팹을 구분하고 캐릭터별 기준으로 검수 |
+| P09Builder Tripo 교체 얼굴 | [P09Builder Tripo 제작](.claude/skills/uplayground-p09-builder-tripo/SKILL.md) | 입력 4면도·두상 생성·목 접합·빌더 적용을 구분하고 프리팹과 실제 스폰을 따로 확인 |
 | 무기 모션 이식 | [무기 모션 리타게팅](Assets/docs/guide/WEAPON_MOTION_RETARGETING_GUIDE.md) | 원본 리그·대상 모델·클립별 보정 분리. Constraint 오차만으로 정렬 완료 판정 금지 |
 | UI 신규·개선(HUD·Scene·Popup·WorldSpace) | [UI/UX 저작 규약 정본](Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md) | 3.4~3.5절 공용 메뉴·팝업과 하위 화면, 7~8절 양쪽 입력·사진 검수. 모든 UI 트윈 `SetUpdate(true)`. 이미지는 `Assets/04.Images/`·`Assets/ExternalAssets/UI/`에서 조달 |
 | 스토리 플롯 | [게임 스토리 작성 스킬](.claude/skills/uplayground-story-writing/SKILL.md), [스토리 플롯](Assets/docs/guide/STORY_PLOT_AUTHORING_GUIDE.md) | 이해·공감·몰입 3원칙. 장면별 플레이어 행동·발견 순서 확인 |

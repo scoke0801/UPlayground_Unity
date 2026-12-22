@@ -1,0 +1,4 @@
+interface:
+  display_name: "P09Builder Tripo 제작"
+  short_description: "P09 얼굴 4면도부터 Tripo 두상 제작과 Unity 프리팹·빌더 검증까지"
+  default_prompt: "$uplayground-p09-builder-tripo 스킬로 P09 교체 얼굴을 만들고 빌더와 프리팹에서 확인해 줘."

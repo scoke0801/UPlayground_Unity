@@ -1,11 +1,13 @@
 ---
 name: uplayground-character-production
-description: UPlayground 휴머노이드 캐릭터의 일러스트 화풍을 유지하며 원화·성인용 스킨(Adult형)·헤어·의상·리토폴로지·메시 최적화·LOD·Humanoid·물리·플레이어 연결을 제작하거나 검수할 때 사용한다. 검은 매화(BlackPlum, Sway25 Humanoid) 재현 절차도 포함한다.
+description: UPlayground 휴머노이드 캐릭터의 일러스트 화풍을 유지하며 원화·성인용 스킨(Adult형)·T포즈 리깅·헤어·레이어 의상·리토폴로지·메시 최적화·LOD·Humanoid·물리·플레이어 연결을 제작하거나 검수할 때 사용한다. 검은 매화(BlackPlum, Sway25 Humanoid) 재현 절차도 포함한다.
 ---
 
 # 캐릭터 제작과 검수
 
 저장소 루트에서 `AGENTS.md`, `docs/wiki/world-art.md`의 대상 캐릭터 행과 연결된 상태 문서를 먼저 읽는다. 외형은 `uplayground-actor-art`, 이동은 `uplayground-locomotion`, 플레이는 프로젝트의 `uplayground-playtest`를 함께 따른다. 아래 경로는 저장소 기준이다.
+
+P09Builder에서 Tripo로 교체 얼굴을 만들거나 목 접합·피부톤·프리팹·프리셋을 검수할 때는 [P09Builder Tripo 제작](../uplayground-p09-builder-tripo/SKILL.md)을 함께 사용한다.
 
 ## 일러스트 화풍 유지
 
@@ -25,12 +27,20 @@ description: UPlayground 휴머노이드 캐릭터의 일러스트 화풍을 유
 
 성인 캐릭터는 첫 몸체부터 대상 원화의 성인 체형과 최종 피부 재질을 갖춘 Adult형으로 직접 제작한다. 피팅복이나 니삭스가 포함된 임시 스킨을 먼저 만드는 단계를 생략한다. 기존 Adult형이 있으면 해당 원본에서 시작한다. [몸체와 의상 분리 기준](references/production.md#성인용-스킨과-의상-분리)을 원화 분리와 Tripo 입력 준비부터 적용한다.
 
+## 기본 몸체와 의상 레이어
+
+Astra로 단순 소품은 바로 생성해도 된다. 움직이는 신규 캐릭터는 아래 순서로 제작한다. 기존 캐릭터는 사본에서 변경 부위와 그 영향을 받는 단계만 다시 확인한다.
+
+1. **T포즈 몸체**에 뼈대를 맞추고 스킨 가중치를 설정한다. 팔 들기·팔꿈치 굽히기·쪼그리기·몸통 비틀기를 연속 재생한다. 관절이 꺼지거나 피부가 따라오지 않으면 본 위치·면 흐름·가중치를 고치고 같은 동작을 다시 본다.
+2. **두상과 헤어**는 몸체 동작을 확인한 뒤 각각 따로 생성한다. 두상을 목에 맞추고 헤어를 두상에 얹는다. 고개를 돌리고 숙일 때 목 경계가 벌어지거나 모발이 두피에서 뜨지 않는지 확인한다.
+3. **언더레이어 → 겉옷 → 장비** 순으로 한 겹씩 맞춘다. [레이어별 착탈 검수](references/production.md#레이어별-착탈-검수)를 각 단계에서 수행한다. 의상을 모두 끄면 같은 리그에서 온전한 맨몸이 보여야 한다.
+
 ## 제작 단계 선택
 
 [단계별 아트 자료와 판정 기준](references/resources.md)을 열어 해당 단계의 입력과 결과를 실제로 대조한다. 설치본에서 프로젝트 링크를 열 때는 저장소의 `.claude/skills/uplayground-character-production/references/resources.md`를 기준으로 해석한다.
 
 1. 원화 분리 단계에서 캐릭터 인상과 비율을 정하고 부품별 입력 이미지를 준비한다. 헤어 제작 시 [헤어 전용 4면도](#헤어-전용-4면도)를 먼저 그려 검수한다.
-2. Tripo 단계에서는 원본 GLB를 확보하고 입력 기록과 대조한다. 기존 원본이 있으면 재사용한다.
+2. [기본 몸체와 의상 레이어](#기본-몸체와-의상-레이어) 순서대로 파츠마다 생성과 조립을 반복한다. Tripo 사용 시 원본 GLB를 확보하고 입력 기록과 대조한다. 기존 원본이 있으면 재사용한다.
 3. Blender 조립 단계에서 원형을 보존한 비교본을 만든다.
 4. 세분화 단계에서 얼굴·모발·재질·체형·착의를 개별 수정하고 원형과 비교한다. 전신 일괄 세분할을 기본으로 삼지 않는다.
 5. [리토폴로지와 최적화](references/topology.md)에서 변형 문제와 비용을 따로 진단한다. 필요한 부위의 면 흐름을 먼저 고치고, 감량 후보는 원형·화풍·동작과 실제 비용을 비교해 고른다.
@@ -40,21 +50,37 @@ description: UPlayground 휴머노이드 캐릭터의 일러스트 화풍을 유
 
 승인된 원화와 자체 체형·기존 리그·장비·실제 소비 프리팹을 먼저 확정한다. 아래의 동일 조건 비교와 수정 순서를 쓰되 매화의 본 수·좌표·정점 목록·식별자·거리 수치는 이식하지 않는다.
 
+## 청운(Cheongun) · 환도 검사 전용 시작점
+
+HwandoSwordsman의 6단계 정본은 [Blender Rig12](../../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend)와 [Unity 검수 프리팹](../../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/Cheongun.prefab)이다. [현재 작업 정본](../../../docs/work-status/hwando-swordsman.md#현재-작업-정본)의 해시를 대조하고 Rig13 사본에서 시작한다. 착의 외형 정본 07과 Rig12가 참조하는 Rig08 재질·색상 맵 및 `.meta`를 보존한다. [카타나 검수](../../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig12/index.html)를 비교 기준으로 삼는다.
+
+## 여화(Yeohwa) · 달의 신관 대검사 전용 시작점
+
+[작업 상태](../../../docs/work-status/moon-oracle.md)에서 승인 외형 r43과 작업 재개 기준 r50을 구분한다. [Unity 검수 프리팹](../../../Assets/08.Models/Characters/MoonOracle/R50/Yeohwa.prefab)과 r50 Blender 작업본의 사본에서 이어간다.
+
+## 중앙마을 검방패 검사 전용 시작점
+
+금휘(KingfisherGuard)의 사용자 채택 정본은 [Humanoid r16](../../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Rig_r16.blend)과 [Unity 모델](../../../Assets/08.Models/Characters/KingfisherGuard/R16/Geumhwi.prefab)이다. [작업 상태](../../../docs/work-status/kingfisher-guard.md#현재-작업-정본)의 해시와 대조하고 r17 사본에서 시작한다. r16 툰 재질이 참조하는 R15 색상 맵과 `.meta`를 보존한다. `Review_MyoRyeong_R16.prefab`은 묘령 정의를 사용한 격리 TPS 검사용이다. [검방패 동작 비교](../../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/index.html)를 기준으로 삼는다.
+
 ## 사막 부족 쌍단검 암살자 전용 시작점
 
 TwinDaggers는 [작업 상태](../../../docs/work-status/twin-daggers.md#표면과-재질-r07)의 해시와 대조한 [착의 외형 정본 r07](../../../ArtSource/TwinDaggers/Modular/02_blender/TwinDaggers_A_Lite07.blend)의 사본에서 시작한다. [20구도 비교](../../../ArtSource/TwinDaggers/Modular/04_review/lite07/index.html)의 오른쪽이 사용자 확정 외형이다. 헤어 단독 r04와 경량 r06은 이전 자료다. [6단계 요청문](../../../docs/work-status/twin-daggers-stage6.md)에 따라 Unity Humanoid와 공용 모션을 검증한다.
 
-## 은백발·적안 궁수 전용 시작점
+## 은설(Eunseol) · 은백발·적안 궁수 전용 시작점
 
-ArcherConcepts의 `ArtSource/ArcherConcepts/Modular/02_blender/` 아래 기본 몸체 정본은 `SilverArcher_Adult_r03.blend`, 헤어 정본은 `SilverArcher_Hair_r03.blend`다. 착의 정본은 같은 경로의 `SilverArcher_Dressed_r01.blend`다. 장비와 리토폴로지는 착의 정본의 사본에서 시작한다. `docs/work-status/archer-concepts.md`의 해시와 대조하고 사본에서 조립한다. 얼굴 원형, 목 접합 재질과 양손 각도를 유지한다.
+은설(ArcherConcepts)의 6단계 활 모션 정본은 Humanoid r02다. `ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend`와 `Assets/08.Models/Characters/ArcherConcepts/Revision02/Eunseol.prefab`을 함께 사용한다. [작업 상태](../../../docs/work-status/archer-concepts.md)의 해시를 대조하고 사본에서 시작한다. [관절·파지·발사축·TPS](../../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html)를 비교 기준으로 삼는다. Humanoid r01은 이전 비교본이다.
 
-## 적발 창술사 전용 시작점
+ArcherConcepts의 `ArtSource/ArcherConcepts/Modular/02_blender/` 아래 기본 몸체 정본은 `SilverArcher_Adult_r03.blend`, 헤어 정본은 `SilverArcher_Hair_r03.blend`다. 착의 정본은 같은 경로의 `SilverArcher_Dressed_r01.blend`다. 장비 포함 정지 외형·텍스처 정본은 `SilverArcher_Retopo_r02.blend`다. 얼굴 원형, 목 접합 재질과 양손 각도를 유지한다.
 
-RedLancer는 `docs/work-status/red-lancer.md`에서 정본과 SHA-256을 확인한다. `ArtSource/RedLancer/Modular/02_blender/` 아래 착의 정본 `Adult_TPose_r18.blend` 또는 기본 몸체 정본 `Adult_Base_TPose_r08.blend`의 사본에서 시작한다. r17은 이전 착의 정본, r16은 경량 비교본, r15는 이전 조형본이다. 비교 화면은 `ArtSource/RedLancer/Modular/04_review/index.html`에 있다.
+## 단홍(Danhong) · 적발 창술사 전용 시작점
+
+단홍(RedLancer)은 `docs/work-status/red-lancer.md`의 ‘현재 작업 정본’과 `docs/work-status/red-lancer-spear23.sha256`을 먼저 확인한다. 창 플레이어 검수는 `Assets/08.Models/Characters/RedLancer/Danhong.prefab`에서 시작한다. 이 Variant가 부모 Sash21 위에 Sash22 의상과 Palm23 장갑을 적용한다. `ArtSource/RedLancer/Modular/04_review/spear23/index.html`에서 검수 결과를 본다. 그 폴더의 `PlayerModel_RedLancer.prefab`은 수정 전 보관본이다.
+
+Blender는 `ArtSource/RedLancer/Modular/02_blender/` 아래 구동 정본 `RedLancer_Palm23.blend`, 착의 정본 `Adult_TPose_r18.blend`, 기본 몸체 정본 `Adult_Base_TPose_r08.blend` 중 작업에 맞는 파일을 복사해 사용한다. r17은 이전 착의 정본, r16은 경량 비교본, r15는 이전 조형본이다. 외형 비교 화면은 `ArtSource/RedLancer/Modular/04_review/index.html`에 있다.
 
 ## 동양풍 지팡이 마법사 전용 시작점
 
-StarMage는 `docs/work-status/star-mage.md`의 현재 상태와 해시 목록을 확인하고 제작 정본 `Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Shoulder/StarMage_Shoulder.prefab`과 수정 대상 에셋의 사본에서 시작한다. `ArtSource/StarMage/02_blender/StarMage_Silk_Humanoid.blend`는 몸체·리깅 원본이다. 이후 수정한 한복 메시와 손목 재질, 치마 물리와 지팡이 연결은 Unity 정본을 기준으로 보존한다. `StarMage_TPose_Dressed.blend`는 3단계 의상 조립 당시의 정본이며 같은 이름의 GLB는 외형 비교용이다.
+봄(StarMage)은 `docs/work-status/star-mage.md`의 현재 상태와 해시 목록을 확인하고 제작 정본 `Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab`과 수정 대상 에셋의 사본에서 시작한다. `ArtSource/StarMage/02_blender/StarMage_Silk_Humanoid.blend`는 몸체·리깅 원본이다. 이후 수정한 한복 메시와 손목 재질, 치마 물리와 지팡이 연결은 Unity 정본을 기준으로 보존한다. `StarMage_TPose_Dressed.blend`는 3단계 의상 조립 당시의 정본이며 같은 이름의 GLB는 외형 비교용이다.
 
 ## 검은 매화 전용 시작점
 

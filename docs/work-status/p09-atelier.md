@@ -23,7 +23,7 @@
 
 ## P09Builder 연결과 검사
 
-1. **프리셋 불러오기**에서 [P09Atelier](../../Assets/10.Datas/Actor/P09Atelier/)의 `P09_BuildPreset_<ID>.asset`을 고른다. 외부 모델 장비 빌더에서는 [P09_Atelier.asset](../../Assets/10.Datas/Actor/P09Atelier/P09_Atelier.asset)의 `Atelier` 슬롯에서 바꾼다. [공통 원본과 12개 파생 프리팹](../../Assets/03.Prefabs/Characters/ExternalModels/P09Atelier/)을 유지했다.
+1. P09 빌더의 **프리셋** 탭에서 [P09Atelier](../../Assets/10.Datas/Actor/P09Atelier/)의 `P09_BuildPreset_<ID>.asset`을 고른다. **외부 모델 장비** 탭에서는 [P09_Atelier.asset](../../Assets/10.Datas/Actor/P09Atelier/P09_Atelier.asset)의 `Atelier` 슬롯에서 바꾼다. [공통 원본과 12개 파생 프리팹](../../Assets/03.Prefabs/Characters/ExternalModels/P09Atelier/)을 유지했다.
 2. 기존 프로젝트에서 다시 적용할 때는 두 FBX를 모델 경로에 복사한 후 [메시 갱신](../../ArtSource/P09Atelier/refresh_cloth.csx) → [동작 범위 측정](../../ArtSource/P09Atelier/measure_cloth.csx) → [표시 범위 보정](../../ArtSource/P09Atelier/fit_cloth.csx) → [촬영](../../ArtSource/P09Atelier/capture.csx) 순으로 편집기에서 실행한다. 최초 생성용 assemble, presets는 재실행하지 않는다.
 3. 첫 촬영에서 메시와 궁수 B의 본 정보가 즉시 반영되지 않았다. 기존 메시의 정점과 인덱스를 직접 갱신하고 파생 프리팹을 다시 임포트했다. 터번과 삼각모의 윗면에서 각각 누락되던 34삼각형도 Blender에서 미리 나눠 내보냈다. 최종 14개 메시 모두 Blender와 Unity의 삼각형 수가 일치한다. 이전 전달본의 59개 메타 파일과 프리셋, 파생 프리팹은 그대로다.
 4. 공통 원본 두 곳에서 메시 14개와 재질을 대조했다. 프리셋 12개에서 외형, 모션, 선택 인덱스와 활성 렌더러가 일치한다. 모자는 마법사 A와 귀족 A에만 연결된다. 대기·달리기·웅크리기 진행률 20·50·80%에서 새 장비의 정점이 표시 범위 안에 드는지 108표본을 확인했다. 사진은 프리셋의 모델을 960×1280으로 촬영한 Unity 편집기 프리뷰다. [실측 범위](../../ArtSource/P09Atelier/bounds.txt) · [Unity 검사 기록](../../ArtSource/P09Atelier/drape.log)

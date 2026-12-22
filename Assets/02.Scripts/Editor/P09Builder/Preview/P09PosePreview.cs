@@ -94,7 +94,13 @@ namespace UPlayGround.Editor.P09Builder
         /// <summary>임시 메시와 뷰를 제거하고 원본 렌더러를 복원한다.</summary>
         public void Dispose()
         {
-            _playback.Dispose();
+            // 도메인 리로드에서는 Animancer가 그래프를 먼저 정리한다. 그 뒤 재생기를 멈추면 그래프가 다시 생겨
+            // 이전 도메인의 콜백을 가진 채 남고 다음 프레임에 Editor가 종료되므로, 살아 있을 때만 멈추고 직접 파괴한다.
+            if (_animancer != null && _animancer.IsGraphInitialized)
+            {
+                _playback.Dispose();
+                _animancer.Graph.Destroy();
+            }
             for (int i = 0; i < _skins.Count; i++)
             {
                 if (_skins[i] != null) _skins[i].enabled = true;

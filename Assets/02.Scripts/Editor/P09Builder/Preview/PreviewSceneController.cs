@@ -11,7 +11,22 @@ namespace UPlayGround.Editor.P09Builder
 
         private readonly PreviewRenderUtility _preview;
         private GameObject _instance;
-        private Vector2 _drag;
+        private const float OrbitDegreesPerPixel = 0.4f;
+        private const float MaxPitch = 85f;
+        private const float ZoomPerWheelStep = 0.05f;
+        private const float MinCameraDistance = 0.22f;
+        private const float MaxZoomScale = 4f;
+        private static readonly int NavigationControlHint = "P09PreviewNavigation".GetHashCode();
+        private static readonly Quaternion KeyLightRotation = Quaternion.Euler(35f, 35f, 0f);
+
+        // 부품을 바꿔 외형을 다시 만들어도 보던 부위와 각도를 유지하도록 인물 기준의 상대값으로 보관한다.
+        private bool _isFaceFocused;
+        private float _yaw;
+        private float _pitch;
+        private float _zoomScale = 1f;
+        private Vector3 _pan;
+        private float _worldUnitsPerPixel;
+        private float _baseDistance = 1f;
         private int _lastVisualSignature;
         private ParentConstraint _staff;
         private MotionSetAsset _staffMotion;
@@ -29,7 +44,6 @@ namespace UPlayGround.Editor.P09Builder
         }
 
         public float CameraFov { get; set; } = 30f;
-        public float VerticalOffset { get; set; }
         public Color BackgroundColor { get; set; } = new Color(0.18f, 0.18f, 0.18f, 1f);
         public string LastError { get; private set; }
         public bool HasInstance => _instance != null;
@@ -39,7 +53,7 @@ namespace UPlayGround.Editor.P09Builder
             _preview = new PreviewRenderUtility();
             _preview.cameraFieldOfView = CameraFov;
             _preview.lights[0].intensity = 1.2f;
-            _preview.lights[0].transform.rotation = Quaternion.Euler(35f, 35f, 0f);
+            _preview.lights[0].transform.rotation = KeyLightRotation;
             _preview.lights[1].intensity = 0.7f;
         }
 
@@ -70,7 +84,8 @@ namespace UPlayGround.Editor.P09Builder
 
             // Variant 프리팹의 m_RemovedGameObjects 등 오버라이드를 정확히 반영하기 위해
             // 빌드 파이프라인과 동일하게 PrefabUtility.InstantiatePrefab + Unpack 경로를 사용한다.
-            _instance = (GameObject)PrefabUtility.InstantiatePrefab(basePrefab);
+            // 썸네일을 연속으로 그려도 열려 있는 씬을 건드리지 않도록 미리보기 씬에 바로 만든다.
+            _instance = (GameObject)PrefabUtility.InstantiatePrefab(basePrefab, _preview.camera.scene);
             if (_instance == null)
             {
                 LastError = "프리팹 인스턴스화에 실패했습니다.";
@@ -104,9 +119,96 @@ namespace UPlayGround.Editor.P09Builder
             FrameInstance();
         }
 
+        /// <summary>외부 모델 장비 조합을 저장하기 전에 같은 미리보기 화면에서 보여준다.</summary>
+        public void ShowEquipment(ExternalCharacterProfile profile, int[] selections)
+        {
+            ClearInstance();
+            _lastVisualSignature = 0;
+            LastError = null;
+            if (profile == null)
+            {
+                LastError = "모델 / 장비 프로필을 선택하세요.";
+                return;
+            }
+            _instance = ExternalCharacterAssembler.CreateInstance(profile, _preview.camera.scene, selections);
+            _preview.AddSingleGO(_instance);
+            FrameInstance();
+        }
+
+        /// <summary>외형을 만들지 못한 이유를 미리보기 자리에 남긴다.</summary>
+        public void ShowError(string message)
+        {
+            ClearInstance();
+            _lastVisualSignature = 0;
+            LastError = message;
+        }
+
+        /// <summary>현재 외형을 정면 전신 또는 얼굴 크기로 그린다.</summary>
+        public Texture2D RenderThumbnail(int width, int height, bool isHeadFocused)
+        {
+            if (_instance == null) return null;
+            SampleStaffPose();
+            var rect = new Rect(0f, 0f, width, height);
+            _preview.BeginStaticPreview(rect);
+            GL.Clear(true, true, BackgroundColor);
+            FrameInstance();
+            _preview.cameraFieldOfView = CameraFov;
+            var target = CalculateRendererBounds(_instance);
+            Vector3 center = target.center;
+            float visibleHeight = target.size.y;
+            var head = FindHead();
+            if (head != null && isHeadFocused)
+            {
+                center = GetFaceCenter(head);
+                visibleHeight = FaceViewHeight;
+            }
+            else if (head != null)
+            {
+                // 긴 무기와 벌린 팔에 맞추면 인물이 작아지므로 발부터 머리 장식까지만 담는다.
+                const float SpaceAboveHeadBone = 0.36f;
+                const float SpaceBelowFeet = 0.06f;
+                Vector3 feet = _instance.transform.position + Vector3.down * SpaceBelowFeet;
+                visibleHeight = head.position.y + SpaceAboveHeadBone - feet.y;
+                center = new Vector3(feet.x, feet.y + visibleHeight * 0.5f, feet.z);
+            }
+            float distance = visibleHeight * 0.5f / GetHalfHeightTangent(width, height);
+            PlaceCamera(center, distance, target.extents.magnitude, Quaternion.identity);
+            P09StaffAttachment.PosePreview(_staff);
+            _preview.Render(true);
+            return _preview.EndStaticPreview();
+        }
+
+        private const float FaceViewHeight = 0.4f;
+
+        private static Vector3 GetFaceCenter(Transform head)
+        {
+            const float FaceCenterAboveBone = 0.06f;
+            return head.position + Vector3.up * FaceCenterAboveBone;
+        }
+
+        private Transform FindHead()
+        {
+            var animator = _instance.GetComponentInChildren<Animator>();
+            var bone = animator != null && animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
+            if (bone != null) return bone;
+            foreach (var transform in _instance.GetComponentsInChildren<Transform>(true))
+                if (transform.name == "Head") return transform;
+            return null;
+        }
+
+        private void PlaceCamera(Vector3 target, float distance, float targetExtent, Quaternion rotation)
+        {
+            var camera = _preview.camera;
+            camera.transform.SetPositionAndRotation(target - rotation * Vector3.forward * distance, rotation);
+            camera.nearClipPlane = 0.02f;
+            camera.farClipPlane = Mathf.Max(100f, distance + targetExtent + 10f);
+        }
+
         public void Draw(Rect rect)
         {
-            HandleDrag(rect);
+            HandleNavigation(rect);
+            // Layout 이벤트의 임시 크기로 카메라를 계산하면 이동·확대 배율이 어긋난다.
+            if (Event.current.type != EventType.Repaint) return;
 
             if (_instance == null)
             {
@@ -127,11 +229,14 @@ namespace UPlayGround.Editor.P09Builder
             GUI.DrawTexture(rect, texture, ScaleMode.StretchToFill, false);
         }
 
-        public void ResetView()
+        /// <summary>전신 또는 얼굴을 정면에서 화면에 맞춘다.</summary>
+        public void Focus(bool isFace)
         {
-            _drag = Vector2.zero;
-            VerticalOffset = 0f;
-            FrameInstance();
+            _isFaceFocused = isFace;
+            _yaw = 0f;
+            _pitch = 0f;
+            _zoomScale = 1f;
+            _pan = Vector3.zero;
         }
 
         public void OpenInSceneView(CharacterBuildConfig config, P09AssetCatalog catalog)
@@ -183,20 +288,64 @@ namespace UPlayGround.Editor.P09Builder
             _preview.Cleanup();
         }
 
-        private void HandleDrag(Rect rect)
+        /// <summary>Scene 뷰와 같은 방식으로 회전·이동·확대한다.</summary>
+        private void HandleNavigation(Rect rect)
         {
             var evt = Event.current;
-            if (evt.type != EventType.MouseDrag || evt.button != 0 || !rect.Contains(evt.mousePosition))
-                return;
+            int controlId = GUIUtility.GetControlID(NavigationControlHint, FocusType.Keyboard, rect);
+            switch (evt.GetTypeForControl(controlId))
+            {
+                case EventType.MouseDown when rect.Contains(evt.mousePosition):
+                    // 드래그가 미리보기 밖으로 나가도 조작이 끊기지 않게 한다.
+                    GUIUtility.hotControl = controlId;
+                    GUIUtility.keyboardControl = controlId;
+                    evt.Use();
+                    break;
+                case EventType.MouseDrag when GUIUtility.hotControl == controlId:
+                    if (evt.button == 2 || evt.shift) Pan(evt.delta);
+                    else Orbit(evt.delta);
+                    evt.Use();
+                    break;
+                case EventType.MouseUp when GUIUtility.hotControl == controlId:
+                    GUIUtility.hotControl = 0;
+                    evt.Use();
+                    break;
+                case EventType.ScrollWheel when rect.Contains(evt.mousePosition):
+                    ZoomAt(evt.mousePosition - rect.center, evt.delta.y);
+                    evt.Use();
+                    break;
+                case EventType.KeyDown when GUIUtility.keyboardControl == controlId && evt.keyCode is KeyCode.F or KeyCode.A:
+                    Focus(evt.keyCode == KeyCode.F);
+                    evt.Use();
+                    break;
+            }
+        }
 
-            _drag += evt.delta;
-            evt.Use();
+        private Quaternion ViewRotation => Quaternion.Euler(_pitch, _yaw, 0f);
+
+        private void Orbit(Vector2 delta)
+        {
+            _yaw = Mathf.Repeat(_yaw + delta.x * OrbitDegreesPerPixel, 360f);
+            _pitch = Mathf.Clamp(_pitch + delta.y * OrbitDegreesPerPixel, -MaxPitch, MaxPitch);
+        }
+
+        private void Pan(Vector2 delta) =>
+            _pan += ViewRotation * new Vector3(-delta.x, delta.y, 0f) * _worldUnitsPerPixel;
+
+        /// <summary>커서가 가리키는 부위가 제자리에 머물도록 확대해 이동 없이도 원하는 곳을 자세히 본다.</summary>
+        private void ZoomAt(Vector2 cursorFromCenter, float wheelDelta)
+        {
+            float minScale = MinCameraDistance / _baseDistance;
+            float nextScale = Mathf.Clamp(_zoomScale * Mathf.Exp(wheelDelta * ZoomPerWheelStep), minScale, MaxZoomScale);
+            float ratio = nextScale / _zoomScale;
+            _zoomScale = nextScale;
+            Pan(-cursorFromCenter * (1f - ratio));
         }
 
         private void FrameInstance()
         {
             if (_instance == null) return;
-            _instance.transform.position = new Vector3(0f, VerticalOffset, 0f);
+            _instance.transform.position = Vector3.zero;
             _instance.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
         }
 
@@ -208,28 +357,36 @@ namespace UPlayGround.Editor.P09Builder
 
         private void PositionCamera(Rect rect)
         {
-            var rotation = Quaternion.Euler(0f, 180f + _drag.x * 0.6f, 0f);
-            _instance.transform.position = new Vector3(0f, VerticalOffset, 0f);
-            _instance.transform.rotation = rotation;
-
+            FrameInstance();
             var bounds = CalculateRendererBounds(_instance);
-            var target = bounds.center;
-            var verticalSize = Mathf.Max(bounds.size.y, 0.5f);
-            var horizontalSize = Mathf.Max(bounds.size.x, bounds.size.z, 0.5f);
-            var aspect = Mathf.Max(rect.width / Mathf.Max(rect.height, 1f), 0.1f);
-            var verticalFov = CameraFov * Mathf.Deg2Rad;
-            var horizontalFov = 2f * Mathf.Atan(Mathf.Tan(verticalFov * 0.5f) * aspect);
-            const float FillRatio = 0.88f;
-            var distanceByHeight = (verticalSize * 0.5f) / Mathf.Tan(verticalFov * 0.5f) / FillRatio;
-            var distanceByWidth = (horizontalSize * 0.5f) / Mathf.Tan(horizontalFov * 0.5f) / FillRatio;
-            var distance = Mathf.Max(distanceByHeight, distanceByWidth, 1.2f);
+            float halfHeightTangent = GetHalfHeightTangent(rect.width, rect.height);
+            float halfWidthTangent = halfHeightTangent * rect.width / Mathf.Max(rect.height, 1f);
+            var head = _isFaceFocused ? FindHead() : null;
+            Vector3 target;
+            if (head != null)
+            {
+                target = GetFaceCenter(head);
+                _baseDistance = FaceViewHeight * 0.5f / Mathf.Min(halfHeightTangent, halfWidthTangent);
+            }
+            else
+            {
+                const float FillRatio = 0.88f;
+                target = bounds.center;
+                float halfHeight = Mathf.Max(bounds.size.y, 0.5f) * 0.5f;
+                float halfWidth = Mathf.Max(bounds.size.x, bounds.size.z, 0.5f) * 0.5f;
+                _baseDistance = Mathf.Max(halfHeight / halfHeightTangent / FillRatio, halfWidth / halfWidthTangent / FillRatio, 1.2f);
+            }
 
-            var camera = _preview.camera;
-            camera.transform.position = target + new Vector3(0f, 0f, -distance);
-            camera.transform.rotation = Quaternion.LookRotation(target - camera.transform.position);
-            camera.nearClipPlane = 0.03f;
-            camera.farClipPlane = Mathf.Max(100f, distance + bounds.extents.magnitude + 10f);
+            float distance = Mathf.Max(_baseDistance * _zoomScale, MinCameraDistance);
+            _worldUnitsPerPixel = 2f * distance * halfHeightTangent / Mathf.Max(rect.height, 1f);
+            PlaceCamera(target + _pan, distance, bounds.extents.magnitude + _pan.magnitude, ViewRotation);
+            // 뒤나 옆에서 볼 때도 어둡지 않도록 주 조명은 시선을 따라간다.
+            _preview.lights[0].transform.rotation = Quaternion.Euler(0f, _yaw, 0f) * KeyLightRotation;
         }
+
+        /// <summary>PreviewRenderUtility는 세로로 긴 화면에서 시야각을 높이/너비 비율만큼 넓힌다.</summary>
+        private float GetHalfHeightTangent(float width, float height) =>
+            Mathf.Max(1f, height / Mathf.Max(width, 1f)) * Mathf.Tan(CameraFov * 0.5f * Mathf.Deg2Rad);
 
         private static Bounds CalculateRendererBounds(GameObject root)
         {

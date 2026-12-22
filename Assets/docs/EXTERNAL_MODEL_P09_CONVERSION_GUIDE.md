@@ -95,7 +95,7 @@ ExternalAssets 모델의 복제 메시·UV·표정
 | Hichi | Hair 01 | Hair 13 |
 | Nenmir | Hair 03 | Hair 11 |
 
-P09 캐릭터 빌더의 `프리셋 불러오기`에서 `Assets/10.Datas/Actor/ExternalModels/{이름}_P09_BuildPreset.asset` 또는 `{이름}_P09_Alternate_BuildPreset.asset`을 선택한다. 두 프리셋 모두 같은 `{이름}_P09_Face.asset`을 `FaceMeshProfile`로 참조하고 `ExternalModelPrefab`은 비어 있는 P09 네이티브 경로다. 사용 제약은 해당 프리셋의 `description`에도 기록한다. 헤어 선택을 자동 차단하는 기능은 아니므로 제작자가 조합별 가림 상태를 확인한다.
+P09 캐릭터 빌더의 `프리셋` 탭에서 `Assets/10.Datas/Actor/ExternalModels/{이름}_P09_BuildPreset.asset` 또는 `{이름}_P09_Alternate_BuildPreset.asset`을 선택한다. 두 프리셋 모두 같은 `{이름}_P09_Face.asset`을 `FaceMeshProfile`로 참조하고 `ExternalModelPrefab`은 비어 있는 P09 네이티브 경로다. 사용 제약은 해당 프리셋의 `description`에도 기록한다. 헤어 선택을 자동 차단하는 기능은 아니므로 제작자가 조합별 가림 상태를 확인한다.
 
 이 연결은 외형 저작용이다. 정규 NPC·플레이어 연결, 대화·GAS·무기·물리 통합 완료를 뜻하지 않는다. 검증 근거는 `output/P09Validation/RESULT.txt`와 해당 모델의 `*_BareNeck.png`를 따른다.
 

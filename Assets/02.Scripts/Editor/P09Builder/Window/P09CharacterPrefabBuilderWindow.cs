@@ -7,6 +7,12 @@ using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
+using UPlayGround.Data.Ability;
+using UPlayGround.Data.Actor;
+using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Data.Combat;
+using UPlayGround.Data.Enemy;
+using UPlayGround.Dialogue;
 
 namespace UPlayGround.Editor.P09Builder
 {
@@ -14,7 +20,7 @@ namespace UPlayGround.Editor.P09Builder
     /// P09 캐릭터 프리팹 빌더. 폼과 탐색 UI는 retained-mode UI Toolkit으로 구성하고,
     /// PreviewRenderUtility 렌더 영역만 IMGUIContainer로 격리한다.
     /// </summary>
-    public sealed class P09CharacterPrefabBuilderWindow : EditorWindow
+    public sealed partial class P09CharacterPrefabBuilderWindow : EditorWindow
     {
         private const string MenuPath = "UPlayGround/캐릭터/P09/캐릭터 프리팹 빌더";
         private const string PresetFolder = "Assets/10.Datas/Generated/BuildPresets";
@@ -84,6 +90,8 @@ namespace UPlayGround.Editor.P09Builder
             P09AssetCatalogPostprocessor.CatalogRootChanged += OnCatalogRootChanged;
             EditorApplication.update -= HandlePreviewDebounce;
             EditorApplication.update += HandlePreviewDebounce;
+            Undo.undoRedoPerformed -= OnUndoRedoPerformed;
+            Undo.undoRedoPerformed += OnUndoRedoPerformed;
             RegeneratePreviewName();
             MarkPreviewDirty();
         }
@@ -92,8 +100,11 @@ namespace UPlayGround.Editor.P09Builder
         {
             P09AssetCatalogPostprocessor.CatalogRootChanged -= OnCatalogRootChanged;
             EditorApplication.update -= HandlePreviewDebounce;
+            Undo.undoRedoPerformed -= OnUndoRedoPerformed;
             _preview?.Dispose();
             _preview = null;
+            FinishThumbnailBake("창을 닫아 썸네일 베이크 중지");
+            _thumbnails.Dispose();
         }
 
         public void CreateGUI()
@@ -102,6 +113,9 @@ namespace UPlayGround.Editor.P09Builder
             rootVisualElement.Clear();
             _tabPanels.Clear();
             _tabButtons.Clear();
+            _assetFieldRefreshers.Clear();
+            _p09OnlyPanels.Clear();
+            _thumbnailSources.Clear();
             rootVisualElement.style.flexGrow = 1f;
             rootVisualElement.style.backgroundColor = new Color(0.12f, 0.13f, 0.15f);
 
@@ -114,25 +128,6 @@ namespace UPlayGround.Editor.P09Builder
 
             SelectTab(Mathf.Clamp(_activeTabIndex, 0, _tabPanels.Count - 1));
             RefreshDerivedUi();
-        }
-
-        /// <summary>장비 구성이 끝난 외부 모델을 NPC 생성 입력으로 연다.</summary>
-        public static void OpenWithExternalModel(GameObject prefab)
-        {
-            Open();
-            var window = GetWindow<P09CharacterPrefabBuilderWindow>();
-            window._config = new CharacterBuildConfig
-            {
-                ActorKind = BuilderActorKind.Npc,
-                ExternalModelPrefab = prefab,
-                ExternalMotionSet = AssetDatabase.LoadAssetAtPath<UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet>(
-                    "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/MotionSet_Npc_Female.asset"),
-                UseManualName = true,
-                ManualName = prefab.name + "_Npc",
-                UseMagicaCloth = false
-            };
-            window.CreateGUI();
-            window.MarkPreviewDirty();
         }
 
         private VisualElement BuildToolbar()
@@ -148,8 +143,11 @@ namespace UPlayGround.Editor.P09Builder
             bar.Add(_catalogLabel);
             bar.Add(new ToolbarSpacer { flex = true });
             bar.Add(new ToolbarButton(SavePreset) { text = "프리셋 저장" });
-            bar.Add(new ToolbarButton(LoadPreset) { text = "프리셋 불러오기" });
-            bar.Add(new ToolbarButton(ExternalCharacterBuilderWindow.Open) { text = "외부 모델 장비" });
+            _bakeButton = new ToolbarButton(ToggleThumbnailBake)
+            {
+                text = BakeButtonText, tooltip = "프리셋과 부품 썸네일을 한꺼번에 굽습니다. 바뀌지 않은 항목은 건너뜁니다."
+            };
+            bar.Add(_bakeButton);
             bar.Add(new ToolbarButton(RefreshCatalog) { text = "카탈로그 갱신" });
             bar.Add(new ToolbarButton(RandomizeAppearance) { text = "외형 랜덤" });
 
@@ -185,10 +183,13 @@ namespace UPlayGround.Editor.P09Builder
 
             var content = new VisualElement { style = { flexGrow = 1f } };
             left.Add(content);
+            AddTab(tabs, content, "프리셋", BuildPresetPanel());
             AddTab(tabs, content, "기본", BuildBasicPanel());
-            AddTab(tabs, content, "외형", BuildAppearancePanel());
-            AddTab(tabs, content, "무기", BuildWeaponPanel());
+            AddTab(tabs, content, "외형", LockWhileExternalModelIsUsed(BuildAppearancePanel()));
+            AddTab(tabs, content, "무기", LockWhileExternalModelIsUsed(BuildWeaponPanel()));
             AddTab(tabs, content, "데이터/스탯", BuildStatsPanel());
+            AddTab(tabs, content, "외부 모델 장비", BuildEquipmentPanel());
+            content.Add(BuildPickerOverlay());
 
             _previewPane = BuildPreviewPane();
             _previewPane.style.display = _showPreview ? DisplayStyle.Flex : DisplayStyle.None;
@@ -201,7 +202,7 @@ namespace UPlayGround.Editor.P09Builder
         {
             int index = _tabPanels.Count;
             var button = new Button(() => SelectTab(index)) { text = title };
-            button.style.minWidth = title == "CYCLE" ? 82f : 68f;
+            button.style.minWidth = 62f;
             button.style.height = 26f;
             header.Add(button);
             _tabButtons.Add(button);
@@ -215,7 +216,11 @@ namespace UPlayGround.Editor.P09Builder
         private void SelectTab(int index)
         {
             if (_tabPanels.Count == 0) return;
+            ClosePicker();
+            bool wasShowingEquipment = IsShowingEquipment;
             _activeTabIndex = Mathf.Clamp(index, 0, _tabPanels.Count - 1);
+            _presetGallery.IsShown = _activeTabIndex == PresetTabIndex;
+            if (wasShowingEquipment != IsShowingEquipment) MarkPreviewDirty();
             for (int i = 0; i < _tabPanels.Count; i++)
             {
                 bool selected = i == _activeTabIndex;
@@ -230,15 +235,18 @@ namespace UPlayGround.Editor.P09Builder
         private VisualElement BuildBasicPanel()
         {
             var scroll = NewScroll();
-            scroll.Add(Section("외부 모델", "외부 모델 지정 시 원본 얼굴·의상·장비를 유지합니다. 외형/무기 탭의 P09 전용 설정은 적용되지 않습니다. NPC Actor 생성을 지원합니다.",
-                Field("_config.ExternalModelPrefab", "외부 모델 프리팹"),
-                Field("_config.ExternalMotionSet", "NPC 모션 세트")));
+            scroll.Add(Section("외부 모델", "외부 모델 지정 시 원본 얼굴·의상·장비를 유지합니다. 외부 모델을 고르면 NPC로 바뀌고 P09 무기와 교체 얼굴은 해제됩니다.",
+                AssetRow("외부 모델 프리팹", typeof(GameObject), c => c.ExternalModelPrefab,
+                    (c, v) => CharacterBuildConfigEditing.SelectExternalModel(c, v as GameObject),
+                    () => AssetChoice.FromProject(typeof(GameObject), ExternalCharacterAssembler.OutputFolder), PickerView.Body),
+                AssetRow("NPC 모션 세트", typeof(ActorAnimationMotionSet), c => c.ExternalMotionSet,
+                    (c, v) => c.ExternalMotionSet = v as ActorAnimationMotionSet)));
             scroll.Add(Section("Actor", "생성할 런타임 Actor 계층을 선택합니다.",
                 Field("_config.ActorKind", "Actor 타입"),
                 Field("_config.PlayerCharacterType", "플레이어 캐릭터 슬롯")));
             scroll.Add(Section("신체", null,
                 Field("_config.Sex", "성별"),
-                Field("_config.BustSizeSo", "체형 (Bust)"),
+                CatalogRow("체형 (Bust)", c => c.BustSizeSo, (c, v) => c.BustSizeSo = v, _ => _catalog.BustSizes, PickerView.Body),
                 Field("_config.UseMagicaCloth", "MagicaCloth 사용"),
                 Field("_config.IsRandomAppearance", "랜덤 외형 태그")));
 
@@ -257,26 +265,35 @@ namespace UPlayGround.Editor.P09Builder
         private VisualElement BuildAppearancePanel()
         {
             var scroll = NewScroll();
-            scroll.Add(Info("P09 카탈로그 자산을 직접 연결합니다. 변경된 외형만 0.2초 지연 후 미리보기에 반영됩니다."));
+            scroll.Add(Info("이름을 누르면 기본 캐릭터에 입힌 모습을 보며 고를 수 있습니다. ◀ ▶로 하나씩 넘기고 ✕로 비웁니다."));
             var armor = new List<VisualElement>();
             string[] labels = { "머리", "상의", "팔", "허리", "다리" };
             for (int i = 0; i < labels.Length; i++)
-                armor.Add(Field($"_config.ArmorSelections._slots.Array.data[{i}]", labels[i]));
+            {
+                var slot = (BuilderArmorSlot)i;
+                armor.Add(CatalogRow(labels[i], c => c.ArmorSelections.Get(slot),
+                    (c, v) => c.ArmorSelections.Set(slot, v), _ => GetArmorCatalog(slot),
+                    slot == BuilderArmorSlot.Head ? PickerView.Head : PickerView.Body));
+            }
             scroll.Add(Section("방어구", null, armor.ToArray()));
             scroll.Add(Section("헤어 / 얼굴", null,
-                Field("_config.HairStyleSo", "헤어 스타일"),
-                Field("_config.HairColorSo", "헤어 색상"),
-                Field("_config.FaceTypeSo", "얼굴"),
-                Field("_config.FaceMeshProfile", "교체 얼굴 메시"),
-                Field("_config.EmotionSo", "표정"),
-                Field("_config.FacialHairSo", "수염 자산"),
+                CatalogRow("헤어 스타일", c => c.HairStyleSo, (c, v) => c.HairStyleSo = v, _ => _catalog.HairStyles, PickerView.Head),
+                CatalogRow("헤어 색상", c => c.HairColorSo, (c, v) => c.HairColorSo = v, _ => _catalog.HairColors, PickerView.Head),
+                CatalogRow("얼굴", c => c.FaceTypeSo, (c, v) => c.FaceTypeSo = v, _ => _catalog.FaceTypes, PickerView.Head),
+                AssetRow("교체 얼굴 메시", typeof(P09FaceMeshProfileSO), c => c.FaceMeshProfile,
+                    (c, v) => CharacterBuildConfigEditing.SelectFaceMesh(c, v as P09FaceMeshProfileSO),
+                    () => AssetChoice.NewestFirst(AssetChoice.FromProject(typeof(P09FaceMeshProfileSO))), PickerView.Head),
+                CatalogRow("표정", c => c.EmotionSo, (c, v) => c.EmotionSo = v, _ => _catalog.Emotions, PickerView.List),
+                CatalogRow("수염 자산", c => c.FacialHairSo, (c, v) => c.FacialHairSo = v, _ => _catalog.FacialHairs, PickerView.Head),
                 Field("_config.FacialHairId", "부착 수염 ID")));
             scroll.Add(Section("색상", null,
-                Field("_config.EyeColorSo", "눈 색상"),
+                CatalogRow("눈 색상", c => c.EyeColorSo, (c, v) => c.EyeColorSo = v, _ => _catalog.EyeColors, PickerView.Head),
                 BuildSkinChoices(),
-                Field("_config.SkinColorSo", "피부 색상 자산")));
+                CatalogRow("피부 색상 자산", c => c.SkinColorSo, (c, v) => c.SkinColorSo = v,
+                    sex => sex == BuilderSex.Male ? _catalog.SkinColorsMale : _catalog.SkinColorsFemale, PickerView.Body)));
             scroll.Add(Section("셰이딩", "P09 공용 피부·헤어·눈은 Silk Face를 사용합니다. 전용 프로파일에서 교체한 재질은 유지합니다.",
-                Field("_config.ToonLookProfile", "톤 프로파일")));
+                AssetRow("톤 프로파일", typeof(P09ToonLookProfileSO), c => c.ToonLookProfile,
+                    (c, v) => c.ToonLookProfile = v as P09ToonLookProfileSO, null, PickerView.Head)));
             return scroll;
         }
 
@@ -285,13 +302,22 @@ namespace UPlayGround.Editor.P09Builder
             var scroll = NewScroll();
             scroll.Add(Section("무기 그룹", "그룹을 사용하면 개별 슬롯보다 우선합니다.",
                 Field("_config.UseWeaponGroup", "무기 그룹 사용"),
-                Field("_config.WeaponGroupSo", "Weapon Group")));
+                CatalogRow("무기 그룹", c => c.WeaponGroupSo, (c, v) =>
+                {
+                    c.WeaponGroupSo = v;
+                    c.UseWeaponGroup = v != null;
+                }, _ => _catalog.WeaponGroups, PickerView.Body)));
             scroll.Add(Section("개별 무기", null,
-                Field("_config.SwordSo", "Sword"), Field("_config.SubSwordSo", "Sub Sword"),
-                Field("_config.GreatSwordSo", "Great Sword"), Field("_config.ShieldSo", "Shield"),
-                Field("_config.BowSo", "Bow"), BuildStaffPicker(),
-                Field("_config.SpearSo", "Spear"), Field("_config.DualAxeSo", "Dual Axe"),
-                Field("_config.WhipSo", "Whip"), Field("_config.ShowArrows", "화살 표시")));
+                WeaponRow("Sword", c => c.SwordSo, (c, v) => c.SwordSo = v, _ => _catalog.Swords),
+                WeaponRow("Sub Sword", c => c.SubSwordSo, (c, v) => c.SubSwordSo = v, _ => _catalog.SubSwords),
+                WeaponRow("Great Sword", c => c.GreatSwordSo, (c, v) => c.GreatSwordSo = v, _ => _catalog.GreatSwords),
+                WeaponRow("Shield", c => c.ShieldSo, (c, v) => c.ShieldSo = v, _ => _catalog.Shields),
+                WeaponRow("Bow", c => c.BowSo, (c, v) => c.BowSo = v, _ => _catalog.Bows),
+                CatalogRow("Staff", c => c.StaffSo, CharacterBuildConfigEditing.SelectStaff, _ => _catalog.Staves, PickerView.Body),
+                WeaponRow("Spear", c => c.SpearSo, (c, v) => c.SpearSo = v, _ => _catalog.Spears),
+                WeaponRow("Dual Axe", c => c.DualAxeSo, (c, v) => c.DualAxeSo = v, _ => _catalog.DualAxes),
+                WeaponRow("Whip", c => c.WhipSo, (c, v) => c.WhipSo = v, _ => _catalog.Whips),
+                Field("_config.ShowArrows", "화살 표시")));
             scroll.Add(Section("스태프 손맞춤", "손 소스 기준 보정입니다. 등 장착과 다른 무기의 손 타깃은 유지합니다.",
                 Field("_config.OverrideStaffGrip", "손 보정 적용"),
                 Field("_config.StaffGripPosition", "손 위치 보정 (m)"),
@@ -318,39 +344,7 @@ namespace UPlayGround.Editor.P09Builder
         private void SetSkin(ScriptableObject skin)
         {
             if (_config.SkinColorSo == skin) return;
-            _serializedWindow.Update();
-            _serializedWindow.FindProperty("_config.SkinColorSo").objectReferenceValue = skin;
-            _serializedWindow.ApplyModifiedProperties();
-            MarkPreviewDirty();
-            RefreshDerivedUi();
-        }
-
-        private VisualElement BuildStaffPicker()
-        {
-            var choices = new List<ScriptableObject> { null };
-            choices.AddRange(_catalog.Staves);
-            if (_config.StaffSo != null && !choices.Contains(_config.StaffSo)) choices.Add(_config.StaffSo);
-            string Label(ScriptableObject asset) => asset == null ? "없음" :
-                (asset as P09.Modular.Humanoid.Data.IEditPartData)?.MeshName ?? asset.name;
-            // 기본값 생성자는 null을 거부하므로 '없음'도 선택할 수 있게 인덱스로 초기화한다.
-            int selectedIndex = _config.StaffSo == null ? 0 : choices.IndexOf(_config.StaffSo);
-            var picker = new PopupField<ScriptableObject>("Staff", choices, selectedIndex, Label, Label);
-            var property = _serializedWindow.FindProperty("_config.StaffSo");
-            picker.TrackPropertyValue(property, value => picker.SetValueWithoutNotify(value.objectReferenceValue as ScriptableObject));
-            picker.RegisterValueChangedCallback(evt =>
-            {
-                _serializedWindow.Update();
-                property.objectReferenceValue = evt.newValue;
-                if (evt.newValue != null && !_config.UseWeaponGroup)
-                {
-                    foreach (string slot in new[] { "SwordSo", "SubSwordSo", "GreatSwordSo", "ShieldSo", "BowSo", "SpearSo", "DualAxeSo", "WhipSo" })
-                        _serializedWindow.FindProperty("_config." + slot).objectReferenceValue = null;
-                }
-                _serializedWindow.ApplyModifiedProperties();
-                MarkPreviewDirty();
-                RefreshDerivedUi();
-            });
-            return picker;
+            ChangeConfig("P09 피부 색상 변경", config => config.SkinColorSo = skin);
         }
 
         private VisualElement BuildStatsPanel()
@@ -360,30 +354,38 @@ namespace UPlayGround.Editor.P09Builder
             _enemyStatsPanel = new VisualElement();
             _enemyStatsPanel.Add(Info("ActorDefinitionSO와 MonsterActorProfileSO 최신 필드를 함께 동기화합니다. Profile 값이 있으면 런타임에서 Profile이 우선합니다."));
             _enemyStatsPanel.Add(Section("몬스터 메타", null,
-                Field("_config.Stats.monsterProfile", "Monster Profile"),
+                AssetRow("Monster Profile", typeof(MonsterActorProfileSO), c => c.Stats.monsterProfile, (c, v) => c.Stats.monsterProfile = v as MonsterActorProfileSO),
                 Field("_config.Stats.grade", "등급"), Field("_config.Stats.level", "레벨"),
-                Field("_config.Stats.monsterScaling", "Monster Scaling"),
-                Field("_config.Stats.breakGaugeData", "Break Gauge")));
+                AssetRow("Monster Scaling", typeof(MonsterScalingSO), c => c.Stats.monsterScaling, (c, v) => c.Stats.monsterScaling = v as MonsterScalingSO),
+                AssetRow("Break Gauge", typeof(MonsterBreakGaugeSO), c => c.Stats.breakGaugeData, (c, v) => c.Stats.breakGaugeData = v as MonsterBreakGaugeSO)));
             _enemyStatsPanel.Add(Section("전투 정책", null,
-                Field("_config.Stats.abilitySet", "Ability Set"),
+                AssetRow("Ability Set", typeof(AbilitySetSO), c => c.Stats.abilitySet, (c, v) => c.Stats.abilitySet = v as AbilitySetSO),
                 Field("_config.Stats.combatStyle", "AI 전투 스타일"),
-                Field("_config.Stats.combatDefensePolicy", "방어 정책"),
-                Field("_config.Stats.combatReactionPolicy", "피격 정책"),
+                AssetRow("방어 정책", typeof(CombatDefensePolicySO), c => c.Stats.combatDefensePolicy, (c, v) => c.Stats.combatDefensePolicy = v as CombatDefensePolicySO),
+                AssetRow("피격 정책", typeof(CombatReactionPolicySO), c => c.Stats.combatReactionPolicy, (c, v) => c.Stats.combatReactionPolicy = v as CombatReactionPolicySO),
                 Field("_config.Stats.combatElement", "전투 속성"),
                 Field("_config.Stats.elementAssignmentMode", "속성 결정 방식"),
                 Field("_config.Stats.elementalAdvantageMultiplier", "속성 우위 배율")));
             _enemyStatsPanel.Add(Section("AI / Poise", null,
                 Field("_config.Stats.createNewBehavior", "Behavior 새로 생성"),
-                Field("_config.Stats.existingBehaviorSo", "기존 Behavior"),
+                AssetRow("기존 Behavior", typeof(EnemyBehaviorSO), c => c.Stats.existingBehaviorSo, (c, v) =>
+                {
+                    c.Stats.existingBehaviorSo = v as EnemyBehaviorSO;
+                    c.Stats.createNewBehavior = v == null;
+                }),
                 Field("_config.Stats.optimalCombatDistance", "최적 전투 거리"),
                 Field("_config.Stats.createNewPoise", "Poise 새로 생성"),
-                Field("_config.Stats.existingPoiseSo", "기존 Poise"),
+                AssetRow("기존 Poise", typeof(PoiseSO), c => c.Stats.existingPoiseSo, (c, v) =>
+                {
+                    c.Stats.existingPoiseSo = v as PoiseSO;
+                    c.Stats.createNewPoise = v == null;
+                }),
                 Field("_config.Stats.defaultMaxPoise", "최대 Poise"),
                 Field("_config.Stats.defaultPoiseRecoveryDelay", "회복 지연"),
                 Field("_config.Stats.defaultPoiseRecoveryRate", "초당 회복"),
                 Field("_config.Stats.defaultHasHyperArmor", "Hyper Armor")));
             _enemyStatsPanel.Add(Section("보상 / 드롭", null,
-                Field("_config.Stats.dropTable", "드롭 테이블"),
+                AssetRow("드롭 테이블", typeof(EnemyDropTableSO), c => c.Stats.dropTable, (c, v) => c.Stats.dropTable = v as EnemyDropTableSO),
                 Field("_config.Stats.expReward", "경험치 보상"),
                 Field("_config.Stats.goldReward", "골드 보상")));
             _enemyStatsPanel.Add(Section("공격 스탯 베이크", null,
@@ -403,7 +405,7 @@ namespace UPlayGround.Editor.P09Builder
             _playerStatsPanel = new VisualElement();
             _playerStatsPanel.Add(Info("Player 빌드에는 선택한 AbilitySet을 PlayerCharacterDefinitionSO에 연결합니다."));
             _playerStatsPanel.Add(Section("Player 데이터", null,
-                Field("_config.Stats.playerAbilitySet", "Player Ability Set")));
+                AssetRow("Player Ability Set", typeof(AbilitySetSO), c => c.Stats.playerAbilitySet, (c, v) => c.Stats.playerAbilitySet = v as AbilitySetSO)));
             scroll.Add(_playerStatsPanel);
 
             _npcStatsPanel = new VisualElement();
@@ -417,14 +419,14 @@ namespace UPlayGround.Editor.P09Builder
                 Field("_config.Stats.npcDescription", "설명"),
                 Field("_config.Stats.npcHp", "HP"),
                 Field("_config.Stats.npcStoryEntries", "스토리 엔트리"),
-                Field("_config.Stats.npcDialogueGraph", "기본 대화")));
+                AssetRow("기본 대화", typeof(DialogueGraphSO), c => c.Stats.npcDialogueGraph, (c, v) => c.Stats.npcDialogueGraph = v as DialogueGraphSO)));
             _npcNewDataPanel.Add(Section("상호작용", null,
                 Field("_config.Stats.npcInteractionCompleteDuration", "완료 유지 시간"),
                 Field("_config.Stats.npcInteractionMotionSlot", "플레이어 모션")));
             _npcStatsPanel.Add(_npcNewDataPanel);
 
             _npcExistingDataPanel = Section("기존 NPC 데이터", null,
-                Field("_config.Stats.existingNpcData", "NpcActorSO"));
+                AssetRow("NpcActorSO", typeof(NpcActorSO), c => c.Stats.existingNpcData, (c, v) => c.Stats.existingNpcData = v as NpcActorSO));
             _npcStatsPanel.Add(_npcExistingDataPanel);
             _npcStatsPanel.Add(Section("NPC 행동", null,
                 Field("_config.Stats.npcEnableWander", "배회 사용"),
@@ -447,14 +449,22 @@ namespace UPlayGround.Editor.P09Builder
             {
                 Rect rect = GUILayoutUtility.GetRect(320f, 1000f, 320f, 1000f, GUILayout.ExpandWidth(true), GUILayout.ExpandHeight(true));
                 _preview?.Draw(rect);
+                // 조작을 처리한 이벤트에서 바로 다시 그려야 드래그와 휠이 끊겨 보이지 않는다.
+                if (Event.current.type == EventType.Used) _previewCanvas.MarkDirtyRepaint();
             });
+            _previewCanvas.focusable = true;
             _previewCanvas.style.flexGrow = 1f;
             _previewCanvas.style.minHeight = 280f;
             pane.Add(_previewCanvas);
+            pane.Add(new Label("드래그 회전 · 휠 확대 · 휠 버튼 또는 Shift+드래그 이동 · F 얼굴 · A 전신")
+            {
+                style = { whiteSpace = WhiteSpace.Normal, color = new Color(0.62f, 0.66f, 0.7f), marginTop = 2f, marginBottom = 2f }
+            });
 
             var controls = new VisualElement { style = { flexDirection = FlexDirection.Row } };
             controls.Add(new Button(ForceRebuildPreviewNow) { text = "재빌드" });
-            controls.Add(new Button(() => { _preview?.ResetView(); _previewCanvas.MarkDirtyRepaint(); }) { text = "리셋" });
+            controls.Add(new Button(() => FocusPreview(false)) { text = "전신" });
+            controls.Add(new Button(() => FocusPreview(true)) { text = "얼굴" });
             controls.Add(new Button(() => _preview?.OpenInSceneView(_config, _catalog)) { text = "SceneView" });
             pane.Add(controls);
 
@@ -474,12 +484,6 @@ namespace UPlayGround.Editor.P09Builder
             });
             pane.Add(staffTime);
 
-            var fov = new Slider("FOV", 20f, 60f) { value = _preview?.CameraFov ?? 30f };
-            fov.RegisterValueChangedCallback(evt => { if (_preview != null) _preview.CameraFov = evt.newValue; _previewCanvas.MarkDirtyRepaint(); });
-            pane.Add(fov);
-            var yOffset = new Slider("Y 위치", -1f, 1f) { value = _preview?.VerticalOffset ?? 0f };
-            yOffset.RegisterValueChangedCallback(evt => { if (_preview != null) _preview.VerticalOffset = evt.newValue; _previewCanvas.MarkDirtyRepaint(); });
-            pane.Add(yOffset);
             var background = new ColorField("배경") { value = _preview?.BackgroundColor ?? Color.gray };
             background.RegisterValueChangedCallback(evt => { if (_preview != null) _preview.BackgroundColor = evt.newValue; _previewCanvas.MarkDirtyRepaint(); });
             pane.Add(background);
@@ -491,6 +495,12 @@ namespace UPlayGround.Editor.P09Builder
             _logList = new ScrollView { style = { maxHeight = 100f, minHeight = 50f } };
             pane.Add(_logList);
             return pane;
+        }
+
+        private void FocusPreview(bool isFace)
+        {
+            _preview?.Focus(isFace);
+            _previewCanvas.MarkDirtyRepaint();
         }
 
         private VisualElement BuildStatusBar()
@@ -530,6 +540,11 @@ namespace UPlayGround.Editor.P09Builder
         private void OnSerializedPropertyChanged(SerializedPropertyChangeEvent evt)
         {
             string path = evt.changedProperty?.propertyPath ?? string.Empty;
+            if (path == "_config.Sex" && CharacterBuildConfigEditing.HasMismatchedFaceMesh(_config))
+            {
+                _statusMessage = "성별이 달라 교체 얼굴을 해제했습니다.";
+                ChangeConfig("P09 교체 얼굴 해제", config => config.FaceMeshProfile = null);
+            }
             if (path == "_config.Sex" && _config.SkinColorSo != null)
             {
                 var skin = _catalog.ResolveSkin(_config.Sex, _config.SkinColorSo);
@@ -572,15 +587,28 @@ namespace UPlayGround.Editor.P09Builder
         {
             if (!_showPreview || !_previewDirty || EditorApplication.timeSinceStartup < _nextPreviewRebuildTime)
                 return;
-            _previewDirty = false;
-            _preview?.Rebuild(_config, _catalog);
-            _previewCanvas?.MarkDirtyRepaint();
+            RebuildPreview(false);
         }
 
         private void ForceRebuildPreviewNow()
         {
+            RebuildPreview(true);
+        }
+
+        private void RebuildPreview(bool isForced)
+        {
+            // 창을 여는 중에는 화면 구성 뒤 다시 시도하고, 닫힌 뒤 남은 갱신 호출은 무시한다.
+            if (_preview == null || _equipmentPanel == null) return;
             _previewDirty = false;
-            _preview?.Rebuild(_config, _catalog, true);
+            try
+            {
+                if (IsShowingEquipment) _equipmentPanel.ShowIn(_preview);
+                else _preview.Rebuild(_config, _catalog, isForced);
+            }
+            catch (InvalidOperationException exception)
+            {
+                _preview.ShowError(exception.Message);
+            }
             _previewCanvas?.MarkDirtyRepaint();
         }
 
@@ -596,6 +624,13 @@ namespace UPlayGround.Editor.P09Builder
             bool createNpcData = _config.Stats?.createNewNpcData != false;
             SetVisible(_npcNewDataPanel, isNpc && createNpcData);
             SetVisible(_npcExistingDataPanel, isNpc && !createNpcData);
+
+            foreach (Action refresh in _assetFieldRefreshers) refresh();
+            foreach (var (banner, body) in _p09OnlyPanels)
+            {
+                SetVisible(banner, _config.ExternalModelPrefab != null);
+                body.SetEnabled(_config.ExternalModelPrefab == null);
+            }
 
             if (_previewNameLabel != null) _previewNameLabel.text = $"생성 이름  {_previewName}";
             string kind = CharacterNameGenerator.GetKindFolderName(_config.ActorKind);
@@ -688,6 +723,8 @@ namespace UPlayGround.Editor.P09Builder
             _catalog?.Refresh();
             _iconResolver?.ClearCache();
             _iconResolver?.Warmup();
+            _thumbnails.Dispose();
+            RefreshPresetGallery();
             _statusMessage = "카탈로그 갱신 완료";
             MarkPreviewDirty();
             RefreshDerivedUi();
@@ -787,37 +824,15 @@ namespace UPlayGround.Editor.P09Builder
             string directory = Path.GetDirectoryName(path)?.Replace('\\', '/');
             if (!string.IsNullOrEmpty(directory)) PathConfig.EnsureFolderExists(directory);
             var preset = CreateInstance<BuildPreset>();
-            preset.config = _config;
+            preset.config = CharacterBuildConfigEditing.Clone(_config);
             preset.description = $"{_config.ActorKind} - {_previewName}";
             preset.CreatedAt = DateTime.Now;
             AssetDatabase.CreateAsset(preset, path);
             AssetDatabase.SaveAssets();
             _statusMessage = $"프리셋 저장: {path}";
+            RefreshPresetGallery();
+            _presetGallery.SetCurrent(preset);
             RefreshDerivedUi();
-        }
-
-        private void LoadPreset()
-        {
-            PathConfig.EnsureFolderExists(PresetFolder);
-            string path = EditorUtility.OpenFilePanel("프리셋 불러오기", PresetFolder, "asset");
-            if (string.IsNullOrEmpty(path)) return;
-            string dataPath = Application.dataPath.Replace('\\', '/');
-            string normalized = path.Replace('\\', '/');
-            string assetPath = normalized.StartsWith(dataPath, StringComparison.Ordinal)
-                ? "Assets" + normalized.Substring(dataPath.Length)
-                : normalized;
-            BuildPreset preset = AssetDatabase.LoadAssetAtPath<BuildPreset>(assetPath);
-            if (preset?.config == null)
-            {
-                EditorUtility.DisplayDialog("오류", "프리셋을 불러올 수 없습니다.", "확인");
-                return;
-            }
-            _config = preset.config;
-            _config.Stats ??= new StatsAssignment();
-            _statusMessage = $"프리셋 로드: {(string.IsNullOrEmpty(preset.description) ? preset.name : preset.description)}";
-            RegeneratePreviewName();
-            MarkPreviewDirty();
-            CreateGUI();
         }
     }
 }

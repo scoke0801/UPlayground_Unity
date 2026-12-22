@@ -27,7 +27,7 @@
 
 ## P09Builder 연결
 
-P09Builder의 **프리셋 불러오기**에서 [P09Village 폴더](../../../10.Datas/Actor/P09Village/)를 열고 `P09_BuildPreset_체형.asset`을 선택한다. 파일명의 체형은 표 순서대로 `Child`, `Baker`, `Stocky`, `Tall`, `Elder`, `Elf`다. 외형과 기본 생활 동작이 연결된 NPC 설정을 불러온다. 각 체형을 마을에 배치할 때 직업과 일과, 충돌 크기, 의자와 작업대 높이를 정한다.
+P09Builder의 **프리셋** 탭에서 [P09Village 폴더](../../../10.Datas/Actor/P09Village/)를 열고 `P09_BuildPreset_체형.asset`을 선택한다. 파일명의 체형은 표 순서대로 `Child`, `Baker`, `Stocky`, `Tall`, `Elder`, `Elf`다. 외형과 기본 생활 동작이 연결된 NPC 설정을 불러온다. 각 체형을 마을에 배치할 때 직업과 일과, 충돌 크기, 의자와 작업대 높이를 정한다.
 
 - 얼굴만 변형하고 P09 기본 본과 목 경계를 유지하는 경우, 동일 성별의 P09 베이스에서 `P09FaceMeshProfileSO`를 검토한다. 이 경로는 얼굴·두피·헤어 피팅용이다.
 - 몸 비율이나 스킨 웨이트가 달라지는 경우, 전용 몸체에 맞춘 의상과 유효한 Humanoid Avatar를 가진 프리팹을 만든다. `ActorKind = Npc`에서 `ExternalModelPrefab`과 해당 체형으로 검증한 `ExternalMotionSet`을 지정하고 `BuildPreset`에 저장한다. 외부 모델 슬롯은 실제 피팅이 확인된 부품만 구성한다.

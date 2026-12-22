@@ -190,40 +190,50 @@ namespace UPlayGround.Editor.P09Builder
         private static void ApplyRenderer(Transform[] allTransforms, List<IEditPartData> dataList, int selectedId, int sexId, Transform root)
         {
             if (dataList == null || dataList.Count == 0) return;
+            // 본 수백 개마다 후보 이름을 다시 조립하면 썸네일 한 장에 수백 ms가 걸린다.
+            var parts = new List<PartNames>(dataList.Count);
+            foreach (var data in dataList)
+                if (data != null && !string.IsNullOrEmpty(data.MeshName)) parts.Add(new PartNames(data));
+
             foreach (var t in allTransforms)
             {
                 if (t == null) continue;
-                foreach (var data in dataList)
+                string transformName = t.name;
+                foreach (var part in parts)
                 {
-                    if (data == null || string.IsNullOrEmpty(data.MeshName)) continue;
-
-                    if (NameMatches(t.name, data.MeshName))
-                    {
-                        bool active = data.ContentId == selectedId;
-                        t.gameObject.SetActive(active);
-                        if (active) EnsureAncestorsActive(t, root);
-                        continue;
-                    }
-
-                    string maleName = TryFormat(data.MeshName, "Male");
-                    if (maleName != null && NameMatches(t.name, maleName))
-                    {
-                        bool active = sexId == MaleSexId && data.ContentId == selectedId;
-                        t.gameObject.SetActive(active);
-                        if (active) EnsureAncestorsActive(t, root);
-                        continue;
-                    }
-
-                    string femaleName = TryFormat(data.MeshName, "Female");
-                    string femName    = TryFormat(data.MeshName, "Fem");
-                    if ((femaleName != null && NameMatches(t.name, femaleName)) ||
-                        (femName != null    && NameMatches(t.name, femName)))
-                    {
-                        bool active = sexId == FemaleSexId && data.ContentId == selectedId;
-                        t.gameObject.SetActive(active);
-                        if (active) EnsureAncestorsActive(t, root);
-                    }
+                    bool isSelected = part.ContentId == selectedId;
+                    if (NameMatches(transformName, part.Common))
+                        SetPartActive(t, isSelected, root);
+                    else if (NameMatches(transformName, part.Male))
+                        SetPartActive(t, isSelected && sexId == MaleSexId, root);
+                    else if (NameMatches(transformName, part.Female) || NameMatches(transformName, part.Fem))
+                        SetPartActive(t, isSelected && sexId == FemaleSexId, root);
                 }
+            }
+        }
+
+        private static void SetPartActive(Transform part, bool active, Transform root)
+        {
+            part.gameObject.SetActive(active);
+            if (active) EnsureAncestorsActive(part, root);
+        }
+
+        /// <summary>부품 하나가 프리팹 안에서 가질 수 있는 공용·성별 메시 이름.</summary>
+        private readonly struct PartNames
+        {
+            public readonly int ContentId;
+            public readonly string Common;
+            public readonly string Male;
+            public readonly string Female;
+            public readonly string Fem;
+
+            public PartNames(IEditPartData data)
+            {
+                ContentId = data.ContentId;
+                Common = data.MeshName;
+                Male = TryFormat(Common, "Male");
+                Female = TryFormat(Common, "Female");
+                Fem = TryFormat(Common, "Fem");
             }
         }
 

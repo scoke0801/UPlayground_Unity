@@ -55,3 +55,24 @@ MonoBehaviour:
   - characterType: 14
     definitionAddress: Player/Definition/BlackPlum
     keepModelResident: 0
+  - characterType: 15
+    definitionAddress: Player/Definition/Cheongun
+    keepModelResident: 0
+  - characterType: 16
+    definitionAddress: Player/Definition/Geumhwi
+    keepModelResident: 0
+  - characterType: 17
+    definitionAddress: Player/Definition/Woryeong
+    keepModelResident: 0
+  - characterType: 18
+    definitionAddress: Player/Definition/Danhong
+    keepModelResident: 0
+  - characterType: 19
+    definitionAddress: Player/Definition/Yeohwa
+    keepModelResident: 0
+  - characterType: 20
+    definitionAddress: Player/Definition/Bom
+    keepModelResident: 0
+  - characterType: 21
+    definitionAddress: Player/Definition/Eunseol
+    keepModelResident: 0

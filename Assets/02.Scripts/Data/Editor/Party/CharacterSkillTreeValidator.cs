@@ -17,6 +17,13 @@ namespace UPlayGround.Data.Editor.Party
         {
             CharacterActorType.Arin,
             CharacterActorType.BlackPlum,
+            CharacterActorType.Cheongun,
+            CharacterActorType.Geumhwi,
+            CharacterActorType.Woryeong,
+            CharacterActorType.Danhong,
+            CharacterActorType.Yeohwa,
+            CharacterActorType.Bom,
+            CharacterActorType.Eunseol,
             CharacterActorType.Raon,
             CharacterActorType.Hwarin,
             CharacterActorType.Reine,

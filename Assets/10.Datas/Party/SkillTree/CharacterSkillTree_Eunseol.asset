@@ -1,0 +1,596 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8020801c51a4a5aa58d9cf7f5c10101, type: 3}
+  m_Name: CharacterSkillTree_Eunseol
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
+  characterType: 21
+  skillTreeVersion: 2
+  nodeIdMigrations: []
+  initiallyUnlockedLightComboCount: 6
+  initiallyUnlockedHeavyComboCount: 2
+  nodes:
+  - nodeId: Eunseol.Attack.ThirdArrow
+    displayNameKey: "\uC138 \uBC88\uC9F8 \uD654\uC0B4"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uC138 \uBC88\uC9F8 \uC0AC\uACA9\uC774
+      \uC5F4\uB9B0\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -60}
+    effects:
+    - rid: 8000000000000000507
+  - nodeId: Eunseol.Attack.FifthArrow
+    displayNameKey: "\uB2E4\uC12F \uBC1C\uC758 \uADA4\uC801"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uB97C \uB2E4\uC12F \uBC88\uC9F8
+      \uC0AC\uACA9\uAE4C\uC9C0 \uC774\uC5B4 \uAC04\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 0}
+    effects:
+    - rid: 8000000000000000508
+  - nodeId: Eunseol.Special.PiercingShot
+    displayNameKey: "\uAD00\uD1B5 \uC0AC\uACA9"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uC124\uC544\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8000000000000000509
+  - nodeId: Eunseol.Special.FallingStars
+    displayNameKey: "\uB099\uC131\uC6B0"
+    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
+    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
+      \uC218 \uC788\uB2E4."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -300}
+    effects:
+    - rid: 8000000000000000513
+  - nodeId: Eunseol.Survival.QuietBreath
+    displayNameKey: "\uACE0\uC694\uD55C \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      5 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 4
+    legacyRankLimit: 15
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 300}
+    effects:
+    - rid: 8000000000000000501
+  - nodeId: Eunseol.Survival.RetreatLine
+    displayNameKey: "\uD6C4\uD1F4\uC120"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 15
+      \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 3
+    legacyRankLimit: 12
+    requiredNodeIds:
+    - Eunseol.Survival.QuietBreath
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 360}
+    effects:
+    - rid: 8000000000000000502
+  - nodeId: Eunseol.Survival.WindEscape
+    displayNameKey: "\uBC14\uB78C\uC744 \uD0C0\uB294 \uC774\uD0C8"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      8% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 3
+    legacyRankLimit: 5
+    requiredNodeIds:
+    - Eunseol.Survival.QuietBreath
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 240}
+    effects:
+    - rid: 8000000000000000503
+  - nodeId: Eunseol.Survival.Resolve
+    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Survival.RetreatLine
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 360}
+    effects:
+    - rid: 8804563990568239376
+  - nodeId: Eunseol.Survival.Poise
+    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Survival.WindEscape
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 240}
+    effects:
+    - rid: 8804563990568239377
+  - nodeId: Eunseol.Survival.Recover
+    displayNameKey: "\uACE0\uB978 \uD638\uD761"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Survival.Resolve
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 360}
+    effects:
+    - rid: 8804563990568239378
+  - nodeId: Eunseol.Survival.Step
+    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Survival.Poise
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 240}
+    effects:
+    - rid: 8804563990568239379
+  - nodeId: Eunseol.Survival.ClearBlood
+    displayNameKey: "\uB9D1\uC740 \uD53C"
+    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
+    descriptionKey: "\uD574\uB85C\uC6B4 \uC0C1\uD0DC\uC5D0\uC11C \uB354 \uBE60\uB974\uAC8C
+      \uD68C\uBCF5\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Survival.Recover
+    - Eunseol.Survival.Step
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 300}
+    effects:
+    - rid: 8000000000000000504
+  - nodeId: Eunseol.Attack.HawkEye
+    displayNameKey: "\uB9E4\uC758 \uB208"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      1.2% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 3
+    legacyRankLimit: 20
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 0}
+    effects:
+    - rid: 8000000000000000505
+  - nodeId: Eunseol.Attack.Accuracy
+    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Attack.HawkEye
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: 60}
+    effects:
+    - rid: 8804563990568239380
+  - nodeId: Eunseol.Attack.Tempo
+    displayNameKey: "\uAC00\uC18D"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 3
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Attack.HawkEye
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -60}
+    effects:
+    - rid: 8804563990568239381
+  - nodeId: Eunseol.Attack.Edge
+    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Attack.Accuracy
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: 60}
+    effects:
+    - rid: 8804563990568239382
+  - nodeId: Eunseol.Attack.Pressure
+    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Attack.Tempo
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -60}
+    effects:
+    - rid: 8804563990568239383
+  - nodeId: Eunseol.Attack.Focus
+    displayNameKey: "\uC815\uBC00\uD55C \uC77C\uACA9"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.8%p \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Attack.Edge
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: 60}
+    effects:
+    - rid: 8804563990568239384
+  - nodeId: Eunseol.Attack.Draw
+    displayNameKey: "\uB05D\uC744 \uAFF0\uB6AB\uB294 \uD654\uC0B4"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uB2E4\uC12F \uBC88\uC9F8 \uD654\uC0B4\uC758 \uD53C\uD574\uAC00
+      \uB2E8\uACC4\uB9C8\uB2E4 15% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 2
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Attack.Focus
+    - Eunseol.Attack.TautString
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: 0}
+    effects:
+    - rid: 8804563990568239432
+  - nodeId: Eunseol.Attack.TautString
+    displayNameKey: "\uD33D\uD33D\uD55C \uC2DC\uC704"
+    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
+    descriptionKey: "\uACF5\uACA9\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 5% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 2
+    legacyRankLimit: 15
+    requiredNodeIds:
+    - Eunseol.Attack.Pressure
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -60}
+    effects:
+    - rid: 8000000000000000506
+  - nodeId: Eunseol.Special.SnapArt
+    displayNameKey: "\uC18D\uC0AC"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC2DC\uC704\uB97C \uC9E7\uAC8C \uB2F9\uACA8 \uD654\uC0B4 \uD55C
+      \uBC1C\uC744 \uC3DC\uB2E4."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: -300}
+    effects:
+    - rid: 8804563990568239386
+  - nodeId: Eunseol.Special.SplitArt
+    displayNameKey: "\uD30C\uC1C4\uC2DC"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC138 \uBC1C\uC744 \uC774\uC5B4 \uC3F4 \uC801\uC758 \uC790\uC138\uB97C
+      \uBB34\uB108\uB728\uB9B0\uB2E4."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Special.SnapArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -240}
+    effects:
+    - rid: 8804563990568239387
+  - nodeId: Eunseol.Special.FalconArt
+    displayNameKey: "\uC9D1\uC911 \uC0AC\uACA9"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD55C \uBC1C\uC5D0 \uC9D1\uC911\uD574 \uD070 \uD53C\uD574\uB97C
+      \uC900\uB2E4."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Special.SnapArt
+    requiredLevel: 0
+    layoutPosition: {x: 300, y: -360}
+    effects:
+    - rid: 8804563990568239388
+  - nodeId: Eunseol.Special.MeteorArt
+    displayNameKey: "\uC720\uC131\uC2DC"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uD654\uC0B4 \uB124 \uBC1C\uB85C \uC801\uC744 \uBAB0\uC544\uCE5C\uB2E4."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Special.SplitArt
+    - Eunseol.Special.FalconArt
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -240}
+    effects:
+    - rid: 8804563990568239389
+  - nodeId: Eunseol.Special.LongRange
+    displayNameKey: "\uC7A5\uAC70\uB9AC \uC870\uC900"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
+      10% \uC99D\uAC00\uD55C\uB2E4."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Eunseol.Special.FalconArt
+    requiredLevel: 0
+    layoutPosition: {x: 600, y: -360}
+    effects:
+    - rid: 8000000000000000510
+  - nodeId: Eunseol.Special.EfficientQuiver
+    displayNameKey: "\uC544\uB07C\uB294 \uD654\uC0B4\uD1B5"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC18C\uBAA8\uB7C9\uC774 \uB7AD\uD06C\uB9C8\uB2E4
+      4% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 6
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Eunseol.Special.MeteorArt
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -240}
+    effects:
+    - rid: 8000000000000000511
+  - nodeId: Eunseol.Special.QuickNock
+    displayNameKey: "\uBE60\uB978 \uC2DC\uC704 \uAC78\uAE30"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
+      \uB7AD\uD06C\uB9C8\uB2E4 3% \uAC10\uC18C\uD55C\uB2E4."
+    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 5
+    legacyRankLimit: 10
+    requiredNodeIds:
+    - Eunseol.Special.LongRange
+    requiredLevel: 0
+    layoutPosition: {x: 900, y: -360}
+    effects:
+    - rid: 8000000000000000512
+  - nodeId: Eunseol.Special.Mastery
+    displayNameKey: "\uBC14\uB78C\uC744 \uAC00\uB974\uB294 \uAE43"
+    categoryName: "\uC804\uC6A9 \uAE30\uC220"
+    descriptionKey: "\uC18D\uC0AC \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9 \uB300\uAE30
+      -4%"
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 5
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Eunseol.Special.EfficientQuiver
+    - Eunseol.Special.QuickNock
+    requiredLevel: 0
+    layoutPosition: {x: 1200, y: -300}
+    effects:
+    - rid: 8804563990568239390
+  references:
+    version: 2
+    RefIds:
+    - rid: 8000000000000000501
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 5
+    - rid: 8000000000000000502
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 15
+    - rid: 8000000000000000503
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.08
+    - rid: 8000000000000000504
+      type: {class: PassiveGrantEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        passive: {fileID: 11402010, guid: e5500000000000000000000000000001, type: 2}
+    - rid: 8000000000000000505
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.012
+    - rid: 8000000000000000506
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.05
+    - rid: 8000000000000000507
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Light.02
+        unlockedLabel: "\uC138 \uBC88\uC9F8 \uC0AC\uACA9"
+        grantedByDefault: 1
+    - rid: 8000000000000000508
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Light.04
+        unlockedLabel: "\uB2E4\uC12F \uBC88\uC9F8 \uC0AC\uACA9"
+        grantedByDefault: 1
+    - rid: 8000000000000000509
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Ability
+        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
+        grantedByDefault: 1
+    - rid: 8000000000000000510
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Ability
+        kind: 0
+        operation: 1
+        valuePerRank: 0.1
+    - rid: 8000000000000000511
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Ability
+        kind: 3
+        operation: 1
+        valuePerRank: -0.04
+    - rid: 8000000000000000512
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Ability
+        kind: 2
+        operation: 1
+        valuePerRank: -0.03
+    - rid: 8000000000000000513
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Ultimate
+        unlockedLabel: "\uAD81\uADF9\uAE30"
+        grantedByDefault: 1
+    - rid: 8804563990568239376
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8804563990568239377
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239378
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 3
+    - rid: 8804563990568239379
+      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        reductionPerRank: 0.03
+    - rid: 8804563990568239380
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.006
+    - rid: 8804563990568239381
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.01
+    - rid: 8804563990568239382
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 1
+        valuePerRank: 0.02
+    - rid: 8804563990568239383
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackSpeed
+        operation: 0
+        valuePerRank: 0.015
+    - rid: 8804563990568239384
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.008
+    - rid: 8804563990568239386
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Snap
+        unlockedLabel: "\uC18D\uC0AC"
+        grantedByDefault: 0
+    - rid: 8804563990568239387
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Split
+        unlockedLabel: "\uD30C\uC1C4\uC2DC"
+        grantedByDefault: 0
+    - rid: 8804563990568239388
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Falcon
+        unlockedLabel: "\uC9D1\uC911 \uC0AC\uACA9"
+        grantedByDefault: 0
+    - rid: 8804563990568239389
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Meteor
+        unlockedLabel: "\uC720\uC131\uC2DC"
+        grantedByDefault: 0
+    - rid: 8804563990568239390
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Snap
+        kind: 2
+        operation: 1
+        valuePerRank: -0.04
+    - rid: 8804563990568239432
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Light.04
+        kind: 0
+        operation: 1
+        valuePerRank: 0.15

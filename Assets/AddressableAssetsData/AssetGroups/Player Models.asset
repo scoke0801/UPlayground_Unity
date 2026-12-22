@@ -45,6 +45,48 @@ MonoBehaviour:
     m_SerializedLabels:
     - PlayerModel.BlackPlum
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e9d415dbe948fdc47bafc5bd5d345e7a
+    m_Address: Player/Model/Cheongun
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Cheongun
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 14f502893b565974081b229a61f75680
+    m_Address: Player/Model/Geumhwi
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Geumhwi
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ab129df21d8429f4eb8902462812475d
+    m_Address: Player/Model/Woryeong
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Woryeong
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6babb3b13af53ec44988c1082e212eea
+    m_Address: Player/Model/Danhong
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Danhong
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 36eed5f94d526ee4f8bf4c10e12d851a
+    m_Address: Player/Model/Yeohwa
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Yeohwa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3ac0a87da22b3f040b824416b78255a3
+    m_Address: Player/Model/Bom
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Bom
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 60eb7f53fd2946c48bcebad23031a374
+    m_Address: Player/Model/Eunseol
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Eunseol
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 503eccf6ebaffaf44bb044bc97b7833d
     m_Address: Player/Model/Lian
     m_ReadOnly: 0

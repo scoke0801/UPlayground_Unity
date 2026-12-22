@@ -65,6 +65,41 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bf1142624fd243d088804b5ba8dc99da
+    m_Address: Player/Definition/Cheongun
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6ca8ad0941544e0983bae01bd8c6dff4
+    m_Address: Player/Definition/Geumhwi
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0184efaf821540b8b3de62d379a0ce0b
+    m_Address: Player/Definition/Woryeong
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 337219aea2404a62979afc42928f4114
+    m_Address: Player/Definition/Danhong
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7bb85147917c4992a4e7eca9c31a8ce5
+    m_Address: Player/Definition/Yeohwa
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 450e630870534c6d8ca570d9bbcd8448
+    m_Address: Player/Definition/Bom
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 458ac31344424aebb2991faf5ad991b8
+    m_Address: Player/Definition/Eunseol
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: b95a883cad49ace44b3032ef6e1d43cb
     m_Address: Player/Definition/SeolA
     m_ReadOnly: 0

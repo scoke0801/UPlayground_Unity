@@ -143,3 +143,73 @@ MonoBehaviour:
     angrySprite: {fileID: 0}
     happySprite: {fileID: 0}
     blueSprite: {fileID: 0}
+  - type: 15
+    fullBodySprite: {fileID: 21300000, guid: 013ef35a621e4d5daa4c0de98015df80, type: 3}
+    headSprite: {fileID: 21300000, guid: 47a1c7d0124b4a6095f58dabf85a7824, type: 3}
+    weaponIcon: {fileID: 21300000, guid: 0a6c4a7571c841b4b88759bf66d54d95, type: 3}
+    name: 청운
+    weaponName: "\uCE74\uD0C0\uB098"
+    combatElement: 4
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
+  - type: 16
+    fullBodySprite: {fileID: 21300000, guid: 3ceef6c5302b4a4a959e382611929cc2, type: 3}
+    headSprite: {fileID: 21300000, guid: e7e07b0039cd428c94a416f703a93ef1, type: 3}
+    weaponIcon: {fileID: 21300000, guid: e7563b6c6328bc74caa61b8645e5e8f0, type: 3}
+    name: 금휘
+    weaponName: "\uAC80\uACFC \uBC29\uD328"
+    combatElement: 4
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
+  - type: 17
+    fullBodySprite: {fileID: 21300000, guid: e231866f6d6444639fffcff4299f5f57, type: 3}
+    headSprite: {fileID: 21300000, guid: 31373cd19e3e4bbfbb30a073ca7ef4ef, type: 3}
+    weaponIcon: {fileID: 21300000, guid: c637508c44e867f4bb84a47712c9513f, type: 3}
+    name: 월영
+    weaponName: "\uC30D\uAC80"
+    combatElement: 5
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
+  - type: 18
+    fullBodySprite: {fileID: 21300000, guid: 7f22a3445b5841afa0277db90c41b0be, type: 3}
+    headSprite: {fileID: 21300000, guid: 711b0ca6291a4f4aae634174d1ae274d, type: 3}
+    weaponIcon: {fileID: 21300000, guid: 0c74ad81526c59e458d3facf9a1df996, type: 3}
+    name: 단홍
+    weaponName: "\uCC3D"
+    combatElement: 2
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
+  - type: 19
+    fullBodySprite: {fileID: 21300000, guid: 338d1f05fb48402297336074f01ddc0f, type: 3}
+    headSprite: {fileID: 21300000, guid: c4169b124e7947b090c2f30381c7cbc9, type: 3}
+    weaponIcon: {fileID: 21300000, guid: cc03ad2620cff654e9de84a220b34512, type: 3}
+    name: 여화
+    weaponName: "\uB300\uAC80"
+    combatElement: 5
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
+  - type: 20
+    fullBodySprite: {fileID: 21300000, guid: 1020d8a795ec455ba33f98f67968d457, type: 3}
+    headSprite: {fileID: 21300000, guid: 12506d971a58424f8267b8acc64358d5, type: 3}
+    weaponIcon: {fileID: 21300000, guid: 0a2e351e1f31dbb4192d55a687030d83, type: 3}
+    name: 봄
+    weaponName: "\uC9C0\uD321\uC774"
+    combatElement: 2
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
+  - type: 21
+    fullBodySprite: {fileID: 21300000, guid: 0ad7f76671d64e1abc7c0d21fdf9ee73, type: 3}
+    headSprite: {fileID: 21300000, guid: 3a4f4fb730b1421fa3b926c597c8f8a8, type: 3}
+    weaponIcon: {fileID: 21300000, guid: 698eb91ec076e4c41abe80267c7b0721, type: 3}
+    name: 은설
+    weaponName: "\uD65C"
+    combatElement: 3
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}

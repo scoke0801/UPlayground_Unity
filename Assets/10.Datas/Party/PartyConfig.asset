@@ -184,6 +184,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b532f3b33a09cb64397526c8a37c6bad, type: 2}
   - {fileID: 11400000, guid: 1286399723d24d6587291c2f2e38f7b4, type: 2}
   - {fileID: 11400000, guid: 3ee2d7f50f674ccaabe7f7b86271ca84, type: 2}
+  - {fileID: 11400000, guid: a580e1423088472d9f9d98ab2548092b, type: 2}
+  - {fileID: 11400000, guid: 9c02f1cf73574efdb719d88fc63d9d47, type: 2}
+  - {fileID: 11400000, guid: 9f8a0da25a3842fa9b293015877b8ed7, type: 2}
+  - {fileID: 11400000, guid: 4d0a8347f5434a65b04d303d5434a069, type: 2}
+  - {fileID: 11400000, guid: 82758bf9c7cc4ff79ce426eb8122babe, type: 2}
+  - {fileID: 11400000, guid: 8f9277dc77cc48a48d4aad0799b18ad8, type: 2}
+  - {fileID: 11400000, guid: 7182bd3710ad491aa9a0ef472e33c029, type: 2}
   characterSkillTrees:
   - {fileID: 11400000, guid: ddffbc7fa93f12442ad9e4e607efbcff, type: 2}
   - {fileID: 11400000, guid: 0aa4d725240ea624c93ba5b987252afb, type: 2}
@@ -198,6 +205,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: cf5ea2cb219538e4894bd2c6e39441c4, type: 2}
   - {fileID: 11400000, guid: a91cfe56566a4f1f86a45b86d11699d1, type: 2}
   - {fileID: 11400000, guid: dd24fb3637e146dabdf438f7b1eaedb9, type: 2}
+  - {fileID: 11400000, guid: 6e2bd1ae78ed4c2cb83b07c77ecfb378, type: 2}
+  - {fileID: 11400000, guid: cf044e366096452ab25cdd7ef9f63522, type: 2}
+  - {fileID: 11400000, guid: 5374e28d64f14cb19b3305545e13bfd5, type: 2}
+  - {fileID: 11400000, guid: 0cff0b8539bb49378805ca955b56b1a7, type: 2}
+  - {fileID: 11400000, guid: 957f89da33794db88108d842d5bdb2a7, type: 2}
+  - {fileID: 11400000, guid: 15d8667d0adb48f584fc3a4de51ab4fa, type: 2}
+  - {fileID: 11400000, guid: 75ffe02fc06b43f791160c3758a4d767, type: 2}
   skillPointRule:
     perLevel: 1
   battleMemberExpRate: 1

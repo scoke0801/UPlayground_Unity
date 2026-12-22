@@ -40,6 +40,13 @@
         H09 = 12, // 안쓸거임
         Arin = 13,
         BlackPlum = 14,
+        Cheongun = 15,
+        Geumhwi = 16,
+        Woryeong = 17,
+        Danhong = 18,
+        Yeohwa = 19,
+        Bom = 20,
+        Eunseol = 21,
     }
 
     /// <summary>세이브에 기록된 캐릭터 이름을 현재 enum 값으로 복원한다.</summary>

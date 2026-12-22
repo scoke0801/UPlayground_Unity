@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a556cb4cb288d499ff48fa583d2c75, type: 3}
+  m_Name: P09_Female01_R03_Face
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::UPlayGround.Editor.P09Builder.P09FaceMeshProfileSO
+  sex: 1
+  mesh: {fileID: 4300000, guid: b0e16899c73c1a0438a1fbd881bf1b7f, type: 2}
+  materials:
+  - {fileID: 2100000, guid: 5deeb60645c9b7648b51ddfc184ada5c, type: 2}
+  boneNames:
+  - root
+  - Hips
+  - Spine
+  - Chest
+  - UpperChest
+  - Neck
+  - Head
+  - eye_L
+  - eye_R
+  - shoulder_L
+  - Arm_L
+  - forearm_L
+  - hand_L
+  - finger_thumbs_proximal_L
+  - finger_thumbs_intermediate_L
+  - finger_thumbs_distal_L
+  - finger_index_proximal_L
+  - finger_index_intermediate_L
+  - finger_index_distal_L
+  - finger_middle_proximal_L
+  - finger_middle_intermediate_L
+  - finger_middle_distal_L
+  - finger_ring_proximal_L
+  - finger_ring_intermediate_L
+  - finger_ring_distal_L
+  - finger_little_proximal_L
+  - finger_little_intermediate_L
+  - finger_little_distal_L
+  - forarm_Twist_L
+  - z_elbow_L
+  - shoulder_Twist_L
+  - shoulder_R
+  - Arm_R
+  - forearm_R
+  - hand_R
+  - finger_thumbs_proximal_R
+  - finger_thumbs_intermediate_R
+  - finger_thumbs_distal_R
+  - finger_index_proximal_R
+  - finger_index_intermediate_R
+  - finger_index_distal_R
+  - finger_middle_proximal_R
+  - finger_middle_intermediate_R
+  - finger_middle_distal_R
+  - finger_ring_proximal_R
+  - finger_ring_intermediate_R
+  - finger_ring_distal_R
+  - finger_little_proximal_R
+  - finger_little_intermediate_R
+  - finger_little_distal_R
+  - forarm_Twist_R
+  - z_elbow_R
+  - shoulder_Twist_R
+  - ShieldTarget_Back
+  - WeaponTarget_Back
+  - bust_01_L
+  - bust_02_L
+  - bust_01_R
+  - bust_02_R
+  - Upper_Leg_L
+  - Lower_Leg_L
+  - Foot_L
+  - Toes_L
+  - z_knee_L
+  - Osiri_L
+  - Osiri_L.001
+  - Upper_Leg_R
+  - Lower_Leg_R
+  - Foot_R
+  - Toes_R
+  - z_knee_R
+  - Osiri_R
+  - Osiri_R.001
+  - TighBone_L
+  - TighBone_R
+  - Leg_Crotch_R
+  - Leg_Crotch_L
+  rendererPaths:
+  - Mesh/Female/Body/Female_Body_Head/Female_Face_01
+  - Mesh/Female/Body/Female_Body_Head/Female_Face_02
+  - Mesh/Female/Body/Female_Body_Head/Female_Face_03
+  hairAttachments: []
+  fittedMeshes:
+  - rendererPath: Mesh/Female/Body/Female_Body_Chest
+    sourceMesh: {fileID: 8504482900768938593, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 195d4c7b935082e43ad48e783b4bf28b, type: 2}
+  - rendererPath: Mesh/Female/Armor_001/Fem_Armor_001_Chest
+    sourceMesh: {fileID: 3302194352640305818, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 9ee7d817186524943ad88937b4413bc7, type: 2}
+  - rendererPath: Mesh/Female/Armor_002/Fem_Armor_002_Chest
+    sourceMesh: {fileID: -7346649688958389533, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 7b82a4b7be701fb43b6694d2fc29e936, type: 2}
+  - rendererPath: Mesh/Female/Armor_003/Fem_Armor_003_Chest
+    sourceMesh: {fileID: 4743540933318531422, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 65f16ed9359881e4aa83d0b7f3caf0c0, type: 2}
+  - rendererPath: Mesh/Female/Armor_004/Fem_Armor_004_Chest
+    sourceMesh: {fileID: -5988267853705181378, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 438852dc1d0b08242a7e9532d2126139, type: 2}
+  - rendererPath: Mesh/Female/Armor_005/Fem_Armor_005_Chest
+    sourceMesh: {fileID: -2056635611964142194, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: f1b7d931f84dbfc41802f80809598bdc, type: 2}
+  - rendererPath: Mesh/Female/Armor_006/Fem_Armor_006_Chest
+    sourceMesh: {fileID: 1051409546977103820, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 1caf1e7b70d099a43b50147c04f758f1, type: 2}
+  - rendererPath: Mesh/Female/Armor_007/Fem_Armor_007_Chest
+    sourceMesh: {fileID: -4217436694018428547, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 3a93298bbe6c15c409ff95789c64f909, type: 2}
+  - rendererPath: Mesh/Female/Armor_008/Fem_Armor_008_Chest
+    sourceMesh: {fileID: -6204378993052297609, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: f15615e8b8c467341984203a5b6fcdff, type: 2}
+  - rendererPath: Mesh/Female/Armor_009/Fem_Armor_009_Chest
+    sourceMesh: {fileID: -8090285446039607904, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 41be5b2ae9d92f346b85a7677c8b996e, type: 2}
+  - rendererPath: Mesh/Female/Armor_010/Fem_Armor_010_Chest
+    sourceMesh: {fileID: 1830557405197820013, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 51e93a50c73289e4abb4a701c8544afe, type: 2}
+  - rendererPath: Mesh/Female/Armor_011/Fem_Armor_011_Chest
+    sourceMesh: {fileID: 5102335534447766533, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 6e84a5aa29f06e646ba1115ea7e9fa48, type: 2}
+  - rendererPath: Mesh/Female/Armor_012/Fem_Armor_012_Chest
+    sourceMesh: {fileID: -3513950374364418575, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 1d8d850419a29a843bc31faa2dafe52e, type: 2}
+  - rendererPath: Mesh/Hair/Hair_09/Hair_09
+    sourceMesh: {fileID: -355098809013337685, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: d67d5be6812b2e2488c2aa3fc0c6ef4d, type: 2}
+  - rendererPath: Mesh/Nakid_Body/Female_Body_Nakid_Chest
+    sourceMesh: {fileID: 7919650070186336403, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 849a6b1fd92593b49a743e3f79efaf5d, type: 2}

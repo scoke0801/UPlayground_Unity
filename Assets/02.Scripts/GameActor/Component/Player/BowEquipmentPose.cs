@@ -1,0 +1,244 @@
+using System;
+using KINEMATION.MotionWarping.Runtime.Core;
+using System.Collections.Generic;
+using UnityEngine;
+using UPlayGround.Animation;
+using UPlayGround.Data.Event;
+
+namespace UPlayGround.Components
+{
+    /// <summary>활의 시위와 장전 화살만 구동한다. 투사체 생성과 판정은 공용 발사 이벤트가 담당한다.</summary>
+    [DisallowMultipleComponent]
+    [DefaultExecutionOrder(120)]
+    public sealed class BowEquipmentPose : MonoBehaviour
+    {
+        [Serializable]
+        public struct GripJoint
+        {
+            public Transform joint;
+            public Quaternion rotation;
+            [NonSerialized] public Quaternion previous;
+            [NonSerialized] public bool applied;
+        }
+
+        [SerializeField] private Transform _stringCenter;
+        [SerializeField] private Transform _pinch;
+        [SerializeField] private Transform _arrowRest;
+        [SerializeField] private Transform _arrow;
+        [SerializeField] private Renderer _arrowRenderer;
+        [SerializeField] private Renderer _bowRenderer;
+        [SerializeField] private float _shaftLength;
+        [SerializeField] private GripJoint[] _grip = Array.Empty<GripJoint>();
+        [SerializeField] private GripJoint[] _drawingHand = Array.Empty<GripJoint>();
+
+        [SerializeField] private Transform _upperArm;
+        [SerializeField] private Transform _forearm;
+        [SerializeField] private Transform _hand;
+        [SerializeField] private bool _alignForwardShots = true;
+        private ActorAnimator _motion;
+        private Vector3 _restString;
+        private Vector3 _slotPosition;
+        private Quaternion _slotRotation;
+        private bool _hasBind;
+        private bool _equipped = true;
+        private bool _drawing;
+        private bool _aimApplied;
+        private Quaternion _upperBefore, _forearmBefore, _handBefore;
+        private Quaternion _upperAfter, _forearmAfter, _handAfter;
+
+        private void OnEnable()
+        {
+            _motion = GetComponentInParent<ActorAnimator>();
+            Bind();
+        }
+
+        private bool Bind()
+        {
+            if (_hasBind) return true;
+            if (!_stringCenter || !_pinch || !_arrowRest || !_arrow || !_arrowRenderer || !_bowRenderer || _shaftLength <= 0f)
+                return false;
+
+            _restString = _stringCenter.localPosition;
+            _slotPosition = _arrow.localPosition;
+            _slotRotation = _arrow.localRotation;
+            _hasBind = true;
+            return true;
+        }
+
+        /// <summary>장착 해제나 교체 중 남아 있는 장전 상태를 청소한다.</summary>
+        public void SetEquipped(bool equipped)
+        {
+            _equipped = equipped;
+            if (!Bind()) return;
+            _bowRenderer.enabled = equipped;
+            if (!equipped) ResetEquipment();
+        }
+
+        private void OnDisable()
+        {
+            if (_hasBind) ResetEquipment();
+        }
+
+        private void LateUpdate()
+        {
+            bool playing = _motion && _motion.IsPlayingMotionSet;
+            EvaluatePose(playing ? _motion.CurrentMotionSet : null, playing ? _motion.CurrentEvaluatedMotionSetTime : 0f);
+        }
+
+        /// <summary>공용 모션의 발사 직전 구간에서만 화살을 꺼내고 오른손에 시위를 연결한다.</summary>
+        public void EvaluatePose(MotionSet set, float time)
+        {
+            if (!Bind()) return;
+            RestoreAim();
+            if (!_equipped || !_bowRenderer.enabled)
+            {
+                ResetEquipment();
+                return;
+            }
+
+            ApplyGrip(_grip);
+            float weight = 0f;
+            bool released = false;
+            float aim = 0f;
+            if (set != null)
+            {
+                EvaluateTrack(set, set.globalEvents, time, ref weight, ref released, ref aim);
+                if (set.motions != null)
+                    for (int i = 0; i < set.motions.Count; ++i)
+                        EvaluateTrack(set, set.motions[i]?.events, time, ref weight, ref released, ref aim);
+            }
+
+            if (aim > 0f && _alignForwardShots && _upperArm && _forearm && _hand)
+                AlignForwardShot(aim);
+
+            if (weight <= 0f)
+            {
+                ResetArrow();
+                _arrowRenderer.enabled = !released;
+                return;
+            }
+
+            _drawing = true;
+            _arrowRenderer.enabled = true;
+            ApplyGrip(_drawingHand);
+            Vector3 rest = _stringCenter.parent.TransformPoint(_restString);
+            Vector3 pin = _pinch.position;
+            _stringCenter.position = Vector3.Lerp(rest, pin, weight);
+            Vector3 axis = _arrowRest.position - pin;
+            if (axis.sqrMagnitude < 0.000001f) return;
+
+            // 화살 슬롯의 로컬 +Y는 촉에서 깃 쪽을 향한다.
+            Vector3 tail = -axis.normalized;
+            Quaternion slot = _arrow.parent.rotation * _slotRotation;
+            Quaternion drawn = Quaternion.FromToRotation(slot * Vector3.up, tail) * slot;
+            Vector3 stored = _arrow.parent.TransformPoint(_slotPosition);
+            _arrow.SetPositionAndRotation(Vector3.Lerp(stored, pin - tail * _shaftLength, weight),
+                Quaternion.Slerp(slot, drawn, weight));
+        }
+
+        private void AlignForwardShot(float weight)
+        {
+            // 공용 전방 발사와 같은 수평축을 쓴다. 표적을 추적하는 발사는 별도 조준 계층에 맡긴다.
+            Vector3 axis = Vector3.ProjectOnPlane(_motion ? _motion.transform.forward : transform.forward, Vector3.up);
+            if (axis.sqrMagnitude < 0.000001f) return;
+            axis.Normalize();
+            Vector3 offset = _arrowRest.position - _pinch.position;
+            float length = Vector3.Dot(offset, axis);
+            if (length <= 0f) return;
+
+            Vector3 target = _hand.position + offset - axis * Mathf.Min(length, _shaftLength);
+            _upperBefore = _upperArm.localRotation;
+            _forearmBefore = _forearm.localRotation;
+            _handBefore = _hand.localRotation;
+            TwoBoneIk.SolveTwoBoneIK(_upperArm, _forearm, _hand, (target, _hand.rotation),
+                hint: null, targetWeight: weight, hintWeight: 0f);
+            _upperAfter = _upperArm.localRotation;
+            _forearmAfter = _forearm.localRotation;
+            _handAfter = _hand.localRotation;
+            _aimApplied = true;
+        }
+
+        private void RestoreAim()
+        {
+            if (!_aimApplied) return;
+            _aimApplied = false;
+            // 같은 자세를 재평가할 때만 IK를 되돌린다. 새로 평가된 애니메이션은 보존한다.
+            if (_upperArm.localRotation != _upperAfter || _forearm.localRotation != _forearmAfter ||
+                _hand.localRotation != _handAfter) return;
+            _upperArm.localRotation = _upperBefore;
+            _forearm.localRotation = _forearmBefore;
+            _hand.localRotation = _handBefore;
+        }
+
+        private static void EvaluateTrack(MotionSet set, List<MotionEventBase> events, float time,
+            ref float weight, ref bool released, ref float aim)
+        {
+            if (events == null) return;
+            for (int i = 0; i < events.Count; ++i)
+            {
+                if (!(events[i] is SpawnProjectileEvent shot) ||
+                    !MotionTimelineResolver.TryGetEventGlobalRange(set, shot, out float start, out _)) continue;
+                if (shot.UsesWeaponAimPose && shot.targetMode == ProjectileTargetMode.Forward)
+                {
+                    float influence = WeaponAimMath.EvaluateWindow(time, start, start,
+                        shot.weaponAimBlendIn, shot.weaponAimBlendOut);
+                    aim = Mathf.Max(aim, influence);
+                }
+                if (time >= start)
+                {
+                    released = true;
+                    continue;
+                }
+
+                // 조준 구간 진입 전에 장전을 마쳐 발사 직전에도 손과 시위가 일치한다.
+                float lead = Mathf.Min(shot.weaponAimBlendIn, start * 0.5f);
+                if (lead <= 0f) continue;
+                float t = Mathf.InverseLerp(start - 2f * lead, start - lead, time);
+                weight = Mathf.Max(weight, Mathf.SmoothStep(0f, 1f, t));
+            }
+        }
+
+        private static void ApplyGrip(GripJoint[] joints)
+        {
+            for (int i = 0; i < joints.Length; ++i)
+            {
+                ref GripJoint grip = ref joints[i];
+                if (!grip.joint) continue;
+                if (!grip.applied || grip.joint.localRotation != grip.rotation)
+                    grip.previous = grip.joint.localRotation;
+                grip.joint.localRotation = grip.rotation;
+                grip.applied = true;
+            }
+        }
+
+        private static void RestoreGrip(GripJoint[] joints)
+        {
+            for (int i = 0; i < joints.Length; ++i)
+            {
+                ref GripJoint grip = ref joints[i];
+                if (grip.applied && grip.joint && grip.joint.localRotation == grip.rotation)
+                    grip.joint.localRotation = grip.previous;
+                grip.applied = false;
+            }
+        }
+
+        private void ResetEquipment()
+        {
+            RestoreAim();
+            RestoreGrip(_grip);
+            ResetArrow();
+        }
+
+        private void ResetArrow()
+        {
+            RestoreGrip(_drawingHand);
+            if (_drawing)
+            {
+                _stringCenter.localPosition = _restString;
+                _arrow.SetLocalPositionAndRotation(_slotPosition, _slotRotation);
+                _drawing = false;
+            }
+            _arrowRenderer.enabled = true;
+        }
+    }
+}

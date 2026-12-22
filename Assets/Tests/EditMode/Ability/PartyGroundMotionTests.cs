@@ -38,6 +38,19 @@ namespace UPlayGround.Ability.Tests
             Assert.AreEqual(.15f, prior);
         }
 
+        [TestCase(-.19f, -.10f, -.10f)]
+        [TestCase(-.06f, -.10f, -.06f)]
+        [TestCase(-.08f, .02f, -.08f)]
+        public void 밑창이_닿을_때만_발목에서_발끝까지_길이를_유지하며_든다(float height, float floor, float expected)
+        {
+            var method = typeof(FootIKController).GetMethod("SoleRotation", BindingFlags.Static | BindingFlags.NonPublic);
+            var offset = new Vector3(.05f, height, .12f);
+            var rotation = (Quaternion)method.Invoke(null, new object[] { offset, floor });
+            var result = rotation * offset;
+            Assert.That(result.y, Is.EqualTo(expected).Within(.0001f));
+            Assert.That(result.magnitude, Is.EqualTo(offset.magnitude).Within(.0001f));
+        }
+
         [TestCase(-.03f, .13f, 1f)]
         [TestCase(.03f, .12f, .75f)]
         [TestCase(.13f, .12f, 0f)]

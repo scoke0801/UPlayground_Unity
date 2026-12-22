@@ -84,6 +84,8 @@ namespace UPlayGround.Components
 
         private float _leftFootY, _rightFootY;
         private float _leftToeReach, _rightToeReach;
+        private Transform _leftSoleTip, _rightSoleTip;
+        private bool _pendingFootBind;
         private Vector3 _leftNormal = Vector3.up;
         private Vector3 _rightNormal = Vector3.up;
 
@@ -130,8 +132,10 @@ namespace UPlayGround.Components
             }
 
             _animator = newAnimator;
-            _leftToeReach = ToeReach(HumanBodyBones.LeftFoot, HumanBodyBones.LeftToes);
-            _rightToeReach = ToeReach(HumanBodyBones.RightFoot, HumanBodyBones.RightToes);
+            _leftSoleTip = _rightSoleTip = null;
+            _leftToeReach = _rightToeReach = 0f;
+            _pendingFootBind = true;
+            BindFeetIfReady();
             _strideSource = newAnimator.GetComponentInParent<UPlayGround.Animation.ActorAnimator>(true);
             _initialized  = false;
 
@@ -197,6 +201,7 @@ namespace UPlayGround.Components
             float dt = Time.deltaTime;
             if (dt < Mathf.Epsilon || _animator == null) return;
 
+            if (_pendingFootBind) BindFeetIfReady();
             float smoothT = 1f - Mathf.Exp(-_smoothSpeed * dt);
             float footWeightDt = _footWeightSpeed * dt;
 
@@ -405,11 +410,22 @@ namespace UPlayGround.Components
             public Vector3 AnimatorAxis(Vector3 v) => _inverse * v;
         }
 
-        private float ToeReach(HumanBodyBones foot, HumanBodyBones toes)
+        // 모델 교체 직후에는 Animator가 첫 평가를 마치지 않아 발끝 길이가 0으로 고정될 수 있다.
+        private void BindFeetIfReady()
         {
-            if (!_animator.isHuman || !_animator.isInitialized) return 0f;
+            if (!_animator.isInitialized) return;
+            _pendingFootBind = false;
+            if (!_animator.isHuman) return;
+            _leftToeReach = ToeReach(HumanBodyBones.LeftFoot, HumanBodyBones.LeftToes, out _leftSoleTip);
+            _rightToeReach = ToeReach(HumanBodyBones.RightFoot, HumanBodyBones.RightToes, out _rightSoleTip);
+        }
+
+        private float ToeReach(HumanBodyBones foot, HumanBodyBones toes, out Transform tip)
+        {
+            tip = null;
             var ankle = _animator.GetBoneTransform(foot);
             var end = _animator.GetBoneTransform(toes);
+            if (end && end.parent == ankle) tip = end.Find("SoleTip");
             // 발끝 본은 발가락의 뿌리에 있다. 발바닥 두께에 비례해 발가락 앞쪽까지 검사한다.
             return ankle && end ? Vector3.Distance(ankle.position, end.position) + _footBottomHeight * 0.5f : 0f;
         }
@@ -436,6 +452,42 @@ namespace UPlayGround.Components
             if (groundY > rootY && forward.y < 0f)
                 toeDrop = -forward.y * reach;
             return true;
+        }
+
+        // 밑창 기준점이 있는 모델만 최종 혼합 자세에서 남은 발끝 관통을 보정한다.
+        private void LateUpdate()
+        {
+            if ((!_leftSoleTip && !_rightSoleTip) || _forceDisabled || _reenableTimer > 0f ||
+                !_animator || !_animator.isActiveAndEnabled || !_motor || !_motor.isActiveAndEnabled ||
+                !_motor.GroundingStatus.IsStableOnGround) return;
+
+            CorrectSoleTip(_leftSoleTip);
+            CorrectSoleTip(_rightSoleTip);
+        }
+
+        private void CorrectSoleTip(Transform tip)
+        {
+            if (!tip) return;
+            var ankle = tip.parent.parent;
+            var point = tip.position;
+            float rootY = transform.position.y;
+            if (point.y > rootY + _motor.MaxStepHeight ||
+                !FootRay(point, rootY, out float floor, out var normal) || normal.y < _minNormalY ||
+                floor <= point.y || floor - rootY > _motor.MaxStepHeight) return;
+
+            var offset = point - ankle.position;
+            var correction = SoleRotation(offset, floor - ankle.position.y);
+            ankle.rotation = Quaternion.Slerp(Quaternion.identity, correction, _globalWeight) * ankle.rotation;
+        }
+
+        private static Quaternion SoleRotation(Vector3 offset, float targetY)
+        {
+            // 발목과 발끝 사이 길이를 유지하면서 지면에 닿는 최소 각도까지만 든다.
+            var horizontal = Vector3.ProjectOnPlane(offset, Vector3.up);
+            if (horizontal.sqrMagnitude < 1e-8f || targetY <= offset.y || targetY >= 0f)
+                return Quaternion.identity;
+            float reach = Mathf.Sqrt(offset.sqrMagnitude - targetY * targetY);
+            return Quaternion.FromToRotation(offset, horizontal.normalized * reach + Vector3.up * targetY);
         }
 
         private static float ToeWeight(float clearance, float drop)

@@ -36,6 +36,12 @@ namespace UPlayGround.Components
         private WeaponGripPoint _debugGripOverride;
         [SerializeField] private bool _drawGizmos = true;
 
+        [Tooltip("Humanoid가 직접 수정한 팔 본을 다시 쓰는 경우, 제약 평가 후에 한 번만 풉니다.")]
+        [SerializeField] private bool _solveAfterConstraints;
+        [Tooltip("원본 동작의 보조 손목이 그립에서 멀어질 때 보정을 줄이는 시작·종료 거리(m). 둘 다 0이면 유지합니다.")]
+        [SerializeField] private Vector2 _releaseDistance;
+        private int _pendingSolveFrame = -1;
+
         private Animator _animator;
 
         // 보조손(그립을 잡는 손) 팔 체인
@@ -226,6 +232,11 @@ namespace UPlayGround.Components
         {
             _ikEverProcessed = true;   // OnAnimatorIK 발화 확인 (워치독용) — 본 바인딩 여부와 무관
             if (!_bonesBound || _animator == null) return;
+            if (_solveAfterConstraints)
+            {
+                _pendingSolveFrame = Time.frameCount;
+                return;
+            }
 
             float targetWeight = (_forceDisabled || !_hasGrip || _grip == null) ? 0f : _gripWeight * _maxWeight;
             _currentWeight = Mathf.MoveTowards(_currentWeight, targetWeight, _weightSpeed * Time.deltaTime);
@@ -243,6 +254,37 @@ namespace UPlayGround.Components
             // ── 현재 프레임 손 포즈에서 그립 월드 좌표 역산 (콘스트레인트 해석 불필요) ──
             Vector3 gripWorldPos = _mainHand.TransformPoint(_gripLocalPos);
             Quaternion gripWorldRot = _mainHand.rotation * _gripLocalRot;
+
+            SolveGrip(gripWorldPos, gripWorldRot);
+        }
+
+        // Animator가 평가한 프레임만 처리해 컬링 중이거나 정지한 팔에 보정이 누적되지 않게 한다.
+        private void LateUpdate()
+        {
+            if (!_solveAfterConstraints || _pendingSolveFrame != Time.frameCount) return;
+            _pendingSolveFrame = -1;
+            if (!_bonesBound || !_hasGrip || _grip == null || _offHand == null || _animator == null)
+            {
+                _currentWeight = 0f;
+                return;
+            }
+
+            Transform target = _grip.transform;
+            float weight = _forceDisabled ? 0f : _gripWeight * _maxWeight;
+            if (_releaseDistance.y > _releaseDistance.x)
+            {
+                float distance = Vector3.Distance(_offHand.position, target.position);
+                float release = Mathf.InverseLerp(_releaseDistance.x, _releaseDistance.y, distance);
+                weight *= 1f - Mathf.SmoothStep(0f, 1f, release);
+            }
+
+            _currentWeight = Mathf.MoveTowards(_currentWeight, weight, _weightSpeed * Time.deltaTime);
+            if (_currentWeight > 0.001f)
+                SolveGrip(target.position, target.rotation);
+        }
+
+        private void SolveGrip(Vector3 gripWorldPos, Quaternion gripWorldRot)
+        {
 
             // ── 팔꿈치 hint: 현재 굽힘을 유지해 collinear 폴백(Vector3.up) 뒤집힘 방지 ──
             Transform hint = GetElbowHint();

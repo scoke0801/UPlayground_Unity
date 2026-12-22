@@ -1372,6 +1372,12 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 /Assets/10.Datas/Actor/P09Silk/*
 !/Assets/10.Datas/Actor/P09Silk/P09_Silk_Face_ToonLook.asset
 !/Assets/10.Datas/Actor/P09Silk/P09_Silk_Face_ToonLook.asset.meta
+!/Assets/10.Datas/Actor/P09Silk/Female01_R03.meta
+!/Assets/10.Datas/Actor/P09Silk/Female01_R03/
+!/Assets/10.Datas/Actor/P09Silk/Female01_R03/**
+!/Assets/10.Datas/Actor/P09Silk/Female02_V0[12].meta
+!/Assets/10.Datas/Actor/P09Silk/Female02_V0[12]/
+!/Assets/10.Datas/Actor/P09Silk/Female02_V0[12]/**
 !/Assets/04.Images/Character.meta
 !/Assets/04.Images/Character/
 /Assets/04.Images/Character/*
@@ -1511,6 +1517,12 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 !/Assets/03.Prefabs/Characters/Enemy/Armor_??/Enemy_P09_Armor??_Spear.meta
 !/Assets/03.Prefabs/Characters/Enemy/Armor_??/Enemy_P09_Armor??_Spear/
 !/Assets/03.Prefabs/Characters/Enemy/Armor_??/Enemy_P09_Armor??_Spear/*.prefab*
+!/Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Staff_F/
+/Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Staff_F/*
+!/Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Staff_F/Enemy_P09_Armor06_Staff_F_SilkR03.prefab*
+!/Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Bow/
+/Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Bow/*
+!/Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Bow/Enemy_P09_Armor06_Bow_SilkF02V0[12].prefab*
 !/Assets/10.Datas/Actor/P09Progression/
 /Assets/10.Datas/Actor/P09Progression/*
 !/Assets/10.Datas/Actor/P09Progression/Spear_?.mat*
@@ -1544,3 +1556,10 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 # GLB는 어느 폴더에서도 추적하지 않는다. 위의 폴더 예외보다 우선하도록 항상 파일 끝에 둔다.
 *.glb
 *.glb.meta
+/Assets/05.Models/FieldDrops
+/Assets/08.Models/P09Arsenal
+/Assets/08.Models
+.claude/skills/uplayground-character-production/assets/illustration.png
+.claude/skills/uplayground-character-production/assets/sheet.png
+/ArtSource/P09Arsenal
+/ArtSource

@@ -293,6 +293,13 @@ namespace UPlayGround.Tool
                     _texture.GetRawTextureData<byte>().CopyTo(_pixels);
                     _encoder.StandardInput.BaseStream.Write(_pixels, 0, _pixels.Length);
                 }
+                // 정면 컷은 보스의 첫 공격 전에 닫고, 녹화 밖에서 연출의 정상 종료까지 검사한다.
+                for (int i = 0; scene.WaitingForIntro && i < 2 * _plan.fps; i++)
+                {
+                    await UniTask.WaitForEndOfFrame(this);
+                    WriteAudio(false);
+                    scene.Tick(_frame + i);
+                }
                 scene.Finish();
             }
             finally
@@ -342,6 +349,7 @@ namespace UPlayGround.Tool
             private int _choice = -1, _opened = -1, _lastPress = -100, _joins;
             private bool _seen, _done, _engaged;
             private IDisposable _targetLease;
+            private System.Collections.Generic.List<GameObject> _hiddenMonsters;
             private EnvironmentController _sky;
             private float _dayStart;
             private bool _flash;
@@ -419,9 +427,25 @@ namespace UPlayGround.Tool
                 return best;
             }
 
+            public bool WaitingForIntro => _s.action == "intro" && _s.from != null && _seen && !_done;
+
             public void Tick(int frame)
             {
-                if (frame == 0) CheckSurroundings();
+                if (frame == -Math.Min(30, _s.settle) && _s.action == "auto" && _s.clearRadius > 0f)
+                {
+                    // 직전 조우 지역에 남은 동료만 준비 구간에 합류시킨 뒤 평소 대형으로 이동시킨다.
+                    var leader = _player.transform;
+                    int slot = 0;
+                    foreach (var ally in FindObjectsByType<CompanionActor>(FindObjectsSortMode.None))
+                        if ((ally.transform.position - leader.position).sqrMagnitude > _s.clearRadius * _s.clearRadius)
+                        {
+                            var offset = Quaternion.AngleAxis(120f * slot++, Vector3.up) * leader.forward * 2f;
+                            ally.TakePlace(new Pose(leader.position + offset, leader.rotation));
+                        }
+                }
+                // 근접 배치를 기다렸다가 촬영 상대를 만들기 전에 주변을 비운다.
+                if (_s.clearRadius > 0 && (frame == -Math.Min(30, _s.settle) || frame == 0))
+                    CheckSurroundings(true);
                 switch (_s.action)
                 {
                     case null: _done = true; break;
@@ -456,6 +480,7 @@ namespace UPlayGround.Tool
                     case "intro":
                         if (!_target && frame % 5 == 0) _target = Nearby<MonsterActor>();
                         if (!_target) break;
+                        if (_s.from != null) _owner._subject = _target.transform;
                         if (!_seen)
                         {
                             if (!_engaged && frame >= 0 && _target.Detection != null)
@@ -466,6 +491,8 @@ namespace UPlayGround.Tool
                             if (_target.TryGetComponent(out _intro) && _intro.isActiveAndEnabled)
                             {
                                 if (frame < 0) Fail("녹화 전 인트로 진입");
+                                _intro.FilmFrontView = _s.from != null;
+                                _intro.FilmFrameSeconds = 1f / _owner._plan.fps;
                                 _seen = true;
                             }
                         }
@@ -583,6 +610,9 @@ namespace UPlayGround.Tool
                     _done |= _s.action == "ragdoll" ? _body.Mode == RagdollMode.Dead : _body.Mode == RagdollMode.Impact;
                     return;
                 }
+                // 동료가 교전 대상으로 선택할 수 있도록 준비 구간에 골렘의 위협 대상을 지정한다.
+                if (_s.action == "auto" && f == -1 && _target && _target.Detection != null)
+                    _target.Detection.AcquireEncounterTarget(_player.transform);
                 if (_target && _target.CurrentHealth > 0 && _target.CurrentHealth < _target.MaxHealth)
                 {
                     _target.SetHealth(_target.MaxHealth);
@@ -607,6 +637,12 @@ namespace UPlayGround.Tool
             {
                 _targetLease?.Dispose();
                 _targetLease = null;
+                if (_hiddenMonsters != null)
+                {
+                    foreach (var obj in _hiddenMonsters)
+                        if (obj) obj.SetActive(true);
+                    _hiddenMonsters.Clear();
+                }
                 if (_sky)
                 {
                     _sky.ClearWeatherPreview();
@@ -634,14 +670,20 @@ namespace UPlayGround.Tool
                 }
             }
 
-            private void CheckSurroundings()
+            private void CheckSurroundings(bool prepare = false)
             {
                 if (_s.clearRadius <= 0) return;
-                var center = _player.transform.position;
-                foreach (var actor in ActorSpawnManager.Instance.GetAllSpawnedActors())
-                    if (actor is MonsterActor monster && monster != _target && monster.isActiveAndEnabled
-                        && monster.IsAlive() && (monster.transform.position - center).sqrMagnitude < _s.clearRadius * _s.clearRadius)
-                        Fail($"주변 몬스터 진입 {monster.name}");
+                var center = _s.teleport != null ? Point(_s.teleport) : _player.transform.position;
+                foreach (var monster in FindObjectsByType<MonsterActor>(FindObjectsSortMode.None))
+                {
+                    if (!monster || monster == _target || !monster.gameObject.activeInHierarchy || !monster.IsAlive()
+                        || (monster.transform.position - center).sqrMagnitude > _s.clearRadius * _s.clearRadius) continue;
+                    if (!prepare) Fail($"주변 몬스터 진입 {monster.name}");
+                    // 생존 상태를 유지해 재스폰이나 처치 보상이 발생하지 않게 한다.
+                    _hiddenMonsters ??= new();
+                    _hiddenMonsters.Add(monster.gameObject);
+                    monster.gameObject.SetActive(false);
+                }
             }
 
             public void Finish()
@@ -754,6 +796,13 @@ namespace UPlayGround.Tool
             {
                 if (_subject) target = _subject.position + Vector3.up * .8f;
                 p = target + Point(_shot.from);
+            }
+            if (_shot.action == "intro" && _subject)
+            {
+                // 조우 직전과 연출 복귀 후에도 플레이어 등 뒤로 돌아가지 않는다.
+                float distance = Vector3.Distance(p, target);
+                target = new Vector3(_subject.position.x, target.y, _subject.position.z);
+                p = target + _subject.forward * distance;
             }
             if (_shot.freeCamera) transform.position = p;
             _camera.transform.SetPositionAndRotation(p, Quaternion.LookRotation(target - p));

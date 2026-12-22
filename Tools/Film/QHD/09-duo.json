@@ -1,8 +1,8 @@
 {
   "character":"Raon", "fps":30, "width":2560, "height":1440,
-  "party":["Raon","Hwarin"],
+  "party":["Raon","Reine"],
   "shots":[
     {"name":"_preroll","settle":450,"frames":30},
-    {"name":"DuoUltimate","action":"ultimate","subject":"Golem_Normal","teleport":[2222,39,1104],"clearRadius":60,"settle":110,"frames":600}
+    {"name":"DuoUltimate","action":"ultimate","subject":"Golem_Normal","teleport":[2222,39,1104],"clearRadius":52,"settle":110,"frames":600}
   ]
 }

@@ -28,10 +28,20 @@ try {
     $batch = Get-Content $plan -Raw -Encoding UTF8 | ConvertFrom-Json
     $duo = $batch.shots | Where-Object name -eq 'DuoUltimate'
     $full = $batch.shots | Where-Object name -eq 'ultimate'
-    if ($batch.shots.Count -ne 36 -or @($batch.shots | Where-Object name -eq '_preroll').Count -ne 1 -or
+    if (($duo.party -join ',') -cne 'Raon,Reine' -or ($full.party -join ',') -cne 'Raon,Reine,SeolA,MyoRyeong' -or
+        @($batch.shots | Where-Object { $_.action -eq 'ultimate' -and $_.party -contains 'Raon' -and $_.party -contains 'Arin' }).Count) {
+        throw 'Ultimate cast separation failed'
+    }
+    $battle = @($batch.shots | Where-Object { $_.section -match '^(08|09|10|11)-' })
+    if ($battle.Count -ne 9 -or @($battle | Where-Object { !$_.clearRadius -or !$_.teleport }).Count) {
+        throw 'Combat area missing'
+    }
+    $knight = $batch.shots | Where-Object name -eq 'Boss_DarkKnight'
+    if ($knight) { throw 'Excluded intro in recording plan' }
+    if ($batch.shots.Count -ne 35 -or @($batch.shots | Where-Object name -eq '_preroll').Count -ne 1 -or
         $duo.party.Count -ne 2 -or $full.party.Count -ne 4 -or
-        ($batch.shots | Where-Object name -ne '_preroll' | Measure-Object frames -Sum).Sum -ne 8085) { throw 'Merged plan mismatch' }
-    $expected = '01-Guild','02-Swamp','03-Landmarks','03-Sky','04-UI','05-Boss_SoulEater','06-Boss_DarkKnight','07-Boss_Dryad','08-auto','09-duo','09-ultimate','10-ragdoll','11-motion'
+        ($batch.shots | Where-Object name -ne '_preroll' | Measure-Object frames -Sum).Sum -ne 7845) { throw 'Merged plan mismatch' }
+    $expected = '01-Guild','02-Swamp','03-Landmarks','03-Sky','04-UI','05-Boss_SoulEater','07-Boss_Dryad','08-auto','09-duo','09-ultimate','10-ragdoll','11-motion'
     $combatSeconds = 0
     foreach ($name in $expected -match '^(08|09|10|11)-') {
         $combat = Get-Content "$PSScriptRoot/QHD/$name.json" -Raw | ConvertFrom-Json
@@ -100,7 +110,7 @@ try {
     try { & "$PSScriptRoot/CheckPlan.ps1" -Scenario $plan -PlayerPath $exe | Out-Null }
     catch { $rejected = $_.Exception.Message -like 'Combat area check missing*' }
     if (!$rejected) { throw 'Player without combat area checks should be rejected' }
-    [IO.File]::AppendAllText($dll, "CheckSurroundings`0")
+    [IO.File]::AppendAllText($dll, "CheckSurroundings`0get_WaitingForIntro`0")
     & "$PSScriptRoot/CheckPlan.ps1" -Scenario $plan -PlayerPath $exe | Out-Null
     '48000 2' | Set-Content "$dir/audio.txt"
     $format = Get-Content $plan -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -132,7 +142,7 @@ try {
     $master = & $probe -v error -show_chapters -show_streams -of json "$seq/master.mp4" | ConvertFrom-Json
     if ($master.chapters.Count -ne 3 -or 'subtitle' -notin $master.streams.codec_type -or
         ($master.streams | Where-Object codec_type -eq video).nb_frames -ne '45') { throw 'Master content mismatch' }
-    Write-Output 'PASS: 35 shots, 8085 frames, party changes, partial recovery, captions, chapters, audio and legacy mux'
+    Write-Output 'PASS: 34 shots, 7845 frames, party changes, partial recovery, captions, chapters, audio and legacy mux'
 } finally {
     if ((Split-Path $dir -Leaf) -match '^UPG-Film-[0-9a-f]{32}$' -and
         (Resolve-Path $dir).Path -eq $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }

@@ -2,8 +2,8 @@
   "character":"Raon", "fps":30, "width":2560, "height":1440,
   "shots":[
     {"name":"_preroll","settle":450,"frames":30},
-    {"name":"Footwork","teleport":[2222,39,1104],"clearRadius":60,"settle":90,"frames":210,"inputs":[{"start":5,"frames":60,"y":0.4},{"start":65,"frames":45,"y":1},{"start":110,"frames":45,"x":0.8,"y":0.2},{"start":155,"frames":35,"x":0.4}]},
-    {"name":"TurnAndStop","teleport":[2222,39,1104],"clearRadius":60,"settle":60,"frames":180,"inputs":[{"start":5,"frames":45,"x":0.85},{"start":50,"frames":50,"x":-0.85},{"start":115,"frames":45,"y":0.75}]},
-    {"name":"motion","action":"motion","subject":"Imp","teleport":[2222,39,1104],"clearRadius":60,"settle":110,"frames":150}
+    {"name":"Footwork","teleport":[2222,39,1104],"clearRadius":52,"settle":90,"frames":210,"inputs":[{"start":5,"frames":60,"y":0.4},{"start":65,"frames":45,"y":1},{"start":110,"frames":45,"x":0.8,"y":0.2},{"start":155,"frames":35,"x":0.4}]},
+    {"name":"TurnAndStop","teleport":[2222,39,1104],"clearRadius":52,"settle":60,"frames":180,"inputs":[{"start":5,"frames":45,"x":0.85},{"start":50,"frames":50,"x":-0.85},{"start":115,"frames":45,"y":0.75}]},
+    {"name":"motion","action":"motion","subject":"Imp","teleport":[2222,39,1104],"clearRadius":52,"settle":110,"frames":150}
   ]
 }

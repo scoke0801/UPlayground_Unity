@@ -12,7 +12,7 @@ if ($PlayerPath) {
     if (!$metadata.Contains("FilmQhdSequence`0")) { throw 'QHD sequence support missing. Rebuild in Build Manager.' }
     if (!$metadata.Contains("BeginFilmFreeCamera`0") -or !$metadata.Contains("CheckFilmDisplay`0")) { throw 'Free camera support missing. Rebuild in Build Manager.' }
     if (!$metadata.Contains("CaptureFilmSequence`0")) { throw 'Continuous recording missing. Rebuild in Build Manager.' }
-    if (!$metadata.Contains("CheckSurroundings`0")) { throw 'Combat area check missing. Rebuild in Build Manager.' }
+    if (!$metadata.Contains("CheckSurroundings`0") -or !$metadata.Contains("get_WaitingForIntro`0")) { throw 'Combat area check missing. Rebuild in Build Manager.' }
 }
 $p = Get-Content -LiteralPath $Scenario -Raw -Encoding UTF8 | ConvertFrom-Json
 function Assert-FilmFields($entry, [string[]]$allowed) {
@@ -39,7 +39,8 @@ foreach ($s in $p.shots) {
     Assert-FilmFields $s @('name','frames','settle','hideUI','teleport','from','to','look','endLook','fov','inputs','action','subject','orbit','choice','prerequisite','startMinute','endMinute','freeCamera','manual','party','section','clearRadius')
     if ($s.section -and $s.section -notmatch '^[a-z0-9_-]{1,64}$') { throw 'Invalid section' }
     if ($null -ne $s.party -and ($s.party -isnot [array] -or $s.party.Count -lt 2 -or $s.party.Count -gt 4 -or
-        $s.party[0] -cne $p.character -or @($s.party | Sort-Object -Unique).Count -ne $s.party.Count)) { throw 'Invalid shot party' }
+        $s.party[0] -cne $p.character -or
+        @($s.party | Sort-Object -Unique).Count -ne $s.party.Count)) { throw 'Invalid shot party' }
     foreach ($key in 'freeCamera','manual') {
         if ($null -ne $s.$key -and $s.$key -isnot [bool]) { throw "Invalid $key" }
     }
@@ -60,7 +61,7 @@ foreach ($s in $p.shots) {
         if ($s.action -eq 'guild' -and (!$s.choice -or !$s.prerequisite)) { throw 'Missing quest setup' }
         if ($s.action -eq 'roam' -and !$s.from) { throw 'Missing tracking offset' }
         if ($s.action -in 'auto','ultimate' -and !$p.party -and !$s.party) { throw 'Missing battle party' }
-        if ($s.action -eq 'intro' -and ($s.settle -or $s.from -or $s.hideUI)) { throw 'Intro needs live camera and no settle' }
+        if ($s.action -eq 'intro' -and ($s.settle -or !$s.teleport -or $s.hideUI)) { throw 'Intro needs an encounter and no settle' }
         if ($s.action -eq 'menu' -and ($s.frames -lt 3*$p.fps -or $s.frames -gt 4*$p.fps -or $s.hideUI)) { throw 'Menu must show for 3-4 seconds' }
     }
     Assert-FilmInteger $s.frames 1 72000 'frames'

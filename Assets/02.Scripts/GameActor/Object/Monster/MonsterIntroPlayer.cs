@@ -26,6 +26,10 @@ namespace UPlayGround
         private int _request;
         private float _elapsed;
         public bool ReachedEnd => _intro != null && _elapsed >= _intro.EndTime + _intro.returnSeconds;
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        public bool FilmFrontView { get; set; }
+        public float FilmFrameSeconds { get; set; }
+#endif
         private Quaternion _basis;
         private Pose _gamePose;
         private float _gameFov;
@@ -80,7 +84,12 @@ namespace UPlayGround
                 return;
             }
 
+            // 녹화 중에는 렌더링 부하나 히트스톱과 관계없이 출력 프레임에 맞춰 진행한다.
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+            _elapsed += FilmFrameSeconds > 0f ? FilmFrameSeconds : Time.unscaledDeltaTime;
+#else
             _elapsed += Time.unscaledDeltaTime;
+#endif
             if (_elapsed >= _intro.EndTime)
             {
                 _view?.Draw(1, _intro.EndTime - _elapsed, default, default);
@@ -119,6 +128,15 @@ namespace UPlayGround
             Vector3 origin = transform.position;
             Vector3 point = origin + _basis * frame.position;
             Quaternion rotation = Quaternion.LookRotation(_basis * (frame.focus - frame.position));
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+            if (FilmFrontView)
+            {
+                // 원래의 줌과 높이를 유지하며 좌우 이동만 보스 정면으로 모은다.
+                float distance = new Vector2(frame.position.x, frame.position.z).magnitude;
+                point = origin + transform.forward * distance + Vector3.up * frame.position.y;
+                rotation = Quaternion.LookRotation(origin + transform.rotation * frame.focus - point);
+            }
+#endif
             _gamePose = new Pose(camera.transform.position, camera.transform.rotation);
             _gameFov = camera.fieldOfView;
             _overridden = true;
@@ -168,7 +186,7 @@ namespace UPlayGround
         private readonly Transform _contact;
         private readonly Pose _stance;
         private readonly Transform[] _legs;
-        private readonly Quaternion[] _rotations;
+        private readonly Pose[] _legPoses;
         private readonly Transform[] _upper;
         private readonly Quaternion[] _reference;
         private readonly Transform[] _fingers;
@@ -219,10 +237,11 @@ namespace UPlayGround
                 if (thigh != null) legs.AddRange(thigh.GetComponentsInChildren<Transform>(true));
             }
             _legs = legs.ToArray();
-            _rotations = new Quaternion[_legs.Length];
+            _legPoses = new Pose[_legs.Length];
             intro.stance.SampleAnimation(model.gameObject, 0);
             _stance = new Pose(_motionBone.localPosition, _motionBone.localRotation);
-            for (int i = 0; i < _legs.Length; i++) _rotations[i] = _legs[i].localRotation;
+            for (int i = 0; i < _legs.Length; i++)
+                _legPoses[i] = new Pose(_legs[i].localPosition, _legs[i].localRotation);
             if (intro.steadyWeight <= 0 || string.IsNullOrEmpty(intro.steadyChain)) return;
             var end = _motionBone.Find(intro.steadyChain);
             if (end == null) return;
@@ -343,14 +362,18 @@ namespace UPlayGround
                 source = Mathf.Lerp(_intro.finaleRange.x, _intro.finaleRange.y,
                     Mathf.InverseLerp(_intro.finaleStart, 1, time));
                 _intro.finale.SampleAnimation(_model.gameObject, _intro.finale.length * source);
-                if (_motionBone != null) _motionBone.position += _model.TransformVector(_intro.finaleOffset);
             }
             else _intro.clip.SampleAnimation(_model.gameObject, _intro.clip.length * source);
-            if (!finale && _legs != null)
+            // 발 고정을 지정한 연출은 후반 클립의 이동과 골반 반동도 제거한다.
+            // 손목과 검 끝을 맞추기 전에 다리의 위치 키와 회전 키를 함께 복원한다.
+            if (_legs is { Length: > 0 })
             {
                 _motionBone.SetLocalPositionAndRotation(_stance.position, _stance.rotation);
-                for (int i = 0; i < _legs.Length; i++) _legs[i].localRotation = _rotations[i];
+                for (int i = 0; i < _legs.Length; i++)
+                    _legs[i].SetLocalPositionAndRotation(_legPoses[i].position, _legPoses[i].rotation);
             }
+            else if (finale && _motionBone != null)
+                _motionBone.position += _model.TransformVector(_intro.finaleOffset);
             // 골반의 반대 방향으로 흔들리던 척추를 기준 자세에 가깝게 잡은 뒤 손목을 푼다.
             if (!finale && _upper != null)
             {

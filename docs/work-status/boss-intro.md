@@ -44,6 +44,8 @@ F07 프리뷰 481프레임을 디코딩했다. 첫 프레임을 0으로 세어 �
 
 ## 동작과 검증 범위
 
+- 흑기사의 검 내려치기에도 기존 골반과 다리 고정을 유지한다. 격리 Play에서 성 바닥 충돌면과 좌우 장화 메시 최저점 사이 거리를 전후 각 235프레임 측정했다. 낮은 쪽 발의 최대 간격은 31.74cm에서 0.67cm, 인접 프레임 최대 높이 변화는 9.67cm에서 0.03cm로 줄었다. 이번 촬영에서는 제외했으며 위 영상은 접지 수정 이전 자료다.
+
 - [첫 타깃 획득](../../Assets/02.Scripts/GameActor/Object/Monster/MonsterActor.cs) 때 적대 보스의 [연출](../../Assets/02.Scripts/GameActor/Object/Monster/MonsterIntroPlayer.cs)을 개체당 한 번 시작한다. 스폰만으로 재생하지 않는다. 재생 시점의 방향 기준이며 별도 소환에도 같은 프로필이 적용된다. 메뉴·입력 억제 상태에서는 시작하지 않는다.
 - 전투 입력 억제와 게임 시간 서비스 최저 배율 0.001을 요청한다. 전투 이벤트를 발화하지 않고 애니메이션 자세만 평가한다. 메뉴 진입·사망·비활성화 시 중단한다.
 - [이름 패널](../../Assets/04.Images/UI/BossIntroPanel.png)은 [기존 먹선](../../Assets/04.Images/UI/Img_HudInkStrip.png)과 [전투 HUD](combat-input-hud.md)를 참조해 ImageGen으로 제작했다. [UIBossIntro](../../Assets/02.Scripts/UI/HUD/UIBossIntro.cs)는 액터 정의의 한국어 표시 이름과 기존 NotoSansKR-Bold를 사용한다. 최종 구도에 도달하기 0.36초 전부터 이름이 나타난다. 6종 모두 카메라와 이름 위치를 2초(60fps에서 120프레임) 유지하면서 대기 모션을 재생하고 0.36초 동안 어두워진 뒤 게임 카메라에서 0.36초 동안 밝아진다. 프리뷰는 전투 카메라로 복귀하기 직전까지다.

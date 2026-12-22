@@ -1,0 +1,5 @@
+pre System.ArgumentOutOfRangeException: Index was out of range. Must be non-negative and less than the size of the collection.
+Parameter name: index
+  at System.Collections.Generic.List`1[T].get_Item (System.Int32 index) [0x00009] in <41d29b352f6a475ab1bf7c6628b82790>:0 
+  at MCPDynamicCode+<Execute>c__AnonStorey0.<>m__9 () [0x001aa] in <41b1a1b1877e460f80d3d739ec6c3bbb>:0  0
+frequency 90 perFrame 3 teams 4 bones 84 vertices 17517

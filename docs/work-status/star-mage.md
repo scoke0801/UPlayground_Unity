@@ -1,14 +1,31 @@
-# 지팡이를 쓰는 여성 마법사
+# 봄(Bom) · 지팡이 마법사
+
+[동료 등록과 출전 검증](party-seven.md) · ID 20 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab)
 
 ## 현재 상태
 
-**2026-12-21 사용자 지정으로 [StarMage_Shoulder.prefab](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Shoulder/StarMage_Shoulder.prefab)을 StarMage 제작 정본으로 확정했다.** 후속 작업은 이 프리팹과 수정 대상 의존 에셋의 사본에서 시작한다. [현재 외형](../../ArtSource/StarMage/04_review/shoulder/Shoulder.png)과 [SHA-256 목록](star-mage-shoulder.sha256)을 기준으로 대조한다.
+**2026-12-21 사용자 지정으로 [Bom.prefab](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab)을 StarMage 제작 정본으로 확정했다.** 이후 작업은 Bom 프리팹과 수정할 의존 에셋을 복사해 시작한다. 기존 캐릭터와 별도로 등록했다.
+
+- [현재 외형](../../ArtSource/StarMage/04_review/shoulder-unity/after3.png) · [Unity 대기·공격 전후 비교](../../ArtSource/StarMage/04_review/shoulder-unity/index.html) · [Finish SHA-256 목록](star-mage-finish.sha256)
+- 프리팹 GUID `1299062d26e97ef49aa912e0ba4d1413`, SHA-256 `9DA08BB6B7FBEBD10D9E103A503E7CBAA5DBE2C8FEAB18A81F0A1D58F41FE418`.
+- 해시 목록은 저장소 기준 상대 경로로 프리팹을 포함한 StarMage 에셋 41개, 각 메타 파일 41개, Blender 원본 2개를 기록한다. 아트 파일은 Git 제외 대상이다. Blender 원본은 몸체·리깅 기준이며 최종 착용 메시, 재질, Magica Cloth와 지팡이 연결은 Unity 프리팹을 기준으로 삼는다.
+- **사용자 테스트 대기**. 최종 다리 면 제거 후에는 Unity 정지 자세만 재확인했다. 연속 공격, 치맛단이 높이 들리는 낮은 시점에서의 빈틈, 실제 TPS 조명과 방어 시 손가락 밀착은 추가 확인이 필요하다.
+
+## Finish 착용 보정과 검증
+
+- Shoulder 저고리와 기존 지팡이 정렬을 유지하고 Finish의 `Worn.asset`, `Skirt.asset`, `SkirtUpper.mat`을 적용했다. Shoulder의 재질 17개와 새 치마 상단 재질까지 18개 모두 lilToon을 사용한다. 기존 얼굴·머리·직물의 명암 설정을 유지했다.
+- 손목의 날카로운 색 경계는 팔뚝까지 같은 손목 재질을 적용해 줄였다. 착의용 몸체에서 소매 안쪽 팔과 치마 안쪽 다리의 가려진 면을 제외했다. 공격 중간 자세에서 무릎이 보이던 지점은 [수정 전](../../ArtSource/StarMage/04_review/shoulder-unity/before5.png)과 [수정 후](../../ArtSource/StarMage/04_review/shoulder-unity/after5.png)를 대조했다.
+- 치마 상단은 뒷면을 그리지 않아 안감이 옆으로 비치는 현상을 줄였고, 펄럭이는 밑단은 양면을 유지했다. Magica Cloth의 치마 정점 11,317개 위치와 충돌체 6개를 유지했다.
+- [격리 플레이 기록](../../ArtSource/StarMage/04_review/shoulder-unity/split.txt)에서 대기·달리기·방어·공격의 12개 표본 모두 천 시뮬레이션이 유효했다. 마지막 공격 표본은 클립 종료 후다. 지팡이 부착점 오차는 최대 0.031mm지만 [방어 시 손가락 겹침](../../ArtSource/StarMage/04_review/shoulder-unity/split213.jpg)이 남았다. 각도를 바꾸면 얼굴을 가려 기존 정렬을 유지했다.
+
+## 이전 제작 정본 Shoulder
+
+2026-12-21에 먼저 확정한 [StarMage_Shoulder.prefab](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab)은 이전 버전 대조용으로 보존했다. [Shoulder 외형](../../ArtSource/StarMage/04_review/shoulder/Shoulder.png) · [Shoulder SHA-256 목록](star-mage-shoulder.sha256)
 
 - 프리팹 GUID `19f525c3c00042e096cb1430151a3e91`, SHA-256 `E17DBC68AE7BF2E5D5DF4CA4EDC6185E2F55957BDA3A332DC4FA0F8B7ACEE4D8`.
 - Shoulder 저고리, Modern 치마·노리개·손목, Tailored 의상 재질, Hanbok 직조 맵, Toon 재질, Silk 모델·연꽃 지팡이, Fine 텍스처를 함께 보존한다. 해시 목록은 저장소 기준 상대 경로로 StarMage 폴더의 참조 에셋 39개와 각각의 메타 파일, Blender 원본 2개를 기록한다. 아트 파일은 Git 제외 대상이다.
-- Silk Blender 파일은 몸체·리깅 원본이다. 최신 한복 형상과 재질, Magica Cloth 및 지팡이 연결은 Unity 정본에서 확인한다. 실제 플레이어 미교체, Unity 착용·동작과 천 물리 검증은 대기 상태다.
 
-**[어깨·소매 보정 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Shoulder/StarMage_Shoulder.prefab) · [Blender 상체 비교](../../ArtSource/StarMage/04_review/shoulder/index.html)**. 개량 한복 사본의 어깨 봉제선 옆을 완만하게 연결하고 어깨 끝을 낮췄다. 양쪽 소매의 팔꿈치 아래 부피를 줄였다. 기본 자세에서 저고리 정점 최대 이동 15.9mm, 삼각형 반전 0. 인덱스와 본 가중치가 일치하고 프리팹은 이름과 저고리 메시 참조만 달라졌다. 치마·손목 재질·실제 플레이어는 유지했다. Unity MCP 상태 조회가 지연돼 Unity 착용과 팔을 내린 자세의 변형은 미검증이다.
+**[어깨·소매 보정 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab) · [Blender 상체 비교](../../ArtSource/StarMage/04_review/shoulder/index.html)**. 개량 한복 사본의 어깨 봉제선 옆을 완만하게 연결하고 어깨 끝을 낮췄다. 양쪽 소매의 팔꿈치 아래 부피를 줄였다. 기본 자세에서 저고리 정점 최대 이동 15.9mm, 삼각형 반전 0. 인덱스와 본 가중치가 일치하고 프리팹은 이름과 저고리 메시 참조만 달라졌다. 치마·손목 재질·실제 플레이어는 유지했다.
 
 ## 이전 개량 한복
 
@@ -36,7 +53,7 @@
 
 ## 이전 툰 비교본
 
-**[전용 lilToon 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/Toon/StarMage_Cloth_Toon.prefab) · [원화와 Unity 5구도 비교](../../ArtSource/StarMage/04_review/toon/index.html)**. Silk 제작 정본과 아래 물리 작업본을 보존한 별도 로컬 사본이다. 실제 플레이어는 교체하지 않았다.
+**[전용 lilToon 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/Toon/StarMage_Cloth_Toon.prefab) · [원화와 Unity 5구도 비교](../../ArtSource/StarMage/04_review/toon/index.html)**. Silk 제작 정본과 아래 물리 작업본을 보존한 별도 로컬 사본이다. 기존 캐릭터와 별도로 등록했다.
 
 - 얼굴은 눈가가 어두워지지 않도록 밝기 하한과 그림자 경계를 조정했다. 목과 손의 채도는 별도로 낮췄다. 갈색 머리는 Chestnut MatCap과 약한 발광으로 광택과 어두운 결을 조절했다. 저고리는 연녹색을 유지하고 치마 주름, 고름, 금속 장신구와 지팡이의 반사 강도를 구분했다.
 - Unity에서 재질 17개 모두 lilToon, 기존 색상 맵 16개와 단색 슬롯 1개, 헤어 광택 맵, 치마 선택 데이터와 지팡이 제약 소스 2개를 확인했다. 프리팹 이름과 재질 참조를 제외한 직렬화 내용이 물리 작업본과 일치한다.

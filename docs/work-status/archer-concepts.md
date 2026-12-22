@@ -1,10 +1,58 @@
-# 은백발·적안 궁수
+# 은설(Eunseol) · 은백발·적안 궁수
+
+[동료 등록과 출전 검증](party-seven.md) · ID 21 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab)
 
 ## 현재 상태
 
+**6단계 활 모션 정본은 사용자가 지정한 Humanoid r02다.** Blender 리그와 Unity `Revision02` 프리팹을 함께 기준으로 삼는다. 기존 캐릭터와 별도로 등록했다.
+
+[관절·파지·발사축·실제 TPS 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html) · [전달 ZIP](../../ArtSource/ArcherConcepts/Modular/SilverArcher_Humanoid_r02.zip) · [작업 리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend) · [FBX·Avatar](../../Assets/08.Models/Characters/ArcherConcepts/Revision02/SilverArcher.fbx) · [독립 검수 프리팹](../../Assets/08.Models/Characters/ArcherConcepts/Revision02/Eunseol.prefab)
+
+후속 리깅·물리·활 작업은 아래 SHA-256과 대조한 뒤 Humanoid r02의 사본에서 시작한다. Blender 정지 외형 비교에는 별도 정본인 `SilverArcher_Retopo_r02.blend`를 사용한다. 기존 생성기는 정본 경로에 저장하므로 재실행 전에 출력 경로를 분리한다.
+
+| 6단계 정본 파일 | SHA-256 |
+|---|---|
+| `SilverArcher_Humanoid_r02.blend` | `c2048e625adde3ce65447a1dbddd4d31d3bf94fecc2e0b089dc9fe191b386002` |
+| `Revision02/SilverArcher.fbx` | `385177aa2da9cfe6f5e5403a8a7ed275121313fc0ad5047ba35adce1ad6dd6af` |
+| `Revision02/SilverArcher.fbx.meta` (Avatar 임포트 설정) | `8ee252a834b3bbf33d0a456affc7b89f99a1448d5916a85910eca87c9deeb3b7` |
+| `Revision02/Eunseol.prefab` | `f8ecf2e00231154234553664d010fbdd729f4fa29a11daadb5671b056ed2955e` |
+| `BowEquipmentPose.cs` | `647d00625cdfbaeb61502311abab7c1a74cd526a7d18cf166b43b94de1ddbbad` |
+| `SilverArcher_Humanoid_r02.zip` | `ea20c0b897de4a377d0a1326c96c205f2fd2f3d86c9f412c01a9dea7f4f5d2d3` |
+
+정본 지정 시 전달 ZIP의 95개 파일 모두 작업 폴더의 같은 경로와 해시가 일치했다. 재질과 텍스처는 `Assets/08.Models/Characters/ArcherConcepts/`에서 공유한다. 다음 검증은 공격 3의 실제 목표점과 투사체 명중 대조다.
+
+- 이전 flex 시험은 양 무릎과 팔꿈치 회전 부호 오류로 무효다. [새 검사](../../ArtSource/ArcherConcepts/Modular/02_blender/archer_qa02.py)는 손목과 무릎이 앞쪽으로 오는지 좌표를 확인한다. 정상 굽힘에서 드러난 허벅지 관통을 앞섶 웨이트로 줄이고 같은 자세를 재촬영했다. 손가락 축, 손잡이 굵기, 소매, 시위 중앙과 화살 받침을 수정했다.
+- [BowEquipmentPose](../../Assets/02.Scripts/GameActor/Component/Player/BowEquipmentPose.cs)는 공용 MotionTimelineResolver의 발사 시각에 맞춰 파지, 시위·화살 이동과 표시, 중단 복귀를 처리한다. 전방 발사에는 공용 TwoBoneIk를 사용한다. [보정 전후 영상](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/aim.mp4)에서 공격 1의 0.70초 전방축 차이 22.58° → 0.13°. [26개 항목 1,351표본 재검사](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/recheck.txt)에서 [발사 전환 11회](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/report.json)의 직전 기준점 오차 0.01mm 미만. 같은 자세의 재장착 오차 17.21mm → 0.001mm 미만. 공격 3은 TargetPosition으로 전방과 47.07° 차이가 있어 실제 목표점 대조는 남았다.
+- [격리 세션 TPS](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/tps.mp4)는 RiverBasin4km에서 아린 옆에 독립 모델을 띄워 공용 클립·Foot IK를 재생하고 MotionSet 시간을 장비에 직접 전달했다. 초기화 후 120/120 표본에서 물리 4그룹 유효. 14fps 수준이므로 고속 떨림·관통 최종 인수는 보류한다. 실제 플레이어 장비 교체·화살통에 손을 뻗는 동작·목표 추적·투사체 발사와 명중·KCC 접지는 미검증이다.
+- 52개 표준 매핑, 유효 Avatar, humanScale 1.010812. 90,012삼각형, Unity 90,708정점, SMR 23개, 서브메시 28개. 기존 17재질 모두 lilToon 그림자 활성 확인. [성능 기록](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/perf.csv)에서 렌더러 표시 시 장면 드로우콜 약 108회 증가. CPU BakeMesh 30회 평균 1.13ms이며 실제 GPU 스키닝·물리 단독 비용은 미확정이다. 원거리 LOD·장비 재질 통합 검토 대상이다.
+
+## 이전 Humanoid r01 기록
+
+**Humanoid r01은 이전 비교본이다.** 굽힘 시험의 회전 방향 오류로 관절 검수에는 r02 자료를 사용한다. [사진과 영상 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/index.html) · [리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r01.blend) · [FBX와 내장 Avatar](../../Assets/08.Models/Characters/ArcherConcepts/SilverArcher.fbx) · [독립 프리팹](../../Assets/08.Models/Characters/ArcherConcepts/SilverArcher_Review.prefab). ArtSource와 모델은 로컬 보존 대상이다. 플레이어 정의·소비 프리팹은 교체하지 않았다.
+
+- r02 해시를 작업 전후 대조했다. [리그 제작](../../ArtSource/ArcherConcepts/Modular/02_blender/archer_rig.py)은 같은 폴더의 Humanoid_source.blend 사본에서 수행했다. 어깨·무릎 국소 분할, 소매 연결에 따른 겨드랑이 늘어짐 보정, 오른손 대칭 기반 왼손 교체, 1m 단위 T 자세, 좌우 손가락 30본과 발끝을 포함한다. 기본 웨이트는 위치·연결 기반 계산 후 부위별 보정했다. [굽힘 검사](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/pose.json)와 팔 내림 사진은 극한 동작 전수 인수를 대신하지 않는다.
+- Unity 유효 Human Avatar 52개 매핑, humanScale 1.010812. [설아](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_SeolA.prefab)는 53개, 0.8303174. [설아 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_SeolA.asset)와 [WD_Bow](../../Assets/10.Datas/Item/WeaponDefinition/WD_Bow.asset)의 유형 5를 확인했다. [AbilitySet](../../Assets/10.Datas/Ability/Migrated/PlayerBowAttackData/AbilitySet_PlayerBowAttackData.asset) → [Light_00](../../Assets/10.Datas/Ability/Migrated/PlayerBowAttackData/GA_PlayerBowAttackData_Light_00.asset)의 Bow.Light.00 → [Player 활 세트](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_BowAnimationSet.asset) → [Attack_1](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bow/Humanoid_Bow_Attack_1.asset) → Bow_Attack_A_1_All_Fast. [GUID·fileID와 검사 수치](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/metrics.json). Attack_4·5는 같은 클립이다.
+- 최종 FBX 반영 후 [26개 항목 1,351프레임](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/compare.mp4)을 동일 시각의 원본 클립으로 비교했다. 물리·발 IK OFF, 루트 이동 미적용. 설아의 활은 위치만 설아 손에 맞추고 궁수의 방향을 따른 비교 복제본이다. [추가 9종 289프레임](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/extra.mp4)은 보유 FBX 직접 비교로 조준·점프·착지·방향 전환과 전투 준비를 포함한다. D3D11 장치 재설정으로 Editor가 종료돼 최초 회색 화면은 폐기하고 재연결 후 소량씩 재촬영했다. 최종 영상 4개 디코딩에서 빈 프레임 0개.
+- 프리팹의 BowGrip.L 방향을 보정했다. FBX만 다시 조립하면 소켓 보정·재질·물리 설정이 누락된다. 공격 1의 21번 프레임(0.70초, 발사 이벤트 0.708805초 직전)에서 활 양 끝 높이 차 약 1.18m. 양 손목 간격은 설아 0.455m, 궁수 0.679m. 손가락 파지와 오른손 시위 접촉 미해결. 화살 5개는 개별 Slot 본과 렌더러로 분리했다. ArrowGrip.R과 실제 화살 이동·시위 변형·발사축·착탈은 미연결이다. 조사한 플레이어 Bow 세트에서 독립 착탈·꺼내기 클립을 확인하지 못했다.
+- RiverBasin4km 격리 세션 20261221_164013_638은 아린으로 시작하고 STOPPED를 확인했다. [실제 TPS](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/live.mp4)와 [근접 촬영](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/near.mp4)은 별도 인스턴스에서 공용 클립·Unity Foot IK·MagicaCloth 4그룹 18개 루트와 구 충돌체 12개를 사용했다. 첫 표본 이후 각각 89/89, 91/91에서 네 그룹 유효. 약 11fps라 떨림·관통 전수 판정은 보류했다. 생성 전부터 세션 오류 1건으로 종료 시 동일했다. 직접 조작·프로젝트 IK·KCC 발 미끄러짐·실제 발사와 중단 복귀는 사용자 테스트 대기다.
+- 89,037 → 90,000삼각형. Unity 정점 90,696, SMR 23, 서브메시 28, 재질 17, 리그 130본, 최대 4영향. 2K DXT1 12장 Editor 메모리 41,954,112바이트. UV 보정은 색상으로 베이크하고 피부색·금속·광택은 lilToon에서 근사했다. 피부 정점 색 및 광택 재현, 겨드랑이·치맛자락·헤어와 화살통 접촉의 추가 검수가 필요하다. 드로우콜·스키닝·물리 비용 미측정으로 LOD·추가 감량 보류. Player·Addressables 빌드 미수행.
+
+## 승인 정지 외형 r02
+
+[장비 포함 경량화 정본 r02](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Retopo_r02.blend) · [r01과 12시점 비교](../../ArtSource/ArcherConcepts/Modular/04_review/polish02/compare.html) · [얼굴 측면](../../ArtSource/ArcherConcepts/Modular/04_review/polish02/profile.png) · [장비](../../ArtSource/ArcherConcepts/Modular/04_review/polish02/quiver.png) · [전수 검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/polish02/audit.json) · [재현 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/polish02.py)
+
+사용자가 활·화살통·화살 5개와 표면·텍스처 개선을 포함한 `SilverArcher_Retopo_r02.blend`를 Blender 정지 외형 정본으로 승인했다. SHA-256 `a8979ecf83e251b13960593e43fa7a2c54f80ce1f955db34a304029a65657193`. 정지 외형 작업은 해시를 확인한 뒤 Retopo r02 사본에서 진행한다. 동일 카메라와 조명에서 A 키로 r01과 r02의 표면을 비교한다.
+
+- 저장 후 재개방해 23개 메시의 위치·정점 인덱스·오브젝트 변환·형상 키 해시가 r01과 동일함을 확인했다. 양방향 형상 편차는 모든 정점에서 0 mm다. 총 89,037삼각형과 얼굴 UV를 유지했다. 퇴화면 0개, UV 분리 포함 경계 모서리 45,894개로 동일하다.
+- 감량 전 장비 결합본의 법선을 투영하고 급격히 방향이 바뀌는 부위는 원래 법선을 혼합했다. 모디파이어 적용 전 평면 음영 603→12면. 걸쇠와 지지대의 평면은 유지했다. 정점별 평균 법선에서 약 25도 이상 벗어난 면 코너 1,395→697개. 이 수치는 음영 차이의 지표이며 결함 수로 해석하지 않는다. 실루엣의 각과 옷 주름의 일부 가는 경계는 남아 있다.
+- UV 면적이 거의 없는 모발 49면·화살통 4면·화살 10면을 재투영했다. 모발은 원형에서 가져온 정점 색을 68% 섞었다. 밝은 삼각형이 덜 드러나고 가는 결도 일부 부드러워진다. 전체 23재질에 색상 대비, 광택 또는 미세 요철을 재질별로 적용했다. 색상 맵 12장을 2048²로 베이크해 내장했다. 좌우 보호대·장화와 화살은 각각 맵을 공유한다. 피부는 정점 색 기반이다.
+- 파일 크기는 8.2 MB에서 50.8 MB로 늘었다. 원본 색상 맵 해상도는 유지했다. UV 경계의 색 보정 속성과 재질 노드 효과는 Blender 전용이다. Unity 이식·메모리·동작·성능은 미검증이다.
+
+## 이전 경량화본 r01
+
 [경량화본 r01](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Retopo_r01.blend) · [장비 결합본](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Armed_r01.blend) · [10개 시점 전후 비교](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/compare.html) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/angle.png) · [화살통](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/quiver.png) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/audit.json) · [조립과 감량](../../ArtSource/ArcherConcepts/Modular/02_blender/armed01.py)
 
-승인 정본은 착의 r01까지다. 장비 결합본과 경량화본은 사용자 미술 검수 대기. 이전 SilverArcher.blend의 활과 쥔 손을 왼쪽 보호대에 맞추고 몸체 피부 재질을 적용했다. 펼친 왼손은 장비 결합본에서 마스크로 숨긴다. 활은 BowGrip.L, 화살통과 지지대·걸쇠·화살 5개는 Quiver.Belt 아래에 둔 정지 조립이다.
+장비 결합본과 경량화 r01은 r02 제작에 사용한 이전 작업본이다. 이전 SilverArcher.blend의 활과 쥔 손을 왼쪽 보호대에 맞추고 몸체 피부 재질을 적용했다. 펼친 왼손은 장비 결합본에서 마스크로 숨긴다. 활은 BowGrip.L, 화살통과 지지대·걸쇠·화살 5개는 Quiver.Belt 아래에 둔 정지 조립이다.
 
 Blender에서 촬영 배경을 제외한 착용 상태의 전체 삼각형을 314,725개에서 89,037개로 줄였다. 경량화본은 착의 마스크와 형상을 적용해 옷 속 피부를 제외했다. 얼굴 24,178개와 구레나룻 524개는 유지하고 부위별 자동 감량, UV 보정과 화살대 팔각 단면 재구성을 적용했다. 전신 관절용 사각 루프 재구성은 하지 않았다.
 

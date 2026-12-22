@@ -1,0 +1,17 @@
+﻿east ← 현대복 전신
+Edit ONLY clothing in this exact 2:1 four-view character sheet. Both upper AND lower garments should be unmistakably traditional East Asian fantasy assassin attire. Same short sleeveless crop tank shape ending just below chest, midriff visible, but ink black silk damask with exquisite subtle cloud embroidery, thin wine red binding, tiny standing collar with three central burgundy Chinese frog knot closures. NO crossed lapels. Keep arms shoulders and hands fully bare. Replace ALL modern cargo pants, leather belts, buckles, pouches, military boots with flowing black traditional martial artist baji trousers gathered at calves, wine red silk waist sash knotted in center with a short tassel, short split embroidered cloud motif hip panels, black cloth gaiters wrapped in burgundy cords and soft flat martial arts cloth shoes. Elegant and stealthy. Preserve exact hair, face, four full body A poses, white background, same scale and layout.
+
+eastbody ← east
+Remove ONLY hair and earrings from all four views of this image for separate wig asset. Completely smooth bald head. No other changes. Preserve exact poses, outfit, white background, full length and spacing.
+
+hair ← 초기 얼굴, 초기 쌍검
+Create a standalone 3D modeling orthographic HAIR ONLY turnaround from these images. Wide landscape white sheet in four equal vertical columns with generous white gaps. EXACTLY FOUR isolated identical empty wigs, each centered at 12.5%,37.5%,62.5%,87.5% width, equal scale and aligned tops and tips. Order front, strict profile facing screen LEFT, rear, strict profile facing screen RIGHT. NO human, no head form, no skin, no ears, no eyes, no neck, no earrings, no clothing, no text. White open face cavity below the airy pointed bangs. Show the exact dark ink black anime layered hair, face framing locks, swept up to a high ponytail with burgundy tie and silver crescent facing forward. Two slender wine ribbons hanging down alongside tail. Hair at REST no wind, long thick ponytail falling down center back in soft S curves to waist, separated tapered locks. Show entire ponytail in every view. Clear sculptural cel shading, cool highlights, plain pure white, no shadows or borders.
+
+blade ← 초기 쌍검
+Isolate exactly ONE single sword of the matched pair on pure white. Horizontal wide product illustration, orthographic side elevation, grip at left, blade tip right. Show the entire gently curved slim Korean hwando sword from the image, dark steel flat with bright silver honed bevel and fine fuller, single silver engraved crescent moon guard curving toward blade, tightly black diamond wrapped one-hand hilt and simple silver pommel cap. Blade length four times handle length. Perfectly straight hilt axis tangent to blade root. Detailed polished anime illustration. No people hands shadows scabbard text or other objects.
+
+eastart ← 현대복 쌍검, east
+Replace clothing in first image with the EXACT East Asian costume of image two, including two burgundy frog closures on cloud brocade sleeveless crop top, bare arms hands midriff, burgundy sash and pendant, embroidered panels, full baji pants, wrapped gaiters and soft shoes. Keep exact first face, both entire swords, pose, hair, background.
+
+eastface ← 초기 얼굴, east
+Keep this exact close up front and three quarter face pair unchanged except replace clothing with sleeveless embroidered black traditional top with two red frog closures from second reference. Bare shoulders. No armor scarf or leather. Keep original close up portrait face framing.

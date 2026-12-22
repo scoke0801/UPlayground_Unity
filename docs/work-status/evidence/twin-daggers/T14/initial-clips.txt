@@ -1,0 +1,6 @@
+Take 001 4 Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Dual/FBX Animation/In_Place/Frank_RPG_Dual_Idle.FBX
+Take 001 0.6666667 Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Dual/FBX Animation/In_Place/Frank_RPG_Dual_Run01.FBX
+Take 001 1.166667 Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Dual/FBX Animation/In_Place/Frank_RPG_Dual_Guard.FBX
+Take 001 1.266667 Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Dual/FBX Animation/Root_Motion/Frank_RPG_Dual_Combo01_1.FBX
+Take 001 1.833333 Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Dual/FBX Animation/Root_Motion/Frank_RPG_Dual_Combo04_1.FBX
+Take 001 0.8333334 Assets/ExternalAssets/AnimationOnly/Frank_Slash_Pack/Assets/Animations/Frank_SlashPack_Dual/FBX Animation/In_Place/Frank_RPG_Dual_4Way_Walk_F.FBX

@@ -1,6 +1,75 @@
-# 달의 신관 대검사 (가칭)
+# 여화(Yeohwa) · 달의 신관 대검사
+
+[동료 등록과 출전 검증](party-seven.md) · ID 19 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Yeohwa.prefab)
 
 ## 현재 상태
+
+**6단계 진행 중 · r50에서 작업 중단.** 승인 외형 정본은 r43, 재개 기준은 아래 r50 Blender 작업본과 Unity 프리팹이다. 다음 수정은 사본에서 진행한다. 플레이용 Variant는 r50을 상속한다.
+
+[Arin과 턱선 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/ArinCompare.png) · [Unity 프리뷰 측정](../../ArtSource/MoonOracle/Modular/04_review/r50/ArinClips.csv). 같은 클립 0.50초에서 Arin도 목이 앞으로 기울지만 r49처럼 턱 밑이 두 번 접히지는 않았다. r50은 해당 굴곡이 사라졌다. 기본 대기·대검 대기·방어 순으로 목 본의 월드 X 회전은 Arin 22.0°·41.5°·45.1°, r50 8.9°·32.3°·28.3°다. 리그별 본 축이 달라 외형은 측면 윤곽과 함께 판단한다. Arin은 수정하지 않았다.
+
+### 재개 순서 제안
+
+1. 목 좌우 회전과 어깨·겨드랑이 변형을 확인하고 제작 대검 양손 파지, 특히 방어 왼손과 손가락 접촉을 조정한다.
+2. 강공 4·7과 반격에서 의상 겹침을 줄인다. 달리기 전환과 대검 대기 복귀 275f를 다시 측정하고 경사·계단에서 접지를 확인한다.
+3. 단발·귀걸이·망토·술의 물리 충돌과 급회전 복귀를 확인한다. Blender 대비 Unity의 피부 음영과 금속 반사를 검수한다.
+4. 실제 TPS 전투에서 패링·반격까지 확인하고 6단계 인수 여부를 판단한다. 이후 장비 연동, 피격·렉돌, LOD와 성능 검토가 남는다.
+
+## r50 Humanoid · 턱선, 파지, 옷자락과 접지
+
+[Blender](../../ArtSource/MoonOracle/Modular/02_blender/MoonOracle_Humanoid_r50.blend) · [Unity 모델](../../Assets/08.Models/Characters/MoonOracle/R50/Yeohwa.prefab) · [동일 프레임 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/index.html) · [턱선 확대](../../ArtSource/MoonOracle/Modular/04_review/r50/jaw.jpg) · [실제 입력 영상](../../ArtSource/MoonOracle/Modular/04_review/r50/live.mp4) · [세라와 제작 대검 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/preview.mp4)
+
+- 현재 6단계 후보는 r50이다. [r43 대조](../../ArtSource/MoonOracle/Modular/04_review/r50/audit.json)에서 정점·UV·커스텀 법선·텍스처 해시 일치, 70,473삼각형, 미할당 0, 최대 4본. [Unity 얼굴](../../ArtSource/MoonOracle/Modular/04_review/r50/face.json) 61,782 모서리의 UV 차이 0, 위치 최대 0.000383mm 미만, 법선 최대 0.033° 이내. Humanoid 52본, humanScale 1.015843.
+- r49의 턱 아래 가중치가 앞뒤 경계에서 끊겼다. 턱 전체에 머리 가중치를 유지하고 목 앞쪽으로 매끄럽게 이행시켰다. 가슴·목·머리의 Humanoid 회전 범위도 조정했다. [0.5초 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/neckclips.csv)에서 기본 목 기울기 12.7→8.9°, 대검 대기 38.4→32.3°, 방어 35.5→28.3°. 머리카락과 옷을 숨긴 상태로 턱선, 실제 착의로 목과 옷깃을 각각 확인했다.
+- 제작 대검의 오른손 기준 회전 3.35° 추가 보정. [공용 24클립](../../ArtSource/MoonOracle/Modular/04_review/r50/samples.csv) 각 1,368표본. 방어 36표본에서 왼손 중지 기준점과 손잡이 축 거리 평균 36.1→26.8mm. 손가락별 접촉은 미확정이다.
+- [깊은 굽힘 등 8동작](../../ArtSource/MoonOracle/Modular/04_review/r50/cloth.json)에서 각 5프레임씩 바지·부츠와 겉옷·망토·안자락·겹주름 사이 삼각형 교차 쌍을 계산했다. 하체 추종을 강화한 시안과 망토를 다리에 연결한 시안은 일부 강공에서 악화돼 제외했다. 최종 겉옷과 안자락 가중치 분리 후 8동작에서 각각 합계 감소. 내부 겹침 포함, 물리 제외. 완전 무관통 판정은 보류한다.
+- 교차 쌍 합계 68,986→59,135. 강공 4의 7~11f는 11,318→9,972, 강공 7의 19~23f는 9,172→8,499다. [가중치](../../ArtSource/MoonOracle/Modular/02_blender/rig50.py) · [교차 계산](../../ArtSource/MoonOracle/Modular/02_blender/cloth50.py).
+- [발 IK](../../Assets/02.Scripts/GameActor/Component/Player/FootIKController.cs)는 교체 시 Animator 초기화 이후에 발끝 길이를 확보한다. 모델에 발가락 자식 SoleTip이 있을 때만 최종 혼합 뒤 발목을 회전해 밑창 관통을 줄인다. [기준점 생성](../../ArtSource/MoonOracle/Modular/02_blender/review50/tip50.cs.txt)은 프리팹 생성 뒤 수행한다. r50에서 좌우 기준점과 길이 0.175m 확인. [EditMode](../../ArtSource/MoonOracle/Modular/02_blender/review50/editmode.json) PartyGroundMotionTests 최종 35/35 통과.
+- RiverBasin4km 격리 Play, 세라 슬롯에 임시 적용했다. [입력](../../ArtSource/MoonOracle/Modular/02_blender/review50/input.json) · [r49](../../ArtSource/MoonOracle/Modular/04_review/r50/Play49/live.txt) · [리그만 수정](../../ArtSource/MoonOracle/Modular/04_review/r50/Play50/live.txt) · [r50 최종](../../ArtSource/MoonOracle/Modular/04_review/r50/PlayVerified/live.txt) · [세라 대조](../../ArtSource/MoonOracle/Modular/04_review/r50/PlayControl/live.txt). Terrain_4_1 위 양쪽 부츠 최저 정점의 지면 관통을 측정했다. 대검 달리기 최악 94.4→94.6→21.1mm, 같은 모션 0.296초는 94.4→12.6mm. 최종 전력질주 최대 23.3mm, 전체 380프레임 중 [대검 대기 복귀 275f](../../ArtSource/MoonOracle/Modular/04_review/r50/PlayVerified/0275.jpg) 37.5mm 잔여. 같은 15단계 입력이지만 렌더 프레임 수와 이동 거리가 다르다. 세라의 대검 달리기 최저점도 68.1mm 관통했다. 세라에는 신관용 기준점을 추가하지 않았다.
+- 중간 맵 로드에서 반응형 환경 설정 100건과 Terrain_0_3 수종 참조 1건 발생. 최종 세션 진입 오류 1건, 모델 검증 중 추가 오류 0건, 세라 무게 대체 경고 1건. 세션 종료 후 Boot 편집 모드 확인. r44 재질과 GreatSword45를 유지한다. 정식 플레이어 등록, 경사·계단 실플레이, 자연 패링과 전체 의상 접촉은 미검증이다. 사용자 테스트 대기.
+
+## 이전 r49 Humanoid · 제작 대검과 목 자세 재검수
+
+[Blender 리그](../../ArtSource/MoonOracle/Modular/02_blender/MoonOracle_Humanoid_r49.blend) · [Unity 플레이어 모델](../../Assets/08.Models/Characters/MoonOracle/R49/PlayerModel_MoonOracle49.prefab) · [제작 대검](../../Assets/08.Models/Characters/MoonOracle/GreatSword45/OracleSword.fbx) · [검수 페이지](../../ArtSource/MoonOracle/Modular/04_review/game45/index.html) · [목 비교](../../ArtSource/MoonOracle/Modular/04_review/game45/neck49.jpg) · [격리 플레이](../../ArtSource/MoonOracle/Modular/04_review/game45/live.mp4) · [세라와 비교](../../ArtSource/MoonOracle/Modular/04_review/game45/preview.mp4)
+
+- r49 검사 기록이다. 외형 정본 r43의 SHA256은 242fad3bb536373ca61821d59e39979376fb4689c6716da12bb34af12071858c로 유지했다. [재개방 검사](../../ArtSource/MoonOracle/Modular/04_review/game45/audit.json)에서 메시·법선·UV·이미지 변경 0, 무기 제외 70,473삼각형, 미할당 0, 최대 4본. [Unity](../../ArtSource/MoonOracle/Modular/04_review/game45/unity.txt) 표준 Humanoid 52본, humanScale 1.016226. [얼굴 61,782 모서리](../../ArtSource/MoonOracle/Modular/04_review/game45/face.json) 최대 위치 차이 0.000383mm 미만, 주 UV 차이 0, 법선 0.033° 이내. [Blender](../../ArtSource/MoonOracle/Modular/04_review/game45/r49_portrait.png) 대비 [Unity](../../ArtSource/MoonOracle/Modular/04_review/game45/unityPortrait.png) 코 음영이 옅고 금속 반사가 다르다.
+- 기본 대기에서도 턱이 옷깃 쪽으로 내려왔다. 목 시작점 1.452→1.471m, 머리 위치 유지. 옷깃·목·어깨 가중치와 Neck·Head·UpperChest의 Humanoid 굽힘 한계를 조정했다. [같은 0.50초](../../ArtSource/MoonOracle/Modular/04_review/game45/neckclips.csv)에서 r45→r49 목 월드 X가 기본 22.2→12.7°, 대검 대기 49.4→38.4°, 방어 50.8→35.5°다. 기본 머리 X는 3.09→0.04°다. 목 비교에서만 무기를 가렸다.
+- 조립 원본 MoonOracle.blend의 sword를 1.559m, 20,751삼각형으로 추출했다. 손잡이 축 오프셋 66mm, 회전 보정 4.2°, 등 부착점과 검 판정 상자를 맞췄다. [24클립](../../ArtSource/MoonOracle/Modular/04_review/game45/clips.csv)을 세라와 같은 제작 검으로 [각 1,368회](../../ArtSource/MoonOracle/Modular/04_review/game45/samples.csv) 측정했다. actor 0은 세라, 1은 신관이다. 물리와 Foot IK를 끈 30fps 비교에서 일반 2의 14f 목 굽힘, 강공 4의 9f와 강공 7의 21f 무릎, 반격 11f 왼손 이탈과 스킬 1의 12f 망토를 확대했다. 중지 기준점과 손잡이 축 간격은 오른손 31.3mm, 방어 왼손 34~38mm다. 손바닥 접촉 거리와 다르다.
+- RiverBasin4km 격리 Play에서 세라 슬롯에 임시 장착했다. [입력 및 결과](../../ArtSource/MoonOracle/Modular/02_blender/review49/input.json) · [게임 기록](../../ArtSource/MoonOracle/Modular/04_review/game45/Game49/live.txt) · [반격 기록](../../ArtSource/MoonOracle/Modular/04_review/game45/Repro49/live.txt). 1차 강공 RightFoot 누락을 양손·양발 판정 추가로 수정했다. 재시험에서 일반 공격 MainWeapon과 강공 RightFoot·MainWeapon 샘플링 확인. 단발·귀걸이·망토·술 MagicaCloth 4개가 일반 입력 606프레임에서 모두 활성화됐다. 반격은 판정 창을 강제로 열고 입력했다. 자연 패링은 미검증이다.
+- r48에서 발목·발끝 기준점을 17mm 낮춘 후 반격 0.4초 오른쪽 부츠 하단이 −27.6→−10.6mm, 반격 최저값이 −52.8→−27.2mm로 바뀌었다. [달리기 전환 354f](../../ArtSource/MoonOracle/Modular/04_review/game45/Game49/0354.jpg)는 −63.7mm다. 액터 원점 기준으로 지형 침투량은 미확정이다. 방어 왼손 밀착, 깊은 굽힘에서 옷자락·다리 겹침, 물리 충돌체와 경사 접지는 추가 검수 대상이다.
+- 세션 종료 후 Boot 편집 모드 확인. 기존 지형 트리·PlayableOutput 오류 및 세라 무게 프로필 대체 경고는 별도다. 공용 모션, 정식 캐릭터 목록과 기본 장비는 변경하지 않았다. 모델·자료는 로컬 보관하며 R44 재질과 GreatSword45 참조를 유지한다. [제작 스크립트](../../ArtSource/MoonOracle/Modular/02_blender/rig49.py)와 [검사 절차](../../ArtSource/MoonOracle/Modular/02_blender/review49/scan49.cs.txt)를 함께 둔다. 사용자 테스트 대기.
+
+## 이전 r44 Humanoid와 공용 대검 비교
+
+[리그 작업본](../../ArtSource/MoonOracle/Modular/02_blender/MoonOracle_Humanoid_r44.blend) · [Unity 공용 대검](../../Assets/08.Models/Characters/MoonOracle/R44/MoonOracle.prefab) · [손잡이 조정 후보](../../Assets/08.Models/Characters/MoonOracle/R44/MoonOracle_Fitted.prefab) · [검수 페이지](../../ArtSource/MoonOracle/Modular/04_review/r44/index.html) · [30fps 영상](../../ArtSource/MoonOracle/Modular/04_review/r44/GreatSword.mp4)
+
+외형 정본은 r43으로 유지한다. r44는 6단계 검수용 사본이다. 사용자 최종 지정 무기는 대검이다. 플레이어 등록·기본 장비·공용 클립은 변경하지 않았다. ArtSource와 모델은 로컬 보관 대상이다.
+
+### 외형 보존과 임포트
+
+- [재개방 검사](../../ArtSource/MoonOracle/Modular/04_review/r44/audit.json)에서 r43과 r44의 20개 메시별 월드 좌표, 루프 정점 번호, 커스텀 법선, 활성 UV, 내장 이미지 합산 해시가 일치했다. 무기 제외 70,473삼각형, 미할당 정점 0개, 정점당 최대 4본이다.
+- Unity 표준 Avatar 유효, humanScale 1.016656, 표준 52본에 양손 손가락·발끝 포함. 처음에 단발 보조 본을 눈으로 자동 인식했다. 빈 골격으로 재임포트하면 문제가 재발해 실제 골격을 유지하고 눈 매핑을 제거했다. 본 스케일을 100에서 1로 바로잡았고 얼굴의 균일 배율은 FBX 사본에만 적용했다. Unity에서 83,966정점, 70,473삼각형이다.
+- [얼굴·목 비교](../../ArtSource/MoonOracle/Modular/04_review/r44/face.json)는 Unity의 T 자세에서 BakeMesh로 얻은 정점과 r43의 면 모서리 61,782개를 근접 좌표·UV·법선으로 대조했다. 처음에는 UV나 법선 차이가 큰 모서리 16개가 있었다. FBX 보조 UV로 경계를 구분하고 배율 적용 후 원본 법선을 복사했다. 최종 주 UV 최대 차이 0, 위치 최대 0.000383mm 이내, 법선 최대 0.033° 이내다.
+- Blender의 목 색상 속성을 정점 알파로 내보냈다. URP 양면 조명과 깊이·법선 패스를 맞춰 얼굴 누락과 양쪽 어깨의 어두운 반점을 수정했다. [Blender](../../ArtSource/MoonOracle/Modular/04_review/r44/r44_portrait.png)와 [Unity](../../ArtSource/MoonOracle/Modular/04_review/r44/unityPortrait.png)는 같은 사선 구도다. Unity에서 코 주변 음영이 약하고 머리카락·금속 하이라이트가 다르다. 사용자 미술 검수 대기.
+
+### 공용 모션과 반복 검사
+
+[세라 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Sera.asset) → [공격 세트](../../Assets/10.Datas/Ability/Migrated/PlayerGreatSwordAttackData/AbilitySet_PlayerGreatSwordAttackData.asset) → 공격별 motionKey → [대검 애니메이션 세트](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_GreatSwordAnimationSet.asset) → [MotionSet 및 클립 식별자](../../ArtSource/MoonOracle/Modular/04_review/r44/motions.csv) · [경로](../../ArtSource/MoonOracle/Modular/04_review/r44/clips.csv).
+
+[세라 소비 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Sera.prefab)과 r44에 같은 클립을 Unity PlayableGraph로 직접 적용했다. 대기·걷기·달리기·방어, 일반 10종·강공격 7종·반격·스킬 2종이다. 걷기와 달리기는 2주기, 클립당 1배속 30Hz와 끝 시점, 각 모델 1,368개 표본이다. [측정표](../../ArtSource/MoonOracle/Modular/04_review/r44/samples.csv)의 actor 0은 세라, 1은 신관이다. 두 모델의 루트 위치와 회전을 고정하고 각자 오른손 제약의 발도 오프셋을 적용했다. 영상은 두 모델 모두 공용 검을 썼고, 주요 6종을 이어 붙였다. 프리뷰에서는 게임 스크립트·물리·입력·판정·루트 이동을 실행하지 않았다.
+
+- 일반 1의 10f에서 망토가 옆으로 뻗었다. 망토 체인을 골반 기준으로 바꾸고 상단은 척추에 섞었다. [수정 전](../../ArtSource/MoonOracle/Modular/04_review/r44/poseAttack_110.png) · [수정 후](../../ArtSource/MoonOracle/Modular/04_review/r44/pairedAttack_1.png). 단발 2단, 귀걸이, 망토 3단을 좌우로 나누고 매듭에 보조 본을 두었다. 관과 뒷띠는 머리 고정이다. 물리 제약·충돌체는 미적용이다.
+- 세라의 sword_2hand 손잡이에서 손가락이 묻혔다. [공용 검](../../ArtSource/MoonOracle/Modular/04_review/r44/gripIdle.png)과 [별도 후보](../../ArtSource/MoonOracle/Modular/04_review/r44/fittedIdle.png)를 비교했다. 후보는 양의 로컬 Z 구간 단면을 59%로 줄이고 소켓을 조정했다. 중지 관절 사이 기준점과 검 축 거리로 본 대기 0f 오른손은 38.40→31.10mm, 왼손은 23.58→21.42mm다. [방어 12f](../../ArtSource/MoonOracle/Modular/04_review/r44/fittedGuard.png)에선 왼손이 벌어진다. 반격 11f의 왼손 최대 거리 1.258m는 세라도 1.189m로 손을 놓는 구간이다. 축 거리는 실제 표면 간격과 다르다.
+- [머리 회전](../../ArtSource/MoonOracle/Modular/04_review/r44/turns.csv)은 T 자세 대비 UpperChest와 Head의 상대 회전각이다. 반격 38f 99.29°, 스킬 3 55f 96.28°의 앞뒤 1프레임과 세 방향을 추가 확인했다. 이 값은 목 단일 본 회전각과 다르다. 깊이 숙일 때 어깨와 단발·장식이 겹친다. 왼무릎은 강공격 4의 9f 145.24°, 오른무릎은 강공격 7의 21f 144.35°다. 치맛자락과 허벅지·부츠가 겹쳐 보이는 구간이 남는다. 전 구간 무관통 판정은 보류한다.
+- [부츠 최저점](../../ArtSource/MoonOracle/Modular/04_review/r44/feet.csv)과 [Unity 클립 Foot IK 비교](../../ArtSource/MoonOracle/Modular/04_review/r44/feetIK.csv)에서 방어 왼발 최저점은 +46.85→+5.64mm, 반격 12f 오른발은 −281.99→−267.97mm였다. 루트 고정 기준이다. 반격 중 세라 오른발목도 −118.68mm까지 내려간다. 현재 측정값으로 전체 리그 높이를 바꾸지 않았다.
+
+### 남은 검증
+
+다른 작업이 사용 중인 Editor에 Play를 추가로 실행하지 않았다. 실제 소비 프리팹 발급 전이다. 격리 세션에서 세라와 임시 교체해 같은 입력으로 이동 2주기, 정지·급회전, 방어 복귀, 공격 중단·회수 시 공용 IK와 지형 접지, 검 끝과 타격 판정, TPS 후면 가림, 천 물리와 관통을 확인해야 한다. Player·Addressables 빌드는 수행하지 않았다. 사용자 테스트 대기.
+
+재현은 [제작 스크립트](../../ArtSource/MoonOracle/Modular/02_blender/rig44.py)와 [검사](../../ArtSource/MoonOracle/Modular/02_blender/audit44.py)를 각각 r43에서 Blender 5.2 백그라운드로 실행한다. 검사는 render 인자를 주면 비교 컷을 만든다. 같은 폴더의 Build44 및 Fit44는 Unity MCP 실행 본문이다. Verify44 후 r43에서 match44.py로 대조한다. Review44, FittedReview44, FootIK44, Turn44, Detail44, Head44의 실행 결과를 sheet44.py와 review44.py로 묶는다. 실행 전에 r44 폴더의 수동 변경을 보존한다.
+
+## r43 턱과 목 연결
 
 **MoonOracle 외형 작업 정본은 [r43 신관복 착의 T포즈](../../ArtSource/MoonOracle/Modular/02_blender/MoonOracle_TPose_r43.blend)다.** 2026-12-21 사용자 지정. 후속 작업은 이 파일에서 시작하고 얼굴 인상, 창백한 피부톤, 턱과 목의 연결, 단발과 관, 신관복 재질을 이 버전과 비교한다. 무기는 제외했다. r42 이하의 정본 및 검수 표기는 각 단계 당시의 이력이다.
 

@@ -1,4 +1,50 @@
-# 적발 창술사
+# 단홍(Danhong) · 적발 창술사
+
+[동료 등록과 출전 검증](party-seven.md) · ID 18 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab)
+
+## 현재 작업 정본
+
+2026-12-21 사용자 지정으로 **창 플레이어 검수본 spear23**을 후속 제작 기준으로 확정했다. 수정은 아래 용도에 맞는 파일의 사본에서 시작한다.
+
+| 용도 | 기준 파일과 적용 범위 |
+|---|---|
+| Unity 플레이어 | [Danhong.prefab](../../Assets/08.Models/Characters/RedLancer/Danhong.prefab) · [Sash22 의상](../../Assets/08.Models/Characters/RedLancer/Sash22.asset)과 [Palm23 반장갑](../../Assets/08.Models/Characters/RedLancer/Palm23.asset)을 재정의한 Variant. 공용 창 모션, 전용 창의 손·등 소켓과 조준 보정, [툰 재질 13개](../../ArtSource/RedLancer/Modular/04_review/spear23/Toon.txt)를 유지한다. |
+| Blender 구동 | [RedLancer_Palm23.blend](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Palm23.blend) · [Sash22](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Sash22.blend)의 허리 천과 Palm23 장갑을 모두 포함한다. |
+| Blender 외형 | [착의 r18](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r18.blend)과 [기본 몸체 r08](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_TPose_r08.blend)을 각각 보존한다. |
+| Unity 부모 | [RedLancer.prefab](../../Assets/08.Models/Characters/RedLancer/RedLancer.prefab)과 [RedLancer.fbx](../../Assets/08.Models/Characters/RedLancer/RedLancer.fbx)는 Sash21이다. 플레이어 검수 시 위 Variant를 사용한다. |
+
+[SHA-256 목록](red-lancer-spear23.sha256)에 저장소 루트 기준 70개 파일을 기록했다. Unity 모델 폴더와 메타, Blender 5종, 적용 스크립트 3개, 검수 HTML·확인 기록 2개·영상 4개를 포함한다. `04_review/spear23/PlayerModel_RedLancer.prefab`은 현재본과 GUID가 같은 **수정 전 보관본**이다. 재생성 순서는 [Player22](../../ArtSource/RedLancer/Modular/02_blender/Player22.cs.txt) → [Apply23](../../ArtSource/RedLancer/Modular/02_blender/Apply23.cs.txt) → [Adopt23](../../ArtSource/RedLancer/Modular/02_blender/Adopt23.cs.txt)다.
+
+**검증 범위** · [격리 플레이와 영상](../../ArtSource/RedLancer/Modular/04_review/spear23/index.html)에서 임시 교체한 모델의 창 공격·이동·실시간 물리를 확인했다. Sash22는 실행 중 적용해 촬영했고 같은 보정을 저장한 뒤 [재로드 검사](../../ArtSource/RedLancer/Modular/04_review/spear23/Saved.txt)까지 마쳤다. 저장본 재스폰과 실제 적 상대 판정은 남아 있다.
+
+**다음 검수** · 공격 2의 허리 천 교차, 왼손 이탈과 장갑 노출, 땋은 머리와 목 접촉, 달리기 접지부터 확인한다. 야간·실내·원거리 화면, 렌더링·물리 비용과 기존 캐릭터 회귀도 미검증이다. 사용자 미술 검수 및 정식 캐릭터 등록은 별도 대기 상태다. 이름·ID·전투 콘셉트는 확정하지 않았다.
+
+## 창 모션 검수
+
+[현재 작업 정본](#현재-작업-정본)의 채택 근거는 9번에 있다. 1~8번은 각 단계 당시의 기록이다.
+
+1. [Sash21 재임포트](../../ArtSource/RedLancer/Modular/04_review/spear22/fbx.json)에서 r18·기본 r08 해시 일치 확인 후 83본 부모, 메시 11개 좌표(최대 차이 0.0003 mm 미만), 천 438정점 합산 가중치를 대조했다. Sash21 SHA-256 `21F2B3CD9E2617EE143CB1A3CAE2A6A294D0ED5897692EBF215976600AD821BA`, FBX `AE00849BB356F6186E86E88B6C2AF712A9F855A5190CAD0A0E33444020042F46`. [Unity 검사](../../ArtSource/RedLancer/Modular/04_review/spear22/audit.txt)에서 Avatar 유효, 스킨 본·재질 누락 0, 바인드 원점 오차 최대 0.0004 mm 미만. [재촬영](../../ArtSource/RedLancer/Modular/02_blender/Latest22.cs.txt) 후 check21.py -- Latest로 검사한다.
+
+2. [Sash21 Unity](../../ArtSource/RedLancer/Modular/04_review/sash21/Latest.csv) → [Sash22 프리뷰](../../ArtSource/RedLancer/Modular/04_review/sash21/Sash22.csv)에서 동일 667면·105시점 의상 교차 4,925→2,490쌍, 발생 105→52시점, 장화 양쪽 0. 공격 2의 40%가 최악(486→435). [Blender 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Sash22.blend)과 [Unity 임시 메시](../../ArtSource/RedLancer/Modular/02_blender/Sash22.cs.txt)는 허벅지 옆만 최대 26 mm 옮겼고 고정 웨이트·밑단·물리는 유지했다. 대퇴골 가중치를 앞당긴 Fit은 총 7,983쌍으로 기각했다. 다른 캐릭터 임포트가 이어져 Play 보류. 이 단계에서는 Sash21을 유지했다.
+
+3. [Arin](../../ArtSource/RedLancer/Modular/04_review/spear22/Arin.csv)과 [RedLancer](../../ArtSource/RedLancer/Modular/04_review/spear22/Red.csv)에 [Player/Spear](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Spear/) 12종을 41시점씩 적용. 클립 경로·시각 492행 일치. 손목 간격 차이 최대 30.8 cm(전방 회피 7/40), 왼 무릎 내각 차이 최대 4.82°(걷기 30/40). 체형 차이 포함. 한 주기 정적 샘플로 KCC 접지·전환·판정은 미검증.
+
+4. 전용 창 전장 1.960 m. [플레이어 창 11종 231표본](../../ArtSource/RedLancer/Modular/04_review/spear22/Grip.csv) 중 대기·공격에서 왼손이 창 앞쪽 축 75 mm 이내인 26표본을 [분석](../../ArtSource/RedLancer/Modular/02_blender/measure22.py)했다. 파지점 8 mm 이동 시 [관절 중심과 축 거리](../../ArtSource/RedLancer/Modular/04_review/spear22/Contact.csv) 중앙값 오른손 19.9→14.0 mm, 왼손 37.9→38.4 mm. 왼손은 악화되어 채택 보류. 손가락 표면·판정 접촉을 뜻하지 않는다.
+
+5. [미등록 플레이어 검수 프리팹](../../Assets/08.Models/Characters/RedLancer/Danhong.prefab)은 Sash21 부모의 Variant다. [생성기](../../ArtSource/RedLancer/Modular/02_blender/Player22.cs.txt)는 기존 상시 파지 렌더러를 숨겨 회전 원본으로 사용하고, Weapon/Spear에서 오른손·등 소스 두 개와 WeaponSocketBinding, 창 앞쪽 1.064 m 길이의 MainWeapon 상자를 연결한다. 8 mm 파지 후보는 이 사본에만 적용했다. CharacterModelData, Animancer, PlayerEquipment 등은 [저장 결과](../../ArtSource/RedLancer/Modular/04_review/spear22/Player.txt) 참조. 캐릭터 정의·ID·선택 등록 없음. KCC·IK·장비 교체·공격 판정은 실제 스폰에서 재검증한다.
+
+6. [편집 모드 재검사](../../ArtSource/RedLancer/Modular/04_review/spear22/Socket.txt)에서 손·등 소스 2개와 공용 Resolver, 실제 골반 본·Avatar·Animancer 연결 확인. [공격 자세](../../ArtSource/RedLancer/Modular/04_review/spear22/PlayerAttack.png)는 제약 소스 위치를 수동 적용했다. T포즈 의상 뒷면을 측정해 등 소켓을 몸쪽으로 72 mm 옮겼다. 기존 툰 13종 보존. 다른 작업의 격리 Arin 세션은 사용하지 않았다. 실제 TPS 및 실내외 광원 재검수 대기.
+
+7. [사진 확대·동작별 수치 검수](../../ArtSource/RedLancer/Modular/04_review/spear22/index.html)에서 사진·데이터 51개 경로와 스크립트 문법을 확인했다. [Sash22 검수용 FBX 재임포트](../../ArtSource/RedLancer/Modular/04_review/spear22/fbx22.json)도 일치. Sash21 스킨 73,410정점·64,658삼각형·12슬롯(창 제외). 실제 드로우콜·물리 비용·LOD·회귀·원속도 영상 미수행. 다음에는 Editor 단독 사용 가능 시 격리 READY 확인 후 [물리 계측 후보](../../ArtSource/RedLancer/Modular/02_blender/LiveSpear22.cs.txt)를 검사한다. 모델 단독 고정 위치용으로 실제 KCC 이동과 구분하며 실행 전후 물리 꺼짐·켜짐과 실제 스폰을 별도 기록한다.
+
+8. [반장갑 구동 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Palm23.blend)은 Sash22에서 [장갑 외피](../../ArtSource/RedLancer/Modular/02_blender/palm23.py)만 손목부터 최대 2 mm 확장했다. Blender T포즈의 피부·장갑 교차 삼각형 쌍은 2,953→563. [기존 플레이어 사본](../../ArtSource/RedLancer/Modular/04_review/spear23/PlayerModel_RedLancer.prefab)과 메타 보관. Unity 동작 검수와 분리한다.
+
+9. [실시간 물리·TPS 검수와 30fps 영상 4개](../../ArtSource/RedLancer/Modular/04_review/spear23/index.html) · [공용 창 조준과 반장갑 적용](../../ArtSource/RedLancer/Modular/02_blender/Apply23.cs.txt) · [천 채택](../../ArtSource/RedLancer/Modular/02_blender/Adopt23.cs.txt). **플레이어 검수 정본은 [Danhong](../../Assets/08.Models/Characters/RedLancer/Danhong.prefab)**. 부모 RedLancer.prefab과 FBX는 Sash21 유지. Variant만 [Sash22](../../Assets/08.Models/Characters/RedLancer/Sash22.asset)·[Palm23](../../Assets/08.Models/Characters/RedLancer/Palm23.asset) 메시로 재정의했다. [재로드](../../ArtSource/RedLancer/Modular/04_review/spear23/Saved.txt)에서 Avatar 유효, 스킨 11개와 누락 본 0개 확인. 1~8번은 적용 전 과정을 기록한 것이다.
+
+- [셰이더](../../ArtSource/RedLancer/Modular/04_review/spear23/Toon.txt) 13개 지원, lilToon 8개·외곽선 5개 기존값 유지. [손](../../ArtSource/RedLancer/Modular/04_review/spear23/Hands.csv) 210시점 총 교차 637,970→178,142쌍. 중지 노출이 일부 남고 피부를 줄이는 시안은 총 교차가 늘어 기각했다. Arin 전용 맵을 공용 Humanoid_Player_AnimationSet으로 교체했다. 창 조준 +Z·손 소켓 회전 약 0.6도·보조 손 인식 거리 16cm를 적용했다. 기존 Arin 맵도 창 슬롯 자체는 같은 공용 세트를 참조했다.
+- [동시 실행](../../ArtSource/RedLancer/Modular/02_blender/Live23.cs.txt)과 [집계](../../ArtSource/RedLancer/Modular/04_review/spear23/Summary.csv)에서 원본 켬·Sash22 켬·Sash22 끔 의상 교차 9,064·4,543·4,237쌍, 장화 모두 0. 고정 위치 134시점, Sash22 켬 최악은 공격 2의 37.3%에서 453쌍. [영상 비교](../../ArtSource/RedLancer/Modular/02_blender/Film23.cs.txt)는 별도 재생으로 마찬가지로 기본 모델에 천만 바꾼다. 검수용 데이터는 손·천·본·판정 형상이고 실제 적 피해·관통 깊이는 미검증이다.
+- 격리 세션 20261221_190042_105 READY 후 [Raon 슬롯 임시 교체](../../ArtSource/RedLancer/Modular/02_blender/WearRaon23.cs.txt). Reine은 타이틀 직접 선택 불가. 인스턴스 전용 정의에 공용 창 기술과 장비를 연결했다. 임시 모델 교체와 입력 검증이며 정식 등록·진행 근거로 쓰지 않는다. RiverBasin4km에서 FootIK·KCC 연결, 머리와 천 실제 실행, 창 공격 1~3·강공격·스텝·중단 복귀 확인. 첫 TPS는 Sash21, 두 번째는 런타임 Sash22로 촬영 후 같은 정점 보정을 저장했다. 저장본 재스폰은 미수행. [계측](../../ArtSource/RedLancer/Modular/04_review/spear23/Trace.csv) 419개 전부 물리 두 개 실행. [판정 시작](../../ArtSource/RedLancer/Modular/04_review/spear23/RL23New-events.csv) 5시점 모두 창 표시. 세션 시작 중 기존 오류가 있었고 기록 기준 logMark 55 이후 추가 오류 0, 경고 1. STOPPED 확인.
+- [이동 검사](../../ArtSource/RedLancer/Modular/04_review/spear23/RL23New.json)에서 일반 보행 오른발 최대 37.9mm(6표본), [측면](../../ArtSource/RedLancer/Modular/04_review/spear23/RL23Foot.json)에서 창 달리기 45프레임의 지지 표본 없음. 속도·접지 튜닝 보류. 다음 검수는 공격 2 허리 고정부, 왼손 이탈, 땋은 머리와 목의 접촉, 스폰 후 적 상대 판정, 야간·실내·원거리, 물리 비용과 드로우콜·회귀다. 사용자 미술 검수 대기.
 
 ## Blender 작업 정본
 
@@ -22,12 +68,12 @@ RedLancer_Sash21.blend의 장비 착용 모델과 전용 창으로 정면·사�
 
 ## 허리 천 충돌
 
-- [현재 구동 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Sash21.blend)과 [모델 프리팹](../../Assets/08.Models/Characters/RedLancer/RedLancer.prefab)을 사용한다. 이전 구동 사본과 [수정 전 Unity 파일](../../ArtSource/RedLancer/Modular/04_review/sash21/base/)은 보존했다. 아래 6단계 설정은 이전 버전이다.
+- [Sash21 구동 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Sash21.blend)과 [부모 프리팹](../../Assets/08.Models/Characters/RedLancer/RedLancer.prefab)을 기준으로 작업했다. 이전 구동 사본과 [수정 전 Unity 파일](../../ArtSource/RedLancer/Modular/04_review/sash21/base/)은 보존했다. 아래 6단계 설정은 이전 버전이다.
 - 골반에 매달린 6본 한 줄을 왼쪽 대퇴골 기준 앞·중앙·뒤 9본씩 총 27본으로 바꿨다. 허리 매듭은 골반과 대퇴골 사이에서 가중치를 보간한다. Magica Cloth의 연속된 세 줄을 면으로 연결하고 가장자리 충돌을 사용한다. 골반·양쪽 허벅지·양쪽 종아리 캡슐 5개를 연결했다. 땋은 머리 설정은 유지했다.
 - 재생성은 [Blender 스크립트](../../ArtSource/RedLancer/Modular/02_blender/sash21.py)를 이전 RedLancer_Humanoid.blend에서 실행하고 -- 뒤에 내보낼 폴더를 준다. 기존 FBX의 메타와 재질을 보존해 [임포트](../../ArtSource/RedLancer/Modular/02_blender/Import21.cs.txt)와 [빌드](../../ArtSource/RedLancer/Modular/02_blender/Build21.cs.txt)를 적용한다. Unity 편집 모드에서 유효한 Avatar 51본, 누락 스킨 본 0개, 천 루트 3개와 충돌체 5개를 확인했다.
 - [수정 전 공격](../../ArtSource/RedLancer/Modular/04_review/sash21/BeforeDetail.png) · [1차 수정 공격](../../ArtSource/RedLancer/Modular/04_review/sash21/AfterDetail.png) · [1차 바깥쪽](../../ArtSource/RedLancer/Modular/04_review/sash21/AfterOuter.png). [정적 촬영](../../ArtSource/RedLancer/Modular/02_blender/Verify21.cs.txt)에서 대기·걷기·달리기·공격 1·공격 2 순으로 각 21시점을 기록하고 [교차 검사](../../ArtSource/RedLancer/Modular/02_blender/check21.py)로 천 가중치가 세 꼭짓점 모두 0.2를 초과하는 삼각형과 나머지 의상 중 천 가중치가 없는 삼각형, 장화를 비교한다. 가중치에 따라 검사 면 수가 달라지며 삼각형 쌍 수는 관통 깊이나 화면상 면적이 아니다.
 - [수정 전](../../ArtSource/RedLancer/Modular/04_review/sash21/Before.csv)과 [1차](../../ArtSource/RedLancer/Modular/04_review/sash21/After.csv) 비교 후 허리 고정부와 밑단 여유를 추가 조정했다. [최종 가중치의 오프라인 추정](../../ArtSource/RedLancer/Modular/04_review/sash21/Estimate.csv)은 1차 Unity BakeMesh 결과와 기준 자세에서 대퇴골·골반 변환을 최소제곱으로 복원해 새 정점에 적용했다. 창 공격 1의 45%에서 의상 교차는 286쌍에서 22쌍으로 줄었고 남은 쌍은 기준 자세 높이 90cm 이상 고정부에 모였다. 105시점 중 장화 교차는 7시점에서 0으로 감소했다. 다른 자세에서 의상 교차가 남는다.
-- 실시간 물리 미검증. 격리 세션은 타이틀에서 컴파일 대기 상태로 종료했다. 준비 전 검사는 자동 승인 검토가 거부했다. 이후 MCP 응답이 끊겨 최종 FBX 재촬영과 물리 검사가 남았다. 격리 Play가 READY인 경우에만 [물리 확인](../../ArtSource/RedLancer/Modular/02_blender/Live21.cs.txt)으로 구동 여부와 천 끝 위치를 기록한다. 실제 TPS에서 다리 벌리기, 두 번째 찌르기, 달리기 직후 방향 전환 때 천이 다리 안쪽에 걸리거나 뚫리는지 확인한다.
+- 최신 FBX 재촬영과 Sash22 실시간 비교는 [창 모션 검수](#창-모션-검수) 9번에 기록했다. 두 번째 찌르기에서 남은 교차와 급회전 중 걸림을 재검수한다.
 
 ## 툰 재질
 

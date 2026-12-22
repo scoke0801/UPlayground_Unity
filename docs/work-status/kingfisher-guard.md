@@ -1,11 +1,32 @@
-# 중앙마을 출신 검과 방패 캐릭터
+# 금휘(Geumhwi) · 중앙마을 출신 검방패 검사
+
+[동료 등록과 출전 검증](party-seven.md) · ID 16 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab)
+
+## 현재 작업 정본
+
+2026-12-21 사용자가 **KingfisherGuard r16**을 채택했다. 장비 포함 표시 76,766삼각형, Humanoid 52본 매핑과 스키닝, 검·방패 파지와 소켓, 의상·헤어 보조 본, MagicaCloth 3개, 외곽선 적용 6개를 포함한 lilToon 재질 20개까지가 채택 범위다. 다음 수정은 아래 해시를 확인한 뒤 **r17 사본**에서 시작한다.
+
+| 용도 | SHA-256 |
+|---|---|
+| [Blender 작업 정본](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Rig_r16.blend) | `cb3615bdb50b69b20a64f2f1a824f93196c5dfa4fac1371e68c573d814e5d57b` |
+| [Unity Humanoid FBX](../../Assets/08.Models/Characters/KingfisherGuard/R16/Guard.fbx) | `24a88407449c3a7154971237b4ede81abac89ac103d666db55b35af57747fa3f` |
+| [Unity 모델 정본](../../Assets/08.Models/Characters/KingfisherGuard/R16/Geumhwi.prefab) | `fa491b9dd8f835acc6d534d1820ee1cb130cc6328f1ac7ba3d0146ca39e9fa57` |
+| [묘령 정의의 격리 TPS 검사용 프리팹](../../Assets/08.Models/Characters/KingfisherGuard/R16/Review_MyoRyeong_R16.prefab) | `5032dc4352e305192069461748eb70e7d5be8d1ee25d8e76c321bc51651a27a0` |
+
+[R16 재질](../../Assets/08.Models/Characters/KingfisherGuard/R16/)은 [R15의 베이크 색상 맵 10장](../../Assets/08.Models/Characters/KingfisherGuard/R15/)을 참조한다. 두 폴더와 Unity `.meta`를 함께 보존한다. r14는 정지 외형·재질 기준, r15는 첫 Humanoid 비교본이다. 기존 생성·베이크 스크립트는 원래 경로에 덮어쓰므로 재사용 전에 출력 경로를 새 사본으로 바꾼다.
+
+[비교 사진과 측정표](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/index.html) · [검방패 공용 모션 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/Guard16.mp4) · [격리 TPS 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/TPS16.mp4)
+
+검사용 프리팹에는 검과 방패의 `MainWeapon`·`SubWeapon` 판정 상자를 저장했다. 정식 캐릭터 발급이나 플레이어 모델 주소 교체는 하지 않았다. 공격 회수 시 소매와 치맛단 교차, 걷기 접지, 장비 해제 시 맨손 자동 전환, 적 접촉과 피해 검증은 [후속 작업](#다음-세션-요청문)으로 남긴다.
+
+## 전신 원화 r002
 
 [사용자 채택 전신 정본 r002](../../ArtSource/KingfisherGuard/00_reference/r002/full.png)는 사용자 첨부 1번만 참조해 외곽선과 셀 명암을 강화했다. 부유한 중앙마을 출신을 비단 상인 가문의 딸로 해석했다. 붉은 비단과 옥 장신구, 검 가드와 원형 방패의 은행잎 문양은 정본의 특징이다. [생성 지시문](../../ArtSource/KingfisherGuard/00_reference/r002/prompt.txt)
 정본 SHA-256은 507337866CA33C8775F37F2D6CC6140918E0AAC4EA3F0370C3F2DE67938FAF0A.
 
-## 장비 포함 최적화·재질 r14 · 사용자 채택 작업 정본
+## 장비 포함 최적화·재질 r14 · 이전 정지 외형 정본
 
-2026-12-21 사용자 채택. 이후 리깅과 Unity 작업은 아래 r14 Blender 파일의 사본에서 시작한다. 전신 원화 r002, 몸체 r09, 감량 전 장비 조립 r12는 각 단계의 정본으로 보존한다. r13은 경량화 비교본이다. 이번 채택 범위는 Blender 외형과 재질까지다.
+2026-12-21 사용자가 Blender 외형과 재질을 채택했다. r15 리깅과 Unity 작업은 아래 r14 Blender 파일의 사본에서 시작했다. 전신 원화 r002, 몸체 r09, 감량 전 장비 조립 r12는 각 단계의 정본으로 보존한다. r13은 경량화 비교본이다.
 
 [같은 구도 비교 18쌍과 부위별 검사표](../../ArtSource/KingfisherGuard/Modular/04_review/finish-r14/index.html) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Finish_r14.blend) · [검사 기록](../../ArtSource/KingfisherGuard/Modular/04_review/finish-r14/audit.json) · [맵 베이크](../../ArtSource/KingfisherGuard/Modular/02_blender/bake14.py) · [법선과 재질 적용 및 재개방 검사](../../ArtSource/KingfisherGuard/Modular/02_blender/finish14.py)
 
@@ -13,14 +34,45 @@ r13의 24개 메시를 그대로 사용했다. 표시 76,766삼각형, 가려진
 
 면 사이 각도 45° 미만에서 끝점 법선 차이가 15°를 넘는 쌍을 집계했다. 두 면 공유 모서리는 724→24건으로 남은 것은 모두 검날이다. 평면 음영을 쓰는 폴리곤은 1,237→34개다. 세 면 이상이 만나는 모서리는 모든 면 쌍을 따로 계산해 525→457건이다. 머리카락 328, 의상 80, 양쪽 부츠 합계 12, 검 37쌍은 서로 다른 층까지 섞이지 않도록 보존했다. 원본 열린 경계와 좌표 기준 다중 접합 모서리 523개, UV 면적이 거의 없는 몸체 1,387면·머리 20면·의상 5면은 남아 있다. 퇴화·중복 삼각형은 0건이다.
 
-얼굴·머리·의상·부츠·검·방패의 2,048² 색상 맵 6장을 원래 해상도에서 국소 대비를 조정해 다시 베이크하고 파일에 내장했다. 재질 20개에 걸쳐 피부와 눈동자, 비단 능화문, 허리 옥 장식, 금속, 가죽 결 및 박음질 등을 Blender 노드로 조정했다. 근접 시 리본과 금장에 기존 색 번짐이 일부 보인다. 절차적 재질의 Unity용 변환과 최종 베이크, 리깅·동작 확인은 미수행이다.
+얼굴·머리·의상·부츠·검·방패의 2,048² 색상 맵 6장을 원래 해상도에서 국소 대비를 조정해 다시 베이크하고 파일에 내장했다. 재질 20개에 걸쳐 피부와 눈동자, 비단 능화문, 허리 옥 장식, 금속, 가죽 결 및 박음질 등을 Blender 노드로 조정했다. 근접 시 리본과 금장에 기존 색 번짐이 일부 보인다. 절차적 재질의 Unity용 변환과 최종 베이크, 리깅·동작 확인은 r15에서 진행했다.
+
+## r16 툰 셰이딩과 변형 개선 기록
+
+r14와 r15를 보존했다. 장비 포함 표시 76,766삼각형, humanScale 0.9458019다. [리그 생성기](../../ArtSource/KingfisherGuard/Modular/02_blender/rig16.py)는 r15 사본을 재구성하고 편 손을 r14에서 읽는다.
+
+- [재질과 보조 본 물리 설정](../../ArtSource/KingfisherGuard/Modular/02_blender/Toon16.cs.txt)은 r15 베이크 맵을 공유한다. lilToon 14개, 외곽선 적용 6개다. 피부, 머리와 옷, 금속의 명암 경계와 가장자리 빛을 달리했다. 머리·옷자락·소매에 MagicaCloth 3개와 가슴·양쪽 다리 충돌체 5개를 구성했다. 기본 Body는 파지 고정이고 FreeBody는 맨손용으로 비활성이다. 대체 몸체가 포함돼 파일과 메모리 비용은 늘었다.
+- [프리뷰 촬영](../../ArtSource/KingfisherGuard/Modular/02_blender/Capture16.cs.txt)과 [변형면 검사](../../ArtSource/KingfisherGuard/Modular/02_blender/audit16.py)를 순서대로 실행했다. 묘령과 동일한 5클립, 242프레임, 물리와 IK 끔. [교차 검사](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/intersection.csv)에서 부츠와 뒤 옷자락 최대 좌우 60·55→0·0쌍, 머리와 몸체 880→694쌍이다. 694쌍은 r14 정지 자세에서도 확인한 앞머리와 두피 부근의 교차다. 몸체와 의상은 평균 370→209쌍, 최대 770→619쌍이다. F195 공격 회수에서 팔·소매와 치맛단의 교차가 남았다. 검날과 몸체·방패, 양손 손잡이와 몸체, 머리와 의상의 교차는 0쌍을 유지했다.
+
+### r16 격리 TPS 검증
+
+[실제 플레이 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/TPS16.mp4) · [이동 로그](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/armed/frames.txt) · [공격·중단 로그](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/active/frames.txt) · [맨손 변형](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/digits.csv)
+
+격리 세션 `20261221_184353_155`의 RiverBasin4km에서 아린으로 시작했다. [검사용 조립](../../ArtSource/KingfisherGuard/Modular/02_blender/Bind16.cs.txt)과 [임시 등록](../../ArtSource/KingfisherGuard/Modular/02_blender/Wear16.cs.txt)으로 묘령의 정의를 사용했다. 시작 파티와 HUD 초상화, 정식 모델 주소, 무기 및 캐릭터 데이터는 변경하지 않았다. 검사용 모델에는 채집 도구·글라이더·전용 잔상이나 VFX를 이식하지 않았다.
+
+- 첫 입력에서 MainWeapon 그룹 누락으로 공격 2회 판정이 중단됐다. 검날과 방패를 기준으로 소켓 좌표계의 BoxCollider를 생성하고 CombatHitboxSet을 갱신했다. 일반 공격, 공격 중 방어 전환과 복귀, 검방패 달리기 2.63초·걷기 2.43초 재검사에서 새 오류·경고 0건이다. 공격 F248·249와 F288에 판정 활성, F290 방어, F302 대기 전환을 관측했다. 적 접촉과 피해량은 미검증이다.
+- TPS 영상은 원본 370프레임의 시각을 따라 재생 시간을 맞춘 두 구간이다. 평균 17.7·20.3fps를 30fps로 인코딩했다. 세 MagicaCloth의 실행과 유효성, FootIK 활성 및 강제 중지 해제를 확인했다. 걷기 F197 한쪽 신발 최저점은 모델 원점 아래 56.7mm다. 지면 침투 깊이와 발 미끄러짐은 추가 측정이 필요하다. 비활성 FreeBody에서 손가락 30본을 각각 12도 회전해 변형을 확인했다. 장비 해제와 맨손 메시 자동 교체는 미연결이다. 실제 조작감은 사용자 테스트 대기다.
+
+## r15 Humanoid 동작 비교본
+
+[비교 사진과 판정표](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/index.html) · [30fps 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/Guard15.mp4) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Rig_r15.blend) · [Unity 프리팹](../../Assets/08.Models/Characters/KingfisherGuard/R15/PlayerModel_KingfisherGuard.prefab) · [FBX](../../Assets/08.Models/Characters/KingfisherGuard/R15/Guard.fbx)
+
+r15 제작 당시 r14 원본의 SHA-256을 대조했다. r15 Blender SHA-256은 `830e70f58f10807e0db58729c32bbfdc5b1027228ce543e7439a7dfdbb6aeef2`, FBX는 `778c52d751f786a2fa7af2e9016896bd99331ef5d6ff348788694a24d3de7ee4`다. ArtSource와 Assets/08.Models는 로컬 Git 제외 경로다.
+
+- r14 마스크와 손 키를 보존한 사본에서 T 자세로 변경했다. FBX에는 마스크와 파지를 적용했다. Unity 프리팹에서 76,766삼각형, Avatar 유효, humanScale 0.9458019, 52본 매핑을 확인했다. 눈과 턱은 제외했다. 손가락은 양손 30본을 매핑했고 장비 파지를 유지하도록 손에 고정 스키닝했다. 개별 손가락 변형과 장비 해제는 미지원이다. 머리·뒤 옷자락·소매 보조 본 10개, SwordSocket과 ShieldSocket을 포함한다. 베이크한 색상 맵 10개와 URP Lit 20개를 적용했다. 광택과 금속도는 근사했다.
+- 실제 플레이어는 `Assets/03.Prefabs/Actor/Player/Player.prefab`, 검방패 기준은 `Models/PlayerModel_MyoRyeong.prefab`과 Sword_005·Shield_005다. 묘령 정의의 무기 2, AbilitySet_PlayerSwordShieldAttackData, GA_PlayerSwordShieldAttackData_Light_00, SwordShield.Light.00, Humanoid_SwordShield_Attack_1, Frank_RPG_Warrior_Combo01_1 순서다. 프리뷰에서만 묘령에게 같은 r15 장비를 맞췄다. 기존 모델과 무기, 공용 클립과 데이터는 보존했다.
+- Unity 프리뷰에서 대기, 걷기·달리기 각 2주기, 방어, 일반 1타, 대기 순으로 242프레임을 캡처했다. [변형면 교차](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/intersection.csv) 검사에서 F120 머리와 의상 2,327→0쌍, F160 검날과 몸체 432→0쌍, F196 검날과 방패 27→0쌍이다. 몸체와 의상 F195 최대 770쌍, 머리와 몸체 F113·135 최대 880쌍, 왼쪽 부츠와 옷자락 F187 최대 60쌍이 남는다. 내부 면과 경계 포함 수치다. [관절과 궤적](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/metrics.json)에서 스케일 보정 후 검 손 위치 차이는 F194 최대 145.4mm다. 판정 구간 0.4216763~0.5058083초 안에 F193 검 끝 최고 속도 표본이 있다.
+- 재현은 [베이크](../../ArtSource/KingfisherGuard/Modular/02_blender/bake15.py)를 r15 초기 사본에 실행한 뒤 [리그 생성](../../ArtSource/KingfisherGuard/Modular/02_blender/rig15.py), 새 FBX의 Humanoid 임포트와 Avatar15.cs.txt, Prefab15.cs.txt, [Capture15.cs.txt](../../ArtSource/KingfisherGuard/Modular/02_blender/Capture15.cs.txt), audit15.py, metrics15.py, report15.py 순서다. 리그 생성 시 r14에서 사본을 다시 쓰므로 추가 수정본을 보존한다. 촬영 중간 메시 파일은 정리했다.
 
 ## 다음 세션 요청문
+
+중앙마을 검방패 검사 KingfisherGuard의 [사용자 채택 정본 r16](#현재-작업-정본)과 SHA-256을 대조하고 r17 사본에서 시작해. r14·r15·r16과 공유 텍스처, 기존 플레이어·장비와 검방패 공용 모션을 보존해. 프리뷰 공격 회수 F195에서 소매와 치맛단의 교차를 줄이고, 격리 TPS 걷기 F197에서 지면과 신발의 실제 거리와 미끄러짐을 측정해 접지를 개선해. 장비 해제 시 맨손 전환과 적 접촉·피해를 검증해. 묘령 정의를 사용하는 검사용 프리팹과 정식 모델을 구분하고, 같은 구도의 비교 사진과 연속 영상으로 r16과 대조해.
+
+## 과거 요청 보관 · r15 시작 시 전달받은 요청
 
 ```text
 $uplayground-character-production
 
-중앙마을 검방패 검사 KingfisherGuard의 사용자 채택 정본 r14에서 스킬 6단계인 Unity 표준 Humanoid 제작과 프로젝트 대상 모션 비교를 진행해줘. 계획에 그치지 말고 실제 제작과 검증까지 진행해.
+중앙마을 검방패 검사 금휘(KingfisherGuard)의 사용자 채택 정본 r14에서 스킬 6단계인 Unity 표준 Humanoid 제작과 프로젝트 대상 모션 비교를 진행해줘. 계획에 그치지 말고 실제 제작과 검증까지 진행해.
 
 AGENTS.md, docs/wiki/world-art.md, docs/work-status/kingfisher-guard.md와 제작 스킬의 references/resources.md, references/review.md 중 Humanoid 제작과 대상 모션 비교 절을 먼저 확인해.
 

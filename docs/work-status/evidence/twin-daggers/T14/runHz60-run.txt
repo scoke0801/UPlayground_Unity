@@ -1,0 +1,2 @@
+PASS 562
+frequency 90 perFrame 3 teams 4 bones 84 vertices 17517

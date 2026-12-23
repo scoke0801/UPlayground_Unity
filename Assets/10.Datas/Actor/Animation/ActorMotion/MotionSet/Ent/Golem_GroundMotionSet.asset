@@ -1,0 +1,298 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Golem_GroundMotionSet
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 11400000, guid: fcd407e9a55bd824e8c5fada46d49a75, type: 2}
+  faceTravel: 1
+  groundRetreat: 1
+  walkStride:
+    speed: 2.08
+    stance: {x: 0.9791667, y: 0.47916666}
+    leftStance: {x: 0.47916666, y: 0.47916666}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 4.08
+    stance: {x: 0.010416667, y: 0.36458334}
+    leftStance: {x: 0.5104167, y: 0.36458334}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 38a90271895d5d84a3c2a9df8dbe0c8a, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 5359c91206985013a95c40416f45f86a, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: a2a52b75022253a4abf15ffbd9eaff2b, type: 2}
+    stride:
+      speed: 5.85
+      stance: {x: 0.03125, y: 0.3125}
+      leftStance: {x: 0.53125, y: 0.3125}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.85
+  sprintThresholds: {x: 4.284, y: 4.692}
+  maxStrideRate: 1.2
+  gaitThresholds: {x: 2.08, y: 2.392}
+  strideAcceleration: 9
+  strideBraking: 12
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Ent.Attack.1.01
+      Value: {fileID: 11400000, guid: f640fd662e68b444a848f4e1eff32032, type: 2}
+    - Key:
+        value: Ent.Attack.2.02
+      Value: {fileID: 11400000, guid: 2283b20ef89083442ac31b26d600c892, type: 2}
+    - Key:
+        value: Ent.Attack.3.03
+      Value: {fileID: 11400000, guid: 6adffb6946f5f7e43be76f3795ce78cf, type: 2}
+    - Key:
+        value: Ent.Attack.4.04
+      Value: {fileID: 11400000, guid: 9006cad6ec3dec348a2a4e37d8f1e634, type: 2}
+    - Key:
+        value: Golem.Attack.1.01
+      Value: {fileID: 11400000, guid: f640fd662e68b444a848f4e1eff32032, type: 2}
+    - Key:
+        value: Golem.Attack.2.02
+      Value: {fileID: 11400000, guid: 2283b20ef89083442ac31b26d600c892, type: 2}
+    - Key:
+        value: Golem.Attack.3.03
+      Value: {fileID: 11400000, guid: 6adffb6946f5f7e43be76f3795ce78cf, type: 2}
+    - Key:
+        value: Golem.Attack.4.04
+      Value: {fileID: 11400000, guid: 9006cad6ec3dec348a2a4e37d8f1e634, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Action.Dash
+      Value: {fileID: 11400000, guid: a3cbc88bc7245e56b284bca72d594150, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.B
+      Value: {fileID: 11400000, guid: 033e48a9bda75e9592ee64a8bfd580a6, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.F
+      Value: {fileID: 11400000, guid: a3cbc88bc7245e56b284bca72d594150, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.L
+      Value: {fileID: 11400000, guid: c2a517042c3755dcbc98e9eede1de5cd, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dash.R
+      Value: {fileID: 11400000, guid: 205cfe56463c5244b7e783732bca284f, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge
+      Value: {fileID: 11400000, guid: 99ab1654b57d58aea99f22fa6b6299a8, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.B
+      Value: {fileID: 11400000, guid: 7e3d4d5c10c85916afc1a42adb721b83, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.F
+      Value: {fileID: 11400000, guid: 99ab1654b57d58aea99f22fa6b6299a8, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.L
+      Value: {fileID: 11400000, guid: 1c03997b0cf45217b8dca7dd06331856, type: 2}
+    - Key:
+        _tagName: Motion.Action.Dodge.R
+      Value: {fileID: 11400000, guid: 0681fcd2928959ce88a955a8a6ae80dc, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: dbbf7a89844b5c688436d09dfb8d42e3, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 05cc60f043c05a3cb42257cdbced2d37, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 3173371074b4527dac1c0df677519e53, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 8f80757f0ab85051b63882809b3277a1, type: 2}
+    - Key:
+        _tagName: Motion.Air.Jump
+      Value: {fileID: 11400000, guid: f9d9a5a42f0da2b479ec641b64ac513d, type: 2}
+    - Key:
+        _tagName: Motion.Air.Land
+      Value: {fileID: 11400000, guid: dae935beb455cb84c8881364ce1dc622, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 4987a665ef4fa1d4cb885b7588061f66, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.Slow
+      Value: {fileID: 11400000, guid: c877cb23018cf1e4681dcf0e95e69b7e, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Stun
+      Value: {fileID: 11400000, guid: c3b145366994e2c4f99f70dcaf758e16, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Getup
+      Value: {fileID: 11400000, guid: fec85923c220a234588f92620dc69a74, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Knockdown.Getup
+      Value: {fileID: 11400000, guid: fec85923c220a234588f92620dc69a74, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.Slow.B
+      Value: {fileID: 11400000, guid: a426161c3cf07a3459959768c3bb6f1b, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.Slow.B.L45
+      Value: {fileID: 11400000, guid: 733ce38bfaa532c4a88670e283dfb7e1, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.Slow.B.R45
+      Value: {fileID: 11400000, guid: 53700b3178731264d8a1da38b8826aa8, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.Slow.F.L45
+      Value: {fileID: 11400000, guid: 03736c3cac6a17347890a428ffdc1f57, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.Slow.F.R45
+      Value: {fileID: 11400000, guid: 052432fe02c21ec4eb966dca3a14e2a9, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.Slow.F.L90
+      Value: {fileID: 11400000, guid: 4a71fa36957192c4ab51aea8a000ba51, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.Slow.F.R90
+      Value: {fileID: 11400000, guid: 025be136c13bb4e49863c3dbcc3e4ca2, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B
+      Value: {fileID: 11400000, guid: 3468cc66590962c41800b8302a2aab39, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B.L45
+      Value: {fileID: 11400000, guid: 2f85c960bbf8f9b4594a47934e355182, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B.R45
+      Value: {fileID: 11400000, guid: cfdac21311a00b647919ff4367b6879b, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.F.L45
+      Value: {fileID: 11400000, guid: 371e0f267ce285c4bad051373fb3eeef, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.F.R45
+      Value: {fileID: 11400000, guid: d7eb19a4d248d094b9b65fca598d3705, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.F.L90
+      Value: {fileID: 11400000, guid: 3db6581265700e94096458b959ffed0a, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.F.R90
+      Value: {fileID: 11400000, guid: fca9d4bed18cc664aa5ccb3887b2ad3a, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run.B
+      Value: {fileID: 11400000, guid: 6b480894755817040bc74256effaff0e, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run.B.L45
+      Value: {fileID: 11400000, guid: 818b48c61d06f0f4e8d4c056082f7a06, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run.B.R45
+      Value: {fileID: 11400000, guid: d9191562ae100c144abde43b33ef6a13, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run.F.L45
+      Value: {fileID: 11400000, guid: 30efc78fbeada85459141e7f54645b3e, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run.F.R45
+      Value: {fileID: 11400000, guid: cc7effc7109fbda44adfede44eb39620, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run.F.L90
+      Value: {fileID: 11400000, guid: bca30ed5f5fc4074f933fdca60198092, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run.F.R90
+      Value: {fileID: 11400000, guid: df876328bf50f294fbc87a85f5764c59, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Walking.F
+      Value: {fileID: 11400000, guid: be54416261151534cb2f0fef2fe4a2a3, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Running.F
+      Value: {fileID: 11400000, guid: d75cb7b122bbe0a489c1e00cd9a48a29, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Sprinting.F
+      Value: {fileID: 11400000, guid: 514488bcc33c8f148a4e87cb81ac0b58, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Walking.L45
+      Value: {fileID: 11400000, guid: 0cc977fabd7722a479d7ae6003c90be9, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Walking.R45
+      Value: {fileID: 11400000, guid: 1cea15bcb1a0f244eb8b853b4ecef1df, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Running.L45
+      Value: {fileID: 11400000, guid: dea10dca4316a82479bb0c22f756296a, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Running.R45
+      Value: {fileID: 11400000, guid: 9b554a99bd9a1724486e3cfdd632322f, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Sprinting.L45
+      Value: {fileID: 11400000, guid: bdce14759d5aa1945af0bd357c6f5738, type: 2}
+    - Key:
+        _tagName: Motion.Stop.Sprinting.R45
+      Value: {fileID: 11400000, guid: e3b890e23a8dc68428830ead3d9e8ac2, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Idle.L45
+      Value: {fileID: 11400000, guid: ea544e0e9184cbf4b895e4636ae77a4e, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Idle.R45
+      Value: {fileID: 11400000, guid: 2c8969363ae23d74cb7ae1d4830002a6, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Idle.L90
+      Value: {fileID: 11400000, guid: 5bb7964f59e6d344db8452c5715c62d1, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Idle.R90
+      Value: {fileID: 11400000, guid: d96ae4cb3984f69488f1f0ad7d793247, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Idle.180
+      Value: {fileID: 11400000, guid: 65d9a97b33ac0c34098a212a1bfaedcc, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Walk.L45
+      Value: {fileID: 11400000, guid: dc09f31eaf73a57479736a2a644a610c, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Walk.R45
+      Value: {fileID: 11400000, guid: 4bdc32afe796ced42abd088f491c1ea9, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Walk.L90
+      Value: {fileID: 11400000, guid: 4a4b09a7c4961c2468b9053e849dda3b, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Walk.R90
+      Value: {fileID: 11400000, guid: 8b289e125b926e24f982b9592c30d38e, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Walk.180
+      Value: {fileID: 11400000, guid: 9ac019df6596a004bac001eeb9b798e7, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Run.L45
+      Value: {fileID: 11400000, guid: c878264858842ad4fa17b5df9623259d, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Run.R45
+      Value: {fileID: 11400000, guid: d71b9c5e6b44ce141aaf5b410d7465c0, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Run.L90
+      Value: {fileID: 11400000, guid: 5a5480e467f4813458d360ed3d8e0645, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Run.R90
+      Value: {fileID: 11400000, guid: 8f1363d8b1e1eee4a9771068d2721b4e, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Run.180
+      Value: {fileID: 11400000, guid: 57dafdc2f6911844fa72ef2d66c63918, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Sprint.L45
+      Value: {fileID: 11400000, guid: e849638d1ce79f74cb6d4695c2ee90fb, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Sprint.R45
+      Value: {fileID: 11400000, guid: 572b616a6a45ef84c9ffda391c4a3c1c, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Sprint.L90
+      Value: {fileID: 11400000, guid: 8dff0ea373b44aa4c93e163d5d4990c6, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Sprint.R90
+      Value: {fileID: 11400000, guid: 3fbe39310cdbe7c4b8930a4121e4b42b, type: 2}
+    - Key:
+        _tagName: Motion.Turn.Sprint.180
+      Value: {fileID: 11400000, guid: 0777f902ad5f5a44491cd80c19aedae8, type: 2}

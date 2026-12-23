@@ -100,12 +100,7 @@ namespace UPlayGround.Animation
         public void Apply(float cycle, float duration, float limit)
         {
             if (!_toe || !_ankle || !_knee || !_hip) return;
-            Shift(Horizontal(_toe.position, cycle, duration, limit));
-        }
-
-        /// <summary>무릎을 굽혀 발을 월드 방향으로 옮긴다. 발목 회전은 유지한다.</summary>
-        public void Shift(Vector3 offset)
-        {
+            Vector3 offset = Horizontal(_toe.position, cycle, duration, limit);
             if (offset.sqrMagnitude < 1e-8f) return;
 
             // 원본 무릎이 굽은 평면에 두 뼈 길이로 만든 삼각형을 다시 놓는다.
@@ -254,7 +249,6 @@ namespace UPlayGround.Animation
         private bool _continuousGait;
         private int _footstepCycle;
         private StrideFoot _leftFoot, _rightFoot;
-        private FootGroundLift _groundLift;
         internal bool HasStrideFeet => _leftFoot.IsBound && _rightFoot.IsBound;
         internal bool HasTerrainStride => _terrainIK && _plantLimit > 0f;
         internal bool GroundMotionBlocked => _actor && _actor.ActorController && _actor.ActorController.GroundMotionBlocked;
@@ -737,10 +731,6 @@ namespace UPlayGround.Animation
                 _rightFoot.Bind(rig, false);
             }
 
-            _groundLift = default;
-            if (!_terrainIK && rig && rig.isHuman && _motionSet && _motionSet.maxFootLift > 0f)
-                _groundLift.Bind(rig, _motionSet.footSoleHeight);
-
             if (animancer.Animator != null)
                 animancer.Animator.applyRootMotion = true;
 
@@ -934,10 +924,6 @@ namespace UPlayGround.Animation
         {
             if (IsExternalPreviewActive || _simulationPaused)
                 return;
-
-            // 이벤트가 무기·손 위치를 읽기 전에 묻힌 발부터 올린다. 시체 자세는 렉돌이 맡는다.
-            if (_groundLift.IsBound)
-                _groundLift.Apply(_motionSet.maxFootLift, Time.deltaTime, _actor is IDamageable { } body && body.IsAlive());
 
             // Animancer(본) 평가가 끝난 이후 시점.
             if (_isPlayingMotionSet)

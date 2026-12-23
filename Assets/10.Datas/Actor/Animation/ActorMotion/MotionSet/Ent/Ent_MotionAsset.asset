@@ -52,8 +52,6 @@ MonoBehaviour:
   leftToePath: 
   rightToePath: 
   maxPlantCorrection: 0
-  maxFootLift: 0.35
-  footSoleHeight: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:

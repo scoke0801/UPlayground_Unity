@@ -43,8 +43,6 @@ MonoBehaviour:
   leftToePath: Armature/root/pelvis/thigh_l/calf_l/foot_l/ball_l
   rightToePath: Armature/root/pelvis/thigh_r/calf_r/foot_r/ball_r
   maxPlantCorrection: 0.18
-  maxFootLift: 0.25
-  footSoleHeight: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:

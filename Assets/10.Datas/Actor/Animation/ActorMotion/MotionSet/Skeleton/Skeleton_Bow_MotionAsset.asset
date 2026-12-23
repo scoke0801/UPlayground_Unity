@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 11400000, guid: 91f065285a9603b4ca92f75e5132cc32, type: 2}
   faceTravel: 0
+  groundRetreat: 0
   walkStride:
     speed: 1.60082
     stance: {x: 0.041667, y: 0.53125}
@@ -245,6 +246,7 @@ MonoBehaviour:
       extra:
       - left: {x: 0.270833, y: 0.506944}
         right: {x: 0.013889, y: 0.305556}
+  rigStrides: []
   referenceLegLength: 0.773532
   sprintSpeed: 6.32917
   sprintThresholds: {x: 4.6908, y: 5.212}
@@ -255,6 +257,8 @@ MonoBehaviour:
   leftToePath: 
   rightToePath: 
   maxPlantCorrection: 0.10829
+  maxFootLift: 0.25
+  footSoleHeight: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -262,6 +266,7 @@ MonoBehaviour:
     - Key:
         value: Skeleton.Bow.Attack.1.01
       Value: {fileID: 11400000, guid: f06a727f011aac1469787f45e9b3e4ad, type: 2}
+  motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:
     - Key:

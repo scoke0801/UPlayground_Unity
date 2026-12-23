@@ -299,6 +299,12 @@ namespace UPlayGround.Data.Actor.Animation
         public string rightToePath;
         [Min(0)] public float maxPlantCorrection;
 
+        [Header("발 묻힘 보정")]
+        [Tooltip("동작 중 지면 아래로 들어간 발을 올리는 최대 높이(m). 0이면 보정하지 않는다.")]
+        [Min(0)] public float maxFootLift;
+        [Tooltip("모델 원점에서 실제로 땅에 닿는 발바닥까지의 높이(m). 발바닥이 울퉁불퉁한 모델만 조정한다.")]
+        public float footSoleHeight;
+
         [Header("공격 모션")]
         [Tooltip("이 모션셋이 담당하는 공격 무기 타입입니다.")]
         public WeaponType attackWeaponType = WeaponType.NoWeapon;

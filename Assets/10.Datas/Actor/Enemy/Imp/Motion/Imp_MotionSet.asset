@@ -14,19 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
   faceTravel: 1
+  groundRetreat: 0
+  walkStride:
+    speed: 1.5
+    stance: {x: 0.08333, y: 0.46}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 3
+    stance: {x: 0.04167, y: 0.29}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
   maxStrideRate: 1.3
   gaitThresholds: {x: 1.8, y: 1.95}
   strideAcceleration: 12
   strideBraking: 18
-  walkStride:
-    speed: 1.5
-    stance: {x: 0.08333, y: 0.46}
-  runStride:
-    speed: 3
-    stance: {x: 0.04167, y: 0.29}
   leftToePath: Armature/root/pelvis/thigh_l/calf_l/foot_l/ball_l
   rightToePath: Armature/root/pelvis/thigh_r/calf_r/foot_r/ball_r
   maxPlantCorrection: 0.18
+  maxFootLift: 0.25
+  footSoleHeight: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:

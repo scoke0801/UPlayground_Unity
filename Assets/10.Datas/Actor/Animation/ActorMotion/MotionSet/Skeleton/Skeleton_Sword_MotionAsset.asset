@@ -14,19 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 1.671
     stance: {x: 0.072917, y: 0.4375}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
   runStride:
     speed: 3.553
     stance: {x: 0.03125, y: 0.270833}
-  maxStrideRate: 1.45
-  gaitThresholds: {x: 2.12, y: 2.4}
-  strideAcceleration: 17
-  strideBraking: 25
-  leftToePath: root/pelvis/thigh_l/calf_l/foot_l/ball_l
-  rightToePath: root/pelvis/thigh_r/calf_r/foot_r/ball_r
-  maxPlantCorrection: 0.09
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 11400000, guid: 1705ea73ac187f9bbceb193285860ce9, type: 2}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
   slotStrides:
   - slot:
       _tagName: Motion.Locomotion.Sprint
@@ -39,10 +43,19 @@ MonoBehaviour:
       extra:
       - left: {x: -0.041667, y: 0.229167}
         right: {x: 0.458333, y: 0.229167}
+  rigStrides: []
   referenceLegLength: 0.773532
   sprintSpeed: 6.2747
   sprintThresholds: {x: 4.2431, y: 4.7145}
-  sprintOverride: {fileID: 11400000, guid: 1705ea73ac187f9bbceb193285860ce9, type: 2}
+  maxStrideRate: 1.45
+  gaitThresholds: {x: 2.12, y: 2.4}
+  strideAcceleration: 17
+  strideBraking: 25
+  leftToePath: root/pelvis/thigh_l/calf_l/foot_l/ball_l
+  rightToePath: root/pelvis/thigh_r/calf_r/foot_r/ball_r
+  maxPlantCorrection: 0.09
+  maxFootLift: 0.25
+  footSoleHeight: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
   abilityMotions:
@@ -53,6 +66,7 @@ MonoBehaviour:
     - Key:
         value: Skeleton.Sword.Attack.2.02
       Value: {fileID: 11400000, guid: 8b7e29a7cad0d554785525d912324c33, type: 2}
+  motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:
     - Key:

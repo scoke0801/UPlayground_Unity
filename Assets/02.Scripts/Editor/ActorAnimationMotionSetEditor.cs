@@ -13,6 +13,8 @@ namespace UPlayGround.Data.Actor.Animation.Editor
         private SerializedProperty _attackAbilitySet;
         private SerializedProperty _abilityMotions;
         private SerializedProperty _motionSlots;
+        private SerializedProperty _maxFootLift;
+        private SerializedProperty _footSoleHeight;
 
         private void OnEnable()
         {
@@ -21,6 +23,8 @@ namespace UPlayGround.Data.Actor.Animation.Editor
             _attackAbilitySet = serializedObject.FindProperty("attackAbilitySet");
             _abilityMotions = serializedObject.FindProperty("abilityMotions");
             _motionSlots = serializedObject.FindProperty("motionSlots");
+            _maxFootLift = serializedObject.FindProperty("maxFootLift");
+            _footSoleHeight = serializedObject.FindProperty("footSoleHeight");
         }
 
         public override void OnInspectorGUI()
@@ -92,6 +96,11 @@ namespace UPlayGround.Data.Actor.Animation.Editor
                     }
                 }
             }
+
+            EditorGUILayout.Space(6f);
+            // 구획 제목은 필드의 Header가 그린다.
+            EditorGUILayout.PropertyField(_maxFootLift, new GUIContent("최대 발 올림 높이 (m)"));
+            EditorGUILayout.PropertyField(_footSoleHeight, new GUIContent("발바닥 높이 (m)"));
 
             EditorGUILayout.Space(6f);
             EditorGUILayout.LabelField("Motion Slot 목록", EditorStyles.boldLabel);

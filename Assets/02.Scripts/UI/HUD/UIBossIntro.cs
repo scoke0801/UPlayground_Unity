@@ -82,13 +82,15 @@ namespace UPlayGround.UI
         {
             float fade = _intro.returnSeconds;
             float black = fade > 0 ? 1 - Mathf.SmoothStep(0, 1, Mathf.Abs(remaining) / fade) : 0;
+            if (_intro.LeapSeconds > 0 && _intro.leap.openSeconds > 0)
+                black = Mathf.Max(black, 1 - Mathf.SmoothStep(0, 1, (_intro.EndTime - remaining) / _intro.leap.openSeconds));
             _cover.color = new Color(0,0,0,black);
             float appear = Mathf.SmoothStep(0, 1, (_intro.titleSeconds - remaining) / fade);
             _name.alpha = remaining > 0 ? appear : 0;
             bool impact = _intro.IsImpact(time);
             var w = impact ? _intro.impactWindow : _intro.cueWindow;
             var cue = impact ? MonsterIntro.Cue.Landing : _intro.cue;
-            bool visible = remaining > 0 && cue != MonsterIntro.Cue.None && time > w.x && time < w.y;
+            bool visible = remaining > 0 && !(impact && _intro.hideImpactCue) && cue != MonsterIntro.Cue.None && time > w.x && time < w.y;
             _effect.enabled = visible;
             if (!visible) return;
             _material.SetVector("_Points", new Vector4(start.x,start.y,end.x,end.y));

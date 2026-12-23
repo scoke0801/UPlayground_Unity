@@ -12,20 +12,98 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 48c829f4b3864e97a9c25bf96c3a1a3c, type: 3}
   m_Name: MonsterProfile_BossDarkKnight
   m_EditorClassIdentifier: 
+  grade: 2
+  level: 1
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 47d903ab4c13437798761e36896d61d4, type: 2}
+  abilitySet: {fileID: 11400000, guid: 2707c86e947d47dc84601bc0bbde14df, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: 11725f7061ba4733b2dd3bbfcd3a9517, type: 2}
   intro:
     clip: {fileID: 8993902097722301239, guid: 3e1648b64edb99f478697afc52ee9777, type: 3}
-    duration: 5.65
-    returnSeconds: 0.36
+    duration: 6.4
     holdSeconds: 2
-    idleBlendSeconds: 0.48
-    titleSeconds: 2.72
+    returnSeconds: 0.36
     presentation: {fileID: 4425624460580179489, guid: 1d6e94dc9735c5f43865e934010f4f13, type: 3}
+    titleSeconds: 2.72
     cue: 1
-    cueWindow: {x: 0.197, y: 0.46}
+    cueWindow: {x: 0.09268808, y: 0.40046307}
+    cueBone: 
     cueOrigin: {x: 0.04, y: 0.018, z: 1.78}
     cueSize: 0.96
     clipRange: {x: 0.34, y: 1}
+    clipCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.44
+        inSlope: 0
+        outSlope: 1.0432122
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.057514668
+        value: 0.5
+        inSlope: 1.0432122
+        outSlope: 0.287932
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.12002945
+        value: 0.518
+        inSlope: 0.287932
+        outSlope: 0.5622952
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.21606445
+        value: 0.572
+        inSlope: 0.5622952
+        outSlope: 0.6214511
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.31744003
+        value: 0.635
+        inSlope: 0.6214511
+        outSlope: 0.5509002
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.3900485
+        value: 0.675
+        inSlope: 0.5509002
+        outSlope: 0.08005249
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.45250747
+        value: 0.68
+        inSlope: 0.08005249
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
     stance: {fileID: 8993902097722301239, guid: 2121a68a8aefc624e9c8abdb5f8ab813, type: 3}
+    idleBlendSeconds: 0.48
     motionBone: root/pelvis
     plantedChains:
     - thigh_l
@@ -40,85 +118,391 @@ MonoBehaviour:
     contactOffset: {x: 0, y: 0.061, z: -0.012}
     contactWindow: {x: 0.395, y: 0.47, z: 0.69, w: 0.755}
     finale: {fileID: 8993902097722301239, guid: d8f77989597bd2d45abae397ee9df793, type: 3}
-    finaleStart: 0.46
-    finaleRange: {x: 0.42, y: 0.93}
-    finaleOffset: {x: 0, y: 0, z: -1.5}
-    strikeWindow: {x: 0.475, y: 0.573, z: 0.606, w: 0.805}
-    impactWindow: {x: 0.657, y: 0.773}
+    finaleStart: 0.45250747
+    finaleRange: {x: 0.45, y: 0.93}
+    finaleOffset: {x: 0, y: 0, z: -1.45}
+    finaleCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0.45250747
+        value: 0.45
+        inSlope: 0
+        outSlope: 0.30081475
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.58547974
+        value: 0.49
+        inSlope: 0.30081475
+        outSlope: 0.63258624
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.625
+        value: 0.515
+        inSlope: 0.63258624
+        outSlope: 0.78408
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6823921
+        value: 0.56
+        inSlope: 0.78408
+        outSlope: 0.75530267
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.70092773
+        value: 0.574
+        inSlope: 0.75530267
+        outSlope: 1.4680519
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.72272533
+        value: 0.606
+        inSlope: 1.4680519
+        outSlope: 0.05690195
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.75787306
+        value: 0.608
+        inSlope: 0.05690195
+        outSlope: 0.71387017
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.9147644
+        value: 0.72
+        inSlope: 0.71387017
+        outSlope: 1.6506506
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.96323013
+        value: 0.8
+        inSlope: 1.6506506
+        outSlope: 3.5355036
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0.93
+        inSlope: 3.5355036
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    finaleGrounded: 1
+    strikeDepth: 0.14
+    strikeWindow: {x: 0.562, y: 0.576, z: 0.605, w: 0.8}
+    impactWindow: {x: 0.72272533, y: 0.9089684}
+    hideImpactCue: 1
     frames:
     - time: 0
       cut: 0
-      position: {x: 1.68, y: 0.79, z: 1.77}
-      focus: {x: 0, y: 1.16, z: 0.12}
+      position: {x: 1.5, y: 0.95, z: 1.9}
+      focus: {x: 0, y: 1.2, z: 0.12}
       fov: 41
-    - time: 0.23
+    - time: 0.21606445
       cut: 0
-      position: {x: 0.77, y: 1.19, z: 1.86}
-      focus: {x: 0, y: 1.35, z: 0.17}
+      position: {x: 0.75, y: 1.2, z: 1.85}
+      focus: {x: 0, y: 1.36, z: 0.17}
       fov: 38
-    - time: 0.45
+    - time: 0.4504293
       cut: 0
-      position: {x: -0.16, y: 1.34, z: 1.65}
+      position: {x: 0.1, y: 1.34, z: 1.6}
       focus: {x: 0, y: 1.44, z: 0.19}
-      fov: 35
-    - time: 0.46
+      fov: 34
+    - time: 0.45250747
       cut: 1
-      position: {x: 1.85, y: 0.66, z: 2.6}
-      focus: {x: 0, y: 1.06, z: -0.4}
-      fov: 42
-    - time: 0.61
+      position: {x: 1.9, y: 0.5, z: 3.3}
+      focus: {x: 0, y: 1.1, z: -0.3}
+      fov: 44
+    - time: 0.6823921
       cut: 0
-      position: {x: 1.55, y: 0.64, z: 3.42}
-      focus: {x: 0, y: 1.5, z: 0.04}
-      fov: 50
-    - time: 0.625
+      position: {x: 1.8, y: 0.45, z: 3.5}
+      focus: {x: 0, y: 1.25, z: 0.1}
+      fov: 46
+    - time: 0.72272533
       cut: 0
-      position: {x: 1.52, y: 0.64, z: 3.46}
-      focus: {x: 0, y: 1.5, z: 0.04}
-      fov: 50
-    - time: 0.657
+      position: {x: 1.8, y: 0.42, z: 3.6}
+      focus: {x: 0, y: 0.75, z: 0.6}
+      fov: 43
+    - time: 0.7630086
       cut: 0
-      position: {x: 1.5, y: 0.66, z: 3.62}
-      focus: {x: 0, y: 0.81, z: 0.55}
-      fov: 39
-    - time: 0.665
+      position: {x: 1.85, y: 0.5, z: 3.8}
+      focus: {x: 0, y: 0.7, z: 0.65}
+      fov: 44
+    - time: 0.9030113
       cut: 0
-      position: {x: 1.5, y: 0.56, z: 3.66}
-      focus: {x: 0, y: 0.7, z: 0.55}
-      fov: 41
-    - time: 0.69
-      cut: 0
-      position: {x: 1.46, y: 0.66, z: 3.68}
-      focus: {x: 0, y: 0.73, z: 0.55}
-      fov: 40
-    - time: 0.8
-      cut: 0
-      position: {x: 1.09, y: 0.69, z: 3.38}
-      focus: {x: 0, y: 0.78, z: 0.48}
-      fov: 40
-    - time: 0.81
+      position: {x: 2.3, y: 1.15, z: 5.2}
+      focus: {x: 0, y: 0.75, z: 0.7}
+      fov: 47
+    - time: 0.9042155
       cut: 1
-      position: {x: 1.18, y: 0.7, z: 1.97}
-      focus: {x: 0, y: 1.14, z: 0.12}
+      position: {x: 1.18, y: 0.7, z: 2.2}
+      focus: {x: 0, y: 1, z: 0.15}
       fov: 39
-    - time: 0.915
-      cut: 0
-      position: {x: 0.78, y: 0.96, z: 1.69}
-      focus: {x: 0, y: 1.32, z: 0.12}
-      fov: 38
     - time: 1
       cut: 0
       position: {x: 0.37, y: 1.14, z: 1.47}
       focus: {x: 0, y: 1.42, z: 0.08}
       fov: 36
-  grade: 2
-  level: 1
-  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
-  breakGaugeData: {fileID: 11400000, guid: 47d903ab4c13437798761e36896d61d4, type: 2}
-  abilitySet: {fileID: 11400000, guid: 2707c86e947d47dc84601bc0bbde14df, type: 2}
-  combatDefensePolicy: {fileID: 0}
-  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
-  behaviorData: {fileID: 11400000, guid: 11725f7061ba4733b2dd3bbfcd3a9517, type: 2}
+    leap:
+      clip: {fileID: 1827226128182048838, guid: 0067bef4c9ebd5c4b8c17bdaee01a9e9, type: 3}
+      seconds: 2.6
+      clipCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0.03
+          inSlope: 0
+          outSlope: 0.44444445
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.27
+          value: 0.15
+          inSlope: 0.44444445
+          outSlope: 1.5333333
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.345
+          value: 0.265
+          inSlope: 1.5333333
+          outSlope: 0.5789474
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.44
+          value: 0.32
+          inSlope: 0.5789474
+          outSlope: 0.7499999
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.6
+          value: 0.44
+          inSlope: 0.7499999
+          outSlope: 0.909092
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.655
+          value: 0.49
+          inSlope: 0.909092
+          outSlope: 1.3999966
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.68
+          value: 0.525
+          inSlope: 1.3999966
+          outSlope: 0.5277779
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.86
+          value: 0.62
+          inSlope: 0.5277779
+          outSlope: 0.4285715
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0.68
+          inSlope: 0.4285715
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      airWindow: {x: 0.345, y: 0.675}
+      distance: 12
+      height: 3.6
+      heightCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 3.4
+          outSlope: 3.4
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.42
+          value: 0.93
+          inSlope: 0.9
+          outSlope: 0.9
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.62
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: -5.2
+          outSlope: -5.2
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      bodyHeight: 3.2
+      kneeRadius: 0.09
+      propGroundWindow: {x: 0.655, y: 0.68, z: 0.9, w: 0.98}
+      propGroundDepth: 0.06
+      headPitchLimit: 12
+      headLiftLimit: 55
+      openSeconds: 0.3
+      focusTracking: 0.9
+      frames:
+      - time: 0
+        cut: 0
+        position: {x: 1.1, y: 0.4, z: 4.6}
+        focus: {x: 0, y: 1.2, z: 0}
+        fov: 14
+      - time: 0.34
+        cut: 0
+        position: {x: 1.1, y: 0.4, z: 4.6}
+        focus: {x: 0, y: 1.2, z: 0}
+        fov: 12
+      - time: 0.6
+        cut: 0
+        position: {x: 1.2, y: 0.35, z: 4.1}
+        focus: {x: 0, y: 1.1, z: 0}
+        fov: 36
+      - time: 0.68
+        cut: 0
+        position: {x: 1.2, y: 0.32, z: 3.9}
+        focus: {x: 0, y: 0.75, z: 0.2}
+        fov: 40
+      - time: 1
+        cut: 0
+        position: {x: 1.1, y: 0.45, z: 3.5}
+        focus: {x: 0, y: 0.85, z: 0.1}
+        fov: 36
+    effects:
+    - time: 0.858
+      seconds: 0
+      prefab: {fileID: 0}
+      anchor: 1
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      sound: {fileID: 8300000, guid: 7f4bb31f06728be4ba0bed5c2641896c, type: 3}
+      volume: 0.7
+      shake: 0
+      shakeSeconds: 0
+    - time: 1.755
+      seconds: 1.5
+      prefab: {fileID: 4994997792314849709, guid: dc46cc66de2b3b541ba5a83f55511737, type: 3}
+      anchor: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 0.55
+      sound: {fileID: 8300000, guid: 5e94f3d51023c5446b59f52c71e0cade, type: 3}
+      volume: 1
+      shake: 0.16
+      shakeSeconds: 0.5
+    - time: 1.755
+      seconds: 1.6
+      prefab: {fileID: 0}
+      anchor: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 0.6
+      sound: {fileID: 8300000, guid: 55e46a78bf935ff4c840aa490b913026, type: 3}
+      volume: 0.6
+      shake: 0
+      shakeSeconds: 0
+    - time: 3.1
+      seconds: 2
+      prefab: {fileID: 3778203842990025747, guid: 800748e15009ef64b95cdf089b9b8749, type: 3}
+      anchor: 2
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      sound: {fileID: 8300000, guid: ac658941ecc169348be30099890f6477, type: 3}
+      volume: 0.9
+      shake: 0
+      shakeSeconds: 0
+    - time: 6.3199997
+      seconds: 1.6
+      prefab: {fileID: 2521093573611550828, guid: a6ec9cc678ef84a47b064ce777cdc086, type: 3}
+      anchor: 0
+      offset: {x: 0.05, y: 0.03, z: 1.6}
+      scale: 1
+      sound: {fileID: 8300000, guid: a4f782a1c0e956a43a4378998c08a6a8, type: 3}
+      volume: 1
+      shake: 0.3
+      shakeSeconds: 0.85
+    - time: 6.3199997
+      seconds: 1.6
+      prefab: {fileID: 4994997792314849709, guid: dc46cc66de2b3b541ba5a83f55511737, type: 3}
+      anchor: 0
+      offset: {x: 0.05, y: 0, z: 1.6}
+      scale: 0.55
+      sound: {fileID: 8300000, guid: 55e46a78bf935ff4c840aa490b913026, type: 3}
+      volume: 1
+      shake: 0
+      shakeSeconds: 0
   dropTable: {fileID: 0}
   recruitableAs: 0
   expReward: 600

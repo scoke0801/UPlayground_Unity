@@ -37,6 +37,9 @@ namespace UPlayGround
         private MonsterIntroPose _pose;
         private IMonsterIntroView _view;
         private GameObject _viewRoot;
+        private MonsterIntroEffects _effects;
+        private float _shakeScale;
+        private readonly System.Collections.Generic.List<Cloth> _pausedCloths = new();
 
         internal static bool TryPlay(MonsterActor actor, MonsterIntro intro)
         {
@@ -56,7 +59,19 @@ namespace UPlayGround
             player._actor = actor;
             player._intro = intro;
             player._animator = animator;
-            player._pose = new MonsterIntroPose(animator.transform, intro);
+            player._basis = actor.transform.rotation;
+            var path = MonsterIntroLeapPath.Resolve(actor.transform, intro);
+            // 기준 자세를 표본 추출하면 클립의 루트 곡선이 배치 위치와 회전을 덮어쓴다.
+            var model = animator.transform;
+            var placed = new Pose(model.localPosition, model.localRotation);
+            Vector3 scale = model.localScale;
+            player._pose = new MonsterIntroPose(model, intro, path);
+            model.SetLocalPositionAndRotation(placed.position, placed.rotation);
+            model.localScale = scale;
+            player._effects = new MonsterIntroEffects(actor.transform, intro.effects, path);
+            player.PauseCloths();
+            var settings = Svc.Settings?.Data;
+            player._shakeScale = settings == null ? 1f : settings.screenShake ? settings.cameraShakeScale : 0f;
             if (intro.presentation != null)
             {
                 player._viewRoot = Instantiate(intro.presentation);
@@ -64,7 +79,6 @@ namespace UPlayGround
                 player._view?.Bind(camera, intro, animator.transform, actor.Definition.displayName);
             }
             player._camera = camera;
-            player._basis = actor.transform.rotation;
             player._input = input;
             player._clock = clock;
             player._request = clock.Request(0f);
@@ -72,6 +86,24 @@ namespace UPlayGround
             RenderPipelineManager.beginCameraRendering += player.BeginCamera;
             RenderPipelineManager.endCameraRendering += player.EndCamera;
             return true;
+        }
+
+        // Cloth는 게임 시간으로만 움직여, 멈춘 동안에는 얼어붙은 천이 연출 자세의 얼굴과 몸을 덮는다.
+        private void PauseCloths()
+        {
+            foreach (var cloth in _animator.GetComponentsInChildren<Cloth>())
+            {
+                if (!cloth.enabled) continue;
+                cloth.enabled = false;
+                _pausedCloths.Add(cloth);
+            }
+        }
+
+        private void ResumeCloths()
+        {
+            foreach (var cloth in _pausedCloths)
+                if (cloth != null) cloth.enabled = true;
+            _pausedCloths.Clear();
         }
 
         private void LateUpdate()
@@ -105,7 +137,8 @@ namespace UPlayGround
                 _pose.Sample(time, _elapsed);
                 if (_viewRoot != null)
                 {
-                    _pose.ProjectCue(_camera, _basis, time, out Vector2 start, out Vector2 end);
+                    var frame = _intro.EvaluateCamera(_elapsed, _pose.LeapOffset(_elapsed), _shakeScale);
+                    _pose.ProjectCue(_camera, _basis, frame, time, out Vector2 start, out Vector2 end);
                     _view.Draw(time, _intro.EndTime - _elapsed, start, end);
                 }
             }
@@ -119,12 +152,14 @@ namespace UPlayGround
                 root.SetLocalPositionAndRotation(pose.position, pose.rotation);
                 root.localScale = scale;
             }
+            // 표본 추출이 바꾼 루트를 되돌린 뒤라야 접점이 실제 월드 좌표가 된다.
+            _effects.Advance(_elapsed, _pose.ContactPoint());
         }
 
         private void BeginCamera(ScriptableRenderContext context, Camera camera)
         {
             if (camera != _camera || _overridden || _elapsed >= _intro.EndTime) return;
-            var frame = _intro.Evaluate(_intro.PlaybackTime(_elapsed));
+            var frame = _intro.EvaluateCamera(_elapsed, _pose.LeapOffset(_elapsed), _shakeScale);
             Vector3 origin = transform.position;
             Vector3 point = origin + _basis * frame.position;
             Quaternion rotation = Quaternion.LookRotation(_basis * (frame.focus - frame.position));
@@ -163,6 +198,7 @@ namespace UPlayGround
             RenderPipelineManager.endCameraRendering -= EndCamera;
             RestoreCamera();
             _pose?.Restore();
+            _effects?.Release();
             _clock?.Release(_request);
             _input?.SetPlayerActionInputSuppressed(false);
             if (_viewRoot != null)
@@ -172,6 +208,8 @@ namespace UPlayGround
             }
             if (_animator != null && _actor != null && _actor.Animator != null)
                 _actor.Animator.GetAnimancerComponent()?.Evaluate(0f);
+            // 전투 자세로 되돌린 뒤 켜야 천이 연출 자세에서 튀어 오르지 않는다.
+            ResumeCloths();
             Destroy(this);
         }
     }
@@ -198,10 +236,17 @@ namespace UPlayGround
         private readonly Transform[] _bones;
         private readonly Pose[] _outgoing;
         private readonly Vector3[] _scales;
+        private readonly MonsterIntroLeapPath _leapPath;
+        private readonly Transform[] _groundBones;
+        private readonly float[] _groundClearance;
+        private readonly Transform _neck;
+        private readonly Transform _head;
+        private readonly Vector3 _headForward;
 
-        public MonsterIntroPose(Transform model, MonsterIntro intro)
+        public MonsterIntroPose(Transform model, MonsterIntro intro, MonsterIntroLeapPath leapPath)
         {
             _model = model;
+            _leapPath = leapPath;
             _intro = intro;
             if (intro.stance != null && intro.stance.length > 0 && intro.holdSeconds > 0)
             {
@@ -242,6 +287,14 @@ namespace UPlayGround
             _stance = new Pose(_motionBone.localPosition, _motionBone.localRotation);
             for (int i = 0; i < _legs.Length; i++)
                 _legPoses[i] = new Pose(_legs[i].localPosition, _legs[i].localRotation);
+            if (intro.LeapSeconds > 0 || intro.finaleGrounded)
+            {
+                var animator = model.GetComponent<Animator>();
+                FindGroundBones(animator, out _groundBones, out _groundClearance);
+                _neck = animator.GetBoneTransform(HumanBodyBones.Neck);
+                _head = animator.GetBoneTransform(HumanBodyBones.Head);
+                if (_head != null) _headForward = Quaternion.Inverse(_head.rotation) * model.forward;
+            }
             if (intro.steadyWeight <= 0 || string.IsNullOrEmpty(intro.steadyChain)) return;
             var end = _motionBone.Find(intro.steadyChain);
             if (end == null) return;
@@ -251,6 +304,28 @@ namespace UPlayGround
             _reference = new Quaternion[_upper.Length];
             intro.clip.SampleAnimation(model.gameObject, intro.clip.length * intro.steadyReference);
             for (int i = 0; i < _upper.Length; i++) _reference[i] = _upper[i].localRotation;
+        }
+
+        // 대기 자세에서 발이 바닥에 닿아 있을 때의 본 높이를 접지 기준으로 삼는다.
+        private void FindGroundBones(Animator animator, out Transform[] bones, out float[] clearance)
+        {
+            var found = new System.Collections.Generic.List<Transform>();
+            var heights = new System.Collections.Generic.List<float>();
+            void Add(HumanBodyBones id, float? radius)
+            {
+                var bone = animator.GetBoneTransform(id);
+                if (bone == null) return;
+                found.Add(bone);
+                heights.Add(radius ?? _model.InverseTransformPoint(bone.position).y);
+            }
+            Add(HumanBodyBones.LeftFoot, null);
+            Add(HumanBodyBones.RightFoot, null);
+            Add(HumanBodyBones.LeftToes, null);
+            Add(HumanBodyBones.RightToes, null);
+            Add(HumanBodyBones.LeftLowerLeg, _intro.leap.kneeRadius);
+            Add(HumanBodyBones.RightLowerLeg, _intro.leap.kneeRadius);
+            bones = found.ToArray();
+            clearance = heights.ToArray();
         }
 
         public void Restore()
@@ -279,9 +354,30 @@ namespace UPlayGround
             }
         }
 
-        public void ProjectCue(Camera camera, Quaternion basis, float time, out Vector2 start, out Vector2 end)
+        /// <summary>왼손이 칼날에 닿은 지점을 월드 좌표로 구한다. 소품이 없으면 모델 원점이다.</summary>
+        public Vector3 ContactPoint()
         {
-            var frame = _intro.Evaluate(time);
+            if (_base == null || _tip == null) return _model.position;
+            Vector3 axis = _tip.position - _base.position;
+            float along = 1f;
+            if (_contact != null && axis.sqrMagnitude > Mathf.Epsilon)
+            {
+                Vector3 touch = _contact.position + _model.TransformVector(_intro.contactOffset);
+                along = Mathf.Clamp01(Vector3.Dot(touch - _base.position, axis) / axis.sqrMagnitude);
+            }
+            return _base.position + axis * along;
+        }
+
+        public Vector3 LeapOffset(float elapsed)
+        {
+            if (elapsed >= _intro.LeapSeconds) return Vector3.zero;
+            Vector2 air = _intro.leap.airWindow;
+            return _leapPath.Evaluate(Mathf.InverseLerp(air.x, air.y, elapsed / _intro.leap.seconds), _intro.leap.heightCurve);
+        }
+
+        public void ProjectCue(Camera camera, Quaternion basis, MonsterIntro.Frame frame, float time,
+            out Vector2 start, out Vector2 end)
+        {
             Quaternion inverse = Quaternion.Inverse(Quaternion.LookRotation(frame.focus - frame.position));
             float focal = .5f / Mathf.Tan(frame.fov * Mathf.Deg2Rad * .5f);
             Vector2 Project(Vector3 point)
@@ -294,14 +390,7 @@ namespace UPlayGround
                 var toLocal = Quaternion.Inverse(basis);
                 start = Project(toLocal * (_base.position - _model.position));
                 // 빛은 별도 시간 보간 없이 손목 보정이 끝난 검과 장갑의 접점을 따른다.
-                Vector3 axis = _tip.position - _base.position;
-                float u = 1f;
-                if (_contact != null && axis.sqrMagnitude > Mathf.Epsilon)
-                {
-                    Vector3 touch = _contact.position + _model.TransformVector(_intro.contactOffset);
-                    u = Mathf.Clamp01(Vector3.Dot(touch - _base.position, axis) / axis.sqrMagnitude);
-                }
-                end = Project(toLocal * (_base.position + axis * u - _model.position));
+                end = Project(toLocal * (ContactPoint() - _model.position));
                 return;
             }
             Vector3 origin = _cueBone == null ? _intro.cueOrigin :
@@ -312,9 +401,14 @@ namespace UPlayGround
 
         public void Sample(float time, float elapsed)
         {
+            if (elapsed < _intro.LeapSeconds)
+            {
+                SampleLeap(elapsed);
+                return;
+            }
             // 카메라의 정규화 시간은 1에서 끝나지만 대기는 비배율 초 단위로 계속 진행한다.
             float blend = Mathf.Min(_intro.idleBlendSeconds, _intro.duration);
-            float idleTime = elapsed - (_intro.duration - blend);
+            float idleTime = elapsed - _intro.LeapSeconds - (_intro.duration - blend);
             if (_bones == null || idleTime < 0)
             {
                 SampleEntrance(time);
@@ -351,22 +445,79 @@ namespace UPlayGround
             }
         }
 
+        // 전투용 도약 클립은 몸을 깊게 숙여 정면 카메라에서 투구가 어깨 뒤로 사라진다.
+        private void RaiseHead(MonsterIntro.Leap leap)
+        {
+            if (_head == null || leap.headLiftLimit <= 0) return;
+            Vector3 right = _model.right;
+            Vector3 forward = Vector3.ProjectOnPlane(_head.rotation * _headForward, right);
+            float pitch = Vector3.SignedAngle(_model.forward, forward, right);
+            float lift = Mathf.Clamp(pitch - leap.headPitchLimit, 0, leap.headLiftLimit);
+            if (_neck != null)
+            {
+                lift *= .5f;
+                _neck.rotation = Quaternion.AngleAxis(-lift, right) * _neck.rotation;
+            }
+            _head.rotation = Quaternion.AngleAxis(-lift, right) * _head.rotation;
+        }
+
+        private void SampleLeap(float elapsed)
+        {
+            var leap = _intro.leap;
+            ResetFingers();
+            leap.clip.SampleAnimation(_model.gameObject, leap.clip.length * leap.clipCurve.Evaluate(elapsed / leap.seconds));
+            ApplyGrip();
+            RaiseHead(leap);
+            PinToGround(LeapOffset(elapsed));
+            Vector4 window = leap.propGroundWindow;
+            float progress = elapsed / leap.seconds;
+            if (window.w > 0)
+                LowerPropToGround(leap.propGroundDepth, Mathf.InverseLerp(window.x, window.y, progress)
+                    * (1 - Mathf.InverseLerp(window.z, window.w, progress)));
+        }
+
+        // 칼이 향한 방위는 그대로 두고 손목의 기울기만 바꿔 끝을 바닥에 댄다.
+        private void LowerPropToGround(float depth, float weight)
+        {
+            if (_tip == null || weight <= 0) return;
+            Transform wrist = _prop.parent;
+            Vector3 up = _model.up;
+            Vector3 arm = _tip.position - wrist.position;
+            float drop = Vector3.Dot(wrist.position - _model.position, up) + depth;
+            float reach = Mathf.Sqrt(Mathf.Max(0, arm.sqrMagnitude - drop * drop));
+            Vector3 direction = Vector3.ProjectOnPlane(arm, up).normalized * reach - up * drop;
+            var turn = Quaternion.FromToRotation(arm, direction);
+            wrist.rotation = Quaternion.Slerp(Quaternion.identity, turn, Mathf.SmoothStep(0, 1, weight)) * wrist.rotation;
+        }
+
+        private void PinToGround(Vector3 offset)
+        {
+            if (_groundBones == null) return;
+            // 클립의 골반 높이는 원본 체형 기준이라 그대로 쓰면 착지한 발이 뜬다.
+            // 가장 낮은 발이나 무릎을 바닥에 붙인 뒤 이동만 더한다.
+            float lowest = float.MaxValue;
+            for (int i = 0; i < _groundBones.Length; i++)
+                lowest = Mathf.Min(lowest, _model.InverseTransformPoint(_groundBones[i].position).y - _groundClearance[i]);
+            _motionBone.position += _model.TransformVector(offset + Vector3.down * lowest);
+        }
+
         private void SampleEntrance(float time)
         {
             ResetFingers();
             Vector2 range = _intro.clipRange;
-            float source = range.y > range.x ? Mathf.Lerp(range.x, range.y, time) : time;
+            bool hasCurve = _intro.clipCurve != null && _intro.clipCurve.length > 0;
+            float source = hasCurve ? _intro.clipCurve.Evaluate(time) : range.y > range.x ? Mathf.Lerp(range.x, range.y, time) : time;
             bool finale = _intro.finale != null && time >= _intro.finaleStart;
             if (finale)
             {
-                source = Mathf.Lerp(_intro.finaleRange.x, _intro.finaleRange.y,
-                    Mathf.InverseLerp(_intro.finaleStart, 1, time));
+                source = _intro.FinaleSource(time);
                 _intro.finale.SampleAnimation(_model.gameObject, _intro.finale.length * source);
             }
             else _intro.clip.SampleAnimation(_model.gameObject, _intro.clip.length * source);
             // 발 고정을 지정한 연출은 후반 클립의 이동과 골반 반동도 제거한다.
             // 손목과 검 끝을 맞추기 전에 다리의 위치 키와 회전 키를 함께 복원한다.
-            if (_legs is { Length: > 0 })
+            if (finale && _intro.finaleGrounded) PinToGround(_intro.finaleOffset);
+            else if (_legs is { Length: > 0 })
             {
                 _motionBone.SetLocalPositionAndRotation(_stance.position, _stance.rotation);
                 for (int i = 0; i < _legs.Length; i++)
@@ -413,7 +564,7 @@ namespace UPlayGround
             Transform wrist = _prop.parent;
             Vector3 arm = _tip.position - wrist.position;
             Vector3 up = _model.up;
-            float height = Vector3.Dot(wrist.position - _model.position, up);
+            float height = Vector3.Dot(wrist.position - _model.position, up) + _intro.strikeDepth;
             Vector3 forward = Vector3.ProjectOnPlane(_model.TransformPoint(_intro.cueOrigin) - wrist.position, up).normalized;
             // 손목에서 검 끝까지의 거리를 유지하며 바닥과 만나는 지점으로 내려찍는다.
             float swing = Mathf.InverseLerp(w.y, w.z, source);
@@ -421,8 +572,7 @@ namespace UPlayGround
             float angle = Mathf.Acos(Mathf.Clamp(-height / Mathf.Max(arm.magnitude, .001f), -1, 1));
             float pitch = Mathf.SmoothStep(0, angle, swing);
             Vector3 direction = up * Mathf.Cos(pitch) + forward * Mathf.Sin(pitch);
-            float release = Mathf.Lerp(_intro.finaleRange.x, _intro.finaleRange.y,
-                Mathf.InverseLerp(_intro.finaleStart, 1, _intro.impactWindow.y));
+            float release = _intro.FinaleSource(_intro.impactWindow.y);
             float blend = Mathf.InverseLerp(w.x, w.y, source) * Mathf.InverseLerp(w.w, release, source);
             var turn = Quaternion.FromToRotation(arm, direction);
             wrist.rotation = Quaternion.Slerp(Quaternion.identity, turn, Mathf.SmoothStep(0, 1, blend)) * wrist.rotation;

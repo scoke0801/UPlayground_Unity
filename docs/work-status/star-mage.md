@@ -4,6 +4,8 @@
 
 ## 현재 상태
 
+[Adult 몸체와 어깨, 팔 피부색 보정](adult-body-layers.md) · [봄의 착의와 의상 숨김 사진](evidence/adult-body-layers.html#Bom)
+
 **2026-12-21 사용자 지정으로 [Bom.prefab](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab)을 StarMage 제작 정본으로 확정했다.** 이후 작업은 Bom 프리팹과 수정할 의존 에셋을 복사해 시작한다. 기존 캐릭터와 별도로 등록했다.
 
 - [현재 외형](../../ArtSource/StarMage/04_review/shoulder-unity/after3.png) · [Unity 대기·공격 전후 비교](../../ArtSource/StarMage/04_review/shoulder-unity/index.html) · [Finish SHA-256 목록](star-mage-finish.sha256)

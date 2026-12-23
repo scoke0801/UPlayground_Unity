@@ -2,6 +2,29 @@
 
 [동료 등록과 출전 검증](party-seven.md) · ID 16 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab)
 
+## 얼굴의 가는 선 검증
+
+[Unity 프리뷰 6조건 비교](evidence/face-seams/geumhwi.png)에서 r16 `Body`의 얼굴 부분만 직교 정면 160×160으로 렌더링했다. 헤어를 제외하고 2배로 확대해 표시했다. `Fabric01.mat`이 읽는 R15 `Fabric01.png`는 2048×2048, DXT1, 밉 12단계다. 압축된 최상위 레벨만 복사해 밉맵을 없애자 코와 볼을 가로지르는 선이 사라졌다. 압축을 풀고 밉맵을 만들면 다시 나타났다. 외곽선을 끈 결과는 원본과 PNG 해시가 같았다. 검은 여백을 인접 색으로 채워도 일부 선이 남았다.
+
+[단홍의 같은 조건 비교](evidence/face-seams/danhong.png)에서도 `RL_head0`의 밉맵을 끄면 코와 턱을 따라 보이던 선이 사라졌다. 다른 캐릭터는 미검증이다.
+
+축소 단계에서 UV 조각 경계에 주변 색이 섞이는 현상과 일치한다. [제작 캐릭터 8명 적용 전후](evidence/face-seams/party.png)에서 각 인물의 왼쪽은 기존 설정, 오른쪽은 실제 재임포트 결과다. 아래는 2배 확대다. 플레이용 프리팹의 얼굴 메시와 재질을 분리해 같은 구도로 촬영했다. 금휘·청운·은설 등에서 코와 볼을 가로지르던 선이 사라졌다. 봄과 묵화는 차이가 작다.
+
+아래 경로는 Git 추적 밖인 `Assets/08.Models/Characters/` 기준이다. 복원하거나 다시 만들 때 해당 이미지의 Texture Importer에서 Generate Mip Maps를 끈다. 8개 모두 `.meta`의 `enableMipMap`만 0으로 바꾸고 Unity에서 `mipmapCount=1`을 확인했다.
+
+| 플레이용 모델 | 얼굴 기본 색상 이미지 |
+|---|---|
+| Cheongun | `HwandoSwordsman/Rig08/face.png` |
+| Geumhwi | `KingfisherGuard/R15/Fabric01.png` |
+| Woryeong | `TwinDaggers/head0.png` |
+| Danhong | `RedLancer/RL_head0.png` |
+| Yeohwa | `MoonOracle/R44/MO_16_0.png` |
+| Bom | `StarMage/Fine/9037a37e2e1a.jpg` |
+| Eunseol | `ArcherConcepts/T1.png` |
+| Mukhwa | `BlackPlum25/Polish25/BlackPlumHead25.png` |
+
+봄의 별도 얼굴 그림, 묵화의 음영 마스크, 의상·장비 텍스처는 유지했다. 임시 복사 비교는 실행 중인 품질 설정의 밉 제한이 달라 실패해 폐기했다. 실제 TPS에서 이동 중 눈과 속눈썹의 깜박임, 원거리 품질과 메모리 영향은 사용자 테스트 대기다.
+
 ## 현재 작업 정본
 
 2026-12-21 사용자가 **KingfisherGuard r16**을 채택했다. 장비 포함 표시 76,766삼각형, Humanoid 52본 매핑과 스키닝, 검·방패 파지와 소켓, 의상·헤어 보조 본, MagicaCloth 3개, 외곽선 적용 6개를 포함한 lilToon 재질 20개까지가 채택 범위다. 다음 수정은 아래 해시를 확인한 뒤 **r17 사본**에서 시작한다.

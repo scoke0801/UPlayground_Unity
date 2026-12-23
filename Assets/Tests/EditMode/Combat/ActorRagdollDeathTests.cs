@@ -98,8 +98,10 @@ namespace UPlayGround.Combat.Tests
                     Vector3 direction = cycle == 0 ? Vector3.right : Vector3.up;
                     Assert.That(actor.ApplyHitImpact(point, direction, 1f), Is.True);
                     Assert.That(actor.Mode, Is.EqualTo(RagdollMode.Impact));
+                    Assert.That(target.body.useGravity, Is.False);
                     Assert.That(actor.BeginDeath(point, direction, 1f), Is.True);
                     Assert.That(actor.Mode, Is.EqualTo(RagdollMode.Dead));
+                    Assert.That(target.body.useGravity, Is.True);
                     Assert.That(actor.Bones[0].body.isKinematic, Is.EqualTo(actor.AnchorRootOnDeath));
                     Assert.That(actor.Bones[1].body.isKinematic, Is.False);
                     if (cycle == 0)
@@ -144,8 +146,10 @@ namespace UPlayGround.Combat.Tests
                 type.GetField("_mode", Instance).SetValue(actor, RagdollMode.Impact);
                 source.localRotation = Quaternion.Euler(22f, 0f, 0f);
                 var expected = Quaternion.Inverse(source.localRotation);
+                body.rotation = Quaternion.Euler(80f, 0f, 0f);
                 type.GetMethod("StartDeathNow", Instance).Invoke(actor, null);
                 Assert.That(Quaternion.Angle(joint.targetRotation, expected), Is.LessThan(0.1f));
+                Assert.That(Quaternion.Angle(body.rotation, source.rotation), Is.LessThan(0.1f), "가려진 물리 자세에서 사망을 시작함");
 
                 source.localRotation = Quaternion.Euler(-60f, 0f, 0f);
                 type.GetMethod("LateUpdate", Instance).Invoke(actor, null);
@@ -251,6 +255,107 @@ namespace UPlayGround.Combat.Tests
                 actor.ResetToAnimated();
                 Assert.That(spine.angularDamping, Is.EqualTo(original));
                 Assert.That(hips.angularDamping, Is.EqualTo(original));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+                UnityEngine.Object.DestroyImmediate(settings);
+            }
+        }
+
+        [Test]
+        public void RepeatedHitKeepsVisiblePose()
+        {
+            var root = new GameObject("재피격 자세 검사");
+            try
+            {
+                var actor = root.AddComponent<ActorRagdoll>();
+                var body = root.AddComponent<Rigidbody>();
+                actor.EditorAssignProxy(root.transform, new List<RagdollBone> { new RagdollBone { body = body } });
+                var type = typeof(ActorRagdoll);
+                type.GetMethod("AllocateBoneState", Instance).Invoke(actor, null);
+                ((bool[])type.GetField("_dynamic", Instance).GetValue(actor))[0] = true;
+                ((Quaternion[])type.GetField("_animRot", Instance).GetValue(actor))[0] = Quaternion.identity;
+                body.rotation = Quaternion.Euler(0f, 80f, 0f);
+                body.linearVelocity = Vector3.right * 4f;
+                const float blend = 0.2f;
+                const float ceiling = 0.8f;
+                Quaternion visible = Quaternion.Slerp(Quaternion.identity, body.rotation, blend);
+
+                type.GetMethod("ResumeFromVisiblePose", Instance).Invoke(actor, new object[] { 0, blend / ceiling });
+
+                Quaternion resumed = Quaternion.Slerp(Quaternion.identity, body.rotation, ceiling);
+                Assert.That(Quaternion.Angle(visible, resumed), Is.LessThan(0.1f));
+                Assert.That(body.linearVelocity.x, Is.EqualTo(1f).Within(0.001f));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+            }
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void LegHitKeepsLegsPlantedOnlyOnGround(bool grounded)
+        {
+            const string path = "Assets/03.Prefabs/Actor/Monster/Monster_Imp.prefab";
+            GameObject root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var actor = root.GetComponent<ActorRagdoll>();
+                var motor = root.GetComponent<KinematicCharacterController.KinematicCharacterMotor>();
+                motor.GroundingStatus.IsStableOnGround = grounded;
+                var type = typeof(ActorRagdoll);
+                type.GetMethod("AllocateBoneState", Instance).Invoke(actor, null);
+                type.GetField("_ownMotor", Instance).SetValue(actor, motor);
+                type.GetField("_initialized", Instance).SetValue(actor, true);
+                RagdollBone leg = null;
+                foreach (RagdollBone bone in actor.Bones)
+                    if (leg == null && bone.region == RagdollRegion.Leg)
+                        leg = bone;
+
+                Assert.That(actor.ApplyHitImpact(leg.source.TransformPoint(leg.localCenter), Vector3.back, 1f), Is.True);
+
+                bool spineReacts = false;
+                foreach (RagdollBone bone in actor.Bones)
+                    spineReacts |= bone.region == RagdollRegion.Spine && !bone.body.isKinematic;
+                Assert.That(leg.body.isKinematic, Is.EqualTo(grounded));
+                Assert.That(spineReacts, Is.True);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [Test]
+        public void CorpseRestsOnlyAfterEveryBoneStaysSlow()
+        {
+            var root = new GameObject("조기 정지 검사");
+            var settings = ScriptableObject.CreateInstance<RagdollDeathSettingsSO>();
+            try
+            {
+                settings.settleDelaySeconds = 0.66f;
+                settings.restSpeed = 0.3f;
+                settings.restHoldSeconds = 0.2f;
+                var actor = root.AddComponent<ActorRagdoll>();
+                var body = root.AddComponent<Rigidbody>();
+                actor.EditorAssignProxy(root.transform, new List<RagdollBone> { new RagdollBone { body = body } });
+                var type = typeof(ActorRagdoll);
+                type.GetMethod("AllocateBoneState", Instance).Invoke(actor, null);
+                var rest = type.GetMethod("HasComeToRest", Instance);
+                bool Step() => (bool)rest.Invoke(actor, new object[] { settings, 0.15f });
+
+                Assert.That(Step() || Step(), Is.False);
+                type.GetField("_deadAge", Instance).SetValue(actor, 1f);
+                Assert.That(Step(), Is.False);
+                body.linearVelocity = Vector3.right;
+                Assert.That(Step(), Is.False);
+                body.linearVelocity = Vector3.zero;
+                Assert.That(Step(), Is.False);
+                Assert.That(Step(), Is.True);
+                settings.restSpeed = 0f;
+                Assert.That(Step(), Is.False);
             }
             finally
             {

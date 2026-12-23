@@ -6,7 +6,8 @@
     "UPlayGround.Data",
     "UPlayGround.Actor",
     "UPlayGround.Contracts",
-    "UPlayGround.MotionSet.Core"
+    "UPlayGround.MotionSet.Core",
+    "KinematicCharacterController"
   ],
   "includePlatforms": [
     "Editor"

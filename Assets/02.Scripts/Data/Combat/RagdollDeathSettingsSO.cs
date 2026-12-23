@@ -44,5 +44,11 @@ namespace UPlayGround.Data.Combat
         [Min(0.01f)] public float settleRampSeconds;
         [Tooltip("사지의 잔회전을 줄일 최종 각감쇠. 기본 각감쇠 이하면 추가 감쇠를 끈다.")]
         [Min(0f)] public float settledAngularDamping;
+
+        [Header("시체 조기 정지")]
+        [Tooltip("모든 본이 이 속도(m/s) 아래로 유지되면 시체를 정지시킨다. 0이면 프리팹의 정지 시간만 쓴다.")]
+        [Min(0f)] public float restSpeed;
+        [Tooltip("정지로 판정하기까지 저속이 이어져야 하는 시간(초).")]
+        [Min(0f)] public float restHoldSeconds;
     }
 }

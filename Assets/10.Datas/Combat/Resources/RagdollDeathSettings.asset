@@ -22,3 +22,5 @@ MonoBehaviour:
   settleSpeed: 1.2
   settleRampSeconds: 0.3
   settledAngularDamping: 18
+  restSpeed: 0.2
+  restHoldSeconds: 1

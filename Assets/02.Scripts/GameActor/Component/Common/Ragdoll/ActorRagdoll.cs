@@ -99,6 +99,8 @@ namespace UPlayGround.Components
         [Range(0.1f, 0.95f)] [SerializeField] private float _impactFalloff = 0.72f;
         [Tooltip("임팩트 중 포즈 추종 강도의 최저값. 낮을수록 출렁임이 크다.")]
         [Range(0f, 1f)] [SerializeField] private float _impactMinDrive = 0.05f;
+        [Tooltip("연타 시 회복 중이던 추종 강도를 이어받는 비율. 높을수록 덜 밀리지만 후반 타격의 반응이 약해진다.")]
+        [Range(0f, 1f)] [SerializeField] private float _impactDriveCarry = 0.5f;
         [Tooltip("같은 액터에 임팩트를 연속 적용하는 최소 간격(초).")]
         [Min(0f)] [SerializeField] private float _minImpactInterval = 0.06f;
 
@@ -127,16 +129,21 @@ namespace UPlayGround.Components
         private int _count;
         private Vector3[] _animPos;
         private Quaternion[] _animRot;
+        private Vector3[] _resumePos;
+        private Quaternion[] _resumeRot;
         private float[] _impactWeight;
         private float[] _impactAge;
+        private float[] _impactDriveStart;
         private float[] _blend;
         private float[] _inertia;
+        private float[] _chainInertia;
         private bool[] _dynamic;
         private int[] _graphDistance;
         private Queue<int> _bfsQueue;
         private RagdollMode _mode;
         private float _deadAge;
         private float _settleWeight;
+        private float _restAge;
         private float _pendingDelay;
         private float _lastImpactTime = -10f;
         private Vector3 _pendingPoint;
@@ -177,10 +184,14 @@ namespace UPlayGround.Components
             _count = _bones.Count;
             _animPos = new Vector3[_count];
             _animRot = new Quaternion[_count];
+            _resumePos = new Vector3[_count];
+            _resumeRot = new Quaternion[_count];
             _impactWeight = new float[_count];
             _impactAge = new float[_count];
+            _impactDriveStart = new float[_count];
             _blend = new float[_count];
             _inertia = new float[_count];
+            _chainInertia = new float[_count];
             _dynamic = new bool[_count];
             _graphDistance = new int[_count];
             _bfsQueue = new Queue<int>(_count);
@@ -253,7 +264,14 @@ namespace UPlayGround.Components
             if (_mode == RagdollMode.Off)
                 ActivateProxy(RagdollMode.Impact);
 
-            int hitIndex = FindNearestBone(worldPoint);
+            // 선 자세에서 다리까지 물리에 넘기면 체중을 받치던 발이 들려 몸 전체가 떠 보인다. 큰 몬스터는 타격이 대부분 다리에 닿는다.
+            bool plantLegs = _ownMotor != null && _ownMotor.GroundingStatus.IsStableOnGround;
+            int hitIndex = FindNearestBone(worldPoint, plantLegs);
+            if (hitIndex < 0 && plantLegs)
+            {
+                plantLegs = false;
+                hitIndex = FindNearestBone(worldPoint);
+            }
             if (hitIndex < 0)
                 return false;
 
@@ -261,17 +279,22 @@ namespace UPlayGround.Components
             Vector3 dir = direction.sqrMagnitude > 1e-6f ? direction.normalized : transform.forward;
             for (int i = 0; i < _count; i++)
             {
-                if (_graphDistance[i] < 0)
-                    continue;
-
                 RagdollBone bone = _bones[i];
-                float weight = Mathf.Pow(_impactFalloff, _graphDistance[i]) * bone.impactScale * Mathf.Clamp(strength, 0f, 1.5f);
-                if (weight < DynamicWeightCutoff)
-                    continue;
-
-                if (weight > _impactWeight[i])
-                    _impactWeight[i] = Mathf.Min(weight, 1f);
-                _impactAge[i] = 0f;
+                float weight = _graphDistance[i] < 0 || (plantLegs && bone.region == RagdollRegion.Leg) ? 0f
+                    : Mathf.Pow(_impactFalloff, _graphDistance[i]) * bone.impactScale * Mathf.Clamp(strength, 0f, 1.5f);
+                float visibleRatio = 1f;
+                if (weight >= DynamicWeightCutoff)
+                {
+                    // 매번 최저값으로 되돌리면 밀린 자세가 누적되고, 전부 이어받으면 긴 연타의 후반 반응이 사라진다.
+                    _impactDriveStart[i] = _impactWeight[i] > 0f
+                        ? Mathf.Lerp(_impactMinDrive, ComputeDriveStrength(i), _impactDriveCarry)
+                        : _impactMinDrive;
+                    _impactWeight[i] = Mathf.Max(_impactWeight[i], Mathf.Min(weight, 1f));
+                    _impactAge[i] = _dynamic[i] ? _impactBlendInSeconds : 0f;
+                    float ceiling = Mathf.Min(_impactWeight[i], bone.maxBlend);
+                    visibleRatio = ceiling > 0f ? Mathf.Clamp01(_blend[i] / ceiling) : 0f;
+                }
+                ResumeFromVisiblePose(i, visibleRatio);
             }
 
             RefreshBodyModes();
@@ -279,10 +302,40 @@ namespace UPlayGround.Components
             if (hit.body != null && !hit.body.isKinematic)
             {
                 float speed = _impactVelocity * Mathf.Clamp(strength, 0f, 1.5f) * hit.impactScale;
-                hit.body.AddForceAtPosition(dir * speed, worldPoint, ForceMode.VelocityChange);
+                // 연타마다 속도를 더하면 자세가 계속 밀려난다. 이미 같은 방향으로 움직이면 부족분만 채운다.
+                float current = Mathf.Max(0f, Vector3.Dot(hit.body.linearVelocity, dir));
+                // 다리에 맞은 충격을 상체가 대신 받을 때 먼 타격점을 쓰면 회전력이 과해지므로 본의 크기 안으로 제한한다.
+                Vector3 center = hit.source.TransformPoint(hit.localCenter);
+                Vector3 point = center + Vector3.ClampMagnitude(worldPoint - center, hit.hitRadius);
+                hit.body.AddForceAtPosition(dir * Mathf.Max(0f, speed - current), point, ForceMode.VelocityChange);
             }
             enabled = true;
             return true;
+        }
+
+        /// <summary>
+        /// 재피격한 본의 물리 자세를 지금 화면에 보이는 자세로 당긴다. 혼합으로 가려진 물리 자세를 그대로 두면
+        /// 혼합 비율이 다시 오를 때 몸이 튄다. 부모가 앞선 순서로 호출해야 관절 위치가 이어진다.
+        /// </summary>
+        private void ResumeFromVisiblePose(int index, float visibleRatio)
+        {
+            RagdollBone bone = _bones[index];
+            _resumePos[index] = _animPos[index];
+            _resumeRot[index] = _animRot[index];
+            if (!_dynamic[index] || bone.body == null)
+                return;
+
+            int parent = bone.parentIndex;
+            _resumeRot[index] = Quaternion.Slerp(_animRot[index], bone.body.rotation, visibleRatio);
+            if (parent >= 0)
+            {
+                Vector3 offset = Quaternion.Inverse(_animRot[parent]) * (_animPos[index] - _animPos[parent]);
+                _resumePos[index] = _resumePos[parent] + _resumeRot[parent] * offset;
+            }
+            bone.body.position = _resumePos[index];
+            bone.body.rotation = _resumeRot[index];
+            bone.body.linearVelocity *= visibleRatio;
+            bone.body.angularVelocity *= visibleRatio;
         }
 
         /// <summary>사망 시체 렉돌을 시작한다. 지연 시간 동안은 사망 애니메이션이 계속 재생된다.</summary>
@@ -350,8 +403,30 @@ namespace UPlayGround.Components
             }
 
             Physics.SyncTransforms();
+            CacheChainInertia();
+            // 모션 자세에는 이미 중력을 버티는 힘이 들어 있다. 피격 중에 또 적용하면 수평으로 뻗은 목과 몸통이 처진다.
+            SetGravity(false);
             _mode = mode;
             enabled = true;
+        }
+
+        /// <summary>
+        /// 관절이 실제로 끌고 가는 하위 본 전체의 관성을 구한다. 키네마틱 강체의 inertiaTensor는 크기와 무관하게 1이라
+        /// 그 값만 쓰면 큰 리그의 몸통이 모션으로 돌아오지 못한다. 1은 작은 본의 기존 추종 강도를 지키는 하한으로 남긴다.
+        /// </summary>
+        private void CacheChainInertia()
+        {
+            Array.Clear(_chainInertia, 0, _count);
+            for (int i = 0; i < _count; i++)
+            {
+                Rigidbody body = _bones[i].body;
+                if (body == null)
+                    continue;
+
+                Vector3 center = body.worldCenterOfMass;
+                for (int joint = i; joint >= 0; joint = _bones[joint].parentIndex)
+                    _chainInertia[joint] += _inertia[i] + body.mass * (center - _animPos[joint]).sqrMagnitude;
+            }
         }
 
         private void CacheSpineLimits()
@@ -399,11 +474,14 @@ namespace UPlayGround.Components
 
         private void StartDeathNow()
         {
+            bool interruptsImpact = _mode == RagdollMode.Impact;
             if (_mode == RagdollMode.Off || _mode == RagdollMode.DeathPending)
                 ActivateProxy(RagdollMode.Dead);
 
             _mode = RagdollMode.Dead;
             _deadAge = 0f;
+            _restAge = 0f;
+            SetGravity(true);
             // 골반이 액터 루트에서 멀어져도 움직이는 스킨의 범위를 다시 계산한다.
             for (int i = 0; _skins != null && i < _skins.Length; i++)
             {
@@ -417,6 +495,9 @@ namespace UPlayGround.Components
                 SetSpineLimits(s_deathSettings.spineLimitDegrees);
             // 첫 물리 스텝 전에 목표를 확정한다. 이후 Die 모션과 직전에 쓴 물리 자세를 다시 추종하지 않는다.
             CaptureAnimatedPose();
+            // 피격 도중 죽으면 혼합으로 가려진 물리 자세가 짧은 사망 혼합 동안 한꺼번에 드러난다. 보이던 자세에서 쓰러지게 한다.
+            if (interruptsImpact)
+                MoveBodiesToCapturedPose();
             WriteJointTargets();
             for (int i = 0; i < _count; i++)
             {
@@ -445,6 +526,19 @@ namespace UPlayGround.Components
                     dir * (_deathImpulse * (1f - _deathBodyShare)), _pendingPoint, ForceMode.VelocityChange);
             }
             enabled = true;
+        }
+
+        private void MoveBodiesToCapturedPose()
+        {
+            for (int i = 0; i < _count; i++)
+            {
+                Rigidbody body = _bones[i].body;
+                if (body == null)
+                    continue;
+
+                body.position = _animPos[i];
+                body.rotation = _animRot[i];
+            }
         }
 
         private void DeactivateProxy()
@@ -542,6 +636,11 @@ namespace UPlayGround.Components
 
             if (_mode == RagdollMode.Dead && _settleWeight < 1f)
                 UpdateSettling(s_deathSettings, Time.fixedDeltaTime);
+            if (_mode == RagdollMode.Dead && HasComeToRest(s_deathSettings, Time.fixedDeltaTime))
+            {
+                FreezeCorpse();
+                return;
+            }
 
             for (int i = 0; i < _count; i++)
             {
@@ -580,6 +679,38 @@ namespace UPlayGround.Components
 
             _settleWeight = Mathf.Clamp01(_settleWeight + dt / Mathf.Max(0.01f, settings.settleRampSeconds));
             SetAngularDamping(Mathf.Lerp(_bodyAngularDrag, settings.settledAngularDamping, _settleWeight));
+        }
+
+        /// <summary>모든 본이 느려진 상태가 이어졌는지 판정한다. 큰 리그는 멈춘 뒤에도 접촉과 관절 제한이 다퉈 떨리므로 일찍 정지시킨다.</summary>
+        private bool HasComeToRest(RagdollDeathSettingsSO settings, float dt)
+        {
+            if (settings == null || settings.restSpeed <= 0f
+                || _deadAge < Mathf.Max(settings.settleDelaySeconds, _deathBlendSeconds))
+                return false;
+
+            float speedSquared = settings.restSpeed * settings.restSpeed;
+            for (int i = 0; i < _count; i++)
+            {
+                Rigidbody body = _bones[i].body;
+                if (body != null && body.linearVelocity.sqrMagnitude >= speedSquared)
+                {
+                    _restAge = 0f;
+                    return false;
+                }
+            }
+
+            _restAge += dt;
+            return _restAge >= settings.restHoldSeconds;
+        }
+
+        private void SetGravity(bool enabled)
+        {
+            for (int i = 0; i < _count; i++)
+            {
+                Rigidbody body = _bones[i].body;
+                if (body != null)
+                    body.useGravity = enabled;
+            }
         }
 
         private void SetAngularDamping(float damping)
@@ -691,7 +822,8 @@ namespace UPlayGround.Components
         {
             float strength = ComputeDriveStrength(index);
             float omega = 2f * Mathf.PI * _driveFrequency;
-            float inertia = _inertia[index];
+            // 사망 자세의 늘어짐은 기존 조정값을 유지하고, 모션으로 돌아와야 하는 피격에만 하위 본 관성을 반영한다.
+            float inertia = _mode == RagdollMode.Dead ? _inertia[index] : _chainInertia[index];
             return new JointDrive
             {
                 positionSpring = inertia * omega * omega * strength,
@@ -709,7 +841,7 @@ namespace UPlayGround.Components
             }
 
             float t = Mathf.Clamp01(_impactAge[index] / _impactDuration);
-            return Mathf.Lerp(_impactMinDrive, 1f, t * t);
+            return Mathf.Lerp(_impactDriveStart[index], 1f, t * t);
         }
 
         private void RefreshBodyModes()
@@ -742,7 +874,7 @@ namespace UPlayGround.Components
             }
         }
 
-        private int FindNearestBone(Vector3 worldPoint)
+        private int FindNearestBone(Vector3 worldPoint, bool skipLegs = false)
         {
             int best = -1;
             float bestDistance = float.MaxValue;
@@ -751,6 +883,7 @@ namespace UPlayGround.Components
                 RagdollBone bone = _bones[i];
                 if (bone.source == null || bone.body == null
                     || (bone.parentIndex < 0 && (_mode == RagdollMode.Impact || _anchorRootOnDeath))
+                    || (skipLegs && bone.region == RagdollRegion.Leg)
                     || (_mode == RagdollMode.Impact && bone.impactScale <= 0f))
                     continue;
 

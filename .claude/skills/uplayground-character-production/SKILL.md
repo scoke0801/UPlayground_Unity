@@ -33,7 +33,8 @@ Astra로 단순 소품은 바로 생성해도 된다. 움직이는 신규 캐릭
 
 1. **T포즈 몸체**에 뼈대를 맞추고 스킨 가중치를 설정한다. 팔 들기·팔꿈치 굽히기·쪼그리기·몸통 비틀기를 연속 재생한다. 관절이 꺼지거나 피부가 따라오지 않으면 본 위치·면 흐름·가중치를 고치고 같은 동작을 다시 본다.
 2. **두상과 헤어**는 몸체 동작을 확인한 뒤 각각 따로 생성한다. 두상을 목에 맞추고 헤어를 두상에 얹는다. 고개를 돌리고 숙일 때 목 경계가 벌어지거나 모발이 두피에서 뜨지 않는지 확인한다.
-3. **언더레이어 → 겉옷 → 장비** 순으로 한 겹씩 맞춘다. [레이어별 착탈 검수](references/production.md#레이어별-착탈-검수)를 각 단계에서 수행한다. 의상을 모두 끄면 같은 리그에서 온전한 맨몸이 보여야 한다.
+3. 착의 순서는 **맨몸 → 속옷 → 의상 한 겹 이상 → 필요 시 장비**다. 먼저 맨몸에 [캐릭터별 속옷](references/production.md#캐릭터별-속옷-제작)을 맞춘다. 원화에 어울리는 속옷 단독 시안을 ImageGen으로 만들고 Tripo로 모델을 생성해 같은 리그에 연결한다.
+4. [의상 구조와 겹 순서](references/production.md#의상-구조와-겹-순서)를 부위별로 정하고 안쪽부터 한 겹씩 맞춘다. 의상 수와 순서는 복식에 따라 달라진다. 한 겹을 추가하거나 교체할 때마다 [레이어별 착탈 검수](references/production.md#레이어별-착탈-검수)를 수행한다. 의상만 모두 벗기면 속옷이, 속옷까지 벗기면 온전한 맨몸이 복원되어야 한다.
 
 ## 제작 단계 선택
 
@@ -82,13 +83,13 @@ Blender는 `ArtSource/RedLancer/Modular/02_blender/` 아래 구동 정본 `RedLa
 
 봄(StarMage)은 `docs/work-status/star-mage.md`의 현재 상태와 해시 목록을 확인하고 제작 정본 `Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab`과 수정 대상 에셋의 사본에서 시작한다. `ArtSource/StarMage/02_blender/StarMage_Silk_Humanoid.blend`는 몸체·리깅 원본이다. 이후 수정한 한복 메시와 손목 재질, 치마 물리와 지팡이 연결은 Unity 정본을 기준으로 보존한다. `StarMage_TPose_Dressed.blend`는 3단계 의상 조립 당시의 정본이며 같은 이름의 GLB는 외형 비교용이다.
 
-## 검은 매화 전용 시작점
+## 묵화(검은 매화) 전용 시작점
 
 검은 매화 작업에서는 `docs/work-status/black-plum.md`의 현재 상태·인게임 액터 발급·여성형 Humanoid 기준을 확인한다. 다른 캐릭터는 공통 작업 순서로 이동한다.
 
 - 조형과 동작은 `Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/PlayerModel_BlackPlum25.prefab`에서 시작한다. Arin 체격과 전용 `Silk11_Rear.asset` 연결부 수정까지 포함한다. Tall은 기존 체격 사본이고 상위 `BlackPlum25_Sway.prefab`은 재조립 입력이다. 초기 전달 프롬프트와 파일 수정 시각으로 정본을 바꾸지 않는다.
 - 외형 비교에는 같은 모델 폴더의 `Lite25/BlackPlum25_Lite.prefab`을 쓴다. 전신과 헤어 조형은 사용자 검수를 통과했다. 변경 전 현행본도 나란히 둔다. 후면은 `ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/RearJoin.png`와 `RearJoinSide.png` **오른쪽**을 기준으로 한다.
-- 실제 플레이어는 `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_BlackPlum.prefab`이다. 부모 정본과 전용 정의를 유지한다. Arin 임시 교체 실험과 ID 14 해금 검증을 분리한다.
+- 실제 플레이어는 `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab`이다. 부모 정본과 전용 정의를 유지한다. Arin 임시 교체 실험과 ID 14 해금 검증을 분리한다.
 
 ## 공통 작업 순서
 

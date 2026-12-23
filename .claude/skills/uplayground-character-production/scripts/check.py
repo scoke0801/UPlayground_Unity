@@ -19,9 +19,9 @@ h = models / "Sway25/Humanoid"
 rear = h / "Silk11_Rear.asset"
 shared = h.parent / "Silk11.asset"
 base = h / "PlayerModel_BlackPlum25.prefab"
-variant = Path("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_BlackPlum.prefab")
+variant = Path("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab")
 party = Path("Assets/10.Datas/Party")
-definition = party / "PlayerCharacters/PlayerCharacterDefinition_BlackPlum.asset"
+definition = party / "PlayerCharacters/PlayerCharacterDefinition_Mukhwa.asset"
 icons = Path("Assets/04.Images/UI/Portrait")
 groups = Path("Assets/AddressableAssetsData/AssetGroups")
 errors = []
@@ -89,31 +89,33 @@ check("m_VertexCount: 17524\n" in mesh, "뒷머리 정점")
 check(hashlib.sha256(mesh.encode()).hexdigest() ==
       "83427e7f7a2ab86a82489a2185a5b39d40d5abad4eeee86b67d7c457e51419b0", "뒷머리 기준 해시")
 v = read(variant)
+check("value: PlayerModel_Mukhwa\n" in v, "묵화 프리팹 이름")
 field(v, "m_SourcePrefab", guid(base))
 check(re.search(r"propertyPath: _definition\n +value: *\n +objectReference: .*guid: "+guid(definition), v),
       "변형 프리팹의 정의")
 for group, path, address in [("Player Models", variant, "Model"),
                              ("Player Character Definitions", definition, "Definition")]:
-    check(f"m_GUID: {guid(path)}\n    m_Address: Player/{address}/BlackPlum\n"
+    check(f"m_GUID: {guid(path)}\n    m_Address: Player/{address}/Mukhwa\n"
           in read(groups / (group + ".asset")), group)
 check(read(party / "PlayerCharacterCatalog.asset").count(
-    "characterType: 14\n    definitionAddress: Player/Definition/BlackPlum\n") == 1, "카탈로그")
+    "characterType: 14\n    definitionAddress: Player/Definition/Mukhwa\n") == 1, "카탈로그")
 d = read(definition)
-check("modelAddress: Player/Model/BlackPlum\n" in d, "모델 주소")
-tree = party / "SkillTree/CharacterSkillTree_BlackPlum.asset"
-for path in [definition, party / "Growth/PartyMemberGrowth_BlackPlum.asset", tree]:
+check("modelAddress: Player/Model/Mukhwa\n" in d, "모델 주소")
+tree = party / "SkillTree/CharacterSkillTree_Mukhwa.asset"
+for path in [definition, party / "Growth/PartyMemberGrowth_Mukhwa.asset", tree]:
     guid(path)
     check("characterType: 14\n" in read(path), path)
 nodes = re.findall(r"- nodeId: (.+)", read(tree), re.M)
 check(nodes and len(set(nodes)) == len(nodes) and all(n.startswith("BlackPlum.") for n in nodes),
       "전용 노드 ID")
-head = guid(icons / "Player_BlackPlum_SmallIcon.png")
+head = guid(icons / "Player_Mukhwa_SmallIcon.png")
 field(d, "ultimateFaceSprite", head)
 rows = re.findall(r"^  - type: 14\n(.*?)(?=^  - type: |\Z)", read(party / "PartyMemberData.asset"), re.M | re.S)
 check(len(rows) == 1, "파티 14")
 row = "".join(rows)
+check('name: 묵화' in row and 'epithet: 검은 매화' in row, "묵화 이름과 이명")
 field(row, "headSprite", head)
-field(row, "fullBodySprite", guid(icons / "Player_BlackPlum_Full.png"))
+field(row, "fullBodySprite", guid(icons / "Player_Mukhwa_Full.png"))
 if args.replay and not errors:
     with tempfile.TemporaryDirectory() as tmp:
         dst = Path(tmp) / shared
@@ -123,4 +125,4 @@ if args.replay and not errors:
         check(read(Path(tmp) / rear) == mesh, "뒷머리 재생성 결과")
 if errors:
     sys.exit("기준과 다름\n" + "\n".join(errors))
-print("BlackPlum 정적 검사 통과" + (" / 뒷머리 재생성 일치" if args.replay else ""))
+print("묵화 정적 검사 통과" + (" / 뒷머리 재생성 일치" if args.replay else ""))

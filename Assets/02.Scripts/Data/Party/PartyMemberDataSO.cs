@@ -22,6 +22,8 @@ namespace UPlayGround.Data.Party
 
             public Sprite weaponIcon;
             public string name;
+            [Tooltip("이명 (선택)")]
+            public string epithet;
 
             [Tooltip("무기 이름 (예: 카타나)")]
             public string weaponName;

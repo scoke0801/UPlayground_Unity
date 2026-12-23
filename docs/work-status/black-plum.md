@@ -1,6 +1,18 @@
-# 검은 매화 · 카타나 검객
+# 묵화(墨花) · 검은 매화 · 카타나 검객
 
 ## 현재 상태
+
+**제작 스킬 반영** · [맨몸 → 속옷 → 의상 순서와 부위별 겹 구성](../../.claude/skills/uplayground-character-production/references/production.md#의상-구조와-겹-순서)을 저장소와 Codex 설치본에 반영했다. 묵화 검수본의 의상은 한 겹이다. 중간 겹 교체와 여러 옷이 겹치는 부위의 가림 검사는 다층 착장 제작 시 적용한다.
+
+**속옷 시범 적용 · 사용자 테스트 대기** · [Unity 착용 비교와 시안](evidence/mukhwa-under25.html) · [검수용 변형 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Under25/Mukhwa_Under25.prefab) · [Blender 사본](../../ArtSource/BlackPlum/Under25/Mukhwa_Under25.blend). Sway25 정본과 실제 플레이어는 유지했다. 검수본에서 `outfit` 렌더러를 끄면 속옷이 보인다. `InnerTop`과 `InnerShorts`도 끄면 기존 Body25가 남는다. 겉옷을 켜면 속옷을 그리지 않는다. Blender에서는 겉옷을 숨긴 상태로 열리며 속옷은 개별 눈 아이콘으로 전환한다.
+
+[제작 자료](../../ArtSource/BlackPlum/Under25/)의 concept.png와 prompt.txt는 ImageGen 시안과 지시문이다. Tripo HD v3.5 표준 2K 단일 정면 입력, 모델 `01a29e41-5383-7b1d-b2be-be6c6c1ce6af`, 원본 source.glb. Sway25_Layers.blend에서 fit.py 실행 후 Cloth.png를 [Unity 폴더](../../Assets/08.Models/Characters/BlackPlum25/Under25/)에 복사한다. Apply.cs.txt와 Capture.cs.txt는 Unity MCP 편집 모드용이다. 상의 15,704삼각형과 하의 7,996삼각형을 기존 67본 배열에 연결했다. 프리팹·메시·재질·텍스처와 각 meta는 로컬 보관이다.
+
+정본 변경 전후 정적 검사, Blender 재열기와 표시 상태, Unity 렌더러 전환 검사 통과. Unity 정면·사선·후면과 팔 들기·왼쪽 무릎 굽힘 정지 자세를 확인했다. 머리카락이 겹깃과 상의 매화 일부를 가린다. Blender 렌더, 공용 모션 연속 재생, 깊은 앉기와 TPS 전투 중 관통 및 미술 인수는 미검증이다.
+
+**의상 레이어** · [플레이어 정본](../../Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/PlayerModel_BlackPlum25.prefab)의 공용 [ActorBodyLayer](../../Assets/02.Scripts/GameActor/Component/Common/ActorBodyLayer.cs)가 `outfit`을 숨길 때 기존 피부와 착의용 목(NeckMesh25), 겹깃, 매화 장식 6개를 끄고 [Body25](../../Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/Body25.fbx)에서 만든 [보정 메시](../../Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/PlayerModel_BlackPlum25_Body25.asset)를 표시한다. [7종 비교](adult-body-layers.md)에서 피부 보정을 확인할 수 있다. BlackPlum_rig25의 Contour 25=1과 BP21_Ankle을 사용했다. 발목 아래는 구두를 유지한다. [Blender 레이어 사본](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Sway25_Layers.blend)은 outfit의 모니터·카메라 스위치로 전환한다. 반영이 늦으면 프레임을 이동한다.
+
+활성화한 플레이어 변형 사본에서 Renderer, GameObject, Scene 눈 아이콘의 숨김·복귀와 본 67개 연결, 정적 검사 통과. Unity 프리뷰에서 착의·숨김 정면과 후면 사선, 왼팔을 든 BakeMesh를 확인했다. 이후 겉옷 오브젝트 삭제 시에도 몸체가 표시되도록 수정했다. 원본 BlackPlum_anatomy25와 리그 편집본의 Contour 25 정점 16,766개와 NeckTint 색 값 차이 0, 내장 피부와 Body25.png 해시 일치. 기존 팔다리용 음영이 정점색을 무시해 Body25.mat에 목과 같은 CharacterSilk 피부 음영을 적용했다. 생성 프로젝트에서 누락된 MonsterIntro 소스 두 개를 임시 포함해 Actor 컴파일 통과. Unity MCP 응답 지연으로 삭제와 피부색 경계 재검증은 대기 중이다. 깊은 앉기와 TPS 전투 연속 동작은 사용자 테스트 대기. 상위 프리팹을 Build.cs.txt로 재생성하면 레이어 연결을 다시 확인한다.
 
 **현재 작업 정본 · [Sway25 Humanoid (Arin 체격)](#여성형-humanoid-기준)** · [월드와 아트 위키](../wiki/world-art.md)
 
@@ -22,15 +34,17 @@
 
 Codex가 `check.py --sources`로 초도 7종과 얼굴 r02의 입력 이미지 29장·원본 GLB 8개를 생성 기록과 대조했다. SHA-256이 모두 일치했다. 최종 얼굴과 윗머리에 사용한 별도 제공 흉상은 이 검사 범위에서 제외한다.
 
-2026-12-20 Codex가 [정적 검사](../../.claude/skills/uplayground-character-production/scripts/check.py)로 로컬 제작 자료 일부, 정본의 Avatar·메시 참조와 물리 컴포넌트 수, [플레이어 변형](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_BlackPlum.prefab)의 부모·정의, 주소·성장·노드 ID, [얼굴](../../Assets/04.Images/UI/Portrait/Player_BlackPlum_SmallIcon.png)과 [전신](../../Assets/04.Images/UI/Portrait/Player_BlackPlum_Full.png) 연결을 확인했다. 임시 폴더에서 공유 Silk11로 뒷머리를 재생성해 저장본과 일치했고 기존 면 반전은 0개였다. 이번 스킬 정리에서는 Unity와 Blender를 다시 실행하지 않았다. 변경 후 TPS 물리와 해금·교대·저장 복원, UI와 미술 판정은 사용자 테스트 대기다.
+2026-12-20 Codex가 [정적 검사](../../.claude/skills/uplayground-character-production/scripts/check.py)로 로컬 제작 자료 일부, 정본의 Avatar·메시 참조와 물리 컴포넌트 수, [플레이어 변형](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab)의 부모·정의, 주소·성장·노드 ID, [얼굴](../../Assets/04.Images/UI/Portrait/Player_Mukhwa_SmallIcon.png)과 [전신](../../Assets/04.Images/UI/Portrait/Player_Mukhwa_Full.png) 연결을 확인했다. 임시 폴더에서 공유 Silk11로 뒷머리를 재생성해 저장본과 일치했고 기존 면 반전은 0개였다. 이번 스킬 정리에서는 Unity와 Blender를 다시 실행하지 않았다. 변경 후 TPS 물리와 해금·교대·저장 복원, UI와 미술 판정은 사용자 테스트 대기다.
 
 ## 인게임 액터 발급
 
-검은 매화는 별도 플레이어 캐릭터 `BlackPlum`(14)이다. [모델 변형 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_BlackPlum.prefab)은 Sway25 Humanoid 정본을 상속하고 [전용 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_BlackPlum.asset)를 연결한다. 주소는 `Player/Definition/BlackPlum`과 `Player/Model/BlackPlum`이다. 아린의 카타나 기술과 성장 기준을 공유하며 성장 기록과 스킬 노드 ID는 분리했다. 사용자 제공 정면 원화를 ImageGen으로 편집한 [투명 초상화](../../Assets/04.Images/UI/Portrait/Player_BlackPlum_SmallIcon.png)를 파티 얼굴과 궁극기 얼굴에 연결했다. 사용자 제공 전신 원화의 정면을 ImageGen으로 편집한 [전신 스프라이트](../../Assets/04.Images/UI/Portrait/Player_BlackPlum_Full.png)(887×1774, 투명 PNG)를 파티에 연결했다. Unity에서 아린과 검은 매화의 전신·얼굴 참조가 각각 분리된 것을 확인했다. 게이지는 아린 자료를 임시 사용한다. 실제 UI 크기에서 얼굴 잘림과 가장자리는 사용자 검수 대기다. 기존 스폰과 새 게임 선택지는 그대로다.
+Unity 편집 모드에서 이전 저장 이름 BlackPlum, Mukhwa, 숫자 14가 모두 묵화로 복원되고 이름·이명·두 초상화·의상 레이어가 연결된 것을 확인했다. 스킬 트리 검증 오류 0건. 저장 호환을 위해 기존 BlackPlum. 노드 ID 28개와 제작 원본 경로는 유지한다. 실제 저장 파일을 통한 교대·로드는 사용자 테스트 대기다.
+
+묵화(墨花)는 플레이어 `Mukhwa`(14)이며 이명은 검은 매화다. [모델 변형 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab)은 Sway25 Humanoid 정본을 상속하고 [전용 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Mukhwa.asset)를 연결한다. 주소는 `Player/Definition/Mukhwa`와 `Player/Model/Mukhwa`다. 아린의 카타나 기술과 성장 기준을 공유하며 성장 기록과 스킬 노드 ID는 분리했다. 사용자 제공 정면 원화를 ImageGen으로 편집한 [투명 초상화](../../Assets/04.Images/UI/Portrait/Player_Mukhwa_SmallIcon.png)를 파티 얼굴과 궁극기 얼굴에 연결했다. 사용자 제공 전신 원화의 정면을 ImageGen으로 편집한 [전신 스프라이트](../../Assets/04.Images/UI/Portrait/Player_Mukhwa_Full.png)(887×1774, 투명 PNG)를 파티에 연결했다. Unity에서 아린과 묵화의 전신·얼굴 참조가 각각 분리된 것을 확인했다. 게이지는 아린 자료를 임시 사용한다. 실제 UI 크기에서 얼굴 잘림과 가장자리는 사용자 검수 대기다. 기존 스폰과 새 게임 선택지는 그대로다.
 
 Unity 정상 컴파일 후 카탈로그와 두 주소 연결, 유효한 Humanoid, MagicaCloth 5개, 스크립트 누락 0개, 스킬 트리 검증 오류 0건을 확인했다. 격리 프리뷰 인스턴스에서 ID 14, 정본 뒷머리 17,524정점, 성장·스킬 트리 각 1개 연결을 확인했다.
 
-**사용자 테스트 대기** — Boot 씬에 미저장 변경이 있어 Play에 진입하지 않았다. 격리 저장에서 아린으로 시작해 개발 치트 `unlockCharacter`에 `BlackPlum`을 지정한다. 파티 편성 후 두 캐릭터를 교대로 조작하고 저장·로드 후 성장과 장비가 섞이지 않는지 확인한다. TPS 달리기·급정지·급회전·카타나 공격에서 머리 연결부 벌어짐, 떨림, 의상 관통과 접지를 확인한다. 최종 미술 판정은 별도다.
+**사용자 테스트 대기** — Boot 씬에 미저장 변경이 있어 Play에 진입하지 않았다. 격리 저장에서 아린으로 시작해 개발 치트 `unlockCharacter`에 `Mukhwa`을 지정한다. 파티 편성 후 두 캐릭터를 교대로 조작하고 저장·로드 후 성장과 장비가 섞이지 않는지 확인한다. TPS 달리기·급정지·급회전·카타나 공격에서 머리 연결부 벌어짐, 떨림, 의상 관통과 접지를 확인한다. 최종 미술 판정은 별도다.
 
 
 **Lite25 · 전신·헤어 비교 정본 (사용자 외형 조형 검수 통과)**. 이전 버전과 실제 스폰 설정은 보존한다. [이전 리그 요청 기록](../전달용/BlackPlum25_hair_next_prompt.md)

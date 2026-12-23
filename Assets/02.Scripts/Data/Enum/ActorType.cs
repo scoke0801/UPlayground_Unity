@@ -39,7 +39,7 @@
 
         H09 = 12, // 안쓸거임
         Arin = 13,
-        BlackPlum = 14,
+        Mukhwa = 14,
         Cheongun = 15,
         Geumhwi = 16,
         Woryeong = 17,
@@ -73,6 +73,7 @@
                 "Hichi" => CharacterActorType.Yura,
                 "Siuha" => CharacterActorType.MyoRyeong,
                 "Komoe" => CharacterActorType.Myomyo,
+                "BlackPlum" => CharacterActorType.Mukhwa,
                 _ => CharacterActorType.None,
             };
             return type != CharacterActorType.None;

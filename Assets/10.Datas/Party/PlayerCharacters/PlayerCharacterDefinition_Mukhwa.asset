@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 940d6c5352deee74f972326a1b044f7e, type: 3}
-  m_Name: PlayerCharacterDefinition_BlackPlum
+  m_Name: PlayerCharacterDefinition_Mukhwa
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.PlayerCharacterDefinitionSO
   characterType: 14
-  modelAddress: Player/Model/BlackPlum
+  modelAddress: Player/Model/Mukhwa
   defaultWeaponType: 10
   startingEquipment: []
   abilitySet: {fileID: 11400000, guid: 1adb2f3750ccdd740b54c1b5a1ffad90, type: 2}

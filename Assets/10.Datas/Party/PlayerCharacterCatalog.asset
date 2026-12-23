@@ -53,7 +53,7 @@ MonoBehaviour:
     definitionAddress: Player/Definition/Arin
     keepModelResident: 1
   - characterType: 14
-    definitionAddress: Player/Definition/BlackPlum
+    definitionAddress: Player/Definition/Mukhwa
     keepModelResident: 0
   - characterType: 15
     definitionAddress: Player/Definition/Cheongun

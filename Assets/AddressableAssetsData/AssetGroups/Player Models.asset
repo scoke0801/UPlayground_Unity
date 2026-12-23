@@ -40,10 +40,10 @@ MonoBehaviour:
     - PlayerModel.Arin
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dd73ccb6e339466588a4e2f3ea2fdc7f
-    m_Address: Player/Model/BlackPlum
+    m_Address: Player/Model/Mukhwa
     m_ReadOnly: 0
     m_SerializedLabels:
-    - PlayerModel.BlackPlum
+    - PlayerModel.Mukhwa
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e9d415dbe948fdc47bafc5bd5d345e7a
     m_Address: Player/Model/Cheongun

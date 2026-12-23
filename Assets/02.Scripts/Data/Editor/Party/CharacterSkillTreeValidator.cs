@@ -16,7 +16,7 @@ namespace UPlayGround.Data.Editor.Party
         private static readonly CharacterActorType[] RequiredPlayableCharacters =
         {
             CharacterActorType.Arin,
-            CharacterActorType.BlackPlum,
+            CharacterActorType.Mukhwa,
             CharacterActorType.Cheongun,
             CharacterActorType.Geumhwi,
             CharacterActorType.Woryeong,

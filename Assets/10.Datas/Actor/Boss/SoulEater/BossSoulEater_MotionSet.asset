@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 1.4
     stance: {x: 0, y: 0}
@@ -43,11 +44,13 @@ MonoBehaviour:
   rigStrides: []
   referenceLegLength: 0
   sprintSpeed: 4.78
-  sprintThresholds: {x: 0, y: 0}
-  maxStrideRate: 1.71
-  gaitThresholds: {x: 0, y: 0}
-  strideAcceleration: 0
-  strideBraking: 0
+  sprintThresholds: {x: 3.213, y: 3.519}
+  maxStrideRate: 1.2
+  gaitThresholds: {x: 1.4, y: 1.61}
+  strideAcceleration: 9
+  strideBraking: 12
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}

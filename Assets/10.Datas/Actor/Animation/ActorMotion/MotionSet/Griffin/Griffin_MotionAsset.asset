@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 1.52
     stance: {x: 0, y: 0}
@@ -43,11 +44,13 @@ MonoBehaviour:
   rigStrides: []
   referenceLegLength: 0
   sprintSpeed: 5.48
-  sprintThresholds: {x: 0, y: 0}
-  maxStrideRate: 1.44
-  gaitThresholds: {x: 0, y: 0}
-  strideAcceleration: 0
-  strideBraking: 0
+  sprintThresholds: {x: 3.36, y: 3.68}
+  maxStrideRate: 1.2
+  gaitThresholds: {x: 1.52, y: 1.748}
+  strideAcceleration: 9
+  strideBraking: 12
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
@@ -71,6 +74,7 @@ MonoBehaviour:
     - Key:
         value: griffin.Gust.Wingbeat
       Value: {fileID: 11400000, guid: 0d9a8a7a641a00747a7550a1a6df0363, type: 2}
+  motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:
     - Key:

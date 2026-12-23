@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
   faceTravel: 1
+  groundRetreat: 0
   walkStride:
     speed: 1.69
     stance: {x: 0, y: 0}
@@ -43,11 +44,13 @@ MonoBehaviour:
   rigStrides: []
   referenceLegLength: 0
   sprintSpeed: 5.45
-  sprintThresholds: {x: 0, y: 0}
-  maxStrideRate: 1.44
-  gaitThresholds: {x: 0, y: 0}
-  strideAcceleration: 0
-  strideBraking: 0
+  sprintThresholds: {x: 3.276, y: 3.588}
+  maxStrideRate: 1.2
+  gaitThresholds: {x: 1.69, y: 1.944}
+  strideAcceleration: 9
+  strideBraking: 12
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 0}
@@ -71,6 +74,7 @@ MonoBehaviour:
     - Key:
         value: Spider.Queen.Skill.2.06
       Value: {fileID: 11400000, guid: 67d468390c036d24d9e80f36442d6545, type: 2}
+  motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:
     - Key:

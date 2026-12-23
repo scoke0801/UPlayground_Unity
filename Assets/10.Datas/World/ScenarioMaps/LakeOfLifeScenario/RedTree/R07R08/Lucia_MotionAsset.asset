@@ -17,14 +17,14 @@ MonoBehaviour:
   groundRetreat: 1
   walkStride:
     speed: 2.08
-    stance: {x: 0.979166667, y: 0.479166667}
-    leftStance: {x: 0.479166667, y: 0.479166667}
+    stance: {x: 0.9791667, y: 0.47916666}
+    leftStance: {x: 0.47916666, y: 0.47916666}
     cycles: 1
     extra: []
   runStride:
     speed: 4.08
-    stance: {x: 0.0104166667, y: 0.364583333}
-    leftStance: {x: 0.510416667, y: 0.364583333}
+    stance: {x: 0.010416667, y: 0.36458334}
+    leftStance: {x: 0.5104167, y: 0.36458334}
     cycles: 1
     extra: []
   runOverride: {fileID: 0}
@@ -44,11 +44,13 @@ MonoBehaviour:
   rigStrides: []
   referenceLegLength: 0
   sprintSpeed: 5.85
-  sprintThresholds: {x: 0, y: 0}
-  maxStrideRate: 1.48
-  gaitThresholds: {x: 0, y: 0}
-  strideAcceleration: 0
-  strideBraking: 0
+  sprintThresholds: {x: 4.284, y: 4.692}
+  maxStrideRate: 1.2
+  gaitThresholds: {x: 2.08, y: 2.392}
+  strideAcceleration: 9
+  strideBraking: 12
+  leftToePath: 
+  rightToePath: 
   maxPlantCorrection: 0
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: 9d48858c0e611c24296f9e26c84bf201, type: 2}
@@ -60,6 +62,7 @@ MonoBehaviour:
     - Key:
         value: Lucia.Stomp
       Value: {fileID: 11400000, guid: 158805c4fa8aecc4a8499fa66fa63ff0, type: 2}
+  motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:
     - Key:

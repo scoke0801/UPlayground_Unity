@@ -2,11 +2,39 @@
 
 [동료 등록과 출전 검증](party-seven.md) · ID 16 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab)
 
+## Tripo 리깅 비교
+
+[제작 스킬의 몸체 리그 재사용과 의상 스키닝](../../.claude/skills/uplayground-character-production/references/production.md#기본-몸체-리그-재사용과-의상-스키닝) 및 [Tripo 리깅과 필드 검수](../../.claude/skills/uplayground-character-production/references/review.md#tripo-리깅과-필드-검수)에 반영했다. Unity 플레이용 프리팹의 기본 자세에서 왼쪽 상완 본부터 아래팔 본을 거쳐 손 본까지의 거리 합은 금휘 44.4, 단홍 45.5, 월영 41.2, 여화 42.6, 봄 48.3, 은설 50.0, 묵화 39.0cm였다. 체형에 따라 소매 길이와 바인딩을 다시 확인한다. 이번 대조는 본 위치를 측정한 것으로 7명의 의상 교환 실험은 미수행이다.
+
+[세 리그 비교 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-Tripo-Comparison.mp4) · [종아리와 손 확대](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Details.jpg) · [자동 리깅 프리팹](../../Assets/08.Models/Characters/KingfisherGuard/TripoReview/GeumhwiTripo.prefab) · [파지 보정 프리팹](../../Assets/08.Models/Characters/KingfisherGuard/TripoReview/GeumhwiTripoGrip.prefab)
+
+승인된 r16 FreeBody 사본(31,800삼각형, 1,535,788바이트)만 전송했다. Tripo Unity 이족 리깅 작업 `01a2a2ba-d188-7c30-afea-a1bb85d1ebb4`에서 받은 [원본 GLB](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Rig.glb)의 67본을 사용했다. 원점 이동 후 최근접 정점 거리 최대 0.119mm로 가중치를 전사했다. r16의 장비 쥔 손 형태, 원래 재질·의상 가중치와 소켓·보조 본 18개를 재사용했다. [조립](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/assemble.py) · [보정](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/correct.py)
+
+Unity 프리뷰에서 A는 기존 r16, B는 Tripo 몸체, C는 같은 Tripo 몸체에서 반대 다리 가중치가 있던 정점 74개를 바로잡고 손 정점 2,667개를 장비 파지 자세로 고정했다. 세 버전 모두 착의 렌더러 24개만 표시하고 추가 피부 레이어와 물리를 제외했다. Avatar 3개 유효, 각각 52본 매핑, 메시·재질·본 누락 0건. humanScale은 A 0.9458, B·C 0.9580이다. 같은 시점 400장씩 촬영하고 확대 재생을 붙인 1920×920, 30fps 영상의 590프레임을 디코딩해 세 칸의 빈 화면 0건을 확인했다.
+
+B는 종아리가 반대 다리 쪽으로 늘어나며 방어 시 오른손이 손잡이에서 벌어진다. C에서 두 증상은 해소됐지만 손가락 독립 동작은 제한된다. 자동 리깅은 초벌 후보로 두고 금휘 플레이용 r16을 유지한다. 장비 해제와 제작 시간 절감률은 미검증이다.
+
+### 필드 비교
+
+[RiverBasin4km 플레이 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-Field.mp4) · [입력](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/inputs.json) · [C 연결](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldRigC.cs.txt) · [촬영](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldCapture.cs.txt) · [A 기록](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldAR/frames.txt) · [C 기록](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldC/frames.txt)
+
+격리 세션 `20261223_225252_500`에서 아린으로 시작해 금휘를 임시 등록했다. C는 정식 플레이용 모델의 런타임 사본에 보정본 Avatar·본·메시를 연결했다. 검방패를 든 두 실행의 동작 시작을 맞췄다. 출발 위치와 카메라 거리는 다르다. A 273장, C 270장의 이동 시작부터 전투 대기 종료까지 발 IK와 물리 3개가 활성 상태였다. 원본 평균 13.6·13.5fps, 편집본 30fps 726장으로 마지막 두 구간은 절반 속도다.
+
+급회전과 방어 복귀에서 종아리 늘어짐은 재현되지 않았다. 옷자락과 머리카락이 방향 전환을 따라온다. 매 프레임 양쪽 신발 최저점 아래로 쏜 광선에서 더 낮은 쪽의 지면 차이를 집계했다. 밑창이 지면 아래에 들어간 깊이의 중앙값은 A/C 순으로 걷기 9.6/22.3mm, 방어 4.8/25.2mm, 공격 10.1/31.1mm다. [발끝 측정](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/measure.py)에서 전진 첫 걸음의 오른발 지지 추정 3프레임 수평 변위는 14.8/18.8cm다. 이후 C의 표본은 0.6~3.5cm로 진입 구간 확인이 필요하다. 저프레임 촬영과 모션 위상 추정 때문에 정확한 미끄러짐 거리로 확정하지 않는다.
+
+두 실행에서 각각 공격 두 번 모두 `MainWeapon` 그룹 누락으로 판정이 중단됐다. 정식 모델 프리팹 하위 CombatHitbox 0개, 과거 묘령 검사용은 2개다. 정상 영입 경로 재현과 적 접촉·피해 미확인. 시작 시 Terrain_1_4 나무 ID 오류도 기록됐다. 격리 Play 종료 확인. 다른 작업의 발 보정 코드 변경 이후 재검증 및 조작감은 사용자 테스트 대기다.
+
+[기존 r16 기준 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-r16.mp4) · [동작별 화면](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/frames.jpg) · [Unity 촬영 조건](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/CaptureA.cs.txt)
+
+Unity 프리뷰에서 r16의 대기·걷기·달리기·방어·베기를 촬영했다. 좌측 전신과 우측 상체 확대는 같은 기존 리그다. 의상 물리를 끄고 베기와 방어의 절반 속도 구간을 포함했다. 1600×1000, 30fps, 400프레임을 재디코딩했다.
+
 ## 얼굴의 가는 선 검증
 
 [Unity 프리뷰 6조건 비교](evidence/face-seams/geumhwi.png)에서 r16 `Body`의 얼굴 부분만 직교 정면 160×160으로 렌더링했다. 헤어를 제외하고 2배로 확대해 표시했다. `Fabric01.mat`이 읽는 R15 `Fabric01.png`는 2048×2048, DXT1, 밉 12단계다. 압축된 최상위 레벨만 복사해 밉맵을 없애자 코와 볼을 가로지르는 선이 사라졌다. 압축을 풀고 밉맵을 만들면 다시 나타났다. 외곽선을 끈 결과는 원본과 PNG 해시가 같았다. 검은 여백을 인접 색으로 채워도 일부 선이 남았다.
 
-[단홍의 같은 조건 비교](evidence/face-seams/danhong.png)에서도 `RL_head0`의 밉맵을 끄면 코와 턱을 따라 보이던 선이 사라졌다. 다른 캐릭터는 미검증이다.
+[단홍의 같은 조건 비교](evidence/face-seams/danhong.png)에서도 `RL_head0`의 밉맵을 끄면 코와 턱을 따라 보이던 선이 사라졌다.
+
+신규 제작·복원·재임포트 절차에 [얼굴 UV 경계 검사](../../.claude/skills/uplayground-character-production/references/review.md#얼굴-uv-경계-검사)를 연결했다. [정적 검사기](../../.claude/skills/uplayground-character-production/scripts/check_face_mips.py)로 아래 8개 설정을 확인했다. 임시 파일로 이미지·메타·설정 누락, 밉맵 켜짐, 정상 설정의 5가지 판정도 확인했다. 실제 프리팹 연결과 화면 검수는 별도로 진행한다.
 
 축소 단계에서 UV 조각 경계에 주변 색이 섞이는 현상과 일치한다. [제작 캐릭터 8명 적용 전후](evidence/face-seams/party.png)에서 각 인물의 왼쪽은 기존 설정, 오른쪽은 실제 재임포트 결과다. 아래는 2배 확대다. 플레이용 프리팹의 얼굴 메시와 재질을 분리해 같은 구도로 촬영했다. 금휘·청운·은설 등에서 코와 볼을 가로지르던 선이 사라졌다. 봄과 묵화는 차이가 작다.
 

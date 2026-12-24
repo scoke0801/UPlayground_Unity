@@ -5,6 +5,10 @@ description: UPlayground 휴머노이드 캐릭터의 일러스트 화풍을 유
 
 # 캐릭터 제작과 검수
 
+근접 대화·시선 연기가 필요한 캐릭터는 [분리 안구와 눈꺼풀 제작](references/eyes.md)을 따른다. 얼굴과 좌우 안구를 별도 메시로 구성하고, 눈꺼풀 변형과 안구 회전을 따로 검수한다.
+
+캐릭터를 Unity에 처음 연결하거나 모델·재질·텍스처를 교체, 복원, 재임포트할 때는 [얼굴 UV 경계 검사](references/review.md#얼굴-uv-경계-검사)를 수행한다. 실제 얼굴 기본 색상 맵의 `Generate Mip Maps`를 끄고 재임포트 후 `mipmapCount == 1`과 얼굴 확대·축소 화면을 확인한다.
+
 저장소 루트에서 `AGENTS.md`, `docs/wiki/world-art.md`의 대상 캐릭터 행과 연결된 상태 문서를 먼저 읽는다. 외형은 `uplayground-actor-art`, 이동은 `uplayground-locomotion`, 플레이는 프로젝트의 `uplayground-playtest`를 함께 따른다. 아래 경로는 저장소 기준이다.
 
 P09Builder에서 Tripo로 교체 얼굴을 만들거나 목 접합·피부톤·프리팹·프리셋을 검수할 때는 [P09Builder Tripo 제작](../uplayground-p09-builder-tripo/SKILL.md)을 함께 사용한다.
@@ -45,7 +49,7 @@ Astra로 단순 소품은 바로 생성해도 된다. 움직이는 신규 캐릭
 3. Blender 조립 단계에서 원형을 보존한 비교본을 만든다.
 4. 세분화 단계에서 얼굴·모발·재질·체형·착의를 개별 수정하고 원형과 비교한다. 전신 일괄 세분할을 기본으로 삼지 않는다.
 5. [리토폴로지와 최적화](references/topology.md)에서 변형 문제와 비용을 따로 진단한다. 필요한 부위의 면 흐름을 먼저 고치고, 감량 후보는 원형·화풍·동작과 실제 비용을 비교해 고른다.
-6. Unity 표준 Humanoid로 제작하고 [프로젝트 대상 모션 비교](references/review.md#humanoid-제작과-대상-모션-비교)를 수행한다. 기존 모델 수정은 해당 단계에서 시작하고 영향을 받는 후속 단계만 다시 확인한다.
+6. [기본 몸체 리그 재사용과 의상 스키닝](references/production.md#기본-몸체-리그-재사용과-의상-스키닝)을 먼저 검토한다. 새 골격이 필요하면 사본에서 [Tripo 리깅과 필드 검수](references/review.md#tripo-리깅과-필드-검수)를 따른다. Unity 표준 Humanoid로 제작해 [프로젝트 대상 모션 비교](references/review.md#humanoid-제작과-대상-모션-비교)를 수행한다. 기존 모델 수정은 해당 단계에서 시작하고 영향을 받는 후속 단계만 다시 확인한다.
 
 신규 캐릭터와 리깅 수정은 프로젝트 공용 모션을 그대로 재생하는 Humanoid Avatar가 기준이다. 캐릭터 전용 구동 리그·전용 클립·전용 컨트롤러로 비교를 대체하지 않는다. 기준 캐릭터와 대상에 프로젝트의 같은 모션을 실제 적용해 비교한 뒤 결과를 남긴다. 매핑 검사나 정지 화면만 있으면 모션 비교는 미수행이다.
 

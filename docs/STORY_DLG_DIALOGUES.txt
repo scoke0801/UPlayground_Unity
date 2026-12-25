@@ -1,7 +1,0 @@
-과거 대사 추출본 경로 변경
-
-2026-08-28 추출본은 docs/_archive/story/STORY_DLG_DIALOGUES.txt에 보존했다.
-현행 개편 계획에서 이미 최신 원고가 아니라고 명시한 자료다. 최신 게임 문안으로 복구하지 않는다.
-현재 시작점: docs/wiki/content.md
-개편 원고: docs/reviews/LAKE_NARRATIVE_OVERHAUL_DIALOGUES.txt
-실제 재생 문안은 현재 Dialogue/Quest/Flow 에셋과 대조한다.

@@ -1370,6 +1370,12 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/P09Silk.meta
 !/Assets/10.Datas/Actor/P09Silk/
 /Assets/10.Datas/Actor/P09Silk/*
+!/Assets/10.Datas/Actor/P09Silk/NpcR04.meta
+!/Assets/10.Datas/Actor/P09Silk/NpcR04/
+!/Assets/10.Datas/Actor/P09Silk/NpcR04/**
+!/Assets/10.Datas/Actor/P09Silk/NpcMale.meta
+!/Assets/10.Datas/Actor/P09Silk/NpcMale/
+!/Assets/10.Datas/Actor/P09Silk/NpcMale/**
 !/Assets/10.Datas/Actor/P09Silk/P09_Silk_Face_ToonLook.asset
 !/Assets/10.Datas/Actor/P09Silk/P09_Silk_Face_ToonLook.asset.meta
 !/Assets/10.Datas/Actor/P09Silk/Female01_R03.meta
@@ -1553,6 +1559,19 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 /docs/work-status/evidence/raon-light-draw/Glass-source.zip
 /docs/work-status/evidence/raon-light-draw/LightDraw-source.zip
 
+# 말풍선과 대화·설정 화면의 먹색 스킨
+!/Assets/04.Images/UI/NpcSpeechInk.png*
+!/Assets/03.Prefabs/UI/Common/UICommonDropDown.prefab*
+!/Assets/03.Prefabs/UI/Common/UICommonSlider.prefab*
+!/Assets/03.Prefabs/UI/Common/UISwitcherButton.prefab*
+!/Assets/03.Prefabs/UI/Common/UI_Scene_MonologueDialogue.prefab*
+!/Assets/03.Prefabs/UI/Common/UI_Scene_SystemDialogue.prefab*
+!/Assets/03.Prefabs/UI/Dialogue/UIDialogueBacklogEntry.prefab*
+!/Assets/03.Prefabs/UI/Dialogue/UI_Popup_DialogueBacklog.prefab*
+!/Assets/03.Prefabs/UI/Dialogue/UI_Scene_DialogueControlBar.prefab*
+!/Assets/03.Prefabs/UI/Scene/UI_Scene_Dialogue.prefab*
+!/Assets/03.Prefabs/UI/Scene/UI_Scene_SettingMenu.prefab*
+
 # GLB는 어느 폴더에서도 추적하지 않는다. 위의 폴더 예외보다 우선하도록 항상 파일 끝에 둔다.
 *.glb
 *.glb.meta
@@ -1563,3 +1582,6 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 .claude/skills/uplayground-character-production/assets/sheet.png
 /ArtSource/P09Arsenal
 /ArtSource
+
+# 별도 웹 버전 작업 폴더는 이 저장소에서 추적하지 않는다.
+/WebGame/

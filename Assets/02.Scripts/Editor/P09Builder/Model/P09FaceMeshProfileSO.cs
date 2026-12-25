@@ -30,16 +30,77 @@ namespace UPlayGround.Editor.P09Builder
         public BuilderSex sex = BuilderSex.Female;
         public Mesh mesh;
         public Material[] materials = Array.Empty<Material>();
+        [Tooltip("피부와 홍채를 별도 슬롯에 두고 좌우 눈 본을 사용하는 얼굴")]
+        public bool useModularEyes;
+        [Serializable]
+        public sealed class SkinVariant
+        {
+            public ScriptableObject skinColor;
+            public Material skinMaterial;
+        }
+
+        public SkinVariant[] skinVariants = Array.Empty<SkinVariant>();
+        [Serializable]
+        public sealed class IrisVariant
+        {
+            public ScriptableObject eyeColor;
+            public Material faceMaterial;
+        }
+
+        public IrisVariant[] irisVariants = Array.Empty<IrisVariant>();
+        public UPlayGround.Dialogue.DialogueFaceProfileSO blinkProfile;
         public string[] boneNames = Array.Empty<string>();
         public string[] rendererPaths = Array.Empty<string>();
         public HairAttachment[] hairAttachments = Array.Empty<HairAttachment>();
         public FittedMesh[] fittedMeshes = Array.Empty<FittedMesh>();
+
+        /// <summary>조립된 모델의 모든 얼굴 슬롯이 이 프로파일의 메시를 사용하는지 검사한다.</summary>
+        internal bool MatchesFace(GameObject root)
+        {
+            if (!mesh || rendererPaths == null || rendererPaths.Length == 0) return false;
+            foreach (string path in rendererPaths)
+            {
+                var target = root.transform.Find(path);
+                if (!target || !target.TryGetComponent<SkinnedMeshRenderer>(out var skin)
+                    || skin.sharedMesh != mesh || !skin.sharedMaterial) return false;
+            }
+            return true;
+        }
+
+        /// <summary>외부 모델의 목 재질과 표정, 본을 유지하며 얼굴 첫 슬롯만 바꾼다.</summary>
+        internal void ApplyIrisMaterial(GameObject root, Material material)
+        {
+            if (!MatchesFace(root) || materials == null || materials.Length == 0 || !material
+                || (material != materials[useModularEyes ? 1 : 0] && !Array.Exists(irisVariants, v => v?.faceMaterial == material)))
+                throw new InvalidOperationException("선택한 홍채 재질이 외부 모델 얼굴과 맞지 않습니다.");
+            foreach (string path in rendererPaths)
+            {
+                var renderer = root.transform.Find(path).GetComponent<SkinnedMeshRenderer>();
+                var slots = renderer.sharedMaterials;
+                slots[useModularEyes ? 1 : 0] = material;
+                renderer.sharedMaterials = slots;
+            }
+        }
 
         /// <summary>메시와 스킨 계약을 저장 전에 검사한다.</summary>
         public void ValidateProfile()
         {
             if (mesh == null || materials == null || materials.Length != mesh.subMeshCount)
                 throw new InvalidOperationException("교체 얼굴의 메시·재질 슬롯이 일치하지 않습니다.");
+            if (blinkProfile && mesh.GetBlendShapeIndex("Eye_Blink") < 0)
+                throw new InvalidOperationException("깜빡임에 필요한 Eye_Blink가 없습니다.");
+            if (useModularEyes && (!blinkProfile || materials.Length != 2 || boneNames == null ||
+                !Array.Exists(boneNames, n => n == "Head") || !Array.Exists(boneNames, n => n == "eye_L") ||
+                !Array.Exists(boneNames, n => n == "eye_R")))
+                throw new InvalidOperationException("분리 홍채의 재질·본·시선 설정을 확인하세요.");
+            var colors = new System.Collections.Generic.HashSet<ScriptableObject>();
+            foreach (var variant in skinVariants)
+                if (variant == null || !variant.skinColor || !variant.skinMaterial || !colors.Add(variant.skinColor))
+                    throw new InvalidOperationException("얼굴 피부색 설정이 중복되거나 누락되었습니다.");
+            colors.Clear();
+            foreach (var variant in irisVariants)
+                if (variant == null || !variant.eyeColor || !variant.faceMaterial || !colors.Add(variant.eyeColor))
+                    throw new InvalidOperationException("홍채 색상 설정이 중복되거나 누락되었습니다.");
             foreach (var material in materials)
                 if (material == null) throw new InvalidOperationException("교체 얼굴 재질이 누락되었습니다.");
             if (boneNames == null || boneNames.Length != mesh.bindposes.Length || boneNames.Length == 0)
@@ -77,7 +138,11 @@ namespace UPlayGround.Editor.P09Builder
         }
 
         /// <summary>모든 대상의 본 순서를 확인한 뒤 얼굴 메시와 재질을 함께 교체한다.</summary>
-        public void Apply(GameObject root)
+        public void Apply(GameObject root, ScriptableObject eyeColor = null)
+            => Apply(root, eyeColor, null);
+
+        /// <summary>공용 몸 피부에 대응하는 얼굴 전용 재질과 홍채를 함께 선택한다.</summary>
+        internal void Apply(GameObject root, ScriptableObject eyeColor, ScriptableObject skinColor)
         {
             ValidateProfile();
             if (root == null) throw new ArgumentNullException(nameof(root));
@@ -115,10 +180,43 @@ namespace UPlayGround.Editor.P09Builder
                 fittedTargets[i] = skin;
             }
             // 하나라도 잘못된 연결이면 앞쪽 얼굴만 교체되는 부분 적용을 막는다.
+            var selected = materials;
+            foreach (var variant in irisVariants)
+                if (variant.eyeColor == eyeColor)
+                {
+                    selected = (Material[])materials.Clone();
+                    selected[useModularEyes ? 1 : 0] = variant.faceMaterial;
+                    break;
+                }
+            foreach (var variant in skinVariants)
+                if (variant.skinColor == skinColor)
+                {
+                    if (selected == materials) selected = (Material[])materials.Clone();
+                    selected[0] = variant.skinMaterial;
+                    break;
+                }
             foreach (var skin in targets)
             {
                 skin.sharedMesh = mesh;
-                skin.sharedMaterials = materials;
+                skin.sharedMaterials = selected;
+                var blink = skin.GetComponent<UPlayGround.Components.FaceAutoBlink>();
+                if (blinkProfile)
+                {
+                    if (!blink) blink = skin.gameObject.AddComponent<UPlayGround.Components.FaceAutoBlink>();
+                    blink.Configure(skin, blinkProfile);
+                    blink.enabled = true;
+                }
+                else if (blink) blink.enabled = false;
+                var gaze = skin.GetComponent<UPlayGround.Components.FaceEyeGaze>();
+                if (useModularEyes)
+                {
+                    if (!gaze) gaze = skin.gameObject.AddComponent<UPlayGround.Components.FaceEyeGaze>();
+                    var bones = skin.bones;
+                    gaze.Configure(blinkProfile, bones[Array.IndexOf(boneNames, "Head")],
+                        bones[Array.IndexOf(boneNames, "eye_L")], bones[Array.IndexOf(boneNames, "eye_R")], root.transform);
+                    gaze.enabled = true;
+                }
+                else if (gaze) gaze.enabled = false;
                 for (int i = 0; i < mesh.blendShapeCount; i++) skin.SetBlendShapeWeight(i, 0);
             }
             for (int i = 0; i < fittedTargets.Length; i++)

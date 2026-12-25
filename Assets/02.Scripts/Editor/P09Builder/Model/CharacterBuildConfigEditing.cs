@@ -36,6 +36,7 @@ namespace UPlayGround.Editor.P09Builder
         /// <summary>외부 모델이 지원하는 NPC 구성으로 전환하고 함께 쓸 수 없는 P09 부품을 비운다.</summary>
         public static void SelectExternalModel(CharacterBuildConfig config, GameObject model)
         {
+            if (config.ExternalModelPrefab != model) config.ExternalIrisMaterial = null;
             config.ExternalModelPrefab = model;
             if (model == null)
             {

@@ -85,6 +85,7 @@ namespace UPlayGround.Components
         private float _leftFootY, _rightFootY;
         private float _leftToeReach, _rightToeReach;
         private Transform _leftSoleTip, _rightSoleTip;
+        private SoleContactProfile _soleProfile;
         private bool _pendingFootBind;
         private Vector3 _leftNormal = Vector3.up;
         private Vector3 _rightNormal = Vector3.up;
@@ -118,6 +119,8 @@ namespace UPlayGround.Components
         /// </summary>
         public void Refresh(Animator newAnimator)
         {
+            if (_soleProfile) _soleProfile.Restore();
+            _soleProfile = newAnimator ? newAnimator.GetComponent<SoleContactProfile>() : null;
             if (newAnimator == null)
             {
                 enabled = false;
@@ -457,12 +460,50 @@ namespace UPlayGround.Components
         // 밑창 기준점이 있는 모델만 최종 혼합 자세에서 남은 발끝 관통을 보정한다.
         private void LateUpdate()
         {
-            if ((!_leftSoleTip && !_rightSoleTip) || _forceDisabled || _reenableTimer > 0f ||
+            if (_soleProfile) _soleProfile.Restore();
+            if ((!_leftSoleTip && !_rightSoleTip && !_soleProfile) || _forceDisabled || _reenableTimer > 0f ||
                 !_animator || !_animator.isActiveAndEnabled || !_motor || !_motor.isActiveAndEnabled ||
                 !_motor.GroundingStatus.IsStableOnGround) return;
 
             CorrectSoleTip(_leftSoleTip);
             CorrectSoleTip(_rightSoleTip);
+            if (_soleProfile && _soleProfile.isActiveAndEnabled)
+            {
+                ClearSole(ref _soleProfile.left);
+                ClearSole(ref _soleProfile.right);
+            }
+        }
+
+        private void OnDisable()
+        {
+            if (_soleProfile) _soleProfile.Restore();
+        }
+
+        private void ClearSole(ref SoleContactProfile.Foot foot)
+        {
+            if (!foot.heel || !foot.toe) return;
+            float lift = Mathf.Max(Penetration(foot.heel, foot.heelPoints),
+                Penetration(foot.toe, foot.toePoints));
+            if (lift > 0f) foot.Raise(lift * _globalWeight);
+        }
+
+        private float Penetration(Transform bone, Vector3[] points)
+        {
+            // 한 부위의 접점은 같은 지면 평면에 투영해 경사에서도 가장 낮은 모서리를 찾는다.
+            float rootY = transform.position.y;
+            var origin = bone.position;
+            if (points == null || points.Length == 0 ||
+                !FootRay(origin, rootY, out float floor, out var normal) ||
+                normal.y < _minNormalY || floor - rootY > _motor.MaxStepHeight) return 0f;
+
+            float depth = 0f;
+            var matrix = bone.localToWorldMatrix;
+            foreach (var point in points)
+            {
+                var offset = matrix.MultiplyVector(point);
+                depth = Mathf.Max(depth, floor - origin.y - Vector3.Dot(offset, normal) / normal.y);
+            }
+            return Mathf.Min(depth, _footBottomHeight);
         }
 
         private void CorrectSoleTip(Transform tip)

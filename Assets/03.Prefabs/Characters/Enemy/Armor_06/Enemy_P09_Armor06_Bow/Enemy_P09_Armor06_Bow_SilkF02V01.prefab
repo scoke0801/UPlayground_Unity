@@ -51,7 +51,7 @@ PrefabInstance:
     - target: {fileID: 3906167202649444907, guid: cd65c7c4f54f96342ad1ad9a6495fe99, type: 3}
       propertyPath: m_Mesh
       value: 
-      objectReference: {fileID: 4300000, guid: 5ea4755b61767554584f3fce02c9b558, type: 2}
+      objectReference: {fileID: 4300000, guid: 2fe2096622a0f3a47aa1b4c53178b4e0, type: 2}
     - target: {fileID: 3906167202649444907, guid: cd65c7c4f54f96342ad1ad9a6495fe99, type: 3}
       propertyPath: m_Materials.Array.size
       value: 1
@@ -59,7 +59,7 @@ PrefabInstance:
     - target: {fileID: 3906167202649444907, guid: cd65c7c4f54f96342ad1ad9a6495fe99, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 58640a81c8215ba4ebb77a1d91ae20a5, type: 2}
+      objectReference: {fileID: 2100000, guid: 1c799dab50b50884fa97b89f3ffb56dc, type: 2}
     - target: {fileID: 5617761627738409442, guid: cd65c7c4f54f96342ad1ad9a6495fe99, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -83,5 +83,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 62752493150235076, guid: cd65c7c4f54f96342ad1ad9a6495fe99, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1300520978584855347}
   m_SourcePrefab: {fileID: 100100000, guid: cd65c7c4f54f96342ad1ad9a6495fe99, type: 3}
+--- !u!1 &4729300500378520709 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 62752493150235076, guid: cd65c7c4f54f96342ad1ad9a6495fe99, type: 3}
+  m_PrefabInstance: {fileID: 4719535674508633409}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1300520978584855347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4729300500378520709}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3b8a96209f68404caebfe0d78ec7cac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.FaceAutoBlink
+  _face: {fileID: 8595778293715531626}
+  _profile: {fileID: 11400000, guid: ac5e89b6d6a75f43bee01fb8901415c3, type: 2}
+--- !u!137 &8595778293715531626 stripped
+SkinnedMeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3906167202649444907, guid: cd65c7c4f54f96342ad1ad9a6495fe99, type: 3}
+  m_PrefabInstance: {fileID: 4719535674508633409}
+  m_PrefabAsset: {fileID: 0}

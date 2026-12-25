@@ -7,7 +7,9 @@ from mathutils import Vector
 assert bpy.app.background and not bpy.data.filepath
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
-IMAGE = ROOT / "Assets/08.Models/Characters/Sandworm/Textures"
+CHARACTERS = ROOT / "Assets/08.Models/Characters"
+IMAGE = CHARACTERS / "Runtime/Monster/Sandworm/Textures"
+SOURCE = CHARACTERS / "Production/Monster/Sandworm/Textures"
 sc = bpy.data.scenes.new("Sandworm")
 sc.unit_settings.system = "METRIC"
 group = sc.collection
@@ -19,7 +21,7 @@ for name, color in {"Shell":(.63,.32,.105),"Neck":(.32,.108,.052),"Belly":(.12,.
     bs = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
     bs.inputs["Base Color"].default_value = (*color,1)
     bs.inputs["Roughness"].default_value = .81
-    p = IMAGE / ("T_Sandworm_"+name+".png")
+    p = (SOURCE if name == 'Throat' else IMAGE) / ("T_Sandworm_"+name+".png")
     if p.exists():
         im = bpy.data.images.load(str(p))
         if name == 'Throat':

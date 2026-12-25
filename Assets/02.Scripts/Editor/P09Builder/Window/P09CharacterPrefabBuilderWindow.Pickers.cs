@@ -64,6 +64,7 @@ namespace UPlayGround.Editor.P09Builder
             });
             header.Add(headFocus);
             panel.Add(header);
+            panel.Add(BuildIrisPicker());
 
             _presetGallery = new AssetGallery();
             _presetGallery.Chosen += choice => ApplyPreset(choice.Load() as BuildPreset);

@@ -232,9 +232,67 @@ namespace UPlayGround.Editor.P09Builder
             EditorUtility.SetDirty(this);
         }
 
+        private VisualElement BuildIrisPicker()
+        {
+            var picker = new DropdownField("홍채 색상");
+            var options = new List<(ScriptableObject eye, Material material)>();
+            picker.RegisterValueChangedCallback(evt =>
+            {
+                int index = picker.choices.IndexOf(evt.newValue);
+                if (index < 0) return;
+                var option = options[index];
+                ChangeConfig("P09 홍채 색상 변경", config =>
+                {
+                    if (config.ExternalModelPrefab) config.ExternalIrisMaterial = option.material;
+                    else config.EyeColorSo = option.eye;
+                });
+            });
+            _assetFieldRefreshers.Add(() =>
+            {
+                var profile = _catalog.FindIrisProfile(_config);
+                bool available = profile && profile.irisVariants is { Length: > 0 }
+                    && profile.materials is { Length: > 0 } && profile.materials[0];
+                SetVisible(picker, available);
+                if (!available) return;
+
+                options.Clear();
+                var labels = new List<string>();
+                bool external = _config.ExternalModelPrefab != null;
+                if (external)
+                {
+                    options.Add((null, null));
+                    labels.Add("프리팹 원본");
+                }
+                options.Add((null, profile.materials[0]));
+                labels.Add("원색 (Natural)");
+                foreach (var variant in profile.irisVariants)
+                {
+                    if (variant == null || !variant.eyeColor || !variant.faceMaterial) continue;
+                    options.Add((variant.eyeColor, variant.faceMaterial));
+                    string name = variant.faceMaterial.name;
+                    string color = name.Substring(name.LastIndexOf('_') + 1);
+                    labels.Add(color switch
+                    {
+                        "Bright" => "밝은색 (Bright)",
+                        "Cyan" => "청록 (Cyan)",
+                        "Purple" => "보라 (Purple)",
+                        "Red" => "빨강 (Red)",
+                        "Yellow" => "호박색 (Yellow)",
+                        _ => variant.eyeColor.name
+                    });
+                }
+                int selected = options.FindIndex(option => external
+                    ? option.material == _config.ExternalIrisMaterial : option.eye == _config.EyeColorSo);
+                picker.choices = labels;
+                picker.SetValueWithoutNotify(selected < 0 ? "색상 재선택" : labels[selected]);
+            });
+            return picker;
+        }
+
         private VisualElement BuildBasicPanel()
         {
             var scroll = NewScroll();
+            scroll.Add(BuildIrisPicker());
             scroll.Add(Section("외부 모델", "외부 모델 지정 시 원본 얼굴·의상·장비를 유지합니다. 외부 모델을 고르면 NPC로 바뀌고 P09 무기와 교체 얼굴은 해제됩니다.",
                 AssetRow("외부 모델 프리팹", typeof(GameObject), c => c.ExternalModelPrefab,
                     (c, v) => CharacterBuildConfigEditing.SelectExternalModel(c, v as GameObject),

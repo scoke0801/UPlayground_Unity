@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: CharacterSelectDatabase
   m_EditorClassIdentifier: 
   entries:
-  - characterType: 1
-    displayName: 라온
+  - characterType: 15
+    displayName: 청운
     tagline: 남성 주인공으로 카타나와 함께 여정을 시작한다.
     portrait: {fileID: 0}
     weaponEffect: {fileID: 11400000, guid: 03dacda964ab53397fb83771671ed6f3, type: 2}
     locked: 0
-  - characterType: 13
-    displayName: 아린
+  - characterType: 14
+    displayName: 묵화
     tagline: 여성 주인공으로 카타나와 함께 여정을 시작한다.
     portrait: {fileID: 0}
     weaponEffect: {fileID: 11400000, guid: 03dacda964ab53397fb83771671ed6f3, type: 2}

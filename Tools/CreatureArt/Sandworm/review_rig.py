@@ -5,7 +5,7 @@ from io_scene_fbx import parse_fbx
 src=Path(bpy.data.filepath).parent
 exported=src/'Sandworm_Rigged.fbx'
 if not exported.exists():
-    exported=src.parents[2]/'Assets/08.Models/Characters/Sandworm/Sandworm.fbx'
+    exported=src.parents[2]/'Assets/08.Models/Characters/Runtime/Monster/Sandworm/Sandworm.fbx'
 root,_=parse_fbx.parse(str(exported))
 objects=next(o for o in root.elems if o.id==b'Objects')
 takes=[o.props[1].split(b'\x00')[0].decode() for o in objects.elems if o.id==b'AnimationStack']

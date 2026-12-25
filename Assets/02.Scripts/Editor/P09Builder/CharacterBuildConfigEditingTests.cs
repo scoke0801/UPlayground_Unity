@@ -12,6 +12,41 @@ namespace UPlayGround.Editor.P09Builder.Tests
         private const string FacePresetPath = "Assets/10.Datas/Actor/P09Silk/Female01_R03/P09_Female01_R03_BuildPreset.asset";
         private const string ExternalPresetPath = "Assets/10.Datas/Actor/P09Atelier/P09_BuildPreset_Archer_A.asset";
 
+        [TestCase("V25")]
+        [TestCase("V26")]
+        [TestCase("V27")]
+        public void 외부_홍채_변경은_얼굴_첫_슬롯만_바꾼다(string id)
+        {
+            var preset = AssetDatabase.LoadAssetAtPath<BuildPreset>(
+                $"Assets/10.Datas/Actor/P09VillageOutfits/P09_BuildPreset_{id}.asset");
+            var config = CharacterBuildConfigEditing.Clone(preset.config);
+            var catalog = new P09AssetCatalog();
+            var profile = catalog.FindIrisProfile(config);
+            Assert.That(profile, Is.Not.Null);
+            var source = config.ExternalModelPrefab.transform.Find(profile.rendererPaths[0]).GetComponent<SkinnedMeshRenderer>();
+            var original = source.sharedMaterials;
+            var root = Object.Instantiate(config.ExternalModelPrefab);
+            try
+            {
+                var face = root.transform.Find(profile.rendererPaths[0]).GetComponent<SkinnedMeshRenderer>();
+                AppearanceApplier.Apply(root, config, catalog);
+                Assert.That(face.sharedMaterials, Is.EqualTo(original));
+                var colors = profile.irisVariants.Select(v => v.faceMaterial).Prepend(profile.materials[0]).ToArray();
+                Assert.That(colors.Distinct().Count(), Is.EqualTo(6));
+                foreach (var color in colors)
+                {
+                    config.ExternalIrisMaterial = color;
+                    AppearanceApplier.Apply(root, CharacterBuildConfigEditing.Clone(config), catalog);
+                    Assert.That(face.sharedMaterial, Is.EqualTo(color));
+                    Assert.That(face.sharedMaterials.Skip(1), Is.EqualTo(original.Skip(1)));
+                    Assert.That(source.sharedMaterials, Is.EqualTo(original));
+                }
+                CharacterBuildConfigEditing.SelectExternalModel(config, null);
+                Assert.That(config.ExternalIrisMaterial, Is.Null);
+            }
+            finally { Object.DestroyImmediate(root); }
+        }
+
         [Test]
         public void 복제한_설정을_편집해도_원본_프리셋은_바뀌지_않는다()
         {

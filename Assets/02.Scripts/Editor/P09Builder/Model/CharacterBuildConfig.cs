@@ -13,6 +13,7 @@ namespace UPlayGround.Editor.P09Builder
         public CharacterActorType PlayerCharacterType = CharacterActorType.None;
 
         public GameObject ExternalModelPrefab;
+        public Material ExternalIrisMaterial;
         public UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet ExternalMotionSet;
 
         // ---------- Body ----------
@@ -75,6 +76,7 @@ namespace UPlayGround.Editor.P09Builder
         {
             ActorKind = BuilderActorKind.Enemy;
             ExternalModelPrefab = null;
+            ExternalIrisMaterial = null;
             ExternalMotionSet = null;
             PlayerCharacterType = CharacterActorType.None;
             Sex = BuilderSex.Male;

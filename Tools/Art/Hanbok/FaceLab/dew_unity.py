@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys,uuid,shutil,re,hashlib
 out=Path('ArtSource/Hanbok/FaceLab/Dew')
-models=Path('Assets/08.Models/Characters')
+models=Path('Assets/08.Models/Characters/Production/Player/Maehwa')
 src=models/'MaehwaPearl'
 stage=out/'Unity'/'MaehwaDew'
 stage.mkdir(parents=True,exist_ok=True)

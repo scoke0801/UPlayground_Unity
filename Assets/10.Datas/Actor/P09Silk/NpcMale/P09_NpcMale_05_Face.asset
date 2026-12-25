@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7a556cb4cb288d499ff48fa583d2c75, type: 3}
+  m_Name: P09_NpcMale_05_Face
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::UPlayGround.Editor.P09Builder.P09FaceMeshProfileSO
+  sex: 0
+  mesh: {fileID: 4300000, guid: 23bfe68db0b93b64e9d864e288c8a104, type: 2}
+  materials:
+  - {fileID: 2100000, guid: 66e5bb6bcbbd3c44a9d3257d3bfc1d0c, type: 2}
+  - {fileID: 2100000, guid: 64027ff0075b2bf4ea94dd5e90966a79, type: 2}
+  useModularEyes: 1
+  skinVariants:
+  - skinColor: {fileID: 11400000, guid: 3b5ca7f040a56494b8328248357cb6f1, type: 2}
+    skinMaterial: {fileID: 2100000, guid: 66e5bb6bcbbd3c44a9d3257d3bfc1d0c, type: 2}
+  - skinColor: {fileID: 11400000, guid: bed9dda81df6041df90bc6c31a10e3e5, type: 2}
+    skinMaterial: {fileID: 2100000, guid: 07336766fd6dbf64f88b6f29253fa1a7, type: 2}
+  - skinColor: {fileID: 11400000, guid: c54eecb32632c426e8ca184db66182bc, type: 2}
+    skinMaterial: {fileID: 2100000, guid: 3894c409795dbb441b348c7166742f34, type: 2}
+  irisVariants:
+  - eyeColor: {fileID: 11400000, guid: abfe15555628f40be890a0ee031874ad, type: 2}
+    faceMaterial: {fileID: 2100000, guid: f0f5ae6fbae303445ba8588545b76b85, type: 2}
+  - eyeColor: {fileID: 11400000, guid: ee18d9fe8a4664844b48992bdad82907, type: 2}
+    faceMaterial: {fileID: 2100000, guid: 9555be5f404de3d4fb4860958c2c9625, type: 2}
+  - eyeColor: {fileID: 11400000, guid: e9e295c7e528a41feb93f56f77affc57, type: 2}
+    faceMaterial: {fileID: 2100000, guid: 81e9abaf07c22414b93a663af75c496b, type: 2}
+  - eyeColor: {fileID: 11400000, guid: fb5a76532501b4bdebec2ab37f9bc7ba, type: 2}
+    faceMaterial: {fileID: 2100000, guid: d2944cd5a6a72ec458c9b8ad3de962bd, type: 2}
+  - eyeColor: {fileID: 11400000, guid: b4c4d27fd2c114d969558e98870da1a5, type: 2}
+    faceMaterial: {fileID: 2100000, guid: 7e9e68bbe63057644b7a8ba5b3877e48, type: 2}
+  blinkProfile: {fileID: 11400000, guid: ac5e89b6d6a75f43bee01fb8901415c3, type: 2}
+  boneNames:
+  - root
+  - Hips
+  - Spine
+  - Chest
+  - UpperChest
+  - Neck
+  - Head
+  - eye_L
+  - eye_R
+  - shoulder_L
+  - Arm_L
+  - forearm_L
+  - hand_L
+  - finger_thumbs_proximal_L
+  - finger_thumbs_intermediate_L
+  - finger_thumbs_distal_L
+  - finger_index_proximal_L
+  - finger_index_intermediate_L
+  - finger_index_distal_L
+  - finger_middle_proximal_L
+  - finger_middle_intermediate_L
+  - finger_middle_distal_L
+  - finger_ring_proximal_L
+  - finger_ring_intermediate_L
+  - finger_ring_distal_L
+  - finger_little_proximal_L
+  - finger_little_intermediate_L
+  - finger_little_distal_L
+  - forarm_Twist_L
+  - z_elbow_L
+  - shoulder_Twist_L
+  - shoulder_R
+  - Arm_R
+  - forearm_R
+  - hand_R
+  - finger_thumbs_proximal_R
+  - finger_thumbs_intermediate_R
+  - finger_thumbs_distal_R
+  - finger_index_proximal_R
+  - finger_index_intermediate_R
+  - finger_index_distal_R
+  - finger_middle_proximal_R
+  - finger_middle_intermediate_R
+  - finger_middle_distal_R
+  - finger_ring_proximal_R
+  - finger_ring_intermediate_R
+  - finger_ring_distal_R
+  - finger_little_proximal_R
+  - finger_little_intermediate_R
+  - finger_little_distal_R
+  - forarm_Twist_R
+  - z_elbow_R
+  - shoulder_Twist_R
+  - ShieldTarget_Back
+  - WeaponTarget_Back
+  - bust_01_L
+  - bust_02_L
+  - bust_01_R
+  - bust_02_R
+  - Upper_Leg_L
+  - Lower_Leg_L
+  - Foot_L
+  - Toes_L
+  - z_knee_L
+  - Osiri_L
+  - Osiri_L.001
+  - Upper_Leg_R
+  - Lower_Leg_R
+  - Foot_R
+  - Toes_R
+  - z_knee_R
+  - Osiri_R
+  - Osiri_R.001
+  - TighBone_L
+  - TighBone_R
+  - Leg_Crotch_R
+  - Leg_Crotch_L
+  rendererPaths:
+  - Mesh/Male/Body/Male_Body_Head/Male_Face_01
+  - Mesh/Male/Body/Male_Body_Head/Male_Face_02
+  - Mesh/Male/Body/Male_Body_Head/Male_Face_03
+  hairAttachments: []
+  fittedMeshes:
+  - rendererPath: Mesh/Male/Body/Male_Body_Chest
+    sourceMesh: {fileID: 7406960211720151783, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 8f44afc8d40dc5c41b34257bc8bf2d34, type: 2}
+  - rendererPath: Mesh/Male/Armor_001/Male_Armor_001_Chest
+    sourceMesh: {fileID: 4828387657488310866, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 758a7bf3ed3893041aafd4788f9ef94c, type: 2}
+  - rendererPath: Mesh/Male/Armor_002/Male_Armor_002_Chest
+    sourceMesh: {fileID: -5290251156038909454, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 01846cebedf090d4aab003bd63c957ab, type: 2}
+  - rendererPath: Mesh/Male/Armor_003/Male_Armor_003_Chest
+    sourceMesh: {fileID: -8935450598077159813, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 33c03dab3c55e334894b8a7a9ebe9b6f, type: 2}
+  - rendererPath: Mesh/Male/Armor_004/Male_Armor_004_Chest
+    sourceMesh: {fileID: -8092682501389295192, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 145fbae04562786409b657b44259db8e, type: 2}
+  - rendererPath: Mesh/Male/Armor_005/Male_Armor_005_Chest
+    sourceMesh: {fileID: -4353558069597805175, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: eefd1c3d1deb73b40b4f6ee2cbdd9df5, type: 2}
+  - rendererPath: Mesh/Male/Armor_006/Male_Armor_006_Chest
+    sourceMesh: {fileID: 2527678148224280621, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: b984975082ef84f47bf8da8aa261ced3, type: 2}
+  - rendererPath: Mesh/Male/Armor_007/Male_Armor_007_Chest
+    sourceMesh: {fileID: 3670982735098023197, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 71443c96a4ce6b443a6b800505264ee2, type: 2}
+  - rendererPath: Mesh/Male/Armor_008/Male_Armor_008_Chest
+    sourceMesh: {fileID: 6197780811139333140, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 3e8fa1c2af6cbc24a990175c38b2c724, type: 2}
+  - rendererPath: Mesh/Male/Armor_009/Male_Armor_009_Chest
+    sourceMesh: {fileID: 673011028685000920, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 1cd27c6eda9cd8f4eb73c00aeb9b3ba7, type: 2}
+  - rendererPath: Mesh/Male/Armor_010/Male_Armor_010_Chest
+    sourceMesh: {fileID: -5664910529118729188, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: 4a335a66cb8a67346805e097d76d4f3a, type: 2}
+  - rendererPath: Mesh/Male/Armor_011/Male_Armor_011_Chest
+    sourceMesh: {fileID: -3842268374451470983, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: e95a4552219097c44be0b8e75a5b1f8a, type: 2}
+  - rendererPath: Mesh/Male/Armor_012/Male_Armor_012_Chest
+    sourceMesh: {fileID: -5593608000815057335, guid: e5da2379dc44b4e4d9a3b9a9eac5e5b9, type: 3}
+    mesh: {fileID: 4300000, guid: d7dfb7d9941b3d741bc4da1f4501c85a, type: 2}

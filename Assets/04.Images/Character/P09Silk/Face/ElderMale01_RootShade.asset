@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!28 &2800000
+Texture2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: ElderMale01_RootShade
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 4
+  m_Width: 128
+  m_Height: 2
+  m_CompleteImageSize: 1024
+  m_MipsStripped: 0
+  m_TextureFormat: 4
+  m_MipCount: 1
+  m_IsReadable: 1
+  m_IsPreProcessed: 0
+  m_IgnoreMipmapLimit: 1
+  m_MipmapLimitGroupName: 
+  m_StreamingMipmaps: 0
+  m_StreamingMipmapsPriority: 0
+  m_VTOnly: 0
+  m_AlphaIsTransparency: 0
+  m_ImageCount: 1
+  m_TextureDimension: 2
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_LightmapFormat: 0
+  m_ColorSpace: 1
+  m_PlatformBlob: 
+  image data: 1024
+  _typelessdata: ffffff00ffffff02ffffff04ffffff06ffffff08ffffff0affffff0cffffff0effffff10ffffff12ffffff14ffffff16ffffff18ffffff1affffff1cffffff1effffff20ffffff22ffffff24ffffff26ffffff28ffffff2affffff2cffffff2effffff30ffffff32ffffff34ffffff36ffffff38ffffff3affffff3cffffff3effffff40ffffff42ffffff44ffffff46ffffff48ffffff4affffff4cffffff4effffff50ffffff52ffffff54ffffff56ffffff58ffffff5affffff5cffffff5effffff60ffffff62ffffff64ffffff66ffffff68ffffff6affffff6cffffff6effffff70ffffff72ffffff74ffffff76ffffff78ffffff7affffff7cffffff7effffff81ffffff83ffffff85ffffff87ffffff89ffffff8bffffff8dffffff8fffffff91ffffff93ffffff95ffffff97ffffff99ffffff9bffffff9dffffff9fffffffa1ffffffa3ffffffa5ffffffa7ffffffa9ffffffabffffffadffffffafffffffb1ffffffb3ffffffb5ffffffb7ffffffb9ffffffbbffffffbdffffffbfffffffc1ffffffc3ffffffc5ffffffc7ffffffc9ffffffcbffffffcdffffffcfffffffd1ffffffd3ffffffd5ffffffd7ffffffd9ffffffdbffffffddffffffdfffffffe1ffffffe3ffffffe5ffffffe7ffffffe9ffffffebffffffedffffffeffffffff1fffffff3fffffff5fffffff7fffffff9fffffffbfffffffdffffffffffffff00ffffff02ffffff04ffffff06ffffff08ffffff0affffff0cffffff0effffff10ffffff12ffffff14ffffff16ffffff18ffffff1affffff1cffffff1effffff20ffffff22ffffff24ffffff26ffffff28ffffff2affffff2cffffff2effffff30ffffff32ffffff34ffffff36ffffff38ffffff3affffff3cffffff3effffff40ffffff42ffffff44ffffff46ffffff48ffffff4affffff4cffffff4effffff50ffffff52ffffff54ffffff56ffffff58ffffff5affffff5cffffff5effffff60ffffff62ffffff64ffffff66ffffff68ffffff6affffff6cffffff6effffff70ffffff72ffffff74ffffff76ffffff78ffffff7affffff7cffffff7effffff81ffffff83ffffff85ffffff87ffffff89ffffff8bffffff8dffffff8fffffff91ffffff93ffffff95ffffff97ffffff99ffffff9bffffff9dffffff9fffffffa1ffffffa3ffffffa5ffffffa7ffffffa9ffffffabffffffadffffffafffffffb1ffffffb3ffffffb5ffffffb7ffffffb9ffffffbbffffffbdffffffbfffffffc1ffffffc3ffffffc5ffffffc7ffffffc9ffffffcbffffffcdffffffcfffffffd1ffffffd3ffffffd5ffffffd7ffffffd9ffffffdbffffffddffffffdfffffffe1ffffffe3ffffffe5ffffffe7ffffffe9ffffffebffffffedffffffeffffffff1fffffff3fffffff5fffffff7fffffff9fffffffbfffffffdffffffff
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 

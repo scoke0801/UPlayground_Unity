@@ -413,6 +413,7 @@ namespace UPlayGround.Editor.P09Builder
             {
                 int hash = 17;
                 hash = hash * 31 + GetId(config.ExternalModelPrefab);
+                hash = hash * 31 + GetId(config.ExternalIrisMaterial);
                 hash = hash * 31 + (int)config.Sex;
                 hash = hash * 31 + (config.UseMagicaCloth ? 1 : 0);
                 hash = hash * 31 + GetId(config.BustSizeSo);

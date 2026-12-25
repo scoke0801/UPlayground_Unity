@@ -46,7 +46,7 @@ for state in contact['poses'].values():
     assert state['Wear']['total']==0 and state['Body']['total']==state['Body']['scalp']
 for p in (out/'Unity').rglob('*'):
     if p.is_file():
-        local=Path('Assets/08.Models/Characters')/p.relative_to(out/'Unity')
+        local=Path('Assets/08.Models/Characters/Production/Player/Maehwa')/p.relative_to(out/'Unity')
         assert local.read_bytes()==p.read_bytes(),local
 items={'References/Maehwa_FaceGuide.png':root/'References/Maehwa_FaceGuide.png'}
 for p in out.rglob('*'):

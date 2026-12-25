@@ -28,6 +28,12 @@ namespace UPlayGround.Editor.P09Builder
             {
                 // 외부 모델에서도 구매본과 같은 참조를 쓰는 P09 부품만 교체한다.
                 config.ResolveToonLook().Apply(prefabRoot);
+                if (config.ExternalIrisMaterial)
+                {
+                    var profile = catalog.FindIrisProfile(config);
+                    if (!profile) throw new System.InvalidOperationException("외부 모델의 홍채 프로파일을 확인하세요.");
+                    profile.ApplyIrisMaterial(prefabRoot, config.ExternalIrisMaterial);
+                }
                 return;
             }
 
@@ -56,14 +62,16 @@ namespace UPlayGround.Editor.P09Builder
             }
 
             // SkinColor
-            if (config.SkinColorSo != null)
+            // 공용 UV를 쓰는 교체 얼굴은 메시 적용 뒤 몸과 함께 처리한다.
+            bool modularEyes = config.FaceMeshProfile && config.FaceMeshProfile.useModularEyes;
+            if (!modularEyes && config.SkinColorSo != null)
             {
                 // 이전 프리셋에 반대 성별의 피부가 저장돼 있어도 같은 색의 UV를 사용한다.
                 ApplySkinColor(allTransforms, catalog.ResolveSkin(config.Sex, config.SkinColorSo));
             }
 
             // EyeColor
-            if (config.EyeColorSo != null)
+            if (!modularEyes && config.EyeColorSo != null)
                 ApplyEyeColor(allTransforms, ToData(catalog.EyeColors), GetId(config.EyeColorSo));
 
             // FacialHair (Male only)
@@ -91,7 +99,14 @@ namespace UPlayGround.Editor.P09Builder
             {
                 if (config.Sex != config.FaceMeshProfile.sex)
                     throw new System.InvalidOperationException("교체 얼굴과 P09 베이스의 성별이 다릅니다.");
-                config.FaceMeshProfile.Apply(prefabRoot);
+                config.FaceMeshProfile.Apply(prefabRoot, config.EyeColorSo, config.SkinColorSo ? catalog.ResolveSkin(config.Sex, config.SkinColorSo) : null);
+                if (modularEyes)
+                {
+                    if (config.SkinColorSo)
+                        ApplySkinColor(allTransforms, catalog.ResolveSkin(config.Sex, config.SkinColorSo));
+                    if (config.EyeColorSo)
+                        ApplyEyeColor(allTransforms, ToData(catalog.EyeColors), GetId(config.EyeColorSo));
+                }
             }
             // 전용 프로파일과 교체 얼굴이 남긴 공용 재질까지 마지막에 한 번 처리한다.
             standard.Apply(prefabRoot);

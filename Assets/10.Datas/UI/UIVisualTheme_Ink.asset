@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a20499ac5e6c4c1d95f5129dade9db95, type: 3}
+  m_Name: UIVisualTheme_Ink
+  m_EditorClassIdentifier: UPlayGround.UI::UPlayGround.UI.UIVisualThemeSO
+  _panelFrame: {fileID: 21300000, guid: 0d91cb5e18534c83a3d875c0eef8adc8, type: 3}
+  _buttonFrame: {fileID: 21300004, guid: fc8dfde399cc4f4b964fffd00c8fbead, type: 3}
+  _tabFocusFrame: {fileID: 21300000, guid: fc8dfde399cc4f4b964fffd00c8fbead, type: 3}
+  _cardFrame: {fileID: 21300004, guid: fc8dfde399cc4f4b964fffd00c8fbead, type: 3}
+  _slotFocusFrame: {fileID: 21300000, guid: fc8dfde399cc4f4b964fffd00c8fbead, type: 3}
+  _inputGlyphs: {fileID: 11400000, guid: 691d9e14256363048a460e8354e6bf13, type: 2}
+  _screenDim: {r: 0.01, g: 0.015, b: 0.025, a: 0.78}
+  _panel: {r: 1, g: 1, b: 1, a: 1}
+  _surface: {r: 0.17, g: 0.19, b: 0.26, a: 1}
+  _surfaceRaised: {r: 0.48, g: 0.31, b: 0.29, a: 1}
+  _focus: {r: 1, g: 0.851, b: 0.565, a: 1}
+  _textMain: {r: 0.96, g: 0.97, b: 0.98, a: 1}
+  _textSub: {r: 0.88, g: 0.86, b: 0.83, a: 1}
+  _textMuted: {r: 0.46, g: 0.5, b: 0.54, a: 1}
+  _positive: {r: 0.34, g: 0.82, b: 0.53, a: 1}
+  _negative: {r: 0.9, g: 0.3, b: 0.32, a: 1}
+  _warning: {r: 0.95, g: 0.7, b: 0.25, a: 1}
+  _disabled: {r: 0.36, g: 0.39, b: 0.43, a: 1}
+  _titleSize: 40
+  _headingSize: 32
+  _bodySize: 24
+  _labelSize: 20
+  _captionSize: 18
+  _hudInkHeader: {fileID: 21300000, guid: e28df1434a284269a92a7be09864d0cd, type: 3}
+  _combatPanel: {fileID: 21300000, guid: ae8780637dfe4efbaf153045ee603bc5, type: 3}
+  _breakIcon: {fileID: 21300000, guid: 1659f8cee74c4534a1d2ba2e63cc85a8, type: 3}
+  _chainIdleAlpha: 0.32
+  _quickSlotIdleAlpha: 0.45
+  _quickSlotCombatAlpha: 0.8
+  _quickSlotIdleScale: 0.85
+  _quickSlotFocusScale: 1.15
+  _quickSlotLowHealth: 0.3
+  _chainUltimateIcon: {fileID: 21300000, guid: a74180fadf54495b89c5e51ef3a72d8e, type: 3}
+  _modifierRing: {fileID: 21300000, guid: 4d6c0c630c314c229216633e69ed5076, type: 3}
+  _skillLandscape: {fileID: 21300000, guid: bf20f21993a24c12afc53f506634fd7c, type: 3}
+  _paintBloom: {fileID: 21300000, guid: c317bd8884cb49e3a125dfd3237a46a6, type: 3}
+  _landscapeDuration: 0.22
+  _bloomDuration: 0.42
+  _bloomSize: 110
+  _revivalRing: {fileID: 21300000, guid: 8a46347fd02140c2a146af281c434931, type: 3}
+  _rescueInk: {fileID: 21300000, guid: a63f3cce8619492793a1ddda385b8491, type: 3}
+  _partyFlowPeriod: 2.4
+  _hudInkOpacity: 0.82
+  _enemyWidth: 292
+  _bossWidth: 664
+  _bossTop: 32
+  _enemyElements:
+  - {fileID: 21300000, guid: 2f12631e0a702412fa0319cb53b3d38c, type: 3}
+  - {fileID: 21300000, guid: e8ca0d1bbb09545fdbb4aa867f1390ae, type: 3}
+  - {fileID: 21300000, guid: 7ba6b978bda1a46cda9de51cf602e2fe, type: 3}
+  - {fileID: 21300000, guid: 27cbb24b6100e49da898a20d0c1cc42e, type: 3}
+  - {fileID: 21300000, guid: c5583b2b7a09e40ada30df5b0bd88dd2, type: 3}
+  - {fileID: 21300000, guid: b93522444620e4f35981e1241d887f85, type: 3}
+  _focusDuration: 0.1
+  _focusScale: 1.035
+  _pressedScale: 0.96

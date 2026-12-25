@@ -35,9 +35,40 @@ namespace UPlayGround.Editor.P09Builder
 
         public bool IsLoaded { get; private set; }
 
+        private readonly List<P09FaceMeshProfileSO> _irisProfiles = new();
+        private bool _irisProfilesLoaded;
+
+        /// <summary>외부 모델은 얼굴 메시와 렌더러 경로가 모두 일치할 때만 홍채를 편집한다.</summary>
+        public P09FaceMeshProfileSO FindIrisProfile(CharacterBuildConfig config)
+        {
+            var model = config.ExternalModelPrefab;
+            if (!model) return config.FaceMeshProfile;
+            if (!_irisProfilesLoaded)
+            {
+                foreach (var guid in AssetDatabase.FindAssets("t:P09FaceMeshProfileSO"))
+                {
+                    var profile = AssetDatabase.LoadAssetAtPath<P09FaceMeshProfileSO>(AssetDatabase.GUIDToAssetPath(guid));
+                    if (profile && profile.mesh && profile.irisVariants is { Length: > 0 })
+                        _irisProfiles.Add(profile);
+                }
+                _irisProfilesLoaded = true;
+            }
+
+            P09FaceMeshProfileSO match = null;
+            foreach (var profile in _irisProfiles)
+            {
+                if (!profile || !profile.MatchesFace(model)) continue;
+                if (match) return null;
+                match = profile;
+            }
+            return match;
+        }
+
         public void Refresh()
         {
             ClearAll();
+            _irisProfiles.Clear();
+            _irisProfilesLoaded = false;
 
             if (!AssetDatabase.IsValidFolder(PathConfig.CatalogRoot))
             {

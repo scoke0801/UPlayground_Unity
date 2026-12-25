@@ -66,15 +66,15 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.98}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300002, guid: cc7a90890dda49049659a2c9a08dc34c, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300002, guid: fc8dfde399cc4f4b964fffd00c8fbead, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier:
   _button: {fileID: 7100000000000000005}
   _buttonText: {fileID: 7100000000000000204}
-  _theme: {fileID: 11400000, guid: 103e23c086a9409a8f07e58fe305735b, type: 2}
+  _theme: {fileID: 11400000, guid: 8f403263828c46aa9251458c9f2a4819, type: 2}
   _visualTarget: {fileID: 7100000000000000002}
   _background: {fileID: 7100000000000000004}
   _animateScale: 1

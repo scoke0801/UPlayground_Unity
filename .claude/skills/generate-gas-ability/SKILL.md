@@ -1,6 +1,6 @@
 ---
 name: generate-gas-ability
-description: "UPlayGround 프로젝트의 Gameplay Ability System(GAS) 데이터를 생성·복제·구성·검증한다. 다음 상황에서 반드시 이 스킬을 사용한다: (1) Ability 데이터 제작 — 'Ability 만들어줘', '스킬 추가해줘', '궁극기 데이터 만들어', '몬스터 공격 Ability 추가', '보스 패턴 Ability' 처럼 GameplayAbilitySO/AbilitySetSO/GameplayEffectSO/Motion Payload 에셋을 새로 만들거나 고칠 때. (2) 연결 작업 — 'MotionKey 매핑해줘', 'HitPhase 맞춰줘', 'AbilitySet에 연결해줘', 'aiSelectable 켜줘', '플레이어 스킬 슬롯에 붙여줘'. (3) 공유/포크 — '이 Ability 복제해서 보스용으로', '공용 Set 상속해서 파생 만들어', 'Fork 해줘'. (4) 태그 트리거 — '피격 시 자동 발동', '태그 조건 붙여줘', 'Request 라우터', 'GameplayEvent 트리거'. (5) 진단 — 'Ability 데이터 검증', 'MotionKey 해석 안 됨', 'AbilityDataValidator 오류'. 반대로 Ability 런타임 C# 코드 자체를 수정하거나(ActorAbilitySystem, 태스크 노드 구현) GAS 아키텍처를 설명만 하는 요청에는 사용하지 않는다."
+description: "UPlayGround의 Gameplay Ability 데이터(GameplayAbilitySO, AbilitySetSO, GameplayEffectSO, Motion Payload)를 만들고 복제·연결·검증한다. 스킬·궁극기·몬스터 공격 추가, MotionKey·HitPhase 연결, 태그 트리거, AbilityDataValidator 오류에 사용한다. 런타임 C# 수정에는 쓰지 않는다."
 ---
 
 # UPlayGround GAS 데이터 제작

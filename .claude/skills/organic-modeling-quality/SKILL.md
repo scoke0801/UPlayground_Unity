@@ -1,6 +1,6 @@
 ---
 name: organic-modeling-quality
-description: "Blender(MCP·백그라운드 CLI)로 나무 줄기·고사목·바위·통나무·그루터기·석조 소품 같은 유기체/자연물 메시를 만들 때, 프리미티브 조합·플랫 셰이딩으로 각지고 로우폴리해 보이는 문제를 막는 레시피·폴리 예산·셰이딩 규칙·멀티앵글 자체 검수 기준. 다음 상황에서 사용한다: '나무 만들어줘', '고사목/쓰러진 나무/통나무/그루터기 모델', '바위·돌 만들어줘', 'Blender로 자연물 소품', '모델이 너무 각져/로우폴리야/막대기 같아', '바위가 감자 같아', '나무 줄기 퀄리티 올려줘'. 반대로 드롭 아이템 월드 모델(drop-item-world-model), 건물·모듈러 키트 그리드 설계(environment-artist), 배치·산포·묻기(TERRAIN_WATER_ART_LESSONS A.4, set-dressing), 구매 에셋 연결만 하는 작업, 잎·카드 텍스처 제작에는 사용하지 않는다."
+description: "Blender로 나무·고사목·통나무·그루터기·바위 같은 자연물 메시를 만들거나, 각지고 로우폴리로 보이는 자연물을 고칠 때 사용한다. 제작 레시피와 프로젝트 실측 폴리 예산을 담고 있다. 건물, 드롭 아이템, 배치 작업에는 쓰지 않는다."
 ---
 
 # 유기체 모델링 품질
@@ -36,7 +36,7 @@ Blender 스크립트로 만든 자연물이 "직선 원기둥 + 막대기 가지
 4. **컷**: 지면 아래(z < -0.05) 제거, 통나무·그루터기 단면은 약간 비스듬히.
 5. **Decimate(Collapse)** 로 예산까지 → 정리(병합·퇴화면 제거·가장 큰 섬만 유지·노멀 통일).
 6. **피벗** 바닥 중심 → **노멀**(마지막. Decimate 뒤에 해야 한다).
-7. **UV**(uv-workflow) → **LOD**(lod-pipeline) → **FBX**(unity-export). 익스포트 전 모든 모디파이어를 Apply하고 스케일 1을 확인한다.
+7. **UV** → **LOD** → **FBX**. 익스포트 전 모든 모디파이어를 Apply하고 스케일 1을 확인한다.
    LOD는 LOD0 사본을 Decimate한 뒤 `finish_normals`와 `measure`를 LOD마다 다시 돌린다. 토폴로지가 바뀌면 LOD0의 커스텀 노멀은 맞지 않는다.
 
 하드서피스(석조 소품)는 순서가 다르다: 형태 → Bevel(폭 0.01~0.03m, 2~3세그먼트, 각도 제한 30°) → (필요 시) Subdivision → Weighted Normal. Bevel을 Subdivision 뒤에 두면 모서리가 찌그러진다.
@@ -68,7 +68,7 @@ Blender 스크립트로 만든 자연물이 "직선 원기둥 + 막대기 가지
 | 바위 중(2~7m) | 252~1,334 | 400~1,400 |
 | 바위 대(수십 m) | TGV Large 5,150 | 2,000~5,000 |
 
-LOD 비율 실측: LOD1 55~75%, LOD2 30~55%(TGV·Farm). lod-pipeline의 일반값(40~60/15~30%)보다 이 표를 우선한다. 예산은 대상 씬에서 측정하기 전까지 목표일 뿐 성능 판정이 아니다.
+LOD 비율 실측: LOD1 55~75%, LOD2 30~55%(TGV·Farm). 예산은 대상 씬에서 측정하기 전까지 목표일 뿐 성능 판정이 아니다.
 
 ## 5. 셰이딩·노멀 (Blender 4.1+, 5.2.2 확인)
 
@@ -93,7 +93,7 @@ LOD 비율 실측: LOD1 55~75%, LOD2 30~55%(TGV·Farm). lod-pipeline의 일반�
 | `tris` | 4장 목표 범위 | |
 | `scale` | 1,1,1 | |
 | FBX 왕복 | 다시 가져와도 위 값이 같음. **노멀·스무딩·tris만** 비교한다. `bake_space_transform`로 Y-up이 굽혀져 Blender 재가져오기에서는 축·`local_min_z`가 바뀌어 보이는 것이 정상이며, Unity 크기·축은 이 검사로 검증되지 않는다 | 데모 `fbx_roundtrip` |
-| UV(익스포트 전) | UV 레이어 ≥ 1, 0~1 밖 UV 없음. 리메시가 UV를 지우므로 uv-workflow로 편 뒤 확인 | `measure`는 UV를 보지 않는다 |
+| UV(익스포트 전) | UV 레이어 ≥ 1, 0~1 밖 UV 없음. 리메시가 UV를 지우므로 다시 편 뒤 확인 | `measure`는 UV를 보지 않는다 |
 
 화면 4구도는 모두 본다(한 장만 보고 완료 판정 금지): ① 3/4 ② 측면(실루엣이 직선이면 실패) ③ 위 45~60°(별 모양·등간격이면 실패) ④ 1~3m 근접(접합부 이음새, 면 끊김, 떠 있음). 가능하면 같은 화면에 나이브 버전이나 구매 에셋을 나란히 둔다. 렌더는 실루엣·셰이딩 확인용이고 미술 품질 판정이 아니다.
 
@@ -107,8 +107,8 @@ LOD 비율 실측: LOD1 55~75%, LOD2 30~55%(TGV·Farm). lod-pipeline의 일반�
 ## 7. Unity 임포트·질감
 
 - Model Import: **Normals = Import**(기본). Calculate는 단일 각도로 하드 엣지를 정해 의도한 샤프가 깨진다(Unity 6 매뉴얼). Smoothness Source·Smoothing Angle은 바꾸지 않는다(Smoothing Angle은 Calculate 전용). 노멀맵을 쓰면 Tangents = Calculate Mikktspace.
-- FBX 설정은 Unity에서 검증된 `ArtSource/DropItems/_lib/dropitem_lib.py`와 같게 둔다: `apply_scale_options='FBX_SCALE_ALL'`, `axis_forward='-Z'`, `axis_up='Y'`, `bake_space_transform=True`, `mesh_smooth_type='FACE'`, `use_mesh_modifiers=True`, `object_types={'MESH'}`(데모 `demo()`와 동일). 유기체 메시로 Unity 크기·축을 확인한 적은 아직 없으므로 첫 적용 때 1m 큐브 옆에서 확인한다(Unity 슬롯 필요).
-- 노멀맵 없이 질감 살리기: 큰 형태와 부드러운 노멀이 먼저다. 그다음 버텍스 컬러(오목부 어둡게, 위쪽 밝게)나 AO를 컬러 속성에 굽고, 트림·아틀라스 텍스처(uv-workflow)를 쓴다. lilToon·URP 머티리얼 연결과 버텍스 컬러 사용 여부는 대상 셰이더에서 확인한다(이 스킬에서 실증하지 않음).
+- FBX 설정은 Unity에서 검증된 `ArtSource/DropItems/_lib/dropitem_lib.py`와 같게 둔다: `apply_scale_options='FBX_SCALE_ALL'`, `axis_forward='-Z'`, `axis_up='Y'`, `bake_space_transform=True`, `mesh_smooth_type='FACE'`, `use_mesh_modifiers=True`, `object_types={'MESH'}`(데모 `demo()`와 동일). 유기체 메시로 Unity 크기·축을 확인한 적은 아직 없으므로 첫 적용 때 1m 큐브 옆에서 확인한다.
+- 노멀맵 없이 질감 살리기: 큰 형태와 부드러운 노멀이 먼저다. 그다음 버텍스 컬러(오목부 어둡게, 위쪽 밝게)나 AO를 컬러 속성에 굽고, 트림·아틀라스 텍스처를 쓴다. lilToon·URP 머티리얼 연결과 버텍스 컬러 사용 여부는 대상 셰이더에서 확인한다(이 스킬에서 실증하지 않음).
 
 ## 경계
 

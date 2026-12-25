@@ -14,10 +14,10 @@ parser.add_argument("--sources", action="store_true", help="Tripo 입력과 원�
 args = parser.parse_args()
 src = Path("ArtSource/BlackPlum/Modular")
 tools = src / "02_blender/sway25/Humanoid"
-models = Path("Assets/08.Models/Characters/BlackPlum25")
-h = models / "Sway25/Humanoid"
-rear = h / "Silk11_Rear.asset"
-shared = h.parent / "Silk11.asset"
+models = Path("Assets/08.Models/Characters/Production/Player/Mukhwa")
+h = Path("Assets/08.Models/Characters/Runtime/Player/Mukhwa")
+rear = h / "Meshes/Silk11_Rear.asset"
+shared = models / "Sway25/Silk11.asset"
 base = h / "PlayerModel_BlackPlum25.prefab"
 variant = Path("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab")
 party = Path("Assets/10.Datas/Party")
@@ -81,7 +81,7 @@ guid(models / "Lite25/BlackPlum25_Lite.prefab")
 model = read(base)
 field(model, "m_Avatar", guid(h / "Sway25_Humanoid.fbx"))
 field(model, "m_Mesh", guid(rear))
-field(read(h / "PlayerModel_BlackPlum25_Tall.prefab"), "m_Mesh", guid(shared))
+field(read(models / "Sway25/Humanoid/PlayerModel_BlackPlum25_Tall.prefab"), "m_Mesh", guid(shared))
 check(model.count("::MagicaCloth2.MagicaCloth\n") == 5, "MagicaCloth 5개")
 mesh = read(rear)
 check(re.findall(r"^ +indexCount: (\d+)", mesh, re.M) == ["65751"], "뒷머리 인덱스")
@@ -119,7 +119,8 @@ field(row, "fullBodySprite", guid(icons / "Player_Mukhwa_Full.png"))
 if args.replay and not errors:
     with tempfile.TemporaryDirectory() as tmp:
         dst = Path(tmp) / shared
-        dst.parent.joinpath("Humanoid").mkdir(parents=True)
+        dst.parent.mkdir(parents=True)
+        (Path(tmp) / rear).parent.mkdir(parents=True)
         dst.write_bytes(shared.read_bytes())
         subprocess.run([sys.executable, str((tools / "rear_tips.py").resolve())], cwd=tmp, check=True)
         check(read(Path(tmp) / rear) == mesh, "뒷머리 재생성 결과")

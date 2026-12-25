@@ -1,6 +1,6 @@
 ---
 name: write-commit-message
-description: "UPlayGround 프로젝트의 커밋 컨벤션을 따르는 한국어 git 커밋 메시지를 staged diff 기반으로 작성한다. 다음 상황에서 반드시 사용한다: (1) 커밋 메시지 작성 — '커밋 메시지 써줘/작성해줘/만들어줘/뽑아줘', 'commit message 작성', '이 변경 커밋 메시지로'. (2) 커밋 수행 요청 — '커밋해줘', '이거 커밋해', 'staged 커밋' 처럼 메시지를 직접 지어 커밋까지 해야 할 때(메시지 문안을 이 스킬로 작성한 뒤 커밋). (3) 메시지 다듬기 — '커밋 메시지 다듬어줘/한글로 바꿔줘/컨벤션 맞춰줘'. 반대로 'git 사용법', '커밋 되돌리기/reset/rebase 방법', '커밋 로그 보여줘', '브랜치 전략' 같은 git 조작·설명 요청에는 사용하지 않는다."
+description: "UPlayGround 컨벤션에 맞는 한국어 커밋 메시지를 staged diff에서 작성하거나 다듬는다. 커밋 메시지 요청과 단일 커밋 요청에 사용한다."
 ---
 
 # Write Commit Message (UPlayGround 한국어 커밋 컨벤션)

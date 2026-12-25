@@ -5,7 +5,7 @@ paths:
 
 # Editor 데이터 도구 안전 규칙
 
-에셋을 일괄 생성·수정·가져오는 Editor 도구를 고칠 때 적용한다. Claude Code는 Editor 폴더 파일을 읽거나 고칠 때 자동으로 읽고, 다른 Agent는 AGENTS.md 안내를 따라 직접 연다.
+에셋을 일괄 생성·수정·가져오는 Editor 도구를 고칠 때 적용한다.
 
 - SO Spreadsheet import의 기존 에셋 식별은 GUID 정확 일치, path 정확 일치 순으로 처리한다. GUID/path가 제공됐는데 유효하지 않으면 이름으로 폴백하지 말고 import를 실패시킨다.
 - 이름 폴백은 GUID와 path가 둘 다 없을 때만 허용하며, 동일 이름 후보가 여러 개면 모호성 오류로 처리한다. ObjectReference export에는 GUID/path/name과 함께 assembly-qualified type을 보존한다.

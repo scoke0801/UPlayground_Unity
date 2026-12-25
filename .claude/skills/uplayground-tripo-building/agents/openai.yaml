@@ -1,0 +1,4 @@
+interface:
+  display_name: "UPlayground Tripo 건물 제작"
+  short_description: "건물 4면도와 Tripo 제작부터 리토폴, Unity 검증과 개선까지"
+  default_prompt: "$uplayground-tripo-building으로 지정한 건물의 제작 단계를 확인하고 요청한 범위까지 진행해 줘."

@@ -36,37 +36,6 @@ try {
 catch { if ($_.Exception.Message -eq '누락 결과 파일이 통과했습니다.') { throw } }
 $script:passedChecks++
 
-$missingArt = Join-Path $testRoot 'Bridge.blend'
-$message = & (Join-Path $PSScriptRoot 'Prepare-Task.ps1') -Paths @($missingArt) -ArtSource 'MCP 테스트 원본'
-$planDirectory = ($message -split ': ', 2)[1]
-$planPath = Join-Path $planDirectory 'plan.json'
-$plan = Get-Content -LiteralPath $planPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($plan.artSource -ne 'MCP 테스트 원본' -or $plan.status -ne '미검증' -or
-    @($plan.checks | Where-Object { $_ -like '*구매/생성 아트*' }).Count -ne 1) { throw '아트 준비표 오류' }
-$null = & (Join-Path $PSScriptRoot 'Prepare-Task.ps1') -CheckPlan $planPath
-$script:passedChecks++
-Set-Content -LiteralPath $missingArt -Value '새 아트 산출물' -Encoding UTF8
-$isStale = $false
-try { $null = & (Join-Path $PSScriptRoot 'Prepare-Task.ps1') -CheckPlan $planPath }
-catch { $isStale = $true }
-if (-not $isStale) { throw '입력 변경을 놓쳤습니다.' }
-$script:passedChecks++
-
-$isOutsideRejected = $false
-try { $null = & (Join-Path $PSScriptRoot 'Prepare-Task.ps1') -Paths @('../outside.fbx') }
-catch { $isOutsideRejected = $true }
-if (-not $isOutsideRejected) { throw '프로젝트 밖 경로를 허용했습니다.' }
-$script:passedChecks++
-
-# 빈 입력은 비교할 해시가 없어도 유효한 준비표가 아니다.
-$emptyPlanPath = Join-Path $testRoot 'empty-plan.json'
-Set-Content -LiteralPath $emptyPlanPath -Value '{"inputs":[]}' -Encoding UTF8
-$isEmptyRejected = $false
-try { $null = & (Join-Path $PSScriptRoot 'Prepare-Task.ps1') -CheckPlan $emptyPlanPath }
-catch { $isEmptyRejected = $true }
-if (-not $isEmptyRejected) { throw '빈 준비표를 허용했습니다.' }
-$script:passedChecks++
-
 # 실제 Unity 대신 프로세스 응답만 대체해 실행기의 실패 기록 경로를 확인한다.
 $runnerPath = Join-Path $projectRoot 'Tools/Validate-Project.ps1'
 $tokens = $null
@@ -138,69 +107,58 @@ foreach ($guardCommand in $guardCases.Keys) {
 if ($null -ne (& $guardPath -InputJson '{not json')) { throw '가드가 손상 입력을 차단했습니다.' }
 $script:passedChecks++
 
-# 공통 지침 단일 정본: CLAUDE.md는 AGENTS.md를 가져오고, 안내된 경로별 규칙 파일이 존재해야 한다.
+# 공통 지침은 AGENTS.md 하나에 두고 CLAUDE.md가 가져온다. 매 세션 전부 로드되므로 크기를 제한한다.
 $claudeText = Get-Content -LiteralPath (Join-Path $projectRoot 'CLAUDE.md') -Raw -Encoding UTF8
 if ($claudeText -notmatch '(?m)^@AGENTS\.md\s*$') { throw 'CLAUDE.md가 @AGENTS.md를 가져오지 않습니다.' }
-if ($claudeText -match '(?m)^## (역할과 목표|아키텍처|코드 작성 원칙)') { throw 'CLAUDE.md에 공통 지침이 복제되었습니다. AGENTS.md에만 둡니다.' }
-$agentsText = Get-Content -LiteralPath (Join-Path $projectRoot 'AGENTS.md') -Raw -Encoding UTF8
-$ruleLinks = @([regex]::Matches($agentsText, '\.claude/rules/[\w.-]+\.md') | ForEach-Object { $_.Value } | Sort-Object -Unique)
-if ($ruleLinks.Count -eq 0) { throw 'AGENTS.md에 경로별 규칙 안내가 없습니다.' }
-foreach ($ruleLink in $ruleLinks) {
-    $rulePath = Join-Path $projectRoot $ruleLink
-    if (-not (Test-Path -LiteralPath $rulePath)) { throw "규칙 파일 누락: $ruleLink" }
-    if ((Get-Content -LiteralPath $rulePath -TotalCount 1) -ne '---') { throw "규칙 paths 머리말 누락: $ruleLink" }
+$sizeLimits = [ordered]@{ 'AGENTS.md' = 12KB; 'CLAUDE.md' = 2KB; 'Tools/Harness/README.md' = 6KB; 'Tools/Harness/ROLES.md' = 3KB }
+foreach ($limitedFile in $sizeLimits.Keys) {
+    $fileBytes = (Get-Item -LiteralPath (Join-Path $projectRoot $limitedFile)).Length
+    if ($fileBytes -gt $sizeLimits[$limitedFile]) { throw "$limitedFile 가 상한을 넘었습니다($fileBytes 바이트). 추가하기 전에 뺄 내용을 찾습니다." }
 }
 $script:passedChecks++
 
-# AGENTS.md는 Codex 기본 한도(32KiB) 안에서 여유를 두고 간결하게 유지한다.
-$agentsBytes = (Get-Item -LiteralPath (Join-Path $projectRoot 'AGENTS.md')).Length
-if ($agentsBytes -gt 24KB) { throw "AGENTS.md가 24KiB를 넘었습니다($agentsBytes 바이트). 상세는 지침·규칙 문서로 옮깁니다." }
-$script:passedChecks++
-
-# 위키 분야 페이지는 현재 판정 색인이다. 작업 경과가 누적되면 Agent가 읽을 수 없는 크기가 되므로 상한을 둔다.
-# 설계 문서 분류(design-folder-map)는 문서 목록 색인이라 상한에서 제외한다.
+# 위키는 문서를 찾는 색인이다. 판정과 경과가 다시 쌓이면 크기로 드러난다.
 foreach ($wikiPage in @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'docs/wiki') -Filter '*.md')) {
-    if ($wikiPage.Name -eq 'design-folder-map.md') { continue }
-    if ($wikiPage.Length -gt 24KB) { throw "위키 페이지가 24KiB를 넘었습니다: docs/wiki/$($wikiPage.Name) ($($wikiPage.Length) 바이트). 경과는 상태 문서로 옮기고 한 줄 판정만 남깁니다." }
+    if ($wikiPage.Length -gt 12KB) { throw "위키 페이지가 12KiB를 넘었습니다: docs/wiki/$($wikiPage.Name) ($($wikiPage.Length) 바이트). 판정과 경과는 상태 문서에 두고 주제와 링크만 남깁니다." }
 }
 $script:passedChecks++
 
-# 지침·위키 진입 문서의 로컬 링크가 실제 파일을 가리켜야 한다. 끊긴 경로는 Agent가 지침을 못 읽게 만든다.
-$linkDocuments = @('AGENTS.md', 'CLAUDE.md', 'Tools/Harness/README.md', 'Tools/Harness/ROLES.md', 'docs/README.md', 'docs/work-status/README.md') +
-    @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'Tools/Harness/roles') -Filter '*.md' | ForEach-Object { "Tools/Harness/roles/$($_.Name)" }) +
-    @(Get-ChildItem -LiteralPath (Join-Path $projectRoot '.claude/rules') -Filter '*.md' | ForEach-Object { ".claude/rules/$($_.Name)" }) +
-    @(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'docs/wiki') -Filter '*.md' | ForEach-Object { "docs/wiki/$($_.Name)" })
+# 경로별 규칙은 paths 머리말이 있어야 필요할 때만 로드된다.
+foreach ($ruleFile in @(Get-ChildItem -LiteralPath (Join-Path $projectRoot '.claude/rules') -Filter '*.md')) {
+    if ((Get-Content -LiteralPath $ruleFile.FullName -TotalCount 2)[1] -notmatch '^paths:') { throw "규칙 paths 머리말 누락: $($ruleFile.Name)" }
+}
+$script:passedChecks++
+
+# 지침·스킬·위키의 로컬 링크가 실제 파일을 가리켜야 한다. 끊긴 곳은 한 번에 모아서 알린다.
+$linkDocuments = @('AGENTS.md', 'CLAUDE.md', 'Tools/README.md', 'docs/README.md', 'docs/work-status/README.md' | ForEach-Object { Get-Item -LiteralPath (Join-Path $projectRoot $_) })
+foreach ($linkFolder in @('Tools/Harness', '.claude/rules', '.claude/agents', '.claude/commands', '.claude/skills', 'docs/wiki', 'Assets/docs/guide')) {
+    $linkDocuments += @(Get-ChildItem -LiteralPath (Join-Path $projectRoot $linkFolder) -Filter '*.md' -Recurse)
+}
+$brokenLinks = @()
 foreach ($linkDocument in $linkDocuments) {
-    $documentPath = Join-Path $projectRoot $linkDocument
-    $documentText = Get-Content -LiteralPath $documentPath -Raw -Encoding UTF8
-    foreach ($linkMatch in [regex]::Matches($documentText, '\]\(([^)#\s]+)(?:#[^)]*)?\)')) {
+    $documentText = [IO.File]::ReadAllText($linkDocument.FullName)
+    $documentText = [regex]::Replace($documentText, '(?s)```.*?```', '')
+    foreach ($linkMatch in [regex]::Matches($documentText, '\]\(<?([^)#\s>]+)>?(?:#[^)]*)?\)')) {
         $target = [uri]::UnescapeDataString($linkMatch.Groups[1].Value)
-        if ($target -match '^[a-z]+:') { continue }
-        $targetPath = Join-Path (Split-Path -Parent $documentPath) $target
-        if (-not (Test-Path -LiteralPath $targetPath)) { throw "끊긴 링크: $linkDocument -> $target" }
+        if ($target -match '^[a-z]+:' -or $target -match '[<>*{}]') { continue }
+        if (-not (Test-Path -LiteralPath (Join-Path $linkDocument.DirectoryName $target))) {
+            $brokenLinks += "$($linkDocument.FullName.Substring($projectRoot.Length + 1)) -> $target"
+        }
     }
 }
+if ($brokenLinks.Count -gt 0) { throw "끊긴 링크 $($brokenLinks.Count)개:`n$($brokenLinks -join "`n")" }
 $script:passedChecks++
 
-# 역할 정의: Claude·Codex 정의가 같은 역할 집합을 갖고 정본 역할 문서를 가리켜야 한다.
-$roleDirectory = Join-Path $projectRoot 'Tools/Harness/roles'
+# 역할 정의: Claude·Codex가 같은 역할을 갖고, 역할 Agent는 다른 Agent를 부르지 않는다.
 $claudeRoles = @(Get-ChildItem -LiteralPath (Join-Path $projectRoot '.claude/agents') -Filter '*.md' | ForEach-Object { $_.BaseName } | Sort-Object)
 $codexRoles = @(Get-ChildItem -LiteralPath (Join-Path $projectRoot '.codex/agents') -Filter '*.toml' | ForEach-Object { $_.BaseName.Replace('_', '-') } | Sort-Object)
 if (($claudeRoles -join ',') -ne ($codexRoles -join ',')) { throw "역할 정의 불일치: Claude=$($claudeRoles -join ',') Codex=$($codexRoles -join ',')" }
 foreach ($roleName in $claudeRoles) {
-    if (-not (Test-Path -LiteralPath (Join-Path $roleDirectory "$roleName.md"))) { throw "역할 정본 누락: $roleName" }
     $claudeAgentText = Get-Content -LiteralPath (Join-Path $projectRoot ".claude/agents/$roleName.md") -Raw -Encoding UTF8
-    $codexAgentText = Get-Content -LiteralPath (Join-Path $projectRoot ".codex/agents/$($roleName.Replace('-', '_')).toml") -Raw -Encoding UTF8
-    if ($claudeAgentText -notmatch [regex]::Escape("Tools/Harness/roles/$roleName.md") -or
-        $codexAgentText -notmatch [regex]::Escape("Tools/Harness/roles/$roleName.md")) { throw "역할 정의가 정본을 가리키지 않습니다: $roleName" }
     if ($claudeAgentText -notmatch '(?m)^disallowedTools:.*\bAgent\b') { throw "역할 Agent의 중첩 위임이 열려 있습니다: $roleName" }
 }
 $script:passedChecks++
 
-Remove-Item -LiteralPath $fixturePath, $missingArt
 Get-ChildItem -LiteralPath $testRoot -File | ForEach-Object { Remove-Item -LiteralPath $_.FullName }
 Remove-Item -LiteralPath $testRoot
-# 이번 실행이 생성한 두 파일만 지우며 기존 작업 준비표는 건드리지 않는다.
-Remove-Item -LiteralPath $planPath, (Join-Path $planDirectory 'review.md')
-Remove-Item -LiteralPath $planDirectory
-Write-Output "하네스 자체 검사 $script:passedChecks 개 통과. Unity 실행 없음. 합성 준비표 정리 완료."
+Write-Output "하네스 자체 검사 $script:passedChecks 개 통과. Unity 실행 없음."

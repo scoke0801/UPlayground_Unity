@@ -51,7 +51,7 @@ GatheringActor와 함께 쓸 때는 ownsGathering을 켜고 canBreak=true로 설
 | [FarmGrass wrapper](../../03.Prefabs/Environment/Reactive/PF_ReactiveFarmGrass.prefab) | 구매 FarmLand SmallGrass_01 중첩, Foliage/바람/알파/연료 소거, root 명중 trigger |
 | [Terrain용 FarmDetail](../../03.Prefabs/Environment/Reactive/PF_ReactiveFarmDetail.prefab) | 같은 구매 풀 메시+프로젝트 툰 재질, 컴포넌트/Collider 없는 Detail 인스턴싱 원본 |
 
-이 예는 기존 구매/프로젝트 메시와 텍스처·구매 절단 메시를 재사용한다. 실제 절단면 접합·낙하/KCC·Nav·최종 아트 인수를 대신하지 않는다. 예의 프로필은 외형 추론 없이 이번 저작에서 명시한 검수 대상 값이며 게임 전체 밸런스 확정값이 아니다. 구 ReactiveEnvironment*Sample 프리팹·전용 재질/메시/정의/레시피·생성기는 폐기했다. [자산 출처와 삭제 감사](../../../output/ReactiveEnvironment/Generalization/sample-reference-audit.json)는 역사 결과와 구분한다.
+이 예는 기존 구매/프로젝트 메시와 텍스처·구매 절단 메시를 재사용한다. 실제 절단면 접합·낙하/KCC·Nav·최종 아트 인수를 대신하지 않는다. 예의 프로필은 외형 추론 없이 이번 저작에서 명시한 검수 대상 값이며 게임 전체 밸런스 확정값이 아니다. 구 ReactiveEnvironment*Sample 프리팹·전용 재질/메시/정의/레시피·생성기는 폐기했다. 자산 출처와 삭제 감사는 역사 결과와 구분한다.
 
 ## 환경 에셋 테스트 치트
 

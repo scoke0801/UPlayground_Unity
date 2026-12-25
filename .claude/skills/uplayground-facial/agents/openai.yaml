@@ -1,0 +1,4 @@
+interface:
+  display_name: "UPlayground 얼굴 표정"
+  short_description: "입술과 턱의 모음 변형, 눈 깜빡임과 홍채를 제작하고 Unity에서 검증합니다"
+  default_prompt: "$uplayground-facial 스킬로 이 캐릭터의 표정과 발음 동작을 개선하고 Unity에서 확인해 줘."

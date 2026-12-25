@@ -1,6 +1,6 @@
 ---
 name: uplayground-character-production
-description: UPlayground 휴머노이드 캐릭터의 일러스트 화풍을 유지하며 원화·성인용 스킨(Adult형)·T포즈 리깅·헤어·레이어 의상·리토폴로지·메시 최적화·LOD·Humanoid·물리·플레이어 연결을 제작하거나 검수할 때 사용한다. 검은 매화(BlackPlum, Sway25 Humanoid) 재현 절차도 포함한다.
+description: "UPlayground 휴머노이드 캐릭터의 원화, 몸체·헤어·의상 레이어, 리깅, 리토폴로지, LOD, Humanoid, 물리, 플레이어 연결을 제작하거나 검수할 때 사용한다. 캐릭터별 편집 원본과 Unity 기준 프리팹 표가 있다."
 ---
 
 # 캐릭터 제작과 검수
@@ -9,7 +9,7 @@ description: UPlayground 휴머노이드 캐릭터의 일러스트 화풍을 유
 
 캐릭터를 Unity에 처음 연결하거나 모델·재질·텍스처를 교체, 복원, 재임포트할 때는 [얼굴 UV 경계 검사](references/review.md#얼굴-uv-경계-검사)를 수행한다. 실제 얼굴 기본 색상 맵의 `Generate Mip Maps`를 끄고 재임포트 후 `mipmapCount == 1`과 얼굴 확대·축소 화면을 확인한다.
 
-저장소 루트에서 `AGENTS.md`, `docs/wiki/world-art.md`의 대상 캐릭터 행과 연결된 상태 문서를 먼저 읽는다. 외형은 `uplayground-actor-art`, 이동은 `uplayground-locomotion`, 플레이는 프로젝트의 `uplayground-playtest`를 함께 따른다. 아래 경로는 저장소 기준이다.
+대상 캐릭터의 상태 문서에서 「현재 상태」를 먼저 본다(아래 [캐릭터별 시작점](#캐릭터별-시작점)). 이동 문제는 `uplayground-locomotion`, 플레이 확인은 `uplayground-playtest`가 맡는다. 경로는 저장소 루트 기준이다.
 
 P09Builder에서 Tripo로 교체 얼굴을 만들거나 목 접합·피부톤·프리팹·프리셋을 검수할 때는 [P09Builder Tripo 제작](../uplayground-p09-builder-tripo/SKILL.md)을 함께 사용한다.
 
@@ -55,45 +55,22 @@ Astra로 단순 소품은 바로 생성해도 된다. 움직이는 신규 캐릭
 
 승인된 원화와 자체 체형·기존 리그·장비·실제 소비 프리팹을 먼저 확정한다. 아래의 동일 조건 비교와 수정 순서를 쓰되 매화의 본 수·좌표·정점 목록·식별자·거리 수치는 이식하지 않는다.
 
-## 청운(Cheongun) · 환도 검사 전용 시작점
+## 캐릭터별 시작점
 
-HwandoSwordsman의 6단계 정본은 [Blender Rig12](../../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend)와 [Unity 검수 프리팹](../../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/Cheongun.prefab)이다. [현재 작업 정본](../../../docs/work-status/hwando-swordsman.md#현재-작업-정본)의 해시를 대조하고 Rig13 사본에서 시작한다. 착의 외형 정본 07과 Rig12가 참조하는 Rig08 재질·색상 맵 및 `.meta`를 보존한다. [카타나 검수](../../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig12/index.html)를 비교 기준으로 삼는다.
+수정은 아래 파일의 **사본**에서 시작한다. 판정, 해시, 남은 일은 상태 문서가 원본이며 이 표와 다르면 상태 문서를 따른다.
 
-## 여화(Yeohwa) · 달의 신관 대검사 전용 시작점
+| 캐릭터 | 상태 문서 | 편집 원본 (`ArtSource/`) | Unity 기준 (`Assets/08.Models/Characters/`) | 함께 보존할 것 |
+|---|---|---|---|---|
+| 청운 · 환도 | [hwando-swordsman](../../../docs/work-status/hwando-swordsman.md) | `Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend` | `Runtime/Player/Cheongun/Cheongun.prefab` | Rig08 재질·색상 맵과 `.meta`, 착의 외형 정본 07 |
+| 금휘 · 검방패 | [kingfisher-guard](../../../docs/work-status/kingfisher-guard.md) | `KingfisherGuard/Modular/02_blender/KingfisherGuard_Rig_r16.blend` | `Runtime/Player/Geumhwi/Model/Geumhwi.prefab` | R15 색상 맵과 `.meta` |
+| 월영 · 쌍단검 | [twin-daggers](../../../docs/work-status/twin-daggers.md) | `TwinDaggers/Modular/02_blender/Humanoid/T14/TwinDaggers_T14.blend`와 `Canonical/`. 외형은 `TwinDaggers_A_Lite07.blend` | `Runtime/Player/Woryeong/Woryeong.prefab` | FBX만으로는 복원되지 않는다. `Outfit_Hem.asset` 필요 |
+| 단홍 · 창 | [red-lancer](../../../docs/work-status/red-lancer.md) | `RedLancer/Modular/02_blender/RedLancer_Palm23.blend`. 착의 `Adult_TPose_r18.blend`, 몸체 `Adult_Base_TPose_r08.blend` | `Runtime/Player/Danhong/Danhong.prefab` | 부모 `RedLancer.prefab`(Sash21), Sash22·Palm23 |
+| 여화 · 대검 | [moon-oracle](../../../docs/work-status/moon-oracle.md) | `MoonOracle/Modular/02_blender/MoonOracle_Humanoid_r50.blend`. 승인 외형은 r43 | `Runtime/Player/Yeohwa/Model/Yeohwa.prefab` | |
+| 봄 · 지팡이 | [star-mage](../../../docs/work-status/star-mage.md) | `StarMage/02_blender/StarMage_Silk_Humanoid.blend`(몸체·리깅만) | `Runtime/Player/Bom/Bom.prefab` | 한복 메시, 손목 재질, 치마 물리는 Unity 쪽이 원본 |
+| 은설 · 활 | [archer-concepts](../../../docs/work-status/archer-concepts.md) | `ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend`. 정지 외형은 `SilverArcher_Retopo_r02.blend` | `Runtime/Player/Eunseol/Model/Eunseol.prefab` | |
+| 묵화 · 카타나 | [black-plum](../../../docs/work-status/black-plum.md) | 상태 문서 참조 | `Runtime/Player/Mukhwa/PlayerModel_BlackPlum25.prefab`. 외형 비교는 `Production/Player/Mukhwa/Lite25/BlackPlum25_Lite.prefab` | `Silk11_Rear.asset`. 상위 `BlackPlum25_Sway.prefab`은 재조립 입력 |
 
-[작업 상태](../../../docs/work-status/moon-oracle.md)에서 승인 외형 r43과 작업 재개 기준 r50을 구분한다. [Unity 검수 프리팹](../../../Assets/08.Models/Characters/MoonOracle/R50/Yeohwa.prefab)과 r50 Blender 작업본의 사본에서 이어간다.
-
-## 중앙마을 검방패 검사 전용 시작점
-
-금휘(KingfisherGuard)의 사용자 채택 정본은 [Humanoid r16](../../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Rig_r16.blend)과 [Unity 모델](../../../Assets/08.Models/Characters/KingfisherGuard/R16/Geumhwi.prefab)이다. [작업 상태](../../../docs/work-status/kingfisher-guard.md#현재-작업-정본)의 해시와 대조하고 r17 사본에서 시작한다. r16 툰 재질이 참조하는 R15 색상 맵과 `.meta`를 보존한다. `Review_MyoRyeong_R16.prefab`은 묘령 정의를 사용한 격리 TPS 검사용이다. [검방패 동작 비교](../../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/index.html)를 기준으로 삼는다.
-
-## 사막 부족 쌍단검 암살자 전용 시작점
-
-TwinDaggers는 [작업 상태](../../../docs/work-status/twin-daggers.md#표면과-재질-r07)의 해시와 대조한 [착의 외형 정본 r07](../../../ArtSource/TwinDaggers/Modular/02_blender/TwinDaggers_A_Lite07.blend)의 사본에서 시작한다. [20구도 비교](../../../ArtSource/TwinDaggers/Modular/04_review/lite07/index.html)의 오른쪽이 사용자 확정 외형이다. 헤어 단독 r04와 경량 r06은 이전 자료다. [6단계 요청문](../../../docs/work-status/twin-daggers-stage6.md)에 따라 Unity Humanoid와 공용 모션을 검증한다.
-
-## 은설(Eunseol) · 은백발·적안 궁수 전용 시작점
-
-은설(ArcherConcepts)의 6단계 활 모션 정본은 Humanoid r02다. `ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend`와 `Assets/08.Models/Characters/ArcherConcepts/Revision02/Eunseol.prefab`을 함께 사용한다. [작업 상태](../../../docs/work-status/archer-concepts.md)의 해시를 대조하고 사본에서 시작한다. [관절·파지·발사축·TPS](../../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html)를 비교 기준으로 삼는다. Humanoid r01은 이전 비교본이다.
-
-ArcherConcepts의 `ArtSource/ArcherConcepts/Modular/02_blender/` 아래 기본 몸체 정본은 `SilverArcher_Adult_r03.blend`, 헤어 정본은 `SilverArcher_Hair_r03.blend`다. 착의 정본은 같은 경로의 `SilverArcher_Dressed_r01.blend`다. 장비 포함 정지 외형·텍스처 정본은 `SilverArcher_Retopo_r02.blend`다. 얼굴 원형, 목 접합 재질과 양손 각도를 유지한다.
-
-## 단홍(Danhong) · 적발 창술사 전용 시작점
-
-단홍(RedLancer)은 `docs/work-status/red-lancer.md`의 ‘현재 작업 정본’과 `docs/work-status/red-lancer-spear23.sha256`을 먼저 확인한다. 창 플레이어 검수는 `Assets/08.Models/Characters/RedLancer/Danhong.prefab`에서 시작한다. 이 Variant가 부모 Sash21 위에 Sash22 의상과 Palm23 장갑을 적용한다. `ArtSource/RedLancer/Modular/04_review/spear23/index.html`에서 검수 결과를 본다. 그 폴더의 `PlayerModel_RedLancer.prefab`은 수정 전 보관본이다.
-
-Blender는 `ArtSource/RedLancer/Modular/02_blender/` 아래 구동 정본 `RedLancer_Palm23.blend`, 착의 정본 `Adult_TPose_r18.blend`, 기본 몸체 정본 `Adult_Base_TPose_r08.blend` 중 작업에 맞는 파일을 복사해 사용한다. r17은 이전 착의 정본, r16은 경량 비교본, r15는 이전 조형본이다. 외형 비교 화면은 `ArtSource/RedLancer/Modular/04_review/index.html`에 있다.
-
-## 동양풍 지팡이 마법사 전용 시작점
-
-봄(StarMage)은 `docs/work-status/star-mage.md`의 현재 상태와 해시 목록을 확인하고 제작 정본 `Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab`과 수정 대상 에셋의 사본에서 시작한다. `ArtSource/StarMage/02_blender/StarMage_Silk_Humanoid.blend`는 몸체·리깅 원본이다. 이후 수정한 한복 메시와 손목 재질, 치마 물리와 지팡이 연결은 Unity 정본을 기준으로 보존한다. `StarMage_TPose_Dressed.blend`는 3단계 의상 조립 당시의 정본이며 같은 이름의 GLB는 외형 비교용이다.
-
-## 묵화(검은 매화) 전용 시작점
-
-검은 매화 작업에서는 `docs/work-status/black-plum.md`의 현재 상태·인게임 액터 발급·여성형 Humanoid 기준을 확인한다. 다른 캐릭터는 공통 작업 순서로 이동한다.
-
-- 조형과 동작은 `Assets/08.Models/Characters/BlackPlum25/Sway25/Humanoid/PlayerModel_BlackPlum25.prefab`에서 시작한다. Arin 체격과 전용 `Silk11_Rear.asset` 연결부 수정까지 포함한다. Tall은 기존 체격 사본이고 상위 `BlackPlum25_Sway.prefab`은 재조립 입력이다. 초기 전달 프롬프트와 파일 수정 시각으로 정본을 바꾸지 않는다.
-- 외형 비교에는 같은 모델 폴더의 `Lite25/BlackPlum25_Lite.prefab`을 쓴다. 전신과 헤어 조형은 사용자 검수를 통과했다. 변경 전 현행본도 나란히 둔다. 후면은 `ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/RearJoin.png`와 `RearJoinSide.png` **오른쪽**을 기준으로 한다.
-- 실제 플레이어는 `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab`이다. 부모 정본과 전용 정의를 유지한다. Arin 임시 교체 실험과 ID 14 해금 검증을 분리한다.
+실제 플레이용 프리팹은 `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_<이름>.prefab`이며 위 Unity 기준을 상속한다. 등록 정보는 [동료 7명](../../../docs/work-status/party-seven.md)에 있다.
 
 ## 공통 작업 순서
 
@@ -108,4 +85,4 @@ uv run --no-project --with numpy python -X utf8 .claude/skills/uplayground-chara
 
 3. [부위별 제작과 실패 진단](references/production.md)의 검은 매화 사례를 참고해 대상 캐릭터의 원본과 소비자를 찾는다. 변경 전 같은 조명·시각·거리·클립 시간으로 기준 컷을 찍고, 사본에서 원인 하나씩 바꾼다. 생성기가 덮어쓰는 결과물은 생성 입력과 함께 관리한다.
 4. [Unity와 인게임 대조](references/review.md)에서 대상에 맞는 비교 방법을 골라 같은 조건으로 반복한다. 검사기의 불일치는 기존 기준에서 달라진 위치다. 의도한 변경이면 원인·보존 영역·새 비교 증거를 남기고 정본 채택 시 기대값을 갱신한다. 검사 통과를 위해 수치를 먼저 바꾸지 않는다.
-5. 상태 문서에 사용 원본·소비 프리팹·바꾼 것·보존한 것·비교 컷·최악 프레임·미검증·다음 행동을 기록하고 위키 해당 행을 갱신한다. Blender, Unity 정지, 실제 물리, 사용자 미술 판정을 구분한다. 새 정본이 지정되면 이 스킬의 시작 경로도 맞춘다.
+5. 작업이 끝나면 상태 문서의 「현재 상태」에 새 편집 원본과 소비 프리팹, 남은 문제, 다음 행동을 고쳐 쓴다. 기준 파일이 바뀌면 위 표도 맞춘다. 대체된 리비전과 비교 촬영은 지운다.

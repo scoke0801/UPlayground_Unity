@@ -9,7 +9,7 @@ description: "UPlayground에서 P09Builder 외부 모델 기반 직업별 의상
 
 ## 기준점
 
-- AGENTS.md, docs/wiki/world-art.md의 P09 행, docs/work-status/p09-atelier.md, Tools/Harness/README.md와 해당 작업별 지침을 읽는다. 기존 변경과 Git 제외 파일을 포함해 작업 대상과 메타를 백업한다. 구매 원본과 사용 중인 씬은 보존한다.
+- docs/work-status/p09-atelier.md에서 현재 상태를 확인한다. 기존 변경과 Git 제외 파일을 포함해 작업 대상과 메타를 백업한다. 구매 원본과 사용 중인 씬은 보존한다.
 - 원본은 ArtSource/P09Atelier, 모델은 Assets/08.Models/Equipment/P09Atelier, 외형은 Assets/03.Prefabs/Characters/ExternalModels/P09Atelier, 프리셋은 Assets/10.Datas/Actor/P09Atelier에 있다. 이들 폴더가 없으면 프로젝트의 전달 ZIP과 구매 기준 리그를 먼저 찾는다.
 - 정면·후면·상세와 무채색 기준 사진을 저장한다. 사용자가 표시한 부위를 착장별로 연결하고, 고정점과 중력이 향하는 방향을 기록한다.
 
@@ -32,4 +32,4 @@ description: "UPlayground에서 P09Builder 외부 모델 기반 직업별 의상
 
 - capture.csx는 프리셋에서 로드한 실제 모델로 대기·달리기·웅크리기 각각 세 시점을 검사하고 사진을 저장한다. 이 편집기 렌더는 천 시뮬레이션을 입증하지 않는다. docs/P09Atelier/index.html에서 정면과 상세의 전후 비교, 후면·달리기·무채색과 확대 전환을 확인한다. 사진 갱신 시 단일 HTML의 내장 사진도 다시 만든다.
 - 이 스킬 폴더의 scripts/check_atelier.py를 저장소 루트에서 Python으로 실행한다. 현재 세트의 Unity 직렬화 파일과 검사 기록을 대조한다. 새 세트에는 파일명 규칙과 검사 범위를 맞춘다.
-- 사용자 확인이 남은 관통과 동작, 미측정 성능은 명시한다. 상태 문서를 먼저 고친 뒤 분야 위키 행과 링크를 갱신한다. 원본과 메타를 포함한 전달 ZIP을 재검사하고 임시본만 정리한다.
+- 사용자 확인이 남은 관통과 동작, 미측정 성능은 명시한다. 상태 문서의 「현재 상태」를 고쳐 쓰고 임시본을 정리한다. 전달 ZIP은 요청받았을 때만 만든다.

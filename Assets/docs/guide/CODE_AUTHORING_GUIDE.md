@@ -368,4 +368,3 @@ Attack(actor);
 - `Assets/docs/guide/UI_UX_AUTHORING_GUIDE.md` — UI 통일성·트윈·게임패드
 - `Assets/docs/guide/RUNTIME_LOG_PERFORMANCE_GUIDE.md` — `RuntimeLog`, 성능 HUD, 기준선 측정
 - `Assets/docs/Complete/ASMDEF_MODULARIZATION_PLAN.md` — 모듈 경계 상세
-- `Assets/docs/Complete/CODE_STRUCTURE_IMPROVEMENT_ROADMAP.md` — 구조 개선 이력과 방향

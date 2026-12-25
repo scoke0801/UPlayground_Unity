@@ -11,13 +11,13 @@ description: "UPlayground Unity의 3D 소품(Prop), 드롭 아이템과 아이�
 
 - 소품을 만들거나 다듬을 때 [소품 제작과 사진 비교](references/props.md)를 먼저 읽는다. 바닥 드롭이면 프로젝트의 `.claude/skills/drop-item-world-model/SKILL.md`에서 실제 연결과 재생성 경로를 확인한다. 독립 모델만 다루는 경우 아래 월드 배치 검사는 생략한다.
 
-- 저장소 루트에서 `AGENTS.md`, `docs/wiki/world-art.md`, `Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md`의 환경 배치 검수 기준, `Tools/Harness/README.md`의 아트 인수 조건을 확인한다. 구조물·지형을 건드리면 해당 저작 지침을 추가로 읽는다.
+- 월드에 배치하면 `Assets/docs/guide/OPENWORLD_MAP_AUTHORING_GUIDE.md`의 환경 배치 검수 기준을 적용한다. 구조물·지형을 건드리면 해당 저작 지침을 본다.
 - 스크린샷만으로 에셋을 단정하기 전에 씬 계층, 원본 프리팹·메시, 실제 월드 좌표, 콜라이더, 기존 시각·물리 연결을 확인한다. 현재 배치의 잘못과 모델 품질 문제를 구별한다. 작업 전 사용자 변경과 원본을 보존하고 같은 카메라로 기준 화면을 남긴다.
 - 제작이 필요한 요소는 프로젝트 환경 에셋 카탈로그 `docs/asset-catalog/index.html`, 기존 프리팹과 재질에서 먼저 찾는다. 맞는 것이 없고 외부 조달이 범위에 포함되면 무료 에셋의 라이선스·형식·스타일을 확인한다. 새 제작이나 재제작을 요청받았거나 적합한 소스가 없을 때 Blender MCP를 사용한다. 위임이 허용되고 Astra를 지정받았으면 아티스트 위임에 적용한다. 같은 Blender와 Unity에 쓰는 주체가 겹치지 않게 한다. 새 비트맵 재질은 ImageGen을 사용하고 프로젝트 팔레트에 맞는 기존 재질은 재사용한다.
 
 ## 제작과 적용
 
-건물을 새로 만들거나 확장·재작업할 때는 블록아웃 전에 [건물 제작과 근접 검수](references/buildings.md)를 읽는다. 건축 형태와 구도는 `environment-artist`, 전후 화면 검토는 `qa-review`를 함께 사용한다. 이미 완성된 건물을 지도에 배치하는 요청은 같은 문서의 **월드 배치**에서 시작한다.
+건물을 새로 만들거나 확장·재작업할 때는 블록아웃 전에 [건물 제작과 근접 검수](references/buildings.md)를 읽는다. 이미 완성된 건물을 지도에 배치하는 요청은 같은 문서의 **월드 배치**에서 시작한다.
 
 | 작업 | 확인할 내용 |
 |---|---|
@@ -32,4 +32,4 @@ description: "UPlayground Unity의 3D 소품(Prop), 드롭 아이템과 아이�
 
 Blender의 형태·치수·UV 확인과 Unity의 저장본 확인을 따로 남긴다. Unity에서는 동일 카메라의 전후 화면과 관련 통행·접지·기능 검사를 갖춘다. 가려진 면, 곡면 반사, 야간 점등, 천 움직임은 해당 작업에서만 추가로 확인한다. 실제 조작과 미술 품질의 인수 상태는 `Assets/docs/guide/TEST_VALIDATION_GUIDE.md`에 따라 기록한다.
 
-작업 상태 문서와 월드·아트 위키에 원본·적용 에셋·검증 화면과 남은 확인을 연결한다. 재사용 예시는 `docs/work-status/river-basin-world.md`의 호수 마을 시작 필드 재설계와 `docs/work-status/snow-fortress.md`의 본성 실내 소품과 깃발에서 확인한다. 본문에 있는 저장소 문서 경로는 설치 위치와 관계없이 프로젝트 루트 기준이다.
+재사용 예시는 `docs/work-status/river-basin-world.md`의 호수 마을 시작 필드 재설계와 `docs/work-status/snow-fortress.md`의 본성 실내 소품과 깃발에서 확인한다. 본문에 있는 저장소 문서 경로는 설치 위치와 관계없이 프로젝트 루트 기준이다.

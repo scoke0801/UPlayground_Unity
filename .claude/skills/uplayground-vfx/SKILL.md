@@ -1,6 +1,6 @@
 ---
 name: uplayground-vfx
-description: UPlayground Unity 6 URP 프로젝트에서 전투·환경 FX 프리팹을 제작·튜닝하고 기존 MotionEvent·풀에 연결하며 시각·수명·성능을 검증한다. 폭발, 마법, 참격, 무기 궤적, 피격, 파티클, VFX Graph, FX 텍스처 작업에 사용한다. GAS 수치만 조정하거나 애니메이션 클립만 제작하는 작업에는 사용하지 않는다.
+description: "UPlayground의 전투·환경 FX 프리팹을 제작·튜닝하고 기존 MotionEvent와 풀에 연결한다. 폭발, 마법, 참격, 무기 궤적, 피격, 파티클, VFX Graph, FX 텍스처 작업에 사용한다."
 ---
 
 # UPlayground FX 제작
@@ -9,9 +9,9 @@ description: UPlayground Unity 6 URP 프로젝트에서 전투·환경 FX 프리
 
 ## 작업 진입
 
-프로젝트 루트에서 `AGENTS.md`, `docs/wiki/README.md`, `Tools/Harness/README.md`와 `Assets/docs/guide/TEST_VALIDATION_GUIDE.md`를 읽는다. 전투 FX는 `docs/wiki/combat.md`, 환경 FX는 `docs/wiki/world-art.md`에서 현재 정본·진행 상태를 찾는다. Git 미커밋 변경과 Editor의 Play/컴파일/미저장 상태를 확인한다. 사용자 Play를 강제 종료하거나 다른 Editor를 열지 않는다.
+관련 상태 문서는 전투 FX면 `docs/wiki/combat.md`, 환경 FX면 `docs/wiki/world-art.md`에서 찾는다. 편집 전에 Git 미커밋 변경과 Editor의 Play·컴파일·미저장 상태를 확인한다.
 
-다음은 해당 작업에서만 추가로 읽는다.
+다음은 해당 작업에서만 연다.
 
 - 전투 연결: `Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md`, `.claude/rules/gameplay-ability.md`. 모션 타임라인/GAS 변경까지 필요하면 설치된 `uplayground-motion-skill` 또는 `uplayground-gas-data`를 사용한다.
 - C#·셰이더 보조 코드: `Assets/docs/guide/CODE_AUTHORING_GUIDE.md`, `.claude/rules/architecture.md`, `.claude/rules/code-conventions.md`. C# 적용은 Hot Reload 운영 지침과 MCP 연동·복구 설계를 따른다.
@@ -51,7 +51,7 @@ VFX Graph 패키지 설치와 MCP 편집 지원은 별개다. 현재 `manage_vfx
 - **전투:** 실제 모델의 칼날/소켓과 액터 회전·루트모션을 대조한다. 반대 방향, 이동 공격, 피격/회피 취소, 기존 이벤트와의 중복을 확인한다. 장시간 조작/체감은 사용자 테스트 명세로 전달한다.
 - **성능:** 가능한 기존 Profiler/Frame Debugger로 같은 씬의 FX 없음/있음과 예상 동시 개수를 비교한다. 투명 레이어·화면 점유·재질·draw/CPU/GPU를 구분한다. 입자 수나 Editor CPU 측정만으로 GPU 성능을 합격 처리하지 않는다. 장시간 자동화나 새 측정 프레임워크를 이 작업에 추가하지 않는다.
 
-최종 보고에는 산출물과 출처, 연결 대상, 수행한 검사와 근거, 남은 사용자 테스트를 적는다. 사용자 테스트는 씬/준비·조작·기대 결과·실패 조건을 포함한다. 아트·체감은 사용자 확인 전 `사용자 테스트 대기`다. 상태는 `docs/work-status/`에 기록하고 해당 위키에서 연결한다. 요청 없는 Player/Addressables 빌드·커밋은 실행하지 않는다.
+최종 보고에는 산출물과 출처, 연결 대상, 수행한 검사, 사용자가 확인할 조작과 기대 결과를 적는다.
 
 ## 참고 범위
 

@@ -4,7 +4,7 @@
 
 ## 원화와 생성
 
-- 기존 인게임 정면과 사선은 `docs/work-status/evidence/p09-silk/game/Staff_F_0_2.jpg`, `Staff_F_32_2.jpg`다. 갈색 머리와 청록색 홍채는 촬영용 설정이다. 실제 원본 병사는 초록 머리에 투구를 착용한다.
+- 기존 인게임 정면과 사선은 `docs/work-status/evidence/p09-silk/game/index.html#media=Staff_F_0_2.jpg`, `docs/work-status/evidence/p09-silk/game/index.html#media=Staff_F_32_2.jpg`다. 갈색 머리와 청록색 홍채는 촬영용 설정이다. 실제 원본 병사는 초록 머리에 투구를 착용한다.
 - 로컬 `ArtSource/P09Silk/Face/`의 `Female01_Concept_r01.png`가 원화다. `Female01_Tripo_r01/sheet.png`는 비교용이고 실제 입력은 같은 폴더의 개별 4장이다.
 
 ~~~powershell
@@ -27,4 +27,4 @@ ArtSource는 Git 제외 경로다. 이 스크립트들은 여성 01 경로와 �
 
 - `Assets/10.Datas/Actor/P09Silk/Female01_R03/`의 `P09_Female01_R03_Face.asset`, `P09_Female01_R03_BuildPreset.asset`, `P09_Female01_R03_Head.asset` 및 피팅 메시 15개. 얼굴 슬롯 3개를 같은 얼굴로 교체한다. 얼굴 피부·홍채·표정 고정, 기존 표정 36종 미이식.
 - `Assets/04.Images/Character/P09Silk/Face/Female01_R03/`의 PNG와 lilToon 재질. 기존 피부 UV 전용 마스크와 범프를 그대로 이식하지 않았다.
-- `Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Staff_F/Enemy_P09_Armor06_Staff_F_SilkR03.prefab`가 파생 프리팹이다. `docs/work-status/evidence/p09-silk/r03/`의 Prefab, Builder, Turn, Up, Idle 사진을 비교한다. 물리 설정 2종별 상의 12종 검사는 참조 확인이다. 전 조합의 시각·Play 검증과 구분한다.
+- `Assets/03.Prefabs/Characters/Enemy/Armor_06/Enemy_P09_Armor06_Staff_F/Enemy_P09_Armor06_Staff_F_SilkR03.prefab`가 파생 프리팹이다. `docs/work-status/evidence/p09-silk/r03/index.html`의 Prefab, Builder, Turn, Up, Idle 사진을 비교한다. 물리 설정 2종별 상의 12종 검사는 참조 확인이다. 전 조합의 시각·Play 검증과 구분한다.

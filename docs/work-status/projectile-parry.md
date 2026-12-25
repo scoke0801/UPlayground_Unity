@@ -3,7 +3,7 @@
 - 요청: 웹 조사는 메인 Agent, 설계 최종 확정은 Astra.
 - 조사일: 2026-11-14.
 - 설계 정본: [투사체 패리](../../Assets/docs/design/combat/PROJECTILE_PARRY_SYSTEM_DESIGN.md).
-- 현재 단계: **P0~P4 구현·선택 자동 검사·사용자 명세 인계 완료, 사용자 플레이 인수 대기**. 관련 EditMode103/103·Editor PlayMode7/7 통과. 확장 검사109/110(WoodlandWolf 정책 누락1), 전체 Ability 검사 범위 밖 오류7건은 별도 기록. [P0](projectile-parry/P0.md) · [P1](projectile-parry/P1.md) · [P2](projectile-parry/P2.md) · [P3](projectile-parry/P3.md) · [P4 최종 대조·검사 원본](projectile-parry/P4.md) · [PP01~PP10 사용자 명세](projectile-parry/USER_TEST.md).
+- 현재 단계: **P0~P4 구현·선택 자동 검사·사용자 명세 인계 완료, 사용자 플레이 인수 대기**. 관련 EditMode103/103·Editor PlayMode7/7 통과. 확장 검사109/110(WoodlandWolf 정책 누락1), 전체 Ability 검사 범위 밖 오류7건은 별도 기록. P0 · P1 · P2 · P3 · P4 최종 대조·검사 원본 · [PP01~PP10 사용자 명세](projectile-parry/USER_TEST.md).
 
 ## Astra 확정안
 
@@ -38,7 +38,7 @@
 
 ## 다음 단계
 
-[구현 요청 프롬프트](../../Assets/docs/requests/PROJECTILE_PARRY_IMPLEMENTATION_PROMPTS.md)를 작성했다. 전체 구현 요청 1개와 P0~P4 단계별 요청 5개, 공통 보존·검증·인계 규칙을 포함한다. 이번 후속 작업은 요청서 작성이며 구현은 실행하지 않았다.
+구현 요청 프롬프트를 작성했다. 전체 구현 요청 1개와 P0~P4 단계별 요청 5개, 공통 보존·검증·인계 규칙을 포함한다. 이번 후속 작업은 요청서 작성이며 구현은 실행하지 않았다.
 
 요청서 검사: 코드 블록 6개, 로컬 링크 3개 누락 0, 관련 목차·위키 diff 공백 검사 통과. 새 요청서와 meta를 보존하며 임시 부산물은 없다.
 

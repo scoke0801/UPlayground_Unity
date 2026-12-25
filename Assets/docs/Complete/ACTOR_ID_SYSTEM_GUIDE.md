@@ -260,7 +260,7 @@ IReadOnlyDictionary<int, ActorSpawnManager.SpawnedActorInfo> map
 | 우측 상세 | SerializedObject 기반 인스펙터 (전체 필드 편집) |
 | Inspector 열기 버튼 | 선택된 SO를 Project 창에서 선택 |
 
-![Actor Database Editor](../_placeholder_screenshot_db_editor)
+
 
 **검색:** 이름 또는 actorId 부분 일치 (대소문자 무시)
 

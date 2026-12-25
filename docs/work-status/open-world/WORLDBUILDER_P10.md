@@ -19,7 +19,7 @@
 
 ## P10-B 월드 계획
 
-재개 검증에서 C 수계의 1m 격자 호안 보간과 물굽이 종단을 수정했다. 열린 Unity에서 수계 후보의 충돌 0건을 확인하고 물굽이 57점, 하천과 호수 패치 2개, 타일 수면 6개, 폭포 1개를 C에 적용해 저장했다. 급경사 물굽이를 포함한 Core 검사 29건과 Unity 물·계획 검사 32건이 통과했다. 도로와 교대를 적용한 뒤에도 수계 검사 오류는 0건이었다. [Unity 수계 적용](WORLDBUILDER_P10_WATER.json) · [Unity 회귀](WORLDBUILDER_P10_PLAN.json) · [Core 회귀 원문](../../../output/WorldBuilder/P10/raster-core-regression.txt)
+재개 검증에서 C 수계의 1m 격자 호안 보간과 물굽이 종단을 수정했다. 열린 Unity에서 수계 후보의 충돌 0건을 확인하고 물굽이 57점, 하천과 호수 패치 2개, 타일 수면 6개, 폭포 1개를 C에 적용해 저장했다. 급경사 물굽이를 포함한 Core 검사 29건과 Unity 물·계획 검사 32건이 통과했다. 도로와 교대를 적용한 뒤에도 수계 검사 오류는 0건이었다. [Unity 수계 적용](WORLDBUILDER_P10_WATER.json) · [Unity 회귀](WORLDBUILDER_P10_PLAN.json) · Core 회귀 원문
 
 **월드 계획 통과.** C에 편집 가능한 다각형 마스크 5개, 고정 POI 3곳, 도로 3구간, 교량 1곳, 수계를 저장했다. 지역 경계의 전이 폭은 96m다. 저장된 Unity control map에서 가중치 합이 유지되도록 8비트 단계로 배분한다. 도로의 최종 등판은 11.74° 이하다. 교대 주변 지형 한도 50°와 실제 접근로 한도 12°를 설정했다. [생태 원본](../../../Assets/10.Datas/WorldBuilder/P10Regional/Ecology.asset) · [POI·예약·루프](../../../Assets/10.Datas/WorldBuilder/35c2ca802bd64575961ac7cda330ac91_Plan.asset) · [강·호수·폭포 원본](../../../Assets/10.Datas/WorldBuilder/P10Regional/WaterSystem.asset)
 
@@ -52,7 +52,7 @@ Unity에서 기록한 도로 길이는 성→강가 759.6m, 강가→호수 1,43
 
 ## P10-D 실제 TPS 검증
 
-**Editor TPS 기술 검증 통과.** 열린 Unity Editor의 Boot → Title에서 C 저장 씬을 열고, 게임의 플레이어 프리팹과 파티 초기화, KCC, InGame 카메라를 사용했다. 교량은 양쪽 엔드포인트를 준비 상태로 전환했다. Input System 가상 게임패드로 주행했고, 각 구간 시작과 촬영 위치에 진입할 때만 순간이동했다. 검증 동안 SaveManager는 별도의 빈 폴더를 사용했다. C 발행 씬, 런타임 청크 스트리밍, 저장 재진입은 미수행이다. [Editor 재현 코드](../../../Assets/Tests/WorldBuilder/P10/Editor/WorldBuilderP10PlayProbe.cs) · [최종 실행 로그](../../../output/WorldBuilder/P10/TPS/probe.log)
+**Editor TPS 기술 검증 통과.** 열린 Unity Editor의 Boot → Title에서 C 저장 씬을 열고, 게임의 플레이어 프리팹과 파티 초기화, KCC, InGame 카메라를 사용했다. 교량은 양쪽 엔드포인트를 준비 상태로 전환했다. Input System 가상 게임패드로 주행했고, 각 구간 시작과 촬영 위치에 진입할 때만 순간이동했다. 검증 동안 SaveManager는 별도의 빈 폴더를 사용했다. C 발행 씬, 런타임 청크 스트리밍, 저장 재진입은 미수행이다. [Editor 재현 코드](../../../Assets/Tests/WorldBuilder/P10/Editor/WorldBuilderP10PlayProbe.cs) · 최종 실행 로그
 
 | 검증 구간 | 결과 | 안정 접지 | 목표 수평 오차 |
 |---|---|---:|---:|
@@ -62,19 +62,19 @@ Unity에서 기록한 도로 길이는 성→강가 759.6m, 강가→호수 1,43
 | 교량 상판 | 통과 | 199/204 | 0.86m |
 | 타일 경계 | 통과 | 81/81 | 0.89m |
 
-첫 실행은 캐릭터 모델 초기화에서 실패했다. 파티 초기화를 추가한 실행에서는 Arin으로 교량을 주행했고 다른 네 구간은 목표점에 도달하지 못했다. 마지막 실행은 Raon으로 진행했다. 플레이어 컨트롤러의 카메라 방향으로 입력을 계산하고 도로 샘플을 촘촘히 배치해 다섯 구간을 통과했다. 반복 계측은 같은 C 씬을 사용했다. [첫 실행](../../../output/WorldBuilder/P10/TPS/probe-attempt1.log) · [초기 주행](../../../output/WorldBuilder/P10/TPS/probe-attempt2.log)
+첫 실행은 캐릭터 모델 초기화에서 실패했다. 파티 초기화를 추가한 실행에서는 Arin으로 교량을 주행했고 다른 네 구간은 목표점에 도달하지 못했다. 마지막 실행은 Raon으로 진행했다. 플레이어 컨트롤러의 카메라 방향으로 입력을 계산하고 도로 샘플을 촘촘히 배치해 다섯 구간을 통과했다. 반복 계측은 같은 C 씬을 사용했다. 첫 실행 · 초기 주행
 
 | 지역 | 배치 샘플과 제약 | TPS 캡처 |
 |---|---|---|
-| 우거진 숲 | 소품 95개, 수관 1,027그루, 소품 지지 경사 최대 33° | [우거진 숲](../../../output/WorldBuilder/P10/TPS/dense_forest.png) |
-| 가을 숲 | 소품 12개, 수관 218그루, 소품 지지 경사 최대 27° | [가을 숲](../../../output/WorldBuilder/P10/TPS/autumn_forest.png) |
-| 메마른 지역 | 소품 95개, 소품 지지 경사 최대 30° | [메마른 지역](../../../output/WorldBuilder/P10/TPS/arid_badlands.png) |
-| 평야·성 | 소품 127개와 풀 Detail, 소품 지지 경사 최대 20° | [평야·성](../../../output/WorldBuilder/P10/TPS/castle_plains.png) |
-| 고산 | 소품 8개, 소품 지지 경사 최대 33°, 수목한계 이하 수관 15그루 | [고산](../../../output/WorldBuilder/P10/TPS/high_alpine.png) |
-| 강가 마을 | 소품 11개, 최소 높이 154m, 소품 지지 경사 최대 24° | [강가 마을](../../../output/WorldBuilder/P10/TPS/riverside_village.png) |
-| 호수 마을 | 소품 27개, 최소 높이 15m, 소품 지지 경사 최대 18° | [호수 마을](../../../output/WorldBuilder/P10/TPS/lakeside_village.png) |
+| 우거진 숲 | 소품 95개, 수관 1,027그루, 소품 지지 경사 최대 33° | 우거진 숲 |
+| 가을 숲 | 소품 12개, 수관 218그루, 소품 지지 경사 최대 27° | 가을 숲 |
+| 메마른 지역 | 소품 95개, 소품 지지 경사 최대 30° | 메마른 지역 |
+| 평야·성 | 소품 127개와 풀 Detail, 소품 지지 경사 최대 20° | 평야·성 |
+| 고산 | 소품 8개, 소품 지지 경사 최대 33°, 수목한계 이하 수관 15그루 | 고산 |
+| 강가 마을 | 소품 11개, 최소 높이 154m, 소품 지지 경사 최대 24° | 강가 마을 |
+| 호수 마을 | 소품 27개, 최소 높이 15m, 소품 지지 경사 최대 18° | 호수 마을 |
 
-컨셉 원본 참조는 C WorldProfile, 마스크는 Ecology, 제약·프리팹은 각 지역의 Rule·Canopy·Props 프리셋에 있다. 세 거점과 교량에는 블록아웃 프리팹을 사용한다. 경관 자료에는 수평선과 거점 블록아웃이 보이며, 숲 캡처의 배치 밀도와 고산 시야는 T35에서 확인한다. [컨셉 이미지 원본](../../../Assets/WorldBuilder/Worlds/35c2ca802bd64575961ac7cda330ac91/Source/Concepts) · [마스크](../../../Assets/10.Datas/WorldBuilder/P10Regional/Ecology.asset) · [배치 에셋](../../../Assets/10.Datas/WorldBuilder/P10Regional/Placement) · [TPS 화면 모음](../../../output/WorldBuilder/P10/TPS/overview.png) · [수치·캡처 지문](WORLDBUILDER_P10_TPS.json)
+컨셉 원본 참조는 C WorldProfile, 마스크는 Ecology, 제약·프리팹은 각 지역의 Rule·Canopy·Props 프리셋에 있다. 세 거점과 교량에는 블록아웃 프리팹을 사용한다. 경관 자료에는 수평선과 거점 블록아웃이 보이며, 숲 캡처의 배치 밀도와 고산 시야는 T35에서 확인한다. [컨셉 이미지 원본](../../../Assets/WorldBuilder/Worlds/35c2ca802bd64575961ac7cda330ac91/Source/Concepts) · [마스크](../../../Assets/10.Datas/WorldBuilder/P10Regional/Ecology.asset) · [배치 에셋](../../../Assets/10.Datas/WorldBuilder/P10Regional/Placement) · TPS 화면 모음 · [수치·캡처 지문](WORLDBUILDER_P10_TPS.json)
 
 ## 후속 게이트
 
@@ -101,8 +101,8 @@ T35 검수는 Editor에서 Boot를 시작하고 Title 준비 후 `UPlayGround.Ed
 | T23 | 기존 게임 종합 회귀 미수행. P09의 세라 모프 실패 및 사용자 검수 대기 유지. |
 | T24 | 기존 생태·동굴·교량 프리셋 검사 통과. |
 | T25 | 2km/4km 장기 성능 및 Player GPU 재측정 미수행. |
-| T26 | URP의 C Terrain 상공 캡처와 식생·거점이 들어간 7개 TPS 캡처에서 오류 셰이더 색의 픽셀을 0개로 집계했다. 물·폭포 재질의 TPS 근접 검수와 proxy 전환은 미수행이다. [C 바이옴 캡처](../../../output/WorldBuilder/P10/C-biome-overview.png) · [TPS 화면 모음](../../../output/WorldBuilder/P10/TPS/overview.png) |
+| T26 | URP의 C Terrain 상공 캡처와 식생·거점이 들어간 7개 TPS 캡처에서 오류 셰이더 색의 픽셀을 0개로 집계했다. 물·폭포 재질의 TPS 근접 검수와 proxy 전환은 미수행이다. C 바이옴 캡처 · TPS 화면 모음 |
 
 B fixture 50개와 P08 Bake/Published 410개 파일의 SHA-256은 최종 회귀 후에도 P09 보존 기준과 일치했다. 저장 슬롯 관련 파일 5개의 SHA-256·크기·수정 시각도 일치했다. P09 상태 문서와 프로젝트·빌드·공용 Addressables 설정의 작업 시작 지문이 유지됐다. Editor를 P08Authoring 단독 Edit Mode로 복원했다. Player와 Addressables 빌드는 실행하지 않았다.
 
-컨셉 이미지 7장과 meta는 C Source에 보관했다. 실패한 수계 대안의 파생 자산은 생성하지 않았다. NavMesh 진단 객체와 Unity 테스트 임시 fixture는 정리했다. 오프라인 수계 탐색은 재현 소스만 보관했다. [하류 단면 재현 소스](../../../output/WorldBuilder/P10/WaterProbe-final.cs.txt)
+컨셉 이미지 7장과 meta는 C Source에 보관했다. 실패한 수계 대안의 파생 자산은 생성하지 않았다. NavMesh 진단 객체와 Unity 테스트 임시 fixture는 정리했다. 오프라인 수계 탐색은 재현 소스만 보관했다. 하류 단면 재현 소스

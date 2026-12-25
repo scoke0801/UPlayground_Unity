@@ -1,77 +1,72 @@
 # 전투와 실행 데이터
 
-작업별 **현재 판정 한 줄**과 상태 문서 링크만 둔다. 2026-12-11까지 누적된 작업 기록 원문은 커밋 `fcb56f6a`의 이 파일에 있으며 현재 지시로 쓰지 않는다.
+판단은 BT, 수치는 GAS, 타이밍은 MotionSet이 소유한다. 무엇이 끝났고 무엇이 남았는지는 상태 문서의 「현재 상태」에 있다.
 
-판단은 BT, 수치는 GAS, 타이밍은 MotionSet이 소유한다. 공격 실행 경로는 AbilitySet → GameplayAbility/Payload → MotionKey → 액터 MotionSet 매핑이다. `EnemyAttackDataSO`와 제거된 레거시 Resolver를 재도입하지 않는다.
+## 저작 기준
 
-## 정본
+| 주제 | 문서 |
+|---|---|
+| 전투 공통 | [전투 저작](../../Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md) · [Ability 계약](../../.claude/rules/gameplay-ability.md) · [GAS 명세](../../Assets/docs/Complete/GAMEPLAY_ABILITY_SYSTEM_SPEC.md) · [설계 목록](../../Assets/docs/design/combat/README.md) |
+| 밸런스 | [밸런스 도구](../../Assets/docs/guide/BALANCE_DESIGNER_TOOL_GUIDE.md) · [레벨·등급 정책](../../Assets/docs/LEVEL_GRADE_COMBAT_BALANCE_POLICY.md) · [스탯 계산](../balanceguide/STAT_AND_LEVEL_BALANCE_GUIDE.md) |
+| 무기 모션 | [모션 이식](../../Assets/docs/guide/WEAPON_MOTION_RETARGETING_GUIDE.md) · [무기 IK 설계](../WEAPON_IK_SYSTEM_DESIGN.md)(보조손 그립만 구현) |
+| 사운드 | [사운드 셋업](../SOUND_SYSTEM_SETUP_GUIDE.md) |
 
-- [전투 저작](../../Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md) — MotionWarp 설정(6.1)·MotionImpact 재베이크(6.2) 재발 방지 절차 포함 · [무기 모션 이식](../../Assets/docs/guide/WEAPON_MOTION_RETARGETING_GUIDE.md)
-- [GAS 명세](../../Assets/docs/Complete/GAMEPLAY_ABILITY_SYSTEM_SPEC.md)
-- [밸런스 도구](../../Assets/docs/guide/BALANCE_DESIGNER_TOOL_GUIDE.md) · [레벨·등급 정책](../../Assets/docs/LEVEL_GRADE_COMBAT_BALANCE_POLICY.md)
-- [스탯 계산 가이드](../balanceguide/STAT_AND_LEVEL_BALANCE_GUIDE.md): 실제 `ActorStatContainer`·소비 코드와 대조한다. 과거 공격 필드를 새 계약으로 복구하지 않는다.
-- [사운드 셋업](../SOUND_SYSTEM_SETUP_GUIDE.md): 참고 자료. 현재 Mixer·Addressable·서비스 계약과 대조 후 사용한다.
-- [무기 IK 설계](../WEAPON_IK_SYSTEM_DESIGN.md): 코드에는 Phase 0 보조손 그립만 있다([구현](../../Assets/02.Scripts/GameActor/Component/Player/WeaponIKController.cs)).
-- 분야별 설계·상태 문서 목록은 [설계 문서 분류](design-folder-map.md)의 전투 행. 구 [전투 밸런스 툴 문서](../_archive/combat/COMBAT_BALANCE_TOOLS_GUIDE.md)는 역사 비교용이다.
+## 몬스터와 보스
 
-## 몬스터
+| 주제 | 문서 |
+|---|---|
+| 몬스터 BT 개선 | [상태](../work-status/monster-bt-improvement/STATUS.md) · [사용자 테스트](../work-status/monster-bt-improvement/USER_TESTS.md) · [설계](../../Assets/docs/design/combat/monster/MONSTER_BT_BEHAVIOR_IMPROVEMENT_DESIGN.md) |
+| 보스 첫 조우 | [상태](../work-status/boss-intro.md) |
+| 흑기사 | [상태](../work-status/dark-knight.md) · [설계](../../Assets/docs/design/combat/monster/DARK_KNIGHT_DESIGN.md) |
+| 그리핀 | [보스전](../work-status/griffin-boss.md) · [보스 연결](../work-status/griffin-boss-encounter.md) · [회전 공격](../work-status/griffin-spin.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md) |
+| 드래곤 3종 | [상태](../work-status/dragon-bosses.md) · [설계](../../Assets/docs/design/combat/monster/DRAGON_BOSSES.md) |
+| 드라이어드 | [일반 개체 전투](../work-status/dryad-combat.md) · [모션](../work-status/dryad-motion.md) · [보스](../work-status/dryad-boss.md) · [보스 설계](../../Assets/docs/design/combat/monster/DRYAD_BOSS_DESIGN.md) |
+| 숲의 수호자 | [상태](../work-status/forest-warden-boss.md) · [설계](../../Assets/docs/design/combat/monster/FOREST_WARDEN_BOSS_DESIGN.md) |
+| 샌드웜 | [상태](../work-status/sandworm.md) · [설계](../../Assets/docs/design/combat/monster/SANDWORM_CONCEPT.md) |
+| 보물상자 미믹 | [상태](../work-status/mimic.md) · [설계](../../Assets/docs/design/combat/monster/MIMIC_DESIGN.md) |
+| 슬라임·달팽이·트렌트 | [슬라임](../work-status/slime.md) · [거대 달팽이](../work-status/giant-snail.md) · [그루터기 트렌트](../work-status/stump-treant.md) |
+| P09 적 무기 | [단계별 무기](../work-status/p09-arsenal.md) · [상위 창병](../work-status/p09-spear.md) |
+| 범위 공격 예고 | [상태](../work-status/aoe-telegraph.md) · [설계](../../Assets/docs/design/combat/AOE_TELEGRAPH_DESIGN.html) |
+| 궁수 화살 높이 | [상태](../work-status/archer-projectile/STATUS.md) |
+| 렉돌 | [상태](../work-status/actor-ragdoll.md) · [스킬](../../.claude/skills/uplayground-ragdoll/SKILL.md) |
 
-| 대상 | 현재 판정 | 상태 문서 |
-|---|---|---|
-| P09 상위 창병 | Armor06~12 발급·등록 7/7. 일반 포함 [8종에 창 5단계 적용](../work-status/evidence/p09-spear/equippedoverview.png). 빌더 재검사 통과, 실전 그립·미술 사용자 테스트 대기 | [발급과 확인](../work-status/p09-spear.md) |
-| P09 단계별 무기 | 적 66종 조사. 장궁·대검·양날도끼 9종 신규 제작, 프리팹 19종 교체, [도감 21종 갱신](../work-status/evidence/p09-arsenal/portraits.png). [Lv.20 정예 경갑](../work-status/p09-arsenal.md#정예-경갑) 6종과 도감 적용, 마도병 2종 유지. 실전 시위·그립·관통 사용자 테스트 대기 | [제작과 검증](../work-status/p09-arsenal.md) |
-| 액터 렉돌(시체·피격 부위 임팩트) | 등록 196개 ID 전부와 미등록 SakuraDragon 포함 프리팹 187개 적용. EditMode 33건 중 32건 통과(미등록 WoodlandWolf 렉돌 미배치 1건 실패), [평지 물리 748회](../work-status/evidence/actor-ragdoll/physics.csv) 동결·복원 확인. 샌드웜·사쿠라 드래곤·소울이터 재검사. 큰 몬스터 연타 들썩임과 시체 잔떨림 수정([8종 전후 측정](../work-status/evidence/actor-ragdoll/repeated-hit.csv)), 일반 골렘 피격 물리 재활성화, 골렘 실제 공격 입력 Play 확인. 골렘·엔트의 평지 발 묻힘을 전용 클립으로 수정(골렘 회전 31→3cm). 비탈 발 묻힘·골렘 기상 자세는 남음. 다른 몬스터 Play·경사면·타격감 사용자 테스트 대기 | [적용 스킬](../../.claude/skills/uplayground-ragdoll/SKILL.md) · [작업 상태](../work-status/actor-ragdoll.md) |
-| 드래곤 3종 | 우서퍼·테러브링어·소울이터 액터와 3단계 지상 BT, 공격 18개 연결. Unity BT 검사 통과, 실전 사용자 테스트 대기 | [작업 상태](../work-status/dragon-bosses.md) · [설계](../../Assets/docs/design/combat/monster/DRAGON_BOSSES.md) |
-| 임프·퍼글린 지역형 8종 | 지역별 속성·성장·브레이크·행동 조정. 동레벨 예상 처치 시간 72건 통과, 실전 사용자 테스트 대기 | [지역형 전투 능력치](../work-status/quaternius-asset-survey.md#지역형-전투-능력치) |
-| Griffin | 일반 바람과 모래 회오리의 중앙 이음선을 완화하고 [Unity 프리뷰](../work-status/evidence/griffin-boss/tornado-axis-softened.jpg) 확인. 실전 가독성 사용자 확인 대기 | [보스전 상태](../work-status/griffin-boss.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md) · [회전 공격](../work-status/griffin-spin.md) |
-| 그리핀 보스 연결 | 별도 액터 `Boss_Griffin`(지상 AI·체력 구간·보스 BT)과 범용 3연속 직선 돌진 구현. Play에서 돌풍 1회·35% 돌진 발동 확인. 돌진 이동 실패(원인 미확정)와 피해 하향은 적용·재검증 대기 | [griffin-boss-encounter.md](../work-status/griffin-boss-encounter.md) · [설계](../../Assets/docs/design/combat/monster/GRIFFIN_BOSS_DESIGN.md#보스-구성) |
-| Dryad | 꽃밭 시전의 [진홍빛 전신과 주변 번개 영상](../work-status/evidence/dryad-combat/dryad-lightning-windup.mp4) 확인. 전용 BT에 좌우 팔·빔·발밑 원형 AOE·회전 후퇴 연결, 꽃밭 예고의 꽃 문양과 빨간 게이지을 게임 카메라에서 확인. 격리 Play 촬영까지. 실제 타격·이동 타이밍 검증 미수행 | [dryad-combat.md](../work-status/dryad-combat.md) · [dryad-motion.md](../work-status/dryad-motion.md) |
-| 필드 보스 첫 조우 | 흑기사는 12m 뒤에서 도약해 착지하고, 칼을 천천히 한 번 간 뒤 바닥에 박아 충격파를 퍼뜨린다(약 12초). F07 프리뷰 확인, 수정판의 격리 Play는 미수행. 흑기사 왼손 접촉점과 소울이터 입 안 발광점에 효과를 맞췄다. 6종 모두 최종 구도에서 각자의 대기 모션을 2초 보여준 뒤 암전. 나머지 5종은 60fps 프리뷰 확인. 우서퍼·테러브링어는 고정 배치 없음. 실전 사용자 테스트 대기 | [영상과 전후 비교](../work-status/boss-intro.md#등장-영상) · [상태와 시안](../work-status/boss-intro.md) |
-| 흑기사 보스 | BossyEnemy 모션·2페이즈 BT·검격 굴절 연결. 프리뷰와 입자 검사 통과, 실전 사용자 테스트 대기 | [상태](../work-status/dark-knight.md) · [설계](../../Assets/docs/design/combat/monster/DARK_KNIGHT_DESIGN.md) |
-| 만개한 드라이어드 보스 | 일반 개체와 분리한 3페이즈 보스(`Boss_Dryad`) 데이터·BT·등록 완료. 실행 검증 미수행, 월드 배치·보스 체력바 없음 | [dryad-boss.md](../work-status/dryad-boss.md) · [설계](../../Assets/docs/design/combat/monster/DRYAD_BOSS_DESIGN.md) |
-| 범위 공격 예고(AOE 텔레그래프) | 원형 AOE 기본 방침 반영. 전용 문양과 빨간 게이지, 문양 없는 기본 표시까지 게임 카메라 확인. 동료 예고 반응 주입 시험 확인, 실전 회피 검증 대기 | [aoe-telegraph.md](../work-status/aoe-telegraph.md) · [설계](../../Assets/docs/design/combat/AOE_TELEGRAPH_DESIGN.html) |
-| 샌드웜 | 클립 8종·돌파 예고 연결, 사막 여덟 지점 근접 런타임 배치. 사구 회피·반격 조작감 사용자 테스트 대기 | [sandworm.md](../work-status/sandworm.md) · [설계](../../Assets/docs/design/combat/monster/SANDWORM_CONCEPT.md) |
-| 보물상자 미믹 | 위장·공개·추격·공격 3종·전용 피격/사망 연결. TPS 미술·타격감 대기 | [mimic.md](../work-status/mimic.md) · [설계](../../Assets/docs/design/combat/monster/MIMIC_DESIGN.md) |
-| 슬라임·달팽이·트렌트 | 액터 ID 발급, 락온·이동·기본 공격·사망 연결. 스탯 프로필 연결 남음 | [slime.md](../work-status/slime.md#초반-초지-전투-연결) · [giant-snail.md](../work-status/giant-snail.md) · [stump-treant.md](../work-status/stump-treant.md) |
-| 숲의 수호자 보스 | 1단계 장판 기믹 구현, 브레이크 우회 결함 수정. 실제 키 입력 저지 대기 | [forest-warden-boss.md](../work-status/forest-warden-boss.md) · [설계](../../Assets/docs/design/combat/monster/FOREST_WARDEN_BOSS_DESIGN.md) |
-| 몬스터 BT 개선 | P0~P2a 구현·자동 검사 통과, Staff 원거리 확장 연결. **P3~P5 미구현**(P2a 사용자 검수 선행), 페이크 공격 보류 | [STATUS](../work-status/monster-bt-improvement/STATUS.md) · [직접 테스트](../work-status/monster-bt-improvement/USER_TESTS.md) · [설계](../../Assets/docs/design/combat/monster/MONSTER_BT_BEHAVIOR_IMPROVEMENT_DESIGN.md) |
-| 궁수 화살 높이 | 발사점·조준 데이터 수정. Unity 정상 컴파일·실제 경사 교전 검증 대기 | [archer-projectile/STATUS.md](../work-status/archer-projectile/STATUS.md) |
+## 플레이어와 동료
 
-## 플레이어·무기
+| 주제 | 문서 |
+|---|---|
+| 조작감·타격감 | [상태](../work-status/combat-feel.md) · [설계](../../Assets/docs/design/combat/COMBAT_FEEL_DESIGN.md) · [리링크 조사](../../Assets/docs/design/combat/RELINK_COMBAT_RESEARCH.md) |
+| 전투 구도 | [화면 분석](../../Assets/docs/design/combat/encounter/RELINK_COMBAT_COMPOSITION_ANALYSIS.md) |
+| 모션 레퍼런스 | [12명 방향 초안](../../Assets/docs/design/combat/player/COMBAT_MOTION_REFERENCE_DRAFT.md) |
+| 카타나 | [전투 정의](../work-status/katana-combat.md) · [설계](../../Assets/docs/design/combat/player/KATANA_COMBAT_DESIGN.md) · [공격 FX](../work-status/player-katana-fx.md) |
+| 이동과 발 접지 | [상태](../work-status/locomotion.md) · [스킬](../../.claude/skills/uplayground-locomotion/SKILL.md) |
+| 동료 동행과 파티 연계 | [상태](../work-status/companion-combat.md) · [동행 설계](../../Assets/docs/design/combat/player/COMPANION_COMBAT_DESIGN.md) · [연계 연출 설계](../../Assets/docs/design/combat/player/PARTY_LINK_PRESENTATION_DESIGN.md) · [동료 7명 등록](../work-status/party-seven.md) |
+| 스킬 트리 | [상태](../work-status/character-skill-tree.md) · [설계](../../Assets/docs/design/combat/player/CHARACTER_SKILL_TREE_EXPANSION.md) |
+| 가드·투사체 패리 | [가드](../work-status/guard-system.md) · [패리](../work-status/projectile-parry.md) · [패리 사용자 테스트](../work-status/projectile-parry/USER_TEST.md) |
+| 무기별 투사체 VFX | [상태](../work-status/weapon-flight-vfx.md) |
 
-| 주제 | 현재 판정 | 상태 문서 |
-|---|---|---|
-| 캐릭터별 스킬 트리 | 12명 독립 성장·기술 장착·궁극기 기본 지급·저장 이전 반영. 관련 EditMode 통과, 실전 조작과 밸런스 사용자 테스트 대기 | [상태](../work-status/character-skill-tree.md) · [설계](../../Assets/docs/design/combat/player/CHARACTER_SKILL_TREE_EXPANSION.md) |
-| 전투 구도·화면 분석 | 리링크 영상 표본 분석. 결투 목표 고정에서 대형 보스 보정이 빠지는 점 코드 확인(Play 미확인). 구현 없음, 구도 플레이 검증 뒤 시험 | [분석](../../Assets/docs/design/combat/encounter/RELINK_COMBAT_COMPOSITION_ANALYSIS.md) |
-| 전투·모션 레퍼런스 | 영상 9편 표본 분석과 12명 방향 초안. 구현 없음, 첫 시험 대상 사용자 결정 대기. 리안·유라 평타 레퍼런스 부족 | [초안](../../Assets/docs/design/combat/player/COMBAT_MOTION_REFERENCE_DRAFT.md) |
-| 전투 조작감·타격감 | P0~P3 적용. 약 3타·타격 강약·정밀 마무리·회피 복귀·동료 응답 관련 EditMode 151건 통과. 전체 Ability·워프 오류 별도, F01~F10 사용자 테스트 대기 | [상태·검증](../work-status/combat-feel.md) · [설계](../../Assets/docs/design/combat/COMBAT_FEEL_DESIGN.md) · [리링크 조사](../../Assets/docs/design/combat/RELINK_COMBAT_RESEARCH.md) |
-| 카타나 전투 정의 | P1~P4 반영. 아린·라온 반복 후 마무리 Play 확인, 설아 검사 실패·처형 체감 대기 | [katana-combat.md](../work-status/katana-combat.md) · [설계](../../Assets/docs/design/combat/player/KATANA_COMBAT_DESIGN.md) |
-| 전체 액터 이동 | 진행 중. [대형 11셋의 속도·재생 배율](../work-status/locomotion.md#대형-몬스터의-이동-속도와-재생-배율--2026-12-22)을 함께 제한해 추격 최고 1.63→1.20배, 순찰은 걷기 1배. 사용자 테스트 대기. [회피 9장면 정속·반속](../work-status/evidence/locomotion/monster-roll/retake/roll-extended.mp4)에서 검방패 후퇴 오차 170.42→0.05°, 지팡이 176.48→1.78°, 활 오른쪽 29.90→2.57°. [후방 10셋](../work-status/evidence/locomotion/monster-roll/motor/metrics.csv) 312프레임과 [활 4방향·리리·비접촉 카타나 전방](../work-status/evidence/locomotion/monster-roll/retake/metrics.csv) 모두 진행 중 정지·이륙 0. [벽 여유](../work-status/evidence/locomotion/monster-roll/clearance/room.csv)에 따라 후방 스텝·정지. [대형 회피·보행 42개](../work-status/evidence/locomotion/gaits/bipeds/clips.csv) 발 IK 목표 보완 후 132개 지지 구간에서 보행 최대 8.051mm, 회피 최대 9.6mm. [대형 공격 회피 6건](../work-status/evidence/locomotion/monster-roll/heavy/after/metrics.csv) 방향 일치. [짧은 후퇴 2건](../work-status/evidence/locomotion/monster-roll/heavy/body.csv)에서 166° 선회가 남음. [흑기사 자기 충돌](../work-status/evidence/locomotion/field-recheck/knight-collision.csv) 임시 제외로 확인. 후속 보행 반영 전 일반 116개·무기표 18개 중 대기 44셋·보류 21셋·불필요 69셋, 등록 452/534개 설정 연결(양발 446개·속도 전용 6개). 사선 벽 달리기 0.39배 → 걷기 1배. [추격·순찰 재검](../work-status/evidence/locomotion/field-recheck/pursuit.csv) 보스 78프레임 최대 4.13°, 순찰 중 선회 보정 필요. [계단·경사 8장면](../work-status/evidence/locomotion/terrain/surface-field.mp4) [발끝 본 지지 중 40mm 초과 파묻힘](../work-status/evidence/locomotion/terrain/summary.csv) 25/283→0/284. [카타나 급반전](../work-status/evidence/locomotion/field-recheck/turn-review.csv) 578→455.68mm, 추가 보정 필요. 대검·검방패 4셋 175조합 중 발끝 173조합의 95백분위 87.62→46.44mm. 운반 4셋 168행 80.95→0.59mm. [야생동물 Unity 재조사](../work-status/evidence/locomotion/wildlife-gaits/unity-avoidance.csv) 24개체, 회피 상한 초과 9→3→0종. [거위·토끼·개구리 전용 회피·도주](../work-status/evidence/locomotion/wildlife-gaits/saved-lowrate.csv) 6클립을 연결했다. [12슬롯 44발](../work-status/evidence/locomotion/wildlife-gaits/unity-clips.csv) 검출, 도주 0.92~1.79배, Play 미확인. Python 102/102. [이전 Unity 413/413](../work-status/evidence/locomotion/pace/hero-retest.csv). [확대 426/436](../work-status/evidence/locomotion/pace/turn-overlap.csv)에서 펫·NPC 10건 재검 필요. 전진 전용 12셋 회전 적용. [늑대·보스 등 7셋](../work-status/evidence/locomotion/gaits/creatures/unity-mesh.csv) 파생 17클립, [발바닥 접촉](../work-status/evidence/locomotion/gaits/creatures/unity-paws.csv) 21조합 92/92구간 최대 11.71mm. [다족 등 4셋의 Unity 접지](../work-status/evidence/locomotion/gaits/unity-mesh.csv) 11조합 88구간, 최대 23.22mm. [그리핀·펫 원숭이](../work-status/evidence/locomotion/gaits/unity-skin.csv) 6클립 프리뷰, 원숭이 질주의 짧은 접촉은 Play 확인 대기. [거미 순찰](../work-status/evidence/locomotion/pace/play48.csv) 1.57배. [테러브링거 충돌](../work-status/evidence/locomotion/pace/play63.csv) 걷기 29프레임. [저속 방향 보간](../work-status/evidence/locomotion/pace/angle.csv) 이후 거미 하수인·새끼 식물 선회 보완 필요. [소울이터 추격 판정 재계산](../work-status/evidence/locomotion/pace/replay.csv) · [이동 재검 140/140](../work-status/evidence/locomotion/pace/editmode.csv). [사선 진입·재출발 영상](../work-status/evidence/locomotion/wall-restart/wall.mp4). [사선 진입 첫 오른발](../work-status/evidence/locomotion/field-recheck/first-support.csv) 329.19→22.84~26.71mm. [카타나 전환](../work-status/evidence/locomotion/field-recheck/motions.csv) 30·60fps 걷기 유지. [동료와 교전](../work-status/evidence/locomotion/field-recheck/combat.csv) 교대·락온·3인 적군 확인. [30·60fps 재출발 4회](../work-status/evidence/locomotion/wall-restart/restart.csv) 걷기 유지. 이동 검사 69/69. [걷기 전환 상한 16셋](../work-status/evidence/locomotion/pace/thresholds.csv) 조사. [라온 카타나](../work-status/evidence/locomotion/pace/katana.mp4) 약 2.72m/s에서 걷기 전환, 왼발 최대 192→88mm·오른발 102→25mm. 경사 차이 있음 | [작업 상태](../work-status/locomotion.md) · [전수표](../work-status/evidence/locomotion/coverage8/totals.csv) · [대검](../work-status/evidence/locomotion/heel-pilot/summary.json) · [특수 리그](../work-status/evidence/locomotion/skin-space/rigs.tsv) · [벽·교전 기록](../work-status/evidence/locomotion/field-4/summary.json) · [운반](../work-status/evidence/locomotion/cargo/carry-combined.tsv) · [야생동물](../work-status/evidence/locomotion/wildlife-ten/inventory.json) · [월식나방](../work-status/evidence/locomotion/moon-loop/moon-closed.csv) · [벽 영상](../work-status/evidence/locomotion/wall-first/wall-first.mp4) |
-| 동료 동행 전투 | [개별 어그로와 표적 분산](../work-status/companion-combat.md#개별-어그로와-표적-분산) 반영. 3마리부터 분산 유도, 동료 반격·회피 판단 분리. [락온 독립과 사격 검수](../work-status/companion-combat.md#락온-독립과-사격-검수) 반영. 임프 4마리전에서 별도 표적 명중과 교전 종료 확인, 나무 가림·복원 별도 확인. EditMode 159건 통과, 그룹 지시·체감 대기. [동료 통행과 근접 교전 유지](../work-status/companion-combat.md#동료-통행과-근접-교전-유지) 반영. EditMode 91/91 통과. 4인 격리 Play 모퉁이 7/7방향, [밀집 배치 6조건](../work-status/evidence/companion-combat/party-stride.csv) 2회 이동 확인. 자유 전투 최대 차단 0.040초, 13.76m에서 같은 적 재공격, 이탈 시 전원 복귀. 발걸음 체감 대기. [보행 보정 스킬](../../.claude/skills/uplayground-locomotion/SKILL.md) 등록·전후 기록 재검증. [임프 발 접지](../work-status/companion-combat.md#임프-발-접지) — 실측 보폭·발 고정, 이동 가감속·재생 상한 1.3배 적용. [실전](../work-status/evidence/companion-combat/imp-pace-play.mp4) · [추격 전후 비교](../work-status/evidence/companion-combat/imp-pace-comparison.mp4). EditMode 181건 통과. 추격 압박·급반전 체감 대기. [보행과 무기 판정](../work-status/companion-combat.md#보행과-무기-판정) — 몬스터·동료 걸음 주기와 이동 방향 보정, 아군 부착형 판정 35cm 확대. 적 판정 유지. EditMode 176건 통과, 실전 사용자 테스트 대기. 개인별 부활 링·약공격 홀드 반영, 화면·입력 사용자 테스트 대기. 공격 위치 접근·제자리 회전 수정, EditMode 86건 통과. MCP 13초씩 비교 시 동료·임프 정지 중 대기 자세 회전 101→0프레임, 짧은 대기 15→7회. 양방향 타격·가드 FX, 원형 예고 회피와 정지 경계 보정 적용. 주입 시험 재출발 5→0회. 동료 공격과 몬스터 근접 조준 워핑 적용. 관련 EditMode 97건 통과. MCP로 동료 16구간·검병과 임프 10구간 확인. 다른 체형·지형 접촉 사용자 테스트 대기. 이전 격리 48초에서 같은 적 접근 중 급반전 0건. [합동 마무리 거리 보정](../work-status/companion-combat.md#합동-마무리-거리-보정)과 좌우 일격 수렴 적용. UI EditMode 29/29 통과. 첫 캐릭터 복귀 보간 적용. [4인 정속](../work-status/evidence/companion-combat/chain-finale/8_Chain4_Return.mp4)·[복귀 ¼배속](../work-status/evidence/companion-combat/chain-finale/9_Finale_Return_Quarter.mp4)에서 교체 프레임 회전·화각 유지. [전용 참격 마무리](../work-status/evidence/companion-combat/chain-finale/10_Chain_Sunder.mp4) 적용. [이전·신규 비교](../work-status/evidence/companion-combat/chain-finale/11_Chain_Finale_Compare.mp4). [조작권만 복귀하는 4인 연쇄](../work-status/evidence/companion-combat/chain-finale/13_Chain_Control.mp4)에서 라온·리안 위치와 방향 유지 확인. 벽 앞 복귀와 타격감 사용자 테스트 대기 | [상태와 비교 영상](../work-status/companion-combat.md) · [설계](../../Assets/docs/design/combat/player/COMPANION_COMBAT_DESIGN.md) |
-| 파티 연계 연출 | 누적 초상·다음 합류자 얼굴·합동 마무리·카메라 회전 반영, 테스트 46건·4인 Play 촬영. 원거리 효과 존재감 약함, 체감 사용자 테스트 대기 | [상태](../work-status/companion-combat.md#파티-연계-연출) · [설계](../../Assets/docs/design/combat/player/PARTY_LINK_PRESENTATION_DESIGN.md) |
-| 무기별 투사체 VFX | 기본 모션 16개에서 비행 효과 해제, 활 기본 화살 복구. 데이터 확인, 플레이 미확인 | [작업 상태와 이전 영상](../work-status/weapon-flight-vfx.md) |
-| 궁극기 모션 | [리안 채찍](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md#리안-채찍-개화) [돌진 종점 추적과 복귀 횡타](../work-status/evidence/lian-tempest/Lian-Counter-SFX.mp4) 적용. [⅓배속 이동과 4타 확인](../work-status/evidence/lian-tempest/Lian-Counter-Flow.mp4). 벽 앞 가림과 무게감 사용자 테스트 대기. 스태프 5.8초 양손 파지·눈 감기·마법진·충전·확대 빔 적용. [연화](../work-status/evidence/staff-impulse/YeonHoa-CircleImpulse.mp4)·[묘묘](../work-status/evidence/staff-impulse/Myomyo-CircleImpulse.mp4) 실전에서 표적 HP 8회 감소·Idle 복귀 확인. 조작감 사용자 테스트 대기. 대검은 캐릭터별 전용 효과 6구간 연결. 도약 정점의 날개·월식 제거 [효과 전후 비교](../work-status/evidence/greatsword-cross/EmberVault-VFX-Compare.mp4). [릴리 화염](../work-status/evidence/greatsword-cross/Lili-Firebird-Preview.mp4) · [세라 흑수정](../work-status/evidence/greatsword-cross/Sera-Eclipse-Preview.mp4) Unity 프리뷰 확인, 실전과 미술 품질 확인 대기. [무게감 검수 기준](../../.claude/skills/uplayground-ultimate-animation/SKILL.md#무거운-무기의-관성과-타격감)과 [기존 검광 전후 비교](../work-status/evidence/greatsword-cross/BladeSweep-Compare.mp4). 전용 효과 추가 전 각 3타 적중·파지 복구 확인. 기존 12명 합성 모션 사용자 반려 후 구매 모캡으로 라온·설아 연결. 레이네 창 궁극기 공중 청룡과 URP 물 효과 적용. [실전](../work-status/evidence/reine-breaker/Reine-Azure-Gameplay.mp4) · [청룡 1/3 속도](../work-status/evidence/reine-breaker/Reine-Azure-Slow.mp4) 촬영. 표적 5회 적중·무기 및 카메라 복원 확인. 좁은 지형과 체감은 사용자 테스트 대기. 설아 회전 도약·만작 클로즈업 연장·단발 착탄 [실전](../work-status/evidence/seola-airshot/SeolA-Nature-Gameplay.mp4) · [측면](../work-status/evidence/seola-airshot/SeolA-Nature-Side.mp4) 촬영, 사용자 테스트 대기. 묘령 검방패 [탑승 자세 수정 실전](../work-status/evidence/myoryeong-penance/Penance-Stance-Gameplay.mp4) · [전후 비교](../work-status/evidence/myoryeong-penance/Penance-Stance-InGame.mp4). 탑승·강타·백덤블링·회수와 정면 마무리 확인. 동료·건물 가림과 조작감 사용자 테스트 대기. 유라 쌍검 194프레임에 타격 섬광과 원형 폭발 적용. [정상·⅓배속 프리뷰](../work-status/evidence/yura-eclipse/Yura-Tempest-Impact.mp4) · [교체 전 실전](../work-status/evidence/yura-eclipse/Yura-Tempest-Dark.mp4) · [색상 비교](../work-status/evidence/yura-eclipse/Yura-Tempest-Dark-Compare.mp4) 촬영, 사용자 테스트 대기 | [캐릭터별 재제작](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · [궁극기 모션 제작](../../.claude/skills/uplayground-ultimate-animation/SKILL.md) |
-| 궁극기 FX | [라온 납도](../work-status/raon-light-draw.md)·[설아 착탄](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md#설아-bow) 실전 확인, 아린 확인 대기. [화린](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md#화린-양날도끼) [양손 투척·화염·착탄](../work-status/evidence/hwarin-solar/Hwarin-VFX-Gameplay.mp4) 실전 3타·후퇴 1.85m 확인, 무게감 사용자 테스트 대기 | [불꽃 회오리](../work-status/doubleaxe-whirlwind-fx.md) |
-| 궁극기 얼굴 패널·컷인 | P0~P4 구현, 컷인 12종. 아린 사용자 통과, 나머지 미술 대기. 궁극기 중 근접 디더 해제, 플레이 확인 대기 | [STATUS](../work-status/weapon-ultimate-presentation/STATUS.md) · [설계](../../Assets/docs/design/combat/player/WEAPON_ULTIMATE_PRESENTATION_DESIGN.md) · [카메라 종료·복귀: 보간 적용·영상, 체감 확인 대기](../work-status/weapon-ultimate-presentation/CAMERA_RETURN_ANALYSIS.md) |
-| 대검 궁극기 VFX | 내려찍기·검광·X자 수정, 화면 확인. 미술 품질 사용자 테스트 대기 | [작업 상태](../work-status/weapon-signature/GREATSWORD_VFX_REVISION.md) |
-| 시그니처 9종 | 궁극기 연결. 5종 원본 이전. PlayMode 12/13(보스 리안 실패) | [상태](../work-status/weapon-signature/STATUS.md) · [검증](../work-status/weapon-signature/USER_TESTS.md) |
-| 가드 | 플레이어·몬스터 정면 방어와 몬스터 가드 브레이크 구현. 사용자 플레이 확인 대기 | [guard-system.md](../work-status/guard-system.md) |
-| 투사체 패리 | P0~P4 구현·선택 검사 통과. 사용자 플레이 인수 대기 | [projectile-parry.md](../work-status/projectile-parry.md) · [PP 명세](../work-status/projectile-parry/USER_TEST.md) |
-| MotionImpact·MotionWarp 빌드 차단 | 카타나 스킬 프로필 누락과 흑기사 걷기 태그를 고쳐 빌드 전 검사 5개 통과. Windows Player 재빌드 대기 | [motion-impact-build-fix.md](../work-status/motion-impact-build-fix.md) · [motionwarp-build-fix.md](../work-status/motionwarp-build-fix.md) |
-| Katana 공격 FX | MotionSet 21개에 FX 24개. 실제 플레이 인수 대기 | [player-katana-fx.md](../work-status/player-katana-fx.md) |
-| KINEMATION MotionWarping | 조사만. 전투 실행은 자체 MotionWarpController 유지 | [조사](../work-status/kinemation-motion-warping-investigation.md) |
-| 무기 등록 클립 조사 | 원자료는 2026-11-13 output 정리로 삭제. 현행 에셋과 대조하려면 재조사 | — |
+## 궁극기
 
-## 밸런스·환경 연동·사운드
+| 주제 | 문서 |
+|---|---|
+| 모션 | [캐릭터별 재제작](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md) · [스킬](../../.claude/skills/uplayground-ultimate-animation/SKILL.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) |
+| 시그니처 9종 | [상태](../work-status/weapon-signature/STATUS.md) · [사용자 테스트](../work-status/weapon-signature/USER_TESTS.md) |
+| 얼굴 패널·컷인·카메라 | [상태](../work-status/weapon-ultimate-presentation/STATUS.md) · [사용자 테스트](../work-status/weapon-ultimate-presentation/USER_TESTS.md) · [카메라 복귀](../work-status/weapon-ultimate-presentation/CAMERA_RETURN_ANALYSIS.md) · [설계](../../Assets/docs/design/combat/player/WEAPON_ULTIMATE_PRESENTATION_DESIGN.md) |
+| FX | [라온 납도](../work-status/raon-light-draw.md) · [라온 돌진](../work-status/raon-katana-ultimate-charge.md) · [설아 화살비](../work-status/seola-arrow-rain-fx.md) · [화린 회전](../work-status/doubleaxe-whirlwind-fx.md) · [대검](../work-status/weapon-signature/GREATSWORD_VFX_REVISION.md) |
 
-| 주제 | 현재 판정 | 상태 문서 |
-|---|---|---|
-| 아이템·몬스터 체력 보정 | 146액터 체력 재베이크, TTK·기여도 검사 통과. 실전 품질 대기 | [item-economy-acceptance.md](../work-status/item-economy-acceptance.md) |
-| 지역 스켈레톤 15종 | 일반 등급·속성·역할별 성장과 추격 배율 적용. 135건 예상 처치 시간 통과. EditMode 14건 통과, 그리핀 1건 실패. 실전 대기 | [능력치와 검증](../work-status/skeleton-stats.md) |
-| 처치 경험치·레벨링·RiverBasin 전투 구간 | 구간 Lv.1~50 재조정, 383개체로 시뮬레이션 보통 Lv.47. 본선 위주·돌진 벽 남음. 사용자 테스트 대기 | [region-progression-simulation.md](../work-status/region-progression-simulation.md) |
-| RiverBasin 구간별 성장·전투 밸런스 설계 | 설계서·시뮬레이터 확장·프로필 수치(권역 목표·퀘스트 경험치) 반영 완료, 실제 118개체 실행(보통 24, 톱니 0/10·레벨로 불가). 본선 위주 벽은 구간 보스 포함 시 해소(16→23), 콘텐츠 저작 필요. 재생성 효율은 ②구간 초과. 골드·런타임 미구현, 사용자 플레이 판정 대기 | [상태](../work-status/river-basin-progression-balance.md) · [설계](../../Assets/docs/design/combat/RIVER_BASIN_PROGRESSION_BALANCE_DESIGN.md) |
-| 불속성 부여 → 환경 점화 | 설계만. 런타임 미구현 | [상태](../work-status/reactive-environment.md#정규-월드-연결-확장-설계--2026-11-13) · [계약](../../Assets/docs/design/world-art/environment/REACTIVE_ENVIRONMENT_INTEGRATION.md#f-불속성-부여로-불-지르기) |
-| 번개·천둥 SFX | CC0 5종 임포트. 게임 데이터 연결·청감 미수행 | [lightning-sfx-resources.md](../work-status/lightning-sfx-resources.md) |
-| 잔상 텍스처·재질 오류 | 텍스처 조회와 추가 패스 복제 수정. 라온 궁극기 2회 재질 초과 0건. RF01과 시각 품질 사용자 확인 대기 | [afterimage-fauna-render-errors.md](../work-status/afterimage-fauna-render-errors.md) |
+## 성장과 밸런스
+
+| 주제 | 문서 |
+|---|---|
+| RiverBasin 성장 | [구간 시뮬레이션](../work-status/region-progression-simulation.md) · [구간별 설계 상태](../work-status/river-basin-progression-balance.md) · [설계](../../Assets/docs/design/combat/RIVER_BASIN_PROGRESSION_BALANCE_DESIGN.md) |
+| 몬스터 능력치 | [체력 보정](../work-status/item-economy-acceptance.md) · [지역 스켈레톤](../work-status/skeleton-stats.md) |
+
+## 오류 수정과 조사
+
+| 주제 | 문서 |
+|---|---|
+| 빌드 차단 | [MotionImpact](../work-status/motion-impact-build-fix.md) · [MotionWarp](../work-status/motionwarp-build-fix.md) |
+| 잔상·MSAA 오류 | [상태](../work-status/afterimage-fauna-render-errors.md) |
+| KINEMATION MotionWarping | [조사](../work-status/kinemation-motion-warping-investigation.md)(전투는 자체 MotionWarpController 유지) |
+| 번개·천둥 SFX | [리소스](../work-status/lightning-sfx-resources.md) |
 
 [위키 시작](README.md)

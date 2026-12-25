@@ -69,7 +69,7 @@
 
 2026-12-06. F의 얼굴 재질에 lilToon SDF 그림자를 켠 시안이다. 원본 메시를 그대로 쓰며 노멀은 바꾸지 않았다. 이 시안의 결과물은 다음 위치에 있다.
 - 복제 재질 세 개 `Mat_Bokusei_{Face,FaceParts,FaceParts_Transparent}_FaceSDF.mat`과 텍스처 `Tx_Raon_FaceSDF.png`(피부)·`Tx_Raon_FacePartsSDF.png`(눈·투명 겹 공용): [`Assets/Test/RaonToon/FaceSDF/`](../../Assets/Test/RaonToon/FaceSDF/)
-- 베이크 원본: [`ArtSource/RaonToon/FaceSDF/`](../../ArtSource/RaonToon/FaceSDF/). 입력 `face_sub0~2.obj`, 요청문 `PROMPT*.md`, Codex 스크립트(`bake_face_sdf_v6.py` 채택)·리포트·미리보기 `codex/`가 있다. 이전 버전 결과는 `v1_`~`v5_` 접두로 보존했다. REPORT.md의 v5 절은 Codex 출력 인코딩이 깨져 `?`로 저장됐다.
+- 베이크 원본: `ArtSource/RaonToon/FaceSDF/`. 입력 `face_sub0~2.obj`, 요청문 `PROMPT*.md`, Codex 스크립트(`bake_face_sdf_v6.py` 채택)·리포트·미리보기 `codex/`가 있다. 이전 버전 결과는 `v1_`~`v5_` 접두로 보존했다. REPORT.md의 v5 절은 Codex 출력 인코딩이 깨져 `?`로 저장됐다.
 
 비교 씬과 프리팹에는 연결하지 않았다. 촬영할 때만 메모리에서 R의 `Body` 슬롯 0~2에 바꿔 끼웠다.
 

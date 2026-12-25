@@ -99,10 +99,10 @@ JSON은 실제 MCP 결과이며 NUnit XML을 별도 확보했다고 보고하지
 
 ### 수면 경계·비 수정 검증 결과
 
-- 관련 EditMode **24/24 통과**: 기존 수역/GPU 광학·보호 구역과 새 잠수 강수 중단→잔여 입자 제거→재부상 복구 검사. [원본 결과](../../output/ToonWaterWorld/BoundaryRainFix/editmode-24.json).
+- 관련 EditMode **24/24 통과**: 기존 수역/GPU 광학·보호 구역과 새 잠수 강수 중단→잔여 입자 제거→재부상 복구 검사. 원본 결과.
 - MSAA 1/2/4배 각 **17건**, 총 **51건 통과**. 기존 14건에 실제 Weather Particle 재질의 공기 중 표시·잠수 카메라 차단·수면 뒤 차단 3건을 더했다. 1배, 2배, 4배. 공기 중 붉은 검사 입자는 중심 R=1, 잠수/수면 뒤에서는 표시되지 않음. 각 카메라 후 물 활성·잠수 플래그 0 복구. 실제 강수 전체 플레이 인수와 구분한다.
-- 최종 정규 호수 MSAA 4배 **3구도 통과**: [눈높이 해안](../../output/ToonWaterWorld/BoundaryRainFix/Shore-EyeHeight.png), [높은 시점](../../output/ToonWaterWorld/BoundaryRainFix/Shore-HighAngle.png), [잠수](../../output/ToonWaterWorld/BoundaryRainFix/Lake-Under.png), [카메라·샘플 메타데이터](../../output/ToonWaterWorld/BoundaryRainFix/shore-captures.json). 요청/색/깊이 모두4, 자홍색0. AI가 실제 PNG를 열어 얕은 색→깊은 색·해안 대비와 반사/파문을 확인했다. 사용자 미술 인수로 대체하지 않는다.
+- 최종 정규 호수 MSAA 4배 **3구도 통과**: 눈높이 해안, 높은 시점, 잠수, 카메라·샘플 메타데이터. 요청/색/깊이 모두4, 자홍색0. AI가 실제 PNG를 열어 얕은 색→깊은 색·해안 대비와 반사/파문을 확인했다. 사용자 미술 인수로 대체하지 않는다.
 - 처음 선택한 메시 외곽 시점은 지형 안쪽/물 없는 공간을 보아 최종 미술 근거에서 제외했다. 전체 조망에서 실제 노출 수역을 찾은 뒤 위 눈높이/높은 시점으로 다시 확인했다. BoundaryRainFix의 그 밖 초기 캡처는 탐색 기록이다.
 - 정규 전용 재질 `Assets/10.Datas/World/OpenWorld/LakeVisualV2/LakeWater.mat`의 불투명도·반사·파문·포말과 얕은/깊은 색·최소 조명을 보정했다. 수정 전 재질을 보존했고 GUID/meta·씬·충돌·수영 설정은 변경하지 않았다. 구매 원본은 건드리지 않았다.
-- 최종 [셰이더 조회](../../output/ToonWaterWorld/BoundaryRainFix/shader-audit.json): Weather/Resolve 모두 지원, 오류0. Resolve의 기존 loop hint 경고2는 남는다. [Console 오류0](../../output/ToonWaterWorld/BoundaryRainFix/console.json). Player/Addressables 빌드·장시간 플레이·실기 GPU 시간은 미수행.
+- 최종 셰이더 조회: Weather/Resolve 모두 지원, 오류0. Resolve의 기존 loop hint 경고2는 남는다. Console 오류0. Player/Addressables 빌드·장시간 플레이·실기 GPU 시간은 미수행.
 - 사용자 재확인 **WU08**: 비/폭풍 상태에서 눈높이로 물가 접근→카메라 잠수→수중 이동/위쪽 보기→재부상. 기대: 물가와 수면이 구분되고 잠수 화면에는 비/눈 입자가 안 보이며, 재부상하면 비가 복귀한다. 수면 빗방울 파문은 유지된다. 게임패드/키보드, 위치·시간/날씨와 화면을 함께 남긴다. **사용자 테스트 대기**.

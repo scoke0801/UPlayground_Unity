@@ -39,7 +39,7 @@ P09Builder의 성인 여성 모델에 쓰인 [피부 텍스처](../../Assets/04.
 | 금휘 | 본 중심보다 낮고 가늘었던 위팔과 어깨 형태, 가중치와 음영 보정 |
 | 월영·단홍 | 팔꿈치 두께와 아래팔 노멀 조정. 손 메시까지 이어진 사선 음영을 다시 구움 |
 | 여화 | 아래팔에서 손목으로 이어지는 축과 가슴 곡면, 노멀 보정 |
-| 봄 | 어깨 높이와 가중치 조정. 기존 [손목 피부색 보정](../../ArtSource/BodyLayers/bake_bom.py) 유지 |
+| 봄 | 어깨 높이와 가중치 조정. 기존 손목 피부색 보정 유지 |
 | 은설 | 위팔 앞쪽으로 늘어난 정점의 깊이, 어깨와 겨드랑이 가중치 및 음영 보정 |
 
 Unity 프리뷰에서 양쪽 아래팔을 62° 돌린 정지 자세를 추가로 확인했다. 7종의 저장된 몸체 정점은 보정본과 일치했다. PC와 모바일 폭에서 비교 문서 두 개의 사진 로드와 확대를 확인했다. 실제 TPS 조명과 연속 동작은 사용자 테스트 대기다.
@@ -54,16 +54,16 @@ Unity 프리뷰에서 양쪽 아래팔을 62° 돌린 정지 자세를 추가로
 
 | 제작 프리팹 | 숨길 오브젝트 | 기존 몸체와 리그 적용 사본 | Unity 프리뷰 |
 |---|---|---|---|
-| [금휘](../../Assets/08.Models/Characters/KingfisherGuard/R16/Geumhwi.prefab) | `outfit` | [r16 FreeBody의 마스크 해제](../../ArtSource/KingfisherGuard/Modular/02_blender/BodyLayer/Geumhwi_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Geumhwi0.png) · [숨김](../../ArtSource/BodyLayers/Review/Geumhwi1.png) · [관절](../../ArtSource/BodyLayers/Review/GeumhwiPose.png) |
-| [월영](../../Assets/08.Models/Characters/TwinDaggers/Woryeong.prefab) | `outfit` | [Adult Base T포즈 r04](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T14/BodyLayer/Woryeong_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Woryeong0.png) · [숨김](../../ArtSource/BodyLayers/Review/Woryeong1.png) · [관절](../../ArtSource/BodyLayers/Review/WoryeongPose.png) |
-| [단홍](../../Assets/08.Models/Characters/RedLancer/Danhong.prefab) | `outfit` | [Adult Base T포즈 r08](../../ArtSource/RedLancer/Modular/02_blender/BodyLayer/Danhong_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Danhong0.png) · [숨김](../../ArtSource/BodyLayers/Review/Danhong1.png) · [관절](../../ArtSource/BodyLayers/Review/DanhongPose.png) |
-| [여화](../../Assets/08.Models/Characters/MoonOracle/R50/Yeohwa.prefab) | `robe` | [Adult T포즈 r39](../../ArtSource/MoonOracle/Modular/02_blender/BodyLayer/Yeohwa_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Yeohwa0.png) · [숨김](../../ArtSource/BodyLayers/Review/Yeohwa1.png) · [관절](../../ArtSource/BodyLayers/Review/YeohwaPose.png) |
-| [봄](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab) | `jeogori_fit` | [Silk Humanoid의 StarMage_Adult](../../ArtSource/StarMage/02_blender/BodyLayer/Bom_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Bom0.png) · [숨김](../../ArtSource/BodyLayers/Review/Bom1.png) · [관절](../../ArtSource/BodyLayers/Review/BomPose.png) |
-| [은설](../../Assets/08.Models/Characters/ArcherConcepts/Revision02/Eunseol.prefab) | `outfit` | [Adult r03을 유지한 Dressed r01의 마스크 해제 및 팔 정렬](../../ArtSource/ArcherConcepts/Modular/02_blender/BodyLayer/Eunseol_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Eunseol0.png) · [숨김](../../ArtSource/BodyLayers/Review/Eunseol1.png) · [관절](../../ArtSource/BodyLayers/Review/EunseolPose.png) |
+| [금휘](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Model/Geumhwi.prefab) | `outfit` | [r16 FreeBody의 마스크 해제](../../ArtSource/KingfisherGuard/Modular/02_blender/BodyLayer/Geumhwi_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Geumhwi0.png) · [숨김](../../ArtSource/BodyLayers/Review/Geumhwi1.png) · [관절](../../ArtSource/BodyLayers/Review/GeumhwiPose.png) |
+| [월영](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong.prefab) | `outfit` | [Adult Base T포즈 r04](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T14/BodyLayer/Woryeong_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Woryeong0.png) · [숨김](../../ArtSource/BodyLayers/Review/Woryeong1.png) · [관절](../../ArtSource/BodyLayers/Review/WoryeongPose.png) |
+| [단홍](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Danhong.prefab) | `outfit` | [Adult Base T포즈 r08](../../ArtSource/RedLancer/Modular/02_blender/BodyLayer/Danhong_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Danhong0.png) · [숨김](../../ArtSource/BodyLayers/Review/Danhong1.png) · [관절](../../ArtSource/BodyLayers/Review/DanhongPose.png) |
+| [여화](../../Assets/08.Models/Characters/Runtime/Player/Yeohwa/Model/Yeohwa.prefab) | `robe` | [Adult T포즈 r39](../../ArtSource/MoonOracle/Modular/02_blender/BodyLayer/Yeohwa_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Yeohwa0.png) · [숨김](../../ArtSource/BodyLayers/Review/Yeohwa1.png) · [관절](../../ArtSource/BodyLayers/Review/YeohwaPose.png) |
+| [봄](../../Assets/08.Models/Characters/Runtime/Player/Bom/Bom.prefab) | `jeogori_fit` | [Silk Humanoid의 StarMage_Adult](../../ArtSource/StarMage/02_blender/BodyLayer/Bom_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Bom0.png) · [숨김](../../ArtSource/BodyLayers/Review/Bom1.png) · [관절](../../ArtSource/BodyLayers/Review/BomPose.png) |
+| [은설](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/Eunseol.prefab) | `outfit` | [Adult r03을 유지한 Dressed r01의 마스크 해제 및 팔 정렬](../../ArtSource/ArcherConcepts/Modular/02_blender/BodyLayer/Eunseol_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Eunseol0.png) · [숨김](../../ArtSource/BodyLayers/Review/Eunseol1.png) · [관절](../../ArtSource/BodyLayers/Review/EunseolPose.png) |
 
 ## 제작과 검증
 
-- [레이어 검수 기준](../../.claude/skills/uplayground-character-production/references/production.md#레이어별-착탈-검수)에 따라 [원본 백업](../../ArtSource/BodyLayers/Before)과 [Blender 작업 스크립트](../../ArtSource/BodyLayers/build.py)를 분리했다. 6종의 현재 뼈대에 맞춰 가중치를 다시 설정했다. 금휘·월영·단홍은 몸 전체의 피부색을 다시 구웠고 여화·은설은 경량화했다. Blender 사본은 몸체 표시 작업본이며 자동 전환은 Unity에서 동작한다.
+- [레이어 검수 기준](../../.claude/skills/uplayground-character-production/references/production.md#레이어별-착탈-검수)에 따라 [원본 백업](../../ArtSource/BodyLayers/Before)과 Blender 작업 스크립트를 분리했다. 6종의 현재 뼈대에 맞춰 가중치를 다시 설정했다. 금휘·월영·단홍은 몸 전체의 피부색을 다시 구웠고 여화·은설은 경량화했다. Blender 사본은 몸체 표시 작업본이며 자동 전환은 Unity에서 동작한다.
 - [현재 프리팹·FBX·피부 재질과 메타 해시 120건](adult-body-layers.sha256). 기존 제작 단계의 해시 목록은 적용 전 기록이다. 기존 파일 ID 누락 0건, 프리팹 메타 동일, 플레이어용 Variant 6종에서 BodyLayer 상속 확인. 아트 파일은 로컬 Git 제외 대상이다.
 - Unity 격리 프리뷰에서 주 의상 렌더러 끄기와 오브젝트 비활성화 결과가 6종 모두 같은 PNG로 저장됐다. 재착의 결과도 최초 착의와 해시가 일치했다. 씬 눈 아이콘 숨김·복구에서 피부와 몸통 렌더러의 표시 전환을 별도로 확인했다.
 - 팔 들기·팔꿈치 및 무릎 굽힘을 함께 적용한 정지 자세에서 은설 겨드랑이 늘어짐을 보정했다. 월영·여화 골반 경계, 손과 무기 파지, 금휘 방패 위치는 추가 검토 대상이다. 개별 하의만 숨기는 전환과 공용 클립 연속 재생, 게임 내 물리·TPS 및 미술 품질은 사용자 테스트 대기다.

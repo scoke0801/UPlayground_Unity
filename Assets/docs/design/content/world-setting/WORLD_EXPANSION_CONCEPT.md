@@ -381,10 +381,10 @@ flowchart LR
 
 - 항구 씬: [SaltwindHarbor.unity](../../../../01.Scenes/Scenario/SaltwindHarbor.unity). 물목의 갈대와 얕은 물, 접근길, 주택·시장·창고·부두·배·등대를 배치했다.
 - 성 도시 씬: [StonegateCitadel.unity](../../../../01.Scenes/Scenario/StonegateCitadel.unity). 성문 밖 장터, 통행 가능한 성문, 성벽·탑, 주택, 광장, 본성 외관을 배치했다.
-- 모델 원본: [WorldCities.blend](../../../../../ArtSource/WorldCities/WorldCities.blend), [WorldCityDetails.blend](../../../../../ArtSource/WorldCities/WorldCityDetails.blend). Blender MCP에서 메시·UV를 제작하고 FBX 17종으로 내보냈다.
+- 모델 원본: WorldCities.blend, WorldCityDetails.blend. Blender MCP에서 메시·UV를 제작하고 FBX 17종으로 내보냈다.
 - 텍스처: [CityMaterialsAtlas.png](../../../../04.Images/Environment/WorldCities/CityMaterialsAtlas.png). 내장 ImageGen으로 만든 석재·판재·회벽·청록 슬레이트·붉은 기와·골조 목재 6칸 아틀라스다.
 - 프리팹: `Assets/03.Prefabs/Environment/WorldCities/`. 기존 수목·바위·갈대 프리팹도 사용한다.
-- 배치 원본: [항구 배치](../../../../../ArtSource/WorldCities/harbor-layout.csv), [성 도시 배치](../../../../../ArtSource/WorldCities/castle-layout.csv). 제작·연결·검사 스크립트는 같은 폴더의 `.py`·`.csx`다. `.csx`는 Unity MCP 실행용 제작 기록이며 런타임 코드가 아니다.
+- 배치 원본: 항구 배치, 성 도시 배치. 제작·연결·검사 스크립트는 같은 폴더의 `.py`·`.csx`다. `.csx`는 Unity MCP 실행용 제작 기록이며 런타임 코드가 아니다.
 
 건물 내부, 새 대사·도시 퀘스트·전투 사건은 아직 제작하지 않았다. 11절의 배 실종 사건이나 약재 전달 의뢰가 이미 동작하는 것으로 안내하지 않는다. 후속 돌등성 개선에서는 주민 12명, 여행용품 상점, 재료 매입 공방, 분수 뒤 회복 쉼터를 추가하고 거리·식재·조명을 정리했다. 기존 NPC 런타임과 역할별 경량 외형, 거래·휴식 기능을 사용하며 신규 대화나 본편 진행 조건은 추가하지 않았다. 상점은 독립된 저장 ID를 사용한다. 실제 입력·거래·회복·저장 검수와 최신 NavMesh 검증 상태는 `ArtSource/WorldCities/Validation/CITADEL_IMPROVEMENT_RESULT.txt` 및 같은 폴더의 `CITADEL_IMPROVEMENT_TESTS.txt`를 따른다. 항구에는 이 주민·시설 추가를 적용하지 않았다.
 
@@ -411,7 +411,7 @@ flowchart LR
 
 첫 방문은 현장 상호작용 출구를 쓰고, 도착 성공 뒤 도시별 발견 키 하나를 해금한다. 돌등성의 모든 도착점은 `worldcities.StonegateCitadel.plaza`, 항구의 모든 도착점은 `worldcities.SaltwindHarbor.market`를 공유한다. 지도 항목은 각각 자기 씬의 `worldcities.<도시 씬>.fast_travel`로 도착한다. 돌등성은 분수 뒤 광장 X180/Z204, 항구는 시장 어귀 X180/Z144이며, 첫 방문의 진입 풍경과 반복 방문의 짧은 생활 동선을 구분한다. 두 항목 모두 발견 전에는 숨긴다. 예전 저장에서 도시를 방문했더라도 새 키는 없으므로 한 번 더 도착해야 한다. 저장 이관은 추가하지 않는다.
 
-이번 연결 정리의 검사 결과·여울마을 이름 반영·직접 플레이 항목은 [연결 정리 보고](../../../../../ArtSource/WorldCities/Validation/TRAVEL_CONNECTION_RESULT.txt)와 [연결 정리 테스트](../../../../../ArtSource/WorldCities/Validation/TRAVEL_CONNECTION_TESTS.txt)를 따른다. 아래 최초 제작 검사를 이번 변경의 플레이 검증으로 대신하지 않는다.
+이번 연결 정리의 검사 결과·여울마을 이름 반영·직접 플레이 항목은 연결 정리 보고와 연결 정리 테스트를 따른다. 아래 최초 제작 검사를 이번 변경의 플레이 검증으로 대신하지 않는다.
 
 ### 13.3 검증과 남은 작업
 
@@ -419,7 +419,7 @@ Unity 데이터 검사에서 두 도시 모두 Missing Script 0, 잘못된 재�
 
 최초 호수 서쪽 숲 출구는 시작 마을과 NavMesh 경로가 이어지지 않아 탈락시켰다. 호수 마을 서쪽의 연결된 길로 옮긴 뒤 재검사했다. 초기에 잘못 지정한 출구 레이어도 기존 `InteractableObject`로 수정했다. 원본 씬을 백업과 비교해 사용자 변경을 보존하며 새 연결 오브젝트만 추가했는지 확인한다.
 
-검사 결과와 후속 Player 빌드·실행 결과는 [제작 및 검증 기록](../../../../../ArtSource/WorldCities/Validation/RESULT.txt)을 따른다. 직접 보행·상호작용·왕복·저장/로드와 실제 패드 검수는 [사용자 확인 절차](../../../../../ArtSource/WorldCities/Validation/USER_TEST_SPEC.txt)에 분리한다. 미확인 항목을 이 문서로 통과 처리하지 않는다.
+검사 결과와 후속 Player 빌드·실행 결과는 제작 및 검증 기록을 따른다. 직접 보행·상호작용·왕복·저장/로드와 실제 패드 검수는 사용자 확인 절차에 분리한다. 미확인 항목을 이 문서로 통과 처리하지 않는다.
 
 ## 14. 도시 아트 통일 — 호수의 동양풍 툰 문법
 

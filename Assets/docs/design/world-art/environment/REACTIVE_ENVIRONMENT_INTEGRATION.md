@@ -80,7 +80,7 @@ GAS HitPhase 환경 payload → 플레이어/잔상/몬스터 AttackData → 불
 
 ## MCP 실행 인계
 
-고정 tick 등록과 실제 카메라 최대 거리 검사까지 포함한 현재 실행/수정·검증 결과는 [실제 실행 상태](../../../../../docs/work-status/reactive-environment.md#mcp-실제-실행-검증--2026-11-13)와 [사진·개별 판정](../../../../../output/ReactiveEnvironment/Live-20261113/REPORT.md)을 따른다. 화학/전파/보상 작성자는 그대로이며 표면 snapshot 촬영을 논리 성공으로 판정하지 않는다.
+고정 tick 등록과 실제 카메라 최대 거리 검사까지 포함한 현재 실행/수정·검증 결과는 [실제 실행 상태](../../../../../docs/work-status/reactive-environment.md#mcp-실제-실행-검증--2026-11-13)와 사진·개별 판정을 따른다. 화학/전파/보상 작성자는 그대로이며 표면 snapshot 촬영을 논리 성공으로 판정하지 않는다.
 
 ## 정규 월드 연결 확장 설계
 

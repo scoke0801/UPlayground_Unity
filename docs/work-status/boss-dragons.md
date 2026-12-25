@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-Unity에서 [드래곤 3종의 프리팹과 근접 메시](../../Assets/08.Models/Characters/BossDragons)를 확인했다. 미술 품질은 사용자 확인 대기. 전투 액터 등록과 월드 배치는 포함하지 않았다.
+Unity에서 [드래곤 3종의 프리팹과 근접 메시](../../Assets/08.Models/Characters/Production/Monster/BossDragons)를 확인했다. 미술 품질은 사용자 확인 대기. 전투 액터 등록과 월드 배치는 포함하지 않았다.
 
 ## TerrorBringer 표면 수정
 
@@ -38,7 +38,7 @@ Unity에서 클립 53개의 시작부터 끝까지 각각 5개 시점에 BakeMes
 
 ## 노멀과 범프
 
-세 드래곤 모두 lilToon의 첫 번째 노멀 슬롯에 기존 2K `*_Fine.png`를 강도 1.04로 유지했다. 두 번째 슬롯에는 [Usurper](../../Assets/08.Models/Characters/BossDragons/Usurper_Height.png), [TerrorBringer](../../Assets/08.Models/Characters/BossDragons/TerrorBringer_Height.png), [SoulEater](../../Assets/08.Models/Characters/BossDragons/SoulEater_Height.png) 전용 높이 맵을 강도 0.48로 연결했다. 4K 알베도의 국소 명암 차이를 2K 흑백 높이로 추출하고 홍채 주변의 굴곡을 줄였다. Unity에서 sRGB를 끄고 Sobel 필터와 높이 0.018로 노멀 변환한 뒤 UV0에서 합성한다. 메시와 전환 설정은 유지했다.
+세 드래곤 모두 lilToon의 첫 번째 노멀 슬롯에 기존 2K `*_Fine.png`를 강도 1.04로 유지했다. 두 번째 슬롯에는 [Usurper](../../Assets/08.Models/Characters/Production/Monster/BossDragons/Usurper/Usurper_Height.png), [TerrorBringer](../../Assets/08.Models/Characters/Production/Monster/BossDragons/TerrorBringer/TerrorBringer_Height.png), [SoulEater](../../Assets/08.Models/Characters/Production/Monster/BossDragons/SoulEater/SoulEater_Height.png) 전용 높이 맵을 강도 0.48로 연결했다. 4K 알베도의 국소 명암 차이를 2K 흑백 높이로 추출하고 홍채 주변의 굴곡을 줄였다. Unity에서 sRGB를 끄고 Sobel 필터와 높이 0.018로 노멀 변환한 뒤 UV0에서 합성한다. 메시와 전환 설정은 유지했다.
 
 세 재질의 활성 속성, 텍스처 GUID, 임포터와 각 프리팹의 공용 재질 참조를 대조했다. Unity에서 BC7 2048×2048 로드와 변환 후 법선 변화를 확인했다. 위 포효 영상과 얼굴 비교는 두 번째 범프를 추가하기 전 기록이다.
 
@@ -102,9 +102,9 @@ Unity에서 읽은 원본 메시를 Blender MCP로 전달해 삼각형 변을 �
 
 | 프리팹 | 원본 색상 | ImageGen 알베도 | Unity 컨트롤러 클립 수 |
 |---|---|---|---|
-| [Usurper](../../Assets/08.Models/Characters/BossDragons/Usurper.prefab) | Red | 붉은 비늘과 불씨가 흐르는 날개 | 18 |
-| [TerrorBringer](../../Assets/08.Models/Characters/BossDragons/TerrorBringer.prefab) | Grey | 청록 비늘, 금빛 흉갑과 날개 | 18 |
-| [SoulEater](../../Assets/08.Models/Characters/BossDragons/SoulEater.prefab) | Blue | 남색 등과 청록 불꽃 무늬 | 17 |
+| [Usurper](../../Assets/08.Models/Characters/Production/Monster/BossDragons/Usurper/Usurper.prefab) | Red | 붉은 비늘과 불씨가 흐르는 날개 | 18 |
+| [TerrorBringer](../../Assets/08.Models/Characters/Production/Monster/BossDragons/TerrorBringer/TerrorBringer.prefab) | Grey | 청록 비늘, 금빛 흉갑과 날개 | 18 |
+| [SoulEater](../../Assets/08.Models/Characters/Production/Monster/BossDragons/SoulEater/SoulEater.prefab) | Blue | 남색 등과 청록 불꽃 무늬 | 17 |
 
 기존 알베도 UV 배치를 참조해 ImageGen으로 각각 다시 그렸다. Unity에서 세 장 모두 폭 1,254px로 로드되고 lilToon 재질에서 새 주 텍스처, 원본 노멀과 발광 맵을 읽는 것을 확인했다. 그림자 경계와 종별 림 색을 조정했다.
 

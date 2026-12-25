@@ -30,9 +30,9 @@ Unity 회오리 프리뷰 세 장면은 같은 카메라에서 위치를 고정�
 
 ## 기존 날갯짓과 지면 예고 검증
 
-[그리핀·드라이어드 원형 AOE 인게임 영상](../../ArtSource/ExternalCreatureMotions/Griffin/Griffin_Dryad_RedGauge.mp4). 그리핀 돌풍은 준비 시작 때 고정한 반경 7m의 외곽선 안에서 시작부터 바람 텍스처가 반경별로 다른 속도로 흐른다. 빨간 게이지만 중심에서 외곽까지 차오른다. 완충을 유지하다가 날개 하강 때 같은 인스턴스에서 바람기둥이 나온다. 2m 접촉 판정도 예고의 중심 좌표를 참조한다. RiverBasin4km 게임 카메라에서 그리핀 모션을 직접 재생했고 드라이어드는 예고 프리팹의 진행률을 구동했다. 실제 피격과 AI 자연 발동은 사용자 테스트 대기다.
+그리핀·드라이어드 원형 AOE 인게임 영상. 그리핀 돌풍은 준비 시작 때 고정한 반경 7m의 외곽선 안에서 시작부터 바람 텍스처가 반경별로 다른 속도로 흐른다. 빨간 게이지만 중심에서 외곽까지 차오른다. 완충을 유지하다가 날개 하강 때 같은 인스턴스에서 바람기둥이 나온다. 2m 접촉 판정도 예고의 중심 좌표를 참조한다. RiverBasin4km 게임 카메라에서 그리핀 모션을 직접 재생했고 드라이어드는 예고 프리팹의 진행률을 구동했다. 실제 피격과 AI 자연 발동은 사용자 테스트 대기다.
 
-[돌풍 날갯짓 모션](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_GustWingbeat.asset)에 [깃털 표면 재질](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_GustSurface.mat)을 연결했다. 1.1초 예고 동안 가장자리에 진홍빛이 들고 바람결이 위로 흐르다가 완충 직전에 밝은 주홍빛으로 변한다. 완충 때 추가 재질을 제거하며 모션 1.23초에 바람기둥과 2m 접촉 판정이 열린다. [이전 날갯짓 영상](../../ArtSource/ExternalCreatureMotions/Griffin/Griffin_Gust_Wingbeat.mp4)은 기존 붉은 발광과 하강 타이밍 기록이다.
+[돌풍 날갯짓 모션](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_GustWingbeat.asset)에 [깃털 표면 재질](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Griffin/Griffin_GustSurface.mat)을 연결했다. 1.1초 예고 동안 가장자리에 진홍빛이 들고 바람결이 위로 흐르다가 완충 직전에 밝은 주홍빛으로 변한다. 완충 때 추가 재질을 제거하며 모션 1.23초에 바람기둥과 2m 접촉 판정이 열린다. 이전 날갯짓 영상은 기존 붉은 발광과 하강 타이밍 기록이다.
 
 돌풍 날갯짓 번개 영상은 그리핀 체형에 맞춰 간격 1.25m, 표면 이격 0.18m로 조정한 붉은 번개를 보여준다. Unity 프리뷰에서 실제 클립과 모션에 연결된 재질로 촬영했다. 30fps에서 준비 33프레임 동안 네 렌더러에 번개가 연결됐고 종료 후 모두 원래 한 슬롯으로 돌아왔다.
 
@@ -46,14 +46,14 @@ Unity 회오리 프리뷰 세 장면은 같은 카메라에서 위치를 고정�
 
 - 리링크 6장 공략을 조사해 체력 70% 돌풍, 35% 연속 돌진과 착지 후 반격 창을 초안으로 작성했다. 영상 링크는 참고 구간을 색인하며 동작 분석은 공개 공략에 근거한다.
 - 기존 Griffin AbilitySet과 MotionSet에서 공용 기본 공격과 비행·착지 매핑을 확인했다. 360도 회전 클립의 FBX 왕복 검사는 [회전 모션 상태](griffin-spin.md)에 기록되어 있다.
-- [Blender 전투 프리뷰](../../ArtSource/ExternalCreatureMotions/Griffin/Griffin_Boss_Fight_Preview.mp4)는 지상 교전, 돌풍 범위와 이탈, 3연속 돌진과 착지 후 반격을 약 20초에 담았다. 파란색 캐릭터는 플레이어의 대응 동선을 보여준다.
+- Blender 전투 프리뷰는 지상 교전, 돌풍 범위와 이탈, 3연속 돌진과 착지 후 반격을 약 20초에 담았다. 파란색 캐릭터는 플레이어의 대응 동선을 보여준다.
 - VFX 조사에서 `Yura_Tornado`는 바닥 먼지가 바깥쪽으로 이동했고, 구매 에셋 `vfx_Tornado_01`과 `Smoke vortex`는 흡인용 방사 속도 설정이 없었다. 세 후보의 ParticleSystem을 Unity MCP에서 로드해 확인했다.
 - [Griffin_GustPull](../../Assets/03.Prefabs/Effects/Griffin/Griffin_GustPull.prefab)은 바닥 흡인과 안쪽 먼지 층을 추가한 독립 프리팹이다. 기존 프로젝트에서 사용 중인 Cartoon FX Remaster 재질을 참조한다. 초안의 바깥 방출 반경은 7m이며, 1.6초 방출과 0.8초 입자 수명을 사용한다. 이 값은 시각 연출용이다.
 - Unity Edit Mode에서 재로드와 재생을 확인했다. 0.42초 동안 확인한 입자는 바닥 층 평균 2.56m, 안쪽 층 평균 1.18m 중심으로 이동했다. 종료 후 양쪽 모두 0개, 재생 후 다시 방출되었다. 프리뷰 카메라 정지 화면은 바람이 희미하게 보여 실제 TPS 가독성 확인이 필요하다.
-- [Unity 돌풍 테스트 영상](../../ArtSource/ExternalCreatureMotions/Griffin/Griffin_GustPull_Unity_Test.mp4)은 별도 Edit Mode 촬영 환경에서 Brown 그리핀 프리팹, 360도 회전 클립, 돌풍 프리팹을 수동 재생해 만들었다. 1280×720, 24fps, 132프레임을 확인했다. 지면 가까이에서 안쪽으로 흐르는 바람과 소멸 단계가 보이며, 실제 맵의 조명과 카메라에서의 가독성은 플레이 검증 대기다.
+- Unity 돌풍 테스트 영상은 별도 Edit Mode 촬영 환경에서 Brown 그리핀 프리팹, 360도 회전 클립, 돌풍 프리팹을 수동 재생해 만들었다. 1280×720, 24fps, 132프레임을 확인했다. 지면 가까이에서 안쪽으로 흐르는 바람과 소멸 단계가 보이며, 실제 맵의 조명과 카메라에서의 가독성은 플레이 검증 대기다.
 - 보스 체력 트리거, 돌풍 외력·타격, VFX 호출, 돌진과 착지 회복 창의 Unity 연결 및 플레이 검증은 대기 중이다.
 - [직선 돌진 예고](../../Assets/03.Prefabs/Effects/Griffin/Griffin_ChargeTelegraph.prefab)와 [원형 돌풍 예고](../../Assets/03.Prefabs/Effects/Griffin/Griffin_GustTelegraph.prefab)는 드라이어드의 지면 투영과 진행 표시를 재사용한다. ImageGen으로 제작한 직선 바람결과 흡인 나선을 각각 적용했다. 돌진 예고의 중심은 경로 중점이며 기본 크기는 폭 2m, 길이 12m다. 돌풍 예고는 반경 1m 기준이며, 기존 흡인 프리팹에는 2.38초 동안 회전하며 작아지는 바람층을 추가했다.
-- [바람 AOE 인게임 영상](../../ArtSource/ExternalCreatureMotions/Griffin/Griffin_WindAOE_PlayMode.mp4)은 RiverBasin4km 격리 Play에서 두 예고와 돌풍 본체를 차례로 직접 호출한 6초 영상이다. 실제 보스 AI 발동·타격 범위와의 일치는 검증 대기다.
+- 바람 AOE 인게임 영상은 RiverBasin4km 격리 Play에서 두 예고와 돌풍 본체를 차례로 직접 호출한 6초 영상이다. 실제 보스 AI 발동·타격 범위와의 일치는 검증 대기다.
 - 가독성 수정 후 돌진 예고에는 폭을 나타내는 두꺼운 경계와 전방 꺾쇠를 넣고 진행 표시의 시작점을 출발선으로 옮겼다. 돌풍에는 7m 흡인 범위 안쪽에 2m 접촉 중심을 별도로 표시하고, 발동 때 해당 위치에 높이 약 2.85m의 바람기둥을 세웠다. 프로젝트의 Yura 바람 리본 메시·재질을 재사용했다.
-- [수정 후 패턴 시연](../../ArtSource/ExternalCreatureMotions/Griffin/Griffin_BossPattern_Readability.mp4)은 RiverBasin4km 게임 카메라에서 그리핀 프리팹과 클립을 수동 재생한 영상이다. 돌풍 예고·발동·착지와 세 회차의 개별 경로 예고·통과를 이어 보도록 구성했다. 자연 발동, 피해 판정, 첫 대면 플레이어의 회피 성공률은 검증 대기다.
-- [돌풍 예고·발동 인게임 영상](../../ArtSource/ExternalCreatureMotions/Griffin/Griffin_Gust_AutoSequence.mp4)에서 [돌풍 시퀀스](../../Assets/03.Prefabs/Effects/Griffin/Griffin_GustSequence.prefab)를 두 번 재생했다. 1.1초간 바람 문양이 209도 회전하고 밝은 원이 7m 경계까지 차오른다. 30fps 촬영에서 두 번 모두 100% 표시 다음 프레임에 바람기둥이 시작됐다. 시퀀스 시작은 수동이며 체력 발동·흡인·피해 판정 연결은 대기 중이다.
+- 수정 후 패턴 시연은 RiverBasin4km 게임 카메라에서 그리핀 프리팹과 클립을 수동 재생한 영상이다. 돌풍 예고·발동·착지와 세 회차의 개별 경로 예고·통과를 이어 보도록 구성했다. 자연 발동, 피해 판정, 첫 대면 플레이어의 회피 성공률은 검증 대기다.
+- 돌풍 예고·발동 인게임 영상에서 [돌풍 시퀀스](../../Assets/03.Prefabs/Effects/Griffin/Griffin_GustSequence.prefab)를 두 번 재생했다. 1.1초간 바람 문양이 209도 회전하고 밝은 원이 7m 경계까지 차오른다. 30fps 촬영에서 두 번 모두 100% 표시 다음 프레임에 바람기둥이 시작됐다. 시퀀스 시작은 수동이며 체력 발동·흡인·피해 판정 연결은 대기 중이다.

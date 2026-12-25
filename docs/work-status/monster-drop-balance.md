@@ -29,10 +29,10 @@ Unity에서 실제 로드한 ActorDefinition의 EffectiveLevel/EffectiveGrade/Ef
 
 - 신규 SO 36개와 meta 생성, 소유 프로필 105개 연결 변경. 실제 EffectiveDropTable을 소비하는 몬스터 정의 108개 확인. 프로필의 다른 필드 변경은 0개다.
 - [GUID 명세](../../Tools/ItemEconomy/MonsterDropTables.csv): 재생성 시 GUID/path 불일치는 거부한다. 기존 공유 표와 해당 meta는 수정하지 않았다.
-- [실제 SO 검증 본문](../../Tools/ItemEconomy/VerifyMonsterDrops.cs.txt), [요약](monster-drop-verification.txt), [표별 시뮬레이션](monster-drop-simulation.csv): 36표 × 10,000 = **360,000회**, 시드 741114. 장비·게이트 수량 상하한, 기대 확률, 후보 가중치(방어구60/무기40), 장비 밴드/제작 단계, 105개 연결/108개 유효 정의 오류 **0**. CSV→SO 생성과 같은 산식을 재실행하는 것 외에 실제 ItemDropResolver로 추첨했다.
+- [실제 SO 검증 본문](../../Tools/ItemEconomy/VerifyMonsterDrops.cs.txt), 요약, [표별 시뮬레이션](monster-drop-simulation.csv): 36표 × 10,000 = **360,000회**, 시드 741114. 장비·게이트 수량 상하한, 기대 확률, 후보 가중치(방어구60/무기40), 장비 밴드/제작 단계, 105개 연결/108개 유효 정의 오류 **0**. CSV→SO 생성과 같은 산식을 재실행하는 것 외에 실제 ItemDropResolver로 추첨했다.
 - 재적용: **변경 0개**, GUID 유지.
 - 잘못된 아이템 GUID: 사전 거부, 141개 대상 무변경. 실제 표의 rate를 100→99로 바꾼 직후 의도된 중간 예외를 주입해 Undo 롤백, 141개 대상의 직렬화 값 원상복구 확인. 테스트 입력은 메모리에서만 바꿨다.
-- 기존 EditMode ItemDropResolverTests **5/5 통과**, 실패/건너뜀 0. [원본 결과](monster-drop-tests.json), job 0957a7505777422fb6450e86a5cb681a. 별도 새 테스트 프레임워크·런타임 C# 변경 없음.
+- 기존 EditMode ItemDropResolverTests **5/5 통과**, 실패/건너뜀 0. 원본 결과, job 0957a7505777422fb6450e86a5cb681a. 별도 새 테스트 프레임워크·런타임 C# 변경 없음.
 - Unity Console 오류 0. 105개 프로필의 작업 전 스냅샷과 비교해 dropTable 외 차이 0 확인. 자동 재직렬화 원복 대상 없음.
 - Player·Addressables 빌드·커밋·20분 자동 플레이는 실행하지 않았다. SO/Editor 추첨 검사 결과를 실제 사망→월드 드랍→인벤토리 획득 확인으로 간주하지 않는다.
 

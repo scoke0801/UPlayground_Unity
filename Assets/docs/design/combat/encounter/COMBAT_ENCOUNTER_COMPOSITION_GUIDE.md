@@ -456,7 +456,7 @@ Lili의 정체성(느린 선딜, 큰 커밋, 강한 응징 → 늦은 회피와 
 
 한 번에 넣지 않는다. 단계마다 Play Mode에서 체감을 확인한 뒤 다음으로 간다. 한꺼번에 넣으면 무엇이 효과를 냈는지 가려낼 수 없다.
 
-단계별 작업 요청 프롬프트는 [COMBAT_ENCOUNTER_COMPOSITION_TASK_PROMPTS.md](../../../requests/COMBAT_ENCOUNTER_COMPOSITION_TASK_PROMPTS.md)에 있다.
+단계별 작업 요청 프롬프트는 COMBAT_ENCOUNTER_COMPOSITION_TASK_PROMPTS.md에 있다.
 
 | 단계 | 내용 | 종류 | 위험 | 상태·결과 |
 |---|---|---|---|---|

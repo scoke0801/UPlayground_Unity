@@ -15,7 +15,7 @@
 
 - 훈련 표적의 `TrainingDummy_FlinchMotionSet`과 과거 `TraningDummy_MotionAsset`은 피격·사망만 있고 이동·폴백은 없다. 등록된 [정의](../../../../Assets/10.Datas/Actor/DataBase/Training_Dummy.asset)와 [프로필](../../../../Assets/10.Datas/Actor/Profiles/Monster/MonsterProfile_Training_Dummy.asset)의 지정 BT는 [루트와 노드가 비어 있다](../../../../Assets/10.Datas/AI/BehaviorTree/Generated/BT_Training_Dummy.asset). 순찰 플래그는 켜져 있으나 [실행기](../../../../Assets/02.Scripts/GameActor/AI/BehaviorTree/Runtime/BehaviorTreeRunner.cs)의 `StartTree`는 루트 없이 시작하지 않는다. [표적 프리팹](../../../../Assets/03.Prefabs/Actor/Monster/MonsterActor_Training_Dummy.prefab)에 외부 추격을 유발할 EnemyDetection도 없다.
 - 드라이어드 일반·보스 2개 셋은 하체가 꽃잎으로 구성되며 전진 세 키는 `Anim_Dryad_Move`, 후진은 별도 회전 모션이다. 리치 1개 셋은 척추·꼬리 구조에 전진 세 키가 같은 Walk다. 두 리그 모두 좌우 다리 사슬이 없다. 지상 AI 사용과 발 접지 여부를 구분했다.
-- [슬라임](../../../../Assets/08.Models/Characters/Slime/Slime_Animation.fbx.meta)의 `Move_Hop`과 [미믹](../../../../Assets/08.Models/Characters/Mimic/Mimic.fbx.meta)의 `Mimic_Hop`은 몸체 도약이다. [샌드웜](../../../../Assets/08.Models/Characters/Sandworm/Sandworm.fbx.meta)은 느린 걷기까지 `Burrow_Travel` 잠행을 쓴다. [거대 달팽이](../../../../Assets/08.Models/Characters/GiantSnail/GiantSnail.fbx.meta)는 연속 근육발의 앞·중간·뒤 본으로 변형한다. 도약 착지와 잠행 높이, 근육발의 추진 주기는 따로 확인한다.
+- [슬라임](../../../../Assets/08.Models/Characters/Runtime/Monster/Slime/Slime_Animation.fbx.meta)의 `Move_Hop`과 [미믹](../../../../Assets/08.Models/Characters/Runtime/Monster/Mimic/Mimic.fbx.meta)의 `Mimic_Hop`은 몸체 도약이다. [샌드웜](../../../../Assets/08.Models/Characters/Runtime/Monster/Sandworm/Sandworm.fbx.meta)은 느린 걷기까지 `Burrow_Travel` 잠행을 쓴다. [거대 달팽이](../../../../Assets/08.Models/Characters/Runtime/Monster/GiantSnail/GiantSnail.fbx.meta)는 연속 근육발의 앞·중간·뒤 본으로 변형한다. 도약 착지와 잠행 높이, 근육발의 추진 주기는 따로 확인한다.
 
 ## 현재 등록되지 않은 제작·실험·이전 버전 8개 셋
 

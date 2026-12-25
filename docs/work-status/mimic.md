@@ -7,7 +7,7 @@
 
 ### 동료 구조 연출
 
-구조 대상은 [플레이어 모델 릴리](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Lili.prefab)다. 미믹과 릴리의 움직임을 하나의 타임라인에 담았다. Blender에서 30fps 기준 1–61프레임은 물린 채 발버둥치는 구간, 61–123은 뱉기와 착지, 123–151은 엎드린 기절 자세, 151–211은 팔로 몸을 일으키는 회복 구간이다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Lili_Rescue.blend) · [Unity FBX](../../Assets/08.Models/Characters/Mimic/Mimic_Lili_Rescue.fbx)
+구조 대상은 [플레이어 모델 릴리](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Lili.prefab)다. 미믹과 릴리의 움직임을 하나의 타임라인에 담았다. Blender에서 30fps 기준 1–61프레임은 물린 채 발버둥치는 구간, 61–123은 뱉기와 착지, 123–151은 엎드린 기절 자세, 151–211은 팔로 몸을 일으키는 회복 구간이다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Lili_Rescue.blend) · [Unity FBX](../../Assets/08.Models/Characters/Runtime/Monster/Mimic/Mimic_Lili_Rescue.fbx)
 
 River Basin의 구조용 미믹은 접근하면 도움을 청하고, 플레이어가 직접 상호작용할 때 전투를 시작한다. [구조 장면 설계](../../Assets/docs/design/combat/monster/MIMIC_DESIGN.md#동료-구조-연출)
 
@@ -45,7 +45,7 @@ Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`�
 - Astra 아티스트가 Blender MCP 5.2.2로 메시·스킨·7개 클립을 제작했다. 검은 철띠와 판자, 이빨은 메시로 만들고 표면에는 ImageGen 아틀라스를 적용했다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Final.blend) · [텍스처 원본](../../Tools/ArtSource/Mimic/Mimic_Atlas.png)
 - FBX 재임포트에서 35,364삼각형, 본 10개, 30fps 클립 7개를 확인했다. 혀끝은 18프레임에 몸통 중심에서 전방 2.378m, 바닥에서 0.576m에 닿는다. 몸통박치기는 25프레임까지 1.50m 전진한다. [Blender 실측](evidence/mimic/Blender_FBX_QA.json)
 - 자세 확인 위장 · 공개 · 도약 · 혀 채찍 · 깨물기 · 몸통박치기
-- Unity Generic 모델에서 7개 클립과 아바타, URP 재질 7개를 로드했다. 위장, 전투 대기, 도약을 루프로 지정했다. 아바타 루트는 `MimicRoot`다. 수동 PlayableGraph를 30fps로 평가해 몸통박치기 20프레임 0.99m, 25프레임과 마지막 프레임 1.50m의 +Z 이동 및 피치·수직 이동 0을 확인했다. [Unity FBX](../../Assets/08.Models/Characters/Mimic/Mimic.fbx)
+- Unity Generic 모델에서 7개 클립과 아바타, URP 재질 7개를 로드했다. 위장, 전투 대기, 도약을 루프로 지정했다. 아바타 루트는 `MimicRoot`다. 수동 PlayableGraph를 30fps로 평가해 몸통박치기 20프레임 0.99m, 25프레임과 마지막 프레임 1.50m의 +Z 이동 및 피치·수직 이동 0을 확인했다. [Unity FBX](../../Assets/08.Models/Characters/Runtime/Monster/Mimic/Mimic.fbx)
 - 적용 화면은 Unity 격리 프리뷰에서 클립을 샘플링하고 스킨을 베이크해 촬영했다. 위장 · 공개 · 혀 채찍
 
 ## Unity 전투 연결
@@ -58,7 +58,7 @@ Unity에 두 리그를 포함한 Generic FBX로 임포트했다. `StruggleLoop`�
 
 ## 전용 피격·사망 모션
 
-- Astra가 Blender MCP에서 기존 리그를 복제해 `Mimic_Hurt`와 `Mimic_Die`를 저작했다. 격리 MCP 내보내기 응답이 시간 초과되어 복제본을 Blender에서 별도로 내보냈다. 원본 전투용 Blender·FBX·메타의 SHA-256은 작업 전과 일치한다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Reactions.blend) · [Unity 임포트 FBX](../../Assets/08.Models/Characters/Mimic/Mimic_Reactions.fbx)
+- Astra가 Blender MCP에서 기존 리그를 복제해 `Mimic_Hurt`와 `Mimic_Die`를 저작했다. 격리 MCP 내보내기 응답이 시간 초과되어 복제본을 Blender에서 별도로 내보냈다. 원본 전투용 Blender·FBX·메타의 SHA-256은 작업 전과 일치한다. [편집 원본](../../Tools/ArtSource/Mimic/Mimic_Reactions.blend) · [Unity 임포트 FBX](../../Assets/08.Models/Characters/Runtime/Monster/Mimic/Mimic_Reactions.fbx)
 - Hurt는 30fps 기준 4프레임에 몸통·뚜껑의 반동이 가장 크고 16프레임(0.533초)에 전투 대기 자세로 돌아온다. Die는 21프레임에 상자 옆면이 바닥에 닿고 40–46프레임에 멎는다. 전체 길이는 1.533초다. [피격 정점](evidence/mimic/Blender_Mimic_Hurt_4.png) · [사망 접지](evidence/mimic/Blender_Mimic_Die_21.png) · [사망 최종 자세](evidence/mimic/Blender_Mimic_Die_46.png)
 - `Mimic_Motions`의 전후좌우 피격과 넉백 슬롯에 Hurt를, 사망 슬롯에 Die를 연결했다. 일반 피격 오버레이는 프리팹 마스크를 통해 몸통·뚜껑·혀에 적용된다. 두 모션 모두 한 번 재생하고 기존 상태 종료 처리를 따른다. [상태 모션 매핑](../../Assets/10.Datas/Actor/Enemy/Mimic/Mimic_Motions.asset) · [프리팹](../../Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab) · [피격 마스크](../../Assets/10.Datas/Actor/Enemy/Mimic/Mimic_Hurt.mask)
 - Unity Editor에서 액터 정의 → 전투 프리팹 → 모션 슬롯과 두 클립을 다시 로드했다. 격리 프리뷰에서 실제 프리팹의 두 클립을 30fps로 샘플링했다. 두 클립의 액터 루트 이동·회전은 0이며 스킨 메시의 최저점은 지면 위 3mm였다. 몸통 회전 변화는 Hurt 15.3°, Die 87.1°였다. [Unity 피격 프리뷰](evidence/mimic/Unity_Mimic_Hurt.png)

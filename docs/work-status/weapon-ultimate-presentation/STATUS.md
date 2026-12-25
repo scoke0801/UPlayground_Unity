@@ -6,11 +6,11 @@
 
 궁극기 중 근접 디더 해제(2026-12-19): 시퀀스형·모션형 궁극기를 재생하는 동안 플레이어블 캐릭터의 카메라 근접 디더와 근접 숨김을 끈다(`PlayerCombat.IsUltimatePlaying`). `dotnet build`와 Unity 콘솔 오류 0. 디더 EditMode는 Editor가 Play 중이어서 미수행. 실제 플레이 확인은 사용자 테스트 대기다. 카메라가 몸에 붙는 컷에서 몸 안쪽이 보이는지, 종료 직후 화면이 튀는지 확인한다.
 
-유라 컷인 추가(2026-11-14): 기존 전신 초상화의 외형과 아린·묘령 컷인 스타일을 참조해 `CutIn_Yura.png`를 신규 제작했다. 1536×1024 RGBA, Unity Sprite 로드·알파·mipmap 꺼짐 확인. 실행 연결은 변경하지 않았다. [출처·최종 프롬프트·검증·YU01~02](YURA_CUTIN.md). 미술·실제 패널은 사용자 테스트 대기다. 아래 과거 얼굴 미생성 수량은 당시 기록이다.
+유라 컷인 추가(2026-11-14): 기존 전신 초상화의 외형과 아린·묘령 컷인 스타일을 참조해 `CutIn_Yura.png`를 신규 제작했다. 1536×1024 RGBA, Unity Sprite 로드·알파·mipmap 꺼짐 확인. 실행 연결은 변경하지 않았다. 출처·최종 프롬프트·검증·YU01~02. 미술·실제 패널은 사용자 테스트 대기다. 아래 과거 얼굴 미생성 수량은 당시 기록이다.
 
-최신 아트 판정: **아린 사용자 통과**, 묘령은 전투감 피드백을 받아 방패 밀기·기합·상체 회전이 드러나는 궁극기 반격 컷인으로 새로 제작했다. [현재 적용본·출처·프롬프트·M01~02](ARIN_APPROVED_MYORYEONG_BATTLE.md). 묘령 미술/실제 패널은 사용자 테스트 대기. 아린과 다른 PNG 변경0, 메타/실행 SO 변경 없음. 아래 이전 두 장 신규 작화 기록은 대체된 버전이다.
+최신 아트 판정: **아린 사용자 통과**, 묘령은 전투감 피드백을 받아 방패 밀기·기합·상체 회전이 드러나는 궁극기 반격 컷인으로 새로 제작했다. 현재 적용본·출처·프롬프트·M01~02. 묘령 미술/실제 패널은 사용자 테스트 대기. 아린과 다른 PNG 변경0, 메타/실행 SO 변경 없음. 아래 이전 두 장 신규 작화 기록은 대체된 버전이다.
 
-아린·묘령 후속(2026-11-14): 사용자 지시로 두 PNG만 원본 초상화에서 완전히 신규 작화했다. 아린의 양눈 정면 시선, 묘령의 상체를 세운 검방패 반격 자세와 선명한 셀 명암을 반영했다. [신규 이미지·프롬프트·보존본·F01~03](FRESH_ARIN_MYORYEONG.md). PNG/알파 검사 통과, Unity Texture로드2/2. 기존 Default importer로 Sprite미설정이며, 최종 정리 호출은 Editor 연결 종료로 실패해 importer/연결은 변경하지 않았다. 미술/실제 패널은 사용자 테스트 대기. 다른 플레이어블 제작은 사용자 완료 선언을 따르며 H09는 제외한다.
+아린·묘령 후속(2026-11-14): 사용자 지시로 두 PNG만 원본 초상화에서 완전히 신규 작화했다. 아린의 양눈 정면 시선, 묘령의 상체를 세운 검방패 반격 자세와 선명한 셀 명암을 반영했다. 신규 이미지·프롬프트·보존본·F01~03. PNG/알파 검사 통과, Unity Texture로드2/2. 기존 Default importer로 Sprite미설정이며, 최종 정리 호출은 Editor 연결 종료로 실패해 importer/연결은 변경하지 않았다. 미술/실제 패널은 사용자 테스트 대기. 다른 플레이어블 제작은 사용자 완료 선언을 따르며 H09는 제외한다.
 
 얼굴 아트 후속(2026-11-14): 부드러운 정면 버전이 궁극기에 어울리지 않는다는 사용자 피드백을 받아 공격 직전 집중/기합·몸통 회전·머리카락/옷의 동세로 Raon/Hwarin을 다시 제작해 기존 PNG에 교체했다. `.meta`/GUID 보존, Unity 재임포트·Sprite/기존 연결2/2 확인. [현재 적용본·프롬프트·이전 이미지·CR01~02](IMAGE_PROMPTS.md). 실제 패널 적합성과 최종 미술 품질은 사용자 테스트 대기다.
 
@@ -28,12 +28,12 @@
 
 ## 변경 파일과 산출물
 
-전체 경로는 [파일 인수 목록](FILES.txt)에 있다.
+전체 경로는 파일 인수 목록에 있다.
 
 - P0: [이미지·공통/개별 프롬프트·출처·알파 점검](IMAGE_PROMPTS.md). ImageGen 기본 내장 도구로 생성·보정했다. 최종 PNG와 meta를 보존하며 PNG는 Git ignore 대상이다.
 - P1: Contracts/FaceStripServices.cs·Services.cs, PlayerCharacterDefinitionSO, UltimateFaceStripEvent·UltimateRuntimeContext·UltimateSequencePlayer, UIFaceStrip·UIManager·UIServices, FaceStripPrefabBuilder, 실제 UIFaceStrip 프리팹·UI DB·캐릭터 정의2종, 관련 검사.
 - P2/P3: WeaponPresentationProfileSO, 생성기·기본 SO 저작기, Ultimate 이벤트 생성 ID·Sequence 프로필 참조, 기존 궁극기 에디터의 생성/보존 조작, 프로필10종·흔들림 subasset·Sequence2종. [무기별 값·필요 궁극기 목록](PROFILE_CATALOG.md).
-- P4: WeaponPresentationCameraBuilder, CameraSnapshots10종, Sequence 카메라 연결2종, 카메라 검사. [모션 재사용 조사](MOTION_REUSE_REVIEW.md).
+- P4: WeaponPresentationCameraBuilder, CameraSnapshots10종, Sequence 카메라 연결2종, 카메라 검사. 모션 재사용 조사.
 
 ## Astra 검증과 확정 계약
 
@@ -59,7 +59,7 @@ Astra가 AbilitySet → 궁극기 Payload.MotionKey → 실제 플레이어 모�
 
 ## 보존·실패 이력과 검증 범위
 
-- [시작 변경 목록](BASELINE.txt), [Sequence 원본](SEQUENCE_BASELINE.json), [Ability/MotionSet 원본 해시](COMBAT_HASH_BASELINE.json)를 보존했다.
+- 시작 변경 목록, Sequence 원본, Ability/MotionSet 원본 해시를 보존했다.
 - [기존 이벤트 비교](evidence/existing-event-comparison.json): Raon TimeScale, Hwarin Callback/CameraEffect의 기존 값3/3 동일. 판정/모션/수치를 이번 작업에서 변경하지 않았다.
 - [해시 비교](evidence/combat-hash-comparison.json):2290개 중2286개 동일. 달라진4개는 같은 작업 시간대의 외부 궁수/P09Staff 변경이며 이 작업이 수정하지 않았다. 해당 사용자 변경을 원복하지 않았다. Raon/Hwarin 실행 모션·Ability 연결의 원본은 보존했다.
 - [P1 최초 검사](evidence/p1-initial-editmode.json)는10통과/1실패. 일반 MonoBehaviour 비활성 콜백의 검증을 EditMode에서 실제 PlayMode로 옮겼고 최종11/11+2/2 통과했다.
@@ -73,7 +73,7 @@ Astra가 AbilitySet → 궁극기 Payload.MotionKey → 실제 플레이어 모�
 
 [실행 명세와 회신 형식](USER_TESTS.md)을 따른다. 얼굴 스타일/캐릭터 일치, 패널 미감·반복 피로, 무기별 템포·무게감, 카메라 앵글/복귀, 실제 전투에서 pause·사망·씬 전환·T2·패드·16:9~21:9는 사용자 테스트 대기다.
 
-[기존 클립5후보](MOTION_REUSE_REVIEW.md)는 연결·길이·커브를 조사했지만 실제 대상 모델·무기/칼집/활시위/채찍 본 조합의 시각 검수는 미수행이다. 재조합 불가가 확정되지 않아 Blender 신규 클립은 만들지 않았다. Whip 접촉 속박/던지기(T3)는 사용자 채택 결정 전 미구현이다. Bow 카메라는 어깨 너머 조준 초안이며 실제 투사체 추적은 미구현이다. 진입·전개·복귀의 미확정 VFX/모션은 빈 비트로 보류했다. 패널의 짧은 실시간 플래시는 패널 유지 끝 기준이며 긴 궁극기의 실제 피니시와 강제 동기화하지 않는다.
+기존 클립5후보는 연결·길이·커브를 조사했지만 실제 대상 모델·무기/칼집/활시위/채찍 본 조합의 시각 검수는 미수행이다. 재조합 불가가 확정되지 않아 Blender 신규 클립은 만들지 않았다. Whip 접촉 속박/던지기(T3)는 사용자 채택 결정 전 미구현이다. Bow 카메라는 어깨 너머 조준 초안이며 실제 투사체 추적은 미구현이다. 진입·전개·복귀의 미확정 VFX/모션은 빈 비트로 보류했다. 패널의 짧은 실시간 플래시는 패널 유지 끝 기준이며 긴 궁극기의 실제 피니시와 강제 동기화하지 않는다.
 
 실제 캐릭터 정의는13개, Sequence는2개뿐이다. 없는11개 궁극기/얼굴은 목록만 남겼다. 자동 검사를 미술·플레이 인수나 전체 콘텐츠 완성으로 보고하지 않는다.
 

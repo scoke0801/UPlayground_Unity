@@ -11,7 +11,7 @@
 
 - Astra 아티스트가 시안의 체절, 사암 등판, 구릿빛 목, 위턱 두 장과 삽날 아래턱을 모델링했다. Blender MCP 라이브 연결은 WinError 10054로 끊겼고 MCP 백그라운드 호출은 시간 초과됐다. 동일 스크립트를 격리 Blender 5.2.2 CLI에서 실행했다. [편집 원본](../../Tools/CreatureArt/Sandworm/Sandworm.blend) · [모델 생성 스크립트](../../Tools/CreatureArt/Sandworm/build_sandworm.py) · [Blender 전신](evidence/sandworm/blender-body.png) · [Blender 턱](evidence/sandworm/blender-jaw.png)
 - 내장 ImageGen으로 등판과 목의 알베도 두 장을 생성했다. Blender 원본에 텍스처를 패킹했고 Unity는 두 텍스처를 1024×1024, 밉맵 11단계의 sRGB 알베도로 가져왔다. [텍스처 생성 프롬프트](evidence/sandworm/imagegen-material-prompts.txt)
-- FBX와 URP Lit 재질 여섯 종을 연결하고 모델 프리팹의 머리 방향을 +Z, 최저점을 Y=0으로 맞췄다. Unity 임포트 기준 전장 12.06m, 폭 3.34m, 높이 2.81m, 메시 52개, 삼각형 25,784개다. Blender 원본은 삼각형 25,844개이며 비매니폴드·면적 퇴화는 0건이었다. [FBX](../../Assets/08.Models/Characters/Sandworm/Sandworm.fbx) · [배치용 외형 프리팹](../../Assets/08.Models/Characters/Sandworm/Sandworm_Visual.prefab) · [Unity 임포트 수치](evidence/sandworm/unity-import-audit.json)
+- FBX와 URP Lit 재질 여섯 종을 연결하고 모델 프리팹의 머리 방향을 +Z, 최저점을 Y=0으로 맞췄다. Unity 임포트 기준 전장 12.06m, 폭 3.34m, 높이 2.81m, 메시 52개, 삼각형 25,784개다. Blender 원본은 삼각형 25,844개이며 비매니폴드·면적 퇴화는 0건이었다. [FBX](../../Assets/08.Models/Characters/Runtime/Monster/Sandworm/Sandworm.fbx) · [배치용 외형 프리팹](../../Assets/08.Models/Characters/Runtime/Monster/Sandworm/Sandworm_Visual.prefab) · [Unity 임포트 수치](evidence/sandworm/unity-import-audit.json)
 - Unity 격리 미리보기에서 재질과 열린 턱을 확인했다. 닫힘 시험 자세에서 아래턱 가장자리와 위턱이 교차하므로 실제 입 닫힘을 저작할 때 회전축과 한계를 조정한다. [Unity 전신](evidence/sandworm/unity-model-full.png) · [Unity 턱](evidence/sandworm/unity-model-jaws.png) · [Blender 닫힘 시험](evidence/sandworm/blender-jaw-closure.png)
 - 기존 리버 베이슨 씬의 저장 변경은 없었다. 사막 배치와 TPS 플레이, 리깅·애니메이션·충돌·행동 데이터는 미수행이며 기본 외형은 사용자 미술 확인 대기다. 모델 폴더와 .meta는 작업공간에 보존했으며 기존 Git 무시 규칙이 적용된다. 생산용 FBX와 동일한 해시의 임시 반출본만 제거했다.
 - 단계 검증 준비표 갱신은 PowerShell 샌드박스 실행 도우미 시작 실패로 미수행했다. 별도 파일 검사에서 문서 링크 18개, FBX 해시, Unity 산출물 10개 및 .meta를 확인했다.
@@ -34,7 +34,7 @@ Unity 프리팹을 재임포트하고 63메시·151,152삼각형, 재질 6종의
 
 ## 행동 애니메이션 설계
 
-잠복 중의 접근 방향, 돌파 직전 확정되는 경로, 돌파 뒤 옆구리가 드러나는 반격 기회를 기준으로 [행동별 애니메이션 설계](../../Assets/docs/design/combat/monster/SANDWORM_CONCEPT.md)를 작성했다. 설계 당시 [FBX 임포트 설정](../../Assets/08.Models/Characters/Sandworm/Sandworm.fbx.meta)은 `importAnimation: 0`이고 클립 목록이 비어 있었다. 다음 제작 단계에서 연속 동작을 블록아웃하고, 사막 TPS 시점에서 좌우 회피와 측면 반격이 실제로 가능한지 확인한다. 리깅·클립 제작·전투 데이터 연결은 미수행이다.
+잠복 중의 접근 방향, 돌파 직전 확정되는 경로, 돌파 뒤 옆구리가 드러나는 반격 기회를 기준으로 [행동별 애니메이션 설계](../../Assets/docs/design/combat/monster/SANDWORM_CONCEPT.md)를 작성했다. 설계 당시 [FBX 임포트 설정](../../Assets/08.Models/Characters/Runtime/Monster/Sandworm/Sandworm.fbx.meta)은 `importAnimation: 0`이고 클립 목록이 비어 있었다. 다음 제작 단계에서 연속 동작을 블록아웃하고, 사막 TPS 시점에서 좌우 회피와 측면 반격이 실제로 가능한지 확인한다. 리깅·클립 제작·전투 데이터 연결은 미수행이다.
 
 ## 전용 리그와 전투 동작 제작
 

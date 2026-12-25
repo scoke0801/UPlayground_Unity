@@ -109,7 +109,7 @@ GPU readback은 위 PlayMode 검사에만 있다. 캡처는 독립 검증 씬의
 
 - 조사 단계 완료: 지정 정규 설계·검증표·역할 ADR·저작 지침을 실제 Compute/그룹/서식지/저작기와 대조했다. 종별 행동·캡슐 위협·표면/볼륨 베이크·제외·기하 stale·품질/우선순위/화면 예산·명시 지역 준비 연결이 남아 있었다.
 - 보유 자산 조사: 기존 나비 원본은 보존. PolyartStudio의 `T_Insect.png`와 `M_Insect.mat`는 실제 사각 마스크로 곤충 실루엣에 부적합. `firefl` 검색은 프로젝트 임시 Firefly와 Fireball flipbook만 반환했다. 이를 최종 종 외형으로 승격하지 않는다.
-- Blender 직접 MCP에서 5.2.2 LTS 연결 확인. 전용 `AF_Work_Insects` 씬/컬렉션에 날벌레 58삼각형·반딧불 82삼각형을 제작했다. [원본·제작 코드](../../ArtSource/AmbientFauna/)와 FBX는 보존. Unity 축·채널 검증은 다음 단계다. 처음 export가 기본 Cube를 선택한 문제를 임포트 검사로 발견하여 전용 씬 컨텍스트로 재수출했다. 잘못된 중간 FBX를 최종 결과로 사용하지 않는다.
+- Blender 직접 MCP에서 5.2.2 LTS 연결 확인. 전용 `AF_Work_Insects` 씬/컬렉션에 날벌레 58삼각형·반딧불 82삼각형을 제작했다. 원본·제작 코드와 FBX는 보존. Unity 축·채널 검증은 다음 단계다. 처음 export가 기본 Cube를 선택한 문제를 임포트 검사로 발견하여 전용 씬 컨텍스트로 재수출했다. 잘못된 중간 FBX를 최종 결과로 사용하지 않는다.
 - 작업 준비표: review. 기존 CPU104·fallback17·나비17그룹/34개·폭6~10cm를 보존 기준으로 고정한다. 다른 작업의 반응형 환경/Hot Reload 변경이 동시에 있으므로 그 파일을 되돌리지 않는다.
 - 구현 진행 중: 종별 Compute와 캡슐 자극, `AmbientFaunaPlacement`, 품질 SO/예산 선택, 기존 `StreamedRegionContent` 준비·공개·퇴장 연결. 현재 변경본 테스트는 아직 미수행이다. 이전 통과를 승계하지 않는다.
 ### 구현·자산·본편 배치 단계 반영
@@ -126,7 +126,7 @@ GPU readback은 위 PlayMode 검사에만 있다. 캡처는 독립 검증 씬의
 - Undo/Redo·누락 프로필 실제 Editor 검사는 모두 true다. 임시 additive 씬을 닫고 사용자 Undo 전체를 지우지 않았다. 누락 프로필 오류 원본을 정상 본편 검사와 분리했다.
 - 본편 복원 뒤 AirMote_Shade의 stale 경고를 확인했다. Editor 베이크/해시 조회 전에 Physics.SyncTransforms를 호출하도록 보완하고, 6개 신규 배치를 재베이크한 뒤 실제 저장→씬 재로드→Unity 재검사를 실행했다. 재로드 검사는23그룹/56·CPU104/fallback17·Missing Script0·stale0이다. 새 지형을 변경하지 않았다.
 - 보존 대조: 직접 직렬화 CPU17개와 해당 루트/컴포넌트 문서 변경0, 기존 prefab instance19,792개 변경0. 다른 CPU는 prefab 인스턴스를 통해 로드되므로 텍스트 수17을 CPU 전체104로 오인하지 않는다. Unity 실제 로드 수104를 별도로 대조했다.
-- 아트 인수 manifest65파일·meta 누락0. 보유 후보 검색·실제 GUID는 asset-search, [Blender 원형 화면](../../ArtSource/AmbientFauna/blender-review.png)과 Unity Gnat 확대/Firefly 확대를 연결한다. 확대 화면은 FOV10·1개·표시밀도1의 외형 검사이며 TPS 밀도 합격 근거가 아니다.
+- 아트 인수 manifest65파일·meta 누락0. 보유 후보 검색·실제 GUID는 asset-search, Blender 원형 화면과 Unity Gnat 확대/Firefly 확대를 연결한다. 확대 화면은 FOV10·1개·표시밀도1의 외형 검사이며 TPS 밀도 합격 근거가 아니다.
 ## 요구사항별 충족표 — 후속 구현 판정
 
 `구현 반영`은 코드·에셋 연결을, `자동 확인`은 아래 범위만 실제 실행했다는 뜻이다. 최종 플레이·미술·대상 기기 성능 인수는 별개다.
@@ -210,7 +210,7 @@ GPU readback은 위 PlayMode 검사에만 있다. 캡처는 독립 검증 씬의
 | 날씨 검사의 범위 | 버퍼0까지 확인하는 강수 검사는 시험 복제 프로필 RainDensity0 조건이다. 본편 프로필은 기본 RainDensity0.1로 **표시 감소와 같은 Capacity 유지**가 가능하다. 둘을 혼동하지 않는다 |
 | 본편 저장/재로드 | 최종 재로드 검사:23그룹·Capacity56·CPU104·fallback17·Missing Script0·stale/오류0. 나비17그룹/34·폭6~10cm 유지. 새 그룹은 Gnat2/8·Firefly2/6·AirMote2/8 |
 | 보존 | 최종 보존 대조: 직접 CPU17 및 루트/컴포넌트 변경0, 기존 prefab19,792개 변경0. CPU 전체104는 Unity 로드 수로 별도 확인. 구매 원본·GUID/meta·CPU 사냥/보상 코드는 보존 |
-| 아트 | Gnat58/Firefly82삼각형 전용 Blender 메시, Unity146/206정점·단일 submesh·폭1m·날개/복부 마스크 검사. manifest·[원형](../../ArtSource/AmbientFauna/blender-review.png)·Gnat 확대·Firefly 확대 |
+| 아트 | Gnat58/Firefly82삼각형 전용 Blender 메시, Unity146/206정점·단일 submesh·폭1m·날개/복부 마스크 검사. manifest·원형·Gnat 확대·Firefly 확대 |
 | Unity 출력 | 본편 Gnat·Firefly 서식지·AirMote. 이 세 장은 fauna 시간/바람을 주입하고 씬 조명을 유지한 Editor 출력이다. 독립 야간 Firefly와 시간차 t1~t3는 별도 근거다 |
 | 픽셀 수의 범위 | 마지막 PlayMode 나비 Off/On747픽셀. 독립4개 기준 Gnat8·Firefly144·AirMote91픽셀. 출력 유무 지표이며 미술·성능 합격 아님. Gnat 수/크기를 늘려 문턱을 통과시키지 않음 |
 | Editor CPU | fauna Tick marker120프레임 평균 **0.138ms**, p95 **0.194ms**, p99 **0.290ms**, 최대 **0.363ms**. 원본·요약. 독립 검증 씬의 모든 fauna Tick 합계이며 본편/GPU/GC·실기 성능 인수 아님 |

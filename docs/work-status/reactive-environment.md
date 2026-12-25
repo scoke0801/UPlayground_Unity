@@ -112,7 +112,7 @@ Unity **6000.3.21f1 / URP 17.3.0 / Direct3D11 / RTX 3060 Ti** Editor에서 확�
 
 ## 자산·저작 단계 인계 (2026-11-13)
 
-실제 보유 메시/텍스처의 wrapper 3종과 Terrain용 풀 프리팹, 프로필/전용 재질, 현재 맵 16셀 저작 preset을 생성했다. [출처/목록](../../output/ReactiveEnvironment/Generalization/created-assets.txt), [저작 절차](../../Assets/docs/guide/REACTIVE_ENVIRONMENT_AUTHORING_GUIDE.md)를 따른다. 정규 씬은 자동 저장하지 않았다. 19,419개 일반 직렬화 파일과 대형 파일 37개에서 샘플 전용 GUID 외부 참조 0을 확인하고 21개 전용 자산/생성기와 meta·빈 메시 폴더·샘플 지붕 규칙을 제거했다. 공유 셰이더/런타임·구매 원본·역사 결과와 GPU 캡처는 보존했다. 새 코드의 추가 회귀/실제 자산 로드·아트/성능 인수는 다음 검증 단계에서 구분한다.
+실제 보유 메시/텍스처의 wrapper 3종과 Terrain용 풀 프리팹, 프로필/전용 재질, 현재 맵 16셀 저작 preset을 생성했다. 출처/목록, [저작 절차](../../Assets/docs/guide/REACTIVE_ENVIRONMENT_AUTHORING_GUIDE.md)를 따른다. 정규 씬은 자동 저장하지 않았다. 19,419개 일반 직렬화 파일과 대형 파일 37개에서 샘플 전용 GUID 외부 참조 0을 확인하고 21개 전용 자산/생성기와 meta·빈 메시 폴더·샘플 지붕 규칙을 제거했다. 공유 셰이더/런타임·구매 원본·역사 결과와 GPU 캡처는 보존했다. 새 코드의 추가 회귀/실제 자산 로드·아트/성능 인수는 다음 검증 단계에서 구분한다.
 
 ## 일반화 최종 판정
 
@@ -129,7 +129,7 @@ Unity **6000.3.21f1 / URP 17.3.0 / Direct3D11 / RTX 3060 Ti** Editor에서 확�
 
 ### 자산 폐기와 보존
 
-[출처/생성 목록](../../output/ReactiveEnvironment/Generalization/created-assets.txt), [삭제 감사](../../output/ReactiveEnvironment/Generalization/sample-reference-audit.json), [실제 로드 검사](../../output/ReactiveEnvironment/Generalization/asset-checks.json)를 보존한다.
+출처/생성 목록, 삭제 감사, 실제 로드 검사를 보존한다.
 
 - 새 프로젝트 소유 산출물은 wrapper **4개**(CargoCrate/ArenaTree/FarmGrass/FarmTree), Detail 프리팹 1개, 프로필 5개·낙하 레시피 1개·현재 맵 preset 1개·재질 6개다. 자산+meta 36파일, 95,432 bytes다. 기존 메시/텍스처를 참조하며 TerrainData·메시·텍스처를 디스크 복제하지 않았다.
 - 실제 벌목 FarmTree는 구매 FarmLand GenTree A의 FullTree/Stump/Trunk/Log를 중첩한다. 원본 절단 cap 부근 y=1.22m에 pivot, 배치 스케일 0.4, 길이 6.6m/반경 0.42m를 명시했다. Renderer 13개 중 mesh 표면 12개를 반응시킨다. 원본 impostor는 wrapper에서 비활성/명시 제외하고 mesh 3 LOD를 사용한다. 밑동·수관·통나무·fallback은 한 상태/보상이다. 절단면 접합·비주얼·충돌은 사용자 인수 전이다.
@@ -139,11 +139,11 @@ Unity **6000.3.21f1 / URP 17.3.0 / Direct3D11 / RTX 3060 Ti** Editor에서 확�
 
 ### 실제 검증
 
-Unity **6000.3.21f1** Editor에서 최종 소스 관련 **77/77 통과, 실패/건너뜀 0**. [NUnit XML](../../output/ReactiveEnvironment/Generalization/editmode-final.xml), [요약](../../output/ReactiveEnvironment/Generalization/editmode-final-summary.json)이 최종 근거다. 반응 17·통합 18·표면 5·치트 2·환경 payload 2·명시 충돌 23·투사체 데이터 10건이다.
+Unity **6000.3.21f1** Editor에서 최종 소스 관련 **77/77 통과, 실패/건너뜀 0**. NUnit XML, 요약이 최종 근거다. 반응 17·통합 18·표면 5·치트 2·환경 payload 2·명시 충돌 23·투사체 데이터 10건이다.
 
 통합 검사는 비파괴 원형/레시피 선택성, 명시 Collider, 실제 wrapper 4종의 전체 LOD/한 상태·원본 재질 보존, 채집/전투 중복 보상과 구 소비 저장 인계, Undo/기존 GUID, 배치 레코드 재생성, 실제 Terrain preset, 범위 형상 오검출, 투사체 셀 쿨다운/대기 열량 1회 적분, 밀도/저장/재진입/불일치 복구를 포함한다. 표면은 기존 8패스/노멀/LOD/Forward+ 변형·GPU 평면 검사와 PropertyBlock 보존을 포함한다. 성능 임계값이나 플레이 품질 통과 판정은 아니다.
 
-MCP Test Runner의 완료 전 스냅샷은 67/67 통과였다([중간 JSON](../../output/ReactiveEnvironment/Generalization/editmode-before-projectile.json)). 추가 투사체 연결 뒤 MCP가 실제 Unity 작업 목록이 빈 상태에서도 tests_running을 반환했다. 실행 취소/상태 초기화 없이 기존 Unity Test Runner API로 같은 검사와 투사체 fixture를 실행해 최종 XML을 얻었다(최종 XML start-time 2026-11-13 03:47:27Z, runSynchronously=true). 다른 작업의 AmbientFauna 검사 완료를 이 작업 결과로 받지 않도록 fixture를 필터링했고, 최종 7개 fixture/77건의 XML을 확인했다. 임시 관찰자 C#/meta는 완료 후 제거했고 [소스 기록](../../output/ReactiveEnvironment/Generalization/native-validation-source.txt)만 보존한다. 불일치 저장 테스트가 예상한 오류 로그 1건은 LogAssert로 검증한 실패 복구 시나리오다.
+MCP Test Runner의 완료 전 스냅샷은 67/67 통과였다(중간 JSON). 추가 투사체 연결 뒤 MCP가 실제 Unity 작업 목록이 빈 상태에서도 tests_running을 반환했다. 실행 취소/상태 초기화 없이 기존 Unity Test Runner API로 같은 검사와 투사체 fixture를 실행해 최종 XML을 얻었다(최종 XML start-time 2026-11-13 03:47:27Z, runSynchronously=true). 다른 작업의 AmbientFauna 검사 완료를 이 작업 결과로 받지 않도록 fixture를 필터링했고, 최종 7개 fixture/77건의 XML을 확인했다. 임시 관찰자 C#/meta는 완료 후 제거했고 소스 기록만 보존한다. 불일치 저장 테스트가 예상한 오류 로그 1건은 LogAssert로 검증한 실패 복구 시나리오다.
 
 초기에는 비활성 fixture 등록/Collider 소유 검사 실패를 발견해 수정했고 현재 최종 실행은 전부 통과했다. 다른 작업의 AmbientFauna asmdef TestRunner 중복 참조 오류도 일시 관측했으나 해당 파일을 수정하지 않았고 최종 Unity 컴파일에서는 해소되어 있었다. 실제 물 MSAA/RenderGraph·월드 렌더링 재현은 이번 Editor 검사로 확인하지 않았으며 RE-G14 대기다.
 
@@ -155,7 +155,7 @@ Terrain Tree의 자동 GameObject 인계는 미구현이며 현재 Tree 0과 구
 
 검증용 preview 객체·fixture 프리팹·runtime 재질/텍스처/TerrainData·임시 관찰자 C#/meta는 반환/정리했다. 시작 시 존재한 InitTestScene07609c79-7301-45ee-a1dc-19f869958af6과 다른 작업 변경은 보존했다. Player/Addressables 빌드·커밋은 실행하지 않았다. [분야 위키](../wiki/world-art.md)와 준비표로 인계한다.
 
-최종 정리 후 [컴파일 검사](../../output/ReactiveEnvironment/Generalization/compile-checks.json)는 compilationFailed=false·셰이더 오류 0·임시 관찰자 타입 미존재였다. [산출물/소스 해시](../../output/ReactiveEnvironment/Generalization/snapshot-manifest.json) 112파일의 누락/meta 누락 0, [문서 링크](../../output/ReactiveEnvironment/Generalization/document-links.json) 122건의 경로 누락 0을 확인했다. 이 수치는 아트/성능 인수가 아니다.
+최종 정리 후 컴파일 검사는 compilationFailed=false·셰이더 오류 0·임시 관찰자 타입 미존재였다. 산출물/소스 해시 112파일의 누락/meta 누락 0, 문서 링크 122건의 경로 누락 0을 확인했다. 이 수치는 아트/성능 인수가 아니다.
 
 
 ## 연출 개선 설계 — 2026-11-13
@@ -235,13 +235,13 @@ Terrain Tree의 자동 GameObject 인계는 미구현이며 현재 Tree 0과 구
 
 ### 검증과 근거
 
-Unity 6000.3.21f1의 현재 소스 관련 EditMode **64/64, 실패/건너뜀 0**을 확인했다. 최종 회귀는 연출 16·통합 21·표면 6·치트 2·반응 코어 17·환경 payload 2건이다. 원본은 [최종 상세 JSON](../../output/ReactiveEnvironment/Presentation/editmode-final.json), [컴파일/셰이더/임시 서비스 정리](../../output/ReactiveEnvironment/Presentation/compile-checks.json), [컴파일 DLL 시각](../../output/ReactiveEnvironment/Presentation/compiled-assemblies.json)이다. 과거 77/77과 합산하지 않는다.
+Unity 6000.3.21f1의 현재 소스 관련 EditMode **64/64, 실패/건너뜀 0**을 확인했다. 최종 회귀는 연출 16·통합 21·표면 6·치트 2·반응 코어 17·환경 payload 2건이다. 원본은 최종 상세 JSON, 컴파일/셰이더/임시 서비스 정리, 컴파일 DLL 시각이다. 과거 77/77과 합산하지 않는다.
 
-강수별 독립 실행은 실제 Unity에서 로드한 현재 FarmTree 프로필과 반응 코어를 호출했다. 초기 heat=1/wet=0/fuel=60/Burning, dt=0.2, exposure=1, 외부 공급 없음 조건에서 Rain 0.1/0.25/0.5/1은 **12.0/4.0/2.0/1.0초**에 Cooling, 잔여 fuel은 **36.4/52.4/56.4/58.4**였다. Rain 0은 약 30초 연료 소진으로 Spent다. [값 기록](../../output/ReactiveEnvironment/Presentation/rain-results.txt). 실제 월드 비 파티클/차폐/외부 emitter 재현 결과로 확대하지 않는다.
+강수별 독립 실행은 실제 Unity에서 로드한 현재 FarmTree 프로필과 반응 코어를 호출했다. 초기 heat=1/wet=0/fuel=60/Burning, dt=0.2, exposure=1, 외부 공급 없음 조건에서 Rain 0.1/0.25/0.5/1은 **12.0/4.0/2.0/1.0초**에 Cooling, 잔여 fuel은 **36.4/52.4/56.4/58.4**였다. Rain 0은 약 30초 연료 소진으로 Spent다. 값 기록. 실제 월드 비 파티클/차폐/외부 emitter 재현 결과로 확대하지 않는다.
 
 실제 Terrain 원본을 격리 복제해 같은 layer0, 대표점 거리 3m, 무풍·차폐 없음에서 **나무 프로필→Detail 셀 / Detail 셀→나무 프로필** 발화와 다음 tick 전파를 검사했다. 이 테스트의 나무는 수지 fixture이며 실제 wrapper 구성/LOD는 별도 통합 검사다. 본편 배치 전체나 임의 장식 모델에 전파된다는 뜻이 아니다. 가속 낙하는 22/45/70도 중간 장애물과 안전 정착, 기존/가속 낙하 저장 포즈를 검사했다. 실제 KCC/Nav와 연속 각도의 미술 인수는 별도다.
 
-[원본 LOD0](../../output/ReactiveEnvironment/Presentation/source-lod0.png), [회색 이식 상태](../../output/ReactiveEnvironment/Presentation/wrapper-before-tint-lod0.png), [수정 LOD0](../../output/ReactiveEnvironment/Presentation/wrapper-lod0.png), [LOD1](../../output/ReactiveEnvironment/Presentation/wrapper-lod1.png), [LOD2](../../output/ReactiveEnvironment/Presentation/wrapper-lod2.png), [연소](../../output/ReactiveEnvironment/Presentation/burning.png), [냉각 잔연](../../output/ReactiveEnvironment/Presentation/cooling.png), [탄화](../../output/ReactiveEnvironment/Presentation/charred.png), [연기 단독](../../output/ReactiveEnvironment/Presentation/smoke-isolated.png)을 AI가 시각 확인했다. 실제 상태 어댑터와 FX 풀을 호출한 preview이며 Boot/실제 입력/시간 경과 촬영은 아니다. [촬영 코드](../../output/ReactiveEnvironment/Presentation/capture-state-source.txt)를 보존했다. 최종 미술 인수로 승격하지 않는다.
+원본 LOD0, 회색 이식 상태, 수정 LOD0, LOD1, LOD2, 연소, 냉각 잔연, 탄화, 연기 단독을 AI가 시각 확인했다. 실제 상태 어댑터와 FX 풀을 호출한 preview이며 Boot/실제 입력/시간 경과 촬영은 아니다. 촬영 코드를 보존했다. 최종 미술 인수로 승격하지 않는다.
 
 중간 실패는 논리 fixture의 잘못된 표면 backend 2건, Test Runner 미저장 씬의 additive 생성 제한 3건이었다. fixture를 수정하고 preview PhysicsScene 검사로 변경했다. 실제 효과 촬영에서 속도 곡선 모드 불일치를 발견해 수정했고 실제 프리팹을 빌린 회귀를 추가했다. 마지막 일부 편집에서 컴파일 요청이 최신 DLL 반영보다 빨리 반환해 오래된 fixture로 화면 예산 검사가 실패한 결과는 최종 근거에서 제외했다. force compile 뒤 소스보다 DLL 시각이 새롭고 최신 필드가 로드됐는지 확인한 다음 최종 검사를 실행했다. 실행 중 다른 테스트를 취소하거나 두 번째 Editor를 열지 않았다.
 
@@ -253,13 +253,13 @@ Unity 6000.3.21f1의 현재 소스 관련 EditMode **64/64, 실패/건너뜀 0**
 
 이번 작업은 임시 C# 관찰자·샘플 씬·Player 사본을 만들지 않았다. preview 객체/런타임 효과/서비스는 반환·정리했다. 시작 시 미커밋 상태 기록과 수정 전 프로젝트 자산 사본, 테스트 상세/작은 촬영/원본 출처·해시·링크 결과를 보존한다. 사용자 변경이 든 사본은 커밋되지 않아 삭제하지 않는다. Player/Addressables 빌드·커밋은 실행하지 않았다. [월드 위키](../wiki/world-art.md)와 준비표로 인계한다.
 
-문서/준비표 7종의 로컬 링크/Markdown 앵커 **174건, 경로·앵커 누락 0**을 확인했다([링크 결과](../../output/ReactiveEnvironment/Presentation/document-links.json)). 최종 소스·자산·meta는 [해시 목록](../../output/ReactiveEnvironment/Presentation/snapshot-manifest.json), 자산 보존/출처는 [목록](../../output/ReactiveEnvironment/Presentation/assets.txt)을 따른다.
+문서/준비표 7종의 로컬 링크/Markdown 앵커 **174건, 경로·앵커 누락 0**을 확인했다(링크 결과). 최종 소스·자산·meta는 해시 목록, 자산 보존/출처는 목록을 따른다.
 
-최종 실자산 재로드에서도 wrapper 4종의 정의 유효·반응/제외·전체 LOD 슬롯 누락 0, FarmTree 시각 자식 Collider 0을 확인했다([실자산 검사](../../output/ReactiveEnvironment/Presentation/asset-checks.json)). 최종 Console의 저장 호환 오류 1건은 기존 통합 검사의 LogAssert.Expect가 확인한 불일치 저장 복구 시나리오다. 물/RenderGraph 오류로 해석하지 않는다.
+최종 실자산 재로드에서도 wrapper 4종의 정의 유효·반응/제외·전체 LOD 슬롯 누락 0, FarmTree 시각 자식 Collider 0을 확인했다(실자산 검사). 최종 Console의 저장 호환 오류 1건은 기존 통합 검사의 LogAssert.Expect가 확인한 불일치 저장 복구 시나리오다. 물/RenderGraph 오류로 해석하지 않는다.
 
 ## MCP 실제 실행 검증 — 2026-11-13
 
-현재 실행 근거는 [이번 전용 보고서](../../output/ReactiveEnvironment/Live-20261113/REPORT.md)에 추가한다. LakeVillageWorld 미저장 변경 없음·Play/테스트 비실행 확인 후 기존 씬에서 Play에 진입해 GameManager Ready/활성 플레이어/실제 날씨를 확인했다. 정규 씬 저장 없이 별도 런타임 씬 RE_Live_Isolated와 독립 소유 맵 RE-Live-20261113에 기존 소환 치트로 wrapper를 등록했다.
+현재 실행 근거는 이번 전용 보고서에 추가한다. LakeVillageWorld 미저장 변경 없음·Play/테스트 비실행 확인 후 기존 씬에서 Play에 진입해 GameManager Ready/활성 플레이어/실제 날씨를 확인했다. 정규 씬 저장 없이 별도 런타임 씬 RE_Live_Isolated와 독립 소유 맵 RE-Live-20261113에 기존 소환 치트로 wrapper를 등록했다.
 
 1단계: 실제 초기 heat0/char0/fuel60/durability100. 시간표 비로 wet0.04486인 첫 대상은 보존 기록으로만 사용하고, 통제 회차는 Rain0 미리보기와 새 ID로 heat0/wet0/char0/fuel60을 확인했다. 구매 원본·wrapper LOD0/1/2를 같은 위치/0.4 배율·카메라·조명에서 실제 Play 카메라로 촬영했다.
 
@@ -279,13 +279,13 @@ Unity 6000.3.21f1의 현재 소스 관련 EditMode **64/64, 실패/건너뜀 0**
 
 실제 고정 tick 등록/연출 복구와 카메라 거리 보완을 모두 재검증했다. 카메라17.165m 대여4→200.026m 화면 안0→재접근4이며 논리 Burning/연료 소비는 지속했다. 최종 active입자시스템0/입자수0, Play 종료 후 RE_ 런타임 객체0·LakeVillageWorld dirty=False를 확인했다. DLL06:19:13 UTC가 수정 소스06:18:56 UTC보다 최신이며 로드 MVID도 기록했다. 최신 관련 EditMode38/38, 실패/건너뜀0(job08e757b8c80341caafab5f065685ee8a).
 
-최종 [깨끗한 초기/탄화 비교](../../output/ReactiveEnvironment/Live-20261113/FinalComparisons/P02-green-vs-char-SNAPSHOT-ONLY.png)와 Arena 결합slot0/전LOD 사진은 표현 snapshot임을 명시했다. 자연 연소/비 소화/전파/벌목/수명은 별도 실제 중앙 tick 로그다. [최종 보고서·항목별 판정](../../output/ReactiveEnvironment/Live-20261113/REPORT.md), [연속 원본 프레임](../../output/ReactiveEnvironment/Live-20261113/sequence.html), [작업만의 diff](../../output/ReactiveEnvironment/Live-20261113/task-only.diff)를 보존한다.
+최종 깨끗한 초기/탄화 비교와 Arena 결합slot0/전LOD 사진은 표현 snapshot임을 명시했다. 자연 연소/비 소화/전파/벌목/수명은 별도 실제 중앙 tick 로그다. 최종 보고서·항목별 판정, 연속 원본 프레임, 작업만의 diff를 보존한다.
 
 프로젝트 URP/Quality MSAA는4였지만 증거용 RenderTexture는1샘플이며 정규 물 렌더링 인수가 아니다. 실제 환경 프레임에서 물 MSAA/RenderGraph 오류는 관측하지 않았다. 시작/종료 서비스 경고와 ActorDatabase 지역 배치 시간초과는 별도 기록으로 유지한다. 실제 입력/음향 청감/KCC/Nav/본편 스트리밍/긴 화재/실기 성능·최종 미술은 미수행 또는 사용자 테스트 대기다. 현재 상처는 재질 기반이며 깊은 절단 홈 메시가 아니다.
 
 런타임2파일·회귀2파일과 문서만 수정했다. 구매 원본·wrapper/프로필/재질·TerrainData·meta·정규 씬은 이번 작업에서 저장하지 않았다. 기존 미커밋·다른 작업 변경은 보존했고 임시 런타임 씬/배치/카메라/고정 조명/효과는 정리했다. 격리 세이브와 실패 사진·관찰 코드·해시는 증거로 남겼다. Player/Addressables 빌드·커밋은 실행하지 않았다. [월드 위키](../wiki/world-art.md)로 인계한다.
 
-최종 종료 Console 예외: PetManager.Despawn150의 NullReferenceException1건(GameManager.OnDestroy 경유)을 별도 발견했다. 환경/물 렌더 프레임 오류가 아니며 요청 범위 밖 종료 수명 문제라 임의 수정하지 않았다. [전문](../../output/ReactiveEnvironment/Live-20261113/console-errors-final.json). 최종 Console 전체 오류0으로 보고하지 않는다. 문서7종의 로컬 링크/Markdown 앵커210건에서 누락0/잘못된 앵커0을 확인했다.
+최종 종료 Console 예외: PetManager.Despawn150의 NullReferenceException1건(GameManager.OnDestroy 경유)을 별도 발견했다. 환경/물 렌더 프레임 오류가 아니며 요청 범위 밖 종료 수명 문제라 임의 수정하지 않았다. 전문. 최종 Console 전체 오류0으로 보고하지 않는다. 문서7종의 로컬 링크/Markdown 앵커210건에서 누락0/잘못된 앵커0을 확인했다.
 
 시작 이후 두 CameraTestMap 몬스터 프리팹의 재질 override 변경을 발견해 diff를 확인했다. 의미 있는 다른 작업 변경이므로 환경 검증의 자동 재직렬화로 단정하거나 되돌리지 않았다. 원본/저작 자산의 현재 해시와 사진별 메타데이터 완전성은 전용 보고서의 보존 목록을 따른다.
 
@@ -335,7 +335,7 @@ F1: 유효 ElementOverride의 출처/열량을 공격 생성 시 확정하고, �
 - 사용자가 추가한 Lightning 음원 중 BSB_Thunder_3113(5.03초)/3114(11.20초)/3179(13.76초) 모노48kHz3종을 골라 공용 EnvironmentEffects·LakeOfLife·DroughtVillage 프리팹의 _thunderClips에 연결했다. 원본 WAV/OGG와 meta5종은 보존했다. 청감·실제 플레이 믹싱은 사용자 확인 전이다.
 - 환경 반응 모니터에 ‘선택 위치에 실제 낙뢰 요청 (저장 반영)’을 추가했다. 프로필 후보 높이에서 첫 면을 다시 확인하는 같은 요청 경로이며 map/사건/게임 시각/접점/법선/층/열/프로필을 로그에 남긴다. 사용자 실제 명중 시험과 직접 열 주입을 구분한다.
 
-자동 검사: 현재 Unity 컴파일 후 신규 타입 로드·MCP 복귀 확인, 관련 EditMode38/38·독립 PlayMode2/2 통과. [원본 결과](../../output/ReactiveEnvironment/WorldIntegration-20261113/test-results.json). PlayMode는 실제 물리 첫 접점, 마른 대상 발화, 지붕 아래 관통 방지, LineRenderer 끝점, 천둥 거리 지연, 시간 점프 억제와 기존 Staff 마력탄/레이저 재사용이다. EditMode는 대기 열/순번 저장 왕복·중복 사건·잘못된 저장 보존·우선순위/만료 후 snapshot·패턴/분열 분배·접촉/폭발/장판 단발성·Terrain 저장 회귀를 포함한다. 새로운 접점 불티의 최종 화면은 미인수다.
+자동 검사: 현재 Unity 컴파일 후 신규 타입 로드·MCP 복귀 확인, 관련 EditMode38/38·독립 PlayMode2/2 통과. 원본 결과. PlayMode는 실제 물리 첫 접점, 마른 대상 발화, 지붕 아래 관통 방지, LineRenderer 끝점, 천둥 거리 지연, 시간 점프 억제와 기존 Staff 마력탄/레이저 재사용이다. EditMode는 대기 열/순번 저장 왕복·중복 사건·잘못된 저장 보존·우선순위/만료 후 snapshot·패턴/분열 분배·접촉/폭발/장판 단발성·Terrain 저장 회귀를 포함한다. 새로운 접점 불티의 최종 화면은 미인수다.
 
 ### W0 전수 조사와 실제 차단
 
@@ -351,7 +351,7 @@ F1: 유효 ElementOverride의 출처/열량을 공격 생성 시 확정하고, �
 | StonegateCitadelRegion | 16 | 0 | 2 | 0 |
 | SaltwindHarborRegion | 12 | 0 | 2 | 0 |
 
-[호수 목록](../../output/ReactiveEnvironment/WorldIntegration-20261113/host-inventory.json), [재생성 원본 존재 검사](../../output/ReactiveEnvironment/WorldIntegration-20261113/source-scene-availability.json). 호수 Renderer68,909개 중 AuthoredEnvironment는62,575개다. Terrain1개·Detail10층·해상도1024·Tree0·셀 어댑터없음. 호수의 미분류 원본 대응 후보는 기존 prefab GUID153종과 prefab 출처 없는 후보605개다. FarmLand 줄기·잎·impostor, 결합 식생/지형, 진행 구조물과 채집 소유권은 실제 저작을 더 해야 한다. 기존 FarmTree wrapper처럼 impostor를 끄는 방식으로 전 맵 LOD 보존 완료를 선언하지 않는다.
+호수 목록, 재생성 원본 존재 검사. 호수 Renderer68,909개 중 AuthoredEnvironment는62,575개다. Terrain1개·Detail10층·해상도1024·Tree0·셀 어댑터없음. 호수의 미분류 원본 대응 후보는 기존 prefab GUID153종과 prefab 출처 없는 후보605개다. FarmLand 줄기·잎·impostor, 결합 식생/지형, 진행 구조물과 채집 소유권은 실제 저작을 더 해야 한다. 기존 FarmTree wrapper처럼 impostor를 끄는 방식으로 전 맵 LOD 보존 완료를 선언하지 않는다.
 
 **차단:** OpenWorldSliceAuthoring이 LakePath로 지정한 Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity와 meta가 없다. 해당 경로는 Git 추적도 없다. 현재 다른 씬으로 임의 대체하거나 정규 씬을 원본으로 복사해 순환 재생성하지 않았다. 사용자에게 이전/변경 경로를 확인 요청했다. W1 대표 구획 및 W2 씬/배치 원본 전체 적용은 미수행이며 ‘미처리·미분류0’에 도달하지 않았다. 원본 복구/정본 경로 확정, 원본별 외형/LOD·진행 정책 저작 후 이어간다.
 
@@ -359,12 +359,12 @@ F1: 유효 ElementOverride의 출처/열량을 공격 생성 시 확정하고, �
 
 GAS 전수 검사는 오류7·경고599: PlayerDefault의 빈 Ability/Ultimate 페이즈2, CharacterPassiveDatabase의 중복ID4·누락TriggeredEffect1이다. 이번 신규 열량 필드 오류는 없으며 해당 기존 콘텐츠는 임의 수정하지 않았다. 전체 GAS 검증 통과로 보고하지 않는다.
 
-236 공격 파일은 [보존 대조](../../output/ReactiveEnvironment/WorldIntegration-20261113/asset-preservation-check.json)에서 새 수신/가중치만 제거하면 작업 전 파일과 동일함을 확인했다. Fire Effect도 새 열량 외에는 동일하다. 구매 원본·음원5종·meta·기존 미커밋은 보존했다. 작업 중 다른 주체의 커밋으로 Git 기준선이 바뀐 것은 그대로 유지했으며 이 작업에서 커밋 명령을 실행하지 않았다.
+236 공격 파일은 보존 대조에서 새 수신/가중치만 제거하면 작업 전 파일과 동일함을 확인했다. Fire Effect도 새 열량 외에는 동일하다. 구매 원본·음원5종·meta·기존 미커밋은 보존했다. 작업 중 다른 주체의 커밋으로 Git 기준선이 바뀐 것은 그대로 유지했으며 이 작업에서 커밋 명령을 실행하지 않았다.
 
 정규 씬은 저장하거나 변환하지 않았고 최종 조회 dirty=False, Edit Mode다. 씬151MB와 기존 사용자 변경이 포함된 before 보호 사본, 전수 조사 JSON, 결과 JSON은 output/ReactiveEnvironment/WorldIntegration-20261113에 재개·복구 근거로 보존한다. 새 Player/Addressables 빌드·임시 프로젝트 사본·추가 Editor는 만들지 않았다. 기존 사용자 InitTestScene 파일은 보존했다. 실제 RE-W01~08/F01~06/L01~07의 일반 입력·정규 폭풍·지역 왕복·저장·KCC/Nav·목표 기기 성능·최종 미술/청감은 사용자 테스트 대기 또는 W 전환 미수행이다.
 
 
-최종 재검증: 수면 접점/열0, 미리보기 전환 뒤에도 이미 확정한 실제 섬광 접점 유지, 명시 Terrain 논리층 우선·다른 지역 수면 모호성 거부를 반영했다. 현재 소스의 EditMode38/38와 PlayMode2/2 통과. 기존 Staff 단독 fixture에는 IActorObjectService 미등록 경고1이 남아 있으며, 새 낙뢰 fixture 출력은 비어 있다. 경고까지0이라고 보고하지 않는다. [실제 에셋/천둥 연결 조회](../../output/ReactiveEnvironment/WorldIntegration-20261113/asset-audit.txt), [GAS 오류 원본](../../output/ReactiveEnvironment/WorldIntegration-20261113/gas-validation.txt), 최종 준비표. 기존 사용자 변경과 전환 재개 자료 약205MB를 보존하고 초기/잘못된 준비표3개만 정리했다([기록](../../output/ReactiveEnvironment/WorldIntegration-20261113/cleanup.json)).
+최종 재검증: 수면 접점/열0, 미리보기 전환 뒤에도 이미 확정한 실제 섬광 접점 유지, 명시 Terrain 논리층 우선·다른 지역 수면 모호성 거부를 반영했다. 현재 소스의 EditMode38/38와 PlayMode2/2 통과. 기존 Staff 단독 fixture에는 IActorObjectService 미등록 경고1이 남아 있으며, 새 낙뢰 fixture 출력은 비어 있다. 경고까지0이라고 보고하지 않는다. 실제 에셋/천둥 연결 조회, GAS 오류 원본, 최종 준비표. 기존 사용자 변경과 전환 재개 자료 약205MB를 보존하고 초기/잘못된 준비표3개만 정리했다(기록).
 
 문서 종료 검사: 갱신 문서5개의 로컬 링크/앵커208건 누락0, git diff --check 통과. 최종 Console 오류 조회0건이며 Staff fixture의 별도 서비스 경고1은 위 기록을 유지한다.
 
@@ -376,13 +376,13 @@ GAS 전수 검사는 오류7·경고599: PlayerDefault의 빈 Ability/Ultimate �
 
 이전의 ‘Git 추적이 없다’는 현재 인덱스에 대한 설명이다. 전체 이력에는 원본이 있다. `d74dbc02`의 마지막 원본은 113,271,273바이트이며, `82274a46`에서 100MB 초과 사유로 씬 추적을 제외했고 `2b71aefb`에서 meta와 빌드 씬 등록이 제거됐다. 기존 NPC 상태 문서에도 원본 meta 삭제가 사용자 변경임이 기록돼 있다. 다른 경로로 이동했다는 근거는 확인하지 못했다. 현재 생성기의 `LakePath`는 여전히 누락된 경로를 가리킨다.
 
-Git blob `b716dd086bc079c72c41e65626657fd0885c9c69`를 [복구 후보](../../output/ReactiveEnvironment/Continuation-20261113/LakeOfLifeScenario.d74dbc02.unity)로 바이트 그대로 추출했다. `git hash-object` 일치, SHA256 `4D369D78FAD9AD98AC1AB9852C9C96849C0FC3031DC42821B97D55ABC9921EAC`, 원래 meta GUID `1d16ed83654f4f14e8628ca754f42067`을 확인했다. [이력 기록](../../output/ReactiveEnvironment/Continuation-20261113/source-history.json)을 보존한다.
+Git blob `b716dd086bc079c72c41e65626657fd0885c9c69`를 복구 후보로 바이트 그대로 추출했다. `git hash-object` 일치, SHA256 `4D369D78FAD9AD98AC1AB9852C9C96849C0FC3031DC42821B97D55ABC9921EAC`, 원래 meta GUID `1d16ed83654f4f14e8628ca754f42067`을 확인했다. 이력 기록을 보존한다.
 
 11월 2일 이후 미추적 원본 편집의 존재를 Git만으로 확정할 수 없어 **이 Git 버전으로 복구할지, 이후 원본 경로가 있는지 사용자에게 질문한 상태**다. 답변 없이 Assets에 과거 버전을 정본으로 복구하거나 생성본을 원본으로 복제하지 않았다. 원본 버전 확정 → 원본과 현행 후속 생성/폴리시 입력 대조 → 대표 전환/재생성 검증이 다음 순서다. 단순히 파일만 되살려 현행 아트를 재생성해도 된다고 판정하지 않는다.
 
 ### 현재 전수 수량과 분류 근거
 
-[현재 전체 목록](../../output/ReactiveEnvironment/Continuation-20261113/host-inventory-final.json)은 원본 GUID와 메시 subasset GUID/local ID, 실제 VFX·수역 소유 컴포넌트, 배치 ID·Transform·LOD/재질 목록을 기록한다. 메시가 섞인 prefab을 VFX로 통째로 제외하지 않는 회귀 검사도 추가했다.
+현재 전체 목록은 원본 GUID와 메시 subasset GUID/local ID, 실제 VFX·수역 소유 컴포넌트, 배치 ID·Transform·LOD/재질 목록을 기록한다. 메시가 섞인 prefab을 VFX로 통째로 제외하지 않는 회귀 검사도 추가했다.
 
 | 항목 | 현재 수량/판정 |
 |---|---|
@@ -395,7 +395,7 @@ Git blob `b716dd086bc079c72c41e65626657fd0885c9c69`를 [복구 후보](../../out
 | 미분류 원본 대응 | prefab GUID 265종 + prefab 출처 없는 후보 591개 |
 | 런타임 배치 | 480레코드 → ActorDatabase의 actorId 99종. 누락/중복 정의 0 |
 
-앞선 ‘미분류 prefab GUID 153종’은 재집계와 맞지 않는다. 기존 JSON 자체를 다시 집계하면 269종/무출처605개, VFX 분류 후에는 265종/591개다. 숫자를 전환 완료 수나 제외 승인 수로 재해석하지 않는다. [런타임 원본 대응](../../output/ReactiveEnvironment/Continuation-20261113/runtime-source-closure.tsv)은 각 actorId의 실제 정의·prefab·GameActor 소유 타입을 기록한다. 직접 prefab 참조가 빈 480건을 환경 prefab 누락으로 계산하지 않는다. 씬·배치 레코드·소환 원본 변경은 수행하지 않았다.
+앞선 ‘미분류 prefab GUID 153종’은 재집계와 맞지 않는다. 기존 JSON 자체를 다시 집계하면 269종/무출처605개, VFX 분류 후에는 265종/591개다. 숫자를 전환 완료 수나 제외 승인 수로 재해석하지 않는다. 런타임 원본 대응은 각 actorId의 실제 정의·prefab·GameActor 소유 타입을 기록한다. 직접 prefab 참조가 빈 480건을 환경 prefab 누락으로 계산하지 않는다. 씬·배치 레코드·소환 원본 변경은 수행하지 않았다.
 
 Terrain은 실제 `WorldThemesABC/Terrain.asset`의 10층·각 1024×1024 픽셀을 모두 읽었다. Tree 0, 레이어별 비어 있지 않은 픽셀 합149,086·밀도 합520,856이다. 이는 실제 렌더 인스턴스 수가 아니다. 32픽셀 타일의 사용 구역 전체와 원본 prefab GUID·배율/인스턴싱·dependency hash는 목록의 `terrainDetails`에 보존했다.
 
@@ -418,17 +418,17 @@ Terrain은 실제 `WorldThemesABC/Terrain.asset`의 10층·각 1024×1024 픽셀
 
 `WorldStateManager.Lightning`은 바닥 Collider가 없는 수면에서 사건을 만들지 못하고, 겹친 수면은 발소리 우선순위에 따라 아래 면을 선택할 수 있었다. `FootstepWaterSurface.TryRaycastDown`을 추가해 실제 삼각형·체적/건조 공간·조회 거리 안의 가장 높은 수면을 찾고, 물리 첫 면과 높이를 비교하도록 수정했다. 기존 발소리/수영의 우선순위 조회는 유지한다. 수면 사건은 열0·단발 저장 경로를 그대로 사용한다. Hot Reload allowlist 밖의 새 메서드/Editor 변경이므로 Edit Mode 정상 컴파일·리로드·MCP 복귀를 확인했다.
 
-- EditMode **107/107 통과**: 기존 관련38건 + 조사기2건 + 기존 수면/수영66건 + 새 수면 조회1건이다. 정확한 선택·개별 결과는 [최종 결과](../../output/ReactiveEnvironment/Continuation-20261113/edit-final.json)를 따른다. 최초 조사기 검사는 Unity의 missing MeshFilter에 `?.`를 사용해 1건 실패했으며 명시적 Unity null 검사로 수정 후 전체107건을 재실행했다([실패 근거](../../output/ReactiveEnvironment/Continuation-20261113/edit-first.json)).
-- PlayMode **2건 완료·succeeded·실패0**: 기존 Staff와 확장한 실제 낙뢰 fixture. 바닥 없는 수면·낮은 수면의 높은 발소리 우선순위·제한 체적·수면 위 지붕을 추가했다. [작업 결과](../../output/ReactiveEnvironment/Continuation-20261113/play-final.json)는 완료 진행2/2와 실패목록0을 보존한다. 종료 뒤 추가 리로드로 MCP의 개별 result/output은 null이므로 개별 출력·Staff 경고가 사라졌다고 보고하지 않는다.
+- EditMode **107/107 통과**: 기존 관련38건 + 조사기2건 + 기존 수면/수영66건 + 새 수면 조회1건이다. 정확한 선택·개별 결과는 최종 결과를 따른다. 최초 조사기 검사는 Unity의 missing MeshFilter에 `?.`를 사용해 1건 실패했으며 명시적 Unity null 검사로 수정 후 전체107건을 재실행했다(실패 근거).
+- PlayMode **2건 완료·succeeded·실패0**: 기존 Staff와 확장한 실제 낙뢰 fixture. 바닥 없는 수면·낮은 수면의 높은 발소리 우선순위·제한 체적·수면 위 지붕을 추가했다. 작업 결과는 완료 진행2/2와 실패목록0을 보존한다. 종료 뒤 추가 리로드로 MCP의 개별 result/output은 null이므로 개별 출력·Staff 경고가 사라졌다고 보고하지 않는다.
 - 기존 GAS 오류7·경고599와 Staff 서비스 미등록 경고1 기록은 유지한다. 이번에 GAS 전체 검사를 다시 실행하거나 기존 문제를 수정하지 않았다. 종료 Console에는 별도 ToolCatalog 등록 경고3건이 있어 전체 경고0으로 판정하지 않는다.
 
 실제 일반 입력·정규 폭풍·기존 저장/지역 왕복·KCC/Nav·장시간/목표 기기 성능·미술/청감 인수는 사용자 테스트 대기다. 원본·원본별 재질/모든 LOD·채집/진행 정책이 해결되지 않아 W 전체 인수는 미완료다.
 
 ### 보존과 부산물
 
-LakeVillageWorld 디스크 SHA256은 이전 보호 사본과 동일한 `0C0209FAD870C1CA7E08FB2618FFF3B5CB2B5D061FF78E47BA0A12733D00FC69`다. 열린 씬 dirty=False·Edit Mode를 확인했으며 원본·구매 에셋·기존 `.meta`·배치/저장 ID는 수정하지 않았다. 시작 상태는 [기록](../../output/ReactiveEnvironment/Continuation-20261113/start-status.txt)에 보존했다. 다른 작업의 콘텐츠/셰이더/도구 변경을 원복하지 않았다. Player/Addressables 빌드·커밋·추가 Editor는 실행하지 않았다. 복구 후보와 보호 사본은 확인/재개 자료로 보존하며, 이번 중복 초기 조사 JSON만 정리 대상으로 삼는다.
+LakeVillageWorld 디스크 SHA256은 이전 보호 사본과 동일한 `0C0209FAD870C1CA7E08FB2618FFF3B5CB2B5D061FF78E47BA0A12733D00FC69`다. 열린 씬 dirty=False·Edit Mode를 확인했으며 원본·구매 에셋·기존 `.meta`·배치/저장 ID는 수정하지 않았다. 시작 상태는 기록에 보존했다. 다른 작업의 콘텐츠/셰이더/도구 변경을 원복하지 않았다. Player/Addressables 빌드·커밋·추가 Editor는 실행하지 않았다. 복구 후보와 보호 사본은 확인/재개 자료로 보존하며, 이번 중복 초기 조사 JSON만 정리 대상으로 삼는다.
 
-후속 종료 확인: 최종 조사기(채집 검토 분리 포함)에서 EditMode107/107을 다시 확인했다. Console의 저장 호환 거부 오류1은 `TerrainRangeBurnSaveReloadAndPartitionFailurePreserveSource`의 `LogAssert.Expect`에 대응하는 예상 오류이며, 전체 Console 오류0으로 보고하지 않는다. 문서4개 로컬 링크/앵커211건 누락0·잘못된 앵커0, 대상 diff --check 통과. 최종 준비표와 [부산물 정리](../../output/ReactiveEnvironment/Continuation-20261113/cleanup.json)를 보존했다. 이번 중복 초기 조사본42MB만 삭제했고, 이번 재개 자료는 약172MB다. 기존 WorldIntegration 보호 사본에는 손대지 않았다.
+후속 종료 확인: 최종 조사기(채집 검토 분리 포함)에서 EditMode107/107을 다시 확인했다. Console의 저장 호환 거부 오류1은 `TerrainRangeBurnSaveReloadAndPartitionFailurePreserveSource`의 `LogAssert.Expect`에 대응하는 예상 오류이며, 전체 Console 오류0으로 보고하지 않는다. 문서4개 로컬 링크/앵커211건 누락0·잘못된 앵커0, 대상 diff --check 통과. 최종 준비표와 부산물 정리를 보존했다. 이번 중복 초기 조사본42MB만 삭제했고, 이번 재개 자료는 약172MB다. 기존 WorldIntegration 보호 사본에는 손대지 않았다.
 ## LakeVillageWorld 식생 반응 연결 재확인 — 2026-11-14
 
 사용자의 식생 적용 여부 질문에 따라 열린 LakeVillageWorld의 현재 Play Mode 상태를 Unity MCP 읽기 전용 조회로 확인했다. 플레이를 정지하거나 씬·프리팹·TerrainData를 변경/저장하지 않았다.
@@ -457,7 +457,7 @@ Collect의 전환 단위 후보는16,065개다. 이 수를 검수 완료한 독�
 
 현재600/15,396개를 실제 연결·검사·저장했다. 최초500개는 씬을 다시 열어 저장 ID500개 모두 일치(누락/변경0), dirty=False를 확인했다. 전체 Terrain 어댑터는 메시 전환 후 적용한다. 이 단계는 전수 완료 보고가 아니다.
 
-- EditMode45/45 통과: 저작5건·기존 표면/통합 및 공간 격자 경계 회귀 포함. [결과](../../output/ReactiveEnvironment/VegetationConversion-20261114/edit-45-final.json).
+- EditMode45/45 통과: 저작5건·기존 표면/통합 및 공간 격자 경계 회귀 포함. 결과.
 - 실제 원본 메시 GPU 비교: 재질53개 중51개 유효 출력, 건조 출력 차이0·젖음/연소 변화51개. 원본/파생 모두 출력이 없는 알파 재질2개는 이 근거에서 제외하고 별도 확인한다. Material Variant2개의 상속 shader가 남는 문제는 프로젝트 소유 파생본의 parent를 해제해 해결했으며 지원 재질53/53이다.
 - 원본/구매 에셋 및 `.meta`332개 SHA256 재대조 변경0. Detail10층의 원본 프리팹 대비 root 변환 차이0.
 - 다른 작업의 테스트/컴파일/Play와 겹치면 대기한다. 전체 연결 감사·최종 재로드·실제 월드 런타임 확인·사용자 미술/플레이 인수는 남아 있다.
@@ -465,9 +465,9 @@ Collect의 전환 단위 후보는16,065개다. 이 수를 검수 완료한 독�
 
 실측으로 `SceneEntityId` 추가의 `OnValidate → GetGlobalObjectIdSlow`가 개체당450ms를 차지했다. 원본 변환·재질/충돌 연결은 거의1ms 수준이며, 개별 ID 조회가 묶음1000개의 적용 비용 대부분이었다. Unity의 `GetGlobalObjectIdsSlow(Object[], GlobalObjectId[])`는 실제100개 조회에서1ms였다.
 
-`SceneEntityId.EditorInitializeNewIds` 범위 안에서 새 컴포넌트만 GUID를 즉시 만들고 소유 키를 일괄 확정하도록 추가했다. 기존 GUID/소유 키와 일반 복제 검사는 유지하며 중첩 범위·실패 시에도 finally에서 남은 새 구성의 키를 확정하고 지연 상태를 해제한다. 식생 저작기만 이 범위를 사용한다. 실제1000개 적용 시간이412~453초에서5~8초로 줄었고 저장은 약4초다. [비용 분해](../../output/ReactiveEnvironment/VegetationConversion-20261114/authoring-base-cost.txt), [묶음 기록](../../output/ReactiveEnvironment/VegetationConversion-20261114/batch-log.txt).
+`SceneEntityId.EditorInitializeNewIds` 범위 안에서 새 컴포넌트만 GUID를 즉시 만들고 소유 키를 일괄 확정하도록 추가했다. 기존 GUID/소유 키와 일반 복제 검사는 유지하며 중첩 범위·실패 시에도 finally에서 남은 새 구성의 키를 확정하고 지연 상태를 해제한다. 식생 저작기만 이 범위를 사용한다. 실제1000개 적용 시간이412~453초에서5~8초로 줄었고 저장은 약4초다. 비용 분해, 묶음 기록.
 
-관련 EditMode47/47 통과: 새 ID 두 개의 개별/일괄 소유 키 일치와 일반 OnValidate 후 GUID 불변, 기존 GUID 불변, 중단 후 새/일반 구성 초기화와 지연 해제를 추가했다. [최신 결과](../../output/ReactiveEnvironment/VegetationConversion-20261114/edit-47-final.json). 최종 본편 재로드 전체 ID 검사는 전수 연결 후 수행한다.
+관련 EditMode47/47 통과: 새 ID 두 개의 개별/일괄 소유 키 일치와 일반 OnValidate 후 GUID 불변, 기존 GUID 불변, 중단 후 새/일반 구성 초기화와 지연 해제를 추가했다. 최신 결과. 최종 본편 재로드 전체 ID 검사는 전수 연결 후 수행한다.
 
 ### Editor 연결 중단 및 재개 확인 — 2026-11-14 19:15
 
@@ -491,15 +491,15 @@ Collect의 전환 단위 후보는16,065개다. 이 수를 검수 완료한 독�
 
 ### 검증 근거와 범위
 
-- [최종 재로드 감사](../../output/ReactiveEnvironment/VegetationConversion-20261114/final-audit-transaction.txt), [전수 연결](../../output/ReactiveEnvironment/VegetationConversion-20261114/connection-audit.txt), [배치/ID 보존](../../output/ReactiveEnvironment/VegetationConversion-20261114/preservation-audit.txt), [원본 해시](../../output/ReactiveEnvironment/VegetationConversion-20261114/original-hash-final.txt).
-- [EditMode47/47](../../output/ReactiveEnvironment/VegetationConversion-20261114/edit-47-final.json): 새 저작7건과 표면·통합 회귀. 지원 범위 밖 변경은 정상 컴파일/리로드로 검증했다. 전환 준비 중 StaffMagic 테스트의 namespace 해석 오류2곳만 `global::`로 명확히 했으며 해당 파일의 다른 작업 변경은 보존했다.
-- [실제 메시 GPU 비교](../../output/ReactiveEnvironment/VegetationConversion-20261114/material-gpu-comparison.txt): 유효 출력51개에서 건조 RGBA 차이0, 젖음/연소 변화51개. 원본/파생 모두 출력이 없던 PlantGraph 재질2개는 실제 메시 픽셀 동등성 통과 수에 포함하지 않는다. [별도 기준 입력](../../output/ReactiveEnvironment/VegetationConversion-20261114/material-alpha-control.txt)은 정상 법선/접선의 사각형과 흰 텍스처·알파 배율1·색 강도1·바람/위치 변형0의 임시 복제본에서 건조 차이0·젖음/연소 변화2/2를 확인했다. `_Alpha_Clip`은 생성 그래프에서 알파 배율이며 임계값이 아니다. 본편 재질 설정은 변경하지 않았다.
-- [실제 Editor Play 등록](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-registration.txt), [상태/저장 API 시나리오](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-state-probe.txt): 실제 본편의 가연 대상에 열 입력→Burning·그을림0.16·셰이더 연소1, 물 입력→젖음1·Cooling·셰이더 연소0을 확인했다. JSON 왕복과 비활성/재활성 후 동일 ID/상태를 확인했다. 이는 테스트 상태 배치와 직접 API 입력이며 일반 공격 조작/실제 저장 슬롯/지역 왕복 시험을 대신하지 않는다. 실행 전 환경 상태는 finally에서 복원했고 실제 저장 슬롯 기록은 하지 않았다.
-- Terrain은 원본과 다른 비영속 런타임 복제본·동일 복제본을 참조하는 TerrainCollider·마스크 연결10/10을 확인했다. [Play 종료](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-cleanup.txt) 후 원본 TerrainData 참조와 런타임 셀/재질0 복구를 확인했다. [이전 씬 복원](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-scene-restored.txt): CombatTestMap, Edit Mode, dirty=False.
+- 최종 재로드 감사, 전수 연결, 배치/ID 보존, 원본 해시.
+- EditMode47/47: 새 저작7건과 표면·통합 회귀. 지원 범위 밖 변경은 정상 컴파일/리로드로 검증했다. 전환 준비 중 StaffMagic 테스트의 namespace 해석 오류2곳만 `global::`로 명확히 했으며 해당 파일의 다른 작업 변경은 보존했다.
+- 실제 메시 GPU 비교: 유효 출력51개에서 건조 RGBA 차이0, 젖음/연소 변화51개. 원본/파생 모두 출력이 없던 PlantGraph 재질2개는 실제 메시 픽셀 동등성 통과 수에 포함하지 않는다. 별도 기준 입력은 정상 법선/접선의 사각형과 흰 텍스처·알파 배율1·색 강도1·바람/위치 변형0의 임시 복제본에서 건조 차이0·젖음/연소 변화2/2를 확인했다. `_Alpha_Clip`은 생성 그래프에서 알파 배율이며 임계값이 아니다. 본편 재질 설정은 변경하지 않았다.
+- 실제 Editor Play 등록, 상태/저장 API 시나리오: 실제 본편의 가연 대상에 열 입력→Burning·그을림0.16·셰이더 연소1, 물 입력→젖음1·Cooling·셰이더 연소0을 확인했다. JSON 왕복과 비활성/재활성 후 동일 ID/상태를 확인했다. 이는 테스트 상태 배치와 직접 API 입력이며 일반 공격 조작/실제 저장 슬롯/지역 왕복 시험을 대신하지 않는다. 실행 전 환경 상태는 finally에서 복원했고 실제 저장 슬롯 기록은 하지 않았다.
+- Terrain은 원본과 다른 비영속 런타임 복제본·동일 복제본을 참조하는 TerrainCollider·마스크 연결10/10을 확인했다. Play 종료 후 원본 TerrainData 참조와 런타임 셀/재질0 복구를 확인했다. 이전 씬 복원: CombatTestMap, Edit Mode, dirty=False.
 
 ### 성능과 남은 인수
 
-[반복 tick 실측](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-tick-cost.txt)은 일시정지한 Editor에서 실제 중앙 `TickEnvironment(0.2f)`를 직접5회 호출한167/174/158/159/170ms다. 초기 비용만의 문제가 아니며 전수 등록 시 기존 중앙 반응 경로의 부하가 크다. 이는 목표 기기 FPS/프레임 시간 판정이 아니지만 **성능 인수는 통과로 볼 수 없다.** 카메라 밖 반응·전파·저장을 끄거나 전수 대상을 누락시켜 수치를 낮추지 않았다. 전수 식생 저작 작업과 구분해 중앙 tick/차폐/표현 비용의 후속 최적화가 필요하다. 이번 요청 범위를 넘어 기존 시뮬레이션 계약을 임의 변경하지 않았다.
+반복 tick 실측은 일시정지한 Editor에서 실제 중앙 `TickEnvironment(0.2f)`를 직접5회 호출한167/174/158/159/170ms다. 초기 비용만의 문제가 아니며 전수 등록 시 기존 중앙 반응 경로의 부하가 크다. 이는 목표 기기 FPS/프레임 시간 판정이 아니지만 **성능 인수는 통과로 볼 수 없다.** 카메라 밖 반응·전파·저장을 끄거나 전수 대상을 누락시켜 수치를 낮추지 않았다. 전수 식생 저작 작업과 구분해 중앙 tick/차폐/표현 비용의 후속 최적화가 필요하다. 이번 요청 범위를 넘어 기존 시뮬레이션 계약을 임의 변경하지 않았다.
 
 [LV-V01~06 사용자 명세](reactive-environment-tests.md#lakevillageworld-식생-전수-전환-인수-전환-완료사용자-검수-대기-2026-11-14)의 실제 공격 입력·LOD/임포스터·채집/진행·KCC/Nav·지역/실제 저장 왕복·미술/청감은 사용자 테스트 대기다. 기존 재생성 원본 `LakeOfLifeScenario.unity` 부재는 별도 선행 제약으로 유지한다. 현재 본편 씬과 카탈로그를 전환했으며 누락된 원본의 자동 복구/월드 재생성 검증까지 완료한 것은 아니다.
 
@@ -507,23 +507,23 @@ Collect의 전환 단위 후보는16,065개다. 이 수를 검수 완료한 독�
 
 최종 씬273,555,090바이트, 원본 보호 사본151,817,598바이트와 전수 조사61,860,705바이트는 사용자 미커밋/원본 대응을 보존하므로 유지한다. 일회성 비용 측정2개·시작/최종 적용 조립 스크립트2개와 재생성 가능한 중간 ShaderGraph 출력4개만 제거했다. 원본·메타·현재 산출물·실행/실패 근거와 재사용 감사 스크립트는 보존했다. 다른 작업의 파일·Editor 사용을 보존하고 테스트/컴파일/Play 중에는 대기했다. Player/Addressables 빌드·커밋·잠금/Library/Temp 삭제는 하지 않았다. [월드 위키](../wiki/world-art.md).
 
-최종 준비표/단계 인계·[정리 기록](../../output/ReactiveEnvironment/VegetationConversion-20261114/cleanup.json)·[Terrain 원본 dependency/밀도 최종 대조](../../output/ReactiveEnvironment/VegetationConversion-20261114/terrain-original-final.txt)를 연결한다. Terrain GUID/dependency hash는 전환 전과 같고10층 밀도 합520,856·Tree0을 유지한다.
+최종 준비표/단계 인계·정리 기록·Terrain 원본 dependency/밀도 최종 대조를 연결한다. Terrain GUID/dependency hash는 전환 전과 같고10층 밀도 합520,856·Tree0을 유지한다.
 
 ## 성능 검증 게이트 진행 — 2026-11-14
 
 전수 저작·연결·ID/원본 보존과 자동 기능 검증 단계는 완료했지만, 반복 tick158~174ms가 확인돼 플레이 경험 관점의 전체 목표는 아직 완료 처리하지 않는다. 현재 /goal은 활성 상태로 유지한다. 다음 단계는 실제 같은 월드에서 강수/차폐 조회·논리 반응·상태 캡처·표현 적용 비용을 분해해 병목을 확인하고, 원인에 맞춘 최소 변경과 같은 범위 재검증을 수행하는 것이다. 카메라 밖 반응/전파/저장을 끄거나 전환 수를 줄여 목표를 바꾸지 않는다. 장시간 자동 플레이나 목표 기기/미술의 사용자 판단을 대신하는 자동화는 추가하지 않는다.
 
-현재 Editor는 CombatTestMap·Edit Mode·dirty=False로 복원됐으며 식생 검증 소유 세션 표식도 해제했다. 다른 MCP 테스트/컴파일/Play와 겹치면 계속 대기한다. 최종 준비표194입력 누락0/해시 일치, 문서/근거 링크267개와 디렉터리 링크2개 포함 누락0, 대상 diff --check 통과를 확인했다. [링크 검사](../../output/ReactiveEnvironment/VegetationConversion-20261114/link-check.txt).
+현재 Editor는 CombatTestMap·Edit Mode·dirty=False로 복원됐으며 식생 검증 소유 세션 표식도 해제했다. 다른 MCP 테스트/컴파일/Play와 겹치면 계속 대기한다. 최종 준비표194입력 누락0/해시 일치, 문서/근거 링크267개와 디렉터리 링크2개 포함 누락0, 대상 diff --check 통과를 확인했다. 링크 검사.
 
 ## 강수 조회 최적화 진행 — 2026-11-14
 
-같은 본편18,472대상에서 강수 미리보기0/1로 조건을 고정해 분해했다. 기존 중앙 tick은 맑음15.5ms, 강수219.8~229.5ms였다. 강수의 동기 차폐 조회126.9~136.2ms, 표현58.7~63.1ms가 병목이었다. [이전 강수 조건](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-stage-rain.txt).
+같은 본편18,472대상에서 강수 미리보기0/1로 조건을 고정해 분해했다. 기존 중앙 tick은 맑음15.5ms, 강수219.8~229.5ms였다. 강수의 동기 차폐 조회126.9~136.2ms, 표현58.7~63.1ms가 병목이었다. 이전 강수 조건.
 
 `EnvironmentRainBatch`는 논리 tick 안의 순수 샘플을 명시 수집하고 RaycastCommand로 같은 레이어·거리·자기 충돌 제외·32 hit 포화 판정을 묶는다. 처마 볼륨의 좌표 변환은 같은 tick 안에서만 스냅샷한다. 대상/셀은 현재 epoch의 샘플 표식을 재사용해 Transform 조회를 중복하지 않는다. tick 밖은 기존 동기 경로이며 다음 tick은 이동/파괴 후 지붕을 다시 조회한다. 등록/로드 때 버퍼를 확보하고 Dispose/OnDestroy에서 해제한다. 카메라/거리로 반응을 생략하지 않는다.
 
-[관련 EditMode52/52](../../output/ReactiveEnvironment/VegetationConversion-20261114/edit-rain-batch-52-final.json): 기존47건+지붕/회전·크기/이동·자기 충돌 제외·포화/기존 hit 제거·범위 밖·epoch/예외 수명·개체 샘플 재사용5건 통과. 최초 새4건은 Test Runner의 미저장 준비 씬에서 추가 씬을 만드는 fixture 오류였고, 두 번째는 Play 전용 CreateScene API 사용 오류였다. 둘 다 제품 기능 실패로 숨기지 않고 기록했으며 fixture가 만든 오브젝트만 직접 정리하도록 수정했다.
+관련 EditMode52/52: 기존47건+지붕/회전·크기/이동·자기 충돌 제외·포화/기존 hit 제거·범위 밖·epoch/예외 수명·개체 샘플 재사용5건 통과. 최초 새4건은 Test Runner의 미저장 준비 씬에서 추가 씬을 만드는 fixture 오류였고, 두 번째는 Play 전용 CreateScene API 사용 오류였다. 둘 다 제품 기능 실패로 숨기지 않고 기록했으며 fixture가 만든 오브젝트만 직접 정리하도록 수정했다.
 
-[실제 동일 순간의 전수 비교](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-rain-equivalence.txt):18,472대상의 동기/묶음 강수·노출 차이0, 양쪽 노출17,885. 이전 세션과1개 차이의 원인을 판정 변화로 단정하지 않고 동일 순간 대조로 검증했다. [샘플 재사용 후](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-stage-after-sample-cache-rain.txt) 강수 중앙 tick111.7~116.1ms, 샘플 수집26.7~27.1ms·물리 job10.6~10.8ms·결과 조회1.2ms로 줄었다. 표현56.8~58.6ms가 남아 다음 단계에서 개체별 PropertyBlock 반복 갱신을 줄이는 방식을 검토한다. 전체 성능 목표는 여전히 미완료다.
+실제 동일 순간의 전수 비교:18,472대상의 동기/묶음 강수·노출 차이0, 양쪽 노출17,885. 이전 세션과1개 차이의 원인을 판정 변화로 단정하지 않고 동일 순간 대조로 검증했다. 샘플 재사용 후 강수 중앙 tick111.7~116.1ms, 샘플 수집26.7~27.1ms·물리 job10.6~10.8ms·결과 조회1.2ms로 줄었다. 표현56.8~58.6ms가 남아 다음 단계에서 개체별 PropertyBlock 반복 갱신을 줄이는 방식을 검토한다. 전체 성능 목표는 여전히 미완료다.
 
 강수 최적화 단계 인계: 논리/물리 변경52/52·동일 순간 전수 판정 차이0과 같은 강수 조건의 tick 비용 감소를 근거로 다음 표현 단계로 간다. `EnvironmentRainBatch`/검사 meta를 보존하고, 새 단계 분해/강수 세부 비용 csx와 텍스트 결과는 다음 측정 입력으로 유지한다. 컴파일/Play 중 사용자 원본이나 씬을 저장하지 않았고 대상 diff --check 및 종료 뒤 leak 필터 Console0을 확인했다. 기술안은 [식생 표현 비용 대응](../../Assets/docs/design/world-art/environment/REACTIVE_ENVIRONMENT_INTEGRATION.md#전수-식생-표현-비용-대응-2026-11-14)에 기록했다. 표현 최적화와 최종 성능 재검증은 미완료이므로 /goal은 계속 활성 상태다.
 
@@ -533,12 +533,12 @@ Collect의 전환 단위 후보는16,065개다. 이 수를 검수 완료한 독�
 
 [설계](../../Assets/docs/design/world-art/environment/REACTIVE_ENVIRONMENT_INTEGRATION.md#전수-식생-표현-비용-대응-2026-11-14)에 따라 `EnvironmentSurfaceStateBuffer`가 CPU 논리 상태의 표현 복사본을 전달한다. 지원 파생 셰이더에만 런타임 인덱스를 연결하고 변경 구간을 렌더 시작 전에 업로드한다. 액터 소유 표면·기존 셰이더·미지원 기기는 기존 PropertyBlock 경로를 유지한다. 원본 재질/MPB 복원, 마지막 임대 해제와 epoch 무효화, 버퍼 확장/재사용을 검증했다. 인덱스는 저장 데이터나 GUID를 대체하지 않는다. Terrain 셀 마스크·카메라 밖 화학·전파·저장은 유지한다.
 
-- [최종 관련 EditMode53/53](../../output/ReactiveEnvironment/VegetationConversion-20261114/edit-gpu-buffer-53-final.json): 강수5건, 버퍼 GPU 업로드/확장/재사용/종료1건, 기존 통합/표면/저작47건. 최초 통합3건은 Play 종료 후 공통 `ApplicationIsQuitting` 플래그가 서비스 조회를 차단해 실패했다. 제품 종료 정책은 바꾸지 않고 fixture가 실행 동안 초기화하고 이전 값을 복원하도록 수정했다. [종료 플래그 true 조건의 해당3건](../../output/ReactiveEnvironment/VegetationConversion-20261114/edit-post-play-fixture-3-final.json)도 통과하고 이전 플래그 복원을 확인했다. 최초 실패 결과는 `edit-gpu-buffer-53-first.json`에 보존한다.
-- [일반 draw GPU 대조](../../output/ReactiveEnvironment/VegetationConversion-20261114/material-gpu-buffer-comparison.txt): 실제 메시가 보인51재질에서 원본 건조 차이0, 젖음/연소 변화51, 기존 슬롯 방식과 버퍼 출력 차이0. 기존2개의 빈 메시 합성 캡처는 통과 수에 넣지 않는다.
-- [인스턴싱 GPU 대조](../../output/ReactiveEnvironment/VegetationConversion-20261114/material-gpu-instanced-comparison.txt): 원래 draw 조건을 맞추고 준비 렌더 후 읽었다. 실제 메시51재질의 버퍼/기존 방식 차이0, 원본 건조 차이0. 젖음 변화50/51·연소51/51이며 일반 draw의51/51과 혼합하지 않는다. 첫 draw에서 건조 출력이 검게 나온 검증 준비 문제는 준비 명령 반복 후 해소됐다. GPU 인덱스는0이 아닌1을 사용해 인덱스 누락을 숨기지 않았다. 모든 LOD/미술 품질의 사용자 인수를 대신하지 않는다.
-- [실제 Play 입력·저장 상태 대조](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-state-probe.txt): 열→Burning/그을림0.16, 물→wet1/Cooling, GPU 버퍼 readback의 표현 값 일치, JSON 왕복/재등록 ID·상태 동일, Terrain 런타임 복제1·마스크10/10. 실제 저장 슬롯에는 쓰지 않고 baseline을 복원했다.
-- [강수 조건 실제 중앙 tick](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-stage-after-gpu-rain.txt):18,472대상에서72.16/67.39/73.89ms. 초기 같은 강수 조건220~230ms와 샘플 재사용 후112~116ms에서 감소했다. 단계 분해의 표현9.65~10.00ms, 강수 수집26.64~28.69ms·job10.16~10.85ms가 남는다. [맑음](../../output/ReactiveEnvironment/VegetationConversion-20261114/runtime-stage-after-gpu-clear.txt)은 준비 포함27.14/20.33/18.38ms였다. Editor에서 일시정지 후 API를 호출한 비용이며 목표 기기 FPS 통과가 아니다. 별도 Player/Addressables 빌드는 실행하지 않았다.
+- 최종 관련 EditMode53/53: 강수5건, 버퍼 GPU 업로드/확장/재사용/종료1건, 기존 통합/표면/저작47건. 최초 통합3건은 Play 종료 후 공통 `ApplicationIsQuitting` 플래그가 서비스 조회를 차단해 실패했다. 제품 종료 정책은 바꾸지 않고 fixture가 실행 동안 초기화하고 이전 값을 복원하도록 수정했다. 종료 플래그 true 조건의 해당3건도 통과하고 이전 플래그 복원을 확인했다. 최초 실패 결과는 `edit-gpu-buffer-53-first.json`에 보존한다.
+- 일반 draw GPU 대조: 실제 메시가 보인51재질에서 원본 건조 차이0, 젖음/연소 변화51, 기존 슬롯 방식과 버퍼 출력 차이0. 기존2개의 빈 메시 합성 캡처는 통과 수에 넣지 않는다.
+- 인스턴싱 GPU 대조: 원래 draw 조건을 맞추고 준비 렌더 후 읽었다. 실제 메시51재질의 버퍼/기존 방식 차이0, 원본 건조 차이0. 젖음 변화50/51·연소51/51이며 일반 draw의51/51과 혼합하지 않는다. 첫 draw에서 건조 출력이 검게 나온 검증 준비 문제는 준비 명령 반복 후 해소됐다. GPU 인덱스는0이 아닌1을 사용해 인덱스 누락을 숨기지 않았다. 모든 LOD/미술 품질의 사용자 인수를 대신하지 않는다.
+- 실제 Play 입력·저장 상태 대조: 열→Burning/그을림0.16, 물→wet1/Cooling, GPU 버퍼 readback의 표현 값 일치, JSON 왕복/재등록 ID·상태 동일, Terrain 런타임 복제1·마스크10/10. 실제 저장 슬롯에는 쓰지 않고 baseline을 복원했다.
+- 강수 조건 실제 중앙 tick:18,472대상에서72.16/67.39/73.89ms. 초기 같은 강수 조건220~230ms와 샘플 재사용 후112~116ms에서 감소했다. 단계 분해의 표현9.65~10.00ms, 강수 수집26.64~28.69ms·job10.16~10.85ms가 남는다. 맑음은 준비 포함27.14/20.33/18.38ms였다. Editor에서 일시정지 후 API를 호출한 비용이며 목표 기기 FPS 통과가 아니다. 별도 Player/Addressables 빌드는 실행하지 않았다.
 
 식생 전수 전환 요청의 구현과 필요한 자동 검증은 완료했다. 남은 LV-V01~06은 일반 입력·저장/지역 왕복·KCC/Nav·최종 LOD/미술·목표 기기 강수/화재 성능의 사용자 확인이다. 강수 tick 잔여67~74ms 때문에 성능 인수는 보류이며, 카메라 밖 대상을 생략해 수치를 낮추지 않았다. 기존 월드 재생성 원본 부재도 별도 미해결 사항으로 보존한다.
 
-최종 재대조: [GPU 단계 종료 감사](../../output/ReactiveEnvironment/VegetationConversion-20261114/final-gpu-stage-audit.txt)에서15,396루트의 ID·변환·활성 변경0/누락0, 전수 구성 유효/중복0, 버퍼 null·키워드 해제·씬 dirty=False였다. [Terrain·셰이더](../../output/ReactiveEnvironment/VegetationConversion-20261114/terrain-gpu-stage-final.txt)는 원본 GUID/의존 해시·밀도520,856/10층 유지와 파생12종 오류0이다. leak Console 필터0, 로컬 문서 링크 누락0을 확인했다. [부산물 정리](../../output/ReactiveEnvironment/VegetationConversion-20261114/cleanup-final.json)는 전환 전 보호 씬/목록·원본 해시·실패/최종 로그와 재검증 csx를 보존하고 추가 삭제가 없음을 기록한다. 마지막 Editor는 LakeVillageWorld Edit Mode이며 기존 사용자 변경·커밋 이력은 건드리지 않았다.
+최종 재대조: GPU 단계 종료 감사에서15,396루트의 ID·변환·활성 변경0/누락0, 전수 구성 유효/중복0, 버퍼 null·키워드 해제·씬 dirty=False였다. Terrain·셰이더는 원본 GUID/의존 해시·밀도520,856/10층 유지와 파생12종 오류0이다. leak Console 필터0, 로컬 문서 링크 누락0을 확인했다. 부산물 정리는 전환 전 보호 씬/목록·원본 해시·실패/최종 로그와 재검증 csx를 보존하고 추가 삭제가 없음을 기록한다. 마지막 Editor는 LakeVillageWorld Edit Mode이며 기존 사용자 변경·커밋 이력은 건드리지 않았다.

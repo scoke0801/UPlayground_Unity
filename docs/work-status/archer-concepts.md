@@ -6,7 +6,7 @@
 
 **6단계 활 모션 정본은 사용자가 지정한 Humanoid r02다.** Blender 리그와 Unity `Revision02` 프리팹을 함께 기준으로 삼는다. 기존 캐릭터와 별도로 등록했다.
 
-[관절·파지·발사축·실제 TPS 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html) · [전달 ZIP](../../ArtSource/ArcherConcepts/Modular/SilverArcher_Humanoid_r02.zip) · [작업 리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend) · [FBX·Avatar](../../Assets/08.Models/Characters/ArcherConcepts/Revision02/SilverArcher.fbx) · [독립 검수 프리팹](../../Assets/08.Models/Characters/ArcherConcepts/Revision02/Eunseol.prefab)
+[관절·파지·발사축·실제 TPS 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html) · [전달 ZIP](../../ArtSource/ArcherConcepts/Modular/SilverArcher_Humanoid_r02.zip) · [작업 리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend) · [FBX·Avatar](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/SilverArcher.fbx) · [독립 검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/Eunseol.prefab)
 
 후속 리깅·물리·활 작업은 아래 SHA-256과 대조한 뒤 Humanoid r02의 사본에서 시작한다. Blender 정지 외형 비교에는 별도 정본인 `SilverArcher_Retopo_r02.blend`를 사용한다. 기존 생성기는 정본 경로에 저장하므로 재실행 전에 출력 경로를 분리한다.
 
@@ -19,18 +19,18 @@
 | `BowEquipmentPose.cs` | `647d00625cdfbaeb61502311abab7c1a74cd526a7d18cf166b43b94de1ddbbad` |
 | `SilverArcher_Humanoid_r02.zip` | `ea20c0b897de4a377d0a1326c96c205f2fd2f3d86c9f412c01a9dea7f4f5d2d3` |
 
-정본 지정 시 전달 ZIP의 95개 파일 모두 작업 폴더의 같은 경로와 해시가 일치했다. 재질과 텍스처는 `Assets/08.Models/Characters/ArcherConcepts/`에서 공유한다. 다음 검증은 공격 3의 실제 목표점과 투사체 명중 대조다.
+정본 지정 시 전달 ZIP의 95개 파일 모두 작업 폴더의 같은 경로와 해시가 일치했다. 재질과 텍스처는 `Assets/08.Models/Characters/Production/Player/Eunseol/`에서 공유한다. 다음 검증은 공격 3의 실제 목표점과 투사체 명중 대조다.
 
-- 이전 flex 시험은 양 무릎과 팔꿈치 회전 부호 오류로 무효다. [새 검사](../../ArtSource/ArcherConcepts/Modular/02_blender/archer_qa02.py)는 손목과 무릎이 앞쪽으로 오는지 좌표를 확인한다. 정상 굽힘에서 드러난 허벅지 관통을 앞섶 웨이트로 줄이고 같은 자세를 재촬영했다. 손가락 축, 손잡이 굵기, 소매, 시위 중앙과 화살 받침을 수정했다.
+- 이전 flex 시험은 양 무릎과 팔꿈치 회전 부호 오류로 무효다. 새 검사는 손목과 무릎이 앞쪽으로 오는지 좌표를 확인한다. 정상 굽힘에서 드러난 허벅지 관통을 앞섶 웨이트로 줄이고 같은 자세를 재촬영했다. 손가락 축, 손잡이 굵기, 소매, 시위 중앙과 화살 받침을 수정했다.
 - [BowEquipmentPose](../../Assets/02.Scripts/GameActor/Component/Player/BowEquipmentPose.cs)는 공용 MotionTimelineResolver의 발사 시각에 맞춰 파지, 시위·화살 이동과 표시, 중단 복귀를 처리한다. 전방 발사에는 공용 TwoBoneIk를 사용한다. [보정 전후 영상](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/aim.mp4)에서 공격 1의 0.70초 전방축 차이 22.58° → 0.13°. [26개 항목 1,351표본 재검사](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/recheck.txt)에서 [발사 전환 11회](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/report.json)의 직전 기준점 오차 0.01mm 미만. 같은 자세의 재장착 오차 17.21mm → 0.001mm 미만. 공격 3은 TargetPosition으로 전방과 47.07° 차이가 있어 실제 목표점 대조는 남았다.
 - [격리 세션 TPS](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/tps.mp4)는 RiverBasin4km에서 아린 옆에 독립 모델을 띄워 공용 클립·Foot IK를 재생하고 MotionSet 시간을 장비에 직접 전달했다. 초기화 후 120/120 표본에서 물리 4그룹 유효. 14fps 수준이므로 고속 떨림·관통 최종 인수는 보류한다. 실제 플레이어 장비 교체·화살통에 손을 뻗는 동작·목표 추적·투사체 발사와 명중·KCC 접지는 미검증이다.
 - 52개 표준 매핑, 유효 Avatar, humanScale 1.010812. 90,012삼각형, Unity 90,708정점, SMR 23개, 서브메시 28개. 기존 17재질 모두 lilToon 그림자 활성 확인. [성능 기록](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/perf.csv)에서 렌더러 표시 시 장면 드로우콜 약 108회 증가. CPU BakeMesh 30회 평균 1.13ms이며 실제 GPU 스키닝·물리 단독 비용은 미확정이다. 원거리 LOD·장비 재질 통합 검토 대상이다.
 
 ## 이전 Humanoid r01 기록
 
-**Humanoid r01은 이전 비교본이다.** 굽힘 시험의 회전 방향 오류로 관절 검수에는 r02 자료를 사용한다. [사진과 영상 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/index.html) · [리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r01.blend) · [FBX와 내장 Avatar](../../Assets/08.Models/Characters/ArcherConcepts/SilverArcher.fbx) · [독립 프리팹](../../Assets/08.Models/Characters/ArcherConcepts/SilverArcher_Review.prefab). ArtSource와 모델은 로컬 보존 대상이다. 플레이어 정의·소비 프리팹은 교체하지 않았다.
+**Humanoid r01은 이전 비교본이다.** 굽힘 시험의 회전 방향 오류로 관절 검수에는 r02 자료를 사용한다. [사진과 영상 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/index.html) · 리그(정리됨) · [FBX와 내장 Avatar](../../Assets/08.Models/Characters/Production/Player/Eunseol/SilverArcher.fbx) · [독립 프리팹](../../Assets/08.Models/Characters/Production/Player/Eunseol/SilverArcher_Review.prefab). ArtSource와 모델은 로컬 보존 대상이다. 플레이어 정의·소비 프리팹은 교체하지 않았다.
 
-- r02 해시를 작업 전후 대조했다. [리그 제작](../../ArtSource/ArcherConcepts/Modular/02_blender/archer_rig.py)은 같은 폴더의 Humanoid_source.blend 사본에서 수행했다. 어깨·무릎 국소 분할, 소매 연결에 따른 겨드랑이 늘어짐 보정, 오른손 대칭 기반 왼손 교체, 1m 단위 T 자세, 좌우 손가락 30본과 발끝을 포함한다. 기본 웨이트는 위치·연결 기반 계산 후 부위별 보정했다. [굽힘 검사](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/pose.json)와 팔 내림 사진은 극한 동작 전수 인수를 대신하지 않는다.
+- r02 해시를 작업 전후 대조했다. 리그 제작은 같은 폴더의 Humanoid_source.blend 사본에서 수행했다. 어깨·무릎 국소 분할, 소매 연결에 따른 겨드랑이 늘어짐 보정, 오른손 대칭 기반 왼손 교체, 1m 단위 T 자세, 좌우 손가락 30본과 발끝을 포함한다. 기본 웨이트는 위치·연결 기반 계산 후 부위별 보정했다. [굽힘 검사](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/pose.json)와 팔 내림 사진은 극한 동작 전수 인수를 대신하지 않는다.
 - Unity 유효 Human Avatar 52개 매핑, humanScale 1.010812. [설아](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_SeolA.prefab)는 53개, 0.8303174. [설아 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_SeolA.asset)와 [WD_Bow](../../Assets/10.Datas/Item/WeaponDefinition/WD_Bow.asset)의 유형 5를 확인했다. [AbilitySet](../../Assets/10.Datas/Ability/Migrated/PlayerBowAttackData/AbilitySet_PlayerBowAttackData.asset) → [Light_00](../../Assets/10.Datas/Ability/Migrated/PlayerBowAttackData/GA_PlayerBowAttackData_Light_00.asset)의 Bow.Light.00 → [Player 활 세트](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_BowAnimationSet.asset) → [Attack_1](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Bow/Humanoid_Bow_Attack_1.asset) → Bow_Attack_A_1_All_Fast. [GUID·fileID와 검사 수치](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/metrics.json). Attack_4·5는 같은 클립이다.
 - 최종 FBX 반영 후 [26개 항목 1,351프레임](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/compare.mp4)을 동일 시각의 원본 클립으로 비교했다. 물리·발 IK OFF, 루트 이동 미적용. 설아의 활은 위치만 설아 손에 맞추고 궁수의 방향을 따른 비교 복제본이다. [추가 9종 289프레임](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid01/extra.mp4)은 보유 FBX 직접 비교로 조준·점프·착지·방향 전환과 전투 준비를 포함한다. D3D11 장치 재설정으로 Editor가 종료돼 최초 회색 화면은 폐기하고 재연결 후 소량씩 재촬영했다. 최종 영상 4개 디코딩에서 빈 프레임 0개.
 - 프리팹의 BowGrip.L 방향을 보정했다. FBX만 다시 조립하면 소켓 보정·재질·물리 설정이 누락된다. 공격 1의 21번 프레임(0.70초, 발사 이벤트 0.708805초 직전)에서 활 양 끝 높이 차 약 1.18m. 양 손목 간격은 설아 0.455m, 궁수 0.679m. 손가락 파지와 오른손 시위 접촉 미해결. 화살 5개는 개별 Slot 본과 렌더러로 분리했다. ArrowGrip.R과 실제 화살 이동·시위 변형·발사축·착탈은 미연결이다. 조사한 플레이어 Bow 세트에서 독립 착탈·꺼내기 클립을 확인하지 못했다.
@@ -50,7 +50,7 @@
 
 ## 이전 경량화본 r01
 
-[경량화본 r01](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Retopo_r01.blend) · [장비 결합본](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Armed_r01.blend) · [10개 시점 전후 비교](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/compare.html) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/angle.png) · [화살통](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/quiver.png) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/audit.json) · [조립과 감량](../../ArtSource/ArcherConcepts/Modular/02_blender/armed01.py)
+경량화본 r01(정리됨) · [장비 결합본](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Armed_r01.blend) · [10개 시점 전후 비교](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/compare.html) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/angle.png) · [화살통](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/quiver.png) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/armed01/audit.json) · [조립과 감량](../../ArtSource/ArcherConcepts/Modular/02_blender/armed01.py)
 
 장비 결합본과 경량화 r01은 r02 제작에 사용한 이전 작업본이다. 이전 SilverArcher.blend의 활과 쥔 손을 왼쪽 보호대에 맞추고 몸체 피부 재질을 적용했다. 펼친 왼손은 장비 결합본에서 마스크로 숨긴다. 활은 BowGrip.L, 화살통과 지지대·걸쇠·화살 5개는 Quiver.Belt 아래에 둔 정지 조립이다.
 
@@ -80,7 +80,7 @@ r02에서 등 쪽 다발만 높이별로 당기고 귀 주변의 굵은 끝을 �
 
 ## 이전 헤어 r02
 
-[헤어 조립본 r02](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Hair_r02.blend) · [r01·r02 여덟 각도 비교](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/compare.html) · [정면](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/angle.png) · [후면](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/back.png)
+헤어 조립본 r02(정리됨) · [r01·r02 여덟 각도 비교](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/compare.html) · [정면](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/angle.png) · [후면](../../ArtSource/ArcherConcepts/Modular/04_review/hair02/back.png)
 
 [새 헤어 전용 4면도](../../ArtSource/ArcherConcepts/Modular/00_reference/hair02/sheet.png)에서 정면·왼쪽·후면·오른쪽을 분리해 Tripo HD v3.5 표준 형상과 2K 텍스처로 한 번 생성했다. [입력·옵션·작업과 해시 기록](../../ArtSource/ArcherConcepts/Modular/01_tripo/hair02.json) · [새 GLB](../../ArtSource/ArcherConcepts/Modular/01_tripo/hair02.glb) · [조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/hair02.py). 실제 크레딧 차감량 미확인. 앞머리 중앙의 늘어난 면을 좁히고 양쪽 리본 다발을 뒷머리와 분리해 몸체에 맞췄다. 뒤쪽 V자 묶음과 다발의 층이 선명해졌다. 앞머리 끝이 원화보다 굵고 측면에서 뒷머리가 등에서 떨어져 보여 착의 후 여유 확인이 필요하다.
 
@@ -88,7 +88,7 @@ r02에서 등 쪽 다발만 높이별로 당기고 귀 주변의 굵은 끝을 �
 
 ## 이전 헤어 r01
 
-[헤어 조립본 r01](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Hair_r01.blend) · [조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/hair01.py) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/audit.json). 기본 몸체 r03 사본에서 [헤어 4면도](../../ArtSource/ArcherConcepts/Modular/00_reference/hair.png)와 [Tripo 헤어](../../ArtSource/ArcherConcepts/Modular/01_tripo/hair.glb)를 사용했다. 앞머리를 눈 위로 맞추고 양쪽 리본과 긴 다발을 어깨·몸통 밖으로 배치했다. 은회색 밑머리는 별도 메시다.
+헤어 조립본 r01(정리됨) · [조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/hair01.py) · [검사 기록](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/audit.json). 기본 몸체 r03 사본에서 [헤어 4면도](../../ArtSource/ArcherConcepts/Modular/00_reference/hair.png)와 [Tripo 헤어](../../ArtSource/ArcherConcepts/Modular/01_tripo/hair.glb)를 사용했다. 앞머리를 눈 위로 맞추고 양쪽 리본과 긴 다발을 어깨·몸통 밖으로 배치했다. 은회색 밑머리는 별도 메시다.
 
 [얼굴 정면](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/angle.png) · [앞](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/front.png) · [왼쪽](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/side.png) · [뒤](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/back.png) · [오른쪽](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/other.png) · [후면 사선](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/rear_angle.png) · [전신](../../ArtSource/ArcherConcepts/Modular/04_review/hair01/full.png)
 
@@ -106,7 +106,7 @@ r02에서 등 쪽 다발만 높이별로 당기고 귀 주변의 굵은 끝을 �
 
 ## 이전 성인형 r02
 
-[이전 작업본 r02](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Adult_r02.blend) · [재조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/adult02.py) · [표시 부위 확대](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/torso.png) · [전신](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/front.png) · [옆](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/side.png) · [뒤](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/back.png) · [얼굴](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/angle.png)
+이전 작업본 r02(정리됨) · [재조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/adult02.py) · [표시 부위 확대](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/torso.png) · [전신](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/front.png) · [옆](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/side.png) · [뒤](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/back.png) · [얼굴](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/adult02/angle.png)
 
 r01과 같은 원본에서 목을 29mm 늘리고 팔 폭을 줄였다. 오른쪽 화면의 팔을 높이 1.08m ±2mm에서 측정한 폭은 67.4→54.7mm, 1.19m에서는 62.8→55.6mm다. 손과 팔을 이어 붙이고 어깨·흉골·복부·골반을 다듬었다. 몸체에 남은 원본 사용자 지정 법선을 제거해 봉제선처럼 보이던 음영을 정리했다. 외음부 중앙선의 상단 범위·폭·색 대비를 줄였다. 피부 재질과 얼굴 원형은 유지했다.
 
@@ -114,9 +114,9 @@ r01과 같은 원본에서 목을 29mm 늘리고 팔 폭을 줄였다. 오른쪽
 
 ## 이전 성인형 r01
 
-[월드·아트 위키](../wiki/world-art.md) · [전달용 제작 기록과 사진 83장](../전달용/SilverArcher.html) · [제작 기준](../../.claude/skills/uplayground-character-production/SKILL.md)
+[월드·아트 위키](../wiki/world-art.md) · 전달용 제작 기록과 사진 83장 · [제작 기준](../../.claude/skills/uplayground-character-production/SKILL.md)
 
-이전 작업본은 [성인형 r01](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Adult_r01.blend)이다. 기존 착의본과 HTML은 이전 비교용으로 보존했다. 얼굴 인상이 다르다는 피드백에 따라 [재조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/adult.py)에서 Tripo 얼굴·몸체·손을 다시 반입했다. 이전 얼굴 폭 축소와 턱·눈·입 변형은 제외했다. 목을 몸체 쪽에서 연장하고 피팅복 재질을 제거했다. 맨발은 RedLancer의 Adult_Base_TPose_r08.blend에서 발만 추출해 궁수 체형에 맞췄다. 가슴과 유두, 외음부, 복부는 각각 셰이프 키로 조정한다. 얼굴과 몸에 옅은 혈색과 차가운 흰색, 부드러운 광택을 적용했다.
+이전 작업본은 성인형 r01(정리됨)이다. 기존 착의본과 HTML은 이전 비교용으로 보존했다. 얼굴 인상이 다르다는 피드백에 따라 [재조립 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/adult.py)에서 Tripo 얼굴·몸체·손을 다시 반입했다. 이전 얼굴 폭 축소와 턱·눈·입 변형은 제외했다. 목을 몸체 쪽에서 연장하고 피팅복 재질을 제거했다. 맨발은 RedLancer의 Adult_Base_TPose_r08.blend에서 발만 추출해 궁수 체형에 맞췄다. 가슴과 유두, 외음부, 복부는 각각 셰이프 키로 조정한다. 얼굴과 몸에 옅은 혈색과 차가운 흰색, 부드러운 광택을 적용했다.
 
 [원화](../../ArtSource/ArcherConcepts/00_reference/r001/colors/silver.png) · [얼굴 정면](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/head.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/angle.png) · [전신 정면](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/front.png) · [옆](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/side.png) · [뒤](../../ArtSource/ArcherConcepts/Modular/04_review/adult01/back.png)
 

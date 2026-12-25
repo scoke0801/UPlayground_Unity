@@ -1,0 +1,28 @@
+일과,활성,대피점,경유점,작업점간최대높이차,액터
+lake_fisher · 어부,False,0,0,0.36,어구 창고 곁 주민 · 어부
+lake_elder · 촌장,False,0,0,0.05,시작의 마을 · 촌장
+lake_seller · 생선상인,True,0,0,0.07,NPC_Gen_S01_F_01
+lake_seller_late · 생선상인,True,0,0,0.10,NPC_Gen_S02_M_01
+lake_net · 그물수리공,True,0,0,0.03,NPC_Gen_S02_F_01
+lake_net_east · 그물수리공,True,0,10,1.28,NPC_Gen_S01_M_01
+lake_ship · 선박수리공,True,1,0,0.00,NPC_Gen_S01_F_02
+lake_ship_north · 선박수리공,True,1,0,0.00,NPC_Gen_S02_M_02
+lake_host · 주막주인,True,0,0,0.02,NPC_Gen_S02_F_02
+lake_host_north · 주막주인,True,0,0,0.10,NPC_Gen_S01_M_02
+lake_cook · 요리사,True,0,0,0.11,NPC_Gen_S01_F_03
+lake_cook_late · 요리사,True,0,0,0.10,NPC_Gen_S02_M_03
+lake_porter · 운반인,True,0,0,0.01,NPC_Gen_S02_F_03
+lake_porter_east · 운반인,True,0,8,0.84,NPC_Gen_S01_F_04
+lake_guard · 경비,True,0,0,0.15,NPC_Gen_S05_M_02
+lake_guard_late · 경비,True,0,0,0.11,NPC_Gen_S05_M_03
+lake_aid · 구호소관리인,True,0,0,0.03,NPC_Gen_S02_M_04
+lake_shrine · 물신당관리인,True,0,0,0.05,NPC_Gen_S02_F_04
+lake_hall · 주민,True,0,0,0.06,NPC_Gen_S01_M_04
+lake_west · 주민,True,0,0,0.05,NPC_Gen_S01_F_05
+lake_lodger · 주민,True,0,2,0.42,NPC_Gen_S02_M_05
+lake_boatman · 어부,True,0,0,0.07,NPC_Gen_S02_F_05
+lake_boatman_north · 어부,True,0,9,0.30,NPC_Gen_S01_M_05
+lake_lodger_north · 주민,True,0,0,0.08,NPC_Gen_S01_F_06
+lake_dry · 주민,True,0,0,0.00,NPC_Gen_S02_M_06
+lake_net_market · 그물수리공,False,0,0,0.19,NPC_Gen_S02_F_06
+lake_net_hill · 그물수리공,True,0,6,0.09,NPC_Gen_S01_M_06

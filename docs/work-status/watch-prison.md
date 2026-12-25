@@ -6,9 +6,9 @@
 
 ## 제작 원본
 
-Astra 아티스트가 Blender MCP로 석재 줄눈, 박공 목구조, 슬레이트 지붕, 철문 경첩과 잠금쇠, 침구·식기·양동이·등롱을 제작했다. 메시 5개에 삼각형 24,784개다. 석회암, 가로결 참나무, 산화된 단조 철, 황마 직물을 정면 무광 조명으로 2×2 사분면에 배치한 알베도를 내장 ImageGen으로 생성했다. [Blender 원본](../../ArtSource/WatchPrison/WatchPrison.blend) · [제작 스크립트](../../ArtSource/WatchPrison/build.py) · [Unity FBX](../../Assets/08.Models/Environment/WatchPrison/WatchPrison.fbx) · [텍스처 아틀라스](../../Assets/08.Models/Environment/WatchPrison/PrisonSurfaces.png)
+Astra 아티스트가 Blender MCP로 석재 줄눈, 박공 목구조, 슬레이트 지붕, 철문 경첩과 잠금쇠, 침구·식기·양동이·등롱을 제작했다. 메시 5개에 삼각형 24,784개다. 석회암, 가로결 참나무, 산화된 단조 철, 황마 직물을 정면 무광 조명으로 2×2 사분면에 배치한 알베도를 내장 ImageGen으로 생성했다. Blender 원본 · 제작 스크립트 · [Unity FBX](../../Assets/08.Models/Environment/WatchPrison/WatchPrison.fbx) · [텍스처 아틀라스](../../Assets/08.Models/Environment/WatchPrison/PrisonSurfaces.png)
 
-[Blender 외관](../../ArtSource/WatchPrison/BlenderExterior.png) · [Blender 실내](../../ArtSource/WatchPrison/BlenderInterior.png)
+Blender 외관 · Blender 실내
 
 ## Unity 검증
 

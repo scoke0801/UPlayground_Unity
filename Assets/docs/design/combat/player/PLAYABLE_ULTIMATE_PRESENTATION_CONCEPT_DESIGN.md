@@ -18,7 +18,7 @@
 | [붉은 나무 정규 스토리 §6](../../content/red-tree/LAKE_OF_LIFE_RED_TREE_STORY_PLAN.md) | 사용 대상 12명과 인물별 등장·기여. H09 제외 |
 | [인물·생활 사건 기준 §2·§4](../../content/red-tree/LAKE_OF_LIFE_RED_TREE_R01_CAST.md) | 행동 모티프·과장 캐릭터화 방지. 말투·세부 성격은 잠정안 |
 | [기존 궁극기 폴더](../../../../10.Datas/Actor/Ultimate/) | Raon/Hwarin 전용 시퀀스 2종 존재. 이번 신규 대상에서 제외 |
-| [모션 재사용 조사](../../../../../docs/work-status/weapon-ultimate-presentation/MOTION_REUSE_REVIEW.md) | 기존 후보 탐색의 출발점. 대상 모델의 실제 적합성 판정과 구분 |
+| 모션 재사용 조사 | 기존 후보 탐색의 출발점. 대상 모델의 실제 적합성 판정과 구분 |
 
 ### 1.1 대상과 공용 실행 경로
 
@@ -220,7 +220,7 @@ AbilitySet 열은 `Assets/10.Datas/Ability/` 아래 폴더를 줄여 적었다. 
 | 5 | 설아·유라 | 실제 발사/좌우 타격과 궤적·음향의 위치·순서가 맞는가? |
 | 6 | 리안 | 기존 채찍 본/클립으로 비접촉 곡선→직선→회수가 성립하는가? |
 
-기존 컷인을 우선 대조·재사용한다. 각 절의 ‘전용 패널’은 캐릭터별 표시 리소스를 뜻하며 새 그림 제작이나 기존 그림 교체 지시가 아니다. [아린·묘령 최신 작화](../../../../../docs/work-status/weapon-ultimate-presentation/FRESH_ARIN_MYORYEONG.md)와 [얼굴 제작 기록](../../../../../docs/work-status/weapon-ultimate-presentation/IMAGE_PROMPTS.md), 실제 저장된 `Assets/04.Images/SkillCutIn/` 파일을 함께 확인한다. 외형은 오래된 R01 이미지 관찰보다 최신 사용자 피드백·제작본을 우선한다. 부족한 리소스와 실제 표시 연결은 별도 확인하며 이 문서의 표정 방향만으로 새 스타일 승인을 대신하지 않는다. 신규 Blender 클립은 기존 클립 재조합의 부족이 대상 모델에서 확인된 뒤 필요한 피니시만 artist에게 위임한다.
+기존 컷인을 우선 대조·재사용한다. 각 절의 ‘전용 패널’은 캐릭터별 표시 리소스를 뜻하며 새 그림 제작이나 기존 그림 교체 지시가 아니다. 아린·묘령 최신 작화와 [얼굴 제작 기록](../../../../../docs/work-status/weapon-ultimate-presentation/IMAGE_PROMPTS.md), 실제 저장된 `Assets/04.Images/SkillCutIn/` 파일을 함께 확인한다. 외형은 오래된 R01 이미지 관찰보다 최신 사용자 피드백·제작본을 우선한다. 부족한 리소스와 실제 표시 연결은 별도 확인하며 이 문서의 표정 방향만으로 새 스타일 승인을 대신하지 않는다. 신규 Blender 클립은 기존 클립 재조합의 부족이 대상 모델에서 확인된 뒤 필요한 피니시만 artist에게 위임한다.
 
 ## 5. 구현 후 사용자 확인 기준
 

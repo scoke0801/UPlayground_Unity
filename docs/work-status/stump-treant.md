@@ -18,7 +18,7 @@
 
 ## 2026-12-05 Unity 외형 임포트와 비교
 
-- 첫 임포트에서 자기 교차 폴리곤 8개가 폐기됐다. Blender에서 절단면을 하나의 경사 평면으로 정리하고 전체 메시를 삼각화한 다음 같은 FBX GUID로 재임포트했다. 최종 Unity 삼각형 수는 Blender와 같은 19,070개이며, 재임포트 이후 새 오류와 경고는 0건이다. lilToon 재질 7개, 1024×1024 sRGB 텍스처 2개, UV0·노멀, +Z 정면, Y=0 접지를 확인했다. [Unity 외형 프리팹](../../Assets/08.Models/Characters/StumpTreant/StumpTreant_Visual.prefab) · [FBX](../../Assets/08.Models/Characters/StumpTreant/StumpTreant.fbx) · [임포트 검사](evidence/stump-treant/unity-import-check.json)
+- 첫 임포트에서 자기 교차 폴리곤 8개가 폐기됐다. Blender에서 절단면을 하나의 경사 평면으로 정리하고 전체 메시를 삼각화한 다음 같은 FBX GUID로 재임포트했다. 최종 Unity 삼각형 수는 Blender와 같은 19,070개이며, 재임포트 이후 새 오류와 경고는 0건이다. lilToon 재질 7개, 1024×1024 sRGB 텍스처 2개, UV0·노멀, +Z 정면, Y=0 접지를 확인했다. [Unity 외형 프리팹](../../Assets/08.Models/Characters/Runtime/Monster/StumpTreant/StumpTreant_Visual.prefab) · [FBX](../../Assets/08.Models/Characters/Runtime/Monster/StumpTreant/StumpTreant.fbx) · [임포트 검사](evidence/stump-treant/unity-import-check.json)
 - Unity 격리 프리뷰에서 앞뒤와 일반 Ent를 함께 촬영했다. 새싹까지 포함한 트렌트 높이는 1.048m로, 같은 프리뷰의 일반 Ent 3.337m 대비 약 31%다. 밝은 나이테와 뿌리 발이 두 캐릭터의 높이 차이를 드러낸다. 실제 월드 배치와 TPS 플레이는 미수행이며, 필드 조명 아래서 눈과 나이테가 읽히는지는 사용자 테스트 대기다. 리깅·애니메이션·콜라이더·전투 데이터 저작은 미수행이다. [전면](evidence/stump-treant/unity-front.png) · [후면](evidence/stump-treant/unity-rear.png) · [Ent 비교](evidence/stump-treant/unity-ent-comparison.png)
 - 외형 폴더와 `.meta`를 Git에서 추적할 수 있게 폴더 예외를 추가했다. Unity용 FBX와 해시가 일치하는 임시 전달 FBX를 정리했다. 제작 원본, 텍스처와 화면 근거를 보존했다.
 

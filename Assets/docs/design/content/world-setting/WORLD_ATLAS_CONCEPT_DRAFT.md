@@ -139,7 +139,7 @@
 
 - [맵 등록과 기본 시작 맵](../../../../10.Datas/Map/MapConfigDatabase.asset)
 - [시나리오 미니맵 좌표 설정](../../../../10.Datas/World/ScenarioMaps/LakeOfLifeScenario/MinimapConfig.asset), [포털 선언](../../../../10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RegionInfo.asset)
-- [현재 저장된 시나리오 씬](../../01.Scenes/Scenario/LakeOfLifeScenario.unity)
+- 현재 저장된 시나리오 씬
 - 일반 오브젝트·상위 Transform 조사, 프리팹 배치 조사
 - 실제 자료 목록과 해시, 미니맵 축소 열람본
 - 개울 작업의 저장 캡처

@@ -4,11 +4,11 @@
 
 ## 후속 수정과 재검증
 
-- C를 375개에서 377개로 갱신했다. 최초 재생성에 따라 식생이 다시 적용된 것을 확인한 뒤, 16개 TerrainData의 기준본과 원래 저작 씬으로 복원했다. Unity에서 누락 진단의 두 배치만 기존 계층에 추가했다. 기존 375개 배치와 나무 1,260그루를 확인했다. [배치 복원 및 적용 로그](../../../output/WorldBuilder/P10/Streaming/placement-only.log)
+- C를 375개에서 377개로 갱신했다. 최초 재생성에 따라 식생이 다시 적용된 것을 확인한 뒤, 16개 TerrainData의 기준본과 원래 저작 씬으로 복원했다. Unity에서 누락 진단의 두 배치만 기존 계층에 추가했다. 기존 375개 배치와 나무 1,260그루를 확인했다. 배치 복원 및 적용 로그
 - C에 [Navigation Layout](../../../Assets/10.Datas/WorldBuilder/P10Regional/NavigationLayout.asset)을 저장했다. Ecology와 같은 KCC 프리팹, 실제 교량 게이트, 도로 체크포인트를 사용한다. 타일 내부 교량 링크는 공유 surface를 한 번 등록해 양쪽 끝점을 검증한다.
-- 첫 Bake에서 WB200과 WB500 사전 검사를 통과했다. 이후 교량 접근로의 `tile_2_2 → tile_1_2` AI 경로가 끊겨 WB700으로 중단됐다. 실제 도로 경계 교차 6회 중 공유 지점 1곳을 합쳐 5곳에 링크를 저작했다. 첫 Bake에서 생성한 16개 NavMesh를 사용한 재현에서 경계와 도로 체크포인트 133구간이 양방향으로 연결됐다. [첫 Bake 검증 결과](../../../output/WorldBuilder/P10/Streaming/first-bake-receipt.json) · [경계 진단](../../../output/WorldBuilder/P10/Streaming/seam-probe.txt)
-- 보존한 씬으로 다시 Bake해 Navigation을 통과한 뒤, 저장 씬 의존성 검사에서 Shader Graph의 임포트 전용 스크립트를 감지했다. 실제 C 의존성에서 미등록이던 패키지 경로 4개를 기존 예외 목록에 추가했다. [두 번째 Bake 검증 결과](../../../output/WorldBuilder/P10/Streaming/shadergraph-bake-receipt.json) · [패키지 의존성 목록](../../../output/WorldBuilder/P10/Streaming/editor-import-dependencies.txt)
-- **Bake·Editor 발행 통과.** Revision `8f2e7eec43b74997b36fe1906c1a654a`의 512m 청크 16개를 재개방하고 Terrain, Collider, NavMesh, 원경 프록시 및 인스턴스 ID를 검사했다. 명시 링크 6개와 자동 경계 링크 20개, 나무 1,260그루를 기록했다. C 전용 그룹의 catalog·씬 키 17개를 등록하고 Asset Database 모드로 확인했다. [발행 포인터](../../../Assets/WorldBuilder/Worlds/35c2ca802bd64575961ac7cda330ac91/Published/Manifest.json) · [Bake 로그](../../../output/WorldBuilder/P10/Streaming/followup-bake.log) · [청크와 의존성 목록](../../../output/WorldBuilder/P10/Streaming/catalog.txt)
+- 첫 Bake에서 WB200과 WB500 사전 검사를 통과했다. 이후 교량 접근로의 `tile_2_2 → tile_1_2` AI 경로가 끊겨 WB700으로 중단됐다. 실제 도로 경계 교차 6회 중 공유 지점 1곳을 합쳐 5곳에 링크를 저작했다. 첫 Bake에서 생성한 16개 NavMesh를 사용한 재현에서 경계와 도로 체크포인트 133구간이 양방향으로 연결됐다. 첫 Bake 검증 결과 · 경계 진단
+- 보존한 씬으로 다시 Bake해 Navigation을 통과한 뒤, 저장 씬 의존성 검사에서 Shader Graph의 임포트 전용 스크립트를 감지했다. 실제 C 의존성에서 미등록이던 패키지 경로 4개를 기존 예외 목록에 추가했다. 두 번째 Bake 검증 결과 · 패키지 의존성 목록
+- **Bake·Editor 발행 통과.** Revision `8f2e7eec43b74997b36fe1906c1a654a`의 512m 청크 16개를 재개방하고 Terrain, Collider, NavMesh, 원경 프록시 및 인스턴스 ID를 검사했다. 명시 링크 6개와 자동 경계 링크 20개, 나무 1,260그루를 기록했다. C 전용 그룹의 catalog·씬 키 17개를 등록하고 Asset Database 모드로 확인했다. [발행 포인터](../../../Assets/WorldBuilder/Worlds/35c2ca802bd64575961ac7cda330ac91/Published/Manifest.json) · Bake 로그 · 청크와 의존성 목록
 - 청크 씬에서 도로 3개는 `tile_0_0`, 교량은 `tile_1_2`, 강과 호수는 각각 `tile_2_2`, `tile_2_0`이 소유한다. 경계에 걸치는 객체는 catalog 의존성을 통해 소유 청크와 함께 준비된다.
 
 ## 발행본 Editor Play
@@ -21,11 +21,11 @@
 | Editor 프레임 시간 | 순방향 154표본의 p50/p95가 173.5/188.6ms, 역방향 163표본은 171.4/187.6ms다. 캡처와 계측이 포함된 Editor 표본이다. |
 | 성·강가 마을·호수 마을 전 구간과 표현 품질 | 사용자 테스트 대기. 초기 전 구간 자동 주행에는 연결된 DualSense의 스틱 입력이 섞였다. 실물 패드 입력을 격리하고 접근로·교량·경계의 기술 검증을 다시 수행했다. |
 
-[최종 Editor Play 로그](../../../output/WorldBuilder/P10/Streaming/drive.log) · [입력 격리 재현 로그](../../../output/WorldBuilder/P10/Streaming/drive-isolated-session.log) · [순방향 프레임](../../../output/WorldBuilder/P10/Streaming/drive-leg-1.csv) · [역방향 프레임](../../../output/WorldBuilder/P10/Streaming/drive-leg-2.csv) · [교량 접근 화면](../../../output/WorldBuilder/P10/Streaming/drive-leg-1-edge-1.png) · [재시도 전](../../../output/WorldBuilder/P10/Streaming/destination-pending.png) · [재시도 후](../../../output/WorldBuilder/P10/Streaming/destination-ready.png)
+최종 Editor Play 로그 · 입력 격리 재현 로그 · 순방향 프레임 · 역방향 프레임 · 교량 접근 화면 · 재시도 전 · 재시도 후
 
 Editor 검증을 다시 실행하려면 [C 검증 부트스트랩](../../../Assets/WorldBuilder/Worlds/35c2ca802bd64575961ac7cda330ac91/P10Bootstrap.unity)을 검증 세션 동안 씬 목록에 포함한다. Asset Database 모드에서 Boot를 실행하고 Title 준비 후 `UPlayGround.Editor.WorldBuilderP10PlayProbe.StartStreaming()`을 호출한다. 기본 검증은 교량과 경계 왕복 및 실패 복구를 실행하고 별도 저장 폴더를 사용한다. 전체 도로를 자동 추종할 때는 `fullLoop: true`를 사용한다. 회신에는 `T35 / 통과·실패·미수행 / 구간과 실제 증상 / 캡처 또는 로그`를 남긴다.
 
-최종 P07·P08 회귀 T17·T18은 2/2 통과했다. C 발행본 179개 파일, 원본 TerrainData 16개, P08 발행 관련 파일 410개, P09 상태 문서 및 씬 목록의 전후 지문이 일치했다. 기존 저장 파일 5개의 지문·크기·수정 시각과 실제 패드 활성 상태를 확인했다. 검증용 임시 씬 등록과 이번 작업에서 실패한 두 revision을 정리하고 Editor를 P08Authoring 단독 Edit Mode로 복원했다. Player와 Addressables 콘텐츠 빌드는 미수행이다. [최종 회귀 결과](../../../output/WorldBuilder/P10/Streaming/control-tests-followup.json)
+최종 P07·P08 회귀 T17·T18은 2/2 통과했다. C 발행본 179개 파일, 원본 TerrainData 16개, P08 발행 관련 파일 410개, P09 상태 문서 및 씬 목록의 전후 지문이 일치했다. 기존 저장 파일 5개의 지문·크기·수정 시각과 실제 패드 활성 상태를 확인했다. 검증용 임시 씬 등록과 이번 작업에서 실패한 두 revision을 정리하고 Editor를 P08Authoring 단독 Edit Mode로 복원했다. Player와 Addressables 콘텐츠 빌드는 미수행이다. 최종 회귀 결과
 
 ## 복사용 검증 프롬프트
 
@@ -53,10 +53,10 @@ UPlayground의 WorldBuilder P10 C 월드(GUID 35c2ca802bd64575961ac7cda330ac91)�
 | WB500 C Navigation Layout | 실패 | C GUID에 연결할 저장된 Navigation Layout이 없다. C 원본 교량 좌표와 세 POI를 넣은 검사용 Layout을 별도로 저장해 같은 검사 메서드를 실행했다. 교량 양쪽 표면이 같아 거절됐다. |
 | 교량 양끝 표면 | 재현 | 시작 XZ (993.107, 1253.469), 도착 XZ (1018.911, 1234.544). 512m 타일 계약에서 양끝 모두 `tile_1_2`다. 필수 도로 두 구간이 이 교량을 사용한다. |
 | C 청크 Bake·발행, C Play 스트리밍 | 미수행 | C 사전 검사를 통과해야 진행할 수 있다. C 발행 포인터가 없음을 Editor에서 확인했다. 런타임 횡단·해제·재시도와 프레임 타임은 미계측이다. |
-| 기존 P07·P08 회귀 | 통과 2/2 | 동일 Editor의 T17·T18에서 기존 월드의 KCC 교량·동굴 횡단, 청크 지연·실패·재시도 및 링크 복구를 확인했다. [Test Runner 실행 원문](../../../output/WorldBuilder/P10/Streaming/control-tests.json) |
+| 기존 P07·P08 회귀 | 통과 2/2 | 동일 Editor의 T17·T18에서 기존 월드의 KCC 교량·동굴 횡단, 청크 지연·실패·재시도 및 링크 복구를 확인했다. Test Runner 실행 원문 |
 | T35 표현 품질·실조작 | 사용자 테스트 대기 | 식생·그래픽 품질과 스트리밍 팝인 체감은 수동 검수 항목이다. |
 
-[Bake 사전 검사 원문](../../../output/WorldBuilder/P10/Streaming/preflight-report.json) · [배치 ID 차이](../../../output/WorldBuilder/P10/Streaming/placement-id-diagnostic.txt) · [교량 Layout 재현 결과](../../../output/WorldBuilder/P10/Streaming/navigation-layout-diagnostic.json)
+Bake 사전 검사 원문 · 배치 ID 차이 · 교량 Layout 재현 결과
 
 Editor 범위에서 다음 단계는 배치 생성·검증 입력의 차이를 해소하고, 같은 타일 안의 교량 게이트를 Bake·런타임 계약에 맞추는 작업이다. 실제 C 청크 횡단은 이 사전 검사와 Editor 발행 후 검증한다. 이번 검사에서 Player와 Addressables 빌드는 실행하지 않았다.
 

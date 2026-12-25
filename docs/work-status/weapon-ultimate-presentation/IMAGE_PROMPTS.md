@@ -4,7 +4,7 @@
 
 부드러운 정면 버전이 궁극기에 어울리지 않는다는 사용자 피드백을 받아 두 장을 다시 제작했다. 중립 표정과 미소를 제거하고 공격 직전 집중·기합, 대각선 어깨와 몸통 회전, 머리카락·옷·장신구의 흐름으로 전투 동세를 표현했다. 얼굴의 원본 비율과 부드러운 셀 채색은 유지하도록 요청했다. **현재 적용본은 이 버전이며 아래 부드러운 정면 버전은 대체됐다. 미술 인수는 사용자 테스트 대기다.**
 
-- 내장 ImageGen 사용. 참조는 이전과 같은 원본 모델 기반 전신 초상화·라온 얼굴 아이콘·화린 현재 Serious 초상화다. [실제 최종 프롬프트](COMBAT_REMAKE_PROMPTS.md).
+- 내장 ImageGen 사용. 참조는 이전과 같은 원본 모델 기반 전신 초상화·라온 얼굴 아이콘·화린 현재 Serious 초상화다. 실제 최종 프롬프트.
 - 기존 `Assets/04.Images/SkillCutIn/CutIn_Raon.png` 및 `CutIn_Hwarin.png`에 교체. `.meta`/GUID 보존.
 - Raon: 1536×1024 RGBA, 1,769,630 bytes, SHA256 `1A35ED5382C2A9DDFBBFA52D2B8A4B71255CAB200C4DCF05A7FF5D0021561BA4`.
 - Hwarin: 1536×1024 RGBA, 1,974,667 bytes, SHA256 `D11E13DE33821B2436403B1F509BAA3BB3C82DFB13666E45B55EF160DB2518A5`.
@@ -22,7 +22,7 @@
 - 경로: 기존 `Assets/04.Images/SkillCutIn/CutIn_Raon.png`, `CutIn_Hwarin.png`를 교체하고 `.meta`/GUID를 유지했다. 원본 PNG와 생성 원본은 보존했다.
 - Raon: 1536×1024 RGBA, 1,419,943 bytes, SHA256 `6E256C1B971710B0C3B3EEDF47AA9E541E763257151653A1C9C3F58573587E53`.
 - Hwarin: 1536×1024 RGBA, 1,516,085 bytes, SHA256 `589FEB6B1B35C12F9A65594BAF87B47540598F10F5A68C5B19B8BDC7A9CDA52E`.
-- 생성 원본: `C:/Users/scoke/.codex/generated_images/01a1d999-d952-7843-99cd-386859388205/`. Raon=`exec-5a632c83-5c66-49db-b356-aa1609cd556f.png`, Hwarin=`exec-48602b42-c3fd-4aed-b394-91a4565a85d6.png`. [최종 프롬프트](SOFT_REMAKE_PROMPTS.md).
+- 생성 원본: `C:/Users/scoke/.codex/generated_images/01a1d999-d952-7843-99cd-386859388205/`. Raon=`exec-5a632c83-5c66-49db-b356-aa1609cd556f.png`, Hwarin=`exec-48602b42-c3fd-4aed-b394-91a4565a85d6.png`. 최종 프롬프트.
 - 이전 PNG 보존: [Raon](art-before-soft-remake/CutIn_Raon.png), [Hwarin](art-before-soft-remake/CutIn_Hwarin.png), 합계 3,631,492 bytes. Git 추적 밖 아트이므로 임시 파일로 삭제하지 않는다.
 - 검증: PNG 두 장의 32비트 알파·투명 모서리 확인. 열린 Unity에서 강제 재임포트 후 Sprite 로드2/2, 크기1536×1024, alphaIsTransparency=true, mipmap=false, PlayerCharacterDefinition의 ultimateFaceSprite 일치2/2 확인. 코드 변경 없이 이미지 교체만 수행해 C# 테스트·빌드는 실행하지 않았다.
 - 사용자 확인 SR01: 라온/화린 초상화와 새 컷인을 비교해 눈매·얼굴·의상 일치를 확인한다. SR02: 기존 플레이 환경에서 각 캐릭터 궁극기를 실행해 얼굴 식별, 뿔/머리 잘림, 배경 테두리, 반복 시 인상을 확인한다. 둘 다 사용자 테스트 대기. 회신: `ID / 통과·실패·미수행 / 실제 결과 / 화면(필요 시)`.

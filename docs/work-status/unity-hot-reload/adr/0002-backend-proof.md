@@ -27,5 +27,5 @@ Mono.Cecil 0.11.5는 반입하지 않고 프로젝트 기존 `com.unity.nuget.mo
 
 ## G1 결과
 
-`G1BackendProofTests` 7/7 PASS(2회, 의존성 교체 전후). 증거: [evidence/G1/probe-result.json](../evidence/G1/probe-result.json).
+`G1BackendProofTests` 7/7 PASS(2회, 의존성 교체 전후). 증거: evidence/G1/probe-result.json.
 T01 private 필드 연속(2→12→원복 13), T02 static 저장소 공유·cctor 1회, T03 Vector3/float/bool/string/참조/property 반환, T04 overload·nested·private helper, T08 캐시 delegate 5회 교체+hook 1개, Play Mode에서 Unity가 직접 호출하는 `Update`와 private helper 새 본문·InstanceID 유지·원복, 실패한 교체는 직전 본문 유지.

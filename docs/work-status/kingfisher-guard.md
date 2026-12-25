@@ -6,9 +6,9 @@
 
 [제작 스킬의 몸체 리그 재사용과 의상 스키닝](../../.claude/skills/uplayground-character-production/references/production.md#기본-몸체-리그-재사용과-의상-스키닝) 및 [Tripo 리깅과 필드 검수](../../.claude/skills/uplayground-character-production/references/review.md#tripo-리깅과-필드-검수)에 반영했다. Unity 플레이용 프리팹의 기본 자세에서 왼쪽 상완 본부터 아래팔 본을 거쳐 손 본까지의 거리 합은 금휘 44.4, 단홍 45.5, 월영 41.2, 여화 42.6, 봄 48.3, 은설 50.0, 묵화 39.0cm였다. 체형에 따라 소매 길이와 바인딩을 다시 확인한다. 이번 대조는 본 위치를 측정한 것으로 7명의 의상 교환 실험은 미수행이다.
 
-[세 리그 비교 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-Tripo-Comparison.mp4) · [종아리와 손 확대](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Details.jpg) · [자동 리깅 프리팹](../../Assets/08.Models/Characters/KingfisherGuard/TripoReview/GeumhwiTripo.prefab) · [파지 보정 프리팹](../../Assets/08.Models/Characters/KingfisherGuard/TripoReview/GeumhwiTripoGrip.prefab)
+[세 리그 비교 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-Tripo-Comparison.mp4) · [종아리와 손 확대](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Details.jpg) · [자동 리깅 프리팹](../../Assets/08.Models/Characters/Production/Player/Geumhwi/TripoReview/GeumhwiTripo.prefab) · [파지 보정 프리팹](../../Assets/08.Models/Characters/Production/Player/Geumhwi/TripoReview/GeumhwiTripoGrip.prefab)
 
-승인된 r16 FreeBody 사본(31,800삼각형, 1,535,788바이트)만 전송했다. Tripo Unity 이족 리깅 작업 `01a2a2ba-d188-7c30-afea-a1bb85d1ebb4`에서 받은 [원본 GLB](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Rig.glb)의 67본을 사용했다. 원점 이동 후 최근접 정점 거리 최대 0.119mm로 가중치를 전사했다. r16의 장비 쥔 손 형태, 원래 재질·의상 가중치와 소켓·보조 본 18개를 재사용했다. [조립](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/assemble.py) · [보정](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/correct.py)
+승인된 r16 FreeBody 사본(31,800삼각형, 1,535,788바이트)만 전송했다. Tripo Unity 이족 리깅 작업 `01a2a2ba-d188-7c30-afea-a1bb85d1ebb4`에서 받은 [원본 GLB](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Rig.glb)의 67본을 사용했다. 원점 이동 후 최근접 정점 거리 최대 0.119mm로 가중치를 전사했다. r16의 장비 쥔 손 형태, 원래 재질·의상 가중치와 소켓·보조 본 18개를 재사용했다. 조립 · 보정
 
 Unity 프리뷰에서 A는 기존 r16, B는 Tripo 몸체, C는 같은 Tripo 몸체에서 반대 다리 가중치가 있던 정점 74개를 바로잡고 손 정점 2,667개를 장비 파지 자세로 고정했다. 세 버전 모두 착의 렌더러 24개만 표시하고 추가 피부 레이어와 물리를 제외했다. Avatar 3개 유효, 각각 52본 매핑, 메시·재질·본 누락 0건. humanScale은 A 0.9458, B·C 0.9580이다. 같은 시점 400장씩 촬영하고 확대 재생을 붙인 1920×920, 30fps 영상의 590프레임을 디코딩해 세 칸의 빈 화면 0건을 확인했다.
 
@@ -16,7 +16,7 @@ B는 종아리가 반대 다리 쪽으로 늘어나며 방어 시 오른손이 �
 
 ### 필드 비교
 
-[RiverBasin4km 플레이 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-Field.mp4) · [입력](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/inputs.json) · [C 연결](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldRigC.cs.txt) · [촬영](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldCapture.cs.txt) · [A 기록](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldAR/frames.txt) · [C 기록](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldC/frames.txt)
+[RiverBasin4km 플레이 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-Field.mp4) · [입력](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/inputs.json) · C 연결 · 촬영 · [A 기록](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldAR/frames.txt) · [C 기록](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/FieldC/frames.txt)
 
 격리 세션 `20261223_225252_500`에서 아린으로 시작해 금휘를 임시 등록했다. C는 정식 플레이용 모델의 런타임 사본에 보정본 Avatar·본·메시를 연결했다. 검방패를 든 두 실행의 동작 시작을 맞췄다. 출발 위치와 카메라 거리는 다르다. A 273장, C 270장의 이동 시작부터 전투 대기 종료까지 발 IK와 물리 3개가 활성 상태였다. 원본 평균 13.6·13.5fps, 편집본 30fps 726장으로 마지막 두 구간은 절반 속도다.
 
@@ -24,7 +24,7 @@ B는 종아리가 반대 다리 쪽으로 늘어나며 방어 시 오른손이 �
 
 두 실행에서 각각 공격 두 번 모두 `MainWeapon` 그룹 누락으로 판정이 중단됐다. 정식 모델 프리팹 하위 CombatHitbox 0개, 과거 묘령 검사용은 2개다. 정상 영입 경로 재현과 적 접촉·피해 미확인. 시작 시 Terrain_1_4 나무 ID 오류도 기록됐다. 격리 Play 종료 확인. 다른 작업의 발 보정 코드 변경 이후 재검증 및 조작감은 사용자 테스트 대기다.
 
-[기존 r16 기준 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-r16.mp4) · [동작별 화면](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/frames.jpg) · [Unity 촬영 조건](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/CaptureA.cs.txt)
+[기존 r16 기준 영상](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/Geumhwi-r16.mp4) · [동작별 화면](../../ArtSource/KingfisherGuard/Modular/04_review/tripo-r16/frames.jpg) · Unity 촬영 조건
 
 Unity 프리뷰에서 r16의 대기·걷기·달리기·방어·베기를 촬영했다. 좌측 전신과 우측 상체 확대는 같은 기존 리그다. 의상 물리를 끄고 베기와 방어의 절반 속도 구간을 포함했다. 1600×1000, 30fps, 400프레임을 재디코딩했다.
 
@@ -60,11 +60,11 @@ Unity 프리뷰에서 r16의 대기·걷기·달리기·방어·베기를 촬영
 | 용도 | SHA-256 |
 |---|---|
 | [Blender 작업 정본](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Rig_r16.blend) | `cb3615bdb50b69b20a64f2f1a824f93196c5dfa4fac1371e68c573d814e5d57b` |
-| [Unity Humanoid FBX](../../Assets/08.Models/Characters/KingfisherGuard/R16/Guard.fbx) | `24a88407449c3a7154971237b4ede81abac89ac103d666db55b35af57747fa3f` |
-| [Unity 모델 정본](../../Assets/08.Models/Characters/KingfisherGuard/R16/Geumhwi.prefab) | `fa491b9dd8f835acc6d534d1820ee1cb130cc6328f1ac7ba3d0146ca39e9fa57` |
-| [묘령 정의의 격리 TPS 검사용 프리팹](../../Assets/08.Models/Characters/KingfisherGuard/R16/Review_MyoRyeong_R16.prefab) | `5032dc4352e305192069461748eb70e7d5be8d1ee25d8e76c321bc51651a27a0` |
+| [Unity Humanoid FBX](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Model/Guard.fbx) | `24a88407449c3a7154971237b4ede81abac89ac103d666db55b35af57747fa3f` |
+| [Unity 모델 정본](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Model/Geumhwi.prefab) | `fa491b9dd8f835acc6d534d1820ee1cb130cc6328f1ac7ba3d0146ca39e9fa57` |
+| [묘령 정의의 격리 TPS 검사용 프리팹](../../Assets/08.Models/Characters/Production/Player/Geumhwi/R16/Review_MyoRyeong_R16.prefab) | `5032dc4352e305192069461748eb70e7d5be8d1ee25d8e76c321bc51651a27a0` |
 
-[R16 재질](../../Assets/08.Models/Characters/KingfisherGuard/R16/)은 [R15의 베이크 색상 맵 10장](../../Assets/08.Models/Characters/KingfisherGuard/R15/)을 참조한다. 두 폴더와 Unity `.meta`를 함께 보존한다. r14는 정지 외형·재질 기준, r15는 첫 Humanoid 비교본이다. 기존 생성·베이크 스크립트는 원래 경로에 덮어쓰므로 재사용 전에 출력 경로를 새 사본으로 바꾼다.
+[R16 재질](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Model/)은 [R15의 베이크 색상 맵 10장](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Materials/)을 참조한다. 두 폴더와 Unity `.meta`를 함께 보존한다. r14는 정지 외형·재질 기준, r15는 첫 Humanoid 비교본이다. 기존 생성·베이크 스크립트는 원래 경로에 덮어쓰므로 재사용 전에 출력 경로를 새 사본으로 바꾼다.
 
 [비교 사진과 측정표](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/index.html) · [검방패 공용 모션 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/Guard16.mp4) · [격리 TPS 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/TPS16.mp4)
 
@@ -89,30 +89,30 @@ r13의 24개 메시를 그대로 사용했다. 표시 76,766삼각형, 가려진
 
 ## r16 툰 셰이딩과 변형 개선 기록
 
-r14와 r15를 보존했다. 장비 포함 표시 76,766삼각형, humanScale 0.9458019다. [리그 생성기](../../ArtSource/KingfisherGuard/Modular/02_blender/rig16.py)는 r15 사본을 재구성하고 편 손을 r14에서 읽는다.
+r14와 r15를 보존했다. 장비 포함 표시 76,766삼각형, humanScale 0.9458019다. 리그 생성기는 r15 사본을 재구성하고 편 손을 r14에서 읽는다.
 
-- [재질과 보조 본 물리 설정](../../ArtSource/KingfisherGuard/Modular/02_blender/Toon16.cs.txt)은 r15 베이크 맵을 공유한다. lilToon 14개, 외곽선 적용 6개다. 피부, 머리와 옷, 금속의 명암 경계와 가장자리 빛을 달리했다. 머리·옷자락·소매에 MagicaCloth 3개와 가슴·양쪽 다리 충돌체 5개를 구성했다. 기본 Body는 파지 고정이고 FreeBody는 맨손용으로 비활성이다. 대체 몸체가 포함돼 파일과 메모리 비용은 늘었다.
-- [프리뷰 촬영](../../ArtSource/KingfisherGuard/Modular/02_blender/Capture16.cs.txt)과 [변형면 검사](../../ArtSource/KingfisherGuard/Modular/02_blender/audit16.py)를 순서대로 실행했다. 묘령과 동일한 5클립, 242프레임, 물리와 IK 끔. [교차 검사](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/intersection.csv)에서 부츠와 뒤 옷자락 최대 좌우 60·55→0·0쌍, 머리와 몸체 880→694쌍이다. 694쌍은 r14 정지 자세에서도 확인한 앞머리와 두피 부근의 교차다. 몸체와 의상은 평균 370→209쌍, 최대 770→619쌍이다. F195 공격 회수에서 팔·소매와 치맛단의 교차가 남았다. 검날과 몸체·방패, 양손 손잡이와 몸체, 머리와 의상의 교차는 0쌍을 유지했다.
+- 재질과 보조 본 물리 설정은 r15 베이크 맵을 공유한다. lilToon 14개, 외곽선 적용 6개다. 피부, 머리와 옷, 금속의 명암 경계와 가장자리 빛을 달리했다. 머리·옷자락·소매에 MagicaCloth 3개와 가슴·양쪽 다리 충돌체 5개를 구성했다. 기본 Body는 파지 고정이고 FreeBody는 맨손용으로 비활성이다. 대체 몸체가 포함돼 파일과 메모리 비용은 늘었다.
+- 프리뷰 촬영과 [변형면 검사](../../ArtSource/KingfisherGuard/Modular/02_blender/audit16.py)를 순서대로 실행했다. 묘령과 동일한 5클립, 242프레임, 물리와 IK 끔. [교차 검사](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/intersection.csv)에서 부츠와 뒤 옷자락 최대 좌우 60·55→0·0쌍, 머리와 몸체 880→694쌍이다. 694쌍은 r14 정지 자세에서도 확인한 앞머리와 두피 부근의 교차다. 몸체와 의상은 평균 370→209쌍, 최대 770→619쌍이다. F195 공격 회수에서 팔·소매와 치맛단의 교차가 남았다. 검날과 몸체·방패, 양손 손잡이와 몸체, 머리와 의상의 교차는 0쌍을 유지했다.
 
 ### r16 격리 TPS 검증
 
 [실제 플레이 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/TPS16.mp4) · [이동 로그](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/armed/frames.txt) · [공격·중단 로그](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/active/frames.txt) · [맨손 변형](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r16/digits.csv)
 
-격리 세션 `20261221_184353_155`의 RiverBasin4km에서 아린으로 시작했다. [검사용 조립](../../ArtSource/KingfisherGuard/Modular/02_blender/Bind16.cs.txt)과 [임시 등록](../../ArtSource/KingfisherGuard/Modular/02_blender/Wear16.cs.txt)으로 묘령의 정의를 사용했다. 시작 파티와 HUD 초상화, 정식 모델 주소, 무기 및 캐릭터 데이터는 변경하지 않았다. 검사용 모델에는 채집 도구·글라이더·전용 잔상이나 VFX를 이식하지 않았다.
+격리 세션 `20261221_184353_155`의 RiverBasin4km에서 아린으로 시작했다. 검사용 조립과 임시 등록으로 묘령의 정의를 사용했다. 시작 파티와 HUD 초상화, 정식 모델 주소, 무기 및 캐릭터 데이터는 변경하지 않았다. 검사용 모델에는 채집 도구·글라이더·전용 잔상이나 VFX를 이식하지 않았다.
 
 - 첫 입력에서 MainWeapon 그룹 누락으로 공격 2회 판정이 중단됐다. 검날과 방패를 기준으로 소켓 좌표계의 BoxCollider를 생성하고 CombatHitboxSet을 갱신했다. 일반 공격, 공격 중 방어 전환과 복귀, 검방패 달리기 2.63초·걷기 2.43초 재검사에서 새 오류·경고 0건이다. 공격 F248·249와 F288에 판정 활성, F290 방어, F302 대기 전환을 관측했다. 적 접촉과 피해량은 미검증이다.
 - TPS 영상은 원본 370프레임의 시각을 따라 재생 시간을 맞춘 두 구간이다. 평균 17.7·20.3fps를 30fps로 인코딩했다. 세 MagicaCloth의 실행과 유효성, FootIK 활성 및 강제 중지 해제를 확인했다. 걷기 F197 한쪽 신발 최저점은 모델 원점 아래 56.7mm다. 지면 침투 깊이와 발 미끄러짐은 추가 측정이 필요하다. 비활성 FreeBody에서 손가락 30본을 각각 12도 회전해 변형을 확인했다. 장비 해제와 맨손 메시 자동 교체는 미연결이다. 실제 조작감은 사용자 테스트 대기다.
 
 ## r15 Humanoid 동작 비교본
 
-[비교 사진과 판정표](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/index.html) · [30fps 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/Guard15.mp4) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Rig_r15.blend) · [Unity 프리팹](../../Assets/08.Models/Characters/KingfisherGuard/R15/PlayerModel_KingfisherGuard.prefab) · [FBX](../../Assets/08.Models/Characters/KingfisherGuard/R15/Guard.fbx)
+[비교 사진과 판정표](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/index.html) · [30fps 영상](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/Guard15.mp4) · Blender(정리됨) · [Unity 프리팹](../../Assets/08.Models/Characters/Production/Player/Geumhwi/R15/PlayerModel_KingfisherGuard.prefab) · [FBX](../../Assets/08.Models/Characters/Production/Player/Geumhwi/R15/Guard.fbx)
 
 r15 제작 당시 r14 원본의 SHA-256을 대조했다. r15 Blender SHA-256은 `830e70f58f10807e0db58729c32bbfdc5b1027228ce543e7439a7dfdbb6aeef2`, FBX는 `778c52d751f786a2fa7af2e9016896bd99331ef5d6ff348788694a24d3de7ee4`다. ArtSource와 Assets/08.Models는 로컬 Git 제외 경로다.
 
 - r14 마스크와 손 키를 보존한 사본에서 T 자세로 변경했다. FBX에는 마스크와 파지를 적용했다. Unity 프리팹에서 76,766삼각형, Avatar 유효, humanScale 0.9458019, 52본 매핑을 확인했다. 눈과 턱은 제외했다. 손가락은 양손 30본을 매핑했고 장비 파지를 유지하도록 손에 고정 스키닝했다. 개별 손가락 변형과 장비 해제는 미지원이다. 머리·뒤 옷자락·소매 보조 본 10개, SwordSocket과 ShieldSocket을 포함한다. 베이크한 색상 맵 10개와 URP Lit 20개를 적용했다. 광택과 금속도는 근사했다.
 - 실제 플레이어는 `Assets/03.Prefabs/Actor/Player/Player.prefab`, 검방패 기준은 `Models/PlayerModel_MyoRyeong.prefab`과 Sword_005·Shield_005다. 묘령 정의의 무기 2, AbilitySet_PlayerSwordShieldAttackData, GA_PlayerSwordShieldAttackData_Light_00, SwordShield.Light.00, Humanoid_SwordShield_Attack_1, Frank_RPG_Warrior_Combo01_1 순서다. 프리뷰에서만 묘령에게 같은 r15 장비를 맞췄다. 기존 모델과 무기, 공용 클립과 데이터는 보존했다.
 - Unity 프리뷰에서 대기, 걷기·달리기 각 2주기, 방어, 일반 1타, 대기 순으로 242프레임을 캡처했다. [변형면 교차](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/intersection.csv) 검사에서 F120 머리와 의상 2,327→0쌍, F160 검날과 몸체 432→0쌍, F196 검날과 방패 27→0쌍이다. 몸체와 의상 F195 최대 770쌍, 머리와 몸체 F113·135 최대 880쌍, 왼쪽 부츠와 옷자락 F187 최대 60쌍이 남는다. 내부 면과 경계 포함 수치다. [관절과 궤적](../../ArtSource/KingfisherGuard/Modular/04_review/rig-r15/metrics.json)에서 스케일 보정 후 검 손 위치 차이는 F194 최대 145.4mm다. 판정 구간 0.4216763~0.5058083초 안에 F193 검 끝 최고 속도 표본이 있다.
-- 재현은 [베이크](../../ArtSource/KingfisherGuard/Modular/02_blender/bake15.py)를 r15 초기 사본에 실행한 뒤 [리그 생성](../../ArtSource/KingfisherGuard/Modular/02_blender/rig15.py), 새 FBX의 Humanoid 임포트와 Avatar15.cs.txt, Prefab15.cs.txt, [Capture15.cs.txt](../../ArtSource/KingfisherGuard/Modular/02_blender/Capture15.cs.txt), audit15.py, metrics15.py, report15.py 순서다. 리그 생성 시 r14에서 사본을 다시 쓰므로 추가 수정본을 보존한다. 촬영 중간 메시 파일은 정리했다.
+- 재현은 베이크를 r15 초기 사본에 실행한 뒤 리그 생성, 새 FBX의 Humanoid 임포트와 Avatar15.cs.txt, Prefab15.cs.txt, Capture15.cs.txt, audit15.py, metrics15.py, report15.py 순서다. 리그 생성 시 r14에서 사본을 다시 쓰므로 추가 수정본을 보존한다. 촬영 중간 메시 파일은 정리했다.
 
 ## 다음 세션 요청문
 
@@ -156,13 +156,13 @@ r11 파일과 기본 정점을 보존했다. 오른손은 [검](../../ArtSource/
 
 ## 착의 보완 r11 · 이전 비교본
 
-[전후 비교와 착의 렌더 15장](../../ArtSource/KingfisherGuard/Modular/04_review/dressed-r11/index.html) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Dressed_r11.blend) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/dress11.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/dressed-r11/audit.json)
+[전후 비교와 착의 렌더 15장](../../ArtSource/KingfisherGuard/Modular/04_review/dressed-r11/index.html) · Blender(정리됨) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/dress11.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/dressed-r11/audit.json)
 
 몸체 r09와 착의 r10 파일의 해시를 유지했다. 허리와 겨드랑이 안쪽 면을 정리하고 의상·안감의 여유를 조정했다. 금테 목깃과 매듭을 다시 만들고 금화 술 귀걸이를 추가했다. 재개방 후 기존 Boots·Skirt 마스크를 적용한 정지 자세에서 몸체와 의상 8개 부품의 교차 면 쌍이 2,144건에서 0건으로 줄었다. 귀걸이의 귓불 접촉과 매듭의 목깃 접촉은 별도다. 검·방패 조립, 리깅 후 관통과 Unity 동작 검증은 남아 있다.
 
 ## 첫 착의 r10 · 이전 비교본
 
-[정본 원화와 착의 렌더 11장](../../ArtSource/KingfisherGuard/Modular/04_review/dressed-r10/index.html) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Dressed_r10.blend) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/dress10.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/dressed-r10/audit.json)
+[정본 원화와 착의 렌더 11장](../../ArtSource/KingfisherGuard/Modular/04_review/dressed-r10/index.html) · Blender(정리됨) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/dress10.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/dressed-r10/audit.json)
 
 몸체 정본 r09를 별도로 보존했다. Tripo 의상과 부츠를 맞추고 목끈 두 개와 치마 안감을 만들었다. 착의본의 Boots·Skirt 마스크는 해제할 수 있다. 재개방 후 몸체·헤어·속머리 정점 일치, 두 밑창 높이 0, 외부 헤어와 의상 본체 교차 0건을 확인했다. 마스크 적용 후 몸체와 의상 본체 교차 2,125면 쌍, 안감 19면 쌍이 남았다. 목깃·소매 등 교차 정리와 귀걸이·검·방패 조립, 리깅·Unity 동작 검증은 남아 있다.
 
@@ -176,43 +176,43 @@ r08의 속머리만 수정했다. 최하단이 13mm 내려갔고 양쪽에 굵�
 
 ## 귀 뒤 속머리 r08 · 이전 비교본
 
-[전후 비교 5쌍](../../ArtSource/KingfisherGuard/Modular/04_review/base-r08/index.html) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Base_r08.blend) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit08.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/base-r08/audit.json)
+[전후 비교 5쌍](../../ArtSource/KingfisherGuard/Modular/04_review/base-r08/index.html) · Blender(정리됨) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit08.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/base-r08/audit.json)
 
 양쪽 귀 뒤에서 목덜미까지 두피를 따라 속머리 Nape를 추가해 hair에 연결했다. 재개방 후 r07 몸체와 헤어의 정점 및 변환 행렬이 그대로임을 확인했다. 정지 자세에서 측면과 사선을 확인했다. 기존 장식과 리본은 유지했다. 리깅 후 동작은 미검증.
 
 ## 헤어 재생성 r07 · 이전 비교본
 
-[헤어 4면도](../../ArtSource/KingfisherGuard/Modular/00_reference/hair-r07/sheet.png) · [Tripo 기록](../../ArtSource/KingfisherGuard/Modular/01_tripo/hairb-generation.json) · [헤어 GLB](../../ArtSource/KingfisherGuard/Modular/01_tripo/hairb.glb) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit07.py) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Base_r07.blend) · [전후 비교 10쌍](../../ArtSource/KingfisherGuard/Modular/04_review/base-r07/index.html) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/base-r07/audit.json)
+[헤어 4면도](../../ArtSource/KingfisherGuard/Modular/00_reference/hair-r07/sheet.png) · [Tripo 기록](../../ArtSource/KingfisherGuard/Modular/01_tripo/hairb-generation.json) · [헤어 GLB](../../ArtSource/KingfisherGuard/Modular/01_tripo/hairb.glb) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit07.py) · Blender(정리됨) · [전후 비교 10쌍](../../ArtSource/KingfisherGuard/Modular/04_review/base-r07/index.html) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/base-r07/audit.json)
 
 새 4방향 입력으로 Tripo Nexus에서 헤어 1종을 다시 생성했다. r06 몸체에 균일 배율과 회전·이동만 적용한 헤어를 조립했다. 재개방 후 몸체 50,553개와 헤어 47,545개 정점이 각각 입력과 일치했다. 정지 자세에서 높이 1.37m 아래 몸체와 머리카락 교차 0건. 측면 금화가 두 줄이며 리본 안쪽에 검은 얼룩이 남았다. 착의·리깅·Unity 동작은 미검증.
 
 ## 양손 방향 r06 · 이전 비교본
 
-[수정 전후 18장](../../ArtSource/KingfisherGuard/Modular/04_review/base-r06/index.html) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Base_r06.blend) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit06.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/base-r06/audit.json)
+[수정 전후 18장](../../ArtSource/KingfisherGuard/Modular/04_review/base-r06/index.html) · Blender(정리됨) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit06.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/base-r06/audit.json)
 
 r05의 뒤바뀐 좌우 손을 교환했다. 엄지가 앞쪽을 향하고 손바닥은 허벅지를 바라보도록 전완에 맞춰 양쪽 손목을 다시 연결했다. 양손 손날에서 벌어진 경계를 용접했다. 후면과 측면 정지 렌더, 손목 연결면과 손날 경계 검사 통과. 리깅 후 손목 회전과 검·방패 파지는 미검증.
 
 ## 헤어 원본 재결합과 몸체 r05 · 이전 비교본
 
-[수정 전후 20장](../../ArtSource/KingfisherGuard/Modular/04_review/base-r05/index.html) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Base_r05.blend) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit05.py) · [검사 기록](../../ArtSource/KingfisherGuard/Modular/04_review/base-r05/audit.json)
+[수정 전후 20장](../../ArtSource/KingfisherGuard/Modular/04_review/base-r05/index.html) · Blender(정리됨) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit05.py) · [검사 기록](../../ArtSource/KingfisherGuard/Modular/04_review/base-r05/audit.json)
 
 r04 헤어 국소 보정은 미채택. r03 몸체에 Tripo 헤어 원본을 최초 균일 축척으로 다시 붙이고 위치와 회전만 조정했다. 저장 후 원본 정점 41,129개 좌표 일치. 양쪽 손목 끝을 절단해 여섯 줄의 면으로 잇고 연결부 모서리 검사를 통과했다. 몸통 잔굴곡을 국소 완화하고 기존 분할 법선을 초기화했다. 목과 손목 UV 정리, 어깨 주변 헤어 접촉과 손목 동작 검증은 남아 있다.
 
 ## 앞머리 위치 r04 · 이전 비교본
 
-[수정 전후 7방향](../../ArtSource/KingfisherGuard/Modular/04_review/base-r04/index.html) · [Blender](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Base_r04.blend) · [조정 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit04.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/base-r04/audit.json)
+[수정 전후 7방향](../../ArtSource/KingfisherGuard/Modular/04_review/base-r04/index.html) · Blender(정리됨) · [조정 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit04.py) · [재개방 검사](../../ArtSource/KingfisherGuard/Modular/04_review/base-r04/audit.json)
 
 r03의 오른쪽으로 치우친 앞머리를 정면 콧대에 맞추고, 양쪽 측면에서 이마 곡선을 따르도록 안으로 당겼다. 얼굴 중앙 폭 80mm, 높이 1490~1538mm 구간에서 앞머리 최전단이 12.8mm 뒤로 이동했다. 머리·몸통 통합 메시 정점 위치 동일. 화면 오른쪽으로 뻗는 옆머리 형태는 유지했다. 정지 비교만 수행했다.
 
 ## 두상·헤어·목 r03 · 이전 비교본
 
-[수정 전후 20장](../../ArtSource/KingfisherGuard/Modular/04_review/base-r03/index.html) · [r03 조립본](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Base_r03.blend) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit03.py) · [재개방 기록](../../ArtSource/KingfisherGuard/Modular/04_review/base-r03/audit.json)
+[수정 전후 20장](../../ArtSource/KingfisherGuard/Modular/04_review/base-r03/index.html) · r03 조립본(정리됨) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/fit03.py) · [재개방 기록](../../ArtSource/KingfisherGuard/Modular/04_review/base-r03/audit.json)
 
 r02에서 과도하게 축소한 윗머리를 원래 비율로 복원하고 두상을 기준으로 앞머리와 관자놀이를 조정했다. 후면에서 보이던 목 틈을 여섯 줄의 면으로 잇고 피부 바탕색을 맞췄다. 귀 앞 구멍 보정 후 재개방과 9점 표면 검사, 연결부와 피부 정점색 검사 통과. 정지 렌더에서 확인했다. 손목 이음과 목의 변형·UV 정리, 리깅·착의·Unity 검증은 남아 있다.
 
 ## 의상 전 조립 r02 · 이전 비교본
 
-[사진 14장과 부위별 검토](../../ArtSource/KingfisherGuard/Modular/04_review/base-r02/index.html) · [Blender 조립본](../../ArtSource/KingfisherGuard/Modular/02_blender/KingfisherGuard_Base_r02.blend) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/assemble.py) · [검사 기록](../../ArtSource/KingfisherGuard/Modular/04_review/base-r02/audit.json)
+[사진 14장과 부위별 검토](../../ArtSource/KingfisherGuard/Modular/04_review/base-r02/index.html) · Blender 조립본(정리됨) · [조립 스크립트](../../ArtSource/KingfisherGuard/Modular/02_blender/assemble.py) · [검사 기록](../../ArtSource/KingfisherGuard/Modular/04_review/base-r02/audit.json)
 
 같은 원본을 보정한 StarMage_Refined_Base.blend의 StarMage_Adult 몸체만 복사했다. 허리·가슴·외음부의 곡면과 정점색, 피부 명도, 손목 폭을 조정하고 전용 머리·헤어·손을 조립했다. 정면 눈과 어깨의 헤어 관통을 수정했다. 손목 접합선, 목 경계, 앞머리 틈과 일부 비매니폴드 모서리가 남아 있다. Blender 5.2.2 재개방과 메시 5개, 내장 이미지 4개 및 사진 14장 확인. 귀걸이·의상·무기와 리깅·Unity는 미진행.
 
@@ -224,7 +224,7 @@ r02에서 과도하게 축소한 윗머리를 원래 비율로 복원하고 두�
 
 ## Tripo 생성 및 GLB 저장 완료
 
-[GLB 8종 묶음](../../ArtSource/KingfisherGuard/Modular/01_tripo/KingfisherGuard-r002-GLB.zip) · [생성 설정·작업 ID·파일 해시](../../ArtSource/KingfisherGuard/Modular/01_tripo/generation.json)
+GLB 8종 묶음(정리됨) · [생성 설정·작업 ID·파일 해시](../../ArtSource/KingfisherGuard/Modular/01_tripo/generation.json)
 
 Nexus v2 표준 2K 텍스처로 머리·헤어·의상·부츠는 4방향, 손·검·방패는 단일 이미지로 생성했다. 신규 7건과 내보내기 7건 성공. 재사용 몸체 포함 8개 GLB에서 헤더·메시·UV·내장 기본 색상 텍스처 참조를 확인했다. 신규 원본 합계 153,687삼각형은 조립 전 수치다. 사용 크레딧은 미확인.
 

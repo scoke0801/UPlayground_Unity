@@ -40,7 +40,7 @@
 
 | Gate | 판정 | 근거 |
 | --- | --- | --- |
-| G0 환경·기준 | PASS | 위 표, [G0 probe](unity-hot-reload/evidence/G0/project-baseline-probe.txt): Camera+Actor 558파일 W0↔A0 표면 0·본문 0 차이, 기준선 6.9s |
+| G0 환경·기준 | PASS | 위 표, G0 probe: Camera+Actor 558파일 W0↔A0 표면 0·본문 0 차이, 기준선 6.9s |
 | G1 백엔드 증명 | PASS | `G1BackendProofTests` 7/7 (의존성 교체 전후 2회), [ADR 0002](unity-hot-reload/adr/0002-backend-proof.md) |
 | G2 패키지·생명주기 | PARTIAL | T35·**T31 PASS**(실제 Play 20회, [증거](unity-hot-reload/evidence/G2/t31-driver.log)), T32·T33·T34 부분 |
 | G3 Worker 컴파일러 | PASS | T05·T14·T15·T16, 실제 Actor/Camera parity |

@@ -17,7 +17,7 @@
 
 ## SO 수치와 근거
 
-[저장한 설정 54개](P2A_SETTINGS_ASSETS.txt): EnemyBehaviorSO와 EnemyFlyingSettingsSO의 combatMovement. [궁수 소비자 조사](P2A_ARCHER_INVENTORY.txt)에서 실제 프리팹 속도 6.5m/s, 선호 거리 8m를 확인했다.
+저장한 설정 54개: EnemyBehaviorSO와 EnemyFlyingSettingsSO의 combatMovement. [궁수 소비자 조사](P2A_ARCHER_INVENTORY.txt)에서 실제 프리팹 속도 6.5m/s, 선호 거리 8m를 확인했다.
 
 | 항목 | 초안 | 근거와 한계 |
 |---|---:|---|
@@ -33,9 +33,9 @@
 
 ## 검증과 보존
 
-- [최종 관련 EditMode 63/63](FINAL_TEST_RESULTS.json), 실패/건너뜀 0. 경계/접선/이탈 복귀, 재사용·회복·연속 예산, 실제 직접 전환의 차단과 피격/사망 예외, 풀링 귀속 수명, 기존 상태 전이·그룹·어그로 검사 포함.
+- 최종 관련 EditMode 63/63, 실패/건너뜀 0. 경계/접선/이탈 복귀, 재사용·회복·연속 예산, 실제 직접 전환의 차단과 피격/사망 예외, 풀링 귀속 수명, 기존 상태 전이·그룹·어그로 검사 포함.
 - NavMeshPath를 MonoBehaviour 필드 초기화에서 만들 때 발생한 Unity 예외를 OnEnable 초기화로 수정했고 컨트롤러 생성 회귀 테스트를 추가했다. 최종 컴파일 실패 false, Console 오류 0 확인. 코드·문서 diff 공백 검사는 통과했고, Generated YAML의 Unity 표준 빈 문자열 뒤 공백은 별도 형식 경고로 남겨 직접 편집하지 않았다.
-- [최종 데이터 검사](FINAL_VALIDATION.txt): JSON 27종 오류/경고 0, 설정 54개 오류 0. [BT 8개 재생성/GUID 증거](P2_IMPORT_EVIDENCE.txt). [최종 연결 감사](FINAL_AUDIT.md): Test/빈/깨진 BehaviorData 연결 0. 현재 로드 씬의 그룹 비소속은 경고로만 보고하며 런타임 그룹 주입 여부를 별도로 본다.
+- 최종 데이터 검사: JSON 27종 오류/경고 0, 설정 54개 오류 0. BT 8개 재생성/GUID 증거. 최종 연결 감사: Test/빈/깨진 BehaviorData 연결 0. 현재 로드 씬의 그룹 비소속은 경고로만 보고하며 런타임 그룹 주입 여부를 별도로 본다.
 - 신규 설정을 저장하며 붙은 기존 기본값/페이즈 필드와 제거된 레거시 직렬화 필드는 diff와 HEAD를 대조해 이번 변경에서 제외했다. 추적 에셋은 요청한 새 필드만 남겼다. Git 추적 밖 `Assets/10.Datas/World/Wildlife/Combat/Wolf_Behavior.asset`은 HEAD 대조 원본이 없어 임의 원복하지 않았고 설정 저장 대상으로 보존했다. GUID/meta를 삭제하지 않았다.
 - 별도 Python 검증기는 로컬 인터프리터를 찾을 수 없고 uv의 기존 설치 조회도 읽기 권한 문제로 실행하지 못했다. Unity importer의 실제 검사와 EditMode를 수행했으며 이를 Python 검사 통과로 기록하지 않는다. 이번 조회가 만든 uv 캐시는 경로 검증 후 제거했다.
 - 최종 준비표: `output/harness/20261114-124332-df3c1355/` (현행 입력 97개). 앞선 준비표는 해당 시점 기록이다. 초기 작업 트리 파일은 P1 구현 중 저장되어 이번 P1 변경도 일부 포함한다. 최초 사용자 변경 확인은 세션 시작 git status로 수행했다. 기존 이동·수영·아트 변경을 건드리지 않았다.

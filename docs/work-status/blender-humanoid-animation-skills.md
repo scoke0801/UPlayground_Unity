@@ -4,8 +4,8 @@
 
 ## 프로젝트 현황
 
-- 조사한 프로젝트·사용자 스킬 경로에서 Blender 휴머노이드 클립 저작 전용 `SKILL.md`를 찾지 못했다. [unity-export](../../.claude/skills/unity-export/SKILL.md)는 Humanoid FBX와 Unity Avatar 매핑을 다룬다. 로컬 Codex의 `uplayground-motion-skill`은 기존 클립을 받아 MotionSet·GAS를 연결한다.
-- [NPC 일상 애니메이션 지침 §6](../../Assets/docs/guide/NPC_DAILY_ANIMATION_AUTHORING_GUIDE.md#6-blendermcp-신규-제작)에 대상 리그 보존, 키 포즈, 손·발 접촉, IK 베이크, 반복·전환, Unity 재임포트 절차가 있다. 연목 수선 3구간의 `.blend`와 `build_repair.py`가 로컬에 있다. [수선 작업 상태](npc-daily-animation/STATUS.md) · [제작 원본](../../ArtSource/NpcDailyAnimations/P09RepairR3/)
+- 조사한 프로젝트·사용자 스킬 경로에서 Blender 휴머노이드 클립 저작 전용 `SKILL.md`를 찾지 못했다. unity-export는 Humanoid FBX와 Unity Avatar 매핑을 다룬다. 로컬 Codex의 `uplayground-motion-skill`은 기존 클립을 받아 MotionSet·GAS를 연결한다.
+- [NPC 일상 애니메이션 지침 §6](../../Assets/docs/guide/NPC_DAILY_ANIMATION_AUTHORING_GUIDE.md#6-blendermcp-신규-제작)에 대상 리그 보존, 키 포즈, 손·발 접촉, IK 베이크, 반복·전환, Unity 재임포트 절차가 있다. 연목 수선 3구간의 `.blend`와 `build_repair.py`가 로컬에 있다. [수선 작업 상태](npc-daily-animation/STATUS.md) · 제작 원본
 - 전투에서 기존 무기 동작을 이식할 때는 원본 리그, 대상 모델, 클립별 보정의 책임을 구분하는 [무기 모션 이식 지침](../../Assets/docs/guide/WEAPON_MOTION_RETARGETING_GUIDE.md)을 따른다.
 
 ## 공개 스킬

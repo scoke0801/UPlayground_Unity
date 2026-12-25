@@ -1,0 +1,863 @@
+[
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 239174,
+        "SHA256": "90F14E533001D4EA5EAE2E8B5240B9ECF61354DCFCAFE962D7E83E23153D4268"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 251093,
+        "SHA256": "6571796C4A60E86FF38D7AA96D0C05C342198A6A827D1795560788AF3ACEB823"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 215457,
+        "SHA256": "2255613CC9666AB9F3B87EA6E6EC00C1A968D469E61D146BDF3EF50542ED3183"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 243369,
+        "SHA256": "93BE87F9669C7918706479B72623FEFCDBFAE97F7AFE8DB9B1E58D5B8275ECD1"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf1-1c5a-73f6-a992-1197ab704927",
+    "model": "01a2aaf2-5a68-7eea-9209-89c3a9ae0f48",
+    "exportTask": "01a2aaf2-76a3-7f40-a97d-6445611838bf",
+    "exportId": "01a2aaf2-9a23-7ba5-bc5e-992825fcb585",
+    "sha256": "bc1e718b130b08cb7913e11ecf1946a07ca2aa34f4971d398909a8787a802e24",
+    "file": "ArtSource/P09Silk/Face/NpcMale_01/Face.glb",
+    "sheet": "views01.png",
+    "preset": "P09_NpcMale_01",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/01.finish",
+    "eyeMaskSha256": "56bff107c9f30ebe675c53f1429166162f86df20bcbf43d7b50adc1e93a18c20",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/01.mask",
+    "processingSha256": "a7336a1ef8f023699bd833cab38004de7d5202a78b91a44a6ae616191d3c4490",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_01_Restored_Facial.asset",
+        "guid": "766e3598196933f478b99f6e93bffc14",
+        "sha256": "b8f13de57f5d57fa7a9302f6d6f95ccfd555e45856deb2725dc1d6948b8a00a3"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_01_Face.asset",
+        "guid": "2b7f04cc27df7a540b57c47bba198f3d",
+        "sha256": "6f81d869729cfda2f62729ad724e9701470de69fe587c3745b0e5b3d4865e7f6"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_01_BuildPreset.asset",
+        "guid": "5d12d58fa072e184da8ff8b83776cfb8",
+        "sha256": "b053564e64ae3bc5083387a7b40cf8ee7b84d184e6a02d79794008aa6e318e12"
+      }
+    ],
+    "vertices": 6752,
+    "triangles": 7889,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 222322,
+        "SHA256": "5182E604B3D43CC324D69A772F5D0DD3E586B22239A742581F7B2D1053FC499E"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 226987,
+        "SHA256": "5ECBC13290780B720E3586FDAB08948DB1E7D1C0DB602840279FC9378C53A23B"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 202294,
+        "SHA256": "3DC04C99747DBC131DC18B7ED21E1E4602A8B29D2038184C94B064ADD7972FE7"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 215293,
+        "SHA256": "769D013D47924C67608A959F9A36D8DD3678C306634D1576007E263BF6D15FE7"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf2-1df4-71de-a3e7-5f40c7c07c7c",
+    "model": "01a2aaf3-4221-7461-a43f-53cd83f8d99c",
+    "exportTask": "01a2aaf3-849d-72c4-b447-bbe94cf3b099",
+    "exportId": "01a2aaf3-9b54-7a88-bf1d-3fa3f684744c",
+    "sha256": "42acbda2b3716679fb04ddc55a137db20171565ff92efd316976cfa3b4821113",
+    "file": "ArtSource/P09Silk/Face/NpcMale_02/Face.glb",
+    "sheet": "views02.png",
+    "preset": "P09_NpcMale_02",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/02.finish",
+    "eyeMaskSha256": "ef702f8511cb33cd97e64c3494c7fdabe8b4974db996cac8f8194c8b3234a2d5",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/02.mask",
+    "processingSha256": "5ddc254cf95c0a367000541584ae26b934087bd9564fbab08006d806c405ca9e",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_02_Restored_Facial.asset",
+        "guid": "b017292089d86344f9c27374a46bd8c7",
+        "sha256": "92837e7dbcb84ef51bbd5d190e49528d8a9ecba1c02b0505a84e6b08fa77a5e9"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_02_Face.asset",
+        "guid": "e2ffaff96f179cc41bd862299c0f71ff",
+        "sha256": "d8da96de85b8382c50abaab022dbac866c97225b4d65d9d7e2c91e5b3200d439"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_02_BuildPreset.asset",
+        "guid": "5770830f5cd6178449e587b2041fbad0",
+        "sha256": "f5e2b10708a7e8c160a22e2ed259ee2a048f7922645544b3d5fbc5f2e2dad3ca"
+      }
+    ],
+    "vertices": 6627,
+    "triangles": 7877,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 225732,
+        "SHA256": "427A6ED99784148A1DDC23B1D16FC37BB0FB8557D7C7BEE4D9C8C18960B6110A"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 231642,
+        "SHA256": "CB99C89AADA1400E92E09FFE0283D9384145AACB67F1FA501DC52D8B3443FF12"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 203802,
+        "SHA256": "727C3797B6EBB25F8DAFF1A0DF2D5F5A944A1960987A08DCA5CC2E1425AA7EF7"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 227378,
+        "SHA256": "8AE51E178A777159CB50B1CB0BEDCD1E8ECC582F5C05E4720A6BC0B5368261D9"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf3-25c9-7a7e-8d96-933fa83895e9",
+    "model": "01a2aaf3-fdb9-7046-93ac-59b2c08fb2b1",
+    "exportTask": "01a2aaf4-c034-76c7-8f24-7f11d2a40f5e",
+    "exportId": "01a2aaf4-d78d-7463-bf0e-77e48a505022",
+    "sha256": "596742fa18698484ae34482798bccbcd39afec94e4bb5d2088eb048531b9e560",
+    "file": "ArtSource/P09Silk/Face/NpcMale_03/Face.glb",
+    "sheet": "views03.png",
+    "preset": "P09_NpcMale_03",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/03.finish",
+    "eyeMaskSha256": "124d0fc2a8a64a6c77e055c2b06cdf0de919b8ccd652e43f8eb65b378a713e3c",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/03.mask",
+    "processingSha256": "da28de52a67282d3ec3e78725da69607fe524a4968371b29a2ade42e1ce12bb5",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_03_Restored_Facial.asset",
+        "guid": "3090d154bbedf1e4cb08b81d43b155de",
+        "sha256": "451e0a4081eb29062c633be837ffe4144b1dd9bcccfc1797d8c8b65cb3abf4fb"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_03_Face.asset",
+        "guid": "a357b099ba5b47642b0a1b2ecc414ae0",
+        "sha256": "be0a4708b846285d972d410395058e681f42d958522b8a787ff6d37413e932f6"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_03_BuildPreset.asset",
+        "guid": "a06dc3ea435e8ab4ba14adaf3b581611",
+        "sha256": "66dca90b04fec8cf98bfec395963d5557da34e5bfef0b1faa651181674e74ce2"
+      }
+    ],
+    "vertices": 6198,
+    "triangles": 7141,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 234075,
+        "SHA256": "BFD9FA8D2A3FBA1848B96E19A301825BFA3473DC2B75795AAFF356E571C541B5"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 237812,
+        "SHA256": "21D3B441CDB1682D8CFDB852B56CA4DE5AD1FA538CF9017902C4BF041E874744"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 225488,
+        "SHA256": "7EE8FDF762D92A6B082D5E910F65F376FA3F0763665504551CAE7CF83C42C1CC"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 230490,
+        "SHA256": "EB200050D2552398279D9332B2E37802FCA33BAC59379B0A3BFE4DE584092184"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf3-b49f-7cda-8cdf-63616553df11",
+    "model": "01a2aaf4-7d2f-763c-9134-ea9e35d650c1",
+    "exportTask": "01a2aaf4-c7bc-77e4-8504-b0c4d5887ed1",
+    "exportId": "01a2aaf4-d790-7575-b6d1-4dc3b96901bf",
+    "sha256": "21e89cd8aa54faa1d3dbb10651e714fbe43a9092f3f1800b058b6537ab9bff01",
+    "file": "ArtSource/P09Silk/Face/NpcMale_04/Face.glb",
+    "sheet": "views04.png",
+    "preset": "P09_NpcMale_04",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/04.finish",
+    "eyeMaskSha256": "681bae5cb87dc71af1d3f722ec78a36acefc4755d8efc23066eaf414e90c9f2a",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/04.mask",
+    "irisMask": "ArtSource/P09Silk/Face/TripoMale/04.irisMask",
+    "irisMaskSha256": "34af3e3c2f63dbc12fa4690b0edc450566556f4664742e49a1a941c1c30f8c80",
+    "eyeCorrection": "ArtSource/P09Silk/Face/TripoMale/eyePolish.csx",
+    "eyeCorrectionSha256": "ac34dc90778fa58c4805aa716f091c5f63681b5bb3e08b8f090b826a809d2d62",
+    "processingSha256": "2c3c81787b25c7e4f134b84c0f55d3894986cd239e8a817dbaf77b36031cb4dd",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_04_Restored_Facial.asset",
+        "guid": "014698ab1bca1864197a78adf6cd0c02",
+        "sha256": "a122a3c570690f78a71ef69e237dfafd2a356b0db2d00c622074536f64ebf4c3"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_04_Face.asset",
+        "guid": "fc026e4f33fc9cc499d34e0b22ad13ce",
+        "sha256": "5f1e10b581c88a3d5797113f9c673c9b571c412c1cb7b0285450311c069a7d2b"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_04_BuildPreset.asset",
+        "guid": "657a9c9709538ed40bc9ea580d95ddfa",
+        "sha256": "81ecca817a11e29e54574811bacc4a82d8c98b72aa05d7238ff0e4e524075546"
+      }
+    ],
+    "vertices": 7078,
+    "triangles": 7935,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 237715,
+        "SHA256": "FA393A67E4E6FED1BBF8C0E72B4F6B023155E3F4021CDDEBCBC264C826C58CBC"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 247012,
+        "SHA256": "FEBD5C7AA6D13E557C839EDC2C71C6786CCD466A2AA94D839AFC7C2EEEDF1B4F"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 222543,
+        "SHA256": "06F7B16021E5E0F6AF6A51472482C8DF3639DE159C6D1587F1B52E40C5305E72"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 237618,
+        "SHA256": "B0A6376F8EBCB8DED6A7E27BBCAFD9DFA4A80D83965A9EAD663B010C15728E9F"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf4-46be-7ee9-98ac-df2c6746d527",
+    "model": "01a2aaf5-6f7f-7edc-94fd-0e6f3f0643f0",
+    "exportTask": "01a2aaf5-8c9e-7b86-81cf-2262e664505f",
+    "exportId": "01a2aaf5-9ff4-73c3-a6b3-5726b559611a",
+    "sha256": "6d213756222da2580f43ec9f8b3c3786b8658cb8387ac45f93eed24235f1b443",
+    "file": "ArtSource/P09Silk/Face/NpcMale_05/Face.glb",
+    "sheet": "views05.png",
+    "preset": "P09_NpcMale_05",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/05.finish",
+    "eyeMaskSha256": "0f46faeafad6aba4327efa0afe5ae8f7f09373ffec838995a2ac08c062949093",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/05.mask",
+    "processingSha256": "c7b238dd96750874354e19b97386903136b8873a7b32efe775efb38ab5b01775",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_05_Restored_Facial.asset",
+        "guid": "23bfe68db0b93b64e9d864e288c8a104",
+        "sha256": "0eca10f418f7bfb6a7e47d50821368df06418cfa3e6b188e000df1cf3dda527c"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_05_Face.asset",
+        "guid": "da05676ac787558488f39134248422c9",
+        "sha256": "ec5305fabba8f2ac956276d719cd57cc8db1ac3747c6e45f2f9e53cc73d707f2"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_05_BuildPreset.asset",
+        "guid": "7899932c4794cbd43947eeede5a65b5b",
+        "sha256": "2b153721ae9313ce306d34404b0bd82b768c2e697b548801b26b67e41391cfe6"
+      }
+    ],
+    "vertices": 7514,
+    "triangles": 8215,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 244207,
+        "SHA256": "14853F5D1D0521695FAC626BBADB265418B32765E358C38CCE3DDC4D497C4D8D"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 255569,
+        "SHA256": "ED08F675FD419E3AF446C1921F497D777D348C897D0A985F5FFBECFA39EE92CE"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 221403,
+        "SHA256": "E79570C20CBB7A8521CE7CFF1B97D7BC02315F71DA521023D7D1E87EA51AD384"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 246080,
+        "SHA256": "509BC9C887DC102E1D3AD8F3AB0D4E7467263F2D36D73E2E9D1E96CE2BA8D28B"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf4-b660-7d0d-a786-84ea73ecfc77",
+    "model": "01a2aaf5-ddb0-7df4-b1f6-0868838c1ebe",
+    "exportTask": "01a2aaf6-666c-7246-b6e7-e228c914711e",
+    "exportId": "01a2aaf6-7412-78db-869e-25df9ed40ee4",
+    "sha256": "04f53ebf7b0ea33e0de3ed6b508d40d4d9c0c2671d42e4c395910ddccf2502df",
+    "file": "ArtSource/P09Silk/Face/NpcMale_06/Face.glb",
+    "sheet": "views06.png",
+    "preset": "P09_NpcMale_06",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/06.finish",
+    "eyeMaskSha256": "7649b420a8321880630d1318e8db6f31c7823783598ca5ff576561db7afd4ca0",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/06.mask",
+    "processingSha256": "fbdfc90970a6286d468cf1712e2657f4867a9da33eda77aff3c5841f105b54d5",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_06_Restored_Facial.asset",
+        "guid": "5959616f60115934582f5c09423afc47",
+        "sha256": "8188a3303951c6296167655c54e68f000fc5ee83f71d713fd1340965da99d33a"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_06_Face.asset",
+        "guid": "16ae4b5a62e47e74789f3914c5369ab9",
+        "sha256": "9392e4d35f457e9a60bf0b852c763a3e90fd9a359fd13fde7bb13014f0de0d40"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_06_BuildPreset.asset",
+        "guid": "f7464b3af034c674384e677630951d0f",
+        "sha256": "eef599ce3db6810b46d3af2f56ab8570fbc69f59418b7cf69927c89cf4c672cf"
+      }
+    ],
+    "vertices": 6825,
+    "triangles": 8047,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 228624,
+        "SHA256": "F8BA3E9B850FD4D6D5C3F5D8AEA06FA56185672591D63C8B60AB5B6E4F86D3BB"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 236834,
+        "SHA256": "B13B61FB2DD7E44B1304908BFC0EDBF419D16EBCFF4B43A69DFD166FBD4FDB9D"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 210080,
+        "SHA256": "F7E09DF61F767731D003EEB6884C4604B6610C96BC4F1AB59F79CF057F248BA1"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 229169,
+        "SHA256": "3BBB400C9D94E5CA8E349958EE21C9951E847E0B5F0FC6D95ED3EF6333F33806"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf5-3fba-7325-8c8f-359b692bfe1d",
+    "model": "01a2aaf6-18d8-7da0-a845-217cb30310dc",
+    "exportTask": "01a2aaf6-6d2a-7274-8a3e-06bb0de4e735",
+    "exportId": "01a2aaf6-7a77-7161-9f24-3bd0d03103a1",
+    "sha256": "8fbd448d3af29782c92cf816facdd78cd9a34dd33b2f8b3bb80e3fa58ded05a8",
+    "file": "ArtSource/P09Silk/Face/NpcMale_07/Face.glb",
+    "sheet": "views07.png",
+    "preset": "P09_NpcMale_07",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/07.finish",
+    "eyeMaskSha256": "67cd746afa4ad53d7fff8a1595b7cd57e4a44afccc81fed0c54331c417a4d36d",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/07.mask",
+    "processingSha256": "fdcb9444b561c883786d7153b1af11bfcd7215341643f952ad2aa64c483fd25b",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_07_Restored_Facial.asset",
+        "guid": "4ebf8a09c62b1b843a2343dd6448aa27",
+        "sha256": "84b2772e4135d898e79c567e1f52f7eec3286818aeb7e9bb9681dc8784e5f167"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_07_Face.asset",
+        "guid": "084a70d23d340bb4d8c7459e931ce296",
+        "sha256": "3c79dac7206464b6c5cba89cfd57b6de03381c32ed7889dc97ba53354e02a54d"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_07_BuildPreset.asset",
+        "guid": "ede89645eb188f7428307cb8dc47b92d",
+        "sha256": "57806eb96f2c1902c19ee3c9e7cfb99c734df6d89504865acb96d753697b880e"
+      }
+    ],
+    "vertices": 7312,
+    "triangles": 7912,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 251243,
+        "SHA256": "1B78D743ECA26774713DAFE51E643728303D2B8DE7EBC53F1EA9D964B8D82A4D"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 239043,
+        "SHA256": "5E0E31DAE454952441FAD0D7245E8B233E015376F5311F371EACE5E87F0CD28F"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 220425,
+        "SHA256": "2CBD9081E159F0F633FD9CAC0076277605C5C7B66463BB67742C196F695C2E98"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 231778,
+        "SHA256": "4AE37D960FCC92D12B6E63B72E3F93E871EDB66B74947C1E1DF970D94A512B94"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf5-bbfb-7b76-8925-17457f743623",
+    "model": "01a2aaf6-e2a7-763a-a3d4-7c436b8444d0",
+    "exportTask": "01a2aaf6-e84a-76bc-a861-bb59563171dd",
+    "exportId": "01a2aaf7-0d1c-74dc-966b-848021ba27cc",
+    "sha256": "08c48140428a9099e14eebe05479fb42c89649836a8b4c21c2564c90f1e9c5bd",
+    "file": "ArtSource/P09Silk/Face/NpcMale_08/Face.glb",
+    "sheet": "views08.png",
+    "preset": "P09_NpcMale_08",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/08.finish",
+    "eyeMaskSha256": "a80a98939fc7d4fc2f5ee0a3375fc24358e4048eca67efb7c86d72d0080c2c8c",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/08.mask",
+    "processingSha256": "d1f3b60b3014ae8c2d6b238497ccc67359e11e4155dbb8f35f619c189c14c912",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_08_Restored_Facial.asset",
+        "guid": "0d62b215e057f3a42936524b5aa14896",
+        "sha256": "5cd794fa854f63afbae94af0e599d4777df6e00a365e49d41115cd2b267006e0"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_08_Face.asset",
+        "guid": "209673b50a5dbe247bc94089ba0d36e9",
+        "sha256": "869a1e31ec7ecbaf15ff2e1154b067409b6a93ff62734da22b2cbfd3e5dd690d"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_08_BuildPreset.asset",
+        "guid": "1e4e0dd54bb370e4e99c079109414fa7",
+        "sha256": "0da58a1f4bc5f7d5f35974bf933beadc4c779283428cf7f0a0cc0bf054c08f33"
+      }
+    ],
+    "vertices": 7001,
+    "triangles": 7911,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 250674,
+        "SHA256": "2C2C55E2968F731E6B15DEC44F62F7EAD92316D356F4FEE5700A02E55AF56803"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 252097,
+        "SHA256": "45855829CCB581F50AE3E9FAAD06C843B9FF9E394962311DACFD73B8CF9646B7"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 228150,
+        "SHA256": "8391F841AE7675F648EB5DED2961DC913B49E7674D212D8AA8A1FC7721F133C6"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 244527,
+        "SHA256": "2F541BA7906BFC9D8042EEF5843B8177E032521C71CB69593F71DC67E6D19D1E"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "task": "01a2aaf6-4423-7373-aece-f43d7624d9b7",
+    "model": "01a2aaf7-7a2a-76f7-a52d-7e764d24be61",
+    "exportTask": "01a2aaf7-938c-784e-bbc8-dfd945c3fad5",
+    "exportId": "01a2aaf7-a16d-7cd8-b41f-89e3c8f94ab5",
+    "sha256": "9e717dddff63f4657be324b37e5e6097f73587b78fe52e3b0b19cce8eafd8433",
+    "file": "ArtSource/P09Silk/Face/NpcMale_09/Face.glb",
+    "sheet": "views09.png",
+    "preset": "P09_NpcMale_09",
+    "sharedWith": null,
+    "processing": "ArtSource/P09Silk/Face/TripoMale/09.finish",
+    "eyeMaskSha256": "1d203722f79a604b01e7dc4ecd173c187536bdfcec5dd824fff79c5a26bfbbfc",
+    "eyeMask": "ArtSource/P09Silk/Face/TripoMale/09.mask",
+    "processingSha256": "03abd740558e19a2ad9b800a196f3a3d6e95e4f312ad54d355f97de0c787da2a",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_09_Restored_Facial.asset",
+        "guid": "e79088c4f83826e4794d2148acee7bef",
+        "sha256": "0db0e86a0a8dba495180da7542a5a5df699e16e45562eae204c4b3a96d9833e5"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_09_Face.asset",
+        "guid": "7e564187fc27a9e4385b9912c8dc07e1",
+        "sha256": "51b9c7a282fa0d46867521616f1285d5f9ff445b1a9ac733c8e31bfb97480cae"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_09_BuildPreset.asset",
+        "guid": "d1ecdb2344a65c54ea79831da07dd2a1",
+        "sha256": "8b42d2e71e7e0863bdd89e423a06b293935c9ed1bc7b2735890828274e024476"
+      }
+    ],
+    "vertices": 6787,
+    "triangles": 7658,
+    "jawBlend": "ArtSource/P09Silk/Face/TripoMale/jawBlend.csx",
+    "jawBlendSha256": "4af2a606568c2143eb4949690d21d70a4fcd4a3e0c401bec26484a6870845b95",
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.333333343,
+      "right": 0.333333343
+    }
+  },
+  {
+    "inputs": [
+      {
+        "View": "front",
+        "Size": "543x724",
+        "Bytes": 270252,
+        "SHA256": "6960CBE69DE83CC4CAE13444D0C7B666E8A24EAB2D07F180E1EDF1D47502F00C"
+      },
+      {
+        "View": "left",
+        "Size": "543x724",
+        "Bytes": 258387,
+        "SHA256": "1CB49ADDCE51B99B7E3869CE7C5822454CC1947551ECC91B4D1797200BE4E125"
+      },
+      {
+        "View": "back",
+        "Size": "543x724",
+        "Bytes": 233958,
+        "SHA256": "AA02C8D991B7CBF290752E7DE10071D172E3BC3C238DF4413AC540D1E65203B0"
+      },
+      {
+        "View": "right",
+        "Size": "543x724",
+        "Bytes": 253509,
+        "SHA256": "F39CBAFAA8534E9E4498406AB57F74696E3D9A8CCB8CC569D8DE70DDD4FD73CB"
+      }
+    ],
+    "options": {
+      "family": "smart_mesh",
+      "model_version": "Nexus-v2.0-20260801",
+      "quad": true,
+      "face_limit": 12000,
+      "texture": true,
+      "texture_quality": "standard",
+      "symmetry": true,
+      "pbr": false
+    },
+    "file": "ArtSource/P09Silk/Face/NpcFemale_R04_08/Face.glb",
+    "task": "01a2a88f-87c0-71c9-adb9-335968b25c29",
+    "model": "01a2a890-d184-7340-bc39-32f9c0bc35d0",
+    "exportTask": "01a2a890-f0f2-78c4-8c8f-44fda5b5791e",
+    "exportId": "01a2a891-15ab-7d8a-8932-97e4fe66333f",
+    "sha256": "22d839a19cd0e376bf11bb1bbc8b8e2bba73dc59a5cd90fe9ae592c62a78a971",
+    "preset": "P09_NpcMale_10",
+    "sharedWith": "P09_NpcR04_08",
+    "processing": "Assets/10.Datas/Actor/P09Silk/NpcR04/P09_NpcR04_08_Facial.asset",
+    "eyeCorrection": "ArtSource/P09Silk/Face/TripoMale/eyePolish.csx",
+    "eyeCorrectionSha256": "ac34dc90778fa58c4805aa716f091c5f63681b5bb3e08b8f090b826a809d2d62",
+    "processingSha256": "7c8ec04065ca0a0eaf968b8cd1d9f2b11e350034299b367b01be2ee9eb881937",
+    "unity": [
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_10_Restored_Facial.asset",
+        "guid": "bb48d04bdc324814d9f8a526f8e8e0c2",
+        "sha256": "9b572d120e008e7465aba5c64e970f9a33b28673f6e2c6ec4a3112081f08449a"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_10_Face.asset",
+        "guid": "c4b1ae7635e65554b95dd5da9d5efe31",
+        "sha256": "d626fc86a4133a6cd2ced1e3f6da32795008ca6c4ef2e6b99d7951ad6c60e8c3"
+      },
+      {
+        "path": "Assets/10.Datas/Actor/P09Silk/NpcMale/P09_NpcMale_10_BuildPreset.asset",
+        "guid": "7de8b0fd344ee6a4ba091d1b7d501e5d",
+        "sha256": "7945b59ee1a0a402eed01a35394198ab4e6f6be08d479fb28cc65c087bcbd314"
+      }
+    ],
+    "vertices": 6269,
+    "triangles": 7118,
+    "gazeDegrees": {
+      "look": [
+        12.03769,
+        12.03769
+      ],
+      "right": [
+        12.03782,
+        12.03775
+      ]
+    },
+    "gazeDeltaTime": {
+      "look": 0.2835911,
+      "right": 0.2835911
+    }
+  }
+]

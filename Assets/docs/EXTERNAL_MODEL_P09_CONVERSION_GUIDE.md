@@ -139,7 +139,7 @@ P09 빌더의 삭제·교체 경로를 수정하는 작업은 별도 스테이�
 - 정규 프리셋: `Assets/10.Datas/Actor/ScenarioResidents/Npc_Daon_BuildPreset.asset`
 - 얼굴: `Assets/10.Datas/Actor/ExternalModels/Daon_P09_Face.asset`
 - 독립 모델/프리셋: `Daon_P09Compatible.prefab`, `Daon_P09_BuildPreset.asset`
-- 제작 원본: [DaonFace](../../ArtSource/ExternalCharacterBuilder/DaonFace/README.txt), [P09 호환 기록](../../ArtSource/ExternalCharacterBuilder/DaonFace/P09_COMPATIBILITY.txt)
+- 제작 원본: DaonFace, P09 호환 기록
 - 정규 반영 근거: `output/DaonProductionIntegration/`의 `promotion.txt`, `world_before.txt`, `world_after.txt`, `World_Lake_Daon.png`.
 
 정규 GUID `dc565f06dcbb1904099feee3bba83d1c`, local fileID 1,862개와 외형 외 컴포넌트 906개의 직렬화 값을 보존했다. 생명의 호수와 R03 검증 씬의 실제 다온은 새 얼굴을 상속한다. 보라·유나의 항구 배치 및 두 Variant, FarmWorker_0 Variant는 이전 외형을 보존한다. 실제 대화·야간 Play Mode·군중 성능·Player 실행까지 승인된 사례로 확대 해석하지 않는다.
@@ -153,5 +153,5 @@ P09 빌더의 삭제·교체 경로를 수정하는 작업은 별도 스테이�
 - Review 씬: `Assets/01.Scenes/Tests/Equipment/Lili_P09_Review.unity`. 의상 모델 두 개와 `Lili_P09_BodyOnly` 기본 몸체 검수본을 함께 배치한다.
 - 두피를 P09 표면으로 늘리던 처리는 제거하고 목 접합 보정은 유지했다. 헤어 위치와 앞뒤 폭은 얼굴 프로필의 `hairAttachments`에서 저작한다.
 - 현재 Hair 03은 머리 본 로컬 오프셋 `(0.02, -0.01, 0)`, Hair 11은 `(0.02, 0, 0)`, 두 항목의 배율은 `(0.88, 1, 1)`이다. 해당 Lili 조합의 값이며 다른 얼굴·헤어의 공통 상수가 아니다.
-- 제작·재현 기록: [LiliFace README](../../ArtSource/ExternalCharacterBuilder/LiliFace/README.txt), `fit_hair.csx`, `create_body_review.csx`. 기본 몸체 표시 변경은 Review 씬 인스턴스에만 저장한다.
+- 제작·재현 기록: LiliFace README, `fit_hair.csx`, `create_body_review.csx`. 기본 몸체 표시 변경은 Review 씬 인스턴스에만 저장한다.
 - 사용자 확인은 현재 외형에 대한 것이다. Play Mode·MagicaCloth·전체 헤어 조합 검증까지 완료된 것으로 보고하지 않는다.

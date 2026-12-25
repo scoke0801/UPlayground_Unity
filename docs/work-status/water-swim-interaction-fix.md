@@ -49,11 +49,11 @@
 - 현재 확인: CPU 수영 높이·GPU 수면 정점/법선·수중 구간은 기존 두 파도 SO를 공유한다. 정규 호수 파장48/28m·속도0.8/0.5m/s의 주기는60/56초로 물가 변화가 지나치게 느리다. 시각 메시23,377정점·46,440삼각형, 보간 오차 상한0.01802m다.
 - 적용 결정: 공통 파도 수식은 유지하고 정규 호수 SO에서 서로 다른 방향·주기의 저경사 파도를 저작한다. 수면 메시도 최단 파장당 최소6변 간격을 갖도록 기존 세분화 함수를 재사용한다. 쿼리 원본·저장/상호작용·수중 판정은 유지한다. 흰 포말 띠·경계 전용 사인파/스크롤 마스크는 추가하지 않는다. 이는 실시간 높이장 근사이며 천수 방정식·쇄파·굴절 파도 시뮬레이션 완료로 표현하지 않는다.
 - 반영: [기존 파도 SO](../../Assets/10.Datas/World/ToonWater/LakeWorldDynamics.asset)에서 파장23/13.7m·속도2.4/1.8m/s(주기9.58/7.61초)·진폭0.045/0.025m·방향(1,0.3)/(0.6,1)로 변경했다. 파도 두 개가 겹칠 때의 높이 상한은±0.07m로 낮춰 작은 호수의 잔잔한 움직임을 유지한다. C#/HLSL 수식·렌더 경로·접촉/비 효과는 이번 단계에서 수정하지 않았다.
-- 시각 메시: 기존 세분화 함수를 재사용해 [LakeShoreWindVisual.asset](../../Assets/10.Datas/World/ToonWater/LakeShoreWindVisual.asset)와 meta를 생성했다.104,025정점·207,328삼각형·11,636,903바이트. 정규 씬 diff는 MeshFilter 참조1줄 교체뿐이며 원본 시각 메시·쿼리·지형·물고기 배치/ID는 불변이다. [생성 근거](../../output/ToonWaterWorld/ShoreWaveResearch/mesh-generation.txt).
-- 정규 구조 검사: 오류0, 파도 경사0.02376(한도0.35), 보간 오차 상한0.00748m(한도0.02m). [적용 근거](../../output/ToonWaterWorld/ShoreWaveResearch/application-validation.txt), [임시 위상 복구 후 검사](../../output/ToonWaterWorld/ShoreWaveResearch/final-validation.txt). 수직 체적 무제한·임의 수중 AlphaBlend/XR 제한 등 기존 경고는 유지한다.
-- 이번 EditMode **25/25 통과**, 실패/건너뜀0: WaterRenderingContractTests·WaterSurfaceQueryTests로 공통 CPU/GPU 높이·광학·수역 선택/건조 구역을 확인했다. [MCP 원본 결과](../../output/ToonWaterWorld/ShoreWaveResearch/editmode-25.json). NUnit XML이나 실제 조작 인수로 표현하지 않는다.
-- 물선 이동: 실제 Ground 콜라이더를 0.1m 간격으로 샘플한 x=964/972/980/988/996/1004의6횡단선에서 t=0~12초의 지형/수면 교차를 계산했다. 각각 이동 폭0.383/0.751/0.877/0.444/0.293/0.377m로 전진·후퇴 시점이 서로 다르다. [계산 결과](../../output/ToonWaterWorld/ShoreWaveResearch/shoreline-transects.tsv). CPU 높이장과 지형의 계산 결과이며 실제 입력·영상 측정과 구분한다.
-- 시계열 실제 렌더: 동일 카메라·MSAA4·1280×720에서 [0초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-00.png)·[3초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-03.png)·[6초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-06.png)·[9초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-09.png)·[12초](../../output/ToonWaterWorld/ShoreWaveResearch/Phase-12.png)5건 통과. 모두 색4/깊이4·Body1/Cell94·자홍색0·카메라 전역 플래그 복구. PNG를 직접 열어 흰 띠 없이 지형을 따라 물선이 이동함을 확인했다. [메타데이터](../../output/ToonWaterWorld/ShoreWaveResearch/phase-captures.json). EditMode에서 속도/시계 비를 임시 조정해 위상을 주입하고 finally에서 SO 속도2.4/1.8을 복구했다. 실제 플레이 녹화나 동일 날씨/TPS 구도의 인수 결과가 아니다. 렌더 요청 CPU 시간은 GPU/FPS 측정이 아니다.
+- 시각 메시: 기존 세분화 함수를 재사용해 [LakeShoreWindVisual.asset](../../Assets/10.Datas/World/ToonWater/LakeShoreWindVisual.asset)와 meta를 생성했다.104,025정점·207,328삼각형·11,636,903바이트. 정규 씬 diff는 MeshFilter 참조1줄 교체뿐이며 원본 시각 메시·쿼리·지형·물고기 배치/ID는 불변이다. 생성 근거.
+- 정규 구조 검사: 오류0, 파도 경사0.02376(한도0.35), 보간 오차 상한0.00748m(한도0.02m). 적용 근거, 임시 위상 복구 후 검사. 수직 체적 무제한·임의 수중 AlphaBlend/XR 제한 등 기존 경고는 유지한다.
+- 이번 EditMode **25/25 통과**, 실패/건너뜀0: WaterRenderingContractTests·WaterSurfaceQueryTests로 공통 CPU/GPU 높이·광학·수역 선택/건조 구역을 확인했다. MCP 원본 결과. NUnit XML이나 실제 조작 인수로 표현하지 않는다.
+- 물선 이동: 실제 Ground 콜라이더를 0.1m 간격으로 샘플한 x=964/972/980/988/996/1004의6횡단선에서 t=0~12초의 지형/수면 교차를 계산했다. 각각 이동 폭0.383/0.751/0.877/0.444/0.293/0.377m로 전진·후퇴 시점이 서로 다르다. 계산 결과. CPU 높이장과 지형의 계산 결과이며 실제 입력·영상 측정과 구분한다.
+- 시계열 실제 렌더: 동일 카메라·MSAA4·1280×720에서 0초·3초·6초·9초·12초5건 통과. 모두 색4/깊이4·Body1/Cell94·자홍색0·카메라 전역 플래그 복구. PNG를 직접 열어 흰 띠 없이 지형을 따라 물선이 이동함을 확인했다. 메타데이터. EditMode에서 속도/시계 비를 임시 조정해 위상을 주입하고 finally에서 SO 속도2.4/1.8을 복구했다. 실제 플레이 녹화나 동일 날씨/TPS 구도의 인수 결과가 아니다. 렌더 요청 CPU 시간은 GPU/FPS 측정이 아니다.
 - 성능/인수 경계: 시각 수면 삼각형이 기존 대비약4.46배다. GPU 광학 셀94와 CPU 쿼리 원본은 유지하지만 실기 GPU 비용·최대 해상도/장시간 성능은 미측정이다. 이번에 Editor Play Mode 입력·실제 비 상태의 최종 미술·수영 경계 체감은 수행하지 않았다. Player/Addressables 빌드·커밋은 실행하지 않았다.
 - 인수 절차 **WS07**: 정규 호수의 사용자 지적 물가(대략 x980,z745)에서 카메라를 고정하고15초 관찰한다. 물선이 지형 경사에 따라 조금씩 전진/후퇴하고 옆 구간이 동시에 같은 모양으로 움직이지 않아야 한다. 흰 테두리·등간격 scallop·톱니/깜빡임·색 띠가 보이면 실패. 맑은 날/비, 눈높이/상부 시점에서 각각 확인하고 얕은 물 걷기→수영 진입도 확인한다. 결과는 `WS07 / 통과·실패·미수행 / 날씨·위치·입력 / 실제 증상·화면`으로 회신한다. **사용자 테스트 대기**.
 - 보존·정리: 최종 준비표, 조사 단계 준비표. 수정 전 정규 씬150,984,854바이트와 SO는 `output/ToonWaterWorld/ShoreWaveResearch/`에 보존했다(기존 미커밋 상태 포함). 원본 시각 메시·쿼리·구매 자산·다른 작업 변경은 보존한다. 검사 카메라/RT는 finally에서 해제했고 빌드·캐시·임시 검사 소스는 만들지 않았다. 최초 자연 시계 촬영 Shore-A는 구도 탐색 근거, 최종 위상 판정은 Phase 파일을 사용한다.
@@ -62,29 +62,29 @@
 
 - 사용자 실제 비 화면에서 물가가 밝은 연속 띠와 규칙적으로 굽은 경계로 보이는 실패를 접수했다. 앞선 렌더 자동 검사 통과는 미술 품질의 통과가 아니며 물가 미술 인수는 실패 상태다.
 - 원인: 실제 충격과 관계없이 얕은 수심 전체에 포말을 생성하고, 수심/월드 사인파로 변주한 코드가 가장자리에 반복되는 흰 띠를 만들었다. 물가를 더 많은 노이즈로 덮지 않고 **수심 기반 해안 포말 생성 자체를 제거**했다. 실제 파도 높이·광학·지형 접점 투명 전환과 접촉/비 파문은 유지한다. 재질·씬·저장 ID는 수정하지 않았다.
-- 수정 전 셰이더는 [원본](../../output/ToonWaterWorld/ShorelineFeedback/WaterSceneResolve.before.shader)으로 보존했다. [셰이더 조회](../../output/ToonWaterWorld/ShorelineFeedback/shader-audit.txt)는 지원=true·오류0·기존 loop hint 경고2다. 정규 호수를 별도 임시 카메라로 MSAA4/1280×720의 [눈높이](../../output/ToonWaterWorld/ShorelineFeedback/Shore-EyeHeight.png)·[높은 시점](../../output/ToonWaterWorld/ShorelineFeedback/Shore-HighAngle.png)에서 실제 렌더하고 PNG를 직접 열어 연속 포말 띠·반복 굴곡이 사라진 것을 확인했다. 촬영 호출은 MCP 응답 타임아웃이 있었으나 실행 이력에서 성공(71.1초)을 확인했고 두 PNG가 생성됐다. CPU 작업 경과이며 성능 측정으로 취급하지 않는다. 검사 카메라는 finally에서 제거했다.
+- 수정 전 셰이더는 원본으로 보존했다. 셰이더 조회는 지원=true·오류0·기존 loop hint 경고2다. 정규 호수를 별도 임시 카메라로 MSAA4/1280×720의 눈높이·높은 시점에서 실제 렌더하고 PNG를 직접 열어 연속 포말 띠·반복 굴곡이 사라진 것을 확인했다. 촬영 호출은 MCP 응답 타임아웃이 있었으나 실행 이력에서 성공(71.1초)을 확인했고 두 PNG가 생성됐다. CPU 작업 경과이며 성능 측정으로 취급하지 않는다. 검사 카메라는 finally에서 제거했다.
 - 이번 검증은 셰이더 조회와 고정 시점 2건이며 기존 EditMode85/85·Lab17건을 다시 실행한 결과가 아니다. 사용자가 지적한 실제 비·TPS 구도와 동일한 재현으로 보고하지 않는다. **사용자 물가 미술 재확인 대기**: 같은 물가를 비/맑은 날 눈높이와 위에서 확인하고 흰 띠·등간격 굴곡이 남으면 실패다. 수면 접근·입수 시 실제 접촉 파문이 유지되는지도 확인한다.
 - 이번 단계의 변경은 Resolve 셰이더와 설계·상태·위키뿐이다. 재질·씬·기존 미커밋 변경은 보존했다. 임시 재질 사본은 사용하지 않아 제거하고 수정 전 셰이더·실제 렌더 근거만 보관한다. 빌드·새 검사 도구·커밋은 만들지 않았다.
 
 1. 화면·수영 코드 반영: 캐릭터 잠수에 따라 HUD가 덧씌우던 청록색/기포를 해제하고 숨 부족 경고만 유지한다. 물 광학은 기존 카메라별 합성이 소유한다. 수직 버튼 축과 자동 고속 전환을 제거하고 Dash 홀드+이동으로 고속 수영한다. 상승·하강은 기존 카메라 방향 이동만 사용한다. Space의 수면 턱 올라가기는 유지한다.
 2. 물가·강수 코드 반영: 얕은 물의 일정한 불투명 착색을 깊이에 따라 줄이고 지형 접점의 투명 전환·월드 좌표 포말 변주를 적용했다. 비 법선의 후행 고리, 원거리 세부 감쇠, 정규 호수 SO의 강수 세기를 조정했다. SurfaceInfo W 정수부는 수역 ID, 소수부는 차폐·거리 감쇠 후 실제 비 파문 밝기로 사용한다. 일반 파도가 비 하이라이트로 바뀌지 않도록 실제 비 신호만 전달한다. 화면 미술 인수는 사용자 대기.
-3. 물고기 저작 반영: 정규 LakeVillageWorld의 기존 농어 30개체에 DropItemActor·감지용 Trigger Sphere·SceneEntityId를 연결했다. 보상은 기존 물고기 아이템(100008) 1개이며 별도 보상/저장 경로를 추가하지 않았다. 수영 상태를 벗어나지 않고 즉시 획득한다. ID 30개 중복 없음·ItemData/Count/InteractionData 연결 검사를 거쳐 저장했다. [배치 근거](../../output/ToonWaterWorld/SwimInteractionFix/fish-placements.txt). 획득 후 보상 알림·인벤토리 실패 보존·소비/재방문 정책은 기존 배치 아이템과 같다. 실제 수영 중 획득/저장 플레이는 사용자 대기.
+3. 물고기 저작 반영: 정규 LakeVillageWorld의 기존 농어 30개체에 DropItemActor·감지용 Trigger Sphere·SceneEntityId를 연결했다. 보상은 기존 물고기 아이템(100008) 1개이며 별도 보상/저장 경로를 추가하지 않았다. 수영 상태를 벗어나지 않고 즉시 획득한다. ID 30개 중복 없음·ItemData/Count/InteractionData 연결 검사를 거쳐 저장했다. 배치 근거. 획득 후 보상 알림·인벤토리 실패 보존·소비/재방문 정책은 기존 배치 아이템과 같다. 실제 수영 중 획득/저장 플레이는 사용자 대기.
 
 ## 자동 검증
 
-- Unity Editor 관련 EditMode **85/85 통과, 실패/건너뜀 0**: PlayerSwimTests·WaterRenderingContractTests·GroundDropLedgerTests. 새 HUD 착색 차단 2건과 빠른 수영 홀드 3건, 기존 카메라 수중 구간·CPU/GPU 파도·강수 차폐·획득 원자성/중복/인벤토리 실패/저장 원장 회귀를 포함한다. [MCP 원본 결과](../../output/ToonWaterWorld/SwimInteractionFix/editmode-85.json). NUnit XML 별도 확보나 실제 입력 테스트 통과로 표현하지 않는다.
-- 정규 씬 저장 diff는 YAML 블록 기준 신규 120개(GameObject 참조·콜라이더·ID·Drop 각 30), 기존 생태 프리팹 인스턴스 1개 변경, 삭제 0이다. 기존 지형·구조물 블록은 불변이다. [블록 감사](../../output/ToonWaterWorld/SwimInteractionFix/scene-block-audit.json), [상세 diff](../../output/ToonWaterWorld/SwimInteractionFix/scene.diff).
-- 중간 실제 렌더에서 물가 투명 전환과 비 On/Off의 원형 파문을 확인했다. 원거리 반짝임이 과해 비 신호 전달·세부 감쇠를 후속 수정했으므로 최종 렌더 결과는 별도 기록한다. [물가](../../output/ToonWaterWorld/SwimInteractionFix/Shore-EyeHeight.png). 강수는 실제 날씨 플레이가 아닌 임시 강도 주입이며 finally에서 기존 날씨 참조·강도를 복구했다.
+- Unity Editor 관련 EditMode **85/85 통과, 실패/건너뜀 0**: PlayerSwimTests·WaterRenderingContractTests·GroundDropLedgerTests. 새 HUD 착색 차단 2건과 빠른 수영 홀드 3건, 기존 카메라 수중 구간·CPU/GPU 파도·강수 차폐·획득 원자성/중복/인벤토리 실패/저장 원장 회귀를 포함한다. MCP 원본 결과. NUnit XML 별도 확보나 실제 입력 테스트 통과로 표현하지 않는다.
+- 정규 씬 저장 diff는 YAML 블록 기준 신규 120개(GameObject 참조·콜라이더·ID·Drop 각 30), 기존 생태 프리팹 인스턴스 1개 변경, 삭제 0이다. 기존 지형·구조물 블록은 불변이다. 블록 감사, 상세 diff.
+- 중간 실제 렌더에서 물가 투명 전환과 비 On/Off의 원형 파문을 확인했다. 원거리 반짝임이 과해 비 신호 전달·세부 감쇠를 후속 수정했으므로 최종 렌더 결과는 별도 기록한다. 물가. 강수는 실제 날씨 플레이가 아닌 임시 강도 주입이며 finally에서 기존 날씨 참조·강도를 복구했다.
 - Resolve의 기존 loop hint 경고 2건은 남으며 Shader 오류와 구분한다. Player/Addressables 빌드·장시간/실기 성능은 미수행.
 
 ### 최종 확인
 
-- 후속 셰이더 수정 후 기존 WaterLab을 MSAA4로 별도 폴더에서 실행했다. **17건 통과**, 색/깊이 샘플 모두4·자홍색0. 반잠수·두 수역·건조 동굴·정사영·Fog 소유권·날씨 수면 앞/뒤 차폐 검사 포함. [최종 캡처 메타데이터](../../output/ToonWaterWorld/Rendering/SwimInteractionFix-MSAA4/captures.json). 과거 MSAA1/2 결과를 이번 결과로 승계하지 않는다.
-- 정규 호수의 [비 없음](../../output/ToonWaterWorld/SwimInteractionFix/Rain-Off-Final.png)·[비 있음](../../output/ToonWaterWorld/SwimInteractionFix/Rain-On-Final.png) 실제 출력 2건에서 색4/깊이4·자홍색0, 퍼지는 원형 고리와 원거리 감쇠를 확인했다. [메타데이터](../../output/ToonWaterWorld/SwimInteractionFix/rain-captures-final.json). 실제 비 플레이가 아닌 강도0/1 주입이며 입력·미술 인수와 구분한다.
-- [최종 셰이더 검사](../../output/ToonWaterWorld/SwimInteractionFix/shader-audit-final.txt): Resolve/SurfaceInfo 지원=true, 오류0, C# 컴파일 실패=false, Trigger 조회=true. Resolve의 기존 경고2는 유지한다.
-- 씬을 닫고 저장본을 다시 열어 물고기30·잘못된 연결0·기록된 ID30개 동일·미저장 상태없음을 확인하고 추가 로드한 호수 씬을 닫았다. [재로드 근거](../../output/ToonWaterWorld/SwimInteractionFix/reload-validation.txt). 검증 후 파일은 저장 직후와 동일하다. 실제 인벤토리 지급/사용자 세이브 왕복 검증으로 확대해 표현하지 않는다.
-- 최종 Console에는 동시에 실행된 반응형 환경 테스트에서 발생한 오류3건이 있다. 스택은 `ReactiveEnvironmentIntegrationTests.AuthoredFarmTreeAndActualTerrainCellsSpreadBothWays` 2건과 `TerrainRangeBurnSaveReloadAndPartitionFailurePreserveSource`의 Assert.Throws 경로1건이다. 물 코드의 오류나 전체 Console0으로 보고하지 않고 원문을 [보존](../../output/ToonWaterWorld/SwimInteractionFix/console-final.json)한다. 해당 작업의 판정은 별도 작업 상태를 따른다.
-- 이번 문서·위키 5개에서 로컬 링크128건 존재를 확인했다. [링크 감사](../../output/ToonWaterWorld/SwimInteractionFix/link-audit.json). 이후 추가된 최종 근거도 파일 존재를 재확인한다.
+- 후속 셰이더 수정 후 기존 WaterLab을 MSAA4로 별도 폴더에서 실행했다. **17건 통과**, 색/깊이 샘플 모두4·자홍색0. 반잠수·두 수역·건조 동굴·정사영·Fog 소유권·날씨 수면 앞/뒤 차폐 검사 포함. 최종 캡처 메타데이터. 과거 MSAA1/2 결과를 이번 결과로 승계하지 않는다.
+- 정규 호수의 비 없음·비 있음 실제 출력 2건에서 색4/깊이4·자홍색0, 퍼지는 원형 고리와 원거리 감쇠를 확인했다. 메타데이터. 실제 비 플레이가 아닌 강도0/1 주입이며 입력·미술 인수와 구분한다.
+- 최종 셰이더 검사: Resolve/SurfaceInfo 지원=true, 오류0, C# 컴파일 실패=false, Trigger 조회=true. Resolve의 기존 경고2는 유지한다.
+- 씬을 닫고 저장본을 다시 열어 물고기30·잘못된 연결0·기록된 ID30개 동일·미저장 상태없음을 확인하고 추가 로드한 호수 씬을 닫았다. 재로드 근거. 검증 후 파일은 저장 직후와 동일하다. 실제 인벤토리 지급/사용자 세이브 왕복 검증으로 확대해 표현하지 않는다.
+- 최종 Console에는 동시에 실행된 반응형 환경 테스트에서 발생한 오류3건이 있다. 스택은 `ReactiveEnvironmentIntegrationTests.AuthoredFarmTreeAndActualTerrainCellsSpreadBothWays` 2건과 `TerrainRangeBurnSaveReloadAndPartitionFailurePreserveSource`의 Assert.Throws 경로1건이다. 물 코드의 오류나 전체 Console0으로 보고하지 않고 원문을 보존한다. 해당 작업의 판정은 별도 작업 상태를 따른다.
+- 이번 문서·위키 5개에서 로컬 링크128건 존재를 확인했다. 링크 감사. 이후 추가된 최종 근거도 파일 존재를 재확인한다.
 
 ## 보존·정리
 

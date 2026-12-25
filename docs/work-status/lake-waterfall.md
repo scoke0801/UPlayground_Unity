@@ -2,9 +2,9 @@
 
 ## 폭포 반영 미니맵 재촬영 — 2026-11-15
 
-후속 수정: 사용자 원문 “물이 안보이잖아. 물에 강제적으로 색상을 입혀서 촬영 후 원복하는 형태로 재촬영해”. 앞선 호수 한 곳만 어두운 색으로 촬영한 결과는 가독성 실패다. 현재 이미지는 활성 물 표면7개(호수·상류/폭포·개울·연안 등)를 밝은 파랑 불투명 Unlit 재질로 일시 교체해 다시 촬영한 버전이다. 각 Renderer의 원래 전체 재질 배열은 finally에서 복원했다. [복원 감사](../../output/lake-waterfall/minimap/forced-color-audit.txt):7/7 복원 True. 전체와 폭포 원본 영역에서 파란 물길을 확인했다. Sprite 연결·좌표 유지, sceneDirty=False·QualitySettings 해시 전후 동일. 재촬영 직전 이미지는 `minimap/forced-color-backup/`에 보존했다. 아래 최초 촬영 기록은 실패 이력이며 현재 결과로 승계하지 않는다.
+후속 수정: 사용자 원문 “물이 안보이잖아. 물에 강제적으로 색상을 입혀서 촬영 후 원복하는 형태로 재촬영해”. 앞선 호수 한 곳만 어두운 색으로 촬영한 결과는 가독성 실패다. 현재 이미지는 활성 물 표면7개(호수·상류/폭포·개울·연안 등)를 밝은 파랑 불투명 Unlit 재질로 일시 교체해 다시 촬영한 버전이다. 각 Renderer의 원래 전체 재질 배열은 finally에서 복원했다. 복원 감사:7/7 복원 True. 전체와 폭포 원본 영역에서 파란 물길을 확인했다. Sprite 연결·좌표 유지, sceneDirty=False·QualitySettings 해시 전후 동일. 재촬영 직전 이미지는 `minimap/forced-color-backup/`에 보존했다. 아래 최초 촬영 기록은 실패 이력이며 현재 결과로 승계하지 않는다.
 
-- 현재 LakeVillageWorld를 기존 MinimapCaptureUtility로3600×4200 재촬영해 `Assets/10.Datas/World/LakeVillage/MapBackground.png`를 갱신했다. [전체](../../output/lake-waterfall/minimap/after-preview.png), [폭포 원본 픽셀](../../output/lake-waterfall/minimap/waterfall-detail.png).
+- 현재 LakeVillageWorld를 기존 MinimapCaptureUtility로3600×4200 재촬영해 `Assets/10.Datas/World/LakeVillage/MapBackground.png`를 갱신했다. 전체, 폭포 원본 픽셀.
 - SceneContext.WorldMapConfig가 참조하는 `World/LakeVillage/MinimapConfig.asset`의 backgroundSprite 연결을 확인·저장했다. 이미지 GUID `369896ec80b47a84cb8b18f6cf06b64d`, 중심(1200,700), 범위2400×2800m 유지. Standalone BC7·원본 해상도 유지.
 - 직교 촬영 때 호수만 기존 도구 방식의 임시 지도 재질로 변경하고 원래 LakeVisualV2/LakeWater.mat로 복원했다. 폭포는 현재 배치의 실제 렌더다. 임시 카메라 잔존0·씬 dirty=False, QualitySettings SHA-256 전후 동일.
 - 최초 호출 응답은 시간 초과였으나 이미지 생성과 후속 Sprite 임포트·설정·복원을 별도 확인했다. 중복 촬영하지 않았다.
@@ -20,8 +20,8 @@
 - 상자는 내부 중심선 X=0(직렬화 오차 약0.00005m)에 정렬하고 바닥에 접지했다. 기존 ID `8ce0e1fbf3384abca2ad4d0996d433b7`, 보상·상호작용 계약은 유지했다.
 - 현재 정본: R4 `WideFall_R4.asset`, `LakeWaterfallCave_Interior_R4.asset`, `NaturalOverhang.asset`; Terrain/NavMesh는 R3 자산이다. 상부 암반은 기존 Roof 이름 규칙을 사용한다. 중간 스크립트 `fix-lake-waterfall-r4.csx`를 최종 결과에 재실행하지 않는다.
 - 근접 확인에서 Terrain 구멍 경계가 가느다란 면·빈 틈으로 남는 것을 추가 발견했다. 개방부를 넓히고 상부와 측면을 기존 사면에 봉합했다. 진단용 Terrain 복제는 알파맵 외형이 달라 원래 R3 참조로 복구했으며 사용하지 않는 R4 Terrain 사본은 진단 자료로 보존했다. MCP 삭제 안전 검사에 막혀 삭제는 실행되지 않았다.
-- [최종 물리·경로](../../output/lake-waterfall/r4/physics.txt): 중앙 진입→상자 앞 캡슐27표본 막힘0·바닥 누락0, NavMesh 경로 Complete. ID15,751개 모두 고유. 이는 실제 KCC 조작을 대신하지 않는다.
-- [위쪽](../../output/lake-waterfall/r4/after-overhead.png), [측면](../../output/lake-waterfall/r4/after-side.png), [열린 공간 근접](../../output/lake-waterfall/r4/open-recess.png), [중앙 상자](../../output/lake-waterfall/r4/cave-chest.png). 고정 카메라 확인이며 실제 이동 시 외형·발견·입수/귀환은 사용자 테스트 대기다.
+- 최종 물리·경로: 중앙 진입→상자 앞 캡슐27표본 막힘0·바닥 누락0, NavMesh 경로 Complete. ID15,751개 모두 고유. 이는 실제 KCC 조작을 대신하지 않는다.
+- 위쪽, 측면, 열린 공간 근접, 중앙 상자. 고정 카메라 확인이며 실제 이동 시 외형·발견·입수/귀환은 사용자 테스트 대기다.
 - 최종 저장 `saved=True`, `dirty=False`. 같은 씬 재로드 확인도 수행했으며 이후 추가 보정을 다시 저장했다. 런타임 코드·보상 데이터 변경, Player/Addressables 빌드, 커밋 없음. 기존 R3 계약 테스트16/16은 과거 근거이며 이번에 재실행한 것으로 보고하지 않는다.
 - R4 직전 씬·R3 에셋·셰이더 백업과 진단/최종 캡처 보존. 다른 나무 작업 완료·Editor idle 확인 후 진행했다. 사용자 미술 인수와 실제 상자 획득·저장 왕복은 대기다.
 
@@ -42,11 +42,11 @@
 
 ### 검증과 남은 인수
 
-- [장면 감사](../../output/lake-waterfall/r3/scene-audit.json): 기존15,750개 ID 유지·상자1개 추가, 총15,751개 모두 고유. 상자 ID1개, 누락 스크립트0·재질0, 동굴 메시 유한값 통과.
-- [상호작용·물리 보조 검사](../../output/lake-waterfall/r3/interaction-audit.json): 실제 보상 데이터로 격리 Ledger 첫 획득성공/두 번째거절·총3개 지급·소비 데이터 Import후 재지급거절. **실 플레이어 인벤토리나 저장 슬롯을 수정하지 않았다.** 상자 위치의 수면 없음으로 마른 공간 확인.
+- 장면 감사: 기존15,750개 ID 유지·상자1개 추가, 총15,751개 모두 고유. 상자 ID1개, 누락 스크립트0·재질0, 동굴 메시 유한값 통과.
+- 상호작용·물리 보조 검사: 실제 보상 데이터로 격리 Ledger 첫 획득성공/두 번째거절·총3개 지급·소비 데이터 Import후 재지급거절. **실 플레이어 인벤토리나 저장 슬롯을 수정하지 않았다.** 상자 위치의 수면 없음으로 마른 공간 확인.
 - 입구 앞→상자 앞 캐릭터 캡슐26표본(반경.35m) 막힘0·바닥 누락0. 천장 상향 레이3/3이 내벽 천장에 맞았다. 실제 KCC·키보드/패드 조작 검증의 대체는 아니다.
-- [EditMode16/16](../../output/lake-waterfall/r3/editmode-tests.json): GroundDropLedgerTests8개와 CameraOccluderNameRulesTests8개 모두 통과, 건너뜀0. 저장 복원·중복 방지 **공유 계약 검사**이며 실제 새 상자의 사용자 조작 검증은 남는다.
-- [측면](../../output/lake-waterfall/r3/after-side.png), [상자](../../output/lake-waterfall/r3/cave-chest.png), [동굴 안에서 출구](../../output/lake-waterfall/r3/cave-exit.png). AI 고정 카메라 확인이며 최종 미술·발견의 즐거움은 사용자 확인 대상이다.
+- EditMode16/16: GroundDropLedgerTests8개와 CameraOccluderNameRulesTests8개 모두 통과, 건너뜀0. 저장 복원·중복 방지 **공유 계약 검사**이며 실제 새 상자의 사용자 조작 검증은 남는다.
+- 측면, 상자, 동굴 안에서 출구. AI 고정 카메라 확인이며 최종 미술·발견의 즐거움은 사용자 확인 대상이다.
 - 최종 저장 응답은 `saved=true, isDirty=false`, Terrain/NavMesh 모두 R3 전용 경로·672타일로 확인했다. 마지막 재촬영·Console 조회의 MCP 응답은 시간 초과였으므로 최종 Console0을 주장하지 않는다. 앞서 확보한 촬영과 검사 근거를 보존했다.
 - 런타임 C# 변경·Player/Addressables 빌드·커밋 없음. 다른 MCP의 나무 코드 변경·검사는 보존하며 같은 Unity 검사 실행이 감지되면 쓰기를 대기했다.
 - **사용자 테스트 대기:** 물줄기가 측면/이동 시 버그처럼 보이지 않는지, 호수에서 동굴을 발견·진입·상자 획득·물가로 귀환, 실제 저장/로드·지역 왕복 후 중복 지급 방지, 게임패드/카메라·밤/비·성능.
@@ -69,10 +69,10 @@
 
 ### R2 검증 근거
 
-- [메시·지형 전수 감사](../../output/lake-waterfall/r2/final-audit.json): 당시 높이 변경 4,401표본·최대15.57712m, 허용 구간 밖 변경0. 배치 ID15,750개 보존. 누락 스크립트0·재질0, 메시 유한값·셰이더 진단 통과. 이후 상류 메시 폭 완화·재질 접촉 페이드와 허용 구간 안의 물가186표본을 보정했다. [최종 국소 대조·저장 확인](../../output/lake-waterfall/r2/final-save.json)은 변경4,400표본·최대15.57712m다. Console 오류 조회0.
-- NavMesh 전용 사본 `R2/Navigation.asset` 재생성·씬 연결, 디스크 역직렬화 **672타일** 확인. 최종 물가 보정 후 다시 갱신·저장해 **11,951,220바이트**이며 씬 `isDirty=false`·지형 dirty=false를 재확인했다. 주변 경로4쌍의 전후 상태 동일: 북쪽 산책길1쌍과 동쪽길1쌍 Complete, 기존 다른 북쪽 연결2쌍 Partial 유지. **전부 연결 통과가 아니다.** [작업 완료 표식](../../output/lake-waterfall/r2/navigation.txt).
-- [정면](../../output/lake-waterfall/r2/after-front.png), [측면](../../output/lake-waterfall/r2/after-side.png), [상류 시작](../../output/lake-waterfall/r2/source-head.png), [위쪽](../../output/lake-waterfall/r2/after-overhead.png), [조망](../../output/lake-waterfall/r2/after-vista.png). 고정 카메라와 Scene View로 확인했으며 사용자 인수를 대신하지 않는다.
-- [최신 저장본 차이](../../output/lake-waterfall/r2/saved-scene-audit.json): R2 직전 저장본과 비교했다. 별도 **고사목3개**(`marked-0018_Terrain_DeadTree`, `empty-space-0031_Terrain_DeadTree`, `marked-0024_Terrain_DeadTree`)의 반응 샘플·Collider·ReactiveEnvironmentObject도 변경돼 보존 검사기는 실패로 남겼다. 이 세 고사목은 폭포 범위 밖이며 저작 스크립트로 수정하지 않았다. 기존 미커밋 환경 코드의 자동 갱신 가능성이 있으나 원인을 확정하지 않았고 임의 원복하지 않았다. 나무 피격 구성 전부 불변이라고 보고하지 않는다.
+- 메시·지형 전수 감사: 당시 높이 변경 4,401표본·최대15.57712m, 허용 구간 밖 변경0. 배치 ID15,750개 보존. 누락 스크립트0·재질0, 메시 유한값·셰이더 진단 통과. 이후 상류 메시 폭 완화·재질 접촉 페이드와 허용 구간 안의 물가186표본을 보정했다. 최종 국소 대조·저장 확인은 변경4,400표본·최대15.57712m다. Console 오류 조회0.
+- NavMesh 전용 사본 `R2/Navigation.asset` 재생성·씬 연결, 디스크 역직렬화 **672타일** 확인. 최종 물가 보정 후 다시 갱신·저장해 **11,951,220바이트**이며 씬 `isDirty=false`·지형 dirty=false를 재확인했다. 주변 경로4쌍의 전후 상태 동일: 북쪽 산책길1쌍과 동쪽길1쌍 Complete, 기존 다른 북쪽 연결2쌍 Partial 유지. **전부 연결 통과가 아니다.** 작업 완료 표식.
+- 정면, 측면, 상류 시작, 위쪽, 조망. 고정 카메라와 Scene View로 확인했으며 사용자 인수를 대신하지 않는다.
+- 최신 저장본 차이: R2 직전 저장본과 비교했다. 별도 **고사목3개**(`marked-0018_Terrain_DeadTree`, `empty-space-0031_Terrain_DeadTree`, `marked-0024_Terrain_DeadTree`)의 반응 샘플·Collider·ReactiveEnvironmentObject도 변경돼 보존 검사기는 실패로 남겼다. 이 세 고사목은 폭포 범위 밖이며 저작 스크립트로 수정하지 않았다. 기존 미커밋 환경 코드의 자동 갱신 가능성이 있으나 원인을 확정하지 않았고 임의 원복하지 않았다. 나무 피격 구성 전부 불변이라고 보고하지 않는다.
 - 보존: R2 직전 최신 씬 약356MB, 기존 R1 미저장 내용 포함 씬 백업, 원본 Terrain/NavMesh, 파생 자산·각 meta·검수 캡처·검사 JSON. 실패 진단 캡처는 원인 근거라 유지했다. Player·Addressables 빌드와 커밋 없음.
 - **미수행:** 실제 조작으로 상류→낙구→입수→육지 복귀, 밤·비·이동 카메라·성능, 미술 인수. 사용자 확인은 아래 LW-01~03을 현재 R2 저장본에서 수행한다. 낙구 `(1144,93.5,1029)`, 상류 소 약 `(1157,101.1,1055)`.
 
@@ -109,8 +109,8 @@
 ## 확인 범위와 제한
 
 - AI/Unity: 최초 배치 전후 기존 Transform 변경 0, Terrain 높이 표본 변경 0. 이후 위 세 장식 바위를 명시적으로 보정했다. 지형·NavMesh는 저작하지 않았다.
-- 고정 카메라 정면·측면·위쪽·조망 촬영을 확인했다. 최종 정면은 [after-front.png](../../output/lake-waterfall/after-front.png), 위쪽은 [after-overhead.png](../../output/lake-waterfall/after-overhead.png), 조망은 [after-vista.png](../../output/lake-waterfall/after-vista.png). 실제 입력이나 밤·비 검증을 뜻하지 않는다. 주변 기존 암반의 늘어진 질감은 별도 개선 대상이다.
-- 저장본 보조 검사: `node Tools/OpenWorld/audit-lake-waterfall.mjs`, [원본 결과](../../output/lake-waterfall/saved-scene-audit.json). 기존 직렬화 문서 삭제 0, 신규 폭포 자산 `.meta` 누락 0. **Unity 재로드·Missing Script·성능 검사를 대체하지 않는다.**
+- 고정 카메라 정면·측면·위쪽·조망 촬영을 확인했다. 최종 정면은 after-front.png, 위쪽은 after-overhead.png, 조망은 after-vista.png. 실제 입력이나 밤·비 검증을 뜻하지 않는다. 주변 기존 암반의 늘어진 질감은 별도 개선 대상이다.
+- 저장본 보조 검사: `node Tools/OpenWorld/audit-lake-waterfall.mjs`, 원본 결과. 기존 직렬화 문서 삭제 0, 신규 폭포 자산 `.meta` 누락 0. **Unity 재로드·Missing Script·성능 검사를 대체하지 않는다.**
 - 백업 대조에서 폭포 이외의 환경 반응 피격체 1,000개도 Box 비활성화·Capsule 추가·참조 교체 상태임을 발견했다(기존 문서 3,000개, 신규 Capsule 문서 1,000개). 다른 작업의 미커밋 환경 코드가 있는 상태이며 이 변경의 실행 주체는 확정하지 않았다. 단순 재직렬화가 아닌 동작 변경이므로 임의 원복하지 않고 작업 전 씬과 함께 보존했다. 이 차이를 폭포 작업의 보존 검사 통과로 보고하지 않는다.
 - 최종 누락 참조 검사·신규 바위 충돌체 추가·물살 추가 명령은 MCP 단절로 성공 여부를 확인하지 못했다. 저장본에는 추가 물살 컴포넌트가 없고 신규 암반의 개별 충돌체도 검증되지 않았다. 이동·낙하 품질 인수는 보류다.
 - 원본 보존 백업 약 354MB와 비교 JSON·최종 캡처를 유지한다. 실패한 Scene View 캡처 2개만 정리했다. 빌드·커밋 없음.

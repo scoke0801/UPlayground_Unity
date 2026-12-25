@@ -17,8 +17,8 @@ MotionWarpBuildValidator와 같은 `TryValidateMappedProfiles`를 열린 Unity E
 
 기존 `BakeMissingProjectProfiles`가 PlayMode 기준 프로필과 오프라인 측정을 대조한 뒤 누락 프로필을 적용했다. 최초 준비 실행은 프로필 적용 후 실행 설정 미이관 15건으로 실패했고, 이관 후 전체 매핑 검증을 다시 실행해 통과했다. 검증기를 완화하지 않았다. C# 소스 변경이 없어 컴파일·Hot Reload는 수행하지 않았다. 실행 직전 Editor는 Edit Mode, 컴파일 중 아님, scriptCompilationFailed=false였다.
 
-- [전체 매핑 검증 원문](motionwarp-build-validation.txt)
-- [프로필 측정 원문](motionwarp-build-bake.json): 프로필 13개, OK 13, 측정 실패 0. 제자리로 분류한 궁극기 2개는 이 보고서의 적용 행에서 제외된다.
+- 전체 매핑 검증 원문
+- 프로필 측정 원문: 프로필 13개, OK 13, 측정 실패 0. 제자리로 분류한 궁극기 2개는 이 보고서의 적용 행에서 제외된다.
 - 제자리 판정 원문: `Logs/MotionWarpReplacement/stationary-windows.txt`.
 - 기존 도구: [WarpRootMotionBatchBakeWindow.cs](../../Assets/02.Scripts/GameActor/Editor/WarpRootMotionBatchBakeWindow.cs).
 - 운영: [전투 저작](../../Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md), [검증 지침](../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md).

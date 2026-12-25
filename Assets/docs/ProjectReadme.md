@@ -1,6 +1,6 @@
 # UPlayground — TPS 액션 게임 프로젝트
 
-Unity 6 (6000.0.60f1) 기반 싱글플레이 TPS 액션 게임. URP 렌더링 파이프라인.
+Unity 6 (6000.3.21f1) 기반 싱글플레이 TPS 액션 게임. URP 렌더링 파이프라인.
 
 ---
 
@@ -329,11 +329,7 @@ Assets/
 | [GAME_MATH_LEARNING_GUIDE.html](guide/GAME_MATH_LEARNING_GUIDE.html) | 프로젝트 실제 코드로 배우는 게임 수학 — 초중등 눈높이의 좌표·벡터·내적·외적·회전·보간부터 포물선, 모션 워프, 카메라, 미니맵 변환, 피해 배율, 가중치·시드 난수까지 그림·식·코드·연습 문제로 설명 |
 | [LAKE_OF_LIFE_CHAPTER1_STORY_FLOW_REVISION_SPEC.md](design/content/lake-of-life/LAKE_OF_LIFE_CHAPTER1_STORY_FLOW_REVISION_SPEC.md) | 생명의 호수 제1장 스토리 수정 스펙 — 메인·서브 퀘스트 분리, 4막 신전 미스터리, 동료 합류, 수호자 중간 위협, 선택 주인공 기반 최종 보스와 구현·검증 경계 |
 | [LAKE_VILLAGE_VISUAL_QUALITY_DESIGN.md](design/world-art/lake-of-life-world/LAKE_VILLAGE_VISUAL_QUALITY_DESIGN.md) | 호수 마을 월드 비주얼 품질 개선 설계 — 레퍼런스 대비 진단(지면·색·그림자·대기·스타일), PolishTool 단일 소스 제약, 지형 풀 디테일 수치 검증(셀 10.9%·스폰 주변 0개), 4단계 계획과 기준 샷 검증. 개선 전 기준 샷 6장 촬영, 풀 디테일 미렌더 원인 미확인, 구현 미착수 |
-| [TERRAIN_DETAIL_GRASS_RENDER_FIX_TASK.md](requests/TERRAIN_DETAIL_GRASS_RENDER_FIX_TASK.md) | 지형 디테일 풀 미렌더 원인 규명·수정 작업 요청서 — 확인된 사실, 가설 6개, 런타임 복제 실험 절차, Frame Debugger 측정법, 보고 형식과 완료 조건. 별도 에이전트용. 수정 적용·스크린샷 확인 완료(원인: 디테일 산포 모드 불일치), git 미추적 위험은 13.1, 요청자 측 독립 검증은 15장 |
 | [GAMEPLAY_GUIDE.md](Complete/GAMEPLAY_GUIDE.md) | 게임 플레이 가이드 — 플레이어 조작키, 전투 흐름, 회피·가드·대시, 캐릭터 교체, 회복 오브 등 "어떻게 플레이하는가" |
-| [PROJECT_SYSTEM_IMPROVEMENT_EXECUTION_PLAN.md](Complete/PROJECT_SYSTEM_IMPROVEMENT_EXECUTION_PLAN.md) | 프로젝트 기반 시스템 개선 실행 계획 — 비동기 초기화, 씬 전환, Addressables, 이벤트, 세이브, asmdef·테스트 단계별 정비 |
-| [CODE_STRUCTURE_IMPROVEMENT_ROADMAP.md](Complete/CODE_STRUCTURE_IMPROVEMENT_ROADMAP.md) | 코드 구조 개선 로드맵 — 폴더 표류 정리, CLAUDE.md 재동기화, 네임스페이스 일관성, 싱글톤 핫스팟 캐싱, 대형 파일 분할 우선순위 |
-| [MOTIONSET_ASMDEF_PACKAGE_REFACTOR_PLAN.md](Complete/MOTIONSET_ASMDEF_PACKAGE_REFACTOR_PLAN.md) | MotionEvent/MotionSet asmdef 패키지 분리 리팩터 계획 — 프레임워크/구체 이벤트 경계 판정, SerializeReference·MovedFrom 직렬화 안전성, Executor·에디터 하드코딩 역전, Phase 1~4 |
 | [ACTOR_ID_SYSTEM_GUIDE.md](Complete/ACTOR_ID_SYSTEM_GUIDE.md) | Actor ID 시스템 — 데이터 정의, 런타임 스폰, 에디터 사용법 |
 | [ACTOR_SIMULATION_RANGE_SYSTEM_GUIDE.md](Complete/ACTOR_SIMULATION_RANGE_SYSTEM_GUIDE.md) | 플레이어 중심 액터 시뮬레이션 범위 설계 — 일반 몬스터/NPC의 AI·상태 머신·KCC·Animancer 일괄 정지와 안전한 복귀 정책 |
 | [CRAFTING_SYSTEM_GUIDE.md](Complete/CRAFTING_SYSTEM_GUIDE.md) | 제작(Crafting) 시스템 — 레시피, 재료, 언락 조건 |
@@ -352,9 +348,6 @@ Assets/
 | [FLOWGRAPH_SYSTEM_GUIDE.html](guide/FLOWGRAPH_SYSTEM_GUIDE.html) | FlowGraph — 게임 흐름 노드 그래프, 토큰 실행 모델, 노드 카탈로그, GraphView 에디터, SubGraph/Blackboard, TriggerComposer 변환 (md 병행: [FLOWGRAPH_SYSTEM_GUIDE.md](guide/FLOWGRAPH_SYSTEM_GUIDE.md)) |
 | [ULTIMATE_CINEMATIC_STAGE_GUIDE.html](guide/ULTIMATE_CINEMATIC_STAGE_GUIDE.html) | 궁극기 암전·별도 스테이지 연출 — UltimateSequencePlayer 실행 흐름, 일반적 구현 4종(제자리/오프월드/Additive/RenderTexture) 비교, 오프월드 스테이지 권장 설계와 UltimateStageContext 구현 가이드, 동기 Restore·Active 씬 함정 |
 | [ATTACK_CANCEL_SYSTEM_GUIDE.md](guide/ATTACK_CANCEL_SYSTEM_GUIDE.md) | 공격 캔슬(인터럽트) 시스템 — PlayerInterruptAction 마스크, 캔슬 윈도우, 이동 후딜 캔슬 게이트(윈드업/멀티히트 제외), 마이그레이션 메뉴 |
-| [COMBAT_SYSTEM_ARCHITECTURE_REFACTOR_PLAN.md](Complete/COMBAT_SYSTEM_ARCHITECTURE_REFACTOR_PLAN.md) | 전투 시스템 구조 개선 계획 — DamageResolver, DefenseResolver, ReactionResolver, CombatActionRunner 단계별 리팩토링 |
-| [COMBAT_SYSTEM_NEXT_IMPROVEMENT_PROPOSAL.md](Complete/COMBAT_SYSTEM_NEXT_IMPROVEMENT_PROPOSAL.md) | 전투 시스템 다음 개선 제안 — 웹 레퍼런스 기반 Runner, CombatResult, Pipeline, 검증기, 전투 로그 개선 우선순위 |
-| [ATTACHED_HITBOX_COLLISION_IMPLEMENTATION_PLAN.md](Complete/ATTACHED_HITBOX_COLLISION_IMPLEMENTATION_PLAN.md) | 부착형 HitBox 충돌 판정 구현 계획 — Hurtbox 없이 무기·신체 Collider 기반 판정, Sweep 보정, 자동 부착 에디터와 MotionSet 검증 설계 |
 | [ENEMY_LOCOMOTION_GUIDE.md](Complete/ENEMY_LOCOMOTION_GUIDE.md) | 몬스터 방향성 로코모션 — EnemyLocomotionHelper 8방향 분기, Walk·WalkSlow·Run 스타일, LocoMotionSetupWindow 클립 등록 |
 | [PLAYER_COMBAT_WEAPON_STATE_GUIDE.md](guide/PLAYER_COMBAT_WEAPON_STATE_GUIDE.md) | 플레이어 전투 무기 상태 연동 — 전투 진입/해제 시 무기 장착·해제 처리 설계 |
 | [WEAPON_SYSTEM_GUIDE.md](guide/WEAPON_SYSTEM_GUIDE.md) | Weapon 시스템 — EquipmentSO 기반 장착, ParentConstraint 부착, 발도 상태, 레거시 분석과 개선 로드맵 |
@@ -363,18 +356,13 @@ Assets/
 | [LEVEL_GRADE_COMBAT_BALANCE_POLICY.md](LEVEL_GRADE_COMBAT_BALANCE_POLICY.md) | 레벨 / 등급 기반 전투 시간 밸런스 정책 — 저레벨·동레벨 Normal, Elite, Boss 기준 전투 시간과 검증 절차 |
 | [MONSTER_HEAVY_ATTACK_TELEGRAPH_GUIDE.md](guide/MONSTER_HEAVY_ATTACK_TELEGRAPH_GUIDE.md) | 몬스터 공격 범위 텔레그래프 — AbilityAttackInfo, HitPhaseData, EnemyCombat 기반 범위 예고 표시와 확장 설계 |
 | [MONSTER_BREAK_SPECIAL_ATTACK_SYSTEM_DESIGN.md](design/combat/monster/MONSTER_BREAK_SPECIAL_ATTACK_SYSTEM_DESIGN.md) | 몬스터 브레이크 / 행동 불능 / 특수공격 — Poise, 피격 반응, 브레이크 게이지, 특수공격 입력 기회 통합 설계 |
-| [COMBAT_ENCOUNTER_COMPOSITION_GUIDE.md](design/combat/encounter/COMBAT_ENCOUNTER_COMPOSITION_GUIDE.md) | 전투 구도 개선 가이드 — 잡몹 소탕전(쓸어버리기)·보스 결투전(소울식)·넓은 무쌍식 카메라·소울식 락온 기획, 교전 판정, 시나리오, 단계별 실행 계획 (작업 요청 프롬프트: [COMBAT_ENCOUNTER_COMPOSITION_TASK_PROMPTS.md](requests/COMBAT_ENCOUNTER_COMPOSITION_TASK_PROMPTS.md)) |
+| [COMBAT_ENCOUNTER_COMPOSITION_GUIDE.md](design/combat/encounter/COMBAT_ENCOUNTER_COMPOSITION_GUIDE.md) | 전투 구도 개선 가이드 — 잡몹 소탕전(쓸어버리기)·보스 결투전(소울식)·넓은 무쌍식 카메라·소울식 락온 기획, 교전 판정, 시나리오, 단계별 실행 계획 (작업 요청 프롬프트: COMBAT_ENCOUNTER_COMPOSITION_TASK_PROMPTS.md) |
 | [TARGETED_PROJECTILE_AOE_GUIDE.md](guide/TARGETED_PROJECTILE_AOE_GUIDE.md) | 타게팅 투사체 AOE — 락온 대상, 몬스터 스킬 대상, 텔레그래프 예약 위치 기반 범위 투사체 설계 |
 | [PARTY_LEVEL_POWER_DESIGN.md](Complete/PARTY_LEVEL_POWER_DESIGN.md) | 파티 레벨 / 전투력 계산 설계 — 캐릭터별 레벨, 성장 스탯, 전투력 산출 API |
-| [BEHAVIOR_TREE_IMPROVEMENT_PLAN_GUIDE.md](Complete/BEHAVIOR_TREE_IMPROVEMENT_PLAN_GUIDE.md) | Behavior Tree 개선 방안 — Behavior Designer Pro 3 레퍼런스 기반 자체 BT 개선 로드맵 |
-| [BEHAVIOR_TREE_EDITOR_IMPROVEMENT_EXECUTION_PLAN.md](Complete/BEHAVIOR_TREE_EDITOR_IMPROVEMENT_EXECUTION_PLAN.md) | Behavior Tree 에디터 개선 실행 계획 — 노드 검색, Blackboard 검증, Trace/제작 UX 보강 순서 |
-| [MONSTER_AI_BT_APPLICATION_PLAN_GUIDE.md](Complete/MONSTER_AI_BT_APPLICATION_PLAN_GUIDE.md) | 몬스터 AI BT 적용 평가 및 작업 계획 — 현재 구조 유지 판단, Intent/Utility 계층 추가, 단계별 적용 로드맵 |
 | [BEHAVIOR_TREE_BLACKBOARD_AND_MONSTER_AI_ADVANCEMENT_SPEC.md](Complete/BEHAVIOR_TREE_BLACKBOARD_AND_MONSTER_AI_ADVANCEMENT_SPEC.md) | BT Blackboard·몬스터 AI 고도화 — 안정 ID Registry/Reference/Handle, Subtree Key 계약, 최신 AbilitySet·GAS 권위 기반 Intent→Ability 선택·실행 재정렬 |
 | [GAMEPLAY_TAG_SYSTEM_GUIDE.md](Complete/GAMEPLAY_TAG_SYSTEM_GUIDE.md) | GameplayTag 시스템 — 계층형 태그, GameplayTagRegistrySO + 자동 enum 생성, GameplayTagContainer 런타임 부착, 상태 머신 통합 |
-| [GAMEPLAY_TAG_DATA_MIGRATION_SPEC.md](Complete/GAMEPLAY_TAG_DATA_MIGRATION_SPEC.md) | GameplayTag 데이터화 마이그레이션 스펙 — 태그가 검증 안 되는 단일 string이라 오타·리네임·삭제에 취약, 레지스트리 단일 소스 + 인터닝 핸들 + 검증 드로어(옵션 C), Core 비의존 리졸버 경계, Phase 0~6 단계·하위호환·GAS B1/C3 연계 |
 | [GAS_SYSTEM_GUIDE.html](guide/GAS_SYSTEM_GUIDE.html) | Gameplay Ability(GAS) 사용 가이드 — Core/Adapter/Data/Actor 4계층, 데이터 흐름(AbilitySet→Ability→Variant→Payload→Motion), Prepare/Commit 실행 생명주기, Attribute·Effect, 셋업·사용 예시·에디터 도구·확장 포인트 |
 | [GAMEPLAY_ABILITY_SYSTEM_SPEC.md](Complete/GAMEPLAY_ABILITY_SYSTEM_SPEC.md) | Gameplay Ability / 스킬 시스템 구조 스펙 — Ability·Effect·Tag·자원·쿨다운의 데이터 스키마, asmdef 경계, 실행 트랜잭션, 저장·교체·잔류 공격, 검증·텔레메트리·단계별 완료 조건 |
-| [GAMEPLAY_ABILITY_GAS_FULL_MIGRATION_SPEC.md](Complete/GAMEPLAY_ABILITY_GAS_FULL_MIGRATION_SPEC.md) | GAS 기반 완전 마이그레이션 스펙 — 통합 AbilitySystemComponent, 런타임 디버거, Ability Task, Attribute Set, EffectSpec과 기존 Stat·Health·Poise·자원 권위 제거 계획 |
 | [PASSIVE_ABILITY_SYSTEM_SPEC.md](Complete/PASSIVE_ABILITY_SYSTEM_SPEC.md) | 캐릭터 패시브 어빌리티 적용 스펙 — 캐릭터별 무제한 보유, CharacterSelect 대표 2개 노출, 공격·쿨다운·방어 Trigger·아이템·제작·경험치·Effect 지속시간 보정 계약 |
 | [BUFF_DEBUFF_SYSTEM_SPEC.md](Complete/BUFF_DEBUFF_SYSTEM_SPEC.md) | 버프·디버프 시스템 및 HUD 표시 스펙 — GameplayEffect 표시 데이터·가시성 정책·읽기 계약, UI_HUD_PlayerInfo 아이콘 영역과 프리팹 빌더, 검증·테스트 기준 |
 | [EVENT_MANAGER_GUIDE.md](Complete/EVENT_MANAGER_GUIDE.md) | EventManager 타입 안전 이벤트 버스 — enum + IEventData 페어, 데이터/무데이터 오버로드, 씬 전환 자동 정리, 디버그 헬퍼 |
@@ -447,8 +435,8 @@ Assets/
 
 ## 🚀 개발 환경
 
-- **Unity** 6 (6000.0.60f1) — URP
+- **Unity** 6 (6000.3.21f1) — URP
 - **Frame Timing** VSync 우선 (QualitySettings.vSyncCount = 1, Application.targetFrameRate = -1)
 - **KCC AutoSimulation** KCCSimulator 컴포넌트로 제어
-- **빌드 / 테스트** Unity 에디터에서 직접 실행. 자동화 테스트 스위트 없음.
+- **빌드 / 테스트** Unity 에디터에서 직접 실행. 자동 테스트 범위는 [테스트 지침](guide/TEST_VALIDATION_GUIDE.md)을 따른다.
 - **언어** C#. 주석 / 커밋 / 문서 모두 한국어.

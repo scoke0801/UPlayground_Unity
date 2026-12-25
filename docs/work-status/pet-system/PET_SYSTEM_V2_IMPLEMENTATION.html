@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>펫 V2 구현 및 사용자 검수</title>
 <style>body{max-width:1120px;margin:40px auto;padding:0 24px 80px;background:#fafbf7;color:#252923;font:16px/1.85 "Malgun Gothic",sans-serif;word-break:keep-all}h2{margin-top:36px;border-top:1px solid #d4d8ce;padding-top:14px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d4d8ce;padding:10px;text-align:left;vertical-align:top}th{background:#edf0e8}code{background:#edf0e8;padding:2px 4px}a{color:#355b35}img{max-width:100%}</style></head><body>
 <h1>펫 시스템 V2 구현 및 사용자 검수</h1>
-<p>2026-11-10 · Unity 6000.3.21f1 / URP. <a href="../../../Assets/docs/design/ui-player/pet-system/PET_SYSTEM_V2_DESIGN.html">설계서</a>와 <a href="../../../Assets/docs/requests/PET_SYSTEM_V2_IMPLEMENTATION_PROMPT.txt">구현 요청문</a>을 기준으로 코드·데이터·메뉴를 반영했다. 실제 추종 감각, 좌석 접촉, 수영 경계, 패드 조작은 <strong>사용자 테스트 대기</strong>다. 이 문서는 플레이 검수 완료 선언이 아니다.</p>
+<p>2026-11-10 · Unity 6000.3.21f1 / URP. <a href="../../../Assets/docs/design/ui-player/pet-system/PET_SYSTEM_V2_DESIGN.html">설계서</a>와 구현 요청문을 기준으로 코드·데이터·메뉴를 반영했다. 실제 추종 감각, 좌석 접촉, 수영 경계, 패드 조작은 <strong>사용자 테스트 대기</strong>다. 이 문서는 플레이 검수 완료 선언이 아니다.</p>
 <h2>반영 범위</h2>
 <ul>
 <li>PetBrain의 생성·표시·일반 복귀를 분리했다. 근거리 경로 실패, 막힘, 일반 점프, 메뉴 닫힘은 복귀 조건이 아니다. 경로 실패는 정지 후 재경로한다. 원거리 연속 이탈 1초와 복귀 유예 3초를 모두 만족해야 한다. 안전 후보가 없으면 기다린다. 복귀 후보는 완전 NavMesh 경로·캡슐 여유·경사·층 높이·수면 여부를 검사한다.</li>

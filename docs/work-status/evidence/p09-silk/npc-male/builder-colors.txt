@@ -1,0 +1,30 @@
+P09 Builder 주민 얼굴 20종 · 색상 선택
+프리셋 탭에서 P09_NpcR04 또는 P09_NpcMale 검색 후 01~10 중 선택
+외형 > 색상에서 피부와 눈 색상 변경. 기본 > 홍채 색상에서도 눈 색상 변경 가능.
+
+프로젝트 전체 BuildPreset과 P09FaceMeshProfileSO 검색에서 번호별 경로가 하나씩인지 확인했다.
+저장된 프리셋의 복제본으로 Unity 격리 장면에서 성별별 기본 모델에 AppearanceApplier.Apply를 실행했다.
+각 조합에서 활성 얼굴 렌더러의 피부 슬롯과 홍채 슬롯이 선택한 프로필 재질과 각각 일치하고 조합이 중복되지 않았다.
+총 300개 조합 통과. UI 직접 클릭 및 실제 대화 중 검사는 포함하지 않는다.
+
+프리셋 이름 / 피부 수 x 홍채 수 = 고유 조합 수 / 프리셋 GUID / 얼굴 프로필 GUID
+P09_NpcR04_01 3 x 5 = 15  21139ea36b31f5248899fb45e7834556  8c0cf64d0fb0ca04b8e133d4fb1015ef
+P09_NpcR04_02 3 x 5 = 15  d7e1fc547f7b2de48bdb3b07be1c4740  c0244a9ae5775ae45904e50c6bfe36a0
+P09_NpcR04_03 3 x 5 = 15  1d2a31270a2cf0e4195cbe52c6f08e09  2af179d6b608c4542bbcaca4a11becc0
+P09_NpcR04_04 3 x 5 = 15  1ebdb882e328ffa4eb1465c695869d38  af3e2274a68eb284c9d4ed8388048021
+P09_NpcR04_05 3 x 5 = 15  35ef5c07a6a6e9b4d8aa23a6aff850d6  3db92485573bcd548a7f6da183abc245
+P09_NpcR04_06 3 x 5 = 15  0a5d96b4ead5bb44db1209c3f914400a  013d74b9b872d9a49a71f98f6ccd4883
+P09_NpcR04_07 3 x 5 = 15  170d39bb87e08bf4a97eab966a96f2f4  d5de964e15172f84bb88289f71a6627b
+P09_NpcR04_08 3 x 5 = 15  55a29a3beb42cdb4696d64deddc7c4cc  0a74ed7b32bd296408552a27b2b7ed3c
+P09_NpcR04_09 3 x 5 = 15  12478c20dd6fa704b84bcce320115bb8  1745b6603a8c4394bb9c075e3452ac71
+P09_NpcR04_10 3 x 5 = 15  4c0608d1557d7154cb7803734b83cceb  af442b448ed10a546981c522fb82fd1b
+P09_NpcMale_01 3 x 5 = 15  5d12d58fa072e184da8ff8b83776cfb8  2b7f04cc27df7a540b57c47bba198f3d
+P09_NpcMale_02 3 x 5 = 15  5770830f5cd6178449e587b2041fbad0  e2ffaff96f179cc41bd862299c0f71ff
+P09_NpcMale_03 3 x 5 = 15  a06dc3ea435e8ab4ba14adaf3b581611  a357b099ba5b47642b0a1b2ecc414ae0
+P09_NpcMale_04 3 x 5 = 15  657a9c9709538ed40bc9ea580d95ddfa  fc026e4f33fc9cc499d34e0b22ad13ce
+P09_NpcMale_05 3 x 5 = 15  7899932c4794cbd43947eeede5a65b5b  da05676ac787558488f39134248422c9
+P09_NpcMale_06 3 x 5 = 15  f7464b3af034c674384e677630951d0f  16ae4b5a62e47e74789f3914c5369ab9
+P09_NpcMale_07 3 x 5 = 15  ede89645eb188f7428307cb8dc47b92d  084a70d23d340bb4d8c7459e931ce296
+P09_NpcMale_08 3 x 5 = 15  1e4e0dd54bb370e4e99c079109414fa7  209673b50a5dbe247bc94089ba0d36e9
+P09_NpcMale_09 3 x 5 = 15  d1ecdb2344a65c54ea79831da07dd2a1  7e564187fc27a9e4385b9912c8dc07e1
+P09_NpcMale_10 3 x 5 = 15  7de8b0fd344ee6a4ba091d1b7d501e5d  c4b1ae7635e65554b95dd5da9d5efe31

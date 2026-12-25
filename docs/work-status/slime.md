@@ -6,7 +6,7 @@ ImageGen 기본 도구로 강변 조우 구도, 대기 정면, 도약 직전 측
 
 ## 외형 제작
 
-Astra 아티스트가 Blender MCP로 물결처럼 말린 윗선과 알갱이 모양의 눈을 모델링했다. ImageGen 청록 알베도를 몸체 UV에 배치하고 정면에 호박색 핵을 합성했다. Unity에서는 기존 `UPlayground/Character/CharacterToon` 셰이더의 윤곽광과 광택으로 젤리의 두께를 표현한다. [Blender 원본](../../Tools/ArtSource/Slime/Slime.blend) · [Unity FBX](../../Assets/08.Models/Characters/Slime/Slime.fbx) · [ImageGen 원본](../../Tools/ArtSource/Slime/Slime_Jade_ImageGen.png) · [Unity 몸체 알베도](../../Assets/08.Models/Characters/Slime/Textures/Slime_Body_Albedo.png)
+Astra 아티스트가 Blender MCP로 물결처럼 말린 윗선과 알갱이 모양의 눈을 모델링했다. ImageGen 청록 알베도를 몸체 UV에 배치하고 정면에 호박색 핵을 합성했다. Unity에서는 기존 `UPlayground/Character/CharacterToon` 셰이더의 윤곽광과 광택으로 젤리의 두께를 표현한다. [Blender 원본](../../Tools/ArtSource/Slime/Slime.blend) · [Unity FBX](../../Assets/08.Models/Characters/Production/Monster/Slime/Slime.fbx) · [ImageGen 원본](../../Tools/ArtSource/Slime/Slime_Jade_ImageGen.png) · [Unity 몸체 알베도](../../Assets/08.Models/Characters/Runtime/Monster/Slime/Textures/Slime_Body_Albedo.png)
 
 Blender에서 몸체 자기 교차와 비다양체 모서리가 각각 0건임을 확인했다. Unity Editor의 독립 프리뷰에서 폭 0.748m, 높이 0.546m, 깊이 0.557m, 바닥 피벗, +Z 전방, 메시 3개와 총 7,700삼각형을 확인했다. 각 메시의 UV·노멀·탄젠트와 재질 2종이 로드됐고 몸체에는 sRGB 알베도(1024×1024)가 연결됐다. Blender 사선 · Blender 측면 근접 · Unity 사선 · Unity 측면
 
@@ -14,7 +14,7 @@ Blender에서 몸체 자기 교차와 비다양체 모서리가 각각 0건임�
 
 ## 애니메이션
 
-Astra 아티스트가 Blender MCP에서 몸체와 두 눈이 함께 변형되는 4본 리그와 30fps 클립 7개를 만들었다. `Hit`은 짧은 피격, `Hurt`는 무겁게 무너지는 피격으로 정의했다. 이동은 `Move_Hop`을 반복하며 루트는 제자리를 유지하므로 월드 전진은 이동 시스템에서 연결한다. [Blender 애니메이션 원본](../../Tools/ArtSource/Slime/Slime_Animation.blend) · [Unity Generic FBX](../../Assets/08.Models/Characters/Slime/Slime_Animation.fbx) · Blender 대표 자세 · Unity 주요 자세
+Astra 아티스트가 Blender MCP에서 몸체와 두 눈이 함께 변형되는 4본 리그와 30fps 클립 7개를 만들었다. `Hit`은 짧은 피격, `Hurt`는 무겁게 무너지는 피격으로 정의했다. 이동은 `Move_Hop`을 반복하며 루트는 제자리를 유지하므로 월드 전진은 이동 시스템에서 연결한다. [Blender 애니메이션 원본](../../Tools/ArtSource/Slime/Slime_Animation.blend) · [Unity Generic FBX](../../Assets/08.Models/Characters/Runtime/Monster/Slime/Slime_Animation.fbx) · Blender 대표 자세 · Unity 주요 자세
 
 | 클립과 Unity 자세표 순서 | 길이 | 주요 동작 |
 |---|---:|---|

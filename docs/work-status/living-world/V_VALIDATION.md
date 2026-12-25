@@ -2,7 +2,7 @@
 
 2026-10-23 / 대상 **LW-I1-V1** / **검사 결과·실행 명세 기록, 통합 승인 보류**.
 
-기준은 [테스트 지침](../../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md), [기반 기획의 LW-T01~10](../../../Assets/docs/design/world-art/lake-of-life-world/LAKE_OF_LIFE_LIVING_WORLD_PLAN.md), [V 작업](../../../Assets/docs/requests/LAKE_OF_LIFE_LIVING_WORLD_TASKS.md), [I 통합 기록](I_INTEGRATION.md)이다. 이 문서의 사용자 실행 항목은 결과를 받기 전까지 `사용자 테스트 대기`다. 코드 계약·상태 주입·과거 단일 씬 테스트의 성공은 실제 새 맵 완주를 증명하지 않는다.
+기준은 [테스트 지침](../../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md), [기반 기획의 LW-T01~10](../../../Assets/docs/design/world-art/lake-of-life-world/LAKE_OF_LIFE_LIVING_WORLD_PLAN.md), V 작업, [I 통합 기록](I_INTEGRATION.md)이다. 이 문서의 사용자 실행 항목은 결과를 받기 전까지 `사용자 테스트 대기`다. 코드 계약·상태 주입·과거 단일 씬 테스트의 성공은 실제 새 맵 완주를 증명하지 않는다.
 
 ## 1. 통합 버전과 변경 범위 고정
 

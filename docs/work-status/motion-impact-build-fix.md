@@ -24,7 +24,7 @@ Player 빌드와 실제 전투는 사용자 테스트 대기다. 기존 Windows 
 
 ## 검증
 
-열린 Unity Editor의 MCP에서 기존 베이크와 전체 MotionImpact 빌드 전 검사, MotionWarp 전체 매핑 검사를 실행했다. 최초 두 검사 모두 통과했다. 베이크가 저장한 Ability 4개는 diff를 확인해 기본 필드 추가뿐인 자동 재직렬화를 제거했다. 원래 Ability 값·GUID·기존 사용자 변경은 보존했다. 정리 후 최종 검사 원문은 [검증 결과](motion-impact-build-validation.txt)에 보존한다.
+열린 Unity Editor의 MCP에서 기존 베이크와 전체 MotionImpact 빌드 전 검사, MotionWarp 전체 매핑 검사를 실행했다. 최초 두 검사 모두 통과했다. 베이크가 저장한 Ability 4개는 diff를 확인해 기본 필드 추가뿐인 자동 재직렬화를 제거했다. 원래 Ability 값·GUID·기존 사용자 변경은 보존했다. 정리 후 최종 검사 원문은 검증 결과에 보존한다.
 
 Player·Addressables 빌드, C# 컴파일, Play Mode는 실행하지 않았다. 실전 라온 약공격 연계·강공격의 타격 방향과 반응은 **사용자 테스트 대기**다. MotionWarp 미매핑 경고 12건은 별도 잔존 경고다. lilToon immutable package 변경 경고와 그림자 아틀라스 축소 경고는 이번 예외 원인이 아니며 패키지 원본은 수정하지 않았다.
 

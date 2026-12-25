@@ -118,7 +118,7 @@
 - RiverBasin4km 씬의 루트에 `RiverBasinStarterCave` 프리팹 인스턴스가 있다. 편집 모드에서 직접 볼 수 있다. 피드백을 반영한 입구 좌표는 `(2144, 42.01992, 1133)`, Y 회전은 290도, 입구에서 구조실까지 직선 깊이는 53m다. [RiverBasin4km 씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [동굴 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinStarterCave.prefab)
 - 길가에 있던 릴리 구조 프리팹 한 건의 좌표만 구조실로 이동했다. 시작 의뢰의 길가 몬스터와 진행 조건은 기존 배치를 쓴다. 동굴 초입 몬스터 3마리와 샛길 미믹 1마리는 별도 배치다.
 - 상자 개봉과 샛길 미믹 처치는 전역 플래그에 저장한다. 보상은 기존 회복 물약 3개다. 가방이 가득 차면 철창 조건을 먼저 기록하고 나중에 상자에서 다시 받을 수 있다. 철창의 차단 콜라이더와 NavMesh 장애물은 철창이 올라간 뒤 함께 해제한다. 실내 바닥의 NavMesh는 동굴 배치가 활성화될 때 준비한다.
-- 실내는 기존 던전 바닥, 철창과 등불을 사용한다. 아래 재작업에서 외관과 열린 상자를 교체했다. [재작업 전 입구](evidence/river-basin-starter-cave/Approach.png) · [잠긴 철창](evidence/river-basin-starter-cave/Portcullis.png) · [열린 철창](evidence/river-basin-starter-cave/PortcullisOpen.png)
+- 실내는 기존 던전 바닥, 철창과 등불을 사용한다. 아래 재작업에서 외관과 열린 상자를 교체했다. 재작업 전 입구 · 잠긴 철창 · 열린 철창
 
 ## 검증
 

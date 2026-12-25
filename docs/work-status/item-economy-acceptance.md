@@ -1,6 +1,6 @@
 # 아이템 경제 수치 합격 검증
 
-2026-11-13. [정본](../../Assets/docs/design/content/ITEM_ECONOMY_BALANCE_DESIGN.md) · [콘텐츠 위키](../wiki/content.md) · [이전 실패 기록](item-economy-validation.md).
+2026-11-13. [정본](../../Assets/docs/design/content/ITEM_ECONOMY_BALANCE_DESIGN.md) · [콘텐츠 위키](../wiki/content.md) · 이전 실패 기록.
 
 사용자의 후속 요청인 **빌드 없이 밸런스 합격선까지 보정**을 기준으로 자동 수치 검증을 통과했다. 드랍·제작·골드 순환 전체 구현 완료나 실제 플레이 품질 합격을 뜻하지 않는다.
 
@@ -13,7 +13,7 @@
 | 관련 EditMode | 19/19 | **30/30** | 실패·건너뜀 0 |
 | 활성/순수 계산기 스탯 비교 | D14 수정 전 HP 180/240 | **4/4 일치** | HP·AP·방어·치명, 실제 Play |
 
-[기여도 108행](item-economy-acceptance/contributions.csv), [TTK 36행](item-economy-acceptance/ttk.csv), [테스트 원문](item-economy-acceptance/tests.json), [활성 스탯 원문](item-economy-acceptance/live-stats.json), [합계](item-economy-acceptance/summary.txt).
+[기여도 108행](item-economy-acceptance/contributions.csv), [TTK 36행](item-economy-acceptance/ttk.csv), 테스트 원문, [활성 스탯 원문](item-economy-acceptance/live-stats.json), [합계](item-economy-acceptance/summary.txt).
 
 공격 기여 **25.15~33.16%**, 생존 기여 **26.02~31.80%**. 고정 시드 731113, 사례당 1,024세트, 실제 슬롯 풀/랭크에서 미리 확정한 롤을 순수 계산기에 전달한다. 캐릭터마다 실제로 호환되는 주 무기를 사용한다. 스킬은 기존 트리 문서 순서의 합법적 투자 사례다. 모든 스킬 빌드·보조 무기 조합·모든 개별 롤을 보장하는 검사는 아니다. B1~B3는 실제 SO, B4~B5는 CSV로 만든 비영속 수치 시료다.
 

@@ -125,7 +125,7 @@ Unity Edit Mode에서 같은 농가를 고정 카메라로 렌더링했다. 변�
 
 4km 기본 씬의 남서 호숫가 빈 초지에 회벽·목골·붉은 기와로 지은 건물 다섯 채를 배치했다. 북쪽에서 들어오면 민가와 농가 사이로 물레바퀴가 보이고, 광장 서쪽 주점은 처마 아래 카운터를 향해 열려 있다. 농산물 가판, 수레, 꽃과 나무는 기존 에셋을 사용했다. 마을 루트는 (1135, 17, 1175)다. [씬](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity) · [프리팹과 모델](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/MillHamlet/)
 
-Astra 아티스트가 Blender로 제작하고 ImageGen 목재 텍스처를 사용했다. 편집 원본은 [방앗간](../../ArtSource/RiverBasinWatermill/), [주점](../../ArtSource/PlazaTavern/), [민가·곡물창고·농가](../../ArtSource/MillHamletHouses/)에 있다. 세 부속 건물은 문이 닫힌 외관용 모델이다.
+Astra 아티스트가 Blender로 제작하고 ImageGen 목재 텍스처를 사용했다. 편집 원본은 방앗간, 주점, 민가·곡물창고·농가에 있다. 세 부속 건물은 문이 닫힌 외관용 모델이다.
 
 Unity에서 씬 저장본을 다시 읽어 마을 루트 한 개, 렌더러 205개, 충돌체 53개, 누락 재질 0개와 물레바퀴 회전 클립 연결을 확인했다. 두 입구의 중심선 5.6m를 반지름 0.31m 캡슐로 검사했다. 방앗간 문 앞 화분을 옮긴 뒤 방앗간과 주점 각각 29개 지점에서 막힘이 없었다. [씬 검사](evidence/mill-hamlet/scene-check.txt) · [통행 검사](evidence/mill-hamlet/entry-check.txt)
 
@@ -187,13 +187,13 @@ Unity에서 씬 저장본을 다시 읽어 마을 루트 한 개, 렌더러 205�
 
 Unity 고정 화면에서 기존 건물의 GPU Resident Drawer 잔상이 보여 촬영 중에만 해당 기능을 끈 URP 복제본을 사용했다. 촬영 후 기존 설정으로 복귀했다. 배치 전 · 배치 후 · 감옥 · 수용 마당에서 본 감방 · 마구간 · 장터 점포
 
-**사용자 표시 구역 반영.** 외성의 반복 주택과 빈 띠를 제빵·건조, 주거·세탁, 마구간·수레, 저장·하역 마당으로 나눴다. 중성 북쪽에는 범죄자 NPC가 머무를 감방과 수용 마당을 갖춘 감옥(J), 동쪽에는 별도 병영을 제안했다. 동문 주변은 창고와 생활 마당으로 구분했다. [보강 배치도](evidence/citadel-layout-revision/plan-v2.png) · [감옥과 외성 건물 변형 시트](evidence/citadel-layout-revision/buildings-v2.png) · [배치 범례](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md#개편-시안)
+**사용자 표시 구역 반영.** 외성의 반복 주택과 빈 띠를 제빵·건조, 주거·세탁, 마구간·수레, 저장·하역 마당으로 나눴다. 중성 북쪽에는 범죄자 NPC가 머무를 감방과 수용 마당을 갖춘 감옥(J), 동쪽에는 별도 병영을 제안했다. 동문 주변은 창고와 생활 마당으로 구분했다. 보강 배치도 · 감옥과 외성 건물 변형 시트 · [배치 범례](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md#개편-시안)
 
 위 내용은 개편 시안 제작 시점의 기록이다. 실제 필지와 저장본 검증은 위 월드 배치 기록을 따른다.
 
 기존 조감에서는 순환로를 따라 고립된 건물과 비슷한 폭의 빈 터가 반복된다. [성곽 탑뷰](river-basin-keep-court-evidence/walled-town-plan.jpg), [상점 배치 후 Unity 조감](evidence/citadel-shops/Overview.jpg), [길드 위치](citadel-guild-hall.md#성채-배치도-02번-월드-배치), [세 상점 필지 실측](citadel-shops.md#필지-실측)을 기준으로 개편안을 만들었다. 장터는 분수 후보 대신 기존 우물을 구심점으로 삼았고, 거리와 경사가 다른 세 상점은 기존 필지를 기준으로 보조 건물과 마당을 배치했다.
 
-**개념 시안 제작 완료.** 내장 ImageGen으로 [도시 배치도](evidence/citadel-layout-revision/plan.png), [건물 시트](evidence/citadel-layout-revision/buildings.png), [길드 앞 눈높이](evidence/citadel-layout-revision/street.png)를 만들었다. [생성 프롬프트와 참조](evidence/citadel-layout-revision/imagegen-prompts.md) · [배치 범례와 제작 후보](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md#개편-시안)
+**개념 시안 제작 완료.** 내장 ImageGen으로 도시 배치도, 건물 시트, 길드 앞 눈높이를 만들었다. 생성 프롬프트와 참조 · [배치 범례와 제작 후보](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_CITADEL_PLACEMENT_DESIGN.md#개편-시안)
 
 **Unity 블록아웃과 플레이 확인 미수행.** 실제 배치 단계에서 남문→길드 간판→우물 장터→대장간 진입을 눈높이에서 확인하고, 남쪽 점포 앞 경사·기단 및 성문·순환로 연결을 측정한다. 세부 문루 위치와 포석 폭은 씬에서 대조한다.
 
@@ -1043,13 +1043,13 @@ Unity 임시 장면에서 카메라와 배치를 고정해 기존 Farm 계열 �
 
 **북서 출구 돌담과 나무 배치 보정.** 기존 노란 잎 나무 `TGV_Hero_Tree_01A`의 뿌리가 민가 뜰 돌담을 가로지르고 있었다. 나무를 뜰 안쪽 약 6.2m 옮기고 줄기 밑동을 지면에 맞췄다. 돌담과 줄기 충돌 경계의 간격은 1.91m이며 북서 출구의 보행 캡슐 828곳에서 나무와 겹치지 않았다. 동일 위치의 Editor 화면으로 뿌리 접지를 확인했다. 연속 조작은 미수행이다. 변경 전 · 변경 후 · [실측](river-basin-starter-field-evidence/tree-wall-checks.txt)
 
-**호수 마을 생활 소품 재제작.** Astra와 Blender MCP로 손수레·나무 대야·뚜껑 달린 통·짚더미·통나무를 만들고, 민가 뜰과 마을 길의 기존 배치 8곳에 연결했다. 곡면을 세분하고 나무판 이음, 철띠, 바퀴 살과 짚줄기를 실루엣으로 표현했다. ImageGen으로 목재·나이테·철·짚 아틀라스를 만들고 얕은 반사의 URP Lit 재질 네 개에 연결했다. 보행 회랑 캡슐 표본 4,545곳에서 새 충돌체 겹침 0건이다. [Blender 원본](../../ArtSource/WorldCities/LakeVillage/LakeStarterProps.blend) · [ImageGen 아틀라스](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/LakeStarterProps/LakeStarterProps_Albedo.png) · [배치와 충돌 검사](river-basin-starter-props-evidence/editor-checks.txt)
+**호수 마을 생활 소품 재제작.** Astra와 Blender MCP로 손수레·나무 대야·뚜껑 달린 통·짚더미·통나무를 만들고, 민가 뜰과 마을 길의 기존 배치 8곳에 연결했다. 곡면을 세분하고 나무판 이음, 철띠, 바퀴 살과 짚줄기를 실루엣으로 표현했다. ImageGen으로 목재·나이테·철·짚 아틀라스를 만들고 얕은 반사의 URP Lit 재질 네 개에 연결했다. 보행 회랑 캡슐 표본 4,545곳에서 새 충돌체 겹침 0건이다. Blender 원본 · [ImageGen 아틀라스](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/LakeStarterProps/LakeStarterProps_Albedo.png) · [배치와 충돌 검사](river-basin-starter-props-evidence/editor-checks.txt)
 
 **생활 소품 근접 검증.** Blender에서 다섯 형태를 확인했다. 짚더미는 초기 Unity 화면에서 가운데로 잔디가 많이 보여 낮은 중심부와 가는 겉줄기로 다시 정리했다. 최종 저장본 Editor Play에서 여덟 배치의 접지·충돌체·ImageGen 재질을 확인하고 정오 고정 화면을 남겼다. 재질의 Smoothness는 0.05~0.19이며 커스텀 셰이더는 사용하지 않았다. 기존 `Terrain_0_3` 수목 ID 예외가 다시 나왔다. Play 이후 저장 슬롯 파일 다섯 개의 해시는 일치했다. Blender 화면 · 제작 전 · 최종 배치 · 정오 근접 · [Play 검사](river-basin-starter-props-evidence/play-checks.txt)
 
 **RB-START-05 · 사용자 테스트 대기.** 프리뷰를 Play하고 민가 뜰 (2301 / 976)에서 손수레, 나무 대야, 통과 짚더미를 기본 TPS로 둘러본다. 햇빛을 받는 곡면의 반사, 처마 그늘 안에서 재질이 구분되는지, 민가 계단과 북서 출구 사이가 자연스럽게 통행되는지 확인한다.
 
-**갈림길 시설과 가게 차양 재제작.** Astra와 Blender MCP로 화살표 표지판, 목책, 기둥 등잔, 가게 삼베 차양 네 종을 제작했다. 표지판 두 개는 북서 B3와 동북 물가의 진행 방향을 각각 가리킨다. 북서 민가의 분절 목책은 연속 가로널로 교체하고 길 어깨 안으로 물렸다. 북서 출구와 서안 내리막의 새 등잔은 기존 시각 제어에 연결했다. 가게 차양은 기존 기둥을 활용하고 벽등을 삼베 아래로 내렸다. 기존 목재·철 재질과 새 ImageGen 석재·앰버 유리·삼베 재질을 사용했다. [Blender 원본](../../ArtSource/WorldCities/LakeVillage/LakeStarterFixtures.blend) · [재질 아틀라스](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/LakeStarterFixtures/LakeStarterFixtures_Albedo.png) · [Editor 배치 검사](river-basin-starter-fixtures-evidence/editor-checks.txt)
+**갈림길 시설과 가게 차양 재제작.** Astra와 Blender MCP로 화살표 표지판, 목책, 기둥 등잔, 가게 삼베 차양 네 종을 제작했다. 표지판 두 개는 북서 B3와 동북 물가의 진행 방향을 각각 가리킨다. 북서 민가의 분절 목책은 연속 가로널로 교체하고 길 어깨 안으로 물렸다. 북서 출구와 서안 내리막의 새 등잔은 기존 시각 제어에 연결했다. 가게 차양은 기존 기둥을 활용하고 벽등을 삼베 아래로 내렸다. 기존 목재·철 재질과 새 ImageGen 석재·앰버 유리·삼베 재질을 사용했다. Blender 원본 · [재질 아틀라스](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/LakeStarterFixtures/LakeStarterFixtures_Albedo.png) · [Editor 배치 검사](river-basin-starter-fixtures-evidence/editor-checks.txt)
 
 **시설 검증.** Blender에서 네 모델을 확인했다. Unity에서는 보행 표본 4,321곳에서 새 시설과 겹침 0건을 확인했고, 표지 방향과 등잔 위치를 보정한 뒤 북서길 1,085곳을 다시 검사했다. 차양 장선과 기존 두 기둥의 수평 편차는 각각 5mm이며, 천 전면을 가로대에 맞춰 내려 재임포트했다. Editor Play 12:00에 두 길가 등잔이 꺼지고 22:00에 유리 발광과 점광이 켜졌다. 저장 파일 5개 해시는 일치했다. 기존 `Terrain_0_3` 수목 ID 예외는 다시 확인됐다. Blender 화면 · 표지판 · 목책과 등잔 · 가게 차양 · [Play 검사](river-basin-starter-fixtures-evidence/play-checks.txt)
 

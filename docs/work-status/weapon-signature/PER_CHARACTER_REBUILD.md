@@ -137,7 +137,7 @@ RiverBasin4km에서 화린이 양날도끼를 들고 훈련 표적 약 2m 앞에
 
 [연화 실전](../evidence/staff-impulse/YeonHoa-CircleImpulse.mp4) · [묘묘 실전](../evidence/staff-impulse/Myomyo-CircleImpulse.mp4) · [연화 기록](../evidence/staff-impulse/YeonHoa-CircleImpulse.txt) · [묘묘 기록](../evidence/staff-impulse/Myomyo-CircleImpulse.txt)
 
-[연화 측면 동작](../evidence/staff-impulse/TidalImpulse-RiteSide.mp4) · [Blender 손·무기 끝 기록](../evidence/staff-impulse/RiteTip.csv) · [참고 영상](../../전달용/ref_영상/도르카임펄스.mp4)
+[연화 측면 동작](../evidence/staff-impulse/TidalImpulse-RiteSide.mp4) · [Blender 손·무기 끝 기록](../evidence/staff-impulse/RiteTip.csv) · 참고 영상
 
 연화와 묘묘의 `Staff.Ultimate`는 같은 [원본 FBX](../../../Assets/07.Animations/Player/UltimateRedesign/TidalImpulse.fbx)에 각각 `Body/Inori_Blink`, `Face/Fcl_EYE_Close` 표정 곡선을 결합한 전용 클립을 사용한다. 이전 4.9초 영상은 현재본의 검증 근거로 쓰지 않는다. 구매 `Stander@Staff_Skill5_Pull` 하체를 편집한 작업본에서 새 프레임 0/12/42/59/80/87/94/99/103/174를 기존 하체 0/3/4/1/1/10/32/60/76/147에 맞췄다. 두 손 간격과 팔꿈치 궤적을 풀고 손목과 왼손 손가락·척추·목을 다시 키로 구웠다. 오른손 전용 파지 레이어를 유지한다.
 

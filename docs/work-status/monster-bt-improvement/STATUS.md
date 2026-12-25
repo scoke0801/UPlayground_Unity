@@ -1,17 +1,17 @@
 # 몬스터 BT 개선 작업 상태
 
-설계: [행동 개선](../../../Assets/docs/design/combat/monster/MONSTER_BT_BEHAVIOR_IMPROVEMENT_DESIGN.md) · [요청서](../../../Assets/docs/requests/MONSTER_BT_IMPROVEMENT_TASK_PROMPTS.md) · [전투 위키](../../wiki/combat.md)
+설계: [행동 개선](../../../Assets/docs/design/combat/monster/MONSTER_BT_BEHAVIOR_IMPROVEMENT_DESIGN.md) · 요청서 · [전투 위키](../../wiki/combat.md)
 
 ## 현재 상태
 
 - 사용자 정상 컴파일 뒤 직접 MCP 재검증: 변경 관련 EditMode 43/43(신규 충돌 2건 포함), AI 전체 151/152(로컬 모의 HTTP 응답 1건 실패). E01 60초 구르기 0회/최대 17.904m/복귀 재교전 확인. 실제 공격은 두 궁수에 명중했지만 구르기 후 공격 기회는 미검증이다. E03 급경사 복귀는 `PathPartial`로 실패했으며 지형·NavMesh 연결 확인이 남는다. 효과가 불충분한 Hot Reload 실험은 소스/런타임 원복했고 최종본은 사용자 컴파일본과 같다. [위치·재현·개별 결과](MCP_VALIDATION.md).
 
-- 2026-11-14 구현 시작. 최초 git status에서 확인한 기존 이동·수영·문서·아트 변경을 보존한다. [P1 중 작업 트리 스냅샷](INITIAL_WORKTREE.txt)은 이번 P1 변경도 일부 포함한다. 커밋하지 않는다.
+- 2026-11-14 구현 시작. 최초 git status에서 확인한 기존 이동·수영·문서·아트 변경을 보존한다. P1 중 작업 트리 스냅샷은 이번 P1 변경도 일부 포함한다. 커밋하지 않는다.
 - 새 타입·필드·에디터 코드는 Hot Reload allowlist 밖이므로 열린 단일 Editor에서 정상 컴파일한다. Play Mode는 시작 당시 꺼져 있었다.
-- P1: 검사·감사 구현, 현행 JSON 27종 오류 0/경고 0. 최종 EditMode 11/11 통과. [인계](P1_VALIDATOR.md).
+- P1: 검사·감사 구현, 현행 JSON 27종 오류 0/경고 0. 최종 EditMode 11/11 통과. 인계.
 - P0: GUID 보존 승격·참조 13개 재검증 완료. 미확정 몬스터 연결은 결정 대기, 플레이 확인은 사용자 테스트 대기. [인계](P0_ASSIGNMENT.md).
 - P2: 조건·캐시·슬롯 조회·궁수 차지 견제 구현, 관련 EditMode 31/31 통과. 화면/체감과 적 가드 파괴 시나리오 확인은 대기. [인계](P2_PLAYER_READ.md).
-- P2a: 전투 구역·복귀·회피 제한 구현, 최신 관련 EditMode 63/63 통과. [인계](P2A_TERRITORY_EVASION.md)·[최종 데이터 검사](FINAL_VALIDATION.txt). 실제 회피/경로/체감은 [사용자 테스트 대기](USER_TESTS.md).
+- P2a: 전투 구역·복귀·회피 제한 구현, 최신 관련 EditMode 63/63 통과. [인계](P2A_TERRITORY_EVASION.md)·최종 데이터 검사. 실제 회피/경로/체감은 [사용자 테스트 대기](USER_TESTS.md).
 - P3/P4/P5: 미구현. 요청서 4단계의 P2a 사용자 검수 선행 조건이 미충족이다. P0 미확정 연결과 P3 대표 범위의 사용자 결정도 아직 응답이 없다. 직접 플레이 합격을 자동 검사로 대체하지 않는다.
 - 임시 부산물: 하네스 준비표 외 해당 없음. 작업 트리·감사·검사 원본은 재개 근거로 보존한다. Python 조회용 uv 캐시는 경로 확인 후 제거했다. 추적 밖 Wolf_Behavior 설정은 원본 대조 불가로 임의 원복하지 않고 보존했다.
 

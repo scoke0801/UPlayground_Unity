@@ -15,10 +15,10 @@
 
 | 범위 | 결과 | 근거 |
 |---|---|---|
-| 실제 몸·짐 표면으로 접촉 보정 | 각 81표본 | [저작 도구](../../../ArtSource/NpcDailyAnimations/MorganCargo/fit-contact.csx), cart를 true로 바꿔 두 번째 검사 |
+| 실제 몸·짐 표면으로 접촉 보정 | 각 81표본 | 저작 도구, cart를 true로 바꿔 두 번째 검사 |
 | 저장 클립 재생 / 보간 포함 321표본 | 첫 짐 손바닥 중심 목표 오차 최대 1.829mm, 두 번째 1.547mm | [첫 짐](morgan-contact-validation.tsv), [두 번째](morgan-contact-cart-validation.tsv) |
-| 앞·뒤·옆 Unity 격리 화면 | 양손 분리·자루 근처 접촉 확인. 기존 머리 분리는 RotationConstraint 복제 누락이었으며 프리뷰 수정 후 정상 | [첫 짐 옆](../../../output/NpcDailyAnimations/MorganCargo/1-2.png), [두 번째 옆](../../../output/NpcDailyAnimations/MorganCargo/cart/1-2.png), [촬영 도구](../../../ArtSource/NpcDailyAnimations/MorganCargo/review.csx) |
-| 실제 일과 짧은 관찰 | 기록은 남았으나 작업 재생 표본 0개. 실제 접근·접촉·중단 통과로 판정하지 않음 | [상태](../../../output/NpcDailyAnimations/MorganCargo/live/status.txt), [기록](../../../output/NpcDailyAnimations/MorganCargo/live/frames.tsv) |
+| 앞·뒤·옆 Unity 격리 화면 | 양손 분리·자루 근처 접촉 확인. 기존 머리 분리는 RotationConstraint 복제 누락이었으며 프리뷰 수정 후 정상 | 첫 짐 옆, 두 번째 옆, 촬영 도구 |
+| 실제 일과 짧은 관찰 | 기록은 남았으나 작업 재생 표본 0개. 실제 접근·접촉·중단 통과로 판정하지 않음 | 상태, 기록 |
 
 최종 씬 저장은 15:40:49 파일 시각으로 확인했다. Editor의 import/reload와 stdio 응답 유실이 반복되어 단일 호출의 반환만으로 성공을 판단하지 않았으며 실제 저장 파일과 검사 TSV를 대조했다. 두 번째 모션은 기존 씬 인스턴스 override가 남아 있던 것을 마지막 저장에서 명시적으로 다시 연결했다. 이후 실제 일과 재생은 미검증이다.
 
@@ -30,4 +30,4 @@
 
 - 최초 보정본과 캡처는 `output/NpcDailyAnimations/MorganCargo/before-contact/`에 보존해 전후 비교에 쓴다. 원본 구매 데이터·기존 씬 작업·meta 보존. Player/Addressables 빌드·커밋 없음.
 - `M01`: 양쪽 짐에서 3회 반복 시 손이 떠 있거나 관통하는지 확인. `M02`: 접근→작업→이탈 및 변경한 두 번째 접근 동선 확인. `M03`: 대화·중단 후 복귀 확인. 정상 속도 최종 품질은 사용자 테스트 대기.
-- [상태](MORGAN_CARGO.md) · [NPC 위키](../../wiki/npc.md).
+- 상태 · [NPC 위키](../../wiki/npc.md).

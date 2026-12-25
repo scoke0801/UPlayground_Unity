@@ -151,7 +151,7 @@ Glacier Ice의 SRP Batcher 수정 반영 및 Unity Editor 검사 통과. 설산 
 
 **FEEL-RB-SNOW-01 · 실내 미술.** 사용자 제보 원문은 “이것들도 너무 로우 폴리곤이다. 그리고 천은 Magica를 적용해서 자연스럽게 처리되도록 해라”이며, 첨부 화면은 본성 중앙 홀과 서쪽 서가 쪽 계단이다.
 
-기본 `RiverBasin4km` 씬에 연결된 성채 도시 프리팹에서 깃발 6개, 등화대 6개, 책장 6개와 양쪽 계단을 보강했다. 깃발에는 직물과 눈꽃 문양, 철제 가로봉을 넣었다. 각 깃발은 MagicaCloth2 MeshCloth와 고정 마스크를 사용한다. 윗단 두 줄을 고정하고, 중앙 홀 범위의 약한 방향성 기류로 아래쪽을 움직인다. 책에는 책등, 표지, 종이 면을 만들었고 목재 장식장에 배치했다. 등화대는 철제 프레임과 호박색 유리로 제작했다. 양쪽 계단은 석조 아치와 받침을 넣고 기존 이동 경사면에 디딤판을 맞췄다. [Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/SnowboundCrownKeep_Interior.blend) · [실내 FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Interior.fbx) · [깃발 FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Banners.fbx)
+기본 `RiverBasin4km` 씬에 연결된 성채 도시 프리팹에서 깃발 6개, 등화대 6개, 책장 6개와 양쪽 계단을 보강했다. 깃발에는 직물과 눈꽃 문양, 철제 가로봉을 넣었다. 각 깃발은 MagicaCloth2 MeshCloth와 고정 마스크를 사용한다. 윗단 두 줄을 고정하고, 중앙 홀 범위의 약한 방향성 기류로 아래쪽을 움직인다. 책에는 책등, 표지, 종이 면을 만들었고 목재 장식장에 배치했다. 등화대는 철제 프레임과 호박색 유리로 제작했다. 양쪽 계단은 석조 아치와 받침을 넣고 기존 이동 경사면에 디딤판을 맞췄다. Blender 원본 · [실내 FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Interior.fbx) · [깃발 FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Banners.fbx)
 
 계단과 석조 아치 · 깃발과 가로봉 · 책장 · 등화대
 
@@ -161,13 +161,13 @@ Editor Play에서 깃발 6개가 초기화됐다. 3.5초간 측정한 깃발별 
 
 ### 상층 의전 의자
 
-상층 석조 단 위의 기존 의자를 목재 프레임, 청동 몰딩, 적색 쿠션과 자수 등받이를 갖춘 모델로 교체했다. 등받이는 홀 깃발의 눈꽃 문장을 재사용한다. 의자에 단순 충돌체 2개를 붙였고 Unity 저장본에서 문루·홀·양쪽 방·상층을 잇는 임시 NavMesh 4경로를 확인했다. 상층 경로는 의자 앞 `(3304, 241, 3378)`까지 연결된다. 실제 TPS와 미술 확인은 사용자 테스트 대기다. [Unity 화면](snow-fortress-citadel-evidence/interior-throne.jpg) · [동선 검사](snow-fortress-citadel-evidence/interior-throne-checks.txt) · [Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/SnowboundCrownKeep_Throne.blend) · [Unity FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Throne.fbx)
+상층 석조 단 위의 기존 의자를 목재 프레임, 청동 몰딩, 적색 쿠션과 자수 등받이를 갖춘 모델로 교체했다. 등받이는 홀 깃발의 눈꽃 문장을 재사용한다. 의자에 단순 충돌체 2개를 붙였고 Unity 저장본에서 문루·홀·양쪽 방·상층을 잇는 임시 NavMesh 4경로를 확인했다. 상층 경로는 의자 앞 `(3304, 241, 3378)`까지 연결된다. 실제 TPS와 미술 확인은 사용자 테스트 대기다. [Unity 화면](snow-fortress-citadel-evidence/interior-throne.jpg) · [동선 검사](snow-fortress-citadel-evidence/interior-throne-checks.txt) · Blender 원본 · [Unity FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Throne.fbx)
 
 ## 건축 적설과 본성 확대
 
 기본 `RiverBasin4km` 씬에 반영했다. 주거와 장터의 기와, 문루의 슬레이트, 성벽 윗면은 표면 경사와 월드 좌표의 마스크를 사용하는 [적설 셰이더](../../Assets/06.Shaders/Environment/SettledSnowLit.shader)로 렌더링한다. 지역 프리팹에서 지붕 위 적설 오브젝트 3개를 제거했고 본성 모델의 적설 폴리곤도 제거했다. 프로젝트의 알파인 눈 텍스처를 재사용하고, 이 지역의 복제 재질로 적용 범위를 지정했다.
 
-본성은 폭 × 깊이 × 높이 약 68 × 47 × 53m다. 기존 문턱 좌표를 기준점으로 삼아 폭과 깊이를 늘리고, 첨탑과 홀의 높이를 올렸다. 외벽에 층을 이룬 버트레스, 표면에 석재 줄눈과 노멀을 넣고 망루와 첨탑의 곡면 음영을 보강했다. 본성의 전용 충돌체도 같은 비율로 확대했다. `Terrain_6_6`의 본성 부지는 복제 지형에서 사면으로 이어지도록 조형했다. [지역 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinSnowFortressCity.prefab) · [Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/SnowboundCrownKeep_Masonry.blend) · [Unity FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Masonry.fbx)
+본성은 폭 × 깊이 × 높이 약 68 × 47 × 53m다. 기존 문턱 좌표를 기준점으로 삼아 폭과 깊이를 늘리고, 첨탑과 홀의 높이를 올렸다. 외벽에 층을 이룬 버트레스, 표면에 석재 줄눈과 노멀을 넣고 망루와 첨탑의 곡면 음영을 보강했다. 본성의 전용 충돌체도 같은 비율로 확대했다. `Terrain_6_6`의 본성 부지는 복제 지형에서 사면으로 이어지도록 조형했다. [지역 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Production/RegionArt/RiverBasinSnowFortressCity.prefab) · Blender 원본 · [Unity FBX](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep_Masonry.fbx)
 
 Unity에서 디스크 저장본을 별도 Preview로 열어 적설 재질 슬롯 268개, 적설 메시 0개, 셰이더 오류 0개를 확인했다. Terrain과 TerrainCollider가 같은 데이터를 사용하며 본성 부지 밖 높이 및 알파맵 차이는 0이다. 기존 문루 바깥에서 홀로 들어가는 경로와 홀에서 양쪽 방, 상층 갤러리로 이어지는 경로가 임시 NavMesh에서 모두 `PathComplete`였다. 가림 이름 규칙 EditMode 테스트는 8/8 통과했다. [저장본 검사](snow-fortress-citadel-evidence/masonry-editor-checks.txt)
 
@@ -200,7 +200,7 @@ Unity Editor에서 씬을 단독으로 다시 열어 지형 64개와 도시·본
 
 열려 있던 씬에 미저장 변경이 있어 디스크 저장본을 기준으로 검토용 씬 두 개에 통합했다. [RiverBasin4kmSnowFortress.unity](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4kmSnowFortress.unity)를 연 뒤 [SnowFortressCitadelReview.unity](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/SnowFortressCitadelReview.unity)를 Additive로 연다. 검토용 월드는 복제 지형의 본성 부지만 조형했고 기존 적설 알파맵을 옮겼다.
 
-Astra가 Blender MCP로 제작한 모델은 시각 메시 243,588삼각형과 전용 충돌 메시 7,700삼각형으로 구성됐다. 프리팹에 출입구와 천장 충돌, 실내 조명을 연결했다. [Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/SnowboundCrownKeep_Traversal.blend) · [Unity 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep.prefab)
+Astra가 Blender MCP로 제작한 모델은 시각 메시 243,588삼각형과 전용 충돌 메시 7,700삼각형으로 구성됐다. 프리팹에 출입구와 천장 충돌, 실내 조명을 연결했다. Blender 원본 · [Unity 프리팹](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/SnowboundCrownKeep.prefab)
 
 Editor 물리 검사에서 진입부와 홀 중앙 91/91, 양쪽 계단 각 62/62, 상층 갤러리 48/48의 지지면과 캡슐 여유를 확인했다. 양쪽 방 사이의 수동 직선 표본 일부는 기둥과 아치 벽을 만났다. 아치를 따라 우회하는 임시 NavMesh는 문루 밖–홀, 홀–서쪽 방, 홀–동쪽 방, 홀–상층 갤러리 4개 모두 `PathComplete`였다. 실내 천장 5곳에서 충돌을 확인했다. [Editor 검사 기록](snow-fortress-citadel-evidence/editor-checks.txt)
 
@@ -262,7 +262,7 @@ RiverBasin4km의 성채 도시 프리팹에 본성 외벽·장미창·지붕·�
 
 ## 얼음 궁전 외관 모델 교체
 
-직전 색상 패스에서 지적된 박공 틈과 앞 문루의 재질 차이를 기준으로 본성 외관을 교체했다. Blender MCP에서 기존 출입구와 실내 치수를 기준으로 새 접힌 지붕, 첨탑 7기, 결정 부벽, 장미창과 뾰족아치 창을 제작했다. 기존 외관 렌더러를 끄고 새 FBX를 연결했다. 기존 보행 충돌·계단·가구는 기존 인스턴스를 사용한다. [Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/GlacierCrownKeep.blend) · [외관 작업 화면](../../ArtSource/WorldCities/SnowFortressCity/GlacierCrownKeep_Exterior.png)
+직전 색상 패스에서 지적된 박공 틈과 앞 문루의 재질 차이를 기준으로 본성 외관을 교체했다. Blender MCP에서 기존 출입구와 실내 치수를 기준으로 새 접힌 지붕, 첨탑 7기, 결정 부벽, 장미창과 뾰족아치 창을 제작했다. 기존 외관 렌더러를 끄고 새 FBX를 연결했다. 기존 보행 충돌·계단·가구는 기존 인스턴스를 사용한다. Blender 원본 · 외관 작업 화면
 
 ImageGen 얼음 텍스처의 균열·기포에서 색, 노멀, 높이 맵을 구성했다. 몸체, 서리 낀 모서리, 창의 광택과 표면 무늬 크기를 달리했다. 앞 문루와 망루를 포함한 성벽 렌더러 45곳에 서리 낀 석재와 얼음 마감을 적용하고 결정 장식 6개를 추가했다. [Unity 모델](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/GlacierCrownKeep.fbx) · [ImageGen 표면 원본](../../Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/SnowFortressCitadel/GlacierInterior.png)
 
@@ -278,10 +278,10 @@ Unity PC 렌더러의 GPU Resident Drawer용 DOTS 인스턴싱 변형을 적용�
 
 채굴터 여섯 곳의 기존 송곳형 빙정 30개를 제거하고 Blender MCP로 제작한 층상 판빙, 전단 절벽, 계단식 채굴면, 밑이 파인 얼음턱을 배치했다. 각 지점에서 설면 높이와 기울기를 측정하고 광차 주변 충돌체와 겹치는 후보를 제외했다. 같은 전단 절벽을 쓴 두 곳은 크기와 방향이 다르다. 앞 성벽의 기존 부채꼴 결정 장식 6개는 비활성화했다. 본성 첨탑 7기에서는 바깥 뿔을 없애고 높이와 상부 단면을 달리했다. 정문 왼편에는 갈라진 날개벽을, 오른편에는 낮게 내려오는 층상 빙폭을 연결했다.
 
-[Blender 원본](../../ArtSource/WorldCities/SnowFortressCity/Glacier_FractureWorkshop.blend) · [노두 네 종류](../../ArtSource/WorldCities/SnowFortressCity/Glacier_QuarrySet_Review.png) · [본성 조형](../../ArtSource/WorldCities/SnowFortressCity/Glacier_FractureKeep_Review.png). Blender에서 FBX 5개를 재임포트해 신규 메시 6개의 UV와 비매니폴드 모서리 0개를 확인했다. Unity에서 FBX 임포트 배율을 보정한 뒤 저장본의 월드 크기와 기존 송곳 비활성·제거 여부를 확인했다. [이전 접근 구도](snow-fortress-citadel-evidence/ice-outcrops-before.jpg) · [같은 카메라에서 본 저장 월드](snow-fortress-citadel-evidence/ice-outcrops-after.jpg). 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다.
+Blender 원본 · 노두 네 종류 · 본성 조형. Blender에서 FBX 5개를 재임포트해 신규 메시 6개의 UV와 비매니폴드 모서리 0개를 확인했다. Unity에서 FBX 임포트 배율을 보정한 뒤 저장본의 월드 크기와 기존 송곳 비활성·제거 여부를 확인했다. [이전 접근 구도](snow-fortress-citadel-evidence/ice-outcrops-before.jpg) · [같은 카메라에서 본 저장 월드](snow-fortress-citadel-evidence/ice-outcrops-after.jpg). 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다.
 
 ## 무료 눈더미와 빙폭 배치
 
-성문 오른쪽 망루 기단 앞에 Vinish.dev의 Snowdrift를 놓고, 채굴터 2의 얼음턱을 같은 제작자의 Frozen Waterfall로 교체했다. Blender에서 원본 GLB를 FBX로 변환했다. Unity에서 해당 사면의 높이와 경사에 맞춰 밑동을 낮추고, 눈과 얼음 재질을 설산 팔레트에 맞췄다. 망루 기단과 눈 사이의 직선은 일부 남아 있다. [GLB 원본과 크레딧](../../ArtSource/WorldCities/SnowFortressCity/Vinish/CREDITS.md)
+성문 오른쪽 망루 기단 앞에 Vinish.dev의 Snowdrift를 놓고, 채굴터 2의 얼음턱을 같은 제작자의 Frozen Waterfall로 교체했다. Blender에서 원본 GLB를 FBX로 변환했다. Unity에서 해당 사면의 높이와 경사에 맞춰 밑동을 낮추고, 눈과 얼음 재질을 설산 팔레트에 맞췄다. 망루 기단과 눈 사이의 직선은 일부 남아 있다. GLB 원본과 크레딧
 
 Unity에서 모델 두 개의 활성 상태와 재질을 확인하고 동일한 사선에서 촬영했다. 두 모델은 경관용이다. [배치 전](snow-fortress-citadel-evidence/ice-vinish-before.jpg) · [배치 후](snow-fortress-citadel-evidence/ice-vinish-after.jpg). 실제 TPS 이동과 미술 인수는 사용자 테스트 대기다.

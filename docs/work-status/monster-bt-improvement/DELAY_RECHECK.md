@@ -7,13 +7,13 @@
 - Rules importer는 `do`의 Wait 이후 다음 행동 전에 그룹 및 규칙 조건을 다시 생성·평가한다. 대기 중 조건이 바뀌면 Failure로 종료해 상위 선택으로 돌아간다. WeightedRandom 재추첨이나 실행 중 Ability 취소 정책은 변경하지 않는다.
 - RequestAction의 지상 Attack/Punish 및 ExecuteAttack은 현재 사선을 슬롯 예약 전에 검사한다. 기존 타깃·거리·Ability·슬롯 검사는 유지한다. 이미 발동된 공격을 사선 상실로 취소하지 않는다.
 - 신규 Intent·노드·Blackboard 키·밸런스 값은 추가하지 않았다. 기존 사용자 미커밋 변경을 보존했다.
-- Wait를 쓰는 BT 10개만 기존 importer로 재생성했다. [import 경로·GUID 보존](DELAY_RECHECK_IMPORT.txt), [생성 그래프 재검사 연결·Missing 0](DELAY_RECHECK_GRAPH.txt). 그래프는 객체 연결 검사이며 화면 시각 검토와 구분한다.
+- Wait를 쓰는 BT 10개만 기존 importer로 재생성했다. import 경로·GUID 보존, 생성 그래프 재검사 연결·Missing 0. 그래프는 객체 연결 검사이며 화면 시각 검토와 구분한다.
 
 ## 검증과 남은 항목
 
 - 신규 회귀 3건: 대기 중 규칙 조건 상실, 그룹 조건 상실, 조건 유지 후 정상 진행. 해당 fixture 14/14 통과. 초기 11건 실행은 구 어셈블리였으므로 이번 변경 증거에서 제외했다.
 - 최초 테스트 키 오류는 실제 registry 키로 수정했고 정상 컴파일의 새 6인자 importer 로딩과 scriptCompilationFailed=false를 확인했다. Edit Mode·allowlist 밖 변경이므로 Hot Reload 대신 정상 컴파일했다.
-- 추가 관련 검사 결과는 [원본](DELAY_RECHECK_TEST_RESULTS.json)에 기록한다.
+- 추가 관련 검사 결과는 원본에 기록한다.
 - Player/Addressables 빌드·실제 플레이·화면 체감 검증은 미수행이다. P3 원형 분화, P4, P5 및 기존 P2a 선행 사용자 검수는 남아 있다. 이번 변경은 §6.3의 공통 실행 전제 개선이다.
 
 ## 사용자 직접 테스트

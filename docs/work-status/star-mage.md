@@ -6,7 +6,7 @@
 
 [Adult 몸체와 어깨, 팔 피부색 보정](adult-body-layers.md) · [봄의 착의와 의상 숨김 사진](evidence/adult-body-layers.html#Bom)
 
-**2026-12-21 사용자 지정으로 [Bom.prefab](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab)을 StarMage 제작 정본으로 확정했다.** 이후 작업은 Bom 프리팹과 수정할 의존 에셋을 복사해 시작한다. 기존 캐릭터와 별도로 등록했다.
+**2026-12-21 사용자 지정으로 [Bom.prefab](../../Assets/08.Models/Characters/Runtime/Player/Bom/Bom.prefab)을 StarMage 제작 정본으로 확정했다.** 이후 작업은 Bom 프리팹과 수정할 의존 에셋을 복사해 시작한다. 기존 캐릭터와 별도로 등록했다.
 
 - [현재 외형](../../ArtSource/StarMage/04_review/shoulder-unity/after3.png) · [Unity 대기·공격 전후 비교](../../ArtSource/StarMage/04_review/shoulder-unity/index.html) · [Finish SHA-256 목록](star-mage-finish.sha256)
 - 프리팹 GUID `1299062d26e97ef49aa912e0ba4d1413`, SHA-256 `9DA08BB6B7FBEBD10D9E103A503E7CBAA5DBE2C8FEAB18A81F0A1D58F41FE418`.
@@ -22,16 +22,16 @@
 
 ## 이전 제작 정본 Shoulder
 
-2026-12-21에 먼저 확정한 [StarMage_Shoulder.prefab](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab)은 이전 버전 대조용으로 보존했다. [Shoulder 외형](../../ArtSource/StarMage/04_review/shoulder/Shoulder.png) · [Shoulder SHA-256 목록](star-mage-shoulder.sha256)
+2026-12-21에 먼저 확정한 [StarMage_Shoulder.prefab](../../Assets/08.Models/Characters/Runtime/Player/Bom/Bom.prefab)은 이전 버전 대조용으로 보존했다. [Shoulder 외형](../../ArtSource/StarMage/04_review/shoulder/Shoulder.png) · [Shoulder SHA-256 목록](star-mage-shoulder.sha256)
 
 - 프리팹 GUID `19f525c3c00042e096cb1430151a3e91`, SHA-256 `E17DBC68AE7BF2E5D5DF4CA4EDC6185E2F55957BDA3A332DC4FA0F8B7ACEE4D8`.
 - Shoulder 저고리, Modern 치마·노리개·손목, Tailored 의상 재질, Hanbok 직조 맵, Toon 재질, Silk 모델·연꽃 지팡이, Fine 텍스처를 함께 보존한다. 해시 목록은 저장소 기준 상대 경로로 StarMage 폴더의 참조 에셋 39개와 각각의 메타 파일, Blender 원본 2개를 기록한다. 아트 파일은 Git 제외 대상이다.
 
-**[어깨·소매 보정 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Finish/Bom.prefab) · [Blender 상체 비교](../../ArtSource/StarMage/04_review/shoulder/index.html)**. 개량 한복 사본의 어깨 봉제선 옆을 완만하게 연결하고 어깨 끝을 낮췄다. 양쪽 소매의 팔꿈치 아래 부피를 줄였다. 기본 자세에서 저고리 정점 최대 이동 15.9mm, 삼각형 반전 0. 인덱스와 본 가중치가 일치하고 프리팹은 이름과 저고리 메시 참조만 달라졌다. 치마·손목 재질·실제 플레이어는 유지했다.
+**[어깨·소매 보정 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Bom/Bom.prefab) · [Blender 상체 비교](../../ArtSource/StarMage/04_review/shoulder/index.html)**. 개량 한복 사본의 어깨 봉제선 옆을 완만하게 연결하고 어깨 끝을 낮췄다. 양쪽 소매의 팔꿈치 아래 부피를 줄였다. 기본 자세에서 저고리 정점 최대 이동 15.9mm, 삼각형 반전 0. 인덱스와 본 가중치가 일치하고 프리팹은 이름과 저고리 메시 참조만 달라졌다. 치마·손목 재질·실제 플레이어는 유지했다.
 
 ## 이전 개량 한복
 
-**[개량 한복 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Modern/StarMage_Modern.prefab) · [옷선과 손목 전후 비교](../../ArtSource/StarMage/04_review/modern/index.html)**. 이전 목깃·소매 보정본을 보존한 별도 로컬 사본이다. 실제 플레이어와 Blender 정본은 유지했다.
+**[개량 한복 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/Silk/Toon/Hanbok/Modern/StarMage_Modern.prefab) · [옷선과 손목 전후 비교](../../ArtSource/StarMage/04_review/modern/index.html)**. 이전 목깃·소매 보정본을 보존한 별도 로컬 사본이다. 실제 플레이어와 Blender 정본은 유지했다.
 
 - 허리와 허벅지를 따라 내려가고 무릎 아래에서 퍼지도록 저고리·치마·고름·노리개를 조정했다. 기본 자세에서 높이 1.02m, 0.90m, 0.60m, 0.25m 주변 ±2.5cm 구간의 치마 좌우 폭은 각각 31.1→25.2cm, 37.0→33.0cm, 54.2→38.2cm, 75.6→61.1cm다.
 - 팔과 손가락의 텍스처는 채도 보정을 거치고 사이의 단색 재질은 기존 붉은 색을 유지해 경계가 생겼다. 해당 슬롯만 전용 Wrist 재질로 교체했다. Blender에서 주변 피부 채도와 단색을 조명 없이 비교해 색 차이가 줄어든 것을 확인했다.
@@ -39,7 +39,7 @@
 
 ## 이전 목깃·소매 보정본
 
-**[목깃·소매·치마 보정본](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/Tailored/StarMage_Tailored.prefab) · [한복 전후 5구도](../../ArtSource/StarMage/04_review/collar/index.html)**. 기존 한복 프리팹의 별도 Unity 사본이다. 실제 플레이어와 Blender 정본은 유지했다.
+**[목깃·소매·치마 보정본](../../Assets/08.Models/Characters/Production/Player/Bom/Silk/Toon/Hanbok/Tailored/StarMage_Tailored.prefab) · [한복 전후 5구도](../../ArtSource/StarMage/04_review/collar/index.html)**. 기존 한복 프리팹의 별도 Unity 사본이다. 실제 플레이어와 Blender 정본은 유지했다.
 
 - 깃 앞을 최대 2.6cm 높이고 목 양옆을 좁혔다. 소매 끝을 기본 자세에서 약 4.9cm 당기고 손목 쪽에 섞인 Chest·UpperChest 가중치를 제거해 양쪽 아래팔을 따라가게 했다. 끝단 구간의 상하 폭은 16.2→14.6cm다.
 - 그림자를 끈 화면에서도 치마 앞의 검은 틈이 남았다. 앞주름 안감을 최대 11mm 안쪽으로 물리고 겉감과의 간격을 늘렸다. 저고리와 치마의 lilToon 밝기 하한은 0.74로 올리고 그림자 강도는 각각 0.42와 0.46으로 낮췄다.
@@ -47,7 +47,7 @@
 
 ## 이전 한복 피팅본
 
-**[한복 피팅 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/Toon/Hanbok/StarMage_Hanbok.prefab) · [Unity 대기 자세 전후 5구도](../../ArtSource/StarMage/04_review/hanbok/index.html)**. 기존 툰 사본에서 저고리·치마·노리개 메시를 분리해 조정했다. 체형과 원본, 실제 플레이어 연결은 유지했다. Unity 전용 로컬 사본이며 Blender 정본에는 반영하지 않았다.
+**[한복 피팅 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/Silk/Toon/Hanbok/StarMage_Hanbok.prefab) · [Unity 대기 자세 전후 5구도](../../ArtSource/StarMage/04_review/hanbok/index.html)**. 기존 툰 사본에서 저고리·치마·노리개 메시를 분리해 조정했다. 체형과 원본, 실제 플레이어 연결은 유지했다. Unity 전용 로컬 사본이며 Blender 정본에는 반영하지 않았다.
 
 - 기존 색상 맵과 자수 UV를 유지하고 두 번째 UV에 별도 512×512 반복 직조 맵을 연결했다. 저고리와 고름은 넓고 약한 반사, 치마는 주름을 따라 보이는 명암과 더 옅은 꽃무늬로 조정했다. 원본 자수 해상도는 그대로다.
 - 기본 자세에서 높이 0.90m, 0.60m, 0.25m 주변 ±2.5cm 구간의 치마 좌우 폭은 각각 42.1→37.0cm, 60.8→54.2cm, 81.5→75.6cm다. 오른쪽 소매의 x 0.50~0.63m 구간 상하 폭은 18.0→16.2cm다. 팔꿈치 주변 여유를 남기고 고름과 노리개를 새 옷 위치에 맞췄다.
@@ -55,7 +55,7 @@
 
 ## 이전 툰 비교본
 
-**[전용 lilToon 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/Toon/StarMage_Cloth_Toon.prefab) · [원화와 Unity 5구도 비교](../../ArtSource/StarMage/04_review/toon/index.html)**. Silk 제작 정본과 아래 물리 작업본을 보존한 별도 로컬 사본이다. 기존 캐릭터와 별도로 등록했다.
+**[전용 lilToon 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/Silk/Toon/StarMage_Cloth_Toon.prefab) · [원화와 Unity 5구도 비교](../../ArtSource/StarMage/04_review/toon/index.html)**. Silk 제작 정본과 아래 물리 작업본을 보존한 별도 로컬 사본이다. 기존 캐릭터와 별도로 등록했다.
 
 - 얼굴은 눈가가 어두워지지 않도록 밝기 하한과 그림자 경계를 조정했다. 목과 손의 채도는 별도로 낮췄다. 갈색 머리는 Chestnut MatCap과 약한 발광으로 광택과 어두운 결을 조절했다. 저고리는 연녹색을 유지하고 치마 주름, 고름, 금속 장신구와 지팡이의 반사 강도를 구분했다.
 - Unity에서 재질 17개 모두 lilToon, 기존 색상 맵 16개와 단색 슬롯 1개, 헤어 광택 맵, 치마 선택 데이터와 지팡이 제약 소스 2개를 확인했다. 프리팹 이름과 재질 참조를 제외한 직렬화 내용이 물리 작업본과 일치한다.
@@ -63,78 +63,78 @@
 
 ## 치마 물리와 연꽃 지팡이
 
-**치마 물리와 지팡이는 [Silk 작업 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/StarMage_Cloth.prefab)에 적용했다.** 기존 Silk 정본과 실제 플레이어는 유지했다. 작업본은 같은 폴더의 읽기 가능한 SilkSkirt.asset, LotusStaff.fbx, 지팡이 재질과 텍스처 및 기존 Silk·Fine 의존 파일이 필요하다.
+**치마 물리와 지팡이는 [Silk 작업 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/Silk/StarMage_Cloth.prefab)에 적용했다.** 기존 Silk 정본과 실제 플레이어는 유지했다. 작업본은 같은 폴더의 읽기 가능한 SilkSkirt.asset, LotusStaff.fbx, 지팡이 재질과 텍스처 및 기존 Silk·Fine 의존 파일이 필요하다.
 
 - 치마에 Magica Cloth 2 MeshCloth를 적용해 11,317정점 중 허리 1,268개를 고정했다. 양쪽 허벅지·종아리·발의 캡슐 6개와 Edge 방식으로 충돌한다.
-- 착의 Blender의 연꽃 지팡이와 매듭을 [함께 내보냈다](../../ArtSource/StarMage/04_review/cloth/export.py). 파지 중심 앞뒤 12cm의 봉 굵기를 원래의 66%로 조정했다. Staff의 ParentConstraint에 오른손과 가슴을 순서대로 연결하고 WeaponSocketBinding을 지정했다. 기본 상태는 오른손이다.
+- 착의 Blender의 연꽃 지팡이와 매듭을 함께 내보냈다. 파지 중심 앞뒤 12cm의 봉 굵기를 원래의 66%로 조정했다. Staff의 ParentConstraint에 오른손과 가슴을 순서대로 연결하고 WeaponSocketBinding을 지정했다. 기본 상태는 오른손이다.
 - 격리 Play에서 별도 개체에 대기·달리기·방어·공격 클립을 재생했다. [12시점 기록](../../ArtSource/StarMage/04_review/cloth/sample.txt)은 클립, 표본 번호, 정규화 시간, 물리 활성 여부, 손 기준점 오차(m) 순이다. 전부 활성, 최대 오차 0.031mm 이내. [달리기 26.6%](../../ArtSource/StarMage/04_review/cloth/final100.jpg)와 [공격 50.2%](../../ArtSource/StarMage/04_review/cloth/final310.jpg)에서 이전 다리 돌출은 보이지 않았다. [전체 표본](../../ArtSource/StarMage/04_review/cloth/overview.jpg)에서 일부 근접 구도는 옷에 가렸다.
 - [달리기 파지](../../ArtSource/StarMage/04_review/cloth/final102.jpg) 확인. [방어](../../ArtSource/StarMage/04_review/cloth/final212.jpg)에서 일부 손가락과 봉이 겹쳐 보인다. 연속 전환·급회전·회피 중 관통, 등 착탈, 실제 TPS 입력과 미술 품질은 사용자 테스트 대기다. 세션 시작 시 StarMage 생성 전 Terrain_1_4 나무 원본과 ID 표 불일치 오류가 있었다.
 
 ## 이전 Silk 제작 정본
 
-Silk는 어깨·소매 보정 이전에 채택한 외형·리깅 원본이다. 당시 프리팹과 [Fine 재질과 텍스처](../../Assets/08.Models/Characters/StarMage/Fine/)를 보존한다.
+Silk는 어깨·소매 보정 이전에 채택한 외형·리깅 원본이다. 당시 프리팹과 [Fine 재질과 텍스처](../../Assets/08.Models/Characters/Production/Player/Bom/Fine/)를 보존한다.
 
 | 정본 채택 시점 파일 | SHA-256 |
 |---|---|
 | [Blender](../../ArtSource/StarMage/02_blender/StarMage_Silk_Humanoid.blend) | `02563F8CF916B841DAB9D41773F28C658A12ECD021757CE1625C2E7B6B8728DD` |
-| [내보낸 FBX](../../ArtSource/StarMage/02_blender/export_silk/StarMage.fbx) · [Unity FBX](../../Assets/08.Models/Characters/StarMage/Silk/StarMage.fbx) | `A775BFE58FA766643246219EB74E1E3CD71662336658332EA413FB885AF54EBB` |
-| [Unity 프리팹](../../Assets/08.Models/Characters/StarMage/Silk/StarMage.prefab) | `E0ACF6498449E245E93796E331E27771368116D28F179B554DC88FFBF4D3356F` |
+| [내보낸 FBX](../../ArtSource/StarMage/02_blender/export_silk/StarMage.fbx) · [Unity FBX](../../Assets/08.Models/Characters/Runtime/Player/Bom/StarMage.fbx) | `A775BFE58FA766643246219EB74E1E3CD71662336658332EA413FB885AF54EBB` |
+| [Unity 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/Silk/StarMage.prefab) | `E0ACF6498449E245E93796E331E27771368116D28F179B554DC88FFBF4D3356F` |
 
 [밑단 확대 및 4구도 비교](../../ArtSource/StarMage/04_review/silk/index.html). Fine에서 얼굴과 메시 형상을 유지하고 저고리 밑단과 고름의 UV 경계를 보정했다. [생성기](../../ArtSource/StarMage/02_blender/silk.py)는 정본 경로에 저장하므로 재현할 때는 출력 경로를 분리한다.
 
-[FBX 검사](../../ArtSource/StarMage/04_review/silk/fbx.json) 통과. Unity 71,262삼각형 · 정점 60,544개, Humanoid 52본, 12스킨, 참조 누락 0. [Unity 근접 프리뷰](../../ArtSource/StarMage/02_blender/silkpreview.cs.txt)와 Blender 고정 구도로 확인했다. 연꽃 줄기 오른쪽에 옅은 색 차이가 남아 있다. 이번 검수는 정지 자세에 한정했다. 기존 치마 관통과 TPS 플레이 검증은 남아 있다.
+[FBX 검사](../../ArtSource/StarMage/04_review/silk/fbx.json) 통과. Unity 71,262삼각형 · 정점 60,544개, Humanoid 52본, 12스킨, 참조 누락 0. Unity 근접 프리뷰와 Blender 고정 구도로 확인했다. 연꽃 줄기 오른쪽에 옅은 색 차이가 남아 있다. 이번 검수는 정지 자세에 한정했다. 기존 치마 관통과 TPS 플레이 검증은 남아 있다.
 
 ## 이전 얼굴 복원본 Fine
 
-**얼굴 복원본 Fine · 사용자 미술 검수 대기.** [원본·이전 감량본·복원본 15구도](../../ArtSource/StarMage/04_review/fine/index.html) · [Blender](../../ArtSource/StarMage/02_blender/StarMage_Fine_Humanoid.blend) · [Unity](../../Assets/08.Models/Characters/StarMage/Fine/StarMage.prefab). 원본·Third·실제 플레이어 연결을 유지한 별도 로컬 사본이다. 아트 경로는 Git 제외 대상이다.
+**얼굴 복원본 Fine · 사용자 미술 검수 대기.** [원본·이전 감량본·복원본 15구도](../../ArtSource/StarMage/04_review/fine/index.html) · Blender(정리됨) · [Unity](../../Assets/08.Models/Characters/Production/Player/Bom/Fine/StarMage.prefab). 원본·Third·실제 플레이어 연결을 유지한 별도 로컬 사본이다. 아트 경로는 Git 제외 대상이다.
 
 헤어 03 얼굴 24,433삼각형을 그대로 사용했다. [저장본 직접 대조](../../ArtSource/StarMage/04_review/fine/face.json)에서 정점 위치·면 연결·법선·UV·가중치·재질 배정 일치. [생성기](../../ArtSource/StarMage/02_blender/fine.py)에서 동정·연꽃 자수·치마 앞주름의 정점을 보호하고 머리·의상 등은 고밀도 원본의 법선을 보간했다. 치마의 원본 정점에서 감량 표면까지 최대 거리 12.96 → 5.34mm. 얼굴 직접 대조는 근접 표면 거리 추정과 별개다.
 
-활성 스킨 12개 71,262삼각형 / Unity 정점 60,721개. PC에서 얼굴 앞면 535×724 RGBA32, 나머지 색 텍스처 BC7, 이방성 4, 밉 바이어스 -0.25. 원본 색상 파일을 복사해 UV와 임포트 설정을 조정했다. 메모리와 실제 플레이 성능은 미측정. [FBX 재반입](../../ArtSource/StarMage/04_review/fine/fbx.json) 통과, Unity Humanoid 52본, 참조 누락 없음. [프리뷰](../../ArtSource/StarMage/02_blender/finepreview.cs.txt)에서 4동작 각 17시점의 8본 좌표 기록 일치. 근접 시 고름·소매 안감·치맛단에 일부 색 경계가 보인다. 기존 다리와 치마 관통, 무기 접촉, 천 물리 및 실제 TPS 플레이 검증은 남아 있다.
+활성 스킨 12개 71,262삼각형 / Unity 정점 60,721개. PC에서 얼굴 앞면 535×724 RGBA32, 나머지 색 텍스처 BC7, 이방성 4, 밉 바이어스 -0.25. 원본 색상 파일을 복사해 UV와 임포트 설정을 조정했다. 메모리와 실제 플레이 성능은 미측정. [FBX 재반입](../../ArtSource/StarMage/04_review/fine/fbx.json) 통과, Unity Humanoid 52본, 참조 누락 없음. 프리뷰에서 4동작 각 17시점의 8본 좌표 기록 일치. 근접 시 고름·소매 안감·치맛단에 일부 색 경계가 보인다. 기존 다리와 치마 관통, 무기 접촉, 천 물리 및 실제 TPS 플레이 검증은 남아 있다.
 
 ## 이전 1/3 감량본 Third
 
-**헤어 03 대비 1/3 감량 후보 · 사용자 미술 검수 대기.** [전후 14구도](../../ArtSource/StarMage/04_review/third/index.html) · [Blender 사본](../../ArtSource/StarMage/02_blender/StarMage_Third_Humanoid.blend) · [Unity 사본](../../Assets/08.Models/Characters/StarMage/Third/StarMage.prefab). 원본과 플레이어 연결은 유지했다. Git 제외 경로의 로컬 자료다.
+**헤어 03 대비 1/3 감량 후보 · 사용자 미술 검수 대기.** [전후 14구도](../../ArtSource/StarMage/04_review/third/index.html) · Blender 사본(정리됨) · [Unity 사본](../../Assets/08.Models/Characters/Production/Player/Bom/Third/StarMage.prefab). 원본과 플레이어 연결은 유지했다. Git 제외 경로의 로컬 자료다.
 
 무기·별도 도구 제외, 활성 스킨 기준. 헤어 03 214,257삼각형 / Unity 정점 190,379개에서 55,627삼각형 / 62,128개로 줄였다. Raon은 135,280삼각형 / 87,846개다. [생성기](../../ArtSource/StarMage/02_blender/third.py)에서 부위별 감량 후 원본 UV를 참조해 옷감 색을 보정하고 치마 앞쪽 정점을 보호했다. 기존 재질에 노멀 맵이 없어 Unity 사본의 탄젠트 생성을 껐다. 노멀 맵 추가 시 재설정 및 정점 재측정 필요.
 
-[FBX 재반입](../../ArtSource/StarMage/04_review/third/fbx.json)에서 정점당 최대 4가중치, 면적 0과 법선 이상 없음. Unity Humanoid 52본, 12스킨, 참조 누락 0. [프리뷰](../../ArtSource/StarMage/02_blender/thirdpreview.cs.txt)에서 대기·달리기·방어·공격 각 17시점의 8개 본 좌표 기록 일치. [정지 교차](../../ArtSource/StarMage/04_review/third/overlap.json)에서 머리와 저고리 교차 0쌍. 근접 시 옷깃·소매·치마에 색 경계와 각짐이 남는다. 기존 동작 중 다리와 치마 관통은 해결 판정 보류. 무기 접촉, 천 물리와 실제 TPS 플레이는 미검증.
+[FBX 재반입](../../ArtSource/StarMage/04_review/third/fbx.json)에서 정점당 최대 4가중치, 면적 0과 법선 이상 없음. Unity Humanoid 52본, 12스킨, 참조 누락 0. 프리뷰에서 대기·달리기·방어·공격 각 17시점의 8개 본 좌표 기록 일치. [정지 교차](../../ArtSource/StarMage/04_review/third/overlap.json)에서 머리와 저고리 교차 0쌍. 근접 시 옷깃·소매·치마에 색 경계와 각짐이 남는다. 기존 동작 중 다리와 치마 관통은 해결 판정 보류. 무기 접촉, 천 물리와 실제 TPS 플레이는 미검증.
 
 ## 이전 헤어 03
 
-**헤어 03 · 사용자 미술 검수 대기.** [표시 부위 6구도 전후 및 Unity 캡처](../../ArtSource/StarMage/04_review/hair03/index.html) · [리깅 Blender](../../ArtSource/StarMage/02_blender/StarMage_Hair03_Humanoid.blend) · [Unity 프리팹](../../Assets/08.Models/Characters/StarMage/StarMage.prefab). 헤어 02의 등 쪽에서 교차하던 가닥을 다시 만들고, 관자머리의 삼각형 틈을 채우고 핀 위쪽 법선을 완화했다. 기존 헤어 텍스처 유지. [보존 검사](../../ArtSource/StarMage/04_review/hair03/preservation.json)에서 가시 메시 12개 중 헤어만 달라졌다. [정지 교차 검사](../../ArtSource/StarMage/04_review/hair03/audit.json)에서 저고리와 머리 교차 0쌍. [FBX 재반입](../../ArtSource/StarMage/04_review/hair03/fbx.json) 면적 0과 법선 이상 없음. Unity 52본, 12스킨, 참조 누락 0개. 헤어 49,406→51,846삼각형, 전체 214,257삼각형. Unity 근접 정지 캡처에서 등 쪽 가닥 사이에 밝은 결이 일부 보인다. 실제 동작·물리 미검증.
+**헤어 03 · 사용자 미술 검수 대기.** [표시 부위 6구도 전후 및 Unity 캡처](../../ArtSource/StarMage/04_review/hair03/index.html) · 리깅 Blender(정리됨) · [Unity 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/StarMage.prefab). 헤어 02의 등 쪽에서 교차하던 가닥을 다시 만들고, 관자머리의 삼각형 틈을 채우고 핀 위쪽 법선을 완화했다. 기존 헤어 텍스처 유지. [보존 검사](../../ArtSource/StarMage/04_review/hair03/preservation.json)에서 가시 메시 12개 중 헤어만 달라졌다. [정지 교차 검사](../../ArtSource/StarMage/04_review/hair03/audit.json)에서 저고리와 머리 교차 0쌍. [FBX 재반입](../../ArtSource/StarMage/04_review/hair03/fbx.json) 면적 0과 법선 이상 없음. Unity 52본, 12스킨, 참조 누락 0개. 헤어 49,406→51,846삼각형, 전체 214,257삼각형. Unity 근접 정지 캡처에서 등 쪽 가닥 사이에 밝은 결이 일부 보인다. 실제 동작·물리 미검증.
 
-[생성기](../../ArtSource/StarMage/02_blender/hair03.py) → rig.py 및 check_fbx.py에 각각 `-- --hair03` → [보존 확인](../../ArtSource/StarMage/02_blender/check_hair03.py). export_hair03의 StarMage.fbx만 기존 경로에 반영했다. [프리뷰](../../ArtSource/StarMage/02_blender/hair03Preview.cs.txt) · [이전 FBX](../../ArtSource/StarMage/02_blender/StarMage_BeforeHair03.fbx).
+[생성기](../../ArtSource/StarMage/02_blender/hair03.py) → rig.py 및 check_fbx.py에 각각 `-- --hair03` → [보존 확인](../../ArtSource/StarMage/02_blender/check_hair03.py). export_hair03의 StarMage.fbx만 기존 경로에 반영했다. 프리뷰 · [이전 FBX](../../ArtSource/StarMage/02_blender/StarMage_BeforeHair03.fbx).
 
 ## 이전 헤어 02 후보
 
-**헤어 02 · 사용자 미술 검수 대기.** [6구도 전후와 Unity 캡처](../../ArtSource/StarMage/04_review/hair02/index.html) · [리깅 Blender](../../ArtSource/StarMage/02_blender/StarMage_Hair02_Humanoid.blend) · [Unity 프리팹](../../Assets/08.Models/Characters/StarMage/StarMage.prefab). 리본 아래 중앙·양옆·아래쪽의 꺾인 다발과 고름·자수 앞쪽의 두 가닥을 다시 만들었다. 기존 헤어 텍스처에서 색을 가져왔다. [이전 리깅본과 대조](../../ArtSource/StarMage/04_review/hair02/preservation.json)에서 헤어 외 11개 메시의 정점·가중치·UV·면·법선 일치. [정지 교차](../../ArtSource/StarMage/04_review/hair02/audit.json) 머리와 저고리 0쌍. [FBX 검사](../../ArtSource/StarMage/04_review/hair02/fbx.json) 이상 법선·면적 0인 면 없음. Unity 52본과 스킨 12개 정상, 헤어 42,269→49,406삼각형, 전체 211,817삼각형. Unity 프리뷰는 Blender보다 어둡다. 이번 수정은 정지 자세만 확인했으며 동작·물리는 미검증이다.
+**헤어 02 · 사용자 미술 검수 대기.** [6구도 전후와 Unity 캡처](../../ArtSource/StarMage/04_review/hair02/index.html) · 리깅 Blender(정리됨) · [Unity 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/StarMage.prefab). 리본 아래 중앙·양옆·아래쪽의 꺾인 다발과 고름·자수 앞쪽의 두 가닥을 다시 만들었다. 기존 헤어 텍스처에서 색을 가져왔다. [이전 리깅본과 대조](../../ArtSource/StarMage/04_review/hair02/preservation.json)에서 헤어 외 11개 메시의 정점·가중치·UV·면·법선 일치. [정지 교차](../../ArtSource/StarMage/04_review/hair02/audit.json) 머리와 저고리 0쌍. [FBX 검사](../../ArtSource/StarMage/04_review/hair02/fbx.json) 이상 법선·면적 0인 면 없음. Unity 52본과 스킨 12개 정상, 헤어 42,269→49,406삼각형, 전체 211,817삼각형. Unity 프리뷰는 Blender보다 어둡다. 이번 수정은 정지 자세만 확인했으며 동작·물리는 미검증이다.
 
-[헤어 생성](../../ArtSource/StarMage/02_blender/hair02.py) → rig.py와 check_fbx.py 각각 Blender 인자 `-- --hair02` → [보존 검사](../../ArtSource/StarMage/02_blender/check_hair02.py) 순으로 진행한다. export_hair02/StarMage.fbx만 기존 FBX 경로에 반영하고 메타와 재질은 유지한다. [재임포트](../../ArtSource/StarMage/02_blender/himport.cs.txt) · [프리뷰](../../ArtSource/StarMage/02_blender/hairPreview.cs.txt) · [이전 FBX](../../ArtSource/StarMage/02_blender/StarMage_BeforeHair02.fbx).
+[헤어 생성](../../ArtSource/StarMage/02_blender/hair02.py) → rig.py와 check_fbx.py 각각 Blender 인자 `-- --hair02` → [보존 검사](../../ArtSource/StarMage/02_blender/check_hair02.py) 순으로 진행한다. export_hair02/StarMage.fbx만 기존 FBX 경로에 반영하고 메타와 재질은 유지한다. 재임포트 · 프리뷰 · [이전 FBX](../../ArtSource/StarMage/02_blender/StarMage_BeforeHair02.fbx).
 
 ## 저고리·뒷머리 1차 후보
 
-**저고리·뒷머리 수정본 · 사용자 미술 검수 대기.** [근접 전후와 Unity 화면](../../ArtSource/StarMage/04_review/polish/index.html) · [조형](../../ArtSource/StarMage/02_blender/StarMage_Polish.blend) · [리깅](../../ArtSource/StarMage/02_blender/StarMage_Polish_Humanoid.blend) · [저고리 원단](../../Assets/08.Models/Characters/StarMage/StarMage_Silk.png) · [검수 프리팹](../../Assets/08.Models/Characters/StarMage/StarMage.prefab). [제작 스크립트](../../ArtSource/StarMage/02_blender/polish.py)에서 겨드랑이의 무·법선을 조정하고 저고리의 오염된 부분을 별도 UV에 다시 구웠다. 뒷머리는 겉가닥 5개와 국소 법선 보정으로 끊긴 윤곽을 이었다. 저고리 2048×4096, 전체 204,680삼각형(+3,916). 기존 3단계 정본과 이전 Blender 사본은 유지했다.
+**저고리·뒷머리 수정본 · 사용자 미술 검수 대기.** [근접 전후와 Unity 화면](../../ArtSource/StarMage/04_review/polish/index.html) · 조형(정리됨) · 리깅(정리됨) · [저고리 원단](../../Assets/08.Models/Characters/Production/Player/Bom/StarMage_Silk.png) · [검수 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/StarMage.prefab). [제작 스크립트](../../ArtSource/StarMage/02_blender/polish.py)에서 겨드랑이의 무·법선을 조정하고 저고리의 오염된 부분을 별도 UV에 다시 구웠다. 뒷머리는 겉가닥 5개와 국소 법선 보정으로 끊긴 윤곽을 이었다. 저고리 2048×4096, 전체 204,680삼각형(+3,916). 기존 3단계 정본과 이전 Blender 사본은 유지했다.
 
-재현은 polish.py → rig.py → check_fbx.py 순서로 진행한다. 02_blender/export의 FBX와 원단만 Unity 모델 폴더에 복사한 뒤 [재임포트](../../ArtSource/StarMage/02_blender/importp.cs.txt) → [근접](../../ArtSource/StarMage/02_blender/preview.cs.txt) → [동작](../../ArtSource/StarMage/02_blender/motion.cs.txt) 순으로 확인한다. [FBX 검사](../../ArtSource/StarMage/04_review/polish/fbx.json)에서 면적 0과 비정상 법선 0건. Unity Humanoid 52본, 스킨 12개, 바인드·재질 참조 누락 0개. [정지 자세](../../ArtSource/StarMage/04_review/polish/audit.json)에서 머리와 저고리 교차 0쌍, 깃과 피부 112쌍은 유지된다. Unity 확대 시 어깨선에 미세한 음영이 남는다.
+재현은 polish.py → rig.py → check_fbx.py 순서로 진행한다. 02_blender/export의 FBX와 원단만 Unity 모델 폴더에 복사한 뒤 재임포트 → 근접 → 동작 순으로 확인한다. [FBX 검사](../../ArtSource/StarMage/04_review/polish/fbx.json)에서 면적 0과 비정상 법선 0건. Unity Humanoid 52본, 스킨 12개, 바인드·재질 참조 누락 0개. [정지 자세](../../ArtSource/StarMage/04_review/polish/audit.json)에서 머리와 저고리 교차 0쌍, 깃과 피부 112쌍은 유지된다. Unity 확대 시 어깨선에 미세한 음영이 남는다.
 
 **별도 문제** [달리기 4/16](../../ArtSource/StarMage/04_review/polish/StarMageMove4.jpg)과 [공격 8/16](../../ArtSource/StarMage/04_review/polish/StarMageAttack8.jpg)에서 다리가 치마를 관통한다. 이전 후보와 [정점·웨이트 대조](../../ArtSource/StarMage/04_review/polish/preservation.json)에서 저고리·모발만 달라졌고 지팡이 4종의 [좌표 표본](../../ArtSource/StarMage/04_review/polish/StaffPoses.txt)은 이전 68개와 같다. 치마 변형 원인은 별도 진단 대상이며 실제 TPS·물리 검증은 미수행이다.
 
 ## 이전 6단계 후보
 
-**6단계 Unity 검수 후보 · 사용자 테스트 대기.** [동작·조형 비교](../../ArtSource/StarMage/04_review/humanoid/index.html) · [리깅 Blender](../../ArtSource/StarMage/02_blender/StarMage_Humanoid.blend) · [FBX](../../Assets/08.Models/Characters/StarMage/StarMage.fbx) · [Unity 프리팹](../../Assets/08.Models/Characters/StarMage/StarMage.prefab) · [프리팹 메타](../../Assets/08.Models/Characters/StarMage/StarMage.prefab.meta). 3단계 정본 해시 유지. 모델과 작업 원본은 로컬 Git 제외 경로다. 기존 플레이어·스폰 설정은 유지했다.
+**6단계 Unity 검수 후보 · 사용자 테스트 대기.** [동작·조형 비교](../../ArtSource/StarMage/04_review/humanoid/index.html) · 리깅 Blender(정리됨) · [FBX](../../Assets/08.Models/Characters/Production/Player/Bom/StarMage.fbx) · [Unity 프리팹](../../Assets/08.Models/Characters/Production/Player/Bom/StarMage.prefab) · [프리팹 메타](../../Assets/08.Models/Characters/Production/Player/Bom/StarMage.prefab.meta). 3단계 정본 해시 유지. 모델과 작업 원본은 로컬 Git 제외 경로다. 기존 플레이어·스폰 설정은 유지했다.
 
-[리그 생성](../../ArtSource/StarMage/02_blender/rig.py) → [FBX 재반입 검사](../../ArtSource/StarMage/04_review/humanoid/fbx.json) → Unity MCP [아바타](../../ArtSource/StarMage/02_blender/avatar.cs.txt) → [재질과 프리팹](../../ArtSource/StarMage/02_blender/build.cs.txt). 텍스처 12개, URP Lit 재질 15개. Blender 원본의 피부 정점색 혼합은 Unity에서 단순화했다. 정점당 최대 4본, 합 오차 0.00000005 미만. Unity Avatar 유효, Human 52본, humanScale 0.944484, 스킨 12개, 정점 188,218개, 삼각형 200,764개. 바인드 수 불일치와 본·재질 참조 누락 0건. 루트 모션 꺼짐.
+리그 생성 → [FBX 재반입 검사](../../ArtSource/StarMage/04_review/humanoid/fbx.json) → Unity MCP 아바타 → 재질과 프리팹. 텍스처 12개, URP Lit 재질 15개. Blender 원본의 피부 정점색 혼합은 Unity에서 단순화했다. 정점당 최대 4본, 합 오차 0.00000005 미만. Unity Avatar 유효, Human 52본, humanScale 0.944484, 스킨 12개, 정점 188,218개, 삼각형 200,764개. 바인드 수 불일치와 본·재질 참조 누락 0건. 루트 모션 꺼짐.
 
-[지팡이 비교 절차](../../ArtSource/StarMage/02_blender/staff.cs.txt) · [동작과 좌표](../../ArtSource/StarMage/04_review/humanoid/StaffPoses.txt) · [카타나 추가 비교](../../ArtSource/StarMage/04_review/humanoid/Poses.txt). Unity 프리뷰에서 Arin과 동일한 지팡이 대기·달리기·방어·공격 및 카타나 4종을 각각 17시점씩 평가했다. 두 모델의 머리·양손·발·무릎 좌표를 골반 기준으로 옮기고 각 humanScale로 나눈 뒤 거리 차이가 가장 큰 표본은 지팡이 방어 12/16 오른손(0.1642). 체형과 자세 차이를 포함하며 파지 오차를 뜻하지 않는다. 지팡이 비교는 양쪽 무기를 숨겼다. 장비·실행 MotionSet은 미지정이다.
+지팡이 비교 절차 · [동작과 좌표](../../ArtSource/StarMage/04_review/humanoid/StaffPoses.txt) · [카타나 추가 비교](../../ArtSource/StarMage/04_review/humanoid/Poses.txt). Unity 프리뷰에서 Arin과 동일한 지팡이 대기·달리기·방어·공격 및 카타나 4종을 각각 17시점씩 평가했다. 두 모델의 머리·양손·발·무릎 좌표를 골반 기준으로 옮기고 각 humanScale로 나눈 뒤 거리 차이가 가장 큰 표본은 지팡이 방어 12/16 오른손(0.1642). 체형과 자세 차이를 포함하며 파지 오차를 뜻하지 않는다. 지팡이 비교는 양쪽 무기를 숨겼다. 장비·실행 MotionSet은 미지정이다.
 
 검수할 곳은 겨드랑이 무 경계와 검은 점, 목깃 접촉, 달리기 후면 치맛단과 발 노출, 방어 오른손, 피부와 모발 색감이다. 지팡이 장착·파지, 천·모발 물리, IK와 전환, 실시간 TPS 및 성능 검증은 미수행이다. 검수 후보를 3단계 정본에 덮어쓰지 않았다.
 
-[5단계 국소 리토폴로지](../../ArtSource/StarMage/02_blender/StarMage_Topology.blend) · [부위별 면 수](../../ArtSource/StarMage/04_review/topology/audit.json) · [사선](../../ArtSource/StarMage/04_review/topology/after_chest.png). 양쪽 무의 곡면을 다시 짜고 신발·리본·핀·노리개를 감량했다. 삼각형 214,914→200,764개, 머리와 저고리 0쌍. 사선에서 무 경계와 검은 점, 착의 피부와 깃 112쌍이 남는다. 성능은 미측정.
+5단계 국소 리토폴로지(정리됨) · [부위별 면 수](../../ArtSource/StarMage/04_review/topology/audit.json) · [사선](../../ArtSource/StarMage/04_review/topology/after_chest.png). 양쪽 무의 곡면을 다시 짜고 신발·리본·핀·노리개를 감량했다. 삼각형 214,914→200,764개, 머리와 저고리 0쌍. 사선에서 무 경계와 검은 점, 착의 피부와 깃 112쌍이 남는다. 성능은 미측정.
 
-[4단계 조형 02](../../ArtSource/StarMage/02_blender/StarMage_Detail02.blend) · [검사](../../ArtSource/StarMage/04_review/detail02/audit.json) · [사선](../../ArtSource/StarMage/04_review/detail02/after_chest.png). 뒷목과 깃 85→0, 머리와 저고리 131→4, 착의 피부와 깃 161→112쌍. 겨드랑이 틈은 면 흐름 수정 대상으로 이관. 01과 정본은 보존했다.
+4단계 조형 02(정리됨) · [검사](../../ArtSource/StarMage/04_review/detail02/audit.json) · [사선](../../ArtSource/StarMage/04_review/detail02/after_chest.png). 뒷목과 깃 85→0, 머리와 저고리 131→4, 착의 피부와 깃 161→112쌍. 겨드랑이 틈은 면 흐름 수정 대상으로 이관. 01과 정본은 보존했다.
 
-**4단계 조형 01 · 사용자 미술 검수 대기.** [Blender 후보](../../ArtSource/StarMage/02_blender/StarMage_Detail01.blend) · [동일 조명 8개 구도 전후](../../ArtSource/StarMage/04_review/detail01/index.html) · [원화](../../ArtSource/StarMage/00_reference/r002/face.png) · [생성 스크립트](../../ArtSource/StarMage/02_blender/detail.py) · [검사 기록](../../ArtSource/StarMage/04_review/detail01/audit.json). 3단계 정본과 GLB 해시 유지. Blender 5.2 백그라운드에서 스크립트를 실행하면 후보를 덮어쓴다. 기준 컷도 다시 찍을 때는 스크립트 인자로 `-- --baseline`을 준다.
+**4단계 조형 01 · 사용자 미술 검수 대기.** Blender 후보(정리됨) · [동일 조명 8개 구도 전후](../../ArtSource/StarMage/04_review/detail01/index.html) · [원화](../../ArtSource/StarMage/00_reference/r002/face.png) · [생성 스크립트](../../ArtSource/StarMage/02_blender/detail.py) · [검사 기록](../../ArtSource/StarMage/04_review/detail01/audit.json). 3단계 정본과 GLB 해시 유지. Blender 5.2 백그라운드에서 스크립트를 실행하면 후보를 덮어쓴다. 기준 컷도 다시 찍을 때는 스크립트 인자로 `-- --baseline`을 준다.
 
 눈꼬리·콧등·입꼬리·턱선은 최대 1.61mm 이내로 조정했다. 옆머리는 연결된 가닥별로 깃 앞으로 넘기고 뒷머리는 어깨 뒤로 옮겼다. 착의용 어깨·팔꿈치·손가락 표면, 목깃과 안감, 겨드랑이와 치마 주름을 다듬고 핀·귀걸이·노리개 위치와 피부·모발·직물 색조 및 광택을 조정했다. 완전한 피부와 숨긴 무기 메시, UV, 면 인덱스, 내장 이미지 보존. 재개방 후 가시 메시 12개에서 면적 0과 비정상 코너 법선 0건.
 
@@ -159,7 +159,7 @@ Silk는 어깨·소매 보정 이전에 채택한 외형·리깅 원본이다. �
 
 ## 손목 봉합과 코 보정 단계
 
-동양풍 20세 마법사의 [기본 조형 T포즈와 손목·코 비교](../../ArtSource/StarMage/04_review/tpose/index.html) · [Blender](../../ArtSource/StarMage/02_blender/StarMage_TPose.blend) · [GLB](../../ArtSource/StarMage/02_blender/StarMage_TPose.glb). 손과 팔을 한 메시로 봉합하고 손등이 위를 향하게 했다. 위팔과 전완의 굵기를 조정하고 콧대와 코끝을 높였다. 사용자 미술 검수 대기. 착의본은 이전 자세이며 새 자세의 의상 피팅·리깅·Unity 검증은 미수행.
+동양풍 20세 마법사의 [기본 조형 T포즈와 손목·코 비교](../../ArtSource/StarMage/04_review/tpose/index.html) · Blender(정리됨) · GLB(정리됨). 손과 팔을 한 메시로 봉합하고 손등이 위를 향하게 했다. 위팔과 전완의 굵기를 조정하고 콧대와 코끝을 높였다. 사용자 미술 검수 대기. 착의본은 이전 자세이며 새 자세의 의상 피팅·리깅·Unity 검증은 미수행.
 
 [제작 스크립트](../../ArtSource/StarMage/02_blender/tpose.py)와 [검사 기록](../../ArtSource/StarMage/04_review/tpose/audit.json). Blender 5.2에서 장면 재개방과 GLB 재반입 통과. 3메시 141,170삼각형. 손목 봉합선의 비다양체 모서리와 재반입 법선 이상·면적 0인 면은 각 0건이다. 손목은 정점색을 사용하며 Unity 재질 적용 시 같은 색상인지 확인해야 한다.
 
@@ -167,7 +167,7 @@ Silk는 어깨·소매 보정 이전에 채택한 외형·리깅 원본이다. �
 
 동양풍 20세 여성 마법사의 [의상 없는 기본 조형과 원화 비교](../../ArtSource/StarMage/04_review/refine/index.html)를 먼저 검수한다. [기본 조형 Blender](../../ArtSource/StarMage/02_blender/StarMage_Refined_Base.blend) · [전신 GLB](../../ArtSource/StarMage/02_blender/StarMage_Refined_Base.glb) · [몸체 단독 GLB](../../ArtSource/StarMage/02_blender/StarMage_Refined_Skin.glb). 기본 장면은 머리·얼굴·양손·맨발 몸체를 표시하며 의상과 장비는 숨겼다.
 
-BlackPlum의 단순화 방식을 참고해 가슴과 외음부의 외곽 굴곡을 몸체의 국소 분할과 정점색으로 표현했다. 배꼽 위 음영과 손목 단면을 보정했다. 원화의 둥근 갈색 눈과 미소는 얼굴 곡면에 투영한 고정 표정이다. [착의 장면](../../ArtSource/StarMage/02_blender/StarMage_Refined.blend)과 [착의 GLB](../../ArtSource/StarMage/02_blender/StarMage_Refined.glb)는 별도 비교본이다. 머리 장식과 치마 앞주름도 조정했다.
+BlackPlum의 단순화 방식을 참고해 가슴과 외음부의 외곽 굴곡을 몸체의 국소 분할과 정점색으로 표현했다. 배꼽 위 음영과 손목 단면을 보정했다. 원화의 둥근 갈색 눈과 미소는 얼굴 곡면에 투영한 고정 표정이다. 착의 장면(정리됨)과 착의 GLB(정리됨)는 별도 비교본이다. 머리 장식과 치마 앞주름도 조정했다.
 
 [제작 스크립트](../../ArtSource/StarMage/02_blender/refine.py)는 Blender 5.2 백그라운드에서 `-- final`로 실행한다. [검사 기록](../../ArtSource/StarMage/04_review/refine/audit.json)에 장면 재개방과 GLB 재반입 결과를 남겼다. 손목 색 경계·헤어 틈·치마 옆주름은 사용자 미술 검수 대기. 리깅·실제 파지·물리·Unity 모션 관통 검사는 미수행.
 

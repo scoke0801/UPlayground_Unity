@@ -35,9 +35,9 @@
 ## 후속 자동 검사·인계
 
 - 컴파일: 요청 이후 시작 1794747954335 → 완료 1794747967060 → 동일 Editor 리로드 1794747981199 확인. Console 오류 0건. 최종 변경 후에도 시작 1794748257529 → 완료 1794748259217 → 리로드 1794748270124 및 최종 테스트 성공으로 다시 확인했다.
-- Unity EditMode: **18/18 통과, 실패·건너뜀 0, 1.89초**. [MCP 원본 결과](build-manager-tests.json), 최종 작업 ID `a6c6827c0bec4519b42122fdbe6bc4e9`. 첫 작업 `af188726346d476c85a565274069e4fc`는 초기화 시간 초과(실행 0)로 실패했다. 상태 조회로 종결을 확인한 뒤 초기화 제한을 120초로 늘린 재시도가 성공했다. Editor 재시작 없음.
+- Unity EditMode: **18/18 통과, 실패·건너뜀 0, 1.89초**. MCP 원본 결과, 최종 작업 ID `a6c6827c0bec4519b42122fdbe6bc4e9`. 첫 작업 `af188726346d476c85a565274069e4fc`는 초기화 시간 초과(실행 0)로 실패했다. 상태 조회로 종결을 확인한 뒤 초기화 제한을 120초로 늘린 재시도가 성공했다. Editor 재시작 없음.
 - 하네스 자체 검사: **43개 통과**. Unity·Player 실행 없음.
-- [그룹 감사 원본](build-manager-groups.txt): 66개, 중복 주소 0, 37개 이동 전후 주소·GUID·레이블 동일. 구역 키 3개는 실제 LakeVillageWorld SceneKey와 같고 `ContinuousWorldRegion`은 기존 Addressables.LoadSceneAsync 경로를 유지한다. 번들 Provider 로드 성공의 증거는 아니다.
+- 그룹 감사 원본: 66개, 중복 주소 0, 37개 이동 전후 주소·GUID·레이블 동일. 구역 키 3개는 실제 LakeVillageWorld SceneKey와 같고 `ContinuousWorldRegion`은 기존 Addressables.LoadSceneAsync 경로를 유지한다. 번들 Provider 로드 성공의 증거는 아니다.
 - 창: 실제 EditorWindow 열기·프로필 연결·Repaint 후 Console 오류 0. 생성된 [Release 프로필](../../Assets/10.Datas/Build/BuildProfile_Release.asset)은 Boot → Title → Loading → LakeVillageWorld, `/Test/` 제외. Full 사전 점검 0건. 자동 열기 확인이며 사람의 시각·클릭 검증은 사용자 테스트 대기.
 - QualitySettings·EditorBuildSettings는 작업 초기에 기록한 SHA256과 동일하다. 기존 미커밋 변경은 보존했다. 커밋 없음.
 - 준비표: `output/harness/20261115-221116-25371755/`(전체 범위), 초기 설정 지문은 `output/harness/20261115-215917-636b5cb1/`. 참조용이며 완료 증명은 위 원본 결과와 현재 에셋이다. NUnit 합성 임시 폴더는 테스트 finally로 정리했고, 하네스 합성 자료도 자체 정리했다. 신규 원본 설정·프로필·meta·이전 스크립트·검증 기록은 보존한다.
@@ -65,8 +65,8 @@
 - 반영: 창의 Development/플랫폼/exe 이름/정확한 출력 폴더 편집, 씬 드래그·추가·삭제·가져오기, 자동 저장·Undo, 폴더별 exe·번들 상태와 이유·권장 모드·실제 실행 경로.
 - 지문: exe 이름·Player 옵션/씬 의존성/프로젝트 설정·콘텐츠 의존성/그룹/스키마/Addressables 프로필을 비교한다. 기록 없는 폴더/구 지문은 최초 전체 빌드를 안내한다. 캐시 재사용 지문과 카탈로그가 맞을 때만 exe만 모드를 권장한다. 빈/중복 씬·잘못된 exe 이름은 거절한다.
 - 코드: `BuildManagerWindow`, `ProfileSO`, `Runner`, `Preflight`, `Types`, `Files` 확장, `BuildManagerFingerprint.cs`와 meta 추가. 기존 Release 에셋의 경로·씬·Dev 값과 진행 중인 BuildOutput 파일은 수정하지 않았다.
-- **독립 컴파일 통과**: 현재 Unity Roslyn과 기존 Bee 참조/RSP를 사용해 도구·테스트 코드를 별도 출력에 컴파일했다. 오류 0, 종료 코드 0. `USG0001` 정보성 메시지는 추가 파일 입력 없는 독립 컴파일에서 발생했다. Editor 도메인 반영 성공을 뜻하지 않는다. [도구 컴파일 로그](build-manager-ui-editor-compile.txt) · [테스트 코드 컴파일 로그](build-manager-ui-tests-compile.txt).
-- **순수 로직 19/19 통과**: 기존 NUnit 메서드를 독립 프로세스에서 직접 호출했다. 폴더 기록 없음/구 지문, Dev·씬·설정 변화, 콘텐츠만 변화, exe 누락·카탈로그 차이, 캐시 없음, exe 이름 변경, 사전 점검, 기존 콘텐츠 복사 실패 보존 검사를 포함한다. [원본 로그](build-manager-ui-pure-tests.txt) · [입력 해시·검증 방식](build-manager-ui-verification.json).
+- **독립 컴파일 통과**: 현재 Unity Roslyn과 기존 Bee 참조/RSP를 사용해 도구·테스트 코드를 별도 출력에 컴파일했다. 오류 0, 종료 코드 0. `USG0001` 정보성 메시지는 추가 파일 입력 없는 독립 컴파일에서 발생했다. Editor 도메인 반영 성공을 뜻하지 않는다. 도구 컴파일 로그 · 테스트 코드 컴파일 로그.
+- **순수 로직 19/19 통과**: 기존 NUnit 메서드를 독립 프로세스에서 직접 호출했다. 폴더 기록 없음/구 지문, Dev·씬·설정 변화, 콘텐츠만 변화, exe 누락·카탈로그 차이, 캐시 없음, exe 이름 변경, 사전 점검, 기존 콘텐츠 복사 실패 보존 검사를 포함한다. 원본 로그 · 입력 해시·검증 방식.
 - **미수행**: 최신 코드의 Unity 컴파일·도메인 리로드 확인, 전체 EditMode 30개 케이스 Test Runner, 실제 창 표시/클릭/Undo/씬 드래그, 새 지문을 기록하는 실제 Player·Addressables 빌드. 모두 사용자 빌드 종료 후 확인 대상이다. 이전 18/18을 최신 코드의 통과로 승계하지 않는다.
 - 준비표: 초기 `output/harness/20261115-222947-5a835ddb/`, 최종 전체 범위 `output/harness/20261115-223954-9580a467/`. 별도 컴파일용 DLL·PDB·RSP·임시 실행 스크립트 260185바이트는 검사 후 이번 생성 폴더만 정리했다. 원본 로그는 위 상태 폴더로 보존했다. 기존 Library/Bee·ScriptAssemblies·사용자 빌드 출력은 건드리지 않는다.
 

@@ -62,7 +62,7 @@ Unity 6000.3.21f1, 원본 LakeOfLife에서 검사했다. 아래 장면 재생은
 | 종료 문구 활성화·알파·자동 종료 | 통과 | 두 경로 장면 재생 검사 |
 | Windows Player Build | 진행 중 | unity-player-build.log |
 
-로그, XML, 화면 캡처는 tmp/narrative-overhaul/에 있다. 카메라 RenderTexture 캡처에는 UI 오버레이가 나타나지 않아 종료 문구는 활성화·알파 검사로 구분했다. UI 화면을 시각 검수했다고 주장하지 않는다.
+로그, XML, 화면 캡처는 tmp/narrative-overhaul/에 저장했으나 정리하면서 지웠다. 테스트를 다시 실행하면 새로 만들어진다. 카메라 RenderTexture 캡처에는 UI 오버레이가 나타나지 않아 종료 문구는 활성화·알파 검사로 구분했다. UI 화면을 시각 검수했다고 주장하지 않는다.
 
 ## 기존 문제와 검증 한계
 

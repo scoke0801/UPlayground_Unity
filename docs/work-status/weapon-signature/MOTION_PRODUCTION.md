@@ -1,6 +1,6 @@
 # 궁극기 전신 모션 제작
 
-2026-11-15 사용자 제작 진행 지시로 시작. [설계 정본](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · [조사](REFERENCE_REDESIGN.md) · [전투 위키](../../wiki/combat.md).
+2026-11-15 사용자 제작 진행 지시로 시작. [설계 정본](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · 조사 · [전투 위키](../../wiki/combat.md).
 
 ## 현재 단계
 
@@ -19,7 +19,7 @@
 - 리안: 몸과 독립 무기 클립 동시 샘플 후 실제 Sword_Root 축을 손목에 적용. F70 전방 스냅 측정 forward dot=1. 연화·묘묘 지팡이 머리가 뒤를 향하던 문제도 수정했다. 당시 독립 QA가 수정 화면을 재확인했으나 이후 사용자 품질 반려가 있으므로 이 확인을 모션 품질 합격이나 결함 부재로 해석하지 않는다.
 - 12명 537프레임 검수 뷰어: 실제 장비만 표시하고 매 프레임 BakeMesh·bounds 갱신. 리안 몸/무기 동시 재생. 정지 샘플은 FX·KCC·창/방패 숨김 이벤트를 실행하지 않으므로 전투 영상으로 취급하지 않는다. 이전 contact/board는 구버전 비교본이며 최신 근거는 개별 PNG와 뷰어다.
 
-접지·시위 반영 후 [EditMode20/20 원문](REDESIGN_EDITMODE_FINAL.json), [이전 관련 PlayMode7/7 실행 기록](REDESIGN_PLAYMODE_RECEIPT.json), Console 오류0 확인. PlayMode 상세 개별 결과는 domain reload 후 result:null이며 작업 성공·완료7건만 복원됐다. 지팡이/채찍 축 수정 후 추가 데이터13건 재검사는 Editor가 Play 모드로 전환되어 시작 거부(0건, job `3c0f4d55e4f8464ab300891d87f4b970`)됐다. 사용 중인 Play를 임의로 종료하지 않았다. 자동검사와 [UR01~16 직접 검수](USER_TEST_REDESIGN.md)를 구분한다. 현재 모션 미술 품질은 사용자 반려이며 개별 실전 기능 항목은 미확정이다.
+접지·시위 반영 후 EditMode20/20 원문, 이전 관련 PlayMode7/7 실행 기록, Console 오류0 확인. PlayMode 상세 개별 결과는 domain reload 후 result:null이며 작업 성공·완료7건만 복원됐다. 지팡이/채찍 축 수정 후 추가 데이터13건 재검사는 Editor가 Play 모드로 전환되어 시작 거부(0건, job `3c0f4d55e4f8464ab300891d87f4b970`)됐다. 사용 중인 Play를 임의로 종료하지 않았다. 자동검사와 UR01~16 직접 검수를 구분한다. 현재 모션 미술 품질은 사용자 반려이며 개별 실전 기능 항목은 미확정이다.
 
 최종 소스 [품질·revision 명세](../../../ArtSource/Animation/UltimateRedesign/source-quality-manifest.json), [207파일 SHA 목록](../../../ArtSource/Animation/UltimateRedesign/file-manifest.json), [N3 접지 전후](../../../ArtSource/Animation/UltimateRedesign/grounding-comparison.json)를 보존했다. 구매 원본12 SHA 일치, 생성본 재임포트 본 보존 확인. 소스152,111,064바이트와 인용 진단본은 보존하며 자체 `.blend1`만 정리했다. [재현 본문](../../../Tools/UltimateRedesign/README.md)은 자동 실행되지 않는다. 아래 절은 제작 경과이며 현재 판정은 이 절을 우선한다.
 ## 시작 조사

@@ -6,9 +6,9 @@
 
 ## 연결 해제 전 제작 및 촬영 기록
 
-검과 채찍의 가는 평행 궤적에 대한 피드백을 반영해 두 투사체를 다시 제작했다. 검은 넓게 휘는 청록색 참격, 채찍은 끝마디에서 꺾여 나가는 파형이다. 흰 선단과 붓결 마스크를 적용했다. RiverBasin4km 격리 Play에서 기본 공격 입력으로 다시 촬영했다. 검은 후방 카메라에서 폭이 읽히도록 메시를 한 차례 더 수정했고, 채찍은 그리핀이 자세를 가린 첫 촬영을 교체했다. [최종 영상](evidence/weapon-flight-vfx/JadeBrush-Gameplay.mp4)은 검·채찍 순으로 기본 카메라 정속과 측면 0.5배속을 담았다(1280×720, 30fps, 270프레임). [발사 프레임](evidence/weapon-flight-vfx/JadeBrush-Peak.jpg) · [ImageGen 시안](evidence/weapon-flight-vfx/JadeBrush-Concept.png). 셰이더 오류 해소와 실제 표시를 확인했다. 사용자 미술 검수 대기. [재질](../../Assets/03.Prefabs/FX/WeaponFlight/JadePressureFront.mat) · [붓결 원본](../../Assets/03.Prefabs/FX/WeaponFlight/JadeBrushMask.png)
+검과 채찍의 가는 평행 궤적에 대한 피드백을 반영해 두 투사체를 다시 제작했다. 검은 넓게 휘는 청록색 참격, 채찍은 끝마디에서 꺾여 나가는 파형이다. 흰 선단과 붓결 마스크를 적용했다. RiverBasin4km 격리 Play에서 기본 공격 입력으로 다시 촬영했다. 검은 후방 카메라에서 폭이 읽히도록 메시를 한 차례 더 수정했고, 채찍은 그리핀이 자세를 가린 첫 촬영을 교체했다. 최종 영상은 검·채찍 순으로 기본 카메라 정속과 측면 0.5배속을 담았다(1280×720, 30fps, 270프레임). 발사 프레임 · ImageGen 시안. 셰이더 오류 해소와 실제 표시를 확인했다. 사용자 미술 검수 대기. [재질](../../Assets/03.Prefabs/FX/WeaponFlight/JadePressureFront.mat) · [붓결 원본](../../Assets/03.Prefabs/FX/WeaponFlight/JadeBrushMask.png)
 
-이전 버전에서 검·채찍·활·쌍도끼·창의 비행 효과를 재작업하고 RiverBasin4km에서 기본 1타를 다시 촬영했다. [실제 게임 카메라](evidence/weapon-flight-vfx/WeaponFlight-Finished-game.mp4)와 [발사 자세를 담은 측면 촬영](evidence/weapon-flight-vfx/WeaponFlight-Finished-detail.mp4)은 각 8초, 1024×576, 30fps다. 미술 품질 사용자 확인 대기. [전투 위키](../wiki/combat.md) · [전투 저작 기준](../../Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md)
+이전 버전에서 검·채찍·활·쌍도끼·창의 비행 효과를 재작업하고 RiverBasin4km에서 기본 1타를 다시 촬영했다. 실제 게임 카메라와 발사 자세를 담은 측면 촬영은 각 8초, 1024×576, 30fps다. 미술 품질 사용자 확인 대기. [전투 위키](../wiki/combat.md) · [전투 저작 기준](../../Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md)
 
 ## 연결 해제 전 적용 범위
 
@@ -27,9 +27,9 @@
 - Unity Editor 로그에서 메시 5종과 프리팹 6개의 임포트 기록을 확인했다.
 - 모션 에셋 15개의 신규 프리팹 GUID·파일 ID와 메시 5종의 정점 버퍼 길이·삼각 인덱스 범위를 검사했다.
 - 라온의 실제 기본 공격 데이터를 런타임에서 조회해 16번째 모션인 [라온 일반 1타](../../Assets/10.Datas/Ability/Player/Raon/Motion_Raon_Light_00_Flow.asset)에 0.3267초 검기를 연결하고 재촬영했다.
-- RiverBasin4km 격리 세션에서 캐릭터 해금·편성 후 가상 패드 Attack 입력으로 라온, 리안, 설아, 화린, 레이네 순서로 촬영했다. [기본 게임 카메라 영상](evidence/weapon-flight-vfx/WeaponFlight-Gameplay.mp4). 인코더 형식 불일치로 실패한 첫 시도는 RGBA32 프레임으로 재촬영했다.
+- RiverBasin4km 격리 세션에서 캐릭터 해금·편성 후 가상 패드 Attack 입력으로 라온, 리안, 설아, 화린, 레이네 순서로 촬영했다. 기본 게임 카메라 영상. 인코더 형식 불일치로 실패한 첫 시도는 RGBA32 프레임으로 재촬영했다.
 - 영상은 각 캐릭터의 기본 1타를 담았다. 대검 변형, 활 2~5타·곡사, 경사면과 적중 시 가독성은 미확인이다.
-- [발사 구간 상세 영상](evidence/weapon-flight-vfx/WeaponFlight-Detail.mp4)은 검의 기본 화면을 확대하고 나머지 네 무기는 실제 공격을 측면에서 재촬영했다. 도끼는 기존 자주색 참격과 주황색 쐐기가 일부 겹친다. 두 영상 모두 무음, 20fps, 150프레임, 7.5초다.
+- 발사 구간 상세 영상은 검의 기본 화면을 확대하고 나머지 네 무기는 실제 공격을 측면에서 재촬영했다. 도끼는 기존 자주색 참격과 주황색 쐐기가 일부 겹친다. 두 영상 모두 무음, 20fps, 150프레임, 7.5초다.
 - 격리 세션 종료와 Edit 상태 복귀를 확인했다. 중간 촬영본과 프레임 검사 이미지는 정리했다.
 
 ## 재작업과 검증

@@ -2,6 +2,15 @@
 
 [동료 등록과 출전 검증](party-seven.md) · ID 15 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)
 
+## 현재 상태
+
+2026-12-25. 청운(ID 15)의 착의 정본은 Rig12다. 플레이어는 `Cheongun.prefab`을 상속한다. 기존 `body`는 손·목만 남은 5,690정점이다. [Rig13 몸체 작업 폴더](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/)에 전신을 준비했다. 다른 세션에서 RiverBasin4km를 플레이 중이라 Unity 적용과 모션 검증은 보류했다.
+
+- 기존 4면도와 `generation.json`의 몸체 모델을 재사용했다. Tripo Unity 이족 리깅 작업 `01a2abe8-c5a5-729e-893c-e38fd734b265`의 결과가 `Body13.glb`다. `Body13_Retopo.glb`는 Tripo 관절 67개와 가중치를 보존한 37,808삼각형 비교본이다.
+- Unity용 `body.bin`은 33,290정점, 37,841삼각형이다. Rig12의 T 자세에 맞추고 양손과 목의 가중치를 기존 피부와 맞췄다. 양손 각 마디를 0·20·40·60도 굽힌 정적 검사에서 새 정점과 기존 최근접 정점 간 최대 거리는 왼손 4.42mm, 오른손 4.05mm다. 실제 손잡이 접촉 오차는 미측정이다.
+- 재생성은 프로젝트 루트에서 `npm install --prefix output/cheongun13 meshoptimizer@1.3.0 --ignore-scripts` 후 Rig13 폴더에서 `node decode.mjs`, NumPy·SciPy 환경으로 `python fit.py`, `python hands.py` 순이다. 본과 손의 입력은 Unity MCP의 `snapshot.cs.txt`로 추출한다.
+- 다음 작업은 Editor가 유휴 상태일 때 저장 전 원본과 본 순서를 대조하고 Unity MCP에서 `install.cs.txt`, `check.cs.txt`를 실행한다. 상의·바지·양쪽 장화별 가림, 목과 어깨, 재착의, 카타나 궁극기와 1~3타를 확인한다. 클립 샘플링에는 실시간 IK가 빠지므로 격리 Play에서 손잡이와 손가락 접촉을 다시 확인한다. 미술 품질과 조작감은 사용자 테스트 대기다.
+
 ## 현재 작업 정본
 
 2026-12-21 사용자 지정. **환도 검사(HwandoSwordsman)의 6단계 작업 정본은 Rig12**다. 소매를 한 겹으로 다시 연결한 리깅, Unity Humanoid, lilToon 재질, MagicaCloth2 구성과 공용 무기 IK의 제약 평가 후 보정을 포함한다. [카타나 검수 문서](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig12/index.html)에서 같은 자세의 사진과 격리 재생 영상을 확인한다.
@@ -9,15 +18,15 @@
 | 기준 파일 | SHA-256 |
 |---|---|
 | [Blender 리깅 정본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend) | `43977C6B83AD2FBF8A111AA17BDD3E0892889B59FFDFEE85ADEB3A3A0B0DD24A` |
-| [Unity FBX · 내장 Humanoid Avatar](../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/Hwando12.fbx) | `7AC59A988D6B90AA19D2D1F134846BB919BECE26CB43736937F0D154FA924C7D` |
-| [FBX 임포트 및 본 매핑](../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/Hwando12.fbx.meta) | `5ABCDB4EFB958320D87893FBCDA4BA20E59C03B458FBD9EA1AEFBF0FFBFE534D` |
-| [Unity 검수 프리팹](../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/Cheongun.prefab) | `E915E584BAA1D92AA86EDB382CF01FD5CC8DB964A6B4873BFB0630F7C589D534` |
-| [셔츠 색상 맵](../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/shirt.png) | `33BEB7EB45A9A589EAEDF87ECE18B5E287330BBD7A41172DFB283F40B2DB39B1` |
-| [셔츠 lilToon 재질](../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/shirt.mat) | `43B6EF9AF54B25FA11CE986352231C329C02B6DD4FBA91B7F58E83F354B5D6DD` |
+| [Unity FBX · 내장 Humanoid Avatar](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/Hwando12.fbx) | `7AC59A988D6B90AA19D2D1F134846BB919BECE26CB43736937F0D154FA924C7D` |
+| [FBX 임포트 및 본 매핑](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/Hwando12.fbx.meta) | `5ABCDB4EFB958320D87893FBCDA4BA20E59C03B458FBD9EA1AEFBF0FFBFE534D` |
+| [Unity 검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/Cheongun.prefab) | `E915E584BAA1D92AA86EDB382CF01FD5CC8DB964A6B4873BFB0630F7C589D534` |
+| [셔츠 색상 맵](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/shirt.png) | `33BEB7EB45A9A589EAEDF87ECE18B5E287330BBD7A41172DFB283F40B2DB39B1` |
+| [셔츠 lilToon 재질](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/shirt.mat) | `43B6EF9AF54B25FA11CE986352231C329C02B6DD4FBA91B7F58E83F354B5D6DD` |
 | [공용 무기 IK · 검수 당시 코드](../../Assets/02.Scripts/GameActor/Component/Player/WeaponIKController.cs) | `A6EF7696C4CDA642097F6DCAA0A776EAEBD8274B96A42938C3F2AD95535571C0` |
 
 - **다음 작업은 Rig12의 해시를 확인한 뒤 Rig13 사본에서 시작한다.** [착의 외형 정본 07](#착의-외형-정본-07)은 얼굴·모발·체형·복식·무기 디자인 비교 기준으로 보존한다. 기존 제작·베이크 스크립트의 출력 경로도 사본으로 바꾼다.
-- [Blender에서 내보낸 FBX](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando12.fbx)와 Unity FBX의 해시는 같다. [Rig12](../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/)는 셔츠 외 재질 11개와 색상 맵 8장을 [Rig08](../../Assets/08.Models/Characters/HwandoSwordsman/Rig08/)에서 참조한다. 두 폴더와 Unity `.meta`를 함께 보존한다.
+- [Blender에서 내보낸 FBX](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando12.fbx)와 Unity FBX의 해시는 같다. [청운](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/) 폴더에 Rig12와 Rig08에서 이어 쓴 재질 11개, 색상 맵 8장을 모았다. [이전 리그](../../Assets/08.Models/Characters/Production/Player/Cheongun/)의 검토용 프리팹도 이 재질을 참조한다.
 - **정본 채택과 실전 투입 판정은 구분한다.** 기존 플레이어는 유지한다. 후속 검수는 [3타 0.213초 전후](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig12/front/172.jpg)의 왼손 재파지 오차 58.05mm부터 확인한다. 도포·칼집 간섭, 실제 장비 전환, 이동 접지와 플레이 품질은 별도 검증 대상이다.
 
 ## 착의 외형 정본 07
@@ -30,7 +39,7 @@ SHA-256 `58B9248D8AC3ABBE3D270B1CAFD949B2730A0F96CEF7AE3C393F1BE31FD0BB1E`
 
 ## 6단계 · 12 소매 안쪽 겹침 제거
 
-[비교 사진과 확대 검수](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig12/index.html) · [Blender](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend) · [FBX](../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/Hwando12.fbx) · [검수 프리팹](../../Assets/08.Models/Characters/HwandoSwordsman/Rig12/Cheongun.prefab)
+[비교 사진과 확대 검수](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig12/index.html) · [Blender](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend) · [FBX](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/Hwando12.fbx) · [검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/Cheongun.prefab)
 
 11에서 별도로 덧댄 천과 소매 뿌리를 제거하고 진동선에서 기존 위팔 단면까지 한 겹으로 연결했다. fit12.py로 양쪽 소매의 주름과 본 가중치를 다시 구성하고 bake12.py로 셔츠 색상을 구웠다. Blender에서 베이크한 텍스처를 다시 불러와 같은 굽힘 자세의 삼각형 얼룩과 안감 단차가 사라진 것을 확인했다. T 자세와 양팔을 들고 내린 앞뒤 사진도 남겼다. 기존 팔꿈치 쪽의 작은 각진 주름은 남는다. FBX 재임포트 결과 71본, 89,839삼각형, 셔츠 정점 4,382개 중 미할당 0개, 최대 4본이다.
 
@@ -44,7 +53,7 @@ Unity 검수 프리팹에서 lilToon 재질 12개 모두 _UseShadow 1, _ShadowSt
 
 ## 6단계 · 11 소매 주름과 조끼 경계
 
-[비교 사진과 확대 검수](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig11/index.html) · [Blender](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig11.blend) · [FBX](../../Assets/08.Models/Characters/HwandoSwordsman/Rig11/Hwando11.fbx) · [검수 프리팹](../../Assets/08.Models/Characters/HwandoSwordsman/Rig11/HwandoReview11.prefab)
+[비교 사진과 확대 검수](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig11/index.html) · Blender(정리됨) · [FBX](../../Assets/08.Models/Characters/Production/Player/Cheongun/Rig11/Hwando11.fbx) · [검수 프리팹](../../Assets/08.Models/Characters/Production/Player/Cheongun/Rig11/HwandoReview11.prefab)
 
 10의 넓은 단색 보정을 줄였다. 09 사본에서 조끼 진동선 안쪽으로 셔츠를 넣고 양쪽에 천 47삼각형을 덧댔다. fit11.py로 가장자리 가중치를 이어받고 bake11.py로 안쪽 그늘을 셔츠 한 장에 구웠다. 왼팔 54°·108°·42°에서 사선 주름과 조끼를 따라 이어지는 곡선을 확인했다. 확대하면 천끼리 겹치는 곳의 각진 음영이 일부 남는다. 최종 FBX 재임포트 결과 71본, 89,982삼각형, 셔츠 정점 4,469개 중 미할당 0개, 최대 4본이다.
 
@@ -52,7 +61,7 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 6단계 · 10 소매 안쪽 색상 보정
 
-[Blender·Unity 전후 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig10/index.html) · [Blender 작업본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig10.blend) · [검수 프리팹](../../Assets/08.Models/Characters/HwandoSwordsman/Rig10/HwandoReview10.prefab) · [소매 텍스처](../../Assets/08.Models/Characters/HwandoSwordsman/Rig10/shirt.png)
+[Blender·Unity 전후 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig10/index.html) · Blender 작업본(정리됨) · [검수 프리팹](../../Assets/08.Models/Characters/Production/Player/Cheongun/Rig10/HwandoReview10.prefab) · [소매 텍스처](../../Assets/08.Models/Characters/Production/Player/Cheongun/Rig10/shirt.png)
 
 왼쪽 어깨 54°, 팔꿈치 108°, 손목 42°에서 검은 삼각형을 재현했다. 단색 검사로 색상 원인을 분리한 뒤 shade10.py에서 양 소매 안쪽의 색상 보정 범위를 넓혔다. bake10.py로 2048×2048 색상 텍스처를 베이크하고 다시 불러왔다. Blender와 Unity lilToon 프리뷰 모두 같은 자세에서 검은 얼룩이 사라졌다. 접힌 면의 잔주름은 남는다.
 
@@ -60,7 +69,7 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 6단계 · 09 소매와 양손 파지 검수
 
-[비교 사진과 검사표](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig09/index.html) · [T 자세 작업본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig09.blend) · [파지 참고 자세](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Grip09_Review.blend) · [FBX](../../Assets/08.Models/Characters/HwandoSwordsman/Rig09/Hwando09.fbx) · [양손 검수용 프리팹](../../Assets/08.Models/Characters/HwandoSwordsman/Rig09/HwandoReview09.prefab)
+[비교 사진과 검사표](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig09/index.html) · T 자세 작업본(정리됨) · 파지 참고 자세(정리됨) · [FBX](../../Assets/08.Models/Characters/Production/Player/Cheongun/Rig09/Hwando09.fbx) · [양손 검수용 프리팹](../../Assets/08.Models/Characters/Production/Player/Cheongun/Rig09/HwandoReview09.prefab)
 
 08에서 분리한 수정본이다. 양 소매 아래 143개 열린 변을 따라 139개 삼각형을 잇고 팔꿈치·소매·손목 변형과 소맷단 폭을 다듬었다. 같은 굽힘 자세로 재촬영했다. 중심선에서 19~52cm인 소매 구간의 열린 변은 좌우 72·71개에서 각각 0개다. Blender 재임포트로 71본과 칼날 전체 89,935삼각형을 확인했다. 납도 89,859삼각형이다. 겨드랑이 겹침과 기존 도포·칼집 간섭은 남아 있다.
 
@@ -70,7 +79,7 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 6단계 · Humanoid 08 기준 기록
 
-[한국어 사진·영상 검수](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig08/index.html) · [리깅 Blender](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig08.blend) · [FBX와 내장 Avatar](../../Assets/08.Models/Characters/HwandoSwordsman/Rig08/Hwando08.fbx) · [검수 프리팹](../../Assets/08.Models/Characters/HwandoSwordsman/Rig08/HwandoReview.prefab)
+[한국어 사진·영상 검수](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/rig08/index.html) · 리깅 Blender(정리됨) · [FBX와 내장 Avatar](../../Assets/08.Models/Characters/Production/Player/Cheongun/Rig08/Hwando08.fbx) · [검수 프리팹](../../Assets/08.Models/Characters/Production/Player/Cheongun/Rig08/HwandoReview.prefab)
 
 **실전 투입 보류 · 사용자 미술 판정 대기.** 08은 독립 검수본이다. 실제 플레이어 정의, 장비, 카탈로그와 기존 프리팹은 유지했다. ArtSource와 Unity 모델은 로컬 자료라 Git 상태만으로 존재 여부를 판단하지 않는다.
 
@@ -92,7 +101,7 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 모발과 표면 06
 
-[전후 14구도 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/polish06/index.html) · [06 조립본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Polish06.blend) · [전수 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/polish06/verified.json) · [텍스처](../../ArtSource/Characters/HwandoSwordsman/Modular/03_textures/polish06)
+[전후 14구도 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/polish06/index.html) · 06 조립본(정리됨) · [전수 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/polish06/verified.json) · [텍스처](../../ArtSource/Characters/HwandoSwordsman/Modular/03_textures/polish06)
 
 05 착의 최적화본을 유지하고 06 별도 저장. 납도 89,886·칼날 전체 89,962삼각형. Hair02의 열린 모서리는 정점 번호 기준 8,794개, 동일 좌표 기준 3,281개에서 모두 0개로 감소. 가닥별로 막고 얇은 겹면을 분리해 중복 삼각형 0개. 앞머리 키 0·0.5·1에서 열린 변·다중 연결 변·방향 오류·극소면 0개. 목덜미 7가닥 추가. 05 모발 정점에서 06 Hair02 표면까지 P95 0.2062mm, 최대 8.5918mm. 기존 부위 사이에 새로 교차하는 조합은 검출되지 않았다.
 
@@ -112,13 +121,13 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 깃과 어깨 04
 
-[동일 구도 5각도 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/index.html) · [상반신](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/chest.png) · [전신](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/hero.png) · [조립본 04](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Outfit04.blend) · [보정 스크립트](../../ArtSource/Characters/HwandoSwordsman/Modular/layers04.py) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/audit.json)
+[동일 구도 5각도 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/index.html) · [상반신](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/chest.png) · [전신](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/hero.png) · 조립본 04(정리됨) · [보정 스크립트](../../ArtSource/Characters/HwandoSwordsman/Modular/layers04.py) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/audit.json)
 
 착의 03에서 목 마스크가 만든 회색 틈과 양쪽 어깨에서 저고리가 전복 자수를 가리던 문제를 확인했다. 몸체와 저고리의 표시 범위를 조절하고 저고리·전복에 LayerFit 셰이프 키를 넣었다. 제비와 구름 무늬 원본, 얼굴·헤어 02·무기 배치는 유지했다. 정면과 양 사선, 측면과 뒤 사선을 비교했다. 겨드랑이 밑 일부 경계와 자수 해상도는 한계가 남는다. 사용자 미술 검토 대기. 리깅과 동작 중 관통, Unity 미검증.
 
 ## 착의와 환도 03
 
-[전신과 무기 비교 HTML](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/index.html) · [대표 사진](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/hero.png) · [조립본 03](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Outfit03.blend) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/audit.json) · [조립 과정](../../ArtSource/Characters/HwandoSwordsman/Modular/outfit03.py)
+[전신과 무기 비교 HTML](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/index.html) · [대표 사진](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/hero.png) · 조립본 03(정리됨) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/audit.json) · [조립 과정](../../ArtSource/Characters/HwandoSwordsman/Modular/outfit03.py)
 
 사용자가 통과시킨 헤어 02와 몸체를 유지했다. 저고리와 토시, 전복과 요대, 바지, 왼발 장화와 반전 복제본, 왼쪽 허리의 환도와 칼집을 A 자세로 배치했다. 요대 고정끈 두 개를 추가했다. 최초 가슴과 등 관통을 조절했고 가려진 피부와 안쪽 의상에는 마스크를 썼다. 원본 GLB 해시 대조, 저장본 재개방, 내장 이미지 10개와 표시 기준 198,696삼각형 확인. 전신 7각도와 가슴·허리·후방, 칼 분리 촬영. 정지 외형 사용자 검토 대기.
 
@@ -132,7 +141,7 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 착의 전 조립 01
 
-[단일 HTML 검토본](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/index.html) · [전체 사진 요약](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/contact.png) · [Blender 조립본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Base01.blend) · [생성 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/generation.json) · [GLB 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/audit.json) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/assembly.json)
+[단일 HTML 검토본](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/index.html) · [전체 사진 요약](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/contact.png) · Blender 조립본(정리됨) · [생성 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/generation.json) · [GLB 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/audit.json) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/assembly.json)
 
 분리 원화 31장으로 Nexus v2 생성과 GLB 내보내기 10건씩 성공. 10종의 해시와 UV, 2K 내장 이미지를 대조했다. 몸체·얼굴·헤어에 목 보정 셰이프 키와 머리 안쪽 보강 메시 두 개를 적용했다. 총 127,281삼각형. 별도 왼손은 미교체, 복식·무기는 원본 보관. HTML은 전신 5각도와 얼굴 6각도, 3차 얼굴 원화, 최초 배치와 보정 후를 담았다. 전후 조명도 다르다.
 

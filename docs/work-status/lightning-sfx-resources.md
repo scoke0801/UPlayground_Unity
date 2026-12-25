@@ -4,7 +4,7 @@
 
 ## 확보한 파일
 
-Unity 사용 폴더: [Lightning](../../Assets/06.Sounds/Environment/Lightning). 원본·배포 페이지 증거: [ArtSource/Audio/Lightning](../../ArtSource/Audio/Lightning).
+Unity 사용 폴더: [Lightning](../../Assets/06.Sounds/Environment/Lightning). 원본·배포 페이지 증거: ArtSource/Audio/Lightning.
 
 | 파일 | 실제 길이 | 형식 | 후보 용도 | 출처 |
 |---|---:|---|---|---|
@@ -22,7 +22,7 @@ BigSoundBank 4종은 배포자가 비가 없는 단발 천둥으로 설명한 �
 - BigSoundBank: Joseph SARDIN / BigSoundBank.com. 개별 원본 페이지의 공동 저자 표기도 Evidence HTML에 보존했다. 선택적 크레딧: `Additional sounds: Joseph SARDIN - BigSoundBank.com`.
 - OGA: rubberduck. `sfx_100_v2.zip`에서 `sfx100v2_thunder_01.ogg`만 선택하고 파일명만 변경했다. 오디오 변환·편집 없음. 선택적 크레딧: `Thunder SFX: rubberduck / OpenGameArt.org (CC0)`.
 - WAV는 개별 공식 페이지 JSON-LD의 `contentUrl`에 명시된 BWF/WAV 원본을 받았다. 일반 다운로드 POST는 음원 대신 다운로드 안내 HTML을 반환해 파일 헤더 검사에서 걸러졌고, 같은 작업의 안내 사본은 실제 WAV로 교체했다.
-- 원본 WAV 4개와 ZIP 1개, 공식 배포·라이선스 HTML 6개, SHA-256 목록을 [원본 목록](../../ArtSource/Audio/Lightning/README.md)에 보관한다. ZIP 전체를 Assets에 풀지 않았다.
+- 원본 WAV 4개와 ZIP 1개, 공식 배포·라이선스 HTML 6개, SHA-256 목록을 원본 목록에 보관한다. ZIP 전체를 Assets에 풀지 않았다.
 
 ## 조사한 대안
 

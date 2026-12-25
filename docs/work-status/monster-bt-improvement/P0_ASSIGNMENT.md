@@ -1,6 +1,6 @@
 # P0 연결 정상화
 
-[상태](STATUS.md) · [전 연결표](P1_AUDIT_BEFORE.md) · [후 연결표](P0_AUDIT_AFTER.md) · [이동/GUID 증거](P0_GUID_EVIDENCE.md)
+[상태](STATUS.md) · 전 연결표 · 후 연결표 · 이동/GUID 증거
 
 - `EnemyBehavior_Test_AggressiveGroundMelee_Tuned`를 `EnemyBehavior_GroundMelee_Aggressive`로 승격했다. SourceJson과 Generated 모두 AssetDatabase.MoveAsset으로 이동했고 재import가 같은 Generated 경로를 덮어쓰는 것을 확인했다.
 - BT GUID `8b0e128fd2f18c942bb8de0b6fd81ab8`, JSON GUID `859112e2cbf006847bde3123cc526037` 전후 동일. 참조 13개 모두 같은 에셋을 가리킨다. griffin의 미사용 칸도 참조 자체는 보존했다. 비행의 실제 BT는 변경하지 않았다.

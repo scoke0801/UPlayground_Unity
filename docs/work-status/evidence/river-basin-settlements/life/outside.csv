@@ -1,0 +1,496 @@
+구역,항목,원본,삼각형,재질슬롯,그림자,충돌체,LOD그룹,좌표X,좌표Y,좌표Z
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,Jar_LOD0,3184,1,On,2,4,2352.207,37.50527,1039.883
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,Jar_LOD1,848,1,On,2,4,2352.207,37.50527,1039.883
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,Jar_LOD2,464,1,Off,2,4,2352.207,37.50527,1039.883
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,SmallJar_LOD0,2444,1,On,2,4,2351.953,37.51937,1040.715
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,SmallJar_LOD1,860,1,On,2,4,2351.953,37.51937,1040.715
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,SmallJar_LOD2,392,1,Off,2,4,2351.953,37.51937,1040.715
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,Bucket_LOD0,2692,1,On,2,4,2352.362,37.53633,1041.365
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,Bucket_LOD1,796,1,On,2,4,2352.362,37.53633,1041.365
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,Bucket_LOD2,412,1,Off,2,4,2352.362,37.53633,1041.365
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,SM_Farm_Basket_01_LOD0,1800,1,Off,2,4,2352.101,37.53205,1042.124
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,SM_Farm_Basket_01_LOD1,902,1,Off,2,4,2352.101,37.53205,1042.124
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_01,SM_Farm_Basket_01_LOD2,468,1,Off,2,4,2352.101,37.53205,1042.124
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,SM_Farm_GenTree_LogBundle_01_LOD0,3830,2,On,3,3,2358.471,37.77293,1048.228
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,SM_Farm_GenTree_LogBundle_01_LOD1,1754,2,On,3,3,2358.471,37.77293,1048.228
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,SM_Farm_GenTree_LogBundle_01_LOD2,586,2,On,3,3,2358.471,37.77293,1048.228
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,SM_Farm_Basket_01_LOD0,1800,1,Off,3,3,2358.831,37.69602,1049.464
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,SM_Farm_Basket_01_LOD1,902,1,Off,3,3,2358.831,37.69602,1049.464
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,SM_Farm_Basket_01_LOD2,468,1,Off,3,3,2358.831,37.69602,1049.464
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,Stool_LOD0,1060,1,On,3,3,2359.506,37.69105,1049.904
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,Stool_LOD1,436,1,On,3,3,2359.506,37.69105,1049.904
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_02,Stool_LOD2,308,1,Off,3,3,2359.506,37.69105,1049.904
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,TGV_Chest_01A_LOD0,1712,1,On,4,5,2368.018,36.6022,1082.052
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,TGV_Chest_01A_LOD1,180,1,On,4,5,2368.017,36.6022,1082.053
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,TGV_Chest_01A_Lid_LOD0,1103,1,On,4,5,2368.267,36.9659,1082.091
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,TGV_Chest_01A_Lid_LOD1,236,1,On,4,5,2368.267,36.9659,1082.09
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,TGV_Chest_01A_Lid_Opener_LOD0,70,1,On,4,5,2367.768,36.97567,1082.012
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,TGV_Chest_01A_Lid_Opener_LOD1,10,1,On,4,5,2367.768,36.97567,1082.014
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,Jar_LOD0,3184,1,On,4,5,2368.601,36.64532,1081.066
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,Jar_LOD1,848,1,On,4,5,2368.601,36.64532,1081.066
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,Jar_LOD2,464,1,Off,4,5,2368.601,36.64532,1081.066
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,SmallJar_LOD0,2444,1,On,4,5,2368.467,36.68762,1080.2
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,SmallJar_LOD1,860,1,On,4,5,2368.467,36.68762,1080.2
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,SmallJar_LOD2,392,1,Off,4,5,2368.467,36.68762,1080.2
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,Barrel_LOD0,3880,1,On,4,5,2368.995,36.72331,1079.484
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,Barrel_LOD1,1644,1,On,4,5,2368.995,36.72331,1079.484
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_03,Barrel_LOD2,500,1,Off,4,5,2368.995,36.72331,1079.484
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_04,Bucket_LOD0,2692,1,On,1,2,2284.405,37.65038,1043.033
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_04,Bucket_LOD1,796,1,On,1,2,2284.405,37.65038,1043.033
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_04,Bucket_LOD2,412,1,Off,1,2,2284.405,37.65038,1043.033
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_04,Stool_LOD0,1060,1,On,1,2,2284.371,37.63234,1042.294
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_04,Stool_LOD1,436,1,On,1,2,2284.371,37.63234,1042.294
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_04,Stool_LOD2,308,1,Off,1,2,2284.371,37.63234,1042.294
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_05,TGV_Bench_01A_LOD0,224,1,On,2,3,2328.695,38.02827,1059.515
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_05,TGV_Bench_01A_LOD1,96,1,On,2,3,2328.695,38.02827,1059.515
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_05,SM_Farm_Basket_01_LOD0,1800,1,Off,2,3,2328.163,38.06206,1060.853
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_05,SM_Farm_Basket_01_LOD1,902,1,Off,2,3,2328.163,38.06206,1060.853
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_05,SM_Farm_Basket_01_LOD2,468,1,Off,2,3,2328.163,38.06206,1060.853
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_05,Bucket_LOD0,2692,1,On,2,3,2328.396,38.07026,1061.635
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_05,Bucket_LOD1,796,1,On,2,3,2328.396,38.07026,1061.635
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_05,Bucket_LOD2,412,1,Off,2,3,2328.396,38.07026,1061.635
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,SM_Farm_GenTree_LogBundle_01_LOD0,3830,2,On,3,4,2333.757,37.9797,1077.861
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,SM_Farm_GenTree_LogBundle_01_LOD1,1754,2,On,3,4,2333.757,37.9797,1077.861
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,SM_Farm_GenTree_LogBundle_01_LOD2,586,2,On,3,4,2333.757,37.9797,1077.861
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,Barrel_LOD0,3880,1,On,3,4,2333.919,37.91887,1076.495
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,Barrel_LOD1,1644,1,On,3,4,2333.919,37.91887,1076.495
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,Barrel_LOD2,500,1,Off,3,4,2333.919,37.91887,1076.495
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,Bucket_LOD0,2692,1,On,3,4,2333.47,37.93109,1075.747
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,Bucket_LOD1,796,1,On,3,4,2333.47,37.93109,1075.747
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,Bucket_LOD2,412,1,Off,3,4,2333.47,37.93109,1075.747
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,SM_Farm_Basket_01_LOD0,1800,1,Off,3,4,2333.708,37.92527,1074.996
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,SM_Farm_Basket_01_LOD1,902,1,Off,3,4,2333.708,37.92527,1074.996
+RiverBasin · 호수 마을 생활 마당,LakeLife_03_06,SM_Farm_Basket_01_LOD2,468,1,Off,3,4,2333.708,37.92527,1074.996
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,CatchRack_LOD0,4048,1,On,3,3,2340.683,36.24167,998.2704
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,CatchRack_LOD1,1790,1,On,3,3,2340.683,36.24167,998.2704
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,CatchRack_LOD2,476,1,On,3,3,2340.683,36.24167,998.2704
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,TGV_Sack_01A_LOD0,419,1,On,3,3,2340.795,36.29078,1000.078
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,TGV_Sack_01A_LOD1,287,1,On,3,3,2340.795,36.29078,1000.078
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,TGV_Sack_01A_LOD2,128,1,On,3,3,2340.795,36.29078,1000.078
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,TGV_Sack_02A_LOD0,364,1,Off,3,3,2341.307,36.31216,1000.866
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,TGV_Sack_02A_LOD1,218,1,Off,3,3,2341.307,36.31216,1000.866
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_01,TGV_Sack_02A_LOD2,142,1,Off,3,3,2341.307,36.31216,1000.866
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,Barrel_LOD0,3880,1,On,3,3,2366.246,38.27006,1042.93
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,Barrel_LOD1,1644,1,On,3,3,2366.246,38.27006,1042.93
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,Barrel_LOD2,500,1,Off,3,3,2366.246,38.27006,1042.93
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,TGV_Sack_01A_LOD0,419,1,On,3,3,2365.572,38.2235,1042.142
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,TGV_Sack_01A_LOD1,287,1,On,3,3,2365.572,38.2235,1042.142
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,TGV_Sack_01A_LOD2,128,1,On,3,3,2365.572,38.2235,1042.142
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,Crate_LOD0,2956,1,On,3,3,2364.502,38.15569,1041.882
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,Crate_LOD1,652,1,On,3,3,2364.502,38.15569,1041.882
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_02,Crate_LOD2,252,1,Off,3,3,2364.502,38.15569,1041.882
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,CatchRack_LOD0,4048,1,On,2,3,2356.982,36.30957,986.6682
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,CatchRack_LOD1,1790,1,On,2,3,2356.982,36.30957,986.6682
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,CatchRack_LOD2,476,1,On,2,3,2356.982,36.30957,986.6682
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,Bucket_LOD0,2692,1,On,2,3,2356.188,36.31034,988.0995
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,Bucket_LOD1,796,1,On,2,3,2356.188,36.31034,988.0995
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,Bucket_LOD2,412,1,Off,2,3,2356.188,36.31034,988.0995
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,SM_Farm_Basket_01_LOD0,1800,1,Off,2,3,2356.296,36.3154,988.9116
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,SM_Farm_Basket_01_LOD1,902,1,Off,2,3,2356.296,36.3154,988.9116
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_03,SM_Farm_Basket_01_LOD2,468,1,Off,2,3,2356.296,36.3154,988.9116
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,TGV_Sack_01A_LOD0,419,1,On,3,3,2305.654,35.99451,973.8802
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,TGV_Sack_01A_LOD1,287,1,On,3,3,2305.654,35.99451,973.8802
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,TGV_Sack_01A_LOD2,128,1,On,3,3,2305.654,35.99451,973.8802
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,Crate_LOD0,2956,1,On,3,3,2304.557,35.98932,973.7547
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,Crate_LOD1,652,1,On,3,3,2304.557,35.98932,973.7547
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,Crate_LOD2,252,1,Off,3,3,2304.557,35.98932,973.7547
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,SM_Farm_Basket_01_LOD0,1800,1,Off,3,3,2303.713,35.98932,974.2818
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,SM_Farm_Basket_01_LOD1,902,1,Off,3,3,2303.713,35.98932,974.2818
+RiverBasin · 호수 마을 생활 마당,LakeLife_05_04,SM_Farm_Basket_01_LOD2,468,1,Off,3,3,2303.713,35.98932,974.2818
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_01,NetRack,13662,3,On,2,3,2361.289,36.26983,965.2882
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_01,TGV_Rope_01A,659,1,On,2,3,2361.812,36.84925,963.9053
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_01,SM_Farm_Basket_01_LOD0,1800,1,Off,2,3,2361.759,36.25312,962.8723
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_01,SM_Farm_Basket_01_LOD1,902,1,Off,2,3,2361.759,36.25312,962.8723
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_01,SM_Farm_Basket_01_LOD2,468,1,Off,2,3,2361.759,36.25312,962.8723
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_02,Stool_LOD0,1060,1,On,3,3,2391.419,38.34612,1003.11
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_02,Stool_LOD1,436,1,On,3,3,2391.419,38.34612,1003.11
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_02,Stool_LOD2,308,1,Off,3,3,2391.419,38.34612,1003.11
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_02,TGV_Rope_01A,659,1,On,3,3,2390.975,38.91229,1003.231
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_02,Barrel_LOD0,3880,1,On,3,3,2390.433,38.34878,1004.205
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_02,Barrel_LOD1,1644,1,On,3,3,2390.433,38.34878,1004.205
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_02,Barrel_LOD2,500,1,Off,3,3,2390.433,38.34878,1004.205
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_04,Crate_LOD0,2956,1,On,3,3,2311.774,35.89018,950.2146
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_04,Crate_LOD1,652,1,On,3,3,2311.774,35.89018,950.2146
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_04,Crate_LOD2,252,1,Off,3,3,2311.774,35.89018,950.2146
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_04,TGV_Rope_01A,659,1,On,3,3,2312.083,36.45335,949.6556
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_04,Stool_LOD0,1060,1,On,3,3,2311.935,35.85958,948.6865
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_04,Stool_LOD1,436,1,On,3,3,2311.935,35.85958,948.6865
+RiverBasin · 호수 마을 생활 마당,LakeLife_06_04,Stool_LOD2,308,1,Off,3,3,2311.935,35.85958,948.6865
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,Barrel_LOD0,3880,1,On,2,3,2352.881,36.15733,980.3024
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,Barrel_LOD1,1644,1,On,2,3,2352.881,36.15733,980.3024
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,Barrel_LOD2,500,1,Off,2,3,2352.881,36.15733,980.3024
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,Bucket_LOD0,2692,1,On,2,3,2352.076,36.13822,979.9899
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,Bucket_LOD1,796,1,On,2,3,2352.076,36.13822,979.9899
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,Bucket_LOD2,412,1,Off,2,3,2352.076,36.13822,979.9899
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,SM_Farm_Basket_01_LOD0,1800,1,Off,2,3,2351.377,36.13581,980.3549
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,SM_Farm_Basket_01_LOD1,902,1,Off,2,3,2351.377,36.13581,980.3549
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_01,SM_Farm_Basket_01_LOD2,468,1,Off,2,3,2351.377,36.13581,980.3549
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,TGV_WheelBarrow_01A_LOD0,964,1,On,2,3,2358.02,36.73364,1000.579
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,TGV_WheelBarrow_01A_LOD1,553,1,On,2,3,2358.02,36.73364,1000.579
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,TGV_WheelBarrow_01A_Wheel_LOD0,870,1,On,2,3,2358.122,36.97323,1001.46
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,TGV_WheelBarrow_01A_Wheel_LOD1,570,1,On,2,3,2358.122,36.97323,1001.46
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,Crate_LOD0,2956,1,On,2,3,2357.761,36.75251,1002.368
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,Crate_LOD1,652,1,On,2,3,2357.761,36.75251,1002.368
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,Crate_LOD2,252,1,Off,2,3,2357.761,36.75251,1002.368
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,Bucket_LOD0,2692,1,On,2,3,2358.131,36.81488,1003.216
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,Bucket_LOD1,796,1,On,2,3,2358.131,36.81488,1003.216
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_03,Bucket_LOD2,412,1,Off,2,3,2358.131,36.81488,1003.216
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Crate_LOD0,2956,1,On,4,4,2335.234,35.98932,978.0011
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Crate_LOD1,652,1,On,4,4,2335.234,35.98932,978.0011
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Crate_LOD2,252,1,Off,4,4,2335.234,35.98932,978.0011
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Barrel_LOD0,3880,1,On,4,4,2335.465,35.98932,976.9492
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Barrel_LOD1,1644,1,On,4,4,2335.465,35.98932,976.9492
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Barrel_LOD2,500,1,Off,4,4,2335.465,35.98932,976.9492
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,SM_Farm_Basket_01_LOD0,1800,1,Off,4,4,2335.035,35.98932,976.1124
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,SM_Farm_Basket_01_LOD1,902,1,Off,4,4,2335.035,35.98932,976.1124
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,SM_Farm_Basket_01_LOD2,468,1,Off,4,4,2335.035,35.98932,976.1124
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Stool_LOD0,1060,1,On,4,4,2335.297,35.98932,975.35
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Stool_LOD1,436,1,On,4,4,2335.297,35.98932,975.35
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_04,Stool_LOD2,308,1,Off,4,4,2335.297,35.98932,975.35
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_05,TGV_Bench_01A_LOD0,224,1,On,2,3,2339.802,35.94225,957.4557
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_05,TGV_Bench_01A_LOD1,96,1,On,2,3,2339.802,35.94225,957.4557
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_05,Bucket_LOD0,2692,1,On,2,3,2339.817,35.96058,958.8335
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_05,Bucket_LOD1,796,1,On,2,3,2339.817,35.96058,958.8335
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_05,Bucket_LOD2,412,1,Off,2,3,2339.817,35.96058,958.8335
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_05,Box_LOD0,2736,1,On,2,3,2340.335,35.9649,959.5066
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_05,Box_LOD1,652,1,On,2,3,2340.335,35.9649,959.5066
+RiverBasin · 호수 마을 생활 마당,LakeLife_07_05,Box_LOD2,204,1,Off,2,3,2340.335,35.9649,959.5066
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_01,TGV_Table_01A_LOD0,1376,1,On,3,3,2343.788,35.95261,957.0042
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_01,TGV_Table_01A_LOD1,184,1,On,3,3,2343.788,35.95261,957.0042
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_01,TGV_Chair_01A_LOD0,342,1,On,3,3,2345.041,35.96185,957.3384
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_01,TGV_Chair_01A_LOD1,84,1,On,3,3,2345.041,35.96185,957.3384
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_01,Stool_LOD0,1060,1,On,3,3,2342.839,35.94049,956.7487
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_01,Stool_LOD1,436,1,On,3,3,2342.839,35.94049,956.7487
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_01,Stool_LOD2,308,1,Off,3,3,2342.839,35.94049,956.7487
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,TGV_Table_01A_LOD0,1376,1,On,4,4,2376.526,38.59008,1023.049
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,TGV_Table_01A_LOD1,184,1,On,4,4,2376.526,38.59008,1023.049
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,Stool_LOD0,1060,1,On,4,4,2375.617,38.54752,1023.456
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,Stool_LOD1,436,1,On,4,4,2375.617,38.54752,1023.456
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,Stool_LOD2,308,1,Off,4,4,2375.617,38.54752,1023.456
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,TGV_Chair_01A_LOD0,342,1,On,4,4,2377.686,38.6185,1022.534
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,TGV_Chair_01A_LOD1,84,1,On,4,4,2377.686,38.6185,1022.534
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,Jar_LOD0,3184,1,On,4,4,2377.564,38.56658,1026.215
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,Jar_LOD1,848,1,On,4,4,2377.564,38.56658,1026.215
+RiverBasin · 호수 마을 생활 마당,LakeLife_08_02,Jar_LOD2,464,1,Off,4,4,2377.564,38.56658,1026.215
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,TGV_Wood_Pillar_01A_LOD0,256,1,On,5,5,2418.823,39.11836,1050.098
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,TGV_Wood_Pillar_01A_LOD1,28,1,On,5,5,2418.823,39.11836,1050.098
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,TGV_Wood_Sign_01A_LOD0,106,1,On,5,5,2418.762,39.71847,1050.091
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,TGV_Wood_Sign_01A_LOD1,16,1,On,5,5,2418.762,39.71847,1050.091
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,TGV_Wood_Sign_01A_LOD0,106,1,On,5,5,2418.842,39.48453,1050.038
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,TGV_Wood_Sign_01A_LOD1,16,1,On,5,5,2418.842,39.48453,1050.038
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,TGV_Bench_01A_LOD0,224,1,On,5,5,2417.645,38.19265,1051.156
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,TGV_Bench_01A_LOD1,96,1,On,5,5,2417.645,38.19265,1051.156
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,Box_LOD0,2736,1,On,5,5,2417.083,38.115,1052.524
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,Box_LOD1,652,1,On,5,5,2417.083,38.115,1052.524
+RiverBasin · 호수 마을 생활 마당,LakeLife_09_01,Box_LOD2,204,1,Off,5,5,2417.083,38.115,1052.524
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,TGV_Bench_01A_LOD0,224,1,On,4,4,2309.606,37.18417,1023.938
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,TGV_Bench_01A_LOD1,96,1,On,4,4,2309.606,37.18417,1023.938
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,TGV_Chest_01A_LOD0,1712,1,On,4,4,2310.186,37.12811,1022.355
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,TGV_Chest_01A_LOD1,180,1,On,4,4,2310.185,37.12811,1022.356
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,TGV_Chest_01A_Lid_LOD0,1103,1,On,4,4,2310.427,37.49181,1022.428
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,TGV_Chest_01A_Lid_LOD1,236,1,On,4,4,2310.428,37.49181,1022.427
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,TGV_Chest_01A_Lid_Opener_LOD0,70,1,On,4,4,2309.945,37.50158,1022.281
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,TGV_Chest_01A_Lid_Opener_LOD1,10,1,On,4,4,2309.944,37.50158,1022.282
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,SM_Farm_Basket_01_LOD0,1800,1,Off,4,4,2309.979,37.09439,1021.287
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,SM_Farm_Basket_01_LOD1,902,1,Off,4,4,2309.979,37.09439,1021.287
+RiverBasin · 호수 마을 생활 마당,LakeLife_10_01,SM_Farm_Basket_01_LOD2,468,1,Off,4,4,2309.979,37.09439,1021.287
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,SM_Farm_GenTree_LogBundle_01_LOD0,3830,2,On,2,4,2315.12,38.21036,1045.594
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,SM_Farm_GenTree_LogBundle_01_LOD1,1754,2,On,2,4,2315.12,38.21036,1045.594
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,SM_Farm_GenTree_LogBundle_01_LOD2,586,2,On,2,4,2315.12,38.21036,1045.594
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,Jar_LOD0,3184,1,On,2,4,2315.82,38.12488,1044.425
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,Jar_LOD1,848,1,On,2,4,2315.82,38.12488,1044.425
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,Jar_LOD2,464,1,Off,2,4,2315.82,38.12488,1044.425
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,SmallJar_LOD0,2444,1,On,2,4,2315.716,38.09173,1043.555
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,SmallJar_LOD1,860,1,On,2,4,2315.716,38.09173,1043.555
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,SmallJar_LOD2,392,1,Off,2,4,2315.716,38.09173,1043.555
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,Bucket_LOD0,2692,1,On,2,4,2316.229,38.05873,1043.009
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,Bucket_LOD1,796,1,On,2,4,2316.229,38.05873,1043.009
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_01,Bucket_LOD2,412,1,Off,2,4,2316.229,38.05873,1043.009
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,Barrel_LOD0,3880,1,On,3,4,2365.667,36.32475,1090.726
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,Barrel_LOD1,1644,1,On,3,4,2365.667,36.32475,1090.726
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,Barrel_LOD2,500,1,Off,3,4,2365.667,36.32475,1090.726
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,SM_Farm_GenTree_LogBundle_01_LOD0,3830,2,On,3,4,2364.592,36.36615,1091.568
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,SM_Farm_GenTree_LogBundle_01_LOD1,1754,2,On,3,4,2364.592,36.36615,1091.568
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,SM_Farm_GenTree_LogBundle_01_LOD2,586,2,On,3,4,2364.592,36.36615,1091.568
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,SM_Farm_Basket_01_LOD0,1800,1,Off,3,4,2364.086,36.32986,1092.75
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,SM_Farm_Basket_01_LOD1,902,1,Off,3,4,2364.086,36.32986,1092.75
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,SM_Farm_Basket_01_LOD2,468,1,Off,3,4,2364.086,36.32986,1092.75
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,Bucket_LOD0,2692,1,On,3,4,2363.38,36.34728,1093.101
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,Bucket_LOD1,796,1,On,3,4,2363.38,36.34728,1093.101
+RiverBasin · 호수 마을 생활 마당,LakeLife_11_02,Bucket_LOD2,412,1,Off,3,4,2363.38,36.34728,1093.101
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,Jar_LOD0,3184,1,On,2,3,2385.176,38.90666,1038.531
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,Jar_LOD1,848,1,On,2,3,2385.176,38.90666,1038.531
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,Jar_LOD2,464,1,Off,2,3,2385.176,38.90666,1038.531
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,SmallJar_LOD0,2444,1,On,2,3,2386.046,38.90845,1038.561
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,SmallJar_LOD1,860,1,On,2,3,2386.046,38.90845,1038.561
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,SmallJar_LOD2,392,1,Off,2,3,2386.046,38.90845,1038.561
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,SM_Farm_BasilPot_01_LOD0,1124,2,Off,2,3,2386.546,38.882,1038.013
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,SM_Farm_BasilPot_01_LOD1,574,2,Off,2,3,2386.546,38.882,1038.013
+RiverBasin · 호수 마을 생활 마당,LakeLife_12_01,SM_Farm_BasilPot_01_LOD2,107,2,Off,2,3,2386.546,38.882,1038.013
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,TGV_Bench_01A_LOD0,224,1,On,4,5,2283.953,35.80079,958.9925
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,TGV_Bench_01A_LOD1,96,1,On,4,5,2283.953,35.80079,958.9925
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,TGV_Chest_01A_LOD0,1712,1,On,4,5,2285.279,35.82155,960.033
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,TGV_Chest_01A_LOD1,180,1,On,4,5,2285.278,35.82155,960.0321
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,TGV_Chest_01A_Lid_LOD0,1103,1,On,4,5,2285.134,36.18525,960.24
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,TGV_Chest_01A_Lid_LOD1,236,1,On,4,5,2285.135,36.18525,960.2405
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,TGV_Chest_01A_Lid_Opener_LOD0,70,1,On,4,5,2285.424,36.19503,959.8262
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,TGV_Chest_01A_Lid_Opener_LOD1,10,1,On,4,5,2285.423,36.19503,959.8253
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,SM_Farm_BasilPot_01_LOD0,1124,2,Off,4,5,2286.293,35.82631,960.1432
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,SM_Farm_BasilPot_01_LOD1,574,2,Off,4,5,2286.293,35.82631,960.1432
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,SM_Farm_BasilPot_01_LOD2,107,2,Off,4,5,2286.293,35.82631,960.1432
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,Bucket_LOD0,2692,1,On,4,5,2286.722,35.83902,960.7238
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,Bucket_LOD1,796,1,On,4,5,2286.722,35.83902,960.7238
+RiverBasin · 호수 마을 생활 마당,LakeLife_13_01,Bucket_LOD2,412,1,Off,4,5,2286.722,35.83902,960.7238
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_05_05,TGV_Sack_01A_LOD0,419,1,On,2,2,2385.71,37.46268,965.3499
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_05_05,TGV_Sack_01A_LOD1,287,1,On,2,2,2385.71,37.46268,965.3499
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_05_05,TGV_Sack_01A_LOD2,128,1,On,2,2,2385.71,37.46268,965.3499
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_05_05,TGV_Sack_02A_LOD0,364,1,Off,2,2,2384.892,37.39806,965.8408
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_05_05,TGV_Sack_02A_LOD1,218,1,Off,2,2,2384.892,37.39806,965.8408
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_05_05,TGV_Sack_02A_LOD2,142,1,Off,2,2,2384.892,37.39806,965.8408
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_06_03,TGV_Rope_01A,659,1,On,2,2,2323.208,36.62134,992.4861
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_06_03,Stool_LOD0,1060,1,On,2,2,2323.762,36.03814,991.6094
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_06_03,Stool_LOD1,436,1,On,2,2,2323.762,36.03814,991.6094
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_06_03,Stool_LOD2,308,1,Off,2,2,2323.762,36.03814,991.6094
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_07_02,Bucket_LOD0,2692,1,On,1,2,2339.099,36.19643,997.3494
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_07_02,Bucket_LOD1,796,1,On,1,2,2339.099,36.19643,997.3494
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_07_02,Bucket_LOD2,412,1,Off,1,2,2339.099,36.19643,997.3494
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_07_02,SM_Farm_Basket_01_LOD0,1800,1,Off,1,2,2338.348,36.18737,997.1115
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_07_02,SM_Farm_Basket_01_LOD1,902,1,Off,1,2,2338.348,36.18737,997.1115
+RiverBasin · 호수 마을 생활 마당 보완,LakeLife_07_02,SM_Farm_Basket_01_LOD2,468,1,Off,1,2,2338.348,36.18737,997.1115
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_02,SM_Farm_PumpkinGrown_02_LOD0,1614,2,On,1,2,2343.921,37.5394,1058.812
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_02,SM_Farm_PumpkinGrown_02_LOD1,899,2,On,1,2,2343.921,37.5394,1058.812
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_02,SM_Farm_PumpkinGrown_02_LOD2,187,2,On,1,2,2343.921,37.5394,1058.812
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_02,SM_Farm_Radish_Plant_04_LOD0,1755,2,Off,1,2,2343.729,37.60451,1057.854
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_02,SM_Farm_Radish_Plant_04_LOD1,320,2,Off,1,2,2343.729,37.60451,1057.854
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_02,SM_Farm_Radish_Plant_04_LOD2,4,1,Off,1,2,2343.729,37.60451,1057.854
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_BasilPot_01_LOD0,1124,2,Off,3,3,2389.244,36.92224,1078.55
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_BasilPot_01_LOD1,574,2,Off,3,3,2389.244,36.92224,1078.55
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_BasilPot_01_LOD2,107,2,Off,3,3,2389.244,36.92224,1078.55
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_Planter_01_LOD0,842,2,On,3,3,2388.717,36.89818,1079.303
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_Planter_01_LOD1,318,2,On,3,3,2388.717,36.89818,1079.303
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_Planter_01_LOD2,170,2,On,3,3,2388.717,36.89818,1079.303
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,3,3,2388.811,36.83538,1080.323
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,3,3,2388.811,36.83538,1080.323
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_03,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,3,3,2388.811,36.83538,1080.323
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_04,SM_Farm_Carrot_Plant_04_LOD0,1212,2,Off,0,2,2282.912,37.83982,1040.484
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_04,SM_Farm_Carrot_Plant_04_LOD1,184,2,Off,0,2,2282.912,37.83982,1040.484
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_04,SM_Farm_Carrot_Plant_04_LOD2,4,1,Off,0,2,2282.912,37.83982,1040.484
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_04,SM_Farm_Beetroot_Plant_04_LOD0,1686,2,Off,0,2,2282.854,37.71906,1039.61
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_04,SM_Farm_Beetroot_Plant_04_LOD1,212,2,Off,0,2,2282.854,37.71906,1039.61
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_04,SM_Farm_Beetroot_Plant_04_LOD2,4,1,Off,0,2,2282.854,37.71906,1039.61
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_05,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,2,2,2329.012,38.05046,1063.007
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_05,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,2,2,2329.012,38.05046,1063.007
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_05,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,2,2,2329.012,38.05046,1063.007
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_05,SM_Farm_BasilPot_01_LOD0,1124,2,Off,2,2,2328.559,38.08141,1063.714
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_05,SM_Farm_BasilPot_01_LOD1,574,2,Off,2,2,2328.559,38.08141,1063.714
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_05,SM_Farm_BasilPot_01_LOD2,107,2,Off,2,2,2328.559,38.08141,1063.714
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_06,SM_Farm_Fence_02_LOD0,440,1,On,2,2,2332.787,37.9569,1071.641
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_06,SM_Farm_Fence_02_LOD1,296,1,On,2,2,2332.787,37.9569,1071.641
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_06,SM_Farm_Fence_02_LOD2,44,1,On,2,2,2332.787,37.9569,1071.641
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_06,SM_Farm_PumpkinGrown_02_LOD0,1614,2,On,2,2,2333.109,37.97043,1070.849
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_06,SM_Farm_PumpkinGrown_02_LOD1,899,2,On,2,2,2333.109,37.97043,1070.849
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_03_06,SM_Farm_PumpkinGrown_02_LOD2,187,2,On,2,2,2333.109,37.97043,1070.849
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_01,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,2,2,2357.823,36.17676,965.3596
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_01,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,2,2,2357.823,36.17676,965.3596
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_01,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,2,2,2357.823,36.17676,965.3596
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_01,SM_Farm_Planter_01_LOD0,842,2,On,2,2,2357.24,36.18576,966.2274
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_01,SM_Farm_Planter_01_LOD1,318,2,On,2,2,2357.24,36.18576,966.2274
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_01,SM_Farm_Planter_01_LOD2,170,2,On,2,2,2357.24,36.18576,966.2274
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_Planter_01_LOD0,842,2,On,3,3,2373.454,38.41391,1023.388
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_Planter_01_LOD1,318,2,On,3,3,2373.454,38.41391,1023.388
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_Planter_01_LOD2,170,2,On,3,3,2373.454,38.41391,1023.388
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,3,3,2373.534,38.38095,1024.419
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,3,3,2373.534,38.38095,1024.419
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,3,3,2373.534,38.38095,1024.419
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_BasilPot_01_LOD0,1124,2,Off,3,3,2374.152,38.40182,1024.988
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_BasilPot_01_LOD1,574,2,Off,3,3,2374.152,38.40182,1024.988
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_08_02,SM_Farm_BasilPot_01_LOD2,107,2,Off,3,3,2374.152,38.40182,1024.988
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_09_01,SM_Farm_Fence_02_LOD0,440,1,On,2,2,2413.514,38.01747,1056.435
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_09_01,SM_Farm_Fence_02_LOD1,296,1,On,2,2,2413.514,38.01747,1056.435
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_09_01,SM_Farm_Fence_02_LOD2,44,1,On,2,2,2413.514,38.01747,1056.435
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_09_01,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,2,2,2412.791,37.93846,1056.691
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_09_01,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,2,2,2412.791,37.93846,1056.691
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_09_01,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,2,2,2412.791,37.93846,1056.691
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,3,3,2307.673,37.17996,1024.402
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,3,3,2307.673,37.17996,1024.402
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,3,3,2307.673,37.17996,1024.402
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_BasilPot_01_LOD0,1124,2,Off,3,3,2308.125,37.16127,1023.694
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_BasilPot_01_LOD1,574,2,Off,3,3,2308.125,37.16127,1023.694
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_BasilPot_01_LOD2,107,2,Off,3,3,2308.125,37.16127,1023.694
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,3,3,2307.885,37.14166,1022.891
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,3,3,2307.885,37.14166,1022.891
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_10_01,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,3,3,2307.885,37.14166,1022.891
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Carrot_Plant_04_LOD0,1212,2,Off,0,4,2317.641,38.30033,1043.488
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Carrot_Plant_04_LOD1,184,2,Off,0,4,2317.641,38.30033,1043.488
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Carrot_Plant_04_LOD2,4,1,Off,0,4,2317.641,38.30033,1043.488
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Carrot_Plant_04_LOD0,1212,2,Off,0,4,2318.181,38.26038,1042.845
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Carrot_Plant_04_LOD1,184,2,Off,0,4,2318.181,38.26038,1042.845
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Carrot_Plant_04_LOD2,4,1,Off,0,4,2318.181,38.26038,1042.845
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Beetroot_Plant_04_LOD0,1686,2,Off,0,4,2318.109,38.1381,1042.005
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Beetroot_Plant_04_LOD1,212,2,Off,0,4,2318.109,38.1381,1042.005
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Beetroot_Plant_04_LOD2,4,1,Off,0,4,2318.109,38.1381,1042.005
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Radish_Plant_04_LOD0,1755,2,Off,0,4,2318.606,38.02382,1041.377
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Radish_Plant_04_LOD1,320,2,Off,0,4,2318.606,38.02382,1041.377
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_01,SM_Farm_Radish_Plant_04_LOD2,4,1,Off,0,4,2318.606,38.02382,1041.377
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_PumpkinGrown_02_LOD0,1614,2,On,1,3,2367.5,36.4253,1087.11
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_PumpkinGrown_02_LOD1,899,2,On,1,3,2367.5,36.4253,1087.11
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_PumpkinGrown_02_LOD2,187,2,On,1,3,2367.5,36.4253,1087.11
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_Beetroot_Plant_04_LOD0,1686,2,Off,1,3,2366.614,36.55329,1087.616
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_Beetroot_Plant_04_LOD1,212,2,Off,1,3,2366.614,36.55329,1087.616
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_Beetroot_Plant_04_LOD2,4,1,Off,1,3,2366.614,36.55329,1087.616
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_Radish_Plant_04_LOD0,1755,2,Off,1,3,2366.458,36.46004,1088.441
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_Radish_Plant_04_LOD1,320,2,Off,1,3,2366.458,36.46004,1088.441
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_11_02,SM_Farm_Radish_Plant_04_LOD2,4,1,Off,1,3,2366.458,36.46004,1088.441
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_12_01,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,2,2,2388.174,38.86281,1038.237
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_12_01,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,2,2,2388.174,38.86281,1038.237
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_12_01,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,2,2,2388.174,38.86281,1038.237
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_12_01,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,2,2,2389.133,38.85839,1038.234
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_12_01,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,2,2,2389.133,38.85839,1038.234
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_12_01,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,2,2,2389.133,38.85839,1038.234
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_BasilPot_01_LOD0,1124,2,Off,3,3,2288.214,35.84923,961.0803
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_BasilPot_01_LOD1,574,2,Off,3,3,2288.214,35.84923,961.0803
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_BasilPot_01_LOD2,107,2,Off,3,3,2288.214,35.84923,961.0803
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_BasilPot_01_LOD0,1124,2,Off,3,3,2288.634,35.85023,961.6646
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_BasilPot_01_LOD1,574,2,Off,3,3,2288.634,35.85023,961.6646
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_BasilPot_01_LOD2,107,2,Off,3,3,2288.634,35.85023,961.6646
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_FlowersPot_A_01_LOD0,1433,3,On,3,3,2289.472,35.86034,961.6848
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_FlowersPot_A_01_LOD1,593,3,On,3,3,2289.472,35.86034,961.6848
+RiverBasin · 호수 마을 텃밭과 경계,LakePlot_13_01,SM_Farm_FlowersPot_A_01_LOD2,124,2,On,3,3,2289.472,35.86034,961.6848
+RiverBasin · 호수 마을 공동 부두,Harbor_TimberDeck,Wall_Wood,288,1,On,1,0,2469.5,24.46,1065.35
+RiverBasin · 호수 마을 공동 부두,Harbor_TimberDeck,Trim_Wood,804,1,On,1,0,2469.5,24.46,1065.35
+RiverBasin · 호수 마을 공동 부두,Harbor_TimberDeck,Wall_Wood,288,1,On,1,0,2477.5,24.46,1065.35
+RiverBasin · 호수 마을 공동 부두,Harbor_TimberDeck,Trim_Wood,804,1,On,1,0,2477.5,24.46,1065.35
+RiverBasin · 호수 마을 공동 부두,Harbor_FishingSkiff,Trim_Wood,504,1,On,0,0,2483.47,23.82,1065.35
+RiverBasin · 호수 마을 공동 부두,Harbor_FishingSkiff,Wall_Wood,392,1,On,0,0,2483.47,23.82,1065.35
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_01,Crate_LOD0,2956,1,On,2,2,2482.559,24.7002,1060.674
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_01,Crate_LOD1,652,1,On,2,2,2482.559,24.7002,1060.674
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_01,Crate_LOD2,252,1,Off,2,2,2482.559,24.7002,1060.674
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_01,TGV_Rope_01A,659,1,On,2,2,2483.283,25.27688,1059.701
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_02,Crate_LOD0,2956,1,On,3,3,2478.133,24.6143,1072.92
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_02,Crate_LOD1,652,1,On,3,3,2478.133,24.6143,1072.92
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_02,Crate_LOD2,252,1,Off,3,3,2478.133,24.6143,1072.92
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_02,TGV_Rope_01A,659,1,On,3,3,2478.409,25.19098,1073.507
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_02,SM_Farm_Basket_01_LOD0,1800,1,Off,3,3,2477.263,24.6143,1073.25
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_02,SM_Farm_Basket_01_LOD1,902,1,Off,3,3,2477.263,24.6143,1073.25
+RiverBasin · 호수 마을 공동 부두,LakeLife_04_02,SM_Farm_Basket_01_LOD2,468,1,Off,3,3,2477.263,24.6143,1073.25
+RiverBasin · 호수 마을 공동 부두,LakeCraft_Crate,Crate_LOD0,2956,1,On,1,1,2478.6,24.46,1066.38
+RiverBasin · 호수 마을 공동 부두,LakeCraft_Crate,Crate_LOD1,652,1,On,1,1,2478.6,24.46,1066.38
+RiverBasin · 호수 마을 공동 부두,LakeCraft_Crate,Crate_LOD2,252,1,Off,1,1,2478.6,24.46,1066.38
+RiverBasin · 호수 마을 공동 부두,PF_Farm_Basket_01,SM_Farm_Basket_01_LOD0,1800,1,Off,1,1,2479.57,24.46,1066.41
+RiverBasin · 호수 마을 공동 부두,PF_Farm_Basket_01,SM_Farm_Basket_01_LOD1,902,1,Off,1,1,2479.57,24.46,1066.41
+RiverBasin · 호수 마을 공동 부두,PF_Farm_Basket_01,SM_Farm_Basket_01_LOD2,468,1,Off,1,1,2479.57,24.46,1066.41
+RiverBasin · 호수 마을 공동 부두,계류 밧줄,계류 밧줄,848,1,On,0,1,2480.89,24.46,1064.29
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2465.9,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2465.9,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2465.9,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2465.9,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2469.5,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2469.5,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2469.5,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2469.5,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2473.1,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2473.1,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2473.1,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2473.1,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2473.9,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2473.9,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2473.9,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2473.9,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2477.5,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2477.5,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2477.5,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2477.5,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2481.1,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2481.1,24.46,1063.786
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD0,716,1,On,1,1,2481.1,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_DeckStone,DeckStone_LOD1,260,1,Off,1,1,2481.1,24.46,1066.913
+RiverBasin · 호수 마을 공동 부두,LakeCraft_MooringStone,MooringStone_LOD0,904,1,On,1,1,2480.89,24.46,1064.29
+RiverBasin · 호수 마을 공동 부두,LakeCraft_MooringStone,MooringStone_LOD1,320,1,Off,1,1,2480.89,24.46,1064.29
+RiverBasin · 호수 마을 처마등,LakeLight_03_02,벽 철물 받침,12,1,Off,0,1,2352.225,40.913,1055.159
+RiverBasin · 호수 마을 처마등,LakeLight_03_02,각등 철물,3388,1,Off,0,1,2352.133,40.838,1055.011
+RiverBasin · 호수 마을 처마등,LakeLight_03_02,따뜻한 유리,12,1,Off,0,1,2352.133,40.818,1055.011
+RiverBasin · 호수 마을 처마등,LakeLight_03_05,벽 철물 받침,12,1,Off,0,1,2319.533,41.7106,1060.317
+RiverBasin · 호수 마을 처마등,LakeLight_03_05,각등 철물,3388,1,Off,0,1,2319.509,41.6356,1060.49
+RiverBasin · 호수 마을 처마등,LakeLight_03_05,따뜻한 유리,12,1,Off,0,1,2319.509,41.6156,1060.49
+RiverBasin · 호수 마을 처마등,LakeLight_04_01,벽 철물 받침,12,1,Off,0,1,2474.716,27.8052,1051.301
+RiverBasin · 호수 마을 처마등,LakeLight_04_01,각등 철물,3388,1,Off,0,1,2474.574,27.7302,1051.201
+RiverBasin · 호수 마을 처마등,LakeLight_04_01,따뜻한 유리,12,1,Off,0,1,2474.574,27.7102,1051.201
+RiverBasin · 호수 마을 처마등,LakeLight_05_03,벽 철물 받침,12,1,Off,0,1,2350.962,39.89884,989.3949
+RiverBasin · 호수 마을 처마등,LakeLight_05_03,각등 철물,3388,1,Off,0,1,2350.911,39.82384,989.5613
+RiverBasin · 호수 마을 처마등,LakeLight_05_03,따뜻한 유리,12,1,Off,0,1,2350.911,39.80384,989.5613
+RiverBasin · 호수 마을 처마등,LakeLight_06_02,벽 철물 받침,12,1,Off,0,1,2384.155,41.132,999.1802
+RiverBasin · 호수 마을 처마등,LakeLight_06_02,각등 철물,3388,1,Off,0,1,2384.039,41.057,999.3095
+RiverBasin · 호수 마을 처마등,LakeLight_06_02,따뜻한 유리,12,1,Off,0,1,2384.039,41.037,999.3095
+RiverBasin · 호수 마을 처마등,LakeLight_07_04,벽 철물 받침,12,1,Off,0,1,2343.256,39.08614,983.4366
+RiverBasin · 호수 마을 처마등,LakeLight_07_04,각등 철물,3388,1,Off,0,1,2343.274,39.01114,983.6096
+RiverBasin · 호수 마을 처마등,LakeLight_07_04,따뜻한 유리,12,1,Off,0,1,2343.274,38.99114,983.6096
+RiverBasin · 호수 마을 처마등,LakeLight_08_01,벽 철물 받침,12,1,Off,0,1,2348.369,39.1933,965.9455
+RiverBasin · 호수 마을 처마등,LakeLight_08_01,각등 철물,3388,1,Off,0,1,2348.324,39.1183,966.1136
+RiverBasin · 호수 마을 처마등,LakeLight_08_01,따뜻한 유리,12,1,Off,0,1,2348.324,39.0983,966.1136
+RiverBasin · 호수 마을 처마등,LakeLight_09_01,벽 철물 받침,12,1,Off,0,1,2413.644,41.3955,1049.531
+RiverBasin · 호수 마을 처마등,LakeLight_09_01,각등 철물,3388,1,Off,0,1,2413.744,41.3205,1049.388
+RiverBasin · 호수 마을 처마등,LakeLight_09_01,따뜻한 유리,12,1,Off,0,1,2413.744,41.3005,1049.388
+RiverBasin · 호수 마을 처마등,LakeLight_10_01,벽 철물 받침,12,1,Off,0,1,2318.592,40.5957,1020.791
+RiverBasin · 호수 마을 처마등,LakeLight_10_01,각등 철물,3388,1,Off,0,1,2318.616,40.5207,1020.619
+RiverBasin · 호수 마을 처마등,LakeLight_10_01,따뜻한 유리,12,1,Off,0,1,2318.616,40.5007,1020.619
+RiverBasin · 호수 마을 처마등,LakeLight_11_01,벽 철물 받침,12,1,Off,0,1,2320.996,41.0983,1045.208
+RiverBasin · 호수 마을 처마등,LakeLight_11_01,각등 철물,3388,1,Off,0,1,2320.948,41.0233,1045.375
+RiverBasin · 호수 마을 처마등,LakeLight_11_01,따뜻한 유리,12,1,Off,0,1,2320.948,41.0033,1045.375
+RiverBasin · 호수 마을 처마등,LakeLight_12_01,벽 철물 받침,12,1,Off,0,1,2390.081,42.5829,1042.817
+RiverBasin · 호수 마을 처마등,LakeLight_12_01,각등 철물,3388,1,Off,0,1,2390.243,42.5079,1042.755
+RiverBasin · 호수 마을 처마등,LakeLight_12_01,따뜻한 유리,12,1,Off,0,1,2390.243,42.4879,1042.755
+RiverBasin · 호수 마을 처마등,LakeLight_13_01,벽 철물 받침,12,1,Off,0,1,2289.561,39.292,969.2494
+RiverBasin · 호수 마을 처마등,LakeLight_13_01,각등 철물,3388,1,Off,0,1,2289.718,39.217,969.3257
+RiverBasin · 호수 마을 처마등,LakeLight_13_01,따뜻한 유리,12,1,Off,0,1,2289.718,39.197,969.3257
+RiverBasin · 호수 마을 상차림,상차림 08_01,Local_Rice_2(Clone),1536,1,Off,0,1,2343.943,36.6184,957.4467
+RiverBasin · 호수 마을 상차림,상차림 08_01,Local_Flask_4(Clone),3344,1,Off,0,1,2343.647,36.6184,956.5923
+RiverBasin · 호수 마을 상차림,상차림 08_01,Local_Blue_3(Clone),1536,1,Off,0,1,2343.505,36.6184,957.1664
+RiverBasin · 호수 마을 상차림,상차림 08_01,Local_Honey_5(Clone),2304,1,Off,0,1,2343.942,36.6184,956.817
+RiverBasin · 호수 마을 상차림,상차림 08_02,Local_Rice_2(Clone),1536,1,Off,0,1,2376.127,39.25587,1022.803
+RiverBasin · 호수 마을 상차림,상차림 08_02,Local_Flask_4(Clone),3344,1,Off,0,1,2376.895,39.25587,1023.281
+RiverBasin · 호수 마을 상차림,상차림 08_02,Local_Dish_12(Clone),792,1,Off,0,1,2376.488,39.25587,1023.289
+RiverBasin · 호수 마을 상차림,TGV_Wood_Pillar_01A,TGV_Wood_Pillar_01A_LOD0,256,1,On,1,1,2477.058,25.77,1066.681
+RiverBasin · 호수 마을 상차림,TGV_Wood_Pillar_01A,TGV_Wood_Pillar_01A_LOD1,28,1,On,1,1,2477.058,25.77,1066.681
+RiverBasin · 호수 마을 상차림,하역 등불,벽 철물 받침,12,1,Off,0,1,2477.06,26.72,1066.42
+RiverBasin · 호수 마을 상차림,하역 등불,각등 철물,3388,1,Off,0,1,2477.06,26.645,1066.246
+RiverBasin · 호수 마을 상차림,하역 등불,따뜻한 유리,12,1,Off,0,1,2477.06,26.625,1066.246
+호수 마을 빨랫줄,Wash_03_02,WashLine_LOD0,2596,3,On,2,1,2345.012,37.52053,1052.296
+호수 마을 빨랫줄,Wash_03_02,WashLine_LOD1,748,3,On,2,1,2345.012,37.52053,1052.296
+호수 마을 빨랫줄,Wash_03_04,WashLine_LOD0,2596,3,On,2,1,2284.966,37.47963,1035.285
+호수 마을 빨랫줄,Wash_03_04,WashLine_LOD1,748,3,On,2,1,2284.966,37.47963,1035.285
+RiverBasin · 호수 마을 작업 도구,손질과 준비 07_03,Catch,792,1,Off,0,1,2357.761,37.32055,1002.368
+RiverBasin · 호수 마을 작업 도구,손질과 준비 07_04,Fish,2940,1,Off,0,1,2335.267,36.59579,978.1679
+RiverBasin · 호수 마을 작업 도구,손질과 준비 07_04,Fish,2940,1,Off,0,1,2335.234,36.59564,978.001
+RiverBasin · 호수 마을 작업 도구,손질과 준비 07_04,Fish,2940,1,Off,0,1,2335.202,36.59645,977.8342
+RiverBasin · 호수 마을 작업 도구,손질과 준비 07_05,Blue,1536,1,Off,0,1,2340.35,36.55697,959.5012
+RiverBasin · 호수 마을 작업 도구,손질과 준비 05_02,LakeCraft_WorkPail,796,1,Off,0,1,2364.502,38.72372,1041.882
+RiverBasin · 호수 마을 작업 도구,손질과 준비 09_01,Book,1016,1,Off,0,1,2417.08,38.71374,1052.494
+RiverBasin · 호수 마을 작업 도구,손질과 준비 09_01,Ink,2304,1,Off,0,1,2417.209,38.70707,1052.596
+RiverBasin · 호수 마을 작업 도구,손질과 준비 13_01,Jade,2304,1,Off,0,1,2283.29,36.24779,958.738
+RiverBasin · 호수 마을 작업 도구,손질과 준비 13_01,Honey,2304,1,Off,0,1,2283.532,36.24779,958.8312
+RiverBasin · 호수 마을 작업 도구,손질과 준비 10_01,Book,1016,1,Off,0,1,2309.555,37.63861,1024.408
+RiverBasin · 호수 마을 작업 도구,손질과 준비 06_04,Creel,896,1,Off,0,1,2311.774,36.45821,950.2145
+RiverBasin · 호수 마을 손질판,손질판 07_03,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2357.796,37.29805,1002.083
+RiverBasin · 호수 마을 손질판,손질판 07_03,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2357.796,37.29805,1002.083
+RiverBasin · 호수 마을 손질판,손질판 07_03,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2357.761,37.29805,1002.368
+RiverBasin · 호수 마을 손질판,손질판 07_03,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2357.761,37.29805,1002.368
+RiverBasin · 호수 마을 손질판,손질판 07_03,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2357.726,37.29805,1002.653
+RiverBasin · 호수 마을 손질판,손질판 07_03,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2357.726,37.29805,1002.653
+RiverBasin · 호수 마을 손질판,손질판 07_04,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2335.289,36.53485,978.2831
+RiverBasin · 호수 마을 손질판,손질판 07_04,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2335.289,36.53485,978.2831
+RiverBasin · 호수 마을 손질판,손질판 07_04,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2335.234,36.53485,978.001
+RiverBasin · 호수 마을 손질판,손질판 07_04,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2335.234,36.53485,978.001
+RiverBasin · 호수 마을 손질판,손질판 07_04,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2335.179,36.53485,977.719
+RiverBasin · 호수 마을 손질판,손질판 07_04,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2335.179,36.53485,977.719
+RiverBasin · 호수 마을 손질판,손질판 05_02,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2364.76,38.70122,1042.008
+RiverBasin · 호수 마을 손질판,손질판 05_02,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2364.76,38.70122,1042.008
+RiverBasin · 호수 마을 손질판,손질판 05_02,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2364.502,38.70122,1041.882
+RiverBasin · 호수 마을 손질판,손질판 05_02,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2364.502,38.70122,1041.882
+RiverBasin · 호수 마을 손질판,손질판 05_02,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2364.244,38.70122,1041.756
+RiverBasin · 호수 마을 손질판,손질판 05_02,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2364.244,38.70122,1041.756
+RiverBasin · 호수 마을 손질판,손질판 06_04,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2311.769,36.43571,950.5018
+RiverBasin · 호수 마을 손질판,손질판 06_04,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2311.769,36.43571,950.5018
+RiverBasin · 호수 마을 손질판,손질판 06_04,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2311.774,36.43571,950.2145
+RiverBasin · 호수 마을 손질판,손질판 06_04,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2311.774,36.43571,950.2145
+RiverBasin · 호수 마을 손질판,손질판 06_04,TGV_Wood_Plank_01A_LOD0,102,1,On,4,3,2311.78,36.43571,949.9273
+RiverBasin · 호수 마을 손질판,손질판 06_04,TGV_Wood_Plank_01A_LOD1,12,1,On,4,3,2311.78,36.43571,949.9273

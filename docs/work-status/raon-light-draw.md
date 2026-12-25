@@ -20,7 +20,7 @@ Unity에서 2.6초 클립과 신규 데이터 임포트 확인. 성장 트리 �
 
 [복귀 조정 전 흑골렘 실전](evidence/raon-light-draw/Raon-LightDraw.mp4) · [같은 시점 측면](evidence/raon-light-draw/Raon-Side.mp4) · [위치와 HP](evidence/raon-light-draw/Raon-LightDraw.txt) · [Git 제외 에셋과 메타, Blender 작업본](evidence/raon-light-draw/LightDraw-source.zip)
 
-[설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · [참고 GIF](../전달용/레퍼런스.gif) · [이전 발도](raon-katana-ultimate-charge.md)
+[설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · 참고 GIF · [이전 발도](raon-katana-ultimate-charge.md)
 
 ## 제작
 

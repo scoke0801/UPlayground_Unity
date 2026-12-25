@@ -5,7 +5,7 @@ UPlayground에서 제작 중인 BlackPlum 25번 Adult형 작업을 이어서 진
 ## 작업 기준
 
 - 먼저 `AGENTS.md`, `docs/wiki/world-art.md`의 검은 매화 행과 `docs/work-status/black-plum.md`의 현재 상태를 읽고 실제 파일과 대조해줘. 경로는 프로젝트 루트 기준이야.
-- 현재 전신과 헤어 정본은 [Lite25](../../Assets/08.Models/Characters/BlackPlum25/Lite25/BlackPlum25_Lite.prefab)야. [재생성 절차](../../ArtSource/BlackPlum/Modular/02_blender/lite25/README.md)를 확인하고 정본과 이전 버전을 모두 보존해줘. 초기 합격 편집본은 `ArtSource/BlackPlum/Modular/02_blender/BlackPlum_retopo25.blend`, 당시 Unity 검수본은 `Assets/08.Models/Characters/BlackPlum25/BlackPlum25_Portrait.prefab`이야. FBX 단독으로 열면 기존 장식과 머리카락이 중복 표시될 수 있어.
+- 현재 전신과 헤어 정본은 [Lite25](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Lite25/BlackPlum25_Lite.prefab)야. [재생성 절차](../../ArtSource/BlackPlum/Modular/02_blender/lite25/README.md)를 확인하고 정본과 이전 버전을 모두 보존해줘. 초기 합격 편집본은 `ArtSource/BlackPlum/Modular/02_blender/BlackPlum_retopo25.blend`, 당시 Unity 검수본은 `Assets/08.Models/Characters/Production/Player/Mukhwa/BlackPlum25_Portrait.prefab`이야. FBX 단독으로 열면 기존 장식과 머리카락이 중복 표시될 수 있어.
 - `ArtSource/BlackPlum/Modular/04_review/retopo25/`의 `compare.html`, `LowerFace.png`, `Turntable.mp4`, `checks.json`을 확인해줘. `docs/전달용/anime girl 3d model.glb`는 원형 참고용이야. 개선 전후의 비교 기준은 **Lite25**으로 잡아줘.
 - 작업 전 합격본과 텍스처·재질·프리팹을 보존하고 별도 사본에서 시작해줘. 아트 파일 상당수가 Git 추적 밖에 있어. `02_blender/retopo25/build.py`의 재생성 옵션은 기존 결과를 덮어쓸 수 있으니 입력과 출력 경로를 먼저 확인해줘.
 

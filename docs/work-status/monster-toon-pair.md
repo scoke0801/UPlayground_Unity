@@ -20,7 +20,7 @@ Unity 앞뒤 프리뷰와 RiverBasin4km 마을에서 임시 모델을 같은 프
 
 ## Fantasy Monster 09 지역별 외형
 
-기본 변이형은 사용자 통과. [네 지역 외형 비교 13장](monster09-biomes.html) · [같은 장소에서 본 네 종](evidence/monster09-biomes/Quartet.png) · [에셋 폴더](../../Assets/11.Material/NonHumanoidToon/ImageGen/Monster09_Biomes)
+기본 변이형은 사용자 통과. 네 지역 외형 비교 13장 · [같은 장소에서 본 네 종](evidence/monster09-biomes/Quartet.png) · [에셋 폴더](../../Assets/11.Material/NonHumanoidToon/ImageGen/Monster09_Biomes)
 
 | 지역 | 기본형을 상속한 외형 프리팹 | 구분 |
 |---|---|---|
@@ -33,7 +33,7 @@ Unity 앞뒤 프리뷰와 RiverBasin4km 마을에서 임시 모델을 같은 프
 
 Unity 고정 조명 앞뒤와 RiverBasin4km 격리 Play 마을 임시 배치로 외형을 확인했다. 로딩 중 기존 Terrain_1_4 나무 원본 불일치 오류 1건. 기본형과 같이 애니메이터가 없는 외형 프리팹이다. 지역별 자동 스폰이나 전투 데이터는 변경하지 않았다. 실제 지역별 조명과 최종 미술은 사용자 테스트 대기.
 
-[Monster09 변이 전후 6장](monster09-moon.html) · [골렘과 Monster09 이전 도자기 가면 비교 12장](monster-toon-pair.html)
+Monster09 변이 전후 6장 · [골렘과 Monster09 이전 도자기 가면 비교 12장](monster-toon-pair.html)
 
 ## Fantasy Monster 09 기본형
 

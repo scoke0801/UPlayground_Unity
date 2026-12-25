@@ -38,7 +38,7 @@
 | 강가 | `ImpRiver` · `PuglinRiver` | 여울 임프·여울 퍼글린. 청록 물결과 주홍 비늘 |
 | 사막 | `ImpDune` · `PuglinDune` | 모래 임프·모래 퍼글린. 사암과 적갈색 띠 |
 
-Quaternius Bestiary BaseColor 2를 내장 ImageGen으로 편집했다. [원본 8장과 프롬프트](../../ArtSource/ExternalCreatureMotions/BestiaryVariants/Biomes/prompts.md), [Blender MCP 검수 장면](../../ArtSource/ExternalCreatureMotions/BestiaryVariants/Biomes/Biomes.blend)을 보존했다. 아래 경로의 종별 Materials에 재질과 텍스처, DataBase에 정의, Monster에 Variant와 각 .meta를 추가했다. Git 제외 경로 주의사항은 신규분에도 적용된다.
+Quaternius Bestiary BaseColor 2를 내장 ImageGen으로 편집했다. 원본 8장과 프롬프트, Blender MCP 검수 장면을 보존했다. 아래 경로의 종별 Materials에 재질과 텍스처, DataBase에 정의, Monster에 Variant와 각 .meta를 추가했다. Git 제외 경로 주의사항은 신규분에도 적용된다.
 
 Unity에서 8건의 ActorDatabase 단일 등록과 프리팹 양방향 연결, 렌더러 32개의 메시와 텍스처를 확인했다. Idle_Sword 0.3초 자세로 촬영했다. 월드 미배치이며 실제 지역 조명과 TPS 거리에서의 구분은 사용자 테스트 대기다.
 
@@ -65,7 +65,7 @@ Unity에서 8건의 ActorDatabase 단일 등록과 프리팹 양방향 연결, �
 
 기본형 `Imp`와 `Puglin`을 유지하고 기존 변형 4종의 재질에서 `_BaseMap`만 교체했다. 풀빛 임프는 검은 줄무늬와 청동 장식, 푸른 임프는 얼음빛 무늬와 금테, 붉은 퍼글린은 불꽃과 화산암, 푸른 퍼글린은 비늘과 마름모 등무늬로 구별한다. 전투 수치와 월드 배치는 그대로다.
 
-- Quaternius Bestiary의 BaseColor 2·3을 내장 ImageGen으로 편집했다. [제작 원본과 프롬프트](../../ArtSource/ExternalCreatureMotions/BestiaryVariants/prompts.md), [Blender MCP 앞뒤 검사 장면](../../ArtSource/ExternalCreatureMotions/BestiaryVariants/BestiaryVariants.blend)은 로컬 보관한다. [임프](../../Assets/10.Datas/Actor/Enemy/Imp/Materials/)와 [퍼글린](../../Assets/10.Datas/Actor/Enemy/Puglin/Materials/)의 `T_*_Champion.png` 4장과 각 .meta, 대응하는 기존 MAT 재질은 Git 제외 경로다.
+- Quaternius Bestiary의 BaseColor 2·3을 내장 ImageGen으로 편집했다. 제작 원본과 프롬프트, Blender MCP 앞뒤 검사 장면은 로컬 보관한다. [임프](../../Assets/10.Datas/Actor/Enemy/Imp/Materials/)와 [퍼글린](../../Assets/10.Datas/Actor/Enemy/Puglin/Materials/)의 `T_*_Champion.png` 4장과 각 .meta, 대응하는 기존 MAT 재질은 Git 제외 경로다.
 - Unity 재임포트 후 4종의 스킨 렌더러 16개에서 메시와 1024×1024 텍스처 참조를 확인했다. 같은 조명과 Idle_Sword 0.3초 자세로 [변경 전](evidence/external-creature-motions/bestiary-before.jpg) · [적용 후](evidence/external-creature-motions/bestiary-unity.jpg) · [후면](evidence/external-creature-motions/bestiary-rear.jpg)을 비교했다. 아래 전투 검증은 외형 변경 전 기록이다. 새 외형의 실제 TPS 거리와 야간 가독성은 사용자 테스트 대기다.
 
 - 모션은 스켈레톤 검병의 Humanoid 클립(대기·걷기·달리기·피격·사망·공격 2종)을 리타게팅했다. 전용 클립은 없다. Puglin 사망만 바닥 관통(0.28m)을 보정한 `Puglin_Death.anim`을 쓴다.
@@ -80,10 +80,10 @@ Unity에서 8건의 ActorDatabase 단일 등록과 프리팹 양방향 연결, �
 
 | 모델 | 현재 상태 | 원본 위치 |
 |---|---|---|
-| Rotten Demon | FBX와 Unity용 원본 텍스처 32장, 제작자 README와 라이선스를 [ExternalAssets/Character](../../Assets/ExternalAssets/Character/Leonardo%20Alpire%20Rotten%20Demon/)에 배치했다. 컨트롤 리그가 들어 있는 [Blender 원본](../../ArtSource/RottenDemon/RottenDemon.blend)은 ArtSource에 보관했다. Unity에서 Generic 스킨과 URP Lit 재질 8개, 각막 투명 슬롯을 확인했다. | [itch.io Unity URP 패키지](https://leonardo-alpire.itch.io/rotten-demon) |
+| Rotten Demon | FBX와 Unity용 원본 텍스처 32장, 제작자 README와 라이선스를 [ExternalAssets/Character](../../Assets/ExternalAssets/Character/Leonardo%20Alpire%20Rotten%20Demon/)에 배치했다. 컨트롤 리그가 들어 있는 Blender 원본은 ArtSource에 보관했다. Unity에서 Generic 스킨과 URP Lit 재질 8개, 각막 투명 슬롯을 확인했다. | [itch.io Unity URP 패키지](https://leonardo-alpire.itch.io/rotten-demon) |
 | Foe Creature | Unity MCP로 Asset Store 다운로드와 패키지 임포트를 실행했다. [ExternalAssets/Character](../../Assets/ExternalAssets/Character/Nomadic%20UV%20Foe%20Creature/)로 Unity 에셋을 이동해 원본 GUID와 프리팹·URP Lit 재질·Animator Controller 연결을 확인했다. 원본 임포트 설정은 Generic이며 Avatar는 할당돼 있지 않다. Idle·Attack·Run 클립이 포함된다. | [Unity Asset Store](https://assetstore.unity.com/packages/3d/characters/creatures/foe-creature-355108) |
-| Ditch Dog | [ExternalAssets/Character](../../Assets/ExternalAssets/Character/HighPolyDensity%20Ditch%20Dog/)에 Sketchfab 원본 FBX와 텍스처 42장 반입. URP 재질 6개에 BaseColor·Normal·AO를 연결했다. Unity에서 CombatIdle·Idle·Intimidate·SneakyWalk·Stunned 5개 클립을 확인했다. | [전달 ZIP](../전달용/ditch-dog-rigged-and-animated.zip) · [Sketchfab](https://sketchfab.com/3d-models/ditch-dog-rigged-and-animated-d3507ae804604930b1b8534d2ac1c0da) |
-| Sakura Dragon | [ExternalAssets/Character](../../Assets/ExternalAssets/Character/DZTFIX%20KATSU%20Sakura%20Dragon/)에 모델·애니메이션 FBX 및 OpenGL 텍스처 20장 반입. 두 FBX에 BaseColor·Normal·Emission을 갖춘 URP 재질 4개를 연결했다. ARKit 포즈 1개를 포함한 클립 17개를 확인했다. | [전달 ZIP](../전달용/dragon_sakura_fbx.zip) · [Fab](https://www.fab.com/listings/4af98b46-6e54-4d22-93dc-0404cc4dc2d2) |
+| Ditch Dog | [ExternalAssets/Character](../../Assets/ExternalAssets/Character/HighPolyDensity%20Ditch%20Dog/)에 Sketchfab 원본 FBX와 텍스처 42장 반입. URP 재질 6개에 BaseColor·Normal·AO를 연결했다. Unity에서 CombatIdle·Idle·Intimidate·SneakyWalk·Stunned 5개 클립을 확인했다. | 전달 ZIP · [Sketchfab](https://sketchfab.com/3d-models/ditch-dog-rigged-and-animated-d3507ae804604930b1b8534d2ac1c0da) |
+| Sakura Dragon | [ExternalAssets/Character](../../Assets/ExternalAssets/Character/DZTFIX%20KATSU%20Sakura%20Dragon/)에 모델·애니메이션 FBX 및 OpenGL 텍스처 20장 반입. 두 FBX에 BaseColor·Normal·Emission을 갖춘 URP 재질 4개를 연결했다. ARKit 포즈 1개를 포함한 클립 17개를 확인했다. | 전달 ZIP · [Fab](https://www.fab.com/listings/4af98b46-6e54-4d22-93dc-0404cc4dc2d2) |
 
 Foe Creature의 원본 클립 세 개를 Unity 격리 프리뷰의 동일 프리팹에 샘플링했다. 대기 22개, 공격 27개, 달리기 29개 트랜스폼에서 시작 자세와 표본 자세의 회전이 달라지는 것을 확인했다. 제작자 Roughness·Metallic 원본은 보관했으며 URP 매끈함 채널로 재패킹하지 않았다. 액터 연결과 배치 검증 결과는 아래에 있다.
 
@@ -106,7 +106,7 @@ Unity Edit Mode에서 세 배치 지점의 지면·NavMesh·캡슐 공간을 확
 
 ### 크리처 전투·이동 모션
 
-2026-12-09. Astra 아티스트가 Blender MCP로 Foe Creature와 Ditch Dog에 전용 비루프 클립 다섯 개를 30fps로 저작했다. 기존 네 종류를 갖춘 Sakura Dragon은 제작사 클립을 사용한다. [Blender 포즈 비교](../../ArtSource/ExternalCreatureMotions/BlenderMotionPreview.jpg) · [편집 원본](../../ArtSource/ExternalCreatureMotions/ExternalCreatureMotions.blend)
+2026-12-09. Astra 아티스트가 Blender MCP로 Foe Creature와 Ditch Dog에 전용 비루프 클립 다섯 개를 30fps로 저작했다. 기존 네 종류를 갖춘 Sakura Dragon은 제작사 클립을 사용한다. Blender 포즈 비교 · 편집 원본
 
 | 액터 | 공격 | 피격 | 사망 | 이동 |
 |---|---|---|---|---|
@@ -128,7 +128,7 @@ Unity Edit Mode에서 세 배치 지점의 지면·NavMesh·캡슐 공간을 확
 
 - Sakura Dragon 폐기 후 `RiverBasin_ExternalCreatureEncounters` 배치와 근접 스폰 구역이 각각 2개로 갱신됐다. ActorDatabase에서 `SakuraDragon`이 조회되지 않는 것을 확인했다.
 - Ditch Dog의 몸·눈·이빨·가시·막 재질 6개를 프리팹 전용 `UPlayground/Character/CharacterToon` 재질로 교체했다. BaseColor·Normal·AO 원본을 참조하며 피부의 노멀과 광택 강도를 낮췄다. 기존 텍스처와 제작사 재질은 보관했다. [같은 자세와 조명의 전후 비교](evidence/external-creature-motions/ditch-dog-toon-comparison.jpg)
-- Foe Creature의 사망을 무릎 굽힘, 왼쪽 전완 지지, 몸통 착지, 정착 순서로 재저작했다. Astra가 Blender MCP에서 0~46프레임을 30fps로 제작했다. 전완이 28프레임, 몸통이 31프레임에 닿고 37~46프레임은 정착 자세다. [Blender 포즈 표](../../ArtSource/ExternalCreatureMotions/FoeCreature_DeathPolishPreview.jpg) · [Unity 사망 개선 영상](evidence/external-creature-motions/foe-creature-death-polish.mp4)
+- Foe Creature의 사망을 무릎 굽힘, 왼쪽 전완 지지, 몸통 착지, 정착 순서로 재저작했다. Astra가 Blender MCP에서 0~46프레임을 30fps로 제작했다. 전완이 28프레임, 몸통이 31프레임에 닿고 37~46프레임은 정착 자세다. Blender 포즈 표 · [Unity 사망 개선 영상](evidence/external-creature-motions/foe-creature-death-polish.mp4)
 - Unity에서 기존 `FoeCreature_Die.anim`의 GUID와 MotionSet 참조를 유지한 채 새 키를 적용했다. 310개 곡선의 본 경로를 확인했고 루트 이동은 0이었다. 사망 종료 시 눈 본 높이는 기존 0.79m에서 0.40m로 내려갔다. Unity 촬영본은 720p·30fps이며 Windows 재생을 확인했다. 실제 전투와 TPS 카메라에서의 접촉감·명암은 사용자 테스트 대기다.
 
 ### Ditch Dog 얼굴 가독성 보정
@@ -159,10 +159,10 @@ Astra와 Unity 주광·약한 역광 프리뷰를 비교했다. 물기 자세에
 
 ### 이끼·보석 표면 텍스처
 
-기본 ImageGen으로 이끼 패치와 청록·청색 보석 원본을 각각 생성했다. 이끼도롱뇽은 등과 어깨, 호박도롱뇽은 등과 이마 막의 기존 UV에 패치를 구웠다. 급한 경사에서 색이 늘어나던 부분은 표면 방향에 따라 투영 각도와 경계 투명도를 조정했다. [Unity 적용 화면](evidence/external-creature-motions/ditch-dog-imagegen-surfaces.jpg) · [ImageGen 프롬프트](../../ArtSource/ExternalCreatureMotions/DitchDogSurface/ImageGen-prompts.txt)
+기본 ImageGen으로 이끼 패치와 청록·청색 보석 원본을 각각 생성했다. 이끼도롱뇽은 등과 어깨, 호박도롱뇽은 등과 이마 막의 기존 UV에 패치를 구웠다. 급한 경사에서 색이 늘어나던 부분은 표면 방향에 따라 투영 각도와 경계 투명도를 조정했다. [Unity 적용 화면](evidence/external-creature-motions/ditch-dog-imagegen-surfaces.jpg) · ImageGen 프롬프트
 
-- [이끼 원본](../../ArtSource/ExternalCreatureMotions/DitchDogSurface/ImageGen_MossPatch.png)에서 [몸 BaseColor](../../Assets/10.Datas/Actor/Enemy/DitchDog/Materials/Moss/SurfaceTextures/DitchDogMoss_Body_ImageGen_BaseColor.png)와 [몸 Normal](../../Assets/10.Datas/Actor/Enemy/DitchDog/Materials/Moss/SurfaceTextures/DitchDogMoss_Body_ImageGen_Normal.png)을 제작했다.
-- [보석 원본](../../ArtSource/ExternalCreatureMotions/DitchDogSurface/ImageGen_GemCluster.png)에서 등과 이마의 BaseColor·Normal을 제작하고, 푸른 보석 면에 집중되는 반사 마스크를 추가했다. [등 BaseColor](../../Assets/10.Datas/Actor/Enemy/DitchDog/Materials/Amber/SurfaceTextures/DitchDogAmber_Body_ImageGen_BaseColor.png) · [이마 BaseColor](../../Assets/10.Datas/Actor/Enemy/DitchDog/Materials/Amber/SurfaceTextures/DitchDogAmber_Crest_ImageGen_BaseColor.png)
+- 이끼 원본에서 [몸 BaseColor](../../Assets/10.Datas/Actor/Enemy/DitchDog/Materials/Moss/SurfaceTextures/DitchDogMoss_Body_ImageGen_BaseColor.png)와 [몸 Normal](../../Assets/10.Datas/Actor/Enemy/DitchDog/Materials/Moss/SurfaceTextures/DitchDogMoss_Body_ImageGen_Normal.png)을 제작했다.
+- 보석 원본에서 등과 이마의 BaseColor·Normal을 제작하고, 푸른 보석 면에 집중되는 반사 마스크를 추가했다. [등 BaseColor](../../Assets/10.Datas/Actor/Enemy/DitchDog/Materials/Amber/SurfaceTextures/DitchDogAmber_Body_ImageGen_BaseColor.png) · [이마 BaseColor](../../Assets/10.Datas/Actor/Enemy/DitchDog/Materials/Amber/SurfaceTextures/DitchDogAmber_Crest_ImageGen_BaseColor.png)
 - 노멀은 ImageGen 패치의 명암과 알파로 만든 높이를 기존 Normal과 합성했다. Unity에서 1024×1024 BaseColor와 Normal Map 임포트 및 변종 프리팹의 3개 슬롯 연결을 확인했다. 같은 자세를 주광·약한 역광에서 촬영했다. 실제 월드 조명에서의 재질 인수는 사용자 테스트 대기다.
 
 ### Rotten Demon 카툰풍 텍스처 검토

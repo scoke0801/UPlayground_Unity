@@ -9,8 +9,8 @@ BlackPlum25 Adult형의 **Sway25 검수 사본에서 작업을 이어가 줘.** 
 ## 시작점과 보존 범위
 
 - 저장소 루트에서 `AGENTS.md`, [작업 위키](../wiki/README.md), [검은 매화 행](../wiki/world-art.md), [작업 상태의 Sway25 절](../work-status/black-plum.md#sway25-검수-사본), [재생성 절차](../../ArtSource/BlackPlum/Modular/02_blender/sway25/README.md)를 읽고 실제 에셋 참조와 기존 미커밋 변경을 대조해 줘. 액터 아트, 발 접지, Unity MCP 검증 지침을 적용해 줘.
-- **전신·헤어 정본은 [Lite25](../../Assets/08.Models/Characters/BlackPlum25/Lite25/BlackPlum25_Lite.prefab)**야. Lite25와 Arc25, Mist25, Veil25, Luster25, Fiber25 등 이전 버전, 구매 원본, 공용 애니메이션과 실제 스폰 설정을 보존해 줘. Git 추적 밖의 파일과 `.meta`도 포함해 줘.
-- **수정 대상은 [Sway25 프리팹](../../Assets/08.Models/Characters/BlackPlum25/Sway25/BlackPlum25_Sway.prefab)**과 그 전용 에셋이야. Unity에서 Sway25 전용 컨트롤러와 메시·재질 연결을 먼저 확인해 줘. 재생성 스크립트는 출력 경로를 확인하고 수정 전 상태를 복구할 수 있게 보존해 줘. `BuildSway.cs.txt`를 다시 실행하면 `BuildStance.cs.txt`로 전용 컨트롤러를 다시 연결해 줘.
+- **전신·헤어 정본은 [Lite25](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Lite25/BlackPlum25_Lite.prefab)**야. Lite25와 Arc25, Mist25, Veil25, Luster25, Fiber25 등 이전 버전, 구매 원본, 공용 애니메이션과 실제 스폰 설정을 보존해 줘. Git 추적 밖의 파일과 `.meta`도 포함해 줘.
+- **수정 대상은 [Sway25 프리팹](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Sway25/BlackPlum25_Sway.prefab)**과 그 전용 에셋이야. Unity에서 Sway25 전용 컨트롤러와 메시·재질 연결을 먼저 확인해 줘. 재생성 스크립트는 출력 경로를 확인하고 수정 전 상태를 복구할 수 있게 보존해 줘. `BuildSway.cs.txt`를 다시 실행하면 `BuildStance.cs.txt`로 전용 컨트롤러를 다시 연결해 줘.
 - 최신 기준은 발 IK 적용 후의 [Retest.csv](../../ArtSource/BlackPlum/Modular/04_review/sway25/Retest.csv)와 [Stance.csv](../../ArtSource/BlackPlum/Modular/04_review/sway25/Stance.csv)야. 기존 `Sway25.blend`, `ReviewMotion.npz`, 영상과 1,582프레임 통과 기록은 발 IK 적용 전 자료야. 최신 사본의 결과와 구분해 줘.
 
 ## 먼저 재현할 문제
@@ -37,6 +37,6 @@ BlackPlum25 Adult형의 **Sway25 검수 사본에서 작업을 이어가 줘.** 
 ## 완료 기준과 결과물
 
 - 열린 Unity Editor 하나에서 격리 저장과 검수용 인스턴스를 사용해 줘. 고개 회전 190프레임, 24fps 급회전·순간이동 192프레임, 30fps 기본·반대·넓은 회전 각 240프레임, 60fps 고속 동작 480프레임을 **수정본으로 새로 기록**해 줘. 총 1,582프레임에서 MagicaCloth 5개가 유효하고 [교차 검사](../../ArtSource/BlackPlum/Modular/02_blender/sway25/verify_motion.py) 9개 항목과 헤어 접합 검사를 모두 통과하는 게 목표야.
-- [접지 비교](../../ArtSource/BlackPlum/Modular/02_blender/sway25/CheckStance.cs.txt)와 `stance.py`로 대기·방어·양방향 0.18초 전환을 60fps, 560프레임씩 다시 확인해 줘. 발 밀림, 밑창 높이와 상체·손 위치를 대조하고, 토폴로지·법선·웨이트와 전신·헤어별 삼각형 및 정점 증감도 보고해 줘.
+- 접지 비교와 `stance.py`로 대기·방어·양방향 0.18초 전환을 60fps, 560프레임씩 다시 확인해 줘. 발 밀림, 밑창 높이와 상체·손 위치를 대조하고, 토폴로지·법선·웨이트와 전신·헤어별 삼각형 및 정점 증감도 보고해 줘.
 - 검사를 통과한 새 기록으로 Blender 편집본과 전신 동작 영상을 갱신해 줘. 같은 조명과 자세에서 Lite25와 수정본의 앞판·정수리·후면을 비교하고 관통이 있었던 구간의 수정 전후 확대 화면을 보여줘. 물리를 끈 360도 프리뷰와 물리를 켠 RiverBasin4km 근접·TPS 후면 촬영을 구분해 줘.
 - 수정 파일, 검사 결과, 남은 문제와 미수행 항목을 정리해 줘. 작업 상태 문서를 먼저 갱신하고 위키의 기존 행을 고쳐 줘. 미술 합격과 직접 조작은 사용자 테스트 대기로 남겨 줘. 정본 교체, 스폰 변경, 커밋, Player·Addressables 빌드는 하지 마.

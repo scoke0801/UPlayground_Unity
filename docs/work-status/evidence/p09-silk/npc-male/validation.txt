@@ -1,0 +1,77 @@
+P09 남성 턱·목 피부색과 법선 조정 후 Unity 빌더 검사
+04는 UV2에서 원본 홍채의 잔상을 가렸다. 10은 남성 메시의 눈 감기와 윙크에서 홍채의 이동만 조정했다.
+정면, 시선 A, 시선 B, 50%, 감기, 왼쪽 윙크, 오른쪽 윙크 순으로 화면 왼쪽/오른쪽 홍채색 픽셀 수. dx는 시선 간 수평 중심 차이(px).
+512x512 좌우 영역 x=45~211 및 300~466, y=175~389에서 G-R>10, B-R>5, G>48인 픽셀. 검수용 홍채색 한정.
+01 773/794 759/755 743/749 349/373 0/0 0/794 773/0 dx 22 23
+02 632/632 589/571 596/585 279/260 0/0 0/632 632/0 dx 21 21
+03 2992/2975 2982/3019 2944/2870 1486/1488 0/0 0/2975 2992/0 dx 22 22
+04 514/491 502/469 477/465 225/228 0/0 0/491 514/0 dx 20 19
+05 1039/1056 1075/1025 993/1100 497/486 0/0 0/1056 1039/0 dx 24 24
+06 626/589 642/810 832/589 306/281 0/0 0/589 626/0 dx 14 17
+07 989/998 968/978 971/988 480/489 0/0 0/998 989/0 dx 20 21
+08 550/579 545/467 446/562 229/243 0/0 0/579 550/0 dx 25 24
+09 535/546 610/611 597/591 219/209 0/0 0/546 535/0 dx 12 14
+10 2236/2380 2265/1911 1853/2481 1193/1257 0/0 0/2380 2236/0 dx 47 48
+양쪽 시선 이동량 10px 초과, 감기와 윙크의 감긴 쪽 잔류 0, 반대쪽과 50% 양안 홍채 유지 확인.
+남성 번호별 머리 회전 최대 이격(m), 피부·홍채 조합 수, 목 연결 쌍 수
+1=0 2=0 3=0 4=0 5=0 6=0 7=0 8=0 9=0 10=0  combinations=150 neck=587
+깜빡임 복귀 및 윙크 우선, 표정 4종 50/100/0 변형 검사 완료
+P09_NpcR04_01_Facial 정점 7302 / 키 36 / 통과
+P09_NpcR04_02_Facial 정점 6928 / 키 36 / 통과
+P09_NpcR04_03_Facial 정점 7219 / 키 36 / 통과
+P09_NpcR04_04_Facial 정점 6647 / 키 36 / 통과
+P09_NpcR04_05_Facial 정점 8440 / 키 36 / 통과
+P09_NpcR04_06_Facial 정점 7787 / 키 36 / 통과
+P09_NpcR04_07_Facial 정점 6991 / 키 36 / 통과
+P09_NpcR04_08_Facial 정점 6286 / 키 36 / 통과
+P09_NpcR04_09_Facial 정점 6217 / 키 36 / 통과
+P09_NpcR04_10_Facial 정점 7774 / 키 36 / 통과
+P09_NpcMale_01_Restored_Facial 정점 6752 / 키 36 / 통과
+P09_NpcMale_02_Restored_Facial 정점 6627 / 키 36 / 통과
+P09_NpcMale_03_Restored_Facial 정점 6198 / 키 36 / 통과
+P09_NpcMale_04_Restored_Facial 정점 7078 / 키 36 / 통과
+P09_NpcMale_05_Restored_Facial 정점 7514 / 키 36 / 통과
+P09_NpcMale_06_Restored_Facial 정점 6825 / 키 36 / 통과
+P09_NpcMale_07_Restored_Facial 정점 7312 / 키 36 / 통과
+P09_NpcMale_08_Restored_Facial 정점 7001 / 키 36 / 통과
+P09_NpcMale_09_Restored_Facial 정점 6787 / 키 36 / 통과
+P09_NpcMale_10_Restored_Facial 정점 6269 / 키 36 / 통과
+프리셋과 상의별 얼굴 활성 수 검사
+ElderFemale01_BuildPreset
+ElderMale01_BuildPreset
+P09_Female01_R03_BuildPreset
+P09_Female02_V01_BuildPreset
+P09_Female02_V02_BuildPreset
+P09_NpcMale_01_BuildPreset
+P09_NpcMale_02_BuildPreset
+P09_NpcMale_03_BuildPreset
+P09_NpcMale_04_BuildPreset
+P09_NpcMale_05_BuildPreset
+P09_NpcMale_06_BuildPreset
+P09_NpcMale_07_BuildPreset
+P09_NpcMale_08_BuildPreset
+P09_NpcMale_09_BuildPreset
+P09_NpcMale_10_BuildPreset
+P09_NpcR04_01_BuildPreset
+P09_NpcR04_02_BuildPreset
+P09_NpcR04_03_BuildPreset
+P09_NpcR04_04_BuildPreset
+P09_NpcR04_05_BuildPreset
+P09_NpcR04_06_BuildPreset
+P09_NpcR04_07_BuildPreset
+P09_NpcR04_08_BuildPreset
+P09_NpcR04_09_BuildPreset
+P09_NpcR04_10_BuildPreset
+fit 130
+실제 대화 재생은 미확인. RiverBasin4km 미저장 변경을 보존했다.
+
+직전 저장본 대비 UV2와 법선 외 바이트 동일. 입술 마스크 정점과 눈, 공용 10은 변경 없음.
+P09_NpcMale_01_Restored_Facial.asset UV2 + normal 1015 (1.303615~1.392770 m)
+P09_NpcMale_02_Restored_Facial.asset UV2 + normal 958 (1.303615~1.392965 m)
+P09_NpcMale_03_Restored_Facial.asset UV2 + normal 979 (1.303615~1.392965 m)
+P09_NpcMale_04_Restored_Facial.asset UV2 + normal 817 (1.303615~1.392965 m)
+P09_NpcMale_05_Restored_Facial.asset UV2 + normal 881 (1.303615~1.392965 m)
+P09_NpcMale_06_Restored_Facial.asset UV2 + normal 964 (1.303615~1.392965 m)
+P09_NpcMale_07_Restored_Facial.asset UV2 + normal 981 (1.303615~1.392770 m)
+P09_NpcMale_08_Restored_Facial.asset UV2 + normal 891 (1.303615~1.392965 m)
+P09_NpcMale_09_Restored_Facial.asset UV2 + normal 737 (1.303615~1.392965 m)

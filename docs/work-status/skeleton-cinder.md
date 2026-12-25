@@ -10,7 +10,7 @@
 
 ## 제작과 확인
 
-비교용 [Blender 장면](../../ArtSource/SkeletonCinder/CinderPreview.blend)은 로컬 ArtSource에 보존했다.
+비교용 Blender 장면은 로컬 ArtSource에 보존했다.
 
 - 구매 팩 `Enemy Skeleton Warrior`의 Skeleton.fbx, T_Skeleton_2_D와 T_Skeleton_2_E를 사용했다. [몸체](../../Assets/11.Material/NonHumanoidToon/Skeleton_Cinder_Body.mat)의 발광을 주황색으로 바꾸고 검병·활병은 [연기](../../Assets/11.Material/NonHumanoidToon/Skeleton_Cinder_Smoke.mat)도 분리했다.
 - Blender MCP 5.2.2에서 T_Equipment_D를 입력용으로 변환하고 ImageGen으로 기존 UV 위치에 흑청색 바탕, 금빛 문양, 진홍색 천을 그렸다. [생성 원본](../../Assets/11.Material/NonHumanoidToon/T_Skeleton_Cinder_Equipment.png)을 [장비 재질](../../Assets/11.Material/NonHumanoidToon/Skeleton_Cinder_Equipment.mat)에 그대로 연결했다. 신규 에셋마다 같은 경로에 .meta가 있다.

@@ -6,7 +6,7 @@
 
 **주민 반복 일과와 피신 보행은 아직 활성화하지 않았다.** C는 설정 묶음만, E는 기존 자산 조사만 인계했다. 6개 `_isPlacementReady=false`를 유지한다. 실제 안전한 처마/그늘 경로, 일부 출발 위치, 작업 모션·손 소품 접점이 확정되지 않았다. 환경 상태가 주민에게 전달되는 것과 주민이 안전하게 피신하는 것은 별도 완료 조건이다.
 
-기준: [작업 지시](../../../Assets/docs/requests/LAKE_OF_LIFE_LIVING_WORLD_TASKS.md), [기획](../../../Assets/docs/design/world-art/lake-of-life-world/LAKE_OF_LIFE_LIVING_WORLD_PLAN.md), [A](A_BASELINE.md), [테스트 지침](../../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md).
+기준: 작업 지시, [기획](../../../Assets/docs/design/world-art/lake-of-life-world/LAKE_OF_LIFE_LIVING_WORLD_PLAN.md), A, [테스트 지침](../../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md).
 
 ## 1. 인수한 산출물과 버전
 

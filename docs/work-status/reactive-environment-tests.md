@@ -18,7 +18,7 @@ Boot의 기존 경로와 테스트 저장 슬롯으로 LakeVillageWorld에 진�
 
 [현재 상태](reactive-environment.md) · [통합 계약](../../Assets/docs/design/world-art/environment/REACTIVE_ENVIRONMENT_INTEGRATION.md) · [저작 지침](../../Assets/docs/guide/REACTIVE_ENVIRONMENT_AUTHORING_GUIDE.md)
 
-AI의 직접 MCP 실행 결과는 [최신 실행 상태](reactive-environment.md#mcp-실제-실행-검증--2026-11-13)와 [사진·개별 판정](../../output/ReactiveEnvironment/Live-20261113/REPORT.md)을 따른다. 실제 사용자 입력·최종 아트·실기 성능 인수는 사용자 테스트 대기다. 자동 검사와 디버그 경계 입력을 사용자 조작 통과로 승격하지 않는다. 이전 RE-01~15는 폐기한 primitive 샘플 시점의 역사 명세이며 아래 RE-G 항목으로 대체한다.
+AI의 직접 MCP 실행 결과는 [최신 실행 상태](reactive-environment.md#mcp-실제-실행-검증--2026-11-13)와 사진·개별 판정을 따른다. 실제 사용자 입력·최종 아트·실기 성능 인수는 사용자 테스트 대기다. 자동 검사와 디버그 경계 입력을 사용자 조작 통과로 승격하지 않는다. 이전 RE-01~15는 폐기한 primitive 샘플 시점의 역사 명세이며 아래 RE-G 항목으로 대체한다.
 
 ## 준비
 
@@ -86,9 +86,9 @@ RE-P01 원본/wrapper의 동일 카메라 LOD0/1/2 실행 사진 확보. RE-P03/
 
 MCP 강수5회는 실제 등록 wrapper/중앙 tick/기존 열 입력/날씨 미리보기로 관찰했다. RE-P03 비 소화는 잔여 연료를 확인했으며 RE-P05는 수정 후 화염·잔연 생성/종료 사진을 확보했다. 실제 화면 비 입자는 별도 촬영 조건에 포함할 때만 표시한다. RE-P06 거리·바람·벽10회 실행 완료, 최종 수치는 전용 보고서 참조. 사용자 조작 감각과 미술 판단은 계속 사용자 테스트 대기다.
 
-MCP 후속: RE-P07/08은 기존 피격/채집 이벤트 직접 입력과 실제 낙하·사방 차단 fallback까지 수행했다. 실제 사용자 입력/KCC/Nav는 미수행. RE-P09는 격리 파일 목적지의 정식 저장/2회 로드·보상1회와 실제 런타임 씬 unload/reentry를 확인했다. RE-P10에서 카메라200m·화면 안 대여 유지 결함을 재현해 카메라 최대 거리 검사를 보완하며 재검증 중이다. 최종 상세는 [전용 보고서](../../output/ReactiveEnvironment/Live-20261113/REPORT.md)를 따른다.
+MCP 후속: RE-P07/08은 기존 피격/채집 이벤트 직접 입력과 실제 낙하·사방 차단 fallback까지 수행했다. 실제 사용자 입력/KCC/Nav는 미수행. RE-P09는 격리 파일 목적지의 정식 저장/2회 로드·보상1회와 실제 런타임 씬 unload/reentry를 확인했다. RE-P10에서 카메라200m·화면 안 대여 유지 결함을 재현해 카메라 최대 거리 검사를 보완하며 재검증 중이다. 최종 상세는 전용 보고서를 따른다.
 
-최종 MCP 판정: RE-P01/02는 실제 원본/LOD 비교와 명시적 표현 snapshot 비교까지 수행, 연속 바람·역광·미술 판단은 대기. RE-P03~06은 강수5회·차폐/열원6회·거리/바람/벽10회·실제 Terrain 양방향을 수행했다. RE-P07/08은 피격/채집 이벤트 직접 전달·35/70% 재질 손상·4조건 낙하/fallback까지 수행, 실제 사용자 입력/KCC/Nav는 미수행. RE-P09는 격리 파일 목적지 정식 저장/로드와 runtime scene unload/reentry까지 수행, 정규 지역 왕복은 대기. RE-P10은36대상 cap/반환·반복snapshot과 카메라200m 문제 수정/재검증까지 수행, 장시간/실기 성능은 미수행이다. 상세 ID·통과/실패/미수행·사진·입력 방식은 [최종 보고서](../../output/ReactiveEnvironment/Live-20261113/REPORT.md)를 따른다.
+최종 MCP 판정: RE-P01/02는 실제 원본/LOD 비교와 명시적 표현 snapshot 비교까지 수행, 연속 바람·역광·미술 판단은 대기. RE-P03~06은 강수5회·차폐/열원6회·거리/바람/벽10회·실제 Terrain 양방향을 수행했다. RE-P07/08은 피격/채집 이벤트 직접 전달·35/70% 재질 손상·4조건 낙하/fallback까지 수행, 실제 사용자 입력/KCC/Nav는 미수행. RE-P09는 격리 파일 목적지 정식 저장/로드와 runtime scene unload/reentry까지 수행, 정규 지역 왕복은 대기. RE-P10은36대상 cap/반환·반복snapshot과 카메라200m 문제 수정/재검증까지 수행, 장시간/실기 성능은 미수행이다. 상세 ID·통과/실패/미수행·사진·입력 방식은 최종 보고서를 따른다.
 
 최종 Play 종료 중 PetManager.Despawn150 예외1건은 범위 밖 수명 문제로 기록했다. 환경 효과/임시 객체0 확인과 Console 전체 무오류 판정은 다르다. 상세 오류는 전용 보고서 참조.
 

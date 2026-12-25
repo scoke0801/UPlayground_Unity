@@ -34,9 +34,9 @@
 ### 자동 확인 결과
 
 - Unity 정상 컴파일 시작1794583706740 / 종료1794583739741 / Domain Reload 후1794583750107(ms epoch). 이후 MCP 후속 조회 성공, 최종 Console 오류0.
-- [EditMode 원본 결과](drop-item-scatter-tests.json): **22/22 통과**, 실패/건너뜀0, job 41fe11eb549949ae8e74cddd098448a2. 신규 [물리 배치 검사](../../Assets/02.Scripts/Editor/GroundDropPlacementTests.cs)6개 + 기존 모델/연결선8개 + 획득 원장8개.
+- EditMode 원본 결과: **22/22 통과**, 실패/건너뜀0, job 41fe11eb549949ae8e74cddd098448a2. 신규 [물리 배치 검사](../../Assets/02.Scripts/Editor/GroundDropPlacementTests.cs)6개 + 기존 모델/연결선8개 + 획득 원장8개.
 - 평지에서 시드16종×4개 신규 보상을 기존 미획득품에 추가해 중심 간격≥0.55m(부동소수 허용오차0.002m)와 최대반경을 검사했다. 폭0.2m 발판·3m 아래층·벽 차폐·60도 경사·바닥 없음·획득/다른 지역 제외도 검사했다.
-- [본편 모델 실측](drop-item-size-check.txt): 실제 SO의 정수100005·소검1001·상의201을 표시 경로로 생성한 Renderer bounds 긴 변 **0.38/0.38/0.3799999m**. 부유 높이0.35m·반경1.2m·간격0.55m도 실제 로드 확인. 확인용 GameObject는 finally에서 제거했다.
+- 본편 모델 실측: 실제 SO의 정수100005·소검1001·상의201을 표시 경로로 생성한 Renderer bounds 긴 변 **0.38/0.38/0.3799999m**. 부유 높이0.35m·반경1.2m·간격0.55m도 실제 로드 확인. 확인용 GameObject는 finally에서 제거했다.
 - 기존 GroundDropSettingsSO/GroundDropRepresentation의 작업 전 내용과 대조해 이전 사용자 변경을 유지했다. SO는 명시한 필드만 텍스트 수정했으며 Editor SaveAssets/일괄 재직렬화를 실행하지 않았다. 추가 자동 재직렬화 정리 대상 없음.
 - diff 공백 검사 통과. 기존 사용자 InitTestScene/meta 보존, 이 작업의 신규 임시 씬 파일 없음. 화면 캡처/미술 통과·사망→획득·펫 경로·실제 저장/로드 인수는 자동 검사에 포함하지 않았다.
 

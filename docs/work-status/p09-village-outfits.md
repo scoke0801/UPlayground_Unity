@@ -53,7 +53,7 @@ V09 전용 V09_Idle.anim에 추천 보정 6개 곡선을 적용했다. 프리셋
 
 - [마을 체형 6종](evidence/p09-village/Unity.jpg)과 Astra가 Blender MCP에서 촬영한 [기본 남녀](../../ArtSource/P09VillageOutfits/References/)를 기준으로 한다. 표시된 체형 한 종류를 기준으로 검증하며 다른 체형과의 호환성은 미확인이다. P09Village의 기존 의상에 노출 신체가 포함되어 기준 리그에서 체형별로 복원했다.
 - [개별 시안과 지시문](../../ArtSource/P09VillageOutfits/Concept/)은 같은 이름의 png와 txt로 보존한다. B 초안은 착용자 오류, 30 초안은 수염 오류. 07은 그림보다 복부가 넓은 Baker 원형을 유지한다.
-- [마을 조립](../../ArtSource/P09Village/assemble.csx)의 ExternalModelPrefab과 성별 NPC MotionSet 연결을 따른다. [Atelier 물리](../../ArtSource/P09Atelier/physics.csx)는 구조 참고용이다. ToggleMagicaClothStep은 컴포넌트를 생성하지 않는다. 착장마다 고정·가동 정점, 콜라이더, 계산 메시와 실제 움직임을 다시 확인한다.
+- 마을 조립의 ExternalModelPrefab과 성별 NPC MotionSet 연결을 따른다. Atelier 물리는 구조 참고용이다. ToggleMagicaClothStep은 컴포넌트를 생성하지 않는다. 착장마다 고정·가동 정점, 콜라이더, 계산 메시와 실제 움직임을 다시 확인한다.
 
 ## 시안 검토
 

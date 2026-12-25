@@ -56,13 +56,13 @@ CombatLogRecorder는 기본 off인 최대 256개 피해 결과 링버퍼와 Resu
 
 ## P0 반영·검증
 
-- [CSV 입력](../../Tools/ItemEconomy/P0Equipment.csv) 50행: 기존 장비 49종 수정, 101 신규 발급. 스탯 비어 있던 46종(방어구 39·지팡이 4·화살 3), 카타나 HP 0, 소검/대검 5, 상의 203 표기를 정리했다. [50행 변경 전후 표](item-economy-p0-changes.md).
+- [CSV 입력](../../Tools/ItemEconomy/P0Equipment.csv) 50행: 기존 장비 49종 수정, 101 신규 발급. 스탯 비어 있던 46종(방어구 39·지팡이 4·화살 3), 카타나 HP 0, 소검/대검 5, 상의 203 표기를 정리했다. 50행 변경 전후 표.
 - 생성기: [ItemEconomyEquipmentImport](../../Assets/02.Scripts/Editor/ItemEconomyEquipmentImport.cs). GUID 정확 일치 → path 정확 일치, ID 충돌 사전 거부, 중간 실패 시 Undo.RevertAllDownToGroup 전체 롤백. 지정 대상만 SaveAssetIfDirty, 도구 런처 등록 없음. 새 101은 ItemDatabase에 1회 등록.
 - 신규 발급: `101 모자_1`, `Assets/10.Datas/Item/Equipment/Head_001.asset`, GUID `51fabc50e34806d49ae94a71576299c3`. 기존 Head_002의 아이콘·장착 설정 복제. 별도 새 월드 모델은 만들지 않았다.
 - git 이력 dbc55640에서 소검/대검 5의 0.10/0.01 최초 추가 확인, 3d67f816은 같은 값의 Attribute 마이그레이션이다. 공격 특화 의도를 명시한 근거는 없어 10절 기본안 0.14/0.06 채택. 희귀도·실제 드랍 밴드 재배선은 후속 게이트 미통과로 미수행.
 - x04·x05 방어구 원본 값·ID·이름·GUID·meta 유지. `Head_012`는 기존 ID 111·모자_11이므로 재번호/개명하지 않았다. 모자 112 신규 발급은 P2에 남는다.
 - 재생성 50행 재적용 뒤 에셋/DB 파일 내용 동일 확인. 이후 원본에 없던 기본 필드(worldPrefab null, visualMode 0, 기본 랜덤 옵션 등)만 49종에서 제거해 자동 재직렬화 노이즈를 정리했다. 기존 수치나 사용자 변경 원복은 하지 않았다.
-- 최종 관련 EditMode **6/6 통과**, 실패·건너뜀 0. [테스트 결과](item-economy-tests.json), job `f2aacfb0dd21406187b05a5b896ee621`. 혼합 연산·Override·롤 공유·ID/DB/스탯 전수·잘못된 GUID 거부·실제 수치를 바꾼 뒤 중간 실패 롤백을 검사했다. Console 오류 0.
+- 최종 관련 EditMode **6/6 통과**, 실패·건너뜀 0. 테스트 결과, job `f2aacfb0dd21406187b05a5b896ee621`. 혼합 연산·Override·롤 공유·ID/DB/스탯 전수·잘못된 GUID 거부·실제 수치를 바꾼 뒤 중간 실패 롤백을 검사했다. Console 오류 0.
 
 ## P1 차단: 공통 보정 배율의 해가 없음
 

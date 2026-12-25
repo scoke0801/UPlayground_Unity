@@ -12,13 +12,13 @@ ImageGen으로 강변 조우 장면과 모델링 참고용 측면을 한 장에 
 
 ## 1차 외형 모델
 
-Astra 아티스트가 Blender MCP로 사암 껍데기의 나선과 올리브색 몸통을 모델링했다. Blender 모델 기준 폭 3.427m, 길이 7.677m, 높이 4.983m다. 메시 18개에 UV가 있으며 1차 모델의 삼각형 수는 58,604개였다. [편집 원본](../../Tools/ArtSource/GiantSnail/GiantSnail.blend) · [Unity 모델](../../Assets/08.Models/Characters/GiantSnail/GiantSnail.fbx) · [ImageGen 껍데기 알베도](../../Assets/08.Models/Characters/GiantSnail/Textures/shell_albedo.png)
+Astra 아티스트가 Blender MCP로 사암 껍데기의 나선과 올리브색 몸통을 모델링했다. Blender 모델 기준 폭 3.427m, 길이 7.677m, 높이 4.983m다. 메시 18개에 UV가 있으며 1차 모델의 삼각형 수는 58,604개였다. [편집 원본](../../Tools/ArtSource/GiantSnail/GiantSnail.blend) · [Unity 모델](../../Assets/08.Models/Characters/Runtime/Monster/GiantSnail/GiantSnail.fbx) · [ImageGen 껍데기 알베도](../../Assets/08.Models/Characters/Production/Monster/GiantSnail/Textures/shell_albedo.png)
 
 Unity Editor의 독립 프리뷰에서 모델을 인스턴스화해 렌더했다. 재질 9종, 껍데기 텍스처 연결, 눈이 +Z 쪽에 있는 것을 확인했다. 시안과 비교하면 몸통이 매끈하고 이끼가 둥근 알갱이처럼 보인다. 월드 조명과 플레이 거리에서의 인상은 사용자 확인 대기다. [Unity 화면](evidence/giant-snail/unity-preview.png) · [Blender 사선](evidence/giant-snail/blender-quarter.png) · [측면](evidence/giant-snail/blender-side.png) · [정면](evidence/giant-snail/blender-front.png) · [월드와 아트 위키](../wiki/world-art.md)
 
 ## 2차 외형 모델
 
-나선 골을 깊게 파고 바깥 돌층에 단차를 냈다. ImageGen으로 만든 균열과 성장띠를 껍데기에 입히고 이끼를 표면에 밀착시켰다. 눈꺼풀과 입선을 다듬고 발 가장자리에 체중이 실리는 굴곡을 넣었다. [편집 원본](../../Tools/ArtSource/GiantSnail/GiantSnail.blend) · [Unity FBX](../../Assets/08.Models/Characters/GiantSnail/GiantSnail.fbx) · [2차 사암 알베도](../../Assets/08.Models/Characters/GiantSnail/Textures/shell_albedo_v2.png)
+나선 골을 깊게 파고 바깥 돌층에 단차를 냈다. ImageGen으로 만든 균열과 성장띠를 껍데기에 입히고 이끼를 표면에 밀착시켰다. 눈꺼풀과 입선을 다듬고 발 가장자리에 체중이 실리는 굴곡을 넣었다. [편집 원본](../../Tools/ArtSource/GiantSnail/GiantSnail.blend) · [Unity FBX](../../Assets/08.Models/Characters/Runtime/Monster/GiantSnail/GiantSnail.fbx) · [2차 사암 알베도](../../Assets/08.Models/Characters/Runtime/Monster/GiantSnail/Textures/shell_albedo_v2.png)
 
 실측 폭 4.023m, 길이 7.663m, 높이 4.905m. 메시 22개, 삼각형 63,036개이며 모든 메시에 UV가 있다. Unity 재임포트 후 이전과 같은 카메라 방향과 조명에서 나선의 안쪽 골과 발의 눌린 윤곽을 비교했다. 옆에서 가까이 보면 눈자루와 머리가 만나는 경계가 일부 보인다. 월드 조명과 TPS 거리에서의 미술 인수는 사용자 확인 대기다. [Unity 전](evidence/giant-snail/unity-preview.png) · [Unity 후](evidence/giant-snail/unity-v2-preview.png) · [Blender 사선](evidence/giant-snail/blender-v2-quarter.png) · [정면](evidence/giant-snail/blender-v2-front.png) · [측면](evidence/giant-snail/blender-v2-side.png)
 
@@ -28,7 +28,7 @@ Unity Editor의 독립 프리뷰에서 모델을 인스턴스화해 렌더했다
 
 ## 애니메이션
 
-기존 외형을 스키닝하고 30fps 클립 7개를 제작했다. 눈자루 접합 작업이 반영된 최종 FBX를 재임포트해 Unity Generic 모델의 스킨 메시 20개를 확인하고, 이들이 참조하는 본 11개의 자세를 클립마다 매 프레임 샘플링했다. Move만 반복으로 설정했다. [리그·액션 원본](../../Tools/ArtSource/GiantSnail/GiantSnail.blend) · [클립 포함 FBX](../../Assets/08.Models/Characters/GiantSnail/GiantSnail.fbx)
+기존 외형을 스키닝하고 30fps 클립 7개를 제작했다. 눈자루 접합 작업이 반영된 최종 FBX를 재임포트해 Unity Generic 모델의 스킨 메시 20개를 확인하고, 이들이 참조하는 본 11개의 자세를 클립마다 매 프레임 샘플링했다. Move만 반복으로 설정했다. [리그·액션 원본](../../Tools/ArtSource/GiantSnail/GiantSnail.blend) · [클립 포함 FBX](../../Assets/08.Models/Characters/Runtime/Monster/GiantSnail/GiantSnail.fbx)
 
 | 클립 | 길이 | 동작과 타이밍 |
 |---|---:|---|

@@ -39,7 +39,7 @@
 - [FBX 왕복](../../ArtSource/Hanbok/FaceLab/Dew/roundtrip.json)에서 스킨 4개, 본 63개, 얼굴 키 14개, 치마 키 2개를 확인했다. 전신 150,338삼각형 중 얼굴 29,436개, 헤어와 장식 68,170개다. 키를 포함한 최대 좌표 오차는 0.000985 mm 이내, 선 두께 마스크 오차는 0이었다. 좌우 단면 1,825쌍의 깊이 차는 평균 0.0235 mm, 95백분위 0.0992 mm였다.
 - [변형 검사](../../ArtSource/Hanbok/FaceLab/Dew/audit.json)에서 표정 104표본의 피부와 얼굴 부품별 자기 교차, 기본 자세에서 헤어 개별 부품의 자기 교차와 면 뒤집힘, 목덜미에 추가한 가닥·장식과 얼굴 교차는 0건이다. 눈가 리본의 열린 모서리 192개와 다른 가닥·장식 사이의 겹침은 남아 있다. 부품 간 삼각형 중첩 74,483쌍을 개별 부품 자기 교차와 구분해 기록했다.
 - [머리·목 39자세](../../ArtSource/Hanbok/FaceLab/Dew/contact.json)와 [표정 240프레임](../../ArtSource/Hanbok/FaceLab/Dew/timeline.json)에서 헤어와 옷, 두피를 제외한 헤어와 몸의 교차가 없었다. 표정 영상의 피부 및 얼굴 부품별 자기 교차도 0건이다. [감은 눈 정면](../../ArtSource/Hanbok/FaceLab/Dew/Dew_ClosedLeft0.png)과 [75°](../../ArtSource/Hanbok/FaceLab/Dew/Dew_ClosedRight75.png) 등 양쪽 시선 6장에서 홍채나 반사점이 새지 않았다.
-- Unity 6000.3.21f1 [기본 7장](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Unity.txt) · [표정 12장](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Unity_Keys.txt) · [조명과 원근 6장](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Lighting.txt). Humanoid 유효, 양쪽 눈 본, lilToon 재질 3개, 키 16개의 정점 변화를 확인했다. [전용 FBX](../../Assets/08.Models/Characters/MaehwaDew/Maehwa.fbx)와 [임포트 설정](../../Assets/08.Models/Characters/MaehwaDew/Maehwa.fbx.meta), 재질·텍스처 및 메타를 포함해 15개 파일이 전달본과 일치한다. 세 로그와 모델의 FBX SHA-256은 `ff3c82e2799704bdbf58a1d7be8c73205e77922f14bffe94db4760dc668afc21`이다.
+- Unity 6000.3.21f1 [기본 7장](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Unity.txt) · [표정 12장](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Unity_Keys.txt) · [조명과 원근 6장](../../ArtSource/Hanbok/FaceLab/Dew/Dew_Lighting.txt). Humanoid 유효, 양쪽 눈 본, lilToon 재질 3개, 키 16개의 정점 변화를 확인했다. [전용 FBX](../../Assets/08.Models/Characters/Production/Player/Maehwa/MaehwaDew/Maehwa.fbx)와 [임포트 설정](../../Assets/08.Models/Characters/Production/Player/Maehwa/MaehwaDew/Maehwa.fbx.meta), 재질·텍스처 및 메타를 포함해 15개 파일이 전달본과 일치한다. 세 로그와 모델의 FBX SHA-256은 `ff3c82e2799704bdbf58a1d7be8c73205e77922f14bffe94db4760dc668afc21`이다.
 - 45차 중간 영상에서 의상과 장식이 검게 나온 구간은 폐기했다. 50차는 [회전 210프레임](../../ArtSource/Hanbok/FaceLab/Dew/Orbit.json)과 [표정 240프레임](../../ArtSource/Hanbok/FaceLab/Dew/Expression.json)을 따로 렌더했다. 두 영상 모두 1080×1080, 30fps로 인코딩·디코딩했다. 전 프레임의 검사 영역에서 검은 픽셀 비율은 0이었고, 각 포스터는 실제 0프레임과 일치한다.
 - 비교 사진·포스터 329장의 경로와 크기를 확인했다. Edge에서 원본과 압축 해제본을 각각 열어 화면 너비 390·940·1280·1380 px, 사진 모음 6종, 비교 모델 4종 × 표시 방식 3종 × 각도 13개, 확대와 단면, 영상 이동 21개와 이전 프레임 순환을 검사했다. 50차 ZIP 안의 파일 767개는 압축 해제 후에도 해시가 일치했다. 하네스 자체 검사 44개도 통과했다.
 
@@ -51,7 +51,7 @@
 ### 사용자 테스트 대기
 
 1. 정면의 볼과 눈 비율, 좌우 45~90°에서의 코와 입술, 턱선, 표정 인상을 검수한다. 영상에서 눈이 닫히는 프레임은 0부터 세어 16·42·96·167·219다.
-2. [얼굴](../../Assets/08.Models/Characters/MaehwaDew/Silk_Portrait.mat)과 [헤어](../../Assets/08.Models/Characters/MaehwaDew/Dew_Hair.mat)는 깊이 프라이밍 환경에서 선이 보이도록 불투명 블렌딩과 깊이 쓰기를 유지한 채 렌더 큐 2501을 사용한다. 실제 게임 카메라에서 깊이 기반 효과와 겹침 순서, TPS 거리와 역광에서의 가독성을 확인한다.
+2. [얼굴](../../Assets/08.Models/Characters/Production/Player/Maehwa/MaehwaDew/Silk_Portrait.mat)과 [헤어](../../Assets/08.Models/Characters/Production/Player/Maehwa/MaehwaDew/Dew_Hair.mat)는 깊이 프라이밍 환경에서 선이 보이도록 불투명 블렌딩과 깊이 쓰기를 유지한 채 렌더 큐 2501을 사용한다. 실제 게임 카메라에서 깊이 기반 효과와 겹침 순서, TPS 거리와 역광에서의 가독성을 확인한다.
 3. 달리기·회전·급정지 시 머리와 옷의 접촉, 치마 변형의 음영, 자동 표정·헤어 물리·LOD와 성능은 미검증이다. Player·Addressables 빌드는 실행하지 않았다.
 
 ### 이전 Dew 작업
@@ -64,7 +64,7 @@
 
 ## 이전 Pearl
 
-[Pearl 측면 비교](../../ArtSource/Hanbok/FaceLab/Pearl/Compare.html) · [Blender](../../ArtSource/Hanbok/FaceLab/Pearl/Maehwa.blend) · [Unity 모델](../../Assets/08.Models/Characters/MaehwaPearl/Maehwa.fbx) · [전달 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Pearl.zip)
+[Pearl 측면 비교](../../ArtSource/Hanbok/FaceLab/Pearl/Compare.html) · [Blender](../../ArtSource/Hanbok/FaceLab/Pearl/Maehwa.blend) · [Unity 모델](../../Assets/08.Models/Characters/Production/Player/Maehwa/MaehwaPearl/Maehwa.fbx) · 전달 ZIP(정리됨)
 
 Silk를 보존하고 측면 원화와 기존 레퍼런스 촬영본을 기준으로 코끝과 인중, 입술 아래와 턱의 곡선을 수정했다. 관자놀이의 머리카락을 뒤로 보내 양쪽 측면에서 눈이 드러난다. 입을 벌릴 때 떠 있던 입술 빛점과 입 안쪽 색면의 깊이도 보정했다. Blender에서 동일한 정사영 카메라로 7개 각도와 3개 표시 방식을 비교하고 표정 사진 6장을 남겼다.
 
@@ -76,7 +76,7 @@ Unity에 별도 임포트했다. 기존 프리팹은 변경하지 않았다. 당
 
 ## 이전 Silk
 
-[Silk 비교와 표정](../../ArtSource/Hanbok/FaceLab/Silk/Compare.html) · [표정 영상](../../ArtSource/Hanbok/FaceLab/Silk/Portrait.mp4) · [전신 Blender](../../ArtSource/Hanbok/FaceLab/Silk/Maehwa.blend) · [Unity 모델](../../Assets/08.Models/Characters/MaehwaSilk/Maehwa.fbx) · [전달 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Silk.zip)
+[Silk 비교와 표정](../../ArtSource/Hanbok/FaceLab/Silk/Compare.html) · [표정 영상](../../ArtSource/Hanbok/FaceLab/Silk/Portrait.mp4) · [전신 Blender](../../ArtSource/Hanbok/FaceLab/Silk/Maehwa.blend) · [Unity 모델](../../Assets/08.Models/Characters/Production/Player/Maehwa/MaehwaSilk/Maehwa.fbx) · 전달 ZIP(정리됨)
 
 기존 Arc와 전신을 별도로 보존했다. Silk에서 앞머리를 비대칭 곡선으로 교체하고, 얼굴·눈·헤어의 색상과 음영을 2048² 텍스처에 통합했다. 목 아래의 그늘은 2496² 의상 텍스처에 구웠다. 얼굴과 몸통은 별도 스킨 메시로 겹쳐 연결했다. 눈 회전축을 새 얼굴에 맞추고 홍채에 눈과 머리 본 웨이트를 분배했다. 최초 회전 검수에서 사라졌던 한쪽 홍채를 수정하고 좌우 9도와 상하 7도, 고개 회전에서 다시 확인했다.
 
@@ -90,7 +90,7 @@ Unity 정면과 사선에서 앞머리 가는 결에 밝은 점선이 일부 보
 
 ## 이전 Arc
 
-[Arc 전후 비교](../../ArtSource/Hanbok/FaceLab/Arc/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Arc/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/Arc/FaceOnly.blend) · [ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Arc.zip)
+[Arc 전후 비교](../../ArtSource/Hanbok/FaceLab/Arc/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Arc/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/Arc/FaceOnly.blend) · ZIP(정리됨)
 
 사용자가 지적한 Petal 정면과 양쪽 사선의 찌그러짐을 다시 확인했다. Nenmir와 Bokusei의 얼굴 단면을 두상 높이에 맞춰 측정하고, 매화의 눈 아래와 볼이 과하게 앞으로 나온 부분을 줄였다. 위아래 눈꺼풀 띠의 중앙 단면 정점 9개씩을 평균했다. 아래쪽이 위보다 5.0mm 앞에 있던 상태에서 1.5mm 뒤로 이동한 상태로 바뀌었다. 이마와 턱 외곽을 부분 평활하고 사선에서 홍채를 가리던 앞머리를 올렸다. 옆머리와 눈꼬리가 겹쳐 보이는 각도는 남아 있다.
 
@@ -100,7 +100,7 @@ Unity 정면과 사선에서 앞머리 가는 결에 밝은 점선이 일부 보
 
 ## 이전 Petal
 
-[Petal 비교 페이지](../../ArtSource/Hanbok/FaceLab/Petal/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Petal/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/Petal/FaceOnly.blend) · [전달 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_Petal.zip)
+[Petal 비교 페이지](../../ArtSource/Hanbok/FaceLab/Petal/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Petal/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/Petal/FaceOnly.blend) · 전달 ZIP(정리됨)
 
 Blender 5.2.2에서 [아린](../../ArtSource/Hanbok/FaceLab/Petal/Nenmir_WithHair_front.png)과 [라온](../../ArtSource/Hanbok/FaceLab/Petal/Bokusei_WithHair_front.png)의 실제 FBX에 기본 얼굴·헤어 색상과 투명도 맵을 연결해 16장을 촬영했다. 정사영 범위는 각 두상 높이의 1.2배이며 턱끝을 화면 높이 90%에 맞췄다. 구매 모델은 정수리와 뒤통수 일부가 열린 구조다. 원본 메시와 텍스처는 전달본에 포함하지 않았다. Unity의 lilToon 조명과 투명도 표현은 재현하지 않았다.
 
@@ -112,7 +112,7 @@ Blender 5.2.2에서 [아린](../../ArtSource/Hanbok/FaceLab/Petal/Nenmir_WithHai
 
 ## 이전 Bloom C++
 
-[Bloom C++ 비교](../../ArtSource/Hanbok/FaceLab/BloomCpp/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/BloomCpp/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/BloomCpp/FaceOnly.blend) · [소스 포함 ZIP](../../ArtSource/Hanbok/Maehwa_FaceLab_BloomCpp.zip)
+[Bloom C++ 비교](../../ArtSource/Hanbok/FaceLab/BloomCpp/Compare.html) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/BloomCpp/WithHair.blend) · [얼굴 단독](../../ArtSource/Hanbok/FaceLab/BloomCpp/FaceOnly.blend) · 소스 포함 ZIP(정리됨)
 
 기존 Bloom을 보존한 별도 정지 조형안이다. Blender에서 MB_Nenmir.fbx와 Bokusei.fbx의 Body 기본 자세를 읽고 턱끝에서 두상 높이의 2~35%까지 3% 간격으로 수평 단면을 측정했다. 월드 Y가 두상 높이의 −12%보다 작은 교차점에서 최대 절대 X를 구했다. 높이 14%에서 반폭은 두상 높이 대비 Bloom 21.91%, Nenmir 26.74%, Bokusei 23.91%, 보정본 23.92%다. 원본 얼굴 색상 텍스처의 눈 밑 혈색과 홍채 명암을 참고했다. 구매 메시와 텍스처는 복사하지 않았다.
 
@@ -122,7 +122,7 @@ Blender 5.2.2에서 [아린](../../ArtSource/Hanbok/FaceLab/Petal/Nenmir_WithHai
 
 ## 이전 Bloom
 
-[Bloom 전후 비교](../../ArtSource/Hanbok/FaceLab/Bloom/Compare.html) · [얼굴](../../ArtSource/Hanbok/FaceLab/Bloom/FaceOnly.blend) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Bloom/WithHair.blend) · [전달 압축본](../../ArtSource/Hanbok/Maehwa_FaceLab_Bloom.zip)
+[Bloom 전후 비교](../../ArtSource/Hanbok/FaceLab/Bloom/Compare.html) · [얼굴](../../ArtSource/Hanbok/FaceLab/Bloom/FaceOnly.blend) · [헤어 결합](../../ArtSource/Hanbok/FaceLab/Bloom/WithHair.blend) · 전달 압축본(정리됨)
 
 기존 선정안에서 분리한 Blender 정지 조형 개선본이다. 정면과 양쪽 45도에서 시선과 표정, 측면에서 입술과 턱선을 사용자 검수 대기 중이다. 전신·목 접합, 표정 리그, 신규 UV, Unity 적용 및 플레이는 미수행이다. 아래 기존 선정안의 기록은 원본 기준이다.
 

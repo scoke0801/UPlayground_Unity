@@ -2,7 +2,7 @@
 
 작성일: 2026-11-07 · 상태: 구현 전 설계
 
-다른 세션에서 순서대로 실행할 요청문은 [단계별 구현 요청 프롬프트](../../requests/NPC_LIFE_AI_IMPLEMENTATION_PROMPTS.md)를 사용한다.
+다른 세션에서 순서대로 실행할 요청문은 단계별 구현 요청 프롬프트를 사용한다.
 
 주민이 시간과 장소에 맞는 일을 하고, 다른 사람과 짧게 교류하며, 주변 상황에 반응한 뒤 자기 생활로 돌아가게 한다. 플레이어가 한 주민을 잠시 관찰했을 때 **어디로 가는지, 왜 멈췄는지, 무엇 때문에 행동이 바뀌었는지**를 화면에서 이해할 수 있어야 한다.
 
@@ -263,8 +263,8 @@ B의 대표 작업자는 현장 조사에서 실제 도구·작업 대상·접�
 ## 13. 관련 문서
 
 - [생활 공간 확장 기획](../world-art/lake-of-life-world/LAKE_OF_LIFE_LIVING_WORLD_PLAN.md): 공간·서사·일회성 생활 도움의 상위 범위.
-- [NPC 생활 행동 인계](../../../../docs/work-status/living-world/C_NPC_HANDOFF.md): 기존 예약·중단·시간대 일과 계약.
-- [생활 모션 인계](../../../../docs/work-status/living-world/E_MOTION_HANDOFF.md): 후속 운반/작업 구현과 실제 접점·보호점 보류 항목.
+- NPC 생활 행동 인계: 기존 예약·중단·시간대 일과 계약.
+- 생활 모션 인계: 후속 운반/작업 구현과 실제 접점·보호점 보류 항목.
 - [본편 통합 기록](../../../../docs/work-status/living-world/I_INTEGRATION.md): 당시 통합 상태. 현재 활성 상태는 재조사 대상.
 - 일반 주민 배치 연결 검수(문서 삭제됨): 로더·GUID·원본/통합 월드 연결.
 - [콘텐츠 저작 지침](../../guide/CONTENT_SYSTEM_AUTHORING_GUIDE.md), [코드 저작 지침](../../guide/CODE_AUTHORING_GUIDE.md), [테스트 지침](../../guide/TEST_VALIDATION_GUIDE.md).

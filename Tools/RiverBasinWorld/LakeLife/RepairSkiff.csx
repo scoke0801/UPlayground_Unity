@@ -1,0 +1,15 @@
+var pier=GameObject.Find("RiverBasin · 호수 마을 공동 부두").transform;
+var hull=GameObject.Find("어부집 목선 · 서안 수선 자리");
+if(!hull||!pier||pier.Find("수선용 나룻배"))throw new Exception("수선선 확인");
+var plant=UnityEngine.Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).First(r=>r.name=="SM_Farm_Reed_Bush_01_LOD0"&&Vector3.Distance(r.transform.parent.position,new Vector3(2470.3f,23.48f,1065.4f))<.3f).transform.parent;
+var terrain=Terrain.activeTerrains.First(x=>x.name=="Terrain_4_2"||x.GetComponent<TerrainCollider>().name=="Terrain_4_2");
+var dest=new Vector3(2471.6f,0,1061.72f);
+dest.y=terrain.SampleHeight(dest)+terrain.transform.position.y-.06f;
+var skiff=pier.Find("Harbor_FishingSkiff");
+var clone=UnityEngine.Object.Instantiate(skiff,pier);clone.name="수선용 나룻배";
+Undo.RegisterCreatedObjectUndo(clone.gameObject,"수선용 나룻배 교체");
+clone.SetPositionAndRotation(new Vector3(2473.6f,23.9f,1068.72f),Quaternion.Euler(0,90,0));clone.localScale=Vector3.one*.445f;
+Undo.RecordObject(hull,"기존 수리선 보존");hull.SetActive(false);
+Undo.RecordObject(plant,"갈대 이설");plant.position=dest;PrefabUtility.RecordPrefabInstancePropertyModifications(plant);
+Physics.SyncTransforms();
+return dest.ToString();

@@ -1,0 +1,12 @@
+if(scene.isDirty||Application.isPlaying||scene.name!="RiverBasin4km")throw new Exception("편집 상태 확인");
+var f=GameObject.Find("손질과 준비 05_02").transform.GetChild(0).GetComponent<MeshFilter>();
+string dir="Assets/WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Authoring/LakeNext/";
+var m=AssetDatabase.LoadAssetAtPath<Mesh>(dir+"Workshop/Interior_Bucket.asset");
+var mat=AssetDatabase.LoadAssetAtPath<Material>(dir+"Workshop/Workshop.mat");
+if(f.sharedMesh==m)return "이미 교체";
+if(!m||!mat||AssetDatabase.GetAssetPath(f.sharedMesh)!=dir+"Pail.asset")throw new Exception("양동이 원본 확인");
+var rend=f.GetComponent<MeshRenderer>();
+Undo.RecordObjects(new UnityEngine.Object[]{f,rend,f.gameObject},"손질대 양동이 교체");
+f.sharedMesh=m;rend.sharedMaterial=mat;f.name="LakeCraft_WorkPail";
+UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+return rend.bounds.ToString();

@@ -1,6 +1,6 @@
 # 프로젝트 검증 도구
 
-공통 작업 절차·아트 인수 조건·검증 준비표는 [프로젝트 하네스](Harness/README.md)를 따른다. 준비표는 문서/검사 제안이며 자동 완료 판정이 아니다.
+산출물 정리와 아트 인수 조건은 [작업 하네스](Harness/README.md)에 있다.
 
 `Validate-Project.ps1`은 Unity 프로젝트의 컴파일과 자동 테스트를 같은 순서로 반복 실행하는 Windows용 진입점이다. 결과 XML과 Unity 로그는 Git 비추적 경로인 `Temp/ProjectValidation/`에 저장한다.
 

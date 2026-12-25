@@ -1,0 +1,10 @@
+var stem=UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Single(a=>a.name=="PF_Farm_Reed_Bush_01"&&Vector3.Distance(a.position,new Vector3(2471.6f,23.44f,1061.72f))<.1f);
+var source=PrefabUtility.GetCorrespondingObjectFromSource(stem.gameObject);
+if(!source||!PrefabUtility.IsAnyPrefabInstanceRoot(stem.gameObject))throw new Exception("식생 원본 확인");
+var instance=(GameObject)PrefabUtility.InstantiatePrefab(source,stem.parent);
+Undo.RegisterCreatedObjectUndo(instance,"수변 갈대 교체");
+instance.transform.SetPositionAndRotation(stem.position,stem.rotation);
+instance.transform.localScale=stem.localScale;
+PrefabUtility.RecordPrefabInstancePropertyModifications(instance.transform);
+Undo.DestroyObjectImmediate(stem.gameObject);
+return instance.transform.position.ToString();

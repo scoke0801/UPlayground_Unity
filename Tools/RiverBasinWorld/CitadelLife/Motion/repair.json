@@ -1,0 +1,61 @@
+{
+  "source": "Assets/03.Prefabs/LivingWorld/NPC/YeonmokRoutine.prefab",
+  "avatarGuid": "e5da2379dc44b4e4d9a3b9a9eac5e5b9",
+  "motion": {
+    "guid": "006d5165546226047830f4a8b9a510c0",
+    "path": "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/LivingWorld/LW_Repair_P09R3.asset"
+  },
+  "endMotion": {
+    "guid": "0289fbb86acf7da4c9ee3d692c13f719",
+    "path": "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/LivingWorld/LW_RepairEnd_P09R3.asset"
+  },
+  "alignment": {
+    "guid": "780e8f13e24d47fe9e5d4b6de04fdc77",
+    "path": "Assets/10.Datas/NpcLife/Profiles/RepairWorkAlignment.asset"
+  },
+  "prop": {
+    "guid": "3d442d9dcb0a6714b881986ee7043af3",
+    "path": "Assets/03.Prefabs/LivingWorld/Props/LW_Hammer_P09R3.prefab"
+  },
+  "localPosition": {
+    "x": 0.1996071,
+    "y": 0.9186262,
+    "z": 0.36897552
+  },
+  "localRotation": {
+    "x": 0.5231334,
+    "y": -0.5231333,
+    "z": 0.47574317,
+    "w": -0.47574311
+  },
+  "localScale": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+  },
+  "takeSeconds": 0.8,
+  "placeSeconds": 1.2,
+  "clips": [
+    {
+      "guid": "3d4167db4a4aca446a636fa5276cfcf2",
+      "path": "Assets/07.Animations/LivingWorld/NPC/P09RepairR3/P09_LW_RepairStart_R3.anim",
+      "fps": 30,
+      "duration": 2,
+      "contactFrame": 24
+    },
+    {
+      "guid": "eab84750e8f206d44be43b639afeddb1",
+      "path": "Assets/07.Animations/LivingWorld/NPC/P09RepairR3/P09_LW_RepairLoop_R3.anim",
+      "fps": 30,
+      "duration": 2,
+      "contactFrame": null
+    },
+    {
+      "guid": "f153b8d5383947e4b8eed66d3bcce79a",
+      "path": "Assets/07.Animations/LivingWorld/NPC/P09RepairR3/P09_LW_RepairEnd_R3.anim",
+      "fps": 30,
+      "duration": 2,
+      "contactFrame": 36
+    }
+  ]
+}

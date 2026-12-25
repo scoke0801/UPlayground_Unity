@@ -1,0 +1,59 @@
+{
+  "meshes": {
+    "COL_TeaGarden": {
+      "tris": 204
+    },
+    "Lime_TeaGarden_LOD0": {
+      "tris": 28,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "Lime_TeaGarden_LOD1": {
+      "tris": 12,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "Lime_TeaGarden_LOD2": {
+      "tris": 12,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "VIS_TeaGarden_LOD0": {
+      "tris": 42316,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    },
+    "VIS_TeaGarden_LOD1": {
+      "tris": 12724,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    },
+    "VIS_TeaGarden_LOD2": {
+      "tris": 2820,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    }
+  },
+  "points": {
+    "Entry": [
+      0.0,
+      -2.859999895095825,
+      0.019999999552965164
+    ]
+  },
+  "rays": 514,
+  "blocked": [],
+  "originalPavilionTriangles": 1932
+}

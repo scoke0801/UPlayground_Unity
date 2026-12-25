@@ -1,0 +1,85 @@
+{
+  "meshes": {
+    "COL_Jail": {
+      "tris": 396
+    },
+    "Lime_Jail_LOD0": {
+      "tris": 448,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "Lime_Jail_LOD1": {
+      "tris": 192,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "Lime_Jail_LOD2": {
+      "tris": 192,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Jail_LOD0": {
+      "tris": 98788,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Jail_LOD1": {
+      "tris": 30768,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Jail_LOD2": {
+      "tris": 10408,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    }
+  },
+  "points": {
+    "Entry": [
+      0.0,
+      -6.480000019073486,
+      0.019999999552965164
+    ],
+    "GuardPoint": [
+      2.259999990463257,
+      -3.5999999046325684,
+      0.0
+    ],
+    "Prisoner_01": [
+      -4.449999809265137,
+      3.950000047683716,
+      0.07999999821186066
+    ],
+    "Prisoner_02": [
+      0.0,
+      3.950000047683716,
+      0.07999999821186066
+    ],
+    "Prisoner_03": [
+      4.449999809265137,
+      3.950000047683716,
+      0.07999999821186066
+    ],
+    "YardPoint": [
+      -2.0999999046325684,
+      -3.299999952316284,
+      0.0
+    ]
+  },
+  "rays": 1064,
+  "blocked": [],
+  "cellBars": 3,
+  "originalPointsEqual": true
+}

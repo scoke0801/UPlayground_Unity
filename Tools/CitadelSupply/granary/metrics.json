@@ -1,0 +1,165 @@
+{
+  "Granary": {
+    "entry": [
+      -2.809999942779541,
+      -2.0999999046325684,
+      0.019999999552965164
+    ],
+    "lod": {
+      "Lime_Granary_LOD0": {
+        "triangles": 616,
+        "flatUV": 0,
+        "materials": [
+          "Guild_Plaster"
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "loadingLaneRays": 4440
+      },
+      "Lime_Granary_LOD1": {
+        "triangles": 264,
+        "flatUV": 0,
+        "materials": [
+          "Guild_Plaster"
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "loadingLaneRays": 4440
+      },
+      "Lime_Granary_LOD2": {
+        "triangles": 264,
+        "flatUV": 0,
+        "materials": [
+          "Guild_Plaster"
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "loadingLaneRays": 4440
+      },
+      "VIS_Granary_LOD0": {
+        "triangles": 96456,
+        "flatUV": 0,
+        "materials": [
+          "Supply"
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "loadingLaneRays": 4440
+      },
+      "VIS_Granary_LOD1": {
+        "triangles": 32540,
+        "flatUV": 0,
+        "materials": [
+          "Supply"
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "loadingLaneRays": 4440
+      },
+      "VIS_Granary_LOD2": {
+        "triangles": 9116,
+        "flatUV": 0,
+        "materials": [
+          "Supply"
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "loadingLaneRays": 4440
+      }
+    },
+    "collision": 468,
+    "clearVerticalRays": 306,
+    "loadingLane": {
+      "width_m": 1.95,
+      "collisionRays": 4440
+    }
+  },
+  "RB_Granary": {
+    "entry": [
+      -2.809999942779541,
+      -2.0999999046325684,
+      0.019999999552965164
+    ],
+    "lod": {
+      "VIS_Grain_Linen": {
+        "triangles": 6852
+      },
+      "VIS_Grain_Oak": {
+        "triangles": 7160
+      },
+      "VIS_Grain_Timber": {
+        "triangles": 596
+      },
+      "VIS_GranaryRoof_Brass": {
+        "triangles": 168
+      },
+      "VIS_GranaryRoof_Cinnabar": {
+        "triangles": 16680
+      },
+      "VIS_GranaryRoof_Linen": {
+        "triangles": 872
+      },
+      "VIS_GranaryRoof_Timber": {
+        "triangles": 10934
+      },
+      "VIS_GranaryShell_Ink": {
+        "triangles": 24
+      },
+      "VIS_GranaryShell_Oak": {
+        "triangles": 724
+      },
+      "VIS_GranaryShell_Plaster": {
+        "triangles": 72
+      },
+      "VIS_GranaryShell_Stone": {
+        "triangles": 300
+      },
+      "VIS_GranaryShell_Timber": {
+        "triangles": 5528
+      },
+      "VIS_LoadBayRoof_Brass": {
+        "triangles": 168
+      },
+      "VIS_LoadBayRoof_Cinnabar": {
+        "triangles": 11968
+      },
+      "VIS_LoadBayRoof_Linen": {
+        "triangles": 872
+      },
+      "VIS_LoadBayRoof_Timber": {
+        "triangles": 10874
+      },
+      "VIS_LoadBayShell_Oak": {
+        "triangles": 44
+      },
+      "VIS_LoadBayShell_Plaster": {
+        "triangles": 36
+      },
+      "VIS_LoadBayShell_Stone": {
+        "triangles": 300
+      },
+      "VIS_LoadBayShell_Timber": {
+        "triangles": 3992
+      }
+    },
+    "collision": 1228
+  }
+}

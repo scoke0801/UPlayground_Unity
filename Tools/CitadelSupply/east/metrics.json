@@ -1,0 +1,284 @@
+{
+  "WashCourt": {
+    "lod": [
+      45732,
+      17328,
+      6576
+    ],
+    "COL_WashCourt": {
+      "triangles": 348,
+      "size": [
+        10.985000610351562,
+        4.913000106811523,
+        7.930999755859375
+      ],
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Entry": [
+      -2.1500000953674316,
+      -1.0199999809265137,
+      0.019999999552965164
+    ],
+    "Lime_WashCourt_LOD0": {
+      "triangles": 84,
+      "size": [
+        5.26200008392334,
+        3.0299999713897705,
+        4.880000114440918
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Lime_WashCourt_LOD1": {
+      "triangles": 36,
+      "size": [
+        5.26200008392334,
+        3.0299999713897705,
+        4.880000114440918
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Lime_WashCourt_LOD2": {
+      "triangles": 36,
+      "size": [
+        5.26200008392334,
+        3.0299999713897705,
+        4.880000114440918
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_WashCourt_LOD0": {
+      "triangles": 45648,
+      "size": [
+        11.087499618530273,
+        5.803999900817871,
+        8.02959156036377
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_WashCourt_LOD1": {
+      "triangles": 17292,
+      "size": [
+        11.079500198364258,
+        5.803999900817871,
+        8.01041316986084
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_WashCourt_LOD2": {
+      "triangles": 6540,
+      "size": [
+        11.079500198364258,
+        5.803999900817871,
+        8.01656436920166
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    }
+  },
+  "WorkShed": {
+    "lod": [
+      41396,
+      14932,
+      4036
+    ],
+    "COL_WorkShed": {
+      "triangles": 192,
+      "size": [
+        7.058000087738037,
+        4.874000072479248,
+        4.94350004196167
+      ],
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Entry": [
+      0.25999999046325684,
+      -1.4500000476837158,
+      0.019999999552965164
+    ],
+    "Lime_WorkShed_LOD0": {
+      "triangles": 84,
+      "size": [
+        6.122000217437744,
+        3.1500000953674316,
+        3.5899999141693115
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Lime_WorkShed_LOD1": {
+      "triangles": 36,
+      "size": [
+        6.122000217437744,
+        3.1500000953674316,
+        3.5899999141693115
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Lime_WorkShed_LOD2": {
+      "triangles": 36,
+      "size": [
+        6.122000217437744,
+        3.1500000953674316,
+        3.5899999141693115
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_WorkShed_LOD0": {
+      "triangles": 41312,
+      "size": [
+        7.255000114440918,
+        5.764999866485596,
+        4.973107814788818
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_WorkShed_LOD1": {
+      "triangles": 14896,
+      "size": [
+        7.23900032043457,
+        5.764999866485596,
+        4.965119361877441
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_WorkShed_LOD2": {
+      "triangles": 4000,
+      "size": [
+        7.23900032043457,
+        5.764999866485596,
+        4.570317268371582
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    }
+  },
+  "MarketArcade": {
+    "lod": [
+      64068,
+      24824,
+      4864
+    ],
+    "COL_MarketArcade": {
+      "triangles": 204,
+      "size": [
+        7.705999851226807,
+        4.309000015258789,
+        4.297999858856201
+      ],
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Entry": [
+      0.0,
+      -1.6299999952316284,
+      0.019999999552965164
+    ],
+    "Lime_MarketArcade_LOD0": {
+      "triangles": 84,
+      "size": [
+        6.881999969482422,
+        2.940000057220459,
+        3.380000114440918
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Lime_MarketArcade_LOD1": {
+      "triangles": 36,
+      "size": [
+        6.881999969482422,
+        2.940000057220459,
+        3.380000114440918
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "Lime_MarketArcade_LOD2": {
+      "triangles": 36,
+      "size": [
+        6.881999969482422,
+        2.940000057220459,
+        3.380000114440918
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_MarketArcade_LOD0": {
+      "triangles": 63984,
+      "size": [
+        7.9029998779296875,
+        5.199999809265137,
+        4.706788063049316
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_MarketArcade_LOD1": {
+      "triangles": 24788,
+      "size": [
+        7.88700008392334,
+        5.199999809265137,
+        4.6957902908325195
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    },
+    "VIS_MarketArcade_LOD2": {
+      "triangles": 4828,
+      "size": [
+        7.88700008392334,
+        5.199999809265137,
+        4.701385974884033
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 2929
+    }
+  }
+}

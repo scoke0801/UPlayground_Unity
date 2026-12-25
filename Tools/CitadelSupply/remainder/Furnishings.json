@@ -1,0 +1,317 @@
+{
+  "VIS_ClothShop_Linen_LOD0": {
+    "tris": 18052,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_ClothShop_Linen_LOD1": {
+    "tris": 5396,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_ClothShop_Linen_LOD2": {
+    "tris": 1988,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardFarm_Clay_LOD0": {
+    "tris": 5324,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardFarm_Clay_LOD1": {
+    "tris": 2156,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardFarm_Clay_LOD2": {
+    "tris": 580,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardFarm_Linen_LOD0": {
+    "tris": 2320,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardFarm_Linen_LOD1": {
+    "tris": 1088,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardFarm_Linen_LOD2": {
+    "tris": 704,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CropShelter_Clay_LOD0": {
+    "tris": 5324,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CropShelter_Clay_LOD1": {
+    "tris": 2156,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CropShelter_Clay_LOD2": {
+    "tris": 580,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_DyeHouse_Clay_LOD0": {
+    "tris": 5324,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_DyeHouse_Clay_LOD1": {
+    "tris": 2156,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_DyeHouse_Clay_LOD2": {
+    "tris": 580,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Forge_Linen_LOD0": {
+    "tris": 1176,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Forge_Linen_LOD1": {
+    "tris": 808,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Forge_Linen_LOD2": {
+    "tris": 616,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Granary_Clay_LOD0": {
+    "tris": 9796,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Granary_Clay_LOD1": {
+    "tris": 3844,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Granary_Clay_LOD2": {
+    "tris": 932,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Granary_Linen_LOD0": {
+    "tris": 1176,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Granary_Linen_LOD1": {
+    "tris": 808,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_Granary_Linen_LOD2": {
+    "tris": 616,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_PorchFarm_Clay_LOD0": {
+    "tris": 5324,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_PorchFarm_Clay_LOD1": {
+    "tris": 2156,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_PorchFarm_Clay_LOD2": {
+    "tris": 580,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_PorchFarm_Linen_LOD0": {
+    "tris": 2892,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_PorchFarm_Linen_LOD1": {
+    "tris": 1228,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_PorchFarm_Linen_LOD2": {
+    "tris": 748,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_RowWorkshops_Linen_LOD0": {
+    "tris": 18052,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_RowWorkshops_Linen_LOD1": {
+    "tris": 5396,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_RowWorkshops_Linen_LOD2": {
+    "tris": 1988,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TeaInn_Clay_LOD0": {
+    "tris": 13416,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TeaInn_Clay_LOD1": {
+    "tris": 5064,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TeaInn_Clay_LOD2": {
+    "tris": 1056,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TeaInn_Linen_LOD0": {
+    "tris": 3496,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TeaInn_Linen_LOD1": {
+    "tris": 1896,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TeaInn_Linen_LOD2": {
+    "tris": 1320,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TimberCottage_Clay_LOD0": {
+    "tris": 5324,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TimberCottage_Clay_LOD1": {
+    "tris": 2156,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TimberCottage_Clay_LOD2": {
+    "tris": 580,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TimberCottage_Linen_LOD0": {
+    "tris": 3340,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TimberCottage_Linen_LOD1": {
+    "tris": 1420,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_TimberCottage_Linen_LOD2": {
+    "tris": 940,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  }
+}

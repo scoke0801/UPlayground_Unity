@@ -1,0 +1,54 @@
+{
+  "COL_OuterHome": {
+    "tris": 468
+  },
+  "Entry": [
+    -0.9700000286102295,
+    -4.920000076293945,
+    0.019999999552965164
+  ],
+  "Lime_OuterHome_LOD0": {
+    "tris": 616,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "Lime_OuterHome_LOD1": {
+    "tris": 264,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "Lime_OuterHome_LOD2": {
+    "tris": 264,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "VIS_OuterHome_LOD0": {
+    "tris": 91116,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_OuterHome_LOD1": {
+    "tris": 29336,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_OuterHome_LOD2": {
+    "tris": 9256,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "rays": 1010,
+  "blocked": []
+}

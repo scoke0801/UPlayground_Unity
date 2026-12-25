@@ -1,0 +1,59 @@
+{
+  "meshes": {
+    "COL_Bakehouse": {
+      "tris": 240
+    },
+    "Lime_Bakehouse_LOD0": {
+      "tris": 448,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "Lime_Bakehouse_LOD1": {
+      "tris": 192,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "Lime_Bakehouse_LOD2": {
+      "tris": 192,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Bakehouse_LOD0": {
+      "tris": 51052,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Bakehouse_LOD1": {
+      "tris": 16384,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Bakehouse_LOD2": {
+      "tris": 5324,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    }
+  },
+  "points": {
+    "Entry": [
+      -1.6299999952316284,
+      -1.940000057220459,
+      0.019999999552965164
+    ]
+  },
+  "rays": 514,
+  "blocked": [],
+  "originalPointsEqual": true
+}

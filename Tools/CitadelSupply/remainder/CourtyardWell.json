@@ -1,0 +1,52 @@
+{
+  "COL_CourtyardWell": {
+    "tris": 48
+  },
+  "Entry": [
+    0.0,
+    -1.7699999809265137,
+    0.019999999552965164
+  ],
+  "Lime_CourtyardWell_LOD0": {
+    "tris": 56,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "Lime_CourtyardWell_LOD1": {
+    "tris": 24,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "Lime_CourtyardWell_LOD2": {
+    "tris": 24,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardWell_LOD0": {
+    "tris": 21500,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardWell_LOD1": {
+    "tris": 8000,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CourtyardWell_LOD2": {
+    "tris": 3768,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "meshes": {
+    "COL_Barracks": {
+      "tris": 324
+    },
+    "Lime_Barracks_LOD0": {
+      "tris": 84,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "Lime_Barracks_LOD1": {
+      "tris": 36,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "Lime_Barracks_LOD2": {
+      "tris": 36,
+      "materials": [
+        "Guild_Plaster"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Barracks_LOD0": {
+      "tris": 85660,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Barracks_LOD1": {
+      "tris": 26508,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    },
+    "VIS_Barracks_LOD2": {
+      "tris": 6852,
+      "materials": [
+        "Supply"
+      ],
+      "flatUV": 0
+    }
+  },
+  "points": {
+    "Entry": [
+      0.0,
+      -1.5800000429153442,
+      0.019999999552965164
+    ]
+  },
+  "rays": 514,
+  "blocked": [],
+  "originalPointsEqual": true
+}

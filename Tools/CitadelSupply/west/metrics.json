@@ -1,0 +1,204 @@
+{
+  "CourtHomes": {
+    "COL_CourtHomes": {
+      "triangles": 576,
+      "size": [
+        14.318000793457031,
+        6.420000076293945,
+        8.387999534606934
+      ],
+      "blocked": 0,
+      "rays": 5566
+    },
+    "Entry": [
+      -3.5299999713897705,
+      -2.200000047683716,
+      0.019999999552965164
+    ],
+    "Lime_CourtHomes_LOD0": {
+      "triangles": 448,
+      "size": [
+        13.767000198364258,
+        4.670000076293945,
+        6.289999961853027
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "Lime_CourtHomes_LOD1": {
+      "triangles": 192,
+      "size": [
+        13.767000198364258,
+        4.670000076293945,
+        6.289999961853027
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "Lime_CourtHomes_LOD2": {
+      "triangles": 192,
+      "size": [
+        13.767000198364258,
+        4.670000076293945,
+        6.289999961853027
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "VIS_CourtHomes_LOD0": {
+      "triangles": 96212,
+      "size": [
+        14.533499717712402,
+        7.310999870300293,
+        8.469719886779785
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "VIS_CourtHomes_LOD1": {
+      "triangles": 34004,
+      "size": [
+        14.52549934387207,
+        7.310999870300293,
+        8.439518928527832
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "VIS_CourtHomes_LOD2": {
+      "triangles": 10616,
+      "size": [
+        14.52549934387207,
+        7.310999870300293,
+        7.1973090171813965
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "lanes": [
+      [
+        -3.53,
+        -4.55,
+        2.2
+      ],
+      [
+        3.75,
+        -3.1,
+        2.2
+      ]
+    ]
+  },
+  "Stable": {
+    "COL_Stable": {
+      "triangles": 552,
+      "size": [
+        15.367000579833984,
+        5.040999889373779,
+        8.663000106811523
+      ],
+      "blocked": 0,
+      "rays": 5566
+    },
+    "Entry": [
+      -0.949999988079071,
+      -0.1599999964237213,
+      0.019999999552965164
+    ],
+    "Lime_Stable_LOD0": {
+      "triangles": 168,
+      "size": [
+        15.107000350952148,
+        3.5399999618530273,
+        7.429999828338623
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "Lime_Stable_LOD1": {
+      "triangles": 72,
+      "size": [
+        15.107000350952148,
+        3.5399999618530273,
+        7.429999828338623
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "Lime_Stable_LOD2": {
+      "triangles": 72,
+      "size": [
+        15.107000350952148,
+        3.5399999618530273,
+        7.429999828338623
+      ],
+      "material": "Guild_Plaster",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "VIS_Stable_LOD0": {
+      "triangles": 89232,
+      "size": [
+        15.824999809265137,
+        5.932000160217285,
+        8.69471549987793
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "VIS_Stable_LOD1": {
+      "triangles": 30184,
+      "size": [
+        15.824999809265137,
+        5.932000160217285,
+        8.676175117492676
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "VIS_Stable_LOD2": {
+      "triangles": 10772,
+      "size": [
+        15.824999809265137,
+        5.932000160217285,
+        8.681200981140137
+      ],
+      "material": "Supply",
+      "flatUV": 0,
+      "blocked": 0,
+      "rays": 5566
+    },
+    "lanes": [
+      [
+        -0.95,
+        -3.6,
+        3.0
+      ],
+      [
+        5.74,
+        -3.35,
+        2.0
+      ]
+    ]
+  }
+}

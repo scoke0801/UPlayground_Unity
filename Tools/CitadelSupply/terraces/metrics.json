@@ -1,0 +1,251 @@
+{
+  "JarShelfA": {
+    "lod": [
+      6040,
+      1560,
+      46
+    ],
+    "COL_JarShelfA": {
+      "triangles": 12,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "topRays": 1683,
+      "topHits": 1683
+    },
+    "Stone_JarShelfA_LOD0": {
+      "triangles": 2568,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1648
+    },
+    "Stone_JarShelfA_LOD1": {
+      "triangles": 504,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1663
+    },
+    "Stone_JarShelfA_LOD2": {
+      "triangles": 22,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1683
+    },
+    "VIS_JarShelfA_LOD0": {
+      "triangles": 3472,
+      "size": [
+        2.5310003757476807,
+        1.7820000648498535,
+        0.13100013136863708
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    },
+    "VIS_JarShelfA_LOD1": {
+      "triangles": 1056,
+      "size": [
+        2.5310003757476807,
+        1.756000280380249,
+        0.13100013136863708
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    },
+    "VIS_JarShelfA_LOD2": {
+      "triangles": 24,
+      "size": [
+        2.506000280380249,
+        1.7280001640319824,
+        0.0970001295208931
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    }
+  },
+  "JarShelfB": {
+    "lod": [
+      6224,
+      1544,
+      46
+    ],
+    "COL_JarShelfB": {
+      "triangles": 12,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "topRays": 1683,
+      "topHits": 1683
+    },
+    "Stone_JarShelfB_LOD0": {
+      "triangles": 3576,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1592
+    },
+    "Stone_JarShelfB_LOD1": {
+      "triangles": 704,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1620
+    },
+    "Stone_JarShelfB_LOD2": {
+      "triangles": 22,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1683
+    },
+    "VIS_JarShelfB_LOD0": {
+      "triangles": 2648,
+      "size": [
+        2.5310003757476807,
+        1.7820000648498535,
+        0.13100013136863708
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    },
+    "VIS_JarShelfB_LOD1": {
+      "triangles": 840,
+      "size": [
+        2.5310003757476807,
+        1.756000280380249,
+        0.13100013136863708
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    },
+    "VIS_JarShelfB_LOD2": {
+      "triangles": 24,
+      "size": [
+        2.506000280380249,
+        1.7280001640319824,
+        0.0970001295208931
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    }
+  },
+  "JarShelfC": {
+    "lod": [
+      6426,
+      1814,
+      46
+    ],
+    "COL_JarShelfC": {
+      "triangles": 12,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "topRays": 1683,
+      "topHits": 1683
+    },
+    "Stone_JarShelfC_LOD0": {
+      "triangles": 2754,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1643
+    },
+    "Stone_JarShelfC_LOD1": {
+      "triangles": 542,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1674
+    },
+    "Stone_JarShelfC_LOD2": {
+      "triangles": 22,
+      "size": [
+        2.6500003337860107,
+        1.8000001907348633,
+        1.1800001859664917
+      ],
+      "material": "Guild_Stone",
+      "flatUV": 0,
+      "topRays": 1683,
+      "topHits": 1683
+    },
+    "VIS_JarShelfC_LOD0": {
+      "triangles": 3672,
+      "size": [
+        2.5310003757476807,
+        1.782000184059143,
+        0.13100013136863708
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    },
+    "VIS_JarShelfC_LOD1": {
+      "triangles": 1272,
+      "size": [
+        2.5310003757476807,
+        1.756000280380249,
+        0.13100013136863708
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    },
+    "VIS_JarShelfC_LOD2": {
+      "triangles": 24,
+      "size": [
+        2.506000280380249,
+        1.7280001640319824,
+        0.0970001295208931
+      ],
+      "material": "Supply",
+      "flatUV": 0
+    }
+  }
+}

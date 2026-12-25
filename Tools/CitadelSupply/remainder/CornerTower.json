@@ -1,0 +1,73 @@
+{
+  "COL_CornerTower": {
+    "tris": 190
+  },
+  "Entry": [
+    0.0,
+    -5.420000076293945,
+    0.019999999552965164
+  ],
+  "Lime_CornerTower_LOD0": {
+    "tris": 336,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "Lime_CornerTower_LOD1": {
+    "tris": 144,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "Lime_CornerTower_LOD2": {
+    "tris": 144,
+    "materials": [
+      "Guild_Plaster"
+    ],
+    "flatUV": 0
+  },
+  "Stone_CornerTower_LOD0": {
+    "tris": 360,
+    "materials": [
+      "StonegateEast"
+    ],
+    "flatUV": 0
+  },
+  "Stone_CornerTower_LOD1": {
+    "tris": 312,
+    "materials": [
+      "StonegateEast"
+    ],
+    "flatUV": 0
+  },
+  "Stone_CornerTower_LOD2": {
+    "tris": 216,
+    "materials": [
+      "StonegateEast"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CornerTower_LOD0": {
+    "tris": 32816,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CornerTower_LOD1": {
+    "tris": 10576,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  },
+  "VIS_CornerTower_LOD2": {
+    "tris": 3584,
+    "materials": [
+      "Supply"
+    ],
+    "flatUV": 0
+  }
+}

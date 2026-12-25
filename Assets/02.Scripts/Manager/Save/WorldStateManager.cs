@@ -18,8 +18,22 @@ namespace UPlayGround.Manager
     /// 구버전 세이브의 killedMonsters는 전부 영구 처치로 읽는다.
     /// </summary>
     public partial class WorldStateManager : BaseManager<WorldStateManager>, IManager, IUpdatableManager, IFixedUpdatableManager, ISaveable,
-        IElementRandomSeedService, UPlayGround.Combat.IEnvironmentCellHitService, IEnvironmentLightningService
+        IElementRandomSeedService, UPlayGround.Combat.IEnvironmentCellHitService, IEnvironmentLightningService,
+        IResidentProgressService
     {
+        private readonly Dictionary<(string map, string resident), ResidentProgress> _residents = new();
+        public uint ResidentEpoch => StateEpoch;
+        public float ResidentMinutesPerSecond => GameTimeManager.Instance?.Settings?.gameMinutesPerRealSecond ?? 1f;
+
+        public ResidentProgress GetResident(string mapId, string residentId)
+        {
+            if (string.IsNullOrWhiteSpace(mapId) || string.IsNullOrWhiteSpace(residentId)) return null;
+            var key = (mapId, residentId);
+            if (!_residents.TryGetValue(key, out var entry))
+                _residents.Add(key, entry = new ResidentProgress { mapId = mapId, residentId = residentId, day = -1 });
+            return entry;
+        }
+
         public int NewGameElementSeed { get; private set; }
 
         // mapId → 영구 처치된 SceneEntityId GUID 집합
@@ -47,6 +61,8 @@ namespace UPlayGround.Manager
         public void AfterInit() { }
         public void Dispose()
         {
+            _residents.Clear();
+            _debris.Clear();
             _environmentRain.Dispose(); _environmentRainCapacity = 0;
             _detailTerrains.Clear(); _environmentLookup.Clear(); _environmentActiveKeys.Clear();
             _environmentBindings.Clear(); _environmentStates.Clear();
@@ -60,6 +76,7 @@ namespace UPlayGround.Manager
 
         protected override void OnDestroy()
         {
+            _debris.Clear();
             _environmentRain.Dispose();
             base.OnDestroy();
         }
@@ -248,6 +265,8 @@ namespace UPlayGround.Manager
             if (saveData == null) return;
             var world = saveData.world ??= new WorldStateSaveData();
             ExportEnvironment(world);
+            world.residents = new List<ResidentProgress>(_residents.Count);
+            foreach (var entry in _residents.Values) world.residents.Add(entry.Copy());
             world.elementRandomSeed = NewGameElementSeed;
 
             world.killedMonsters = new Dictionary<string, List<string>>(_permanentKilled.Count);
@@ -271,6 +290,11 @@ namespace UPlayGround.Manager
             var world = saveData?.world;
             // 환경 호환 검증 실패가 기존 처치·채집·재생 기록까지 지우지 않도록 먼저 검사한다.
             ImportEnvironment(world);
+            _residents.Clear();
+            if (world?.residents != null)
+                foreach (var entry in world.residents)
+                    if (entry != null && !string.IsNullOrWhiteSpace(entry.mapId) && !string.IsNullOrWhiteSpace(entry.residentId))
+                        _residents.TryAdd((entry.mapId, entry.residentId), entry.Copy());
             StateEpoch++;
             _interactionConsumedMinutes.Clear();
             _permanentKilled.Clear();
@@ -318,6 +342,7 @@ namespace UPlayGround.Manager
 
         public void ResetForNewGame()
         {
+            _residents.Clear();
             StateEpoch++;
             ImportEnvironment(null);
             _interactionConsumedMinutes.Clear();

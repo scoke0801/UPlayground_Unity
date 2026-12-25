@@ -224,6 +224,8 @@ namespace UPlayGround.Manager.World
                 _worldState.RecordConsumedInteractable(_map, instance.id);
         }
 
+        internal bool OwnsChunk(Scene scene) => _scenes.Contains(scene);
+
         private void OnChunkPreparing(Scene scene)
         {
             _scenes.Add(scene);
@@ -248,6 +250,7 @@ namespace UPlayGround.Manager.World
             }
             else
             {
+                if (_worldState != null) _worldState.UnloadDebris(scene.handle);
                 _scenes.Remove(scene);
                 if (_activity.Remove(scene, out var activity)) activity.lease?.Dispose();
                 MonsterRespawnManager.Instance.UnregisterRegion(scene);
@@ -300,7 +303,11 @@ namespace UPlayGround.Manager.World
         {
             foreach (var activity in _activity.Values) activity.lease?.Dispose();
             foreach (var lease in _traversalPins.Values) lease.Dispose();
-            foreach (var scene in _scenes) RegionOwnership.Unregister(scene);
+            foreach (var scene in _scenes)
+            {
+                if (_worldState != null) _worldState.UnloadDebris(scene.handle);
+                RegionOwnership.Unregister(scene);
+            }
             if (Active == this) Active = null;
         }
     }

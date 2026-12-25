@@ -35,11 +35,16 @@ namespace UPlayGround.Components.LivingWorld
         [SerializeField] private string _blockedFlag;
         [SerializeField] private Step[] _steps = Array.Empty<Step>();
         [SerializeField] private Step _rest = new();
+        [Tooltip("일과 반복과 중단 후 복귀 시 현재 위치에서 통행 가능한 경유점으로 합류한다.")]
+        [SerializeField] private bool _joinFromCurrentPosition;
         [SerializeField] private Transform _propSocket;
         [SerializeField] private int _prepareMinute = 360;
         [SerializeField] private int _workMinute = 540;
         [SerializeField] private int _restMinute = 1080;
         [SerializeField] private int _nightMinute = 1320;
+        [SerializeField] private string _householdId;
+        [Min(0), SerializeField] private int _midShiftBreakMinutes = 40;
+        [Min(0), SerializeField] private int _breakSpreadMinutes = 30;
         [Tooltip("시작과 중단 후 재시도의 주민별 시간차")]
         [Min(0f), SerializeField] private float _startDelaySeconds;
         [Min(0.1f), SerializeField] private float _retrySeconds = 5f;
@@ -68,8 +73,46 @@ namespace UPlayGround.Components.LivingWorld
         private AnimatorCullingMode _previousWorkCulling;
         private bool _evaluatesWorkPose;
         private int _cursor, _waypoint, _period = -1;
+        private IResidentProgressService _ledger;
+        private Data.Save.ResidentProgress _progress;
+        private uint _epoch;
+        private bool _resumePending, _midShiftBreak;
+        private float _workedBefore;
+        private int _breakStart;
+        private int _day = -1;
+        private int _lastMinute = -1;
+        private string _residentKey;
+        public bool HasEnvironment => _environmentProducer != null;
+        public bool HasShelter
+        {
+            get
+            {
+                if (_rest?.point != null && _rest.point.IsSheltered) return true;
+                foreach (var step in _steps)
+                    if (CanShelterAt(step)) return true;
+                return false;
+            }
+        }
+        private static bool CanShelterAt(Step step) => step?.point != null && step.point.IsSheltered
+            && !step.isContentPending && step.travelPropPrefab == null && step.point.Alignment == null
+            && step.point.HeldPropPrefab == null && !step.point.HasSceneProp;
+        private readonly Step _shelter = new();
+        public string NextPointId => _steps.Length == 0 ? _rest?.point?.PointId
+            : _steps[_cursor % _steps.Length]?.point?.PointId;
+        public string BlockReason { get; private set; }
+        public int ReservationMisses { get; private set; }
+        public int BlockedTrips { get; private set; }
+        public bool HasTool => _prop != null || _borrowedWorkPoint != null && _borrowedWorkPoint.IsScenePropHeldBy(this);
+        public string CurrentPointId => _activeStep?.point?.PointId;
+        public string PreviousPointId => _progress?.previousPointId;
+        public string DecisionReason => _isRiskActive ? "위험 대피" : _needsShelter ? "비바람 피신"
+            : _isSocial ? "이웃과 교류" : _period == 3 ? "야간 휴식" : _period == 2 ? "퇴근"
+            : _midShiftBreak ? "근무 중 식사 휴식" : _useRest ? "작업 후 휴식" : _period == 0 ? "준비" : "근무";
+        public float RetryIn => Mathf.Max(0, _retryAt - Time.time);
+        public float StalledSeconds => _isWorking || !HasReservation ? 0 : _stuckElapsed;
         private float _retryAt, _elapsed, _stuckElapsed, _bestDistance;
         private bool _isWorking, _needsShelter, _isRiskActive, _useRest;
+        private bool _localAlarm, _externalRisk, _returningTool;
         private long _environmentRevision = -1;
         private object _environmentProducer;
         private int _resumeAfterFrame;
@@ -86,7 +129,7 @@ namespace UPlayGround.Components.LivingWorld
         public event Action Cancelled;
         public Vector3 ActorPosition => _actor != null ? _actor.transform.position : transform.position;
         public bool CanYield => CanRun && !_isRiskActive && !_needsShelter && !HasReservation
-            && (_period >= 2 || _useRest || _steps.Length == 0);
+            && !HasTool && (_midShiftBreak || _period >= 2 || _useRest || _steps.Length == 0);
 
         public bool HasReservation => _activeStep?.point != null && _activeStep.point.IsOwnedBy(this, _reservation);
         public bool IsWorking => _isWorking && HasReservation;
@@ -123,9 +166,9 @@ namespace UPlayGround.Components.LivingWorld
             _cursor = 0;
             _useRest = false;
             _retryAt = Time.time + _startDelaySeconds;
-            _binding = StartCoroutine(BindServices());
             UPlayGround.Simulation.ActorSimulationParticipant.AnyStateChanged += OnSimulationChanged;
             if (_actor != null) TryBindActor(_actor);
+            _binding = StartCoroutine(BindServices());
         }
 
         /// <summary>프리팹에 몸을 복제하지 않고 씬의 기존 주민 한 명만 연결한다.</summary>
@@ -137,6 +180,12 @@ namespace UPlayGround.Components.LivingWorld
             if (controller == null || brain == null || controller.Routine != null && controller.Routine != this) return false;
             DetachActor();
             _actor = actor;
+            _resumePending = true;
+            _progress = null;
+            _residentKey = _rest?.point != null ? actor.ActorId + "/" + _rest.point.PointId : actor.ActorId;
+            _breakStart = BreakStart(_workMinute, _restMinute, _breakSpreadMinutes,
+                string.IsNullOrEmpty(_householdId) ? _residentKey : _householdId);
+            if (_time != null) OnMinuteChanged(_time.CurrentDay, _time.MinuteOfDay);
             _controller = controller;
             _brain = brain;
             _simulation = actor.GetComponent<UPlayGround.Simulation.ActorSimulationParticipant>();
@@ -220,27 +269,83 @@ namespace UPlayGround.Components.LivingWorld
             // 미준비 통지는 진행 중인 안전 행동과 마지막 준비 상태를 유지한다.
             if (!isReady || _needsShelter == needsShelter) return true;
             _needsShelter = needsShelter;
-            CancelRoutine();
+            LeaveWork();
             return true;
         }
 
         /// <summary>위험 발생 시 소품·예약을 먼저 정리한다. 진행 중 대화는 강제로 덮어쓰지 않는다.</summary>
         public void SetRiskActive(bool active)
         {
+            _externalRisk = active;
+            RefreshRisk();
+        }
+
+        public void SetLocalAlarm(bool active)
+        {
+            _localAlarm = active;
+            RefreshRisk();
+        }
+
+        private void RefreshRisk()
+        {
+            bool active = _externalRisk || _localAlarm;
             if (_isRiskActive == active) return;
             _isRiskActive = active;
+            LeaveWork();
+            // 경보가 처음 울렸을 때는 평시의 작업 재시도 대기를 건너뛴다.
+            if (active) _retryAt = Time.time;
+        }
+
+        private void LeaveWork()
+        {
+            if (IsWorking && _borrowedWorkPoint == _activeStep.point && _activeStep.endMotion != null)
+            {
+                _returningTool = true;
+                return;
+            }
             CancelRoutine();
+        }
+
+        internal static int BreakStart(int begin, int end, int spread, string key)
+        {
+            uint seed = 0;
+            if (key != null)
+                foreach (char c in key) seed = unchecked(seed * 31 + c);
+            int range = Mathf.Clamp(spread, 0, Mathf.Max(0, (end - begin) / 4));
+            return (begin + end) / 2 + (int)(seed % (2 * range + 1)) - range;
+        }
+
+        internal static bool IsClockJump(int previous, int now, bool sameDay, float frameMinutes)
+        {
+            // 정수 분 경계 이벤트는 느린 한 프레임에 여러 분을 건너뛸 수 있다.
+            return previous >= 0 && (!sameDay || now < previous ||
+                now - previous > Mathf.Max(1, Mathf.CeilToInt(frameMinutes)));
         }
 
         private void OnMinuteChanged(int day, float minute)
         {
             int period = minute < _prepareMinute || minute >= _nightMinute ? 3
                 : minute < _workMinute ? 0 : minute < _restMinute ? 1 : 2;
-            if (_period == period) return;
+            bool pause = period == 1 && _rest?.point != null && minute >= _breakStart
+                && minute < _breakStart + _midShiftBreakMinutes;
+            bool sameDay = _day == day;
+            int now = (int)minute;
+            float frameMinutes = (_ledger?.ResidentMinutesPerSecond ?? 0f) * Time.unscaledDeltaTime;
+            bool jumped = IsClockJump(_lastMinute, now, sameDay, frameMinutes);
+            _lastMinute = now;
+            _day = day;
+            if (jumped) _resumePending = true;
+            if (!jumped && sameDay && _period == period && pause == _midShiftBreak) return;
+            _midShiftBreak = pause;
+            if (sameDay && _period == period)
+            {
+                if (!_isRiskActive && !_needsShelter && !_isSocial) LeaveWork();
+                return;
+            }
             _period = period;
             _cursor = 0;
             _useRest = false;
-            CancelRoutine();
+            LeaveWork();
         }
 
         private void OnFlagChanged(string key, bool value)
@@ -250,6 +355,8 @@ namespace UPlayGround.Components.LivingWorld
 
         private void OnFlagsReloaded()
         {
+            _progress = null;
+            _resumePending = true;
             _cursor = 0;
             _useRest = false;
             // 환경 생산자가 복원 순서와 무관하게 마지막 준비 상태를 소유한다.
@@ -260,6 +367,12 @@ namespace UPlayGround.Components.LivingWorld
         private void OnSimulationChanged(GameActor actor, UPlayGround.Simulation.ActorSimulationState state)
         {
             if (actor != _actor) return;
+            if (state == UPlayGround.Simulation.ActorSimulationState.Suspended)
+            {
+                _borrowedWorkPoint?.ReleaseScenePropOnUnbind(this);
+                _borrowedWorkPoint = null;
+            }
+            _resumePending = true;
             CancelRoutine();
             if (_time != null) OnMinuteChanged(_time.CurrentDay, _time.MinuteOfDay);
         }
@@ -273,13 +386,28 @@ namespace UPlayGround.Components.LivingWorld
             if (!CanRun || _controller == null || _controller.Motor == null || Time.time < _retryAt
                 || Time.frameCount < _resumeAfterFrame) return false;
             if (HasReservation) return true;
-            bool rest = _isRiskActive || _needsShelter || _period >= 2 || _useRest || _steps.Length == 0;
+            // 대화가 손 인계 이후 끊겼다면 다른 자리로 떠나기 전에 원 작업대에서 반환한다.
+            if (_borrowedWorkPoint != null && _borrowedWorkPoint.IsScenePropHeldBy(this))
+            {
+                foreach (var pending in _steps)
+                {
+                    if (pending?.point != _borrowedWorkPoint || pending.endMotion == null) continue;
+                    if (TryReserve(pending) && BeginReserved())
+                    {
+                        _returningTool = true;
+                        _workedBefore = 0;
+                        return true;
+                    }
+                    CancelRoutine();
+                    return false;
+                }
+            }
+            ResumeProgress();
+            bool rest = _isRiskActive || _needsShelter || _midShiftBreak || _period >= 2 || _useRest || _steps.Length == 0;
             int selected = _period == 0 ? GetNextReadyStep(-1) : _cursor;
             Step step = rest ? _rest : selected < 0 ? null : _steps[selected % _steps.Length];
             if (!rest && selected >= 0) _cursor = selected;
-            if ((_isRiskActive || _needsShelter) && (_rest?.point == null || !_rest.point.IsSheltered))
-            { _retryAt = Time.time + _retrySeconds; return false; }
-            bool reserved = TryReserve(step);
+            bool reserved = _isRiskActive || _needsShelter ? TryReserveShelter() : TryReserve(step);
             if (!reserved && !rest && _period == 1)
             {
                 for (int offset = 1; offset < _steps.Length && !reserved; offset++)
@@ -292,12 +420,120 @@ namespace UPlayGround.Components.LivingWorld
             }
             if (!reserved)
             {
+                if (rest || !TryReserve(_rest))
+                {
+                    BlockReason = (_isRiskActive || _needsShelter) && !HasShelter
+                        ? "대피 경로 없음" : "자리 또는 접근 경로 재시도";
+                    ReservationMisses++;
+                    _useRest = false;
+                    _retryAt = Time.time + _retrySeconds + _startDelaySeconds;
+                    return false;
+                }
                 _useRest = true;
-                if (rest || !TryReserve(_rest)) { _retryAt = Time.time + _retrySeconds; return false; }
             }
-            if (BeginReserved()) return true;
+            if (BeginReserved())
+            {
+                BlockReason = null;
+                RememberGoal();
+                return true;
+            }
             CancelRoutine();
             return false;
+        }
+
+        private bool TryReserveShelter()
+        {
+            if (_rest?.point != null && _rest.point.IsSheltered && TryReserve(_rest)) return true;
+            // 소품 없는 실내 자리와 그 접근 경로만 빌린다. 해당 직업의 작업은 실행하지 않는다.
+            if (_rest?.point == null || _rest.point.Motion == null) return false;
+            foreach (var candidate in _steps)
+            {
+                if (!CanShelterAt(candidate)) continue;
+                _shelter.point = candidate.point;
+                _shelter.waypoints = candidate.waypoints;
+                _shelter.seconds = _rest.seconds;
+                if (TryReserve(_shelter)) return true;
+            }
+            return false;
+        }
+
+        private void ResumeProgress()
+        {
+            if (_ledger == null && !Services.TryGet(out _ledger)) return;
+            if (!_resumePending && _epoch == _ledger.ResidentEpoch) return;
+            _resumePending = false;
+            _epoch = _ledger.ResidentEpoch;
+            string id = Life != null && !string.IsNullOrEmpty(Life.ResidentId) ? Life.ResidentId : _residentKey;
+            _progress = _ledger.GetResident(_mapId, id);
+            if (_progress == null || _steps.Length == 0 || _period != 1) return;
+            int minute = (int)_time.MinuteOfDay;
+            bool sameShift = _progress.day == _time.CurrentDay && _progress.period == _period
+                && minute >= _progress.minute;
+            int index = -1;
+            for (int i = 0; i < _steps.Length; i++)
+                if (_steps[i]?.point != null && !_steps[i].isContentPending
+                    && _steps[i].point.PointId == _progress.pointId) { index = i; break; }
+            if (sameShift && index >= 0)
+            {
+                _cursor = index;
+                _useRest = _progress.takingBreak;
+            }
+            else
+            {
+                _progress.workedSeconds = 0;
+                _cursor = Mathf.Max(0, GetNextReadyStep(-1));
+                _useRest = false;
+            }
+            // 비활성 시간은 한 주기 안으로 접는다. 이동이나 생산 성공을 기록하지 않는다.
+            float rate = _ledger.ResidentMinutesPerSecond;
+            if (rate <= 0 || _isRiskActive || _needsShelter) return;
+            int from = sameShift && index >= 0 ? _progress.minute : _workMinute;
+            int pause = _rest?.point == null ? 0 : Mathf.Max(0,
+                Mathf.Min(minute, _breakStart + _midShiftBreakMinutes) - Mathf.Max(from, _breakStart));
+            float seconds = (minute - from - pause) / rate;
+            float rest = _rest?.point != null ? _rest.seconds : 0;
+            float cycle = rest;
+            foreach (var step in _steps)
+                if (step?.point != null && !step.isContentPending) cycle += step.seconds;
+            if (cycle <= rest || seconds <= 0) return;
+            float previous = float.IsFinite(_progress.workedSeconds) ? Mathf.Max(0, _progress.workedSeconds) : 0;
+            seconds = (seconds + previous) % cycle;
+            for (int i = 0; i <= _steps.Length + 1; i++)
+            {
+                float duration = _useRest ? rest : _steps[_cursor]?.seconds ?? 0;
+                if (seconds < duration) break;
+                seconds -= duration;
+                if (_useRest) { _useRest = false; continue; }
+                int next = GetNextReadyStep(_cursor);
+                if (next < 0) break;
+                _useRest = next <= _cursor && rest > 0;
+                _cursor = next;
+            }
+            _progress.workedSeconds = seconds;
+            _progress.pointId = _steps[_cursor]?.point?.PointId;
+            _progress.takingBreak = _useRest;
+            _progress.day = _time.CurrentDay;
+            _progress.period = _period;
+            _progress.minute = minute;
+        }
+
+        private void RememberGoal()
+        {
+            _workedBefore = 0;
+            if (_progress == null || _isRiskActive || _needsShelter || _midShiftBreak || _steps.Length == 0) return;
+            string goal = _steps[_cursor]?.point?.PointId;
+            bool rest = ReferenceEquals(_activeStep, _rest);
+            if (_progress.day == _time.CurrentDay && _progress.period == _period
+                && _progress.pointId == goal && _progress.takingBreak == rest
+                && float.IsFinite(_progress.workedSeconds) && _activeStep.endMotion == null
+                && !_activeStep.point.HasSceneProp && _activeStep.point.Alignment == null)
+                _workedBefore = Mathf.Clamp(_progress.workedSeconds, 0, _activeStep.seconds);
+            _progress.pointId = goal;
+            _progress.day = _time.CurrentDay;
+            _progress.minute = (int)_time.MinuteOfDay;
+            _progress.period = _period;
+            _progress.takingBreak = rest;
+            _progress.workedSeconds = _workedBefore;
         }
 
         internal bool TryReserveSocial(Step step)
@@ -338,7 +574,8 @@ namespace UPlayGround.Components.LivingWorld
             _activeStep = step;
             _execution++;
             _waypoint = 0;
-            if (Life != null && Life.HasProfile && step.waypoints.Length > 0 && _controller != null && _controller.Motor != null)
+            if ((_joinFromCurrentPosition || (Life != null && Life.HasProfile))
+                && step.waypoints.Length > 0 && _controller != null && _controller.Motor != null)
             {
                 int join = FindSafeJoin(step);
                 if (join < 0) { step.point.Release(this, _reservation); _activeStep = null; return false; }
@@ -387,6 +624,7 @@ namespace UPlayGround.Components.LivingWorld
             {
                 var hit = _joinHits[i];
                 if (hit.collider == motor.Capsule || hit.collider.transform.IsChildOf(_actor.transform)) continue;
+                if (NpcMovementController.IsPedestrian(hit.collider)) continue;
                 if (hit.collider is TerrainCollider && Vector3.Dot(hit.normal, motor.CharacterUp)
                     >= Mathf.Cos(motor.MaxStableSlopeAngle * Mathf.Deg2Rad)) continue;
                 return false;
@@ -403,11 +641,17 @@ namespace UPlayGround.Components.LivingWorld
             if (_isWorking)
             {
                 if (_isSocial) return true;
-                if (_elapsed < _activeStep.seconds) return true;
+                if (_progress != null && !_returningTool && !_isRiskActive && !_needsShelter && !_midShiftBreak)
+                {
+                    _progress.workedSeconds = Mathf.Min(_activeStep.seconds, _elapsed + _workedBefore);
+                    _progress.minute = (int)_time.MinuteOfDay;
+                }
+                if (!_returningTool && _elapsed + _workedBefore < _activeStep.seconds) return true;
                 if (_activeStep.endMotion != null && !_isFinishing)
                 {
                     if (_actor.Animator == null) { CancelRoutine(); return false; }
                     _isFinishing = true;
+                    _elapsed = _activeStep.seconds;
                     ulong execution = _execution;
                     _completion = () => { if (_execution == execution && HasReservation) _hasFinishedMotion = true; };
                     _actor.Animator.OnMotionSetCompleted += _completion;
@@ -421,10 +665,21 @@ namespace UPlayGround.Components.LivingWorld
                     return false;
                 }
                 bool wasRest = ReferenceEquals(_activeStep, _rest);
+                string finished = CurrentPointId;
+                bool interrupted = _returningTool;
                 CancelRoutine();
+                if (interrupted && _isRiskActive) _retryAt = Time.time;
+                if (interrupted || _isRiskActive || _needsShelter || _midShiftBreak) return false;
                 int next = GetNextReadyStep(_cursor);
                 _useRest = !wasRest && (next < 0 || next <= _cursor);
                 if (!wasRest) _cursor = Mathf.Max(0, next);
+                if (_progress != null && _steps.Length > 0)
+                {
+                    _progress.previousPointId = finished;
+                    _progress.workedSeconds = 0;
+                    _progress.pointId = _steps[_cursor]?.point?.PointId;
+                    _progress.takingBreak = _useRest;
+                }
                 return false;
             }
             Vector3 offset = Target.position - _controller.Motor.TransientPosition;
@@ -433,7 +688,7 @@ namespace UPlayGround.Components.LivingWorld
             if (distance + _progressDistance < _bestDistance)
             { _bestDistance = distance; _stuckElapsed = 0f; }
             if (_elapsed >= _travelTimeout || _stuckElapsed >= _stuckSeconds)
-            { _useRest = true; CancelRoutine(); return false; }
+            { ReportBlocked(); return false; }
             if (Vector3.ProjectOnPlane(offset, _controller.Motor.CharacterUp).magnitude > ArrivalDistance
                 || Mathf.Abs(Vector3.Dot(offset, _controller.Motor.CharacterUp)) > _heightTolerance) return true;
             if (!_controller.Motor.GroundingStatus.IsStableOnGround) return true;
@@ -460,13 +715,15 @@ namespace UPlayGround.Components.LivingWorld
                 _workAlignmentTarget = Target.position;
                 _workAlignmentStartRotation = motor.TransientRotation;
                 _workAlignmentTargetRotation = targetRotation;
-                _workAlignmentComplete = alignment.alignBeforeMotion;
+                _workAlignmentComplete = alignment.alignBeforeMotion || _returningTool;
             }
             _isWorking = true;
             _elapsed = 0f;
             SetWorkPoseEvaluation(_activeStep.point.HasSceneProp);
             SetHeldProp(_activeStep.point.HasSceneProp ? null : _activeStep.point.HeldPropPrefab);
-            if (_activeStep.point.Motion != null) _actor.Animator?.PlayMotion(_activeStep.point.Motion, _fadeSeconds);
+            var motion = ReferenceEquals(_activeStep, _shelter) ? _rest.point.Motion : _activeStep.point.Motion;
+            if (_returningTool && _activeStep.point.IsScenePropHeldBy(this)) return true;
+            if (motion != null) _actor.Animator?.PlayMotion(motion, _fadeSeconds);
             else _actor.Animator?.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, _fadeSeconds);
             return true;
         }
@@ -525,20 +782,26 @@ namespace UPlayGround.Components.LivingWorld
                 _actor.Animator.OnMotionSetCompleted -= _completion;
             _completion = null;
             _isFinishing = _hasFinishedMotion = _isSocial = false;
+            _returningTool = false;
             _workAlignment = null;
             _workAlignmentComplete = false;
             if (_activeStep?.point != null) _activeStep.point.Release(this, _reservation);
             _activeStep = null;
             _isWorking = false;
             SetHeldProp(null);
-            _retryAt = Mathf.Max(_retryAt, Time.time + _retrySeconds + _startDelaySeconds);
+            // 대피 전환 뒤 이전 이동 상태의 OnExit가 다시 호출돼도 대기를 연장하지 않는다.
+            if (!_isRiskActive || hadExecution)
+                _retryAt = Mathf.Max(_retryAt, Time.time + _retrySeconds + _startDelaySeconds);
             if (hadExecution || Life != null && Life.HasTransientActivity) Cancelled?.Invoke();
         }
 
         /// <summary>정면 충돌 시 밀기를 계속하지 않고 다음 시도에서 휴식점을 우선한다.</summary>
         public void ReportBlocked()
         {
-            _useRest = true;
+            BlockedTrips++;
+            BlockReason = _isWorking ? "작업 정렬 실패" : _elapsed >= _travelTimeout ? "이동 제한 시간 경과"
+                : _stuckElapsed >= _stuckSeconds ? "이동 정체" : "충돌 또는 접근 실패";
+            _useRest = !ReferenceEquals(_activeStep, _rest);
             CancelRoutine();
         }
 
@@ -613,6 +876,8 @@ namespace UPlayGround.Components.LivingWorld
                 _flags.OnFlagChanged -= OnFlagChanged;
             }
             _time = null;
+            _ledger = null;
+            _progress = null;
             _flags = null;
         }
     }

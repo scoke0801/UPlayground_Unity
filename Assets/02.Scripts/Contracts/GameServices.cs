@@ -223,6 +223,13 @@ namespace UPlayGround.Manager
         bool IsLoaded { get; }
     }
 
+    public interface IResidentProgressService : IGameService
+    {
+        uint ResidentEpoch { get; }
+        float ResidentMinutesPerSecond { get; }
+        Data.Save.ResidentProgress GetResident(string mapId, string residentId);
+    }
+
     public interface IGameTimeService : IGameService
     {
         event Action<int, float> OnGameMinuteChanged;

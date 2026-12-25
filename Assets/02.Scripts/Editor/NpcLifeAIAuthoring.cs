@@ -17,6 +17,48 @@ namespace UPlayGround.Editor
     public static partial class NpcLifeAIAuthoring
     {
         private const string ProfileFolder = "Assets/10.Datas/NpcLife/Profiles";
+
+        [MenuItem("Tools/UPlayGround/NPC/주민 생활 현황")]
+        [UPlaygroundTool("NpcLifeAI.InspectResidents")]
+        public static void InspectResidents()
+        {
+            var residents = UnityEngine.Object.FindObjectsByType<NpcRoutine>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            int active = 0, suspended = 0, working = 0, reserved = 0, missingShelter = 0, blocked = 0, misses = 0;
+            var rows = new System.Text.StringBuilder();
+            foreach (var routine in residents.OrderBy(item => item.MapId).ThenBy(item => item.name))
+            {
+                var data = new SerializedObject(routine);
+                var actor = data.FindProperty("_actor").objectReferenceValue as NpcActor;
+                if (actor == null) { rows.AppendLine(routine.name + " · 몸 미연결"); continue; }
+                var participant = actor.GetComponent<UPlayGround.Simulation.ActorSimulationParticipant>();
+                var capsule = actor.GetComponent<CapsuleCollider>();
+                if (participant != null && participant.IsSuspended) suspended++;
+                else if (actor.isActiveAndEnabled && routine.HasMovementControl) active++;
+                if (routine.HasReservation) reserved++;
+                if (routine.IsWorking) working++;
+                if (!routine.HasShelter) missingShelter++;
+                blocked += routine.BlockedTrips;
+                misses += routine.ReservationMisses;
+                rows.AppendLine($"{routine.MapId} / {actor.ActorId} / {routine.name} · 근무 {data.FindProperty("_workMinute").intValue}~{data.FindProperty("_restMinute").intValue}분 · 피신 {routine.HasShelter}");
+                if (capsule != null) rows.Append($"반경 {capsule.radius:F2}m 높이 {capsule.height:F2}m · ");
+                rows.AppendLine($"{routine.ActorPosition:F2} → {routine.Target?.position} · {routine.PreviousPointId} → {routine.CurrentPointId} / 근무 목표 {routine.NextPointId}");
+                if (Application.isPlaying)
+                    rows.AppendLine($"{participant?.State} · {routine.DecisionReason} · 작업 {routine.IsWorking} · 도구 {routine.HasTool} · {actor.Animator?.CurrentMotionAsset?.name} · {routine.BlockReason} · 재시도 {routine.RetryIn:F1}초 · 정체 {routine.StalledSeconds:F1}초");
+            }
+            Debug.Log($"주민 일과 {residents.Length}개 · 활성 {active} · 정지 {suspended} · 예약 {reserved} · 작업 {working} · 대피점 없음 {missingShelter} · 이동 실패 {blocked} · 예약 실패 {misses}\n{rows}");
+        }
+
+        [DrawGizmo(GizmoType.Selected | GizmoType.Active)]
+        private static void DrawWorkPoint(NpcWorkPoint point, GizmoType type)
+        {
+            var start = point.transform.position;
+            var previous = Gizmos.color;
+            Gizmos.color = point.IsSheltered ? Color.cyan : Color.yellow;
+            Gizmos.DrawWireSphere(start, 0.09f);
+            Gizmos.DrawLine(start, start + point.transform.forward * 0.5f);
+            Handles.Label(start + Vector3.up * 0.2f, point.PointId + " · " + point.Motion?.name);
+            Gizmos.color = previous;
+        }
         private const string MotionFolder = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/";
         private const string FarmPrefabs = "Assets/ExternalAssets/Environment/PolyartStudio/FarmLand/PolyartStudio/Farmlands/Prefabs/";
 

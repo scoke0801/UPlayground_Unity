@@ -105,8 +105,20 @@ namespace UPlayGround.Data.Save
     // World (맵별 처치된 몬스터 GUID 집합)
 
     [Serializable]
+    public sealed class ResidentProgress
+    {
+        public string mapId, residentId, pointId, previousPointId;
+        public int day, period, minute;
+        public float workedSeconds;
+        public bool takingBreak;
+
+        public ResidentProgress Copy() => (ResidentProgress)MemberwiseClone();
+    }
+
+    [Serializable]
     public class WorldStateSaveData
     {
+        public List<ResidentProgress> residents = new();
         public List<ReactiveEnvironmentSaveEntry> reactiveEnvironment = new();
         public float reactiveEnvironmentRemainder;
         public List<EnvironmentLightningSaveState> environmentLightning = new();

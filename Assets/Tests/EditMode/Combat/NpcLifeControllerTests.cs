@@ -318,6 +318,52 @@ namespace UPlayGround.Combat.Tests
             finally { UnityEngine.Object.DestroyImmediate(motion); UnityEngine.Object.DestroyImmediate(clip); }
         }
 
+        private sealed class Ledger : IResidentProgressService
+        {
+            public readonly Data.Save.ResidentProgress Entry = new()
+            {
+                mapId = "test.life", residentId = "resident", pointId = "first",
+                day = 1, period = 1, workedSeconds = 12f
+            };
+            public uint ResidentEpoch => 1;
+            public float ResidentMinutesPerSecond => 1f;
+            public Data.Save.ResidentProgress GetResident(string mapId, string id)
+                => mapId == Entry.mapId && id == Entry.residentId ? Entry : null;
+        }
+
+        [TestCase(0, "first", 12f, false)]
+        [TestCase(1, "first", 13f, false)]
+        [TestCase(3, "second", 0f, false)]
+        [TestCase(20, "first", 2f, true)]
+        [TestCase(453, "second", 0f, false)]
+        public void 비활성_경과시간으로_작업과_휴식_순서를_복원한다(int minutes, string point, float elapsed, bool rest)
+        {
+            var ledger = new Ledger();
+            var clock = new Clock();
+            ledger.Entry.minute = (int)clock.MinuteOfDay - minutes;
+            var first = Reserve(_routine, "first");
+            _routine.CancelRoutine();
+            var second = Reserve(_routine, "second");
+            _routine.CancelRoutine();
+            var pause = Reserve(_routine, "rest");
+            _routine.CancelRoutine();
+            Set(_routine, "_steps", new[] { first, second });
+            Set(_routine, "_rest", pause);
+            Set(_routine, "_period", 1);
+            Set(_routine, "_restMinute", 1200);
+            Set(_routine, "_midShiftBreakMinutes", 0);
+            Set(_routine, "_time", clock);
+            Set(_routine, "_ledger", ledger);
+            Set(_life, "_residentId", "resident");
+            Call(_routine, "ResumeProgress");
+            Assert.AreEqual(point, _routine.NextPointId);
+            Assert.AreEqual(elapsed, ledger.Entry.workedSeconds);
+            Assert.AreEqual(rest, ledger.Entry.takingBreak);
+            Assert.IsFalse(_routine.HasReservation);
+            Call(_routine, "ResumeProgress");
+            Assert.AreEqual(elapsed, ledger.Entry.workedSeconds);
+        }
+
         private sealed class Clock : IGameTimeService
         {
             public event Action<int, float> OnGameMinuteChanged { add { } remove { } }

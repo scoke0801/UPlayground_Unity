@@ -70,6 +70,93 @@ namespace UPlayGround.Core.Tests
         }
 
         [Test]
+        public void 같은_근무시각으로_다음날_건너뛰어도_이전_예약을_해제한다()
+        {
+            object routine = Routine(), point = Point();
+            Call(routine, "OnMinuteChanged", 3, 600f);
+            Assert.IsTrue(Reserve(point, routine, out ulong token));
+            var step = Activator.CreateInstance(ActorType("NpcRoutine+Step"));
+            Set(step, "point", point);
+            Set(routine, "_activeStep", step);
+            Set(routine, "_reservation", token);
+            Call(routine, "OnMinuteChanged", 4, 600f);
+            Assert.IsTrue(Reserve(point, CreateObject(), out _));
+        }
+
+        [Test]
+        public void 같은_근무시간대_건너뛰기는_경과_재계산을_예약한다()
+        {
+            object routine = Routine();
+            Call(routine, "OnMinuteChanged", 3, 600f);
+            Call(routine, "OnMinuteChanged", 3, 601f);
+            Assert.IsFalse((bool)Get(routine, "_resumePending"));
+            Call(routine, "OnMinuteChanged", 3, 860f);
+            Assert.IsTrue((bool)Get(routine, "_resumePending"));
+        }
+
+        [Test]
+        public void 식사_시각은_가구마다_일관되고_근무_안에_있다()
+        {
+            var method = ActorType("NpcRoutine").GetMethod("BreakStart", BindingFlags.Static | BindingFlags.NonPublic);
+            int Start(string key) => (int)method.Invoke(null, new object[] { 360, 1080, 30, key });
+            var slots = new HashSet<int>();
+            for (int i = 0; i < 200; i++)
+            {
+                string key = "house." + i;
+                int minute = Start(key);
+                Assert.That(minute, Is.InRange(690, 750));
+                Assert.AreEqual(minute, Start(key));
+                slots.Add(minute);
+            }
+            Assert.Greater(slots.Count, 30);
+        }
+
+        [Test]
+        public void 최초_위험_대피는_기존_근무_재시도와_중복_상태종료를_기다리지_않는다()
+        {
+            object routine = Routine();
+            Set(routine, "_retryAt", float.MaxValue);
+            Call(routine, "SetLocalAlarm", true);
+            Call(routine, "CancelRoutine");
+            Assert.Zero((float)routine.GetType().GetProperty("RetryIn").GetValue(routine));
+            Set(routine, "_retryAt", float.MaxValue);
+            Call(routine, "SetLocalAlarm", true);
+            Assert.AreEqual(float.MaxValue, Get(routine, "_retryAt"));
+        }
+
+        [TestCase(600, 603, true, 2.2f, false)]
+        [TestCase(600, 604, true, 2.2f, true)]
+        [TestCase(600, 599, true, 2.2f, true)]
+        [TestCase(1439, 0, false, 1f, true)]
+        public void 프레임_경과와_시각_도약을_구분한다(int before, int now, bool sameDay, float elapsed, bool expected)
+        {
+            var method = ActorType("NpcRoutine").GetMethod("IsClockJump", BindingFlags.Static | BindingFlags.NonPublic);
+            Assert.AreEqual(expected, method.Invoke(null, new object[] { before, now, sameDay, elapsed }));
+        }
+
+        [Test]
+        public void 국소_전투가_끝나도_별도_위험은_유지한다()
+        {
+            object routine = Routine();
+            Call(routine, "SetLocalAlarm", true);
+            Call(routine, "SetRiskActive", true);
+            Call(routine, "SetLocalAlarm", false);
+            Assert.IsTrue((bool)Get(routine, "_isRiskActive"));
+            Call(routine, "SetRiskActive", false);
+            Assert.IsFalse((bool)Get(routine, "_isRiskActive"));
+        }
+
+        [Test]
+        public void 휴식점_접근에_실패하면_근무_재시도를_허용한다()
+        {
+            object routine = Routine();
+            Set(routine, "_useRest", true);
+            Set(routine, "_activeStep", Get(routine, "_rest"));
+            Call(routine, "ReportBlocked");
+            Assert.IsFalse((bool)Get(routine, "_useRest"));
+        }
+
+        [Test]
         public void 미준비_일과는_배회를_막지_않고_준비된_일과는_재시도_중에도_소유한다()
         {
             object routine = Routine();

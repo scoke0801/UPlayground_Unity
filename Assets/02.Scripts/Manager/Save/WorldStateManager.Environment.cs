@@ -4,6 +4,7 @@ using UnityEngine;
 using UPlayGround.Core.ReactiveEnvironment;
 using UPlayGround.Data.Save;
 using UPlayGround.Data.ReactiveEnvironment;
+using UPlayGround.Data.Reward;
 using UPlayGround.Gameplay.World.ReactiveEnvironment;
 
 namespace UPlayGround.Manager
@@ -267,6 +268,33 @@ namespace UPlayGround.Manager
             return false;
         }
 
+        private readonly SettledDebris<ReactiveEnvironmentObject> _debris = new(owner =>
+        {
+            if (owner != null) owner.ReleaseSettledFragments();
+        });
+        private float _debrisCellSize;
+
+        private (int x, int z) DebrisCell(Vector3 position) =>
+            (Mathf.FloorToInt(position.x / _debrisCellSize), Mathf.FloorToInt(position.z / _debrisCellSize));
+
+        internal void RetainDebris(ReactiveEnvironmentObject owner)
+        {
+            var scene = owner.gameObject.scene;
+            var bridge = World.WorldBuilderRuntimeBridge.Active;
+            var recipe = owner.Definition.destruction;
+            (int x, int z)? cell = null;
+            if (bridge == null || !bridge.OwnsChunk(scene))
+            {
+                // 기존 잔해와 같은 좌표계를 유지하고 마지막 잔해가 사라진 뒤에만 크기를 갱신한다.
+                if (!_debris.NeedsPlayerCell) _debrisCellSize = recipe.fragmentSectionSize;
+                cell = DebrisCell(owner.transform.position);
+            }
+            _debris.Add(owner, scene.handle, cell, recipe.fragmentSectionLimit, recipe.fragmentWorldLimit);
+        }
+
+        internal void ForgetDebris(ReactiveEnvironmentObject owner) => _debris.Forget(owner);
+        internal void UnloadDebris(int sceneHandle) => _debris.Unload(sceneHandle);
+
         private void TickEnvironment(float deltaTime)
         {
             if (deltaTime <= 0) return;
@@ -275,6 +303,9 @@ namespace UPlayGround.Manager
             foreach (var entry in _environmentDefinitions)
                 domainStep = Mathf.Min(domainStep, entry.Key.tickSeconds);
             _environmentRemainder += deltaTime;
+            if (_debris.NeedsPlayerCell && _environmentRemainder >= domainStep &&
+                Services.TryGet<IActorQueryService>(out var actors) && actors.PlayerTransform != null)
+                _debris.MoveTo(DebrisCell(actors.PlayerTransform.position));
             // 논리 스텝과 대기 보상이 없는 프레임은 전체 목록을 순회하지 않는다.
             if (_environmentRemainder < domainStep && !_environmentRewardsPending) return;
             _isTickingEnvironment = true;
@@ -384,6 +415,16 @@ namespace UPlayGround.Manager
         {
             var record = binding.record;
             if (!record.state.isBroken || record.rewardCommitted || !CanCommitEnvironmentReward(binding)) return;
+            int gold = binding.definition.impactGold;
+            if (gold > 0 && record.state.breakCause == EnvironmentBreakCause.Impact
+                && !(binding.target is ReactiveEnvironmentObject { OwnsGathering: true }))
+            {
+                // 지급이 거절되면 기존 환경 보상 대기열에서 다시 처리한다.
+                if (Services.TryGet<IRewardService>(out var service))
+                    record.rewardCommitted = service.TryGrant(new RewardData { gold = gold }, RewardGrantTarget.BattleParty)
+                        == RewardGrantResult.Success;
+                return;
+            }
             if (!Services.TryGet<IItemService>(out var items) || !items.IsItemDBLoaded
                 || !Services.TryGet<IGroundDropService>(out var drops)
                 || drops.Settings == null) return;
@@ -499,6 +540,7 @@ namespace UPlayGround.Manager
             _environmentRemainder = remainder;
             _environmentBindings = bindings;
             _environmentRainCapacity = rainCapacity;
+            _debris.Clear();
             _environmentRain.ResetPositionRegistrations();
             _environmentNeedsFixedTick = true;
             _environmentRewardsPending = true;

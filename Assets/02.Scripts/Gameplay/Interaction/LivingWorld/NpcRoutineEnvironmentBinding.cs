@@ -16,10 +16,16 @@ namespace UPlayGround.Gameplay.Interaction.LivingWorld
         [Range(0f, 1f), SerializeField] private float _windEnter = 0.65f;
         [Range(0f, 1f), SerializeField] private float _windExit = 0.5f;
         private EnvironmentController _boundEnvironment;
-        private bool _needsShelter;
         private object _sourceToken;
 
         private void OnEnable() => BindEnvironment(_environment);
+
+        public void BindResidents(EnvironmentController environment, NpcRoutine[] residents)
+        {
+            UnbindEnvironment();
+            _routines = residents;
+            BindEnvironment(environment);
+        }
 
         /// <summary>씬 생산자 교체 시 기존 구독과 소비 토큰을 해제하고 현재 상태부터 읽는다.</summary>
         public void BindEnvironment(EnvironmentController environment)
@@ -29,7 +35,6 @@ namespace UPlayGround.Gameplay.Interaction.LivingWorld
             if (!isActiveAndEnabled || environment == null) return;
             _boundEnvironment = environment;
             _sourceToken = new object();
-            _needsShelter = false;
             for (int i = 0; i < _routines.Length; i++) _routines[i]?.BindEnvironment(_sourceToken);
             environment.OnStateChanged += OnStateChanged;
             OnStateChanged(environment);
@@ -38,16 +43,19 @@ namespace UPlayGround.Gameplay.Interaction.LivingWorld
         private void OnStateChanged(EnvironmentController environment)
         {
             if (environment != _boundEnvironment) return;
-            if (environment.IsReady)
-            {
-                float rainThreshold = _needsShelter ? _rainExit : _rainEnter;
-                float windThreshold = _needsShelter ? _windExit : _windEnter;
-                _needsShelter = environment.Current.Rain > rainThreshold
-                    || environment.Current.Wind.sqrMagnitude > windThreshold * windThreshold;
-            }
+            string mapId = string.IsNullOrEmpty(_consumerMapId) ? environment.MapId : _consumerMapId;
+            float wind = environment.Current.Wind.sqrMagnitude;
             for (int i = 0; i < _routines.Length; i++)
-                _routines[i]?.ApplyEnvironment(_sourceToken, string.IsNullOrEmpty(_consumerMapId) ? environment.MapId : _consumerMapId, environment.Revision,
-                    environment.IsReady, _needsShelter);
+            {
+                var routine = _routines[i];
+                if (routine == null) continue;
+                // 카메라가 다른 강수 권역으로 건너가도 작업자 위치의 비를 적용한다.
+                float rainThreshold = routine.NeedsShelter ? _rainExit : _rainEnter;
+                float windThreshold = routine.NeedsShelter ? _windExit : _windEnter;
+                bool shelter = wind > windThreshold * windThreshold
+                    || environment.GetRainAt(routine.ActorPosition) > rainThreshold;
+                routine.ApplyEnvironment(_sourceToken, mapId, environment.Revision, environment.IsReady, shelter);
+            }
         }
 
         private void UnbindEnvironment()

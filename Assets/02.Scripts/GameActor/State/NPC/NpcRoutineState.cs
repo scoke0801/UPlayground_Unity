@@ -13,6 +13,8 @@ namespace UPlayGround.State
         private readonly NpcRoutine _routine;
         private bool _isWalking;
         private GameplayTag _travelSlot;
+        private Vector3 _passage;
+        private float _passageSpeed;
         public override ActorStateId StateId => ActorStateId.Wander;
 
         public NpcRoutineState(NpcMovementController controller, NpcRoutine routine) : base(controller) => _routine = routine;
@@ -73,11 +75,19 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion rotation, float deltaTime)
         {
+            _passage = default;
             if (_routine == null || !_routine.CanRun || _routine.Target == null) return;
             if (_routine.TryGetWorkAlignmentRotation(rotation, deltaTime, out var aligned))
             { rotation = aligned; return; }
             Vector3 direction = Vector3.ProjectOnPlane(_routine.Target.position - motor.TransientPosition, motor.CharacterUp);
-            Quaternion target = direction.magnitude <= _routine.ArrivalDistance
+            float remaining = direction.magnitude - _routine.ArrivalDistance;
+            if (remaining > 0f && !_routine.IsWorking && motor.GroundingStatus.IsStableOnGround)
+            {
+                _passageSpeed = npcController.MaxWalkMoveSpeed * _routine.SpeedMultiplier;
+                _passage = npcController.ChoosePassage(direction.normalized, remaining, deltaTime, ref _passageSpeed);
+                direction = _passage;
+            }
+            Quaternion target = remaining <= 0f
                 ? _routine.Target.rotation : Quaternion.LookRotation(direction.normalized, motor.CharacterUp);
             rotation = Quaternion.Slerp(rotation, target, 1f - Mathf.Exp(-npcController.OrientationSharpness * deltaTime)).normalized;
         }
@@ -99,8 +109,10 @@ namespace UPlayGround.State
                 || !motor.GroundingStatus.IsStableOnGround) return;
             Vector3 offset = Vector3.ProjectOnPlane(_routine.Target.position - motor.TransientPosition, motor.CharacterUp);
             if (offset.magnitude <= _routine.ArrivalDistance) return;
-            Vector3 direction = motor.GetDirectionTangentToSurface(offset.normalized, motor.GroundingStatus.GroundNormal);
-            float speed = npcController.MaxWalkMoveSpeed * _routine.SpeedMultiplier;
+            bool hasPassage = _passage != Vector3.zero;
+            Vector3 direction = motor.GetDirectionTangentToSurface(hasPassage ? _passage : offset.normalized,
+                motor.GroundingStatus.GroundNormal);
+            float speed = hasPassage ? _passageSpeed : npcController.MaxWalkMoveSpeed * _routine.SpeedMultiplier;
             var target = direction * Mathf.Min(speed, offset.magnitude / Mathf.Max(deltaTime, 0.0001f));
             // 도착·작업 정렬은 기존 일과에 맡긴다. 경유점 간 접근에서만 방향과 실제 보폭을 반영한다.
             var gait = ResolveTravelSlot();
@@ -118,6 +130,8 @@ namespace UPlayGround.State
         {
             if (_routine == null || _routine.IsWorking && !_routine.IsAligningWork
                 || _routine.Target == null || hitStabilityReport.IsStable) return;
+            // 보행자와 잠시 스치면 다음 스텝에서 다시 양보한다. 작업 접촉 정렬은 실패 판정을 유지한다.
+            if (!_routine.IsAligningWork && NpcMovementController.IsPedestrian(hitCollider)) return;
             // KCC의 가장자리 판정은 걸을 수 있는 지형도 일시적으로 불안정하다고 보고한다.
             // 지면 법선까지 벽으로 취급하면 완만한 흙길에서 일과가 즉시 취소된다.
             if (Vector3.Dot(hitNormal, motor.CharacterUp) >= Mathf.Cos(motor.MaxStableSlopeAngle * Mathf.Deg2Rad)) return;

@@ -34,7 +34,7 @@ namespace UPlayGround.Tool.Editor.Combat
         private const string DataRoot = "Assets/10.Datas/Actor/Enemy/Mimic";
         private const string DatabasePath = "Assets/10.Datas/Actor/DataBase/ActorDatabase.asset";
         private const string DefinitionPath = "Assets/10.Datas/Actor/DataBase/Mimic.asset";
-        private const string ModelPath = "Assets/08.Models/Characters/Mimic/Mimic.fbx";
+        private const string ModelPath = "Assets/08.Models/Characters/Runtime/Monster/Mimic/Mimic.fbx";
         private const string PrefabPath = "Assets/03.Prefabs/Actor/Monster/Monster_Mimic.prefab";
         private const string SourceDefinitionPath = "Assets/10.Datas/Actor/DataBase/SpiderMinion_1.asset";
         private const string SourceAbilityRoot = "Assets/10.Datas/Ability/Actor/Spider_Minion/";

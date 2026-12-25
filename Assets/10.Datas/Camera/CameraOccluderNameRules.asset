@@ -80,6 +80,91 @@ MonoBehaviour:
     mode: 0
     coversInterior: 1
     note: "중성 무기상점 본채와 현관"
+  - namePattern: WeighHouse_LOD
+    isPrefix: 1
+    mode: 0
+    coversInterior: 1
+    note: "남동 군수 검량소의 처마와 기둥"
+  - namePattern: COL_OuterHome
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "외성 누마루 농가"
+  - namePattern: COL_CornerTower
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "외성 모서리 망루"
+  - namePattern: COL_CourtyardWell
+    isPrefix: 0
+    mode: 0
+    coversInterior: 0
+    note: "장터 우물과 지붕"
+  - namePattern: COL_Jail
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 감옥"
+  - namePattern: COL_Barracks
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 병영"
+  - namePattern: COL_Bakehouse
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 제빵소"
+  - namePattern: COL_CourtHomes
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 공동주택"
+  - namePattern: COL_Stable
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 마구간"
+  - namePattern: COL_WashCourt
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 세탁장"
+  - namePattern: COL_MarketArcade
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 장터 회랑"
+  - namePattern: COL_WorkShed
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 작업장"
+  - namePattern: COL_TeaGarden
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 차 정자"
+  - namePattern: COL_WatchGarden
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "중앙 성채 지휘 정자"
+  - namePattern: COL_Granary
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "외성 군량창고와 하역채"
+  - namePattern: COL_GuardPost
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "남문 초소"
+  - namePattern: COL_Warehouse
+    isPrefix: 0
+    mode: 0
+    coversInterior: 1
+    note: "외성 물류창고와 등록소"
   - namePattern: CitadelSmithy
     isPrefix: 0
     mode: 0

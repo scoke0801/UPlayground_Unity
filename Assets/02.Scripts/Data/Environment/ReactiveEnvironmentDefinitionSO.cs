@@ -15,6 +15,8 @@ namespace UPlayGround.Data.ReactiveEnvironment
         [Min(0.01f)] public float tickSeconds = 0.2f;
         public EnvironmentReactionParameters reaction = new();
         public List<ItemDropList> impactDrops = new();
+        [Min(0), Tooltip("타격 파괴 시 직접 지급한다. 바닥 드롭과 함께 사용하지 않는다.")]
+        public int impactGold;
         public List<ItemDropList> fireDrops = new();
         public Color wetTint = new(0.55f, 0.65f, 0.7f);
         public Color charTint = new(0.12f, 0.1f, 0.08f);
@@ -31,6 +33,7 @@ namespace UPlayGround.Data.ReactiveEnvironment
         public bool IsValid() => !string.IsNullOrWhiteSpace(definitionId) && schemaVersion == 1
             && EnvironmentReaction.IsNonNegativeFinite(tickSeconds) && tickSeconds > 0
             && reaction != null && reaction.IsValid()
+            && impactGold >= 0 && (impactGold == 0 || impactDrops == null || impactDrops.Count == 0)
             && EnvironmentReaction.IsNonNegativeFinite(spreadRadius)
             && EnvironmentReaction.IsNonNegativeFinite(spreadHeatPerSecond)
             && EnvironmentReaction.IsNonNegativeFinite(windInfluence) && windInfluence <= 1

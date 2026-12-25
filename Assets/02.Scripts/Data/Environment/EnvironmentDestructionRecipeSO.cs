@@ -27,7 +27,27 @@ namespace UPlayGround.Data.ReactiveEnvironment
         public LayerMask fallBlockerLayers;
         public bool changesShelter;
         public bool changesNavigation;
-        public bool IsValid => (completionPolicy == EnvironmentCompletionPolicy.PersistentRemnant
+        [Header("실내 파편")]
+        [Tooltip("UV3에 파편 번호와 개수를 구운 잔해만 사용한다.")]
+        public bool scatterFragments;
+        [Min(0)] public float scatterDistance;
+        [Range(0, 180)] public float scatterHalfAngle;
+        [Min(0)] public float fragmentLift;
+        [UnityEngine.Serialization.FormerlySerializedAs("fragmentDespawnDistance")]
+        [Tooltip("청크가 없는 씬에서 사용하는 격자 한 변의 길이(m). 인접 칸까지 유지한다.")]
+        [Min(1)] public float fragmentSectionSize;
+        [Min(1)] public int fragmentSectionLimit = 20;
+        [Min(1)] public int fragmentWorldLimit = 100;
+        public LayerMask fragmentBlockers;
+        private bool HasValidScatter => !scatterFragments ||
+            mode == EnvironmentDestructionMode.Swap && swapCollapseAngle == 0 &&
+            completionPolicy == EnvironmentCompletionPolicy.PersistentRemnant &&
+            EnvironmentReaction.IsNonNegativeFinite(scatterDistance) && scatterDistance > 0 &&
+            EnvironmentReaction.IsNonNegativeFinite(scatterHalfAngle) && scatterHalfAngle <= 180 &&
+            EnvironmentReaction.IsNonNegativeFinite(fragmentLift) && fragmentLift > 0 &&
+            EnvironmentReaction.IsNonNegativeFinite(fragmentSectionSize) && fragmentSectionSize >= 1 &&
+            fragmentSectionLimit > 0 && fragmentWorldLimit >= fragmentSectionLimit && fragmentBlockers.value != 0;
+        public bool IsValid => HasValidScatter && (completionPolicy == EnvironmentCompletionPolicy.PersistentRemnant
             || completionPolicy == EnvironmentCompletionPolicy.ClearAfterSettlement
             && EnvironmentReaction.IsNonNegativeFinite(settlementSeconds)
             && EnvironmentReaction.IsNonNegativeFinite(blockedCollapseSeconds) && blockedCollapseSeconds > 0

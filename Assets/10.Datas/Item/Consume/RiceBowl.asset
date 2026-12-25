@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ff5a124b6c4984da9e5f4426d8d13b, type: 3}
+  m_Name: RiceBowl
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Item.ConsumableSO
+  itemId: 200009
+  itemName: "\uB530\uB73B\uD55C \uC300\uBC25"
+  itemDescription: "\uB530\uB73B\uD55C \uC300\uBC25. \uCD5C\uB300 \uCCB4\uB825\uC758
+    15%\uB97C \uD68C\uBCF5\uD55C\uB2E4."
+  weight: 0.25
+  itemType: 2
+  itemRarity: 1
+  icon: {fileID: 21300000, guid: cf24cdaffc38b8248acbdcb4392f02e9, type: 3}
+  vendorValue: 0
+  worldPrefab: {fileID: 4505649599604136718, guid: bdd7ad95a5ce7524f9b9f91034ef0f0d, type: 3}
+  effectType: 2
+  amount: 0.15
+  experienceAmount: 0
+  requireEffectiveUse: 1
+  cooldownGroup: {fileID: 11400000, guid: f37217880f714b83b74593dca9742440, type: 2}
+  cooldownDuration: 10

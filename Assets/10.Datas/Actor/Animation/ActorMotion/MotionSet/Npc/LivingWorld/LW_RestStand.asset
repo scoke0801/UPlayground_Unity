@@ -36,8 +36,8 @@ MonoBehaviour:
       maximumRate: 4
     motions:
     - id: ef403fced9da4b11ba549011a0b2b3db
-      motionName: RestStandLoop
-      motionClip: {fileID: 7400000, guid: 3e54198e3d23a4a4d9869928cc3a55b1, type: 2}
+      motionName: HumanF@Idle01
+      motionClip: {fileID: 3094330708855449807, guid: 0f69fd4f4ad106447896fb775199ed37, type: 3}
       markers: []
       clipStartTime: -1
       clipEndTime: -1

@@ -20,7 +20,9 @@ namespace UPlayGround.Components.LivingWorld
         private Vector3 _propPosition;
         private Quaternion _propRotation;
         private UnityEngine.Object _propHolder;
-        private static readonly HashSet<NpcWorkPoint> Points = new();
+        private static readonly Dictionary<(string map, string point), int> Counts = new();
+        private static readonly List<NpcWorkPoint> Pending = new();
+        private (string map, string point) _registered;
         private UnityEngine.Object _owner;
         private ulong _generation;
 
@@ -35,13 +37,35 @@ namespace UPlayGround.Components.LivingWorld
 
         private void OnEnable()
         {
-            Points.Add(this);
+            RegisterPoint();
             if (_sceneProp == null) return;
             _propParent = _sceneProp.parent;
             _propPosition = _sceneProp.localPosition;
             _propRotation = _sceneProp.localRotation;
         }
-        private void OnDisable() { RestoreSceneProp(); _owner = null; _generation++; Points.Remove(this); }
+        private void RegisterPoint()
+        {
+            UnregisterPoint();
+            if (string.IsNullOrWhiteSpace(_mapId) || string.IsNullOrWhiteSpace(_pointId))
+            {
+                Pending.Add(this);
+                return;
+            }
+            _registered = (_mapId, _pointId);
+            Counts.TryGetValue(_registered, out int count);
+            Counts[_registered] = count + 1;
+        }
+
+        private void UnregisterPoint()
+        {
+            Pending.Remove(this);
+            if (!Counts.TryGetValue(_registered, out int count)) return;
+            if (count == 1) Counts.Remove(_registered);
+            else Counts[_registered] = count - 1;
+            _registered = default;
+        }
+
+        private void OnDisable() { RestoreSceneProp(); _owner = null; _generation++; UnregisterPoint(); }
 
         /// <summary>예약한 실행만 같은 실물 소품을 손으로 인계한다. 이미 들고 재개한 경우 중복 부착하지 않는다.</summary>
         public bool TryTakeSceneProp(UnityEngine.Object owner, ulong generation, Transform hand)
@@ -86,9 +110,16 @@ namespace UPlayGround.Components.LivingWorld
             if (!isActiveAndEnabled || owner == null || _owner != null
                 || _propHolder != null && _propHolder != owner
                 || string.IsNullOrWhiteSpace(_mapId) || string.IsNullOrWhiteSpace(_pointId)) return false;
-            foreach (NpcWorkPoint point in Points)
-                if (point != null && point != this && point._mapId == _mapId && point._pointId == _pointId)
-                    return false;
+            // 동적으로 생성된 점은 OnEnable 뒤에 식별자를 받을 수 있다.
+            for (int i = Pending.Count - 1; i >= 0; --i)
+            {
+                var point = Pending[i];
+                if (point == null) Pending.RemoveAt(i);
+                else if (!string.IsNullOrWhiteSpace(point._mapId) && !string.IsNullOrWhiteSpace(point._pointId))
+                    point.RegisterPoint();
+            }
+            if (_registered != (_mapId, _pointId)) RegisterPoint();
+            if (Counts[_registered] != 1) return false;
             _owner = owner;
             generation = ++_generation;
             return true;

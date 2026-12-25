@@ -42,7 +42,7 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
                     && _appliedDestruction.completion.phase < EnvironmentCompletionPhase.Cleared);
         private Collider[] _remnantColliders;
         private bool[] _remnantColliderEnabled;
-        private Collider[] _collapseColliders;
+        [System.NonSerialized] private Collider[] _collapseColliders;
         private bool[] _collapseColliderEnabled;
         private Quaternion _collapseRotation;
         private EnvironmentCompletionPhase _appliedPhase;
@@ -116,6 +116,10 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
         private bool _isBound;
         private ReactiveEnvironmentSurface _reactiveSurface;
         private ReactiveEnvironmentDestruction _destruction;
+        private MeshFilter _fragmentFilter;
+        private EnvironmentFragmentBurst _burst;
+        private Coroutine _burstRoutine;
+        private float _fragmentHeight;
         private bool _hasAppliedSnapshot;
         private EnvironmentDestructionSaveState _appliedDestruction;
         public ReactiveEnvironmentDefinitionSO Definition => _definition;
@@ -163,9 +167,17 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             _gathering = GetComponent<GatheringActor>();
             _destruction = GetComponent<ReactiveEnvironmentDestruction>();
             _destruction?.Initialize();
+            if (_definition?.destruction != null && _definition.destruction.scatterFragments && _remnant != null)
+            {
+                _fragmentFilter = _remnant.GetComponent<MeshFilter>();
+                if (_intact != null && _intact.TryGetComponent<MeshFilter>(out var source) && source.sharedMesh != null)
+                    _fragmentHeight = source.sharedMesh.bounds.size.y;
+            }
             _remnantColliders = _remnant != null ? _remnant.GetComponentsInChildren<Collider>(true) : System.Array.Empty<Collider>();
             _remnantColliderEnabled = new bool[_remnantColliders.Length];
             for (int i = 0; i < _remnantColliders.Length; i++) _remnantColliderEnabled[i] = _remnantColliders[i].enabled;
+            // 일반 교체형은 빈 배열과 무관하게 원형 전체를 비활성화한다.
+            _collapseColliders = null;
             if (_intact != null && _definition?.destruction != null && _definition.destruction.swapCollapseAngle > 0)
             {
                 _collapseRotation = _intact.transform.localRotation;
@@ -190,6 +202,7 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
         private void OnEnable() { if (_hasStarted) Bind(); }
         private void OnDisable()
         {
+            StopFragments();
             if (_world != null && _isBound) _world.UnregisterEnvironment(this);
             _isBound = false;
             _reactiveSurface?.Release();
@@ -250,6 +263,10 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             if (_definition.surfaceBackend == EnvironmentSurfaceBackend.ReactiveToon
                 && ReactiveEnvironmentSurface.Validate(transform, GetSurfaceBindings(), _excludedSurfaces) != null) return false;
             if (_definition.destruction != null && (_destruction == null || !_destruction.IsValid(_definition.destruction))) return false;
+            if (_definition.destruction != null && _definition.destruction.scatterFragments &&
+                (_fragmentFilter == null || _fragmentFilter.sharedMesh == null || !_fragmentFilter.sharedMesh.isReadable ||
+                 !_fragmentFilter.sharedMesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord2) ||
+                 _fragmentHeight <= 0)) return false;
             if (_destruction?.RetainedStump != null && (_remnant == null || _destruction.RetainedStump.parent != _remnant.transform))
                 return false;
             return true;
@@ -372,7 +389,9 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
                     for (int i = 0; i < _collapseColliders.Length; i++)
                         if (_collapseColliders[i] != null)
                             _collapseColliders[i].enabled = !state.isBroken && _collapseColliderEnabled[i];
-                _remnant.SetActive(state.isBroken);
+                // 저장 복원은 파괴 여부만 반영하고 일회성 비산은 실제 마지막 타격에서 시작한다.
+                if (_fragmentFilter != null) StopFragments();
+                _remnant.SetActive(state.isBroken && _fragmentFilter == null);
             }
             if (applyStructure)
             {
@@ -510,7 +529,14 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             _destruction?.SetImpactDirection(fallDirection);
             bool accepted = CanTakeDamage() && _world.ApplyEnvironmentCombatHit(this, request.Damage, request.EnvironmentHit);
             float damage = accepted ? before - State.durability : 0;
-            if (damage > 0) PresentImpact(request.HitPoint, request.AttackDirection, normal);
+            if (damage > 0)
+            {
+                Vector3 direction = request.AttackDirection;
+                if (_fragmentFilter != null && request.Attacker != null &&
+                    Vector3.ProjectOnPlane(direction, Vector3.up).sqrMagnitude < 0.0001f)
+                    direction = transform.position - request.Attacker.transform.position;
+                PresentImpact(request.HitPoint, direction, normal);
+            }
             return new CombatResult(new HitContext(request, null), new DefenseResult(DefenseOutcome.None, accepted),
                 new DamageResult(request.Damage, damage, 1, 0, 1, 1, false, default), default, default);
         }
@@ -577,8 +603,36 @@ namespace UPlayGround.Gameplay.World.ReactiveEnvironment
             return -direction;
         }
 
+        private void StopFragments()
+        {
+            if (_burst == null) return;
+            if (_burstRoutine != null) StopCoroutine(_burstRoutine);
+            else if (_world != null) _world.ForgetDebris(this);
+            _burstRoutine = null;
+            ReleaseSettledFragments();
+        }
+
+        internal void SettleFragments(EnvironmentFragmentBurst burst)
+        {
+            if (!ReferenceEquals(_burst, burst)) return;
+            _burstRoutine = null;
+            if (_isBound && _world != null) _world.RetainDebris(this);
+            else ReleaseSettledFragments();
+        }
+
+        internal void ReleaseSettledFragments()
+        {
+            _burst?.Release();
+            _burst = null;
+        }
+
         private void PresentImpact(Vector3 point, Vector3 direction, Vector3 normal)
         {
+            if (State.isBroken && _fragmentFilter != null && _burst == null)
+            {
+                _burst = new EnvironmentFragmentBurst(_fragmentFilter, _definition.destruction);
+                _burstRoutine = StartCoroutine(_burst.Play(direction, _fragmentHeight, this));
+            }
             var profile = _definition.presentation;
             if (profile == null || _hitCooldown > 0) return;
             _hasImpactPoint = true; _impactPoint = point;

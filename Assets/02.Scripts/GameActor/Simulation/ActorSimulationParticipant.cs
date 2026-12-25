@@ -113,6 +113,7 @@ namespace UPlayGround.Simulation
             ActorStateId stateId = _movement.CurrentState?.StateId ?? ActorStateId.None;
             if (_actor is NpcActor npc)
                 return !npc.IsInteracting()
+                       && !(_movement is NpcMovementController controller && controller.Routine != null && controller.Routine.HasTool)
                        && !npc.IsDialogueStaged
                        && stateId is ActorStateId.Idle or ActorStateId.Wander;
 

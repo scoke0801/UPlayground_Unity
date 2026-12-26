@@ -177,7 +177,8 @@ namespace UPlayGround.Combat
                     guardOutcome == DefenseOutcome.GuardBreak && query.CanTakeDamage);
             }
 
-            if (CanParry(query, defenseType, hit.IsProjectile, hit.IsReflectableProjectile))
+            if (CanParry(query, defenseType, hit.IsProjectile, hit.IsReflectableProjectile,
+                    (hit.Attacker as MonsterActor)?.ActiveDefiance?.DeniesLightClash == true))
                 return new DefenseResult(DefenseOutcome.AttackClash, false);
 
             if (!query.CanTakeDamage)
@@ -245,7 +246,8 @@ namespace UPlayGround.Combat
             in PlayerDefenseQuery query,
             AttackDefenseType defenseType,
             bool isProjectile,
-            bool isReflectableProjectile)
+            bool isReflectableProjectile,
+            bool deniesLightClash)
         {
             // 투사체/AOE는 전달 방식 자체가 패리·카운터 대상이 아니다(디버그 AlwaysParry보다 우선).
             if (isProjectile && !isReflectableProjectile)
@@ -262,6 +264,7 @@ namespace UPlayGround.Combat
             return query.IsAttackState
                    && query.IsAttackCollisionActive
                    && query.IsCurrentAttackParryCapable
+                   && !deniesLightClash
                    && CombatPolicyResolver.CanParry(query.Policy, defenseType);
         }
     }

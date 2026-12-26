@@ -42,6 +42,11 @@ namespace UPlayGround.State
         private UPlayGround.Components.MonsterBreakGauge _channelGauge;
         private readonly bool _useTriggeredAbility;
 
+        // 버티며 되받아치는 공격은 피하거나 끊을 시간을 주려고 휘두르기 직전까지 느리게 재생한다.
+        private const float DefianceSwingSeconds = 0.15f;
+        private const float DefianceMinimumRate = 0.1f;
+        private float _defianceSwingTime;
+
         // Motion Warp는 재생 속도를 최저 0.5배까지 낮출 수 있다. 저작 길이의 2배와
         // 약간의 여유를 허용한 뒤에도 완료 콜백이 오지 않으면 공격 상태를 회수한다.
         private const float FALLBACK_ATTACK_TIMEOUT = 4f;
@@ -93,6 +98,7 @@ namespace UPlayGround.State
             _aimCommitTime = 0f;
             _hasAuthoredRotation = false;
             _openingWarp = default;
+            _defianceSwingTime = 0f;
             _motionWarp     = controller.MotionWarp;
 
             gameActor.GetComponent<UPlayGround.Components.PoiseStat>()?.SetHyperArmor(true);
@@ -119,6 +125,8 @@ namespace UPlayGround.State
                 var animState = motionAsset != null
                     ? gameActor.Animator.PlayAbilityMotion(_currentSkill.motionKey, 0.1f)
                     : null;
+                if (animState != null)
+                    BeginDefiantWindup();
                 if (!_currentSkill.useMotionEventTelegraph)
                     _combat.BeginCurrentSkillTelegraph();
                 if (_currentSkill.interruptibleByBreak && animState != null)
@@ -136,7 +144,7 @@ namespace UPlayGround.State
                     if (motionDuration > 0f)
                     {
                         _attackTimeout =
-                            motionDuration / MINIMUM_WARP_PLAY_RATE
+                            motionDuration / (MINIMUM_WARP_PLAY_RATE * gameActor.Animator.MotionTimelineSpeed)
                             + MOTION_COMPLETION_GRACE;
                     }
 
@@ -154,6 +162,27 @@ namespace UPlayGround.State
                 Debug.LogWarning("[EnemyAttackState] 사용 가능한 스킬이 없습니다!");
                 TransitionToNextState();
             }
+        }
+
+        private void BeginDefiantWindup()
+        {
+            var defiance = (gameActor as MonsterActor)?.ActiveDefiance;
+            if (defiance == null) return;
+            defiance.MarkAttackStarted();
+            var animator = gameActor.Animator;
+            if (!animator.TryGetTimeUntilNextEvent<BeginCollisionEvent, SpawnProjectileEvent>(out float untilHit)) return;
+            float rate = EnemyDefiance.ResolveWindupRate(
+                untilHit, DefianceSwingSeconds, defiance.RemainingWarning, DefianceMinimumRate);
+            if (rate >= 1f) return;
+            _defianceSwingTime = animator.CurrentMotionSetTime + untilHit - DefianceSwingSeconds;
+            animator.MotionTimelineSpeed = rate;
+        }
+
+        private void EndDefiantWindup()
+        {
+            if (_defianceSwingTime <= 0f) return;
+            _defianceSwingTime = 0f;
+            gameActor.Animator.MotionTimelineSpeed = 1f;
         }
 
         private void TryBeginOpeningWarp()
@@ -184,6 +213,8 @@ namespace UPlayGround.State
         {
             base.OnExit(toState);
 
+            EndDefiantWindup();
+            (gameActor as MonsterActor)?.ActiveDefiance?.End();
             _channelGauge = null;
             _motionWarp?.EndTargetLock();
             _motionWarp?.EndMotionWarpForStateExit();
@@ -216,6 +247,8 @@ namespace UPlayGround.State
             }
 
             _attackTimer += deltaTime;
+            if (_defianceSwingTime > 0f && gameActor.Animator.CurrentMotionSetTime >= _defianceSwingTime)
+                EndDefiantWindup();
             if (_openingWarp.IsValid && gameActor.Animator.CurrentMotionSetTime >= _aimCommitTime)
             {
                 _combat.EndMotionWarp(_openingWarp);

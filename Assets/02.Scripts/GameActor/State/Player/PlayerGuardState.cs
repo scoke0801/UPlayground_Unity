@@ -21,7 +21,7 @@ namespace UPlayGround.State
     /// <summary>
     /// 방어 상태
     /// </summary>
-    public class PlayerGuardState : PlayerActorState
+    public partial class PlayerGuardState : PlayerActorState
     {
         public override ActorStateId StateId => ActorStateId.Guard;
         private PlayerCombat _combat;
@@ -84,6 +84,7 @@ namespace UPlayGround.State
             _guardBlockRecoilDirection = Vector3.zero;
             _guardBlockRecoilTimer = 0f;
             _guardMotionRestoreFailed = false;
+            BeginGuardMove();
 
             playerActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Guard, 0.1f);
         }
@@ -94,6 +95,8 @@ namespace UPlayGround.State
             {
                 _combat.IsGuarding = false;
             }
+
+            EndGuardMove();
 
             // Guard 모션의 InfiniteLoop(유지 구간) 해제 → 다음 모션으로 진행 허용
             playerActor.Animator.BreakAllInfiniteLoops();
@@ -138,7 +141,8 @@ namespace UPlayGround.State
                 return;
             }
 
-            EnsureGuardMotionPlaying();
+            if (!UpdateGuardMoveMotion())
+                EnsureGuardMotionPlaying();
         }
 
         /// <summary>
@@ -162,6 +166,9 @@ namespace UPlayGround.State
         
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            if (TryFaceGuardTarget(ref currentRotation, deltaTime))
+                return;
+
             // 가드는 정면만 막으므로, 유지 중에도 이동 입력 방향으로 돌아설 수 있어야 한다.
             Vector3 aim = playerController.MoveInputVector;
             if (aim.sqrMagnitude > 0.01f)
@@ -178,12 +185,13 @@ namespace UPlayGround.State
         {
             if (motor.GroundingStatus.IsStableOnGround)
             {
-                // Guard 중에는 거의 정지 상태 유지
-                Vector3 targetVelocity = Vector3.zero;
-                currentVelocity = Vector3.Lerp(
-                    currentVelocity,
-                    targetVelocity,
-                    1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                if (!TryUpdateGuardMoveVelocity(ref currentVelocity, deltaTime))
+                {
+                    currentVelocity = Vector3.Lerp(
+                        currentVelocity,
+                        Vector3.zero,
+                        1 - Mathf.Exp(-controller.StableMovementSharpness * deltaTime));
+                }
 
                 if (_guardBlockRecoilTimer > 0f)
                 {
@@ -203,6 +211,7 @@ namespace UPlayGround.State
         public void ApplyGuardOutcome(AttackData incomingAttack, DefenseOutcome outcome)
         {
             FaceIncomingAttack(incomingAttack);
+            HoldGuardMoveForBlock(incomingAttack);
             _combat.CommitGuardOutcome(outcome);
 
             // 일반 가드 드롭 스폰

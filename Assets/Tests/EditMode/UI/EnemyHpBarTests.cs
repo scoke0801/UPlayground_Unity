@@ -61,6 +61,18 @@ namespace UPlayGround.UI.Tests
                     type.GetMethod("RefreshElement", Private).Invoke(view, new object[] { CombatElement.Fire });
                     Assert.That(rect.Find("breakPanel/breakIcon").GetComponent<Image>().sprite,
                         Is.SameAs(theme.EnemyElement(CombatElement.Fire)));
+                    var rim = rect.Find("breakPanel/BreakRim").GetComponent<Image>();
+                    var frame = (RectTransform)rect.Find("breakPanel/ElementFrame");
+                    var originalSize = frame.sizeDelta;
+                    var setBreak = type.GetMethod("SetBreakGaugeEmptyUiActive");
+                    setBreak.Invoke(view, new object[] { true });
+                    Assert.That(rim.enabled, Is.True);
+                    var health = (RectTransform)rect.Find("HealthFrame");
+                    float right = rim.transform.parent.localPosition.x + rim.rectTransform.sizeDelta.x / Mathf.Sqrt(2f);
+                    Assert.That(right, Is.LessThan(health.localPosition.x - health.sizeDelta.x * .5f));
+                    setBreak.Invoke(view, new object[] { false });
+                    Assert.That(rim.enabled, Is.False);
+                    Assert.That(frame.sizeDelta, Is.EqualTo(originalSize));
                 }
             }
             finally

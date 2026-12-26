@@ -142,6 +142,7 @@ MonoBehaviour:
         hitParticleName: LiteHit
         pullForce: 10
         airborneForce: 8
+        airborneSlamSpeed: 17
         knockBackForce: 10
         knockBackDrag: 20
         grabDuration: 1.5
@@ -213,11 +214,12 @@ MonoBehaviour:
     defenseType: 0
     isAerialSkill: 1
     isDiveAttack: 1
-    diveDescentSpeed: 10
+    diveDescentSpeed: 14
+    diveDelay: 0.45
     aerialSkillWeight: 1
     aerialMovement:
       minimumEntryUpwardSpeed: 0
-      startupGravityScale: 1
+      startupGravityScale: 0.05
       startupDuration: 0.1
       apexGravityScale: 1
       apexVelocityThreshold: 0

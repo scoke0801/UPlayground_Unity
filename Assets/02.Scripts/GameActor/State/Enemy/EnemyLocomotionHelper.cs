@@ -12,7 +12,7 @@ namespace UPlayGround.State
     /// </summary>
     public static class EnemyLocomotionHelper
     {
-        public enum LocoStyle { WalkSlow, Walk, Run }
+        public enum LocoStyle { WalkSlow, Walk, Run, Guard }
 
         // 속도가 이 이하면 방향 갱신 생략 (감속 중 애니메이션 전환 방지)
         public const float MIN_SPEED_SQ = 0.25f; // 0.5 m/s
@@ -70,6 +70,13 @@ namespace UPlayGround.State
                     abs <= 157.5f ? (right ? UPlayGround.Data.Actor.Animation.MotionTags.Walk_Slow_B_R45  : UPlayGround.Data.Actor.Animation.MotionTags.Walk_Slow_B_L45) :
                                     UPlayGround.Data.Actor.Animation.MotionTags.Walk_Slow_B,
 
+                LocoStyle.Guard =>
+                    abs <= 22.5f  ? MotionTags.Guard_Walk :
+                    abs <= 67.5f  ? (right ? MotionTags.Guard_Walk_F_R45 : MotionTags.Guard_Walk_F_L45) :
+                    abs <= 112.5f ? (right ? MotionTags.Guard_Walk_F_R90 : MotionTags.Guard_Walk_F_L90) :
+                    abs <= 157.5f ? (right ? MotionTags.Guard_Walk_B_R45 : MotionTags.Guard_Walk_B_L45) :
+                                    MotionTags.Guard_Walk_B,
+
                 _ =>  // Walk
                     abs <= 22.5f  ? UPlayGround.Data.Actor.Animation.MotionTags.Walk :
                     abs <= 67.5f  ? (right ? UPlayGround.Data.Actor.Animation.MotionTags.Walk_F_R45  : UPlayGround.Data.Actor.Animation.MotionTags.Walk_F_L45) :
@@ -102,6 +109,7 @@ namespace UPlayGround.State
         {
             LocoStyle.Run      => UPlayGround.Data.Actor.Animation.MotionTags.Run,
             LocoStyle.WalkSlow => UPlayGround.Data.Actor.Animation.MotionTags.Walk_Slow,
+            LocoStyle.Guard    => MotionTags.Guard_Walk,
             _                  => UPlayGround.Data.Actor.Animation.MotionTags.Walk,
         };
 
@@ -230,6 +238,11 @@ namespace UPlayGround.State
                 if (key == GetKey((i <= 4 ? i : i - 8) * Sector, style)) return true;
             return false;
         }
+
+        /// <summary>몸의 정면을 유지한 채 direction으로 걷는 방향 클립을 고른다. 해당 걸음이 없으면 default.</summary>
+        public static GameplayTag ResolveStrafe(ActorAnimator animator, Vector3 direction, Transform facing, LocoStyle style)
+            => animator.HasMoveClip(ForwardKey(style)) && direction.sqrMagnitude > 0.0001f
+                ? NearestStride(animator, direction.normalized, facing, style, animator.PlayingSlot) : default;
 
         // 8방향 중 실제 보유한 가장 가까운 방향을 고른다. 경계에서는 이전 방향에 한 구역의 1/8만큼 여유를 준다.
         private static GameplayTag NearestStride(ActorAnimator animator, Vector3 velocity, Transform facing,

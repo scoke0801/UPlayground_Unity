@@ -360,7 +360,8 @@ MonoBehaviour:
   executionMode: 0
   editorMemo: 
   presentation:
-    displayName: Ultimate
+    displayName: 광풍
+    battleLine: 발밑 조심해!
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

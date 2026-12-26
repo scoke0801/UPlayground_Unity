@@ -29,7 +29,31 @@
       "name": "00 Survival And Acquire",
       "priority": 1000,
       "rules": [
+        {
+            "name": "DefyLightCombo",
+            "priority": 1100,
+            "when": [
+                { "condition": "HasTarget" },
+                { "condition": "CanDefyLightHits" }
+            ],
+            "do": [
+                { "action": "BeginDefiance" },
+                { "action": "ExecuteAttack" }
+            ]
+        },
         { "name": "BlockedKeep", "priority": 1000, "when": [{ "condition": "IsBlockedEnemyState" }], "do": [{ "action": "KeepCurrentState" }] },
+        {
+            "name": "DefyLightComboAfterState",
+            "priority": 995,
+            "when": [
+                { "condition": "HasTarget" },
+                { "condition": "CanDefyLightHits" }
+            ],
+            "do": [
+                { "action": "BeginDefiance" },
+                { "action": "ExecuteAttack" }
+            ]
+        },
         { "name": "NoTargetIdle", "priority": 990, "when": [{ "condition": "HasTarget", "invert": true }], "do": [{ "action": "PatrolOrIdle" }] }
       ]
     },

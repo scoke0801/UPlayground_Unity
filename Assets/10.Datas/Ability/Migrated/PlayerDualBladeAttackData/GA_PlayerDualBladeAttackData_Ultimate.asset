@@ -16,7 +16,8 @@ MonoBehaviour:
   executionMode: 0
   editorMemo: 
   presentation:
-    displayName: Ultimate
+    displayName: 잔월
+    battleLine: 눈 깜빡하면 끝이야.
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

@@ -15,7 +15,8 @@ MonoBehaviour:
   abilityId: Player.Default.Ultimate
   editorMemo: 
   presentation:
-    displayName: Skill2
+    displayName: 결정타
+    battleLine: 내가 길을 열게.
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

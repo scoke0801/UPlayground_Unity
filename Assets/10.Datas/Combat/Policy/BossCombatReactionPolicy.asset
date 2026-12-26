@@ -21,6 +21,7 @@ MonoBehaviour:
     allowKnockdown: 0
     allowAirborne: 0
     allowGrab: 0
+    attacksDenyParry: 1
     hitVulnerabilityMultiplier: 0
     stunVulnerabilityMultiplier: 0
     knockdownVulnerabilityMultiplier: 0
@@ -43,3 +44,36 @@ MonoBehaviour:
       skillAttack: 0
       chargeAttack: 0
     useHitFlinch: 1
+    hitRecoil:
+      disabled: 0
+      stiffness: 19
+      damping: 0.5
+      maximumDegrees: 13
+      headLagSeconds: 0.028
+      hitStopRate: 0.45
+      flinchOnlyFromFront: 1
+      peakDegrees:
+        normalAttack: 4
+        heavyAttack: 8
+        jumpAttack: 5.5
+        dashAttack: 5.5
+        finishAttack: 10
+        skillAttack: 9
+        chargeAttack: 10
+    defiance:
+      disabled: 0
+      warningSeconds: 1.4
+      minimumLevel: 0
+      shieldMinimumLevel: 0
+      requiredLightHits: 6
+      cooldownSeconds: 14
+      lightPoiseRate: 0.25
+      deniesLightClash: 1
+      shatterStunSeconds: 1.2
+      glowColor: {r: 2.1, g: 0.95, b: 0.14, a: 1}
+      glowPulse: 0.28
+      glowPulseSpeed: 18
+      startFxKey: 
+      startSoundKey: Combat_Guard
+      shatterFxKey: playerGuardFX
+      shatterSoundKey: Combat_Hit_Break

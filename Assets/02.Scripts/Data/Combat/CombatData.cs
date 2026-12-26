@@ -201,6 +201,8 @@ namespace UPlayGround.Data
         public float knockBackForce = 10f;
         [Tooltip("넉백 감속 강도. 높을수록 빠르게 멈춤\nKnockBack 권장: 20 / Airborne 권장: 5")]
         public float knockBackDrag  = 20f;
+        [Tooltip("이미 띄워진 적을 내리꽂는 하강 속도(m/s). 0이면 내리꽂지 않는다. 지상의 적에게는 영향이 없다.")]
+        [Min(0f)] public float airborneSlamSpeed;
 
         [Header("Grab")]
         [Tooltip("Grab 지속 시간 (초)")]
@@ -292,6 +294,18 @@ namespace UPlayGround.Data
             if (!HasHitPhases) return HitPhaseData.CreateNonDamaging();
             return hitPhases[Mathf.Clamp(index, 0, hitPhases.Count - 1)];
         }
+    }
+
+    /// <summary>적을 띄우는 데 성공한 순간 공격자도 함께 솟는 탄도. 빗나가거나 띄울 수 없는 적이면 발동하지 않는다.</summary>
+    [Serializable]
+    public class SelfLaunchProfile
+    {
+        [Tooltip("함께 솟는 속도(m/s). 0이면 솟지 않는다.")]
+        [Min(0f)] public float upwardSpeed;
+        [Tooltip("이 공격이 끝나거나 공중 공격으로 이어질 때까지의 중력 배율 보정")]
+        [Min(0f)] public float gravityScale = 1f;
+
+        public bool IsEnabled => upwardSpeed > 0f;
     }
 
     [Serializable]
@@ -387,13 +401,18 @@ namespace UPlayGround.Data
 
         [Header("Defense")]
         public AttackDefenseType defenseType = AttackDefenseType.Parryable;
+        [Tooltip("켜면 패리할 수 없는 등급(정예·보스)이 써도 이 공격은 패리할 수 있다. 방어 대응이 Parryable일 때만 쓰인다.")]
+        public bool parryableAtAnyGrade;
 
         [Header("Aerial")]
         public bool isAerialSkill;
         public bool isDiveAttack;
         public float diveDescentSpeed = 15f;
+        [Tooltip("내려찍기 전 공중에 멈춰 힘을 모으는 시간(초). 0이면 진입 즉시 떨어진다. 이 동안 startupGravityScale을 쓴다.")]
+        [Min(0f)] public float diveDelay;
         public float aerialSkillWeight = 1f;
         public AerialMovementProfile aerialMovement = new();
+        public SelfLaunchProfile selfLaunch = new();
 
         [Header("AI Conditions")]
         public SkillConditionGroup conditionGroup = new();

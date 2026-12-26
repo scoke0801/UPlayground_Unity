@@ -99,9 +99,14 @@ namespace UPlayGround.Combat
 
             if (query.PoiseBrokenNow)
             {
-                CombatReactionState poiseBreakState = query.CanEnterKnockdown
-                    ? CombatReactionState.Knockdown
-                    : CombatReactionState.Stun;
+                // 띄우는 타격이 경직까지 무너뜨렸다면 띄우기가 이긴다. 기절로 보내면 힘만 받고 공중 상태에 못 들어간다.
+                bool launches = query.ShouldEnterAirborne && query.CanPlayHitReaction
+                    && ApplyMonsterPolicy(query, CombatReactionState.Airborne) != CombatReactionState.None;
+                CombatReactionState poiseBreakState = launches
+                    ? CombatReactionState.Airborne
+                    : query.CanEnterKnockdown
+                        ? CombatReactionState.Knockdown
+                        : CombatReactionState.Stun;
                 poiseBreakState = ApplyMonsterPolicy(query, poiseBreakState);
 
                 return new ReactionDecision(

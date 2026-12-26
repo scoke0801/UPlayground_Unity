@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Animations;
 using UPlayGround.Data.Actor;
 
 namespace UPlayGround.Components
@@ -14,9 +13,7 @@ namespace UPlayGround.Components
         private const float HeadLag = -0.5f;
         private const float LeanTierHipScale = 0.5f;
 
-        private ParentConstraint[] _followConstraints;
-        private Transform[] _spineBones;
-        private Transform _head;
+        private SpinePoseRig _rig;
         private Transform _hips;
         private Transform _leftUpperArm;
         private Transform _rightUpperArm;
@@ -35,23 +32,21 @@ namespace UPlayGround.Components
         /// <summary>휴머노이드 Animator에서 본을 찾는다. 휴머노이드가 아니면 false.</summary>
         public bool TryBind(Animator animator)
         {
-            if (animator == null || !animator.isHuman) return false;
-            _head = animator.GetBoneTransform(HumanBodyBones.Head);
+            _rig = SpinePoseRig.FromHumanoid(animator);
+            enabled = false;
+            if (_rig == null) return false;
             _hips = animator.GetBoneTransform(HumanBodyBones.Hips);
             _leftUpperArm = animator.GetBoneTransform(HumanBodyBones.LeftUpperArm);
             _leftLowerArm = animator.GetBoneTransform(HumanBodyBones.LeftLowerArm);
             _rightUpperArm = animator.GetBoneTransform(HumanBodyBones.RightUpperArm);
             _rightLowerArm = animator.GetBoneTransform(HumanBodyBones.RightLowerArm);
-            _spineBones = CollectSpineBones(animator);
-            _followConstraints = animator.GetComponentsInChildren<ParentConstraint>(true);
-            enabled = false;
-            return _spineBones.Length > 0;
+            return true;
         }
 
         /// <summary>반응을 시작한다. 진행 중이면 새 값으로 덮어쓴다.</summary>
         public void Play(NpcBumpProfileSO profile, NpcBumpTier tier, Vector3 pushDirection, float leanDegrees, float twistDegrees, float intensityScale = 1f)
         {
-            if (_spineBones == null || pushDirection.sqrMagnitude < 0.0001f) return;
+            if (_rig == null || pushDirection.sqrMagnitude < 0.0001f) return;
             _profile = profile;
             _pushDirection = pushDirection.normalized;
             _leanDegrees = leanDegrees;
@@ -74,46 +69,18 @@ namespace UPlayGround.Components
             }
 
             Vector3 leanAxis = Vector3.Cross(Vector3.up, _pushDirection);
-            float share = 1f / _spineBones.Length;
-            for (int i = 0; i < _spineBones.Length; i++)
-                ApplyToBone(_spineBones[i], leanAxis, weight * share);
-            if (_head != null)
-                ApplyToBone(_head, leanAxis, weight * HeadShare * HeadLag);
+            Transform[] spine = _rig.Spine;
+            float share = 1f / spine.Length;
+            for (int i = 0; i < spine.Length; i++)
+                ApplyToBone(spine[i], leanAxis, weight * share);
+            if (_rig.Head != null)
+                ApplyToBone(_rig.Head, leanAxis, weight * HeadShare * HeadLag);
             if (_hips != null)
                 _hips.position += _pushDirection * (_hipShift * weight);
             SpreadArm(_leftUpperArm, _leftArmSign, weight);
             SpreadArm(_rightUpperArm, _rightArmSign, weight);
-            SyncFollowConstraints();
+            _rig.SyncFollowConstraints();
         }
-
-        /// <summary>
-        /// 머리카락 등 ParentConstraint로 본에 붙은 오브젝트를 겹쳐 쓴 포즈에 맞춰 다시 붙인다.
-        /// 제약은 LateUpdate보다 먼저 계산되므로 여기서 본을 바꾸면 머리카락만 원래 자세에 남는다.
-        /// </summary>
-        private void SyncFollowConstraints()
-        {
-            for (int i = 0; i < _followConstraints.Length; i++)
-            {
-                ParentConstraint constraint = _followConstraints[i];
-                if (!CanSync(constraint)) continue;
-
-                Transform source = constraint.GetSource(0).sourceTransform;
-                constraint.transform.SetPositionAndRotation(
-                    source.position + source.rotation * constraint.GetTranslationOffset(0),
-                    source.rotation * Quaternion.Euler(constraint.GetRotationOffset(0)));
-            }
-        }
-
-        /// <summary>단일 소스에 완전히 붙는 제약만 직접 계산한다. 축 고정이나 블렌딩이 있으면 식이 달라서 건드리지 않는다.</summary>
-        private static bool CanSync(ParentConstraint constraint)
-            => constraint != null
-               && constraint.constraintActive
-               && constraint.sourceCount == 1
-               && constraint.GetSource(0).sourceTransform != null
-               && Mathf.Approximately(constraint.weight, 1f)
-               && Mathf.Approximately(constraint.GetSource(0).weight, 1f)
-               && constraint.translationAxis == (Axis.X | Axis.Y | Axis.Z)
-               && constraint.rotationAxis == (Axis.X | Axis.Y | Axis.Z);
 
         private void ApplyToBone(Transform bone, Vector3 leanAxis, float weight)
         {
@@ -136,20 +103,6 @@ namespace UPlayGround.Components
             Vector3 outward = Vector3.ProjectOnPlane(upperArm.position - transform.position, Vector3.up);
             Vector3 rotated = Quaternion.AngleAxis(10f, transform.forward) * arm;
             return Vector3.Dot(rotated - arm, outward) >= 0f ? 1f : -1f;
-        }
-
-        private static Transform[] CollectSpineBones(Animator animator)
-        {
-            var bones = new System.Collections.Generic.List<Transform>(3);
-            AddIfPresent(bones, animator.GetBoneTransform(HumanBodyBones.Spine));
-            AddIfPresent(bones, animator.GetBoneTransform(HumanBodyBones.Chest));
-            AddIfPresent(bones, animator.GetBoneTransform(HumanBodyBones.UpperChest));
-            return bones.ToArray();
-        }
-
-        private static void AddIfPresent(System.Collections.Generic.List<Transform> bones, Transform bone)
-        {
-            if (bone != null) bones.Add(bone);
         }
     }
 }

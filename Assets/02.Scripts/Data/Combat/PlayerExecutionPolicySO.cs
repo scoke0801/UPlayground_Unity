@@ -19,6 +19,74 @@ namespace UPlayGround.Data.Combat
         public bool requireBreak;
         [Min(0)] public float perfectGuardBreakDamage;
 
+        /// <summary>
+        /// 방어 자세로 걷는 규칙. speed가 0이면 규칙 전체를 쓰지 않고 기존처럼 제자리에서만 막는다.
+        /// 막는 각도, 막기 횟수, 퍼펙트 가드 판정에는 영향을 주지 않는다.
+        /// </summary>
+        [System.Serializable]
+        public class GuardMoveRule
+        {
+            [Tooltip("끄면 수치를 남겨 둔 채 방어 중 제자리에 선다. 전후 비교용.")]
+            public bool disabled;
+            [Tooltip("방어 걷기 속도(m/s). 0이면 이 규칙을 쓰지 않는다.")]
+            [Min(0f)] public float speed;
+            [Tooltip("뒤로 걸을 때 속도 비율. 물러나며 막기만 하는 것이 가장 쉬운 답이 되지 않게 한다.")]
+            [Range(0.1f, 1f)] public float backwardRate = 1f;
+            [Tooltip("옆으로 걸을 때 속도 비율. 옆걸음 클립은 보폭이 짧아 앞걸음과 같은 속도를 내면 발이 미끄러지거나 종종거린다.")]
+            [Range(0.1f, 1f)] public float sideRate = 1f;
+            [Tooltip("방어 걷기 클립이 원속도에서 나아가는 속도(m/s). 발이 미끄러지지 않게 재생 속도를 맞추는 기준이다.")]
+            [Min(0.1f)] public float clipSpeed = 2f;
+            [Tooltip("방어를 시작하고 발을 떼기까지의 시간(초)")]
+            [Min(0f)] public float startDelay;
+            [Tooltip("막아 낸 뒤 발을 떼지 못하고 버티는 시간(초)")]
+            [Min(0f)] public float blockHold;
+            [Tooltip("출발 반응. 높을수록 빨리 속도가 붙는다.")]
+            [Min(0.1f)] public float acceleration = 9f;
+            [Tooltip("정지 반응. 높을수록 빨리 멈춘다.")]
+            [Min(0.1f)] public float braking = 14f;
+            [Tooltip("이 거리(m) 안에서 방어를 시작할 때 앞에 있던 적을 바라보며 걷는다. 0이면 락온한 적만 바라본다.")]
+            [Min(0f)] public float facingRange;
+            [Tooltip("바라보는 적을 따라 도는 최대 속도(도/초). 빠르게 옆으로 도는 적까지 따라가면 측면이 뚫리는 규칙이 무너진다.")]
+            [Min(0f)] public float turnSpeed;
+            [Tooltip("방어 걷기 클립이 없는 무기는 하체는 걷고 상체는 방어 자세를 겹친다. 끄면 제자리에 선다.")]
+            public bool splitPose;
+
+            public bool IsEnabled => !disabled && speed > 0f;
+
+            /// <summary>몸이 보는 방향 기준의 진행 방향(전후, 좌우)에 맞는 속도 비율</summary>
+            public float DirectionRate(float forward, float side) =>
+                forward * forward * (forward < 0f ? backwardRate : 1f) + side * side * sideRate;
+        }
+
+        [Header("방어 걷기")]
+        public GuardMoveRule guardMove = new();
+
+        [Header("벤 자세의 여운")]
+        [Tooltip("켜면 모션의 AttackPoseLinger 구간에서 입력이 없을 때 벤 자세를 느리게 보여 준다. 구간과 배율은 모션마다 정한다.")]
+        public bool attackPoseLinger;
+
+        /// <summary>
+        /// 이어지는 공격 사이를 페이드 대신 관성 전환으로 잇는 시험 규칙.
+        /// 앞뒤 모션이 모두 목록에 있을 때만 쓰므로 다른 공격과 캐릭터에는 영향을 주지 않는다.
+        /// </summary>
+        [System.Serializable]
+        public class InertialAttackRule
+        {
+            [Tooltip("켜면 목록 안의 모션끼리 이어질 때 지금 자세와 속도를 이어받아 넘어간다.")]
+            public bool enabled;
+            [Tooltip("자세 차이를 줄이는 시간(초)")]
+            [Range(0.04f, 0.4f)] public float blendSeconds = 0.14f;
+            public System.Collections.Generic.List<UPlayGround.Animation.MotionSetAsset> motions = new();
+
+            /// <summary>두 모션 사이에 관성 전환을 쓰는지 반환한다.</summary>
+            public bool Connects(UPlayGround.Animation.MotionSetAsset from, UPlayGround.Animation.MotionSetAsset to)
+                => enabled && from != null && to != null && from != to && motions != null
+                   && motions.Contains(from) && motions.Contains(to);
+        }
+
+        [Header("관성 전환 (시험)")]
+        public InertialAttackRule inertialAttack = new();
+
         [System.Serializable]
         public struct Impact
         {

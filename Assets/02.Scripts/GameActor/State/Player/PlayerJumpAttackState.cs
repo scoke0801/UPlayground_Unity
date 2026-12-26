@@ -30,6 +30,7 @@ namespace UPlayGround.State
         private float _apexElapsed;
         private float _gravityScale = 1f;
         private bool _entryVelocityApplied;
+        private bool _diveStarted;
 
         public PlayerJumpAttackState(
             ActorMovementController controller,
@@ -93,6 +94,9 @@ namespace UPlayGround.State
         {
             if (toState?.StateId != ActorStateId.Attack)
                 _combat?.ClearRouteContext();
+            // 공중 콤보를 끊었다가 다시 눌러 계속 떠 있을 수 없게 한다.
+            if (!motor.GroundingStatus.IsStableOnGround)
+                playerController.SpendAerialHover();
             gameActor.Animator.OnMotionSetCompleted -= ChangeToNextState;
             _combat?.ClearHitTargets();
             ActorWeaponTrailController.StopAttackTrails(_equipment != null ? _equipment : playerActor);
@@ -220,7 +224,7 @@ namespace UPlayGround.State
             if (!_entryVelocityApplied)
             {
                 if (_attackData?.isDiveAttack == true)
-                    verticalSpeed = -Mathf.Max(0f, _attackData.diveDescentSpeed);
+                    verticalSpeed = _attackData.diveDelay > 0f ? 0f : -Mathf.Max(0f, _attackData.diveDescentSpeed);
                 else if (_aerialMovement.minimumEntryUpwardSpeed > 0f)
                     verticalSpeed = Mathf.Max(verticalSpeed, _aerialMovement.minimumEntryUpwardSpeed);
 
@@ -237,7 +241,14 @@ namespace UPlayGround.State
 
             if (_attackData?.isDiveAttack == true)
             {
-                _gravityScale = 1f;
+                bool gathering = _physicsElapsed < _attackData.diveDelay;
+                _gravityScale = gathering ? _aerialMovement.startupGravityScale : 1f;
+                if (!gathering && !_diveStarted)
+                {
+                    _diveStarted = true;
+                    if (!motor.GroundingStatus.IsStableOnGround)
+                        verticalSpeed = -Mathf.Max(0f, _attackData.diveDescentSpeed);
+                }
             }
             else if (_physicsElapsed <= _aerialMovement.startupDuration)
             {
@@ -278,7 +289,12 @@ namespace UPlayGround.State
 
         private void ConfigureAerialMovement()
         {
-            _aerialMovement = _attackData?.aerialMovement ?? new AerialMovementProfile();
+            // 체공 기회를 이미 쓴 일반 공중 공격은 원래 무게로 떨어진다. 내려찍기의 하강 제한은 유지한다.
+            _aerialMovement = _attackData?.aerialMovement != null
+                    && (_attackData.isDiveAttack || !playerController.HasUsedAerialHover)
+                ? _attackData.aerialMovement
+                : new AerialMovementProfile();
+            _diveStarted = _attackData?.diveDelay <= 0f;
             _physicsElapsed = 0f;
             _apexElapsed = 0f;
             _gravityScale = 1f;

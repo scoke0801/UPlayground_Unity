@@ -134,7 +134,7 @@ MonoBehaviour:
   abilityId: Player.SwordShield.Ability
   editorMemo: 
   presentation:
-    displayName: Ability
+    displayName: 방패 치기
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

@@ -169,6 +169,9 @@ namespace UPlayGround.Data.Actor.Animation
         public static readonly GameplayTag NpcBump_Shove_B = GameplayTag.CreateCodeDefined("Motion.Npc.Bump.Shove.B");
         public static readonly GameplayTag NpcBump_Shove_L = GameplayTag.CreateCodeDefined("Motion.Npc.Bump.Shove.L");
         public static readonly GameplayTag NpcBump_Shove_R = GameplayTag.CreateCodeDefined("Motion.Npc.Bump.Shove.R");
+        public static readonly GameplayTag Air_Hit = GameplayTag.CreateCodeDefined("Motion.Reaction.Air.Hit");
+        public static readonly GameplayTag Air_Down = GameplayTag.CreateCodeDefined("Motion.Reaction.Air.Down");
+        public static readonly GameplayTag Air_Getup = GameplayTag.CreateCodeDefined("Motion.Reaction.Air.Getup");
         public static readonly GameplayTag Block = GameplayTag.CreateCodeDefined("Motion.Reaction.Block");
         public static readonly GameplayTag Die = GameplayTag.CreateCodeDefined("Motion.Reaction.Death");
         public static readonly GameplayTag Getup = GameplayTag.CreateCodeDefined("Motion.Reaction.Getup");
@@ -176,6 +179,14 @@ namespace UPlayGround.Data.Actor.Animation
         public static readonly GameplayTag Grabbed_End = GameplayTag.CreateCodeDefined("Motion.Reaction.Grabbed.End");
         public static readonly GameplayTag Guard = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard");
         public static readonly GameplayTag GuardBreak = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Break");
+        public static readonly GameplayTag Guard_Walk = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Walk");
+        public static readonly GameplayTag Guard_Walk_B = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Walk.B");
+        public static readonly GameplayTag Guard_Walk_B_L45 = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Walk.B.L45");
+        public static readonly GameplayTag Guard_Walk_B_R45 = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Walk.B.R45");
+        public static readonly GameplayTag Guard_Walk_F_L45 = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Walk.F.L45");
+        public static readonly GameplayTag Guard_Walk_F_L90 = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Walk.F.L90");
+        public static readonly GameplayTag Guard_Walk_F_R45 = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Walk.F.R45");
+        public static readonly GameplayTag Guard_Walk_F_R90 = GameplayTag.CreateCodeDefined("Motion.Reaction.Guard.Walk.F.R90");
         public static readonly GameplayTag Hit_B = GameplayTag.CreateCodeDefined("Motion.Reaction.Hit.B");
         public static readonly GameplayTag Hit_F = GameplayTag.CreateCodeDefined("Motion.Reaction.Hit.F");
         public static readonly GameplayTag Hit_L = GameplayTag.CreateCodeDefined("Motion.Reaction.Hit.L");

@@ -1037,7 +1037,7 @@ namespace UPlayGround.Data.Editor.Ability
                 ("공격 · 히트 페이즈", new[] { "baseInfo" }, true),
                 ("플레이어 조작 · 캔슬",
                     new[] { "interruptActions", "moveCancelDelayAfterLastHit" }, true),
-                ("방어 대응", new[] { "defenseType" }, true),
+                ("방어 대응", new[] { "defenseType", "parryableAtAnyGrade" }, true),
                 ("AI 선택 (BT 전용)",
                     new[]
                     {
@@ -1049,7 +1049,8 @@ namespace UPlayGround.Data.Editor.Ability
                     new[]
                     {
                         "isAerialSkill", "isDiveAttack",
-                        "diveDescentSpeed", "aerialSkillWeight",
+                        "diveDescentSpeed", "diveDelay", "aerialSkillWeight",
+                        "aerialMovement", "selfLaunch",
                     },
                     false),
                 ("연출 · 텔레그래프와 Danger Ring",

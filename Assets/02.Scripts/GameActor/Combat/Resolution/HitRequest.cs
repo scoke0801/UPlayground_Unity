@@ -24,6 +24,7 @@ namespace UPlayGround.Combat
         public readonly GameActor Attacker;
         public readonly MotionSetAsset MotionAsset;
         public readonly string AbilityId;
+        public readonly bool RouteFinish, PreciseInput, SwapAttack, JumpFinish;
         public readonly string AbilityVariantId;
         public readonly string MotionKey;
         public readonly int HitPhaseIndex;
@@ -51,6 +52,7 @@ namespace UPlayGround.Combat
         public readonly string HitParticleName;
         public readonly float PullForce;
         public readonly float AirborneForce;
+        public readonly float AirborneSlamSpeed;
         public readonly float KnockbackForce;
         public readonly float KnockbackDrag;
         public readonly float GrabDuration;
@@ -107,13 +109,18 @@ namespace UPlayGround.Combat
             CombatTargetPolicy targetPolicy = CombatTargetPolicy.Hostile,
             UPlayGround.Data.ReactiveEnvironment.EnvironmentHitPayload environment = default,
             ProjectileContact projectileContact = default, ProjectileDamageSource projectileDamageSource = null,
-            bool groupImpact = false, float? motionPower = null)
+            bool groupImpact = false, float? motionPower = null, float airborneSlamSpeed = 0f,
+            bool routeFinish = false, bool preciseInput = false, bool swapAttack = false, bool jumpFinish = false)
         {
             GroupImpact = groupImpact;
             MotionPower = motionPower;
             Attacker = attacker;
             MotionAsset = motionAsset;
             AbilityId = abilityId;
+            RouteFinish = routeFinish;
+            PreciseInput = preciseInput;
+            SwapAttack = swapAttack;
+            JumpFinish = jumpFinish;
             AbilityVariantId = abilityVariantId;
             MotionKey = motionKey;
             HitPhaseIndex = hitPhaseIndex;
@@ -140,6 +147,7 @@ namespace UPlayGround.Combat
             HitParticleName = hitParticleName;
             PullForce = pullForce;
             AirborneForce = airborneForce;
+            AirborneSlamSpeed = airborneSlamSpeed;
             KnockbackForce = knockbackForce;
             KnockbackDrag = knockbackDrag;
             GrabDuration = grabDuration;
@@ -199,7 +207,10 @@ namespace UPlayGround.Combat
                 environment: data.environment,
                 projectileContact: data.projectileContact,
                 projectileDamageSource: data.projectileDamageSource, groupImpact: groupImpact,
-                motionPower: data.HasMotionImpact ? data.motionImpact.Power : null);
+                motionPower: data.HasMotionImpact ? data.motionImpact.Power : null,
+                airborneSlamSpeed: data.airborneSlamSpeed,
+                routeFinish: data.routeFinish, preciseInput: data.preciseInput,
+                swapAttack: data.swapAttack, jumpFinish: data.jumpFinish);
         }
 
         private static float ResolveCriticalMultiplier(AttackData data)
@@ -358,6 +369,7 @@ namespace UPlayGround.Combat
                 hitParticleName = HitParticleName,
                 pullForce = PullForce,
                 airborneForce = AirborneForce,
+                airborneSlamSpeed = AirborneSlamSpeed,
                 knockbackForce = KnockbackForce,
                 knockbackDrag = KnockbackDrag,
                 grabDuration = GrabDuration,

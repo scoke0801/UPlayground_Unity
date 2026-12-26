@@ -267,7 +267,7 @@ MonoBehaviour:
   abilityId: Player.Bow.Ability
   editorMemo: 
   presentation:
-    displayName: Ability
+    displayName: 꿰뚫는 화살
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

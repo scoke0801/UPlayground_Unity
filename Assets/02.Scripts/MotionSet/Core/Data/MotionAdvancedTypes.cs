@@ -48,6 +48,8 @@ namespace UPlayGround.Animation
         VfxIntensity,
         TimeStretch,
         TravelProgress,
+        SheatheWeight,
+        SheathTravel,
     }
 
     public enum MotionSyncRole

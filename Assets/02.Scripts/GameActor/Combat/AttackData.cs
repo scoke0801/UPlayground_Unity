@@ -17,6 +17,7 @@ namespace UPlayGround.Data
         // 밸런스 텔레메트리용 실행 출처 스냅샷. 런타임 Ability가 종료된 뒤에도
         // HitRequest/CombatResult가 원래 데이터 행을 식별할 수 있게 문자열만 보존한다.
         public string abilityId;
+        public bool routeFinish, preciseInput, swapAttack, jumpFinish;
         public string abilityVariantId;
         public string motionKey;
 
@@ -78,12 +79,15 @@ namespace UPlayGround.Data
         public float airborneForce = 8f;
         public float knockbackForce = 10f;
         public float knockbackDrag = 20f;
+        public float airborneSlamSpeed;
 
         public float grabDuration = 1.5f;
 
         public bool isDiveAttack;
         public float diveDescentSpeed = 15f;
+        public float diveDelay;
         public AerialMovementProfile aerialMovement;
+        public SelfLaunchProfile selfLaunch;
 
         public GameplayTag victimForcedMotionSlot;
         public bool guaranteedReaction = false;

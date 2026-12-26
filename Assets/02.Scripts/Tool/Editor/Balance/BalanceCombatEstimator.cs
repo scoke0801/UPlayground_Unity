@@ -67,6 +67,7 @@ namespace UPlayGround.Tool.Editor.Balance
             result.LockedSkillCount = lockedCount;
 
             result.EnemyExpectedDps = EstimateEnemyDps(
+                actor,
                 actor.EffectiveAbilitySet,
                 monsterLevel,
                 assumedDistance,
@@ -258,6 +259,7 @@ namespace UPlayGround.Tool.Editor.Balance
         }
 
         private static float EstimateEnemyDps(
+            ActorDefinitionSO actor,
             AbilitySetSO attackData,
             int monsterLevel,
             float assumedDistance,
@@ -305,9 +307,11 @@ namespace UPlayGround.Tool.Editor.Balance
                 float rawDamage = BalanceAttackAnalyzer.SumDamage(skill.baseInfo);
                 float expectedDamage = rawDamage * monsterAttackPower * defenseMultiplier * avoidMultiplier;
 
-                if (skill.defenseType == AttackDefenseType.Parryable)
+                AttackDefenseType defenseType = UPlayGround.Combat.CombatPolicyResolver.ResolveDefenseType(
+                    actor.EffectiveCombatReactionPolicy, actor.grade, skill);
+                if (defenseType == AttackDefenseType.Parryable)
                     expectedDamage *= parryMultiplier;
-                else if (skill.defenseType == AttackDefenseType.GuardableOnly)
+                else if (defenseType == AttackDefenseType.GuardableOnly)
                     expectedDamage *= guardMultiplier;
 
                 float contribution = chance * expectedDamage / cooldown;
@@ -339,7 +343,7 @@ namespace UPlayGround.Tool.Editor.Balance
                     UseDangerRing = skill.useDangerRing,
                     UseTelegraph = skill.useTelegraph,
                     DangerRingDuration = skill.dangerRingDuration,
-                    DefenseType = skill.defenseType.ToString(),
+                    DefenseType = defenseType.ToString(),
                 });
             }
 

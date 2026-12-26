@@ -73,6 +73,7 @@ namespace UPlayGround.Components
         public override float PatrolWaitTime  => data?.patrolWaitTime  ?? 2f;
         public override Vector3 SpawnPosition => _detection != null ? _detection.AggroAnchorPosition : _spawnPosition;
         public override bool EnablePatrol     => data?.enablePatrol    ?? true;
+        public override bool IsInvestigating => _detection != null && _detection.IsNoticing && _detection.Notice.IsInvestigating;
         public override bool FaceTargetWhileIdle       => data?.faceTargetWhileIdle       ?? false;
         public override float IdleFaceTargetSharpness  => data?.idleFaceTargetSharpness   ?? 6f;
         public override float GuardDuration   => data?.guardDuration   ?? 1.5f;

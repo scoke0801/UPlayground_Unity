@@ -401,6 +401,8 @@ namespace UPlayGround.State
                     knockbackDrag = phase?.knockBackDrag ?? 5f,
                     hitParticleName = phase?.hitParticleName ?? "HeavyHit",
                     attacker = gameActor as MonsterActor,
+                    defenseType = (gameActor as MonsterActor)?.ResolveDefenseType(diveSkill)
+                                  ?? AttackDefenseType.Parryable,
                     reactionData = phase?.reactionProfile?.Resolve(),
                 };
 

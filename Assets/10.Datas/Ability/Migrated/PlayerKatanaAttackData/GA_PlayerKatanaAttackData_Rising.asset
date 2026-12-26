@@ -27,7 +27,7 @@ MonoBehaviour:
         receivesImbuedHeat: 1
         imbuedHeatWeight: 0.5
         damage: 31
-        poiseDamage: 13
+        poiseDamage: 0
         breakDamage: 9
         projectileDefinition: {fileID: 0}
         reactionType: 2
@@ -105,15 +105,15 @@ MonoBehaviour:
         projectileDefinition: {fileID: 0}
         reactionType: 7
         reactionDuration: 0
-        forceReaction: 0
+        forceReaction: 1
         forceBreakExpose: 0
         hitboxGroupId: MainWeapon
         impactOffset: {x: 0, y: 1, z: 1.5}
         targetingRange: 1.5
         hitParticleName: LiteHit
         pullForce: 10
-        airborneForce: 8
-        knockBackForce: 10
+        airborneForce: 10
+        knockBackForce: 2
         knockBackDrag: 20
         grabDuration: 1.5
         victimForcedMotionSlot:
@@ -203,6 +203,9 @@ MonoBehaviour:
       recoveryGravityScale: 1
       terminalFallSpeed: 0
       horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 7.2
+      gravityScale: 0.5
     conditionGroup:
       conditionOperator: 0
       conditions: []

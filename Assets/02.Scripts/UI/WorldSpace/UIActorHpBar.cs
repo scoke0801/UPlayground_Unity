@@ -15,7 +15,6 @@ namespace UPlayGround.UI
         [SerializeField] private Image _fillPoiseImage;
         [SerializeField] private Image _fillPoiseDelayImage;
         [SerializeField] private Image _fillBreakGaugeImage;
-        [SerializeField] private GameObject _breakActiveUI;
         [SerializeField] private float _delayFillSpeed = 3f;
         [SerializeField] private TextMeshProUGUI _textHp;
         [SerializeField] private TextMeshProUGUI _levelText;
@@ -35,6 +34,8 @@ namespace UPlayGround.UI
         private UIVisualThemeSO _theme;
         private Image _hpFrame, _hpTrack, _poiseTrack, _ink;
         private Image _elementFrame, _elementBack, _elementIcon;
+        private Image _breakRim;
+        private float _breakFlash;
         private float _lastDisplayedTime;
         private float _opacity;
         private bool _isBoss, _isInitialized, _usesBreakGauge;
@@ -75,11 +76,14 @@ namespace UPlayGround.UI
             _elementIcon.preserveAspect = true;
             _elementFrame = AddLayer(panel, "ElementFrame");
             _elementFrame.transform.SetAsFirstSibling();
+            _breakRim = AddLayer(panel, "BreakRim");
+            _breakRim.transform.SetAsFirstSibling();
+            _breakRim.enabled = false;
             _elementBack = AddLayer(panel, "ElementBack");
             _elementIcon.transform.SetAsLastSibling();
             _fillBreakGaugeImage.sprite = _fillHpImage.sprite;
             _fillBreakGaugeImage.color = new Color32(255, 198, 56, 255);
-            _elementFrame.rectTransform.localRotation = _elementBack.rectTransform.localRotation =
+            _breakRim.rectTransform.localRotation = _elementFrame.rectTransform.localRotation = _elementBack.rectTransform.localRotation =
                 _fillBreakGaugeImage.rectTransform.localRotation = Quaternion.Euler(0, 0, 45);
         }
 
@@ -164,11 +168,10 @@ namespace UPlayGround.UI
             float side = icon * .7071f;
             Place((RectTransform)_elementIcon.transform.parent, left, 0, icon, icon);
             Place(_elementFrame.rectTransform, 0, 0, side, side);
+            Place(_breakRim.rectTransform, 0, 0, side + 4, side + 4);
             Place(_fillBreakGaugeImage.rectTransform, 0, 0, side, side);
             Place(_elementBack.rectTransform, 0, 0, side - 4, side - 4);
             Place(_elementIcon.rectTransform, 0, 0, icon * .55f, icon * .55f);
-            if (_breakActiveUI != null)
-                _breakActiveUI.transform.localPosition = new Vector3(left, 0, 0);
         }
 
         private void RefreshElement(CombatElement element)
@@ -214,6 +217,11 @@ namespace UPlayGround.UI
             }
 
             float step = unscaledDeltaTime * _delayFillSpeed;
+            if (_breakFlash > 0f)
+            {
+                _breakFlash = Mathf.MoveTowards(_breakFlash, 0f, unscaledDeltaTime / (_theme?.BloomDuration ?? .42f));
+                _breakRim.color = Color.Lerp(_fillBreakGaugeImage.color, Color.white, _breakFlash * _breakFlash);
+            }
             _fillHpDelayImage.fillAmount = Mathf.MoveTowards(_fillHpDelayImage.fillAmount, _fillHpImage.fillAmount, step);
             _fillPoiseDelayImage.fillAmount = Mathf.MoveTowards(_fillPoiseDelayImage.fillAmount, _fillPoiseImage.fillAmount, step);
             return true;
@@ -244,9 +252,14 @@ namespace UPlayGround.UI
 
         public void SetBreakGaugeEmptyUiActive(bool active)
         {
-            _elementFrame.color = active ? Color.white : (_isBoss ? Gold : new Color32(168, 180, 195, 255));
-            if (_breakActiveUI != null && _breakActiveUI.activeSelf != active)
-                _breakActiveUI.SetActive(active);
+            // 노출 타이머가 매 프레임 같은 상태를 보내므로 진입 시에만 강조한다.
+            if (active && _breakRim.enabled) return;
+            _breakRim.enabled = active;
+            _breakRim.color = Color.white;
+            _breakFlash = active ? 1f : 0f;
+            _elementFrame.color = active ? Track : (_isBoss ? Gold : new Color32(168, 180, 195, 255));
+            _elementFrame.rectTransform.sizeDelta = _fillBreakGaugeImage.rectTransform.sizeDelta
+                + (active ? Vector2.one * 2f : Vector2.zero);
         }
 
         private void OnDestroy() => DetachActor();

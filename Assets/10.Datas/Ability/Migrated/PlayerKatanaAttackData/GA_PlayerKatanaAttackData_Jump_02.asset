@@ -179,12 +179,12 @@ MonoBehaviour:
     diveDescentSpeed: 15
     aerialSkillWeight: 1
     aerialMovement:
-      minimumEntryUpwardSpeed: 0
+      minimumEntryUpwardSpeed: 0.6
       startupGravityScale: 1
-      startupDuration: 0.1
-      apexGravityScale: 1
-      apexVelocityThreshold: 0
-      maximumApexDuration: 0
+      startupDuration: 0
+      apexGravityScale: 0.06
+      apexVelocityThreshold: 1.5
+      maximumApexDuration: 0.55
       recoveryGravityScale: 1
       terminalFallSpeed: 0
       horizontalRootMotionInfluence: 0

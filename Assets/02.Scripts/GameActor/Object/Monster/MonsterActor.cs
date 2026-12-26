@@ -101,6 +101,12 @@ namespace UPlayGround
         public float MaxHealth => _maxHealth;
         public float CurrentHealth => _currentHealth;
         public MonsterActorGrade Grade => _grade;
+
+        /// <summary>등급 규칙과 공격별 예외를 반영한, 이 몬스터가 쓰는 공격의 방어 대응.</summary>
+        public AttackDefenseType ResolveDefenseType(AbilityAttackInfo attack)
+            => CombatPolicyResolver.ResolveDefenseType(
+                Definition != null ? Definition.EffectiveCombatReactionPolicy : null, _grade, attack);
+
         public int Level => Mathf.Max(1, _level);
         public CharacterActorType RecruitableAs => _recruitableAs;
         public long BaseExpReward => _expReward;
@@ -589,12 +595,16 @@ namespace UPlayGround
             if (_poiseStat != null && MovementController?.CurrentState?.IgnoresPoiseDamage != true)
             {
                 float previousPoise = _poiseStat.CurrentPoise;
-                poiseBrokenNow = _poiseStat.TakePoiseDamage(hit.PoiseDamage * ResolvePoiseDamageMultiplier(hit));
+                poiseBrokenNow = TryShatterDefiance(hit)
+                    || _poiseStat.TakePoiseDamage(ResolvePoiseDamage(hit));
                 poiseDamageApplied = Mathf.Max(0f, previousPoise - _poiseStat.CurrentPoise);
             }
 
             bool isPoiseBroken = _poiseStat != null && _poiseStat.IsPoiseBroken;
-            GetComponent<EnemyTacticalMemory>()?.NotifyTookDamage(hit, isPoiseBroken);
+            var tacticalMemory = GetComponent<EnemyTacticalMemory>();
+            tacticalMemory?.NotifyTookDamage(hit, isPoiseBroken);
+            // 기절한 적을 약공격으로 두들기는 것은 올바른 공략이므로 일어난 뒤부터 다시 센다.
+            if (MovementController?.CurrentState?.StateId == ActorStateId.Stun) tacticalMemory?.ResetLightHitStreak();
             ResolveOwningGroup()?.Memory?.NotifyMemberTookDamage();
             breakDamageApplied = _breakGauge != null ? _breakGauge.TakeBreakDamage(hit) : 0f;
 
@@ -607,6 +617,17 @@ namespace UPlayGround
                         || hit.ReactionType is not (AttackReactionType.Light or AttackReactionType.Hit);
                     _burrowExposure.PlayReaction(stagger);
                 }
+                CombatFeedbackDispatcher.ApplyColorHit(_colorChanger);
+                appliedResources = new ResourceChangeSet(0f, -poiseDamageApplied, -breakDamageApplied);
+                return ReactionDecision.None;
+            }
+
+            // 띄워진 적은 상태를 바꾸지 않고 공중 상태 안에서 탄도만 갱신한다. 상태 제외 규칙(CanPlayHitReaction)은
+            // 그대로이며, 공중에서 무너진 경직은 여기서 흡수해 떠 있는 채로 기절하지 않게 한다.
+            if (_currentHealth > 0f && _externalHitReactionSuppressionCount == 0
+                && MovementController?.CurrentState is EnemyAirborneState airborne
+                && airborne.TryJuggle(hit, ResolveJugglePushDirection(hit)))
+            {
                 CombatFeedbackDispatcher.ApplyColorHit(_colorChanger);
                 appliedResources = new ResourceChangeSet(0f, -poiseDamageApplied, -breakDamageApplied);
                 return ReactionDecision.None;
@@ -671,7 +692,12 @@ namespace UPlayGround
                     {
                         Vector3 launchDir = ResolveKnockbackDirection(hit);
                         Vector3 planarVelocity = launchDir * hit.KnockbackForce;
-                        if (ShouldEnterAirborneState(hit))
+                        bool launches = reactionDecision.ShouldEnterState
+                            && reactionDecision.TargetState == CombatReactionState.Airborne;
+                        // 띄울 수 없는 등급은 상태가 무너졌을 때만 밀고, 아니면 일반 피격 반응으로 넘긴다.
+                        if (!launches && !poiseBrokenNow && !reactionDecision.ShouldEnterState)
+                            break;
+                        if (launches)
                         {
                             MovementController.AddLaunch(
                                 hit.AirborneForce,
@@ -713,6 +739,8 @@ namespace UPlayGround
 
             if (!reactionDecision.ShouldEnterState && !appliedReactionForce && CanPlayHitReaction(hit))
                 ApplyLightHitResponse(hit);
+            if (!reactionDecision.ShouldEnterState)
+                ApplyHitRecoil(hit);
 
             CombatFeedbackDispatcher.ApplyColorHit(_colorChanger);
             appliedResources = new ResourceChangeSet(0f, -poiseDamageApplied, -breakDamageApplied);
@@ -737,7 +765,7 @@ namespace UPlayGround
                 MovementController.AddPlanarKnockback(dir * (pushDistance * LightHitPushDrag), LightHitPushDrag);
             }
 
-            if (CombatPolicyResolver.UsesHitFlinch(policy, Grade))
+            if (CombatPolicyResolver.UsesHitFlinch(policy, Grade) && AllowsFlinch(hit))
                 Animator?.TryPlayUpperBodyFlinch(UPlayGround.Data.Actor.Animation.MotionTags.Hit_F);
         }
 
@@ -748,9 +776,18 @@ namespace UPlayGround
                 Grade,
                 hit.AttackKind);
 
+        // 버티는 동안 약공격은 경직치를 깎기만 하고 무너뜨리지 못한다. 직전 연타로 이미 바닥난 채 시작해도 버틴다.
+        private float ResolvePoiseDamage(in HitContext hit)
+        {
+            float damage = hit.PoiseDamage * ResolvePoiseDamageMultiplier(hit);
+            return HoldsAgainst(hit)
+                ? Mathf.Min(damage * _defiance.LightPoiseRate, Mathf.Max(0f, _poiseStat.CurrentPoise - 1f))
+                : damage;
+        }
+
         private bool CanPlayHitReaction(in HitContext hit)
         {
-            if (_externalHitReactionSuppressionCount > 0)
+            if (_externalHitReactionSuppressionCount > 0 || HoldsAgainst(hit))
                 return false;
 
             var state = MovementController?.CurrentState;
@@ -987,7 +1024,7 @@ namespace UPlayGround
             CombatReactionState.Grabbed =>
                 new EnemyGrabbedState(MovementController, payload.Hit),
             CombatReactionState.Stun =>
-                new EnemyStunState(MovementController, payload.Hit),
+                CreateStunState(payload.Hit),
             CombatReactionState.Knockdown =>
                 new EnemyKnockdownState(MovementController, payload.Hit),
             CombatReactionState.Hit =>
@@ -1002,7 +1039,11 @@ namespace UPlayGround
             return payload.ReactionState == CombatReactionState.Airborne
                 ? MovementController.TryTransitionToState(
                     ActorStateId.Airborne,
-                    new EnemyAirborneContext(payload.Hit))
+                    new EnemyAirborneContext(
+                        payload.Hit,
+                        CombatPolicyResolver.GetAirborneJuggle(
+                            Definition != null ? Definition.EffectiveCombatReactionPolicy : null, Grade),
+                        ResolveJugglePushDirection(payload.Hit)))
                 : MovementController.TryTransitionToState(state);
         }
 
@@ -1682,6 +1723,18 @@ namespace UPlayGround
                 MovementController != null && MovementController.Motor != null
                     ? MovementController.Motor.CharacterUp
                     : Vector3.up);
+        }
+
+        /// <summary>
+        /// 공중 피격에서 밀리는 방향. 되돌아오는 칼날 방향을 쓰면 적이 공격자 머리 위로 끌려오므로
+        /// 공격자가 바라보는 쪽을 써서 다음 타격 앞에 남긴다.
+        /// </summary>
+        private Vector3 ResolveJugglePushDirection(in HitContext hit)
+        {
+            if (hit.Attacker == null)
+                return ResolveKnockbackDirection(hit);
+            Vector3 facing = Vector3.ProjectOnPlane(hit.Attacker.transform.forward, transform.up);
+            return facing.sqrMagnitude > 0.0001f ? facing.normalized : ResolveKnockbackDirection(hit);
         }
 
         // 가벼운 밀쳐냄(shove) 튜닝값. 이동 거리 ≈ Force/Drag (≈1.2m). 브레이크 마무리(2.5m+2초 넘어짐)보다 약하다.

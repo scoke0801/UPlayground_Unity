@@ -10,7 +10,7 @@ namespace UPlayGround.AI.BehaviorTree
             if (context == null)
                 return BTStatus.Failure;
 
-            return context.EnablePatrol ? BTStatus.Success : BTStatus.Failure;
+            return context.EnablePatrol || context.IsInvestigating ? BTStatus.Success : BTStatus.Failure;
         }
     }
 }

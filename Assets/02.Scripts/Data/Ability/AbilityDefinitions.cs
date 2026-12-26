@@ -298,6 +298,7 @@ namespace UPlayGround.Data.Ability
     public sealed class AbilityPresentationDefinition
     {
         public string displayName = "새 Ability";
+        [Tooltip("궁극기 얼굴 띠에 표시할 한마디")] public string battleLine;
         public string description;
         public string nameLocalizationKey;
         public string descriptionLocalizationKey;

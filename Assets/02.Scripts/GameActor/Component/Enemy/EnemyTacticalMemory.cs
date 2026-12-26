@@ -38,6 +38,11 @@ namespace UPlayGround.Components
 
         private float _lastHitCountRefreshTime = -999f;
 
+        /// <summary>플레이어의 약공격만 끊기지 않고 이어 맞은 횟수. 다른 종류의 공격을 맞거나 시간이 지나면 0이 된다.</summary>
+        public int LightHitStreak { get; private set; }
+        [SerializeField] private float _lightHitStreakWindow = 2.6f;
+        private float _lastLightHitTime = -999f;
+
         // ── 플레이어 행동 관찰 ──
         private int   _playerDodgeCount;
         private float _dodgeWindowTimer;
@@ -135,6 +140,8 @@ namespace UPlayGround.Components
 
             if (Time.time - _lastHitCountRefreshTime >= _hitCountResetWindow)
                 RecentHitCount = 0;
+            if (Time.time - _lastLightHitTime >= _lightHitStreakWindow)
+                LightHitStreak = 0;
         }
 
         public void OnActorSimulationResumed()
@@ -312,7 +319,19 @@ namespace UPlayGround.Components
             LastHitReactionType = hit.ReactionType;
             WasLastHitPoiseBreak = poiseBroken;
             LastHitDirection = hit.AttackDirection;
+
+            // 동료의 평타까지 세면 플레이어가 무엇을 하든 적이 버티게 된다.
+            if (hit.Attacker is not PlayerActor) return;
+            if (hit.AttackKind == AttackKind.NormalAttack && !hit.IsCounterAttack)
+            {
+                LightHitStreak++;
+                _lastLightHitTime = Time.time;
+            }
+            else LightHitStreak = 0;
         }
+
+        /// <summary>버티기를 시작했거나 끊긴 뒤 연타 횟수를 처음부터 센다.</summary>
+        public void ResetLightHitStreak() => LightHitStreak = 0;
 
         public void NotifyBlocked()
         {

@@ -9,7 +9,7 @@ namespace UPlayGround.State
     /// 순찰 상태 - 랜덤 포인트로 이동 후 대기
     /// 지형/몬스터 충돌 시 타임아웃으로 안전하게 다음 지점 재설정
     /// </summary>
-    public class EnemyPatrolState : EnemyActorState
+    public partial class EnemyPatrolState : EnemyActorState
     {
         public override ActorStateId StateId => ActorStateId.Patrol;
         
@@ -57,6 +57,7 @@ namespace UPlayGround.State
             _stuckTimer = 0f;
             _retryCount = 0;
             _lastPosition = motor.TransientPosition;
+            _investigating = false;
             
             SetNewPatrolPoint();
         }
@@ -83,6 +84,9 @@ namespace UPlayGround.State
                     EnemyChaseContext.Default);
                 return;
             }
+
+            if (UpdateInvestigation(deltaTime))
+                return;
             
             if (_isWaiting)
             {
@@ -182,6 +186,9 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            if (TryLookAtNotice(ref currentRotation, deltaTime))
+                return;
+
             if (!_isWaiting)
             {
                 Vector3 directionToTarget = (_targetPosition - motor.TransientPosition).normalized;
@@ -246,6 +253,12 @@ namespace UPlayGround.State
             
             if (dot < -0.35f) // 진행 방향 정면에서 충돌
             {
+                if (_investigating)
+                {
+                    _investigationBlocked = true;
+                    return;
+                }
+
                 _retryCount++;
                 if (_retryCount >= MAX_RETRY)
                 {

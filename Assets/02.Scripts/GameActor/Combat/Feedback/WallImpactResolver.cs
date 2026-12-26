@@ -78,7 +78,8 @@ namespace UPlayGround.Combat
             return true;
         }
 
-        private static void PlayImpactFeedback(Vector3 hitPoint, Vector3 hitNormal)
+        /// <summary>벽이나 바닥에 세게 부딪힌 순간의 공용 연출.</summary>
+        public static void PlayImpactFeedback(Vector3 hitPoint, Vector3 hitNormal)
         {
             // 벽면에서 튀어나오는 방향으로 FX를 정렬한다.
             CombatFeedbackDispatcher.ShowHitFx(

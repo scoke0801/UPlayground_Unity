@@ -28,6 +28,9 @@ namespace UPlayGround.Data.World
         [Min(1)] public int monsterSpawnsPerFrame = 2;
         [Min(0.1f)] public float monsterSpawnBudgetMilliseconds = 2f;
 
+        [Tooltip("이 배치의 몬스터가 플레이어를 서서히 눈치채는 규칙. 비우면 보는 즉시 표적으로 삼는다.")]
+        public UPlayGround.Data.Enemy.EnemyNoticeProfileSO monsterNotice;
+
         [SerializeField] private List<WorldPlacementSpawnArea> _monsterSpawnAreas = new();
 
         [Tooltip("씬에 그룹 오브젝트 없이 로더가 런타임에 만드는 몬스터 그룹. 레코드의 groupGuid가 이 GUID를 가리킨다.")]

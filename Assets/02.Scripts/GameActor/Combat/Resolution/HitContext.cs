@@ -16,6 +16,8 @@ namespace UPlayGround.Combat
         public readonly GameActor Victim;
         public readonly MotionSetAsset MotionAsset;
         public readonly string AbilityId;
+        public readonly bool WasAirborne;
+        public readonly bool RouteFinish, PreciseInput, SwapAttack, JumpFinish;
         public readonly string AbilityVariantId;
         public readonly string MotionKey;
         public readonly int HitPhaseIndex;
@@ -45,6 +47,7 @@ namespace UPlayGround.Combat
         public readonly string HitParticleName;
         public readonly float PullForce;
         public readonly float AirborneForce;
+        public readonly float AirborneSlamSpeed;
         public readonly float KnockbackForce;
         public readonly float KnockbackDrag;
         public readonly float GrabDuration;
@@ -58,8 +61,13 @@ namespace UPlayGround.Combat
         {
             Attacker = request.Attacker;
             Victim = victim;
+            WasAirborne = victim is MonsterActor monster && monster.CurrentReactionState == CombatReactionState.Airborne;
             MotionAsset = request.MotionAsset;
             AbilityId = request.AbilityId;
+            RouteFinish = request.RouteFinish;
+            PreciseInput = request.PreciseInput;
+            SwapAttack = request.SwapAttack;
+            JumpFinish = request.JumpFinish;
             AbilityVariantId = request.AbilityVariantId;
             MotionKey = request.MotionKey;
             HitPhaseIndex = request.HitPhaseIndex;
@@ -85,6 +93,7 @@ namespace UPlayGround.Combat
             HitParticleName = request.HitParticleName;
             PullForce = request.PullForce;
             AirborneForce = request.AirborneForce;
+            AirborneSlamSpeed = request.AirborneSlamSpeed;
             KnockbackForce = request.KnockbackForce;
             KnockbackDrag = request.KnockbackDrag;
             GrabDuration = request.GrabDuration;

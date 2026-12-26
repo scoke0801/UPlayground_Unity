@@ -22,6 +22,7 @@ namespace UPlayGround.UI
         private Camera _mainCamera;
         private UINpcAmbientSpeechPresenter _ambientSpeech;
         private UIGroundDropPresenter _groundDrops;
+        private UIEnemyNoticePresenter _enemyNotice;
 
         private GameObject _hpBarPrefab;
         private GameObject _dangerRingPrefab;
@@ -57,6 +58,8 @@ namespace UPlayGround.UI
             _ambientSpeech = new UINpcAmbientSpeechPresenter(transform, _parentCanvasRect, _mainCamera);
             _groundDrops?.Dispose();
             _groundDrops = new UIGroundDropPresenter(transform, _parentCanvasRect, _mainCamera);
+            _enemyNotice?.Dispose();
+            _enemyNotice = new UIEnemyNoticePresenter(transform, _parentCanvasRect, _mainCamera);
         }
 
         private UnityEngine.UI.Image _breakFace;
@@ -114,10 +117,11 @@ namespace UPlayGround.UI
             TickActive(_activeFloaters, deltaTime, unscaledTime);
             _ambientSpeech?.ManagedLateTick();
             _groundDrops?.ManagedLateTick();
+            _enemyNotice?.ManagedLateTick();
         }
 
-        private void OnDestroy() { _ambientSpeech?.Dispose(); _groundDrops?.Dispose(); }
-        private void OnDisable() { Components.MonsterBreakSignals.Exposed -= ShowPartner; _ambientSpeech?.HideAll(); _groundDrops?.HideAll(); }
+        private void OnDestroy() { _ambientSpeech?.Dispose(); _groundDrops?.Dispose(); _enemyNotice?.Dispose(); }
+        private void OnDisable() { Components.MonsterBreakSignals.Exposed -= ShowPartner; _ambientSpeech?.HideAll(); _groundDrops?.HideAll(); _enemyNotice?.HideAll(); }
 
         // ── HP Bar ────────────────────────────────────────────────────────
 

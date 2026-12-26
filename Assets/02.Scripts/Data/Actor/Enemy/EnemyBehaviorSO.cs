@@ -27,6 +27,9 @@ namespace UPlayGround.Data.Enemy
         [Tooltip("Intent 점수 보정에 사용하는 역할. 기본값 Melee는 기존 동작과 최대한 유사한 중립 보정이다.")]
         public EnemyAIRole aiRole = EnemyAIRole.Melee;
 
+        [Tooltip("방패를 든 적. 약공격 연타에 버티는 규칙이 등급별 시작 레벨 대신 방패 기준 레벨을 쓴다.")]
+        public bool carriesShield;
+
         [Header("Intent Weights")]
         [Tooltip("Intent 점수 계산에 사용할 가중치 SO. null이면 레거시 하드코딩 경로로 폴백 (기존 동작 유지)")]
         public EnemyIntentWeightsSO intentWeights;

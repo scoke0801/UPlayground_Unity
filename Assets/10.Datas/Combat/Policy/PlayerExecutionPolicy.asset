@@ -19,6 +19,35 @@ MonoBehaviour:
   eliteHealthRate: 0.2
   requireBreak: 1
   perfectGuardBreakDamage: 18
+  guardMove:
+    disabled: 0
+    speed: 2
+    backwardRate: 0.8
+    sideRate: 0.8
+    clipSpeed: 2.414
+    startDelay: 0.12
+    blockHold: 0.32
+    acceleration: 9
+    braking: 14
+    facingRange: 8
+    turnSpeed: 90
+    splitPose: 0
+  attackPoseLinger: 1
+  inertialAttack:
+    enabled: 0
+    blendSeconds: 0.14
+    motions:
+    - {fileID: 11400000, guid: f288f936a9a685c458638da562fd4a5d, type: 2}
+    - {fileID: 11400000, guid: 2b3a2e8b88446244c9fd6064adeabed5, type: 2}
+    - {fileID: 11400000, guid: 16cd3105f0eb77945a909c7dc4988e17, type: 2}
+    - {fileID: 11400000, guid: 748e010b2f6c5e64a9b4989de3721161, type: 2}
+    - {fileID: 11400000, guid: 473262999608d334d95cd76d418287ac, type: 2}
+    - {fileID: 11400000, guid: b9ec5d4459fae094f918dc5711822487, type: 2}
+    - {fileID: 11400000, guid: 56efcde18c0c4e9458cbfdc8441a3a98, type: 2}
+    - {fileID: 11400000, guid: e5b09892f1e4d234e9dbf37229097019, type: 2}
+    - {fileID: 11400000, guid: 84eb09c76b267464fb64321dcac8b91a, type: 2}
+    - {fileID: 11400000, guid: bb32e082b115b2b45aa9db4590c474e7, type: 2}
+    - {fileID: 11400000, guid: 13fb9c698b3f50a4d82b987375d97df7, type: 2}
   light:
     duration: 0.055
     minDuration: 0

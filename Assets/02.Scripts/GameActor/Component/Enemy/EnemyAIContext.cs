@@ -27,6 +27,8 @@ namespace UPlayGround.Components
         public abstract BehaviorPhase CurrentPhase { get; }
         public abstract Vector3 SpawnPosition { get; }
         public abstract bool EnablePatrol { get; }
+        /// <summary>낌새를 채고 돌아보거나 살피러 가는 중인지 여부. 순찰하지 않는 적도 이 동안에는 움직인다.</summary>
+        public virtual bool IsInvestigating => false;
         public abstract bool HasGuardMotion { get; }
         public abstract float HealthPercent { get; }
         public abstract float PatrolRadius { get; }

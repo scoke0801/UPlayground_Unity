@@ -28,6 +28,8 @@ Shader "UPlayground/Environment/River Basin Trail"
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
             Offset -1, -1
+            // 지형보다 높은 반투명 길이 신발 위에 그려지지 않게 한다.
+            Stencil { Ref 2 ReadMask 2 WriteMask 0 Comp NotEqual Pass Keep }
 
             HLSLPROGRAM
             #pragma vertex TrailVertex

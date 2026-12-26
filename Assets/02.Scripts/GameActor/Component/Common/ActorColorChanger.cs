@@ -20,6 +20,9 @@ namespace UPlayGround.Components
         private List<RendererInfo> rendererInfos = new List<RendererInfo>();
         private MaterialPropertyBlock propBlock;
         private bool _hasColorOverride;
+        private bool _flashing;
+        private bool _hasSustainedColor;
+        private Color _sustainedColor;
         
         private static readonly int LilToonColorId = Shader.PropertyToID("_Color");
         private static readonly int UrpColorId = Shader.PropertyToID("_BaseColor");
@@ -43,6 +46,8 @@ namespace UPlayGround.Components
                 propBlock = new MaterialPropertyBlock();
 
             StopAllCoroutines();
+            _flashing = false;
+            _hasSustainedColor = false;
             RestoreTrackedRenderers();
 
             rendererInfos.Clear();
@@ -112,12 +117,38 @@ namespace UPlayGround.Components
             StartCoroutine(FlashRoutine());
         }
 
+        /// <summary>해제할 때까지 몸빛을 유지한다. 피격 섬광이 끝나면 다시 이 색으로 돌아온다.</summary>
+        public void SetSustainedColor(Color color)
+        {
+            if (rendererInfos.Count == 0) return;
+            _hasSustainedColor = true;
+            _sustainedColor = color;
+            if (_flashing) return;
+            CaptureOriginalProperties();
+            SetAllColors(color);
+        }
+
+        public void ClearSustainedColor()
+        {
+            if (!_hasSustainedColor) return;
+            _hasSustainedColor = false;
+            if (!_flashing) RestoreTrackedRenderers();
+        }
+
         IEnumerator FlashRoutine()
         {
+            _flashing = true;
             // 모든 파츠를 피격 색상으로 변경
             SetAllColors(hitColor);
 
             yield return new WaitForSeconds(flashDuration);
+
+            _flashing = false;
+            if (_hasSustainedColor)
+            {
+                SetAllColors(_sustainedColor);
+                yield break;
+            }
 
             // 각 파츠가 가지고 있던 원래 색상으로 복구
             RestoreTrackedRenderers();
@@ -162,6 +193,8 @@ namespace UPlayGround.Components
         private void OnDisable()
         {
             StopAllCoroutines();
+            _flashing = false;
+            _hasSustainedColor = false;
             RestoreTrackedRenderers();
         }
 

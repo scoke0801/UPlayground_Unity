@@ -1,5 +1,6 @@
 using KINEMATION.MotionWarping.Runtime.Core;
 using UnityEngine;
+using UPlayGround.Animation;
 using UPlayGround.Data.EnumType;
 
 namespace UPlayGround.Components
@@ -38,6 +39,13 @@ namespace UPlayGround.Components
 
         [Tooltip("Humanoid가 직접 수정한 팔 본을 다시 쓰는 경우, 제약 평가 후에 한 번만 풉니다.")]
         [SerializeField] private bool _solveAfterConstraints;
+        [Tooltip("손잡이가 손 본에 고정돼 있어도 납도 상태에서는 보조 팔을 당기지 않는다.")]
+        [SerializeField] private PlayerEquipment _gripEquipment;
+        [Tooltip("납도된 주무기 본 기준 검집을 받치는 손바닥 위치. 0이면 원본 보조손 자세를 유지한다.")]
+        [SerializeField] private Vector3 _sheathPalmLocal;
+        [Tooltip("검집 축에 맞춰 직선으로 뽑는 구간의 끝점. 납도된 주무기 본 기준이다.")]
+        [SerializeField] private Vector3 _drawSlideLocal;
+        private Transform _offKnuckle, _mainKnuckle;
         [Tooltip("원본 동작의 보조 손목이 그립에서 멀어질 때 보정을 줄이는 시작·종료 거리(m). 둘 다 0이면 유지합니다.")]
         [SerializeField] private Vector2 _releaseDistance;
         private int _pendingSolveFrame = -1;
@@ -48,6 +56,8 @@ namespace UPlayGround.Components
         private Transform _offUpperArm, _offLowerArm, _offHand;
         // 주손(무기를 쥔 손) — 그립 오프셋의 기준
         private Transform _mainHand;
+        private Transform _mainUpperArm, _mainLowerArm;
+        private ActorAnimator _motion;
         private bool _bonesBound;
 
         private WeaponGripPoint _grip;
@@ -203,6 +213,11 @@ namespace UPlayGround.Components
             _offHand     = _animator.GetBoneTransform(left ? HumanBodyBones.LeftHand     : HumanBodyBones.RightHand);
             // 주손 = 보조손의 반대 (무기를 쥔 손)
             _mainHand    = _animator.GetBoneTransform(left ? HumanBodyBones.RightHand    : HumanBodyBones.LeftHand);
+            _mainUpperArm = _animator.GetBoneTransform(left ? HumanBodyBones.RightUpperArm : HumanBodyBones.LeftUpperArm);
+            _mainLowerArm = _animator.GetBoneTransform(left ? HumanBodyBones.RightLowerArm : HumanBodyBones.LeftLowerArm);
+            _motion = _gripEquipment ? _gripEquipment.GetComponentInParent<ActorAnimator>() : null;
+            _offKnuckle = _animator.GetBoneTransform(left ? HumanBodyBones.LeftMiddleProximal : HumanBodyBones.RightMiddleProximal);
+            _mainKnuckle = _animator.GetBoneTransform(left ? HumanBodyBones.RightMiddleProximal : HumanBodyBones.LeftMiddleProximal);
 
             _bonesBound = _offUpperArm != null && _offLowerArm != null && _offHand != null && _mainHand != null;
             if (!_bonesBound)
@@ -238,7 +253,8 @@ namespace UPlayGround.Components
                 return;
             }
 
-            float targetWeight = (_forceDisabled || !_hasGrip || _grip == null) ? 0f : _gripWeight * _maxWeight;
+            float targetWeight = (_forceDisabled || !_hasGrip || _grip == null ||
+                (_gripEquipment && !_gripEquipment.IsMainWeaponEquipped)) ? 0f : _gripWeight * _maxWeight;
             _currentWeight = Mathf.MoveTowards(_currentWeight, targetWeight, _weightSpeed * Time.deltaTime);
 
             // ── 그립 오프셋 락 (정지 프레임 한정) ──
@@ -263,7 +279,14 @@ namespace UPlayGround.Components
         {
             if (!_solveAfterConstraints || _pendingSolveFrame != Time.frameCount) return;
             _pendingSolveFrame = -1;
-            if (!_bonesBound || !_hasGrip || _grip == null || _offHand == null || _animator == null)
+            if (!_bonesBound || !_hasGrip || _grip == null || _offHand == null || _animator == null ||
+                (_gripEquipment && !_gripEquipment.IsMainWeaponEquipped))
+            {
+                _currentWeight = 0f;
+                return;
+            }
+
+            if (!_forceDisabled && SolveSheathedGrip())
             {
                 _currentWeight = 0f;
                 return;
@@ -281,6 +304,86 @@ namespace UPlayGround.Components
             _currentWeight = Mathf.MoveTowards(_currentWeight, weight, _weightSpeed * Time.deltaTime);
             if (_currentWeight > 0.001f)
                 SolveGrip(target.position, target.rotation);
+        }
+
+        // 왼손은 검집을 받치고 오른손은 손잡이를 따라간다.
+        // 제약 가중치를 보존해 모션 중단 시 다음 평가에서 바로 복귀한다.
+        private bool SolveSheathedGrip()
+        {
+            if (!_motion || !_motion.IsPlayingMotionSet || !_gripEquipment) return false;
+            var set = _motion.CurrentMotionSet;
+            var constraint = _gripEquipment.SheathConstraint;
+            if (set?.curves == null || !constraint || constraint.sourceCount < 2 ||
+                constraint.GetSource(0).sourceTransform != _mainHand) return false;
+
+            foreach (var track in set.curves)
+            {
+                if (track == null || !track.enabled || track.channel != MotionCurveChannel.SheatheWeight) continue;
+                float duration = set.TotalDuration;
+                if (duration <= 0f) return false;
+                float progress = _motion.CurrentEvaluatedMotionSetTime / duration;
+                float weight = Mathf.Clamp01(track.Evaluate(progress, 0f));
+                var sheath = constraint.GetSource(1).sourceTransform;
+                if (!sheath || !_mainUpperArm || !_mainLowerArm) return false;
+                // 발도와 납도 사이에는 원본 한손 베기를 유지한다. 양손 그립이 끼어들면 복귀 직전에 왼팔이 튄다.
+                if (weight <= 0f) return true;
+
+                var blade = constraint.transform;
+                // ParentConstraint의 위치 오프셋은 소스의 회전만 반영한다.
+                var anchor = sheath.position + sheath.rotation * constraint.GetTranslationOffset(1);
+                var restRotation = sheath.rotation * Quaternion.Euler(constraint.GetRotationOffset(1));
+                // 납도 전반에 검집 축을 맞추고 후반에는 회전 없이 밀어 넣는다. 발도는 역순이다.
+                bool slide = _drawSlideLocal != Vector3.zero;
+                float align = slide ? Mathf.SmoothStep(0f, 1f, weight * 2f) : weight;
+                // 숙인 머리 가까이에서 발도할 때와 베기 후 납도할 때의 이동 거리를 따로 저작한다.
+                float travel = 0f;
+                foreach (var path in set.curves)
+                {
+                    if (path == null || !path.enabled || path.channel != MotionCurveChannel.SheathTravel) continue;
+                    travel = Mathf.Clamp01(path.Evaluate(progress, 0f));
+                    break;
+                }
+                var offset = restRotation * Vector3.Scale(blade.lossyScale, _drawSlideLocal);
+                var position = Vector3.Lerp(blade.position, anchor, align) + offset * travel;
+                // 칼끝을 먼저 돌리고 칼등의 비틀림은 별도로 풀어 칼날이 옆으로 크게 휘두르지 않게 한다.
+                var swing = Quaternion.FromToRotation(blade.up, restRotation * Vector3.up);
+                var twist = restRotation * Quaternion.Inverse(swing * blade.rotation);
+                // 원통형 손잡이의 축 회전까지 손목에 강제하면 발도 직전 손목이 뒤집힌다.
+                var delta = Quaternion.Slerp(Quaternion.identity, swing, align);
+                var rotation = Quaternion.Slerp(Quaternion.identity, twist, align) * delta * blade.rotation;
+                SolvePalm(_mainUpperArm, _mainLowerArm, _mainHand, _mainKnuckle,
+                    position, delta * (_mainHand.position - blade.position), delta * _mainHand.rotation, align);
+                blade.SetPositionAndRotation(position, rotation);
+                if (_offKnuckle && _sheathPalmLocal != Vector3.zero)
+                {
+                    // 칼이 빠져나갈 때도 받치는 손의 목표는 검집에 남는다.
+                    var palm = anchor + restRotation * Vector3.Scale(blade.lossyScale, _sheathPalmLocal);
+                    SolvePalm(_offUpperArm, _offLowerArm, _offHand, _offKnuckle,
+                        Vector3.Lerp(_offKnuckle.position, palm, align), _offHand.position - _offKnuckle.position,
+                        _offHand.rotation, align);
+                }
+                return true;
+            }
+            return false;
+        }
+
+        // 손목 대신 파지점을 회전 중심으로 삼아 손가락이 손잡이에서 떨어지지 않게 한다.
+        private static void SolvePalm(Transform upper, Transform lower, Transform hand, Transform knuckle,
+            Vector3 pivot, Vector3 wristOffset, Quaternion rotation, float influence)
+        {
+            TwoBoneIk.SolveTwoBoneIK(upper, lower, hand,
+                (pivot + wristOffset, rotation), hint: null, targetWeight: 1f, hintWeight: 0f);
+            if (!knuckle) return;
+
+            // 팔꿈치가 움직인 뒤의 전완과 손등 축을 기준으로 과도한 꺾임만 푼다.
+            const float bendLimit = 18f;
+            var back = knuckle.position - hand.position;
+            var forearm = hand.position - lower.position;
+            float bend = Vector3.Angle(back, forearm);
+            if (bend <= bendLimit) return;
+            var correction = Quaternion.AngleAxis((bend - bendLimit) * influence, Vector3.Cross(back, forearm));
+            TwoBoneIk.SolveTwoBoneIK(upper, lower, hand,
+                (pivot + correction * wristOffset, correction * rotation), hint: null, targetWeight: 1f, hintWeight: 0f);
         }
 
         private void SolveGrip(Vector3 gripWorldPos, Quaternion gripWorldRot)

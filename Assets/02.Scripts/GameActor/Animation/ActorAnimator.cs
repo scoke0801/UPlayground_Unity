@@ -190,7 +190,7 @@ namespace UPlayGround.Animation
     }
 
     [RequireComponent(typeof(MotionEventExecutor))]
-    public class ActorAnimator : MonoBehaviour
+    public partial class ActorAnimator : MonoBehaviour
     {
         [Header("Actor Setting")]
         [SerializeField] private ActorAnimationMotionSet _motionSet;
@@ -417,10 +417,14 @@ namespace UPlayGround.Animation
             size = 1f;
             if (source == null) return default;
             var stride = source.GetModelStride(slot, _strideAvatar);
-            if (source.referenceLegLength > 0f)
+            float referenceLegLength = source.referenceLegLength;
+            // 방어 걷기 클립은 무기 공용 세트에만 있다. 캐릭터 세트마다 같은 실측을 복사하지 않고 다리 길이로 환산한다.
+            if (stride.speed <= 0f && IsGuardWalk(slot))
+                stride = source.GetInheritedStride(slot, out referenceLegLength);
+            if (referenceLegLength > 0f)
             {
                 if (_legLength <= 0f) return default;
-                size = _legLength / source.referenceLegLength;
+                size = _legLength / referenceLegLength;
                 stride.speed *= size;
             }
             return stride;
@@ -468,11 +472,15 @@ namespace UPlayGround.Animation
             return speed >= (PlayingSlot == MotionTags.Sprint ? back : boundary);
         }
 
+        private static bool IsGuardWalk(GameplayTag slot) =>
+            slot == MotionTags.Guard_Walk || slot.IsChildOf(MotionTags.Guard_Walk);
+
         // 단독 전구간 보행 루프만 이어 재생한다. 발소리 이외의 이벤트가 있으면 원래 타임라인을 따른다.
         internal static bool CanContinueGait(GameplayTag slot, MotionSet set)
         {
             if (!slot.IsValid() || !(slot == MotionTags.Walk || slot == MotionTags.Run || slot == MotionTags.Sprint ||
-                slot.IsChildOf(MotionTags.Walk) || slot.IsChildOf(MotionTags.Run))) return false;
+                slot.IsChildOf(MotionTags.Walk) || slot.IsChildOf(MotionTags.Run) ||
+                IsGuardWalk(slot))) return false;
             if (set?.motions?.Count != 1 || set.sections?.Count != 1 || set.HasPlaybackLayers ||
                 set.sections[0]?.endPolicy != MotionSectionEndPolicy.LoopSelf || set.timeStretch?.enabled == true ||
                 set.globalEvents?.Count > 0 || set.curves?.Count > 0) return false;
@@ -1206,15 +1214,19 @@ namespace UPlayGround.Animation
             }
 
             // 달리거나 방향을 바꿔도 디디던 발로 이어간다. 건너뛴 발소리는 재생하지 않는다.
-            if (entry > 0f && _currentState != null)
-            {
-                _currentState.NormalizedTime = entry;
-                _globalTime = _lastLocalTime = entry * motionSet.TotalDuration;
-                if (motionSet.motions[0].events?.Count > 0) _eventExecutor?.SeekTo(_globalTime);
-            }
+            if (entry > 0f) SetGaitPhase(entry);
             UpdateCurrentSection(_globalTime, true);
             started = true;
             return GetRepresentativePlaybackState();
+        }
+
+        /// <summary>단일 클립 보행 루프를 섞는 중에 끊지 않고 지정한 걸음 위상(0~1)으로 옮긴다.</summary>
+        internal void SetGaitPhase(float phase)
+        {
+            if (_currentState == null || _currentMotionSet?.motions?.Count != 1) return;
+            _currentState.NormalizedTime = phase;
+            _globalTime = _lastLocalTime = phase * _currentMotionSet.TotalDuration;
+            if (_currentMotionSet.motions[0].events?.Count > 0) _eventExecutor?.SeekTo(_globalTime);
         }
 
         /// <summary>

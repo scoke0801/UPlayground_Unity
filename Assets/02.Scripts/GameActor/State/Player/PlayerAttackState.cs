@@ -209,6 +209,51 @@ namespace UPlayGround.State
         public override float GetGravityMultiplier(float verticalSpeed)
             => base.GetGravityMultiplier(verticalSpeed) * _attackGravityMultiplier;
 
+        private bool _selfLaunched;
+        private bool _selfLaunchLeftGround;
+
+        /// <summary>
+        /// 띄운 적과 함께 솟는다. 착지하기 전까지 다음 약/강공격은 공중 공격으로 이어지고,
+        /// 지상 전용 동작(가드·구르기·점프·걷기)으로는 끊지 않는다.
+        /// </summary>
+        public void BeginSelfLaunch(SelfLaunchProfile profile)
+        {
+            if (_selfLaunched || profile is not { IsEnabled: true })
+                return;
+            _selfLaunched = true;
+            _selfLaunchLeftGround = false;
+            BeginGravityOverride(profile, profile.gravityScale);
+            controller.AddLaunch(profile.upwardSpeed, Vector3.zero);
+        }
+
+        public override void PostGroundingUpdate(float deltaTime)
+        {
+            base.PostGroundingUpdate(deltaTime);
+            if (!_selfLaunched)
+                return;
+            if (!motor.GroundingStatus.IsStableOnGround)
+                _selfLaunchLeftGround = true;
+            else if (_selfLaunchLeftGround)
+            {
+                _selfLaunched = false;
+                EndGravityOverride(_gravityOverrideSource);
+            }
+        }
+
+        /// <summary>함께 솟은 공격을 공중 공격이나 낙하로 넘긴다.</summary>
+        private void EnterAerialFollowUp()
+        {
+            bool hasFollowUp = _hasPendingAttack || _comboInputted;
+            bool heavy = _comboInputted ? _isHeavyAttack : _pendingAttackIsHeavy;
+            _hasPendingAttack = false;
+            _comboInputted = false;
+            _combat.ResetCombo();
+            if (hasFollowUp
+                && controller.TryTransitionToState(new PlayerJumpAttackState(controller, startAsFinish: heavy)))
+                return;
+            controller.TransitionToState(ActorStateId.Airborne);
+        }
+
         /// <summary>저작된 구간에서만 달리기 속도에 비례한 공격 중 이동을 허용한다.</summary>
         public void BeginInputMovement(object source, float speedMultiplier, float rotationSpeed)
         {
@@ -226,6 +271,25 @@ namespace UPlayGround.State
             _inputMovementRotationSpeed = 0f;
         }
 
+
+        private AttackPoseLinger _poseLinger;
+
+        /// <summary>벤 자세의 여운을 시작한다. 전투 정책에서 켠 경우에만 재생 속도를 바꾼다.</summary>
+        public void BeginPoseLinger(float end, float settle, float lingerRate, float catchUpRate)
+        {
+            if (Svc.Party?.ExecutionPolicy?.attackPoseLinger != true || _combat.IsPossibleCollide
+                || _combat.CurrentHitPhaseIndex < _combat.LastHitPhaseIndex) return;
+            _poseLinger.Begin(gameActor.Animator.CurrentMotionSetTime, end, settle, lingerRate, catchUpRate);
+        }
+
+        private void UpdatePoseLinger()
+        {
+            if (!_poseLinger.IsActive) return;
+            _poseLinger.Step(gameActor.Animator.CurrentMotionSetTime,
+                _hasPendingAttack || _comboInputted || playerController.HasMoveInput() || playerController.HasGuardInput()
+                || playerActor.IsPressingNextAction);
+            ApplyAttackSpeed();
+        }
 
         public PlayerAttackState(ActorMovementController controller) : base(controller)
         {
@@ -694,6 +758,7 @@ namespace UPlayGround.State
 
             // 선입력은 전역 큐의 수명을 연장하지 않고 현재 공격의 단일 대기 슬롯으로 즉시 이관한다.
             CapturePendingAttackIntent();
+            UpdatePoseLinger();
 
             // 인터럽트(캔슬): 허용 액션·허용 구간을 ResolveCancelMask가 함께 산출한다.
             // 이동/방어계 캔슬은 콤보보다 우선하고, 약/강공격과 스킬은 아래의
@@ -707,10 +772,21 @@ namespace UPlayGround.State
                 | PlayerInterruptAction.Dash
                 | PlayerInterruptAction.Guard;
             PlayerInterruptAction allowedControlCancels = cancelMask & controlCancelMask;
+            if (_selfLaunched)
+                allowedControlCancels &= PlayerInterruptAction.Dash;
             if (allowedControlCancels != PlayerInterruptAction.None
                 && PlayerInterruptResolver.TryInterrupt(playerController, allowedControlCancels,
                     allowGuardCancel: _hasActiveHitFired))
                 return;
+
+            if (_selfLaunched)
+            {
+                if ((_hasPendingAttack || _comboInputted)
+                    && !_combat.IsPossibleCollide
+                    && _combat.CurrentHitPhaseIndex >= _combat.LastHitPhaseIndex)
+                    ChangeToNextState();
+                return;
+            }
 
             if (_combat.CanCombo)
             {
@@ -854,6 +930,12 @@ namespace UPlayGround.State
             _hasActiveHitFired = false;
             _lastActiveHitEndTime = -1f;
             _wasActiveHit = false;
+
+            if (_selfLaunched)
+            {
+                EnterAerialFollowUp();
+                return;
+            }
 
             // 대기 중인 강 입력으로 피니시가 가능한 경우에만 여기서 소비한다.
             // 피니시 대상이 없는데 미리 소비하면 새 강공 체인을 시작할 입력이 사라진다.
@@ -1158,6 +1240,8 @@ namespace UPlayGround.State
 
         private Animancer.AnimancerState PlayCurrentAttackMotion(MotionSetAsset motionAsset, float fadeDuration)
         {
+            _poseLinger.Reset();
+            ApplyAttackSpeed();
             // 0초 이벤트보다 먼저 빈 선택까지 확정한다. 콤보도 같은 진입점을 사용한다.
             _motionWarp.EndMotionWarpForStateExit();
             _motionWarp.BeginTargetLock(_ultimateTarget != null || CameraManager.Instance.GetLockOnTarget() != null
@@ -1168,6 +1252,16 @@ namespace UPlayGround.State
             _motionWarp.SetTarget(_homingTarget);
             // 상체·투사체 조준 사거리는 지상 발 위치 보정의 접근 반경과 다르다.
             _playerActorAnimator?.SetWeaponAimTarget(selectedAttackTarget);
+
+            var inertial = Svc.Party?.ExecutionPolicy?.inertialAttack;
+            if (inertial is { enabled: true })
+            {
+                if (inertial.Connects(gameActor.Animator.CurrentMotionAsset, motionAsset)
+                    && gameActor.Animator.TryBeginInertialBlend(inertial.blendSeconds))
+                    fadeDuration = 0f;
+                else if (motionAsset != null && inertial.motions.Contains(motionAsset))
+                    gameActor.Animator.PrepareInertialBlend();
+            }
 
             // 무기 서브 Animator가 자기 세트에서 같은 모션을 찾도록 Motion Key를 함께 넘긴다.
             var state = motionAsset != null
@@ -1293,7 +1387,7 @@ namespace UPlayGround.State
         private void ApplyAttackSpeed()
         {
             float attackSpeed = GetAttackSpeed();
-            gameActor.Animator.MotionTimelineSpeed = attackSpeed;
+            gameActor.Animator.MotionTimelineSpeed = _poseLinger.IsActive ? attackSpeed * _poseLinger.Rate : attackSpeed;
             gameActor.Animator.Speed = attackSpeed * gameActor.LocalTimeScale;
         }
 

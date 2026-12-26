@@ -517,3 +517,12 @@ MonoBehaviour:
     - Key:
         _tagName: Motion.Npc.Talk.46
       Value: {fileID: 11400000, guid: 748e0fc3cc6f3f5d834c233f0c0691ea, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Air.Hit
+      Value: {fileID: 11400000, guid: 10014f61207c3ec4487524fd7e41c520, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Air.Down
+      Value: {fileID: 11400000, guid: 18d3de73ed92e0341a88fe9ea03c117f, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Air.Getup
+      Value: {fileID: 11400000, guid: 91e02b2ec63b4bd46a1d95723a98e299, type: 2}

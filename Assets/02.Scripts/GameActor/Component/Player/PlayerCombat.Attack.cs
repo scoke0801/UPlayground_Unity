@@ -208,6 +208,7 @@ namespace UPlayGround.Components
                 knockbackForce   = phase.knockBackForce,
                 knockbackDrag    = phase.knockBackDrag,
                 airborneForce    = phase.airborneForce,
+                airborneSlamSpeed = phase.airborneSlamSpeed,
                 hitPhaseIndex    = 0,
                 attackKind       = AttackKind.ChargeAttack,
                 reactionData     = phase.reactionProfile?.Resolve(),
@@ -271,6 +272,7 @@ namespace UPlayGround.Components
 
             var comboState = CaptureComboState();
             _currentAttackData = ConvertToAttackData(source, AttackKind.NormalAttack);
+            if (_currentAttackData != null) _currentAttackData.swapAttack = true;
             // 등장 공격은 카운터급 '피드백'만 원한다. isCounterAttack을 쓰면 MonsterActor가
             // 리액션 정책/등장 변형용 guaranteedReaction을 전부 우회하고 shove로 단락되므로 금지.
             _currentAttackData.useCounterHitFeedback = true;
@@ -334,6 +336,7 @@ namespace UPlayGround.Components
 
             var comboState = CaptureComboState();
             _currentAttackData = ConvertToAttackData(source, AttackKind.NormalAttack);
+            if (_currentAttackData != null) _currentAttackData.swapAttack = true;
             _currentAttackData.useCounterHitFeedback = true;
             _currentAttackData.bladeEnergyOnHit = _attackData.evadeBladeEnergy;
             RestoreComboState(comboState);
@@ -354,6 +357,7 @@ namespace UPlayGround.Components
             _attackState = AttackState.SkillAttack;
             ResetCombo();
             _currentAttackData = ConvertToAttackData(source, AttackKind.SkillAttack);
+            if (_currentAttackData != null) _currentAttackData.swapAttack = true;
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();
@@ -498,6 +502,8 @@ namespace UPlayGround.Components
             SynchronizeRouteComboIndex(ability);
             if (_currentAttackData != null)
             {
+                _currentAttackData.routeFinish = true;
+                _currentAttackData.preciseInput = isPerfect;
                 _currentAttackData.bladeEnergyOnHit = route.bladeEnergyOnHit;
                 _currentAttackData.breakDamageMultiplier *= route.routeBreakMultiplier;
                 _currentAttackData.breakDamage *= route.routeBreakMultiplier;
@@ -562,6 +568,7 @@ namespace UPlayGround.Components
             CurrentComboIndex = (isCombo && CanContinueCombo()) ? CurrentComboIndex + 1 : 0;
             CurrentComboIndex = Mathf.Clamp(CurrentComboIndex, 0, _attackData.jumpAttackList.Count - 1);
             _currentAttackData = ConvertToAttackData(_attackData.jumpAttackList[CurrentComboIndex], AttackKind.JumpAttack);
+            if (_currentAttackData != null) _currentAttackData.jumpFinish = CurrentComboIndex == _attackData.jumpAttackList.Count - 1;
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();
@@ -582,6 +589,7 @@ namespace UPlayGround.Components
             _attackState      = AttackState.JumpAttack;
             CurrentComboIndex = finishIndex;
             _currentAttackData = ConvertToAttackData(_attackData.jumpAttackList[CurrentComboIndex], AttackKind.JumpAttack);
+            if (_currentAttackData != null) _currentAttackData.jumpFinish = CurrentComboIndex == _attackData.jumpAttackList.Count - 1;
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();

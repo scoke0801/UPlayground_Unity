@@ -46,6 +46,7 @@ namespace UPlayGround.AI.BehaviorTree.Editor
             public const string ConsecutiveAttackCountGreaterOrEqual = "ConsecutiveAttackCountGreaterOrEqual";
             public const string CanIgnoreLightHit = "CanIgnoreLightHit";
             public const string CanRevengeAfterHit = "CanRevengeAfterHit";
+            public const string CanDefyLightHits = "CanDefyLightHits";
             public const string SelectedIntent = "SelectedIntent";
             public const string IsCurrentState = "IsCurrentState";
             public const string IsFlyingAirState = "IsFlyingAirState";
@@ -62,6 +63,7 @@ namespace UPlayGround.AI.BehaviorTree.Editor
         {
             public const string KeepCurrentState = "KeepCurrentState";
             public const string PatrolOrIdle = "PatrolOrIdle";
+            public const string BeginDefiance = "BeginDefiance";
             public const string Transition = "Transition";
             public const string RequestAction = "RequestAction";
             public const string RequestAttackSlot = "RequestAttackSlot";

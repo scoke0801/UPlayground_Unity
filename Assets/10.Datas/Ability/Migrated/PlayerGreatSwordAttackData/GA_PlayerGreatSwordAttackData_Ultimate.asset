@@ -16,7 +16,8 @@ MonoBehaviour:
   executionMode: 0
   editorMemo: 
   presentation:
-    displayName: Ultimate
+    displayName: 대지 가르기
+    battleLine: 한 번에 가른다!
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

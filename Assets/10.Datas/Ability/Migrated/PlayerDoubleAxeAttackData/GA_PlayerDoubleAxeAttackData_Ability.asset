@@ -332,7 +332,7 @@ MonoBehaviour:
   abilityId: Player.DoubleAxe.Ability
   editorMemo: 
   presentation:
-    displayName: Ability
+    displayName: 쌍도끼 휘두르기
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

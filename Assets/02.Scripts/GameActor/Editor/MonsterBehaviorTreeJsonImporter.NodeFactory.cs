@@ -86,6 +86,7 @@ namespace UPlayGround.AI.BehaviorTree.Editor
             [MonsterBehaviorJsonNodeKeys.Conditions.ConsecutiveAttackCountGreaterOrEqual] = new(JsonNodeActorScope.Common, false, (tree, condition, _, _, row) => CreateConsecutiveAttackCountNode(tree, condition.value, IntComparisonType.GreaterOrEqual, row)),
             [MonsterBehaviorJsonNodeKeys.Conditions.CanIgnoreLightHit] = new(JsonNodeActorScope.Common, false, (tree, _, _, _, row) => CreateConditionLeaf<CanIgnoreLightHitNode>(tree, row)),
             [MonsterBehaviorJsonNodeKeys.Conditions.CanRevengeAfterHit] = new(JsonNodeActorScope.Common, false, (tree, condition, _, _, row) => CreateRevengeAfterHitNode(tree, condition.value, row)),
+            [MonsterBehaviorJsonNodeKeys.Conditions.CanDefyLightHits] = new(JsonNodeActorScope.GroundOnly, false, (tree, condition, _, _, row) => CreateCanDefyLightHitsNode(tree, condition.value, row)),
             [MonsterBehaviorJsonNodeKeys.Conditions.SelectedIntent] = new(JsonNodeActorScope.Common, true, (tree, condition, _, _, row) => CreateBlackboardAliasNode(tree, condition, row)),
             [MonsterBehaviorJsonNodeKeys.Conditions.IsCurrentState] = new(JsonNodeActorScope.Common, true, (tree, condition, _, _, row) => CreateIsCurrentStateNode(tree, condition.value, !condition.invert, row)),
             [MonsterBehaviorJsonNodeKeys.Conditions.IsFlyingAirState] = new(JsonNodeActorScope.FlyingOnly, false, (tree, _, _, _, row) => CreateConditionLeaf<IsFlyingAirStateNode>(tree, row)),
@@ -102,6 +103,7 @@ namespace UPlayGround.AI.BehaviorTree.Editor
         {
             [MonsterBehaviorJsonNodeKeys.Actions.KeepCurrentState] = new(JsonNodeActorScope.Common, (tree, _, row) => CreateActionLeaf<KeepCurrentStateNode>(tree, row)),
             [MonsterBehaviorJsonNodeKeys.Actions.PatrolOrIdle] = new(JsonNodeActorScope.GroundOnly, (tree, _, row) => CreatePatrolOrIdleNode(tree, row)),
+            [MonsterBehaviorJsonNodeKeys.Actions.BeginDefiance] = new(JsonNodeActorScope.GroundOnly, (tree, _, row) => CreateActionLeaf<BeginDefianceNode>(tree, row)),
             [MonsterBehaviorJsonNodeKeys.Actions.Transition] = new(JsonNodeActorScope.GroundOnly, (tree, action, row) => CreateTransitionNode(tree, action.state, row, action.cooldownId, action.cooldownDuration)),
             [MonsterBehaviorJsonNodeKeys.Actions.RequestAction] = new(JsonNodeActorScope.Common, (tree, action, row) => CreateRequestActionNode(tree, action, row)),
             [MonsterBehaviorJsonNodeKeys.Actions.RequestAttackSlot] = new(JsonNodeActorScope.GroundOnly, (tree, _, row) => CreateActionLeaf<RequestEnemyAttackSlotNode>(tree, row)),
@@ -698,6 +700,14 @@ namespace UPlayGround.AI.BehaviorTree.Editor
             var node = CreateConditionLeaf<CanRevengeAfterHitNode>(tree, row);
             if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out var cooldown))
                 node.Cooldown = cooldown;
+            return node;
+        }
+
+        private static CanDefyLightHitsNode CreateCanDefyLightHitsNode(BehaviorTreeAsset tree, string value, int row)
+        {
+            var node = CreateConditionLeaf<CanDefyLightHitsNode>(tree, row);
+            if (int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var threshold))
+                node.Threshold = threshold;
             return node;
         }
 

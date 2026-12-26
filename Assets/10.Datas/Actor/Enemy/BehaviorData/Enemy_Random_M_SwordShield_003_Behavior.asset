@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   behaviorTree: {fileID: 11400000, guid: 84e1929de4576724f866983da2dce15e, type: 2}
   aiRole: 0
+  carriesShield: 1
   intentWeights: {fileID: 11400000, guid: f163c4f5d5490fa45b88dddd9574fb78, type: 2}
   combatStrategy: {fileID: 11400000, guid: 6d41d45dc95386544b28779b47508ee9, type: 2}
   combatMovement:

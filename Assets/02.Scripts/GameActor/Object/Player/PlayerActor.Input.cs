@@ -191,6 +191,7 @@ namespace UPlayGround
         public event Action UltimateFollowupPressed;
         public bool UltimateChainActive { get; private set; }
         public float UltimateWindowRemaining { get; set; }
+        public int UltimateWindowCount { get; set; }
         /// <summary>연쇄 대기 중 누르면 합류할 동료의 얼굴. 대기 밖에서는 비어 있다.</summary>
         public Sprite UltimateChainNextFace { get; set; }
 
@@ -201,6 +202,7 @@ namespace UPlayGround
             _skillInputHeld[(int)PlayerSkillSlot.Ultimate] = false;
             _skillInputCondition[(int)PlayerSkillSlot.Ultimate] = InputCondition.None;
             UltimateChainActive = active;
+            UltimateWindowCount = 0;
             UltimateWindowRemaining = 0f;
         }
 
@@ -299,6 +301,11 @@ namespace UPlayGround
             InputMgr != null
             && InputMgr.GetAction(InputMapNames.PlayerAction, action, out InputAction inputAction)
             && inputAction.IsPressed();
+
+        /// <summary>다음 행동 버튼을 누르고 있는지. 짧게/길게 구분이 끝나 입력 버퍼에 들어오기 전의 누름도 잡는다.</summary>
+        public bool IsPressingNextAction =>
+            IsInputActionHeld(PlayerAction.Attack) || IsInputActionHeld(PlayerAction.HeavyAttack)
+            || IsInputActionHeld(PlayerAction.Dash) || IsInputActionHeld(PlayerAction.Jump);
 
         public void ClearCrouchInput()
         {

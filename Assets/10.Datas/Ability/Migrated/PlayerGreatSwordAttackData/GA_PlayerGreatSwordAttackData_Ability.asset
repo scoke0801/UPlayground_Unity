@@ -253,7 +253,7 @@ MonoBehaviour:
   abilityId: Player.GreatSword.Ability
   editorMemo: 
   presentation:
-    displayName: Ability
+    displayName: 대검 휘두르기
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

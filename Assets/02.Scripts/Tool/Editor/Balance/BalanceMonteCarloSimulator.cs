@@ -129,7 +129,8 @@ namespace UPlayGround.Tool.Editor.Balance
                         BalanceAttackAnalyzer.FindAbility(
                             actor.EffectiveAbilitySet,
                             usable[i])?.cooldown?.durationSeconds ?? 0f),
-                    DefenseType = usable[i].defenseType,
+                    DefenseType = UPlayGround.Combat.CombatPolicyResolver.ResolveDefenseType(
+                        actor.EffectiveCombatReactionPolicy, actor.grade, usable[i]),
                 });
             }
 

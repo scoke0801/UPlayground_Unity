@@ -216,6 +216,21 @@ namespace UPlayGround.Data.Actor.Animation
             return GetStride(slot);
         }
 
+        /// <summary>모션을 물려준 대체 세트의 방향별 실측과 그 실측에 쓴 다리 길이를 찾는다. 없으면 빈 값을 돌려준다.</summary>
+        public Stride GetInheritedStride(GameplayTag slot, out float legLength)
+        {
+            legLength = 0f;
+            var set = fallbackMotionSet;
+            for (int depth = 0; set != null && depth < 8; depth++, set = set.fallbackMotionSet)
+            {
+                var stride = set.GetStride(slot);
+                if (stride.speed <= 0f) continue;
+                legLength = set.referenceLegLength;
+                return stride;
+            }
+            return default;
+        }
+
         bool Matches(GameplayTag slot, AnimationClip clip)
         {
             if (!clip) return true;

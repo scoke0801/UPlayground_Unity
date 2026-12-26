@@ -1354,6 +1354,7 @@ namespace UPlayGround.Components
                     hitParticleName    = phase.hitParticleName,
                     pullForce          = phase.pullForce,
                     airborneForce      = phase.airborneForce,
+                    airborneSlamSpeed  = phase.airborneSlamSpeed,
                     hitPhaseIndex      = _currentHitPhaseIndex,
                     knockbackForce     = phase.knockBackForce,
                     knockbackDrag      = phase.knockBackDrag,
@@ -1361,7 +1362,7 @@ namespace UPlayGround.Components
                     attacker              = _ownerActor,
                     victimForcedMotionSlot   = phase.victimForcedMotionSlot,
                     guaranteedReaction    = phase.guaranteedReaction,
-                    defenseType           = _currentSkill != null ? _currentSkill.defenseType : AttackDefenseType.Parryable,
+                    defenseType           = ResolveDefenseType(_currentSkill),
                     reactionData          = phase.reactionProfile?.Resolve(),
                     reactionProfile       = phase.reactionProfile,
                 };
@@ -1477,9 +1478,14 @@ namespace UPlayGround.Components
                 attacker = _ownerActor,
                 motionAsset = CurrentMotionAsset,
                 hitPhaseIndex = _currentHitPhaseIndex,
-                defenseType = skill.defenseType,
+                defenseType = ResolveDefenseType(skill),
             });
         }
+
+        private AttackDefenseType ResolveDefenseType(AbilityAttackInfo skill)
+            => _ownerActor != null
+                ? _ownerActor.ResolveDefenseType(skill)
+                : skill?.defenseType ?? AttackDefenseType.Parryable;
 
         public void ClearHitTargets()     => _hitTargets.Clear();
 
@@ -1853,6 +1859,7 @@ namespace UPlayGround.Components
             data.abilityVariantId = _currentAbilityVariantId;
             data.criticalMultiplier = 1f;
             data.attacker = _ownerActor;
+            data.defenseType = ResolveDefenseType(_currentSkill);
             data.isProjectile = true;
             return data;
         }

@@ -78,6 +78,14 @@
             "label": "피격 후 보복 가능"
         },
         {
+            "key": "CanDefyLightHits",
+            "label": "약공격 연타에 버틸 수 있음"
+        },
+        {
+            "key": "BeginDefiance",
+            "label": "버티기 시작"
+        },
+        {
             "key": "SelectedIntent",
             "label": "선택 의도 조건"
         },
@@ -140,6 +148,14 @@
         {
             "key": "CanRevengeAfterHitNode",
             "label": "피격 후 보복 가능"
+        },
+        {
+            "key": "CanDefyLightHitsNode",
+            "label": "약공격 연타에 버틸 수 있음"
+        },
+        {
+            "key": "BeginDefianceNode",
+            "label": "버티기 시작"
         },
         {
             "key": "WasLastHitHeavyNode",

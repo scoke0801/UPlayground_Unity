@@ -31,7 +31,9 @@ namespace UPlayGround.Components
                 imbuedHeatSourceId = owner != null ? owner.ElementOverrideSourceId : 0,
                 isDiveAttack = attackInfo.isDiveAttack,
                 diveDescentSpeed = Mathf.Max(0f, attackInfo.diveDescentSpeed),
+                diveDelay = Mathf.Max(0f, attackInfo.diveDelay),
                 aerialMovement = attackInfo.aerialMovement,
+                selfLaunch = attackInfo.selfLaunch,
             };
 
             ApplyHitPhase(data, attackInfo.baseInfo.GetHitPhase(hitPhaseIndex), hitPhaseIndex);
@@ -60,6 +62,7 @@ namespace UPlayGround.Components
             data.airborneForce = phase.airborneForce;
             data.knockbackForce = phase.knockBackForce;
             data.knockbackDrag = phase.knockBackDrag;
+            data.airborneSlamSpeed = phase.airborneSlamSpeed;
             data.grabDuration = phase.grabDuration;
             data.victimForcedMotionSlot = phase.victimForcedMotionSlot;
             data.guaranteedReaction = phase.guaranteedReaction;
@@ -113,10 +116,13 @@ namespace UPlayGround.Components
                 airborneForce = source.airborneForce,
                 knockbackForce = source.knockbackForce,
                 knockbackDrag = source.knockbackDrag,
+                airborneSlamSpeed = source.airborneSlamSpeed,
                 grabDuration = source.grabDuration,
                 isDiveAttack = source.isDiveAttack,
                 diveDescentSpeed = source.diveDescentSpeed,
+                diveDelay = source.diveDelay,
                 aerialMovement = source.aerialMovement,
+                selfLaunch = source.selfLaunch,
                 victimForcedMotionSlot = source.victimForcedMotionSlot,
                 guaranteedReaction = source.guaranteedReaction,
                 hitPhaseIndex = source.hitPhaseIndex,

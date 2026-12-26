@@ -23,6 +23,10 @@ namespace UPlayGround.Components
     {
         [Header("Weapon Dissolve")]
         [SerializeField, Min(0f)] private float _weaponDissolveDuration = 0.6f;
+        [Tooltip("캐릭터 뼈대에 스킨된 내장 주무기는 납도할 때 칼집 쪽 제약으로 전환한다.")]
+        [SerializeField] private bool _sheatheBuiltInMainWeapon;
+        internal ParentConstraint SheathConstraint =>
+            _sheatheBuiltInMainWeapon && IsMainWeaponEquipped ? _mainWeaponConstraint : null;
 
         [Header("Weapon Draw FX")]
         [SerializeField] private string _weaponDrawFxKey = string.Empty;
@@ -987,7 +991,10 @@ namespace UPlayGround.Components
             }
             else if (_mainWeaponConstraint != null)
             {
-                DissolveInPlace(_mainWeaponConstraint.gameObject);
+                if (_sheatheBuiltInMainWeapon)
+                    ForceSyncWeaponState(EquipPosition.RightHand, false);
+                else
+                    DissolveInPlace(_mainWeaponConstraint.gameObject);
             }
             IsMainWeaponEquipped = false;
 
@@ -1016,7 +1023,10 @@ namespace UPlayGround.Components
             }
             else if (_mainWeaponConstraint != null)
             {
-                CompleteHideInPlace(_mainWeaponConstraint.gameObject);
+                if (_sheatheBuiltInMainWeapon)
+                    ForceSyncWeaponState(EquipPosition.RightHand, false);
+                else
+                    CompleteHideInPlace(_mainWeaponConstraint.gameObject);
             }
             IsMainWeaponEquipped = false;
 

@@ -16,7 +16,8 @@ MonoBehaviour:
   executionMode: 0
   editorMemo: 
   presentation:
-    displayName: Skill2
+    displayName: 파천
+    battleLine: 한 점을 뚫는다!
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

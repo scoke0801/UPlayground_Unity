@@ -9979,6 +9979,7 @@ MonoBehaviour:
   monsterSpawnInterval: 0.25
   monsterSpawnsPerFrame: 2
   monsterSpawnBudgetMilliseconds: 2
+  monsterNotice: {fileID: 11400000, guid: 194fca15df034a2d8af4363c682ec8e2, type: 2}
   _monsterSpawnAreas:
   - bounds:
       m_Center: {x: 1942.06, y: 40.418, z: 1085.394}

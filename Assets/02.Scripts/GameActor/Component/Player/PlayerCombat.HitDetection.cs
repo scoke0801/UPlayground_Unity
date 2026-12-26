@@ -253,6 +253,7 @@ namespace UPlayGround.Components
                             Data.Ability.AbilityResourceType.BladeEnergy,
                             _currentAttackData.bladeEnergyOnHit, "BladeEnergy.Hit");
                     _comboSourceHasHit = true;
+                    TryBeginSelfLaunch(result);
                     ShowAttackHitFeedback(result);
                     OnAttackHit?.Invoke(_currentAttackData);
                 }
@@ -269,6 +270,17 @@ namespace UPlayGround.Components
             if (anyExposure && !bestExposure && Svc.Party?.ExecutionPolicy is { } policy
                 && !string.IsNullOrEmpty(policy.exposure.sound))
                 Svc.Sound?.PlaySfx(policy.exposure.sound, exposurePoint);
+        }
+
+        /// <summary>적이 실제로 떠올랐을 때만 공격자도 함께 솟는다. 여러 적을 띄워도 한 번만 솟는다.</summary>
+        private void TryBeginSelfLaunch(in CombatResult result)
+        {
+            if (_currentAttackData.selfLaunch is not { IsEnabled: true } profile
+                || !result.Reaction.ShouldEnterState
+                || result.ReactionState != CombatReactionState.Airborne
+                || result.Victim is not MonsterActor { ActorController: { CurrentState: State.EnemyAirborneState } })
+                return;
+            (_playerActor.ActorController?.CurrentState as State.PlayerAttackState)?.BeginSelfLaunch(profile);
         }
 
         private void ShowAttackHitFeedback(in CombatResult result)

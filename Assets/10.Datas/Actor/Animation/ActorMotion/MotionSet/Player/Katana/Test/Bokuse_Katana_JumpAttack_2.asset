@@ -100,7 +100,7 @@ MonoBehaviour:
         basePointName: Blade_Base
         tipPointName: Blade_Tip
         positionSpace: 1
-        positionOffset: {x: -0.1262806, y: 0.16258095, z: -0.45290753}
+        positionOffset: {x: -0.1262806, y: 1.6, z: -0.45290753}
         rotationSpace: 1
         rotationOffset: {x: 26.277945, y: 9.338338, z: 33.91902}
         scale: 0.45
@@ -109,7 +109,7 @@ MonoBehaviour:
     - rid: 5351032134217498883
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.13620465
+        startTime: 0.1
         endTime: 0.2075878
         timeLink:
           enabled: 0

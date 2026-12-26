@@ -100,7 +100,7 @@ MonoBehaviour:
         basePointName: Blade_Base
         tipPointName: Blade_Tip
         positionSpace: 1
-        positionOffset: {x: 0.09503879, y: -0.081182495, z: -0.48154098}
+        positionOffset: {x: 0.09503879, y: 0.95, z: -0.48154098}
         rotationSpace: 1
         rotationOffset: {x: 343.4043, y: 354.743, z: 214.47684}
         scale: 0.45

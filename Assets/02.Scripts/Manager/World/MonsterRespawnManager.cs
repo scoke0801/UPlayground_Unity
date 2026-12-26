@@ -48,6 +48,7 @@ namespace UPlayGround.Manager
             public MonsterActorGrade grade;
             public MonsterGroupController group;
             public float? chaseDistance;
+            public UPlayGround.Data.Enemy.EnemyNoticeProfileSO notice;
             public MonsterActor placedInstance; // 씬 로드 시점의 배치 인스턴스(파괴되면 null 평가)
         }
 
@@ -158,6 +159,7 @@ namespace UPlayGround.Manager
                     group = monster.AIController?.Group,
                     placedInstance = monster,
                     chaseDistance = monster.GetComponent<EnemyDetection>()?.MaxChaseDistanceFromAnchor,
+                    notice = monster.GetComponent<EnemyDetection>()?.NoticeProfile,
                 };
                 ApplyPlacedKillReward(monster);
             }
@@ -301,6 +303,7 @@ namespace UPlayGround.Manager
                 group = group,
                 placedInstance = monster,
                 chaseDistance = monster.GetComponent<EnemyDetection>()?.MaxChaseDistanceFromAnchor,
+                notice = monster.GetComponent<EnemyDetection>()?.NoticeProfile,
             };
             _placements[(placement.mapId, guid)] = placement;
             ApplyPlacedKillReward(monster);
@@ -513,6 +516,8 @@ namespace UPlayGround.Manager
         {
             if (placement.chaseDistance.HasValue)
                 monster.GetComponent<EnemyDetection>()?.SetChaseDistanceFromAnchor(placement.chaseDistance.Value);
+            if (placement.notice != null)
+                monster.GetComponent<EnemyDetection>()?.SetNoticeProfile(placement.notice);
         }
 
         /// <summary>

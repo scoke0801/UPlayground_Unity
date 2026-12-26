@@ -173,6 +173,9 @@ namespace UPlayGround.Components
         public Transform FindNormalAttackFacingTarget(MotionSet motion = null)
             => FindAttackFacingTarget(AttackAssistSearchRange, _attackAssistSearchAngle, motion);
 
+        /// <summary>방어를 시작할 때 바라볼 적. 이동 입력이 있으면 그쪽, 없으면 정면의 적을 고른다.</summary>
+        public Transform FindGuardFacingTarget(float range) => FindAttackFacingTarget(range, 180f);
+
         /// <summary>접근 공격의 입력 방향에 맞는 대상을 선택한다.</summary>
         public Transform FindDashAttackFacingTarget()
             => FindAttackFacingTarget(DashAttackAssistSearchRange, _attackAssistSearchAngle);

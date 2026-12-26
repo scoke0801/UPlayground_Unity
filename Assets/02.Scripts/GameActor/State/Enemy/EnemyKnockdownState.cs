@@ -18,6 +18,8 @@ namespace UPlayGround.State
         private readonly float _knockbackDuration;
         private readonly float _maxKnockbackSpeed;
         private readonly Transform _knockbackSource;
+        private readonly bool _isAlreadyDown;
+        private readonly UPlayGround.Gameplay.Tag.GameplayTag _getupMotion;
 
         private const float FALLBACK_MOTION_TIMEOUT = 2f;
         private const float MINIMUM_PLAY_RATE = 0.5f;
@@ -40,6 +42,8 @@ namespace UPlayGround.State
         /// <param name="overrideDownDuration">0보다 크면 누워있는 시간을 강제로 지정(브레이크 마무리용). 0이면 기존 규칙 사용.</param>
         /// <param name="knockbackDistance">0보다 크면 진입 시 공격자 반대 방향으로 날아가는 거리. 0이면 런치 없음.</param>
         /// <param name="knockbackSource">날아가는 방향 기준(공격자). null이면 -forward.</param>
+        /// <param name="isAlreadyDown">이미 누운 자세로 진입하면 true. 쓰러짐 모션을 다시 재생하지 않는다.</param>
+        /// <param name="getupMotion">일어나는 모션 슬롯. 비어 있으면 Knockdown.Getup을 쓴다.</param>
         public EnemyKnockdownState(
             ActorMovementController controller,
             in HitContext hit = default,
@@ -47,7 +51,9 @@ namespace UPlayGround.State
             float knockbackDistance = 0f,
             float knockbackDuration = 0f,
             float maxKnockbackSpeed = 0f,
-            Transform knockbackSource = null) : base(controller)
+            Transform knockbackSource = null,
+            bool isAlreadyDown = false,
+            UPlayGround.Gameplay.Tag.GameplayTag getupMotion = default) : base(controller)
         {
             _hit = hit;
             _overrideDownDuration = Mathf.Max(0f, overrideDownDuration);
@@ -55,6 +61,10 @@ namespace UPlayGround.State
             _knockbackDuration = Mathf.Max(0f, knockbackDuration);
             _maxKnockbackSpeed = Mathf.Max(0f, maxKnockbackSpeed);
             _knockbackSource = knockbackSource;
+            _isAlreadyDown = isAlreadyDown;
+            _getupMotion = getupMotion.IsValid()
+                ? getupMotion
+                : UPlayGround.Data.Actor.Animation.MotionTags.Knockdown_Getup;
         }
 
         public override bool CanTransitionState(ActorStateId fromState)
@@ -81,6 +91,13 @@ namespace UPlayGround.State
             _downTimer = _overrideDownDuration > 0f
                 ? _overrideDownDuration
                 : (_hit.ReactionDuration > 0f ? _hit.ReactionDuration : 1.0f);
+
+            if (_isAlreadyDown)
+            {
+                _knockdownMotionEnded = true;
+                gameActor.Animator.OnMotionSetEndedWithReason += OnMotionSetEnded;
+                return;
+            }
 
             UPlayGround.Gameplay.Tag.GameplayTag animKey = gameActor.Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Knockdown, true)
                 ? UPlayGround.Data.Actor.Animation.MotionTags.Knockdown
@@ -252,9 +269,9 @@ namespace UPlayGround.State
             if (_getupStarted) return;
             _getupStarted = true;
 
-            if (gameActor.Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Knockdown_Getup, true))
+            if (gameActor.Animator.HasMotion(_getupMotion, true))
             {
-                var state = gameActor.Animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Knockdown_Getup, 0.1f);
+                var state = gameActor.Animator.PlayMotion(_getupMotion, 0.1f);
                 if (state != null)
                 {
                     _getupMotionSet = gameActor.Animator.CurrentMotionSet;

@@ -270,6 +270,8 @@ namespace UPlayGround.Manager.World
                     monster.ApplyRuntimeLevel(record.monsterBaseLevel);
                 if (record.monsterChaseDistance >= 0f)
                     monster.GetComponent<EnemyDetection>()?.SetChaseDistanceFromAnchor(record.monsterChaseDistance);
+                if (_placementData.monsterNotice != null)
+                    monster.GetComponent<EnemyDetection>()?.SetNoticeProfile(_placementData.monsterNotice);
                 if (!string.IsNullOrEmpty(record.monsterDefeatedFlag))
                 {
                     if (!monster.TryGetComponent<QuestEncounterKillReporter>(out var reporter))

@@ -459,6 +459,7 @@ namespace UPlayGround.Components
                 airborneForce = source.airborneForce,
                 knockbackForce = source.knockbackForce,
                 knockbackDrag = source.knockbackDrag,
+                airborneSlamSpeed = source.airborneSlamSpeed,
                 grabDuration = source.grabDuration,
                 victimForcedMotionSlot = source.victimForcedMotionSlot,
                 guaranteedReaction = source.guaranteedReaction,

@@ -580,6 +580,15 @@ MonoBehaviour:
   - tagName: Motion.Npc.Talk.46
     description: "\uB300\uD654 \uC81C\uC2A4\uCC98 \uBCC0\uD615: Dialogue_46"
     color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Air.Down
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Air_Down"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Air.Getup
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Air_Getup"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Air.Hit
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Air_Hit"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
   - tagName: Motion.Reaction.Block
     description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Block"
     color: {r: 0.35, g: 0.7, b: 1, a: 1}
@@ -600,6 +609,30 @@ MonoBehaviour:
     color: {r: 0.35, g: 0.7, b: 1, a: 1}
   - tagName: Motion.Reaction.Guard.Break
     description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: GuardBreak"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Guard.Walk
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Guard_Walk"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Guard.Walk.B
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Guard_Walk_B"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Guard.Walk.B.L45
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Guard_Walk_B_L45"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Guard.Walk.B.R45
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Guard_Walk_B_R45"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Guard.Walk.F.L45
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Guard_Walk_F_L45"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Guard.Walk.F.L90
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Guard_Walk_F_L90"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Guard.Walk.F.R45
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Guard_Walk_F_R45"
+    color: {r: 0.35, g: 0.7, b: 1, a: 1}
+  - tagName: Motion.Reaction.Guard.Walk.F.R90
+    description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Guard_Walk_F_R90"
     color: {r: 0.35, g: 0.7, b: 1, a: 1}
   - tagName: Motion.Reaction.Hit.B
     description: "\uBAA8\uC158 \uC758\uBBF8 \uC2AC\uB86F: Hit_B"

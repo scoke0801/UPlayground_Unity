@@ -15,7 +15,7 @@ MonoBehaviour:
   abilityId: Player.Default.Ability
   editorMemo: 
   presentation:
-    displayName: Skill1
+    displayName: 돌파
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

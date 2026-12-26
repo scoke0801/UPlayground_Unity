@@ -464,7 +464,7 @@ MonoBehaviour:
   abilityId: Player.DualBlade.Ability
   editorMemo: 
   presentation:
-    displayName: Ability
+    displayName: 엇갈린 칼날
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 

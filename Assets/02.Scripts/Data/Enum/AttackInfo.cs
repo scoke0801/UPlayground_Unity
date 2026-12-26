@@ -103,7 +103,7 @@
     public enum AttackDefenseType
     {
         Parryable,     // 퍼펙트 가드 시 패링/카운터 성립 (기본) — 노란 링
-        GuardableOnly, // 막을 수는 있으나 카운터 불가 — 노란 링(카운터 표시 없음)
+        GuardableOnly, // 막을 수는 있으나 쳐내기·카운터 불가 — 노란 링(카운터 표시 없음)
         Unblockable,   // 가드 불가, 회피 필수 (명조 Red Warning / 세키로 危) — 붉은 링
     }
     

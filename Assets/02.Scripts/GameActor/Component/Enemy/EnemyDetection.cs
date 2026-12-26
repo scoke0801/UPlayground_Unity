@@ -73,7 +73,7 @@ namespace UPlayGround.Components
     /// <summary>
     /// 적 탐지 시스템 - 플레이어 감지 및 추적 타겟 관리
     /// </summary>
-    public class EnemyDetection : ActorComponent, IManagedTick, IActorSimulationResumeHandler, IDebugGizmoProvider
+    public partial class EnemyDetection : ActorComponent, IManagedTick, IActorSimulationResumeHandler, IDebugGizmoProvider
     {
         [Header("Detection Settings")]
         [SerializeField] private float _detectionRadius = 10f;
@@ -179,6 +179,7 @@ namespace UPlayGround.Components
                 _tickManager = AgentTickManager.Instance;
                 _tickManager?.Register(_owner, this);
                 DebugGizmoBridge.RegisterProvider(this);
+                RefreshNoticing();
             }
         }
 
@@ -193,6 +194,8 @@ namespace UPlayGround.Components
             _tickManager = null;
             DebugGizmoBridge.UnregisterProvider(this);
             ReleaseSimulationLease();
+            s_noticing.Remove(this);
+            _notice.Reset();
         }
 
         /// <summary>
@@ -300,6 +303,7 @@ namespace UPlayGround.Components
 
             if (wasWithoutTarget)
             {
+                _notice.Reset();
                 OnTargetAcquiredExternally?.Invoke();
                 Svc.EventPublisher?.Send(GameMilestoneEvent.CombatStarted);
             }
@@ -369,9 +373,11 @@ namespace UPlayGround.Components
             LayerMask candidateLayers = _owner != null
                 ? _owner.GetAttackTargetLayerMask()
                 : _targetLayer;
+            bool noticing = IsNoticing;
+            if (noticing) BeginNoticeScan();
             int count = Physics.OverlapSphereNonAlloc(
                 transform.position,
-                _detectionRadius,
+                noticing ? Mathf.Max(_detectionRadius, _noticeProfile.standingSight) : _detectionRadius,
                 _overlapBuffer,
                 candidateLayers, QueryTriggerInteraction.Collide);
 
@@ -383,6 +389,7 @@ namespace UPlayGround.Components
                     || !CombatRelationUtility.CanTarget(_owner, actor)) continue;
                 Transform potentialTarget = actor.transform;
                 float distance = (potentialTarget.position - transform.position).sqrMagnitude;
+                if (noticing && ScanNotice(actor, Mathf.Sqrt(distance))) continue;
                 if (distance > _detectionRadius * _detectionRadius || _visibleTargets.Contains(actor)) continue;
 
                 // 시야각 체크
@@ -396,6 +403,7 @@ namespace UPlayGround.Components
                 _visibleTargets.Add(actor);
             }
 
+            if (noticing) EndNoticeScan();
             if (_visibleTargets.Count == 0) return;
             if (_visibleTargets.Count == 1)
             {
@@ -555,12 +563,13 @@ namespace UPlayGround.Components
 
         private void LostTarget()
         {
-
+            Transform lost = _currentTarget;
             _currentTarget = null;
             _targetAcquiredExternally = false;
             _targetAcquiredTime = 0f;
             _lastLineOfSightTime = 0f;
             ReleaseSimulationLease();
+            RemainNotice(lost);
             OnTargetLost?.Invoke();
         }
 
@@ -572,6 +581,7 @@ namespace UPlayGround.Components
             _targetAcquiredTime = 0f;
             _lastLineOfSightTime = 0f;
             _threatEntries.Clear();
+            _notice.Reset();
             ReleaseSimulationLease();
             if (hadTarget)
                 OnTargetLost?.Invoke();

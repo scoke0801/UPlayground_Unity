@@ -58,11 +58,18 @@ namespace UPlayGround.MovementController
 
         internal void SpendSuperJump() => HasUsedSuperJump = true;
 
+        /// <summary>한 번 떠 있는 동안 체공 콤보는 한 번만 쓴다. 착지하면 회복한다.</summary>
+        public bool HasUsedAerialHover { get; private set; }
+
+        internal void SpendAerialHover() => HasUsedAerialHover = true;
+
         public override void PostGroundingUpdate(float deltaTime)
         {
             base.PostGroundingUpdate(deltaTime);
             if (!IsTraversing && Motor.GroundingStatus.IsStableOnGround)
                 HasUsedSuperJump = false;
+            if (Motor.GroundingStatus.IsStableOnGround)
+                HasUsedAerialHover = false;
             UpdateFalling();
         }
 

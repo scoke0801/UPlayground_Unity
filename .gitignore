@@ -981,6 +981,11 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI/HudPaintBloom.png*
 !/Assets/04.Images/UI/HudRescueInk.png*
 !/Assets/04.Images/UI/HudPartyInkRing.png*
+!/Assets/04.Images/UI/PartyStatusInk.png*
+!/Assets/04.Images/UI/CombatScoreInk.png*
+!/Assets/04.Images/UI/HudInkDisc.png*
+!/Assets/04.Images/UI/HudUltimateSeal.png*
+!/Assets/04.Images/UI/HudPartyBrush.png*
 !/Assets/04.Images/UI/HudPartyInkFlow.png*
 !/Assets/04.Images/UI/HudItemInk.png*
 !/Assets/04.Images/UI/BossIntroPanel.png*
@@ -1561,6 +1566,8 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 
 # 말풍선과 대화·설정 화면의 먹색 스킨
 !/Assets/04.Images/UI/NpcSpeechInk.png*
+!/Assets/04.Images/UI/SettingsLandscape.png*
+!/Assets/04.Images/UI/SettingsBrush.png*
 !/Assets/03.Prefabs/UI/Common/UICommonDropDown.prefab*
 !/Assets/03.Prefabs/UI/Common/UICommonSlider.prefab*
 !/Assets/03.Prefabs/UI/Common/UISwitcherButton.prefab*
@@ -1585,3 +1592,4 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 
 # 별도 웹 버전 작업 폴더는 이 저장소에서 추적하지 않는다.
 /WebGame/
+/Assets/Art

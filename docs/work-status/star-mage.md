@@ -4,6 +4,14 @@
 
 ## 현재 상태
 
+**목과 어깨 수정** · [수정 전](../../ArtSource/StarMage/02_blender/BodyLayer/AsterFit/NeckBefore.png) · [수정 후](../../ArtSource/StarMage/02_blender/BodyLayer/AsterFit/Neck.png) · [고개 회전](../../ArtSource/StarMage/02_blender/BodyLayer/AsterFit/NeckTurn.png). 머리 위치를 기본 자세에서 2cm 낮추고 봄 전용 Humanoid 아바타를 연결했다. 얼굴과 몸체의 겹친 목을 잘라내고 접합부 70점의 위치·법선·본 가중치를 공유한다. 재생성 직후 verify.cs.txt로 두 착의 상태에서 기본·회전·숙임·들기와 지팡이 대기 24표본을 대조했다. 최대 간격 0.00036mm. 실제 전투 중 검수는 사용자 테스트 대기.
+
+2026-12-26 [Bom.prefab](../../Assets/08.Models/Characters/Runtime/Player/Bom/Bom.prefab)에 AsterMotion 공용 몸체를 봄의 52본에 맞춘 메시 5개와 전용 재질 Bom_Aster로 연결했다. 기존 얼굴·한복·지팡이를 유지했다. [얼굴과 목](../../ArtSource/StarMage/02_blender/BodyLayer/AsterFit/Face.png) · [지팡이 대기 자세](../../ArtSource/StarMage/02_blender/BodyLayer/AsterFit/Idle.png)
+
+재생성은 [AsterFit](../../ArtSource/StarMage/02_blender/BodyLayer/AsterFit)의 measure.cs.txt를 Unity 편집 모드에서 실행하고 저장소 루트에서 NumPy와 SciPy로 fit.py를 실행한 다음 apply.cs.txt를 Unity에서 실행한다. 마지막 단계는 봄의 메시·재질·프리팹을 덮어쓴다. 재임포트 후 플레이용 프리팹의 의상 전환, 팔꿈치 보정과 얼굴 밉맵 1단계를 확인했다. 실제 전투 중 파지와 치마 물리는 사용자 테스트 대기.
+
+## 교체 전 제작 기록
+
 [Adult 몸체와 어깨, 팔 피부색 보정](adult-body-layers.md) · [봄의 착의와 의상 숨김 사진](evidence/adult-body-layers.html#Bom)
 
 **2026-12-21 사용자 지정으로 [Bom.prefab](../../Assets/08.Models/Characters/Runtime/Player/Bom/Bom.prefab)을 StarMage 제작 정본으로 확정했다.** 이후 작업은 Bom 프리팹과 수정할 의존 에셋을 복사해 시작한다. 기존 캐릭터와 별도로 등록했다.

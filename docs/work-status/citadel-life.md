@@ -2,19 +2,31 @@
 
 ## 현재 상태 · 군중 생활
 
+[수리소 촬영 원본과 영상](evidence/citadel/crowd.html#captures) · 세 차례 촬영 사진 112장과 참고 사진 2장, 측정표 5개, 무음 MP4 3편을 HTML에 내장했다. 영상은 초당 5장으로 묶었고 촬영 공백은 검은 화면으로 구분했다. 내장 자료를 원본과 해시 대조한 뒤 output/CitadelPose 중간물을 삭제했다.
+
+**수리공 손목 · 20261225_183617_610** — [현재 사진과 반려된 9172번 비교](evidence/citadel/crowd.html#wrist) · [프레임별 기록](evidence/citadel/timber-wrist.tsv). LW_TimberReach, DoubleTap, Release의 오른손 편위 곡선을 수정했다. VerifyTimber.csx로 각 241시점을 측정했다. 타격 클립의 최대 각도가 38.0°에서 18.6°로 줄었다. 격리 Play 보조 카메라에서 16회 타격 및 반환을 재검사했다. 전체 638개 표본 중 인계 중 598개에서 최대 18.6°, 전체 최대 22.0°였다. 손과 머리 본 최소 거리 32.6cm. 플레이어 좌표 이동과 시각 설정을 사용했다. 실제 TPS 시점과 손가락 표면 품질은 사용자 테스트 대기다.
+
+재현은 Motion/ObserveTimber.csx를 사용한다. 앞선 183223_098 실행 중 Unity가 종료됐다. Editor-prev.log의 GPUResidentDrawer와 RenderSettings.ambientProbe 호출 기록만으로 원인을 특정할 수 없다. 재시작 후 촬영을 마쳤고 기존 Terrain_1_4 오류가 남았다.
+
+**수레 수리소 · 20261225_181409_114** — [이전 자세 반려와 새 동작 연속 화면](evidence/citadel/crowd.html#timber) · [망치·손 실측](evidence/citadel/timber-contact.tsv). 아래 R3 기록은 교체 전 이력이다. 중앙 성채 작업점 0에서 R3 시작·반복·종료를 제거하고 구매한 Blacksmith_Stand_Start_1, Play_3, End_1을 재편집했다. 오른손 파지와 목재 위치를 맞추고 KCC 진입 충돌을 수정했다. 첫 Play에서 몸통 전진이 빠져 손과 망치가 분리됐다. 수평 변위를 자세에 포함한 뒤 격리 Play에서 16회 타격과 반환을 관찰했다. 보조 카메라와 플레이어 좌표 이동을 사용했다. 손가락 표면·TPS 품질은 사용자 테스트 대기다. 호수마을 원본은 이번 성채 교체 범위에 포함하지 않았다.
+
+재검사는 저장 씬에서 Motion/VerifyTimber.csx, 격리 Play에서 Motion/ObserveTimber.csx 순으로 진행한다. 성채 씬에 이전 자세를 다시 연결하면 Motion/audit.mjs --strict가 실패한다. 세션에는 Terrain_1_4 나무 ID 불일치 오류가 남았다. 콘솔의 재질 수와 서브메시 수 불일치 메시지는 대상이 확인되지 않았다.
+
 [군중 생활 보고서와 38개 판정](evidence/citadel/crowd.html) · [성채·호수마을 지도](evidence/citadel/population.html) · [저작 및 측정](../../Tools/RiverBasinWorld/CitadelLife/README.md)
+
+저장 씬 재검사 20261225_174525_611 · [세탁마당 휴식](evidence/citadel/wash-rest-final.jpg) · [낮은 식탁](evidence/citadel/table-final.jpg) · [지휘 정자](evidence/citadel/command-map.jpg) · [포목](evidence/citadel/rolled-cloth.jpg). 지휘 정자와 포목은 앞선 171658 세션에서 촬영했다. 실물 집기와 반환 이벤트가 짝을 이루고 소품이 활성화된 경우에만 인계 작업을 시작한다. 도구 검사 추가 뒤 망치 수선에서 선반 점검으로 넘어감을 재확인했다. 식탁과 서탁의 시선은 구매 클립의 척추·가슴·목·머리 곡선을 30fps로 보정했다. 6종 17점의 편집 검사는 Motion/VerifyStation.csx, 재촬영은 Motion/ObserveStation.csx로 수행한다. Git 추적 밖의 소품·모션은 저작 안내의 이식 경로를 확인한다.
 
 | 단계 | 구현 및 확인 | 재개 지점 |
 |---|---|---|
 | 0–1 | 저장 씬 기준 성채 16명 중 일과 14명, 호수마을 28명 중 준비 24명. 123점 조사. 첫 대조에서 기존 30점과 최대 0.6mm 차이. 이후 배치 작업에서 개별 CSV를 정리했다. | population.py로 저장 씬을 다시 조사한다. 이전 좌표 대조는 CSV가 있을 때만 수행한다. |
 | 2–4 | 일과에 가구별 중간 휴식, 안정적인 시차, 중복 점 등록 검사와 재시도를 추가했다. | 가구 키 미지정 시 주민별 시차다. 실제 침상과 부엌 수를 대조하고 가구 관계를 저작해야 한다. |
-| 5–6 | 받침 충돌과 모서리 정체를 수정했다. 격리 Play 20261225_151848_091에서 휴식점 출발 2.15m, 수선 및 망치 반환을 촬영했다. 양팔을 벌린 LW_RestStandLoop 참조 5개를 제거했다. [새 자세](evidence/citadel/repair-rest.jpg)는 사용자 테스트 대기. | 남은 소품 누락은 성채 6곳, 호수마을 23곳이다. Motion/points.tsv를 기준으로 연결하고 망치 머리와 목재의 접촉, 남녀 체형별 휴식 동작을 확인한다. |
+| 5–6 | 격리 Play 20261225_171658_472에서 세탁마당 HumanF@Idle01의 벌어진 팔을 재현하고 Humanoid_Relaxed_Idle과 비교했다. 지휘 정자와 포목상 LOD0·1 교체, 성채 27곳·호수마을 41곳의 손 작업과 대기 모션 재연결. | [재검사 사진](evidence/citadel/crowd.html#s35)은 사용자 테스트 대기. 실제 천·반죽·식기·운반물 인계 및 망치 머리 접촉은 별도 검증한다. |
 | 7–11 | 실제 KCC 기반 회피, 생활권 환경 바인딩, 실내 대체 자리와 국소 전투 신호를 연결했다. | 두 사람의 교류와 경비 전투 참여, 대피소가 없는 남문, 야간 취침과 거래 회귀를 검증한다. |
 | 12–14 | 저장 진행 기록 및 복귀 시 경과 계산. Unity 내장 Mono에서 이전 JSON과 10~400명 6단계의 데이터 왕복 각 10회 통과. | 실제 청크 퇴장·복귀, 저장 슬롯과 운반물 인계, 중거리 표현과 인구 부하 검사는 별도다. |
-| 15–18 | Editor 생활 현황과 작업점 기즈모를 추가했다. 실내 대체점과 같은 날 시각 도약을 포함한 EditMode 재검사 63/63 통과. 작업 ID 1629de9f95234aec87657b678d024cd0. 수리소 강수 1에서 피신, 0에서 해제 확인. | NpcRoutineContractTests, NpcFootTrafficTests, NpcLifeControllerTests, ActorSimulationPolicyTests를 회귀 검사한다. 첫 300프레임은 촬영과 겹쳐 독립 측정에서 제외한다. |
+| 15–18 | Editor 생활 현황과 작업점 기즈모를 추가했다. 실내 대체점과 같은 날 시각 도약을 포함한 EditMode 재검사 실물 인계 포함 69/69 통과. 작업 ID 5d82b212e66b442e9a3e18175f2a3230. 수리소 강수 1에서 피신, 0에서 해제 확인. | NpcRoutineContractTests, NpcFootTrafficTests, NpcLifeControllerTests, ActorSimulationPolicyTests를 회귀 검사한다. 첫 300프레임은 촬영과 겹쳐 독립 측정에서 제외한다. |
 | 19–20 | HTML 40절과 완료 조건 38개 및 위키 링크를 등록했다. | 최종 미승인. 기능 및 화면 근거가 생긴 항목만 판정을 변경한다. |
 
-저장 씬의 수선대 측면 접근과 Npc_Female_Idle을 다시 확인했다. 격리 Play 20261225_153741_435에서 [대피 기록](evidence/citadel/repair-alarm.tsv)을 얻었다. 286~304프레임의 이동은 2.16m였다. 대피 지연 발견 후 최초 경보의 대기와 느린 프레임의 시각 도약 판정을 수정했다. 액터 C# 컴파일 통과. 외부 입력이 이어져 Play를 임의 종료하지 않았다. 재개 시 uplay_session status와 Editor 상태를 먼저 확인하고 Play 종료 후 위 네 테스트 모음에 추가된 5건까지 재검사한다. 직접 시작한 새 격리 Play에서 수리소 앞 경보, 도구 반환, 대피와 복귀를 재촬영한다.
+저장 씬의 수선대 측면 접근과 Npc_Female_Idle을 다시 확인했다. 격리 Play 20261225_153741_435에서 [대피 기록](evidence/citadel/repair-alarm.tsv)을 얻었다. 286~304프레임의 이동은 2.16m였다. 대피 지연 발견 후 최초 경보의 대기와 느린 프레임의 시각 도약 판정을 수정했다. 액터 C# 컴파일 통과. 외부 입력이 이어져 Play를 임의 종료하지 않았다. 경보·시간 도약 및 실물 인계 6건 추가 후 EditMode 통과. 재개 시 uplay_session status와 Editor 상태를 먼저 확인한다. 직접 시작한 새 격리 Play에서 수리소 앞 경보, 도구 반환, 대피와 복귀를 재촬영한다.
 
 [생활 설계](../../Assets/docs/design/world-art/open-world/CITADEL_LIFE.md) · [정착지 계획](../../Assets/docs/design/world-art/open-world/RIVER_BASIN_SETTLEMENT_PLAN.html#v3) · [위키](../wiki/world-art.md)
 

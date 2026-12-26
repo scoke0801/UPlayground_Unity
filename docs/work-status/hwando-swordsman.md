@@ -4,12 +4,91 @@
 
 ## 현재 상태
 
-2026-12-25. 청운(ID 15)의 착의 정본은 Rig12다. 플레이어는 `Cheongun.prefab`을 상속한다. 기존 `body`는 손·목만 남은 5,690정점이다. [Rig13 몸체 작업 폴더](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/)에 전신을 준비했다. 다른 세션에서 RiverBasin4km를 플레이 중이라 Unity 적용과 모션 검증은 보류했다.
+2026-12-26 [초상화와 사선 셰이딩](../전달용/cheongun/청운_초상화와_셰이딩.html)을 갱신했다. 청운 15번의 HUD와 궁극기에는 `Player_Cheongun_SmallIcon`, 파티 전신에는 `Player_Cheongun_Full`을 쓴다. 두 스프라이트의 GUID는 유지했다. 얼굴, 눈, 머리카락의 그림자를 조정하고 Unity 대기 자세에서 좌측 49도와 62도, 정면을 비교했다. 실제 필드 조명에서의 외형은 사용자 테스트 대기 중이다.
+
+게임 진입점은 상단의 플레이용 Variant다. `Runtime/Player/Cheongun/Cheongun.prefab`과 `Hwando12.fbx`는 골격과 장비를 상속하는 기반 원본이다. Look14와 Look15에는 현재 쓰는 재질, 의상, 마스크가 남아 있다. 미사용 검수본과 구형 파생 에셋 45개는 메타와 함께 [Unity 외부 보관 폴더](../../ArtSource/Characters/HwandoSwordsman/_Archive/Pre26/)로 이동했다.
+
+2026-12-26 [청운 26 편집본](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo26/Cheongun26.blend)을 기존 플레이용 Variant에 적용했다. 기존 골격과 무기, 의상을 유지하고 얼굴과 머리카락, 양쪽 안구, 목과 옷깃을 갱신했다. [Unity 비교 사진](../전달용/cheongun/청운_Unity26.html) · [변환 및 검증 스크립트](../../ArtSource/Characters/HwandoSwordsman/Modular/Look26/)
+
+RiverBasin4km에서 플레이어와 동료의 새 메시 참조를 확인했다. 프리팹의 본과 재질, 눈꺼풀과 안구 연결을 검사했다. 수집한 자세 한 장에 목 가중치 보정을 적용한 결과 셔츠, 안감, 겉옷과의 삼각형 교차는 0쌍이었다. 최종 보정 후 전투 전 구간은 미검증이며 외형은 사용자 테스트 대기 중이다.
+
+2026-12-25 청운·라온·아린·묵화의 카타나 궁극기에서 돌진이 끝난 뒤 자세에 남던 전진 거리를 제거했다. MotionT와 판정, 납도 대기는 유지한다. 발도 클립을 재생성하면 [이동 보정](../../ArtSource/Animation/RaonLightDraw/align_dash.py)을 먼저 실행하고 [청운 파생본](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/drawFlow.mjs)을 갱신한다.
+
+RiverBasin4km에서 허수아비 배치와 게이지 충전 후 가상 패드로 청운을 두 번 촬영했다. [기립 전후 고정 카메라 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_DashEnd.mp4)와 [진행 방향 좌표](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/DashEnd.csv)에서 기립 시작점 대비 골반 최대 후퇴가 기존 still30의 1.322m에서 dash31과 front31의 0.021m로 줄었다. [14명 골격별 클립 재생](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/KatanaEnd.csv)은 프리팹 골격과 아바타로 60Hz 재생한 로컬 골반 좌표다. 공용 10명은 추가 이동이 없어 기존 클립을 유지했다. 청운의 기립 동작은 사용자 검수를 통과했다. 청운 외 13명의 실제 전투 전환은 미검증이다.
+
+[청운 26](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo26/Cheongun26.blend)은 25에서 목의 좌우 폭만 조절해 턱 아래에서 깃까지 완만하게 좁혔다. 저장한 정지 자세에서 목과 셔츠·안단·겉옷 간 교차 0건.
+
+[청운 25](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo25/Cheongun25.blend)는 24의 헤어 위치와 최적화를 유지하며 눈가·볼·입술에 추가한 색조를 제거했다. 목 아래 중복 메시를 제거하고 목 밑동과 흰 깃을 맞췄다. 사선에서 겉옷이 비치던 부분에 안단을 추가했다.
+
+2026-12-25 청운 얼굴의 승인 형상은 [Cheongun23.blend](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo23/Cheongun23.blend)로 보존한다. [형상 해시와 거리 측정값](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo24/metrics.json)을 기록했다. 이마만 압축한 헤어는 기준에서 제외한다. [청운 24](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo24/Cheongun24.blend)는 해당 보정을 해제하고 헤어 전체를 귀에 맞춰 재배치했다. 눈꺼풀과 안구를 부분 리토폴로지하고 얼굴과 헤어를 경량화했다. 목과 의상은 유지했다. 얼굴 4096×2048, 헤어 2048×2048 기본색 지도를 내장했다. 얼굴·헤어·양쪽 안구 합계 440,082 → 131,926삼각형.
+
+2026-12-25 청운 궁극기 납도 후 마지막 자세를 0.2초 연장했다. 클립 길이는 3.4초이며 전환 가능 시점도 0.2초 늦췄다. 타격과 무적 시간은 유지했다. RiverBasin4km에서 훈련용 허수아비와 게이지 충전, 가상 패드 입력으로 재검증했다. 납도 완료부터 Idle 진입까지 기존 약 4프레임에서 두 촬영 모두 10프레임으로 늘었다. [30fps 비교 영상](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_Hold.mp4) · [검집 쪽](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/hold30.csv) · [고정 시점](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/still30.csv). 체감은 사용자 테스트 대기다.
+
+[청운 23](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo23/Cheongun23.blend)은 22의 앞머리를 이마에 맞춰 셰이프 키로 조정하고 안구를 3mm 전진시켰다. 눈꺼풀 안쪽 면과 광대 굴곡, 볼의 채색 경계를 다듬었다. 저장본에서 양쪽 측면 눈 주변을 0.25mm 간격으로 검사해 배경으로 통과한 광선이 없음을 확인했다.
+
+2026-12-25 [청운 22](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo22/Cheongun22.blend)는 Tripo19 얼굴 원본에서 기존 얼굴 4면도의 눈꺼풀 윤곽과 눈썹 채색을 살리고 Tripo21의 안구 원본을 좌우에 따로 조립한 Blender 검수본이다. 4면도 재전송이 차단되어 새 Tripo 생성은 하지 않았다.
+
+2026-12-25 후속 수정으로 베기 후 복귀부터 납도까지 84개 곡선의 접선을 키 간격에 맞춰 다시 계산했다. 자세 키와 타격·돌진·납도 시점은 유지했다. 30fps 클립 표본에서 2.3~2.83초 골반 역회전이 4회에서 0회로 줄었다. RiverBasin4km에서 훈련용 허수아비와 게이지 충전, 가상 패드 입력으로 검집 쪽과 돌진 후 고정 시점을 각각 촬영했다. [비교 영상](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_ReturnFlow.mp4) · [골반과 가슴 회전](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/ReturnYaw.csv) · [납도 측정](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/return29.csv). 동작 체감은 사용자 테스트 대기다.
+
+2026-12-25 [Tripo21 얼굴 검수본](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo21/Cheongun21.blend)은 얼굴과 안구를 Tripo Smart Mesh P2에서 각각 새로 생성했다. Blender에서 눈꺼풀과 안와를 재구성하고 좌우 안구를 개별 메시로 배치했다. Tripo19의 짧은 헤어와 기존 의상을 유지했다.
+
+2026-12-25 청운 카타나 궁극기는 전용 Cheongun_LightDraw를 사용한다. [재생성 스크립트](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/drawFlow.mjs)로 발도와 첫 베기, 베기 후 팔 회수 및 골반 전진을 조정했다. 공유 클립과 돌진 경로, 1.10초 타격 시작, 납도 키는 유지했다.
+
+RiverBasin4km 격리 플레이에서 허수아비 배치 및 게이지 충전 후 가상 패드로 발동했다. [30fps 전후 비교 영상](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_DrawFlow.mp4)과 [진행 방향 좌표 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/DrawTravel.csv)을 보관했다. 좌표는 시작점 기준 미터 단위다. 회전만 조정한 중간본 vector27에서 돌진 직전 골반이 14cm 밀렸고 최종 draw28과 side28에서는 약 1cm 밀렸다. 46~57프레임의 반복 역행도 최종본에서는 관측되지 않았다. 동작 체감은 사용자 테스트 대기다.
+
+## 이전 조형 검토
+
+[Look20](../../ArtSource/Characters/HwandoSwordsman/Modular/Look20/)은 Tripo19 복사본에서 눈꺼풀과 볼을 조정한 이전 시안이다.
+
+## Tripo19 조합 기록
+
+청운 v18의 짧은 머리와 얼굴을 [얼굴 4면도](../../ArtSource/Characters/HwandoSwordsman/Concept/Cheongun_Mukhwa_Short_v18_FaceTripo4.png)와 [헤어 4면도](../../ArtSource/Characters/HwandoSwordsman/Concept/Cheongun_Mukhwa_Short_v18_HairTripo4.png)로 따로 제작했다. Tripo HD 3.5에 각각 제출한 [원본과 조합 파일](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo19/)을 보관했다. 기존 Look15 의상을 유지하며 v18 검은 의상 시안은 사용하지 않는다. 목과 귀 주변은 정지 화면용으로 맞췄다. 게임에는 적용하지 않았다. 외형은 사용자 테스트 대기다.
+
+## 원화 기록
+
+Tripo17과 장발 시안은 제작 후보에서 제외했다. [청운 정면·사선 원화 v18](../../ArtSource/Characters/HwandoSwordsman/Concept/Cheongun_Mukhwa_Short_v18.png)은 묵화의 눈매와 적안을 닮은 짧은 흑발의 남성으로, 갓 성인식을 치른 인상을 목표로 했다. 현재 원화 검토 단계이며 게임은 Look15를 유지한다.
+
+## 폐기한 Tripo17 기록
+
+2026-12-25. Look16 외형 적용을 되돌렸다. Unity에서 얼굴·헤어·도포·소매의 Look15 참조와 얼굴 밉맵 1단계를 확인했다. [Tripo17](../../ArtSource/Characters/HwandoSwordsman/Modular/Tripo17/)의 새 얼굴과 헤어를 청운 기본 몸체에 조합해 정면·사선·측면·전신 사진만 남겼다. 의상 모델 생성 및 새 원형의 게임 적용은 진행하지 않았다. 목 접합은 임시 맞춤이다. 사용자 테스트 대기.
+
+## 적용을 취소한 Look16 기록
+
+2026-12-25. 당시 Look16에서 얼굴, Hair02, 도포와 소매를 시험했다. 어깨 은색 테두리와 소매의 간격, 입술의 돌출과 혈색을 조정하고 눈 표면과 눈꺼풀, 머리 다발 45개를 추가했다. Eye_Blink에는 중간 형태 네 개를 추가했다. [편집 원본과 재생성 도구](../../ArtSource/Characters/HwandoSwordsman/Modular/Look16/)는 shape.py, materials.cs.txt, meshes.cs.txt, apply.cs.txt 순으로 적용한다. compare.cs.txt의 14는 라온, 15와 16은 청운이다.
+
+저장본의 네 메시 모두 본과 바인드 포즈가 각 71개로 일치했다. 격리 실행 20261225_200956_570에서 얼굴 16,544정점, 헤어 51,960정점과 재질 각 두 개를 확인했다. Terrain_1_4 나무 원본과 ID 표 불일치 오류 1건이 있었다. GPU 비용과 모든 전투 동작에서의 관통은 확인하지 않았다. 라온 대비 인상과 전투 중 어깨는 사용자 테스트 대기다.
+
+## 이전 외형 기록
+
+2026-12-25. [카타나 납도 전후 영상](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_Sheathe.mp4) · [양손 확대](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_Sheathe.png). 청운이 실제 실행하는 Arin_LightDraw에서 마지막 타격이 끝나는 2.283초부터 3.08초까지 검집에 방향을 맞춘 뒤 밀어 넣는다. 발도와 납도의 이동 거리는 SheathTravel로 나눴다. WeaponIKController가 칼날 축의 회전을 손목에 그대로 전달하지 않고 파지점을 중심으로 손등과 전완의 각도를 보정한다. 기존 타격 이벤트와 3.2초 길이는 유지했다.
+
+격리 실행 20261225_200659_740에서 훈련용 허수아비 소환과 게이지 충전 후 가상 패드로 두 번 발동했다. [검집 쪽](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/hip23.csv)과 [반대쪽](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/right23.csv)의 30fps 기록에서 납도 중 칼 본의 프레임 간 최대 회전은 17.1도 이하였다. 납도 완료 시 팔꿈치→손목과 손목→중지 첫 관절 방향 사이 각도는 오른손 약 11도, 왼손 약 9도였다. 대기 자세로 돌아가는 전신 전환은 여전히 빠르다. 동작의 자연스러움은 사용자 테스트 대기다.
+
+2026-12-25. [플레이어 전용 Look15](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/Look15/)가 착의 기준이다. 목 보정은 두 번째 채색 채널에 유지하고 눈과 입의 색은 세 번째 채널로 분리했다. 앞머리와 소매, 도포와 바지, 양쪽 장화를 조정했다. 자동 깜빡임은 FaceAutoBlink와 기본 프로필을 사용한다. [청운 전용 납도 대기](../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Cheongun/)는 공용 대기에서 가슴·목·고개 곡선만 바꿨다.
+
+격리 실행 20261225_184800_150에서 낮·밤 22시, 납도 대기와 7.1m 이동, 환도 공격을 확인했다. 수정 메시 7개는 목과 밑창 보정본을 포함한 이전 플레이어 기준 94,599정점, 77,465삼각형이다. 본 가중치와 바인드 포즈가 같고 삼각형 순서 변경과 면 방향 반전은 0건이다. GPU 비용과 모든 동작의 관통은 검증하지 않았다. 잔머리 계단 현상, 달릴 때 도포 안감 노출, 야간 피부색과 외형은 사용자 테스트 대기다.
+
+[조형 편집본과 재생성 스크립트](../../ArtSource/Characters/HwandoSwordsman/Modular/Look15/)는 기존 Rig12·13 및 Look14/Neck, Sole13 원본을 사용한다. 프로젝트 루트에서 Unity 편집 모드의 snapshot.cs.txt, Blender 5.2의 sculpt.py, Unity의 meshes.cs.txt, materials.cs.txt, idle.cs.txt, apply.cs.txt, audit.cs.txt 순으로 실행한다. Blender 편집본은 수정 부위의 정점·UV와 눈꺼풀 조형을 담는다. 리깅과 물리는 Unity 기존 모델에서 이어받는다. 아래 기록은 단계별 이력이다.
+
+2026-12-25. [목 경계 전후 영상](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_NeckBlend.mp4) · [측면 확대](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_NeckBlend.png). 플레이용 Variant의 얼굴·착의 피부·맨몸 상체에 [목 전용 메시와 재질](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/Look14/Neck/)을 연결했다. [재생성 코드](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/neckBlend.cs.txt)는 원본의 UV와 본 가중치를 유지하고 접합부의 법선과 피부색을 맞춘다. 격리 실행 20261225_180111_648에서 같은 프레임을 두 번 그려 상의 해제와 도포 착용을 각각 100프레임 비교했다. 정면과 양 측면 확대에서 목을 가로지르던 색 경계가 사라졌다. 얼굴 mipmapCount는 1이다. 미술 품질은 사용자 테스트 대기다.
+
+2026-12-25. [목 연결과 카타나 궁극기 수정 전후 영상](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_Neck_Katana.mp4)에서 목은 20261225_173947_306, 궁극기는 20261225_175033_856의 RiverBasin4km 격리 실행으로 확인했다. 상의를 벗을 때 쓰는 Body13_shirt의 목 769정점과 머리 본 가중치를 [보정](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/neck.cs.txt)하고 Look14/Body13의 피부색을 조정했다. 이 단계에서 남은 색 경계는 위의 후속 보정으로 처리했다.
+
+실제 재생된 Arin_LightDraw의 납도 곡선과 플레이어 Variant의 검집 받침점·발도 거리를 연결했다. 타격 이벤트는 유지했다. 훈련용 허수아비를 소환하고 게이지 충전 후 가상 패드로 발동했다. [측면](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/side18.csv)과 [검집 쪽](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/hip18.csv)에서 각각 4~34, 76~100프레임의 평상시 납도 대비 손잡이 본 위치 차이는 0.26mm 미만, 각도 차이는 0도였다. 실제 칼날과 검집 표면의 간격은 영상으로 검수했다. 발도·납도가 매우 빠르며 자연스러움은 사용자 테스트 대기다.
+
+2026-12-25. 플레이용 Variant의 렌더러 23개에 [청운 전용 재질 13종](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/Look14/)을 연결했다. 얼굴·목·손의 두 단계 그림자와 환경광 영향을 조정했다. 모발·남색 도포·가죽·환도에 서로 다른 강도의 반사광을 적용했다. Rig12·13 메시, 원본 재질과 부모 프리팹은 유지했다. 원래 외형으로 돌아가려면 플레이용 Variant에서 해당 23개의 재질 오버라이드만 해제한다.
+
+격리 실행 20261225_171118_909의 RiverBasin4km에서 검수 카메라로 같은 프레임을 두 번 그렸다. 런타임 연결 23/23, 부모와 Variant의 얼굴 mipmapCount 1을 확인했다. 야간 피부 밝기와 미술 품질은 사용자 테스트 대기다. 가는 앞머리의 계단 현상과 후면 도포의 어두운 자국은 기존과 적용본에 모두 남아 있다.
+
+2026-12-25. 청운(ID 15)의 착의 정본은 Rig12다. 플레이어는 `Cheongun.prefab`을 상속한다. 기존 `body`는 손·목만 남은 5,690정점이다. [Rig13 몸체 작업 폴더](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/)의 전신을 상의·바지·좌우 장화에 연결했다. [인게임 검증 영상](../../ArtSource/Characters/HwandoSwordsman/Modular/Rig13/Cheongun_Play.mp4)은 30fps 무음으로 촬영했다.
 
 - 기존 4면도와 `generation.json`의 몸체 모델을 재사용했다. Tripo Unity 이족 리깅 작업 `01a2abe8-c5a5-729e-893c-e38fd734b265`의 결과가 `Body13.glb`다. `Body13_Retopo.glb`는 Tripo 관절 67개와 가중치를 보존한 37,808삼각형 비교본이다.
-- Unity용 `body.bin`은 33,290정점, 37,841삼각형이다. Rig12의 T 자세에 맞추고 양손과 목의 가중치를 기존 피부와 맞췄다. 양손 각 마디를 0·20·40·60도 굽힌 정적 검사에서 새 정점과 기존 최근접 정점 간 최대 거리는 왼손 4.42mm, 오른손 4.05mm다. 실제 손잡이 접촉 오차는 미측정이다.
+- Unity용 `body.bin`은 33,290정점, 37,841삼각형이다. Rig12의 T 자세에 맞추고 양손과 목의 가중치를 기존 피부와 맞췄다. 양손 각 마디를 0·20·40·60도 굽힌 정적 검사에서 새 정점과 기존 최근접 정점 간 최대 거리는 왼손 4.42mm, 오른손 4.05mm다. 손가락의 개별 접촉은 영상으로 확인한다.
 - 재생성은 프로젝트 루트에서 `npm install --prefix output/cheongun13 meshoptimizer@1.3.0 --ignore-scripts` 후 Rig13 폴더에서 `node decode.mjs`, NumPy·SciPy 환경으로 `python fit.py`, `python hands.py` 순이다. 본과 손의 입력은 Unity MCP의 `snapshot.cs.txt`로 추출한다.
-- 다음 작업은 Editor가 유휴 상태일 때 저장 전 원본과 본 순서를 대조하고 Unity MCP에서 `install.cs.txt`, `check.cs.txt`를 실행한다. 상의·바지·양쪽 장화별 가림, 목과 어깨, 재착의, 카타나 궁극기와 1~3타를 확인한다. 클립 샘플링에는 실시간 IK가 빠지므로 격리 Play에서 손잡이와 손가락 접촉을 다시 확인한다. 미술 품질과 조작감은 사용자 테스트 대기다.
+- 새 게임의 남성은 청운, 여성은 묵화다. RiverBasin4km에서 각각 조작 캐릭터와 서사 주인공이 일치했다. 청운의 격리 실행은 20261225_162352_526, 저장 후 재실행은 20261225_165201_463이다. 허수아비 소환과 궁극기 게이지 충전, 의상 전환, 시각 변경을 사용했다. 영상은 동작 재현용이다.
+- 납도 시 왼손이 몸을 가로지르던 문제는 장착 상태에 맞춰 보조 손 보정을 끄고 칼집 제약을 복원해 고쳤다. 손잡이 쪽 제약의 오프셋은 유지했다. 칼날에 MainWeapon 판정을 연결했다. 공격 후 양손 대기에서 왼손 본과 보조 손잡이 기준점의 최대 거리 0.11mm 이내를 확인했다. 한 손으로 베는 구간은 제외한다.
+- Rig13 폴더의 CSV는 프레임, 게임 시각, 상태, 왼손과 손잡이 기준점 거리(m), 양손 간격(m), 발도 여부, 왼손 IK 가중치 순이다. 발 검사는 부위명과 지면 간격(m)을 추가했다. 길 표면이 지형보다 48~78mm 높아 발목까지 가려졌다. 마당과 북서 출구의 길 메시 위에서 발을 맞췄다. 맨발 최저점은 정지 시 지면에서 1mm 이내, 장화는 처음에 약 9mm 떠 있었다. 장화 사본의 밑창을 낮추고 길 표면의 투명도에 따라 메시와 충돌면의 경계를 지형에 맞췄다. 20261225_165608_180에서 풀밭과 마당 경계를 옆에서 촬영했다. 장화의 마지막 정지 프레임에서 밑창은 지면에 약 1~2mm 들어갔다. 발을 떼는 순간 왼발이 약 24mm 잠기는 프레임이 있어 양쪽 발끝에 SoleTip을 연결했다. 저장 후 출발 마당에서 다시 촬영한 soleReload.csv의 85프레임 중 지면 아래 최대 깊이는 왼발 3.3mm, 오른발 4.7mm였다. 다른 지형과 경사는 미검증이다.
+- 원본에서 새로 조립할 때는 install.cs.txt, finish.cs.txt, contact.cs.txt, tips.cs.txt, boots.cs.txt 순이다. Body13.jpg는 Tripo GLB에 내장된 원본이다. check.cs.txt는 클립 검사 전용이라 실시간 무기 보정을 포함하지 않는다. 아래 표는 몸체 추가 전 Rig12의 기록이다. 현행 Cheongun.prefab 해시는 9DA105254A050F9302197516A5F1A847FA8985F89DA85C4552D02B322DE0C13B다. 미술 품질과 조작감은 사용자 테스트 대기다.
 
 ## 현재 작업 정본
 
@@ -101,7 +180,7 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 모발과 표면 06
 
-[전후 14구도 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/polish06/index.html) · 06 조립본(정리됨) · [전수 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/polish06/verified.json) · [텍스처](../../ArtSource/Characters/HwandoSwordsman/Modular/03_textures/polish06)
+06 조립본(정리됨) · [전수 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/polish06/verified.json) · [텍스처](../../ArtSource/Characters/HwandoSwordsman/Modular/03_textures/polish06)
 
 05 착의 최적화본을 유지하고 06 별도 저장. 납도 89,886·칼날 전체 89,962삼각형. Hair02의 열린 모서리는 정점 번호 기준 8,794개, 동일 좌표 기준 3,281개에서 모두 0개로 감소. 가닥별로 막고 얇은 겹면을 분리해 중복 삼각형 0개. 앞머리 키 0·0.5·1에서 열린 변·다중 연결 변·방향 오류·극소면 0개. 목덜미 7가닥 추가. 05 모발 정점에서 06 Hair02 표면까지 P95 0.2062mm, 최대 8.5918mm. 기존 부위 사이에 새로 교차하는 조합은 검출되지 않았다.
 
@@ -111,7 +190,7 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 리토폴로지 05
 
-[원본과 후보 비교 HTML](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/retopo05/index.html) · [착의 메시 적용본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Retopo05.blend) · [감량 편집본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Edit05.blend) · [양방향 표면 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/retopo05/audit.json) · [메시 적용 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/retopo05/bake.json) · [굽힘 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/retopo05/bend.json)
+[착의 메시 적용본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Retopo05.blend) · [감량 편집본](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Edit05.blend) · [양방향 표면 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/retopo05/audit.json) · [메시 적용 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/retopo05/bake.json) · [굽힘 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/retopo05/bend.json)
 
 착의 04 파일 해시 유지. Blender 납도·장식 포함 201,519 → 89,524삼각형, 표시 정점 191,178 → 51,603. 칼날을 모두 표시하면 89,600삼각형. 편집본은 가려진 몸체와 조정용 모디파이어가 남아 있다. 적용본은 착의 전용으로 몸체 가림을 적용하고 칼날 마스크를 유지했다. UV와 셰이프 좌표가 대응하는 반대 방향 모서리를 연결하고 부위별 보호 감량 후 평탄한 곳을 사각형으로 묶었다. 1,453사각형을 포함하는 삼각형 위주 메시다. 목·앞머리·겹깃 키를 재전사하고 저장본에서 0·0.5·1 유한 좌표와 이미지 9개를 확인했다.
 
@@ -121,13 +200,13 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 깃과 어깨 04
 
-[동일 구도 5각도 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/index.html) · [상반신](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/chest.png) · [전신](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/hero.png) · 조립본 04(정리됨) · [보정 스크립트](../../ArtSource/Characters/HwandoSwordsman/Modular/layers04.py) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/audit.json)
+[상반신](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/chest.png) · [전신](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/hero.png) · 조립본 04(정리됨) · [보정 스크립트](../../ArtSource/Characters/HwandoSwordsman/Modular/layers04.py) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit04/audit.json)
 
 착의 03에서 목 마스크가 만든 회색 틈과 양쪽 어깨에서 저고리가 전복 자수를 가리던 문제를 확인했다. 몸체와 저고리의 표시 범위를 조절하고 저고리·전복에 LayerFit 셰이프 키를 넣었다. 제비와 구름 무늬 원본, 얼굴·헤어 02·무기 배치는 유지했다. 정면과 양 사선, 측면과 뒤 사선을 비교했다. 겨드랑이 밑 일부 경계와 자수 해상도는 한계가 남는다. 사용자 미술 검토 대기. 리깅과 동작 중 관통, Unity 미검증.
 
 ## 착의와 환도 03
 
-[전신과 무기 비교 HTML](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/index.html) · [대표 사진](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/hero.png) · 조립본 03(정리됨) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/audit.json) · [조립 과정](../../ArtSource/Characters/HwandoSwordsman/Modular/outfit03.py)
+[대표 사진](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/hero.png) · 조립본 03(정리됨) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/outfit03/audit.json) · [조립 과정](../../ArtSource/Characters/HwandoSwordsman/Modular/outfit03.py)
 
 사용자가 통과시킨 헤어 02와 몸체를 유지했다. 저고리와 토시, 전복과 요대, 바지, 왼발 장화와 반전 복제본, 왼쪽 허리의 환도와 칼집을 A 자세로 배치했다. 요대 고정끈 두 개를 추가했다. 최초 가슴과 등 관통을 조절했고 가려진 피부와 안쪽 의상에는 마스크를 썼다. 원본 GLB 해시 대조, 저장본 재개방, 내장 이미지 10개와 표시 기준 198,696삼각형 확인. 전신 7각도와 가슴·허리·후방, 칼 분리 촬영. 정지 외형 사용자 검토 대기.
 
@@ -135,13 +214,13 @@ Unity Humanoid 유효, humanScale 1.0504, 정점 109,950개, 재질 12개, Magic
 
 ## 헤어 02 조립
 
-[6각도 비교](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/hair02/index.html) · [조립본 02](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Base02.blend) · [새 4면도](../../ArtSource/Characters/HwandoSwordsman/Concept/Tripo_v06/hair02.png) · [생성 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/hair02.json) · [검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/hair02/audit.json)
+[조립본 02](../../ArtSource/Characters/HwandoSwordsman/Modular/02_blender/Hwando_Base02.blend) · [새 4면도](../../ArtSource/Characters/HwandoSwordsman/Concept/Tripo_v06/hair02.png) · [생성 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/hair02.json) · [검사](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/hair02/audit.json)
 
 사용자 제공 정면과 얼굴 03에서 앞머리 교차와 귀 앞 길이를 다시 그려 Nexus v2로 재생성했다. 조립 01의 몸체와 얼굴을 유지하고 FringeFit 키와 정수리·후두부 보강 크기를 조절했다. 홍채 가림이 줄고 귀 앞 다발이 길어졌다. 중앙 끝은 원화보다 굵다. 헤어 54,125삼각형, 2K 내장 텍스처, 전체 136,658삼각형. 헤어 02 사용자 통과. 리깅·Unity 미수행.
 
 ## 착의 전 조립 01
 
-[단일 HTML 검토본](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/index.html) · [전체 사진 요약](../../ArtSource/Characters/HwandoSwordsman/Modular/04_review/contact.png) · Blender 조립본(정리됨) · [생성 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/generation.json) · [GLB 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/audit.json) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/assembly.json)
+Blender 조립본(정리됨) · [생성 기록](../../ArtSource/Characters/HwandoSwordsman/Modular/generation.json) · [GLB 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/audit.json) · [재개방 검사](../../ArtSource/Characters/HwandoSwordsman/Modular/assembly.json)
 
 분리 원화 31장으로 Nexus v2 생성과 GLB 내보내기 10건씩 성공. 10종의 해시와 UV, 2K 내장 이미지를 대조했다. 몸체·얼굴·헤어에 목 보정 셰이프 키와 머리 안쪽 보강 메시 두 개를 적용했다. 총 127,281삼각형. 별도 왼손은 미교체, 복식·무기는 원본 보관. HTML은 전신 5각도와 얼굴 6각도, 3차 얼굴 원화, 최초 배치와 보정 후를 담았다. 전후 조명도 다르다.
 

@@ -380,7 +380,21 @@ finalDamage = attackData.damage
 
 `PlayerDefenseController`가 가드 내구도, 브레이크 후 재가드 지연, 방어 성공 반격 창을 소유한다. `PreviewGuardOutcome()`은 상태를 바꾸지 않고 다음 결과를 계산하고, `CommitGuardOutcome()`은 파이프라인이 확정한 결과를 한 번만 반영한다. `PlayerGuardState.ApplyGuardOutcome()`은 연출과 상태 전환만 담당한다.
 
-퍼펙트 가드 성공 시 `OpenPerfectGuardCounterWindow()`로 반격 입력 창을 열고, 다음 공격 입력은 `PlayerAttackState`에서 `counterAttack` 또는 강 공격 폴백으로 실행된다.
+퍼펙트 가드 성공 시 공격이 `Parryable`이면 `OpenPerfectGuardCounterWindow()`로 반격 입력 창을 열고, 다음 공격 입력은 `PlayerAttackState`에서 `counterAttack` 또는 강 공격 폴백으로 실행된다.
+
+### 등급별 패리 가능 여부
+
+정예와 보스의 공격은 기본으로 패리할 수 없다. 등급 반응 정책(`CombatReactionPolicySO.GradeRule`)의 `attacksDenyParry`를 켠 등급은 `Parryable` 공격을 `GuardableOnly`로 바꿔 쓴다.
+
+| 대응 | 결과 |
+|---|---|
+| 공격 쳐내기, 어시스트 패리, 투사체 반사 | 성립하지 않는다. 그대로 맞는다 |
+| 퍼펙트 가드 | 피해 없이 막는다. 적은 굳지 않고 반격 창도 열리지 않는다 |
+| 가드, 회피 | 그대로다 |
+
+- 특정 공격만 허용하려면 공격 데이터의 「방어 대응」에서 `AbilityAttackInfo.parryableAtAnyGrade`를 켠다. `defenseType`이 `Parryable`일 때만 효과가 있다.
+- 등급 전체를 되돌리려면 [기본 정책](../../10.Datas/Combat/Resources/DefaultCombatReactionPolicy.asset)과 [정예](../../10.Datas/Combat/Policy/EliteCombatReactionPolicy.asset)·[보스](../../10.Datas/Combat/Policy/BossCombatReactionPolicy.asset) 정책의 `attacksDenyParry`를 끈다. 개별 정책이 있는 몬스터는 그 정책이 우선한다.
+- 판정, 위험 링 그림, 밸런스 도구는 모두 `CombatPolicyResolver.ResolveDefenseType()`을 쓴다. 몬스터 공격을 만드는 새 코드도 `MonsterActor.ResolveDefenseType()`으로 `AttackData.defenseType`을 채운다.
 
 ### 공격 쳐내기(Attack Clash)
 
@@ -389,7 +403,7 @@ finalDamage = attackData.damage
 - 현재 상태 이름이 `"Attack"`
 - `PlayerCombat.IsPossibleCollide == true`
 - 현재 공격 종류가 `AttackKind.NormalAttack`
-- 들어온 공격의 `defenseType`이 쳐내기 가능(`CombatDefensePolicySO.CanParry`)
+- 등급 규칙까지 반영한 `defenseType`이 쳐내기 가능(`CombatPolicyResolver.CanParry`). `GuardableOnly`는 쳐낼 수 없다
 - 들어온 공격이 일반 투사체/AOE가 아님. 반사 가능 투사체만 예외적으로 쳐내기 가능
 
 > 디버그 치트 `CheatManager.IsAlwaysParryEnabled`가 켜져 있으면 상태/공격 종류 조건을 무시하지만, 반사 불가능 투사체 제외 규칙은 그대로 적용된다.

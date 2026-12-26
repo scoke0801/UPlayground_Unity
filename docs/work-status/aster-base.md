@@ -2,6 +2,8 @@
 
 ## 현재 Unity 적용본
 
+2026-12-26 [봄](star-mage.md)에 AsterMotion을 기존 골격에 맞춘 파생 메시로 적용했다. 아래 미연결 기록은 봄 교체 전 공용 원본의 검수 결과다.
+
 **상용 품질 인수 보류.** [팔꿈치 확대 비교](../../ArtSource/AsterBase/Elbow/Refine/index.html) · [왼팔 30fps 연속 비교](../../ArtSource/AsterBase/Elbow/Refine/motion.html) · [Blender 정본](../../ArtSource/AsterBase/Elbow/Refine/Flex.blend) · [생성기](../../ArtSource/AsterBase/Elbow/Refine/build.py) · [각도별 변형](../../ArtSource/AsterBase/Elbow/Refine/shape.py) · [Unity 구동](../../Assets/02.Scripts/GameActor/Animation/ElbowCorrective.cs)
 
 기존 웨이트와 기본 좌표·표정·체형 키 17개를 유지했다. 양팔 각각 45°, 90°, 120°, 145°, 155°로 분리해 안쪽 길이와 바깥 장력을 분산하고 깊이 굽힌 자세에서 전완과 위팔이 만나는 부위를 눌렀다. 펴진 팔의 잔차를 제거했다. Blender에서 83,566 삼각형과 키별 기본 자세 대비 반전 0건 확인. Unity AsterMotion 프리팹 7종에서 71본, 키 27개, 체형 값과 구동 연결 확인. FBX 단독으로는 자동 적용되지 않는다.

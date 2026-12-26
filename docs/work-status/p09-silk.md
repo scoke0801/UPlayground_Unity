@@ -1,5 +1,14 @@
 # P09 Builder 피부와 머리카락
 
+## 청년 남성 얼굴 2종 · 2026-12-26
+
+[빌더와 조립 사진](../../ArtSource/P09Silk/Face/YouthPair/index.html) · [프리셋과 프로파일](../../Assets/10.Datas/Actor/P09Silk/YouthPair/) · [전용 재질](../../Assets/04.Images/Character/P09Silk/Face/YouthPair/)
+
+- `P09_Youth_01`은 청운 Look26 얼굴과 두 안구를 사용한다. 피부 3색과 홍채 5색을 연결했다.
+- `P09_Youth_02`는 Look26 적용 직전의 Look15 얼굴이다. 피부 3색과 원본 고정 갈색 눈을 사용한다. 적용을 취소한 Look16은 제외했다.
+- 각각 해당 버전에서 추출한 메시와 눈 감기 데이터를 Source에 보관했다. fit.py로 목을 P09 경계 16점에 연결하고 install.csx로 설치한다. 플레이어 모델에는 의존하지 않는다. 두 프리셋의 기본 헤어는 13번이다.
+- 저장본을 다시 열어 프로파일 및 설정 검사, 빌더 미리보기와 생성 단계 조립, 각 상의 13종의 재질 연결을 확인했다. 양쪽과 좌우 눈 감기 키 3종을 사용한다. 청년 01의 턱선과 목 연결부 보정본은 2026-12-26 사용자 승인을 받았다. 필드 스폰과 발음은 미검증이다.
+
 ## 주민 얼굴과 색상 선택
 
 사진과 영상은 각 검수 HTML에 원본 그대로 포함했다. [남성 주민](evidence/p09-silk/npc-male/index.html) · [여성 주민](evidence/p09-silk/npc-r04/index.html) · [목 접합](evidence/p09-silk/npc-r04/fit/index.html) · [여성 표정과 발음 영상](evidence/p09-silk/facial/index.html). 개별 사진과 영상 링크는 해당 페이지의 확대 보기로 연결된다. 제작 중 임시 백업 압축본은 삭제했다.

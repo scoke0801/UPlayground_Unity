@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+**자동 깜빡임과 앞머리** · 묵화의 `dialogueFace.blinkDuringLocomotion`을 켰다. 대기·지상 이동·정지·제자리 회전에서 같은 타이머를 쓰고 대화와 명시적 눈 표정의 기존 제어를 유지한다. 기본 프로필은 2.5~6초 간격, 0.16초 지속이다.
+
+현재 얼굴은 29,357정점, 28키다. [후처리](../../ArtSource/BlackPlum/Modular/refine_fringe.py)는 [변경 전 얼굴](../../ArtSource/BlackPlum/Modular/face-before.asset.gz)을 풀어 복원한 상태에서 실행한다. 결과는 `output/mukhwa-look/face_r02.asset`에 생성된다. 앞머리 중앙이 눈꺼풀에 끌리는 현상을 줄이기 위해 깜빡임·좌우 윙크의 Z 변형 3,478개를 조절했다. UV3.y 양수는 홍채, 음수는 앞머리이며 Sway_Face의 _IrisFrame과 함께 사용한다. 독립 안구는 없다.
+
+Unity 6000.3.21f1의 UPlayGround.Actor 컴파일 응답 파일로 C# 검사 통과. 저장 메시를 투영해 절반·최대 감김과 윙크를 확인했다. 다른 Play 세션 사용과 이후 MCP 연결 중단으로 새 셰이더의 반사광, 실제 이동 중 깜빡임과 대화 전환은 미확인이다. 외형은 사용자 테스트 대기다. 아래 자료는 변경 전 기록이다.
+
 [묵화 표정 영상](evidence/mukhwa-facial.mp4) · Unity 편집 모드에서 플레이어 모델의 얼굴을 BakeMesh로 촬영했다. 11초, 30fps, 무음. 깜빡임과 양쪽 윙크, 아·이·우·에·오, 웃음과 기본 표정 복귀 순이다.
 
 **묵화 표정** · [정면·사선에서 기본, 절반, 최대, 복귀](evidence/mukhwa-face-range.png) · [아·이·우·에 / 오·좌우 윙크·웃음](evidence/mukhwa-face-keys.png). Sway25의 face_r02에 목덜미 키 2개를 유지하고 눈 8개, 눈썹 8개, 입 모양 5개, 모음 5개를 추가했다. 생성기는 변경 전 27,725정점 메시를 입력으로 쓴다. PlayerModel_BlackPlum25의 dialogueFace에 기본 프로필과 머리 본, 얼굴 렌더러를 연결했다.

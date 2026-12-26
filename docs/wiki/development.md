@@ -34,6 +34,6 @@ Agent 지침의 정본은 [AGENTS.md](../../AGENTS.md)이고 산출물·검사 �
 
 | 주제 | 문서 |
 |---|---|
-| 웹 액션 게임 「창천의 서약」 | [상태](../work-status/azure-oath-web.md) |
+| 웹 액션 게임 「창천의 서약」 | [상태](../work-status/azure-oath-web.md) · [본편으로 가져올 후보](../work-status/webgame-import-candidates.html) · [본편 적용 상태](../work-status/webgame-import.md) |
 
 [위키 시작](README.md)

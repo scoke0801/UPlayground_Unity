@@ -92,15 +92,63 @@ namespace UPlayGround.UI
         private readonly List<int> _activeSlotIndices = new List<int>();
         private readonly List<GameObject> _spawnedRows = new List<GameObject>();
         private GameObject _templateRoot;
+        private TMP_Text _emptyNotice;
 
         protected override void OnInit()
         {
             ResolveTemplate();
+            ApplySheet();
 
             if (_closeButton != null)
                 _closeButton.onClick.AddListener(() => UISvc.UI.HideUI(UIKey));
             if (_closeButtonAlt != null)
                 _closeButtonAlt.onClick.AddListener(() => UISvc.UI.HideUI(UIKey));
+        }
+
+        private void ApplySheet()
+        {
+            var frame = MenuSheet.Frame;
+            if (!frame || !_templateRoot || !_slotTemplate.selectButton ||
+                transform.Find("Panel") is not RectTransform panel) return;
+
+            MenuSheet.Apply(this, _slotTemplate.selectButton);
+            MenuSheet.Place(panel, .075f, .09f, .925f, .91f);
+            var layout = panel.GetComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(42, 42, 32, 32);
+            _titleText.alignment = TextAlignmentOptions.Left;
+            _emptyThumbnailColor = new Color(frame.Ink.r, frame.Ink.g, frame.Ink.b, .08f);
+
+            // 긴 임무명이나 지역명이 버튼 열을 화면 밖으로 밀지 않도록 한다.
+            var info = _templateRoot.transform.Find("InfoCol");
+            if (info && info.TryGetComponent(out LayoutElement sizing))
+            {
+                sizing.minWidth = sizing.preferredWidth = 0;
+                info.GetComponent<VerticalLayoutGroup>().spacing = 2;
+                foreach (var label in info.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    label.textWrappingMode = TextWrappingModes.NoWrap;
+                    label.overflowMode = TextOverflowModes.Ellipsis;
+                }
+            }
+            var number = FindComponent<TMP_Text>(_templateRoot.transform, "NumberCol/Number");
+            if (number) number.color = frame.Red;
+            if (_slotTemplate.statusText) _slotTemplate.statusText.color = frame.Red;
+            var mark = MenuSheet.Row(_templateRoot.GetComponent<Image>());
+            mark.enabled = false;
+            _slotTemplate.selectButton.gameObject.AddComponent<SlotFocus>().Mark = mark;
+            if (_slotTemplate.deleteButton)
+                _slotTemplate.deleteButton.gameObject.AddComponent<SlotFocus>().Mark = mark;
+
+            _emptyNotice = new GameObject("EmptyNotice", typeof(RectTransform), typeof(TextMeshProUGUI))
+                .GetComponent<TextMeshProUGUI>();
+            _emptyNotice.transform.SetParent(panel.Find("SlotScroll"), false);
+            MenuSheet.Place(_emptyNotice.rectTransform, 0, 0, 1, 1);
+            _emptyNotice.font = frame.Font;
+            _emptyNotice.fontSize = 28;
+            _emptyNotice.color = frame.Ink;
+            _emptyNotice.alignment = TextAlignmentOptions.Center;
+            _emptyNotice.raycastTarget = false;
+            _emptyNotice.text = "아직 저장된 기록이 없습니다.";
         }
 
         protected override void OnShow()
@@ -122,6 +170,8 @@ namespace UPlayGround.UI
                 _titleText.text = _mode == SaveSlotMode.Save ? _saveTitle : _loadTitle;
 
             RebuildRows();
+            if (_emptyNotice)
+                _emptyNotice.gameObject.SetActive(_mode == SaveSlotMode.Load && _activeRows.Count == 0);
 
             for (int i = 0; i < _activeRows.Count; i++)
             {
@@ -252,6 +302,13 @@ namespace UPlayGround.UI
 
                 UpdateStaticSlotLabels(row, slot);
             }
+        }
+
+        private sealed class SlotFocus : MonoBehaviour, ISelectHandler, IDeselectHandler
+        {
+            [SerializeField] internal Image Mark;
+            public void OnSelect(BaseEventData eventData) => Mark.enabled = true;
+            public void OnDeselect(BaseEventData eventData) => Mark.enabled = false;
         }
 
         private void RebuildNavigation()

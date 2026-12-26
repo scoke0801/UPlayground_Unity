@@ -10,7 +10,7 @@ using UPlayGround.Manager;
 namespace UPlayGround.UI
 {
     /// <summary>
-    /// 좌하단 소비 아이템 퀵슬롯 HUD.
+    /// 화면 하단 중앙의 소모품 퀵슬롯.
     /// PlayerAction의 방향별 QuickSlot 액션으로 등록 아이템을 사용한다.
     /// </summary>
     public sealed class UI_HUD_QuickSlot : UI_Base
@@ -18,68 +18,38 @@ namespace UPlayGround.UI
 
         [SerializeField] private List<UIHudQuickSlotEntry> _slots = new();
         private IInputService _input;
-        private Image _panel;
         private CanvasGroup _group;
         private UIVisualThemeSO _theme;
         private InputAction _modifier;
-        private Image _focusRing;
         private float _baseAlpha = 1f;
-        private static readonly Vector2[] Directions = { Vector2.up, Vector2.right, Vector2.down, Vector2.left };
-        private static readonly string[] Actions =
-        {
-            PlayerAction.QuickSlot_Up, PlayerAction.QuickSlot_Right,
-            PlayerAction.QuickSlot_Down, PlayerAction.QuickSlot_Left
-        };
-        private static readonly string[] DirectionPaths =
-        {
-            "<Gamepad>/dpad/up", "<Gamepad>/dpad/right", "<Gamepad>/dpad/down", "<Gamepad>/dpad/left"
-        };
 
-        // 두 HUD는 하단 기준으로 배치하고, 상태별 확대는 가운데 피벗인 내부 그룹에서만 한다.
-        internal void AlignWithCombatHud(RectTransform combatHud)
+        internal void SetInk(Texture2D ink)
         {
-            var root = (RectTransform)transform;
-            var position = root.anchoredPosition;
-            position.y = combatHud.anchoredPosition.y + combatHud.rect.center.y - root.rect.center.y;
-            root.anchoredPosition = position;
+            foreach (var slot in _slots) slot.SetInk(ink);
         }
 
         private void PreparePanel()
         {
-            if (_panel == null)
+            if (_group == null)
             {
-                var size = UI_HUD_Skill.CombatHudSize * .75f;
-                ((RectTransform)transform).sizeDelta = size;
+                var size = new Vector2(514, 104);
+                var root = (RectTransform)transform;
+                root.anchorMin = root.anchorMax = new Vector2(.5f, 0);
+                root.pivot = Vector2.one * .5f;
+                root.anchoredPosition = Vector2.up * 79;
+                root.sizeDelta = size;
                 _group = new GameObject("QuickSlotGroup", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<CanvasGroup>();
                 _group.transform.SetParent(transform, false);
                 ((RectTransform)_group.transform).sizeDelta = size;
                 _group.blocksRaycasts = false;
-                _panel = CreateLayer("QuickSlotInk", size);
-                _focusRing = CreateLayer("QuickSlotFocus", size);
                 for (int i = 0; i < _slots.Count; i++)
                 {
                     _slots[i].transform.SetParent(_group.transform, false);
-                    _slots[i].PrepareLayout(Directions[i], size.x);
+                    _slots[i].PrepareLayout(i, _slots.Count);
                 }
             }
 
             _theme = UIVisualThemeProvider.Current;
-            _panel.sprite = _theme != null ? _theme.CombatPanel : null;
-            _panel.enabled = _panel.sprite != null;
-            _focusRing.enabled = false;
-            if (_theme == null) return;
-            _panel.color = new Color(1, 1, 1, _theme.HudInkOpacity);
-            _focusRing.sprite = _theme.ModifierRing;
-            _focusRing.color = _theme.Warning;
-        }
-
-        private Image CreateLayer(string layerName, Vector2 size)
-        {
-            var image = new GameObject(layerName, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-            image.rectTransform.SetParent(_group.transform, false);
-            image.rectTransform.sizeDelta = size;
-            image.raycastTarget = false;
-            return image;
         }
 
         private void UpdatePresentation(bool immediate)
@@ -92,32 +62,16 @@ namespace UPlayGround.UI
                 player.CurrentHealth <= player.MaxHealth * _theme.QuickSlotLowHealth;
             bool held = gamepad && _modifier != null && _modifier.IsPressed() && _input.CurrentLayer == InputLayer.Level_0
                 && !_input.IsPlayerActionInputSuppressed && !_input.IsRebindCaptureActive;
-            _focusRing.enabled = held && _focusRing.sprite != null;
             bool reduce = UISvc.Settings?.Data?.reduceHudMotion == true;
-            float alpha = held || lowHealth ? 1f : combat ? _theme.QuickSlotCombatAlpha : _theme.QuickSlotIdleAlpha;
+            float alpha = held || lowHealth ? 1f : Mathf.Max(.92f, _theme.QuickSlotCombatAlpha);
             float scale = reduce ? 1f : held ? _theme.QuickSlotFocusScale :
                 combat || lowHealth ? 1f : _theme.QuickSlotIdleScale;
             float step = immediate || reduce ? 1f : Time.unscaledDeltaTime / _theme.FocusDuration;
             // 바탕과 슬롯을 따로 흐려야 탐험 중에도 대기 시간은 선명하게 읽힌다.
             _baseAlpha = Mathf.MoveTowards(_baseAlpha, alpha, step);
-            _panel.color = new Color(1, 1, 1, _theme.HudInkOpacity * _baseAlpha);
             for (int i = 0; i < _slots.Count; i++)
                 _slots[i].UpdatePresentation(_baseAlpha, lowHealth, _theme);
             _group.transform.localScale = Vector3.one * Mathf.MoveTowards(_group.transform.localScale.x, scale, step);
-        }
-
-        private bool HasSharedModifier()
-        {
-            if (_input == null || _input.ActiveDevice != ActiveInputDevice.Gamepad) return false;
-            string shared = null;
-            for (int i = 0; i < Actions.Length; i++)
-            {
-                var action = _input.GetAction(InputMapNames.PlayerAction, Actions[i]);
-                string path = InputGlyphResolver.GetDirectionalModifier(action, DirectionPaths[i]);
-                if (path == null || (i > 0 && path != shared)) return false;
-                shared = path;
-            }
-            return true;
         }
 
         private void OnDeviceChanged(ActiveInputDevice device) => RefreshPrompts();
@@ -125,9 +79,7 @@ namespace UPlayGround.UI
         private void RefreshPrompts()
         {
             _modifier = _input?.GetAction(InputMapNames.PlayerAction, PlayerAction.SkillModifier);
-            bool shared = HasSharedModifier();
-            for (int i = 0; i < _slots.Count; i++)
-                _slots[i].LayoutPrompt(Directions[i], shared);
+            foreach (var slot in _slots) slot.LayoutPrompt();
         }
 
         protected override void RegisterInputEvents()

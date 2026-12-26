@@ -12,6 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1b28edfd9569d0e4bafc0d15cce8911d, type: 3}
   m_Name: DamageFloaterConfig
   m_EditorClassIdentifier: 
+  comboWindow: 3.2
+  hurtWindow: 0.6
+  scoreGrace: 4
+  decayPerSecond: 12
+  rankStep: 100
+  finishPoints: 24
+  precisePoints: 20
+  airPoints: 12
+  slamPoints: 24
+  defensePoints: 30
+  counterPoints: 28
+  breakPoints: 36
+  swapPoints: 22
+  repeatFactors:
+  - 1
+  - 0.5
+  - 0.25
   initialPoolSize: 20
   normalFontSize: 36
   criticalFontSize: 52

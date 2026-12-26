@@ -1,10 +1,18 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 namespace UPlayGround.Data.UI
 {
     [CreateAssetMenu(fileName = "DamageFloaterConfig", menuName = "UPlayGround/UI/Damage Floater Config")]
     public class DamageFloaterConfigSO : ScriptableObject
     {
+        [Header("파티 전투 표시")]
+        [Min(.1f)] public float comboWindow, hurtWindow;
+        [Min(0)] public float scoreGrace, decayPerSecond;
+        [Min(1)] public int rankStep;
+        [Min(0)] public int finishPoints, precisePoints, airPoints, slamPoints;
+        [Min(0)] public int defensePoints, counterPoints, breakPoints, swapPoints;
+        public float[] repeatFactors;
+
         [Header("Pool")]
         [Tooltip("씬 시작 시 미리 생성할 풀 크기")]
         public int initialPoolSize = 20;

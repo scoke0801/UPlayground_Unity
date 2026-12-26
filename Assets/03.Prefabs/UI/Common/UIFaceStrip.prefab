@@ -116,8 +116,6 @@ MonoBehaviour:
   _backgroundOpacity: 0.55
   _face: {fileID: 4638744181474901688}
   _flash: {fileID: 2252602817281921780}
-  _jointHeight: 0.17
-  _jointPortrait: {fileID: 2100000, guid: 3df2f9f75306d13438ff81bd5b226623, type: 2}
 --- !u!1 &3043819906145449180
 GameObject:
   m_ObjectHideFlags: 0

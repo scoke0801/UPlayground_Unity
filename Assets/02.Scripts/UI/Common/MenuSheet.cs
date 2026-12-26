@@ -26,6 +26,7 @@ namespace UPlayGround.UI
             if (!panel) return;
             bool board = view is UI_Scene_GuildQuestBoard;
             bool shop = view is UI_Scene_Merchant;
+            bool slots = view is UI_Scene_SaveSlotMenu;
             bool revive = view is UI_Popup_Respawn;
             bool guide = view is UI_Popup_Guide;
             if (root.Find("Dim") is Transform dim && dim.TryGetComponent(out Image shade))
@@ -134,9 +135,15 @@ namespace UPlayGround.UI
             hint.enableAutoSizing = true;
             hint.fontSizeMin = 15;
             hint.fontSizeMax = hint.fontSize;
-            hint.color = board ? frame.Ink : frame.PaperColor;
+            hint.color = board || slots ? frame.Ink : frame.PaperColor;
             hint.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            if (board) Place(hint.rectTransform, .45f, .895f, .91f, .956f);
+            if (slots && panel.Find("Footer/Spacer") is Transform spacer)
+            {
+                hint.transform.SetParent(spacer, false);
+                hint.alignment = TextAlignmentOptions.Left;
+                Place(hint.rectTransform, 0, 0, 1, 1);
+            }
+            else if (board) Place(hint.rectTransform, .45f, .895f, .91f, .956f);
             else if (shop) Place(hint.rectTransform, .3f, .01f, .7f, .07f);
             else if (guide) Place(hint.rectTransform, .18f, .012f, .82f, .09f);
             else Place(hint.rectTransform, .2f, .02f, .8f, .092f);
@@ -165,10 +172,18 @@ namespace UPlayGround.UI
         {
             var frame = Frame;
             if (!frame) return null;
-            Paint(button.image, frame.Tile, Color.white);
             ConsoleMenuFrame.ApplyButtonTint(button);
+            return Row(button.image);
+        }
+
+        // 한 행에 여러 동작이 있으면 종이와 선택 표시만 공유한다.
+        internal static Image Row(Image background)
+        {
+            var frame = Frame;
+            if (!frame) return null;
+            Paint(background, frame.Tile, Color.white);
             var mark = new GameObject("Selection", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
-            mark.transform.SetParent(button.transform, false);
+            mark.transform.SetParent(background.transform, false);
             mark.GetComponent<LayoutElement>().ignoreLayout = true;
             var stripe = mark.GetComponent<Image>();
             stripe.raycastTarget = false;

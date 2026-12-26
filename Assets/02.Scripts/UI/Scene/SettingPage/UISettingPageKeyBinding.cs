@@ -264,8 +264,7 @@ namespace UPlayGround.UI
         private void BuildRail(Transform parent)
         {
             RectTransform rail = UGuiFactory.NewRect("CategoryRail", parent);
-            Image railImage = UGuiFactory.AddImage(rail.gameObject, RailBg);
-            if (_theme != null) UGuiFactory.ApplyFrame(railImage, _theme.PanelFrame, _theme.Panel);
+            if (_theme == null) UGuiFactory.AddImage(rail.gameObject, RailBg);
             UGuiFactory.SetSize(rail.gameObject, minW: RailWidth, prefW: RailWidth, flexH: 1f);
 
             _railContent = UGuiFactory.NewStretched("Items", rail);
@@ -273,11 +272,11 @@ namespace UPlayGround.UI
             layout.childForceExpandHeight = false;
 
             TextMeshProUGUI title = UGuiFactory.MakeText(
-                _railContent, "카테고리", 18f, HeaderText,
+                _railContent, "분류", 22f, _theme != null ? _theme.Focus : HeaderText,
                 TextAlignmentOptions.Left, FontStyles.Bold);
             UGuiFactory.SetSize(title.gameObject, minH: 44f, prefH: 44f, flexH: 0f);
 
-            AddRailItem("모든", null);
+            AddRailItem("전체", null);
             foreach (InputBindingCategory category in Enum.GetValues(typeof(InputBindingCategory)))
                 AddRailItem(InputBindingCategoryNames.ToKorean(category), category);
         }
@@ -313,8 +312,7 @@ namespace UPlayGround.UI
         private void BuildList(Transform parent)
         {
             RectTransform panel = UGuiFactory.NewRect("BindingList", parent);
-            Image listImage = UGuiFactory.AddImage(panel.gameObject, ListBg);
-            if (_theme != null) UGuiFactory.ApplyFrame(listImage, _theme.PanelFrame, _theme.Panel);
+            if (_theme == null) UGuiFactory.AddImage(panel.gameObject, ListBg);
             UGuiFactory.SetSize(panel.gameObject, minW: 820f, flexW: 1f, flexH: 1f);
 
             VerticalLayoutGroup layout = UGuiFactory.AddVLG(panel.gameObject, spacing: 0f, padding: 16);
@@ -325,7 +323,7 @@ namespace UPlayGround.UI
 
             RectTransform scrollHost = UGuiFactory.NewRect("ScrollHost", panel);
             UGuiFactory.SetSize(scrollHost.gameObject, flexH: 1f);
-            _listContent = UGuiFactory.MakeVerticalScroll(scrollHost, out _listScroll, spacing: 2f, padding: 0);
+            _listContent = UGuiFactory.MakeVerticalScroll(scrollHost, out _listScroll, spacing: 6f, padding: 0);
         }
 
         // 컬럼 폭은 UIKeyBindingRow의 상수를 공유해야 행과 어긋나지 않는다.
@@ -336,16 +334,16 @@ namespace UPlayGround.UI
             layout.padding = new RectOffset(18, 18, 0, 0);
             UGuiFactory.SetSize(header.gameObject, minH: 58f, prefH: 58f, flexH: 0f);
 
-            TextMeshProUGUI spacer = UGuiFactory.MakeText(header, string.Empty, 18f, HeaderText);
+            TextMeshProUGUI spacer = UGuiFactory.MakeText(header, "동작", 21f, HeaderText);
             UGuiFactory.SetSize(spacer.gameObject, flexW: 1f);
 
             TextMeshProUGUI keyboard = UGuiFactory.MakeText(
-                header, "키보드 / 마우스", 18f, HeaderText, TextAlignmentOptions.Center);
+                header, "키보드 / 마우스", 21f, HeaderText, TextAlignmentOptions.Center);
             UGuiFactory.SetSize(keyboard.gameObject,
                 minW: UIKeyBindingRow.KeyboardColumnWidth, prefW: UIKeyBindingRow.KeyboardColumnWidth);
 
             TextMeshProUGUI gamepad = UGuiFactory.MakeText(
-                header, "게임패드", 18f, HeaderText, TextAlignmentOptions.Center);
+                header, "게임패드", 21f, HeaderText, TextAlignmentOptions.Center);
             UGuiFactory.SetSize(gamepad.gameObject,
                 minW: UIKeyBindingRow.GamepadColumnWidth, prefW: UIKeyBindingRow.GamepadColumnWidth);
         }
@@ -365,8 +363,9 @@ namespace UPlayGround.UI
             _detail.Build(RequestCapture, OnConflictDecision, _theme);
 
             Button resetDevice = UGuiFactory.MakeButton(
-                panel, "선택 액션 기본값 복원", 18f, ResetBg, HeaderText, out _, _theme);
-            UGuiFactory.SetSize(resetDevice.gameObject, minH: 52f, prefH: 52f, flexH: 0f);
+                panel, "이 동작만 기본값으로", 21f, ResetBg, TextMain, out _, _theme);
+            if (_theme != null) resetDevice.image.color = Color.white;
+            UGuiFactory.SetSize(resetDevice.gameObject, minH: 60f, prefH: 60f, flexH: 0f);
             resetDevice.onClick.AddListener(ResetSelectedAction);
         }
 
@@ -566,9 +565,10 @@ namespace UPlayGround.UI
                     continue;
 
                 bool selected = _railCategories[i].Equals(_category);
-                _railBackgrounds[i].color = _theme != null
-                    ? (selected ? _theme.SurfaceRaised : _theme.Surface)
-                    : (selected ? RailItemOn : RailItemOff);
+                if (_theme != null)
+                    UGuiFactory.ApplyFrame(_railBackgrounds[i], selected ? _theme.TabFocusFrame : _theme.CardFrame, Color.white);
+                else
+                    _railBackgrounds[i].color = selected ? RailItemOn : RailItemOff;
                 _railAccents[i].enabled = selected;
                 _railLabels[i].color = selected ? SectionText : TextMain;
             }
@@ -753,7 +753,7 @@ namespace UPlayGround.UI
             UGuiFactory.SetSize(host.gameObject, minH: 54f, prefH: 54f, flexH: 0f);
 
             TextMeshProUGUI label = UGuiFactory.MakeText(
-                host, title, 22f, SectionText, TextAlignmentOptions.Left, FontStyles.Bold);
+                host, title, 22f, _theme != null ? _theme.Focus : SectionText, TextAlignmentOptions.Left, FontStyles.Bold);
             var rect = (RectTransform)label.transform;
             rect.anchorMin = Vector2.zero;
             rect.anchorMax = Vector2.one;

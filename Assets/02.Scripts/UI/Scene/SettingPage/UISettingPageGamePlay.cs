@@ -5,6 +5,7 @@ namespace UPlayGround.UI
     public class UISettingPageGamePlay : UISettingPageBase
     {
         [UnityEngine.SerializeField] private UISwitchButton _reduceHudMotion;
+        private UISwitchButton _combatScore;
         private UICommonSlider[] _sliders;
         private UISwitchButton[] _switches;
         private UICommonDropdown[] _dropdowns;
@@ -15,6 +16,16 @@ namespace UPlayGround.UI
         protected override void BindControls(SettingsData settingsData)
         {
             CacheControls();
+            if (_reduceHudMotion != null)
+            {
+                var template = _reduceHudMotion.transform.parent;
+                var row = Instantiate(template, template.parent);
+                row.name = "CombatScore";
+                row.SetSiblingIndex(template.GetSiblingIndex() + 1);
+                row.GetChild(0).GetComponentInChildren<TMPro.TMP_Text>(true).text = "연타와 공격 점수";
+                _combatScore = row.GetComponentInChildren<UISwitchButton>(true);
+                _combatScore.OnValueChanged += value => settingsData.hideCombatScore = !value;
+            }
             if (_reduceHudMotion != null)
                 _reduceHudMotion.OnValueChanged += value => settingsData.reduceHudMotion = value;
 
@@ -55,6 +66,7 @@ namespace UPlayGround.UI
             GetAt(_switches, 0)?.SetValueWithoutNotify(settingsData.invertY);
             GetAt(_switches, 1)?.SetValueWithoutNotify(settingsData.screenShake);
             GetAt(_switches, 3)?.SetValueWithoutNotify(settingsData.combatVibration);
+            _combatScore?.SetValueWithoutNotify(!settingsData.hideCombatScore);
             _reduceHudMotion?.SetValueWithoutNotify(settingsData.reduceHudMotion);
             _hitCameraAssist?.SetValueWithoutNotify(settingsData.hitCameraAssist);
             _movementCameraRecentering?.SetValueWithoutNotify(settingsData.movementCameraRecentering);

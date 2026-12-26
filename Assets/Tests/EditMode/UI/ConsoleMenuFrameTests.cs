@@ -41,6 +41,47 @@ namespace UPlayGround.UI.Tests
             Assert.That(AssetDatabase.GetAssetPath(sprite), Is.EqualTo($"Assets/04.Images/UI/{asset}.png"));
         }
 
+        [Test]
+        public void 불러오기_복제행은_공용_원화와_자기_행의_선택_표시를_쓴다()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<UIPrefabDatabase>(DatabasePath);
+            var session = typeof(ConsoleMenuFrame).Assembly.GetType("UPlayGround.UI.ConsoleMenuSession");
+            var data = session.GetField("_data", BindingFlags.Static | BindingFlags.NonPublic);
+            var previous = data.GetValue(null);
+            var root = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(
+                "Assets/03.Prefabs/UI/Scene/UI_Scene_SaveSlotMenu.prefab"));
+            try
+            {
+                root.SetActive(false);
+                data.SetValue(null, db);
+                var menu = root.GetComponent<UI_Scene_SaveSlotMenu>();
+                menu.GetType().GetMethod("OnInit", Instance).Invoke(menu, null);
+                var panel = root.transform.Find("Panel");
+                Assert.That(panel.GetComponent<Image>().sprite.name, Is.EqualTo("InventoryPaper"));
+                var template = panel.Find("SlotScroll/Viewport/Content/SlotTemplate");
+                var row = Object.Instantiate(template, template.parent);
+                Assert.That(row.GetComponent<Image>().sprite.name, Is.EqualTo("IvoryTile"));
+                var mark = row.Find("Selection").GetComponent<Image>();
+                Assert.That(mark.enabled, Is.False);
+                foreach (var action in new[] { "SaveButton", "DeleteButton" })
+                {
+                    var button = row.Find("ButtonCol/" + action);
+                    Assert.That(button.GetComponent<Image>().sprite.name,
+                        Is.EqualTo(action == "SaveButton" ? "RedStroke" : "InkStroke"));
+                    foreach (var handler in button.GetComponents<ISelectHandler>()) handler.OnSelect(null);
+                    Assert.That(mark.enabled, Is.True);
+                    Assert.That(template.Find("Selection").GetComponent<Image>().enabled, Is.False);
+                    foreach (var handler in button.GetComponents<IDeselectHandler>()) handler.OnDeselect(null);
+                    Assert.That(mark.enabled, Is.False);
+                }
+            }
+            finally
+            {
+                data.SetValue(null, previous);
+                Object.DestroyImmediate(root);
+            }
+        }
+
         private static IEnumerable<TestCaseData> PageCases()
         {
             foreach (var key in Pages)

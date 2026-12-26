@@ -19,12 +19,74 @@ namespace UPlayGround.UI
         [SerializeField] private List<UIHudPartyEntry> _entries = new();
 
         private PlayerActor _subscribedPlayer;
+
+        private void PlaceParty()
+        {
+            var rect = (RectTransform)transform;
+            rect.anchorMin = rect.anchorMax = Vector2.zero;
+            rect.pivot = new Vector2(.5f, 0);
+            rect.anchoredPosition = new Vector2(148, 66);
+            var layout = GetComponent<VerticalLayoutGroup>();
+            layout.childAlignment = TextAnchor.LowerCenter;
+            layout.spacing = 64;
+            layout.childScaleHeight = true;
+        }
+
+        private readonly List<Contracts.Ability.GameplayEffectViewState> _effects = new();
+        private Contracts.Ability.IGameplayEffectRuntimeReader _reader;
+
+
+        internal void SetStatusArt(Texture2D ink, Texture2D disc, Texture2D brush, UIUltimateEnergyRail rail)
+        {
+            var data = UISvc.Party?.PartyMemberDataSO;
+            foreach (var entry in _entries)
+            {
+                entry.PrepareStatus(ink, disc, brush);
+                entry.BindEnergyRail(rail);
+                entry.SetMemberName(data);
+            }
+            RefreshEntryValues();
+        }
+
+        // 교대 대기 중 저장된 자원은 전투 외 충전이나 소비 시 별도 알림이 없을 수 있다.
+        internal void RefreshStoredEnergy(PlayerActor player)
+        {
+            foreach (var entry in _entries)
+            {
+                if (!entry || !entry.isActiveAndEnabled || entry.BoundType == CharacterActorType.None ||
+                    entry.BoundType == player.CharacterType) continue;
+                var type = entry.BoundType;
+                entry.SetSkillGauge(player.GetSkillGaugeForCharacter(type), player.GetMaxSkillGaugeForCharacter(type));
+            }
+        }
+
+        private void RefreshEffects()
+        {
+            _effects.Clear();
+            _reader?.CopyVisibleEffects(_effects);
+            bool buff = false, debuff = false;
+            foreach (var effect in _effects)
+            {
+                buff |= effect.Polarity == Data.Ability.GameplayEffectPolarity.Beneficial;
+                debuff |= effect.Polarity == Data.Ability.GameplayEffectPolarity.Harmful;
+            }
+            foreach (var entry in _entries)
+                if (entry.BoundType == _displayedActiveType) entry.SetEffects(buff, debuff);
+        }
+
         private static readonly int WaterPhaseId = Shader.PropertyToID("_UPlayPartyWaterPhase");
         private float _waterPhase;
         private CharacterActorType _displayedActiveType = CharacterActorType.None;
         private bool _isSubscribedToPartyEvents;
         private bool _hasSwapCooldownVisible;
         private RectTransform _recoveryRoot;
+        private const float RecoveryDiameter = 110f;
+
+        internal float RecoveryTop(RectTransform screen)
+        {
+            if (!_recoveryRoot || !_recoveryRoot.gameObject.activeInHierarchy) return screen.rect.yMin;
+            return screen.InverseTransformPoint(_recoveryRoot.position).y + RecoveryDiameter * .5f;
+        }
         private RectTransform _screen;
         private readonly List<(Image face, Image fill)> _portraits = new();
         private Image _crisis;
@@ -85,9 +147,9 @@ namespace UPlayGround.UI
         private void AddPortrait()
         {
             var ring = UIVisualThemeProvider.Current?.RevivalRing;
-            var track = CreateImage(_recoveryRoot, "Recovery", Vector2.one * 110, ring, Color.black);
+            var track = CreateImage(_recoveryRoot, "Recovery", Vector2.one * RecoveryDiameter, ring, Color.black);
             var face = CreateImage(track.transform, "Portrait", Vector2.one * 84, null, Color.white);
-            var fill = CreateImage(track.transform, "Progress", Vector2.one * 110, ring, Color.white);
+            var fill = CreateImage(track.transform, "Progress", Vector2.one * RecoveryDiameter, ring, Color.white);
             // 독립 프리뷰처럼 테마가 없을 때 불투명 사각형이 얼굴을 덮지 않게 한다.
             if (ring == null)
             {
@@ -163,7 +225,9 @@ namespace UPlayGround.UI
         protected override void OnShow()
         {
             base.OnShow();
+            PlaceParty();
             PrepareRecovery();
+            _displayedActiveType = CharacterActorType.None;
 
             SubscribePartyEvents();
             Refresh();
@@ -171,6 +235,7 @@ namespace UPlayGround.UI
 
         protected override void OnHide()
         {
+            _displayedActiveType = CharacterActorType.None;
             if (_recoveryRoot != null) _recoveryRoot.gameObject.SetActive(false);
             UnsubscribePlayer();
             UnsubscribePartyEvents();
@@ -181,6 +246,7 @@ namespace UPlayGround.UI
 
         protected override void OnDispose()
         {
+            _displayedActiveType = CharacterActorType.None;
             UnsubscribePlayer();
             UnsubscribePartyEvents();
         }
@@ -248,7 +314,10 @@ namespace UPlayGround.UI
             if (!IsVisible) return;
             // 파티 전체가 같은 물결 시계를 쓴다. 모션 축소 시 현재 물빛을 유지한다.
             var theme = UIVisualThemeProvider.Current;
-            if (theme != null && UISvc.Settings?.Data?.reduceHudMotion != true)
+            bool reduceMotion = UISvc.Settings?.Data?.reduceHudMotion == true;
+            foreach (var entry in _entries)
+                if (entry && entry.isActiveAndEnabled) entry.TickEnergyRail(Time.unscaledTime, reduceMotion);
+            if (theme != null && !reduceMotion)
                 _waterPhase = Mathf.Repeat(_waterPhase + Time.unscaledDeltaTime / theme.PartyFlowPeriod, 1f);
             Shader.SetGlobalFloat(WaterPhaseId, _waterPhase * (2f * Mathf.PI));
             var party = UISvc.Party;
@@ -273,12 +342,16 @@ namespace UPlayGround.UI
             UnsubscribePlayer();
             if (player == null) return;
             _subscribedPlayer                    = player;
+            _reader = player.Effects;
+            if (_reader != null) _reader.StateChanged += RefreshEffects;
             player.OnHpChanged                  += OnActiveHpChanged;
             player.OnSkillGaugeChanged          += OnActiveSkillGaugeChanged;
         }
 
         private void UnsubscribePlayer()
         {
+            if (_reader != null) _reader.StateChanged -= RefreshEffects;
+            _reader = null;
             if (_subscribedPlayer == null) return;
             _subscribedPlayer.OnHpChanged         -= OnActiveHpChanged;
             _subscribedPlayer.OnSkillGaugeChanged -= OnActiveSkillGaugeChanged;
@@ -334,7 +407,7 @@ namespace UPlayGround.UI
                 bool ready = player != null
                              && player.HasSwapSpecialAbilityForCharacter(type)
                              && player.IsConcertoFullForCharacter(type);
-                entry.SetConcerto(current, max, ready);
+                entry.SetConcertoReady(ready);
                 break;
             }
         }
@@ -358,6 +431,7 @@ namespace UPlayGround.UI
             var pm = UISvc.Party;
             var player = pm?.ActiveCharacter;
             if (pm == null || player == null) return;
+            RefreshSpawnedState();
 
             for (int i = 0; i < _entries.Count; i++)
             {
@@ -369,33 +443,50 @@ namespace UPlayGround.UI
                 entry.SetHealth(
                     player.GetHealthForCharacter(type),
                     player.GetMaxHealthForCharacter(type));
-                entry.SetGaugeFull(player.IsSkillGaugeFullForCharacter(type));
-                entry.SetConcerto(
-                    player.GetConcertoForCharacter(type),
-                    player.GetMaxConcertoForCharacter(type),
-                    player.HasSwapSpecialAbilityForCharacter(type)
-                    && player.IsConcertoFullForCharacter(type),
-                    false);
+                entry.SetSkillGauge(player.GetSkillGaugeForCharacter(type), player.GetMaxSkillGaugeForCharacter(type));
+                entry.SetConcertoReady(player.HasSwapSpecialAbilityForCharacter(type)
+                    && player.IsConcertoFullForCharacter(type));
             }
 
-            RefreshSpawnedState();
             RefreshSwapCooldown();
         }
 
         private void RefreshSpawnedState()
         {
             var activeType = UISvc.Party?.ActiveCharacterType ?? CharacterActorType.None;
+            var previous = _displayedActiveType;
             _displayedActiveType = activeType;
             // 모델 준비 전에도 단독 출전인 경우 선택 대상이 명확하다.
             var order = UISvc.Party?.BattleOrder;
             if (activeType == CharacterActorType.None && order?.Count == 1)
                 activeType = order[0];
+            var theme = UIVisualThemeProvider.Current;
+            bool swap = previous != CharacterActorType.None && activeType != CharacterActorType.None &&
+                        previous != activeType && theme != null && UISvc.Settings?.Data?.reduceHudMotion != true;
+            if (swap)
+                foreach (var card in _entries)
+                    if (card && card.isActiveAndEnabled) card.CapturePosition();
+            int row = 0;
             for (int i = 0; i < _entries.Count; i++)
             {
                 var entry = _entries[i];
                 if (entry == null) continue;
-                entry.SetSpawned(entry.BoundType != CharacterActorType.None && entry.BoundType == activeType);
+                bool active = entry.BoundType != CharacterActorType.None && entry.BoundType == activeType;
+                entry.SetSpawned(active);
+                // 표시 순서만 바꾸고 입력 슬롯은 전투 편성 순서를 따른다.
+                if (active)
+                {
+                    entry.transform.SetAsLastSibling();
+                }
+                else entry.transform.SetSiblingIndex(row++);
             }
+            if (swap)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)transform);
+                foreach (var card in _entries)
+                    if (card && card.isActiveAndEnabled) card.PlaySwap(theme.FocusDuration * 2);
+            }
+            RefreshEffects();
         }
 
         private void RefreshSwapCooldown()

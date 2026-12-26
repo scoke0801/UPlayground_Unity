@@ -20,6 +20,7 @@ MonoBehaviour:
   abilityResourceRules: {fileID: 0}
   gaugeVisualProfile: {fileID: 11400000, guid: 0f7fa265a738cb04ebc627c53c26cbd2, type: 2}
   ultimateFaceSprite: {fileID: 21300000, guid: 6029fc1c39da51d4d9545d08506b03a0, type: 3}
+  ultimateTint: {r: 1, g: 0.541, b: 0.831, a: 1}
   weightProfile: {fileID: 0}
   entryAttackRange: 0
   requireEntryAttackLineOfSight: 0

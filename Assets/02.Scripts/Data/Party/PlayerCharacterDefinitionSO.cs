@@ -36,6 +36,7 @@ namespace UPlayGround.Data.Party
 
         [Header("궁극기 얼굴")]
         public Sprite ultimateFaceSprite;
+        public Color ultimateTint = new Color(.22f, .76f, 1f);
 
         [Header("Character Weight")]
         public CharacterWeightProfileSO weightProfile;

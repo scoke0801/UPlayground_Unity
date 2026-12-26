@@ -41,59 +41,35 @@ namespace UPlayGround.UI.Tests
             UnityEngine.Object.DestroyImmediate(_sprite);
         }
 
-        [Test]
-        public void 연쇄_합류_띠는_앞선_얼굴을_그대로_두고_새_얼굴만_늦게_들인다()
-        {
-            var request = new FaceStripRequest(_sprite, Color.blue, .12f, .6f, .16f, .1f, 0f, 0f,
-                _sprite, _sprite, null, 2);
-            Assert.That(request.SettledFaces, Is.EqualTo(2));
-            Assert.That(request.EntryDelay(0), Is.Zero);
-            Assert.That(request.EntryDelay(1), Is.Zero);
-            Assert.That(request.EntryDelay(2), Is.EqualTo(.1f).Within(1e-5f));
-
-            _strip.Show(request);
-            Assert.That(_group.alpha, Is.EqualTo(1f), "합류 시 기존 얼굴은 다시 페이드인하지 않는다");
-            Assert.That(_root.transform.Find("_background").GetComponent<Image>().enabled, Is.False);
-            typeof(UIFaceStrip).GetMethod("ApplyFrame", BindingFlags.Instance | BindingFlags.NonPublic)
-                .Invoke(_strip, new object[] { request, .05f });
-            Assert.That(_root.transform.Find("Joint0").GetComponent<Image>().color.a, Is.EqualTo(1f));
-            Assert.That(_root.transform.Find("Joint1").GetComponent<Image>().color.a, Is.EqualTo(1f));
-            Assert.That(_root.transform.Find("Joint2").GetComponent<Image>().color.a, Is.Zero, "새 얼굴은 아직 들어오지 않았다");
-        }
-
-        [Test]
-        public void 자리_잡은_얼굴_수는_새_얼굴을_하나_이상_남긴다()
-        {
-            var solo = new FaceStripRequest(_sprite, Color.blue, .12f, .6f, .16f, .1f, 0f, 0f, settledFaces: 3);
-            Assert.That(solo.SettledFaces, Is.Zero);
-            var pair = new FaceStripRequest(_sprite, Color.blue, .12f, .6f, .16f, .1f, 0f, 0f, _sprite, settledFaces: 5);
-            Assert.That(pair.SettledFaces, Is.EqualTo(1));
-            Assert.That(pair.LastEntryDelay, Is.EqualTo(.1f).Within(1e-5f));
-        }
-
         [TestCase(2)]
         [TestCase(3)]
         [TestCase(4)]
-        public void 합동_컷인은_시전자와_참여자를_동시에_표시한다(int count)
+        public void 합류한_시전자만_보이고_폭발하면_기술명_없이_연쇄_수만_표시한다(int count)
         {
-            var request = new FaceStripRequest(_sprite, Color.blue, .12f, .6f, .16f, .06f, 0f, 0f,
-                _sprite, count >= 3 ? _sprite : null, count == 4 ? _sprite : null);
-            long token = _strip.Show(request);
-            Assert.That(_strip.Show(Request), Is.Zero, "단독 초상이 참여자 띠를 가리지 않는다");
-            typeof(UIFaceStrip).GetMethod("ApplyFrame", BindingFlags.Instance | BindingFlags.NonPublic)
-                .Invoke(_strip, new object[] { request, .4f });
-            for (int i = 0; i < count; i++)
-            {
-                var slot = _root.transform.Find("Joint" + i).GetComponent<Image>();
-                Assert.That(slot.sprite, Is.SameAs(_sprite));
-                Assert.That(slot.color.a, Is.EqualTo(1f));
-            }
-            _strip.Hide(token);
-            Assert.That(_root.transform.Find("Joint0").gameObject.activeSelf, Is.False);
-            Assert.That(_root.transform.Find("_background").GetComponent<Image>().enabled, Is.True);
-            Assert.That(_root.transform.Find("_flash").GetComponent<Image>().enabled, Is.True);
+            var rules = AssetDatabase.LoadAssetAtPath<Data.Party.PartyConfigSO>("Assets/10.Datas/Party/PartyConfig.asset").companions;
+            var caster = AssetDatabase.LoadAssetAtPath<Data.Party.PlayerCharacterDefinitionSO>(
+                "Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_SeolA.asset");
+            var opening = new FaceStripRequest(caster, 1, rules);
+            long first = _strip.Show(opening);
+            var caption = _root.transform.Find("UltimateCaption").GetComponent<TMPro.TextMeshProUGUI>();
+            Assert.That(caption.text, Is.EqualTo(opening.Line ?? string.Empty));
+            var face = _root.transform.Find("_face").GetComponent<Image>();
+            Assert.That(face.rectTransform.anchorMax.y, Is.GreaterThan(1));
+            long link = _strip.Show(new FaceStripRequest(caster, count, rules));
+            _strip.Hide(first);
+            Assert.That(_strip.Show(Request), Is.Zero);
+            Assert.That(face.sprite, Is.EqualTo(caster.ultimateFaceSprite));
+            Assert.That(face.rectTransform.anchorMax.y, Is.LessThan(1));
+            Assert.That(caption.text, Is.EqualTo($"{opening.Line}\n<size=80%><color=#FFD97A>{count}연쇄</color></size>"));
+            long banner = _strip.Show(new FaceStripRequest(null, count, rules, finale: true));
+            _strip.Hide(link);
+            Assert.That(banner, Is.GreaterThan(link));
+            Assert.That(face.enabled, Is.False);
+            Assert.That(caption.text, Is.EqualTo($"{count}연쇄 오의"));
+            _strip.Hide(banner);
+            Assert.That(face.enabled, Is.True);
+            Assert.That(UIFaceStrip.JointVisible, Is.False);
         }
-
         private FaceStripRequest Request => new FaceStripRequest(
             _sprite, Color.blue, 0.2f, 0.5f, 0.1f, 0.05f, 0.01f, 0.1f);
 

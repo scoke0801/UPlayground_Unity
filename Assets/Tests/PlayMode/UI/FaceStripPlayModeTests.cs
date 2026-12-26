@@ -39,6 +39,28 @@ namespace UPlayGround.UI.PlayModeTests
         }
 
         [UnityTest]
+        public IEnumerator 연쇄는_실시간으로_컷인과_마무리를_교체한다()
+        {
+            CreatePanel();
+            Time.timeScale = 0;
+            var rules = AssetDatabase.LoadAssetAtPath<Data.Party.PartyConfigSO>("Assets/10.Datas/Party/PartyConfig.asset").companions;
+            Directory.CreateDirectory("output/chain-ui");
+            foreach (string id in new[] { "Raon", "SeolA", "Finale" })
+            {
+                var caster = id == "Finale" ? null : AssetDatabase.LoadAssetAtPath<Data.Party.PlayerCharacterDefinitionSO>(
+                    $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{id}.asset");
+                var request = new FaceStripRequest(caster, id == "Raon" ? 1 : 2, rules, id == "Finale");
+                Assert.That(_strip.Show(request), Is.Positive);
+                yield return new WaitForSecondsRealtime(.72f);
+                Assert.That(_root.GetComponent<CanvasGroup>().alpha, Is.EqualTo(1).Within(.01f));
+                ScreenCapture.CaptureScreenshot($"output/chain-ui/{id}.png");
+                yield return null;
+            }
+            yield return new WaitForSecondsRealtime(1.4f);
+            Assert.That(_strip.IsVisible, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator 느린_전투_시간에도_실시간으로_표시하고_자연_종료한다()
         {
             Sprite face = CreatePanel();

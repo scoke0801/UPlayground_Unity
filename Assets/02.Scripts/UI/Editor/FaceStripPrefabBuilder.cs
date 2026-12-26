@@ -77,10 +77,6 @@ namespace UPlayGround.UI.EditorTools
                 serialized.FindProperty("_group").objectReferenceValue = group;
                 serialized.FindProperty("_background").objectReferenceValue = background;
                 serialized.FindProperty("_backgroundOpacity").floatValue = 0.55f;
-                serialized.FindProperty("_jointHeight").floatValue = 0.17f;
-                serialized.FindProperty("_jointPortrait").objectReferenceValue =
-                    AssetDatabase.LoadAssetAtPath<Material>("Assets/03.Prefabs/UI/Common/JointPortrait.mat")
-                    ?? throw new InvalidOperationException("합동 초상 재질이 없습니다.");
                 serialized.FindProperty("_face").objectReferenceValue = face;
                 serialized.FindProperty("_flash").objectReferenceValue = flash;
                 serialized.ApplyModifiedPropertiesWithoutUndo();

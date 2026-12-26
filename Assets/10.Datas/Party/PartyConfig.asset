@@ -26,11 +26,18 @@ MonoBehaviour:
     chainFreezeRadius: 30
     burstRadius: 6
     burstMultipliers: {x: 3, y: 6, z: 10}
-    jointAccent: {r: 0.22, g: 0.76, b: 1, a: 1}
-    jointEntry: 0.12
-    jointExit: 0.16
-    jointFlash: 0.07
-    linkStripHold: 1.1
+    finaleNames:
+    - 균열
+    - 파쇄
+    - 붕괴
+    cutInDuration: 1.35
+    linkDuration: 1.5
+    bandEntry: 0.3
+    captionDelay: 0.12
+    captionEntry: 0.5
+    bannerEntry: 0.28
+    bannerDuration: 1.9
+    bannerFlash: 0.6
     finaleLead: 0.18
     finaleStrikeInterval: 0.16
     finaleBlastDelay: 0.32

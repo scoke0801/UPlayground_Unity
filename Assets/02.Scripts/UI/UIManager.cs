@@ -729,7 +729,10 @@ namespace UPlayGround.Manager
                 ? GetUIPrefabEntry(skill.dangerRingPrefabKey)
                 : GetUIPrefabEntry(DANGER_RING_KEY);
 
-            return _worldSpaceHudLayer.CreateDangerRing(actor, duration, skill.defenseType, overridePrefab);
+            return _worldSpaceHudLayer.CreateDangerRing(
+                actor, duration,
+                actor is MonsterActor monster ? monster.ResolveDefenseType(skill) : skill.defenseType,
+                overridePrefab);
         }
 
         public void ShowDamageFloater(Vector3 worldPos, float damage, FloatStyle style = FloatStyle.Normal)

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 
 namespace UPlayGround.Data.Config
@@ -21,6 +21,7 @@ namespace UPlayGround.Data.Config
         public bool screenShake = true;
         [Tooltip("HUD의 흐름·강조·전환 애니메이션을 줄입니다.")]
         public bool reduceHudMotion = false;
+        public bool hideCombatScore;
         // 구버전의 '타겟 보정'은 카메라 보정만 제어했다. 기존 저장 선택의 이관에만 사용한다.
         [HideInInspector] public bool aimAssist = true;
         [Tooltip("게임패드 전투 진동을 사용합니다.")]
@@ -133,7 +134,7 @@ namespace UPlayGround.Data.Config
             sensitivityX = 5; sensitivityY = 5; invertY = false;
             hitCameraAssist = true; movementCameraRecentering = false;
             lockOnAutoSwitchOnDeath = false;
-            screenShake = true; aimAssist = true; reduceHudMotion = false;
+            screenShake = true; aimAssist = true; reduceHudMotion = false; hideCombatScore = false;
             combatVibration = true; combatVibrationIntensity = 1f;
             languageIndex = 0;
             dialogueTypingSpeedIndex = 1; dialogueAutoDelayIndex = 1;
@@ -154,7 +155,7 @@ namespace UPlayGround.Data.Config
     public class SettingsSnapshot
     {
         public int sensitivityX, sensitivityY;
-        public bool invertY, screenShake, aimAssist, combatVibration, reduceHudMotion;
+        public bool invertY, screenShake, aimAssist, combatVibration, reduceHudMotion, hideCombatScore;
         public bool hitCameraAssist, movementCameraRecentering;
         public bool lockOnAutoSwitchOnDeath;
         public float combatVibrationIntensity;
@@ -169,6 +170,7 @@ namespace UPlayGround.Data.Config
         {
             sensitivityX = data.sensitivityX, sensitivityY = data.sensitivityY,
             reduceHudMotion = data.reduceHudMotion,
+            hideCombatScore = data.hideCombatScore,
             invertY = data.invertY, screenShake = data.screenShake, aimAssist = data.aimAssist,
             hitCameraAssist = data.hitCameraAssist, movementCameraRecentering = data.movementCameraRecentering,
             lockOnAutoSwitchOnDeath = data.lockOnAutoSwitchOnDeath,
@@ -193,6 +195,7 @@ namespace UPlayGround.Data.Config
         {
             data.sensitivityX = sensitivityX; data.sensitivityY = sensitivityY;
             data.reduceHudMotion = reduceHudMotion;
+            data.hideCombatScore = hideCombatScore;
             data.invertY = invertY; data.screenShake = screenShake; data.aimAssist = aimAssist;
             data.hitCameraAssist = hitCameraAssist; data.movementCameraRecentering = movementCameraRecentering;
             data.lockOnAutoSwitchOnDeath = lockOnAutoSwitchOnDeath;

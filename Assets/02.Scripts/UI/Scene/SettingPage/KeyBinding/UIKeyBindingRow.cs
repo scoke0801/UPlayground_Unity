@@ -24,7 +24,7 @@ namespace UPlayGround.UI
         /// <summary>헤더와 행의 컬럼 폭은 반드시 같은 상수를 쓴다.</summary>
         public const float KeyboardColumnWidth = 240f;
         public const float GamepadColumnWidth = 240f;
-        public const float RowHeight = 68f;
+        public const float RowHeight = 60f;
 
         private static readonly Color RowNormal = new(1f, 1f, 1f, 0f);
         private static readonly Color RowSelected = new(0.13f, 0.24f, 0.42f, 0.95f);
@@ -54,7 +54,7 @@ namespace UPlayGround.UI
         {
             _theme = theme;
             _background = UGuiFactory.AddImage(gameObject, RowNormal);
-            if (_theme != null) UGuiFactory.ApplyFrame(_background, _theme.ButtonFrame, _theme.Surface);
+            if (_theme != null) UGuiFactory.ApplyFrame(_background, _theme.CardFrame, Color.white);
             _button = gameObject.AddComponent<Button>();
             _button.targetGraphic = _background;
             _button.transition = Selectable.Transition.None; // 하이라이트는 직접 칠한다.
@@ -138,9 +138,12 @@ namespace UPlayGround.UI
         public void SetSelectedVisual(bool selected)
         {
             if (_background != null)
-                _background.color = _theme != null
-                    ? (selected ? _theme.SurfaceRaised : _theme.Surface)
-                    : (selected ? RowSelected : RowNormal);
+            {
+                if (_theme != null)
+                    _background.sprite = selected ? _theme.SlotFocusFrame : _theme.CardFrame;
+                else
+                    _background.color = selected ? RowSelected : RowNormal;
+            }
             if (_selectionAccent != null)
                 _selectionAccent.enabled = selected;
         }

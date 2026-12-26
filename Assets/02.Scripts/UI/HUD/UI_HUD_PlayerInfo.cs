@@ -40,6 +40,31 @@ namespace UPlayGround.UI
 
         [Header("필살기 에너지")]
         [SerializeField] private UIUltimateEnergyRail _energyRail;
+        private UI_HUD_Party _partyHud;
+
+        private RawImage _ultimate;
+
+        internal UIUltimateEnergyRail EnergyRailTemplate => _energyRail;
+
+        internal void BindPartyRail(UI_HUD_Party party, Texture2D ink, Material material)
+        {
+            _partyHud = party;
+            if (_effectArea) _effectArea.anchoredPosition = Vector2.up * (party ? 108 : 84);
+            if (_energyRail) _energyRail.gameObject.SetActive(!party);
+            if (!party || !_energyRail || _ultimate) return;
+            _ultimate = new GameObject("UltimateReady", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            _ultimate.transform.SetParent(transform, false);
+            _ultimate.raycastTarget = false;
+            _ultimate.texture = ink;
+            _ultimate.material = material;
+            _ultimate.rectTransform.sizeDelta = new Vector2(302, 110);
+            _ultimate.gameObject.SetActive(false);
+            var prompt = Instantiate(_energyRail.transform.Find("KeyPrompt"), _ultimate.transform, false) as RectTransform;
+            prompt.anchoredPosition = Vector2.zero;
+            if (prompt.TryGetComponent<Image>(out var promptPlate)) promptPlate.enabled = false;
+            prompt.gameObject.SetActive(true);
+            RefreshUltimateAvailability();
+        }
         [SerializeField, Min(0.01f)] private float _abilityStateRefreshInterval = 0.05f;
         private IAbilityRuntimeReader _abilityReader;
         private SettingsData _settings;
@@ -137,7 +162,7 @@ namespace UPlayGround.UI
         {
             ClearCharacterIdentity();
             ResetStaminaPresentation();
-            InitializeHealthWater();
+            if (_boardHpFill.gameObject.activeInHierarchy) InitializeHealthWater();
             InitializeStaminaWater();
             _boardHpFill.fillAmount      = 1.0f;
             _boardHpWhiteFill.fillAmount = 1.0f;
@@ -207,7 +232,7 @@ namespace UPlayGround.UI
             if (_playerActor == null) return;
             _playerActor.EnsureCharacterRuntimeInitialized();
             BindUltimateEnergy();
-            _playerActor.OnHpChanged += SetHp;
+            if (_boardHpFill.gameObject.activeInHierarchy) _playerActor.OnHpChanged += SetHp;
             _playerActor.OnSkillGaugeChanged += SetSkillGauge;
             _playerActor.OnStaminaChanged += SetStamina;
             SetHp(_playerActor.CurrentHealth, _playerActor.MaxHealth);
@@ -245,9 +270,10 @@ namespace UPlayGround.UI
                 _worldCamera = Svc.Camera?.GetMainCamera();
                 RefreshCharacterIdentity();
                 RefreshUltimateAvailability();
+                if (_partyHud && player) _partyHud.RefreshStoredEnergy(player);
                 _nextAbilityRefresh = Time.unscaledTime + _abilityStateRefreshInterval;
             }
-            if (_energyRail != null) _energyRail.Tick(Time.unscaledTime, reduceMotion);
+            if (!_partyHud && _energyRail != null) _energyRail.Tick(Time.unscaledTime, reduceMotion);
             TickHealthWater(reduceMotion);
             UpdateStaminaFill();
             TickStaminaWater(reduceMotion);
@@ -273,6 +299,7 @@ namespace UPlayGround.UI
         /// <summary>현재 체력을 즉시 표시하고 손실분만 지연하여 줄인다.</summary>
         public void SetHp(float hp, float maxHp)
         {
+            if (!_boardHpFill.gameObject.activeInHierarchy) return;
             float ratio = maxHp > 0f ? Mathf.Clamp01(hp / maxHp) : 0f;
             _boardHpFill.fillAmount = ratio;
 
@@ -331,13 +358,13 @@ namespace UPlayGround.UI
         /// <summary>현재 필살기 에너지를 레일에 전달합니다.</summary>
         public void SetSkillGauge(float gauge, float maxGauge)
         {
-            if (_energyRail != null) _energyRail.SetResource(gauge, maxGauge);
+            if (!_partyHud && _energyRail != null) _energyRail.SetResource(gauge, maxGauge);
             RefreshUltimateAvailability();
         }
 
         private void SetSkillGaugeImmediate(float gauge, float maxGauge)
         {
-            if (_energyRail != null) _energyRail.SetResource(gauge, maxGauge, immediate: true);
+            if (!_partyHud && _energyRail != null) _energyRail.SetResource(gauge, maxGauge, immediate: true);
             RefreshUltimateAvailability();
         }
 
@@ -353,7 +380,19 @@ namespace UPlayGround.UI
         {
             if (_abilityReader != null) _abilityReader.StateChanged -= RefreshUltimateAvailability;
             _abilityReader = null;
+            if (_ultimate) _ultimate.gameObject.SetActive(false);
             if (_energyRail != null) _energyRail.Clear();
+        }
+
+        // 파티의 부활 안내가 갱신된 뒤 같은 프레임에 겹침을 해소한다.
+        private void LateUpdate()
+        {
+            if (!_ultimate || !_ultimate.isActiveAndEnabled || !_partyHud) return;
+            var screen = (RectTransform)_canvas.rootCanvas.transform;
+            var rect = _ultimate.rectTransform;
+            float normalY = screen.rect.yMin + screen.rect.height * .275f;
+            float aboveRecovery = _partyHud.RecoveryTop(screen) + 24f + rect.rect.height * .5f;
+            rect.position = screen.TransformPoint(new Vector3(screen.rect.center.x, Mathf.Max(normalY, aboveRecovery)));
         }
 
         private void RefreshUltimateAvailability()
@@ -368,7 +407,27 @@ namespace UPlayGround.UI
             UPlayGround.Ability.Core.AbilitySlotViewState state = default;
             bool hasState = _abilityReader != null
                 && _abilityReader.TryGetPlayerSlotState(PlayerSkillSlot.Ultimate, out state);
-            _energyRail.SetAbilityState(hasState, state);
+            if (!_partyHud)
+            {
+                _energyRail.SetAbilityState(hasState, state);
+                return;
+            }
+            if (!_ultimate) return;
+            bool ready = hasState && state.IsReady && _playerActor.IsAlive() && !UIFaceStrip.Visible;
+            if (!ready)
+            {
+                _ultimate.gameObject.SetActive(false);
+                return;
+            }
+            _ultimate.color = _settings?.reduceHudMotion == true ? Color.black : Color.white;
+            if (_ultimate.gameObject.activeSelf) return;
+            _ultimate.gameObject.SetActive(true);
+            _ultimate.transform.DOKill();
+            _ultimate.transform.localScale = Vector3.one;
+            var theme = UIVisualThemeProvider.Current;
+            if (theme && _settings?.reduceHudMotion != true)
+                _ultimate.transform.DOScale(1f, theme.FocusDuration).From(.95f).SetEase(Ease.OutCubic)
+                    .SetUpdate(true).SetLink(_ultimate.gameObject);
         }
 
         /// <summary>스태미나 목표값과 정수 표시를 갱신한다.</summary>
@@ -691,6 +750,7 @@ namespace UPlayGround.UI
 
         private void RefreshCharacterIdentity()
         {
+            if (_levelText && !_levelText.transform.parent.gameObject.activeInHierarchy) return;
             var party = UISvc.Party;
             if (_playerActor == null || party?.PartyMemberDataSO == null
                 || _playerActor.CharacterType == CharacterActorType.None)
@@ -708,7 +768,7 @@ namespace UPlayGround.UI
             _displayedCharacterType = type;
             _displayedElement = element;
             _displayedLevel = level;
-            if (_energyRail != null) _energyRail.SetElementColor(UICombatElementDisplay.Color(element));
+            if (!_partyHud && _energyRail != null) _energyRail.SetElementColor(UICombatElementDisplay.Color(element));
             if (_levelText != null)
             {
                 _levelText.gameObject.SetActive(true);
@@ -737,7 +797,7 @@ namespace UPlayGround.UI
         private void ClearCharacterIdentity()
         {
             _hasCharacterIdentity = false;
-            if (_energyRail != null) _energyRail.SetElementColor(UICombatElementDisplay.Color(CombatElement.None));
+            if (!_partyHud && _energyRail != null) _energyRail.SetElementColor(UICombatElementDisplay.Color(CombatElement.None));
             if (_levelText != null) _levelText.gameObject.SetActive(false);
             if (_elementIcon != null) _elementIcon.gameObject.SetActive(false);
             if (_elementFrame != null) _elementFrame.gameObject.SetActive(false);

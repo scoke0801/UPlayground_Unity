@@ -13,7 +13,6 @@ namespace UPlayGround.UI
     /// </summary>
     public sealed class UIHudQuickSlotEntry : MonoBehaviour
     {
-        private const float SlotRadius = 64f;
         [SerializeField] private int _slotIndex;
         [SerializeField] private Image _slotBackground;
         [SerializeField] private Outline _rarityOutline;
@@ -42,23 +41,29 @@ namespace UPlayGround.UI
         private int _remainingSeconds;
         private bool _isHealing;
         private Image _hint;
+        private RawImage _disc;
+
+        internal void SetInk(Texture2D ink) => _disc.texture = ink;
         private float _feedbackUntil;
 
-        internal void PrepareLayout(Vector2 direction, float panelDiameter)
+        internal void PrepareLayout(int index, int count)
         {
-            // 키 안내와 수량도 슬롯과 같은 비율로 키운다.
-            const float layoutDiameter = 240f;
             var slot = (RectTransform)transform;
-            slot.localScale = Vector3.one * (panelDiameter / layoutDiameter);
-            slot.anchoredPosition = direction * (SlotRadius * slot.localScale.x);
+            slot.localScale = Vector3.one;
+            _disc = new GameObject("Ink", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            _disc.transform.SetParent(transform, false);
+            _disc.transform.SetAsFirstSibling();
+            _disc.rectTransform.sizeDelta = Vector2.one * 86;
+            _disc.raycastTarget = false;
+            slot.anchoredPosition = Vector2.right * ((index - (count - 1) * .5f) * 108);
             _slotBackground.enabled = false;
             _rarityOutline.enabled = false;
             _stateGroup.blocksRaycasts = false;
             _useButton.navigation = new Navigation { mode = Navigation.Mode.None };
-            _iconImage.rectTransform.sizeDelta = Vector2.one * 48f;
+            _iconImage.rectTransform.sizeDelta = Vector2.one * 62f;
             _hint = new GameObject("UseHint", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
             _hint.rectTransform.SetParent(_iconImage.transform.parent, false);
-            _hint.rectTransform.sizeDelta = Vector2.one * 58f;
+            _hint.rectTransform.sizeDelta = Vector2.one * 76f;
             _hint.raycastTarget = false;
             _hint.enabled = false;
             _countRoot.GetComponent<Image>().enabled = false;
@@ -89,21 +94,14 @@ namespace UPlayGround.UI
             _prompt.GetComponentInChildren<TMP_Text>(true).fontSizeMax = 19f;
         }
 
-        internal void LayoutPrompt(Vector2 direction, bool shared)
+        internal void LayoutPrompt()
         {
-            // 바깥쪽 키 안내와 겹치는 오른쪽·아래쪽 수량만 안쪽으로 옮긴다.
-            _badge.anchoredPosition = new Vector2(
-                !shared && direction == Vector2.right ? -19 : 19,
-                !shared && direction == Vector2.down ? 17 : -17);
-            _prompt.gameObject.SetActive(!shared || _slotIndex == 0);
-            if (!_prompt.gameObject.activeSelf) return;
-
+            _badge.anchoredPosition = new Vector2(28, -19);
             var key = (RectTransform)_prompt.transform;
-            key.sizeDelta = shared ? Vector2.one * 58f : new Vector2(62, 36);
-            key.anchoredPosition = shared
-                ? -direction * SlotRadius
-                : direction * 37f;
-            _prompt.SetModifierOnly(shared);
+            key.sizeDelta = new Vector2(62, 36);
+            key.anchoredPosition = Vector2.down * 47;
+            _prompt.gameObject.SetActive(true);
+            _prompt.EnableCompactPair();
         }
 
         private void Awake()
@@ -174,6 +172,7 @@ namespace UPlayGround.UI
                 _emptyMark.SetActive(!hasItem);
 
             _hasUsableCount = hasItem;
+            if (_disc) _disc.color = hasItem ? Color.white : new Color(.85f, .9f, 1, .61f);
             RefreshCooldown(inventory);
         }
 

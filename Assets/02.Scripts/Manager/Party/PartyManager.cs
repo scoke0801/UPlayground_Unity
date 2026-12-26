@@ -1648,20 +1648,8 @@ namespace UPlayGround.Manager
             _ultimateOrder.Add(ActiveCharacterType);
             _chainPhase = ChainPhase.Casting;
             _burstCenter = _subscribedCombat.FindUltimateTarget()?.position ?? _player.transform.position;
-            if (_ultimateOrder.Count >= 2) ShowChainLinkStrip();
-        }
-
-        private Sprite ChainFace(int slot) => slot < _ultimateOrder.Count
-            ? GetCharacterDefinition(_ultimateOrder[slot])?.ultimateFaceSprite : null;
-
-        // 합류한 동료의 단독 초상 대신 앞선 얼굴 옆에 새 얼굴을 붙인다. 띠가 보이는 동안 단독 요청은 무시된다.
-        private void ShowChainLinkStrip()
-        {
-            var rules = _config.companions;
-            int count = _ultimateOrder.Count;
-            _chainStripToken = Svc.FaceStrip?.Show(new FaceStripRequest(ChainFace(0), rules.jointAccent,
-                rules.jointEntry, rules.linkStripHold, rules.jointExit, rules.jointEntry, 0f, rules.jointFlash,
-                ChainFace(1), ChainFace(2), ChainFace(3), count - 1)) ?? 0;
+            var caster = GetCharacterDefinition(ActiveCharacterType);
+            _chainStripToken = Svc.FaceStrip?.Show(new FaceStripRequest(caster, _ultimateOrder.Count, _config.companions)) ?? 0;
         }
 
         private void OnUltimateEnded(bool completed)
@@ -1692,6 +1680,7 @@ namespace UPlayGround.Manager
             if (_player)
             {
                 _player.UltimateWindowRemaining = 0f;
+                _player.UltimateWindowCount = 0;
                 _player.UltimateChainNextFace = null;
             }
             _followupPressed = false;
@@ -1706,7 +1695,7 @@ namespace UPlayGround.Manager
         private void ResetUltimateChain()
         {
             CloseUltimateWindow();
-            // 폭발 전에 끊긴 마무리는 얼굴만 남지 않도록 띠를 거둔다.
+            if (_chainPhase != ChainPhase.Finale) Svc.FaceStrip?.Hide(_chainStripToken);
             if (_chainPhase == ChainPhase.Finale) CancelChainFinale();
             ReleaseFinaleSlow();
             _chainStripToken = 0;
@@ -1797,24 +1786,12 @@ namespace UPlayGround.Manager
             while (_finaleStrikes < _ultimateOrder.Count
                    && _finaleClock >= _finaleLead + _finaleStrikes * rules.finaleStrikeInterval)
             {
-                if (_finaleStrikes == 0) ShowChainFinaleStrip(rules);
                 SpawnFinaleStrike(rules, _finaleStrikes++);
             }
 
             float blastTime = FinaleBlastTime(rules);
             if (!_finaleBlasted && _finaleClock >= blastTime) DetonateChainFinale(rules);
             if (_finaleBlasted && _finaleClock >= blastTime + rules.finaleRecover) FinishUltimateChain(false);
-        }
-
-        // 얼굴이 일격과 같은 박자로 들어오고, 모두 모인 띠의 섬광이 폭발과 겹치도록 유지 시간을 맞춘다.
-        private void ShowChainFinaleStrip(PartyConfigSO.CompanionSettings rules)
-        {
-            float entry = Mathf.Max(rules.jointEntry, rules.finaleStrikeInterval);
-            float flash = Mathf.Max(rules.jointFlash, .01f);
-            float hold = Mathf.Max(flash, rules.finaleBlastDelay + flash - entry);
-            _chainStripToken = Svc.FaceStrip?.Show(new FaceStripRequest(ChainFace(0), rules.jointAccent,
-                entry, hold, rules.jointExit, rules.finaleStrikeInterval, 0f, flash,
-                ChainFace(1), ChainFace(2), ChainFace(3))) ?? 0;
         }
 
         private float FinaleViewHeight(UnityEngine.Camera lens)
@@ -1849,6 +1826,7 @@ namespace UPlayGround.Manager
         private void DetonateChainFinale(PartyConfigSO.CompanionSettings rules)
         {
             _finaleBlasted = true;
+            _chainStripToken = Svc.FaceStrip?.Show(new FaceStripRequest(null, _ultimateOrder.Count, rules, finale: true)) ?? 0;
             ReleaseFinaleSlow();
             float scale = rules.FinaleScale(FinaleViewHeight(CameraManager.Instance?.GetMainCamera()), true);
             SpawnFinaleVfx(rules.finaleBlastVfx, _burstCenter, Quaternion.identity, rules.finaleVfxLifetime, null, scale);
@@ -1925,6 +1903,7 @@ namespace UPlayGround.Manager
                 _chainSlow = GameTimeManager.Instance.Request(rules.chainTimeScale);
                 _player.UltimateChainNextFace = GetCharacterDefinition(next)?.ultimateFaceSprite;
                 _player.UltimateWindowRemaining = 1f;
+                _player.UltimateWindowCount = _ultimateOrder.Count;
                 return;
             }
             if (!_followupPressed)

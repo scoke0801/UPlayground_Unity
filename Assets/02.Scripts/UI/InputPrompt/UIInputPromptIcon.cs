@@ -69,6 +69,25 @@ namespace UPlayGround.UI.InputPrompt
         private IInputService _inputManager;
         private string _sharedModifier;
         private bool _showModifierOnly;
+        private Image _leftKey, _rightKey;
+        private bool _compactPair;
+
+        internal void EnableCompactPair()
+        {
+            _compactPair = true;
+            Refresh();
+        }
+
+        private Image AddKey(float offset)
+        {
+            var key = new GameObject("Key", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            key.transform.SetParent(transform, false);
+            key.rectTransform.anchoredPosition = Vector2.right * offset;
+            key.rectTransform.sizeDelta = Vector2.one * 34;
+            key.preserveAspect = true;
+            key.raycastTarget = false;
+            return key;
+        }
         private readonly List<UIInputPromptGlyphItem> _comboPool = new();
         public bool IsVisible { get; private set; }
 
@@ -148,6 +167,7 @@ namespace UPlayGround.UI.InputPrompt
                 _sharedModifier == null ? null : _inputManager.GetAction(_mapName, _sharedModifier));
             bool matchesDevice = _deviceFilter.Matches(device);
             bool visible = matchesDevice && (result.IsValid || !_hideWhenUnbound);
+            if (_leftKey) _leftKey.enabled = _rightKey.enabled = false;
             SetVisible(visible);
             if (!visible)
                 return;
@@ -155,6 +175,20 @@ namespace UPlayGround.UI.InputPrompt
             bool canRenderCombo = result.Count > 1 && _comboContainer != null && _comboItemTemplate != null;
             if (_showModifierOnly && result.Count == 2)
                 RenderSingle(result.Primary);
+            else if (_compactPair && result.Count == 2 && result.Parts[0].HasSprite && result.Parts[1].HasSprite)
+            {
+                if (!_leftKey)
+                {
+                    _leftKey = AddKey(-21);
+                    _rightKey = AddKey(21);
+                }
+                if (_iconImage) _iconImage.enabled = false;
+                if (_comboContainer) _comboContainer.gameObject.SetActive(false);
+                if (_fallbackLabel) _fallbackLabel.enabled = false;
+                _leftKey.sprite = result.Parts[0].Sprite;
+                _rightKey.sprite = result.Parts[1].Sprite;
+                _leftKey.enabled = _rightKey.enabled = true;
+            }
             else if (canRenderCombo)
                 RenderCombo(result.Parts);
             else if (result.Count > 1 && _fallbackLabel != null)

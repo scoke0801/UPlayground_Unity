@@ -38,7 +38,7 @@ namespace UPlayGround.Data.Event
             Sprite sprite = Svc.Party?.GetCharacterDefinition(player.CharacterType)?.ultimateFaceSprite;
             if (sprite == null || !Services.TryGet(out IFaceStripPresenter presenter)) return;
             long token = presenter.Show(new FaceStripRequest(sprite, accentColor, inDuration, hold,
-                outDuration, faceDelay, breathScale, flashDuration));
+                outDuration, faceDelay, breathScale, flashDuration, caster: Svc.Party?.GetCharacterDefinition(player.CharacterType)));
             _activePanels[target.GetInstanceID()] = new ActivePanel { Presenter = presenter, Token = token };
         }
 

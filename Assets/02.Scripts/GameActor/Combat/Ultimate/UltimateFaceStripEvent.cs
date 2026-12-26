@@ -34,7 +34,7 @@ namespace UPlayGround.Data
             Color accent = useAccentOverride ? accentOverride
                 : (context.Asset?.weaponProfile != null ? context.Asset.weaponProfile.accentColor : Color.white);
             context.ShowFaceStrip(Svc.FaceStrip, new FaceStripRequest(face, accent,
-                inDuration, hold, outDuration, faceDelay, breathScale, flashDuration));
+                inDuration, hold, outDuration, faceDelay, breathScale, flashDuration, caster: Svc.Party?.GetCharacterDefinition(context.Caster.CharacterType)));
         }
 
         // 실시간 퇴장과 전투 시간축의 Complete를 묶지 않는다. 실행 종료는 context가 정리한다.

@@ -1,5 +1,9 @@
 
 using UnityEngine;
+using TMPro;
+using UPlayGround.Combat;
+using UPlayGround.Data.EnumType;
+using UPlayGround.Data.Sound;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UPlayGround;
@@ -39,6 +43,234 @@ namespace UPlayGround.UI
         private PlayerCombat _playerCombat;
 
         private UI_HUD_PlayerInfo _hudPlayerInfo;
+        [SerializeField] private Texture2D _partyInk, _disc;
+        [SerializeField] private DamageFloaterConfigSO _feedback;
+        [SerializeField] private TMP_FontAsset _scoreFont;
+        [SerializeField] private Texture2D _partyBrush;
+        [SerializeField] private Material _ultimateInk;
+        private RectTransform _readout;
+        private CanvasGroup _scoreVisibility;
+        private TextMeshProUGUI _hits, _total, _grade;
+        private RawImage _window;
+        private int _count, _repeat, _shownScore = -1;
+        private float _damage, _remaining, _idle, _score;
+        private string _lastAttack;
+        private MonsterActor _boss;
+        private static readonly string[] RankFormats = { "C  <size=85%>{0}점", "B  <size=85%>{0}점", "A  <size=85%>{0}점", "S  <size=85%>{0}점" };
+        private int Rank => Mathf.Min(3, Mathf.FloorToInt(_score / _feedback.rankStep));
+        private bool Hidden => UISvc.Settings?.Data?.hideCombatScore == true;
+
+        private TextMeshProUGUI AddLine(string id, float y, float size)
+        {
+            var line = new GameObject(id, typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+            line.transform.SetParent(_readout, false);
+            if (_scoreFont) line.font = _scoreFont;
+            line.rectTransform.anchorMin = line.rectTransform.anchorMax = new Vector2(1, .5f);
+            line.rectTransform.pivot = new Vector2(1, .5f);
+            line.rectTransform.sizeDelta = new Vector2(276, size * 1.35f);
+            line.rectTransform.anchoredPosition = new Vector2(0, y);
+            line.fontSize = size;
+            line.alignment = TextAlignmentOptions.MidlineRight;
+            line.textWrappingMode = TextWrappingModes.NoWrap;
+            line.enableAutoSizing = true;
+            line.fontSizeMax = size;
+            line.fontSizeMin = size * .56f;
+            line.color = new Color(.98f, .97f, .93f);
+            line.raycastTarget = false;
+            var shadow = line.gameObject.AddComponent<Shadow>();
+            shadow.effectColor = new Color(.04f, .045f, .04f, .85f);
+            shadow.effectDistance = new Vector2(1, -2);
+            return line;
+        }
+
+        private void PrepareScore()
+        {
+            if (_readout) return;
+            _readout = new GameObject("CombatScore", typeof(RectTransform)).GetComponent<RectTransform>();
+            _readout.SetParent(transform, false);
+            _readout.anchorMin = _readout.anchorMax = new Vector2(1, .7f);
+            _readout.pivot = new Vector2(1, .5f);
+            _readout.sizeDelta = new Vector2(276, 144);
+            _readout.anchoredPosition = new Vector2(-76, 0);
+            _scoreVisibility = _readout.gameObject.AddComponent<CanvasGroup>();
+            _scoreVisibility.blocksRaycasts = false;
+            _hits = AddLine("Hits", 35, 58);
+            _total = AddLine("Damage", -16, 29);
+            _grade = AddLine("Rank", -57, 22);
+            _grade.color = new Color(.9f, .9f, .85f, .88f);
+            _window = new GameObject("Window", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            var bar = _window.rectTransform;
+            bar.SetParent(_readout, false);
+            bar.anchorMin = bar.anchorMax = bar.pivot = new Vector2(1, .5f);
+            bar.anchoredPosition = new Vector2(0, -39);
+            _window.texture = _partyBrush;
+            _window.uvRect = new Rect(0, .36f, 1, .28f);
+            _window.color = new Color(.82f, .89f, .83f, .7f);
+            _window.raycastTarget = false;
+            _readout.gameObject.SetActive(false);
+        }
+
+        private void ClearScore()
+        {
+            _boss = null;
+            _lastAttack = null;
+            _damage = _score = _idle = _remaining = 0;
+            _count = _repeat = 0;
+            _shownScore = -1;
+            if (_readout) _readout.gameObject.SetActive(false);
+        }
+
+        private void Award(float points)
+        {
+            int previous = Rank;
+            _score = Mathf.Min(_feedback.rankStep * 4 - 1, _score + points);
+            _idle = 0;
+            if (Rank <= previous) return;
+            if (!Hidden) Svc.Sound?.PlayUi(GameSoundKey.LevelUp);
+        }
+
+        private void Observe(CombatResult result)
+        {
+            var active = UISvc.Party?.ActiveCharacter;
+            if (!active || !_feedback) return;
+            bool damage = result.DamageApplied && result.FinalDamage > 0;
+            if (result.Victim == active)
+            {
+                if (damage)
+                {
+                    _remaining = Mathf.Min(_remaining, _feedback.hurtWindow);
+                    _score = Mathf.Max(0, _score - _feedback.rankStep);
+                }
+                else if (result.DefenseOutcome is DefenseOutcome.PerfectGuard or DefenseOutcome.PerfectDodge)
+                    Award(_feedback.defensePoints);
+                return;
+            }
+            if (!damage || result.Victim is not MonsterActor monster ||
+                (result.Attacker != active && result.Attacker is not CompanionActor)) return;
+            if (monster.Grade == MonsterActorGrade.Boss) _boss = monster;
+            _count++;
+            _damage += result.FinalDamage;
+            _remaining = _feedback.comboWindow;
+            _hits.SetText("{0}<size=44%> 연타</size>", _count);
+            _total.SetText("<size=78%>누적 피해</size>  {0}", Mathf.Round(_damage));
+            if (result.Attacker != active) return;
+
+            _idle = 0;
+            var hit = result.Hit;
+            int points = 0;
+            if (hit.RouteFinish || hit.AttackKind == AttackKind.FinishAttack) points += _feedback.finishPoints;
+            if (hit.PreciseInput) points += _feedback.precisePoints;
+            if (result.ReactionState == CombatReactionState.Airborne || hit.AttackKind == AttackKind.JumpAttack
+                || hit.WasAirborne) points += _feedback.airPoints;
+            if (hit.JumpFinish || hit.AirborneSlamSpeed > 0) points += _feedback.slamPoints;
+            if (hit.IsCounterAttack) points += _feedback.counterPoints;
+            if (hit.SwapAttack) points += _feedback.swapPoints;
+            if (hit.IsSpecialBreak || result.DefenseOutcome == DefenseOutcome.GuardBreak ||
+                (result.Resources.BreakDelta < 0 && monster.BreakGauge?.IsExposed == true)) points += _feedback.breakPoints;
+
+            string key = string.IsNullOrEmpty(hit.AbilityId) ? hit.MotionKey : hit.AbilityId;
+            var factors = _feedback.repeatFactors;
+            if (factors == null || factors.Length == 0)
+            {
+                Award(points);
+                return;
+            }
+            _repeat = _lastAttack != null && _lastAttack == key ? Mathf.Min(_repeat + 1, factors.Length - 1) : 0;
+            _lastAttack = key;
+            Award(points * factors[_repeat]);
+        }
+
+        private TextMeshProUGUI _chainCount;
+        private RectTransform _chainTime;
+        private int _shownChain;
+
+        private void RefreshChainWindow()
+        {
+            int count = IsVisible && _playerActor && _playerActor.UltimateWindowRemaining > 0
+                ? _playerActor.UltimateWindowCount : 0;
+            if (count == 0)
+            {
+                if (_shownChain != 0) _chainCount.gameObject.SetActive(false);
+                _shownChain = 0;
+                return;
+            }
+            if (!_chainCount)
+            {
+                _chainCount = new GameObject("UltimateChain", typeof(RectTransform), typeof(TextMeshProUGUI))
+                    .GetComponent<TextMeshProUGUI>();
+                var rect = _chainCount.rectTransform;
+                rect.SetParent(transform, false);
+                rect.anchorMin = rect.anchorMax = new Vector2(.22f, .7f);
+                rect.pivot = new Vector2(.5f, 1);
+                rect.sizeDelta = new Vector2(288, 142);
+                _chainCount.raycastTarget = false;
+                _chainCount.fontSize = 82;
+                _chainCount.alignment = TextAlignmentOptions.Center;
+                _chainCount.outlineWidth = .2f;
+                var track = AddBar(rect, new Color(0, 0, 0, .65f));
+                _chainTime = AddBar(track, new Color32(255, 211, 107, 255));
+            }
+            if (_shownChain != count)
+            {
+                _shownChain = count;
+                _chainCount.gameObject.SetActive(true);
+                _chainCount.SetText("<size=32%>오의 연쇄</size>\n<color=#FFE9A8>{0}</color>", count);
+            }
+            _chainTime.localScale = new Vector3(Mathf.Clamp01(_playerActor.UltimateWindowRemaining), 1, 1);
+
+            static RectTransform AddBar(RectTransform parent, Color color)
+            {
+                var image = new GameObject("Bar", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                image.raycastTarget = false;
+                image.color = color;
+                var bar = image.rectTransform;
+                bar.SetParent(parent, false);
+                bar.anchorMin = bar.pivot = Vector2.zero;
+                bar.anchorMax = Vector2.right;
+                bar.sizeDelta = new Vector2(0, 8);
+                bar.anchoredPosition = Vector2.zero;
+                return bar;
+            }
+        }
+
+        protected override void Update()
+        {
+            base.Update();
+            RefreshChainWindow();
+            if (!IsVisible || !_feedback || !_readout) return;
+            float dt = Time.deltaTime;
+            if (UIFaceStrip.Visible || (_boss && _boss.IsAlive() && !_boss.CanTakeDamage())) dt = 0;
+            _remaining -= dt;
+            if (_remaining <= 0 && _count > 0)
+            {
+                _count = 0;
+                _damage = 0;
+                _lastAttack = null;
+            }
+            _idle += dt;
+            if (_idle > _feedback.scoreGrace) _score = Mathf.Max(0, _score - dt * _feedback.decayPerSecond);
+            bool show = (_count > 0 || _score >= 1) && !Hidden && !UIFaceStrip.Visible;
+            if (_readout.gameObject.activeSelf != show) _readout.gameObject.SetActive(show);
+            if (!show) return;
+
+            _hits.enabled = _total.enabled = _window.enabled = _count > 0;
+            _grade.enabled = _score >= 1;
+            _readout.localScale = Vector3.one * (_boss && _boss.IsAlive() ? 1f : .9f);
+            float fraction = Mathf.Clamp01(_remaining / _feedback.comboWindow);
+            _window.rectTransform.sizeDelta = new Vector2(158 * fraction, 3);
+            _scoreVisibility.alpha = _score >= 1 || UISvc.Settings?.Data?.reduceHudMotion == true
+                ? 1 : Mathf.Clamp01(_remaining / .22f);
+            int score = Mathf.FloorToInt(_score);
+            if (score == _shownScore) return;
+            _shownScore = score;
+            _grade.SetText(RankFormats[Rank], score);
+        }
+
+        protected override void OnDispose()
+        {
+            CombatLogRecorder.ResultObserved -= Observe;
+            base.OnDispose();
+        }
         private UI_HUD_Party _hudParty;
         private UI_HUD_Quest _hudQuest;
         private UI_HUD_Skill _hudSkill;
@@ -67,8 +299,15 @@ namespace UPlayGround.UI
             _hudSkill = UIMgr.ShowUI(UIKeyType.HudSkill)?.GetComponent<UI_HUD_Skill>();
 
             var quickSlot = UIMgr.ShowUI(UIKeyType.HudQuickSlot)?.GetComponent<UI_HUD_QuickSlot>();
-            if (quickSlot != null && _hudSkill != null)
-                quickSlot.AlignWithCombatHud((RectTransform)_hudSkill.transform);
+            quickSlot?.SetInk(_disc);
+            _hudParty?.SetStatusArt(_partyInk, _disc, _partyBrush, _hudPlayerInfo?.EnergyRailTemplate);
+            _hudPlayerInfo?.BindPartyRail(_hudParty, _partyBrush, _ultimateInk);
+            if (_feedback)
+            {
+                PrepareScore();
+                CombatLogRecorder.ResultObserved -= Observe;
+                CombatLogRecorder.ResultObserved += Observe;
+            }
 
             if (UIMgr.GetUIPrefabEntry(UIKeyType.Notification.ToKey()) != null)
             {
@@ -107,6 +346,8 @@ namespace UPlayGround.UI
 
         protected override void OnHide()
         {
+            CombatLogRecorder.ResultObserved -= Observe;
+            ClearScore();
             SetGuideHint(null);
             var uiManager = UIMgr;
             if (uiManager != null)

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_Name: UltimateInk
+  m_Shader: {fileID: 4800000, guid: bd73c6344d9c4f5ba2fd9bb40756ad91, type: 3}
+  m_CustomRenderQueue: -1
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs: []
+    m_Ints: []
+    m_Floats:
+    - _Speed: 0.23
+    m_Colors:
+    - _Ink: {r: 0.035, g: 0.086, b: 0.1, a: 0.87}
+    - _Light: {r: 0.24, g: 0.7, b: 0.63, a: 0.24}

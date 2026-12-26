@@ -40,16 +40,21 @@ namespace UPlayGround.Data.Party
             [Min(0f)] public float burstRadius;
             [Tooltip("완주 인원 2·3·4명 순서의 마무리 공격력 배율")]
             public Vector3 burstMultipliers;
+            [Tooltip("완주 인원 2·3·4명 순서의 연계 궁극기 이름")]
+            public string[] finaleNames = new string[3];
 
             public float BurstMultiplier(int completed) =>
                 completed is >= 2 and <= 4 ? Mathf.Max(0f, burstMultipliers[completed - 2]) : 0f;
 
-            public Color jointAccent;
-            [Min(0)] public float jointEntry;
-            [Min(0)] public float jointExit;
-            [Min(0)] public float jointFlash;
-            [Tooltip("연쇄에 합류할 때 쌓인 초상 띠를 유지하는 실시간 초")]
-            [Min(0)] public float linkStripHold;
+            [Header("오의 컷인과 마무리 배너 (실시간 초)")]
+            [Min(0)] public float cutInDuration = 1.35f;
+            [Min(0)] public float linkDuration = 1.5f;
+            [Min(0)] public float bandEntry = .3f;
+            [Min(0)] public float captionDelay = .12f;
+            [Min(0)] public float captionEntry = .5f;
+            [Min(0)] public float bannerEntry = .28f;
+            [Min(0)] public float bannerDuration = 1.9f;
+            [Min(0)] public float bannerFlash = .6f;
 
             [Header("연쇄 합동 마무리 (실시간 초)")]
             [Tooltip("마지막 시전이 끝난 뒤 첫 일격까지")]

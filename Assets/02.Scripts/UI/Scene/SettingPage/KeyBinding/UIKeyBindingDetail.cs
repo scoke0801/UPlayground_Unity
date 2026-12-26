@@ -25,9 +25,6 @@ namespace UPlayGround.UI
         private static readonly Color CaptureActive = new(0.13f, 0.24f, 0.42f, 1f);
 
         private UIVisualThemeSO _theme;
-        private Color CaptureColor(bool active) => _theme != null
-            ? (active ? _theme.SurfaceRaised : _theme.Surface)
-            : (active ? CaptureActive : CaptureIdle);
 
         private TextMeshProUGUI _title;
         private TextMeshProUGUI _description;
@@ -55,12 +52,11 @@ namespace UPlayGround.UI
             _onRequestCapture = onRequestCapture;
             _onConflictDecision = onConflictDecision;
 
-            Image panelImage = UGuiFactory.AddImage(gameObject, PanelBg);
-            if (_theme != null) UGuiFactory.ApplyFrame(panelImage, _theme.PanelFrame, _theme.Panel);
+            if (_theme == null) UGuiFactory.AddImage(gameObject, PanelBg);
             VerticalLayoutGroup root = UGuiFactory.AddVLG(gameObject, spacing: 18f, padding: 32);
             root.childForceExpandHeight = false;
 
-            _title = UGuiFactory.MakeText(transform, "—", 34f, TextMain,
+            _title = UGuiFactory.MakeText(transform, "—", 34f, _theme != null ? _theme.Focus : TextMain,
                 TextAlignmentOptions.Left, FontStyles.Bold);
             UGuiFactory.SetSize(_title.gameObject, minH: 48f, prefH: 48f, flexH: 0f);
 
@@ -84,14 +80,14 @@ namespace UPlayGround.UI
         private void BuildCurrentBindingSection(Transform parent)
         {
             TextMeshProUGUI header = UGuiFactory.MakeText(
-                parent, "현재 바인딩", 21f, TextMain,
+                parent, "현재 키 설정", 22f, TextMain,
                 TextAlignmentOptions.Left, FontStyles.Bold);
             UGuiFactory.SetSize(header.gameObject, minH: 34f, prefH: 34f, flexH: 0f);
 
             RectTransform row = UGuiFactory.NewRect("BindingRow", parent);
             HorizontalLayoutGroup layout = UGuiFactory.AddHLG(row.gameObject, spacing: 10f, padding: 0, forceExpandWidth: true);
             layout.childAlignment = TextAnchor.UpperCenter;
-            UGuiFactory.SetSize(row.gameObject, minH: 212f, prefH: 212f, flexH: 0f);
+            UGuiFactory.SetSize(row.gameObject, minH: 264f, prefH: 264f, flexH: 0f);
 
             _keyboardStrip = BuildDeviceBox(
                 row, "키보드 / 마우스", InputBindingDeviceGroup.KeyboardMouse, out _keyboardSecondary);
@@ -111,30 +107,32 @@ namespace UPlayGround.UI
         {
             RectTransform box = UGuiFactory.NewRect("DeviceBox_" + deviceGroup, parent);
             Image boxImage = UGuiFactory.AddImage(box.gameObject, BoxBg);
-            if (_theme != null) UGuiFactory.ApplyFrame(boxImage, _theme.CardFrame, _theme.Surface);
+            if (_theme != null) UGuiFactory.ApplyFrame(boxImage, _theme.CardFrame, Color.white);
             VerticalLayoutGroup layout = UGuiFactory.AddVLG(box.gameObject, spacing: 8f, padding: 16);
             layout.childAlignment = TextAnchor.UpperCenter;
             layout.childForceExpandHeight = false;
             UGuiFactory.SetSize(
-                box.gameObject, flexW: 1f, minH: 212f, prefH: 212f, flexH: 0f);
+                box.gameObject, minW: 0f, prefW: 0f, flexW: 1f);
 
             TextMeshProUGUI captionLabel = UGuiFactory.MakeText(
-                box, caption, 17f, TextSub, TextAlignmentOptions.Center);
+                box, caption, 20f, TextMain, TextAlignmentOptions.Center);
             UGuiFactory.SetSize(captionLabel.gameObject, minH: 24f, prefH: 24f, flexH: 0f);
 
             RectTransform primaryRow = UGuiFactory.NewRect("Primary", box);
             var strip = primaryRow.gameObject.AddComponent<UIKeyCapStrip>();
-            UGuiFactory.SetSize(primaryRow.gameObject, minH: 52f, prefH: 52f, flexH: 0f);
+            UGuiFactory.SetSize(primaryRow.gameObject, minH: 68f, prefH: 68f, flexH: 0f);
 
             Button primaryButton = UGuiFactory.MakeButton(
-                box, "이 장치 키 변경", 16f, CaptureIdle, _theme != null ? _theme.Focus : Accent, out _, _theme);
-            UGuiFactory.SetSize(primaryButton.gameObject, minH: 36f, prefH: 36f, flexH: 0f);
+                box, "기본 키 변경", 20f, CaptureIdle, TextMain, out _, _theme);
+            if (_theme != null) UGuiFactory.ApplyFrame(primaryButton.image, _theme.TabFocusFrame, Color.white);
+            UGuiFactory.SetSize(primaryButton.gameObject, minH: 56f, prefH: 56f, flexH: 0f);
             primaryButton.onClick.AddListener(() =>
                 _onRequestCapture?.Invoke(deviceGroup, InputBindingSlot.Primary));
 
             Button secondaryButton = UGuiFactory.MakeButton(
-                box, "보조: -", 15f, CaptureIdle, TextSub, out secondaryLabel, _theme);
-            UGuiFactory.SetSize(secondaryButton.gameObject, minH: 30f, prefH: 30f, flexH: 0f);
+                box, "보조 키 추가", 19f, CaptureIdle, TextMain, out secondaryLabel, _theme);
+            if (_theme != null) secondaryButton.image.color = Color.white;
+            UGuiFactory.SetSize(secondaryButton.gameObject, minH: 52f, prefH: 52f, flexH: 0f);
             secondaryButton.onClick.AddListener(() =>
                 _onRequestCapture?.Invoke(deviceGroup, InputBindingSlot.Secondary));
 
@@ -149,12 +147,13 @@ namespace UPlayGround.UI
             UGuiFactory.SetSize(header.gameObject, minH: 34f, prefH: 34f, flexH: 0f);
 
             _captureText = UGuiFactory.MakeText(
-                parent, "변경할 키나 버튼을 입력하세요.", 18f, TextSub);
+                parent, "위에서 바꿀 키를 선택하세요.", 20f, TextMain);
             UGuiFactory.SetSize(_captureText.gameObject, minH: 28f, prefH: 28f, flexH: 0f);
 
             RectTransform box = UGuiFactory.NewRect("CaptureBox", parent);
             _captureBox = UGuiFactory.AddImage(box.gameObject, CaptureIdle);
-            if (_theme != null) UGuiFactory.ApplyFrame(_captureBox, _theme.CardFrame, _theme.Surface);
+            if (_theme != null) UGuiFactory.ApplyFrame(_captureBox, _theme.CardFrame, Color.white);
+            box.gameObject.SetActive(false);
             UGuiFactory.SetSize(box.gameObject, minH: 60f, prefH: 60f, flexH: 0f);
 
             TextMeshProUGUI boxText = UGuiFactory.MakeText(
@@ -168,9 +167,9 @@ namespace UPlayGround.UI
 
             TextMeshProUGUI hints = UGuiFactory.MakeText(
                 parent,
-                "길게 누르기: Esc / 게임패드 B 취소     Backspace / Delete 제거",
-                16f, TextSub);
-            UGuiFactory.SetSize(hints.gameObject, minH: 28f, prefH: 28f, flexH: 0f);
+                "Esc 또는 게임패드 B를 길게 누르면 취소합니다.\nBackspace 또는 Delete로 키를 지울 수 있습니다.",
+                18f, TextSub);
+            UGuiFactory.SetSize(hints.gameObject, minH: 62f, prefH: 62f, flexH: 0f);
 
             BuildConflictActions(parent);
         }
@@ -189,6 +188,11 @@ namespace UPlayGround.UI
 
             Button cancel = UGuiFactory.MakeButton(
                 row, "취소", 17f, CaptureIdle, TextSub, out _, _theme);
+            if (_theme != null)
+            {
+                UGuiFactory.ApplyFrame(_replaceButton.image, _theme.TabFocusFrame, Color.white);
+                cancel.image.color = Color.white;
+            }
             cancel.onClick.AddListener(() => _onConflictDecision?.Invoke(false));
 
             _conflictActions.SetActive(false);
@@ -199,7 +203,7 @@ namespace UPlayGround.UI
         {
             if (selection == null)
             {
-                if (_title != null) _title.text = "액션을 선택하세요";
+                if (_title != null) _title.text = "동작을 선택하세요";
                 if (_description != null) _description.text = "목록에서 항목을 고르면 상세 정보가 표시됩니다.";
                 if (_body != null) _body.SetActive(false);
                 return;
@@ -214,13 +218,14 @@ namespace UPlayGround.UI
             ApplyStrip(_gamepadStrip, value.GamepadParts, value.GamepadDisplay);
 
             if (_keyboardSecondary != null)
-                _keyboardSecondary.text = $"보조: {Or(value.KeyboardSecondaryDisplay)}";
+                _keyboardSecondary.text = SecondaryLabel(value.KeyboardSecondaryDisplay);
             if (_gamepadSecondary != null)
-                _gamepadSecondary.text = $"보조: {Or(value.GamepadSecondaryDisplay)}";
+                _gamepadSecondary.text = SecondaryLabel(value.GamepadSecondaryDisplay);
         }
 
-        private static string Or(string display) =>
-            string.IsNullOrWhiteSpace(display) || display == "미지정" ? "-" : display;
+        private static string SecondaryLabel(string display) =>
+            string.IsNullOrWhiteSpace(display) || display == "미지정" || display == "-"
+                ? "보조 키 추가" : $"보조 키  {display}";
 
         private static void ApplyStrip(
             UIKeyCapStrip strip,
@@ -243,21 +248,21 @@ namespace UPlayGround.UI
                 _conflictActions.SetActive(false);
 
             if (_captureBox != null)
-                _captureBox.color = CaptureColor(active);
+                _captureBox.gameObject.SetActive(active || !string.IsNullOrWhiteSpace(firstControlDisplay));
 
             if (_captureText != null)
             {
                 _captureText.text = active
                     ? (string.IsNullOrWhiteSpace(message) ? "입력을 기다리는 중…" : message)
                     : (string.IsNullOrWhiteSpace(message)
-                        ? "변경할 키나 버튼을 입력하세요."
+                        ? "위에서 바꿀 키를 선택하세요."
                         : message);
             }
 
             if (_captureHint != null)
             {
                 _captureHint.text = string.IsNullOrWhiteSpace(firstControlDisplay)
-                    ? string.Empty
+                    ? "입력 대기 중…"
                     : active
                         ? $"{firstControlDisplay} + …"
                         : firstControlDisplay;
@@ -275,7 +280,7 @@ namespace UPlayGround.UI
             if (_captureHint != null)
                 _captureHint.text = string.Empty;
             if (_captureBox != null)
-                _captureBox.color = CaptureColor(false);
+                _captureBox.gameObject.SetActive(false);
 
             if (_conflictActions != null)
                 _conflictActions.SetActive(true);

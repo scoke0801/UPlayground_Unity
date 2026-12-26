@@ -811,7 +811,7 @@ namespace UPlayGround.UI.InputPrompt
             {
                 slot.SetPresentationIcon(presentation.Icon);
                 if (PlayerSkillLayout.EquippedIndex((PlayerSkillSlot)slot.GaugeSlot) >= 0)
-                    slot.SetDefaultLabel(presentation.DisplayName);
+                    slot.SetDefaultLabel(string.Empty);
             }
             else if (PlayerSkillLayout.EquippedIndex((PlayerSkillSlot)slot.GaugeSlot) >= 0)
             {

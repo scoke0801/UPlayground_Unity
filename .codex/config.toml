@@ -6,3 +6,8 @@ tool_timeout_sec = 120
 
 [mcp_servers.unityMCP.env]
 UNITY_MCP_DISABLE_TELEMETRY = '1'
+
+[mcp_servers.agent_bridge]
+command = "node"
+args = ["Tools/AgentBridge/server.cjs", "codex"]
+tool_timeout_sec = 120

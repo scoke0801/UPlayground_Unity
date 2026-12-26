@@ -220,7 +220,12 @@ namespace UPlayGround.Components.LivingWorld
             }
             if (take)
             {
-                if (!step.point.TryTakeSceneProp(routine, routine._reservation, routine.PropSocket)) return false;
+                if (!step.point.TryTakeSceneProp(routine, routine._reservation, routine.PropSocket))
+                {
+                    routine.CancelRoutine();
+                    routine.BlockReason = "도구를 손에 인계할 수 없음";
+                    return false;
+                }
                 routine._borrowedWorkPoint = step.point;
                 return true;
             }
@@ -559,9 +564,37 @@ namespace UPlayGround.Components.LivingWorld
                 _brain.BeginIdleLook(Quaternion.LookRotation(direction.normalized));
         }
 
+        private bool _requiresTransfer;
+
+        private static bool HasTransfer(MotionSetAsset asset, bool take)
+        {
+            var set = asset != null ? asset.motionSet : null;
+            if (set == null) return false;
+            if (set.globalEvents != null)
+                foreach (var entry in set.globalEvents)
+                    if (entry is Data.Event.NpcWorkPropEvent e && e.take == take) return true;
+            if (set.motions == null) return false;
+            foreach (var motion in set.motions)
+            {
+                if (motion?.events == null) continue;
+                foreach (var entry in motion.events)
+                    if (entry is Data.Event.NpcWorkPropEvent e && e.take == take) return true;
+            }
+            return false;
+        }
+
         private bool TryReserve(Step step)
         {
             if (step?.point == null || step.isContentPending || step.point.MapId != _mapId || step.waypoints == null) return false;
+            // 실물 인계 모션은 시작과 정리 양쪽이 준비돼야 한다. 대피는 휴식 동작을 쓴다.
+            var motion = ReferenceEquals(step, _shelter) ? _rest.point.Motion : step.point.Motion;
+            bool take = HasTransfer(motion, true);
+            if (take != HasTransfer(step.endMotion, false) || take != step.point.HasSceneProp
+                || take && !step.point.ScenePropAvailable)
+            {
+                BlockReason = "현장 도구 또는 집기·반환 동작 누락";
+                return false;
+            }
             if (_borrowedWorkPoint != null && !_borrowedWorkPoint.IsScenePropHeldBy(this))
                 _borrowedWorkPoint = null;
             if (_borrowedWorkPoint != null && (step.travelPropPrefab != null
@@ -571,6 +604,7 @@ namespace UPlayGround.Components.LivingWorld
             if ((step.point.HeldPropPrefab != null || step.point.HasSceneProp || step.travelPropPrefab != null) && PropSocket == null) return false;
             if (step.travelPropPrefab != null && (step.travelMotion == null || step.travelIdleMotion == null)) return false;
             if (!step.point.TryReserve(this, out _reservation)) return false;
+            _requiresTransfer = take;
             _activeStep = step;
             _execution++;
             _waypoint = 0;
@@ -637,6 +671,18 @@ namespace UPlayGround.Components.LivingWorld
         {
             Life?.TickSession(deltaTime);
             if (!CanRun || !HasReservation || Target == null) { CancelRoutine(); return false; }
+            if (_requiresTransfer && (!_activeStep.point.ScenePropAvailable || PropSocket == null))
+            {
+                if (!_activeStep.point.ScenePropAvailable)
+                {
+                    // 비활성화된 도구의 소유권을 손에 남겨 후속 일과를 막지 않는다.
+                    _activeStep.point.ReleaseScenePropOnUnbind(this);
+                    _borrowedWorkPoint = null;
+                }
+                CancelRoutine();
+                BlockReason = "작업 중 도구 또는 손 연결 소실";
+                return false;
+            }
             _elapsed += deltaTime;
             if (_isWorking)
             {

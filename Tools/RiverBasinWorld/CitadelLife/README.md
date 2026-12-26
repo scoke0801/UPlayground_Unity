@@ -2,6 +2,13 @@
 
 ## 군중 생활
 
+- `Motion/VerifyStation.csx`는 저장한 편집 씬에서 주민 복제본을 별도 미리보기 씬에 두고 시작·종료 포즈 경계와 보정 전후 양발 위치를 비교한다. 원본 모션 자체의 발 미끄러짐을 측정한 값은 아니다.
+
+- `Motion/observations.mjs`는 구매 클립과 저작한 클립을 묶는다. 기존 모션 세트는 덮어쓰지 않는다. 낮은 식탁과 책상은 `Motion/BakeObservation.csx`에서 머리, 목, 가슴, 허리 순으로 시차를 두어 보정했다. 재생성 시 기존 애니메이션 메타와 GUID를 보존한다.
+- `Motion/ObserveStation.csx`는 직접 시작한 격리 Play에서만 실행한다. 지휘 정자 예시는 `string key="WatchGarden"; int slot=0; var localEye=new Vector3(1.84f,1.79f,.2f); var localTarget=new Vector3(0,1.05f,.5f);`이다. 결과는 output/CitadelPose의 보조 카메라 영상 프레임이다. 외부 조작이나 시간 변경은 별도로 기록한다.
+- 진열대 확인·판독·경계에는 작업 소품을 생성하지 않는다. 물건을 잡아야 하는 모션은 승인된 현장 소품과 정렬, 인계·반환을 연결한 뒤 사용한다. 접촉 없는 관찰을 세탁·반죽·운반 완료로 세지 않는다. `Motion/audit.mjs --strict`로 포즈와 손 작업의 재도입, 책상·포목의 메시와 재질 참조를 검사한다.
+- 지휘 지도와 포목은 `Tools/CitadelSupply/DeskUpgrade`에서 제작했다. 기존 FBX의 건물과 충돌체를 보존하고 프리팹의 VIS LOD0·1만 바꾼다. 슬롯 순서는 Supply, Desk다. Git 추적 밖 에셋을 이식할 때는 `Assets/Art/CitadelDeskUpgrade`, `Assets/07.Animations/LivingWorld/NPC/LW_ReadSurface.anim`, `LW_CheckLowTable.anim`과 각 메타도 함께 전달한다.
+
 - 저장소 루트에서 `uv run --offline --no-project python -X utf8 Tools/RiverBasinWorld/CitadelLife/population.py`로 주민 지도를 갱신한다. `node Tools/RiverBasinWorld/CitadelLife/Motion/audit.mjs`는 구매 후보와 곡선, 손 소품의 저장 참조를 검사한다. 변경을 확인한 뒤에만 `--write`로 표를 갱신한다. `--strict`는 미연결도 실패 처리한다.
 - `CheckProgress.cs`는 Unity 내장 Mono와 csc로 실행한다. Library/ScriptAssemblies의 UPlayGround.Data.dll, Mono의 Facades/netstandard.dll 및 프로젝트 Newtonsoft.Json.dll을 참조한다. UnityEngine 모듈과 Actor 어셈블리도 MONO_PATH에 포함한다. 실제 세이브 슬롯을 열지 않는다.
 - 아래 씬 선언을 붙여 C# 6 본문으로 실행한다. `Motion/InstallRepair.csx`는 깨끗한 편집 씬에서만 수선대와 실물 망치를 연결한다. 사용자 편집이 있거나 이미 연결된 경우 중단한다. 캡슐·접근 검사 실패 시 Undo 전체를 되돌린다. 저장은 별도다.
@@ -53,6 +60,8 @@ Masonry는 높이와 충돌을 유지한 채 기단 측면을 나눈다. GardenP
 
 ## 촬영
 
-직접 시작한 격리 Play에서 수리공이 활성화된 뒤 Motion/ObserveRepairContact.csx로 수선대 쪽을 촬영한다. 최대 104게임초, 40장으로 제한한다. 결과는 보조 카메라로 분류한다.
+중앙 성채의 수선 모션은 LW_TimberRepair와 LW_TimberEnd다. 호수마을 원본의 repair.json 및 repair.svg는 성채 기준으로 쓰지 않는다. 이전 성채 수선대를 변환할 때만 Motion/UpgradeTimber.csx를 사용한다. 저장 씬에서 Motion/VerifyTimber.csx로 실측한 뒤 직접 시작한 격리 Play에서 Motion/ObserveTimber.csx로 42장까지 촬영한다. 보조 카메라의 contact.tsv는 작업점 로컬 좌표와 손가락 끝마디 중점에서 손잡이까지의 거리(m)를 기록한다. 촬영 중 성능은 측정하지 않는다.
+
+이식 시 Git 추적 밖의 Assets/07.Animations/LivingWorld/NPC/LW_Timber{Reach,DoubleTap,Release}.anim과 Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/LivingWorld/LW_Timber{Repair,End}.asset 및 각각의 .meta를 함께 옮긴다. Motion/BakeTimber.csx는 기존 파일이 없는 환경에서 구매 원본으로 재생성할 때만 쓴다. 새 GUID를 발급하면 씬과 설치 스크립트의 참조를 다시 확인한다.
 
 Capture 앞에 문자열 prefix를 지정한다. Editor 보조 카메라로 촬영한다. GameCamera와 Frame은 격리 Play에서만 실행한다. 각각 파일명 문자열 id와 file을 선언한다. Frame은 60프레임 후 자동 종료한다. 실제 TPS 검수에서는 시작점 이동과 보조 입력을 구분한다. 야간 기준 카메라 (2445.70, 62.50, 1721.57), 각도 (14, 90.45, 0), 품질 0. 렌더 비용은 같은 조건을 맞춘 뒤에만 비교한다.

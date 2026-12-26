@@ -62,6 +62,45 @@ namespace UPlayGround.Combat.Tests
         }
 
         [Test]
+        public void 실물_집기는_활성_도구와_반환_모션이_모두_있어야_예약한다()
+        {
+            var step = Reserve(_routine, "transfer");
+            _routine.CancelRoutine();
+            var take = ScriptableObject.CreateInstance<UPlayGround.Animation.MotionSetAsset>();
+            var put = ScriptableObject.CreateInstance<UPlayGround.Animation.MotionSetAsset>();
+            try
+            {
+                take.motionSet.globalEvents.Add(new UPlayGround.Data.Event.NpcWorkPropEvent { take = true });
+                var motion = new UPlayGround.Animation.Motion();
+                motion.events.Add(new UPlayGround.Data.Event.NpcWorkPropEvent { take = false });
+                put.motionSet.motions.Add(motion);
+                Set(step.point, "_motion", take);
+                Set(_routine, "_propSocket", Create().transform);
+                step.endMotion = put;
+                Assert.IsFalse((bool)Call(_routine, "TryReserve", step));
+                var prop = Create();
+                Set(step.point, "_sceneProp", prop.transform);
+                prop.SetActive(false);
+                Assert.IsFalse((bool)Call(_routine, "TryReserve", step));
+                prop.SetActive(true);
+                step.endMotion = null;
+                Assert.IsFalse((bool)Call(_routine, "TryReserve", step));
+                Set(step.point, "_motion", null);
+                Assert.IsFalse((bool)Call(_routine, "TryReserve", step));
+                Set(step.point, "_motion", take);
+                step.endMotion = put;
+                Assert.IsTrue((bool)Call(_routine, "TryReserve", step));
+                _routine.CancelRoutine();
+                Assert.IsTrue(step.point.TryReserve(Create(), out _));
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(take);
+                UnityEngine.Object.DestroyImmediate(put);
+            }
+        }
+
+        [Test]
         public void 취소는_예약을_반환하고_세대를_한번만_변경한다()
         {
             var step = Reserve(_routine, "work");

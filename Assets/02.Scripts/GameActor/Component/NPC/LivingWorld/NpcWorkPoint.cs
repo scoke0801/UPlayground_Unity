@@ -33,6 +33,7 @@ namespace UPlayGround.Components.LivingWorld
         public UPlayGround.Data.Actor.NPC.NpcWorkAlignmentSO Alignment => _alignment;
         public GameObject HeldPropPrefab => _heldPropPrefab;
         public bool HasSceneProp => _sceneProp != null;
+        public bool ScenePropAvailable => _sceneProp != null && _sceneProp.gameObject.activeInHierarchy;
         public bool IsScenePropHeldBy(UnityEngine.Object owner) => owner != null && _propHolder == owner;
 
         private void OnEnable()
@@ -70,7 +71,7 @@ namespace UPlayGround.Components.LivingWorld
         /// <summary>예약한 실행만 같은 실물 소품을 손으로 인계한다. 이미 들고 재개한 경우 중복 부착하지 않는다.</summary>
         public bool TryTakeSceneProp(UnityEngine.Object owner, ulong generation, Transform hand)
         {
-            if (!HasSceneProp || hand == null || !IsOwnedBy(owner, generation)
+            if (!ScenePropAvailable || hand == null || !IsOwnedBy(owner, generation)
                 || _propHolder != null && _propHolder != owner) return false;
             if (_propHolder == owner) return true;
             _sceneProp.SetParent(hand, true);

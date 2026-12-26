@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: LW_CoolOff
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: LW_CoolOff
+    sections:
+    - id: fd1a08fc8e3f4805aec4450c688aee2b
+      displayName: "\uBC18\uBCF5"
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 3
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 9400f32ae5bf4e59a29ea265baaed7ab
+      motionName: Dialogue_10
+      motionClip: {fileID: -4029878188666463628, guid: 2df17a3981d2b4b4eb9c47d7568e8f28, type: 3}
+      markers: []
+      clipStartTime: -1
+      clipEndTime: -1
+      playbackSpeed: 1
+      events: []
+    - id: 2e40b76c864a469d82a9342f4f318933
+      motionName: Wipe_Forehead
+      motionClip: {fileID: -8315325987950311978, guid: c4467d8dbd6c5ea4f99b1102af5136ca, type: 3}
+      markers: []
+      clipStartTime: -1
+      clipEndTime: -1
+      playbackSpeed: 1
+      events: []
+    - id: 704821502f05432f9a6695013375733e
+      motionName: Dialogue_32
+      motionClip: {fileID: -8478691534570427361, guid: 6933da9f39a41c348b0777850f435bf5, type: 3}
+      markers: []
+      clipStartTime: -1
+      clipEndTime: -1
+      playbackSpeed: 1
+      events: []
+    - id: bafbb3e7ee8d430597115a47dd813e25
+      motionName: Dialogue_10
+      motionClip: {fileID: -4029878188666463628, guid: 2df17a3981d2b4b4eb9c47d7568e8f28, type: 3}
+      markers: []
+      clipStartTime: -1
+      clipEndTime: -1
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0.38
+    baseLayerIndex: 0
+    globalEvents: []
+    layers: []
+  references:
+    version: 2
+    RefIds: []

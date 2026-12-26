@@ -74,9 +74,36 @@ const sets = new Map(readdirSync(directory).filter(f=>f.endsWith('.asset')).map(
 for (const file of readdirSync(directory+'/..').filter(f=>f.endsWith('.asset')))
     sets.set(guid(directory+'/../'+file),file.slice(0,-6));
 // 양팔을 벌린 이전 휴식 자세가 대기나 물건 전달 도중 다시 섞이지 않게 한다.
-for (const file of readdirSync(directory).filter(f=>f.endsWith('.asset')))
-    assert(!read(directory+'/'+file).includes('3e54198e3d23a4a4d9869928cc3a55b1'),file+' 이전 휴식 자세');
+const observations='Assets/10.Datas/NpcLife/ResidentMotions';
+for(const file of readdirSync(observations).filter(f=>f.endsWith('.asset')))
+    sets.set(guid(observations+'/'+file),file.slice(0,-6));
+for(const dir of [directory,directory+'/..',observations,'Assets/10.Datas/Actor/WorldResidents/r01/Motions','Assets/10.Datas/Actor/ScenarioResidents'].filter(existsSync)){
+    for(const file of readdirSync(dir).filter(f=>f.endsWith('.asset')))
+        assert(!/3e54198e3d23a4a4d9869928cc3a55b1|e393bea72a6c9dd40b43977be1bb7ccf|0f69fd4f4ad106447896fb775199ed37|e92dfdac39279ec4d80e5b34b052507f/.test(read(dir+'/'+file)),file+' 이전 휴식 자세');
+}
 const props = new Map(readdirSync(propPath).filter(f=>f.endsWith('.prefab')).map(f=>[guid(propPath+'/'+f),f.slice(0,-7)]));
+// 합본 건물에서 시각 메시만 바꾼다. 프리팹과 소품이 분리 배포된 경우를 검출한다.
+const desk='Assets/Art/CitadelDeskUpgrade/';
+for(const file of ['Desk.mat','Desk.png','MarketArcade.fbx','WatchGarden.fbx'])
+    assert(existsSync(desk+file) && existsSync(desk+file+'.meta'),file+' 원본 및 메타 확인');
+assert(read(desk+'Desk.mat').includes(guid(desk+'Desk.png')));
+for(const key of ['WatchGarden','MarketArcade']){
+    const prefab=blockList('Assets/Art/CitadelDistricts/Citadel'+key+'.prefab');
+    for(const lod of [0,1]){
+        const obj=prefab.find(b=>b.includes('  m_Name: VIS_'+key+'_LOD'+lod+'\n'));
+        assert(obj,key+' 시각 메시 누락');
+        const parts=prefab.filter(b=>reference(b,'m_GameObject')?.[1]===objectId(obj));
+        const filter=parts.find(b=>b.startsWith('33 &'));
+        const renderer=parts.find(b=>b.startsWith('23 &'));
+        assert.equal(reference(filter,'m_Mesh')[2],guid(desk+key+'.fbx'));
+        const slots=[...renderer.matchAll(/- \{fileID: 2100000, guid: (\w+)/g)].map(m=>m[1]);
+        assert.deepEqual(slots,[guid('Assets/Art/CitadelSupply/Supply.mat'),guid(desk+'Desk.mat')]);
+    }
+}
+for(const [motion,clip] of [['ReadLedger','ReadSurface'],['CheckSetting','CheckLowTable']]){
+    const path='Assets/07.Animations/LivingWorld/NPC/LW_'+clip+'.anim';
+    assert(existsSync(path) && read(observations+'/LW_'+motion+'.asset').includes(guid(path)),clip);
+}
 const sceneBlocks = blockList(scene).filter(b=>b.startsWith('114 &'));
 const actors = new Map(sceneBlocks.map(b=>[objectId(b),b]));
 const steps = new Map();
@@ -95,14 +122,40 @@ for(const b of sceneBlocks.filter(b=>b.includes('LivingWorld.NpcWorkPoint\n'))) 
     if(record) assert(record.includes('seconds:'),point+'의 시간 설정 확인 필요');
     const held=props.get(reference(b,'_heldPropPrefab')?.[2]);
     const sceneId=reference(b,'_sceneProp')?.[1]??'0';
-    const isRepair=name==='LW_Repair_P09R3';
-    const needsProp=['LW_Repair','LW_Repair_P09Contact','LW_ToolPrepare','LW_MealPrep','LW_CargoRope','LW_CarryWalk','LW_CarryIdle'].includes(name);
+    if(point.startsWith('rb_'))assert(![name,end].some(x=>x?.includes('Repair')&&x.includes('P09R3')),point+' 폐기한 수선 자세');
+    const isRepair=name==='LW_TimberRepair';
+    if(point==='rb_district_CourtHomes_1') assert.equal(name,'LW_CheckSetting');
+    if(point==='rb_district_TeaGarden_0') assert.equal(name,'LW_ReadLedger');
+    if(point==='rb_district_WatchGarden_0') assert.equal(name,'LW_ReadMap');
+    const needsProp=['LW_Repair','LW_Repair_P09Contact','LW_ToolPrepare','LW_MealPrep','LW_CargoRope','LW_CarryWalk','LW_CarryIdle',
+        'LW_CargoInspect','LW_CargoInspect_MorganCart','LW_SeedSort','LW_MedicinePack','LW_DeparturePack',
+        'LW_MealServe','LW_MealServe_Calm','LW_CareVisit','LW_CareVisit_Calm'].includes(name);
+    if(point.startsWith('rb_') && !isRepair){
+        assert(!end,point+' 종료 동작 확인');
+        assert(!needsProp || sceneId!=='0',point+' 실물 없는 손 작업');
+    }
     const issue=!record?'일과 연결 확인 필요':!name?'모션 참조 확인 필요':
-        isRepair && (sceneId==='0'||end!=='LW_RepairEnd_P09R3'||reference(b,'_alignment')?.[2]!==alignment.guid||held)?'수선 접촉 연결 미완료':
+        isRepair && (sceneId==='0'||end!=='LW_TimberEnd'||reference(b,'_alignment')?.[2]!==alignment.guid||held)?'수선 접촉 연결 미완료':
         needsProp && sceneId==='0' && !held?'손 소품·작업 대상 미연결':
         held?'즉시 생성 소품, 인계 확인 필요':'정적 참조만 확인';
     if(point==='rb_district_WorkShed_0'){
         assert.equal(isRepair,true);
+        const beginPath=directory+'/'+name+'.asset', finishPath=directory+'/'+end+'.asset';
+        assert.equal(contact(beginPath,1),.8);
+        assert.equal(contact(finishPath,0),1.2);
+        for(const [path,keys] of [[beginPath,['Reach','DoubleTap']],[finishPath,['Release']]]){
+            const expected=keys.map(key=>guid('Assets/07.Animations/LivingWorld/NPC/LW_Timber'+key+'.anim'));
+            assert.deepEqual([...read(path).matchAll(/motionClip: \{fileID: 7400000, guid: (\w+)/g)].map(m=>m[1]),expected);
+            for(const key of keys){
+                const data=read('Assets/07.Animations/LivingWorld/NPC/LW_Timber'+key+'.anim');
+                const wrist=data.split('attribute: Right Hand In-Out\n');
+                assert(wrist.length>1,key+' 오른손 편위 누락');
+                const keys=[...wrist[0].split('m_Curve:').at(-1).matchAll(/^ +value: (.+)$/gm)].map(m=>Number(m[1]));
+                assert.equal(keys.length,61,key+' 손목 곡선 프레임');
+                assert(keys.every(v=>Math.abs(v)<.67),key+' 과도한 손목 편위');
+                for(const flag of ['m_KeepOriginalPositionXZ','m_LoopBlendPositionXZ'])assert.equal(number(data,flag),1,key+' 수평 변위 누락');
+            }
+        }
         assert.notEqual(sceneId,'0');
         assert.equal(issue,'정적 참조만 확인');
         assert.equal((record.match(/^    - \{fileID:/gm)??[]).length,2,'수선대 측면 경유점');

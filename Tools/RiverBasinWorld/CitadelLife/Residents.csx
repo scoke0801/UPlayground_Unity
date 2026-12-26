@@ -69,7 +69,7 @@ var marker=new GameObject(label);marker.transform.SetParent(branch.transform,fal
 var wp=marker.AddComponent<UPlayGround.Components.LivingWorld.NpcWorkPoint>();
 var meta=new SerializedObject(wp);meta.FindProperty("_mapId").stringValue=s.name;meta.FindProperty("_pointId").stringValue=label;
 meta.FindProperty("_isSheltered").boolValue=Physics.Raycast(pos+Vector3.up*1.9f,Vector3.up,4,-1,QueryTriggerInteraction.Ignore);
-var motion=AssetDatabase.LoadMainAssetAtPath("Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/LivingWorld/LW_"+motions[i]+".asset");
+var motion=AssetDatabase.LoadMainAssetAtPath((motions[i]=="RestStand"?"Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/LivingWorld/LW_":"Assets/10.Datas/NpcLife/ResidentMotions/LW_")+motions[i]+".asset");
 if(!motion)throw new Exception(motions[i]);meta.FindProperty("_motion").objectReferenceValue=motion;meta.ApplyModifiedPropertiesWithoutUndo();
 var step=i==2?so.FindProperty("_rest"):steps.GetArrayElementAtIndex(i);
 step.FindPropertyRelative("point").objectReferenceValue=wp;step.FindPropertyRelative("seconds").floatValue=i==0?14+delay:22+delay;
@@ -87,9 +87,9 @@ var lod=body.AddComponent<LODGroup>();lod.SetLODs(new[]{new LOD(.031f,body.GetCo
 body.transform.SetPositionAndRotation(positions[0],branch.transform.GetChild(0).rotation);PrefabUtility.RecordPrefabInstancePropertyModifications(body.transform);
 var actor=body.GetComponent<UPlayGround.NpcActor>();if(!actor||!body.GetComponent<UPlayGround.Components.NpcBrain>())throw new Exception("주민 두뇌 "+key);
 so.FindProperty("_actor").objectReferenceValue=actor;so.FindProperty("_isPlacementReady").boolValue=true;so.ApplyModifiedPropertiesWithoutUndo();};
-add("CargoWorker",360,1020,0,new[]{new Vector3(2454.65f,90,1721),new Vector3(2452,85,1723.55f),new Vector3(2449,240,1723)},new[]{"CargoInspect","CargoRope","RestStand"});
-add("Buyer",520,1110,3,new[]{new Vector3(2451,100,1720),new Vector3(2452.5f,108,1718.3f),new Vector3(2449,300,1719)},new[]{"RestStand","CargoInspect","RestStand"});
-add("GateEast",320,1140,1.7f,new[]{new Vector3(2420,160,1699),new Vector3(2420.8f,210,1695.5f),new Vector3(2419.45f,265,1697.2f)},new[]{"RestStand","RestStand","RestStand"});
-add("GateWest",590,1260,4.6f,new[]{new Vector3(2416,170,1698),new Vector3(2416.9f,145,1694),new Vector3(2417.4f,95,1699.5f)},new[]{"RestStand","RestStand","RestStand"});
+add("CargoWorker",360,1020,0,new[]{new Vector3(2454.65f,90,1721),new Vector3(2452,85,1723.55f),new Vector3(2449,240,1723)},new[]{"CheckStock","CoolOff","RestStand"});
+add("Buyer",520,1110,3,new[]{new Vector3(2451,100,1720),new Vector3(2452.5f,108,1718.3f),new Vector3(2449,300,1719)},new[]{"Reflect","CompareGoods","RestStand"});
+add("GateEast",320,1140,1.7f,new[]{new Vector3(2420,160,1699),new Vector3(2420.8f,210,1695.5f),new Vector3(2419.45f,265,1697.2f)},new[]{"Survey","Sentry","RestStand"});
+add("GateWest",590,1260,4.6f,new[]{new Vector3(2416,170,1698),new Vector3(2416.9f,145,1694),new Vector3(2417.4f,95,1699.5f)},new[]{"Sentry","Survey","RestStand"});
 if(previous)Undo.DestroyObjectImmediate(previous.gameObject);group.SetActive(true);Undo.RegisterCreatedObjectUndo(group,group.name);System.IO.File.WriteAllLines("docs/work-status/evidence/citadel/routes.csv",new[]{"주민,순번,위치,동작,다음점경로,꼭짓점"}.Concat(logs).ToArray());return logs.ToArray();
 }catch{Undo.RevertAllDownToGroup(undo);if(group)UnityEngine.Object.DestroyImmediate(group);throw;}

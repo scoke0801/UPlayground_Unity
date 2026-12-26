@@ -76,6 +76,7 @@ routines = {ref(docs[ref(d, "_actor")], "m_PrefabInstance"): d
 prefabs = assets("03.Prefabs/Characters", "prefab")
 prefabs.update(assets("10.Datas/World/ScenarioMaps/LakeOfLifeScenario/RedTree/R05", "prefab"))
 motions = assets("10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc", "asset")
+motions.update(assets("10.Datas/NpcLife/ResidentMotions", "asset"))
 data = {}
 for directory in ("Actor/Npc", "World/WorldCities/StonegateCitadel/Residents", "Dialogue/RiverBasinOpening"):
     data.update(assets("10.Datas/" + directory, "asset"))

@@ -127,7 +127,7 @@ try{
             marker.transform.SetPositionAndRotation(pos,site.rotation*Quaternion.Euler(0,points[j].y,0));
             var wp=marker.AddComponent<UPlayGround.Components.LivingWorld.NpcWorkPoint>();
             var meta=new SerializedObject(wp);
-            var motion=AssetDatabase.LoadMainAssetAtPath("Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/LivingWorld/LW_"+motions[j]+".asset");
+            var motion=AssetDatabase.LoadMainAssetAtPath((motions[j]=="RestStand"?"Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Npc/LivingWorld/LW_":"Assets/10.Datas/NpcLife/ResidentMotions/LW_")+motions[j]+".asset");
             if(!motion)throw new Exception(motions[j]);
             meta.FindProperty("_motion").objectReferenceValue=motion;
             meta.FindProperty("_mapId").stringValue=s.name;
@@ -154,17 +154,16 @@ try{
     };
     // 로컬 X, 바라볼 각도, 로컬 Z 순으로 지정한다. 마지막은 중앙 통로 경유점이다.
     Func<float,float,float,Vector3> pnt=(x,yaw,z)=>new Vector3(x,yaw,z);
-    const string rest="RestStand",look="CargoInspect";
-    add("Jail","경비",310,1280,.7f,new[]{pnt(-4.3f,180,-1.42f),pnt(4.2f,180,-1.42f),pnt(-1.87f,15,-1.21f),pnt(0,0,-1.38f)},new[]{rest,rest,rest});
-    add("Barracks","경비",385,1165,1.6f,new[]{pnt(-5.31f,180,.61f),pnt(4.64f,90,-.32f),pnt(-3.88f,180,-2.03f),pnt(-.51f,0,-.92f)},new[]{"ToolPrepare",look,rest});
-    add("Bakehouse","주민",285,970,2.1f,new[]{pnt(4.41f,0,-.47f),pnt(1.31f,180,-2.03f),pnt(.02f,15,-.28f),pnt(2.46f,0,-1.14f)},new[]{"MealPrep",look,rest});
-    add("Stable","주민",358,1055,2.6f,new[]{pnt(-5.73f,90,-1.42f),pnt(-5.86f,180,-2.91f),pnt(-5.74f,20,.42f),pnt(-5.74f,0,-.56f)},new[]{"CargoRope",look,rest});
-    add("CourtHomes","주민",425,1130,3.15f,new[]{pnt(2.24f,180,-2.57f),pnt(2.96f,270,-.16f),pnt(4.16f,10,.51f),pnt(3.39f,0,-1.41f)},new[]{"MealPrep","DeparturePack",rest});
-    add("WashCourt","주민",445,1005,3.8f,new[]{pnt(2.64f,180,-2.25f),pnt(1.91f,270,-.49f),pnt(4.08f,320,-.55f),pnt(2.96f,0,-1.22f)},new[]{"CargoRope",look,rest});
-    add("MarketArcade","주민",476,1155,4.3f,new[]{pnt(1.95f,0,-.63f),pnt(-1.91f,0,-.62f),pnt(.04f,0,-1.44f),pnt(0,0,-.58f)},new[]{look,"SeedSort",rest});
-    add("WorkShed","주민",407,1065,4.85f,new[]{pnt(1.64f,180,-.25f),pnt(-1.81f,180,-.65f),pnt(-.29f,8,-1.47f),pnt(0,0,-.25f)},new[]{"Repair",look,rest});
-    add("TeaGarden","주민",517,1100,5.35f,new[]{pnt(-.08f,270,-.13f),pnt(.54f,0,-1.25f),pnt(-1.32f,30,1.39f),pnt(0,0,.67f)},new[]{"MealServe","DeparturePack",rest});
-    add("WatchGarden","경비",338,1245,6.15f,new[]{pnt(.11f,90,.27f),pnt(-1.48f,0,1.66f),pnt(.28f,0,-1.35f),pnt(.05f,0,.96f)},new[]{look,rest,rest});
+    add("Jail","경비",310,1280,.7f,new[]{pnt(-4.3f,180,-1.42f),pnt(4.2f,180,-1.42f),pnt(-1.87f,15,-1.21f),pnt(0,0,-1.38f)},new[]{"Sentry","Survey","RestStand"});
+    add("Barracks","경비",385,1165,1.6f,new[]{pnt(-5.31f,180,.61f),pnt(4.64f,90,-.32f),pnt(-3.88f,180,-2.03f),pnt(-.51f,0,-.92f)},new[]{"Survey","CheckStock","RestStand"});
+    add("Bakehouse","주민",285,970,2.1f,new[]{pnt(4.41f,0,-.47f),pnt(1.31f,180,-2.03f),pnt(.02f,15,-.28f),pnt(2.46f,0,-1.14f)},new[]{"CoolOff","InspectRow","RestStand"});
+    add("Stable","주민",358,1055,2.6f,new[]{pnt(-5.73f,90,-1.42f),pnt(-5.86f,180,-2.91f),pnt(-5.74f,20,.42f),pnt(-5.74f,0,-.56f)},new[]{"CheckStock","Survey","RestStand"});
+    add("CourtHomes","주민",425,1130,3.15f,new[]{pnt(2.24f,180,-2.57f),pnt(2.96f,270,-.16f),pnt(4.16f,10,.51f),pnt(3.39f,0,-1.41f)},new[]{"Reflect","CheckSetting","RestStand"});
+    add("WashCourt","주민",445,1005,3.8f,new[]{pnt(2.64f,180,-2.25f),pnt(1.91f,270,-.49f),pnt(4.08f,320,-.55f),pnt(2.96f,0,-1.22f)},new[]{"CoolOff","CheckStock","RestStand"});
+    add("MarketArcade","주민",476,1155,4.3f,new[]{pnt(1.95f,0,-.63f),pnt(-1.91f,0,-.62f),pnt(.04f,0,-1.44f),pnt(0,0,-.58f)},new[]{"CompareGoods","InspectRow","RestStand"});
+    add("WorkShed","주민",407,1065,4.85f,new[]{pnt(1.64f,180,-.25f),pnt(-1.81f,180,-.65f),pnt(-.29f,8,-1.47f),pnt(0,0,-.25f)},new[]{"Reflect","CheckStock","RestStand"});
+    add("TeaGarden","주민",517,1100,5.35f,new[]{pnt(-.08f,270,-.13f),pnt(.54f,0,-1.25f),pnt(-1.32f,30,1.39f),pnt(0,0,.67f)},new[]{"ReadLedger","Reflect","RestStand"});
+    add("WatchGarden","경비",338,1245,6.15f,new[]{pnt(.11f,90,.27f),pnt(-1.48f,0,1.66f),pnt(.28f,0,-1.35f),pnt(.05f,0,.96f)},new[]{"ReadMap","Sentry","RestStand"});
     parent.SetActive(true);
     System.IO.File.WriteAllLines("docs/work-status/evidence/citadel/district-residents.csv",report.ToArray());
     Undo.RegisterCreatedObjectUndo(parent,"성채 생활 시설 일과");

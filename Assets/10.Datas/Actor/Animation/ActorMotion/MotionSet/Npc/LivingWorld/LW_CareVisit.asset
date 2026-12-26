@@ -44,16 +44,16 @@ MonoBehaviour:
       playbackSpeed: 0.7
       events: []
     - id: ac9d123820b64a31b7a2d2e04982d594
-      motionName: HumanF@Idle01
-      motionClip: {fileID: 3094330708855449807, guid: 0f69fd4f4ad106447896fb775199ed37, type: 3}
+      motionName: Humanoid_Relaxed_Idle
+      motionClip: {fileID: 7400000, guid: 33d0d25e6e3387b40a5935cedd2f3660, type: 2}
       markers: []
       clipStartTime: -1
       clipEndTime: -1
       playbackSpeed: 0.85
       events: []
     - id: df5991b54a504c95b9ea0ddfb683d7d2
-      motionName: HumanF@Idle01
-      motionClip: {fileID: 3094330708855449807, guid: 0f69fd4f4ad106447896fb775199ed37, type: 3}
+      motionName: Humanoid_Relaxed_Idle
+      motionClip: {fileID: 7400000, guid: 33d0d25e6e3387b40a5935cedd2f3660, type: 2}
       markers: []
       clipStartTime: -1
       clipEndTime: -1

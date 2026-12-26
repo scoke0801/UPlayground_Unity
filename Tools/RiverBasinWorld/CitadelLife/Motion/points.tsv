@@ -1,28 +1,28 @@
 작업점	작업	종료	손 소품	현장 소품 ID	정적 검사
 lake_aid.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_aid.start	LW_MedicinePack			0	정적 참조만 확인
-lake_aid.task	LW_CareVisit_Calm			0	정적 참조만 확인
+lake_aid.start	LW_CheckStock			0	정적 참조만 확인
+lake_aid.task	LW_Reflect			0	정적 참조만 확인
 lake_boatman.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_boatman.start	LW_ToolPrepare			0	손 소품·작업 대상 미연결
-lake_boatman.task	LW_CargoRope			0	손 소품·작업 대상 미연결
+lake_boatman.start	LW_CheckStock			0	정적 참조만 확인
+lake_boatman.task	LW_Survey			0	정적 참조만 확인
 lake_boatman_north.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_boatman_north.start	LW_CargoRope			0	손 소품·작업 대상 미연결
-lake_boatman_north.task	LW_CargoInspect			0	정적 참조만 확인
+lake_boatman_north.start	LW_Survey			0	정적 참조만 확인
+lake_boatman_north.task	LW_InspectRow			0	정적 참조만 확인
 lake_cook.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_cook.start	LW_MealPrep			0	손 소품·작업 대상 미연결
-lake_cook.task	LW_MealServe			0	정적 참조만 확인
+lake_cook.start	LW_CoolOff			0	정적 참조만 확인
+lake_cook.task	LW_Host			0	정적 참조만 확인
 lake_cook_late.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_cook_late.start	LW_MealPrep			0	손 소품·작업 대상 미연결
-lake_cook_late.task	LW_MealServe			0	정적 참조만 확인
+lake_cook_late.start	LW_CoolOff			0	정적 참조만 확인
+lake_cook_late.task	LW_Host			0	정적 참조만 확인
 lake_dry.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_dry.start	LW_CargoRope			0	손 소품·작업 대상 미연결
-lake_dry.task	LW_CargoInspect			0	정적 참조만 확인
+lake_dry.start	LW_Survey			0	정적 참조만 확인
+lake_dry.task	LW_InspectRow			0	정적 참조만 확인
 lake_elder.rest	LW_ShelterWait			0	정적 참조만 확인
 lake_elder.start	LW_RestStand			0	정적 참조만 확인
 lake_elder.task	LW_RestStand			0	정적 참조만 확인
 lake_fisher.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_fisher.start	LW_CargoInspect			0	정적 참조만 확인
-lake_fisher.task	LW_CargoRope			0	손 소품·작업 대상 미연결
+lake_fisher.start	LW_InspectRow			0	정적 참조만 확인
+lake_fisher.task	LW_Survey			0	정적 참조만 확인
 lake_guard.rest	LW_ShelterWait			0	정적 참조만 확인
 lake_guard.start	LW_RestStand			0	정적 참조만 확인
 lake_guard.task	LW_RestStand			0	정적 참조만 확인
@@ -31,94 +31,94 @@ lake_guard_late.start	LW_RestStand			0	정적 참조만 확인
 lake_guard_late.task	LW_RestStand			0	정적 참조만 확인
 lake_hall.rest	LW_ShelterWait			0	정적 참조만 확인
 lake_hall.start	LW_RestStand			0	정적 참조만 확인
-lake_hall.task	LW_CargoInspect			0	정적 참조만 확인
+lake_hall.task	LW_InspectRow			0	정적 참조만 확인
 lake_host.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_host.start	LW_MealPrep			0	손 소품·작업 대상 미연결
-lake_host.task	LW_MealServe_Calm			0	정적 참조만 확인
+lake_host.start	LW_CoolOff			0	정적 참조만 확인
+lake_host.task	LW_Host			0	정적 참조만 확인
 lake_host_north.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_host_north.start	LW_MealPrep			0	손 소품·작업 대상 미연결
-lake_host_north.task	LW_MealServe			0	정적 참조만 확인
+lake_host_north.start	LW_CoolOff			0	정적 참조만 확인
+lake_host_north.task	LW_Host			0	정적 참조만 확인
 lake_lodger.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_lodger.start	LW_DeparturePack			0	정적 참조만 확인
+lake_lodger.start	LW_CheckStock			0	정적 참조만 확인
 lake_lodger.task	LW_RestStand			0	정적 참조만 확인
 lake_lodger_north.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_lodger_north.start	LW_DeparturePack			0	정적 참조만 확인
-lake_lodger_north.task	LW_CargoRope			0	손 소품·작업 대상 미연결
+lake_lodger_north.start	LW_CheckStock			0	정적 참조만 확인
+lake_lodger_north.task	LW_Survey			0	정적 참조만 확인
 lake_net.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_net.start	LW_ToolPrepare			0	손 소품·작업 대상 미연결
-lake_net.task	LW_CargoRope			0	손 소품·작업 대상 미연결
+lake_net.start	LW_CheckStock			0	정적 참조만 확인
+lake_net.task	LW_Survey			0	정적 참조만 확인
 lake_net_east.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_net_east.start	LW_CargoRope			0	손 소품·작업 대상 미연결
-lake_net_east.task	LW_CargoInspect			0	정적 참조만 확인
+lake_net_east.start	LW_Survey			0	정적 참조만 확인
+lake_net_east.task	LW_InspectRow			0	정적 참조만 확인
 lake_net_hill.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_net_hill.start	LW_ToolPrepare			0	손 소품·작업 대상 미연결
-lake_net_hill.task	LW_CargoRope			0	손 소품·작업 대상 미연결
+lake_net_hill.start	LW_CheckStock			0	정적 참조만 확인
+lake_net_hill.task	LW_Survey			0	정적 참조만 확인
 lake_net_market.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_net_market.start	LW_CargoRope			0	손 소품·작업 대상 미연결
+lake_net_market.start	LW_Survey			0	정적 참조만 확인
 lake_net_market.task	LW_RestStand			0	정적 참조만 확인
 lake_porter.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_porter.start	LW_CargoRope			0	손 소품·작업 대상 미연결
-lake_porter.task	LW_CargoInspect			0	정적 참조만 확인
+lake_porter.start	LW_Survey			0	정적 참조만 확인
+lake_porter.task	LW_InspectRow			0	정적 참조만 확인
 lake_porter_east.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_porter_east.start	LW_CargoInspect			0	정적 참조만 확인
-lake_porter_east.task	LW_CargoRope			0	손 소품·작업 대상 미연결
+lake_porter_east.start	LW_InspectRow			0	정적 참조만 확인
+lake_porter_east.task	LW_Survey			0	정적 참조만 확인
 lake_seller.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_seller.start	LW_CargoInspect			0	정적 참조만 확인
+lake_seller.start	LW_InspectRow			0	정적 참조만 확인
 lake_seller.task	LW_RestStand			0	정적 참조만 확인
 lake_seller_late.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_seller_late.start	LW_CargoInspect			0	정적 참조만 확인
+lake_seller_late.start	LW_InspectRow			0	정적 참조만 확인
 lake_seller_late.task	LW_RestStand			0	정적 참조만 확인
 lake_ship.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_ship.start	LW_ToolPrepare			0	손 소품·작업 대상 미연결
-lake_ship.task	LW_Repair			0	손 소품·작업 대상 미연결
+lake_ship.start	LW_CheckStock			0	정적 참조만 확인
+lake_ship.task	LW_Reflect			0	정적 참조만 확인
 lake_ship_north.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_ship_north.start	LW_CargoRope			0	손 소품·작업 대상 미연결
-lake_ship_north.task	LW_Repair			0	손 소품·작업 대상 미연결
+lake_ship_north.start	LW_Survey			0	정적 참조만 확인
+lake_ship_north.task	LW_Reflect			0	정적 참조만 확인
 lake_shrine.rest	LW_ShelterWait			0	정적 참조만 확인
 lake_shrine.start	LW_RestStand			0	정적 참조만 확인
 lake_shrine.task	LW_RestStand			0	정적 참조만 확인
 lake_west.rest	LW_ShelterWait			0	정적 참조만 확인
-lake_west.start	LW_MealPrep			0	손 소품·작업 대상 미연결
-lake_west.task	LW_DeparturePack			0	정적 참조만 확인
-rb_district_Bakehouse_0	LW_MealPrep	LW_CookEnd		0	손 소품·작업 대상 미연결
-rb_district_Bakehouse_1	LW_CargoInspect			0	정적 참조만 확인
+lake_west.start	LW_CoolOff			0	정적 참조만 확인
+lake_west.task	LW_CheckStock			0	정적 참조만 확인
+rb_district_Bakehouse_0	LW_CoolOff			0	정적 참조만 확인
+rb_district_Bakehouse_1	LW_InspectRow			0	정적 참조만 확인
 rb_district_Bakehouse_2	LW_RestStand			0	정적 참조만 확인
-rb_district_Barracks_0	LW_ToolPrepare			0	손 소품·작업 대상 미연결
-rb_district_Barracks_1	LW_CargoInspect			0	정적 참조만 확인
+rb_district_Barracks_0	LW_Survey			0	정적 참조만 확인
+rb_district_Barracks_1	LW_CheckStock			0	정적 참조만 확인
 rb_district_Barracks_2	LW_RestStand			0	정적 참조만 확인
-rb_district_CourtHomes_0	LW_MealPrep	LW_CookEnd		0	손 소품·작업 대상 미연결
-rb_district_CourtHomes_1	LW_DeparturePack			0	정적 참조만 확인
+rb_district_CourtHomes_0	LW_Reflect			0	정적 참조만 확인
+rb_district_CourtHomes_1	LW_CheckSetting			0	정적 참조만 확인
 rb_district_CourtHomes_2	LW_RestStand			0	정적 참조만 확인
-rb_district_Jail_0	LW_RestStand			0	정적 참조만 확인
-rb_district_Jail_1	LW_RestStand			0	정적 참조만 확인
+rb_district_Jail_0	LW_Sentry			0	정적 참조만 확인
+rb_district_Jail_1	LW_Survey			0	정적 참조만 확인
 rb_district_Jail_2	LW_RestStand			0	정적 참조만 확인
-rb_district_MarketArcade_0	LW_CargoInspect			0	정적 참조만 확인
-rb_district_MarketArcade_1	LW_SeedSort			0	정적 참조만 확인
+rb_district_MarketArcade_0	LW_CompareGoods			0	정적 참조만 확인
+rb_district_MarketArcade_1	LW_InspectRow			0	정적 참조만 확인
 rb_district_MarketArcade_2	LW_RestStand			0	정적 참조만 확인
-rb_district_Stable_0	LW_CargoRope			0	손 소품·작업 대상 미연결
-rb_district_Stable_1	LW_CargoInspect			0	정적 참조만 확인
+rb_district_Stable_0	LW_CheckStock			0	정적 참조만 확인
+rb_district_Stable_1	LW_Survey			0	정적 참조만 확인
 rb_district_Stable_2	LW_RestStand			0	정적 참조만 확인
-rb_district_TeaGarden_0	LW_MealServe			0	정적 참조만 확인
-rb_district_TeaGarden_1	LW_DeparturePack			0	정적 참조만 확인
+rb_district_TeaGarden_0	LW_ReadLedger			0	정적 참조만 확인
+rb_district_TeaGarden_1	LW_Reflect			0	정적 참조만 확인
 rb_district_TeaGarden_2	LW_RestStand			0	정적 참조만 확인
-rb_district_WashCourt_0	LW_CargoRope			0	손 소품·작업 대상 미연결
-rb_district_WashCourt_1	LW_CargoInspect			0	정적 참조만 확인
+rb_district_WashCourt_0	LW_CoolOff			0	정적 참조만 확인
+rb_district_WashCourt_1	LW_CheckStock			0	정적 참조만 확인
 rb_district_WashCourt_2	LW_RestStand			0	정적 참조만 확인
-rb_district_WatchGarden_0	LW_CargoInspect			0	정적 참조만 확인
-rb_district_WatchGarden_1	LW_RestStand			0	정적 참조만 확인
+rb_district_WatchGarden_0	LW_ReadMap			0	정적 참조만 확인
+rb_district_WatchGarden_1	LW_Sentry			0	정적 참조만 확인
 rb_district_WatchGarden_2	LW_RestStand			0	정적 참조만 확인
-rb_district_WorkShed_0	LW_Repair_P09R3	LW_RepairEnd_P09R3		1804642912	정적 참조만 확인
-rb_district_WorkShed_1	LW_CargoInspect			0	정적 참조만 확인
+rb_district_WorkShed_0	LW_TimberRepair	LW_TimberEnd		1804642912	정적 참조만 확인
+rb_district_WorkShed_1	LW_CheckStock			0	정적 참조만 확인
 rb_district_WorkShed_2	Npc_Female_Idle			0	정적 참조만 확인
-rb_supply_Buyer_0	LW_RestStand			0	정적 참조만 확인
-rb_supply_Buyer_1	LW_CargoInspect			0	정적 참조만 확인
+rb_supply_Buyer_0	LW_Reflect			0	정적 참조만 확인
+rb_supply_Buyer_1	LW_CompareGoods			0	정적 참조만 확인
 rb_supply_Buyer_2	LW_RestStand			0	정적 참조만 확인
-rb_supply_CargoWorker_0	LW_CargoInspect			0	정적 참조만 확인
-rb_supply_CargoWorker_1	LW_CargoRope			0	손 소품·작업 대상 미연결
+rb_supply_CargoWorker_0	LW_CheckStock			0	정적 참조만 확인
+rb_supply_CargoWorker_1	LW_CoolOff			0	정적 참조만 확인
 rb_supply_CargoWorker_2	LW_RestStand			0	정적 참조만 확인
-rb_supply_GateEast_0	LW_RestStand			0	정적 참조만 확인
-rb_supply_GateEast_1	LW_RestStand			0	정적 참조만 확인
+rb_supply_GateEast_0	LW_Survey			0	정적 참조만 확인
+rb_supply_GateEast_1	LW_Sentry			0	정적 참조만 확인
 rb_supply_GateEast_2	LW_RestStand			0	정적 참조만 확인
-rb_supply_GateWest_0	LW_RestStand			0	정적 참조만 확인
-rb_supply_GateWest_1	LW_RestStand			0	정적 참조만 확인
+rb_supply_GateWest_0	LW_Sentry			0	정적 참조만 확인
+rb_supply_GateWest_1	LW_Survey			0	정적 참조만 확인
 rb_supply_GateWest_2	LW_RestStand			0	정적 참조만 확인

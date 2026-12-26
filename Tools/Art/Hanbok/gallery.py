@@ -3,7 +3,7 @@ root=Path(__file__).resolve().parents[3]/'ArtSource/Hanbok'
 page=['''<!doctype html><html lang="ko"><meta charset="utf-8"><title>매화 · 조형 검수</title>
 <style>body{background:#211c26;color:#f4e0ce;margin:4vw;font:16px/1.65 system-ui}h1{font:42px serif}h2{margin-top:3em}section{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}figure{margin:0}img,video{width:100%;height:42vw;max-height:780px;object-fit:contain;background:#322b37}a{color:#eabe9b}figcaption{padding:.5em 0}.face img{height:29vw} @media(max-width:700px){section{grid-template-columns:1fr}img,.face img{height:auto}}</style>
 <h1>매화 · 한국풍 복식 캐릭터</h1><p>Blender 5.2.2 · Cycles / Workbench · 이미지를 누르면 원본 크기로 열립니다. 원화는 카메라와 자세가 다른 참고 자료입니다.</p>
-<a href="Maehwa.blend">편집 원본</a>　<a href="Maehwa.fbx">FBX</a>　<a href="Maehwa.glb">GLB</a>　<a href="Maehwa_LOD1.fbx">LOD1</a>''']
+<a href="Maehwa.blend">편집 원본</a>　<a href="Maehwa.fbx">FBX</a>　<a href="Maehwa.glb">GLB</a>''']
 def panel(title,items,face=False):
     page.append('<h2>'+title+'</h2><section class="'+('face' if face else '')+'">')
     for label,path in items:
@@ -19,6 +19,6 @@ plates('정면광 · 측면광 · 역광','FaceFront Relight BackLight')
 plates('표정과 시선',' '.join('Expression_'+n for n in 'Smile Angry Sad Surprise BrowUp BrowDown Blink_Left Blink_Right Open A I U E O'.split())+' Gaze')
 plates('Blender 수동 자세와 치마 보정 시험',' '.join('Blender_'+n for n in 'Idle Run Sprint Jump Dodge Strike Twist Reach Knee Corrected Explore Combat'.split()))
 if (root/'UnityFinal.png').exists():
-    plates('Unity Editor · 정지 프리뷰와 동작 표본','UnityFinal UnityLOD1Final '+' '.join('Pose_'+n for n in 'Idle Walk Run Sprint Jump Dodge_V1 Twist ArmsUp Knee Charge_Attack'.split()))
+    plates('Unity Editor · 정지 프리뷰와 동작 표본','UnityFinal '+' '.join('Pose_'+n for n in 'Idle Walk Run Sprint Jump Dodge_V1 Twist ArmsUp Knee Charge_Attack'.split()))
 page.append('<h2>회전 프리뷰</h2><video controls loop muted src="Turntable.mp4"></video></html>')
 (root/'Compare.html').write_text(''.join(page),encoding='utf8')

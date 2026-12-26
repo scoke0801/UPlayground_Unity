@@ -21,17 +21,6 @@ def export():
     select(packed+[rig])
     fbx('Maehwa')
     bpy.ops.export_scene.gltf(filepath=str(out/'Maehwa.glb'),use_active_scene=True,export_format='GLB',use_selection=True,export_animations=False,export_morph=True,export_skins=True)
-    for o in packed:
-        if o.data.shape_keys and "Head" in o.name:continue
-        if o.data.shape_keys:o.shape_key_clear()
-        bpy.context.view_layer.objects.active=o
-        m=o.modifiers.new('Distance','DECIMATE')
-        m.ratio=.46 if 'Hair' in o.name else .42
-        bpy.ops.object.modifier_move_to_index(modifier=m.name,index=0)
-        bpy.ops.object.modifier_apply(modifier=m.name)
-    select(packed+[rig])
-    fbx('Maehwa_LOD1')
-    (out/'LOD1.txt').write_text(str(sum(len(o.data.loop_triangles) for o in packed)))
     for o in packed:bpy.data.objects.remove(o,do_unlink=True)
     use(toon)
 def quality():

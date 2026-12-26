@@ -19,6 +19,7 @@ Shader "UPlayground/Character/Silk"
         [HDR] _ActorDissolveEdgeColor("디졸브 경계색",Color)=(1.3,.83,.42,1)
         [HideInInspector] _ActorDissolve("디졸브",Vector)=(0,0,1,0)
         [HideInInspector] _Cutoff("불투명도",Float)=0
+        [Enum(Off,0,Footwear,2)] _TrailStencilMask("흙길 덧칠 방지",Float)=0
     }
     SubShader
     {
@@ -28,6 +29,8 @@ Shader "UPlayground/Character/Silk"
         {
             Name "SilkForward"
             Tags { "LightMode"="UniversalForwardOnly" }
+            // 깊이 검사에 통과한 신발만 표시한다. 눈과 카메라 가림용 비트는 보존한다.
+            Stencil { Ref 2 WriteMask [_TrailStencilMask] Comp Always Pass Replace }
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag

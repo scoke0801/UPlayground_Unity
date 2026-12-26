@@ -8,6 +8,7 @@ Shader "UPlayground/Character/Silk Shadow"
         [NoScaleOffset] _FaceSDF("얼굴 부호 거리장 4×4",2D)="gray"{}
         [NoScaleOffset] _FringeOcclusion("앞머리 5방향 × 3높이",2D)="black"{}
         _FaceWindow("얼굴 기준 영역 (중심 X·Z, 폭·높이 mm)",Vector)=(0,1478,208,208)
+        _IrisFrame("홍채 기준 위치 (좌우 X, 높이, 반경 mm)",Vector)=(0,0,0,0)
         _FaceStrength("얼굴 그림자 강도",Range(0,1))=.93
         _Penumbra("경계 폭 (mm)",Range(.4,10))=3.8
         _FaceShade("피부 그늘색",Color)=(.88,.78,.85,1)
@@ -43,7 +44,7 @@ Shader "UPlayground/Character/Silk Shadow"
         TEXTURE2D(_FringeOcclusion); SAMPLER(sampler_FringeOcclusion);
         TEXTURE2D(_DitherTex);
         CBUFFER_START(UnityPerMaterial)
-            float4 _BaseColor, _FaceWindow, _FaceShade, _FringeTint, _HairShade;
+            float4 _BaseColor, _FaceWindow, _FaceShade, _FringeTint, _HairShade, _IrisFrame;
             float4 _HeadForward, _HeadRight, _ActorDissolve, _ActorDissolveEdgeColor, _DitherTex_TexelSize;
             float _FaceStrength, _Penumbra, _FringeStrength, _SkinBounce, _CheekWarmth;
             float _HairShadow, _Occlusion, _HairFlow, _Gloss, _Rim, _ActorCameraVisibility;
@@ -67,7 +68,7 @@ Shader "UPlayground/Character/Silk Shadow"
             half3 normal : TEXCOORD1;
             float2 uv : TEXCOORD2;
             float3 rest : TEXCOORD3;
-            half2 fogAO : TEXCOORD4;
+            half3 fogAO : TEXCOORD4;
             half4 pigment : COLOR;
         };
         Varyings Vert(Attributes v)
@@ -79,7 +80,7 @@ Shader "UPlayground/Character/Silk Shadow"
             o.rest=float3(v.restXY,v.restZRegion.x)*1000;
             o.uv=v.uv;
             o.pigment=v.pigment;
-            o.fogAO=half2(ComputeFogFactor(o.positionCS.z),v.cavity.x);
+            o.fogAO=half3(ComputeFogFactor(o.positionCS.z),v.cavity);
             return o;
         }
         ENDHLSL
@@ -235,6 +236,27 @@ Shader "UPlayground/Character/Silk Shadow"
                 light+=max(0,bounce-light)*complexion*_SkinBounce;
                 half rim=pow(1-facing,3)*smoothstep(-.6,.6,nl)*_Rim;
                 half3 color=base*light+(gloss*_Gloss+edge*rim)*direct*lerp(1,band,.7*hair);
+                #if defined(_SILK_FACE_SDF)
+                // UV3.y 양수는 홍채, 음수는 앞머리 끝이다. 기준 영역이 없는 재질은 건너뛴다.
+                if (_IrisFrame.w > 0)
+                {
+                    half fringe=saturate(-i.fogAO.z)*hair;
+                    half strand=.5+.5*cos(.62*p.x+.105*p.z+.09*p.y);
+                    half shine=pow(saturate(1-abs(dot(n,h)-.88)),12);
+                    color+=fringe*(.3+.7*strand)*half3(.029,.026,.052)*(ambient+direct*shine);
+
+                    float2 eye=(p.xz-float2(p.x<0?_IrisFrame.x:_IrisFrame.y,_IrisFrame.z))/_IrisFrame.w;
+                    // 눈꺼풀이 닫혀 기준 높이가 한 줄로 압축되면 반사광도 사라진다.
+                    float pixelSpan=fwidth(p.z);
+                    half iris=saturate(i.fogAO.z)*(1-smoothstep(1.6,5.5,pixelSpan));
+                    half2 ray=half2(-dot(h,_HeadRight.xyz),dot(h,cross(_HeadForward.xyz,_HeadRight.xyz)));
+                    float2 offset=eye-.68*ray;
+                    half glint=exp2(-64*dot(offset,offset))*saturate(dot(h,_HeadForward.xyz));
+                    half lower=saturate(-eye.y+.18)*saturate(1-dot(eye,eye));
+                    color+=iris*(half3(.17,.024,.036)*lower*(ambient+direct)+
+                                 half3(.74,.81,.94)*glint*direct);
+                }
+                #endif
                 half visibility=saturate(dot(key.color,half3(.2126,.7152,.0722))*key.distanceAttenuation);
                 color*=lerp(1,_FringeTint.rgb,contact*visibility*lerp(.28,1,key.shadowAttenuation));
                 color*=1-cavity;

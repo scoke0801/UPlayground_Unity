@@ -16,6 +16,8 @@ namespace UPlayGround.Components
         public Vector3 headTargetOffset;
         public SkinnedMeshRenderer eyelids;
         public string blinkShape = "Eye_Blink";
+        [Tooltip("지상 이동과 제자리 회전 중에도 자동 깜빡임을 이어간다.")]
+        public bool blinkDuringLocomotion;
         public string[] expressionShapes = Array.Empty<string>();
         private Transform _root;
         private Transform[] _bones;

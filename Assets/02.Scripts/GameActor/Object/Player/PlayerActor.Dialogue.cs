@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using UPlayGround.Data.EnumType;
 using UPlayGround.State;
@@ -18,7 +18,7 @@ namespace UPlayGround
         private bool _suppressFaceLook;
         private bool _suppressFaceBlink;
 
-        /// <summary>애니메이션 평가 전 Idle·대화 얼굴 보정을 복원한다.</summary>
+        /// <summary>애니메이션 평가 전 자동 깜빡임과 대화 얼굴 보정을 복원한다.</summary>
         public void RestoreDialogueFace() => _dialogueFace?.Restore();
 
         private void LateUpdate()
@@ -26,13 +26,16 @@ namespace UPlayGround
             // 대화 중에는 DialogueManager가 일시정지와 명시 제스처를 포함해 갱신한다.
             if (IsDialogueStaged) return;
 
-            if (MovementController?.CurrentState?.StateId != ActorStateId.Idle)
+            if (_dialogueFace == null) return;
+            var state = MovementController?.CurrentState?.StateId;
+            bool moving = state is ActorStateId.GroundMove or ActorStateId.Stop or ActorStateId.TurnInPlace;
+            if (state != ActorStateId.Idle && !(moving && _dialogueFace.blinkDuringLocomotion))
             {
-                _dialogueFace?.Clear();
+                _dialogueFace.Clear();
                 return;
             }
 
-            _dialogueFace?.Apply(null, paused: false, suppressLook: true,
+            _dialogueFace.Apply(null, paused: false, suppressLook: true,
                 suppressBlink: false, deltaTime: DeltaTime);
         }
 

@@ -4,9 +4,67 @@
 
 ## 현재 상태
 
+**2026-12-27 사용자 검수 통과** — 은설의 얼굴 조형·셰이딩과 설아 기준 Humanoid 활 모션 11종을 승인했다. 이후 얼굴 작업에는 `Eunseol_Portrait.blend`와 플레이용 `PlayerModel_Eunseol.prefab`을 기준으로 쓴다. 기존 화살 장착 간격과 일부 자세의 관통은 아래에 별도로 기록했다.
+
+[원화와 수정 전후 비교](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/index.html) · [정면](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Front.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Angle.png) · [필드 근접](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/FieldAngle.png) · [게임 시점](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Game.png)
+
+[은백발·적안 원화](../../ArtSource/ArcherConcepts/00_reference/r001/colors/silver.png)에 맞춰 눈꺼풀과 눈꼬리, 안구, 볼에서 턱까지의 곡선, 콧날, 목선과 앞머리를 다듬었다. [플레이용 모델](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab)에 `Eunseol_Portrait_*` 메시 6개와 재질 6개를 연결했다. [셰이더](../../Assets/06.Shaders/CharacterPorcelain.shader)는 [부위별 채색](../../Assets/06.Shaders/CharacterPorcelain.hlsl)에서 홍채와 입술의 반사광, 코와 턱의 그림자, 은발의 결을 처리한다. 원래 FBX와 플레이용 Variant, 본 133개와 프리팹 내부 식별자 413개를 유지했다. 착의 상태에서 그리는 삼각형은 145,424개에서 154,922개로 늘었다. 이 중 턱 윤곽 2,336개는 피부 정점을 함께 쓴다. [프리팹 변경분](../../ArtSource/ArcherConcepts/Modular/02_blender/Portrait/Eunseol_Portrait.patch)은 Git 추적 밖인 모델에서 이번에 바뀐 참조와 위치, 경계만 담는다. 수정 전 프리팹과 같은 바이트로 복원되는지 메모리에서 검산했다.
+
+[Blender 편집본](../../ArtSource/ArcherConcepts/Modular/02_blender/Portrait/Eunseol_Portrait.blend)을 다시 열어 머리 회전과 형상을 검사했다. Unity 재임포트 후 제작 좌표와의 최대 차이는 0.00037mm였다. 스킨 가중치, 양쪽 눈 연결과 얼굴 텍스처 `T1`의 밉 레벨 1개를 확인했고 셰이더 메시지는 0건이었다.
+
+- 비교 창의 768×768 구도에서 붉게 보이는 홍채 영역의 중심이 원화에서 얼마나 떨어져 있는지 쟀다. 화면 왼쪽과 오른쪽 순서로 정면은 26.7·22.7px에서 3.5·0.4px로, 사선은 27.0·26.9px에서 5.8·3.8px로 줄었다. 사선은 두 모델 모두 카메라를 30도 돌려 8.6도 기울이고 눈을 수동으로 4도 돌렸다. 자동 시선과 눈 깜박임은 추가하지 않았다.
+- 사선에서 입과 턱 끝의 위치, 은발의 가닥과 반사광에는 원화와 차이가 남는다. 공용 몸체, 눈 분리, 의상과 활 외형은 이전에 사용자 검수를 통과했다. [얼굴 B안](../../ArtSource/ArcherConcepts/Modular/04_review/FaceLook/UnityB.png)은 비교용이다.
+
+### 설아 기준 Humanoid 활 동작
+
+[세 화면 동시 재생](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/HumanoidBow.mp4) · [일반 5타의 손과 턱](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Release.png) · [기술 5의 화살과 시위](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Gap.png) · [필드 일반 1타](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Attack.png)
+
+- 설아와 은설의 플레이용 프리팹이 공유하는 `SeolA_PlayerMotions`에서 대기, 일반 1~5타, 기술 1·3·4·5와 궁극기 11개를 찾았다. Unity 프리뷰에서 실제 Humanoid 아바타 두 개에 같은 클립을 재생하고 장착 보정을 적용했다. 4·5타는 같은 클립에 서로 다른 발사 시각을 쓴다. 영상은 30fps, 706프레임이다. 종료점 11곳과 발사 15회의 1ms 전·당시·1ms 후를 포함해 각 아바타를 762개 시점에서 검사했다. 필드 물리와 이펙트는 제외했다.
+- 같은 뼈 자세에서 수정 전후 피부를 검사했다. 시위와 얼굴이 교차하던 1타의 한 프레임은 해소했다. 두 얼굴 모두 화살이 얼굴을 통과하는 장전 장면은 7프레임, 오른손이 턱 아래를 파고드는 장면은 일반 5타의 1프레임이다. 손과 시위가 옆머리와 겹치는 자세도 있다. 비교 화면에서 해당 장면으로 바로 이동할 수 있다.
+- 은설의 발사 1ms 전 시위 중심과 오른손 기준점의 최대 간격은 0.00103mm였다. 오른손 기준점에서 손 표면까지는 약 3.18mm였다. 실제 화살은 장착 배율을 적용하면 길이가 546.05mm이고 장착 기준은 670.2mm여서 꼬리가 시위보다 124.15mm 앞에 있었다. 궁극기는 화살촉이 받침까지 52.43mm 모자랐다. 임시 사본에서 장착 기준만 546.05mm로 바꾸면 꼬리가 맞지만 일반 3타와 궁극기에서 각각 62.64mm, 176.58mm 모자라고 기술 5의 마지막 발사에도 손과 턱이 교차했다. 실제 장착 설정, 모션과 이벤트는 변경하지 않았다.
+- `RiverBasin4km` 격리 플레이에서 은설을 해금하고 패드로 교체·이동·카메라 회전·일반 1타를 확인했다. 실제 1타는 `Bow_Attack_A_1_All_Fast`였고 0.667초에 화살 꼬리 간격이 124.03mm였다. 필드 근접 사진은 같은 조명과 자세에서 별도 카메라로 촬영했다. 마지막 입장부터 종료까지 오류 0건, 비활성 VideoPlayer와 은설 무게 프로필 누락에 따른 기본 배율 경고 각 1건이었다. 실시간 명중 판정과 다른 기술의 필드 연속 재생은 확인하지 않았다.
+- 영상 완성 뒤 별도 재촬영 중 D3D11 장치 오류 `0x887a0005`가 발생해 편집기가 종료됐다. 해당 프레임은 영상에 포함되지 않는다. 재시작 후 추가 렌더 없이 저장된 메시·재질과 셰이더를 확인했다. 원래 설정의 측정 파일 24개와 임시 길이 실험 파일 13개가 각각 재측정 결과와 일치했다. 기존 촬영본으로 다시 인코딩한 영상도 동일했다.
+
+승인 후 촬영 프레임과 시험본, 중복 사본 1,873개(92,728,319바이트)를 추가 정리했다. 최종 비교 화면과 영상, 편집 원본, 재생성 스크립트는 보존했다. [Unity용 FBX](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/SilverArcher.fbx)는 같은 파일의 중복 내보내기 사본만 제거했다. 전달 ZIP에는 현재 폴더에 없는 리그 제작 스크립트와 당시 프리팹이 있어 보존했다.
+
+### 제작과 재검사
+
+1. [제작 폴더](../../ArtSource/ArcherConcepts/Modular/02_blender/Portrait)의 `measure.cs.txt`를 Unity MCP에서 실행한다. 기존 몸체와 의상을 `Finish`에서 다시 만들 때는 그 작업을 먼저 마친다. Unity와 Blender는 각각 사용 직전에 AgentBridge 사용권을 받고, 작업이 끝나면 반환한다.
+2. 저장소 루트에서 NumPy와 SciPy로 `fringe.py`, `face.py`를 차례로 실행한다. 측정값과 생성 메시의 임시 경로는 `output/EunseolFace/`다.
+3. `shoot.cs.txt`의 `// 추가 적용` 위치에 `fit.cs.txt`를 넣어 미리 본다. `apply.cs.txt`에도 같은 내용을 넣고 `previewOnly=true`로 대상을 검사한 뒤 `false`로 저장한다. `verify.cs.txt`로 재임포트 후 검사하고, 적용 코드를 넣지 않은 `shoot.cs.txt`로 저장본을 촬영한다. `field.cs.txt`는 격리 플레이에서 은설이 출전한 동안에만 실행한다.
+4. [Blender 편집본](../../ArtSource/ArcherConcepts/Modular/02_blender/Portrait/Eunseol_Portrait.blend)은 백그라운드에서 `SilverArcher_Humanoid_r02.blend`를 열고 `author.py`로 별도 생성한다. 편집본을 다시 열어 `verify_blend.py`로 형상과 머리 회전을 확인한다. Blender의 정점색은 편집용이며 최종 채색은 Unity에서 본다.
+5. `humanoid.cs.txt`를 Unity MCP로 실행하고 저장소 루트에서 `bow_eval.py`로 프레임과 교차를 비교한다. 장착 길이만 따로 검사할 때는 먼저 기본값으로 측정한 뒤 `lengthTrial=true`로 사본을 측정하고 `bow_eval.py --length-trial`을 실행한다.
+6. `bow-film.cs.txt`는 동작 번호 `idx=0~10`마다 화면 번호 `panel=0~2`로 나누어 촬영한다. `panel=3`과 `4`는 각각 5타와 기술 5의 근접 사진이다. 촬영 후 Node로 `bow_encode.cjs`를 실행하면 FFmpeg로 `output/EunseolFace/BowTest/HumanoidBow.mp4`를 만든다. 재생과 프레임 수를 확인하고 비교 폴더에 반영한다. 얼굴 비교 사진을 교체하면 Pillow·NumPy·SciPy로 `portrait_check.py`를 실행하고 `index.html`의 `irisPoints`도 갱신한다.
+
+## 이전 제작 기록
+
+아래 검수 내용은 각 작업 당시의 모델과 시험 조건을 기준으로 한다.
+
+### 기존 의상·무기와 눈 분리 작업
+
+은설의 기본 활과 플레이어 장착용 활은 `Eunseol_CraneBow` 메시와 재질을 쓴다. [장착](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/BowEquipped.png) · [금학 문양](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/BowDetail.png) · [활 단독](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Bow.png) · [시위 당김](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/BowDraw.png). 프리뷰에서 `StringCenter`를 33cm 옮겨 가중치별 이동을 확인했다. 발사 동작의 최신 검수 결과는 위의 설아 기준 Humanoid 활 동작에 기록했다. 손가락별 접촉은 따로 측정하지 않았다. 재생성 시 `Finish`의 `bowmeasure.cs.txt`, `bow.py`, `bowbuild.cs.txt`, `bowequip.cs.txt`, `bowcheck.cs.txt` 순으로 실행한다.
+
+양쪽 겨드랑이를 덮는 몸판과 겹깃을 만들고 팔 보호대, 허리띠, 안자락, 발등과 밑창을 교체했다. 새 금장과 홍색 보석은 `Eunseol_Guard`, `Eunseol_Sash`, `Eunseol_Vamp`에서 가져온다. [상체](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Blouse.png) · [왼쪽](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/ArmL.png) · [오른쪽](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/ArmR.png) · [보호대](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/GuardR.png) · [허리](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Sash.png) · [발등](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Shoes.png). `uppercheck.cs.txt`와 `tailcheck.cs.txt`로 촬영한다. [팔 올림](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Raised.png)은 왼팔을 39도 올린 의상만 베이크했다.
+
+바지 무릎의 열린 경계를 메우고 본 가중치를 통일했다. 장화는 정강이를 한 곡면으로 다시 만들어 양발에 `Eunseol_GoldBoot`를 적용했다. [금장 확대](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Gold.png) · [사선](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/GoldAngle.png) · [하의 정면](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Legs.png) · [하의 사선](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/LegsAngle.png) · [무릎 굽힘](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/LegsFlex.png). 굽힘 사진은 에디터에서 왼쪽 무릎을 50도 돌리고 바지와 장화만 베이크했다. 재촬영은 `goldcheck.cs.txt`와 `legs.cs.txt`를 쓴다.
+
+플레이용 은설의 겉옷은 `Eunseol_Sleeves`를 바탕으로 만든 `Eunseol_Fit_outfit`이다. 옷깃과 매듭을 다시 만들고 치마에 학과 물결을 이어 배치했다. 양쪽 장화의 금장과 면 방향을 정리했다. [정면](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Full.png) · [사선](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Quarter.png) · [후면](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Rear.png) · [매듭](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Clasp.png) · [옷깃](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Collar.png) · [옷단](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Hem.png) · [장화](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Boots.png)
+
+얼굴에서 눈을 분리해 머리 아래 `LeftEye`와 `RightEye`로 연결했다. [정면](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Eyes.png) · [눈숨김](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Hidden.png) · [왼눈](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/OnlyLeft.png) · [오른눈](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/OnlyRight.png) · [좌우①](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Left.png) · [좌우②](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Right.png) · [위](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Up.png) · [아래](../../ArtSource/ArcherConcepts/Modular/02_blender/Finish/Down.png)는 에디터에서 표시와 회전을 바꿔 촬영했다. 자동 시선과 눈 깜박임은 연결하지 않았다. 실제 전투 중 옷과 장식 변형은 사용자 테스트 대기.
+
+재생성은 저장소 루트에서 `Finish/measure.cs.txt`를 Unity MCP로 실행한 뒤 `finish.py`(NumPy, SciPy), Unity의 `build.cs.txt`, `verify.cs.txt`, `full.cs.txt`, `toggle.cs.txt` 순으로 진행한다.
+
+### 이전 소매와 몸체 작업
+
+양쪽 어깨에서 보호대까지 소맷부리를 한 곡면으로 이어 만든 `Eunseol_Sleeves`와 왼쪽 보호대의 면 방향을 바로잡은 `Eunseol_BracerL`을 프리팹에 연결했었다. 보호대의 강한 흰 반사를 줄였다. [팔 펼침](../../ArtSource/ArcherConcepts/Modular/02_blender/Sleeves/Front.png) · [팔 내림](../../ArtSource/ArcherConcepts/Modular/02_blender/Sleeves/Lower.png) · [사선](../../ArtSource/ArcherConcepts/Modular/02_blender/Sleeves/Angle.png) · [후면](../../ArtSource/ArcherConcepts/Modular/02_blender/Sleeves/Back.png). [팔꿈치 굽힘](../../ArtSource/ArcherConcepts/Modular/02_blender/Sleeves/Flex.png)은 에디터에서 수동으로 만든 자세다. 원본 FBX는 유지했다.
+
+겉옷 `Silver5_0`에 기존 학·물결 원본 `T5`와 구름 비단 `Eunseol_CloudSilk`를 함께 사용한다. [수정 전](../../ArtSource/ArcherConcepts/Modular/02_blender/Silk/Front.png) · [옷단](../../ArtSource/ArcherConcepts/Modular/02_blender/Silk/Hem.png)
+
+의상을 해제하면 은설의 133본에 맞춘 AsterMotion 파생 메시 4개와 전용 재질 `Eunseol_Aster`를 표시한다. 얼굴은 기존 것을 유지한다. [얼굴과 목](../../ArtSource/ArcherConcepts/Modular/02_blender/AsterFit/Tone.png) · [소매 교체 전 착의](../../ArtSource/ArcherConcepts/Modular/02_blender/AsterFit/Worn.png) · [정면](../../ArtSource/ArcherConcepts/Modular/02_blender/AsterFit/Front.png) · [사선](../../ArtSource/ArcherConcepts/Modular/02_blender/AsterFit/Angle.png) · [후면](../../ArtSource/ArcherConcepts/Modular/02_blender/AsterFit/Back.png). Unity 프리뷰에서 착의 전환을 확인했다. 실제 전투 중 변형은 사용자 테스트 대기.
+
 **6단계 활 모션 정본은 사용자가 지정한 Humanoid r02다.** Blender 리그와 Unity `Revision02` 프리팹을 함께 기준으로 삼는다. 기존 캐릭터와 별도로 등록했다.
 
-[관절·파지·발사축·실제 TPS 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html) · [전달 ZIP](../../ArtSource/ArcherConcepts/Modular/SilverArcher_Humanoid_r02.zip) · [작업 리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend) · [FBX·Avatar](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/SilverArcher.fbx) · [독립 검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/Eunseol.prefab)
+[관절·파지·발사축·실제 TPS 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html) · [전달 ZIP](../../ArtSource/ArcherConcepts/Modular/SilverArcher_Humanoid_r02.zip) · [작업 리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend) · [FBX·Avatar](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/SilverArcher.fbx) · [독립 검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab)
 
 후속 리깅·물리·활 작업은 아래 SHA-256과 대조한 뒤 Humanoid r02의 사본에서 시작한다. Blender 정지 외형 비교에는 별도 정본인 `SilverArcher_Retopo_r02.blend`를 사용한다. 기존 생성기는 정본 경로에 저장하므로 재실행 전에 출력 경로를 분리한다.
 

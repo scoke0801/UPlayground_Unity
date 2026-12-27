@@ -33,7 +33,7 @@
 
 | 주제 | 문서 |
 |---|---|
-| 한국풍 | [매화 조형](../work-status/maehwa.md) · [매화 얼굴](../work-status/maehwa-face.md) · [묵화·표정과 양손·양팔 대기 자세](../work-status/black-plum.md) · [청운](../work-status/hwando-swordsman.md) · [금휘](../work-status/kingfisher-guard.md) · [여화](../work-status/moon-oracle.md) |
+| 한국풍 | [매화 조형](../work-status/maehwa.md) · [매화 얼굴](../work-status/maehwa-face.md) · [묵화·표정과 양손·양팔 대기 자세](../work-status/black-plum.md) · [청운](../work-status/hwando-swordsman.md) · [금희](../work-status/kingfisher-guard.md) · [여화](../work-status/moon-oracle.md) · [설화 · 대검 정본](../work-status/seolhwa.md) |
 | 그 밖의 동료 | [단홍](../work-status/red-lancer.md) · [은설](../work-status/archer-concepts.md) · [봄](../work-status/star-mage.md) · [월영](../work-status/twin-daggers.md) |
 | 제작 중·보류 | [AsterBase 공용 몸체](../work-status/aster-base.md) · [쌍검 암살자](../work-status/twin-swords.md) · [나루](../work-status/naru-tripo.md) |
 | 폐기한 시안 | [숲의 궁수](../work-status/falcon-archer.md) · [해월](../work-status/haewol.md) |

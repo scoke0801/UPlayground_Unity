@@ -1,15 +1,25 @@
-# 월영(Woryeong) · 사막 부족 쌍단검 암살자
+# 월영(Woryeong) · 쌍단검 암살자
 
-[동료 등록과 출전 검증](party-seven.md) · ID 17 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab)
+[동료 등록과 출전 검증](party-seven.md) · ID 17 · [월영 검수 프리팹](../../Assets/08.Models/Characters/Production/Player/Woryeong/Woryeong_Toon.prefab)
 
 ## 현재 상태
 
-**6단계 Humanoid T14 작업 정본 등록 · 의상 물리 반영 · 사용자 테스트 대기.** [월드와 아트 위키](../wiki/world-art.md) · [제작 기준](../../.claude/skills/uplayground-character-production/references/resources.md) · [T14 검수 보고서](evidence/twin-daggers/T14/index.html)
+**Humanoid 쌍검 동료 · 사용자 테스트 대기.** [플레이 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab)을 `Player/Model/Woryeong`으로 등록했다. [편집 원본](../../ArtSource/Woryeong/06_retopo/Woryeong.blend)과 외형 검수본을 유지했다. [재생성 본문](../../ArtSource/Woryeong/UnityRig/)은 Unity MCP의 execute_code에서 01~04 순으로 실행한다. 프리팹과 Rig_ 메시를 덮어쓰므로 로컬 수정과 메타를 먼저 보존한다.
 
-- 확정 이름은 **월영(Woryeong)**이다. Unity 검수 프리팹과 T14 보존본의 파일명은 Woryeong.prefab, 루트 이름은 Woryeong이다. 기존 GUID e1f1133de183d9841843416fde97a5ca를 유지했다. TwinDaggers는 제작 폴더와 원본 파일의 식별자로 유지한다.
-- 외형 기준은 사용자 확정 [착의 r07](../../ArtSource/TwinDaggers/Modular/02_blender/TwinDaggers_A_Lite07.blend)과 [20구도 비교](../../ArtSource/TwinDaggers/Modular/04_review/lite07/index.html)다. [헤어 단독 r04](../../ArtSource/TwinDaggers/Modular/02_blender/TwinDaggers_Adult_Base_TPose_r04_Hair04.blend)도 유지한다.
-- 다음 작업은 [T14 Blender 작업본](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T14/TwinDaggers_T14.blend)과 [Unity 보존본](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T14/Canonical/)의 사본에서 시작한다. [검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong.prefab)은 T13과 같은 FBX에 [별도 의상 메시](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/Outfit_Hem.asset)를 연결한다. FBX만으로는 T14가 복원되지 않는다. 실제 플레이어 교체는 미수행이다.
-- 강공격 F204~212의 오른쪽 자락과 허리띠, 달리기 무릎을 우선 보정한다. 후속 후보 hemTurn의 자락 간 겹침을 같은 구도에서 확인한 뒤 물리 켬·끔을 재측정한다. TPS에서 어깨·두건 간섭, 접지, 장비 중복과 타격 판정, 중단 복귀 및 사용자 외형 확인이 남았다.
+- AsterMotion의 팔을 70° 내린 자세로 스키닝했다. 릴리의 무기별 모션 목록을 월영 전용으로 복사하고 14번 공용 쌍검 세트와 월영 전용 [월광·월식](../../ArtSource/Woryeong/TwinBlades/)을 연결했다. [대기](../../ArtSource/Woryeong/UnityRig/Idle.png)와 [강공격](../../ArtSource/Woryeong/UnityRig/HeavyAttack_1.png)은 무기 교체 전 각 클립 32% 시점의 베이크 프리뷰다. 눈과 깜빡임 참조를 연결했으며 대화 동작은 미검증이다.
+- [월광](../../ArtSource/Woryeong/TwinBlades/Wolgwang.png)은 오른손 직검, [월식](../../ArtSource/Woryeong/TwinBlades/Wolsik.png)은 왼손 곡도다. 다면도를 세 열로 분리하고 월광의 앞·뒤를 180도 돌려 Tripo HD 3.5에 제출했다. GLB에서 다시 만들 때는 별도 Blender 5.2 백그라운드에서만 prepare.py를 실행한다. 빈 장면에서 시작해 편집본과 FBX, PNG를 저장한다. Unity에서 04_TwinBlades.csx로 전용 재질과 메시를 연결하고 잔상 끝점을 각 메시의 칼끝에 맞춘다.
+- [MagicaCloth2 BoneSpring](https://magicasoft.jp/en/mc2_bonespring_startguide/)과 [각도 제한](https://magicasoft.jp/en/mc2_magicacloth_anglelimit/)을 참고했다. 옆머리·바지 바깥쪽·가슴의 좌우 루트에 각각 9·12·8mm와 9·5·6° 제한을 적용했다. 허리끈과 상의는 스키닝으로 움직인다.
+- RiverBasin4km 격리 Play에서 묵화로 시작해 월영을 해금하고 교대했다. 안내창을 닫은 뒤 가상 패드 이동과 공격으로 4.1m 이동, Attack 진입, 해당 입력 구간 오류·경고 0건을 확인했다. 세 팀 모두 실행 중이었다. 6개 표본에서 왼쪽 루트의 정지 기준 최대 변위는 옆머리 8.5mm, 바지 11.1mm, 가슴 6.5mm였다. 표본이 적어 빠른 연속 회전의 관통, 손가락 파지와 잔진동은 사용자 테스트 대기다.
+
+- [각도별 수정 전후와 안구 분리 확인](../../ArtSource/Woryeong/06_retopo/FaceReview/Eyes.html)에서 시선·깜빡임과 양쪽 안구의 표시 상태를 바꿔 볼 수 있다. [97° 측면](../../ArtSource/Woryeong/06_retopo/FaceReview/Profile97.png)에서 입가를 가르던 선은 얼굴 윤곽선 마스크로 정리했다. 턱밑의 빈 채색을 피부 그림자로 이었다. 입은 정적이며 머리카락과 의상은 그대로다.
+- [회전 비교 화면](../../ArtSource/Woryeong/06_retopo/FaceReview/Turn.html)은 [12방향 참고도](../../ArtSource/Woryeong/00_reference/Turnaround.png)와 분리 전후 프리팹을 30° 간격으로 보여 준다. 참고도의 중간 각도는 정면·측면 원화에서 추정했다. [원화 겹쳐 보기](../../ArtSource/Woryeong/06_retopo/FaceReview/index.html)와 [측면 비교](../../ArtSource/Woryeong/06_retopo/FaceReview/Side.png)로 조형을 확인할 수 있다.
+- `IB_Face_Face_Retopo` 아래 `LeftEyeSocket/LeftEye`와 `RightEyeSocket/RightEye`가 독립된 안구다. 회전축의 부모는 안와에 맞춘 기울기와 배율을 유지하고, 자식의 로컬 회전으로 시선을 바꾼다. 검수 범위는 Y축 좌우 12°, X축 상하 9°다. 좌우는 월영 기준이다.
+- 얼굴의 `SkinnedMeshRenderer`에서 `Eye_Blink` 또는 `Eye_Blink_L`·`Eye_Blink_R`을 0~100으로 조절한다. 양눈 키와 좌우 키를 중복 적용하면 같은 변형이 더해진다. [왼눈 윙크](../../ArtSource/Woryeong/06_retopo/FaceReview/Wink.png) 등 표정에는 FBX의 블렌드셰이프 법선을 가져와 반대쪽 음영을 고정했다. 저장한 프리팹에서 정면·38°·90° 직접 렌더와 베이크를 대조했다. 위·아래와 사선을 포함한 15개 시점에서 눈을 완전히 감으면 안구를 숨기거나 회전해도 화면이 같았다.
+- [얼굴 재생성](../../ArtSource/Woryeong/refine_face.py)과 [안구·눈꺼풀 생성](../../ArtSource/Woryeong/eyes.py)은 편집 원본, `06_retopo/FaceSource.npz`, `06_retopo/FaceCage.npz`, `00_reference/FaceTarget.png`와 현재 FBX를 사용한다. Blender 5.2에서 다시 생성한 FBX와 `Face.png`, `FaceInk.png`, `Eyes.png`가 Unity 적용본과 일치했다.
+- 프리팹에서 `Outfit`을 숨기면 Astera 원본 몸체가 보인다. 상의·바지·각 부츠만 숨기면 `ActorBodyLayer`가 해당 부위만 복원한다. 팔 붕대 아래에는 원래 팔이 있다.
+- [몸체 추출 스크립트](../../ArtSource/Woryeong/export_body_regions.py)는 편집 원본의 `AsterPreview`를 네 부위로 나눈다. 출력한 `Woryeong_BodyRegions.fbx`는 검수 프리팹과 같은 폴더에서 사용한다.
+- 의상 착탈은 안구 분리 전에 확인했다. 현재 Unity 기본 착장의 표시량은 158,486삼각형이다. 얼굴은 20,404삼각형, 안구는 각각 2,592삼각형이다.
+- 아래 T14와 이전 단계는 구 모델 작업 기록이다.
 
 ## 6단계 Humanoid T14
 
@@ -21,7 +31,7 @@
 
 ## 6단계 Humanoid T13
 
-[양손 파지 전후 9장과 측정](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T13/index.html) · [쌍검 영상](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T13/DualBlade.mp4) · [T13 작업본](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T13/TwinDaggers_T13.blend) · [검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong.prefab). r07 SHA-256 일치. T12 사본에서 작업했고 기존 검수 FBX와 Avatar 설정만 교체했다. 플레이어·장비·공용 클립은 유지했다.
+[양손 파지 전후 9장과 측정](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T13/index.html) · [쌍검 영상](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T13/DualBlade.mp4) · [T13 작업본](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T13/TwinDaggers_T13.blend) · [현재 플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab). r07 SHA-256 일치. T12 사본에서 작업했고 기존 검수 FBX와 Avatar 설정만 교체했다. 플레이어·장비·공용 클립은 유지했다.
 
 - [Blender 보정](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T13/grip.py)은 T12 입력, 마지막 인수 100으로 실행한다. 장갑 중심을 손목 쪽으로 최대 19mm 보정하고 팔뚝부터 회전을 분산했다. 왼손 100°와 추가 기울기 −20°, 오른손 78°를 장갑·단검·소켓·칼끝에 함께 적용했다. 손가락별 파지 애니메이션은 없고 쥔 장갑 형태를 사용한다. 임포트 설정은 이 모델의 팔·손목 근육 범위를 조정하므로 다른 무기와 실제 판정은 별도 확인이 필요하다.
 - Unity 고정 카메라에서 기존 쌍검 6클립과 중단 혼합을 Foot IK 켬, 천 물리 끔으로 재생했다. 30fps 281프레임 재디코딩과 비교 컷 9쌍 확인. 유효 Humanoid 51본, humanScale 1.022744, 스킨 13개, 정점 92,615개, 79,669삼각형, 재질 10종 14슬롯.
@@ -33,7 +43,7 @@
 
 [머리 고정감 정밀 검토](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T12/Rig/index.html) · [Yura와 고정 카메라 비교](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T12/Rig/Fixed.mp4) · 측정 코드. T12 변경 없이 검토했다. 이전 영상은 머리를 추적하고 1초에서 대기와 별도 걷기를 바로 붙였다. 걷기 한 주기에서 머리의 상하 이동은 37mm, 목 기준 머리 회전 폭은 Yura와 같은 6.93°다. 루트 기준 머리 회전 폭은 Yura 5.86°, T12 2.95°이며 평균 숙임은 10.84°와 19.86°다. 필수 매핑 누락이나 얼굴 스킨 정지는 없었다. 임시 Avatar의 목 위치만 20mm 뒤로 이동하면 걷기 숙임은 줄지만 달리기 회전 폭도 줄어 적용하지 않았다. 골반부터 목까지의 기준 자세와 회전축을 함께 검토할 필요가 있다.
 
-[목과 목도리 전후 비교](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T12/index.html) · [상반신 영상](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T12/Neck.mp4) · T12 작업본(정리됨) · [보정 스크립트](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T12/neck.py) · [검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong.prefab). r07 해시와 T11 작업본 보존. 같은 FBX 경로와 GUID를 유지했다.
+[목과 목도리 전후 비교](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T12/index.html) · [상반신 영상](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T12/Neck.mp4) · T12 작업본(정리됨) · [보정 스크립트](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T12/neck.py) · [현재 플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab). r07 해시와 T11 작업본 보존. 같은 FBX 경로와 GUID를 유지했다.
 
 목 전체가 머리를 따라가던 스킨을 머리·목·가슴에 나눠 연결하고 목 밑동을 넓혔다. 목도리 앞주름을 턱 쪽으로 올리고 땋은 머리 쪽은 보정량을 줄였다. 대기 17프레임에서 턱과 목도리 사이의 세로 간격은 약 60 → 25px다. 640×540 원본의 x=313 기준이다. Unity 동일 조건 7시점의 전후 본 좌표가 일치한다. 첫 빈 프레임은 비교에서 제외하고 영상은 첫 두 프레임을 다시 촬영해 30fps 281프레임 재디코딩을 확인했다. 목 본 길이 86mm, 유효 Avatar 51본, humanScale 1.022744다.
 
@@ -41,7 +51,7 @@ T 자세 정점 가중치 정규화 통과. 두건과 머리·헤어·의상은 
 
 ## 6단계 Humanoid T11
 
-[Unity 비교 8장과 피부색 전후](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T11/index.html) · 작업본(정리됨) · [검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong.prefab). r07 해시 보존. T10 영상과 좌표는 이전 상태다. FBX·재질 참조 GUID와 프리팹을 유지했다.
+[Unity 비교 8장과 피부색 전후](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/T11/index.html) · 작업본(정리됨) · [현재 플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab). r07 해시 보존. T10 영상과 좌표는 이전 상태다. FBX·재질 참조 GUID와 프리팹을 유지했다.
 
 - [리그](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/rig11.py)에서 조립 당시 손목의 두 회전을 풀어 장갑과 단검을 함께 정렬했다. 사진에서 아래로 향한 칼끝을 위로 돌리는 것으로 해석했다. FBX 왕복 후 13개 메시 79,669삼각형, T 자세 양 단검과 각각의 장갑·몸체·의상 간 교차 0쌍이다.
 - [피부색](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/skin11.py)은 첫 이미지 노드에서 누락된 몸체 보정과 목 경계색을 포함해 body0·head0을 다시 구웠다. 방향별 음영은 제외했다. Avatar의 양팔·손·소켓·칼끝 기준 8개를 동기화했다. 유효 Humanoid 51본, humanScale 1.022744다.
@@ -49,7 +59,7 @@ T 자세 정점 가중치 정규화 통과. 두건과 머리·헤어·의상은 
 
 ## 6단계 Humanoid T10
 
-**검수용 제작본 · 실전 물리와 사용자 테스트 대기.** 사용자 확정 외형은 아래 r07이다. T10 작업본(정리됨) · [전후 비교와 궤적](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/index.html) · [쌍검 30fps 영상](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/DualBlade.mp4) · [좌표](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/review.csv) · [검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong.prefab) · [FBX](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/TwinDaggers.fbx). ArtSource와 모델은 로컬 보존 대상이다. 프리팹 GUID는 `e1f1133de183d9841843416fde97a5ca`, FBX는 `7b51ddd4524180a478eb880b1c7ee35a`다. 실제 플레이어와 장비·모션 데이터는 변경하지 않았다.
+**검수용 제작본 · 실전 물리와 사용자 테스트 대기.** 사용자 확정 외형은 아래 r07이다. T10 작업본(정리됨) · [전후 비교와 궤적](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/index.html) · [쌍검 30fps 영상](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/DualBlade.mp4) · [좌표](../../ArtSource/TwinDaggers/Modular/04_review/Humanoid/review.csv) · [현재 플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab) · [FBX](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/TwinDaggers.fbx). ArtSource와 모델은 로컬 보존 대상이다. 프리팹 GUID는 `e1f1133de183d9841843416fde97a5ca`, FBX는 `7b51ddd4524180a478eb880b1c7ee35a`다. 실제 플레이어와 장비·모션 데이터는 변경하지 않았다.
 
 - 원본과 Source.blend 사본의 SHA-256이 r07과 일치한다. 리그 생성에서 마스크와 팔꿈치 키를 평가하고 부모 분리 전 행렬을 보관했다. 반전된 장화·장갑·단검의 면 방향, 오른쪽 단검의 왼손 중복, 앞자락의 좌우 늘어짐을 수정했다. 베이크는 광원 음영을 제외한 색상 12장과 노멀 6장이다. 실제 Unity 스킨 13개, 정점 92,582개, 79,669삼각형, URP Lit 10종 14슬롯이다. Blender의 절차적 거칠기는 재질별 평균으로 근사했다.
 - Avatar 유효, Humanoid 51본, humanScale 1.022771이다. 양 단검과 칼집은 각 소켓 가중치 1을 확인했다. 손가락 본은 매핑했으나 쥔 장갑 형상은 손에 고정했다. 독립 손가락 동작과 장비 교체는 남았다. 머리·스카프·옷자락 BoneSpring 5개는 프리팹에서 참조만 확인했다.

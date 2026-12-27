@@ -7,8 +7,9 @@
 | 전투·무기·밸런스 | [전투와 실행 데이터](combat.md) |
 | 스토리·퀘스트·아이템 경제 | [콘텐츠와 진행](content.md) |
 | NPC 생활·외형·대사 Bake | [NPC](npc.md) · [성채 군중 검증](../work-status/evidence/citadel/crowd.html) · [주민 지도](../work-status/evidence/citadel/population.html) |
-| 월드·환경·캐릭터 아트 | [월드와 아트](world-art.md) |
+| 월드·환경·캐릭터 아트 | [월드와 아트](world-art.md) · [설화](../work-status/seolhwa.md) |
 | UI·펫·이동·하늘 | [플레이어와 화면](player-ui.md) |
+| 캐릭터 성장 트리·보상·검수 | [성장 개편 현황](../work-status/character-growth-overhaul.md) |
 | 구조·도구·성능 | [개발과 검증](development.md) |
 
 정리 이력은 [정리 기록](cleanup.md)에 있다.

@@ -1,10 +1,10 @@
 # 여화(Yeohwa) · 달의 신관 대검사
 
-[동료 등록과 출전 검증](party-seven.md) · ID 19 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Yeohwa.prefab)
-
 ## 현재 상태
 
-**6단계 진행 중 · r50에서 작업 중단.** 승인 외형 정본은 r43, 재개 기준은 아래 r50 Blender 작업본과 Unity 프리팹이다. 다음 수정은 사본에서 진행한다. 플레이용 Variant는 r50을 상속한다.
+2026-12-26 여화의 Unity 모델, 제작용 이전 버전, 초상화, 출전 등록을 제거했다. 대검 ID 19는 [설화](seolhwa.md)에 사용할 예정이다.
+
+## 제거 전 기록
 
 [Arin과 턱선 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/ArinCompare.png) · [Unity 프리뷰 측정](../../ArtSource/MoonOracle/Modular/04_review/r50/ArinClips.csv). 같은 클립 0.50초에서 Arin도 목이 앞으로 기울지만 r49처럼 턱 밑이 두 번 접히지는 않았다. r50은 해당 굴곡이 사라졌다. 기본 대기·대검 대기·방어 순으로 목 본의 월드 X 회전은 Arin 22.0°·41.5°·45.1°, r50 8.9°·32.3°·28.3°다. 리그별 본 축이 달라 외형은 측면 윤곽과 함께 판단한다. Arin은 수정하지 않았다.
 

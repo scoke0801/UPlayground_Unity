@@ -50,16 +50,18 @@ Unity 프리뷰에서 양쪽 아래팔을 62° 돌린 정지 자세를 추가로
 
 ## 기존 6종의 적용 기록
 
+현재 [금희](kingfisher-guard.md)는 Astera 공용 몸체 `GH_Astera`와 별도 착장 메시를 사용한다. 몸체 재질의 `_Lining`은 착의용 안감 표시다. 아래 금휘의 자동 전환과 프리뷰는 교체 전 기록이다.
+
 기존 제작 프리팹에 [몸체 전환 컴포넌트](../../Assets/02.Scripts/GameActor/Component/Common/ActorBodyLayer.cs)를 추가했다. 주 의상을 숨기면 착의용 피부와 연결된 의상 부속도 그리기를 멈추고 기존 Adult 몸체가 보인다. 다시 켜면 원래 착의가 복원된다. 무기와 머리 장식은 별도다. 단홍과 여화는 기존 루트 비활성 상태를 보존했다. 검은 매화의 제작 기록은 [별도 문서](black-plum.md)에 있다.
 
 | 제작 프리팹 | 숨길 오브젝트 | 기존 몸체와 리그 적용 사본 | Unity 프리뷰 |
 |---|---|---|---|
-| [금휘](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Model/Geumhwi.prefab) | `outfit` | [r16 FreeBody의 마스크 해제](../../ArtSource/KingfisherGuard/Modular/02_blender/BodyLayer/Geumhwi_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Geumhwi0.png) · [숨김](../../ArtSource/BodyLayers/Review/Geumhwi1.png) · [관절](../../ArtSource/BodyLayers/Review/GeumhwiPose.png) |
-| [월영](../../Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong.prefab) | `outfit` | [Adult Base T포즈 r04](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T14/BodyLayer/Woryeong_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Woryeong0.png) · [숨김](../../ArtSource/BodyLayers/Review/Woryeong1.png) · [관절](../../ArtSource/BodyLayers/Review/WoryeongPose.png) |
-| [단홍](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Danhong.prefab) | `outfit` | [Adult Base T포즈 r08](../../ArtSource/RedLancer/Modular/02_blender/BodyLayer/Danhong_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Danhong0.png) · [숨김](../../ArtSource/BodyLayers/Review/Danhong1.png) · [관절](../../ArtSource/BodyLayers/Review/DanhongPose.png) |
+| 금휘 (이전 모델) | `outfit` | 구형 r16 FreeBody의 마스크 해제 | [착의](../../ArtSource/BodyLayers/Review/Geumhwi0.png) · [숨김](../../ArtSource/BodyLayers/Review/Geumhwi1.png) · [관절](../../ArtSource/BodyLayers/Review/GeumhwiPose.png) |
+| [월영](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab) | `outfit` | [Adult Base T포즈 r04](../../ArtSource/TwinDaggers/Modular/02_blender/Humanoid/T14/BodyLayer/Woryeong_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Woryeong0.png) · [숨김](../../ArtSource/BodyLayers/Review/Woryeong1.png) · [관절](../../ArtSource/BodyLayers/Review/WoryeongPose.png) |
+| [단홍](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_Danhong.prefab) | `outfit` | [Adult Base T포즈 r08](../../ArtSource/RedLancer/Modular/02_blender/BodyLayer/Danhong_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Danhong0.png) · [숨김](../../ArtSource/BodyLayers/Review/Danhong1.png) · [관절](../../ArtSource/BodyLayers/Review/DanhongPose.png) |
 | [여화](../../Assets/08.Models/Characters/Runtime/Player/Yeohwa/Model/Yeohwa.prefab) | `robe` | [Adult T포즈 r39](../../ArtSource/MoonOracle/Modular/02_blender/BodyLayer/Yeohwa_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Yeohwa0.png) · [숨김](../../ArtSource/BodyLayers/Review/Yeohwa1.png) · [관절](../../ArtSource/BodyLayers/Review/YeohwaPose.png) |
-| [봄](../../Assets/08.Models/Characters/Runtime/Player/Bom/Bom.prefab) | `jeogori_fit` | [Silk Humanoid의 StarMage_Adult](../../ArtSource/StarMage/02_blender/BodyLayer/Bom_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Bom0.png) · [숨김](../../ArtSource/BodyLayers/Review/Bom1.png) · [관절](../../ArtSource/BodyLayers/Review/BomPose.png) |
-| [은설](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/Eunseol.prefab) | `outfit` | [Adult r03을 유지한 Dressed r01의 마스크 해제 및 팔 정렬](../../ArtSource/ArcherConcepts/Modular/02_blender/BodyLayer/Eunseol_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Eunseol0.png) · [숨김](../../ArtSource/BodyLayers/Review/Eunseol1.png) · [관절](../../ArtSource/BodyLayers/Review/EunseolPose.png) |
+| [봄](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab) | `jeogori_fit` | [Silk Humanoid의 StarMage_Adult](../../ArtSource/StarMage/02_blender/BodyLayer/Bom_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Bom0.png) · [숨김](../../ArtSource/BodyLayers/Review/Bom1.png) · [관절](../../ArtSource/BodyLayers/Review/BomPose.png) |
+| [은설](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab) | `outfit` | [Adult r03을 유지한 Dressed r01의 마스크 해제 및 팔 정렬](../../ArtSource/ArcherConcepts/Modular/02_blender/BodyLayer/Eunseol_Body.blend) | [착의](../../ArtSource/BodyLayers/Review/Eunseol0.png) · [숨김](../../ArtSource/BodyLayers/Review/Eunseol1.png) · [관절](../../ArtSource/BodyLayers/Review/EunseolPose.png) |
 
 ## 제작과 검증
 

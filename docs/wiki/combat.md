@@ -34,6 +34,8 @@
 
 | 주제 | 문서 |
 |---|---|
+| 전투 퀄리티 업 | [검토와 우선순위](../work-status/combat-quality-review.html) |
+| 무기 정체성 | [무기 9종 설계](../../Assets/docs/design/combat/player/WEAPON_IDENTITY_DESIGN.html) · [무게와 타임스케일](../../Assets/docs/design/combat/player/WEAPON_IDENTITY_DESIGN.html#weight) · [모션 제작 목록](../../Assets/docs/design/combat/player/WEAPON_IDENTITY_DESIGN.html#motion) · [별도 세션 요청문](../../Assets/docs/design/combat/player/WEAPON_IDENTITY_DESIGN.html#prompt) |
 | 조작감·타격감 | [상태](../work-status/combat-feel.md) · [설계](../../Assets/docs/design/combat/COMBAT_FEEL_DESIGN.md) · [리링크 조사](../../Assets/docs/design/combat/RELINK_COMBAT_RESEARCH.md) |
 | 전투 구도 | [화면 분석](../../Assets/docs/design/combat/encounter/RELINK_COMBAT_COMPOSITION_ANALYSIS.md) |
 | 모션 레퍼런스 | [12명 방향 초안](../../Assets/docs/design/combat/player/COMBAT_MOTION_REFERENCE_DRAFT.md) |

@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fallbackMotionSet: {fileID: 0}
   faceTravel: 0
+  groundRetreat: 0
   walkStride:
     speed: 1.58884
     stance: {x: 0.34375, y: 0.291667}
@@ -30,7 +31,80 @@ MonoBehaviour:
   sprintOverride: {fileID: 0}
   measuredWalkClip: {fileID: 7400000, guid: 81a4f4f97fb3b6644a2b76120479c1d7, type: 3}
   measuredRunClip: {fileID: 0}
-  slotStrides: []
+  slotStrides:
+  - slot:
+      _tagName: Motion.Reaction.Guard.Walk
+    clip: {fileID: 7400000, guid: d9427d8068beaa84fb52a6cd4d2539ee, type: 2}
+    stride:
+      speed: 1.282639
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Reaction.Guard.Walk.F.L45
+    clip: {fileID: 7400000, guid: 0c5f36e23c9479546800801b69ad4e33, type: 2}
+    stride:
+      speed: 1.8629844
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Reaction.Guard.Walk.F.R45
+    clip: {fileID: 7400000, guid: f2c2f0c37154506428762ecf1e2ec148, type: 2}
+    stride:
+      speed: 1.282639
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Reaction.Guard.Walk.F.L90
+    clip: {fileID: 7400000, guid: ffafd19692fa5f04e90904336e24d120, type: 2}
+    stride:
+      speed: 1.8460721
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Reaction.Guard.Walk.F.R90
+    clip: {fileID: 7400000, guid: 03da84e05752f444c813871f4f109274, type: 2}
+    stride:
+      speed: 1.8461125
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Reaction.Guard.Walk.B
+    clip: {fileID: 7400000, guid: b8a6f91903a516342be3a5881e9a4c49, type: 2}
+    stride:
+      speed: 1.2874199
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Reaction.Guard.Walk.B.L45
+    clip: {fileID: 7400000, guid: 4957df32bb163404395ab0986207f157, type: 2}
+    stride:
+      speed: 1.2874192
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  - slot:
+      _tagName: Motion.Reaction.Guard.Walk.B.R45
+    clip: {fileID: 7400000, guid: c3e05dad3e962db4b94f730aa447c68c, type: 2}
+    stride:
+      speed: 1.8629951
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
   referenceLegLength: 0.720107
   sprintSpeed: 0
   sprintThresholds: {x: 0, y: 0}
@@ -717,3 +791,27 @@ MonoBehaviour:
     - Key:
         _tagName: Motion.Action.Dash.R
       Value: {fileID: 11400000, guid: 468a9d48564cb364f86e001c83eb2391, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Guard.Walk
+      Value: {fileID: 11400000, guid: 15d6a67d2c88277488772ed6aac3c050, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Guard.Walk.F.L45
+      Value: {fileID: 11400000, guid: 795d7f76563c588428982f39d5f1d61a, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Guard.Walk.F.R45
+      Value: {fileID: 11400000, guid: e8be6f9ce545615499043e73e5f30fa6, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Guard.Walk.F.L90
+      Value: {fileID: 11400000, guid: 957206e52088eea478346dc871ba002b, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Guard.Walk.F.R90
+      Value: {fileID: 11400000, guid: 8390b081f9943b8438e0bcc60d11d5a3, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Guard.Walk.B
+      Value: {fileID: 11400000, guid: 68ce77449e0f8b54b916e139045aff22, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Guard.Walk.B.L45
+      Value: {fileID: 11400000, guid: cef8df1a3cb76fa4a96068da43db5233, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Guard.Walk.B.R45
+      Value: {fileID: 11400000, guid: 085d54d053416d04eb6a8e51a3133c24, type: 2}

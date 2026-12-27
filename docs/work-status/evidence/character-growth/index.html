@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아린 성장 화면 검수</title>
+<style>
+body{margin:0 auto;padding:3vw;color:#202535;background:#f6f3ec;font:16px/1.65 "Malgun Gothic",sans-serif}h1,h2{letter-spacing:-.04em;line-height:1.25}h2{margin-top:42px}small{font-weight:700;color:#936222;letter-spacing:.12em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:18px}figure{margin:0}img{display:block;width:100%;border-radius:6px}figcaption{margin:8px 0;font-weight:600}p{max-width:74em}a{color:#066150}@media(max-width:800px){section{grid-template-columns:1fr}}
+</style>
+<small>UPLAYGROUND　/　캐릭터 성장　·　2026.12.26</small>
+<h1>아린의 성장 트리</h1>
+<p>왼쪽은 기획서 v2.6 시안, 오른쪽은 격리 Play에서 촬영한 실제 동료 메뉴다. 각 이미지를 누르면 원본 크기로 볼 수 있다. 아린 Lv.5 기준으로 시안 잔액은 2점이며, 실제 화면은 수련약 두 병을 더 사용해 4점이다.</p>
+<div id="gallery"></div>
+<h2>검 끝 구도 보정 후 화면비별 검사</h2>
+<p>위 Game View는 보정 전 기록이다. 아래는 보정 후 다시 촬영했다. <a href="SkillTree-Branches-1440x1080.png">검을 위로 올린 장면 보기</a></p>
+<p>아래는 프리팹과 아린 모델을 불러온 Unity 독립 검사다. 파티 상태는 테스트에서 지정했다. 상단 공통 메뉴는 검사 씬에 없어 검은색으로 보인다.</p>
+<div id="formats"></div>
+<script>
+function pair(target,title,caption,images){target.insertAdjacentHTML("beforeend",'<h2>'+title+'</h2><section>'+images.map(([path,name])=>'<figure><a href="'+path+'"><img src="'+path+'" alt="'+name+'"></a><figcaption>'+name+'</figcaption></figure>').join('')+'</section><p>'+caption+'</p>')}
+const gallery=document.querySelector('#gallery');
+pair(gallery,'파쇄참 일괄 습득 · 실제 동료 메뉴','격리 플레이에서 아린 영입과 경험치를 설정했다. 최대 체력과 스태미나, 파쇄참을 함께 배울 때 4점이 필요하다. 3점일 때는 눌러도 포인트를 사용하지 않는다.',[['batch-final3.png','Lv.4 · 1점 부족'],['batch-final4.png','Lv.5 · 습득 가능']]);
+pair(gallery,'패드 확인 입력 전후','패드로 습득을 확정하고 세 번째 칸에 파쇄참을 장착했다. 오른쪽 가지의 세 노드에 완료 표시가 생기고 잔액은 0점이다.',[['batch-final4.png','습득 전 · 4점'],['batch-finalDone.png','장착 후 · 0점']]);
+pair(gallery,'전투 도전과 다음 기술','일괄 습득 도입 전의 독립 검사다. 왼쪽은 도전 한 번으로 파쇄참에 부족한 2점을 얻을 수 있는 상태다. 오른쪽은 좁은 화면에서 도전을 위쪽 한 줄로 옮긴 모습이다. 아래의 시안 비교는 도전 표시 추가 전 기록이다.',[['challenge-route.png','1920 × 1080 · 선행 경로 안내'],['challenge-compact.png','1440 × 1080 · 도전 진행도']]);
+pair(gallery,'첫 기술을 고르는 갈림길','시안과 같은 두 입구와 세 개의 선택지를 배치했다. 오른쪽은 실제 캐릭터와 무기를 분리된 공간에서 재생하므로 시안의 건물과 적은 보이지 않는다.',[['../../../전달용/Arin_Growth_Branches.png','기획 시안'],['branches.png','Unity Game View · 분기']]);
+pair(gallery,'체력 노드로 합류','스크롤해도 선택한 기술과 오른쪽 설명은 그대로다. 방어·공격·숨 고르기 중 하나를 배워야 공통 체력을 살 수 있다.',[['../../../전달용/Arin_Growth_Merge.png','기획 시안'],['merge.png','Unity Game View · 합류']]);
+pair(gallery,'공격력과 활성 경로','장비와 임시 효과를 제외하고 현재 레벨의 기본값과 투자 효과를 보여 준다. 일시정지 중에도 활성 경로 위의 광점 위치가 달라진다.',[['stat.png','습득한 공격 노드'],['stat2.png','같은 노드 · 다른 시점']]);
+for(const size of ['1920x1080','1280x720','1920x1200','2520x1080','1440x1080'])pair(document.querySelector('#formats'),size.replace('x',' × '),'',[['SkillTree-Branches-'+size+'.png','분기'],['SkillTree-Merge-'+size+'.png','합류']])
+</script></html>

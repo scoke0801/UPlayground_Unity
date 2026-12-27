@@ -19,6 +19,12 @@ P09Builder에서 Tripo로 교체 얼굴을 만들거나 목 접합·피부톤·�
 
 신규 캐릭터는 원화와 비교할 기준 컷을 먼저 만든다. 기존 수정은 변경 전 정본을 함께 놓는다. 단계마다 최초로 어긋난 항목을 찾아 해당 단계에서 수정한다. 파일 검사 결과와 화면의 화풍 판정을 따로 기록한다.
 
+## Tripo 플레이어블 캐릭터의 삼각형 수
+
+기본 착장 한 벌을 입은 캐릭터 한 명의 **헤어·얼굴·신체·의상·장식 합계 15만 삼각형 전후**를 목표로 한다. 고해상도 편집 원본을 보존하고, 착용 시 가려지는 면과 안감부터 정리한다. 얼굴 표정, 헤어 실루엣, 관절 변형과 의상 경계가 유지되는지 비교한다.
+
+저장한 Unity 프리팹을 다시 열어 동시에 표시되는 MeshRenderer와 SkinnedMeshRenderer의 삼각형을 모든 서브메시에 걸쳐 합산한다. 같은 메시를 양쪽에 착용하면 두 번 세고, 비활성 교체 파츠는 제외한다. 부위별 수와 총합을 기록한다. 거리별 LOD와 Unity Generate Mesh LODs, LODGroup은 사용하지 않는다.
+
 ## 헤어 전용 4면도
 
 헤어를 새로 만들거나 형태를 바꿀 때는 Tripo 생성이나 Blender 조형에 앞서 **헤어만 따로 정면·왼쪽·후면·오른쪽 4면도**를 그린다. 전신이나 얼굴 4면도에서 머리 부분을 잘라 대신하지 않는다.
@@ -57,18 +63,20 @@ Astra로 단순 소품은 바로 생성해도 된다. 움직이는 신규 캐릭
 
 ## 캐릭터별 시작점
 
+제작 모델은 `Assets/08.Models/Characters/Runtime/Player/` 아래에 두고 프리팹 파일명과 루트 이름을 `PlayerModel_{이름}`으로 맞춘다. 실제 플레이어 프리팹은 `Assets/03.Prefabs/Actor/Player/Models/`에 있다.
+
 수정은 아래 파일의 **사본**에서 시작한다. 판정, 해시, 남은 일은 상태 문서가 원본이며 이 표와 다르면 상태 문서를 따른다.
 
 | 캐릭터 | 상태 문서 | 편집 원본 (`ArtSource/`) | Unity 기준 (`Assets/08.Models/Characters/`) | 함께 보존할 것 |
 |---|---|---|---|---|
-| 청운 · 환도 | [hwando-swordsman](../../../docs/work-status/hwando-swordsman.md) | `Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend` | `Runtime/Player/Cheongun/Cheongun.prefab` | Rig08 재질·색상 맵과 `.meta`, 착의 외형 정본 07 |
-| 금휘 · 검방패 | [kingfisher-guard](../../../docs/work-status/kingfisher-guard.md) | `KingfisherGuard/Modular/02_blender/KingfisherGuard_Rig_r16.blend` | `Runtime/Player/Geumhwi/Model/Geumhwi.prefab` | R15 색상 맵과 `.meta` |
-| 월영 · 쌍단검 | [twin-daggers](../../../docs/work-status/twin-daggers.md) | `TwinDaggers/Modular/02_blender/Humanoid/T14/TwinDaggers_T14.blend`와 `Canonical/`. 외형은 `TwinDaggers_A_Lite07.blend` | `Runtime/Player/Woryeong/Woryeong.prefab` | FBX만으로는 복원되지 않는다. `Outfit_Hem.asset` 필요 |
-| 단홍 · 창 | [red-lancer](../../../docs/work-status/red-lancer.md) | `RedLancer/Modular/02_blender/RedLancer_Palm23.blend`. 착의 `Adult_TPose_r18.blend`, 몸체 `Adult_Base_TPose_r08.blend` | `Runtime/Player/Danhong/Danhong.prefab` | 부모 `RedLancer.prefab`(Sash21), Sash22·Palm23 |
-| 여화 · 대검 | [moon-oracle](../../../docs/work-status/moon-oracle.md) | `MoonOracle/Modular/02_blender/MoonOracle_Humanoid_r50.blend`. 승인 외형은 r43 | `Runtime/Player/Yeohwa/Model/Yeohwa.prefab` | |
-| 봄 · 지팡이 | [star-mage](../../../docs/work-status/star-mage.md) | `StarMage/02_blender/StarMage_Silk_Humanoid.blend`(몸체·리깅만) | `Runtime/Player/Bom/Bom.prefab` | 한복 메시, 손목 재질, 치마 물리는 Unity 쪽이 원본 |
-| 은설 · 활 | [archer-concepts](../../../docs/work-status/archer-concepts.md) | `ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend`. 정지 외형은 `SilverArcher_Retopo_r02.blend` | `Runtime/Player/Eunseol/Model/Eunseol.prefab` | |
-| 묵화 · 카타나 | [black-plum](../../../docs/work-status/black-plum.md) | 상태 문서 참조 | `Runtime/Player/Mukhwa/PlayerModel_BlackPlum25.prefab`. 외형 비교는 `Production/Player/Mukhwa/Lite25/BlackPlum25_Lite.prefab` | `Silk11_Rear.asset`. 상위 `BlackPlum25_Sway.prefab`은 재조립 입력 |
+| 청운 · 환도 | [hwando-swordsman](../../../docs/work-status/hwando-swordsman.md) | `Cheongun/12_tips/Canonical/`과 `Cheongun/12_tips/tips.py`. 리깅 원본 `Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend` | `Runtime/Player/Cheongun/PlayerModel_Cheongun.prefab` | `CheongunRig.asset`과 Look14·15·26의 사용 부품. 이전 재질·메타와 착의 외형 정본 07 |
+| 금희 · 검방패 | [kingfisher-guard](../../../docs/work-status/kingfisher-guard.md) | `Geumhwi/10_player/Geumhwi.blend` | `Runtime/Player/Geumhwi/Model/PlayerModel_Geumhwi.prefab` | `Geumhwi/09_wardrobe/Geumhwi_HairHD.blend`, Astera 공용 몸체와 `Geumhwi/02_blender/player_*.py` |
+| 월영 · 쌍단검 | [twin-daggers](../../../docs/work-status/twin-daggers.md) | `TwinDaggers/Modular/02_blender/Humanoid/T14/TwinDaggers_T14.blend`와 `Canonical/`. 외형은 `TwinDaggers_A_Lite07.blend` | [실제 플레이어](../../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab) | FBX만으로는 복원되지 않는다. `Outfit_Hem.asset` 필요 |
+| 단홍 · 창 | [red-lancer](../../../docs/work-status/red-lancer.md) | `RedLancer/Modular/02_blender/RedLancer_Palm23.blend`. 착의 `Adult_TPose_r18.blend`, 몸체 `Adult_Base_TPose_r08.blend` | `Runtime/Player/Danhong/PlayerModel_Danhong.prefab` | 부모 `PlayerModel_RedLancer.prefab`(Sash21), Sash22·Palm23 |
+| 설화 · 대검 | [seolhwa](../../../docs/work-status/seolhwa.md) | 외형 승인, 플레이어 연결 전 | `Runtime/Player/Seolhwa/PlayerModel_Seolhwa.prefab` | 대검 장착 정본은 `Production/Player/Seolhwa/Greatsword/Seolhwa_Greatsword.prefab` |
+| 봄 · 지팡이 | [star-mage](../../../docs/work-status/star-mage.md) | `StarMage/02_blender/StarMage_Silk_Humanoid.blend`(몸체·리깅만) | `Runtime/Player/Bom/PlayerModel_Bom.prefab` | 한복 메시, 손목 재질, 치마 물리는 Unity 쪽이 원본 |
+| 은설 · 활 | [archer-concepts](../../../docs/work-status/archer-concepts.md) | `ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend`. 정지 외형은 `SilverArcher_Retopo_r02.blend` | `Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab` | |
+| 묵화 · 카타나 | [black-plum](../../../docs/work-status/black-plum.md) | 상태 문서 참조 | `Runtime/Player/Mukhwa/PlayerModel_Mukhwa.prefab`. 외형 비교는 `Production/Player/Mukhwa/Lite25/BlackPlum25_Lite.prefab` | `Silk11_Rear.asset`. 상위 `BlackPlum25_Sway.prefab`은 재조립 입력 |
 
 실제 플레이용 프리팹은 `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_<이름>.prefab`이며 위 Unity 기준을 상속한다. 등록 정보는 [동료 7명](../../../docs/work-status/party-seven.md)에 있다.
 

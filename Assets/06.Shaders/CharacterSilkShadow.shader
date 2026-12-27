@@ -22,6 +22,14 @@ Shader "UPlayground/Character/Silk Shadow"
         _HairFlow("측후면 모발 결",Range(0,1))=.84
         _Gloss("광택",Range(0,2))=1
         _Rim("윤곽광",Range(0,2))=1
+        [Toggle(_SILK_INK)] _InkLighting("먹선과 모발 덩어리 채색",Float)=0
+        _IrisAmber("홍채 하단색",Color)=(.69,.409,.155,1)
+        _IrisGlint("눈동자 반사점",Range(0,1))=.94
+        _LipFrame("입선 중심 X·Z, 반폭, 굵기 (mm)",Vector)=(0,1424.8,15.2,.36)
+        _LipInk("입선 먹색",Color)=(.224,.118,.115,1)
+        _JawBand("턱 그림자 높이, 기울기, 경계 폭, 좌우 이동",Vector)=(1376,.82,.68,4)
+        _JawShade("턱 아래 그늘색",Color)=(.815,.757,.777,1)
+        _HairDye("모발 염색",Color)=(.835,.925,1.09,1)
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("컬링",Float)=0
         [HideInInspector] _HeadForward("머리 전방",Vector)=(0,0,1,0)
         [HideInInspector] _HeadRight("머리 우측",Vector)=(1,0,0,0)
@@ -49,6 +57,8 @@ Shader "UPlayground/Character/Silk Shadow"
             float _FaceStrength, _Penumbra, _FringeStrength, _SkinBounce, _CheekWarmth;
             float _HairShadow, _Occlusion, _HairFlow, _Gloss, _Rim, _ActorCameraVisibility;
             float _FaceLighting, _Cull, _Cutoff, _UseActorDissolve;
+            float4 _IrisAmber, _LipFrame, _LipInk, _JawBand, _JawShade, _HairDye;
+            float _InkLighting, _IrisGlint;
         CBUFFER_END
         #include "CharacterSilkFade.hlsl"
         struct Attributes
@@ -94,6 +104,7 @@ Shader "UPlayground/Character/Silk Shadow"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma shader_feature_local_fragment _SILK_FACE_SDF
+            #pragma shader_feature_local_fragment _SILK_INK
             #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
@@ -101,6 +112,9 @@ Shader "UPlayground/Character/Silk Shadow"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
 
             half Bell(float d) { return exp2(-d*d); }
+            #if defined(_SILK_INK)
+                #include "CharacterSilkInk.hlsl"
+            #endif
 
             #if defined(_SILK_FACE_SDF)
             float DistanceAt(float2 uv,float frame)
@@ -236,7 +250,14 @@ Shader "UPlayground/Character/Silk Shadow"
                 light+=max(0,bounce-light)*complexion*_SkinBounce;
                 half rim=pow(1-facing,3)*smoothstep(-.6,.6,nl)*_Rim;
                 half3 color=base*light+(gloss*_Gloss+edge*rim)*direct*lerp(1,band,.7*hair);
-                #if defined(_SILK_FACE_SDF)
+                #if defined(_SILK_INK) && defined(_SILK_FACE_SDF)
+                if (i.fogAO.z > .01)
+                    color = InkIris(p,paint,light);
+                else
+                    color = InkFace(p,dot(n,view),i.pigment.a,paint,color,light,l,view,skin,ambient*.55+direct*.77+fill*.33);
+                #elif defined(_SILK_INK)
+                color = InkHair(tex,i.pigment.rgb,ambient,direct,fill,nl,facing);
+                #elif defined(_SILK_FACE_SDF)
                 // UV3.y 양수는 홍채, 음수는 앞머리 끝이다. 기준 영역이 없는 재질은 건너뛴다.
                 if (_IrisFrame.w > 0)
                 {

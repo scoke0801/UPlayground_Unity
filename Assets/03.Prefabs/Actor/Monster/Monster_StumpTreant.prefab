@@ -1666,6 +1666,7 @@ GameObject:
   - component: {fileID: 8550779109900313068}
   - component: {fileID: 8116745900838054917}
   - component: {fileID: 4371326318517566845}
+  - component: {fileID: -8828776842761566416}
   m_Layer: 7
   m_Name: Monster_StumpTreant
   m_TagString: Untagged
@@ -1748,6 +1749,7 @@ MonoBehaviour:
     headTargetOffset: {x: 0, y: 0, z: 0}
     eyelids: {fileID: 0}
     blinkShape: Eye_Blink
+    blinkDuringLocomotion: 0
     expressionShapes: []
   _grade: 0
   _level: 1
@@ -2132,14 +2134,31 @@ MonoBehaviour:
   _impactVelocity: 7
   _impactFalloff: 0.72
   _impactMinDrive: 0.05
+  _impactDriveCarry: 0.5
   _minImpactInterval: 0.06
   _useDeathRagdoll: 1
+  _anchorRootOnDeath: 0
   _deathDelaySeconds: 0
   _deathBlendSeconds: 0.1
   _deathDriveFadeSeconds: 0.3
   _deathImpulse: 3.6
   _deathBodyShare: 0.35
   _freezeAfterSeconds: 6
+--- !u!114 &-8828776842761566416
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5545398279787854807}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02df70d784f1b3042967839498a0c8b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.HitRecoilPose
+  _spineBones:
+  - {fileID: 6122340015625397202}
+  _headBone: {fileID: 535101901923877603}
 --- !u!1 &7234028865256413473
 GameObject:
   m_ObjectHideFlags: 0

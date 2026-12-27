@@ -3732,6 +3732,7 @@ GameObject:
   - component: {fileID: 1390146403261747303}
   - component: {fileID: 8459426656050643917}
   - component: {fileID: 6776220460523315568}
+  - component: {fileID: -6924636031855470948}
   m_Layer: 7
   m_Name: Monster_DitchDog
   m_TagString: Untagged
@@ -3813,6 +3814,7 @@ MonoBehaviour:
     headTargetOffset: {x: 0, y: 0, z: 0}
     eyelids: {fileID: 0}
     blinkShape: Eye_Blink
+    blinkDuringLocomotion: 0
     expressionShapes: []
   _grade: 0
   _level: 1
@@ -4307,14 +4309,31 @@ MonoBehaviour:
   _impactVelocity: 7
   _impactFalloff: 0.72
   _impactMinDrive: 0.05
+  _impactDriveCarry: 0.5
   _minImpactInterval: 0.06
   _useDeathRagdoll: 1
+  _anchorRootOnDeath: 0
   _deathDelaySeconds: 0
   _deathBlendSeconds: 0.1
   _deathDriveFadeSeconds: 0.3
   _deathImpulse: 3.6
   _deathBodyShare: 0.35
   _freezeAfterSeconds: 6
+--- !u!114 &-6924636031855470948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6728596145306338514}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02df70d784f1b3042967839498a0c8b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.HitRecoilPose
+  _spineBones:
+  - {fileID: 4432450430803787162}
+  _headBone: {fileID: 798392794877059366}
 --- !u!1 &7435320088877806780
 GameObject:
   m_ObjectHideFlags: 0
@@ -11004,6 +11023,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 7
       objectReference: {fileID: 0}
+    - target: {fileID: -1853094968961178454, guid: e40ed5606eeadbf4198cdb423f645f88, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -1852281759563963957, guid: e40ed5606eeadbf4198cdb423f645f88, type: 3}
       propertyPath: m_Layer
       value: 7
@@ -11515,10 +11538,6 @@ PrefabInstance:
     - target: {fileID: 915538094974507161, guid: e40ed5606eeadbf4198cdb423f645f88, type: 3}
       propertyPath: m_Layer
       value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: -1853094968961178454, guid: e40ed5606eeadbf4198cdb423f645f88, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: e40ed5606eeadbf4198cdb423f645f88, type: 3}
       propertyPath: m_Name

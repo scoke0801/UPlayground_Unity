@@ -2792,6 +2792,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5b27e4b4d9d66174a95dd0fddf78b00a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7251703008376990563}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5b27e4b4d9d66174a95dd0fddf78b00a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8653549200849785066}
   m_SourcePrefab: {fileID: 100100000, guid: 5b27e4b4d9d66174a95dd0fddf78b00a, type: 3}
 --- !u!4 &2244542735946506578 stripped
 Transform:
@@ -2978,6 +2981,7 @@ MonoBehaviour:
     headTargetOffset: {x: 0, y: 0, z: 0}
     eyelids: {fileID: 0}
     blinkShape: Eye_Blink
+    blinkDuringLocomotion: 0
     expressionShapes: []
   _grade: 0
   _level: 1
@@ -3252,14 +3256,31 @@ MonoBehaviour:
   _impactVelocity: 7
   _impactFalloff: 0.72
   _impactMinDrive: 0.05
+  _impactDriveCarry: 0.5
   _minImpactInterval: 0.06
   _useDeathRagdoll: 1
+  _anchorRootOnDeath: 0
   _deathDelaySeconds: 0
   _deathBlendSeconds: 0.1
   _deathDriveFadeSeconds: 0.3
   _deathImpulse: 3.6
   _deathBodyShare: 0.35
   _freezeAfterSeconds: 6
+--- !u!114 &8653549200849785066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3251375270052328244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02df70d784f1b3042967839498a0c8b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.HitRecoilPose
+  _spineBones:
+  - {fileID: 2244542735946506578}
+  _headBone: {fileID: 0}
 --- !u!4 &4013914971461843457 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -7608243179679992732, guid: 5b27e4b4d9d66174a95dd0fddf78b00a, type: 3}

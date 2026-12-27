@@ -9188,6 +9188,7 @@ GameObject:
   - component: {fileID: 2522217228311469954}
   - component: {fileID: 6066349382923959824}
   - component: {fileID: 1185026946206132623}
+  - component: {fileID: -7029336118785822713}
   m_Layer: 7
   m_Name: MonsterActor_BossUsurper
   m_TagString: Untagged
@@ -13496,3 +13497,20 @@ ConfigurableJoint:
   m_EnablePreprocessing: 0
   m_MassScale: 1
   m_ConnectedMassScale: 1
+--- !u!114 &-7029336118785822713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1844697684467198324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02df70d784f1b3042967839498a0c8b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.HitRecoilPose
+  _spineBones:
+  - {fileID: 489322}
+  - {fileID: 441710}
+  - {fileID: 407146}
+  _headBone: {fileID: 479228}

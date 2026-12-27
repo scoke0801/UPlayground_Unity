@@ -3513,6 +3513,7 @@ GameObject:
   - component: {fileID: 1469770722993503427}
   - component: {fileID: 8898673308369295531}
   - component: {fileID: 9114728140394879695}
+  - component: {fileID: 7134033117352496362}
   m_Layer: 7
   m_Name: Monster_SakuraDragon
   m_TagString: Untagged
@@ -3594,6 +3595,7 @@ MonoBehaviour:
     headTargetOffset: {x: 0, y: 0, z: 0}
     eyelids: {fileID: 0}
     blinkShape: Eye_Blink
+    blinkDuringLocomotion: 0
     expressionShapes: []
   _grade: 0
   _level: 1
@@ -4088,6 +4090,7 @@ MonoBehaviour:
   _impactVelocity: 7
   _impactFalloff: 0.72
   _impactMinDrive: 0.05
+  _impactDriveCarry: 0.5
   _minImpactInterval: 0.06
   _useDeathRagdoll: 1
   _anchorRootOnDeath: 0
@@ -4097,6 +4100,23 @@ MonoBehaviour:
   _deathImpulse: 3.6
   _deathBodyShare: 0.35
   _freezeAfterSeconds: 6
+--- !u!114 &7134033117352496362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7503667137577531066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02df70d784f1b3042967839498a0c8b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.HitRecoilPose
+  _spineBones:
+  - {fileID: 3066710105678865478}
+  - {fileID: 1517165938447395247}
+  - {fileID: 1262149430238708604}
+  _headBone: {fileID: 5978597253648229657}
 --- !u!1 &7508425638811862542
 GameObject:
   m_ObjectHideFlags: 0

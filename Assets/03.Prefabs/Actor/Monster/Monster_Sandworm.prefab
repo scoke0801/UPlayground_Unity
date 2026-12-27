@@ -11102,6 +11102,7 @@ GameObject:
   - component: {fileID: 710430023759359769}
   - component: {fileID: 1187423830912515734}
   - component: {fileID: 7080348727783662986}
+  - component: {fileID: -6694620717167898}
   m_Layer: 7
   m_Name: Monster_Sandworm
   m_TagString: Untagged
@@ -11300,6 +11301,7 @@ MonoBehaviour:
     headTargetOffset: {x: 0, y: 0, z: 0}
     eyelids: {fileID: 0}
     blinkShape: Eye_Blink
+    blinkDuringLocomotion: 0
     expressionShapes: []
   _grade: 0
   _level: 1
@@ -11598,6 +11600,7 @@ MonoBehaviour:
   _impactVelocity: 7
   _impactFalloff: 0.72
   _impactMinDrive: 0.05
+  _impactDriveCarry: 0.5
   _minImpactInterval: 0.06
   _useDeathRagdoll: 1
   _anchorRootOnDeath: 1
@@ -11607,6 +11610,23 @@ MonoBehaviour:
   _deathImpulse: 3.6
   _deathBodyShare: 0.35
   _freezeAfterSeconds: 6
+--- !u!114 &-6694620717167898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5788050734849581062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02df70d784f1b3042967839498a0c8b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.HitRecoilPose
+  _spineBones:
+  - {fileID: 5313307160746801361}
+  - {fileID: 6576498244646311711}
+  - {fileID: 2929282213209318991}
+  _headBone: {fileID: 3644806990632386180}
 --- !u!1 &6775672028404753354
 GameObject:
   m_ObjectHideFlags: 0
@@ -17265,6 +17285,11 @@ Transform:
 --- !u!137 &5182770545509253361 stripped
 SkinnedMeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3341858795583685762, guid: 4291f81f8d0e1b54daede7a8071dd159, type: 3}
+  m_PrefabInstance: {fileID: 7605538002238440563}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5313307160746801361 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2319604712836578466, guid: 4291f81f8d0e1b54daede7a8071dd159, type: 3}
   m_PrefabInstance: {fileID: 7605538002238440563}
   m_PrefabAsset: {fileID: 0}
 --- !u!137 &5353106607501275556 stripped

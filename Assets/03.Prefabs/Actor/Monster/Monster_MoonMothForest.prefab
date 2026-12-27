@@ -7598,6 +7598,7 @@ GameObject:
   - component: {fileID: 5925786071555410743}
   - component: {fileID: 2023677458100334172}
   - component: {fileID: 7251646324276360074}
+  - component: {fileID: 7535635542481764902}
   m_Layer: 7
   m_Name: Monster_MoonMothForest
   m_TagString: Untagged
@@ -7679,6 +7680,7 @@ MonoBehaviour:
     headTargetOffset: {x: 0, y: 0, z: 0}
     eyelids: {fileID: 0}
     blinkShape: Eye_Blink
+    blinkDuringLocomotion: 0
     expressionShapes: []
   _grade: 0
   _level: 1
@@ -8173,14 +8175,33 @@ MonoBehaviour:
   _impactVelocity: 7
   _impactFalloff: 0.72
   _impactMinDrive: 0.05
+  _impactDriveCarry: 0.5
   _minImpactInterval: 0.06
   _useDeathRagdoll: 1
+  _anchorRootOnDeath: 0
   _deathDelaySeconds: 0
   _deathBlendSeconds: 0.1
   _deathDriveFadeSeconds: 0.3
   _deathImpulse: 3.6
   _deathBodyShare: 0.35
   _freezeAfterSeconds: 6
+--- !u!114 &7535635542481764902
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5742178369547009268}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02df70d784f1b3042967839498a0c8b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Components.HitRecoilPose
+  _spineBones:
+  - {fileID: 6756827351773483556}
+  - {fileID: 6233069009112625849}
+  - {fileID: 6367026814262789936}
+  _headBone: {fileID: 7830798631650822040}
 --- !u!1 &5872966084739051141
 GameObject:
   m_ObjectHideFlags: 0

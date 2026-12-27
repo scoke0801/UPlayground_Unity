@@ -336,7 +336,7 @@ namespace UPlayGround.Components
         private float _lastTelegraphStartTime = -999f;
         private float _lastTelegraphDuration;
         public bool HasTelegraphedCurrentAttack => _lastTelegraphStartTime >= 0f;
-        internal bool UsesCircularWarning => _currentSkill != null && _currentSkill.useTelegraph
+        internal bool UsesCircularWarning => _currentSkill != null && _currentSkill.ShowsGroundTelegraph
             && _currentSkill.telegraphShape == TelegraphShape.Circle;
 
         // 일반 교대 회피의 다음 모션 이벤트 탐색은 예고 전에도 성공할 수 있다.
@@ -1510,9 +1510,11 @@ namespace UPlayGround.Components
             _lastTelegraphDuration = ResolveDangerRingDuration(_currentSkill);
             _lastTelegraphHitPhaseIndex = clampedHitPhaseIndex;
 
-            // 분기 1: 바닥 원형 FX 텔레그래프 — useTelegraph 일 때만
-            if (_currentSkill.useTelegraph)
+            // 분기 1: 바닥 원형 FX 텔레그래프. 기본 공격은 그리지 않되, 예고 때 정한 자리를 때리는 판정은 그대로 둔다.
+            if (_currentSkill.ShowsGroundTelegraph)
                 BeginGroundTelegraph(clampedHitPhaseIndex, lockPositionOnStart);
+            else if (_currentSkill.useTelegraphPositionForHit)
+                RecordTelegraphPosition(clampedHitPhaseIndex, GetTelegraphPosition(clampedHitPhaseIndex));
 
             // 분기 2: Danger Ring UI — useDangerRing 일 때만 (텔레그래프와 무관)
             if (ShouldShowDangerRing(_currentSkill))
@@ -1913,7 +1915,8 @@ namespace UPlayGround.Components
 
         private void ShowTelegraphImpactFX(int hitPhaseIndex)
         {
-            if (_currentSkill == null || string.IsNullOrWhiteSpace(_currentSkill.telegraphImpactFXKey)) return;
+            if (_currentSkill == null || !_currentSkill.ShowsGroundTelegraph
+                || string.IsNullOrWhiteSpace(_currentSkill.telegraphImpactFXKey)) return;
             if (_telegraphHitPositions.TryGetValue(GetClampedHitPhaseIndex(hitPhaseIndex), out Vector3 position))
                 ActorSvc.Objects.ShowFX(_currentSkill.telegraphImpactFXKey, position);
         }

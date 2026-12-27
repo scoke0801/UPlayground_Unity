@@ -97,7 +97,7 @@ MonoBehaviour:
     aiSelectable: 1
     skillType: 1
     attackCategory: 1
-    aiRoles: 0
+    aiRoles: 16
     requiredLevel: 1
     selectionWeight: 80
     useTelegraph: 1

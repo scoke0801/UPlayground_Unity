@@ -7,10 +7,10 @@
   "blackboard": {
     "tickInterval": 0.1,
     "enablePatrol": false,
-    "optimalCombatDistance": 2.6,
+    "optimalCombatDistance": 2.3,
     "minCombatDistance": 1.2,
     "personalSpaceDistance": 1.0,
-    "preferredRange": 2.6,
+    "preferredRange": 2.3,
     "aggression": 0.6,
     "reactionChance": 0.0,
     "counterChance": 0.0,

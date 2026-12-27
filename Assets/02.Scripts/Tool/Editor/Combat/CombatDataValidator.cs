@@ -383,6 +383,12 @@ namespace UPlayGround.Tool.Editor.Combat
                     "useMotionEventTelegraph가 true인데 MotionSet에 TelegraphEvent가 없습니다.");
             }
 
+            if (enemyInfo.useTelegraph && enemyInfo.IsOrdinaryAttack)
+            {
+                AddIssue(issues, CombatValidationSeverity.Error, path, context,
+                    "기본 공격(Basic)에 바닥 범위 표시(useTelegraph)가 켜져 있습니다. 몸의 준비 동작이나 Danger Ring으로 알리고, 돌진·급강하 같은 특수 공격이면 분류를 바꾸거나 AI 역할에 Signature를 지정하세요.");
+            }
+
             if (enemyInfo.useTelegraphPositionForHit && !events.HasPositionLockedTelegraph)
             {
                 AddIssue(issues, CombatValidationSeverity.Error, path, context,

@@ -210,7 +210,7 @@ MonoBehaviour:
     aiRoles: 4
     requiredLevel: 1
     selectionWeight: 60
-    useTelegraph: 1
+    useTelegraph: 0
     telegraphShape: 0
     telegraphRadiusScale: 1
     telegraphFXKey: EnemyHeavyAttackTelegraph_Circle

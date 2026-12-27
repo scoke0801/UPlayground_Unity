@@ -13,6 +13,7 @@
 
 핵심 방향은 다음과 같다.
 
+- **기본 공격에는 쓰지 않는다.** 모든 몬스터가 대상이다. 분류가 `Basic`이고 `aiRoles`에 `Signature`가 없으면 `useTelegraph`를 켜도 표시되지 않고 `CombatDataValidator`가 오류로 잡는다. 돌진처럼 분류는 `Basic`이지만 대표기인 공격은 `Signature`를 지정한다.
 - 공격 데이터(`AbilityAttackInfo`)가 텔레그래프 사용 여부와 형태를 결정한다.
 - 실제 판정 데이터(`HitPhaseData`)를 시각 범위의 기준으로 사용한다.
 - 공격 상태 진입/업데이트/종료 지점에서 생성, 추적, 정리를 보장한다.
@@ -100,7 +101,7 @@ public enum TelegraphAnchorType
 
 | 필드 | 설명 |
 |------|------|
-| `useTelegraph` | 해당 공격이 범위 예고 표시를 사용할지 여부 |
+| `useTelegraph` | 해당 공격이 범위 예고 표시를 사용할지 여부. 기본 공격은 켜도 그리지 않는다(`ShowsGroundTelegraph`) |
 | `telegraphShape` | 표시 형태. 현재 런타임은 `Circle`만 지원 |
 | `telegraphRadiusScale` | `HitPhaseData.attackRadius`에 곱할 표시 배율 |
 | `telegraphFXKey` | 비어 있으면 형태별 기본 FX 키 사용 |

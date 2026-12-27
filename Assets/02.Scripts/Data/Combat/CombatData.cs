@@ -374,6 +374,7 @@ namespace UPlayGround.Data
         [Range(0f, 100f)] public float selectionWeight = 10f;
 
         [Header("Telegraph")]
+        [Tooltip("바닥에 공격 범위를 그린다. 기본 공격(Basic)에는 켜도 그리지 않는다. 돌진·급강하처럼 기본 분류로 고르는 특수 공격은 AI 역할에 Signature를 함께 지정한다.")]
         public bool useTelegraph;
         public TelegraphShape telegraphShape = TelegraphShape.Circle;
         public float telegraphRadiusScale = 1f;
@@ -418,6 +419,13 @@ namespace UPlayGround.Data
         public SkillConditionGroup conditionGroup = new();
 
         public bool IsUnlockedForLevel(int level) => level >= requiredLevel;
+
+        /// <summary>베기·물기·할퀴기처럼 늘 쓰는 공격인지 여부. 대표기로 지정한 돌진·급강하는 기본 분류여도 특수 공격으로 본다.</summary>
+        public bool IsOrdinaryAttack =>
+            attackCategory == AbilityAttackCategory.Basic && (aiRoles & AbilityAIRole.Signature) == 0;
+
+        /// <summary>바닥 범위 표시를 그리는 공격인지 여부. 기본 공격은 몸의 준비 동작과 위협 링으로만 알린다.</summary>
+        public bool ShowsGroundTelegraph => useTelegraph && !IsOrdinaryAttack;
 
         public bool CheckCondition(SkillConditionContext context) =>
             conditionGroup == null || conditionGroup.CheckAll(context);

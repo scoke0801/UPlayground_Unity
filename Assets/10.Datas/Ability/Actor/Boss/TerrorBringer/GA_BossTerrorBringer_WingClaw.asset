@@ -99,14 +99,14 @@ MonoBehaviour:
     aiRoles: 2
     requiredLevel: 1
     selectionWeight: 100
-    useTelegraph: 1
+    useTelegraph: 0
     telegraphShape: 0
     telegraphRadiusScale: 1
     telegraphFXKey: EnemyHeavyAttackTelegraph_Circle
     useMotionEventTelegraph: 1
     telegraphAnchorType: 0
     useTelegraphPositionForHit: 1
-    telegraphImpactFXKey: GriffinDiveImpact
+    telegraphImpactFXKey: 
     interruptibleByBreak: 0
     interruptGaugeRatio: 0.35
     interruptStunSeconds: 4

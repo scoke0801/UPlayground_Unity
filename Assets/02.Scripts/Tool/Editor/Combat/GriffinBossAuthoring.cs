@@ -166,7 +166,8 @@ namespace UPlayGround.Tool.Editor.Combat
                 hitPhaseIndex = hitPhase,
             });
 
-            // 판정 폭은 예고 폭과 같다. 프레임 사이 이동량이 커도 빠지지 않게 이동 경로를 이어서 검사한다.
+            // 판정 폭은 예고 폭과 같다. 이동 경로를 이어서 검사하는 방식은 구형만 지원하므로 상자는 몸을 따라가게 한다.
+            // 길이 3m가 한 프레임 이동량(30fps에서 약 0.5m)보다 길어 사이를 건너뛰지 않는다.
             motionSet.globalEvents.Add(new BeginCollisionEvent
             {
                 startTime = dashStart,
@@ -178,7 +179,7 @@ namespace UPlayGround.Tool.Editor.Combat
                 {
                     shapeType = CollisionShapeType.Box,
                     anchor = CollisionAnchorType.ActorRoot,
-                    anchorSampling = CollisionAnchorSampling.SweepDuringWindow,
+                    anchorSampling = CollisionAnchorSampling.FollowDuringWindow,
                     evaluation = CollisionEvaluationType.Window,
                     direction = CollisionDirectionType.ShapeCenterToTarget,
                     localOffset = new Vector3(0f, 1.2f, 0.5f),
@@ -482,7 +483,8 @@ namespace UPlayGround.Tool.Editor.Combat
         private static EnemyBehaviorSO BuildBehavior()
         {
             EnemyBehaviorSO behavior = CopyOrLoad<EnemyBehaviorSO>(SourceBehavior, $"{Root}/BehaviorData_GriffinBoss.asset");
-            behavior.optimalCombatDistance = 2.6f;
+            // 할퀴기의 앞발이 닿는 한계가 2.4m다. 더 멀리서 멈추면 제자리에서 헛친다.
+            behavior.optimalCombatDistance = 2.3f;
             behavior.enablePatrol = false;
             // UpdatePhase는 앞에서부터 처음 만족하는 구간을 고르므로 낮은 체력 구간을 먼저 둔다.
             behavior.phases = new[]

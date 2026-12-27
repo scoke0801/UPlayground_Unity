@@ -53,7 +53,7 @@ MonoBehaviour:
     - rid: 5792125240825348096
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.4
+        startTime: 0.35
         endTime: 0.5029392
         timeLink:
           enabled: 0
@@ -68,5 +68,5 @@ MonoBehaviour:
         evaluationPhase: 0
         globalStartTimeOffset: 0
         hitPhaseIndex: 0
-        hitboxGroupId: RightHand
+        hitboxGroupId: RightFoot
         additionalHitboxGroupIds: []

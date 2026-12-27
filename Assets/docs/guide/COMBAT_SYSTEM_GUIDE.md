@@ -186,7 +186,7 @@ IDamageable.TakeDamage(AttackData)
 | `selectionWeight` | 선택 가중치 |
 | `minRange`, `maxRange` | 사용 거리 |
 | `cooldown` | 스킬별 쿨다운 |
-| `useTelegraph`, `useMotionEventTelegraph` | 자동 또는 MotionEvent 기반 바닥 텔레그래프 |
+| `useTelegraph`, `useMotionEventTelegraph` | 자동 또는 MotionEvent 기반 바닥 텔레그래프. 기본 공격은 켜도 그리지 않는다 |
 | `useDangerRing`, `dangerRingDuration` | 몸통 기준 수축 경고 UI |
 | `defenseType` | `Parryable`, `GuardableOnly`, `Unblockable` 방어 분류 |
 | `isAerialSkill`, `isDiveAttack` | 비행 몬스터 공중 스킬 선택 |
@@ -264,6 +264,8 @@ IDamageable.TakeDamage(AttackData)
 |------|--------|------|
 | 바닥 텔레그래프 FX | `AbilityAttackInfo.useTelegraph` | `EnemyCombat.BeginGroundTelegraph()`가 `EnemyHeavyAttackTelegraph_Circle` 또는 `telegraphFXKey`를 생성 |
 | 몸통 Danger Ring UI | `AbilityAttackInfo.useDangerRing` | `UIManager.CreateDangerRing()`으로 공격 타이밍 링 생성 |
+
+**기본 공격에는 바닥 텔레그래프를 쓰지 않는다.** 등급과 장소를 가리지 않는 모든 몬스터의 규칙이다. `AbilityAttackInfo.ShowsGroundTelegraph`는 분류가 `Basic`이고 `aiRoles`에 `Signature`가 없는 공격이면 `useTelegraph`와 관계없이 `false`다. 물기·할퀴기·휘두르기는 준비 동작(`BodyWindupEvent`, 몸빛, Danger Ring)으로 읽히게 한다. 바닥 표시는 돌진, 내려찍기, 급강하, 장판처럼 피할 자리를 알려 줘야 하는 특수 공격에만 켠다. 기본 공격 데이터에 표시가 켜져 있으면 `CombatDataValidator`가 오류로 잡는다.
 
 `useMotionEventTelegraph == false`이면 `EnemyAttackState.OnEnter()`에서 즉시 텔레그래프를 시작한다. `true`이면 MotionSet 안의 `TelegraphEvent` 타이밍을 따른다.
 
@@ -542,7 +544,7 @@ Markdown 리포트는 `Expected Duration` 입력값이 0보다 크면 실제 로
 2. `AbilitySetSO.additionalAbilities`에 `AbilityAttackInfo`를 등록한다.
 3. 각 스킬의 `baseInfo.animKey`에 대응하는 MotionSet을 몬스터 애니메이션 데이터에 등록한다.
 4. 근접 공격은 `BeginCollisionEvent`를 MotionSet 타이밍에 배치한다.
-5. 강공격/위험 공격은 `useTelegraph`, `useDangerRing`, `defenseType`을 설정한다.
+5. 강공격/위험 공격은 `useDangerRing`, `defenseType`을 설정한다. 피할 자리를 알려 줘야 하는 특수 공격이면 `useTelegraph`도 켠다. 기본 공격에는 켜지 않는다.
 6. 타겟 위치 고정 AOE는 `useMotionEventTelegraph`, `telegraphAnchorType = TargetPosition`, `useTelegraphPositionForHit` 조합을 사용한다.
 7. Elite/Boss처럼 리액션 제한이 필요한 몬스터는 `CombatReactionPolicySO`를 만들고 `ActorDefinitionSO.combatReactionPolicy`에 연결한다.
 8. 특수 방어 규칙이 필요한 액터는 `CombatDefensePolicySO`를 만들고 `ActorDefinitionSO.combatDefensePolicy`에 연결한다.

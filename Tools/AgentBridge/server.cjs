@@ -18,16 +18,17 @@ function lines(stream, fn) {
 
 const resource = { type: 'string', enum: ['unity', 'blender'] };
 const string = { type: 'string', maxLength: 2000 };
-const timeout = { type: 'integer', minimum: 0, maximum: 90, default: 45 };
+const messageTimeout = { type: 'integer', minimum: 0, maximum: 90, default: 45 };
+const acquireTimeout = { type: 'integer', minimum: 0, maximum: 1800, default: 1800 };
 function tool(name, description, properties, required = []) {
   return { name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false } };
 }
 const tools = [
   tool('status', '세션과 소유자, 대기열, 내 미수신 메시지 수를 확인한다.', {}),
-  tool('acquire', '사용권을 순서대로 기다린다. waiting이면 같은 호출로 대기를 계속한다.', { resource, task: string, timeout }, ['resource']),
+  tool('acquire', '이 MCP 도구를 직접 호출하고 timeout은 생략한다(기본 1800초). Codex functions.exec에서는 첫 줄에 // @exec: {"yield_time_ms":1860000} 을 지정한다. 반환 즉시 인계되며 waiting이면 30초 안에 재호출한다.', { resource, task: string, timeout: acquireTimeout }, ['resource']),
   tool('release', '사용권과 인계 메모를 넘기거나 대기를 취소한다.', { resource, note: string }, ['resource']),
   tool('send', '세션 ID로 참고 메시지를 보낸다.', { to: string, message: string }, ['to', 'message']),
-  tool('wait', '내 메시지를 한 건 받는다. timeout 단위는 초이며 0이면 즉시 확인한다.', { timeout })
+  tool('wait', '내 메시지를 한 건 받는다. timeout 단위는 초이며 0이면 즉시 확인한다.', { timeout: messageTimeout })
 ];
 
 function broker() {
@@ -62,12 +63,12 @@ function broker() {
     for (const k of spec.required) if (!args[k]) return fail('missing_argument');
     for (const [k, v] of Object.entries(args)) {
       const prop = spec.properties[k];
-      if (!Object.hasOwn(spec.properties, k) || (prop === timeout ?
-        !Number.isInteger(v) || v < 0 || v > 90 :
+      if (!Object.hasOwn(spec.properties, k) || (prop.type === 'integer' ?
+        !Number.isInteger(v) || v < prop.minimum || v > prop.maximum :
         typeof v !== 'string' || v.length > 2000 || (prop.enum && !prop.enum.includes(v)))) return fail('invalid_argument');
     }
     function park(entry, expired) {
-      const timer = setTimeout(expired, (args.timeout ?? 45) * 1000);
+      const timer = setTimeout(expired, (args.timeout ?? spec.properties.timeout.default) * 1000);
       entry.reply = result => {
         clearTimeout(timer);
         delete entry.reply;
@@ -79,6 +80,7 @@ function broker() {
     switch (name) {
       case 'status':
         return reply({ self: client.id, sessions: [...sessions.keys()], unread: client.mail.length,
+          brokerAcquireSeconds: acquireTimeout.default,
           resources: Object.fromEntries([...locks].map(([key, l]) => [key, {
             owner: l.owner?.client.id ?? null, task: l.owner?.task, queue: l.queue.map(e => e.client.id)
           }])) });
@@ -159,11 +161,34 @@ function connect(attempt = 0) {
     socket.on('close', () => process.exit(1));
     write(socket, { cli: process.argv[2] });
     const respond = (id, result) => write(process.stdout, { jsonrpc: '2.0', id, result });
-    lines(socket, ({ id, result }) => respond(id, {
-      content: [{ type: 'text', text: JSON.stringify(result) }], isError: !!result.error
-    }));
+    const acquisitions = new Map();
+    lines(socket, ({ id, result }) => {
+      const request = acquisitions.get(id);
+      if (request) {
+        if (result.state === 'waiting') {
+          const elapsed = (performance.now() - request.start) / 1000;
+          const limit = request.args.timeout ?? acquireTimeout.default;
+          const remaining = Math.floor(limit - elapsed);
+          // 구형 중계기가 45초마다 응답해도 같은 연결과 순번으로 대기를 이어간다.
+          if (remaining > 0 && !request.cancelled && !socket.writableEnded) {
+            return write(socket, { id, name: 'acquire', args: {
+              ...request.args, timeout: Math.min(remaining, 90)
+            } });
+          }
+          result.timeoutSeconds = limit;
+          result.elapsedSeconds = Math.round(elapsed);
+        }
+        acquisitions.delete(id);
+      }
+      if (result.sessions) result.clientAcquireSeconds = acquireTimeout.default;
+      respond(id, { content: [{ type: 'text', text: JSON.stringify(result) }], isError: !!result.error });
+    });
     lines(process.stdin, ({ id, method, params = {} }) => {
-      if (method === 'notifications/cancelled') return write(socket, { cancel: params.requestId });
+      if (method === 'notifications/cancelled') {
+        const request = acquisitions.get(params.requestId);
+        if (request) request.cancelled = true;
+        return write(socket, { cancel: params.requestId });
+      }
       if (id === undefined) return;
       switch (method) {
         case 'initialize':
@@ -171,7 +196,11 @@ function connect(attempt = 0) {
             serverInfo: { name: 'agent_bridge', version: '1.0.0' } });
         case 'ping': return respond(id, {});
         case 'tools/list': return respond(id, { tools });
-        case 'tools/call': return write(socket, { id, name: params.name, args: params.arguments ?? {} });
+        case 'tools/call': {
+          const args = params.arguments ?? {};
+          if (params.name === 'acquire') acquisitions.set(id, { args, start: performance.now() });
+          return write(socket, { id, name: params.name, args });
+        }
         default: write(process.stdout, { jsonrpc: '2.0', id, error: { code: -32601, message: '지원하지 않는 요청' } });
       }
     });

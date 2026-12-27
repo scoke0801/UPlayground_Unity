@@ -1,6 +1,53 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-8903227079159883377
+--- !u!114 &-9218975039159967859
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: b8a6cff648a1423e90b7eae0b74e3cbe
+  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
+  _comment: 
+  _editorPosition: {x: 3755, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 3
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &-8824556908069409581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: 40 Execute Selected Intent
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: 2669065263204b4e8740b2695b7d5fe4
+  _displayName: 40 Execute Selected Intent
+  _comment: 
+  _editorPosition: {x: 2900, y: 795}
+  _children:
+  - {fileID: 1991807667480145302}
+  - {fileID: 4128314250896242120}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &-8644892463575137792
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -12,10 +59,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
   m_Name: Decision.SelectedIntent Equal Attack
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 05f11165a9e845deadb79c6a99aba71c
+  _guid: 22eb6a14807d4df08bb833d8b4ca4b12
   _displayName: Decision.SelectedIntent Equal Attack
   _comment: 
-  _editorPosition: {x: 1475, y: 1875}
+  _editorPosition: {x: 2045, y: 1875}
   _children: []
   _disabled: 0
   _breakpoint: 0
@@ -24,26 +71,7 @@ MonoBehaviour:
   _value: Attack
   _valueKey: 
   _ignoreCase: 1
---- !u!114 &-8885895962455514810
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 826a4a47726b99746be8d13f266d5139, type: 3}
-  m_Name: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.RequestEnemyAttackSlotNode
-  _guid: 14fcd982e7b04f8389796315a2bc3e56
-  _displayName: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
-  _comment: 
-  _editorPosition: {x: 4520, y: 2955}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &-8752578432978908133
+--- !u!114 &-8338632083801893573
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -55,20 +83,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
   m_Name: "\uB2E4\uC74C \uACF5\uACA9\uC744 \uAE30\uB2E4\uB9BC"
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 83b1cd3c853645be8d0cea7108e29251
+  _guid: 5db61685b90e4e68a3983ffbf1865e14
   _displayName: "\uB2E4\uC74C \uACF5\uACA9\uC744 \uAE30\uB2E4\uB9BC"
   _comment: 
-  _editorPosition: {x: 3470, y: 1605}
+  _editorPosition: {x: 4040, y: 1605}
   _children:
-  - {fileID: 93323634065195734}
-  - {fileID: 8943624590002227915}
-  - {fileID: 8052557973185196872}
-  - {fileID: -1219561930589543103}
+  - {fileID: 6477882730630397294}
+  - {fileID: -488774264054580005}
+  - {fileID: 4456885095054112179}
+  - {fileID: -7815572980223620977}
   _disabled: 0
   _breakpoint: 0
   _services: []
   _abortType: 0
---- !u!114 &-8725721446994114291
+--- !u!114 &-8215657701854626168
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -77,205 +105,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 1797c76512a54134a2d70ead20105f77
-  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
+  m_Script: {fileID: 11500000, guid: 3bf87ffdd65b267419ffbdedab18533e, type: 3}
+  m_Name: "\uCC28\uB2E8 \uC0C1\uD0DC"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.IsBlockedEnemyStateNode
+  _guid: 3c3d6b27b7e742f39e5c2d6a4a632117
+  _displayName: "\uCC28\uB2E8 \uC0C1\uD0DC"
   _comment: 
-  _editorPosition: {x: 1475, y: 2415}
+  _editorPosition: {x: 425, y: 1335}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 3
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &-8475132880799206962
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 56005f5a9cb54df886689cd85da20772, type: 3}
-  m_Name: Sync Enemy Phase
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SyncEnemyPhaseService
-  _guid: 1187350f54024a0c9581314e7433ca55
-  _displayName: Sync Enemy Phase
-  _comment: 
-  _editorPosition: {x: 2132.5, y: 380}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _interval: 0.5
-  _tickOnEnter: 1
---- !u!114 &-8436255262000524687
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42ee0acee88f0db478f52a15046d27d8, type: 3}
-  m_Name: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyActionDelayElapsedNode
-  _guid: b82f271babbb490cafddd81fd6feb6e3
-  _displayName: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
-  _comment: 
-  _editorPosition: {x: 1190, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _nextActionAllowedTime:
-    _stableId: 04b0c32959e04147e135598dcecaaa10
-    _key: NextActionAllowedTime
-    _expectedType: 2
---- !u!114 &-8426850519078530895
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
-  m_Name: Transition Idle
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: 076f72d9289942298fc826f4c2924d95
-  _displayName: Transition Idle
-  _comment: 
-  _editorPosition: {x: 4805, y: 1875}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _targetState: 0
-  _skipIfAlreadyInState: 1
-  _cooldownId: 
-  _cooldownDuration: 0
---- !u!114 &-8118950473132288188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
-  m_Name: Transition Idle
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: 0e904a72fa7047078d8ac0f80728709b
-  _displayName: Transition Idle
-  _comment: 
-  _editorPosition: {x: 434, y: 2685}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _targetState: 0
-  _skipIfAlreadyInState: 1
-  _cooldownId: 
-  _cooldownDuration: 0
---- !u!114 &-7568587089932951202
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Decision.SelectedIntent Equal KeepDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: d0bfbc0408df4fbd98c7cfaec7782bbf
-  _displayName: Decision.SelectedIntent Equal KeepDistance
-  _comment: 
-  _editorPosition: {x: 2615, y: 1875}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Decision.SelectedIntent
-  _comparison: 0
-  _value: KeepDistance
-  _valueKey: 
-  _ignoreCase: 1
---- !u!114 &-7096375492550146765
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Decision.SelectedIntent Equal Counter
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 2466479657414d1dbbf1b6c3cff714df
-  _displayName: Decision.SelectedIntent Equal Counter
-  _comment: 
-  _editorPosition: {x: 1760, y: 1875}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Decision.SelectedIntent
-  _comparison: 0
-  _value: Counter
-  _valueKey: 
-  _ignoreCase: 1
---- !u!114 &-6991908980307673399
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
-  m_Name: Transition Chase
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: 7ad917f8ca6d4d1cba382242b9508c99
-  _displayName: Transition Chase
-  _comment: 
-  _editorPosition: {x: 4235, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _targetState: 2
-  _skipIfAlreadyInState: 1
-  _cooldownId: 
-  _cooldownDuration: 0
---- !u!114 &-6980237199423457259
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
-  m_Name: Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
-  _guid: d81235a455c54e00bc178eee315978cb
-  _displayName: Can Activate Heavy
-  _comment: 
-  _editorPosition: {x: 2615, y: 2685}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _ability: {fileID: 0}
-  _category: 2
-  _abilityRole: 0
---- !u!114 &-6831210615139022911
+--- !u!114 &-8196841521229279650
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -285,44 +125,22 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uAC70\uB9AC \uC720\uC9C0"
+  m_Name: "\uACF5\uACA9\uD560 \uD2C8\uC744 \uAE30\uB2E4\uB9BC"
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 190ac9cf25a347569cbd612cf0d4282e
-  _displayName: "\uAC70\uB9AC \uC720\uC9C0"
+  _guid: bf2508e991e541bb873c6caea369ee6d
+  _displayName: "\uACF5\uACA9\uD560 \uD2C8\uC744 \uAE30\uB2E4\uB9BC"
   _comment: 
-  _editorPosition: {x: 2615, y: 1605}
+  _editorPosition: {x: 3755, y: 1605}
   _children:
-  - {fileID: -7568587089932951202}
-  - {fileID: -3763003391678179944}
-  - {fileID: 5925426018009392348}
-  - {fileID: -2431608887846860374}
+  - {fileID: -7315129359485571893}
+  - {fileID: -9218975039159967859}
+  - {fileID: -4995570450191532874}
+  - {fileID: -1603286815921542107}
   _disabled: 0
   _breakpoint: 0
   _services: []
   _abortType: 0
---- !u!114 &-6718124121993622447
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
-  m_Name: Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
-  _guid: d266ce3e52784762bec1cf737037581d
-  _displayName: Can Activate Heavy
-  _comment: 
-  _editorPosition: {x: 1475, y: 2955}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _ability: {fileID: 0}
-  _category: 2
-  _abilityRole: 0
---- !u!114 &-6093369757506977412
+--- !u!114 &-7958483508105817114
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -334,18 +152,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
   m_Name: 00 Survival And Interrupt
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
-  _guid: 325594af86424d9dadcb19c040bf05f5
+  _guid: cca7b1d3c63a4a438c631d6f4a15626d
   _displayName: 00 Survival And Interrupt
   _comment: 
-  _editorPosition: {x: 282.5, y: 795}
+  _editorPosition: {x: 567.5, y: 795}
   _children:
-  - {fileID: 16725434779665166}
-  - {fileID: -509154958970059521}
+  - {fileID: 9218745014335502140}
+  - {fileID: 6657910010509919985}
+  - {fileID: 2620508937916984189}
+  - {fileID: 575683137077263447}
   _disabled: 0
   _breakpoint: 0
   _services: []
   _abortType: 0
---- !u!114 &-5739240639844243800
+--- !u!114 &-7815572980223620977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
+  m_Name: Transition Idle
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
+  _guid: c1c57f77ae5b4e839909ee1e8c5858af
+  _displayName: Transition Idle
+  _comment: 
+  _editorPosition: {x: 4040, y: 2955}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _targetState: 0
+  _skipIfAlreadyInState: 1
+  _cooldownId: 
+  _cooldownDuration: 0
+--- !u!114 &-7803021648528763052
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -357,36 +200,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
   m_Name: Can Activate Heavy
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
-  _guid: 0c46710149d24051b5e8d1346afa9041
+  _guid: a8d9574a790747ec8670037cef68a92a
   _displayName: Can Activate Heavy
   _comment: 
-  _editorPosition: {x: 3470, y: 2685}
+  _editorPosition: {x: 2330, y: 2955}
   _children: []
   _disabled: 0
   _breakpoint: 0
   _ability: {fileID: 0}
   _category: 2
   _abilityRole: 0
---- !u!114 &-5592897401776089621
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b541d85ae1c27d41a595bb8e94279b5, type: 3}
-  m_Name: Is Patrol Enabled
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.IsEnemyPatrolEnabledNode
-  _guid: e51e6bb8edef448b8095fa87548d2149
-  _displayName: Is Patrol Enabled
-  _comment: 
-  _editorPosition: {x: 416, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &-5491022386994832359
+--- !u!114 &-7693734237547978203
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -396,21 +220,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Decision.SelectedIntent Equal Defend
+  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 32405c45c16f4b7ea73019ceef242602
-  _displayName: Decision.SelectedIntent Equal Defend
+  _guid: 25fe4d4afd784e18b35b2d84bf665d11
+  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
   _comment: 
-  _editorPosition: {x: 2900, y: 1875}
+  _editorPosition: {x: 3185, y: 2145}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _key: Decision.SelectedIntent
-  _comparison: 0
-  _value: Defend
-  _valueKey: 
+  _key: Target.Distance
+  _comparison: 3
+  _value: 
+  _valueKey: optimalCombatDistance
   _ignoreCase: 1
---- !u!114 &-5423777027331366817
+--- !u!114 &-7584032392350740311
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -419,20 +243,38 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
-  m_Name: Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
-  _guid: fe453f6a273a49fabe1517946c96b28e
-  _displayName: Can Activate Heavy
+  m_Script: {fileID: 11500000, guid: b1de8dd9c8f98ff4b8d787a1ac775d5d, type: 3}
+  m_Name: "\uBC84\uD2F0\uAE30 \uC2DC\uC791"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BeginDefianceNode
+  _guid: 72cb1d37e6304b5185774ae829a9ce75
+  _displayName: "\uBC84\uD2F0\uAE30 \uC2DC\uC791"
   _comment: 
-  _editorPosition: {x: 3185, y: 2685}
+  _editorPosition: {x: 140, y: 1875}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _ability: {fileID: 0}
-  _category: 2
+--- !u!114 &-7574632473852237991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
+  m_Name: Execute Attack
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
+  _guid: 605988525bde4f2594c10218798eb504
+  _displayName: Execute Attack
+  _comment: 
+  _editorPosition: {x: 710, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _attackCategory: 0
   _abilityRole: 0
---- !u!114 &-5049785961863898501
+--- !u!114 &-7456287130226087182
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -441,93 +283,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3786404f1d8f4d3e8af1a5bb22d83b8c, type: 3}
-  m_Name: Evaluate Enemy Combat Intent
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.EvaluateEnemyCombatIntentService
-  _guid: b780ceb73c76461ebdaeb7f7c8cf86da
-  _displayName: Evaluate Enemy Combat Intent
+  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
+  m_Name: Transition Idle
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
+  _guid: 0d6324de3d2d415f834e1cc51e725266
+  _displayName: Transition Idle
   _comment: 
-  _editorPosition: {x: 2132.5, y: 510}
+  _editorPosition: {x: 1004, y: 2685}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _interval: 0.5
-  _tickOnEnter: 1
---- !u!114 &-4726163404848686102
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: 50 Default Combat Rhythm
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 196b3984ba6b40e58f45e80bd910e91d
-  _displayName: 50 Default Combat Rhythm
-  _comment: 
-  _editorPosition: {x: 4520, y: 795}
-  _children:
-  - {fileID: 9038319491070942049}
-  - {fileID: -2057561722153984004}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &-4623849573585163215
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uAC70\uB9AC \uC548\uC5D0\uC11C \uB3CC\uD30C \uAE30\uD68C \uD655\uC778"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 22390f8e49f24047abe79158dbe19e4e
-  _displayName: "\uAC70\uB9AC \uC548\uC5D0\uC11C \uB3CC\uD30C \uAE30\uD68C \uD655\uC778"
-  _comment: 
-  _editorPosition: {x: 4520, y: 1605}
-  _children:
-  - {fileID: 6083285448462137910}
-  - {fileID: 4624702899172296206}
-  - {fileID: 8042482710158992049}
-  - {fileID: 8939224190664260603}
-  - {fileID: -8885895962455514810}
-  - {fileID: 7736390498930153931}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &-4580826392902806784
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Decision.SelectedIntent Equal Punish
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: a19f02dfe09e41d3bef5bcd4c15d45ad
-  _displayName: Decision.SelectedIntent Equal Punish
-  _comment: 
-  _editorPosition: {x: 1190, y: 1875}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Decision.SelectedIntent
-  _comparison: 0
-  _value: Punish
-  _valueKey: 
-  _ignoreCase: 1
---- !u!114 &-4493997728703760762
+  _targetState: 0
+  _skipIfAlreadyInState: 1
+  _cooldownId: 
+  _cooldownDuration: 0
+--- !u!114 &-7315129359485571893
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -539,10 +309,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
   m_Name: Decision.SelectedIntent Equal Retreat
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: ce27eb15f9834c709a5e81e987339d14
+  _guid: eb93544e64a945fca7edde36f39820e9
   _displayName: Decision.SelectedIntent Equal Retreat
   _comment: 
-  _editorPosition: {x: 3185, y: 1875}
+  _editorPosition: {x: 3755, y: 1875}
   _children: []
   _disabled: 0
   _breakpoint: 0
@@ -551,202 +321,7 @@ MonoBehaviour:
   _value: Retreat
   _valueKey: 
   _ignoreCase: 1
---- !u!114 &-4473734250980044390
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
-  m_Name: Root
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
-  _guid: 1911de82af2f4d958eb87cd5b469c9e1
-  _displayName: Root
-  _comment: 
-  _editorPosition: {x: 2472.5, y: 315}
-  _children:
-  - {fileID: -6093369757506977412}
-  - {fileID: 3496831183080748796}
-  - {fileID: -4726163404848686102}
-  _disabled: 0
-  _breakpoint: 0
-  _services:
-  - {fileID: -3975634081792317865}
-  - {fileID: 5242833166872915317}
-  - {fileID: -8475132880799206962}
-  - {fileID: -5049785961863898501}
-  _abortType: 0
---- !u!114 &-3975634081792317865
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5e6be670b4b2cdb4ebe1999b2f551b6b, type: 3}
-  m_Name: Sync Enemy Blackboard
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SyncEnemyBlackboardService
-  _guid: c5ae0723275948f7a3f1377061d695f8
-  _displayName: Sync Enemy Blackboard
-  _comment: 
-  _editorPosition: {x: 2132.5, y: 120}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _interval: 0.5
-  _tickOnEnter: 1
---- !u!114 &-3962470111491602608
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uB3CC\uD30C"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 60f7588bd1b34f3f9213505108ce07f3
-  _displayName: "\uB3CC\uD30C"
-  _comment: 
-  _editorPosition: {x: 1475, y: 1605}
-  _children:
-  - {fileID: -8903227079159883377}
-  - {fileID: -561937369996369910}
-  - {fileID: -8725721446994114291}
-  - {fileID: 1780483617025600847}
-  - {fileID: -6718124121993622447}
-  - {fileID: -648899925569753943}
-  - {fileID: 2298905918290947922}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &-3763003391678179944
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 2ae4107fff8544beb46415d76424d0ab
-  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 2615, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 3
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &-3572193890648812705
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance Greater $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: ffb2570d1d1840b8814f0b86f5676934
-  _displayName: Target.Distance Greater $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 2330, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 4
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &-3121448200204199762
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
-  m_Name: Transition Idle
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: 73bfad78bc7b45f486d0dd36ab95ad32
-  _displayName: Transition Idle
-  _comment: 
-  _editorPosition: {x: 3185, y: 2955}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _targetState: 0
-  _skipIfAlreadyInState: 1
-  _cooldownId: 
-  _cooldownDuration: 0
---- !u!114 &-2804385532604178841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: dd7b0f14a5fe45aea2c2ea35ffe21dab
-  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 1190, y: 2415}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 3
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &-2431608887846860374
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
-  m_Name: Transition Idle
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: d5b7c0c6325d4934bb6e97ef4a8bc891
-  _displayName: Transition Idle
-  _comment: 
-  _editorPosition: {x: 2615, y: 2955}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _targetState: 0
-  _skipIfAlreadyInState: 1
-  _cooldownId: 
-  _cooldownDuration: 0
---- !u!114 &-2057561722153984004
+--- !u!114 &-7238385423892623424
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -758,19 +333,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
   m_Name: 50 Default Combat Rhythm Rules
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
-  _guid: f13c3423f5e747f08824df8283674ec4
+  _guid: 29b6a5ff4cc34986b1660031778d2e73
   _displayName: 50 Default Combat Rhythm Rules
   _comment: 
-  _editorPosition: {x: 4520, y: 1335}
+  _editorPosition: {x: 5090, y: 1335}
   _children:
-  - {fileID: 6862901396715960856}
-  - {fileID: -4623849573585163215}
-  - {fileID: 5991785770576649615}
+  - {fileID: -2011126551286323466}
+  - {fileID: 5204368866695031568}
+  - {fileID: -3187698561531551862}
   _disabled: 0
   _breakpoint: 0
   _services: []
   _abortType: 0
---- !u!114 &-1708982830949186673
+--- !u!114 &-7098079194187371042
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -782,17 +357,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
   m_Name: Can Activate Heavy
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
-  _guid: 7d012279591d42ae90d4a8b81d507851
+  _guid: ba82698a89aa4afca6205aa3e415d8e9
   _displayName: Can Activate Heavy
   _comment: 
-  _editorPosition: {x: 1190, y: 2955}
+  _editorPosition: {x: 1760, y: 2955}
   _children: []
   _disabled: 0
   _breakpoint: 0
   _ability: {fileID: 0}
   _category: 2
   _abilityRole: 0
---- !u!114 &-1704210410196844047
+--- !u!114 &-6927047296424080362
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -804,17 +379,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
   m_Name: Can Activate Heavy
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
-  _guid: a11fd4aee26e4326bfd1f3e74bd024ff
+  _guid: d5028e5a0dd44676af2c650929c8b2ad
   _displayName: Can Activate Heavy
   _comment: 
-  _editorPosition: {x: 2900, y: 2685}
+  _editorPosition: {x: 3470, y: 2685}
   _children: []
   _disabled: 0
   _breakpoint: 0
   _ability: {fileID: 0}
   _category: 2
   _abilityRole: 0
---- !u!114 &-1299210214045646006
+--- !u!114 &-6751468134944987063
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -823,64 +398,22 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68fabbf6cb04ee04a8b56ffda71340ee, type: 3}
-  m_Name: Has No Target
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasTargetNode
-  _guid: cf4a4c36a4bd4288931cd10be30f7421
-  _displayName: Has No Target
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Decision.SelectedIntent Equal Pressure
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: 7d39f458f6f849ac9b5cdbc713318493
+  _displayName: Decision.SelectedIntent Equal Pressure
   _comment: 
-  _editorPosition: {x: 425, y: 1335}
+  _editorPosition: {x: 2615, y: 1875}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _expectedValue: 0
---- !u!114 &-1296587722994394032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: Patrol If Enabled
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 2331fbec88214cb89d59739757e36575
-  _displayName: Patrol If Enabled
-  _comment: 
-  _editorPosition: {x: 416, y: 1875}
-  _children:
-  - {fileID: -5592897401776089621}
-  - {fileID: 7399081468544820518}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &-1219561930589543103
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
-  m_Name: Transition Idle
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: bbd8b47a32b54d08a226e3e09fde865f
-  _displayName: Transition Idle
-  _comment: 
-  _editorPosition: {x: 3470, y: 2955}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _targetState: 0
-  _skipIfAlreadyInState: 1
-  _cooldownId: 
-  _cooldownDuration: 0
---- !u!114 &-957693031869712504
+  _key: Decision.SelectedIntent
+  _comparison: 0
+  _value: Pressure
+  _valueKey: 
+  _ignoreCase: 1
+--- !u!114 &-6660803041610740340
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -892,14 +425,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2aa96e7241c54b34bb28a75be459a3cc, type: 3}
   m_Name: "\uD604\uC7AC \uC0C1\uD0DC \uC720\uC9C0"
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.KeepCurrentStateNode
-  _guid: 40b3f7bdab68456cbd5c5b0004e053e6
+  _guid: 28d7cec3848b46058e66baa6ce3b61a2
   _displayName: "\uD604\uC7AC \uC0C1\uD0DC \uC720\uC9C0"
   _comment: 
-  _editorPosition: {x: 140, y: 1605}
+  _editorPosition: {x: 425, y: 1605}
   _children: []
   _disabled: 0
   _breakpoint: 0
---- !u!114 &-648899925569753943
+--- !u!114 &-6329785466199709414
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -908,17 +441,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 826a4a47726b99746be8d13f266d5139, type: 3}
-  m_Name: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.RequestEnemyAttackSlotNode
-  _guid: 7c0ab1f6a1e943a5ad3e3240cfa50466
-  _displayName: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  m_Script: {fileID: 11500000, guid: b1de8dd9c8f98ff4b8d787a1ac775d5d, type: 3}
+  m_Name: "\uBC84\uD2F0\uAE30 \uC2DC\uC791"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BeginDefianceNode
+  _guid: a0facd60206041638971adc3cedd5771
+  _displayName: "\uBC84\uD2F0\uAE30 \uC2DC\uC791"
   _comment: 
-  _editorPosition: {x: 1475, y: 3225}
+  _editorPosition: {x: 710, y: 1875}
   _children: []
   _disabled: 0
   _breakpoint: 0
---- !u!114 &-561937369996369910
+--- !u!114 &-5557781000201766458
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -927,21 +460,18 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42ee0acee88f0db478f52a15046d27d8, type: 3}
-  m_Name: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyActionDelayElapsedNode
-  _guid: e14970dce32d4ba28c03c0ecbdbc560f
-  _displayName: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
+  m_Script: {fileID: 11500000, guid: 68fabbf6cb04ee04a8b56ffda71340ee, type: 3}
+  m_Name: Has No Target
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasTargetNode
+  _guid: c630777541a94581a1606f3d940d18a2
+  _displayName: Has No Target
   _comment: 
-  _editorPosition: {x: 1475, y: 2145}
+  _editorPosition: {x: 995, y: 1335}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _nextActionAllowedTime:
-    _stableId: 04b0c32959e04147e135598dcecaaa10
-    _key: NextActionAllowedTime
-    _expectedType: 2
---- !u!114 &-512137740738690510
+  _expectedValue: 0
+--- !u!114 &-5308257784518456935
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -950,17 +480,88 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c82fc90ca5aa4234a77e4258d385a5ba, type: 3}
-  m_Name: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyLineOfSightNode
-  _guid: 26890aabab72474ea1bf5061f95b8bf7
-  _displayName: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
+  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
+  m_Name: Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
+  _guid: d85498f12a7847439ec7f9c08272617c
+  _displayName: Can Activate Heavy
   _comment: 
-  _editorPosition: {x: 1760, y: 2685}
+  _editorPosition: {x: 3755, y: 2685}
   _children: []
   _disabled: 0
   _breakpoint: 0
---- !u!114 &-509154958970059521
+  _ability: {fileID: 0}
+  _category: 2
+  _abilityRole: 0
+--- !u!114 &-5057661554545637032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Target.Distance Greater $optimalCombatDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: 222a7096fce34bac874fc85565edac54
+  _displayName: Target.Distance Greater $optimalCombatDistance
+  _comment: 
+  _editorPosition: {x: 2900, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 4
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &-4995570450191532874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef24a58d6b5e8874f87f52f568d1d01d, type: 3}
+  m_Name: Invert Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.InverterNode
+  _guid: 3990b35ffa38401ca8b2fdda83ced81a
+  _displayName: Invert Can Activate Heavy
+  _comment: 
+  _editorPosition: {x: 3755, y: 2415}
+  _children:
+  - {fileID: -5308257784518456935}
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &-4873567756837537023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Decision.SelectedIntent Equal Defend
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: 3325b343a11f4a538e14b220b61e62eb
+  _displayName: Decision.SelectedIntent Equal Defend
+  _comment: 
+  _editorPosition: {x: 3470, y: 1875}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Decision.SelectedIntent
+  _comparison: 0
+  _value: Defend
+  _valueKey: 
+  _ignoreCase: 1
+--- !u!114 &-4862017208071072511
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -970,20 +571,163 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uB300\uC0C1 \uC5C6\uC73C\uBA74 \uBAA8\uB798 \uBC11 \uC21C\uCC30"
+  m_Name: "\uB3CC\uD30C"
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 312fdd26d9494deca4b7aae5fb4e1a69
-  _displayName: "\uB300\uC0C1 \uC5C6\uC73C\uBA74 \uBAA8\uB798 \uBC11 \uC21C\uCC30"
+  _guid: 0f1c2d6af8d845828cc07a8af24e7fff
+  _displayName: "\uB3CC\uD30C"
   _comment: 
-  _editorPosition: {x: 425, y: 1065}
+  _editorPosition: {x: 2045, y: 1605}
   _children:
-  - {fileID: -1299210214045646006}
-  - {fileID: 3016284490308817285}
+  - {fileID: -8644892463575137792}
+  - {fileID: 8305079452757303157}
+  - {fileID: 8017175644861766796}
+  - {fileID: 7630901894756192514}
+  - {fileID: 2328879240355625149}
+  - {fileID: 6872630329304871075}
+  - {fileID: -4193191706533018084}
   _disabled: 0
   _breakpoint: 0
   _services: []
   _abortType: 0
---- !u!114 &-833976986464884
+--- !u!114 &-4193191706533018084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
+  m_Name: Execute Attack Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
+  _guid: 8582a8f5c44d432fb104cee09b7ef9ff
+  _displayName: Execute Attack Heavy
+  _comment: 
+  _editorPosition: {x: 2045, y: 3495}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _attackCategory: 2
+  _abilityRole: 0
+--- !u!114 &-3869081353291121992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
+  m_Name: Transition Idle
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
+  _guid: 27f32a684f2249c2bd69d9af8fa45bd5
+  _displayName: Transition Idle
+  _comment: 
+  _editorPosition: {x: 3470, y: 2955}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _targetState: 0
+  _skipIfAlreadyInState: 1
+  _cooldownId: 
+  _cooldownDuration: 0
+--- !u!114 &-3795095362083307892
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 462885e35268fb94a806148de27c996f, type: 3}
+  m_Name: "\uC57D\uACF5\uACA9 \uC5F0\uD0C0\uC5D0 \uBC84\uD2F8 \uC218 \uC788\uC74C"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanDefyLightHitsNode
+  _guid: 41f6c0d996744b6aab85d805301e825b
+  _displayName: "\uC57D\uACF5\uACA9 \uC5F0\uD0C0\uC5D0 \uBC84\uD2F8 \uC218 \uC788\uC74C"
+  _comment: 
+  _editorPosition: {x: 710, y: 1605}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _threshold: 0
+--- !u!114 &-3788529137096224207
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Decision.SelectedIntent Equal KeepDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: e03d2e334ac44719867d9c4f1a31bfdc
+  _displayName: Decision.SelectedIntent Equal KeepDistance
+  _comment: 
+  _editorPosition: {x: 3185, y: 1875}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Decision.SelectedIntent
+  _comparison: 0
+  _value: KeepDistance
+  _valueKey: 
+  _ignoreCase: 1
+--- !u!114 &-3424972404604181024
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
+  m_Name: Root
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
+  _guid: e765249b6e1a4a8f964751fe6499a6de
+  _displayName: Root
+  _comment: 
+  _editorPosition: {x: 2757.5, y: 315}
+  _children:
+  - {fileID: -7958483508105817114}
+  - {fileID: -8824556908069409581}
+  - {fileID: 7680569041063419362}
+  _disabled: 0
+  _breakpoint: 0
+  _services:
+  - {fileID: 5776933600748740428}
+  - {fileID: 2149730778279612802}
+  - {fileID: 208540697836317036}
+  - {fileID: 5772551255351253072}
+  _abortType: 0
+--- !u!114 &-3187698561531551862
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uADFC\uAC70\uB9AC \uC7A0\uBCF5 \uB300\uAE30"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: 73adfc4f36c54f73ba4a4dcf7e6cd2f0
+  _displayName: "\uADFC\uAC70\uB9AC \uC7A0\uBCF5 \uB300\uAE30"
+  _comment: 
+  _editorPosition: {x: 5375, y: 1605}
+  _children:
+  - {fileID: 1809412191516017884}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &-3045450349555339191
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -995,14 +739,382 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
   m_Name: "\uC7A0\uBCF5 \uC811\uADFC\uC73C\uB85C \uC555\uBC15"
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 43b6f58e55dc444aa3d5ad174784c9e2
+  _guid: c503efab29014515a6d9a4a8b74de737
   _displayName: "\uC7A0\uBCF5 \uC811\uADFC\uC73C\uB85C \uC555\uBC15"
   _comment: 
-  _editorPosition: {x: 2045, y: 1605}
+  _editorPosition: {x: 2615, y: 1605}
   _children:
-  - {fileID: 9065965137709045924}
-  - {fileID: 6007144387838435290}
-  - {fileID: 8875593571644797641}
+  - {fileID: -6751468134944987063}
+  - {fileID: 2666177741400747240}
+  - {fileID: 4356558904111266766}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &-2988520949472289717
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef24a58d6b5e8874f87f52f568d1d01d, type: 3}
+  m_Name: Invert Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.InverterNode
+  _guid: 3f6e01afb93a4e529d1c999a8a945e84
+  _displayName: Invert Can Activate Heavy
+  _comment: 
+  _editorPosition: {x: 3185, y: 2415}
+  _children:
+  - {fileID: -2259011097914740268}
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &-2528003003210301141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: 0950e830e2cb417183197d2131b57dc4
+  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
+  _comment: 
+  _editorPosition: {x: 1760, y: 2415}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 3
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &-2455887817136717211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
+  m_Name: Transition Idle
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
+  _guid: 345ad1b4425e49109a98b49856bc6fd0
+  _displayName: Transition Idle
+  _comment: 
+  _editorPosition: {x: 3185, y: 2955}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _targetState: 0
+  _skipIfAlreadyInState: 1
+  _cooldownId: 
+  _cooldownDuration: 0
+--- !u!114 &-2379960277671939298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uC7A0\uBCF5 \uCD94\uACA9"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: d3bfbd845890452aae7f034b646a3c06
+  _displayName: "\uC7A0\uBCF5 \uCD94\uACA9"
+  _comment: 
+  _editorPosition: {x: 2900, y: 1605}
+  _children:
+  - {fileID: 4728540358481510650}
+  - {fileID: -5057661554545637032}
+  - {fileID: -1200039006177910449}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &-2303428778746805856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef24a58d6b5e8874f87f52f568d1d01d, type: 3}
+  m_Name: Invert Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.InverterNode
+  _guid: 6d25953b4ade42be9a5398dc9887cb1b
+  _displayName: Invert Can Activate Heavy
+  _comment: 
+  _editorPosition: {x: 3470, y: 2415}
+  _children:
+  - {fileID: -6927047296424080362}
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &-2259011097914740268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
+  m_Name: Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
+  _guid: a40ea70c30d3488d968aa94a3d446166
+  _displayName: Can Activate Heavy
+  _comment: 
+  _editorPosition: {x: 3185, y: 2685}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _ability: {fileID: 0}
+  _category: 2
+  _abilityRole: 0
+--- !u!114 &-2011126551286323466
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uACF5\uACA9 \uAC70\uB9AC\uAE4C\uC9C0 \uC7A0\uBCF5 \uC774\uB3D9"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: d44d63c12b654665b546064e2053c91d
+  _displayName: "\uACF5\uACA9 \uAC70\uB9AC\uAE4C\uC9C0 \uC7A0\uBCF5 \uC774\uB3D9"
+  _comment: 
+  _editorPosition: {x: 4805, y: 1605}
+  _children:
+  - {fileID: -1929448330288160490}
+  - {fileID: 654916166664194403}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &-1929448330288160490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Target.Distance Greater $optimalCombatDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: b9ea9e9128a84a1786d944dc922a396b
+  _displayName: Target.Distance Greater $optimalCombatDistance
+  _comment: 
+  _editorPosition: {x: 4805, y: 1875}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 4
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &-1603286815921542107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
+  m_Name: Transition Idle
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
+  _guid: 3e92a091dd064271ba9b40932482c8e3
+  _displayName: Transition Idle
+  _comment: 
+  _editorPosition: {x: 3755, y: 2955}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _targetState: 0
+  _skipIfAlreadyInState: 1
+  _cooldownId: 
+  _cooldownDuration: 0
+--- !u!114 &-1200039006177910449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
+  m_Name: Transition Chase
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
+  _guid: 95c706326c674c5eb7c8d862fafd304a
+  _displayName: Transition Chase
+  _comment: 
+  _editorPosition: {x: 2900, y: 2415}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _targetState: 2
+  _skipIfAlreadyInState: 1
+  _cooldownId: 
+  _cooldownDuration: 0
+--- !u!114 &-1116406184989714793
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uC7A0\uBCF5 \uB300\uAE30"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: d9a816b599034f498ab8c7b5bb3f604d
+  _displayName: "\uC7A0\uBCF5 \uB300\uAE30"
+  _comment: 
+  _editorPosition: {x: 3470, y: 1605}
+  _children:
+  - {fileID: -4873567756837537023}
+  - {fileID: 2433778397443216648}
+  - {fileID: -2303428778746805856}
+  - {fileID: -3869081353291121992}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &-1044947871403327907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
+  m_Name: Execute Attack Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
+  _guid: cd580eeb3f404ebeaefca03d687904c0
+  _displayName: Execute Attack Heavy
+  _comment: 
+  _editorPosition: {x: 2330, y: 3495}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _attackCategory: 2
+  _abilityRole: 0
+--- !u!114 &-772608970594731632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ee0acee88f0db478f52a15046d27d8, type: 3}
+  m_Name: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyActionDelayElapsedNode
+  _guid: f951d7bc868d4ba5a90f818ed7985595
+  _displayName: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
+  _comment: 
+  _editorPosition: {x: 1760, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _nextActionAllowedTime:
+    _stableId: 04b0c32959e04147e135598dcecaaa10
+    _key: NextActionAllowedTime
+    _expectedType: 2
+--- !u!114 &-488774264054580005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: 8d2bb3622a6341f5885d5510976e73a3
+  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
+  _comment: 
+  _editorPosition: {x: 4040, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 3
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &-185667295692867340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
+  m_Name: Execute Attack Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
+  _guid: 62fe974f29394b8690ac3bf5a9abf340
+  _displayName: Execute Attack Heavy
+  _comment: 
+  _editorPosition: {x: 1760, y: 3495}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _attackCategory: 2
+  _abilityRole: 0
+--- !u!114 &-155420606178351489
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uBC18\uACA9 \uAE30\uD68C\uC5D0 \uB3CC\uD30C"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: 5f9527484c7243a7819a2c78ecfcd5a4
+  _displayName: "\uBC18\uACA9 \uAE30\uD68C\uC5D0 \uB3CC\uD30C"
+  _comment: 
+  _editorPosition: {x: 1760, y: 1605}
+  _children:
+  - {fileID: 3046673229725319047}
+  - {fileID: -772608970594731632}
+  - {fileID: -2528003003210301141}
+  - {fileID: 6530398774240450124}
+  - {fileID: -7098079194187371042}
+  - {fileID: 2985187514462623405}
+  - {fileID: -185667295692867340}
   _disabled: 0
   _breakpoint: 0
   _services: []
@@ -1019,98 +1131,108 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6858ddb2b90e09d40b76d3b2abb6809d, type: 3}
   m_Name: BT_EnemyBehavior_Sandworm
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BehaviorTreeAsset
-  _rootNode: {fileID: -4473734250980044390}
+  _rootNode: {fileID: -3424972404604181024}
   _nodes:
-  - {fileID: -4473734250980044390}
-  - {fileID: -3975634081792317865}
-  - {fileID: 5242833166872915317}
-  - {fileID: -8475132880799206962}
-  - {fileID: -5049785961863898501}
-  - {fileID: -6093369757506977412}
-  - {fileID: 16725434779665166}
-  - {fileID: 8790363118774553410}
-  - {fileID: -957693031869712504}
-  - {fileID: -509154958970059521}
-  - {fileID: -1299210214045646006}
-  - {fileID: 3016284490308817285}
-  - {fileID: -1296587722994394032}
-  - {fileID: -5592897401776089621}
-  - {fileID: 7399081468544820518}
-  - {fileID: -8118950473132288188}
-  - {fileID: 3496831183080748796}
-  - {fileID: 5385677220822710025}
-  - {fileID: 1019454910740193634}
-  - {fileID: 2239921705117705042}
-  - {fileID: -4580826392902806784}
-  - {fileID: -8436255262000524687}
-  - {fileID: -2804385532604178841}
-  - {fileID: 1770868060580749231}
-  - {fileID: -1708982830949186673}
-  - {fileID: 651940391668008089}
-  - {fileID: 7750032689251014377}
-  - {fileID: -3962470111491602608}
-  - {fileID: -8903227079159883377}
-  - {fileID: -561937369996369910}
-  - {fileID: -8725721446994114291}
-  - {fileID: 1780483617025600847}
-  - {fileID: -6718124121993622447}
-  - {fileID: -648899925569753943}
-  - {fileID: 2298905918290947922}
-  - {fileID: 4485917490620526421}
-  - {fileID: -7096375492550146765}
-  - {fileID: 5231343792040872034}
-  - {fileID: 415638513194697077}
-  - {fileID: -512137740738690510}
-  - {fileID: 5855292241334908550}
-  - {fileID: 2727899136003901745}
-  - {fileID: 2711470188230669350}
-  - {fileID: -833976986464884}
-  - {fileID: 9065965137709045924}
-  - {fileID: 6007144387838435290}
-  - {fileID: 8875593571644797641}
-  - {fileID: 3773612408432951259}
-  - {fileID: 2557066165472321895}
-  - {fileID: -3572193890648812705}
-  - {fileID: 5421118352714641929}
-  - {fileID: -6831210615139022911}
-  - {fileID: -7568587089932951202}
-  - {fileID: -3763003391678179944}
-  - {fileID: -6980237199423457259}
-  - {fileID: 5925426018009392348}
-  - {fileID: -2431608887846860374}
-  - {fileID: 5721601674065153206}
-  - {fileID: -5491022386994832359}
-  - {fileID: 2983725126918250459}
-  - {fileID: -1704210410196844047}
-  - {fileID: 6534968475579804301}
-  - {fileID: 2311688586748634323}
-  - {fileID: 8683654629173320113}
-  - {fileID: -4493997728703760762}
-  - {fileID: 4942244768902954249}
-  - {fileID: -5423777027331366817}
-  - {fileID: 8500587251496300518}
-  - {fileID: -3121448200204199762}
-  - {fileID: -8752578432978908133}
-  - {fileID: 93323634065195734}
-  - {fileID: 8943624590002227915}
-  - {fileID: -5739240639844243800}
-  - {fileID: 8052557973185196872}
-  - {fileID: -1219561930589543103}
-  - {fileID: -4726163404848686102}
-  - {fileID: 9038319491070942049}
-  - {fileID: -2057561722153984004}
-  - {fileID: 6862901396715960856}
-  - {fileID: 2590761555336114896}
-  - {fileID: -6991908980307673399}
-  - {fileID: -4623849573585163215}
-  - {fileID: 6083285448462137910}
-  - {fileID: 4624702899172296206}
-  - {fileID: 8042482710158992049}
-  - {fileID: 8939224190664260603}
-  - {fileID: -8885895962455514810}
-  - {fileID: 7736390498930153931}
-  - {fileID: 5991785770576649615}
-  - {fileID: -8426850519078530895}
+  - {fileID: -3424972404604181024}
+  - {fileID: 5776933600748740428}
+  - {fileID: 2149730778279612802}
+  - {fileID: 208540697836317036}
+  - {fileID: 5772551255351253072}
+  - {fileID: -7958483508105817114}
+  - {fileID: 9218745014335502140}
+  - {fileID: 4314198016753598841}
+  - {fileID: 2177300186874317267}
+  - {fileID: -7584032392350740311}
+  - {fileID: 5915121512438221223}
+  - {fileID: 6657910010509919985}
+  - {fileID: -8215657701854626168}
+  - {fileID: -6660803041610740340}
+  - {fileID: 2620508937916984189}
+  - {fileID: 4325469726720195222}
+  - {fileID: -3795095362083307892}
+  - {fileID: -6329785466199709414}
+  - {fileID: -7574632473852237991}
+  - {fileID: 575683137077263447}
+  - {fileID: -5557781000201766458}
+  - {fileID: 8242439764395583352}
+  - {fileID: 7892550330330463832}
+  - {fileID: 8047794181601179797}
+  - {fileID: 1324048980792526408}
+  - {fileID: -7456287130226087182}
+  - {fileID: -8824556908069409581}
+  - {fileID: 1991807667480145302}
+  - {fileID: 4128314250896242120}
+  - {fileID: -155420606178351489}
+  - {fileID: 3046673229725319047}
+  - {fileID: -772608970594731632}
+  - {fileID: -2528003003210301141}
+  - {fileID: 6530398774240450124}
+  - {fileID: -7098079194187371042}
+  - {fileID: 2985187514462623405}
+  - {fileID: -185667295692867340}
+  - {fileID: -4862017208071072511}
+  - {fileID: -8644892463575137792}
+  - {fileID: 8305079452757303157}
+  - {fileID: 8017175644861766796}
+  - {fileID: 7630901894756192514}
+  - {fileID: 2328879240355625149}
+  - {fileID: 6872630329304871075}
+  - {fileID: -4193191706533018084}
+  - {fileID: 6223535321515339295}
+  - {fileID: 5715945054640706040}
+  - {fileID: 5779772438090681591}
+  - {fileID: 1120972043748513553}
+  - {fileID: 8764950913959092256}
+  - {fileID: -7803021648528763052}
+  - {fileID: 3421721592406233158}
+  - {fileID: -1044947871403327907}
+  - {fileID: -3045450349555339191}
+  - {fileID: -6751468134944987063}
+  - {fileID: 2666177741400747240}
+  - {fileID: 4356558904111266766}
+  - {fileID: -2379960277671939298}
+  - {fileID: 4728540358481510650}
+  - {fileID: -5057661554545637032}
+  - {fileID: -1200039006177910449}
+  - {fileID: 4452956717937989674}
+  - {fileID: -3788529137096224207}
+  - {fileID: -7693734237547978203}
+  - {fileID: -2259011097914740268}
+  - {fileID: -2988520949472289717}
+  - {fileID: -2455887817136717211}
+  - {fileID: -1116406184989714793}
+  - {fileID: -4873567756837537023}
+  - {fileID: 2433778397443216648}
+  - {fileID: -6927047296424080362}
+  - {fileID: -2303428778746805856}
+  - {fileID: -3869081353291121992}
+  - {fileID: -8196841521229279650}
+  - {fileID: -7315129359485571893}
+  - {fileID: -9218975039159967859}
+  - {fileID: -5308257784518456935}
+  - {fileID: -4995570450191532874}
+  - {fileID: -1603286815921542107}
+  - {fileID: -8338632083801893573}
+  - {fileID: 6477882730630397294}
+  - {fileID: -488774264054580005}
+  - {fileID: 4479082919007804712}
+  - {fileID: 4456885095054112179}
+  - {fileID: -7815572980223620977}
+  - {fileID: 7680569041063419362}
+  - {fileID: 8196090700457494201}
+  - {fileID: -7238385423892623424}
+  - {fileID: -2011126551286323466}
+  - {fileID: -1929448330288160490}
+  - {fileID: 654916166664194403}
+  - {fileID: 5204368866695031568}
+  - {fileID: 1556970460676574709}
+  - {fileID: 4470170003622797745}
+  - {fileID: 750483556585854161}
+  - {fileID: 5909236059632355773}
+  - {fileID: 4757370631814974394}
+  - {fileID: 311157102918920521}
+  - {fileID: -3187698561531551862}
+  - {fileID: 1809412191516017884}
   _blackboard:
     _entries:
     - _stableId: 5781b5627bde4bc41af9760a43197545
@@ -1933,7 +2055,7 @@ MonoBehaviour:
       _vector3Value: {x: 0, y: 0, z: 0}
       _objectValue: {fileID: 0}
   _editorGroups: []
---- !u!114 &16725434779665166
+--- !u!114 &208540697836317036
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1942,530 +2064,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uC2E4\uD589 \uC911 \uBAA8\uC158 \uC720\uC9C0"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 079fc1d5e1b34f12b7c1680286c844b5
-  _displayName: "\uC2E4\uD589 \uC911 \uBAA8\uC158 \uC720\uC9C0"
+  m_Script: {fileID: 11500000, guid: 56005f5a9cb54df886689cd85da20772, type: 3}
+  m_Name: Sync Enemy Phase
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SyncEnemyPhaseService
+  _guid: 99ad73f7b8104ce0ad99311ca9ad9acd
+  _displayName: Sync Enemy Phase
   _comment: 
-  _editorPosition: {x: 140, y: 1065}
-  _children:
-  - {fileID: 8790363118774553410}
-  - {fileID: -957693031869712504}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &93323634065195734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Decision.SelectedIntent Equal Recover
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 09f7e327c2c94969a10a0d53ce76a9de
-  _displayName: Decision.SelectedIntent Equal Recover
-  _comment: 
-  _editorPosition: {x: 3470, y: 1875}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Decision.SelectedIntent
-  _comparison: 0
-  _value: Recover
-  _valueKey: 
-  _ignoreCase: 1
---- !u!114 &415638513194697077
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: a7a17974b0b647b79c5b54cedb0227d8
-  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 1760, y: 2415}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 3
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &651940391668008089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 826a4a47726b99746be8d13f266d5139, type: 3}
-  m_Name: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.RequestEnemyAttackSlotNode
-  _guid: 1f0e2bec762a4b68a139c65b257c6abe
-  _displayName: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
-  _comment: 
-  _editorPosition: {x: 1190, y: 3225}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &1019454910740193634
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
-  m_Name: 40 Execute Selected Intent Rules
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
-  _guid: 5563b1be3e6a4dc5b770cfa1b897d689
-  _displayName: 40 Execute Selected Intent Rules
-  _comment: 
-  _editorPosition: {x: 2330, y: 1335}
-  _children:
-  - {fileID: 2239921705117705042}
-  - {fileID: -3962470111491602608}
-  - {fileID: 4485917490620526421}
-  - {fileID: -833976986464884}
-  - {fileID: 3773612408432951259}
-  - {fileID: -6831210615139022911}
-  - {fileID: 5721601674065153206}
-  - {fileID: 8683654629173320113}
-  - {fileID: -8752578432978908133}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &1770868060580749231
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c82fc90ca5aa4234a77e4258d385a5ba, type: 3}
-  m_Name: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyLineOfSightNode
-  _guid: 77c82b8dbefc45b3a8edf938f9321e6b
-  _displayName: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
-  _comment: 
-  _editorPosition: {x: 1190, y: 2685}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &1780483617025600847
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c82fc90ca5aa4234a77e4258d385a5ba, type: 3}
-  m_Name: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyLineOfSightNode
-  _guid: 37c2a1876afe462a81ecb5cd45dbf666
-  _displayName: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
-  _comment: 
-  _editorPosition: {x: 1475, y: 2685}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &2239921705117705042
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uBC18\uACA9 \uAE30\uD68C\uC5D0 \uB3CC\uD30C"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: e80fe7501529437d8415a59b975b603b
-  _displayName: "\uBC18\uACA9 \uAE30\uD68C\uC5D0 \uB3CC\uD30C"
-  _comment: 
-  _editorPosition: {x: 1190, y: 1605}
-  _children:
-  - {fileID: -4580826392902806784}
-  - {fileID: -8436255262000524687}
-  - {fileID: -2804385532604178841}
-  - {fileID: 1770868060580749231}
-  - {fileID: -1708982830949186673}
-  - {fileID: 651940391668008089}
-  - {fileID: 7750032689251014377}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &2298905918290947922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
-  m_Name: Execute Attack Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
-  _guid: 2528b5c8daf341ea9314dbdd7cbffc62
-  _displayName: Execute Attack Heavy
-  _comment: 
-  _editorPosition: {x: 1475, y: 3495}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _attackCategory: 2
-  _abilityRole: 0
---- !u!114 &2311688586748634323
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
-  m_Name: Transition Idle
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: 5fa85796c1c84302a0a6fcb45e5d7ef0
-  _displayName: Transition Idle
-  _comment: 
-  _editorPosition: {x: 2900, y: 2955}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _targetState: 0
-  _skipIfAlreadyInState: 1
-  _cooldownId: 
-  _cooldownDuration: 0
---- !u!114 &2557066165472321895
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Decision.SelectedIntent Equal Chase
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 269863d163b84b7381dfb39a9d4c37c3
-  _displayName: Decision.SelectedIntent Equal Chase
-  _comment: 
-  _editorPosition: {x: 2330, y: 1875}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Decision.SelectedIntent
-  _comparison: 0
-  _value: Chase
-  _valueKey: 
-  _ignoreCase: 1
---- !u!114 &2590761555336114896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance Greater $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 3b2d587269f84cb8ac662aa14797f434
-  _displayName: Target.Distance Greater $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 4235, y: 1875}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 4
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &2711470188230669350
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
-  m_Name: Execute Attack Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
-  _guid: 87f9a105199442abb3b2211b9c02c81d
-  _displayName: Execute Attack Heavy
-  _comment: 
-  _editorPosition: {x: 1760, y: 3495}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _attackCategory: 2
-  _abilityRole: 0
---- !u!114 &2727899136003901745
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 826a4a47726b99746be8d13f266d5139, type: 3}
-  m_Name: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.RequestEnemyAttackSlotNode
-  _guid: f05bf6ec1e4344d1918d327c1966d339
-  _displayName: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
-  _comment: 
-  _editorPosition: {x: 1760, y: 3225}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &2983725126918250459
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 9f4469525baa4b4d944b92159ef6bdec
-  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 2900, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 3
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &3016284490308817285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
-  m_Name: Patrol Or Idle
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
-  _guid: 7bf712c74c0648ec9cd76622eb553b16
-  _displayName: Patrol Or Idle
-  _comment: 
-  _editorPosition: {x: 425, y: 1605}
-  _children:
-  - {fileID: -1296587722994394032}
-  - {fileID: -8118950473132288188}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &3496831183080748796
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: 40 Execute Selected Intent
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: ef8a8757c3d44e889a50678e8e3ca9c5
-  _displayName: 40 Execute Selected Intent
-  _comment: 
-  _editorPosition: {x: 2330, y: 795}
-  _children:
-  - {fileID: 5385677220822710025}
-  - {fileID: 1019454910740193634}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &3773612408432951259
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uC7A0\uBCF5 \uCD94\uACA9"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: b921b014975c49ebb049118280c0c61c
-  _displayName: "\uC7A0\uBCF5 \uCD94\uACA9"
-  _comment: 
-  _editorPosition: {x: 2330, y: 1605}
-  _children:
-  - {fileID: 2557066165472321895}
-  - {fileID: -3572193890648812705}
-  - {fileID: 5421118352714641929}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &4485917490620526421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uACF5\uACA9 \uC758\uB3C4\uC5D0 \uB300\uC751\uD574 \uB3CC\uD30C"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 4b47941d669b43d5824c7487e158c5c5
-  _displayName: "\uACF5\uACA9 \uC758\uB3C4\uC5D0 \uB300\uC751\uD574 \uB3CC\uD30C"
-  _comment: 
-  _editorPosition: {x: 1760, y: 1605}
-  _children:
-  - {fileID: -7096375492550146765}
-  - {fileID: 5231343792040872034}
-  - {fileID: 415638513194697077}
-  - {fileID: -512137740738690510}
-  - {fileID: 5855292241334908550}
-  - {fileID: 2727899136003901745}
-  - {fileID: 2711470188230669350}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &4624702899172296206
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 9cf7bcc0485a45bca887268f6f1685b3
-  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 4520, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 3
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &4942244768902954249
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 4e84a98028e7430cb9ccb2472f76f27c
-  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 3185, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 3
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &5231343792040872034
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42ee0acee88f0db478f52a15046d27d8, type: 3}
-  m_Name: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyActionDelayElapsedNode
-  _guid: 8e709e9e4564476395bfc0bd93c789f3
-  _displayName: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
-  _comment: 
-  _editorPosition: {x: 1760, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _nextActionAllowedTime:
-    _stableId: 04b0c32959e04147e135598dcecaaa10
-    _key: NextActionAllowedTime
-    _expectedType: 2
---- !u!114 &5242833166872915317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f90c10d704244a84aa8307cd72c98e7f, type: 3}
-  m_Name: Sync Enemy Memory
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SyncEnemyMemoryService
-  _guid: 1053e5b8b0d04db69cbc4a73b30f9237
-  _displayName: Sync Enemy Memory
-  _comment: 
-  _editorPosition: {x: 2132.5, y: 250}
+  _editorPosition: {x: 2417.5, y: 380}
   _children: []
   _disabled: 0
   _breakpoint: 0
   _interval: 0.5
   _tickOnEnter: 1
---- !u!114 &5385677220822710025
+--- !u!114 &311157102918920521
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2474,18 +2085,42 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 68fabbf6cb04ee04a8b56ffda71340ee, type: 3}
-  m_Name: Has Target
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasTargetNode
-  _guid: 2686439caf7448a384fd2dd8c81c3831
-  _displayName: Has Target
+  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
+  m_Name: Execute Attack Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
+  _guid: ebcdedebe9fa4d2cab91ca0b36121018
+  _displayName: Execute Attack Heavy
   _comment: 
-  _editorPosition: {x: 2330, y: 1065}
+  _editorPosition: {x: 5090, y: 3225}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _expectedValue: 1
---- !u!114 &5421118352714641929
+  _attackCategory: 2
+  _abilityRole: 0
+--- !u!114 &575683137077263447
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uB300\uC0C1 \uC5C6\uC73C\uBA74 \uBAA8\uB798 \uBC11 \uC21C\uCC30"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: e45aaaf478734bc097f793ed99a5d7ce
+  _displayName: "\uB300\uC0C1 \uC5C6\uC73C\uBA74 \uBAA8\uB798 \uBC11 \uC21C\uCC30"
+  _comment: 
+  _editorPosition: {x: 995, y: 1065}
+  _children:
+  - {fileID: -5557781000201766458}
+  - {fileID: 8242439764395583352}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &654916166664194403
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2497,10 +2132,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
   m_Name: Transition Chase
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: dfbe4e867dde4545bf55db059265dfa4
+  _guid: 0f163090542748dca9e0787ea4d61cc8
   _displayName: Transition Chase
   _comment: 
-  _editorPosition: {x: 2330, y: 2415}
+  _editorPosition: {x: 4805, y: 2145}
   _children: []
   _disabled: 0
   _breakpoint: 0
@@ -2508,7 +2143,7 @@ MonoBehaviour:
   _skipIfAlreadyInState: 1
   _cooldownId: 
   _cooldownDuration: 0
---- !u!114 &5721601674065153206
+--- !u!114 &750483556585854161
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2517,87 +2152,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uC7A0\uBCF5 \uB300\uAE30"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 6c52b58a50974e058cac705680d4d948
-  _displayName: "\uC7A0\uBCF5 \uB300\uAE30"
+  m_Script: {fileID: 11500000, guid: c82fc90ca5aa4234a77e4258d385a5ba, type: 3}
+  m_Name: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyLineOfSightNode
+  _guid: f06a60ab9e184e7c9fa2d43d567cb075
+  _displayName: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
   _comment: 
-  _editorPosition: {x: 2900, y: 1605}
-  _children:
-  - {fileID: -5491022386994832359}
-  - {fileID: 2983725126918250459}
-  - {fileID: 6534968475579804301}
-  - {fileID: 2311688586748634323}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &5855292241334908550
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
-  m_Name: Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
-  _guid: a6f6a101e48f4dca8c80b89ccf270056
-  _displayName: Can Activate Heavy
-  _comment: 
-  _editorPosition: {x: 1760, y: 2955}
+  _editorPosition: {x: 5090, y: 2415}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _ability: {fileID: 0}
-  _category: 2
-  _abilityRole: 0
---- !u!114 &5925426018009392348
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef24a58d6b5e8874f87f52f568d1d01d, type: 3}
-  m_Name: Invert Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.InverterNode
-  _guid: a0d45acdb6e347309ad47d9da5bddb34
-  _displayName: Invert Can Activate Heavy
-  _comment: 
-  _editorPosition: {x: 2615, y: 2415}
-  _children:
-  - {fileID: -6980237199423457259}
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &5991785770576649615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uADFC\uAC70\uB9AC \uC7A0\uBCF5 \uB300\uAE30"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 74ddd4989519459e8e9d7cb57dba966e
-  _displayName: "\uADFC\uAC70\uB9AC \uC7A0\uBCF5 \uB300\uAE30"
-  _comment: 
-  _editorPosition: {x: 4805, y: 1605}
-  _children:
-  - {fileID: -8426850519078530895}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &6007144387838435290
+--- !u!114 &1120972043748513553
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2607,87 +2172,21 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance Greater $optimalCombatDistance
+  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 45073947e24743aa98db2f6f911c2645
-  _displayName: Target.Distance Greater $optimalCombatDistance
+  _guid: 9020dd5a41cd4e62aaab67ba030b036d
+  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
   _comment: 
-  _editorPosition: {x: 2045, y: 2145}
+  _editorPosition: {x: 2330, y: 2415}
   _children: []
   _disabled: 0
   _breakpoint: 0
   _key: Target.Distance
-  _comparison: 4
+  _comparison: 3
   _value: 
   _valueKey: optimalCombatDistance
   _ignoreCase: 1
---- !u!114 &6083285448462137910
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 42ee0acee88f0db478f52a15046d27d8, type: 3}
-  m_Name: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyActionDelayElapsedNode
-  _guid: 74b4b78f2d9441ab831656e2315092ae
-  _displayName: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
-  _comment: 
-  _editorPosition: {x: 4520, y: 1875}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _nextActionAllowedTime:
-    _stableId: 04b0c32959e04147e135598dcecaaa10
-    _key: NextActionAllowedTime
-    _expectedType: 2
---- !u!114 &6534968475579804301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef24a58d6b5e8874f87f52f568d1d01d, type: 3}
-  m_Name: Invert Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.InverterNode
-  _guid: f64c0916f0864773915f73d1ea58fcab
-  _displayName: Invert Can Activate Heavy
-  _comment: 
-  _editorPosition: {x: 2900, y: 2415}
-  _children:
-  - {fileID: -1704210410196844047}
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &6862901396715960856
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uACF5\uACA9 \uAC70\uB9AC\uAE4C\uC9C0 \uC7A0\uBCF5 \uC774\uB3D9"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 74a2b1e67bf64f119b253a6d410684a7
-  _displayName: "\uACF5\uACA9 \uAC70\uB9AC\uAE4C\uC9C0 \uC7A0\uBCF5 \uC774\uB3D9"
-  _comment: 
-  _editorPosition: {x: 4235, y: 1605}
-  _children:
-  - {fileID: 2590761555336114896}
-  - {fileID: -6991908980307673399}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &7399081468544820518
+--- !u!114 &1324048980792526408
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2699,10 +2198,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
   m_Name: Transition Patrol
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: 8f278e84d0f14fc2b3fdc5879eb1f0d9
+  _guid: d11e744b02604c3593b401497ed15a35
   _displayName: Transition Patrol
   _comment: 
-  _editorPosition: {x: 416, y: 2415}
+  _editorPosition: {x: 986, y: 2415}
   _children: []
   _disabled: 0
   _breakpoint: 0
@@ -2710,7 +2209,7 @@ MonoBehaviour:
   _skipIfAlreadyInState: 1
   _cooldownId: 
   _cooldownDuration: 0
---- !u!114 &7736390498930153931
+--- !u!114 &1556970460676574709
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2719,143 +2218,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
-  m_Name: Execute Attack Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
-  _guid: 96a5ff4cb8694ebc8d9c4daa8b084701
-  _displayName: Execute Attack Heavy
+  m_Script: {fileID: 11500000, guid: 42ee0acee88f0db478f52a15046d27d8, type: 3}
+  m_Name: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyActionDelayElapsedNode
+  _guid: f6b20591111341d1903f99bddaeb3f06
+  _displayName: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
   _comment: 
-  _editorPosition: {x: 4520, y: 3225}
+  _editorPosition: {x: 5090, y: 1875}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _attackCategory: 2
-  _abilityRole: 0
---- !u!114 &7750032689251014377
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
-  m_Name: Execute Attack Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
-  _guid: 6ffc3cfedd3c4bff9a850a6f9c792e8c
-  _displayName: Execute Attack Heavy
-  _comment: 
-  _editorPosition: {x: 1190, y: 3495}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _attackCategory: 2
-  _abilityRole: 0
---- !u!114 &8042482710158992049
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c82fc90ca5aa4234a77e4258d385a5ba, type: 3}
-  m_Name: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyLineOfSightNode
-  _guid: 45cefae0a901423da1e16f4f15fd6dfb
-  _displayName: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
-  _comment: 
-  _editorPosition: {x: 4520, y: 2415}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &8052557973185196872
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef24a58d6b5e8874f87f52f568d1d01d, type: 3}
-  m_Name: Invert Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.InverterNode
-  _guid: 8897f0797cd346b3b5bf8daec4873e16
-  _displayName: Invert Can Activate Heavy
-  _comment: 
-  _editorPosition: {x: 3470, y: 2415}
-  _children:
-  - {fileID: -5739240639844243800}
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &8500587251496300518
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef24a58d6b5e8874f87f52f568d1d01d, type: 3}
-  m_Name: Invert Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.InverterNode
-  _guid: a19666eecae346f5b3442041f3cc0230
-  _displayName: Invert Can Activate Heavy
-  _comment: 
-  _editorPosition: {x: 3185, y: 2415}
-  _children:
-  - {fileID: -5423777027331366817}
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &8683654629173320113
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
-  m_Name: "\uACF5\uACA9\uD560 \uD2C8\uC744 \uAE30\uB2E4\uB9BC"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
-  _guid: 1b6f548e459a47ae9cf7c66be37a0f21
-  _displayName: "\uACF5\uACA9\uD560 \uD2C8\uC744 \uAE30\uB2E4\uB9BC"
-  _comment: 
-  _editorPosition: {x: 3185, y: 1605}
-  _children:
-  - {fileID: -4493997728703760762}
-  - {fileID: 4942244768902954249}
-  - {fileID: 8500587251496300518}
-  - {fileID: -3121448200204199762}
-  _disabled: 0
-  _breakpoint: 0
-  _services: []
-  _abortType: 0
---- !u!114 &8790363118774553410
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3bf87ffdd65b267419ffbdedab18533e, type: 3}
-  m_Name: "\uCC28\uB2E8 \uC0C1\uD0DC"
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.IsBlockedEnemyStateNode
-  _guid: 8245ec0afa9847d2b6a01c6ee25fabe4
-  _displayName: "\uCC28\uB2E8 \uC0C1\uD0DC"
-  _comment: 
-  _editorPosition: {x: 140, y: 1335}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
---- !u!114 &8875593571644797641
+  _nextActionAllowedTime:
+    _stableId: 04b0c32959e04147e135598dcecaaa10
+    _key: NextActionAllowedTime
+    _expectedType: 2
+--- !u!114 &1809412191516017884
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2865,66 +2242,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
-  m_Name: Transition Chase
+  m_Name: Transition Idle
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
-  _guid: da905b42db3a4769b46a230d9f7e7306
-  _displayName: Transition Chase
+  _guid: 4176a6c69f134e07b010fbc145802cf7
+  _displayName: Transition Idle
   _comment: 
-  _editorPosition: {x: 2045, y: 2415}
+  _editorPosition: {x: 5375, y: 1875}
   _children: []
   _disabled: 0
   _breakpoint: 0
-  _targetState: 2
+  _targetState: 0
   _skipIfAlreadyInState: 1
   _cooldownId: 
   _cooldownDuration: 0
---- !u!114 &8939224190664260603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
-  m_Name: Can Activate Heavy
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
-  _guid: fc070a517f014d6daa382a581357c0a3
-  _displayName: Can Activate Heavy
-  _comment: 
-  _editorPosition: {x: 4520, y: 2685}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _ability: {fileID: 0}
-  _category: 2
-  _abilityRole: 0
---- !u!114 &8943624590002227915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
-  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 61f243530e604d76a34b35b8872eba79
-  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
-  _comment: 
-  _editorPosition: {x: 3470, y: 2145}
-  _children: []
-  _disabled: 0
-  _breakpoint: 0
-  _key: Target.Distance
-  _comparison: 3
-  _value: 
-  _valueKey: optimalCombatDistance
-  _ignoreCase: 1
---- !u!114 &9038319491070942049
+--- !u!114 &1991807667480145302
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2936,15 +2267,78 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68fabbf6cb04ee04a8b56ffda71340ee, type: 3}
   m_Name: Has Target
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasTargetNode
-  _guid: 09b1ef1d1e614b139c01e640f0b7e630
+  _guid: 03204dbda056466291bbdcb552e0ef2c
   _displayName: Has Target
   _comment: 
-  _editorPosition: {x: 4520, y: 1065}
+  _editorPosition: {x: 2900, y: 1065}
   _children: []
   _disabled: 0
   _breakpoint: 0
   _expectedValue: 1
---- !u!114 &9065965137709045924
+--- !u!114 &2149730778279612802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f90c10d704244a84aa8307cd72c98e7f, type: 3}
+  m_Name: Sync Enemy Memory
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SyncEnemyMemoryService
+  _guid: c5e03c56d92e42259d3630806dfc0203
+  _displayName: Sync Enemy Memory
+  _comment: 
+  _editorPosition: {x: 2417.5, y: 250}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _interval: 0.5
+  _tickOnEnter: 1
+--- !u!114 &2177300186874317267
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 462885e35268fb94a806148de27c996f, type: 3}
+  m_Name: "\uC57D\uACF5\uACA9 \uC5F0\uD0C0\uC5D0 \uBC84\uD2F8 \uC218 \uC788\uC74C"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanDefyLightHitsNode
+  _guid: 9aee2fe8c6a8423288cd8cf58deebf1e
+  _displayName: "\uC57D\uACF5\uACA9 \uC5F0\uD0C0\uC5D0 \uBC84\uD2F8 \uC218 \uC788\uC74C"
+  _comment: 
+  _editorPosition: {x: 140, y: 1605}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _threshold: 0
+--- !u!114 &2328879240355625149
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
+  m_Name: Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
+  _guid: d0d5bfbac9a54142b3ace28299b195b2
+  _displayName: Can Activate Heavy
+  _comment: 
+  _editorPosition: {x: 2045, y: 2955}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _ability: {fileID: 0}
+  _category: 2
+  _abilityRole: 0
+--- !u!114 &2433778397443216648
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2954,17 +2348,845 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
-  m_Name: Decision.SelectedIntent Equal Pressure
+  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
-  _guid: 6436e30c15df476cbb0ffc898a2df1bf
-  _displayName: Decision.SelectedIntent Equal Pressure
+  _guid: 24e9a2bc3c9f49b9b2e38456e5a5cedf
+  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
   _comment: 
-  _editorPosition: {x: 2045, y: 1875}
+  _editorPosition: {x: 3470, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 3
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &2620508937916984189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: DefyLightComboAfterState
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: ad2b055d5b714c92b265cd93c88d45d5
+  _displayName: DefyLightComboAfterState
+  _comment: 
+  _editorPosition: {x: 710, y: 1065}
+  _children:
+  - {fileID: 4325469726720195222}
+  - {fileID: -3795095362083307892}
+  - {fileID: -6329785466199709414}
+  - {fileID: -7574632473852237991}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &2666177741400747240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Target.Distance Greater $optimalCombatDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: 6e25fc1643534080ae624558e68e856d
+  _displayName: Target.Distance Greater $optimalCombatDistance
+  _comment: 
+  _editorPosition: {x: 2615, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 4
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &2985187514462623405
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 826a4a47726b99746be8d13f266d5139, type: 3}
+  m_Name: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.RequestEnemyAttackSlotNode
+  _guid: 9152f90aed55456d87b1a041aab25b0e
+  _displayName: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  _comment: 
+  _editorPosition: {x: 1760, y: 3225}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &3046673229725319047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Decision.SelectedIntent Equal Punish
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: f9ff3fa8940746e5b16134e9919d72fa
+  _displayName: Decision.SelectedIntent Equal Punish
+  _comment: 
+  _editorPosition: {x: 1760, y: 1875}
   _children: []
   _disabled: 0
   _breakpoint: 0
   _key: Decision.SelectedIntent
   _comparison: 0
-  _value: Pressure
+  _value: Punish
   _valueKey: 
   _ignoreCase: 1
+--- !u!114 &3421721592406233158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 826a4a47726b99746be8d13f266d5139, type: 3}
+  m_Name: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.RequestEnemyAttackSlotNode
+  _guid: f9cf86e6bc8f4c28bf57bbfa548a8073
+  _displayName: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  _comment: 
+  _editorPosition: {x: 2330, y: 3225}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &4128314250896242120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
+  m_Name: 40 Execute Selected Intent Rules
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
+  _guid: 63bba2fd83f54b6395eeb71b65e95c4e
+  _displayName: 40 Execute Selected Intent Rules
+  _comment: 
+  _editorPosition: {x: 2900, y: 1335}
+  _children:
+  - {fileID: -155420606178351489}
+  - {fileID: -4862017208071072511}
+  - {fileID: 6223535321515339295}
+  - {fileID: -3045450349555339191}
+  - {fileID: -2379960277671939298}
+  - {fileID: 4452956717937989674}
+  - {fileID: -1116406184989714793}
+  - {fileID: -8196841521229279650}
+  - {fileID: -8338632083801893573}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &4314198016753598841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68fabbf6cb04ee04a8b56ffda71340ee, type: 3}
+  m_Name: Has Target
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasTargetNode
+  _guid: 6a1b69f7d02c4e1b969cc0f3288f2180
+  _displayName: Has Target
+  _comment: 
+  _editorPosition: {x: 140, y: 1335}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _expectedValue: 1
+--- !u!114 &4325469726720195222
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68fabbf6cb04ee04a8b56ffda71340ee, type: 3}
+  m_Name: Has Target
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasTargetNode
+  _guid: 9062b59b9cfc4962b6f937f32b092b2a
+  _displayName: Has Target
+  _comment: 
+  _editorPosition: {x: 710, y: 1335}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _expectedValue: 1
+--- !u!114 &4356558904111266766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b50774fc3e6c5d545a40e4b9203a5335, type: 3}
+  m_Name: Transition Chase
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.TransitionEnemyStateNode
+  _guid: e305802117af43e1bda1a912cf2fb015
+  _displayName: Transition Chase
+  _comment: 
+  _editorPosition: {x: 2615, y: 2415}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _targetState: 2
+  _skipIfAlreadyInState: 1
+  _cooldownId: 
+  _cooldownDuration: 0
+--- !u!114 &4452956717937989674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uAC70\uB9AC \uC720\uC9C0"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: c8c9a7409ce14dd6b3151e9a7953223f
+  _displayName: "\uAC70\uB9AC \uC720\uC9C0"
+  _comment: 
+  _editorPosition: {x: 3185, y: 1605}
+  _children:
+  - {fileID: -3788529137096224207}
+  - {fileID: -7693734237547978203}
+  - {fileID: -2988520949472289717}
+  - {fileID: -2455887817136717211}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &4456885095054112179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef24a58d6b5e8874f87f52f568d1d01d, type: 3}
+  m_Name: Invert Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.InverterNode
+  _guid: 9db52959dfd74c508a89bcddd4002b8e
+  _displayName: Invert Can Activate Heavy
+  _comment: 
+  _editorPosition: {x: 4040, y: 2415}
+  _children:
+  - {fileID: 4479082919007804712}
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &4470170003622797745
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: e5c69c8347454c179bedf006072f306b
+  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
+  _comment: 
+  _editorPosition: {x: 5090, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 3
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &4479082919007804712
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
+  m_Name: Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
+  _guid: 91ea48904fe94deda5e8bb920655f077
+  _displayName: Can Activate Heavy
+  _comment: 
+  _editorPosition: {x: 4040, y: 2685}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _ability: {fileID: 0}
+  _category: 2
+  _abilityRole: 0
+--- !u!114 &4728540358481510650
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Decision.SelectedIntent Equal Chase
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: 042098db85bd46cf8780126d9f445857
+  _displayName: Decision.SelectedIntent Equal Chase
+  _comment: 
+  _editorPosition: {x: 2900, y: 1875}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Decision.SelectedIntent
+  _comparison: 0
+  _value: Chase
+  _valueKey: 
+  _ignoreCase: 1
+--- !u!114 &4757370631814974394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 826a4a47726b99746be8d13f266d5139, type: 3}
+  m_Name: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.RequestEnemyAttackSlotNode
+  _guid: 0b69ed8b0c764191931ce882e5f5a591
+  _displayName: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  _comment: 
+  _editorPosition: {x: 5090, y: 2955}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &5204368866695031568
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uAC70\uB9AC \uC548\uC5D0\uC11C \uB3CC\uD30C \uAE30\uD68C \uD655\uC778"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: 359f6f91645440ab9f76682b5db36920
+  _displayName: "\uAC70\uB9AC \uC548\uC5D0\uC11C \uB3CC\uD30C \uAE30\uD68C \uD655\uC778"
+  _comment: 
+  _editorPosition: {x: 5090, y: 1605}
+  _children:
+  - {fileID: 1556970460676574709}
+  - {fileID: 4470170003622797745}
+  - {fileID: 750483556585854161}
+  - {fileID: 5909236059632355773}
+  - {fileID: 4757370631814974394}
+  - {fileID: 311157102918920521}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &5715945054640706040
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Decision.SelectedIntent Equal Counter
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: 53f5dd2cb5d240f5a4933fa449eef0c3
+  _displayName: Decision.SelectedIntent Equal Counter
+  _comment: 
+  _editorPosition: {x: 2330, y: 1875}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Decision.SelectedIntent
+  _comparison: 0
+  _value: Counter
+  _valueKey: 
+  _ignoreCase: 1
+--- !u!114 &5772551255351253072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3786404f1d8f4d3e8af1a5bb22d83b8c, type: 3}
+  m_Name: Evaluate Enemy Combat Intent
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.EvaluateEnemyCombatIntentService
+  _guid: 915b6104d34e4c57b5a545680a5e5a01
+  _displayName: Evaluate Enemy Combat Intent
+  _comment: 
+  _editorPosition: {x: 2417.5, y: 510}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _interval: 0.5
+  _tickOnEnter: 1
+--- !u!114 &5776933600748740428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e6be670b4b2cdb4ebe1999b2f551b6b, type: 3}
+  m_Name: Sync Enemy Blackboard
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SyncEnemyBlackboardService
+  _guid: 66684275abb54b3282a7b04af0bfa8f3
+  _displayName: Sync Enemy Blackboard
+  _comment: 
+  _editorPosition: {x: 2417.5, y: 120}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _interval: 0.5
+  _tickOnEnter: 1
+--- !u!114 &5779772438090681591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ee0acee88f0db478f52a15046d27d8, type: 3}
+  m_Name: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyActionDelayElapsedNode
+  _guid: fd0326a56ff547d0960548daad88e6ac
+  _displayName: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
+  _comment: 
+  _editorPosition: {x: 2330, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _nextActionAllowedTime:
+    _stableId: 04b0c32959e04147e135598dcecaaa10
+    _key: NextActionAllowedTime
+    _expectedType: 2
+--- !u!114 &5909236059632355773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f8e95a514d14d0bb89d14b6765cecdf, type: 3}
+  m_Name: Can Activate Heavy
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.CanActivateAbilityNode
+  _guid: a366f929a0d04f1f82512a2bb28abbb8
+  _displayName: Can Activate Heavy
+  _comment: 
+  _editorPosition: {x: 5090, y: 2685}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _ability: {fileID: 0}
+  _category: 2
+  _abilityRole: 0
+--- !u!114 &5915121512438221223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2974c1964bdf04fadf6d65612c2a58, type: 3}
+  m_Name: Execute Attack
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.ExecuteEnemyAttackNode
+  _guid: f544c5009d294c779736caf94a75ed9b
+  _displayName: Execute Attack
+  _comment: 
+  _editorPosition: {x: 140, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _attackCategory: 0
+  _abilityRole: 0
+--- !u!114 &6223535321515339295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uACF5\uACA9 \uC758\uB3C4\uC5D0 \uB300\uC751\uD574 \uB3CC\uD30C"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: 8d30df738022476aa48ddc9f38030262
+  _displayName: "\uACF5\uACA9 \uC758\uB3C4\uC5D0 \uB300\uC751\uD574 \uB3CC\uD30C"
+  _comment: 
+  _editorPosition: {x: 2330, y: 1605}
+  _children:
+  - {fileID: 5715945054640706040}
+  - {fileID: 5779772438090681591}
+  - {fileID: 1120972043748513553}
+  - {fileID: 8764950913959092256}
+  - {fileID: -7803021648528763052}
+  - {fileID: 3421721592406233158}
+  - {fileID: -1044947871403327907}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &6477882730630397294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Decision.SelectedIntent Equal Recover
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: c0df7f4e4ccc4fd3a2a84a1ad07acd93
+  _displayName: Decision.SelectedIntent Equal Recover
+  _comment: 
+  _editorPosition: {x: 4040, y: 1875}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Decision.SelectedIntent
+  _comparison: 0
+  _value: Recover
+  _valueKey: 
+  _ignoreCase: 1
+--- !u!114 &6530398774240450124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c82fc90ca5aa4234a77e4258d385a5ba, type: 3}
+  m_Name: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyLineOfSightNode
+  _guid: 412e8982d5dd4e6995115ac604154263
+  _displayName: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
+  _comment: 
+  _editorPosition: {x: 1760, y: 2685}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &6657910010509919985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: "\uC2E4\uD589 \uC911 \uBAA8\uC158 \uC720\uC9C0"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: a9c27b0785cb46a99eff483368e6eced
+  _displayName: "\uC2E4\uD589 \uC911 \uBAA8\uC158 \uC720\uC9C0"
+  _comment: 
+  _editorPosition: {x: 425, y: 1065}
+  _children:
+  - {fileID: -8215657701854626168}
+  - {fileID: -6660803041610740340}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &6872630329304871075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 826a4a47726b99746be8d13f266d5139, type: 3}
+  m_Name: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.RequestEnemyAttackSlotNode
+  _guid: 79460fd86f934cb58b12369df63174bd
+  _displayName: "\uACF5\uACA9 \uC2AC\uB86F \uC694\uCCAD"
+  _comment: 
+  _editorPosition: {x: 2045, y: 3225}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &7630901894756192514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c82fc90ca5aa4234a77e4258d385a5ba, type: 3}
+  m_Name: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyLineOfSightNode
+  _guid: df44fda4382f4a9a9d50239297a4d12c
+  _displayName: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
+  _comment: 
+  _editorPosition: {x: 2045, y: 2685}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &7680569041063419362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: 50 Default Combat Rhythm
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: 0f4623767ca74d59817c72641508b71b
+  _displayName: 50 Default Combat Rhythm
+  _comment: 
+  _editorPosition: {x: 5090, y: 795}
+  _children:
+  - {fileID: 8196090700457494201}
+  - {fileID: -7238385423892623424}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &7892550330330463832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: Patrol If Enabled
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: 292b963720364d8ba1e8ac97a974dd62
+  _displayName: Patrol If Enabled
+  _comment: 
+  _editorPosition: {x: 986, y: 1875}
+  _children:
+  - {fileID: 8047794181601179797}
+  - {fileID: 1324048980792526408}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &8017175644861766796
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8519ec742514e2598b1cf6a519746cc, type: 3}
+  m_Name: Target.Distance LessOrEqual $optimalCombatDistance
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.BlackboardCompareNode
+  _guid: a2b3fe9d9130440fa61697d1c400525b
+  _displayName: Target.Distance LessOrEqual $optimalCombatDistance
+  _comment: 
+  _editorPosition: {x: 2045, y: 2415}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _key: Target.Distance
+  _comparison: 3
+  _value: 
+  _valueKey: optimalCombatDistance
+  _ignoreCase: 1
+--- !u!114 &8047794181601179797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b541d85ae1c27d41a595bb8e94279b5, type: 3}
+  m_Name: Is Patrol Enabled
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.IsEnemyPatrolEnabledNode
+  _guid: 8e978a69bea942fd9f5592ec21fc2753
+  _displayName: Is Patrol Enabled
+  _comment: 
+  _editorPosition: {x: 986, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &8196090700457494201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68fabbf6cb04ee04a8b56ffda71340ee, type: 3}
+  m_Name: Has Target
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasTargetNode
+  _guid: 08b6f85229444d2a924181104cef3230
+  _displayName: Has Target
+  _comment: 
+  _editorPosition: {x: 5090, y: 1065}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _expectedValue: 1
+--- !u!114 &8242439764395583352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57d6b0f13235e944e81f53da7f8bdd9f, type: 3}
+  m_Name: Patrol Or Idle
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SelectorNode
+  _guid: d3b48f237dad4b7ca2ed4d69dbc35e4a
+  _displayName: Patrol Or Idle
+  _comment: 
+  _editorPosition: {x: 995, y: 1605}
+  _children:
+  - {fileID: 7892550330330463832}
+  - {fileID: -7456287130226087182}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0
+--- !u!114 &8305079452757303157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42ee0acee88f0db478f52a15046d27d8, type: 3}
+  m_Name: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyActionDelayElapsedNode
+  _guid: 431a5241a531491d99e794d1201da955
+  _displayName: "\uD589\uB3D9 \uB51C\uB808\uC774 \uACBD\uACFC"
+  _comment: 
+  _editorPosition: {x: 2045, y: 2145}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+  _nextActionAllowedTime:
+    _stableId: 04b0c32959e04147e135598dcecaaa10
+    _key: NextActionAllowedTime
+    _expectedType: 2
+--- !u!114 &8764950913959092256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c82fc90ca5aa4234a77e4258d385a5ba, type: 3}
+  m_Name: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.HasEnemyLineOfSightNode
+  _guid: 1bbe076a9fbb4fd5ad4398e3e57071e8
+  _displayName: "\uD0C0\uAE43 \uC2DC\uC57C \uD655\uBCF4"
+  _comment: 
+  _editorPosition: {x: 2330, y: 2685}
+  _children: []
+  _disabled: 0
+  _breakpoint: 0
+--- !u!114 &9218745014335502140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f361b357699994498f6efc000132f1, type: 3}
+  m_Name: DefyLightCombo
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.AI.BehaviorTree.SequenceNode
+  _guid: 19c7149dc18b43b2aa6496eeb2a175b7
+  _displayName: DefyLightCombo
+  _comment: 
+  _editorPosition: {x: 140, y: 1065}
+  _children:
+  - {fileID: 4314198016753598841}
+  - {fileID: 2177300186874317267}
+  - {fileID: -7584032392350740311}
+  - {fileID: 5915121512438221223}
+  _disabled: 0
+  _breakpoint: 0
+  _services: []
+  _abortType: 0

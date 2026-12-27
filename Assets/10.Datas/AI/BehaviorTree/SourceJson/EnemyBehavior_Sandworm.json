@@ -17,6 +17,18 @@
       "priority": 1000,
       "rules": [
         {
+            "name": "DefyLightCombo",
+            "priority": 1100,
+            "when": [
+                { "condition": "HasTarget" },
+                { "condition": "CanDefyLightHits" }
+            ],
+            "do": [
+                { "action": "BeginDefiance" },
+                { "action": "ExecuteAttack" }
+            ]
+        },
+        {
           "name": "실행 중 모션 유지",
           "priority": 1000,
           "when": [
@@ -25,6 +37,18 @@
           "do": [
             {"action": "KeepCurrentState"}
           ]
+        },
+        {
+            "name": "DefyLightComboAfterState",
+            "priority": 995,
+            "when": [
+                { "condition": "HasTarget" },
+                { "condition": "CanDefyLightHits" }
+            ],
+            "do": [
+                { "action": "BeginDefiance" },
+                { "action": "ExecuteAttack" }
+            ]
         },
         {
           "name": "대상 없으면 모래 밑 순찰",

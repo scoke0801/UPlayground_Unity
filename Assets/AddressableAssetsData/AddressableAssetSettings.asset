@@ -125,6 +125,7 @@ MonoBehaviour:
     - PlayerModel.Sera
     - PlayerModel.YeonHoa
     - PlayerModel.Yura
+    - PlayerModel.Woryeong
     - PlayerModel.MyoRyeong
     - PlayerModel.Myomyo
     - PlayerModel.Lili
@@ -133,9 +134,7 @@ MonoBehaviour:
     - PlayerModel.Mukhwa
     - PlayerModel.Cheongun
     - PlayerModel.Geumhwi
-    - PlayerModel.Woryeong
     - PlayerModel.Danhong
-    - PlayerModel.Yeohwa
     - PlayerModel.Bom
     - PlayerModel.Eunseol
   m_SchemaTemplates: []

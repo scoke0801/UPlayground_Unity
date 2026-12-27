@@ -281,7 +281,7 @@ namespace UPlayGround
             }
         }
 
-        public void ApplySkillTreeStatsForActiveCharacter(bool preserveCurrentResources = true)
+        public void ApplySkillTreeStatsForActiveCharacter(bool preserveCurrentResources = true, bool levelUp = false)
         {
             if (AbilitySystem == null || _characterActorType == CharacterActorType.None)
                 return;
@@ -307,18 +307,26 @@ namespace UPlayGround
                 return;
             float newMax = Mathf.Max(1f, AbilitySystem.Attributes.GetCurrent(
                 global::UPlayGround.Data.Stat.Attributes.Vital.MaxHealth));
-            _currentHealth = Mathf.Clamp(oldCurrent, 0f, newMax);
+            _currentHealth = GrowthHealth(oldCurrent, oldMax, newMax, levelUp);
             Stamina?.ClampToMaximum();
             OnHpChanged?.Invoke(_currentHealth, _maxHealth);
         }
 
-        public void RefreshSkillTreeStatsForCharacter(CharacterActorType type)
+        private static float GrowthHealth(float current, float previousMax, float maximum, bool levelUp)
+        {
+            if (current <= 0f) return 0f;
+            if (previousMax <= 0f) return Mathf.Min(current, maximum);
+            return Mathf.Clamp(levelUp ? current + Mathf.Max(0f, maximum - previousMax)
+                : maximum * (current / previousMax), 0f, maximum);
+        }
+
+        public void RefreshSkillTreeStatsForCharacter(CharacterActorType type, float previousMax = 0f, bool levelUp = false)
         {
             if (type == CharacterActorType.None)
                 return;
             if (type == _characterActorType)
             {
-                ApplySkillTreeStatsForActiveCharacter();
+                ApplySkillTreeStatsForActiveCharacter(levelUp: levelUp);
                 _passiveAbilities?.RefreshForCharacter(type);
                 return;
             }
@@ -333,7 +341,7 @@ namespace UPlayGround
             SetStoredAttribute(
                 type,
                 global::UPlayGround.Data.Stat.Attributes.Vital.Health,
-                Mathf.Clamp(currentHealth, 0f, newMax));
+                GrowthHealth(currentHealth, previousMax, newMax, levelUp));
         }
 
         public void RefreshEquipmentStatsForCharacter(

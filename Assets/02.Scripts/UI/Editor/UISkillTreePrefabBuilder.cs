@@ -1,5 +1,6 @@
 #if UNITY_EDITOR
 using UnityEditor;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 using UPlayGround.Data.Path;
@@ -163,6 +164,29 @@ namespace UPlayGround.UI.Growth.EditorTools
         private static void AssignStyleSprites(UI_Scene_SkillTree tree)
         {
             var serialized = new SerializedObject(tree);
+            const string components = "Assets/ExternalAssets/UI/Layer Lab/GUI Pro-FantasyRPG/ResourcesData/Sprites/Component/";
+            Sprite[] art =
+            {
+                AssetDatabase.LoadAssetAtPath<Sprite>("Assets/04.Images/UI/InventoryPaper.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>("Assets/04.Images/UI/InventoryNight.png"),
+                AssetDatabase.LoadAllAssetsAtPath("Assets/04.Images/UI/BagInkFrames.png").OfType<Sprite>().Single(x => x.name == "RedStroke"),
+                AssetDatabase.LoadAllAssetsAtPath("Assets/04.Images/UI/BagInkFrames.png").OfType<Sprite>().Single(x => x.name == "InkStroke"),
+                AssetDatabase.LoadAllAssetsAtPath("Assets/04.Images/UI/BagInkFrames.png").OfType<Sprite>().Single(x => x.name == "Starlight"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(components + "Frame/SlotFrame_Circle_White_Bg.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(components + "Frame/SlotFrame_Circle_White_Border.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(components + "Frame/BasicFrame_Hexagon_68.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(components + "Frame/BasicFrame_Diamond_80_Bg.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(components + "Frame/BasicFrame_Diamond_80_Glow.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(components + "IconMisc/Icon_Check_01_m.png"),
+                AssetDatabase.LoadAssetAtPath<Sprite>(components + "IconMisc/Icon_Lock_m.png"),
+                AssetDatabase.LoadAllAssetsAtPath("Assets/04.Images/UI/SkillIcon/SkillTreeCelIcons.png").OfType<Sprite>().Single(x => x.name == "Speed")
+            };
+            SerializedProperty sprites = serialized.FindProperty("_growthArt");
+            sprites.arraySize = art.Length;
+            for (int i = 0; i < art.Length; i++)
+                sprites.GetArrayElementAtIndex(i).objectReferenceValue = art[i]
+                    ? art[i] : throw new System.InvalidOperationException($"성장 화면 그림 누락 {i}");
+            serialized.FindProperty("_pathWidth").floatValue = 4f;
             SerializedProperty frame = serialized.FindProperty("_nodeFrameSprite");
             if (frame.objectReferenceValue == null)
                 frame.objectReferenceValue = AssetDatabase.LoadAssetAtPath<Sprite>(NodeFramePath);

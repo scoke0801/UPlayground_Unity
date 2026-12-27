@@ -56,6 +56,8 @@ MonoBehaviour:
     revealAfterObjectiveIds:
     - herb
   reward:
+    growthSource: region
+    growthPoints: 1
     gold: 25
     exp: 0
     items: []

@@ -132,6 +132,8 @@ namespace UPlayGround.UI
         [SerializeField] private UICommonButton _dropCancel;
         [SerializeField] private UICommonButton _dropAccept;
         private ItemInstance _pendingDrop;
+        private CharacterActorType _potionTarget;
+        private string _dropAcceptLabel;
 
         protected override bool BlocksLowerInput => true;
         internal override bool HasMenuOverlay => _dropConfirm != null && _dropConfirm.activeSelf;
@@ -144,6 +146,7 @@ namespace UPlayGround.UI
             _sortButton.BindClickResult(OnClickCycleSort);
             _dropCancel.BindClickResult(CancelDrop);
             _dropAccept.BindClickResult(ConfirmDrop);
+            _dropAcceptLabel = _dropAccept.Text?.text;
             foreach (var slot in _equipmentSlots)
                 slot.SetClickHandler(OnClickEquipmentSlot);
             ConfigureTabShortcuts(subTabs: _tabGroup);
@@ -948,6 +951,8 @@ namespace UPlayGround.UI
                     return consumable.amount > 0f
                         ? $"체력 회복 +{consumable.amount * 100f:0.#}%"
                         : string.Empty;
+                case ConsumableEffectType.GrowthPoint:
+                    return $"선택한 동료 성장 포인트 +{consumable.amount:0}";
                 case ConsumableEffectType.CompanionExperience:
                     return consumable.experienceAmount > 0
                         ? $"선택한 동료 경험치 +{consumable.experienceAmount:N0}"
@@ -1059,6 +1064,33 @@ namespace UPlayGround.UI
                 return UICommonButtonClickResult.Failed;
             }
 
+            if (_selectedItemData is ConsumableSO { effectType: ConsumableEffectType.GrowthPoint } potion)
+            {
+                if (HasMenuOverlay || UISvc.Party == null || _selectedCharacter == CharacterActorType.None)
+                    return UICommonButtonClickResult.Failed;
+                int amount = Mathf.FloorToInt(potion.amount);
+                if (UISvc.Party.GetGrowthRewardRoom(_selectedCharacter, "potion") < amount)
+                {
+                    int next = UISvc.Party.GetNextTrainingLevel(_selectedCharacter);
+                    _feedback.text = next > 0
+                        ? $"수련 한도에 도달했습니다. Lv.{next}부터 다시 사용할 수 있습니다."
+                        : "수련을 마쳤습니다. 다른 동료를 선택하세요.";
+                    return UICommonButtonClickResult.Failed;
+                }
+
+                _pendingDrop = InventoryMgr.GetInventoryItemBySlotKey(_selectedInventorySlotKey);
+                if (_pendingDrop == null) return Fail(InventoryActionResult.InvalidItem);
+                _potionTarget = _selectedCharacter;
+                int before = UISvc.Party.GetAvailableSkillPoints(_potionTarget);
+                _dropQuestion.text = $"{_selectedCharacterNameText.text}에게 수련약을 사용할까요?\n성장 포인트  {before} → {before + amount}";
+                if (_dropAccept.Text != null) _dropAccept.Text.text = "사용";
+                _body.interactable = false;
+                _body.blocksRaycasts = false;
+                _dropConfirm.SetActive(true);
+                SetFocusTarget(_dropCancel.Button);
+                return UICommonButtonClickResult.Success;
+            }
+
             InventoryActionResult result = InventoryMgr.TryUseItem(_selectedItemData.itemId, _selectedCharacter);
             if (result == InventoryActionResult.Success && _selectedItemData is ConsumableSO { IsHealingEffect: true })
                 Svc.Sound?.PlayUi(GameSoundKey.Heal);
@@ -1104,6 +1136,8 @@ namespace UPlayGround.UI
         private void DismissDrop()
         {
             _pendingDrop = null;
+            _potionTarget = CharacterActorType.None;
+            if (_dropAccept.Text != null) _dropAccept.Text.text = _dropAcceptLabel;
             _dropConfirm.SetActive(false);
             _body.interactable = true;
             _body.blocksRaycasts = true;
@@ -1111,18 +1145,25 @@ namespace UPlayGround.UI
 
         private UICommonButtonClickResult CancelDrop()
         {
+            bool usingPotion = _potionTarget != CharacterActorType.None;
             DismissDrop();
-            SetFocusTarget(_dropButton.Button);
+            SetFocusTarget(usingPotion ? _useButton.Button : _dropButton.Button);
             return UICommonButtonClickResult.Success;
         }
 
         private UICommonButtonClickResult ConfirmDrop()
         {
             var item = _pendingDrop;
+            var target = _potionTarget;
             DismissDrop();
             SetFocusTarget(CurrentItemOrTab);
             if (item == null || !ReferenceEquals(item, InventoryMgr.GetInventoryItemBySlotKey(item.inventorySlotKey)))
                 return Fail(InventoryActionResult.InvalidItem);
+            if (target != CharacterActorType.None)
+            {
+                if (target != _selectedCharacter || InCombat) return Fail(InventoryActionResult.NoEffect);
+                return RefreshAfterAction(InventoryMgr.TryUseItem(item.data.itemId, target), "성장 포인트를 얻었습니다.");
+            }
             return RefreshAfterAction(InventoryMgr.TryDropInventorySlot(item.inventorySlotKey), "버렸습니다.");
         }
 

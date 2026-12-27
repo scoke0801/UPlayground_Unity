@@ -13,545 +13,809 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_Yeohwa
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 19
-  skillTreeVersion: 2
-  nodeIdMigrations: []
+  skillTreeVersion: 3
+  nodeIdMigrations:
+  - fromVersion: 2
+    oldNodeId: Yeohwa.Survival.Step
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yeohwa.Survival.FortressCounter
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yeohwa.Attack.CrushingWeight
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yeohwa.Attack.Tempo
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yeohwa.Attack.Pressure
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yeohwa.Special.FatalMass
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yeohwa.Special.ArmorCrusher
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yeohwa.Special.GatheredForce
+    newNodeId:
+    remainingRanksNodeId:
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
   - nodeId: Yeohwa.Special.GiantCleave
-    displayNameKey: "\uAC70\uC778 \uAC00\uB974\uAE30"
-    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
-    descriptionKey: "\uC138\uB77C\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
-      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    displayNameKey: "대검 휘두르기"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 0, y: -300}
+    layoutPosition: {x: -315, y: 0}
     effects:
     - rid: 8000000000000000609
   - nodeId: Yeohwa.Special.WorldSunder
-    displayNameKey: "\uC138\uACC4 \uB2E8\uC808"
-    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
-    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
-      \uC218 \uC788\uB2E4."
+    displayNameKey: "세계 단절"
+    categoryName: 기본 기술
+    descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: -105, y: 0}
     effects:
     - rid: 8000000000000000613
+  - nodeId: Yeohwa.Attack.FourthWeight
+    displayNameKey: "네 번째 무게"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 0}
+    effects:
+    - rid: 8000000000000000606
+  - nodeId: Yeohwa.Attack.SeventhExecution
+    displayNameKey: "일곱 번째 처형"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 315, y: 0}
+    effects:
+    - rid: 8000000000000000608
+  - nodeId: Yeohwa.Attack.OneBlow
+    displayNameKey: "공격 +0.02"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.02"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 180}
+    effects:
+    - rid: 8000000000000000605
   - nodeId: Yeohwa.Survival.ColossusBody
-    displayNameKey: "\uAC70\uC778\uC758 \uC721\uCCB4"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 25
-      \uC99D\uAC00\uD55C\uB2E4."
+    displayNameKey: "최대 체력 +8"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +8"
     icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 4
-    legacyRankLimit: 20
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 0, y: 300}
+    layoutPosition: {x: 105, y: 180}
     effects:
     - rid: 8000000000000000601
-  - nodeId: Yeohwa.Survival.PlateSkin
-    displayNameKey: "\uAC11\uC8FC \uAC19\uC740 \uD53C\uBD80"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uBC29\uC5B4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 2.5% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 3
-    legacyRankLimit: 15
-    requiredNodeIds:
-    - Yeohwa.Survival.ColossusBody
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: 360}
-    effects:
-    - rid: 8000000000000000602
   - nodeId: Yeohwa.Survival.EnduringGrip
-    displayNameKey: "\uBC84\uD2F0\uB294 \uC190\uC544\uADC0"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
-      5 \uC99D\uAC00\uD55C\uB2E4."
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 3
-    legacyRankLimit: 10
-    requiredNodeIds:
-    - Yeohwa.Survival.ColossusBody
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: 240}
-    effects:
-    - rid: 8000000000000000603
-  - nodeId: Yeohwa.Survival.Resolve
-    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Yeohwa.Survival.PlateSkin
+    - Yeohwa.Attack.OneBlow
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 360}
+    layoutPosition: {x: -105, y: 360}
     effects:
-    - rid: 8804563990568239391
-  - nodeId: Yeohwa.Survival.Poise
-    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
+    - rid: 8000000000000000603
+  - nodeId: Yeohwa.Survival.PlateSkin
+    displayNameKey: "방어 +2%p"
+    categoryName: 능력치
+    descriptionKey: "방어 +2%p"
     icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Survival.ColossusBody
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 360}
+    effects:
+    - rid: 8000000000000000602
+  - nodeId: Yeohwa.Special.CrossArt
+    displayNameKey: "교차베기"
+    categoryName: 기술
+    descriptionKey: "대검으로 두 번 이어 벤다."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 2
-    maxRank: 3
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
     - Yeohwa.Survival.EnduringGrip
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 240}
+    layoutPosition: {x: -210, y: 540}
     effects:
-    - rid: 8804563990568239392
+    - rid: 8804563990568239401
+  - nodeId: Yeohwa.Trait.Counter
+    displayNameKey: "틈새 베기"
+    categoryName: 전투 특성
+    descriptionKey: "정밀 회피 후 2초 안에 처음 쓰는 강공격의 브레이크 피해가 25% 증가한다."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Survival.EnduringGrip
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 540}
+    effects:
+    - rid: 8700000000000000009
+  - nodeId: Yeohwa.Special.FractureArt
+    displayNameKey: "균열참"
+    categoryName: 기술
+    descriptionKey: "묵직한 일격으로 적의 자세를 무너뜨린다."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Survival.PlateSkin
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 540}
+    effects:
+    - rid: 8804563990568239399
+  - nodeId: Yeohwa.Attack.Accuracy
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Special.CrossArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 720}
+    effects:
+    - rid: 8804563990568239395
+  - nodeId: Yeohwa.Attack.Edge
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Trait.Counter
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 720}
+    effects:
+    - rid: 8804563990568239397
+  - nodeId: Yeohwa.Trait.Break
+    displayNameKey: "무너진 균형"
+    categoryName: 전투 특성
+    descriptionKey: "직접 적을 브레이크 상태로 만들면 4초 동안 일반 기술의 피해가 10% 증가한다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Special.FractureArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 720}
+    effects:
+    - rid: 8700000000000000013
   - nodeId: Yeohwa.Survival.Recover
-    displayNameKey: "\uACE0\uB978 \uD638\uD761"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 2
-    maxRank: 2
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Yeohwa.Survival.Resolve
+    - Yeohwa.Attack.Accuracy
+    - Yeohwa.Attack.Edge
+    - Yeohwa.Trait.Break
+    anyParent: 1
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 360}
+    layoutPosition: {x: 0, y: 900}
     effects:
     - rid: 8804563990568239393
-  - nodeId: Yeohwa.Survival.Step
-    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
-    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
-    cost: 2
-    maxRank: 2
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Survival.Poise
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: 240}
-    effects:
-    - rid: 8804563990568239394
-  - nodeId: Yeohwa.Survival.FortressCounter
-    displayNameKey: "\uC694\uC0C8\uC758 \uBC18\uACA9"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uC644\uBCBD\uD55C \uAC00\uB4DC \uB4A4 \uC7A0\uC2DC \uBC29\uC5B4\uB825\uC774
-      \uAC15\uD654\uB41C\uB2E4."
-    icon: {fileID: 21300000, guid: c6439727ec13e9a4a9d296d4cd2a7036, type: 3}
+  - nodeId: Yeohwa.Special.MoonArt
+    displayNameKey: "달빛베기"
+    categoryName: 기술
+    descriptionKey: "두 번의 칼질에 힘을 나눠 싣는다."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 3
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
     - Yeohwa.Survival.Recover
-    - Yeohwa.Survival.Step
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 1200, y: 300}
-    effects:
-    - rid: 8000000000000000604
-  - nodeId: Yeohwa.Attack.OneBlow
-    displayNameKey: "\uC77C\uACA9\uC758 \uC2E0\uB150"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 7% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 3
-    legacyRankLimit: 20
-    requiredNodeIds: []
-    requiredLevel: 0
-    layoutPosition: {x: 0, y: 0}
-    effects:
-    - rid: 8000000000000000605
-  - nodeId: Yeohwa.Attack.FourthWeight
-    displayNameKey: "\uB124 \uBC88\uC9F8 \uBB34\uAC8C"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uB124 \uBC88\uC9F8 \uB3D9\uC791\uC774
-      \uC5F4\uB9B0\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Attack.OneBlow
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: 60}
-    effects:
-    - rid: 8000000000000000606
-  - nodeId: Yeohwa.Attack.Accuracy
-    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Attack.OneBlow
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -60}
-    effects:
-    - rid: 8804563990568239395
-  - nodeId: Yeohwa.Attack.CrushingWeight
-    displayNameKey: "\uC9D3\uB204\uB974\uB294 \uBB34\uAC8C"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uB124 \uBC88\uC9F8 \uAC15\uACF5\uACA9\uC758 \uBE0C\uB808\uC774\uD06C
-      \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4 12% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 3
-    legacyRankLimit: 10
-    requiredNodeIds:
-    - Yeohwa.Attack.FourthWeight
-    requiredLevel: 0
-    layoutPosition: {x: 600, y: 60}
-    effects:
-    - rid: 8000000000000000607
-  - nodeId: Yeohwa.Attack.Tempo
-    displayNameKey: "\uAC00\uC18D"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Attack.Accuracy
-    requiredLevel: 0
-    layoutPosition: {x: 600, y: -60}
-    effects:
-    - rid: 8804563990568239396
-  - nodeId: Yeohwa.Attack.Edge
-    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Attack.CrushingWeight
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: 60}
-    effects:
-    - rid: 8804563990568239397
-  - nodeId: Yeohwa.Attack.Pressure
-    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 2
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Attack.Tempo
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: -60}
-    effects:
-    - rid: 8804563990568239398
-  - nodeId: Yeohwa.Attack.SeventhExecution
-    displayNameKey: "\uC77C\uACF1 \uBC88\uC9F8 \uCC98\uD615"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC77C\uACF1 \uBC88\uC9F8
-      \uB3D9\uC791\uAE4C\uC9C0 \uC774\uC5B4 \uAC04\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Attack.Edge
-    - Yeohwa.Attack.Pressure
-    requiredLevel: 0
-    layoutPosition: {x: 1200, y: 0}
-    effects:
-    - rid: 8000000000000000608
-  - nodeId: Yeohwa.Special.FractureArt
-    displayNameKey: "\uADE0\uC5F4\uCC38"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uBB35\uC9C1\uD55C \uC77C\uACA9\uC73C\uB85C \uC801\uC758 \uC790\uC138\uB97C
-      \uBB34\uB108\uB728\uB9B0\uB2E4."
-    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds: []
-    requiredLevel: 0
-    layoutPosition: {x: 0, y: -300}
-    effects:
-    - rid: 8804563990568239399
-  - nodeId: Yeohwa.Special.MoonArt
-    displayNameKey: "\uB2EC\uBE5B\uBCA0\uAE30"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uB450 \uBC88\uC758 \uCE7C\uC9C8\uC5D0 \uD798\uC744 \uB098\uB220
-      \uC2E3\uB294\uB2E4."
-    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Special.FractureArt
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -240}
+    layoutPosition: {x: -105, y: 1080}
     effects:
     - rid: 8804563990568239400
-  - nodeId: Yeohwa.Special.CrossArt
-    displayNameKey: "\uAD50\uCC28\uBCA0\uAE30"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uB300\uAC80\uC73C\uB85C \uB450 \uBC88 \uC774\uC5B4 \uBCA4\uB2E4."
-    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Yeohwa.Special.FractureArt
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -360}
-    effects:
-    - rid: 8804563990568239401
   - nodeId: Yeohwa.Special.RuinArt
-    displayNameKey: "\uBD95\uC0B0\uCC38"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uB300\uAC80\uC758 \uBB34\uAC8C\uB97C \uC2E4\uC5B4 \uD55C \uBC88\uC5D0
-      \uD070 \uD53C\uD574\uB97C \uC900\uB2E4."
+    displayNameKey: "붕산참"
+    categoryName: 기술
+    descriptionKey: "대검의 무게를 실어 한 번에 큰 피해를 준다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Yeohwa.Special.MoonArt
-    - Yeohwa.Special.CrossArt
+    - Yeohwa.Survival.Recover
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: -240}
+    layoutPosition: {x: 105, y: 1080}
     effects:
     - rid: 8804563990568239402
-  - nodeId: Yeohwa.Special.FatalMass
-    displayNameKey: "\uCE58\uBA85\uC801\uC778 \uC9C8\uB7C9"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
-      12% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 6
-    legacyRankLimit: 10
-    requiredNodeIds:
-    - Yeohwa.Special.CrossArt
-    requiredLevel: 0
-    layoutPosition: {x: 600, y: -360}
-    effects:
-    - rid: 8000000000000000610
-  - nodeId: Yeohwa.Special.ArmorCrusher
-    displayNameKey: "\uAC11\uC8FC \uD30C\uC1C4"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uBE0C\uB808\uC774\uD06C \uD53C\uD574\uAC00
-      \uB7AD\uD06C\uB9C8\uB2E4 12% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 6
-    legacyRankLimit: 10
-    requiredNodeIds:
-    - Yeohwa.Special.RuinArt
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: -240}
-    effects:
-    - rid: 8000000000000000611
-  - nodeId: Yeohwa.Special.GatheredForce
-    displayNameKey: "\uC751\uCD95\uB41C \uD798"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
-      \uB7AD\uD06C\uB9C8\uB2E4 3% \uAC10\uC18C\uD55C\uB2E4."
-    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 5
-    legacyRankLimit: 8
-    requiredNodeIds:
-    - Yeohwa.Special.FatalMass
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: -360}
-    effects:
-    - rid: 8000000000000000612
-  - nodeId: Yeohwa.Special.Mastery
-    displayNameKey: "\uC0B0\uC744 \uAC00\uB974\uB294 \uD798"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uBD95\uC0B0\uCC38 \xB7 \uC2A4\uD0AC \uD53C\uD574 +8%"
-    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 5
+  - nodeId: Yeohwa.Growth.AttackPower.13
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Yeohwa.Special.ArmorCrusher
-    - Yeohwa.Special.GatheredForce
+    - Yeohwa.Special.MoonArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 1200, y: -300}
+    layoutPosition: {x: -210, y: 1260}
+    effects:
+    - rid: 8700000000000000017
+  - nodeId: Yeohwa.Trait.Guard
+    displayNameKey: "막아낸 기세"
+    categoryName: 전투 특성
+    descriptionKey: "가드에 성공하면 다음 일반 기술의 소모량이 20% 줄어든다."
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Special.MoonArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1260}
+    effects:
+    - rid: 8700000000000000018
+  - nodeId: Yeohwa.Survival.Resolve
+    displayNameKey: "최대 체력 +12"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +12"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 4
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Special.RuinArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1260}
+    effects:
+    - rid: 8804563990568239391
+  - nodeId: Yeohwa.Growth.CritRate.16
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 4
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Growth.AttackPower.13
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1440}
+    effects:
+    - rid: 8700000000000000020
+  - nodeId: Yeohwa.Trait.Recover
+    displayNameKey: "다시 일어서기"
+    categoryName: 전투 특성
+    descriptionKey: "공격을 받아 체력이 30% 아래로 떨어지면 5초 동안 받는 피해가 15% 줄어든다."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Trait.Guard
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1440}
+    effects:
+    - rid: 8700000000000000021
+  - nodeId: Yeohwa.Survival.Poise
+    displayNameKey: "방어 +2%p"
+    categoryName: 능력치
+    descriptionKey: "방어 +2%p"
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Survival.Resolve
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1440}
+    effects:
+    - rid: 8804563990568239392
+  - nodeId: Yeohwa.Growth.AttackPower.19
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Growth.CritRate.16
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1620}
+    effects:
+    - rid: 8700000000000000023
+  - nodeId: Yeohwa.Special.CrossArt.Cooldown
+    displayNameKey: "교차베기 숙련"
+    categoryName: 기술 강화
+    descriptionKey: "교차베기 재사용 시간 -5%"
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Trait.Recover
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yeohwa.Special.CrossArt
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1620}
+    effects:
+    - rid: 8700000000000000024
+  - nodeId: Yeohwa.Trait.Finish
+    displayNameKey: "끝까지 잇기"
+    categoryName: 전투 특성
+    descriptionKey: "약공격을 끝까지 이으면 대기 시간이 가장 많이 남은 일반 기술의 대기 시간이 1초 줄어든다."
+    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Survival.Poise
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1620}
+    effects:
+    - rid: 8700000000000000025
+  - nodeId: Yeohwa.Special.FractureArt.Break
+    displayNameKey: "균열참 강화"
+    categoryName: 기술 강화
+    descriptionKey: "균열참 브레이크 피해 +8%"
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Growth.AttackPower.19
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yeohwa.Special.FractureArt
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1800}
+    effects:
+    - rid: 8700000000000000026
+  - nodeId: Yeohwa.Special.MoonArt.Damage
+    displayNameKey: "달빛베기 강화"
+    categoryName: 기술 강화
+    descriptionKey: "달빛베기 피해 +6%"
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Special.CrossArt.Cooldown
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yeohwa.Special.MoonArt
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1800}
+    effects:
+    - rid: 8700000000000000027
+  - nodeId: Yeohwa.Trait.Breathe
+    displayNameKey: "숨 고르기"
+    categoryName: 전투 특성
+    descriptionKey: "스태미나가 30% 이하일 때 기본 공격을 세 번 맞히면 스태미나를 15 회복한다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Trait.Finish
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1800}
+    effects:
+    - rid: 8700000000000000028
+  - nodeId: Yeohwa.Special.Mastery
+    displayNameKey: "붕산참 강화"
+    categoryName: 기술 강화
+    descriptionKey: "붕산참 피해 +6%"
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Special.FractureArt.Break
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yeohwa.Special.RuinArt
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1980}
     effects:
     - rid: 8804563990568239403
+  - nodeId: Yeohwa.Growth.MaxHealth.26
+    displayNameKey: "최대 체력 +15"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +15"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 7
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Special.MoonArt.Damage
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1980}
+    effects:
+    - rid: 8700000000000000030
+  - nodeId: Yeohwa.Growth.CritRate.27
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 7
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Trait.Breathe
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1980}
+    effects:
+    - rid: 8700000000000000031
+  - nodeId: Yeohwa.Growth.AttackPower.28
+    displayNameKey: "공격 +0.04"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.04"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 8
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Special.Mastery
+    - Yeohwa.Growth.MaxHealth.26
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 2160}
+    effects:
+    - rid: 8700000000000000032
+  - nodeId: Yeohwa.Special.FractureArt.Damage
+    displayNameKey: "균열참 강화"
+    categoryName: 기술 강화
+    descriptionKey: "균열참 피해 +8%"
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 8
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Growth.CritRate.27
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yeohwa.Special.FractureArt
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 2160}
+    effects:
+    - rid: 8700000000000000033
+  - nodeId: Yeohwa.Growth.MaxHealth.30
+    displayNameKey: "최대 체력 +15"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +15"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yeohwa.Growth.AttackPower.28
+    - Yeohwa.Special.FractureArt.Damage
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 2340}
+    effects:
+    - rid: 8700000000000000034
   references:
     version: 2
     RefIds:
+    - rid: 8000000000000000609
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Ability
+        unlockedLabel: "대검 휘두르기"
+        grantedByDefault: 1
+    - rid: 8000000000000000613
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Ultimate
+        unlockedLabel: "세계 단절"
+        grantedByDefault: 1
+    - rid: 8000000000000000606
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Heavy.03
+        unlockedLabel: "네 번째 무게"
+        grantedByDefault: 1
+    - rid: 8000000000000000608
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Heavy.06
+        unlockedLabel: "일곱 번째 처형"
+        grantedByDefault: 1
+    - rid: 8000000000000000605
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.02
     - rid: 8000000000000000601
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Vital.MaxHealth
         operation: 0
-        valuePerRank: 25
-    - rid: 8000000000000000602
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.Defense
-        operation: 0
-        valuePerRank: 0.025
+        valuePerRank: 8
     - rid: 8000000000000000603
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Resource.MaxStamina
         operation: 0
         valuePerRank: 5
-    - rid: 8000000000000000604
-      type: {class: PassiveGrantEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+    - rid: 8000000000000000602
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        passive: {fileID: 11402013, guid: e5500000000000000000000000000001, type: 2}
-    - rid: 8000000000000000605
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8804563990568239401
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Cross
+        unlockedLabel: "교차베기"
+        grantedByDefault: 0
+    - rid: 8700000000000000009
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 0
+    - rid: 8804563990568239399
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Fracture
+        unlockedLabel: "균열참"
+        grantedByDefault: 0
+    - rid: 8804563990568239395
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8804563990568239397
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Combat.AttackPower
-        operation: 1
-        valuePerRank: 0.07
-    - rid: 8000000000000000606
+        operation: 0
+        valuePerRank: 0.03
+    - rid: 8700000000000000013
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 4
+    - rid: 8804563990568239393
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 5
+    - rid: 8804563990568239400
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Heavy.03
-        unlockedLabel: "\uB124 \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        abilityId: Player.GreatSword.Moon
+        unlockedLabel: "달빛베기"
         grantedByDefault: 0
-    - rid: 8000000000000000607
-      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Heavy.03
-        kind: 1
-        operation: 1
-        valuePerRank: 0.12
-    - rid: 8000000000000000608
+    - rid: 8804563990568239402
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Heavy.06
-        unlockedLabel: "\uC77C\uACF1 \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        abilityId: Player.GreatSword.Ruin
+        unlockedLabel: "붕산참"
         grantedByDefault: 0
-    - rid: 8000000000000000609
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+    - rid: 8700000000000000017
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ability
-        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
-        grantedByDefault: 1
-    - rid: 8000000000000000610
-      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.03
+    - rid: 8700000000000000018
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ability
-        kind: 0
-        operation: 1
-        valuePerRank: 0.12
-    - rid: 8000000000000000611
-      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Ability
-        kind: 1
-        operation: 1
-        valuePerRank: 0.12
-    - rid: 8000000000000000612
-      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Ability
-        kind: 2
-        operation: 1
-        valuePerRank: -0.03
-    - rid: 8000000000000000613
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Ultimate
-        unlockedLabel: "\uAD81\uADF9\uAE30"
-        grantedByDefault: 1
+        trait: 3
     - rid: 8804563990568239391
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Vital.MaxHealth
         operation: 0
         valuePerRank: 12
+    - rid: 8700000000000000020
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000021
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 5
     - rid: 8804563990568239392
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Combat.Defense
         operation: 0
-        valuePerRank: 0.015
-    - rid: 8804563990568239393
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Resource.MaxStamina
-        operation: 0
-        valuePerRank: 3
-    - rid: 8804563990568239394
-      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        reductionPerRank: 0.03
-    - rid: 8804563990568239395
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.CritRate
-        operation: 0
-        valuePerRank: 0.006
-    - rid: 8804563990568239396
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackSpeed
-        operation: 0
-        valuePerRank: 0.01
-    - rid: 8804563990568239397
+        valuePerRank: 0.02
+    - rid: 8700000000000000023
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Combat.AttackPower
-        operation: 1
-        valuePerRank: 0.02
-    - rid: 8804563990568239398
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackSpeed
         operation: 0
-        valuePerRank: 0.015
-    - rid: 8804563990568239399
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Fracture
-        unlockedLabel: "\uADE0\uC5F4\uCC38"
-        grantedByDefault: 0
-    - rid: 8804563990568239400
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Moon
-        unlockedLabel: "\uB2EC\uBE5B\uBCA0\uAE30"
-        grantedByDefault: 0
-    - rid: 8804563990568239401
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+        valuePerRank: 0.03
+    - rid: 8700000000000000024
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.GreatSword.Cross
-        unlockedLabel: "\uAD50\uCC28\uBCA0\uAE30"
-        grantedByDefault: 0
-    - rid: 8804563990568239402
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+        kind: 2
+        operation: 1
+        valuePerRank: -0.05
+    - rid: 8700000000000000025
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ruin
-        unlockedLabel: "\uBD95\uC0B0\uCC38"
-        grantedByDefault: 0
+        trait: 1
+    - rid: 8700000000000000026
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Fracture
+        kind: 1
+        operation: 1
+        valuePerRank: 0.08
+    - rid: 8700000000000000027
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Moon
+        kind: 0
+        operation: 1
+        valuePerRank: 0.06
+    - rid: 8700000000000000028
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 2
     - rid: 8804563990568239403
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.GreatSword.Ruin
         kind: 0
         operation: 1
+        valuePerRank: 0.06
+    - rid: 8700000000000000030
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 15
+    - rid: 8700000000000000031
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000032
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.04
+    - rid: 8700000000000000033
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Fracture
+        kind: 0
+        operation: 1
         valuePerRank: 0.08
+    - rid: 8700000000000000034
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 15

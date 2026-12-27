@@ -43,6 +43,7 @@ namespace UPlayGround.Manager
         // DB 로드 전에 LoadGame()이 호출될 경우 pending 보관
         private GameSaveData _pendingLoad;
         private IDisposable _questCompletionSubscription;
+        private UI.IUIPartyService _levelSource;
 
         private int   _craftingRecipeID  = -1;
         private int   _craftingQuantity  = 1;
@@ -78,12 +79,18 @@ namespace UPlayGround.Manager
 
         public void AfterInit()
         {
+            _levelSource = UI.UISvc.Party;
+            if (_levelSource != null)
+                _levelSource.OnLevelUp += OnLevelUp;
             _questCompletionSubscription = Svc.Events?.Subscribe<QuestEvent, QuestStateEventData>(
                 QuestEvent.QuestCompleted, OnQuestCompleted, EventSubscriptionScope.Global);
         }
 
         public void Dispose()
         {
+            if (_levelSource != null)
+                _levelSource.OnLevelUp -= OnLevelUp;
+            _levelSource = null;
             _questCompletionSubscription?.Dispose();
             _questCompletionSubscription = null;
             _db = null;
@@ -103,7 +110,17 @@ namespace UPlayGround.Manager
         public void OnFixedUpdate() { }
         public void OnLateUpdate()  { }
 
-        public void OnSceneChanged(string sceneType) { }
+        public void OnSceneChanged(string sceneType)
+        {
+            if (!IsDBLoaded) return;
+            foreach (var id in _db.GetAllRecipeIDs())
+            {
+                var condition = _db.GetUnlockCondition(id);
+                if (condition?.conditionType == UnlockConditionType.QuestCompleted
+                    && HasReachedUnlockLevel(condition.conditionValue))
+                    UnlockRecipe(id);
+            }
+        }
 
         #endregion
 
@@ -181,12 +198,23 @@ namespace UPlayGround.Manager
             return CraftAvailabilityReason.Available;
         }
 
-        private bool HasValidResult(RecipeData recipe)
+        private bool HasValidResult(RecipeData recipe, bool checkTrainingLimit = true)
         {
             if (recipe == null) return false;
             if (recipe.resultItemID <= 0) return false;
             if (recipe.resultQuantity <= 0) return false;
-            return ItemManager.Instance.GetItemData(recipe.resultItemID) != null;
+            var result = ItemManager.Instance.GetItemData(recipe.resultItemID);
+            if (!checkTrainingLimit || result is not ConsumableSO { effectType: ConsumableEffectType.GrowthPoint }) return result != null;
+
+            var party = UI.UISvc.Party;
+            if (party?.Roster == null || party.Roster.Count == 0) return false;
+            for (int i = 0; i < party.Roster.Count; i++)
+            {
+                var member = party.Roster[i];
+                if (party.GetGrowthRewardRoom(member, "potion") > 0 || party.GetNextTrainingLevel(member) > 0)
+                    return true;
+            }
+            return false;
         }
 
         private bool HasEnoughCost(RecipeData recipe, int quantity)
@@ -335,7 +363,8 @@ namespace UPlayGround.Manager
             int quantity = _craftingQuantity;
             var recipe   = _db.GetRecipe(recipeID);
 
-            if (!HasValidResult(recipe))
+            // 제작 중 수련 한도가 바뀌어도 이미 지불한 결과물은 보관한다.
+            if (!HasValidResult(recipe, checkTrainingLimit: false))
             {
                 Debug.LogError($"[RecipeManager] 제작 결과 아이템이 유효하지 않습니다. RecipeID: {recipeID}");
                 CancelCrafting();
@@ -430,11 +459,35 @@ namespace UPlayGround.Manager
                     && cnt >= Mathf.Max(1, cond.conditionValue2),
 
                 UnlockConditionType.QuestCompleted =>
-                    !string.IsNullOrEmpty(cond.conditionStringValue)
-                    && isQuestCompleted?.Invoke(cond.conditionStringValue) == true,
+                    (!string.IsNullOrEmpty(cond.conditionStringValue)
+                     && isQuestCompleted?.Invoke(cond.conditionStringValue) == true)
+                    || HasReachedUnlockLevel(cond.conditionValue),
 
                 _ => false
             };
+        }
+
+        private static bool HasReachedUnlockLevel(int level)
+        {
+            if (level <= 0) return false;
+            var party = UI.UISvc.Party;
+            if (party?.Roster == null) return false;
+            for (int i = 0; i < party.Roster.Count; i++)
+                if (party.GetLevel(party.Roster[i]) >= level) return true;
+            return false;
+        }
+
+        // 레벨업 통지는 파티의 레벨 저장보다 먼저 도착한다.
+        private void OnLevelUp(CharacterActorType type, int level)
+        {
+            if (!IsDBLoaded) return;
+            foreach (int id in _db.GetAllRecipeIDs())
+            {
+                var condition = _db.GetUnlockCondition(id);
+                if (condition?.conditionType == UnlockConditionType.QuestCompleted
+                    && condition.conditionValue > 0 && level >= condition.conditionValue)
+                    UnlockRecipe(id);
+            }
         }
 
         private void OnQuestCompleted(QuestStateEventData data)

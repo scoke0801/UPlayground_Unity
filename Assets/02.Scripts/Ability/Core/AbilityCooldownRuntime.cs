@@ -27,6 +27,16 @@ namespace UPlayGround.Ability.Core
             _clock = clock ?? throw new ArgumentNullException(nameof(clock));
         }
 
+        /// <summary>충전 횟수와 그룹 설정을 유지하고 다음 충전만 앞당긴다.</summary>
+        public void ReduceRemaining(string groupId, float seconds)
+        {
+            if (seconds <= 0 || groupId == null || !_states.TryGetValue(groupId, out var state)) return;
+            float remaining = GetRemaining(groupId);
+            if (remaining <= 0f) return;
+            state.NextChargeTime -= Math.Min(seconds, remaining);
+            Normalize(state);
+        }
+
         public void Start(string groupId, float durationSeconds)
         {
             TryConsumeCharge(groupId, durationSeconds, 1);

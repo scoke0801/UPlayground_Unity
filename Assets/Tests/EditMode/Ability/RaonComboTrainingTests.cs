@@ -83,7 +83,7 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 강공격은_세_타를_유지하고_갑옷_가르기만_해금한다()
+        public void 강공격은_세_타와_갑옷_가르기를_기본_유지한다()
         {
             var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>("Assets/10.Datas/Party/SkillTree/CharacterSkillTree_Raon.asset");
             var service = new CharacterSkillProgressionService();
@@ -91,16 +91,10 @@ namespace UPlayGround.Ability.Tests
             service.Configure(new[] { tree }, new SkillPointRule(), _ => 50);
             var sequence = Set.GetCombatSequence(PlayerCombatAbilitySlot.HeavyCombo);
             Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(3));
-            Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.False);
-            foreach (string node in new[] { "SharpenedEdge", "KeenEye", "FlowingNinth", "Accuracy", "Tempo", "Edge", "Pressure" })
-                Assert.That(service.TryTakeNode(type, "Bokusei.Attack." + node), Is.True, node);
-            Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.False);
-            Assert.That(service.TryTakeNode(type, "Bokusei.Attack.HeavyFinisher"), Is.True);
-            Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(3));
             Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.True);
             Assert.That(service.TryRespec(type), Is.True);
             Assert.That(service.GetUnlockedComboCount(type, PlayerCombatAbilitySlot.HeavyCombo, sequence), Is.EqualTo(3));
-            Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.False);
+            Assert.That(service.IsAbilityUnlocked(type, "Player.Katana.Heavy.05"), Is.True);
         }
 
         [Test]

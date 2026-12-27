@@ -4,6 +4,12 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.UI;
+using UnityEngine.Animations;
+using UnityEngine.Playables;
+using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Data.Item;
+using UPlayGround.Data.Event;
+using UPlayGround.Particle;
 using UPlayGround.Animation;
 using UPlayGround.Components;
 using UPlayGround.Data.EnumType;
@@ -45,6 +51,376 @@ namespace UPlayGround.UI
         private CancellationTokenSource _loadCancellation;
         private float _currentRotation;
         private bool _isPreviewVisible;
+        private readonly System.Collections.Generic.List<PreviewParticle> _particles = new();
+        private sealed class PreviewParticle
+        {
+            internal GameObject Visual;
+            internal float Start;
+            internal float End;
+            internal WeaponSlashVfxSpawner Blade;
+            internal SlashVFXEvent Slash;
+            internal bool Played;
+        }
+
+        private readonly System.Collections.Generic.List<ParentConstraint> _weaponSockets = new();
+        private readonly System.Collections.Generic.List<Vector2> _verticalLimits = new();
+        private readonly System.Collections.Generic.List<float> _cameraHeights = new();
+        private MotionKey _skillKey;
+        private MotionSet _skillMotion;
+        private PlayableGraph _previewGraph;
+        private AnimationPlayableOutput _output;
+        private AnimationClipPlayable _clip;
+        private float _elapsed;
+        private int _clipIndex = -1;
+        private CharacterActorType _skillOwner;
+
+        /// <summary>성장 화면 전용으로 모션의 클립만 평가한다. 어빌리티와 모션 이벤트는 실행하지 않는다.</summary>
+        internal void PreviewSkill(CharacterActorType owner, MotionKey key)
+        {
+            if (!key.IsValid)
+            {
+                HidePreview();
+                return;
+            }
+            if (_skillOwner == owner && _skillKey.Equals(key) && _currentPreviewCharacter != null) return;
+            _skillKey = key;
+            if (_skillOwner == owner && _currentPreviewCharacter != null && StartSkill(_currentPreviewCharacter))
+                return;
+            HidePreview();
+            _skillOwner = owner;
+            _skillKey = key;
+            _previewStage.transform.position = Vector3.up * 1500f;
+            _display.uvRect = new Rect(0, .23f, 1, .54f);
+            ShowPreview(owner);
+        }
+
+        private bool StartSkill(GameObject model)
+        {
+            var definition = UISvc.Party.GetCharacterDefinition(_skillOwner);
+            var controller = model.GetComponentInChildren<PlayerActorAnimator>(true);
+            if (!controller || !definition || !controller.PlayerMotionSet) return false;
+            var motion = controller.PlayerMotionSet.GetAbilityMotionAsset(definition.defaultWeaponType, _skillKey)?.motionSet;
+            var animator = model.GetComponentInChildren<Animator>();
+            if (motion == null || motion.TotalDuration <= 0 || !animator) return false;
+            if (!_previewGraph.IsValid())
+            {
+                animator.fireEvents = false;
+                animator.applyRootMotion = false;
+                _previewGraph = PlayableGraph.Create("성장 기술 미리보기");
+                _previewGraph.SetTimeUpdateMode(DirectorUpdateMode.Manual);
+                _output = AnimationPlayableOutput.Create(_previewGraph, "모델", animator);
+                _previewGraph.Play();
+            }
+            _cameraHeights.Clear();
+            _skillMotion = motion;
+            PrepareParticles(model);
+            _clipIndex = -1;
+            _elapsed = 0;
+            SampleSkill();
+            FrameSkill(model);
+            return true;
+        }
+
+        private void SampleSkill()
+        {
+            if (!_skillMotion.GetMotionAtTime(_elapsed, out int index, out float localTime)) return;
+            var segment = _skillMotion.motions[index];
+            if (!segment.motionClip) return;
+            if (index != _clipIndex)
+            {
+                _clipIndex = index;
+                if (_clip.IsValid()) _previewGraph.DestroyPlayable(_clip);
+                _clip = AnimationClipPlayable.Create(_previewGraph, segment.motionClip);
+                _clip.SetSpeed(0);
+                _output.SetSourcePlayable(_clip);
+            }
+            _clip.SetTime(segment.ClipStartTime + localTime * (segment.playbackSpeed > 0 ? segment.playbackSpeed : 1));
+            _previewGraph.Evaluate(0);
+            // 일시정지 중 수동 평가한 손 포즈는 일반 제약 계산보다 늦다. 같은 프레임에 검과 검기 기준점을 맞춘다.
+            foreach (var socket in _weaponSockets)
+            {
+                if (!socket || socket.sourceCount == 0) continue;
+                var bone = socket.GetSource(0).sourceTransform;
+                if (bone) WeaponSlashVfxSpawner.PlaceConstrainedFromSourcePose(socket, bone.position, bone.rotation);
+            }
+            if (_cameraHeights.Count > 1)
+            {
+                float frame = Mathf.Clamp01(_elapsed / _skillMotion.TotalDuration) * (_cameraHeights.Count - 1);
+                int i = Mathf.Min((int)frame, _cameraHeights.Count - 2);
+                Vector3 position = _previewCamera.transform.position;
+                position.y = Mathf.Lerp(_cameraHeights[i], _cameraHeights[i + 1], frame - i);
+                // 두 표본 사이에서 빠르게 치솟는 검도 현재 손 위치를 기준으로 한 번 더 보정한다.
+                var range = MeasurePose(out _, out _);
+                float half = _cameraDistance * _slope.y;
+                float low = range.max.y - half;
+                float high = range.min.y + half;
+                position.y = _frameOrigin.y + (low <= high
+                    ? Mathf.Clamp(position.y - _frameOrigin.y, low, high)
+                    : (low + high) * .5f);
+                position.z = _frameOrigin.z + Mathf.Max(_cameraDistance, range.size.y / (2 * _slope.y));
+                _previewCamera.transform.position = position;
+            }
+        }
+
+        // 이벤트 객체를 실행하면 전투 풀과 타격 판정에 접근한다. 그림만 복제해 격리된 자식으로 재생한다.
+        private void PrepareParticles(GameObject model)
+        {
+            ClearParticles();
+            var blade = model.GetComponentInChildren<WeaponSlashVfxSpawner>();
+            var bones = model.GetComponentsInChildren<Transform>();
+            foreach (var effect in _skillMotion.GetEventsInRange(0, _skillMotion.TotalDuration))
+            {
+                GameObject prefab;
+                Transform parent = model.transform;
+                float duration;
+                if (effect is SlashVFXEvent slash && blade)
+                {
+                    prefab = slash.vfxPrefab ? slash.vfxPrefab : blade.SlashVfxPrefab;
+                    duration = slash.destroyDelay;
+                }
+                else if (effect is BeginParticleEvent particle && particle.preparedWindup == null)
+                {
+                    if (particle.useCurrentHitTarget || particle.projectToGround) continue;
+                    prefab = particle.particlePrefab;
+                    duration = particle.particleLifeTime;
+                    if (!string.IsNullOrWhiteSpace(particle.spawnPointName))
+                        foreach (var bone in bones)
+                            if (bone.name == particle.spawnPointName) { parent = bone; break; }
+                }
+                else continue;
+                if (!prefab || prefab.GetComponentInChildren<MonoBehaviour>(true)
+                    || prefab.GetComponentInChildren<Collider>(true) || prefab.GetComponentInChildren<AudioSource>(true)
+                    || !prefab.GetComponentInChildren<ParticleSystem>(true)
+                    || !_skillMotion.TryGetEventGlobalStart(effect, out float start)) continue;
+                var visual = Instantiate(prefab, _loadingRoot, false);
+                visual.SetActive(false);
+                visual.transform.SetParent(parent, false);
+                SetLayerRecursively(visual, model.layer);
+                foreach (var system in visual.GetComponentsInChildren<ParticleSystem>(true))
+                {
+                    var main = system.main;
+                    main.useUnscaledTime = true;
+                    main.stopAction = ParticleSystemStopAction.None;
+                    main.playOnAwake = true;
+                    var collision = system.collision;
+                    collision.enabled = false;
+                    var trigger = system.trigger;
+                    trigger.enabled = false;
+                }
+                if (effect is BeginParticleEvent emitter)
+                    visual.transform.SetLocalPositionAndRotation(emitter.offset,
+                        prefab.transform.localRotation * Quaternion.Euler(emitter.rotationOffset));
+                if (effect is SlashVFXEvent sweep)
+                    visual.transform.localScale *= sweep.scale;
+                _particles.Add(new PreviewParticle
+                {
+                    Visual = visual, Start = start, End = duration > 0 ? start + duration : _skillMotion.TotalDuration,
+                    Blade = blade, Slash = effect as SlashVFXEvent
+                });
+            }
+        }
+
+        private void ClearParticles()
+        {
+            foreach (var effect in _particles)
+                if (effect.Visual)
+                {
+                    effect.Visual.SetActive(false);
+                    DestroyPreviewObject(effect.Visual);
+                }
+            _particles.Clear();
+        }
+
+        private void PlayParticles(bool loop)
+        {
+            foreach (var effect in _particles)
+            {
+                if (loop)
+                {
+                    effect.Played = false;
+                    effect.Visual.SetActive(false);
+                }
+                if (_elapsed < effect.Start || _elapsed >= effect.End)
+                {
+                    if (effect.Visual.activeSelf) effect.Visual.SetActive(false);
+                    continue;
+                }
+                if (effect.Played) continue;
+                effect.Played = true;
+                if (effect.Slash is { } slash)
+                {
+                    var origin = _currentPreviewCharacter.transform;
+                    if (!WeaponSlashVfxSpawner.TryGetSpawnPose(effect.Blade.BladeBase, effect.Blade.BladeTip, origin,
+                            slash.positionOffset, slash.positionSpace == SlashVFXPositionSpace.World, slash.rotationOffset,
+                            slash.rotationSpace == SlashVFXRotationSpace.World, origin.rotation, out var position, out var rotation))
+                        continue;
+                    effect.Visual.transform.SetPositionAndRotation(position, rotation);
+                }
+                effect.Visual.SetActive(true);
+            }
+        }
+
+        // 첫 프레임의 웅크린 자세만으로 거리를 정하면 후속 동작에서 머리와 발이 잘린다.
+        private void FrameSkill(GameObject model)
+        {
+            var animator = model.GetComponentInChildren<Animator>();
+            if (!animator || !animator.isHuman)
+            {
+                FrameCamera(model);
+                _previewCamera.transform.position += Vector3.forward *
+                    (_previewCamera.transform.position.z - model.transform.position.z);
+                _previewCamera.farClipPlane *= 3f;
+                return;
+            }
+            _head = animator.GetBoneTransform(HumanBodyBones.Head);
+            _leftFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
+            _rightFoot = animator.GetBoneTransform(HumanBodyBones.RightFoot);
+            _rightHand = animator.GetBoneTransform(HumanBodyBones.RightHand);
+            _leftHand = animator.GetBoneTransform(HumanBodyBones.LeftHand);
+            _weapons.Clear();
+            foreach (var socket in _weaponSockets)
+                foreach (var mesh in socket.GetComponentsInChildren<Renderer>())
+                    if (mesh.enabled && (mesh is MeshRenderer || mesh is SkinnedMeshRenderer))
+                        _weapons.Add(mesh);
+
+            Vector3 origin = _frameOrigin = model.transform.position;
+            float tangent = Mathf.Tan(_previewCamera.fieldOfView * Mathf.Deg2Rad * .5f) * .9f;
+            float slopeX = tangent * _previewCamera.aspect * _display.uvRect.width;
+            float slopeY = tangent * _display.uvRect.height;
+            _slope = new Vector2(slopeX, slopeY);
+            float minX = float.PositiveInfinity, maxX = float.NegativeInfinity;
+            float farthest = 0, nearest = 0;
+            // 재생 전 한 번만 측정한다. 도약은 높이로 따라가고 줌과 좌우 구도는 고정한다.
+            _verticalLimits.Clear();
+            int samples = Mathf.Clamp(Mathf.CeilToInt(_skillMotion.TotalDuration * 60f), 32, 180);
+            for (int i = 0; i <= samples; i++)
+            {
+                _elapsed = _skillMotion.TotalDuration * i / samples;
+                SampleSkill();
+                Rect range = MeasurePose(out float back, out float front);
+                farthest = Mathf.Min(farthest, back);
+                nearest = Mathf.Max(nearest, front);
+                minX = Mathf.Min(minX, range.xMin);
+                maxX = Mathf.Max(maxX, range.xMax);
+                _verticalLimits.Add(new Vector2(range.yMin, range.yMax));
+            }
+
+            // 앞뒤 자세를 함께 보고 부드러운 높이 경로를 만든 뒤 모든 자세에 필요한 거리를 구한다.
+            float distance = Mathf.Max(nearest + .2f, (maxX - minX) / (2 * slopeX));
+            foreach (var limits in _verticalLimits)
+                distance = Mathf.Max(distance, (limits.y - limits.x) / (2 * slopeY));
+            int radius = Mathf.Clamp(Mathf.RoundToInt(.15f * samples / _skillMotion.TotalDuration), 2, 12);
+            for (int i = 0; i <= samples; i++)
+            {
+                float sum = 0, weights = 0;
+                for (int j = -radius; j <= radius; j++)
+                {
+                    Vector2 range = _verticalLimits[Mathf.Clamp(i + j, 0, samples)];
+                    float weight = radius + 1 - Mathf.Abs(j);
+                    sum += (range.x + range.y) * .5f * weight;
+                    weights += weight;
+                }
+                Vector2 limits = _verticalLimits[i];
+                float half = distance * slopeY;
+                float y = Mathf.Clamp(sum / weights, limits.y - half, limits.x + half);
+                _cameraHeights.Add(origin.y + y);
+            }
+            _cameraDistance = distance;
+            _previewCamera.transform.SetPositionAndRotation(
+                new Vector3(origin.x + (minX + maxX) * .5f, _cameraHeights[0], origin.z + distance),
+                Quaternion.LookRotation(Vector3.back, Vector3.up));
+            _previewCamera.nearClipPlane = .1f;
+            _previewCamera.farClipPlane = distance - farthest + 2f;
+            _elapsed = 0;
+            SampleSkill();
+        }
+
+        private readonly System.Collections.Generic.List<Renderer> _weapons = new();
+        private Transform _head, _leftFoot, _rightFoot, _leftHand, _rightHand;
+        private Vector3 _frameOrigin;
+        private Vector2 _slope;
+        private float _cameraDistance;
+
+        // 양의 Z가 카메라 방향이다. 가까운 꼭짓점은 원근에 따라 더 넓게 잡는다.
+        private Rect MeasurePose(out float back, out float front)
+        {
+            Vector2 min = Vector2.positiveInfinity, max = Vector2.negativeInfinity;
+            float farthest = 0, nearest = 0;
+            void Include(Vector3 world)
+            {
+                Vector3 p = world - _frameOrigin;
+                min = Vector2.Min(min, (Vector2)p - _slope * p.z);
+                max = Vector2.Max(max, (Vector2)p + _slope * p.z);
+                farthest = Mathf.Min(farthest, p.z);
+                nearest = Mathf.Max(nearest, p.z);
+            }
+            Include(_head.position + Vector3.up * .27f);
+            Include(_leftFoot.position - Vector3.up * .12f);
+            Include(_rightFoot.position - Vector3.up * .12f);
+            Include(_rightHand.position);
+            Include(_leftHand.position);
+            // 이펙트용 기준점은 비활성 무기에도 남을 수 있어 실제 장착한 메시만 측정한다.
+            foreach (var mesh in _weapons)
+            {
+                var box = mesh.localBounds;
+                var matrix = mesh.transform.localToWorldMatrix;
+                for (int corner = 0; corner < 8; corner++)
+                    Include(matrix.MultiplyPoint3x4(new Vector3(
+                        (corner & 1) == 0 ? box.min.x : box.max.x,
+                        (corner & 2) == 0 ? box.min.y : box.max.y,
+                        (corner & 4) == 0 ? box.min.z : box.max.z)));
+            }
+            back = farthest;
+            front = nearest;
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
+        private void PrepareWeapon(GameObject model)
+        {
+            var definition = UISvc.Party.GetCharacterDefinition(_skillOwner);
+            _weaponSockets.Clear();
+            // 생활 도구도 손 본에 붙어 있으므로 전부 숨긴 뒤 실제 무기 소켓만 다시 켠다.
+            foreach (var equipment in model.GetComponentsInChildren<PlayerEquipment>(true))
+                equipment.HideEquipmentForPresentationPreview();
+            foreach (var trail in model.GetComponentsInChildren<TrailRenderer>(true))
+            {
+                trail.emitting = false;
+                trail.Clear();
+                trail.enabled = false;
+            }
+            var root = WeaponAttachmentResolver.FindWeaponRoot(model.transform);
+            if (!root || !definition) return;
+            var constraints = new System.Collections.Generic.List<ParentConstraint>();
+            var bindings = new System.Collections.Generic.List<WeaponSocketBinding>();
+            WeaponAttachmentResolver.CollectBindings(model.transform, root, constraints, bindings);
+            root.gameObject.SetActive(true);
+            foreach (var socket in constraints)
+                if (socket && socket.transform != root) socket.gameObject.SetActive(false);
+            Attach(EquipPosition.RightHand);
+            if (WeaponAttachmentResolver.IsPairedWeaponType(definition.defaultWeaponType, null))
+                Attach(EquipPosition.LeftHand);
+
+            void Attach(EquipPosition hand)
+            {
+                var socket = WeaponAttachmentResolver.Resolve(hand, definition.defaultWeaponType,
+                    model.transform, root, constraints, bindings, null, logFailure: false);
+                if (!socket || socket.sourceCount < 1) return;
+                socket.gameObject.SetActive(true);
+                for (int i = 0; i < socket.sourceCount; i++)
+                {
+                    var source = socket.GetSource(i);
+                    source.weight = i == 0 ? 1 : 0;
+                    socket.SetSource(i, source);
+                }
+                socket.enabled = false;
+                _weaponSockets.Add(socket);
+                var weapon = definition.startingEquipment?.Find(item => item && item.weaponType == definition.defaultWeaponType);
+                if (!weapon || weapon.visualMode != EquipmentVisualMode.Prefab || !weapon.equipmentPrefab) return;
+                var display = Instantiate(weapon.equipmentPrefab, socket.transform, false);
+                display.transform.localPosition = Vector3.zero;
+                display.SetActive(true);
+            }
+        }
 
         /// <summary>모델 프리뷰와 초상화 폴백의 표시 전환을 화면에 알린다.</summary>
         public event Action<bool> PreviewVisibilityChanged;
@@ -136,6 +512,8 @@ namespace UPlayGround.UI
         public void HidePreview()
         {
             CancelPendingLoad();
+            _skillOwner = CharacterActorType.None;
+            _skillKey = default;
             ReleaseCurrentPreview();
         }
 
@@ -186,14 +564,15 @@ namespace UPlayGround.UI
                     _loadingRoot,
                     false);
                 preparedInstance.SetActive(false);
-                PreparePreviewInstance(preparedInstance);
+                if (_skillKey.IsValid) PrepareWeapon(preparedInstance);
+                PreparePreviewInstance(preparedInstance, _skillKey.IsValid);
                 CapturePrefabVisibilityState(
                     preparedInstance,
                     out preservedInactiveObjects,
                     out preservedDisabledRenderers);
 
                 preparedInstance.transform.SetParent(_characterRoot, false);
-                _currentRotation = _initialYaw;
+                _currentRotation = _skillKey.IsValid ? 58f : _initialYaw;
                 preparedInstance.transform.SetLocalPositionAndRotation(
                     Vector3.zero,
                     Quaternion.Euler(0f, _currentRotation, 0f));
@@ -202,7 +581,13 @@ namespace UPlayGround.UI
                 _previewStage.SetActive(true);
                 preparedInstance.SetActive(true);
 
-                if (!PlayIdleMotion(preparedInstance))
+                if (_skillKey.IsValid && !StartSkill(preparedInstance))
+                {
+                    ReleaseCurrentPreview();
+                    PreviewLoadFailed?.Invoke();
+                    return;
+                }
+                if (!_skillKey.IsValid && !PlayIdleMotion(preparedInstance))
                 {
                     throw new InvalidOperationException(
                         $"{characterType} 프리뷰 대기 모션을 재생할 수 없습니다.");
@@ -210,7 +595,7 @@ namespace UPlayGround.UI
                 RestorePrefabVisibilityState(
                     preservedInactiveObjects,
                     preservedDisabledRenderers);
-                FrameCamera(preparedInstance);
+                if (!_skillKey.IsValid) FrameCamera(preparedInstance);
 
                 GameObject previousInstance = _currentPreviewCharacter;
                 IAssetLease<GameObject> previousLease = _currentModelLease;
@@ -334,13 +719,13 @@ namespace UPlayGround.UI
             previewLight.cullingMask = 1 << previewLayer;
         }
 
-        private static void PreparePreviewInstance(GameObject instance)
+        private static void PreparePreviewInstance(GameObject instance, bool skill = false)
         {
             SetLayerRecursively(instance, LayerMask.NameToLayer("CharacterPreview"));
 
             PlayerEquipment[] equipmentComponents =
                 instance.GetComponentsInChildren<PlayerEquipment>(true);
-            for (int i = 0; i < equipmentComponents.Length; i++)
+            for (int i = 0; !skill && i < equipmentComponents.Length; i++)
                 equipmentComponents[i].HideEquipmentForPresentationPreview();
 
             MonoBehaviour[] behaviours =
@@ -348,7 +733,7 @@ namespace UPlayGround.UI
             for (int i = 0; i < behaviours.Length; i++)
             {
                 MonoBehaviour behaviour = behaviours[i];
-                if (behaviour == null || IsPreviewAnimationComponent(behaviour))
+                if (behaviour == null || (!skill && IsPreviewAnimationComponent(behaviour)))
                     continue;
 
                 behaviour.enabled = false;
@@ -644,6 +1029,13 @@ namespace UPlayGround.UI
 
         private void ReleaseCurrentPreview()
         {
+            ClearParticles();
+            if (_previewGraph.IsValid()) _previewGraph.Destroy();
+            _weaponSockets.Clear();
+                        _clip = default;
+            _weapons.Clear();
+            _head = _leftFoot = _rightFoot = _leftHand = _rightHand = null;
+            _skillMotion = null;
             if (_previewCamera != null)
                 _previewCamera.enabled = false;
             if (_display != null)
@@ -700,6 +1092,13 @@ namespace UPlayGround.UI
 
         private void LateUpdate()
         {
+            if (_skillMotion != null && _previewGraph.IsValid())
+            {
+                float previous = _elapsed;
+                _elapsed = Mathf.Repeat(_elapsed + Time.unscaledDeltaTime, _skillMotion.TotalDuration);
+                SampleSkill();
+                PlayParticles(_elapsed < previous);
+            }
             RestorePrefabVisibilityState(
                 _currentPreservedInactiveObjects,
                 _currentPreservedDisabledRenderers);

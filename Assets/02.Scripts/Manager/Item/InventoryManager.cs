@@ -576,6 +576,9 @@ namespace UPlayGround.Manager
                 return InventoryActionResult.OnCooldown;
             }
 
+            if (consumableData.effectType == ConsumableEffectType.GrowthPoint)
+                return TryUseGrowthPotion(item, consumableData, target, count);
+
             InventoryActionResult applyResult = TryApplyConsumable(consumableData, target);
             if (applyResult != InventoryActionResult.Success)
             {
@@ -1533,6 +1536,46 @@ namespace UPlayGround.Manager
                 case EquipPosition.Pants: return EquipArmorType.Waist;
                 case EquipPosition.Shoes: return EquipArmorType.Leg;
                 default: return EquipArmorType.None;
+            }
+        }
+
+        private bool _usingGrowthPotion;
+        private int _lastPotionFrame = -1;
+
+        // 지급 이벤트가 발생하기 전에 한 병을 예약하고 실패하면 같은 스택을 복구한다.
+        private InventoryActionResult TryUseGrowthPotion(ItemInstance stack, ConsumableSO potion,
+            CharacterActorType target, int count)
+        {
+            if (_usingGrowthPotion || _lastPotionFrame == Time.frameCount || count != 1
+                || GameObjectManager.Instance?.Player?.GetCombat()?.IsInCombat == true)
+                return InventoryActionResult.NotUsable;
+
+            IPartyService party = Svc.Party;
+            int points = Mathf.FloorToInt(potion.amount);
+            if (party == null || target == CharacterActorType.None || !party.IsCharacterUnlocked(target)
+                || points < 1 || points != potion.amount || party.GetGrowthRewardRoom(target, "potion") < points)
+                return InventoryActionResult.NoEffect;
+
+            _usingGrowthPotion = true;
+            try
+            {
+                stack.count--;
+                if (stack.count == 0) RemoveSlot(stack.inventorySlotKey);
+                if (!party.TryGrantGrowthReward(target, "potion", System.Guid.NewGuid().ToString("N"), points))
+                {
+                    if (++stack.count == 1) PutItem(stack.inventorySlotKey, stack);
+                    return InventoryActionResult.NoEffect;
+                }
+
+                _lastPotionFrame = Time.frameCount;
+                _consumableCooldowns.Start(potion, Time.time);
+                RaiseInventoryChanged();
+                QuestManager.Instance?.NotifyItemUsed(potion.itemId, 1);
+                return InventoryActionResult.Success;
+            }
+            finally
+            {
+                _usingGrowthPotion = false;
             }
         }
 

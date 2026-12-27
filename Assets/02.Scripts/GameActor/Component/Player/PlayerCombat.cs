@@ -852,7 +852,10 @@ namespace UPlayGround.Components
         }
 
         private void HandleCombatStateChanged(bool isInCombat)
-            => OnChangeCombatState?.Invoke(isInCombat);
+            {
+            if (!isInCombat && _playerActor != null) Svc.Party?.EndGrowthBattle();
+            OnChangeCombatState?.Invoke(isInCombat);
+        }
 
         /// <summary>가드 상태의 다음 피격 결과를 상태 변경 없이 미리 계산한다.</summary>
         public DefenseOutcome PreviewGuardOutcome(bool isPerfectGuardWindow)

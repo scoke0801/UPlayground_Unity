@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UPlayGround.Data.Quest;
+using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Path;
 using UPlayGround.InputDefine;
 using UPlayGround.Manager;
@@ -86,6 +87,9 @@ namespace UPlayGround.UI
         private Button _accept;
         private TextMeshProUGUI _question;
         private string _pendingQuest;
+        private int _recipientIndex = -1;
+        private string _acceptText;
+        private string _cancelText;
         internal override bool HasMenuOverlay => _pendingQuest != null;
 
         protected override void Awake()
@@ -99,7 +103,13 @@ namespace UPlayGround.UI
                 var choices = _confirm.transform.Find("Panel/Choices");
                 _cancel = choices.Find("Cancel").GetComponent<Button>();
                 _accept = choices.Find("Accept").GetComponent<Button>();
-                _cancel.onClick.AddListener(() => ResolveAbandon(false));
+                _acceptText = _accept.GetComponentInChildren<TMP_Text>(true)?.text;
+                _cancelText = _cancel.GetComponentInChildren<TMP_Text>(true)?.text;
+                _cancel.onClick.AddListener(() =>
+                {
+                    if (_recipientIndex >= 0) SelectRecipient(_recipientIndex + 1);
+                    else ResolveAbandon(false);
+                });
                 _accept.onClick.AddListener(() => ResolveAbandon(true));
             }
 
@@ -122,6 +132,7 @@ namespace UPlayGround.UI
         {
             base.OnShow();
             _pendingQuest = null;
+            ResetRecipient();
             _confirm?.SetActive(false);
 
             _selectedQuestId = null;
@@ -406,7 +417,12 @@ namespace UPlayGround.UI
 
             _txtQuestTitle.text  = so.questName;
             if (_txtStatusBadge != null) _txtStatusBadge.text = StatusLabel(status);
-            if (_txtQuestDesc != null)   _txtQuestDesc.text   = so.questDescription;
+            if (_txtQuestDesc != null)
+            {
+                _txtQuestDesc.text = so.questDescription;
+                if (so.reward?.growthPoints > 0)
+                    _txtQuestDesc.text += $"\n\n보상  {GuildQuestOfferText.Growth(so.reward)}";
+            }
 
             var runtime = qm.GetActiveQuestRuntime(questId);
 
@@ -507,6 +523,58 @@ namespace UPlayGround.UI
         {
             if (string.IsNullOrEmpty(_selectedQuestId)) return;
 
+            var runtime = UISvc.Quest?.GetActiveQuestRuntime(_selectedQuestId);
+            if (runtime?.QuestSO.reward?.growthSource == "training" && _confirm != null)
+            {
+                if (HasMenuOverlay || UISvc.Party?.Roster == null || UISvc.Party.Roster.Count == 0)
+                    return;
+                _pendingQuest = _selectedQuestId;
+                _confirm.SetActive(true);
+                UIFocusNavigation.ConfigureHorizontal(new Selectable[] { _cancel, _accept });
+                SelectRecipient(0);
+                _accept.Select();
+                return;
+            }
+
+            CompleteSelected();
+        }
+
+        private void SelectRecipient(int index)
+        {
+            var party = UISvc.Party;
+            var reward = UISvc.Quest.GetQuestData(_pendingQuest).reward;
+            if (index >= party.Roster.Count)
+            {
+                ResolveAbandon(false);
+                return;
+            }
+            _recipientIndex = index;
+            CharacterActorType target = party.Roster[index];
+            int before = party.GetAvailableSkillPoints(target);
+            bool eligible = party.GetGrowthRewardRoom(target, "training") >= reward.growthPoints;
+            string detail = eligible
+                ? $"성장 포인트  {before} → {before + reward.growthPoints}"
+                : $"수련 한도 도달 · {Svc.Item?.GetItemData(reward.alternativeItemId)?.itemName} {reward.alternativeCount}개";
+            _question.text = $"{party.PartyMemberDataSO.GetName(target)} ({index + 1}/{party.Roster.Count})\n{detail}";
+            SetCaption(_cancel, index + 1 < party.Roster.Count ? "다음 동료" : "취소");
+            SetCaption(_accept, "받기");
+        }
+
+        private static void SetCaption(Button button, string text)
+        {
+            var label = button?.GetComponentInChildren<TMP_Text>(true);
+            if (label != null) label.text = text;
+        }
+
+        private void ResetRecipient()
+        {
+            _recipientIndex = -1;
+            SetCaption(_accept, _acceptText);
+            SetCaption(_cancel, _cancelText);
+        }
+
+        private void CompleteSelected()
+        {
             if (UISvc.Quest != null && UISvc.Quest.CompleteQuest(_selectedQuestId))
             {
                 RefreshTabCounts();
@@ -529,6 +597,20 @@ namespace UPlayGround.UI
             string quest = _pendingQuest;
             _pendingQuest = null;
             _confirm.SetActive(false);
+            if (_recipientIndex >= 0)
+            {
+                int selected = _recipientIndex;
+                ResetRecipient();
+                _btnComplete.Select();
+                var runtime = UISvc.Quest?.GetActiveQuestRuntime(quest);
+                if (accepted && runtime != null && quest == _selectedQuestId && selected < UISvc.Party.Roster.Count)
+                {
+                    runtime.growthRecipient = UISvc.Party.Roster[selected];
+                    try { CompleteSelected(); }
+                    finally { runtime.growthRecipient = CharacterActorType.None; }
+                }
+                return;
+            }
             _btnAbandon.Select();
             if (accepted && quest == _selectedQuestId && !string.IsNullOrEmpty(quest)
                 && UISvc.Quest != null && UISvc.Quest.AbandonQuest(quest))

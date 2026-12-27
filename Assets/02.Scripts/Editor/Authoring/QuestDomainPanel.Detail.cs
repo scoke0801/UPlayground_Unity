@@ -398,6 +398,12 @@ namespace UPlayGround.Editor.Authoring
             var section = MakeSection("보상");
             AddProperty(section, "reward.gold", "골드");
             AddProperty(section, "reward.exp", "경험치");
+            AddProperty(section, "reward.growthPoints", "성장 포인트");
+            AddProperty(section, "reward.growthSource", "지급 방식");
+            section.Add(new HelpBox("region 전원 / personal 개인 / training 반복 의뢰 / challenge 전투 도전. 반복 의뢰는 반복 가능을 켜고 자동 완료를 끄세요.", HelpBoxMessageType.Info));
+            AddProperty(section, "reward.growthTarget", "지정 동료 (None은 조작 중인 동료)");
+            AddProperty(section, "reward.alternativeItemId", "한도 도달 시 대체 물품 ID");
+            AddProperty(section, "reward.alternativeCount", "대체 물품 수량");
 
             var header = new VisualElement();
             header.style.flexDirection = FlexDirection.Row;

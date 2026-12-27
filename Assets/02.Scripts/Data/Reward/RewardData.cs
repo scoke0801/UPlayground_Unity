@@ -25,6 +25,12 @@ namespace UPlayGround.Data.Reward
     [Serializable]
     public class RewardData
     {
+        public int growthPoints;
+        public string growthSource;
+        public UPlayGround.Data.EnumType.CharacterActorType growthTarget;
+        public int alternativeItemId;
+        public int alternativeCount;
+        [NonSerialized] public string growthReceipt;
         public int gold;
         public long exp;
         public List<ItemRewardData> items = new();
@@ -32,7 +38,7 @@ namespace UPlayGround.Data.Reward
         /// <summary>경험치를 준 대상의 레벨. 0이면 레벨 차 보정을 하지 않는다(퀘스트 보상 등).</summary>
         [NonSerialized] public int sourceLevel;
 
-        public bool IsEmpty => gold == 0
+        public bool IsEmpty => growthPoints == 0 && gold == 0
                                && exp == 0
                                && (items == null || items.Count == 0);
 

@@ -8,6 +8,7 @@ namespace UPlayGround.Data.Item
         HealFlat,
         HealPercent,
         CompanionExperience,
+        GrowthPoint,
     }
 
     [CreateAssetMenu(fileName = "ConsumableSO", menuName = "UPlayGround/아이템/Consumable")]
@@ -27,7 +28,7 @@ namespace UPlayGround.Data.Item
         [Min(0f)] public float cooldownDuration = 5f;
 
         public bool RequiresCharacterTarget =>
-            effectType == ConsumableEffectType.CompanionExperience;
+            effectType is ConsumableEffectType.CompanionExperience or ConsumableEffectType.GrowthPoint;
 
         public bool IsHealingEffect =>
             effectType is ConsumableEffectType.HealFlat or ConsumableEffectType.HealPercent;

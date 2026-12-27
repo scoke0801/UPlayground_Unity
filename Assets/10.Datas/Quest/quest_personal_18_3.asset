@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_personal_18_3
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_personal_18_3
+  questName: "단홍 · 붉은 술 3"
+  questType: 1
+  shortSummary: "약초 생선구이 한 접시 만들기"
+  questDescription: "불빛에 비친 붉은 술을 말리며 저녁을 준비하자."
+  guildPosting:
+    requester: 단홍
+    grade: 동료 이야기
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds:
+  - quest_personal_18_2
+  objectives:
+  - objectiveId: share
+    description: "약초 생선구이 한 접시 만들기"
+    type: 5
+    targetId: 51
+    requiredCount: 1
+  reward:
+    growthSource: personal
+    growthTarget: 18
+    growthPoints: 2
+    items: []
+  showInHudOnUpdate: 1
+  isRepeatable: 0
+  autoComplete: 1

@@ -606,7 +606,30 @@ namespace UPlayGround
             // 기절한 적을 약공격으로 두들기는 것은 올바른 공략이므로 일어난 뒤부터 다시 센다.
             if (MovementController?.CurrentState?.StateId == ActorStateId.Stun) tacticalMemory?.ResetLightHitStreak();
             ResolveOwningGroup()?.Memory?.NotifyMemberTookDamage();
-            breakDamageApplied = _breakGauge != null ? _breakGauge.TakeBreakDamage(hit) : 0f;
+            var attacker = hit.Attacker;
+            var growth = !hit.IsSpecialBreak && attacker is (PlayerActor or CompanionActor)
+                ? Svc.Party?.GetGrowthCombat(attacker.CharacterType) : null;
+            bool exposed = _breakGauge != null && _breakGauge.IsExposed;
+            bool interrupt = _combat != null && _combat.HasTelegraphedCurrentAttack && _combat.CurrentSkill != null;
+            float multiplier = 1f;
+            if (growth != null && !string.IsNullOrEmpty(hit.AbilityId))
+            {
+                var abilities = attacker.Abilities;
+                var set = abilities?.AbilitySet;
+                if (exposed && set?.GetPlayerAbility(PlayerSkillSlot.Ultimate)?.abilityId == hit.AbilityId)
+                    growth.Challenge(2);
+                bool light = hit.AttackKind == AttackKind.NormalAttack;
+                bool heavy = hit.AttackKind == AttackKind.HeavyAttack;
+                bool last = light && abilities?.LastLightAbilityId == hit.AbilityId;
+                var stamina = (attacker as PlayerActor)?.Stamina;
+                multiplier = growth.Strike(heavy, light || heavy, last, stamina?.Ratio ?? 1f,
+                    Time.time, out float recover, out float refund);
+                if (recover > 0) stamina?.Restore(recover);
+                if (refund > 0) abilities?.ReduceLongestSkill(refund);
+            }
+            breakDamageApplied = _breakGauge != null ? _breakGauge.TakeBreakDamage(hit, multiplier) : 0f;
+            if (!exposed && _breakGauge != null && _breakGauge.IsExposed)
+                growth?.Break(interrupt, Time.time);
 
             if (_burrowExposure != null && _burrowExposure.IsExposed)
             {

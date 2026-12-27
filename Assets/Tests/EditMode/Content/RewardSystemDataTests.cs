@@ -19,6 +19,70 @@ namespace UPlayGround.Content.Tests
             "Assets/10.Datas/Item/StartingInventory.asset";
 
         [Test]
+        public void 성장_의뢰는_전원_여섯_번과_동료별_세_번으로_한도를_채운다()
+        {
+            var db = AssetDatabase.LoadAssetAtPath<QuestDatabase>("Assets/10.Datas/Quest/QuestDatabase.asset");
+            var quests = db.GetAllQuests().Where(q => q.reward?.growthPoints > 0).ToArray();
+            var regional = quests.Where(q => q.reward.growthSource == "region").ToArray();
+            Assert.AreEqual(6, regional.Length);
+            Assert.IsTrue(regional.All(q => !q.isRepeatable && q.reward.growthPoints == 1));
+            var stories = quests.Where(q => q.reward.growthSource == "personal")
+                .GroupBy(q => q.reward.growthTarget).ToArray();
+            Assert.AreEqual(20, stories.Length);
+            foreach (var story in stories)
+            {
+                Assert.AreNotEqual(CharacterActorType.None, story.Key);
+                Assert.AreEqual(3, story.Count(), story.Key.ToString());
+                Assert.IsTrue(story.All(q => !q.isRepeatable && q.reward.growthPoints == 2));
+                Assert.AreEqual(2, story.Count(q => q.requiredQuestIds.Any(id => story.Any(p => p.questId == id))));
+            }
+            var training = quests.Single(q => q.reward.growthSource == "training");
+            Assert.IsTrue(training.isRepeatable);
+            Assert.IsFalse(training.autoComplete);
+            Assert.AreEqual(100011, training.reward.alternativeItemId);
+            Assert.AreEqual(2, training.reward.alternativeCount);
+        }
+
+        [Test]
+        public void 수련약은_물가_약초와_시련의_파편으로_한_병씩_제작한다()
+        {
+            var potion = AssetDatabase.LoadAssetAtPath<ConsumableSO>("Assets/10.Datas/Item/Consume/training_potion.asset");
+            var items = AssetDatabase.LoadAssetAtPath<ItemDatabase>(ItemDatabasePath);
+            var recipes = AssetDatabase.LoadAssetAtPath<RecipeDatabase>("Assets/10.Datas/Craft/RecipeDatabase.asset");
+            Assert.IsNotNull(potion);
+            Assert.AreEqual(200006, potion.itemId);
+            Assert.AreEqual(1, items.AllItems.Count(i => i == potion));
+            Assert.AreEqual(ConsumableEffectType.GrowthPoint, potion.effectType);
+            Assert.IsTrue(potion.RequiresCharacterTarget);
+            Assert.IsFalse(potion.IsQuickSlotCompatible);
+            Assert.AreEqual(1f, potion.amount);
+            var recipe = recipes.AllRecipes.Single(r => r.resultItemID == potion.itemId);
+            Assert.AreEqual(1, recipe.resultQuantity);
+            Assert.AreEqual(2f, recipe.castTimeSeconds);
+            Assert.AreEqual(0, recipe.costAmount);
+            var ingredients = recipes.AllIngredients.Where(i => i.recipeID == recipe.recipeID).ToArray();
+            CollectionAssert.AreEquivalent(new[] { 100011, 100012 }, ingredients.Select(i => i.ingredientItemID));
+            Assert.IsTrue(ingredients.All(i => i.requiredQuantity == 2));
+        }
+
+        [Test]
+        public void 성장_보상은_공용_묶음에_대상과_대체_물품을_보존한다()
+        {
+            var original = new QuestRewardData
+            {
+                growthPoints = 1, growthSource = "training", growthTarget = CharacterActorType.Arin,
+                alternativeItemId = 100011, alternativeCount = 2,
+            };
+            var reward = original.ToRewardData();
+            Assert.IsFalse(original.IsEmpty);
+            Assert.IsFalse(reward.IsEmpty);
+            Assert.AreEqual(original.growthSource, reward.growthSource);
+            Assert.AreEqual(original.growthTarget, reward.growthTarget);
+            Assert.AreEqual(original.alternativeItemId, reward.alternativeItemId);
+            Assert.AreEqual(original.alternativeCount, reward.alternativeCount);
+        }
+
+        [Test]
         public void 퀘스트_보상은_공용_보상_묶음으로_변환된다()
         {
             var questReward = new QuestRewardData

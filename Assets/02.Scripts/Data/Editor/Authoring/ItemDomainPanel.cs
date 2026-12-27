@@ -302,9 +302,12 @@ namespace UPlayGround.Data.Editor.Authoring
                 experienceField.style.display = grantsExperience
                     ? DisplayStyle.Flex
                     : DisplayStyle.None;
-                amountField.label = property.enumValueIndex == (int)ConsumableEffectType.HealPercent
-                    ? "회복 비율 (0~1)"
-                    : "회복 수치";
+                amountField.label = (ConsumableEffectType)property.enumValueIndex switch
+                {
+                    ConsumableEffectType.GrowthPoint => "성장 포인트 (정수)",
+                    ConsumableEffectType.HealPercent => "회복 비율 (0~1)",
+                    _ => "회복 수치",
+                };
             }
 
             UpdateAmountLabel(effectProperty);

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7ff5a124b6c4984da9e5f4426d8d13b, type: 3}
+  m_Name: training_potion
+  m_EditorClassIdentifier:
+  itemId: 200006
+  itemName: 수련약
+  itemDescription: 전투가 끝나면 동료 한 명에게 먹일 수 있다. 성장 포인트를 1점 얻는다.
+  weight: 0.2
+  itemType: 2
+  itemRarity: 2
+  icon: {fileID: 21300000, guid: 1b80b8e63e0447d3861d0b5d1611d2ae, type: 3}
+  worldPrefab: {fileID: 9055329418912920070, guid: b4fb23ae4f272724e903cf9c137ddf8c, type: 3}
+  effectType: 4
+  amount: 1
+  experienceAmount: 0
+  requireEffectiveUse: 1
+  cooldownDuration: 0

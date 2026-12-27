@@ -221,6 +221,35 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 75ffe02fc06b43f791160c3758a4d767, type: 2}
   skillPointRule:
     perLevel: 1
+    regionCap: 6
+    personalCap: 6
+    challengeCap: 6
+    trainingLevels: 010000000a0000001900000032000000
+    trainingCaps: 0200000005000000080000000c000000
+    secondTraitLevel: 35
+    challengePoints: 2
+    challengeGoals: 030000000200000001000000
+    traits:
+      cooldowns:
+      - 5
+      - 6
+      - 8
+      - 8
+      - 12
+      - 0
+      dodgeWindow: 2
+      breakBonus: 0.25
+      cooldownRefund: 1
+      lowStamina: 0.3
+      staminaGain: 15
+      requiredHits: 3
+      guardWindow: 3
+      costReduction: 0.2
+      breakWindow: 4
+      damageBonus: 0.1
+      lowHealth: 0.3
+      protectionWindow: 5
+      reduction: 0.15
   battleMemberExpRate: 1
   reserveMemberExpRate: 0.65
   elementalImbueAbilities:

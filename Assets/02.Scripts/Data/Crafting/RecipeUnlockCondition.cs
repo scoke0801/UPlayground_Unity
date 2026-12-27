@@ -15,7 +15,7 @@ namespace UPlayGround.Data.Crafting
 
         public UnlockConditionType conditionType;
 
-        [Tooltip("조건 값 1 (아이템ID, 레시피ID 등). MonsterKill의 숫자 ID는 레거시 호환용.")]
+        [Tooltip("조건 값 1 (아이템ID, 레시피ID 등). MonsterKill의 숫자 ID는 레거시 호환용. QuestCompleted에서는 의뢰 대신 조제법을 배우는 동료 레벨(0은 사용 안 함).")]
         public int conditionValue;
 
         [Tooltip("조건 값 2 (수량, 횟수 등)")]

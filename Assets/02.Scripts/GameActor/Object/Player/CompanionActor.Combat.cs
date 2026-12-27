@@ -227,6 +227,24 @@ namespace UPlayGround
             gameObject.AddComponent<CompanionCameraVisibility>().Bind(body);
         }
 
+        /// <summary>대기 중 레벨이나 트리가 바뀌면 교대용 GAS 스냅샷도 새 최대치로 갱신한다.</summary>
+        public void RefreshGrowthStats()
+        {
+            if (!_leader || _leader.CharacterType == CharacterType || AbilitySystem == null) return;
+            float hp = _leader.GetHealthForCharacter(CharacterType);
+            var stats = Data.Party.CharacterEffectiveStatCalculator.Calculate(CharacterType);
+            if (stats == null) return;
+            foreach (var pair in stats)
+                if (pair.Key == Data.Party.GrowthAttributeCatalog.Health ||
+                    pair.Key == Data.Party.GrowthAttributeCatalog.AttackPower ||
+                    pair.Key == Data.Party.GrowthAttributeCatalog.Critical ||
+                    pair.Key == Data.Party.GrowthAttributeCatalog.Defense ||
+                    pair.Key == Data.Party.GrowthAttributeCatalog.Stamina)
+                    AbilitySystem.Attributes.SetBase(pair.Key, pair.Value);
+            _maximum = stats[Data.Party.GrowthAttributeCatalog.Health];
+            SetHealth(hp);
+        }
+
         private void SetHealth(float hp)
         {
             hp = Mathf.Clamp(hp, 0, _maximum);
@@ -257,7 +275,10 @@ namespace UPlayGround
         }
         public CombatResult ApplyResolvedHit(in HitRequest request, in CombatResult resolved)
         {
-            SetHealth(GetCurrentHealth() - resolved.FinalDamage);
+            var traits = Svc.Party?.GetGrowthCombat(CharacterType);
+            float before = GetHealthPercent();
+            SetHealth(GetCurrentHealth() - resolved.FinalDamage * (traits?.Taken(Time.time) ?? 1f));
+            traits?.Hurt(before, GetHealthPercent(), Time.time);
             if (!IsAlive())
             {
                 _attackers.Clear();
@@ -779,6 +800,7 @@ namespace UPlayGround
                 return false;
             }
             var data = PlayerAttackController.CreateFromAbility(info, kind, 0, this);
+            data.abilityId = ability.abilityId;
             float scale = _settings.damageShare / Mathf.Max(1, _party.Count);
             data.damageMultiplier = scale * (Svc.Party?.GetAbilityScalar(
                 CharacterType, ability.abilityId, AbilityScalarKind.Damage) ?? 1f);

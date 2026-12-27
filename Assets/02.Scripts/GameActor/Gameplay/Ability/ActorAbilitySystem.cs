@@ -61,6 +61,7 @@ namespace UPlayGround.Gameplay.Ability
 
         public event Action StateChanged;
         public AbilitySetSO AbilitySet => _abilitySet;
+        public string LastLightAbilityId { get; private set; }
         public bool HasActiveAbility =>
             _primaryExecution != 0 || _backgroundExecutions.Count > 0;
         public bool HasActivePlayerAbility => _primaryExecution != 0;
@@ -146,6 +147,9 @@ namespace UPlayGround.Gameplay.Ability
             CancelAllAbilities();
             _abilitySet = abilitySet;
             _abilitySet?.RebuildRuntimeIndex();
+            var light = _owner is PlayerActor or CompanionActor
+                ? _abilitySet?.GetCombatSequence(PlayerCombatAbilitySlot.LightCombo) : null;
+            LastLightAbilityId = light != null && light.Count > 0 ? light[light.Count - 1]?.abilityId : null;
             // Set 교체는 이전 Set 기준으로 쌓인 대기 트리거와 재트리거 이력을
             // 무효화하므로 인덱스 재구축과 함께 명시적으로 비운다.
             ClearPendingTriggerState();
@@ -442,6 +446,8 @@ namespace UPlayGround.Gameplay.Ability
             }
 
             CancelExecutionsMatchedBy(execution);
+            if (_owner is PlayerActor or CompanionActor)
+                Svc.Party?.GetGrowthCombat(_owner.CharacterType)?.Commit(IsGrowthSkill(execution.Definition.abilityId), Time.time);
             StartCooldown(execution.Definition);
             if (!instantEffect)
             {
@@ -977,11 +983,43 @@ namespace UPlayGround.Gameplay.Ability
                 cost.resourceType, required, abilityHandle);
         }
 
+        private bool IsGrowthSkill(string id)
+        {
+            if (_abilitySet == null || string.IsNullOrEmpty(id)) return false;
+            var skills = _abilitySet.GetSkillPool();
+            for (int i = 0; i < skills.Count; i++)
+                if (skills[i] != null && skills[i].abilityId == id) return true;
+            return false;
+        }
+
+        public void ReduceLongestSkill(float seconds)
+        {
+            if (_abilitySet == null || seconds <= 0) return;
+            float longest = 0f;
+            string group = null;
+            for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
+            {
+                var skill = ResolvePlayerAbility(PlayerSkillLayout.At(i));
+                if (skill?.cooldown == null) continue;
+                string key = skill.cooldown.ResolveGroupId(skill.abilityId);
+                float left = _cooldowns.GetRemaining(key);
+                if (left <= longest) continue;
+                longest = left;
+                group = key;
+            }
+            if (group != null) _cooldowns.ReduceRemaining(group, seconds);
+        }
+
         private float GetRequiredCost(AbilityCostDefinition cost, string abilityId)
         {
             if (cost == null || cost.policy == AbilityCostPolicy.None) return 0f;
             if (cost.policy == AbilityCostPolicy.AllOrZero)
-                return Mathf.Max(0f, GetResourceCurrent(cost.resourceType));
+            {
+                float amount = Mathf.Max(0f, GetResourceCurrent(cost.resourceType));
+                if (_owner is (PlayerActor or CompanionActor) && IsGrowthSkill(abilityId))
+                    amount *= Svc.Party?.GetGrowthCombat(_owner.CharacterType)?.Cost(Time.time) ?? 1f;
+                return amount;
+            }
             float max = GetResourceMax(cost.resourceType);
             float required = cost.policy switch
             {
@@ -995,6 +1033,8 @@ namespace UPlayGround.Gameplay.Ability
                     _owner is CompanionActor ? _owner.CharacterType : Svc.Party.ActiveCharacterType,
                     abilityId,
                     AbilityScalarKind.Cost);
+            if (_owner is (PlayerActor or CompanionActor) && IsGrowthSkill(abilityId))
+                required *= Svc.Party?.GetGrowthCombat(_owner.CharacterType)?.Cost(Time.time) ?? 1f;
             return Mathf.Max(0f, required);
         }
 

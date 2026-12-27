@@ -279,6 +279,7 @@ namespace UPlayGround.Manager
             _storyProtagonistType = CharacterActorType.None;
             _hasRuntimePartyComposition = false;
             _skillProgression.OnSkillProgressChanged -= HandleSkillProgressChanged;
+            _combatGrowth.Clear();
             _skillProgression.Clear();
             _passiveCalculationBuffer.Clear();
             _passiveCalculationSeen.Clear();
@@ -534,6 +535,7 @@ namespace UPlayGround.Manager
 
             _rosterService.AddToRoster(type);
             InitializeLevelIfMissing(type);
+            RestoreRegionalRewards(type);
             // 출전 합류 의도를 먼저 확정해야 모델 로딩 중 저장·씬 전환에도 편성이 보존된다.
             bool prepareForBattle = _rosterService.AddToBattle(type, _maxBattleSize);
             OnRosterChanged?.Invoke();
@@ -794,9 +796,8 @@ namespace UPlayGround.Manager
             if (type == CharacterActorType.None) return false;
 
             int clamped = Mathf.Clamp(level, 1, LevelCapOf(type));
-            _levels[type] = clamped;
-            _exp[type]    = 0;
-            _skillProgression.ReconcileLevel(type);
+            _exp[type] = 0;
+            UpdateGrowthLevel(type, clamped);
 
             OnExpChanged?.Invoke(type, 0, RequiredExpOf(type, clamped));
             OnLevelUp?.Invoke(type, clamped);
@@ -885,6 +886,7 @@ namespace UPlayGround.Manager
             if (level >= cap) return false;                 // 만렙: 경험치 무시
 
             long exp     = GetExp(type) + amount;
+            int previousLevel = level;
             bool leveled = false;
 
             while (level < cap)
@@ -894,13 +896,12 @@ namespace UPlayGround.Manager
                 exp -= required;
                 level++;
                 leveled = true;
-                OnLevelUp?.Invoke(type, level);
             }
             if (level >= cap) exp = 0;                       // 만렙 도달 시 잉여 버림
 
-            _levels[type] = level;
-            _exp[type]    = exp;
-            _skillProgression.ReconcileLevel(type);
+            _exp[type] = exp;
+            UpdateGrowthLevel(type, level);
+            for (int next = previousLevel + 1; next <= level; next++) OnLevelUp?.Invoke(type, next);
 
             OnExpChanged?.Invoke(type, exp, RequiredExpOf(type, level));
             if (leveled)
@@ -1058,6 +1059,7 @@ namespace UPlayGround.Manager
             _battleOrder.Clear();
             _levels.Clear();
             _exp.Clear();
+            _combatGrowth.Clear();
             _skillProgression.Clear();
             _swapCooldownEndTimes.Clear();
         }
@@ -1121,6 +1123,7 @@ namespace UPlayGround.Manager
 
             // 로스터에 있는데 레벨 기록이 없는 캐릭터는 초기 레벨로 보정.
             InitializeRosterLevels();
+            _combatGrowth.Clear();
             _skillProgression.Clear();
             var importedSkillProgressTypes = new HashSet<CharacterActorType>();
             if (party.members != null)
@@ -1150,6 +1153,7 @@ namespace UPlayGround.Manager
                 }
             }
 
+            foreach (var type in _roster) RestoreRegionalRewards(type);
             _activeIndex = _rosterService.NormalizeLoadedOrder(party.activeIndex, _maxBattleSize);
             _hasRuntimePartyComposition = _roster.Count > 0 && _battleOrder.Count > 0;
             _storyProtagonistType = ResolveLoadedStoryProtagonist(party);

@@ -411,8 +411,12 @@ namespace UPlayGround.Data.Item.Editor
 
             _equipPrefabField.style.display = _itemType == ItemType.EQUIPMENT ? DisplayStyle.Flex : DisplayStyle.None;
             _consumableGroup.style.display  = _itemType == ItemType.CONSUMABLE ? DisplayStyle.Flex : DisplayStyle.None;
-            _consumableAmountField.label =
-                _consumableEffect == ConsumableEffectType.HealPercent ? "회복 비율 (0~1)" : "회복량";
+            _consumableAmountField.label = _consumableEffect switch
+            {
+                ConsumableEffectType.GrowthPoint => "성장 포인트 (정수)",
+                ConsumableEffectType.HealPercent => "회복 비율 (0~1)",
+                _ => "회복량",
+            };
             bool grantsExperience = _consumableEffect == ConsumableEffectType.CompanionExperience;
             _consumableAmountField.style.display = grantsExperience
                 ? DisplayStyle.None

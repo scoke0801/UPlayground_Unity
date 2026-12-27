@@ -138,10 +138,16 @@ namespace UPlayGround.Data.Party
             CharacterActorType characterType,
             CharacterSkillTreeSO tree,
             Func<SkillNodeDefinition, int> rankProvider,
-            int version)
+            int version, PartyMemberGrowthSO growth = null, int level = 1)
         {
             var statTotals =
                 new Dictionary<(AttributeId, AttributeModifierOperation), float>();
+            if (growth != null && level > 1)
+            {
+                int steps = Mathf.Min(level, growth.levelCap) - 1;
+                statTotals[(GrowthAttributeCatalog.Health, AttributeModifierOperation.Add)] = steps * growth.healthPerLevel;
+                statTotals[(GrowthAttributeCatalog.AttackPower, AttributeModifierOperation.Add)] = steps * growth.attackPerLevel;
+            }
             var scalarTotals = new Dictionary<ScalarKey, ScalarAccumulator>();
             var gatedAbilityIds = new HashSet<string>(StringComparer.Ordinal);
             var unlockedAbilityIds = new HashSet<string>(StringComparer.Ordinal);

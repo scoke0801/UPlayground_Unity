@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_personal_14_1
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_personal_14_1
+  questName: "묵화 · 검은 꽃잎 1"
+  questType: 1
+  shortSummary: "물가 약초 한 개 챙기기"
+  questDescription: "물가에 떨어진 꽃잎이 검게 물들었다. 묵화가 그 곁의 잎을 살핀다."
+  guildPosting:
+    requester: 묵화
+    grade: 동료 이야기
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds:
+  - quest_main_river_basin_road
+  objectives:
+  - objectiveId: prepare
+    description: "물가 약초 한 개 챙기기"
+    type: 0
+    targetId: 100012
+    requiredCount: 1
+  reward:
+    growthSource: personal
+    growthTarget: 14
+    growthPoints: 2
+    items: []
+  showInHudOnUpdate: 1
+  isRepeatable: 0
+  autoComplete: 1

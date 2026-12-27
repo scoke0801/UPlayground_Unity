@@ -410,6 +410,13 @@ namespace UPlayGround.Manager
         CombatElement GetCombatElement(CharacterActorType type);
         GameplayAbilitySO GetElementalImbueAbility(CharacterActorType type);
         GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot);
+        GrowthCombatState GetGrowthCombat(CharacterActorType type);
+        void EndGrowthBattle();
+        int GetNextTrainingLevel(CharacterActorType type);
+        int GetGrowthRewardRoom(CharacterActorType type, string source);
+        bool TryGrantGrowthReward(CharacterActorType type, string source, string receipt, int amount);
+        bool IsTraitEquipped(CharacterActorType type, string nodeId);
+        bool TryToggleTrait(CharacterActorType type, string nodeId);
         IReadOnlyList<SkillStatModifierEntry> GetSkillStatModifiers(CharacterActorType type);
         ResolvedCharacterGrowth GetResolvedGrowth(CharacterActorType type);
         float GetAbilityScalar(CharacterActorType type, string abilityId, AbilityScalarKind kind);

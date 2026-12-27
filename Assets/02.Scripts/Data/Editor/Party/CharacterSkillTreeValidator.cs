@@ -116,7 +116,7 @@ namespace UPlayGround.Data.Editor.Party
                 }
                 if (!nodes.TryAdd(id, node))
                     issues.Add($"{path}: nodeId '{id}'가 중복입니다.");
-                if (node.cost <= 0)
+                if (node.cost < 0 || node.cost == 0 && !node.IsGrantedByDefault)
                     issues.Add($"{path}/{id}: cost는 1 이상이어야 합니다.");
                 if (node.maxRank <= 0)
                     issues.Add($"{path}/{id}: maxRank는 1 이상이어야 합니다.");
@@ -140,10 +140,11 @@ namespace UPlayGround.Data.Editor.Party
                         && !unlocks.TryAdd(unlock.abilityId, node))
                         issues.Add($"{path}: 기술 해금 중복 {unlock.abilityId}");
                 if (!node.IsGrantedByDefault) branches.Add(node.categoryName);
-                List<string> prerequisites = pair.Value.requiredNodeIds;
+                var prerequisites = new List<string>(node.requiredNodeIds ?? new());
+                if (node.additionalRequiredNodeIds != null) prerequisites.AddRange(node.additionalRequiredNodeIds);
                 if (prerequisites == null || prerequisites.Count == 0)
                 {
-                    if (!node.IsGrantedByDefault && (!roots.Add(node.categoryName) || node.cost != 1))
+                    if (tree.skillTreeVersion < 3 && !node.IsGrantedByDefault && (!roots.Add(node.categoryName) || node.cost != 1))
                         issues.Add($"{path}/{pair.Key}: 각 분기는 1점짜리 입구가 하나 필요합니다.");
                     continue;
                 }
@@ -160,13 +161,14 @@ namespace UPlayGround.Data.Editor.Party
                     }
                 }
             }
-            if (roots.Count != 3 || !roots.SetEquals(branches))
+            if (tree.skillTreeVersion >= 3) ValidateLayout(path, nodes, issues);
+            else if (roots.Count != 3 || !roots.SetEquals(branches))
                 issues.Add($"{path}: 생존·공격·특수의 루트가 각각 하나씩 필요합니다. 현재 {roots.Count}개입니다.");
 
             var ends = new HashSet<string>();
             foreach (KeyValuePair<string, SkillNodeDefinition> pair in nodes)
             {
-                if (pair.Value.IsGrantedByDefault || prerequisiteIds.Contains(pair.Key))
+                if (tree.skillTreeVersion >= 3 || pair.Value.IsGrantedByDefault || prerequisiteIds.Contains(pair.Key))
                     continue;
                 if (!ends.Add(pair.Value.categoryName))
                     issues.Add($"{path}/{pair.Key}: 같은 분기에 말단이 중복됩니다.");
@@ -174,7 +176,7 @@ namespace UPlayGround.Data.Editor.Party
                     effect is AbilityUnlockEffect or PassiveGrantEffect or AbilityScalarEffect) != true)
                     issues.Add($"{path}/{pair.Key}: 말단에는 기술 해금·강화 또는 패시브가 필요합니다.");
             }
-            if (!ends.SetEquals(branches))
+            if (tree.skillTreeVersion < 3 && !ends.SetEquals(branches))
                 issues.Add($"{path}: 세 분기 말단 핵심 노드가 각각 하나씩 필요합니다.");
             ValidateLoadout(tree, unlocks, issues);
 
@@ -182,6 +184,41 @@ namespace UPlayGround.Data.Editor.Party
             var visited = new HashSet<string>(StringComparer.Ordinal);
             foreach (string id in nodes.Keys)
                 DetectCycle(path, id, nodes, visiting, visited, issues);
+        }
+
+        private static void ValidateLayout(string path, Dictionary<string, SkillNodeDefinition> nodes, List<string> issues)
+        {
+            var paid = new List<SkillNodeDefinition>();
+            var edges = new List<(Vector2 a, Vector2 b)>();
+            var traits = new HashSet<int>();
+            int roots = 0;
+            foreach (var node in nodes.Values)
+            {
+                if (node.IsGrantedByDefault) continue;
+                if (node.effects != null)
+                    foreach (var effect in node.effects)
+                        if (effect is GrowthTraitEffect t && (t.trait < 0 || t.trait >= 6 || !traits.Add(t.trait)))
+                            issues.Add($"{path}/{node.nodeId}: 잘못되거나 중복된 특성");
+                Vector2 b = node.layoutPosition;
+                foreach (var other in paid)
+                    if (Vector2.Distance(b, other.layoutPosition) < 120f)
+                        issues.Add($"{path}/{node.nodeId}: {other.nodeId}와 위치 중첩");
+                paid.Add(node);
+                if (node.requiredNodeIds == null || node.requiredNodeIds.Count == 0) { roots++; continue; }
+                foreach (string id in node.requiredNodeIds)
+                {
+                    if (id == null || !nodes.TryGetValue(id, out var parent)) continue;
+                    var a = parent.layoutPosition;
+                    if (a.y >= b.y) issues.Add($"{path}/{node.nodeId}: 아래로 내려가지 않는 경로");
+                    foreach (var edge in edges)
+                        if (Side(a,b,edge.a) * Side(a,b,edge.b) < 0 && Side(edge.a,edge.b,a) * Side(edge.a,edge.b,b) < 0)
+                            issues.Add($"{path}/{node.nodeId}: 연결선 교차");
+                    edges.Add((a,b));
+                }
+            }
+            if (roots == 0) issues.Add($"{path}: 진입 경로가 없습니다.");
+            static float Side(Vector2 a, Vector2 b, Vector2 c) =>
+                (b.x-a.x)*(c.y-a.y) - (b.y-a.y)*(c.x-a.x);
         }
 
         private static void ValidateLoadout(CharacterSkillTreeSO tree,
@@ -291,7 +328,8 @@ namespace UPlayGround.Data.Editor.Party
 
                 string currentId = tree.MigrateNodeId(oldId, migration.fromVersion);
                 if (!string.IsNullOrWhiteSpace(migration.remainingRanksNodeId)
-                    && !nodes.ContainsKey(migration.remainingRanksNodeId.Trim()))
+                    && tree.MigrateNodeId(migration.remainingRanksNodeId, migration.fromVersion + 1) is { Length: > 0 } remaining
+                    && !nodes.ContainsKey(remaining))
                     issues.Add($"{path}/{oldId}: 분리한 반복 강화 노드가 없습니다.");
                 if (!string.IsNullOrEmpty(currentId) && !nodes.ContainsKey(currentId))
                 {
@@ -345,7 +383,8 @@ namespace UPlayGround.Data.Editor.Party
                 return;
             }
 
-            List<string> required = nodes[id].requiredNodeIds;
+            var required = new List<string>(nodes[id].requiredNodeIds ?? new());
+            if (nodes[id].additionalRequiredNodeIds != null) required.AddRange(nodes[id].additionalRequiredNodeIds);
             if (required != null)
                 for (int i = 0; i < required.Count; i++)
                 {
@@ -406,7 +445,11 @@ namespace UPlayGround.Data.Editor.Party
                         || totalPoints < cheapestRootCost)
                         issues.Add(
                             $"{tree.name}: 레벨 상한 포인트({totalPoints})로 취득 가능한 루트 노드가 없습니다.");
-                    if (totalCost > totalPoints)
+                    var rule = config.skillPointRule ?? new SkillPointRule();
+                    int budget = totalPoints + rule.regionCap + rule.personalCap + rule.challengeCap + rule.Limit("training", levelCap);
+                    if (tree.skillTreeVersion >= 3 && totalCost != budget)
+                        issues.Add($"{tree.name}: 총 비용 {totalCost}점, 획득 가능 {budget}점이 다릅니다.");
+                    else if (tree.skillTreeVersion < 3 && totalCost > totalPoints)
                         issues.Add(
                             $"{tree.name}: 레벨 상한 포인트({totalPoints})로 전체 노드({totalCost})를 " +
                             "취득할 수 없습니다.");

@@ -66,6 +66,8 @@ namespace UPlayGround
                         return combatResult;
 
                     guardState.ApplyGuardOutcome(attackData, combatResult.DefenseOutcome);
+                    if (combatResult.DefenseOutcome != DefenseOutcome.GuardBreak)
+                        Svc.Party?.GetGrowthCombat(CharacterType)?.Guard(Time.time);
 
                     if (combatResult.DefenseOutcome == DefenseOutcome.GuardBreak)
                         return ApplyGuardBreakDamage(combatResult, attackData);
@@ -84,9 +86,11 @@ namespace UPlayGround
                     return combatResult;
             }
 
-            float finalDamage = combatResult.FinalDamage;
-
+            var growth = Svc.Party?.GetGrowthCombat(CharacterType);
+            float before = _currentHealth / Mathf.Max(1f, _maxHealth);
+            float finalDamage = combatResult.FinalDamage * (growth?.Taken(Time.time) ?? 1f);
             AbilitySystem.ApplyResolvedDamage(finalDamage, combatResult.Attacker?.AbilitySystem);
+            growth?.Hurt(before, _currentHealth / Mathf.Max(1f, _maxHealth), Time.time);
             OnHpChanged?.Invoke(_currentHealth, _maxHealth);
             _behaviorPredictor?.NotifyAction(PlayerActionToken.Hit);
 
@@ -290,6 +294,7 @@ namespace UPlayGround
 
             // 퍼펙트 도지 성공 — 창 즉시 닫아 중복 발동 방지
             _combat.ClosePerfectDodgeWindow();
+            Svc.Party?.GetGrowthCombat(CharacterType)?.Dodge(Time.time);
             _swapBehaviour?.RevealEvadeAfterimage();
 
             _combat.OpenDodgeCounterWindow(
@@ -384,9 +389,11 @@ namespace UPlayGround
             if (!combatResult.DamageApplied)
                 return combatResult;
 
-            float finalDamage = combatResult.FinalDamage;
-
+            var growth = Svc.Party?.GetGrowthCombat(CharacterType);
+            float before = _currentHealth / Mathf.Max(1f, _maxHealth);
+            float finalDamage = combatResult.FinalDamage * (growth?.Taken(Time.time) ?? 1f);
             AbilitySystem.ApplyResolvedDamage(finalDamage, combatResult.Attacker?.AbilitySystem);
+            growth?.Hurt(before, _currentHealth / Mathf.Max(1f, _maxHealth), Time.time);
             OnHpChanged?.Invoke(_currentHealth, _maxHealth);
 
             CombatFeedbackDispatcher.ShowDamageFloater(

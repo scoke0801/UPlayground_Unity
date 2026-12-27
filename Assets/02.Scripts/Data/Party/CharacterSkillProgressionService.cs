@@ -26,14 +26,17 @@ namespace UPlayGround.Data.Party
         private SkillPointRule _pointRule = new();
         private Func<CharacterActorType, int> _levelProvider;
         private int _resolvedGrowthVersion;
+        private Func<CharacterActorType, PartyMemberGrowthSO> _growthProvider;
 
         public event Action<CharacterActorType> OnSkillProgressChanged;
 
         public void Configure(
             IEnumerable<CharacterSkillTreeSO> trees,
             SkillPointRule pointRule,
-            Func<CharacterActorType, int> levelProvider)
+            Func<CharacterActorType, int> levelProvider,
+            Func<CharacterActorType, PartyMemberGrowthSO> growthProvider = null)
         {
+            _growthProvider = growthProvider;
             _trees.Clear();
             if (trees != null)
             {
@@ -160,13 +163,19 @@ namespace UPlayGround.Data.Party
             SkillNodeDefinition node, int remaining)
         {
             if (remaining <= 0) return false;
-            for (int i = 0; i < (node.requiredNodeIds?.Count ?? 0); i++)
+            bool Taken(string id)
             {
-                var parent = tree.FindNode(node.requiredNodeIds[i]);
-                if (GetEffectiveRank(state, parent) == 0 ||
-                    !HasPrerequisites(tree, state, parent, remaining - 1)) return false;
+                var parent = tree.FindNode(id);
+                return parent != null && GetEffectiveRank(state, parent) > 0 &&
+                    HasPrerequisites(tree, state, parent, remaining - 1);
             }
-            return true;
+            if (node.additionalRequiredNodeIds != null)
+                foreach (string id in node.additionalRequiredNodeIds)
+                    if (!Taken(id)) return false;
+            if (node.requiredNodeIds == null || node.requiredNodeIds.Count == 0) return true;
+            foreach (string id in node.requiredNodeIds)
+                if (Taken(id) == node.anyParent) return node.anyParent;
+            return !node.anyParent;
         }
 
         public bool TryTakeNode(CharacterActorType type, string nodeId)
@@ -177,6 +186,39 @@ namespace UPlayGround.Data.Party
             CharacterSkillTreeSO tree = GetTree(type);
             SkillNodeDefinition node = tree.FindNode(nodeId);
             CharacterSkillProgressState state = EnsureState(type);
+            ApplyRank(state, node);
+            InvalidateResolvedGrowth(type);
+            OnSkillProgressChanged?.Invoke(type);
+            return true;
+        }
+
+        public SkillPurchasePlan PlanPurchase(CharacterActorType type, string id)
+        {
+            var tree = GetTree(type);
+            if (!tree || _preserved.ContainsKey(type)) return null;
+            var state = EnsureState(type);
+            return SkillPurchasePlan.Build(tree, tree.FindNode(id), GetLevel(type), key => FindRank(state, key));
+        }
+
+        public bool TryTakePath(CharacterActorType type, string id, SkillPurchasePlan preview)
+        {
+            if (preview == null) return false;
+            var current = PlanPurchase(type, id);
+            if (current == null || current.Cost != preview.Cost || current.Steps.Count != preview.Steps.Count
+                || current.RequiredLevel > GetLevel(type) || current.Cost > GetAvailablePoints(type)) return false;
+            for (int i = 0; i < current.Steps.Count; i++)
+                if (current.Steps[i] != preview.Steps[i]) return false;
+
+            // 검증이 모두 끝난 뒤 한 번만 갱신해 중간 상태가 전투나 저장에 노출되지 않게 한다.
+            var state = EnsureState(type);
+            foreach (var step in current.Steps) ApplyRank(state, step);
+            InvalidateResolvedGrowth(type);
+            OnSkillProgressChanged?.Invoke(type);
+            return true;
+        }
+
+        private static void ApplyRank(CharacterSkillProgressState state, SkillNodeDefinition node)
+        {
             SkillNodeRankEntry entry = FindEntry(state, node.NormalizedId);
             if (entry == null)
             {
@@ -190,9 +232,6 @@ namespace UPlayGround.Data.Party
 
             entry.rank++;
             state.spentPoints += Mathf.Max(1, node.cost);
-            InvalidateResolvedGrowth(type);
-            OnSkillProgressChanged?.Invoke(type);
-            return true;
         }
 
         public bool TryRespec(CharacterActorType type)
@@ -209,6 +248,7 @@ namespace UPlayGround.Data.Party
                 else
                     state.takenNodes.RemoveAt(i);
             }
+            state.equippedTraits.Clear();
             state.spentPoints = 0;
             InvalidateResolvedGrowth(type);
             // 잠금이 돌아온 기술은 다시 배울 때 예전 칸으로 자동 장착되지 않게 비운다.
@@ -263,14 +303,113 @@ namespace UPlayGround.Data.Party
             if (level == oldGrantedLevel)
                 return;
 
-            int grantedPoints = Mathf.Max(
-                0,
-                _pointRule.TotalPointsAtLevel(level)
-                - _pointRule.TotalPointsAtLevel(oldGrantedLevel));
+            InvalidateResolvedGrowth(type);
             state.grantedUpToLevel = level;
+            if (_preserved.TryGetValue(type, out var saved) && saved.skillTreeVersion < (GetTree(type)?.skillTreeVersion ?? 1))
+            {
+                ImportSaveState(type, saved);
+                if (notify) OnSkillProgressChanged?.Invoke(type);
+                return;
+            }
             state.totalPoints = GetTotalPoints(type, state);
-            if (notify && grantedPoints > 0)
+            if (notify)
                 OnSkillProgressChanged?.Invoke(type);
+        }
+
+        public GrowthChallenge GetGrowthChallenge(CharacterActorType type, int index)
+        {
+            var goals = _pointRule?.challengeGoals;
+            if (goals == null || (uint)index >= goals.Length || goals[index] <= 0 || GetTree(type) == null)
+                return default;
+            var counts = EnsureState(type).challengeProgress;
+            if (counts == null || index >= counts.Length) return default;
+            string action = index switch
+            {
+                0 => $"정밀 회피 후 {_pointRule.traits.dodgeWindow:0.##}초 내 강공격",
+                1 => "브레이크로 공격 끊기",
+                2 => "브레이크 중 궁극기 적중",
+                _ => null
+            };
+            if (action == null) return default;
+            int reward = _pointRule.challengePoints;
+            return new GrowthChallenge(action, Mathf.Clamp(counts[index], 0, goals[index]), goals[index],
+                GetGrowthRewardRoom(type, "challenge") >= reward ? reward : 0);
+        }
+
+        // 횟수는 실제 수행자에게만 기록한다. 마지막 보상 지급에 실패하면 다시 도전할 수 있다.
+        public bool TryAdvanceChallenge(CharacterActorType type, int index, out GrowthChallenge progress)
+        {
+            progress = GetGrowthChallenge(type, index);
+            if (progress.Points <= 0 || progress.Complete) return false;
+            var counts = EnsureState(type).challengeProgress;
+            counts[index] = progress.Count + 1;
+            if (counts[index] == progress.Goal &&
+                !TryGrantGrowthReward(type, "challenge", index.ToString(), progress.Points))
+            {
+                counts[index] = progress.Count;
+                return false;
+            }
+            progress = new GrowthChallenge(progress.Action, counts[index], progress.Goal, progress.Points);
+            return true;
+        }
+
+        /// <summary>수련약과 반복 의뢰는 같은 누적 한도를 사용한다.</summary>
+        public int GetGrowthRewardRoom(CharacterActorType type, string source)
+        {
+            if (GetTree(type) == null || _preserved.ContainsKey(type)) return 0;
+            int room = _pointRule.Limit(source, GetLevel(type));
+            if (room <= 0) return 0;
+            string prefix = source + ":";
+            foreach (var grant in EnsureState(type).bonusPointGrants)
+            {
+                string key = grant?.sourceId;
+                if (key == null) continue;
+                if (source is "training" or "potion"
+                    ? key.StartsWith("training:", StringComparison.Ordinal) || key.StartsWith("potion:", StringComparison.Ordinal)
+                    : key.StartsWith(prefix, StringComparison.Ordinal))
+                    room -= Mathf.Max(0, grant.amount);
+            }
+            return Mathf.Max(0, room);
+        }
+
+        /// <summary>약은 사용 요청별로, 반복 의뢰는 회차별로 고유한 식별자를 요구한다.</summary>
+        public bool TryGrantGrowthReward(CharacterActorType type, string source, string receipt, int amount)
+        {
+            if (string.IsNullOrWhiteSpace(receipt) || amount <= 0 || amount > GetGrowthRewardRoom(type, source))
+                return false;
+            string id = source + ":" + receipt.Trim();
+            var grants = EnsureState(type).bonusPointGrants;
+            if (FindGrant(grants, id) != null || FindGrant(grants, receipt.Trim()) != null) return false;
+            GrantBonusPoints(type, id, amount);
+            return true;
+        }
+
+        public bool IsTraitEquipped(CharacterActorType type, string id) =>
+            EnsureState(type)?.equippedTraits.Contains(id) == true;
+
+        public GrowthTraitEffect Trait(CharacterActorType type, string id)
+        {
+            var effects = GetTree(type)?.FindNode(id)?.effects;
+            if (effects != null)
+                foreach (var effect in effects)
+                    if (effect is GrowthTraitEffect trait) return trait;
+            return null;
+        }
+
+        public bool TryToggleTrait(CharacterActorType type, string id)
+        {
+            var trait = Trait(type, id);
+            if (trait == null || GetNodeRank(type, id) < 1 || _preserved.ContainsKey(type)) return false;
+            var slots = EnsureState(type).equippedTraits;
+            if (!slots.Remove(id))
+            {
+                if (slots.Count >= (GetLevel(type) >= _pointRule.secondTraitLevel ? 2 : 1)) return false;
+                foreach (string other in slots)
+                    if (Trait(type, other)?.trait == trait.trait) return false;
+                slots.Add(id);
+            }
+            OnSkillProgressChanged?.Invoke(type);
+            return true;
         }
 
         public void GrantBonusPoints(
@@ -297,7 +436,8 @@ namespace UPlayGround.Data.Party
                 };
                 state.bonusPointGrants.Add(grant);
             }
-            grant.amount += amount;
+            else return;
+            grant.amount = amount;
             state.totalPoints = GetTotalPoints(type, state);
             OnSkillProgressChanged?.Invoke(type);
         }
@@ -365,6 +505,7 @@ namespace UPlayGround.Data.Party
         /// <summary>전투와 UI가 공유하는 캐릭터 성장 최종 결과를 반환한다.</summary>
         public ResolvedCharacterGrowth GetResolvedGrowth(CharacterActorType type)
         {
+            ReconcileLevel(type, notify: false);
             if (_resolvedGrowth.TryGetValue(type, out ResolvedCharacterGrowth resolved))
                 return resolved;
 
@@ -374,7 +515,7 @@ namespace UPlayGround.Data.Party
                 type,
                 tree,
                 node => GetEffectiveRank(state, node),
-                ++_resolvedGrowthVersion);
+                ++_resolvedGrowthVersion, _growthProvider?.Invoke(type), GetLevel(type));
             _resolvedGrowth[type] = resolved;
             return resolved;
         }
@@ -449,6 +590,8 @@ namespace UPlayGround.Data.Party
                 skillTreeVersion = Mathf.Max(1, GetTree(type)?.skillTreeVersion ?? 1),
                 bonusPointGrants = CloneGrants(state?.bonusPointGrants),
                 takenNodes = CloneRanks(state?.takenNodes),
+                equippedTraits = new(state?.equippedTraits ?? new List<string>()),
+                challengeProgress = CopyChallenges(state?.challengeProgress),
                 equippedSkillIds = state?.equippedSkillIds != null ? new List<string>(state.equippedSkillIds) : new(),
             };
         }
@@ -459,6 +602,8 @@ namespace UPlayGround.Data.Party
             skillTreeVersion = original.skillTreeVersion,
             bonusPointGrants = CloneGrants(grants),
             takenNodes = CloneRanks(original.takenNodes),
+            equippedTraits = new(original.equippedTraits ?? new List<string>()),
+            challengeProgress = CopyChallenges(original.challengeProgress),
             equippedSkillIds = original.equippedSkillIds == null ? new() : new(original.equippedSkillIds),
         };
 
@@ -477,6 +622,8 @@ namespace UPlayGround.Data.Party
                 grantedUpToLevel = level,
                 bonusPointGrants = CloneGrants(source.bonusPointGrants),
                 takenNodes = CloneRanks(source.takenNodes),
+                equippedTraits = new(source.equippedTraits ?? new List<string>()),
+                challengeProgress = CopyChallenges(source.challengeProgress),
                 equippedSkillIds = source.equippedSkillIds != null ? new List<string>(source.equippedSkillIds) : new(),
             };
             var tree = GetTree(type);
@@ -495,7 +642,30 @@ namespace UPlayGround.Data.Party
             state.totalPoints = GetTotalPoints(type, state);
             SanitizeRanks(state);
             RecalculateSpent(state);
+            if (compatible && tree != null && tree.skillTreeVersion >= 3 && source.skillTreeVersion < 3)
+            {
+                var originalRanks = CloneRanks(state.takenNodes);
+                bool restored = RestorePaths(tree, state);
+                RecalculateSpent(state);
+                if (!restored || state.spentPoints > state.totalPoints)
+                {
+                    // 구입한 기술은 계속 사용할 수 있지만, 원본을 덮어쓰는 투자는 중지한다.
+                    _preserved[type] = CopySave(source, source.bonusPointGrants);
+                    state.takenNodes = originalRanks;
+                    RecalculateSpent(state);
+                }
+            }
             _states[type] = state;
+            var savedSlots = state.equippedTraits;
+            state.equippedTraits = new();
+            foreach (var id in savedSlots)
+            {
+                var trait = Trait(type, id);
+                if (trait == null || GetNodeRank(type, id) < 1) continue;
+                if (state.equippedTraits.Exists(other => Trait(type, other)?.trait == trait.trait)) continue;
+                state.equippedTraits.Add(id);
+                if (state.equippedTraits.Count >= (level >= _pointRule.secondTraitLevel ? 2 : 1)) break;
+            }
             InvalidateResolvedGrowth(type);
         }
 
@@ -733,6 +903,8 @@ namespace UPlayGround.Data.Party
                 spentPoints = source.spentPoints,
                 bonusPointGrants = CloneGrants(source.bonusPointGrants),
                 takenNodes = CloneRanks(source.takenNodes),
+                equippedTraits = new(source.equippedTraits ?? new List<string>()),
+                challengeProgress = CopyChallenges(source.challengeProgress),
                 equippedSkillIds = source.equippedSkillIds != null ? new List<string>(source.equippedSkillIds) : new(),
             };
             return clone;
@@ -802,6 +974,13 @@ namespace UPlayGround.Data.Party
             return null;
         }
 
+        private static int[] CopyChallenges(int[] source)
+        {
+            var result = new int[3];
+            if (source != null) Array.Copy(source, result, Math.Min(source.Length, result.Length));
+            return result;
+        }
+
         private static int SumBonusPoints(
             IReadOnlyList<SkillPointGrantEntry> grants)
         {
@@ -809,6 +988,63 @@ namespace UPlayGround.Data.Party
             for (int i = 0; i < (grants?.Count ?? 0); i++)
                 total += Mathf.Max(0, grants[i]?.amount ?? 0);
             return total;
+        }
+
+        /// <summary>이전 버전에서 보유한 노드의 새 선행 경로를 한 번만 복원한다.</summary>
+        private static bool RestorePaths(CharacterSkillTreeSO tree, CharacterSkillProgressState state)
+        {
+            var seen = new HashSet<string>();
+            var visiting = new HashSet<string>();
+            bool Visit(string id)
+            {
+                if (seen.Contains(id)) return true;
+                var node = tree.FindNode(id);
+                if (node == null || !visiting.Add(id)) return false;
+                if (node.additionalRequiredNodeIds != null)
+                    foreach (var other in node.additionalRequiredNodeIds)
+                        if (!Visit(other)) return false;
+                if (node.requiredNodeIds is { Count: > 0 } parents)
+                {
+                    if (node.anyParent)
+                    {
+                        string best = null;
+                        int min = int.MaxValue;
+                        foreach (var parent in parents)
+                        {
+                            int cost = PathCost(parent, tree.nodes.Count);
+                            if (cost < min) { min = cost; best = parent; }
+                        }
+                        if (best == null || !Visit(best)) return false;
+                    }
+                    else foreach (var parent in parents) if (!Visit(parent)) return false;
+                }
+                if (GetEffectiveRank(state, node) == 0)
+                    state.takenNodes.Add(new SkillNodeRankEntry { nodeId = id, rank = 1 });
+                visiting.Remove(id);
+                seen.Add(id);
+                return true;
+            }
+            int PathCost(string id, int depth)
+            {
+                var n = tree.FindNode(id);
+                if (n == null || depth <= 0) return int.MaxValue;
+                int cost = GetEffectiveRank(state, n) > 0 ? 0 : n.cost;
+                if (n.requiredNodeIds is not { Count: > 0 }) return cost;
+                int previous = n.anyParent ? int.MaxValue : 0;
+                foreach (string p in n.requiredNodeIds)
+                {
+                    int step = PathCost(p, depth - 1);
+                    if (step == int.MaxValue) return step;
+                    previous = n.anyParent ? Math.Min(previous, step) : previous + step;
+                }
+                return cost + previous;
+            }
+            for (int i = state.takenNodes.Count - 1; i >= 0; i--)
+            {
+                var rank = state.takenNodes[i];
+                if (!rank.grantedAtStart && rank.rank > 0 && !Visit(rank.nodeId)) return false;
+            }
+            return true;
         }
 
         private static void MigrateRanks(

@@ -9,6 +9,7 @@ namespace UPlayGround.Data.Quest
     /// </summary>
     public class QuestRuntimeData
     {
+        [System.NonSerialized] public UPlayGround.Data.EnumType.CharacterActorType growthRecipient;
         public QuestSO QuestSO { get; }
         public QuestStatus Status { get; set; }
 

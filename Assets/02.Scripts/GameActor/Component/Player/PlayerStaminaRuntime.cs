@@ -95,6 +95,8 @@ namespace UPlayGround.Components
         }
 
         /// <summary>최대 스태미나 변경 뒤 현재값을 회복시키지 않고 새 상한 안으로 제한한다.</summary>
+        public void Restore(float amount) => SetCurrent(Current + Mathf.Max(0, amount));
+
         public void ClampToMaximum()
         {
             if (Current > Maximum)

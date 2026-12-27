@@ -149,7 +149,7 @@ namespace UPlayGround.Components
             RefreshUi();
         }
 
-        public float TakeBreakDamage(in HitContext hit)
+        public float TakeBreakDamage(in HitContext hit, float multiplier = 1f)
         {
             if (!CanAccumulate()) return 0f;
 
@@ -160,7 +160,7 @@ namespace UPlayGround.Components
                 return Mathf.Max(0f, before - _currentGauge);
             }
 
-            return ApplyBreakDamage(hit.BreakDamage, hit.Attacker);
+            return ApplyBreakDamage(hit.BreakDamage * multiplier, hit.Attacker);
         }
 
         public float ApplyBreakDamage(float breakDamage, GameActor source)

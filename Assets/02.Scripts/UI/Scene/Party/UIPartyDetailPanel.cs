@@ -89,7 +89,7 @@ namespace UPlayGround.UI
             int  level = pm.GetLevel(type);
             long exp   = pm.GetExp(type);
             long req   = pm.GetRequiredExp(type);
-            if (_levelText != null) _levelText.text = $"Lv.{level} / {_maxLevel}";
+            if (_levelText != null) _levelText.text = $"Lv.{level} / {pm.GetGrowthData(type)?.levelCap ?? _maxLevel}";
             if (_expText != null)   _expText.text = $"{exp:N0} / {req:N0}";
 
             // 무기

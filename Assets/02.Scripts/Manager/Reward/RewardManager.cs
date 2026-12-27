@@ -1,4 +1,5 @@
 using System;
+using UPlayGround.Data.EnumType;
 using UnityEngine;
 using UPlayGround.Data.Reward;
 
@@ -48,6 +49,22 @@ namespace UPlayGround.Manager
             IItemService itemService = Svc.Item;
             IPartyService party = Svc.Party;
 
+            if (reward.growthPoints < 0)
+                return RewardGrantResult.InvalidData;
+            if (reward.growthPoints > 0)
+            {
+                if (string.IsNullOrWhiteSpace(reward.growthReceipt)
+                    || reward.growthSource is not ("region" or "personal" or "challenge" or "training"))
+                    return RewardGrantResult.InvalidData;
+                if (party == null)
+                    return RewardGrantResult.ServiceUnavailable;
+                CharacterActorType recipient = ResolveRecipient(reward, party);
+                if (!party.IsCharacterUnlocked(recipient))
+                    return RewardGrantResult.InvalidRecipient;
+                if (party.GetGrowthRewardRoom(recipient, reward.growthSource) < reward.growthPoints)
+                    return RewardGrantResult.CapacityExceeded;
+            }
+
             RewardGrantResult currencyResult = ValidateCurrency(reward.gold, inventory);
             if (currencyResult != RewardGrantResult.Success)
                 return currencyResult;
@@ -68,6 +85,10 @@ namespace UPlayGround.Manager
 
             IInventoryService inventory = Svc.Inventory;
             IPartyService party = Svc.Party;
+
+            if (reward.growthPoints > 0 && !party.TryGrantGrowthReward(
+                    ResolveRecipient(reward, party), reward.growthSource, reward.growthReceipt, reward.growthPoints))
+                return RewardGrantResult.ApplyFailed;
 
             int itemCount = reward.items?.Count ?? 0;
             for (int i = 0; i < itemCount; i++)
@@ -91,6 +112,9 @@ namespace UPlayGround.Manager
             PublishRewardGranted(new RewardGrantReceipt(reward, target));
             return RewardGrantResult.Success;
         }
+
+        private static CharacterActorType ResolveRecipient(RewardData reward, IPartyService party) =>
+            reward.growthTarget != CharacterActorType.None ? reward.growthTarget : party.ActiveCharacterType;
 
         private void PublishRewardGranted(RewardGrantReceipt receipt)
         {

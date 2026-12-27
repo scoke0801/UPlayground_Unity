@@ -30,6 +30,13 @@ namespace UPlayGround.UI
             SetVerticesDirty();
         }
 
+        internal void SetActivePath(bool active)
+        {
+            if (_canFlow == active) return;
+            _canFlow = active;
+            SetVerticesDirty();
+        }
+
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();

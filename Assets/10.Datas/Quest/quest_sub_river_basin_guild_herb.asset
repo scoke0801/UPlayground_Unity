@@ -46,9 +46,13 @@ MonoBehaviour:
     factArgument: 
     supersededByObjectiveIds: []
   reward:
+    growthSource: region
+    growthPoints: 1
     gold: 30
     exp: 0
-    items: []
+    items:
+    - itemId: 100011
+      count: 2
   showInHudOnUpdate: 1
   isRepeatable: 0
   autoComplete: 1

@@ -17,6 +17,115 @@ namespace UPlayGround.Manager
         public CharacterSkillTreeSO GetSkillTree(CharacterActorType type) =>
             _skillProgression.GetTree(type);
 
+        public global::UPlayGround.Data.Actor.Animation.MotionKey GetSkillPreviewKey(CharacterActorType type, string abilityId)
+        {
+            var abilities = GetCharacterDefinition(type)?.abilitySet?.GetRuntimeAbilities();
+            if (abilities != null)
+                foreach (var ability in abilities)
+                    if (ability != null && ability.abilityId == abilityId && ability.variants != null)
+                        foreach (var variant in ability.variants)
+                            if (global::UPlayGround.Ability.UPlayGround.UPlayGroundAbilityPayloadResolver.TryResolve(
+                                    variant, out var key, out var attack) && !attack.isMotionContentPending)
+                                return key;
+            return default;
+        }
+
+        public bool IsTraitEquipped(CharacterActorType type, string nodeId) =>
+            _skillProgression.IsTraitEquipped(type, nodeId);
+
+        public bool TryToggleTrait(CharacterActorType type, string nodeId) =>
+            CanEditGrowth(type) && _skillProgression.TryToggleTrait(type, nodeId);
+
+        private readonly Dictionary<CharacterActorType, GrowthCombatState> _combatGrowth = new();
+
+        public void EndGrowthBattle()
+        {
+            foreach (var state in _combatGrowth.Values) state.EndBattle();
+        }
+
+        public GrowthCombatState GetGrowthCombat(CharacterActorType type)
+        {
+            if (_combatGrowth.TryGetValue(type, out var state)) return state;
+            if (_config == null || GetSkillTree(type) == null) return null;
+            state = new GrowthCombatState(_config.skillPointRule.traits,
+                index => ShowTrait(type, index), index => RecordChallenge(type, index));
+            _combatGrowth.Add(type, state);
+            RefreshTraits(type);
+            return state;
+        }
+
+        private void RefreshTraits(CharacterActorType type)
+        {
+            if (!_combatGrowth.TryGetValue(type, out var runtime)) return;
+            int mask = 0;
+            foreach (string id in _skillProgression.GetState(type).equippedTraits)
+                if (_skillProgression.Trait(type, id) is { } trait) mask |= 1 << trait.trait;
+            runtime.Equip(mask);
+        }
+
+        private void ShowTrait(CharacterActorType type, int index)
+        {
+            if (type != ActiveCharacterType) return;
+            foreach (string id in _skillProgression.GetState(type).equippedTraits)
+                if (_skillProgression.Trait(type, id)?.trait == index)
+                {
+                    float delay = _config.skillPointRule.traits.cooldowns[index];
+                    global::UPlayGround.UI.HUD.Notification.UI_Scene_Notification.ShowSystemMessage(
+                        GetSkillTree(type).FindNode(id).displayNameKey, delay > 0 ? $"다시 사용까지 {delay}초" : "이번 전투에서 사용했습니다");
+                    break;
+                }
+        }
+
+        public GrowthChallenge GetGrowthChallenge(CharacterActorType type, int index) =>
+            _skillProgression.GetGrowthChallenge(type, index);
+
+        private void RecordChallenge(CharacterActorType type, int index)
+        {
+            if (!IsCharacterUnlocked(type) || !_skillProgression.TryAdvanceChallenge(type, index, out var progress)) return;
+            if (!progress.Complete && type != ActiveCharacterType) return;
+            string name = PartyMemberDataSO?.GetName(type);
+            global::UPlayGround.UI.HUD.Notification.UI_Scene_Notification.ShowSystemMessage(
+                $"{name}   {progress.Action}", progress.Complete
+                    ? $"도전 달성   성장 포인트 +{progress.Points}"
+                    : $"전투 도전   {progress.Count} / {progress.Goal}     달성 시 +{progress.Points}점");
+        }
+
+        public int GetNextTrainingLevel(CharacterActorType type)
+        {
+            var rule = _config?.skillPointRule;
+            if (rule?.trainingLevels == null) return 0;
+            int current = GetLevel(type);
+            foreach (var level in rule.trainingLevels)
+                if (level > current && rule.Limit("training", level) > rule.Limit("training", current)) return level;
+            return 0;
+        }
+
+        public int GetGrowthRewardRoom(CharacterActorType type, string source) =>
+            IsCharacterUnlocked(type) ? _skillProgression.GetGrowthRewardRoom(type, source) : 0;
+
+        public bool TryGrantGrowthReward(CharacterActorType type, string source, string receipt, int amount)
+        {
+            if (!IsCharacterUnlocked(type) || !_skillProgression.TryGrantGrowthReward(type, source, receipt, amount))
+                return false;
+            if (source == "region")
+                foreach (var member in _roster)
+                    if (member != type) _skillProgression.TryGrantGrowthReward(member, source, receipt, amount);
+            return true;
+        }
+
+        private void RestoreRegionalRewards(CharacterActorType type)
+        {
+            foreach (var member in _roster)
+            {
+                if (member == type) continue;
+                var grants = _skillProgression.GetState(member)?.bonusPointGrants;
+                if (grants == null) continue;
+                foreach (var grant in grants)
+                    if (grant?.sourceId?.StartsWith("region:", System.StringComparison.Ordinal) == true)
+                        _skillProgression.TryGrantGrowthReward(type, "region", grant.sourceId.Substring(7), grant.amount);
+            }
+        }
+
         public int GetAvailableSkillPoints(CharacterActorType type) =>
             _skillProgression.GetAvailablePoints(type);
 
@@ -32,8 +141,14 @@ namespace UPlayGround.Manager
             out SkillNodeBlockReason reason) =>
             _skillProgression.CanTakeNode(type, nodeId, out reason);
 
+        public SkillPurchasePlan PlanSkillPurchase(CharacterActorType type, string nodeId) =>
+            _skillProgression.PlanPurchase(type, nodeId);
+
+        public bool TryTakeSkillPath(CharacterActorType type, string nodeId, SkillPurchasePlan preview) =>
+            nodeId != null && preview != null && CanEditGrowth(type) && ChangeInvestment(type, nodeId, preview);
+
         public bool TryTakeSkillNode(CharacterActorType type, string nodeId) =>
-            CanEditGrowth(type) && _skillProgression.TryTakeNode(type, nodeId);
+            nodeId != null && CanEditGrowth(type) && ChangeInvestment(type, nodeId);
 
         private bool CanEditGrowth(CharacterActorType type) =>
             IsCharacterUnlocked(type) && ActiveCharacter != null && !ActiveCharacter.IsInCombat;
@@ -117,7 +232,34 @@ namespace UPlayGround.Manager
         }
 
         public bool TryRespecSkillTree(CharacterActorType type) =>
-            CanEditGrowth(type) && _skillProgression.TryRespec(type);
+            CanEditGrowth(type) && ChangeInvestment(type, null);
+
+        private float _beforeGrowthMax;
+        private bool _applyingLevel;
+
+        private bool ChangeInvestment(CharacterActorType type, string nodeId, SkillPurchasePlan preview = null)
+        {
+            _beforeGrowthMax = _player?.GetMaxHealthForCharacter(type) ?? 0f;
+            try
+            {
+                if (nodeId == null) return _skillProgression.TryRespec(type);
+                return preview == null ? _skillProgression.TryTakeNode(type, nodeId)
+                    : _skillProgression.TryTakePath(type, nodeId, preview);
+            }
+            finally { _beforeGrowthMax = 0f; }
+        }
+
+        private void UpdateGrowthLevel(CharacterActorType type, int level)
+        {
+            int old = GetLevel(type);
+            if (old == level) { _levels[type] = level; return; }
+            _skillProgression.GetState(type);
+            _beforeGrowthMax = _player?.GetMaxHealthForCharacter(type) ?? 0f;
+            _applyingLevel = level > old;
+            _levels[type] = level;
+            try { _skillProgression.ReconcileLevel(type); }
+            finally { _applyingLevel = false; _beforeGrowthMax = 0f; }
+        }
 
         public IReadOnlyList<SkillStatModifierEntry> GetSkillStatModifiers(
             CharacterActorType type) =>
@@ -130,7 +272,15 @@ namespace UPlayGround.Manager
             CharacterActorType type,
             string abilityId,
             AbilityScalarKind kind) =>
-            _skillProgression.GetAbilityScalar(type, abilityId, kind);
+            _skillProgression.GetAbilityScalar(type, abilityId, kind) * SkillDamageBonus(type, abilityId, kind);
+
+        private float SkillDamageBonus(CharacterActorType type, string id, AbilityScalarKind kind)
+        {
+            if (kind != AbilityScalarKind.Damage || !_combatGrowth.TryGetValue(type, out var combat)) return 1f;
+            float multiplier = combat.Damage(UnityEngine.Time.time);
+            if (multiplier == 1f) return 1f;
+            return FindPoolIndex(GetCharacterDefinition(type)?.abilitySet, id) >= 0 ? multiplier : 1f;
+        }
 
         /// <summary>
         /// 훈련장 연습용 전체 해금 여부. 스킬트리 진행과 세이브에는 기록하지 않는 일시 상태이며
@@ -177,12 +327,15 @@ namespace UPlayGround.Manager
             _skillProgression.Configure(
                 _config?.characterSkillTrees,
                 _config?.skillPointRule,
-                GetLevel);
+                GetLevel, GetGrowthData);
         }
 
         private void HandleSkillProgressChanged(CharacterActorType type)
         {
-            _player?.RefreshSkillTreeStatsForCharacter(type);
+            RefreshTraits(type);
+            _player?.RefreshSkillTreeStatsForCharacter(type, _beforeGrowthMax, _applyingLevel);
+            if (_beforeGrowthMax > 0f && _companions.TryGetValue(type, out var fieldActor) && fieldActor)
+                fieldActor.RefreshGrowthStats();
             OnSkillProgressChanged?.Invoke(type);
             OnPartyProgressionChanged?.Invoke(type);
         }

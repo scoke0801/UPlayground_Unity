@@ -16,6 +16,22 @@ namespace UPlayGround.UI
                    + $"등급 {Label(posting.grade, "미정")}";
         }
 
+        internal static string Growth(QuestRewardData reward)
+        {
+            string recipient = reward.growthSource switch
+            {
+                "region" => "전원",
+                "training" => "선택 동료",
+                _ when reward.growthTarget != Data.EnumType.CharacterActorType.None =>
+                    UISvc.Party?.PartyMemberDataSO?.GetName(reward.growthTarget) ?? "동료",
+                _ => "조작 중인 동료",
+            };
+            string text = $"{recipient} 성장 포인트 +{reward.growthPoints}";
+            if (reward.alternativeCount > 0)
+                text += $" (한도 도달 시 {Svc.Item?.GetItemData(reward.alternativeItemId)?.itemName} {reward.alternativeCount}개)";
+            return text;
+        }
+
         public static string Reward(QuestSO quest)
         {
             if (quest == null)
@@ -25,6 +41,8 @@ namespace UPlayGround.UI
             var reward = quest.reward;
             if (reward != null)
             {
+                if (reward.growthPoints > 0)
+                    entries.Add(Growth(reward));
                 if (reward.gold > 0)
                     entries.Add($"{reward.gold:N0} 골드");
                 if (reward.exp > 0)

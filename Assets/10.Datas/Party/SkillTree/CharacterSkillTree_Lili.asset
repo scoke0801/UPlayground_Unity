@@ -13,540 +13,809 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_Lili
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 11
-  skillTreeVersion: 2
-  nodeIdMigrations: []
+  skillTreeVersion: 3
+  nodeIdMigrations:
+  - fromVersion: 2
+    oldNodeId: Lili.Survival.FeralStep
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lili.Survival.Step
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lili.Survival.CleanHunt
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lili.Attack.Tempo
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lili.Attack.Pressure
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lili.Special.FeralImpact
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lili.Special.BoneBreaker
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lili.Special.HeavyInstinct
+    newNodeId:
+    remainingRanksNodeId:
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
   - nodeId: Lili.Special.BeastCleave
-    displayNameKey: "\uC57C\uC218 \uAC00\uB974\uAE30"
-    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
-    descriptionKey: "\uB9B4\uB9AC\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
-      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    displayNameKey: "대검 휘두르기"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 0, y: -300}
+    layoutPosition: {x: -315, y: 0}
     effects:
     - rid: 8000000000000001109
   - nodeId: Lili.Special.ApexPredator
-    displayNameKey: "\uCD5C\uC0C1\uC704 \uD3EC\uC2DD\uC790"
-    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
-    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
-      \uC218 \uC788\uB2E4."
+    displayNameKey: "최상위 포식자"
+    categoryName: 기본 기술
+    descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: -105, y: 0}
     effects:
     - rid: 8000000000000001113
-  - nodeId: Lili.Survival.IronBody
-    displayNameKey: "\uC57C\uC131\uC758 \uC721\uCCB4"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 20
-      \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+  - nodeId: Lili.Attack.FourthFang
+    displayNameKey: "네 번째 송곳니"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 4
-    legacyRankLimit: 15
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 0, y: 300}
+    layoutPosition: {x: 105, y: 0}
     effects:
-    - rid: 8000000000000001101
+    - rid: 8000000000000001107
+  - nodeId: Lili.Attack.SeventhFang
+    displayNameKey: "일곱 번째 송곳니"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 315, y: 0}
+    effects:
+    - rid: 8000000000000001108
   - nodeId: Lili.Survival.ChasingBreath
-    displayNameKey: "\uCD94\uACA9\uC758 \uD638\uD761"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
-      6 \uC99D\uAC00\uD55C\uB2E4."
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 3
-    legacyRankLimit: 18
-    requiredNodeIds:
-    - Lili.Survival.IronBody
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 300, y: 360}
+    layoutPosition: {x: -105, y: 180}
     effects:
     - rid: 8000000000000001102
-  - nodeId: Lili.Survival.FeralStep
-    displayNameKey: "\uC57C\uC218\uC758 \uBCF4\uBC95"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
-      8% \uAC10\uC18C\uD55C\uB2E4."
-    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+  - nodeId: Lili.Attack.PredatorsMight
+    displayNameKey: "공격 +0.02"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.02"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 3
-    legacyRankLimit: 5
-    requiredNodeIds:
-    - Lili.Survival.IronBody
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 300, y: 240}
+    layoutPosition: {x: 105, y: 180}
     effects:
-    - rid: 8000000000000001103
-  - nodeId: Lili.Survival.Resolve
-    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
+    - rid: 8000000000000001105
+  - nodeId: Lili.Attack.BloodScent
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
     - Lili.Survival.ChasingBreath
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 360}
+    layoutPosition: {x: -105, y: 360}
     effects:
-    - rid: 8804563990568239322
-  - nodeId: Lili.Survival.Poise
-    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
+    - rid: 8000000000000001106
+  - nodeId: Lili.Survival.IronBody
+    displayNameKey: "최대 체력 +8"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +8"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lili.Survival.FeralStep
+    - Lili.Attack.PredatorsMight
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 240}
+    layoutPosition: {x: 105, y: 360}
+    effects:
+    - rid: 8000000000000001101
+  - nodeId: Lili.Special.MoonArt
+    displayNameKey: "달빛베기"
+    categoryName: 기술
+    descriptionKey: "두 번의 칼질에 힘을 나눠 싣는다."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Attack.BloodScent
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 540}
+    effects:
+    - rid: 8804563990568239330
+  - nodeId: Lili.Trait.Counter
+    displayNameKey: "틈새 베기"
+    categoryName: 전투 특성
+    descriptionKey: "정밀 회피 후 2초 안에 처음 쓰는 강공격의 브레이크 피해가 25% 증가한다."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Survival.IronBody
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 540}
+    effects:
+    - rid: 8700000000000000009
+  - nodeId: Lili.Special.CrossArt
+    displayNameKey: "교차베기"
+    categoryName: 기술
+    descriptionKey: "대검으로 두 번 이어 벤다."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Survival.IronBody
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 540}
+    effects:
+    - rid: 8804563990568239331
+  - nodeId: Lili.Attack.Edge
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Special.MoonArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 720}
+    effects:
+    - rid: 8804563990568239328
+  - nodeId: Lili.Survival.Poise
+    displayNameKey: "방어 +2%p"
+    categoryName: 능력치
+    descriptionKey: "방어 +2%p"
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Trait.Counter
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 720}
     effects:
     - rid: 8804563990568239323
-  - nodeId: Lili.Survival.Recover
-    displayNameKey: "\uACE0\uB978 \uD638\uD761"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 2
+  - nodeId: Lili.Trait.Breathe
+    displayNameKey: "숨 고르기"
+    categoryName: 전투 특성
+    descriptionKey: "스태미나가 30% 이하일 때 기본 공격을 세 번 맞히면 스태미나를 15 회복한다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lili.Survival.Resolve
+    - Lili.Special.CrossArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 360}
+    layoutPosition: {x: 210, y: 720}
+    effects:
+    - rid: 8700000000000000013
+  - nodeId: Lili.Survival.Recover
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Attack.Edge
+    - Lili.Survival.Poise
+    - Lili.Trait.Breathe
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 900}
     effects:
     - rid: 8804563990568239324
-  - nodeId: Lili.Survival.Step
-    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
-    icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
-    cost: 2
-    maxRank: 2
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Survival.Poise
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: 240}
-    effects:
-    - rid: 8804563990568239325
-  - nodeId: Lili.Survival.CleanHunt
-    displayNameKey: "\uD750\uD2B8\uB7EC\uC9C0\uC9C0 \uC54A\uB294 \uC0AC\uB0E5"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uD574\uB85C\uC6B4 \uC0C1\uD0DC\uC5D0\uC11C \uB354 \uBE60\uB974\uAC8C
-      \uD68C\uBCF5\uD55C\uB2E4."
-    icon: {fileID: 21300000, guid: 5c28cd76ad4a09f439e804750a6c26f2, type: 3}
+  - nodeId: Lili.Special.FractureArt
+    displayNameKey: "균열참"
+    categoryName: 기술
+    descriptionKey: "묵직한 일격으로 적의 자세를 무너뜨린다."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 3
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
     - Lili.Survival.Recover
-    - Lili.Survival.Step
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 1200, y: 300}
-    effects:
-    - rid: 8000000000000001104
-  - nodeId: Lili.Attack.PredatorsMight
-    displayNameKey: "\uD3EC\uC2DD\uC790\uC758 \uD798"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 6.5% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 3
-    legacyRankLimit: 20
-    requiredNodeIds: []
-    requiredLevel: 0
-    layoutPosition: {x: 0, y: 0}
-    effects:
-    - rid: 8000000000000001105
-  - nodeId: Lili.Attack.BloodScent
-    displayNameKey: "\uD53C\uC758 \uB0C4\uC0C8"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
-      1% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 3
-    legacyRankLimit: 12
-    requiredNodeIds:
-    - Lili.Attack.PredatorsMight
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: 60}
-    effects:
-    - rid: 8000000000000001106
-  - nodeId: Lili.Attack.FourthFang
-    displayNameKey: "\uB124 \uBC88\uC9F8 \uC1A1\uACF3\uB2C8"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uB124 \uBC88\uC9F8 \uB3D9\uC791\uC774
-      \uC5F4\uB9B0\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Attack.PredatorsMight
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -60}
-    effects:
-    - rid: 8000000000000001107
-  - nodeId: Lili.Attack.Accuracy
-    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Attack.BloodScent
-    requiredLevel: 0
-    layoutPosition: {x: 600, y: 60}
-    effects:
-    - rid: 8804563990568239326
-  - nodeId: Lili.Attack.Tempo
-    displayNameKey: "\uAC00\uC18D"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Attack.FourthFang
-    requiredLevel: 0
-    layoutPosition: {x: 600, y: -60}
-    effects:
-    - rid: 8804563990568239327
-  - nodeId: Lili.Attack.Edge
-    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Attack.Accuracy
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: 60}
-    effects:
-    - rid: 8804563990568239328
-  - nodeId: Lili.Attack.Pressure
-    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 2
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Attack.Tempo
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: -60}
-    effects:
-    - rid: 8804563990568239329
-  - nodeId: Lili.Attack.SeventhFang
-    displayNameKey: "\uC77C\uACF1 \uBC88\uC9F8 \uC1A1\uACF3\uB2C8"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC77C\uACF1 \uBC88\uC9F8
-      \uB3D9\uC791\uAE4C\uC9C0 \uC774\uC5B4 \uAC04\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Attack.Edge
-    - Lili.Attack.Pressure
-    requiredLevel: 0
-    layoutPosition: {x: 1200, y: 0}
-    effects:
-    - rid: 8000000000000001108
-  - nodeId: Lili.Special.MoonArt
-    displayNameKey: "\uB2EC\uBE5B\uBCA0\uAE30"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uB450 \uBC88\uC758 \uCE7C\uC9C8\uC5D0 \uD798\uC744 \uB098\uB220
-      \uC2E3\uB294\uB2E4."
-    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds: []
-    requiredLevel: 0
-    layoutPosition: {x: 0, y: -300}
-    effects:
-    - rid: 8804563990568239330
-  - nodeId: Lili.Special.CrossArt
-    displayNameKey: "\uAD50\uCC28\uBCA0\uAE30"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uB300\uAC80\uC73C\uB85C \uB450 \uBC88 \uC774\uC5B4 \uBCA4\uB2E4."
-    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Special.MoonArt
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -240}
-    effects:
-    - rid: 8804563990568239331
-  - nodeId: Lili.Special.FractureArt
-    displayNameKey: "\uADE0\uC5F4\uCC38"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uBB35\uC9C1\uD55C \uC77C\uACA9\uC73C\uB85C \uC801\uC758 \uC790\uC138\uB97C
-      \uBB34\uB108\uB728\uB9B0\uB2E4."
-    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lili.Special.MoonArt
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -360}
+    layoutPosition: {x: -105, y: 1080}
     effects:
     - rid: 8804563990568239332
   - nodeId: Lili.Special.RuinArt
-    displayNameKey: "\uBD95\uC0B0\uCC38"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uB300\uAC80\uC758 \uBB34\uAC8C\uB97C \uC2E4\uC5B4 \uD55C \uBC88\uC5D0
-      \uD070 \uD53C\uD574\uB97C \uC900\uB2E4."
+    displayNameKey: "붕산참"
+    categoryName: 기술
+    descriptionKey: "대검의 무게를 실어 한 번에 큰 피해를 준다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lili.Special.CrossArt
-    - Lili.Special.FractureArt
+    - Lili.Survival.Recover
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: -240}
+    layoutPosition: {x: 105, y: 1080}
     effects:
     - rid: 8804563990568239333
-  - nodeId: Lili.Special.FeralImpact
-    displayNameKey: "\uC57C\uC131\uC758 \uCDA9\uACA9"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
-      10% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 6
-    legacyRankLimit: 10
-    requiredNodeIds:
-    - Lili.Special.FractureArt
-    requiredLevel: 0
-    layoutPosition: {x: 600, y: -360}
-    effects:
-    - rid: 8000000000000001110
-  - nodeId: Lili.Special.BoneBreaker
-    displayNameKey: "\uBF08\uB97C \uBD80\uC218\uB294 \uD798"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uBE0C\uB808\uC774\uD06C \uD53C\uD574\uAC00
-      \uB7AD\uD06C\uB9C8\uB2E4 12% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 6
-    legacyRankLimit: 10
-    requiredNodeIds:
-    - Lili.Special.RuinArt
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: -240}
-    effects:
-    - rid: 8000000000000001111
-  - nodeId: Lili.Special.HeavyInstinct
-    displayNameKey: "\uAC15\uD0C0 \uBCF8\uB2A5"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uBAA8\uB4E0 \uAC15\uACF5\uACA9\uC758 \uD53C\uD574\uAC00 \uAC15\uD654\uB41C\uB2E4."
-    icon: {fileID: 21300000, guid: 5c40999e41b4fd54c86f957143ee4a19, type: 3}
+  - nodeId: Lili.Attack.Accuracy
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 3
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lili.Special.FeralImpact
+    - Lili.Special.FractureArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -360}
+    layoutPosition: {x: -210, y: 1260}
     effects:
-    - rid: 8000000000000001112
-  - nodeId: Lili.Special.Mastery
-    displayNameKey: "\uC0AC\uB0E5\uC758 \uB2EC"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uB2EC\uBE5B\uBCA0\uAE30 \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9
-      \uB300\uAE30 -4%"
-    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 6
+    - rid: 8804563990568239326
+  - nodeId: Lili.Trait.Break
+    displayNameKey: "무너진 균형"
+    categoryName: 전투 특성
+    descriptionKey: "직접 적을 브레이크 상태로 만들면 4초 동안 일반 기술의 피해가 10% 증가한다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lili.Special.BoneBreaker
-    - Lili.Special.HeavyInstinct
+    - Lili.Special.FractureArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 1200, y: -300}
+    layoutPosition: {x: 0, y: 1260}
+    effects:
+    - rid: 8700000000000000018
+  - nodeId: Lili.Survival.Resolve
+    displayNameKey: "최대 체력 +12"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +12"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 4
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Special.RuinArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1260}
+    effects:
+    - rid: 8804563990568239322
+  - nodeId: Lili.Growth.AttackPower.16
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 4
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Attack.Accuracy
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1440}
+    effects:
+    - rid: 8700000000000000020
+  - nodeId: Lili.Trait.Recover
+    displayNameKey: "다시 일어서기"
+    categoryName: 전투 특성
+    descriptionKey: "공격을 받아 체력이 30% 아래로 떨어지면 5초 동안 받는 피해가 15% 줄어든다."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Trait.Break
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1440}
+    effects:
+    - rid: 8700000000000000021
+  - nodeId: Lili.Growth.MaxStamina.18
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Survival.Resolve
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1440}
+    effects:
+    - rid: 8700000000000000022
+  - nodeId: Lili.Growth.CritRate.19
+    displayNameKey: "치명타 확률 +3%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +3%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Growth.AttackPower.16
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1620}
+    effects:
+    - rid: 8700000000000000023
+  - nodeId: Lili.Special.CrossArt.Damage
+    displayNameKey: "교차베기 강화"
+    categoryName: 기술 강화
+    descriptionKey: "교차베기 피해 +6%"
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Trait.Recover
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lili.Special.CrossArt
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1620}
+    effects:
+    - rid: 8700000000000000024
+  - nodeId: Lili.Trait.Finish
+    displayNameKey: "끝까지 잇기"
+    categoryName: 전투 특성
+    descriptionKey: "약공격을 끝까지 이으면 대기 시간이 가장 많이 남은 일반 기술의 대기 시간이 1초 줄어든다."
+    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Growth.MaxStamina.18
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1620}
+    effects:
+    - rid: 8700000000000000025
+  - nodeId: Lili.Special.Mastery
+    displayNameKey: "달빛베기 숙련"
+    categoryName: 기술 강화
+    descriptionKey: "달빛베기 재사용 시간 -5%"
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Growth.CritRate.19
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lili.Special.MoonArt
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1800}
     effects:
     - rid: 8804563990568239334
+  - nodeId: Lili.Special.FractureArt.Break
+    displayNameKey: "균열참 강화"
+    categoryName: 기술 강화
+    descriptionKey: "균열참 브레이크 피해 +8%"
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Special.CrossArt.Damage
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lili.Special.FractureArt
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1800}
+    effects:
+    - rid: 8700000000000000027
+  - nodeId: Lili.Trait.Guard
+    displayNameKey: "막아낸 기세"
+    categoryName: 전투 특성
+    descriptionKey: "가드에 성공하면 다음 일반 기술의 소모량이 20% 줄어든다."
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Trait.Finish
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1800}
+    effects:
+    - rid: 8700000000000000028
+  - nodeId: Lili.Special.RuinArt.Damage
+    displayNameKey: "붕산참 강화"
+    categoryName: 기술 강화
+    descriptionKey: "붕산참 피해 +6%"
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Special.Mastery
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lili.Special.RuinArt
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1980}
+    effects:
+    - rid: 8700000000000000029
+  - nodeId: Lili.Growth.Defense.26
+    displayNameKey: "방어 +2%p"
+    categoryName: 능력치
+    descriptionKey: "방어 +2%p"
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 7
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Special.FractureArt.Break
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1980}
+    effects:
+    - rid: 8700000000000000030
+  - nodeId: Lili.Growth.AttackPower.27
+    displayNameKey: "공격 +0.04"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.04"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 7
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Trait.Guard
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1980}
+    effects:
+    - rid: 8700000000000000031
+  - nodeId: Lili.Growth.MaxHealth.28
+    displayNameKey: "최대 체력 +15"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +15"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 8
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Special.RuinArt.Damage
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 2160}
+    effects:
+    - rid: 8700000000000000032
+  - nodeId: Lili.Special.MoonArt.Damage
+    displayNameKey: "달빛베기 강화"
+    categoryName: 기술 강화
+    descriptionKey: "달빛베기 피해 +8%"
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 8
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Growth.Defense.26
+    - Lili.Growth.AttackPower.27
+    anyParent: 1
+    additionalRequiredNodeIds:
+    - Lili.Special.MoonArt
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 2160}
+    effects:
+    - rid: 8700000000000000033
+  - nodeId: Lili.Growth.MaxHealth.30
+    displayNameKey: "최대 체력 +12"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +12"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lili.Growth.MaxHealth.28
+    - Lili.Special.MoonArt.Damage
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 2340}
+    effects:
+    - rid: 8700000000000000034
   references:
     version: 2
     RefIds:
-    - rid: 8000000000000001101
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+    - rid: 8000000000000001109
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        attributeId: Vital.MaxHealth
-        operation: 0
-        valuePerRank: 20
+        abilityId: Player.GreatSword.Ability
+        unlockedLabel: "대검 휘두르기"
+        grantedByDefault: 1
+    - rid: 8000000000000001113
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Ultimate
+        unlockedLabel: "최상위 포식자"
+        grantedByDefault: 1
+    - rid: 8000000000000001107
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Heavy.03
+        unlockedLabel: "네 번째 송곳니"
+        grantedByDefault: 1
+    - rid: 8000000000000001108
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Heavy.06
+        unlockedLabel: "일곱 번째 송곳니"
+        grantedByDefault: 1
     - rid: 8000000000000001102
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Resource.MaxStamina
         operation: 0
-        valuePerRank: 6
-    - rid: 8000000000000001103
-      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        reductionPerRank: 0.08
-    - rid: 8000000000000001104
-      type: {class: PassiveGrantEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        passive: {fileID: 11402010, guid: e5500000000000000000000000000001, type: 2}
+        valuePerRank: 5
     - rid: 8000000000000001105
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Combat.AttackPower
-        operation: 1
-        valuePerRank: 0.065
+        operation: 0
+        valuePerRank: 0.02
     - rid: 8000000000000001106
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Combat.CritRate
         operation: 0
-        valuePerRank: 0.01
-    - rid: 8000000000000001107
+        valuePerRank: 0.02
+    - rid: 8000000000000001101
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 8
+    - rid: 8804563990568239330
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Heavy.03
-        unlockedLabel: "\uB124 \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        abilityId: Player.GreatSword.Moon
+        unlockedLabel: "달빛베기"
         grantedByDefault: 0
-    - rid: 8000000000000001108
+    - rid: 8700000000000000009
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 0
+    - rid: 8804563990568239331
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Heavy.06
-        unlockedLabel: "\uC77C\uACF1 \uBC88\uC9F8 \uAC15\uACF5\uACA9"
+        abilityId: Player.GreatSword.Cross
+        unlockedLabel: "교차베기"
         grantedByDefault: 0
-    - rid: 8000000000000001109
+    - rid: 8804563990568239328
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.03
+    - rid: 8804563990568239323
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000013
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 2
+    - rid: 8804563990568239324
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 5
+    - rid: 8804563990568239332
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ability
-        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
-        grantedByDefault: 1
-    - rid: 8000000000000001110
-      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Ability
-        kind: 0
-        operation: 1
-        valuePerRank: 0.1
-    - rid: 8000000000000001111
-      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Ability
-        kind: 1
-        operation: 1
-        valuePerRank: 0.12
-    - rid: 8000000000000001112
-      type: {class: PassiveGrantEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        passive: {fileID: 11402002, guid: e5500000000000000000000000000001, type: 2}
-    - rid: 8000000000000001113
+        abilityId: Player.GreatSword.Fracture
+        unlockedLabel: "균열참"
+        grantedByDefault: 0
+    - rid: 8804563990568239333
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ultimate
-        unlockedLabel: "\uAD81\uADF9\uAE30"
-        grantedByDefault: 1
+        abilityId: Player.GreatSword.Ruin
+        unlockedLabel: "붕산참"
+        grantedByDefault: 0
+    - rid: 8804563990568239326
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000018
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 4
     - rid: 8804563990568239322
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Vital.MaxHealth
         operation: 0
         valuePerRank: 12
-    - rid: 8804563990568239323
+    - rid: 8700000000000000020
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        attributeId: Combat.Defense
+        attributeId: Combat.AttackPower
         operation: 0
-        valuePerRank: 0.015
-    - rid: 8804563990568239324
+        valuePerRank: 0.03
+    - rid: 8700000000000000021
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 5
+    - rid: 8700000000000000022
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Resource.MaxStamina
         operation: 0
-        valuePerRank: 3
-    - rid: 8804563990568239325
-      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        reductionPerRank: 0.03
-    - rid: 8804563990568239326
+        valuePerRank: 5
+    - rid: 8700000000000000023
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Combat.CritRate
         operation: 0
-        valuePerRank: 0.006
-    - rid: 8804563990568239327
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackSpeed
-        operation: 0
-        valuePerRank: 0.01
-    - rid: 8804563990568239328
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackPower
-        operation: 1
-        valuePerRank: 0.02
-    - rid: 8804563990568239329
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackSpeed
-        operation: 0
-        valuePerRank: 0.015
-    - rid: 8804563990568239330
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Moon
-        unlockedLabel: "\uB2EC\uBE5B\uBCA0\uAE30"
-        grantedByDefault: 0
-    - rid: 8804563990568239331
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+        valuePerRank: 0.03
+    - rid: 8700000000000000024
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.GreatSword.Cross
-        unlockedLabel: "\uAD50\uCC28\uBCA0\uAE30"
-        grantedByDefault: 0
-    - rid: 8804563990568239332
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+        kind: 0
+        operation: 1
+        valuePerRank: 0.06
+    - rid: 8700000000000000025
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Fracture
-        unlockedLabel: "\uADE0\uC5F4\uCC38"
-        grantedByDefault: 0
-    - rid: 8804563990568239333
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.GreatSword.Ruin
-        unlockedLabel: "\uBD95\uC0B0\uCC38"
-        grantedByDefault: 0
+        trait: 1
     - rid: 8804563990568239334
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.GreatSword.Moon
         kind: 2
         operation: 1
-        valuePerRank: -0.04
+        valuePerRank: -0.05
+    - rid: 8700000000000000027
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Fracture
+        kind: 1
+        operation: 1
+        valuePerRank: 0.08
+    - rid: 8700000000000000028
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 3
+    - rid: 8700000000000000029
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Ruin
+        kind: 0
+        operation: 1
+        valuePerRank: 0.06
+    - rid: 8700000000000000030
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000031
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.04
+    - rid: 8700000000000000032
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 15
+    - rid: 8700000000000000033
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Moon
+        kind: 0
+        operation: 1
+        valuePerRank: 0.08
+    - rid: 8700000000000000034
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12

@@ -7,7 +7,7 @@ using UPlayGround.Data.Sound;
 namespace UPlayGround.Manager.Combat
 {
     /// <summary>
-    /// 레벨업 순간의 연출과 획득한 스킬 포인트 안내를 담당한다.
+    /// 레벨업 순간의 연출과 획득한 성장 포인트 안내를 담당한다.
     /// PartyManager.OnLevelUp을 구독하며, 활성 캐릭터만 전신 연출을 재생한다.
     /// 포스트프로세스/타임스케일 슬로우는 사용하지 않는다(전투 흐름 유지).
     /// </summary>
@@ -97,6 +97,13 @@ namespace UPlayGround.Manager.Combat
             string label = grantedSkillPoints > 0
                 ? $"레벨 {level}\n스킬 포인트 +{grantedSkillPoints}"
                 : $"레벨 {level}";
+            var growth = pm.GetGrowthData(pm.ActiveCharacterType);
+            int points = pm.GetSkillPointsGrantedAtLevel(level);
+            if (growth != null && points > 0 && grantedSkillPoints > 0)
+            {
+                int steps = grantedSkillPoints / points;
+                label += $"\n체력 +{steps * growth.healthPerLevel:0.##}  공격 +{steps * growth.attackPerLevel:0.###}";
+            }
             UIManager.Instance?.ShowDamageFloaterLabel(
                 basePos + Vector3.up * HeadOffsetY,
                 label,

@@ -13,581 +13,835 @@ MonoBehaviour:
   m_Name: CharacterSkillTree_Lian
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 4
-  skillTreeVersion: 2
-  nodeIdMigrations: []
+  skillTreeVersion: 3
+  nodeIdMigrations:
+  - fromVersion: 2
+    oldNodeId: Lian.Survival.Whipstep
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lian.Survival.Step
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lian.Survival.UntouchableCircle
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lian.Attack.DanceTempo
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lian.Attack.Tempo
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lian.Attack.Pressure
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lian.Special.WideLash
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lian.Special.RapidBind
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Lian.Special.Mastery
+    newNodeId:
+    remainingRanksNodeId:
   initiallyUnlockedLightComboCount: 6
   initiallyUnlockedHeavyComboCount: 2
   nodes:
   - nodeId: Lian.Attack.FourthCircle
-    displayNameKey: "\uB124 \uBC88\uC9F8 \uC6D0\uBB34"
-    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
-    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uC5D0 \uB124 \uBC88\uC9F8 \uB3D9\uC791\uC774
-      \uC5F4\uB9B0\uB2E4."
+    displayNameKey: "네 번째 원무"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
     icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 300, y: -60}
+    layoutPosition: {x: -420, y: 0}
     effects:
     - rid: 8000000000000000407
   - nodeId: Lian.Attack.SixthCircle
-    displayNameKey: "\uC5EC\uC12F \uACB9\uC758 \uC6D0"
-    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
-    descriptionKey: "\uC57D\uACF5\uACA9 \uC5F0\uACC4\uB97C \uC5EC\uC12F \uBC88\uC9F8
-      \uB3D9\uC791\uAE4C\uC9C0 \uC774\uC5B4 \uAC04\uB2E4."
+    displayNameKey: "여섯 겹의 원"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
     icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: -60}
+    layoutPosition: {x: -210, y: 0}
     effects:
     - rid: 8000000000000000408
   - nodeId: Lian.Special.BindingArt
-    displayNameKey: "\uACB0\uBC15\uC220"
-    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
-    descriptionKey: "\uB9AC\uC548\uC758 \uC804\uC6A9 \uAE30\uC220\uC744 \uC0AC\uC6A9\uD560
-      \uC218 \uC788\uAC8C \uB41C\uB2E4."
+    displayNameKey: "채찍 휘두르기"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 0, y: -300}
+    layoutPosition: {x: 0, y: 0}
     effects:
     - rid: 8000000000000000410
   - nodeId: Lian.Special.ThousandKnots
-    displayNameKey: "\uCC9C \uACB9\uC758 \uB9E4\uB4ED"
-    categoryName: "\uAE30\uBCF8 \uAE30\uC220"
-    descriptionKey: "\uAC8C\uC774\uC9C0\uAC00 \uAC00\uB4DD \uCC28\uBA74 \uC0AC\uC6A9\uD560
-      \uC218 \uC788\uB2E4."
+    displayNameKey: "천 겹의 매듭"
+    categoryName: 기본 기술
+    descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -300}
+    layoutPosition: {x: 210, y: 0}
     effects:
     - rid: 8000000000000000413
+  - nodeId: Lian.Attack.CrushingReturn
+    displayNameKey: "되감는 파쇄"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 420, y: 0}
+    effects:
+    - rid: 8000000000000000409
   - nodeId: Lian.Survival.CoilingBreath
-    displayNameKey: "\uD718\uAC10\uB294 \uD638\uD761"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
-      5 \uC99D\uAC00\uD55C\uB2E4."
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
     icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 4
-    legacyRankLimit: 18
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 0, y: 300}
+    layoutPosition: {x: -105, y: 180}
     effects:
     - rid: 8000000000000000401
-  - nodeId: Lian.Survival.FlexibleGuard
-    displayNameKey: "\uC720\uC5F0\uD55C \uBC29\uC5B4"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uBC29\uC5B4\uB825\uC774 \uB7AD\uD06C\uB9C8\uB2E4 2% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+  - nodeId: Lian.Attack.Edge
+    displayNameKey: "공격 +0.02"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.02"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 3
-    legacyRankLimit: 12
-    requiredNodeIds:
-    - Lian.Survival.CoilingBreath
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 300, y: 360}
+    layoutPosition: {x: 105, y: 180}
     effects:
-    - rid: 8000000000000000402
-  - nodeId: Lian.Survival.Whipstep
-    displayNameKey: "\uCC44\uCC0D\uAC78\uC74C"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
-      8% \uAC10\uC18C\uD55C\uB2E4."
-    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    - rid: 8804563990568239313
+  - nodeId: Lian.Attack.RazorLoop
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
-    maxRank: 3
-    legacyRankLimit: 5
-    requiredNodeIds:
-    - Lian.Survival.CoilingBreath
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: 240}
-    effects:
-    - rid: 8000000000000000403
-  - nodeId: Lian.Survival.Resolve
-    displayNameKey: "\uAD73\uC740 \uACB0\uC758"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uCCB4\uB825\uC774 12 \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lian.Survival.FlexibleGuard
+    - Lian.Survival.CoilingBreath
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 360}
+    layoutPosition: {x: -105, y: 360}
+    effects:
+    - rid: 8000000000000000406
+  - nodeId: Lian.Survival.Resolve
+    displayNameKey: "최대 체력 +8"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +8"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Attack.Edge
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 360}
     effects:
     - rid: 8804563990568239307
-  - nodeId: Lian.Survival.Poise
-    displayNameKey: "\uADE0\uD615 \uC7A1\uAE30"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uBC29\uC5B4\uB825\uC774 0.015 \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+  - nodeId: Lian.Special.SnareArt
+    displayNameKey: "휘감기"
+    categoryName: 기술
+    descriptionKey: "채찍으로 적을 휘감아 끌어당긴다."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 2
-    maxRank: 3
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lian.Survival.Whipstep
+    - Lian.Attack.RazorLoop
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: 240}
+    layoutPosition: {x: -210, y: 540}
     effects:
-    - rid: 8804563990568239308
-  - nodeId: Lian.Survival.Recover
-    displayNameKey: "\uACE0\uB978 \uD638\uD761"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uCD5C\uB300 \uC2A4\uD0DC\uBBF8\uB098\uAC00 3 \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 2
+    - rid: 8804563990568239316
+  - nodeId: Lian.Trait.Finish
+    displayNameKey: "끝까지 잇기"
+    categoryName: 전투 특성
+    descriptionKey: "약공격을 끝까지 이으면 대기 시간이 가장 많이 남은 일반 기술의 대기 시간이 1초 줄어든다."
+    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
     - Lian.Survival.Resolve
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 360}
+    layoutPosition: {x: 0, y: 540}
     effects:
-    - rid: 8804563990568239309
-  - nodeId: Lian.Survival.Step
-    displayNameKey: "\uAC00\uBCBC\uC6B4 \uBC1C\uB180\uB9BC"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uD68C\uD53C \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00 3% \uAC10\uC18C\uD55C\uB2E4."
-    icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
+    - rid: 8700000000000000010
+  - nodeId: Lian.Special.LashArt
+    displayNameKey: "삼연채"
+    categoryName: 기술
+    descriptionKey: "채찍을 세 번 연달아 휘두른다."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 2
-    maxRank: 2
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lian.Survival.Poise
+    - Lian.Survival.Resolve
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: 240}
+    layoutPosition: {x: 210, y: 540}
     effects:
-    - rid: 8804563990568239310
-  - nodeId: Lian.Survival.UntouchableCircle
-    displayNameKey: "\uB2FF\uC9C0 \uC54A\uB294 \uC6D0\uBB34"
-    categoryName: "\uC0DD\uC874\uACFC \uD68C\uD53C"
-    descriptionKey: "\uC644\uBCBD\uD55C \uD68C\uD53C \uB4A4 \uC7A0\uC2DC \uACF5\uACA9\uB825\uC774
-      \uAC15\uD654\uB41C\uB2E4."
-    icon: {fileID: 21300000, guid: 395ad8500fa9af9409a8e41069e5985d, type: 3}
+    - rid: 8804563990568239317
+  - nodeId: Lian.Growth.AttackPower.7
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Special.SnareArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 720}
+    effects:
+    - rid: 8700000000000000012
+  - nodeId: Lian.Survival.FlexibleGuard
+    displayNameKey: "방어 +2%p"
+    categoryName: 능력치
+    descriptionKey: "방어 +2%p"
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Trait.Finish
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 720}
+    effects:
+    - rid: 8000000000000000402
+  - nodeId: Lian.Trait.Breathe
+    displayNameKey: "숨 고르기"
+    categoryName: 전투 특성
+    descriptionKey: "스태미나가 30% 이하일 때 기본 공격을 세 번 맞히면 스태미나를 15 회복한다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Special.LashArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 720}
+    effects:
+    - rid: 8700000000000000014
+  - nodeId: Lian.Survival.Recover
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Growth.AttackPower.7
+    - Lian.Survival.FlexibleGuard
+    - Lian.Trait.Breathe
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 900}
+    effects:
+    - rid: 8804563990568239309
+  - nodeId: Lian.Special.ThornArt
+    displayNameKey: "가시비"
+    categoryName: 기술
+    descriptionKey: "다섯 번 몰아쳐 적의 자세를 무너뜨린다."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 3
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
     - Lian.Survival.Recover
-    - Lian.Survival.Step
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 1200, y: 300}
-    effects:
-    - rid: 8000000000000000404
-  - nodeId: Lian.Attack.DanceTempo
-    displayNameKey: "\uC6D0\uBB34\uC758 \uBC15\uC790"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 \uB7AD\uD06C\uB9C8\uB2E4 3%
-      \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 3
-    legacyRankLimit: 18
-    requiredNodeIds: []
-    requiredLevel: 0
-    layoutPosition: {x: 0, y: 0}
-    effects:
-    - rid: 8000000000000000405
-  - nodeId: Lian.Attack.RazorLoop
-    displayNameKey: "\uB0A0 \uC120 \uACE0\uB9AC"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 \uB7AD\uD06C\uB9C8\uB2E4
-      1% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 3
-    legacyRankLimit: 15
-    requiredNodeIds:
-    - Lian.Attack.DanceTempo
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: 60}
-    effects:
-    - rid: 8000000000000000406
-  - nodeId: Lian.Attack.Accuracy
-    displayNameKey: "\uC57D\uC810 \uD3EC\uCC29"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.6%p \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lian.Attack.DanceTempo
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -60}
-    effects:
-    - rid: 8804563990568239311
-  - nodeId: Lian.Attack.Tempo
-    displayNameKey: "\uAC00\uC18D"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 3
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lian.Attack.RazorLoop
-    requiredLevel: 0
-    layoutPosition: {x: 600, y: 60}
-    effects:
-    - rid: 8804563990568239312
-  - nodeId: Lian.Attack.Edge
-    displayNameKey: "\uB0A0 \uC120 \uAE30\uC138"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9\uB825\uC774 2% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 2
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lian.Attack.Accuracy
-    requiredLevel: 0
-    layoutPosition: {x: 600, y: -60}
-    effects:
-    - rid: 8804563990568239313
-  - nodeId: Lian.Attack.Pressure
-    displayNameKey: "\uBAB0\uC544\uCE58\uAE30"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uACF5\uACA9 \uC18D\uB3C4\uAC00 1.5% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 2
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lian.Attack.Tempo
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: 60}
-    effects:
-    - rid: 8804563990568239314
-  - nodeId: Lian.Attack.Focus
-    displayNameKey: "\uC815\uBC00\uD55C \uC77C\uACA9"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uCE58\uBA85\uD0C0 \uD655\uB960\uC774 0.8%p \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300014, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 2
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lian.Attack.Edge
-    requiredLevel: 0
-    layoutPosition: {x: 900, y: -60}
-    effects:
-    - rid: 8804563990568239315
-  - nodeId: Lian.Attack.CrushingReturn
-    displayNameKey: "\uB418\uAC10\uB294 \uD30C\uC1C4"
-    categoryName: "\uACF5\uACA9\uACFC \uC5F0\uACC4"
-    descriptionKey: "\uAC15\uACF5\uACA9 \uC5F0\uACC4\uC758 \uB2E4\uC12F \uBC88\uC9F8
-      \uB9C8\uBB34\uB9AC \uB3D9\uC791\uC774 \uC5F4\uB9B0\uB2E4."
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 3
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lian.Attack.Pressure
-    - Lian.Attack.Focus
-    requiredLevel: 0
-    layoutPosition: {x: 1200, y: 0}
-    effects:
-    - rid: 8000000000000000409
-  - nodeId: Lian.Special.SnareArt
-    displayNameKey: "\uD718\uAC10\uAE30"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uCC44\uCC0D\uC73C\uB85C \uC801\uC744 \uD718\uAC10\uC544 \uB04C\uC5B4\uB2F9\uAE34\uB2E4."
-    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds: []
-    requiredLevel: 0
-    layoutPosition: {x: 0, y: -300}
-    effects:
-    - rid: 8804563990568239316
-  - nodeId: Lian.Special.LashArt
-    displayNameKey: "\uC0BC\uC5F0\uCC44"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uCC44\uCC0D\uC744 \uC138 \uBC88 \uC5F0\uB2EC\uC544 \uD718\uB450\uB978\uB2E4."
-    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lian.Special.SnareArt
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -240}
-    effects:
-    - rid: 8804563990568239317
-  - nodeId: Lian.Special.ThornArt
-    displayNameKey: "\uAC00\uC2DC\uBE44"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uB2E4\uC12F \uBC88 \uBAB0\uC544\uCCD0 \uC801\uC758 \uC790\uC138\uB97C
-      \uBB34\uB108\uB728\uB9B0\uB2E4."
-    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
-    cost: 1
-    maxRank: 1
-    legacyRankLimit: 0
-    requiredNodeIds:
-    - Lian.Special.SnareArt
-    requiredLevel: 0
-    layoutPosition: {x: 300, y: -360}
+    layoutPosition: {x: -105, y: 1080}
     effects:
     - rid: 8804563990568239318
   - nodeId: Lian.Special.TempestArt
-    displayNameKey: "\uD3ED\uD48D\uCC44"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uC26C\uC9C0 \uC54A\uACE0 \uC5EC\uC12F \uBC88 \uB0B4\uB9AC\uCCD0
-      \uD070 \uD53C\uD574\uB97C \uC900\uB2E4."
+    displayNameKey: "폭풍채"
+    categoryName: 기술
+    descriptionKey: "쉬지 않고 여섯 번 내리쳐 큰 피해를 준다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lian.Special.LashArt
-    - Lian.Special.ThornArt
+    - Lian.Survival.Recover
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: -240}
+    layoutPosition: {x: 105, y: 1080}
     effects:
     - rid: 8804563990568239319
-  - nodeId: Lian.Special.WideLash
-    displayNameKey: "\uB113\uAC8C \uD718\uAC10\uAE30"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uD53C\uD574\uAC00 \uB7AD\uD06C\uB9C8\uB2E4
-      9% \uC99D\uAC00\uD55C\uB2E4."
-    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 6
-    legacyRankLimit: 10
+  - nodeId: Lian.Attack.Accuracy
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
     - Lian.Special.ThornArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 600, y: -360}
+    layoutPosition: {x: -210, y: 1260}
     effects:
-    - rid: 8000000000000000411
-  - nodeId: Lian.Special.RapidBind
-    displayNameKey: "\uC7AC\uBE60\uB978 \uACB0\uBC15"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uC804\uC6A9 \uAE30\uC220\uC758 \uC7AC\uC0AC\uC6A9 \uB300\uAE30\uAC00
-      \uB7AD\uD06C\uB9C8\uB2E4 4% \uAC10\uC18C\uD55C\uB2E4."
-    icon: {fileID: 21300022, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 6
-    legacyRankLimit: 10
+    - rid: 8804563990568239311
+  - nodeId: Lian.Trait.Counter
+    displayNameKey: "틈새 베기"
+    categoryName: 전투 특성
+    descriptionKey: "정밀 회피 후 2초 안에 처음 쓰는 강공격의 브레이크 피해가 25% 증가한다."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Special.ThornArt
+    - Lian.Special.TempestArt
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1260}
+    effects:
+    - rid: 8700000000000000019
+  - nodeId: Lian.Growth.MaxHealth.15
+    displayNameKey: "최대 체력 +12"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +12"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 4
+    maxRank: 1
+    legacyRankLimit: 0
     requiredNodeIds:
     - Lian.Special.TempestArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -240}
+    layoutPosition: {x: 210, y: 1260}
     effects:
-    - rid: 8000000000000000412
-  - nodeId: Lian.Special.Rhythm
-    displayNameKey: "\uB418\uCC3E\uC740 \uD750\uB984"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uD718\uAC10\uAE30 \xB7 \uC2A4\uD0AC \uC7AC\uC0AC\uC6A9 \uB300\uAE30
-      -3%"
-    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 1
-    maxRank: 5
+    - rid: 8700000000000000020
+  - nodeId: Lian.Growth.AttackPower.16
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 4
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lian.Special.WideLash
+    - Lian.Attack.Accuracy
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 900, y: -360}
+    layoutPosition: {x: -210, y: 1440}
+    effects:
+    - rid: 8700000000000000021
+  - nodeId: Lian.Trait.Break
+    displayNameKey: "무너진 균형"
+    categoryName: 전투 특성
+    descriptionKey: "직접 적을 브레이크 상태로 만들면 4초 동안 일반 기술의 피해가 10% 증가한다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Trait.Counter
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1440}
+    effects:
+    - rid: 8700000000000000022
+  - nodeId: Lian.Growth.MaxStamina.18
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Growth.MaxHealth.15
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1440}
+    effects:
+    - rid: 8700000000000000023
+  - nodeId: Lian.Attack.Focus
+    displayNameKey: "치명타 확률 +3%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +3%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Growth.AttackPower.16
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1620}
+    effects:
+    - rid: 8804563990568239315
+  - nodeId: Lian.Special.Rhythm
+    displayNameKey: "휘감기 숙련"
+    categoryName: 기술 강화
+    descriptionKey: "휘감기 재사용 시간 -5%"
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Trait.Break
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lian.Special.SnareArt
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1620}
     effects:
     - rid: 8804563990568239320
-  - nodeId: Lian.Special.Mastery
-    displayNameKey: "\uAC00\uC2DC \uACE0\uB9AC"
-    categoryName: "\uC804\uC6A9 \uAE30\uC220"
-    descriptionKey: "\uD3ED\uD48D\uCC44 \xB7 \uC2A4\uD0AC \uD53C\uD574 +8%"
-    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
-    cost: 2
-    maxRank: 5
+  - nodeId: Lian.Trait.Recover
+    displayNameKey: "다시 일어서기"
+    categoryName: 전투 특성
+    descriptionKey: "공격을 받아 체력이 30% 아래로 떨어지면 5초 동안 받는 피해가 15% 줄어든다."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
     legacyRankLimit: 0
     requiredNodeIds:
-    - Lian.Special.RapidBind
-    - Lian.Special.Rhythm
+    - Lian.Growth.MaxStamina.18
+    anyParent: 0
+    additionalRequiredNodeIds: []
     requiredLevel: 0
-    layoutPosition: {x: 1200, y: -300}
+    layoutPosition: {x: 210, y: 1620}
     effects:
-    - rid: 8804563990568239321
+    - rid: 8700000000000000026
+  - nodeId: Lian.Special.LashArt.Damage
+    displayNameKey: "삼연채 강화"
+    categoryName: 기술 강화
+    descriptionKey: "삼연채 피해 +6%"
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Attack.Focus
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lian.Special.LashArt
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1800}
+    effects:
+    - rid: 8700000000000000027
+  - nodeId: Lian.Special.ThornArt.Break
+    displayNameKey: "가시비 강화"
+    categoryName: 기술 강화
+    descriptionKey: "가시비 브레이크 피해 +8%"
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Special.Rhythm
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lian.Special.ThornArt
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1800}
+    effects:
+    - rid: 8700000000000000028
+  - nodeId: Lian.Trait.Guard
+    displayNameKey: "막아낸 기세"
+    categoryName: 전투 특성
+    descriptionKey: "가드에 성공하면 다음 일반 기술의 소모량이 20% 줄어든다."
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Trait.Recover
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1800}
+    effects:
+    - rid: 8700000000000000029
+  - nodeId: Lian.Special.TempestArt.Cooldown
+    displayNameKey: "폭풍채 숙련"
+    categoryName: 기술 강화
+    descriptionKey: "폭풍채 재사용 시간 -5%"
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Special.LashArt.Damage
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lian.Special.TempestArt
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1980}
+    effects:
+    - rid: 8700000000000000030
+  - nodeId: Lian.Survival.Poise
+    displayNameKey: "방어 +2%p"
+    categoryName: 능력치
+    descriptionKey: "방어 +2%p"
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 7
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Special.ThornArt.Break
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1980}
+    effects:
+    - rid: 8804563990568239308
+  - nodeId: Lian.Growth.AttackPower.27
+    displayNameKey: "공격 +0.04"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.04"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 7
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Trait.Guard
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1980}
+    effects:
+    - rid: 8700000000000000032
+  - nodeId: Lian.Growth.MaxHealth.28
+    displayNameKey: "최대 체력 +15"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +15"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 8
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Special.TempestArt.Cooldown
+    - Lian.Survival.Poise
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 2160}
+    effects:
+    - rid: 8700000000000000033
+  - nodeId: Lian.Special.ThornArt.Damage
+    displayNameKey: "가시비 강화"
+    categoryName: 기술 강화
+    descriptionKey: "가시비 피해 +8%"
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 8
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Growth.AttackPower.27
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Lian.Special.ThornArt
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 2160}
+    effects:
+    - rid: 8700000000000000034
+  - nodeId: Lian.Growth.MaxHealth.30
+    displayNameKey: "최대 체력 +12"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +12"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Lian.Growth.MaxHealth.28
+    - Lian.Special.ThornArt.Damage
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 2340}
+    effects:
+    - rid: 8700000000000000035
   references:
     version: 2
     RefIds:
+    - rid: 8000000000000000407
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Light.03
+        unlockedLabel: "네 번째 원무"
+        grantedByDefault: 1
+    - rid: 8000000000000000408
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Light.05
+        unlockedLabel: "여섯 겹의 원"
+        grantedByDefault: 1
+    - rid: 8000000000000000410
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Ability
+        unlockedLabel: "채찍 휘두르기"
+        grantedByDefault: 1
+    - rid: 8000000000000000413
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Ultimate
+        unlockedLabel: "천 겹의 매듭"
+        grantedByDefault: 1
+    - rid: 8000000000000000409
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Heavy.04
+        unlockedLabel: "되감는 파쇄"
+        grantedByDefault: 1
     - rid: 8000000000000000401
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Resource.MaxStamina
         operation: 0
         valuePerRank: 5
+    - rid: 8804563990568239313
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8000000000000000406
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8804563990568239307
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 8
+    - rid: 8804563990568239316
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Snare
+        unlockedLabel: "휘감기"
+        grantedByDefault: 0
+    - rid: 8700000000000000010
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 1
+    - rid: 8804563990568239317
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Lash
+        unlockedLabel: "삼연채"
+        grantedByDefault: 0
+    - rid: 8700000000000000012
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.03
     - rid: 8000000000000000402
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Combat.Defense
         operation: 0
         valuePerRank: 0.02
-    - rid: 8000000000000000403
-      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+    - rid: 8700000000000000014
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        reductionPerRank: 0.08
-    - rid: 8000000000000000404
-      type: {class: PassiveGrantEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        passive: {fileID: 11402012, guid: e5500000000000000000000000000001, type: 2}
-    - rid: 8000000000000000405
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackSpeed
-        operation: 0
-        valuePerRank: 0.03
-    - rid: 8000000000000000406
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.CritRate
-        operation: 0
-        valuePerRank: 0.01
-    - rid: 8000000000000000407
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Light.03
-        unlockedLabel: "\uB124 \uBC88\uC9F8 \uC57D\uACF5\uACA9"
-        grantedByDefault: 1
-    - rid: 8000000000000000408
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Light.05
-        unlockedLabel: "\uC5EC\uC12F \uBC88\uC9F8 \uC57D\uACF5\uACA9"
-        grantedByDefault: 1
-    - rid: 8000000000000000409
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Heavy.04
-        unlockedLabel: "\uAC15\uACF5\uACA9 \uB9C8\uBB34\uB9AC"
-        grantedByDefault: 0
-    - rid: 8000000000000000410
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Ability
-        unlockedLabel: "\uC804\uC6A9 \uAE30\uC220"
-        grantedByDefault: 1
-    - rid: 8000000000000000411
-      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Ability
-        kind: 0
-        operation: 1
-        valuePerRank: 0.09
-    - rid: 8000000000000000412
-      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Ability
-        kind: 2
-        operation: 1
-        valuePerRank: -0.04
-    - rid: 8000000000000000413
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Ultimate
-        unlockedLabel: "\uAD81\uADF9\uAE30"
-        grantedByDefault: 1
-    - rid: 8804563990568239307
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Vital.MaxHealth
-        operation: 0
-        valuePerRank: 12
-    - rid: 8804563990568239308
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.Defense
-        operation: 0
-        valuePerRank: 0.015
+        trait: 2
     - rid: 8804563990568239309
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         attributeId: Resource.MaxStamina
         operation: 0
-        valuePerRank: 3
-    - rid: 8804563990568239310
-      type: {class: DodgeCooldownEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        reductionPerRank: 0.03
-    - rid: 8804563990568239311
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.CritRate
-        operation: 0
-        valuePerRank: 0.006
-    - rid: 8804563990568239312
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackSpeed
-        operation: 0
-        valuePerRank: 0.01
-    - rid: 8804563990568239313
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackPower
-        operation: 1
-        valuePerRank: 0.02
-    - rid: 8804563990568239314
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.AttackSpeed
-        operation: 0
-        valuePerRank: 0.015
-    - rid: 8804563990568239315
-      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        attributeId: Combat.CritRate
-        operation: 0
-        valuePerRank: 0.008
-    - rid: 8804563990568239316
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Snare
-        unlockedLabel: "\uD718\uAC10\uAE30"
-        grantedByDefault: 0
-    - rid: 8804563990568239317
-      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
-      data:
-        abilityId: Player.Whip.Lash
-        unlockedLabel: "\uC0BC\uC5F0\uCC44"
-        grantedByDefault: 0
+        valuePerRank: 5
     - rid: 8804563990568239318
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Whip.Thorn
-        unlockedLabel: "\uAC00\uC2DC\uBE44"
+        unlockedLabel: "가시비"
         grantedByDefault: 0
     - rid: 8804563990568239319
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Whip.Tempest
-        unlockedLabel: "\uD3ED\uD48D\uCC44"
+        unlockedLabel: "폭풍채"
         grantedByDefault: 0
+    - rid: 8804563990568239311
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000019
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 0
+    - rid: 8700000000000000020
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8700000000000000021
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.03
+    - rid: 8700000000000000022
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 4
+    - rid: 8700000000000000023
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 5
+    - rid: 8804563990568239315
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.03
     - rid: 8804563990568239320
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Whip.Snare
         kind: 2
         operation: 1
-        valuePerRank: -0.03
-    - rid: 8804563990568239321
+        valuePerRank: -0.05
+    - rid: 8700000000000000026
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 5
+    - rid: 8700000000000000027
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Lash
+        kind: 0
+        operation: 1
+        valuePerRank: 0.06
+    - rid: 8700000000000000028
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Thorn
+        kind: 1
+        operation: 1
+        valuePerRank: 0.08
+    - rid: 8700000000000000029
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 3
+    - rid: 8700000000000000030
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Whip.Tempest
+        kind: 2
+        operation: 1
+        valuePerRank: -0.05
+    - rid: 8804563990568239308
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000032
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.04
+    - rid: 8700000000000000033
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 15
+    - rid: 8700000000000000034
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Whip.Thorn
         kind: 0
         operation: 1
         valuePerRank: 0.08
+    - rid: 8700000000000000035
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12

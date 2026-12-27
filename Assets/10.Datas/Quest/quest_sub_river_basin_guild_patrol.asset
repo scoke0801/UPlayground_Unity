@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e67a7ef1ac4f54d4d9137e78a7ba6554, type: 3}
+  m_Name: quest_sub_river_basin_guild_patrol
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Quest.QuestSO
+  questId: quest_sub_river_basin_guild_patrol
+  questName: 다시 길을 막은 나무들
+  questType: 1
+  shortSummary: 나무 괴물 두 마리 쓰러뜨리기
+  questDescription: 석교를 건너던 짐꾼이 또 나무 괴물에게 쫓겼다. 길을 정리하고 임무 창에서 함께 수련할 동료를 고르자.
+  guildPosting:
+    requester: 성채 경비대
+    grade: D
+  isContentEnabled: 1
+  availableMapIds:
+  - RiverBasin4km
+  requiredQuestIds:
+  - quest_main_river_basin_road
+  objectives:
+  - objectiveId: patrol
+    description: 나무 괴물 두 마리 쓰러뜨리기
+    type: 3
+    targetStringId: Ent_Normal
+    requiredCount: 2
+  reward:
+    growthSource: training
+    growthPoints: 1
+    alternativeItemId: 100011
+    alternativeCount: 2
+    items: []
+  showInHudOnUpdate: 1
+  isRepeatable: 1
+  autoComplete: 0

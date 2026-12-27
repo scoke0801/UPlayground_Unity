@@ -35,6 +35,8 @@ MonoBehaviour:
     satisfiedByFact: 3
     factArgument: rb_stone_bridge_encounter_cleared
   reward:
+    growthSource: region
+    growthPoints: 1
     gold: 0
     exp: 0
     items: []

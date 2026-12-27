@@ -8,11 +8,16 @@ namespace UPlayGround.Data.Quest
     [Serializable]
     public class QuestRewardData
     {
+        public int growthPoints;
+        public string growthSource;
+        public UPlayGround.Data.EnumType.CharacterActorType growthTarget;
+        public int alternativeItemId;
+        public int alternativeCount;
         public int gold;
         public long exp;
         public List<QuestItemReward> items = new();
 
-        public bool IsEmpty => gold == 0
+        public bool IsEmpty => growthPoints == 0 && gold == 0
                                && exp == 0
                                && (items == null || items.Count == 0);
 
@@ -21,6 +26,11 @@ namespace UPlayGround.Data.Quest
         {
             var reward = new RewardData
             {
+                growthPoints = growthPoints,
+                growthSource = growthSource,
+                growthTarget = growthTarget,
+                alternativeItemId = alternativeItemId,
+                alternativeCount = alternativeCount,
                 gold = gold,
                 exp = exp,
             };

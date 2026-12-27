@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterType: 1
   baseProfile: {fileID: 11400000, guid: b028039de7a46cf49836bbb9faa42ee4, type: 2}
+  healthPerLevel: 1.95
+  attackPerLevel: 0.0102
   levelCurve: {fileID: 11400000, guid: d5a8ccffdeaa07b46a92429547dfdb75, type: 2}
   initialLevel: 1
   levelCap: 100

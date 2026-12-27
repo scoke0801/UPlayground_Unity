@@ -406,6 +406,24 @@ namespace UPlayGround.Editor
 
             EditorGUILayout.PropertyField(goldProp, new GUIContent("골드"));
             EditorGUILayout.PropertyField(expProp, new GUIContent("경험치"));
+            var growth = _reward.FindPropertyRelative("growthPoints");
+            EditorGUILayout.PropertyField(growth, new GUIContent("성장 포인트"));
+            if (growth.intValue > 0)
+            {
+                var source = _reward.FindPropertyRelative("growthSource");
+                string[] ids = { "", "region", "personal", "training", "challenge" };
+                int current = System.Array.IndexOf(ids, source.stringValue);
+                int selected = EditorGUILayout.Popup("지급 방식", Mathf.Max(0, current),
+                    new[] { "선택", "지역 · 전원", "개인 · 지정 동료", "반복 · 수령 시 선택", "전투 도전" });
+                if (selected != Mathf.Max(0, current)) source.stringValue = ids[selected];
+                if (selected is 2 or 4)
+                    EditorGUILayout.PropertyField(_reward.FindPropertyRelative("growthTarget"), new GUIContent("대상 (None은 조작 중인 동료)"));
+                if (selected == 3)
+                {
+                    EditorGUILayout.PropertyField(_reward.FindPropertyRelative("alternativeItemId"), new GUIContent("한도 도달 시 지급할 물품 ID"));
+                    EditorGUILayout.PropertyField(_reward.FindPropertyRelative("alternativeCount"), new GUIContent("대체 물품 수량"));
+                }
+            }
 
             EditorGUILayout.Space(2);
             EditorGUILayout.BeginHorizontal();

@@ -88,23 +88,11 @@ namespace UPlayGround.Ability.Tests
             CharacterActorType.Myomyo,
             CharacterActorType.Lili,
             CharacterActorType.Arin,
+            CharacterActorType.Mukhwa, CharacterActorType.Cheongun, CharacterActorType.Geumhwi,
+            CharacterActorType.Woryeong, CharacterActorType.Danhong, CharacterActorType.Yeohwa,
+            CharacterActorType.Bom, CharacterActorType.Eunseol,
         };
-        private static readonly Dictionary<CharacterActorType, string>
-            AbilityPrefixByCharacter = new()
-            {
-                [CharacterActorType.Raon] = "Player.Katana",
-                [CharacterActorType.Hwarin] = "Player.DoubleAxe",
-                [CharacterActorType.Reine] = "Player.Default",
-                [CharacterActorType.Lian] = "Player.Whip",
-                [CharacterActorType.SeolA] = "Player.Bow",
-                [CharacterActorType.Sera] = "Player.GreatSword",
-                [CharacterActorType.YeonHoa] = "Player.Staff",
-                [CharacterActorType.Yura] = "Player.DualBlade",
-                [CharacterActorType.MyoRyeong] = "Player.SwordShield",
-                [CharacterActorType.Myomyo] = "Player.Staff",
-                [CharacterActorType.Lili] = "Player.GreatSword",
-                [CharacterActorType.Arin] = "Player.Katana",
-            };
+
         private readonly List<Object> _objects = new();
 
         [TearDown]
@@ -123,6 +111,136 @@ namespace UPlayGround.Ability.Tests
             Assert.That(rule.TotalPointsAtLevel(1), Is.EqualTo(0));
             Assert.That(rule.TotalPointsAtLevel(5), Is.EqualTo(4));
             Assert.That(rule.TotalPointsAtLevel(10), Is.EqualTo(9));
+        }
+
+        [Test]
+        public void 전원_일괄습득은_한점_부족하면_전부_보존하고_정확한_합계만_차감한다()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<PartyConfigSO>(PartyConfigPath);
+            foreach (var actor in PlayableCharacters)
+            {
+                var service = new CharacterSkillProgressionService();
+                service.Configure(config.characterSkillTrees, config.skillPointRule, _ => 100);
+                var tree = service.GetTree(actor);
+                foreach (var node in tree.nodes)
+                {
+                    if (node.IsGrantedByDefault) continue;
+                    string id = node.NormalizedId;
+                    var plan = service.PlanPurchase(actor, id);
+                    Assert.That(plan, Is.Not.Null, id);
+                    var test = new CharacterSkillProgressionService();
+                    test.Configure(new[] { tree }, new SkillPointRule { perLevel = 0 }, _ => 100);
+                    if (plan.Cost > 1) test.GrantBonusPoints(actor, "budget", plan.Cost - 1);
+                    Assert.That(test.TryTakePath(actor, id, plan), Is.False, id);
+                    Assert.That(test.HasSpentNodes(actor), Is.False, id);
+                    Assert.That(test.GetAvailablePoints(actor), Is.EqualTo(plan.Cost - 1), id);
+                    test.GrantBonusPoints(actor, "last", 1);
+                    Assert.That(test.TryTakePath(actor, id, plan), Is.True, id);
+                    Assert.That(test.GetAvailablePoints(actor), Is.Zero, id);
+                    Assert.That(test.GetNodeRank(actor, id), Is.EqualTo(1), id);
+                    Assert.That(test.TryTakePath(actor, id, plan), Is.False, id);
+                }
+            }
+        }
+
+        [Test]
+        public void 파쇄참_경로는_부족하면_변경없이_실패하고_정확히_4점이면_한번에_습득한다()
+        {
+            const CharacterActorType actor = CharacterActorType.Arin;
+            const string target = "Arin.Special.StormEdge";
+            var config = AssetDatabase.LoadAssetAtPath<PartyConfigSO>(PartyConfigPath);
+            var service = new CharacterSkillProgressionService();
+            int level = 4;
+            service.Configure(config.characterSkillTrees, config.skillPointRule, _ => level);
+            int changes = 0;
+            service.OnSkillProgressChanged += _ => changes++;
+            var plan = service.PlanPurchase(actor, target);
+            Assert.That(plan.Cost, Is.EqualTo(4));
+            Assert.That(plan.Steps.Count, Is.EqualTo(3));
+            Assert.That(service.TryTakePath(actor, target, plan), Is.False);
+            Assert.That(service.GetAvailablePoints(actor), Is.EqualTo(3));
+            Assert.That(service.HasSpentNodes(actor), Is.False);
+            Assert.That(changes, Is.Zero);
+            level = 5;
+            service.ReconcileLevel(actor);
+            changes = 0;
+            Assert.That(service.TryTakePath(actor, target, plan), Is.True);
+            Assert.That(service.TryTakePath(actor, target, plan), Is.False);
+            Assert.That(changes, Is.EqualTo(1));
+            Assert.That(service.GetAvailablePoints(actor), Is.Zero);
+            Assert.That(service.IsAbilityUnlocked(actor, "Player.Katana.Shatter"), Is.True);
+            service.ImportSaveState(actor, service.ExportSaveState(actor));
+            foreach (var step in plan.Steps)
+                Assert.That(service.GetNodeRank(actor, step.NormalizedId), Is.EqualTo(1));
+            Assert.That(service.TryRespec(actor), Is.True);
+            Assert.That(service.GetAvailablePoints(actor), Is.EqualTo(4));
+            Assert.That(service.TryTakeNode(actor, "Arin.Survival.Vitality"), Is.True);
+            Assert.That(service.TryTakePath(actor, target, plan), Is.False);
+            var reduced = service.PlanPurchase(actor, target);
+            Assert.That(reduced.Cost, Is.EqualTo(3));
+            Assert.That(service.TryTakePath(actor, target, reduced), Is.True);
+        }
+
+        [Test]
+        public void 합류는_공통비용을_포함한_가능한_최저가를_고르고_순환과_레벨제한을_우회하지_않는다()
+        {
+            var tree = ScriptableObject.CreateInstance<CharacterSkillTreeSO>();
+            try
+            {
+                const CharacterActorType actor = CharacterActorType.Arin;
+                tree.characterType = actor;
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "a", cost = 2 });
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "b", cost = 3 });
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "merge", anyParent = true, requiredNodeIds = new() { "a", "b" } });
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "goal", requiredNodeIds = new() { "merge", "b" },
+                    additionalRequiredNodeIds = new() { "extra" } });
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "extra", requiredLevel = 20 });
+                var service = new CharacterSkillProgressionService();
+                service.Configure(new[] { tree }, new SkillPointRule(), _ => 10);
+                var plan = service.PlanPurchase(actor, "goal");
+                Assert.That(plan.Cost, Is.EqualTo(6));
+                Assert.That(service.TryTakePath(actor, "goal", plan), Is.False);
+                Assert.That(service.HasSpentNodes(actor), Is.False);
+                tree.FindNode("a").requiredLevel = 20;
+                Assert.That(service.PlanPurchase(actor, "merge").Cost, Is.EqualTo(4));
+                tree.FindNode("extra").requiredLevel = 1;
+                Assert.That(service.TryTakePath(actor, "goal", service.PlanPurchase(actor, "goal")), Is.True);
+                Assert.That(service.GetNodeRank(actor, "a"), Is.Zero);
+                Assert.That(service.GetNodeRank(actor, "b"), Is.EqualTo(1));
+                Assert.That(service.GetAvailablePoints(actor), Is.EqualTo(3));
+                tree.FindNode("a").requiredNodeIds.Add("a");
+                Assert.That(service.PlanPurchase(actor, "a"), Is.Null);
+                tree.FindNode("a").requiredNodeIds[0] = "missing";
+                Assert.That(service.PlanPurchase(actor, "a"), Is.Null);
+            }
+            finally { Object.DestroyImmediate(tree); }
+        }
+
+        [Test]
+        public void 전투도전은_매전투_한번씩_수행자에게_쌓이고_로드후_완료하면_한번만_지급한다()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<PartyConfigSO>(PartyConfigPath);
+            var service = new CharacterSkillProgressionService();
+            var rule = new SkillPointRule { challengePoints = 3, challengeGoals = new[] { 2, 2, 1 } };
+            service.Configure(config.characterSkillTrees, rule, _ => 1);
+            const CharacterActorType actor = CharacterActorType.Arin;
+            var combat = new GrowthCombatState(rule.traits, null, i => service.TryAdvanceChallenge(actor, i, out _));
+            combat.Challenge(0);
+            combat.Challenge(0);
+            Assert.That(service.GetGrowthChallenge(actor, 0).Count, Is.EqualTo(1));
+            Assert.That(service.GetGrowthChallenge(CharacterActorType.Raon, 0).Count, Is.Zero);
+            Assert.That(service.GetAvailablePoints(actor), Is.Zero);
+            service.ImportSaveState(actor, service.ExportSaveState(actor));
+            combat.EndBattle();
+            combat.Challenge(0);
+            Assert.That(service.GetGrowthChallenge(actor, 0).Complete, Is.True);
+            service.ImportSaveState(actor, service.ExportSaveState(actor));
+            Assert.That(service.TryAdvanceChallenge(actor, 0, out _), Is.False);
+            Assert.That(service.GetAvailablePoints(actor), Is.EqualTo(3));
+            Assert.That(service.TryAdvanceChallenge(actor, 2, out _), Is.True);
+            Assert.That(service.GetGrowthChallenge(actor, 1).Points, Is.Zero);
+            Assert.That(service.TryAdvanceChallenge(actor, 1, out _), Is.False);
+            Assert.That(service.GetAvailablePoints(actor), Is.EqualTo(6));
         }
 
         [Test]
@@ -154,23 +272,39 @@ namespace UPlayGround.Ability.Tests
                     if (!unlock.grantedByDefault) Assert.IsFalse(service.TryEquipSkill(type, set, 2, i));
                 }
             }
-            level = 2;
+            level = 5;
+            Assert.IsFalse(service.TryTakeNode(CharacterActorType.Raon, "Bokusei.Special.StormEdge"));
+            Assert.IsTrue(service.TryTakeNode(CharacterActorType.Raon, "Bokusei.Survival.Endurance"));
+            Assert.IsTrue(service.TryTakeNode(CharacterActorType.Raon, "Bokusei.Attack.KeenEye"));
             Assert.IsTrue(service.TryTakeNode(CharacterActorType.Raon, "Bokusei.Special.StormEdge"));
             Assert.IsTrue(service.IsAbilityUnlocked(CharacterActorType.Raon, "Player.Katana.Shatter"));
             Assert.IsFalse(service.IsAbilityUnlocked(CharacterActorType.Arin, "Player.Katana.Shatter"));
-            Assert.AreEqual(1, service.GetAvailablePoints(CharacterActorType.Arin));
+            Assert.AreEqual(4, service.GetAvailablePoints(CharacterActorType.Arin));
             Assert.AreEqual(0, service.GetAvailablePoints(CharacterActorType.Raon));
         }
 
         [Test]
-        public void 전원_첫_6점으로_기술_네개를_배우고_99점으로_완성한_뒤_초기화한다()
+        public void 전원_모든_출처로_129점을_투자하고_기술과_특성을_저장한_후_초기화한다()
         {
             foreach (var type in PlayableCharacters)
             {
                 var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>($"{SkillTreeRoot}/CharacterSkillTree_{type}.asset");
                 var set = LoadSet(type);
-                int level = 7;
+                int level = 100;
                 var service = CreateService(tree, () => level);
+                foreach (string source in new[] { "region", "personal", "challenge", "training" })
+                {
+                    int amount = source == "training" ? 12 : 6;
+                    Assert.True(service.TryGrantGrowthReward(type, source, "1", amount));
+                    Assert.False(service.TryGrantGrowthReward(type, source, "1", amount));
+                }
+                foreach (var n in tree.nodes)
+                    if (!n.IsGrantedByDefault) Assert.True(service.TryTakeNode(type, n.nodeId), n.nodeId);
+                var traits = tree.nodes.FindAll(n => n.effects.Exists(e => e is GrowthTraitEffect));
+                Assert.AreEqual(6, traits.Count);
+                Assert.True(service.TryToggleTrait(type, traits[0].nodeId));
+                Assert.True(service.TryToggleTrait(type, traits[1].nodeId));
+                Assert.False(service.TryToggleTrait(type, traits[2].nodeId));
                 var learned = new List<string>();
                 foreach (var node in tree.nodes)
                 {
@@ -180,7 +314,7 @@ namespace UPlayGround.Ability.Tests
                     for (int i = 0; i < set.GetSkillPool().Count; i++)
                     {
                         if (set.GetPoolSkill(i).abilityId != unlock.abilityId) continue;
-                        Assert.IsTrue(service.TryTakeNode(type, node.nodeId), node.nodeId);
+                        Assert.IsFalse(service.TryTakeNode(type, node.nodeId), node.nodeId);
                         Assert.IsTrue(service.TryEquipSkill(type, set, learned.Count, i), unlock.abilityId);
                         learned.Add(unlock.abilityId);
                     }
@@ -191,20 +325,14 @@ namespace UPlayGround.Ability.Tests
                 for (int i = 0; i < learned.Count; i++)
                     Assert.AreEqual(learned[i], service.ResolveSkill(type, set, PlayerSkillLayout.At(i)).abilityId);
 
-                level = 100;
-                bool changed;
-                do
-                {
-                    changed = false;
-                    foreach (var node in tree.nodes)
-                        if (service.TryTakeNode(type, node.nodeId)) changed = true;
-                } while (changed);
+                Assert.IsTrue(service.IsTraitEquipped(type, traits[1].nodeId));
                 foreach (var node in tree.nodes)
                     Assert.AreEqual(node.maxRank, service.GetNodeRank(type, node.nodeId), node.nodeId);
                 Assert.AreEqual(0, service.GetAvailablePoints(type));
                 Assert.IsNotEmpty(service.GetStatModifiers(type));
                 service.TryRespec(type);
-                Assert.AreEqual(99, service.GetAvailablePoints(type));
+                Assert.AreEqual(129, service.GetAvailablePoints(type));
+                Assert.IsFalse(service.IsTraitEquipped(type, traits[0].nodeId));
                 Assert.IsEmpty(service.GetStatModifiers(type));
                 Assert.AreSame(set.GetPoolSkill(0), service.ResolveSkill(type, set, PlayerSkillSlot.Ability));
                 foreach (var id in learned) Assert.IsFalse(service.IsAbilityUnlocked(type, id), id);
@@ -240,7 +368,7 @@ namespace UPlayGround.Ability.Tests
             foreach (var type in PlayableCharacters)
             {
                 var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>($"{SkillTreeRoot}/CharacterSkillTree_{type}.asset");
-                var service = CreateService(tree, () => 10);
+                var service = CreateService(tree, () => 40);
                 var set = LoadSet(type);
                 bool mixed = type is CharacterActorType.Arin or CharacterActorType.Raon;
                 string ultimate = set.GetPlayerAbility(PlayerSkillSlot.Ultimate).abilityId;
@@ -252,20 +380,21 @@ namespace UPlayGround.Ability.Tests
                 for (int i = 0; i < 2; i++)
                 {
                     service.ImportSaveState(type, save);
-                    Assert.AreEqual(mixed ? 6 : 9, service.GetAvailablePoints(type), type.ToString());
+                    Assert.AreEqual(3, service.ExportSaveState(type).skillTreeVersion);
+                    Assert.AreEqual(mixed ? 27 : 39, service.GetAvailablePoints(type), type.ToString());
                     Assert.IsTrue(service.IsAbilityUnlocked(type, ultimate));
                     if (mixed) Assert.AreEqual("Player.Katana.Storm", service.ResolveSkill(type, set, PlayerSkillSlot.Ability).abilityId);
                     save = service.ExportSaveState(type);
                 }
                 service.TryRespec(type);
                 Assert.IsTrue(service.IsAbilityUnlocked(type, ultimate));
-                Assert.AreEqual(9, service.GetAvailablePoints(type));
+                Assert.AreEqual(39, service.GetAvailablePoints(type));
                 if (mixed) Assert.IsFalse(service.IsAbilityUnlocked(type, "Player.Katana.Storm"));
             }
         }
 
         [Test]
-        public void 구형_저장의_반복_강화를_분리하고_시작_지급과_기존_상한을_보존한다()
+        public void 구형_반복_투자는_새_상한까지만_소비하고_나머지는_환급한다()
         {
             var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>(RaonTreePath);
             var service = CreateService(tree, () => 40);
@@ -277,12 +406,10 @@ namespace UPlayGround.Ability.Tests
             service.Clear();
             service.ImportLegacyState(state);
             service.ImportSaveState(type, service.ExportSaveState(type));
-            Assert.AreEqual(9, service.GetAvailablePoints(type));
+            Assert.AreEqual(33, service.GetAvailablePoints(type));
             Assert.AreEqual(1, service.GetNodeRank(type, "Bokusei.Special.StormEdge"));
-            Assert.AreEqual(9, service.GetNodeRank(type, "Bokusei.Special.StormEdgeMastery"));
-            Assert.AreEqual(20, service.GetNodeRank(type, "Bokusei.Survival.Vitality"));
-            Assert.IsFalse(service.CanTakeNode(type, "Bokusei.Special.EfficientFlowMastery", out var reason));
-            Assert.AreEqual(SkillNodeBlockReason.MissingPrerequisite, reason);
+            Assert.AreEqual(0, service.GetNodeRank(type, "Bokusei.Special.StormEdgeMastery"));
+            Assert.AreEqual(1, service.GetNodeRank(type, "Bokusei.Survival.Vitality"));
             service.TryRespec(type);
             Assert.AreEqual(39, service.GetAvailablePoints(type));
             Assert.IsTrue(service.IsAbilityUnlocked(type, "Player.Katana.Storm"));
@@ -611,73 +738,169 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void RaonTree_V2은_세_분기와_실제_Ability_매핑을_유지한다()
+        public void 특성은_동작마다_한번_발동하고_재장착으로_대기를_줄이지_않는다()
         {
-            CharacterSkillTreeSO tree =
-                AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>(
-                RaonTreePath);
-
-            Assert.That(tree, Is.Not.Null);
-            Assert.That(tree.characterType, Is.EqualTo(CharacterActorType.Raon));
-            Assert.That(tree.nodes, Has.Count.EqualTo(28));
-
-            int roots = 0;
-            int totalCost = 0;
-            bool hasDodgeCooldown = false;
-            bool hasPassiveCapstone = false;
-            var targetAbilityIds = new HashSet<string>();
-            for (int i = 0; i < tree.nodes.Count; i++)
-            {
-                SkillNodeDefinition node = tree.nodes[i];
-                if (!node.IsGrantedByDefault && node.requiredNodeIds.Count == 0)
-                    roots++;
-                if (!node.IsGrantedByDefault) totalCost += Mathf.Max(1, node.cost) * Mathf.Max(1, node.maxRank);
-                for (int j = 0; j < node.effects.Count; j++)
-                {
-                    switch (node.effects[j])
-                    {
-                        case AbilityUnlockEffect unlock:
-                            targetAbilityIds.Add(unlock.abilityId);
-                            break;
-                        case AbilityScalarEffect scalar:
-                            targetAbilityIds.Add(scalar.abilityId);
-                            break;
-                        case DodgeCooldownEffect _:
-                            hasDodgeCooldown = true;
-                            break;
-                        case PassiveGrantEffect grant when grant.passive != null:
-                            hasPassiveCapstone = true;
-                            break;
-                    }
-                }
-            }
-
-            Assert.That(roots, Is.EqualTo(3));
-            Assert.That(totalCost, Is.EqualTo(99));
-            Assert.That(new SkillPointRule().TotalPointsAtLevel(100), Is.EqualTo(99));
-            Assert.That(hasDodgeCooldown, Is.True);
-            Assert.That(hasPassiveCapstone, Is.True);
-            Assert.That(targetAbilityIds, Is.EquivalentTo(new[]
-            {
-                "Player.Katana.Light.05",
-                "Player.Katana.Light.08",
-                "Player.Katana.Heavy.05",
-                "Player.Raon.Ability",
-                "Player.Katana.Rush",
-                "Player.Katana.Shatter",
-                "Player.Katana.Flurry",
-                "Player.Katana.Ascend",
-                "Player.Katana.Storm",
-                "Player.Katana.Ultimate",
-            }));
-
-            HashSet<string> existingAbilityIds = LoadAbilityIds();
-            foreach (string abilityId in targetAbilityIds)
-                Assert.That(existingAbilityIds.Contains(abilityId), Is.True, abilityId);
+            var combat = new GrowthCombatState(new GrowthTraitRules(), null, null);
+            combat.Equip(63);
+            combat.Dodge(1);
+            combat.Commit(false, 2);
+            Assert.AreEqual(1.25f, combat.Strike(true,true,false,0,2,out _,out _));
+            Assert.AreEqual(1f, combat.Strike(true,true,false,0,2,out _,out _));
+            combat.Equip(0);
+            combat.Equip(63);
+            combat.Dodge(3);
+            combat.Commit(false, 3);
+            Assert.AreEqual(1f, combat.Strike(true,true,false,0,3,out _,out _));
+            combat.Guard(4);
+            Assert.AreEqual(.8f, combat.Cost(5));
+            combat.Commit(true, 5);
+            Assert.AreEqual(1f, combat.Cost(5));
+            combat.Break(true, 6);
+            Assert.AreEqual(1.1f, combat.Damage(7));
+            combat.Hurt(.5f, .2f, 7);
+            Assert.AreEqual(.85f, combat.Taken(8));
+            combat.Hurt(.5f, .2f, 14);
+            Assert.AreEqual(1f, combat.Taken(14));
         }
 
         [Test]
-        public void 플레이어블_12명_트리는_선택형_세_분기와_실제_Ability를_유지한다()
+        public void 수련약_사용요청과_반복회차를_중복지급하지_않고_한도를_공유한다()
+        {
+            var tree = CreateTree();
+            var type = tree.characterType;
+            int level = 1;
+            var s = CreateService(tree, () => level);
+            Assert.False(s.TryGrantGrowthReward(type, "potion", "", 1));
+            Assert.True(s.TryGrantGrowthReward(type, "potion", "use1", 1));
+            Assert.False(s.TryGrantGrowthReward(type, "potion", "use1", 1));
+            Assert.True(s.TryGrantGrowthReward(type, "training", "round1", 1));
+            Assert.False(s.TryGrantGrowthReward(type, "training", "round2", 1));
+            foreach (var (next, room) in new[] { (9,0), (10,3), (24,3), (25,6), (49,6), (50,10), (100,10) })
+            {
+                level = next;
+                s.ReconcileLevel(type);
+                Assert.AreEqual(room, s.GetGrowthRewardRoom(type, "potion"));
+                Assert.AreEqual(room, s.GetGrowthRewardRoom(type, "training"));
+            }
+            Assert.True(s.TryGrantGrowthReward(type, "training", "round2", 1));
+            Assert.False(s.TryGrantGrowthReward(type, "training", "round2", 1));
+            s.GrantBonusPoints(type, "one", 1);
+            s.GrantBonusPoints(type, "one", 1);
+            Assert.AreEqual(103, s.GetTotalPoints(type));
+        }
+
+        [Test]
+        public void 모든_부모와_추가_기술은_각각_필수다()
+        {
+            var tree = CreateTree();
+            var type = tree.characterType;
+            tree.nodes.Add(new SkillNodeDefinition { nodeId = "other" });
+            tree.nodes.Add(new SkillNodeDefinition { nodeId = "skill" });
+            tree.nodes[1].requiredNodeIds.Add("other");
+            tree.nodes[1].additionalRequiredNodeIds.Add("skill");
+            var s = CreateService(tree, () => 10);
+            Assert.True(s.TryTakeNode(type, "root"));
+            Assert.False(s.TryTakeNode(type, "child"));
+            tree.nodes[1].anyParent = true;
+            Assert.False(s.TryTakeNode(type, "child"));
+            Assert.True(s.TryTakeNode(type, "skill"));
+            Assert.True(s.CanTakeNode(type, "child", out _));
+            tree.nodes[1].anyParent = false;
+            Assert.False(s.TryTakeNode(type, "child"));
+            Assert.True(s.TryTakeNode(type, "other"));
+            Assert.True(s.TryTakeNode(type, "child"));
+        }
+
+        [Test]
+        public void 첫_특성과_35레벨에_각각_장착칸을_연다()
+        {
+            var tree = CreateTree();
+            var type = tree.characterType;
+            for (int i = 0; i < 2; i++)
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = "t" + i, effects = new() { new GrowthTraitEffect { trait = i } } });
+            int level = 34;
+            var s = CreateService(tree, () => level);
+            Assert.False(s.TryToggleTrait(type, "t0"));
+            Assert.True(s.TryTakeNode(type, "t0"));
+            Assert.True(s.TryTakeNode(type, "t1"));
+            Assert.True(s.TryToggleTrait(type, "t0"));
+            Assert.False(s.TryToggleTrait(type, "t1"));
+            level = 35;
+            Assert.True(s.TryToggleTrait(type, "t1"));
+            Assert.True(s.TryRespec(type));
+            Assert.False(s.IsTraitEquipped(type, "t1"));
+            Assert.AreEqual(34, s.GetAvailablePoints(type));
+        }
+
+        [Test]
+        public void 저레벨_구매_기술은_예산_부족시_원본을_유지하고_레벨업후_이관한다()
+        {
+            var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>(RaonTreePath);
+            var type = tree.characterType;
+            int level = 2;
+            var s = CreateService(tree, () => level);
+            var save = new CharacterSkillProgressSaveData { skillTreeVersion = 2 };
+            save.takenNodes.Add(new SkillNodeRankEntry { nodeId = "Bokusei.Special.StormEdge", rank = 1 });
+            s.ImportSaveState(type, save);
+            Assert.True(s.IsAbilityUnlocked(type, "Player.Katana.Shatter"));
+            Assert.AreEqual(2, s.ExportSaveState(type).skillTreeVersion);
+            level = 5;
+            s.ReconcileLevel(type);
+            Assert.AreEqual(3, s.ExportSaveState(type).skillTreeVersion);
+            Assert.AreEqual(0, s.GetAvailablePoints(type));
+        }
+
+        [Test]
+        public void 레벨과_의뢰와_약은_개별_기록하고_중복을_막는다()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<PartyConfigSO>(PartyConfigPath);
+            var s = new CharacterSkillProgressionService();
+            var type = CharacterActorType.Arin;
+            int level = 1;
+            s.Configure(config.characterSkillTrees, config.skillPointRule, _ => level,
+                t => config.growthData.Find(g => g.characterType == t));
+            s.GetResolvedGrowth(type);
+            Assert.True(s.TryGrantGrowthReward(type, "region", "lake", 1));
+            Assert.False(s.TryGrantGrowthReward(type, "region", "lake", 1));
+            Assert.True(s.TryGrantGrowthReward(type, "training", "round1", 1));
+            Assert.True(s.TryGrantGrowthReward(type, "potion", "bottle1", 1));
+            Assert.False(s.TryGrantGrowthReward(type, "potion", "bottle1", 1));
+            level = 13;
+            s.ReconcileLevel(type);
+            Assert.AreEqual(15, s.GetAvailablePoints(type));
+            Assert.AreEqual(3, s.GetGrowthRewardRoom(type, "potion"));
+            var mods = new List<SkillStatModifierEntry>(s.GetStatModifiers(type));
+            Assert.AreEqual(24, mods.Find(m => m.AttributeId == GrowthAttributeCatalog.Health).Value);
+            Assert.AreEqual(.12f, mods.Find(m => m.AttributeId == GrowthAttributeCatalog.AttackPower).Value, .0001f);
+            s.ImportSaveState(type, s.ExportSaveState(type));
+            Assert.False(s.TryGrantGrowthReward(type, "training", "round1", 1));
+            Assert.AreEqual(3, s.GetGrowthRewardRoom(type, "training"));
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        [TestCase(2)]
+        public void 아린_세_갈래_각각에서_합류하고_한번만_구매한다(int path)
+        {
+            var type = CharacterActorType.Arin;
+            var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>($"{SkillTreeRoot}/CharacterSkillTree_Arin.asset");
+            var s = CreateService(tree, () => 35);
+            var joint = tree.nodes.Find(n => n.anyParent && n.requiredNodeIds.Count == 3);
+            void Buy(string id)
+            {
+                var node = tree.FindNode(id);
+                foreach (string p in node.requiredNodeIds) Buy(p);
+                Assert.True(s.TryTakeNode(type, id), id);
+            }
+            Buy(joint.requiredNodeIds[path]);
+            Assert.True(s.TryTakeNode(type, joint.nodeId));
+            Assert.False(s.TryTakeNode(type, joint.nodeId));
+            foreach (var n in tree.nodes)
+                if (n.requiredNodeIds.Contains(joint.nodeId)) Assert.True(s.TryTakeNode(type, n.nodeId));
+        }
+
+        [Test]
+        public void 플레이어블_전원_통합_트리와_실제_Ability를_유지한다()
         {
             string[] treeGuids = AssetDatabase.FindAssets(
                 "t:CharacterSkillTreeSO",
@@ -703,7 +926,7 @@ namespace UPlayGround.Ability.Tests
             {
                 CharacterActorType type = PlayableCharacters[i];
                 Assert.That(trees.TryGetValue(type, out CharacterSkillTreeSO tree), Is.True, type.ToString());
-                Assert.That(tree.nodes.FindAll(n => !n.IsGrantedByDefault).Count, Is.EqualTo(24), type.ToString());
+                Assert.That(tree.nodes.FindAll(n => !n.IsGrantedByDefault).Count, Is.EqualTo(31), type.ToString());
 
                 int roots = 0;
                 int totalCost = 0;
@@ -754,32 +977,21 @@ namespace UPlayGround.Ability.Tests
                     if (node.IsGrantedByDefault || prerequisiteIds.Contains(node.NormalizedId))
                         continue;
                     capstones++;
-                    bool changesPlayStyle = false;
-                    for (int effectIndex = 0;
-                         effectIndex < (node.effects?.Count ?? 0);
-                         effectIndex++)
-                        if (node.effects[effectIndex] is AbilityUnlockEffect
-                              || node.effects[effectIndex] is PassiveGrantEffect or AbilityScalarEffect)
-                        {
-                            changesPlayStyle = true;
-                            break;
-                        }
-                    Assert.That(changesPlayStyle, Is.True, $"{type}/{node.nodeId}");
+                    Assert.IsNotEmpty(node.effects);
                 }
 
-                Assert.That(roots, Is.EqualTo(3), type.ToString());
-                Assert.That(capstones, Is.EqualTo(3), type.ToString());
-                Assert.That(totalCost, Is.EqualTo(levelCapPoints), type.ToString());
+                Assert.That(roots, Is.EqualTo(2), type.ToString());
+                Assert.That(capstones, Is.EqualTo(1), type.ToString());
+                Assert.That(totalCost, Is.EqualTo(levelCapPoints + 30), type.ToString());
                 Assert.That(
                     tree.initiallyUnlockedLightComboCount,
                     Is.EqualTo(6),
                     type.ToString());
                 Assert.That(
                     tree.initiallyUnlockedHeavyComboCount,
-                    Is.EqualTo(type is CharacterActorType.Raon or CharacterActorType.Arin ? 3 : 2),
+                    Is.EqualTo(type is CharacterActorType.Raon or CharacterActorType.Arin or CharacterActorType.Mukhwa or CharacterActorType.Cheongun ? 3 : 2),
                     type.ToString());
-                string abilityPrefix = AbilityPrefixByCharacter[type];
-                string skillAbilityId = type == CharacterActorType.Raon ? "Player.Raon.Ability" : $"{abilityPrefix}.Ability";
+                string skillAbilityId = LoadSet(type).GetPoolSkill(0).abilityId;
                 Assert.That(targetAbilityIds.Contains(skillAbilityId), Is.True, type.ToString());
                 string ultimateId = LoadSet(type).GetPlayerAbility(PlayerSkillSlot.Ultimate).abilityId;
                 Assert.That(targetAbilityIds.Contains(ultimateId), Is.True, type.ToString());

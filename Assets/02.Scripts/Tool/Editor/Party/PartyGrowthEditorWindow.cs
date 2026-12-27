@@ -76,8 +76,144 @@ namespace UPlayGround.Tool.Editor.Party
                 return;
             }
 
+            _graph = GUILayout.Toggle(_graph, "성장 트리 편집", "Button");
+            if (_graph) { DrawGraph(); return; }
             DrawPathSettings();
             DrawTable();
+        }
+
+        private bool _graph;
+        private int _treeIndex, _selected = -1, _drag = -1, _level = 13;
+        private Vector2 _canvasScroll, _detailScroll;
+        private string _parent;
+        private static readonly Type[] EffectTypes = { typeof(StatDeltaEffect), typeof(AbilityUnlockEffect),
+            typeof(AbilityScalarEffect), typeof(GrowthTraitEffect), typeof(PassiveGrantEffect), typeof(DodgeCooldownEffect) };
+
+        private void DrawGraph()
+        {
+            var trees = _config.characterSkillTrees;
+            if (trees == null || trees.Count == 0) return;
+            EditorGUILayout.BeginHorizontal();
+            int next = EditorGUILayout.Popup(Mathf.Clamp(_treeIndex, 0, trees.Count - 1),
+                trees.ConvertAll(t => t != null ? t.characterType.ToString() : "누락").ToArray(), GUILayout.Width(150));
+            if (next != _treeIndex) { _selected = _drag = -1; _parent = null; _treeIndex = next; }
+            var tree = trees[next];
+            if (tree == null) { EditorGUILayout.EndHorizontal(); return; }
+            int cost = 0;
+            foreach (var n in tree.nodes)
+                if (n != null && !n.IsGrantedByDefault) cost += n.cost * n.maxRank;
+            GUILayout.Label($"투자 합계 {cost}점");
+            if (GUILayout.Button("노드 추가"))
+            {
+                Undo.RecordObject(tree, "성장 노드 추가");
+                _selected = tree.nodes.Count;
+                tree.nodes.Add(new SkillNodeDefinition { nodeId = Guid.NewGuid().ToString("N"),
+                    displayNameKey = "새 노드", layoutPosition = new Vector2(0, (_canvasScroll.y + 180) * 2) });
+                EditorUtility.SetDirty(tree);
+            }
+            if (GUILayout.Button("전체 검사")) global::UPlayGround.Data.Editor.Party.CharacterSkillTreeValidator.ValidateAllMenu();
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.BeginHorizontal();
+            _canvasScroll = EditorGUILayout.BeginScrollView(_canvasScroll);
+            Rect area = GUILayoutUtility.GetRect(900, 2000, GUILayout.ExpandWidth(false));
+            Vector2 origin = area.position + new Vector2(450, 50);
+            foreach (var n in tree.nodes)
+            {
+                if (n?.requiredNodeIds == null) continue;
+                foreach (string id in n.requiredNodeIds)
+                {
+                    var p = tree.FindNode(id);
+                    if (p != null) Handles.DrawLine(origin + p.layoutPosition / 2, origin + n.layoutPosition / 2);
+                }
+            }
+            var e = Event.current;
+            for (int i = 0; i < tree.nodes.Count; i++)
+            {
+                var n = tree.nodes[i];
+                if (n == null) continue;
+                Rect r = new Rect(origin + n.layoutPosition / 2 - new Vector2(51, 23), new Vector2(102, 46));
+                var color = GUI.backgroundColor;
+                GUI.backgroundColor = _selected == i ? Color.yellow : color;
+                GUI.Box(r, n.displayNameKey + "\n" + (n.IsGrantedByDefault ? "기본" : n.cost + "점") +
+                    (n.anyParent ? " · 하나" : " · 모두"));
+                GUI.backgroundColor = color;
+                if (e.type == EventType.MouseDown && r.Contains(e.mousePosition))
+                {
+                    _selected = _drag = i;
+                    _detailScroll = Vector2.zero;
+                    e.Use();
+                }
+                if (e.type == EventType.MouseDrag && _drag == i)
+                {
+                    Undo.RecordObject(tree, "노드 이동");
+                    n.layoutPosition += e.delta * 2;
+                    EditorUtility.SetDirty(tree);
+                    e.Use();
+                }
+            }
+            if (e.rawType == EventType.MouseUp) _drag = -1;
+            EditorGUILayout.EndScrollView();
+            _detailScroll = EditorGUILayout.BeginScrollView(_detailScroll, GUILayout.Width(390));
+            if (_growthLookup.TryGetValue(tree.characterType, out var growth) && growth != null)
+            {
+                var profile = new SerializedObject(growth);
+                EditorGUILayout.PropertyField(profile.FindProperty("healthPerLevel"), new GUIContent("레벨당 체력"));
+                EditorGUILayout.PropertyField(profile.FindProperty("attackPerLevel"), new GUIContent("레벨당 공격"));
+                profile.ApplyModifiedProperties();
+                _level = EditorGUILayout.IntSlider("미리 볼 레벨", _level, 1, growth.levelCap);
+                if (growth.baseProfile != null)
+                {
+                    growth.baseProfile.TryGetBaseValue(GrowthAttributeCatalog.Health, out var hp);
+                    growth.baseProfile.TryGetBaseValue(GrowthAttributeCatalog.AttackPower, out var attack);
+                    GUILayout.Label($"체력 {hp + growth.healthPerLevel * (_level-1):0.##}   공격 {attack + growth.attackPerLevel * (_level-1):0.###}");
+                }
+                if (growth.levelCurve != null) GUILayout.Label($"다음 레벨 경험치 {growth.levelCurve.GetRequiredExp(_level)}");
+            }
+            if ((uint)_selected < tree.nodes.Count) DrawNode(tree);
+            EditorGUILayout.EndScrollView();
+            EditorGUILayout.EndHorizontal();
+        }
+
+        private void DrawNode(CharacterSkillTreeSO tree)
+        {
+            var node = tree.nodes[_selected];
+            if (node == null) return;
+            var so = new SerializedObject(tree);
+            var data = so.FindProperty("nodes").GetArrayElementAtIndex(_selected);
+            data.isExpanded = true;
+            EditorGUILayout.PropertyField(data, new GUIContent(node.nodeId), true);
+            so.ApplyModifiedProperties();
+            if (GUILayout.Button("효과 추가"))
+            {
+                var menu = new GenericMenu();
+                foreach (var type in EffectTypes)
+                    menu.AddItem(new GUIContent(type.Name), false, () =>
+                    {
+                        Undo.RecordObject(tree, "효과 추가");
+                        node.effects.Add((SkillNodeEffect)Activator.CreateInstance(type));
+                        EditorUtility.SetDirty(tree);
+                    });
+                menu.ShowAsContext();
+            }
+            if (GUILayout.Button("이 노드를 부모로 선택")) _parent = node.nodeId;
+            if (_parent != null && _parent != node.nodeId && tree.FindNode(_parent) != null &&
+                GUILayout.Button(_parent + (node.requiredNodeIds.Contains(_parent) ? " 연결 해제" : " 연결")))
+            {
+                Undo.RecordObject(tree, "선행 변경");
+                if (!node.requiredNodeIds.Remove(_parent)) node.requiredNodeIds.Add(_parent);
+                EditorUtility.SetDirty(tree);
+            }
+            if (!GUILayout.Button("선택 노드 삭제")) return;
+            Undo.RecordObject(tree, "노드 삭제");
+            foreach (var n in tree.nodes)
+            {
+                n?.requiredNodeIds?.Remove(node.nodeId);
+                n?.additionalRequiredNodeIds?.Remove(node.nodeId);
+            }
+            tree.nodes.RemoveAt(_selected);
+            _selected = -1;
+            EditorUtility.SetDirty(tree);
         }
 
         private void DrawToolbar()

@@ -107,6 +107,7 @@ namespace UPlayGround.Manager
         public void OnLateUpdate()  { }
         public void OnSceneChanged(string sceneType)
         {
+            RestoreCompletedRegionRewards();
             ResolveAllImpliedObjectives();
             TryAutoAcceptNewGameQuests();
         }
@@ -480,6 +481,34 @@ namespace UPlayGround.Manager
             }
 
             RewardData reward = runtime.QuestSO.reward?.ToRewardData();
+            if (reward != null && reward.growthPoints > 0)
+            {
+                bool training = reward.growthSource == "training";
+                if (training != runtime.QuestSO.isRepeatable)
+                    return false;
+                reward.growthReceipt = training ? $"{questId}/{Guid.NewGuid():N}" : questId;
+                if (training)
+                {
+                    if (runtime.growthRecipient == CharacterActorType.None) return false;
+                    reward.growthTarget = runtime.growthRecipient;
+                }
+                else if (reward.growthSource == "region")
+                    reward.growthTarget = CharacterActorType.None;
+
+                // 한도에 도달했을 때만 지급용 사본을 대체 보상으로 바꾼다.
+                IPartyService party = Svc.Party;
+                if (party == null)
+                    return false;
+                if (reward.growthTarget == CharacterActorType.None)
+                    reward.growthTarget = party.ActiveCharacterType;
+                if (party.IsCharacterUnlocked(reward.growthTarget)
+                    && party.GetGrowthRewardRoom(reward.growthTarget, reward.growthSource) < reward.growthPoints
+                    && reward.alternativeItemId > 0 && reward.alternativeCount > 0)
+                {
+                    reward.growthPoints = 0;
+                    reward.items.Add(new ItemRewardData { itemId = reward.alternativeItemId, count = reward.alternativeCount });
+                }
+            }
             RewardGrantResult rewardValidation = CanGiveRewards(reward);
             if (rewardValidation != RewardGrantResult.Success)
             {
@@ -490,7 +519,7 @@ namespace UPlayGround.Manager
 
             runtime.Status = QuestStatus.Completed;
             _activeQuests.Remove(questId);
-            _completedQuestIds.Add(questId);
+            bool firstCompletion = _completedQuestIds.Add(questId);
             _failedQuestIds.Remove(questId);
 
             RewardGrantResult rewardResult = GiveRewards(reward);
@@ -498,7 +527,7 @@ namespace UPlayGround.Manager
             {
                 runtime.Status = QuestStatus.Active;
                 _activeQuests[questId] = runtime;
-                _completedQuestIds.Remove(questId);
+                if (firstCompletion) _completedQuestIds.Remove(questId);
                 Debug.LogError(
                     $"[QuestManager] 검증 후 보상 지급에 실패해 완료 상태를 복구했습니다: quest={questId}, result={rewardResult}");
                 return false;
@@ -512,6 +541,14 @@ namespace UPlayGround.Manager
             }
 
             SendQuestEvent(QuestEvent.QuestCompleted, questId, runtime.QuestSO.questName);
+            if (reward != null && reward.growthPoints > 0 && !runtime.QuestSO.suppressCompletionPresentation)
+            {
+                string recipient = reward.growthSource == "region"
+                    ? "동료 전원"
+                    : UI.UISvc.Party?.PartyMemberDataSO?.GetName(reward.growthTarget) ?? "동료";
+                UI.HUD.Notification.UI_Scene_Notification.ShowSystemMessage(
+                    "성장 포인트", $"{recipient}  +{reward.growthPoints}");
+            }
             if (!runtime.QuestSO.suppressCompletionPresentation)
                 SoundManager.Instance?.PlayUi(GameSoundKey.QuestClear);
             Debug.Log($"[QuestManager] 퀘스트 완료: {runtime.QuestSO.questName}");
@@ -681,6 +718,9 @@ namespace UPlayGround.Manager
                 foreach (var obj in runtime.QuestSO.objectives)
                 {
                     if (obj.type != QuestObjectiveType.MonsterKill) continue;
+                    var reward = runtime.QuestSO.reward;
+                    if (reward?.growthSource == "personal" && reward.growthTarget != CharacterActorType.None
+                        && reward.growthTarget != Svc.Party?.ActiveCharacterType) continue;
                     if (!IsMonsterKillTargetMatch(obj, actorId)) continue;
                     if (runtime.IsObjectiveComplete(obj)) continue;
 
@@ -935,6 +975,11 @@ namespace UPlayGround.Manager
 
         private bool CheckPrerequisites(QuestSO questSO)
         {
+            var reward = questSO.reward;
+            if (reward?.growthSource == "personal" && reward.growthTarget != CharacterActorType.None
+                && Svc.Party?.IsCharacterUnlocked(reward.growthTarget) != true)
+                return false;
+
             foreach (var reqId in questSO.requiredQuestIds)
                 if (!_completedQuestIds.Contains(reqId))
                     return false;
@@ -1149,6 +1194,21 @@ namespace UPlayGround.Manager
             DestroyRuntimeQuestDefinitions();
         }
 
+        // 개편 이전에 의뢰를 마친 세이브도 완료 ID가 없는 보상만 복원한다.
+        private void RestoreCompletedRegionRewards()
+        {
+            if (!IsDBLoaded || _completedQuestIds.Count == 0) return;
+            var party = UI.UISvc.Party;
+            if (party?.Roster == null || party.Roster.Count == 0) return;
+            foreach (var id in _completedQuestIds)
+            {
+                var reward = _db.GetQuest(id)?.reward;
+                if (reward?.growthSource != "region" || reward.growthPoints <= 0) continue;
+                for (int i = 0; i < party.Roster.Count; i++)
+                    if (party.TryGrantGrowthReward(party.Roster[i], "region", id, reward.growthPoints)) break;
+            }
+        }
+
         private void ApplyPendingLoad()
         {
             var data = _pendingLoad;
@@ -1157,6 +1217,9 @@ namespace UPlayGround.Manager
             _completedQuestIds.Clear();
             foreach (var id in data.completedQuestIds ?? new List<string>())
                 _completedQuestIds.Add(id);
+
+            if (SaveManager.Instance?.IsPreparingSceneLoad != true)
+                RestoreCompletedRegionRewards();
 
             _failedQuestIds.Clear();
             foreach (var id in data.failedQuestIds ?? new List<string>())

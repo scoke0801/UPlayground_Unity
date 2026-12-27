@@ -63,6 +63,16 @@ MonoBehaviour:
     castTimeSeconds: 5
     category: 0
     isDebugUnlocked: 0
+  - recipeID: 6
+    recipeName: "수련약"
+    description: "동료 한 명의 성장 포인트가 1점 오른다. 반복 의뢰와 수련 한도를 함께 쓴다."
+    resultItemID: 200006
+    resultQuantity: 1
+    costType: 0
+    costAmount: 0
+    castTimeSeconds: 2
+    category: 0
+    isDebugUnlocked: 0
   - recipeID: 10
     recipeName: "시련 강화 모자 I"
     description: "보스 전리품 모자_5를 시련의 파편으로 한 단계 강화한다."
@@ -245,6 +255,12 @@ MonoBehaviour:
     category: 0
     isDebugUnlocked: 0
   ingredients:
+  - recipeID: 6
+    ingredientItemID: 100012
+    requiredQuantity: 2
+  - recipeID: 6
+    ingredientItemID: 100011
+    requiredQuantity: 2
   - recipeID: 1
     ingredientItemID: 100005
     requiredQuantity: 3
@@ -474,6 +490,11 @@ MonoBehaviour:
     ingredientItemID: 100012
     requiredQuantity: 1
   unlockConditions:
+  - recipeID: 6
+    conditionType: 5
+    conditionValue: 5
+    conditionValue2: 0
+    conditionStringValue: quest_sub_river_basin_guild_herb
   - recipeID: 1
     conditionType: 0
     conditionValue: 0

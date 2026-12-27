@@ -87,7 +87,7 @@ MonoBehaviour:
   _legacyCombatOffset: {x: 0.15, y: 1.35, z: 0}
   offsetSmoothTime: 0.3
   defaultDistance: 5
-  minDistance: 3
+  minDistance: 0.45
   maxDistance: 8.5
   rotationSpeed: 20
   minVerticalAngle: -30

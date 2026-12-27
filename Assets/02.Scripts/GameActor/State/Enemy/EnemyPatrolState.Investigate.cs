@@ -1,4 +1,5 @@
 using UnityEngine;
+using UPlayGround.Components;
 using UPlayGround.Data.Actor.Animation;
 
 namespace UPlayGround.State
@@ -40,7 +41,7 @@ namespace UPlayGround.State
             }
             _investigationTime += deltaTime;
 
-            var profile = _detection.NoticeProfile;
+            var profile = EnemyDetection.NoticeProfile;
             var notice = _detection.Notice;
             _lookDirection = notice.Focus - motor.TransientPosition;
             _lookDirection.y = 0f;

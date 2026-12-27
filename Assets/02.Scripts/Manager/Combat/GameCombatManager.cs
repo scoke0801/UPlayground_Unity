@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UPlayGround.Data;
+using UPlayGround.Components;
 using UPlayGround.Data.Combat;
+using UPlayGround.Data.Enemy;
 using UPlayGround.Manager.Handler;
 using UPlayGround.Combat;
 
@@ -159,6 +161,7 @@ namespace UPlayGround.Manager.Combat
             _encounter.Changed += NotifyEncounterChanged;
             CombatPolicyResolver.SetDefaultPolicy(Resources.Load<CombatReactionPolicySO>(
                 CombatPolicyResolver.DefaultPolicyResourceKey));
+            EnemyDetection.SetNoticeProfile(Resources.Load<EnemyNoticeProfileSO>(EnemyNoticeProfileSO.ResourceKey));
             _combatRelationHandler = new CombatRelationHandler(
                 Resources.Load<CombatFactionRelationTableSO>("CombatFactionRelations"));
             _gameHitStopHandler = new GameHitStopHandler();
@@ -187,6 +190,7 @@ namespace UPlayGround.Manager.Combat
             if (_encounter != null) _encounter.Changed -= NotifyEncounterChanged;
             _encounter = null;
             CombatPolicyResolver.SetDefaultPolicy(null);
+            EnemyDetection.SetNoticeProfile(null);
             for (int i = 0; i < _handlers.Count; ++i)
                 _handlers[i].Dispose();
 

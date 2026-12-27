@@ -179,7 +179,7 @@ namespace UPlayGround.Components
                 _tickManager = AgentTickManager.Instance;
                 _tickManager?.Register(_owner, this);
                 DebugGizmoBridge.RegisterProvider(this);
-                RefreshNoticing();
+                BeginNoticing();
             }
         }
 
@@ -377,7 +377,7 @@ namespace UPlayGround.Components
             if (noticing) BeginNoticeScan();
             int count = Physics.OverlapSphereNonAlloc(
                 transform.position,
-                noticing ? Mathf.Max(_detectionRadius, _noticeProfile.standingSight) : _detectionRadius,
+                noticing ? s_noticeProfile.SightRadius(false, _detectionRadius) : _detectionRadius,
                 _overlapBuffer,
                 candidateLayers, QueryTriggerInteraction.Collide);
 

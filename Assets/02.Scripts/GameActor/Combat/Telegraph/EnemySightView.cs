@@ -47,7 +47,7 @@ namespace UPlayGround.Combat
         public void Show(EnemyDetection detection, Material material)
         {
             _renderer.sharedMaterial = material;
-            _range = Mathf.Min(detection.NoticeProfile.crouchingSight, detection.DetectionRadius);
+            _range = Mathf.Min(EnemyDetection.NoticeProfile.crouchingSight, detection.DetectionRadius);
             _properties.SetFloat(RangeId, _range);
             _properties.SetFloat(ExtentId, _range + Slack);
             _properties.SetFloat(HalfAngleId, detection.FieldOfView * 0.5f * Mathf.Deg2Rad);

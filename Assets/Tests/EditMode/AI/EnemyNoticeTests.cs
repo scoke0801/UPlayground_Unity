@@ -1,3 +1,4 @@
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using UPlayGround.Components;
@@ -88,14 +89,48 @@ namespace UPlayGround.Tests.AI
         }
 
         [Test]
-        public void 보스에게는_적용하지_않는다()
+        public void 멀리까지_감지하는_몬스터의_시야를_줄이지_않는다()
         {
-            _profile.includeElite = true;
-            Assert.That(_profile.AppliesTo(MonsterActorGrade.Boss), Is.False);
-            Assert.That(_profile.AppliesTo(MonsterActorGrade.Elite), Is.True);
-            Assert.That(_profile.AppliesTo(MonsterActorGrade.Weak), Is.True);
-            _profile.includeElite = false;
-            Assert.That(_profile.AppliesTo(MonsterActorGrade.Elite), Is.False);
+            Assert.That(_profile.SightRadius(false, 10f), Is.EqualTo(_profile.standingSight));
+            Assert.That(_profile.SightRadius(false, 20f), Is.EqualTo(20f));
+            Assert.That(_profile.SightRadius(true, 20f), Is.EqualTo(_profile.crouchingSight), "몸을 낮추면 모두 같은 거리에서 알아본다");
+        }
+
+        [Test]
+        public void 기본_규칙이_켜진_채_모든_몬스터에게_연결된다()
+        {
+            var shared = Resources.Load<EnemyNoticeProfileSO>(EnemyNoticeProfileSO.ResourceKey);
+            Assert.That(shared, Is.Not.Null);
+            Assert.That(shared.IsEnabled, Is.True);
+        }
+
+        [TestCase(MonsterActorGrade.Weak)]
+        [TestCase(MonsterActorGrade.Normal)]
+        [TestCase(MonsterActorGrade.Elite)]
+        [TestCase(MonsterActorGrade.Boss)]
+        public void 등급을_가리지_않고_낌새를_쌓는다(MonsterActorGrade grade)
+        {
+            const BindingFlags fields = BindingFlags.Instance | BindingFlags.NonPublic;
+            EnemyNoticeProfileSO previous = EnemyDetection.NoticeProfile;
+            var body = new GameObject("NoticeTest");
+            try
+            {
+                var monster = body.AddComponent<MonsterActor>();
+                var detection = body.AddComponent<EnemyDetection>();
+                typeof(MonsterActor).GetField("_grade", fields).SetValue(monster, grade);
+                typeof(EnemyDetection).GetField("_owner", fields).SetValue(detection, monster);
+                typeof(EnemyDetection).GetMethod("BeginNoticing", fields).Invoke(detection, null);
+
+                EnemyDetection.SetNoticeProfile(_profile);
+                Assert.That(detection.IsNoticing, Is.True);
+                EnemyDetection.SetNoticeProfile(null);
+                Assert.That(detection.IsNoticing, Is.False, "규칙이 없으면 보는 즉시 표적으로 삼는다");
+            }
+            finally
+            {
+                EnemyDetection.SetNoticeProfile(previous);
+                Object.DestroyImmediate(body);
+            }
         }
     }
 }

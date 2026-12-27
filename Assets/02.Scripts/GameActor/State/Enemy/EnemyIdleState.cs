@@ -63,12 +63,10 @@ namespace UPlayGround.State
                 return;
             }
 
-            if (!_isRevealing && _context != null && _context.FaceTargetWhileIdle &&
-                _detection != null && _detection.HasTarget && !BlocksBehaviorTree)
+            if (!_isRevealing && !BlocksBehaviorTree && TryGetFacing(out Vector3 facing))
             {
                 bool turning = _turn.Active;
-                if (!_turn.Update(gameActor.Animator, gameActor.transform,
-                        _detection.CurrentTarget.position - motor.TransientPosition, 0.15f) && turning)
+                if (!_turn.Update(gameActor.Animator, gameActor.transform, facing, 0.15f) && turning)
                     PlayIdle();
             }
             else if (_turn.Active)
@@ -102,6 +100,18 @@ namespace UPlayGround.State
             }
         }
 
+        /// <summary>표적이 있으면 표적을, 없으면 낌새를 챈 쪽을 본다. 뿌리내려 걸어갈 수 없는 적도 고개는 돌린다.</summary>
+        private bool TryGetFacing(out Vector3 direction)
+        {
+            direction = default;
+            if (_context == null || !_context.FaceTargetWhileIdle || _detection == null) return false;
+            if (_detection.HasTarget) direction = _detection.CurrentTarget.position;
+            else if (_detection.IsInvestigating) direction = _detection.Notice.Focus;
+            else return false;
+            direction -= motor.TransientPosition;
+            return true;
+        }
+
         private void PlayIdle()
         {
             var combatIdle = _context?.BehaviorData?.combatIdleMotion;
@@ -114,10 +124,8 @@ namespace UPlayGround.State
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             // 정지형 액터는 이동하지 않는 대신 대기 중에도 타겟을 향해 몸을 돌린다.
-            if (_turn.Active && _context != null && _context.FaceTargetWhileIdle
-                && _detection != null && _detection.HasTarget)
+            if (_turn.Active && TryGetFacing(out Vector3 dir))
             {
-                Vector3 dir = _detection.CurrentTarget.position - motor.TransientPosition;
                 dir.y = 0f;
 
                 if (dir.sqrMagnitude > 0.01f)

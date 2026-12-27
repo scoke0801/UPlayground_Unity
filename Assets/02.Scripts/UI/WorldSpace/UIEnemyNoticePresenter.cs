@@ -56,8 +56,8 @@ namespace UPlayGround.UI
         /// <summary>표시할 적을 고르고 떠 있는 표시를 갱신한다.</summary>
         public void ManagedLateTick()
         {
-            if (EnemyDetection.Noticing.Count == 0 && _active == 0) return;
-            bool visible = CanPresent() && EnemyDetection.IsPlayerCrouching();
+            if ((EnemyDetection.Noticing.Count == 0 || EnemyDetection.NoticeProfile == null) && _active == 0) return;
+            bool visible = EnemyDetection.NoticeProfile != null && CanPresent() && EnemyDetection.IsPlayerCrouching();
             if (!visible && _active == 0) return;
 
             if (visible && Time.time >= _nextPick)
@@ -96,6 +96,7 @@ namespace UPlayGround.UI
         private void PickTargets(Vector3 player)
         {
             var enemies = EnemyDetection.Noticing;
+            float limit = EnemyDetection.NoticeProfile.displayDistance;
             foreach (var slot in _slots)
             {
                 if (slot.Target is not null) continue;
@@ -104,9 +105,8 @@ namespace UPlayGround.UI
                 for (int i = 0; i < enemies.Count; i++)
                 {
                     var enemy = enemies[i];
-                    if (enemy == null || !enemy.IsNoticing || IsShown(enemy)) continue;
+                    if (enemy == null || !enemy.IsNoticing || enemy.IsHiding || IsShown(enemy)) continue;
                     float distance = (enemy.transform.position - player).sqrMagnitude;
-                    float limit = enemy.NoticeProfile.displayDistance;
                     if (distance >= nearest || distance > limit * limit) continue;
                     nearest = distance;
                     best = enemy;
@@ -131,7 +131,7 @@ namespace UPlayGround.UI
             slot.Head = enemy.TryGetComponent<GameActor>(out var actor) ? actor.GetSocket(ActorSocketType.UI_HpBar) : null;
             _active++;
 
-            var profile = enemy.NoticeProfile;
+            var profile = EnemyDetection.NoticeProfile;
             if (profile.sightMaterial != null)
             {
                 if (slot.Sight == null) slot.Sight = EnemySightView.Create(null);
@@ -152,7 +152,7 @@ namespace UPlayGround.UI
         private void UpdateSlot(Slot slot, bool visible)
         {
             var enemy = slot.Target;
-            if (enemy == null || !enemy.isActiveAndEnabled)
+            if (enemy == null || !enemy.isActiveAndEnabled || EnemyDetection.NoticeProfile == null)
             {
                 Release(slot);
                 return;
@@ -161,7 +161,7 @@ namespace UPlayGround.UI
             float dt = Time.deltaTime;
             bool found = enemy.HasTarget;
             if (found) slot.Found += dt;
-            float limit = enemy.NoticeProfile.displayDistance * 1.15f;
+            float limit = EnemyDetection.NoticeProfile.displayDistance * 1.15f;
             bool keep = visible && (found ? slot.Found < FoundSeconds : enemy.IsNoticing)
                 && (enemy.transform.position - ActorSvc.Objects.Player.transform.position).sqrMagnitude <= limit * limit;
             slot.Opacity = Mathf.MoveTowards(slot.Opacity, keep ? 1f : 0f, FadeSpeed * dt);
@@ -180,7 +180,7 @@ namespace UPlayGround.UI
 
         private void UpdateMark(Slot slot)
         {
-            if (slot.Mark == null || slot.Target.NoticeProfile.markSprite == null) return;
+            if (slot.Mark == null || EnemyDetection.NoticeProfile.markSprite == null) return;
             bool show = _camera != null && slot.Shown > 0.02f;
             Vector3 screen = default;
             if (show)

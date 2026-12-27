@@ -1,22 +1,21 @@
 using UnityEngine;
-using UPlayGround.Data.EnumType;
 
 namespace UPlayGround.Data.Enemy
 {
     /// <summary>
-    /// 적이 플레이어를 서서히 눈치채는 규칙. 배치 데이터가 이 에셋을 가리키는 몬스터에게만 적용하고,
-    /// 없거나 꺼져 있으면 지금처럼 보는 즉시 표적으로 삼는다.
+    /// 적이 플레이어를 서서히 눈치채는 규칙. 등급과 장소를 가리지 않고 모든 몬스터가 함께 쓴다.
+    /// 없거나 꺼져 있으면 보는 즉시 표적으로 삼는다.
     /// </summary>
     [CreateAssetMenu(fileName = "EnemyNoticeProfile", menuName = "UPlayGround/적/Notice Profile")]
     public sealed class EnemyNoticeProfileSO : ScriptableObject
     {
+        public const string ResourceKey = "DefaultEnemyNotice";
+
         [Tooltip("끄면 수치를 남겨 둔 채 즉시 감지로 돌아간다. 전후 비교용.")]
         public bool disabled;
-        [Tooltip("정예에게도 적용할지 여부. 보스에게는 적용하지 않는다.")]
-        public bool includeElite;
 
         [Header("알아보는 거리 (m)")]
-        [Tooltip("선 자세를 알아보는 거리. 표적으로 삼는 거리는 여전히 프리팹의 감지 반경이 한계다.")]
+        [Tooltip("선 자세를 알아보는 거리. 감지 반경이 더 넓은 몬스터는 감지 반경까지 알아본다. 표적으로 삼는 거리는 여전히 프리팹의 감지 반경이 한계다.")]
         [Min(0f)] public float standingSight = 15f;
         [Tooltip("몸을 낮춘 자세를 알아보는 거리. 바닥에 비치는 시야의 길이이기도 하다.")]
         [Min(0f)] public float crouchingSight = 7f;
@@ -82,10 +81,9 @@ namespace UPlayGround.Data.Enemy
 
         public bool IsEnabled => !disabled;
 
-        /// <summary>이 등급의 몬스터에게 적용하는지 반환한다.</summary>
-        public bool AppliesTo(MonsterActorGrade grade)
-            => grade is MonsterActorGrade.Normal or MonsterActorGrade.Weak
-               || (includeElite && grade == MonsterActorGrade.Elite);
+        /// <summary>자세에 따라 모습을 알아보는 거리. 멀리까지 감지하는 몬스터의 선 자세 시야는 줄이지 않는다.</summary>
+        public float SightRadius(bool crouching, float detectionRadius)
+            => crouching ? crouchingSight : Mathf.Max(standingSight, detectionRadius);
 
         /// <summary>자세와 빠르기로 발소리가 들리는 거리를 구한다.</summary>
         public float NoiseRadius(bool crouching, bool fighting, float speed)

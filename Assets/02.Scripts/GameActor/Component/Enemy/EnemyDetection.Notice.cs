@@ -6,12 +6,12 @@ using UPlayGround.State;
 
 namespace UPlayGround.Components
 {
-    /// <summary>탐지와 표적 획득 사이의 낌새. 규칙이 없는 적은 이 파일의 코드를 거치지 않는다.</summary>
+    /// <summary>탐지와 표적 획득 사이의 낌새. 규칙이 없거나 꺼져 있으면 이 파일의 코드를 거치지 않는다.</summary>
     public partial class EnemyDetection
     {
         private static readonly List<EnemyDetection> s_noticing = new(64);
+        private static EnemyNoticeProfileSO s_noticeProfile;
 
-        private EnemyNoticeProfileSO _noticeProfile;
         private readonly EnemyNotice _notice = new();
         private bool _noticeEligible;
         private float _lastNoticeTime;
@@ -22,39 +22,45 @@ namespace UPlayGround.Components
         private bool _noticeConfirm;
         private bool _noticeCrouching;
 
-        /// <summary>낌새 규칙이 적용된 활성 적 목록. 표시 계층이 가까운 적을 고를 때만 읽는다.</summary>
+        /// <summary>활성 몬스터의 감지 목록. 표시 계층이 가까운 적을 고를 때만 읽는다.</summary>
         public static IReadOnlyList<EnemyDetection> Noticing => s_noticing;
-        public EnemyNoticeProfileSO NoticeProfile => _noticeProfile;
+        /// <summary>모든 몬스터가 함께 쓰는 낌새 규칙.</summary>
+        public static EnemyNoticeProfileSO NoticeProfile => s_noticeProfile;
         public EnemyNotice Notice => _notice;
         /// <summary>표적이 없고 낌새를 쌓는 중인지 여부.</summary>
-        public bool IsNoticing => _noticeEligible && !HasTarget && !IsAggroLocked && _noticeProfile.IsEnabled;
+        public bool IsNoticing => _noticeEligible && !HasTarget && !IsAggroLocked
+            && s_noticeProfile != null && s_noticeProfile.IsEnabled;
+        /// <summary>낌새를 챈 쪽을 돌아보거나 살피러 가야 하는지 여부. 숨어 기다리는 적은 정체를 드러내지 않는다.</summary>
+        public bool IsInvestigating => IsNoticing && _notice.IsInvestigating && !IsHiding;
+
+        /// <summary>물건인 척 제자리에서 기다리는 적인지 여부. 낌새를 채도 움직이거나 표시하지 않는다.</summary>
+        public bool IsHiding
+        {
+            get
+            {
+                var ai = _owner is MonsterActor monster ? monster.GroundAIController : null;
+                var behavior = ai != null ? ai.BehaviorData : null;
+                return behavior != null && behavior.engagementMotion != null && !behavior.enablePatrol;
+            }
+        }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetNoticing() => s_noticing.Clear();
-
-        /// <summary>배치 데이터의 낌새 규칙을 적용한다. null이면 즉시 감지로 되돌린다.</summary>
-        public void SetNoticeProfile(EnemyNoticeProfileSO profile)
+        private static void ResetNoticing()
         {
-            _owner ??= GetComponent<GameActor>();
-            _noticeProfile = profile;
+            s_noticing.Clear();
+            s_noticeProfile = null;
+        }
+
+        /// <summary>모든 몬스터가 쓸 낌새 규칙을 연결한다. null이면 보는 즉시 표적으로 삼는다.</summary>
+        public static void SetNoticeProfile(EnemyNoticeProfileSO profile) => s_noticeProfile = profile;
+
+        private void BeginNoticing()
+        {
+            _noticeEligible = _owner is MonsterActor;
             _notice.Reset();
             _lastNoticeTime = Time.time;
-            _noticeEligible = profile != null && _owner is MonsterActor monster
-                && profile.AppliesTo(monster.Grade) && CanInvestigate(monster);
-            RefreshNoticing();
-        }
-
-        // 뿌리내린 적과 물건인 척하는 적은 돌아보거나 걸어올 수 없으므로 지금 감지를 유지한다.
-        private static bool CanInvestigate(MonsterActor monster)
-        {
-            var behavior = monster.GroundAIController != null ? monster.GroundAIController.BehaviorData : null;
-            return behavior != null && !behavior.stationary && behavior.engagementMotion == null;
-        }
-
-        private void RefreshNoticing()
-        {
             s_noticing.Remove(this);
-            if (_noticeEligible && isActiveAndEnabled) s_noticing.Add(this);
+            if (_noticeEligible) s_noticing.Add(this);
         }
 
         private void BeginNoticeScan()
@@ -81,18 +87,18 @@ namespace UPlayGround.Components
             Vector3 velocity = motor != null ? motor.BaseVelocity : Vector3.zero;
             velocity.y = 0f;
 
-            bool heard = distance <= _noticeProfile.NoiseRadius(crouching, fighting, velocity.magnitude);
-            bool inView = distance <= (crouching ? _noticeProfile.crouchingSight : _noticeProfile.standingSight)
+            bool heard = distance <= s_noticeProfile.NoiseRadius(crouching, fighting, velocity.magnitude);
+            bool inView = distance <= s_noticeProfile.SightRadius(crouching, _detectionRadius)
                 && IsInFieldOfView(target);
             if (!heard && !inView) return true;
 
             bool clear = !IsObstructed(target);
             if (!heard && !clear) return true;
-            float gain = _noticeProfile.GainPerSecond(distance, crouching, heard, _detectionRadius);
+            float gain = s_noticeProfile.GainPerSecond(distance, crouching, heard, _detectionRadius);
             if (gain <= _noticeGain) return true;
             _noticeGain = gain;
             _noticeActor = actor;
-            _noticeConfirm = distance <= _detectionRadius && (clear || distance <= _noticeProfile.closeDistance);
+            _noticeConfirm = distance <= _detectionRadius && (clear || distance <= s_noticeProfile.closeDistance);
             return true;
         }
 
@@ -101,17 +107,17 @@ namespace UPlayGround.Components
             float elapsed = Mathf.Min(Time.time - _lastNoticeTime, 1f);
             _lastNoticeTime = Time.time;
             Vector3 focus = _noticeActor != null ? _noticeActor.transform.position : _notice.Focus;
-            if (_notice.Step(_noticeProfile, elapsed, _noticeGain, focus, _noticeConfirm) && !HasTarget)
+            if (_notice.Step(s_noticeProfile, elapsed, _noticeGain, focus, _noticeConfirm) && !HasTarget)
                 AcquireTarget(_noticeActor.transform, false);
         }
 
         // 놓친 표적이 살아 있으면 사라진 쪽을 잠시 더 살핀다.
         private void RemainNotice(Transform lost)
         {
-            if (!_noticeEligible || !_noticeProfile.IsEnabled) return;
+            if (!_noticeEligible || s_noticeProfile == null || !s_noticeProfile.IsEnabled) return;
             _lastNoticeTime = Time.time;
             if (lost != null && lost.GetComponentInParent<GameActor>() is { IsCombatAvailable: true })
-                _notice.Remain(_noticeProfile, lost.position);
+                _notice.Remain(s_noticeProfile, lost.position);
             else
                 _notice.Reset();
         }

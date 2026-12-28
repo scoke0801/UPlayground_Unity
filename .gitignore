@@ -954,6 +954,9 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI.meta
 !/Assets/04.Images/UI/
 /Assets/04.Images/UI/*
+!/Assets/04.Images/UI/WeaponResource.meta
+!/Assets/04.Images/UI/WeaponResource/
+!/Assets/04.Images/UI/WeaponResource/*.png*
 !/Assets/04.Images/UI/FieldIcons.meta
 !/Assets/04.Images/UI/FieldIcons/
 !/Assets/04.Images/UI/GeneralIcons.meta
@@ -1311,6 +1314,52 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/FX/DryadTelegraph/
 !/Assets/03.Prefabs/FX/DryadTelegraph/**
 
+# 본편 무기 전투의 모션 데이터와 캐릭터별 연결
+!Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Seolhwa.prefab*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Cheongun.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Cheongun/
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Cheongun/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Bow_*.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/DualBlade_*.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/GreatSword_*.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Katana_*.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Spear_*.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Staff_*.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/SwordShield_*.asset*
+/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/*_Signature.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Cheongun/Cheongun_Katana.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Cheongun/Cheongun_LightDraw.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/Bom_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Arin_LightDraw.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Lili_Ultimate.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Myomyo_Ultimate.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/MyoRyeong_Ultimate.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Raon_LightDraw.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Reine_Ultimate.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Arin_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Myomyo_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/MyoRyeong_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Reine_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/SeolA_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yura_WeaponMotions.asset*
+
 # 원형 미궁탑 마을 모듈형 집 프리팹
 !/Assets/03.Prefabs/Environment/RiverBasinWorld/TowerVillage.meta
 !/Assets/03.Prefabs/Environment/RiverBasinWorld/TowerVillage/
@@ -1590,6 +1639,13 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 /ArtSource/P09Arsenal
 /ArtSource
 
-# 별도 웹 버전 작업 폴더는 이 저장소에서 추적하지 않는다.
+# 웹 게임 작업 폴더와 전용 진행 문서·검수 자료
 /WebGame/
+/WebGame_*/
+/docs/work-status/webgame-import.*
+/docs/work-status/webgame-import-*
+/docs/work-status/azure-oath-web.md
+/docs/work-status/evidence/webgame-import/
+/docs/work-status/evidence/azure-oath-web/
+
 /Assets/Art

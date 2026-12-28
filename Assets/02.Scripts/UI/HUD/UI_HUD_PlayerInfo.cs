@@ -44,7 +44,6 @@ namespace UPlayGround.UI
 
         private RawImage _ultimate;
 
-        internal UIUltimateEnergyRail EnergyRailTemplate => _energyRail;
 
         internal void BindPartyRail(UI_HUD_Party party, Texture2D ink, Material material)
         {
@@ -57,12 +56,26 @@ namespace UPlayGround.UI
             _ultimate.raycastTarget = false;
             _ultimate.texture = ink;
             _ultimate.material = material;
-            _ultimate.rectTransform.sizeDelta = new Vector2(302, 110);
+            _ultimate.rectTransform.sizeDelta = new Vector2(360, 110);
             _ultimate.gameObject.SetActive(false);
             var prompt = Instantiate(_energyRail.transform.Find("KeyPrompt"), _ultimate.transform, false) as RectTransform;
-            prompt.anchoredPosition = Vector2.zero;
+            prompt.anchoredPosition = new Vector2(-62, 2);
+            prompt.localScale = Vector3.one * 1.3f;
             if (prompt.TryGetComponent<Image>(out var promptPlate)) promptPlate.enabled = false;
             prompt.gameObject.SetActive(true);
+            if (prompt.GetComponentInChildren<InputPrompt.UIInputPromptIcon>(true) is { } key) key.StyleHud(32, 88);
+
+            var label = new GameObject("UltimateLabel", typeof(RectTransform), typeof(TextMeshProUGUI))
+                .GetComponent<TextMeshProUGUI>();
+            label.rectTransform.SetParent(_ultimate.transform, false);
+            label.rectTransform.sizeDelta = new Vector2(128, 48);
+            label.rectTransform.anchoredPosition = new Vector2(60, 2);
+            label.raycastTarget = false;
+            label.alignment = TextAlignmentOptions.Center;
+            label.fontSize = 26;
+            label.fontStyle = FontStyles.Bold;
+            label.color = new Color32(255, 234, 179, 255);
+            label.text = "오의 사용";
             RefreshUltimateAvailability();
         }
         [SerializeField, Min(0.01f)] private float _abilityStateRefreshInterval = 0.05f;

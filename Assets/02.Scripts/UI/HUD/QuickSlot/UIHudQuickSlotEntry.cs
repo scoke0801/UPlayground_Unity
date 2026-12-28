@@ -35,72 +35,123 @@ namespace UPlayGround.UI
         private Vector3 _baseScale = Vector3.one;
         private Tween _useTween;
         private bool _hasUsableCount;
+        internal bool HasItem => _hasUsableCount;
 
         private UIInputPromptIcon _prompt;
         private RectTransform _badge;
         private int _remainingSeconds;
         private bool _isHealing;
         private Image _hint;
+        private Image _rim;
+        private Image _progress;
         private RawImage _disc;
+        private RawImage _countInk;
 
-        internal void SetInk(Texture2D ink) => _disc.texture = ink;
+        internal void SetInk(Texture2D ink)
+        {
+            _disc.texture = _countInk.texture = ink;
+            _disc.enabled = _countInk.enabled = ink != null;
+        }
+
+        internal void SetRing(Sprite ring)
+        {
+            _rim.sprite = _progress.sprite = ring;
+            _rim.enabled = _progress.enabled = ring != null;
+        }
+
+        private Image AddRing(string id, float diameter)
+        {
+            var ring = new GameObject(id, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            ring.transform.SetParent(transform, false);
+            ring.rectTransform.sizeDelta = Vector2.one * diameter;
+            ring.raycastTarget = false;
+            ring.enabled = false;
+            return ring;
+        }
+
         private float _feedbackUntil;
 
-        internal void PrepareLayout(int index, int count)
+        internal void PrepareLayout(int index)
         {
             var slot = (RectTransform)transform;
             slot.localScale = Vector3.one;
             _disc = new GameObject("Ink", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
             _disc.transform.SetParent(transform, false);
             _disc.transform.SetAsFirstSibling();
-            _disc.rectTransform.sizeDelta = Vector2.one * 86;
+            _disc.rectTransform.sizeDelta = Vector2.one * 96;
             _disc.raycastTarget = false;
-            slot.anchoredPosition = Vector2.right * ((index - (count - 1) * .5f) * 108);
+            _disc.enabled = false;
+            _rim = AddRing("Rim", 94);
+            _rim.transform.SetSiblingIndex(1);
+            _progress = AddRing("Recovery", 94);
+            _progress.transform.SetSiblingIndex(2);
+            _progress.type = Image.Type.Filled;
+            _progress.fillMethod = Image.FillMethod.Radial360;
+            _progress.fillOrigin = (int)Image.Origin360.Top;
+            _progress.fillAmount = 0;
+            // 소모품 사용 입력과 같은 순서로 위에서 시계 방향으로 배치한다.
+            slot.anchorMin = slot.anchorMax = slot.pivot = Vector2.one * .5f;
+            slot.anchoredPosition = 80f * (index switch
+            {
+                0 => Vector2.up,
+                1 => Vector2.right,
+                2 => Vector2.down,
+                _ => Vector2.left
+            });
             _slotBackground.enabled = false;
             _rarityOutline.enabled = false;
             _stateGroup.blocksRaycasts = false;
             _useButton.navigation = new Navigation { mode = Navigation.Mode.None };
-            _iconImage.rectTransform.sizeDelta = Vector2.one * 62f;
-            _hint = new GameObject("UseHint", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-            _hint.rectTransform.SetParent(_iconImage.transform.parent, false);
-            _hint.rectTransform.sizeDelta = Vector2.one * 76f;
-            _hint.raycastTarget = false;
-            _hint.enabled = false;
+            _iconImage.rectTransform.sizeDelta = Vector2.one * 84f;
+            _iconImage.preserveAspect = true;
+            _iconImage.rectTransform.anchoredPosition = Vector2.up * 3;
+            _hint = AddRing("UseHint", 108);
             _countRoot.GetComponent<Image>().enabled = false;
-            _countText.fontSize = 21f;
+            _countText.fontStyle = FontStyles.Bold;
+            _countText.color = HudGoldTrim.Ivory;
+            _countText.alignment = TextAlignmentOptions.Center;
+            _countText.fontSize = 29f;
             _countText.enableAutoSizing = true;
-            _countText.fontSizeMax = 21f;
+            _countText.fontSizeMax = 29f;
             _countText.fontSizeMin = 13f;
             _countText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1.5f, -1.5f);
             _badge = (RectTransform)_countRoot.transform;
-            _badge.sizeDelta = new Vector2(40, 26);
-            _emptyMark.GetComponent<TMPro.TMP_Text>().color = new Color(1, 1, 1, .35f);
+            _badge.sizeDelta = new Vector2(55, 36);
+            _countInk = Instantiate(_disc, _badge, false);
+            _countInk.name = "CountInk";
+            _countInk.transform.SetAsFirstSibling();
+            _countInk.rectTransform.sizeDelta = new Vector2(64, 46);
+            _emptyMark.SetActive(false);
             var cooldown = _cooldownFill.rectTransform;
             cooldown.localRotation = Quaternion.identity;
             cooldown.anchorMin = cooldown.anchorMax = Vector2.one * .5f;
             cooldown.sizeDelta = _iconImage.rectTransform.sizeDelta;
             cooldown.anchoredPosition = Vector2.zero;
-            _cooldownFill.color = new Color(0, 0, 0, .72f);
+            _cooldownFill.color = new Color(.02f, .06f, .1f, .56f);
             _cooldownFill.fillOrigin = (int)Image.Origin360.Top;
             _cooldownText.rectTransform.localRotation = Quaternion.identity;
-            _cooldownText.fontSize = 24f;
+            _cooldownText.fontSize = 30f;
             _cooldownText.fontStyle = FontStyles.Bold;
             _cooldownText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1.5f, -1.5f);
-            _hint.transform.SetAsLastSibling();
+            // 회복 권장 표시가 조합키와 수량을 덮지 않도록 테두리 바로 위에 둔다.
+            _hint.transform.SetSiblingIndex(3);
 
             _prompt = GetComponentInChildren<UIInputPromptIcon>(true);
+            _prompt.StyleHud(46, 96);
             _prompt.GetComponent<Image>().enabled = false;
             _prompt.GetComponent<Outline>().enabled = false;
-            _prompt.GetComponentInChildren<TMP_Text>(true).fontSizeMax = 19f;
         }
 
-        internal void LayoutPrompt()
+        internal void LayoutPrompt(bool gamepad)
         {
-            _badge.anchoredPosition = new Vector2(28, -19);
             var key = (RectTransform)_prompt.transform;
-            key.sizeDelta = new Vector2(62, 36);
-            key.anchoredPosition = Vector2.down * 47;
-            _prompt.gameObject.SetActive(true);
+            // 키보드는 금테 키캡의 실제 크기를 쓰고 패드는 두 그림을 함께 확대한다.
+            key.sizeDelta = gamepad ? new Vector2(62, 44) : new Vector2(96, 46);
+            key.localScale = gamepad ? Vector3.one * 1.2f : Vector3.one;
+            key.anchoredPosition = Vector2.up * (gamepad ? 49f : 56f);
+            // 네 칸을 모두 채워도 옆 칸 단축키를 가리지 않도록 수량을 아래에 정렬한다.
+            _badge.anchoredPosition = Vector2.down * 40f;
+            _prompt.gameObject.SetActive(_hasUsableCount);
             _prompt.EnableCompactPair();
         }
 
@@ -149,8 +200,7 @@ namespace UPlayGround.UI
             int count = item != null
                 ? inventory.GetItemCount(itemId)
                 : 0;
-            // 등록 아이템을 모두 소비해 인벤토리에서 사라지면(item == null 또는 count == 0)
-            // 등록만 남아 아이콘·"+" 모두 없는 반쯤 채워진 버그 표시가 된다. 이 경우 빈 슬롯으로 취급한다.
+            // 등록만 남고 수량이 없는 경우도 빈 슬롯으로 표시한다.
             bool hasItem = item?.data != null && count > 0;
             _isHealing = hasItem && item.data is ConsumableSO { IsHealingEffect: true };
 
@@ -162,17 +212,16 @@ namespace UPlayGround.UI
 
             if (_countText != null)
             {
-                _countText.text = hasItem ? count.ToString() : string.Empty;
+                if (hasItem) _countText.SetText("{0}", count);
+                else _countText.text = string.Empty;
                 _countText.gameObject.SetActive(hasItem);
             }
             if (_countRoot != null)
                 _countRoot.SetActive(hasItem && _remainingSeconds == 0);
 
-            if (_emptyMark != null)
-                _emptyMark.SetActive(!hasItem);
-
             _hasUsableCount = hasItem;
-            if (_disc) _disc.color = hasItem ? Color.white : new Color(.85f, .9f, 1, .61f);
+            if (_prompt) _prompt.gameObject.SetActive(hasItem);
+            if (_disc) _disc.color = hasItem ? Color.white : new Color(.42f, .48f, .54f, .8f);
             RefreshCooldown(inventory);
         }
 
@@ -186,10 +235,11 @@ namespace UPlayGround.UI
                 && inventory.TryGetConsumableCooldown(
                     itemId, out remaining, out duration);
 
-            if (_cooldownFill != null)
-                _cooldownFill.fillAmount = onCooldown && duration > 0f
-                    ? Mathf.Clamp01(remaining / duration)
-                    : 0f;
+            float ratio = onCooldown && duration > 0f ? Mathf.Clamp01(remaining / duration) : 0f;
+            if (_cooldownFill) _cooldownFill.fillAmount = ratio;
+            if (_progress) _progress.fillAmount = ratio;
+            if (_rim) _rim.color = !_hasUsableCount ? new Color(.74f, .74f, .72f, .49f) :
+                onCooldown ? new Color(.5f, .64f, .74f, .52f) : new Color(.86f, .87f, .89f);
             // 아이템 세 개와 3초가 동시에 보이지 않게 한다. 마지막 1초도 실제 해제까지 유지한다.
             int seconds = onCooldown ? Mathf.CeilToInt(remaining) : 0;
             if (seconds != _remainingSeconds)

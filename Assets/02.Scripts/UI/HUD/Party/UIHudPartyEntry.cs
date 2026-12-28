@@ -22,13 +22,18 @@ namespace UPlayGround.UI
         [SerializeField] private RectTransform _gaugeFlow;
         private bool _gaugeFull;
         private TextMeshProUGUI _name, _health, _status, _effect;
-        private RawImage _jade;
-        private UIUltimateEnergyRail _energyRail;
+        private UIHudGauge _jade, _energyRail;
+        private HudGoldTrim _frame, _knot, _track;
+        private UIVisualThemeSO _theme;
+        private float _hpTarget = -1, _shown, _previous, _hpClock, _flashEnd;
+        private bool _healing, _changing;
+        private static readonly Color Jade = new Color(.173f, .804f, .647f);
+        private bool _sweeping;
         private float _lastRatio = -1;
         private RawImage _plate;
-        private Outline _rim;
 
-        private Vector2 _from;
+
+        private Vector2 _destination;
         private Tween _swap;
         private bool _active;
 
@@ -37,7 +42,13 @@ namespace UPlayGround.UI
             var label = new GameObject(id, typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
             label.transform.SetParent(transform, false);
             label.rectTransform.anchoredPosition = new Vector2(x, y);
-            label.rectTransform.sizeDelta = new Vector2(width, 34);
+            label.rectTransform.sizeDelta = new Vector2(width, 40);
+            label.color = HudGoldTrim.Ivory;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+            label.fontStyle = FontStyles.Bold;
+            var shadow = label.gameObject.AddComponent<Shadow>();
+            shadow.effectDistance = new Vector2(1, -1.5f);
+            shadow.effectColor = new Color(0, 0, 0, .9f);
             label.alignment = right ? TextAlignmentOptions.MidlineRight : TextAlignmentOptions.MidlineLeft;
             label.fontSizeMax = size;
             label.fontSizeMin = 16;
@@ -46,17 +57,18 @@ namespace UPlayGround.UI
             return label;
         }
 
-        internal void PrepareStatus(Texture2D ink, Texture2D disc, Texture2D brush)
+        internal void PrepareStatus(Texture2D ink, Texture2D disc)
         {
             if (_name || !ink) return;
             var plate = new GameObject("PartyInk", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
             plate.transform.SetParent(transform, false);
             plate.transform.SetAsFirstSibling();
             _plate = plate;
-            plate.texture = ink;
+            _theme = UIVisualThemeProvider.Current;
+            plate.texture = _theme && _theme.HudWash ? _theme.HudWash : ink;
             plate.color = new Color(.89f, .98f, 1, .86f);
             plate.uvRect = new Rect(0, .22f, 1, .56f);
-            plate.rectTransform.sizeDelta = new Vector2(388, 147);
+            plate.rectTransform.sizeDelta = new Vector2(356, 114);
             plate.rectTransform.anchoredPosition = new Vector2(204, 6);
             plate.raycastTarget = false;
             var backing = new GameObject("PortraitInk", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
@@ -66,68 +78,70 @@ namespace UPlayGround.UI
             backing.rectTransform.anchoredPosition = _characterIcon.rectTransform.anchoredPosition;
             backing.rectTransform.sizeDelta = Vector2.one * 126;
             backing.raycastTarget = false;
-            _rim = backing.gameObject.AddComponent<Outline>();
-            _rim.effectColor = new Color(1f, .78f, .39f, .95f);
-            _rim.effectDistance = new Vector2(2, -2);
-            _rim.enabled = false;
-            _name = AddText("Name", 136, 42, 116, 26, false);
-            _status = AddText("State", 265, 42, 122, 20, true);
-            _effect = AddText("Effect", 197, 42, 72, 18, true);
+            if (_spawnedObject && _spawnedObject.GetComponentInChildren<Image>(true) is Image inkRing)
+                inkRing.color = new Color(.82f, .76f, .59f, .32f);
+            if (disc)
+            {
+                // 선택 윤곽선이 켜져도 초상은 금테 안쪽에서만 보이게 한다.
+                var mask = new GameObject("PortraitMask", typeof(RectTransform), typeof(RawImage), typeof(Mask))
+                    .GetComponent<Mask>();
+                mask.transform.SetParent(backing.transform, false);
+                mask.showMaskGraphic = false;
+                var circle = (RawImage)mask.graphic;
+                circle.texture = disc;
+                circle.raycastTarget = false;
+                circle.rectTransform.sizeDelta = Vector2.one * 116;
+
+                _characterIcon.rectTransform.SetParent(mask.transform, false);
+                _characterIcon.preserveAspect = true;
+            }
+            _frame = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Portrait, Vector2.one * 130, backing.rectTransform.anchoredPosition);
+            _knot = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Knot, Vector2.one * 28, new Vector2(1.5f, -55));
+            _name = AddText("Name", 192, 36, 132, 28, false);
+            _status = AddText("State", 309, 36, 100, 21, true);
+            _effect = AddText("Effect", 386, 36, 50, 18, true);
+            if (transform.Find("InputPrompt") is RectTransform prompt)
+            {
+                prompt.anchoredPosition = new Vector2(96, 36);
+                prompt.sizeDelta = Vector2.one * 37;
+                if (prompt.TryGetComponent<InputPrompt.UIInputPromptIcon>(out var icon)) icon.StyleHud(32, 52);
+            }
             var border = transform.Find("HpFullBar") as RectTransform;
             if (border) border.gameObject.SetActive(false);
             _hpFill.enabled = false;
-            _jade = Gauge("HealthInk", brush, new Vector2(201, 8), new Vector2(264, 37));
-            _jade.color = new Color(.24f, .63f, .54f);
-            _health = AddText("Health", 201, 8, 228, 20, false);
-            _health.alignment = TextAlignmentOptions.Midline;
-            var outline = _health.gameObject.AddComponent<Outline>();
-            outline.effectColor = new Color(.03f, .08f, .08f, .76f);
-            outline.effectDistance = new Vector2(1, -1);
-        }
-
-        internal void BindEnergyRail(UIUltimateEnergyRail template)
-        {
-            if (_energyRail || !template) return;
-            _energyRail = Instantiate(template, transform, false);
-            var rect = (RectTransform)_energyRail.transform;
-            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one * .5f;
-            rect.anchoredPosition = new Vector2(201, -26);
-            // 원본 레일 안의 눈금과 붓끝, 발광은 같은 비율로 축소한다.
-            rect.localScale = Vector3.one * (260f / rect.rect.width);
-            _energyRail.gameObject.SetActive(true);
-            _lastRatio = -1;
+            _track = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Track, new Vector2(460, 22), new Vector2(305, 2));
+            _jade = UIHudGauge.Create(transform, false);
+            _energyRail = UIHudGauge.Create(transform, true);
+            _health = AddText("Health", 470, 36, 210, 34, true);
+            _health.rectTransform.pivot = Vector2.right + Vector2.up * .5f;
+            _health.rectTransform.anchoredPosition = new Vector2(531, 36);
+            _lastRatio = _hpTarget = -1;
+            ApplyRole(_active);
         }
 
         internal void TickEnergyRail(float clock, bool reduceMotion)
         {
-            if (_energyRail) _energyRail.Tick(clock, reduceMotion);
+            if (!_frame || !_theme) return;
+            if (_changing) AnimateHealth(clock, reduceMotion);
+            bool danger = _hpTarget > 0 && _hpTarget <= _theme.lowHealth;
+            float pulse = danger && !reduceMotion ? .5f + .5f * Mathf.Sin(clock * Mathf.PI * 2 / _theme.dangerPeriod) : 0;
+            float flash = reduceMotion ? 0 : Mathf.Clamp01((_flashEnd - clock) / _theme.chargedFlash);
+            var tint = danger ? Color.Lerp(HudGoldTrim.Gold, HealthColor(), .5f + pulse * (_active ? .45f : .18f)) : Color.white;
+            var color = Color.Lerp(tint, Color.white, flash);
+            if (_frame.canvasRenderer.GetColor() != color) _frame.canvasRenderer.SetColor(color);
+            if (_sweeping)
+            {
+                _sweeping = flash > 0;
+                ShowEnergy(1 - flash);
+                if (!_sweeping) RefreshGaugeFlow();
+            }
         }
 
-        private RawImage Gauge(string id, Texture2D texture, Vector2 center, Vector2 size)
+        private void ShowEnergy(float sweep)
         {
-            var track = new GameObject(id, typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
-            track.transform.SetParent(transform, false);
-            track.rectTransform.anchoredPosition = center;
-            track.rectTransform.sizeDelta = size;
-            track.texture = texture;
-            track.uvRect = new Rect(0, .36f, 1, .28f);
-            track.color = new Color(.34f, .37f, .36f, .82f);
-            track.raycastTarget = false;
-            var fill = Instantiate(track, track.transform, false);
-            fill.name = "Fill";
-            fill.color = Color.white;
-            var rect = fill.rectTransform;
-            rect.pivot = rect.anchorMin = new Vector2(0, .5f);
-            rect.anchorMax = rect.anchorMin;
-            rect.anchoredPosition = Vector2.zero;
-            return fill;
-        }
-
-        private static void FillGauge(RawImage fill, float ratio)
-        {
-            var parent = (RectTransform)fill.transform.parent;
-            fill.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, parent.rect.width * ratio);
-            // 붓끝이 남도록 채움의 너비만 바꾼다.
+            if (!_energyRail) return;
+            Color gold = _gaugeFull ? new Color32(255, 218, 133, 255) : new Color32(228, 186, 99, 255);
+            _energyRail.Show(Mathf.Max(0, _lastRatio), 0, gold, sweep);
         }
 
         internal void SetEffects(bool buff, bool debuff)
@@ -137,11 +151,23 @@ namespace UPlayGround.UI
             _effect.color = debuff ? new Color(1, .52f, .46f) : new Color(.57f, .98f, .8f);
         }
 
-        internal void SetMemberName(PartyMemberDataSO data)
+        internal void RefreshMemberInfo(PartyMemberDataSO data)
         {
             if (!data || _boundType == CharacterActorType.None) return;
+            if (_characterIcon)
+            {
+                var member = data.GetMemberSpriteData(_boundType);
+                _characterIcon.sprite = member.headSprite;
+                // 최초 바인딩과 HUD 배경 준비 순서에 관계없이 마스크를 붙인 뒤에만 확대한다.
+                var portrait = _characterIcon.rectTransform;
+                if (portrait.parent != transform)
+                {
+                    portrait.sizeDelta = Vector2.one * (member.hudPortraitSize > 0 ? member.hudPortraitSize : 126);
+                    portrait.anchoredPosition = member.hudPortraitOffset;
+                }
+            }
             if (_name) _name.text = data.GetName(_boundType);
-            if (_energyRail) _energyRail.SetElementColor(UICombatElementDisplay.Color(data.GetCombatElement(_boundType)));
+
         }
 
         private void RefreshStatus()
@@ -150,7 +176,7 @@ namespace UPlayGround.UI
             _status.text = _isDead ? "쓰러짐" : _isConcertoReady ? "교대 공격" : "";
             _status.color = _isDead ? new Color(1, .5f, .4f) : new Color(1, .85f, .52f);
             _name.color = _isDead ? new Color(.72f, .71f, .68f) :
-                _active ? new Color(1, .88f, .59f) : Color.white;
+                HudGoldTrim.Ivory;
         }
 
         [Header("협주 / 교체 특수")]
@@ -179,12 +205,10 @@ namespace UPlayGround.UI
 
         public void Bind(CharacterActorType type, PartyMemberDataSO memberData)
         {
+            if (_boundType != type) _hpTarget = -1;
             _boundType = type;
             _lastRatio = -1;
-            SetMemberName(memberData);
-
-            if (_characterIcon != null && memberData != null)
-                _characterIcon.sprite = memberData.GetHeadSprite(type);
+            RefreshMemberInfo(memberData);
 
             if (_hpFill != null) _hpFill.fillAmount = 1f;
             SetSpawned(false);
@@ -218,18 +242,33 @@ namespace UPlayGround.UI
         {
             // max가 0인 초기화 프레임(데이터 미바인딩)에서 current=0으로 오탐 사망 처리되는 것을 방지
             SetDead(max > 0f && current <= 0f);
-            if (_health) _health.SetText("{0} / {1}", Mathf.Ceil(current), Mathf.Ceil(max));
+            if (_health) _health.SetText("<mspace=0.63em>{0}</mspace><size=70%><color=#CFC7B4> / <mspace=0.63em>{1}</mspace></color></size>", Mathf.Ceil(current), Mathf.Ceil(max));
+            float ratio = max > 0f ? Mathf.Clamp01(current / max) : 0;
+            if (_hpFill) _hpFill.fillAmount = ratio;
+            if (!_jade || ratio == _hpTarget) return;
+            bool instant = _hpTarget < 0 || !_theme || UISvc.Settings?.Data?.reduceHudMotion == true;
+            _healing = ratio > _hpTarget;
+            _previous = Mathf.Max(0, _shown);
+            _hpTarget = ratio;
+            _hpClock = Time.unscaledTime;
+            _changing = !instant;
+            AnimateHealth(_hpClock, instant);
+        }
 
-            if (_hpFill == null) return;
+        private Color HealthColor()
+        {
+            if (!_theme || _hpTarget > _theme.lowHealth) return Jade;
+            return _hpTarget <= _theme.criticalHealth ? new Color(.85f, .33f, .26f) : new Color(1, .54f, .17f);
+        }
 
-            float ratio = max > 0f ? Mathf.Clamp01(current / max) : 0f;
-            _hpFill.fillAmount = ratio;
-            if (_jade)
-            {
-                _jade.color = Color.Lerp(new Color(.77f, .34f, .25f), new Color(.25f, .62f, .51f),
-                    Mathf.SmoothStep(0, 1, ratio * 3));
-                FillGauge(_jade, ratio);
-            }
+        private void AnimateHealth(float clock, bool instant)
+        {
+            float t = instant ? 1 : Mathf.Clamp01((clock - _hpClock - (_healing ? 0 : _theme.damageHold)) /
+                (_healing ? _theme.healDuration : _theme.damageFade));
+            float follow = Mathf.SmoothStep(_previous, _hpTarget, t);
+            _shown = _healing ? _hpTarget : follow;
+            _changing = t < 1;
+            _jade.Show(_hpTarget, _shown, HealthColor(), _healing ? t : 0);
         }
 
         public void SetDead(bool isDead)
@@ -248,33 +287,36 @@ namespace UPlayGround.UI
 
         public void SetSkillGauge(float current, float max)
         {
-            if (_energyRail)
-            {
-                float ratio = max > 0 ? Mathf.Clamp01(current / max) : 0;
-                if (_lastRatio == ratio) return;
-                _energyRail.SetResource(current, max, immediate: _lastRatio < 0);
-                _lastRatio = ratio;
-            }
-            SetGaugeFull(max > 0f && current >= max);
+            float ratio = max > 0 ? Mathf.Clamp01(current / max) : 0;
+            if (_lastRatio == ratio) return;
+            SetGaugeFull(max > 0 && current >= max);
+            _lastRatio = ratio;
+            ShowEnergy(0);
         }
 
-        internal void CapturePosition()
+        internal void Place(Vector2 target, float duration)
         {
+            // 체력 갱신으로 같은 자리를 다시 요청해도 진행 중인 교대는 유지한다.
+            if (_destination == target && _swap.IsActive()) return;
             _swap?.Kill();
-            _from = ((RectTransform)transform).anchoredPosition;
-        }
-
-        internal void PlaySwap(float duration)
-        {
+            _destination = target;
             var rect = (RectTransform)transform;
-            var to = rect.anchoredPosition;
-            if (duration <= 0 || Vector2.Distance(_from, to) < 1) return;
-            rect.anchoredPosition = _from;
+            rect.anchorMin = rect.anchorMax = Vector2.zero;
+            var from = rect.anchoredPosition;
+            var startScale = rect.localScale;
+            var endScale = Vector3.one * (_active ? 1.3f : .86f);
+            if (duration <= 0 || Vector2.Distance(from, target) < 1)
+            {
+                rect.localScale = endScale;
+                rect.anchoredPosition = target;
+                return;
+            }
             // 새 주체가 앞쪽으로 살짝 돌아 나오며 아래 자리에 안착한다.
             _swap = DOVirtual.Float(0, 1, duration, t =>
             {
-                var pos = Vector2.LerpUnclamped(_from, to, t);
-                if (_active) pos.x += 54 * Mathf.Sin(t * Mathf.PI);
+                var pos = Vector2.LerpUnclamped(from, target, t);
+                if (_active) pos.x += 52 * Mathf.Sin(t * Mathf.PI);
+                rect.localScale = Vector3.Lerp(startScale, endScale, t);
                 rect.anchoredPosition = pos;
             }).SetEase(Ease.InOutSine).SetUpdate(true).SetLink(gameObject);
         }
@@ -286,20 +328,95 @@ namespace UPlayGround.UI
 
         public void SetSpawned(bool spawned)
         {
+            bool changed = _active != spawned;
             _active = spawned;
-            if (_rim) _rim.enabled = spawned;
-            if (_plate) _plate.color = spawned ? new Color(1, .96f, .84f, .99f) : new Color(.74f, .87f, .92f, .78f);
-            transform.localScale = Vector3.one * (spawned ? 1.09f : .92f);
-            if (!spawned) SetEffects(false, false);
+            if (_plate && changed) ApplyRole(spawned);
+            if (changed && !spawned) RefreshAilment();
             RefreshStatus();
-            if (_spawnedObject != null)
-                _spawnedObject.SetActive(spawned);
+            if (_spawnedObject) _spawnedObject.SetActive(spawned);
+        }
+
+        private void ApplyRole(bool spawned)
+        {
+            _plate.color = new Color(.255f, .29f, .32f, spawned ? .78f : .68f);
+            if (_theme && _theme.HudWash)
+            {
+                int stroke = spawned ? 0 : 1 + transform.GetSiblingIndex() % 2;
+                _plate.uvRect = stroke switch
+                {
+                    0 => new Rect(0, .665f, 1, .335f),
+                    1 => new Rect(0, .319f, 1, .34f),
+                    _ => new Rect(0, 0, 1, .313f)
+                };
+            }
+            _health.enabled = spawned;
+            _name.fontSizeMax = spawned ? 28 : 35;
+            _knot.enabled = spawned;
+            _status.rectTransform.anchoredPosition = new Vector2(spawned ? 300 : 399, 36);
+            _effect.rectTransform.anchoredPosition = new Vector2(spawned ? 383 : 297, 36);
+            _effect.rectTransform.sizeDelta = new Vector2(spawned ? 52 : 88, 34);
+            LayoutBars();
+        }
+
+        private Contracts.Ability.IGameplayEffectRuntimeReader _companion;
+        private readonly System.Collections.Generic.List<Contracts.Ability.GameplayEffectViewState> _ailments = new();
+
+        internal void ObserveCompanion(Contracts.Ability.IGameplayEffectRuntimeReader reader)
+        {
+            if (_companion == reader) return;
+            if (_companion != null) _companion.StateChanged -= RefreshAilment;
+            _companion = reader;
+            if (_companion != null) _companion.StateChanged += RefreshAilment;
+            RefreshAilment();
+        }
+
+        private void RefreshAilment()
+        {
+            if (!_effect || _active) return;
+            _ailments.Clear();
+            _companion?.CopyVisibleEffects(_ailments);
+            int highest = 0;
+            string label = string.Empty;
+            foreach (var state in _ailments)
+            {
+                if (state.Polarity != Data.Ability.GameplayEffectPolarity.Harmful || state.HudPriority <= highest) continue;
+                highest = state.HudPriority;
+                label = string.IsNullOrEmpty(state.DisplayName) || state.DisplayName.Length > 5 ? "약화" : state.DisplayName;
+            }
+            _effect.text = label;
+            _effect.color = new Color(1, .58f, .44f);
+        }
+
+        private void LayoutBars()
+        {
+            float width = _active ? 452 : 380;
+            float middle = 79 + width * .5f;
+            if (_track)
+            {
+                _plate.rectTransform.sizeDelta = new Vector2(width + 167, 136);
+                _plate.rectTransform.anchoredPosition = new Vector2(middle - 12, 10);
+                _track.rectTransform.sizeDelta = new Vector2(width + 8, 22);
+                _track.rectTransform.anchoredPosition = new Vector2(middle, 2);
+                _jade.rectTransform.sizeDelta = new Vector2(width, 15);
+                _jade.rectTransform.anchoredPosition = _track.rectTransform.anchoredPosition;
+                _energyRail.rectTransform.anchoredPosition = new Vector2(middle, -26);
+                _energyRail.rectTransform.sizeDelta = new Vector2(width * .84f, 12);
+            }
         }
 
         public void SetGaugeFull(bool full)
         {
+            if (!full || _isDead)
+            {
+                _sweeping = false;
+                _flashEnd = 0;
+            }
+            else if (!_gaugeFull && _theme && _lastRatio >= 0 && UISvc.Settings?.Data?.reduceHudMotion != true)
+            {
+                _flashEnd = Time.unscaledTime + _theme.chargedFlash;
+                _sweeping = true;
+            }
             _gaugeFull = full;
-            RefreshStatus();
             RefreshGaugeFlow();
         }
 
@@ -314,9 +431,10 @@ namespace UPlayGround.UI
 
         private void RefreshGaugeFlow()
         {
-            if (_gaugeFlow == null) return;
-            bool visible = _gaugeFull && !_isDead && isActiveAndEnabled;
-            _gaugeFlow.gameObject.SetActive(visible);
+            if (!_gaugeFlow) return;
+            bool visible = _gaugeFull && !_isDead && isActiveAndEnabled &&
+                (!_theme || (_sweeping && UISvc.Settings?.Data?.reduceHudMotion != true));
+            if (_gaugeFlow.gameObject.activeSelf != visible) _gaugeFlow.gameObject.SetActive(visible);
         }
 
         internal void SetConcertoReady(bool ready)
@@ -330,7 +448,10 @@ namespace UPlayGround.UI
         private void OnDisable()
         {
             _swap?.Kill();
-            _lastRatio = -1;
+            ObserveCompanion(null);
+            _lastRatio = _hpTarget = -1;
+            _changing = _sweeping = false;
+            _flashEnd = 0;
         }
 
         public void SetSwapCooldown(float remaining, float duration)

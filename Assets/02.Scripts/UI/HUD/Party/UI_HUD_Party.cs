@@ -23,27 +23,25 @@ namespace UPlayGround.UI
         private void PlaceParty()
         {
             var rect = (RectTransform)transform;
-            rect.anchorMin = rect.anchorMax = Vector2.zero;
-            rect.pivot = new Vector2(.5f, 0);
-            rect.anchoredPosition = new Vector2(148, 66);
-            var layout = GetComponent<VerticalLayoutGroup>();
-            layout.childAlignment = TextAnchor.LowerCenter;
-            layout.spacing = 64;
-            layout.childScaleHeight = true;
+            if (!TryGetComponent<UISafeAreaFitter>(out var fitter)) fitter = gameObject.AddComponent<UISafeAreaFitter>();
+            fitter.SetCorner(Vector2.zero);
+            rect.pivot = Vector2.zero;
+            rect.anchoredPosition = Vector2.zero;
+            // 메인과 대기열은 기준점이 다르므로 교대 중에도 각 카드가 직접 위치를 관리한다.
+            GetComponent<VerticalLayoutGroup>().enabled = false;
         }
 
         private readonly List<Contracts.Ability.GameplayEffectViewState> _effects = new();
         private Contracts.Ability.IGameplayEffectRuntimeReader _reader;
 
 
-        internal void SetStatusArt(Texture2D ink, Texture2D disc, Texture2D brush, UIUltimateEnergyRail rail)
+        internal void SetStatusArt(Texture2D ink, Texture2D disc)
         {
             var data = UISvc.Party?.PartyMemberDataSO;
             foreach (var entry in _entries)
             {
-                entry.PrepareStatus(ink, disc, brush);
-                entry.BindEnergyRail(rail);
-                entry.SetMemberName(data);
+                entry.PrepareStatus(ink, disc);
+                entry.RefreshMemberInfo(data);
             }
             RefreshEntryValues();
         }
@@ -141,6 +139,7 @@ namespace UPlayGround.UI
             keyRect.anchorMin = keyRect.anchorMax = keyRect.pivot = Vector2.one * .5f;
             keyRect.anchoredPosition = new Vector2(-122, 0);
             keyRect.sizeDelta = Vector2.one * 36;
+            _key.StyleHud(32, 78);
             _label.rectTransform.anchoredPosition = Vector2.right * 18;
         }
 
@@ -315,8 +314,14 @@ namespace UPlayGround.UI
             // 파티 전체가 같은 물결 시계를 쓴다. 모션 축소 시 현재 물빛을 유지한다.
             var theme = UIVisualThemeProvider.Current;
             bool reduceMotion = UISvc.Settings?.Data?.reduceHudMotion == true;
+            var leader = UISvc.Party?.ActiveCharacter;
             foreach (var entry in _entries)
-                if (entry && entry.isActiveAndEnabled) entry.TickEnergyRail(Time.unscaledTime, reduceMotion);
+            {
+                if (!entry || !entry.isActiveAndEnabled) continue;
+                entry.ObserveCompanion(leader && entry.BoundType != leader.CharacterType
+                    ? leader.GetCompanionEffects(entry.BoundType) : null);
+                entry.TickEnergyRail(Time.unscaledTime, reduceMotion);
+            }
             if (theme != null && !reduceMotion)
                 _waterPhase = Mathf.Repeat(_waterPhase + Time.unscaledDeltaTime / theme.PartyFlowPeriod, 1f);
             Shader.SetGlobalFloat(WaterPhaseId, _waterPhase * (2f * Mathf.PI));
@@ -430,8 +435,9 @@ namespace UPlayGround.UI
         {
             var pm = UISvc.Party;
             var player = pm?.ActiveCharacter;
-            if (pm == null || player == null) return;
+            if (pm == null) return;
             RefreshSpawnedState();
+            if (player == null) return;
 
             for (int i = 0; i < _entries.Count; i++)
             {
@@ -463,28 +469,17 @@ namespace UPlayGround.UI
             var theme = UIVisualThemeProvider.Current;
             bool swap = previous != CharacterActorType.None && activeType != CharacterActorType.None &&
                         previous != activeType && theme != null && UISvc.Settings?.Data?.reduceHudMotion != true;
-            if (swap)
-                foreach (var card in _entries)
-                    if (card && card.isActiveAndEnabled) card.CapturePosition();
             int row = 0;
             for (int i = 0; i < _entries.Count; i++)
             {
                 var entry = _entries[i];
-                if (entry == null) continue;
-                bool active = entry.BoundType != CharacterActorType.None && entry.BoundType == activeType;
+                if (entry == null || entry.BoundType == CharacterActorType.None) continue;
+                bool active = entry.BoundType == activeType;
                 entry.SetSpawned(active);
                 // 표시 순서만 바꾸고 입력 슬롯은 전투 편성 순서를 따른다.
-                if (active)
-                {
-                    entry.transform.SetAsLastSibling();
-                }
-                else entry.transform.SetSiblingIndex(row++);
-            }
-            if (swap)
-            {
-                LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)transform);
-                foreach (var card in _entries)
-                    if (card && card.isActiveAndEnabled) card.PlaySwap(theme.FocusDuration * 2);
+                if (active) entry.transform.SetAsLastSibling();
+                var target = active ? new Vector2(143, 130) : new Vector2(143.66f, 283 + row++ * 124);
+                entry.Place(target, swap ? theme.partySwapDuration : 0);
             }
             RefreshEffects();
         }

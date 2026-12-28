@@ -13,6 +13,10 @@ namespace UPlayGround.UI
         fileName = "UIVisualTheme")]
     public sealed class UIVisualThemeSO : ScriptableObject
     {
+        [SerializeField] private Texture2D _hudWash;
+        internal Texture2D HudWash => _hudWash;
+        [SerializeField] private WeaponResourceStyleSO _weaponResource;
+        public WeaponResourceStyleSO WeaponResource => _weaponResource;
         [Header("주력 스킨")]
         [SerializeField] private Sprite _panelFrame;
         [SerializeField] private Sprite _buttonFrame;
@@ -148,5 +152,14 @@ namespace UPlayGround.UI
         public float FocusDuration => _focusDuration;
         public float FocusScale => _focusScale;
         public float PressedScale => _pressedScale;
+        [Header("파티 전투 표시")]
+        [Min(.01f)] public float damageHold = 0.2f;
+        [Min(.01f)] public float damageFade = 0.4f;
+        [Min(.01f)] public float healDuration = 0.32f;
+        [Min(.01f)] public float partySwapDuration = 0.24f;
+        [Min(.01f)] public float chargedFlash = 0.45f;
+        [Min(.01f)] public float lowHealth = 0.3f;
+        [Min(.01f)] public float criticalHealth = 0.15f;
+        [Min(.01f)] public float dangerPeriod = 1.6f;
     }
 }

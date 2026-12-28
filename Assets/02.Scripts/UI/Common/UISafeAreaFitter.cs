@@ -97,5 +97,14 @@ namespace UPlayGround.UI
             _rect.anchorMin = safeMin + Vector2.Scale(_authoredAnchorMin, safeSize);
             _rect.anchorMax = safeMin + Vector2.Scale(_authoredAnchorMax, safeSize);
         }
+
+        // 프리팹 로드 후 모서리를 바꾸는 HUD는 해상도가 바뀌어도 새 기준점을 유지한다.
+        internal void SetCorner(Vector2 anchor)
+        {
+            CacheAuthoredAnchors();
+            _authoredAnchorMin = _authoredAnchorMax = anchor;
+            if (enabled) Apply(true);
+            else _rect.anchorMin = _rect.anchorMax = anchor;
+        }
     }
 }

@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Party;
 using UPlayGround.Data.Sound;
@@ -88,7 +89,7 @@ namespace UPlayGround.UI
         private Button _acquireButton;
         private Button _respecButton;
         private Button _closeButton;
-        private readonly Button[] _loadout = new Button[4];
+        private readonly Button[] _loadout = new Button[PlayerSkillLayout.EquippedCount];
 
         private readonly List<Button> _tabs = new();
         private readonly List<CharacterActorType> _visibleCharacters = new();
@@ -546,7 +547,9 @@ namespace UPlayGround.UI
                 string skill = UISvc.Party?.GetEquippedSkillName(_targetType, i);
                 _loadout[i].gameObject.SetActive(pendingName != null && skill != null);
                 _loadout[i].interactable = !InCombat && !_respecArmed;
-                SetButtonLabel(_loadout[i], pendingName == null ? $"{i + 1}  {skill}" : $"{i + 1}  {skill}\n→ {pendingName}");
+                if (pendingName != null) _loadout[i].transform.SetAsLastSibling();
+                bool same = pendingName != null && UISvc.Party.GetEquippedSkillId(_targetType, i) == _pendingSkill;
+                SetButtonLabel(_loadout[i], same ? $"{i + 1}  {skill}\n해제" : pendingName == null ? $"{i + 1}  {skill}" : $"{i + 1}  {skill}\n→ {pendingName}");
             }
         }
 
@@ -681,13 +684,18 @@ namespace UPlayGround.UI
                 _ultimate.text = string.Empty;
                 if (tree?.nodes == null || tree.nodes.Count == 0) return;
                 float height = 0;
+                var definition = UISvc.Party.GetCharacterDefinition(_targetType);
+                var ultimate = definition?.abilitySet?.GetPlayerAbility(PlayerSkillSlot.Ultimate);
+                var starting = new List<SkillNodeDefinition>();
                 foreach (var node in tree.nodes)
                 {
                     if (node.IsGrantedByDefault)
                     {
-                        if (node.effects[0] is AbilityUnlockEffect basic &&
-                            basic.abilityId?.EndsWith(".Ultimate", StringComparison.Ordinal) == true)
-                            _ultimate.text = $"궁극기   {node.displayNameKey}\n처음부터 사용 가능";
+                        if (ultimate != null && node.effects[0] is AbilityUnlockEffect basic &&
+                            basic.abilityId == ultimate.abilityId)
+                            _ultimate.text = $"오의   {node.displayNameKey}\n처음부터 사용 가능";
+                        else if (definition?.guardRules != null && FindLoadoutSkill(node) != null)
+                            starting.Add(node);
                         continue;
                     }
                     height = Mathf.Max(height, node.layoutPosition.y);
@@ -716,6 +724,17 @@ namespace UPlayGround.UI
                             top + new Vector2(parent.layoutPosition.x, -parent.layoutPosition.y);
                         MakeEdge(from, position, parent.IsGrantedByDefault ? null : id);
                     }
+                    AddNode(node, position);
+                }
+                // 공격의 뿌리 양옆에서 처음 배운 기술도 다시 선택할 수 있다.
+                for (int i = 0; i < starting.Count; i++)
+                {
+                    float offset = (i % 2 == 0 ? -1 : 1) * (1 + i / 2) * 192f;
+                    AddNode(starting[i], top + Vector2.right * offset);
+                }
+
+                void AddNode(SkillNodeDefinition node, Vector2 position)
+                {
                     Button button = MakeNodeButton(node, position);
                     _nodes.Add(new NodeView(node, button, position, button.targetGraphic.GetComponent<Outline>()));
                 }
@@ -853,7 +872,7 @@ namespace UPlayGround.UI
             foreach (var view in _nodes)
             {
                 string id = view.Definition.NormalizedId;
-                bool acquired = UISvc.Party.GetSkillNodeRank(_targetType, id) > 0;
+                bool acquired = view.Definition.IsGrantedByDefault || UISvc.Party.GetSkillNodeRank(_targetType, id) > 0;
                 bool available = UISvc.Party.CanTakeSkillNode(_targetType, id, out var reason);
                 bool needPoints = reason == SkillNodeBlockReason.InsufficientPoints;
                 bool equipped = acquired && IsTrait(view.Definition) && UISvc.Party.IsTraitEquipped(_targetType, id);
@@ -978,7 +997,7 @@ namespace UPlayGround.UI
                 _respecButton.interactable = false;
                 return;
             }
-            int rank = UISvc.Party.GetSkillNodeRank(_targetType, node.NormalizedId);
+            int rank = node.IsGrantedByDefault ? node.maxRank : UISvc.Party.GetSkillNodeRank(_targetType, node.NormalizedId);
             bool canTake = CanTakeForDisplay(node.NormalizedId, out SkillNodeBlockReason reason);
             _detailName.text = string.IsNullOrWhiteSpace(node.displayNameKey) ? node.NormalizedId : node.displayNameKey;
             int maxRank = Mathf.Max(rank, Mathf.Max(1, node.maxRank));
@@ -1064,7 +1083,16 @@ namespace UPlayGround.UI
                 }
             }
             _preview.text = effects.Trim();
-            bool canEquip = rank > 0 && (trait || FindUnequippedSkill(node) != null);
+            string learned = rank > 0 ? FindLoadoutSkill(node) : null;
+            if (learned != null)
+            {
+                _detailState.text = "장착하지 않음";
+                for (int i = 0; i < _loadout.Length; i++)
+                    if (UISvc.Party.GetEquippedSkillId(_targetType, i) == learned)
+                        _detailState.text = $"{i + 1}번 칸에 장착 중";
+                if (InCombat) _preview.text = status;
+            }
+            bool canEquip = rank > 0 && (trait || learned != null);
             SetButtonLabel(_acquireButton, canEquip ? trait ? equipped ? "해제" : "장착" : "장착할 칸 선택"
                 : rank >= maxRank ? "습득 완료" : "습득");
             SetButtonLabel(_respecButton, "성장 초기화");
@@ -1131,7 +1159,12 @@ namespace UPlayGround.UI
             if (InCombat) return;
             CharacterSkillTreeSO tree = UISvc.Party?.GetSkillTree(_targetType);
             SkillNodeDefinition node = tree?.FindNode(_selectedNodeId);
-            if (node == null || node.IsGrantedByDefault) return;
+            if (node == null) return;
+            if (node.IsGrantedByDefault)
+            {
+                if (FindLoadoutSkill(node) is string basic) ChooseSlot(basic);
+                return;
+            }
             int previousRank = UISvc.Party.GetSkillNodeRank(_targetType, node.NormalizedId);
             if (previousRank > 0 && IsTrait(node))
             {
@@ -1140,7 +1173,7 @@ namespace UPlayGround.UI
                 else _preview.text = "장착 중인 특성을 하나 해제한 뒤 다시 선택하세요.";
                 return;
             }
-            if (previousRank > 0 && FindUnequippedSkill(node) is string skill)
+            if (previousRank > 0 && FindLoadoutSkill(node) is string skill)
             {
                 ChooseSlot(skill);
                 return;
@@ -1167,7 +1200,7 @@ namespace UPlayGround.UI
                     $"{node.displayNameKey} 포함 {purchase.Steps.Count}개 습득",
                     $"성장 포인트 -{purchase.Cost}    남은 포인트 {UISvc.Party.GetAvailableSkillPoints(target)}",
                     node.icon);
-                if (FindUnequippedSkill(node) is string unlocked) ChooseSlot(unlocked);
+                if (FindLoadoutSkill(node) is string unlocked) ChooseSlot(unlocked);
             }
             else if (GrantsNewAction(node))
             {
@@ -1175,7 +1208,7 @@ namespace UPlayGround.UI
                     "새 기술 획득",
                     $"{node.displayNameKey}     남은 성장 포인트 {UISvc.Party.GetAvailableSkillPoints(target)}",
                     node.icon);
-                if (FindUnequippedSkill(node) is string learned) ChooseSlot(learned);
+                if (FindLoadoutSkill(node) is string learned) ChooseSlot(learned);
             }
             else
             {
@@ -1196,17 +1229,14 @@ namespace UPlayGround.UI
             }
         }
 
-        private string FindUnequippedSkill(SkillNodeDefinition node)
+        private string FindLoadoutSkill(SkillNodeDefinition node)
         {
             if (node.effects == null) return null;
             foreach (SkillNodeEffect effect in node.effects)
             {
                 if (effect is not AbilityUnlockEffect unlock || string.IsNullOrEmpty(unlock.abilityId)
                     || UISvc.Party.GetPoolSkillName(_targetType, unlock.abilityId) == null) continue;
-                bool equipped = false;
-                for (int i = 0; i < _loadout.Length; i++)
-                    if (UISvc.Party.GetEquippedSkillId(_targetType, i) == unlock.abilityId) equipped = true;
-                if (!equipped) return unlock.abilityId;
+                return unlock.abilityId;
             }
             return null;
         }
@@ -1225,7 +1255,7 @@ namespace UPlayGround.UI
                 slot = i;
                 break;
             }
-            _preview.text = "왼쪽에서 장착할 칸을 선택하세요.\n나중에 장착해도 배운 기술은 유지됩니다.";
+            _preview.text = "장착할 칸을 선택하세요.\n같은 칸을 선택하면 해제하고 다른 칸을 선택하면 자리를 바꿉니다.";
             _acquireButton.interactable = true;
             _respecButton.interactable = false;
             SetButtonLabel(_acquireButton, "나중에 장착");
@@ -1237,7 +1267,10 @@ namespace UPlayGround.UI
         private void ChangeSlot(int index)
         {
             if (InCombat || _respecArmed) return;
+            // 장착 알림에서 선택 칸이 숨겨지면 포커스가 직전에 열었던 노드로 이동할 수 있다.
+            // 요청을 보낸 기술을 먼저 기억하고 화면 갱신이 끝나면 그 노드로 돌아간다.
             bool choosing = _pendingSkill != null;
+            Button source = choosing ? FindSelectedNodeButton() : _loadout[index];
             bool changed = choosing
                 ? UISvc.Party.TryEquipSkill(_targetType, index, _pendingSkill)
                 : UISvc.Party.CycleEquippedSkill(_targetType, index);
@@ -1250,9 +1283,11 @@ namespace UPlayGround.UI
             RefreshDetail();
             RefreshLoadout();
             ConfigureSpatialNavigation();
-            if (choosing) FindSelectedNodeButton()?.Select();
-            else _loadout[index].Select();
-            PlayFeedback(_loadout[index].transform, includePoints: false);
+            if (source && source.isActiveAndEnabled)
+            {
+                source.Select();
+                PlayFeedback(source.targetGraphic.transform, includePoints: false);
+            }
         }
 
         private void ClearChoice()
@@ -1430,14 +1465,15 @@ namespace UPlayGround.UI
             if (_closeButton != null)
             {
                 Navigation close = new() { mode = Navigation.Mode.Explicit };
-                close.selectOnLeft = UIFocusNavigation.IsNavigable(_loadout[3]) ? _loadout[3] : selectedNode;
+                close.selectOnLeft = UIFocusNavigation.IsNavigable(_loadout[_loadout.Length - 1]) ? _loadout[_loadout.Length - 1] : selectedNode;
                 for (int i = 0; i < _loadout.Length; i++)
                     _loadout[i].navigation = new Navigation
                     {
                         mode = Navigation.Mode.Explicit,
                         selectOnLeft = i > 0 ? _loadout[i - 1] : _pendingSkill == null ? selectedNode : _acquireButton,
-                        selectOnRight = i < 3 ? _loadout[i + 1] : _closeButton,
-                        selectOnDown = _pendingSkill == null ? selectedNode : _acquireButton,
+                        selectOnRight = i + 1 < _loadout.Length ? _loadout[i + 1] : _closeButton,
+                        selectOnUp = i > 0 ? _loadout[i - 1] : _closeButton,
+                        selectOnDown = i + 1 < _loadout.Length ? _loadout[i + 1] : _acquireButton,
                     };
                 close.selectOnDown = UIFocusNavigation.FirstNavigable(
                     _acquireButton,
@@ -1471,8 +1507,11 @@ namespace UPlayGround.UI
             {
                 if (i == sourceIndex) continue;
                 SkillNodeDefinition candidate = _nodes[i].Definition;
-                if (direction.y > 0f && source.requiredNodeIds?.Contains(candidate.NormalizedId) != true) continue;
-                if (direction.y < 0f && candidate.requiredNodeIds?.Contains(source.NormalizedId) != true) continue;
+                // 기본 기술은 성장 점수를 쓰지 않아 선행 조건에 들어 있지 않다.
+                if (direction.y > 0f && !candidate.IsGrantedByDefault &&
+                    source.requiredNodeIds?.Contains(candidate.NormalizedId) != true) continue;
+                if (direction.y < 0f && !source.IsGrantedByDefault &&
+                    candidate.requiredNodeIds?.Contains(source.NormalizedId) != true) continue;
                 if (direction.x != 0f && !Mathf.Approximately(origin.y, _nodes[i].Position.y)) continue;
                 Vector2 delta = _nodes[i].Position - origin;
                 float forward = Vector2.Dot(delta, direction);

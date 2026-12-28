@@ -72,6 +72,65 @@ namespace UPlayGround.UI.InputPrompt
         private Image _leftKey, _rightKey;
         private bool _compactPair;
 
+        private HudGoldTrim _cap;
+        private TMP_Text _capText;
+        private float _capHeight, _capWidth;
+
+        internal void StyleHud(float height, float maxWidth)
+        {
+            _capHeight = height;
+            _capWidth = maxWidth;
+            // 기술 전환과 구조 안내는 이미 꾸민 키를 복제할 수 있다.
+            var existing = transform.Find("HudKey");
+            if (existing)
+            {
+                _cap = existing.GetComponent<HudGoldTrim>();
+                _capText = existing.GetComponentInChildren<TMP_Text>(true);
+            }
+            else
+            {
+                _cap = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Key, Vector2.one * height, Vector2.zero);
+                _cap.name = "HudKey";
+                _capText = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+                _capText.transform.SetParent(_cap.transform, false);
+                _capText.raycastTarget = false;
+                _capText.alignment = TextAlignmentOptions.Midline;
+                _capText.color = HudGoldTrim.Ivory;
+                _capText.textWrappingMode = TextWrappingModes.NoWrap;
+                _capText.enableAutoSizing = true;
+                _capText.fontSizeMin = 6;
+            }
+            _capText.fontSizeMax = height * .72f;
+            Refresh();
+        }
+
+        private void DrawHudKey(in InputGlyphResult result)
+        {
+            if (_iconImage) _iconImage.enabled = false;
+            if (_fallbackLabel) _fallbackLabel.enabled = false;
+            if (_comboContainer) _comboContainer.gameObject.SetActive(false);
+            bool single = result.Count == 1 || (_showModifierOnly && result.Count == 2);
+            string path = single ? result.Primary.ControlPath : null;
+            var shape = HudGoldTrim.Shape.Key;
+            if (string.Equals(path, "<Mouse>/leftButton", System.StringComparison.OrdinalIgnoreCase))
+                shape = HudGoldTrim.Shape.LeftMouse;
+            if (string.Equals(path, "<Mouse>/rightButton", System.StringComparison.OrdinalIgnoreCase))
+                shape = HudGoldTrim.Shape.RightMouse;
+            _cap.gameObject.SetActive(true);
+            _cap.SetKeyShape(shape);
+            bool keyboard = shape == HudGoldTrim.Shape.Key;
+            _capText.enabled = keyboard;
+            float width = _capHeight * .74f;
+            if (keyboard)
+            {
+                string label = single ? result.Primary.Text : result.GetDisplayText("+");
+                _capText.text = label;
+                width = Mathf.Clamp(_capText.GetPreferredValues(label).x + _capHeight * .38f, _capHeight, _capWidth);
+                _capText.rectTransform.sizeDelta = new Vector2(width - 6, _capHeight - 2);
+            }
+            _cap.rectTransform.sizeDelta = new Vector2(width, _capHeight);
+        }
+
         internal void EnableCompactPair()
         {
             _compactPair = true;
@@ -168,9 +227,17 @@ namespace UPlayGround.UI.InputPrompt
             bool matchesDevice = _deviceFilter.Matches(device);
             bool visible = matchesDevice && (result.IsValid || !_hideWhenUnbound);
             if (_leftKey) _leftKey.enabled = _rightKey.enabled = false;
+            if (_cap && _cap.gameObject.activeSelf && (!visible || device != ActiveInputDevice.KeyboardMouse || !result.IsValid))
+                _cap.gameObject.SetActive(false);
             SetVisible(visible);
             if (!visible)
                 return;
+
+            if (_cap && result.IsValid && device == ActiveInputDevice.KeyboardMouse)
+            {
+                DrawHudKey(result);
+                return;
+            }
 
             bool canRenderCombo = result.Count > 1 && _comboContainer != null && _comboItemTemplate != null;
             if (_showModifierOnly && result.Count == 2)

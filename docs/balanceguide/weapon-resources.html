@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무기별 고유 자원 | UPlayGround 전투 도감</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#192f32;font:16px/1.65 "Pretendard","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1180px;margin:auto;padding:42px 32px}header{background:#123638;color:#fff;border-radius:20px;padding:34px 40px;position:relative;overflow:hidden}
+header svg{position:absolute;right:3%;top:0;height:100%;width:29%}header p{color:#cde1dc;max-width:70%;margin:0}
+small{letter-spacing:.1em;font-weight:700;color:#ffda90}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.055em;margin:12px 0}
+h2{font-size:23px;margin:34px 0 12px;letter-spacing:-.04em}h3,p{margin:0}section>p,footer{color:#526365;font-size:14px}
+.missing{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}article{background:white;border:1px solid #dcded6;padding:18px 22px;border-radius:12px}
+article b{color:#98501e;font-size:13px}article:first-child b{color:#336099}article p{font-size:15px;margin-top:6px}
+table{width:100%;border-spacing:0;table-layout:fixed;text-align:left;background:white;border-radius:12px;overflow:hidden;border:1px solid #dcded6;margin:14px 0}
+th,td{padding:16px;vertical-align:top}th{font-size:14px;background:#e0e9e4;color:#385451}td{border-top:1px solid #e4e6df;font-size:15px}
+td strong{display:block;font-size:18px}td span{display:block;color:#627473;font-size:13px;margin-top:4px}
+td:nth-child(2) strong{color:#00695b}tr:last-child td:nth-child(2) strong{color:#89511d}
+footer{border-top:1px solid #ccd4cd;margin-top:28px;padding:18px 0}a{color:#06695f;text-underline-offset:4px}nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:800px){main{padding:16px}header{padding:24px}header svg,thead,colgroup{display:none}header p{max-width:none}.missing{grid-template-columns:1fr}table,tbody,td{display:block}tr{display:grid;grid-template-columns:1fr 1fr;padding:16px;border-bottom:1px solid #ddd}td{padding:4px;border:0}td:nth-child(n+3){grid-column:1/-1}td:nth-child(n+3):before{content:attr(data-label);font-weight:bold;color:#00695b;margin-right:10px}}
+@media print{@page{size:A4;margin:10mm}main{padding:0}header{padding:15px}h1{font-size:26px}h2{font-size:17px;margin:14px 0 6px}article,th,td{padding:7px}body,td,article p,section>p,footer,td span{font-size:11px}td strong{font-size:14px}*{print-color-adjust:exact}tr,article{break-inside:avoid}}
+.missing{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}
+.missing article b{color:#98501e}
+.preview{display:grid;grid-template-columns:2.25fr 1fr;background:#142a2b;color:#fff;border-radius:14px;overflow:hidden;margin:14px 0}
+.scene{position:relative;align-self:center}.scene>img{width:100%;display:block}
+.badge{display:block;position:relative;aspect-ratio:1;width:100%;isolation:isolate}
+.scene .badge{position:absolute;width:13.5%;left:70.2%;top:86%;transform:translateY(-50%)}
+.badge{aspect-ratio:2.7}
+.badge img,.badge .cells{position:absolute;display:block}
+.bg{width:100%;height:167%;left:0;top:-33.5%;opacity:.85}.icon{width:29%;top:6%;left:14.5%}
+.badge .cells{display:flex;position:absolute;width:46.5%;left:41.25%;top:50%;transform:translateY(-50%)}
+.socket{position:relative;flex:1;aspect-ratio:1}
+.socket img{width:100%}
+.socket .fx{width:150%;left:-25%;top:0;opacity:var(--power)}
+.socket .rise{width:135%;left:-17%;top:-105%;opacity:0;animation:lift .65s ease-in-out both;filter:var(--tint)}
+@keyframes lift{0%{opacity:0;transform:translateY(20%) scale(.68)}50%{opacity:.82}100%{opacity:0;transform:translateY(-30%)}}
+@media(prefers-reduced-motion:reduce){.socket .rise{animation:none}}
+.badge .line,.socket .rim{filter:sepia(1) brightness(.8) saturate(1.5)}
+.badge .line{width:135%;height:20%;top:40%;left:-20%}
+.socket .rim,.socket .stroke{width:112%;height:136%;left:-6%;top:-18%;transform:rotate(-24deg)}
+.socket .stroke{filter:brightness(.2);width:88%;height:98%;left:6%;top:1%}.socket .lit{filter:var(--tint)}
+.socket .fx:not(.rise){height:96%;top:2%}.no-bg .bg,.no-icon .icon,.no-fx .fx,.no-cells .cells{visibility:hidden}
+.inspector{padding:16px;text-align:center;align-self:center}.inspector .badge{width:min(280px,96%);margin:auto}
+#note{color:#d7e4de;font-size:14px;margin:8px auto}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid #97aaa3;border-radius:9px;background:transparent;padding:5px 12px}
+button[aria-pressed=true]{background:#ffdc99;color:#213333;border-color:#ffdc99}
+#levels,.switches{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.switches{gap:10px 22px;padding:10px;background:#e4eae3;border-radius:10px}.switches input{accent-color:#166456}
+#gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+#gallery button{background:#fff;border-color:#d4dbd5;padding:6px 2px;font-size:14px;font-weight:bold}
+#gallery button[aria-pressed=true]{background:#fdf1d9;border-color:#956328;box-shadow:inset 0 0 0 1px #956328}
+#gallery .badge{max-width:250px;margin:auto}#gallery button>span:last-child{display:block;font-size:12px;font-weight:400}
+details{margin:14px 0}summary{cursor:pointer}details img{display:block;width:min(100%,700px);margin:auto}
+@media(max-width:900px){#gallery{grid-template-columns:repeat(2,1fr)}#gallery .badge{max-width:168px;margin:auto}.preview{grid-template-columns:1fr}.inspector .badge{width:210px}}
+@media print{.switches,#levels,details{display:none}.preview,#gallery{break-inside:avoid}section:nth-of-type(3){break-before:page}}
+</style>
+</head>
+<body><main>
+<header>
+<svg viewBox="0 0 300 240" aria-hidden="true" fill="none" stroke="#679c92">
+<circle cx="150" cy="120" r="110"/><circle cx="150" cy="120" r="94" stroke-dasharray="2 6"/>
+<path d="M0 120H300M150 0V240"/><g stroke="#ffda90" stroke-width="2"><path d="M30 120l32-44 32 44-32 44Z M206 120l32-44 32 44-32 44Z" fill="#23514d"/><path d="M105 120l45-69 45 69-45 69Z" fill="#ffda90"/><path d="M128 120l22-43 22 43-22 43Z" fill="#123638"/></g></svg>
+<small>UPLAYGROUND　 /　 전투 도감　 2026.12.28</small>
+<h1>무기별 고유 자원</h1>
+<p>대검의 차지를 포함해 본편 무기 7종의 자원을 우측 하단에 표시하는 시안입니다. 쌍도끼와 채찍은 설계 단계입니다.</p>
+</header>
+<section><h2>인게임 화면 · 설화의 대검</h2>
+<div class="missing">
+<a href="weapon-hud/play-first.png"><img src="weapon-hud/play-first.png" width="100%" alt="첫 번째 획만 켜지고 주황색 빛이 올라오는 모습">1단 충전</a>
+<a href="weapon-hud/play-peak.png"><img src="weapon-hud/play-peak.png" width="100%" alt="세 획이 모두 켜지고 마지막 획에서 빛이 올라오는 모습">3단 충전</a>
+</div>
+<p>Unity 격리 플레이에서 설화를 해금하고 가상 패드로 강공격을 유지했습니다. 우측 하단을 잘라낸 화면입니다. 0단부터 3단까지 차례로 채워지고 공격 후 0단으로 돌아왔습니다.</p></section>
+<section><h2>무기별 HUD 미리보기</h2>
+<p>무기를 선택하고 단계와 레이어를 바꿔 보세요. 조작 안내 왼쪽 아래에는 선택한 무기 하나만 표시합니다. 아래 무기 목록은 최대치 기준입니다.</p>
+<div class="preview">
+<div class="scene"><img src="weapon-hud/village.png" alt="제공된 마을 화면을 ImageGen으로 보정한 배치 예시"><div id="hud"></div></div>
+<div class="inspector"><h3 id="title"></h3><div id="zoom"></div><div id="levels" role="group" aria-label="현재 수량"></div><p id="note" aria-live="polite"></p></div>
+</div>
+<div class="switches" role="group" aria-label="레이어 표시">
+<label><input type="checkbox" checked value="bg"> 배경</label>
+<label><input type="checkbox" checked value="icon"> 무기 아이콘</label>
+<label><input type="checkbox" checked value="fx"> VFX</label>
+<label><input type="checkbox" checked value="cells"> 단계</label>
+</div>
+<div id="gallery" role="group" aria-label="무기 선택"></div>
+<p>ImageGen으로 만든 배치 예시입니다. 보정 과정에서 배경과 기존 안내 문구가 달라졌습니다. 무기별로 아이콘과 빛의 색을 바꾸고, 단계는 왼쪽부터 채웁니다. 세 획을 가는 금선으로 잇고, 빈칸은 먹색으로 표시합니다. 새로 채운 획 위로 0.65초 동안 빛이 올라갑니다.</p>
+<nav id="files"><a href="../../Assets/04.Images/UI/WeaponResource/background.png">배경 PNG</a><a id="iconFile">무기 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/vfx.png">상승 효과 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/glint.png">잔광 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/stroke.png">단계 붓결 PNG</a></nav>
+<details><summary>ImageGen 초기 원화 9종 보기</summary><img loading="lazy" src="weapon-hud/weapons.png" alt="카타나, 쌍검, 대검, 검과 방패, 창, 활, 지팡이, 쌍도끼, 채찍 순으로 배치한 최초 원화"></details>
+</section>
+<section><h2>본편 미적용 · 설계 시안 2종</h2>
+<div class="missing">
+<article><b>설계안만 확인</b><h3>쌍도끼 · 화린</h3><p>설계서의 ‘양날도끼’는 회전 3단을 쌓아 내려찍는 구상입니다. 화린의 기존 공격 세트에는 회전 자원이 연결돼 있지 않습니다.</p></article>
+<article><b>설계안만 확인</b><h3>채찍 · 리안</h3><p>최대 3명을 3초간 묶고 다시 강공격으로 당기는 구상입니다. 리안의 기존 공격 세트에는 이 묶임 규칙이 없습니다.</p></article>
+</div></section>
+<section><h2>본편 자원 7종과 표시 기준</h2>
+<p>현재 7종 모두 상한이 3입니다. 칸 수는 무기별 설정에 따릅니다. 검기는 MaxBladeEnergy, 방패의 힘은 maxPower, 대검은 stageThresholds의 개수, 나머지는 maxResource를 사용합니다. 0은 모든 칸이 빈 상태입니다.</p>
+<table aria-label="고유 자원 획득과 소비"><colgroup><col style="width:18%"><col style="width:15%"><col style="width:33%"><col style="width:34%"></colgroup>
+<thead><tr><th>무기와 적용 캐릭터</th><th>자원과 상한</th><th>쌓는 방법</th><th>사용과 소멸</th></tr></thead>
+<tbody>
+<tr><td><strong>대검</strong><span>설화 · 릴리</span></td><td><strong>차지</strong><span>최대 3단</span></td><td data-label="획득">강공격을 모으면 0.45초에 1단, 0.95초에 2단, 1.5초에 완충됩니다. 공격 판정과 동일하게 0.08초 전인 1.42초부터 3단을 표시합니다.</td><td data-label="사용">놓을 때의 단계로 공격합니다. 돌파참으로 보존한 단계는 1.6초간 표시하고, 공격하거나 보존 시간이 끝나면 비웁니다.</td></tr>
+<tr><td><strong>카타나</strong><span>청운 · 라온 · 아린<br>묵화는 기존 세트</span></td><td><strong>검기</strong><span>최대 3칸</span></td><td data-label="획득">연계 마무리 적중으로 1~2칸을 얻습니다. 반격 적중은 2칸, 회피 공격 적중은 1칸입니다.</td><td data-label="사용">끝까지 모은 발도에 남은 검기를 모두 씁니다. 소비량에 따라 검기 파동이 달라집니다.</td></tr>
+<tr><td><strong>쌍검</strong><span>월영 · 유라</span></td><td><strong>기세</strong><span>5점당 1칸 · 최대 3칸</span></td><td data-label="획득">약공격 적중은 1점, 뒤에서 맞히면 2점입니다. 연속으로 맞혀 기세를 유지합니다.</td><td data-label="사용">십자베기는 1칸, 난무는 지속 시간에 따라 소모합니다. 적중이 끊기면 1.6초 후부터 0.8초마다 1칸씩 줄고, 방어 중에는 감소가 멈춥니다.</td></tr>
+<tr><td><strong>검+방패</strong><span>금희 · 묘령</span></td><td><strong>방패의 힘</strong><span>최대 3칸</span></td><td data-label="획득">공격을 막으면 1칸, 맞기 직전에 막으면 2칸을 얻습니다.</td><td data-label="사용">방패 치기에 1칸을 쓰거나, 모아 둔 힘을 나눔의 방벽에 한꺼번에 씁니다.</td></tr>
+<tr><td><strong>창</strong><span>단홍 · 레이네</span></td><td><strong>투지</strong><span>100점당 1칸 · 최대 3칸</span></td><td data-label="획득">공격별 적중 점수에 창끝 적중 보너스 15점을 더합니다. 완벽 방어나 완벽 회피로 1칸을 얻습니다.</td><td data-label="사용">3칸을 채우면 연속 꿰뚫기가 열립니다. 일반 꿰뚫기는 한 번에 1칸을 쓰며 반격 등에는 예외가 있습니다.</td></tr>
+<tr><td><strong>지팡이</strong><span>봄 · 묘묘</span></td><td><strong>별</strong><span>최대 3개</span></td><td data-label="획득">일반 마력탄을 3번 맞히거나 끝까지 모은 탄을 맞혀 별을 얻습니다.</td><td data-label="사용">혜성에 별을 모아 쓰거나 방어에 사용합니다. 바닥에 남기는 별은 별도로 최대 2개까지 유지됩니다.</td></tr>
+<tr><td><strong>활</strong><span>은설 · 설아</span></td><td><strong>표식</strong><span>적마다 최대 3개</span></td><td data-label="획득">빠른 사격을 맞혀 해당 적에게 새깁니다. 표식을 더할 때마다 남은 시간이 10초로 갱신됩니다.</td><td data-label="사용">모은 화살로 표식을 터뜨립니다. 기술별로 소비 상한이 다르며, 갱신하지 않은 표식은 사라집니다.</td></tr>
+</tbody></table></section>
+<section><h2>적용 범위와 예외</h2>
+<p>캐릭터 정의 21개 중 이번 전투 이식 대상은 15명입니다. 기존 세트를 쓰는 묵화도 검기를 얻습니다. 세라는 설화·릴리의 대검 세트를 쓰지 않으며, 연화와 H09에는 별 규칙이 연결돼 있지 않습니다. 화린과 리안도 이번 이식 대상에서 빠졌습니다.</p>
+<p>기본 검은 단독 주 무기로 지정한 캐릭터가 없고 화살은 탄종이므로 9종 집계에서 제외했습니다. 공통 스태미나와 오의 게이지도 제외했습니다.</p></section>
+<footer>본편 코드와 데이터 기준입니다. 초기 설계서에서 자원이 없던 창에는 현재 투지가 적용돼 있습니다. 아래 링크는 저장소 안에서 열립니다.
+<nav><a href="../../Assets/10.Datas/Party/PlayerCharacters/">캐릭터 정의</a><a href="../../Assets/10.Datas/Combat/">무기별 수치</a><a href="../../Assets/10.Datas/Ability/Player/Signature/">전용 기술 세트</a><a href="../../Assets/02.Scripts/GameActor/Component/Player/PlayerCombat.Attack.cs">검기와 자원 표시</a><a href="../../Assets/02.Scripts/GameActor/Animation/MotionEvents/WeaponTechniqueEvent.cs">획득·소비 처리</a><a href="../work-status/weapon-web-port.md">이식 검증 기록</a><a href="../../Assets/docs/design/combat/player/WEAPON_IDENTITY_DESIGN.html">초기 설계안</a></nav></footer>
+<nav><a href="../../Assets/Resources/AttributeRegistry.asset">검기 상한</a><a href="../../Assets/10.Datas/Ability/Player/Signature/AbilitySet_GreatSwordArts.asset">대검 차지 기준</a></nav>
+</main>
+<script>
+const weapons=[
+ ['katana','카타나','검기',3,'칸',0,'반격과 마무리로 모은 검기를 표시합니다.'],
+ ['dual','쌍검','기세',3,'칸',108,'연속 적중으로 얻은 기세가 줄면 오른쪽부터 꺼집니다.'],
+ ['great','대검','차지',[0.45,0.95,1.5],'단',-145,'돌파참으로 보존한 단계도 그대로 표시합니다.'],
+ ['shield','검+방패','방패의 힘',3,'칸',-48,'직전에 막으면 두 칸이 한꺼번에 켜집니다.'],
+ ['spear','창','투지',3,'칸',170,'투지를 가득 채우면 연속 꿰뚫기가 열립니다.'],
+ ['bow','활','표식',3,'개',-15,'고정한 적의 표식만 셉니다. 고정하지 않으면 마지막으로 표식을 새긴 적을 따릅니다.'],
+ ['staff','지팡이','별',3,'개',83,'몸에 지닌 별만 셉니다. 바닥에 놓인 별은 제외합니다.'],
+ ['axe','쌍도끼','회전',3,'단',-168,'설계안 · 회전 단계를 표시하고 내려찍으면 비웁니다.'],
+ ['whip','채찍','묶임',3,'명',-98,'설계안 · 현재 묶인 적의 수입니다. 한 명씩 풀릴 때마다 한 칸이 꺼집니다.']
+].map(([id,name,label,limit,unit,hue,note])=>({id,name,label,limit,unit,hue,note,max:Array.isArray(limit)?limit.length:limit}));
+const el=id=>document.getElementById(id);
+let current=weapons[2],value=current.max;
+const art='../../Assets/04.Images/UI/WeaponResource/';
+function badge(w,n,previous=n){
+ const ink=['#5cf2ff','#e08cff','#ffad35','#66ffa3','#ff5e54','#35ffdb','#c2a6ff','#ff7640','#bde753'][weapons.indexOf(w)];const color='sepia(.86) saturate(3.1) hue-rotate('+(w.hue+139)+'deg) saturate(1.15)';
+ const cells=Array.from({length:w.max},(_,i)=>'<span class="socket"><img alt="" src="'+art+'stroke.png" class="rim"><img alt="" src="'+art+'stroke.png" class="stroke '+(i<n?'lit':'')+'">'+(i<n?'<img class="fx" alt="" src="'+art+'glint.png">':'')+(i>=previous&&i<n?'<img class="fx rise" alt="" src="'+art+'vfx.png">':'')+'</span>').join('');
+ return '<span class="badge" aria-hidden="true" style="--ink:'+ink+';--tint:'+color+';--power:'+(.42*n/w.max)+'"><img class="bg" alt="" src="'+art+'background.png"><img class="icon" alt="" src="weapon-hud/'+w.id+'.png"><span class="cells"><img class="line" alt="" src="../../Assets/04.Images/UI/WeaponResource/stroke.png">'+cells+'</span></span>';
+}
+function render(previous=value){
+ el('hud').innerHTML=el('zoom').innerHTML=badge(current,value,previous); el('title').textContent=current.name+' · '+current.label+' '+value+current.unit;
+ el('note').textContent=(Array.isArray(current.limit)&&value?(value===current.max?'1.42초부터 3단 판정, 1.5초에 완충됩니다. ':current.limit[value-1]+'초부터 '+value+'단입니다. '):'')+current.note;
+ el('iconFile').href='weapon-hud/'+current.id+'.png';
+ el('iconFile').textContent=current.name+' 아이콘 PNG';
+ Array.from(el('gallery').children).forEach((b,i)=>b.setAttribute('aria-pressed',weapons[i]===current));
+ Array.from(el('levels').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===value));
+}
+function select(w){
+ current=w;value=w.max;el('levels').replaceChildren();
+ for(let i=0;i<=w.max;i++){
+  const b=document.createElement('button');b.textContent=i+w.unit;
+  b.onclick=()=>{const previous=value;value=i;render(previous)};el('levels').append(b);
+ }
+ render();
+}
+for(const w of weapons){
+ const b=document.createElement('button');
+ b.innerHTML=badge(w,w.max)+w.name+'<span>'+w.label+' '+w.max+w.unit+(['axe','whip'].includes(w.id)?' · 설계':'')+'</span>';
+ b.onclick=()=>select(w);el('gallery').append(b);
+}
+document.querySelectorAll('.switches input').forEach(box=>{box.onchange=()=>document.body.classList.toggle('no-'+box.value,!box.checked);box.onchange()});
+select(current);
+</script></body></html>

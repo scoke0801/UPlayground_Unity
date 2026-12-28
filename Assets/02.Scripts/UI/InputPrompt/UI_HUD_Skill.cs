@@ -41,8 +41,7 @@ namespace UPlayGround.UI.InputPrompt
         [SerializeField, Min(0.01f)] private float _stateRefreshInterval = 0.05f;
         private float _nextStateRefresh;
         private readonly string[] _shownAbilities = new string[PlayerSkillLayout.Count];
-        private UnityEngine.UI.Image[] _bladePips;
-        private int _shownBladeEnergy = -1;
+        private WeaponResourceHud _weaponHud;
         private UnityEngine.UI.Image _modifierPanel;
         private TMPro.TextMeshProUGUI _modifierLabel;
         private RectTransform _modifierKey;
@@ -52,40 +51,6 @@ namespace UPlayGround.UI.InputPrompt
         private Tween _landscapeTween;
         private float _landscapeBlend;
 
-        private void RefreshBladeEnergy()
-        {
-            bool visible = _combat != null && _combat.UsesBladeEnergy;
-            if (_bladePips == null)
-            {
-                if (!visible) return;
-                UISkillSlot anchor = _slots.Find(slot => slot != null && slot.Token == ComboInputToken.LightAttack);
-                if (anchor == null) return;
-                _bladePips = new UnityEngine.UI.Image[3];
-                for (int i = 0; i < _bladePips.Length; i++)
-                {
-                    var pip = new GameObject("검기 " + (i + 1), typeof(RectTransform), typeof(UnityEngine.UI.Image))
-                        .GetComponent<UnityEngine.UI.Image>();
-                    pip.rectTransform.SetParent(anchor.transform, false);
-                    pip.rectTransform.anchorMin = pip.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-                    pip.rectTransform.anchoredPosition = new Vector2((i - 1) * 16f, 41f);
-                    pip.rectTransform.sizeDelta = new Vector2(11f, 11f);
-                    pip.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
-                    pip.raycastTarget = false;
-                    _bladePips[i] = pip;
-                }
-            }
-
-            int energy = visible ? _combat.BladeEnergy : -1;
-            if (energy == _shownBladeEnergy) return;
-            _shownBladeEnergy = energy;
-            for (int i = 0; i < _bladePips.Length; i++)
-            {
-                _bladePips[i].gameObject.SetActive(visible);
-                _bladePips[i].color = i < energy
-                    ? new Color32(255, 218, 134, 255)
-                    : new Color32(47, 56, 75, 235);
-            }
-        }
         private IInputService _layoutInput;
         private InputAction _skillModifier;
         private bool _showSkills;
@@ -204,6 +169,7 @@ namespace UPlayGround.UI.InputPrompt
             if (source == null || source.KeyIcon == null || source.Label == null) return;
 
             ((RectTransform)transform).sizeDelta = CombatHudSize;
+            if (!TryGetComponent<UISafeAreaFitter>(out _)) gameObject.AddComponent<UISafeAreaFitter>();
             foreach (var slot in _slots)
             {
                 if (slot == null) continue;
@@ -215,7 +181,7 @@ namespace UPlayGround.UI.InputPrompt
                     continue;
                 if (theme != null)
                     StyleCombatLabel(ribbon, slot.Label, theme);
-                slot.Label.color = skill && theme != null ? Color.Lerp(theme.Warning, Color.white, .55f) : Color.white;
+                slot.Label.color = skill && theme != null ? Color.Lerp(theme.Warning, Color.white, .55f) : HudGoldTrim.Ivory;
             }
 
             // 배경은 전환 키 바인딩과 무관하게 두 입력 레이어가 공유한다.
@@ -227,23 +193,31 @@ namespace UPlayGround.UI.InputPrompt
             background.raycastTarget = false;
             background.sprite = theme != null ? theme.CombatPanel : null;
             background.enabled = background.sprite != null;
-            if (theme != null) background.color = new Color(1, 1, 1, theme.HudInkOpacity);
+            if (theme != null) background.color = new Color(.83f, .87f, .92f, theme.HudInkOpacity);
             _inkBackground = background;
+            if (theme != null && theme.WeaponResource != null)
+                _weaponHud = new WeaponResourceHud(background.rectTransform.parent as RectTransform, theme.WeaponResource);
             if (theme != null && theme.SkillLandscape != null)
             {
                 _skillBackground = Instantiate(background, background.transform.parent);
                 _skillBackground.name = "SkillLandscape";
                 _skillBackground.transform.SetSiblingIndex(1);
                 _skillBackground.sprite = theme.SkillLandscape;
+                _skillBackground.color = new Color(.76f, .8f, .82f, theme.HudInkOpacity);
                 SetLandscapeBlend(0f);
             }
 
+            var outline = HudGoldTrim.Create(background.transform.parent, HudGoldTrim.Shape.Ring, Vector2.one * 372, Vector2.zero);
+            outline.transform.SetSiblingIndex(_skillBackground ? 2 : 1);
+            outline.canvasRenderer.SetAlpha(.55f);
             var panel = new GameObject("SkillModifier", typeof(RectTransform), typeof(UnityEngine.UI.Image), typeof(CanvasGroup));
             panel.GetComponent<CanvasGroup>().blocksRaycasts = false;
             _modifierPanel = panel.GetComponent<UnityEngine.UI.Image>();
             _modifierPanel.raycastTarget = false;
-            _modifierPanel.sprite = theme != null ? theme.ModifierRing : null;
-            _modifierPanel.enabled = _modifierPanel.sprite != null;
+            _modifierPanel.sprite = theme ? theme.ModifierRing : null;
+            _modifierPanel.color = new Color(.89f, .83f, .68f, .52f);
+            _modifierPanel.enabled = false;
+            HudGoldTrim.Create(_modifierPanel.transform, HudGoldTrim.Shape.Ring, Vector2.one * 84, Vector2.zero);
             var rect = _modifierPanel.rectTransform;
             rect.SetParent(source.transform.parent, false);
             rect.anchorMin = rect.anchorMax = Vector2.right;
@@ -252,6 +226,7 @@ namespace UPlayGround.UI.InputPrompt
             var key = Instantiate(source.KeyIcon, rect);
             _modifierKey = (RectTransform)key.transform;
             _modifierKey.anchoredPosition = new Vector2(0, 15);
+            key.StyleHud(31, 66);
             key.SetAction(InputMapNames.PlayerAction, PlayerAction.SkillModifier);
             _modifierLabel = Instantiate(source.Label, rect);
             var label = _modifierLabel.rectTransform;
@@ -266,7 +241,7 @@ namespace UPlayGround.UI.InputPrompt
         {
             ribbon.enabled = false;
             ribbon.rectTransform.sizeDelta = new Vector2(108, 28);
-            ribbon.rectTransform.anchoredPosition = new Vector2(0, -40);
+            ribbon.rectTransform.anchoredPosition = new Vector2(0, -42);
             label.rectTransform.sizeDelta = Vector2.zero;
             label.rectTransform.anchoredPosition = Vector2.zero;
             label.fontSizeMax = theme.LabelSize;
@@ -278,6 +253,11 @@ namespace UPlayGround.UI.InputPrompt
             // 앞쪽 채색이 가리는 양을 반영해 전환 중에도 바탕의 불투명도를 유지한다.
             float alpha = _inkBackground.color.a;
             _skillBackground.canvasRenderer.SetAlpha(blend);
+            foreach (var slot in _slots)
+            {
+                if (!slot || SlotPosition(slot.Token) == Vector2.zero) continue;
+                slot.SetLayerOpacity(IsSkillSlot(slot.Token) ? blend : 1 - blend);
+            }
             _inkBackground.canvasRenderer.SetAlpha(blend >= 1f ? 0f : (1f - blend) / (1f - alpha * blend));
         }
 
@@ -298,7 +278,8 @@ namespace UPlayGround.UI.InputPrompt
             _modifierTween?.Kill();
             _modifierTween = null;
             _modifierPanel.gameObject.SetActive(_skillModifier != null);
-            _modifierLabel.color = held && theme != null ? theme.Warning : Color.white;
+            _modifierPanel.enabled = held && _modifierPanel.sprite;
+            _modifierLabel.color = held && theme != null ? theme.Warning : HudGoldTrim.Ivory;
             var rect = _modifierKey;
             var scale = Vector3.one * (held && theme != null ? theme.PressedScale : 1f);
             if (instant)
@@ -379,6 +360,8 @@ namespace UPlayGround.UI.InputPrompt
                     rect.anchoredPosition = SlotPosition(slot.Token);
                 bool visible = SlotPosition(slot.Token) != Vector2.zero && IsSkillSlot(slot.Token) == held;
                 slot.SetLayerVisible(visible);
+                if (_skillBackground && SlotPosition(slot.Token) != Vector2.zero)
+                    slot.SetLayerOpacity(IsSkillSlot(slot.Token) ? _landscapeBlend : 1 - _landscapeBlend);
                 if (!visible) continue;
                 if (slot == _contextSlot && chainOpened) slot.PlayChainReady();
                 else if (!force && (slot == _contextSlot ? action != null : layerChanged)) slot.PlayLayerEntry(theme);
@@ -510,6 +493,7 @@ namespace UPlayGround.UI.InputPrompt
             if (_abilityReader != null)
                 _abilityReader.StateChanged -= OnAbilityStateChanged;
 
+            _weaponHud?.Hide();
             _player         = player;
             _combat         = player != null ? player.GetCombat() : null;
             _gauge          = player != null ? player.SkillGauge  : null;
@@ -629,7 +613,7 @@ namespace UPlayGround.UI.InputPrompt
                     {
                         _shownAbilities[slot.GaugeSlot] = string.Empty;
                         slot.SetUnavailable();
-                        slot.SetDefaultLabel("비어 있음");
+                        slot.SetEmptySkill();
                         _lastSignature = NoSignature;
                     }
                 }
@@ -656,10 +640,11 @@ namespace UPlayGround.UI.InputPrompt
                 if (_player != player || !ReferenceEquals(_abilityReader, reader))
                     Bind(player);
                 ApplyGaugeStates();
-                RefreshBladeEnergy();
+                _weaponHud?.Refresh(_combat);
                 _nextStateRefresh = Time.unscaledTime + _stateRefreshInterval;
             }
 
+            _weaponHud?.Animate();
             if (_player == null || _combat == null) return;
 
             var window  = _player.ComboInputTracker.GetWindow();
@@ -768,7 +753,7 @@ namespace UPlayGround.UI.InputPrompt
             var slot = Instantiate(template, template.transform.parent);
             slot.name = "UISkillSlot_" + action;
             slot.Configure(token, null, action, true, false, true);
-            slot.SetDefaultLabel("비어 있음");
+            slot.SetEmptySkill();
             _slots.Add(slot);
         }
 
@@ -815,8 +800,7 @@ namespace UPlayGround.UI.InputPrompt
             }
             else if (PlayerSkillLayout.EquippedIndex((PlayerSkillSlot)slot.GaugeSlot) >= 0)
             {
-                slot.SetIcon(null);
-                slot.SetDefaultLabel("비어 있음");
+                slot.SetEmptySkill();
             }
         }
 

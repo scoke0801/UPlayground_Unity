@@ -93,7 +93,10 @@ namespace UPlayGround.UI.InputPrompt
         public void AlignCombatIcons(UIVisualThemeSO theme)
         {
             if (_keyIcon != null)
-                ((RectTransform)_keyIcon.transform).anchoredPosition = new Vector2(0, 44);
+            {
+                ((RectTransform)_keyIcon.transform).anchoredPosition = new Vector2(0, 45);
+                _keyIcon.StyleHud(31, 102);
+            }
             // 입력 펀치의 부모와 클릭 영역은 유지하고 마름모 배경만 투명하게 한다.
             if (_tweenTarget != null && _tweenTarget.TryGetComponent<Image>(out var frame))
             {
@@ -104,6 +107,9 @@ namespace UPlayGround.UI.InputPrompt
                 if (_cooldownFill != null)
                 {
                     _cooldownFill.sprite = theme.CombatPanel;
+                    _cooldownFill.type = Image.Type.Filled;
+                    _cooldownFill.fillMethod = Image.FillMethod.Radial360;
+                    _cooldownFill.fillOrigin = (int)Image.Origin360.Top;
                     _cooldownFill.rectTransform.sizeDelta = Vector2.one * 60;
                 }
                 if (_comboGlow != null && _comboGlow.TryGetComponent<Image>(out var glow))
@@ -118,7 +124,8 @@ namespace UPlayGround.UI.InputPrompt
                 }
             }
             if (_iconImage == null) return;
-            _iconImage.rectTransform.sizeDelta = Vector2.one * 48;
+            if (!UI_HUD_Skill.IsSkillSlot(Token)) _iconImage.color = HudGoldTrim.Ivory;
+            _iconImage.rectTransform.sizeDelta = Vector2.one * 56;
             _iconImage.rectTransform.anchoredPosition = Vector2.zero;
         }
 
@@ -165,6 +172,21 @@ namespace UPlayGround.UI.InputPrompt
         private UPlayGround.Data.Config.SettingsData _settings;
         private bool _unavailable;
         private bool _layerVisible = true;
+        private float _layerOpacity = 1f;
+        private HudGoldTrim _emptyKnot;
+        internal void SetLayerOpacity(float opacity)
+        {
+            _layerOpacity = opacity;
+            if (_dimGroup) _dimGroup.alpha = opacity * Mathf.Max(.59f, _stateAlpha * _contextAlpha);
+        }
+
+        internal void SetEmptySkill()
+        {
+            SetIcon(null);
+            SetDefaultLabel(string.Empty);
+            if (!_emptyKnot) _emptyKnot = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Knot, Vector2.one * 36, Vector2.zero);
+            _emptyKnot.enabled = true;
+        }
         private float _stateAlpha = 1f;
         private bool _contextIdle;
         private float _contextAlpha = 1f;
@@ -175,7 +197,8 @@ namespace UPlayGround.UI.InputPrompt
             _contextIdle = idle;
             _contextAlpha = idle ? theme?.ChainIdleAlpha ?? _dimAlpha : 1f;
             if (idle) _entryTween?.Kill(true);
-            SetLayerVisible(_layerVisible);
+            SetLayerOpacity(_layerOpacity);
+            if (_dimGroup) _dimGroup.blocksRaycasts = _layerVisible && !_unavailable && !_contextIdle;
         }
 
         internal void PlayChainReady()
@@ -195,13 +218,14 @@ namespace UPlayGround.UI.InputPrompt
             _layerVisible = visible;
             if (_dimGroup == null) return;
             _dimGroup.blocksRaycasts = visible && !_unavailable && !_contextIdle;
-            _dimGroup.alpha = visible ? _stateAlpha * _contextAlpha : 0f;
+            SetLayerOpacity(visible ? 1f : 0f);
         }
 
         private void SetStateAlpha(float alpha)
         {
             _stateAlpha = alpha;
-            SetLayerVisible(_layerVisible);
+            SetLayerOpacity(_layerOpacity);
+            if (_dimGroup) _dimGroup.blocksRaycasts = _layerVisible && !_unavailable && !_contextIdle;
         }
         private System.Action<UISkillSlot> _clickHandler;
 
@@ -254,6 +278,7 @@ namespace UPlayGround.UI.InputPrompt
 
             if (_iconImage != null)
             {
+                if (_emptyKnot) _emptyKnot.enabled = false;
                 _iconImage.sprite  = _icon;
             }
             _unavailable = false;
@@ -300,6 +325,7 @@ namespace UPlayGround.UI.InputPrompt
             if (_iconImage == null)
                 return;
             _iconDefaultPreserveAspect ??= _iconImage.preserveAspect;
+            if (_emptyKnot) _emptyKnot.enabled = false;
             _iconImage.sprite = icon;
             _iconImage.preserveAspect = preserveAspect || _iconDefaultPreserveAspect.Value;
             RefreshIconVisibility();

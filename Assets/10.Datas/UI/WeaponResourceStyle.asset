@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32fcfabadde20474f80507792b179d3c, type: 3}
+  m_Name: WeaponResourceStyle
+  m_EditorClassIdentifier: UPlayGround.UI::UPlayGround.UI.WeaponResourceStyleSO
+  weapons:
+  - weapon: 10
+    icon: {fileID: 2800000, guid: 6ba2f4be9005463ba10d19a03661d5f9, type: 3}
+    tint: {r: 0.36, g: 0.95, b: 1, a: 1}
+  - weapon: 14
+    icon: {fileID: 2800000, guid: 7f735ab0d74e413895825b9e254a7ca2, type: 3}
+    tint: {r: 0.88, g: 0.55, b: 1, a: 1}
+  - weapon: 3
+    icon: {fileID: 2800000, guid: d56ff6d18fd94593abd8dbc35af06dce, type: 3}
+    tint: {r: 1, g: 0.68, b: 0.21, a: 1}
+  - weapon: 2
+    icon: {fileID: 2800000, guid: 0f39622b65a141bf94a4c729f2315293, type: 3}
+    tint: {r: 0.4, g: 1, b: 0.64, a: 1}
+  - weapon: 13
+    icon: {fileID: 2800000, guid: f9bfab4f81234e648107e6e498f6a3de, type: 3}
+    tint: {r: 1, g: 0.37, b: 0.33, a: 1}
+  - weapon: 4
+    icon: {fileID: 2800000, guid: 082e7480bb26457a8a965f38fa0aa1e9, type: 3}
+    tint: {r: 0.76, g: 0.65, b: 1, a: 1}
+  - weapon: 5
+    icon: {fileID: 2800000, guid: 3d40caef8cbc4a76b1deb38faa45b902, type: 3}
+    tint: {r: 0.21, g: 1, b: 0.86, a: 1}
+  background: {fileID: 2800000, guid: 537c8bea968c436c90cee6aaf9262967, type: 3}
+  glow: {fileID: 2800000, guid: 834e143b8824419b81f1a8a8a95ad375, type: 3}
+  stroke: {fileID: 2800000, guid: 690af3c719084327afc8e6fec715a1b5, type: 3}
+  trim: {r: 0.81, g: 0.69, b: 0.46, a: 0.94}
+  unlit: {r: 0.095, g: 0.115, b: 0.14, a: 1}
+  glint: {fileID: 2800000, guid: 57d5f6dec073446d989c08cd73ac29a1, type: 3}
+  offset: {x: -382, y: -120}
+  size: 350
+  riseSeconds: 0.65
+  riseDistance: 54
+  idleAlpha: 0.22
+  pulseAlpha: 0.52

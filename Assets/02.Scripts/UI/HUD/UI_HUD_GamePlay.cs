@@ -300,7 +300,7 @@ namespace UPlayGround.UI
 
             var quickSlot = UIMgr.ShowUI(UIKeyType.HudQuickSlot)?.GetComponent<UI_HUD_QuickSlot>();
             quickSlot?.SetInk(_disc);
-            _hudParty?.SetStatusArt(_partyInk, _disc, _partyBrush, _hudPlayerInfo?.EnergyRailTemplate);
+            _hudParty?.SetStatusArt(_partyInk, _disc);
             _hudPlayerInfo?.BindPartyRail(_hudParty, _partyBrush, _ultimateInk);
             if (_feedback)
             {

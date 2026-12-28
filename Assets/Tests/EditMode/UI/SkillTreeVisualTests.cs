@@ -59,9 +59,16 @@ namespace UPlayGround.UI.Tests
                 Transform graph = window.Find("Graph/Path/Nodes");
                 Assert.That(graph.Find("Basic"), Is.Not.Null);
                 Assert.That(window.Find("Graph").GetComponent<ScrollRect>().vertical, Is.True);
+                int free = 0;
                 foreach (SkillNodeDefinition node in preview.Tree.nodes)
-                    Assert.That(graph.Find("Node_" + node.NormalizedId) == null,
-                        Is.EqualTo(node.IsGrantedByDefault), node.NormalizedId);
+                {
+                    bool starting = node.IsGrantedByDefault && node.effects[0] is AbilityUnlockEffect unlock &&
+                        service.GetPoolSkillName(preview.Tree.characterType, unlock.abilityId) != null;
+                    if (starting) free++;
+                    Assert.That(graph.Find("Node_" + node.NormalizedId) != null,
+                        Is.EqualTo(!node.IsGrantedByDefault || starting), node.NormalizedId);
+                }
+                Assert.That(free, Is.EqualTo(2));
                 Assert.That(tabs.Find("Character_H09"), Is.Null);
                 Assert.That(tabs.childCount, Is.EqualTo(1));
                 Invoke(view, "SelectCharacterTab", 0);
@@ -420,12 +427,21 @@ namespace UPlayGround.UI.Tests
                     1 => new GrowthChallenge("브레이크로 공격 끊기", 1, 2, 2),
                     _ => new GrowthChallenge("브레이크 중 궁극기 적중", 1, 1, 2)
                 };
-                case "GetSkillPreviewKey": return (string)args[1] switch
+                case "GetSkillPreviewKey":
                 {
-                    "Player.Katana.Flurry" => new global::UPlayGround.Data.Actor.Animation.MotionKey("Katana.Ability.Skill.5"),
-                    "Player.Katana.Shatter" => new global::UPlayGround.Data.Actor.Animation.MotionKey("Katana.Ability.Skill.4"),
-                    _ => default
-                };
+                    // 실제 캐릭터의 상속된 기술과 실행 모션을 조회해 기술 교체 뒤에도 같은 화면을 검사한다.
+                    var character = AssetDatabase.LoadAssetAtPath<PlayerCharacterDefinitionSO>(
+                        $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{args[0]}.asset");
+                    var abilities = character?.abilitySet?.GetRuntimeAbilities();
+                    if (abilities != null)
+                        foreach (var ability in abilities)
+                            if (ability != null && ability.abilityId == (string)args[1] && ability.variants != null)
+                                foreach (var variant in ability.variants)
+                                    if (global::UPlayGround.Ability.UPlayGround.UPlayGroundAbilityPayloadResolver.TryResolve(
+                                            variant, out var key, out var attack) && !attack.isMotionContentPending)
+                                        return key;
+                    return default(global::UPlayGround.Data.Actor.Animation.MotionKey);
+                }
                 case "AcquireCharacterPreviewModelAsync":
                     return Activator.CreateInstance(targetMethod.ReturnType, new ModelLease());
                 case "GetSkillTree": return RosterTrees != null
@@ -444,7 +460,14 @@ namespace UPlayGround.UI.Tests
                     return false;
                 case "GetSkillNodeRank": return Rank((string)args[1]);
                 case "HasSpentSkillNodes": return true;
-                case "GetPoolSkillName": return (string)args[1] == "preview" ? "시험 기술" : null;
+                case "GetPoolSkillName":
+                {
+                    if ((string)args[1] == "preview") return "시험 기술";
+                    var character = AssetDatabase.LoadAssetAtPath<PlayerCharacterDefinitionSO>(
+                        $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{args[0]}.asset");
+                    return character?.abilitySet?.GetSkillPool()
+                        .FirstOrDefault(a => a && a.abilityId == (string)args[1])?.presentation.displayName;
+                }
                 case "GetEquippedSkillName": return "비어 있음";
                 case "TryEquipSkill":
                 case "CycleEquippedSkill":

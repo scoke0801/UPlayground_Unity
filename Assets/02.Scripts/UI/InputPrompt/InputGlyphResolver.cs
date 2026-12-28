@@ -15,10 +15,13 @@ namespace UPlayGround.UI.InputPrompt
         public readonly Sprite Sprite;
         public readonly string Text;
 
-        private GlyphPart(Sprite sprite, string text)
+        internal readonly string ControlPath;
+
+        internal GlyphPart(Sprite sprite, string text, string controlPath = null)
         {
             Sprite = sprite;
             Text = text;
+            ControlPath = controlPath;
         }
 
         public bool HasSprite => Sprite != null;
@@ -221,11 +224,9 @@ namespace UPlayGround.UI.InputPrompt
             // 글리프 데이터 생성기(InputGlyphDataGenerator)와 동일하게 effectivePath 세그먼트를 쓰면 생성·조회 키가 항상 일치한다.
             string lookupKey = ToControlPathSegment(action.bindings[bindingIndex].effectivePath);
 
-            if (glyphData != null && glyphData.TryResolve(device, brand, lookupKey, out Sprite sprite))
-                return GlyphPart.Of(sprite, display);
-
-            // 매핑되지 않은 키는 회색 박스가 아니라 원문 텍스트로 노출해 누락을 가시화.
-            return GlyphPart.TextOnly(display);
+            Sprite sprite = null;
+            if (glyphData != null) glyphData.TryResolve(device, brand, lookupKey, out sprite);
+            return new GlyphPart(sprite, display, action.bindings[bindingIndex].effectivePath);
         }
 
         // GetBindingDisplayString은 내부에서 InputControlPath.ToHumanReadableString을 거치는데,

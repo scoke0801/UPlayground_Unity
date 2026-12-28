@@ -10,7 +10,7 @@ using UPlayGround.Manager;
 namespace UPlayGround.UI
 {
     /// <summary>
-    /// 화면 하단 중앙의 소모품 퀵슬롯.
+    /// 메인 초상 오른쪽의 소모품 퀵슬롯.
     /// PlayerAction의 방향별 QuickSlot 액션으로 등록 아이템을 사용한다.
     /// </summary>
     public sealed class UI_HUD_QuickSlot : UI_Base
@@ -19,6 +19,8 @@ namespace UPlayGround.UI
         [SerializeField] private List<UIHudQuickSlotEntry> _slots = new();
         private IInputService _input;
         private CanvasGroup _group;
+        private HudGoldTrim _centerKnot;
+        private readonly Image[] _links = new Image[4];
         private UIVisualThemeSO _theme;
         private InputAction _modifier;
         private float _baseAlpha = 1f;
@@ -32,24 +34,50 @@ namespace UPlayGround.UI
         {
             if (_group == null)
             {
-                var size = new Vector2(514, 104);
+                var size = Vector2.one * 256;
                 var root = (RectTransform)transform;
-                root.anchorMin = root.anchorMax = new Vector2(.5f, 0);
+                if (!TryGetComponent<UISafeAreaFitter>(out var fitter)) fitter = gameObject.AddComponent<UISafeAreaFitter>();
+                fitter.SetCorner(Vector2.zero);
                 root.pivot = Vector2.one * .5f;
-                root.anchoredPosition = Vector2.up * 79;
+                root.anchoredPosition = new Vector2(1012, 140);
+                root.localScale = Vector3.one * .78f;
                 root.sizeDelta = size;
                 _group = new GameObject("QuickSlotGroup", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<CanvasGroup>();
                 _group.transform.SetParent(transform, false);
                 ((RectTransform)_group.transform).sizeDelta = size;
                 _group.blocksRaycasts = false;
+                // 반투명한 빈 칸 안으로 선이 비치지 않게 네 칸 사이의 호만 그린다.
+                for (int i = 0; i < _links.Length; i++)
+                {
+                    var link = new GameObject("SlotLink", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                    link.transform.SetParent(_group.transform, false);
+                    link.rectTransform.sizeDelta = Vector2.one * 180;
+                    link.rectTransform.localRotation = Quaternion.Euler(0, 0, -32 - 90 * i);
+                    link.type = Image.Type.Filled;
+                    link.fillMethod = Image.FillMethod.Radial360;
+                    link.fillOrigin = (int)Image.Origin360.Top;
+                    link.fillClockwise = true;
+                    link.fillAmount = 26f / 360f;
+                    link.color = new Color(1, 1, 1, .44f);
+                    link.raycastTarget = false;
+                    _links[i] = link;
+                }
+                _centerKnot = HudGoldTrim.Create(_group.transform, HudGoldTrim.Shape.Knot, Vector2.one * 28, Vector2.zero);
                 for (int i = 0; i < _slots.Count; i++)
                 {
                     _slots[i].transform.SetParent(_group.transform, false);
-                    _slots[i].PrepareLayout(i, _slots.Count);
+                    _slots[i].PrepareLayout(i);
                 }
             }
 
             _theme = UIVisualThemeProvider.Current;
+            var ring = _theme ? _theme.ModifierRing : null;
+            foreach (var link in _links)
+            {
+                link.sprite = ring;
+                link.enabled = ring != null;
+            }
+            foreach (var slot in _slots) slot.SetRing(ring);
         }
 
         private void UpdatePresentation(bool immediate)
@@ -79,7 +107,8 @@ namespace UPlayGround.UI
         private void RefreshPrompts()
         {
             _modifier = _input?.GetAction(InputMapNames.PlayerAction, PlayerAction.SkillModifier);
-            foreach (var slot in _slots) slot.LayoutPrompt();
+            bool gamepad = _input?.ActiveDevice == ActiveInputDevice.Gamepad;
+            foreach (var slot in _slots) slot.LayoutPrompt(gamepad);
         }
 
         protected override void RegisterInputEvents()
@@ -170,6 +199,8 @@ namespace UPlayGround.UI
 
             for (int i = 0; i < _slots.Count; i++)
                 _slots[i]?.Refresh(inventory);
+            // 아래 칸의 키가 가운데까지 올라오므로 장식과 겹치지 않게 한다.
+            if (_centerKnot) _centerKnot.enabled = _slots.Count <= 2 || !_slots[2].HasItem;
         }
 
         public void TryUseSlot(int slotIndex)

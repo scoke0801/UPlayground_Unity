@@ -2,6 +2,18 @@
 
 ## 현재 상태
 
+**원형 몸체와 의상 착탈** · [대기 전](evidence/mukhwa-fit-oldIdle0.png) · [대기 후](evidence/mukhwa-fit-newIdle0.png) · [사선](evidence/mukhwa-fit-newangle.png) · [후면](evidence/mukhwa-fit-newback.png) · [전신](evidence/mukhwa-fit-newfull.png) · [격리 Play](evidence/mukhwa-fit-play.png)
+
+[실제 플레이어 변형](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab)에서 Body25의 Mukhwa_AsterBody_Restored를 계속 표시한다. 아래의 착의용 목·손·다리 피부 전환과 어깨 보정 기록은 이전 단계다. 상속 원본과 제작 프리팹은 유지했다. 착의용 목과 손 렌더러를 끄고 BP21_visible에는 스타킹과 속바지만 연결했다. 저고리는 몸체의 자세 보정을 따르고 치맛단은 기존 지지 본을 쓴다. 신발은 앞코와 발등을 넓히고 밑창을 얇게 했다.
+
+저장본에서 기준 자세와 카타나 대기·달리기·방어·첫 공격·전방 회피 각 4시점의 오브젝트·렌더러 착탈을 비교했다. 몸체 47,261점이 허용 오차 0.001mm 안에서 유지됐다. Blender에서 겹깃과 양쪽 신발은 21표본 모두 몸체와 삼각형 교차가 없었다. 저고리와 치마를 합친 outfit은 기준 자세에서 0쌍, 동작 중 124~1,164쌍이었다. 팔을 모을 때 소매 안쪽과 몸통, 일부 달리기·회피에서 하체와 옷이 겹친다. 이 수에는 옷 속 접촉도 포함된다. 격리 Play에서는 RiverBasin4km 대기 중 착탈과 개별 전환을 확인했다. 실시간 전투 중 천의 움직임과 최종 외형은 사용자 테스트 대기다.
+
+재생성은 [묵화 의상 작업 폴더](../../ArtSource/BlackPlum/AsterFit/Outfit/)에서 보존한 원본 기준 자세 5개를 사용한다. 저장소 루트에서 NumPy와 SciPy로 fit.py를 실행한 뒤 Unity 편집 모드에서 install.csx, preview.csx 순으로 실행하고 Blender 백그라운드에서 contact.py로 확인한다. install.csx는 플레이어 변형과 전용 메시 5개를 갱신한다. 몸체나 골격이 변경되면 기준 자세부터 다시 추출한다. 이전 착의 손 생성기를 최종 단계로 실행하지 않는다.
+
+**저고리 어깨선** · [공용 대기와 전용 대기 전후](evidence/mukhwa-shoulders.html) · [격리 플레이 정면](evidence/mukhwa-shoulders-play.png). [런타임 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/PlayerModel_Mukhwa.prefab)의 저고리에서 양쪽 위팔 슬롯만 소매 전용 본으로 연결했다. [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Humanoid/Build.cs.txt)는 어깨 아래에 원래 스킨의 회전 중심을 보존하고, [JointPoseCorrective](../../Assets/02.Scripts/GameActor/Animation/JointPoseCorrective.cs)는 무기 파지가 끝난 뒤 그리기 직전에 소매를 그 위치에서 팔꿈치 쪽으로 돌린다. 편집 모드에서 클립을 직접 샘플링할 때는 저고리의 `RefreshPose()`를 호출한 다음 메시를 베이크한다. 머리, 의상 메시와 가중치, 구동 골격과 손·무기 소켓은 유지했다. 이 보정은 저고리에만 적용된다.
+
+실제 플레이어 프리팹의 정면 평행 투영에서 공용 대기 0.5초의 머리 폭은 23.4cm, 양쪽 위팔 관절 평균 높이의 저고리 폭은 22.3→29.7cm였다. 묵화 전용 대기에서는 22.7→29.0cm였다. 조명과 클립 시각을 맞추고 물리를 끈 프리뷰다. RiverBasin4km 격리 Play에서는 물리 6종이 활성화된 상태로 대화 21, 대기 738, 이동 39, 공격 51, 가드 16프레임을 기록했다. 양쪽 어깨 기준점과 보조 본의 위치 차이는 기록 정밀도에서 0mm였다. 전체 동작의 의상 관통과 최종 외형은 사용자 테스트 대기다.
+
 **자동 깜빡임과 앞머리** · 묵화의 `dialogueFace.blinkDuringLocomotion`을 켰다. 대기·지상 이동·정지·제자리 회전에서 같은 타이머를 쓰고 대화와 명시적 눈 표정의 기존 제어를 유지한다. 기본 프로필은 2.5~6초 간격, 0.16초 지속이다.
 
 현재 얼굴은 29,357정점, 28키다. [후처리](../../ArtSource/BlackPlum/Modular/refine_fringe.py)는 [변경 전 얼굴](../../ArtSource/BlackPlum/Modular/face-before.asset.gz)을 풀어 복원한 상태에서 실행한다. 결과는 `output/mukhwa-look/face_r02.asset`에 생성된다. 앞머리 중앙이 눈꺼풀에 끌리는 현상을 줄이기 위해 깜빡임·좌우 윙크의 Z 변형 3,478개를 조절했다. UV3.y 양수는 홍채, 음수는 앞머리이며 Sway_Face의 _IrisFrame과 함께 사용한다. 독립 안구는 없다.

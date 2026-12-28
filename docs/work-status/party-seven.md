@@ -1,6 +1,6 @@
 # 동료 7명 등록과 출전 검증
 
-기존 저장 ID 1~14를 보존하고 [캐릭터 목록](../../Assets/10.Datas/Party/PlayerCharacterCatalog.asset)에 15~21을 추가했다. [파티 설정](../../Assets/10.Datas/Party/PartyConfig.asset)에 성장과 스킬 트리를 각각 연결했다. 스킬 노드 ID는 개인별로 분리했다. 기존 같은 무기의 공격·모션과 게이지를 공유한다.
+기존 저장 ID 1~14를 보존하고 [캐릭터 목록](../../Assets/10.Datas/Party/PlayerCharacterCatalog.asset)에 15~18, 20~22를 등록했다. 여화가 사용하던 19는 비워 두었다. [파티 설정](../../Assets/10.Datas/Party/PartyConfig.asset)에 성장과 스킬 트리를 각각 연결했다. 스킬 노드 ID는 개인별로 분리했다. 기존 같은 무기의 공격·모션과 게이지를 공유한다.
 
 | ID | 캐릭터와 제작 기록 | 무기 | 전투 기준 | 정의와 플레이용 프리팹 | 원화 기반 투명 스프라이트 |
 |---|---|---|---|---|---|
@@ -8,7 +8,7 @@
 | 16 | [금희](kingfisher-guard.md) | 검방패 | MyoRyeong | [Geumhwi](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Geumhwi.asset) · [Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab) | [얼굴](../../Assets/04.Images/UI/Portrait/Player_Geumhwi_SmallIcon.png) · [전신](../../Assets/04.Images/UI/Portrait/Player_Geumhwi_Full.png) |
 | 17 | [월영](twin-daggers.md) | 쌍단검 | Yura | [Woryeong](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Woryeong.asset) · [Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab) | [얼굴](../../Assets/04.Images/UI/Portrait/Player_Woryeong_SmallIcon.png) · [전신](../../Assets/04.Images/UI/Portrait/Player_Woryeong_Full.png) |
 | 18 | [단홍](red-lancer.md) | 창 | Reine | [Danhong](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Danhong.asset) · [Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab) | [얼굴](../../Assets/04.Images/UI/Portrait/Player_Danhong_SmallIcon.png) · [전신](../../Assets/04.Images/UI/Portrait/Player_Danhong_Full.png) |
-| 19 | [설화](seolhwa.md) 예정 | 대검 | Sera | 여화 제거 후 출전 등록 해제 | 미등록 |
+| 22 | [설화](seolhwa.md) | 대검 | Sera | [Seolhwa](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Seolhwa.asset) | [얼굴](../../Assets/04.Images/UI/Portrait/Player_Seolhwa_SmallIcon.png) · [전신](../../Assets/04.Images/UI/Portrait/Player_Seolhwa_Full.png) · [컷인](../../Assets/04.Images/SkillCutIn/CutIn_Seolhwa.png) |
 | 20 | [봄](star-mage.md) | 지팡이 | YeonHoa | [Bom](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Bom.asset) · [Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab) | [얼굴](../../Assets/04.Images/UI/Portrait/Player_Bom_SmallIcon.png) · [전신](../../Assets/04.Images/UI/Portrait/Player_Bom_Full.png) |
 | 21 | [은설](archer-concepts.md) | 활 | SeolA | [Eunseol](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Eunseol.asset) · [Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab) | [얼굴](../../Assets/04.Images/UI/Portrait/Player_Eunseol_SmallIcon.png) · [전신](../../Assets/04.Images/UI/Portrait/Player_Eunseol_Full.png) |
 
@@ -16,7 +16,7 @@
 
 - 개발 치트의 파티 탭에서 해금하거나 기존 영입 노드에 위 캐릭터를 지정한다. 출전 자리가 남으면 동료로 생성되고, 가득 차면 보유 목록에서 편성할 수 있다. 시작 캐릭터 선택, 기존 퀘스트와 필드 배치는 유지했다.
 - 원본 외형은 제작 폴더에 보존한다. 플레이용 Variant가 모델을 상속한다. 정의 주소는 `Player/Definition/{이름}`, 모델 주소는 `Player/Model/{이름}`이며 이름은 표의 영문 식별자다.
-- [파티 표시 데이터](../../Assets/10.Datas/Party/PartyMemberData.asset)의 얼굴과 궁극기 얼굴은 같은 스프라이트다. 캐릭터별 얼굴 원화와 정면 전신을 ImageGen으로 투명하게 편집했다. 원본과 세부 표현 차이가 있을 수 있다. 모델·이미지와 메타는 Git 제외 대상이므로 다른 작업 공간으로 옮길 때 함께 전달한다.
+- [파티 표시 데이터](../../Assets/10.Datas/Party/PartyMemberData.asset)는 제작 원화의 그림체를 따른 초상화와 현재 착장의 전신을 사용한다. 묵화와 표의 출전 등록 캐릭터는 정의의 `ultimateFaceSprite`에 [전용 컷인](../../Assets/04.Images/SkillCutIn/) `CutIn_{이름}.png`를 연결한다. 모델·이미지와 메타는 Git 제외 대상이므로 다른 작업 공간으로 옮길 때 함께 전달한다.
 
 ## 확인 범위
 

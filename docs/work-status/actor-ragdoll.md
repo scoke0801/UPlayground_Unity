@@ -165,7 +165,7 @@
 
 ## 촬영·검증 절차(재사용)
 
-- Play 진입: `uplay_session start(Raon)` 후 `status`가 READY일 때까지 대기(1~3분). 적 첫 등장 시 **Guide 팝업이 게임을 일시정지**시키므로 `uplay_input run`으로 `{press:"Cancel", map:"UI"}`를 보내 닫고 `uplay_state snapshot`의 `paused:false`를 확인한 뒤 촬영한다.
+- Play 진입: `uplay_session start(Cheongun)`이 `READY`를 돌려줄 때까지 대기(1~3분). 적 첫 등장 시 뜨는 가이드 팝업은 세션이 자동으로 닫는다. `uplay_state snapshot`의 `paused:false`를 확인한 뒤 촬영한다.
 - 소환: `uplay_cheat run spawnActor {actorId, count, distance}`. 액터 ID는 `Assets/10.Datas/Actor/DataBase/*.asset`의 `actorId`.
 - 촬영: `execute_code`(codedom, C# 6)에서 `Time.captureFramerate=30`, 별도 Camera+RenderTexture로 프레임마다 JPG 저장 후 ffmpeg로 mp4 인코딩. 타격은 `HitRequest` 생성자를 리플렉션으로 채워 `MonsterActor.ReceiveHit`을 호출한다(`in` 인자는 codedom에서 직접 호출 불가). AI는 컴포넌트 이름에 `AIController`·`BehaviorTreeRunner`·`Detection`이 들어간 것을 끈다. 몬스터가 파괴된 뒤 콜백이 예외를 내지 않게 null 검사로 종료한다.
 - 제약: `execute_code` 안전 검사가 `AssetDatabase.DeleteAsset`·`File.Delete`를 막는다. 다른 사람의 스크립트 수정으로 Editor가 "컴파일 중"에서 멈추면 세션이 시작되지 않는다. 이때는 Editor 재시작이나 잠금 파일 삭제 없이 안정될 때까지 기다린다.

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>묵화의 어깨선 · 적용 전후</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#17161b;color:#f7f2f3;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1100px;margin:auto;padding:30px 16px}
+h1{font-size:clamp(22px,4vw,32px);letter-spacing:-.04em;margin:0}
+p{margin:6px 0 18px;color:#d7cfd5}a{color:#ffccd2}
+input{position:absolute;opacity:0}
+label{display:inline-block;cursor:pointer;padding:7px 15px;margin:0 5px 12px 0;border-radius:20px;background:#35323b;font-size:14px}
+input:checked+label{background:#ffccd2;color:#311625}
+input:focus-visible+label{outline:2px solid white;outline-offset:3px}
+section{display:none;gap:clamp(5px,2vw,18px);grid-template-columns:1fr 1fr}
+#common:checked~.common,#idle:checked~.idle,#game:checked~.game{display:grid}
+figure{margin:0;overflow:hidden;background:#28242c;border-radius:8px}
+img{display:block;width:100%;height:auto}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px 12px;font-size:clamp(12px,2.5vw,17px)}
+b{color:#ffccd2}footer{grid-column:1/-1;color:#cbc4ce;font-size:14px}
+.game{grid-template-columns:1fr;max-width:650px;margin:auto}
+@media(max-width:520px){figcaption{flex-wrap:wrap;padding:6px 8px}label{padding:5px 9px}}
+</style>
+<main>
+<h1>묵화의 어깨선</h1>
+<p>머리 폭을 23.4cm로 유지한 채 저고리의 어깨선을 펴고 소매가 팔꿈치 방향을 따르게 했습니다.</p>
+<input type="radio" name="view" id="common" checked><label for="common">첨부 사진의 자세</label>
+<input type="radio" name="view" id="idle"><label for="idle">묵화 전용 대기</label>
+<input type="radio" name="view" id="game"><label for="game">실제 플레이</label>
+<section class="common">
+<figure><figcaption>변경 전 <b>22.3cm</b></figcaption><img src="mukhwa-shoulders-common-before.png" alt="변경 전 공용 대기"></figure>
+<figure><figcaption>변경 후 <b>29.7cm</b></figcaption><img src="mukhwa-shoulders-common.png" alt="변경 후 공용 대기"></figure>
+<footer>공용 대기 0.5초의 정면 프리뷰입니다. 양쪽 위팔 관절의 평균 높이에서 잰 저고리 바깥 폭이 머리 폭의 0.95배에서 1.27배로 늘었습니다.</footer>
+</section>
+<section class="idle">
+<figure><figcaption>변경 전 <b>22.7cm</b></figcaption><img src="mukhwa-shoulders-idle-before.png" alt="변경 전 묵화 전용 대기"></figure>
+<figure><figcaption>변경 후 <b>29.0cm</b></figcaption><img src="mukhwa-shoulders-idle.png" alt="변경 후 묵화 전용 대기"></figure>
+<footer>묵화 전용 대기 0.5초의 정면 프리뷰입니다. 같은 높이의 저고리 바깥 폭이 머리 폭의 0.97배에서 1.24배로 늘었습니다.</footer>
+</section>
+<section class="game">
+<figure><figcaption>이동과 전투 후 대기 <b>RiverBasin4km</b></figcaption><img src="mukhwa-shoulders-play.png" alt="물리와 무기 자세 보정이 켜진 상태에서 본 묵화"></figure>
+<footer>격리된 새 게임에서 플레이 카메라를 잠시 정면으로 옮겨 촬영했습니다. 시야각은 22도, 거리는 2.48m입니다.</footer>
+</section>
+</main>
+</html>

@@ -4,6 +4,55 @@
 
 ## 현재 상태
 
+**2026-12-28 사용자 테스트 대기** · 첨부 원화 정면을 기준으로 윗눈꺼풀과 아랫눈꺼풀, 눈꼬리, 홍채 크기를 다시 맞췄다. [정면 비교](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#eyes-front) · [정면 전후 사진](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/EyesFront.png) · [겹쳐보기](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#eyes-overlay) · [겹침 사진](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/FrontOverlay.png) · [Unity 정면](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/SavedWindow.png)
+
+- 768×768 직교 투영 기준으로 눈꼬리 끝을 약 9px 내리고 양쪽 홍채의 투영 폭을 38.84px에서 45.00px로 넓혔다. 안구의 회전축과 반경, 눈썹, 볼, 입술, 앞머리, 얼굴 SDF를 유지했다. [홍채 채색](../../Assets/06.Shaders/CharacterPorcelain.hlsl)의 윗부분을 어둡게 하고 아래쪽에 붉은 빛을 모았다. 원화의 작은 좌우 차이와 윗속눈썹의 부드러운 붓 자국은 남은 차이다.
+- 화면은 원화와 정면 교정 전후를 같은 축척으로 보여 준다. ‘원화 눈높이 맞춤’은 원화만 1.66° 돌리고 두 모델의 카메라는 고정한다. `Prior`는 이번 교정 직전, `Saved`와 `Sdf`는 교정 후다. 사선 셰이딩 탭에는 그보다 이전 단계의 `Base`를 사용한다.
+- Blender MCP에서 별도 데이터 공간으로 편집본을 열어 눈꼬리와 홍채 폭을 확인했다. Blender 머리 회전, 양쪽 안구 각 77개 시선에서 눈꺼풀 경계와 안구 표면 범위, Unity 재임포트와 네 방향 시선, 표시 경계, 카메라 근접 디더 EditMode 10개 검사를 통과했다. Unity에서 얼굴 메시 변경 표시가 있어 교정 전 데이터와 정점, 법선, 접선, UV, 정점색, 스킨, 바인드 포즈, 인덱스와 경계를 대조하고 모두 일치한 뒤 저장했다.
+- 격리 플레이에서 HUD의 `Ring` 오브젝트에 CanvasRenderer가 없다는 오류 뒤 `RiverBasin4km` 로드가 실패해 종료했다. 필드와 게임 카메라 사진은 정면 교정 전이다.
+
+### 직전 사선·측면 조형
+
+사선과 측면에서 홍채 위를 덮는 윗눈꺼풀, 바깥으로 올라가는 아랫눈꺼풀과 눈꼬리를 다시 빚었다. [눈매 비교와 겹쳐보기](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#eyes) · [사선 전후 사진](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/EyesAngle.png) · [측면 전후 사진](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/EyesSide.png) · [첨부 원화 사선과 대조](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#eyes-art)
+
+- [조형 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/Refine/refine.py)에서 속눈썹 뿌리를 모으고 끝이 앞과 옆으로 휘도록 했다. 눈꼬리를 가린 관자 가닥을 귀 쪽으로 감았다. 양쪽 안구의 반경과 회전축은 유지하고 홍채의 폭과 위치를 조절했다. 얼굴 외피와 눈썹 정점의 이동량은 0mm다. SDF와 재질, 두 프리팹은 그대로다.
+- Unity 얼굴은 14,066정점, 안구는 각각 1,219정점이다. 착의 삼각형은 176,419개에서 180,035개로 늘었다. Blender 재개방과 머리 회전 검사, Unity 재임포트와 얼굴 베이크 검사를 통과했다. 기준 자세에서 표시 경계를 벗어난 스킨 정점은 없었다. 안구마다 좌우 ±5도, 상하 ±3도 조합 77개에서 눈꺼풀 안쪽 고리가 안구 표면 범위에 들어왔다. Unity에서 네 방향의 시선도 촬영해 확인했다.
+- 카메라 근접 디더 EditMode 검사 10개를 통과했다. 격리 플레이에서 은설을 해금해 교체하고 필드 다섯 시점과 게임 시점을 촬영했다. 새 오류는 없었고 비활성 VideoPlayer와 은설 무게 프로필 누락 경고가 각각 한 번 나왔다. 필드 근접 화면의 잔가닥과 속눈썹 가장자리에 계단 현상이 보인다. 측면 회전 시안보다 홍채가 조금 넓고 윗눈꺼풀의 먹선이 두껍다.
+- 원화 겹쳐보기의 초기 위치는 가까운 홍채를 기준으로 맞췄다. 좌우 사선과 측면은 ImageGen의 보조 시안이며 정면과 원화 사선은 첨부 원화다.
+
+### 얼굴 그림자와 기존 비교 화면
+
+얼굴과 턱 밑에 주광 방향을 따르는 SDF를 적용했다. 필드 사진은 정면 교정 전 촬영본이다. [측면 겹쳐보기](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#side) · [사선 겹쳐보기](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#sdf) · [측면 촬영본](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/SdfSideKey.png) · [사선 촬영본](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/SdfAngleKey.png) · [필드 측면](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/FieldSide.png) · [필드 왼쪽 45도](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/FieldAngle.png) · [필드 오른쪽 45도](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/FieldOpposite.png)
+
+[비교 화면](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/SdfComparison.png)의 가운데는 원화와 Unity 촬영본을 겹쳐 보여 준다. 드래그로 원화만 옮기고 크기와 농도를 조절할 수 있다. 겹치기를 끄면 두 장을 나란히 본다. 측면과 좌우 45도에는 ImageGen 회전 시안, 원화 사선에는 첨부 원화를 사용한다. 측면에서 코끝과 입술의 돌출 정도, 눈매가 다르고 옆머리가 원화보다 턱선을 더 많이 가린다.
+
+[광대와 입술 수정 전후](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#face) · [입술 확대](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#mouth) · [전체 수정 전후 8시점](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#all) · [원화와 모델 32방향 회전](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#orbit) · [필드 정면](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/FieldFront.png) · [필드 사선](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/FieldThreeQuarter.png) · [게임 시점](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/Game.png) · [Blender 편집본](../../ArtSource/ArcherConcepts/Modular/02_blender/Refine/Eunseol_Refined.blend)
+
+[첨부 원화](../../ArtSource/ArcherConcepts/00_reference/EunseolTurnaround/Source.png)의 두 시점을 우선했다. [ImageGen 회전 시안](../../ArtSource/ArcherConcepts/00_reference/EunseolTurnaround/index.html)은 보이지 않는 부분을 추정한 보조 자료다. 회전 비교에서는 같은 시점에 가까운 Unity 프리뷰를 눈높이 16장, 위와 아래 각 8장씩 연결했다. 정면과 원화 사선에서 수정 전후 카메라와 조명은 동일하다. 원화 사선은 카메라를 30도 돌려 8.6도 기울이고 눈을 수동으로 4도 돌렸다.
+
+- [얼굴과 턱의 거리장](../../Assets/06.Shaders/PlayerSkinPortrait.hlsl)은 정점 채색에 저장된 기준 자세의 mm 좌표로 부호 거리를 계산한다. 코 아래부터 턱까지는 입술의 깊이를 포함한 경사면을 사용한다. 위쪽은 콧등을 따라 경계를 완만하게 풀었다. 옆얼굴에는 윤곽 안쪽에 가는 반사광을 넣었다. [피부 셰이더](../../Assets/06.Shaders/PlayerSkin.shader)의 정점 채색 경로에서 평행 이동을 뺀 좌표를 보간하고, [조명 계산](../../Assets/06.Shaders/PlayerSkinLighting.hlsl)에서 주광을 기준 자세로 변환한다. SDF 도입 당시 메시와 재질 파일은 유지했다.
+- [촬영 스크립트](../../ArtSource/ArcherConcepts/Modular/02_blender/Refine/shoot.cs.txt)의 `tag`를 `Sdf`로 지정하면 네 시점에서 고도 30도, 좌우 69도와 정면의 주광으로 1024×1024 프리뷰 12장을 만든다. 시점별로 보조광과 카메라는 고정했다. [기존 사선 비교](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/index.html#shade)와 [SDF 도입 전 사진](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/Shading.png)도 남겨 뒀다.
+- [피부 셰이더](../../Assets/06.Shaders/PlayerSkinPortrait.hlsl)에서 45도에 가까워질 때 사라지던 콧날을 살리고 아래에서 볼 때 코끝에 겹치는 선을 줄였다. 눈 밑의 혈색과 반대편 볼의 반사광을 나눴다. [모발 셰이더](../../Assets/06.Shaders/CharacterPorcelain.hlsl)에서는 앞머리부터 정수리로 이어지는 반사와 귀 뒤로 넘어가는 다발의 그늘을 조정했다. 사선 셰이딩 탭의 `LightBefore`와 `Base`는 같은 조형과 카메라, 조명으로 촬영했다. 셰이딩 작업 당시 메시 6개, 재질 6개와 해당 메타 파일, 프리팹 2개, Blender 편집본의 해시가 유지됐다.
+- 두 셰이더의 Unity 컴파일과 카메라 근접 디더 EditMode 검사 10개를 통과했다. 격리 새 게임에서 해금 치트와 패드 입력으로 은설을 출전시켰다. `RiverBasin4km`에서 정면, 사선 3장, 측면을 별도 카메라로 찍고 게임 카메라 화면도 갱신했다. 새 오류는 0건이었다. 비활성 VideoPlayer, 그래픽 링 버퍼 공간 부족, 은설 무게 프로필 누락 경고가 각 1건 나왔다. 필드 근접 화면에서는 앞머리와 턱 윤곽에 계단 현상이 남는다.
+
+### 사선 셰이딩 조정 전의 조형 작업과 측정값
+
+- 광대 아래가 꺼지고 입술 주변이 어색하다는 피드백에 따라 눈 밑에서 턱으로 내려가는 옆선을 다시 이었다. 볼 바깥쪽의 최대 이동량은 2.83mm다. 입 안의 분리된 부품은 유지하고 인중과 위아래 입술의 깊이를 조정했다. [정점 채색](../../Assets/06.Shaders/PlayerSkinPortrait.hlsl)에서 입꼬리의 선과 구강 그림자가 겹치던 부분을 줄이고 [턱 윤곽선](../../Assets/06.Shaders/CharacterPorcelain.shader)의 굵기를 사선에서도 이어지게 했다. 얼굴 정점 13,622개 중 1,871개의 위치가 바뀌었다. 삼각형 순서, UV0와 본 가중치는 동일했다. 비교 페이지의 `Start` 사진은 이 교정 직전 모습이다.
+- 코끝, 입술과 턱의 옆선, 눈가와 속눈썹, 안구 곡면을 정리했다. 가르마에서 귀 뒤로 넘어가는 다발과 뒤통수 중앙의 겹, 관자에서 리본으로 이어지는 가닥을 더했다. [CharacterPorcelain](../../Assets/06.Shaders/CharacterPorcelain.hlsl)에서 홍채의 반사와 은발의 광택을 조절했다. 얼굴과 목은 [Player Skin](../../Assets/06.Shaders/PlayerSkin.shader) 재질의 상속을 유지했다. 목의 UV3에 턱 아래 가림을 기록하고 목 재질의 `_UseZones`를 2로 설정했다.
+- [모델 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab)은 스킨 메시 4개의 표시 경계 크기만 넓혔다. 본 133개, 눈의 회전축, 원본 FBX, 플레이용 Variant와 기존 메시 6개의 GUID를 유지했다. 기본 자세에서 경계 밖 정점은 0개다. 착의 삼각형은 154,922개에서 176,419개로 늘었다. 프레임 시간은 측정하지 않았다.
+- Blender 편집본 재개방과 머리 회전, Unity 재임포트 후 정점·색·UV·법선·스킨·휴머노이드 연결 검사를 통과했다. Unity에서 위치 차이는 최대 0.00037mm였다. [활 대기](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/SavedBow.png)와 [대기 뒷모습](../../ArtSource/ArcherConcepts/Modular/04_review/Refine/SavedRear.png), 시선 네 방향과 고개 회전, 얼굴 베이크를 확인했다. 카메라 근접 디더 EditMode 검사 10개가 통과했다. 은설 얼굴 T1 밉 검사는 통과했고 전체 검사에서는 청운·여화 텍스처 경로 2개가 누락됐다.
+- 768×768 정면에서 리본 위 은발 영역의 평균 RGB 값은 원화 198.2, 수정 전 172.3, 수정 후 199.0이었다. 홍채의 붉은 영역 중심과 원화의 거리는 화면 왼쪽·오른쪽 순으로 정면 3.08·0.69px, 사선 5.48·3.79px다. 머리의 큰 다발, 옆얼굴과 귀 주변의 겹침, 옷깃과 원화의 묘사 밀도에는 차이가 남는다.
+- 격리 새 게임에서 해금 치트와 패드 입력으로 은설을 출전시켜 `RiverBasin4km`의 대기 자세를 확인했다. 근접 두 장은 같은 플레이 중 별도 카메라로 촬영했다. 게임 시점은 실제 게임 카메라에서 UI를 제외한 화면이다. 턱선 교정 후 마지막 플레이에서 새 오류는 없었다. 비활성 VideoPlayer, 은설 무게 프로필 누락에 따른 표준 배율 사용, 그래픽 링 버퍼 공간 부족 경고가 각 1건 있었다. 진행과 전체 전투 모션은 이번 검사 범위에서 제외했다.
+
+### 이번 조형을 다시 만들 때
+
+[Refine 제작 폴더](../../ArtSource/ArcherConcepts/Modular/02_blender/Refine/)에서 실행한다. 아래의 이전 Portrait 적용 스크립트는 이전 재질 구성을 사용한다.
+
+1. Unity 편집 모드에서 `measure.cs.txt`로 원본을 추출한다. NumPy와 SciPy 환경에서 `refine.py`를 실행한다. Blender 백그라운드에서 `SilverArcher_Humanoid_r02.blend`에 `author.py`를 적용하고, 저장한 편집본을 다시 열어 `verify_blend.py`로 확인한다.
+2. `shoot.cs.txt` 또는 `apply.cs.txt`의 `// 추가 적용` 위치에 `fit.cs.txt`를 삽입한다. `previewOnly=true`로 검사한 뒤 저장할 때만 false로 바꾼다. `verify.cs.txt`와 `bounds.cs.txt`로 재검사한다. 저장본 촬영 시에는 삽입 없이 `shoot.cs.txt`와 `orbit.cs.txt`의 batch 0~3을 쓴다. `compare.py Before Saved`로 대표 이미지의 차이를 측정한다.
+
+## 이전 초상 검수 및 활 동작 기록
+
 **2026-12-27 사용자 검수 통과** — 은설의 얼굴 조형·셰이딩과 설아 기준 Humanoid 활 모션 11종을 승인했다. 이후 얼굴 작업에는 `Eunseol_Portrait.blend`와 플레이용 `PlayerModel_Eunseol.prefab`을 기준으로 쓴다. 기존 화살 장착 간격과 일부 자세의 관통은 아래에 별도로 기록했다.
 
 [원화와 수정 전후 비교](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/index.html) · [정면](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Front.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Angle.png) · [필드 근접](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/FieldAngle.png) · [게임 시점](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Game.png)

@@ -17,6 +17,18 @@
 
 두 프리팹의 기존 GUID와 루트 GameObject·Transform 파일 ID를 유지했다. 런타임은 전용 재질 12개, 이미지 13개, 피부·저고리 셰이더 2개를 사용한다. HD 외형 폴더와 독립적으로 연결된다. 구형 KingfisherGuard 메시·재질, R15·R16, Tripo 비교본, 임시 프리팹과 구형 프리팹 보관본은 제거했다.
 
+### 금희 기본 체형 복원 · 2026-12-28
+
+[최종 정면](../../ArtSource/Geumhwi/04_review/OriginFit/slimfront.png) · [팔 내림](../../ArtSource/Geumhwi/04_review/OriginFit/slimdown.png) · [검사와 재생성](../../ArtSource/Geumhwi/10_player/README.md)
+
+온전한 몸체에 이전 금희의 체형을 적용하고 착탈 시 동일하게 유지한다. Unity 정면 6개 높이에서 이전 착장의 폭과 일치했다. 최종본의 격리 Play는 20261228_132419_094에서 금희 교대 전 RiverBasin4km 로딩 시간 초과로 중단했다. Ring의 CanvasRenderer 누락도 기록됐다. 아래 방어 화면은 공용 체형 시험본이다. 최종 착장 외형과 동작은 사용자 테스트 대기.
+
+### 공용 체형 시험본 기록 · 2026-12-28
+
+[Unity 이전](../../ArtSource/Geumhwi/04_review/OriginFit/oldfront.png) · [현재](../../ArtSource/Geumhwi/04_review/OriginFit/afterfront.png) · [실제 방어](../../ArtSource/Geumhwi/04_review/OriginFit/guard.png) · [착탈 검사와 재생성](../../ArtSource/Geumhwi/10_player/README.md)
+
+공용 몸체를 T 자세로 복원하고 의상에 맞춘 체형 축소와 가중치 전사를 제거했다. 옷을 원형 몸체에 맞춰 허리와 다리 폭이 이전보다 넓어졌다. 아래 체형 수치와 동작 전수 검사는 이전 버전의 기록이다. 격리 Play 20261228_124742_501에서 금희 해금 후 교대해 이동, 공격 입력, 방어 상태와 천 물리 활성 상태를 확인했다. 새 오류 없이 종료했다. 사용자 테스트 대기 항목은 깃과 소매의 실루엣, 깊은 회피 시 치맛단이다.
+
 ### 금희의 체형과 한복 · 2026-12-27
 
 원화와 같은 높이로 맞춰 보니 저고리 어깨가 목 옆에서 솟고, 허리띠 아래로 치마가 바로 부풀었다. [플레이용 사본](../../ArtSource/Geumhwi/02_blender/player_silhouette.py)에서 몸체와 소매를 함께 다듬고, 허리띠는 세로로 넓혀 저고리와 주름치마를 겹쳤다. 종아리와 꽃신도 맞췄다. 동전무늬의 간격을 다시 잡고 매화 자수 덧자락을 보존했다. 원본 HD 착장, 머리와 얼굴, 손의 위치와 가중치, 키와 공용 리그는 유지했다.

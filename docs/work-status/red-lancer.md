@@ -4,6 +4,24 @@
 
 ## 현재 작업 정본
 
+2026-12-27 [단홍 얼굴 원화](../../ArtSource/RedLancer/00_reference/portrait.png)에 맞춰 HD 헤어의 착용 위치를 조정했다. [원화와 Unity 수정 전후 비교](../../ArtSource/RedLancer/Modular/04_review/HairFit/index.html) · [정면](../../ArtSource/RedLancer/Modular/04_review/HairFit/front.png) · [사선](../../ArtSource/RedLancer/Modular/04_review/HairFit/portrait.png) · [편집본](../../ArtSource/RedLancer/Modular/02_blender/Danhong_HairFit.blend) · [검사 결과](../../ArtSource/RedLancer/Modular/04_review/HairFit/checks.json)
+
+- 정수리 높이를 유지하고 가르마를 낮췄다. 중앙 앞머리 끝은 정면 기준 왼쪽으로 약 13픽셀, 아래로 약 33픽셀 옮겼다. 화면 왼쪽의 큰 다발은 눈썹을 덮고 가는 가닥은 동공 위를 지난다. 땋은 머리는 어깨 바깥쪽으로 기울였다. 픽셀은 720×720 정면 촬영 기준이다.
+- 기존 `Danhong_HairHD.asset`의 GUID, 정점 순서, 삼각형, UV, 가중치와 바인드 포즈를 유지했다. Blender에서 기본 자세의 옷·몸체·귀걸이 교차와 땋은 머리 24자세의 자체 교차가 없었다. Unity에서 저장된 플레이어 프리팹을 여섯 방향으로 촬영했고 모션 6종 72자세에서 표시 경계 초과가 없었다. 위치 조정 후 Play는 실행하지 않았다. 외형과 실시간 물리는 사용자 테스트 대기.
+- [재생성 스크립트](../../ArtSource/RedLancer/Modular/02_blender/HairHD/) 중 `fit_portrait.py`를 Blender 배경 모드에서 보관한 `Danhong_HairHD.blend`에 `-- save`로 실행한다. 출력한 `output/danhong-hair-fit/fit.bin`은 `Fit.cs.txt`로 **위치 보정 전** HD 메시에 한 번만 반영한다. `rig_check.py`는 새 편집본에서, `Verify.cs.txt`는 Unity에서 실행한다.
+
+### 이전 HD 헤어 최초 연결
+
+2026-12-27 단홍의 [런타임 Variant](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_Danhong.prefab)에 HD 헤어를 연결했다. [Unity 교체 전후와 플레이 화면](../../ArtSource/RedLancer/Modular/04_review/HairHD/index.html) · [검사 결과](../../ArtSource/RedLancer/Modular/04_review/HairHD/checks.json). 외형과 전투 중 흔들림의 최종 판정은 사용자 테스트 대기.
+
+- [헤어 4면도](../../ArtSource/RedLancer/Modular/00_reference/hair_hd/sheet.png)와 [생성 기록](../../ArtSource/RedLancer/Modular/01_tripo/hair_hd.json)을 기준으로 [Tripo HD 3.5 원본](../../ArtSource/RedLancer/Modular/01_tripo/hair_hd.glb)을 보관했다. [편집본](../../ArtSource/RedLancer/Modular/02_blender/Danhong_HairHD.blend)은 Palm23 사본에서 헤어를 맞춘 파일이다. 현재 얼굴과 의상은 Unity Variant를 기준으로 한다.
+- 원본 4,943,722삼각형에서 UV와 접힌 모양을 유지하며 감량하고, 겹친 면과 비다양체 모서리를 정리했다. 37,732삼각형 후보는 앞머리에서 최대 10.20mm 차이가 났다. 51,712삼각형을 선택했다. 원본을 두상에 맞춘 뒤 196,362점을 뽑아 최종 표면까지 측정한 거리는 95백분위 0.30mm, 최대 3.51mm다. 기본 자세에서 두상과 맞물리는 부분은 남아 있고, 헤어 자체·옷·몸체·귀걸이 교차는 없었다.
+- `Danhong_HairHD.asset`은 Unity 정점 35,310개에 재질 한 개를 쓴다. 기존 본과 바인드 포즈 83개를 유지하고 Head와 Braid0~4에 가중치를 줬다. 머리의 렌더링 경계는 Head를 따른다. 기존 `Cloth_Braid`와 부모 `PlayerModel_RedLancer.prefab`은 그대로다. 창과 기본 착장 합계는 133,534삼각형이다.
+- 창 대기·달리기·일반 공격·방어·좌측 회피·강공격을 12자세씩 검사했다. 72자세 모두 헤어가 표시 범위 안에 있었다. RiverBasin4km 격리 Play에서 청운으로 시작해 단홍을 해금하고 교체한 뒤 27.2m 이동했다. 땋은 머리와 허리 천 물리가 동작했고 새 오류 없이 종료했다. 전투 중 실시간 물리와 의상 간섭은 별도 확인이 필요하다.
+- [재생성 스크립트](../../ArtSource/RedLancer/Modular/02_blender/HairHD/)는 저장소 루트에서 `decode.mjs`(meshoptimizer 1.3.0), `fit.py low52000`(NumPy, SciPy), Palm23을 연 Blender 5.2 배경 모드의 `assemble.py -- qa save` 순서로 실행한다. `Import.cs.txt`는 Unity에서 처음 에셋을 만들 때만 쓴다. 이미 연결된 에셋은 메타와 GUID를 유지한다. `Preview.cs.txt`와 `Verify.cs.txt`는 저장한 프리팹의 비교와 모션 검사에 쓴다.
+
+### 이전 Portrait25
+
 2026-12-26 입꼬리와 아랫입술을 보정한 Portrait25가 사용자 외형 검수를 통과했다. [정면](../../ArtSource/RedLancer/Modular/04_review/Portrait25/passF0.png) · [사선](../../ArtSource/RedLancer/Modular/04_review/Portrait25/passF1.png) · [목깃과 버클](../../ArtSource/RedLancer/Modular/04_review/Portrait25/passF2.png) · [측광 A](../../ArtSource/RedLancer/Modular/04_review/Portrait25/passF3.png) · [측광 B](../../ArtSource/RedLancer/Modular/04_review/Portrait25/passF4.png) · [얼굴 보정 전](../../ArtSource/RedLancer/Modular/04_review/Portrait25/passA0.png).
 
 - `PlayerModel_Danhong.prefab`은 `Danhong_Tailored.asset`과 `RL_outfit0.mat`의 `Danhong_Trim.png`를 쓴다. [의상 재생성 스크립트](../../ArtSource/RedLancer/Modular/02_blender/tailored25.cjs)는 `Sash22.asset`, `RL_outfit0.png`, [가죽 결 원본](../../ArtSource/RedLancer/Modular/00_reference/LeatherGrain.png)에서 자수 중간본을 메모리에만 만들고 최종 메시와 색상 맵을 저장한다. 중간 파일 없이 재생성한 두 파일과 각 `.meta`가 검수본과 바이트 단위로 일치했다.

@@ -4,6 +4,16 @@
 
 ## 현재 상태
 
+**2026-12-28 원형 몸체 한복 적용 · 사용자 테스트 대기**
+
+[실제 플레이어가 상속하는 모델](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab)에 저고리·치마·양쪽 신발·노리개 메시를 연결했다. 몸통·다리·양발은 원래 탈의 상태의 메시와 재질을 항상 사용한다. 착의용 대체 피부는 껐다. 저고리를 벗으면 노리개가 함께 사라지고 치마·신발·머리 리본은 유지된다. 기존 한복 원본과 치마의 MagicaCloth 연결은 보존했다.
+
+[수정 전과 시험본 비교](../../ArtSource/StarMage/02_blender/BodyLayer/OriginalFit/comparison.png) 첫 두 칸은 같은 구도다. [발목 추가 수정 후 저장본](../../ArtSource/StarMage/02_blender/BodyLayer/OriginalFit/saved.png)은 지팡이 대기 첫 자세다. 플레이어 사본의 오브젝트·렌더러 착탈 204회에서 몸체와 남은 의상 정점이 같았다. Unity에서 구운 메시를 Blender에서 비교한 결과 기준 자세와 대기 9개 표본은 피부 교차가 없었다. 달리기·방어·공격·회피에서는 교차가 남았다. 특히 회피 중 치마와 방어 중 저고리를 확인해야 한다. 기본 클립을 단독 샘플링했으며 마스크 합성 및 실시간 천 물리는 미확인이다.
+
+재생성은 [OriginalFit](../../ArtSource/StarMage/02_blender/BodyLayer/OriginalFit)에서 진행한다. Unity 편집 모드에서 capture.csx를 실행하고 저장소 루트에서 Blender 5.2 배경 실행으로 fit.py를 실행한다. 기존 봄 골격과 플레이어 배율 0.8723855 전용이다. prepare.csx 뒤에 photo.csx를 붙이면 시험본을 볼 수 있다. prepare.csx 뒤에 install.csx를 붙여 실행하면 파생 메시 5개와 모델 프리팹을 갱신한다. verify.csx, poses.csx, saved.csx는 각각 prepare.csx의 첫 다섯 줄을 앞에 붙여 실행한다. poses.csx 실행 후 Blender에서 check.py를 실행하면 기준 자세와 대기·달리기·방어·공격·회피 순으로 각 9개 표본의 교차 쌍을 출력한다. 이전 조립 절차로 돌아갈 때는 이 단계를 마지막에 적용한다.
+
+## 이전 검수
+
 **2026-12-27 봄 모델 검수 완료**
 
 사용자 확인으로 현재 플레이어 모델의 외형 검수를 마쳤다. 봄 전용 임시 파일과 검수 자료, 과거 모델 비교본, 중복 내보내기 파일을 삭제했다. 아래 제작 이력의 검수 대기 표시와 자료 목록은 각 단계 당시의 기록이다. 한복 착의 T포즈, Silk 휴머노이드, Bom_Body와 재생성 스크립트에서 읽는 Blender 원본은 유지했다.

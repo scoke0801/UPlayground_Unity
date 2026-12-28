@@ -4,10 +4,71 @@
 
 ## 현재 상태
 
-**Humanoid 쌍검 동료 · 사용자 테스트 대기.** [플레이 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab)을 `Player/Model/Woryeong`으로 등록했다. [편집 원본](../../ArtSource/Woryeong/06_retopo/Woryeong.blend)과 외형 검수본을 유지했다. [재생성 본문](../../ArtSource/Woryeong/UnityRig/)은 Unity MCP의 execute_code에서 01~04 순으로 실행한다. 프리팹과 Rig_ 메시를 덮어쓰므로 로컬 수정과 메타를 먼저 보존한다.
+**12 월영 눈매·입술·얼굴 크기 · 사용자 테스트 대기**
+
+[원화 겹침 HTML](../../ArtSource/Woryeong/12_expression/Review/Woryeong_Expression.html)에서 머리 전체, 눈매, 입, 턱선을 선택해 같은 배율의 11차와 12차를 비교한다. 11차에 맞춘 원화 배율을 12차에도 고정했다. 정면·90°는 첨부 원화이고 나머지는 각도가 근사치인 ImageGen 보완 원화다. [눈매](../../ArtSource/Woryeong/12_expression/Review/Eyes.png) · [얼굴 비교](../../ArtSource/Woryeong/12_expression/Review/Compare.png) · [12방향 회전](../../ArtSource/Woryeong/00_reference/Woryeong360.html)
+
+- [편집 원본](../../ArtSource/Woryeong/12_expression/Woryeong_Expression.blend)에서 윗눈꺼풀을 낮추고 끝을 가늘게 모았다. 입꼬리 간격과 입술 두께를 줄이고 볼부터 턱까지 양옆을 모았다. 턱끝을 약 1.15mm 올렸다. [플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab)과 검수 프리팹이 쓰는 런타임 FBX에서 얼굴 메시와 양눈·좌우 눈 감기 키의 변위 및 법선을 갱신했다. UV, 안구, 본, 헤어, 목, 의상과 재질은 유지했다.
+- [측정](../../ArtSource/Woryeong/12_expression/check.cjs) 기준 768px 화면 정면 574~591행의 입선 폭은 녹색 채널 140 미만, 적색 198 미만 기준 원화 61px, 11차 68px, 12차 62px였다. 메시 높이 1500~1519mm에서 전폭은 약 3mm 줄었다. 얼굴을 작게 보이도록 조정해 정면 529~648행의 피부 폭이 원화보다 평균 9.08px 좁다. 30° 볼의 한쪽 경계 오차는 1.36→2.47px이다. 사선에서 보완 원화보다 긴 눈꼬리와 입꼬리 위치에 차이가 남는다.
+- Blender MCP에서 정면·30°를 확인했다. [검증](../../ArtSource/Woryeong/12_expression/verify.py)에서 편집본과 런타임의 기저 및 표정 정점이 일치했고 안검 바깥쪽의 안구 경계 21단계와 얼굴 자체 교차 6단계를 통과했다. Unity 편집기에서 18방향 촬영과 플레이어의 눈 감기 키 3개·좌우 합 검사를 통과했다. 0°·30°·60°·90°에서 [부분](../../ArtSource/Woryeong/12_expression/Review/Half.png)과 [최대 눈 감기](../../ArtSource/Woryeong/12_expression/Review/Blink.png)를 촬영했고 복귀 화면은 기본 표정과 같았다. 50% 베이크와 직접 렌더링의 차이는 각 3·1·1·0픽셀이다. 필드 플레이와 최종 미술 판정은 사용자 테스트 대기다.
+- 재생성은 11차 편집본을 Blender 5.2 백그라운드로 열어 [face.py](../../ArtSource/Woryeong/12_expression/face.py)를 `-- final`로 실행한다. 생성본을 [apply.csx](../../ArtSource/Woryeong/12_expression/apply.csx)로 적용한 뒤 12차 편집본에서 verify.py를 실행한다. 촬영본 갱신 후 12_expression의 pack.cjs, check.cjs, review.cjs, study.cjs 순으로 실행한다.
+
+### 11 눈매와 정면 얼굴형 기록
+
+[원화 겹침 HTML](../../ArtSource/Woryeong/11_gaze/Review/Woryeong_Gaze.html)은 정면에서 열린다. 10차와 11차를 같은 원화에 겹치고 눈매와 턱선을 따로 확대할 수 있다. 정면과 90°는 첨부 원화, 사선은 각도가 근사치인 ImageGen 보완 원화다. [눈매 확대](../../ArtSource/Woryeong/11_gaze/Review/Eyes.png), [얼굴형 비교](../../ArtSource/Woryeong/11_gaze/Review/Compare.png), [중간 각도](../../ArtSource/Woryeong/11_gaze/Review/Oblique.png)도 같은 촬영본이다.
+
+- [편집 원본](../../ArtSource/Woryeong/11_gaze/Woryeong_Gaze.blend)에서 눈썹산과 눈꺼풀을 다듬고 눈을 뜰 때 홍채를 덮던 안검 안쪽 면을 안구 뒤로 옮겼다. 턱끝 높이를 유지하면서 아래 볼과 턱의 폭을 좁혔다. [플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab)과 검수 프리팹이 참조하는 런타임 FBX 65개 개체 중 얼굴 `FaceGrid.001`만 갱신했다. 안구, UV, 본, 표정 변위, 재질, 헤어, 목과 의상은 그대로다.
+- [화면 측정](../../ArtSource/Woryeong/11_gaze/check.cjs)은 768px 촬영본을 눈높이와 턱끝으로 맞춘 뒤 정면 529~648행의 좌우 피부 경계 간 폭을 읽는다. 원화와의 평균 절대 차이는 4.87→1.07px, 평균 부호 차이는 +4.87→−0.40px이다. 중심선 정렬과 머리카락에 따라 한쪽 외곽선 차이는 남는다. 30° 볼의 왼쪽 경계는 0.89→1.36px, 60° 코 밑은 2.35→2.59px, 90° 코 밑은 2.96→2.11px, 턱은 2.27→2.05px이다. 30°의 눈꼬리가 보완 원화보다 길고 90°에서 눈머리에 흰자가 조금 더 보인다.
+- Blender MCP에서 정면·30°·60°를 확인했다. Blender와 런타임 FBX의 얼굴 정점이 일치한다. 눈 감기 6단계의 자체 교차, 21단계 안구 경계 변화, 안검 안쪽 면의 깊이와 좌우 표정 합을 검사했다. Unity 편집기 프리뷰에서 전후 18방향, [부분](../../ArtSource/Woryeong/11_gaze/Review/Half.png)·[최대](../../ArtSource/Woryeong/11_gaze/Review/Blink.png) 눈 감기와 복귀, 좌우 윙크를 확인했다. 0°·30°·60°·90°의 복귀 화면은 기본 표정과 같았다. 50% BakeMesh와 직접 렌더링의 차이는 각 5·4·1·3픽셀이다. FBX 읽기 옵션이 꺼져 있어 Unity의 정점 읽기 검사 도구는 검사 불가로 끝났다. 가져오기 옵션을 보존하고 FBX와 Blender에서 변위를 검증했다. 정면의 좌우 윙크를 양눈 감기 및 기본 표정과 대조해 눈 영역 일치를 확인했다. 필드 플레이와 최종 미술 판정은 사용자 테스트 대기다.
+- 재생성은 10차 편집본을 Blender 5.2 백그라운드로 열어 [face.py](../../ArtSource/Woryeong/11_gaze/face.py)를 `-- final`로 실행한다. [apply.csx](../../ArtSource/Woryeong/11_gaze/apply.csx)는 10차 입력 FBX 또는 생성본과 일치할 때만 적용한다. [verify.py](../../ArtSource/Woryeong/11_gaze/verify.py)는 11차 편집본에서 실행한다. 촬영본 갱신 후 11_gaze의 pack.cjs, check.cjs, review.cjs, study.cjs 순으로 실행한다.
+
+### 10 볼·이마·코 밑 조형 기록
+
+[원화 겹침 HTML](../../ArtSource/Woryeong/10_profile/Review/Woryeong_Profile.html)은 30°에서 열린다. 왼쪽은 09, 오른쪽은 10이다. 양쪽에 같은 원화를 같은 위치와 비율로 겹친다. 밀어 보기, 확대, 드래그와 각도별 원화 위치 조절을 지원한다. 정면과 90°는 첨부 원화다. 30°, 60°, 300°, 330°는 각도가 근사치인 ImageGen 보완 원화다. [정면·사선 비교표](../../ArtSource/Woryeong/10_profile/Review/Compare.png), [중간 각도](../../ArtSource/Woryeong/10_profile/Review/Oblique.png)도 같은 촬영본을 쓴다.
+
+- [10 편집 원본](../../ArtSource/Woryeong/10_profile/Woryeong_Profile.blend)에서 볼 앞과 옆면, 관자놀이에서 이마로 이어지는 면, 코 밑과 턱끝의 깊이를 조정하고 정면의 볼 명암이 과해지지 않도록 기존 법선을 일부 유지했다. 09와 비교해 정점 10,204개의 정면 좌우·높이 좌표와 UV 전체가 같다. 정면 조명에 따른 명암 차이는 있다. FBX 65개 개체 중 `FaceGrid.001`만 바뀌었다. 얼굴 재질, 안구, 표정 변위, 본, 헤어, 목, 의상은 그대로다.
+- [측정 스크립트](../../ArtSource/Woryeong/10_profile/check.cjs)는 눈높이와 턱까지의 거리로 정렬한 768픽셀 화면에서 행마다 왼쪽 피부색 경계의 가로 위치를 읽는다. 09와 10의 평균 절대 차이를 원화에 대조하면 30° 볼은 12.14→0.89픽셀, 60° 이마는 12.47→3.80픽셀, 60° 코 밑은 10.00→2.35픽셀이다. 90° 이마는 3.80→0.58픽셀, 코 밑은 1.87→2.96픽셀, 턱은 2.00→2.27픽셀이다. 머리카락과 원화 정렬의 영향을 받는 구간별 추정값이다. 60°에서는 입술이 원화보다 외곽에 가깝다.
+- Unity 편집기에서 같은 카메라와 조명으로 09와 10을 각각 18방향에서 촬영했다. [45°](../../ArtSource/Woryeong/10_profile/Review/45.png), [대기](../../ArtSource/Woryeong/10_profile/Review/Idle.png), [반쯤 감은 눈](../../ArtSource/Woryeong/10_profile/Review/Half.png), [감은 눈](../../ArtSource/Woryeong/10_profile/Review/Blink.png)을 확인했다. 30°와 60°에서 눈을 다시 뜬 모습은 기본 자세와 같았다. 반쯤 감은 표정의 원래 렌더러와 BakeMesh 결과는 60°와 90°에서 같고 30°에서 589,824픽셀 중 7픽셀이 달랐다. Blender에서 눈 감기 6단계의 얼굴 자체 교차와 21단계의 안구 경계를 검사했다. 밉맵 검사와 근접 카메라 EditMode 테스트 10건을 통과했다. 필드 플레이와 최종 미술 판정은 사용자 테스트 대기다.
+- 저장소 루트에서 `blender -b --factory-startup ArtSource/Woryeong/09_angles/Woryeong_Angles.blend --python-exit-code 1 -P ArtSource/Woryeong/10_profile/face.py -- final`을 실행한다. Unity 편집 상태에서 [apply.csx](../../ArtSource/Woryeong/10_profile/apply.csx)는 런타임 FBX가 `10_profile/Source/`의 09 입력본 또는 생성본과 같을 때만 적용한다. 10 편집본으로 [verify.py](../../ArtSource/Woryeong/10_profile/verify.py)를 실행해 런타임과 대조한다. 촬영본을 갱신한 뒤 `node ArtSource/Woryeong/10_profile/pack.cjs`로 HTML을 묶는다.
+
+### 09 사선과 옆얼굴 기록
+
+[원화와 08·09 비교표](../../ArtSource/Woryeong/09_angles/Review/Compare.png)는 30°, 60°, 90°, 정면 순이다. 정면과 90°는 첨부 원화이며 30°와 60°는 ImageGen 보완 원화여서 실제 각도와 차이가 있다. [양쪽 사선 6개 각도](../../ArtSource/Woryeong/09_angles/Review/Oblique.png)는 같은 카메라와 조명으로 촬영한 플레이어 프리팹끼리 비교한다. [회전 뷰어](../../ArtSource/Woryeong/00_reference/Woryeong360.html)는 30° 간격으로 12방향을 보여 준다.
+
+- [편집 원본](../../ArtSource/Woryeong/09_angles/Woryeong_Angles.blend)에서 눈머리와 눈꼬리의 깊이, 콧등과 볼, 입술의 단면, 턱 밑과 귓바퀴를 조정했다. `FaceDetail.asset`은 UV1로 코끝, 입술, 볼, 귀와 턱선을 채색한다. `FaceContour.asset`은 기본 UV로 외곽선 강도를 조절한다. 턱 밑 그림자는 UV3에 넣었다.
+- [플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab)과 제작용 프리팹에서 같은 FBX와 `IB_Face.mat`을 확인했다. FBX 개체 65개 중 `FaceGrid.001`만 변경했다. 기본 UV, 삼각형 연결, 눈 감기 키 3개의 상대 변위, 안구, 헤어, 목과 몸, 의상, 본은 유지했다. 정면 19개 높이에서 원화와 얼굴 반폭의 평균 절대 차이는 08 약 0.22mm, 09 약 0.31mm다. 옆얼굴의 미술 품질은 이 값으로 판단할 수 없다.
+- Unity 편집기에서 18방향과 [45° 확대용 원본](../../ArtSource/Woryeong/09_angles/Review/45.png), [대기 자세](../../ArtSource/Woryeong/09_angles/Review/Idle.png), [눈을 반쯤 감은 모습](../../ArtSource/Woryeong/09_angles/Review/Half.png), [눈 감기](../../ArtSource/Woryeong/09_angles/Review/Blink.png)를 확인했다. 눈을 반쯤 감은 표정의 원본과 BakeMesh 촬영본은 60°와 90°에서 동일했다. 30°에서 589,824픽셀 중 7픽셀이 달랐다. 눈을 다시 뜬 모습은 30°와 60°에서 기본 자세와 일치했다. Blender에서는 깜빡임 6단계에서 얼굴 자체 교차가 없었고 21단계에서 새로 안구 내부로 넘어간 정점이 없었다. 얼굴 밉맵 검사와 근접 카메라 EditMode 테스트 10건을 통과했다.
+- 60°에서 입술 앞에 보이는 볼의 폭이 원화보다 좁고, 90°에서 턱 밑과 목의 명암 경계가 더 두드러진다. 헤어와 목은 이번 수정에서 제외했다. 09의 필드 플레이와 미술 판정은 사용자 테스트 대기다.
+- 저장소 루트에서 `blender -b --factory-startup ArtSource/Woryeong/08_portrait/Woryeong_Portrait.blend --python-exit-code 1 -P ArtSource/Woryeong/09_angles/face.py -- final`로 재생성한다. [apply.csx](../../ArtSource/Woryeong/09_angles/apply.csx)는 런타임 FBX가 `09_angles/Source/`에 보관한 08 입력본 또는 이번 생성본과 같을 때만 Unity 편집 모드에서 적용한다. 09 편집본으로 [verify.py](../../ArtSource/Woryeong/09_angles/verify.py)를 실행해 런타임과 대조한다.
+
+### 08 얼굴 조형과 명암 기록
+
+[원화와 07·08 비교표](../../ArtSource/Woryeong/08_portrait/Review/Compare.png)에서 정면, 30°, 60°, 90°를 비교한다.
+
+- [08 편집본](../../ArtSource/Woryeong/08_portrait/Woryeong_Portrait.blend)에서 아래턱 폭과 볼의 곡률, 콧등부터 입술과 턱끝까지의 깊이, 귓불과 턱의 연결을 조정했다. [플레이 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab)과 제작용 프리팹이 같은 `Woryeong.fbx`와 `IB_Face.mat`을 읽는다. 기존 FBX와 비교해 바뀐 개체는 `FaceGrid.001`뿐이다. 눈, 표정 변위, 헤어, 의상, 본과 공용 셰이더는 유지했다.
+- 정면 원화에서 턱과 볼 사이 19개 높이를 골라 얼굴 중심부터 좌우 외곽까지의 평균 거리를 쟀다. 원화 중심을 x=402, 턱끝을 y=579로 맞춰 1mm를 약 2.407픽셀로 환산했다. 해당 높이에서 메시와 원화의 평균 절대 차이가 약 5.6픽셀에서 0.5픽셀로 줄었다. 측면과 표정의 일치도는 이 수치에 포함되지 않는다.
+- 턱 아래 명암은 얼굴 UV3에 넣었다. `FaceDetail.asset`은 UV1에서 턱선과 기존 이마 가림을 구분하고 `FaceContour.asset`은 기본 UV에서 윤곽선을 제한한다. 07의 이마 가림을 만들었던 `HairlineShadow.asset`은 08 재생성에도 사용한다. `Zone_IB_Face.png`는 07에서 사용한 데이터다.
+- 07 편집본을 입력으로 저장소 루트에서 `blender -b --factory-startup ArtSource/Woryeong/07_illustration/Woryeong_Illustration.blend --python-exit-code 1 -P ArtSource/Woryeong/08_portrait/face.py -- final`을 실행한다. Unity 편집 모드에서 [apply.csx](../../ArtSource/Woryeong/08_portrait/apply.csx)를 실행한 뒤 08 편집본을 백그라운드로 열고 [verify.py](../../ArtSource/Woryeong/08_portrait/verify.py)를 실행한다. `08_portrait/Source/`에는 작업 직전 FBX와 재질을 보존했다.
+- 얼굴 메시 10,204정점과 20,404삼각형을 검사했다. 눈 깜빡임 여섯 단계에서 교차는 없었다. Unity 편집기에서 [45°](../../ArtSource/Woryeong/08_portrait/Review/45.png)를 포함한 18방향, [눈 감기](../../ArtSource/Woryeong/08_portrait/Review/Blink.png)와 [대기 자세](../../ArtSource/Woryeong/08_portrait/Review/Idle.png)를 확인했다. 30°에서 원화보다 콧등에 짙은 음영이 남고, 측면은 눈꼬리와 입술이 다소 짧다. 08의 필드 플레이와 최종 미술 판정은 사용자 테스트 대기다.
+- [프리뷰 촬영](../../ArtSource/Woryeong/07_illustration/capture.csx)으로 `08_portrait/Review/Turn`과 `Before`에 30° 간격 PNG를 둔다. 저장소 루트에서 `node ArtSource/Woryeong/00_reference/Portrait360/portable.cjs`로 뷰어를 만들고 `node ArtSource/Woryeong/08_portrait/review.cjs`로 동작 검사와 비교표 촬영을 한다.
+
+### 07 모발 조형과 색 보정 기록
+
+아래는 얼굴을 고치기 전 [07 비교본](../../ArtSource/Woryeong/07_illustration/Review/Compare.png) 기준이다.
+
+- [편집 원본](../../ArtSource/Woryeong/07_illustration/Woryeong_Illustration.blend)의 헤어는 기존 다발을 길잡이 곡선으로만 쓴다. 어두운 속머리 위에 끝이 뾰족한 얇은 가닥을 겹치고, 이마와 귀 위에는 피부에 붙는 빗결과 모근을 심었다. 법선은 머리 전체 곡면을 주로 따른다. 얼굴 채색은 볼의 분홍 번짐과 관자놀이 얼룩을 걷고 턱 그늘을 턱 아래 면에만 남겼다. 상의·바지·부츠의 남색은 전신 원화의 색 비율로 맞췄다. 무기를 제외한 기본 착장은 166,391삼각형, 이 중 헤어는 48,394삼각형으로 목표 15만보다 많다. 옆모습 앞머리 정상부에 잔 요철이 있고 원화의 밝은 왼쪽 테두리빛은 약하다. 전투복의 목깃과 어깨 형태는 유지했다.
+- 런타임은 `Assets/08.Models/Characters/Runtime/Player/Woryeong/`에 있다. 얼굴은 FBX, 헤어는 기존 GUID의 네 가지 `Rig_IB_Hair_*`·`Rig_IB_Locks_*` 메시를 쓴다. `IndigoHairRamp.asset`(1024×768, 밉 있음, 무압축)은 가닥별 반사 면과 외곽선을 그린 채색판, `HairlineShadow.asset`은 얼굴 UV1의 모근 가림을 담는다. 턱 그늘은 월영 얼굴 전용 `Assets/10.Datas/Player/Skin/Zone_IB_Face.png`에 있다. 월영 전용 재질과 텍스처만 조정했다. 다른 캐릭터와 공용 셰이더, 기존 표정 키와 헤어 물리 본은 유지했다.
+- 재생성은 저장소 루트에서 Blender 5.2로 `blender -b --factory-startup ArtSource/Woryeong/06_retopo/Woryeong.blend --python-exit-code 1 -P ArtSource/Woryeong/07_illustration/sculpt.py -- final`을 실행한다. 이어서 `blender -b --factory-startup ArtSource/Woryeong/07_illustration/Woryeong_Illustration.blend -P ArtSource/Woryeong/07_illustration/face.py`와 `uv run --no-project --with pillow --with numpy python -X utf8 ArtSource/Woryeong/07_illustration/maps.py`를 차례로 실행한 뒤 Unity 편집 모드에서 [apply.csx](../../ArtSource/Woryeong/07_illustration/apply.csx)를 실행한다. [조형 스크립트](../../ArtSource/Woryeong/07_illustration/sculpt.py)는 `07_illustration/Source/Woryeong.fbx`의 메시 다섯 개만 교체한다. `Source/`의 리그·재질·텍스처는 작업 전 복구 사본이며 `maps.py`의 입력이다. [UnityRig](../../ArtSource/Woryeong/UnityRig/) 01~04는 전체 프리팹을 재구성할 때만 사용하며 이후 헤어와 재질을 다시 적용한다.
+- Blender에서 눈 깜빡임 여섯 단계의 얼굴 교차와 FBX 재로드를 검사했다. 제작용·플레이용 네 헤어 메시의 위치와 UV 오차는 0, 얼굴 텍스처의 밉 단계는 1이다. [눈 감기](../../ArtSource/Woryeong/07_illustration/Review/Blink.png)와 [대기](../../ArtSource/Woryeong/07_illustration/Review/Idle.png)는 저장된 프리팹을 [편집기 프리뷰](../../ArtSource/Woryeong/07_illustration/capture.csx)에서 촬영했다. 의상 부위 가림을 켜면 대기 자세에서 상의 앞면이 정상으로 보인다. [강공격](../../ArtSource/Woryeong/07_illustration/Review/Attack.png) 32%에서는 팔을 들 때 겨드랑이의 경계가 늘어지는 문제가 남았다. 이번 메시로 근접 카메라 디더와 플레이어 히트박스 EditMode 검사 17개가 통과했다. 강공격과 대기 컷은 직전 헤어로 촬영한 것이다. 비교 뷰어는 `Review/Turn`과 `Review/Before`(직전 조형)에 도 단위 PNG를 둔 뒤 `node ArtSource/Woryeong/00_reference/Portrait360/portable.cjs`로 갱신한다.
+- `RiverBasin4km` 격리 Play에서 묵화로 시작해 테스트 명령으로 월영을 해금하고 교대했다. 가상 패드 이동과 연속 공격 입력 구간의 오류와 경고는 0건이다. 교대 구간에는 비활성 VideoPlayer, 그래픽 링 버퍼 부족, 월영의 무게 프로필 누락 경고가 각 1건 있었다. [필드 근접 화면](../../ArtSource/Woryeong/07_illustration/Review/Field.png)은 모발 반사 면을 밝히기 직전 색이다. 최종 색의 필드 화면, 연속 공격 중 머리와 목깃의 접촉, 조명별 미술 품질은 사용자 테스트 대기다.
+
+### 기존 리깅 및 착장 기록
+
+[플레이 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab)은 `Player/Model/Woryeong`으로 등록했다. [이전 편집 원본](../../ArtSource/Woryeong/06_retopo/Woryeong.blend)은 새 조형의 입력이다. 아래 플레이와 표정 기록은 07 적용 전 결과다.
 
 - AsterMotion의 팔을 70° 내린 자세로 스키닝했다. 릴리의 무기별 모션 목록을 월영 전용으로 복사하고 14번 공용 쌍검 세트와 월영 전용 [월광·월식](../../ArtSource/Woryeong/TwinBlades/)을 연결했다. [대기](../../ArtSource/Woryeong/UnityRig/Idle.png)와 [강공격](../../ArtSource/Woryeong/UnityRig/HeavyAttack_1.png)은 무기 교체 전 각 클립 32% 시점의 베이크 프리뷰다. 눈과 깜빡임 참조를 연결했으며 대화 동작은 미검증이다.
-- [월광](../../ArtSource/Woryeong/TwinBlades/Wolgwang.png)은 오른손 직검, [월식](../../ArtSource/Woryeong/TwinBlades/Wolsik.png)은 왼손 곡도다. 다면도를 세 열로 분리하고 월광의 앞·뒤를 180도 돌려 Tripo HD 3.5에 제출했다. GLB에서 다시 만들 때는 별도 Blender 5.2 백그라운드에서만 prepare.py를 실행한다. 빈 장면에서 시작해 편집본과 FBX, PNG를 저장한다. Unity에서 04_TwinBlades.csx로 전용 재질과 메시를 연결하고 잔상 끝점을 각 메시의 칼끝에 맞춘다.
+- 승인한 [월광·월식](../../ArtSource/Woryeong/TwinBlades/OptimizedPreview.png)은 오른손 직검 8,474개, 왼손 곡도 10,874개 삼각형으로 구성된다. 칼날의 선과 개별 텍스처를 유지하고 Unity Edit에서 잔상 끝점 일치를 확인했다.
+- [최종 편집본](../../ArtSource/Woryeong/TwinBlades/TwinBlades_Optimized.blend)을 보존한다. Tripo GLB부터 다시 만들 때는 별도 Blender 5.2 백그라운드에서 [prepare.py](../../ArtSource/Woryeong/TwinBlades/prepare.py) → [refine_edges.py](../../ArtSource/Woryeong/TwinBlades/refine_edges.py) → [optimize.py](../../ArtSource/Woryeong/TwinBlades/optimize.py) 순서로 실행한다. 프리팹 재생성 시 Unity에서 04_TwinBlades.csx로 연결한다.
 - [MagicaCloth2 BoneSpring](https://magicasoft.jp/en/mc2_bonespring_startguide/)과 [각도 제한](https://magicasoft.jp/en/mc2_magicacloth_anglelimit/)을 참고했다. 옆머리·바지 바깥쪽·가슴의 좌우 루트에 각각 9·12·8mm와 9·5·6° 제한을 적용했다. 허리끈과 상의는 스키닝으로 움직인다.
 - RiverBasin4km 격리 Play에서 묵화로 시작해 월영을 해금하고 교대했다. 안내창을 닫은 뒤 가상 패드 이동과 공격으로 4.1m 이동, Attack 진입, 해당 입력 구간 오류·경고 0건을 확인했다. 세 팀 모두 실행 중이었다. 6개 표본에서 왼쪽 루트의 정지 기준 최대 변위는 옆머리 8.5mm, 바지 11.1mm, 가슴 6.5mm였다. 표본이 적어 빠른 연속 회전의 관통, 손가락 파지와 잔진동은 사용자 테스트 대기다.
 
@@ -18,7 +79,7 @@
 - [얼굴 재생성](../../ArtSource/Woryeong/refine_face.py)과 [안구·눈꺼풀 생성](../../ArtSource/Woryeong/eyes.py)은 편집 원본, `06_retopo/FaceSource.npz`, `06_retopo/FaceCage.npz`, `00_reference/FaceTarget.png`와 현재 FBX를 사용한다. Blender 5.2에서 다시 생성한 FBX와 `Face.png`, `FaceInk.png`, `Eyes.png`가 Unity 적용본과 일치했다.
 - 프리팹에서 `Outfit`을 숨기면 Astera 원본 몸체가 보인다. 상의·바지·각 부츠만 숨기면 `ActorBodyLayer`가 해당 부위만 복원한다. 팔 붕대 아래에는 원래 팔이 있다.
 - [몸체 추출 스크립트](../../ArtSource/Woryeong/export_body_regions.py)는 편집 원본의 `AsterPreview`를 네 부위로 나눈다. 출력한 `Woryeong_BodyRegions.fbx`는 검수 프리팹과 같은 폴더에서 사용한다.
-- 의상 착탈은 안구 분리 전에 확인했다. 현재 Unity 기본 착장의 표시량은 158,486삼각형이다. 얼굴은 20,404삼각형, 안구는 각각 2,592삼각형이다.
+- 의상 착탈은 안구 분리 전에 확인했다. 06 당시 Unity 기본 착장의 표시량은 158,486삼각형이다. 얼굴은 20,404삼각형, 안구는 각각 2,592삼각형이다.
 - 아래 T14와 이전 단계는 구 모델 작업 기록이다.
 
 ## 6단계 Humanoid T14

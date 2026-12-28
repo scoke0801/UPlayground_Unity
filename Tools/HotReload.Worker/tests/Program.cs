@@ -35,3 +35,6 @@ foreach (bool store in new[] { false, true })
     Console.WriteLine($"PASS: {(store ? "쓰기" : "읽기")} {instruction.Op} / {instruction.Type.Name}");
 }
 Console.WriteLine("배열 opcode 회귀 검사 2/2 통과");
+// 인자로 묶음 이름을 주면 그 묶음만 실행한다. 묶음끼리는 서로 의존하지 않아 동시에 실행할 수 있다.
+var suites = new (string name, Action run)[] { ("sources", SourceTrackerTests.Run), ("bodies", BodyCompilerTests.Run), ("cross", CrossAssemblyTests.Run), ("fields", AddedFieldTests.Run) };
+foreach (var (name, run) in suites) if (args.Length == 0 || args.Contains(name)) run();

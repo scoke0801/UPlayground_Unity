@@ -1,10 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
+using MCPForUnity.Editor.Tools;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine.InputSystem;
 using UPlayGround.Tool.Editor.AgentMcp;
+using UPlayGround.Tool.Editor.AgentMcp.Mcp;
 
 namespace UPlayGround.EditorTools.Tests
 {
@@ -131,6 +136,98 @@ namespace UPlayGround.EditorTools.Tests
             });
 
             Assert.AreEqual("TARGET_SCENE_NOT_OPEN", result.Code);
+        }
+
+        [Test]
+        public void 끝나지_않은_결과만_서버가_이어서_조회한다()
+        {
+            JObject pending = JObject.FromObject(AgentMcpAdapter.Wrap(AgentResult.Pending(new { runId = "a" }, "PENDING")));
+            JObject done = JObject.FromObject(AgentMcpAdapter.Wrap(AgentResult.Ok(new { runId = "a" }, "READY")));
+
+            Assert.AreEqual("pending", (string)pending["_mcp_status"]);
+            // 폴링을 모르는 기존 연결도 지금까지와 같은 본문을 받는다.
+            Assert.IsTrue((bool)pending["success"]);
+            Assert.AreEqual("PENDING", (string)pending["message"]);
+            Assert.AreEqual("a", (string)pending["data"]["runId"]);
+            Assert.IsNull(done["_mcp_status"]);
+        }
+
+        [Test]
+        public void 플레이_세션_도구는_status로_끝까지_기다린다()
+        {
+            var attribute = typeof(UplaySessionMcpTool).GetCustomAttribute<McpForUnityToolAttribute>();
+
+            Assert.IsTrue(attribute.RequiresPolling);
+            Assert.AreEqual("status", attribute.PollAction);
+            Assert.Greater(attribute.MaxPollSeconds, 0);
+        }
+
+        [TestCase(true, false, true)]
+        [TestCase(true, true, false)] // Play 중 예약된 컴파일은 Play가 끝나야 시작한다.
+        [TestCase(false, false, false)]
+        public void 컴파일은_Play_전에만_기다린다(bool isCompiling, bool isPlaying, bool expected) =>
+            Assert.AreEqual(expected, UplaySession.ShouldWaitForCompile(isCompiling, isPlaying));
+
+        [Test]
+        public void 코드_적용은_uplay가_시작한_Play에서만_한다()
+        {
+            var ready = new UplaySession.Job { runId = "a", phase = UplaySession.Phase.Ready };
+
+            Assert.AreEqual("NO_OWNED_SESSION", UplayReload.Begin(null, null).Code);
+            Assert.AreEqual("NO_OWNED_SESSION", UplayReload.Begin(ready, null).Code, "편집 모드");
+            Assert.IsFalse(UplayReload.TryGetStatus(ready, out _), "요청한 적용이 없으면 평소 status로 답한다");
+        }
+
+        [Test]
+        public void 적용할_파일은_프로젝트_경로로_맞춘다()
+        {
+            string root = System.IO.Path.GetFullPath(".");
+
+            CollectionAssert.AreEqual(new[] { "Assets/A.cs", "Assets/B.cs" },
+                UplayReload.ParseFiles(new JArray("Assets\\A.cs", root + "\\Assets\\B.cs", " ", "assets/a.cs")));
+            CollectionAssert.AreEqual(new[] { "Assets/A.cs", "Assets/B.cs" }, UplayReload.ParseFiles("Assets/A.cs, Assets/B.cs"));
+            Assert.IsNull(UplayReload.ParseFiles(null));
+            Assert.IsNull(UplayReload.ParseFiles(new JArray()));
+        }
+
+        [TestCase(PlayCodeReload.Outcome.Applied, true, "RELOADED")]
+        [TestCase(PlayCodeReload.Outcome.NoChange, true, "NO_CHANGE")]
+        [TestCase(PlayCodeReload.Outcome.CompileError, false, "COMPILE_ERROR")]
+        [TestCase(PlayCodeReload.Outcome.NeedsCompile, false, "NEEDS_COMPILE")]
+        [TestCase(PlayCodeReload.Outcome.Unavailable, false, "RELOAD_UNAVAILABLE")]
+        public void 코드_적용_실패는_다음_행동을_알려준다(PlayCodeReload.Outcome outcome, bool isOk, string code)
+        {
+            AgentResult result = UplayReload.ToResult(new PlayCodeReload.Result { Outcome = outcome, Message = "m" }, null);
+
+            Assert.AreEqual(isOk, result.IsOk);
+            Assert.AreEqual(code, result.Code);
+            Assert.AreEqual(isOk, result.Next == null);
+        }
+
+        [Test]
+        public void 기본_캐릭터는_타이틀에서_고를_수_있다() =>
+            CollectionAssert.Contains(UplaySession.SelectableCharacters(), UplaySession.DefaultCharacter);
+
+        [TestCase(UplaySession.Phase.Loading, false, true)]
+        [TestCase(UplaySession.Phase.Ready, false, false)]
+        [TestCase(UplaySession.Phase.Failed, false, false)]
+        [TestCase(UplaySession.Phase.Stopped, false, false)]
+        // 종료 표시가 남았어도 Play가 끝났으면 기다리지 않는다.
+        [TestCase(UplaySession.Phase.Stopped, true, false)]
+        public void 세션_조회는_진행_중일_때만_기다리게_한다(UplaySession.Phase phase, bool isExiting, bool expected)
+        {
+            string previous = SessionState.GetString(UplaySession.JobKey, "");
+            try
+            {
+                var job = new UplaySession.Job { runId = "test", kind = "start", phase = phase, isExiting = isExiting };
+                SessionState.SetString(UplaySession.JobKey, JsonConvert.SerializeObject(job));
+
+                Assert.AreEqual(expected, UplaySession.Handle(new JObject { ["action"] = "status" }).IsPending);
+            }
+            finally
+            {
+                SessionState.SetString(UplaySession.JobKey, previous);
+            }
         }
 
         [Test]

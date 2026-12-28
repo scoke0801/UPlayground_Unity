@@ -17,20 +17,48 @@ namespace UPlayGround.HotReload.Worker
         public readonly SortedDictionary<string, string> Surface = new(StringComparer.Ordinal);
         public readonly Dictionary<string, string> BodyFingerprints = new(StringComparer.Ordinal);
         public readonly Dictionary<string, MethodDefinition> Methods = new(StringComparer.Ordinal);
+        /// <summary>표면 키("F:…") → 필드.</summary>
+        public readonly Dictionary<string, FieldDefinition> Fields = new(StringComparer.Ordinal);
+        /// <summary>생성자와 정적 생성자. 본문을 생략하고 컴파일한 생성자도 필드 초기값은 들어 있어 함께 담는다. 컴파일러가 만든 타입은 뺀다.</summary>
+        public readonly Dictionary<string, ConstructorShape> Constructors = new(StringComparer.Ordinal);
 
-        public static ShapeModel Build(ModuleDefinition module)
+        /// <summary>비교에 쓰는 지문만 남긴다. Cecil 모듈과 본문을 붙잡지 않는다.</summary>
+        public void KeepFingerprintsOnly()
+        {
+            Methods.Clear();
+            Fields.Clear();
+            foreach (var c in Constructors.Values)
+                foreach (var field in c.Values.Keys.ToList()) c.Values[field] = new MethodBodyIr { Fingerprint = c.Values[field].Fingerprint };
+        }
+
+        /// <summary>bodyFilter를 주면 해당 MethodKey의 본문 지문만 계산한다(표면은 항상 전체).</summary>
+        /// <param name="typeFilter">주면 통과한 최상위 타입과 그 중첩 타입만 담는다. 어셈블리 attribute와 리소스는 빠진다.</param>
+        /// <param name="omitted">본문을 생략하고 컴파일한 메서드. 생성자가 아니면 담지 않는다.</param>
+        public static ShapeModel Build(ModuleDefinition module, Func<string, bool> bodyFilter = null, Func<TypeDefinition, bool> typeFilter = null, Func<MethodDefinition, bool> omitted = null)
         {
             var s = new ShapeModel();
-            foreach (var a in module.Assembly.CustomAttributes) s.Surface["A:" + Attr(a)] = "";
-            foreach (var r in module.Resources)
-                s.Surface["R:" + r.Name] = r is EmbeddedResource er ? Hash(er.GetResourceData()) : r.ResourceType.ToString();
-
-            foreach (var t in AllTypes(module))
+            if (typeFilter == null)
             {
+                foreach (var a in module.Assembly.CustomAttributes) s.Surface["A:" + Attr(a)] = "";
+                foreach (var r in module.Resources)
+                    s.Surface["R:" + r.Name] = r is EmbeddedResource er ? Hash(er.GetResourceData()) : r.ResourceType.ToString();
+            }
+
+            foreach (var t in AllTypes(typeFilter == null ? module.Types : module.Types.Where(typeFilter)))
+            {
+                // 상수 배열의 데이터와 그 크기를 나타내는 타입. 쓰는 본문을 데이터 내용으로 비교하므로(IlExtractor) 표면으로 보지 않는다.
+                bool data = IlExtractor.IsArrayData(t);
+                if (data && t.IsNested) continue;
                 string tn = t.FullName;
-                s.Surface["T:" + tn] = $"{t.Attributes}|base={t.BaseType?.FullName}|gp={t.GenericParameters.Count}|if={string.Join(",", t.Interfaces.Select(i => i.InterfaceType.FullName).OrderBy(x => x))}|ca={Attrs(t.CustomAttributes)}|layout={t.PackingSize},{t.ClassSize}";
-                foreach (var f in t.Fields)
-                    s.Surface[$"F:{tn}::{f.Name}"] = $"{f.Attributes}|{f.FieldType.FullName}|const={(f.HasConstant ? Convert.ToString(f.Constant, System.Globalization.CultureInfo.InvariantCulture) : "-")}|init={(f.InitialValue?.Length > 0 ? Hash(f.InitialValue) : "-")}|off={f.Offset}|ca={Attrs(f.CustomAttributes)}";
+                if (!data) s.Surface["T:" + tn] = $"{t.Attributes}|base={t.BaseType?.FullName}|gp={t.GenericParameters.Count}|if={string.Join(",", t.Interfaces.Select(i => i.InterfaceType.FullName).OrderBy(x => x))}|ca={Attrs(t.CustomAttributes)}|layout={t.PackingSize},{t.ClassSize}";
+                foreach (var f in data ? Enumerable.Empty<FieldDefinition>() : t.Fields)
+                {
+                    // Analyzer가 되읽는 형식이다(FieldShape).
+                    string key = $"F:{tn}::{f.Name}";
+                    s.Surface[key] = string.Join("\n", (int)f.Attributes, f.FieldType.FullName, $"init={(f.InitialValue?.Length > 0 ? Hash(f.InitialValue) : "-")}|off={f.Offset}", Attrs(f.CustomAttributes),
+                        f.HasConstant ? "const=" + Convert.ToString(f.Constant, System.Globalization.CultureInfo.InvariantCulture) : "-");
+                    s.Fields[key] = f;
+                }
                 foreach (var p in t.Properties)
                     s.Surface[$"P:{tn}::{p.Name}({string.Join(",", p.Parameters.Select(x => x.ParameterType.FullName))})"] = $"{p.PropertyType.FullName}|get={p.GetMethod?.Name}|set={p.SetMethod?.Name}|ca={Attrs(p.CustomAttributes)}";
                 foreach (var e in t.Events)
@@ -38,9 +66,12 @@ namespace UPlayGround.HotReload.Worker
                 foreach (var m in t.Methods)
                 {
                     string key = IlExtractor.MethodKey(m);
+                    bool skip = omitted != null && omitted(m);
+                    if (m.IsConstructor && m.HasBody && !tn.Contains('<')) s.Constructors[key] = ConstructorShape.Build(m, BodyFingerprint(m));
+                    if (skip) continue;
                     s.Methods[key] = m;
                     s.Surface["M:" + key] = $"{m.Attributes}|{m.ImplAttributes}|ca={Attrs(m.CustomAttributes)}|ret={Attrs(m.MethodReturnType.CustomAttributes)}|p={string.Join(";", m.Parameters.Select(p => $"{p.Name}:{p.Attributes}:{(p.HasConstant ? Convert.ToString(p.Constant, System.Globalization.CultureInfo.InvariantCulture) : "-")}:{Attrs(p.CustomAttributes)}"))}|ovr={string.Join(",", m.Overrides.Select(o => o.FullName))}";
-                    if (m.HasBody) s.BodyFingerprints[key] = BodyFingerprint(m);
+                    if (m.HasBody && (bodyFilter == null || bodyFilter(key))) s.BodyFingerprints[key] = BodyFingerprint(m);
                 }
             }
             return s;
@@ -69,9 +100,9 @@ namespace UPlayGround.HotReload.Worker
             _ => Convert.ToString(o, System.Globalization.CultureInfo.InvariantCulture),
         };
 
-        public static IEnumerable<TypeDefinition> AllTypes(ModuleDefinition module)
+        static IEnumerable<TypeDefinition> AllTypes(IEnumerable<TypeDefinition> roots)
         {
-            var stack = new Stack<TypeDefinition>(module.Types);
+            var stack = new Stack<TypeDefinition>(roots);
             while (stack.Count > 0)
             {
                 var t = stack.Pop();
@@ -81,7 +112,9 @@ namespace UPlayGround.HotReload.Worker
         }
 
         static string Attrs(IEnumerable<CustomAttribute> attrs) => string.Join(",", attrs.Select(Attr).OrderBy(x => x, StringComparer.Ordinal));
-        static string Attr(CustomAttribute a) => a.Constructor.FullName + "#" + Convert.ToHexString(a.GetBlob());
+        // 상태 머신 attribute에는 생성 타입의 이름이 들어 있다. GeneratedNames가 맞춘 이름으로 비교하도록 blob 대신 타입을 읽는다.
+        static string Attr(CustomAttribute a) => a.Constructor.FullName + "#" + (IsStateMachine(a) ? ((TypeReference)a.ConstructorArguments[0].Value).FullName : Convert.ToHexString(a.GetBlob()));
+        public static bool IsStateMachine(CustomAttribute a) => a.AttributeType.Name.EndsWith("StateMachineAttribute", StringComparison.Ordinal);
         public static string Hash(byte[] data) => Convert.ToHexString(SHA256.HashData(data)).ToLowerInvariant();
     }
 }

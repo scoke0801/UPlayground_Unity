@@ -10,8 +10,8 @@
 ## 일반 호출과 컴파일
 
 - GameObject나 에셋 조회는 대상과 반환 필드를 좁힌다. 독립 조회는 `batch_execute`로 묶을 수 있다. `fail_fast`는 이후 호출을 중단하는 옵션이므로 앞 단계 결과는 남는다. 배치 전체의 `success`와 함께 각 항목의 `callSucceeded`와 `result.success`를 확인한다. `parallel: true`를 요청해도 실제 적용은 `parallelApplied`로 확인한다. 컴파일·Play 전환·저장처럼 앞 단계 완료에 의존하는 후속 호출은 분리한다.
-- C# 수정 전 [Hot Reload 가이드](../../../../Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md)와 [컴파일·복구 설계](../../../../Assets/docs/design/dev-tools/UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md)를 따른다. 지원되는 Play 중 본문 변경은 소스 수정 전 세션을 준비하고 파일과 Bridge 경로에서 적용 세대까지 확인한다. 활성 패치 세션에서 스크립트 import나 Refresh를 섞지 않는다. 미지원 변경은 정상 컴파일을 요청하고, 리로드 후 최신 Editor 상태·Console 오류·후속 MCP 조회로 반영을 확인한다.
-- 테스트는 [프로젝트 검증 지침](../../../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md)에 따라 관련 필터만 실행한다. `run_tests`가 반환한 `job_id`를 `get_test_job`으로 조회해 최종 상태와 실행·실패·건너뜀 건수를 확인한다. `tests_running`이나 연결 끊김이면 기존 작업 ID와 Editor 상태를 먼저 확인한다. 작업 기록만 남은 것이 확인됐을 때 `clear_stuck` 지원 여부를 본다. 정리 명령은 실제 실행 중인 테스트를 중지하지 않는다.
+- C# 수정 전 [Hot Reload 가이드](../../../../Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md)와 [컴파일·복구 설계](../../../../Assets/docs/design/dev-tools/UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md)를 따른다. 자신이 시작한 Play 중에 지원되는 변경을 했으면 Play를 끄지 않는다. 저장한 뒤 `uplay_session reload(files=[내가 고친 .cs])`로 적용하고 결과를 확인한다. Play 중 `Assets/Refresh`는 다른 세션의 저장까지 적용하고 컴파일을 Play 종료 뒤로 예약하므로 쓰지 않는다. 사용자가 `Ctrl+R`을 눌러 `compiling=true`가 계속 보이면 예약됐다는 뜻이며 기다릴 필요가 없다. 미지원 변경은 정상 컴파일을 요청하고, 리로드 후 최신 Editor 상태·Console 오류·후속 MCP 조회로 반영을 확인한다.
+- 테스트는 [프로젝트 검증 지침](../../../../Assets/docs/guide/TEST_VALIDATION_GUIDE.md)에 따라 관련 필터만 실행한다. `run_tests`가 반환한 `job_id`를 `get_test_job(wait_timeout=60)`으로 기다려 최종 상태와 실행·실패·건너뜀 건수를 확인한다. `tests_running`이나 연결 끊김이면 기존 작업 ID와 Editor 상태를 먼저 확인한다. 작업 기록만 남은 것이 확인됐을 때 `clear_stuck` 지원 여부를 본다. 정리 명령은 실제 실행 중인 테스트를 중지하지 않는다.
 
 ## 응답 끊김과 도구 누락
 

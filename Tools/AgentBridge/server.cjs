@@ -20,13 +20,16 @@ const resource = { type: 'string', enum: ['unity', 'blender'] };
 const string = { type: 'string', maxLength: 2000 };
 const messageTimeout = { type: 'integer', minimum: 0, maximum: 90, default: 45 };
 const acquireTimeout = { type: 'integer', minimum: 0, maximum: 1800, default: 1800 };
+const needs = { type: 'string', enum: ['play', 'edit'], description: 'unity에서 할 일. play면 앞 세션이 켜 둔 Play를 그대로 넘겨받을 수 있다. 편집 모드 작업·테스트는 edit.' };
+const keepPlay = { type: 'boolean', description: 'true면 내가 시작한 uplay Play를 켠 채 넘긴다. 다음 대기자가 needs=play일 때만 되고, 아니면 stop_play_first를 돌려주며 사용권은 그대로다.' };
+const reserveSeconds = 600;
 function tool(name, description, properties, required = []) {
   return { name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false } };
 }
 const tools = [
   tool('status', '세션과 소유자, 대기열, 내 미수신 메시지 수를 확인한다.', {}),
-  tool('acquire', '이 MCP 도구를 직접 호출하고 timeout은 생략한다(기본 1800초). Codex functions.exec에서는 첫 줄에 // @exec: {"yield_time_ms":1860000} 을 지정한다. 반환 즉시 인계되며 waiting이면 30초 안에 재호출한다.', { resource, task: string, timeout: acquireTimeout }, ['resource']),
-  tool('release', '사용권과 인계 메모를 넘기거나 대기를 취소한다.', { resource, note: string }, ['resource']),
+  tool('acquire', '이 MCP 도구를 직접 호출한다. 기다리는 동안 할 일이 있으면 timeout=0으로 순번만 잡는다. 응답의 reserveSeconds(초) 안에 재호출하면 순번이 유지되며, 이 값이 없으면 구형 중계기이므로 timeout을 생략하고 기다린다. 할 일이 없으면 timeout을 생략한다(기본 1800초, 반환 즉시 인계). Codex functions.exec에서는 첫 줄에 // @exec: {"yield_time_ms":1860000} 을 지정한다.', { resource, task: string, needs, timeout: acquireTimeout }, ['resource']),
+  tool('release', '사용권과 인계 메모를 넘기거나 대기를 취소한다.', { resource, note: string, keepPlay }, ['resource']),
   tool('send', '세션 ID로 참고 메시지를 보낸다.', { to: string, message: string }, ['to', 'message']),
   tool('wait', '내 메시지를 한 건 받는다. timeout 단위는 초이며 0이면 즉시 확인한다.', { timeout: messageTimeout })
 ];
@@ -34,14 +37,16 @@ const tools = [
 function broker() {
   const sessions = new Map();
   const locks = new Map(resource.enum.map(name => [name, { queue: [], note: '' }]));
-  // 시간 제한이 지나도 순번은 유지하되, 호출이 없는 세션에 소유권을 넘기지 않는다.
-  function grant(lock) {
-    const first = lock.queue[0];
-    if (lock.owner || !first?.reply) return;
-    lock.owner = lock.queue.shift();
-    first.reply({ state: 'acquired', note: lock.note });
+  // 순번만 잡아 둔 세션(reply 없음)은 자리를 지키되, 지금 기다리는 첫 세션에 먼저 넘긴다.
+  const nextOf = lock => lock.queue.find(e => e.reply);
+  function grant(lock, playKept) {
+    const next = nextOf(lock);
+    if (lock.owner || !next) return;
+    lock.owner = next;
+    lock.queue.splice(lock.queue.indexOf(next), 1);
+    next.reply({ state: 'acquired', note: lock.note, ...(playKept && { playKept }) });
   }
-  function leave(lock, client, note) {
+  function leave(lock, client, note, playKept) {
     if (lock.owner?.client === client) {
       lock.owner = null;
       lock.note = note;
@@ -52,7 +57,7 @@ function broker() {
       clearTimeout(entry.expiry);
       lock.queue.splice(lock.queue.indexOf(entry), 1);
     }
-    grant(lock);
+    grant(lock, playKept);
     return 'released';
   }
   function call(client, id, name, args) {
@@ -65,6 +70,7 @@ function broker() {
       const prop = spec.properties[k];
       if (!Object.hasOwn(spec.properties, k) || (prop.type === 'integer' ?
         !Number.isInteger(v) || v < prop.minimum || v > prop.maximum :
+        prop.type === 'boolean' ? typeof v !== 'boolean' :
         typeof v !== 'string' || v.length > 2000 || (prop.enum && !prop.enum.includes(v)))) return fail('invalid_argument');
     }
     function park(entry, expired) {
@@ -82,7 +88,7 @@ function broker() {
         return reply({ self: client.id, sessions: [...sessions.keys()], unread: client.mail.length,
           brokerAcquireSeconds: acquireTimeout.default,
           resources: Object.fromEntries([...locks].map(([key, l]) => [key, {
-            owner: l.owner?.client.id ?? null, task: l.owner?.task, queue: l.queue.map(e => e.client.id)
+            owner: l.owner?.client.id ?? null, task: l.owner?.task, queue: l.queue.map(e => e.client.id), nextNeeds: nextOf(l)?.needs
           }])) });
       case 'send': {
         const peer = sessions.get(args.to);
@@ -99,11 +105,15 @@ function broker() {
         park(client, () => client.reply({ state: 'waiting' }));
         return client.pending.set(id, () => client.reply({ state: 'cancelled' }));
       case 'release':
-        return reply({ state: leave(lock, client, args.note ?? '') });
+        // 받을 세션이 없거나 편집 모드가 필요하면 Play만 남아 다음 작업을 막는다. 넘기는 순간에 한 번에 판정한다.
+        const playKept = args.keepPlay && lock.owner?.client === client;
+        if (playKept && (args.resource !== 'unity' || nextOf(lock)?.needs !== 'play')) return fail('stop_play_first');
+        return reply({ state: leave(lock, client, args.note ?? '', playKept) });
       case 'acquire': {
         if (lock.owner?.client === client) return reply({ state: 'acquired', note: lock.note });
+        // 소유하거나 대기 호출 중인 자원이 있으면 거절해 교착을 막는다. 순번만 잡아 둔 자원은 허용한다.
         for (const other of locks.values()) {
-          if (other !== lock && (other.owner?.client === client || other.queue.some(e => e.client === client))) return fail('release_first');
+          if (other !== lock && (other.owner?.client === client || other.queue.some(e => e.client === client && e.reply))) return fail('release_first');
         }
         let entry = lock.queue.find(e => e.client === client);
         if (entry?.reply) return fail('already_waiting');
@@ -111,10 +121,11 @@ function broker() {
           entry = { client, task: args.task ?? '' };
           lock.queue.push(entry);
         }
+        entry.needs = args.needs ?? entry.needs;
         clearTimeout(entry.expiry);
         park(entry, () => {
-          entry.reply({ state: 'waiting', position: lock.queue.indexOf(entry) + 1 });
-          entry.expiry = setTimeout(() => leave(lock, client), 30000);
+          entry.reply({ state: 'waiting', position: lock.queue.indexOf(entry) + 1, reserveSeconds });
+          entry.expiry = setTimeout(() => leave(lock, client), reserveSeconds * 1000);
         });
         client.pending.set(id, () => leave(lock, client));
         grant(lock);
@@ -162,8 +173,15 @@ function connect(attempt = 0) {
     write(socket, { cli: process.argv[2] });
     const respond = (id, result) => write(process.stdout, { jsonrpc: '2.0', id, result });
     const acquisitions = new Map();
+    const keeping = new Set();
     lines(socket, ({ id, result }) => {
       const request = acquisitions.get(id);
+      // 먼저 떠 있던 구형 중계기는 새 인자를 모른다. 순번은 인자 없이 잡고, Play는 넘기지 않게 한다.
+      if (needs.enum.includes(request?.args.needs) && result.error === 'invalid_argument') {
+        delete request.args.needs;
+        return write(socket, { id, name: 'acquire', args: request.args });
+      }
+      if (keeping.delete(id) && result.error === 'invalid_argument') result.error = 'stop_play_first';
       if (request) {
         if (result.state === 'waiting') {
           const elapsed = (performance.now() - request.start) / 1000;
@@ -199,6 +217,7 @@ function connect(attempt = 0) {
         case 'tools/call': {
           const args = params.arguments ?? {};
           if (params.name === 'acquire') acquisitions.set(id, { args, start: performance.now() });
+          if (params.name === 'release' && args.keepPlay === true) keeping.add(id);
           return write(socket, { id, name: params.name, args });
         }
         default: write(process.stdout, { jsonrpc: '2.0', id, error: { code: -32601, message: '지원하지 않는 요청' } });

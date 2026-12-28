@@ -31,7 +31,7 @@ namespace UPlayGround.HotReload.Worker
         public string ContextHash;
         public List<string> GeneratorNames = new();
 
-        static readonly ConcurrentDictionary<string, (string hash, MetadataReference reference)> s_refCache = new(StringComparer.OrdinalIgnoreCase);
+        static readonly ConcurrentDictionary<string, (long length, DateTime mtime, string hash, MetadataReference reference)> s_refCache = new(StringComparer.OrdinalIgnoreCase);
 
         public static UnityCompileContext Create(AssemblyInput input, string projectRoot, string trustedAnalyzerRoot)
         {
@@ -55,15 +55,15 @@ namespace UPlayGround.HotReload.Worker
             {
                 string path = Path.GetFullPath(Path.Combine(projectRoot, r.Reference));
                 if (!File.Exists(path)) throw new UnsupportedException(ResultCodes.ContextChanged, $"참조 없음: {r.Reference}");
-                byte[] bytes = File.ReadAllBytes(path);
-                string h = ShapeModel.Hash(bytes);
-                hashParts.Add(Norm(path) + "=" + h);
-                var cached = s_refCache.GetOrAdd(path, _ => (h, MetadataReference.CreateFromImage(bytes, r.Properties, filePath: path)));
-                if (cached.hash != h)
+                // 참조 DLL 수백 개를 어셈블리마다 다시 읽지 않도록 길이·수정시각이 같으면 해시와 참조를 재사용한다.
+                var info = new FileInfo(path);
+                if (!s_refCache.TryGetValue(path, out var cached) || cached.length != info.Length || cached.mtime != info.LastWriteTimeUtc)
                 {
-                    cached = (h, MetadataReference.CreateFromImage(bytes, r.Properties, filePath: path));
+                    byte[] bytes = File.ReadAllBytes(path);
+                    cached = (info.Length, info.LastWriteTimeUtc, ShapeModel.Hash(bytes), MetadataReference.CreateFromImage(bytes, r.Properties, filePath: path));
                     s_refCache[path] = cached;
                 }
+                hashParts.Add(Norm(path) + "=" + cached.hash);
                 refs.Add(cached.reference);
             }
             ctx.References = refs.ToImmutable();
@@ -100,28 +100,69 @@ namespace UPlayGround.HotReload.Worker
         public sealed class CompileResult
         {
             public byte[] Pe;
+            /// <summary>source generator가 만든 트리를 포함한 전체 트리.</summary>
+            public IReadOnlyList<SyntaxTree> Trees;
+            public Compilation Compilation;
             public List<Protocol.Diagnostic> Errors = new();
             public bool Success => Pe != null;
         }
 
         /// <summary>불변 스냅샷 텍스트로 컴파일한다. 원본 경로를 SyntaxTree 경로로 유지해 진단·CallerFilePath·PDB 문서 경로가 Unity와 같게 한다.</summary>
-        public CompileResult Compile(Func<string, byte[]> readSource, CancellationToken ct)
+        /// <param name="updated">이번 저장에서 선언이 바뀐 다른 어셈블리. 디스크의 DLL 대신 참조한다.</param>
+        public CompileResult Compile(Func<string, byte[]> readSource, CancellationToken ct, IReadOnlyDictionary<string, MetadataReference> updated = null)
         {
-            var trees = new List<SyntaxTree>(SourcePaths.Count);
-            foreach (var path in SourcePaths)
-            {
-                var text = SourceText.From(new MemoryStream(readSource(path)), Args.Encoding ?? new UTF8Encoding(false), Args.ChecksumAlgorithm, throwIfBinaryDetected: true, canBeEmbedded: true);
-                trees.Add(CSharpSyntaxTree.ParseText(text, Args.ParseOptions, path, ct));
-            }
-
-            string name = Args.CompilationName ?? Path.GetFileNameWithoutExtension(Args.OutputFileName);
-            Compilation comp = CSharpCompilation.Create(name, trees, References, Args.CompilationOptions);
+            Compilation comp = CreateCompilation(SourcePaths.Select(p => Parse(p, readSource(p), ct))).WithReferences(Referencing(updated));
             if (Generators.Length > 0)
             {
                 var driver = CSharpGeneratorDriver.Create(Generators, AdditionalTexts, (CSharpParseOptions)Args.ParseOptions);
                 driver.RunGeneratorsAndUpdateCompilation(comp, out comp, out _, ct);
             }
 
+            var result = Emit(comp, ct);
+            result.Trees = comp.SyntaxTrees.ToList();
+            result.Compilation = comp;
+            return result;
+        }
+
+        public bool DependsOn(string assembly) => References.Any(r => NameOf(r) == assembly);
+
+        public IEnumerable<MetadataReference> Referencing(IReadOnlyDictionary<string, MetadataReference> updated) =>
+            updated == null || updated.Count == 0 ? References : References.Select(r => updated.GetValueOrDefault(NameOf(r), r));
+
+        /// <summary>Unity는 프로젝트 어셈블리를 "이름.ref.dll"(선언만 든 이미지)로 참조한다.</summary>
+        static string NameOf(MetadataReference r)
+        {
+            string name = Path.GetFileNameWithoutExtension(((PortableExecutableReference)r).FilePath);
+            return name.EndsWith(".ref", StringComparison.OrdinalIgnoreCase) ? name.Substring(0, name.Length - 4) : name;
+        }
+
+        public SyntaxTree Parse(string path, byte[] source, CancellationToken ct)
+        {
+            var text = SourceText.From(new MemoryStream(source), Args.Encoding ?? new UTF8Encoding(false), Args.ChecksumAlgorithm, throwIfBinaryDetected: true, canBeEmbedded: true);
+            // csc처럼 절대 경로를 정규화한다. 슬래시가 섞이면 [CallerFilePath] 문자열이 달라져 본문이 바뀐 것으로 보인다.
+            return Settle(CSharpSyntaxTree.ParseText(text, Args.ParseOptions, Path.GetFullPath(path), ct));
+        }
+
+        static readonly System.Reflection.MethodInfo s_debugSourceInfo =
+            typeof(SyntaxTree).GetMethod("GetDebugSourceInfo", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            ?? throw new MissingMethodException("Roslyn 버전이 바뀌어 SyntaxTree.GetDebugSourceInfo가 없다. 이 경합이 고쳐진 버전인지 확인하고 Settle을 정리한다.");
+
+        /// <summary>
+        /// 트리의 디버그 정보를 여러 컴파일이 함께 쓰기 전에 확정한다. Roslyn 4.3은 처음 읽을 때 체크섬을 먼저, 알고리즘을 나중에 채우므로,
+        /// 두 스레드가 겹치면 "Unexpected value 'None' of type SourceHashAlgorithm"으로 컴파일이 실패한다.
+        /// </summary>
+        public static SyntaxTree Settle(SyntaxTree tree)
+        {
+            s_debugSourceInfo.Invoke(tree, null);
+            return tree;
+        }
+
+        public CSharpCompilation CreateCompilation(IEnumerable<SyntaxTree> trees) =>
+            CSharpCompilation.Create(Args.CompilationName ?? Path.GetFileNameWithoutExtension(Args.OutputFileName), trees, References, Args.CompilationOptions);
+
+        /// <summary>PDB는 쓰지 않지만 함께 만든다. 빼면 시퀀스 포인트용 nop이 달라져 본문 IL이 Unity 결과와 어긋난다.</summary>
+        public CompileResult Emit(Compilation comp, CancellationToken ct)
+        {
             var result = new CompileResult();
             string outPath = Path.Combine(Args.OutputDirectory, Args.OutputFileName);
             string pdbPath = Args.PdbPath ?? Path.ChangeExtension(outPath, ".pdb");

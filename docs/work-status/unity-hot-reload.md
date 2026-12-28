@@ -1,11 +1,87 @@
 # Unity Hot Reload — 작업 상태
 
+## 현재 상태 (2026-12-28)
+
+**2026-12-28 속도 개선 완료.** 감시와 소스 읽기를 Worker로 옮기고 시작 준비를 백그라운드로 돌렸다([ADR 0004](unity-hot-reload/adr/0004-worker-owns-sources.md)). 이어서 저장할 때 바뀐 파일만 컴파일하게 했다([ADR 0005](unity-hot-reload/adr/0005-compile-changed-bodies.md), Worker 0.4.0).
+
+| 실제 Play 실측 | 이전 | 현재 |
+| --- | --- | --- |
+| 첫 시작 | 69초, 게임 정지 | 11.0~12.4초, 메인 스레드 작업 0.2초(시작하는 동안 상태 응답 지연 최대 0.4초) |
+| 다시 시작(코드가 그대로일 때, 다음 Play 포함) | 69초 | 0.3~0.5초 |
+| 저장 → 적용 | 23초·11초 | 0.8~1.1초(파일 하나, 또는 세 어셈블리의 파일을 함께 저장) |
+| 저장 → 적용, 세션 첫 저장 | 23초 | 1.2초. 시작이 끝나자마자 세 어셈블리를 함께 저장하면 4.5초 |
+| 원래대로 되돌린 저장 | 미측정 | 0.5초(컴파일 생략) |
+| 정지 | 12초 | 0.1~0.2초 |
+
+남은 시간은 debounce 0.3초, 분석 0.2~0.4초, 나머지는 저장 감지와 적용이다. 측정에는 `UPlayGround.Actor`·`UPlayGround.Data`·`Assembly-CSharp`를 썼다. 지원하지 않는 변경은 거부 이유를 정하려고 어셈블리 전체를 컴파일하므로 큰 어셈블리에서 분석이 약 2초 걸린다. 디스크 속도와 다른 작업의 부하에 따라 달라진다.
+
+**에이전트용 적용과 Play 넘기기 완료.** 에이전트는 Play를 끄지 않고 `uplay_session(action="reload", files=[...])`로 자기 파일만 적용한다. 다음 세션도 Play가 필요하면 켠 채 넘긴다. 결정·제약은 [ADR 0009](unity-hot-reload/adr/0009-agents-share-play.md)에 있다(프로토콜 5).
+
+| 실제 Play 실측(`uplay_session start Cheongun`, 캐릭터를 움직이지 않고 이동 속도 함수를 직접 호출) | 결과 |
+| --- | --- |
+| 다른 파일이 문법 오류인 상태에서 내 파일만 `reload` | 1.3초. 이동 속도 6.5 → 9.5, `isCompiling=false` 유지 |
+| 같은 상태에서 `files` 없이 `reload` | `COMPILE_ERROR`와 파일·줄 번호. Play는 앞의 코드로 계속 실행 |
+| 새 중첩 타입 추가 | `NEEDS_COMPILE`과 이유. 3초 |
+| 원래대로 되돌리고 `reload` | 적용됨. 이어서 `start`를 부르면 `REUSED` |
+| Play 종료 뒤 `reload` | `NO_OWNED_SESSION` |
+
+`files`를 넣은 호출은 Editor 안에서 같은 진입 함수를 불러 확인했다. 이미 연결된 MCP 세션에는 새 인자가 아직 보이지 않아, 도구에서 `files`를 직접 보내는 것은 미확인이다. 두 에이전트가 실제로 Play를 주고받는 것도 미확인이다. 중계기가 새로 떠야 하므로 독립 프로세스 검사(`Tools/AgentBridge/test.cjs` 3/3)로만 확인했다.
+
+**Ctrl+R 적용 완료.** Play에 들어가면 세션이 자동으로 시작되고, 스크립트를 고친 뒤 `Ctrl+R`(Assets › Refresh)을 누르면 적용된다. 저장만으로는 적용하지 않는다. 결정·제약은 [ADR 0008](unity-hot-reload/adr/0008-apply-on-refresh.md)에 있다.
+
+| 실제 Play 실측(도구 창을 열지 않음, `Ctrl+R`과 같은 메뉴 명령을 실행) | 결과 |
+| --- | --- |
+| 저장만 함 | 적용 안 됨. 이동 속도 6.5 유지 |
+| `Ctrl+R` | Play를 유지한 채 6.5 → 9.5. 변경을 읽은 뒤 적용까지 첫 번째 2.4초, 되돌리기 0.5~1.9초 |
+| 새 중첩 타입 추가 / 문법 오류 | 이유를 Game 창과 Console에 표시. 앞서 적용한 9.5 유지 |
+| 새 스크립트 파일과 본문을 함께 저장 | 본문은 적용, 새 파일은 Play 뒤에 반영된다고 안내 |
+| Play 종료 | Unity가 저절로 정상 컴파일 |
+| 부팅 시간(매니저 초기화) | 자동 시작을 켠 두 번 68.8초·76.5초, 끈 한 번 86.5초. 남은 메모리가 2.5~4GB여서 셋 다 평소(15~27초)보다 느렸고 준비도 36~53초 걸렸다. 자동 시작 때문에 느려진다는 근거는 없었다 |
+
+**3단계(실행 중 필드 추가) 완료.** 클래스의 필드, 자동 프로퍼티, `event`, `const`를 더하거나 빼고 이름·형식을 바꾼 저장도 적용한다. 새 필드는 이미 만들어진 객체에서도 초기값부터 시작하고 객체마다 값을 갖는다. 결정·제약은 [ADR 0007](unity-hot-reload/adr/0007-added-fields.md)에 있다(Worker 0.6.0, 프로토콜 4).
+
+| 실제 Play 실측(`UPlayGround.Data`·`UPlayGround.Actor`에 정적 필드, `[SerializeField]` 필드, 목록 필드, 자동 프로퍼티를 하나씩 더하고 이동 속도 계산에서 사용) | 결과 |
+| --- | --- |
+| 추가 저장 → 적용(세션 첫 저장) | 2.0초. 이미 있던 이동 상태 객체가 초기값에서 시작하고 부를 때마다 값이 쌓임. 다른 객체의 값과 섞이지 않음 |
+| 필드를 쓰는 본문만 수정 | 1.1초. 쌓인 값 유지 |
+| 초기값만 수정 | 0.8초. 그 필드만 새 초기값부터, 나머지 필드는 값 유지 |
+| 원래대로 되돌린 저장 | 0.5초. 이동 속도 6.5로 복귀 |
+
+이 Play는 맵 로드가 끝나지 않은 상태에서 확인했다. 다른 세션이 작업 중이던 `UI_HUD_Skill.cs:211`이 예외를 내 로드가 멈췄고, 이동 속도 함수는 조회 코드로 직접 불렀다. 캐릭터를 움직이며 본 것은 아니다.
+
+**2단계(실행 중 메서드 추가) 완료.** 일반 메서드와 계산 프로퍼티를 더하거나 빼고, 이름·매개변수·반환 형식을 바꾼 저장도 적용한다. Unity 메시지나 `virtual`처럼 엔진·런타임이 찾아 부르는 메서드는 거부한다. 결정과 근거는 [ADR 0006](unity-hot-reload/adr/0006-added-methods.md)에 있다(Worker 0.5.0, 프로토콜 3).
+
+| 실제 Play 실측(`UPlayGround.Data`·`UPlayGround.Actor`에 메서드를 하나씩 더하고 이동 속도 계산에서 호출) | 결과 |
+| --- | --- |
+| 추가 저장 → 적용(세션 첫 저장) | 2.6초. 이동 속도 6.5 → 43 |
+| 새 메서드의 본문만 수정 | 1.4초. 43 → 313 |
+| 원래대로 되돌린 저장 | 0.5~0.6초. 6.5로 복귀 |
+
+**1단계(본문 수정 범위 넓히기) 완료.** 허용 어셈블리 11개의 메서드 14,974개를 등록이나 attribute 없이 고칠 수 있다(이전 8개). 결정과 근거는 [ADR 0003](unity-hot-reload/adr/0003-assembly-scope.md)에 있다. 아래 절들은 2026-11 v1 기록이며, 범위·NoInlining·기준선 거부 규칙은 ADR 0003이 우선한다.
+
+| 검사 | 결과 |
+| --- | --- |
+| EditMode 95건(`Explicit`인 T31 제외, 메서드 추가 10건·필드 추가 8건·Refresh 적용 8건·일부 파일만 적용 5건 포함) | 95 통과(세 묶음으로 나눠 실행). 새 5건 중 4건은 테스트의 허용 범위 설정이 빠져 처음에 실패했고, 고친 뒤 통과했다. 앞 단계의 90건 실행에서는 `G9ProjectSmokeTests`가 실행 중에 다른 세션이 새 타입이 든 HUD 파일들을 저장해 한 번 실패했고, 정상 컴파일 뒤 다시 돌려 통과했다. 다른 세션이 `.cs`를 저장해 컴파일이 걸리면 시작 단계에서 실패할 수 있다 |
+| Worker 단독 검사(`Tools/HotReload.Worker/tests`) | 배열 opcode 2/2, 소스 감시 13/13, 본문만 컴파일 41/41, 어셈블리 사이 변경 12/12, 필드 변경 46/46 |
+| Unity와 같은 64비트 Mono에서 Worker 결과를 실제로 적용(Unity 밖) | 필드·메서드 시나리오 54건 통과, 적용과 GC를 섞은 228회 반복 정상 |
+| 필드를 더하고 고치고 빼는 변형 | 실제 소스를 메모리에서 고친 79건의 빠른 경로와 전체 컴파일 판정이 모두 같음. 파일 230개의 첫 클래스 맨 앞에 필드를 하나 더했을 때 바뀐 것은 모두 그 필드뿐 |
+| 메서드를 더하고 빼는 변형 | 실제 소스를 메모리에서 고친 211건의 빠른 경로와 전체 컴파일 판정이 모두 같음. 파일 275개의 첫 클래스 맨 앞에 메서드를 하나 더했을 때 바뀐 메서드는 모두 그 하나뿐 |
+| 바뀐 파일만 컴파일한 결과와 전체 컴파일의 대조 | 허용 어셈블리의 소스 1,717개를 하나씩 확인해 표면·본문 불일치 0(3단계 코드로 다시 확인). 메모리에서 무작위로 고친 248건(최종 코드 118건)의 판정·IR·진단이 모두 같음. 시작 직후 저장 207회 실패 0 |
+| T31(Play 왕복) | 속도 개선 뒤에는 미수행. 실제 Play 두 번으로 시작·정지·Worker 정리를 확인했다. 개선 전 실행에서는 정리 단언을 모두 지나고 증거 기록 줄에서 `clock`이 null이었다(UTF가 Play 전환 뒤 열거자를 다시 만드는 기존 문제) |
+| 실제 Play, 디스크 저장 → 자동 적용 | 통과(속도 개선 뒤 재확인). 등록하지 않은 `EnvironmentController.LightMultiplier`(0.55 → 0.0825, 햇빛 0.59 → 0.10)와 `DialogueMarkup.CountVisibleCharacters`(3 → 1003). `PlayerGroundMoveState.GetMaxMovementSpeed`(6.5 → 106.5)도 확인했다. HP·위치·Play 유지, 소스 복구 후 값도 원복 |
+| Release 최적화에서의 동작 | 미수행. NoInlining 요구 경로는 fixture로만 확인 |
+| UI 창 조작, 조작감 | 사용자 테스트 대기 |
+
+다음 단계 후보: 새 타입 추가. 람다·코루틴·`async`를 고치거나 더하는 변경도 컴파일러가 새 타입을 만들어야 해서 같은 작업에 든다.
+
+## v1 기록 (2026-11)
+
 - 2026-11-14 몬스터 실제 Play 패치에서 Cecil `ldelem.any`/`stelem.any` 정규화 누락을 발견해 Worker를 수정했다. Release 빌드 오류/경고 0, 배열 추출 회귀 검사 2/2 통과, 동일 Play에서 실패했던 게임 메서드 패치 적용(revision 1/generation 1)을 확인했다. [원래 작업 재현·receipt·제한](monster-bt-improvement/MCP_VALIDATION.md). 전체 도구 검증 등급은 아래 기존 판정을 유지한다.
 
 - 설계 정본: [DESIGN_SPEC.md](../전달용/Unity_HotReload_Agent_Handoff/DESIGN_SPEC.md) · 열람본 [HTML](../전달용/Unity_HotReload_Agent_Handoff/Unity_HotReload_Design_and_Agent_Handoff.html) · 분야 위키 [개발과 검증](../wiki/development.md)
 - 사용 가이드: [HOT_RELOAD_USAGE_GUIDE.md](../../Assets/docs/guide/HOT_RELOAD_USAGE_GUIDE.md)
 - MCP 연동·컴파일 복구 확장 설계: [UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md](../../Assets/docs/design/dev-tools/UNITY_MCP_HOT_RELOAD_WORKFLOW_DESIGN.md) — D0 조사·문서화, D1~D4 미구현.
-- 결정 기록: [ADR 0001 범위·백엔드](unity-hot-reload/adr/0001-scope-and-backend.md) · [ADR 0002 G1 증명·의존성](unity-hot-reload/adr/0002-backend-proof.md)
+- 결정 기록: [ADR 0001 범위·백엔드](unity-hot-reload/adr/0001-scope-and-backend.md) · [ADR 0002 G1 증명·의존성](unity-hot-reload/adr/0002-backend-proof.md) · [ADR 0003 어셈블리 단위 허용](unity-hot-reload/adr/0003-assembly-scope.md) · [ADR 0004 Worker가 소스를 소유](unity-hot-reload/adr/0004-worker-owns-sources.md) · [ADR 0005 바뀐 파일만 컴파일](unity-hot-reload/adr/0005-compile-changed-bodies.md) · [ADR 0006 메서드 추가·삭제](unity-hot-reload/adr/0006-added-methods.md) · [ADR 0007 필드 추가·삭제](unity-hot-reload/adr/0007-added-fields.md) · [ADR 0008 Ctrl+R 적용](unity-hot-reload/adr/0008-apply-on-refresh.md) · [ADR 0009 에이전트용 적용과 Play 넘기기](unity-hot-reload/adr/0009-agents-share-play.md)
 - 기계 판독 진행: [progress.json](unity-hot-reload/progress.json) · 증거: [evidence/](unity-hot-reload/evidence/)
 - **현재 판정: `IMPLEMENTED_UNVERIFIED`** — G0~G7 핵심 경로는 실제 Unity에서 자동 검증했으나, Player 빌드·도구 제거 clean compile·clean checkout 재설치·60분 soak·Play 중 실제 게임 관찰이 남아 `VERIFIED_V1`이 아니다. 커밋하지 않았다.
 

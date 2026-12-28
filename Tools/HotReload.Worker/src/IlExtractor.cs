@@ -14,6 +14,10 @@ namespace UPlayGround.HotReload.Worker
     {
         public string Code { get; }
         public UnsupportedException(string code, string message) : base(message) { Code = code; }
+
+        /// <summary>병렬 처리가 감싼 예외까지 풀어 찾는다. 없으면 null.</summary>
+        public static UnsupportedException Find(Exception e) =>
+            e as UnsupportedException ?? (e as AggregateException)?.Flatten().InnerExceptions.OfType<UnsupportedException>().FirstOrDefault();
     }
 
     /// <summary>Cecil 메서드 본문을 토큰 번호와 무관한 의미 기반 IR로 정규화한다. 게임 코드를 실행하지 않는다.</summary>
@@ -59,6 +63,7 @@ namespace UPlayGround.HotReload.Worker
 
             foreach (var ins in body.Instructions)
                 ir.Instructions.Add(Normalize(method, ins, IndexOf));
+            InlineArrayData(body, ir);
 
             foreach (var h in body.ExceptionHandlers)
             {
@@ -79,6 +84,28 @@ namespace UPlayGround.HotReload.Worker
             ValidateRegionNesting(method, ir.Regions);
             ir.Fingerprint = Fingerprint(ir);
             return ir;
+        }
+
+        /// <summary>`<PrivateImplementationDetails>`와 그 안의 배열 크기 타입.</summary>
+        public static bool IsArrayData(TypeReference t) => (t.DeclaringType ?? t).Name.StartsWith("<PrivateImplementationDetails>", StringComparison.Ordinal);
+
+        /// <summary>
+        /// 상수가 셋 이상인 배열 초기화는 컴파일러가 만든 필드의 데이터를 복사한다. 로드된 어셈블리에는 새 데이터 필드가 없으므로 데이터를 본문에 직접 담는다.
+        /// `ldtoken 필드; call InitializeArray(Array, RuntimeFieldHandle)` → `ldstr base64; call ArrayData.Fill(Array, string)`. 명령 개수는 그대로다.
+        /// </summary>
+        static void InlineArrayData(MethodBody body, MethodBodyIr ir)
+        {
+            for (int i = 0; i + 1 < ir.Instructions.Count; i++)
+            {
+                if (ir.Instructions[i].Op != "ldtoken" || body.Instructions[i].Operand is not FieldReference data || !IsArrayData(data.DeclaringType)) continue;
+                var copy = ir.Instructions[i + 1].Member;
+                if (copy?.Name != "InitializeArray" || data.Resolve()?.InitialValue is not { Length: > 0 } bytes) continue;
+                ir.Instructions[i] = new IrInstruction { Op = "ldstr", OperandKind = IrInstruction.OpString, Text = Convert.ToBase64String(bytes) };
+                var array = copy.Parameters[0];
+                copy.DeclaringType = new TypeRef { Kind = TypeRef.Named, Assembly = WorkerProtocol.EditorAssembly, Name = WorkerProtocol.ArrayDataType };
+                copy.Name = "Fill";
+                copy.Parameters = new List<TypeRef> { array, new TypeRef { Kind = TypeRef.Named, Assembly = array.Assembly, Name = "System.String" } };
+            }
         }
 
         static IrInstruction Normalize(MethodDefinition method, Instruction ins, Func<Instruction, int> indexOf)
@@ -320,10 +347,13 @@ namespace UPlayGround.HotReload.Worker
             foreach (var i in ir.Instructions)
             {
                 if (i.Type != null && IsGenerated(i.Type)) return i.Op + " " + CanonType(i.Type);
-                if (i.Member != null && (i.Member.Name.Contains('<') || IsGenerated(i.Member.DeclaringType))) return i.Op + " " + CanonMember(i.Member);
+                if (i.Member != null && (i.Member.Name.Contains('<') && !IsBackingField(i.Member) || IsGenerated(i.Member.DeclaringType))) return i.Op + " " + CanonMember(i.Member);
             }
             return null;
         }
+
+        /// <summary>자동 프로퍼티의 저장소. 이름은 컴파일러가 짓지만 프로퍼티 이름으로 정해져 있어 일반 필드처럼 다룰 수 있다.</summary>
+        static bool IsBackingField(MemberRef m) => m.Kind == MemberRef.Field && m.Name.EndsWith(">k__BackingField", StringComparison.Ordinal);
 
         static bool IsGenerated(TypeRef t)
         {

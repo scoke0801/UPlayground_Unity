@@ -1,30 +1,33 @@
 {
   "schemaVersion": 1,
-  "enabledByDefault": false,
-  "autoApply": true,
+  "enabledByDefault": true,
+  "autoApply": false,
   "strictSession": true,
-  "requireEditorNoInlining": true,
+  "requireEditorNoInlining": false,
   "allowPlayModeExitFromAgent": false,
   "patchTargetThread": "MainThreadOnly",
   "debounceMilliseconds": 300,
   "pollingIntervalMilliseconds": 1000,
   "workerTimeoutSeconds": 60,
+  "workerStandbyMinutes": 10,
   "softPatchGenerationLimit": 100,
   "hardPatchGenerationLimit": 250,
   "historyLimit": 20,
   "allowlistedAssemblies": [
     "UPlayGround.Actor",
-    "UPlayGround.Camera"
+    "UPlayGround.Camera",
+    "UPlayGround.Data",
+    "UPlayGround.UI",
+    "UPlayGround.Ability.Core",
+    "UPlayGround.FlowGraph",
+    "UPlayGround.MotionSet.Core",
+    "UPlayGround.MotionSet.Animancer",
+    "UPlayGround.Contracts",
+    "UPlayGround.Core",
+    "Assembly-CSharp"
   ],
   "allowlistedMethods": [
-    "UPlayGround.State.PlayerGroundMoveState::GetMaxMovementSpeed",
-    "UPlayGround.CameraSystem.EncounterCameraComposition::ResolveLockDistance",
-    "UPlayGround.Combat.CombatPolicyResolver::GetPoiseDamageMultiplier",
-    "UPlayGround.MovementController.EnemyMovementController::ConstrainStateVelocity",
-    "UPlayGround.MovementController.EnemyMovementController::CanStartCombatDodge",
-    "UPlayGround.MovementController.EnemyMovementController::TryChooseCombatDodgeDirection",
-    "UPlayGround.MovementController.EnemyMovementController::GetCombatReturnDirection",
-    "UPlayGround.State.EnemyReturnHomeState::UpdateVelocity"
+    "*"
   ],
   "excludedRoots": [
     "Library",

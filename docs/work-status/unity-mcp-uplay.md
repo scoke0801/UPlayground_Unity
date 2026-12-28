@@ -11,6 +11,39 @@
 - 재미 검증에 초행과 재방문 구분, 자발적 선택과 발언 대조, 강적 반격 사례를 반영했다. 실제 재미 가설은 사용자 테스트 대기다.
 - 스킬 형식 검사, 입력 예시 JSON 파싱, 관련 문서의 로컬 경로, 하네스 자체 검사 44건 통과. 문서 작업으로 Unity 컴파일·Play·Player 및 Addressables 빌드는 미수행이다.
 
+## Play를 끄지 않고 코드 적용 (2026-12-28)
+
+- `uplay_session`에 `reload(files)`를 더했다. uplay가 시작한 Play에서만 Hot Reload로 적용하고, 결과와 적용 뒤 새 오류 수를 돌려준다. 결정과 실측은 [Hot Reload 상태](unity-hot-reload.md)와 [ADR 0009](unity-hot-reload/adr/0009-agents-share-play.md)에 있다.
+- Play 중 스크립트가 import돼 컴파일이 종료 뒤로 예약된 상태를 `snapshot`은 `compileAfterPlay`로 표시한다. `uplay_tool`도 이 상태를 컴파일 중으로 보고 막지 않는다.
+- 확인: `AgentMcpTests` 41/41 통과. 미수행: 다시 연결한 MCP 클라이언트에서 `files`를 직접 보내기.
+
+## 세션 시작·종료를 한 번의 호출로 대기 (2026-12-27)
+
+- `uplay_session`에 MCP 패키지의 서버 폴링(`RequiresPolling`, `PollAction=status`, 최대 240초)을 켰다. start·load는 `READY`나 실패까지, stop은 Play 종료까지 기다렸다가 돌아온다. 진행 중 응답은 `AgentResult.Pending`으로 표시한다. Codex의 unityMCP 호출 제한은 120초에서 300초로 늘렸다.
+- 종료 중 `status`가 Play가 끝나기 전에 `STOPPED`를 돌려주던 동작을 `STOPPING`으로 구분했다. 상태 응답에 `playing`과 `compiling`을 더했다.
+- 확인: `AgentMcpTests` 30/30 통과. 새 stdio 클라이언트에서 `start Cheongun` 1회 호출 41.8초 뒤 `READY`, `stop` 1회 호출 3.1초 뒤 `STOPPED`. 새 오류 0, 격리 저장 폴더 삭제 확인.
+- 미수행: `load`의 대기, 240초 시간 초과 뒤 `status`로 이어서 기다리기, 로딩 중 연결이 끊겼을 때의 자동 재조회.
+- 이미 열린 세션은 MCP를 다시 연결하기 전까지 이전처럼 `PENDING`을 바로 받는다.
+- 기본 캐릭터를 타이틀에서 고를 수 없던 `Raon`에서 `Cheongun`으로 바꿨다. 기본값이 다시 선택 불가가 되면 `AgentMcpTests`가 실패한다.
+- **타이틀에서 멈추던 문제:** `refresh_unity(scope=scripts)`로만 컴파일하면 에셋 DB에 스크립트 변경 표시가 남아, Play에 들어가는 순간 컴파일이 다시 예약된다. 이 컴파일은 Play가 끝나야 시작하는데 세션은 그 끝을 기다렸다. 이제 새로고침과 컴파일을 먼저 끝낸 뒤 들어가고, Play 중에는 컴파일을 기다리지 않는다. Play 중 예약되면 `data.note`로 변경 전 코드임을 알린다.
+- **시작 호출이 연결 오류로 돌아오던 문제:** 재연결 직후 MCP 서버의 도구 목록 통신이 Play 진입과 겹치면 연결이 끊겼다. 조회에 두 번 답한 뒤 들어가게 했다(조회가 없으면 8초 뒤).
+- **가이드 팝업:** `READY` 뒤 자동으로 닫고 수를 `dismissedGuides`에 남긴다. 닫는 동안 입력 단계의 시간도 멈춘다. `guides=true`면 닫지 않는다.
+- 확인: `AgentMcpTests` 34/34. 스크립트 변경 직후 `start` 1회 67.5초, 변경 없이 1회 44.8초에 `READY`. 팝업 2개 자동 닫힘과 입력 완료, `guides=true` 유지와 뒤로 가기 닫힘. 새 오류 0.
+- stdio에서 여러 세션이 서로 연결을 끊던 한계는 아래 「HTTP 전송 전환」으로 해소했다.
+
+## HTTP 전송 전환 (2026-12-28 완료)
+
+- **현재 구성:** Unity가 띄운 HTTP 서버 하나(`http://127.0.0.1:8080/mcp`)를 모든 세션이 공유한다. Editor가 열릴 때 서버도 자동으로 시작한다. EditorPrefs는 `MCPForUnity.UseHttpTransport=true`, `AutoStartOnLoad=true`, `ProjectScopedTools.LocalHttp=false`다.
+- **클라이언트:** `.codex/config.toml`과 `~/.codex/config.toml`의 `unityMCP`는 둘 다 `url` 방식이어야 한다. 한쪽에 `command`가 남으면 설정이 합쳐져 `url is not supported for stdio`로 Codex가 시작되지 않는다. Claude Code는 로컬 범위 `UnityMCP`(`type=http`, `timeout=300000`)를 쓴다.
+- **사용 정보 전송 끔:** 서버가 Editor의 환경 변수를 이어받으므로 [AgentMcpServerEnvironment.cs](../../Assets/02.Scripts/Tool/Editor/AgentMcp/Mcp/AgentMcpServerEnvironment.cs)가 `UNITY_MCP_DISABLE_TELEMETRY=1`을 지정한다.
+- **전환 이유:** stdio는 새 연결이 오면 기존 연결을 모두 끊는다(v10.4.0 이후 main도 같다). 끊긴 쪽은 같은 명령을 최대 5번 다시 보내며, 원래 명령이 그 전에 끝났으면 다시 실행될 수 있다(코드로 확인, 재현은 하지 않음).
+- **동시 접속:** 편집 모드에서 클라이언트 4개의 동시 호출 21건 성공. 가짜 Unity와 클라이언트 5개로 긴 작업 중 조회 40/40, 중복 실행 0.
+- **실제 클라이언트:** Claude Code가 `uplay_session start`·`stop`을 각각 한 번 호출해 `READY`(54.2초)와 `STOPPED`를 받는 동안 Codex의 `uplay_state` 3회가 모두 성공했다. Claude Code는 별도 시험 서버의 75초 호출도 기다렸다.
+- **컴파일:** 도메인 리로드 뒤 자동으로 다시 연결된다. 그동안 온 새 조회는 최대 8초 기다렸다 성공했고, 리로드 순간 실행 중이던 호출만 실패로 돌아왔다. 이때는 재전송되지 않으므로 결과를 확인한 뒤 다시 호출한다.
+- **자동 시작:** 서버를 내리고 자동 시작 기록을 지운 뒤 리로드해 약 11초 만에 새 서버와 연결을 확인했다. Editor를 실제로 껐다 켜는 확인은 미수행이다.
+- **남는 제한:** Unity가 바쁘면 `read_console`은 약 6초 뒤 재시도 안내를 돌려준다. 명령은 하나씩 처리되므로 AgentBridge 사용권은 그대로 쓴다. Claude 데스크톱 앱의 `unityMCP`는 stdio로 남아 있어 Unity에 연결되지 않는다.
+- **되돌리기:** Unity의 MCP 창에서 전송 방식을 stdio로 바꾸고, 클라이언트 세 곳을 `uvx --offline --from mcpforunityserver==10.3.0 mcp-for-unity --transport stdio`로 되돌린다.
+
 ## 래퍼 검증 스킬 개선 (2026-12-05)
 
 - 기존 [프로젝트 스킬](../../.claude/skills/uplayground-playtest/SKILL.md)에 [래퍼 변경 검증](../../.claude/skills/uplayground-playtest/references/wrapper.md)을 연결했다. CoplayDev의 현재 스키마 대조, Unity Open MCP의 작업별 참조 문서, Unity MCP Efficient의 본문 결과 판정과 재전송 방지 방식을 현행 어댑터에 맞췄다. Becool3000의 브리지 진단은 기존 Editor 운영과 역할이 겹치고, Efficient 스킬은 별도 HTTP 프록시를 전제로 해서 외부 스킬 설치는 생략했다. [CoplayDev](https://github.com/CoplayDev/unity-mcp/blob/beta/unity-mcp-skill/SKILL.md) · [Unity Open MCP](https://github.com/AlexeyPerov/Unity-Open-MCP/blob/master/docs/skills.md) · [Unity MCP Efficient](https://github.com/Vangardo/unity-mcp-efficient#problems-handled-at-the-boundary) · [Unity Dev Assistant](https://github.com/becool3000/unity-dev-assistant-skills).
@@ -44,7 +77,7 @@
 
 ## 0~1단계 (2026-12-01)
 
-- 전송 방식은 **stdio**(`MCPForUnity.UseHttpTransport=false`)다. 커스텀 도구가 컴파일 직후 재연결 없이 `mcp__UnityMCP__uplay_*`로 노출됐고 이후 컴파일 뒤에도 호출됐다. HTTP 전송은 확인하지 않았다.
+- 당시 전송 방식은 **stdio**였다. 커스텀 도구가 컴파일 직후 재연결 없이 `mcp__UnityMCP__uplay_*`로 노출됐고 이후 컴파일 뒤에도 호출됐다. 현재는 위 「HTTP 전송 전환」의 구성을 쓴다.
 - `uplay_tool`: 검색(필터 "검증" 36건 중 5건 반환), `스토리 배치 검증` `INVOKED`(새 오류 0), `BUILD_BLOCKED`, `UNCLASSIFIED` 확인.
 - 허용 목록은 [tool-allowlist.json](../../Tools/AgentMcp/tool-allowlist.json) 3개이며 모두 보고서 파일만 쓴다.
 
@@ -56,7 +89,7 @@
 - 재호출 `REUSED`, 게임 카메라 캡처를 열어 시작 지점의 플레이어·NPC·펫을 확인했다(오버레이 UI 제외, 미술 품질 판정 아님).
 - 저장 격리: 격리 폴더 확인 뒤 `SaveGameDetailed(0)`를 실행해 파일이 격리 폴더에만 생겼다. 실제 `saves/` 5개 파일의 이름·크기·수정 시각은 전 구간 동일하다.
 - 종료 뒤 `playModeStartScene`(이전 값 없음)과 저장 위치 지정이 복원됐다.
-- 폴링: stdio에서 첫 호출은 즉시 `PENDING`을 반환했다. `status`를 직접 다시 호출한다. 서버 폴링 미들웨어는 사용·확인하지 않았다.
+- 폴링: 당시에는 첫 호출이 즉시 `PENDING`을 반환해 `status`를 직접 다시 호출했다. 현재는 [서버가 대신 기다린다](#세션-시작종료를-한-번의-호출로-대기-2026-12-27).
 - 로딩 중 `Timeout receiving Unity response`, `Connection closed before reading expected bytes`가 여러 번 났다. 잠시 뒤 `status`로 확인하며 부작용 명령을 새 ID로 다시 보내지 않는다.
 - 명령 재전달: `start`를 한 번 호출했는데 3초 전에 만든 작업이 `BUSY`를 돌려줬다. Editor.log에는 `Suppressed duplicate command resent on a new connection; awaiting the in-flight result`가 있다. 패키지는 실행 중인 명령만 억제하므로, 끝난 명령은 uplay의 `requestId`로 막는다. 같은 `start`/`load`는 같은 작업으로 응답하고 `stop`은 `ALREADY_STOPPED`를 반환한다.
 - 격리 폴더: 정상 `stop`이면 삭제하고 실패 세션은 남긴다. 삭제 코드가 생기기 전의 폴더 2개는 부산물로 지웠다.
@@ -103,7 +136,7 @@
 
 - `verify`는 기대 수량과 달라도(5 대 7) `OK`를 반환한다. 호출한 쪽이 수치를 대조해야 한다.
 - `completeQuest`는 두 번 `CHEAT_FAILED`를 반환했고 로그가 없어 사유를 알 수 없다.
-- `UI_Popup_Guide`로 `paused=true`여도 `ready=true`다. 모달 중단 미구현과 같은 항목이다.
+- `UI_Popup_Guide`로 `paused=true`여도 `ready=true`다. 이후 가이드 팝업은 세션이 자동으로 닫게 했다. 다른 모달의 중단은 미구현이다.
 - `travel CombatTestMap`은 훈련장 UI까지 전환됐으나 30초 뒤 `mapId`가 비고 플레이어 위치가 원점, 일시정지 상태였다. 이동 완료는 확인하지 못했고, 이 상태에서는 `mapId` 대기 사유 때문에 입력이 거부된다.
 - 틀린 `actorId` `Wolf`는 소환 가능 485건 중 후보를 하나도 알려주지 못했다.
 - 여전히 미수행: `compiling` 대기 표시와 불러오기 즉시 실패의 실행 확인, 대상 씬을 연 맵 `validate`, 불러오기 성공.

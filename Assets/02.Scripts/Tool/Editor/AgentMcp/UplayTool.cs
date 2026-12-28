@@ -79,7 +79,7 @@ namespace UPlayGround.Tool.Editor.AgentMcp
         {
             if (string.IsNullOrWhiteSpace(id))
                 return AgentResult.Fail("MISSING_ID", "id가 필요합니다.", "search로 ID를 찾으세요.");
-            if (EditorApplication.isCompiling || EditorUtility.scriptCompilationFailed)
+            if (UplaySession.ShouldWaitForCompile(EditorApplication.isCompiling, EditorApplication.isPlaying) || EditorUtility.scriptCompilationFailed)
                 return AgentResult.Fail("COMPILE_NOT_READY", "컴파일 중이거나 컴파일 오류가 있습니다.", "Console 컴파일 오류를 먼저 해결하세요.");
 
             string normalized = UPlaygroundToolCatalog.NormalizeId(id);

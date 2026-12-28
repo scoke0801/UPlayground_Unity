@@ -51,6 +51,7 @@ namespace UPlayGround.Tool.Editor.AgentMcp
             public int logMark;
             public double startedAt;
             public double stepStartedAt;
+            public double lastTickAt;
             public int stepStartedFrame;
             public bool isStepBegun;
             public int releaseFrame = -1;
@@ -179,6 +180,7 @@ namespace UPlayGround.Tool.Editor.AgentMcp
                 steps = steps,
                 logMark = AgentLogTracker.Mark,
                 startedAt = EditorApplication.timeSinceStartup,
+                lastTickAt = EditorApplication.timeSinceStartup,
                 result = new RunState
                 {
                     runId = DateTime.Now.ToString("HHmmss_fff"),
@@ -267,6 +269,16 @@ namespace UPlayGround.Tool.Editor.AgentMcp
                 if (player != null && !player.IsAlive())
                 {
                     Finish("failed", "플레이어가 사망했습니다.");
+                    return;
+                }
+
+                double now = EditorApplication.timeSinceStartup;
+                double sinceLastTick = now - runner.lastTickAt;
+                runner.lastTickAt = now;
+                if (UplaySession.IsDismissingGuide)
+                {
+                    // 팝업이 닫힐 때까지 게임이 멈춰 있으므로 단계 시간도 멈춰 이동 거리와 대기 제한이 줄지 않게 한다.
+                    runner.stepStartedAt += sinceLastTick;
                     return;
                 }
 

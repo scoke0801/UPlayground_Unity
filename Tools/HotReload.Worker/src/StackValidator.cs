@@ -11,7 +11,8 @@ namespace UPlayGround.HotReload.Worker
     /// </summary>
     public static class StackValidator
     {
-        public static void Validate(MethodDefinition method)
+        /// <returns>명령마다 실행 직전의 스택 높이. 도달할 수 없는 명령은 null.</returns>
+        public static int?[] Validate(MethodDefinition method)
         {
             var body = method.Body;
             var ins = body.Instructions;
@@ -35,7 +36,6 @@ namespace UPlayGround.HotReload.Worker
                 else Fail(method, $"{h.HandlerType} 미지원");
             }
 
-            bool returnsValue = method.ReturnType.MetadataType != MetadataType.Void;
             while (work.Count > 0)
             {
                 int at = work.Pop();
@@ -63,7 +63,7 @@ namespace UPlayGround.HotReload.Worker
                 if (at + 1 >= ins.Count) Fail(method, "메서드 끝을 넘어서는 실행 경로");
                 Enqueue(at + 1, d);
             }
-            _ = returnsValue;
+            return depth;
         }
 
         static int Pop(MethodDefinition owner, Instruction i)

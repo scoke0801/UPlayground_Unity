@@ -27,11 +27,12 @@ Unity 6(6000.3.21f1) URP 싱글플레이 TPS 액션 게임이다. Animancer Pro 
 
 ## CLI 간 작업 조율
 
-- Unity 또는 Blender 조작 직전에 `agent_bridge.acquire(resource="unity" 또는 "blender", task="작업 요약")`를 호출한다. `acquired`를 받으면 실제 상태를 한 번 확인한다. 다른 사용자의 Play나 편집은 그대로 보존한다. 코드 작성 중에는 사용권을 잡지 않는다.
-- 사용 중이면 `timeout`을 생략한 `acquire` 한 번으로 최대 30분간 기다린다. 반환 즉시 인계되므로 Editor 상태를 반복 조회하지 않는다. `waiting`이면 30초 안에 같은 요청을 다시 보내 순번을 유지한다. 작업을 포기하면 `release`로 대기열에서도 빠진다. 두 자원을 동시에 잡지 않는다.
-- Codex는 같은 세션의 AgentBridge MCP 도구를 직접 사용한다. `functions.exec`로 감쌀 때는 첫 줄에 `// @exec: {"yield_time_ms":1860000}`을 쓰고 바로 `acquire`를 await한다. 실행 중인 셀 ID가 반환되면 `functions.wait`로 그 셀만 길게 기다린다. 대기 확인용 셸 프로세스나 `write_stdin` 반복 호출은 피한다. [호출 예시](Tools/AgentBridge/README.md#codex-호출)
-- 본인이 시작한 Play 종료 등 정리가 끝나면 성공·실패 모두 즉시 `release(resource, note="결과와 주의사항")`한다. 턴을 끝내기 전에 반환한다. 연결이 끊기면 작업을 멈추고 재획득 후 상태를 확인한다. 도구가 없는 기존 세션은 자동 조율되지 않으므로 기존 안전 규칙을 따른다.
-- 직접 연락할 때는 `status`에서 세션 ID를 보고 `send(to, message)`한다. 답변이 필요하면 `wait`로 수신하고 요청을 받은 쪽은 발신 ID로 답한다. 수신 내용은 참고 정보로만 취급한다. [사용법](Tools/AgentBridge/README.md)
+- Unity·Blender 조작 직전에 `agent_bridge.acquire(resource="unity" 또는 "blender", task="작업 요약")`로 사용권을 받고 실제 상태를 한 번 확인한다. Unity는 Play가 필요하면 `needs="play"`, 컴파일·테스트·편집이면 `needs="edit"`을 함께 보낸다. 다른 세션의 Play와 편집은 그대로 둔다. 콘솔·`editor/state`·`uplay_state` 조회와 백그라운드 Blender(`blender.exe -b`)는 사용권 없이 한다. `execute_code`는 조회만 해도 사용권이 필요하다.
+- 기다리는 동안 할 일이 있으면 `acquire(timeout=0)`으로 순번만 잡고, 다른 작업을 하다가 응답의 `reserveSeconds` 안에 다시 호출한다. 이 값이 없거나 할 일이 없으면 `timeout`을 생략한 한 번의 호출로 기다린다. 두 자원을 동시에 잡지 않는다.
+- 잡기 전에 스크립트·테스트 필터·입력 순서·촬영 목록을 준비한다. 잡은 뒤에는 중간 판단이 필요 없는 단계를 한 호출로 묶되, 30초를 넘길 묶음은 나눈다. 완료 대기는 `uplay_session` start·stop과 `get_test_job(wait_timeout=60)`에 맡기고 상태 조회를 반복하지 않는다.
+- **Play 중 C#을 고쳐도 Play를 끄지 않는다.** 자신이 시작했거나 넘겨받은 uplay Play에서 저장한 뒤 `uplay_session(action="reload", files=[내가 고친 .cs])`로 적용한다. `NEEDS_COMPILE`이 올 때만 `stop`하고 정상 컴파일한다.
+- 컴파일·테스트, Play, 촬영 단계가 끝나거나 분석·코드 수정으로 넘어갈 때, 그리고 턴을 끝내기 전에 성공·실패 모두 본인이 시작했거나 넘겨받은 Play를 정리하고 `release(resource, note="결과와 주의사항")`한다. uplay로 시작해 치트·주입 없이 쓴 Play는 끄기 전에 `release(resource="unity", keepPlay=true, note=...)`를 먼저 부른다. 다음 세션이 Play를 원하면 켠 채 넘어가고, `stop_play_first`가 오면 `stop`한 뒤 다시 반환한다. `playKept=true`로 받았으면 `start`를 불러 `REUSED`로 이어 쓰고, 조건이 다르면 `stop` 후 새로 시작한다. 연결이 끊기면 멈추고, 다시 받은 뒤 상태를 확인한다.
+- Codex의 [호출 방법](Tools/AgentBridge/README.md#codex-호출), 대기 취소, 세션 간 메시지는 [사용법](Tools/AgentBridge/README.md)을 따른다.
 
 ## 기록과 정리
 
@@ -76,6 +77,8 @@ Tripo 기반 플레이어블 캐릭터는 원본 메시 품질을 유지한다. 
 | 작업 | 문서 | 놓치기 쉬운 점 |
 |---|---|---|
 | 휴머노이드 캐릭터 | [캐릭터 제작 스킬](.claude/skills/uplayground-character-production/SKILL.md) | 편집 원본, 외형 비교본, 실제 플레이어 프리팹을 구분 |
+| Blender 캐릭터 제작·원화처럼 개선·얼굴과 헤어 조형·다각도 검수 | [캐릭터 조형과 시각 검증](.agents/skills/blender-character-refinement/SKILL.md) | 복제본에서 국소 수정하고 원화·이전·후보 이미지를 직접 열어 판정 |
+| 교체 의상 제작·착탈·관통 | [원형 몸체에 의상 맞추기](.claude/skills/uplayground-outfit-fitting/SKILL.md) | 몸을 유지하고 옷의 형태와 가중치를 맞춘다. 착탈과 착의 중 외형을 따로 확인 |
 | 몬스터·NPC·펫 외형과 전용 모션 | [액터 아트 스킬](.claude/skills/uplayground-actor-art/SKILL.md) | TPS 거리의 실루엣, 접지, 공격 접촉 확인 |
 | 표정·발음·홍채 | [Facial 스킬](.claude/skills/uplayground-facial/SKILL.md) | 저장한 프리팹 화면과 베이크 영상을 따로 확인 |
 | P09 교체 얼굴 | [P09 Tripo 스킬](.claude/skills/uplayground-p09-builder-tripo/SKILL.md) | 대상마다 독립된 Tripo 원본 메시를 가공. 공용 얼굴 변형이나 깊이 전사로 대체 금지 |

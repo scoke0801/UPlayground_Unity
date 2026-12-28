@@ -1,11 +1,9 @@
+# Unity가 띄운 HTTP 서버 하나를 모든 세션이 공유한다. 사용자 설정(~/.codex/config.toml)의 unityMCP도 url 방식이어야 한다.
 [mcp_servers.unityMCP]
-command = 'C:\Users\scoke\.local\bin\uvx.exe'
-args = ['--from', 'mcpforunityserver==10.3.0', 'mcp-for-unity', '--transport', 'stdio', '--default-instance', 'UPlayground']
+url = "http://127.0.0.1:8080/mcp"
 startup_timeout_sec = 120
-tool_timeout_sec = 120
-
-[mcp_servers.unityMCP.env]
-UNITY_MCP_DISABLE_TELEMETRY = '1'
+# uplay_session은 서버가 최대 240초까지 준비·종료를 기다린다.
+tool_timeout_sec = 300
 
 [mcp_servers.agent_bridge]
 command = "node"

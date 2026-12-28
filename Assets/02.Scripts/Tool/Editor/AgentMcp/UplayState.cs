@@ -42,7 +42,8 @@ namespace UPlayGround.Tool.Editor.AgentMcp
                 ["logMark"] = AgentLogTracker.Mark,
                 ["errorsSinceReload"] = AgentLogTracker.CountErrors(0)
             };
-            if (EditorApplication.isCompiling) data["compiling"] = true;
+            if (EditorApplication.isCompiling)
+                data[UplaySession.ShouldWaitForCompile(true, EditorApplication.isPlaying) ? "compiling" : "compileAfterPlay"] = true;
             if (EditorUtility.scriptCompilationFailed) data["compileFailed"] = true;
             string[] dirty = DirtyScenes();
             if (dirty.Length > 0) data["dirtyScenes"] = dirty;

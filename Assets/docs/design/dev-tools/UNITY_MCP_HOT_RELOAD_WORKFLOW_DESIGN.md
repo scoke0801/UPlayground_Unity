@@ -27,7 +27,7 @@
 | 공식 자료의 확인 내용 | 프로젝트에 채택할 판단 |
 |---|---|
 | 상용 Hot Reload는 본문 외에도 람다·async 등 넓은 수정 범위를 제공하지만, `.asmdef`·define 변경은 재컴파일 대상이며 인라이닝도 제약이다. [기능](https://hotreload.net/documentation/features) | 상용 기능 동등성보다 적격성 판정과 정상 컴파일 전환을 먼저 완성한다. `NoInlining` 검사를 우회하지 않는다. |
-| 상용 필드 지원에도 Inspector·기존 인스턴스 초기화 관련 제한이 있다. [필드](https://hotreload.net/documentation/fields) | 필드·직렬화 구조 변경은 현재 미지원으로 유지한다. 객체 상태 마이그레이션은 별도 설계 없이는 도입하지 않는다. |
+| 상용 필드 지원에도 Inspector·기존 인스턴스 초기화 관련 제한이 있다. [필드](https://hotreload.net/documentation/fields) | 2026-12-28부터 클래스 필드 추가·삭제를 지원한다([ADR 0007](../../../../docs/work-status/unity-hot-reload/adr/0007-added-fields.md)). 새 필드는 초기값에서 시작하고 Inspector·직렬화에는 나타나지 않는다. 옛 필드의 값을 새 필드로 옮기는 상태 마이그레이션은 도입하지 않는다. |
 | 상용 제품은 일부 Burst Job을 지원하지만 ECS `ISystem`은 지원하지 않는다. [Burst/Jobs](https://hotreload.net/documentation/burst-compile-unity-jobs) | 커스텀 도구의 Burst/Jobs 거부와 미수행 T40 검증을 유지한다. 제품 지원을 근거로 검사를 완화하지 않는다. |
 | 상용 제품은 Editor 스크립트 지원과 IL 재작성 라이브러리의 제한을 설명한다. [기술 질문](https://hotreload.net/documentation/technical-questions) | Edit Mode 지원은 생산성 가치가 있으나 새 게이트로 분리한다. ILPP가 있다는 이유로 모든 메서드가 불가능하거나 가능하다고 단정하지 않는다. |
 | Unity의 `RequestScriptCompilation`은 컴파일을 요청하고 성공 뒤 어셈블리를 리로드한다. [Unity 6000.3 API](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Compilation.CompilationPipeline.RequestScriptCompilation.html) | 함수 반환을 작업 완료로 취급하지 않는다. 컴파일·리로드를 넘는 작업 추적이 필요하다. |
@@ -40,8 +40,8 @@
 | 항목 | 현재 코드·설정 | 추가 설계 |
 |---|---|---|
 | 패치 | Harmony transpiler, Worker의 전체 어셈블리 컴파일·IR 검증, 메서드 본문 교체 | 백엔드 재작성 없이 기존 coordinator 재사용 |
-| 진입 | `HotReloadCoordinator.Start`는 Play 전용, 시작 시 디스크·로드 원본 parity 확인 | 시작 전 변경 분류, 불일치 시 정상 컴파일로 기준선 갱신 |
-| 대상 | Actor/Camera 어셈블리의 세 메서드 allowlist, Editor `NoInlining` | 실제 반복 작업의 대상부터 검증하여 점진 확대 |
+| 진입 | `HotReloadCoordinator.Start`는 Play 전용, 시작 시 디스크·로드 원본 parity 확인, 컴파일 뒤 바뀐 메서드만 제외 | 시작 전 변경 분류, 불일치 시 정상 컴파일로 기준선 갱신 |
+| 대상 | 런타임 어셈블리 11개 전체 허용, Debug 최적화에서는 `NoInlining` 불필요([ADR 0003](../../../../docs/work-status/unity-hot-reload/adr/0003-assembly-scope.md)) | 실제 반복 작업의 대상부터 검증하여 점진 확대 |
 | 에이전트 | 파일 `Bridge`의 inbox/outbox, 토큰·세션·revision·generation 검사 | Bridge 클라이언트의 일관된 접수/완료 처리, 선택적인 MCP 어댑터 |
 | 정상 컴파일 | `recompile_and_stop`은 정리 후 delayCall에서 Refresh·컴파일 요청, 즉시 `Ok` 반환 | 리로드 후에도 조회 가능한 컴파일 작업 결과 |
 | Play 종료 | `allowPlayModeExitFromAgent=false`, 명령 플래그와 함께 허용돼야 종료 가능 | 기존 제한 유지. 전환 불가 사유를 반환하고 다른 MCP 명령으로 우회하지 않음 |

@@ -14,6 +14,7 @@ using UPlayGround.Data.Party;
 using UPlayGround.Data.UI;
 using UPlayGround.Manager;
 using UPlayGround.UI;
+using UPlayGround.UI.Guide;
 
 namespace UPlayGround.Tool.Editor.AgentMcp
 {
@@ -25,13 +26,19 @@ namespace UPlayGround.Tool.Editor.AgentMcp
     [InitializeOnLoad]
     public static class UplaySession
     {
-        private const string JobKey = "UPlayGround.AgentMcp.Session";
+        internal const string JobKey = "UPlayGround.AgentMcp.Session";
+        internal const string DefaultCharacter = nameof(CharacterActorType.Cheongun);
         private const string PreviousStartSceneKey = "UPlayGround.AgentMcp.PreviousStartScene";
         private const string StartSceneOwnedKey = "UPlayGround.AgentMcp.StartSceneOwned";
         private const string MapConfigKey = "MapConfigDatabase";
         private const string SandboxRoot = UplayState.OutputRoot + "/saves";
         private const double TimeoutSeconds = 540;
         private const double EnterPlayTimeoutSeconds = 30;
+        // 새 연결이나 리로드 뒤 첫 조회에 이어 MCP 서버는 도구 목록을 다시 받는다. 이 통신이 Play 진입으로 Editor가 멈추는
+        // 구간과 겹치면 연결이 끊겨 시작 호출이 오류로 돌아온다. 두 번째 조회에 답했다면 그 통신은 끝난 것이다.
+        private const int SettledPollCount = 2;
+        // 조회하지 않고 시작만 요청한 호출자를 위한 상한.
+        private const double SettleTimeoutSeconds = 8;
 
         public enum Phase
         {
@@ -61,10 +68,18 @@ namespace UPlayGround.Tool.Editor.AgentMcp
             public List<string> blockers = new();
             public int newErrors;
             public bool keepSandbox;
+            public bool isExiting;
+            // 0이면 아직 Play 진입을 요청하지 않았다. 컴파일을 기다리는 동안 도메인이 리로드돼도 이어서 진행한다.
+            public double enterRequestedAt;
+            public bool keepGuides;
+            public int dismissedGuides;
         }
 
         private static MapConfigDatabaseSO s_mapConfig;
         private static bool s_isLoadingMapConfig;
+        private static bool s_wasGuideOpen;
+        private static readonly double s_loadedAt = EditorApplication.timeSinceStartup;
+        private static int s_pollsBeforeEnter;
 
         static UplaySession()
         {
@@ -88,8 +103,31 @@ namespace UPlayGround.Tool.Editor.AgentMcp
         private static bool IsRunning(Job job) =>
             job != null && job.phase is Phase.Entering or Phase.Boot or Phase.Title or Phase.Loading;
 
+        // 표시가 남아 있어도 Play가 끝났으면 기다리지 않는다.
+        private static bool IsExiting(Job job) =>
+            job.phase == Phase.Stopped && job.isExiting && EditorApplication.isPlaying;
+
         /// <summary>다른 uplay 작업이 실행 중인지 확인한다.</summary>
         public static bool IsBusy => IsRunning(Current);
+
+        /// <summary>
+        /// 컴파일이 끝나기를 기다려야 하는지 확인한다.
+        /// Play 중에 예약된 컴파일은 Play가 끝나야 시작하므로, Play 중에 기다리면 영원히 끝나지 않는다.
+        /// </summary>
+        internal static bool ShouldWaitForCompile(bool isCompiling, bool isPlaying) => isCompiling && !isPlaying;
+
+        /// <summary>이 세션이 닫을 가이드 팝업이 떠 있는지 확인한다. 팝업은 게임을 일시정지하고 조작 입력을 막는다.</summary>
+        internal static bool IsDismissingGuide
+        {
+            get
+            {
+                Job job = Current;
+                return ShouldDismissGuides(job) && GuidePopupRuntime.IsOpen();
+            }
+        }
+
+        internal static bool ShouldDismissGuides(Job job) =>
+            job != null && job.phase == Phase.Ready && !job.keepGuides && EditorApplication.isPlaying;
 
         public static AgentResult Handle(JObject args)
         {
@@ -97,21 +135,23 @@ namespace UPlayGround.Tool.Editor.AgentMcp
             switch (action)
             {
                 case "start":
-                    return Start((string)args?["character"] ?? "Raon", (bool?)args?["fresh"] ?? false);
+                    return Start((string)args?["character"] ?? DefaultCharacter, (bool?)args?["fresh"] ?? false, (bool?)args?["guides"] ?? false);
                 case "load":
-                    return Load((int?)args?["slot"] ?? -1, (bool?)args?["fresh"] ?? false);
+                    return Load((int?)args?["slot"] ?? -1, (bool?)args?["fresh"] ?? false, (bool?)args?["guides"] ?? false);
                 case "status":
                     return Status();
+                case "reload":
+                    return UplayReload.Begin(Current, UplayReload.ParseFiles(args?["files"]));
                 case "stop":
                     return Stop();
                 case "verify":
                     return VerifyStartingGrants();
                 default:
-                    return AgentResult.Fail("UNKNOWN_ACTION", "지원하지 않는 action: " + action, "start, load, status, stop, verify 중에서 고르세요.");
+                    return AgentResult.Fail("UNKNOWN_ACTION", "지원하지 않는 action: " + action, "start, load, status, reload, stop, verify 중에서 고르세요.");
             }
         }
 
-        private static AgentResult Start(string characterName, bool fresh)
+        private static AgentResult Start(string characterName, bool fresh, bool keepGuides)
         {
             if (!Enum.TryParse(characterName, out CharacterActorType character) || character == CharacterActorType.None)
                 return AgentResult.Fail("BAD_CHARACTER", "알 수 없는 캐릭터: " + characterName,
@@ -121,15 +161,15 @@ namespace UPlayGround.Tool.Editor.AgentMcp
                 return AgentResult.Fail("CHARACTER_NOT_SELECTABLE", "타이틀에서 고를 수 없는 캐릭터: " + characterName,
                     "선택 가능: " + string.Join(", ", selectable));
 
-            return Begin(new Job { kind = "start", character = characterName }, fresh);
+            return Begin(new Job { kind = "start", character = characterName, keepGuides = keepGuides }, fresh);
         }
 
-        private static AgentResult Load(int slot, bool fresh)
+        private static AgentResult Load(int slot, bool fresh, bool keepGuides)
         {
             string source = Path.Combine(Application.persistentDataPath, "saves", $"save_slot_{slot}.sav");
             if (slot < 0 || !File.Exists(source))
                 return AgentResult.Fail("NO_SAVE_SLOT", "저장 슬롯 파일이 없습니다: " + slot, "slot 번호를 확인하세요.");
-            return Begin(new Job { kind = "load", slot = slot }, fresh);
+            return Begin(new Job { kind = "load", slot = slot, keepGuides = keepGuides }, fresh);
         }
 
         private static AgentResult Begin(Job job, bool fresh)
@@ -138,51 +178,70 @@ namespace UPlayGround.Tool.Editor.AgentMcp
             if (IsRunning(current))
             {
                 // Play 진입 중 연결이 끊기면 MCP 서버가 같은 명령을 다시 보낼 수 있어 같은 요청은 같은 작업으로 응답한다.
-                if (current.kind == job.kind && current.character == job.character && current.slot == job.slot)
-                    return AgentResult.Ok(Describe(current), "PENDING", "같은 요청이 진행 중입니다. status로 확인하세요.");
+                if (IsSameRequest(current, job))
+                    return AgentResult.Pending(Describe(current), "PENDING", "같은 요청이 진행 중입니다. status로 확인하세요.");
                 return AgentResult.Fail("BUSY", "다른 세션 작업이 진행 중입니다.", "status로 기다리거나 stop 하세요.", Describe(current));
             }
 
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             {
-                bool isSame = current != null && current.phase == Phase.Ready && current.kind == job.kind
-                    && current.character == job.character && current.slot == job.slot;
+                bool isSame = current != null && current.phase == Phase.Ready && IsSameRequest(current, job);
                 var ledger = AgentLedger.Current;
                 bool isClean = !ledger.usedCheats && !ledger.usedInjection && !ledger.usedAssist;
                 if (isSame && isClean && !fresh && AgentPlayProbe.GetReadyBlockers().Count == 0)
                     return AgentResult.Ok(Describe(current), "REUSED", "같은 조건의 준비된 플레이를 재사용합니다. 위치·진행은 현재 상태 그대로입니다.");
                 return AgentResult.Fail("PLAY_IN_USE", "이미 Play 중입니다. 사용자의 플레이일 수 있어 자동으로 끝내지 않습니다.",
-                    "직접 시작한 세션이면 stop 후 다시 호출하세요.");
+                    "직접 시작했거나 넘겨받은(playKept) uplay 세션이면 stop 후 다시 호출하세요. 코드만 바꿨다면 reload로 적용하세요.");
             }
 
-            if (EditorApplication.isCompiling || EditorUtility.scriptCompilationFailed)
-                return AgentResult.Fail("COMPILE_NOT_READY", "컴파일 중이거나 컴파일 오류가 있습니다.", "Console 컴파일 오류를 먼저 해결하세요.");
+            if (!EditorApplication.isCompiling && EditorUtility.scriptCompilationFailed)
+                return AgentResult.Fail("COMPILE_NOT_READY", "컴파일 오류가 있습니다.", "Console 컴파일 오류를 먼저 해결하세요.");
             string[] dirty = UplayState.DirtyScenes();
             if (dirty.Length > 0)
                 return AgentResult.Fail("DIRTY_SCENES", "저장하지 않은 씬 변경이 있습니다. 자동 저장·폐기하지 않습니다.",
                     "사용자에게 저장 여부를 확인하세요.", dirty);
 
-            EditorBuildSettingsScene boot = EditorBuildSettings.scenes.FirstOrDefault(s => s.enabled);
-            var bootScene = boot != null ? AssetDatabase.LoadAssetAtPath<SceneAsset>(boot.path) : null;
-            if (bootScene == null || bootScene.name != "Boot")
+            if (FindBootScene() == null)
                 return AgentResult.Fail("NO_BOOT_SCENE", "빌드 설정의 첫 씬이 Boot가 아닙니다.", "Build Settings를 확인하세요.");
 
             job.runId = DateTime.Now.ToString("yyyyMMdd_HHmmss_fff");
-            job.saveFolder = PrepareSandbox(job);
             job.phase = Phase.Entering;
             job.startedAt = EditorApplication.timeSinceStartup;
             job.deadline = job.startedAt + TimeoutSeconds;
+            s_pollsBeforeEnter = 0;
+            Save(job);
+
+            // Unity는 Play에 들어가면서 에셋을 새로고침한다. 그때 스크립트 변경이 발견되면 컴파일이 Play 뒤로 밀려
+            // 이전 코드로 실행되므로, 먼저 새로고침하고 컴파일이 끝난 다음 Tick에서 들어간다.
+            AssetDatabase.Refresh();
+            return AgentResult.Pending(Describe(job), "PENDING", "준비 중입니다. status로 확인하세요.");
+        }
+
+        private static bool IsSameRequest(Job a, Job b) =>
+            a.kind == b.kind && a.character == b.character && a.slot == b.slot && a.keepGuides == b.keepGuides;
+
+        private static SceneAsset FindBootScene()
+        {
+            EditorBuildSettingsScene boot = EditorBuildSettings.scenes.FirstOrDefault(s => s.enabled);
+            var scene = boot != null ? AssetDatabase.LoadAssetAtPath<SceneAsset>(boot.path) : null;
+            return scene != null && scene.name == "Boot" ? scene : null;
+        }
+
+        private static void EnterPlay(Job job)
+        {
+            job.saveFolder = PrepareSandbox(job);
+            job.enterRequestedAt = EditorApplication.timeSinceStartup;
             job.logMark = AgentLogTracker.Mark;
+            job.blockers.Clear();
             Save(job);
 
             SessionState.SetString(SaveManager.EditorSaveFolderOverrideKey, job.saveFolder);
             // playModeStartScene은 Editor에 남는 설정이라 이전 값을 기억해 모든 종료 경로에서 되돌린다.
             SessionState.SetString(PreviousStartSceneKey, AssetDatabase.GetAssetPath(EditorSceneManager.playModeStartScene));
             SessionState.SetBool(StartSceneOwnedKey, true);
-            EditorSceneManager.playModeStartScene = bootScene;
+            EditorSceneManager.playModeStartScene = FindBootScene();
             s_mapConfig = null;
             EditorApplication.EnterPlaymode();
-            return AgentResult.Ok(Describe(job), "PENDING", "준비 중입니다. status로 확인하세요.");
         }
 
         /// <summary>실행마다 빈 저장 폴더를 만들고, 불러오기는 실제 슬롯을 복사해 읽는다.</summary>
@@ -204,7 +263,7 @@ namespace UPlayGround.Tool.Editor.AgentMcp
             return Path.GetFullPath(folder);
         }
 
-        private static string[] SelectableCharacters()
+        internal static string[] SelectableCharacters()
         {
             return AssetDatabase.FindAssets("t:CharacterSelectDatabaseSO")
                 .Select(guid => AssetDatabase.LoadAssetAtPath<CharacterSelectDatabaseSO>(AssetDatabase.GUIDToAssetPath(guid)))
@@ -222,9 +281,18 @@ namespace UPlayGround.Tool.Editor.AgentMcp
             if (job == null)
                 return AgentResult.Ok(new { phase = "None", playing = EditorApplication.isPlaying }, "NO_SESSION");
             if (IsRunning(job))
-                return AgentResult.Ok(Describe(job), "PENDING");
+            {
+                if (job.enterRequestedAt <= 0)
+                    s_pollsBeforeEnter++;
+                return AgentResult.Pending(Describe(job), "PENDING");
+            }
+
+            if (IsExiting(job))
+                return AgentResult.Pending(Describe(job), "STOPPING");
             if (job.phase == Phase.Failed)
                 return AgentResult.Fail("SESSION_FAILED", job.failure, "uplay_state logs로 원인을 확인한 뒤 stop 하세요.", Describe(job));
+            if (UplayReload.TryGetStatus(job, out AgentResult reload))
+                return reload;
             return AgentResult.Ok(Describe(job), job.phase.ToString().ToUpperInvariant());
         }
 
@@ -233,17 +301,24 @@ namespace UPlayGround.Tool.Editor.AgentMcp
             Job job = Current;
             if (job == null)
                 return AgentResult.Fail("NOT_OWNED", "uplay가 시작한 세션이 없습니다. 사용자의 Play는 끝내지 않습니다.");
+            if (IsExiting(job))
+                return AgentResult.Pending(Describe(job), "STOPPING");
             if (job.phase == Phase.Stopped)
                 return AgentResult.Ok(new { job.runId }, "ALREADY_STOPPED");
             // 실패 세션의 격리 저장은 원인 조사를 위해 남긴다.
             job.keepSandbox = job.phase == Phase.Failed;
             job.phase = Phase.Stopped;
+            // 진입을 요청하기 전에 멈춘 작업이면 지금 Play는 다른 사람의 것이다.
+            job.isExiting = EditorApplication.isPlaying && job.enterRequestedAt > 0;
             Save(job);
-            if (EditorApplication.isPlaying)
-                EditorApplication.ExitPlaymode();
-            else
+            if (!job.isExiting)
+            {
                 Cleanup();
-            return AgentResult.Ok(new { job.runId }, "STOPPING");
+                return AgentResult.Ok(Describe(job), "STOPPED");
+            }
+
+            EditorApplication.ExitPlaymode();
+            return AgentResult.Pending(Describe(job), "STOPPING");
         }
 
         public static object Describe(Job job)
@@ -260,6 +335,12 @@ namespace UPlayGround.Tool.Editor.AgentMcp
                 seconds = Math.Round(end - job.startedAt, 1),
                 job.newErrors,
                 blockers = job.blockers.Count > 0 ? job.blockers : null,
+                playing = EditorApplication.isPlaying,
+                compiling = EditorApplication.isCompiling,
+                note = EditorApplication.isPlaying && EditorApplication.isCompiling
+                    ? "스크립트가 import돼 컴파일이 Play 종료 뒤로 예약됐습니다. 기다릴 필요가 없습니다. 고친 코드는 Play를 끄지 말고 reload로 적용하세요."
+                    : null,
+                dismissedGuides = job.dismissedGuides > 0 ? job.dismissedGuides : (int?)null,
                 saveMode = "sandbox",
                 fidelity = AgentFidelity.Shared.ToString()
             };
@@ -268,6 +349,8 @@ namespace UPlayGround.Tool.Editor.AgentMcp
         private static void Tick()
         {
             Job job = Current;
+            if (ShouldDismissGuides(job))
+                DismissGuide(job);
             if (!IsRunning(job))
                 return;
 
@@ -279,22 +362,17 @@ namespace UPlayGround.Tool.Editor.AgentMcp
                     return;
                 }
 
-                if (!EditorApplication.isPlaying && job.phase == Phase.Entering
-                    && EditorApplication.timeSinceStartup > job.startedAt + EnterPlayTimeoutSeconds)
+                if (ShouldWaitForCompile(EditorApplication.isCompiling, EditorApplication.isPlaying))
                 {
-                    Fail(job, "Play Mode에 진입하지 못했습니다.");
-                    return;
-                }
-
-                if (EditorApplication.isCompiling)
-                {
-                    // 다른 작업의 스크립트 변경이 Play 중 컴파일을 걸 수 있어 대기 이유를 드러낸다.
                     SetBlockers(job, new List<string> { "compiling" });
                     return;
                 }
 
-                if (!EditorApplication.isPlaying)
+                if (!EditorApplication.isPlaying || job.enterRequestedAt <= 0)
+                {
+                    TickEntering(job);
                     return;
+                }
 
                 switch (job.phase)
                 {
@@ -318,6 +396,42 @@ namespace UPlayGround.Tool.Editor.AgentMcp
                 Debug.LogException(exception);
                 Fail(job, exception.Message);
             }
+        }
+
+        private static void TickEntering(Job job)
+        {
+            if (job.enterRequestedAt <= 0)
+            {
+                if (EditorApplication.isPlayingOrWillChangePlaymode)
+                    Fail(job, "준비하는 동안 다른 Play가 시작됐습니다.");
+                else if (EditorUtility.scriptCompilationFailed)
+                    Fail(job, "컴파일 오류가 있어 Play를 시작하지 않았습니다.");
+                else if (!EditorApplication.isUpdating && IsConnectionSettled(job))
+                    EnterPlay(job);
+                return;
+            }
+
+            if (EditorApplication.timeSinceStartup > job.enterRequestedAt + EnterPlayTimeoutSeconds)
+                Fail(job, "Play Mode에 진입하지 못했습니다.");
+        }
+
+        private static bool IsConnectionSettled(Job job) =>
+            s_pollsBeforeEnter >= SettledPollCount
+            || EditorApplication.timeSinceStartup >= Math.Max(job.startedAt, s_loadedAt) + SettleTimeoutSeconds;
+
+        /// <summary>가이드 팝업을 뒤로 가기와 같은 경로로 닫는다. 닫힘 연출 중 반복 호출은 팝업이 무시한다.</summary>
+        private static void DismissGuide(Job job)
+        {
+            bool isOpen = GuidePopupRuntime.IsOpen();
+            if (isOpen && !s_wasGuideOpen)
+            {
+                job.dismissedGuides++;
+                Save(job);
+            }
+
+            s_wasGuideOpen = isOpen;
+            if (isOpen)
+                GuidePopupRuntime.Close();
         }
 
         private static void TickBoot(Job job)
@@ -471,6 +585,7 @@ namespace UPlayGround.Tool.Editor.AgentMcp
             Job job = Current;
             if (job == null)
                 return;
+            job.isExiting = false;
             if (IsRunning(job))
             {
                 job.failure = "준비 중 Play가 종료됐습니다.";

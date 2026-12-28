@@ -1,8 +1,17 @@
 Shader "UPlayGround/Character/MukhwaEye"
 {
+    Properties
+    {
+        [HideInInspector] _Cull("컬링", Float) = 2
+        [HideInInspector] _BaseMap("깊이 패스", 2D) = "white" {}
+        [HideInInspector] _BaseColor("기본색", Color) = (1,1,1,1)
+        [HideInInspector] _ActorCameraVisibility("카메라 가시도", Range(0,1)) = 1
+        [HideInInspector] _DitherTex("디더", 2D) = "white" {}
+    }
     SubShader
     {
         Tags { "RenderPipeline"="UniversalPipeline" "Queue"="Geometry" "RenderType"="Opaque" }
+        Cull [_Cull]
         Pass
         {
             Tags { "LightMode"="UniversalForwardOnly" }
@@ -10,6 +19,13 @@ Shader "UPlayGround/Character/MukhwaEye"
             #pragma vertex Vert
             #pragma fragment Frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/06.Shaders/PlayerLowLight.hlsl"
+            TEXTURE2D(_DitherTex);
+            CBUFFER_START(UnityPerMaterial)
+                float4 _DitherTex_TexelSize;
+                float _ActorCameraVisibility;
+            CBUFFER_END
+            #include "CharacterCameraFade.hlsl"
 
             struct Varyings
             {
@@ -31,7 +47,9 @@ Shader "UPlayGround/Character/MukhwaEye"
 
             half4 Frag(Varyings i) : SV_Target
             {
+                ClipCameraFade(i.positionCS.xy);
                 Light sun = GetMainLight();
+                sun.direction = PlayerKeyDirection(sun.direction);
                 float3 view = GetWorldSpaceNormalizeViewDir(i.positionWS);
                 float3 localView = TransformWorldToObjectDir(view);
                 float3 n = normalize(i.normalWS);
@@ -52,8 +70,9 @@ Shader "UPlayGround/Character/MukhwaEye"
                 half3 color = lerp(iris,white,smoothstep(.99-aa,1+aa,r));
                 float shade = smoothstep(-.13,.34,i.eye.y + .09*i.eye.x*i.eye.x);
                 color *= lerp(half3(1,1,1),half3(.36,.37,.46),shade);
-                half3 light = SampleSH(n)+sun.color*(.25+.45*saturate(dot(n,sun.direction)));
-                color *= clamp(light,.42,1.18);
+                half3 sh = SampleSH(n);
+                half3 light = sh+sun.color*(.25+.45*saturate(dot(n,sun.direction)));
+                color = PlayerEye(color*clamp(light,.42,1.18),color,PlayerDim(sun.color*sun.distanceAttenuation,sh));
                 // 각막 반사는 광원과 관찰 방향에 따라 이동한다.
                 float3 h = SafeNormalize(view+sun.direction);
                 float spec = pow(saturate(dot(h,n)),320);
@@ -67,8 +86,7 @@ Shader "UPlayGround/Character/MukhwaEye"
             }
             ENDHLSL
         }
-        // 깊이 프리패스를 사용하는 URP에서도 안구 표면을 먼저 기록한다.
-        UsePass "Universal Render Pipeline/Unlit/DepthOnly"
-        UsePass "Universal Render Pipeline/Unlit/DepthNormalsOnly"
+        UsePass "UPlayground/Character/CharacterToon/DepthOnly"
+        UsePass "UPlayground/Character/CharacterToon/DepthNormalsOnly"
     }
 }

@@ -18,14 +18,15 @@ half3 GlassEye(float2 uv, half3 view, half3 light)
     float2 p = uv-.08*look;
     float radius = length(p);
     float pixel = clamp(.57*fwidth(radius),.014,.46);
-    float warmth = smoothstep(-.34,.77,-p.y);
+    // 원화의 동공 주위는 깊은 적갈색으로 남기고 아래쪽에만 붉은 반사광을 모은다.
+    float warmth = smoothstep(-.025,.71,-p.y);
     float angle = atan2(p.y,p.x+.00001);
     float grain = cos(angle*18+radius*.6)*sin(angle*32-radius);
-    float caustic = SoftSpot((p-float2(.035,-.642))/float2(.558,.316));
-    half3 ruby = lerp(half3(.028,.0055,.011),half3(.344,.014,.027),warmth);
-    ruby += _IrisColor.rgb*caustic*.58;
+    float caustic = SoftSpot((p-float2(.026,-.68))/float2(.392,.279));
+    half3 ruby = lerp(half3(.032,.0055,.014),half3(.376,.021,.04),warmth);
+    ruby += _IrisColor.rgb*caustic*.47;
     half gem = SoftSpot((p-float2(-.23,-.71))/float2(.16,.079));
-    ruby += half3(.17,.024,.02)*gem;
+    ruby += half3(.122,.024,.02)*gem;
     ruby *= 1+.12*grain*warmth*(1-smoothstep(.03,.13,pixel));
     // 홍채 바깥쪽의 짧은 반사와 유리 안쪽의 어두운 초승달
     float lowerEdge = length((p-float2(-.036,.235))*float2(.93,1.15));
@@ -33,22 +34,22 @@ half3 GlassEye(float2 uv, half3 view, half3 light)
     ruby += half3(.115,.024,.018)*glint*warmth*SoftSpot((p+float2(.34,.49))*float2(2.31,2.19));
     ruby *= 1-.31*SoftSpot((p-float2(.55,-.36))*float2(5.7,4));
     half3 ink = half3(.022,.005,.012);
-    ruby = lerp(ruby,ink,smoothstep(.74,.986,radius));
+    ruby = lerp(ruby,ink,smoothstep(.68,.973,radius));
     float pupil = length((p-float2(0,-.006))*float2(1,.903));
-    ruby = lerp(half3(.019,.006,.009),ruby,smoothstep(.27-pixel,.328+pixel,pupil));
-    float roof = smoothstep(-.21,.329,uv.y+.012*uv.x*uv.x);
-    half3 white = lerp(half3(.821,.632,.693),half3(.12,.076,.104),roof);
+    ruby = lerp(half3(.019,.005,.009),ruby,smoothstep(.245-pixel,.295+pixel,pupil));
+    float roof = smoothstep(-.38,.218,uv.y+.012*uv.x*uv.x);
+    half3 white = lerp(half3(.77,.612,.639),half3(.122,.077,.107),roof);
     half tear = smoothstep(1.15,1.96,abs(uv.x))*(1-smoothstep(-.49,.45,uv.y));
     white *= lerp(1,half3(.94,.8,.86),tear);
     white *= 1-.412*smoothstep(1.2,1.99,abs(uv.x));
     half3 iris = lerp(ruby,white,smoothstep(.99-pixel,.99+pixel,radius));
-    float2 spot = p-float2(.108,.14)-.14*look-.042*sun;
-    float pin = 1-smoothstep(.083-pixel,.083+pixel,length(spot*float2(1.104,.859)));
+    float2 spot = p-float2(.053,.144)-.14*look-.03*sun;
+    float pin = 1-smoothstep(.071-pixel,.071+pixel,length(spot*float2(1.104,.859)));
     float fleck = SoftSpot(float2((abs(p.x)-.79)/.126,(p.y-.073*p.x+.012)/.032));
     fleck += 1.4*SoftSpot((p-float2(.682,-.384))/float2(.087,.025));
     float shine = SoftSpot(spot/float2(.28,.22));
     iris *= lerp(1,half3(.54,.60,.67),smoothstep(-.21,.49,uv.y)*.74);
-    iris += _Gloss*(pin*.96+shine*.026+fleck*.148)*saturate(.13/pixel);
+    iris += _Gloss*(pin*.98+shine*.024+fleck*.136)*saturate(.13/pixel);
     return iris;
 }
 
@@ -178,146 +179,142 @@ half3 NeckShadow(Interp i, half nv, half band)
     return skin*lerp(1,_ShadowColor.rgb,shade)*lerp(1,half3(.776,.63,.691),contact);
 }
 
+// 각 다발의 U는 단면, V는 뿌리에서 끝까지의 거리다. 가는 선은 픽셀보다 작으면 면색에 합친다.
 half3 SilkHair(Interp i, half3 normal, half nv, half nl, half3 view, half3 light, out half opacity)
 {
-    // 원래 채색한 다발과 새로 다듬은 가닥에 같은 은회색의 명암 기준을 쓴다.
-    float3 p = i.rest.xyz;
-    half band = smoothstep(-.51,.57,nl);
-    half tone = dot(SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb,half3(.3,.54,.16));
-    half value = smoothstep(.21,.925,tone);
-    half3 silk = lerp(half3(.107,.094,.167),half3(.856,.823,.929),value);
-    float t = i.uv.y;
-    float u = i.uv.x;
-    float edge = abs(u*2-1);
-    float seed = i.paint.g*13.7;
-    half sky = smoothstep(1120,1410,p.y);
-    half facing = smoothstep(.05,.47,nv);
-    half shine = pow(saturate(dot(SafeNormalize(view+light),normal)),13);
-    opacity = 1;
-    if (i.rest.w>.5)
+    float3 p=i.rest.xyz;
+    float size=abs(p.x);
+    float u=i.uv.x, t=i.uv.y;
+    float seed=i.paint.g*13.7;
+    float edge=abs(2*u-1);
+    half band=smoothstep(-.57,.48,nl);
+    half spec=pow(saturate(dot(SafeNormalize(view+light),normal)),12);
+    half3 pearl=half3(1,.974,1);
+    half3 shade=half3(.079,.067,.143);
+    half3 silk;
+    opacity=1;
+    if(i.rest.w>.5)
     {
-        // 한 다발의 둘레와 길이를 따라 흐르는 결. 정수리와 끝은 어둡고 굽은 부분만 밝다.
-        float phase = u*51+2.4*sin(t*6+seed)+seed;
-        half thread = sin(phase)*cos(phase*.641)*saturate(1-fwidth(phase)*.29);
-        half width = 1-smoothstep(.27,.999,edge);
-        half lobe = .5+.5*cos(10*u+sin(t*7.2+seed)+seed);
-        half front = i.rest.w<1.5;
-        float bend = 3.23*sin(7*u+seed)+2.69*thread;
-        float high = p.y-1328-.143*abs(p.x)+bend+1.75*cos(seed*4.37);
-        float shoulder = p.y-1170+13*sin(p.x*.071+seed*.09)+.8*bend;
-        half upper = exp2(-high*high/132);
-        half lower = exp2(-shoulder*shoulder/645);
-        half slash = exp2(-high*high/21);
-        half spread = .236+.322*width+.20*lobe+.084*thread;
-        half lit = saturate(spread*(.66+i.paint.r*.41));
-        half volume = lerp(.79,1,smoothstep(.2,.89,i.paint.b));
-        half root = front ? smoothstep(.0,.32,t) : smoothstep(.05,.28,t);
-        half weight = .29+.69*root;
-        if (i.rest.w>2.5 && p.z<12) weight *= .64;
-        silk = lerp(half3(.091,.081,.149),half3(.763,.728,.891),lit*weight*volume);
-        silk *= (.81+.159*width)*lerp(.73,1.056,i.paint.r);
-        // 이마에 내린 잔머리는 끝으로 갈수록 빛을 통과시킨다.
-        half glow = smoothstep(.31,.77,t);
-        silk += half3(.214,.195,.232)*glow*front*(.61+.39*width);
-        half wash = (upper+.79*lower)*(.16+.17*width+.12*lobe)*lerp(1,.73,front);
-        half peak = slash*width*smoothstep(.1,.8,lobe+.12*thread);
-        half jet = exp2(-1300*pow(abs(u-.24-.055*sin(t*9+seed)),2));
-        half splash = smoothstep(7,11,high+7*thread+12*width)*(1-smoothstep(12,16,high+7*thread));
-        // 굽은 다발에 부딪힌 빛은 큰 색면과 가느다란 선으로 나눈다.
-        half stroke = (1-smoothstep(.012,.034,abs(u-.71+.12*sin(5.8*t+seed))))*width;
-        half cutLight = smoothstep(1,3.5,high+5*thread+3*lobe)*(1-smoothstep(5,8,high))*lobe;
-        silk += _Gloss*half3(.97,.926,1.0)*(.279*peak+.467*wash+.164*jet+.122*splash+.195*cutLight+.156*stroke);
-        half crown = smoothstep(1305,1370,p.y)*smoothstep(.43,.79,width);
-        float cut = abs(u-.705+.137*sin(t*6.1+seed));
-        half streak = (1-smoothstep(.016,.05,cut))*smoothstep(.09,.36,t);
-        silk += _Gloss*half3(.96,.931,1)*(.179*streak+.178*crown*lobe);
-        silk *= lerp(1,half3(.82,.78,.86),front*(1-smoothstep(0,.31,t)));
-        half parting = SoftSpot(float2(p.x/17,(p.y-1371)*.088));
-        half sweep = SoftSpot(float2((abs(p.x)-63)/28,(p.y-1314)*.023));
-        silk += half3(.105,.107,.117)*(parting+.93*sweep)*(.34+.76*lobe);
-        half sideLock = (1-smoothstep(1190,1250,p.y))*smoothstep(34,62,abs(p.x));
-        silk *= 1-sideLock*(.19-.09*width+.17*(1-lobe));
-        half contrast = .078+.262*sideLock;
-        silk = max(half3(.116,.1,.159),silk+(silk-half3(.497,.468,.57))*contrast);
-        // 강한 빛은 다발을 가로질러 갈라지고 끝에서 폭이 좁아진다.
-        float flare = high+.92*bend+5.9*lobe;
-        half shard = smoothstep(-6.8,-2.3,flare)*(1-smoothstep(.18,3.7,flare))*smoothstep(.16,.81,width);
-        half filament = (1-smoothstep(.014,.09,abs(u-.41-.153*sin(7*t+seed))));
-        silk += half3(.035,.039,.043)*sweep+_Gloss*half3(.251,.27,.259)*
-            (shard*saturate(lobe-.21*thread)+.57*filament*lower);
-        silk *= 1-.153*front*upper*(1-smoothstep(.22,.67,width));
-        if (!front)
+        bool fringe=i.rest.w<1.5;
+        bool longLock=i.rest.w>1.5 && i.rest.w<2.5;
+        half under=smoothstep(4.3,4.9,i.rest.w);
+        half root=smoothstep(.005,.34,t);
+        float dx=clamp(fwidth(u),.001,.4);
+        float across=u+.053*sin(seed+5.7*t)+.018*sin(t*11-2*seed);
+        float phase=across*49+seed;
+        float thin=1-smoothstep(.021,.086,dx);
+        half grain=sin(phase)*cos(.611*phase)*thin;
+        half fold=.5+.5*sin(10.6*across+seed);
+        half width=1-smoothstep(.23,1,edge);
+        half outside=smoothstep(.14,.85,i.paint.b);
+        half value=(.222+.27*width+.176*fold+.056*grain)*(.62+.44*i.paint.r);
+        value*=lerp(.65,1,root)*lerp(.78,1,outside);
+        value*=1-.4*under;
+        silk=lerp(shade,half3(.805,.757,.969),saturate(value));
+        // 큰 곡면의 밝음은 연결하고 반사띠 경계만 다발마다 갈라진다.
+        float arch=p.y-1350+.47*size+5.2*sin(seed+t*5);
+        float bend=lerp(arch,p.y-1328-.123*size,fringe?1.0:0.0);
+        float d=bend+4.8*fold+3.3*grain+4.2*(u-.53);
+        float caustic=abs(d+2.4*grain-1.2*fold);
+        half wide=exp2(-.0023*bend*bend);
+        half flash=1-smoothstep(1.2,4.4,caustic+5*edge-5*fold);
+        half blade=1-smoothstep(.047,.165,abs(across-.377)+.006*abs(d));
+        half ray=1-smoothstep(.008+dx*.24,.034+dx,abs(across-.718));
+        half strand=1-smoothstep(.008+dx*.28,.063+dx,abs(across-.21));
+        half sun=wide*(.063+.053*width)+flash*(.156+.19*fold)*thin;
+        half crown=smoothstep(1356,1400,p.y);
+        half ribbon=(.12*ray+.135*strand)*root*(.42+.58*thin);
+        half tipShade=1-smoothstep(.895,1,t);
+        half luster=smoothstep(.17,.81,i.paint.r)*lerp(.42,1,band);
+        half gleam=.39*sun+.17*blade+.56*ribbon+.15*crown*fold+.103*spec;
+        if(fringe)
         {
-            // 관자와 묶은 다발을 따라 붓끝 모양으로 좁아지는 반사광.
-            silk *= 1-.17*smoothstep(29,48,abs(p.x))*(.44*crown+.86*upper);
-            if (sideLock > 0)
-            {
-                float lengthwise = p.y-1200.5+sign(p.x)*13.9;
-                float slant = abs(p.x)-60.8-.094*lengthwise+.51*bend;
-                float strand = abs(slant)+.159*abs(lengthwise+5*thread+4*lobe);
-                half brush = 1-smoothstep(3.4,6.8,strand);
-                half narrow = 1-smoothstep(.7,1.8,abs(slant-2.57)+.052*abs(lengthwise));
-                half shineBand = 1-smoothstep(4,21,abs(shoulder+18*thread+14*lobe+1.37*bend));
-                half groove = 1-smoothstep(.21,.66,abs(thread+.54));
-                half blade = smoothstep(.31,.64,width+.24*thread)*smoothstep(.2,.81,lobe);
-                half wisp = smoothstep(.05,.45,thread+.7*streak);
-                silk *= 1-sideLock*(.219*groove+.033+.072*(1-width)+.085*lower);
-                half streaks = (.22*jet+.119*wisp*width)*(.81+.67*brush);
-                half spot = .237*shineBand*blade+.083*lower*filament+brush*(.28+.17*wisp)+.127*narrow;
-                silk += _Gloss*half3(.973,.974,1)*sideLock*(streaks+spot)*(1.033-.14*nl);
-            }
+            half tip=smoothstep(.46,.99,t);
+            half fade=smoothstep(1287,1320,p.y)*(1-smoothstep(1335,1360,p.y));
+            silk=lerp(silk,half3(.578,.529,.714)+half3(.063,.064,.068)*(fold+grain),fade*.48);
+            silk+=half3(.18,.155,.17)*tip;
+            gleam=.48*gleam+.04*flash;
+            silk*=1-.30*smoothstep(1338,1370,p.y);
+            opacity=1-tip*(.66-.29*smoothstep(.7,1,edge));
         }
-        float pix = clamp(fwidth(u),.001,.42);
-        float rule = smoothstep(.854-.62*pix,1.008+.92*pix,edge);
-        silk *= 1-.485*rule;
-        float hairline = smoothstep(.6,.8,abs(sin(phase*.29)))*smoothstep(.8,1,abs(cos(phase*.54)));
-        silk *= 1-.14*hairline*(1-smoothstep(.3,1.5,fwidth(phase)))*smoothstep(.15,.56,t);
-        if (front)
+        else if(longLock)
         {
-            // 중앙 가닥의 밝기를 모으고 꺾인 선을 따라 파편처럼 빛이 끊기게 한다.
-            half veil = smoothstep(1301,1316,p.y)*(1-smoothstep(1351,1363,p.y));
-            float notch = high-1.69+1.92*thread+1.7*width;
-            half tuft = (1-smoothstep(1.09,5.18,abs(notch)))*smoothstep(.13,.82,width+.49*thread);
-            half valueShift = .113*smoothstep(1328,1338,p.y)+.139*smoothstep(1345,1361,p.y);
-            half3 silver = (half3(.611,.568,.716)-valueShift)*(.976+.081*lobe)+.056*thread;
-            silver *= 1-.167*rule;
-            silk = lerp(silk,silver,veil*.647);
-            silk += half3(.37,.39,.36)*tuft*_Gloss;
-            half tip = smoothstep(.44,.98,t);
-            opacity = lerp(1,.397,tip)+.388*rule*tip;
-            silk *= 1-(.071+.22*rule)*tip;
+            float y=p.y-1188+8.2*sin(2.1*seed)+9*fold;
+            half streak=1-smoothstep(.025,.19,abs(across-.53)+.0044*abs(y+8*grain));
+            silk*=.84+.12*fold;
+            gleam+=.296*streak+.217*exp2(-y*y/530)*saturate(.29+fold+.52*grain);
+            opacity=1-.13*smoothstep(.56,.97,t);
         }
-        else if (i.rest.w<2.5) opacity = 1-.13*smoothstep(.56,.97,t);
+        // 다발이 흐르는 방향으로 길게 빛을 잇고 좁은 정점에서만 반짝이게 한다.
+        float slash=across-.364+.097*sin(seed*1.7+4*t);
+        float ridge=abs(slash)+.006*abs(bend+6*grain);
+        half filament=1-smoothstep(.003+dx*.21,.022+dx*.8,abs(slash-.217));
+        half draw=1-smoothstep(.048,.207,ridge);
+        half split=thin*smoothstep(.20,.69,sin(phase+.65)*cos(phase*.37));
+        half shine=gleam+.13*filament*thin+.16*draw*(.54+split);
+        silk*=1-.116*split;
+        // 명암 경계는 큰 덩어리에 맞추고 빛이 닿는 가장자리는 가늘게 갈라 준다.
+        float flow=abs(slash-.192)+.003*abs(bend+12*fold);
+        half vane=1-smoothstep(.025,.109,flow+.047*grain);
+        half brush=smoothstep(.27,.65,fold+.29*grain);
+        half cap=smoothstep(1286,1327,p.y)*(1-smoothstep(1376,1409,p.y));
+        half brushstroke=(fringe?.15:1)*cap*(.139*brush+.33*vane+.13*flash);
+        if(longLock)
+        {
+            float wave=p.y-1184+sign(p.x)*12+4*grain;
+            float h=abs(across-.51+.083*sin(seed+wave*.059));
+            half spear=1-smoothstep(.061,.192,h+.0029*abs(wave));
+            brushstroke+=(.074+.241*spear+.087*brush)*(1-smoothstep(1204,1244,p.y));
+        }
+        // 모발을 가로지르는 넓은 반사를 정수리에서 관자놀이로 기울인다.
+        // 다발마다 다른 결의 끝만 뾰족하게 갈라져 띠처럼 연결되지 않는다.
+        float arc=p.y-1327-.48*size+.19*(p.z-83);
+        float stroke=arc+6*fold+6*grain+3*sin(seed+4*t);
+        half halo=exp2(-arc*arc*.00149);
+        half flare=1-smoothstep(1.3,6.8,abs(stroke)+edge*5.6-4*brush);
+        half flicker=1-smoothstep(.035,.195,abs(slash-.19)+.006*abs(stroke));
+        half faceLight=smoothstep(1,69,p.z)*(1-under);
+        half crest=faceLight*(.098*halo+(.41*flare+.187*flicker)*(.19+.81*thin));
+        // 밝은 이랑과 그 아래로 겹친 머리카락을 분리한다. 넓은 면은 빛을 따라 완만하게 변한다.
+        half groove=smoothstep(.39,.96,edge)*(.51+.49*(1-fold));
+        half hollow=(1-smoothstep(.21,.8,i.paint.r))*root;
+        silk*=1-(.30*groove+.19*hollow)*(1-.56*under);
+        half comb=thin*(1-smoothstep(.006,.045+dx*.42,abs(slash-.205+.038*grain)));
+        crest+=(.163*comb+.031*grain)*root*(1-under);
+        crest+=.145*spec*(.45+.55*brush)*root;
+        half falloff=lerp(.62,1,faceLight)*lerp(.87,1,crown);
+        silk+=pearl*_Gloss*((shine+brushstroke)*falloff*luster+crest*(.7+.3*band))*tipShade;
+        silk+=pearl*.074*under*width;
+        half trough=smoothstep(.25,.86,abs(sin(phase*.235)))*thin;
+        silk*=1-.062*trough;
+        // 은백색의 넓은 면을 따라 가장자리에서만 자줏빛 선을 모은다.
+        half rule=smoothstep(.842-.35*dx,1.012+.66*dx,edge);
+        half pencil=thin*(1-smoothstep(.003,.018,abs(across-.853)))*root;
+        silk*=1-.444*rule-.191*pencil;
+        silk*=lerp(.81,1,smoothstep(.42,.87,i.paint.r));
     }
     else
     {
-        // 뒷머리와 매듭에서 원래 색의 계조를 살린다.
-        half side = smoothstep(20,62,abs(p.x));
-        float d = p.y-1345+.34*abs(p.x);
-        half broad = exp2(-d*d/380);
-        float wave = p.x+.05*p.y+7.1*sin(.044*p.z+.036*p.y+.011*p.x);
-        half fibre = (.004*cos(wave*1.71)+.006*sin(wave*.48))*(1-smoothstep(.42,1.6,fwidth(wave)));
-        silk += half3(.87,.88,.93)*(.073*side*broad+fibre*smoothstep(.16,.5,tone));
-        // 목 양쪽으로 보이는 뒷머리의 안쪽에 가느다란 결을 남긴다.
-        half back = (1-smoothstep(-22,6,p.z))*(1-smoothstep(49,69,abs(p.x)))
-                  *smoothstep(1121,1168,p.y)*(1-smoothstep(1230,1260,p.y));
-        float nape = -114+71*smoothstep(1160,1240,p.y);
-        back *= smoothstep(nape-6,nape+9,p.z);
-        float inner = p.x+.036*p.z-1.7*sin(p.y*.051+.14*p.x)+1.19*sin(.54*p.x);
-        half detail = saturate(1-.58*fwidth(inner));
-        half strand = .032*sin(inner*1.12)-.084*smoothstep(.78,.997,cos(inner*1.61+.42));
-        silk += back*half3(.97,.95,1.02)*(.079+detail*strand);
+        // 뒷머리와 묶은 리본은 원래 채색의 명암 범위만 조정한다.
+        half tone=dot(SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb,half3(.3,.54,.16));
+        half value=smoothstep(.14,.96,tone);
+        float wave=p.x+.05*p.y+7.1*sin(.044*p.z+.036*p.y+.011*p.x);
+        half lineTint=(.005*cos(wave*1.71)+.013*sin(wave*.48))*(1-smoothstep(.42,1.6,fwidth(wave)));
+        silk=lerp(half3(.13,.114,.181),half3(.851,.813,.94),value);
+        silk+=lineTint+.112*spec*_Gloss;
     }
-    silk *= lerp(_ShadowColor.rgb,1,band);
-    silk *= .764+.236*facing;
-    silk *= .768+.232*smoothstep(.01,.155,nv);
-    silk *= 1-.11*smoothstep(.8,1.0,sky)*smoothstep(37,70,p.z)*(1-smoothstep(1292,1395,p.y));
-    silk += _Gloss*half3(.102,.098,.135)*shine;
-    half crownTip = smoothstep(1363,1385,p.y)*(1-smoothstep(27,47,abs(p.x)));
-    silk += half3(.068,.062,.075)*crownTip;
-    // 귀를 감싼 옆머리 아래에 끊기지 않도록 그늘을 잇는다.
-    half earShade = SoftSpot(float2((abs(p.x)-59)*.053,(p.y-1254)*.046))*
-        (1-smoothstep(19,64,p.z))*smoothstep(-54,-9,p.z);
-    silk *= lerp(1,half3(.494,.453,.586),earShade);
-    return max(.024,silk);
+    half inward=(1-smoothstep(-16,17,p.z))*(1-smoothstep(51,72,size))*smoothstep(1100,1170,p.y)
+        *(1-smoothstep(1238,1257,p.y))*smoothstep(-93,-48,p.z);
+    half earShade=SoftSpot(float2((size-59)*.053,(p.y-1254)*.046))*(1-smoothstep(19,64,p.z))*smoothstep(-54,-9,p.z);
+    half veil=(1-smoothstep(3,77,p.z))*(1-smoothstep(1272,1390,p.y));
+    silk*=lerp(half3(.47,.433,.57),1,1-max(earShade,inward));
+    silk*=lerp(1,half3(.835,.81,.916),veil);
+    silk+=half3(.043,.043,.067)*smoothstep(1309,1392,p.y)*smoothstep(-64,65,p.z);
+    silk*=lerp(_ShadowColor.rgb,1,.22+.78*band);
+    silk*=.78+.22*smoothstep(.06,.52,nv);
+    half trace=1-smoothstep(.026,.182,nv);
+    silk*=1-.53*trace;
+    half peak=max(silk.r,max(silk.g,silk.b));
+    half extra=max(0,peak-.843);
+    return max(.021,silk*((min(peak,.843)+.424*extra/(.424+extra))/max(.001,peak)));
 }

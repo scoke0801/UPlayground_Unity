@@ -48,6 +48,7 @@ Shader "UPlayground/Character/Illustration"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/06.Shaders/PlayerLowLight.hlsl"
 
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_DitherTex);
@@ -125,7 +126,7 @@ Shader "UPlayground/Character/Illustration"
                 return saturate((w+aa-abs(d))/(2*aa))-saturate((aa-w-abs(d))/(2*aa));
             }
 
-            half3 Illumination(Varyings i, half3 n, Light key)
+            half3 Illumination(Varyings i, half3 n, Light key, half3 sh)
             {
                 half3 fill = 0;
                 #if defined(_ADDITIONAL_LIGHTS)
@@ -146,7 +147,7 @@ Shader "UPlayground/Character/Illustration"
                     LIGHT_LOOP_END
                 #endif
                 half3 sun = key.color*key.distanceAttenuation*lerp(.49,1,key.shadowAttenuation);
-                half3 radiance = max(0,SampleSH(n))*.60 + sun*.76 + fill*.38;
+                half3 radiance = sh*.60 + sun*.76 + fill*.38;
                 return lerp(clamp(radiance,.12,1.12),1,_Bounce);
             }
 
@@ -329,6 +330,9 @@ Shader "UPlayground/Character/Illustration"
                     float4 sc = TransformWorldToShadowCoord(i.world);
                 #endif
                 Light key = GetMainLight(sc);
+                #if defined(_ILLUSTRATION_HAIR) || defined(_ILLUSTRATION_RIBBON)
+                    key.direction = PlayerKeyDirection(key.direction);
+                #endif
                 half nl = dot(n,key.direction);
                 half nv = abs(dot(n,v));
                 float3 p = i.rest.xyz;
@@ -454,12 +458,16 @@ Shader "UPlayground/Character/Illustration"
                 half3 cavity = lerp(half3(.145,.031,.036),half3(.33,.105,.092),smoothstep(5,70,p.z));
                 color = lerp(color,cavity,saturate(-i.rest.w)*(1-.71*turn));
                 #endif
-                half3 light = Illumination(i,n,key);
+                half3 sh = max(0,SampleSH(n));
+                half3 light = Illumination(i,n,key,sh);
                 #if !defined(_ILLUSTRATION_HAIR) && !defined(_ILLUSTRATION_RIBBON)
                     // 목 통합선의 아래쪽은 같은 색을 조명 독립적으로 채색한다.
                     light = lerp(light,1,lower);
+                    color *= light;
+                #else
+                    half dim = PlayerDim(key.color*key.distanceAttenuation,sh);
+                    color = PlayerFabric(color*light,color,dim,nl,nv,_Hair);
                 #endif
-                color *= light;
                 return half4(MixFog(color+edge*_ActorDissolveEdgeColor.rgb,i.fogPitch.x),1);
             }
             ENDHLSL

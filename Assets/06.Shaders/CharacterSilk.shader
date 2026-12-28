@@ -43,6 +43,7 @@ Shader "UPlayground/Character/Silk"
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/06.Shaders/PlayerLowLight.hlsl"
             TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
             TEXTURE2D(_DitherTex);
             CBUFFER_START(UnityPerMaterial)
@@ -106,7 +107,7 @@ Shader "UPlayground/Character/Silk"
                     float4 sc=TransformWorldToShadowCoord(i.world);
                 #endif
                 Light key=GetMainLight(sc);
-                half3 l=key.direction;
+                half3 l=PlayerKeyDirection(key.direction);
                 half3 h=SafeNormalize(l+view);
                 half facing=saturate(dot(n,view));
                 half nl=dot(n,l);
@@ -256,7 +257,8 @@ Shader "UPlayground/Character/Silk"
                     PortraitFabric(id,p,i.uv,region,satin,shine,facing,base,gloss,edge);
                     #endif
                 }
-                half3 ambient=max(SampleSH(n),.09);
+                half3 sh=SampleSH(n);
+                half3 ambient=max(sh,.09);
                 half3 direct=key.color*key.distanceAttenuation*lerp(.26,1,key.shadowAttenuation);
                 half3 fill=0;
                 InputData inputData=(InputData)0;
@@ -283,7 +285,11 @@ Shader "UPlayground/Character/Silk"
                     half3 bounce=half3(1.04,.982,.95)*(.73+.27*band+.06*facing);
                     light+=max(0,bounce-light)*complexion*_SkinBounce;
                 }
-                half3 color=base*light+(gloss*_Gloss+edge*rim)*direct;
+                half3 color=base*light;
+                // 은과 보석의 직접 반사는 유지하고 염색된 바탕만 보정한다.
+                if (id==0 || id==1 || (id>=5 && id<=8))
+                    color=PlayerFabric(color,base,PlayerDim(key.color*key.distanceAttenuation,sh),nl,facing,id==1?1:0);
+                color+=(gloss*_Gloss+edge*rim)*direct;
                 return half4(MixFog(color+dissolveEdge*_ActorDissolveEdgeColor.rgb,i.fog),1);
             }
             ENDHLSL

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>저녁빛 속의 얼굴 · 캐릭터 원화와 피부 비교</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141519;color:#eeeae6;font:15px/1.6 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:1720px;margin:auto;padding:22px 3vw 52px}a{color:#ebc9b7;text-underline-offset:4px}button,select{color:inherit;background:#22242a;border:1px solid #41444a;padding:8px 14px;border-radius:6px;font:inherit;cursor:pointer}
+button:hover,select:hover{background:#39363a}button[aria-pressed=true]{background:#f3d5c1;color:#251d19;border-color:#f3d5c1;font-weight:700}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #f8b38e;outline-offset:3px}
+header,.row,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:6px}header,.row,footer{justify-content:space-between}
+header{border-bottom:1px solid #36383e;padding-bottom:16px;margin-bottom:18px}h1,h2,p{margin:0}h1{font-size:clamp(26px,2.1vw,36px);letter-spacing:-.055em}
+header p,small,.muted,summary{color:#c2bdba}header a,footer a{font-size:14px;margin-left:12px}#people{gap:8px}
+#people button{display:flex;align-items:center;gap:8px;padding:6px 13px 6px 7px}
+.thumb{position:relative;display:block;border-radius:50%;width:32px;height:32px;overflow:hidden;background:#43434c}
+.art{position:absolute;left:50%;top:50%;height:auto;max-width:none}
+#bar{margin:14px 0 12px;gap:12px}#modes button,#times button{padding:6px 12px;font-size:14px}
+#stage{display:grid;gap:10px;grid-template-columns:repeat(var(--n),minmax(0,1fr));align-items:start;max-width:calc(var(--n)*max(330px,46vh));margin:auto}
+figure{margin:0;background:#212329;overflow:hidden;border-radius:8px}
+figure>a{display:block;position:relative;aspect-ratio:2/3;overflow:hidden;cursor:zoom-in}
+.shot{display:block;width:100%;height:auto;transform-origin:50% var(--y);transform:scale(var(--zoom,1))}
+figcaption{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;gap:4px;flex-wrap:wrap}
+figcaption b{font-size:14px}figcaption span,.muted{font-size:13px;color:#c6c3c2;font-variant-numeric:tabular-nums}.new{background:#45352f}.new b{color:#ffdbbe}
+#note{margin-top:13px;color:#e6d6ce}#details{margin:24px 0 10px;font-size:17px}
+#extra{display:flex;gap:10px;overflow:auto}#extra a{flex:1 0 105px;text-decoration:none;color:#d9d6d3;font-size:13px}#extra img{display:block;width:100%;border-radius:5px;margin-bottom:4px}
+details{border-top:1px solid #424146;margin-top:22px;padding:12px 0}summary{cursor:pointer}details p{font-size:14px;max-width:1050px;margin:10px 0;color:#dfd9d5}
+footer{margin-top:13px}#extraMode{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}@media(max-width:1020px){#stage{grid-template-columns:repeat(2,minmax(0,1fr))}#people button{flex:1;min-width:90px}header a{margin:0 12px 0 0}}@media(max-width:560px){#people{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}#people button{min-width:0;padding:3px;font-size:14px;gap:3px}.thumb{height:26px;width:26px}#bar{gap:8px}#stage{gap:4px}figcaption{padding:6px}figcaption b{font-size:13px}#modes button,#times button{padding:5px 7px}footer a{margin-left:0}#stage:has(figure:only-child){grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><h1>저녁빛 속의 얼굴</h1><p>제작 원화와 피부 조명 비교　·　RiverBasin4km</p></div>
+<nav><a href="comparison.csv">색상 측정표</a></nav></header>
+<nav id="people" aria-label="인물"></nav>
+<div id="bar" class="row"><nav id="times" aria-label="시각"></nav><nav id="modes" aria-label="비교 방법"></nav></div>
+<div id="stage"></div>
+<p id="note"></p><p class="muted" id="hint"></p>
+<h2 id="details">같은 인물의 다른 구도와 조명</h2>
+<div id="extra"></div>
+<details><summary>비교 조건과 수치 읽는 법</summary>
+<p>직전 화면은 턱과 목의 경계를 보정한 뒤 촬영한 사진입니다. 이번 적용본과 같은 월드 위치, 대기 자세 0.5초, 수직 시야각 22°에서 촬영했습니다. 이미지별 카메라 위치와 해·달·환경광·안개 기록이 일치합니다. 직전은 2560×3840, 이번 촬영은 1440×2160입니다. 사진을 누르면 원본을 엽니다.</p>
+<p>lilToon 비교에는 프로젝트의 실제 lilToon 셰이더를 사용했습니다. 현재 피부의 조명 전 색을 같은 카메라에서 받아 고정 자세의 복제 메시 위에 투영했습니다. 설화의 기존 조명값을 공통으로 적용했습니다. 최소 광량 0.65, 무조명 혼합 0.32, 그림자 강도 0.72입니다. 이 비교는 조명의 영향을 보려는 실험입니다. 투영 과정에서 윤곽과 가림 경계에 오차가 생길 수 있습니다.</p>
+<p>설화는 따로 보관된 Snow_face와 Snow_Skin의 원래 텍스처와 재질 수치를 메모리에서 복원한 사진도 제공합니다. 인물별 원화는 화풍과 상대적인 색의 기준으로 사용했습니다. 8명을 모두 플레이어로 교체해 조작한 기록은 아니며 격리 Play 월드에 스폰용 모델을 고정한 촬영입니다.</p>
+<p>Y는 양쪽 볼 표본의 채널별 sRGB 중앙값을 좌우 평균한 뒤 선형 공간으로 바꾼 상대 휘도입니다. 좌표는 480×720을 기준으로 양쪽 볼 중심에서 상하좌우 7픽셀씩 잡았습니다. ΔE76은 제작 기록에 남은 인물별 원화 피부색과 양쪽 볼 평균색 간의 Lab 색차입니다. 작을수록 그 표본에 가깝습니다. 전체 얼굴의 완성도를 측정한 값은 아닙니다. 표의 old, lil, now, snow는 직전, lilToon 조명, 이번 적용, 설화 원래 재질입니다. 밝기가 같아도 색조와 명암은 다르게 느껴질 수 있습니다.</p>
+</details><footer><small>최종 미술 품질은 사용자 테스트 대기입니다.</small><a href="after/measure.txt">촬영 기록 ↗</a></footer>
+</main><script>
+const {people,extra}=__DATA__;
+const $=id=>document.getElementById(id);
+const labels={art:'제작 원화',old:'직전 화면',lil:'lilToon 조명',now:'이번 적용',snow:'원래 lilToon 재질'};
+const hash=new URLSearchParams(location.hash.slice(1));
+let id=Object.hasOwn(people,hash.get('id'))?hash.get('id'):'Seolhwa';
+let time=['1230','1810','1930','2250'].includes(hash.get('time'))?hash.get('time'):'1930',mode='all',more=null;
+const create=(tag,txt='')=>{const el=document.createElement(tag);el.textContent=txt;return el};
+function button(txt,active,run){const el=create('button',txt);el.setAttribute('aria-pressed',active);el.onclick=run;return el}
+function art(p,sz){const im=new Image();im.src=p.art;im.className='art';im.alt=p.name+' 제작 원화';const [x,y,k]=p.center;im.style.width=(k*sz)+'%';im.style.transform='translate(-'+x+'%,-'+y+'%)';return im}
+function put(name,url,tag,level,delta){
+ const f=create('figure'),a=create('a'),cap=create('figcaption'),p=people[id];
+ a.href=url;a.target='_blank';a.rel='noopener';
+ if(name==='art')a.append(art(p,1.09));else{
+  const im=new Image();im.alt=p.name+' '+tag;im.src=url;im.className='shot';
+  const y=({Bom:54,Danhong:53,Eunseol:60,Cheongun:53,Geumhwi:63,Mukhwa:61,Woryeong:61,Seolhwa:62})[id];
+  im.style.setProperty('--y',y+'%');a.append(im);
+ }
+ cap.append(create('b',tag),create('span',level!=null?'Y '+level.toFixed(3)+' · ΔE '+delta.toFixed(1):p.name));
+ if(name==='now')f.className='new';f.append(a,cap);$('stage').append(f);
+}
+function render(){
+ const p=people[id],shots=p.shots[time];
+ if(mode==='snow'&&!shots.snow)mode='all';
+ $('people').replaceChildren(...Object.entries(people).map(([k,v])=>{
+  const b=button(v.name,id===k,()=>{id=k;render()});const pic=create('span');pic.className='thumb';pic.append(art(v,1));b.prepend(pic);return b
+ }));
+ $('times').replaceChildren(...['1230','1810','1930','2250'].map(t=>button(t.slice(0,2)+':'+t.slice(2),!more&&time===t,()=>{time=t;more=null;render()})));
+ const modes={all:'원화와 함께',pair:'수정 전후',toon:'lilToon과 비교',zoom:'눈·볼·입술 확대'};
+ if(shots.snow)modes.snow='설화 원래 재질';
+ $('modes').replaceChildren(...Object.entries(modes).map(([k,v])=>button(v,!more&&mode===k,()=>{mode=k;more=null;render()})));
+ $('stage').replaceChildren();
+ $('stage').style.setProperty('--zoom',mode==='zoom'&&!more?'1.95':'1');
+ if(more){
+  const list=p.extra[more];
+  if(list.length===2)put('old',list[0],'직전 화면');
+  put('now',list.at(-1),'이번 적용');
+  $('note').textContent=p.name+' · '+extra[more];$('hint').textContent='위의 시각이나 비교 방법을 누르면 정면 사진으로 돌아갑니다.';
+ }else{
+  const keys={all:['art','old','lil','now'],pair:['old','now'],toon:['lil','now'],zoom:['old','lil','now'],snow:['art','snow','now']}[mode];
+  for(const k of keys)if(k==='art')put(k,p.art,labels[k]);else put(k,shots[k][0],labels[k],shots[k][1],shots[k][2]);
+  $('note').textContent=p.name+'　·　'+time.slice(0,2)+':'+time.slice(2)+'　·　볼의 상대 휘도 Y와 원화 피부 표본과의 색차 ΔE76';
+  $('hint').textContent=mode==='snow'?'설화 제작 당시의 얼굴과 몸 재질을 보관본에서 복원한 비교입니다.':'lilToon 조명은 이번 피부 채색 위에 설화의 기존 조명 설정을 적용했습니다. 각 사진을 누르면 원본이 열립니다.';
+ }
+ $('stage').style.setProperty('--n',$('stage').children.length);
+ $('extra').replaceChildren(...Object.entries(extra).map(([k,label])=>{
+  const a=create('a');a.href=p.extra[k].at(-1);a.onclick=e=>{e.preventDefault();more=k;render();$('bar').scrollIntoView()};const im=new Image();im.src=a.href;im.alt=label;a.append(im,create('span',label));return a
+ }));
+ history.replaceState(null,'','#id='+id+'&time='+time);
+}
+render();
+</script></body></html>

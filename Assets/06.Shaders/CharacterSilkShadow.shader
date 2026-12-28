@@ -110,6 +110,7 @@ Shader "UPlayground/Character/Silk Shadow"
             #pragma multi_compile_fragment _ _SHADOWS_SOFT
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
+            #include "Assets/06.Shaders/PlayerLowLight.hlsl"
 
             half Bell(float d) { return exp2(-d*d); }
             #if defined(_SILK_INK)
@@ -167,6 +168,9 @@ Shader "UPlayground/Character/Silk Shadow"
                 #endif
                 Light key=GetMainLight(sc);
                 half3 l=key.direction;
+                #if !defined(_SILK_FACE_SDF)
+                    l=PlayerKeyDirection(l);
+                #endif
                 half3 h=SafeNormalize(l+view);
                 half facing=saturate(dot(n,view));
                 half nl=dot(n,l);
@@ -225,7 +229,8 @@ Shader "UPlayground/Character/Silk Shadow"
                 base+=mask*half3(.024,.021,.045)*sheen*(.33+.95*ribbon);
                 gloss+=mask*half3(.036,.032,.058)*sheen*ribbon*(.28+.72*facing);
 
-                half3 ambient=max(SampleSH(n),.09);
+                half3 sh=SampleSH(n);
+                half3 ambient=max(sh,.09);
                 half3 direct=key.color*key.distanceAttenuation*lerp(.26,1,key.shadowAttenuation);
                 half3 fill=0;
                 InputData inputData=(InputData)0;
@@ -256,7 +261,7 @@ Shader "UPlayground/Character/Silk Shadow"
                 else
                     color = InkFace(p,dot(n,view),i.pigment.a,paint,color,light,l,view,skin,ambient*.55+direct*.77+fill*.33);
                 #elif defined(_SILK_INK)
-                color = InkHair(tex,i.pigment.rgb,ambient,direct,fill,nl,facing);
+                color = InkHair(tex,i.pigment.rgb,ambient,direct,fill,nl,facing,PlayerDim(key.color*key.distanceAttenuation,sh));
                 #elif defined(_SILK_FACE_SDF)
                 // UV3.y 양수는 홍채, 음수는 앞머리 끝이다. 기준 영역이 없는 재질은 건너뛴다.
                 if (_IrisFrame.w > 0)
@@ -277,6 +282,11 @@ Shader "UPlayground/Character/Silk Shadow"
                     color+=iris*(half3(.17,.024,.036)*lower*(ambient+direct)+
                                  half3(.74,.81,.94)*glint*direct);
                 }
+                #else
+                // 가닥의 기존 명암과 반사 띠를 살린 뒤 다발 사이 차폐를 적용한다.
+                half3 pigment=base+gloss*_Gloss*hair;
+                half reflection=saturate(mask*sheen*ribbon*_Gloss+hair*(1-facing)*_Rim);
+                color=PlayerFabric(color,pigment,PlayerDim(key.color*key.distanceAttenuation,sh),nl,facing,reflection);
                 #endif
                 half visibility=saturate(dot(key.color,half3(.2126,.7152,.0722))*key.distanceAttenuation);
                 color*=lerp(1,_FringeTint.rgb,contact*visibility*lerp(.28,1,key.shadowAttenuation));

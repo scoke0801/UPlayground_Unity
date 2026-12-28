@@ -53,6 +53,13 @@ namespace UPlayGround.Gameplay.World
         private bool _originalsCaptured;
         private readonly List<DirectionalLightShadowState> _directionalLightShadowStates = new();
         private int _characterFillCullingMask;
+        private PlayerLightingSettingsSO _playerLighting;
+        private static readonly int SkyKeyId = Shader.PropertyToID("_PlayerSkyKey");
+        private static readonly int DimRangeId = Shader.PropertyToID("_PlayerDimRange");
+        private static readonly int DimDetailId = Shader.PropertyToID("_PlayerDimDetail");
+        private static readonly int SkinKeyId = Shader.PropertyToID("_PlayerSkinKey");
+        private static readonly int SkinDirectId = Shader.PropertyToID("_PlayerSkinDirect");
+        private static readonly int SkinAmbientId = Shader.PropertyToID("_PlayerSkinAmbient");
 
         /// <summary> 현재 씬의 조명 레퍼런스를 주입한다. null 허용(해당 축 제어 생략). </summary>
         public void Bind(Light sunLight, Light moonLight, Volume globalVolume)
@@ -82,6 +89,7 @@ namespace UPlayGround.Gameplay.World
             }
 
             ConfigureRealtimeShadowOwnership();
+            _playerLighting = Resources.Load<PlayerLightingSettingsSO>("PlayerLightingSettings");
             EnsureCharacterFillLight();
         }
 
@@ -103,6 +111,37 @@ namespace UPlayGround.Gameplay.World
             ApplyVolume(sample);
             ApplyShadowOwnership(sample);
             ApplyCharacterFill(sample);
+            ApplyPlayerLighting();
+        }
+
+        private static float DirectionalEnergy(Light source)
+        {
+            if (source == null || !source.isActiveAndEnabled) return 0f;
+            return source.color.linear.grayscale * source.intensity;
+        }
+
+        private void ApplyPlayerLighting()
+        {
+            var profile = _playerLighting;
+            if (profile == null) return;
+            float sun = DirectionalEnergy(_sunLight);
+            float moon = DirectionalEnergy(_moonLight);
+            float energy = sun + moon;
+            float blend = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(.2f, .8f, moon / Mathf.Max(.001f, energy)));
+            // 두 광원이 정반대이므로 비슷한 세기에서 천정을 거쳐 넘긴다.
+            Vector3 direction = Vector3.up * (4f * blend * (1f - blend));
+            if (sun > 0f) direction -= _sunLight.transform.forward * (1f - blend);
+            if (moon > 0f) direction -= _moonLight.transform.forward * blend;
+            direction.Normalize();
+            Shader.SetGlobalVector(SkyKeyId, new Vector4(direction.x, direction.y, direction.z, energy));
+            Shader.SetGlobalVector(DimRangeId, new Vector4(profile.threshold, Mathf.Min(profile.threshold, profile.softness),
+                profile.fill, profile.preservation));
+            Shader.SetGlobalVector(DimDetailId, new Vector4(profile.bounce, profile.shadow, profile.eye, profile.hair));
+            Vector3 skinDirection = profile.skinDirection.normalized;
+            if (skinDirection == Vector3.zero) skinDirection = Vector3.up;
+            Shader.SetGlobalVector(SkinKeyId, new Vector4(skinDirection.x, skinDirection.y, skinDirection.z, profile.skinPreservation));
+            Shader.SetGlobalVector(SkinDirectId, Vector3.Max(Vector3.zero, profile.skinDirect));
+            Shader.SetGlobalVector(SkinAmbientId, Vector3.Max(Vector3.zero, profile.skinAmbient));
         }
 
         /// <summary>환경은 보정값만 공급하고 해·달·Volume은 이 컨트롤러가 작성한다.</summary>
@@ -117,6 +156,12 @@ namespace UPlayGround.Gameplay.World
         {
             if (_owner != this) return;
             _owner = null;
+            Shader.SetGlobalVector(SkyKeyId, Vector4.zero);
+            Shader.SetGlobalVector(DimRangeId, Vector4.zero);
+            Shader.SetGlobalVector(DimDetailId, Vector4.zero);
+            Shader.SetGlobalVector(SkinKeyId, Vector4.zero);
+            Shader.SetGlobalVector(SkinDirectId, Vector4.zero);
+            Shader.SetGlobalVector(SkinAmbientId, Vector4.zero);
             if (_colorAdjustments != null && _ownedProfileCopy == null)
             {
                 _colorAdjustments.postExposure.value = _originalExposure;

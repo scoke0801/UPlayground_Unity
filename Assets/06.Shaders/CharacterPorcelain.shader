@@ -80,7 +80,8 @@ Shader "UPlayground/Character/Porcelain"
             #endif
             if (_Part > 3.5)
             {
-                float jaw = max(1-smoothstep(1213,1218,v.restXY.y),smoothstep(33,40,abs(v.restXY.x)));
+                // 턱 밑과 볼의 경계가 사선에서 끊기지 않도록 윤곽용 면이 만나는 지점까지 두께를 유지한다.
+                float jaw = max(1-smoothstep(1217,1221,v.restXY.y),smoothstep(30,33,abs(v.restXY.x)));
                 jaw *= (1-smoothstep(1250,1270,v.restXY.y))*smoothstep(22,31,v.depthPart.x);
                 o.world += o.normal*(.001*_Contour*jaw);
             }
@@ -109,6 +110,7 @@ Shader "UPlayground/Character/Porcelain"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "CharacterPorcelain.hlsl"
+            #include "Assets/06.Shaders/PlayerLowLight.hlsl"
 
             half4 Frag(Interp i, FRONT_FACE_TYPE front:FRONT_FACE_SEMANTIC):SV_Target
             {
@@ -125,6 +127,9 @@ Shader "UPlayground/Character/Porcelain"
                     float4 sc = TransformWorldToShadowCoord(i.world);
                 #endif
                 Light key = GetMainLight(sc);
+                #if defined(_PART_EYE) || defined(_PART_HAIR)
+                    key.direction = PlayerKeyDirection(key.direction);
+                #endif
                 half nl = dot(normal,key.direction);
                 half nv = saturate(dot(normal,view));
                 half3 add = 0;
@@ -146,20 +151,23 @@ Shader "UPlayground/Character/Porcelain"
                     LIGHT_LOOP_END
                 #endif
                 half3 direct = key.color*key.distanceAttenuation*lerp(.53,1,key.shadowAttenuation);
-                half3 signal = max(0,SampleSH(normal))*.69+direct*.92+add*.45;
+                half3 sh = max(0,SampleSH(normal));
+                half3 signal = sh*.69+direct*.92+add*.45;
                 half3 light = lerp(clamp(signal,.17,1.15),1,_Bounce);
                 half band = smoothstep(-.44,.19,nl);
                 half transparency = 1;
                 #if defined(_PART_EYE)
-                    half3 color = GlassEye(i.uv,view,key.direction);
+                    half3 pigment = GlassEye(i.uv,view,key.direction);
+                    half3 color = PlayerEye(pigment*light,pigment,PlayerDim(key.color*key.distanceAttenuation,sh));
                 #elif defined(_PART_HAIR)
-                    half3 color = SilkHair(i,normal,nv,nl,view,key.direction,transparency);
+                    half3 pigment = SilkHair(i,normal,nv,nl,view,key.direction,transparency);
+                    half3 color = PlayerFabric(pigment*light,pigment,PlayerDim(key.color*key.distanceAttenuation,sh),nl,nv,1);
                 #elif defined(_PART_NECK)
-                    half3 color = NeckShadow(i,nv,band);
+                    half3 color = NeckShadow(i,nv,band)*light;
                 #else
-                    half3 color = SoftSkin(i,nv,band);
+                    half3 color = SoftSkin(i,nv,band)*light;
                 #endif
-                color = color*light*_BaseColor.rgb + edge*_ActorDissolveEdgeColor.rgb;
+                color = color*_BaseColor.rgb + edge*_ActorDissolveEdgeColor.rgb;
                 return half4(MixFog(color,i.fog),transparency);
             }
             ENDHLSL

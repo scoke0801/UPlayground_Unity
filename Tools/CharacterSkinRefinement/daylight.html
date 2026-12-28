@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한낮을 기준으로 본 피부색</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1520px;margin:auto;padding:2vw;background:#141519;color:#f2ede8;font:15px/1.55 system-ui,sans-serif}
+header,nav,figcaption{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+header,figcaption{justify-content:space-between}
+h1{font-size:clamp(21px,2vw,30px);margin:0}
+header{border-bottom:1px solid #393b41;padding:0 0 16px;margin-bottom:18px}
+a{color:#f0cdb5;text-underline-offset:4px}
+button{border:1px solid #444750;border-radius:6px;background:#24262e;padding:7px 12px;color:inherit;font:inherit;cursor:pointer}
+button:hover{border-color:#efc7aa}
+[aria-pressed=true]{color:#201811;background:#f4d6c0}
+nav{margin:10px 0}
+main{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+figure{margin:0;background:#22242b;border-radius:9px;overflow:hidden}
+figure:last-child{background:#49362f}
+figure a{display:block;position:relative;aspect-ratio:2/3;overflow:hidden;cursor:zoom-in}
+img{display:block;width:100%}
+.art{position:absolute;left:50%;top:50%}
+figcaption{padding:10px 12px}
+small,p{color:#d4cfcf;font-variant-numeric:tabular-nums}
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:6px}
+#strip button{padding:4px;font-size:13px}
+#strip img{border-radius:3px;aspect-ratio:1/1.15;object-fit:cover;object-position:center 70%;margin-bottom:5px}
+@media(max-width:880px){main{grid-template-columns:repeat(2,1fr)}button{padding:5px 9px}body{font-size:14px}}
+</style>
+<header><h1>한낮을 기준으로 본 피부색</h1><a href="comparison.csv">색상 측정표</a><a id="prev">기존 원화 비교 ↗</a></header>
+<nav id="people" aria-label="인물"></nav>
+<nav id="scenes" aria-label="조명과 구도"></nav>
+<main></main>
+<p>RiverBasin4km · 같은 인물의 기존 12:30 정면을 기준으로 양볼의 상대 휘도 Y와 색차 ΔE76을 표시합니다.
+색차가 작을수록 기준 화면의 볼 색에 가깝습니다. 사진을 누르면 원본이 열립니다.</p>
+<h3>조명별 적용 모습</h3>
+<nav id="strip" aria-label="적용 후 정면 비교"></nav>
+<script>
+const [people,scenes]=__DATA__, main=document.querySelector('main');
+function controls(id,items,field){
+  for(const [key,label] of Object.entries(items)){
+    const b=document.createElement('button');
+    b.textContent=Array.isArray(label)?label[0]:label;
+    b.value=key;
+    b.onclick=()=>{const q=new URLSearchParams(location.hash.slice(1));q.set(field,key);location.hash=q};
+    document.getElementById(id).append(b);
+  }
+}
+function render(){
+  const q=new URLSearchParams(location.hash.slice(1));
+  const id=Object.hasOwn(people,q.get('id'))?q.get('id'):'Seolhwa';
+  const s=Object.hasOwn(scenes,q.get('view'))?q.get('view'):'2250_face';
+  const [name,art,x,y,k,lum,shots]=people[id];
+  const strip=document.getElementById('strip');
+  strip.replaceChildren();
+  for(const b of document.querySelectorAll('#scenes button')){
+    if(!shots[b.value].length) continue;
+    const c=b.cloneNode(true),im=new Image();
+    im.src='after/'+id+'_'+b.value+'.jpg';im.alt='';
+    c.prepend(im);c.onclick=b.onclick;strip.append(c);
+  }
+  for(const b of document.querySelectorAll('button')) b.setAttribute('aria-pressed',b.value===id||b.value===s);
+  document.getElementById('prev').href='../CharacterSkinEvening/index.html#id='+id+'&time=1230';
+  main.replaceChildren();
+  function card(path,title,values){
+    const f=document.createElement('figure'),a=document.createElement('a'),im=new Image();
+    a.href=im.src=path;a.target='_blank';im.alt=name+' '+title;
+    if(path===art){im.className='art';im.style.width=k*1.09+'%';im.style.transform='translate(-'+x+'%,-'+y+'%)'}
+    const cap=document.createElement('figcaption'),b=document.createElement('b'),d=document.createElement('small');
+    b.textContent=title;d.textContent=values?'Y '+values[0].toFixed(3)+' · ΔE '+values[1].toFixed(2):name;
+    a.append(im);cap.append(b,d);f.append(a,cap);main.append(f);
+  }
+  card(art,'제작 원화');
+  card('../CharacterSkinEvening/after/'+id+'_1230_face.jpg','기준 12:30',[lum,0]);
+  card('original/'+id+'_'+s+'.jpg','이전 · '+scenes[s],shots[s][0]);
+  card('after/'+id+'_'+s+'.jpg','적용 · '+scenes[s],shots[s][1]);
+}
+controls('people',people,'id');controls('scenes',scenes,'view');
+window.onhashchange=render;render();
+</script>
+</html>

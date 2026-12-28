@@ -33,6 +33,11 @@ namespace UPlayGround.Gameplay.World
         [NonSerialized] private int _previousClothSteps;
         [NonSerialized] private int _appliedClothSteps;
         [NonSerialized] private UniversalRenderPipelineAsset _editorPipeline;
+        [NonSerialized] private float _previousRenderScale;
+        [NonSerialized] private float _previousSmallMesh;
+        [NonSerialized] private int _previousMsaa;
+        [NonSerialized] private float _profileScale;
+        [NonSerialized] private float _profileSmallMesh;
 #endif
 
         private static SceneEnvironmentRendering _owner;
@@ -127,14 +132,33 @@ namespace UPlayGround.Gameplay.World
             if (_renderPipeline == null)
                 return;
 
+#if UNITY_EDITOR
+            // URP 에셋을 교체하면 VFX Graph가 프로젝트 전체 효과를 다시 임포트한다.
+            // 같은 렌더러를 쓰는 월드는 활성 에셋의 품질 값만 빌려 쓰고 해제 시 복원한다.
+            if (_renderPipeline is UniversalRenderPipelineAsset source &&
+                GraphicsSettings.currentRenderPipeline is UniversalRenderPipelineAsset active &&
+                UsesSameRenderers(active, source))
+            {
+                _previousRenderScale = active.renderScale;
+                _previousSmallMesh = active.smallMeshScreenPercentage;
+                _previousMsaa = active.msaaSampleCount;
+                _profileScale = source.renderScale;
+                _profileSmallMesh = source.smallMeshScreenPercentage;
+                _editorPipeline = active;
+                active.msaaSampleCount = source.msaaSampleCount;
+                UpdateEditorRenderScale();
+                return;
+            }
+#endif
             _appliedPipeline = _renderPipeline;
 #if UNITY_EDITOR
-            if (_editorMaxRenderHeight > 0 && _renderPipeline is UniversalRenderPipelineAsset source)
+            if (_editorMaxRenderHeight > 0 && _renderPipeline is UniversalRenderPipelineAsset other)
             {
-                // Game View 크기에 맞춘 스케일을 공유 프로필에 기록하지 않는다.
-                _editorPipeline = Instantiate(source);
+                _editorPipeline = Instantiate(other);
                 _editorPipeline.hideFlags = HideFlags.HideAndDontSave;
                 _appliedPipeline = _editorPipeline;
+                _profileScale = other.renderScale;
+                _profileSmallMesh = other.smallMeshScreenPercentage;
                 UpdateEditorRenderScale();
             }
 #endif
@@ -142,25 +166,38 @@ namespace UPlayGround.Gameplay.World
         }
 
 #if UNITY_EDITOR
+        private static bool UsesSameRenderers(UniversalRenderPipelineAsset active, UniversalRenderPipelineAsset source)
+        {
+            var a = active.rendererDataList;
+            var b = source.rendererDataList;
+            if (a.Length != b.Length)
+                return false;
+            for (int i = 0; i < a.Length; i++)
+                if (a[i] != b[i])
+                    return false;
+            return true;
+        }
+
         private void LateUpdate() => UpdateEditorRenderScale();
 
         private void UpdateEditorRenderScale()
         {
-            if (_editorPipeline == null || Screen.height <= 0)
+            if (_editorPipeline == null)
                 return;
 
-            var source = (UniversalRenderPipelineAsset)_renderPipeline;
-            float scale = Mathf.Clamp((float)_editorMaxRenderHeight / Screen.height,
-                UniversalRenderPipeline.minRenderScale, source.renderScale);
+            float scale = _editorMaxRenderHeight > 0 && Screen.height > 0
+                ? Mathf.Clamp((float)_editorMaxRenderHeight / Screen.height,
+                    UniversalRenderPipeline.minRenderScale, _profileScale)
+                : _profileScale;
             if (!Mathf.Approximately(_editorPipeline.renderScale, scale))
                 _editorPipeline.renderScale = scale;
-            float threshold = scale < source.renderScale
-                ? Mathf.Max(source.smallMeshScreenPercentage, _editorSmallMeshScreenPercentage)
-                : source.smallMeshScreenPercentage;
+            float threshold = scale < _profileScale
+                ? Mathf.Max(_profileSmallMesh, _editorSmallMeshScreenPercentage)
+                : _profileSmallMesh;
             if (!Mathf.Approximately(_editorPipeline.smallMeshScreenPercentage, threshold))
                 _editorPipeline.smallMeshScreenPercentage = threshold;
-            UpdateEditorClothLimit(scale < source.renderScale ? _editorMaxClothSteps : 0);
-            UpdateEditorScenery(scale < source.renderScale ? _editorSceneryDistance : 0f);
+            UpdateEditorClothLimit(scale < _profileScale ? _editorMaxClothSteps : 0);
+            UpdateEditorScenery(scale < _profileScale ? _editorSceneryDistance : 0f);
         }
 
         // 시뮬레이션 간격은 유지하고 느린 프레임에 누적된 계산만 제한한다.
@@ -252,10 +289,19 @@ namespace UPlayGround.Gameplay.World
             RestoreEditorScenery();
             if (_editorPipeline != null)
             {
-                if (Application.isPlaying)
-                    Destroy(_editorPipeline);
+                if (_appliedPipeline == _editorPipeline)
+                {
+                    if (Application.isPlaying)
+                        Destroy(_editorPipeline);
+                    else
+                        DestroyImmediate(_editorPipeline);
+                }
                 else
-                    DestroyImmediate(_editorPipeline);
+                {
+                    _editorPipeline.renderScale = _previousRenderScale;
+                    _editorPipeline.msaaSampleCount = _previousMsaa;
+                    _editorPipeline.smallMeshScreenPercentage = _previousSmallMesh;
+                }
                 _editorPipeline = null;
             }
 #endif

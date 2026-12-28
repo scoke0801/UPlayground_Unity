@@ -109,7 +109,7 @@ half3 InkFace(float3 p, half facing, half pigmentAlpha, half3 paint, half3 color
     return color + half3(.18,.17,.14)*gleam*mouth*litLip;
 }
 #else
-half3 InkHair(half3 tex, half3 volume, half3 ambient, half3 direct, half3 fill, half nl, half facing)
+half3 InkHair(half3 tex, half3 volume, half3 ambient, half3 direct, half3 fill, half nl, half facing, half dim)
 {
     // 정점의 R은 외곽 부피, G는 정수리의 넓은 반사대, B는 뿌리에서 끝까지의 높이다.
     half luminance = dot(tex,half3(.27,.60,.13));
@@ -125,6 +125,9 @@ half3 InkHair(half3 tex, half3 volume, half3 ambient, half3 direct, half3 fill, 
     half broad = volume.g * smoothstep(.13,.9,outer) * (.54+.46*band);
     half rim = (1-smoothstep(.04,.38,facing)) * smoothstep(-.18,.68,nl) * outer;
     half3 sheen = half3(.018,.024,.038) * (broad*_Gloss + rim*_Rim);
-    return (dye*key + sheen*min(direct,1)) * _BaseColor.rgb;
+    // 기존 정점색으로 그린 반사 띠와 외곽 부피가 암부에서도 함께 남는다.
+    half3 lit = dye*key + sheen*min(direct,1);
+    half reflection = saturate(broad*_Gloss + outer*(1-facing)*_Rim);
+    return PlayerFabric(lit,dye+sheen,dim,nl,facing,reflection) * _BaseColor.rgb;
 }
 #endif

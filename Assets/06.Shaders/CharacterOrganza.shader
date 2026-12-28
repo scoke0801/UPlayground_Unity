@@ -25,6 +25,7 @@ Shader "UPlayground/Character/Organza"
             #pragma multi_compile_fog
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+            #include "Assets/06.Shaders/PlayerLowLight.hlsl"
             TEXTURE2D(_DitherTex);
             CBUFFER_START(UnityPerMaterial)
             float4 _BaseColor, _ActorDissolve, _DitherTex_TexelSize;
@@ -64,17 +65,21 @@ Shader "UPlayground/Character/Organza"
                 float z=i.rest.z;
                 float mask=smoothstep(.559,.59,z)*(1-smoothstep(.79,.925,z));
                 half3 n=normalize(i.normal);
-                half rim=pow(1-saturate(dot(n,GetWorldSpaceNormalizeViewDir(i.world))),2);
+                half nv=saturate(dot(n,GetWorldSpaceNormalizeViewDir(i.world)));
+                half rim=pow(1-nv,2);
                 Light sun=GetMainLight();
-                half wrap=saturate(.52+.48*dot(n,sun.direction));
+                half nl=dot(n,PlayerKeyDirection(sun.direction));
+                half wrap=saturate(.52+.48*nl);
                 // 기준 좌표에 결을 고정하고 멀어지면 잔결을 감쇠한다.
                 float a=atan2(i.rest.y,i.rest.x);
                 float thread=112*a+z*14;
                 half grain=cos(thread)*(1-smoothstep(.8,3.1,fwidth(thread)));
                 half pleat=.5+.5*cos(17*a+4*z);
-                half3 silk=_BaseColor.rgb*(max(SampleSH(n),.14)+sun.color*(.20+.46*wrap));
-                silk*=.64+.36*pleat+.08*grain;
+                half3 sh=SampleSH(n);
+                half3 pigment=_BaseColor.rgb*(.64+.36*pleat+.08*grain);
+                half3 silk=pigment*(max(sh,.14)+sun.color*(.20+.46*wrap));
                 silk+=half3(.11,.095,.16)*rim;
+                silk=PlayerFabric(silk,pigment,PlayerDim(sun.color*sun.distanceAttenuation,sh),nl,nv,0);
                 half opacity=saturate(_BaseColor.a*mask*(.53+.32*pleat+.4*rim+.08*grain));
                 if (_ActorCameraVisibility < 1) opacity *= CameraCoverage(i.pos.xy);
                 return half4(MixFog(silk,i.fog),opacity);

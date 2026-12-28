@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>살빛과 그림자 · 피부 비교 갤러리</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f5f0ea;--muted:#b8b3b2;--rose:#f5bdab;--edge:#403c3e;--paper:#242326}
+body{margin:auto;width:min(96%,1640px);background:#161618;color:var(--ink);font:14px/1.55 "Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all}
+[hidden]{display:none!important}
+header,.row,nav,footer,.bar,h1{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.bar,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--edge);gap:18px}
+h1,h2{margin:0;font-family:Batang,"Noto Serif KR",serif;font-weight:500;letter-spacing:-.06em}
+h1{font-size:25px}
+h2{font-size:22px;margin:0 0 14px}
+svg{width:34px;color:var(--rose)}
+a{color:var(--rose);text-underline-offset:4px;text-decoration:none}
+a:hover{text-decoration:underline}
+button,select{color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:7px 12px;border-radius:6px;border:1px solid var(--edge);background:var(--paper)}
+button:hover,select:hover{border-color:var(--rose)}
+button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#281914}
+:focus-visible{outline:2px solid #acd8ff;outline-offset:3px}
+#tabs{gap:22px}
+#tabs button{padding:22px 4px;background:none;color:var(--muted);border:0;border-radius:0;border-bottom:2px solid transparent;font-weight:600}
+#tabs button[aria-pressed=true],#tabs button:hover{color:var(--rose);border-color:var(--rose)}
+#docs{font-size:13px;gap:17px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 282px;align-items:start;gap:clamp(16px,2vw,40px);margin:23px 0}
+aside{grid-column:2;grid-row:1;position:sticky;top:12px}
+section{grid-column:1;grid-row:1;min-width:0}
+#people{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#people button{border:1px solid transparent;font-size:13px;background:transparent;color:var(--muted);padding:5px 5px 3px}
+#people button:is(:hover,[aria-pressed=true]){background:#342825;border-color:var(--rose);color:var(--rose)}
+.portrait{display:block;position:relative;overflow:hidden;border-radius:50%;aspect-ratio:1;margin-bottom:3px}
+.portrait img{position:absolute;left:50%;top:50%}
+hr{border:none;border-top:1px solid var(--edge);margin:18px 0}
+label,.muted,footer{font-size:13px;color:var(--muted)}
+label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:6px;margin-top:10px}
+select{width:100%;min-width:0;font-size:14px;color:var(--ink)}
+#focus,.seg{display:flex;flex-wrap:wrap;gap:5px}
+#focus{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 14px}
+.seg button,#focus button{font-size:13px}
+#tools{gap:8px;margin-bottom:12px}
+#zoom{gap:6px}
+#zoom button{font-size:13px;padding:6px 10px}
+output{font-variant-numeric:tabular-nums;text-align:center;width:45px}
+#stage{height:max(480px,calc(100svh - 239px));display:flex;justify-content:center;align-items:center;gap:6px;container-type:size;background:#101012;overflow:hidden;border-radius:6px}
+.pane{width:min(66.666cqh,calc((100cqw - var(--gap)) / var(--n)));flex:none;aspect-ratio:2/3;position:relative;overflow:hidden;background:#0c0c0e;user-select:none}
+.pane img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;transform-origin:0 0}
+.shot img{transform:var(--transform)}
+.shot.zoom{cursor:grab;touch-action:none}
+.shot.zoom:active{cursor:grabbing}
+.badge{font-size:12px;position:absolute;top:9px;left:9px;border-radius:4px;padding:4px 9px;background:#111115c9;color:#fff;pointer-events:none}
+.second{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+.badge.end{right:9px;left:auto}
+.axis{position:absolute;left:var(--split);top:0;bottom:0;width:1px;background:#fff;box-shadow:0 0 3px #0008;pointer-events:none}
+.axis:after{content:'↔';position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);width:34px;line-height:34px;text-align:center;border-radius:50%;border:1px solid white;background:#171416c4;font-size:20px}
+.wipe input{margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.wipe:focus-within{outline:2px solid var(--rose);outline-offset:-3px}
+.art{cursor:zoom-in}
+.art img{position:absolute;height:auto;top:50%;left:50%}
+#caption{margin-top:11px}
+#originals{gap:12px}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+#grid button{background:none;padding:0 0 6px;overflow:hidden}
+#grid button[aria-pressed=true]{color:var(--rose)}
+.pair{display:flex;gap:3px;margin:0 0 7px;justify-content:center;background:#101012}
+.pair img{width:calc(50% - 1.5px);aspect-ratio:2/3;object-fit:contain}
+video{display:block;width:100%;height:max(340px,calc(100svh - 222px));background:#09090a;margin:12px 0;border-radius:6px}
+footer{margin:16px 0;padding:14px 0;border-top:1px solid var(--edge)}
+@media(max-width:1020px){
+  main{grid-template-columns:minmax(0,1fr) 242px}
+  header{gap:10px}
+  #tabs{gap:10px}
+  #docs{gap:10px}
+  .seg button,#focus button{padding:6px 9px}
+  aside{position:static}
+}
+@media(max-width:840px){
+  main{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+  aside,section{width:100%}
+  header{padding-top:10px}
+  #tabs{order:3;width:100%;justify-content:space-around}
+  #tabs button{padding:7px 0}
+  #people{grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
+  .portrait{max-width:48px;margin:auto}
+  #people button{padding:3px 1px;font-size:12px}
+  #people+h2,hr,aside h2,#help{display:none}
+  #filters,#channels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  label{grid-template-columns:1fr;gap:3px;margin-top:6px}
+  select{padding:6px}
+  #focus{display:flex;margin-bottom:0}
+  #focus button{flex:1;padding:5px 2px;font-size:12px}
+  #stage{height:min(69svh,142vw)}
+  #stage:has(>:nth-child(2)){height:min(69svh,71vw)}
+  #stage:has(>:nth-child(3)){height:min(69svh,46vw)}
+  .badge{top:4px;left:4px;font-size:11px;padding:2px 5px}
+  .badge.end{right:4px}
+  #grid{gap:6px}
+  #tools{margin-bottom:7px}
+  #tools button{font-size:12px;padding:5px 7px}
+}
+@media(max-width:470px){
+  h1{font-size:20px}
+  svg{width:25px}
+  #docs{font-size:12px}
+  #grid{grid-template-columns:1fr}
+}
+</style>
+<header>
+<h1><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.35">
+<path id="petal" d="M20 18C8 10 14 0 20 4C26 0 32 10 20 18Z"/>
+<use href="#petal" transform="rotate(72 20 20)"/><use href="#petal" transform="rotate(144 20 20)"/>
+<use href="#petal" transform="rotate(216 20 20)"/><use href="#petal" transform="rotate(288 20 20)"/>
+<circle cx="20" cy="20" r="2.8" fill="currentColor"/></svg>살빛과 그림자</h1>
+<nav id="tabs" aria-label="보기"></nav><nav id="docs" aria-label="보고서"></nav>
+</header>
+<main>
+<aside>
+<h2 id="heading">인물 선택</h2>
+<nav id="people" aria-label="인물 선택"></nav>
+<hr>
+<div id="filters">
+<label>시간과 빛<select id="scene"></select></label>
+<label>구도<select id="view"></select></label>
+</div>
+<div id="channels">
+<p class="muted">수정 과정의 진단용 촬영입니다. 묵화의 목 가중치와 월령의 마스크를 마지막으로 다듬기 전입니다.</p>
+<label>왼쪽 출력<select id="left"></select></label>
+<label>오른쪽 출력<select id="right"></select></label>
+</div>
+<div id="detail">
+<hr>
+<h2>부위 확대</h2>
+<div id="focus"></div>
+<p id="help" class="muted"></p>
+</div>
+<div id="playlist"><label>영상<select id="films"></select></label><p id="context" class="muted"></p></div>
+</aside>
+<section id="comparison">
+<div id="tools" class="bar">
+<div class="row"><div id="modes" class="seg"></div><div id="toggle" class="seg"></div></div>
+<div id="zoom" class="row">
+<button id="less" aria-label="축소">−</button><output id="factor"></output><button id="more" aria-label="확대">＋</button>
+<button id="reset">맞춤</button>
+</div>
+</div>
+<div id="stage"></div>
+<div id="caption" class="bar muted"><span id="summary" aria-live="polite"></span><nav id="originals" aria-label="원본 확대"></nav></div>
+</section>
+<section id="group"><h2 id="lineupTitle"></h2><div id="grid"></div></section>
+<section id="motion">
+<div class="bar"><h2 id="movieTitle"></h2><a id="movieSrc" target="_blank" rel="noopener">영상 원본 ↗</a></div>
+<video id="movie" playsinline controls preload="metadata" loop muted></video>
+<div class="bar">
+<span id="meta" class="muted"></span>
+<div class="seg">
+<button id="prev" aria-label="30분의 1초 뒤로">− 1/30초</button>
+<button id="next" aria-label="30분의 1초 앞으로">＋ 1/30초</button>
+<select id="speed" aria-label="재생 속도" style="width:auto">
+<option value="0.25">0.25배</option><option value="0.5">0.5배</option><option value="1" selected>1배</option>
+</select>
+</div>
+</div>
+</section>
+<section id="empty" hidden><h2>등록된 촬영본이 없습니다.</h2></section>
+</main>
+<footer><span id="counts"></span><span>최종 미술 품질은 사용자 테스트 대기입니다.</span></footer>
+<script>
+const {people,photos,debug,videos,docs,scenes,views,films,passes} = __CATALOGUE__;
+const $ = id=>document.getElementById(id);
+const keys = Object.keys, values = Object.values, entries = Object.entries;
+const labels = {before:'수정 전',after:'수정 후'};
+const data = {compare:photos,group:photos,debug,video:videos};
+const titles = {compare:'전후 비교',group:'전체 인물',debug:'디버그',video:'영상'};
+const params = new URLSearchParams(location.hash.slice(1));
+const rows = values(photos).flatMap(p=>values(p).flatMap(values));
+$('counts').textContent = '사진 '+rows.reduce((n,r)=>n+keys(r).length,0)+'장 · 전후 '+rows.filter(r=>r.before&&r.after).length+'쌍 · 영상 '+values(videos).reduce((n,r)=>n+keys(r).length,0)+'편';
+function node(tag,text,cls=''){
+  const n=document.createElement(tag);
+  n.textContent=text;
+  n.className=cls;
+  return n;
+}
+function button(text,active,action){
+  const b=node('button',text);
+  b.setAttribute('aria-pressed',active);
+  b.onclick=action;
+  return b;
+}
+function link(url,label){
+  const a=node('a',label);
+  a.href=url;
+  a.target='_blank';
+  a.rel='noopener';
+  return a;
+}
+function image(src,title){
+  const im=new Image();
+  im.alt=title;
+  im.src=src;
+  im.draggable=false;
+  return im;
+}
+function drawing(person,zoom=1){
+  const im=image(person.ref,person.name+' 원화');
+  im.style.width=person.scale*zoom+'%';
+  im.style.transform='translate(-'+person.x+'%,-'+person.y+'%)';
+  return im;
+}
+function select(id,items,order,preferred){
+  const sel=$(id);
+  const labels=new Map(order);
+  keys(items).forEach(k=>{if(!labels.has(k))labels.set(k,k)});
+  sel.replaceChildren(...Array.from(labels).filter(([k])=>Object.hasOwn(items,k)).map(([k,t])=>new Option(t,k)));
+  if(Object.hasOwn(items,preferred))sel.value=preferred;
+  return sel.value;
+}
+for(const [src,title] of entries(docs))$('docs').append(link(src,title+' ↗'));
+let tab=params.get('tab'),id=params.get('id'),scene=params.get('scene')||'1230',view=params.get('view')||'face';
+let mode=params.get('mode')==='wipe'?'wipe':'pair',art=false,split=50,film=params.get('film');
+let left=params.get('left')||'dbg1',right=params.get('right')||'dbg2';
+let zoom=1,x=.5,y=.5,focus='';
+const available=keys(titles).filter(k=>keys(data[k]).length);
+if(!available.includes(tab))tab=available[0];
+people.common={name:'실제 플레이'};
+function save(){
+  const options={tab,id};
+  if(tab==='video')options.film=film;
+  else{
+    options.scene=scene;
+    if(tab==='debug')Object.assign(options,{left,right});
+    else options.view=view;
+    if(mode==='wipe')options.mode=mode;
+  }
+  const hash='#'+new URLSearchParams(options);
+  try{history.replaceState(null,'',hash)}
+  catch(error){if(error.name!=='SecurityError')throw error}
+}
+function render(){
+  const media=tab==='video', diagnostic=tab==='debug', group=tab==='group';
+  $('comparison').hidden=media||group||!tab;
+  $('group').hidden=!group;
+  $('motion').hidden=!media;
+  $('empty').hidden=!!tab;
+  if(!tab){document.querySelector('aside').hidden=true;return}
+  if(!media)$('movie').pause();
+  $('filters').hidden=media;
+  $('view').parentElement.hidden=diagnostic;
+  $('channels').hidden=!diagnostic;
+  $('playlist').hidden=!media;
+  $('detail').hidden=media||group;
+  $('tabs').replaceChildren(...available.map(k=>button(titles[k],tab===k,()=>{tab=k;fit();render()})));
+  const ids=keys(people).filter(k=>Object.hasOwn(data[tab],k));
+  if(!ids.includes(id))id=ids[0];
+  $('people').replaceChildren(...ids.map(k=>{
+    const p=people[k];
+    const b=button(p.name,id===k,()=>{id=k;if(group)tab='compare';render()});
+    if(p.ref){
+      const thumb=node('span','','portrait');
+      thumb.append(drawing(p));
+      b.prepend(thumb);
+    }
+    return b;
+  }));
+  const source=data[tab][id];
+  if(media){
+    film=select('films',source,films,film);
+    if(film==='talk'&&id!=='Mukhwa')$('films').selectedOptions[0].text='깜빡임';
+    $('context').textContent=id==='common'?
+      (film==='live'?'청운 · 실제 가상 패드 조작으로 8.4m 이동했습니다.':'청운 · 소환한 적에게 8.03초에 맞습니다. 체력 120 → 104.7'):
+      '월드 안에서 같은 조건으로 재현했습니다. '+(film==='talk'?(id==='Mukhwa'?'깜빡임과 미소, 다섯 모음의 입 모양을 순서대로 재생합니다.':'눈꺼풀 키를 재생합니다.'):film==='pose'?'고개와 상체를 함께 돌립니다.':'');
+    $('movieTitle').textContent=people[id].name+' · '+$('films').selectedOptions[0].text;
+    $('meta').textContent='';
+    $('movie').src=$('movieSrc').href=source[film];
+    $('movie').defaultPlaybackRate=Number($('speed').value);
+    $('movie').setAttribute('aria-label',$('movieTitle').textContent);
+    save();
+    return;
+  }
+  scene=select('scene',source,scenes,scene);
+  const shots=source[scene];
+  if(diagnostic){
+    if(focus)focusPart();
+    const list={...shots};
+    const processed=photos[id]?.[scene]?.face;
+    if(processed)Object.assign(list,processed);
+    const choices=[...passes,...entries(labels)];
+    left=select('left',list,choices,left);
+    right=select('right',list,choices,right);
+    compare([list[left],list[right]],[$('left').selectedOptions[0].text,$('right').selectedOptions[0].text]);
+  }else{
+    const previous=view;
+    view=select('view',shots,views,view);
+    if(!focus&&view!==previous)fit();
+    if(focus)focusPart();
+    if(group)lineup();
+    else{
+      const stages=keys(shots[view]);
+      compare(stages.map(k=>shots[view][k]),stages.map(k=>labels[k]));
+    }
+  }
+  save();
+}
+function lineup(){
+  const ids=keys(people).filter(k=>photos[k]?.[scene]?.[view]);
+  $('lineupTitle').textContent=$('scene').selectedOptions[0].text+' · '+$('view').selectedOptions[0].text+'　'+ids.length+'명';
+  $('grid').replaceChildren(...ids.map(k=>{
+    const shots=photos[k][scene][view];
+    const b=button(people[k].name+'　·　'+keys(shots).map(s=>labels[s]).join(' / '),id===k,()=>{
+      id=k;tab='compare';fit();render();window.scrollTo(0,0);
+    });
+    const pair=node('div','','pair');
+    for(const [s,src] of entries(shots)){
+      const im=image(src,people[k].name+' '+labels[s]);
+      im.loading='lazy';pair.append(im);
+    }
+    b.prepend(pair);
+    return b;
+  }));
+}
+function compare(files,captions){
+  const p=people[id],both=files.length===2;
+  const options=both?[['pair','나란히'],['wipe','슬라이더'],['first','수정 전'],['second','수정 후']]:[];
+  if(tab==='debug')options.splice(2);
+  const active=options.some(([k])=>k===mode)?mode:'pair';
+  $('modes').replaceChildren(...options.map(([k,t])=>button(t,active===k,()=>{mode=k;render()})));
+  $('toggle').replaceChildren();
+  if(p.ref)$('toggle').append(button('원화 함께',art,()=>{art=!art;render()}));
+  const stage=$('stage');
+  stage.replaceChildren();
+  if(art&&p.ref){
+    const ref=link(p.ref,'');
+    ref.className='pane art';
+    ref.append(drawing(p,.85),node('span','원화','badge'));
+    stage.append(ref);
+  }
+  function pane(n){
+    const item=node('div','','pane shot');
+    item.append(image(files[n],captions[n]),node('span',captions[n],'badge'));
+    item.onpointerdown=pan;
+    stage.append(item);
+    return item;
+  }
+  if(active==='wipe'){
+    const item=pane(0);
+    item.classList.add('wipe');
+    const layer=node('div','','second');
+    layer.append(image(files[1],captions[1]));
+    item.insertBefore(layer,item.lastChild);
+    const range=document.createElement('input');
+    range.type='range';range.value=split;
+    range.setAttribute('aria-label','왼쪽 사진 표시 비율');
+    range.oninput=()=>{split=range.value;item.style.setProperty('--split',split+'%')};
+    range.oninput();
+    item.append(node('span',captions[1],'badge end'),node('div','','axis'),range);
+  }else{
+    if(active!=='second')pane(0);
+    if(both&&active!=='first')pane(1);
+  }
+  stage.style.setProperty('--n',stage.childElementCount);
+  stage.style.setProperty('--gap',(stage.childElementCount-1)*6+'px');
+  $('summary').textContent=[p.name,$('scene').selectedOptions[0].text,tab==='debug'?'디버그':$('view').selectedOptions[0].text].join('　·　');
+  $('originals').replaceChildren('원본 확대',...files.map((url,i)=>link(url,captions[i]+' ↗')));
+  if(p.ref)$('originals').append(link(p.ref,'원화 ↗'));
+  $('help').textContent=active==='wipe'?'선을 좌우로 밀어 비교하세요. 나란히 보기에서 확대한 위치는 그대로 유지됩니다.':'사진을 확대하고 끌면 같은 위치를 비교할 수 있습니다. 원화는 정면만 표시하며 원본은 아래에서 열립니다.';
+  transform();
+}
+function fit(){zoom=1;x=y=.5;focus=''}
+// 정면의 볼 높이를 기준으로 같은 부위에 가장 가까운 구도를 고른다.
+// 세로 이동량은 Capture.csx의 카메라 거리와 세로 시야각 22도에 맞춘다.
+const targets={
+  '눈과 볼':['eye',-.038,2.5], '코와 입술':['lip',.055,3.2],
+  '턱과 목':['neck',.205,3.1], '쇄골과 어깨':['collar',.415,2.25]
+};
+const cameras={face:[1.04,0],eye:[.59,.016],lip:[.44,-.025],neck:[.78,-.106],collar:[1.68,-.219]};
+function focusPart(){
+  const [preferred,dy,magnification]=targets[focus];
+  let camera='face';
+  if(tab==='compare'){
+    const shots=photos[id][scene];
+    camera=shots[preferred]?preferred:shots.face?'face':view;
+    if(camera!==view){
+      view=camera;
+      $('view').value=camera;
+    }
+  }
+  const [distance,offset]=cameras[camera]||cameras.face;
+  x=.5;
+  y=.5+((people[id].cheek+dy-.5)*1.04+offset/(2*Math.tan(11*Math.PI/180)))/distance;
+  zoom=Math.max(1.35,magnification*distance/1.04);
+}
+function transform(){
+  const limit=v=>Math.max(.5/zoom,Math.min(1-.5/zoom,v));
+  x=limit(x);y=limit(y);
+  $('factor').textContent=Math.round(zoom*100)+'%';
+  $('stage').style.setProperty('--transform','translate('+(50-100*x*zoom)+'%,'+(50-100*y*zoom)+'%) scale('+zoom+')');
+  document.querySelectorAll('.shot').forEach(item=>item.classList.toggle('zoom',zoom>1));
+  $('focus').replaceChildren(...keys(targets).map(name=>button(name,focus===name,()=>{
+    if(focus===name){fit();transform();return}
+    focus=name;render();
+  })));
+}
+function pan(event){
+  if(zoom<=1||event.button!==0||event.currentTarget.classList.contains('wipe'))return;
+  const pane=event.currentTarget;
+  pane.setPointerCapture(event.pointerId);
+  const u=x,v=y;
+  pane.onpointermove=e=>{
+    x=u-(e.clientX-event.clientX)/(pane.clientWidth*zoom);
+    y=v-(e.clientY-event.clientY)/(pane.clientHeight*zoom);
+    focus='';transform();
+  };
+  pane.onlostpointercapture=()=>{pane.onpointermove=null};
+}
+$('less').onclick=()=>{zoom=Math.max(1,zoom-.5);focus='';transform()};
+$('more').onclick=()=>{zoom=Math.min(8,zoom+.5);focus='';transform()};
+$('reset').onclick=()=>{fit();transform()};
+$('scene').onchange=e=>{scene=e.target.value;render()};
+$('view').onchange=e=>{view=e.target.value;fit();render()};
+$('left').onchange=e=>{left=e.target.value;render()};
+$('right').onchange=e=>{right=e.target.value;render()};
+$('films').onchange=e=>{film=e.target.value;render()};
+$('speed').onchange=e=>{$('movie').playbackRate=Number(e.target.value)};
+for(const [key,dt] of [['prev',-1/30],['next',1/30]])$(key).onclick=()=>{
+  const v=$('movie');
+  if(!Number.isFinite(v.duration))return;
+  v.pause();
+  v.currentTime=Math.max(0,Math.min(v.duration,v.currentTime+dt));
+};
+$('movie').onloadedmetadata=e=>{
+  const v=e.target;
+  $('meta').textContent=v.videoWidth+' × '+v.videoHeight+'  ·  '+v.duration.toFixed(2)+'초';
+};
+$('movie').onerror=()=>{$('meta').textContent='브라우저에서 재생할 수 없습니다. 영상 원본 링크를 확인하세요.'};
+render();
+</script>
+</html>

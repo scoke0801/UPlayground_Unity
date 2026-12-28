@@ -18,6 +18,7 @@ Shader "UPlayground/Character/CharacterToon"
   _InkTint("선 채색",Color)=(0.55,0.39,0.51,1)
   _InkWidth("안쪽 선 폭",Range(0,2))=1
   _HairWeight("모발 방향광 강도",Range(0,1))=0
+  [Enum(Off,0,Fabric,1,Hair,2,Eye,3)] _PlayerResponse("플레이어 저조도 반응",Float)=0
   _Gloss("광택 강도",Range(0,1))=0.05
   _GelFlow("젤 표면 물결 강도",Range(0,1))=0
   _GelFinish("젤 반사 강도",Range(0,1))=1
@@ -75,6 +76,7 @@ Shader "UPlayground/Character/CharacterToon"
   HLSLINCLUDE
   #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
   #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
+  #include "PlayerLowLight.hlsl"
   TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
   TEXTURE2D(_FaceMap); SAMPLER(sampler_FaceMap);
   TEXTURE2D(_FringeOcclusion); SAMPLER(sampler_FringeOcclusion);
@@ -94,6 +96,7 @@ Shader "UPlayground/Character/CharacterToon"
    float _GelFlow, _GelFinish, _GelCore;
    float4 _BaseMap_ST, _BaseColor, _Shade, _HeadForward, _HeadRight;
    float _FaceWeight, _HairWeight, _Gloss, _Power, _Cutoff, _Cull, _SrcBlend, _DstBlend, _ZWrite;
+   float _PlayerResponse;
    float4 _RimTint;
    float4 _ActorDissolve, _ActorDissolveEdgeColor;
    float _UseActorDissolve;
@@ -364,6 +367,12 @@ Shader "UPlayground/Character/CharacterToon"
     #if defined(_CHARACTER_MONSTER_SURFACE)
      color+=SAMPLE_TEXTURE2D(_MonsterEmissionMap,sampler_BaseMap,i.uv).rgb*_MonsterEmissionColor.rgb;
     #endif
+    UNITY_BRANCH if (_PlayerResponse>0)
+    {
+     half dim=PlayerDim(key.color*key.distanceAttenuation,indirect);
+     color=_PlayerResponse==3 ? PlayerEye(color,c.rgb,dim)
+         : PlayerFabric(color,c.rgb,dim,dot(n,PlayerKeyDirection(l)),abs(dot(n,view)),_PlayerResponse==2?1:0);
+    }
     color+=dissolveEdge*_ActorDissolveEdgeColor.rgb;
     return half4(MixFog(color,i.fog),c.a);
    }

@@ -1,0 +1,22 @@
+    if(_SkinReview>0){
+        half3 pick=color;
+        if(_SkinReview==1)pick=SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb;
+        if(_SkinReview==2)pick=albedo;
+        if(_SkinReview==3)pick=.5+.5*n;
+        if(_SkinReview==4)pick=i.pigment.rgb;
+        if(_SkinReview==5)pick=skin.xxx;
+        if(_SkinReview==6)pick=faceWeight.xxx;
+        if(_SkinReview==7)pick=blush.xxx;
+        if(_SkinReview==8)pick=half3(joinWeight,neck,0);
+        if(_SkinReview==9)pick=max(0,faceLight).xxx;
+        if(_SkinReview==10)pick=sun;
+        if(_SkinReview==11)pick=sh;
+        if(_SkinReview==12)pick=cast.xxx;
+        if(_SkinReview==13)pick=fill;
+        if(_SkinReview==14)pick=(rim*10).xxx;
+        if(_SkinReview==15)pick=dim.xxx;
+        if(_SkinReview==16)pick=flush.xxx;
+        if(_SkinReview==17)pick=(gloss*10).xxx;
+        if(_SkinReview==18)pick=contact.xxx;
+        return half4(pick,1);
+    }

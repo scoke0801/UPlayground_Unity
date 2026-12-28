@@ -15,9 +15,18 @@ namespace UPlayGround.Components
             public Renderer cover;
         }
 
+        [System.Serializable]
+        private struct Fit
+        {
+            public Renderer cover;
+            public string blendShape;
+        }
+
         [SerializeField] private Renderer _outfit;
         [SerializeField] private Renderer[] _wornSkin;
         [SerializeField] private Region[] _regions;
+        [SerializeField] private SkinnedMeshRenderer _fitBody;
+        [SerializeField] private Fit[] _fits;
 
         private void OnEnable()
         {
@@ -51,15 +60,53 @@ namespace UPlayGround.Components
                 foreach (var part in _wornSkin)
                     SetHidden(part, showBody);
 
-            if (_regions == null)
+            if (_regions != null)
+            {
+                foreach (var region in _regions)
+                {
+                    bool visible = region.cover ? !IsCovered(region.cover, showBody) : showBody;
+                    SetHidden(region.skin, !active || !visible);
+                }
+            }
+
+            if (!active || !_fitBody || _fits == null)
                 return;
 
-            foreach (var region in _regions)
+            var mesh = _fitBody.sharedMesh;
+            if (!mesh)
+                return;
+
+            // 옷이 사라져도 해당 부위만 원형으로 돌린다. 표정과 관절 보정은 건드리지 않는다.
+            foreach (var fit in _fits)
             {
-                // 하의나 장화만 벗은 경우에도 그 부위의 피부를 드러낸다.
-                bool visible = region.cover ? !IsVisible(region.cover) : showBody;
-                SetHidden(region.skin, !active || !visible);
+                if (string.IsNullOrEmpty(fit.blendShape))
+                    continue;
+                int index = mesh.GetBlendShapeIndex(fit.blendShape);
+                if (index < 0)
+                    continue;
+
+                float weight = IsCovered(fit.cover, showBody) ? 100f : 0f;
+                if (_fitBody.GetBlendShapeWeight(index) != weight)
+                    _fitBody.SetBlendShapeWeight(index, weight);
             }
+        }
+
+        private bool IsCovered(Renderer cover, bool showBody)
+        {
+            // 겉옷을 따라 숨는 소매는 벗은 것으로 보고 카메라 가림은 제외한다.
+            return IsVisible(cover) && !(showBody && IsWornPart(cover));
+        }
+
+        private bool IsWornPart(Renderer cover)
+        {
+            if (_wornSkin == null)
+                return false;
+
+            foreach (var part in _wornSkin)
+                if (part == cover)
+                    return true;
+
+            return false;
         }
 
         private static void SetHidden(Renderer part, bool hidden)

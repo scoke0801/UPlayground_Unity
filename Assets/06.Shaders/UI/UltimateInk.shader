@@ -41,7 +41,7 @@ Shader "UPlayGround/UI/UltimateInk"
                 float x = abs(i.uv.x * 2 - 1);
                 float y = i.uv.y;
                 half stroke = tex2D(_MainTex, float2(.5 + .5*x, .37 + .26*y)).a;
-                half edge = 1 - smoothstep(.42, 1, x);
+                half edge = 1 - smoothstep(.62, 1, x);
                 // 양쪽으로 번지는 물빛을 한 주기씩 반복한다. 모션 축소 시 중간 밝기로 고정한다.
                 float phase = 6.2831853 * (_Time.y * _Speed - .62*x);
                 half wave = .5 + .5*cos(phase)*i.color.r;
@@ -50,6 +50,10 @@ Shader "UPlayGround/UI/UltimateInk"
                 half inkBand = 1 - smoothstep(0, .065, abs(y - .18 - .026*sin(8*x)));
                 half glow = sides * wash * (.24 + .70*wave) + inkBand * (.32 + .64*wave);
                 half3 tint = lerp(_Ink.rgb, _Light.rgb, saturate(glow * _Light.a));
+                // 아래쪽 붓선을 따라 번지는 금빛. 모션 축소 시 밝기를 고정한다.
+                half thread = 1 - smoothstep(.004, .024, abs(y - .212 - .012*sin(8*x)));
+                half gleam = wave * wave * wave;
+                tint = lerp(tint, half3(1, .73, .32), thread * (.14 + .35*gleam));
                 return half4(tint, stroke*edge*_Ink.a*i.color.a);
             }
             ENDCG

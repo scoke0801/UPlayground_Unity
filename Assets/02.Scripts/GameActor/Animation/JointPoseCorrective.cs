@@ -4,7 +4,7 @@ using UnityEngine.Rendering;
 
 namespace UPlayGround.Animation
 {
-    /// <summary>두 본 사이의 회전에 가까운 자세를 찾아 해당 메시의 보정 키만 혼합한다.</summary>
+    /// <summary>IK 이후의 관절 자세에 맞춰 해당 메시의 보정 키와 스킨 전용 본을 갱신한다.</summary>
     [DisallowMultipleComponent]
     [DefaultExecutionOrder(510)]
     public sealed class JointPoseCorrective : MonoBehaviour
@@ -172,9 +172,41 @@ namespace UPlayGround.Animation
             }
         }
 
+        /// <summary>관절의 원래 폭을 복원하면서 다음 관절을 향해 스킨의 방향을 맞춘다.</summary>
+        [System.Serializable]
+        private struct SkinPivot
+        {
+            public Transform helper;
+            public Transform anchor;
+            public Transform end;
+
+            public void Apply()
+            {
+                if (!helper) return;
+                // 보조 본은 위치와 회전이 초기화된 직계 자식이다. 이전 프레임의 보정을 누적하지 않는다.
+                var source = helper.parent;
+                if (!source || !anchor || !end)
+                {
+                    Reset();
+                    return;
+                }
+
+                Vector3 origin = anchor.position;
+                Vector3 tip = end.position;
+                Quaternion turn = Quaternion.FromToRotation(tip - source.position, tip - origin);
+                helper.SetPositionAndRotation(origin, turn * source.rotation);
+            }
+
+            public void Reset()
+            {
+                if (helper) helper.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            }
+        }
+
         [SerializeField] private SkinnedMeshRenderer _body;
         [SerializeField] private Joint[] _joints;
         [SerializeField] private Limb[] _limbs;
+        [SerializeField] private SkinPivot[] _skinPivots;
         private Mesh _mesh;
 
         private void OnEnable()
@@ -192,9 +224,13 @@ namespace UPlayGround.Animation
         /// <summary>렌더링 직전이나 프리뷰 베이크 직전에 현재 자세의 보정을 갱신한다.</summary>
         public void RefreshPose()
         {
-            if (!_body || _joints == null) return;
+            if (!_body) return;
             Mesh mesh = _body.sharedMesh;
             if (!mesh) return;
+            // 무기 파지가 제약 계산 이후에도 팔을 돌리므로 그리기 직전의 자세를 사용한다.
+            if (_skinPivots != null)
+                foreach (var pivot in _skinPivots) pivot.Apply();
+            if (_joints == null) return;
             if (_mesh != mesh)
             {
                 _mesh = mesh;
@@ -210,6 +246,8 @@ namespace UPlayGround.Animation
         private void OnDisable()
         {
             RenderPipelineManager.beginContextRendering -= BeforeRender;
+            if (_skinPivots != null)
+                foreach (var pivot in _skinPivots) pivot.Reset();
             if (_limbs != null)
                 foreach (var limb in _limbs) limb.Reset();
             if (!_body || !_mesh || _mesh != _body.sharedMesh || _joints == null) return;

@@ -21,7 +21,7 @@ P09Builder에서 Tripo로 교체 얼굴을 만들거나 목 접합·피부톤·�
 
 ## Tripo 플레이어블 캐릭터의 삼각형 수
 
-기본 착장 한 벌을 입은 캐릭터 한 명의 **헤어·얼굴·신체·의상·장식 합계 15만 삼각형 전후**를 목표로 한다. 고해상도 편집 원본을 보존하고, 착용 시 가려지는 면과 안감부터 정리한다. 얼굴 표정, 헤어 실루엣, 관절 변형과 의상 경계가 유지되는지 비교한다.
+기본 착장 한 벌을 입은 캐릭터 한 명의 **헤어·얼굴·신체·의상·장식 합계 15만 삼각형 전후**를 목표로 한다. 고해상도 편집 원본과 옷 아래 신체를 보존하고, 의상 내부 중복 면과 안감부터 검토한다. 얼굴 표정, 헤어 실루엣, 관절 변형과 의상 경계가 유지되는지 비교한다.
 
 저장한 Unity 프리팹을 다시 열어 동시에 표시되는 MeshRenderer와 SkinnedMeshRenderer의 삼각형을 모든 서브메시에 걸쳐 합산한다. 같은 메시를 양쪽에 착용하면 두 번 세고, 비활성 교체 파츠는 제외한다. 부위별 수와 총합을 기록한다. 거리별 LOD와 Unity Generate Mesh LODs, LODGroup은 사용하지 않는다.
 
@@ -44,7 +44,7 @@ Astra로 단순 소품은 바로 생성해도 된다. 움직이는 신규 캐릭
 1. **T포즈 몸체**에 뼈대를 맞추고 스킨 가중치를 설정한다. 팔 들기·팔꿈치 굽히기·쪼그리기·몸통 비틀기를 연속 재생한다. 관절이 꺼지거나 피부가 따라오지 않으면 본 위치·면 흐름·가중치를 고치고 같은 동작을 다시 본다.
 2. **두상과 헤어**는 몸체 동작을 확인한 뒤 각각 따로 생성한다. 두상을 목에 맞추고 헤어를 두상에 얹는다. 고개를 돌리고 숙일 때 목 경계가 벌어지거나 모발이 두피에서 뜨지 않는지 확인한다.
 3. 착의 순서는 **맨몸 → 속옷 → 의상 한 겹 이상 → 필요 시 장비**다. 먼저 맨몸에 [캐릭터별 속옷](references/production.md#캐릭터별-속옷-제작)을 맞춘다. 원화에 어울리는 속옷 단독 시안을 ImageGen으로 만들고 Tripo로 모델을 생성해 같은 리그에 연결한다.
-4. [의상 구조와 겹 순서](references/production.md#의상-구조와-겹-순서)를 부위별로 정하고 안쪽부터 한 겹씩 맞춘다. 의상 수와 순서는 복식에 따라 달라진다. 한 겹을 추가하거나 교체할 때마다 [레이어별 착탈 검수](references/production.md#레이어별-착탈-검수)를 수행한다. 의상만 모두 벗기면 속옷이, 속옷까지 벗기면 온전한 맨몸이 복원되어야 한다.
+4. [의상 구조와 겹 순서](references/production.md#의상-구조와-겹-순서)를 부위별로 정한다. [원형 몸체에 의상 맞추기](../uplayground-outfit-fitting/SKILL.md)에 따라 몸체를 계속 유지하면서 안쪽부터 옷의 형태와 가중치를 맞춘다. 한 겹을 추가하거나 교체할 때마다 [레이어별 착탈 검수](references/production.md#레이어별-착탈-검수)와 착의 상태의 외형 검사를 따로 수행한다.
 
 ## 제작 단계 선택
 
@@ -69,9 +69,10 @@ Astra로 단순 소품은 바로 생성해도 된다. 움직이는 신규 캐릭
 
 | 캐릭터 | 상태 문서 | 편집 원본 (`ArtSource/`) | Unity 기준 (`Assets/08.Models/Characters/`) | 함께 보존할 것 |
 |---|---|---|---|---|
-| 청운 · 환도 | [hwando-swordsman](../../../docs/work-status/hwando-swordsman.md) | `Cheongun/12_tips/Canonical/`과 `Cheongun/12_tips/tips.py`. 리깅 원본 `Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend` | `Runtime/Player/Cheongun/PlayerModel_Cheongun.prefab` | `CheongunRig.asset`과 Look14·15·26의 사용 부품. 이전 재질·메타와 착의 외형 정본 07 |
+| 야월 · 도끼 | [yawol](../../../docs/work-status/yawol.md) | `Danya/Yawol/09_drape/Yawol_Drape.blend` | `Production/Player/Yawol/PlayerModel_Yawol.prefab` | `Runtime/Player/Yawol/Model/`의 원본 FBX, `AsterBody_Fit.asset`, 의상 5개 `*_Drape.asset` |
+| 청운 · 환도 | [hwando-swordsman](../../../docs/work-status/hwando-swordsman.md) | 의상 `ArtSource/Cheongun/Equipment/Cloud_B_05/`의 `Fit150/`과 `Shoulder/`. 머리 `Cheongun/12_tips/Canonical/`과 `Cheongun/12_tips/tips.py`. 리깅 원본 `Characters/HwandoSwordsman/Modular/02_blender/Hwando_Rig12.blend` | `Runtime/Player/Cheongun/PlayerModel_Cheongun.prefab` | `CheongunRig.asset`, `HD/`, `B05/`와 공유 몸체·무기 부품. 착탈 시 표시 삼각형 최대 149,564개 |
 | 금희 · 검방패 | [kingfisher-guard](../../../docs/work-status/kingfisher-guard.md) | `Geumhwi/10_player/Geumhwi.blend` | `Runtime/Player/Geumhwi/Model/PlayerModel_Geumhwi.prefab` | `Geumhwi/09_wardrobe/Geumhwi_HairHD.blend`, Astera 공용 몸체와 `Geumhwi/02_blender/player_*.py` |
-| 월영 · 쌍단검 | [twin-daggers](../../../docs/work-status/twin-daggers.md) | `TwinDaggers/Modular/02_blender/Humanoid/T14/TwinDaggers_T14.blend`와 `Canonical/`. 외형은 `TwinDaggers_A_Lite07.blend` | [실제 플레이어](../../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab) | FBX만으로는 복원되지 않는다. `Outfit_Hem.asset` 필요 |
+| 월영 · 쌍단검 | [twin-daggers](../../../docs/work-status/twin-daggers.md) | `Woryeong/12_expression/Woryeong_Expression.blend`와 `face.py`, 입력 `11_gaze/Woryeong_Gaze.blend`와 `12_expression/Source/` | [실제 플레이어](../../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab) · `Runtime/Player/Woryeong/` | `Rig_IB_*.asset`, 얼굴·헤어 채색 데이터, 재질, 메타와 `UnityRig/`을 함께 보존. 11 얼굴을 입력으로 `12_expression/apply.csx`로 갱신 |
 | 단홍 · 창 | [red-lancer](../../../docs/work-status/red-lancer.md) | `RedLancer/Modular/02_blender/RedLancer_Palm23.blend`. 착의 `Adult_TPose_r18.blend`, 몸체 `Adult_Base_TPose_r08.blend` | `Runtime/Player/Danhong/PlayerModel_Danhong.prefab` | 부모 `PlayerModel_RedLancer.prefab`(Sash21), Sash22·Palm23 |
 | 설화 · 대검 | [seolhwa](../../../docs/work-status/seolhwa.md) | 외형 승인, 플레이어 연결 전 | `Runtime/Player/Seolhwa/PlayerModel_Seolhwa.prefab` | 대검 장착 정본은 `Production/Player/Seolhwa/Greatsword/Seolhwa_Greatsword.prefab` |
 | 봄 · 지팡이 | [star-mage](../../../docs/work-status/star-mage.md) | `StarMage/02_blender/StarMage_Silk_Humanoid.blend`(몸체·리깅만) | `Runtime/Player/Bom/PlayerModel_Bom.prefab` | 한복 메시, 손목 재질, 치마 물리는 Unity 쪽이 원본 |

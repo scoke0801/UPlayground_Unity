@@ -82,7 +82,35 @@ model = read(base)
 field(model, "m_Avatar", guid(h / "Sway25_Humanoid.fbx"))
 field(model, "m_Mesh", guid(rear))
 field(read(models / "Sway25/Humanoid/PlayerModel_BlackPlum25_Tall.prefab"), "m_Mesh", guid(shared))
-check(model.count("::MagicaCloth2.MagicaCloth\n") == 5, "MagicaCloth 5개")
+# 물리 구성과 저고리 보정의 실제 참조를 검사한다. 본 이름만 남은 경우도 검출한다.
+blocks = dict(re.findall(r"^--- !u!\d+ &(\d+)\n(.*?)(?=^--- !u!|\Z)", model, re.M | re.S))
+
+
+def ref(block, key):
+    match = re.search(rf"\b{key}: \{{fileID: (\d+)\}}", block)
+    return match[1] if match else ""
+
+
+def object_name(block):
+    name = re.search(r"^  m_Name: (.+)$", blocks.get(ref(block, "m_GameObject"), ""), re.M)
+    return name[1] if name else ""
+
+
+cloth = [object_name(b) for b in blocks.values() if "::MagicaCloth2.MagicaCloth\n" in b]
+check(sorted(cloth) == ["MC2_Bust", "MC2_Hair", "MC2_Locks", "MC2_Pendant", "MC2_Ribbon", "MC2_Skirt"],
+      "묵화 물리 6종")
+coat_id = next((i for i, b in blocks.items() if b.startswith("SkinnedMeshRenderer:") and object_name(b) == "outfit"), "")
+coat = blocks.get(coat_id, "")
+fit = next((b for b in blocks.values() if "::UPlayGround.Animation.JointPoseCorrective\n" in b
+            and ref(b, "_body") == coat_id), "")
+entries = re.findall(r"^  - helper: .+\n    anchor: .+\n    end: .+$", fit, re.M)
+check(coat_id and len(entries) == 2, "저고리 어깨 보정 2개")
+for side in ("Left", "Right"):
+    entry = next((e for e in entries if object_name(blocks.get(ref(e, "helper"), "")) == "Sleeve_" + side), "")
+    helper = ref(entry, "helper")
+    check(helper and f"  - {{fileID: {helper}}}\n" in coat
+          and object_name(blocks.get(ref(entry, "anchor"), "")) == "SleevePivot_" + side
+          and object_name(blocks.get(ref(entry, "end"), "")) == side + "LowerArm", side + " 소매 연결")
 mesh = read(rear)
 check(re.findall(r"^ +indexCount: (\d+)", mesh, re.M) == ["65751"], "뒷머리 인덱스")
 check("m_VertexCount: 17524\n" in mesh, "뒷머리 정점")
@@ -109,7 +137,7 @@ nodes = re.findall(r"- nodeId: (.+)", read(tree), re.M)
 check(nodes and len(set(nodes)) == len(nodes) and all(n.startswith("BlackPlum.") for n in nodes),
       "전용 노드 ID")
 head = guid(icons / "Player_Mukhwa_SmallIcon.png")
-field(d, "ultimateFaceSprite", head)
+field(d, "ultimateFaceSprite", guid(Path("Assets/04.Images/SkillCutIn/CutIn_Mukhwa.png")))
 rows = re.findall(r"^  - type: 14\n(.*?)(?=^  - type: |\Z)", read(party / "PartyMemberData.asset"), re.M | re.S)
 check(len(rows) == 1, "파티 14")
 row = "".join(rows)

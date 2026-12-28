@@ -1,0 +1,4 @@
+interface:
+  display_name: "캐릭터 조형과 시각 검증"
+  short_description: "Blender에서 원화와 다각도 외형을 비교하고 국소 조형과 복원을 검증합니다"
+  default_prompt: "$blender-character-refinement 원화처럼 더 예쁘게 개선해줘"

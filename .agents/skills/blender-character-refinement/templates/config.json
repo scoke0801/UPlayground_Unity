@@ -1,0 +1,68 @@
+{
+  "center": [
+    0,
+    0,
+    1.55
+  ],
+  "front": [
+    0,
+    -1,
+    0
+  ],
+  "span": 0.32,
+  "distance": 1.5,
+  "fov": 15,
+  "projection": "ORTHO",
+  "level": "quick",
+  "resolution": {
+    "quick": 512,
+    "standard": 1024,
+    "full": 2048
+  },
+  "passes": [],
+  "extraAngles": [],
+  "expressions": {},
+  "objects": [],
+  "regions": {
+    "Face": [],
+    "Eye_L": [],
+    "Eye_R": [],
+    "Eyebrow": [],
+    "Eyelash": [],
+    "Iris": [],
+    "Mouth": [],
+    "Ear": [],
+    "Hair_Front": [],
+    "Hair_Side": [],
+    "Hair_Back": [],
+    "Hair_Accessory": [],
+    "Body": [],
+    "Costume": [],
+    "Accessory": []
+  },
+  "masks": [],
+  "landmarks": {},
+  "tolerance": 0.00001,
+  "gpu": false,
+  "samples": 2,
+  "budget": {
+    "iterations": 8,
+    "stall": 3,
+    "candidates": 4,
+    "seconds": 14400,
+    "renders": 600
+  },
+  "weights": {
+    "정체성": 20,
+    "정면": 10,
+    "사선": 20,
+    "측면": 15,
+    "눈과 표정": 10,
+    "곡면과 깊이": 10,
+    "헤어": 10,
+    "메시": 5
+  },
+  "mcp": "Unverified",
+  "protected": {},
+  "border": null
+}

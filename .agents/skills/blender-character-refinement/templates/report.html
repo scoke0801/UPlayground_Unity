@@ -1,0 +1,43 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>조형 비교 기록</title>
+<style>
+body{background:#10141c;color:#edf1fa;font:16px/1.6 system-ui;margin:3vw auto;padding:0 4vw;max-width:1300px}
+h1,h2{letter-spacing:-.04em}small,summary,label{color:#89dfcf}select,input{background:#243040;color:white;padding:9px;border:0;border-radius:6px;accent-color:#70dbc7}
+section,nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center}figure{margin:0;flex:1 1 380px;min-width:200px}
+img{width:100%;display:block}#stage{position:relative;max-width:760px;margin:20px auto;background:#212933}
+#after{position:absolute;inset:0}nav{padding:12px;background:#18202d}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#18202d;padding:16px}
+a{color:inherit}summary{cursor:pointer}meter{width:35%}article{padding:10px 0;border-bottom:1px solid #354056}
+</style>
+<small>캐릭터 연구실　 /　 BLENDER　 ·　 툰은 근사 프리뷰</small>
+<h1 id="name"></h1><p id="status"></p><details><summary>정체성 프로필과 촬영 근거</summary><pre id="profile"></pre></details>
+<section id="refs"></section>
+<h2>같은 시점에서 비교</h2>
+<nav><label>이전 <select id="prev"></select></label><label>후보 <select id="cur"></select></label><label>시점 <select id="angle"></select></label><label>패스 <select id="mode"></select></label></nav>
+<div id="stage"><img id="before"><img id="after"></div>
+<section><label>경계 <input type="range" id="cut" value="50"></label><label>후보 불투명도 <input type="range" id="alpha" value="100"></label></section>
+<h2>검토 기록</h2><div id="history"></div>
+<details><summary>선택한 버전의 정성 평가</summary><pre id="notes"></pre></details>
+<details><summary>측정값과 오차</summary><pre id="metrics"></pre></details>
+<h2>다각도 · 윤곽 · 랜드마크 · 확대</h2><section id="gallery"></section>
+<script>
+const data=__DATA__, V=data.versions, keys=Object.keys(V), $=id=>document.getElementById(id);
+function show(id,x){$(id).textContent=typeof x==='string'?x:JSON.stringify(x,null,2)}
+function list(id,arr,v){$(id).replaceChildren(...arr.map(x=>new Option(x,x)));if(arr.includes(v))$(id).value=v}
+function pic(id,src,text){let f=document.createElement('figure'),a=document.createElement('a'),im=new Image();im.loading='lazy';im.src=src;a.href=src;a.append(im);f.append(a,text);$(id).append(f)}
+show('name',data.profile.name);show('profile',data.profile);
+show('status',[data.state.status,'현재 '+data.state.current,'최고 '+(data.state.best||'미선정'),'최종 채택 '+(data.state.last||'없음'),'사용자 승인 '+(data.state.user||'없음')].join('　·　'));
+for(const r of data.profile.references)pic('refs',r.file,r.priority+' '+r.view);
+list('prev',keys,'baseline');list('cur',keys,keys.filter(k=>/^\d+$/.test(k)).pop()||data.state.current);
+for(const k of keys){const v=V[k],row=document.createElement('article'),button=document.createElement('button');button.textContent=k;button.onclick=()=>{$('cur').value=k;update()};row.append(button,'　'+v.decision+'　'+(v.plan.target||'기준')+'　'+(v.review.reason||'검토 대기')+'　');
+if(v.score!=null){let bar=document.createElement('meter');bar.max=100;bar.value=v.score;row.append(bar,' '+v.score+'/100')}$('history').append(row)}
+function update(){
+const k=$('cur').value,v=V[k];if(!v)return;
+list('angle',v.shots.map(x=>x.name),$('angle').value||'+000_+00');list('mode',v.modes,$('mode').value||'toon');
+const path='/renders/'+$('angle').value+'_'+$('mode').value+'.png';
+$('before').src=$('prev').value+path;$('after').src=k+path;
+show('notes',v.review);show('metrics',{측정:v.metrics,버텍스:v.movement,복원:v.recovery});$('gallery').replaceChildren();
+for(const p of data.details)pic('gallery',p,p);for(const p of v.images)pic('gallery',k+'/comparisons/'+p,p)
+}
+function slide(){$('after').style.clipPath='inset(0 0 0 '+$('cut').value+'%)';$('after').style.opacity=$('alpha').value/100}
+document.querySelectorAll('select').forEach(x=>x.onchange=update);$('cut').oninput=$('alpha').oninput=slide;update();slide()
+</script></html>

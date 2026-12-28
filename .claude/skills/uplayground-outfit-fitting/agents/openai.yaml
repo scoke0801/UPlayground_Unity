@@ -1,0 +1,4 @@
+interface:
+  display_name: "원형 몸체에 의상 맞추기"
+  short_description: "Tripo 캐릭터의 몸을 유지하며 의상을 맞추고 착탈과 동작을 검수합니다"
+  default_prompt: "$uplayground-outfit-fitting으로 이 캐릭터의 몸체를 유지한 채 의상을 맞추고 착탈 전후와 동작 중 어깨선을 비교해 줘."

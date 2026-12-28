@@ -16,10 +16,11 @@ MonoBehaviour:
   modelAddress: Player/Model/Woryeong
   defaultWeaponType: 14
   startingEquipment: []
-  abilitySet: {fileID: 11400000, guid: 9633ede2f9b3f684284c143c4c924569, type: 2}
+  abilitySet: {fileID: 11400000, guid: eee95e7877e24de8a51e0d9e2ed74c8e, type: 2}
+  guardRules: {fileID: 11400000, guid: fc2516b8ccc14fbea3fac392d5f6c6a5, type: 2}
   abilityResourceRules: {fileID: 0}
   gaugeVisualProfile: {fileID: 11400000, guid: e3d86c3954f295c4bbb76e54f74fc069, type: 2}
-  ultimateFaceSprite: {fileID: 21300000, guid: 31373cd19e3e4bbfbb30a073ca7ef4ef, type: 3}
+  ultimateFaceSprite: {fileID: 21300000, guid: 597fb784651349bfb8344b74dc4895c0, type: 3}
   weightProfile: {fileID: 0}
   entryAttackRange: 0
   requireEntryAttackLineOfSight: 0

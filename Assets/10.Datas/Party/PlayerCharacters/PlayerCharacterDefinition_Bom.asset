@@ -16,10 +16,11 @@ MonoBehaviour:
   modelAddress: Player/Model/Bom
   defaultWeaponType: 4
   startingEquipment: []
-  abilitySet: {fileID: 11400000, guid: f868eb7d695a392469d3b72a3d6bf7be, type: 2}
+  abilitySet: {fileID: 11400000, guid: 2b6fba1a4ae64757a484eab1fa635c9e, type: 2}
+  guardRules: {fileID: 11400000, guid: 2ac74d602570461190a79c693bbfac30, type: 2}
   abilityResourceRules: {fileID: 0}
   gaugeVisualProfile: {fileID: 11400000, guid: 0f7fa265a738cb04ebc627c53c26cbd2, type: 2}
-  ultimateFaceSprite: {fileID: 21300000, guid: 12506d971a58424f8267b8acc64358d5, type: 3}
+  ultimateFaceSprite: {fileID: 21300000, guid: 567414910bf049a8b0068dee51d1f96e, type: 3}
   weightProfile: {fileID: 0}
   entryAttackRange: 0
   requireEntryAttackLineOfSight: 0

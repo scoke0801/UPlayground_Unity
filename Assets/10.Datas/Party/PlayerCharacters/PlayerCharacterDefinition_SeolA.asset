@@ -16,7 +16,8 @@ MonoBehaviour:
   modelAddress: Player/Model/SeolA
   defaultWeaponType: 5
   startingEquipment: []
-  abilitySet: {fileID: 11400000, guid: 9a3ef024f671d5c46b33becaa025c81e, type: 2}
+  abilitySet: {fileID: 11400000, guid: e1d2d545e2034e29add40a69d30d2960, type: 2}
+  guardRules: {fileID: 11400000, guid: 3fb2de4ab1c84ff2b104deb8498c9d70, type: 2}
   abilityResourceRules: {fileID: 0}
   gaugeVisualProfile: {fileID: 11400000, guid: 01ceb430b4a375e40b9808ad39c14432, type: 2}
   ultimateFaceSprite: {fileID: 21300000, guid: c97e4fe5f0b921544a73e13f0208b247, type: 3}

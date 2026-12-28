@@ -67,9 +67,18 @@ MonoBehaviour:
   - characterType: 18
     definitionAddress: Player/Definition/Danhong
     keepModelResident: 0
+  - characterType: 19
+    definitionAddress: Player/Definition/Yeohwa
+    keepModelResident: 0
   - characterType: 20
     definitionAddress: Player/Definition/Bom
     keepModelResident: 0
   - characterType: 21
     definitionAddress: Player/Definition/Eunseol
+    keepModelResident: 0
+  - characterType: 22
+    definitionAddress: Player/Definition/Seolhwa
+    keepModelResident: 0
+  - characterType: 23
+    definitionAddress: Player/Definition/Yawol
     keepModelResident: 0

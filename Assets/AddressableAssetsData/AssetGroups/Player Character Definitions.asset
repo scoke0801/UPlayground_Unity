@@ -25,6 +25,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 730f673e96ae487a8ea08c3d1fdab205
+    m_Address: Player/Definition/Seolhwa
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2be4b57627f84dc488fa1cff7b2216b7
+    m_Address: Player/Definition/Yawol
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 319d3c9c000ebe545b7fb7fbec49608a
     m_Address: Player/Definition/Reine
     m_ReadOnly: 0
@@ -107,6 +117,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ebc87fd03d51da2449bb8362285e799a
     m_Address: Player/Definition/Hwarin
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 7ef24d1cc17a42b5a42f556ee646a3e4
+    m_Address: Player/Definition/Yeohwa
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

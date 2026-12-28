@@ -1,0 +1,37 @@
+# 야월 · 의상 리깅과 편집용 프리팹
+
+## 현재 상태
+
+야월(ID 23)을 [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Yawol.prefab)와 [캐릭터 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Yawol.asset)로 등록했다. 양손도끼는 대검 전투 설정과 모션을 공유한다. 성장과 스킬 노드는 야월 전용이다. [Tripo 원화](../../ArtSource/Danya/00_reference/Yawol/Yawol.png)를 기준으로 [전신](../../Assets/04.Images/UI/Portrait/Player_Yawol_Full.png), [얼굴](../../Assets/04.Images/UI/Portrait/Player_Yawol_SmallIcon.png), [궁극기 컷인](../../Assets/04.Images/SkillCutIn/CutIn_Yawol.png)을 연결했다.
+
+RiverBasin4km 격리 새 게임에서 파티 치트로 야월 해금 후 동료 모델과 도끼 활성화, 스킨 렌더러 13개, 타격 판정 5개를 확인했다. 새 오류 0건으로 종료했다. 시작 선택과 스토리 합류 경로는 유지했다. 전투 조작감과 실제 컷인 연출은 사용자 테스트 대기다.
+
+### 편집용 모델
+
+[PlayerModel_Yawol.prefab](../../Assets/08.Models/Characters/Production/Player/Yawol/PlayerModel_Yawol.prefab)에 원래 몸의 크기와 어깨선을 유지한 채 저고리, 치마와 안감, 양쪽 장화를 맞췄다. 어깨선과 장화의 전후 비교는 [재생성 절차](#다시-생성할-때) 4번에 따라 다시 촬영할 수 있다. [현재 Blender 편집본](../../ArtSource/Danya/Yawol/09_drape/Yawol_Drape.blend)에 수정한 옷과 가중치를 저장했다. [이전 리깅 원본](../../ArtSource/Danya/Yawol/08_rig/Yawol_Rig.blend)과 [이전 착장 촬영본](../../ArtSource/Danya/Yawol/08_rig/review/index.html)도 보존했다. 편집본의 무기와 의상은 플레이용 Variant가 상속한다.
+
+- 기존 휴머노이드와 Animator 하나를 유지했다. [Yawol_Outfit.fbx](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Model/Yawol_Outfit.fbx)의 몸체와 의상은 공용 71본과 소매 4본, 치마 2본을 공유한다. 소매는 상체, 치마는 골반에 회전을 맞춘다. 장화는 종아리·발·발가락을 따른다. 의상과 도끼는 기존 공용 CharacterToon을 사용한다. 별도 천 물리는 설정하지 않았다.
+- [AsterBody_Fit.asset](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Model/AsterBody_Fit.asset)의 기존 어깨 가중치와 몸의 전체 면을 유지한다. 체형 조절 키 4개는 프리팹에서 모두 0이고 자동 연결을 비웠다. `ActorBodyLayer`는 치마와 안감의 표시만 연동한다. 몸체는 옷을 입고 벗을 때 같은 메시를 계속 표시한다. Blender 편집본에서는 의상용 체형 키를 제거하고 기존 보정 키 12개를 유지했다.
+- `Yawol_Outfit` 아래 5개 렌더러는 [모델 폴더](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Model/)의 `Yawol_*_Drape.asset`을 쓴다. 흰 깃의 겉면과 안쪽을 함께 내려 쇄골과 위팔을 따라가게 했다. 원래 발 모양을 수용하도록 장화 굽을 낮췄다. 기준 자세에서 깃 윗선의 좌우 각 13개 정점과 같은 원형 피부 사이의 평균 거리는 28.4mm에서 5.8mm로 줄었다. 사선에서 보면 흰 깃 양 끝의 짙은 경계가 남아 있다.
+- 오브젝트 표시와 렌더러 사용 여부를 각각 16조합씩 검사하고 전체 탈의와 재착의를 확인했다. 기준 자세에서 원본 FBX의 몸체 정점 47,301개와 비교한 최대 오차는 0.001mm 미만이다.
+- `RightHand/Yawol_Axe`의 AimConstraint는 `LeftHand/Yawol_Axe_Palm` 방향으로 자루를 맞춘다. 왼손은 양손 간격에 따라 자루 위에서 이동한다. 무기에 달린 `Yawol_Axe_LeftGrip`은 17cm 지점의 참고 위치다. 한 손으로 세워 든 사진에서는 미리보기 인스턴스의 양손 제약만 껐다.
+- 저장한 프리팹을 다시 읽어 스킨드 메시 13개와 도끼 1개, 총 319,310삼각형을 확인했다. 본 참조와 웨이트 합을 검사했고, 기준 자세 행렬의 최대 성분 오차는 0.000005292였다. 자동 LOD와 LODGroup은 꺼져 있다.
+- 대기·달리기·방어·일반 공격·강공격·앞 구르기에서 각 8개 자세를 수동 샘플링해 의상 5개 메시의 변형을 확인했다. 두 손 간격은 13.4~31.7cm였다. 사진에서는 에디터의 프레임 갱신 전 제약과 같은 회전을 직접 적용했다. 저장한 Blender 원본을 다시 열어 팔다리를 돌렸을 때 보조 본 6개의 기준축 오차가 0이었다.
+- 깃 가장자리의 26개 정점을 기준 자세와 대검 동작 40개 자세에서 추적했다. 일부 공격과 구르기에서 최근접 신체 삼각형의 법선 기준으로 안쪽에 놓인 표본이 1,066개 중 31개다. 피부가 접힌 곳과 다른 부위에 닿은 곳도 포함하므로 화면에서 보이는 관통 횟수와는 다르다. 빠른 동작에서 소매, 치맛단과 팔다리도 일부 교차한다. 미리보기에서는 보조 본 회전을 직접 적용했다. 실제 Play에서의 제약 평가와 미술 판정은 사용자 테스트 대기다.
+- 공용 카메라 디더 EditMode 10개와 야월 얼굴·거리장 밉맵 검사 2개가 통과했다. [얼굴 비교 화면](../../ArtSource/Danya/Yawol/06_unity/review/index.html)과 [턱 수정 전후](../../ArtSource/Danya/Yawol/05_facial/review/index.html)도 로컬에서 볼 수 있다.
+
+## 얼굴과 헤어
+
+- 얼굴과 몸체는 공용 `Player Skin`과 [Skin_Yawol.mat](../../Assets/10.Datas/Player/Skin/Skin_Yawol.mat)을 상속하는 재질을 쓴다. 얼굴은 기준 자세의 UV1·2와 머리 본 방향으로 4×4 거리장을 읽는다. 얼굴에만 명암 강도 1을 적용하고 표정 중복 시 나타나는 국소 반사와 투과광을 껐다. 안구, 머리카락, 장신구는 공용 `CharacterToon`을 쓴다.
+- 휴머노이드 리그, 눈 본 2개, 표정 36개, 몸체 보정 12개, 자동 깜빡임 참조를 확인했다. 턱 끝 하강은 화남 86%에서 9.39 mm에서 1.76 mm로 줄었고 입술 간격은 13.79 mm다. 최대 하강은 2.04 mm이며 중립 복귀 오차는 0.00 mm다.
+- [양쪽 귀와 옆머리 비교](../../ArtSource/Danya/Yawol/06_unity/review/index.html#hair)에서 같은 구도의 수정 전후와 앞뒤 사선을 볼 수 있다. 귀 안으로 튀어나오던 옆머리만 위와 뒤로 정돈했다. 편집본과 단독 헤어 GLB, Unity FBX에 반영했다. 고개를 돌리거나 숙이는 7개 자세에서 귓바퀴 바깥 영역과 머리카락의 교차가 없었고 저장된 프리팹의 양쪽 귀를 68°, 90°, 108°로 확인했다.
+
+## 다시 생성할 때
+
+1. 기존 편집용 프리팹에서 착장만 갱신할 때는 프로젝트 루트에서 Blender를 백그라운드로 실행해 [Yawol_Facial.blend](../../ArtSource/Danya/Yawol/05_facial/Yawol_Facial.blend)에 [rig.py](../../ArtSource/Danya/Yawol/08_rig/rig.py)를 적용한다.
+2. Unity MCP execute_code에서 [08_rig](../../ArtSource/Danya/Yawol/08_rig/)의 `import.csx`와 `assemble.csx`를 차례대로 실행한다. [청운·야월 어깨 보정 절차](hwando-swordsman.md#현재-상태)의 `install.csx`까지 적용한다. 이미 어깨를 보정한 야월에 옷만 다시 맞출 때는 아래 3번부터 진행한다.
+3. [09_drape](../../ArtSource/Danya/Yawol/09_drape/)의 `read.csx`로 원본 FBX 의상과 프리팹 몸체를 추출하고 프로젝트 루트에서 Blender 백그라운드로 `drape.py`를 실행한다. `08_rig/Yawol_Rig.blend`를 열어 `edit.py`를 실행하면 편집본이 생성된다. `collar.py`로 깃 표본을 측정한다. Unity에서 `09_drape/install.csx`로 의상 메시를 연결한다.
+4. [착탈 검사](../../ArtSource/BodyLayers/ShoulderFit/toggle.csx)와 `08_rig/verify.csx`, `08_rig/motions.csx`를 실행한다. `09_drape/preview.csx`로 비교 화면을 촬영하고 Python에서 `09_drape/review.py`로 묶는다. 임시 경로는 `output/YawolDrape`와 `output/YawolRig/shots`다.
+5. 얼굴과 몸체를 포함해 처음부터 재구성할 경우에만 [06_unity](../../ArtSource/Danya/Yawol/06_unity/)의 `export.py`, `import.csx`, `assemble.csx`로 먼저 기본 프리팹을 만든 뒤 위 착장 단계를 진행한다. 06_unity의 조립 스크립트만 실행하면 의상과 도끼가 빠진다.
+
+[이전 촬영본](../../ArtSource/Danya/Yawol/07_costume/index.html)은 [look.py](../../ArtSource/Danya/Yawol/07_costume/look.py)가 한 자세에 맞춰 만든 정적 비교 자료다.

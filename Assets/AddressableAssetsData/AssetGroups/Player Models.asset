@@ -21,11 +21,29 @@ MonoBehaviour:
     m_SerializedLabels:
     - PlayerModel.Hwarin
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4cc9c36edac443969daa7d6df383b3c1
+    m_Address: Player/Model/Yeohwa
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Yeohwa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 184f4db1ce8b24e469cef59b3870e614
     m_Address: Player/Model/Lili
     m_ReadOnly: 0
     m_SerializedLabels:
     - PlayerModel.Lili
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c26b352de80876e4687e4fb5415b6092
+    m_Address: Player/Model/Seolhwa
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Seolhwa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 45dba3dd8de4120489a339aa44026d3b
+    m_Address: Player/Model/Yawol
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - PlayerModel.Yawol
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 24b0815fe53422e4b983fad992e516c3
     m_Address: Player/Model/MyoRyeong

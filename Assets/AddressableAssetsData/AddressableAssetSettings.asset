@@ -119,6 +119,7 @@ MonoBehaviour:
     - ingame
     - PlayerModel.Raon
     - PlayerModel.Hwarin
+    - PlayerModel.Yeohwa
     - PlayerModel.Reine
     - PlayerModel.Lian
     - PlayerModel.SeolA
@@ -129,6 +130,8 @@ MonoBehaviour:
     - PlayerModel.MyoRyeong
     - PlayerModel.Myomyo
     - PlayerModel.Lili
+    - PlayerModel.Seolhwa
+    - PlayerModel.Yawol
     - PlayerModel.H09
     - PlayerModel.Arin
     - PlayerModel.Mukhwa

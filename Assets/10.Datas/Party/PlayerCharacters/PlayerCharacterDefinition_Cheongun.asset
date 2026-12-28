@@ -16,10 +16,11 @@ MonoBehaviour:
   modelAddress: Player/Model/Cheongun
   defaultWeaponType: 10
   startingEquipment: []
-  abilitySet: {fileID: 11400000, guid: 1adb2f3750ccdd740b54c1b5a1ffad90, type: 2}
+  abilitySet: {fileID: 11400000, guid: 2fc642b5e773438cb9fb9e54c3c871a7, type: 2}
+  guardRules: {fileID: 11400000, guid: a8163d7210aa458188b2aabf6a537561, type: 2}
   abilityResourceRules: {fileID: 0}
   gaugeVisualProfile: {fileID: 11400000, guid: 3c6144677f7e57d48aff2b89df361202, type: 2}
-  ultimateFaceSprite: {fileID: 21300000, guid: 47a1c7d0124b4a6095f58dabf85a7824, type: 3}
+  ultimateFaceSprite: {fileID: 21300000, guid: 751e9af480a044c98a27319f4744c6ff, type: 3}
   weightProfile: {fileID: 0}
   entryAttackRange: 0
   requireEntryAttackLineOfSight: 0

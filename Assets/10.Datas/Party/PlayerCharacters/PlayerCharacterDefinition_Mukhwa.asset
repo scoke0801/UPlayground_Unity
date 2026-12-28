@@ -19,7 +19,7 @@ MonoBehaviour:
   abilitySet: {fileID: 11400000, guid: 1adb2f3750ccdd740b54c1b5a1ffad90, type: 2}
   abilityResourceRules: {fileID: 0}
   gaugeVisualProfile: {fileID: 11400000, guid: 3c6144677f7e57d48aff2b89df361202, type: 2}
-  ultimateFaceSprite: {fileID: 21300000, guid: 72bdb7de9f7748cd84470038662a5793, type: 3}
+  ultimateFaceSprite: {fileID: 21300000, guid: 23f87dcad32f47799af500ca1ce88cb2, type: 3}
   weightProfile: {fileID: 0}
   entryAttackRange: 0
   requireEntryAttackLineOfSight: 0

@@ -16,10 +16,11 @@ MonoBehaviour:
   modelAddress: Player/Model/Danhong
   defaultWeaponType: 13
   startingEquipment: []
-  abilitySet: {fileID: 11400000, guid: 66a0b7d2839b1a44ab0337a5cff0360e, type: 2}
+  abilitySet: {fileID: 11400000, guid: 5adc31537bd04ad489ee1d062caccc01, type: 2}
+  guardRules: {fileID: 11400000, guid: 8157bfacdbab48d384fea5f8411a3361, type: 2}
   abilityResourceRules: {fileID: 0}
   gaugeVisualProfile: {fileID: 11400000, guid: db5577baab78f74488192fdd854230f9, type: 2}
-  ultimateFaceSprite: {fileID: 21300000, guid: 711b0ca6291a4f4aae634174d1ae274d, type: 3}
+  ultimateFaceSprite: {fileID: 21300000, guid: d09bc5284edf4443bc732bd91c238620, type: 3}
   weightProfile: {fileID: 0}
   entryAttackRange: 0
   requireEntryAttackLineOfSight: 0

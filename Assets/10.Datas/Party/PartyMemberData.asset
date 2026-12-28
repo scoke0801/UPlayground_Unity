@@ -16,6 +16,8 @@ MonoBehaviour:
   - type: 1
     fullBodySprite: {fileID: 21300000, guid: f8326ecf1d2063e4b9ae2cda269b9f95, type: 3}
     headSprite: {fileID: 21300000, guid: 794cc84e5cf20d64c833fa0c75675e9e, type: 3}
+    hudPortraitSize: 150
+    hudPortraitOffset: {x: 0, y: 14}
     weaponIcon: {fileID: 21300000, guid: 0a6c4a7571c841b4b88759bf66d54d95, type: 3}
     name: "\uB77C\uC628"
     weaponName: "\uCE74\uD0C0\uB098"
@@ -26,6 +28,8 @@ MonoBehaviour:
   - type: 2
     fullBodySprite: {fileID: 21300000, guid: 14c413fb56d43e74f8cb481ec701acad, type: 3}
     headSprite: {fileID: 21300000, guid: 1bdbb5857ecc96d479a1cd4d9637a065, type: 3}
+    hudPortraitSize: 158
+    hudPortraitOffset: {x: 2, y: 16}
     weaponIcon: {fileID: 21300000, guid: 5baa22294cd25e347927bf1d8d0c3d5d, type: 3}
     name: "\uD654\uB9B0"
     weaponName: "\uC30D\uB3C4\uB07C"
@@ -36,6 +40,8 @@ MonoBehaviour:
   - type: 3
     fullBodySprite: {fileID: 21300000, guid: 9638c2458a8c6a14baad18cce3772c5d, type: 3}
     headSprite: {fileID: 21300000, guid: 84e7e55ba594ac84487898b42e3c50d5, type: 3}
+    hudPortraitSize: 204
+    hudPortraitOffset: {x: -6, y: 36}
     weaponIcon: {fileID: 21300000, guid: 0c74ad81526c59e458d3facf9a1df996, type: 3}
     name: "\uB808\uC774\uB124"
     weaponName: "\uCC3D"
@@ -46,6 +52,8 @@ MonoBehaviour:
   - type: 4
     fullBodySprite: {fileID: 21300000, guid: e3ebdb68af1860748b09cb56c6984f29, type: 3}
     headSprite: {fileID: 21300000, guid: 9973d69136e704d49855c651f3bd2269, type: 3}
+    hudPortraitSize: 184
+    hudPortraitOffset: {x: 3, y: 26}
     weaponIcon: {fileID: 21300000, guid: 1c826161274b46e45b76cd5efe67ef8c, type: 3}
     name: "\uB9AC\uC548"
     weaponName: "\uCC44\uCC0D"
@@ -56,6 +64,8 @@ MonoBehaviour:
   - type: 5
     fullBodySprite: {fileID: 21300000, guid: 604975ba04d96d5498c9bcecee9eaca5, type: 3}
     headSprite: {fileID: 21300000, guid: 627ec7e4920eda348a93d23c90eeedee, type: 3}
+    hudPortraitSize: 174
+    hudPortraitOffset: {x: 0, y: -8}
     weaponIcon: {fileID: 21300000, guid: 698eb91ec076e4c41abe80267c7b0721, type: 3}
     name: "\uC124\uC544"
     weaponName: "\uD65C"
@@ -66,6 +76,8 @@ MonoBehaviour:
   - type: 6
     fullBodySprite: {fileID: 21300000, guid: 3427a3339e15e184681ef98ed613b973, type: 3}
     headSprite: {fileID: 21300000, guid: 69e61d78cd749ed4595ee45444c4824a, type: 3}
+    hudPortraitSize: 183
+    hudPortraitOffset: {x: 3, y: 14}
     weaponIcon: {fileID: 21300000, guid: cc03ad2620cff654e9de84a220b34512, type: 3}
     name: "\uC138\uB77C"
     weaponName: "\uB300\uAC80"
@@ -76,6 +88,8 @@ MonoBehaviour:
   - type: 7
     fullBodySprite: {fileID: 21300000, guid: 9a6d65b2c28611f43b5446e7f14b9517, type: 3}
     headSprite: {fileID: 21300000, guid: 455eb83dc60c1d14c9284ea7c58c6f8f, type: 3}
+    hudPortraitSize: 192
+    hudPortraitOffset: {x: 0, y: 18}
     weaponIcon: {fileID: 21300000, guid: 0a2e351e1f31dbb4192d55a687030d83, type: 3}
     name: "\uC5F0\uD654"
     weaponName: "\uC9C0\uD321\uC774"
@@ -86,6 +100,8 @@ MonoBehaviour:
   - type: 8
     fullBodySprite: {fileID: 21300000, guid: 46f71fc95b0d73e45a575a631ced387a, type: 3}
     headSprite: {fileID: 21300000, guid: 2bb3ef5108cd23f45926363273386675, type: 3}
+    hudPortraitSize: 190
+    hudPortraitOffset: {x: 2, y: 14}
     weaponIcon: {fileID: 21300000, guid: c637508c44e867f4bb84a47712c9513f, type: 3}
     name: "\uC720\uB77C"
     weaponName: "\uC30D\uAC80"
@@ -96,6 +112,8 @@ MonoBehaviour:
   - type: 9
     fullBodySprite: {fileID: 21300000, guid: 064e8985a63619843afed3cec4f21208, type: 3}
     headSprite: {fileID: 21300000, guid: f72b9cad2c3707a4ebbd7a5b0919eb12, type: 3}
+    hudPortraitSize: 200
+    hudPortraitOffset: {x: 2, y: 17}
     weaponIcon: {fileID: 21300000, guid: e7563b6c6328bc74caa61b8645e5e8f0, type: 3}
     name: "\uBB18\uB839"
     weaponName: "\uAC80\uACFC \uBC29\uD328"
@@ -106,6 +124,8 @@ MonoBehaviour:
   - type: 10
     fullBodySprite: {fileID: 21300000, guid: d8df18889cc6e694591232253b5711af, type: 3}
     headSprite: {fileID: 21300000, guid: 2018e3de6d6f0664fb6a2321f91f2e20, type: 3}
+    hudPortraitSize: 294
+    hudPortraitOffset: {x: -5, y: 76}
     weaponIcon: {fileID: 21300000, guid: 0a2e351e1f31dbb4192d55a687030d83, type: 3}
     name: "\uBB18\uBB18"
     weaponName: "\uC9C0\uD321\uC774"
@@ -116,6 +136,8 @@ MonoBehaviour:
   - type: 11
     fullBodySprite: {fileID: 21300000, guid: eb97b861cd075de4f88b60ba8f710baf, type: 3}
     headSprite: {fileID: 21300000, guid: dda91031f444b99468b9ed5e209e41b9, type: 3}
+    hudPortraitSize: 154
+    hudPortraitOffset: {x: 0, y: 14}
     weaponIcon: {fileID: 21300000, guid: cc03ad2620cff654e9de84a220b34512, type: 3}
     name: "\uB9B4\uB9AC"
     weaponName: "\uB300\uAC80"
@@ -126,6 +148,8 @@ MonoBehaviour:
   - type: 13
     fullBodySprite: {fileID: 21300000, guid: cf979ffab47a30f4491a9ff829a8b60d, type: 3}
     headSprite: {fileID: 21300000, guid: 53a7cfefade257049b722736348f2517, type: 3}
+    hudPortraitSize: 160
+    hudPortraitOffset: {x: 0, y: -2}
     weaponIcon: {fileID: 21300000, guid: 0a6c4a7571c841b4b88759bf66d54d95, type: 3}
     name: "\uC544\uB9B0"
     weaponName: "\uCE74\uD0C0\uB098"
@@ -136,6 +160,8 @@ MonoBehaviour:
   - type: 14
     fullBodySprite: {fileID: 21300000, guid: d4668837983641b88e5c22a6f36945bc, type: 3}
     headSprite: {fileID: 21300000, guid: 72bdb7de9f7748cd84470038662a5793, type: 3}
+    hudPortraitSize: 172
+    hudPortraitOffset: {x: -3, y: -3}
     weaponIcon: {fileID: 21300000, guid: 0a6c4a7571c841b4b88759bf66d54d95, type: 3}
     name: 묵화
     epithet: 검은 매화
@@ -147,6 +173,8 @@ MonoBehaviour:
   - type: 15
     fullBodySprite: {fileID: 21300000, guid: 013ef35a621e4d5daa4c0de98015df80, type: 3}
     headSprite: {fileID: 21300000, guid: 47a1c7d0124b4a6095f58dabf85a7824, type: 3}
+    hudPortraitSize: 164
+    hudPortraitOffset: {x: 0, y: -1}
     weaponIcon: {fileID: 21300000, guid: 0a6c4a7571c841b4b88759bf66d54d95, type: 3}
     name: 청운
     weaponName: "\uCE74\uD0C0\uB098"
@@ -157,6 +185,8 @@ MonoBehaviour:
   - type: 16
     fullBodySprite: {fileID: 21300000, guid: 3ceef6c5302b4a4a959e382611929cc2, type: 3}
     headSprite: {fileID: 21300000, guid: e7e07b0039cd428c94a416f703a93ef1, type: 3}
+    hudPortraitSize: 180
+    hudPortraitOffset: {x: -2, y: -2}
     weaponIcon: {fileID: 21300000, guid: e7563b6c6328bc74caa61b8645e5e8f0, type: 3}
     name: 금희
     weaponName: "\uAC80\uACFC \uBC29\uD328"
@@ -167,6 +197,8 @@ MonoBehaviour:
   - type: 17
     fullBodySprite: {fileID: 21300000, guid: e231866f6d6444639fffcff4299f5f57, type: 3}
     headSprite: {fileID: 21300000, guid: 31373cd19e3e4bbfbb30a073ca7ef4ef, type: 3}
+    hudPortraitSize: 164
+    hudPortraitOffset: {x: 0, y: -4}
     weaponIcon: {fileID: 21300000, guid: c637508c44e867f4bb84a47712c9513f, type: 3}
     name: 월영
     weaponName: "\uC30D\uAC80"
@@ -177,6 +209,8 @@ MonoBehaviour:
   - type: 18
     fullBodySprite: {fileID: 21300000, guid: 7f22a3445b5841afa0277db90c41b0be, type: 3}
     headSprite: {fileID: 21300000, guid: 711b0ca6291a4f4aae634174d1ae274d, type: 3}
+    hudPortraitSize: 170
+    hudPortraitOffset: {x: 0, y: -4}
     weaponIcon: {fileID: 21300000, guid: 0c74ad81526c59e458d3facf9a1df996, type: 3}
     name: 단홍
     weaponName: "\uCC3D"
@@ -184,9 +218,23 @@ MonoBehaviour:
     angrySprite: {fileID: 0}
     happySprite: {fileID: 0}
     blueSprite: {fileID: 0}
+  - type: 19
+    fullBodySprite: {fileID: 21300000, guid: 14c413fb56d43e74f8cb481ec701acad, type: 3}
+    headSprite: {fileID: 21300000, guid: 1bdbb5857ecc96d479a1cd4d9637a065, type: 3}
+    hudPortraitSize: 158
+    hudPortraitOffset: {x: 2, y: 16}
+    weaponIcon: {fileID: 21300000, guid: 5baa22294cd25e347927bf1d8d0c3d5d, type: 3}
+    name: 여화
+    weaponName: "\uC30D\uB3C4\uB07C"
+    combatElement: 1
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
   - type: 20
     fullBodySprite: {fileID: 21300000, guid: 1020d8a795ec455ba33f98f67968d457, type: 3}
     headSprite: {fileID: 21300000, guid: 12506d971a58424f8267b8acc64358d5, type: 3}
+    hudPortraitSize: 187
+    hudPortraitOffset: {x: 0, y: -4}
     weaponIcon: {fileID: 21300000, guid: 0a2e351e1f31dbb4192d55a687030d83, type: 3}
     name: 봄
     weaponName: "\uC9C0\uD321\uC774"
@@ -197,10 +245,36 @@ MonoBehaviour:
   - type: 21
     fullBodySprite: {fileID: 21300000, guid: 0ad7f76671d64e1abc7c0d21fdf9ee73, type: 3}
     headSprite: {fileID: 21300000, guid: 3a4f4fb730b1421fa3b926c597c8f8a8, type: 3}
+    hudPortraitSize: 176
+    hudPortraitOffset: {x: 0, y: -7}
     weaponIcon: {fileID: 21300000, guid: 698eb91ec076e4c41abe80267c7b0721, type: 3}
     name: 은설
     weaponName: "\uD65C"
     combatElement: 3
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
+  - type: 22
+    fullBodySprite: {fileID: 21300000, guid: a05d5046c19e4fbeaf4c8e6aeeadb5e9, type: 3}
+    headSprite: {fileID: 21300000, guid: 0ed67388535c470690ddb36f9e1d1322, type: 3}
+    hudPortraitSize: 172
+    hudPortraitOffset: {x: 0, y: -5}
+    weaponIcon: {fileID: 21300000, guid: cc03ad2620cff654e9de84a220b34512, type: 3}
+    name: 설화
+    weaponName: "\uB300\uAC80"
+    combatElement: 1
+    angrySprite: {fileID: 0}
+    happySprite: {fileID: 0}
+    blueSprite: {fileID: 0}
+  - type: 23
+    fullBodySprite: {fileID: 21300000, guid: cedbfc7a77544293afb6b2e07f88d37c, type: 3}
+    headSprite: {fileID: 21300000, guid: d86e98b6aff64a36920fdbc932ffe11e, type: 3}
+    hudPortraitSize: 172
+    hudPortraitOffset: {x: 0, y: -5}
+    weaponIcon: {fileID: 21300000, guid: 5baa22294cd25e347927bf1d8d0c3d5d, type: 3}
+    name: 야월
+    weaponName: 양손도끼
+    combatElement: 1
     angrySprite: {fileID: 0}
     happySprite: {fileID: 0}
     blueSprite: {fileID: 0}

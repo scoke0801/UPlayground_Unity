@@ -16,10 +16,11 @@ MonoBehaviour:
   modelAddress: Player/Model/Geumhwi
   defaultWeaponType: 2
   startingEquipment: []
-  abilitySet: {fileID: 11400000, guid: df85c370ac078ca49aac7b821b0af6e0, type: 2}
+  abilitySet: {fileID: 11400000, guid: a47f646f6d0f4ca9a3c10f932d9b0739, type: 2}
+  guardRules: {fileID: 11400000, guid: c660781d07cf49bebe8591eaf115e20a, type: 2}
   abilityResourceRules: {fileID: 0}
   gaugeVisualProfile: {fileID: 11400000, guid: 1e13fc63f7cf02f419b016cfd5e8d892, type: 2}
-  ultimateFaceSprite: {fileID: 21300000, guid: e7e07b0039cd428c94a416f703a93ef1, type: 3}
+  ultimateFaceSprite: {fileID: 21300000, guid: 5ffadb066a9b46e19af75ea4d92eb563, type: 3}
   weightProfile: {fileID: 0}
   entryAttackRange: 0
   requireEntryAttackLineOfSight: 0

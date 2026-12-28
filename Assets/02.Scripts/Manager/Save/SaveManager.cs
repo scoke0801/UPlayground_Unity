@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using UPlayGround.Data.UI;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
@@ -24,7 +27,7 @@ namespace UPlayGround.Manager
     /// ISaveable을 구현한 매니저는 RegisterSaveable()로 자신을 등록해야 한다.
     /// GameManager.InitializeManagers()에서 SaveManager 등록 이후에 각 매니저가 등록한다.
     /// </summary>
-    public partial class SaveManager : BaseManager<SaveManager>, IManager, UPlayGround.UI.IUISaveService
+    public partial class SaveManager : BaseManager<SaveManager>, IManager, IAsyncInitializableManager, UPlayGround.UI.IUISaveService
     {
         private const string SAVE_FOLDER = "saves";
         private const string SAVE_FILE_PREFIX = "save_slot_";
@@ -86,8 +89,36 @@ namespace UPlayGround.Manager
         }
 
         public void AfterInit() { }
+        private MapConfigDatabaseSO _maps;
+
+        public async UniTask InitializeAsync(CancellationToken cancellationToken)
+        {
+            _maps = await AssetManager.Instance.TryLoadGlobalAsync<MapConfigDatabaseSO>(
+                "MapConfigDatabase", nameof(SaveManager), cancellationToken);
+        }
+
+        // 예전 맵의 좌표를 전혀 다른 지형에 적용하지 않는다. 로드한 사본의 진입 위치만 바꾼다.
+        private void ResolveMissingEntryScene(GameSaveData data)
+        {
+            var party = data?.party;
+            if (!IsPreparingSceneLoad || _maps == null || party == null ||
+                string.IsNullOrWhiteSpace(party.loadSceneName) ||
+                Application.CanStreamedLevelBeLoaded(party.loadSceneName)) return;
+            var destination = _maps.DefaultStartMapId;
+            if (string.IsNullOrWhiteSpace(destination) || !Application.CanStreamedLevelBeLoaded(destination)) return;
+            foreach (var entry in _maps.Entries)
+            {
+                if (entry.mapId != party.loadSceneName) continue;
+                Debug.LogWarning($"[SaveManager] 이전 지역 {party.loadSceneName} 대신 {destination}의 시작 위치로 진입합니다.");
+                party.loadSceneName = party.mapId = destination;
+                party.hasLocation = false;
+                return;
+            }
+        }
+
         public void Dispose()
         {
+            _maps = null;
             ActiveSlot = null;
         }
         public void OnUpdate() { }
@@ -350,6 +381,7 @@ namespace UPlayGround.Manager
 
             try
             {
+                ResolveMissingEntryScene(data);
                 if (Services.TryGet<ICombatEncounterService>(out var encounter)) encounter.ResetEncounter();
                 bool importFailed = false;
                 foreach (var saveable in _saveables)

@@ -19,6 +19,10 @@ namespace UPlayGround.Data.Party
             public CharacterActorType type;
             public Sprite fullBodySprite;
             public Sprite headSprite;
+            [Tooltip("파티 HUD 초상 한 변의 길이. 0이면 기본 크기를 사용한다.")]
+            [Min(0)] public float hudPortraitSize;
+            [Tooltip("파티 HUD 원 중심에서 초상을 옮길 거리. 오른쪽과 위가 양수다.")]
+            public Vector2 hudPortraitOffset;
 
             public Sprite weaponIcon;
             public string name;
@@ -57,16 +61,19 @@ namespace UPlayGround.Data.Party
         }
         
         public Sprite GetHeadSprite(CharacterActorType type)
+            => GetMemberSpriteData(type).headSprite;
+
+        public PartyMemberSpriteData GetMemberSpriteData(CharacterActorType type)
         {
             for (var index = 0; index < sprites.Count; index++)
             {
                 var data = sprites[index];
                 if (data.type != type) continue;
 
-                return data.headSprite;
+                return data;
             }
 
-            return null;
+            return default;
         }
 
         public Sprite GetWeaponIcon(CharacterActorType type)

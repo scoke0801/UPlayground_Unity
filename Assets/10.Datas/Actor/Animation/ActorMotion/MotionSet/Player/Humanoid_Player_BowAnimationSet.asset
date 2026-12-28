@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
   m_Name: Humanoid_Player_BowAnimationSet
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   fallbackMotionSet: {fileID: 0}
   faceTravel: 0
   walkStride:
@@ -51,13 +51,61 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
-  leftToePath: 
-  rightToePath: 
+  leftToePath:
+  rightToePath:
   maxPlantCorrection: 0.10595
   attackWeaponType: 5
   attackAbilitySet: {fileID: 11400000, guid: 9a3ef024f671d5c46b33becaa025c81e, type: 2}
   abilityMotions:
     _serializedList:
+    - Key:
+        value: Bow.Move.Dodge
+      Value: {fileID: 11400000, guid: a922f2554e9049778b1b0f04a207e0fa, type: 2}
+    - Key:
+        value: Bow.Move.Release1
+      Value: {fileID: 11400000, guid: e999ba22bcb34f149800b13c65563b22, type: 2}
+    - Key:
+        value: Bow.Move.Release0
+      Value: {fileID: 11400000, guid: 5e2961f5255f42e2965dbb449c48e78d, type: 2}
+    - Key:
+        value: Bow.Move.Stance
+      Value: {fileID: 11400000, guid: fd80c2ef6ced45fba59f1a913554a02d, type: 2}
+    - Key:
+        value: Bow.Move.Heavy0
+      Value: {fileID: 11400000, guid: 1aa47ddfce4143f5a08fe5c3ccf70858, type: 2}
+    - Key:
+        value: Bow.Move.Dash0
+      Value: {fileID: 11400000, guid: aa9b2fa721064850bdb2a2ae20998690, type: 2}
+    - Key:
+        value: Bow.Move.Light2
+      Value: {fileID: 11400000, guid: 2b91fbf009d34d1e84a5b974ffd5cb81, type: 2}
+    - Key:
+        value: Bow.Move.Light1
+      Value: {fileID: 11400000, guid: d32937d2fd3d474d8a7a11d724052f1f, type: 2}
+    - Key:
+        value: Bow.Move.Light0
+      Value: {fileID: 11400000, guid: b6d6ccc3975f41ccb52c5ca5592bec81, type: 2}
+    - Key:
+        value: Bow.FinalArt
+      Value: {fileID: 11400000, guid: 3d4c34b1ee5a4e1c95d2b9fa25fc0cb5, type: 2}
+    - Key:
+        value: Bow.Art.Meteor
+      Value: {fileID: 11400000, guid: c804c4e9c2774aa8a57862ca910f0032, type: 2}
+    - Key:
+        value: Bow.Art.Hawk
+      Value: {fileID: 11400000, guid: bcb6b22de1244e6081d956d240a42c8f, type: 2}
+    - Key:
+        value: Bow.Art.Volley
+      Value: {fileID: 11400000, guid: 8a04b1770498403b8d829bd3e51fc304, type: 2}
+    - Key:
+        value: Bow.Art.Falcon
+      Value: {fileID: 11400000, guid: 0d23a78bbc20474391b27793b4d7df0f, type: 2}
+    - Key:
+        value: Bow.Art.Split
+      Value: {fileID: 11400000, guid: 59defa607bb642419a8717c6d39a166e, type: 2}
+    - Key:
+        value: Bow.Art.Snap
+      Value: {fileID: 11400000, guid: a0aa482678924c798dda1480ed388f03, type: 2}
     - Key:
         value: Bow.Ability
       Value: {fileID: 11400000, guid: 18691b9cba07b1d44b097647a8cd7920, type: 2}

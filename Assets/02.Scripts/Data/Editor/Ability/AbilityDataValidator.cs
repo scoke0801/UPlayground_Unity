@@ -935,11 +935,17 @@ namespace UPlayGround.Data.Editor.Ability
             int stageCount = effectiveCharge?.stages?.Count ?? 0;
             int thresholdCount =
                 effectiveCharge?.stageThresholds?.Count ?? 0;
-            if (thresholdCount > 0 && thresholdCount != Mathf.Max(0, stageCount - 1))
-                Error(
-                    set,
-                    $"차지 임계값 수({thresholdCount})는 단계 수 - 1({Mathf.Max(0, stageCount - 1)})이어야 합니다.",
-                    issues);
+            // 받아친 발도는 실제 피격에서만 선택하며, 영창은 부은 자원 수가 단계를 정한다.
+            bool riposte = effectiveCharge != null && effectiveCharge.riposteWindow > 0f;
+            bool byResource = effectiveCharge?.consumeCells == true;
+            int timedStages = stageCount - (riposte ? 1 : 0);
+            int expected = byResource ? 0 : Mathf.Max(0, timedStages - 1);
+            if (riposte && timedStages < 1)
+                Error(set, "받아치기 단계 외에 해제할 수 있는 기본 단계가 필요합니다.", issues);
+            if (byResource && (stageCount < 2 || effectiveCharge.cellSeconds <= 0f || effectiveCharge.swiftCellSeconds <= 0f))
+                Error(set, "영창에는 빈 단계와 자원 소모 단계, 일반 및 빠른 영창 시간이 필요합니다.", issues);
+            if ((thresholdCount > 0 || riposte) && thresholdCount != expected)
+                Error(set, $"차지 임계값 수({thresholdCount})가 시간으로 결정되는 단계의 경계 수({expected})와 다릅니다.", issues);
             for (int i = 0; i < stageCount; i++)
                 if (effectiveCharge.stages[i] == null)
                     Error(set, $"차지 단계 {i}의 Ability 참조가 없습니다.", issues);

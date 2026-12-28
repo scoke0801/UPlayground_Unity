@@ -26,6 +26,10 @@ namespace UPlayGround.Data.Event
 
         [Tooltip("Loop: 반복 횟수 (1이면 구간을 1회 추가 재생 = 총 2회)")]
         public int loopCount = 1;
+        [Tooltip("현재 회전 기술이 소모한 기세로 반복 횟수를 정한다.")]
+        public bool useWheelTurns;
+        [Tooltip("직접 조작할 때만 등록한 기술의 버튼 해제를 기다린다.")]
+        public bool waitForSkillRelease;
 
         [Tooltip("Freeze: 정지 시간(초). startTime 시점에서 이 시간만큼 멈춘다.")]
         public float freezeDuration = 0.5f;

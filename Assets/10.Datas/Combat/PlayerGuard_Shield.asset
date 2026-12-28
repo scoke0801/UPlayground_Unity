@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e29274262a4c68a752830fa7a28176, type: 3}
+  m_Name: PlayerGuard_Shield
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.PlayerGuardRulesSO
+  halfAngleRadians: 1.5707963267948966
+  chip: 0.1
+  perfectWindow: 0.2
+  counterWindow: 1.5
+  dodgeInvulnerability: 0.36
+  perfectDodgeWindow: 0.26
+  bossBreakFraction: 0.12
+  bossStaggerSeconds: 1.55
+  blockLimit: 6
+  lowerReset: 0.8
+  perfectRearm: 0.25
+  maxPower: 3
+  blockPower: 1
+  perfectPower: 2
+  replyWindow: 0.56
+  replyRange: 4.6
+  pursuitWindow: 0.92
+  liftWindow: 0.45
+  finishRange: 2.6
+  discThrust: 0.35
+  discGlint: 0.48
+  discCatch: 0.828
+  dropBonus: 1.72
+  dropEarly: 0.29369959677419355
+  dropLate: 0.49682459677419344

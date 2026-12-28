@@ -56,6 +56,22 @@ namespace UPlayGround.Components
 
         private MotionKey _comboSourceMotion;
         private bool _comboSourceHasHit;
+        private float _lastContact;
+
+        internal bool HasRhythm(float pressedAt) =>
+            DrawSettings?.OnBeat(pressedAt - _lastContact, _comboSourceHasHit) == true;
+
+        internal void RewardRhythm(AttackData next)
+        {
+            if (next == null || DrawSettings == null) return;
+            next.preciseInput = true;
+            next.damageMultiplier *= DrawSettings.beatDamage;
+            next.damage *= DrawSettings.beatDamage;
+            next.breakDamageMultiplier *= DrawSettings.beatBreak;
+            next.breakDamage *= DrawSettings.beatBreak;
+            _playerActor.AbilitySystem.ApplyResourceDelta(
+                Data.Ability.AbilityResourceType.BladeEnergy, DrawSettings.beatReward, "BladeEnergy.Beat");
+        }
         private DodgeComboMemory _resume;
         private int _resumeWeapon;
         private WeaponType _resumeWeaponType;

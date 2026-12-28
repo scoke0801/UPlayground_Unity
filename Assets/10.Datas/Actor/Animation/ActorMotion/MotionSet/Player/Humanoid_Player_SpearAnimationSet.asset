@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
   m_Name: Humanoid_Player_SpearAnimationSet
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   fallbackMotionSet: {fileID: 0}
   faceTravel: 0
   groundRetreat: 0
@@ -112,13 +112,112 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
-  leftToePath: 
-  rightToePath: 
+  leftToePath:
+  rightToePath:
   maxPlantCorrection: 0.10081
   attackWeaponType: 0
   attackAbilitySet: {fileID: 11400000, guid: 66a0b7d2839b1a44ab0337a5cff0360e, type: 2}
   abilityMotions:
     _serializedList:
+    - Key:
+        value: Spear.Move.Release3
+      Value: {fileID: 11400000, guid: 21e4aac1ecdc47488bf616456f9cb431, type: 2}
+    - Key:
+        value: Spear.Move.Release2
+      Value: {fileID: 11400000, guid: 87531b346d2748fe9630e6e31885bdb3, type: 2}
+    - Key:
+        value: Spear.Move.Release1
+      Value: {fileID: 11400000, guid: 733fb7c34a244cf0aa7378ee996295d6, type: 2}
+    - Key:
+        value: Spear.Move.Release0
+      Value: {fileID: 11400000, guid: 735f8c50a3214592bf2945d67f9c1f8c, type: 2}
+    - Key:
+        value: Spear.Move.Stance
+      Value: {fileID: 11400000, guid: 6d6db17acdd1466e939a869dc94f1528, type: 2}
+    - Key:
+        value: Spear.Move.Fly
+      Value: {fileID: 11400000, guid: 212cdd58251f4e90a491ffb478eb6bd7, type: 2}
+    - Key:
+        value: Spear.Move.Heavy5
+      Value: {fileID: 11400000, guid: 4de81546be5d43c0a873de18a6a17fc0, type: 2}
+    - Key:
+        value: Spear.Move.Heavy4
+      Value: {fileID: 11400000, guid: 28740839c2c14a0ab587607a40c93303, type: 2}
+    - Key:
+        value: Spear.Move.Heavy3
+      Value: {fileID: 11400000, guid: 257acb10b8e5414c98fc34bf214ef382, type: 2}
+    - Key:
+        value: Spear.Move.Heavy2
+      Value: {fileID: 11400000, guid: e6857c6b6c2145c9941746491e3fe370, type: 2}
+    - Key:
+        value: Spear.Move.Heavy1
+      Value: {fileID: 11400000, guid: cc28d0ce0e644e67a5cfc9c7954dc27e, type: 2}
+    - Key:
+        value: Spear.Move.Heavy0
+      Value: {fileID: 11400000, guid: 59fd0092b93540fa86fdb64588c60b1f, type: 2}
+    - Key:
+        value: Spear.Move.Sweep3
+      Value: {fileID: 11400000, guid: a4cc793badeb46a7a9aec8eca174b85e, type: 2}
+    - Key:
+        value: Spear.Move.Sweep2
+      Value: {fileID: 11400000, guid: 26b36d8b13084206b84ac60ed47116c5, type: 2}
+    - Key:
+        value: Spear.Move.Sweep1
+      Value: {fileID: 11400000, guid: 59f56165dbeb4adb85f5d22357a658d6, type: 2}
+    - Key:
+        value: Spear.Move.Sweep0
+      Value: {fileID: 11400000, guid: 68d1399c77064506a829b172f8b110a1, type: 2}
+    - Key:
+        value: Spear.Move.Entry0
+      Value: {fileID: 11400000, guid: 588e0c34216844d5a907aba2262b17fd, type: 2}
+    - Key:
+        value: Spear.Move.Parry0
+      Value: {fileID: 11400000, guid: b0d2a43ab5cd4338b92ad914b74f628f, type: 2}
+    - Key:
+        value: Spear.Move.DodgeCounter0
+      Value: {fileID: 11400000, guid: 70f4f5af022d41d0942a6eefcb09939a, type: 2}
+    - Key:
+        value: Spear.Move.Dash0
+      Value: {fileID: 11400000, guid: 9f4cb10be42f49558625386f0df3a3df, type: 2}
+    - Key:
+        value: Spear.Move.Air1
+      Value: {fileID: 11400000, guid: 4f6961251cbe4dcaab76f456aaca2010, type: 2}
+    - Key:
+        value: Spear.Move.Air0
+      Value: {fileID: 11400000, guid: 81f7e9671317484f8a6d1404f35c460a, type: 2}
+    - Key:
+        value: Spear.Move.Light3
+      Value: {fileID: 11400000, guid: b22a992dc84847278c212de96a9b4e89, type: 2}
+    - Key:
+        value: Spear.Move.Light2
+      Value: {fileID: 11400000, guid: 1e3e4d09a55d4d0d8da6b7319aa8f7df, type: 2}
+    - Key:
+        value: Spear.Move.Light1
+      Value: {fileID: 11400000, guid: 3dd00e89373844c5a1335b52a378f4f3, type: 2}
+    - Key:
+        value: Spear.Move.Light0
+      Value: {fileID: 11400000, guid: 32ef501dcc174b10ae4a48464ce4fd3d, type: 2}
+    - Key:
+        value: Spear.FinalArt
+      Value: {fileID: 11400000, guid: 2f1fdb7f990f40e4a3b64a783a7d56e2, type: 2}
+    - Key:
+        value: Spear.Art.Blaze
+      Value: {fileID: 11400000, guid: a393d5b5d8854074875b04baa7a039b7, type: 2}
+    - Key:
+        value: Spear.Art.Hurl
+      Value: {fileID: 11400000, guid: 8d6a91c419264adda4b246715c514acf, type: 2}
+    - Key:
+        value: Spear.Art.Star
+      Value: {fileID: 11400000, guid: 9c6eb5a0a84941eebee7eab5d0ed98ed, type: 2}
+    - Key:
+        value: Spear.Art.Moons
+      Value: {fileID: 11400000, guid: db3eccf585a44c72ab4be4243363bde8, type: 2}
+    - Key:
+        value: Spear.Art.Whirl
+      Value: {fileID: 11400000, guid: e79a404843304168883ffab1fce2b935, type: 2}
+    - Key:
+        value: Spear.Art.Flash
+      Value: {fileID: 11400000, guid: a4f707aa8166455d927cebcc161716ec, type: 2}
     - Key:
         value: Katana.Ability
       Value: {fileID: 11400000, guid: 466877e7f2241b344b48d00154c44501, type: 2}

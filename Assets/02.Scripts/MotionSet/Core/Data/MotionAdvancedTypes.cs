@@ -93,6 +93,37 @@ namespace UPlayGround.Animation
         public string targetId;
         public bool enabled = true;
         public AnimationCurve curve = AnimationCurve.Linear(0f, 1f, 1f, 1f);
+        [Tooltip("재생 배속을 다음 키 직전까지 유지합니다. 한 프레임 안에서 바뀌는 배속도 반영합니다.")]
+        public bool steppedRate;
+
+        // 키 사이의 속도가 일정하므로 구간 경계까지 쓴 시간만 빼고 다음 속도로 남은 시간을 보낸다.
+        // curve.keys는 배열을 복사하므로 재생 중에는 인덱서로만 접근한다.
+        public float PlaybackRate(float normalizedTime, float normalizedDelta)
+        {
+            if (!steppedRate || !enabled || curve == null || curve.length == 0)
+                return Evaluate(normalizedTime);
+
+            int count = curve.length;
+            int index = 0;
+            while (index + 1 < count && curve[index + 1].time <= normalizedTime)
+                index++;
+
+            float rate = Mathf.Max(0f, curve[index].value);
+            if (normalizedDelta <= 0f || index + 1 == count || rate == 0f) return rate;
+            float position = normalizedTime;
+            float remaining = normalizedDelta;
+            for (; index + 1 < count; index++)
+            {
+                Keyframe next = curve[index + 1];
+                float span = next.time - position;
+                if (span >= remaining * rate) break;
+                remaining -= span / rate;
+                position = next.time;
+                rate = Mathf.Max(0f, next.value);
+                if (rate == 0f) break;
+            }
+            return (position - normalizedTime + remaining * rate) / normalizedDelta;
+        }
 
         public float Evaluate(float normalizedTime, float fallback = 1f)
         {

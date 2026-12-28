@@ -1,0 +1,223 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
+  m_Name: AbilitySet_KatanaDraw
+  m_EditorClassIdentifier:
+  tagTriggerMigrationVersion: 1
+  editorMemo:
+  baseSet: {fileID: 11400000, guid: 1adb2f3750ccdd740b54c1b5a1ffad90, type: 2}
+  abilityOverrides: []
+  playerSlots:
+  - slot: 1
+    ability: {fileID: 11400000, guid: f66ac9fda3344198b8250bc624424038, type: 2}
+  - slot: 0
+    ability: {fileID: 11400000, guid: b6674338cc24420d87bed16b446d7b05, type: 2}
+  - slot: 3
+    ability: {fileID: 11400000, guid: 2c7b01524a2b4a74b0f030f7061b6950, type: 2}
+  skillPool:
+  - {fileID: 11400000, guid: b6674338cc24420d87bed16b446d7b05, type: 2}
+  - {fileID: 11400000, guid: 2c7b01524a2b4a74b0f030f7061b6950, type: 2}
+  - {fileID: 11400000, guid: 1035c677497c47a5a217e0d4ec04cd17, type: 2}
+  - {fileID: 11400000, guid: dc13f9430fee4ec0a562c2350b7efbe2, type: 2}
+  - {fileID: 11400000, guid: 9157b385de46409f9cd2f09feb8fa8c4, type: 2}
+  - {fileID: 11400000, guid: 1d602e4971324957bed52ff6522752ec, type: 2}
+  additionalAbilities: []
+  combatBindings:
+  - slot: 4
+    abilities:
+    - {fileID: 11400000, guid: 01f659c43d4546c4ab9c656c2a2b5559, type: 2}
+  - slot: 5
+    abilities:
+    - {fileID: 11400000, guid: 56db48d820eb40c0b9f9ef93fb8d86bd, type: 2}
+  - slot: 6
+    abilities:
+    - {fileID: 11400000, guid: 505140129d10489b9193dfe019aff523, type: 2}
+  overrideCharge: 1
+  charge:
+    stance: {fileID: 11400000, guid: 3bc5b7bf5ccf4234bf5abc4949e94c75, type: 2}
+    stanceSeconds: 0.18
+    readySeconds: 0.45
+    riposteWindow: 0.2
+    riposteSafe: 0.7
+    riposteRange: 4.5
+    damagePerBlade: 0.38
+    beatEarly: 0.083333336
+    beatLate: 0.15
+    beatDamage: 1.2
+    beatBreak: 1.25
+    beatReward: 1
+    finishPerStep: 0.08
+    finishCap: 0.5
+    stages:
+    - {fileID: 11400000, guid: 014fa52f59234aee8a3b621d73d10732, type: 2}
+    - {fileID: 11400000, guid: 9786c4037bed4925a90aff9b944080b4, type: 2}
+    - {fileID: 11400000, guid: 6f94f4c5401043f6b8608d797a5eee6f, type: 2}
+    stageThresholds:
+    - 0.45
+    interruptActions: 5
+    fullChargeVfxKey: playerFullChargeFX
+    fullChargeVfxSocket: 3
+  overrideComboRoutes: 1
+  appendComboRoutes: 0
+  reserveJumpFinisher: 1
+  counterBladeEnergy: 2
+  bladeGlow: {r: 0.27, g: 0.8, b: 1, a: 1}
+  bladeGlowRange: 1.25
+  bladeGlowIntensity: 0.55
+  evadeBladeEnergy: 1
+  comboRoutes:
+  - routeId: Katana.Loop
+    displayName: "\uB09C\uBB34"
+    inputPattern: 00000000
+    matchMode: 0
+    sourceMotionKeys:
+    - value: Katana.Light.05
+    requiresSourceHit: 0
+    purpose: "\uC555\uBC15 \uC720\uC9C0"
+    requiredTagIds: []
+    blockedTagIds: []
+    groundCondition: 1
+    skillGaugeIndex: -1
+    ability: {fileID: 11400000, guid: 67c011545dbebe84a891e0ba87495ff4, type: 2}
+    priority: 0
+    perfectWindow: 0
+    enhancedAbility: {fileID: 0}
+    perfectUnlockAbility: {fileID: 0}
+    dodgeResumeSeconds: 0
+    routeBreakMultiplier: 1
+    bladeEnergyOnHit: 0
+    enhancedDamageMultiplier: 1.15
+    enhancedPoiseMultiplier: 1.15
+    enhancedGrantTagId:
+      _tagName:
+  - routeId: Katana.Rising
+    displayName: "\uC62C\uB824\uBCA0\uAE30"
+    inputPattern: 01000000
+    matchMode: 0
+    sourceMotionKeys:
+    - value: Katana.Light.00
+    requiresSourceHit: 0
+    purpose: "\uACF5\uC911 \uC5F0\uACC4"
+    requiredTagIds: []
+    blockedTagIds: []
+    groundCondition: 1
+    skillGaugeIndex: -1
+    ability: {fileID: 11400000, guid: 15d55335e75f4301a8d747dbea07bcb1, type: 2}
+    priority: 0
+    perfectWindow: 0.12
+    enhancedAbility: {fileID: 0}
+    perfectUnlockAbility: {fileID: 11400000, guid: ce71acebbbdb4a34188538bd7e6c9a0a, type: 2}
+    dodgeResumeSeconds: 0.3
+    routeBreakMultiplier: 1
+    bladeEnergyOnHit: 1
+    enhancedDamageMultiplier: 1.15
+    enhancedPoiseMultiplier: 1.15
+    enhancedGrantTagId:
+      _tagName:
+  - routeId: Katana.Sweep
+    displayName: "\uD718\uB3CC\uB824\uBCA0\uAE30"
+    inputPattern: 01000000
+    matchMode: 0
+    sourceMotionKeys:
+    - value: Katana.Light.01
+    requiresSourceHit: 0
+    purpose: "\uC8FC\uBCC0 \uACF5\uACA9"
+    requiredTagIds: []
+    blockedTagIds: []
+    groundCondition: 1
+    skillGaugeIndex: -1
+    ability: {fileID: 11400000, guid: 1408f1eb9a5c459e828a8bb9174a26a2, type: 2}
+    priority: 0
+    perfectWindow: 0.12
+    enhancedAbility: {fileID: 0}
+    perfectUnlockAbility: {fileID: 11400000, guid: ce71acebbbdb4a34188538bd7e6c9a0a, type: 2}
+    dodgeResumeSeconds: 0.3
+    routeBreakMultiplier: 1
+    bladeEnergyOnHit: 1
+    enhancedDamageMultiplier: 1.15
+    enhancedPoiseMultiplier: 1.15
+    enhancedGrantTagId:
+      _tagName:
+  - routeId: Katana.Armor
+    displayName: "\uAC11\uC637 \uAC00\uB974\uAE30"
+    inputPattern: 01000000
+    matchMode: 0
+    sourceMotionKeys:
+    - value: Katana.Light.02
+    requiresSourceHit: 0
+    purpose: "\uBC29\uC5B4 \uD30C\uAD34"
+    requiredTagIds: []
+    blockedTagIds: []
+    groundCondition: 1
+    skillGaugeIndex: -1
+    ability: {fileID: 11400000, guid: e0c1836e59db414e8174eb4986e1ce2f, type: 2}
+    priority: 0
+    perfectWindow: 0.12
+    enhancedAbility: {fileID: 0}
+    perfectUnlockAbility: {fileID: 11400000, guid: ce71acebbbdb4a34188538bd7e6c9a0a, type: 2}
+    dodgeResumeSeconds: 0.3
+    routeBreakMultiplier: 2.5
+    bladeEnergyOnHit: 2
+    enhancedDamageMultiplier: 1.15
+    enhancedPoiseMultiplier: 1.15
+    enhancedGrantTagId:
+      _tagName:
+  - routeId: Katana.Cut
+    displayName: "\uB04A\uC5B4\uBCA0\uAE30"
+    inputPattern: 01000000
+    matchMode: 0
+    sourceMotionKeys:
+    - value: Katana.Light.03
+    - value: Katana.Light.04
+    requiresSourceHit: 0
+    purpose: "\uB09C\uBB34 \uB9C8\uBB34\uB9AC"
+    requiredTagIds: []
+    blockedTagIds: []
+    groundCondition: 1
+    skillGaugeIndex: -1
+    ability: {fileID: 11400000, guid: 159cb3c14afa4f7b8b97f90e5d34c4d3, type: 2}
+    priority: 0
+    perfectWindow: 0.12
+    enhancedAbility: {fileID: 0}
+    perfectUnlockAbility: {fileID: 11400000, guid: ce71acebbbdb4a34188538bd7e6c9a0a, type: 2}
+    dodgeResumeSeconds: 0.3
+    routeBreakMultiplier: 1
+    bladeEnergyOnHit: 1
+    enhancedDamageMultiplier: 1.15
+    enhancedPoiseMultiplier: 1.15
+    enhancedGrantTagId:
+      _tagName:
+  - routeId: Katana.Circle
+    displayName: "회전 내려베기"
+    inputPattern: 01000000
+    matchMode: 0
+    sourceMotionKeys:
+    - value: Katana.Light.05
+    requiresSourceHit: 0
+    purpose: "\uB09C\uBB34 \uB9C8\uBB34\uB9AC"
+    requiredTagIds: []
+    blockedTagIds: []
+    groundCondition: 1
+    skillGaugeIndex: -1
+    ability: {fileID: 11400000, guid: d1715107f3b64d9b85fc58e3847a3575, type: 2}
+    priority: 0
+    perfectWindow: 0.12
+    enhancedAbility: {fileID: 0}
+    perfectUnlockAbility: {fileID: 11400000, guid: ce71acebbbdb4a34188538bd7e6c9a0a, type: 2}
+    dodgeResumeSeconds: 0.3
+    routeBreakMultiplier: 1
+    bladeEnergyOnHit: 1
+    enhancedDamageMultiplier: 1.15
+    enhancedPoiseMultiplier: 1.15
+    enhancedGrantTagId:
+      _tagName:
+  overrideComboLinkWindow: 0

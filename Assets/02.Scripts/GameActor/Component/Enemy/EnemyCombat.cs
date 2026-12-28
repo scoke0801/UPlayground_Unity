@@ -1947,6 +1947,28 @@ namespace UPlayGround.Components
             return GetThreatRadius(_currentHitPhaseIndex);
         }
 
+        // 헛치게 한 경우만 인정한다. 같은 타격 구간에 현재 몸에 닿으면 출발점과 겹쳐도 실패다.
+        internal bool MissedRetreat(CapsuleCollider body, Vector3 origin)
+        {
+            if (_hitboxSet == null || !_hitboxSet.IsActive || _currentSkill == null ||
+                _collisionSession.ShouldDetect() || _currentSkill.baseInfo.attackType != AttackType.Melee)
+                return false;
+            bool crossedOrigin = false;
+            var boxes = _hitboxSet.ActiveHitboxes;
+            for (int i = 0; i < boxes.Count; ++i)
+            {
+                var blade = boxes[i].ShapeCollider;
+                if (blade == null) continue;
+                var pose = blade.transform;
+                if (Physics.ComputePenetration(body, body.transform.position, body.transform.rotation,
+                        blade, pose.position, pose.rotation, out _, out _))
+                    return false;
+                crossedOrigin |= Physics.ComputePenetration(body, origin, body.transform.rotation,
+                    blade, pose.position, pose.rotation, out _, out _);
+            }
+            return crossedOrigin;
+        }
+
         public bool TryGetSwapEvadeThreat(
             Vector3 playerPosition,
             float beforeHitWindow,

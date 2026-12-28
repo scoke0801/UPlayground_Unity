@@ -14,7 +14,7 @@ namespace UPlayGround.Combat
     /// </summary>
     public static class DamageResolver
     {
-        public static DamageResult ResolvePlayerDamage(GameActor target, in HitContext hit, bool includeCritical = true)
+        public static DamageResult ResolvePlayerDamage(GameActor target, in HitContext hit, bool includeCritical = true, float damageScale = 1f)
         {
             float baseDamage = Mathf.Max(0f, hit.Damage);
             float attackerPower = hit.Attacker != null
@@ -45,7 +45,7 @@ namespace UPlayGround.Combat
 
             return new DamageResult(
                 baseDamage,
-                PlayerActor.IsTrainingInvincible ? 0f : finalDamage,
+                PlayerActor.IsTrainingInvincible ? 0f : finalDamage * damageScale,
                 attackerPower,
                 defenseRate,
                 damageTakenMultiplier,
@@ -63,6 +63,7 @@ namespace UPlayGround.Combat
             float attackerPower = hit.Attacker != null
                 ? GetAttribute(hit.Attacker, global::UPlayGround.Data.Stat.Attributes.Combat.AttackPower, 1f)
                 : 1f;
+            baseDamage *= hit.Attacker?.Techniques?.DamageScale ?? 1f;
             ProjectileDamageSource reflected = hit.ProjectileDamageSource?.IsReflected == true
                 ? hit.ProjectileDamageSource : null;
             if (reflected != null) attackerPower = reflected.AttackPower;

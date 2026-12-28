@@ -985,6 +985,7 @@ namespace UPlayGround.Manager
         }
 
         public CameraModeType CurrentCameraMode => _modeController?.CurrentModeType ?? CameraModeType.InGame;
+        public float PlayerFadeStartDistance => settings != null ? settings.playerFadeStartDistance : 0f;
 
         public bool SetCameraMode(CameraModeType modeType, CameraModeEnterParams enterParams = null)
         {
@@ -1155,7 +1156,9 @@ namespace UPlayGround.Manager
             CameraSnapshotProfile profile,
             CameraSnapshotActorReference? actorAnchor,
             CameraSnapshotActorReference? lookAtTarget,
-            System.Action onComplete = null)
+            System.Action onComplete = null,
+            ICameraSnapshotClock clock = null,
+            float timeOffset = 0f)
         {
             if (profile == null)
             {
@@ -1169,6 +1172,8 @@ namespace UPlayGround.Manager
             return PushCameraMode(CameraModeType.CameraSnapshotSequence, new CameraModeEnterParams
             {
                 SnapshotProfile = profile,
+                SnapshotClock = clock,
+                SnapshotTimeOffset = timeOffset,
                 HasSnapshotActorAnchorOverride = actorAnchor.HasValue,
                 SnapshotActorAnchor = actorAnchor.GetValueOrDefault(),
                 HasSnapshotLookAtTargetOverride = lookAtTarget.HasValue,

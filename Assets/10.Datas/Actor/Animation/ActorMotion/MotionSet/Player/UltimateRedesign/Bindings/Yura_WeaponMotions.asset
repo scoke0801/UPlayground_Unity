@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Yura_WeaponMotions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 11400000, guid: 597eac035d815b4419e7f9cc8ece81b2, type: 2}
+  faceTravel: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 3.94785
+    stance: {x: 0.416667, y: 0.260417}
+    leftStance: {x: 0.895833, y: 0.302083}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 7400000, guid: 36768e312d14f5c429b2a4ccede81975, type: 3}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 93cf8faea467e7a49b4d870ae0c09150, type: 3}
+    stride:
+      speed: 5.34453
+      stance: {x: 0.427083, y: 0.270833}
+      leftStance: {x: 0.927083, y: 0.270833}
+      cycles: 1
+      extra: []
+  referenceLegLength: 0.699861
+  sprintSpeed: 5.34453
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.58
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.09798
+  attackWeaponType: 14
+  attackAbilitySet: {fileID: 11400000, guid: 9633ede2f9b3f684284c143c4c924569, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: DualBlade.FinalArt
+      Value: {fileID: 11400000, guid: 51a519a9961340f4af046de964f33f73, type: 2}
+    - Key:
+        value: DualBlade.Ultimate
+      Value: {fileID: 11400000, guid: c60a0a1b00ddebf4698aed258daca6b8, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList: []

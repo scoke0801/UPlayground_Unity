@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Myomyo_WeaponMotions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 11400000, guid: be68d9355186a30499b50e44118b71c4, type: 2}
+  faceTravel: 0
+  walkStride:
+    speed: 1.82814
+    stance: {x: 0.53125, y: 0.34375}
+    leftStance: {x: 0.916667, y: 0.447917}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 4.57604
+    stance: {x: 0.90625, y: 0.15625}
+    leftStance: {x: 0.395833, y: 0.177083}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 1827226128182048838, guid: e4f021f9e84664144b465799e241d828, type: 3}
+  measuredRunClip: {fileID: 1827226128182048838, guid: d288a95f73a0f0c43b746be8d4ab2ef4, type: 3}
+  slotStrides: []
+  referenceLegLength: 0.694717
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.42
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.09726
+  attackWeaponType: 4
+  attackAbilitySet: {fileID: 11400000, guid: f868eb7d695a392469d3b72a3d6bf7be, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Staff.FinalArt
+      Value: {fileID: 11400000, guid: 249b413471178384d9dc846a4232337d, type: 2}
+    - Key:
+        value: Staff.Ultimate
+      Value: {fileID: 11400000, guid: 249b413471178384d9dc846a4232337d, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList: []

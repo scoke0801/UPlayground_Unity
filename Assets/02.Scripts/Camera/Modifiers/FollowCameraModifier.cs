@@ -65,9 +65,10 @@ namespace UPlayGround.CameraSystem
                 ? context.LockOn.EvaluatePivotOffset(deltaTime)
                 : Vector3.zero;
 
+            Vector3 trackedPosition = context.Target.position + context.Motion.FollowOffset;
             Vector3 pivotBase = context.LookAtOverride != null
                 ? context.LookAtOverride.position + context.LookAtOverrideOffset
-                : context.Target.position + state.CameraOffset + lockOnPivotOffset;
+                : trackedPosition + state.CameraOffset + lockOnPivotOffset;
 
             bool useTraversalVerticalTracking = settings.enableTraversalComposition
                                                 && context.Motion.IsAvailable
@@ -100,7 +101,7 @@ namespace UPlayGround.CameraSystem
             {
                 // 어깨 오프셋과 위치 보간이 벽 안이나 반대편으로 넘어가면 모든 궤도 검사가 무효가 된다.
                 // 플레이어 몸 중심의 같은 높이에서 피벗까지 경로를 먼저 확보한다.
-                Vector3 playerAnchor = context.Target.position + Vector3.up * state.CameraOffset.y;
+                Vector3 playerAnchor = trackedPosition + Vector3.up * state.CameraOffset.y;
                 pivotPosition = context.Collision.ConstrainPivotPosition(playerAnchor, pivotPosition);
             }
             frame.PivotBase = pivotBase;

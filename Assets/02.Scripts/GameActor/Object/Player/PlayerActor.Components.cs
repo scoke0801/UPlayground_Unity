@@ -121,6 +121,8 @@ namespace UPlayGround
 
             ApplyEquipmentStatsForActiveCharacter(preserveHealthRatio: false);
 
+            _combat.DefenseController?.BindRules(data.Definition?.guardRules);
+            BindTechniques(data.Definition?.guardRules, this);
             Abilities?.SetAbilitySet(data.abilitySet);
             Abilities?.SetResourceRules(data.abilityResourceRules);
             if (_characterAbilitySystemMap.TryGetValue(
@@ -771,7 +773,23 @@ namespace UPlayGround
             data.attributes.Add(new AttributeSaveEntry(attributeId.Value, value));
         }
 
+        // 플레이어와 동료가 모델을 넘겨받을 때 표식, 장판과 비행 중인 탄의 소유권도 함께 넘긴다.
+        private readonly Dictionary<CharacterActorType, WeaponTechniqueState> _techniqueStates = new();
+        internal WeaponTechniqueState GetTechniques(CharacterActorType type)
+        {
+            if (!_techniqueStates.TryGetValue(type, out var state))
+                _techniqueStates.Add(type, state = new WeaponTechniqueState());
+            return state;
+        }
+
         private IReadOnlyDictionary<CharacterActorType, CompanionActor> _fieldCompanions;
+        internal IReadOnlyDictionary<CharacterActorType, CompanionActor> TechniqueParty => _fieldCompanions;
+
+        public global::UPlayGround.Contracts.Ability.IGameplayEffectRuntimeReader GetCompanionEffects(CharacterActorType type)
+        {
+            return _fieldCompanions != null && _fieldCompanions.TryGetValue(type, out var ally) && ally
+                ? ally.Effects : null;
+        }
 
         /// <summary>동행 중에는 교대 직전 저장값 대신 현재 전투에서 경과한 재사용 시간을 조회한다.</summary>
         public void BindFieldCompanions(IReadOnlyDictionary<CharacterActorType, CompanionActor> companions)

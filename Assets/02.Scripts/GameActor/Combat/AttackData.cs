@@ -17,6 +17,7 @@ namespace UPlayGround.Data
         // 밸런스 텔레메트리용 실행 출처 스냅샷. 런타임 Ability가 종료된 뒤에도
         // HitRequest/CombatResult가 원래 데이터 행을 식별할 수 있게 문자열만 보존한다.
         public string abilityId;
+        internal bool canHoldLight, heldLight, fullLight;
         public bool routeFinish, preciseInput, swapAttack, jumpFinish;
         public string abilityVariantId;
         public string motionKey;
@@ -71,6 +72,8 @@ namespace UPlayGround.Data
         // 투사체/AOE로 전달되는 공격 여부. defenseType과는 직교하는 전달 방식 플래그다.
         // true면 패리/카운터가 성립하지 않는다. BaseProjectile.Initialize에서 설정한다.
         public bool isProjectile = false;
+        public WeaponImpact weaponHit;
+        public int spentBladeEnergy;
         public bool isReflectableProjectile = false;
         public UPlayGround.Combat.ProjectileContact projectileContact;
         public UPlayGround.Combat.ProjectileDamageSource projectileDamageSource;

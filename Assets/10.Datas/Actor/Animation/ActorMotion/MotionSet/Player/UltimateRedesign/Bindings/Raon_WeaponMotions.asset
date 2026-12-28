@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Raon_WeaponMotions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 11400000, guid: efc23ce2af8920e4c970872675279830, type: 2}
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 1.73964
+    stance: {x: 0.322917, y: 0.385417}
+    leftStance: {x: 0.822917, y: 0.4375}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 4.76097
+    stance: {x: 0.395833, y: 0.28125}
+    leftStance: {x: 0.875, y: 0.3125}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: e743620d7a1b5414ba76836271d6dfdf, type: 3}
+  measuredRunClip: {fileID: 7400000, guid: 9e3a00c1d8e49b84f90961f05edac493, type: 3}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 89298e03a10ef1d458baddf897dc99e0, type: 3}
+    stride:
+      speed: 7.42173
+      stance: {x: 0.395833, y: 0.1875}
+      leftStance: {x: 0.916667, y: 0.177083}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0.796846
+  sprintSpeed: 7.42173
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.58
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.11156
+  attackWeaponType: 10
+  attackAbilitySet: {fileID: 11400000, guid: 1adb2f3750ccdd740b54c1b5a1ffad90, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Katana.Move.FinishCircle
+      Value: {fileID: 11400000, guid: 04013a8007d4463581722af58d5f35ae, type: 2}
+    - Key:
+        value: Katana.Move.FinishCut
+      Value: {fileID: 11400000, guid: cadf41931f13407dba79092af89b5af0, type: 2}
+    - Key:
+        value: Katana.Move.FinishArmor
+      Value: {fileID: 11400000, guid: e695283dd15645629ed3150828949b4a, type: 2}
+    - Key:
+        value: Katana.Move.FinishSweep
+      Value: {fileID: 11400000, guid: 123a73f1680b4d2a90d692f99a4530a5, type: 2}
+    - Key:
+        value: Katana.Move.FinishRising
+      Value: {fileID: 11400000, guid: 74cd4020202c4956b286e780f0f429d3, type: 2}
+    - Key:
+        value: Katana.Move.Release2
+      Value: {fileID: 11400000, guid: f412dc53ddec4d0680a40f6e135295c4, type: 2}
+    - Key:
+        value: Katana.Move.Release1
+      Value: {fileID: 11400000, guid: 37c45af09b784df6b37aa371376adb6b, type: 2}
+    - Key:
+        value: Katana.Move.Release0
+      Value: {fileID: 11400000, guid: 31fdb231848c44ddb66bac1cd5dc4256, type: 2}
+    - Key:
+        value: Katana.Move.Stance
+      Value: {fileID: 11400000, guid: 5b112f4587b046c29cca40a95748036f, type: 2}
+    - Key:
+        value: Katana.Move.Entry0
+      Value: {fileID: 11400000, guid: 1de5f4e024164420af71917bfb6604df, type: 2}
+    - Key:
+        value: Katana.Move.Parry0
+      Value: {fileID: 11400000, guid: 49b90f34572b44a68326973be9a50c58, type: 2}
+    - Key:
+        value: Katana.Move.DodgeCounter0
+      Value: {fileID: 11400000, guid: 45c2bb903287469cbdb8f5f719de275a, type: 2}
+    - Key:
+        value: Katana.FinalArt
+      Value: {fileID: 11400000, guid: ba8b652cdb0b41e29da7713d48bd3a78, type: 2}
+    - Key:
+        value: Katana.Art.Storm
+      Value: {fileID: 11400000, guid: 87b95616cee3403c83c72b069f8688b6, type: 2}
+    - Key:
+        value: Katana.Art.Ascend
+      Value: {fileID: 11400000, guid: 362ac97a448b4f3899ede82cee73b117, type: 2}
+    - Key:
+        value: Katana.Art.Flurry
+      Value: {fileID: 11400000, guid: 26106f65047844dab19ccfb85d6b6a9f, type: 2}
+    - Key:
+        value: Katana.Art.Shatter
+      Value: {fileID: 11400000, guid: cb51f969e2504129bed41bc530ab0d87, type: 2}
+    - Key:
+        value: Katana.Art.Iai
+      Value: {fileID: 11400000, guid: 120c8dac31884d55bf860b2d08b882e0, type: 2}
+    - Key:
+        value: Katana.Art.Rush
+      Value: {fileID: 11400000, guid: da6ae48d6e23412289c20a4781969b08, type: 2}
+    - Key:
+        value: Raon.Ability
+      Value: {fileID: 11400000, guid: 120c8dac31884d55bf860b2d08b882e0, type: 2}
+    - Key:
+        value: Raon.Iai
+      Value: {fileID: 11400000, guid: a6c9545e7e4bf0d4f814f1da79beaf1f, type: 2}
+    - Key:
+        value: Katana.Ultimate
+      Value: {fileID: 11400000, guid: ba8b652cdb0b41e29da7713d48bd3a78, type: 2}
+    - Key:
+        value: Katana.Light.02
+      Value: {fileID: 11400000, guid: 13fb9c698b3f50a4d82b987375d97df7, type: 2}
+  motionImpactCatalog: {fileID: 11400000, guid: 97d11601fa7fbef4b98f67723c0d8903, type: 2}
+  motionSlots:
+    _serializedList: []

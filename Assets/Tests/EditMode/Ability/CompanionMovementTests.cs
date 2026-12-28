@@ -3,6 +3,7 @@ using UnityEditor;
 using UnityEngine;
 using UPlayGround.Data.Party;
 using UPlayGround.Combat;
+using UPlayGround.Animation;
 using UPlayGround.Data.Path;
 using UPlayGround.Data.Event;
 using UPlayGround.MovementController;
@@ -559,6 +560,57 @@ namespace UPlayGround.Ability.Tests
             Assert.AreEqual(MotionTags.Stand_Idle_Turn_L90, CombatTurn.Select(-95));
             Assert.AreEqual(MotionTags.Stand_Idle_Turn_R90, CombatTurn.Select(85));
             Assert.AreEqual(MotionTags.Stand_Idle_Turn_180, CombatTurn.Select(-170));
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 되치기_접근은_루트를_더하지_않고_표적이_사라지면_멈춘다(int fps)
+        {
+            var owner = new GameObject("동료");
+            var enemy = new GameObject("표적");
+            try
+            {
+                var motion = owner.AddComponent<CompanionMotionWarp>();
+                motion.Initialize();
+                var clip = AssetDatabase.LoadAssetAtPath<MotionSetAsset>(
+                    "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/SwordShield_Move_Scoop.asset");
+                var move = (AttackExcursionEvent)clip.motionSet.motions[0].events.Find(e => e is AttackExcursionEvent);
+                float delta = 1f / fps;
+                enemy.transform.position = Vector3.forward * 2.4f;
+                motion.BeginAttack(enemy.transform, null);
+                move.Execute(owner);
+                Assert.IsFalse(motion.TryStep(Vector3.forward, delta, out _));
+                motion.EndAttack();
+                motion.BeginAttack(enemy.transform, null, true);
+                move.Execute(owner);
+                int frames = Mathf.CeilToInt((move.endTime - move.startTime) * fps);
+                for (int i = 1; i <= frames; i++)
+                {
+                    move.Tick(owner, (float)i / frames, delta);
+                    Assert.IsTrue(motion.TryStep(Vector3.right, delta, out var step));
+                    Assert.LessOrEqual(step.magnitude, move.maxSpeed * delta + .0001f);
+                    owner.transform.position += step;
+                    motion.CompleteStep();
+                }
+                Assert.AreEqual(0f, owner.transform.position.x);
+                Assert.AreEqual(move.stopDistance, enemy.transform.position.z - owner.transform.position.z, .001f);
+                enemy.transform.position += Vector3.forward * 5;
+                motion.TryStep(Vector3.forward, delta, out var extra);
+                Assert.Less(extra.magnitude, .001f);
+                owner.transform.position = Vector3.zero;
+                enemy.SetActive(false);
+                motion.TryStep(Vector3.forward, delta, out var stopped);
+                Assert.AreEqual(Vector3.zero, stopped);
+                move.OnCompleteEvent(owner);
+                Assert.IsFalse(motion.TryStep(Vector3.forward, delta, out _));
+                motion.EndAttack();
+            }
+            finally
+            {
+                Object.DestroyImmediate(owner);
+                Object.DestroyImmediate(enemy);
+            }
         }
 
         [Test]

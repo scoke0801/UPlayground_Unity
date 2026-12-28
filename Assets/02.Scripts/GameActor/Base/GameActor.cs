@@ -123,6 +123,21 @@ namespace UPlayGround
 
         /// <summary>LocalTimeScale이 누적 반영된 액터 고유 시각.</summary>
         public float ActorTime { get; private set; }
+        internal WeaponTechniqueState Techniques { get; private set; }
+
+        internal void BindTechniques(PlayerGuardRulesSO rules, PlayerActor leader)
+        {
+            var next = rules != null && leader != null ? leader.GetTechniques(CharacterType) : null;
+            if (Techniques != null && Techniques != next && Techniques.Owner == this) Techniques.Detach();
+            if (next?.Owner != null && next.Owner != this)
+            {
+                // 들어오는 동료는 같은 프레임 말까지 남아 있어도 더 이상 효과를 진행하지 않는다.
+                next.Owner.Techniques = null;
+                next.Detach();
+            }
+            Techniques = next;
+            next?.Attach(this, rules);
+        }
 
         public virtual ActorAnimator Animator => _animator;
         public BaseMoveAnimType MoveAnimType { get; set; } = BaseMoveAnimType.Run;
@@ -279,6 +294,7 @@ namespace UPlayGround
         protected virtual void Update()
         {
             ActorTime += DeltaTime;
+            Techniques?.Tick();
         }
 
         public void AddElementOverride(

@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: DualBlade.Art.Husk
+  m_EditorClassIdentifier:
+  motionSet:
+    schemaVersion: 1
+    motionSetName:
+    sections:
+    - id: section_76382b757cc044dcb2d1d2115ddd9658
+      displayName: Main
+      startTime: 0
+      defaultNextId:
+      endPolicy: 1
+    curves:
+    - id: d9cf9d46ec9e45e2a40d84e3e64b956d
+      steppedRate: 1
+      displayName: 동작 배속
+      channel: 0
+      targetId:
+      enabled: 1
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1.0757572
+          inSlope: Infinity
+          outSlope: Infinity
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        - serializedVersion: 3
+          time: 0.6666667
+          value: 0.8765429
+          inSlope: Infinity
+          outSlope: Infinity
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    sync:
+      groupId:
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id:
+      motionName:
+      motionClip: {fileID: 7400000, guid: 1ba1f40432212fb449eedccd26531de3, type: 3}
+      markers: []
+      clipStartTime: 0.02
+      clipEndTime: 0.74
+      playbackSpeed: 1.25493
+      events:
+      - rid: 1100002
+      - rid: 100001
+      - rid: 100002
+    internalBlendDuration: 0.07
+    baseLayerIndex: 0
+    globalEvents: []
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1100002
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.3346799
+        endTime: 0.5728603
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        maskOverride: 9
+    - rid: 100001
+      type: {class: WeaponTechniqueEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.2709316
+        endTime: 0.3085831
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        technique: 3
+        firstPhase: 0
+        duration: 3
+        radius: 2.6
+        lure: 9
+        shadowWidth: 0.32
+        shadowHeight: 1.65
+        shadowColor: {r: 0.34, g: 0.2, b: 0.84, a: 0.72}
+        shadowSafe: 0.36
+        shadowFade: 0.12
+        tornDelay: 0.05
+        tornGain: 1
+        burstKey: DefaultCombatHit
+        range: 9
+    - rid: 100002
+      type: {class: ComboWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.3346799
+        endTime: 0.5737369
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0

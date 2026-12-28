@@ -62,6 +62,10 @@ namespace UPlayGround
         }
         private Vector3 _destination;
 
+        internal PlayerActor TechniqueLeader => _leader;
+        internal PlayerEquipment TechniqueEquipment => _equipment;
+        internal float TechniqueHealth => _maximum;
+
         public void Prepare(PlayerActor leader, PlayerCharacterDefinitionSO definition,
             GameObject prefab, PartyConfigSO.CompanionSettings settings)
         {
@@ -69,6 +73,7 @@ namespace UPlayGround
             _settings = settings;
             _actorType = ActorType.Companion | ActorType.Combat;
             _characterActorType = definition.characterType;
+            BindTechniques(definition.guardRules, leader);
             var view = Instantiate(prefab, transform, false);
             _model = view.GetComponentInChildren<CharacterModelData>(true);
             _model.AssignDefinition(definition);
@@ -91,6 +96,13 @@ namespace UPlayGround
             PrepareTravel();
         }
 
+        protected override void OnDestroy()
+        {
+            // 잔류 공격이나 좁은 실내에서는 모델만 잠시 숨긴다. 실제 퇴장 때 소유권을 정리한다.
+            if (Techniques?.Owner == this) Techniques.Detach();
+            base.OnDestroy();
+        }
+
         public void Follow(int index, float delta, bool confined, CompanionTrail trail)
         {
             bool residual = SwapResidualAttackRunner.TryGetActivePose(CharacterType, out var pose);
@@ -108,7 +120,11 @@ namespace UPlayGround
                 gameObject.SetActive(visible);
                 ResetFollow();
             }
-            if (!visible) return;
+            if (!visible)
+            {
+                if (_leader.gameObject.activeInHierarchy && IsAlive()) Techniques?.TickHidden(delta);
+                return;
+            }
 
             bool holding = IsHoldingForLeader;
             if (holding)
@@ -148,10 +164,13 @@ namespace UPlayGround
                 FollowLeader();
                 PauseHere(leader.position);
             }
+            if (_down) StopAttack();
+            else if (_releaseIndex >= 0) ReleaseDraw();
+            else if (_attacking && Techniques?.ReversalStep >= 0) ContinueReversal();
             if (_attacking || _down || Time.time < _riseUntil)
             {
                 ResetFollow();
-                if (_attacking && !_down) AdjustAttackPosition(index, delta);
+                if (_attacking && !_down && _releaseIndex < 0) AdjustAttackPosition(index, delta);
                 return;
             }
             if (holding)

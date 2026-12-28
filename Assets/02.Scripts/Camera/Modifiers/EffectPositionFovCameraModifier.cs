@@ -28,6 +28,15 @@ namespace UPlayGround.CameraSystem
             frame.Pose.CameraPosition += displacement;
 
             float baseFOV = context.DistanceController?.BaseFOV ?? context.Settings.fovExplore;
+            // 벽이 카메라를 밀어도 확대되지 않도록 충돌 보정 전의 수동 줌 거리를 사용한다.
+            var settings = context.Settings;
+            if (settings.closeZoomStartDistance > settings.minDistance &&
+                frame.Pose.Distance < settings.closeZoomStartDistance &&
+                context.LockOn?.IsActive != true && context.LookAtOverride == null)
+            {
+                float zoom = Mathf.InverseLerp(settings.closeZoomStartDistance, settings.minDistance, frame.Pose.Distance);
+                baseFOV = Mathf.Max(1f, baseFOV - settings.closeZoomFovReduction * zoom);
+            }
             // 다른 채널의 연출이 남아 있어도 종료된 FOV 델타를 렌더 카메라에서 다시 읽지 않는다.
             frame.Pose.FieldOfView = baseFOV + frame.Effects.fovDelta;
         }

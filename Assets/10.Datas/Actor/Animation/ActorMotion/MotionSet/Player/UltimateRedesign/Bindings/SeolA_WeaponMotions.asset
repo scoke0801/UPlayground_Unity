@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: SeolA_WeaponMotions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 11400000, guid: 3437d3b2978e3c442ac4e1ae453ca083, type: 2}
+  faceTravel: 0
+  walkStride:
+    speed: 1.75218
+    stance: {x: 0.3125, y: 0.333333}
+    leftStance: {x: 0.8125, y: 0.364583}
+    cycles: 2
+    extra:
+    - left: {x: 0.8125, y: 0.364583}
+      right: {x: 0.3125, y: 0.354167}
+  runStride:
+    speed: 3.84344
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 2
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: -816838265298742368, guid: bc62ca77bbc2b2841a010310737975d1, type: 3}
+  measuredRunClip: {fileID: -3655541920858969155, guid: a791cdf310796c546b7a968d4994db69, type: 3}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: -5245127774780936626, guid: 9f461279803de3b4cbe5bc87d60ce49d, type: 3}
+    stride:
+      speed: 5.6575
+      stance: {x: 0.4375, y: 0.1875}
+      leftStance: {x: 0.9375, y: 0.208333}
+      cycles: 2
+      extra:
+      - left: {x: 1, y: 0.145833}
+        right: {x: 0.458333, y: 0.208333}
+  referenceLegLength: 0.683157
+  sprintSpeed: 5.6575
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.58
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.09564
+  attackWeaponType: 5
+  attackAbilitySet: {fileID: 11400000, guid: 9a3ef024f671d5c46b33becaa025c81e, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Bow.FinalArt
+      Value: {fileID: 11400000, guid: 3d4c34b1ee5a4e1c95d2b9fa25fc0cb5, type: 2}
+    - Key:
+        value: Bow.Ultimate
+      Value: {fileID: 11400000, guid: d81b97c163754f14e9f7698d64a9dc33, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList: []

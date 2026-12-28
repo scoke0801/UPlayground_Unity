@@ -6,6 +6,19 @@ namespace UPlayGround.Movement.Tests
 {
     public class ActorVelocityUtilityTests
     {
+        [TestCase(0f, 44f, 0f)]
+        [TestCase(-3f, 44f, 0f)]
+        [TestCase(8f, 44f, 8f)]
+        [TestCase(8f, 3f, 3f)]
+        [TestCase(0f, -3f, -3f)]
+        public void 지상_돌진은_충돌이_만든_추가_상승만_막는다(float requested, float solved, float expected)
+        {
+            var up = new Vector3(0, 1, 1).normalized;
+            Vector3 flat = new Vector3(7, 2, -2);
+            var result = ActorVelocityUtility.LimitTravelAscent(flat + up * solved, up, requested);
+            Assert.That(Vector3.Distance(result, flat + up * expected), Is.LessThan(0.00001f));
+        }
+
         [Test]
         public void ReplacePlanarPreserveVertical_루트Y를버리고_권위수직속도를보존한다()
         {

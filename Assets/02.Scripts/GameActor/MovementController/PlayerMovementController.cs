@@ -29,6 +29,7 @@ namespace UPlayGround.MovementController
         public InputCondition HeavyAttackInput;
 
         // 차지 공격
+        public bool  HeavyHeld;        // 같은 입력 표본의 강공격 유지 여부. 모으기 임계값과 구분한다.
         public bool  ChargeAttackHeld; // 현재 홀드 중 (임계값 초과)
         public float ChargeHoldTime;   // 누른 총 시간
         
@@ -51,6 +52,7 @@ namespace UPlayGround.MovementController
             ClearInputConditions();
             InteractHeld = false;
             SwimFastHeld = false;
+            HeavyHeld = false;
             ChargeAttackHeld = false;
             ChargeHoldTime = 0f;
         }
@@ -257,9 +259,58 @@ namespace UPlayGround.MovementController
             }
         }
         
+        private readonly RaycastHit[] _travelHits = new RaycastHit[16];
+        private bool _horizontalTravel;
+
+        protected override void ConstrainStateVelocity(ref Vector3 velocity, float deltaTime)
+        {
+            base.ConstrainStateVelocity(ref velocity, deltaTime);
+            if (deltaTime <= 0 || Actor?.Techniques?.HorizontalTravel != true) return;
+            var up = Motor.CharacterUp;
+            var flat = Vector3.ProjectOnPlane(velocity, up);
+            float distance = flat.magnitude * deltaTime;
+            if (distance <= KinematicCharacterMotor.CollisionOffset) return;
+            var dir = flat.normalized;
+            var capsule = Motor.Capsule;
+            var center = Motor.TransientPosition + Motor.TransientRotation * capsule.center;
+            float half = Mathf.Max(0f, capsule.height * .5f - capsule.radius);
+            int count = Physics.CapsuleCastNonAlloc(center + up * half, center - up * half,
+                capsule.radius, dir, _travelHits, distance, Motor.CollidableLayers, QueryTriggerInteraction.Ignore);
+            float advance = count == _travelHits.Length ? 0 : distance;
+            float slope = Mathf.Cos(Motor.MaxStableSlopeAngle * Mathf.Deg2Rad);
+            for (int i = 0; i < count; i++)
+            {
+                var hit = _travelHits[i];
+                if (hit.collider == null || hit.collider.transform.IsChildOf(transform) ||
+                    Vector3.Dot(hit.normal, up) >= slope || !IsColliderValidForCollisions(hit.collider) ||
+                    Physics.GetIgnoreCollision(capsule, hit.collider)) continue;
+                advance = Mathf.Min(advance, Mathf.Max(0, hit.distance - KinematicCharacterMotor.CollisionOffset));
+            }
+            if (advance < distance)
+                velocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(dir * (advance / deltaTime), velocity, up);
+        }
+
+        private float _requestedUp;
+
+        public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
+        {
+            base.UpdateVelocity(ref currentVelocity, deltaTime);
+            _horizontalTravel = Actor?.Techniques?.HorizontalTravel == true;
+            if (_horizontalTravel) _requestedUp = Vector3.Dot(currentVelocity, Motor.CharacterUp);
+        }
+
+        public override void AfterCharacterUpdate(float deltaTime)
+        {
+            base.AfterCharacterUpdate(deltaTime);
+            if (_horizontalTravel)
+                Motor.BaseVelocity = ActorVelocityUtility.LimitTravelAscent(
+                    Motor.BaseVelocity, Motor.CharacterUp, _requestedUp);
+        }
+
         public override bool IsColliderValidForCollisions(Collider collider)
             => base.IsColliderValidForCollisions(collider)
-               && (CurrentState is not PlayerAttackState attack || !attack.IgnoresEnemyBody(collider));
+               && (CurrentState is not PlayerAttackState attack || !attack.IgnoresEnemyBody(collider))
+               && (CurrentState is not PlayerDashAttackState dash || !dash.IgnoresEnemyBody(collider));
 
         public override void OnMovementHit(Collider hitCollider, Vector3 hitNormal, Vector3 hitPoint,
             ref HitStabilityReport hitStabilityReport)
@@ -319,6 +370,7 @@ namespace UPlayGround.MovementController
             return _inputState.HeavyAttackInput == InputCondition.Pressed;
         }
 
+        internal bool HeavyHeld => _inputState.HeavyHeld;
         public bool  IsChargeAttackHeld() => _inputState.ChargeAttackHeld;
         public float GetChargeHoldTime()  => _inputState.ChargeHoldTime;
 

@@ -559,6 +559,28 @@ namespace UPlayGround.Data.Party
             return true;
         }
 
+        /// <summary>이미 배치된 기술은 같은 칸에서 해제하고 다른 칸에서 서로 바꾼다.</summary>
+        public bool PlaceSkill(CharacterActorType type, AbilitySetSO set, int index, int poolIndex)
+        {
+            if (type == CharacterActorType.None || set == null || _preserved.ContainsKey(type) ||
+                (uint)index >= PlayerSkillLayout.EquippedCount) return false;
+            var skill = set.GetPoolSkill(poolIndex);
+            if (skill == null || !IsAbilityUnlocked(type, skill.abilityId)) return false;
+            for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
+            {
+                if (ResolveSkill(type, set, PlayerSkillLayout.At(i)) != skill) continue;
+                if (i != index) return SwapSkillSlots(type, set, i, index);
+                var ids = new List<string>(PlayerSkillLayout.EquippedCount);
+                for (int j = 0; j < PlayerSkillLayout.EquippedCount; j++)
+                    ids.Add(j == index ? string.Empty :
+                        ResolveSkill(type, set, PlayerSkillLayout.At(j))?.abilityId ?? string.Empty);
+                EnsureState(type).equippedSkillIds = ids;
+                OnSkillProgressChanged?.Invoke(type);
+                return true;
+            }
+            return TryEquipSkill(type, set, index, poolIndex);
+        }
+
         public bool TryEquipSkill(CharacterActorType type, AbilitySetSO set, int index, int poolIndex)
         {
             if (_preserved.ContainsKey(type)) return false;
@@ -627,6 +649,17 @@ namespace UPlayGround.Data.Party
                 equippedSkillIds = source.equippedSkillIds != null ? new List<string>(source.equippedSkillIds) : new(),
             };
             var tree = GetTree(type);
+            if (tree?.skillReplacements?.Count > 0)
+            {
+                // 한 기술로 합쳐진 슬롯은 앞의 배치를 유지하고 뒤만 비운다.
+                var slots = state.equippedSkillIds;
+                for (int i = 0; i < slots.Count; i++)
+                {
+                    string current = tree.ResolveSavedSkill(slots[i]);
+                    slots[i] = !string.IsNullOrEmpty(current) && slots.IndexOf(current, 0, i) >= 0
+                        ? string.Empty : current;
+                }
+            }
             MigrateRanks(tree, source.skillTreeVersion, state.takenNodes);
             bool compatible = source.skillTreeVersion <= (tree?.skillTreeVersion ?? 1);
             foreach (var entry in state.takenNodes)

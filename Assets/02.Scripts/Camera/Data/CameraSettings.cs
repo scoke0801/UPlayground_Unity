@@ -30,6 +30,8 @@ namespace UPlayGround.Data
         [Header("거리")]
         public float defaultDistance = 5.1f;
         public float minDistance = 3f;
+        [Tooltip("카메라 근접면에서 플레이어 캡슐까지의 페이드 시작 거리(m). 0이면 액터 기본값을 쓴다.")]
+        [Min(0f)] public float playerFadeStartDistance;
         public float maxDistance = 8.5f;
 
         [Header("회전")]
@@ -48,6 +50,10 @@ namespace UPlayGround.Data
 
         [Header("줌")]
         public float zoomSpeed = 0.5f;
+        [Tooltip("자유 시점에서 이 거리부터 최소 거리까지 시야각을 좁힌다. 최소 거리 이하면 끈다.")]
+        [Min(0f)] public float closeZoomStartDistance;
+        [Tooltip("최대 줌에서 줄일 수직 시야각(도).")]
+        [Min(0f)] public float closeZoomFovReduction;
 
         [Header("스무딩")]
         public float positionSmoothTime = 0.1f;

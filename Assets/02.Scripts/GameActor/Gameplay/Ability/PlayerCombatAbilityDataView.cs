@@ -14,6 +14,12 @@ namespace UPlayGround.Gameplay.Ability
     /// </summary>
     public sealed class PlayerCombatAbilityDataView
     {
+        public readonly List<AbilityAttackInfo> releaseAttacks = new();
+        public readonly List<AbilityAttackInfo> empoweredLight = new();
+        public readonly List<AbilityAttackInfo> flurry = new();
+        public readonly List<AbilityAttackInfo> crossFinish = new();
+        public readonly List<AbilityAttackInfo> fangFollowUp = new();
+        public readonly List<AbilityAttackInfo> reversalFollowUp = new();
         public readonly List<AbilityAttackInfo> liteComboAttackList = new();
         public readonly List<GameplayAbilitySO> liteComboAbilities = new();
         public readonly List<AbilityAttackInfo> heavyComboAttackList = new();
@@ -24,9 +30,12 @@ namespace UPlayGround.Gameplay.Ability
         public readonly List<AbilityAttackInfo> skillAttackList = new();
         public readonly List<ChargeStageData> chargeStages = new();
         public readonly List<GameplayAbilitySO> chargeStageAbilities = new();
+        public PlayerChargeAbilitySettings drawSettings;
         public readonly List<float> chargeStageThresholds = new();
         public readonly List<ComboRouteEntry> comboRoutes = new();
 
+        public AbilityAttackInfo dodgeAttack, heldLight;
+        public AbilityAttackInfo shadowReturn, hurlFollowUp;
         public AbilityAttackInfo counterAttack;
         public AbilityAttackInfo parryCounterAttack;
         public AbilityAttackInfo entryAttack;
@@ -72,11 +81,20 @@ namespace UPlayGround.Gameplay.Ability
                 view.jumpAttackList,
                 view.jumpAttackAbilities);
             AddSequence(set, PlayerCombatAbilitySlot.DashAttack, view.dashAttackList);
+            AddSequence(set, PlayerCombatAbilitySlot.EmpoweredLight, view.empoweredLight);
+            AddSequence(set, PlayerCombatAbilitySlot.Flurry, view.flurry);
+            AddSequence(set, PlayerCombatAbilitySlot.CrossFinish, view.crossFinish);
+            AddSequence(set, PlayerCombatAbilitySlot.FangFollowUp, view.fangFollowUp);
+            AddSequence(set, PlayerCombatAbilitySlot.ReversalFollowUp, view.reversalFollowUp);
             AddPlayerSlot(set, PlayerSkillSlot.Ability, view.skillAttackList, runtime);
             AddPlayerSlot(set, PlayerSkillSlot.Ultimate, view.skillAttackList, runtime);
             for (int i = 1; i < PlayerSkillLayout.EquippedCount; i++)
                 AddPlayerSlot(set, PlayerSkillLayout.At(i), view.skillAttackList, runtime);
 
+            view.shadowReturn = Resolve(set.GetCombatAbility(PlayerCombatAbilitySlot.ShadowReturn));
+            view.hurlFollowUp = Resolve(set.GetCombatAbility(PlayerCombatAbilitySlot.HurlFollowUp));
+            view.heldLight = Resolve(set.GetCombatAbility(PlayerCombatAbilitySlot.HeldLight));
+            view.dodgeAttack = Resolve(set.GetCombatAbility(PlayerCombatAbilitySlot.DodgeAttack));
             view.counterAttack = Resolve(
                 set.GetCombatAbility(PlayerCombatAbilitySlot.CounterAttack));
             view.parryCounterAttack = Resolve(
@@ -97,6 +115,12 @@ namespace UPlayGround.Gameplay.Ability
             PlayerChargeAbilitySettings charge = set.GetEffectiveCharge();
             if (charge != null)
             {
+                if (charge.HoldsUntilRelease) view.drawSettings = charge;
+                if (charge.stance != null)
+                {
+                    var pose = Resolve(charge.stance);
+                    if (pose != null) view.chargeMotionKey = pose.motionKey;
+                }
                 view.chargeStageThresholds.AddRange(charge.stageThresholds);
                 view.chargeInterruptActions = charge.interruptActions;
                 view.fullChargeVfxKey = charge.fullChargeVfxKey;
@@ -116,6 +140,7 @@ namespace UPlayGround.Gameplay.Ability
                         interruptActions = attack.interruptActions,
                     });
                     view.chargeStageAbilities.Add(ability);
+                    view.releaseAttacks.Add(attack);
                 }
             }
 

@@ -190,8 +190,16 @@ namespace UPlayGround.Animation
     }
 
     [RequireComponent(typeof(MotionEventExecutor))]
-    public partial class ActorAnimator : MonoBehaviour
+    public partial class ActorAnimator : MonoBehaviour, UPlayGround.CameraSystem.ICameraSnapshotClock
     {
+        bool UPlayGround.CameraSystem.ICameraSnapshotClock.TryGetSequenceTime(out float seconds)
+        {
+            seconds = 0f;
+            if (!this || !IsPlayingMotionSet) return false;
+            seconds = CurrentEvaluatedMotionSetTime;
+            return true;
+        }
+
         [Header("Actor Setting")]
         [SerializeField] private ActorAnimationMotionSet _motionSet;
 
@@ -1804,11 +1812,6 @@ namespace UPlayGround.Animation
             float timelineNormalized = _currentMotionSet.TotalDuration > 0f
                 ? Mathf.Clamp01(_globalTime / _currentMotionSet.TotalDuration)
                 : 0f;
-            float playbackRateCurve = EvaluateCurve(
-                MotionCurveChannel.PlaybackRate,
-                null,
-                timelineNormalized,
-                1f);
             float stretchRate = MotionTimelineResolver.EvaluateTimeStretchRate(
                 _currentMotionSet,
                 _globalTime,
@@ -1818,9 +1821,22 @@ namespace UPlayGround.Animation
                 null,
                 timelineNormalized,
                 1f);
-            _effectiveTimelineRate = stretchRate * _strideRate *
-                                     Mathf.Max(0f, playbackRateCurve) *
-                                     Mathf.Max(0f, stretchCurve);
+            float rate = stretchRate * _strideRate * Mathf.Max(0f, stretchCurve);
+            float duration = _currentMotionSet.TotalDuration;
+            float playbackRate = EvaluateCurve(MotionCurveChannel.PlaybackRate, null, timelineNormalized,
+                1f, duration > 0f ? deltaTime * rate / duration : 0f);
+            _effectiveTimelineRate = rate * Mathf.Max(0f, playbackRate);
+            // 프레임 정지로 짧은 돌진 전체를 건너뛰지 않도록 포즈와 타임라인을 함께 늦춘다.
+            if (deltaTime > 0 && GetCurrentMotion()?.events is { } events)
+            {
+                float advance = deltaTime * _effectiveTimelineRate;
+                for (int i = 0; i < events.Count; i++)
+                {
+                    if (events[i] is not AttackExcursionEvent { minimumSteps: > 0 } travel) continue;
+                    advance = travel.LimitAdvance(_globalTime, advance);
+                    _effectiveTimelineRate = advance / deltaTime;
+                }
+            }
             ApplyCurrentPlaybackSpeed();
             _globalTime += deltaTime * _effectiveTimelineRate;
             if (HandleSectionBoundary())
@@ -2045,6 +2061,7 @@ namespace UPlayGround.Animation
             foreach (var evt in motion.events)
             {
                 if (evt is not LoopEvent loopEvt) continue;
+                if (loopEvt.waitForSkillRelease && _actor?.Techniques?.ChoosingSpot != true) continue;
 
                 bool triggered = false;
 
@@ -2085,6 +2102,8 @@ namespace UPlayGround.Animation
             {
                 _activeLoopEvent = loopEvt;
                 _loopRemainingCount = loopEvt.loopCount;
+                if (loopEvt.useWheelTurns && _actor != null)
+                    _loopRemainingCount = _actor.Techniques?.WheelLoops ?? loopEvt.loopCount;
             }
 
             float duration = loopEvt.endTime - loopEvt.startTime;
@@ -2589,7 +2608,8 @@ namespace UPlayGround.Animation
             MotionCurveChannel channel,
             string targetId,
             float normalizedTime,
-            float fallback)
+            float fallback,
+            float normalizedDelta = 0f)
         {
             if (_currentMotionSet?.curves == null)
                 return fallback;
@@ -2610,7 +2630,9 @@ namespace UPlayGround.Animation
                 if (!matched)
                     continue;
 
-                return track.Evaluate(normalizedTime, fallback);
+                return channel == MotionCurveChannel.PlaybackRate && track.steppedRate
+                    ? track.PlaybackRate(normalizedTime, normalizedDelta)
+                    : track.Evaluate(normalizedTime, fallback);
             }
             return fallback;
         }

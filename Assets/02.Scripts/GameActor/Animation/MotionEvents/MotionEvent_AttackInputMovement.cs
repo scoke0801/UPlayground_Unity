@@ -22,6 +22,7 @@ namespace UPlayGround.Data.Event
     public sealed class AttackInputMovementEvent : MotionEventBase
     {
         [Min(0f)] public float speedMultiplier = 0.55f;
+        [Min(0)] public float walkSpeed;
         [Min(0f)] public float rotationSpeed = 360f;
 
         public override MotionEventEnemyExecutionPolicy EnemyExecutionPolicy => MotionEventEnemyExecutionPolicy.Ignored;

@@ -21,6 +21,15 @@ namespace UPlayGround.Data.Ability
         EntryAttackVsAirborne,
         SwapEvadeCounterAttack,
         SwapSpecialAttack,
+        EmpoweredLight,
+        Flurry,
+        CrossFinish,
+        DodgeAttack,
+        ShadowReturn,
+        ReversalFollowUp,
+        HeldLight,
+        FangFollowUp,
+        HurlFollowUp,
     }
 
     [Serializable]
@@ -34,8 +43,78 @@ namespace UPlayGround.Data.Ability
     [Serializable]
     public sealed class PlayerChargeAbilitySettings
     {
+        public GameplayAbilitySO stance;
+        [Tooltip("약공격을 모은 탄으로 바꾸는 최소 시간과 자동 발사까지의 총 시간")]
+        [Min(0)] public float lightHoldSeconds, lightFullSeconds;
+        public bool consumeCells, consumeShield, consumeFervor;
+        [Min(0)] public float damagePerBlade;
+        [Min(0)] public int beatReward;
+        [Min(0)] public float beatEarly, beatLate, beatDamage, beatBreak;
+        [Min(0)] public float finishPerStep, finishCap;
+
+        public bool OnBeat(float offset, bool landed) =>
+            landed && beatReward > 0 && offset >= -beatEarly && offset <= beatLate;
+        [Min(0)] public float cellSeconds, swiftCellSeconds, fullHoldSeconds;
+
+        public int PouredCells(float elapsed, bool swift, int available)
+        {
+            float step = swift ? swiftCellSeconds : cellSeconds;
+            if (step <= 0 || available <= 0) return 0;
+            return Mathf.Clamp(Mathf.FloorToInt(Mathf.Max(0, elapsed - stanceSeconds) / step), 0, available);
+        }
+        [Min(0)] public float flashEarly, flashLate, flashDamage = 1, flashBreak = 1;
+        [Min(0)] public float armorAfter, resistance, riposteWindow;
+        [Min(0)] public float riposteSafe, riposteRange;
+        // 모으기를 시작한 것만으로는 피해를 줄이지 않는다. 방어 불가 공격은 자세를 끊는다.
+        public bool CanWithstand(bool armored, bool released, AttackDefenseType type) =>
+            armorAfter > 0f && armored && !released && type != AttackDefenseType.Unblockable;
+
+        public bool CanAnswer(float elapsed, bool blockable) =>
+            blockable && riposteWindow > 0 && elapsed >= 0f && elapsed <= riposteWindow;
         public List<GameplayAbilitySO> stages = new();
+
+        // 준비 동작과 해제 동작을 따로 재생할 때 임계값은 입력부터의 경과 초다.
+        // 섬광 직전의 놓기 보정은 실제로 채운 단에 포함하지 않는다.
+        public float CompletedLoad(float elapsed, bool withstand = false)
+        {
+            if (stageThresholds == null || stageThresholds.Count == 0) return 0;
+            int stage = 0;
+            while (stage < stageThresholds.Count && elapsed >= stageThresholds[stage]) stage++;
+            if (withstand && stage < stageThresholds.Count) stage++;
+            return stage == 0 ? 0 : stageThresholds[stage - 1];
+        }
+
+        public int SelectStage(float held, out bool exact)
+        {
+            int stage = 0;
+            exact = false;
+            foreach (float at in stageThresholds)
+            {
+                bool last = stage == stageThresholds.Count - 1;
+                if (held < at - (last ? flashEarly : 0)) break;
+                stage++;
+                exact = last && flashLate > 0 && held <= at + flashLate;
+            }
+            return Mathf.Min(stage, stages.Count - 1);
+        }
         public List<float> stageThresholds = new();
+
+        [Tooltip("누르기 시작부터 발도 자세에 들어갈 때까지의 시간")]
+        [Min(0)] public float stanceSeconds;
+        [Tooltip("누르기 시작부터 모은 발도가 준비될 때까지의 시간")]
+        [Min(0)] public float readySeconds;
+        [Min(0)] public float readyDamageMultiplier = 1f;
+
+        [Min(0)] public float drawWalkSpeed;
+        [Range(0, 1)] public float minimumDrawDamage;
+
+        public float PartialDamage(float progress) => minimumDrawDamage > 0
+            ? Mathf.Lerp(minimumDrawDamage, 1f, progress) : 1f;
+
+        public bool HoldsUntilRelease => stanceSeconds > 0f && readySeconds > stanceSeconds;
+
+        /// <summary>루프 진입과 무관하게 강공격을 누른 총 시간으로 발도 준비도를 계산한다.</summary>
+        public float DrawProgress(float heldSeconds) => Mathf.InverseLerp(stanceSeconds, readySeconds, heldSeconds);
         public PlayerInterruptAction interruptActions = PlayerInterruptAction.Dodge;
         public string fullChargeVfxKey;
         public ActorSocketType fullChargeVfxSocket = ActorSocketType.Center;

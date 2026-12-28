@@ -1,0 +1,740 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Staff_FinalArt
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Staff_FinalArt
+    sections:
+    - id: section_15203556e7b2421ea6b0a3df2a932546
+      displayName: Main
+      startTime: 0
+      defaultNextId:
+      endPolicy: 1
+    curves:
+    - id: 627c4ae3c42a48c99822b74b2e7aa861
+      steppedRate: 1
+      displayName: 동작 배속
+      channel: 0
+      targetId:
+      enabled: 1
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1.25
+          inSlope: Infinity
+          outSlope: Infinity
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    sync:
+      groupId:
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: ee3083a355544fdebf5116eca40dd075
+      motionName: YeonHoa_CircleImpulse
+      motionClip: {fileID: 7400000, guid: 6c33795408bb8364b86ccabdb57dd772, type: 2}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 5.8
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 4777427827572867324
+    - rid: 4777427827572867325
+    - rid: 4777427827572867326
+    - rid: 4777427827572867327
+    - rid: 4777427827572867328
+    - rid: 4777427827572867329
+    - rid: 4777427827572867330
+    - rid: 4777427827572867331
+    - rid: 4777427827572867332
+    - rid: 4777427827572867333
+    - rid: 4777427827572867334
+    - rid: 881496510042301
+    - rid: 4777427827572867363
+    - rid: 4777427827572867365
+    - rid: 4777427827572867367
+    - rid: 4777427842930573476
+    - rid: 881496510042302
+    - rid: 881496510042303
+    - rid: 881496510042304
+    - rid: 881496510042305
+    - rid: 820000
+    layers:
+    - layerName: "\uC2A4\uD0DC\uD504 \uC624\uB978\uC190 \uC950\uAE30"
+      channelId: weapon.staff.rightHandGrip
+      concurrencyGroupId: weapon.staff.rightHandGrip
+      interruptionPolicy: 1
+      enabled: 1
+      animancerLayerIndex: 1
+      avatarMask: {fileID: 31900000, guid: 2794fea8e570d964ab48bf4d6030ff25, type: 2}
+      blendMode: 0
+      weight: 1
+      weightCurve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      holdLastFrame: 1
+      sync:
+        groupId:
+        role: 0
+        fallback: 1
+        triggerFollowerEvents: 0
+      motions:
+      - id: staff_right_hand_grip
+        motionName: "\uAE30\uC874 \uACF5\uACA9\uC758 \uC950\uAE30 \uC790\uC138"
+        motionClip: {fileID: 3094330708855449807, guid: cbb7060626d974743bb0d4c0ea0603bf, type: 3}
+        markers: []
+        clipStartTime: 0
+        clipEndTime: 0.033333335
+        playbackSpeed: 1
+        events: []
+      globalEvents: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4777427827572867324
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.9333333
+        endTime: 5.8
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        maskOverride: 1
+    - rid: 4777427827572867325
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 5.3
+        endTime: 5.8
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        maskOverride: 128
+    - rid: 4777427827572867326
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4333333
+        endTime: 3.5
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId:
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572867327
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.6
+        endTime: 3.6666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId:
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572867328
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.7666667
+        endTime: 3.8333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId:
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572867329
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.9333333
+        endTime: 4.0
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId:
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572867330
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.1
+        endTime: 4.1666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId:
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572867331
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.2666667
+        endTime: 4.3333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId:
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572867332
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.4333333
+        endTime: 4.5
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId:
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572867333
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.6666667
+        endTime: 4.7333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        hitPhaseIndex: 1
+        collisionSource: 1
+        hitboxGroupId:
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572867334
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4333333
+        endTime: 4.8
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 7961915039641327585, guid: 5d505462725c4a22879b30f7992b8054, type: 3}
+        spawnPointName:
+        offset: {x: 0.1, y: 0, z: 0.82}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 881496510042301
+      type: {class: CameraSnapshotSequenceEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0
+        endTime: 5.2
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        enemyExecutionPolicy: 1
+        profile: {fileID: 11400000, guid: 9b0c11d734b4b4e43b03f47b4e2c3990, type: 2}
+        overrideActorAnchor: 0
+        overrideLookAtTarget: 0
+        restorePreviousOnComplete: 1
+        followMotionTime: 1
+        sourceOffset: 0
+    - rid: 4777427827572867363
+      type: {class: CameraEffectEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4333333
+        endTime: 3.6333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        effectDataList:
+        - {fileID: 11400000, guid: aeeef407aed6c14409655c9a95fe866f, type: 2}
+        lockCameraInput: 0
+        enemyExecutionPolicy: 1
+    - rid: 4777427827572867365
+      type: {class: CameraEffectEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4333333
+        endTime: 4.7333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        effectDataList:
+        - {fileID: 11400000, guid: 63b132ad3ab3c084c974ce59b5d7992a, type: 2}
+        lockCameraInput: 0
+        enemyExecutionPolicy: 1
+    - rid: 4777427827572867367
+      type: {class: UltimateFaceStripMotionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0
+        endTime: 5.8
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        accentColor: {r: 1, g: 1, b: 1, a: 1}
+        inDuration: 0.24
+        hold: 0.19
+        outDuration: 0.3
+        faceDelay: 0.04
+        breathScale: 0.015
+        flashDuration: 0.1
+    - rid: 4777427842930573476
+      type: {class: WeaponGripOffsetEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0
+        endTime: 5.8
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: -100
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        slot: 0
+        translationOffset: {x: 0.47939897, y: 0.14576212, z: -0.0069421246}
+    - rid: 881496510042302
+      type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4333333
+        endTime: 3.4333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        soundKey:
+        audioClip: {fileID: 8300000, guid: 7c1d87cd132b85745910f7763178c846, type: 3}
+        volume: 0.72
+        is3D: 1
+    - rid: 881496510042303
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.0666667
+        endTime: 3.4666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 5545727465423975640, guid: 5d505462725c4a22879b30f7992b8050, type: 3}
+        spawnPointName: Staff
+        offset: {x: 0, y: -0.5772, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 881496510042304
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.0666667
+        endTime: 3.4666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 5545727465423975640, guid: 5d505462725c4a22879b30f7992b8051, type: 3}
+        spawnPointName: Staff
+        offset: {x: 0, y: -0.5772, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 881496510042305
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.3666667
+        endTime: 1.4666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 1658448689254514, guid: c60159d605a6459d949ff5d349da5ba0, type: 3}
+        spawnPointName:
+        offset: {x: 0, y: 0.05, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 0
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 820000
+      type: {class: WeaponTechniqueEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.733
+        endTime: 4.753
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        technique: 10
+        ratio: 0.3

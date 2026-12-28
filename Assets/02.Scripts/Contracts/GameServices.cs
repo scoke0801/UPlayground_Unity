@@ -255,6 +255,7 @@ namespace UPlayGround.Manager
     public interface ICameraViewService : IGameService
     {
         CameraModeType CurrentCameraMode { get; }
+        float PlayerFadeStartDistance => 0f;
         UnityEngine.Camera GetMainCamera();
     }
 

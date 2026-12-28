@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
+  m_Name: AbilitySet_GreatSwordArts
+  m_EditorClassIdentifier:
+  tagTriggerMigrationVersion: 1
+  editorMemo:
+  baseSet: {fileID: 11400000, guid: d8ba648076392a24584efdb54dcd5e3e, type: 2}
+  abilityOverrides: []
+  playerSlots:
+  - slot: 1
+    ability: {fileID: 11400000, guid: 4651d31149af424bbab5d0cf1c060f73, type: 2}
+  - slot: 0
+    ability: {fileID: 11400000, guid: c381e51442444b0587e6c38d5b1b3a34, type: 2}
+  - slot: 3
+    ability: {fileID: 11400000, guid: 551dee97ee924fda84a0886947ccd9d2, type: 2}
+  skillPool:
+  - {fileID: 11400000, guid: c381e51442444b0587e6c38d5b1b3a34, type: 2}
+  - {fileID: 11400000, guid: 6ee4a649f9f2433cbc1cd0368ffc295a, type: 2}
+  - {fileID: 11400000, guid: 472b73ccad1c489caa079b52c52fd059, type: 2}
+  - {fileID: 11400000, guid: b75543165bc849ccad3295e25db037de, type: 2}
+  - {fileID: 11400000, guid: 4bfd17387e8c4ecd9a890adb4c0a97e1, type: 2}
+  - {fileID: 11400000, guid: 551dee97ee924fda84a0886947ccd9d2, type: 2}
+  additionalAbilities: []
+  combatBindings:
+  - slot: 0
+    abilities:
+    - {fileID: 11400000, guid: 7e171c01225f41dda7e22b8de919b4d4, type: 2}
+    - {fileID: 11400000, guid: 204d787f72e54bf39c950376d0a47e5c, type: 2}
+    - {fileID: 11400000, guid: 1eb744d97f6c44468f4d6b9248bf99ac, type: 2}
+  - slot: 3
+    abilities:
+    - {fileID: 11400000, guid: 37d9c3573d474ebfad5c982ca7e4b10b, type: 2}
+  - slot: 1
+    abilities:
+    - {fileID: 11400000, guid: 444b314b68bc4ca49aca2e2753b071dd, type: 2}
+  overrideCharge: 1
+  charge:
+    stance: {fileID: 11400000, guid: 73a97957d9524059ae859ff6c5090681, type: 2}
+    stanceSeconds: 0.18
+    readySeconds: 1.5
+    fullHoldSeconds: 1.7
+    flashEarly: 0.08
+    flashLate: 0.2
+    flashDamage: 1.2
+    flashBreak: 1.2
+    armorAfter: 0.45
+    resistance: 0.45
+    stages:
+    - {fileID: 11400000, guid: 2098696962d84e5a8a7c1a80c751a6d4, type: 2}
+    - {fileID: 11400000, guid: 359db052f01f4961b1b265013c58b530, type: 2}
+    - {fileID: 11400000, guid: 1cd47791ce1d45398c585257c5eb79c3, type: 2}
+    - {fileID: 11400000, guid: e119ba2a624b4c7bbe780baafaaf95c8, type: 2}
+    stageThresholds:
+    - 0.45
+    - 0.95
+    - 1.5
+    interruptActions: 5
+    fullChargeVfxKey: playerFullChargeFX
+    fullChargeVfxSocket: 3

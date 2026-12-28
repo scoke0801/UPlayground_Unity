@@ -18,6 +18,34 @@ namespace UPlayGround.Components
         private readonly float _perfectDodgeWindow;
 
         private int _guardHitCount;
+        private float _lastBlock;
+        private float _lowered;
+        private bool _rearmed;
+        public PlayerGuardRulesSO Rules { get; private set; }
+        public int ShieldPower { get; private set; }
+        internal bool SpendBlock()
+        {
+            if (ShieldPower <= 0) return false;
+            ShieldPower--;
+            return true;
+        }
+
+        internal int SpendShieldPower()
+        {
+            int power = ShieldPower;
+            ShieldPower = 0;
+            return power;
+        }
+
+        /// <summary>교대 시 이전 모델의 가드 내구도와 반격 기회를 넘기지 않는다.</summary>
+        public void BindRules(PlayerGuardRulesSO rules)
+        {
+            if (Rules != null || rules != null) Reset();
+            Rules = rules;
+        }
+
+        /// <summary>방패를 내린 시간부터 다시 들기와 내구도 회복 시간을 잰다.</summary>
+        public void EndGuard() => _lowered = Now;
         private float _guardEndTime = -999f;
         private float _perfectGuardCounterEndTime = -999f;
         private float _parryCounterEndTime = -999f;
@@ -79,7 +107,7 @@ namespace UPlayGround.Components
 
         public bool IsGuardBroken { get; private set; }
         public int GuardHitCount => _guardHitCount;
-        public int MaxGuardCount => DefensePolicy?.ResolveMaxGuardCount(_maxGuardCount) ?? _maxGuardCount;
+        public int MaxGuardCount => Rules != null ? Rules.blockLimit : DefensePolicy?.ResolveMaxGuardCount(_maxGuardCount) ?? _maxGuardCount;
         private float Now => _owner != null ? _owner.ActorTime : Time.time;
         private CombatDefensePolicySO DefensePolicy => _owner?.Definition?.EffectiveCombatDefensePolicy;
 
@@ -91,19 +119,20 @@ namespace UPlayGround.Components
         public float AssistParryWindowDuration =>
             DefensePolicy?.ResolveAssistParryWindow(_assistParryWindow) ?? _assistParryWindow;
         public float PerfectGuardWindowDuration =>
+            Rules != null ? (_rearmed ? Rules.perfectWindow : 0f) :
             DefensePolicy?.ResolvePerfectGuardWindow(_perfectGuardWindow) ?? _perfectGuardWindow;
         public bool IsPerfectDodgeWindow => Now <= _perfectDodgeWindowEnd;
 
         public void OpenPerfectDodge()
         {
-            float duration = DefensePolicy?.ResolvePerfectDodgeWindow(_perfectDodgeWindow)
+            float duration = Rules?.perfectDodgeWindow ?? DefensePolicy?.ResolvePerfectDodgeWindow(_perfectDodgeWindow)
                              ?? _perfectDodgeWindow;
             _perfectDodgeWindowEnd = Now + duration;
         }
         public void ClosePerfectDodge() => _perfectDodgeWindowEnd = -999f;
 
         public void OpenPerfectGuardCounter(float duration = -1f)
-            => _perfectGuardCounterEndTime = Now + ResolveDuration(duration, _perfectGuardCounterWindow);
+            => _perfectGuardCounterEndTime = Now + (Rules?.counterWindow ?? ResolveDuration(duration, _perfectGuardCounterWindow));
 
         public void ClosePerfectGuardCounter() => _perfectGuardCounterEndTime = -999f;
 
@@ -121,7 +150,7 @@ namespace UPlayGround.Components
 
         public void OpenDodgeCounter(GameActor target, float duration = -1f)
         {
-            _dodgeCounterEndTime = Now + ResolveDuration(duration, _dodgeCounterWindow);
+            _dodgeCounterEndTime = Now + (Rules?.counterWindow ?? ResolveDuration(duration, _dodgeCounterWindow));
             _dodgeCounterTarget = target;
         }
 
@@ -149,6 +178,12 @@ namespace UPlayGround.Components
         /// <summary>가드 피격을 적용하기 전에 최종 방어 결과를 부수효과 없이 계산한다.</summary>
         public DefenseOutcome PreviewGuardOutcome(bool isPerfectGuardWindow)
         {
+            if (Rules != null)
+            {
+                if (isPerfectGuardWindow) return DefenseOutcome.PerfectGuard;
+                return Now - _lastBlock < Rules.repeatWindow
+                    ? DefenseOutcome.GuardBreak : DefenseOutcome.Block;
+            }
             if (IsGuardBroken || _guardHitCount + 1 >= MaxGuardCount)
                 return DefenseOutcome.GuardBreak;
 
@@ -167,6 +202,28 @@ namespace UPlayGround.Components
                 return;
             }
 
+            if (Rules != null)
+            {
+                if (outcome == DefenseOutcome.Block) _lastBlock = Now;
+                if (outcome == DefenseOutcome.GuardBreak)
+                {
+                    _lastBlock = float.NegativeInfinity;
+                    IsGuardBroken = true;
+                    return;
+                }
+                if (Rules.blockLimit > 0)
+                {
+                    ShieldPower = Mathf.Min(Rules.maxPower, ShieldPower +
+                        (outcome == DefenseOutcome.PerfectGuard ? Rules.perfectPower : Rules.blockPower));
+                    if (++_guardHitCount >= Rules.blockLimit)
+                    {
+                        IsGuardBroken = true;
+                        _guardEndTime = Now;
+                    }
+                }
+                return;
+            }
+
             _guardHitCount++;
             IsGuardBroken = outcome == DefenseOutcome.GuardBreak
                             || _guardHitCount >= MaxGuardCount;
@@ -174,6 +231,8 @@ namespace UPlayGround.Components
 
         public bool CanGuard()
         {
+            if (Rules != null)
+                return _owner?.Techniques?.ShieldAway != true && Rules.halfAngleRadians > 0f && Now - _guardEndTime >= Rules.lowerReset;
             float resetDelay = DefensePolicy?.ResolveGuardResetDelay(_guardResetDelay)
                                ?? _guardResetDelay;
             return Now - _guardEndTime >= resetDelay;
@@ -182,7 +241,13 @@ namespace UPlayGround.Components
         public void BeginGuard()
         {
             IsGuardBroken = false;
-            _guardHitCount = 0;
+            if (Rules == null || Now - _lowered >= Rules.lowerReset) _guardHitCount = 0;
+            _rearmed = Rules == null || Now - _lowered >= Rules.perfectRearm;
+            if (!_rearmed)
+            {
+                _projectileGuardActionId = 0;
+                return;
+            }
             BeginProjectileGuard(Time.time, DefensePolicy);
         }
 
@@ -212,6 +277,8 @@ namespace UPlayGround.Components
 
         public void Reset()
         {
+            _lastBlock = _lowered = float.NegativeInfinity;
+            ShieldPower = 0;
             _projectileGuardHeld = false;
             _projectileInputId = _consumedProjectileInputId = _projectileGuardActionId = _rewardedProjectileActionId = 0;
             _projectileGuardStart = _projectileGuardEnd = float.NegativeInfinity;

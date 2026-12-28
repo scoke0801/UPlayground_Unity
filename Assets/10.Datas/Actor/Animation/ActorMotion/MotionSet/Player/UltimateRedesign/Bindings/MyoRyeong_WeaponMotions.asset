@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: MyoRyeong_WeaponMotions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 11400000, guid: 8a730459abdbe6247ad9a2c3ae5951e6, type: 2}
+  faceTravel: 0
+  walkStride:
+    speed: 1.3808
+    stance: {x: 0.3125, y: 0.4375}
+    leftStance: {x: 0.8125, y: 0.447917}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 3.36409
+    stance: {x: 0.458333, y: 0.1875}
+    leftStance: {x: 0.854167, y: 0.333333}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: a86a84f5445f38347802fbad1abded6c, type: 3}
+  measuredRunClip: {fileID: 7400000, guid: e44a17659a212fe4caeb37c1a4f1a59c, type: 3}
+  slotStrides: []
+  referenceLegLength: 0.679895
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.58
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.09519
+  attackWeaponType: 2
+  attackAbilitySet: {fileID: 11400000, guid: df85c370ac078ca49aac7b821b0af6e0, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: SwordShield.FinalArt
+      Value: {fileID: 11400000, guid: 9448bca7069b5734fba1634838c1f45e, type: 2}
+    - Key:
+        value: SwordShield.Ultimate
+      Value: {fileID: 11400000, guid: 9448bca7069b5734fba1634838c1f45e, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList: []

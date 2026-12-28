@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
   m_Name: Humanoid_Player_StaffAnimationSet
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   fallbackMotionSet: {fileID: 0}
   faceTravel: 0
   groundRetreat: 0
@@ -112,13 +112,82 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
-  leftToePath: 
-  rightToePath: 
+  leftToePath:
+  rightToePath:
   maxPlantCorrection: 0.10595
   attackWeaponType: 4
   attackAbilitySet: {fileID: 11400000, guid: f868eb7d695a392469d3b72a3d6bf7be, type: 2}
   abilityMotions:
     _serializedList:
+    - Key:
+        value: Staff.Move.Dodge
+      Value: {fileID: 11400000, guid: 9bc2dd0c91de4c44b28ed2237844fd8f, type: 2}
+    - Key:
+        value: Staff.Move.Release3
+      Value: {fileID: 11400000, guid: 405dd404f04a4b458cc3e85b1e7211cc, type: 2}
+    - Key:
+        value: Staff.Move.Release2
+      Value: {fileID: 11400000, guid: 7fcb0b205ca746e3a5f9fe0f84fb5216, type: 2}
+    - Key:
+        value: Staff.Move.Release1
+      Value: {fileID: 11400000, guid: 52815417216147ca89a562adc469a928, type: 2}
+    - Key:
+        value: Staff.Move.Release0
+      Value: {fileID: 11400000, guid: 074cd5d9674a4ce088f315a04622391f, type: 2}
+    - Key:
+        value: Staff.Move.Stance
+      Value: {fileID: 11400000, guid: e43d5cff0b8c4d689afe83ffeb30fb27, type: 2}
+    - Key:
+        value: Staff.Move.Heavy1
+      Value: {fileID: 11400000, guid: 08727e99b3554124b0d901bb7c6814cc, type: 2}
+    - Key:
+        value: Staff.Move.Heavy0
+      Value: {fileID: 11400000, guid: b95dbefc36e543538f8fdee728de85ce, type: 2}
+    - Key:
+        value: Staff.Move.Orb
+      Value: {fileID: 11400000, guid: 49780db69e3a47f09d9024e0e34a6535, type: 2}
+    - Key:
+        value: Staff.Move.Dash0
+      Value: {fileID: 11400000, guid: 41fb662275c34d9badbe98fd012faa4b, type: 2}
+    - Key:
+        value: Staff.Move.Air2
+      Value: {fileID: 11400000, guid: 12df6d1db46146b5a8703d1caa077ef2, type: 2}
+    - Key:
+        value: Staff.Move.Air1
+      Value: {fileID: 11400000, guid: a6a20bc0d02540f990b25fd2e5742437, type: 2}
+    - Key:
+        value: Staff.Move.Air0
+      Value: {fileID: 11400000, guid: f8133e23464d480c940e67b2d2f12bf8, type: 2}
+    - Key:
+        value: Staff.Move.Light2
+      Value: {fileID: 11400000, guid: 6cb7b4e6302c401f88f8ed5e598b6cd7, type: 2}
+    - Key:
+        value: Staff.Move.Light1
+      Value: {fileID: 11400000, guid: 87ca3bece4674bfaa07774097ae492c2, type: 2}
+    - Key:
+        value: Staff.Move.Light0
+      Value: {fileID: 11400000, guid: ee4e2443d20c4132914b24d9f86a6195, type: 2}
+    - Key:
+        value: Staff.FinalArt
+      Value: {fileID: 11400000, guid: 8b9e63800329457db5e8b56d29ab1b8d, type: 2}
+    - Key:
+        value: Staff.Art.Comet
+      Value: {fileID: 11400000, guid: 2383bae2cb1345c7bfe6553a27f67ffd, type: 2}
+    - Key:
+        value: Staff.Art.Haven
+      Value: {fileID: 11400000, guid: a5821ec9cb3b4046885ac7e9924e1102, type: 2}
+    - Key:
+        value: Staff.Art.Rain
+      Value: {fileID: 11400000, guid: 6697b9dbec1e43e586eab550efac79f7, type: 2}
+    - Key:
+        value: Staff.Art.Spark
+      Value: {fileID: 11400000, guid: 76aa31117d0a476db4b9e01c30d27b76, type: 2}
+    - Key:
+        value: Staff.Art.Nova
+      Value: {fileID: 11400000, guid: 3c7a4d3a0e20473381b8416d253b9fe5, type: 2}
+    - Key:
+        value: Staff.Art.Pulse
+      Value: {fileID: 11400000, guid: 5f14ad39f78e4de0bd9e5f202daaf260, type: 2}
     - Key:
         value: Katana.Ability
       Value: {fileID: 11400000, guid: d5c61b55305657f4aa6724958d7f26d8, type: 2}

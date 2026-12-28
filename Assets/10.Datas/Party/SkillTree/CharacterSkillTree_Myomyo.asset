@@ -14,6 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 10
   skillTreeVersion: 3
+  skillReplacements:
+  - previous: Player.Staff.Ultimate
+    current: Player.Staff.FinalArt
+  - previous: Player.Staff.Ability
+    current: Player.Staff.Art.Spark
+  - previous: Player.Staff.Spark
+    current: Player.Staff.Art.Haven
+  - previous: Player.Staff.Pulse
+    current: Player.Staff.Art.Pulse
+  - previous: Player.Staff.Comet
+    current: Player.Staff.Art.Comet
+  - previous: Player.Staff.Nova
+    current: Player.Staff.Art.Nova
   nodeIdMigrations:
   - fromVersion: 2
     oldNodeId: Komoe.Survival.Step
@@ -66,9 +79,9 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000001007
   - nodeId: Komoe.Special.SpiritArt
-    displayNameKey: "마력탄"
+    displayNameKey: "불꽃탄"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "떨어진 자리에 불길이 남아 탄다. 불길 위에서 별을 터뜨리면 함께 터진다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -80,8 +93,23 @@ MonoBehaviour:
     layoutPosition: {x: -105, y: 0}
     effects:
     - rid: 8000000000000001009
+  - nodeId: Myomyo.Special.Rain
+    displayNameKey: "치유의 꽃비"
+    categoryName: 기본 기술
+    descriptionKey: "동료 모두의 체력을 회복하고, 10초 동안 조금씩 더 아물게 한다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 525, y: 0}
+    effects:
+    - rid: 9182100000000000021
   - nodeId: Komoe.Special.GreatInvocation
-    displayNameKey: "대강신"
+    displayNameKey: "만화 해방"
     categoryName: 기본 기술
     descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -175,7 +203,7 @@ MonoBehaviour:
   - nodeId: Komoe.Special.PulseArt
     displayNameKey: "파동탄"
     categoryName: 기술
-    descriptionKey: "마력의 파동으로 적의 자세를 흔든다."
+    descriptionKey: "지팡이를 내질러 앞의 적을 멀리 밀어낸다. 맞으면 별이 두 개 생긴다."
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 2
     maxRank: 1
@@ -205,9 +233,9 @@ MonoBehaviour:
     effects:
     - rid: 8700000000000000009
   - nodeId: Komoe.Special.SparkArt
-    displayNameKey: "불꽃탄"
+    displayNameKey: "별의 가호"
     categoryName: 기술
-    descriptionKey: "지팡이 끝에서 작은 마력탄을 쏜다."
+    descriptionKey: "발밑에 원을 깐다. 그 안에서는 별이 빨리 모이고 맞아도 끊기지 않으며, 동료의 공격력도 오른다."
     icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 2
     maxRank: 1
@@ -289,7 +317,7 @@ MonoBehaviour:
   - nodeId: Komoe.Special.NovaArt
     displayNameKey: "별의 폭발"
     categoryName: 기술
-    descriptionKey: "응축한 마력을 한꺼번에 방출해 큰 피해를 준다."
+    descriptionKey: "몸 둘레를 터뜨려 붙은 적을 모두 튕겨 내고 뒤로 물러난다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
@@ -305,7 +333,7 @@ MonoBehaviour:
   - nodeId: Komoe.Special.CometArt
     displayNameKey: "혜성"
     categoryName: 기술
-    descriptionKey: "마력을 한 줄기로 모아 쏘아 보낸다."
+    descriptionKey: "누르고 있으면 떨어질 자리를 고르고, 놓으면 별을 모두 써서 큰 별을 떨어뜨린다. 별이 많을수록 크다."
     icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 3
     maxRank: 1
@@ -625,14 +653,14 @@ MonoBehaviour:
     - rid: 8000000000000001009
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Ability
-        unlockedLabel: "마력탄"
+        abilityId: Player.Staff.Art.Spark
+        unlockedLabel: "불꽃탄"
         grantedByDefault: 1
     - rid: 8000000000000001013
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Ultimate
-        unlockedLabel: "대강신"
+        abilityId: Player.Staff.FinalArt
+        unlockedLabel: "만화 해방"
         grantedByDefault: 1
     - rid: 8000000000000001008
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -667,7 +695,7 @@ MonoBehaviour:
     - rid: 8804563990568239344
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Pulse
+        abilityId: Player.Staff.Art.Pulse
         unlockedLabel: "파동탄"
         grantedByDefault: 0
     - rid: 8700000000000000009
@@ -677,8 +705,8 @@ MonoBehaviour:
     - rid: 8804563990568239345
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Spark
-        unlockedLabel: "불꽃탄"
+        abilityId: Player.Staff.Art.Haven
+        unlockedLabel: "별의 가호"
         grantedByDefault: 0
     - rid: 8000000000000001002
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -705,13 +733,13 @@ MonoBehaviour:
     - rid: 8804563990568239346
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Nova
+        abilityId: Player.Staff.Art.Nova
         unlockedLabel: "별의 폭발"
         grantedByDefault: 0
     - rid: 8804563990568239347
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Comet
+        abilityId: Player.Staff.Art.Comet
         unlockedLabel: "혜성"
         grantedByDefault: 0
     - rid: 8700000000000000017
@@ -755,7 +783,7 @@ MonoBehaviour:
     - rid: 8700000000000000024
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Pulse
+        abilityId: Player.Staff.Art.Pulse
         kind: 1
         operation: 1
         valuePerRank: 0.08
@@ -766,14 +794,14 @@ MonoBehaviour:
     - rid: 8700000000000000026
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Spark
+        abilityId: Player.Staff.Art.Haven
         kind: 2
         operation: 1
         valuePerRank: -0.05
     - rid: 8804563990568239348
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Comet
+        abilityId: Player.Staff.Art.Comet
         kind: 0
         operation: 1
         valuePerRank: 0.06
@@ -784,7 +812,7 @@ MonoBehaviour:
     - rid: 8700000000000000029
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Nova
+        abilityId: Player.Staff.Art.Nova
         kind: 0
         operation: 1
         valuePerRank: 0.06
@@ -809,7 +837,7 @@ MonoBehaviour:
     - rid: 8700000000000000033
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Staff.Pulse
+        abilityId: Player.Staff.Art.Pulse
         kind: 2
         operation: 1
         valuePerRank: -0.05
@@ -819,3 +847,9 @@ MonoBehaviour:
         attributeId: Combat.CritRate
         operation: 0
         valuePerRank: 0.03
+    - rid: 9182100000000000021
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Staff.Art.Rain
+        unlockedLabel: "치유의 꽃비"
+        grantedByDefault: 1

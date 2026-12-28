@@ -14,6 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 5
   skillTreeVersion: 3
+  skillReplacements:
+  - previous: Player.Bow.Ultimate
+    current: Player.Bow.FinalArt
+  - previous: Player.Bow.Ability
+    current: Player.Bow.Art.Volley
+  - previous: Player.Bow.Snap
+    current: Player.Bow.Art.Snap
+  - previous: Player.Bow.Falcon
+    current: Player.Bow.Art.Falcon
+  - previous: Player.Bow.Split
+    current: Player.Bow.Art.Split
+  - previous: Player.Bow.Meteor
+    current: Player.Bow.Art.Meteor
   nodeIdMigrations:
   - fromVersion: 2
     oldNodeId: Nenmir.Survival.WindEscape
@@ -85,9 +98,9 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000508
   - nodeId: Nenmir.Special.PiercingShot
-    displayNameKey: "꿰뚫는 화살"
+    displayNameKey: "추적 일제사"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "누르고 있으면 표식마다 조준이 걸린다. 놓으면 그 수만큼 화살이 휘어 날아가 하나씩 터뜨린다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -99,8 +112,23 @@ MonoBehaviour:
     layoutPosition: {x: 105, y: 0}
     effects:
     - rid: 8000000000000000509
+  - nodeId: SeolA.Special.Hawk
+    displayNameKey: "매의 눈"
+    categoryName: 기본 기술
+    descriptionKey: "10초 동안 표식이 두 배로 쌓이고, 시위를 당기는 동안 맞아도 움찔하지 않는다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 525, y: 0}
+    effects:
+    - rid: 9182100000000000021
   - nodeId: Nenmir.Special.FallingStars
-    displayNameKey: "낙성우"
+    displayNameKey: "빙성 관일"
     categoryName: 기본 기술
     descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -179,7 +207,7 @@ MonoBehaviour:
   - nodeId: Nenmir.Special.SnapArt
     displayNameKey: "속사"
     categoryName: 기술
-    descriptionKey: "시위를 짧게 당겨 화살 한 발을 쏜다."
+    descriptionKey: "일곱 발을 쏟아 낸다. 표식이 적은 적부터 겨누며, 맞은 적은 표식이 가득 찬다."
     icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 2
     maxRank: 1
@@ -211,7 +239,7 @@ MonoBehaviour:
   - nodeId: Nenmir.Special.SplitArt
     displayNameKey: "파쇄시"
     categoryName: 기술
-    descriptionKey: "세 발을 이어 쏴 적의 자세를 무너뜨린다."
+    descriptionKey: "세 갈래로 쏘며 뛰어 물러난다. 바짝 붙은 적은 세 발을 모두 맞고 멀리 밀려난다."
     icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 2
     maxRank: 1
@@ -293,7 +321,7 @@ MonoBehaviour:
   - nodeId: Nenmir.Special.FalconArt
     displayNameKey: "집중 사격"
     categoryName: 기술
-    descriptionKey: "한 발에 집중해 큰 피해를 준다."
+    descriptionKey: "당길 틈이 없을 때 바로 꿰뚫는다. 표식을 터뜨리지만, 쏜 힘에 크게 굴러 물러난다."
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 3
     maxRank: 1
@@ -309,7 +337,7 @@ MonoBehaviour:
   - nodeId: Nenmir.Special.MeteorArt
     displayNameKey: "유성시"
     categoryName: 기술
-    descriptionKey: "화살 네 발로 적을 몰아친다."
+    descriptionKey: "하늘로 쏘아 올려 화살비를 내린다. 누르고 있으면 떨어질 자리를 고르고, 표식이 있는 적에게 더 많이 떨어진다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
@@ -635,14 +663,14 @@ MonoBehaviour:
     - rid: 8000000000000000509
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Ability
-        unlockedLabel: "꿰뚫는 화살"
+        abilityId: Player.Bow.Art.Volley
+        unlockedLabel: "추적 일제사"
         grantedByDefault: 1
     - rid: 8000000000000000513
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Ultimate
-        unlockedLabel: "낙성우"
+        abilityId: Player.Bow.FinalArt
+        unlockedLabel: "빙성 관일"
         grantedByDefault: 1
     - rid: 8804563990568239382
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -671,7 +699,7 @@ MonoBehaviour:
     - rid: 8804563990568239386
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Snap
+        abilityId: Player.Bow.Art.Snap
         unlockedLabel: "속사"
         grantedByDefault: 0
     - rid: 8700000000000000009
@@ -681,7 +709,7 @@ MonoBehaviour:
     - rid: 8804563990568239387
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Split
+        abilityId: Player.Bow.Art.Split
         unlockedLabel: "파쇄시"
         grantedByDefault: 0
     - rid: 8000000000000000505
@@ -709,13 +737,13 @@ MonoBehaviour:
     - rid: 8804563990568239388
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Falcon
+        abilityId: Player.Bow.Art.Falcon
         unlockedLabel: "집중 사격"
         grantedByDefault: 0
     - rid: 8804563990568239389
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Meteor
+        abilityId: Player.Bow.Art.Meteor
         unlockedLabel: "유성시"
         grantedByDefault: 0
     - rid: 8700000000000000017
@@ -759,7 +787,7 @@ MonoBehaviour:
     - rid: 8804563990568239390
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Snap
+        abilityId: Player.Bow.Art.Snap
         kind: 2
         operation: 1
         valuePerRank: -0.05
@@ -770,14 +798,14 @@ MonoBehaviour:
     - rid: 8700000000000000026
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Split
+        abilityId: Player.Bow.Art.Split
         kind: 1
         operation: 1
         valuePerRank: 0.08
     - rid: 8700000000000000027
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Falcon
+        abilityId: Player.Bow.Art.Falcon
         kind: 0
         operation: 1
         valuePerRank: 0.06
@@ -788,7 +816,7 @@ MonoBehaviour:
     - rid: 8700000000000000029
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Meteor
+        abilityId: Player.Bow.Art.Meteor
         kind: 2
         operation: 1
         valuePerRank: -0.05
@@ -813,7 +841,7 @@ MonoBehaviour:
     - rid: 8700000000000000033
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.Bow.Meteor
+        abilityId: Player.Bow.Art.Meteor
         kind: 0
         operation: 1
         valuePerRank: 0.08
@@ -823,3 +851,9 @@ MonoBehaviour:
         attributeId: Vital.MaxHealth
         operation: 0
         valuePerRank: 15
+    - rid: 9182100000000000021
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.Bow.Art.Hawk
+        unlockedLabel: "매의 눈"
+        grantedByDefault: 1

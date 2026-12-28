@@ -14,6 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 11
   skillTreeVersion: 3
+  skillReplacements:
+  - previous: Player.GreatSword.Ultimate
+    current: Player.GreatSword.FinalArt
+  - previous: Player.GreatSword.Ability
+    current: Player.GreatSword.Art.Plough
+  - previous: Player.GreatSword.Cross
+    current: Player.GreatSword.Art.Cross
+  - previous: Player.GreatSword.Fracture
+    current: Player.GreatSword.Art.Fracture
+  - previous: Player.GreatSword.Moon
+    current: Player.GreatSword.Art.Moon
+  - previous: Player.GreatSword.Ruin
+    current: Player.GreatSword.Art.Ruin
   nodeIdMigrations:
   - fromVersion: 2
     oldNodeId: Lili.Survival.FeralStep
@@ -51,9 +64,9 @@ MonoBehaviour:
   initiallyUnlockedHeavyComboCount: 2
   nodes:
   - nodeId: Lili.Special.BeastCleave
-    displayNameKey: "대검 휘두르기"
+    displayNameKey: "돌파참"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "칼을 끌며 달려 앞의 적을 한데 밀고 가서 벤다. 모으던 단을 잃지 않아 곧바로 이어 모을 수 있다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -65,8 +78,23 @@ MonoBehaviour:
     layoutPosition: {x: -315, y: 0}
     effects:
     - rid: 8000000000000001109
+  - nodeId: Lili.Special.Roar
+    displayNameKey: "불굴의 포효"
+    categoryName: 기본 기술
+    descriptionKey: "소리쳐 적을 모두 불러들인다. 맞아 비틀거릴 때도 쓸 수 있다. 12초 동안 밀리지 않고, 벨 때마다 체력을 되찾는다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 525, y: 0}
+    effects:
+    - rid: 9182100000000000021
   - nodeId: Lili.Special.ApexPredator
-    displayNameKey: "최상위 포식자"
+    displayNameKey: "천붕 대참"
     categoryName: 기본 기술
     descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -175,7 +203,7 @@ MonoBehaviour:
   - nodeId: Lili.Special.MoonArt
     displayNameKey: "달빛베기"
     categoryName: 기술
-    descriptionKey: "두 번의 칼질에 힘을 나눠 싣는다."
+    descriptionKey: "둘레를 한 바퀴 쓸어 밀어내고, 올려 베며 달빛을 날린다. 맞은 적은 20초 동안 방어가 낮아진다."
     icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 2
     maxRank: 1
@@ -207,7 +235,7 @@ MonoBehaviour:
   - nodeId: Lili.Special.CrossArt
     displayNameKey: "교차베기"
     categoryName: 기술
-    descriptionKey: "대검으로 두 번 이어 벤다."
+    descriptionKey: "맞으면서도 끝까지 두 번 벤다. 올려 베어 띄우고, 떨어지기 전에 내리꽂는다."
     icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 2
     maxRank: 1
@@ -289,7 +317,7 @@ MonoBehaviour:
   - nodeId: Lili.Special.FractureArt
     displayNameKey: "균열참"
     categoryName: 기술
-    descriptionKey: "묵직한 일격으로 적의 자세를 무너뜨린다."
+    descriptionKey: "한 단이 찬 채로 모으기 시작한다. 놓으면 온몸으로 내리꽂아 땅을 가른다. 오래 모을수록 멀리 간다."
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 3
     maxRank: 1
@@ -305,7 +333,7 @@ MonoBehaviour:
   - nodeId: Lili.Special.RuinArt
     displayNameKey: "붕산참"
     categoryName: 기술
-    descriptionKey: "대검의 무게를 실어 한 번에 큰 피해를 준다."
+    descriptionKey: "높이 솟구쳐 내려찍는다. 힘을 모으다가 쓰면 모은 단을 모두 쏟아 훨씬 넓고 강해진다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
@@ -619,14 +647,14 @@ MonoBehaviour:
     - rid: 8000000000000001109
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ability
-        unlockedLabel: "대검 휘두르기"
+        abilityId: Player.GreatSword.Art.Plough
+        unlockedLabel: "돌파참"
         grantedByDefault: 1
     - rid: 8000000000000001113
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ultimate
-        unlockedLabel: "최상위 포식자"
+        abilityId: Player.GreatSword.FinalArt
+        unlockedLabel: "천붕 대참"
         grantedByDefault: 1
     - rid: 8000000000000001107
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -667,7 +695,7 @@ MonoBehaviour:
     - rid: 8804563990568239330
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Moon
+        abilityId: Player.GreatSword.Art.Moon
         unlockedLabel: "달빛베기"
         grantedByDefault: 0
     - rid: 8700000000000000009
@@ -677,7 +705,7 @@ MonoBehaviour:
     - rid: 8804563990568239331
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Cross
+        abilityId: Player.GreatSword.Art.Cross
         unlockedLabel: "교차베기"
         grantedByDefault: 0
     - rid: 8804563990568239328
@@ -705,13 +733,13 @@ MonoBehaviour:
     - rid: 8804563990568239332
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Fracture
+        abilityId: Player.GreatSword.Art.Fracture
         unlockedLabel: "균열참"
         grantedByDefault: 0
     - rid: 8804563990568239333
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ruin
+        abilityId: Player.GreatSword.Art.Ruin
         unlockedLabel: "붕산참"
         grantedByDefault: 0
     - rid: 8804563990568239326
@@ -755,7 +783,7 @@ MonoBehaviour:
     - rid: 8700000000000000024
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Cross
+        abilityId: Player.GreatSword.Art.Cross
         kind: 0
         operation: 1
         valuePerRank: 0.06
@@ -766,14 +794,14 @@ MonoBehaviour:
     - rid: 8804563990568239334
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Moon
+        abilityId: Player.GreatSword.Art.Moon
         kind: 2
         operation: 1
         valuePerRank: -0.05
     - rid: 8700000000000000027
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Fracture
+        abilityId: Player.GreatSword.Art.Fracture
         kind: 1
         operation: 1
         valuePerRank: 0.08
@@ -784,7 +812,7 @@ MonoBehaviour:
     - rid: 8700000000000000029
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Ruin
+        abilityId: Player.GreatSword.Art.Ruin
         kind: 0
         operation: 1
         valuePerRank: 0.06
@@ -809,7 +837,7 @@ MonoBehaviour:
     - rid: 8700000000000000033
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.GreatSword.Moon
+        abilityId: Player.GreatSword.Art.Moon
         kind: 0
         operation: 1
         valuePerRank: 0.08
@@ -819,3 +847,9 @@ MonoBehaviour:
         attributeId: Vital.MaxHealth
         operation: 0
         valuePerRank: 12
+    - rid: 9182100000000000021
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Roar
+        unlockedLabel: "불굴의 포효"
+        grantedByDefault: 1

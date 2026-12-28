@@ -24,6 +24,7 @@ namespace UPlayGround.Data.Editor.Party
             CharacterActorType.Yeohwa,
             CharacterActorType.Bom,
             CharacterActorType.Eunseol,
+            CharacterActorType.Yawol,
             CharacterActorType.Raon,
             CharacterActorType.Hwarin,
             CharacterActorType.Reine,

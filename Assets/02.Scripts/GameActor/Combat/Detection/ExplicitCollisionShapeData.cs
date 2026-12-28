@@ -27,6 +27,7 @@ namespace UPlayGround.Combat
         [InspectorName("공격 원점")] AttackOrigin,
         [InspectorName("주 대상")] PrimaryTarget,
         [InspectorName("월드 좌표")] WorldPosition,
+        [InspectorName("주 대상 또는 시전자 전방")] TargetOrForward,
     }
 
     public enum CollisionAnchorSampling
@@ -146,6 +147,7 @@ namespace UPlayGround.Combat
                 CollisionAnchorType.ActorRoot => "Actor",
                 CollisionAnchorType.AttackOrigin => "Origin",
                 CollisionAnchorType.PrimaryTarget => "Target",
+                CollisionAnchorType.TargetOrForward => "대상 또는 전방",
                 _ => "World",
             };
             string evalLabel = evaluation == CollisionEvaluationType.OnceOnBegin ? "Once" : "Window";

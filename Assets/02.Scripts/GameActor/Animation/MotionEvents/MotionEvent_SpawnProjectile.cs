@@ -70,6 +70,13 @@ namespace UPlayGround.Data.Event
         public bool useSpawnRotation = true;      // 스폰 포인트 회전을 기준으로 할지
         [Tooltip("AbilityAttackInfo.hitPhases 인덱스. -1이면 레거시 damage 값을 사용합니다.")]
         public int hitPhaseIndex = -1;
+
+        public enum LightRelease { Any, Early, Full }
+        [Tooltip("약공격을 모으는 동작에서 놓은 시점에 맞는 탄만 발사한다.")]
+        public LightRelease lightRelease;
+        [Min(0)] public int requiredBladeEnergy;
+        [Tooltip("연속 발사의 회차. 첫 발은 0입니다.")] [Min(0)] public int volleyIndex;
+        public bool spendStar;
         [Tooltip("레거시 폴백 전용. 신규 투사체는 hitPhaseIndex로 Ability 히트 페이즈를 사용하세요.")]
         public float damage = 10f;
         [Min(0f)] public float barrelBlendTime;
@@ -113,6 +120,16 @@ namespace UPlayGround.Data.Event
         {
             var actor = target.GetComponent<GameActor>();
             if (actor == null) return;
+            if (actor is PlayerActor caster && caster.GetCombat()?.CurrentAttackData is { } current)
+            {
+                if (current.canHoldLight && caster.PlayerController?.CurrentState is State.PlayerAttackState state
+                    && state.DeferLightShot()) return;
+                if (lightRelease != LightRelease.Any &&
+                    (!current.heldLight || current.fullLight != (lightRelease == LightRelease.Full))) return;
+            }
+            if (requiredBladeEnergy > 0 && (actor is not PlayerActor wielder ||
+                (wielder.GetCombat()?.CurrentAttackData?.spentBladeEnergy ?? 0) < requiredBladeEnergy)) return;
+            if (spendStar && actor.Techniques?.SpendOne() != true) return;
             if (actor is CompanionActor companion && (!IsCompanionShot || companion.ShotTarget == null)) return;
             ProjectileDefinitionSO resolvedDefinition = ResolveDefinition(actor);
             bool usesLegacyCompatibility = false;
@@ -364,6 +381,7 @@ namespace UPlayGround.Data.Event
                 logicalOrigin = actor.transform.position,
                 barrelBlendTime = barrelBlendTime,
                 direction = shotDirection,
+                volleyIndex = volleyIndex,
                 hasTargetPosition = hasTargetPosition,
                 targetPosition = targetPosition,
                 targetTransform = targetTransform,

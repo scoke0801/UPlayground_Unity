@@ -1,0 +1,625 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Lili_Ultimate
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Lili_Ultimate
+    sections:
+    - id: section_34de9808a5454ee693143772298b94fe
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves:
+    - id: 76fa70cb968b4b63bb1c94bed135bf99
+      steppedRate: 1
+      displayName: 동작 배속
+      channel: 0
+      targetId:
+      enabled: 1
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 1.65
+          inSlope: Infinity
+          outSlope: Infinity
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0.33333334
+          outWeight: 0.33333334
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 36e2d6051e3e4df28f76cf3f0a22450a
+      motionName: EmberVault
+      motionClip: {fileID: 7400000, guid: b69e5660b4c449218ea0324b18fc83a9, type: 3}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 6.6666665
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 819550
+    - rid: 4777427827572879000
+    - rid: 8804564076151701669
+    - rid: 4777427827572879002
+    - rid: 4777427827572879003
+    - rid: 4777427827572879005
+    - rid: 4777427827572879006
+    - rid: 4777427827572879008
+    - rid: 4777427827572879009
+    - rid: 4777427827572879011
+    - rid: 4777427827572879012
+    - rid: 4777427827572879013
+    - rid: 8804564076151701689
+    - rid: 8804564076151701690
+    - rid: 8804564076151701691
+    - rid: 8804564076151701692
+    - rid: 8804564076151701693
+    - rid: 8804564076151701695
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4777427827572879000
+      type: {class: CameraSnapshotSequenceEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0
+        endTime: 6.6666665
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        enemyExecutionPolicy: 1
+        profile: {fileID: 11400000, guid: a066d55d69964e8db48de6f7c59d6788, type: 2}
+        overrideActorAnchor: 0
+        actorAnchor:
+          enabled: 1
+          useActivePlayerWhenEmpty: 1
+          actorIdType: 0
+          actorId: 
+          socketType: 3
+        overrideLookAtTarget: 0
+        lookAtTarget:
+          enabled: 0
+          useActivePlayerWhenEmpty: 0
+          actorIdType: 0
+          actorId: 
+          socketType: 0
+        restorePreviousOnComplete: 1
+        followMotionTime: 1
+        sourceOffset: 0
+    - rid: 4777427827572879002
+      type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.9333333
+        endTime: 2.4333334
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        soundKey: GreatSword_Attack_Light
+        audioClip: {fileID: 0}
+        volume: 1
+        is3D: 1
+    - rid: 4777427827572879003
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.0333333
+        endTime: 2.1
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 0
+        collisionSource: 1
+        hitboxGroupId: 
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572879005
+      type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.2
+        endTime: 3.7
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        soundKey: GreatSword_Attack_Heavy
+        audioClip: {fileID: 0}
+        volume: 1
+        is3D: 1
+    - rid: 4777427827572879006
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.3
+        endTime: 3.3666668
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 1
+        collisionSource: 1
+        hitboxGroupId: 
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572879008
+      type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 5.4
+        endTime: 5.9
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        soundKey: GreatSword_Attack_Finish
+        audioClip: {fileID: 0}
+        volume: 1
+        is3D: 1
+    - rid: 4777427827572879009
+      type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 5.5
+        endTime: 5.5666666
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.15
+        weaponAimBlendOut: 0.12
+        passThroughEnemyBodies: 0
+        hitPhaseIndex: 2
+        collisionSource: 1
+        hitboxGroupId: 
+        additionalHitboxGroupIds: []
+        explicitShape:
+          shapeType: 0
+          anchor: 4
+          anchorSampling: 0
+          evaluation: 1
+          direction: 0
+          localOffset: {x: 0, y: 1, z: 3}
+          localEulerAngles: {x: 0, y: 0, z: 0}
+          radius: 8
+          boxSize: {x: 10, y: 3, z: 10}
+          capsuleHeight: 4
+          worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 4777427827572879011
+      type: {class: CameraEffectEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 5.5
+        endTime: 5.733333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        effectDataList:
+        - {fileID: 11400000, guid: 6f53334f77cdeb44cb09be20f3aee2bb, type: 2}
+        lockCameraInput: 0
+        enemyExecutionPolicy: 1
+    - rid: 4777427827572879012
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 6.1666665
+        endTime: 6.6666665
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        maskOverride: 1
+    - rid: 4777427827572879013
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 6.266667
+        endTime: 6.6666665
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        maskOverride: 128
+    - rid: 8804564076151701669
+      type: {class: BladeSweepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0
+        endTime: 6.15
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        material: {fileID: 2100000, guid: 3a1566583cd46a44585ba815bc041e10, type: 2}
+        bladeBase: {x: 0, y: 0.8853, z: 0}
+        bladeTip: {x: 0, y: 1.674, z: 0}
+        fallbackElement: 1
+        strokes:
+        - begin: 1.933
+          peak: 2.0333333
+          release: 2.2
+          lifetime: 0.158
+          sparks: 0.88
+        - begin: 3.2
+          peak: 3.3
+          release: 3.5
+          lifetime: 0.17
+          sparks: 1.05
+        - begin: 5.367
+          peak: 5.5
+          release: 5.55
+          lifetime: 0.195
+          sparks: 1.56
+    - rid: 8804564076151701689
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.06666667
+        endTime: 1.7
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 4428713670333494420, guid: 481aca2a9eca93e4e93e5d62b6484d7c, type: 3}
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
+        offset: {x: 0, y: 0, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 1
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 4
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564076151701690
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.73333335
+        endTime: 1.4333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 6985687721517111783, guid: 2da74fb40e1e7d9459e3adfeab56482d, type: 3}
+        preparedWindup:
+          rid: -2
+        spawnPointName: GreatSword
+        offset: {x: 0, y: 0.32, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 4
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564076151701691
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.0333333
+        endTime: 2.5666666
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 1650079688770962474, guid: 733e028a25122f64687475cece005829, type: 3}
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
+        offset: {x: 0.08, y: 1.06, z: 1.66}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 4
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564076151701692
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.3
+        endTime: 3.8333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 6371489201104942222, guid: 0d2b2ee606a8bf340ba0decacf142ad2, type: 3}
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
+        offset: {x: 0.06, y: 1.14, z: 1.65}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 4
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564076151701693
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.9666667
+        endTime: 5.2
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 5562279584409641538, guid: ce105fe4b12d0d24e965e9ba578fc1c7, type: 3}
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
+        offset: {x: 0, y: 0, z: 0.12}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 1
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 4
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564076151701695
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 5.5
+        endTime: 6.66
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 3461511391631918456, guid: 2dd894537ea9bbb47a6e597986b5bc96, type: 3}
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
+        offset: {x: 0, y: 0, z: 2.3}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 1
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 4
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 819550
+      type: {class: UltimateFaceStripMotionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0
+        endTime: 6.6666665
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        accentColor: {r: 1, g: 1, b: 1, a: 1}
+        inDuration: 0.24
+        hold: 0.7
+        outDuration: 0.3
+        faceDelay: 0.04
+        breathScale: 0.015
+        flashDuration: 0.1

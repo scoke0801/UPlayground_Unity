@@ -20,7 +20,8 @@ namespace UPlayGround.State
     public class PlayerDashState : PlayerActorState
     {
         public override ActorStateId StateId => ActorStateId.Dash;
-        public override bool GrantsInvincibility => true;
+        private float _invincibleUntil = float.PositiveInfinity;
+        public override bool GrantsInvincibility => Time.time <= _invincibleUntil;
 
         // 대시 회피 위협 스캔 기본값. CombatDefensePolicySO에서 오버라이드할 수 있다.
         private const float DefaultEvadeSearchRange     = 6f;
@@ -86,6 +87,12 @@ namespace UPlayGround.State
             gameActor.Tags?.AddTag(GameplayTags.State_Dash);
             playerActor?.ComboInputTracker.Push(ComboInputToken.Dash);
             playerController.StartDashCooldown();
+            if (playerActor.GetCombat()?.DefenseController?.Rules is { } rules)
+            {
+                _invincibleUntil = Time.time + rules.dodgeInvulnerability;
+                playerActor.GetCombat().OpenPerfectDodgeWindow();
+                playerActor.CancelHeldHeavyAttack();
+            }
             playerActor?.PrepareEvadeAfterimage();
 
             _dashDirection = playerController.HasMoveInput()
@@ -107,6 +114,8 @@ namespace UPlayGround.State
 
         public override void OnExit(GameActorState toState)
         {
+            if (playerActor?.Techniques != null)
+                playerActor.GetCombat().ClosePerfectDodgeWindow();
             playerActor?.CancelEvadeAfterimage();
             gameActor.Tags?.RemoveTag(GameplayTags.State_Dash);
             RestoreAndResolvePenetration();
@@ -127,6 +136,11 @@ namespace UPlayGround.State
 
         public override void UpdateState(float deltaTime)
         {
+            if (motor.GroundingStatus.IsStableOnGround && playerActor.GetCombat()?.CanAttackDuringDodge == true &&
+                Svc.Input.InputBuffer.HasInput(PlayerAction.Attack) &&
+                playerController.TryTransitionToState(new PlayerDashAttackState(playerController, true)))
+                return;
+
             if (!motor.GroundingStatus.IsStableOnGround &&
                 Svc.Input.InputBuffer.ConsumeInput(PlayerAction.HeavyAttack) != null)
             {
@@ -135,7 +149,7 @@ namespace UPlayGround.State
                     return;
             }
 
-            PollEvadeThreat();
+            if (playerActor?.Techniques == null) PollEvadeThreat();
         }
 
         /// <summary>

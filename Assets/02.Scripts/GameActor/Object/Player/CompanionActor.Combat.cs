@@ -51,6 +51,50 @@ namespace UPlayGround
         private CompanionMotionWarp _attackWarp;
         private PlayerCombatAbilityDataView _view;
         private bool _usesShots;
+        internal Transform TechniqueTarget => _target != null ? _target.transform : null;
+        internal AttackData TechniqueAttack => _attacking ? _combat.CurrentAttackData : null;
+        internal AttackData CopyTechniquePhase(int index) =>
+            _attacking ? _combat.CreateCompanionShot(index) : null;
+
+        private float _releaseAt;
+        private int _releaseIndex = -1;
+
+        private bool BeginDraw()
+        {
+            var charge = _view.drawSettings;
+            if (charge?.stance == null || _view.releaseAttacks.Count == 0 ||
+                charge.consumeShield || charge.consumeFervor || (charge.consumeCells && !(Techniques?.Cells > 0))) return false;
+            if (!Animator.TryResolveAbilityMotion(_view.chargeMotionKey, out var pose)) return false;
+            int stage = charge.consumeCells ? Techniques.Cells : charge.stageThresholds.Count;
+            _releaseIndex = Mathf.Clamp(stage, 0, _view.releaseAttacks.Count - 1);
+            float duration = charge.readySeconds - Techniques.StartDraw(charge.readySeconds, out _);
+            if (charge.consumeCells)
+                duration = (Techniques.StartChant() ? charge.swiftCellSeconds : charge.cellSeconds) * stage;
+            _releaseAt = ActorTime + duration;
+            _attacking = true;
+            _step = 0;
+            if (Animator.PlayMotion(pose, _view.chargeMotionKey, _settings.blend) != null) return true;
+            _releaseIndex = -1;
+            _attacking = false;
+            return false;
+        }
+
+        private void ReleaseDraw()
+        {
+            if (_releaseIndex < 0 || ActorTime < _releaseAt) return;
+            int index = _releaseIndex;
+            _releaseIndex = -1;
+            _attacking = false;
+            Animator.BreakAllInfiniteLoops();
+            if (_target != null && _target.IsCombatAvailable &&
+                TryAttack(_view.chargeStageAbilities[index], AttackKind.ChargeAttack))
+            {
+                if (_view.drawSettings.consumeCells) Techniques?.Pour(index);
+                return;
+            }
+            _nextAttack = Time.time + _settings.rest;
+        }
+
         private bool IsFiring => _usesShots && _attacking;
         internal Data.Projectile.ProjectileDefinitionSO GetShotDefinition(int index) =>
             _combat.GetShotDefinition(index);
@@ -58,12 +102,13 @@ namespace UPlayGround
             ? Mathf.Max(_settings.reach, _settings.projectileReach)
             : _rhythm.ApproachRange(_settings.reach, _settings.stopDistance);
 
-        internal Transform ShotTarget => IsFiring && _target != null && _target.CanTakeDamage()
+        private bool CanLaunch => _attacking && (_usesShots || Techniques != null);
+        internal Transform ShotTarget => CanLaunch && _target != null && _target.CanTakeDamage()
             && CombatRelationUtility.CanTarget(this, _target) ? _target.transform : null;
 
         /// <summary>발사 시점의 동료 피해 배율과 히트 페이즈를 투사체에 복사한다.</summary>
         public AttackData CreateProjectileAttackData(int phase) =>
-            IsFiring ? _combat.CreateCompanionShot(phase) : null;
+            CanLaunch ? _combat.CreateCompanionShot(phase) : null;
         private AbilityExecutionHandle _handle;
         private bool _attacking, _hasOrder, _drawn;
         private Vector3 _order;
@@ -265,22 +310,45 @@ namespace UPlayGround
         public void LockOn() { }
         public void UnLockOn() { }
         // 연출 중에는 회피할 수 없으므로 맞지 않는다. 합동 궁극기 참여 판정이 쓰는 CanTakeDamage에는 넣지 않는다.
-        public bool CanResolveHit(in HitRequest request) => CanTakeDamage() && !IsHoldingForLeader;
+        public bool CanResolveHit(in HitRequest request) => CanTakeDamage() && !IsHoldingForLeader && Techniques?.WheelSafe != true;
         public CombatResult ReceiveHit(in HitRequest request) => CombatResolutionPipeline.Execute(this, request);
         public CombatResult ResolveHit(in HitRequest request)
         {
             var hit = HitContext.Create(request, this);
-            return CombatResult.Build(hit, DefenseResult.None, DamageResolver.ResolvePlayerDamage(this, hit),
-                ReactionDecision.None, ResourceChangeSet.Empty);
+            if (_attacking && Techniques?.CanCatch(hit) == true)
+                return CombatResult.Build(hit, new DefenseResult(DefenseOutcome.PerfectGuard, false),
+                    default, ReactionDecision.None, ResourceChangeSet.Empty);
+            var damage = DamageResolver.ResolvePlayerDamage(this, hit);
+            var defense = DefenseResult.None;
+            if (hit.DefenseType != AttackDefenseType.Unblockable && Techniques is { WardCapacity: > 0f } shield)
+            {
+                defense = defense.WithWard(damage.FinalDamage, shield.WardCapacity);
+                if (!defense.ShouldApplyDamage)
+                    return CombatResult.Build(hit, defense, default, ReactionDecision.None, ResourceChangeSet.Empty);
+                if (damage.FinalDamage > 0)
+                    damage = DamageResolver.ResolvePlayerDamage(this, hit,
+                        damageScale: 1f - defense.WardAbsorbed / damage.FinalDamage);
+            }
+            return CombatResult.Build(hit, defense, damage, ReactionDecision.None, ResourceChangeSet.Empty);
         }
         public CombatResult ApplyResolvedHit(in HitRequest request, in CombatResult resolved)
         {
+            if (resolved.DefenseOutcome == DefenseOutcome.PerfectGuard && resolved.Attacker is MonsterActor foe)
+            {
+                Techniques.Catch(foe);
+                _target = foe;
+                return resolved;
+            }
+            Techniques?.ConsumeWard(resolved.Defense.WardAbsorbed);
+            if (resolved.DefenseOutcome == DefenseOutcome.Ward) return resolved;
             var traits = Svc.Party?.GetGrowthCombat(CharacterType);
             float before = GetHealthPercent();
-            SetHealth(GetCurrentHealth() - resolved.FinalDamage * (traits?.Taken(Time.time) ?? 1f));
+            float damage = resolved.FinalDamage * (traits?.Taken(Time.time) ?? 1f);
+            SetHealth(GetCurrentHealth() - (Techniques?.TakeDamage(damage, false, resolved.Hit.DefenseType) ?? damage));
             traits?.Hurt(before, GetHealthPercent(), Time.time);
             if (!IsAlive())
             {
+                Techniques?.Clear();
                 _attackers.Clear();
                 StopAttack();
             }
@@ -316,7 +384,8 @@ namespace UPlayGround
                 // 전역 시간·카메라·효과와 플레이어 입력용 이벤트는 동료가 실행하지 않는다.
                 executor.EventFilter = static evt => evt is Data.Event.BeginCollisionEvent
                     or Data.Event.DisableCollisionEvent or Data.Event.WeaponGripOffsetEvent
-                    or Data.Event.MotionEvent_MotionWarp
+                    or Data.Event.MotionEvent_MotionWarp or Data.Event.WeaponTechniqueEvent
+                    or Data.Event.AttackExcursionEvent { DirectApproach: true }
                     || evt is Data.Event.SpawnProjectileEvent shot && shot.IsCompanionShot;
             }
             if (_settings.behaviorTree is BehaviorTreeAsset asset)
@@ -355,6 +424,7 @@ namespace UPlayGround
                     _passageSide = 0;
                     _footwork = default;
                     _breakTarget = null;
+                    if (TryReadyReversal(source)) return true;
                     _order = transform.position + (transform.position - source.transform.position).normalized
                         * _settings.dodgeDistance;
                     _evadingUntil = Time.time + _settings.dodgeDistance / Mathf.Max(0.01f, _settings.runSpeed);
@@ -564,6 +634,23 @@ namespace UPlayGround
             Vector3 origin = transform.position;
             // 구간 밖의 루트 이동을 다음 워프에 합산하지 않는다.
             Animator.ConsumePendingRootMotion(out var root, out _);
+            // 어깨 너머로 상대를 넘기는 동안 조작 캐릭터와 같은 대상으로 몸을 돌린다.
+            // 착지 후에도 정면과 거리 판정은 찍기 시점에 다시 확인한다.
+            var captured = Techniques?.ReversalTarget;
+            if (captured != null)
+            {
+                var facing = Vector3.ProjectOnPlane(captured.position - origin, Vector3.up);
+                if (facing.sqrMagnitude > Mathf.Epsilon)
+                    transform.rotation = Quaternion.LookRotation(facing, Vector3.up);
+            }
+            if (Techniques != null && (Techniques.TurnVelocity(delta, out var velocity) || Techniques.WheelMotion))
+            {
+                var travel = (Techniques.WheelMotion ? Techniques.WheelVelocity : velocity) * delta;
+                if (_steering.TryStep(origin, travel, travel.magnitude, index, false, _settings, out var point)
+                    && HasRoom(origin, point - origin, _settings.shoulderRoom))
+                    transform.position = point;
+                return;
+            }
             if (_attackWarp.TryStep(root, delta, out var step))
             {
                 if (_steering.TryStep(origin, step, step.magnitude, index, false, _settings, out var landing)
@@ -641,14 +728,7 @@ namespace UPlayGround
                 _order = transform.position;
                 return;
             }
-            if (_view == null)
-            {
-                _view = PlayerCombatAbilityDataView.Build(Abilities.AbilitySet, Abilities);
-                if (_view == null) return;
-                _usesShots = _view.liteComboAttackList.Count > 0 &&
-                    ActorAbilityMotionResolver.TryResolve(this, _view.liteComboAttackList[0], out var first) &&
-                    IsShotMotion(first);
-            }
+            if (!EnsureAttackView()) return;
             float reach = ApproachReach;
             bool closing = _footwork.Approach(direction.magnitude, reach, Time.time, _settings);
             if (!answeringBreak && _footwork.ContinueFlank(transform.position, _target.transform.position,
@@ -710,11 +790,16 @@ namespace UPlayGround
                 return;
             // 마지막 각도 보정도 AdjustAttackPosition에서만 한다. 판단과 이동의 회전량을 더하지 않는다.
             int comboLength = Mathf.Min(_settings.comboLength, _view.liteComboAbilities.Count);
+            if (Techniques != null && _step >= comboLength && comboLength > 0 && (_usesShots || _view.drawSettings?.stance != null))
+            {
+                if (TryEquippedSkill() || BeginDraw()) return;
+                if (_usesShots) _step = 0;
+            }
             if (_usesShots && comboLength > 0)
             {
                 if (_step >= comboLength) _step = 0;
                 if (TryAttack(_view.liteComboAbilities[_step], AttackKind.NormalAttack))
-                    _step = (_step + 1) % comboLength;
+                    _step = Techniques != null ? _step + 1 : (_step + 1) % comboLength;
                 else
                 {
                     _step = 0;
@@ -746,7 +831,34 @@ namespace UPlayGround
             _nextAttack = Time.time + _settings.rest;
         }
 
-        private bool TryEquippedSkill()
+        private bool EnsureAttackView()
+        {
+            if (_view == null)
+            {
+                _view = PlayerCombatAbilityDataView.Build(Abilities.AbilitySet, Abilities);
+                if (_view == null) return false;
+                _usesShots = _view.liteComboAttackList.Count > 0 &&
+                    ActorAbilityMotionResolver.TryResolve(this, _view.liteComboAttackList[0], out var first) &&
+                    IsShotMotion(first);
+            }
+            return true;
+        }
+
+        private bool TryReadyReversal(MonsterActor source)
+        {
+            if (Techniques?.UsesShield != true || Techniques.ShieldAway || !source ||
+                source.ResolveDefenseType(source.Combat.CurrentSkill) == AttackDefenseType.Unblockable ||
+                Vector3.Dot(transform.forward, source.transform.position - transform.position) < 0f ||
+                !EnsureAttackView())
+                return false;
+            var previous = _target;
+            _target = source;
+            if (TryEquippedSkill(true)) return true;
+            _target = previous;
+            return false;
+        }
+
+        private bool TryEquippedSkill(bool responding = false)
         {
             if (Svc.Party == null) return false;
             for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
@@ -754,11 +866,33 @@ namespace UPlayGround
                 var slot = PlayerSkillLayout.At(_slot);
                 _slot = (_slot + 1) % PlayerSkillLayout.EquippedCount;
                 if (!TryAttack(Svc.Party.ResolveSkill(CharacterType, Abilities.AbilitySet, slot),
-                        AttackKind.SkillAttack)) continue;
+                        AttackKind.SkillAttack, responding: responding)) continue;
                 _step = 0;
                 return true;
             }
             return false;
+        }
+
+        private bool CanUseMotion(MotionSetAsset motion, bool responding)
+        {
+            if (Techniques != null && motion?.motionSet?.motions != null)
+            {
+                foreach (var part in motion.motionSet.motions)
+                {
+                    if (part?.events == null) continue;
+                    foreach (var evt in part.events)
+                        if (evt is Data.Event.WeaponTechniqueEvent technique)
+                        {
+                            if (technique.technique == Data.Event.WeaponTechniqueEvent.Kind.Reversal)
+                                return responding;
+                            return !responding && (technique.technique != Data.Event.WeaponTechniqueEvent.Kind.Cover ||
+                                Techniques.Cells > 0);
+                        }
+                }
+                if (responding) return false;
+                if (HasDirectHit(motion)) return true;
+            }
+            return !responding && (_usesShots ? IsShotMotion(motion) : HasDirectHit(motion));
         }
 
         private static bool IsShotMotion(MotionSetAsset motion)
@@ -787,33 +921,51 @@ namespace UPlayGround
             return false;
         }
 
-        private bool TryAttack(GameplayAbilitySO ability, AttackKind kind, float breakScale = 1f)
+        private bool TryAttack(GameplayAbilitySO ability, AttackKind kind, float breakScale = 1f, bool responding = false)
         {
             if (ability == null || Abilities.TryPrepareAbility(ability, true, _target, out _handle, out var variant)
                 != AbilityActivationResult.Success) return false;
-            if (!UPlayGroundAbilityPayloadResolver.TryResolveAttackInfo(variant, out var info) ||
-                !ActorAbilityMotionResolver.TryResolve(this, info, out var motion) ||
-                !(_usesShots ? IsShotMotion(motion) : HasDirectHit(motion)) ||
+            if (!UPlayGroundAbilityPayloadResolver.TryResolveAttackInfo(variant, out var info))
+            {
+                Abilities.EndAbility(_handle, false);
+                return false;
+            }
+            if (kind == AttackKind.NormalAttack && Techniques != null)
+            {
+                int index = Techniques.LightIndex(_step, _view.liteComboAbilities.Count);
+                if ((uint)index < _view.empoweredLight.Count)
+                    info = _view.empoweredLight[index];
+            }
+            if (!ActorAbilityMotionResolver.TryResolve(this, info, out var motion) ||
+                !CanUseMotion(motion, responding) ||
                 Abilities.Commit(_handle) != AbilityActivationResult.Success)
             {
                 Abilities.EndAbility(_handle, false);
                 return false;
             }
+            return PlayAttack(ability.abilityId, info, motion, kind, breakScale);
+        }
+
+        // 되치기의 잡기와 찍기는 최초 기술 비용·재사용을 적용한 한 번의 시전이다.
+        private bool PlayAttack(string abilityId, AbilityAttackInfo info, MotionSetAsset motion, AttackKind kind,
+            float breakScale)
+        {
             var data = PlayerAttackController.CreateFromAbility(info, kind, 0, this);
-            data.abilityId = ability.abilityId;
+            data.abilityId = abilityId;
             float scale = _settings.damageShare / Mathf.Max(1, _party.Count);
             data.damageMultiplier = scale * (Svc.Party?.GetAbilityScalar(
-                CharacterType, ability.abilityId, AbilityScalarKind.Damage) ?? 1f);
+                CharacterType, abilityId, AbilityScalarKind.Damage) ?? 1f);
             data.poiseMultiplier = scale;
             data.breakDamageMultiplier = breakScale * (Svc.Party?.GetAbilityScalar(
-                CharacterType, ability.abilityId, AbilityScalarKind.BreakDamage) ?? 1f);
+                CharacterType, abilityId, AbilityScalarKind.BreakDamage) ?? 1f);
             PlayerAttackController.ApplyHitPhase(data, info.baseInfo.GetHitPhase(0), 0);
             _activeKind = kind;
             _windupTravel = _settings.stopDistance;
             _combat.PrepareCompanionAttack(info, data);
             Animator.FlushRootMotion();
-            _attackWarp.BeginAttack(_target.transform, Animator);
+            _attackWarp.BeginAttack(_target.transform, Animator, Techniques != null);
             _footwork = default;
+            Techniques?.StartAttack();
             _attacking = true;
             if (Animator.PlayMotion(motion, info.motionKey, _settings.blend) == null)
             {
@@ -826,8 +978,32 @@ namespace UPlayGround
 
         private void CompleteAttack() => StopAttack(true);
 
+        private void ContinueReversal()
+        {
+            int index = Techniques.TakeReversalStep();
+            if (index < 0 || _view == null || index >= _view.reversalFollowUp.Count ||
+                !ActorAbilityMotionResolver.TryResolve(this, _view.reversalFollowUp[index], out var motion))
+            {
+                StopAttack();
+                return;
+            }
+            Animator.OnMotionSetCompleted -= CompleteAttack;
+            _attackWarp.EndAttack();
+            PlayAttack(_combat.CurrentAttackData.abilityId, _view.reversalFollowUp[index], motion,
+                AttackKind.SkillAttack, 1f);
+        }
+
         private void StopAttack(bool completed = false)
         {
+            if (!completed) Techniques?.Interrupt();
+            if (_releaseIndex >= 0)
+            {
+                _releaseIndex = -1;
+                _attacking = false;
+                Animator.BreakAllInfiniteLoops();
+                ResetAttackChain();
+                return;
+            }
             if (!_attacking) return;
             Animator.OnMotionSetCompleted -= CompleteAttack;
             _attackWarp.EndAttack();
@@ -838,6 +1014,10 @@ namespace UPlayGround
                 _reengageUntil = Time.time + _settings.rest + _settings.linkDelay;
             }
             else ResetAttackChain();
+            Techniques?.EndStorm();
+            Techniques?.EndReversal();
+            Techniques?.EndThrust();
+            Techniques?.StopWheel();
             _combat.PrepareCompanionAttack(null, null);
             Abilities.EndAbility(_handle, completed);
             _nextAttack = Time.time + (_step == 0 ? _settings.rest : _settings.linkDelay);

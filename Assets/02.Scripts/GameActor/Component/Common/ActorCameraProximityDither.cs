@@ -210,7 +210,10 @@ namespace UPlayGround.Components
         private float EvaluateTargetVisibility(float cameraDistance)
         {
             float maximumFadeDistance = Mathf.Max(0f, _maximumFadeDistance);
-            float fadeStartDistance = Mathf.Max(_fadeStartDistance, maximumFadeDistance + 0.01f);
+            float start = _fadeStartDistance;
+            if (_actor is PlayerActor && _cameraViewService?.PlayerFadeStartDistance is float playerStart && playerStart > 0f)
+                start = playerStart;
+            float fadeStartDistance = Mathf.Max(start, maximumFadeDistance + 0.01f);
             float normalized = Mathf.InverseLerp(maximumFadeDistance, fadeStartDistance, cameraDistance);
             float smoothDistance = normalized * normalized * (3f - 2f * normalized);
             return 1f - Mathf.Clamp01(_maximumTransparency) * (1f - smoothDistance);

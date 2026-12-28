@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
   m_Name: Humanoid_Player_DualBladeAnimationSet
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   fallbackMotionSet: {fileID: 0}
   faceTravel: 0
   groundRetreat: 0
@@ -112,13 +112,136 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
-  leftToePath: 
-  rightToePath: 
+  leftToePath:
+  rightToePath:
   maxPlantCorrection: 0.11108
   attackWeaponType: 14
   attackAbilitySet: {fileID: 11400000, guid: 9633ede2f9b3f684284c143c4c924569, type: 2}
   abilityMotions:
     _serializedList:
+    - Key:
+        value: DualBlade.Move.Cling
+      Value: {fileID: 11400000, guid: a3dd20d1115e49a3b583654d2ca5fdbb, type: 2}
+    - Key:
+        value: DualBlade.Move.Spring
+      Value: {fileID: 11400000, guid: 100ee14baf1b47b4b8574878893e80ed, type: 2}
+    - Key:
+        value: DualBlade.Move.Home
+      Value: {fileID: 11400000, guid: f8c5bf5f00974fb3a50133e5cf63d53a, type: 2}
+    - Key:
+        value: DualBlade.Move.Heavy3
+      Value: {fileID: 11400000, guid: 80859a4f5b394b438cb29b3cc005b580, type: 2}
+    - Key:
+        value: DualBlade.Move.Heavy2
+      Value: {fileID: 11400000, guid: 139505844d554a6188c7271cd495524a, type: 2}
+    - Key:
+        value: DualBlade.Move.Heavy1
+      Value: {fileID: 11400000, guid: 4c35ed51738d4d718544c95454501bc9, type: 2}
+    - Key:
+        value: DualBlade.Move.Heavy0
+      Value: {fileID: 11400000, guid: 950420a04338489990df5fb561da2c7b, type: 2}
+    - Key:
+        value: DualBlade.Move.Cross3
+      Value: {fileID: 11400000, guid: c71b8ae40f2d4b31bbf14beb2d077c9f, type: 2}
+    - Key:
+        value: DualBlade.Move.Cross2
+      Value: {fileID: 11400000, guid: 78e448e69cef41269601d00f6fdacbe6, type: 2}
+    - Key:
+        value: DualBlade.Move.Cross1
+      Value: {fileID: 11400000, guid: 5ff699d7fc3740d2a21c8401b74ed110, type: 2}
+    - Key:
+        value: DualBlade.Move.Cross0
+      Value: {fileID: 11400000, guid: a08ec6af0a0d44bb970dfe955a9b8ac3, type: 2}
+    - Key:
+        value: DualBlade.Move.Flurry0
+      Value: {fileID: 11400000, guid: df647c199dea4024bf8981ad70cc095a, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum11
+      Value: {fileID: 11400000, guid: 0ba75aa6a7494c7da41fa05dc09d4d1d, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum10
+      Value: {fileID: 11400000, guid: b5ab22ad25de43b198f2190ec7bfdc57, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum9
+      Value: {fileID: 11400000, guid: 2a8c3d4ae0024e6392771410ff3f0a8d, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum8
+      Value: {fileID: 11400000, guid: 16718f5cc6c842dd810b3b3b331ba47e, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum7
+      Value: {fileID: 11400000, guid: 6722f08b8b1b4921bc38832fc2281ffd, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum6
+      Value: {fileID: 11400000, guid: 9bc74553389c4f3ab40de2a2a74495f4, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum5
+      Value: {fileID: 11400000, guid: e955d16685e845259b3fa331ed7c872a, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum4
+      Value: {fileID: 11400000, guid: 3e301749e63f4248aa7dd5a938812543, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum3
+      Value: {fileID: 11400000, guid: f63053b95ce94e59bc0be0a24ed23b16, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum2
+      Value: {fileID: 11400000, guid: 5e626a45f74943cd85ef6176b1b616b0, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum1
+      Value: {fileID: 11400000, guid: 00b94424e90f439a9a65a4be0bf6c391, type: 2}
+    - Key:
+        value: DualBlade.Move.Momentum0
+      Value: {fileID: 11400000, guid: 3a7f43c4568e42dda9e1af701231f9f4, type: 2}
+    - Key:
+        value: DualBlade.Move.Entry0
+      Value: {fileID: 11400000, guid: 8ab2753a635441bbbfba10e66ab380f0, type: 2}
+    - Key:
+        value: DualBlade.Move.Parry0
+      Value: {fileID: 11400000, guid: d4dba02fd02446ea99427b89e99c31be, type: 2}
+    - Key:
+        value: DualBlade.Move.Dash0
+      Value: {fileID: 11400000, guid: 6800a6f9355d4b48be0b392f45073a95, type: 2}
+    - Key:
+        value: DualBlade.Move.Air2
+      Value: {fileID: 11400000, guid: 4468bbd5fce44d2a95344f854c1a03ee, type: 2}
+    - Key:
+        value: DualBlade.Move.Air1
+      Value: {fileID: 11400000, guid: 16064bd549534032969923ca1d869f65, type: 2}
+    - Key:
+        value: DualBlade.Move.Air0
+      Value: {fileID: 11400000, guid: 278420b272f64b578d683fecdcae5419, type: 2}
+    - Key:
+        value: DualBlade.Move.Light3
+      Value: {fileID: 11400000, guid: 5cd6d04a2cd440178cff39848ed0c5db, type: 2}
+    - Key:
+        value: DualBlade.Move.Light2
+      Value: {fileID: 11400000, guid: 3823e7bd7ec64d75a8eed683b9ef5d31, type: 2}
+    - Key:
+        value: DualBlade.Move.Light1
+      Value: {fileID: 11400000, guid: 777a6869a79140ec93803cc6e0fffbe0, type: 2}
+    - Key:
+        value: DualBlade.Move.Light0
+      Value: {fileID: 11400000, guid: 1a64062d9d004591ad4d3b7fd9dd99cd, type: 2}
+    - Key:
+        value: DualBlade.FinalArt
+      Value: {fileID: 11400000, guid: 51a519a9961340f4af046de964f33f73, type: 2}
+    - Key:
+        value: DualBlade.Art.Twin
+      Value: {fileID: 11400000, guid: c755e48e8f7e40ae97f3dc567ba9619b, type: 2}
+    - Key:
+        value: DualBlade.Art.Husk
+      Value: {fileID: 11400000, guid: 36bb85ecbedf4286b1fd62cacb8ce49a, type: 2}
+    - Key:
+        value: DualBlade.Art.Dance
+      Value: {fileID: 11400000, guid: 8f05c2b11cee48ffbc9142a0ab4410cb, type: 2}
+    - Key:
+        value: DualBlade.Art.Cross
+      Value: {fileID: 11400000, guid: 0d5f35572e784472844058825af8daed, type: 2}
+    - Key:
+        value: DualBlade.Art.Fang
+      Value: {fileID: 11400000, guid: 96095aaae81b4761b98b78e1d97218df, type: 2}
+    - Key:
+        value: DualBlade.Art.Swift
+      Value: {fileID: 11400000, guid: ee379df077ae4635b9e3d3c372ce604c, type: 2}
     - Key:
         value: DualBlade.Ability
       Value: {fileID: 11400000, guid: 03bd6189c3216154db11a36d6fe009f1, type: 2}

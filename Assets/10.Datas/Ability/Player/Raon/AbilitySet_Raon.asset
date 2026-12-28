@@ -14,23 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.AbilitySetSO
   tagTriggerMigrationVersion: 1
   editorMemo: 카타나 기본 연계에 전용 스킬과 교대 후속만 추가한다.
-  baseSet: {fileID: 11400000, guid: 1adb2f3750ccdd740b54c1b5a1ffad90, type: 2}
+  baseSet: {fileID: 11400000, guid: 2fc642b5e773438cb9fb9e54c3c871a7, type: 2}
   abilityOverrides:
-  - sourceAbility: {fileID: 11400000, guid: 6a48a0b9fde9235468b14252bb0bc235, type: 2}
+  - sourceAbility: {fileID: 11400000, guid: b6674338cc24420d87bed16b446d7b05, type: 2}
     operation: 0
     replacementAbility: {fileID: 11400000, guid: c13bb1202a8365343abb6795cac8cef1, type: 2}
   - sourceAbility: {fileID: 11400000, guid: 2f4e6df99b5d14c4ab28103300c83898, type: 2}
     operation: 0
     replacementAbility: {fileID: 11400000, guid: 53eb44a95a49429409790d5c8072b81e, type: 2}
-  playerSlots: []
+  playerSlots:
+  - slot: 0
+    ability: {fileID: 11400000, guid: c13bb1202a8365343abb6795cac8cef1, type: 2}
+  - slot: 3
+    ability: {fileID: 11400000, guid: 2c7b01524a2b4a74b0f030f7061b6950, type: 2}
   skillPool:
   - {fileID: 11400000, guid: c13bb1202a8365343abb6795cac8cef1, type: 2}
-  - {fileID: 11400000, guid: d0964b7f19a5fac4e9192a164d6386ce, type: 2}
-  - {fileID: 11400000, guid: 5c25c4595fdcf514c9027c07283b4f41, type: 2}
-  - {fileID: 11400000, guid: cb1fba7cdf95ecc4286adbcd797c17a1, type: 2}
-  - {fileID: 11400000, guid: 56ab2cdcabc4131419a7509cda87c392, type: 2}
-  - {fileID: 11400000, guid: 395574bf6207a2e4199c36a17447e71e, type: 2}
-  - {fileID: 11400000, guid: cf8e258771bb4d3ba4430b5a1d090446, type: 2}
+  - {fileID: 11400000, guid: 2c7b01524a2b4a74b0f030f7061b6950, type: 2}
+  - {fileID: 11400000, guid: 1035c677497c47a5a217e0d4ec04cd17, type: 2}
+  - {fileID: 11400000, guid: dc13f9430fee4ec0a562c2350b7efbe2, type: 2}
+  - {fileID: 11400000, guid: 9157b385de46409f9cd2f09feb8fa8c4, type: 2}
+  - {fileID: 11400000, guid: 1d602e4971324957bed52ff6522752ec, type: 2}
   additionalAbilities: []
   combatBindings: []
   overrideCharge: 0
@@ -38,7 +41,7 @@ MonoBehaviour:
     stages: []
     stageThresholds: []
     interruptActions: 1
-    fullChargeVfxKey: 
+    fullChargeVfxKey:
     fullChargeVfxSocket: 3
     fullChargeVfxOffset: {x: 0, y: 0, z: 0}
   counterBladeEnergy: 2
@@ -66,7 +69,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.Flow.SkillHeavy
     displayName: "\uC774\uC5B4 \uB0B4\uB824\uBCA0\uAE30"
     inputPattern: 01000000
@@ -86,7 +89,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.Entry.0
     displayName: "\uC774\uC5B4\uBCA0\uAE30"
     inputPattern: 00000000
@@ -106,7 +109,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.Entry.1
     displayName: "\uB0B4\uB824\uBCA0\uAE30"
     inputPattern: 01000000
@@ -126,7 +129,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.EntryGroggy.0
     displayName: "\uC774\uC5B4\uBCA0\uAE30"
     inputPattern: 00000000
@@ -146,7 +149,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.EntryGroggy.1
     displayName: "\uB0B4\uB824\uBCA0\uAE30"
     inputPattern: 01000000
@@ -166,7 +169,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.EntryAirborne.0
     displayName: "\uC774\uC5B4\uBCA0\uAE30"
     inputPattern: 00000000
@@ -186,7 +189,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.EntryAirborne.1
     displayName: "\uB0B4\uB824\uBCA0\uAE30"
     inputPattern: 01000000
@@ -206,7 +209,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.SwapEvade.0
     displayName: "\uC774\uC5B4\uBCA0\uAE30"
     inputPattern: 00000000
@@ -226,7 +229,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.SwapEvade.1
     displayName: "\uB0B4\uB824\uBCA0\uAE30"
     inputPattern: 01000000
@@ -246,7 +249,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.SwapSpecial.0
     displayName: "\uC774\uC5B4\uBCA0\uAE30"
     inputPattern: 00000000
@@ -266,7 +269,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   - routeId: Raon.SwapFlow.Katana.SwapSpecial.1
     displayName: "\uB0B4\uB824\uBCA0\uAE30"
     inputPattern: 01000000
@@ -286,6 +289,6 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName: 
+      _tagName:
   overrideComboLinkWindow: 1
   comboLinkWindow: 2.3833334

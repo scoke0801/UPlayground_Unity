@@ -14,6 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 8
   skillTreeVersion: 3
+  skillReplacements:
+  - previous: Player.DualBlade.Ultimate
+    current: Player.DualBlade.FinalArt
+  - previous: Player.DualBlade.Ability
+    current: Player.DualBlade.Art.Swift
+  - previous: Player.DualBlade.Swift
+    current: Player.DualBlade.Art.Husk
+  - previous: Player.DualBlade.Cross
+    current: Player.DualBlade.Art.Cross
+  - previous: Player.DualBlade.Fang
+    current: Player.DualBlade.Art.Fang
+  - previous: Player.DualBlade.Dance
+    current: Player.DualBlade.Art.Dance
   nodeIdMigrations:
   - fromVersion: 2
     oldNodeId: Hichi.Survival.ShadowSlip
@@ -70,9 +83,9 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000807
   - nodeId: Hichi.Special.AssassinsRush
-    displayNameKey: "엇갈린 칼날"
+    displayNameKey: "쾌검"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "걷거나 달리던 그대로 둘레를 세 번 벤다. 약공격과 비껴 베기 도중에도 끼어든다. 맞히면 기세가 한 칸 오른다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -84,8 +97,23 @@ MonoBehaviour:
     layoutPosition: {x: -105, y: 0}
     effects:
     - rid: 8000000000000000809
+  - nodeId: Yura.Special.Twin
+    displayNameKey: "쌍영"
+    categoryName: 기본 기술
+    descriptionKey: "한동안 그림자 칼이 한 박자 늦게 한 번 더 벤다. 그동안 기세가 식지 않고, 한 번은 맞아도 잃지 않는다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 525, y: 0}
+    effects:
+    - rid: 9182100000000000021
   - nodeId: Hichi.Special.ThousandCuts
-    displayNameKey: "천섬"
+    displayNameKey: "잔월"
     categoryName: 기본 기술
     descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -179,7 +207,7 @@ MonoBehaviour:
   - nodeId: Hichi.Special.FangArt
     displayNameKey: "송곳니"
     categoryName: 기술
-    descriptionKey: "한곳을 깊이 베어 적의 자세를 흔든다."
+    descriptionKey: "뛰어들어 두 칼을 박는다. 작은 적은 넘어뜨리고, 큰 적에게는 매달려 세 번 더 찌른 뒤 누른 쪽으로 뛰어내린다. 앞을 누르면 등 뒤로 넘어가고, 회피를 누르면 일찍 뛰어내린다."
     icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 2
     maxRank: 1
@@ -209,9 +237,9 @@ MonoBehaviour:
     effects:
     - rid: 8700000000000000009
   - nodeId: Hichi.Special.SwiftArt
-    displayNameKey: "쾌검"
+    displayNameKey: "그믐"
     categoryName: 기술
-    descriptionKey: "빈틈이 보이는 순간 날카롭게 벤다."
+    descriptionKey: "제자리에 그림자를 남기고 빠진다. 둘레의 적은 그림자를 노린다. 그림자가 맞으면 더 크게 터지며 기세가 한 칸 오른다. 다시 누르면 그 자리로 베며 돌아간다."
     icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 2
     maxRank: 1
@@ -293,7 +321,7 @@ MonoBehaviour:
   - nodeId: Hichi.Special.DanceArt
     displayNameKey: "월광난무"
     categoryName: 기술
-    descriptionKey: "두 칼로 세 번 몰아쳐 큰 피해를 준다."
+    descriptionKey: "몸째 구르며 베고 지나간다. 큰 적은 타고 넘고 작은 적은 한 줄로 휩쓴다. 기세를 모두 쓰며, 한 칸마다 두 바퀴를 더 돈다. 구르는 동안 다치지 않는다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
@@ -309,7 +337,7 @@ MonoBehaviour:
   - nodeId: Hichi.Special.CrossArt
     displayNameKey: "십자베기"
     categoryName: 기술
-    descriptionKey: "양손의 검으로 두 번 벤다."
+    descriptionKey: "두 칼을 걸어 양옆으로 벌린다. 방패가 열려 한동안 막지 못한다. 기세 한 칸을 쓰며, 없으면 방패만 열고 약하게 벤다."
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 3
     maxRank: 1
@@ -629,14 +657,14 @@ MonoBehaviour:
     - rid: 8000000000000000809
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Ability
-        unlockedLabel: "엇갈린 칼날"
+        abilityId: Player.DualBlade.Art.Swift
+        unlockedLabel: "쾌검"
         grantedByDefault: 1
     - rid: 8000000000000000813
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Ultimate
-        unlockedLabel: "천섬"
+        abilityId: Player.DualBlade.FinalArt
+        unlockedLabel: "잔월"
         grantedByDefault: 1
     - rid: 8000000000000000808
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -671,7 +699,7 @@ MonoBehaviour:
     - rid: 8804563990568239429
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Fang
+        abilityId: Player.DualBlade.Art.Fang
         unlockedLabel: "송곳니"
         grantedByDefault: 0
     - rid: 8700000000000000009
@@ -681,8 +709,8 @@ MonoBehaviour:
     - rid: 8804563990568239427
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Swift
-        unlockedLabel: "쾌검"
+        abilityId: Player.DualBlade.Art.Husk
+        unlockedLabel: "그믐"
         grantedByDefault: 0
     - rid: 8700000000000000011
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -709,13 +737,13 @@ MonoBehaviour:
     - rid: 8804563990568239430
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Dance
+        abilityId: Player.DualBlade.Art.Dance
         unlockedLabel: "월광난무"
         grantedByDefault: 0
     - rid: 8804563990568239428
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Cross
+        abilityId: Player.DualBlade.Art.Cross
         unlockedLabel: "십자베기"
         grantedByDefault: 0
     - rid: 8804563990568239422
@@ -759,7 +787,7 @@ MonoBehaviour:
     - rid: 8700000000000000024
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Fang
+        abilityId: Player.DualBlade.Art.Fang
         kind: 1
         operation: 1
         valuePerRank: 0.08
@@ -770,14 +798,14 @@ MonoBehaviour:
     - rid: 8700000000000000026
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Swift
+        abilityId: Player.DualBlade.Art.Husk
         kind: 2
         operation: 1
         valuePerRank: -0.05
     - rid: 8804563990568239431
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Dance
+        abilityId: Player.DualBlade.Art.Dance
         kind: 0
         operation: 1
         valuePerRank: 0.06
@@ -788,7 +816,7 @@ MonoBehaviour:
     - rid: 8700000000000000029
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Cross
+        abilityId: Player.DualBlade.Art.Cross
         kind: 2
         operation: 1
         valuePerRank: -0.05
@@ -813,7 +841,7 @@ MonoBehaviour:
     - rid: 8700000000000000033
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DualBlade.Dance
+        abilityId: Player.DualBlade.Art.Dance
         kind: 2
         operation: 1
         valuePerRank: -0.05
@@ -823,3 +851,9 @@ MonoBehaviour:
         attributeId: Vital.MaxHealth
         operation: 0
         valuePerRank: 12
+    - rid: 9182100000000000021
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.DualBlade.Art.Twin
+        unlockedLabel: "쌍영"
+        grantedByDefault: 1

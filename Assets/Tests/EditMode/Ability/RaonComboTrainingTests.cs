@@ -50,14 +50,14 @@ namespace UPlayGround.Ability.Tests
         {
             var view = PlayerCombatAbilityDataView.Build(Set);
             var routes = view.comboRoutes.Where(r => r.dodgeResumeSeconds > 0).ToArray();
-            Assert.That(routes.Length, Is.EqualTo(4));
+            Assert.That(routes.Length, Is.EqualTo(5));
             Assert.That(routes.All(r => r.HasSourceCondition && r.perfectUnlockAbility != null), Is.True);
             var context = new ComboRouteContext(new MotionKey("Katana.Light.01"), true);
             var route = ComboRouteResolver.Resolve(new[] { ComboInputToken.Dodge, ComboInputToken.HeavyAttack },
                 view.comboRoutes, null, true, context: context);
             Assert.That(route, Is.Not.Null);
             Assert.That(route.dodgeResumeSeconds, Is.EqualTo(0.3f));
-            Assert.That(route.attackInfo.motionKey, Is.EqualTo(new MotionKey("Katana.Light.07")));
+            Assert.That(route.attackInfo.motionKey, Is.EqualTo(new MotionKey("Katana.Move.FinishSweep")));
             Assert.That(view.liteComboAttackList[2].baseInfo.GetHitPhase(0).impactRole, Is.EqualTo(PlayerImpactRole.Accent));
             Assert.That(view.liteComboAttackList[3].baseInfo.GetHitPhase(0).impactRole, Is.EqualTo(PlayerImpactRole.Flurry));
             Assert.That(view.liteComboAttackList[3].baseInfo.GetHitPhase(1).impactRole, Is.EqualTo(PlayerImpactRole.Accent));
@@ -126,7 +126,7 @@ namespace UPlayGround.Ability.Tests
         [TestCase(2, "Katana.Armor")]
         [TestCase(3, "Katana.Cut")]
         [TestCase(4, "Katana.Cut")]
-        [TestCase(5, "Katana.Cut")]
+        [TestCase(5, "Katana.Circle")]
         public void 무기_마무리는_적중과_무관하게_현재_모션을_따른다(int index, string expected)
         {
             var view = PlayerCombatAbilityDataView.Build(Set);
@@ -136,6 +136,10 @@ namespace UPlayGround.Ability.Tests
                 var context = new ComboRouteContext(new MotionKey($"Katana.Light.{index:00}"), hit);
                 var route = ComboRouteResolver.Resolve(input, view.comboRoutes, null, true, context: context);
                 Assert.That(route?.routeName, Is.EqualTo(expected));
+                Assert.That(route.attackInfo.motionKey, Is.EqualTo(
+                    new MotionKey("Katana.Move.Finish" + expected.Substring("Katana.".Length))));
+                Assert.That(route.attackInfo.baseInfo.hitPhases.Count,
+                    Is.EqualTo(new[] { 1, 2, 2, 1, 1, 3 }[index]));
                 Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, true, _ => false, context), Is.Null);
                 Assert.That(ComboRouteResolver.Resolve(input, view.comboRoutes, null, false, context: context), Is.Null);
             }

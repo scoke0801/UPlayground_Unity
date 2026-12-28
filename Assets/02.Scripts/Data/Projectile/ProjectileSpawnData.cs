@@ -51,13 +51,15 @@ namespace UPlayGround.Data.Projectile
     public sealed class RingShotPattern : ProjectileSpawnPattern
     {
         [Min(1)] public int count = 8;
+        [Tooltip("원형 사격의 첫 탄을 돌릴 각도")]
+        public float offsetDegrees;
 
         public override void Build(Vector3 forward, List<ProjectilePatternShot> shots)
         {
             int shotCount = Mathf.Max(1, count);
             for (int i = 0; i < shotCount; i++)
                 shots.Add(new ProjectilePatternShot(
-                    Quaternion.AngleAxis(360f * i / shotCount, Vector3.up) * forward, 0f));
+                    Quaternion.AngleAxis(offsetDegrees + 360f * i / shotCount, Vector3.up) * forward, 0f));
         }
     }
 
@@ -99,6 +101,7 @@ namespace UPlayGround.Data.Projectile
         public LayerMask hitLayers;
         public float damageScale;
         public int environmentImpulseDivisor;
+        public int volleyIndex;
         public int generation;
         public float delay;
         public float legacyDamage;

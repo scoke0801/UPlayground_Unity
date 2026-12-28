@@ -51,6 +51,12 @@ namespace UPlayGround
         {
             AttackData attackData = request.ToReactionData();
 
+            if (MovementController.CurrentState is PlayerChargeState charge &&
+                charge.TryRiposte(combatResult) ||
+                Techniques?.Intercept(combatResult, MovementController.CurrentState is PlayerGuardState) == true)
+                return CombatResult.Build(combatResult.Hit, new DefenseResult(DefenseOutcome.Invincible, false),
+                    default, ReactionDecision.None, ResourceChangeSet.Empty);
+
             if (combatResult.Defense.ProjectileResponse != ProjectileResponse.None)
             {
                 ApplyProjectileDefense(combatResult, attackData);
@@ -59,18 +65,27 @@ namespace UPlayGround
 
             switch (combatResult.DefenseOutcome)
             {
+                case DefenseOutcome.Ward:
+                    CombatFeedbackDispatcher.ShowHitFx(attackData.hitParticleName, combatResult.Hit.HitPoint, attackData.attackDirection);
+                    return combatResult;
                 case DefenseOutcome.Block:
                 case DefenseOutcome.PerfectGuard:
                 case DefenseOutcome.GuardBreak:
-                    if (MovementController.CurrentState is not PlayerGuardState guardState)
-                        return combatResult;
-
-                    guardState.ApplyGuardOutcome(attackData, combatResult.DefenseOutcome);
+                    if (MovementController.CurrentState is PlayerGuardState guardState)
+                        guardState.ApplyGuardOutcome(attackData, combatResult.DefenseOutcome);
+                    else if (Techniques?.GuardRaised == true)
+                    {
+                        _combat.CommitGuardOutcome(combatResult.DefenseOutcome);
+                        if (combatResult.DefenseOutcome == DefenseOutcome.GuardBreak) Techniques.StopHaul();
+                    }
+                    else return combatResult;
+                    if (combatResult.DefenseOutcome != DefenseOutcome.GuardBreak)
+                        Techniques?.OnGuard(combatResult);
                     if (combatResult.DefenseOutcome != DefenseOutcome.GuardBreak)
                         Svc.Party?.GetGrowthCombat(CharacterType)?.Guard(Time.time);
 
-                    if (combatResult.DefenseOutcome == DefenseOutcome.GuardBreak)
-                        return ApplyGuardBreakDamage(combatResult, attackData);
+                    if (combatResult.DamageApplied)
+                        return ApplyGuardDamage(combatResult, attackData);
                     return combatResult;
 
                 case DefenseOutcome.AttackClash:
@@ -78,6 +93,7 @@ namespace UPlayGround
                     return combatResult;
 
                 case DefenseOutcome.PerfectDodge:
+                    Techniques?.PerfectDodge();
                     TryPerfectDodge(attackData);
                     return combatResult;
 
@@ -89,6 +105,8 @@ namespace UPlayGround
             var growth = Svc.Party?.GetGrowthCombat(CharacterType);
             float before = _currentHealth / Mathf.Max(1f, _maxHealth);
             float finalDamage = combatResult.FinalDamage * (growth?.Taken(Time.time) ?? 1f);
+            if (Techniques != null)
+                finalDamage = Techniques.TakeDamage(finalDamage, combatResult.DefenseOutcome == DefenseOutcome.Block, combatResult.Hit.DefenseType);
             AbilitySystem.ApplyResolvedDamage(finalDamage, combatResult.Attacker?.AbilitySystem);
             growth?.Hurt(before, _currentHealth / Mathf.Max(1f, _maxHealth), Time.time);
             OnHpChanged?.Invoke(_currentHealth, _maxHealth);
@@ -185,17 +203,18 @@ namespace UPlayGround
             bool isAttackState = currentState.StateId == ActorStateId.Attack;
             bool isCurrentAttackParryCapable = _combat.CurrentAttackData?.attackKind == AttackKind.NormalAttack;
             PlayerGuardState guardState = currentState as PlayerGuardState;
-            DefenseOutcome guardOutcome = guardState != null
-                ? _combat.PreviewGuardOutcome(guardState.IsPerfectGuardWindow)
+            bool guardingRush = Techniques?.GuardRaised == true;
+            DefenseOutcome guardOutcome = guardState != null || guardingRush
+                ? _combat.PreviewGuardOutcome(guardState != null && guardState.IsPerfectGuardWindow)
                 : DefenseOutcome.Block;
 
             return new PlayerDefenseQuery(
-                _combat.IsGuarding,
-                guardState != null,
+                _combat.IsGuarding || guardingRush,
+                guardState != null || guardingRush,
                 isAttackState,
                 _combat.IsPossibleCollide,
                 isCurrentAttackParryCapable,
-                currentState is PlayerDodgeState,
+                currentState is PlayerDodgeState || (Techniques != null && currentState is PlayerDashState),
                 _combat.IsPerfectDodgeWindow,
                 CanTakeDamage(),
                 alwaysParry,
@@ -205,7 +224,7 @@ namespace UPlayGround
                 _combat.DefenseController?.IsProjectileGuardWindow(contact.Time) ?? false,
                 _combat.IsGuardBroken, transform.forward,
                 _combat.DefenseController?.ProjectileGuardActionId ?? 0,
-                _combat.CurrentCombatActionId, _combat.DefenseController?.AssistActionId ?? 0);
+                _combat.CurrentCombatActionId, _combat.DefenseController?.AssistActionId ?? 0, _combat.DefenseController?.Rules);
         }
 
         private void ApplyProjectileDefense(in CombatResult result, AttackData attack)
@@ -213,6 +232,11 @@ namespace UPlayGround
             if (!IsAlive()) return;
             bool guard = result.Defense.ProjectileSource == ProjectileDefenseSource.Guard;
             bool reward = !guard || (_combat.DefenseController?.ConsumeProjectileReward(result.Defense.DefenseActionId) ?? false);
+            if (guard && _combat.DefenseController?.Rules != null)
+            {
+                _combat.CommitGuardOutcome(DefenseOutcome.PerfectGuard);
+                if (_combat.IsGuardBroken) MovementController.TransitionToState(ActorStateId.Idle);
+            }
             if (!guard)
             {
                 _combat.CloseAssistParryWindow();
@@ -228,6 +252,7 @@ namespace UPlayGround
             _combat.NotifyDefenseSucceeded(result.DefenseOutcome);
             if (guard)
             {
+                Techniques?.RewardStar();
                 Svc.EventPublisher?.Send(GameMilestoneEvent.Guarded);
                 NotifyPassiveActivation(PassiveActivationType.PerfectGuard);
             }
@@ -354,7 +379,7 @@ namespace UPlayGround
         /// </summary>
         private void TryDashEvadeFeedback(GameActor attacker, AttackData attackData)
         {
-            if (MovementController.CurrentState is not PlayerDashState dashState) return;
+            if (Techniques != null || MovementController.CurrentState is not PlayerDashState dashState) return;
             if (!dashState.TryConsumeEvadeFeedback()) return;
 
             _swapBehaviour?.RevealEvadeAfterimage();
@@ -382,7 +407,7 @@ namespace UPlayGround
         /// 가드 브레이크 시 호출.
         /// GuardBreakState가 경직·애니를 담당하므로 State 전환 없이 데미지·피드백만 처리한다.
         /// </summary>
-        private CombatResult ApplyGuardBreakDamage(
+        private CombatResult ApplyGuardDamage(
             in CombatResult combatResult,
             AttackData attackData)
         {
@@ -392,12 +417,20 @@ namespace UPlayGround
             var growth = Svc.Party?.GetGrowthCombat(CharacterType);
             float before = _currentHealth / Mathf.Max(1f, _maxHealth);
             float finalDamage = combatResult.FinalDamage * (growth?.Taken(Time.time) ?? 1f);
+            if (Techniques != null)
+                finalDamage = Techniques.TakeDamage(finalDamage, guarded: true, defense: combatResult.Hit.DefenseType);
             AbilitySystem.ApplyResolvedDamage(finalDamage, combatResult.Attacker?.AbilitySystem);
             growth?.Hurt(before, _currentHealth / Mathf.Max(1f, _maxHealth), Time.time);
             OnHpChanged?.Invoke(_currentHealth, _maxHealth);
 
             CombatFeedbackDispatcher.ShowDamageFloater(
                 CombatFeedbackContext.FromCombatResult(combatResult, transform.position));
+
+            if (combatResult.DefenseOutcome == DefenseOutcome.Block)
+            {
+                if (_currentHealth <= 0) OnDeath(attackData);
+                return combatResult;
+            }
 
             CameraMgr.StartShake(_shakeKeyHeavyHit);
 
@@ -827,6 +860,7 @@ namespace UPlayGround
         /// </summary>
         protected virtual void OnDeath(AttackData attackData)
         {
+            Techniques?.Clear();
             Debug.Log($"[PlayerActor] {gameObject.name} 사망!");
             CombatTelemetrySession.NotifyPlayerDeath(this);
             _combat?.DefenseController?.Reset();

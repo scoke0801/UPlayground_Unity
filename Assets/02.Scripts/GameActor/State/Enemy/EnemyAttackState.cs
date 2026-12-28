@@ -85,7 +85,9 @@ namespace UPlayGround.State
             return _channelGauge == null
                    && base.CanPlayHitReaction(hit)
                    && _combat != null
-                   && !_combat.IsPossibleCollide;
+                   && (!_combat.IsPossibleCollide ||
+                       (hit.WeaponHit.counterLift && hit.WeaponHit.launch &&
+                        gameActor is MonsterActor { Grade: MonsterActorGrade.Normal }));
         }
 
         public override void OnEnter(GameActorState fromState)

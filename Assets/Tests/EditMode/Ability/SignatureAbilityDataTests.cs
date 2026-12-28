@@ -10,6 +10,7 @@ using UnityEngine;
 using UPlayGround.Ability.UPlayGround;
 using UPlayGround.Animation;
 using UPlayGround.Components;
+using UPlayGround.Combat;
 using UPlayGround.Data;
 using UPlayGround.Data.Ability;
 using UPlayGround.Data.Actor.Animation;
@@ -36,6 +37,67 @@ namespace UPlayGround.Ability.Tests
         private static readonly string[] Weapons =
             { "Katana", "Bow", "Spear", "DoubleAxe", "DualBlade", "Staff", "GreatSword", "Whip", "SwordShield" };
 
+        [TestCase("Cheongun", "Katana", 2, 1565.5f, 400f)]
+        [TestCase("Raon", "Katana", 2, 1565.5f, 400f)]
+        [TestCase("Arin", "Katana", 2, 1565.5f, 400f)]
+        [TestCase("Eunseol", "Bow", 5, 2919f, 125f)]
+        [TestCase("SeolA", "Bow", 5, 2919f, 125f)]
+        [TestCase("Woryeong", "DualBlade", 12, 420f, 263f)]
+        [TestCase("Yura", "DualBlade", 12, 420f, 263f)]
+        [TestCase("Geumhwi", "SwordShield", 1, 520f, 95f)]
+        [TestCase("MyoRyeong", "SwordShield", 1, 520f, 95f)]
+        [TestCase("Seolhwa", "GreatSword", 3, 1833f, 82f)]
+        [TestCase("Lili", "GreatSword", 3, 1833f, 82f)]
+        [TestCase("Danhong", "Spear", 5, 423f, 122f)]
+        [TestCase("Reine", "Spear", 5, 423f, 122f)]
+        [TestCase("Bom", "Staff", 8, 1349.9775f, 170.001f)]
+        [TestCase("Myomyo", "Staff", 8, 1349.9775f, 170.001f)]
+        public void 출전_오의는_전용_페이즈를_정해진_횟수만큼_발동한다(string member, string weapon, int hits, float damage, float stagger)
+        {
+            var ability = Definition(member).abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate);
+            Assert.That(ability.abilityId, Is.EqualTo("Player." + weapon + ".FinalArt"));
+            var payload = (UPlayGroundMotionAbilityPayloadSO)ability.variants.Single().executionPayload;
+            var phases = payload.attackInfo.baseInfo.hitPhases;
+            var motion = LiveMotion(member).motionSet;
+            AssertTimeline(motion.motions, motion.globalEvents, motion.TotalDuration, member);
+            Assert.AreEqual(1, motion.globalEvents.OfType<UltimateFaceStripMotionEvent>().Count());
+            Assert.NotNull(Definition(member).ultimateFaceSprite);
+            var events = AllEvents(motion).ToArray();
+            if (weapon is "GreatSword" or "SwordShield" or "DualBlade" or "Staff")
+            {
+                var camera = events.OfType<CameraSnapshotSequenceEvent>().Single();
+                Assert.IsTrue(camera.followMotionTime);
+                Assert.AreEqual(motion.motions[0].ClipStartTime, camera.sourceOffset, .001f);
+            }
+            int[] counts = new int[phases.Count];
+            foreach (var evt in events.OfType<BeginCollisionEvent>())
+            {
+                Assert.AreEqual(CollisionEvaluationType.OnceOnBegin, evt.explicitShape.evaluation);
+                counts[evt.hitPhaseIndex]++;
+            }
+            foreach (var shot in events.OfType<SpawnProjectileEvent>())
+            {
+                Assert.That(weapon, Is.EqualTo("Bow"));
+                Assert.IsFalse(shot.projectTargetToGround);
+                Assert.AreSame(shot.projectileDefinition, phases[shot.hitPhaseIndex].projectileDefinition);
+                var beam = (HitscanProjectileMotion)shot.projectileDefinition.motion;
+                Assert.AreEqual(34f, beam.range);
+                Assert.AreEqual(2.2f, shot.projectileDefinition.collisionRadius);
+                Assert.AreEqual(1, beam.PulsesDue(0));
+                Assert.AreEqual(2, beam.PulsesDue(.1f));
+                Assert.AreEqual(4, beam.PulsesDue(.35f));
+                Assert.AreEqual(5, beam.PulsesDue(.37f));
+                counts[shot.hitPhaseIndex] += beam.PulsesDue(beam.visualDuration);
+            }
+            if (weapon == "Staff")
+                Assert.That(events.OfType<WeaponTechniqueEvent>().Single(e => e.technique == WeaponTechniqueEvent.Kind.Rain).ratio,
+                    Is.EqualTo(.3f));
+            Assert.That(counts, Has.All.GreaterThan(0));
+            Assert.AreEqual(hits, counts.Sum());
+            Assert.AreEqual(damage, counts.Select((n, i) => n * phases[i].damage).Sum(), .005f);
+            Assert.AreEqual(stagger, counts.Select((n, i) => n * phases[i].breakDamage).Sum(), .005f);
+        }
+
         [Test]
         public void 정규12명은_자기정의와_실제모델의_일반형궁극기와_컷인으로_연결된다()
         {
@@ -54,20 +116,27 @@ namespace UPlayGround.Ability.Tests
                 MotionSetAsset motion = animator.PlayerMotionSet.GetAbilityMotionAsset(definition.defaultWeaponType, attack.motionKey);
                 Assert.That(motion, Is.Not.Null, name);
 
-                Assert.That(AssetDatabase.GetAssetPath(motion), Is.EqualTo(RedesignedMotionRoot + name + "_Ultimate.asset"), name);
+                string expected = name switch
+                {
+                    "Raon" or "Arin" => RedesignedMotionRoot + name + "_LightDraw.asset",
+                    "SeolA" => MotionRoot + "Bow_FinalArt.asset",
+                    "Yura" => MotionRoot + "DualBlade_FinalArt.asset",
+                    _ => RedesignedMotionRoot + name + "_Ultimate.asset"
+                };
+                Assert.That(AssetDatabase.GetAssetPath(motion), Is.EqualTo(expected), name);
                 Assert.That(motion.motionSet.globalEvents.OfType<UltimateFaceStripMotionEvent>().Count(), Is.EqualTo(1), name);
                 Assert.That(definition.ultimateFaceSprite, Is.Not.Null, name + " 얼굴 Sprite 누락");
             }
         }
 
         [Test]
-        public void 같은무기의_공유궁극기는_Ability를공유하고_모션과컷인은_각자의것을쓴다()
+        public void 같은무기라도_명단_밖의_오의와_모션과_컷인은_분리한다()
         {
             foreach (string[] pair in new[] { new[] { "Sera", "Lili" }, new[] { "YeonHoa", "Myomyo" } })
             {
                 PlayerCharacterDefinitionSO first = Definition(pair[0]), second = Definition(pair[1]);
                 Assert.That(first.abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate),
-                    Is.SameAs(second.abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate)), string.Join("/", pair));
+                    Is.Not.SameAs(second.abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate)), string.Join("/", pair));
                 Assert.That(LiveMotion(pair[0]), Is.Not.SameAs(LiveMotion(pair[1])));
                 Assert.That(first.ultimateFaceSprite, Is.Not.Null);
                 Assert.That(second.ultimateFaceSprite, Is.Not.Null);
@@ -84,7 +153,9 @@ namespace UPlayGround.Ability.Tests
                 AssertBaselineHash(path + ".meta");
             }
             MotionSetAsset[] motions = AssetDatabase.FindAssets("t:MotionSetAsset", new[] { MotionRoot.TrimEnd('/') })
-                .Select(AssetDatabase.GUIDToAssetPath).Select(Load<MotionSetAsset>).ToArray();
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Where(path => path.EndsWith("_Signature.asset", StringComparison.Ordinal))
+                .Select(Load<MotionSetAsset>).ToArray();
             Assert.That(motions, Has.Length.EqualTo(11));
             Assert.That(motions.Select(AssetDatabase.GetAssetPath).Select(AssetDatabase.AssetPathToGUID).Distinct().Count(), Is.EqualTo(11));
             foreach (MotionSetAsset motion in motions)
@@ -97,7 +168,14 @@ namespace UPlayGround.Ability.Tests
             var original = Load<AbilitySetSO>(DefaultSetPath);
             var derived = Load<AbilitySetSO>(AbilityRoot + "AbilitySet_PlayerSpear.asset");
             Assert.That(derived.baseSet, Is.SameAs(original));
-            Assert.That(Definition("Reine").abilitySet, Is.SameAs(derived));
+            var thrust = Load<AbilitySetSO>(AbilityRoot + "AbilitySet_SpearArts.asset");
+            Assert.That(thrust.baseSet, Is.SameAs(derived));
+            foreach (string member in new[] { "Reine", "Danhong" })
+            {
+                Assert.That(Definition(member).abilitySet, Is.SameAs(thrust));
+                Assert.That(thrust.GetPlayerAbility(PlayerSkillSlot.Ultimate),
+                    Is.SameAs(Load<GameplayAbilitySO>(AbilityRoot + "GA_Spear_FinalArt.asset")));
+            }
             Assert.That(derived.GetPlayerAbility(PlayerSkillSlot.Ultimate), Is.Not.SameAs(original.GetPlayerAbility(PlayerSkillSlot.Ultimate)));
             Assert.That(Load<AbilitySetSO>("Assets/10.Datas/Ability/Player/Staff/AbilitySet_PlayerStaff.asset").baseSet, Is.SameAs(original));
             const string commonPath = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_CommonAnimationSet.asset";
@@ -153,7 +231,7 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 보관한_창과_실행중인_방패_투사체는_지정시간에_한번폭발한다()
+        public void 보관한_창과_방패_투사체는_지정시간에_한번폭발한다()
         {
             foreach (var expected in new[] { (weapon: "Spear", duration: .3f, distance: 8f), (weapon: "SwordShield", duration: .9f, distance: 6f) })
             {
@@ -170,7 +248,7 @@ namespace UPlayGround.Ability.Tests
                 Assert.That(detonate.onExpire, Is.True);
                 if (expected.weapon == "Spear") continue;
                 Assert.That(definition.landingTelegraphPrefab, Is.Not.Null);
-                var spawn = AllEvents(LiveMotion("MyoRyeong").motionSet).OfType<SpawnProjectileEvent>().Single();
+                var spawn = AllEvents(Motion("SwordShield").motionSet).OfType<SpawnProjectileEvent>().Single();
                 Assert.That(spawn.projectileDefinition, Is.SameAs(definition));
                 Assert.That(spawn.projectTargetToGround, Is.True);
                 Assert.That(spawn.playerTargetFallbackDistance, Is.EqualTo(expected.distance));
@@ -179,9 +257,9 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 실제타격횟수와_장판틱을합산하면_각궁극기의_기준수치를_보존한다()
+        public void 이식_범위_밖은_실제타격횟수와_장판틱을합산하면_기준수치를_보존한다()
         {
-            foreach (string character in Characters)
+            foreach (string character in new[] { "Hwarin", "Lian", "Sera", "YeonHoa" })
             {
                 var definition = Definition(character);
                 string weapon = definition.defaultWeaponType.ToString();
@@ -269,12 +347,12 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 활_궁극기는_한발이_지면에_멈춘_뒤_폭발할때만_범위피해를_준다()
+        public void 보관한_활_궁극기는_지면에_멈춘_뒤_폭발할때만_범위피해를_준다()
         {
-            var ability = Definition("SeolA").abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate);
+            var ability = Load<GameplayAbilitySO>(SourceAbilityPath("Bow"));
             var payload = (UPlayGroundMotionAbilityPayloadSO)ability.variants.Single().executionPayload;
             var phase = payload.attackInfo.baseInfo.hitPhases.Single();
-            var spawn = AllEvents(LiveMotion("SeolA").motionSet).OfType<SpawnProjectileEvent>().Single();
+            var spawn = AllEvents(Load<MotionSetAsset>(RedesignedMotionRoot + "SeolA_Ultimate.asset").motionSet).OfType<SpawnProjectileEvent>().Single();
             var definition = Projectile("Projectile_SeolA_Dive");
             Assert.That(spawn.projectileDefinition, Is.SameAs(definition));
             Assert.That(phase.projectileDefinition, Is.SameAs(definition));
@@ -310,6 +388,13 @@ namespace UPlayGround.Ability.Tests
                 MotionSet source = Motion(character == "Raon" ? "Katana_Raon" : weapon).motionSet;
                 MotionEventBase[] before = AllEvents(source).ToArray();
                 MotionEventBase[] after = AllEvents(LiveMotion(character).motionSet).ToArray();
+                if (character is "SeolA" or "MyoRyeong" or "Yura")
+                {
+                    Assert.AreEqual(character == "SeolA" ? 1 : 0, after.OfType<SpawnProjectileEvent>().Count());
+                    Assert.AreEqual(character == "Yura" ? 12 : character == "MyoRyeong" ? 1 : 0,
+                        after.OfType<BeginCollisionEvent>().Count());
+                    continue;
+                }
                 if (character == "Reine")
                 {
                     Assert.That(after.OfType<SpawnProjectileEvent>(), Is.Empty);

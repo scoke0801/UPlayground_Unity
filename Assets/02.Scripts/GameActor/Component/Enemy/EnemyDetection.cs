@@ -133,9 +133,30 @@ namespace UPlayGround.Components
         private readonly List<MonsterActor> _engagedAllies = new(8);
         private readonly List<GameActor> _visibleTargets = new(8);
         
-        public Transform CurrentTarget => _currentTarget;
+        private WeaponShadowActor _lure;
+        private WeaponShadowActor _fooled;
+
+        //  이미 시작한 공격의 조준은 바꾸지 않는다. 원래 위협도와 전투 앵커는 유지한다.
+        internal void NoticeShadow(WeaponShadowActor shadow, bool attacking, bool boss)
+        {
+            if (_currentTarget == null || IsAggroLocked || shadow == null) return;
+            if (attacking)
+            {
+                if (boss && _lure == shadow) _fooled = shadow;
+                return;
+            }
+            if (_fooled == shadow)
+            {
+                if (_lure == shadow) _lure = null;
+                return;
+            }
+            if (_lure == null || !_lure.IsAlive()) _lure = shadow;
+        }
+
+        public Transform CurrentTarget => _currentTarget != null && _lure != null && _lure.IsAlive()
+            ? _lure.transform : _currentTarget;
         public bool HasTarget => _currentTarget != null;
-        public float DistanceToTarget => HasTarget ? Vector3.Distance(transform.position, _currentTarget.position) : float.MaxValue;
+        public float DistanceToTarget => HasTarget ? Vector3.Distance(transform.position, CurrentTarget.position) : float.MaxValue;
         public float DetectionRadius => _detectionRadius;
         public float MaxChaseDistanceFromAnchor => _maxChaseDistanceFromAnchor;
         public float LostTargetRadius => _lostTargetRadius;
@@ -558,7 +579,7 @@ namespace UPlayGround.Components
         /// </summary>
         public bool HasLineOfSightToCurrentTarget()
         {
-            return HasTarget && !IsObstructed(_currentTarget);
+            return HasTarget && !IsObstructed(CurrentTarget);
         }
 
         private void LostTarget()
@@ -575,6 +596,7 @@ namespace UPlayGround.Components
 
         public void ForceResetTarget()
         {
+            _lure = _fooled = null;
             bool hadTarget = _currentTarget != null;
             _currentTarget = null;
             _targetAcquiredExternally = false;

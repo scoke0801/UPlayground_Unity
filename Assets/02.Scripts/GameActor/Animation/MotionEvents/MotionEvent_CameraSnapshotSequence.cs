@@ -23,6 +23,9 @@ namespace UPlayGround.Data.Event
         public bool overrideLookAtTarget;
         public CameraSnapshotActorReference lookAtTarget = CameraSnapshotActorReference.None();
         public bool restorePreviousOnComplete = true;
+        [Tooltip("구간 배속과 타격 정지를 포함한 모션의 진행 시각에 카메라 컷을 맞춘다.")]
+        public bool followMotionTime;
+        [Min(0f)] public float sourceOffset;
 
         private readonly struct ActiveSnapshotState
         {
@@ -59,10 +62,13 @@ namespace UPlayGround.Data.Event
             if (profile == null || cameraManager == null)
                 return;
 
+            ICameraSnapshotClock clock = followMotionTime && target.TryGetComponent<GameActor>(out var actor)
+                ? actor.Animator : null;
             if (!cameraManager.PushCameraSnapshotSequence(
                 profile,
                 overrideActorAnchor ? actorAnchor : null,
-                overrideLookAtTarget ? lookAtTarget : null))
+                overrideLookAtTarget ? lookAtTarget : null,
+                clock: clock, timeOffset: sourceOffset - startTime))
                 return;
 
             _activeStates ??= new Dictionary<int, ActiveSnapshotState>();

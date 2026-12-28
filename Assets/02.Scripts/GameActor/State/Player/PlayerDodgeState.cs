@@ -5,6 +5,7 @@ using UPlayGround.Data.Event;
 using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Manager;
+using UPlayGround.InputDefine;
 using UPlayGround.MovementController;
 
 namespace UPlayGround.State
@@ -49,7 +50,8 @@ namespace UPlayGround.State
             PlayerAttackInputArbiter.TryConsumeAttackInput(out _);
             Svc.EventPublisher?.Send(GameMilestoneEvent.Dodged);
             playerActor.ComboInputTracker.Push(ComboInputToken.Dodge);
-            _invincibilityEndsAt = Time.time + playerActor.CurrentDodgeIFrameSeconds;
+            _invincibilityEndsAt = Time.time + (playerActor.GetCombat()?.DefenseController?.Rules?.dodgeInvulnerability
+                ?? playerActor.CurrentDodgeIFrameSeconds);
 
             // 도지 시작 즉시 퍼펙트 도지 판정 창 열기
             playerActor.GetCombat()?.OpenPerfectDodgeWindow();
@@ -72,6 +74,8 @@ namespace UPlayGround.State
                 playerActor?.Stamina?.StartDodgeCooldown();
                 _dodgeStarted = false;
             }
+            if (playerActor?.GetCombat()?.DefenseController?.Rules != null)
+                playerActor.GetCombat().ClosePerfectDodgeWindow();
             playerActor?.CancelEvadeAfterimage();
             RestoreAndResolvePenetration();
             
@@ -81,6 +85,13 @@ namespace UPlayGround.State
             base.OnExit(toState);
         }
         
+        public override void UpdateState(float deltaTime)
+        {
+            if (_dodgeStarted && playerActor.GetCombat()?.CanAttackDuringDodge == true &&
+                Svc.Input.InputBuffer.HasInput(PlayerAction.Attack))
+                playerController.TryTransitionToState(new PlayerDashAttackState(playerController, true));
+        }
+
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
             var animator = gameActor.Animator;

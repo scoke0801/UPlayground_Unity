@@ -42,7 +42,12 @@ namespace UPlayGround.Components
             // 태그 상호배타: ResetCombo(반대태그 제거)가 사라졌으므로 직접 반대태그 제거 후 추가.
             _playerActor.Tags?.RemoveTag(GameplayTags.Combo_Heavy);
             _playerActor.Tags?.AddTag(GameplayTags.Combo_Light);
-            _currentAttackData = ConvertToAttackData(_attackData.liteComboAttackList[CurrentComboIndex], AttackKind.NormalAttack);
+            int enhanced = _playerActor?.Techniques?.LightIndex(CurrentComboIndex, _attackData.liteComboAttackList.Count) ?? -1;
+            var light = (uint)enhanced < _attackData.empoweredLight.Count
+                ? _attackData.empoweredLight[enhanced] : _attackData.liteComboAttackList[CurrentComboIndex];
+            _currentAttackData = ConvertToAttackData(light, AttackKind.NormalAttack);
+            if (_currentAttackData != null)
+                _currentAttackData.canHoldLight = _attackData.heldLight != null && DrawSettings?.lightHoldSeconds > 0;
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();
@@ -55,10 +60,16 @@ namespace UPlayGround.Components
             int nextIndex = PeekNextComboIndex(
                 AttackState.HeavyAttack,
                 isCombo);
+            float multiplier = 1f;
+            if (_playerActor?.Techniques != null)
+                nextIndex = _playerActor.Techniques.ChooseHeavy(nextIndex, _attackData.heavyComboAttackList.Count, out multiplier);
             if (!TryConsumeAttackAbilityCost(
                     _attackData.heavyComboAbilities,
                     nextIndex))
+            {
+                _playerActor?.Techniques?.AnswerThrust(false);
                 return null;
+            }
 
             ClearResidualAttackContext();
             _attackState      = AttackState.HeavyAttack;           // 전환(ResetCombo 호출 제거 — 약 체인 보존)
@@ -67,13 +78,26 @@ namespace UPlayGround.Components
             _heavyComboIndex  = CurrentComboIndex;                 // 강 체인 저장
             _playerActor.Tags?.RemoveTag(GameplayTags.Combo_Light);
             _playerActor.Tags?.AddTag(GameplayTags.Combo_Heavy);
-            _currentAttackData = ConvertToAttackData(_attackData.heavyComboAttackList[CurrentComboIndex], AttackKind.HeavyAttack);
+            // 비껴 베기를 모두 썼다면 이동과 회피 보상 없이 짧은 교차 베기만 낸다.
+            var heavy = _playerActor.Techniques is { UsesStep: true, IsStepping: false } && _attackData.crossFinish.Count > 0
+                ? _attackData.crossFinish[0] : _attackData.heavyComboAttackList[CurrentComboIndex];
+            _currentAttackData = ConvertToAttackData(heavy, AttackKind.HeavyAttack);
+            if (_currentAttackData != null)
+            {
+                _currentAttackData.damageMultiplier *= multiplier;
+                _currentAttackData.damage *= multiplier;
+                if (_playerActor.Techniques?.UsesShield == true && nextIndex == 6)
+                    _playerActor.Techniques.ArmDrop(_currentAttackData);
+            }
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();
+            _playerActor.Techniques?.BeginThrust(_currentAttackData, nextIndex);
             return _currentAttackData;
         }
-        
+
+        internal PlayerChargeAbilitySettings DrawSettings => _attackData?.drawSettings;
+
         public float[] GetChargeStageThresholds()
         {
             int stageCount = _attackData.chargeStages?.Count ?? 0;
@@ -124,14 +148,20 @@ namespace UPlayGround.Components
         public (string key, ActorSocketType socket, Vector3 offset) GetFullChargeVfxData()
             => (_attackData.fullChargeVfxKey, _attackData.fullChargeVfxSocket, _attackData.fullChargeVfxOffset);
 
-        public AttackData ExecuteChargeAttack(int stageIndex, float chargeRatio)
+        public AttackData ExecuteChargeAttack(int stageIndex, float chargeRatio, bool replacing = false)
         {
             if (_attackData.chargeStages == null || _attackData.chargeStages.Count == 0) return null;
             int clampedStage = Mathf.Clamp(stageIndex, 0, _attackData.chargeStages.Count - 1);
-            if (!TryConsumeAttackAbilityCost(
-                    _attackData.chargeStageAbilities,
-                    clampedStage))
-                return null;
+            if (replacing)
+            {
+                // 같은 해제에서 받아친 발도로 바뀌어도 스태미나와 연계 토큰은 한 번만 쓴다.
+                if (DrawSettings == null || DrawSettings.riposteWindow <= 0 ||
+                    clampedStage != DrawSettings.stages.Count - 1 ||
+                    _currentAttackData?.attackKind != AttackKind.ChargeAttack ||
+                    !IsAttackAbilityUnlocked(_attackData.chargeStageAbilities[clampedStage]))
+                    return null;
+            }
+            else if (!TryConsumeAttackAbilityCost(_attackData.chargeStageAbilities, clampedStage)) return null;
 
             ClearResidualAttackContext();
             _attackState = AttackState.ChargeAttack;
@@ -139,17 +169,75 @@ namespace UPlayGround.Components
 
             // 연계 라우트 prefix용 Charge 토큰 기록(예: 차지 → 스킬1). 차지 릴리즈는 별도 상태이므로
             // 여기서 push해야 트래커에 Charge가 남는다.
-            _playerActor?.ComboInputTracker.Push(ComboInputToken.Charge);
+            if (!replacing) _playerActor?.ComboInputTracker.Push(ComboInputToken.Charge);
 
             // stageIndex = InfiniteLoopStageIndex (0 = 1단계 차지, 1 = 2단계 차지 ...)
             // chargeStages 배열에서 해당 단계의 데이터를 사용한다.
             // hitPhaseIndex는 항상 0으로 시작 (각 스테이지의 첫 번째 히트 페이즈)
-            _currentAttackData = ConvertToChargeAttackData(_attackData.chargeStages[clampedStage], chargeRatio, 0);
+            _currentAttackData = DrawSettings?.stance != null
+                ? ConvertToAttackData(_attackData.releaseAttacks[clampedStage], AttackKind.ChargeAttack)
+                : ConvertToChargeAttackData(_attackData.chargeStages[clampedStage], chargeRatio, 0);
             _currentResidualHitPhases = _attackData.chargeStages[clampedStage].hitPhases;
+            if (_currentAttackData != null && DrawSettings?.damagePerBlade > 0 && clampedStage > 0 &&
+                clampedStage == DrawSettings.stageThresholds.Count && BladeEnergy > 0)
+            {
+                int spent = BladeEnergy;
+                _currentAttackData.spentBladeEnergy = spent;
+                float bonus = 1f + spent * DrawSettings.damagePerBlade;
+                _currentAttackData.damageMultiplier *= bonus;
+                _currentAttackData.damage *= bonus;
+                _playerActor.AbilitySystem.Attributes.SetBase(
+                    global::UPlayGround.Data.Stat.Attributes.Resource.BladeEnergy, 0f);
+            }
             LastAttackTime = Time.time;
             RefreshCombatState();
             NotifyAttackStarted();
             return _currentAttackData;
+        }
+
+        internal AttackData BeginHeldLight()
+        {
+            if (_attackData?.heldLight == null) return null;
+            ClearResidualAttackContext();
+            ResetFollowUpContact();
+            _comboController?.CloseWindow();
+            _currentAttackData = ConvertToAttackData(_attackData.heldLight, AttackKind.NormalAttack);
+            if (_currentAttackData != null) _currentAttackData.heldLight = true;
+            LastAttackTime = Time.time;
+            return _currentAttackData;
+        }
+
+        internal AttackData ContinueReversal(int phase) => ContinueTechnique(_attackData.reversalFollowUp, phase);
+
+        internal AttackData ContinueFang(int phase) => ContinueTechnique(_attackData.fangFollowUp, phase);
+
+        private AttackData ContinueTechnique(List<AbilityAttackInfo> moves, int phase)
+        {
+            if ((uint)phase >= (uint)moves.Count) return null;
+            ClearResidualAttackContext();
+            ResetFollowUpContact();
+            _currentAttackData = ConvertToAttackData(moves[phase], AttackKind.SkillAttack);
+            LastAttackTime = Time.time;
+            return _currentAttackData;
+        }
+
+        internal AttackData ContinueFlurry(int spent, bool finish)
+        {
+            var options = finish ? _attackData.crossFinish : _attackData.flurry;
+            if (options.Count == 0) return null;
+            ClearResidualAttackContext();
+            ResetFollowUpContact();
+            _currentAttackData = ConvertToAttackData(options[Mathf.Min(spent, options.Count - 1)], AttackKind.HeavyAttack);
+            LastAttackTime = Time.time;
+            return _currentAttackData;
+        }
+
+        private void ResetFollowUpContact()
+        {
+            ClearHitTargets();
+            // 기술의 다음 단계는 새 시전으로 집계하지 않는다. 접촉과 후딜은 해당 단계에서 다시 판정한다.
+            HasOpenedHitWindow = false;
+            _impactWindow = default;
         }
 
         private bool CanPayAttackAbilityCost(
@@ -215,9 +303,55 @@ namespace UPlayGround.Components
                 reactionProfile  = phase.reactionProfile,
             };
             // 투사체 스냅샷 및 다음 HitPhase에도 확정한 차지 배율을 보존한다.
-            data.damageMultiplier = Mathf.Lerp(1.0f, 1.5f, chargeRatio);
+            data.damageMultiplier = DrawSettings != null
+                ? (chargeRatio >= 1f ? DrawSettings.readyDamageMultiplier : 1f)
+                : Mathf.Lerp(1.0f, 1.5f, chargeRatio);
             data.damage *= data.damageMultiplier;
             return data;
+        }
+
+        public int WeaponCells => ReadWeaponResource(out _, out _);
+
+        // 같은 장비라도 실제 출전 세트에 규칙이 없으면 표시하지 않는다.
+        public int ReadWeaponResource(out WeaponType weapon, out int capacity)
+        {
+            weapon = WeaponType.NoWeapon;
+            capacity = 0;
+            if (_playerActor == null) return -1;
+            if (UsesBladeEnergy)
+            {
+                weapon = WeaponType.Katana;
+                capacity = Mathf.RoundToInt(_playerActor.AbilitySystem.Attributes.GetCurrent(
+                    global::UPlayGround.Data.Stat.Attributes.Resource.MaxBladeEnergy));
+                return BladeEnergy;
+            }
+            var rules = DefenseController?.Rules;
+            if (rules != null && rules.maxPower > 0)
+            {
+                weapon = WeaponType.SwordShield;
+                capacity = rules.maxPower;
+                return DefenseController.ShieldPower;
+            }
+            var draw = DrawSettings;
+            if (draw?.stance != null && draw.armorAfter > 0 && draw.stageThresholds?.Count > 0)
+            {
+                weapon = WeaponType.GreatSword;
+                capacity = draw.stageThresholds.Count;
+                float held = _playerActor.ActorController?.CurrentState is PlayerChargeState charge
+                    ? charge.VisibleChargeTime : _playerActor.Techniques?.PreservedChargeTime ?? 0f;
+                return draw.SelectStage(held, out _);
+            }
+            if (rules == null || rules.maxResource <= 0) return -1;
+            capacity = rules.maxResource;
+            weapon = rules.resource switch
+            {
+                PlayerGuardRulesSO.Resource.Mark => WeaponType.Bow,
+                PlayerGuardRulesSO.Resource.Momentum => WeaponType.DualBlade,
+                PlayerGuardRulesSO.Resource.Star => WeaponType.Staff,
+                PlayerGuardRulesSO.Resource.Fervor => WeaponType.Spear,
+                _ => WeaponType.NoWeapon
+            };
+            return _playerActor.Techniques?.VisibleCells ?? -1;
         }
 
         public bool UsesBladeEnergy => _attackData?.counterBladeEnergy > 0;
@@ -476,6 +610,18 @@ namespace UPlayGround.Components
             if (!CanAffordRoute(route)) return null;
             if (route.perfectUnlockAbility != null && !IsAttackAbilityUnlocked(route.perfectUnlockAbility))
                 isPerfect = false;
+            float depthBonus = 0f;
+            if (DrawSettings?.finishPerStep > 0 && route.LastToken == ComboInputToken.HeavyAttack)
+            {
+                var from = RouteContext.SourceMotion;
+                var light = _attackData.liteComboAttackList;
+                for (int i = 0; i < light.Count; ++i)
+                {
+                    if (light[i]?.motionKey != from) continue;
+                    depthBonus = Mathf.Min(DrawSettings.finishCap, (i + 1) * DrawSettings.finishPerStep);
+                    break;
+                }
+            }
             bool useEnhancedAttack = isPerfect && route.HasEnhancedAttack;
             GameplayAbilitySO ability = useEnhancedAttack
                 ? route.enhancedAbility
@@ -503,13 +649,15 @@ namespace UPlayGround.Components
             if (_currentAttackData != null)
             {
                 _currentAttackData.routeFinish = true;
+                _currentAttackData.damageMultiplier *= 1f + depthBonus;
+                _currentAttackData.damage *= 1f + depthBonus;
                 _currentAttackData.preciseInput = isPerfect;
                 _currentAttackData.bladeEnergyOnHit = route.bladeEnergyOnHit;
                 _currentAttackData.breakDamageMultiplier *= route.routeBreakMultiplier;
                 _currentAttackData.breakDamage *= route.routeBreakMultiplier;
             }
 
-            if (isPerfect && !useEnhancedAttack && _currentAttackData != null)
+            if (isPerfect && !useEnhancedAttack && _currentAttackData != null && !(DrawSettings?.beatReward > 0))
             {
                 float enhancedDamageMultiplier = Mathf.Max(0f, route.enhancedDamageMultiplier);
                 float enhancedPoiseMultiplier = Mathf.Max(0f, route.enhancedPoiseMultiplier);
@@ -596,11 +744,18 @@ namespace UPlayGround.Components
             return _currentAttackData;
         }
 
-        public AttackData ExecuteDashAttack()
+        internal bool CanAttackDuringDodge => _attackData?.dodgeAttack != null && DefenseController?.Rules != null;
+
+        internal bool CanReturnToShadow => _attackData?.shadowReturn != null;
+        internal bool CanFlyToSpear => _attackData?.hurlFollowUp != null;
+
+        public AttackData ExecuteDashAttack(bool duringDodge = false, bool returnToAnchor = false)
         {
             ClearResidualAttackContext();
-            if (_attackData.dashAttackList == null || _attackData.dashAttackList.Count == 0) return null;
-            _currentAttackData = ConvertToAttackData(_attackData.dashAttackList[0], AttackKind.DashAttack);
+            var info = returnToAnchor ? _attackData?.shadowReturn ?? _attackData?.hurlFollowUp : duringDodge ? _attackData?.dodgeAttack :
+                _attackData?.dashAttackList?.Count > 0 ? _attackData.dashAttackList[0] : null;
+            if (info == null) return null;
+            _currentAttackData = ConvertToAttackData(info, AttackKind.DashAttack);
             ResetCombo();
             LastAttackTime = Time.time;
             RefreshCombatState();

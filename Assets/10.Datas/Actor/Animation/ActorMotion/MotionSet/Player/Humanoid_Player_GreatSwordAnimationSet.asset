@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
   m_Name: Humanoid_Player_GreatSwordAnimationSet
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   fallbackMotionSet: {fileID: 0}
   faceTravel: 0
   groundRetreat: 0
@@ -222,13 +222,64 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
-  leftToePath: 
-  rightToePath: 
+  leftToePath:
+  rightToePath:
   maxPlantCorrection: 0.09939312
   attackWeaponType: 3
   attackAbilitySet: {fileID: 11400000, guid: d8ba648076392a24584efdb54dcd5e3e, type: 2}
   abilityMotions:
     _serializedList:
+    - Key:
+        value: GreatSword.Move.Release3
+      Value: {fileID: 11400000, guid: 46ab206dcc0941ec89875444b84ca21f, type: 2}
+    - Key:
+        value: GreatSword.Move.Release2
+      Value: {fileID: 11400000, guid: 6ad9092e4243468892e9da538f8c1327, type: 2}
+    - Key:
+        value: GreatSword.Move.Release1
+      Value: {fileID: 11400000, guid: 456b0340ce204069bb77f6d8dbd406a3, type: 2}
+    - Key:
+        value: GreatSword.Move.Release0
+      Value: {fileID: 11400000, guid: 736d64739a9c4be89387efdfde41ef09, type: 2}
+    - Key:
+        value: GreatSword.Move.Stance
+      Value: {fileID: 11400000, guid: 88e35cc29445414f97fcfc3211adbe4e, type: 2}
+    - Key:
+        value: GreatSword.Move.Heavy0
+      Value: {fileID: 11400000, guid: 2ab6dbe6837b48bca7b5a413d5f78065, type: 2}
+    - Key:
+        value: GreatSword.Move.Dash0
+      Value: {fileID: 11400000, guid: a0d4649f12c5418ab1554175c0869143, type: 2}
+    - Key:
+        value: GreatSword.Move.Light2
+      Value: {fileID: 11400000, guid: 95af55aa6b1d469192060bea0b97433b, type: 2}
+    - Key:
+        value: GreatSword.Move.Light1
+      Value: {fileID: 11400000, guid: f14353d471b4424794786ed1a042fc43, type: 2}
+    - Key:
+        value: GreatSword.Move.Light0
+      Value: {fileID: 11400000, guid: 14c8d39eb0e74f30bbf82a7356ef7225, type: 2}
+    - Key:
+        value: GreatSword.FinalArt
+      Value: {fileID: 11400000, guid: 292dd429dd66c6a459698b36f2463404, type: 2}
+    - Key:
+        value: GreatSword.Art.Roar
+      Value: {fileID: 11400000, guid: edd147e0a4304d8fadad9583748209fb, type: 2}
+    - Key:
+        value: GreatSword.Art.Plough
+      Value: {fileID: 11400000, guid: 793b78a661b84393958e35d442888676, type: 2}
+    - Key:
+        value: GreatSword.Art.Ruin
+      Value: {fileID: 11400000, guid: ebc5004c06aa42d0b6cedc64e8df539f, type: 2}
+    - Key:
+        value: GreatSword.Art.Cross
+      Value: {fileID: 11400000, guid: c0d68957bcff43c3ac735e5caed5a004, type: 2}
+    - Key:
+        value: GreatSword.Art.Moon
+      Value: {fileID: 11400000, guid: d47a3a908192469d848c1fc66fc27223, type: 2}
+    - Key:
+        value: GreatSword.Art.Fracture
+      Value: {fileID: 11400000, guid: e4c06fa31d384b6286d80711e00960c2, type: 2}
     - Key:
         value: GreatSword.Ability
       Value: {fileID: 11400000, guid: 65f7edc6c2057b9419a03a5b4e13b631, type: 2}

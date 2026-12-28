@@ -141,6 +141,7 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            if (TryFaceAim(ref currentRotation, deltaTime)) return;
             // Idle 상태에서는 회전 유지 (또는 부드럽게 정면으로)
             currentRotation = currentRotation.normalized;
         }

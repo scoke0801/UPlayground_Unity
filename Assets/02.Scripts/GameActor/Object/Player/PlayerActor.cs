@@ -141,9 +141,14 @@ namespace UPlayGround
         // 차지 공격 입력 추적
         private bool  _chargeAttackHeld;
         private float _chargeHoldTime;
-        private const float ChargeThreshold = 0.3f; // 이 시간 이상 홀드 시 차지로 전환
+        private float ChargeThreshold => _combat?.DrawSettings?.stanceSeconds ?? 0.3f;
         private InputCondition _interactionInputCondition;
         private InputCondition _guardInputCondition;
+
+        // 방어와 같은 바인딩을 쓰되, 조준 중에는 가드 전환이 사격 입력을 가로채지 않는다.
+        internal bool IsAiming => _guardInputCondition == InputCondition.Pressed && !IsInputSuppressed
+            && _combat?.DefenseController?.Rules?.aimWalkSpeed > 0f;
+        internal Transform AimLockTarget => CameraMgr?.GetLockOnTarget();
 
         // 직접 버튼이 연결된 스킬 슬롯(Ability, Ultimate, 공통 속성 부여).
         private List<InputCondition> _skillInputCondition = new List<InputCondition>

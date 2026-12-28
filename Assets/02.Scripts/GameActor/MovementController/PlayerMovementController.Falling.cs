@@ -109,7 +109,7 @@ namespace UPlayGround.MovementController
             if (CurrentState is PlayerSuperJumpGlidingState gliding)
                 return gliding.IsGliding ? FallTrackingMode.Reset : FallTrackingMode.Hold;
             // 연출이 몸을 띄우는 상태에서 얻은 높이는 플레이어가 고른 낙하가 아니다.
-            if (player.IsInputSuppressed || CurrentState?.StateId is ActorStateId.Ultimate
+            if (player.IsInputSuppressed || player.Techniques?.Leaping == true || CurrentState?.StateId is ActorStateId.Ultimate
                     or ActorStateId.FinishAttack or ActorStateId.SpecialBreakAttack
                     or ActorStateId.Grabbed or ActorStateId.Interaction)
                 return FallTrackingMode.Hold;

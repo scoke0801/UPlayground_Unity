@@ -144,16 +144,35 @@ namespace UPlayGround
             _heavyInputCondition = InputCondition.None;
         }
 
+        private bool _shieldHeavy;
+        internal float HeavyPressedAt => _heavyPressedAt;
+        internal bool HoldingHeavy => _chargeAttackHeld;
+
+        // 돌파 중에도 강공격을 누른 채라면 자세 진입 시간부터 다시 센다.
+        internal void ResumeHeldCharge()
+        {
+            if (_chargeAttackHeld) _chargeHoldTime = ChargeThreshold;
+        }
+
         private void OnHeavyAttackStarted(InputAction.CallbackContext obj)
         {
             _heavyPressedAt = Time.unscaledTime;
             _chargeHoldTime   = 0f;
             _chargeAttackHeld = true;
+            _shieldHeavy = Techniques?.StartShieldHeavy() == true;
+            if (Techniques?.UsesStep == true || Techniques?.UsesThrust == true || _shieldHeavy)
+            {
+                InputMgr.InputBuffer.AddInput(PlayerAction.HeavyAttack,
+                    bufferTime: PlayerInputBufferPolicy.GetDuration(PlayerAction.HeavyAttack),
+                    replaceExisting: true, physicalTime: _heavyPressedAt);
+                _heavyInputCondition = InputCondition.Pressed;
+            }
         }
 
         private void OnHeavyAttackCanceled(InputAction.CallbackContext obj)
         {
-            if (_chargeAttackHeld && _chargeHoldTime < ChargeThreshold)
+            if (_shieldHeavy) Techniques?.ReleaseDrop();
+            if (!_shieldHeavy && _chargeAttackHeld && Techniques?.UsesStep != true && Techniques?.UsesThrust != true && (_chargeHoldTime < ChargeThreshold || Techniques?.CannotCharge == true))
             {
                 // 짧은 누름은 이 릴리스에서 처음이자 한 번만 일반 강공격으로 확정한다.
                 InputMgr.InputBuffer.AddInput(
@@ -164,23 +183,28 @@ namespace UPlayGround
             }
             _chargeAttackHeld = false;
         }
+        // 연타 중에는 새로 누른 약공격과 이미 발사한 입력을 구분한다.
+        internal float LightPressedAt { get; private set; }
+        internal bool HoldingLight => IsInputActionHeld(PlayerAction.Attack);
         private void OnInputPerformedAttack(InputAction.CallbackContext obj)
         {
             if (!IsAlive()) return;
+            LightPressedAt = ActorTime;
+            Techniques?.RequestPincer();
             _attackInputCondition = InputCondition.Pressed;
         }
         private void OnInputPerformedEquipWeapon(InputAction.CallbackContext obj)  => _equipInputCondition    = InputCondition.Pressed;
         private void OnInputStartedSkill_4(InputAction.CallbackContext obj) => SetSkillHeld((int)PlayerSkillSlot.Skill2, true);
-        private void OnInputPerformedSkill_4(InputAction.CallbackContext obj) => _skillInputCondition[(int)PlayerSkillSlot.Skill2] = InputCondition.Pressed;
+        private void OnInputPerformedSkill_4(InputAction.CallbackContext obj) => PressEquippedSkill((int)PlayerSkillSlot.Skill2);
         private void OnInputCanceledSkill_4(InputAction.CallbackContext obj) => SetSkillReleased((int)PlayerSkillSlot.Skill2);
         private void OnInputStartedSkill_5(InputAction.CallbackContext obj) => SetSkillHeld((int)PlayerSkillSlot.Skill3, true);
-        private void OnInputPerformedSkill_5(InputAction.CallbackContext obj) => _skillInputCondition[(int)PlayerSkillSlot.Skill3] = InputCondition.Pressed;
+        private void OnInputPerformedSkill_5(InputAction.CallbackContext obj) => PressEquippedSkill((int)PlayerSkillSlot.Skill3);
         private void OnInputCanceledSkill_5(InputAction.CallbackContext obj) => SetSkillReleased((int)PlayerSkillSlot.Skill3);
         private void OnInputStartedSkill_6(InputAction.CallbackContext obj) => SetSkillHeld((int)PlayerSkillSlot.Skill4, true);
-        private void OnInputPerformedSkill_6(InputAction.CallbackContext obj) => _skillInputCondition[(int)PlayerSkillSlot.Skill4] = InputCondition.Pressed;
+        private void OnInputPerformedSkill_6(InputAction.CallbackContext obj) => PressEquippedSkill((int)PlayerSkillSlot.Skill4);
         private void OnInputCanceledSkill_6(InputAction.CallbackContext obj) => SetSkillReleased((int)PlayerSkillSlot.Skill4);
         private void OnInputStartedSkill_1(InputAction.CallbackContext obj) => SetSkillHeld(0, true);
-        private void OnInputPerformedSkill_1(InputAction.CallbackContext obj)      => _skillInputCondition[0] = InputCondition.Pressed;
+        private void OnInputPerformedSkill_1(InputAction.CallbackContext obj) => PressEquippedSkill(0);
         private void OnInputCanceledSkill_1(InputAction.CallbackContext obj) => SetSkillReleased(0);
         private void OnInputStartedSkill_2(InputAction.CallbackContext obj)
         {
@@ -244,6 +268,23 @@ namespace UPlayGround
             => _skillInputCondition[(int)PlayerSkillSlot.ElementalImbue] = InputCondition.Pressed;
         private void OnInputCanceledElementalImbue(InputAction.CallbackContext obj)
             => SetSkillReleased((int)PlayerSkillSlot.ElementalImbue);
+
+        private void PressEquippedSkill(int slot)
+        {
+            if (Techniques != null && !UltimateChainActive)
+            {
+                var skill = Svc.Party?.ResolveSkill(CharacterType, Abilities.AbilitySet, (PlayerSkillSlot)slot);
+                if (Techniques.TryRecast(skill?.abilityId))
+                {
+                    SetSkillHeld(slot, false);
+                    _skillInputCondition[slot] = InputCondition.None;
+                    return;
+                }
+            }
+            _skillInputCondition[slot] = InputCondition.Pressed;
+        }
+
+        internal bool HoldingSkill(int slot) => (uint)slot < (uint)_skillInputHeld.Count && _skillInputHeld[slot];
 
         private void SetSkillHeld(int slot, bool held)
         {
@@ -384,6 +425,12 @@ namespace UPlayGround
         /// </summary>
         public void OpenAssistParryAndQueueFallback()
         {
+            if (_combat.DefenseController?.Rules != null)
+            {
+                _assistParryFallbackPending = false;
+                QueueSwapAssist();
+                return;
+            }
             _combat.OpenAssistParryWindow();
             _assistParryFallbackPending = true;
             _assistParryFallbackTime    = ActorTime + _combat.AssistParryWindowDuration;

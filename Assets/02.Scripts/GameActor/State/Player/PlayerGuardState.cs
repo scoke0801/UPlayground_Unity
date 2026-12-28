@@ -93,6 +93,7 @@ namespace UPlayGround.State
         {
             if (_combat != null)
             {
+                _combat.DefenseController?.EndGuard();
                 _combat.IsGuarding = false;
             }
 
@@ -109,6 +110,19 @@ namespace UPlayGround.State
             // Guard 유지 자체를 전투 의도로 본다.
             // 전투 타임아웃으로 예약된 납도 요청이 Guard 중 실행되는 것을 막는다.
             _combat?.RefreshCombatState();
+
+            if (playerActor.Techniques?.UsesShield == true && playerController.IsChargeAttackHeld())
+            {
+                playerController.TransitionToState(new PlayerChargeState(playerController));
+                return;
+            }
+            if (playerActor.Techniques?.UsesShield == true && Svc.Input.InputBuffer.HasInput(PlayerAction.Attack))
+            {
+                // 계속 들고 찌르거나 방어를 놓고 반월 베기로 잇는다.
+                _combat.ClosePerfectGuardCounterWindow();
+                _combat.CloseParryCounterWindow();
+                if (PlayerAttackState.TryEnter(playerController)) return;
+            }
 
             // 퍼펙트 가드 반격 창이 열려 있을 때 Attack 입력 → 반격 전환
             // 카운터 모션이 없으면 진입 자체를 막고 카운터 창/태그도 손대지 않는다.
@@ -205,7 +219,9 @@ namespace UPlayGround.State
         
         /// <summary>현재 가드 입력이 퍼펙트 가드 판정 창 안에 있는지 반환한다.</summary>
         public bool IsPerfectGuardWindow =>
-            playerActor.ActorTime - _guardStartTime <= _combat.PerfectGuardWindowDuration;
+            _combat.DefenseController?.Rules != null
+                ? playerActor.ActorTime - _guardStartTime < _combat.PerfectGuardWindowDuration
+                : playerActor.ActorTime - _guardStartTime <= _combat.PerfectGuardWindowDuration;
 
         /// <summary>파이프라인이 확정한 가드 결과를 연출과 상태에 한 번만 적용한다.</summary>
         public void ApplyGuardOutcome(AttackData incomingAttack, DefenseOutcome outcome)
@@ -240,19 +256,22 @@ namespace UPlayGround.State
             if (isPerfectGuard)
             {
                 _combat.NotifyDefenseSucceeded(DefenseOutcome.PerfectGuard);
-                if (incomingAttack.attacker is MonsterActor attacker && Svc.Party?.ExecutionPolicy is { } policy)
-                    attacker.BreakGauge?.ApplyBreakDamage(policy.perfectGuardBreakDamage, playerActor);
-
-                // 공격자 경직 + 반격 창 열기 — Parryable 공격만 카운터 성립.
-                // (GuardableOnly/Unblockable은 퍼펙트 가드 피드백은 받되 카운터는 열리지 않는다.)
-                if (incomingAttack.defenseType == AttackDefenseType.Parryable)
+                var rules = _combat.DefenseController?.Rules;
+                if (incomingAttack.attacker is MonsterActor attacker && (rules == null || !incomingAttack.isProjectile))
                 {
-                    if (incomingAttack.attacker != null && incomingAttack.attacker.HasActorType(ActorType.Monster))
+                    if (rules != null && attacker.Grade == MonsterActorGrade.Boss)
+                        attacker.ReceiveBossParry(playerActor, rules);
+                    else
                     {
-                        var monster = incomingAttack.attacker.GetComponent<MonsterActor>();
-                        monster?.OnParried();
+                        if (Svc.Party?.ExecutionPolicy is { } policy)
+                            attacker.BreakGauge?.ApplyBreakDamage(policy.perfectGuardBreakDamage, playerActor);
+                        if (incomingAttack.defenseType == AttackDefenseType.Parryable && attacker.HasActorType(ActorType.Monster))
+                            attacker.OnParried();
                     }
+                }
 
+                if (rules != null || incomingAttack.defenseType == AttackDefenseType.Parryable)
+                {
                     _combat.OpenPerfectGuardCounterWindow(
                         ActorSvc.Combat?.GetCounterWindowDuration(
                             DefenseOutcome.PerfectGuard,
@@ -278,6 +297,7 @@ namespace UPlayGround.State
                 ActorSvc.Objects?.ShowFX(FXKeyType.playerGuardFX, feedbackPosition);
                 Svc.Sound?.PlaySfx(GameSoundKey.CombatGuard, feedbackPosition);
             }
+            if (_combat.IsGuardBroken) TransitionToIdleOrMove();
         }
 
         private void BeginGuardBlockRecoil(AttackData incomingAttack, bool isPerfectGuard)

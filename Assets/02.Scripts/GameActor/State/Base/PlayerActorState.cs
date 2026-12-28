@@ -13,6 +13,23 @@ namespace UPlayGround.State
         protected PlayerMovementController playerController;
         protected PlayerActor playerActor;
 
+        /// <summary>락온 대상이나 카메라를 향하고 이동 방향은 독립적으로 유지한다.</summary>
+        protected bool TryFaceAim(ref Quaternion rotation, float deltaTime)
+        {
+            if (!playerActor.IsAiming) return false;
+            var target = playerActor.AimLockTarget;
+            Vector3 direction = target != null
+                ? Vector3.ProjectOnPlane(target.position - motor.TransientPosition, motor.CharacterUp)
+                : playerController.CameraForwardDirection;
+            if (direction.sqrMagnitude > 0.000001f)
+            {
+                float rate = playerActor.GetCombat().DefenseController.Rules.aimTurnRate;
+                rotation = Quaternion.Slerp(rotation, Quaternion.LookRotation(direction, motor.CharacterUp),
+                    1f - Mathf.Exp(-rate * deltaTime));
+            }
+            return true;
+        }
+
         /// <summary>
         /// 이 상태가 진입 시 반드시 재생해야 하는 모션 키.
         /// null 이면 모션 보유 여부와 무관하게 진입 가능.

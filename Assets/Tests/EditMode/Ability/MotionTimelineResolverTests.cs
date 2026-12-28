@@ -10,6 +10,41 @@ namespace UPlayGround.Ability.Tests
 {
     public sealed class MotionTimelineResolverTests
     {
+        [TestCase(20)]
+        [TestCase(60)]
+        [TestCase(144)]
+        public void 구간배속은_한_프레임으로_짧은_접촉을_건너도_같은_시간에_도착한다(int fps)
+        {
+            var track = new MotionCurveTrack
+            {
+                steppedRate = true,
+                curve = new AnimationCurve(new Keyframe(0, 1), new Keyframe(.205f, 4),
+                    new Keyframe(.245f, .5f), new Keyframe(.345f, 1)),
+            };
+            float t = 0;
+            for (int i = 0; i < fps; i++)
+                t += track.PlaybackRate(t, 1f / fps) / fps;
+            Assert.That(t, Is.EqualTo(.93f).Within(.0001f));
+        }
+
+        [TestCase("GreatSword_Move_Light0", .39f, .54f)]
+        [TestCase("Katana_Move_FinishRising", .29f, .40f)]
+        public void 판정은_배속을_되감아도_원본_접촉_구간에_남는다(string name, float start, float end)
+        {
+            const string path = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/";
+            var set = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(path + name + ".asset").motionSet;
+            var clip = set.motions[0];
+            var hit = (BeginCollisionEvent)clip.events.Find(e => e is BeginCollisionEvent);
+            Assert.That(clip.ClipStartTime + hit.startTime * clip.playbackSpeed, Is.EqualTo(start).Within(.001f));
+            Assert.That(clip.ClipStartTime + hit.endTime * clip.playbackSpeed, Is.EqualTo(end).Within(.001f));
+            var track = set.curves.Find(c => c.channel == MotionCurveChannel.PlaybackRate);
+            Assert.That(track.steppedRate, Is.True);
+            float time = 0;
+            float step = 1f / 60 / set.TotalDuration;
+            for (int i = 0; i < 60; i++) time += track.PlaybackRate(time, step) * step;
+            Assert.That(time * set.TotalDuration, Is.GreaterThan(.8f));
+        }
+
         [Test]
         public void SectionLayout_Section이_없으면_거부한다()
         {

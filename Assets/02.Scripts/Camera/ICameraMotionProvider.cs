@@ -12,6 +12,8 @@ namespace UPlayGround.CameraSystem
         public readonly Vector3 Velocity;
         public readonly Vector3 GroundNormal;
         public readonly Vector3 Up;
+        // 높이 솟는 동작 중 지상의 착지 위치에 구도를 유지할 때 사용한다.
+        public readonly Vector3 FollowOffset;
         public readonly bool IsGliding;
         public readonly float SpeedFeedback;
         public readonly float SprintSpeedFeedback;
@@ -21,9 +23,11 @@ namespace UPlayGround.CameraSystem
             bool isGrounded,
             Vector3 velocity,
             Vector3 groundNormal,
-            Vector3 up, bool isGliding = false, float speedFeedback = 0f, float sprintSpeedFeedback = 0f)
+            Vector3 up, bool isGliding = false, float speedFeedback = 0f, float sprintSpeedFeedback = 0f,
+            Vector3 followOffset = default)
         {
             IsAvailable = isAvailable;
+            FollowOffset = followOffset;
             IsGrounded = isGrounded;
             Velocity = velocity;
             IsGliding = isGliding;

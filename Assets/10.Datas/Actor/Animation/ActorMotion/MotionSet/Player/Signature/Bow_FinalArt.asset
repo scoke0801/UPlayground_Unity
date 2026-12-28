@@ -1,0 +1,298 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Bow_FinalArt
+  m_EditorClassIdentifier: UPlayGround.MotionSet.Core::UPlayGround.Animation.MotionSetAsset
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Bow_FinalArt
+    sections:
+    - id: section_b507a1c4fd5f4b3f917fd77f884c56a3
+      displayName: Main
+      startTime: 0
+      defaultNextId:
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId:
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 972e7ed960e74f6cae62cde639ec05de
+      motionName: SeolA_SpinShot
+      motionClip: {fileID: 7400000, guid: e874b661761151348817edcce5fd0270, type: 2}
+      markers: []
+      clipStartTime: 0
+      clipEndTime: 3.7
+      playbackSpeed: 1
+      events: []
+    internalBlendDuration: 0
+    baseLayerIndex: 0
+    globalEvents:
+    - rid: 4777427827572867287
+    - rid: 4777427827572867288
+    - rid: 4777427827572867289
+    - rid: 4777427827572867298
+    - rid: 4777427827572867299
+    - rid: 4777427827572867300
+    - rid: 4777427827572867301
+    - rid: 4777427827572867393
+    - rid: 4777427827572867394
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4777427827572867287
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.2
+        endTime: 3.7
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        maskOverride: 1
+    - rid: 4777427827572867288
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4333333
+        endTime: 3.7
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        maskOverride: 128
+    - rid: 4777427827572867289
+      type: {class: SpawnProjectileEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.3666667
+        endTime: 2.3929167
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        suppressWeaponAim: 1
+        weaponAimBlendIn: 0.2
+        weaponAimBlendOut: 0.12
+        projectilePrefab: {fileID: 0}
+        projectileDefinition: {fileID: 11400000, guid: 21a459a3f1544f68bc04574a477d0860, type: 2}
+        spawnPattern:
+          rid: 4777427827572867290
+        spawnPointName: AirShotArrow
+        spawnOffset: {x: 0, y: 0, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        useSpawnRotation: 1
+        hitPhaseIndex: 0
+        damage: 10
+        barrelBlendTime: 0
+        targetMode: 3
+        targetOffset: {x: 0, y: 1, z: 0}
+        projectTargetToGround: 0
+        groundLayerMask:
+          serializedVersion: 2
+          m_Bits: 9
+        groundProbeHeight: 12
+        groundProbeDistance: 30
+        playerTargetFallbackDistance: 12
+        speed: 10
+        duration: 3
+        overrideDefinitionSpeed: 0
+        overrideDefinitionDuration: 0
+        targetHitLayer:
+          serializedVersion: 2
+          m_Bits: 0
+        hitParticleName:
+    - rid: 4777427827572867290
+      type: {class: SingleShotPattern, ns: UPlayGround.Data.Projectile, asm: UPlayGround.Data}
+      data:
+    - rid: 4777427827572867298
+      type: {class: CameraSnapshotSequenceEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.2
+        endTime: 3.2
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        enemyExecutionPolicy: 1
+        profile: {fileID: 11400000, guid: 0cd7a6fc436c03f43a690d4df4fdeae2, type: 2}
+        overrideActorAnchor: 0
+        overrideLookAtTarget: 0
+        restorePreviousOnComplete: 1
+    - rid: 4777427827572867299
+      type: {class: CameraEffectEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.2
+        endTime: 3.7
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        effectDataList:
+        - {fileID: 11400000, guid: c9f46327adadc9d4e9bcdfa7363bff78, type: 2}
+        lockCameraInput: 0
+        enemyExecutionPolicy: 1
+    - rid: 4777427827572867300
+      type: {class: CameraEffectEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.8
+        endTime: 3.08
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        effectDataList:
+        - {fileID: 11400000, guid: 600823bfe78616d49befa58edae0dbe2, type: 2}
+        lockCameraInput: 0
+        enemyExecutionPolicy: 1
+    - rid: 4777427827572867301
+      type: {class: UltimateFaceStripMotionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0
+        endTime: 3.7
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        accentColor: {r: 1, g: 1, b: 1, a: 1}
+        inDuration: 0.15
+        hold: 0.22
+        outDuration: 0.16
+        faceDelay: 0.04
+        breathScale: 0.015
+        flashDuration: 0.1
+    - rid: 4777427827572867393
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 2.3666667
+        endTime: 2.6666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 4433299840300547698, guid: cc9866572e2323141bce7b4445e439e8, type: 3}
+        spawnPointName: Bow
+        offset: {x: 0, y: 0, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 4777427827572867394
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.1
+        endTime: 2.3666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 1002111512252791875, guid: 124e5625dff1dea4eb14d15d736213f3, type: 3}
+        spawnPointName: AirShotArrow
+        offset: {x: 0, y: 0, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295

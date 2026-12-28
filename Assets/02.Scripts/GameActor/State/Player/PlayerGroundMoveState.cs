@@ -212,7 +212,7 @@ namespace UPlayGround.State
             float actual = speed / Mathf.Max(scale, .001f);
             var mode = blocked && gameActor.MoveAnimType == BaseMoveAnimType.Sprint
                 ? BaseMoveAnimType.Run : gameActor.MoveAnimType;
-            bool sprint = mode == BaseMoveAnimType.Sprint && animator.HasMoveClip(MotionTags.Sprint);
+            bool sprint = !playerActor.IsAiming && mode == BaseMoveAnimType.Sprint && animator.HasMoveClip(MotionTags.Sprint);
             animator.TryGetStridePace(MotionTags.Walk, out float walkPace, out float limit);
             animator.TryGetStridePace(MotionTags.Run, out float runPace, out _);
             _walking = !stopped && !sprint && animator.HasMoveClip(MotionTags.Walk) &&
@@ -276,6 +276,7 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            if (TryFaceAim(ref currentRotation, deltaTime)) return;
             Vector3 lookDirection = playerController.LookInputVector;
             // 전진 클립만 있을 때 벽을 보고 옆으로 미끄러지지 않도록 실제 이동을 향한다.
             if (controller.GroundMotionBlocked && motor.BaseVelocity.sqrMagnitude >= EnemyLocomotionHelper.MIN_SPEED_SQ &&
@@ -332,6 +333,7 @@ namespace UPlayGround.State
 #endif
         private float GetMaxMovementSpeed()
         {
+            if (playerActor.IsAiming) return playerActor.GetCombat().DefenseController.Rules.aimWalkSpeed;
             switch (gameActor.MoveAnimType)
             {
                 case BaseMoveAnimType.Walk: return controller.MaxWalkMoveSpeed;

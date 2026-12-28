@@ -73,10 +73,25 @@ namespace UPlayGround.Data.Projectile
     {
         [Min(0f)] public float range = 50f;
         [Min(0f)] public float visualDuration = 0.08f;
+        [Min(1)] public int pulses = 1;
+        [Min(0f)] public float pulseInterval;
+
+        public int PulsesDue(float elapsed) => pulseInterval <= 0f
+            ? 1 : Mathf.Clamp(1 + Mathf.FloorToInt(elapsed / pulseInterval), 1, Mathf.Max(1, pulses));
     }
 
     [Serializable]
     public abstract class ProjectileBehaviorData : IProjectileBehavior { }
+
+    /// <summary>수평으로 넓어지는 검기. 깊이와 높이는 투사체의 기본 충돌 반경을 사용한다.</summary>
+    [Serializable]
+    public sealed class ExpandingWaveProjectileBehavior : ProjectileBehaviorData
+    {
+        [Min(0)] public float initialAdvance, initialSize, finalSize, sizePerVolley, halfWidthPerSize;
+
+        public float Size(float progress, int volley) =>
+            Mathf.Lerp(initialSize, finalSize, progress) * (1f + Mathf.Max(0, volley) * sizePerVolley);
+    }
 
     [Serializable]
     public sealed class PierceProjectileBehavior : ProjectileBehaviorData
@@ -248,6 +263,11 @@ namespace UPlayGround.Data.Projectile
                         errors.Add($"{name}: {behavior.GetType().Name}이 중복되었습니다.");
                 }
             }
+
+            var wave = GetBehavior<ExpandingWaveProjectileBehavior>();
+            if (wave != null && (motion is not LinearProjectileMotion || wave.initialSize <= 0f
+                || wave.finalSize < wave.initialSize || wave.halfWidthPerSize <= 0f))
+                errors.Add($"{name}: 퍼지는 검기는 직선 운동과 양수인 시작 크기, 폭, 시작 이상인 끝 크기가 필요합니다.");
 
             SplitProjectileBehavior split = GetBehavior<SplitProjectileBehavior>();
             if (split != null && split.childDefinition == null)

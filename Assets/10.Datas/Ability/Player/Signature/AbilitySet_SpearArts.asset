@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
+  m_Name: AbilitySet_SpearArts
+  m_EditorClassIdentifier:
+  tagTriggerMigrationVersion: 1
+  editorMemo:
+  baseSet: {fileID: 11400000, guid: 66a0b7d2839b1a44ab0337a5cff0360e, type: 2}
+  abilityOverrides: []
+  playerSlots:
+  - slot: 1
+    ability: {fileID: 11400000, guid: 007f52611d454f11907b0794fb94c53c, type: 2}
+  - slot: 0
+    ability: {fileID: 11400000, guid: 94845dd1c0aa4077911479ee5a5f7997, type: 2}
+  - slot: 3
+    ability: {fileID: 11400000, guid: b21d6aac9bc44f518ba47e2d22afd247, type: 2}
+  skillPool:
+  - {fileID: 11400000, guid: 94845dd1c0aa4077911479ee5a5f7997, type: 2}
+  - {fileID: 11400000, guid: d94234b2c81f419a98cabf363f7e3815, type: 2}
+  - {fileID: 11400000, guid: 2069c17884104da380be86abfb47ccaa, type: 2}
+  - {fileID: 11400000, guid: 4466159ba1ca409ab43180707411adb0, type: 2}
+  - {fileID: 11400000, guid: 191f6a71cf9c43dc85faaa06414cf2cb, type: 2}
+  - {fileID: 11400000, guid: b21d6aac9bc44f518ba47e2d22afd247, type: 2}
+  additionalAbilities: []
+  combatBindings:
+  - slot: 0
+    abilities:
+    - {fileID: 11400000, guid: 1188389f24f34f77a735012fdea52a38, type: 2}
+    - {fileID: 11400000, guid: ed9f2fa1b8c143a0a1691d85985b8a5b, type: 2}
+    - {fileID: 11400000, guid: cec5ce1c312a4ffdbbd824c670e4099c, type: 2}
+    - {fileID: 11400000, guid: 5517162189e644c0989b4f66884a1a65, type: 2}
+  - slot: 2
+    abilities:
+    - {fileID: 11400000, guid: e6dbc64db8d9468680d66884f33a66ce, type: 2}
+    - {fileID: 11400000, guid: b4ff4690c2014c46b7782b545acaa337, type: 2}
+  - slot: 3
+    abilities:
+    - {fileID: 11400000, guid: e83a4f1e72164b9a940b23a478612acb, type: 2}
+  - slot: 4
+    abilities:
+    - {fileID: 11400000, guid: 9ca08fcdc5ac4d95b62dc7d3b147d5f6, type: 2}
+  - slot: 5
+    abilities:
+    - {fileID: 11400000, guid: 72b333bde45b4eaeaa94b42dcc6640f6, type: 2}
+  - slot: 6
+    abilities:
+    - {fileID: 11400000, guid: 702cbb88ac8245918111974200013a66, type: 2}
+  - slot: 11
+    abilities:
+    - {fileID: 11400000, guid: 7e9ba6105a984ffcbcfbd0d516872522, type: 2}
+    - {fileID: 11400000, guid: 1fa52e4c38b249f487168fb274a1e162, type: 2}
+    - {fileID: 11400000, guid: 129e48871f1c409c97fe6c8ae3ed2a11, type: 2}
+    - {fileID: 11400000, guid: 0075e34a95864d81aad374f9976856d8, type: 2}
+  - slot: 1
+    abilities:
+    - {fileID: 11400000, guid: 5d6363771bad45b383d79faa99b77986, type: 2}
+    - {fileID: 11400000, guid: b389abe54d224101a358caf5155a4826, type: 2}
+    - {fileID: 11400000, guid: effe7878c37c465da49a138af67664ab, type: 2}
+    - {fileID: 11400000, guid: 5f0dbc2cc6f3416897c90e99cd1d0b9d, type: 2}
+    - {fileID: 11400000, guid: 253b5c4979a44afc8688b81adc86602a, type: 2}
+    - {fileID: 11400000, guid: 233e61a40c0d4874a95cd82fbce5799c, type: 2}
+  - slot: 19
+    abilities:
+    - {fileID: 11400000, guid: 2f8e95a738f8430a9147822c68697dfc, type: 2}
+  overrideCharge: 1
+  charge:
+    stance: {fileID: 11400000, guid: acb6096f080b48f8b00782b803010831, type: 2}
+    stanceSeconds: 0.2
+    readySeconds: 0.62
+    consumeFervor: 1
+    stages:
+    - {fileID: 11400000, guid: d9362ad3e2dc46c19d571798f5074d66, type: 2}
+    - {fileID: 11400000, guid: 7e934238b9b04af9a47e1248b45d3f9d, type: 2}
+    - {fileID: 11400000, guid: 502826e5452e44d290a308980db6f271, type: 2}
+    - {fileID: 11400000, guid: 8fff9f63b85441099d36decf7d23948b, type: 2}
+    stageThresholds: []
+    interruptActions: 9
+    fullChargeVfxKey: playerFullChargeFX
+    fullChargeVfxSocket: 3

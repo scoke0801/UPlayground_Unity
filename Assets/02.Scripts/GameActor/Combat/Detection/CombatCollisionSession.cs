@@ -82,6 +82,7 @@ namespace UPlayGround.Combat
             if (!data.Validate(out error))
                 return false;
 
+            Vector3 offset = data.localOffset;
             Transform anchorTransform = null;
             Vector3 anchorPosition;
             Quaternion anchorRotation;
@@ -115,6 +116,17 @@ namespace UPlayGround.Combat
                     }
                     break;
 
+                case CollisionAnchorType.TargetOrForward:
+                    anchorTransform = overrideAnchor != null ? overrideAnchor : anchors?.CollisionPrimaryTarget;
+                    if (anchorTransform != null) offset.z = 0;
+                    else anchorTransform = anchors?.CollisionActorRoot;
+                    if (anchorTransform == null)
+                    {
+                        error = "광역 공격의 기준 액터를 찾지 못했습니다.";
+                        return false;
+                    }
+                    break;
+
                 case CollisionAnchorType.WorldPosition:
                     break;
             }
@@ -140,7 +152,7 @@ namespace UPlayGround.Combat
                 Anchor = anchorTransform,
                 SnapshotPosition = anchorPosition,
                 SnapshotRotation = anchorRotation,
-                LocalOffset = data.localOffset,
+                LocalOffset = offset,
                 LocalRotation = Quaternion.Euler(data.localEulerAngles),
                 Radius = data.radius,
                 BoxSize = data.boxSize,

@@ -22,6 +22,7 @@ namespace UPlayGround.Combat
         public readonly string MotionKey;
         public readonly int HitPhaseIndex;
         public readonly AttackKind AttackKind;
+        public readonly WeaponImpact WeaponHit;
         public readonly AttackReactionType ReactionType;
         public readonly AttackDefenseType DefenseType;
 
@@ -72,6 +73,7 @@ namespace UPlayGround.Combat
             MotionKey = request.MotionKey;
             HitPhaseIndex = request.HitPhaseIndex;
             AttackKind = request.AttackKind;
+            WeaponHit = request.WeaponHit;
             ReactionType = request.ReactionType;
             DefenseType = request.DefenseType;
             Damage = request.Damage;

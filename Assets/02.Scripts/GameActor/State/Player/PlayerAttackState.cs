@@ -32,7 +32,7 @@ namespace UPlayGround.State
     ///   공격 MotionSet 타임라인에 MotionEvent_MotionWarp 이벤트를 추가.
     ///   endTime을 Collision 이벤트 startTime 직전으로 맞추면 된다.
     /// </summary>
-    public class PlayerAttackState : PlayerActorState
+    public partial class PlayerAttackState : PlayerActorState
     {
         public override ActorStateId StateId => ActorStateId.Attack;
         public override bool AllowsSameTypeReentry => true;
@@ -61,6 +61,10 @@ namespace UPlayGround.State
         // 후딜(리커버리) 꼬리 구간에선 Combat에 Recovery를 합성해 적 AI가 Punish 기회로 인식하게 한다.
         protected override ActorStateTag StateTagsCore
             => IsInRecoveryTail() ? (ActorStateTag.Combat | ActorStateTag.Recovery) : ActorStateTag.Combat;
+        public override bool CanPlayHitReaction(in UPlayGround.Combat.HitContext hit)
+            => base.CanPlayHitReaction(hit) && (hit.DefenseType == AttackDefenseType.Unblockable || !(playerActor?.Techniques?.StormResistance > 0)) && (!_shelteredCast ||
+                hit.DefenseType == AttackDefenseType.Unblockable || !(playerActor.Techniques?.ChantScale < 1f));
+
         public override bool SuppressesHitReaction => _isSwapEvadeCounterAttack || _isEntryAttack || _isSwapSpecialAttack;
 
         private PlayerCombat    _combat;
@@ -68,6 +72,10 @@ namespace UPlayGround.State
 
         private AttackData _currentAttack;
         private float      _attackTimer;
+        private int _castingSlot = -1;
+        private bool _shelteredCast;
+        private float _lightPressedAt, _orbStarted;
+        private bool _orbPending, _orbReleased, _orbLetGo;
 
         private bool _comboInputted;
         private bool _comboContinuesSameType;
@@ -82,6 +90,9 @@ namespace UPlayGround.State
         private float _lastActiveHitEndTime = -1f;
         private bool _wasActiveHit;
         private bool _isHeavyAttack;
+        private float _flurrySpent;
+        private bool _flurrying, _finishingFlurry;
+        internal bool UsingFlurry => _flurrying || _finishingFlurry;
         private bool _isCounter;
         private bool _isParryCounter;
         private bool _isSwapEvadeCounterAttack;
@@ -118,12 +129,20 @@ namespace UPlayGround.State
         }
 
         internal bool IgnoresEnemyBody(Collider collider)
-            => _enemyBodyPassThroughSource != null && collider.gameObject.layer == _enemyBodyLayer;
+            => _enemyBodyPassThroughSource != null && collider.gameObject.layer == _enemyBodyLayer
+               && (playerActor.Techniques?.DartActive != true ||
+                   !WeaponTechniqueState.SolidTarget(collider.GetComponentInParent<MonsterActor>()))
+               && (_enemyBodyPassThroughSource != _fang || (_fangTarget != null &&
+                   collider.transform.IsChildOf(_fangTarget.transform)));
 
+        private bool _resumesLoad, _pushBlocked, _pushOwnsTravel;
+        internal float PushResistance => _excursion?.damageReduction ?? 0;
         private AttackExcursionEvent _excursion;
         private Vector3 _excursionStart;
         private Vector3 _excursionForward;
         private float _excursionDistance;
+        private Vector3 _pivot;
+        private float _travel, _orbit, _startRadius;
         private readonly System.Collections.Generic.List<Renderer> _hiddenMeshes = new();
         private bool _excursionHidden;
 
@@ -131,10 +150,60 @@ namespace UPlayGround.State
         {
             SetExcursionHidden(false);
             _excursion = source;
+            _pushBlocked = false;
+            _pushOwnsTravel = source.pushRadius > 0;
             _excursionStart = motor.TransientPosition;
             _excursionForward = Vector3.ProjectOnPlane(motor.TransientRotation * Vector3.forward, motor.CharacterUp).normalized;
             _excursionForward = Quaternion.AngleAxis(source.yawDegrees, motor.CharacterUp) * _excursionForward;
             _excursionDistance = 0f;
+            if (!source.Traversal) return;
+
+            _travel = source.freeDistance;
+            _orbit = 0;
+            var input = Vector3.ProjectOnPlane(playerController.MoveInputVector, motor.CharacterUp);
+            if (source.inputStep > 0 && input.sqrMagnitude > 0)
+            {
+                _travel = source.inputStep;
+                _excursionForward = input.normalized;
+            }
+            if (playerActor.Techniques?.FlashActive == true)
+            {
+                _homingTarget = playerActor.Techniques.NextPass();
+                _motionWarp.SetTarget(_homingTarget);
+                _playerActorAnimator?.SetWeaponAimTarget(_homingTarget);
+                if (_homingTarget == null) _travel = 0f;
+            }
+            if (_homingTarget == null) return;
+            Vector3 offset = Vector3.ProjectOnPlane(_homingTarget.position - _excursionStart, motor.CharacterUp);
+            _startRadius = offset.magnitude;
+            if (_startRadius <= Mathf.Epsilon) return;
+            if (source.pastTarget > 0 && playerActor.Techniques?.DartActive == true)
+            {
+                var foe = _homingTarget.GetComponentInParent<MonsterActor>();
+                if (foe == null || !foe.CanTakeDamage()) return;
+                float radius = Body(foe)?.radius ?? 0f;
+                var path = playerActor.Techniques.ExitPath(foe, offset, radius, source.pastTarget + motor.Capsule.radius);
+                _excursionForward = path.normalized;
+                _travel = Mathf.Min(source.approachLimit, path.magnitude);
+                return;
+            }
+            if (source.pushRadius > 0)
+            {
+                if (_startRadius < source.approachLimit && Vector3.Dot(_excursionForward, offset) > 0)
+                    _travel = Mathf.Clamp(_startRadius + source.pastTarget, source.minimumTravel, source.approachLimit);
+                return;
+            }
+            if (source.sweep != 0 && _startRadius <= source.approachLimit)
+            {
+                _pivot = _excursionStart + offset;
+                _orbit = Mathf.Sign(source.sweep) * Mathf.Min(Mathf.Abs(source.sweep),
+                    source.arcLength / Mathf.Max(source.stopDistance, _startRadius));
+            }
+            else if (source.sweep == 0 && source.approachLimit > 0 &&
+                     Vector3.Dot(_excursionForward, offset) > 0)
+            {
+                _travel = source.ApproachTravel(_startRadius);
+            }
         }
 
         internal void UpdateExcursion(AttackExcursionEvent source, float distance, bool hidden)
@@ -171,6 +240,7 @@ namespace UPlayGround.State
         {
             if (ReferenceEquals(_excursion, source))
             {
+                if (source.pastTarget > 0) playerActor.Techniques?.LandThrust();
                 SetExcursionHidden(false);
                 _excursion = null;
             }
@@ -180,7 +250,16 @@ namespace UPlayGround.State
         private Vector3 GetExcursionVelocity(float deltaTime)
         {
             if (deltaTime <= 0f) return Vector3.zero;
-            Vector3 target = _excursionStart + _excursionForward * _excursionDistance;
+            Vector3 target = _excursionStart + _excursionForward *
+                (_excursion.Traversal ? _excursionDistance * _travel : _excursionDistance);
+            if (_excursion.Traversal && _orbit != 0)
+            {
+                // 시작 순간의 원을 따른다. 대상 소멸이나 순간 이동으로 끌려가지 않는다.
+                float radius = Mathf.Lerp(_startRadius, _excursion.stopDistance, _excursionDistance);
+                var direction = Quaternion.AngleAxis(-_orbit * Mathf.Rad2Deg * _excursionDistance,
+                    motor.CharacterUp) * (_excursionStart - _pivot).normalized;
+                target = _pivot + direction * radius;
+            }
             Vector3 remaining = Vector3.ProjectOnPlane(target - motor.TransientPosition, motor.CharacterUp);
             return Vector3.ClampMagnitude(remaining / deltaTime, Mathf.Max(0f, _excursion.maxSpeed));
         }
@@ -207,7 +286,7 @@ namespace UPlayGround.State
         }
 
         public override float GetGravityMultiplier(float verticalSpeed)
-            => base.GetGravityMultiplier(verticalSpeed) * _attackGravityMultiplier;
+            => playerActor?.Techniques?.Leaping == true ? 0f : base.GetGravityMultiplier(verticalSpeed) * _attackGravityMultiplier;
 
         private bool _selfLaunched;
         private bool _selfLaunchLeftGround;
@@ -439,6 +518,9 @@ namespace UPlayGround.State
 
             if (!hasForcedAttack)
             {
+                if (isHeavyAttack && playerActor.Techniques?.UsesThrust == true &&
+                    (combat.IsParryCounterAvailable || combat.IsPerfectGuardCounterAvailable || combat.IsDodgeCounterAvailable))
+                    return combat.PeekHeavyAttackMotion(false);
                 // 0순위: 패리 반격
                 if (combat.IsParryCounterAvailable)
                     return combat.PeekParryCounterAttackMotion();
@@ -541,7 +623,48 @@ namespace UPlayGround.State
                    && ActorAbilityMotionResolver.TryResolve(
                        actor,
                        attackInfo,
-                       out motionAsset);
+                       out motionAsset)
+                   && CanPayTechnique(actor, motionAsset);
+        }
+
+        internal static bool TryKeepCharge(PlayerMovementController controller, PlayerActor actor, float load)
+        {
+            for (int ordinal = 0; ordinal < PlayerAbilityResourceView.SkillSlotCount; ordinal++)
+            {
+                int i = (int)PlayerSkillLayout.At(ordinal);
+                if (!controller.HasSkillInput(i)) continue;
+                if (!TryPeekAbility(actor, controller, i, out var motion)) return false;
+                foreach (var part in motion.motionSet.motions)
+                {
+                    if (part?.events == null) continue;
+                    foreach (var evt in part.events)
+                    {
+                        if (evt is not AttackExcursionEvent move || move.keepChargeSeconds <= 0) continue;
+                        if (!TryEnter(controller, PlayerInterruptAction.Skill) ||
+                            controller.CurrentState is not PlayerAttackState attack ||
+                            attack._currentAttack?.motionAsset != motion) return false;
+                        attack._resumesLoad = true;
+                        actor.Techniques.PreserveLoad(load, move.keepChargeSeconds);
+                        return true;
+                    }
+                }
+                return false;
+            }
+            return false;
+        }
+
+        private static bool CanPayTechnique(PlayerActor actor, MotionSetAsset motion)
+        {
+            if (actor.Techniques == null || motion?.motionSet?.motions == null) return true;
+            foreach (var part in motion.motionSet.motions)
+            {
+                if (part?.events == null) continue;
+                foreach (var evt in part.events)
+                    if (evt is Data.Event.WeaponTechniqueEvent technique &&
+                        technique.technique == Data.Event.WeaponTechniqueEvent.Kind.Cover)
+                        return actor.GetCombat()?.DefenseController?.ShieldPower > 0;
+            }
+            return true;
         }
 
         private static MotionSetAsset ResolveAttackMotion(PlayerActor actor, AbilityAttackInfo attackInfo)
@@ -649,6 +772,13 @@ namespace UPlayGround.State
                 _isHeavyAttack = true;
             }
 
+            if (_isHeavyAttack && playerActor.Techniques?.UsesThrust == true &&
+                (_isCounter || _isParryCounter || _isDodgeCounterAttack))
+            {
+                playerActor.Techniques.AnswerThrust(true);
+                _isCounter = _isParryCounter = _isDodgeCounterAttack = _isSwapEvadeCounterAttack = false;
+            }
+
             bool shouldResetCombo = !_isCounter
                                     && !_isParryCounter
                                     && !_isSwapEvadeCounterAttack
@@ -695,8 +825,32 @@ namespace UPlayGround.State
                 CameraManager.Instance?.CombatCamera?.PlayDodgeCounter(_homingTarget, CameraShakeIdType.PlayerHit);
         }
 
+        public override bool GrantsInvincibility => playerActor?.Techniques is { } techniques &&
+            (techniques.ShadowSafe || techniques.WheelSafe || techniques.DartSafe || techniques.LeapSafe || FangSafe);
+
         public override void OnExit(GameActorState toState)
         {
+            EndPounce();
+            if (playerActor.Techniques?.ChoosingSpot == true) gameActor.Animator.BreakInfiniteLoop();
+            playerActor.Techniques?.EndAim();
+            _castingSlot = -1;
+            _shelteredCast = false;
+            if (_currentAttack?.heldLight == true) gameActor.Animator.BreakInfiniteLoop();
+            _orbPending = false;
+            if (_resumesLoad) playerActor.ResumeHeldCharge();
+            playerActor.Techniques?.StopWheel();
+            playerActor.Techniques?.EndReversal();
+            playerActor.Techniques?.StopShadowTravel();
+            playerActor.Techniques?.EndStep();
+            playerActor.Techniques?.EndThrust();
+            playerActor.Techniques?.EndStorm();
+            _enemyBodyPassThroughSource = null;
+            if (toState?.StateId is ActorStateId.Dodge or ActorStateId.Hit or ActorStateId.Death)
+                playerActor.Techniques?.Interrupt();
+            if (_flurrying && toState?.StateId is ActorStateId.Guard or ActorStateId.Dodge or ActorStateId.Dash)
+                playerActor.Techniques?.CancelFlurry();
+            _flurrySpent = 0;
+            _flurrying = _finishingFlurry = false;
             SetExcursionHidden(false);
             _excursion = null;
             EndInputMovement(_inputMovementSource);
@@ -735,8 +889,102 @@ namespace UPlayGround.State
             base.OnExit(toState);
         }
 
+        // 첫 마력탄과 모은 탄이 같은 프레임에 발사되지 않게 한다.
+        // 이벤트 순회 중에는 재생 모션을 바꾸지 않고 다음 상태 갱신에서 전환한다.
+        internal bool DeferLightShot()
+        {
+            if (_currentAttack?.canHoldLight != true) return false;
+            _currentAttack.canHoldLight = false;
+            return _orbPending = CanStartHeldLight();
+        }
+
+        private bool CanStartHeldLight() =>
+            !_hasPendingAttack && !_comboInputted && _lightPressedAt == playerActor.LightPressedAt &&
+            playerActor.HoldingLight && gameActor.ActorTime - _lightPressedAt >= _combat.DrawSettings.lightHoldSeconds;
+
+        // 누른 채로 약공격을 끝내면 놓기 입력을 기다리지 않고 바로 다음 자세로 넘어간다.
+        // 즉시 발동하는 비껴 베기, 창과 방패의 전용 강공격은 기존 입력 소유자가 처리한다.
+        private bool TryChainCharge()
+        {
+            if (_selfLaunched || _comboInputted || _currentAttack?.attackKind != AttackKind.NormalAttack ||
+                !playerController.IsChargeAttackHeld() || !playerActor.HoldingHeavy ||
+                _combat.DrawSettings is not { stance: not null, consumeFervor: false, consumeShield: false } draw ||
+                (_hasPendingAttack && _pendingInput.PhysicalTime > playerActor.HeavyPressedAt)) return false;
+
+            bool chant = draw.consumeCells && (playerActor.Techniques?.CanQuickChant == true ||
+                (_currentAttack.heldLight && !_orbReleased));
+            if (!chant && (!_combat.CanCombo || _combat.IsPossibleCollide ||
+                _combat.CurrentHitPhaseIndex < _combat.LastHitPhaseIndex)) return false;
+
+            _combat.CloseComboWindow();
+            _combat.SetEnableCollision(false);
+            _combat.ResetCombo();
+            controller.TransitionToState(new PlayerChargeState(playerController));
+            return true;
+        }
+
+        private bool UpdateHeldLight()
+        {
+            bool start = _orbPending || (_currentAttack?.canHoldLight == true && CanStartHeldLight());
+            if (_currentAttack?.heldLight == true)
+            {
+                if (!playerActor.HoldingLight || playerActor.LightPressedAt != _lightPressedAt) _orbLetGo = true;
+                if (!_orbReleased)
+                {
+                    bool full = !_orbLetGo && gameActor.ActorTime - _orbStarted >= _combat.DrawSettings.lightFullSeconds;
+                    if (gameActor.Animator.IsInfiniteLooping && (full || _orbLetGo))
+                    {
+                        _currentAttack.fullLight = full;
+                        _orbReleased = true;
+                        gameActor.Animator.BreakInfiniteLoop();
+                    }
+                    return false;
+                }
+                start = !_orbLetGo && _combat.CanCombo && !_hasPendingAttack && !_comboInputted;
+            }
+            if (!start) return false;
+            _orbPending = false;
+            _orbReleased = false;
+            _orbLetGo = !playerActor.HoldingLight || playerActor.LightPressedAt != _lightPressedAt;
+            // 같은 모션 요청은 진행 중인 재생을 돌려주므로, 연속 영창 때는 직전 탄의 이벤트부터 닫는다.
+            if (_currentAttack?.heldLight == true)
+            {
+                gameActor.Animator.StopMotionSet();
+                _combat.ResetCancelWindows();
+            }
+            _orbStarted = gameActor.ActorTime - _combat.DrawSettings.lightHoldSeconds;
+            _attackTimer = 0;
+            _hasActiveHitFired = _wasActiveHit = false;
+            _lastActiveHitEndTime = -1;
+            _currentAttack = _combat.BeginHeldLight();
+            if (_currentAttack?.motionAsset == null || PlayCurrentAttackMotion(_currentAttack.motionAsset,
+                    _currentAttack.motionAsset.motionSet.internalBlendDuration) == null)
+                controller.TransitionToState(ActorStateId.Idle);
+            return true;
+        }
+
         public override void UpdateState(float deltaTime)
         {
+            var techniques = playerActor.Techniques;
+            if (StepPounce()) return;
+            techniques?.AimStep(deltaTime);
+            if (techniques?.ReversalStep >= 0)
+            {
+                int step = techniques.TakeReversalStep();
+                if (step >= 0)
+                {
+                    _currentAttack = _combat.ContinueReversal(step);
+                    _attackTimer = 0;
+                    _hasActiveHitFired = _wasActiveHit = false;
+                    _lastActiveHitEndTime = -1;
+                    if (_currentAttack?.motionAsset != null &&
+                        PlayCurrentAttackMotion(_currentAttack.motionAsset,
+                            _currentAttack.motionAsset.motionSet.internalBlendDuration) != null) return;
+                    techniques.EndReversal();
+                    controller.TransitionToState(ActorStateId.Idle);
+                    return;
+                }
+            }
             // MotionSet은 완료 처리에서 먼저 재생 상태를 내린 뒤 완료 이벤트를 보낸다.
             // 다른 완료 구독자의 예외나 외부 중단으로 ChangeToNextState 콜백이 누락되더라도
             // 다음 프레임 Attack 상태에 영구 잔류하지 않도록 상태 측에서 종료를 보증한다.
@@ -766,6 +1014,10 @@ namespace UPlayGround.State
             // allowGuardCancel: 가드(hold) 캔슬은 액티브 히트가 한 번이라도 발생한 뒤(리커버리/멀티히트 간격)에만
             // 허용한다. 초기 윈드업에서 가드를 쥔 채 시작하는 패리/카운터 반격이 곧바로 가드로 튕기는 걸 막는다.
             var cancelMask = _combat.ResolveCancelMask();
+            if (techniques?.ChoosingSpot == true) cancelMask = PlayerInterruptAction.Dodge | PlayerInterruptAction.Dash;
+            if (_flurrying) cancelMask |= PlayerInterruptAction.Dash;
+            if (_flurrying || (_currentAttack?.heldLight == true && !_orbReleased))
+                cancelMask |= PlayerInterruptAction.Dodge | PlayerInterruptAction.Guard;
             const PlayerInterruptAction controlCancelMask =
                 PlayerInterruptAction.Dodge
                 | PlayerInterruptAction.Jump
@@ -776,8 +1028,10 @@ namespace UPlayGround.State
                 allowedControlCancels &= PlayerInterruptAction.Dash;
             if (allowedControlCancels != PlayerInterruptAction.None
                 && PlayerInterruptResolver.TryInterrupt(playerController, allowedControlCancels,
-                    allowGuardCancel: _hasActiveHitFired))
+                    allowGuardCancel: _hasActiveHitFired || _flurrying || _currentAttack?.heldLight == true))
                 return;
+
+            if (UpdateFlurry(techniques, deltaTime) || TryChainCharge() || UpdateHeldLight()) return;
 
             if (_selfLaunched)
             {
@@ -854,7 +1108,7 @@ namespace UPlayGround.State
             // 윈드업/멀티히트 간격은 게이트(액티브 히트 1회 이상 + 마지막 페이즈 통과 + 콜리전 비활성)로 제외한다.
             // 콤보 윈도우가 열려 있는 동안엔 억제 — 스틱을 쥔 채 반응형으로 콤보를 이을 수 있게 하고,
             // 윈도우가 닫힌 리커버리 꼬리에서만 이동 캔슬을 허용한다.
-            if ((_currentAttack.interruptActions & PlayerInterruptAction.Move) != 0
+            if (!_flurrying && (_currentAttack.interruptActions & PlayerInterruptAction.Move) != 0
                 && !_combat.CanCombo
                 && _hasActiveHitFired
                 && IsMoveCancelDelayElapsed()
@@ -911,8 +1165,54 @@ namespace UPlayGround.State
                && _lastActiveHitEndTime >= 0f
                && _attackTimer - _lastActiveHitEndTime >= RecoveryRevealDelay;
 
+        // 실제 유지 시간으로 기세를 태운다. 모션 구간이 되풀이돼도 입력과 비용을 다시 시작하지 않는다.
+        private bool UpdateFlurry(WeaponTechniqueState skill, float deltaTime)
+        {
+            if (_flurrying)
+            {
+                bool remains = skill.BurnFlurry(deltaTime, ref _flurrySpent);
+                // 콜백에서 먼저 풀린 강공격과 아직 전달되지 않은 방어 입력을 섞지 않는다.
+                if (remains && playerController.HeavyHeld) return false;
+                return PlayFlurryPart(skill, true);
+            }
+            if (_finishingFlurry || skill?.IsStepping != true || !playerController.HeavyHeld ||
+                _currentAttack?.attackKind != AttackKind.HeavyAttack || _hasPendingAttack || _comboInputted ||
+                _attackTimer < _combat.DefenseController.Rules.stepHold || _combat.IsPossibleCollide ||
+                _combat.CurrentHitPhaseIndex < _combat.LastHitPhaseIndex) return false;
+            return PlayFlurryPart(skill, skill.Cells == 0);
+        }
+
+        private bool PlayFlurryPart(WeaponTechniqueState skill, bool finish)
+        {
+            _combat.SetEnableCollision(false);
+            _combat.CloseComboWindow();
+            _combat.ResetCancelWindows();
+            if (finish) skill.EndStep();
+            else skill.StartFlurry();
+            _finishingFlurry = finish;
+            _flurrying = !finish;
+            int tier = _combat.DefenseController.Rules.CrossTier(_flurrySpent);
+            _currentAttack = _combat.ContinueFlurry(tier, finish);
+            _attackTimer = 0;
+            _hasActiveHitFired = _wasActiveHit = false;
+            _lastActiveHitEndTime = -1f;
+            var motion = _currentAttack?.motionAsset;
+            if (motion == null || PlayCurrentAttackMotion(motion, GetAttackBlendDuration(motion)) == null)
+                controller.TransitionToState(ActorStateId.Idle);
+            return true;
+        }
+
         private void ChangeToNextState()
         {
+            if (_fangStage == FangStage.Latched)
+            {
+                JumpOff();
+                return;
+            }
+            EndPounce();
+            playerActor.Techniques?.EndStep();
+            _flurrySpent = 0;
+            _flurrying = _finishingFlurry = false;
             // 모션 완료 이벤트가 UpdateState보다 먼저 실행된 프레임의 입력도
             // 전역 버퍼에 남기지 않고 로컬 슬롯으로 회수한다.
             CapturePendingAttackIntent();
@@ -984,7 +1284,11 @@ namespace UPlayGround.State
                 }
 
                 gameActor.Animator.OnMotionSetCompleted -= ChangeToNextState;
+                bool precise = _comboInputted && _pendingInput != null &&
+                    _pendingInput.PhysicalTime > _combat.LastInputInterruption &&
+                    _combat.HasRhythm(_pendingInput.PhysicalTime);
                 MotionSetAsset animKey = GetMotion();
+                if (precise && animKey != null) _combat.RewardRhythm(_currentAttack);
                 if (ComboRouteRunner.DebugLog)
                     RuntimeLog.Trace(RuntimeLogCategory.Combat | RuntimeLogCategory.Input,
                         $"[연계 전환] 순번={_pendingInput?.Sequence} 시각={Time.unscaledTime:F4} 모션={_currentAttack?.motionKey}",
@@ -1200,9 +1504,12 @@ namespace UPlayGround.State
                     }
 
                     _currentAttack = _combat.ExecuteAbilityAttack(variant);
-                    if (_currentAttack == null)
+                    if (_currentAttack == null || !CanPayTechnique(playerActor, _currentAttack.motionAsset))
                     {
                         playerActor.Abilities.Abort(prepared);
+                        _currentAttack = null;
+                        // 준비 중 자원이 바뀐 기술을 약공격으로 대체하지 않는다.
+                        if (playerActor.Techniques != null) return default;
                         continue;
                     }
 
@@ -1215,11 +1522,12 @@ namespace UPlayGround.State
                     }
 
                     _abilityExecutionHandle = prepared;
+                    _castingSlot = i;
                     if (ultimate)
                     {
                         _ultimateTarget = target;
                         _combat.FaceUltimateTarget(target);
-                        _combat.BeginMotionUltimate();
+                        _combat.BeginMotionUltimate(target);
                     }
                     return _currentAttack.motionAsset;
                 }
@@ -1240,16 +1548,42 @@ namespace UPlayGround.State
 
         private Animancer.AnimancerState PlayCurrentAttackMotion(MotionSetAsset motionAsset, float fadeDuration)
         {
+            if (_currentAttack?.canHoldLight == true)
+                _lightPressedAt = playerActor.LightPressedAt;
             _poseLinger.Reset();
+            _pushOwnsTravel = false;
             ApplyAttackSpeed();
             // 0초 이벤트보다 먼저 빈 선택까지 확정한다. 콤보도 같은 진입점을 사용한다.
             _motionWarp.EndMotionWarpForStateExit();
             _motionWarp.BeginTargetLock(_ultimateTarget != null || CameraManager.Instance.GetLockOnTarget() != null
                 ? Vector3.zero : playerController.MoveInputVector, alignSelectedTarget: true);
-            Transform selectedAttackTarget = _ultimateTarget != null ? _ultimateTarget : FindHomingTarget(motionAsset);
+            Transform selectedAttackTarget = playerActor.Techniques?.ReversalTarget;
+            if (selectedAttackTarget == null)
+                selectedAttackTarget = _ultimateTarget != null ? _ultimateTarget : FindHomingTarget(motionAsset);
             _homingTarget = _ultimateTarget != null ? _ultimateTarget
                 : _combat.GetAttackWarpTarget(selectedAttackTarget, _combat.AttackAssistSearchRange);
+            if (playerActor.Techniques?.DartActive == true)
+            {
+                _homingTarget = playerActor.Techniques.ThrustTarget(CameraManager.Instance.GetLockOnTarget(),
+                    playerController.MoveInputVector);
+                selectedAttackTarget = _homingTarget;
+            }
             _motionWarp.SetTarget(_homingTarget);
+            _shelteredCast = false;
+            if (_castingSlot >= 0 && playerActor.Techniques != null && motionAsset != null)
+            {
+                foreach (var part in motionAsset.motionSet.motions)
+                {
+                    if (part.events == null) continue;
+                    foreach (var evt in part.events)
+                    {
+                        if (evt is not WeaponTechniqueEvent field || field.aimSeconds <= 0) continue;
+                        _shelteredCast = field.radiusPerCell > 0;
+                        playerActor.Techniques.BeginAim(field, _castingSlot, selectedAttackTarget);
+                    }
+                }
+                _castingSlot = -1;
+            }
             // 상체·투사체 조준 사거리는 지상 발 위치 보정의 접근 반경과 다르다.
             _playerActorAnimator?.SetWeaponAimTarget(selectedAttackTarget);
 
@@ -1329,9 +1663,16 @@ namespace UPlayGround.State
             // 대상 거리가 공격 속도와 원본 전진량까지 늘리지 않도록 GAS 공격 속도만 적용한다.
             ApplyAttackSpeed();
 
+            if (PounceVelocity(deltaTime, out var pounce))
+            {
+                currentVelocity = pounce;
+                return;
+            }
             Vector3 rootVelocity = gameActor.Animator.GetRootMotionStepVelocity(deltaTime);
             if (_excursion != null && !_combat.IsMotionWarping)
                 rootVelocity = GetExcursionVelocity(deltaTime);
+            else if (_pushOwnsTravel)
+                rootVelocity = Vector3.zero;
             currentVelocity = _motionWarp.EvaluateVelocity(
                 rootVelocity,
                 motor.TransientPosition,
@@ -1345,7 +1686,21 @@ namespace UPlayGround.State
                 _combat.EndMotionWarpAction);
 
             // 적 몸체를 통과하는 동안 락온 대상 앞에서 돌진이 멈추지 않게 한다.
-            if (_enemyBodyPassThroughSource == null)
+            if (_flurrying && isStableOnGround)
+                currentVelocity = FlurryVelocity(deltaTime);
+            else if (playerActor.Techniques?.WheelMotion == true)
+                currentVelocity = playerActor.Techniques.WheelVelocity;
+            else if (playerActor.Techniques != null &&
+                playerActor.Techniques.TurnVelocity(deltaTime, out Vector3 turning))
+                currentVelocity = turning;
+            else if (_excursion?.pushRadius > 0 && playerActor.Techniques != null)
+            {
+                if (!_pushBlocked)
+                    _pushBlocked = playerActor.Techniques.PushAside(motor.TransientPosition, _excursionForward,
+                        Mathf.Max(0, Vector3.Dot(currentVelocity, _excursionForward)), _excursion);
+                if (_pushBlocked) currentVelocity = Vector3.zero;
+            }
+            else if (_enemyBodyPassThroughSource == null)
             {
                 currentVelocity = _motionWarp.ClampApproachVelocity(
                     currentVelocity,
@@ -1353,7 +1708,12 @@ namespace UPlayGround.State
                     deltaTime);
             }
 
-            if (!_motionWarp.ShouldOverrideVerticalVelocity)
+            if (playerActor.Techniques?.Leaping == true && deltaTime > 0)
+            {
+                Vector3 vertical = motor.CharacterUp * playerActor.Techniques.LeapSpeed(deltaTime);
+                currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(currentVelocity, vertical, motor.CharacterUp);
+            }
+            else if (!_motionWarp.ShouldOverrideVerticalVelocity)
             {
                 // 일반 지상 공격은 KCC 탄도를 보존한다. MatchTargetY 계열만 워프가 수직 권위를 갖는다.
                 currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(
@@ -1368,20 +1728,44 @@ namespace UPlayGround.State
                 Vector3 inputRight = Vector3.Cross(input, motor.CharacterUp);
                 Vector3 groundInput = Vector3.Cross(motor.GroundingStatus.GroundNormal, inputRight).normalized
                                       * Mathf.Clamp01(input.magnitude);
-                currentVelocity += groundInput
-                    * (controller.MaxRunMoveSpeed * _inputMovementSpeedMultiplier * playerActor.MoveSpeedScale);
+                if (_inputMovementSource is AttackInputMovementEvent movement && movement.walkSpeed > 0f)
+                {
+                    // 사격 클립의 전진 루트를 다시 더하지 않는다.
+                    currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(
+                        groundInput * (movement.walkSpeed * playerActor.MoveSpeedScale),
+                        authoritativeVelocity, motor.CharacterUp);
+                }
+                else
+                    currentVelocity += groundInput
+                        * (controller.MaxRunMoveSpeed * _inputMovementSpeedMultiplier * playerActor.MoveSpeedScale);
             }
+        }
+
+        // 난무는 루트 이동을 더하지 않는다. 살아 있는 표적의 몸 앞에서 멈추고 이동 입력으로 옆을 잡는다.
+        private Vector3 FlurryVelocity(float dt)
+        {
+            var rules = _combat.DefenseController.Rules;
+            var move = Vector3.ProjectOnPlane(playerController.MoveInputVector, motor.CharacterUp);
+            Vector3 velocity = move.magnitude > rules.directionThreshold ? move * rules.flurrySteer : Vector3.zero;
+            var enemy = _homingTarget != null ? _homingTarget.GetComponentInParent<MonsterActor>() : null;
+            if (dt <= 0 || enemy == null || !enemy.CanTakeDamage()) return velocity;
+            Vector3 offset = Vector3.ProjectOnPlane(enemy.transform.position - motor.TransientPosition, motor.CharacterUp);
+            float gap = offset.magnitude - (Body(enemy)?.radius ?? 0);
+            if (gap > rules.flurryStand && gap < rules.flurryReach)
+                velocity += offset.normalized * Mathf.Min(rules.flurryChase, (gap - rules.flurryStand) / dt);
+            return velocity;
         }
 
         private float GetAttackSpeed()
         {
-            return playerActor.AbilitySystem != null
+            float speed = playerActor.AbilitySystem != null
                 && playerActor.AbilitySystem.TryGetAttribute(
                     global::UPlayGround.Data.Stat.Attributes.Combat.AttackSpeed,
                        current: true,
                        out float attackSpeed)
                 ? Mathf.Clamp(attackSpeed, 0.1f, 5f)
                 : 1f;
+            return _flurrying ? speed * _combat.DefenseController.Rules.FlurrySpeed(_flurrySpent) : speed;
         }
 
         private void ApplyAttackSpeed()
@@ -1393,6 +1777,20 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            if (_excursion != null && playerActor.Techniques?.DartActive == true &&
+                _excursionForward.sqrMagnitude > Mathf.Epsilon)
+            {
+                currentRotation = Quaternion.LookRotation(_excursionForward, motor.CharacterUp);
+                return;
+            }
+            Transform target = _fangTarget != null ? _fangTarget.transform : playerActor.Techniques?.ReversalTarget;
+            if (target != null)
+            {
+                Vector3 towards = Vector3.ProjectOnPlane(target.position - motor.TransientPosition, motor.CharacterUp);
+                if (towards.sqrMagnitude > Mathf.Epsilon)
+                    currentRotation = Quaternion.LookRotation(towards, motor.CharacterUp);
+                return;
+            }
             currentRotation *= gameActor.Animator.RootMotionStepDeltaRotation;
             if (_motionWarp.TryEvaluateRotation(currentRotation, motor.TransientPosition,
                     _combat.IsMotionWarping, _combat.WarpRemainingTime, _combat.WarpDuration,

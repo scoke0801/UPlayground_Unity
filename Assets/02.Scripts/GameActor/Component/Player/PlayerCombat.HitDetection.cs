@@ -93,8 +93,10 @@ namespace UPlayGround.Components
             UltimateEnded?.Invoke(completed);
         }
 
-        internal void BeginMotionUltimate()
+        internal void BeginMotionUltimate(Transform target = null)
         {
+            if (target != null && _playerActor.Techniques != null)
+                _currentAttackPreferredTarget = target.GetComponentInParent<MonsterActor>();
             _isMotionUltimatePlaying = true;
             _motionUltimate = _currentAttackData;
             UltimateStarted?.Invoke();
@@ -197,8 +199,12 @@ namespace UPlayGround.Components
             _currentAttackData.attacker = _playerActor;
             MotionImpactResolver.Prepare(_currentAttackData, _playerActor.Animator, !explicitActive);
 
+            var fang = _playerActor.PlayerController?.CurrentState as UPlayGround.State.PlayerAttackState;
+            if (fang?.FangActive != true) fang = null;
             foreach (CombatHit hit in _detectedHits)
             {
+                var victim = hit.Damageable as MonsterActor;
+                if (fang != null && !fang.AcceptFangContact(victim)) continue;
                 // 공유 AttackData에 퍼-타겟 정보 기록 (TakeDamage 및 이벤트 수신자 참조용)
                 _currentAttackData.hitTarget       = hit.HitObject;
                 _currentAttackData.hitPoint        = hit.HitPoint;
@@ -211,10 +217,20 @@ namespace UPlayGround.Components
                 var partner = !ultimate && gauge != null && gauge.IsExposed ? gauge.LinkPartner : null;
                 bool link = partner != null && partner.CanLinkWith(_playerActor);
                 float bonus = link ? partner.LinkBonus : 0f;
+                var reaction = _currentAttackData.reactionType;
+                bool force = _currentAttackData.forceReaction;
+                if (fang != null && fang.PinToFloor(victim))
+                {
+                    _currentAttackData.reactionType = AttackReactionType.Knockdown;
+                    _currentAttackData.forceReaction = true;
+                }
                 var request = HitRequest.FromAttackData(_currentAttackData, true, 1f + bonus);
+                _currentAttackData.reactionType = reaction;
+                _currentAttackData.forceReaction = force;
                 CombatResult result = hit.Damageable.ReceiveHit(request);
                 if (result.DamageApplied && result.FinalDamage > 0f)
                 {
+                    fang?.OnFangContact(victim);
                     bool cooperation = link;
                     if (link) gauge.CompleteLink(before);
                     bool killed = !hit.Damageable.IsAlive();
@@ -252,6 +268,7 @@ namespace UPlayGround.Components
                         _playerActor.AbilitySystem.ApplyResourceDelta(
                             Data.Ability.AbilityResourceType.BladeEnergy,
                             _currentAttackData.bladeEnergyOnHit, "BladeEnergy.Hit");
+                    _lastContact = Time.unscaledTime;
                     _comboSourceHasHit = true;
                     TryBeginSelfLaunch(result);
                     ShowAttackHitFeedback(result);

@@ -42,6 +42,7 @@ namespace UPlayGround.Combat
         public readonly bool IsCounterAttack;
         public readonly bool UseCounterHitFeedback;
         public readonly bool IsProjectile;
+        public readonly WeaponImpact WeaponHit;
         public readonly bool IsReflectableProjectile;
         public readonly ProjectileContact ProjectileContact;
         public readonly ProjectileDamageSource ProjectileDamageSource;
@@ -110,7 +111,8 @@ namespace UPlayGround.Combat
             UPlayGround.Data.ReactiveEnvironment.EnvironmentHitPayload environment = default,
             ProjectileContact projectileContact = default, ProjectileDamageSource projectileDamageSource = null,
             bool groupImpact = false, float? motionPower = null, float airborneSlamSpeed = 0f,
-            bool routeFinish = false, bool preciseInput = false, bool swapAttack = false, bool jumpFinish = false)
+            bool routeFinish = false, bool preciseInput = false, bool swapAttack = false, bool jumpFinish = false,
+            WeaponImpact weaponHit = default)
         {
             GroupImpact = groupImpact;
             MotionPower = motionPower;
@@ -138,6 +140,7 @@ namespace UPlayGround.Combat
             IsCounterAttack = isCounterAttack;
             UseCounterHitFeedback = useCounterHitFeedback;
             IsProjectile = isProjectile;
+            WeaponHit = weaponHit;
             IsReflectableProjectile = isReflectableProjectile;
             ProjectileContact = projectileContact;
             ProjectileDamageSource = projectileDamageSource;
@@ -172,7 +175,8 @@ namespace UPlayGround.Combat
             float criticalMultiplier = ResolveCriticalMultiplier(data);
 
             return new HitRequest(
-                data.attacker,
+                // 유효한 투사체도 발사한 동료가 교대 도중 파괴될 수 있다.
+                data.attacker != null ? data.attacker : null,
                 data.motionAsset,
                 data.hitPhaseIndex,
                 data.attackKind,
@@ -210,7 +214,7 @@ namespace UPlayGround.Combat
                 motionPower: data.HasMotionImpact ? data.motionImpact.Power : null,
                 airborneSlamSpeed: data.airborneSlamSpeed,
                 routeFinish: data.routeFinish, preciseInput: data.preciseInput,
-                swapAttack: data.swapAttack, jumpFinish: data.jumpFinish);
+                swapAttack: data.swapAttack, jumpFinish: data.jumpFinish, weaponHit: data.weaponHit);
         }
 
         private static float ResolveCriticalMultiplier(AttackData data)
@@ -225,7 +229,7 @@ namespace UPlayGround.Combat
                 return data.criticalMultiplier;
 
             GameActor attacker = data.attacker;
-            if (attacker?.AbilitySystem == null)
+            if (attacker == null || attacker.AbilitySystem == null)
                 return 1f;
 
             attacker.AbilitySystem.TryGetAttribute(
@@ -360,6 +364,8 @@ namespace UPlayGround.Combat
                 isCounterAttack = IsCounterAttack,
                 useCounterHitFeedback = UseCounterHitFeedback,
                 isProjectile = IsProjectile,
+                weaponHit = WeaponHit,
+                preciseInput = PreciseInput,
                 isReflectableProjectile = IsReflectableProjectile,
                 projectileContact = ProjectileContact,
                 projectileDamageSource = ProjectileDamageSource,

@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
+  m_Name: AbilitySet_SwordShieldArts
+  m_EditorClassIdentifier:
+  tagTriggerMigrationVersion: 1
+  editorMemo:
+  baseSet: {fileID: 11400000, guid: df85c370ac078ca49aac7b821b0af6e0, type: 2}
+  abilityOverrides: []
+  playerSlots:
+  - slot: 1
+    ability: {fileID: 11400000, guid: d5b2476070a14e169079b3c80d0b856d, type: 2}
+  - slot: 0
+    ability: {fileID: 11400000, guid: 27175e971d0a4e6992b4ede4d62b72b5, type: 2}
+  - slot: 3
+    ability: {fileID: 11400000, guid: 60af7abed3414a63a66d56c7d143c297, type: 2}
+  skillPool:
+  - {fileID: 11400000, guid: 27175e971d0a4e6992b4ede4d62b72b5, type: 2}
+  - {fileID: 11400000, guid: 5940ccc0614c42269dd43d2069fb4344, type: 2}
+  - {fileID: 11400000, guid: 1dad768613354d39aa29c6e3a4ceaacd, type: 2}
+  - {fileID: 11400000, guid: 2e3318ed38f74126a3e54cd06c984fbb, type: 2}
+  - {fileID: 11400000, guid: f1e9fab674bf40f5b28a66244627c323, type: 2}
+  - {fileID: 11400000, guid: 60af7abed3414a63a66d56c7d143c297, type: 2}
+  additionalAbilities: []
+  combatBindings:
+  - slot: 0
+    abilities:
+    - {fileID: 11400000, guid: 11af6dd78b77430c85c02a94b596d215, type: 2}
+    - {fileID: 11400000, guid: b568c700019f4bf99e76492cff5326e3, type: 2}
+    - {fileID: 11400000, guid: 947928bec0d54b14a31bcb7cf5fa82dc, type: 2}
+    - {fileID: 11400000, guid: 2e39892f5cf94804a7b91ae348a7fc94, type: 2}
+  - slot: 2
+    abilities:
+    - {fileID: 11400000, guid: 77463e66f26e46ac9c06480738ec915e, type: 2}
+    - {fileID: 11400000, guid: 4e29bfa3ee9f4056911dcd61f87cc972, type: 2}
+    - {fileID: 11400000, guid: e9996105c2484a0caed8208470476719, type: 2}
+  - slot: 3
+    abilities:
+    - {fileID: 11400000, guid: cbb55c5e9c9e42ad945dcd16802ecad5, type: 2}
+  - slot: 5
+    abilities:
+    - {fileID: 11400000, guid: c9f42a180262402086b14d238ed03005, type: 2}
+  - slot: 6
+    abilities:
+    - {fileID: 11400000, guid: d75ef80de1f34b03948649e3fa76969e, type: 2}
+  - slot: 1
+    abilities:
+    - {fileID: 11400000, guid: 25c644ad2cfe4ee0bedbaf869480f04f, type: 2}
+    - {fileID: 11400000, guid: 7dd8dd7f58714a9485850522f14e239f, type: 2}
+    - {fileID: 11400000, guid: 88dcdfcfa4ba48c0a616f7a0ee361980, type: 2}
+    - {fileID: 11400000, guid: 26db4061e8f943ce82069c134c341dcc, type: 2}
+    - {fileID: 11400000, guid: 0f168042ea3e40a2a0a9980f28ac66fc, type: 2}
+    - {fileID: 11400000, guid: b85762eea08d41949651f06bf0805a5a, type: 2}
+    - {fileID: 11400000, guid: 396067d6bd0947c5a1a021d5867c7bbf, type: 2}
+    - {fileID: 11400000, guid: 1613584d64c249edbe766213adfaa484, type: 2}
+  - slot: 11
+    abilities:
+    - {fileID: 11400000, guid: 0f168042ea3e40a2a0a9980f28ac66fc, type: 2}
+    - {fileID: 11400000, guid: b85762eea08d41949651f06bf0805a5a, type: 2}
+    - {fileID: 11400000, guid: 88dcdfcfa4ba48c0a616f7a0ee361980, type: 2}
+    - {fileID: 11400000, guid: 26db4061e8f943ce82069c134c341dcc, type: 2}
+    - {fileID: 11400000, guid: 6cae7747c721418a9bd052c707951b78, type: 2}
+    - {fileID: 11400000, guid: 43531c6faad5453c978014e389f2de85, type: 2}
+    - {fileID: 11400000, guid: 37d8eb55395847f89b5caa1ba2e3dc41, type: 2}
+  - slot: 16
+    abilities:
+    - {fileID: 11400000, guid: 94c14124fcdd4a2c83d5e529db220a97, type: 2}
+    - {fileID: 11400000, guid: 0a64fd785c6a484a935c3341321525e0, type: 2}
+  overrideCharge: 1
+  charge:
+    stance: {fileID: 11400000, guid: 002ace191faf4adfa4412a2a95e9eb90, type: 2}
+    stanceSeconds: 0.2
+    readySeconds: 0.36
+    consumeShield: 1
+    stages:
+    - {fileID: 11400000, guid: 7265d73c38684b35bc07080efee0d0ce, type: 2}
+    - {fileID: 11400000, guid: fd2497bb13b24b9daaf3269a1bd41043, type: 2}
+    - {fileID: 11400000, guid: f686c5f1007a4c7dad224102bf075c20, type: 2}
+    - {fileID: 11400000, guid: 5267245532e544f38e39df4c6993ea02, type: 2}
+    - {fileID: 11400000, guid: dfee824ef10f4e3ea0d8d88d68e1228f, type: 2}
+    - {fileID: 11400000, guid: f11a3e0a989146f1a4ad636e68aeae56, type: 2}
+    stageThresholds: []
+    interruptActions: 5
+    fullChargeVfxKey: playerFullChargeFX
+    fullChargeVfxSocket: 3

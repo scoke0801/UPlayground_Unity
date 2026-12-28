@@ -28,6 +28,7 @@ namespace UPlayGround.Data.Party
         [Header("Combat")]
         [Tooltip("일반 공격, 스킬, 차지, 연계 라우트의 단일 소스입니다.")]
         public AbilitySetSO abilitySet;
+        public UPlayGround.Data.Combat.PlayerGuardRulesSO guardRules;
         [Tooltip("Forte/Concerto 등 캐릭터별 Ability 자원 축적 규칙입니다.")]
         public AbilityResourceRuleSO abilityResourceRules;
 

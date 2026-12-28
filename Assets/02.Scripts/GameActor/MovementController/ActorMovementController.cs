@@ -252,12 +252,14 @@ namespace UPlayGround.MovementController
                 && MaxSprintMoveSpeed > MaxRunMoveSpeed
                 ? Mathf.InverseLerp(MaxRunMoveSpeed, MaxSprintMoveSpeed,
                     Vector3.ProjectOnPlane(Motor.Velocity, groundNormal).magnitude) : 0f;
+            bool frameLanding = Actor != null && Actor.Techniques?.FrameLanding == true;
+            Vector3 offset = frameLanding ? Actor.Techniques.LandingOffset(up) : Vector3.zero;
             context = new CameraMotionContext(
                 true,
-                isGrounded,
-                Motor.Velocity,
+                isGrounded || frameLanding,
+                frameLanding ? Vector3.ProjectOnPlane(Motor.Velocity, up) : Motor.Velocity,
                 groundNormal,
-                up, gliding?.IsGliding ?? false, gliding?.SpeedFeedback ?? 0f, sprintFeedback);
+                up, gliding?.IsGliding ?? false, gliding?.SpeedFeedback ?? 0f, sprintFeedback, offset);
             return true;
         }
 

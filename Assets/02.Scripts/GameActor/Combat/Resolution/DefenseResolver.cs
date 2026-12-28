@@ -6,6 +6,7 @@ namespace UPlayGround.Combat
     /// <summary>플레이어 상태를 변경하지 않고 방어 결과를 계산하기 위한 입력 스냅샷.</summary>
     public readonly struct PlayerDefenseQuery
     {
+        public readonly PlayerGuardRulesSO Rules;
         public readonly bool IsGuarding;
         public readonly bool IsGuardState;
         public readonly bool IsAttackState;
@@ -40,8 +41,9 @@ namespace UPlayGround.Combat
             CombatDefensePolicySO policy = null,
             bool isProjectileGuardWindow = false, bool isGuardBroken = false,
             UnityEngine.Vector3 forward = default, ulong projectileGuardActionId = 0,
-            ulong attackActionId = 0, ulong assistActionId = 0)
+            ulong attackActionId = 0, ulong assistActionId = 0, PlayerGuardRulesSO rules = null)
         {
+            Rules = rules;
             IsGuarding = isGuarding;
             IsGuardState = isGuardState;
             IsAttackState = isAttackState;
@@ -131,7 +133,18 @@ namespace UPlayGround.Combat
             in HitContext hit)
         {
             AttackDefenseType defenseType = hit.DefenseType;
-            bool isGuardFacing = GuardArc.IsFacing(query.Forward, hit, query.Policy);
+            var rules = query.Rules;
+            if (rules != null && !query.CanTakeDamage)
+                return new DefenseResult(query.IsPerfectDodgeState && query.IsPerfectDodgeWindow
+                    && CombatPolicyResolver.CanPerfectDodge(query.Policy, defenseType)
+                    ? DefenseOutcome.PerfectDodge : DefenseOutcome.Invincible, false);
+
+            bool isGuardFacing = rules == null
+                ? GuardArc.IsFacing(query.Forward, hit, query.Policy)
+                : !query.IsGuardBroken && rules.halfAngleRadians > 0f
+                  && defenseType != AttackDefenseType.Unblockable
+                  && GuardArc.IsInFront(query.Forward, GuardArc.ResolveToSource(hit),
+                      2f * rules.halfAngleRadians * UnityEngine.Mathf.Rad2Deg);
 
             if (hit.IsProjectile)
             {
@@ -141,14 +154,16 @@ namespace UPlayGround.Combat
                 if (query.IsGuarding && query.IsGuardState && !query.IsGuardBroken && isGuardFacing
                     && defenseType != AttackDefenseType.Unblockable)
                 {
-                    if (eligible && query.IsProjectileGuardWindow)
+                    if (eligible && query.IsProjectileGuardWindow && (rules == null || query.GuardOutcome == DefenseOutcome.PerfectGuard))
                         return new DefenseResult(DefenseOutcome.PerfectGuard, false,
                             ProjectileDefenseSource.Guard, query.ProjectileGuardActionId);
+                    if (rules != null)
+                        return new DefenseResult(query.GuardOutcome, query.GuardOutcome != DefenseOutcome.PerfectGuard);
                     DefenseOutcome outcome = query.GuardOutcome == DefenseOutcome.GuardBreak
                         ? DefenseOutcome.GuardBreak : DefenseOutcome.Block;
                     return new DefenseResult(outcome, outcome == DefenseOutcome.GuardBreak && query.CanTakeDamage);
                 }
-                if (eligible && !query.IsGuardState)
+                if (rules == null && eligible && !query.IsGuardState)
                 {
                     if (query.IsAssistParryWindow)
                         return new DefenseResult(DefenseOutcome.AttackClash, false, ProjectileDefenseSource.Assist, query.AssistActionId);
@@ -174,10 +189,10 @@ namespace UPlayGround.Combat
                     : DefenseOutcome.Block;
                 return new DefenseResult(
                     guardOutcome,
-                    guardOutcome == DefenseOutcome.GuardBreak && query.CanTakeDamage);
+                    (guardOutcome == DefenseOutcome.GuardBreak || (rules != null && guardOutcome == DefenseOutcome.Block)) && query.CanTakeDamage);
             }
 
-            if (CanParry(query, defenseType, hit.IsProjectile, hit.IsReflectableProjectile,
+            if (rules == null && CanParry(query, defenseType, hit.IsProjectile, hit.IsReflectableProjectile,
                     (hit.Attacker as MonsterActor)?.ActiveDefiance?.DeniesLightClash == true))
                 return new DefenseResult(DefenseOutcome.AttackClash, false);
 
@@ -218,6 +233,7 @@ namespace UPlayGround.Combat
 
         private static bool BreaksMonsterGuard(CombatDefensePolicySO policy, in HitContext hit)
         {
+            if (hit.WeaponHit.openGuardSeconds > 0) return true;
             float poiseThreshold = policy != null
                 ? policy.monsterGuardBreakPoiseDamage
                 : CombatDefensePolicySO.DefaultMonsterGuardBreakPoiseDamage;

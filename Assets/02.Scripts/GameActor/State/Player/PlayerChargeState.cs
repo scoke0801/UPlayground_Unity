@@ -1,5 +1,6 @@
 using UnityEngine;
 using UPlayGround.Components;
+using UPlayGround.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Manager;
 using UPlayGround.MovementController;
@@ -36,6 +37,17 @@ namespace UPlayGround.State
         // 차지 시간 (InfiniteLoop 진입 후 카운트)
         private float _chargeTime;
         private float _chargeRatio;
+        private float _savedTime, _drawDuration;
+        private bool _swift, _releaseChant, _ram;
+        private float _drawnAt = float.NegativeInfinity, _safeUntil;
+        private int _waitingDraw = -1;
+        public override bool GrantsInvincibility => _safeUntil > 0f && gameActor.ActorTime < _safeUntil;
+        internal float LoadResistance(AttackDefenseType type)
+        {
+            var draw = _combat?.DrawSettings;
+            return draw != null && draw.CanWithstand(_armored, _isFired, type) ? draw.resistance : 0f;
+        }
+        private bool _armored;
         private bool  _isInLoop;      // InfiniteLoop 구간에 진입했는지
         private bool  _isFired;       // BreakInfiniteLoop 한 번만 호출되도록
         private bool  _releasedBeforeLoop; // 루프 진입 전에 이미 버튼을 뗐는지
@@ -51,11 +63,18 @@ namespace UPlayGround.State
 
         public PlayerChargeState(ActorMovementController controller) : base(controller) { }
 
+        // 버티기로 오른 단계와 돌파 후 돌려받은 시간까지 실제 공격과 같은 기준으로 표시한다.
+        internal float VisibleChargeTime => _isFired ? 0f : playerController.GetChargeHoldTime() + _savedTime;
+
         /// <summary>
         /// 한 단계 이상 차징 완료 여부.
         /// InfiniteLoopStageIndex >= 1 이면 첫 번째 임계값을 넘어 슈퍼아머 조건 충족.
         /// </summary>
-        public bool HasChargedAtLeastOneStage =>
+        public override bool CanPlayHitReaction(in HitContext hit)
+            => base.CanPlayHitReaction(hit) && (hit.DefenseType == AttackDefenseType.Unblockable ||
+                _combat?.DrawSettings?.consumeCells != true || !(playerActor.Techniques?.ChantScale < 1f));
+
+        public bool HasChargedAtLeastOneStage => _armored ||
             _isInLoop && gameActor != null &&
             gameActor.Animator.InfiniteLoopStageIndex >= 1;
 
@@ -79,6 +98,20 @@ namespace UPlayGround.State
             _equipment          = playerActor.GetPlayerEquipment();
             _equipment?.SetMainWeaponDrawn(true);
             _chargeTime         = 0f;
+            _armored = false;
+            _drawnAt = float.NegativeInfinity;
+            _waitingDraw = -1;
+            _safeUntil = 0;
+            _drawDuration = 0;
+            _savedTime = playerActor.Techniques?.StartDraw(_combat.DrawSettings?.readySeconds ?? 0, out _drawDuration) ?? 0;
+            // 연계가 열리기 전에는 시위를 당길 수 없다. 짧게 눌렀는지는 입력에서 이미 판별했다.
+            if (_drawDuration > 0 && fromState is PlayerAttackState)
+                _savedTime -= Mathf.Max(0f, playerController.GetChargeHoldTime() - _combat.DrawSettings.stanceSeconds);
+            if (_combat.DrawSettings?.armorAfter > 0 && playerActor.Techniques != null)
+                // 상태 전환 프레임의 입력 사본에는 돌파 전부터 누른 시간이 남아 있을 수 있다.
+                _savedTime = playerActor.Techniques.ResumeLoad(_combat.DrawSettings.stanceSeconds);
+            _swift = _combat.DrawSettings?.consumeCells == true && playerActor.Techniques?.StartChant() == true;
+            _releaseChant = _ram = false;
             _chargeRatio        = 0f;
             _isInLoop           = false;
             _isFired            = false;
@@ -124,6 +157,7 @@ namespace UPlayGround.State
             ActorWeaponTrailController.StopAttackTrails(_equipment != null ? _equipment : playerActor);
 
             _softRotationTarget = null;
+            playerActor.Techniques?.StopHaul();
             if (_superArmorTagHandle.IsValid)
                 gameActor.Tags?.RemoveTag(_superArmorTagHandle);
             _superArmorTagHandle = default;
@@ -142,6 +176,104 @@ namespace UPlayGround.State
             // IsChargeAttackHeld: 버튼을 현재 누르고 있는지 (threshold 초과 여부 포함)
             // 버튼을 뗀 순간부터 false가 되므로 1프레임 플래그보다 신뢰성 높음
             bool isHeld = playerController.IsChargeAttackHeld();
+
+            var draw = _combat.DrawSettings;
+            if (draw?.stance != null)
+            {
+                if (_isFired) return;
+                if (_waitingDraw >= 0)
+                {
+                    float remaining = draw.riposteWindow - (gameActor.ActorTime - _drawnAt);
+                    if (playerActor.Techniques?.ShouldHoldDraw(draw.riposteRange, remaining) == true) return;
+                    Release(_waitingDraw, false);
+                    return;
+                }
+                if (draw.consumeShield && isHeld && playerController.HasGuardInput())
+                {
+                    int power = _combat.DefenseController.SpendShieldPower();
+                    if (power > 0)
+                    {
+                        _ram = true;
+                        Release(_combat.DefenseController.Rules.maxPower + power - 1, false);
+                        playerActor.CancelHeldHeavyAttack();
+                        return;
+                    }
+                }
+                float held = playerController.GetChargeHoldTime() + _savedTime;
+                if (draw.armorAfter > 0 && playerActor.Techniques != null &&
+                    PlayerAttackState.TryKeepCharge(playerController, playerActor, draw.CompletedLoad(held)))
+                    return;
+                float previous = _chargeRatio;
+                _chargeRatio = _drawDuration > 0
+                    ? Mathf.Clamp01(1f - (draw.readySeconds - held) / _drawDuration)
+                    : draw.DrawProgress(held);
+                if (previous < 1 && _chargeRatio >= 1) PlayFullChargeVfx();
+                if (!_armored && ((draw.armorAfter > 0 && held >= draw.armorAfter) || playerActor.Techniques?.Braced == true))
+                {
+                    _armored = true;
+                    _superArmorTagHandle = gameActor.Tags.AddTag(GameplayTags.State_SuperArmor,
+                        new GameplayTagSource("PlayerChargeState", 0));
+                }
+                _isInLoop = gameActor.Animator.IsInfiniteLooping;
+                int poured = 0;
+                if (draw.consumeCells)
+                {
+                    // 첫 별을 모으는 도중 손을 떼면 그 별까지만 모은다.
+                    _releaseChant |= !isHeld;
+                    int available = playerActor.Techniques?.Cells ?? 0;
+                    float step = _swift ? draw.swiftCellSeconds : draw.cellSeconds;
+                    float scale = playerActor.Techniques?.ChantScale ?? 1f;
+                    float elapsed = _chargeTime += deltaTime / scale;
+                    poured = draw.PouredCells(draw.stanceSeconds + elapsed, _swift, available);
+                    if (available > 0 && poured == 0) return;
+                    isHeld = available > 0 && !_releaseChant &&
+                        (poured < available || elapsed < step * available + draw.fullHoldSeconds);
+                    if (isHeld) return;
+                    playerActor.CancelHeldHeavyAttack();
+                }
+                if ((draw.armorAfter > 0 || _drawDuration > 0) && draw.fullHoldSeconds > 0 &&
+                    held > draw.readySeconds + draw.fullHoldSeconds)
+                {
+                    isHeld = false;
+                    playerActor.CancelHeldHeavyAttack();
+                }
+                if (!isHeld)
+                {
+                    int stage = draw.SelectStage(held, out bool exact);
+                    if (draw.consumeCells)
+                        stage = playerActor.Techniques?.Pour(poured) ?? 0;
+                    if (draw.consumeFervor)
+                    {
+                        stage = playerActor.Techniques.LoadFervor(_chargeRatio >= 1f);
+                        _armored = true;
+                        if (!_superArmorTagHandle.IsValid)
+                            _superArmorTagHandle = gameActor.Tags.AddTag(GameplayTags.State_SuperArmor,
+                                new GameplayTagSource("PlayerChargeState", 0));
+                    }
+                    if (draw.consumeShield)
+                        stage = Mathf.Max(0, _combat.DefenseController.SpendShieldPower() - 1);
+                    if (draw.riposteWindow > 0)
+                    {
+                        _drawnAt = gameActor.ActorTime;
+                        if (playerActor.Techniques?.ShouldHoldDraw(draw.riposteRange, draw.riposteWindow) == true)
+                        {
+                            _waitingDraw = stage;
+                            return;
+                        }
+                    }
+                    Release(stage, exact);
+                }
+                return;
+            }
+
+            // 발도는 원본 클립의 루프 도달 시각과 입력 시각이 다르다.
+            // 일찍 놓은 뒤 다시 눌러도 첫 해제 시점에 확정한 준비도를 유지한다.
+            if (draw != null && !_isFired && !_releasedBeforeLoop)
+            {
+                float previous = _chargeRatio;
+                _chargeRatio = draw.DrawProgress(playerController.GetChargeHoldTime());
+                if (previous < 1f && _chargeRatio >= 1f) PlayFullChargeVfx();
+            }
 
             // ── 루프 진입 전에 버튼을 이미 뗐다면 기록 ────────────────
             if (!_isInLoop && !isHeld)
@@ -168,6 +300,12 @@ namespace UPlayGround.State
             // ── 차지 비율 누적 및 발동 ──────────────────────────────────
             if (_isInLoop && !_isFired)
             {
+                if (draw != null)
+                {
+                    if (!isHeld) FireChargeAttack();
+                    return;
+                }
+
                 // InfiniteLoop 안에서만 차지 시간 누적
                 // 루프 간 이동 구간(애니메이션 전환 중)에서는 누적하지 않아
                 // 루프 도달 전에 _chargeRatio >= 1.0f 로 조기 발동되는 문제 방지
@@ -221,6 +359,85 @@ namespace UPlayGround.State
             ActorSvc.Objects.ShowFX(key, pos, gameActor.transform.rotation);
         }
 
+        internal bool TryRiposte(in CombatResult incoming)
+        {
+            if (incoming.Hit.DefenseType == AttackDefenseType.Unblockable &&
+                _combat.DrawSettings?.armorAfter > 0 && !_isFired)
+            {
+                _armored = false;
+                if (_superArmorTagHandle.IsValid) gameActor.Tags?.RemoveTag(_superArmorTagHandle);
+                _superArmorTagHandle = default;
+            }
+            if (incoming.Hit.DefenseType == AttackDefenseType.Unblockable ||
+                incoming.DefenseOutcome == DefenseOutcome.Invincible ||
+                incoming.DefenseOutcome == DefenseOutcome.PerfectDodge) return false;
+            var draw = _combat.DrawSettings;
+            if (draw != null && draw.CanWithstand(_armored, _isFired, incoming.Hit.DefenseType) &&
+                incoming.DamageApplied && incoming.FinalDamage > 0f)
+            {
+                float elapsed = playerController.GetChargeHoldTime() + _savedTime;
+                _savedTime += draw.CompletedLoad(elapsed, true) - elapsed;
+            }
+            if (draw == null || !draw.CanAnswer(gameActor.ActorTime - _drawnAt,
+                    incoming.Hit.DefenseType != AttackDefenseType.Unblockable) || incoming.Hit.Damage <= 0f)
+                return false;
+            _drawnAt = float.NegativeInfinity;
+            if (!Release(draw.stages.Count - 1, false)) return false;
+            _safeUntil = gameActor.ActorTime + draw.riposteSafe;
+            var attributes = playerActor.AbilitySystem.Attributes;
+            attributes.SetBase(global::UPlayGround.Data.Stat.Attributes.Resource.BladeEnergy,
+                attributes.GetCurrent(global::UPlayGround.Data.Stat.Attributes.Resource.MaxBladeEnergy));
+            if (incoming.Attacker is MonsterActor attacker)
+            {
+                _softRotationTarget = attacker.transform;
+                if (!incoming.Hit.IsProjectile)
+                {
+                    if (attacker.Grade == MonsterActorGrade.Boss)
+                        attacker.ReceiveBossParry(playerActor, _combat.DefenseController.Rules);
+                    else if (incoming.Hit.DefenseType == AttackDefenseType.Parryable) attacker.OnParried();
+                }
+            }
+            return true;
+        }
+
+        private bool Release(int index, bool exact)
+        {
+            bool replacing = _isFired;
+            _waitingDraw = -1;
+            _isFired = true;
+            gameActor.Animator.BreakAllInfiniteLoops();
+            _combat.SetEnableCollision(false);
+            _combat.ClearHitTargets();
+            var attack = _combat.ExecuteChargeAttack(index, _chargeRatio, replacing);
+            if (attack?.motionAsset == null)
+            {
+                ExitToIdle();
+                return false;
+            }
+            if (index == 0 && _drawDuration > 0)
+            {
+                float scale = _combat.DrawSettings.PartialDamage(_chargeRatio);
+                attack.damageMultiplier *= scale;
+                attack.damage *= scale;
+            }
+            if (exact)
+            {
+                attack.preciseInput = true;
+                attack.damage *= _combat.DrawSettings.flashDamage;
+                attack.breakDamage *= _combat.DrawSettings.flashBreak;
+                attack.damageMultiplier *= _combat.DrawSettings.flashDamage;
+                attack.breakDamageMultiplier *= _combat.DrawSettings.flashBreak;
+            }
+            var state = gameActor.Animator.PlayMotion(attack.motionAsset, attack.ResolvedMotionKey, 0.05f);
+            if (state == null)
+            {
+                ExitToIdle();
+                return false;
+            }
+            ActorWeaponTrailController.StartAttackTrails(_equipment != null ? _equipment : playerActor);
+            return true;
+        }
+
         private void FireChargeAttack()
         {
             if (_isFired) return;
@@ -249,6 +466,8 @@ namespace UPlayGround.State
 
         private void OnAttackAnimEnd()
         {
+            // 저프레임에서 자세 루프의 끝을 한 프레임에 넘더라도 해제 신호는 상태가 받는다.
+            if (!_isFired && _combat.DrawSettings?.stance != null) return;
             _combat.SetEnableCollision(false);
             _combat.ClearHitTargets();
             ExitToIdle();
@@ -265,6 +484,19 @@ namespace UPlayGround.State
 
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
+            if (_isFired && (_ram || _combat.DrawSettings?.consumeFervor == true))
+            {
+                currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(
+                    playerActor.Techniques.HaulVelocity, currentVelocity, motor.CharacterUp);
+                return;
+            }
+            if (!_isFired && _combat.DrawSettings is { drawWalkSpeed: > 0 } draw)
+            {
+                currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(
+                    Vector3.ClampMagnitude(playerController.MoveInputVector, 1f) * draw.drawWalkSpeed,
+                    currentVelocity, motor.CharacterUp);
+                return;
+            }
             // InfiniteLoop 중(차지 대기)에는 제자리 고정
             // 루프 해제 후(실제 공격)에는 루트모션 적용
             if (_isInLoop && !_isFired)
@@ -281,6 +513,7 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            if (_isFired && (_ram || _combat.DrawSettings?.consumeFervor == true)) return;
             Transform rotTarget = CameraManager.Instance.GetLockOnTarget() ?? _softRotationTarget;
 
             if (rotTarget != null)

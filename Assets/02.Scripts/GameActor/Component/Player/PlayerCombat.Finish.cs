@@ -24,6 +24,7 @@ namespace UPlayGround.Components
 
         public bool IsFinishableTarget(Transform target, bool requirePositionCheck = true)
         {
+            if (DefenseController?.Rules != null) return false;
             MonsterActor monsterActor = ResolveFinishTarget(target);
             if (monsterActor == null || !monsterActor.CanTakeDamage()) return false;
             var policy = Svc.Party?.ExecutionPolicy;
@@ -47,6 +48,7 @@ namespace UPlayGround.Components
 
         public Transform FindFinishableTarget()
         {
+            if (DefenseController?.Rules != null) return null;
             var policy = Svc.Party?.ExecutionPolicy;
             if (policy == null) return null;
             Vector3    origin  = transform.position;

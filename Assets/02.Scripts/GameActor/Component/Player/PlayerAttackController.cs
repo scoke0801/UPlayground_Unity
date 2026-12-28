@@ -46,6 +46,7 @@ namespace UPlayGround.Components
                 return;
 
             data.hitPhaseIndex = hitPhaseIndex;
+            data.weaponHit = phase.weaponHit;
             data.environment = phase.ResolveEnvironment(data.imbuedEnvironmentHeat);
             data.damage = UPlayGround.Util.ApplyRandomValue(phase.damage, -0.2f, 0.2f)
                           * data.damageMultiplier;
@@ -126,6 +127,12 @@ namespace UPlayGround.Components
                 victimForcedMotionSlot = source.victimForcedMotionSlot,
                 guaranteedReaction = source.guaranteedReaction,
                 hitPhaseIndex = source.hitPhaseIndex,
+                weaponHit = source.weaponHit,
+                spentBladeEnergy = source.spentBladeEnergy,
+                preciseInput = source.preciseInput,
+                routeFinish = source.routeFinish,
+                swapAttack = source.swapAttack,
+                jumpFinish = source.jumpFinish,
                 reactionData = source.reactionData,
                 reactionProfile = source.reactionProfile,
                 impactRole = source.impactRole,

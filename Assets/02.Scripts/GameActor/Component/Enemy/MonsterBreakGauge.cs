@@ -168,7 +168,18 @@ namespace UPlayGround.Components
             if (!CanAccumulate()) return 0f;
             if (breakDamage <= 0f) return 0f;
 
-            float finalBreakDamage = breakDamage * (1f - Mathf.Clamp01(_data.breakResist));
+            return DeductGauge(breakDamage * (1f - Mathf.Clamp01(_data.breakResist)), source);
+        }
+
+        /// <summary>받아친 보상은 등급을 적용한 최대치의 비율로 계산하며 저항을 다시 적용하지 않는다.</summary>
+        public float ApplyParryFraction(float fraction, GameActor source)
+        {
+            if (!CanAccumulate() || fraction <= 0f) return 0f;
+            return DeductGauge(MaxGauge * Mathf.Clamp01(fraction), source);
+        }
+
+        private float DeductGauge(float finalBreakDamage, GameActor source)
+        {
             float previousGauge = _currentGauge;
             _currentGauge = Mathf.Max(0f, _currentGauge - finalBreakDamage);
             RefreshUi();

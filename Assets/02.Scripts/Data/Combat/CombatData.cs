@@ -139,6 +139,33 @@ namespace UPlayGround.Data
         TargetPosition
     }
 
+    /// <summary>타격 순간의 페이즈가 정한 관통과 적중 보상. 발사 후 무기를 바꿔도 유지한다.</summary>
+    [Serializable]
+    public struct WeaponImpact
+    {
+        [Min(0)] public int marks, stars, tally, burstLimit;
+        [Min(0)] public int fervor, momentum;
+        public bool thrust, wound;
+        public bool shieldShove, shieldLift;
+        [Tooltip("이 타격에 지정된 상승 속도로 띄우기를 요청한다. 적 등급별 면역은 그대로 적용한다.")]
+        public bool launch;
+        [Tooltip("정면 공격을 받아낸 뒤 원래 공격자에게만 적용하는 방패 올려치기")]
+        public bool counterLift;
+        [Min(0)] public float openGuardSeconds;
+        [Min(0)] public float ruptureDelay, extraWoundDamage, snapDamage;
+        [Min(0)] public float damagePerBloom;
+        [Min(0)] public float burstDamage, burstBreak, lastBonus, preciseBonus;
+        public bool pierce;
+        [Range(0, 1)] public float falloff, minimum;
+
+        public float NextScale(float current) =>
+            falloff > 0 ? Mathf.Max(minimum, current * falloff) : current;
+
+        public float Burst(int count, int capacity, bool precise) =>
+            count < 1 ? 0 : burstDamage * (count + (count == capacity ? lastBonus : 0))
+                * (precise ? 1 + preciseBonus : 1);
+    }
+
     /// <summary>
     /// 하나의 공격 애니메이션 안에서 발생하는 개별 히트 구간 데이터.
     /// BeginCollisionEvent의 hitPhaseIndex와 1:1 매칭된다.
@@ -146,6 +173,7 @@ namespace UPlayGround.Data
     [Serializable]
     public class HitPhaseData
     {
+        public WeaponImpact weaponHit;
         public PlayerImpactRole impactRole;
         public UPlayGround.Data.ReactiveEnvironment.EnvironmentHitPayload environment;
         [Tooltip("이 명중이 불 부여 열량을 수신합니다. 기본값은 기존 데이터의 열 입력을 바꾸지 않습니다.")]

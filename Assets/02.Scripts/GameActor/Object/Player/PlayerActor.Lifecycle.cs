@@ -61,6 +61,7 @@ namespace UPlayGround
 
         private void OnDisable()
         {
+            foreach (var state in _techniqueStates.Values) state.Clear();
             _dialogueFace?.Clear();
             UnsubscribeReactionAbilityTriggers();
             ClearStaggerImmunityTag();
@@ -158,9 +159,11 @@ namespace UPlayGround
                 EquipInput       = _equipInputCondition,
                 InteractInput    = _interactionInputCondition,
                 InteractHeld     = isInteractHeld,
-                GuardInput       = _guardInputCondition,
+                GuardInput       = IsAiming ? InputCondition.None : _guardInputCondition,
                 DashInput        = _dashInputCondition,
-                ChargeAttackHeld = _chargeAttackHeld && _chargeHoldTime >= ChargeThreshold,
+                HeavyHeld        = _chargeAttackHeld,
+                ChargeAttackHeld = !_shieldHeavy && _chargeAttackHeld && _chargeHoldTime >= ChargeThreshold
+                    && Techniques?.UsesStep != true && Techniques?.CannotCharge != true,
                 ChargeHoldTime   = _chargeHoldTime,
                 SkillInput = CreateSkillInputSnapshot(),
             });

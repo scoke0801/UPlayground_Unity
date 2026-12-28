@@ -195,7 +195,7 @@ namespace UPlayGround.Manager
             if (!CanEditGrowth(type)) return false;
             var set = GetCharacterDefinition(type)?.abilitySet;
             int poolIndex = FindPoolIndex(set, abilityId);
-            return poolIndex >= 0 && _skillProgression.TryEquipSkill(type, set, index, poolIndex);
+            return poolIndex >= 0 && _skillProgression.PlaceSkill(type, set, index, poolIndex);
         }
 
         public GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot) =>

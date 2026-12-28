@@ -70,6 +70,12 @@ MonoBehaviour:
   - key: SeolA_DiveImpact
     prefab: {fileID: 4290252731621433424, guid: a52e403683efdb24684f28611d4411ef, type: 3}
     description: 설아 궁극기 단발 착탄
+  - key: Staff_Seed
+    prefab: {fileID: 5545727465423975640, guid: 6f2db570ca0265446817ead7b200369d, type: 3}
+    description: "남긴 별"
+  - key: Staff_Burst
+    prefab: {fileID: 5545727465423975640, guid: 5d505462725c4a22879b30f7992b8050, type: 3}
+    description: "별 폭발"
   - key: Signature_Spear_Impact
     prefab: {fileID: 3407677716088049748, guid: 01ba96aa1bbc48a88cbf8f9844d88519, type: 3}
     description: "\uC2DC\uADF8\uB2C8\uCC98 \uC9C0\uC810 \uCC29\uD0C4"

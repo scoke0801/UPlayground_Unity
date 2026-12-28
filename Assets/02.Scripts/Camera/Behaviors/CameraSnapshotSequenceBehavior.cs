@@ -16,6 +16,8 @@ namespace UPlayGround.CameraSystem
         private bool _isEntryBlending;
         private float _entryBlendElapsed;
         private float _sequenceTime;
+        private ICameraSnapshotClock _clock;
+        private float _timeOffset;
         private Transform _inputTarget;
         private bool _restoreActions;
         private bool _restoreTarget;
@@ -50,6 +52,8 @@ namespace UPlayGround.CameraSystem
             // 같은 모드에서 시퀀스가 교체되면 OnExit 없이 재진입한다.
             RestoreActions();
             _profile = enterParams.SnapshotProfile;
+            _clock = enterParams.SnapshotClock;
+            _timeOffset = enterParams.SnapshotTimeOffset;
             if (_profile != null && _profile.suppressPlayerActions && context.Target != null)
             {
                 var runtime = CameraRuntimeServices.Adapter;
@@ -98,6 +102,7 @@ namespace UPlayGround.CameraSystem
 
         public void OnExit(CameraContext context)
         {
+            _clock = null;
             RestoreActions();
             if (_splitCamera == context.MainCamera)
                 _splitCamera = null;
@@ -132,6 +137,14 @@ namespace UPlayGround.CameraSystem
             if (_isEntryBlending)
                 return EvaluateEntryBlend(context, effectState, dt);
 
+            // 히트스톱과 클립 배속이 적용된 포즈까지 진행한다. 중단된 동작의 카메라는 붙들지 않는다.
+            if (_clock != null)
+            {
+                if (_clock.TryGetSequenceTime(out float seconds))
+                    dt = Mathf.Max(0f, seconds + _timeOffset - _sequenceTime);
+                else
+                    _completed = true;
+            }
             _shotElapsed += Mathf.Max(0f, dt);
             _sequenceTime += Mathf.Max(0f, dt);
             float elapsed = _sequenceTime - _profile.splitStart;

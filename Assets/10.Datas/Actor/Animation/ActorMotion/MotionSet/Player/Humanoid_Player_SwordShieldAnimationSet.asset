@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
   m_Name: Humanoid_Player_SwordShieldAnimationSet
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
   fallbackMotionSet: {fileID: 0}
   faceTravel: 0
   groundRetreat: 0
@@ -112,13 +112,124 @@ MonoBehaviour:
   gaitThresholds: {x: 0, y: 0}
   strideAcceleration: 0
   strideBraking: 0
-  leftToePath: 
-  rightToePath: 
+  leftToePath:
+  rightToePath:
   maxPlantCorrection: 0.11108
   attackWeaponType: 2
   attackAbilitySet: {fileID: 11400000, guid: df85c370ac078ca49aac7b821b0af6e0, type: 2}
   abilityMotions:
     _serializedList:
+    - Key:
+        value: SwordShield.Move.Pin
+      Value: {fileID: 11400000, guid: 872769a56b8c4af78c53a93b08ce381c, type: 2}
+    - Key:
+        value: SwordShield.Move.Scoop
+      Value: {fileID: 11400000, guid: 43587434ec994d1c87b674ef260a94ea, type: 2}
+    - Key:
+        value: SwordShield.Move.Ram3
+      Value: {fileID: 11400000, guid: de525520ae6b46f7b8a1eeb3b6359039, type: 2}
+    - Key:
+        value: SwordShield.Move.Ram2
+      Value: {fileID: 11400000, guid: 6480131716e4410ca470790a11dc68be, type: 2}
+    - Key:
+        value: SwordShield.Move.Ram1
+      Value: {fileID: 11400000, guid: 337940ce6b2d4a99b3ab54f705f405c8, type: 2}
+    - Key:
+        value: SwordShield.Move.Sling
+      Value: {fileID: 11400000, guid: 0bad3e58f8c345f5aac7b2d1abe59085, type: 2}
+    - Key:
+        value: SwordShield.Move.Drop
+      Value: {fileID: 11400000, guid: afafca45d9554fa19017472e97d3ee2c, type: 2}
+    - Key:
+        value: SwordShield.Move.Pincer
+      Value: {fileID: 11400000, guid: 5f4f9432d5f6474e9baffb6c99148644, type: 2}
+    - Key:
+        value: SwordShield.Move.Flank
+      Value: {fileID: 11400000, guid: 7da87a7dffbe41608a48e49d4f9c1626, type: 2}
+    - Key:
+        value: SwordShield.Move.Lift
+      Value: {fileID: 11400000, guid: f5ce2954968842ae9844069dfffcd9f2, type: 2}
+    - Key:
+        value: SwordShield.Move.Release2
+      Value: {fileID: 11400000, guid: 28a8417983dd4ff1950a22fc3931fb95, type: 2}
+    - Key:
+        value: SwordShield.Move.Release1
+      Value: {fileID: 11400000, guid: 23a1494bdcd74f23a6194f9ed686fc7b, type: 2}
+    - Key:
+        value: SwordShield.Move.Release0
+      Value: {fileID: 11400000, guid: fb59652f5de74829b90711360d8df2b9, type: 2}
+    - Key:
+        value: SwordShield.Move.Stance
+      Value: {fileID: 11400000, guid: 1f548210c4d442f2ad2899f0f87d1595, type: 2}
+    - Key:
+        value: SwordShield.Move.Heavy5
+      Value: {fileID: 11400000, guid: db5bf8478587406bae629658448babc1, type: 2}
+    - Key:
+        value: SwordShield.Move.Heavy4
+      Value: {fileID: 11400000, guid: 2767a74e66d248fb89e1af712e54581d, type: 2}
+    - Key:
+        value: SwordShield.Move.Heavy3
+      Value: {fileID: 11400000, guid: a55c0be20d554d9cb99303d12fb9b72b, type: 2}
+    - Key:
+        value: SwordShield.Move.Heavy2
+      Value: {fileID: 11400000, guid: 05fe87709131453b9a3c1536fa00dfab, type: 2}
+    - Key:
+        value: SwordShield.Move.Heavy1
+      Value: {fileID: 11400000, guid: 892673130b7e4ea99e386e3386195d40, type: 2}
+    - Key:
+        value: SwordShield.Move.Heavy0
+      Value: {fileID: 11400000, guid: ddedbee82dad44a7ae8c76ad7b860dc1, type: 2}
+    - Key:
+        value: SwordShield.Move.Entry0
+      Value: {fileID: 11400000, guid: 826decc686ab4eb18c5aa37e76ce6be1, type: 2}
+    - Key:
+        value: SwordShield.Move.Parry0
+      Value: {fileID: 11400000, guid: cc10702bee8047f1983fb57c42b2e4bb, type: 2}
+    - Key:
+        value: SwordShield.Move.Dash0
+      Value: {fileID: 11400000, guid: 67416e8565044b8da71a1fa0f8140dc7, type: 2}
+    - Key:
+        value: SwordShield.Move.Air2
+      Value: {fileID: 11400000, guid: f24c70817b424ea6884e89191697e3ca, type: 2}
+    - Key:
+        value: SwordShield.Move.Air1
+      Value: {fileID: 11400000, guid: 84319b867cb0442fb7bc6aae928a9395, type: 2}
+    - Key:
+        value: SwordShield.Move.Air0
+      Value: {fileID: 11400000, guid: 4019b6c3d82a431999ce3473c5349580, type: 2}
+    - Key:
+        value: SwordShield.Move.Light3
+      Value: {fileID: 11400000, guid: 71c49344417a429e9caa3f2fbb7007bc, type: 2}
+    - Key:
+        value: SwordShield.Move.Light2
+      Value: {fileID: 11400000, guid: eb90553d4c154dcd9ae4b2332d525e8d, type: 2}
+    - Key:
+        value: SwordShield.Move.Light1
+      Value: {fileID: 11400000, guid: 935261b3784a4dd08ea3bc8800b0c674, type: 2}
+    - Key:
+        value: SwordShield.Move.Light0
+      Value: {fileID: 11400000, guid: 949c2e8dc0134b5a8f09e3d606572b25, type: 2}
+    - Key:
+        value: SwordShield.FinalArt
+      Value: {fileID: 11400000, guid: 9448bca7069b5734fba1634838c1f45e, type: 2}
+    - Key:
+        value: SwordShield.Art.Cover
+      Value: {fileID: 11400000, guid: e5fa3d90c870488593ca9cb57886d5b6, type: 2}
+    - Key:
+        value: SwordShield.Art.Echo
+      Value: {fileID: 11400000, guid: d48f6f7a4d034b6597cf3ee3fb07f7c8, type: 2}
+    - Key:
+        value: SwordShield.Art.Judgment
+      Value: {fileID: 11400000, guid: af6d77b7b8254c60b23fa67ed4518b7b, type: 2}
+    - Key:
+        value: SwordShield.Art.Breach
+      Value: {fileID: 11400000, guid: 6a7e633cea404054b0b9bad77aa7d83b, type: 2}
+    - Key:
+        value: SwordShield.Art.Discus
+      Value: {fileID: 11400000, guid: 9299735625c844969fcf4d0f5b9bfb67, type: 2}
+    - Key:
+        value: SwordShield.Art.Reversal
+      Value: {fileID: 11400000, guid: 12dd6705d9e34b4daa453741abb92cac, type: 2}
     - Key:
         value: SwordShield.Ability
       Value: {fileID: 11400000, guid: 9d44da7755b1b0543a1d89e9a3f68a91, type: 2}

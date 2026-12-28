@@ -72,6 +72,7 @@ namespace UPlayGround.Components
 
         private UPlayGround.Animation.ActorAnimator _motionAnimator;
         private AttackData _attackData;
+        internal AttackData CurrentAttackData => _attackData;
         private AttackInfoBase _attackInfoBase;
         private IReadOnlyList<HitPhaseData> _hitPhases;
         private LayerMask _targetLayerMask = -1;

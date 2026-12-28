@@ -1,0 +1,855 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8020801c51a4a5aa58d9cf7f5c10101, type: 3}
+  m_Name: CharacterSkillTree_Yawol
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
+  characterType: 23
+  skillTreeVersion: 3
+  skillReplacements:
+  - previous: Player.GreatSword.Ultimate
+    current: Player.GreatSword.FinalArt
+  - previous: Player.GreatSword.Ability
+    current: Player.GreatSword.Art.Plough
+  - previous: Player.GreatSword.Cross
+    current: Player.GreatSword.Art.Cross
+  - previous: Player.GreatSword.Fracture
+    current: Player.GreatSword.Art.Fracture
+  - previous: Player.GreatSword.Moon
+    current: Player.GreatSword.Art.Moon
+  - previous: Player.GreatSword.Ruin
+    current: Player.GreatSword.Art.Ruin
+  nodeIdMigrations:
+  - fromVersion: 2
+    oldNodeId: Yawol.Survival.FeralStep
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yawol.Survival.Step
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yawol.Survival.CleanHunt
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yawol.Attack.Tempo
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yawol.Attack.Pressure
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yawol.Special.FeralImpact
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yawol.Special.BoneBreaker
+    newNodeId:
+    remainingRanksNodeId:
+  - fromVersion: 2
+    oldNodeId: Yawol.Special.HeavyInstinct
+    newNodeId:
+    remainingRanksNodeId:
+  initiallyUnlockedLightComboCount: 6
+  initiallyUnlockedHeavyComboCount: 2
+  nodes:
+  - nodeId: Yawol.Special.BeastCleave
+    displayNameKey: "돌파참"
+    categoryName: 기본 기술
+    descriptionKey: "칼을 끌며 달려 앞의 적을 한데 밀고 가서 벤다. 모으던 단을 잃지 않아 곧바로 이어 모을 수 있다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -315, y: 0}
+    effects:
+    - rid: 8000000000000001109
+  - nodeId: Yawol.Special.Roar
+    displayNameKey: "불굴의 포효"
+    categoryName: 기본 기술
+    descriptionKey: "소리쳐 적을 모두 불러들인다. 맞아 비틀거릴 때도 쓸 수 있다. 12초 동안 밀리지 않고, 벨 때마다 체력을 되찾는다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 525, y: 0}
+    effects:
+    - rid: 9182100000000000021
+  - nodeId: Yawol.Special.ApexPredator
+    displayNameKey: "천붕 대참"
+    categoryName: 기본 기술
+    descriptionKey: "게이지가 가득 차면 사용할 수 있다."
+    icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 0}
+    effects:
+    - rid: 8000000000000001113
+  - nodeId: Yawol.Attack.FourthFang
+    displayNameKey: "네 번째 송곳니"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 0}
+    effects:
+    - rid: 8000000000000001107
+  - nodeId: Yawol.Attack.SeventhFang
+    displayNameKey: "일곱 번째 송곳니"
+    categoryName: 기본 기술
+    descriptionKey: "처음부터 사용할 수 있다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 315, y: 0}
+    effects:
+    - rid: 8000000000000001108
+  - nodeId: Yawol.Survival.ChasingBreath
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 180}
+    effects:
+    - rid: 8000000000000001102
+  - nodeId: Yawol.Attack.PredatorsMight
+    displayNameKey: "공격 +0.02"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.02"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 180}
+    effects:
+    - rid: 8000000000000001105
+  - nodeId: Yawol.Attack.BloodScent
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Survival.ChasingBreath
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 360}
+    effects:
+    - rid: 8000000000000001106
+  - nodeId: Yawol.Survival.IronBody
+    displayNameKey: "최대 체력 +8"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +8"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Attack.PredatorsMight
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 360}
+    effects:
+    - rid: 8000000000000001101
+  - nodeId: Yawol.Special.MoonArt
+    displayNameKey: "달빛베기"
+    categoryName: 기술
+    descriptionKey: "둘레를 한 바퀴 쓸어 밀어내고, 올려 베며 달빛을 날린다. 맞은 적은 20초 동안 방어가 낮아진다."
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Attack.BloodScent
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 540}
+    effects:
+    - rid: 8804563990568239330
+  - nodeId: Yawol.Trait.Counter
+    displayNameKey: "틈새 베기"
+    categoryName: 전투 특성
+    descriptionKey: "정밀 회피 후 2초 안에 처음 쓰는 강공격의 브레이크 피해가 25% 증가한다."
+    icon: {fileID: 21300006, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Survival.IronBody
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 540}
+    effects:
+    - rid: 8700000000000000009
+  - nodeId: Yawol.Special.CrossArt
+    displayNameKey: "교차베기"
+    categoryName: 기술
+    descriptionKey: "맞으면서도 끝까지 두 번 벤다. 올려 베어 띄우고, 떨어지기 전에 내리꽂는다."
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Survival.IronBody
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 540}
+    effects:
+    - rid: 8804563990568239331
+  - nodeId: Yawol.Attack.Edge
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.MoonArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 720}
+    effects:
+    - rid: 8804563990568239328
+  - nodeId: Yawol.Survival.Poise
+    displayNameKey: "방어 +2%p"
+    categoryName: 능력치
+    descriptionKey: "방어 +2%p"
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Trait.Counter
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 720}
+    effects:
+    - rid: 8804563990568239323
+  - nodeId: Yawol.Trait.Breathe
+    displayNameKey: "숨 고르기"
+    categoryName: 전투 특성
+    descriptionKey: "스태미나가 30% 이하일 때 기본 공격을 세 번 맞히면 스태미나를 15 회복한다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.CrossArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 720}
+    effects:
+    - rid: 8700000000000000013
+  - nodeId: Yawol.Survival.Recover
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 2
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Attack.Edge
+    - Yawol.Survival.Poise
+    - Yawol.Trait.Breathe
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 900}
+    effects:
+    - rid: 8804563990568239324
+  - nodeId: Yawol.Special.FractureArt
+    displayNameKey: "균열참"
+    categoryName: 기술
+    descriptionKey: "한 단이 찬 채로 모으기 시작한다. 놓으면 온몸으로 내리꽂아 땅을 가른다. 오래 모을수록 멀리 간다."
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Survival.Recover
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 1080}
+    effects:
+    - rid: 8804563990568239332
+  - nodeId: Yawol.Special.RuinArt
+    displayNameKey: "붕산참"
+    categoryName: 기술
+    descriptionKey: "높이 솟구쳐 내려찍는다. 힘을 모으다가 쓰면 모은 단을 모두 쏟아 훨씬 넓고 강해진다."
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Survival.Recover
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 1080}
+    effects:
+    - rid: 8804563990568239333
+  - nodeId: Yawol.Attack.Accuracy
+    displayNameKey: "치명타 확률 +2%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +2%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.FractureArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1260}
+    effects:
+    - rid: 8804563990568239326
+  - nodeId: Yawol.Trait.Break
+    displayNameKey: "무너진 균형"
+    categoryName: 전투 특성
+    descriptionKey: "직접 적을 브레이크 상태로 만들면 4초 동안 일반 기술의 피해가 10% 증가한다."
+    icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.FractureArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1260}
+    effects:
+    - rid: 8700000000000000018
+  - nodeId: Yawol.Survival.Resolve
+    displayNameKey: "최대 체력 +12"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +12"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 4
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.RuinArt
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1260}
+    effects:
+    - rid: 8804563990568239322
+  - nodeId: Yawol.Growth.AttackPower.16
+    displayNameKey: "공격 +0.03"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.03"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 4
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Attack.Accuracy
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1440}
+    effects:
+    - rid: 8700000000000000020
+  - nodeId: Yawol.Trait.Recover
+    displayNameKey: "다시 일어서기"
+    categoryName: 전투 특성
+    descriptionKey: "공격을 받아 체력이 30% 아래로 떨어지면 5초 동안 받는 피해가 15% 줄어든다."
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Trait.Break
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1440}
+    effects:
+    - rid: 8700000000000000021
+  - nodeId: Yawol.Growth.MaxStamina.18
+    displayNameKey: "최대 스태미나 +5"
+    categoryName: 능력치
+    descriptionKey: "최대 스태미나 +5"
+    icon: {fileID: 21300002, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Survival.Resolve
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1440}
+    effects:
+    - rid: 8700000000000000022
+  - nodeId: Yawol.Growth.CritRate.19
+    displayNameKey: "치명타 확률 +3%p"
+    categoryName: 능력치
+    descriptionKey: "치명타 확률 +3%p"
+    icon: {fileID: 21300010, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Growth.AttackPower.16
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1620}
+    effects:
+    - rid: 8700000000000000023
+  - nodeId: Yawol.Special.CrossArt.Damage
+    displayNameKey: "교차베기 강화"
+    categoryName: 기술 강화
+    descriptionKey: "교차베기 피해 +6%"
+    icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Trait.Recover
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yawol.Special.CrossArt
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1620}
+    effects:
+    - rid: 8700000000000000024
+  - nodeId: Yawol.Trait.Finish
+    displayNameKey: "끝까지 잇기"
+    categoryName: 전투 특성
+    descriptionKey: "약공격을 끝까지 이으면 대기 시간이 가장 많이 남은 일반 기술의 대기 시간이 1초 줄어든다."
+    icon: {fileID: 21300012, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Growth.MaxStamina.18
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1620}
+    effects:
+    - rid: 8700000000000000025
+  - nodeId: Yawol.Special.Mastery
+    displayNameKey: "달빛베기 숙련"
+    categoryName: 기술 강화
+    descriptionKey: "달빛베기 재사용 시간 -5%"
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Growth.CritRate.19
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yawol.Special.MoonArt
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1800}
+    effects:
+    - rid: 8804563990568239334
+  - nodeId: Yawol.Special.FractureArt.Break
+    displayNameKey: "균열참 강화"
+    categoryName: 기술 강화
+    descriptionKey: "균열참 브레이크 피해 +8%"
+    icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.CrossArt.Damage
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yawol.Special.FractureArt
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1800}
+    effects:
+    - rid: 8700000000000000027
+  - nodeId: Yawol.Trait.Guard
+    displayNameKey: "막아낸 기세"
+    categoryName: 전투 특성
+    descriptionKey: "가드에 성공하면 다음 일반 기술의 소모량이 20% 줄어든다."
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 5
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Trait.Finish
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1800}
+    effects:
+    - rid: 8700000000000000028
+  - nodeId: Yawol.Special.RuinArt.Damage
+    displayNameKey: "붕산참 강화"
+    categoryName: 기술 강화
+    descriptionKey: "붕산참 피해 +6%"
+    icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
+    cost: 6
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.Mastery
+    anyParent: 0
+    additionalRequiredNodeIds:
+    - Yawol.Special.RuinArt
+    requiredLevel: 0
+    layoutPosition: {x: -210, y: 1980}
+    effects:
+    - rid: 8700000000000000029
+  - nodeId: Yawol.Growth.Defense.26
+    displayNameKey: "방어 +2%p"
+    categoryName: 능력치
+    descriptionKey: "방어 +2%p"
+    icon: {fileID: 21300004, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 7
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.FractureArt.Break
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 1980}
+    effects:
+    - rid: 8700000000000000030
+  - nodeId: Yawol.Growth.AttackPower.27
+    displayNameKey: "공격 +0.04"
+    categoryName: 능력치
+    descriptionKey: "공격 +0.04"
+    icon: {fileID: 21300008, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 7
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Trait.Guard
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 210, y: 1980}
+    effects:
+    - rid: 8700000000000000031
+  - nodeId: Yawol.Growth.MaxHealth.28
+    displayNameKey: "최대 체력 +15"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +15"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 8
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Special.RuinArt.Damage
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: -105, y: 2160}
+    effects:
+    - rid: 8700000000000000032
+  - nodeId: Yawol.Special.MoonArt.Damage
+    displayNameKey: "달빛베기 강화"
+    categoryName: 기술 강화
+    descriptionKey: "달빛베기 피해 +8%"
+    icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
+    cost: 8
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Growth.Defense.26
+    - Yawol.Growth.AttackPower.27
+    anyParent: 1
+    additionalRequiredNodeIds:
+    - Yawol.Special.MoonArt
+    requiredLevel: 0
+    layoutPosition: {x: 105, y: 2160}
+    effects:
+    - rid: 8700000000000000033
+  - nodeId: Yawol.Growth.MaxHealth.30
+    displayNameKey: "최대 체력 +12"
+    categoryName: 능력치
+    descriptionKey: "최대 체력 +12"
+    icon: {fileID: 21300000, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 3
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds:
+    - Yawol.Growth.MaxHealth.28
+    - Yawol.Special.MoonArt.Damage
+    anyParent: 1
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 0, y: 2340}
+    effects:
+    - rid: 8700000000000000034
+  references:
+    version: 2
+    RefIds:
+    - rid: 8000000000000001109
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Plough
+        unlockedLabel: "돌파참"
+        grantedByDefault: 1
+    - rid: 8000000000000001113
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.FinalArt
+        unlockedLabel: "천붕 대참"
+        grantedByDefault: 1
+    - rid: 8000000000000001107
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Heavy.03
+        unlockedLabel: "네 번째 송곳니"
+        grantedByDefault: 1
+    - rid: 8000000000000001108
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Heavy.06
+        unlockedLabel: "일곱 번째 송곳니"
+        grantedByDefault: 1
+    - rid: 8000000000000001102
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 5
+    - rid: 8000000000000001105
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8000000000000001106
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8000000000000001101
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 8
+    - rid: 8804563990568239330
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Moon
+        unlockedLabel: "달빛베기"
+        grantedByDefault: 0
+    - rid: 8700000000000000009
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 0
+    - rid: 8804563990568239331
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Cross
+        unlockedLabel: "교차베기"
+        grantedByDefault: 0
+    - rid: 8804563990568239328
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.03
+    - rid: 8804563990568239323
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000013
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 2
+    - rid: 8804563990568239324
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 5
+    - rid: 8804563990568239332
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Fracture
+        unlockedLabel: "균열참"
+        grantedByDefault: 0
+    - rid: 8804563990568239333
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Ruin
+        unlockedLabel: "붕산참"
+        grantedByDefault: 0
+    - rid: 8804563990568239326
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000018
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 4
+    - rid: 8804563990568239322
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 8700000000000000020
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.03
+    - rid: 8700000000000000021
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 5
+    - rid: 8700000000000000022
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Resource.MaxStamina
+        operation: 0
+        valuePerRank: 5
+    - rid: 8700000000000000023
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.CritRate
+        operation: 0
+        valuePerRank: 0.03
+    - rid: 8700000000000000024
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Cross
+        kind: 0
+        operation: 1
+        valuePerRank: 0.06
+    - rid: 8700000000000000025
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 1
+    - rid: 8804563990568239334
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Moon
+        kind: 2
+        operation: 1
+        valuePerRank: -0.05
+    - rid: 8700000000000000027
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Fracture
+        kind: 1
+        operation: 1
+        valuePerRank: 0.08
+    - rid: 8700000000000000028
+      type: {class: GrowthTraitEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        trait: 3
+    - rid: 8700000000000000029
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Ruin
+        kind: 0
+        operation: 1
+        valuePerRank: 0.06
+    - rid: 8700000000000000030
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.Defense
+        operation: 0
+        valuePerRank: 0.02
+    - rid: 8700000000000000031
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Combat.AttackPower
+        operation: 0
+        valuePerRank: 0.04
+    - rid: 8700000000000000032
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 15
+    - rid: 8700000000000000033
+      type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Moon
+        kind: 0
+        operation: 1
+        valuePerRank: 0.08
+    - rid: 8700000000000000034
+      type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        attributeId: Vital.MaxHealth
+        operation: 0
+        valuePerRank: 12
+    - rid: 9182100000000000021
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.GreatSword.Art.Roar
+        unlockedLabel: "불굴의 포효"
+        grantedByDefault: 1

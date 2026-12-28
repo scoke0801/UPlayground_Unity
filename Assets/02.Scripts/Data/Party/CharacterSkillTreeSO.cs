@@ -301,6 +301,26 @@ namespace UPlayGround.Data.Party
         [Tooltip("저장된 노드 ID를 해석하는 스킬 트리 스키마 버전입니다. 노드 ID를 삭제하거나 의미를 바꿀 때 증가시킵니다.")]
         [Min(1)] public int skillTreeVersion = 1;
 
+        /// <summary>이 캐릭터가 저장한 이전 기술을 현재 등록 가능한 기술로 연결한다.</summary>
+        [Serializable]
+        public sealed class SkillReplacement
+        {
+            public string previous;
+            public string current;
+        }
+
+        public List<SkillReplacement> skillReplacements = new();
+
+        /// <summary>이미 이행한 ID와 미확인 ID는 그대로 보존한다.</summary>
+        public string ResolveSavedSkill(string id)
+        {
+            if (string.IsNullOrEmpty(id) || skillReplacements == null) return id;
+            foreach (var replacement in skillReplacements)
+                if (replacement != null && replacement.previous == id)
+                    return replacement.current;
+            return id;
+        }
+
         [Tooltip("이전 버전의 노드 ID를 현재 ID로 옮기는 순차 마이그레이션 규칙입니다.")]
         public List<SkillNodeIdMigration> nodeIdMigrations = new();
 

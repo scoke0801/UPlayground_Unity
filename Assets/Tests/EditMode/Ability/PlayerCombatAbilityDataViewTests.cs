@@ -5,6 +5,8 @@ using UPlayGround.Ability.UPlayGround;
 using UPlayGround.Data;
 using UPlayGround.Data.Ability;
 using UPlayGround.Data.Combat;
+using UPlayGround.Data.Event;
+using UPlayGround.Data.Projectile;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Gameplay.Ability;
 using UPlayGround.Animation;
@@ -15,6 +17,336 @@ namespace UPlayGround.Ability.Tests
     public sealed class PlayerCombatAbilityDataViewTests
     {
         private readonly List<Object> _objects = new();
+
+        [TestCase(0, 1.15f)]
+        [TestCase(1, .95f)]
+        [TestCase(2, .75f)]
+        [TestCase(3, .5f)]
+        public void 활은_연사로_단축된_시간에_완벽_회피의_당김_비율을_적용한다(int depth, float fill)
+        {
+            var definition = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Party.PlayerCharacterDefinitionSO>(
+                "Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Eunseol.asset");
+            var draw = PlayerCombatAbilityDataView.Build(definition.abilitySet).drawSettings;
+            var rules = definition.guardRules;
+            Assert.AreEqual(fill, rules.RemainingDrawTime(depth, false), .0001f);
+            float remaining = rules.RemainingDrawTime(depth, true);
+            Assert.AreEqual(fill * .55f, remaining, .0001f);
+            float offset = draw.readySeconds - remaining;
+            Assert.AreEqual(0, draw.SelectStage(offset + remaining - .08f, out bool weak));
+            Assert.IsFalse(weak);
+            Assert.AreEqual(1, draw.SelectStage(offset + remaining - .06f, out bool early));
+            Assert.IsTrue(early);
+            Assert.AreEqual(1, draw.SelectStage(offset + remaining + .21f, out bool late));
+            Assert.IsFalse(late);
+            Assert.AreEqual(.725f, draw.PartialDamage(.5f), .0001f);
+            Assert.AreEqual(2.6f, draw.fullHoldSeconds);
+            Assert.AreEqual(1.9f, draw.drawWalkSpeed);
+        }
+
+        [Test]
+        public void 난월은_회차에_따라_넓어지고_비행_중_감속하는_관통탄을_쓴다()
+        {
+            var ability = UnityEditor.AssetDatabase.LoadAssetAtPath<GameplayAbilitySO>(
+                "Assets/10.Datas/Ability/Player/Signature/GA_Spear_Moons.asset");
+            var payload = (UPlayGroundMotionAbilityPayloadSO)ability.variants[0].executionPayload;
+            var phase = payload.attackInfo.baseInfo.hitPhases[5];
+            var shot = phase.projectileDefinition;
+            var errors = new List<string>();
+            shot.CollectValidationErrors(errors);
+            Assert.IsEmpty(errors);
+            Assert.IsTrue(phase.weaponHit.pierce);
+            Assert.AreEqual(.62f, shot.lifetime);
+            Assert.AreEqual(.7f, shot.collisionRadius);
+            var motion = (LinearProjectileMotion)shot.motion;
+            var wave = shot.GetBehavior<ExpandingWaveProjectileBehavior>();
+            Assert.AreEqual(.6f, wave.initialAdvance);
+            Assert.AreEqual(15f, motion.speed);
+            Assert.AreEqual(.775f, motion.speedCurve.Evaluate(.5f), .0001f);
+            Assert.AreEqual(.55f, motion.speedCurve.Evaluate(1f), .0001f);
+            Assert.AreEqual(.72f, wave.Size(0, 0) * wave.halfWidthPerSize, .0001f);
+            Assert.AreEqual(2.8416f, wave.Size(1, 3) * wave.halfWidthPerSize, .0001f);
+        }
+
+        [TestCase("Moons", 2.3f, 2.10f, 4, 0)]
+        [TestCase("Star", 13f, 1.14f, 0, 3)]
+        public void 내려찍기는_도약_뒤에_한번만_발동하고_후속타는_별도_페이즈를_쓴다(
+            string key, float height, float contact, int swings, int waves)
+        {
+            const string dir = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Spear_";
+            var clip = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(dir + key + ".asset").motionSet.motions[0];
+            var hop = (WeaponTechniqueEvent)clip.events.Find(e => e is WeaponTechniqueEvent { technique: WeaponTechniqueEvent.Kind.Leap });
+            var slam = (WeaponTechniqueEvent)clip.events.Find(e => e is WeaponTechniqueEvent { technique: WeaponTechniqueEvent.Kind.Landing });
+            Assert.AreEqual(waves > 0, hop.frameLanding);
+            Assert.AreEqual(0, hop.LeapHeight(hop.startTime));
+            Assert.AreEqual(height, hop.LeapHeight(hop.peakAt));
+            Assert.AreEqual(height, hop.LeapHeight(hop.descendAt), .001f);
+            Assert.AreEqual(0, hop.LeapHeight(hop.endTime));
+            Assert.Less(hop.endTime, slam.startTime);
+            Assert.AreEqual(contact, clip.ClipStartTime + slam.startTime * clip.playbackSpeed, .0001f);
+            Assert.AreEqual(swings, clip.events.FindAll(e => e is BeginCollisionEvent).Count);
+            Assert.AreEqual(swings, slam.firstPhase);
+            Assert.AreEqual(waves, slam.aftershocks?.Length ?? 0);
+            var shots = new List<ProjectilePatternShot>();
+            foreach (var evt in clip.events)
+            {
+                if (evt is not SpawnProjectileEvent cast) continue;
+                Assert.AreEqual(slam.firstPhase + 1, cast.hitPhaseIndex);
+                Assert.AreEqual(shots.Count / 3, cast.volleyIndex);
+                Assert.IsFalse(cast.overrideDefinitionSpeed || cast.overrideDefinitionDuration);
+                Assert.IsNull(cast.projectilePrefab);
+                cast.spawnPattern.Build(Vector3.forward, shots);
+            }
+            Assert.AreEqual(swings * 3, shots.Count);
+            for (int i = 0; i < shots.Count; i += 3)
+            {
+                Assert.AreEqual(120, Vector3.Angle(shots[i].Direction, shots[i+1].Direction), .001f);
+                if (i > 0) Assert.AreEqual(.52f * Mathf.Rad2Deg, Vector3.Angle(shots[i].Direction, shots[i-3].Direction), .001f);
+            }
+        }
+
+        [Test]
+        public void 휘몰이는_세_바퀴_감아올린_뒤_한_번만_찍는다()
+        {
+            const string dir = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Spear_Whirl.asset";
+            var set = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(dir).motionSet;
+            Assert.AreEqual(4, set.motions.Count);
+            var stages = new List<WeaponTechniqueEvent.Kind>();
+            foreach (var clip in set.motions)
+            {
+                Assert.IsNotNull(clip.motionClip);
+                foreach (var evt in clip.events)
+                {
+                    Assert.IsFalse(evt is BeginCollisionEvent);
+                    if (evt is WeaponTechniqueEvent e) stages.Add(e.technique);
+                }
+            }
+            CollectionAssert.AreEqual(new[] { WeaponTechniqueEvent.Kind.Brace, WeaponTechniqueEvent.Kind.Orbit,
+                WeaponTechniqueEvent.Kind.Gather, WeaponTechniqueEvent.Kind.Smash }, stages);
+        }
+
+        [Test]
+        public void 섬광관통은_교차하는_여덟_구간과_마지막_자국의_별도_페이즈를_쓴다()
+        {
+            const string key = "Spear_Flash.asset";
+            const string motionDir = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/";
+            const string dir = "Assets/10.Datas/Ability/Player/Signature/GA_";
+            var set = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(motionDir + key).motionSet;
+            var skill = UnityEditor.AssetDatabase.LoadAssetAtPath<GameplayAbilitySO>(dir + key);
+            var attacks = ((UPlayGroundMotionAbilityPayloadSO)skill.variants[0].executionPayload).attackInfo;
+            Assert.AreEqual(8, set.motions.Count);
+            Assert.AreEqual(9, attacks.baseInfo.hitPhases.Count);
+            for (int i = 0; i < set.motions.Count; i++)
+            {
+                var events = set.motions[i].events;
+                var hit = (global::UPlayGround.Data.Event.BeginCollisionEvent)events.Find(e =>
+                    e is global::UPlayGround.Data.Event.BeginCollisionEvent);
+                Assert.AreEqual(i, hit.hitPhaseIndex);
+                Assert.IsTrue(hit.passThroughEnemyBodies);
+                Assert.AreEqual(i < 7 ? 17 : 36, attacks.baseInfo.hitPhases[i].damage);
+                Assert.IsTrue(attacks.baseInfo.hitPhases[i].weaponHit.wound);
+            }
+            Assert.AreEqual(76, attacks.baseInfo.hitPhases[8].damage);
+            Assert.IsFalse(attacks.baseInfo.hitPhases[8].weaponHit.wound);
+        }
+
+        [Test]
+        public void 한_프레임에_돌진을_건너뛰지_않고_보통_속도와_다른_이동을_유지한다()
+        {
+            var travel = new global::UPlayGround.Data.Event.AttackExcursionEvent
+            {
+                startTime = .1f, endTime = .25f, minimumSteps = 3
+            };
+            Assert.AreEqual(.15f, travel.LimitAdvance(0, .38f), .00001f);
+            Assert.AreEqual(.05f, travel.LimitAdvance(.12f, .3f), .00001f);
+            Assert.AreEqual(.01f, travel.LimitAdvance(.12f, .01f));
+            Assert.AreEqual(.3f, travel.LimitAdvance(.25f, .3f));
+            travel.minimumSteps = 0;
+            Assert.AreEqual(.38f, travel.LimitAdvance(0, .38f));
+        }
+
+        [TestCase(3, 1.7f, 24, 20, .46f)]
+        [TestCase(4, 1.7f, 31, 46, .46f)]
+        [TestCase(5, 2.2f, 44, 82, .13f)]
+        public void 관통은_이동과_같은_구간에만_적_몸을_통과하고_자국은_따로_터진다(
+            int index, float past, int direct, int burst, float delay)
+        {
+            const string motionDir = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/";
+            const string skillDir = "Assets/10.Datas/Ability/Player/Signature/GA_";
+            string name = $"Spear_Move_Heavy{index}.asset";
+            var motion = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(motionDir + name);
+            var events = motion.motionSet.motions[0].events;
+            var travel = (global::UPlayGround.Data.Event.AttackExcursionEvent)events.Find(e =>
+                e is global::UPlayGround.Data.Event.AttackExcursionEvent);
+            var hit = (global::UPlayGround.Data.Event.BeginCollisionEvent)events.Find(e =>
+                e is global::UPlayGround.Data.Event.BeginCollisionEvent);
+            Assert.IsTrue(hit.passThroughEnemyBodies);
+            Assert.AreEqual(travel.startTime, hit.startTime);
+            Assert.AreEqual(travel.endTime, hit.endTime);
+            Assert.AreEqual(past, travel.pastTarget);
+            var skill = UnityEditor.AssetDatabase.LoadAssetAtPath<GameplayAbilitySO>(skillDir + name);
+            var payload = (UPlayGroundMotionAbilityPayloadSO)skill.variants[0].executionPayload;
+            var phases = payload.attackInfo.baseInfo.hitPhases;
+            Assert.AreEqual(2, phases.Count);
+            Assert.IsTrue(phases[0].weaponHit.wound);
+            Assert.IsFalse(phases[1].weaponHit.wound);
+            Assert.AreEqual(delay, phases[0].weaponHit.ruptureDelay);
+            Assert.AreEqual(direct, phases[0].damage);
+            Assert.AreEqual(burst, phases[1].damage);
+        }
+
+        [TestCase("Bow_Meteor", .67f, 2.6f)]
+        [TestCase("Staff_Comet", .76f, 3f)]
+        public void 낙하_기술은_발사_직전_등록한_버튼의_해제를_기다린다(string key, float pose, float max)
+        {
+            const string motionDir = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/";
+            var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(motionDir + key + ".asset");
+            var clip = asset.motionSet.motions[0];
+            var hold = (global::UPlayGround.Data.Event.LoopEvent)clip.events.Find(e => e is global::UPlayGround.Data.Event.LoopEvent);
+            var field = (global::UPlayGround.Data.Event.WeaponTechniqueEvent)clip.events.Find(e => e is global::UPlayGround.Data.Event.WeaponTechniqueEvent);
+            Assert.IsTrue(hold.waitForSkillRelease);
+            Assert.AreEqual(pose, clip.ClipStartTime + hold.startTime * clip.playbackSpeed, .001f);
+            Assert.Less(hold.startTime, field.startTime);
+            Assert.AreEqual(max, field.aimSeconds);
+            Assert.AreEqual(11f, field.aimSpeed);
+            const string dir = "Assets/10.Datas/Ability/Player/Signature/GA_";
+            var skill = UnityEditor.AssetDatabase.LoadAssetAtPath<GameplayAbilitySO>(dir + key + ".asset");
+            var payload = (UPlayGroundMotionAbilityPayloadSO)skill.variants[0].executionPayload;
+            var phases = payload.attackInfo.baseInfo.hitPhases;
+            if (key == "Staff_Comet")
+            {
+                Assert.AreEqual(4, phases.Count);
+                for (int n = 0; n < 4; n++)
+                {
+                    Assert.AreEqual(165 + n * 105, phases[n].damage);
+                    Assert.AreEqual(22 + n * 11, phases[n].breakDamage);
+                    Assert.AreEqual(2.7f + n * .75f, field.radius + n * field.radiusPerCell, .001f);
+                }
+                return;
+            }
+            Assert.AreEqual(26, field.arrows);
+            Assert.AreEqual(1.15f, field.fieldRadius);
+            Assert.Less(field.fieldRadius, field.radius);
+            Assert.AreEqual(.85f, field.delay);
+            Assert.AreEqual(92, phases[0].damage);
+            Assert.AreEqual(24, phases[1].damage);
+        }
+
+        [TestCase("Woryeong"), TestCase("Yura")]
+        public void 송곳니_매달리기_세_번과_뛰어내리기는_연속_타격으로_분리한다(string member)
+        {
+            var definition = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Party.PlayerCharacterDefinitionSO>(
+                $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{member}.asset");
+            var steps = PlayerCombatAbilityDataView.Build(definition.abilitySet).fangFollowUp;
+            Assert.AreEqual(2, steps.Count);
+            Assert.AreEqual(3, steps[0].baseInfo.hitPhases.Count);
+            Assert.AreEqual(1, steps[1].baseInfo.hitPhases.Count);
+            Assert.AreNotEqual(steps[0].motionKey, steps[1].motionKey);
+            foreach (var stab in steps[0].baseInfo.hitPhases)
+            {
+                Assert.AreEqual(25, stab.damage);
+                Assert.AreEqual(1, stab.weaponHit.momentum);
+            }
+            Assert.AreEqual(40, steps[1].baseInfo.hitPhases[0].damage);
+        }
+
+        [TestCase("Bom", true), TestCase("Myomyo", true)]
+        [TestCase("YeonHoa", false), TestCase("H09", false)]
+        public void 지팡이_모은_탄은_전용_슬롯에서_완성과_조기_해제를_나눈다(string member, bool enabled)
+        {
+            var definition = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Party.PlayerCharacterDefinitionSO>(
+                $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{member}.asset");
+            var view = PlayerCombatAbilityDataView.Build(definition.abilitySet);
+            Assert.AreEqual(enabled, view.heldLight != null);
+            if (!enabled) return;
+            Assert.AreEqual(.2f, view.drawSettings.lightHoldSeconds);
+            Assert.AreEqual(.7f, view.drawSettings.lightFullSeconds);
+            var phases = view.heldLight.baseInfo.hitPhases;
+            Assert.AreEqual(2, phases.Count);
+            Assert.AreEqual(1, phases[0].weaponHit.stars);
+            Assert.AreEqual(0, phases[0].weaponHit.tally);
+            Assert.AreEqual(0, phases[1].weaponHit.stars);
+            Assert.AreEqual(1, phases[1].weaponHit.tally);
+        }
+
+        [TestCase("Cheongun"), TestCase("Raon"), TestCase("Arin")]
+        [TestCase("Eunseol"), TestCase("SeolA")]
+        [TestCase("Woryeong"), TestCase("Yura")]
+        [TestCase("Geumhwi"), TestCase("MyoRyeong")]
+        [TestCase("Seolhwa"), TestCase("Lili")]
+        [TestCase("Danhong"), TestCase("Reine")]
+        [TestCase("Bom"), TestCase("Myomyo")]
+        public void 출전_프리팹에서_상속한_동작과_기술_여섯_개의_키가_모두_열린다(string member)
+        {
+            var definition = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Party.PlayerCharacterDefinitionSO>(
+                $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{member}.asset");
+            var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(
+                $"Assets/03.Prefabs/Actor/Player/Models/PlayerModel_{member}.prefab");
+            Assert.IsNotNull(prefab, member);
+            var animator = prefab.GetComponentInChildren<PlayerActorAnimator>(true);
+            Assert.IsNotNull(animator, member);
+            var set = animator.PlayerMotionSet;
+            Assert.IsNotNull(set, member);
+            var view = PlayerCombatAbilityDataView.Build(definition.abilitySet);
+            void Check(MotionKey key)
+            {
+                Assert.IsTrue(key.IsValid, member);
+                var motion = set.GetAbilityMotionAsset(definition.defaultWeaponType, key);
+                Assert.IsNotNull(motion, $"{member} · {set.name} · {key}");
+                Assert.IsNotEmpty(motion.motionSet.motions, motion.name);
+            }
+
+            if (view.dodgeAttack != null) Check(view.dodgeAttack.motionKey);
+            if (view.shadowReturn != null) Check(view.shadowReturn.motionKey);
+            if (view.hurlFollowUp != null) Check(view.hurlFollowUp.motionKey);
+            if (view.heldLight != null) Check(view.heldLight.motionKey);
+            if (view.drawSettings?.stance != null) Check(view.chargeMotionKey);
+            foreach (var sequence in new[] { view.liteComboAttackList, view.heavyComboAttackList,
+                view.jumpAttackList, view.dashAttackList, view.empoweredLight, view.flurry, view.crossFinish, view.fangFollowUp, view.reversalFollowUp,
+                view.releaseAttacks })
+                foreach (var attack in sequence) Check(attack.motionKey);
+            for (int i = 0; i < 6; i++)
+            {
+                var skill = definition.abilitySet.GetPoolSkill(i);
+                Assert.IsNotNull(skill, member);
+                foreach (var variant in skill.variants)
+                {
+                    var payload = variant.executionPayload as UPlayGroundMotionAbilityPayloadSO;
+                    Assert.IsNotNull(payload, skill.abilityId);
+                    Check(payload.attackInfo.motionKey);
+                }
+            }
+        }
+
+        [TestCase("Cheongun")]
+        [TestCase("Arin")]
+        [TestCase("Raon")]
+        [TestCase("Mukhwa")]
+        public void 발도_입력_시간은_출전_정의에서_상속하며_묵화에_전파되지_않는다(string member)
+        {
+            var definition = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Party.PlayerCharacterDefinitionSO>(
+                $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{member}.asset");
+            var view = PlayerCombatAbilityDataView.Build(definition.abilitySet);
+            Assert.AreEqual(6, view.liteComboAbilities.Count);
+            Assert.AreEqual(member == "Mukhwa" ? 1 : 3, view.chargeStages.Count);
+            Assert.IsTrue(view.chargeMotionKey.IsValid);
+            if (member == "Mukhwa")
+            {
+                Assert.IsNull(view.drawSettings);
+                Assert.IsNull(definition.guardRules);
+                return;
+            }
+            Assert.IsNotNull(definition.guardRules);
+            Assert.NotNull(view.drawSettings.stance);
+            Assert.AreEqual(3, view.releaseAttacks.Count);
+            Assert.AreNotEqual(view.chargeMotionKey, view.releaseAttacks[0].motionKey);
+            Assert.AreNotEqual(view.releaseAttacks[0].motionKey, view.releaseAttacks[1].motionKey);
+            Assert.AreNotEqual(view.releaseAttacks[1].motionKey, view.releaseAttacks[2].motionKey);
+            Assert.AreEqual(0.18f, view.drawSettings.stanceSeconds);
+            Assert.AreEqual(0f, view.drawSettings.DrawProgress(0.17f));
+            Assert.Less(view.drawSettings.DrawProgress(0.449f), 1f);
+            Assert.AreEqual(1f, view.drawSettings.DrawProgress(0.45f));
+            Assert.AreEqual(1f, view.drawSettings.DrawProgress(5f));
+        }
 
         [Test]
         public void 카타나_난무는_입력기록이_비어도_반복하고_위치별로_마무리한다()

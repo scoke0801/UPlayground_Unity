@@ -12,6 +12,7 @@ namespace UPlayGround.Components
             _impactWindow = default;
             HasOpenedHitWindow = false;
             _comboSourceHasHit = false;
+            _playerActor.Techniques?.StartAttack();
             _playerActor.PlayerController?.BeginActionAlignment();
             UPlayGround.Combat.EncounterCompositionTelemetry.RecordAttack(_playerActor);
             OnAttackStarted?.Invoke(_currentAttackData);

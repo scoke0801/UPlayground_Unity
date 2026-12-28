@@ -17,6 +17,14 @@ namespace UPlayGround.MovementController
                    + normalizedUp * Vector3.Dot(authoritativeVelocity, normalizedUp);
         }
 
+        // 지상 돌진이 경사나 소품에 부딪혀 생긴 상향 속도만 버린다.
+        // KCC가 해결한 접지 위치와 수평 이동, 의도한 발사와 하강은 보존한다.
+        public static Vector3 LimitTravelAscent(Vector3 solved, Vector3 up, float requestedUp)
+        {
+            float extra = Vector3.Dot(solved, up) - Mathf.Max(0f, requestedUp);
+            return extra > 0 ? solved - up * extra : solved;
+        }
+
         public static Vector3 Planar(Vector3 velocity, Vector3 up)
         {
             Vector3 normalizedUp = up.sqrMagnitude > 0.0001f ? up.normalized : Vector3.up;

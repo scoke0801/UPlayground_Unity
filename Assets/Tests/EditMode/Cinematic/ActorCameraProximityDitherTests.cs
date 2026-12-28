@@ -1,5 +1,6 @@
 using System.Reflection;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UPlayGround.Components;
@@ -51,6 +52,53 @@ namespace UPlayGround.Cinematic.Tests
             Object.DestroyImmediate(_original);
             Object.DestroyImmediate(_runtime);
             Object.DestroyImmediate(_replacement);
+        }
+
+        [Test]
+        public void 제작_플레이어의_모든_메시가_카메라_내부에서_함께_숨고_복원된다()
+        {
+            const string runtime = "Assets/08.Models/Characters/Runtime/Player";
+            const string models = "Assets/03.Prefabs/Actor/Player/Models";
+            if (!AssetDatabase.IsValidFolder(runtime))
+                Assert.Ignore("로컬 캐릭터 원본이 없어 제작 모델 검사를 생략합니다.");
+
+            // 안구 이름이나 셰이더 종류에 의존하지 않고 실제 슬롯 조합을 그대로 검사한다.
+            // 프리팹의 물리·애니메이션 컴포넌트를 실행하지 않도록 재질만 옮긴다.
+            _actor.SetActive(false);
+            int count = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { runtime, models }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                string name = System.IO.Path.GetFileNameWithoutExtension(path);
+                if (!name.StartsWith("PlayerModel_", System.StringComparison.Ordinal))
+                    continue;
+                if (path.StartsWith(models + "/", System.StringComparison.Ordinal) &&
+                    !AssetDatabase.IsValidFolder(runtime + "/" + name.Substring("PlayerModel_".Length)))
+                    continue;
+
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                Assert.That(prefab, Is.Not.Null, path);
+                foreach (var source in prefab.GetComponentsInChildren<Renderer>(true))
+                {
+                    if (source is not MeshRenderer && source is not SkinnedMeshRenderer)
+                        continue;
+                    var probe = new GameObject(path + " → " + source.name);
+                    probe.transform.SetParent(_actor.transform, false);
+                    probe.AddComponent<MeshRenderer>().sharedMaterials = source.sharedMaterials;
+                    count++;
+                }
+            }
+            Assert.That(count, Is.Positive);
+            _dither.RefreshRenderers();
+            var apply = typeof(ActorCameraProximityDither).GetMethod("ApplyVisibility", PrivateInstance);
+            var renderers = _actor.GetComponentsInChildren<MeshRenderer>(true);
+            apply.Invoke(_dither, new object[] { 0f, true });
+            foreach (var renderer in renderers)
+                Assert.That(renderer.forceRenderingOff, Is.True, renderer.name);
+            apply.Invoke(_dither, new object[] { 1f, false });
+            foreach (var renderer in renderers)
+                Assert.That(renderer.forceRenderingOff, Is.False, renderer.name);
+            TestContext.WriteLine($"제작 모델 메시 {count}개 숨김과 복원 확인");
         }
 
         [Test]

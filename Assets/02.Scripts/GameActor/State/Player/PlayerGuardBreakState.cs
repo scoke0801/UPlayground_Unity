@@ -22,6 +22,7 @@ namespace UPlayGround.State
         // 모션 완료 이벤트가 끝내 오지 않을 때의 상한. 모션 총 길이에 얹는 여유분.
         private const float MOTION_TIMEOUT_MARGIN = 0.5f;
 
+        private float _recoverAt;
         private bool  _animFinished;
         private bool  _motionStarted;
         private float _motionTimeoutTime;
@@ -35,6 +36,8 @@ namespace UPlayGround.State
         public override void OnEnter(GameActorState fromState)
         {
             base.OnEnter(fromState);
+            float stagger = playerActor.GetCombat()?.DefenseController?.Rules?.staggerSeconds ?? 0f;
+            _recoverAt = stagger > 0f ? playerActor.ActorTime + stagger : -1f;
 
             _animFinished       = false;
             _motionStarted      = false;
@@ -63,7 +66,7 @@ namespace UPlayGround.State
                 _motionTimeoutTime = Time.time
                     + Mathf.Max(FALLBACK_STUN_DURATION, motionDuration + MOTION_TIMEOUT_MARGIN);
             }
-            else
+            else if (_recoverAt < 0f)
             {
                 // 애니메이션 자체가 없으면 폴백 타이머로 처리
                 controller.StartCoroutine(ReturnToIdleAfterDelay(FALLBACK_STUN_DURATION));
@@ -91,7 +94,7 @@ namespace UPlayGround.State
             // (모션 없이 폴백 타이머로 진입한 경우는 코루틴이 복귀를 담당하므로 제외)
             bool motionStalled = _motionStarted
                 && (!gameActor.Animator.IsPlayingMotionSet || Time.time >= _motionTimeoutTime);
-            if (_animFinished || motionStalled)
+            if (_recoverAt >= 0f ? playerActor.ActorTime >= _recoverAt : _animFinished || motionStalled)
             {
                 controller.TransitionToState(ActorStateId.Idle);
                 return;

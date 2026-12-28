@@ -147,8 +147,15 @@ namespace UPlayGround
             ApplyDefinitionData(Definition);
         }
 
+        private float _guardOpenedUntil;
+
+        // 비활성화했다 다시 쓰는 같은 오브젝트에 이전 전투의 지연 타격이 따라붙지 않도록 한다.
+        internal uint ActivationId { get; private set; }
+
         private void OnEnable()
         {
+            ActivationId++;
+            _guardOpenedUntil = 0;
             ClearPetDistraction();
             // 비활성 자식은 활성화되는 시점에 Awake 캐시가 완성된다.
             // 부모 그룹의 Start 수집이 먼저 실행됐더라도 여기서 바인딩을 재시도한다.
@@ -250,7 +257,7 @@ namespace UPlayGround
 
         internal MonsterDefenseQuery BuildCombatDefenseQuery()
             => new MonsterDefenseQuery(
-                _combat != null && _combat.IsGuarding && MovementController.CurrentState is EnemyGuardState,
+                ActorTime >= _guardOpenedUntil && _combat != null && _combat.IsGuarding && MovementController.CurrentState is EnemyGuardState,
                 CanTakeDamage(),
                 transform.forward,
                 Definition != null ? Definition.EffectiveCombatDefensePolicy : null);
@@ -268,6 +275,8 @@ namespace UPlayGround
                 return combatResult;
             }
 
+            if (request.WeaponHit.openGuardSeconds > 0 && combatResult.DamageApplied)
+                _guardOpenedUntil = ActorTime + request.WeaponHit.openGuardSeconds;
             bool isGuardBroken = combatResult.DefenseOutcome == DefenseOutcome.GuardBreak;
             DamageResult damageResult = combatResult.Damage;
             float finalDamage = combatResult.FinalDamage;
@@ -337,7 +346,7 @@ namespace UPlayGround
             }
 
             _detection?.RegisterDamageThreat(
-                appliedCombatResult.Hit.Attacker?.transform,
+                appliedCombatResult.Attacker != null ? appliedCombatResult.Attacker.transform : null,
                 finalDamage);
 
             // 순간 GameplayEvent는 현재 상태와 무관하게 매 피격마다 발급한다.
@@ -1089,7 +1098,7 @@ namespace UPlayGround
             if (hit.ReactionType != AttackReactionType.Airborne)
                 return false;
 
-            if (hit.AirborneForce >= MinAirborneStateForce)
+            if (hit.AirborneForce >= MinAirborneStateForce || (hit.WeaponHit.launch && hit.AirborneForce > 0))
                 return true;
 
             return false;
@@ -1840,6 +1849,25 @@ namespace UPlayGround
             // 패리 스턴은 reactionDuration 미지정(=기본 2.5초) 외 EnemyStunState가 읽는 필드가 없으므로
             // 기본 HitContext 생성자와 동작이 동일하다(합성 AttackData 불필요).
             MovementController.TransitionToState(new EnemyStunState(MovementController));
+        }
+
+        /// <summary>보스의 브레이크 보상과 현재 공격의 중단 가능 여부를 따로 처리한다.</summary>
+        internal void ReceiveBossParry(PlayerActor defender, PlayerGuardRulesSO rules)
+        {
+            if (_isDead) return;
+            bool exposed = _breakGauge != null && _breakGauge.IsExposed;
+            _breakGauge?.ApplyParryFraction(rules.bossBreakFraction, defender);
+
+            var state = MovementController?.CurrentState;
+            if (state?.StateId != ActorStateId.Attack) return;
+            bool brokenNow = !exposed && _breakGauge != null && _breakGauge.IsExposed;
+            if (!brokenNow && (state.IgnoresPoiseDamage || ActiveDefiance != null
+                || _poiseStat?.IsHyperArmorActive == true || Animator == null
+                || !Animator.HasMotion(UPlayGround.Data.Actor.Animation.MotionTags.Stun, true)))
+                return;
+
+            AIController?.OnParried();
+            MovementController.TransitionToState(new EnemyStunState(MovementController, rules.bossStaggerSeconds));
         }
 
         private void ResetHealthFromStats()

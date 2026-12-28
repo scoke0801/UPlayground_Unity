@@ -49,6 +49,17 @@ namespace UPlayGround.Components
         private WeaponType _mainWeaponType = WeaponType.NoWeapon;
         
         private ParentConstraint _subWeaponConstraint = null;
+        // 검과 방패가 하나의 장비일 때도 모델의 왼손 소켓은 따로 움직인다.
+        internal ParentConstraint ShieldConstraint
+        {
+            get
+            {
+                var left = _subWeaponConstraint != null ? _subWeaponConstraint :
+                    WeaponAttachmentResolver.Resolve(EquipPosition.LeftHand, _mainWeaponType, transform,
+                        _weaponRoot, _weaponConstraints, _weaponSocketBindings, _weaponDefinitions, this, false);
+                return left != _mainWeaponConstraint ? left : null;
+            }
+        }
         private ParentConstraint _mainWeaponConstraint = null;
         private bool? _requestedMainWeaponDrawn = null;
         private bool? _requestedSubWeaponDrawn = null;

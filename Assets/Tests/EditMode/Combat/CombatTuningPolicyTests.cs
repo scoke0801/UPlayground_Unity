@@ -10,6 +10,40 @@ namespace UPlayGround.Combat.Tests
 {
     public sealed class CombatTuningPolicyTests
     {
+        [TestCase(-0.081f, false)]
+        [TestCase(-0.08f, true)]
+        [TestCase(0f, true)]
+        [TestCase(0.14f, true)]
+        [TestCase(0.141f, false)]
+        public void 관통의_연계는_돌진을_마친_순간의_앞뒤_경계를_포함한다(float time, bool reward)
+        {
+            var rules = ScriptableObject.CreateInstance<PlayerGuardRulesSO>();
+            try
+            {
+                rules.snapEarly = 0.08f;
+                rules.snapLate = 0.14f;
+                Assert.AreEqual(reward, rules.IsThrustBeat(time));
+            }
+            finally { Object.DestroyImmediate(rules); }
+        }
+
+        [TestCase(0f, DefenseOutcome.PerfectGuard, 0f)]
+        [TestCase(7f, DefenseOutcome.PerfectGuard, 7f)]
+        [TestCase(12f, DefenseOutcome.Ward, 12f)]
+        [TestCase(16f, DefenseOutcome.Ward, 12f)]
+        public void 나눔의_방벽에_전부_막히면_저스트와_투사체_반사_보상은_없다(
+            float capacity, DefenseOutcome expected, float absorbed)
+        {
+            var guard = new DefenseResult(DefenseOutcome.PerfectGuard, false, ProjectileDefenseSource.Guard, 77);
+            var result = guard.WithWard(12f, capacity);
+            Assert.AreEqual(expected, result.Outcome);
+            Assert.AreEqual(absorbed, result.WardAbsorbed);
+            Assert.AreEqual(expected == DefenseOutcome.Ward ? 0UL : 77UL, result.DefenseActionId);
+            Assert.AreEqual(expected == DefenseOutcome.Ward ? ProjectileDefenseSource.None : ProjectileDefenseSource.Guard,
+                result.ProjectileSource);
+            Assert.IsFalse(result.ShouldApplyDamage);
+        }
+
         [Test]
         public void 동료는_스킬_다음에_기본_연계를_시도하고_브레이크에는_즉시_응답한다()
         {
@@ -210,6 +244,164 @@ namespace UPlayGround.Combat.Tests
         }
 
         private CombatDefensePolicySO _policy;
+
+        [Test]
+        public void 받아친_브레이크는_저항과_무관하게_최대치의_십이_퍼센트다()
+        {
+            var data = ScriptableObject.CreateInstance<UPlayGround.Data.Enemy.MonsterBreakGaugeSO>();
+            var root = new GameObject();
+            try
+            {
+                data.breakResist = 0.5f;
+                data.maxGauge = 200f;
+                var gauge = root.AddComponent<MonsterBreakGauge>();
+                gauge.Init(data);
+                Assert.AreEqual(24f, gauge.ApplyParryFraction(0.12f, null), 0.001f);
+                Assert.AreEqual(0.88f, gauge.GaugePercent, 0.001f);
+                Assert.AreEqual(12f, gauge.ApplyBreakDamage(24f, null), 0.001f);
+            }
+            finally
+            {
+                Object.DestroyImmediate(root);
+                Object.DestroyImmediate(data);
+            }
+        }
+
+        [TestCase(108f, true)]
+        [TestCase(110f, false)]
+        [TestCase(180f, false)]
+        public void 일반_가드의_좌우_범위와_잔여_피해(float degrees, bool blocked)
+        {
+            var rules = ScriptableObject.CreateInstance<PlayerGuardRulesSO>();
+            try
+            {
+                rules.halfAngleRadians = 1.9f;
+                rules.chip = 0.18f;
+                foreach (int sign in new[] { -1, 1 })
+                {
+                    var attack = new AttackData
+                    {
+                        defenseType = AttackDefenseType.Parryable,
+                        attackDirection = Quaternion.Euler(0, degrees * sign, 0) * Vector3.back
+                    };
+                    var query = new PlayerDefenseQuery(true, true, true, true, true, false, false,
+                        true, false, true, policy: _policy, forward: Vector3.forward, rules: rules);
+                    var hit = HitContext.Create(HitRequest.FromAttackData(attack), null);
+                    var result = DefenseResolver.ResolvePlayerDefense(query, hit);
+                    Assert.That(result.Outcome, Is.EqualTo(blocked ? DefenseOutcome.Block : DefenseOutcome.None));
+                    Assert.IsTrue(result.ShouldApplyDamage);
+                    Assert.AreEqual(DefenseOutcome.UnblockableHit,
+                        ResolveDefense(query, AttackDefenseType.Unblockable).Outcome);
+                }
+            }
+            finally { Object.DestroyImmediate(rules); }
+        }
+
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 쌍검_난무는_재생횟수와_무관하게_반초마다_한칸을_소모한다(int fps)
+        {
+            var rules = UnityEditor.AssetDatabase.LoadAssetAtPath<PlayerGuardRulesSO>(
+                "Assets/10.Datas/Combat/PlayerGuard_Dual.asset");
+            Assert.IsNotNull(rules);
+            float spent = 0f, left = 3f;
+            for (int i = 1; i <= fps * 2; i++)
+            {
+                left = rules.BurnMomentum(left, 1f / fps, ref spent);
+                float elapsed = (float)i / fps;
+                Assert.That(left, Is.EqualTo(Mathf.Max(0, 3f - elapsed * 2f)).Within(0.0001f));
+                int expected = i * 10 < fps * 3 ? 0 : i * 10 < fps * 8 ? 1 : i * 10 < fps * 13 ? 2 : 3;
+                Assert.AreEqual(expected, rules.CrossTier(spent), $"유지 {elapsed}초");
+                Assert.That(rules.FlurrySpeed(spent), Is.EqualTo(i * 2 < fps ? 1f : i < fps ? 1.09f : 1.18f).Within(0.0001f));
+            }
+            Assert.That(spent, Is.EqualTo(3f).Within(0.0001f));
+        }
+
+        [Test]
+        public void 강공격_유지와_모으기_진입을_구분하고_입력_초기화로_둘_다_해제한다()
+        {
+            var inputs = new MovementController.PlayerCharacterInputs { HeavyHeld = true };
+            inputs.ClearInputConditions();
+            Assert.IsTrue(inputs.HeavyHeld);
+            Assert.IsFalse(inputs.ChargeAttackHeld);
+            inputs.ChargeAttackHeld = true;
+            inputs.ClearAll();
+            Assert.IsFalse(inputs.HeavyHeld);
+            Assert.IsFalse(inputs.ChargeAttackHeld);
+        }
+
+        [Test]
+        public void 난무는_보유량을_넘겨_태우지_않고_빈_기세로는_기본_교차베기를_쓴다()
+        {
+            var rules = UnityEditor.AssetDatabase.LoadAssetAtPath<PlayerGuardRulesSO>(
+                "Assets/10.Datas/Combat/PlayerGuard_Dual.asset");
+            Assert.IsNotNull(rules);
+            float spent = 0;
+            Assert.AreEqual(0, rules.BurnMomentum(0, 1f, ref spent));
+            Assert.AreEqual(0, rules.CrossTier(spent));
+            Assert.AreEqual(0, rules.BurnMomentum(1.4f, 2f, ref spent));
+            Assert.AreEqual(1.4f, spent);
+            Assert.AreEqual(1, rules.CrossTier(spent));
+        }
+
+        [Test]
+        public void 쌍검은_일반_방어만_누적하고_교대하면_초기화한다()
+        {
+            var rules = ScriptableObject.CreateInstance<PlayerGuardRulesSO>();
+            try
+            {
+                rules.repeatWindow = 1.5f;
+                var defense = new PlayerDefenseController(null, 3, 3f, 1f, 1f, 1f, 1f, 0.3f, 0.25f);
+                defense.BindRules(rules);
+                defense.BeginGuard();
+                defense.CommitGuardOutcome(DefenseOutcome.PerfectGuard);
+                Assert.AreEqual(DefenseOutcome.Block, defense.PreviewGuardOutcome(false));
+                defense.CommitGuardOutcome(DefenseOutcome.Block);
+                defense.EndGuard();
+                defense.BeginGuard();
+                Assert.AreEqual(DefenseOutcome.PerfectGuard, defense.PreviewGuardOutcome(true));
+                Assert.AreEqual(DefenseOutcome.GuardBreak, defense.PreviewGuardOutcome(false));
+                defense.BindRules(rules);
+                Assert.AreEqual(DefenseOutcome.Block, defense.PreviewGuardOutcome(false));
+            }
+            finally { Object.DestroyImmediate(rules); }
+        }
+
+        [Test]
+        public void 방패는_여섯번째까지_방어하고_다시_들기를_제한한다()
+        {
+            var rules = ScriptableObject.CreateInstance<PlayerGuardRulesSO>();
+            try
+            {
+                rules.halfAngleRadians = Mathf.PI / 2;
+                rules.blockLimit = 6;
+                rules.perfectRearm = 0.25f;
+                rules.perfectWindow = 0.2f;
+                rules.lowerReset = 0.8f;
+                rules.maxPower = 3;
+                rules.perfectPower = 2;
+                rules.blockPower = 1;
+                var defense = new PlayerDefenseController(null, 3, 3f, 1f, 1f, 1f, 1f, 0.3f, 0.25f);
+                defense.BindRules(rules);
+                defense.BeginGuard();
+                Assert.AreEqual(0.2f, defense.PerfectGuardWindowDuration);
+                defense.CommitGuardOutcome(DefenseOutcome.PerfectGuard);
+                Assert.AreEqual(2, defense.ShieldPower);
+                defense.EndGuard();
+                defense.BeginGuard();
+                Assert.AreEqual(0f, defense.PerfectGuardWindowDuration);
+                for (int i = 1; i < 6; i++)
+                {
+                    Assert.IsTrue(defense.CanGuard());
+                    Assert.AreEqual(DefenseOutcome.Block, defense.PreviewGuardOutcome(false));
+                    defense.CommitGuardOutcome(DefenseOutcome.Block);
+                }
+                Assert.AreEqual(3, defense.ShieldPower);
+                Assert.IsFalse(defense.CanGuard());
+            }
+            finally { Object.DestroyImmediate(rules); }
+        }
 
         [Test]
         public void 반사피해는_발사공격력을_고정하고_현재_대상방어를_사용한다()

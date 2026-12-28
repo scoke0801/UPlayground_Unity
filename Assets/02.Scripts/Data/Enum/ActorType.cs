@@ -1,4 +1,4 @@
-﻿namespace UPlayGround.Data.EnumType
+namespace UPlayGround.Data.EnumType
 {
     [System.Flags]
     public enum ActorType
@@ -47,6 +47,8 @@
         Yeohwa = 19,
         Bom = 20,
         Eunseol = 21,
+        Seolhwa = 22,
+        Yawol = 23,
     }
 
     /// <summary>세이브에 기록된 캐릭터 이름을 현재 enum 값으로 복원한다.</summary>

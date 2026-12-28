@@ -87,7 +87,8 @@ MonoBehaviour:
   _legacyCombatOffset: {x: 0.15, y: 1.35, z: 0}
   offsetSmoothTime: 0.3
   defaultDistance: 5
-  minDistance: 0.45
+  minDistance: 0.85
+  playerFadeStartDistance: 0.35
   maxDistance: 8.5
   rotationSpeed: 20
   minVerticalAngle: -30
@@ -95,6 +96,8 @@ MonoBehaviour:
   gamepadYawSpeed: 220
   gamepadPitchSpeed: 140
   zoomSpeed: 0.5
+  closeZoomStartDistance: 1.5
+  closeZoomFovReduction: 13
   positionSmoothTime: 0.1
   rotationSmoothTime: 0.1
   collisionOffset: 0.15

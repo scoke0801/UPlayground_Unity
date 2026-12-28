@@ -14,6 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Party.CharacterSkillTreeSO
   characterType: 9
   skillTreeVersion: 3
+  skillReplacements:
+  - previous: Player.SwordShield.Ultimate
+    current: Player.SwordShield.FinalArt
+  - previous: Player.SwordShield.Ability
+    current: Player.SwordShield.Art.Reversal
+  - previous: Player.SwordShield.Reversal
+    current: Player.SwordShield.Art.Echo
+  - previous: Player.SwordShield.Chain
+    current: Player.SwordShield.Art.Discus
+  - previous: Player.SwordShield.Breach
+    current: Player.SwordShield.Art.Breach
+  - previous: Player.SwordShield.Judgment
+    current: Player.SwordShield.Art.Judgment
   nodeIdMigrations:
   - fromVersion: 2
     oldNodeId: Siuha.Survival.Step
@@ -51,9 +64,9 @@ MonoBehaviour:
   initiallyUnlockedHeavyComboCount: 2
   nodes:
   - nodeId: Siuha.Special.AegisStrike
-    displayNameKey: "방패 치기"
+    displayNameKey: "되치기"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "적을 받아 등 뒤로 넘겨 찍는다. 큰 적은 옆을 파고든다. 직전에 받으면 땅이 갈라진다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -65,8 +78,23 @@ MonoBehaviour:
     layoutPosition: {x: -315, y: 0}
     effects:
     - rid: 8000000000000000910
+  - nodeId: MyoRyeong.Special.Cover
+    displayNameKey: "나눔의 방벽"
+    categoryName: 기본 기술
+    descriptionKey: "모은 힘으로 6초간 동료와 나를 지킨다. 다시 누르면 내 방벽만 앞으로 쏜다."
+    icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
+    cost: 1
+    maxRank: 1
+    legacyRankLimit: 0
+    requiredNodeIds: []
+    anyParent: 0
+    additionalRequiredNodeIds: []
+    requiredLevel: 0
+    layoutPosition: {x: 525, y: 0}
+    effects:
+    - rid: 9182100000000000021
   - nodeId: Siuha.Special.LastBastion
-    displayNameKey: "최후의 성채"
+    displayNameKey: "최후의 보루"
     categoryName: 기본 기술
     descriptionKey: "게이지가 가득 차면 사용할 수 있다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
@@ -175,7 +203,7 @@ MonoBehaviour:
   - nodeId: Siuha.Special.BreachArt
     displayNameKey: "방벽 깨기"
     categoryName: 기술
-    descriptionKey: "빈틈을 파고들어 적을 빠르게 무력화한다."
+    descriptionKey: "적을 밀쳐 방패를 연다. 약공격으로 쫓아 올릴 수 있다."
     icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 2
     maxRank: 1
@@ -207,7 +235,7 @@ MonoBehaviour:
   - nodeId: Siuha.Special.ChainArt
     displayNameKey: "연격"
     categoryName: 기술
-    descriptionKey: "검을 두 번 연달아 휘두른다."
+    descriptionKey: "방패를 던진 뒤 약공격으로 파고들어 찌른다. 기다렸다 금빛에 강공격을 누르면 다시 던진다."
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 2
     maxRank: 1
@@ -287,9 +315,9 @@ MonoBehaviour:
     effects:
     - rid: 8804563990568239351
   - nodeId: Siuha.Special.ReversalArt
-    displayNameKey: "되치기"
+    displayNameKey: "방패 울림"
     categoryName: 기술
-    descriptionKey: "가까이 붙은 적을 한 번에 강하게 친다."
+    descriptionKey: "4초 동안 적을 불러들인다. 막을 때마다 충격을 돌려준다."
     icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 3
     maxRank: 1
@@ -305,7 +333,7 @@ MonoBehaviour:
   - nodeId: Siuha.Special.JudgmentArt
     displayNameKey: "심판의 검"
     categoryName: 기술
-    descriptionKey: "한 번의 베기에 힘을 모아 큰 피해를 준다."
+    descriptionKey: "뛰어올라 내려찍는다. 쓴 힘 한 칸마다 빛의 검이 한 자루씩 더 꽂힌다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
@@ -620,14 +648,14 @@ MonoBehaviour:
     - rid: 8000000000000000910
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Ability
-        unlockedLabel: "방패 치기"
+        abilityId: Player.SwordShield.Art.Reversal
+        unlockedLabel: "되치기"
         grantedByDefault: 1
     - rid: 8000000000000000913
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Ultimate
-        unlockedLabel: "최후의 성채"
+        abilityId: Player.SwordShield.FinalArt
+        unlockedLabel: "최후의 보루"
         grantedByDefault: 1
     - rid: 8000000000000000907
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
@@ -668,7 +696,7 @@ MonoBehaviour:
     - rid: 8804563990568239357
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Breach
+        abilityId: Player.SwordShield.Art.Breach
         unlockedLabel: "방벽 깨기"
         grantedByDefault: 0
     - rid: 8700000000000000009
@@ -678,7 +706,7 @@ MonoBehaviour:
     - rid: 8804563990568239358
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Chain
+        abilityId: Player.SwordShield.Art.Discus
         unlockedLabel: "연격"
         grantedByDefault: 0
     - rid: 8000000000000000906
@@ -706,13 +734,13 @@ MonoBehaviour:
     - rid: 8804563990568239356
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Reversal
-        unlockedLabel: "되치기"
+        abilityId: Player.SwordShield.Art.Echo
+        unlockedLabel: "방패 울림"
         grantedByDefault: 0
     - rid: 8804563990568239359
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Judgment
+        abilityId: Player.SwordShield.Art.Judgment
         unlockedLabel: "심판의 검"
         grantedByDefault: 0
     - rid: 8700000000000000017
@@ -756,7 +784,7 @@ MonoBehaviour:
     - rid: 8700000000000000024
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Breach
+        abilityId: Player.SwordShield.Art.Breach
         kind: 1
         operation: 1
         valuePerRank: 0.08
@@ -767,14 +795,14 @@ MonoBehaviour:
     - rid: 8700000000000000026
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Chain
+        abilityId: Player.SwordShield.Art.Discus
         kind: 2
         operation: 1
         valuePerRank: -0.05
     - rid: 8700000000000000027
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Reversal
+        abilityId: Player.SwordShield.Art.Echo
         kind: 1
         operation: 1
         valuePerRank: 0.08
@@ -785,7 +813,7 @@ MonoBehaviour:
     - rid: 8700000000000000029
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Judgment
+        abilityId: Player.SwordShield.Art.Judgment
         kind: 0
         operation: 1
         valuePerRank: 0.06
@@ -810,7 +838,7 @@ MonoBehaviour:
     - rid: 8700000000000000033
       type: {class: AbilityScalarEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.SwordShield.Chain
+        abilityId: Player.SwordShield.Art.Discus
         kind: 0
         operation: 1
         valuePerRank: 0.08
@@ -820,3 +848,9 @@ MonoBehaviour:
         attributeId: Vital.MaxHealth
         operation: 0
         valuePerRank: 15
+    - rid: 9182100000000000021
+      type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
+      data:
+        abilityId: Player.SwordShield.Art.Cover
+        unlockedLabel: "나눔의 방벽"
+        grantedByDefault: 1

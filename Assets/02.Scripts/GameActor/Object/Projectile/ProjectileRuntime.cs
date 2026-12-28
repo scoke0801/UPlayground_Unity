@@ -50,6 +50,11 @@ namespace UPlayGround
         private Vector3 _logicalPosition;
         private Vector3 _barrelOffset;
         private Vector3 _initialScale;
+        private ExpandingWaveProjectileBehavior _wave;
+        private ParticleSystemScalingMode[] _waveScaling;
+        private Vector3 _waveExtents;
+        private Quaternion _waveRotation;
+        private float _advance;
         private Quaternion _initialRotation;
         private float _elapsed;
         private float _speed;
@@ -61,6 +66,7 @@ namespace UPlayGround
         private int _bounceCount;
         private bool _active;
         private bool _hitscanCommitted;
+        private int _pulse;
         private bool _attached;
         private bool _returning;
         private bool _movementInterrupted;
@@ -80,6 +86,7 @@ namespace UPlayGround
         private float _tickStartTime;
         private float _contactTime;
         private GameActor _originalOwner;
+        private WeaponTechniqueState _caster;
         private uint _deliveredContactId;
         private Vector3 _originalAimPoint;
         private Transform _originalAimTransform;
@@ -136,6 +143,7 @@ namespace UPlayGround
             _attackData = PlayerAttackController.Copy(attackData) ?? new AttackData { damage = request.legacyDamage };
             _owner = request.owner != null ? request.owner.GetComponent<GameActor>() : null;
             _originalOwner = _owner;
+            _caster = _owner != null ? _owner.Techniques : null;
             _originalAimTransform = _owner != null ? _owner.transform : null;
             _originalAimPoint = Vector3.zero;
             if (_owner != null && _owner.TryGetComponent(out CapsuleCollider ownerCapsule))
@@ -152,6 +160,14 @@ namespace UPlayGround
             _direction = request.direction.sqrMagnitude > 0.0001f
                 ? request.direction.normalized
                 : Vector3.forward;
+            _wave = definition.GetBehavior<ExpandingWaveProjectileBehavior>();
+            _advance = _wave?.initialAdvance ?? 0f;
+            if (_wave != null)
+            {
+                var planar = Vector3.ProjectOnPlane(_direction, Vector3.up);
+                _direction = planar.sqrMagnitude > .0001f ? planar.normalized : Vector3.forward;
+                _waveRotation = Quaternion.LookRotation(_direction);
+            }
             _logicalPosition = request.barrelBlendTime > 0f ? request.logicalOrigin : request.origin;
             _barrelOffset = request.origin - _logicalPosition;
             _previousPosition = _logicalPosition;
@@ -165,6 +181,7 @@ namespace UPlayGround
             _pierceCount = 0;
             _bounceCount = 0;
             _hitscanCommitted = false;
+            _pulse = 0;
             _attached = false;
             _returning = false;
             _impactFeedbackApplied = false;
@@ -183,6 +200,18 @@ namespace UPlayGround
             transform.SetParent(null, true);
             transform.SetPositionAndRotation(request.origin, definition.keepWorldOrientation ? _initialRotation : Quaternion.LookRotation(_direction));
             transform.localScale = _initialScale;
+            if (_wave != null)
+            {
+                // 구매본의 자식 파티클이 루트의 크기를 함께 따르게 하고, 풀 반환 시 원상복구한다.
+                _waveScaling ??= new ParticleSystemScalingMode[_particles.Count];
+                for (int i = 0; i < _particles.Count; i++)
+                {
+                    var main = _particles[i].main;
+                    _waveScaling[i] = main.scalingMode;
+                    main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+                }
+                SetWaveSize(0f);
+            }
             gameObject.SetActive(true);
             _beamVisual?.SetSegment(request.origin, request.origin, false);
             AttachStationaryMotionToGround();
@@ -215,6 +244,9 @@ namespace UPlayGround
             DebugGizmoBridge.RegisterProvider(this);
         }
 
+        private float Lifetime => Mathf.Max(0.01f, _reflectionCount > 0 ? _reflectedLifetime :
+            _request.durationOverride > 0f ? _request.durationOverride : _definition.lifetime);
+
         public void Tick(float globalDeltaTime)
         {
             if (_returning)
@@ -226,6 +258,24 @@ namespace UPlayGround
             }
             if (!_active)
                 return;
+
+            if (_caster != null)
+            {
+                var actor = _caster.Owner;
+                // 교대 도중에는 동료가 아직 생성되지 않을 수 있다. 다음 액터에게 적중 보상이 넘어가지 않게 한다.
+                if (actor == null)
+                {
+                    _elapsed += globalDeltaTime;
+                    if (_elapsed >= Lifetime) ForceReturn();
+                    return;
+                }
+                if (actor != _owner)
+                {
+                    _owner = actor;
+                    _request.owner = actor.gameObject;
+                    if (_attackData != null) _attackData.attacker = actor;
+                }
+            }
 
             if (_definition.returnOnOwnerDeath
                 && (_owner == null || _owner is IDamageable ownerDamageable && !ownerDamageable.IsAlive()))
@@ -249,10 +299,7 @@ namespace UPlayGround
                 TickMotion(deltaTime);
             if (!_active) return;
 
-            float lifetime = _reflectionCount > 0 ? _reflectedLifetime : _request.durationOverride > 0f
-                ? _request.durationOverride
-                : _definition.lifetime;
-            if (_active && _elapsed >= Mathf.Max(0.01f, lifetime))
+            if (_active && _elapsed >= Lifetime)
                 Expire();
         }
 
@@ -269,6 +316,7 @@ namespace UPlayGround
             if (reflectedHitLayers.value == 0) return false;
 
             _owner = newOwner;
+            _caster = newOwner.Techniques;
             _request.owner = newOwner.gameObject;
             _request.targetTransform = null;
             _request.orbitCenter = null;
@@ -444,6 +492,13 @@ namespace UPlayGround
             return Mathf.Max(0.01f, Vector3.Distance(_request.origin, target) / Mathf.Max(0.01f, _speed));
         }
 
+        private void SetWaveSize(float progress)
+        {
+            float size = _wave.Size(progress, _request.volleyIndex);
+            _waveExtents = new Vector3(size * _wave.halfWidthPerSize, _definition.collisionRadius, _definition.collisionRadius);
+            transform.localScale = _initialScale * size;
+        }
+
         private void TickMotion(float deltaTime)
         {
             _previousPosition = _logicalPosition;
@@ -461,6 +516,15 @@ namespace UPlayGround
                         _speed + linear.acceleration * deltaTime,
                         linear.maxSpeed > 0f ? linear.maxSpeed : float.MaxValue);
                     float ratio = Mathf.Clamp01(_elapsed / Mathf.Max(0.01f, _definition.lifetime));
+                    if (_wave != null)
+                    {
+                        // 시작점에서 검기 앞까지도 쓸어 벽 앞에서 발사할 때 뒤편으로 새지 않게 한다.
+                        ratio = Mathf.Clamp01(_elapsed / Lifetime);
+                        SetWaveSize(ratio);
+                        nextPosition += _direction * _advance;
+                        _advance = 0f;
+                        deltaTime = Mathf.Max(0f, deltaTime - Mathf.Max(0f, _elapsed - Lifetime));
+                    }
                     nextPosition += _direction * (_speed * linear.speedCurve.Evaluate(ratio) * deltaTime);
                     break;
 
@@ -525,8 +589,49 @@ namespace UPlayGround
                 Expire();
         }
 
+        private void TickPulseBeam(HitscanProjectileMotion motion)
+        {
+            // 발사한 위치와 방향은 고정한다. 매 파동마다 엄폐와 이탈, 새로 진입한 적을 다시 검사한다.
+            int due = motion.PulsesDue(_elapsed);
+            while (_active && _pulse < due)
+            {
+                ++_pulse;
+                _hitTargets.Clear();
+                _currentDamageScale = 1f;
+                _contactTime = _tickStartTime;
+                bool blocked = Physics.Raycast(_startPosition, _direction, out var wall, motion.range,
+                    _definition.obstructionLayers, QueryTriggerInteraction.Ignore);
+                Vector3 end = blocked ? wall.point : _startPosition + _direction * motion.range;
+                int count = Physics.OverlapCapsuleNonAlloc(_startPosition, end, _definition.collisionRadius,
+                    MaxOverlapHits, _request.hitLayers, QueryTriggerInteraction.Collide);
+                for (int i = 0; i < count && _active; ++i)
+                {
+                    var collider = MaxOverlapHits[i];
+                    if (collider == null || IsOwnerCollider(collider) ||
+                        CombatHitDetector.ResolveDamageable(collider) == null) continue;
+                    Vector3 center = collider.bounds.center;
+                    float along = Vector3.Dot(center - _startPosition, _direction);
+                    if (along < 0f || along > (blocked ? wall.distance : motion.range) ||
+                        Physics.Linecast(_startPosition, center, _definition.obstructionLayers,
+                            QueryTriggerInteraction.Ignore)) continue;
+                    _logicalPosition = collider.ClosestPoint(_startPosition + _direction * along);
+                    ProcessContact(collider, _logicalPosition, default);
+                }
+                if (!_active) return;
+                _logicalPosition = end;
+                transform.position = _request.origin;
+                _beamVisual?.SetSegment(_request.origin, end, blocked);
+            }
+            if (_active && _elapsed >= motion.visualDuration) Expire();
+        }
+
         private void TickHitscan(HitscanProjectileMotion motion)
         {
+            if (motion.pulses > 1 && motion.pulseInterval > 0f)
+            {
+                TickPulseBeam(motion);
+                return;
+            }
             if (_hitscanCommitted)
             {
                 if (_elapsed >= Mathf.Max(0.01f, motion.visualDuration)) Expire();
@@ -655,6 +760,12 @@ namespace UPlayGround
             _hitTargets.Add(damageable);
             ApplyPlayerFeedback(result, hitAttack);
 
+            if (_reflectionCount == 0 && hitAttack.weaponHit.pierce)
+            {
+                _currentDamageScale = hitAttack.weaponHit.NextScale(_currentDamageScale);
+                return;
+            }
+
             PierceProjectileBehavior pierce = _definition.GetBehavior<PierceProjectileBehavior>();
             if (pierce != null && _pierceCount < pierce.maxPierce)
             {
@@ -667,20 +778,27 @@ namespace UPlayGround
             HandleTerminalHit(point, collider.transform);
         }
 
+        private int CastBody(Vector3 from, Vector3 direction, RaycastHit[] buffer, float distance, int mask)
+            => _wave == null
+                ? Physics.SphereCastNonAlloc(from, _definition.collisionRadius, direction, buffer, distance, mask, QueryTriggerInteraction.Collide)
+                : Physics.BoxCastNonAlloc(from, _waveExtents, direction, buffer, _waveRotation, distance, mask, QueryTriggerInteraction.Collide);
+
+        private int OverlapBody(Vector3 center, Collider[] buffer, int mask)
+            => _wave == null
+                ? Physics.OverlapSphereNonAlloc(center, _definition.collisionRadius, buffer, mask, QueryTriggerInteraction.Collide)
+                : Physics.OverlapBoxNonAlloc(center, _waveExtents, buffer, _waveRotation, mask, QueryTriggerInteraction.Collide);
+
         private int CollectSweep(Vector3 from, Vector3 direction, float distance, out RaycastHit[] hits)
         {
             hits = SweepHits;
             int mask = _request.hitLayers | _definition.obstructionLayers;
-            int count = Physics.SphereCastNonAlloc(from, _definition.collisionRadius, direction, hits,
-                distance, mask, QueryTriggerInteraction.Collide);
+            int count = CastBody(from, direction, hits, distance, mask);
             if (count < hits.Length) return count;
             hits = LargeSweepHits;
-            count = Physics.SphereCastNonAlloc(from, _definition.collisionRadius, direction, hits,
-                distance, mask, QueryTriggerInteraction.Collide);
+            count = CastBody(from, direction, hits, distance, mask);
             if (count < hits.Length) return count;
             hits = MaxSweepHits;
-            count = Physics.SphereCastNonAlloc(from, _definition.collisionRadius, direction, hits,
-                distance, mask, QueryTriggerInteraction.Collide);
+            count = CastBody(from, direction, hits, distance, mask);
             if (count < hits.Length) return count;
             Diagnostics.RuntimeLog.TraceThrottled(Diagnostics.RuntimeLogCategory.Combat,
                 GetInstanceID(), 1f, "투사체 충돌 조회 상한 포화: 안전 소멸", this);
@@ -691,16 +809,16 @@ namespace UPlayGround
         {
             Collider[] hits = OverlapHits;
             int mask = _request.hitLayers | _definition.obstructionLayers;
-            int count = Physics.OverlapSphereNonAlloc(center, _definition.collisionRadius, hits, mask, QueryTriggerInteraction.Collide);
+            int count = OverlapBody(center, hits, mask);
             if (count == hits.Length)
             {
                 hits = LargeOverlapHits;
-                count = Physics.OverlapSphereNonAlloc(center, _definition.collisionRadius, hits, mask, QueryTriggerInteraction.Collide);
+                count = OverlapBody(center, hits, mask);
             }
             if (count == hits.Length)
             {
                 hits = MaxOverlapHits;
-                count = Physics.OverlapSphereNonAlloc(center, _definition.collisionRadius, hits, mask, QueryTriggerInteraction.Collide);
+                count = OverlapBody(center, hits, mask);
             }
             if (count == hits.Length) { ReturnToPool(false, true); return false; }
             _logicalPosition = center;
@@ -961,6 +1079,15 @@ namespace UPlayGround
 
         public void OnReturnedToPool()
         {
+            if (_wave != null)
+            {
+                for (int i = 0; i < _particles.Count; i++)
+                {
+                    var main = _particles[i].main;
+                    main.scalingMode = _waveScaling[i];
+                }
+                _wave = null;
+            }
             ClearLandingTelegraph();
             CancelInvoke();
             StopAllCoroutines();
@@ -988,6 +1115,7 @@ namespace UPlayGround
             _environmentImpulses.Clear();
             _owner = null;
             _originalOwner = null;
+            _caster = null;
             _originalAimTransform = null;
             _originalAimPoint = default;
             _request = default;
@@ -1038,11 +1166,11 @@ namespace UPlayGround
                 : damageable.CanTakeDamage();
         }
 
-        private bool GroupPlayerImpact => _reflectionCount == 0 && _owner is PlayerActor player && player.GetCombat() != null;
+        private bool GroupPlayerImpact => _reflectionCount == 0 && _owner != null && _owner is PlayerActor player && player.GetCombat() != null;
 
         private void ApplyPlayerFeedback(CombatResult result, AttackData attack)
         {
-            if (_owner is not PlayerActor player)
+            if (_owner == null || _owner is not PlayerActor player)
                 return;
             PlayerCombat combat = player.GetCombat();
             if (combat == null)

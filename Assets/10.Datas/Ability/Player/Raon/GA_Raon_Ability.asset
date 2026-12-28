@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
-  m_Name: Payload_Raon_Ability
-  m_EditorClassIdentifier: 
+  m_Name: GA_Player_Raon_Ability_Payload
+  m_EditorClassIdentifier:
   attackInfo:
     motionKey:
       value: Raon.Ability
@@ -19,15 +19,16 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - environment:
+      - impactRole: 0
+        environment:
           kind: 0
           heatImpulse: 0
           waterImpulse: 0
         receivesImbuedHeat: 1
         imbuedHeatWeight: 1
-        damage: 92
+        damage: 130
         poiseDamage: 34
-        breakDamage: 22
+        breakDamage: 34
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -39,46 +40,46 @@ MonoBehaviour:
         hitParticleName: LiteHit
         pullForce: 10
         airborneForce: 8
-        knockBackForce: 10
+        knockBackForce: 6
         knockBackDrag: 20
         grabDuration: 1.5
         victimForcedMotionSlot:
-          _tagName: 
+          _tagName:
         guaranteedReaction: 0
         reactionProfile:
           motionResponse: {fileID: 0}
           useAutoReaction: 1
-          hasAutoReactionGenerated: 1
+          hasAutoReactionGenerated: 0
           analysis:
             isEstimated: 1
-            weaponSpeedScore: 0.78
-            rootMotionScore: 0.8
-            bodyRotationScore: 0.72
-            attackWeightScore: 0.82
-            impactScore: 0.777
-            activeStart: 1.2278562
-            activeEnd: 1.5125
-            activeDuration: 0.2846439
-            startupDuration: 1.2278562
-            recoveryDuration: 0.57083344
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
           autoData:
-            impactTime: 1.2278562
-            hitStopDuration: 0.105
+            impactTime: 0
+            hitStopDuration: 0
             hasExplicitHitStop: 0
-            hitStopScale: 0.03
-            cameraShakeAmplitude: 0.8843176
-            cameraShakeDuration: 0.13769999
-            fovKickAmount: 3.8218503
-            fovKickDuration: 0.1577
-            trailIntensity: 1.0216
-            fakeImpactSlowScale: 0.8423
-            fakeImpactDuration: 0.04831
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
           useManualOverride: 0
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
+            overrideHitStop: 1
+            hitStopDuration: 0.07
             hitStopScale: 0.1
             overrideCamera: 0
             cameraShakeAmplitude: 0
@@ -102,18 +103,18 @@ MonoBehaviour:
     useTelegraph: 0
     telegraphShape: 0
     telegraphRadiusScale: 1
-    telegraphFXKey: 
+    telegraphFXKey:
     useMotionEventTelegraph: 0
     telegraphAnchorType: 0
     useTelegraphPositionForHit: 0
-    telegraphImpactFXKey: 
+    telegraphImpactFXKey:
     interruptibleByBreak: 0
     interruptGaugeRatio: 0.5
     interruptStunSeconds: 4
     channelCompleteHealRatio: 0
     useDangerRing: 0
     dangerRingDuration: 0
-    dangerRingPrefabKey: 
+    dangerRingPrefabKey:
     defenseType: 0
     isAerialSkill: 0
     isDiveAttack: 0
@@ -142,18 +143,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
-  m_Name: GA_Raon_Ability
-  m_EditorClassIdentifier: 
+  m_Name: GA_Player_Raon_Ability
+  m_EditorClassIdentifier:
   abilityId: Player.Raon.Ability
   executionMode: 0
   editorMemo: "\uAE30\uC874 \uCE74\uD0C0\uB098 \uAE30\uBCF8 \uC2A4\uD0AC\uC758 \uBAA8\uC158\xB7\uC218\uCE58\uB97C
     \uC720\uC9C0\uD558\uACE0 \uD68C\uBCF5 \uAD6C\uAC04\uC5D0\uC11C \uC57D/\uAC15
     \uD6C4\uC18D \uC5F0\uACC4\uB97C \uD5C8\uC6A9\uD55C\uB2E4."
   presentation:
-    displayName: "\uD30C\uB3C4\uBCA0\uAE30"
-    description: 
-    nameLocalizationKey: 
-    descriptionLocalizationKey: 
+    displayName: "발도 일섬"
+    description: "한 걸음에 꿰뚫고 등 뒤에 선다. 검기가 가득하면 칼을 거두는 순간 한 번 더 베인다."
+    nameLocalizationKey:
+    descriptionLocalizationKey:
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
     category: 0
@@ -202,8 +203,8 @@ MonoBehaviour:
     policy: 4
     value: 0
   cooldown:
-    durationSeconds: 8
-    cooldownGroupId: Cooldown.Player.GA_PlayerKatanaAttackData_Ability
+    durationSeconds: 11
+    cooldownGroupId: Cooldown.Player.Raon.Ability
     scope: 0
     maxCharges: 1
     globalLockSeconds: 0
@@ -255,10 +256,10 @@ MonoBehaviour:
     saveCooldown: 1
     backgroundMaxDurationSeconds: 0
   balance:
-    expectedDamage: 0
+    expectedDamage: 130
     expectedDuration: 0
     roleTags: []
-    designerNotes: 
+    designerNotes:
   references:
     version: 2
     RefIds:
@@ -274,240 +275,25 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
-  m_Name: GA_Raon_Ability_Full_Payload
-  m_EditorClassIdentifier: 
+  m_Name: GA_Player_Raon_Ability_Payload_Full
+  m_EditorClassIdentifier:
   attackInfo:
     motionKey:
-      value: Katana.Ability.Skill.5
+      value: Raon.Ability
     isMotionContentPending: 0
     baseInfo:
       attackType: 0
       hitPhases:
-      - environment:
+      - impactRole: 0
+        environment:
           kind: 0
           heatImpulse: 0
           waterImpulse: 0
         receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.16666667
-        damage: 42
-        poiseDamage: 30
-        breakDamage: 20
-        projectileDefinition: {fileID: 0}
-        reactionType: 2
-        reactionDuration: 0
-        forceReaction: 0
-        forceBreakExpose: 0
-        hitboxGroupId: MainWeapon
-        impactOffset: {x: 0, y: 1, z: 1.5}
-        targetingRange: 1.5
-        hitParticleName: LiteHit
-        pullForce: 10
-        airborneForce: 8
-        knockBackForce: 10
-        knockBackDrag: 20
-        grabDuration: 1.5
-        victimForcedMotionSlot:
-          _tagName: 
-        guaranteedReaction: 0
-        reactionProfile:
-          motionResponse: {fileID: 0}
-          useAutoReaction: 1
-          hasAutoReactionGenerated: 1
-          analysis:
-            isEstimated: 1
-            weaponSpeedScore: 0.78
-            rootMotionScore: 0.8
-            bodyRotationScore: 0.72
-            attackWeightScore: 0.82
-            impactScore: 0.777
-            activeStart: 0.64592326
-            activeEnd: 0.7127429
-            activeDuration: 0.06681967
-            startupDuration: 0.64592326
-            recoveryDuration: 3.053924
-          autoData:
-            impactTime: 0.64592326
-            hitStopDuration: 0.105
-            hasExplicitHitStop: 0
-            hitStopScale: 0.03
-            cameraShakeAmplitude: 0.8843176
-            cameraShakeDuration: 0.13769999
-            fovKickAmount: 3.8218503
-            fovKickDuration: 0.1577
-            trailIntensity: 1.0216
-            fakeImpactSlowScale: 0.8423
-            fakeImpactDuration: 0.04831
-          useManualOverride: 0
-          manualOverride:
-            overrideImpactTime: 0
-            impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
-            overrideCamera: 0
-            cameraShakeAmplitude: 0
-            cameraShakeDuration: 0
-            overrideFov: 0
-            fovKickAmount: 0
-            fovKickDuration: 0
-            overrideTrail: 0
-            trailIntensity: 0
-            overrideFakeImpact: 0
-            fakeImpactSlowScale: 0.9
-            fakeImpactDuration: 0
-      - environment:
-          kind: 0
-          heatImpulse: 0
-          waterImpulse: 0
-        receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.16666667
-        damage: 44
-        poiseDamage: 32
-        breakDamage: 21
-        projectileDefinition: {fileID: 0}
-        reactionType: 2
-        reactionDuration: 0
-        forceReaction: 0
-        forceBreakExpose: 0
-        hitboxGroupId: MainWeapon
-        impactOffset: {x: 0, y: 1, z: 1.5}
-        targetingRange: 1.5
-        hitParticleName: LiteHit
-        pullForce: 10
-        airborneForce: 8
-        knockBackForce: 10
-        knockBackDrag: 20
-        grabDuration: 1.5
-        victimForcedMotionSlot:
-          _tagName: 
-        guaranteedReaction: 0
-        reactionProfile:
-          motionResponse: {fileID: 0}
-          useAutoReaction: 1
-          hasAutoReactionGenerated: 1
-          analysis:
-            isEstimated: 1
-            weaponSpeedScore: 0.78
-            rootMotionScore: 0.8
-            bodyRotationScore: 0.72
-            attackWeightScore: 0.82
-            impactScore: 0.777
-            activeStart: 0.9592332
-            activeEnd: 1.048326
-            activeDuration: 0.08909279
-            startupDuration: 0.9592332
-            recoveryDuration: 2.7183409
-          autoData:
-            impactTime: 0.9592332
-            hitStopDuration: 0.105
-            hasExplicitHitStop: 0
-            hitStopScale: 0.03
-            cameraShakeAmplitude: 0.8843176
-            cameraShakeDuration: 0.13769999
-            fovKickAmount: 3.8218503
-            fovKickDuration: 0.1577
-            trailIntensity: 1.0216
-            fakeImpactSlowScale: 0.8423
-            fakeImpactDuration: 0.04831
-          useManualOverride: 0
-          manualOverride:
-            overrideImpactTime: 0
-            impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
-            overrideCamera: 0
-            cameraShakeAmplitude: 0
-            cameraShakeDuration: 0
-            overrideFov: 0
-            fovKickAmount: 0
-            fovKickDuration: 0
-            overrideTrail: 0
-            trailIntensity: 0
-            overrideFakeImpact: 0
-            fakeImpactSlowScale: 0.9
-            fakeImpactDuration: 0
-      - environment:
-          kind: 0
-          heatImpulse: 0
-          waterImpulse: 0
-        receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.16666667
-        damage: 46
-        poiseDamage: 33
-        breakDamage: 22
-        projectileDefinition: {fileID: 0}
-        reactionType: 2
-        reactionDuration: 0
-        forceReaction: 0
-        forceBreakExpose: 0
-        hitboxGroupId: MainWeapon
-        impactOffset: {x: 0, y: 1, z: 1.5}
-        targetingRange: 1.5
-        hitParticleName: LiteHit
-        pullForce: 10
-        airborneForce: 8
-        knockBackForce: 10
-        knockBackDrag: 20
-        grabDuration: 1.5
-        victimForcedMotionSlot:
-          _tagName: 
-        guaranteedReaction: 0
-        reactionProfile:
-          motionResponse: {fileID: 0}
-          useAutoReaction: 1
-          hasAutoReactionGenerated: 1
-          analysis:
-            isEstimated: 1
-            weaponSpeedScore: 0.78
-            rootMotionScore: 0.8
-            bodyRotationScore: 0.72
-            attackWeightScore: 0.82
-            impactScore: 0.777
-            activeStart: 1.3542116
-            activeEnd: 1.4551835
-            activeDuration: 0.10097194
-            startupDuration: 1.3542116
-            recoveryDuration: 2.3114834
-          autoData:
-            impactTime: 1.3542116
-            hitStopDuration: 0.105
-            hasExplicitHitStop: 0
-            hitStopScale: 0.03
-            cameraShakeAmplitude: 0.8843176
-            cameraShakeDuration: 0.13769999
-            fovKickAmount: 3.8218503
-            fovKickDuration: 0.1577
-            trailIntensity: 1.0216
-            fakeImpactSlowScale: 0.8423
-            fakeImpactDuration: 0.04831
-          useManualOverride: 0
-          manualOverride:
-            overrideImpactTime: 0
-            impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
-            overrideCamera: 0
-            cameraShakeAmplitude: 0
-            cameraShakeDuration: 0
-            overrideFov: 0
-            fovKickAmount: 0
-            fovKickDuration: 0
-            overrideTrail: 0
-            trailIntensity: 0
-            overrideFakeImpact: 0
-            fakeImpactSlowScale: 0.9
-            fakeImpactDuration: 0
-      - environment:
-          kind: 0
-          heatImpulse: 0
-          waterImpulse: 0
-        receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.16666667
-        damage: 48
+        imbuedHeatWeight: 1
+        damage: 130
         poiseDamage: 34
-        breakDamage: 23
+        breakDamage: 34
         projectileDefinition: {fileID: 0}
         reactionType: 2
         reactionDuration: 0
@@ -519,190 +305,46 @@ MonoBehaviour:
         hitParticleName: LiteHit
         pullForce: 10
         airborneForce: 8
-        knockBackForce: 10
+        knockBackForce: 6
         knockBackDrag: 20
         grabDuration: 1.5
         victimForcedMotionSlot:
-          _tagName: 
+          _tagName:
         guaranteedReaction: 0
         reactionProfile:
           motionResponse: {fileID: 0}
           useAutoReaction: 1
-          hasAutoReactionGenerated: 1
+          hasAutoReactionGenerated: 0
           analysis:
             isEstimated: 1
-            weaponSpeedScore: 0.78
-            rootMotionScore: 0.8
-            bodyRotationScore: 0.72
-            attackWeightScore: 0.82
-            impactScore: 0.777
-            activeStart: 1.7551293
-            activeEnd: 1.8501619
-            activeDuration: 0.09503257
-            startupDuration: 1.7551293
-            recoveryDuration: 1.916505
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
           autoData:
-            impactTime: 1.7551293
-            hitStopDuration: 0.105
-            hasExplicitHitStop: 0
-            hitStopScale: 0.03
-            cameraShakeAmplitude: 0.8843176
-            cameraShakeDuration: 0.13769999
-            fovKickAmount: 3.8218503
-            fovKickDuration: 0.1577
-            trailIntensity: 1.0216
-            fakeImpactSlowScale: 0.8423
-            fakeImpactDuration: 0.04831
-          useManualOverride: 0
-          manualOverride:
-            overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
             hitStopDuration: 0
+            hasExplicitHitStop: 0
             hitStopScale: 0.1
-            overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
-            overrideFov: 0
             fovKickAmount: 0
             fovKickDuration: 0
-            overrideTrail: 0
             trailIntensity: 0
-            overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - environment:
-          kind: 0
-          heatImpulse: 0
-          waterImpulse: 0
-        receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.16666667
-        damage: 50
-        poiseDamage: 36
-        breakDamage: 24
-        projectileDefinition: {fileID: 0}
-        reactionType: 2
-        reactionDuration: 0
-        forceReaction: 0
-        forceBreakExpose: 0
-        hitboxGroupId: MainWeapon
-        impactOffset: {x: 0, y: 1, z: 1.5}
-        targetingRange: 1.5
-        hitParticleName: LiteHit
-        pullForce: 10
-        airborneForce: 8
-        knockBackForce: 10
-        knockBackDrag: 20
-        grabDuration: 1.5
-        victimForcedMotionSlot:
-          _tagName: 
-        guaranteedReaction: 0
-        reactionProfile:
-          motionResponse: {fileID: 0}
-          useAutoReaction: 1
-          hasAutoReactionGenerated: 1
-          analysis:
-            isEstimated: 1
-            weaponSpeedScore: 0.78
-            rootMotionScore: 0.8
-            bodyRotationScore: 0.72
-            attackWeightScore: 0.82
-            impactScore: 0.777
-            activeStart: 2.1768355
-            activeEnd: 2.2510798
-            activeDuration: 0.07424426
-            startupDuration: 2.1768355
-            recoveryDuration: 1.5155871
-          autoData:
-            impactTime: 2.1768355
-            hitStopDuration: 0.105
-            hasExplicitHitStop: 0
-            hitStopScale: 0.03
-            cameraShakeAmplitude: 0.8843176
-            cameraShakeDuration: 0.13769999
-            fovKickAmount: 3.8218503
-            fovKickDuration: 0.1577
-            trailIntensity: 1.0216
-            fakeImpactSlowScale: 0.8423
-            fakeImpactDuration: 0.04831
           useManualOverride: 0
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
-            overrideCamera: 0
-            cameraShakeAmplitude: 0
-            cameraShakeDuration: 0
-            overrideFov: 0
-            fovKickAmount: 0
-            fovKickDuration: 0
-            overrideTrail: 0
-            trailIntensity: 0
-            overrideFakeImpact: 0
-            fakeImpactSlowScale: 0.9
-            fakeImpactDuration: 0
-      - environment:
-          kind: 0
-          heatImpulse: 0
-          waterImpulse: 0
-        receivesImbuedHeat: 1
-        imbuedHeatWeight: 0.16666667
-        damage: 52
-        poiseDamage: 38
-        breakDamage: 25
-        projectileDefinition: {fileID: 0}
-        reactionType: 2
-        reactionDuration: 0
-        forceReaction: 0
-        forceBreakExpose: 0
-        hitboxGroupId: MainWeapon
-        impactOffset: {x: 0, y: 1, z: 1.5}
-        targetingRange: 1.5
-        hitParticleName: LiteHit
-        pullForce: 10
-        airborneForce: 8
-        knockBackForce: 10
-        knockBackDrag: 20
-        grabDuration: 1.5
-        victimForcedMotionSlot:
-          _tagName: 
-        guaranteedReaction: 0
-        reactionProfile:
-          motionResponse: {fileID: 0}
-          useAutoReaction: 1
-          hasAutoReactionGenerated: 1
-          analysis:
-            isEstimated: 1
-            weaponSpeedScore: 0.78
-            rootMotionScore: 0.8
-            bodyRotationScore: 0.72
-            attackWeightScore: 0.82
-            impactScore: 0.777
-            activeStart: 2.6549673
-            activeEnd: 2.7767277
-            activeDuration: 0.12176037
-            startupDuration: 2.6549673
-            recoveryDuration: 0.9899392
-          autoData:
-            impactTime: 2.6549673
-            hitStopDuration: 0.105
-            hasExplicitHitStop: 0
-            hitStopScale: 0.03
-            cameraShakeAmplitude: 0.8843176
-            cameraShakeDuration: 0.13769999
-            fovKickAmount: 3.8218503
-            fovKickDuration: 0.1577
-            trailIntensity: 1.0216
-            fakeImpactSlowScale: 0.8423
-            fakeImpactDuration: 0.04831
-          useManualOverride: 0
-          manualOverride:
-            overrideImpactTime: 0
-            impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
+            overrideHitStop: 1
+            hitStopDuration: 0.07
             hitStopScale: 0.1
             overrideCamera: 0
             cameraShakeAmplitude: 0
@@ -726,18 +368,18 @@ MonoBehaviour:
     useTelegraph: 0
     telegraphShape: 0
     telegraphRadiusScale: 1
-    telegraphFXKey: 
+    telegraphFXKey:
     useMotionEventTelegraph: 0
     telegraphAnchorType: 0
     useTelegraphPositionForHit: 0
-    telegraphImpactFXKey: 
+    telegraphImpactFXKey:
     interruptibleByBreak: 0
     interruptGaugeRatio: 0.5
     interruptStunSeconds: 4
     channelCompleteHealRatio: 0
     useDangerRing: 0
     dangerRingDuration: 0
-    dangerRingPrefabKey: 
+    dangerRingPrefabKey:
     defenseType: 0
     isAerialSkill: 0
     isDiveAttack: 0

@@ -43,12 +43,14 @@ namespace UPlayGround.Combat
                 if (!contact.IsValid || !contact.Runtime.TryCommitDefense(contact, resolved.Victim, out ProjectileResponse response))
                     return default;
                 DefenseResult defense = new(resolved.Defense.Outcome, false,
-                    resolved.Defense.ProjectileSource, resolved.Defense.DefenseActionId, response);
+                    resolved.Defense.ProjectileSource, resolved.Defense.DefenseActionId, response, resolved.Defense.WardAbsorbed);
                 resolved = CombatResult.Build(resolved.Hit, defense, default, ReactionDecision.None, ResourceChangeSet.Empty);
             }
             else if (request.ProjectileContact.IsValid
                 && !request.ProjectileContact.Runtime.TryCommitHitContact(request.ProjectileContact)) return default;
             CombatResult result = resolvable.ApplyResolvedHit(request, resolved);
+            if (result.Victim is MonsterActor enemy)
+                result.Attacker?.Techniques?.OnDamageDealt(enemy, result);
             if ((result.Attacker is CompanionActor && result.Victim is MonsterActor) ||
                 (result.Attacker is MonsterActor && result.Victim is CompanionActor))
                 CombatFeedbackDispatcher.ShowCompanionContact(result);
@@ -68,13 +70,33 @@ namespace UPlayGround.Combat
             HitContext hit = HitContext.Create(request, victim);
             DefenseResult defense = DefenseResolver.ResolvePlayerDefense(defenseQuery, hit);
 
+            float remaining = 1f;
+            if (victim != null && victim.Techniques is { WardCapacity: > 0f } techniques &&
+                hit.DefenseType != AttackDefenseType.Unblockable &&
+                defense.Outcome is not (DefenseOutcome.Invincible or DefenseOutcome.PerfectDodge) &&
+                (!techniques.UsesShield || defense.Outcome == DefenseOutcome.None))
+            {
+                float incoming = DamageResolver.ResolvePlayerDamage(victim, hit,
+                    defense.Outcome is not (DefenseOutcome.GuardBreak or DefenseOutcome.Block)).FinalDamage;
+                defense = defense.WithWard(incoming, techniques.WardCapacity);
+                if (incoming > 0) remaining -= defense.WardAbsorbed / incoming;
+            }
             if (!defense.ShouldApplyDamage)
                 return CombatResult.Build(hit, defense, default, ReactionDecision.None, ResourceChangeSet.Empty);
 
+            // 방벽을 먼저 소모한 뒤 남은 피해만 줄인다. 표시와 실제 체력에 같은 값을 전달한다.
+            if (victim != null && victim.ActorController?.CurrentState is State.PlayerChargeState charge)
+                remaining *= 1f - charge.LoadResistance(hit.DefenseType);
             DamageResult damage = DamageResolver.ResolvePlayerDamage(
                 victim,
                 hit,
-                includeCritical: defense.Outcome != DefenseOutcome.GuardBreak);
+                includeCritical: defense.Outcome is not (DefenseOutcome.GuardBreak or DefenseOutcome.Block),
+                damageScale: remaining * (defense.Outcome switch
+                {
+                    DefenseOutcome.Block => defenseQuery.Rules?.chip ?? 0f,
+                    DefenseOutcome.GuardBreak => defenseQuery.Rules?.repeatChip ?? 1f,
+                    _ => 1f
+                }));
             return BuildDamageResult(hit, defense, damage);
         }
 

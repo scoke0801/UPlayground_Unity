@@ -48,7 +48,8 @@ namespace UPlayGround.CameraSystem
                 && !(settings.enableLockOnFixedDistance && CameraRuntimeServices.Adapter.EncounterKind == UPlayGround.Data.Combat.CombatEncounterKind.Duel)
                 && context.LockOn.TryGetTargetFramingPoints(settings.lockOnFitTopPadding, out focus, out top);
             top.y = Mathf.Min(top.y, focus.y + Mathf.Max(0f, settings.lockOnFramingFocusPadding));
-            Vector3 playerFocus = context.Target.position + frame.State.CameraOffset;
+            Vector3 trackedPosition = context.Target.position + context.Motion.FollowOffset;
+            Vector3 playerFocus = trackedPosition + frame.State.CameraOffset;
             Vector3 forward = frame.Pose.CameraRotation * Vector3.forward;
             float baselineDepth = Mathf.Max(0.001f, frame.Pose.Distance
                 + Vector3.Dot(playerFocus - frame.Pose.PivotPosition, forward));
@@ -60,7 +61,7 @@ namespace UPlayGround.CameraSystem
             heightPose.FieldOfView = context.DistanceController?.BaseFOV ?? frame.Pose.FieldOfView;
 
             float targetHeight = hasHeightFraming
-                ? CalculateHeightOffset(heightPose, context.Target.position, focus, top, settings) * heightWeight : 0f;
+                ? CalculateHeightOffset(heightPose, trackedPosition, focus, top, settings) * heightWeight : 0f;
             float smoothTime = Mathf.Max(0.001f, settings.lockOnFitSmoothTime);
             float deltaTime = Mathf.Max(0f, frame.DeltaTime);
             if (deltaTime > 0f)
@@ -84,7 +85,7 @@ namespace UPlayGround.CameraSystem
                 CameraPose fittingPose = frame.Pose;
                 fittingPose.FieldOfView = context.DistanceController?.BaseFOV ?? frame.Pose.FieldOfView;
                 bool includeTop = hasHeightFraming || top.y - playerFocus.y >= settings.lockOnFitMinHeightDiff;
-                float requiredDistance = ComputeRequiredDistance(fittingPose, context.Target.position,
+                float requiredDistance = ComputeRequiredDistance(fittingPose, trackedPosition,
                     focus, includeTop ? top : focus, context.MainCamera.aspect, settings.lockOnFitSafeFraction);
                 targetDistanceOffset = Mathf.Clamp(requiredDistance - frame.Pose.Distance,
                     0f, distanceCap - frame.Pose.Distance);

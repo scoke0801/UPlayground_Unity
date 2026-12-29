@@ -23,12 +23,23 @@ namespace UPlayGround.Data.UI
         [TextArea(3, 8)]
         [SerializeField] private string _body;
 
+        [SerializeField] private List<GuideControl> _controls;
+
+        public IReadOnlyList<GuideControl> Controls => _controls;
         public GuidePopupMediaType MediaType => _mediaType;
         public Sprite Image => _image;
         public VideoClip Video => _video;
         public bool LoopVideo => _loopVideo;
         public string Title => _title;
         public string Body => _body;
+    }
+
+    [System.Serializable]
+    public struct GuideControl
+    {
+        public string map;
+        public string action;
+        public string label;
     }
 
     public enum GuidePopupMediaType

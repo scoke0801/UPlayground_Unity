@@ -15,10 +15,14 @@ MonoBehaviour:
   _pages:
   - _mediaType: 1
     _image: {fileID: 0}
-    _video: {fileID: 32900000, guid: a18ac2f4f6768484da75259feb6e9cd5, type: 3}
+    _video: {fileID: 32900000, guid: f6d6896ba7bd49cba979452652adbab9, type: 3}
     _loopVideo: 1
     _title: "\uB3D9\uB8CC \uD569\uB958"
-    _body: "\uC0C8\uB85C\uC6B4 \uB3D9\uB8CC\uAC00 \uD30C\uD2F0\uC5D0 \uD569\uB958\uD588\uC2B5\uB2C8\uB2E4.
-      \uD30C\uD2F0 \uBA54\uB274\uC5D0\uC11C \uCD9C\uC804 \uC21C\uC11C\uB97C \uD3B8\uC131\uD558\uACE0,
-      \uC804\uD22C \uC911 \uCE90\uB9AD\uD130 \uAD50\uCCB4\uB85C \uAC01 \uB3D9\uB8CC\uC758
-      \uAC15\uC810\uC744 \uD65C\uC6A9\uD558\uC138\uC694."
+    _body: "새 동료가 합류했어요. 메뉴에서 동료를 열고 출전할 동료를 골라 저장하세요. 전투 중에도 동료와 교대할 수 있어요."
+    _controls:
+    - map: UI
+      action: MenuPanel
+      label: 메뉴
+    - map: PlayerAction
+      action: CharacterSwap_2
+      label: 두 번째 동료

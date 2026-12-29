@@ -56,6 +56,8 @@ namespace UPlayGround.Gameplay.World
                 Restore();
         }
 
+        public string InteractionLabel => "다리 내리기";
+
         public bool CanInteract() => isActiveAndEnabled && _flags != null && !_flags.GetFlag(_openedFlag);
 
         public void Interact(GameActor interactor)

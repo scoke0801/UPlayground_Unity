@@ -42,6 +42,7 @@ namespace UPlayGround.UI
                 root.anchoredPosition = new Vector2(1012, 140);
                 root.localScale = Vector3.one * .78f;
                 root.sizeDelta = size;
+            UI_HUD_WorldMarker.Avoid(root);
                 _group = new GameObject("QuickSlotGroup", typeof(RectTransform), typeof(CanvasGroup)).GetComponent<CanvasGroup>();
                 _group.transform.SetParent(transform, false);
                 ((RectTransform)_group.transform).sizeDelta = size;

@@ -49,6 +49,30 @@ namespace UPlayGround.UI.Tests
             Assert.That(Get<float>("_lastStaminaChangeTime"), Is.EqualTo(float.NegativeInfinity));
         }
 
+        [Test]
+        public void 활_소비와_회복으로_숨긴_게이지가_나타나지_않는다()
+        {
+            Call("SetStaminaImmediate", 100f, 100f);
+            Call("UpdateStaminaSnapshot", 80f, 100f, true);
+            foreach (float value in new[] { 80f, 92f, 100f })
+            {
+                _hud.SetStamina(value, 100f);
+                Call("RefreshStaminaVisibility", Time.unscaledTime);
+                Assert.That(Get<CanvasGroup>("_staminaGroup").alpha, Is.Zero);
+            }
+        }
+
+        [TestCase(60f, false)]
+        [TestCase(10f, true)]
+        public void 활_회복_중_다른_소비와_잔량_경고는_바로_표시한다(float next, bool bow)
+        {
+            Call("SetStaminaImmediate", 100f, 100f);
+            Call("UpdateStaminaSnapshot", 80f, 100f, true);
+            Call("UpdateStaminaSnapshot", next, 100f, bow);
+            Call("RefreshStaminaVisibility", Time.unscaledTime);
+            Assert.That(Get<CanvasGroup>("_staminaGroup").alpha, Is.EqualTo(1f));
+        }
+
         [TestCase(45f)]
         [TestCase(55f)]
         public void 소비와_회복만_활동으로_기록하고_최대값_변경은_무시한다(float changed)

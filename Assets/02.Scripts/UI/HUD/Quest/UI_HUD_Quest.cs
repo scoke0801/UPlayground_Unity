@@ -69,6 +69,7 @@ namespace UPlayGround.UI
         protected override void OnShow()
         {
             base.OnShow();
+            UI_HUD_WorldMarker.Avoid(_questTitlePanel ? _questTitlePanel.transform as RectTransform : null);
             SubscribeQuestEvents();
             RefreshQuestInfo();
         }

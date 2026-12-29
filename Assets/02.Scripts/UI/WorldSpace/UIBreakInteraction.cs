@@ -35,13 +35,35 @@ namespace UPlayGround.UI
         private UIWorldSpaceHudLayer _owner;
 
         [SerializeField] private Sprite _ringSprite;
-        [SerializeField] private InputGlyphDataSO _glyphData;
-        private Image _ring, _button, _portrait, _arrow;
+        private Image _ring, _emblem;
+        private RectTransform _arrow;
+        private UIInputPromptIcon _button;
         private MonsterBreakGauge _gauge;
         private ActiveInputDevice _device;
-        private GamepadBrand _brand;
-        private bool _resolved;
         private float _start;
+        private bool _call;
+        private Sprite _breaker;
+        private static readonly Color Jade = new Color32(98, 255, 226, 255);
+        private static readonly Color Amber = new Color32(255, 200, 101, 255);
+
+        internal void SetCallPortrait(Sprite face)
+        {
+            if (!_call) SetPrompt(true);
+            _emblem.enabled = true;
+            _emblem.sprite = face;
+        }
+
+        private void SetPrompt(bool call)
+        {
+            _call = call;
+            _device = Svc.Input?.ActiveDevice ?? ActiveInputDevice.KeyboardMouse;
+            _button.SetAction(InputMapNames.PlayerAction, !call ? PlayerAction.Interact :
+                _device == ActiveInputDevice.Gamepad ? PlayerAction.SuperJump : PlayerAction.BreakLink);
+            _emblem.color = call ? Color.white : new Color32(255, 224, 163, 255);
+            _emblem.rectTransform.sizeDelta = Vector2.one * (call ? 101 : 73);
+            _emblem.rectTransform.anchoredPosition = Vector2.up * (call ? 3 : 6);
+            _ring.color = call ? Jade : Amber;
+        }
 
         internal static Image MakeImage(Transform parent, string label, float width, float height)
         {
@@ -62,22 +84,27 @@ namespace UPlayGround.UI
 
             _baseScale = _rect.localScale;
             _canvasGroup.blocksRaycasts = false;
-            _ring = MakeImage(transform, "Remaining", 100, 100);
-            _ring.sprite = _ringSprite;
+            var theme = UIVisualThemeProvider.Current;
+            _breaker = theme?.BreakIcon;
+            var ink = MakeImage(transform, "Ink", 166, 166);
+            ink.sprite = _ringSprite;
+            ink.color = new Color(.12f, .1f, .08f, .92f);
+            HudGoldTrim.Create(transform, HudGoldTrim.Shape.Track, Vector2.one * 124, Vector2.zero);
+            _emblem = MakeImage(transform, "Emblem", 100, 100);
+            _ring = MakeImage(transform, "Remaining", 128, 128);
+            _ring.sprite = theme && theme.RevivalRing ? theme.RevivalRing : _ringSprite;
             _ring.type = Image.Type.Filled;
             _ring.fillMethod = Image.FillMethod.Radial360;
             _ring.fillOrigin = (int)Image.Origin360.Top;
-            _ring.color = new Color(.4f, .95f, 1f);
-            _button = MakeImage(transform, "Action", 64, 64);
-            _portrait = MakeImage(transform, "Partner", 128, 96);
-            _portrait.rectTransform.anchoredPosition = Vector2.left * 108;
-            _arrow = MakeImage(transform, "Direction", 0, 0);
-            for (int side = -1; side <= 1; side += 2)
-            {
-                var line = MakeImage(_arrow.transform, "Edge", 20, 6).rectTransform;
-                line.anchoredPosition = Vector2.up * (side * 6);
-                line.localRotation = Quaternion.Euler(0, 0, -side * 40);
-            }
+            _ring.fillClockwise = false;
+            HudGoldTrim.Create(transform, HudGoldTrim.Shape.Ring, Vector2.one * 128, Vector2.zero);
+            HudGoldTrim.Create(transform, HudGoldTrim.Shape.Knot, Vector2.one * 26, Vector2.up * 63);
+            var key = new GameObject("Action", typeof(RectTransform)).GetComponent<RectTransform>();
+            key.SetParent(transform, false);
+            key.anchoredPosition = Vector2.down * 62;
+            _button = key.gameObject.AddComponent<UIInputPromptIcon>();
+            _button.StyleHud(52, 104);
+            _arrow = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Marker, Vector2.one * 34, Vector2.zero).rectTransform;
         }
 
         public void Init(
@@ -89,7 +116,9 @@ namespace UPlayGround.UI
             _owner = owner;
             _start = Time.unscaledTime;
             _gauge = (actor as MonsterActor)?.BreakGauge;
-            _resolved = false;
+            SetPrompt(false);
+            _emblem.sprite = _breaker;
+            _emblem.enabled = _breaker;
             _target = actor != null ? actor.transform : null;
             _socket = actor != null ? actor.GetSocket(ActorSocketType.Center) : null;
 
@@ -114,21 +143,7 @@ namespace UPlayGround.UI
             }
 
             _ring.fillAmount = _gauge != null ? _gauge.ExposureRemaining : 0f;
-            var partner = _gauge != null ? _gauge.LinkPartner : null;
-            _portrait.sprite = partner != null
-                ? UISvc.Party?.GetCharacterDefinition(partner.CharacterType)?.ultimateFaceSprite : null;
-            _portrait.enabled = _portrait.sprite != null;
-            var input = Svc.Input;
-            if (input != null && (!_resolved || _device != input.ActiveDevice || _brand != input.GamepadBrand))
-            {
-                _device = input.ActiveDevice;
-                _brand = input.GamepadBrand;
-                var result = InputGlyphResolver.Resolve(InputMapNames.PlayerAction, PlayerAction.Interact,
-                    _device, _brand, _glyphData);
-                _button.sprite = result.Parts[0].Sprite;
-                _resolved = result.IsValid;
-                _button.enabled = _button.sprite != null;
-            }
+            if (_call && Svc.Input != null && _device != Svc.Input.ActiveDevice) SetPrompt(true);
             UpdatePosition();
             UpdatePulse(unscaledTime);
             return true;
@@ -145,27 +160,39 @@ namespace UPlayGround.UI
             Vector2 delta = (Vector2)screenPos - center;
             if (screenPos.z < 0f) delta = -delta;
             if (screenPos.z < 0f && delta.sqrMagnitude < .01f) delta = Vector2.down;
-            float margin = 90f * _parentCanvasRect.lossyScale.x;
+            float scale = _parentCanvasRect.lossyScale.x;
+            float margin = 114f * scale;
             float ratio = Mathf.Max(Mathf.Abs(delta.x) / Mathf.Max(1, center.x - margin),
                 Mathf.Abs(delta.y) / Mathf.Max(1, center.y - margin));
             bool outside = ratio > 1 || screenPos.z < 0f;
-            _rect.position = center + (outside ? delta / Mathf.Max(.0001f, ratio) : delta);
-            _portrait.rectTransform.anchoredPosition = Vector2.right * (delta.x < 0 ? 108 : -108);
+            // 두 안내가 동시에 떠도 대상 몸통을 비운다. 화면 가장자리에서는 두 칸을 함께 안쪽으로 민다.
+            Vector2 anchor = center + (outside ? delta / Mathf.Max(.0001f, ratio) : delta);
+            float offset = 148f * scale;
+            float inset = Mathf.Min(center.x, margin + offset);
+            anchor.x = Mathf.Clamp(anchor.x, inset, Screen.width - inset);
+            anchor.x += _call ? -offset : offset;
+            anchor.y = Mathf.Clamp(anchor.y + 68f * scale, margin, Screen.height - margin);
+            _rect.position = anchor;
             _arrow.gameObject.SetActive(outside);
             if (outside)
             {
-                _arrow.rectTransform.anchoredPosition = delta.normalized * 66;
-                _arrow.transform.right = delta;
+                _arrow.anchoredPosition = delta.normalized * 98;
+                _arrow.right = delta;
             }
         }
 
         private void UpdatePulse(float unscaledTime)
         {
+            if (UISvc.Settings?.Data?.reduceHudMotion == true)
+            {
+                _rect.localScale = _baseScale;
+                return;
+            }
             float entry = Mathf.Clamp01(1 - (unscaledTime - _start) / .2f);
 
             // 히트스톱/일시정지(Time.timeScale)와 무관하게 항상 눈에 띄도록 unscaledTime 사용.
             float s = 1f + Mathf.Sin(unscaledTime * _pulseFrequency * Mathf.PI * 2f) * _pulseAmplitude;
-            _rect.localScale = _baseScale * (s + .4f * entry * entry);
+            _rect.localScale = _baseScale * (s + .16f * entry * entry);
         }
 
         public void Release()

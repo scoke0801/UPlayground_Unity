@@ -117,6 +117,7 @@ namespace UPlayGround.UI
             _currentMapZoom  = _config.mapZoom;
             _markerUpdateTimer = Mathf.Max(0.02f, _markerUpdateInterval);
             ApplyMaskSize(_currentMaskSize);
+            UI_HUD_WorldMarker.Avoid(_minimapMask);
 
             NormalizeRectTransforms();
             SetupMapBackground();

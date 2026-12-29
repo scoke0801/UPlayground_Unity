@@ -289,10 +289,9 @@ namespace UPlayGround.UI.InputPrompt
         {
             string lookupKey = ToControlPathSegment(path);
             string fallback = string.IsNullOrWhiteSpace(display) ? lookupKey : display.Trim();
-            return glyphData != null
-                   && glyphData.TryResolve(device, brand, lookupKey, out Sprite sprite)
-                ? GlyphPart.Of(sprite, fallback)
-                : GlyphPart.TextOnly(fallback);
+            Sprite sprite = null;
+            if (glyphData != null) glyphData.TryResolve(device, brand, lookupKey, out sprite);
+            return new GlyphPart(sprite, fallback, path);
         }
 
         private static string DisplayAt(IReadOnlyList<string> displays, int index) =>
@@ -353,12 +352,14 @@ namespace UPlayGround.UI.InputPrompt
         // effectivePath 예: "<Keyboard>/1", "<Mouse>/leftButton", "<Gamepad>/buttonWest"
         private static bool MatchesDevice(string effectivePath, ActiveInputDevice device)
         {
-            bool isGamepad =
-                effectivePath.StartsWith("<Gamepad>", StringComparison.Ordinal) ||
-                effectivePath.StartsWith("<DualShockGamepad>", StringComparison.Ordinal) ||
-                effectivePath.StartsWith("<XInputController>", StringComparison.Ordinal);
-
-            return device == ActiveInputDevice.Gamepad ? isGamepad : !isGamepad;
+            return (device == ActiveInputDevice.Gamepad) == IsGamepadPath(effectivePath);
         }
+
+        internal static bool IsGamepadPath(string path) =>
+            path.StartsWith("<Gamepad>", StringComparison.OrdinalIgnoreCase) ||
+            path.StartsWith("<DualShockGamepad", StringComparison.OrdinalIgnoreCase) ||
+            path.StartsWith("<DualSenseGamepad", StringComparison.OrdinalIgnoreCase) ||
+            path.StartsWith("<SwitchProController", StringComparison.OrdinalIgnoreCase) ||
+            path.StartsWith("<XInputController", StringComparison.OrdinalIgnoreCase);
     }
 }

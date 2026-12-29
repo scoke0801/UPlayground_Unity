@@ -50,6 +50,8 @@ namespace UPlayGround.UI
                 return false;
 
             entry.AddCount(count);
+            _activeEntries.Remove(entry);
+            _activeEntries.Add(entry);
             _mergeUpdateTimes[itemId] = now;
             return true;
         }
@@ -57,7 +59,7 @@ namespace UPlayGround.UI
         /// <summary>표시 한도를 넘기기 전에 가장 오래된 항목부터 퇴장시킨다.</summary>
         private void TrimOverflow()
         {
-            while (_activeEntries.Count >= _maxVisibleEntries)
+            while (_activeEntries.Count >= Mathf.Max(1, _maxVisibleEntries))
             {
                 UI_HUD_ItemAcquisitionEntry oldest = _activeEntries[0];
                 if (oldest == null)
@@ -66,9 +68,10 @@ namespace UPlayGround.UI
                     continue;
                 }
 
-                // 즉시 퇴장은 콜백으로 목록에서 스스로 빠지므로 여기서 직접 제거하지 않는다.
+                // 사라지는 줄은 배치에서 즉시 제외하여 여섯 번째 줄이 퀘스트를 가리지 않게 한다.
                 _activeEntries.RemoveAt(0);
                 RemoveMergeTarget(oldest);
+                oldest.gameObject.SetActive(false);
                 oldest.ExpireImmediately();
             }
         }

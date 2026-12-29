@@ -165,6 +165,8 @@ namespace UPlayGround.Gameplay.Encounter
             Play(_struggle);
         }
 
+        public string InteractionLabel => _stage == Stage.Captive ? "구출하기" : "대화하기";
+
         public bool CanInteract() => isActiveAndEnabled && !_needsRestore &&
             (_stage == Stage.Captive || ((_stage is Stage.Rescued or Stage.AwakeCompanion) && Svc.Dialogue?.IsDialogueActive == false));
         public void Interact(GameActor interactor)

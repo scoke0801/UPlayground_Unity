@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a20499ac5e6c4c1d95f5129dade9db95, type: 3}
   m_Name: UIVisualTheme_Celadon
   m_EditorClassIdentifier: UPlayGround.UI::UPlayGround.UI.UIVisualThemeSO
+  _jadeGrain: {fileID: 2800000, guid: e3cb3364bbcc4e2482331e3af25d0a9b, type: 3}
+  _amberGrain: {fileID: 2800000, guid: 1ee71ae461b648c7b42d160b12720846, type: 3}
   _hudWash: {fileID: 2800000, guid: 7aa23a75b85f490bbd17c5fbeb0c414f, type: 3}
   _weaponResource: {fileID: 11400000, guid: abb1ebc9b7884e6f882190729ff37029, type: 2}
   _panelFrame: {fileID: 21300000, guid: cc7a90890dda49049659a2c9a08dc34c, type: 3}

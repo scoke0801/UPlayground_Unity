@@ -233,7 +233,11 @@ namespace UPlayGround.UI
                 if (_markers[i].root != null) _markers[i].root.localScale = Vector3.one;
             if (_readyGlow != null) _readyGlow.gameObject.SetActive(false);
             if (_cooldownText != null) _cooldownText.gameObject.SetActive(false);
-            if (_keyPrompt != null) _keyPrompt.gameObject.SetActive(false);
+            if (_keyPrompt != null)
+            {
+                _keyPrompt.gameObject.SetActive(false);
+                _keyPrompt.GetComponentInChildren<InputPrompt.UIInputPromptIcon>(true)?.StyleHud(32, 88);
+            }
             if (_group != null) _group.alpha = 1f;
             UpdateReadyFx(0f);
             PushMaterialState(0f);

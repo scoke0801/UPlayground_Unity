@@ -102,7 +102,7 @@ namespace UPlayGround.UI
             _rarityOutline.enabled = false;
             _stateGroup.blocksRaycasts = false;
             _useButton.navigation = new Navigation { mode = Navigation.Mode.None };
-            _iconImage.rectTransform.sizeDelta = Vector2.one * 84f;
+            _iconImage.rectTransform.sizeDelta = Vector2.one * 92f;
             _iconImage.preserveAspect = true;
             _iconImage.rectTransform.anchoredPosition = Vector2.up * 3;
             _hint = AddRing("UseHint", 108);
@@ -116,7 +116,7 @@ namespace UPlayGround.UI
             _countText.fontSizeMin = 13f;
             _countText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1.5f, -1.5f);
             _badge = (RectTransform)_countRoot.transform;
-            _badge.sizeDelta = new Vector2(55, 36);
+            _badge.sizeDelta = new Vector2(60, 36);
             _countInk = Instantiate(_disc, _badge, false);
             _countInk.name = "CountInk";
             _countInk.transform.SetAsFirstSibling();
@@ -145,14 +145,14 @@ namespace UPlayGround.UI
         internal void LayoutPrompt(bool gamepad)
         {
             var key = (RectTransform)_prompt.transform;
-            // 키보드는 금테 키캡의 실제 크기를 쓰고 패드는 두 그림을 함께 확대한다.
+            // 패드 조합도 키보드와 동일한 금테 키캡을 사용한다.
             key.sizeDelta = gamepad ? new Vector2(62, 44) : new Vector2(96, 46);
-            key.localScale = gamepad ? Vector3.one * 1.2f : Vector3.one;
+            key.localScale = Vector3.one;
             key.anchoredPosition = Vector2.up * (gamepad ? 49f : 56f);
             // 네 칸을 모두 채워도 옆 칸 단축키를 가리지 않도록 수량을 아래에 정렬한다.
             _badge.anchoredPosition = Vector2.down * 40f;
             _prompt.gameObject.SetActive(_hasUsableCount);
-            _prompt.EnableCompactPair();
+            _prompt.Refresh();
         }
 
         private void Awake()
@@ -221,7 +221,7 @@ namespace UPlayGround.UI
 
             _hasUsableCount = hasItem;
             if (_prompt) _prompt.gameObject.SetActive(hasItem);
-            if (_disc) _disc.color = hasItem ? Color.white : new Color(.42f, .48f, .54f, .8f);
+            if (_disc) _disc.color = hasItem ? Color.white : new Color(.42f, .48f, .54f, .66f);
             RefreshCooldown(inventory);
         }
 
@@ -238,8 +238,8 @@ namespace UPlayGround.UI
             float ratio = onCooldown && duration > 0f ? Mathf.Clamp01(remaining / duration) : 0f;
             if (_cooldownFill) _cooldownFill.fillAmount = ratio;
             if (_progress) _progress.fillAmount = ratio;
-            if (_rim) _rim.color = !_hasUsableCount ? new Color(.74f, .74f, .72f, .49f) :
-                onCooldown ? new Color(.5f, .64f, .74f, .52f) : new Color(.86f, .87f, .89f);
+            if (_rim) _rim.color = !_hasUsableCount ? new Color(.74f, .74f, .72f, .33f) :
+                onCooldown ? new Color(.5f, .64f, .74f, .52f) : new Color(.98f, .95f, .89f);
             // 아이템 세 개와 3초가 동시에 보이지 않게 한다. 마지막 1초도 실제 해제까지 유지한다.
             int seconds = onCooldown ? Mathf.CeilToInt(remaining) : 0;
             if (seconds != _remainingSeconds)

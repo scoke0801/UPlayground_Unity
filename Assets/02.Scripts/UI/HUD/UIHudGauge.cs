@@ -9,6 +9,7 @@ namespace UPlayGround.UI
         private bool _energy;
         private float _amount, _trail, _shine;
         private Color _tint;
+        private RawImage _grain;
 
         internal static UIHudGauge Create(Transform parent, bool energy)
         {
@@ -17,6 +18,17 @@ namespace UPlayGround.UI
             gauge._energy = energy;
             gauge.transform.SetParent(parent, false);
             gauge.raycastTarget = false;
+            var theme = UIVisualThemeProvider.Current;
+            Texture texture = theme ? (energy ? theme.AmberGrain : theme.JadeGrain) : null;
+            if (texture)
+            {
+                var grain = new GameObject("Grain", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+                grain.transform.SetParent(gauge.transform, false);
+                grain.texture = texture;
+                grain.raycastTarget = false;
+                grain.rectTransform.anchorMin = grain.rectTransform.pivot = new Vector2(0, .5f);
+                gauge._grain = grain;
+            }
             return gauge;
         }
 
@@ -27,6 +39,20 @@ namespace UPlayGround.UI
             _trail = trail;
             _tint = tint;
             _shine = shine;
+            if (_grain)
+            {
+                // 원화 가운데의 결. 양쪽 금속 장식은 사용하지 않는다.
+                _grain.enabled = amount > .04f && (_energy || tint.g > tint.r);
+                if (_grain.enabled)
+                {
+                    float fraction = Mathf.Min(amount - .025f, .91f);
+                    _grain.rectTransform.anchorMax = new Vector2(.015f + fraction, .5f);
+                    _grain.rectTransform.anchoredPosition = Vector2.right * 5;
+                    _grain.rectTransform.sizeDelta = new Vector2(0, _energy ? 8 : 13);
+                    _grain.uvRect = new Rect(.068f, .446f, fraction * .88f, .108f);
+                    _grain.color = new Color(1, 1, 1, _energy ? .42f : .28f);
+                }
+            }
             SetVerticesDirty();
         }
 
@@ -36,36 +62,26 @@ namespace UPlayGround.UI
             Rect box = rectTransform.rect;
             float h = box.height, w = box.width;
             if (w <= h || h <= 0) return;
-            if (_energy)
-            {
-                Strip(mesh, box, 0, w, 0, h, new Color32(131, 106, 66, 255), new Color32(180, 149, 97, 255));
-                box.xMin += 1.6f;
-                box.xMax -= 1.6f;
-                box.yMin += 1.6f;
-                box.yMax -= 1.6f;
-                h = box.height;
-                w = box.width;
-                Strip(mesh, box, 0, w, 0, h, new Color32(53, 48, 40, 255), new Color32(26, 29, 32, 255));
-            }
+            // 아래쪽 먹과 윗면 반사광 사이에 가는 종이색 단면을 남긴다.
+            Strip(mesh, box, 0, w, 0, h, new Color32(86, 76, 56, 245), new Color32(209, 189, 142, 240));
+            float rim = _energy ? 1.05f : 1.5f;
+            box.xMin += rim;
+            box.xMax -= rim * 2;
+            box.yMin += rim;
+            box.yMax -= rim;
+            h = box.height;
+            w = box.width;
+            Strip(mesh, box, 0, w, 0, h, new Color32(41, 41, 38, 255), new Color32(12, 16, 20, 255));
             float end = w * _amount;
             if (_trail > _amount)
-                Strip(mesh, box, end, w * _trail, 0, h, new Color32(157, 65, 44, 255), new Color32(255, 202, 134, 255));
+                Strip(mesh, box, end, w * _trail, 0, h, _energy ? new Color32(116, 84, 56, 255) : new Color32(157, 65, 44, 255),
+                    _energy ? new Color32(226, 179, 99, 255) : new Color32(255, 202, 134, 255));
             if (end <= 0) return;
-            Color top = Color.Lerp(_tint, Color.white, _energy ? .32f : .25f);
-            Color bottom = _tint * new Color(.54f, .67f, .72f);
+            Color top = _energy ? Color.Lerp(_tint, new Color32(255, 241, 180, 255), .72f) : Color.Lerp(_tint, Color.white, .27f);
+            Color bottom = _energy ? new Color32(182, 134, 54, 255) : _tint * new Color(.54f, .67f, .72f);
             Strip(mesh, box, 0, end, 0, h * .48f, bottom, _tint);
             Strip(mesh, box, 0, end, h * .48f, h * .91f, _tint, top);
             Strip(mesh, box, 0, end, h * .91f, h, Color.Lerp(top, Color.white, .48f), top);
-            if (!_energy)
-            {
-                // 충전량이 바뀌어도 결의 위치는 움직이지 않는다.
-                for (float x = 8; x < end; x += 27 + 12 * Mathf.Sin(x))
-                {
-                    float y = (.29f + .16f * Mathf.Sin(x * .4f)) * h;
-                    Strip(mesh, box, x, Mathf.Min(end, x + 13), y, y + h * .24f,
-                        new Color(.72f, 1, .94f, .055f), new Color(.72f, 1, .94f, 0));
-                }
-            }
             if (_amount < 1)
                 Strip(mesh, box, Mathf.Max(0, end - 2.4f), end, 0, h, top, Color.white);
             if (_shine <= 0 || _shine >= 1) return;
@@ -75,20 +91,20 @@ namespace UPlayGround.UI
             Strip(mesh, box, Mathf.Max(0, center), Mathf.Min(center + 36, end), 0, h, light, light, 1, 0);
         }
 
-        // 각 수평 띠를 고정된 둥근 양 끝과 실제 잔량 경계에서 자른다.
-        private static void Strip(VertexHelper mesh, Rect box, float left, float right,
+        // 초상 쪽은 둥근 테에 물리고, 붓을 떼는 쪽은 비스듬히 가늘어진다.
+        private void Strip(VertexHelper mesh, Rect box, float left, float right,
             float low, float high, Color bottom, Color top, float a = 1, float b = 1)
         {
             if (right <= left) return;
-            float r = box.height * .5f;
-            int steps = left >= r && right <= box.width - r ? 1 : Mathf.CeilToInt((high - low) * .75f);
-            for (int i = 0; i <= steps; i++)
+            int steps = right >= box.width * .86f ? 6 : 1;
+            for (int i = 0; i <= steps; ++i)
             {
                 float t = (float)i / steps;
                 float y = Mathf.Lerp(low, high, t);
-                float inset = r - Mathf.Sqrt(Mathf.Max(0, y * (2 * r - y)));
-                float x1 = Mathf.Min(right, box.width - inset);
-                float x0 = Mathf.Min(x1, Mathf.Max(left, inset));
+                float q = y / box.height;
+                float cut = box.height * (_energy ? 1.68f : 1.12f) * (1 - q * q);
+                float x0 = left - cut * Mathf.InverseLerp(box.width * .86f, box.width, left);
+                float x1 = right - cut * Mathf.InverseLerp(box.width * .86f, box.width, right);
                 Color c = Color.Lerp(bottom, top, t);
                 int v = mesh.currentVertCount;
                 mesh.AddVert(box.min + new Vector2(x0, y), c * new Color(1, 1, 1, a), Vector2.zero);

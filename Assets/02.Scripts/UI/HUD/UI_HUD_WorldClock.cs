@@ -40,6 +40,7 @@ namespace UPlayGround.UI
 
         protected override void OnShow()
         {
+            UI_HUD_WorldMarker.Avoid(_timeText ? _timeText.rectTransform : null);
             if (_timeService == null && Services.TryGet<IGameTimeService>(out var time))
             {
                 time.OnGameMinuteChanged += OnGameMinuteChanged;

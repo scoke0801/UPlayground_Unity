@@ -31,6 +31,8 @@ namespace UPlayGround.Gameplay.World
                 _solvedVisual.SetActive(isSolved);
         }
 
+        public string InteractionLabel => "조사하기";
+
         public bool CanInteract() => isActiveAndEnabled && _puzzle != null && _puzzle.IsReady;
 
         public void Interact(GameActor interactor)

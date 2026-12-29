@@ -31,6 +31,8 @@ namespace UPlayGround.Gameplay.World
             }
         }
 
+        public string InteractionLabel => _opening ? "문 닫기" : "문 열기";
+
         public bool CanInteract() => isActiveAndEnabled && !_moving && _left != null &&
             _right != null && _travel > 0f && _speed > 0f;
 

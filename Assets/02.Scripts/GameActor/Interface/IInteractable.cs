@@ -7,7 +7,20 @@ namespace UPlayGround
 {
     public interface IInteractable
     {
-         void Interact(GameActor interactor); // 상호작용 실행 로직
+         // 입력 및 대상 선택과 독립적인 표시 문구. 상태에 따라 다음 행동이 바뀌면 대상이 재정의한다.
+        string InteractionLabel => GetData()?.interactionObjectType switch
+        {
+            InteractionObjectType.TREE => "나무 베기",
+            InteractionObjectType.STONE => "채광하기",
+            InteractionObjectType.FISHING_ZONE => "낚시하기",
+            InteractionObjectType.GATERING_ZONE => "채집하기",
+            InteractionObjectType.NPC => "대화하기",
+            InteractionObjectType.REST_POINT => "휴식하기",
+            InteractionObjectType.DROP_ITEM => "줍기",
+            _ => "사용하기"
+        };
+
+        void Interact(GameActor interactor); // 상호작용 실행 로직
          void StopInteract();
 
          void OnAnimationEvent<TData>(InteractionAnimEvent animEvent, TData data)

@@ -18,4 +18,8 @@ MonoBehaviour:
     _video: {fileID: 0}
     _loopVideo: 0
     _title: "\uAE30\uBCF8 \uACF5\uACA9"
-    _body: "\uC801\uC774 \uAC00\uAE4C\uC774 \uC624\uBA74 \uAE30\uBCF8 \uACF5\uACA9\uC744 \uB20C\uB7EC \uBCF4\uC138\uC694. \uACF5\uACA9\uC744 \uC774\uC5B4 \uB204\uB974\uBA74 \uC5F0\uC18D\uC73C\uB85C \uD718\uB450\uB97C \uC218 \uC788\uC5B4\uC694."
+    _body: "적이 가까이 오면 기본 공격을 해 보세요. 잇달아 누르면 공격이 이어져요."
+    _controls:
+    - map: PlayerAction
+      action: Attack
+      label: 기본 공격

@@ -17,7 +17,6 @@ namespace UPlayGround.UI
         [SerializeField] private Image _face;
         [SerializeField] private Image _flash;
 
-        private UltimateBand _band;
         private Vector2 _soloMin, _soloMax;
         private bool _chain;
         private static long _nextToken;
@@ -32,44 +31,15 @@ namespace UPlayGround.UI
             _panel.anchorMin = Vector2.zero;
             _panel.anchorMax = Vector2.one;
             _background.enabled = false;
-            _face.enabled = !request.Finale && request.Face != null;
-            if (!_band)
-            {
-                _band = new GameObject("UltimateBand", typeof(RectTransform), typeof(UltimateBand))
-                    .GetComponent<UltimateBand>();
-                _band.transform.SetParent(_panel, false);
-                _band.transform.SetAsFirstSibling();
-                _band.raycastTarget = false;
-            }
-            bool small = request.ChainCount > 1 && !request.Finale;
-            _band.enabled = true;
-            _band.Finale = request.Finale;
-            _band.color = request.Finale ? new Color32(138, 90, 18, 200) : request.Accent;
-            _band.SetVerticesDirty();
-            var band = _band.rectTransform;
-            band.anchorMin = request.Finale ? new Vector2(0, .742f) : small ? new Vector2(-.1f, .34f) : new Vector2(-.1f, .22f);
-            band.anchorMax = request.Finale ? new Vector2(1, .855f) : small ? new Vector2(.38f, .46f) : new Vector2(1.1f, .78f);
-            band.sizeDelta = band.anchoredPosition = Vector2.zero;
-            band.localRotation = Quaternion.Euler(0, 0, small || request.Finale ? 0 : 7);
+            bool small = request.ChainCount > 1;
             var face = _face.rectTransform;
             face.pivot = new Vector2(0, .5f);
             face.anchorMin = small ? new Vector2(.01f, .34f) : new Vector2(-.02f, -.06f);
             face.anchorMax = small ? new Vector2(.99f, .68f) : new Vector2(.98f, 1.06f);
         }
 
-        private void ApplyChain(in FaceStripRequest request, float elapsed, float entered)
+        private void ApplyChain(in FaceStripRequest request, float elapsed)
         {
-            float open = 1 - Mathf.Pow(1 - entered, 3);
-            _band.rectTransform.localScale = new Vector3(1, open, 1);
-            if (request.Finale)
-            {
-                _group.alpha = open;
-                _caption.rectTransform.localScale = _band.rectTransform.localScale;
-                float flash = Mathf.Clamp01(1 - elapsed / Mathf.Max(.001f, request.FlashDuration));
-                _flash.color = new Color(1, .95f, .8f, .42f * flash * flash);
-                return;
-            }
-
             _group.alpha = 1;
             float t = elapsed / Mathf.Max(.001f, request.PortraitDuration);
             float enter = Mathf.Clamp01(t / .18f);
@@ -79,9 +49,6 @@ namespace UPlayGround.UI
                 Mathf.Min(face.rect.width, face.rect.height * request.Face.rect.width / request.Face.rect.height);
             face.anchoredPosition = Vector2.right * (slide * width);
             _face.color = new Color(1, 1, 1, 1 - Mathf.Pow(1 - enter, 3));
-            float text = Mathf.Clamp01((elapsed - request.FaceDelay) / Mathf.Max(.001f, request.CaptionEntry));
-            _caption.alpha = 1 - Mathf.Pow(1 - text, 3);
-            _caption.rectTransform.anchoredPosition = Vector2.right * (_panel.rect.height * .05f * (1 - _caption.alpha));
         }
         private long _token;
         private Tween _timer;
@@ -89,58 +56,14 @@ namespace UPlayGround.UI
 
         public bool IsVisible => _token != 0;
 
-        private TMPro.TextMeshProUGUI _caption;
         public static bool Visible { get; private set; }
-
-        private void ShowCaption(in FaceStripRequest request)
-        {
-            if (!_caption)
-            {
-                _caption = new GameObject("UltimateCaption", typeof(RectTransform), typeof(TMPro.TextMeshProUGUI))
-                    .GetComponent<TMPro.TextMeshProUGUI>();
-                _caption.transform.SetParent(_panel, false);
-                _caption.raycastTarget = false;
-                _caption.alignment = TMPro.TextAlignmentOptions.MidlineRight;
-                _caption.fontStyle = TMPro.FontStyles.Bold;
-                _caption.fontSize = 44;
-                _caption.enableAutoSizing = true;
-                _caption.fontSizeMin = 24;
-                _caption.fontSizeMax = 44;
-                _caption.outlineColor = new Color32(10, 14, 25, 225);
-                _caption.outlineWidth = .18f;
-            }
-            var rect = _caption.rectTransform;
-            rect.SetAsLastSibling();
-            rect.localScale = Vector3.one;
-            rect.anchoredPosition = rect.sizeDelta = Vector2.zero;
-            _caption.alpha = 1;
-            bool small = request.ChainCount > 1;
-            float height = Mathf.Max(1, _panel.rect.height);
-            _caption.alignment = request.Finale ? TMPro.TextAlignmentOptions.Center
-                : !_chain ? TMPro.TextAlignmentOptions.MidlineRight
-                : small ? TMPro.TextAlignmentOptions.MidlineLeft : TMPro.TextAlignmentOptions.MidlineRight;
-            rect.anchorMin = request.Finale ? _band.rectTransform.anchorMin
-                : !_chain ? new Vector2(.56f, 0) : small ? new Vector2(.17f, .34f) : new Vector2(.42f, .32f);
-            rect.anchorMax = request.Finale ? _band.rectTransform.anchorMax
-                : !_chain ? new Vector2(.99f, 1) : small ? new Vector2(.49f, .46f) : new Vector2(.93f, .68f);
-            float size = !_chain ? 32 : height * (request.Finale ? .053f : small ? .028f : .048f);
-            _caption.fontSizeMin = size * .45f;
-            _caption.fontSizeMax = _caption.fontSize = size;
-            _caption.textWrappingMode = TMPro.TextWrappingModes.NoWrap;
-            string line = string.IsNullOrWhiteSpace(request.Line) ? string.Empty : request.Line;
-            string separator = line.Length > 0 ? "\n" : string.Empty;
-            _caption.text = request.Finale ? $"{request.ChainCount}연쇄 오의"
-                : small ? $"{line}{separator}<size=80%><color=#FFD97A>{request.ChainCount}연쇄</color></size>"
-                : line;
-        }
 
         /// <summary>연쇄 중에는 모션 이벤트가 같은 시전의 컷인을 덮지 않도록 한다.</summary>
         public long Show(FaceStripRequest request)
         {
             if (_chain && request.ChainCount == 0) return 0;
             HideCurrent();
-            bool hasCaption = request.ChainCount > 1 || !string.IsNullOrWhiteSpace(request.Line);
-            if (_isDisposed || !isActiveAndEnabled || (request.Face == null && !hasCaption)
+            if (_isDisposed || !isActiveAndEnabled || request.Face == null
                 || _panel == null || _group == null || _background == null
                 || _face == null || _flash == null)
                 return 0;
@@ -153,7 +76,6 @@ namespace UPlayGround.UI
             long token = Interlocked.Increment(ref _nextToken);
             _token = token;
             Visible = true;
-            ShowCaption(request);
             _face.sprite = request.Face;
             Color backgroundColor = request.Accent;
             backgroundColor.a *= Mathf.Clamp01(_backgroundOpacity);
@@ -187,7 +109,6 @@ namespace UPlayGround.UI
             if (_chain)
             {
                 _chain = JointVisible = false;
-                _band.enabled = false;
                 _panel.anchorMin = _soloMin;
                 _panel.anchorMax = _soloMax;
                 _face.enabled = _background.enabled = true;
@@ -244,7 +165,7 @@ namespace UPlayGround.UI
                 ? Mathf.Clamp01(elapsed / request.InDuration) : 1f;
             if (_chain)
             {
-                ApplyChain(request, elapsed, entered);
+                ApplyChain(request, elapsed);
                 return;
             }
             float holdEnd = request.InDuration + request.HoldDuration;
@@ -272,40 +193,4 @@ namespace UPlayGround.UI
         }
     }
 
-    // 웹 컷인의 양 끝 투명도와 가는 테두리를 한 메시로 그린다.
-    internal sealed class UltimateBand : Graphic
-    {
-        public bool Finale;
-
-        protected override void OnPopulateMesh(VertexHelper mesh)
-        {
-            mesh.Clear();
-            var r = rectTransform.rect;
-            if (Finale)
-            {
-                Quad(0, .25f, 0, 1, Color.clear, color);
-                Quad(.25f, .75f, 0, 1, color, color);
-                Quad(.75f, 1, 0, 1, color, Color.clear);
-                return;
-            }
-            Color navy = new Color32(11, 23, 48, 224);
-            Quad(0, .6f, 0, 1, color, navy);
-            Quad(.6f, 1, 0, 1, navy, new Color(navy.r, navy.g, navy.b, 0));
-            Color edge = new Color32(253, 246, 230, 204);
-            float border = Mathf.Min(.05f, 4 / Mathf.Max(1, r.height));
-            Quad(0, 1, 0, border, edge, edge);
-            Quad(0, 1, 1 - border, 1, edge, edge);
-
-            void Quad(float left, float right, float bottom, float top, Color a, Color b)
-            {
-                int i = mesh.currentVertCount;
-                mesh.AddVert(Rect.NormalizedToPoint(r, new Vector2(left, bottom)), a, Vector2.zero);
-                mesh.AddVert(Rect.NormalizedToPoint(r, new Vector2(left, top)), a, Vector2.zero);
-                mesh.AddVert(Rect.NormalizedToPoint(r, new Vector2(right, top)), b, Vector2.zero);
-                mesh.AddVert(Rect.NormalizedToPoint(r, new Vector2(right, bottom)), b, Vector2.zero);
-                mesh.AddTriangle(i, i + 1, i + 2);
-                mesh.AddTriangle(i, i + 2, i + 3);
-            }
-        }
-    }
 }

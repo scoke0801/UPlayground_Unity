@@ -26,6 +26,8 @@ namespace UPlayGround.Gameplay.World
                 _closed = _leaf.transform.localRotation;
         }
 
+        public string InteractionLabel => _opening ? "문 닫기" : "문 열기";
+
         public bool CanInteract() => isActiveAndEnabled && !_moving && _leaf != null;
 
         public void Interact(GameActor interactor)

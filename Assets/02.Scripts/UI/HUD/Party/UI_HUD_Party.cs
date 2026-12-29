@@ -478,7 +478,7 @@ namespace UPlayGround.UI
                 entry.SetSpawned(active);
                 // 표시 순서만 바꾸고 입력 슬롯은 전투 편성 순서를 따른다.
                 if (active) entry.transform.SetAsLastSibling();
-                var target = active ? new Vector2(143, 130) : new Vector2(143.66f, 283 + row++ * 124);
+                var target = active ? new Vector2(143, 130) : new Vector2(143.66f, 294 + row++ * 124);
                 entry.Place(target, swap ? theme.partySwapDuration : 0);
             }
             RefreshEffects();

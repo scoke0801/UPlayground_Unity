@@ -101,7 +101,7 @@ MonoBehaviour:
     _milestoneEvent: -1
     _hintText: 피하기
     _hintInputMap: PlayerAction
-    _hintInputAction: Dodge
+    _hintInputAction: Dash
     _completedBy: 7
     _allowHintInCombat: 1
     _priority: 75

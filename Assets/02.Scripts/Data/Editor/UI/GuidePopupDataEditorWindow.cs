@@ -352,6 +352,8 @@ namespace UPlayGround.Data.UI.EditorTools
             EditorGUILayout.PropertyField(title, new GUIContent("제목"));
             EditorGUILayout.LabelField("본문");
             body.stringValue = EditorGUILayout.TextArea(body.stringValue, GUILayout.MinHeight(72f));
+            EditorGUILayout.PropertyField(page.FindPropertyRelative("_controls"),
+                new GUIContent("조작 아이콘", "입력 맵과 동작 이름, 아이콘 옆에 표시할 문구를 지정합니다."), true);
             EditorGUILayout.EndVertical();
 
             EditorGUILayout.EndHorizontal();
@@ -502,7 +504,7 @@ namespace UPlayGround.Data.UI.EditorTools
 
         private void RemoveEmptyPages()
         {
-            if (!EditorUtility.DisplayDialog("빈 페이지 정리", "미디어, 제목, 본문이 모두 비어 있는 페이지를 삭제하시겠습니까?", "정리", "취소"))
+            if (!EditorUtility.DisplayDialog("빈 페이지 정리", "미디어, 제목, 본문, 조작 안내가 모두 비어 있는 페이지를 삭제하시겠습니까?", "정리", "취소"))
                 return;
 
             for (int i = _pagesProp.arraySize - 1; i >= 0; i--)
@@ -513,7 +515,7 @@ namespace UPlayGround.Data.UI.EditorTools
                 bool hasTitle = !string.IsNullOrWhiteSpace(page.FindPropertyRelative("_title").stringValue);
                 bool hasBody = !string.IsNullOrWhiteSpace(page.FindPropertyRelative("_body").stringValue);
 
-                if (!hasImage && !hasVideo && !hasTitle && !hasBody)
+                if (!hasImage && !hasVideo && !hasTitle && !hasBody && page.FindPropertyRelative("_controls").arraySize == 0)
                     _pagesProp.DeleteArrayElementAtIndex(i);
             }
         }
@@ -526,6 +528,7 @@ namespace UPlayGround.Data.UI.EditorTools
             page.FindPropertyRelative("_loopVideo").boolValue = true;
             page.FindPropertyRelative("_title").stringValue = "가이드 제목";
             page.FindPropertyRelative("_body").stringValue = string.Empty;
+            page.FindPropertyRelative("_controls").ClearArray();
         }
 
         private void PingSelected()

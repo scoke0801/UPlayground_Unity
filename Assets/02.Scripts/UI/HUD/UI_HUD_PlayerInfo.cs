@@ -161,6 +161,7 @@ namespace UPlayGround.UI
         private int _displayedMaximumStamina = int.MinValue;
         private bool _hasStaminaSnapshot;
         private bool _hasStaminaDeficit;
+        private bool _quietBowRecovery;
         private bool _isStaminaLow;
         private bool _hasStaminaPanelBaseScale;
         private Vector3 _staminaPanelBaseScale = Vector3.one;
@@ -446,6 +447,14 @@ namespace UPlayGround.UI
         /// <summary>스태미나 목표값과 정수 표시를 갱신한다.</summary>
         public void SetStamina(float stamina, float maximum)
         {
+            bool bow = stamina < _lastStamina && _playerActor != null
+                && _playerActor.ActorController?.CurrentState is UPlayGround.State.PlayerChargeState
+                && _playerActor.GetCombat()?.ReadWeaponDisplay().Weapon == WeaponType.Bow;
+            UpdateStaminaSnapshot(stamina, maximum, bow);
+        }
+
+        private void UpdateStaminaSnapshot(float stamina, float maximum, bool bow)
+        {
             _hasStaminaDeficit = maximum > 0f && stamina < maximum;
             _staminaTargetRatio = maximum > 0f
                 ? Mathf.Clamp01(stamina / maximum)
@@ -462,9 +471,21 @@ namespace UPlayGround.UI
             else
             {
                 if (!Mathf.Approximately(_lastStamina, stamina))
-                    _lastStaminaChangeTime = Time.unscaledTime;
-                if (_lastStamina - stamina >= _staminaSpendPulseThreshold)
-                    PlayStaminaSpendFeedback();
+                {
+                    // 숨겨진 상태에서 활로 쓴 양과 그 회복만 조용히 반영한다.
+                    // 다음 소비가 회피·질주이거나 경고 상태로 내려가면 즉시 표시한다.
+                    if (stamina < _lastStamina)
+                        _quietBowRecovery = bow && !_shouldShowStamina;
+                    if (isLow || _isFallWarning) _quietBowRecovery = false;
+                    if (!_quietBowRecovery)
+                    {
+                        _lastStaminaChangeTime = Time.unscaledTime;
+                        if (_lastStamina - stamina >= _staminaSpendPulseThreshold)
+                            PlayStaminaSpendFeedback();
+                    }
+                    else _lastStaminaChangeTime = float.NegativeInfinity;
+                    if (!_hasStaminaDeficit) _quietBowRecovery = false;
+                }
                 _lastStamina = stamina;
                 if (_isStaminaLow != isLow)
                 {
@@ -617,6 +638,7 @@ namespace UPlayGround.UI
 
         private void ResetStaminaPresentation()
         {
+            _quietBowRecovery = false;
             SetStaminaVisibility(false, immediate: true);
             _lastStaminaChangeTime = float.NegativeInfinity;
             _hasStaminaPosition = false;

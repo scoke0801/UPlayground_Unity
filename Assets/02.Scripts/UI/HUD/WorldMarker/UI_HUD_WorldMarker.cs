@@ -37,6 +37,94 @@ namespace UPlayGround.UI
         private readonly List<string> _sweep = new();
 
         private Camera _camera;
+        private Canvas _markerCanvas;
+        private readonly List<Rect> _occupied = new(16);
+        private sealed class Panel
+        {
+            internal RectTransform Rect;
+            internal UnityEngine.UI.Graphic Graphic;
+            internal Matrix4x4 Matrix;
+            internal Rect Local, ScreenRect;
+        }
+
+        private static readonly List<Panel> FixedPanels = new(16);
+
+        internal static void Avoid(RectTransform panel)
+        {
+            if (!panel) return;
+            foreach (var item in FixedPanels)
+                if (item.Rect == panel) return;
+            FixedPanels.Add(new Panel { Rect = panel, Graphic = panel.GetComponent<UnityEngine.UI.Graphic>() });
+        }
+
+        // 화면 밖 목표가 있을 때만 등록된 작은 표시 영역들을 한 번 투영한다.
+        private void CollectPanels()
+        {
+            _occupied.Clear();
+            for (int i = FixedPanels.Count - 1; i >= 0; --i)
+            {
+                var item = FixedPanels[i];
+                var panel = item.Rect;
+                if (!panel) { FixedPanels.RemoveAt(i); continue; }
+                if (!panel.gameObject.activeInHierarchy || panel.rect.width <= 0 || panel.rect.height <= 0) continue;
+                var graphic = item.Graphic;
+                if (graphic && (!graphic.enabled || graphic.canvasRenderer.GetInheritedAlpha() <= .001f)) continue;
+                var matrix = panel.localToWorldMatrix;
+                if (item.Local != panel.rect || item.Matrix != matrix)
+                {
+                    item.Matrix = matrix;
+                    item.Local = panel.rect;
+                    Vector2 lo = RectTransformUtility.WorldToScreenPoint(null, matrix.MultiplyPoint3x4(item.Local.min));
+                    Vector2 hi = RectTransformUtility.WorldToScreenPoint(null, matrix.MultiplyPoint3x4(item.Local.max));
+                    item.ScreenRect = Rect.MinMaxRect(lo.x, lo.y, hi.x, hi.y);
+                }
+                _occupied.Add(item.ScreenRect);
+            }
+        }
+
+        // 각 변의 투영점과 금지 구간 양 끝 중 가장 가까운 유효점을 고른다.
+        private Vector2 PlaceEdge(Vector2 desired, Vector2 half, float gap, float margin, UIWorldMarkerIcon icon)
+        {
+            Rect safe = Screen.safeArea;
+            Vector2 inset = Vector2.Max(half + Vector2.one * gap, Vector2.one * margin);
+            Vector2 lo = safe.min + inset, hi = safe.max - inset;
+            Vector2 best = new Vector2(Mathf.Clamp(desired.x, lo.x, hi.x), Mathf.Clamp(desired.y, lo.y, hi.y));
+            float score = float.MaxValue;
+            int side = -1;
+            for (int edge = 0; edge < 4; edge++)
+            {
+                bool vertical = edge < 2;
+                float fixedAxis = edge switch { 0 => lo.x, 1 => hi.x, 2 => lo.y, _ => hi.y };
+                float radius = (vertical ? half.y : half.x) + gap;
+                for (int i = -1; i < _occupied.Count * 2; i++)
+                {
+                    float axis = vertical ? desired.y : desired.x;
+                    if (i >= 0)
+                    {
+                        Rect obstacle = _occupied[i / 2];
+                        axis = (i & 1) == 0
+                            ? (vertical ? obstacle.yMin : obstacle.xMin) - radius - .5f
+                            : (vertical ? obstacle.yMax : obstacle.xMax) + radius + .5f;
+                    }
+                    var point = vertical ? new Vector2(fixedAxis, Mathf.Clamp(axis, lo.y, hi.y))
+                                         : new Vector2(Mathf.Clamp(axis, lo.x, hi.x), fixedAxis);
+                    float cost = Vector2.Distance(point, desired) + (icon.Edge == edge ? 0 : gap);
+                    if (cost >= score) continue;
+                    var padding = half + Vector2.one * gap;
+                    Rect area = new Rect(point - padding, padding * 2);
+                    bool free = true;
+                    foreach (var other in _occupied)
+                        if (area.Overlaps(other)) { free = false; break; }
+                    if (!free) continue;
+                    best = point;
+                    side = edge;
+                    score = cost;
+                }
+            }
+            icon.Edge = side;
+            _occupied.Add(new Rect(best - half, half * 2));
+            return best;
+        }
 
         #region UI_Base
 
@@ -97,6 +185,9 @@ namespace UPlayGround.UI
 
             _sweep.Clear();
 
+            bool collected = false;
+            if (!_markerCanvas) _markerCanvas = _markerContainer.GetComponentInParent<Canvas>();
+            float pixels = _markerCanvas ? _markerCanvas.scaleFactor : 1;
             var markers = WorldMarkerRegistry.Active;
             for (int m = markers.Count - 1; m >= 0; m--)
             {
@@ -125,6 +216,11 @@ namespace UPlayGround.UI
                 if (!onScreen && !clampEdge)
                     continue; // 오프스크린 + 클램프 미사용 → 숨김
 
+                UIWorldMarkerIcon icon = GetOrCreate(marker.id);
+                float dist = Mathf.Sqrt(sqrDist);
+                float scale = scaleByDistance && scaleFalloff > 0f
+                    ? baseScale * Mathf.Lerp(1f, minScale, Mathf.Clamp01(dist / scaleFalloff)) : baseScale;
+                bool withText = showDistance && !marker.hideDistance && dist >= hideWithin;
                 Vector3 screenPos;
                 if (onScreen)
                 {
@@ -144,23 +240,18 @@ namespace UPlayGround.UI
                         halfW / Mathf.Max(Mathf.Abs(dx), 0.0001f),
                         halfH / Mathf.Max(Mathf.Abs(dy), 0.0001f));
                     screenPos = new Vector3(screenW * 0.5f + dx * t, screenH * 0.5f + dy * t, 0f);
+                    if (!collected) { CollectPanels(); collected = true; }
+                    scale = Mathf.Max(scale, baseScale);
+                    icon.PointTo(Mathf.Atan2(dy, dx) * Mathf.Rad2Deg);
+                    screenPos = PlaceEdge(screenPos, icon.Extents(withText) * (pixels * scale),
+                        16 * screenH / 1080f, edgeMargin, icon);
                 }
 
                 RectTransformUtility.ScreenPointToLocalPointInRectangle(
                     _markerContainer, screenPos, null, out Vector2 localPoint);
 
-                // 크기: 거리 페이드 옵션.
-                float scale = baseScale;
-                float dist = Mathf.Sqrt(sqrDist);
-                if (scaleByDistance && scaleFalloff > 0f)
-                    scale = baseScale * Mathf.Lerp(1f, minScale, Mathf.Clamp01(dist / scaleFalloff));
-
-                // 거리 라벨.
-                string label = null;
-                if (showDistance && !marker.hideDistance && dist >= hideWithin)
-                    label = string.Format(distanceFormat, Mathf.RoundToInt(dist));
-
-                UIWorldMarkerIcon icon = GetOrCreate(marker.id);
+                if (onScreen) icon.ClearDirection();
+                string label = withText ? icon.Distance(distanceFormat, Mathf.RoundToInt(dist)) : null;
                 icon.Apply(localPoint, marker.icon, marker.color, scale, label);
                 _sweep.Add(marker.id);
             }

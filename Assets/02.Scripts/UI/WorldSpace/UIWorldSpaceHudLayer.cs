@@ -23,6 +23,24 @@ namespace UPlayGround.UI
         private UINpcAmbientSpeechPresenter _ambientSpeech;
         private UIGroundDropPresenter _groundDrops;
         private UIEnemyNoticePresenter _enemyNotice;
+        private WeaponWorldHud _weaponDisplay;
+        private WeaponResourceStyleSO _weaponStyle;
+
+        internal void RefreshWeaponDisplay(PlayerActor player, Components.PlayerCombat combat,
+            Components.PlayerCombat.WeaponDisplay state, WeaponResourceStyleSO style)
+        {
+            if (_weaponStyle != style)
+            {
+                _weaponDisplay?.Dispose();
+                _weaponStyle = style;
+                _weaponDisplay = new WeaponWorldHud(transform, style);
+            }
+            // 타이틀에서 생성한 레이어는 필드 카메라보다 먼저 초기화될 수 있다.
+            var camera = Svc.Camera?.GetMainCamera() ?? _mainCamera;
+            _weaponDisplay?.Refresh(player, combat, state, camera, _parentCanvasRect);
+        }
+
+        internal void HideWeaponDisplay() => _weaponDisplay?.Hide();
 
         private GameObject _hpBarPrefab;
         private GameObject _dangerRingPrefab;
@@ -90,6 +108,42 @@ namespace UPlayGround.UI
             _breakBand.gameObject.SetActive(true);
         }
 
+        private UIBreakInteraction _linkPrompt;
+        private MonsterActor _linkEnemy;
+        private PlayerActor _linkPlayer;
+
+        private void HideLinkPrompt()
+        {
+            if (_linkPlayer) _linkPlayer.SetBreakLinkPrompt(null, null);
+            if (_linkPrompt) _linkPrompt.Release();
+            _linkPrompt = null;
+            _linkEnemy = null;
+            _linkPlayer = null;
+        }
+
+        private void UpdateLinkPrompt()
+        {
+            var party = UISvc.Party;
+            var input = Svc.Input;
+            if (party == null || input == null || input.IsPlayerActionInputSuppressed ||
+                input.CurrentLayer != InputDefine.InputLayer.Level_0 ||
+                !party.TryGetBreakLink(out var enemy, out var ally))
+            {
+                HideLinkPrompt();
+                return;
+            }
+            var face = party.PartyMemberDataSO?.GetHeadSprite(ally.CharacterType);
+            if (!face) face = party.GetCharacterDefinition(ally.CharacterType)?.ultimateFaceSprite;
+            if (!face || _linkEnemy != enemy || _linkPlayer != party.ActiveCharacter) HideLinkPrompt();
+            if (!face) return;
+            if (!_linkPrompt) _linkPrompt = CreateBreakInteraction(enemy);
+            if (!_linkPrompt) return;
+            _linkEnemy = enemy;
+            _linkPlayer = party.ActiveCharacter;
+            _linkPrompt.SetCallPortrait(face);
+            _linkPlayer.SetBreakLinkPrompt(enemy, ally);
+        }
+
         private void LateUpdate()
         {
             float deltaTime = Time.deltaTime;
@@ -113,6 +167,7 @@ namespace UPlayGround.UI
             }
             TickHpBars(_activeHpBars, Time.unscaledDeltaTime);
             TickActive(_activeDangerRings, deltaTime, unscaledTime);
+            UpdateLinkPrompt();
             TickActive(_activeBreakInteractions, deltaTime, unscaledTime);
             TickActive(_activeFloaters, deltaTime, unscaledTime);
             _ambientSpeech?.ManagedLateTick();
@@ -121,7 +176,7 @@ namespace UPlayGround.UI
         }
 
         private void OnDestroy() { _ambientSpeech?.Dispose(); _groundDrops?.Dispose(); _enemyNotice?.Dispose(); }
-        private void OnDisable() { Components.MonsterBreakSignals.Exposed -= ShowPartner; _ambientSpeech?.HideAll(); _groundDrops?.HideAll(); _enemyNotice?.HideAll(); }
+        private void OnDisable() { HideWeaponDisplay(); HideLinkPrompt(); Components.MonsterBreakSignals.Exposed -= ShowPartner; _ambientSpeech?.HideAll(); _groundDrops?.HideAll(); _enemyNotice?.HideAll(); }
 
         // ── HP Bar ────────────────────────────────────────────────────────
 

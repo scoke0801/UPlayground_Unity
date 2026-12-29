@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 using UnityEngine.UI;
 using UPlayGround.InputDefine;
 using UPlayGround.Manager;
@@ -12,20 +13,71 @@ namespace UPlayGround.UI
         [SerializeField] private UIInputPromptIcon _promptIcon;
         [SerializeField] private Image _progressFill;
 
-        private bool _isSubscribed = false;
+        private RawImage _wash;
+        private TextMeshProUGUI _action;
+        private RectTransform _key;
+        private float _keyWidth;
+
+        private void PreparePrompt()
+        {
+            if (_wash) return;
+            if (!_promptIcon) _promptIcon = GetComponentInChildren<UIInputPromptIcon>(true);
+            if (!_promptIcon) return;
+            _promptIcon.StyleHud(48, 178);
+            _key = _promptIcon.transform.Find("HudKeys") as RectTransform;
+            _wash = new GameObject("Ink", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            _wash.transform.SetParent(transform, false);
+            _wash.transform.SetAsFirstSibling();
+            _wash.raycastTarget = false;
+            var theme = UIVisualThemeProvider.Current;
+            _wash.texture = theme ? theme.HudWash : null;
+            _wash.uvRect = new Rect(0, .665f, 1, .335f);
+            _wash.color = new Color(.12f, .14f, .15f, .91f);
+            _action = new GameObject("Action", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+            _action.transform.SetParent(transform, false);
+            _action.raycastTarget = false;
+            _action.color = HudGoldTrim.Ivory;
+            _action.alignment = TextAlignmentOptions.MidlineLeft;
+            _action.fontStyle = FontStyles.Bold;
+            _action.enableAutoSizing = true;
+            _action.fontSize = _action.fontSizeMax = 32;
+            _action.fontSizeMin = 18;
+            _action.textWrappingMode = TextWrappingModes.NoWrap;
+            _action.overflowMode = TextOverflowModes.Ellipsis;
+            _action.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1, -2);
+        }
+
+        private void RefreshPrompt(IActorInteractionService handler)
+        {
+            if (!_action) return;
+            string label = handler?.CurrentClosestInteractable?.InteractionLabel ?? string.Empty;
+            float width = _promptIcon.HudWidth;
+            if (_action.text == label && _keyWidth == width && _key.anchoredPosition.x < -width * .5f) return;
+            _keyWidth = width;
+            _action.text = label;
+            float length = Mathf.Min(510, _action.GetPreferredValues(label).x + 8);
+            float total = width + 18 + length;
+            _wash.rectTransform.sizeDelta = new Vector2(total + 102, 82);
+            _action.rectTransform.sizeDelta = new Vector2(length, 60);
+            _action.rectTransform.anchoredPosition = Vector2.right * ((width + 18) * .5f);
+            _key.anchoredPosition = Vector2.left * (total * .5f);
+            if (_progressFill) _progressFill.rectTransform.anchoredPosition = Vector2.left * ((total - width) * .5f);
+        }
 
         protected override void OnShow()
         {
             AnimationChange("On");
+            PreparePrompt();
             if (_promptIcon != null)
                 _promptIcon.SetAction(InputMapNames.PlayerAction, PlayerAction.Interact);
             SetProgressVisible(false);
-            SubscribeEvents();
+            RefreshPrompt(UISvc.Actors?.InteractionHandler);
         }
 
         protected override void Update()
         {
             IActorInteractionService handler = UISvc.Actors?.InteractionHandler;
+            RefreshPrompt(handler);
             if (handler == null || !handler.IsInteractionProgressActive)
             {
                 SetProgressVisible(false);
@@ -42,25 +94,11 @@ namespace UPlayGround.UI
         protected override void OnHide()
         {
             SetProgressVisible(false);
-            UnsubscribeEvents();
         }
 
         protected override void OnClose()
         {
             SetProgressVisible(false);
-            UnsubscribeEvents();
-        }
-
-        private void SubscribeEvents()
-        {
-            if (_isSubscribed) return;
-        }
-
-        private void UnsubscribeEvents()
-        {
-            if (!_isSubscribed) return;
-
-            _isSubscribed = false;
         }
 
         private void SetProgressVisible(bool visible)

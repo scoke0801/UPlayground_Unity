@@ -28,6 +28,8 @@ namespace UPlayGround.Gameplay.Interaction
         private bool _requiresArrival;
 
         /// <summary>미완료 행동과 선행 사건을 만족한 경우에만 인계를 허용한다.</summary>
+        public string InteractionLabel => "전달하기";
+
         public bool CanInteract()
         {
             // 플레이어 상태가 인계 완료까지 기다릴 수 있는 상호작용 계약이 필요하다.

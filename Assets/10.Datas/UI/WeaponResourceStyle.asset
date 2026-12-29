@@ -14,35 +14,130 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.UI::UPlayGround.UI.WeaponResourceStyleSO
   weapons:
   - weapon: 10
+    placement: 1
+    iconOffset: {x: 9, y: 4}
+    iconScale: 0.78
+    iconRotation: -10
+    cellMasks: {fileID: 2800000, guid: 10b9628fe5c34363a200de0f89eccb7f, type: 3}
+    empty: {r: 0.116, g: 0.141, b: 0.17, a: 1}
+    highlight: {r: 1, g: 0.94, b: 0.79, a: 1}
     icon: {fileID: 2800000, guid: 6ba2f4be9005463ba10d19a03661d5f9, type: 3}
-    tint: {r: 0.36, g: 0.95, b: 1, a: 1}
+    cellScale: 1.13
+    cellOffset: {x: -4, y: 0}
+    tint: {r: 0.48, g: 0.85, b: 0.88, a: 1}
   - weapon: 14
+    placement: 1
+    iconOffset: {x: 10, y: 3}
+    iconScale: 0.8
+    iconRotation: 0
+    cellMasks: {fileID: 2800000, guid: 7624e6f43ce8440bbf2a9435fe1ccfa0, type: 3}
+    empty: {r: 0.116, g: 0.141, b: 0.17, a: 1}
+    highlight: {r: 1, g: 0.94, b: 0.79, a: 1}
     icon: {fileID: 2800000, guid: 7f735ab0d74e413895825b9e254a7ca2, type: 3}
-    tint: {r: 0.88, g: 0.55, b: 1, a: 1}
+    cellScale: 1.13
+    cellOffset: {x: -2, y: 0}
+    tint: {r: 0.82, g: 0.63, b: 0.92, a: 1}
   - weapon: 3
+    placement: 2
+    iconOffset: {x: 12, y: 6}
+    iconScale: 0.8
+    iconRotation: -11
+    cellMasks: {fileID: 2800000, guid: f6cd6e1635264c458861dbb1127170f4, type: 3}
+    empty: {r: 0.116, g: 0.141, b: 0.17, a: 1}
+    highlight: {r: 1, g: 0.94, b: 0.79, a: 1}
     icon: {fileID: 2800000, guid: d56ff6d18fd94593abd8dbc35af06dce, type: 3}
-    tint: {r: 1, g: 0.68, b: 0.21, a: 1}
+    cellScale: 1.17
+    cellOffset: {x: -3, y: 0}
+    tint: {r: 0.98, g: 0.75, b: 0.43, a: 1}
   - weapon: 2
+    placement: 1
+    iconOffset: {x: 9, y: -2}
+    iconScale: 0.73
+    iconRotation: 0
+    cellMasks: {fileID: 2800000, guid: 6f78a765857d45698420ddb3d6904597, type: 3}
+    empty: {r: 0.116, g: 0.141, b: 0.17, a: 1}
+    highlight: {r: 1, g: 0.94, b: 0.79, a: 1}
     icon: {fileID: 2800000, guid: 0f39622b65a141bf94a4c729f2315293, type: 3}
-    tint: {r: 0.4, g: 1, b: 0.64, a: 1}
+    cellScale: 1.02
+    cellOffset: {x: -2, y: -1}
+    tint: {r: 0.48, g: 0.85, b: 0.66, a: 1}
   - weapon: 13
+    placement: 1
+    iconOffset: {x: 7, y: 2}
+    iconScale: 0.82
+    iconRotation: -10
+    cellMasks: {fileID: 2800000, guid: bb764f7be1ee4b3cbe1b53b270de9562, type: 3}
+    empty: {r: 0.116, g: 0.141, b: 0.17, a: 1}
+    highlight: {r: 1, g: 0.94, b: 0.79, a: 1}
     icon: {fileID: 2800000, guid: f9bfab4f81234e648107e6e498f6a3de, type: 3}
-    tint: {r: 1, g: 0.37, b: 0.33, a: 1}
+    cellScale: 1.12
+    cellOffset: {x: -3, y: 0}
+    tint: {r: 0.99, g: 0.51, b: 0.38, a: 1}
   - weapon: 4
+    placement: 3
+    iconOffset: {x: 8, y: -2}
+    iconScale: 0.8
+    iconRotation: -10
+    cellMasks: {fileID: 2800000, guid: eba1ffe9ef1f44d1a22a4c26bf660859, type: 3}
+    empty: {r: 0.116, g: 0.141, b: 0.17, a: 1}
+    highlight: {r: 1, g: 0.94, b: 0.79, a: 1}
     icon: {fileID: 2800000, guid: 082e7480bb26457a8a965f38fa0aa1e9, type: 3}
-    tint: {r: 0.76, g: 0.65, b: 1, a: 1}
+    cellScale: 1.03
+    cellOffset: {x: -2, y: 0}
+    tint: {r: 0.75, g: 0.69, b: 0.96, a: 1}
   - weapon: 5
+    placement: 6
+    iconOffset: {x: 10, y: -1}
+    iconScale: 0.82
+    iconRotation: -5
+    cellMasks: {fileID: 2800000, guid: 29d392a519df4adfbb7dc1c6af5f3cb7, type: 3}
+    empty: {r: 0.116, g: 0.141, b: 0.17, a: 1}
+    highlight: {r: 1, g: 0.94, b: 0.79, a: 1}
     icon: {fileID: 2800000, guid: 3d40caef8cbc4a76b1deb38faa45b902, type: 3}
-    tint: {r: 0.21, g: 1, b: 0.86, a: 1}
+    cellScale: 1.17
+    cellOffset: {x: -3, y: 0}
+    tint: {r: 0.44, g: 0.9, b: 0.78, a: 1}
+  - weapon: 11
+    placement: 2
+    iconOffset: {x: 13, y: -6}
+    iconScale: 0.82
+    iconRotation: -35
+    cellMasks: {fileID: 2800000, guid: 331f0576e9314fbc977e7e1170f9b9b8, type: 3}
+    empty: {r: 0.116, g: 0.141, b: 0.17, a: 1}
+    highlight: {r: 1, g: 0.94, b: 0.79, a: 1}
+    icon: {fileID: 2800000, guid: 409bccb8f72d49488f280f70115d89e7, type: 3}
+    cellScale: 1.05
+    cellOffset: {x: -8, y: 0}
+    tint: {r: 0.97, g: 0.57, b: 0.4, a: 1}
+  readyMaterial: {fileID: 2100000, guid: da8fe752bdbe46f2a705924451b972b4, type: 2}
   background: {fileID: 2800000, guid: 537c8bea968c436c90cee6aaf9262967, type: 3}
   glow: {fileID: 2800000, guid: 834e143b8824419b81f1a8a8a95ad375, type: 3}
   stroke: {fileID: 2800000, guid: 690af3c719084327afc8e6fec715a1b5, type: 3}
-  trim: {r: 0.81, g: 0.69, b: 0.46, a: 0.94}
+  trim: {r: 0.72, g: 0.63, b: 0.47, a: 0.94}
   unlit: {r: 0.095, g: 0.115, b: 0.14, a: 1}
   glint: {fileID: 2800000, guid: 57d5f6dec073446d989c08cd73ac29a1, type: 3}
   offset: {x: -382, y: -120}
   size: 350
-  riseSeconds: 0.65
-  riseDistance: 54
-  idleAlpha: 0.22
+  riseSeconds: 0.29
+  spendSeconds: 0.12
+  idleAlpha: 0.62
   pulseAlpha: 0.52
+  waistOffset: {x: 155, y: 0}
+  markOffset: {x: 24, y: 106}
+  bossOffset: {x: 172, y: 12}
+  waistHeight: 1.12
+  fallbackHeight: 1.2
+  cellSize: 52
+  spacing: 48
+  markSize: 86
+  arcRadius: 119
+  expirySeconds: 2
+  coolingSeconds: 0.6
+  pulseFrequency: 1
+  breath: {r: 0.36, g: 0.89, b: 0.75, a: 1}
+  warning: {r: 1, g: 0.46, b: 0.32, a: 1}
+  burning: {r: 1, g: 0.68, b: 0.28, a: 1}
+  ember: {r: 0.73, g: 0.53, b: 0.42, a: 1}
+  fullMarkSound: Contact_Ready
+  coolingSound: Contact_Nick
+  cueVolume: 0.35

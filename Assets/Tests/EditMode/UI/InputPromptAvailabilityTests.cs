@@ -12,6 +12,50 @@ namespace UPlayGround.UI.Tests
     public sealed class InputPromptAvailabilityTests
     {
         [Test]
+        public void 기본_마우스와_패드_입력에_전용_표시가_있다()
+        {
+            var asset = InputActionAsset.FromJson(System.IO.File.ReadAllText(
+                "Assets/Resources/Input/PlayerInputActions.inputactions"));
+            try
+            {
+                foreach (var binding in asset.bindings)
+                {
+                    string path = binding.path;
+                    if (binding.isComposite || path.StartsWith("<Keyboard>")) continue;
+                    Assert.That(HudSymbol(path)[1], Is.Not.EqualTo("미지정"), path);
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(asset);
+            }
+        }
+
+        [TestCase("<Mouse>/middleButton", "WheelPress", null)]
+        [TestCase("<Mouse>/scroll/up", "WheelUp", null)]
+        [TestCase("<Mouse>/scroll/down", "WheelDown", null)]
+        [TestCase("<Mouse>/scroll", "WheelScroll", null)]
+        [TestCase("<Gamepad>/leftStickPress", "StickPress", "L3")]
+        [TestCase("<Gamepad>/rightStickPress", "StickPress", "R3")]
+        [TestCase("<Gamepad>/leftStick", "StickMove", "L")]
+        [TestCase("<Gamepad>/rightStick", "StickMove", "R")]
+        [TestCase("<DualSenseGamepadHID>/rightStick/left", "StickLeft", "R")]
+        public void 휠과_스틱은_누르기와_이동을_구분한다(string path, string shape, string label)
+        {
+            var symbol = HudSymbol(path);
+            Assert.That(symbol[0].ToString(), Is.EqualTo(shape));
+            Assert.That(symbol[1], Is.EqualTo(label));
+        }
+
+        private static System.Runtime.CompilerServices.ITuple HudSymbol(string path)
+        {
+            var device = path.StartsWith("<Mouse>") ? ActiveInputDevice.KeyboardMouse : ActiveInputDevice.Gamepad;
+            var glyph = InputGlyphResolver.ResolvePaths(null, path, "미지정", device, GamepadBrand.Generic, null);
+            var describe = typeof(UIInputPromptIcon).GetMethod("Describe", BindingFlags.Static | BindingFlags.NonPublic);
+            return (System.Runtime.CompilerServices.ITuple)describe.Invoke(null, new object[] { glyph.Primary, GamepadBrand.Generic });
+        }
+
+        [Test]
         public void 아래화면이늦게닫혀도_새화면의선택을유지한다()
         {
             var eventObject = new GameObject("EventSystem", typeof(EventSystem));

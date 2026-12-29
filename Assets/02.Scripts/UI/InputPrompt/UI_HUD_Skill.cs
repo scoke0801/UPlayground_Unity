@@ -107,6 +107,8 @@ namespace UPlayGround.UI.InputPrompt
         protected override void OnShow()
         {
             base.OnShow();
+            Canvas.preWillRenderCanvases -= RefreshWeaponHud;
+            Canvas.preWillRenderCanvases += RefreshWeaponHud;
 
             EnsureSlotsBound();
             EnsureModifierPrompt(UIVisualThemeProvider.Current);
@@ -144,6 +146,8 @@ namespace UPlayGround.UI.InputPrompt
 
         private void Teardown()
         {
+            _weaponHud?.Hide();
+            Canvas.preWillRenderCanvases -= RefreshWeaponHud;
             _landscapeTween?.Kill();
             _landscapeTween = null;
             foreach (var slot in _slots) slot?.StopPaintBloom();
@@ -190,6 +194,7 @@ namespace UPlayGround.UI.InputPrompt
             background.rectTransform.SetParent(source.transform.parent, false);
             background.rectTransform.SetAsFirstSibling();
             background.rectTransform.sizeDelta = CombatHudSize;
+            UI_HUD_WorldMarker.Avoid(background.rectTransform);
             background.raycastTarget = false;
             background.sprite = theme != null ? theme.CombatPanel : null;
             background.enabled = background.sprite != null;
@@ -201,6 +206,7 @@ namespace UPlayGround.UI.InputPrompt
             {
                 _skillBackground = Instantiate(background, background.transform.parent);
                 _skillBackground.name = "SkillLandscape";
+                UI_HUD_WorldMarker.Avoid(_skillBackground.rectTransform);
                 _skillBackground.transform.SetSiblingIndex(1);
                 _skillBackground.sprite = theme.SkillLandscape;
                 _skillBackground.color = new Color(.76f, .8f, .82f, theme.HudInkOpacity);
@@ -380,7 +386,7 @@ namespace UPlayGround.UI.InputPrompt
             ComboInputToken.LightAttack or ComboInputToken.Skill1 => PanelCenter + Vector2.left * 112,
             ComboInputToken.HeavyAttack or ComboInputToken.Equipped2 => PanelCenter + Vector2.up * 106,
             ComboInputToken.Jump or ComboInputToken.Equipped3 => PanelCenter + Vector2.right * 112,
-            ComboInputToken.Dash or ComboInputToken.Equipped4 => PanelCenter + Vector2.down * 106,
+            ComboInputToken.Dash or ComboInputToken.Equipped4 => PanelCenter + Vector2.down * 111,
             _ => Vector2.zero,
         };
 
@@ -624,6 +630,19 @@ namespace UPlayGround.UI.InputPrompt
             }
         }
 
+        private int _lastWeaponAnimationFrame = -1;
+
+        // 모션 이벤트가 LateUpdate에 소모한 값까지 캔버스 갱신 직전에 반영한다.
+        private void RefreshWeaponHud()
+        {
+            if (!IsVisible || _weaponHud == null) return;
+            var player = UISvc.Party?.ActiveCharacter ?? UISvc.Actors?.Player;
+            _weaponHud.Refresh(player);
+            if (_lastWeaponAnimationFrame == Time.frameCount) return;
+            _lastWeaponAnimationFrame = Time.frameCount;
+            _weaponHud.Animate();
+        }
+
         // ── 콤보 다음 키 강조(입력 변화 시에만) ──────────────────────
         protected override void Update()
         {
@@ -640,11 +659,9 @@ namespace UPlayGround.UI.InputPrompt
                 if (_player != player || !ReferenceEquals(_abilityReader, reader))
                     Bind(player);
                 ApplyGaugeStates();
-                _weaponHud?.Refresh(_combat);
                 _nextStateRefresh = Time.unscaledTime + _stateRefreshInterval;
             }
 
-            _weaponHud?.Animate();
             if (_player == null || _combat == null) return;
 
             var window  = _player.ComboInputTracker.GetWindow();

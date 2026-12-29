@@ -51,6 +51,8 @@ namespace UPlayGround.Gameplay.World
             _contents.SetActive(available);
         }
 
+        public string InteractionLabel => "줍기";
+
         public bool CanInteract() => isActiveAndEnabled && !_taking && _flags != null
             && _trigger.enabled && !_flags.GetFlag(_key);
 

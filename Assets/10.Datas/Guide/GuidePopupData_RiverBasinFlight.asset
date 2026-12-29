@@ -18,4 +18,8 @@ MonoBehaviour:
     _video: {fileID: 0}
     _loopVideo: 0
     _title: 행글라이더 타기
-    _body: "발밑이 평평한 곳에서 도약하세요. 키보드는 Q, 패드는 왼쪽 스틱을 누른 채 아래쪽 버튼을 누르면 돼요. 날개를 잡으면 상자가 있는 낮은 턱을 향해 방향을 잡으세요. 아래로 내려가 땅에 닿으면 걸을 수 있어요."
+    _body: "평평한 곳에서 도약하세요. 날개를 잡으면 상자가 보이는 낮은 턱으로 방향을 잡으세요. 땅에 닿으면 다시 걸을 수 있어요."
+    _controls:
+    - map: PlayerAction
+      action: SuperJump
+      label: 도약

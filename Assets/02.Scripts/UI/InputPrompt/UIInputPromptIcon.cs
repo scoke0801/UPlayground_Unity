@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UPlayGround.InputDefine;
 using UPlayGround.Manager;
-using UPlayGround.UI.InputPrompt;
+using Shape = UPlayGround.UI.HudGoldTrim.Shape;
 
 namespace UPlayGround.UI.InputPrompt
 {
@@ -69,83 +69,171 @@ namespace UPlayGround.UI.InputPrompt
         private IInputService _inputManager;
         private string _sharedModifier;
         private bool _showModifierOnly;
-        private Image _leftKey, _rightKey;
-        private bool _compactPair;
-
-        private HudGoldTrim _cap;
-        private TMP_Text _capText;
+        private RectTransform _keys;
+        internal float HudWidth { get; private set; }
         private float _capHeight, _capWidth;
+        private readonly List<(HudGoldTrim cap, TMP_Text label)> _caps = new();
 
         internal void StyleHud(float height, float maxWidth)
         {
             _capHeight = height;
             _capWidth = maxWidth;
-            // 기술 전환과 구조 안내는 이미 꾸민 키를 복제할 수 있다.
-            var existing = transform.Find("HudKey");
-            if (existing)
+            if (!_keys)
             {
-                _cap = existing.GetComponent<HudGoldTrim>();
-                _capText = existing.GetComponentInChildren<TMP_Text>(true);
+                // 기술 전환 안내는 이미 키가 생성된 슬롯을 복제할 수 있다.
+                _keys = transform.Find("HudKeys") as RectTransform;
+                if (!_keys)
+                {
+                    _keys = new GameObject("HudKeys", typeof(RectTransform)).GetComponent<RectTransform>();
+                    _keys.SetParent(transform, false);
+                }
+                foreach (Transform child in _keys)
+                    _caps.Add((child.GetComponent<HudGoldTrim>(), child.GetComponentInChildren<TMP_Text>(true)));
+                _keys.gameObject.SetActive(false);
             }
-            else
-            {
-                _cap = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Key, Vector2.one * height, Vector2.zero);
-                _cap.name = "HudKey";
-                _capText = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
-                _capText.transform.SetParent(_cap.transform, false);
-                _capText.raycastTarget = false;
-                _capText.alignment = TextAlignmentOptions.Midline;
-                _capText.color = HudGoldTrim.Ivory;
-                _capText.textWrappingMode = TextWrappingModes.NoWrap;
-                _capText.enableAutoSizing = true;
-                _capText.fontSizeMin = 6;
-            }
-            _capText.fontSizeMax = height * .72f;
             Refresh();
         }
 
-        private void DrawHudKey(in InputGlyphResult result)
+        private void AddCap(bool separator)
+        {
+            var cap = HudGoldTrim.Create(_keys, separator ? Shape.Plus : Shape.Key, Vector2.zero, Vector2.zero);
+            TMP_Text label = null;
+            if (!separator)
+            {
+                label = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+                label.transform.SetParent(cap.transform, false);
+                label.raycastTarget = false;
+                label.alignment = TextAlignmentOptions.Midline;
+                label.color = HudGoldTrim.Ivory;
+                label.textWrappingMode = TextWrappingModes.NoWrap;
+                label.enableAutoSizing = true;
+                label.fontSizeMin = 6;
+            }
+            _caps.Add((cap, label));
+        }
+
+        private static (Shape shape, string label) Describe(in GlyphPart part, GamepadBrand brand)
+        {
+            bool ps = brand == GamepadBrand.PlayStation;
+            bool ns = brand == GamepadBrand.Switch;
+            string path = part.ControlPath?.ToLowerInvariant();
+            if (path != null && !path.StartsWith("<gamepad>/", System.StringComparison.Ordinal)
+                && InputGlyphResolver.IsGamepadPath(path))
+            {
+                int slash = path.IndexOf('/');
+                if (slash > 0) path = "<gamepad>" + path.Substring(slash);
+            }
+            return path switch
+            {
+                "<keyboard>/uparrow" => (Shape.ArrowUp, null),
+                "<keyboard>/rightarrow" => (Shape.ArrowRight, null),
+                "<keyboard>/downarrow" => (Shape.ArrowDown, null),
+                "<keyboard>/leftarrow" => (Shape.ArrowLeft, null),
+                "<keyboard>/escape" => (Shape.Key, "Esc"),
+                "<keyboard>/ctrl" or "<keyboard>/leftctrl" or "<keyboard>/rightctrl" => (Shape.Key, "Ctrl"),
+                "<mouse>/leftbutton" => (Shape.LeftMouse, null),
+                "<mouse>/rightbutton" => (Shape.RightMouse, null),
+                "<mouse>/middlebutton" or "<mouse>/presswheel" => (Shape.WheelPress, null),
+                "<mouse>/scroll/up" or "<mouse>/scrollup" => (Shape.WheelUp, null),
+                "<mouse>/scroll/down" or "<mouse>/scrolldown" => (Shape.WheelDown, null),
+                "<mouse>/scroll" or "<mouse>/scroll/y" => (Shape.WheelScroll, null),
+                "<mouse>/delta" or "<mouse>/position" => (Shape.MouseMove, null),
+                "<mouse>/backbutton" => (Shape.MouseBack, null),
+                "<mouse>/forwardbutton" => (Shape.MouseForward, null),
+                "<gamepad>/dpad" => (Shape.Dpad, null),
+                "<gamepad>/start" or "<gamepad>/startbutton" => (Shape.Key, ps ? "Options" : ns ? "+" : "Menu"),
+                "<gamepad>/select" or "<gamepad>/selectbutton" => (Shape.Key, ps ? "Share" : ns ? "-" : "View"),
+                "<gamepad>/touchpadbutton" => (Shape.Key, "Pad"),
+                "<gamepad>/lefttrigger" => (Shape.Trigger, ps ? "L2" : ns ? "ZL" : "LT"),
+                "<gamepad>/righttrigger" => (Shape.Trigger, ps ? "R2" : ns ? "ZR" : "RT"),
+                "<gamepad>/leftshoulder" => (Shape.Shoulder, ps ? "L1" : ns ? "L" : "LB"),
+                "<gamepad>/rightshoulder" => (Shape.Shoulder, ps ? "R1" : ns ? "R" : "RB"),
+                "<gamepad>/buttonwest" => ps ? (Shape.Square, null) : (Shape.Button, ns ? "Y" : "X"),
+                "<gamepad>/buttonnorth" => ps ? (Shape.Triangle, null) : (Shape.Button, ns ? "X" : "Y"),
+                "<gamepad>/buttoneast" => ps ? (Shape.Circle, null) : (Shape.Button, ns ? "A" : "B"),
+                "<gamepad>/buttonsouth" => ps ? (Shape.Cross, null) : (Shape.Button, ns ? "B" : "A"),
+                "<gamepad>/dpad/up" => (Shape.Up, null),
+                "<gamepad>/dpad/right" => (Shape.Right, null),
+                "<gamepad>/dpad/down" => (Shape.Down, null),
+                "<gamepad>/dpad/left" => (Shape.Left, null),
+                "<gamepad>/leftstickpress" or "<gamepad>/leftstickbutton" or "<gamepad>/l3" => (Shape.StickPress, "L3"),
+                "<gamepad>/rightstickpress" or "<gamepad>/rightstickbutton" or "<gamepad>/r3" => (Shape.StickPress, "R3"),
+                "<gamepad>/leftstick" => (Shape.StickMove, "L"),
+                "<gamepad>/rightstick" => (Shape.StickMove, "R"),
+                "<gamepad>/leftstick/up" => (Shape.StickUp, "L"),
+                "<gamepad>/leftstick/right" => (Shape.StickRight, "L"),
+                "<gamepad>/leftstick/down" => (Shape.StickDown, "L"),
+                "<gamepad>/leftstick/left" => (Shape.StickLeft, "L"),
+                "<gamepad>/rightstick/up" => (Shape.StickUp, "R"),
+                "<gamepad>/rightstick/right" => (Shape.StickRight, "R"),
+                "<gamepad>/rightstick/down" => (Shape.StickDown, "R"),
+                "<gamepad>/rightstick/left" => (Shape.StickLeft, "R"),
+                "<gamepad>/leftstick/x" => (Shape.StickX, "L"),
+                "<gamepad>/leftstick/y" => (Shape.StickY, "L"),
+                "<gamepad>/rightstick/x" => (Shape.StickX, "R"),
+                "<gamepad>/rightstick/y" => (Shape.StickY, "R"),
+                _ => (Shape.Key, part.Text)
+            };
+        }
+
+        private void DrawHudKey(in InputGlyphResult result, GamepadBrand brand)
         {
             if (_iconImage) _iconImage.enabled = false;
             if (_fallbackLabel) _fallbackLabel.enabled = false;
             if (_comboContainer) _comboContainer.gameObject.SetActive(false);
-            bool single = result.Count == 1 || (_showModifierOnly && result.Count == 2);
-            string path = single ? result.Primary.ControlPath : null;
-            var shape = HudGoldTrim.Shape.Key;
-            if (string.Equals(path, "<Mouse>/leftButton", System.StringComparison.OrdinalIgnoreCase))
-                shape = HudGoldTrim.Shape.LeftMouse;
-            if (string.Equals(path, "<Mouse>/rightButton", System.StringComparison.OrdinalIgnoreCase))
-                shape = HudGoldTrim.Shape.RightMouse;
-            _cap.gameObject.SetActive(true);
-            _cap.SetKeyShape(shape);
-            bool keyboard = shape == HudGoldTrim.Shape.Key;
-            _capText.enabled = keyboard;
-            float width = _capHeight * .74f;
-            if (keyboard)
+            _keys.gameObject.SetActive(true);
+            int count = _showModifierOnly && result.Count == 2 ? 1 : result.Count;
+            int length = count * 2 - 1;
+            while (_caps.Count < length) AddCap(_caps.Count % 2 != 0);
+            float gap = _capHeight * .12f;
+            float width = 0;
+            for (int i = 0; i < _caps.Count; i++)
             {
-                string label = single ? result.Primary.Text : result.GetDisplayText("+");
-                _capText.text = label;
-                width = Mathf.Clamp(_capText.GetPreferredValues(label).x + _capHeight * .38f, _capHeight, _capWidth);
-                _capText.rectTransform.sizeDelta = new Vector2(width - 6, _capHeight - 2);
+                var (cap, label) = _caps[i];
+                cap.gameObject.SetActive(i < length);
+                if (i >= length) continue;
+                float h = _capHeight;
+                float w;
+                if (!label)
+                {
+                    w = h *= .34f;
+                }
+                else
+                {
+                    var (shape, text) = Describe(result.Parts[i / 2], brand);
+                    cap.SetKeyShape(shape);
+                    label.enabled = text != null;
+                    w = shape switch
+                    {
+                        Shape.LeftMouse or Shape.RightMouse or >= Shape.WheelPress and <= Shape.MouseForward => h * .74f,
+                        Shape.Trigger or Shape.Shoulder => h * 1.34f,
+                        _ => h
+                    };
+                    if (text != null)
+                    {
+                        label.text = text;
+                        label.fontSizeMax = label.fontSize = h * (shape switch
+                        {
+                            Shape.StickPress => .52f,
+                            >= Shape.StickMove and <= Shape.StickY => .48f,
+                            _ => .72f
+                        });
+                        if (shape == Shape.Key)
+                            w = Mathf.Clamp(label.GetPreferredValues(text).x + h * .38f, h, _capWidth);
+                        label.rectTransform.sizeDelta = new Vector2(w - 6, h - 2);
+                    }
+                }
+                cap.rectTransform.sizeDelta = new Vector2(w, h);
+                cap.rectTransform.anchoredPosition = Vector2.right * (width + w * .5f);
+                width += w + gap;
             }
-            _cap.rectTransform.sizeDelta = new Vector2(width, _capHeight);
-        }
-
-        internal void EnableCompactPair()
-        {
-            _compactPair = true;
-            Refresh();
-        }
-
-        private Image AddKey(float offset)
-        {
-            var key = new GameObject("Key", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-            key.transform.SetParent(transform, false);
-            key.rectTransform.anchoredPosition = Vector2.right * offset;
-            key.rectTransform.sizeDelta = Vector2.one * 34;
-            key.preserveAspect = true;
-            key.raycastTarget = false;
-            return key;
+            width -= gap;
+            // 조합 전체를 함께 축소해 양쪽 키의 높이와 간격을 유지한다.
+            _keys.sizeDelta = Vector2.zero;
+            float scale = Mathf.Min(1, _capWidth / width);
+            _keys.localScale = Vector3.one * scale;
+            HudWidth = width * scale;
+            _keys.anchoredPosition = Vector2.left * (HudWidth * .5f);
         }
         private readonly List<UIInputPromptGlyphItem> _comboPool = new();
         public bool IsVisible { get; private set; }
@@ -226,36 +314,20 @@ namespace UPlayGround.UI.InputPrompt
                 _sharedModifier == null ? null : _inputManager.GetAction(_mapName, _sharedModifier));
             bool matchesDevice = _deviceFilter.Matches(device);
             bool visible = matchesDevice && (result.IsValid || !_hideWhenUnbound);
-            if (_leftKey) _leftKey.enabled = _rightKey.enabled = false;
-            if (_cap && _cap.gameObject.activeSelf && (!visible || device != ActiveInputDevice.KeyboardMouse || !result.IsValid))
-                _cap.gameObject.SetActive(false);
+            if (_keys && (!visible || !result.IsValid)) _keys.gameObject.SetActive(false);
             SetVisible(visible);
             if (!visible)
                 return;
 
-            if (_cap && result.IsValid && device == ActiveInputDevice.KeyboardMouse)
+            if (_keys && result.IsValid)
             {
-                DrawHudKey(result);
+                DrawHudKey(result, brand);
                 return;
             }
 
             bool canRenderCombo = result.Count > 1 && _comboContainer != null && _comboItemTemplate != null;
             if (_showModifierOnly && result.Count == 2)
                 RenderSingle(result.Primary);
-            else if (_compactPair && result.Count == 2 && result.Parts[0].HasSprite && result.Parts[1].HasSprite)
-            {
-                if (!_leftKey)
-                {
-                    _leftKey = AddKey(-21);
-                    _rightKey = AddKey(21);
-                }
-                if (_iconImage) _iconImage.enabled = false;
-                if (_comboContainer) _comboContainer.gameObject.SetActive(false);
-                if (_fallbackLabel) _fallbackLabel.enabled = false;
-                _leftKey.sprite = result.Parts[0].Sprite;
-                _rightKey.sprite = result.Parts[1].Sprite;
-                _leftKey.enabled = _rightKey.enabled = true;
-            }
             else if (canRenderCombo)
                 RenderCombo(result.Parts);
             else if (result.Count > 1 && _fallbackLabel != null)

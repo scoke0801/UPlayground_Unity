@@ -27,6 +27,9 @@ namespace UPlayGround.UI
         [Range(0.1f, 1f)] [SerializeField] private float _introScale = 0.90f;
         [Min(1f)] [SerializeField] private float _mergePulseScale = 1.06f;
 
+        [Min(0)] [SerializeField] private float _importantExtraHold = .92f;
+        private TextMeshProUGUI _quantity;
+        private bool Important => _itemData != null && _itemData.itemRarity >= ItemRarity.UNIQUE;
         private Sequence _sequence;
         private Action<UI_HUD_ItemAcquisitionEntry> _onExpired;
         private ItemSO _itemData;
@@ -41,6 +44,20 @@ namespace UPlayGround.UI
             if (_visualRoot == null)
                 _visualRoot = _rectTransform;
 
+            _itemInfoText.fontSizeMax = 32;
+            _itemInfoText.enableAutoSizing = true;
+            _itemInfoText.alignment = TextAlignmentOptions.MidlineLeft;
+            _itemInfoText.textWrappingMode = TextWrappingModes.NoWrap;
+            _itemInfoText.overflowMode = TextOverflowModes.Ellipsis;
+            _itemInfoText.color = HudGoldTrim.Ivory;
+            _itemIcon.preserveAspect = true;
+            _quantity = Instantiate(_itemInfoText, _visualRoot);
+            _quantity.name = "Quantity";
+            _quantity.rectTransform.anchoredPosition = new Vector2(423, 1);
+            _quantity.rectTransform.sizeDelta = new Vector2(102, 63);
+            _quantity.alignment = TextAlignmentOptions.MidlineRight;
+            _quantity.color = MenuSheet.Gold;
+            _quantity.fontSizeMax = 31;
             _restingPosition = _visualRoot.anchoredPosition;
             _restingScale = _visualRoot.localScale;
             _canvasGroup.interactable = false;
@@ -82,11 +99,8 @@ namespace UPlayGround.UI
             if (_isExpiring)
                 return;
 
-            _isExpiring = true;
             KillSequence();
-            _sequence = DOTween.Sequence().SetUpdate(true);
-            _sequence.Append(CreateAlphaTween(0f, _outroDuration, Ease.InCubic));
-            _sequence.OnComplete(Expire).SetUpdate(true);
+            Expire();
         }
 
         private void ApplyItemData()
@@ -94,7 +108,15 @@ namespace UPlayGround.UI
             if (_itemData == null)
                 return;
 
-            _rarityIcon.color = _itemData.itemRarity.ToColor();
+            Color grade = _itemData.itemRarity.ToColor();
+            _rarityIcon.color = _itemData.itemRarity <= ItemRarity.COMMON
+                ? new Color(.78f, .8f, .83f, .64f) : grade;
+            _itemInfoText.text = _itemData.itemName;
+            if (Important)
+            {
+                _itemInfoText.color = Color.Lerp(grade, Color.white, .72f);
+                _itemInfoText.fontStyle = FontStyles.Bold;
+            }
             _itemIcon.sprite = _itemData.icon;
             UpdateInfoText();
         }
@@ -105,22 +127,20 @@ namespace UPlayGround.UI
                 return;
 
             // 한글 UI 폰트(Maplestory Light SDF)에 곱하기 기호(×) 글리프가 없어 두부 문자로 깨지므로 영문 x를 쓴다.
-            _itemInfoText.text = _count > 1
-                ? $"{_itemData.itemName}  x{_count}"
-                : _itemData.itemName;
+            _quantity.text = $"x {_count}";
         }
 
         private void PlayEntrance()
         {
             KillSequence();
             _canvasGroup.alpha = 0f;
-            _visualRoot.anchoredPosition = _restingPosition + Vector2.right * _slideDistance;
+            _visualRoot.anchoredPosition = _restingPosition + Vector2.left * _slideDistance;
             _visualRoot.localScale = _restingScale * _introScale;
 
             _sequence = DOTween.Sequence().SetUpdate(true);
             _sequence.Append(CreatePositionTween(_restingPosition, _introDuration, Ease.OutCubic));
             _sequence.Join(CreateAlphaTween(1f, _introDuration, Ease.OutQuad));
-            _sequence.Join(CreateScaleTween(_restingScale, _introDuration, Ease.OutBack));
+            _sequence.Join(CreateScaleTween(_restingScale, _introDuration, Ease.OutCubic));
             AppendLifetime();
         }
 
@@ -129,17 +149,22 @@ namespace UPlayGround.UI
             KillSequence();
             _canvasGroup.alpha = 1f;
             _visualRoot.anchoredPosition = _restingPosition;
-            _visualRoot.localScale = _restingScale * _mergePulseScale;
+            _visualRoot.localScale = _restingScale;
+            _quantity.rectTransform.localScale = Vector3.one * _mergePulseScale;
 
             _sequence = DOTween.Sequence().SetUpdate(true);
-            _sequence.Append(CreateScaleTween(_restingScale, _introDuration, Ease.OutBack));
+            _sequence.Append(DOTween.To(() => _quantity.rectTransform.localScale,
+                scale => _quantity.rectTransform.localScale = scale, Vector3.one, _introDuration)
+                .SetEase(Ease.OutCubic).SetUpdate(true));
             AppendLifetime();
         }
 
         private void AppendLifetime()
         {
-            _sequence.AppendInterval(_holdDuration);
+            _sequence.AppendInterval(_holdDuration + (Important ? _importantExtraHold : 0));
             _sequence.Append(CreateAlphaTween(0f, _outroDuration, Ease.InCubic));
+            _sequence.Join(CreatePositionTween(_restingPosition + Vector2.up * (_slideDistance * .32f),
+                _outroDuration, Ease.InQuad));
             _sequence.AppendCallback(() => _isExpiring = true);
             _sequence.OnComplete(Expire).SetUpdate(true);
         }

@@ -21,6 +21,44 @@ namespace UPlayGround.UI
         [SerializeField] private TextMeshProUGUI _distanceText;
 
         private RectTransform _rect;
+        internal int Edge = -1;
+        private HudGoldTrim _arrow;
+        private int _metres = -1;
+        private string _format, _label;
+
+        internal string Distance(string format, int metres)
+        {
+            if (metres == _metres && _format == format) return _label;
+            _metres = metres;
+            _format = format;
+            return _label = string.Format(format, metres);
+        }
+
+        internal Vector2 Extents(bool withText)
+        {
+            Vector2 half = Vector2.Max(Rect.rect.size * .5f, new Vector2(43, 40));
+            if (_icon) half.x = Mathf.Max(half.x, _icon.rectTransform.rect.width * .5f);
+            if (withText && _distanceText) half.x = Mathf.Max(half.x, _distanceText.rectTransform.rect.width * .5f);
+            return half;
+        }
+
+        internal void PointTo(float degrees)
+        {
+            if (!_arrow)
+                _arrow = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Marker,
+                    Vector2.one * 34, Vector2.right * 25 + Vector2.up * 16);
+            _arrow.enabled = true;
+            _arrow.rectTransform.localRotation = Quaternion.Euler(0, 0, degrees);
+            if (_icon) _icon.rectTransform.anchoredPosition = Vector2.left * 14;
+        }
+
+        internal void ClearDirection()
+        {
+            Edge = -1;
+            if (!_arrow || !_arrow.enabled) return;
+            _arrow.enabled = false;
+            if (_icon) _icon.rectTransform.anchoredPosition = Vector2.zero;
+        }
         public RectTransform Rect => _rect != null ? _rect : (_rect = (RectTransform)transform);
 
         /// <summary>
@@ -53,6 +91,7 @@ namespace UPlayGround.UI
 
         public void SetActiveMarker(bool active)
         {
+            if (!active) ClearDirection();
             if (gameObject.activeSelf != active)
                 gameObject.SetActive(active);
         }

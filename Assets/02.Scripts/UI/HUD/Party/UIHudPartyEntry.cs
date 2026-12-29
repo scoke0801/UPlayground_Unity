@@ -23,7 +23,9 @@ namespace UPlayGround.UI
         private bool _gaugeFull;
         private TextMeshProUGUI _name, _health, _status, _effect;
         private UIHudGauge _jade, _energyRail;
-        private HudGoldTrim _frame, _knot, _track;
+        private HudGoldTrim _frame;
+        private float _energyFrom, _energyClock;
+        private bool _energyChanging;
         private UIVisualThemeSO _theme;
         private float _hpTarget = -1, _shown, _previous, _hpClock, _flashEnd;
         private bool _healing, _changing;
@@ -64,6 +66,8 @@ namespace UPlayGround.UI
             plate.transform.SetParent(transform, false);
             plate.transform.SetAsFirstSibling();
             _plate = plate;
+            UI_HUD_WorldMarker.Avoid(_characterIcon.rectTransform);
+            UI_HUD_WorldMarker.Avoid(plate.rectTransform);
             _theme = UIVisualThemeProvider.Current;
             plate.texture = _theme && _theme.HudWash ? _theme.HudWash : ink;
             plate.color = new Color(.89f, .98f, 1, .86f);
@@ -95,8 +99,29 @@ namespace UPlayGround.UI
                 _characterIcon.rectTransform.SetParent(mask.transform, false);
                 _characterIcon.preserveAspect = true;
             }
+            if (_swapCooldownRoot && _swapCooldownFill && _swapCooldownText)
+            {
+                var root = (RectTransform)_swapCooldownRoot.transform;
+                root.anchoredPosition = backing.rectTransform.anchoredPosition;
+                root.sizeDelta = Vector2.one * 116;
+                var shade = new GameObject("CooldownInk", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+                shade.transform.SetParent(root, false);
+                shade.transform.SetAsFirstSibling();
+                shade.rectTransform.sizeDelta = root.sizeDelta;
+                shade.texture = disc;
+                shade.color = new Color(.04f, .045f, .055f, .5f);
+                shade.raycastTarget = false;
+                _swapCooldownFill.rectTransform.sizeDelta = root.sizeDelta;
+                _swapCooldownFill.rectTransform.anchoredPosition = Vector2.zero;
+                _swapCooldownFill.color = new Color(.02f, .02f, .03f, .3f);
+                _swapCooldownFill.raycastTarget = false;
+                _swapCooldownText.rectTransform.anchoredPosition = Vector2.zero;
+                _swapCooldownText.fontSize = 40;
+                _swapCooldownText.fontStyle = FontStyles.Bold;
+                _swapCooldownText.color = HudGoldTrim.Ivory;
+                _swapCooldownText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(1, -2);
+            }
             _frame = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Portrait, Vector2.one * 130, backing.rectTransform.anchoredPosition);
-            _knot = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Knot, Vector2.one * 28, new Vector2(1.5f, -55));
             _name = AddText("Name", 192, 36, 132, 28, false);
             _status = AddText("State", 309, 36, 100, 21, true);
             _effect = AddText("Effect", 386, 36, 50, 18, true);
@@ -109,10 +134,12 @@ namespace UPlayGround.UI
             var border = transform.Find("HpFullBar") as RectTransform;
             if (border) border.gameObject.SetActive(false);
             _hpFill.enabled = false;
-            _track = HudGoldTrim.Create(transform, HudGoldTrim.Shape.Track, new Vector2(460, 22), new Vector2(305, 2));
             _jade = UIHudGauge.Create(transform, false);
             _energyRail = UIHudGauge.Create(transform, true);
+            _jade.transform.SetSiblingIndex(_frame.transform.GetSiblingIndex());
+            _energyRail.transform.SetSiblingIndex(_frame.transform.GetSiblingIndex());
             _health = AddText("Health", 470, 36, 210, 34, true);
+            _health.color = new Color32(255, 253, 243, 255);
             _health.rectTransform.pivot = Vector2.right + Vector2.up * .5f;
             _health.rectTransform.anchoredPosition = new Vector2(531, 36);
             _lastRatio = _hpTarget = -1;
@@ -127,8 +154,16 @@ namespace UPlayGround.UI
             float pulse = danger && !reduceMotion ? .5f + .5f * Mathf.Sin(clock * Mathf.PI * 2 / _theme.dangerPeriod) : 0;
             float flash = reduceMotion ? 0 : Mathf.Clamp01((_flashEnd - clock) / _theme.chargedFlash);
             var tint = danger ? Color.Lerp(HudGoldTrim.Gold, HealthColor(), .5f + pulse * (_active ? .45f : .18f)) : Color.white;
+            _frame.SetAccent(reduceMotion || _isDead ? 0 : Mathf.Clamp01((_swapFlashEnd - clock) * 5));
             var color = Color.Lerp(tint, Color.white, flash);
             if (_frame.canvasRenderer.GetColor() != color) _frame.canvasRenderer.SetColor(color);
+            if (_energyChanging)
+            {
+                float t = reduceMotion ? 1 : Mathf.Clamp01((clock - _energyClock) / _theme.healDuration);
+                _energyChanging = t < 1;
+                float trail = Mathf.SmoothStep(_energyFrom, _lastRatio, t);
+                ShowEnergy(_energyFrom < _lastRatio ? t : 0, trail);
+            }
             if (_sweeping)
             {
                 _sweeping = flash > 0;
@@ -137,11 +172,11 @@ namespace UPlayGround.UI
             }
         }
 
-        private void ShowEnergy(float sweep)
+        private void ShowEnergy(float sweep, float trail = 0)
         {
             if (!_energyRail) return;
-            Color gold = _gaugeFull ? new Color32(255, 218, 133, 255) : new Color32(228, 186, 99, 255);
-            _energyRail.Show(Mathf.Max(0, _lastRatio), 0, gold, sweep);
+            Color gold = _gaugeFull ? new Color32(255, 223, 127, 255) : new Color32(234, 196, 106, 255);
+            _energyRail.Show(Mathf.Max(0, _lastRatio), trail, gold, sweep);
         }
 
         internal void SetEffects(bool buff, bool debuff)
@@ -242,7 +277,7 @@ namespace UPlayGround.UI
         {
             // max가 0인 초기화 프레임(데이터 미바인딩)에서 current=0으로 오탐 사망 처리되는 것을 방지
             SetDead(max > 0f && current <= 0f);
-            if (_health) _health.SetText("<mspace=0.63em>{0}</mspace><size=70%><color=#CFC7B4> / <mspace=0.63em>{1}</mspace></color></size>", Mathf.Ceil(current), Mathf.Ceil(max));
+            if (_health) _health.SetText("<mspace=0.63em>{0}</mspace><size=70%><color=#DED6C3> / <mspace=0.63em>{1}</mspace></color></size>", Mathf.Ceil(current), Mathf.Ceil(max));
             float ratio = max > 0f ? Mathf.Clamp01(current / max) : 0;
             if (_hpFill) _hpFill.fillAmount = ratio;
             if (!_jade || ratio == _hpTarget) return;
@@ -250,6 +285,8 @@ namespace UPlayGround.UI
             _healing = ratio > _hpTarget;
             _previous = Mathf.Max(0, _shown);
             _hpTarget = ratio;
+            _health.color = _theme && ratio > 0 && ratio <= _theme.criticalHealth
+                ? new Color32(255, 134, 109, 255) : new Color32(255, 253, 243, 255);
             _hpClock = Time.unscaledTime;
             _changing = !instant;
             AnimateHealth(_hpClock, instant);
@@ -274,6 +311,7 @@ namespace UPlayGround.UI
         public void SetDead(bool isDead)
         {
             _isDead = isDead;
+            if (isDead) SetSwapCooldown(0, 0);
             RefreshStatus();
 
             // 카드 전체를 흐리면 먹지 경계가 초상 안쪽까지 비친다.
@@ -290,8 +328,11 @@ namespace UPlayGround.UI
             float ratio = max > 0 ? Mathf.Clamp01(current / max) : 0;
             if (_lastRatio == ratio) return;
             SetGaugeFull(max > 0 && current >= max);
+            _energyChanging = !_sweeping && _theme && _lastRatio >= 0 && UISvc.Settings?.Data?.reduceHudMotion != true;
+            _energyClock = Time.unscaledTime;
+            _energyFrom = _lastRatio;
             _lastRatio = ratio;
-            ShowEnergy(0);
+            ShowEnergy(0, _energyChanging ? _energyFrom : 0);
         }
 
         internal void Place(Vector2 target, float duration)
@@ -351,7 +392,6 @@ namespace UPlayGround.UI
             }
             _health.enabled = spawned;
             _name.fontSizeMax = spawned ? 28 : 35;
-            _knot.enabled = spawned;
             _status.rectTransform.anchoredPosition = new Vector2(spawned ? 300 : 399, 36);
             _effect.rectTransform.anchoredPosition = new Vector2(spawned ? 383 : 297, 36);
             _effect.rectTransform.sizeDelta = new Vector2(spawned ? 52 : 88, 34);
@@ -389,19 +429,14 @@ namespace UPlayGround.UI
 
         private void LayoutBars()
         {
-            float width = _active ? 452 : 380;
-            float middle = 79 + width * .5f;
-            if (_track)
-            {
-                _plate.rectTransform.sizeDelta = new Vector2(width + 167, 136);
-                _plate.rectTransform.anchoredPosition = new Vector2(middle - 12, 10);
-                _track.rectTransform.sizeDelta = new Vector2(width + 8, 22);
-                _track.rectTransform.anchoredPosition = new Vector2(middle, 2);
-                _jade.rectTransform.sizeDelta = new Vector2(width, 15);
-                _jade.rectTransform.anchoredPosition = _track.rectTransform.anchoredPosition;
-                _energyRail.rectTransform.anchoredPosition = new Vector2(middle, -26);
-                _energyRail.rectTransform.sizeDelta = new Vector2(width * .84f, 12);
-            }
+            float width = _active ? 471 : 399;
+            float middle = 60 + width * .5f;
+            _plate.rectTransform.sizeDelta = new Vector2(width + 148, 136);
+            _plate.rectTransform.anchoredPosition = new Vector2(middle - 3, 10);
+            _jade.rectTransform.sizeDelta = new Vector2(width, 20);
+            _jade.rectTransform.anchoredPosition = new Vector2(middle, 2);
+            _energyRail.rectTransform.anchoredPosition = new Vector2(56 + width * .44f, -23);
+            _energyRail.rectTransform.sizeDelta = new Vector2(width * .88f, 12);
         }
 
         public void SetGaugeFull(bool full)
@@ -432,8 +467,7 @@ namespace UPlayGround.UI
         private void RefreshGaugeFlow()
         {
             if (!_gaugeFlow) return;
-            bool visible = _gaugeFull && !_isDead && isActiveAndEnabled &&
-                (!_theme || (_sweeping && UISvc.Settings?.Data?.reduceHudMotion != true));
+            bool visible = !_energyRail && _gaugeFull && !_isDead && isActiveAndEnabled;
             if (_gaugeFlow.gameObject.activeSelf != visible) _gaugeFlow.gameObject.SetActive(visible);
         }
 
@@ -448,19 +482,24 @@ namespace UPlayGround.UI
         private void OnDisable()
         {
             _swap?.Kill();
+            _shownTenths = -1;
+            _swapFlashEnd = 0;
             ObserveCompanion(null);
             _lastRatio = _hpTarget = -1;
-            _changing = _sweeping = false;
+            _changing = _energyChanging = _sweeping = false;
             _flashEnd = 0;
         }
+
+        private float _swapFlashEnd;
+        private int _shownTenths = -1;
 
         public void SetSwapCooldown(float remaining, float duration)
         {
             float safeRemaining = Mathf.Max(0f, remaining);
             float ratio = duration > 0f ? Mathf.Clamp01(safeRemaining / duration) : 0f;
-            bool isVisible = safeRemaining > 0f;
+            bool isVisible = !_isDead && safeRemaining > 0f;
 
-            if (_swapCooldownRoot != null)
+            if (_swapCooldownRoot != null && _swapCooldownRoot.activeSelf != isVisible)
                 _swapCooldownRoot.SetActive(isVisible);
 
             if (_swapCooldownFill != null)
@@ -468,8 +507,15 @@ namespace UPlayGround.UI
 
             if (_swapCooldownText != null)
             {
+                int tenths = isVisible ? Mathf.Max(1, Mathf.RoundToInt(safeRemaining * 10)) : 0;
+                if (_shownTenths == tenths) return;
+                if (isVisible) _swapFlashEnd = 0;
+                if (_shownTenths > 0 && !isVisible && !_isDead && !_active && _theme &&
+                    UISvc.Settings?.Data?.reduceHudMotion != true)
+                    _swapFlashEnd = Time.unscaledTime + .2f;
+                _shownTenths = tenths;
                 _swapCooldownText.gameObject.SetActive(isVisible);
-                _swapCooldownText.text = isVisible ? safeRemaining.ToString(_cooldownTextFormat) : string.Empty;
+                _swapCooldownText.text = isVisible ? (tenths * .1f).ToString(_cooldownTextFormat) : string.Empty;
             }
         }
     }

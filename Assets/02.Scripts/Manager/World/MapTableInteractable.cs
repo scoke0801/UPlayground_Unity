@@ -16,6 +16,8 @@ namespace UPlayGround.Manager
     [RequireComponent(typeof(Collider))]
     public sealed class MapTableInteractable : MonoBehaviour, IInteractable
     {
+        public string InteractionLabel => "지도 옮기기";
+
         public bool CanInteract() => isActiveAndEnabled && Services.TryGet<IMapSurveyService>(out _);
 
         public void Interact(GameActor interactor)

@@ -14,6 +14,10 @@ namespace UPlayGround.UI
     public sealed class UIVisualThemeSO : ScriptableObject
     {
         [SerializeField] private Texture2D _hudWash;
+        [SerializeField] private Texture2D _jadeGrain;
+        [SerializeField] private Texture2D _amberGrain;
+        internal Texture2D JadeGrain => _jadeGrain;
+        internal Texture2D AmberGrain => _amberGrain;
         internal Texture2D HudWash => _hudWash;
         [SerializeField] private WeaponResourceStyleSO _weaponResource;
         public WeaponResourceStyleSO WeaponResource => _weaponResource;

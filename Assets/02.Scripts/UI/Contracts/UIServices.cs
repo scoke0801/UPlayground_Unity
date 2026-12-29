@@ -119,6 +119,7 @@ namespace UPlayGround.UI
         event Action OnPartyHealthRefreshed;
 
         PlayerActor ActiveCharacter { get; }
+        bool TryGetBreakLink(out MonsterActor target, out CompanionActor partner);
         bool TryGetRecovery(CharacterActorType member, out float progress);
         CharacterActorType RecoveryBoostTarget { get; }
         CharacterActorType ActiveCharacterType { get; }
@@ -369,6 +370,7 @@ namespace UPlayGround.UI
 
     public interface IUIRuntimeService : IGameService
     {
+        UIWorldSpaceHudLayer WorldSpaceHudLayer => null;
         GameObject ShowUI(GameObject uiPrefab, CanvasLayer layer, string uiName = null);
         GameObject ShowUI(string uiKey, CanvasLayer? layer = null);
         GameObject ShowUI(UIKeyType uiKey, CanvasLayer? layer = null);

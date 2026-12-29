@@ -38,7 +38,7 @@ namespace UPlayGround.UI
             }
             if (guide || board)
             {
-                var sheetArt = new GameObject("PagePaper", typeof(RectTransform), typeof(Image));
+                var sheetArt = new GameObject("PagePaper", typeof(RectTransform), guide ? typeof(GuidePaper) : typeof(Image));
                 sheetArt.transform.SetParent(panel, false);
                 sheetArt.transform.SetAsFirstSibling();
                 var page = sheetArt.GetComponent<Image>();
@@ -124,7 +124,7 @@ namespace UPlayGround.UI
             if (shop)
                 foreach (var tab in panel.GetComponentsInChildren<UITabButton>(true))
                     tab.SetPalette(frame.Ink, frame.Red);
-            if (view is UI_Scene_TrainingGround) return; // 기존 글리프 두 개를 유지한다.
+            if (guide || view is UI_Scene_TrainingGround) return; // 화면 자체의 조작 아이콘을 쓴다.
             var hint = new GameObject("Controls", typeof(RectTransform), typeof(TextMeshProUGUI))
                 .GetComponent<TextMeshProUGUI>();
             hint.transform.SetParent(panel, false);
@@ -145,7 +145,6 @@ namespace UPlayGround.UI
             }
             else if (board) Place(hint.rectTransform, .45f, .895f, .91f, .956f);
             else if (shop) Place(hint.rectTransform, .3f, .01f, .7f, .07f);
-            else if (guide) Place(hint.rectTransform, .18f, .012f, .82f, .09f);
             else Place(hint.rectTransform, .2f, .02f, .8f, .092f);
             var sheet = hint.gameObject.AddComponent<MenuSheet>();
             sheet._required = view is UI_Popup_Respawn;

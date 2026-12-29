@@ -18,6 +18,23 @@ namespace UPlayGround.UI
         private RectTransform _keys;
         private IInputService _input;
         private FirstTimeGuideEntry _entry;
+        private GuideControl _control;
+        private float _keySize = 28f;
+
+        // 팝업의 조작 예시도 HUD와 같은 글리프, 장치 전환, 복합 키 구성을 따른다.
+        internal void SetControl(GuideControl control, TMP_FontAsset font, Color color, float size)
+        {
+            _control = control;
+            _keySize = size;
+            GetComponent<Image>().enabled = false;
+            GetComponent<HorizontalLayoutGroup>().padding = new RectOffset();
+            _label.font = font;
+            _label.color = color;
+            _label.fontSize = size * .64f;
+            _label.text = control.label;
+            if (gameObject.activeSelf) RefreshKeys();
+            else gameObject.SetActive(true);
+        }
 
         public static UIGuideHintLine Create(Transform parent, InputGlyphDataSO glyphs)
         {
@@ -72,6 +89,7 @@ namespace UPlayGround.UI
             {
                 _input.OnActiveDeviceChanged += OnDeviceChanged;
                 _input.OnBindingsChanged += RefreshKeys;
+                _input.OnBindingStructureChanged += RefreshKeys;
             }
             RefreshKeys();
         }
@@ -81,6 +99,7 @@ namespace UPlayGround.UI
             if (_input == null) return;
             _input.OnActiveDeviceChanged -= OnDeviceChanged;
             _input.OnBindingsChanged -= RefreshKeys;
+            _input.OnBindingStructureChanged -= RefreshKeys;
             _input = null;
         }
 
@@ -88,8 +107,9 @@ namespace UPlayGround.UI
 
         private void RefreshKeys()
         {
-            var glyphs = _entry != null && _input != null && !string.IsNullOrEmpty(_entry.HintInputAction)
-                ? InputGlyphResolver.Resolve(_entry.HintInputMap, _entry.HintInputAction,
+            string action = _entry?.HintInputAction ?? _control.action;
+            var glyphs = _input != null && !string.IsNullOrEmpty(action)
+                ? InputGlyphResolver.Resolve(_entry?.HintInputMap ?? _control.map, action,
                     _input.ActiveDevice, _input.GamepadBrand, _glyphs)
                 : default;
             if (!glyphs.IsValid && _entry != null && _input != null
@@ -98,6 +118,7 @@ namespace UPlayGround.UI
                     _input.ActiveDevice, _input.GamepadBrand, _glyphs);
             int count = glyphs.IsValid ? glyphs.Count : 0;
             _keys.gameObject.SetActive(count > 0);
+            _label.enabled = _entry != null || count > 0;
             for (int i = 0; i < count; i++)
             {
                 if (i == _parts.Count) AddPart(i);
@@ -105,6 +126,7 @@ namespace UPlayGround.UI
                 GlyphPart glyph = glyphs.Parts[i];
                 part.icon.gameObject.SetActive(glyph.HasSprite);
                 part.icon.sprite = glyph.Sprite;
+                if (_entry == null) part.icon.color = _label.color;
                 part.text.gameObject.SetActive(!glyph.HasSprite);
                 if (!glyph.HasSprite) part.text.text = glyph.Text;
             }
@@ -124,6 +146,7 @@ namespace UPlayGround.UI
             {
                 var separator = MakeText(_keys, "Plus");
                 separator.text = "+";
+                separator.color = _label.color;
                 _separators.Add(separator);
             }
             var key = new GameObject("Key", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
@@ -132,8 +155,11 @@ namespace UPlayGround.UI
             icon.preserveAspect = true;
             icon.raycastTarget = false;
             var layout = key.GetComponent<LayoutElement>();
-            layout.preferredWidth = layout.preferredHeight = 28f;
-            _parts.Add((icon, MakeText(_keys, "KeyLabel")));
+            layout.preferredWidth = layout.preferredHeight = _keySize;
+            var fallback = MakeText(_keys, "KeyLabel");
+            fallback.color = _label.color;
+            fallback.fontSize = _label.fontSize;
+            _parts.Add((icon, fallback));
         }
 
         private static void ConfigureLayout(HorizontalLayoutGroup layout, float spacing)

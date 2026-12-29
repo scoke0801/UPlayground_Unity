@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전투 VFX 개선 기획서 · UPlayground</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="review.css">
+</head><body>
+<header><div class="wrap top">
+<a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M2 19 18 3 34 19 18 34Z" fill="none" stroke="currentColor"/><path fill="currentColor" d="M4 28Q19 19 29 1L23 17 35 10Q22 24 4 28ZM12 28l9-3-4 6z"/></svg> UPLAYGROUND</a>
+<nav><a href="#review">장면 비교</a><a href="#plan">작업 순서</a><a href="#qa">검수 기준</a></nav>
+<time datetime="2026-12-29">2026.12.29</time></div></header>
+<main class="wrap" id="top">
+<div class="intro">
+ <div><div class="eyebrow">WEBGAME <span>→</span> UNITY EDITOR <i></i> 무기 8종</div>
+ <h1>전투 VFX 개선 기획서</h1>
+ <p>도끼날의 방향, 쌍검의 마지막 한 타, 화살이 닿는 순간을 먼저 선명하게 만든다.</p></div>
+ <button id="reel" class="reel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16l14-8z" fill="currentColor"/></svg>전체 비교 영상 <span>00:40</span></button>
+</div>
+<section id="review" aria-label="무기별 영상 비교">
+<div id="tabs" aria-label="비교할 무기"></div>
+<div class="row topic"><span class="tag" id="priority"></span><h2 id="issue"></h2><span id="count"></span></div>
+<div class="pair">
+ <figure><figcaption><strong>WebGame</strong><span id="wName"></span><a target="_blank" rel="noopener" id="wLink" aria-label="웹 영상 새 창에서 열기">원본 영상 ↗</a></figcaption>
+ <div class="screen"><video id="w" muted playsinline preload="auto" aria-label="웹 수련장 영상"></video><output id="wTime"></output></div>
+ <div class="seek"><input id="wSeek" type="range" value="0" min="0" step="1" aria-label="웹 프레임 이동"></div></figure>
+ <figure><figcaption><strong>Unity Editor</strong><span id="uName"></span><a target="_blank" rel="noopener" id="uLink" aria-label="유니티 영상 새 창에서 열기">원본 영상 ↗</a></figcaption>
+ <div class="screen"><video id="u" muted playsinline preload="auto" aria-label="유니티 본편 영상"></video><output id="uTime"></output></div>
+ <div class="seek"><input id="uSeek" type="range" value="0" min="0" step="1" aria-label="유니티 프레임 이동"></div></figure>
+</div>
+<div class="tools">
+ <div class="row play"><button id="play" class="solid">▶ &nbsp; 같이 재생</button>
+ <button id="reset" title="두 영상 모두 처음으로">↺ 처음</button>
+ <select aria-label="재생 속도" id="rate"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+ <button id="zoom" aria-pressed="false">2배 확대</button></div>
+ <div class="row" id="jumps" aria-label="비교할 순간 선택"></div>
+</div>
+<div class="hint"><span id="hint">무음 · 장면 버튼의 F는 Unity 프레임입니다. 버튼을 누르면 양쪽 영상이 해당 동작에서 멈춥니다.</span>
+<div class="row"><button id="prev" aria-label="두 영상 한 프레임 뒤로">−1 F</button><button id="next" aria-label="두 영상 한 프레임 앞으로">+1 F</button></div></div>
+<div class="note" id="note"></div>
+<div class="observation">
+ <div><h3>화면에서 보이는 차이</h3><p id="obs"></p></div>
+ <div><h3>플레이에 미칠 영향</h3><p id="risk"></p></div>
+</div>
+<div class="design">
+ <div><div class="eyebrow">개선안 <i></i> <span id="subject"></span></div><h2 id="fix"></h2></div>
+ <div class="directions"><div><b>01</b><p id="one"></p></div><div><b>02</b><p id="two"></p></div></div>
+ <div class="goal"><strong>완료 기준</strong><p id="goal"></p></div>
+ <details open><summary>현재 데이터와 재현 방법</summary>
+ <div class="tech"><div><code id="source"></code><p id="extra"></p></div><div><code id="key"></code><p id="event"></p></div></div>
+ <p class="direct"><strong id="input"></strong><span id="test"></span></p>
+ </details>
+</div>
+</section>
+<section id="plan" class="below">
+<div class="eyebrow">02 &nbsp; / &nbsp; 제작 순서</div><h2>먼저 고칠 세 장면</h2>
+<p>첫 시안은 양날도끼·쌍검·활로 한정한다. 같은 입력을 수정 전후로 찍어 방향과 마지막 타, 명중 시점을 구분할 수 있는지 본다. 이후 나머지 무기로 넓힌다.</p>
+<div class="table" id="matrix"></div>
+<p class="sub">P0는 공격 결과를 잘못 읽을 수 있어 먼저 검증할 항목이다. P1은 무기마다 다른 움직임과 무게를 살리는 작업이다. 행을 누르면 해당 비교 장면으로 이동한다.</p>
+<details class="rules"><summary>기본기 개선 뒤 확인할 장착 기술 8개</summary>
+ <p>아래는 실제 능력과 모션 데이터를 대조해 정한 다음 검수 후보들이다. 첨부 영상은 기본 공격과 후속 강공격에 한정했다. 기술에서 같은 문제가 생기는지는 별도 촬영으로 확인한다.</p>
+ <dl class="skills">
+ <dt>양날도끼 · 끌어걸기</dt><dd><code>DoubleAxe.Ability</code>　현재 적마다 선을 꺾어 그린다. 작은 적 셋을 끌어올 때와 큰 적에게 몸이 끌려갈 때를 비교한다. 양 끝의 갈고리와 당기는 쪽으로 흐르는 금속 반사광으로 힘의 방향을 구별한다.</dd>
+ <dt>쌍검 · 쌍영</dt><dd><code>DualBlade.Art.Twin</code>　AzureCut과 FrostEdge가 0.290초에 함께 시작한다. 본체의 첫 베기와 그림자의 후속 베기를 따로 확인한다. 그림자는 채도를 낮추고 두 번째 접점만 짧게 살린다.</dd>
+ <dt>활 · 유성시</dt><dd><code>Bow.Art.Meteor</code>　낙하지를 옮기다가 놓는 경우와 회피하는 경우를 비교한다. 조준 중에는 빈 경계, 확정 뒤에는 떨어지는 방향을 남기고 취소하면 둘 다 지운다.</dd>
+ <dt>대검 · 균열참</dt><dd><code>GreatSword.Art.Fracture</code>　0.320초에 Earth와 Chips가 함께 시작한다. 단계를 바꿔 가며 균열 끝이 실제 전진 거리를 넘는지 본다. 균열은 먼저, 파편은 지나간 자리에서만 올린다.</dd>
+ <dt>카타나 · 발도 일섬</dt><dd><code>Katana.Art.Iai</code>　SilkCut은 0.147초, 첫 판정은 0.162초다. 검기가 가득한 경우와 빈 경우를 비교한다. 납도에 맞춘 두 번째 절흔은 추가 타격이 성립할 때만 낸다.</dd>
+ <dt>창 · 낙성창</dt><dd><code>Spear.Art.Star</code>　착지 후 세 겹으로 꽂히는 창을 정면과 사선에서 비교한다. 중심 충격은 짧게 끝내고 다음 창이 꽂힐 곳을 비워 둔다.</dd>
+ <dt>검과 방패 · 연격</dt><dd><code>SwordShield.Art.Discus</code>　0.340초에 HaloGuard와 Mirror가 시작한다. 약공격 추격과 강공격 재투척을 비교한다. 방패가 날아갈 때의 반사광과 재투척 가능한 순간의 금빛을 분리한다.</dd>
+ <dt>지팡이 · 혜성</dt><dd><code>Staff.Art.Comet</code>　별을 적게 쓸 때와 모두 모았을 때를 비교한다. 낙하 예고의 경계는 판정에 맞추고 소모한 별은 떨어지는 핵의 크기와 밀도로 표현한다.</dd>
+ </dl>
+</details>
+<div class="split">
+ <div><h3>공통 모으기 효과를 어디까지 쓸까</h3>
+ <p><code>playerFullChargeFX</code>를 활·대검·카타나·창·지팡이·검과 방패 6개 세트에서 참조한다. 이번 비교 영상에서는 활과 카타나의 금빛 기둥이 표적과 겹친다. 여섯 무기 모두에서 같은 문제가 확인된 것은 아니다.</p>
+ <p>완료를 알리는 한 번의 수축은 공유한다. 활은 시위, 카타나는 칼집, 대검은 칼등으로 빛의 출발점을 옮긴다. 남은 세 무기는 실제 모으기 경로와 화면 점유부터 확인한다.</p></div>
+ <div><h3>첫 시안에서 비교할 수치</h3>
+ <p>30fps 검토 영상에서 연속 베기의 밝은 끝은 <b>2~3프레임</b>, 마지막 접점은 <b>4~5프레임</b> 동안 알아볼 수 있게 시험한다. 활의 완료광은 <b>3프레임</b> 안에 줄이고, 발사 전에는 표적에 닿지 않게 한다.</p>
+ <p>제안한 값은 밝은 부분이 보이는 시간이다. 입자 전체 수명과 구분한다. 히트스톱 중 빛이 두 번 번지는지 살피고 60fps에서도 같은 시간 길이로 비교한다.</p></div>
+</div>
+</section>
+<section class="below" id="qa">
+<div class="eyebrow">03 &nbsp; / &nbsp; 검수 기준</div><h2>숫자와 소리를 가리고 한 번 보기</h2>
+<p>강 유역에서 동일한 카메라와 거리, 장비로 수정 전과 후를 찍는다. 처음에는 정상 속도로 한 번만 본다. 놓친 장면만 감속하거나 한 프레임씩 넘긴다.</p>
+<div class="checks">
+ <article><h3>01 &nbsp; 방향과 적중</h3><p>약공격, 강공격, 헛치기, 방패에 막힘을 섞는다. 어느 쪽으로 휘둘렀고 누가 맞았는지 짚어 본다. 허공에 맞은 불꽃이 뜨거나 막힘이 일반 피해처럼 보이면 재작업한다.</p></article>
+ <article><h3>02 &nbsp; 취소와 이어 치기</h3><p>강공격을 모으다가 대시하고 곧바로 다시 공격한다. 이전 광원이 남거나 취소한 마지막 타가 보이면 실패다. 투사체 발사 뒤 교대해 이전 공격의 색과 새 무기의 색도 본다.</p></article>
+ <article><h3>03 &nbsp; 혼전과 비용</h3><p>밝은 길과 그늘에서 동료 공격, 적 경고, 다중 명중을 겹친다. 위험 경계와 표적 발을 가리면 보조 입자부터 줄인다. 별도 비녹화 구간에서 투명 겹침, 드로 콜, CPU·GPU 프레임 시간을 비교한다.</p></article>
+</div>
+<details class="rules" open><summary>제작 범위와 작업 파일</summary>
+ <ul><li>화면의 궤적은 모션, 맞은 불꽃은 접촉 결과에 연결한다. 헛쳐도 칼의 방향은 보여야 한다. 피해, 판정 범위, 캔슬 구간, 히트스톱은 유지한다. 제거한 공용 무기 띠를 되살리지 않는다.</li>
+ <li>공격별 <code>AbilityAttackInfo.motionKey</code>를 따라 기존 MotionSet 이벤트를 조정한다. 연출 수치는 기존 SO에 둔다. 구매 원본과 공용 재질을 보존하고 전용 파생본에서 비교한다.</li>
+ <li>재사용 시 타격점·속성 색·회전·크기를 초기화한다. 한 번에 여러 적을 맞히면 적마다 국소 접점만 보여 주고 화면 전체 강조는 한 번으로 제한한다.</li></ul>
+ <dl><dt>무기 세트와 공격</dt><dd>Assets/10.Datas/Ability/Player/Signature/</dd>
+ <dt>모션</dt><dd>Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/</dd>
+ <dt>효과와 접점</dt><dd>Assets/03.Prefabs/Effects/Signature/{Arsenal, Brush}/<br>Assets/10.Datas/Combat/Contact/ · Assets/03.Prefabs/FX/Contact/</dd>
+ <dt>회전과 모으기</dt><dd>Assets/02.Scripts/GameActor/Animation/MotionEvents/WeaponTechniqueState.RotationView.cs<br>Assets/02.Scripts/GameActor/State/Player/PlayerChargeState.cs</dd>
+ <dt>웹 참고</dt><dd>WebGame/src/render/{fx, contact, bowstring, bladelight, starlight}.js</dd></dl>
+</details>
+<details class="rules" open><summary>촬영 조건과 판단 한계</summary>
+ <p>두 영상은 각각 웹 수련장과 현재 Unity 이식본이다. 개선안은 아직 게임에 적용하지 않았다. 약공격 한 번과 후속 강공격을 무기별로 촬영했다. 장착 기술 48개 전수 검증, 오의, 보스전, 실제 난이도와 성능은 이번 촬영 범위에서 제외했다.</p>
+ <p><b>WebGame</b>　로컬 axe_test.html 수련장의 새 전투 규칙과 고정 표적을 사용했다. 60Hz로 두 번 진행할 때마다 한 프레임을 저장했다. <b>Unity</b>　RiverBasin4km 격리 저장에서 출전 캐릭터를 바꾸고 훈련용 표적을 배치했다. 가상 패드로 약공격과 강공격을 입력했다. 화면은 2560×1440에서 1280×720으로 축소했다.</p>
+ <p>무음 MP4는 초당 30프레임이다. Unity는 게임 시간을 1/30초 간격으로 진행해 촬영했다. 프레임 번호는 영상별로 0부터 센다. 모션 이벤트 시각은 각 모션의 시작을 기준으로 적었다. 영상의 시각과 직접 일치하지 않는다. 요약 영상의 끝부분은 장면별 확대 정지 화면이다.</p>
+ <p>카메라, 배경, 표적, 실제 거리와 입력 유지 시간이 다르다. 대검과 지팡이는 캐릭터도 다르다. 효과의 형태와 전투 신호만 비교한다. 녹화 속도로 입력 지연이나 성능을 판단하지 않는다. 초기 실시간 촬영에서 빠진 짧은 동작은 고정 간격으로 다시 촬영했다.</p>
+</details>
+</section>
+<div id="printOnly"></div>
+<footer><span>UPlayground　·　전투 연출 검토용</span><b>사용자 테스트 대기</b><a href="#top">맨 위로 ↑</a></footer>
+</main>
+<dialog id="cinema"><div class="row"><b>무기 8종 비교 영상</b><a href="combat-vfx.mp4" download>MP4 저장 ↓</a><button id="close" aria-label="영상 닫기">닫기 ×</button></div><video muted playsinline controls preload="none" src="combat-vfx.mp4" aria-label="무기 여덟 종 비교 영상"></video></dialog>
+<noscript>브라우저에서 자바스크립트를 켜면 무기별 비교 영상을 볼 수 있습니다. <a href="combat-vfx.mp4">전체 비교 영상 열기</a></noscript>
+<script src="scenes.js"></script><script src="review.js"></script>
+</body></html>

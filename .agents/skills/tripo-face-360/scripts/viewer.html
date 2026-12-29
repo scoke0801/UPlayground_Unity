@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>얼굴 360°</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12141d;color:#eff0fc;font:15px/1.5 "Malgun Gothic",sans-serif}
+main{max-width:1650px;margin:auto;padding:2.5vw}header,nav,section,label,footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(20px,2vw,32px);margin:0 auto 0 0}small{color:#aeb7d2}button,figure{background:#202333;border:1px solid #40455f;border-radius:9px;color:inherit}
+button{cursor:pointer;font:inherit;padding:7px 12px}button:hover{border-color:#aab5ea}button[aria-pressed=true]{background:#bcb4ff;color:#101220}
+[hidden]{display:none}#panes{display:grid;gap:14px;margin:20px 0;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));touch-action:pan-y;cursor:ew-resize}
+figure{overflow:hidden;margin:0}figure:first-child{border-color:#a99aff}figcaption{display:flex;justify-content:space-between;padding:10px 14px}
+canvas{background:#ccd0dd;display:block;width:100%}#panes:has(figure:only-child){max-width:min(68vh,100%);margin:20px auto}
+#angle{min-width:60px;flex:auto}input{accent-color:#bcb4ff}output{font-size:20px;min-width:54px;text-align:center}
+section{margin:16px 0;gap:6px}section button{flex:auto;padding:5px 8px}footer{color:#c5cce6}#error{color:#ffbfaa}
+#layouts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}#layouts[hidden]{display:none}
+select{color:inherit;font:inherit;border:1px solid #515674;border-radius:8px;background:#202333;padding:6px}
+#layouts label{margin-left:auto}#panes.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+#panes.pair{grid-template-columns:repeat(2,minmax(0,1fr));max-width:140vh;margin:20px auto}
+figcaption{gap:4px;flex-wrap:wrap}#panes canvas{aspect-ratio:1;object-fit:contain}
+@media(max-width:980px){#panes.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){#layouts label{margin-left:0}figcaption{font-size:13px;padding:6px}#panes{gap:5px}#layouts button{font-size:13px;padding:5px}}
+</style>
+<main>
+<header><h1></h1><small>좌우 드래그 또는 방향키로 회전</small></header>
+<div id="layouts" hidden>
+<button data-show="raon ref before after">전체 비교</button>
+<button data-show="raon after">라온과 수정 후</button>
+<button data-show="ref after">원화와 수정 후</button>
+<button data-show="before after">수정 전후</button>
+<label>기준 원화 <select id="original"><option value="">각도에 맞춰 회전</option></select></label>
+</div>
+<div id="panes"></div>
+<nav><button id="prev" aria-label="이전 각도">←</button><output></output><button id="next" aria-label="다음 각도">→</button>
+<input type="range" id="angle" min="0" aria-label="회전 각도"><button id="play">자동 회전</button></nav>
+<section aria-label="각도 선택"></section>
+<footer><label hidden>원화 겹침 <input type="range" value="0" min="0" max="100" id="alpha"></label><span id="status"></span></footer>
+<p id="note"></p><p id="error" role="alert"></p>
+</main>
+<script>
+const {title,frames,images,size,originals,raonMode}=/*DATA*/;
+const $=q=>document.querySelector(q), N=frames.length, step=360/N;
+document.title=$('h1').textContent=title||'얼굴 360°';
+$('#angle').max=N-1;
+const panes={};
+for(const [key,label] of [['raon','라온'],['ref','기준 원화'],['before','수정 전'],['after','수정 후']]){
+  if(!frames[0][key])continue;
+  const el=document.createElement('figure');
+  el.innerHTML='<figcaption>'+label+'<small></small></figcaption><canvas></canvas>';
+  $('#panes').append(el);
+  panes[key]=el;
+}
+if(raonMode){
+  panes.raon.querySelector('small').textContent='구조 참고 · '+{base:'얼굴 채색',clay:'클레이',hair:'헤어 포함'}[raonMode];
+  $('#layouts').hidden=false;
+  originals.forEach((v,i)=>$('#original').add(new Option(v.label+' 고정',String(i))));
+  const buttons=[...document.querySelectorAll('[data-show]')];
+  function layout(btn){
+    const show=btn.dataset.show.split(' ');
+    for(const [k,el] of Object.entries(panes))el.hidden=!show.includes(k);
+    $('#panes').className=show.length===2?'pair':'four';
+    $('#original').parentNode.hidden=panes.ref.hidden;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));
+    $('#alpha').value=0;
+  }
+  layout(buttons[0]);
+  for(const b of buttons)b.onclick=()=>{stop();layout(b);draw()};
+  $('#original').onchange=()=>{stop();$('#alpha').value=0;draw()};
+}
+function stop(){clearInterval(timer);timer=null;$('#play').textContent='자동 회전'}
+let index=0,timer=null,start=null,rev=0;
+const keys=frames.map((v,i)=>{
+  const b=document.createElement('button');
+  b.textContent=v.angle+'°';b.onclick=()=>seek(i);$('section').append(b);return b;
+});
+async function image(id){
+  const im=new Image();im.src=images[id];await im.decode();return im;
+}
+async function draw(){
+  const token=++rev,v=frames[index],pin=originals[$('#original').value],art=pin||v;
+  const [x,y,w,h]=art.box, align=!pin&&!panes.ref.hidden&&v.align;
+  $('output').textContent=v.angle+'°';$('#angle').value=index;
+  keys.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
+  $('#note').textContent=v.note;$('#error').textContent='';
+  $('footer label').hidden=!align;
+  $('#status').textContent=!size?'원화 회전표':panes.ref.hidden?'같은 각도에서 비교':pin?pin.label+' 고정 · 모델만 회전':align?'수정 전후에 같은 정렬 적용':'정렬점 없음 · 나란히 비교';
+  panes.ref.querySelector('small').textContent=pin?pin.label+' 고정':{original:'제공 원화',approved:'승인본',imagegen:'ImageGen · 근사 각도'}[v.source];
+  try{
+    const [ref,before,after,raon]=await Promise.all([image(art.ref),v.before&&image(v.before),v.after&&image(v.after),v.raon&&image(v.raon)]);
+    if(token!==rev)return;
+    const src={ref,before,after};
+    for(const [k,el] of Object.entries(panes)){
+      const canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d');
+      if(k==='raon'){
+        canvas.width=raon.naturalWidth;canvas.height=raon.naturalHeight;
+        ctx.drawImage(raon,0,0);continue;
+      }
+      const [W,H]=size||[Math.max(w,h),Math.max(w,h)];
+      canvas.width=W;canvas.height=H;
+      if(k!=='ref')ctx.drawImage(src[k],0,0);
+      if(k==='ref'||align){
+        if(k!=='ref')ctx.globalAlpha=Number($('#alpha').value)/100;
+        if(align){
+          // 동일한 두 점에서 구한 회전·균일 배율·이동만 허용한다.
+          const {from:[a,b],to:[c,d]}=align;
+          const X=b[0]-a[0],Y=b[1]-a[1],U=d[0]-c[0],V=d[1]-c[1],L=X*X+Y*Y;
+          const s=(X*U+Y*V)/L,t=(X*V-Y*U)/L;
+          ctx.translate(c[0],c[1]);ctx.transform(s,t,-t,s,0,0);ctx.translate(-a[0],-a[1]);
+        }else{
+          const z=Math.min(W/w,H/h);ctx.translate((W-z*w)/2,(H-z*h)/2);ctx.scale(z,z);
+        }
+        ctx.drawImage(ref,x,y,w,h,0,0,w,h);
+      }
+    }
+  }catch(e){if(token===rev){stop();$('#error').textContent=v.angle+'° 이미지 로드 실패';}}
+}
+function seek(i,auto=false){if(!auto)stop();index=(i%N+N)%N;draw()}
+$('#prev').onclick=()=>seek(index-1);$('#next').onclick=()=>seek(index+1);
+$('#angle').oninput=e=>seek(+e.target.value);$('#alpha').oninput=()=>{stop();draw()};
+$('#play').onclick=()=>{if(timer)return stop();$('#play').textContent='멈춤';timer=setInterval(()=>seek(index+1,true),650)};
+document.onkeydown=e=>{
+  if(e.target.matches('input,select')||!['ArrowRight','ArrowLeft'].includes(e.key))return;
+  e.preventDefault();seek(index+(e.key==='ArrowRight'?1:-1));
+};
+const stage=$('#panes');
+stage.onpointerdown=e=>{stop();start=[e.clientX,index];stage.setPointerCapture(e.pointerId)};
+stage.onpointermove=e=>{if(start){const i=start[1]+Math.round((start[0]-e.clientX)/42);if((i%N+N)%N!==index)seek(i)}};
+stage.onlostpointercapture=()=>{start=null};
+draw();
+</script>
+</html>

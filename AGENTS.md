@@ -78,6 +78,7 @@ Tripo 기반 플레이어블 캐릭터는 원본 메시 품질을 유지한다. 
 |---|---|---|
 | 휴머노이드 캐릭터 | [캐릭터 제작 스킬](.claude/skills/uplayground-character-production/SKILL.md) | 편집 원본, 외형 비교본, 실제 플레이어 프리팹을 구분 |
 | Blender 캐릭터 제작·원화처럼 개선·얼굴과 헤어 조형·다각도 검수 | [캐릭터 조형과 시각 검증](.agents/skills/blender-character-refinement/SKILL.md) | 복제본에서 국소 수정하고 원화·이전·후보 이미지를 직접 열어 판정 |
+| 기존 Tripo 얼굴을 원화에 맞춰 퀄업 | [Tripo 얼굴 360° 개선](.agents/skills/tripo-face-360/SKILL.md) | ImageGen으로 원화 360°를 먼저 완성하고 그 형태를 따라 조형한다. 보고서에 라온과 원화 비교 사진을 함께 넣는다. |
 | 교체 의상 제작·착탈·관통 | [원형 몸체에 의상 맞추기](.claude/skills/uplayground-outfit-fitting/SKILL.md) | 몸을 유지하고 옷의 형태와 가중치를 맞춘다. 착탈과 착의 중 외형을 따로 확인 |
 | 몬스터·NPC·펫 외형과 전용 모션 | [액터 아트 스킬](.claude/skills/uplayground-actor-art/SKILL.md) | TPS 거리의 실루엣, 접지, 공격 접촉 확인 |
 | 표정·발음·홍채 | [Facial 스킬](.claude/skills/uplayground-facial/SKILL.md) | 저장한 프리팹 화면과 베이크 영상을 따로 확인 |

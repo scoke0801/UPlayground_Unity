@@ -379,6 +379,8 @@ def render():
     cam = bpy.data.objects.new("Orbit", bpy.data.cameras.new("Orbit"))
     s.collection.objects.link(cam)
     s.camera = cam
+    space = bpy.data.objects.new("ReviewSpace", None)
+    s.collection.objects.link(space)
     cam.data.clip_start = 0.001
     front = Vector(c["front"]).normalized()
     if abs(front.z) > 0.0001 or front.length < 0.9:
@@ -410,7 +412,10 @@ def render():
             ev = o.evaluated_get(graph)
             mesh = bpy.data.meshes.new_from_object(ev, depsgraph=graph)
             clone = bpy.data.objects.new("Review", mesh)
-            clone.matrix_world = ev.matrix_world
+            # 안와의 비균일 배율과 안구 회전이 만드는 전단을 보존한다.
+            # 항등 부모의 역행렬 슬롯에 평가 행렬을 넣으면 위치·회전·배율로 재분해되지 않는다.
+            clone.parent = space
+            clone.matrix_parent_inverse = ev.matrix_world
             s.collection.objects.link(clone)
             if not len(mesh.materials):
                 mesh.materials.append(None)
@@ -420,6 +425,7 @@ def render():
             )
         if not copies or set(c["objects"]) - copies.keys():
             raise ValueError("촬영 대상 확인")
+        s.view_layers[0].update()
         if c.get("scalp") and expr is None:
             from mathutils.bvhtree import BVHTree
 

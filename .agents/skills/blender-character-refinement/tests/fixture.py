@@ -22,4 +22,14 @@ for name, pos, rad in [
         segments=16, ring_count=8, radius=rad, location=pos
     )
     bpy.context.object.name = name
+# 안와 부모의 비균일 배율과 자식 안구 회전이 함께 있을 때의 투영을 검사한다.
+bpy.ops.object.empty_add(location=(0.2, -0.6, 0.1))
+socket = bpy.context.object
+socket.scale = (1.6, 0.7, 1)
+eye = bpy.data.meshes.new("Eye")
+eye.from_pydata([(0.08, 0, 0), (0, 0, 0.04), (0, 0, -0.04)], [], [(0, 1, 2)])
+obj = bpy.data.objects.new("Eye", eye)
+bpy.context.scene.collection.objects.link(obj)
+obj.parent = socket
+obj.rotation_euler.z = 0.6
 bpy.ops.wm.save_as_mainfile(filepath=str(Path(sys.argv[-1]).resolve()))

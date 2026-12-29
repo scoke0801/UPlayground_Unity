@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tripo 얼굴 360° 퀄리티 개선"
+  short_description: "ImageGen 다면도를 360°로 돌려 보며 기존 얼굴을 각도별로 조형합니다"
+  default_prompt: "$tripo-face-360 ImageGen으로 원화의 빈 방향을 채워 얼굴 360°를 먼저 보여 주고, 그 형태를 따라 기존 얼굴을 다듬어줘. 라온·원화·수정 전후 사진을 함께 돌려 볼 수 있는 보고서도 제출해줘."

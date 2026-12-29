@@ -5,6 +5,8 @@ description: "UPlayground 휴머노이드 캐릭터의 원화, 몸체·헤어·�
 
 # 캐릭터 제작과 검수
 
+Tripo 얼굴을 제작하거나 수정할 때 [눈매·귀·옆얼굴 검수](references/tripo-face.md)를 적용한다. 원본을 복제한 뒤 양쪽 사선과 측면을 기록하고, 조형과 채색을 구분해 수정한다.
+
 근접 대화·시선 연기가 필요한 캐릭터는 [분리 안구와 눈꺼풀 제작](references/eyes.md)을 따른다. 얼굴과 좌우 안구를 별도 메시로 구성하고, 눈꺼풀 변형과 안구 회전을 따로 검수한다.
 
 캐릭터를 Unity에 처음 연결하거나 모델·재질·텍스처를 교체, 복원, 재임포트할 때는 [얼굴 UV 경계 검사](references/review.md#얼굴-uv-경계-검사)를 수행한다. 실제 얼굴 기본 색상 맵의 `Generate Mip Maps`를 끄고 재임포트 후 `mipmapCount == 1`과 얼굴 확대·축소 화면을 확인한다.
@@ -76,7 +78,7 @@ Astra로 단순 소품은 바로 생성해도 된다. 움직이는 신규 캐릭
 | 단홍 · 창 | [red-lancer](../../../docs/work-status/red-lancer.md) | `RedLancer/Modular/02_blender/RedLancer_Palm23.blend`. 착의 `Adult_TPose_r18.blend`, 몸체 `Adult_Base_TPose_r08.blend` | `Runtime/Player/Danhong/PlayerModel_Danhong.prefab` | 부모 `PlayerModel_RedLancer.prefab`(Sash21), Sash22·Palm23 |
 | 설화 · 대검 | [seolhwa](../../../docs/work-status/seolhwa.md) | 외형 승인, 플레이어 연결 전 | `Runtime/Player/Seolhwa/PlayerModel_Seolhwa.prefab` | 대검 장착 정본은 `Production/Player/Seolhwa/Greatsword/Seolhwa_Greatsword.prefab` |
 | 봄 · 지팡이 | [star-mage](../../../docs/work-status/star-mage.md) | `StarMage/02_blender/StarMage_Silk_Humanoid.blend`(몸체·리깅만) | `Runtime/Player/Bom/PlayerModel_Bom.prefab` | 한복 메시, 손목 재질, 치마 물리는 Unity 쪽이 원본 |
-| 은설 · 활 | [archer-concepts](../../../docs/work-status/archer-concepts.md) | `ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend`. 정지 외형은 `SilverArcher_Retopo_r02.blend` | `Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab` | |
+| 은설 · 활 | [archer-concepts](../../../docs/work-status/archer-concepts.md) | 얼굴·눈·입술은 [Orbit08 편집 정본](../../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit08/Eunseol_Lip.blend). 활 리그는 `SilverArcher_Humanoid_r02.blend`, 정지 전신은 `SilverArcher_Retopo_r02.blend` | `Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab` | 안구 회전은 `Head/EyeSpace` 기준 |
 | 묵화 · 카타나 | [black-plum](../../../docs/work-status/black-plum.md) | 상태 문서 참조 | `Runtime/Player/Mukhwa/PlayerModel_Mukhwa.prefab`. 외형 비교는 `Production/Player/Mukhwa/Lite25/BlackPlum25_Lite.prefab` | `Silk11_Rear.asset`. 상위 `BlackPlum25_Sway.prefab`은 재조립 입력 |
 
 실제 플레이용 프리팹은 `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_<이름>.prefab`이며 위 Unity 기준을 상속한다. 등록 정보는 [동료 7명](../../../docs/work-status/party-seven.md)에 있다.

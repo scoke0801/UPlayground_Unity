@@ -111,9 +111,21 @@ class Validation(unittest.TestCase):
             c = self.c
             c.update(center=[0, 0, 0], span=2, distance=3, gpu=True, samples=1)
             c["resolution"]["quick"] = 128
+            eye_views = ["+000_+00", "+045_+00", "-090_+00"]
+            # 부모 배율을 회전 뒤에 적용한 원본 정점과 촬영용 복제본을 대조한다.
+            point = [0.2 + 1.6 * 0.08 * np.cos(0.6), -0.6 + 0.7 * 0.08 * np.sin(0.6), 0.1]
+            c["landmarks"] = {
+                "eye": dict(object="Eye", vertex=0, visible=eye_views, confidence=1),
+                "expected": dict(world=point, visible=eye_views, confidence=1),
+            }
             write(root / "c.json", c)
             call("init", "--file", blend, "--config", root / "c.json")
             b = h / "baseline"
+            projections = load(b / "projected.json")
+            for view in eye_views:
+                np.testing.assert_allclose(
+                    projections[view]["eye"], projections[view]["expected"], atol=1e-4
+                )
             row = load(b / "scene.json")["objects"]["Face"]
             for k in ("keys", "materials", "uv", "groups", "modifiers"):
                 self.assertTrue(row[k])

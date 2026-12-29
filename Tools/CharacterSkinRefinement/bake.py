@@ -165,5 +165,8 @@ for id,slots in mesh.load().items():
         same=[s for s in slots if s.mat==mat]
         if mat=='Bom_NeckShade':
             vertex_zones(id,same)
+        elif re.search(r"^    - _UseZones: 2\s*$",paths[mat].read_text(encoding='utf-8'),re.M):
+            # 정점에 저장한 목 가림을 공용 UV0 마스크로 되돌리지 않는다.
+            continue
         else:
             connect(mat,bake(id,same))

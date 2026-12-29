@@ -1,0 +1,148 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Woryeong_GuardWalk_R
+  m_EditorClassIdentifier: 
+  motionSet:
+    schemaVersion: 1
+    motionSetName: 
+    sections:
+    - id: section_2bee7d4baa0368a46a06f17de00846f0
+      displayName: Loop
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 3
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: 
+      motionName: Woryeong_GuardWalk_R
+      motionClip: {fileID: 7400000, guid: 31010c581d785e140954353c6a21e092, type: 2}
+      markers: []
+      clipStartTime: -1
+      clipEndTime: -1
+      playbackSpeed: 1
+      events:
+      - rid: 8804564236218925218
+      - rid: 8804564236218925219
+      - rid: 8804564236218925220
+      - rid: 8804564236218925221
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents: []
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 8804564236218925218
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0
+        endTime: 0
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 0
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 0
+        soundKey: footstep_default
+        volume: 0.7
+    - rid: 8804564236218925219
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.43333334
+        endTime: 0.43333334
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 0
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 1
+        soundKey: footstep_default
+        volume: 0.7
+    - rid: 8804564236218925220
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.36666667
+        endTime: 0.36666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 1
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 0
+        soundKey: footstep_default
+        volume: 0.7
+    - rid: 8804564236218925221
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0333333
+        endTime: 0.0333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 1
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 1
+        soundKey: footstep_default
+        volume: 0.7

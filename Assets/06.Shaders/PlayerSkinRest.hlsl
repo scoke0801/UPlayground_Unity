@@ -5,25 +5,28 @@ half3 InkIris(float3 p, half3 paint, half3 light)
     float2 uv = (p.xz - float2(p.x < 0 ? _IrisFrame.x : _IrisFrame.y, _IrisFrame.z)) / max(_IrisFrame.w, .1);
     float radius = length(uv);
     float pixel = clamp(max(fwidth(uv.x), fwidth(uv.y)), .008, 1);
-    half ring = smoothstep(.80, .97, radius);
-    half bottom = smoothstep(-.025, .66, -uv.y);
-    half3 umber = half3(.026, .015, .021);
+    // 채색 모드 2는 윗눈꺼풀 아래의 먹빛을 넓히고 아래쪽에만 호박색을 남긴다.
+    bool layered = _InkLighting > 1.5;
+    half ring = layered ? smoothstep(.755,.962,radius) : smoothstep(.80,.97,radius);
+    half bottom = layered ? smoothstep(.01,.757,-uv.y+.087*uv.x*uv.x) : smoothstep(-.025,.66,-uv.y);
+    half3 umber = layered ? half3(.016,.009,.013) : half3(.026,.015,.021);
     // 위쪽 텍스처에 구워진 반사를 걷어 내고 한 점만 남긴다.
     half3 dye = lerp(umber, _IrisAmber.rgb, bottom);
     half3 original = min(paint, half3(.43,.225,.105));
-    dye = lerp(dye, original, .26 * smoothstep(.08,.34,-uv.y));
+    dye = lerp(dye, original, (layered ? .16 : .26) * smoothstep(.08,.34,-uv.y));
     half pupil = 1 - smoothstep(.264 - .53*pixel, .281 + .53*pixel,
                                 length((uv-float2(0,.015))*float2(1.11,.95)));
     half3 dark = half3(.008, .0048, .01);
-    dye = lerp(dye, dark, max(.93*pupil,.79*ring));
+    dye = lerp(dye, dark, max(.93*pupil,(layered ? .92 : .79)*ring));
     // 홍채 아랫부분에만 짧은 결을 두고 축소될 때에는 평균색으로 수렴시킨다.
     float2 ray = uv * rsqrt(max(dot(uv,uv),.001));
     half fine = sin(24*ray.x+ray.y*11) * (1-smoothstep(.04,.17,pixel)) * smoothstep(.30,.48,radius);
     half crescent = Bell((radius-.545)/(.038+pixel*.44)) * bottom * (1-ring);
     half fleck = Bell((abs(uv.x)-.685)/.085)*Bell((uv.y+.255-.8*(abs(uv.x)-.685))/(.024+pixel*.44));
     dye += _IrisAmber.rgb * (.10*crescent + .078*fine*bottom*(1-ring)) + half3(.32,.19,.12)*fleck;
-    float pinDistance = length(uv-float2(.022,.208));
-    half pin = (1-smoothstep(.103-.52*pixel,.103+.52*pixel,pinDistance)) * saturate(.21/pixel);
+    float pinDistance = length(uv-(layered ? float2(.043,.258) : float2(.022,.208)));
+    float pinRadius = layered ? .087 : .103;
+    half pin = (1-smoothstep(pinRadius-.52*pixel,pinRadius+.52*pixel,pinDistance)) * saturate(.21/pixel);
     half3 result = dye * clamp(light,.68,1.17);
     return lerp(result,half3(1,.959,.934)*clamp(light,.87,1.04),pin*_IrisGlint);
 }
@@ -42,15 +45,26 @@ half3 LipStroke(float3 p, half3 view, half3 color, half3 light, half facing, hal
     float stepToLip = depth / max(.55, 1 + .035*x*slope.x);
     float u = abs(x + stepToLip*slope.x);
     float d = y+stepToLip*slope.y-.20*Bell((u-5)/3.8)+.11*Bell(u/2.4)-.06*smoothstep(8,14,u);
+    bool layered = _InkLighting > 1.5;
+    if(layered) d += .056*Bell(u/2.65)-.096*Bell((u-5.1)/3.1)+.055*Bell((u-10)/2.6);
     float aa = clamp(fwidth(d)*.57,.055,3);
     float span = _LipFrame.z;
     half mouth = smoothstep(42,50,-p.y)*(1-smoothstep(span-.35,span+.75,u))*(1-smoothstep(3,5,abs(y)));
     // 적분 폭을 픽셀 크기로 제한해 원거리의 반짝임과 입꼬리 계단을 줄인다.
     float widthLip = _LipFrame.w * (1.02+.14*Bell(u/3.5));
+    if(layered) widthLip *= .86-.18*Bell((u-7.2)/3.7)+.32*Bell((u-13.6)/1.42);
     half crease = saturate((widthLip+aa-abs(d))/(2*aa)) - saturate((aa-widthLip-abs(d))/(2*aa));
     half cover = (1-smoothstep(.64,1.65,abs(y))) * smoothstep(38,46,-p.y)*(1-smoothstep(span+3.35,span+5.5,abs(x)));
+    // 입꼬리 밖에 직선 경계가 남지 않게 안료의 폭과 농도를 같이 줄인다.
+    if(layered)
+    {
+        float taper = smoothstep(span-6.,span+1.5,abs(x));
+        cover = smoothstep(38,46,-p.y)*(1-smoothstep(.66,2.1,abs(y)*(1+.21*taper)))*(1-smoothstep(span+1.4,span+4.1,abs(x)));
+    }
     half3 litLip = clamp(light,.58,1.09);
-    color=lerp(color,lerp(half3(.79,.49,.455),half3(.88,.601,.558),smoothstep(span-1,span+3,abs(x)))*litLip,cover);
+    half3 corner=layered ? half3(.946,.717,.667) : half3(.88,.601,.558);
+    half taperLip=layered ? smoothstep(span-4.,span+1.,abs(x)) : smoothstep(span-1,span+3,abs(x));
+    color=lerp(color,lerp(half3(.79,.49,.455),corner,taperLip)*litLip,cover);
     color=lerp(color,_LipInk.rgb*litLip,mouth*crease*.94);
     half gleam = Bell((x+3.3)/2.3)*Bell((y+2.85)/.42);
     // 화면 가장자리에 닿는 살결만 가늘게 눌러 턱과 목의 경계를 분리한다.
@@ -121,7 +135,7 @@ void DecodeRest(Varyings i,half3 l,inout half3 paint,inout half skin,out half bl
     float3 rest=float3(i.uv1.xy,i.uv2.x);
     p=rest*1000;
     float3 local=xz ? float3(dot(l,_HeadRight.xyz),dot(l,cross(_HeadForward.xyz,_HeadRight.xyz)),dot(l,_HeadForward.xyz))
-                    : RestLight(rest,i.world,l);
+                    : RestLight(rest,_RestRelative>.5 ? float3(i.uv1.w,i.uv2.zw) : i.world,l);
     float3 pos=xz?float3(p.x,p.z,-p.y):p;
     float2 q=pos.xy-_FaceWindow.xy;
     if(xz)paint=lerp(i.pigment.rgb*i.pigment.rgb,paint,i.pigment.a);
@@ -143,6 +157,35 @@ void DecodeRest(Varyings i,half3 l,inout half3 paint,inout half skin,out half bl
         faceLight=lerp(faceLight,1,.8*face*smoothstep(.55,.88,local.z));
         float2 nose=float2(q.x,q.y-_Features.z);
         half tip=PortraitSpot((nose+3*local.xy)/float2(3.4,3.8))*face;
+        UNITY_BRANCH if(xz && _InkLighting>1.5)
+        {
+            // 안구의 흰자에만 따뜻한 윗그늘을 놓는다. 홍채는 InkIris에서 따로 처리한다.
+            half sclera=(1-step(.01,i.pigment.a))*(1-step(.01,i.uv3.y));
+            float2 eyeOffset=float2(p.x-(p.x<0 ? _IrisFrame.x : _IrisFrame.y),p.z-_IrisFrame.z);
+            sclera*=smoothstep(24.,36.,-p.y)*(1-smoothstep(.001,.002,max(abs(i.uv.x-.5),abs(i.uv.y-.5))));
+            half lid=(.10+.90*smoothstep(-3.6,5.3,eyeOffset.y))*sclera;
+            paint*=1-lid*half3(.22,.29,.34);
+
+            // 눈을 감을 때 넓게 펴지는 윗주름은 기준 좌표에서 같은 농도로 제한한다.
+            float lidX=abs(p.x)-_Features.x;
+            float lidY=eyeOffset.y-10.+.007*(lidX+5.)*(lidX+5.);
+            half foldArea=(1-smoothstep(1.,4.4,abs(lidY)))*(1-smoothstep(16.,25.,abs(lidX+5.)));
+            foldArea*=smoothstep(36.,47.,-p.y)*step(.98,i.pigment.a);
+            paint=lerp(paint,max(paint,half3(.74,.413,.385)),(.40+.24*Bell(lidX/7.))*foldArea);
+
+            // 코끝 두 면의 폭은 기준 자세의 높이를 따라 달라진다. 광원이 정면을 지날 때 양쪽을 연속 보간한다.
+            float extent=min((10.-nose.y)*.60,(nose.y+6.5)*.96);
+            float edge=clamp(.58*max(fwidth(nose.x),fwidth(nose.y)),.46,3.);
+            half planeMask=(1-smoothstep(-edge,edge,abs(nose.x)-extent))*face*skin;
+            half forwardView=dot(GetWorldSpaceNormalizeViewDir(i.world),_HeadForward.xyz);
+            planeMask*=.24+.76*smoothstep(.08,.92,forwardView);
+            half rightPlane=smoothstep(-edge,edge,nose.x);
+            half shade=lerp(rightPlane,1-rightPlane,smoothstep(-.18,.18,local.x));
+            paint*=lerp(1.,lerp(half3(1.13,1.14,1.16),half3(.62,.52,.53),shade),planeMask);
+            half fold=Bell((nose.y+4.25)/2.22)*saturate((.32+edge-abs(nose.x))/(2*edge))*face*skin;
+            paint*=1-.67*fold;
+            tip*=.24;
+        }
         faceLight*=1-.77*tip;
         blush=face*PortraitSpot(float2(abs(q.x)-_Features.x,q.y-_Features.y)/float2(23,13))+.32*tip;
         if(!xz)

@@ -46,6 +46,7 @@ Shader "UPlayground/Character/Player Skin"
         [NoScaleOffset] _InkMask("윤곽선 농도",2D)="white"{}
         [Header(Rest Space)]
         [Enum(Texture,0,Projection,1,Vertex,2,RestXY,3,RestXZ,4)] _Layout("채색 형식",Float)=0
+        [ToggleUI] _RestRelative("RestXY 원거리 조명 보정",Float)=0
         [NoScaleOffset] _FaceSDF("방향 거리장 4×4",2D)="gray"{}
         [NoScaleOffset] _FringeOcclusion("앞머리 5방향 3높이",2D)="black"{}
         _FaceWindow("얼굴 중심과 크기 mm",Vector)=(0,1500,210,210)
@@ -114,6 +115,7 @@ Shader "UPlayground/Character/Player Skin"
             float4 _FaceFrame, _Cheek, _Nose, _Chin, _ProfileEye, _Lip, _LineColor;
             float4 _Jaw, _Lips, _LipColor;
             float _Part, _LineWidth, _Fringe, _Gloss;
+            float _RestRelative;
         CBUFFER_END
         #include "CharacterSilkFade.hlsl"
         struct Attributes
@@ -151,9 +153,9 @@ Shader "UPlayground/Character/Player Skin"
             o.uv1=v.uv1;
             o.uv2=v.uv2;
             o.uv3=v.uv3;
-            // 정점 채색의 빈 보간 채널에 평행 이동을 뺀 월드 방향 좌표를 전달한다.
+            // 정점 채색과 원거리 보정을 켠 RestXY의 빈 보간 채널에 평행 이동을 뺀 좌표를 전달한다.
             // 먼 필드에서도 작은 얼굴의 화면 미분이 정밀도를 잃지 않도록 한다.
-            if(_Layout==2)
+            if(_Layout==2 || (_Layout==3 && _RestRelative>.5))
             {
                 float3 relative=mul((float3x3)GetObjectToWorldMatrix(),v.position.xyz);
                 o.uv1.w=relative.x;

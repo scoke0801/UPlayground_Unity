@@ -7,6 +7,7 @@ Shader "UPlayground/Character/Porcelain"
         [KeywordEnum(Face,Eye,Hair,Neck,Ink)] _Part ("부위", Float) = 0
         _ShadowColor ("그늘색", Color) = (.86,.76,.82,1)
         _IrisColor ("홍채 빛", Color) = (.91,.27,.32,1)
+        [Toggle(_IRIS_MAP)] _UseIrisMap ("기존 채색에 홍채 맵 사용", Float) = 0
         _LipColor ("입술색", Color) = (.69,.33,.37,1)
         _Lips ("입술 중심 X·Y, 반폭, 선 반폭 (mm)", Vector) = (0,1224.88,11.38,.326)
         _Nose ("코끝 중심 X·Y, 반폭, 높이 (mm)", Vector) = (0,1247.38,5.35,8.4)
@@ -104,6 +105,7 @@ Shader "UPlayground/Character/Porcelain"
             #pragma fragment Frag
             #pragma target 3.5
             #pragma shader_feature_local _PART_FACE _PART_EYE _PART_HAIR _PART_NECK _PART_INK
+            #pragma shader_feature_local_fragment _IRIS_MAP
             #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT

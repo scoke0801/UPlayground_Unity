@@ -18,6 +18,13 @@ half3 GlassEye(float2 uv, half3 view, half3 light)
     float2 p = uv-.08*look;
     float radius = length(p);
     float pixel = clamp(.57*fwidth(radius),.014,.46);
+    #if defined(_IRIS_MAP)
+    // 중심이 0인 안구 UV를 원화 테두리 안으로 맞춘다. 각막 반사는 아래에서 더한다.
+    half3 dye = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, p*.477+.5).rgb;
+    half3 ruby = dye*half3(1.31,1.56,1.36)+half3(.013,.005,.008);
+    half arc = SoftSpot((p-float2(.015,-.63))/float2(.42,.235));
+    ruby += _IrisColor.rgb*arc*.134;
+    #else
     // 원화의 동공 주위는 깊은 적갈색으로 남기고 아래쪽에만 붉은 반사광을 모은다.
     float warmth = smoothstep(-.025,.71,-p.y);
     float angle = atan2(p.y,p.x+.00001);
@@ -37,6 +44,7 @@ half3 GlassEye(float2 uv, half3 view, half3 light)
     ruby = lerp(ruby,ink,smoothstep(.68,.973,radius));
     float pupil = length((p-float2(0,-.006))*float2(1,.903));
     ruby = lerp(half3(.019,.005,.009),ruby,smoothstep(.245-pixel,.295+pixel,pupil));
+    #endif
     float roof = smoothstep(-.38,.218,uv.y+.012*uv.x*uv.x);
     half3 white = lerp(half3(.77,.612,.639),half3(.122,.077,.107),roof);
     half tear = smoothstep(1.15,1.96,abs(uv.x))*(1-smoothstep(-.49,.45,uv.y));

@@ -701,6 +701,8 @@ Assets/04.Images/UI/*
 Assets/03.Prefabs/Actor/Player/*
 !Assets/03.Prefabs/Actor/Player/Models/
 Assets/03.Prefabs/Actor/Player/Models/*
+!Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Yawol.prefab*
+!Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Hwarin.prefab*
 !Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab
 !Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Raon.prefab.meta
 
@@ -1059,6 +1061,7 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/HumanoidSpear/**
 !/Assets/07.Animations/
 /Assets/07.Animations/*
+!/Assets/07.Animations/Seolhwa_Relaxed_Idle.anim*
 !/Assets/07.Animations/Monster.meta
 !/Assets/07.Animations/Monster/
 /Assets/07.Animations/Monster/*
@@ -1300,6 +1303,7 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/Animation/AvatarMask/
 /Assets/10.Datas/Actor/Animation/AvatarMask/*
 !/Assets/10.Datas/Actor/Animation/AvatarMask/DryadUpperBody.mask*
+!/Assets/10.Datas/Actor/Animation/AvatarMask/ActionWalkLegs.mask*
 !/Assets/03.Prefabs/FX.meta
 !/Assets/03.Prefabs/FX/
 /Assets/03.Prefabs/FX/*
@@ -1334,6 +1338,7 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature.meta
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/
 /Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Axe_*.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Bow_*.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/DualBlade_*.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/GreatSword_*.asset*
@@ -1358,6 +1363,9 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_WeaponMotions.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Reine_WeaponMotions.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/SeolA_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Seolhwa_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Seolhwa_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Seolhwa_PlayerMotions.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yura_WeaponMotions.asset*
 
 # 원형 미궁탑 마을 모듈형 집 프리팹
@@ -1412,6 +1420,13 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/Effects/Signature/PartyFinale/
 !/Assets/03.Prefabs/Effects/Signature/PartyFinale/*.prefab*
 !/Assets/03.Prefabs/Effects/Signature/PartyFinale/*.mat*
+
+# 무기 궤적과 전투 접촉에 쓰는 붓질 효과
+!/Assets/03.Prefabs/Effects/Signature/Brush.meta
+!/Assets/03.Prefabs/Effects/Signature/Brush/
+/Assets/03.Prefabs/Effects/Signature/Brush/*
+!/Assets/03.Prefabs/Effects/Signature/Brush/*.prefab*
+!/Assets/03.Prefabs/Effects/Signature/Brush/*.mat*
 
 # 미궁탑 조작 동작
 !/Assets/07.Animations/Player/
@@ -1615,6 +1630,7 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 
 # 말풍선과 대화·설정 화면의 먹색 스킨
 !/Assets/04.Images/UI/NpcSpeechInk.png*
+!/Assets/04.Images/UI/HudWash.png*
 !/Assets/04.Images/UI/SettingsLandscape.png*
 !/Assets/04.Images/UI/SettingsBrush.png*
 !/Assets/03.Prefabs/UI/Common/UICommonDropDown.prefab*
@@ -1649,3 +1665,51 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 /docs/work-status/evidence/azure-oath-web/
 
 /Assets/Art
+
+# 플레이어의 맨손 체중 이동 클립과 전용 연결, 같은 이름의 메타 파일을 보존한다.
+!/Assets/07.Animations/*_WeightShift_Idle.anim*
+!/Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab*
+!/Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab*
+!/Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Cheongun/Cheongun_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/Bom_Relaxed_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_PlayerMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Eunseol_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Eunseol_PlayerMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Eunseol_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Geumhwi_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Geumhwi_PlayerMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Geumhwi_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_PlayerMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Lili_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Mukhwa_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Woryeong_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Woryeong_PlayerMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Woryeong_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/WoryeongGuard.meta
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/WoryeongGuard/
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/WoryeongGuard/Woryeong_Guard*.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/WoryeongGuard/Woryeong_Guard*.anim*
+
+# 월영의 양손 관절을 맞춘 출전본과 파생 스킨만 포함한다.
+!/Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab*
+!/Assets/08.Models/
+/Assets/08.Models/*
+!/Assets/08.Models/Characters/
+/Assets/08.Models/Characters/*
+!/Assets/08.Models/Characters/Runtime/
+/Assets/08.Models/Characters/Runtime/*
+!/Assets/08.Models/Characters/Runtime/Player/
+/Assets/08.Models/Characters/Runtime/Player/*
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/
+/Assets/08.Models/Characters/Runtime/Player/Woryeong/*
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong_WornHands.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong_UpperHands.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong_Pants.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Woryeong_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_PlayerMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_Unarmed.asset*

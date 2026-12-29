@@ -109,6 +109,9 @@ MonoBehaviour:
       clipEndTime: 2.33
       playbackSpeed: 1.285489
       events:
+      - rid: 805018002
+      - rid: 805018001
+      - rid: 805018000
       - rid: 4100002
       - rid: 3100002
       - rid: 2100002
@@ -257,3 +260,50 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.1
+        endTime: 0.11
+        poolCapacity: 8
+        particlePrefab: {fileID: 5547098430833578090, guid: 4e1ff09cf18590547a8be0de24448ec7, type: 3}
+        scale: 0.6
+        spawnPointName:
+        offset: {x: 0, y: 1.25, z: 0.5}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.4
+        endTime: 0.41
+        poolCapacity: 8
+        particlePrefab: {fileID: 4742996693263562853, guid: 0d7cf3c7cfcadc440a26a4cdd14d89f6, type: 3}
+        scale: 0.55
+        spawnPointName:
+        offset: {x: 0, y: 1, z: 0.65}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5
+    - rid: 805018002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.73
+        endTime: 0.74
+        particlePrefab: {fileID: 2915447507587501436, guid: 883f3c6c3ee18a94095510220beef005, type: 3}
+        replacesWeaponTrail: 1
+        scale: 1.43
+        poolCapacity: 6
+        offset: {x: 0.11, y: 1, z: 0.43}
+        rotationOffset: {x: 0, y: 180, z: -90}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

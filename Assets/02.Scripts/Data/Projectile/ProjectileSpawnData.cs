@@ -87,6 +87,9 @@ namespace UPlayGround.Data.Projectile
 
     public struct ProjectileSpawnRequest
     {
+        public Material trailMaterial;
+        public Color trailTint;
+        public float trailSeconds, trailWidth;
         public ProjectileDefinitionSO definition;
         public GameObject owner;
         public Vector3 origin;

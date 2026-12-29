@@ -684,7 +684,7 @@ namespace UPlayGround.Components
         /// <summary>지금 브레이크할 수 있는 단일 적. 0.1초 주기로 갱신한다.</summary>
         public MonsterActor BreakCandidate => _breakCandidate != null && _breakCandidate.BreakGauge != null
             && _breakCandidate.BreakGauge.IsExposed && !_breakCandidate.BreakGauge.ExposureLocked
-            && (!IsRemote(_breakCandidate) || _breakCandidate.BreakGauge.LinkPartner != null)
+            && (!IsRemote(_breakCandidate) || _breakCandidate.BreakGauge.HasLink)
                 ? _breakCandidate : null;
         public Core.Input.ContextActionKind BreakKind => _breakCandidate && IsRemote(_breakCandidate)
             ? Core.Input.ContextActionKind.LinkBreak : Core.Input.ContextActionKind.Break;
@@ -987,9 +987,10 @@ namespace UPlayGround.Components
 
             if (request.IsExplicit && collisionStarted) HasOpenedHitWindow = true;
             // duration 0인 폭발도 정확히 한 번 판정되도록 시작 시점에 즉시 검출한다.
-            if (collisionStarted
-                && request.IsExplicit
-                && _collisionSession.Evaluation == CollisionEvaluationType.OnceOnBegin)
+            // 연타는 한 프레임 안에 열리고 닫히기도 한다. 각 창에 한 번은 검사 기회를 준다.
+            if (collisionStarted && (request.IsExplicit
+                    ? _collisionSession.Evaluation == CollisionEvaluationType.OnceOnBegin
+                    : _dualBladeWindow && _hitboxSet.IsActive))
             {
                 // 새 Once 세션은 같은 프레임의 직전 Window/Once 검출과 독립된 판정 기회를 가진다.
                 _lastHitDetectionFrame = -1;
@@ -1082,6 +1083,10 @@ namespace UPlayGround.Components
             else
                 activated = _hitboxSet.BeginGroup(groupId);
 
+            _dualBladeWindow = activated && _equipment != null &&
+                _equipment.GetMainWeaponType() == WeaponType.DualBlade &&
+                groupId is "MainWeapon" or "SubWeapon" &&
+                Svc.Party?.ExecutionPolicy?.dualBlade.radius > 0f;
             if (activated) HasOpenedHitWindow = true;
             else
             {

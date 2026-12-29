@@ -470,12 +470,8 @@ namespace UPlayGround
 
         public bool TryGetSocket(ActorSocketType socketType, out Transform socket)
         {
-            if (_socketDict.TryGetValue(socketType, out socket))
-            {
-                return true;
-            }
-            
-            return false;
+            socket = null;
+            return _socketDict != null && _socketDict.TryGetValue(socketType, out socket);
         }
     }
 }

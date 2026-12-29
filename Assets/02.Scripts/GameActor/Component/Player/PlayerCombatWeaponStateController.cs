@@ -20,7 +20,7 @@ namespace UPlayGround.Components
         private bool? _pendingDrawn;
         private bool _isSubscribed;
         private bool _isPlayingDrawMotion;
-        private bool _trailsSuppressedForNonCombat;
+        private MotionSetAsset _returnMotion;
 
         private void Awake()
         {
@@ -36,14 +36,31 @@ namespace UPlayGround.Components
 
         private void OnDisable()
         {
+            _returnMotion = null;
+            _isPlayingDrawMotion = false;
+            _pendingDrawn = null;
             UnsubscribeCombat();
         }
 
         private void Update()
         {
-            if (_combat != null && !_combat.IsInCombat && !_trailsSuppressedForNonCombat)
-                SuppressAttackTrails();
-
+            if (_returnMotion != null)
+            {
+                // 이동이나 새 공격이 끼어들면 그 모션에 제어를 넘기고, 안전해질 때 다시 시도한다.
+                if (!CanSheatheAtRest() || _animator.CurrentMotionAsset != _returnMotion)
+                {
+                    _returnMotion = null;
+                    if (_combat != null && !_combat.IsInCombat) _pendingDrawn = false;
+                }
+                else if (!_animator.IsPlayingMotionSet)
+                {
+                    _equipment.FinishSheathedMotion(_returnMotion);
+                    float blend = _returnMotion.motionSet.InternalBlendDuration;
+                    _returnMotion = null;
+                    PlayCurrentStateMotionIfSafe(blend);
+                }
+                else return;
+            }
             if (_isPlayingDrawMotion && !IsSafeState())
             {
                 _equipment?.CancelMainWeaponDrawMotionRequest();
@@ -93,30 +110,19 @@ namespace UPlayGround.Components
 
         private void OnCombatStateChanged(bool isInCombat)
         {
-            if (!isInCombat)
-                SuppressAttackTrails();
-            else
-                _trailsSuppressedForNonCombat = false;
-
             RequestDrawn(isInCombat);
-        }
-
-        private void SuppressAttackTrails()
-        {
-            RefreshReferences();
-
-            if (_equipment != null)
-                ActorWeaponTrailController.SuppressAttackTrails(_equipment);
-
-            if (_player != null)
-                ActorWeaponTrailController.SuppressAttackTrails(_player);
-
-            _trailsSuppressedForNonCombat = true;
         }
 
         private void RequestDrawn(bool drawn)
         {
             RefreshReferences();
+            _pendingDrawn = null;
+            if (drawn && _returnMotion != null)
+            {
+                if (_animator != null && _animator.CurrentMotionAsset == _returnMotion)
+                    PlayCurrentStateMotionIfSafe();
+                _returnMotion = null;
+            }
 
             if (_equipment == null || !_equipment.CanToggleMainWeapon())
                 return;
@@ -138,6 +144,20 @@ namespace UPlayGround.Components
             if (_equipment.IsMainWeaponEquipped == drawn)
                 return;
 
+            if (!drawn && _equipment.SheatheMotion is { } motion && _animator != null)
+            {
+                if (!CanSheatheAtRest())
+                {
+                    _pendingDrawn = false;
+                    return;
+                }
+                if (_animator.PlayMotion(motion, motion.motionSet.InternalBlendDuration) != null)
+                {
+                    _returnMotion = motion;
+                    return;
+                }
+            }
+
             _isPlayingDrawMotion = true;
             bool motionPlayed = _equipment.TryPlayMainWeaponDrawMotion(drawn, _animator, () =>
             {
@@ -147,6 +167,12 @@ namespace UPlayGround.Components
 
             if (!motionPlayed)
                 _isPlayingDrawMotion = false;
+        }
+
+        private bool CanSheatheAtRest()
+        {
+            return _player?.PlayerController?.CurrentState?.StateId == ActorStateId.Idle &&
+                   _equipment != null && _equipment.IsMainWeaponEquipped && _animator != null;
         }
 
         private bool CanPlayNow()
@@ -164,7 +190,7 @@ namespace UPlayGround.Components
                 or ActorStateId.Stop or ActorStateId.TurnInPlace;
         }
 
-        private void PlayCurrentStateMotionIfSafe()
+        private void PlayCurrentStateMotionIfSafe(float blend = 0.1f)
         {
             if (_animator == null || _player == null || _player.PlayerController == null)
                 return;
@@ -173,10 +199,10 @@ namespace UPlayGround.Components
             switch (stateId)
             {
                 case ActorStateId.Idle:
-                    _animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, 0.1f);
+                    _animator.PlayMotion(UPlayGround.Data.Actor.Animation.MotionTags.Idle, blend);
                     break;
                 case ActorStateId.GroundMove:
-                    _animator.PlayMotion(GetMoveAnimKey(), 0.1f);
+                    _animator.PlayMotion(GetMoveAnimKey(), blend);
                     break;
             }
         }

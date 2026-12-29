@@ -42,6 +42,7 @@ namespace UPlayGround.Manager
         private readonly List<ActiveSoundHandle> _activeSounds = new();
         private readonly Dictionary<string, float> _lastPlayTimes = new();
         private readonly Dictionary<string, int> _activeCounts = new();
+        private readonly HashSet<SoundEntrySO> _useAlternate = new();
         private readonly HashSet<string> _missingEntryWarnings = new();
 
         private Transform _listenerTransform;
@@ -172,7 +173,7 @@ namespace UPlayGround.Manager
         {
             return !string.IsNullOrWhiteSpace(key)
                    && _soundDatabase != null
-                   && _soundDatabase.TryGet(key, out _);
+                   && _soundDatabase.TryGet(key, out var entry) && entry != null && entry.clip != null;
         }
 
         public void PlayUi(string key, float volumeScale = 1f)
@@ -679,6 +680,11 @@ namespace UPlayGround.Manager
             var source = pool.Rent();
 
             source.clip = entry.clip;
+            if (entry.alternateClip != null)
+            {
+                if (_useAlternate.Remove(entry)) source.clip = entry.alternateClip;
+                else _useAlternate.Add(entry);
+            }
             source.volume = Mathf.Clamp01(entry.volume * volumeScale);
             source.pitch = RandomPitch(entry);
             source.priority = entry.priority;
@@ -860,6 +866,7 @@ namespace UPlayGround.Manager
 
             _activeSounds.Clear();
             _activeCounts.Clear();
+            _useAlternate.Clear();
             _lastPlayTimes.Clear();
 
             if (_bgmSourceA != null) _bgmSourceA.Stop();

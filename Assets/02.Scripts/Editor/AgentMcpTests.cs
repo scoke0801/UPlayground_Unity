@@ -25,6 +25,23 @@ namespace UPlayGround.EditorTools.Tests
         public void RemovePad() => InputSystem.RemoveDevice(_pad);
 
         [Test]
+        public void 가상_패드를_쓰는_동안_실제_패드를_끄고_Editor가_앞에_있을_때만_다시_켠다()
+        {
+            try
+            {
+                Gamepad virtualPad = AgentVirtualPad.Acquire();
+                Assert.IsFalse(_pad.enabled);
+                Assert.IsTrue(virtualPad.enabled);
+            }
+            finally
+            {
+                AgentVirtualPad.Release();
+            }
+
+            Assert.AreEqual(UnityEditorInternal.InternalEditorUtility.isApplicationActive, _pad.enabled);
+        }
+
+        [Test]
         public void 단일_바인딩은_키보드를_건너뛰고_패드_컨트롤로_해석한다()
         {
             var action = new InputAction("attack");

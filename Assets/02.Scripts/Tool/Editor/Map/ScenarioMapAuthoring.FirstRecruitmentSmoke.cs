@@ -365,52 +365,9 @@ namespace UPlayGround.Tool.Editor.Map
 
         private static IEnumerator VerifyFirstRecruitmentTrails(string label)
         {
-            var trails = s_smokePlayer.GetComponentsInChildren<INab.Common.WeaponTrailEffect>();
-            if (trails.Length == 0)
-            {
-                File.AppendAllText(FirstRecruitmentSmokeDirectory + "/Effects.txt", label + " 활성 모델에 속성 트레일 없음\n");
-                yield break;
-            }
-            while (TryDismissTraversalGuide()) yield return .5f;
-            double imbueDeadline = EditorApplication.timeSinceStartup + 30;
-            while (!s_smokePlayer.HasElementOverride && EditorApplication.timeSinceStartup < imbueDeadline)
-            {
-                yield return HerbButton(GamepadButton.RightShoulder);
-                yield return 2f;
-            }
-            CheckFirstRecruitment(s_smokePlayer.HasElementOverride, label + " 실제 RB 속성 부여");
-            InputSystem.QueueStateEvent(s_smokePad, new GamepadState().WithButton(GamepadButton.West));
-            yield return .1f;
-            InputSystem.QueueStateEvent(s_smokePad, new GamepadState());
-            bool visible = false;
-            int frames = 0;
-            double deadline = EditorApplication.timeSinceStartup + 2;
-            while (EditorApplication.timeSinceStartup < deadline)
-            {
-                foreach (var trail in trails)
-                {
-                    if (trail.currentEffectState != INab.Common.WeaponTrailEffect.EffectState.On
-                        || trail.vfxComponent == null || !trail.vfxComponent.gameObject.activeInHierarchy
-                        || s_smokePlayer.ActorController.CurrentState.StateId != UPlayGround.State.ActorStateId.Attack) continue;
-                    visible = true;
-                    frames++;
-                    CaptureRuntimeView();
-                    File.Copy(FirstRecruitmentSmokeDirectory + "/PlayMode.png", FirstRecruitmentSmokeDirectory + "/Trail_" + label + "_" + frames + ".png", true);
-                    File.AppendAllText(FirstRecruitmentSmokeDirectory + "/Effects.txt", label + " 실제 공격 | model=" + trail.name
-                        + " particles=" + trail.vfxComponent.aliveParticleCount + " mode=" + trail.trailUsageType
-                        + " tip=" + trail.lineTipTransform.position + " bottom=" + trail.lineBottomTransform.position
-                        + " boundTip=" + trail.vfxComponent.GetVector3("Line Tip_position")
-                        + " boundBottom=" + trail.vfxComponent.GetVector3("Line Bottom_position")
-                        + " value=" + trail.vfxComponent.GetFloat("Effect Value")
-                        + " active=" + trail.vfxComponent.GetBool("Effect Active")
-                        + " bounds=" + trail.vfxComponent.GetComponent<Renderer>().bounds + "\n");
-                    break;
-                }
-                if (frames >= 8) break;
-                yield return .08f;
-            }
-            CheckFirstRecruitment(visible, label + " 실제 공격 상태의 트레일 실행·화면 기록");
-            yield return 2f;
+            CheckFirstRecruitment(s_smokePlayer.GetComponentsInChildren<INab.Common.WeaponTrailEffect>(true).Length == 0,
+                label + " 영입 캐릭터의 기존 무기 띠 없음");
+            yield break;
         }
 
         private static void ObserveFirstRecruitmentEffects(double now)

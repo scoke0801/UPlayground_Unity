@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: UltimateSequence_Hwarin
   m_EditorClassIdentifier: 
   ownerType: 2
+  fieldCasters: 17000000
   motionSet: {fileID: 11400000, guid: 69e9e4d16dc3b384fa868a8ab6f2943a, type: 2}
   cameraProfile: {fileID: 0}
   weaponProfile: {fileID: 11400000, guid: 70607bfc92c661c4b8b3c3b69966f9dc, type: 2}
@@ -48,7 +49,7 @@ MonoBehaviour:
     placementBlendDuration: 0
     restorePositionsOnFinish: 0
   cinematicStage:
-    enabled: 1
+    enabled: 0
     stage: {fileID: 11400000, guid: 831e0241dce9c0a4a91e0a0ce8bc060f, type: 2}
   letterbox:
     enabled: 0

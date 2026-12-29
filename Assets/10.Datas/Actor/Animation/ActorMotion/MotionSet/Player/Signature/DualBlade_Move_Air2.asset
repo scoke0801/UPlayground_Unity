@@ -113,7 +113,9 @@ MonoBehaviour:
       - rid: 2100003
       - rid: 1100003
       - rid: 100001
+      - rid: 819030001
       - rid: 100002
+      - rid: 819030002
       - rid: 100003
     internalBlendDuration: 0.1
     baseLayerIndex: 0
@@ -157,7 +159,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: DualBlade_Attack_Light
+        soundKey: Contact_Slash
         audioClip: {fileID: 0}
         volume: 0.707107
         is3D: 1
@@ -178,7 +180,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: DualBlade_Attack_Light
+        soundKey: Contact_Slash
         audioClip: {fileID: 0}
         volume: 0.707107
         is3D: 1
@@ -275,3 +277,33 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0729042
+        endTime: 0.0829042
+        particlePrefab: {fileID: 2910251733385984368, guid: 4127f29b0d512c1459accf49fc5be96c, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.46
+        poolCapacity: 6
+        offset: {x: 0.13, y: 1.09, z: 0.25}
+        rotationOffset: {x: 0, y: 0, z: -46}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.3786343
+        endTime: 0.3886343
+        particlePrefab: {fileID: 2910251733385984368, guid: 4127f29b0d512c1459accf49fc5be96c, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.46
+        poolCapacity: 6
+        offset: {x: 0.13, y: 1.09, z: 0.25}
+        rotationOffset: {x: 0, y: 0, z: -46}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

@@ -134,7 +134,9 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - environment:
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: ffbae3bc5cdbaf64e908421d7064af17, type: 2}
+        environment:
           kind: 0
           heatImpulse: 0
           waterImpulse: 0
@@ -206,7 +208,9 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - environment:
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: ffbae3bc5cdbaf64e908421d7064af17, type: 2}
+        environment:
           kind: 0
           heatImpulse: 0
           waterImpulse: 0

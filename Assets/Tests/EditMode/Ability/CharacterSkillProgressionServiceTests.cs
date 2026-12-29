@@ -154,7 +154,7 @@ namespace UPlayGround.Ability.Tests
             CharacterActorType.Arin,
             CharacterActorType.Mukhwa, CharacterActorType.Cheongun, CharacterActorType.Geumhwi,
             CharacterActorType.Woryeong, CharacterActorType.Danhong, CharacterActorType.Yeohwa,
-            CharacterActorType.Bom, CharacterActorType.Eunseol, CharacterActorType.Seolhwa,
+            CharacterActorType.Bom, CharacterActorType.Eunseol, CharacterActorType.Seolhwa, CharacterActorType.Yawol,
         };
 
         private readonly List<Object> _objects = new();
@@ -434,8 +434,7 @@ namespace UPlayGround.Ability.Tests
                     if (type == CharacterActorType.Yeohwa)
                     {
                         Assert.AreEqual(19, (int)type);
-                        Assert.IsFalse(registered);
-                        continue;
+                        Assert.IsTrue(registered);
                     }
                     Assert.IsTrue(registered, type.ToString());
                     yield return type;
@@ -450,6 +449,7 @@ namespace UPlayGround.Ability.Tests
         [TestCase(CharacterActorType.Seolhwa)]
         [TestCase(CharacterActorType.Danhong)]
         [TestCase(CharacterActorType.Bom)]
+        [TestCase(CharacterActorType.Hwarin), TestCase(CharacterActorType.Yawol)]
         public void 무기마다_여섯_기술_중_네_칸의_모든_조합과_저장을_검사한다(CharacterActorType type)
         {
             var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>($"{SkillTreeRoot}/CharacterSkillTree_{type}.asset");
@@ -571,14 +571,14 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void 본편_명단_열다섯_명의_추가_기술은_같은_무기의_다른_캐릭터에게_상속되지_않는다()
+        public void 본편_명단_열일곱_명의_추가_기술은_같은_무기의_다른_캐릭터에게_상속되지_않는다()
         {
             int count = 0;
             foreach (var type in PlayableCharacters)
             {
                 var def = AssetDatabase.LoadAssetAtPath<PlayerCharacterDefinitionSO>(
                     $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{type}.asset");
-                if (type is CharacterActorType.Hwarin or CharacterActorType.Lian or CharacterActorType.Sera
+                if (type is CharacterActorType.Yeohwa or CharacterActorType.Lian or CharacterActorType.Sera
                     or CharacterActorType.YeonHoa or CharacterActorType.Mukhwa)
                 {
                     Assert.IsNull(def.guardRules, type.ToString());
@@ -593,7 +593,7 @@ namespace UPlayGround.Ability.Tests
                 Assert.NotNull(set.GetPlayerAbility(PlayerSkillSlot.Ultimate));
                 count++;
             }
-            Assert.AreEqual(15, count);
+            Assert.AreEqual(17, count);
         }
 
         [TestCase(CharacterActorType.Bom, 3.8f, 0.3f, 2)]
@@ -617,6 +617,90 @@ namespace UPlayGround.Ability.Tests
                 Assert.That(total, Is.EqualTo(distance).Within(0.0001f));
             }
             Assert.IsNull(LoadSet(CharacterActorType.YeonHoa).GetCombatAbility(PlayerCombatAbilitySlot.DodgeAttack));
+        }
+
+        [Test]
+        public void 야월_대검_저장을_두번_불러와도_장착과_점수가_유지된다()
+        {
+            const CharacterActorType type = CharacterActorType.Yawol;
+            var tree = AssetDatabase.LoadAssetAtPath<CharacterSkillTreeSO>($"{SkillTreeRoot}/CharacterSkillTree_{type}.asset");
+            var service = CreateService(tree, () => 100);
+            var save = service.ExportSaveState(type);
+            int points = service.GetAvailablePoints(type);
+            save.equippedSkillIds = new List<string> { "Player.GreatSword.Art.Roar", "Player.GreatSword.Ability" };
+            for (int pass = 0; pass < 2; pass++)
+            {
+                service.ImportSaveState(type, save);
+                save = service.ExportSaveState(type);
+                Assert.AreEqual("Player.Hwarin.Inferno", save.equippedSkillIds[0]);
+                Assert.AreEqual("Player.DoubleAxe.Ability", save.equippedSkillIds[1]);
+                Assert.AreEqual(points, service.GetAvailablePoints(type));
+            }
+        }
+
+        [TestCase(CharacterActorType.Yawol), TestCase(CharacterActorType.Hwarin)]
+        public void 양날도끼_회전과_튕김_경계(CharacterActorType type)
+        {
+            var definition = AssetDatabase.LoadAssetAtPath<PlayerCharacterDefinitionSO>(
+                $"Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_{type}.asset");
+            var rules = definition.guardRules.rotation;
+            Assert.IsTrue(rules.enabled);
+            Assert.IsNotNull(definition.weightProfile);
+            var view = global::UPlayGround.Gameplay.Ability.PlayerCombatAbilityDataView.Build(definition.abilitySet);
+            Assert.AreEqual(3, view.liteComboAttackList.Count);
+            Assert.AreEqual(3, view.jumpAttackList.Count);
+            Assert.AreEqual(1, view.heavyComboAttackList.Count);
+            Assert.AreEqual(3, view.releaseAttacks.Count);
+            for (int i = 0; i < 3; i++)
+            {
+                Assert.AreEqual(new[] {112, 185, 240}[i], view.releaseAttacks[i].baseInfo.hitPhases[0].damage);
+                Assert.AreEqual(new[] {30, 23, 18}[i], view.stanceAttack.baseInfo.hitPhases[i].damage);
+            }
+            CollectionAssert.AreEqual(new[] { .46f, .31f, .23f }, rules.periods);
+            CollectionAssert.AreEqual(new[] { 2.4f, 2.7f, 3.1f }, rules.radii);
+            CollectionAssert.AreEqual(new[] { 2.5f, 3.5f, 4.4f }, rules.speeds);
+            Assert.That(rules.steering, Is.Ordered.Descending);
+            Assert.AreEqual(.6f, rules.spread);
+            Assert.AreEqual(.6f, rules.prime);
+            Assert.AreEqual(.12f, rules.lend);
+            Assert.AreEqual(.5f, rules.weak);
+            Assert.AreEqual(.85f, rules.tired);
+            Assert.AreEqual(40, view.stanceAttack.baseInfo.GetHitPhase(rules.replyPhase).damage);
+            Assert.AreEqual(70, view.stanceAttack.baseInfo.GetHitPhase(rules.replyPhase + 1).damage);
+            Assert.AreEqual(1, rules.Level(0));
+            Assert.AreEqual(2, rules.Level(1));
+            Assert.AreEqual(2, rules.Level(2));
+            Assert.AreEqual(3, rules.Level(3));
+            Assert.AreEqual(0, rules.Repel(1, 1, AttackReactionType.Light, false, false));
+            Assert.AreEqual(.12f, rules.Repel(2, .5f, AttackReactionType.Hit, false, false));
+            Assert.AreEqual(.12f, rules.Repel(2, .5f, AttackReactionType.Heavy, true, false));
+            Assert.AreEqual(-.4f, rules.Repel(3, .41f, AttackReactionType.Heavy, false, false));
+            Assert.AreEqual(0, rules.Repel(3, .4f, AttackReactionType.Heavy, false, false));
+            Assert.AreEqual(0, rules.Repel(3, 1, AttackReactionType.Hit, false, true));
+            foreach (var reaction in new[] {AttackReactionType.Airborne, AttackReactionType.Knockdown, AttackReactionType.Grab})
+                Assert.AreEqual(0, rules.Repel(3, 1, reaction, false, false));
+        }
+
+        [TestCase(30), TestCase(60), TestCase(2)]
+        public void 회전은_긴_프레임이_끼어도_같은_바퀴에서_숨이_바닥난다(int fps)
+        {
+            var rules = AssetDatabase.LoadAssetAtPath<PlayerGuardRulesSO>("Assets/10.Datas/Combat/PlayerGuard_Axe.asset").rotation;
+            int turns = 0;
+            float breath = 1, elapsed = 0;
+            for (int frame = 0; frame < fps * 4 && breath > 0; frame++)
+            {
+                float delta = 1f / fps;
+                while (delta > 0 && breath > 0)
+                {
+                    bool done = rules.Advance(rules.Level(turns) - 1, ref delta, ref elapsed, breath, out var next);
+                    breath = next;
+                    if (!done || breath <= 0) break;
+                    turns++;
+                    elapsed = 0;
+                }
+            }
+            Assert.AreEqual(0, breath);
+            Assert.AreEqual(13, turns);
         }
 
         private static AbilitySetSO LoadSet(CharacterActorType type)
@@ -1251,16 +1335,16 @@ namespace UPlayGround.Ability.Tests
                 Assert.That(totalCost, Is.EqualTo(levelCapPoints + 30), type.ToString());
                 Assert.That(
                     tree.initiallyUnlockedLightComboCount,
-                    Is.EqualTo(6),
+                    Is.EqualTo(type is CharacterActorType.Hwarin or CharacterActorType.Yawol ? 3 : 6),
                     type.ToString());
                 Assert.That(
                     tree.initiallyUnlockedHeavyComboCount,
-                    Is.EqualTo(type is CharacterActorType.Raon or CharacterActorType.Arin or CharacterActorType.Mukhwa or CharacterActorType.Cheongun ? 3 : 2),
+                    Is.EqualTo(type is CharacterActorType.Hwarin or CharacterActorType.Yawol ? 1 :
+                        type is CharacterActorType.Raon or CharacterActorType.Arin or CharacterActorType.Mukhwa or CharacterActorType.Cheongun ? 3 : 2),
                     type.ToString());
                 foreach (string abilityId in targetAbilityIds)
                     Assert.That(existingAbilityIds.Contains(abilityId), Is.True, $"{type}/{abilityId}");
 
-                if (type == CharacterActorType.Yeohwa) continue;
                 string skillAbilityId = LoadSet(type).GetPoolSkill(0).abilityId;
                 Assert.That(targetAbilityIds.Contains(skillAbilityId), Is.True, type.ToString());
                 string ultimateId = LoadSet(type).GetPlayerAbility(PlayerSkillSlot.Ultimate).abilityId;

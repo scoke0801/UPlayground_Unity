@@ -24,6 +24,7 @@ MonoBehaviour:
   bossStaggerSeconds: 1.55
   maxResource: 3
   resource: 1
+  markBurstContact: {fileID: 11400000, guid: 0497823f05fc51e4cb5d616e44f29543, type: 2}
   markLife: 10
   hawkGain: 2
   quickDrawWindow: 2.6

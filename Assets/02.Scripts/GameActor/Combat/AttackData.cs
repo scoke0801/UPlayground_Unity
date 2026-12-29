@@ -97,6 +97,8 @@ namespace UPlayGround.Data
 
         public int hitPhaseIndex = 0;
         public Combat.PlayerImpactRole impactRole;
+        public Combat.ContactFeedbackSO contactFeedback;
+        public int spentCells;
 
         public AttackReactionData reactionData;
         public AttackReactionProfile reactionProfile;

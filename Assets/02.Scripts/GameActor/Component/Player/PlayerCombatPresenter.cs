@@ -16,10 +16,11 @@ namespace UPlayGround.Components
 
         public void ShowHit(in CombatResult result)
         {
-            if (!result.DamageApplied || result.FinalDamage <= 0f) return;
+            if (!CombatFeedbackDispatcher.IsDamageContact(result)) return;
             var context = new CombatFeedbackContext(
                 result.Hit,
-                result.Hit.HitPoint,
+                result.Hit.HitPoint == Vector3.zero && result.Victim != null
+                    ? result.Victim.transform.position : result.Hit.HitPoint,
                 result.Hit.AttackDirection,
                 result.Hit.HitTarget,
                 result.FinalDamage,

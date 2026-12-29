@@ -147,7 +147,13 @@ namespace UPlayGround
             ApplyDefinitionData(Definition);
         }
 
-        private float _guardOpenedUntil;
+        private float _guardOpenedUntil, _rendUntil, _rendBonus;
+        internal float RendMultiplier => ActorTime < _rendUntil ? 1f + _rendBonus : 1f;
+        internal void Rend(float duration, float bonus)
+        {
+            _rendUntil = ActorTime + duration;
+            _rendBonus = bonus;
+        }
 
         // 비활성화했다 다시 쓰는 같은 오브젝트에 이전 전투의 지연 타격이 따라붙지 않도록 한다.
         internal uint ActivationId { get; private set; }
@@ -155,7 +161,7 @@ namespace UPlayGround
         private void OnEnable()
         {
             ActivationId++;
-            _guardOpenedUntil = 0;
+            _guardOpenedUntil = _rendUntil = 0;
             ClearPetDistraction();
             // 비활성 자식은 활성화되는 시점에 Awake 캐시가 완성된다.
             // 부모 그룹의 Start 수집이 먼저 실행됐더라도 여기서 바인딩을 재시도한다.
@@ -269,6 +275,10 @@ namespace UPlayGround
         {
             if (combatResult.DefenseOutcome == DefenseOutcome.Block)
             {
+                if (request.Attacker is PlayerActor)
+                    CombatFeedbackDispatcher.ShowHitFx(
+                        CombatFeedbackDispatcher.ResolveContactFx(DefenseOutcome.Block, false, null),
+                        request.HitPoint == Vector3.zero ? transform.position : request.HitPoint, request.AttackDirection);
                 // AttackData 재구체화는 실제 가드 블록 처리에만 필요하므로 이 분기 안에서 할당한다.
                 if (MovementController.CurrentState is EnemyGuardState guardState)
                     guardState.OnAttackBlocked(request.ToReactionData());
@@ -1679,8 +1689,9 @@ namespace UPlayGround
         /// <summary>한 창의 대표 피격자가 확정된 직후 충돌음과 진동을 한 번만 낸다.</summary>
         public void PlayGroupedImpact(in CombatResult result, Data.Combat.PlayerImpactRole role, bool exposed)
         {
-            if (result.Victim == this && result.DamageApplied && result.FinalDamage > 0f)
-                CombatFeedbackDispatcher.PlayDamageImpact(result.Hit, result.Damage.IsCritical, role, exposed);
+            if (result.Victim == this && CombatFeedbackDispatcher.IsDamageContact(result))
+                CombatFeedbackDispatcher.PlayDamageImpact(result.Hit, result.Damage.IsCritical, role,
+                    exposed || result.DefenseOutcome == DefenseOutcome.GuardBreak);
         }
 
         private void OnBreakExposed(MonsterBreakGauge breakGauge)

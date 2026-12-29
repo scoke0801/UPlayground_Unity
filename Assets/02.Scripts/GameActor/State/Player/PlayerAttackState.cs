@@ -62,7 +62,7 @@ namespace UPlayGround.State
         protected override ActorStateTag StateTagsCore
             => IsInRecoveryTail() ? (ActorStateTag.Combat | ActorStateTag.Recovery) : ActorStateTag.Combat;
         public override bool CanPlayHitReaction(in UPlayGround.Combat.HitContext hit)
-            => base.CanPlayHitReaction(hit) && (hit.DefenseType == AttackDefenseType.Unblockable || !(playerActor?.Techniques?.StormResistance > 0)) && (!_shelteredCast ||
+            => base.CanPlayHitReaction(hit) && (! (playerActor?.Techniques?.RollingBlade == true) || hit.DefenseType == AttackDefenseType.Unblockable) && (hit.DefenseType == AttackDefenseType.Unblockable || !(playerActor?.Techniques?.StormResistance > 0)) && (!_shelteredCast ||
                 hit.DefenseType == AttackDefenseType.Unblockable || !(playerActor.Techniques?.ChantScale < 1f));
 
         public override bool SuppressesHitReaction => _isSwapEvadeCounterAttack || _isEntryAttack || _isSwapSpecialAttack;
@@ -110,6 +110,7 @@ namespace UPlayGround.State
         // 호밍 타겟 (Motion Warp + 회전 보정 공통)
         private Transform _ultimateTarget;
         private Transform _homingTarget;
+        private bool _followBlade;
         private Transform _dodgeCounterTarget;
         private MotionWarpController _motionWarp;
         private object _enemyBodyPassThroughSource;
@@ -265,6 +266,7 @@ namespace UPlayGround.State
         }
 
         private object _inputMovementSource;
+        internal bool UsesActionWalk => _inputMovementSource is AttackInputMovementEvent { walkSpeed: > 0f };
         private float _inputMovementSpeedMultiplier;
         private float _inputMovementRotationSpeed;
         private object _gravityOverrideSource;
@@ -721,7 +723,6 @@ namespace UPlayGround.State
             _equipment?.SetMainWeaponDrawn(true);
             // 공격 중 FootIK를 끄지 않는다. IK on/off 전환 자체가 발을 ~38mm 튀게 하는 스냅 원인이었음.
             // 들린 발은 per-foot weight(_footLiftThreshold)가 자동으로 weight를 낮추므로 ForceDisable 불필요.
-            ActorWeaponTrailController.StartAttackTrails(_equipment != null ? _equipment : playerActor);
 
             _isParryCounter = !hasForcedAttack && _combat.IsParryCounterAvailable;
             if (_isParryCounter)
@@ -842,6 +843,7 @@ namespace UPlayGround.State
             playerActor.Techniques?.EndReversal();
             playerActor.Techniques?.StopShadowTravel();
             playerActor.Techniques?.EndStep();
+            playerActor.Techniques?.FinishBlade();
             playerActor.Techniques?.EndThrust();
             playerActor.Techniques?.EndStorm();
             _enemyBodyPassThroughSource = null;
@@ -877,7 +879,6 @@ namespace UPlayGround.State
             _motionWarp?.EndTargetLock();
             _motionWarp?.EndMotionWarpForStateExit();
             _motionWarp?.ClearTarget();
-            ActorWeaponTrailController.StopAttackTrails(_equipment != null ? _equipment : playerActor);
             if (_abilityExecutionHandle.IsValid)
             {
                 // 이 AttackState가 시작한 실행만 종료한다. Ultimate처럼 새 Ability가
@@ -906,14 +907,16 @@ namespace UPlayGround.State
         // 즉시 발동하는 비껴 베기, 창과 방패의 전용 강공격은 기존 입력 소유자가 처리한다.
         private bool TryChainCharge()
         {
-            if (_selfLaunched || _comboInputted || _currentAttack?.attackKind != AttackKind.NormalAttack ||
+            bool continuing = playerActor.Techniques?.RotationLink == true;
+            if (_selfLaunched || _comboInputted || (!continuing && _currentAttack?.attackKind != AttackKind.NormalAttack) ||
                 !playerController.IsChargeAttackHeld() || !playerActor.HoldingHeavy ||
                 _combat.DrawSettings is not { stance: not null, consumeFervor: false, consumeShield: false } draw ||
                 (_hasPendingAttack && _pendingInput.PhysicalTime > playerActor.HeavyPressedAt)) return false;
 
             bool chant = draw.consumeCells && (playerActor.Techniques?.CanQuickChant == true ||
                 (_currentAttack.heldLight && !_orbReleased));
-            if (!chant && (!_combat.CanCombo || _combat.IsPossibleCollide ||
+            if (continuing && !_combat.CanCombo) return false;
+            if (!continuing && !chant && (!_combat.CanCombo || _combat.IsPossibleCollide ||
                 _combat.CurrentHitPhaseIndex < _combat.LastHitPhaseIndex)) return false;
 
             _combat.CloseComboWindow();
@@ -967,6 +970,11 @@ namespace UPlayGround.State
         {
             var techniques = playerActor.Techniques;
             if (StepPounce()) return;
+            if (techniques?.AimInterrupted == true)
+            {
+                controller.TransitionToState(ActorStateId.Idle);
+                return;
+            }
             techniques?.AimStep(deltaTime);
             if (techniques?.ReversalStep >= 0)
             {
@@ -1016,6 +1024,7 @@ namespace UPlayGround.State
             var cancelMask = _combat.ResolveCancelMask();
             if (techniques?.ChoosingSpot == true) cancelMask = PlayerInterruptAction.Dodge | PlayerInterruptAction.Dash;
             if (_flurrying) cancelMask |= PlayerInterruptAction.Dash;
+            if (techniques?.BladeAway == true) cancelMask = PlayerInterruptAction.Dodge | PlayerInterruptAction.Dash;
             if (_flurrying || (_currentAttack?.heldLight == true && !_orbReleased))
                 cancelMask |= PlayerInterruptAction.Dodge | PlayerInterruptAction.Guard;
             const PlayerInterruptAction controlCancelMask =
@@ -1171,6 +1180,7 @@ namespace UPlayGround.State
             if (_flurrying)
             {
                 bool remains = skill.BurnFlurry(deltaTime, ref _flurrySpent);
+                _currentAttack.spentCells = Mathf.RoundToInt(_flurrySpent);
                 // 콜백에서 먼저 풀린 강공격과 아직 전달되지 않은 방어 입력을 섞지 않는다.
                 if (remains && playerController.HeavyHeld) return false;
                 return PlayFlurryPart(skill, true);
@@ -1324,6 +1334,7 @@ namespace UPlayGround.State
                 if (TryRestartPendingAttackChain())
                     return;
 
+                _equipment?.FinishSheathedMotion(_currentAttack?.motionAsset);
                 if (playerController.HasMoveInput())
                     controller.TransitionToState(ActorStateId.GroundMove);
                 else
@@ -1555,7 +1566,10 @@ namespace UPlayGround.State
             ApplyAttackSpeed();
             // 0초 이벤트보다 먼저 빈 선택까지 확정한다. 콤보도 같은 진입점을 사용한다.
             _motionWarp.EndMotionWarpForStateExit();
-            _motionWarp.BeginTargetLock(_ultimateTarget != null || CameraManager.Instance.GetLockOnTarget() != null
+            bool locked = _ultimateTarget != null || CameraManager.Instance.GetLockOnTarget() != null;
+            _followBlade = !locked && _currentAttack?.attackKind == AttackKind.NormalAttack &&
+                _equipment != null && _equipment.GetMainWeaponType() == WeaponType.DualBlade;
+            _motionWarp.BeginTargetLock(locked
                 ? Vector3.zero : playerController.MoveInputVector, alignSelectedTarget: true);
             Transform selectedAttackTarget = playerActor.Techniques?.ReversalTarget;
             if (selectedAttackTarget == null)
@@ -1577,7 +1591,7 @@ namespace UPlayGround.State
                     if (part.events == null) continue;
                     foreach (var evt in part.events)
                     {
-                        if (evt is not WeaponTechniqueEvent field || field.aimSeconds <= 0) continue;
+                        if (evt is not WeaponTechniqueEvent field || (!field.holdUntilRelease && field.aimSeconds <= 0)) continue;
                         _shelteredCast = field.radiusPerCell > 0;
                         playerActor.Techniques.BeginAim(field, _castingSlot, selectedAttackTarget);
                     }
@@ -1646,6 +1660,11 @@ namespace UPlayGround.State
 
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
+            if (playerActor.Techniques != null && playerActor.Techniques.BladeMotion(out var travel))
+            {
+                currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(travel, currentVelocity, motor.CharacterUp);
+                return;
+            }
             base.UpdateVelocity(ref currentVelocity, deltaTime);
             bool isStableOnGround = motor.GroundingStatus.IsStableOnGround;
             Vector3 carryGroundNormal = isStableOnGround
@@ -1777,6 +1796,7 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            if (playerActor.Techniques?.SteerBlade(ref currentRotation, deltaTime) == true) return;
             if (_excursion != null && playerActor.Techniques?.DartActive == true &&
                 _excursionForward.sqrMagnitude > Mathf.Epsilon)
             {
@@ -1791,6 +1811,8 @@ namespace UPlayGround.State
                     currentRotation = Quaternion.LookRotation(towards, motor.CharacterUp);
                 return;
             }
+            if (UsesActionWalk && !_combat.IsMotionWarping && _homingTarget == null &&
+                TryFaceAim(ref currentRotation, deltaTime)) return;
             currentRotation *= gameActor.Animator.RootMotionStepDeltaRotation;
             if (_motionWarp.TryEvaluateRotation(currentRotation, motor.TransientPosition,
                     _combat.IsMotionWarping, _combat.WarpRemainingTime, _combat.WarpDuration,
@@ -1805,6 +1827,9 @@ namespace UPlayGround.State
                         Quaternion.LookRotation(direction, motor.CharacterUp),
                         _inputMovementRotationSpeed * deltaTime);
             }
+            if (_followBlade && !_flurrying && !_combat.IsMotionWarping &&
+                playerController.MoveInputVector.sqrMagnitude < .0001f)
+                _combat.FollowBladeContact(ref currentRotation, motor.TransientPosition, deltaTime);
             currentRotation = currentRotation.normalized;
         }
 

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UPlayGround.Data;
+using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Gameplay.Tag;
 using UPlayGround.Animation;
@@ -23,6 +24,9 @@ namespace UPlayGround.Combat
         public readonly int HitPhaseIndex;
         public readonly AttackKind AttackKind;
         public readonly WeaponImpact WeaponHit;
+        public readonly ContactFeedbackSO ContactFeedback;
+        public readonly PlayerImpactRole ImpactRole;
+        public readonly int SpentCells;
         public readonly AttackReactionType ReactionType;
         public readonly AttackDefenseType DefenseType;
 
@@ -74,6 +78,9 @@ namespace UPlayGround.Combat
             HitPhaseIndex = request.HitPhaseIndex;
             AttackKind = request.AttackKind;
             WeaponHit = request.WeaponHit;
+            ContactFeedback = request.ContactFeedback;
+            ImpactRole = request.ImpactRole;
+            SpentCells = request.SpentCells;
             ReactionType = request.ReactionType;
             DefenseType = request.DefenseType;
             Damage = request.Damage;

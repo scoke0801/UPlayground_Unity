@@ -109,6 +109,7 @@ namespace UPlayGround
 
             UpdateContextAction();
 
+            UpdateRotationChord();
             if (_chargeAttackHeld)
                 _chargeHoldTime += DeltaTime;
 

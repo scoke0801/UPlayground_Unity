@@ -100,7 +100,7 @@
                 WeaponType.Bow         => "활",
                 WeaponType.Arrow       => "화살",
                 WeaponType.Katana      => "카타나",
-                WeaponType.DoubleAxe   => "쌍도끼",
+                WeaponType.DoubleAxe   => "양날도끼",
                 WeaponType.Whip        => "채찍",
                 WeaponType.Spear       => "창",
                 WeaponType.DualBlade   => "쌍검",

@@ -13,6 +13,7 @@ namespace UPlayGround.Combat
     {
         Standard,
         SpecialBreak,
+        CompanionLink,
     }
 
     /// <summary>
@@ -43,6 +44,9 @@ namespace UPlayGround.Combat
         public readonly bool UseCounterHitFeedback;
         public readonly bool IsProjectile;
         public readonly WeaponImpact WeaponHit;
+        public readonly ContactFeedbackSO ContactFeedback;
+        public readonly PlayerImpactRole ImpactRole;
+        public readonly int SpentCells;
         public readonly bool IsReflectableProjectile;
         public readonly ProjectileContact ProjectileContact;
         public readonly ProjectileDamageSource ProjectileDamageSource;
@@ -112,7 +116,8 @@ namespace UPlayGround.Combat
             ProjectileContact projectileContact = default, ProjectileDamageSource projectileDamageSource = null,
             bool groupImpact = false, float? motionPower = null, float airborneSlamSpeed = 0f,
             bool routeFinish = false, bool preciseInput = false, bool swapAttack = false, bool jumpFinish = false,
-            WeaponImpact weaponHit = default)
+            WeaponImpact weaponHit = default, ContactFeedbackSO contactFeedback = null,
+            PlayerImpactRole impactRole = PlayerImpactRole.Default, int spentCells = 0)
         {
             GroupImpact = groupImpact;
             MotionPower = motionPower;
@@ -141,6 +146,9 @@ namespace UPlayGround.Combat
             UseCounterHitFeedback = useCounterHitFeedback;
             IsProjectile = isProjectile;
             WeaponHit = weaponHit;
+            ContactFeedback = contactFeedback;
+            ImpactRole = impactRole;
+            SpentCells = spentCells;
             IsReflectableProjectile = isReflectableProjectile;
             ProjectileContact = projectileContact;
             ProjectileDamageSource = projectileDamageSource;
@@ -167,7 +175,15 @@ namespace UPlayGround.Combat
         public static HitRequest FromAttackData(AttackData data, bool groupImpact = false)
             => FromAttackData(data, groupImpact, 1f);
 
+        /// <summary>노출을 소비하지 않는 동료의 확정 타격이다.</summary>
+        public static HitRequest FromCompanionLink(AttackData data)
+            => FromAttackData(data, false, 1f, HitRequestType.CompanionLink);
+
         public static HitRequest FromAttackData(AttackData data, bool groupImpact, float damageScale)
+            => FromAttackData(data, groupImpact, damageScale, HitRequestType.Standard);
+
+        private static HitRequest FromAttackData(AttackData data, bool groupImpact, float damageScale,
+            HitRequestType requestType)
         {
             if (data == null)
                 return default;
@@ -204,6 +220,7 @@ namespace UPlayGround.Combat
                 data.victimForcedMotionSlot,
                 data.guaranteedReaction,
                 data.ResolveReactionData(),
+                requestType: requestType,
                 isReflectableProjectile: data.isReflectableProjectile,
                 abilityId: data.abilityId,
                 abilityVariantId: data.abilityVariantId,
@@ -214,7 +231,8 @@ namespace UPlayGround.Combat
                 motionPower: data.HasMotionImpact ? data.motionImpact.Power : null,
                 airborneSlamSpeed: data.airborneSlamSpeed,
                 routeFinish: data.routeFinish, preciseInput: data.preciseInput,
-                swapAttack: data.swapAttack, jumpFinish: data.jumpFinish, weaponHit: data.weaponHit);
+                swapAttack: data.swapAttack, jumpFinish: data.jumpFinish, weaponHit: data.weaponHit,
+                contactFeedback: data.contactFeedback, impactRole: data.impactRole, spentCells: data.spentCells);
         }
 
         private static float ResolveCriticalMultiplier(AttackData data)
@@ -365,6 +383,9 @@ namespace UPlayGround.Combat
                 useCounterHitFeedback = UseCounterHitFeedback,
                 isProjectile = IsProjectile,
                 weaponHit = WeaponHit,
+                contactFeedback = ContactFeedback,
+                impactRole = ImpactRole,
+                spentCells = SpentCells,
                 preciseInput = PreciseInput,
                 isReflectableProjectile = IsReflectableProjectile,
                 projectileContact = ProjectileContact,

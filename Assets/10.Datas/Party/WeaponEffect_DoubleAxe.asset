@@ -15,7 +15,7 @@ MonoBehaviour:
   weaponType: 11
   weaponDisplayName: 
   weaponIcon: {fileID: 0}
-  weaponDescription: 육중한 쌍도끼로 광역 강타를 퍼붓는 중량 무기.
+  weaponDescription: 양손으로 크게 휘두른다. 돌수록 빨라지고, 손을 놓으면 모은 힘으로 내리찍는다.
   effects:
   - title: 분쇄
     description: 강공격이 대상의 방어 게이지를 추가로 크게 깎는다.

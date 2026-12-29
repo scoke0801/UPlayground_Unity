@@ -64,6 +64,27 @@ namespace UPlayGround.Components
         #region Hit Detection
 
         private PlayerImpactWindow _impactWindow;
+        private bool _dualBladeWindow;
+        private MonsterActor _bladeContact;
+        private float _bladeFollowUntil;
+
+        // 공격 중 마지막으로 맞힌 적만 잠시 바라본다. 이동 입력, 락온, 별도 기술의 회전은 건드리지 않는다.
+        internal void FollowBladeContact(ref Quaternion rotation, Vector3 position, float deltaTime)
+        {
+            if (Time.time >= _bladeFollowUntil || !_bladeContact || !_bladeContact.CanTakeDamage() ||
+                !_equipment || _equipment.GetMainWeaponType() != WeaponType.DualBlade ||
+                Svc.Party?.ExecutionPolicy is not { } policy) return;
+            var rule = policy.dualBlade;
+            var delta = _bladeContact.transform.position - position;
+            if (Mathf.Abs(delta.y) > _attackAssistMaxHeightDifference) return;
+            delta.y = 0;
+            float range = rule.reach + rule.radius;
+            if (delta.sqrMagnitude < Mathf.Epsilon || delta.sqrMagnitude > range * range ||
+                !rule.ContainsDirection(rotation * Vector3.forward, delta)) return;
+            rotation = Quaternion.RotateTowards(rotation, Quaternion.LookRotation(delta),
+                rule.turnDegreesPerSecond * deltaTime);
+        }
+
         public event Action UltimateStarted;
         public event Action<bool> UltimateEnded;
         private AttackData _motionUltimate;
@@ -164,6 +185,10 @@ namespace UPlayGround.Components
             _lastHitDetectionFrame = Time.frameCount;
 
             LayerMask hitLayers = CombatHitDetector.IncludeEnvironmentTargets(_targetLayerMask);
+            bool dual = !explicitActive && _dualBladeWindow;
+            var policy = Svc.Party?.ExecutionPolicy;
+            var reach = dual && policy != null ? policy.dualBlade : default;
+            var chest = transform.position + Vector3.up * reach.height;
             if (explicitActive)
             {
                 _collisionSession.Detect(
@@ -179,13 +204,20 @@ namespace UPlayGround.Components
             }
             else
             {
+                CombatHitboxShape? bridge = null;
+                if (dual && reach.radius > 0f)
+                {
+                    var near = chest + transform.forward * reach.radius;
+                    var far = chest + transform.forward * reach.reach;
+                    bridge = CombatHitboxShape.Capsule((near + far) * .5f, near, far, reach.radius);
+                }
                 _hitboxSet.DetectActiveGroup(
                     transform,
                     hitLayers,
                     _hitTargets,
                     _detectedHits,
                     includeInvincibleTargets: false,
-                    padding: Svc.Party?.ExecutionPolicy?.weaponHitPadding ?? 0f);
+                    padding: policy?.weaponHitPadding ?? 0f, bridge: bridge);
             }
 
             CombatResult best = default;
@@ -204,6 +236,13 @@ namespace UPlayGround.Components
             foreach (CombatHit hit in _detectedHits)
             {
                 var victim = hit.Damageable as MonsterActor;
+                if (dual && victim != null && hit.Collider != null)
+                {
+                    var center = hit.Collider.bounds.center;
+                    if (!reach.ContainsDirection(transform.forward, center - chest) ||
+                        Physics.Linecast(chest, center, reach.obstacles, QueryTriggerInteraction.Ignore))
+                        continue;
+                }
                 if (fang != null && !fang.AcceptFangContact(victim)) continue;
                 // 공유 AttackData에 퍼-타겟 정보 기록 (TakeDamage 및 이벤트 수신자 참조용)
                 _currentAttackData.hitTarget       = hit.HitObject;
@@ -214,9 +253,9 @@ namespace UPlayGround.Components
                 var gauge = (hit.Damageable as MonsterActor)?.BreakGauge;
                 ulong before = gauge != null ? gauge.ExposureSequence : 0;
                 bool ultimate = _ultimateSequencePlayer?.RuntimeContext != null || _currentAttackData == _motionUltimate;
-                var partner = !ultimate && gauge != null && gauge.IsExposed ? gauge.LinkPartner : null;
+                var partner = !ultimate && gauge != null && gauge.LinkBonusAvailable ? gauge.LinkPartner : null;
                 bool link = partner != null && partner.CanLinkWith(_playerActor);
-                float bonus = link ? partner.LinkBonus : 0f;
+                float damageScale = link ? gauge.LinkDamageScale : 1f;
                 var reaction = _currentAttackData.reactionType;
                 bool force = _currentAttackData.forceReaction;
                 if (fang != null && fang.PinToFloor(victim))
@@ -224,15 +263,20 @@ namespace UPlayGround.Components
                     _currentAttackData.reactionType = AttackReactionType.Knockdown;
                     _currentAttackData.forceReaction = true;
                 }
-                var request = HitRequest.FromAttackData(_currentAttackData, true, 1f + bonus);
+                var request = HitRequest.FromAttackData(_currentAttackData, true, damageScale);
                 _currentAttackData.reactionType = reaction;
                 _currentAttackData.forceReaction = force;
                 CombatResult result = hit.Damageable.ReceiveHit(request);
                 if (result.DamageApplied && result.FinalDamage > 0f)
                 {
+                    if (dual && victim != null && (_hitTargets.Count == 1 || victim.transform == preferred))
+                    {
+                        _bladeContact = victim;
+                        _bladeFollowUntil = Time.time + reach.followSeconds;
+                    }
                     fang?.OnFangContact(victim);
                     bool cooperation = link;
-                    if (link) gauge.CompleteLink(before);
+                    if (link) gauge.ConsumeLinkBonus(before);
                     bool killed = !hit.Damageable.IsAlive();
                     bool exposed = gauge != null && gauge.ExposureSequence != before;
                     if (exposed && !anyExposure)
@@ -252,7 +296,8 @@ namespace UPlayGround.Components
                     var actor = result.Victim;
                     bool targeted = preferred != null && actor != null && actor.transform == preferred;
                     int id = actor != null ? actor.GetInstanceID() : hit.HitObject != null ? hit.HitObject.GetInstanceID() : 0;
-                    if (_impactWindow.Consider(rank, targeted, (hit.HitPoint - origin).sqrMagnitude, id))
+                    if (CombatFeedbackDispatcher.IsDamageContact(result) &&
+                        _impactWindow.Consider(rank, targeted, (hit.HitPoint - origin).sqrMagnitude, id))
                     {
                         if (best.Victim != null && !bestKill)
                             _presenter?.ApplyVictimImpact(_currentAttackData, best.Victim, bestExposure);
@@ -261,7 +306,7 @@ namespace UPlayGround.Components
                         bestCooperation = cooperation;
                         bestKill = killed;
                     }
-                    else if (!killed)
+                    else if (!killed && CombatFeedbackDispatcher.IsDamageContact(result))
                         _presenter?.ApplyVictimImpact(_currentAttackData, actor, exposed);
                     // 다단·광역 적중이어도 한 공격에서 한 번만 지급한다.
                     if (!_comboSourceHasHit && _currentAttackData.bladeEnergyOnHit > 0)
@@ -284,7 +329,7 @@ namespace UPlayGround.Components
                 ApplyImpact(_currentAttackData, best, bestKill, bestExposure, false, bestCooperation);
             }
             // 이미 공통 충격을 쓴 뒤 다른 적이 무너졌다면 고유한 소리만 남긴다.
-            if (anyExposure && !bestExposure && Svc.Party?.ExecutionPolicy is { } policy
+            if (anyExposure && !bestExposure && policy != null
                 && !string.IsNullOrEmpty(policy.exposure.sound))
                 Svc.Sound?.PlaySfx(policy.exposure.sound, exposurePoint);
         }
@@ -325,7 +370,7 @@ namespace UPlayGround.Components
         /// <summary>외부 소스의 임팩트 연출 — 히트스톱/카메라/바이탈오브/킬캠. 공격 1회당 호출(AOE는 1회로 제한).</summary>
         public bool ApplyExternalAttackImpact(AttackData attackData, in CombatResult result)
         {
-            if (attackData == null || !result.DamageApplied || result.FinalDamage <= 0f) return false;
+            if (attackData == null || !CombatFeedbackDispatcher.IsDamageContact(result)) return false;
             bool killed = result.Victim is IDamageable victim && !victim.IsAlive();
             if (!killed && !IsParryCounterAvailable)
                 CombatFeedbackDispatcher.TrySpawnRecovery(attackData, result.Hit.HitPoint);

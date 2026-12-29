@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Axe_WeaponMotions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 11400000, guid: eed02eefdedcb1e4b94c2ec448674eee, type: 2}
+  faceTravel: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 5.00216
+    stance: {x: 0.458333, y: 0.208333}
+    leftStance: {x: 0.96875, y: 0.177083}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 7400000, guid: 36e26b318db1bbb468672851468c87a6, type: 3}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: a18e95f81d8cbd64f8f5885aa11ba09d, type: 3}
+    stride:
+      speed: 5.1202
+      stance: {x: 0.458333, y: 0.208333}
+      leftStance: {x: 0.96875, y: 0.197917}
+      cycles: 1
+      extra: []
+  referenceLegLength: 0.720107
+  sprintSpeed: 5.1202
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.58
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.10081
+  attackWeaponType: 11
+  attackAbilitySet: {fileID: 11400000, guid: 7e9f1f6d5f8dd244d71bae8461e61618, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: DoubleAxe.Light.00
+      Value: {fileID: 11400000, guid: 173573b5821868fb962aad44b688e343, type: 2}
+    - Key:
+        value: DoubleAxe.Light.01
+      Value: {fileID: 11400000, guid: 0cce54994a9e936bad259ca0cab13fdb, type: 2}
+    - Key:
+        value: DoubleAxe.Light.02
+      Value: {fileID: 11400000, guid: dbab667a3fdff8306e5d70025c297781, type: 2}
+    - Key:
+        value: DoubleAxe.Air.00
+      Value: {fileID: 11400000, guid: 736bd1405bf43354614a8f3f1cfb3254, type: 2}
+    - Key:
+        value: DoubleAxe.Air.01
+      Value: {fileID: 11400000, guid: 8cfbdb874f639f315d2e1bd740394fd6, type: 2}
+    - Key:
+        value: DoubleAxe.Air.02
+      Value: {fileID: 11400000, guid: 32700bf581e83dcb29f2cc4c007ae955, type: 2}
+    - Key:
+        value: DoubleAxe.Heavy.00
+      Value: {fileID: 11400000, guid: 3584942378b9c4025433bd5b5436e16e, type: 2}
+    - Key:
+        value: DoubleAxe.Release.00
+      Value: {fileID: 11400000, guid: 3fc464dc62b8679f0c2adac69668c088, type: 2}
+    - Key:
+        value: DoubleAxe.Release.01
+      Value: {fileID: 11400000, guid: bc44fe314bb1c8e2960974a584232ebd, type: 2}
+    - Key:
+        value: DoubleAxe.Release.02
+      Value: {fileID: 11400000, guid: e771bb6997e0f182fb7174c2be4e10da, type: 2}
+    - Key:
+        value: DoubleAxe.Counter
+      Value: {fileID: 11400000, guid: 3eaa248ea90da353f6bf72785c896824, type: 2}
+    - Key:
+        value: DoubleAxe.ParryCounter
+      Value: {fileID: 11400000, guid: 419d2f97cf15acb02ce46fb1e409751f, type: 2}
+    - Key:
+        value: DoubleAxe.Dodge
+      Value: {fileID: 11400000, guid: 9825012b824421567c09828394fe5a44, type: 2}
+    - Key:
+        value: DoubleAxe.Entry
+      Value: {fileID: 11400000, guid: acea586140056f247eb57076f67e6d99, type: 2}
+    - Key:
+        value: DoubleAxe.Link
+      Value: {fileID: 11400000, guid: 08a1c01718937537b58ffec3db2b0155, type: 2}
+    - Key:
+        value: DoubleAxe.Spin
+      Value: {fileID: 11400000, guid: 1ac43636e6ea33c092cda5403587d338, type: 2}
+    - Key:
+        value: DoubleAxe.Cleave
+      Value: {fileID: 11400000, guid: 91e5c6397e05e2359d3236f11a27680c, type: 2}
+    - Key:
+        value: DoubleAxe.TwinFang
+      Value: {fileID: 11400000, guid: a8192bf5bcddaa622148876cda9c2780, type: 2}
+    - Key:
+        value: DoubleAxe.Crush
+      Value: {fileID: 11400000, guid: 575f15481260737586373ad7ee992f30, type: 2}
+    - Key:
+        value: DoubleAxe.Sundering
+      Value: {fileID: 11400000, guid: 34f0d7f83119da2a1655fa086d8027b4, type: 2}
+    - Key:
+        value: DoubleAxe.Ability
+      Value: {fileID: 11400000, guid: bc618b80048692e3655f790275692ef6, type: 2}
+    - Key:
+        value: Hwarin.Inferno
+      Value: {fileID: 11400000, guid: 8af17aad4c66ec10f90a1d659bc6bc43, type: 2}
+    - Key:
+        value: DoubleAxe.Ultimate
+      Value: {fileID: 11400000, guid: 66b31036bcab7f1d036f4ec9d92ef801, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList: []

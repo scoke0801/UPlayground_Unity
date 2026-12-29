@@ -9,6 +9,7 @@ using UPlayGround.Components;
 using UPlayGround.Contracts.Ability;
 using UPlayGround.Data;
 using UPlayGround.Data.Ability;
+using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Data.Combat;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Party;
@@ -18,14 +19,14 @@ using UPlayGround.State;
 
 namespace UPlayGround
 {
-    // 일반 스킬 다음에는 기본 연계를 한 번 시도한다. 브레이크 응답은 기회를 우선한다.
+    // 일반 스킬 다음에는 기본 연계를 한 번 시도한다.
     public struct CompanionAttackRhythm
     {
         private bool _afterSkill;
         private bool _missed;
 
-        public bool PreferSkill(int step, bool answeringBreak, bool hasCombo)
-            => answeringBreak || (step == 0 && (!_afterSkill || !hasCombo));
+        public bool PreferSkill(int step, bool hasCombo)
+            => step == 0 && (!_afterSkill || !hasCombo);
 
         public float ApproachRange(float reach, float stopDistance)
             => _missed && reach > stopDistance ? Mathf.Max(stopDistance, reach - stopDistance) : reach;
@@ -70,10 +71,16 @@ namespace UPlayGround
             float duration = charge.readySeconds - Techniques.StartDraw(charge.readySeconds, out _);
             if (charge.consumeCells)
                 duration = (Techniques.StartChant() ? charge.swiftCellSeconds : charge.cellSeconds) * stage;
+            if (Techniques.UsesRotation && !Techniques.BeginRotation(_view.stanceAttack))
+            {
+                _releaseIndex = -1;
+                return false;
+            }
             _releaseAt = ActorTime + duration;
             _attacking = true;
             _step = 0;
             if (Animator.PlayMotion(pose, _view.chargeMotionKey, _settings.blend) != null) return true;
+            Techniques?.EndRotation();
             _releaseIndex = -1;
             _attacking = false;
             return false;
@@ -81,11 +88,13 @@ namespace UPlayGround
 
         private void ReleaseDraw()
         {
-            if (_releaseIndex < 0 || ActorTime < _releaseAt) return;
-            int index = _releaseIndex;
+            bool spinning = Techniques?.Rotating == true;
+            if (_releaseIndex < 0 || (ActorTime < _releaseAt && !(spinning && Techniques.Breath < 0.25f))) return;
+            int index = spinning ? Techniques.EndRotation(true) - 1 : _releaseIndex;
             _releaseIndex = -1;
             _attacking = false;
             Animator.BreakAllInfiniteLoops();
+            if (spinning && _target != null && _target.IsCombatAvailable && TryEquippedSkill()) return;
             if (_target != null && _target.IsCombatAvailable &&
                 TryAttack(_view.chargeStageAbilities[index], AttackKind.ChargeAttack))
             {
@@ -123,81 +132,243 @@ namespace UPlayGround
         private static readonly ComboInputToken[] HeavyInput = { ComboInputToken.HeavyAttack };
         private float _nextAttack, _evadingUntil, _nextDodge;
         private float _reengageUntil;
-        private MonsterActor _breakTarget;
-        private ulong _breakSequence;
-        private float _breakUntil;
-        private CharacterActorType _breakLeader;
+        private MonsterActor _linkTarget;
+        private ulong _linkSequence;
+        private GameplayAbilitySO _linkAbility;
+        private AbilityAttackInfo _linkInfo;
+        private MotionSetAsset _linkMotion;
+        private float _linkTime, _dashTime, _dashDuration, _releaseTime;
+        private Vector3 _shotPosition;
+        private bool _shotReleased;
+        private ParticleSystem _linkTrail;
+        private IParticleEffectService _linkPool;
+        private bool _linkStriking, _linkHit;
+        public bool Linking => !ReferenceEquals(_linkTarget, null);
 
-        /// <summary>다음 정상 공격 기회를 측면 응답에 쓸 수 있는지 확인한다.</summary>
-        public bool CanAnswerBreak(MonsterActor target, out float distance)
+        // 전용 세트에서 현재 무기의 첫 타격과 같은 모션을 사용하는 단발 연계를 찾는다.
+        private bool ResolveLink()
         {
-            distance = float.PositiveInfinity;
-            if (!isActiveAndEnabled || _settings == null || _settings.breakResponseSeconds <= 0f
-                || _settings.breakResponseRange <= 0f || _leader == null || !_leader.IsAlive() || !CanTakeDamage()
-                || _attacking || _down || RescueTarget != null || Time.time < _riseUntil || Time.time < _evadingUntil
-                || Time.time < _nextAttack || (_breakTarget != null && Time.time < _breakUntil)
-                || !CanReachExposed(target)) return false;
-            distance = (target.transform.position - transform.position).sqrMagnitude;
+            if (_linkMotion != null) return true;
+            if (!_settings.breakLinkSet || !EnsureAttackView() || _view.liteComboAttackList.Count == 0) return false;
+            var key = _view.liteComboAttackList[0].motionKey;
+            foreach (var ability in _settings.breakLinkSet.additionalAbilities)
+            {
+                if (!ability || ability.variants.Count != 1 ||
+                    !UPlayGroundAbilityPayloadResolver.TryResolveAttackInfo(ability.variants[0], out var info) ||
+                    !info.motionKey.Equals(key) || info.baseInfo?.HasHitPhases != true ||
+                    !ActorAbilityMotionResolver.TryResolve(this, info, out var motion)) continue;
+                _linkAbility = ability;
+                _linkInfo = info;
+                _linkMotion = motion;
+                _releaseTime = LinkReleaseTime(motion);
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>근접 충돌 없이 직접 사격하는 모션의 첫 발사 시점을 읽는다.</summary>
+        public static float LinkReleaseTime(MotionSetAsset motion)
+        {
+            if (!IsShotMotion(motion)) return -1f;
+            float first = float.PositiveInfinity;
+            foreach (var part in motion.motionSet.motions)
+            {
+                if (part?.events == null) continue;
+                foreach (var evt in part.events)
+                    if (evt is Data.Event.SpawnProjectileEvent shot && shot.IsCompanionShot)
+                        first = Mathf.Min(first, shot.globalStartTimeOffset + shot.startTime);
+            }
+            return first;
+        }
+
+        // 직선 통로의 장애물과 발판을 모두 확인한다. 공중을 가로질러 절벽을 건너지 않는다.
+        private bool LinkPath(Vector3 from, Vector3 to)
+        {
+            if (!CompanionTrail.ClearPath(from, to, _settings)) return false;
+            int steps = Mathf.Max(1, Mathf.CeilToInt(Vector3.Distance(from, to) / _settings.bodyRadius));
+            Vector3 last = from;
+            for (int i = 1; i <= steps; i++)
+            {
+                if (!TryGround(Vector3.Lerp(from, to, (float)i / steps), out var ground) ||
+                    Mathf.Abs(ground.y - last.y) > _settings.stopDistance) return false;
+                last = ground;
+            }
+            return Mathf.Abs(last.y - to.y) <= _settings.stopDistance;
+        }
+
+        /// <summary>평소 공격 대기, 회피, 재사용 시간과 무관하게 호출 가능한지 확인한다.</summary>
+        public bool CanCallLink(MonsterActor enemy)
+        {
+            if (Linking || !_placed || _down || !CanTakeDamage() || !_leader.IsAlive() || IsHoldingForLeader
+                || _leader.CharacterType == CharacterType || RescueTarget != null || !enemy ||
+                !enemy.BreakGauge || !enemy.BreakGauge.CanCallCompanion || !enemy.CanTakeDamage()
+                || !CombatRelationUtility.CanTarget(this, enemy)) return false;
+            Vector3 point = enemy.transform.position;
+            return (point - transform.position).sqrMagnitude <= _settings.linkRange * _settings.linkRange
+                && ResolveLink() && (_releaseTime >= 0f
+                    ? CompanionTrail.ClearPath(transform.position, point, _settings)
+                    : LinkPath(transform.position, point));
+        }
+
+        /// <summary>표시한 노출과 동료가 여전히 유효한 경우에만 일반 행동을 인계받는다.</summary>
+        public bool TryCallLink(MonsterActor enemy, ulong sequence)
+        {
+            if (!CanCallLink(enemy) || !enemy.BreakGauge.TryBeginLink(sequence, _settings.linkPauseSeconds))
+                return false;
+            _linkTarget = enemy;
+            _linkSequence = sequence;
+            float next = _nextAttack;
+            if (_attacking) StopAttack();
+            _nextAttack = next;
+            ResetAttackChain();
+            ResetFollow();
+            _evadingUntil = _riseUntil = 0f;
+            _returning = _hasOrder = false;
+            _target = enemy;
+            if (!_drawn) _equipment?.ForceSyncMainWeaponState(true);
+            _drawn = true;
+            _sheatheAt = Time.time + _settings.sheatheDelay;
+            Animator.FlushRootMotion();
+            _linkTime = _dashTime = 0f;
+            _linkStriking = _linkHit = _shotReleased = false;
+            Services.TryGet<IParticleEffectService>(out _linkPool);
+            var flat = Vector3.ProjectOnPlane(enemy.transform.position - transform.position, Vector3.up);
+            _dashDuration = _releaseTime >= 0f ? 0f : _settings.LinkDashDuration(flat.magnitude);
+            if (_dashDuration > 0f)
+            {
+                transform.rotation = Quaternion.LookRotation(flat);
+                var key = Animator.HasMotion(MotionTags.Dash_F) ? MotionTags.Dash_F :
+                    Animator.HasMotion(MotionTags.Dash) ? MotionTags.Dash : MotionTags.Run;
+                Animator.PlayMotion(key, _settings.blend);
+                _linkTrail = PlayLinkFx(_settings.linkDashFx, transform.position + Vector3.up, true);
+            }
+            TickLink(0f);
             return true;
         }
 
-        private bool CanReachExposed(MonsterActor target)
+        private void TickLink(float delta)
         {
-            if (target == null || target.BreakGauge == null || !target.BreakGauge.IsExposed
-                || !target.CanTakeDamage() || !CombatRelationUtility.CanTarget(this, target)) return false;
-            Vector3 point = target.transform.position;
-            return (point - transform.position).sqrMagnitude <= _settings.breakResponseRange * _settings.breakResponseRange
-                && (point - _leader.transform.position).sqrMagnitude <= _settings.radius * _settings.radius
-                && CompanionTrail.ClearPath(transform.position, point, _settings);
-        }
-
-        public void AnswerBreak(MonsterActor target, ulong sequence)
-        {
-            _breakTarget = target;
-            _breakSequence = sequence;
-            _breakUntil = Time.time + _settings.breakResponseSeconds;
-            _breakLeader = _leader.CharacterType;
-        }
-
-        private bool TryAnswerBreak()
-        {
-            if (_breakTarget == null) return false;
-            if (Time.time >= _breakUntil || _breakLeader != _leader.CharacterType || !CanReachExposed(_breakTarget)
-                || _breakTarget.BreakGauge.ExposureSequence != _breakSequence)
+            var enemy = _linkTarget;
+            if (!enemy || !enemy.isActiveAndEnabled || !enemy.IsAlive() || !enemy.BreakGauge
+                || !enemy.BreakGauge.IsExposed || enemy.BreakGauge.ExposureSequence != _linkSequence
+                || !CanTakeDamage() || !_leader.IsAlive() || _leader.CharacterType == CharacterType
+                || RescueTarget != null || IsHoldingForLeader)
             {
-                _breakTarget = null;
-                return false;
+                EndLink();
+                return;
             }
-            var previous = _target;
-            _target = _breakTarget;
-            Vector3 center = _target.transform.position;
-            Vector3 radial = Vector3.ProjectOnPlane(_leader.transform.position - center, Vector3.up);
-            if (radial.sqrMagnitude < 0.001f) radial = -_leader.transform.forward;
-            radial = radial.normalized * Mathf.Max(0f, _settings.reach - _settings.stopDistance);
-            float angle = Vector3.SignedAngle(radial, transform.position - center, Vector3.up);
-            float turn = angle < 0f ? -_settings.breakFlankAngle : _settings.breakFlankAngle;
-            for (int side = 0; side < 2; side++, turn = -turn)
+
+            Vector3 point = enemy.transform.position;
+            Vector3 flat = Vector3.ProjectOnPlane(point - transform.position, Vector3.up);
+            if (flat.sqrMagnitude > .0001f) transform.rotation = Quaternion.LookRotation(flat);
+            if (!_linkHit && _releaseTime < 0f && flat.magnitude > _settings.linkReach)
             {
-                Vector3 slot = center + Quaternion.AngleAxis(turn, Vector3.up) * radial;
-                if (IsCrowded(slot) || !CompanionTrail.ClearPath(transform.position, slot, _settings)) continue;
-                if (Vector3.ProjectOnPlane(slot - transform.position, Vector3.up).sqrMagnitude
-                    > _settings.stopDistance * _settings.stopDistance
-                    || IsCrowded(transform.position))
+                Vector3 goal = point - flat.normalized * _settings.linkReach;
+                float remaining = Mathf.Max(0f, _dashDuration - _dashTime);
+                _dashTime += delta;
+                // 남은 변위에 가감속을 적용해 표적이 움직여도 끝점이 이어진다.
+                float progress = remaining > 0f
+                    ? Mathf.InverseLerp(Mathf.SmoothStep(0, 1, 1 - remaining / _dashDuration), 1,
+                        Mathf.SmoothStep(0, 1, _dashTime / _dashDuration))
+                    : 1f;
+                var step = Vector3.MoveTowards(transform.position, Vector3.Lerp(transform.position, goal, progress),
+                    _settings.linkSpeed * 1.5f * delta);
+                if (!TryGround(step, out var floor) || !LinkPath(transform.position, floor))
                 {
-                    _hasOrder = true;
-                    _order = slot;
-                    return true;
+                    EndLink();
+                    return;
                 }
-
-                // 기존 슬롯·비용·모션·재사용 대기시간을 그대로 사용하고 추가 피해를 만들지 않는다.
-                _breakTarget = null;
-                Engage(true);
-                return true;
+                transform.position = floor;
+                if (_linkTrail) _linkTrail.transform.position = floor + Vector3.up;
+                if ((step - goal).sqrMagnitude > .0001f) return;
             }
-            _target = previous;
-            _breakTarget = null;
-            return false;
+            if (!_linkStriking)
+            {
+                StopLinkTrail(false);
+                _linkStriking = true;
+                Animator.PlayMotion(_linkMotion, _linkInfo.motionKey, _settings.blend);
+                return;
+            }
+            _linkTime += delta;
+            if (_linkHit)
+            {
+                if (_linkTime >= _settings.linkRecovery) EndLink();
+                return;
+            }
+
+            if (_releaseTime >= 0f)
+            {
+                if (_linkTime < _releaseTime) return;
+                if (!_shotReleased)
+                {
+                    _shotReleased = true;
+                    _shotPosition = transform.position + Vector3.up;
+                    PlayLinkFx(_settings.linkLaunchFx, _shotPosition);
+                    _linkTrail = PlayLinkFx(_settings.linkShotFx, _shotPosition, true);
+                    return;
+                }
+                // 일반 투사체 판정은 열지 않는다. 탄두와 확정 타격이 같은 위치에서 끝난다.
+                var aim = point + Vector3.up;
+                _shotPosition = Vector3.MoveTowards(_shotPosition, aim, _settings.linkShotSpeed * delta);
+                if (_linkTrail) _linkTrail.transform.position = _shotPosition;
+                if (_shotPosition != aim) return;
+            }
+            else if (_linkTime < _settings.linkStrikeDelay) return;
+
+            // 일시 무적이 풀릴 때까지 기다리되 노출 정지 한도를 연장하지 않는다.
+            if (!enemy.CanTakeDamage()) return;
+            _linkTime = 0f;
+            StopLinkTrail(false);
+            StrikeLink();
         }
+
+        private ParticleSystem PlayLinkFx(GameObject prefab, Vector3 at, bool moving = false)
+        {
+            if (!prefab || _linkPool == null) return null;
+            var fx = _linkPool.RentParticles(prefab, _settings.linkFxCapacity);
+            if (!fx) return null;
+            fx.transform.SetPositionAndRotation(at, transform.rotation);
+            fx.Play(true);
+            if (!moving) _linkPool.ReturnAfterPlayback(fx);
+            return fx;
+        }
+
+        private void StopLinkTrail(bool clear)
+        {
+            if (_linkTrail) _linkPool.ReturnParticles(_linkTrail, clear);
+            _linkTrail = null;
+        }
+
+        // 일반 충돌과 발사체를 중복 생성하지 않고 선택한 대상에만 적중시킨다.
+        private void StrikeLink()
+        {
+            _linkHit = true;
+            var enemy = _linkTarget;
+            var data = PlayerAttackController.CreateFromAbility(_linkInfo, AttackKind.SkillAttack, 0, this);
+            data.attacker = this;
+            data.abilityId = _linkAbility.abilityId;
+            data.hitTarget = enemy.gameObject;
+            data.hitPoint = enemy.transform.position + Vector3.up;
+            data.attackDirection = transform.forward;
+            PlayLinkFx(_settings.linkImpactFx, data.hitPoint);
+            enemy.SetExternalHitReactionSuppressed(true);
+            try { enemy.ReceiveHit(HitRequest.FromCompanionLink(data)); }
+            finally { if (enemy) enemy.SetExternalHitReactionSuppressed(false); }
+        }
+
+        private void EndLink()
+        {
+            if (!Linking) return;
+            StopLinkTrail(true);
+            _linkPool = null;
+            if (_linkTarget && _linkTarget.BreakGauge) _linkTarget.BreakGauge.EndLink(_linkSequence);
+            _linkTarget = null;
+            _target = null;
+            ResetFollow();
+            if (isActiveAndEnabled && IsAlive()) StandBy();
+        }
+
+        private void OnDisable() => EndLink();
 
         public Transform RescueTarget { get; private set; }
         private float _maximum, _riseUntil;
@@ -224,7 +395,6 @@ namespace UPlayGround
             _chaseOffset = null;
             _guardTarget = null;
             _returning = false;
-            _breakTarget = null;
             _hasOrder = true;
             _order = RescueTarget.position;
             if ((_order - transform.position).sqrMagnitude <= _settings.rescueRange * _settings.rescueRange)
@@ -236,7 +406,6 @@ namespace UPlayGround
         {
             if (down == _down) return;
             ResetAttackChain();
-            _breakTarget = null;
             _down = down;
             _guardTarget = null;
             _running = true;
@@ -333,6 +502,9 @@ namespace UPlayGround
         }
         public CombatResult ApplyResolvedHit(in HitRequest request, in CombatResult resolved)
         {
+            if (Techniques?.TryRepel(resolved.Hit) == true)
+                return CombatResult.Build(resolved.Hit, new DefenseResult(DefenseOutcome.Invincible, false),
+                    default, ReactionDecision.None, ResourceChangeSet.Empty);
             if (resolved.DefenseOutcome == DefenseOutcome.PerfectGuard && resolved.Attacker is MonsterActor foe)
             {
                 Techniques.Catch(foe);
@@ -350,6 +522,7 @@ namespace UPlayGround
             {
                 Techniques?.Clear();
                 _attackers.Clear();
+                EndLink();
                 StopAttack();
             }
             else if (resolved.FinalDamage > 0f && resolved.Hit.Attacker is MonsterActor attacker)
@@ -381,12 +554,15 @@ namespace UPlayGround
             foreach (var executor in view.GetComponentsInChildren<MotionEventExecutor>(true))
             {
                 executor.SetTargetObject(gameObject);
-                // 전역 시간·카메라·효과와 플레이어 입력용 이벤트는 동료가 실행하지 않는다.
-                executor.EventFilter = static evt => evt is Data.Event.BeginCollisionEvent
+                // 동료도 타격 방향이 보이도록 독립 재생되는 무기 주효과만 허용한다.
+                // 합동 공격은 자체 연출을 쓰며 전역 시간·카메라·입력 이벤트는 공유하지 않는다.
+                executor.EventFilter = evt => !Linking && (evt is Data.Event.BeginCollisionEvent
+                    or Data.Event.BeginParticleEvent { replacesWeaponTrail: true, attachToTarget: false,
+                        destroyOnFinish: false, poolCapacity: > 0, preparedWindup: null }
                     or Data.Event.DisableCollisionEvent or Data.Event.WeaponGripOffsetEvent
                     or Data.Event.MotionEvent_MotionWarp or Data.Event.WeaponTechniqueEvent
                     or Data.Event.AttackExcursionEvent { DirectApproach: true }
-                    || evt is Data.Event.SpawnProjectileEvent shot && shot.IsCompanionShot;
+                    || evt is Data.Event.SpawnProjectileEvent shot && shot.IsCompanionShot);
             }
             if (_settings.behaviorTree is BehaviorTreeAsset asset)
                 gameObject.AddComponent<BehaviorTreeRunner>().SetTreeAsset(asset);
@@ -400,7 +576,7 @@ namespace UPlayGround
             if (_evadingUntil > 0f)
                 CompanionFootwork.FinishDodge(Time.time, transform.position, ref _evadingUntil, ref _order);
             // 처형·궁극기는 플레이어의 것이다. BT가 따로 돌아도 새 공격·이동을 시작하지 않는다.
-            if (IsHoldingForLeader) return action == CompanionAction.Hold;
+            if (Linking || IsHoldingForLeader) return action == CompanionAction.Hold;
             switch (action)
             {
                 case CompanionAction.Hold:
@@ -409,9 +585,9 @@ namespace UPlayGround
                 case CompanionAction.Rescue:
                     return Rescue();
                 case CompanionAction.Return:
-                    if (_returning && _breakTarget == null) return FollowLeader();
+                    if (_returning) return FollowLeader();
                     _returning = false;
-                    if ((_leader.IsInCombat || _target != null || _guardTarget != null || _breakTarget != null) &&
+                    if ((_leader.IsInCombat || _target != null || _guardTarget != null) &&
                         (_leader.transform.position - transform.position).sqrMagnitude
                         < _settings.radius * _settings.radius) return false;
                     return FollowLeader();
@@ -423,7 +599,6 @@ namespace UPlayGround
                     if (Random.value >= _settings.dodgeChance) return false;
                     _passageSide = 0;
                     _footwork = default;
-                    _breakTarget = null;
                     if (TryReadyReversal(source)) return true;
                     _order = transform.position + (transform.position - source.transform.position).normalized
                         * _settings.dodgeDistance;
@@ -431,7 +606,6 @@ namespace UPlayGround
                     _hasOrder = true;
                     return true;
                 case CompanionAction.Attack:
-                    if (TryAnswerBreak()) return true;
                     _target = SelectEnemy();
                     if (_target != null) _guardTarget = _target;
                     if (_target == null) return false;
@@ -491,7 +665,6 @@ namespace UPlayGround
                 ResetAttackChain();
                 RescueTarget = null;
                 _returning = false;
-                _breakTarget = null;
                 _order = landing;
                 _hasOrder = true;
                 _escapingArea = i < 5;
@@ -504,11 +677,9 @@ namespace UPlayGround
         private bool FollowLeader()
         {
             if (_returning || _drawn || _comboTarget != null)
-                _returning = _breakTarget == null &&
-                    CompanionSteering.NeedsCombatReturn(_settings,
+                _returning = CompanionSteering.NeedsCombatReturn(_settings,
                         (_leader.transform.position - transform.position).sqrMagnitude, _returning, true);
             ResetAttackChain();
-            _breakTarget = null;
             _hasOrder = _returning;
             if (_returning) _order = _leader.transform.position;
             _target = null;
@@ -636,6 +807,17 @@ namespace UPlayGround
             Animator.ConsumePendingRootMotion(out var root, out _);
             // 어깨 너머로 상대를 넘기는 동안 조작 캐릭터와 같은 대상으로 몸을 돌린다.
             // 착지 후에도 정면과 거리 판정은 찍기 시점에 다시 확인한다.
+            if (Techniques?.UsesRotation == true)
+            {
+                Vector3 speed = Techniques.SpinVelocity;
+                if (Techniques.Rotating || Techniques.BladeMotion(out speed))
+                {
+                    Vector3 offset = speed * delta;
+                    if (_steering.TryStep(origin, offset, offset.magnitude, index, false, _settings, out var bladePoint)
+                        && HasRoom(origin, bladePoint - origin, _settings.shoulderRoom)) transform.position = bladePoint;
+                    return;
+                }
+            }
             var captured = Techniques?.ReversalTarget;
             if (captured != null)
             {
@@ -700,9 +882,9 @@ namespace UPlayGround
             _rhythm = default;
         }
 
-        private void Engage(bool answeringBreak = false)
+        private void Engage()
         {
-            if (!answeringBreak && !CanContinueExchange(_target) &&
+            if (!CanContinueExchange(_target) &&
                 CompanionSteering.NeedsCombatReturn(_settings,
                 (_leader.transform.position - transform.position).sqrMagnitude, false, false))
             {
@@ -722,7 +904,7 @@ namespace UPlayGround
             _hasOrder = true;
             // 회복 중에는 빗나간 공격의 짧아진 재진입 거리나 측면 자리로 곧장 달리지 않는다.
             _chaseOffset = null;
-            bool recovering = !answeringBreak && Time.time < _nextAttack;
+            bool recovering = Time.time < _nextAttack;
             if (_footwork.Hold(direction.sqrMagnitude, recovering, _settings))
             {
                 _order = transform.position;
@@ -731,7 +913,7 @@ namespace UPlayGround
             if (!EnsureAttackView()) return;
             float reach = ApproachReach;
             bool closing = _footwork.Approach(direction.magnitude, reach, Time.time, _settings);
-            if (!answeringBreak && _footwork.ContinueFlank(transform.position, _target.transform.position,
+            if (_footwork.ContinueFlank(transform.position, _target.transform.position,
                     reach, _settings.stopDistance, out var flank) && !IsCrowded(flank)
                 && CompanionTrail.ClearPath(transform.position, flank, _settings))
             {
@@ -766,7 +948,7 @@ namespace UPlayGround
                 _order = transform.position;
                 return;
             }
-            if (!_usesShots && !_footwork.FlankChosen && !answeringBreak && IsCrowded(transform.position))
+            if (!_usesShots && !_footwork.FlankChosen && IsCrowded(transform.position))
             {
                 // 목표 슬롯까지 막혔으면 적을 가로지르지 않고 가까운 빈 측면부터 찾는다.
                 var radial = direction.sqrMagnitude > 0.001f ? -direction.normalized : transform.forward;
@@ -807,7 +989,7 @@ namespace UPlayGround
                 }
                 return;
             }
-            bool skillFirst = _rhythm.PreferSkill(_step, answeringBreak, comboLength > 0);
+            bool skillFirst = _rhythm.PreferSkill(_step, comboLength > 0);
             if (skillFirst && TryEquippedSkill()) return;
             if (_step < comboLength &&
                 TryAttack(_view.liteComboAbilities[_step], AttackKind.NormalAttack))
@@ -861,6 +1043,29 @@ namespace UPlayGround
         private bool TryEquippedSkill(bool responding = false)
         {
             if (Svc.Party == null) return false;
+            if (Techniques?.UsesRotation == true)
+            {
+                int tried = 0;
+                for (int attempt = 0; attempt < PlayerSkillLayout.EquippedCount; attempt++)
+                {
+                    GameplayAbilitySO best = null;
+                    int chosen = -1;
+                    for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
+                    {
+                        if ((tried & (1 << i)) != 0) continue;
+                        var candidate = Svc.Party.ResolveSkill(CharacterType, Abilities.AbilitySet, PlayerSkillLayout.At(i));
+                        if (!candidate || best && best.cooldown.durationSeconds >= candidate.cooldown.durationSeconds) continue;
+                        best = candidate;
+                        chosen = i;
+                    }
+                    if (!best) break;
+                    tried |= 1 << chosen;
+                    if (!TryAttack(best, AttackKind.SkillAttack, responding: responding)) continue;
+                    _step = 0;
+                    return true;
+                }
+                return false;
+            }
             for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
             {
                 var slot = PlayerSkillLayout.At(_slot);
@@ -873,6 +1078,9 @@ namespace UPlayGround
             return false;
         }
 
+        internal bool IsLeaderTarget(MonsterActor foe) =>
+            _leader && _leader.AimLockTarget && _leader.AimLockTarget.GetComponentInParent<MonsterActor>() == foe;
+
         private bool CanUseMotion(MotionSetAsset motion, bool responding)
         {
             if (Techniques != null && motion?.motionSet?.motions != null)
@@ -883,6 +1091,11 @@ namespace UPlayGround
                     foreach (var evt in part.events)
                         if (evt is Data.Event.WeaponTechniqueEvent technique)
                         {
+                            if (Techniques.UsesRotation && technique.technique >= Data.Event.WeaponTechniqueEvent.Kind.PrimeRotation)
+                            {
+                                if (technique.technique == Data.Event.WeaponTechniqueEvent.Kind.LoadRotation) continue;
+                                return !responding && Techniques.WantsBlade(technique.technique, _target, IsLeaderTarget(_target));
+                            }
                             if (technique.technique == Data.Event.WeaponTechniqueEvent.Kind.Reversal)
                                 return responding;
                             return !responding && (technique.technique != Data.Event.WeaponTechniqueEvent.Kind.Cover ||
@@ -996,8 +1209,10 @@ namespace UPlayGround
         private void StopAttack(bool completed = false)
         {
             if (!completed) Techniques?.Interrupt();
+            Techniques?.FinishBlade();
             if (_releaseIndex >= 0)
             {
+                Techniques?.EndRotation();
                 _releaseIndex = -1;
                 _attacking = false;
                 Animator.BreakAllInfiniteLoops();

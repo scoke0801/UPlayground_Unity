@@ -22,6 +22,7 @@ MonoBehaviour:
   bossStaggerSeconds: 1.55
   maxResource: 3
   resource: 3
+  cellEarnedSound: Contact_Ready
   hitsPerCell: 3
   perfectGain: 1
   quickDrawWindow: 0.4

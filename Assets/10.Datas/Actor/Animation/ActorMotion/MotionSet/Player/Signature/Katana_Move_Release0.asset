@@ -86,6 +86,7 @@ MonoBehaviour:
       - rid: 2100002
       - rid: 1100002
       - rid: 100001
+      - rid: 819030001
       - rid: 100002
     internalBlendDuration: 0.05
     baseLayerIndex: 0
@@ -111,7 +112,8 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 8587560481101609250, guid: 2204f06b178af014986bf95a7bda8e6e, type: 3}
+        poolCapacity: 8
+        particlePrefab: {fileID: 4943893905022414033, guid: b096941fdfdfa5a4c8f4c065bd39c993, type: 3}
         spawnPointName: VFX_Pivot
         offset: {x: 0.5, y: 1, z: 1.5}
         rotationOffset: {x: 180, y: 0, z: 180}
@@ -155,7 +157,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: Katana_Attack_Heavy
+        soundKey: Contact_Flash
         audioClip: {fileID: 0}
         volume: 0.85
         is3D: 1
@@ -213,3 +215,18 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0145331
+        endTime: 0.0245331
+        particlePrefab: {fileID: 1143618562776705651, guid: d1a478b839aa60349be1bc7bf82f5fea, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.68
+        poolCapacity: 6
+        offset: {x: 0, y: 1.08, z: 0.21}
+        rotationOffset: {x: -6, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

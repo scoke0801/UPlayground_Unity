@@ -78,6 +78,7 @@ namespace UPlayGround.Combat
                 target != null ? target.Grade : MonsterActorGrade.Normal,
                 target != null ? target.CurrentReactionState : CombatReactionState.None,
                 breakExposedMultiplier);
+            if (target != null) damageTakenMultiplier *= target.RendMultiplier;
             if (target != null && (hit.Attacker is PlayerActor
                 || reflected?.CombatCreditOwner == CombatCreditOwner.PlayerParty))
             {

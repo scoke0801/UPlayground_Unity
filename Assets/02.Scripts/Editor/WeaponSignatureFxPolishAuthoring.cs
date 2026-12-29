@@ -28,7 +28,6 @@ namespace UPlayGround.Editor
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorUtility.scriptCompilationFailed)
                 throw new InvalidOperationException("정상 편집 모드에서만 저작합니다.");
-            RequireBone("Hwarin", "Hand.l"); RequireBone("Hwarin", "Hand.r"); RequireBone("Lian", "Line Tip");
             Originals.Clear(); Receipt.Clear();
             Directory.CreateDirectory(Private);
             AssetDatabase.Refresh();
@@ -88,11 +87,6 @@ namespace UPlayGround.Editor
                     AddCracks(root.transform, glow, .9f, 5);
                 });
                 AppendParticle("Whip", whipImpact, 42f / 30f, 57f / 30f, new Vector3(0, 0, 6.5f), false, true);
-                string trail = Private + "/Weapon_Trail.prefab";
-                SaveNewPrefab(trail, root => AddTrail(root, glow, .25f));
-                AppendParticle("DoubleAxe", trail, .4f, 2.9f, Vector3.zero, true, false, "Hand.l");
-                AppendParticle("DoubleAxe", trail, .4f, 2.9f, Vector3.zero, true, false, "Hand.r");
-                AppendParticle("Whip", trail, .4f, 1.5f, Vector3.zero, true, false, "Line Tip");
                 foreach (string weapon in new[] { "GreatSword", "DoubleAxe", "Whip" })
                     AssetDatabase.SaveAssetIfDirty(Motion(weapon));
                 Undo.CollapseUndoOperations(undoGroup);
@@ -384,12 +378,5 @@ namespace UPlayGround.Editor
             Receipt.Add("출처 | " + path + " | " + AssetDatabase.AssetPathToGUID(path)); return asset;
         }
 
-        private static void RequireBone(string character, string name)
-        {
-            string path = "Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + character + ".prefab";
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-            if (model == null || !model.GetComponentsInChildren<Transform>(true).Any(t => t.name == name))
-                throw new InvalidOperationException("FX 부착 본 누락: " + character + "/" + name);
-        }
     }
 }

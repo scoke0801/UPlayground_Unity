@@ -14,6 +14,7 @@ namespace UPlayGround
     {
         private UPlayGround.Components.DialogueFaceBinding _dialogueFace;
         private Transform _dialogueFaceTarget;
+        private Transform _dialogueHumanoidHead;
         private GameActor _dialogueFaceTargetActor;
         private bool _suppressFaceLook;
         private bool _suppressFaceBlink;
@@ -60,8 +61,10 @@ namespace UPlayGround
                 {
                     if (_dialogueFaceTargetActor is PlayerActor targetPlayer && targetPlayer._dialogueFace?.eyeCenter != null)
                         _dialogueFaceTarget = targetPlayer._dialogueFace.eyeCenter;
-                    else if (_dialogueFaceTargetActor.TryGetSocket(ActorSocketType.Head, out Transform targetHead))
+                    else if (_dialogueFaceTargetActor.TryGetSocket(ActorSocketType.Head, out Transform targetHead) && targetHead != null)
                         _dialogueFaceTarget = targetHead;
+                    else if (_dialogueHumanoidHead != null && _dialogueHumanoidHead.gameObject.activeInHierarchy)
+                        _dialogueFaceTarget = _dialogueHumanoidHead;
                 }
             }
             _dialogueFace?.Apply(_dialogueFaceTarget, paused, _suppressFaceLook, _suppressFaceBlink, Time.unscaledDeltaTime);
@@ -120,13 +123,21 @@ namespace UPlayGround
         {
             _dialogueStageLookTarget = IsDialogueStaged && lookTarget != transform ? lookTarget : null;
             _dialogueFaceTarget = null;
+            _dialogueHumanoidHead = null;
             _dialogueFaceTargetActor = null;
             if (_dialogueStageLookTarget == null) return;
             var actor = lookTarget.GetComponent<GameActor>();
             _dialogueFaceTargetActor = actor;
-            if (actor != null && actor.TryGetSocket(ActorSocketType.Head, out Transform head))
+            if (actor == null) return;
+            if (actor.TryGetSocket(ActorSocketType.Head, out Transform head) && head != null)
                 _dialogueFaceTarget = head;
-            // 발 위치는 시선 폴백으로 쓰지 않는다. 얼굴 소켓이 없으면 자동 시선을 생략한다.
+            else if (_dialogueFace?.useHumanoidHeadForGaze == true)
+            {
+                // 대상이 바뀔 때만 찾는다. 뼈가 없는 상대는 발밑을 바라보지 않도록 생략한다.
+                var rig = actor.GetComponentInChildren<Animator>();
+                if (rig != null && rig.avatar != null && rig.avatar.isValid && rig.isHuman)
+                    _dialogueHumanoidHead = rig.GetBoneTransform(HumanBodyBones.Head);
+            }
         }
 
         /// <summary>이번 라인의 대화 제스처. 무효면 상태가 기본 대화 모션으로 폴백한다.</summary>
@@ -167,6 +178,7 @@ namespace UPlayGround
 
             _dialogueStageLookTarget = null;
             _dialogueFaceTarget = null;
+            _dialogueHumanoidHead = null;
             _dialogueFaceTargetActor = null;
             _dialogueFace?.Clear();
             _suppressFaceLook = false;

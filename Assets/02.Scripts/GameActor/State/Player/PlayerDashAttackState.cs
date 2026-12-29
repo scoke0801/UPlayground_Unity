@@ -80,7 +80,6 @@ namespace UPlayGround.State
 
             _equipment = playerActor.GetPlayerEquipment();
             _equipment?.SetMainWeaponDrawn(true);
-            ActorWeaponTrailController.StartAttackTrails(_equipment != null ? _equipment : playerActor);
 
             var state = _attackData?.motionAsset != null
                 ? gameActor.Animator.PlayMotion(
@@ -104,7 +103,6 @@ namespace UPlayGround.State
             if (toState?.StateId != ActorStateId.Attack)
                 _combat?.ClearRouteContext();
             gameActor.Animator.OnMotionSetCompleted -= OnAttackAnimationEnd;
-            ActorWeaponTrailController.StopAttackTrails(_equipment != null ? _equipment : playerActor);
             _motionWarp?.EndTargetLock();
             _motionWarp?.EndMotionWarpForStateExit();
             _motionWarp?.ClearTarget();

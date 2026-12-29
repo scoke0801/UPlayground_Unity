@@ -221,8 +221,6 @@ namespace UPlayGround.Manager
 
         public void Init()
         {
-            UPlayGround.Components.MonsterBreakSignals.Exposed -= OnPartyBreak;
-            UPlayGround.Components.MonsterBreakSignals.Exposed += OnPartyBreak;
             RegisterSwapInputs();
             _skillProgression.OnSkillProgressChanged += HandleSkillProgressChanged;
             SaveManager.Instance.RegisterSaveable(this);
@@ -260,7 +258,6 @@ namespace UPlayGround.Manager
 
         public void Dispose()
         {
-            UPlayGround.Components.MonsterBreakSignals.Exposed -= OnPartyBreak;
             ClearCompanions();
             DisposePlayerCharacterStreaming();
             ClearStoryProtagonistPresentationState();

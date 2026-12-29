@@ -65,7 +65,6 @@ namespace UPlayGround.State
                 _combat.AttackAssistSearchRange));
             _equipment = playerActor.GetPlayerEquipment();
             _equipment?.SetMainWeaponDrawn(true);
-            ActorWeaponTrailController.StartAttackTrails(_equipment != null ? _equipment : playerActor);
 
             // 연계 라우트 우선: 매칭되면 점프 공격 대신 라우트를 실행한다(공중 연계, 예: 대시→점프→스킬1).
             // PlayerAttackState와 동일한 ComboRouteRunner 오케스트레이션을 공유해 peek/execute 드리프트를 막는다.
@@ -99,7 +98,6 @@ namespace UPlayGround.State
                 playerController.SpendAerialHover();
             gameActor.Animator.OnMotionSetCompleted -= ChangeToNextState;
             _combat?.ClearHitTargets();
-            ActorWeaponTrailController.StopAttackTrails(_equipment != null ? _equipment : playerActor);
             _motionWarp?.EndTargetLock();
             _motionWarp?.EndMotionWarpForStateExit();
             _motionWarp?.ClearTarget();

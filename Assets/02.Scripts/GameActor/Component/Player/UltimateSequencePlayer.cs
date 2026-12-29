@@ -178,7 +178,7 @@ namespace UPlayGround.Components
                 return false;
             }
 
-            if (asset.ownerType != _caster.CharacterType)
+            if (!asset.AllowsCaster(_caster.CharacterType))
             {
                 error = $"에셋 소유자({asset.ownerType})와 현재 캐릭터({_caster.CharacterType})가 다릅니다.";
                 return false;
@@ -380,7 +380,7 @@ namespace UPlayGround.Components
                 yield break;
 
             ShowLetterbox();
-            TryEnterCinematicStage();
+            if (_activeAsset.UseStage(_caster.CharacterType)) TryEnterCinematicStage();
 
             if (_caster.PlayerController == null)
             {

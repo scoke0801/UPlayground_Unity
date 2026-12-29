@@ -33,6 +33,32 @@ namespace UPlayGround
         private readonly List<CombatHit> _environmentCellHits = new();
         private readonly HashSet<IDamageable> _environmentCollected = new();
         private readonly List<TrailRenderer> _trails = new();
+        private TrailRenderer _shotTrail;
+
+        private void PrepareShotTrail(in ProjectileSpawnRequest shot)
+        {
+            if (!shot.trailMaterial || shot.trailSeconds <= 0 || shot.trailWidth <= 0)
+            {
+                if (_shotTrail) _shotTrail.enabled = false;
+                return;
+            }
+            if (!_shotTrail)
+            {
+                var line = new GameObject("비행 궤적");
+                line.transform.SetParent(transform, false);
+                _shotTrail = line.AddComponent<TrailRenderer>();
+                _shotTrail.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                _shotTrail.receiveShadows = false;
+                _trails.Add(_shotTrail);
+            }
+            _shotTrail.enabled = true;
+            _shotTrail.sharedMaterial = shot.trailMaterial;
+            _shotTrail.time = shot.trailSeconds;
+            _shotTrail.startWidth = shot.trailWidth;
+            _shotTrail.endWidth = 0f;
+            _shotTrail.startColor = shot.trailTint;
+            _shotTrail.endColor = new Color(shot.trailTint.r, shot.trailTint.g, shot.trailTint.b, 0);
+        }
         private readonly List<ParticleSystem> _particles = new();
         private readonly List<AudioSource> _audioSources = new();
         private readonly List<Renderer> _modelRenderers = new();
@@ -231,12 +257,14 @@ namespace UPlayGround
             else if (!string.IsNullOrWhiteSpace(definition.hitEffectKey))
                 _attackData.hitParticleName = definition.hitEffectKey;
             ConfigureReflectionVisuals();
+            PrepareShotTrail(request);
 
             for (int i = 0; i < _trails.Count; i++)
             {
                 _trails[i].Clear();
-                _trails[i].emitting = true;
+                _trails[i].emitting = _trails[i] != _shotTrail || _shotTrail.enabled;
             }
+            if (_shotTrail && _shotTrail.enabled) _shotTrail.AddPosition(request.origin);
             for (int i = 0; i < _particles.Count; i++)
                 _particles[i].Play(true);
             for (int i = 0; i < _modelRenderers.Count; i++)
@@ -1055,14 +1083,17 @@ namespace UPlayGround
             DebugGizmoBridge.UnregisterProvider(this);
             _pendingExpired = expired;
             _returnDelay = 0f;
-            if (!forceImmediate && _definition != null && _definition.detachTrailOnReturn)
+            bool showTail = _shotTrail && _shotTrail.enabled;
+            if (!forceImmediate && _definition != null && (_definition.detachTrailOnReturn || showTail))
             {
+                if (showTail) _shotTrail.AddPosition(transform.position);
                 for (int i = 0; i < _modelRenderers.Count; i++)
                     _modelRenderers[i].enabled = false;
                 for (int i = 0; i < _trails.Count; i++)
                 {
                     _trails[i].emitting = false;
-                    _returnDelay = Mathf.Max(_returnDelay, _trails[i].time);
+                    if (_trails[i] != _shotTrail || showTail)
+                        _returnDelay = Mathf.Max(_returnDelay, _trails[i].time);
                 }
             }
             if (_returnDelay <= 0f)

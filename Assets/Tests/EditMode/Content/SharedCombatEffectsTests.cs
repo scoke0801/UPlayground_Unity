@@ -7,24 +7,28 @@ namespace UPlayGround.Content.Tests
     /// <summary>공유 모델의 클립 오염 방지와 성장 효과 등록을 검사한다.</summary>
     public sealed class SharedCombatEffectsTests
     {
-        [TestCase("Raon")]
-        [TestCase("Hwarin")]
-        public void 공유_모델은_인스턴스_클립_이벤트를_생성하지_않는다(string character)
+        [Test]
+        public void 플레이어와_교체_무기는_비활성_자식에도_기존_궤적을_포함하지_않는다()
         {
-            var model = AssetDatabase.LoadAssetAtPath<GameObject>(
-                "Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + character + ".prefab");
-            Assert.That(model, Is.Not.Null);
-            int count = 0;
-            foreach (var component in model.GetComponentsInChildren<MonoBehaviour>(true))
+            var roots = new[] { "Assets/03.Prefabs/Actor/Player/Models", "Assets/03.Prefabs/Weapon" };
+            foreach (var root in roots)
             {
-                if (component == null || component.GetType().FullName != "INab.Common.WeaponTrailEffect") continue;
-                count++;
-                var settings = new SerializedObject(component);
-                Assert.That(settings.FindProperty("trailUsageType").enumValueIndex, Is.Zero);
-                Assert.That(settings.FindProperty("lineTipTransform").objectReferenceValue, Is.Not.Null);
-                Assert.That(settings.FindProperty("lineBottomTransform").objectReferenceValue, Is.Not.Null);
+                var ids = AssetDatabase.FindAssets("t:Prefab", new[] { root });
+                Assert.IsNotEmpty(ids, root);
+                foreach (var id in ids)
+                {
+                    var path = AssetDatabase.GUIDToAssetPath(id);
+                    var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                    Assert.IsNotNull(model, path);
+                    foreach (var component in model.GetComponentsInChildren<MonoBehaviour>(true))
+                    {
+                        if (!component) continue;
+                        string type = component.GetType().FullName;
+                        Assert.AreNotEqual("INab.Common.WeaponTrailEffect", type, path);
+                        Assert.AreNotEqual("UPlayGround.Components.ActorWeaponTrailController", type, path);
+                    }
+                }
             }
-            Assert.That(count, Is.GreaterThan(0));
         }
 
         [Test]

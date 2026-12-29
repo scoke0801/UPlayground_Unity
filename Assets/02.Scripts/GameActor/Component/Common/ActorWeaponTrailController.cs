@@ -7,10 +7,10 @@ using UPlayGround.Data.Combat;
 namespace UPlayGround.Components
 {
     /// <summary>
-    /// 공격 상태 기준으로 액터 하위 WeaponTrailEffect를 직접 제어한다.
+    /// 적의 공격 상태에 맞춰 장착된 INab 효과를 제어한다.
     /// Animancer/MotionSet 구조에서는 AnimationClip 이벤트에 의존하지 않기 위한 런타임 브리지다.
     /// </summary>
-    public class ActorWeaponTrailController : MonoBehaviour
+    public partial class ActorWeaponTrailController : MonoBehaviour
     {
         private const float DefaultFadeInDuration = 0.04f;
         private const float DefaultFadeOutDuration = 0.08f;
@@ -21,8 +21,10 @@ namespace UPlayGround.Components
 
         private readonly List<WeaponTrailEffect> _trails = new List<WeaponTrailEffect>();
         private static ElementalWeaponTrailLibrarySO _elementLibrary;
-        private GameActor _owner;
+        private MonsterActor _owner;
         private bool _isDirty = true;
+        private bool _elementDrawing;
+        internal bool HasBladeStroke => _elementDrawing;
         private float _lastStartTime = -999f;
         private Coroutine _pendingStopCoroutine;
 
@@ -47,32 +49,19 @@ namespace UPlayGround.Components
             UnbindOwner();
         }
 
-        public static void StartAttackTrails(UnityEngine.Component owner)
+        /// <summary>적의 속성 무기만 기존 궤적을 사용한다. 플레이어와 잔류 공격은 모션 이벤트가 담당한다.</summary>
+        public static void StartAttackTrails(GameActor owner)
         {
-            if (owner == null) return;
-
-            GetOrAdd(owner).PlayAttackTrails();
+            if (owner is not MonsterActor || !owner) return;
+            if (!owner.TryGetComponent(out ActorWeaponTrailController controller))
+                controller = owner.gameObject.AddComponent<ActorWeaponTrailController>();
+            controller.PlayAttackTrails();
         }
 
-        public static void StopAttackTrails(UnityEngine.Component owner)
+        public static void StopAttackTrails(GameActor owner)
         {
-            if (owner == null) return;
-
-            GetOrAdd(owner).StopCachedAttackTrails();
-        }
-
-        public static void RefreshAttackTrails(UnityEngine.Component owner)
-        {
-            if (owner == null) return;
-
-            GetOrAdd(owner).RefreshTrails();
-        }
-
-        public static void SuppressAttackTrails(UnityEngine.Component owner)
-        {
-            if (owner == null) return;
-
-            GetOrAdd(owner).StopCachedAttackTrails(immediate: true);
+            if (owner && owner.TryGetComponent(out ActorWeaponTrailController controller))
+                controller.StopCachedAttackTrails();
         }
 
         public void MarkDirty()
@@ -102,25 +91,11 @@ namespace UPlayGround.Components
                 Debug.Log($"[ActorWeaponTrailController] RefreshTrails owner={name}, count={_trails.Count}");
         }
 
-        private static ActorWeaponTrailController GetOrAdd(UnityEngine.Component owner)
-        {
-            var controller = owner.GetComponent<ActorWeaponTrailController>();
-            if (controller != null) return controller;
-
-            controller = owner.gameObject.AddComponent<ActorWeaponTrailController>();
-            controller.RefreshTrails();
-            return controller;
-        }
-
         private void PlayAttackTrails()
         {
             EnsureCache();
-            if (!ApplyElementTrailPrefabs())
-            {
-                ClearElementTrailPrefabs();
-                return;
-            }
             CancelPendingStop();
+            if (!ApplyElementTrailPrefabs()) return;
             _lastStartTime = Time.unscaledTime;
 
             if (_debugLog)
@@ -135,6 +110,7 @@ namespace UPlayGround.Components
                 ResetTrailForStart(trail);
                 trail.SetTrailLength(DefaultTrailLengthLifetime);
                 trail.StartTrail(DefaultFadeInDuration);
+                _elementDrawing = true;
             }
         }
 
@@ -145,6 +121,7 @@ namespace UPlayGround.Components
 
         private void StopCachedAttackTrails(bool immediate, bool allowCoroutine = true)
         {
+            _elementDrawing = false;
             EnsureCache();
 
             if (_debugLog)
@@ -198,124 +175,9 @@ namespace UPlayGround.Components
             _pendingStopCoroutine = null;
         }
 
-        private bool CanUseTrail(WeaponTrailEffect trail, int index)
-        {
-            if (trail == null)
-            {
-                if (_debugLog)
-                    Debug.LogWarning($"[ActorWeaponTrailController] Trail[{index}] is null. owner={name}");
-                return false;
-            }
-
-            if (!trail.isActiveAndEnabled)
-            {
-                if (_debugLog)
-                    Debug.LogWarning($"[ActorWeaponTrailController] Trail[{index}] is inactive. trail={trail.name}, owner={name}");
-                return false;
-            }
-
-            if (TryGetComponent(out PlayerEquipment equipment) &&
-                !equipment.IsWeaponTrailDrawable(trail))
-            {
-                if (_debugLog)
-                    Debug.LogWarning($"[ActorWeaponTrailController] Trail[{index}] is not on a drawn weapon. trail={trail.name}, owner={name}");
-                return false;
-            }
-
-            if (trail.vfxComponent == null)
-            {
-                TryInstantiateTrailPrefab(trail);
-            }
-
-            if (trail.vfxComponent == null)
-            {
-                if (_debugLog)
-                    Debug.LogWarning($"[ActorWeaponTrailController] Trail[{index}] has no vfxComponent. trail={trail.name}, owner={name}");
-                return false;
-            }
-
-            if (trail.lineTipTransform == null || trail.lineBottomTransform == null)
-            {
-                if (_debugLog)
-                    Debug.LogWarning($"[ActorWeaponTrailController] Trail[{index}] missing line transforms. trail={trail.name}, owner={name}");
-                return false;
-            }
-
-            return true;
-        }
-
-        private static void ResetTrailForStart(WeaponTrailEffect trail)
-        {
-            if (trail == null || trail.vfxComponent == null) return;
-
-            trail.vfxComponent.Reinit();
-            trail.SetProperty_EffectActive(false);
-            trail.SetProperty_EffectAlive(0f);
-        }
-
-        private static void StopTrailImmediate(WeaponTrailEffect trail, bool allowCoroutine = true)
-        {
-            if (trail == null || trail.vfxComponent == null) return;
-
-            // 활성 트레일은 StopTrail(0f)로 실행 중인 코루틴을 먼저 끊고,
-            // 이후 VFX Graph 시뮬레이션까지 직접 초기화해 월드 공간 잔여 Trail을 제거한다.
-            if (allowCoroutine && trail.isActiveAndEnabled)
-                trail.StopTrail(0f);
-
-            ForceStopTrailProperties(trail);
-        }
-
-        private static void StopTrailIfAvailable(WeaponTrailEffect trail)
-        {
-            if (trail == null || trail.vfxComponent == null) return;
-
-            // StopTrailImmediate와 동일한 이유로 비활성 트레일은 코루틴을 거치지 않는다.
-            if (!trail.isActiveAndEnabled)
-            {
-                ForceStopTrailProperties(trail);
-                return;
-            }
-
-            trail.StopTrail(DefaultFadeOutDuration);
-        }
-
-        private static void ForceStopTrailProperties(WeaponTrailEffect trail)
-        {
-            if (trail == null || trail.vfxComponent == null) return;
-
-            trail.vfxComponent.pause = false;
-            trail.vfxComponent.Reinit();
-            trail.SetProperty_EffectActive(false);
-            trail.SetProperty_EffectAlive(0f);
-            trail.SendStopEvent();
-            trail.currentEffectState = WeaponTrailEffect.EffectState.Off;
-            SetTrailPrefabInstanceActive(trail, false);
-        }
-
-        private static void SetTrailPrefabInstanceActive(WeaponTrailEffect trail, bool active)
-        {
-            if (trail == null || trail.instantiatedTrailPrefab == null) return;
-
-            trail.instantiatedTrailPrefab.SetActive(active);
-        }
-
-        private void TryInstantiateTrailPrefab(WeaponTrailEffect trail)
-        {
-            if (trail == null || trail.trailPrefab == null) return;
-
-            if (_debugLog)
-                Debug.Log($"[ActorWeaponTrailController] Instantiate missing trail prefab. trail={trail.name}, prefab={trail.trailPrefab.name}, owner={name}");
-
-            trail._InstantiateTrailPrefab();
-            SetTrailPrefabInstanceActive(trail, false);
-        }
-
         private void BindOwner()
         {
-            // 플레이어는 활성 캐릭터 모델 하위의 PlayerEquipment를 기준으로
-            // 컨트롤러가 생성되므로 GameActor가 같은 GameObject에 있지 않다.
-            // 몬스터 루트와 플레이어 모델 양쪽을 지원하도록 부모까지 탐색한다.
-            GameActor owner = GetComponentInParent<GameActor>();
+            var owner = GetComponentInParent<MonsterActor>();
             if (ReferenceEquals(_owner, owner))
                 return;
 
@@ -360,11 +222,10 @@ namespace UPlayGround.Components
         private bool ApplyElementTrailPrefabs()
         {
             BindOwner();
+            if (!_owner || !_owner.HasElementOverride) return false;
             _elementLibrary ??= Resources.Load<ElementalWeaponTrailLibrarySO>(
                 ElementalWeaponTrailLibrarySO.ResourcesPath);
-            if (_owner == null
-                || !_owner.HasElementOverride
-                || _elementLibrary == null)
+            if (!_elementLibrary)
             {
                 return false;
             }

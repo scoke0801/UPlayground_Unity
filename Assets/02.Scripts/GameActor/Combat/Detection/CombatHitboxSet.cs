@@ -121,7 +121,8 @@ namespace UPlayGround.Combat
             ISet<IDamageable> ignoredTargets,
             List<CombatHit> results,
             bool includeInvincibleTargets,
-            float padding = 0f)
+            float padding = 0f,
+            CombatHitboxShape? bridge = null)
         {
             _frameDamageables.Clear();
             return CombatHitDetector.DetectAttachedHits(
@@ -133,7 +134,8 @@ namespace UPlayGround.Combat
                 _frameDamageables,
                 results,
                 includeInvincibleTargets,
-                padding);
+                padding,
+                bridge);
         }
 
         private void RefreshWithoutRestore()

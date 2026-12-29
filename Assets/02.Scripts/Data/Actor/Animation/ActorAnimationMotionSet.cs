@@ -152,6 +152,58 @@ namespace UPlayGround.Data.Actor.Animation
             public SlotStride measured;
         }
 
+        /// <summary>상체 동작과 별도로 재생할 방향별 제자리 걸음과 실측 보폭.</summary>
+        [System.Serializable]
+        public struct ActionStep
+        {
+            public AnimationClip clip;
+            [Tooltip("이음새에서 양발의 위치와 속도가 일치하는 한 주기의 시작과 끝(정규화 시간)")]
+            public Vector2 loop;
+            public Stride stride;
+
+            public float Distance => stride.speed * clip.length * (loop.y - loop.x);
+
+            /// <summary>오른발과 왼발 착지를 각각 공통 위상의 0과 0.5에 맞춘다.</summary>
+            public float SampleTime(float phase)
+            {
+                float half = Mathf.Repeat(stride.Left.x - stride.stance.x, 1f);
+                float t = phase < .5f ? phase * 2f * half : Mathf.Lerp(half, 1f, (phase - .5f) * 2f);
+                return Mathf.Lerp(loop.x, loop.y, Mathf.Repeat(stride.stance.x + t, 1f));
+            }
+        }
+
+        /// <summary>공격이나 조준을 유지하며 걷는 하체 레이어. 이동을 허용하는 구간은 각 동작이 정한다.</summary>
+        [System.Serializable]
+        public struct ActionWalkLayer
+        {
+            public AvatarMask mask;
+            [Min(0f)] public float fadeSeconds;
+            [Min(0f)] public float minSpeed;
+            [Tooltip("정면에서 오른쪽으로 45도씩, 앞·우전·우·우후·뒤·좌후·좌·좌전 순서")]
+            public ActionStep[] steps;
+
+            /// <summary>인접한 두 방향과 두 번째 방향의 가중치를 구한다. 정면 경계에서도 끊기지 않는다.</summary>
+            public static void Blend(float yaw, out int first, out int second, out float blend)
+            {
+                float sector = Mathf.Repeat(yaw, 360f) / 45f;
+                int index = Mathf.FloorToInt(sector);
+                first = index % 8;
+                second = (first + 1) % 8;
+                blend = sector - index;
+            }
+        }
+
+        public ActionWalkLayer actionWalk;
+
+        /// <summary>캐릭터별 교체 세트가 공용 무기 세트의 걸음과 실측 기준을 함께 상속한다.</summary>
+        public ActorAnimationMotionSet GetActionWalkSource()
+        {
+            var set = this;
+            for (int i = 0; set && i < 8; i++, set = set.fallbackMotionSet)
+                if (set.actionWalk.mask && set.actionWalk.steps is { Length: 8 }) return set;
+            return null;
+        }
+
         [Header("지상 이동 보폭과 접지")]
         [Tooltip("정면 이동 클립만 있으면 추격·배회 중 진행 방향으로 몸을 돌린다.")]
         public bool faceTravel;

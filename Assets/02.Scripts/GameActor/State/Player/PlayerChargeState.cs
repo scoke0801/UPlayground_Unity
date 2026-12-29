@@ -39,6 +39,61 @@ namespace UPlayGround.State
         private float _chargeRatio;
         private float _savedTime, _drawDuration;
         private bool _swift, _releaseChant, _ram;
+        private int _heardStage;
+        private ParticleSystem _focus;
+        private IParticleEffectService _focusPool;
+        private Transform _focusSocket;
+        private int _pulseFrame;
+
+        private void StartFocus()
+        {
+            var draw = _combat.DrawSettings;
+            if (draw == null || !draw.chargeFocus || !Services.TryGet(out _focusPool)) return;
+            _focus = _focusPool.RentParticles(draw.chargeFocus, 1);
+            if (!_focus) return;
+            if (!gameActor.TryGetSocket(draw.fullChargeVfxSocket, out _focusSocket))
+                gameActor.TryGetSocket(ActorSocketType.Center, out _focusSocket);
+            _pulseFrame = -1;
+            FollowFocus();
+            PulseFocus();
+        }
+
+        private void FollowFocus()
+        {
+            if (!_focus) return;
+            var draw = _combat.DrawSettings;
+            var root = gameActor.transform;
+            var origin = _focusSocket ? _focusSocket : root;
+            _focus.transform.SetPositionAndRotation(origin.position + root.TransformDirection(draw.fullChargeVfxOffset), root.rotation);
+            _focus.transform.localScale = draw.chargeFocus.transform.localScale * Mathf.Lerp(draw.initialFocusScale, 1f, _chargeRatio);
+        }
+
+        private void PulseFocus()
+        {
+            // 마지막 단과 완충이 같은 프레임에 들어와도 섬광은 한 번만 재생한다.
+            if (!_focus || _pulseFrame == Time.frameCount) return;
+            _pulseFrame = Time.frameCount;
+            _focus.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            _focus.Play(true);
+        }
+
+        private void StopFocus()
+        {
+            if (_focus) _focusPool.ReturnParticles(_focus, true);
+            _focus = null;
+            _focusSocket = null;
+            _focusPool = null;
+        }
+
+        private void PlayStageSound(int stage)
+        {
+            if (stage <= _heardStage) return;
+            _heardStage = stage;
+            if (stage > 0) PulseFocus();
+            var sounds = _combat.DrawSettings?.stageSounds;
+            if (sounds != null && stage < sounds.Length && !string.IsNullOrEmpty(sounds[stage]))
+                Svc.Sound?.PlaySfx(sounds[stage], gameActor.transform.position);
+        }
         private float _drawnAt = float.NegativeInfinity, _safeUntil;
         private int _waitingDraw = -1;
         public override bool GrantsInvincibility => _safeUntil > 0f && gameActor.ActorTime < _safeUntil;
@@ -48,6 +103,8 @@ namespace UPlayGround.State
             return draw != null && draw.CanWithstand(_armored, _isFired, type) ? draw.resistance : 0f;
         }
         private bool _armored;
+        private bool _rotating, _winded;
+        private float _recoverUntil;
         private bool  _isInLoop;      // InfiniteLoop 구간에 진입했는지
         private bool  _isFired;       // BreakInfiniteLoop 한 번만 호출되도록
         private bool  _releasedBeforeLoop; // 루프 진입 전에 이미 버튼을 뗐는지
@@ -65,6 +122,18 @@ namespace UPlayGround.State
 
         // 버티기로 오른 단계와 돌파 후 돌려받은 시간까지 실제 공격과 같은 기준으로 표시한다.
         internal float VisibleChargeTime => _isFired ? 0f : playerController.GetChargeHoldTime() + _savedTime;
+        internal float VisibleDrawRatio => _isFired ? 0 : _chargeRatio;
+        internal bool ShowingCharge => !_isFired;
+        internal bool UsesActionWalk => !_isFired && _combat?.DrawSettings is { drawWalkSpeed: > 0 };
+        internal float VisibleChantCells
+        {
+            get
+            {
+                var draw = _combat.DrawSettings;
+                float step = _swift ? draw.swiftCellSeconds : draw.cellSeconds;
+                return step > 0 ? _chargeTime / step : 0;
+            }
+        }
 
         /// <summary>
         /// 한 단계 이상 차징 완료 여부.
@@ -98,6 +167,9 @@ namespace UPlayGround.State
             _equipment          = playerActor.GetPlayerEquipment();
             _equipment?.SetMainWeaponDrawn(true);
             _chargeTime         = 0f;
+            _winded = false;
+            _recoverUntil = 0;
+            _rotating = playerActor.Techniques?.UsesRotation == true;
             _armored = false;
             _drawnAt = float.NegativeInfinity;
             _waitingDraw = -1;
@@ -111,6 +183,8 @@ namespace UPlayGround.State
                 // 상태 전환 프레임의 입력 사본에는 돌파 전부터 누른 시간이 남아 있을 수 있다.
                 _savedTime = playerActor.Techniques.ResumeLoad(_combat.DrawSettings.stanceSeconds);
             _swift = _combat.DrawSettings?.consumeCells == true && playerActor.Techniques?.StartChant() == true;
+            _heardStage = -1;
+            PlayStageSound(0);
             _releaseChant = _ram = false;
             _chargeRatio        = 0f;
             _isInLoop           = false;
@@ -129,6 +203,11 @@ namespace UPlayGround.State
                 return;
             }
 
+            if (_rotating && !playerActor.Techniques.BeginRotation(_combat.StanceAttack))
+            {
+                ExitToIdle();
+                return;
+            }
             var animState = gameActor.Animator.PlayMotion(
                 attackData, _combat.ChargeMotionKey, 0.15f);
             if (animState == null)
@@ -138,6 +217,7 @@ namespace UPlayGround.State
             }
 
             gameActor.Animator.OnMotionSetCompleted += OnAttackAnimEnd;
+            StartFocus();
 
             // 소프트 회전 타겟 등록
             _softRotationTarget = CameraManager.Instance.GetLockOnTarget();
@@ -145,8 +225,10 @@ namespace UPlayGround.State
 
         public override void OnExit(GameActorState toState)
         {
+            StopFocus();
             // 진입 시 끄지 않으므로 다시 켤 필요 없음.
 
+            if (_rotating) playerActor.Techniques?.EndRotation(toState?.StateId == ActorStateId.Attack);
             gameActor.Animator.OnMotionSetCompleted -= OnAttackAnimEnd;
 
             // 피격 등 강제 전환 시 남은 모든 InfiniteLoop 차단
@@ -154,7 +236,6 @@ namespace UPlayGround.State
 
             _combat.SetEnableCollision(false);
             _combat.ClearHitTargets();
-            ActorWeaponTrailController.StopAttackTrails(_equipment != null ? _equipment : playerActor);
 
             _softRotationTarget = null;
             playerActor.Techniques?.StopHaul();
@@ -166,9 +247,36 @@ namespace UPlayGround.State
 
         public override void UpdateState(float deltaTime)
         {
+            FollowFocus();
             // ── 취소: 데이터(chargeInterruptActions) + 캔슬 윈도우(콜리전 비활성)로 제어 ──
             // 차지 루프는 콜리전이 강제 비활성이라 윈도우가 열려 회피 캔슬이 유지되고,
             // 발동 스윙(콜리전 활성) 중에는 캔슬되지 않는다.
+            if (_rotating)
+            {
+                if (_recoverUntil > 0)
+                {
+                    if (gameActor.ActorTime >= _recoverUntil) ExitToIdle();
+                    return;
+                }
+                if (_isFired) return;
+                var spin = playerActor.Techniques;
+                if (spin == null || !spin.Rotating) { ExitToIdle(); return; }
+                _winded = spin.Breath <= 0;
+                if (!_winded && PlayerInterruptResolver.TryInterrupt(playerController, _combat.GetChargeInterruptActions())) return;
+                if (_winded || !playerController.IsChargeAttackHeld())
+                {
+                    if (!_winded && spin.RotationLevel == 0)
+                    {
+                        spin.EndRotation();
+                        if (!PlayerAttackState.TryEnter(playerController, PlayerInterruptAction.HeavyAttack)) ExitToIdle();
+                        return;
+                    }
+                    int stage = spin.EndRotation() - 1;
+                    _chargeRatio = stage * 0.5f;
+                    Release(stage, false);
+                }
+                return;
+            }
             if (_combat.IsCancelWindowOpen
                 && PlayerInterruptResolver.TryInterrupt(playerController, _combat.GetChargeInterruptActions()))
                 return;
@@ -200,6 +308,12 @@ namespace UPlayGround.State
                     }
                 }
                 float held = playerController.GetChargeHoldTime() + _savedTime;
+                if (!draw.consumeCells && draw.stageSounds is { Length: > 1 })
+                {
+                    int filled = 0;
+                    while (filled < draw.stageThresholds.Count && held >= draw.stageThresholds[filled]) filled++;
+                    PlayStageSound(filled);
+                }
                 if (draw.armorAfter > 0 && playerActor.Techniques != null &&
                     PlayerAttackState.TryKeepCharge(playerController, playerActor, draw.CompletedLoad(held)))
                     return;
@@ -225,6 +339,7 @@ namespace UPlayGround.State
                     float scale = playerActor.Techniques?.ChantScale ?? 1f;
                     float elapsed = _chargeTime += deltaTime / scale;
                     poured = draw.PouredCells(draw.stanceSeconds + elapsed, _swift, available);
+                    PlayStageSound(poured);
                     if (available > 0 && poured == 0) return;
                     isHeld = available > 0 && !_releaseChant &&
                         (poured < available || elapsed < step * available + draw.fullHoldSeconds);
@@ -349,6 +464,12 @@ namespace UPlayGround.State
 
         private void PlayFullChargeVfx()
         {
+            if (_focus)
+            {
+                FollowFocus();
+                PulseFocus();
+                return;
+            }
             var (key, socket, offset) = _combat.GetFullChargeVfxData();
             if (string.IsNullOrEmpty(key)) return;
 
@@ -402,6 +523,7 @@ namespace UPlayGround.State
 
         private bool Release(int index, bool exact)
         {
+            StopFocus();
             bool replacing = _isFired;
             _waitingDraw = -1;
             _isFired = true;
@@ -413,6 +535,12 @@ namespace UPlayGround.State
             {
                 ExitToIdle();
                 return false;
+            }
+            if (_winded)
+            {
+                float scale = _combat.DefenseController.Rules.rotation.weak;
+                attack.damage *= scale;
+                attack.damageMultiplier *= scale;
             }
             if (index == 0 && _drawDuration > 0)
             {
@@ -434,22 +562,19 @@ namespace UPlayGround.State
                 ExitToIdle();
                 return false;
             }
-            ActorWeaponTrailController.StartAttackTrails(_equipment != null ? _equipment : playerActor);
             return true;
         }
 
         private void FireChargeAttack()
         {
             if (_isFired) return;
+            StopFocus();
             _isFired = true;
 
             // 현재 InfiniteLoop 단계로 공격 데이터 확정
             int stageIndex = gameActor.Animator.InfiniteLoopStageIndex;
             var attackData = _combat.ExecuteChargeAttack(stageIndex, _chargeRatio);
             _combat.ClearHitTargets();
-            if (attackData != null)
-                ActorWeaponTrailController.StartAttackTrails(
-                    _equipment != null ? _equipment : playerActor);
 
             // 락온 없을 때: 발동 후 방향 보정을 위한 소프트 타겟 확보
             // → UpdateRotation의 _softRotationTarget 추적이 이어지도록
@@ -470,6 +595,11 @@ namespace UPlayGround.State
             if (!_isFired && _combat.DrawSettings?.stance != null) return;
             _combat.SetEnableCollision(false);
             _combat.ClearHitTargets();
+            if (_winded)
+            {
+                _recoverUntil = gameActor.ActorTime + _combat.DefenseController.Rules.rotation.tired;
+                return;
+            }
             ExitToIdle();
         }
 
@@ -484,6 +614,12 @@ namespace UPlayGround.State
 
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
+            if (_rotating && (!_isFired || _recoverUntil > 0))
+            {
+                currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(
+                    playerActor.Techniques?.SpinVelocity ?? Vector3.zero, currentVelocity, motor.CharacterUp);
+                return;
+            }
             if (_isFired && (_ram || _combat.DrawSettings?.consumeFervor == true))
             {
                 currentVelocity = ActorVelocityUtility.ReplacePlanarPreserveVertical(
@@ -514,6 +650,9 @@ namespace UPlayGround.State
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             if (_isFired && (_ram || _combat.DrawSettings?.consumeFervor == true)) return;
+            if (_rotating && !_isFired) return;
+            // 시위를 놓은 뒤 화살이 떠나기 전에 이동 방향으로 몸을 돌리지 않는다.
+            if (_combat.DrawSettings is { drawWalkSpeed: > 0 } && TryFaceAim(ref currentRotation, deltaTime)) return;
             Transform rotTarget = CameraManager.Instance.GetLockOnTarget() ?? _softRotationTarget;
 
             if (rotTarget != null)

@@ -19,7 +19,8 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - impactRole: 0
+      - impactRole: 1
+        contactFeedback: {fileID: 11400000, guid: 4d2db7aa30d0855458ce1f25e7a77c5a, type: 2}
         environment:
           kind: 0
           heatImpulse: 0

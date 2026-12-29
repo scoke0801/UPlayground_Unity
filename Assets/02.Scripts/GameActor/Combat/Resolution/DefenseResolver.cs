@@ -219,7 +219,7 @@ namespace UPlayGround.Combat
             in HitContext hit)
         {
             if (!query.IsGuarding
-                || hit.IsSpecialBreak
+                || hit.RequestType is HitRequestType.SpecialBreak or HitRequestType.CompanionLink
                 || !GuardArc.IsFacing(query.Forward, hit, query.Policy))
                 return DefenseResult.None;
 

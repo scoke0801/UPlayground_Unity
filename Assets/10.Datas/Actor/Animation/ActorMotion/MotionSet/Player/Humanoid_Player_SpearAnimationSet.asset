@@ -199,7 +199,7 @@ MonoBehaviour:
       Value: {fileID: 11400000, guid: 32ef501dcc174b10ae4a48464ce4fd3d, type: 2}
     - Key:
         value: Spear.FinalArt
-      Value: {fileID: 11400000, guid: 2f1fdb7f990f40e4a3b64a783a7d56e2, type: 2}
+      Value: {fileID: 11400000, guid: f8dc3e1b9b8c53348b21a8b19fb8d094, type: 2}
     - Key:
         value: Spear.Art.Blaze
       Value: {fileID: 11400000, guid: a393d5b5d8854074875b04baa7a039b7, type: 2}

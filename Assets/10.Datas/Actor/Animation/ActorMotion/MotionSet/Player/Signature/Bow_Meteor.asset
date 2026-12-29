@@ -82,6 +82,8 @@ MonoBehaviour:
       clipEndTime: 1.3
       playbackSpeed: 1.171736
       events:
+      - rid: 805018001
+      - rid: 805018000
       - rid: 2100002
       - rid: 1100002
       - rid: 100009
@@ -150,7 +152,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Loose
         audioClip: {fileID: 8300000, guid: 8ea16e9771b7fc64b8af329e98383df5, type: 3}
         volume: 0.52
         is3D: 1
@@ -172,11 +174,19 @@ MonoBehaviour:
         evaluationPhase: 0
         globalStartTimeOffset: 0
         technique: 12
-        aimSeconds: 2.6
+        holdUntilRelease: 1
+        aimSeconds: 0
+        aimHeight: 1.45
+        markerLift: 0.105
+        wallGap: 0.25
+        fallHeight: 7.8
+        showerColor: {r: 0.32, g: 1, b: 0.84, a: 1}
+        trackingColor: {r: 1, g: 0.69, b: 0.23, a: 1}
         aimSpeed: 11
         deadZone: 0.2
         followRate: 8
-        markerKey: Staff_Seed
+        markerKey: Volley_Aim
+        showerKey: Volley_Rain
         firstPhase: 0
         delay: 0.85
         arrows: 26
@@ -208,3 +218,35 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.13
+        endTime: 0.14
+        poolCapacity: 8
+        particlePrefab: {fileID: 6591554723295964838, guid: d739c46cd4460c14daa633a355571fb5, type: 3}
+        scale: 0.38
+        spawnPointName:
+        offset: {x: 0, y: 1, z: 0.65}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.341374
+        endTime: 0.35137
+        particlePrefab: {fileID: 5995568835922221178, guid: 450925d5bd5a65d468bd8d901fc65d35, type: 3}
+        poolCapacity: 8
+        scale: 0.84
+        spawnPointName:
+        offset: {x: 0.02, y: 1.5, z: 0.41}
+        rotationOffset: {x: -72, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5

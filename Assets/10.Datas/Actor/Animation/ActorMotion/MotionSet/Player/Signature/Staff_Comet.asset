@@ -100,6 +100,8 @@ MonoBehaviour:
       clipEndTime: 1.8
       playbackSpeed: 1.10156
       events:
+      - rid: 805018001
+      - rid: 805018000
       - rid: 2100002
       - rid: 1100002
       - rid: 100009
@@ -168,7 +170,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Bolt
         audioClip: {fileID: 8300000, guid: f91933e689ccf6048a0d02ba2299d8b9, type: 3}
         volume: 0.52
         is3D: 1
@@ -190,6 +192,9 @@ MonoBehaviour:
         evaluationPhase: 0
         globalStartTimeOffset: 0
         technique: 12
+        fallingVisual: {fileID: 3557391596959724123, guid: ca7f05c93abd02b4e9ecadba0d862581, type: 3}
+        fallHeight: 9
+        visualScale: 1.25
         aimSeconds: 3
         aimSpeed: 11
         deadZone: 0.2
@@ -220,3 +225,35 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.16
+        endTime: 0.17
+        poolCapacity: 8
+        particlePrefab: {fileID: 2025368558992422351, guid: be65cc69a9c299343bc59aff09844c3f, type: 3}
+        scale: 0.5
+        spawnPointName:
+        offset: {x: 0, y: 1.65, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.57
+        endTime: 0.58
+        poolCapacity: 8
+        particlePrefab: {fileID: 8952128315352876973, guid: 1cee0545428efb3458938bfd03c17da9, type: 3}
+        scale: 0.8
+        spawnPointName:
+        offset: {x: 0, y: 0.08, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5

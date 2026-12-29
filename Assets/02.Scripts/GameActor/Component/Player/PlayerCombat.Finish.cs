@@ -102,7 +102,7 @@ namespace UPlayGround.Components
 
         internal LayerMask BreakObstacleMask => _attackAssistObstacleLayers;
 
-        internal bool IsRemote(MonsterActor enemy)
+        public bool IsRemote(MonsterActor enemy)
         {
             Vector3 delta = enemy.transform.position - transform.position;
             delta.y = 0;
@@ -117,7 +117,7 @@ namespace UPlayGround.Components
             Vector3 delta = enemy.transform.position - transform.position;
             Vector3 flat = new Vector3(delta.x, 0, delta.z);
             if (flat.sqrMagnitude <= .001f) return false;
-            bool linked = enemy.BreakGauge.LinkPartner != null;
+            bool linked = enemy.BreakGauge.HasLink;
             if (!IsRemote(enemy) && !linked)
                 return Vector3.Angle(transform.forward, flat) <= (_specialBreakAttackData != null
                     ? _specialBreakAttackData.searchAngle : _specialBreakAttackSearchAngle);

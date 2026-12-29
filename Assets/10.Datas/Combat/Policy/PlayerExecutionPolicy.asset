@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: PlayerExecutionPolicy
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.PlayerExecutionPolicySO
   weaponHitPadding: 0.35
+  dualBlade:
+    height: 0.93
+    reach: 1.28
+    radius: 0.63
+    halfAngle: 78
+    followSeconds: 0.54
+    turnDegreesPerSecond: 320
+    obstacles:
+      serializedVersion: 2
+      m_Bits: 521
   searchRange: 2
   searchAngle: 90
   normalHealthRate: 0.3
@@ -142,8 +152,8 @@ MonoBehaviour:
     hapticDuration: 0.083
     timeScale: 0.015
     pulse: 0
-    punch: 0.18
-    punchDuration: 0.18
+    punch: 0.225
+    punchDuration: 0.15
     shake: 3
     sound: Combat_Hit_Heavy
   exposure:

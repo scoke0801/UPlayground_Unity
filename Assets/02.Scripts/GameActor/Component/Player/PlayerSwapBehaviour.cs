@@ -286,8 +286,6 @@ namespace UPlayGround.Components
         {
             if (sourceModel == null) return;
 
-            ActorWeaponTrailController.SuppressAttackTrails(sourceModel.transform);
-
             var animator = sourceModel.GetComponentInChildren<ActorAnimator>(includeInactive: true);
             animator?.StopMotionSet();
         }
@@ -314,6 +312,9 @@ namespace UPlayGround.Components
                 Debug.LogWarning($"[ResidualAttack] Spawn skipped: actor/model missing. actor={_playerActor != null}, sourceModel={sourceModel != null}");
                 return;
             }
+
+            // 조준 중 교대하면 원래 공격은 취소된다. 잔상이 혼자 발사 동작을 이어가지 않게 한다.
+            if (_playerActor.Techniques?.ChoosingSpot == true) return;
 
             var combat = _playerActor.GetCombat();
             if (combat == null || !combat.TryCreateResidualAttackSnapshot(sourceModel, out var snapshot))

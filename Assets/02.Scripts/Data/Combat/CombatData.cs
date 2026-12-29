@@ -147,6 +147,7 @@ namespace UPlayGround.Data
         [Min(0)] public int fervor, momentum;
         public bool thrust, wound;
         public bool shieldShove, shieldLift;
+        public bool pinBlade;
         [Tooltip("이 타격에 지정된 상승 속도로 띄우기를 요청한다. 적 등급별 면역은 그대로 적용한다.")]
         public bool launch;
         [Tooltip("정면 공격을 받아낸 뒤 원래 공격자에게만 적용하는 방패 올려치기")]
@@ -175,6 +176,7 @@ namespace UPlayGround.Data
     {
         public WeaponImpact weaponHit;
         public PlayerImpactRole impactRole;
+        public ContactFeedbackSO contactFeedback;
         public UPlayGround.Data.ReactiveEnvironment.EnvironmentHitPayload environment;
         [Tooltip("이 명중이 불 부여 열량을 수신합니다. 기본값은 기존 데이터의 열 입력을 바꾸지 않습니다.")]
         public bool receivesImbuedHeat;

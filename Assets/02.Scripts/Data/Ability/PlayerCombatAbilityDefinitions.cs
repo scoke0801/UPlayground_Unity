@@ -44,6 +44,8 @@ namespace UPlayGround.Data.Ability
     public sealed class PlayerChargeAbilitySettings
     {
         public GameplayAbilitySO stance;
+        [Tooltip("준비 진입과 실제로 채운 각 단의 효과음. 빈 칸은 건너뛴다.")]
+        public string[] stageSounds;
         [Tooltip("약공격을 모은 탄으로 바꾸는 최소 시간과 자동 발사까지의 총 시간")]
         [Min(0)] public float lightHoldSeconds, lightFullSeconds;
         public bool consumeCells, consumeShield, consumeFervor;
@@ -117,6 +119,9 @@ namespace UPlayGround.Data.Ability
         public float DrawProgress(float heldSeconds) => Mathf.InverseLerp(stanceSeconds, readySeconds, heldSeconds);
         public PlayerInterruptAction interruptActions = PlayerInterruptAction.Dodge;
         public string fullChargeVfxKey;
+        [Tooltip("모으는 동안 소켓을 따르고 단계마다 다시 점등하는 풀 전용 효과")]
+        public GameObject chargeFocus;
+        [Range(0f, 1f)] public float initialFocusScale = .45f;
         public ActorSocketType fullChargeVfxSocket = ActorSocketType.Center;
         public Vector3 fullChargeVfxOffset;
     }

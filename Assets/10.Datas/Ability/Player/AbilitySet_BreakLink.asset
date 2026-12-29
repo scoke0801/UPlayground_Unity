@@ -1,0 +1,3142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-8678234927173442343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_GreatSword_Light_00
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.GreatSword.Light.00
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: 271476544797154972}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &-8413231383725378653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_Staff_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.Staff.Move.Light0
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: 3004748079620488728}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &-7515727278010894285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_GreatSword_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.GreatSword.Move.Light0
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: -37867943776253226}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &-7375909440330691707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_Bow_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: Bow.Move.Light0
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &-6076718019894570224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_SwordShield_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.SwordShield.Move.Light0
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: 3747628879160003427}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &-5754327582368764739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_Staff_Light_00
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.Staff.Light.00
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: 3847079337486515113}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &-4406605194855109505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_Bow_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.Bow.Move.Light0
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: -7375909440330691707}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &-2930937279347409208
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_DoubleAxe_Light_00
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.DoubleAxe.Light.00
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: 968422714995184242}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &-2841212287978184171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_Spear_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: Spear.Move.Light0
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &-1341631490495668766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_Whip_Light_00
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: Whip.Light.00
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &-1141024060970604468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_DualBlade_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.DualBlade.Move.Light0
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: 6555720816460364269}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &-37867943776253226
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_GreatSword_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: GreatSword.Move.Light0
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
+  m_Name: AbilitySet_BreakLink
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.AbilitySetSO
+  tagTriggerMigrationVersion: 0
+  editorMemo: 
+  baseSet: {fileID: 0}
+  abilityOverrides: []
+  playerSlots: []
+  skillPool: []
+  additionalAbilities:
+  - {fileID: 5939348697059220867}
+  - {fileID: -8413231383725378653}
+  - {fileID: 5084188849275578372}
+  - {fileID: -4406605194855109505}
+  - {fileID: -6076718019894570224}
+  - {fileID: -5754327582368764739}
+  - {fileID: -2930937279347409208}
+  - {fileID: 914479137507227194}
+  - {fileID: -7515727278010894285}
+  - {fileID: -8678234927173442343}
+  - {fileID: -1141024060970604468}
+  combatBindings: []
+  overrideCharge: 0
+  charge:
+    stance: {fileID: 0}
+    stageSounds: []
+    lightHoldSeconds: 0
+    lightFullSeconds: 0
+    consumeCells: 0
+    consumeShield: 0
+    consumeFervor: 0
+    damagePerBlade: 0
+    beatReward: 0
+    beatEarly: 0
+    beatLate: 0
+    beatDamage: 0
+    beatBreak: 0
+    finishPerStep: 0
+    finishCap: 0
+    cellSeconds: 0
+    swiftCellSeconds: 0
+    fullHoldSeconds: 0
+    flashEarly: 0
+    flashLate: 0
+    flashDamage: 1
+    flashBreak: 1
+    armorAfter: 0
+    resistance: 0
+    riposteWindow: 0
+    riposteSafe: 0
+    riposteRange: 0
+    stages: []
+    stageThresholds: []
+    stanceSeconds: 0
+    readySeconds: 0
+    readyDamageMultiplier: 1
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
+    interruptActions: 1
+    fullChargeVfxKey: 
+    fullChargeVfxSocket: 3
+    fullChargeVfxOffset: {x: 0, y: 0, z: 0}
+  overrideComboRoutes: 0
+  appendComboRoutes: 0
+  reserveJumpFinisher: 0
+  counterBladeEnergy: 0
+  bladeGlow: {r: 0, g: 0, b: 0, a: 0}
+  bladeGlowRange: 0
+  bladeGlowIntensity: 0
+  evadeBladeEnergy: 0
+  comboRoutes: []
+  overrideComboLinkWindow: 0
+  comboLinkWindow: 1
+--- !u!114 &271476544797154972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_GreatSword_Light_00
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: GreatSword.Light.00
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &914479137507227194
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_Whip_Light_00
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.Whip.Light.00
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: -1341631490495668766}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &968422714995184242
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_DoubleAxe_Light_00
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: DoubleAxe.Light.00
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &3004748079620488728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_Staff_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: Staff.Move.Light0
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &3747628879160003427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_SwordShield_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: SwordShield.Move.Light0
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &3847079337486515113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_Staff_Light_00
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: Staff.Light.00
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &5084188849275578372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_Spear_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.Spear.Move.Light0
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: -2841212287978184171}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &5939348697059220867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d64342321cb2f954fa7cc1b04c2e0c22, type: 3}
+  m_Name: GA_BreakLink_Katana_Light_00
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Ability.GameplayAbilitySO
+  abilityId: Player.BreakLink.Katana.Light.00
+  executionMode: 0
+  editorMemo: 
+  presentation:
+    displayName: "\uC0C8 Ability"
+    battleLine: 
+    description: 
+    nameLocalizationKey: 
+    descriptionLocalizationKey: 
+    icon: {fileID: 0}
+    hudColor: {r: 0.29, g: 0.62, b: 1, a: 1}
+    category: 0
+    ownerType: 0
+  abilityTagIds: []
+  triggers: []
+  cancelAbilitiesWithTag: []
+  blockAbilitiesWithTag: []
+  activation:
+    requiredTagIds: []
+    blockedTagIds: []
+    executionGrantedTagIds: []
+    ownerTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    sourceTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    targetTagRequirement:
+      requireAll: []
+      requireAny: []
+      blockAny: []
+      matchMode: 0
+      expression:
+        rid: -2
+    groundCondition: 0
+    targetPolicy: 0
+    targetRelation: 2
+    minDistance: 0
+    maxDistance: 0
+  targeting:
+    mode: 0
+    indicatorRadius: 0
+    maximumAimDistance: 0
+    clampToGround: 1
+  cost:
+    resourceType: 0
+    policy: 0
+    value: 0
+  cooldown:
+    durationSeconds: 0
+    cooldownGroupId: 
+    scope: 0
+    maxCharges: 1
+    globalLockSeconds: 0
+  concurrency: 2
+  taskGraph: {fileID: 11400000, guid: f95abf4303655e8449d40cb7d0bd2d16, type: 2}
+  variants:
+  - variantId: Default
+    priority: 0
+    damagePerBladeEnergy: 0
+    condition:
+      groundCondition: 0
+      minResource: 0
+      requiresFullResource: 0
+      requiredTagIds: []
+      blockedTagIds: []
+      ownerTagRequirement:
+        requireAll: []
+        requireAny: []
+        blockAny: []
+        matchMode: 0
+        expression:
+          rid: -2
+    executionPayload: {fileID: 7231661280727963347}
+    targetEffects: []
+    ownerEffects: []
+  commitEffects: []
+  endEffects: []
+  persistence:
+    swapPolicy: 0
+    saveCooldown: 1
+    backgroundMaxDurationSeconds: 0
+  balance:
+    expectedDamage: 0
+    expectedDuration: 0
+    roleTags: []
+    designerNotes: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+--- !u!114 &6555720816460364269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_DualBlade_Move_Light0
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: DualBlade.Move.Light0
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []
+--- !u!114 &7231661280727963347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc122760e7d9486c8a8104b1850c177d, type: 3}
+  m_Name: Payload_GA_BreakLink_Katana_Light_00
+  m_EditorClassIdentifier: UPlayGround.Ability.UPlayGround::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO
+  attackInfo:
+    motionKey:
+      value: Katana.Light.00
+    isMotionContentPending: 0
+    baseInfo:
+      attackType: 0
+      hitPhases:
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        impactRole: 0
+        contactFeedback: {fileID: 0}
+        environment:
+          kind: 0
+          heatImpulse: 0
+          waterImpulse: 0
+        receivesImbuedHeat: 0
+        imbuedHeatWeight: 0
+        damage: 18
+        poiseDamage: 0
+        breakDamage: 0
+        projectileDefinition: {fileID: 0}
+        reactionType: 0
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: Default
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 0
+        airborneForce: 0
+        knockBackForce: 0
+        knockBackDrag: 20
+        airborneSlamSpeed: 0
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName: 
+        guaranteedReaction: 0
+        reactionProfile:
+          motionResponse: {fileID: 0}
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 0
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0
+            rootMotionScore: 0
+            bodyRotationScore: 0
+            attackWeightScore: 0
+            impactScore: 0
+            activeStart: 0
+            activeEnd: 0
+            activeDuration: 0
+            startupDuration: 0
+            recoveryDuration: 0
+          autoData:
+            impactTime: 0
+            hitStopDuration: 0
+            hasExplicitHitStop: 0
+            hitStopScale: 0.1
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            trailIntensity: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+          useManualOverride: 0
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 0
+            hitStopDuration: 0
+            hitStopScale: 0.1
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+    interruptActions: 0
+    moveCancelDelayAfterLastHit: 0
+    aiSelectable: 0
+    skillType: 1
+    attackCategory: 0
+    aiRoles: 0
+    requiredLevel: 1
+    selectionWeight: 10
+    useTelegraph: 0
+    telegraphShape: 0
+    telegraphRadiusScale: 1
+    telegraphFXKey: 
+    useMotionEventTelegraph: 0
+    telegraphAnchorType: 0
+    useTelegraphPositionForHit: 0
+    telegraphImpactFXKey: 
+    interruptibleByBreak: 0
+    interruptGaugeRatio: 0.5
+    interruptStunSeconds: 4
+    channelCompleteHealRatio: 0
+    useDangerRing: 0
+    dangerRingDuration: 0
+    dangerRingPrefabKey: 
+    defenseType: 0
+    parryableAtAnyGrade: 0
+    isAerialSkill: 0
+    isDiveAttack: 0
+    diveDescentSpeed: 15
+    diveDelay: 0
+    aerialSkillWeight: 1
+    aerialMovement:
+      minimumEntryUpwardSpeed: 0
+      startupGravityScale: 1
+      startupDuration: 0.1
+      apexGravityScale: 1
+      apexVelocityThreshold: 0
+      maximumApexDuration: 0
+      recoveryGravityScale: 1
+      terminalFallSpeed: 0
+      horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
+    conditionGroup:
+      conditionOperator: 0
+      conditions: []

@@ -126,6 +126,11 @@ namespace UPlayGround
                 return;
             }
 
+            if (Linking)
+            {
+                TickLink(delta);
+                return;
+            }
             bool holding = IsHoldingForLeader;
             if (holding)
             {
@@ -133,7 +138,6 @@ namespace UPlayGround
                 // 연출이 시간을 멈춰도 열린 판정이 남지 않도록 delta 검사보다 먼저 처리한다.
                 StopAttack();
                 ResetAttackChain();
-                _breakTarget = null;
                 _returning = false;
                 _guardTarget = null;
                 _hasOrder = false;
@@ -170,7 +174,7 @@ namespace UPlayGround
             if (_attacking || _down || Time.time < _riseUntil)
             {
                 ResetFollow();
-                if (_attacking && !_down && _releaseIndex < 0) AdjustAttackPosition(index, delta);
+                if (_attacking && !_down && (_releaseIndex < 0 || Techniques?.Rotating == true)) AdjustAttackPosition(index, delta);
                 return;
             }
             if (holding)

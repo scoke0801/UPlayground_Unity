@@ -91,6 +91,9 @@ MonoBehaviour:
       clipEndTime: 1.12
       playbackSpeed: 1.304771
       events:
+      - rid: 805018002
+      - rid: 805018001
+      - rid: 805018000
       - rid: 2100002
       - rid: 1100002
       - rid: 100001
@@ -195,3 +198,49 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.12
+        endTime: 0.13
+        particlePrefab: {fileID: 3130006927776649156, guid: 8eff906297c39ba439261c5b312dc170, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.88
+        poolCapacity: 6
+        offset: {x: -0.14, y: 1.09, z: 0.82}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.41
+        endTime: 0.42
+        particlePrefab: {fileID: 3130006927776649156, guid: 8eff906297c39ba439261c5b312dc170, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.88
+        poolCapacity: 6
+        offset: {x: -0.14, y: 1.09, z: 0.82}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.41
+        endTime: 0.42
+        poolCapacity: 8
+        particlePrefab: {fileID: 2819475299983536405, guid: b0cbe789a5de0b843896533d24919707, type: 3}
+        scale: 0.46
+        spawnPointName:
+        offset: {x: 0, y: 0.08, z: 1}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5

@@ -25,20 +25,44 @@ namespace UPlayGround.Components
         private bool _hasBrokenOnce;
         private ulong _exposureSequence;
         private ulong _companionResponseSequence;
+        private float _linkPause;
+        public bool CanCallCompanion => IsExposed && !ExposureLocked && ExposureSequence != _companionResponseSequence;
+        public bool HasLink { get; private set; }
+        public CharacterActorType BreakerType { get; private set; }
+        public bool LinkBonusAvailable { get; private set; }
+        public float LinkDamageScale => LinkBonusAvailable && LinkPartner ? 1f + LinkPartner.LinkBonus : 1f;
+        public bool LinkPaused => _linkPause > 0f;
 
-        /// <summary>한 노출마다 파티 응답을 최대 한 명에게만 배정한다. 펫의 구독과는 독립적이다.</summary>
-        public bool TryClaimCompanionResponse(ulong sequence)
+        public CompanionActor LinkPartner { get; private set; }
+        /// <summary>유효 피해가 확정된 뒤에만 첫 타격 보상을 소모한다.</summary>
+        public void ConsumeLinkBonus(ulong sequence)
         {
-            if (!IsExposed || sequence != ExposureSequence || sequence == _companionResponseSequence) return false;
+            if (sequence == ExposureSequence) LinkBonusAvailable = false;
+        }
+
+        /// <summary>마무리 잠금과 별개로 한 노출에 한 번만 시간을 보류한다.</summary>
+        public bool TryBeginLink(ulong sequence, float seconds)
+        {
+            if (!CanCallCompanion || sequence != ExposureSequence) return false;
             _companionResponseSequence = sequence;
+            _linkPause = Mathf.Max(0f, seconds);
             return true;
         }
 
-        public CompanionActor LinkPartner { get; private set; }
-        public void CompleteLink(ulong sequence)
+        public void EndLink(ulong sequence)
         {
-            if (sequence == _exposureSequence) LinkPartner = null;
+            if (sequence == ExposureSequence) _linkPause = 0f;
         }
+
+        private void ClearLink()
+        {
+            LinkPartner = null;
+            BreakerType = CharacterActorType.None;
+            HasLink = LinkBonusAvailable = false;
+            _linkPause = 0f;
+        }
+
+        private void OnDisable() => _linkPause = 0f;
 
         public float ExposureRemaining => _isExposed && _data != null
             ? Mathf.Clamp01(_exposedTimer / Mathf.Max(.1f, _data.exposedDuration)) : 0f;
@@ -122,9 +146,16 @@ namespace UPlayGround.Components
                 }
             }
 
-            if (!_isExposed) return;
+            TickExposure(deltaTime);
+        }
 
-            if (!ExposureLocked) _exposedTimer -= deltaTime;
+        /// <summary>정지 한도를 넘긴 프레임에서는 초과분만 차감한다.</summary>
+        public void TickExposure(float deltaTime)
+        {
+            if (!_isExposed) return;
+            float paused = Mathf.Min(deltaTime, _linkPause);
+            _linkPause -= paused;
+            if (!ExposureLocked) _exposedTimer -= deltaTime - paused;
             UpdateUiAsTimer();
 
             if (_exposedTimer <= 0f)
@@ -222,10 +253,14 @@ namespace UPlayGround.Components
             _hasBrokenOnce = true;
             _currentGauge = 0f;
             _exposedTimer = Mathf.Max(0.1f, _data.exposedDuration);
+            LinkPartner = source as CompanionActor;
+            HasLink = LinkBonusAvailable = LinkPartner != null;
+            BreakerType = HasLink ? LinkPartner.CharacterType : CharacterActorType.None;
+            ulong sequence = ++_exposureSequence;
             RefreshUi();
             OnBreakExposed?.Invoke(this);
-            LinkPartner = source as CompanionActor;
-            MonsterBreakSignals.Publish(_owner, source, ++_exposureSequence);
+            if (IsExposed && sequence == ExposureSequence)
+                MonsterBreakSignals.Publish(_owner, source, sequence);
         }
 
         public void RecoverFromExpose(bool consumed)
@@ -234,7 +269,7 @@ namespace UPlayGround.Components
 
             ExposureLocked = false;
             _isExposed = false;
-            LinkPartner = null;
+            ClearLink();
             float ratio = consumed
                 ? _data.resetGaugeRatioOnSpecialAttack
                 : _data.resetGaugeRatioOnExpire;
@@ -265,7 +300,7 @@ namespace UPlayGround.Components
             _currentGauge = Mathf.Clamp(value, 0f, MaxGauge);
             ExposureLocked = false;
             _isExposed = false;
-            LinkPartner = null;
+            ClearLink();
             _exposedTimer = 0f;
             _repeatCooldownTimer = 0f;
             RefreshUi();

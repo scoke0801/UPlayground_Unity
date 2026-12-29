@@ -74,8 +74,11 @@ MonoBehaviour:
       playbackSpeed: 1.067961
       events:
       - rid: 100001
+      - rid: 819030001
       - rid: 100002
+      - rid: 819030002
       - rid: 100003
+      - rid: 819030003
       - rid: 100004
     internalBlendDuration: 0.1
     baseLayerIndex: 0
@@ -114,6 +117,10 @@ MonoBehaviour:
         useSpawnRotation: 1
         hitPhaseIndex: 0
         damage: 10
+        trailMaterial: {fileID: 2100000, guid: 9049536e0d424927aa4b398d995ff03c, type: 2}
+        trailTint: {r: 0.35, g: 1, b: 1, a: 1}
+        trailSeconds: 0.17
+        trailWidth: 0.2368
         barrelBlendTime: 0
         targetMode: 0
         targetOffset: {x: 0, y: 0, z: 0}
@@ -158,6 +165,10 @@ MonoBehaviour:
         useSpawnRotation: 1
         hitPhaseIndex: 1
         damage: 10
+        trailMaterial: {fileID: 2100000, guid: 9049536e0d424927aa4b398d995ff03c, type: 2}
+        trailTint: {r: 0.35, g: 1, b: 1, a: 1}
+        trailSeconds: 0.17
+        trailWidth: 0.2368
         barrelBlendTime: 0
         targetMode: 0
         targetOffset: {x: 0, y: 0, z: 0}
@@ -202,6 +213,10 @@ MonoBehaviour:
         useSpawnRotation: 1
         hitPhaseIndex: 2
         damage: 10
+        trailMaterial: {fileID: 2100000, guid: 9049536e0d424927aa4b398d995ff03c, type: 2}
+        trailTint: {r: 0.35, g: 1, b: 1, a: 1}
+        trailSeconds: 0.17
+        trailWidth: 0.2368
         barrelBlendTime: 0
         targetMode: 0
         targetOffset: {x: 0, y: 0, z: 0}
@@ -236,3 +251,48 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.1123638
+        endTime: 0.1223638
+        particlePrefab: {fileID: 7768005465346152288, guid: ebbe5ba87260bce488779b30cde80950, type: 3}
+        replacesWeaponTrail: 1
+        scale: 1.84
+        poolCapacity: 6
+        offset: {x: 0.09, y: 1.29, z: 0.83}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.3277275
+        endTime: 0.3377275
+        particlePrefab: {fileID: 7768005465346152288, guid: ebbe5ba87260bce488779b30cde80950, type: 3}
+        replacesWeaponTrail: 1
+        scale: 1.84
+        poolCapacity: 6
+        offset: {x: 0.09, y: 1.29, z: 0.83}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030003
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.5150001
+        endTime: 0.5250001
+        particlePrefab: {fileID: 7768005465346152288, guid: ebbe5ba87260bce488779b30cde80950, type: 3}
+        replacesWeaponTrail: 1
+        scale: 1.84
+        poolCapacity: 6
+        offset: {x: 0.09, y: 1.29, z: 0.83}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

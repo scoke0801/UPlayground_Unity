@@ -130,7 +130,9 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - weaponHit:
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: ffbae3bc5cdbaf64e908421d7064af17, type: 2}
+        weaponHit:
           pierce: 1
         environment:
           kind: 0
@@ -141,7 +143,7 @@ MonoBehaviour:
         damage: 583.8
         poiseDamage: 69.5
         breakDamage: 25
-        projectileDefinition: {fileID: 11400000, guid: 21a459a3f1544f68bc04574a477d0860, type: 2}
+        projectileDefinition: {fileID: 11400000, guid: ec2aa8ef6cb76f448b768ed26cacd859, type: 2}
         reactionType: 1
         reactionDuration: 0
         forceReaction: 0

@@ -109,6 +109,8 @@ MonoBehaviour:
       clipEndTime: 1.95
       playbackSpeed: 0.903336
       events:
+      - rid: 805018001
+      - rid: 805018000
       - rid: 3100002
       - rid: 2100002
       - rid: 1100002
@@ -157,7 +159,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -256,3 +258,35 @@ MonoBehaviour:
         invulnerable: 1
         frameLanding: 1
         burstKey: Signature_Spear_Impact
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.19
+        endTime: 0.2
+        poolCapacity: 8
+        particlePrefab: {fileID: 5995568835922221178, guid: 450925d5bd5a65d468bd8d901fc65d35, type: 3}
+        scale: 0.95
+        spawnPointName:
+        offset: {x: 0, y: 0.1, z: 0}
+        rotationOffset: {x: -90, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.93
+        endTime: 0.94
+        poolCapacity: 8
+        particlePrefab: {fileID: 2739199243969283750, guid: 2e8bdd14138213d4ea1119ac8463af23, type: 3}
+        scale: 0.82
+        spawnPointName:
+        offset: {x: 0, y: 0.08, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5

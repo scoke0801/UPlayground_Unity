@@ -68,6 +68,11 @@ namespace UPlayGround.Data
     {
         [Header("소유 캐릭터")]
         public CharacterActorType ownerType = CharacterActorType.None;
+        [Tooltip("원래 전투 장소에서 같은 모션과 카메라를 사용하는 추가 시전자")]
+        public CharacterActorType[] fieldCasters;
+        public bool UseStage(CharacterActorType type) => type == ownerType;
+        public bool AllowsCaster(CharacterActorType type) => type == ownerType ||
+            (fieldCasters != null && System.Array.IndexOf(fieldCasters, type) >= 0);
 
         [Header("1단계: 에디터 미리보기")]
         [Tooltip("궁극기 에디터 미리보기용 MotionSet입니다. 실제 인게임 Motion은 Ability Payload의 Motion Key로 해석합니다.")]

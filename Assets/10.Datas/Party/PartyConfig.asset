@@ -19,7 +19,20 @@ MonoBehaviour:
     crisisReviveThreshold: 0.35
     fallbackDelay: 0.15
   companions:
-    breakResponseRange: 5
+    breakLinkSet: {fileID: 11400000, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
+    linkRange: 12
+    linkPauseSeconds: 1.5
+    linkSpeed: 17
+    linkReach: 1.35
+    linkDashMinSeconds: 0.32
+    linkShotSpeed: 30
+    linkDashFx: {fileID: 3217887555034740141, guid: 61db3681e6763af498e28606a06eb901, type: 3}
+    linkShotFx: {fileID: 3264004541161663933, guid: 21725b061ab8aba4bbd8b426f19eebda, type: 3}
+    linkLaunchFx: {fileID: 4143582346293680535, guid: a0b62779655b16342bac884c7a4b13aa, type: 3}
+    linkImpactFx: {fileID: 1622902358606327277, guid: 46645f4778394c94c8e064d3e3adafb5, type: 3}
+    linkFxCapacity: 4
+    linkStrikeDelay: 0.22
+    linkRecovery: 0.32
     linkBonus: 0.6
     chainWindowSeconds: 1.25
     chainTimeScale: 0.15
@@ -55,8 +68,6 @@ MonoBehaviour:
     finaleCameraMinAngle: 25
     targetRetention: 3
     sheatheDelay: 0.65
-    breakResponseSeconds: 1.1
-    breakFlankAngle: 68
     behaviorTree: {fileID: 11400000, guid: dce219b3bdd63ee458ea7327dfe3034f, type: 2}
     radius: 15
     reach: 1.9

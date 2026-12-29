@@ -32,7 +32,22 @@ namespace UPlayGround.Data.Party
         [System.Serializable]
         public sealed class CompanionSettings
         {
-            [Min(0)] public float breakResponseRange;
+            [Header("브레이크 연계")]
+            public AbilitySetSO breakLinkSet;
+            [Min(0)] public float linkRange;
+            [Min(0)] public float linkPauseSeconds;
+            [Min(.01f)] public float linkSpeed;
+            [Min(.01f)] public float linkReach;
+            [Min(.01f)] public float linkDashMinSeconds;
+            [Min(.01f)] public float linkShotSpeed;
+            public GameObject linkDashFx, linkShotFx, linkLaunchFx, linkImpactFx;
+            [Min(1)] public int linkFxCapacity;
+
+            /// <summary>짧은 거리에서도 대시 자세와 이동이 보이도록 진입 시간을 확보한다.</summary>
+            public float LinkDashDuration(float distance) => distance <= linkReach ? 0f :
+                Mathf.Max(linkDashMinSeconds, (distance - linkReach) / Mathf.Max(.01f, linkSpeed));
+            [Min(.01f)] public float linkStrikeDelay;
+            [Min(.01f)] public float linkRecovery;
             [Min(0)] public float linkBonus;
             [Min(0.01f)] public float chainWindowSeconds;
             [Range(.001f, 1f)] public float chainTimeScale;
@@ -96,8 +111,6 @@ namespace UPlayGround.Data.Party
             [Range(0, 180)] public float finaleCameraMinAngle;
             [Min(0)] public float targetRetention;
             [Min(0)] public float sheatheDelay;
-            [Min(0)] public float breakResponseSeconds;
-            [Range(0, 180)] public float breakFlankAngle;
             public ScriptableObject behaviorTree;
             [Min(0)] public float radius;
             [Min(0)] public float reach;

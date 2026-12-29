@@ -110,7 +110,9 @@ MonoBehaviour:
       playbackSpeed: 1.119313
       events:
       - rid: 100001
+      - rid: 819030001
       - rid: 100002
+      - rid: 819030002
       - rid: 100003
       - rid: 100004
       - rid: 100005
@@ -257,7 +259,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: Katana_Attack_Heavy
+        soundKey: Contact_Sweep
         audioClip: {fileID: 0}
         volume: 0.85
         is3D: 1
@@ -278,7 +280,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: Katana_Attack_Heavy
+        soundKey: Contact_Sweep
         audioClip: {fileID: 0}
         volume: 0.85
         is3D: 1
@@ -317,3 +319,33 @@ MonoBehaviour:
         evaluationPhase: 0
         globalStartTimeOffset: 0
         maskOverride: 9
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.1615493
+        endTime: 0.1715493
+        particlePrefab: {fileID: 3370193376849807091, guid: 00cf27f979eb2cd4c8ba69b403f5e4d2, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.73
+        poolCapacity: 6
+        offset: {x: 0, y: 1.08, z: 0.21}
+        rotationOffset: {x: -76, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.5903842
+        endTime: 0.6003842
+        particlePrefab: {fileID: 3370193376849807091, guid: 00cf27f979eb2cd4c8ba69b403f5e4d2, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.73
+        poolCapacity: 6
+        offset: {x: 0, y: 1.08, z: 0.21}
+        rotationOffset: {x: -76, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

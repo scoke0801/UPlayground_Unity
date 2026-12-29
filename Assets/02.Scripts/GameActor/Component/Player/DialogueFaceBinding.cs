@@ -18,6 +18,8 @@ namespace UPlayGround.Components
         public string blinkShape = "Eye_Blink";
         [Tooltip("지상 이동과 제자리 회전 중에도 자동 깜빡임을 이어간다.")]
         public bool blinkDuringLocomotion;
+        [Tooltip("대화 상대에 눈 중심이나 머리 소켓이 없으면 휴머노이드 머리 본을 바라본다.")]
+        public bool useHumanoidHeadForGaze;
         public string[] expressionShapes = Array.Empty<string>();
         private Transform _root;
         private Transform[] _bones;

@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
+  m_Name: AbilitySet_AxeArts
+  m_EditorClassIdentifier: 
+  tagTriggerMigrationVersion: 1
+  editorMemo: 
+  baseSet: {fileID: 0}
+  abilityOverrides: []
+  playerSlots:
+  - slot: 0
+    ability: {fileID: 11400000, guid: 2cb229dfd634878e3e41377c7af0b04a, type: 2}
+  - slot: 1
+    ability: {fileID: 11400000, guid: 8ee102d7afc0490bc31ea52779d3fff2, type: 2}
+  - slot: 3
+    ability: {fileID: 11400000, guid: 5c0a499562d405731b8d42259a3b69cb, type: 2}
+  skillPool:
+  - {fileID: 11400000, guid: 2cb229dfd634878e3e41377c7af0b04a, type: 2}
+  - {fileID: 11400000, guid: 5c0a499562d405731b8d42259a3b69cb, type: 2}
+  - {fileID: 11400000, guid: 38ff8b97c9873527ffa56b24f0f5faa8, type: 2}
+  - {fileID: 11400000, guid: f1436170ad626fbf39803296bf86046c, type: 2}
+  - {fileID: 11400000, guid: 166298beb1788b8d71ce4257ba2a7015, type: 2}
+  - {fileID: 11400000, guid: b257d52e6b9c51252f82d60b5bb53bde, type: 2}
+  additionalAbilities:
+  - {fileID: 11400000, guid: d9879278d5891554bbe26cdfbe90d3f2, type: 2}
+  - {fileID: 11400000, guid: eff25bc3b861b594a8c3d5a80c42d811, type: 2}
+  - {fileID: 11400000, guid: e16933a4137cf7445aa354f335f06b79, type: 2}
+  - {fileID: 11400000, guid: b71312d6287550a488059ca9d924f5a9, type: 2}
+  - {fileID: 11400000, guid: f66c2c0f47748ef438a6b9557c8171cc, type: 2}
+  - {fileID: 11400000, guid: b99f5488fcdfee24b97712825d6e4db5, type: 2}
+  - {fileID: 11400000, guid: f566afef7d2357f4790a16605ea724c6, type: 2}
+  - {fileID: 11400000, guid: e4104467478ebf14e9514c26a4d65572, type: 2}
+  - {fileID: 11400000, guid: f6736fca5d59789488e93f795bf6af57, type: 2}
+  combatBindings:
+  - slot: 0
+    abilities:
+    - {fileID: 11400000, guid: 3a64141862041d71bb59a413c2fd839b, type: 2}
+    - {fileID: 11400000, guid: 2d82a3539cb8ac250f2bdf60199b401b, type: 2}
+    - {fileID: 11400000, guid: 568bf548e2eabe90048b6b70cd238fb9, type: 2}
+  - slot: 1
+    abilities:
+    - {fileID: 11400000, guid: 382d59f00018aecbd2ae698dc5de95d6, type: 2}
+  - slot: 2
+    abilities:
+    - {fileID: 11400000, guid: 3bbf15071a16244bd6af88c62a059ed1, type: 2}
+    - {fileID: 11400000, guid: 06b8608091b3adb109b97cd640ba4a97, type: 2}
+    - {fileID: 11400000, guid: 74e76a6083698e31aa505bb9eac188ff, type: 2}
+  - slot: 3
+    abilities:
+    - {fileID: 11400000, guid: 14c8f61c45367107df845b4158ad43e7, type: 2}
+  - slot: 4
+    abilities:
+    - {fileID: 11400000, guid: 5e30201943d7e2484b79afc4bcb650fb, type: 2}
+  - slot: 5
+    abilities:
+    - {fileID: 11400000, guid: 144f00ea59e01ea2beb67a235c9b725d, type: 2}
+  - slot: 6
+    abilities:
+    - {fileID: 11400000, guid: 0756376f48eaada2e0dc1b125883b189, type: 2}
+  - slot: 7
+    abilities:
+    - {fileID: 11400000, guid: 0756376f48eaada2e0dc1b125883b189, type: 2}
+  - slot: 8
+    abilities:
+    - {fileID: 11400000, guid: 0756376f48eaada2e0dc1b125883b189, type: 2}
+  - slot: 9
+    abilities:
+    - {fileID: 11400000, guid: 14c8f61c45367107df845b4158ad43e7, type: 2}
+  - slot: 10
+    abilities:
+    - {fileID: 11400000, guid: adc0fe96533a317b12fa6ba8ac4faaa7, type: 2}
+  - slot: 14
+    abilities:
+    - {fileID: 11400000, guid: 14c8f61c45367107df845b4158ad43e7, type: 2}
+  overrideCharge: 1
+  charge:
+    stance: {fileID: 11400000, guid: eeede0cef3993f4ffd59d95d05e7d4d8, type: 2}
+    stanceSeconds: 0.18
+    readySeconds: 1.32
+    stages:
+    - {fileID: 11400000, guid: fa9c9f11c521e22280724fd7fc56b58d, type: 2}
+    - {fileID: 11400000, guid: fc2d3e39c8178e0cb5d26995cd7a2f38, type: 2}
+    - {fileID: 11400000, guid: 238cf6b6c52eb7b2c4c0698b4034a113, type: 2}
+    stageThresholds:
+    - 0.46
+    - 1.08
+    interruptActions: 73
+  overrideComboRoutes: 1
+  comboRoutes: []
+  overrideComboLinkWindow: 1
+  comboLinkWindow: 1

@@ -44,16 +44,16 @@ MonoBehaviour:
       playbackSpeed: 1
       events:
       - rid: 7399917168494117013
+      - rid: 819030001
       - rid: 7399917168494117014
+      - rid: 819030002
       - rid: 7399917168494117015
+      - rid: 819030003
       - rid: 7399917168494117016
       - rid: 5351031959771152512
       - rid: 889910008326652080
       - rid: 889910008326652082
       - rid: 889910008326652081
-      - rid: 889910008326652158
-      - rid: 889910008326652160
-      - rid: 889910008326652159
     internalBlendDuration: 0.1
     baseLayerIndex: 0
     globalEvents: []
@@ -124,99 +124,6 @@ MonoBehaviour:
         audioClip: {fileID: 0}
         volume: 1
         is3D: 1
-    - rid: 889910008326652158
-      type: {class: SlashVFXEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.264971
-        endTime: 0.8803875
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        useSpawnerSettings: 1
-        overrideSpawnerTransform: 1
-        vfxPrefab: {fileID: 1840690549904964, guid: a8a6ba91edbeef2439175ecf0e08e6fb, type: 3}
-        spawnerObjectName: 
-        weaponRootName: 
-        basePointName: Blade_Base
-        tipPointName: Blade_Tip
-        positionSpace: 1
-        positionOffset: {x: -0.39, y: 0, z: -0.9}
-        rotationSpace: 1
-        rotationOffset: {x: 180, y: -127.3, z: 0}
-        scale: 0.7
-        destroyDelay: 2
-        attachToActor: 1
-    - rid: 889910008326652159
-      type: {class: SlashVFXEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.7607232
-        endTime: 1.3862514
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        useSpawnerSettings: 1
-        overrideSpawnerTransform: 1
-        vfxPrefab: {fileID: 1840690549904964, guid: a8a6ba91edbeef2439175ecf0e08e6fb, type: 3}
-        spawnerObjectName: 
-        weaponRootName: 
-        basePointName: Blade_Base
-        tipPointName: Blade_Tip
-        positionSpace: 1
-        positionOffset: {x: 0, y: -0.1, z: -0.72}
-        rotationSpace: 1
-        rotationOffset: {x: 3.5, y: 36.7, z: 178.4}
-        scale: 0.7
-        destroyDelay: 2
-        attachToActor: 1
-    - rid: 889910008326652160
-      type: {class: SlashVFXEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.5315064
-        endTime: 1.146923
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        useSpawnerSettings: 1
-        overrideSpawnerTransform: 1
-        vfxPrefab: {fileID: 1840690549904964, guid: a8a6ba91edbeef2439175ecf0e08e6fb, type: 3}
-        spawnerObjectName: 
-        weaponRootName: 
-        basePointName: Blade_Base
-        tipPointName: Blade_Tip
-        positionSpace: 1
-        positionOffset: {x: 0.31, y: 0.15, z: -0.7}
-        rotationSpace: 1
-        rotationOffset: {x: -359.5, y: -48.99, z: 7.89}
-        scale: 0.7
-        destroyDelay: 2
-        attachToActor: 1
     - rid: 5351031959771152512
       type: {class: MotionEvent_MotionWarp, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -2085,3 +1992,48 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.2309836
+        endTime: 0.2409836
+        particlePrefab: {fileID: 2072261517671322660, guid: a4e4c325dcc4b0e438f9c96b51f3c3df, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.665
+        poolCapacity: 6
+        offset: {x: 0, y: 1.06, z: 0.13}
+        rotationOffset: {x: 22, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.492459
+        endTime: 0.502459
+        particlePrefab: {fileID: 1143618562776705651, guid: d1a478b839aa60349be1bc7bf82f5fea, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.665
+        poolCapacity: 6
+        offset: {x: 0, y: 1.06, z: 0.13}
+        rotationOffset: {x: -22, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030003
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.7313934
+        endTime: 0.7413934
+        particlePrefab: {fileID: 2072261517671322660, guid: a4e4c325dcc4b0e438f9c96b51f3c3df, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.665
+        poolCapacity: 6
+        offset: {x: 0, y: 1.06, z: 0.13}
+        rotationOffset: {x: 22, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

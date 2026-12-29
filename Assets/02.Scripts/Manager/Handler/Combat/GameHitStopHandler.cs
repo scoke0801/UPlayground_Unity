@@ -379,6 +379,9 @@ namespace UPlayGround.Manager.Combat
 
             actor.LocalTimeScale = targetScale;
 
+            // 짧은 난무도 적용한 프레임의 델타를 미리 차감하지 않는다.
+            if (holdDuration <= 0f)
+                yield return null;
             if (holdDuration > 0f)
                 yield return new WaitForSecondsRealtime(holdDuration);
 
@@ -394,7 +397,7 @@ namespace UPlayGround.Manager.Combat
                     float t = Mathf.Clamp01(elapsed / recoverDuration);
                     float eased = EaseImpactRecovery(t);
                     actor.LocalTimeScale = Mathf.Lerp(targetScale, request.OriginalLocalTimeScale, eased);
-                    yield return null;
+                    if (elapsed < recoverDuration) yield return null;
                 }
             }
 

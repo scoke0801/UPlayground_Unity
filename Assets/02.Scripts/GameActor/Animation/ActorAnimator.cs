@@ -258,7 +258,7 @@ namespace UPlayGround.Animation
         private int _footstepCycle;
         private StrideFoot _leftFoot, _rightFoot;
         internal bool HasStrideFeet => _leftFoot.IsBound && _rightFoot.IsBound;
-        internal bool HasTerrainStride => _terrainIK && _plantLimit > 0f;
+        internal bool HasTerrainStride => _terrainIK && (_plantLimit > 0f || _actionWalkLayer != null);
         internal bool GroundMotionBlocked => _actor && _actor.ActorController && _actor.ActorController.GroundMotionBlocked;
         private ActorAnimationMotionSet.Stride _stride;
         private float _legLength, _plantLimit;
@@ -719,6 +719,7 @@ namespace UPlayGround.Animation
         /// </summary>
         protected void ApplyAnimancerSetup(AnimancerComponent animancer)
         {
+            ClearActionWalk();
             // 모델 교체 시 이전 고정을 버린다. 휴머노이드도 별도 발 IK가 없으면 접지가 필요하다.
             _leftFoot = _rightFoot = default;
             _legLength = 0f;
@@ -900,12 +901,18 @@ namespace UPlayGround.Animation
             {
                 UpdateTimeline();
             }
+            UpdateActionWalk();
         }
 
         // 플레이어는 이미 높이·골반·경사면을 처리하는 Animator IK에 수평 목표만 합친다.
         internal void AlignTerrainFeet(Animator rig, ref Vector3 leftPoint, ref Vector3 rightPoint, bool grounded)
         {
-            if (!_terrainIK || _plantLimit <= 0f || !_animator || _animator.Animator != rig) return;
+            if (!HasTerrainStride || !_animator || _animator.Animator != rig) return;
+            if (_actionWalkLayer != null)
+            {
+                AlignActionWalkFeet(ref leftPoint, ref rightPoint, grounded);
+                return;
+            }
             if (!grounded || !_isPlayingMotionSet || _currentState == null || _isFrozen || _simulationPaused)
             {
                 _leftFoot.Release();
@@ -1157,6 +1164,13 @@ namespace UPlayGround.Animation
             if (_continuousGait && _currentState != null && _stride.stance.y > 0f &&
                 _currentMotionLayerIndex == effectiveLayer)
                 previousPhase = Mathf.Repeat(_stride.Contact(_currentState.NormalizedTime * _stride.Cycles, false).x, 1f);
+            if (_actionWalkLayer != null && _actionWeight > .5f)
+                previousPhase = _actionPhase;
+            else if (previousPhase >= 0f && !continueGait && this is PlayerActorAnimator)
+            {
+                _actionPhase = previousPhase;
+                _lastGaitFrame = Time.frameCount;
+            }
             if (continueGait)
             {
                 var next = ResolveStride(slot, out var source, out _);
@@ -1208,6 +1222,8 @@ namespace UPlayGround.Animation
             _currentSectionId = null;
             _nextSectionOverrideId = null;
 
+            if (_actionWalkLayer != null && (effectiveLayer == _actionWalkLayer.Index || motionSet.HasPlaybackLayers))
+                StopActionWalk();
             EnsureOverlayMask(effectiveLayer);
             _currentMotionLayerIndex = effectiveLayer;
 
@@ -1344,6 +1360,8 @@ namespace UPlayGround.Animation
                 ? set.baseLayerIndex
                 : Mathf.Max(1, _upperBodyLayerIndex);
 
+            if (_actionWalkLayer != null && layerIndex == _actionWalkLayer.Index)
+                StopActionWalk();
             AnimancerLayer layer = _animator.Layers[layerIndex];
             if (layer.Mask == null)
             {
@@ -2758,6 +2776,7 @@ namespace UPlayGround.Animation
         /// </summary>
         void OnDisable()
         {
+            ClearActionWalk();
             RestoreSimulationGraph();
             FlushRootMotion();
             if (_isPlayingMotionSet)

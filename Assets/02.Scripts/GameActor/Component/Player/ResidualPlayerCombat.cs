@@ -377,15 +377,16 @@ namespace UPlayGround.Components
                 _attackData.attackDirection = hit.AttackDirection;
 
                 _hitTargets.Add(hit.Damageable);
+                var gauge = (hit.Damageable as MonsterActor)?.BreakGauge;
+                ulong before = gauge != null ? gauge.ExposureSequence : 0;
                 CombatResult result = hit.Damageable.ReceiveHit(HitRequest.FromAttackData(_attackData));
                 if (_companion != null)
                 {
                     if (result.DamageApplied && result.FinalDamage > 0f)
                     {
                         CompanionHit = true;
-                        if (hit.Damageable is MonsterActor enemy && enemy.IsAlive() && enemy.BreakGauge != null
-                            && enemy.BreakGauge.LinkPartner == _companion && enemy.BreakGauge.IsExposed
-                            && enemy.BreakGauge.TryClaimCompanionResponse(enemy.BreakGauge.ExposureSequence))
+                        if (gauge != null && gauge.IsExposed && gauge.ExposureSequence != before
+                            && gauge.LinkPartner == _companion && hit.Damageable.IsAlive())
                         {
                             if (!_breakSoundPlayed && Svc.Party?.ExecutionPolicy is { } policy
                                 && !string.IsNullOrEmpty(policy.exposure.sound))

@@ -10,6 +10,17 @@ namespace UPlayGround.Combat.Tests
 {
     public sealed class CombatTuningPolicyTests
     {
+        [TestCase(0f, 1.6f, true)]
+        [TestCase(-.85f, 1.45f, true)]
+        [TestCase(.85f, 1.45f, true)]
+        [TestCase(1f, 0f, false)]
+        [TestCase(.1f, -1f, false)]
+        public void 쌍검은_높이와_무관하게_전방_부채꼴만_허용한다(float x, float z, bool expected)
+        {
+            var reach = new PlayerExecutionPolicySO.DualBladeReach { halfAngle = 78 };
+            Assert.AreEqual(expected, reach.ContainsDirection(Vector3.forward, new Vector3(x, .85f, z)));
+        }
+
         [TestCase(-0.081f, false)]
         [TestCase(-0.08f, true)]
         [TestCase(0f, true)]
@@ -45,17 +56,16 @@ namespace UPlayGround.Combat.Tests
         }
 
         [Test]
-        public void 동료는_스킬_다음에_기본_연계를_시도하고_브레이크에는_즉시_응답한다()
+        public void 동료는_스킬_다음에_기본_연계를_시도한다()
         {
             var rhythm = new CompanionAttackRhythm();
-            Assert.IsTrue(rhythm.PreferSkill(0, false, true));
+            Assert.IsTrue(rhythm.PreferSkill(0, true));
             rhythm.Complete(AttackKind.SkillAttack, true);
-            Assert.IsFalse(rhythm.PreferSkill(0, false, true));
-            Assert.IsTrue(rhythm.PreferSkill(0, false, false));
-            Assert.IsTrue(rhythm.PreferSkill(1, true, true));
+            Assert.IsFalse(rhythm.PreferSkill(0, true));
+            Assert.IsTrue(rhythm.PreferSkill(0, false));
             rhythm.Complete(AttackKind.NormalAttack, true);
-            Assert.IsFalse(rhythm.PreferSkill(1, false, true));
-            Assert.IsTrue(rhythm.PreferSkill(0, false, true));
+            Assert.IsFalse(rhythm.PreferSkill(1, true));
+            Assert.IsTrue(rhythm.PreferSkill(0, true));
         }
 
         [Test]
@@ -101,6 +111,24 @@ namespace UPlayGround.Combat.Tests
             Assert.That(window.Consider(1, true, 0, 1) && window.TrySpend(), Is.True);
         }
 
+        [TestCase(DefenseOutcome.Block, false)]
+        [TestCase(DefenseOutcome.PerfectGuard, false)]
+        [TestCase(DefenseOutcome.Invincible, false)]
+        [TestCase(DefenseOutcome.GuardBreak, true)]
+        [TestCase(DefenseOutcome.None, true)]
+        public void 방어_잔여피해로_일반_접촉을_중복하지_않는다(DefenseOutcome outcome, bool expected)
+        {
+            var result = new CombatResult(default, new DefenseResult(outcome, true),
+                new DamageResult(10, 2, 1, 1, 1, 1, false, default), default, default);
+            Assert.AreEqual(expected, CombatFeedbackDispatcher.IsDamageContact(result));
+        }
+
+        [Test]
+        public void 전용음이_없을_때는_단계_기본음을_사용한다()
+        {
+            Assert.AreEqual("기본", CombatFeedbackDispatcher.ContactSound(null, "누락", "기본", true));
+        }
+
         [Test]
         public void 접촉_정지는_수동_영점과_운동_상하한을_구별한다()
         {
@@ -140,6 +168,11 @@ namespace UPlayGround.Combat.Tests
             try
             {
                 var ally = go.AddComponent<CompanionActor>();
+                var config = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Party.PartyConfigSO>(
+                    "Assets/10.Datas/Party/PartyConfig.asset");
+                typeof(CompanionActor).GetField("_settings",
+                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)
+                    .SetValue(ally, config.companions);
                 var gauge = go.AddComponent<MonsterBreakGauge>();
                 rules.useBreakGauge = true;
                 rules.maxGauge = 10f;
@@ -148,10 +181,18 @@ namespace UPlayGround.Combat.Tests
                 gauge.ApplyBreakDamage(10f, ally);
                 Assert.That(gauge.IsExposed, Is.True);
                 Assert.That(gauge.LinkPartner, Is.SameAs(ally));
-                gauge.CompleteLink(gauge.ExposureSequence - 1);
+                gauge.ConsumeLinkBonus(gauge.ExposureSequence - 1);
+                var attack = new AttackData { damage = 100 };
+                float Damage() => HitRequest.FromAttackData(attack, true, gauge.LinkDamageScale).Damage;
+                Assert.AreEqual(160f, Damage());
+                gauge.ConsumeLinkBonus(gauge.ExposureSequence);
+                Assert.AreEqual(100f, Damage());
                 Assert.That(gauge.LinkPartner, Is.SameAs(ally));
-                gauge.CompleteLink(gauge.ExposureSequence);
-                Assert.That(gauge.LinkPartner, Is.Null);
+                Assert.IsTrue(gauge.HasLink);
+                Assert.IsTrue(gauge.CanCallCompanion);
+                gauge.ConsumeBySpecialAttack();
+                Assert.IsNull(gauge.LinkPartner);
+                Assert.IsFalse(gauge.HasLink);
             }
             finally
             {
@@ -169,6 +210,59 @@ namespace UPlayGround.Combat.Tests
         }
 
         [Test]
+        public void 연계는_노출만_멈추고_한도와_중단과_새_노출에서_해제된다()
+        {
+            var go = new GameObject("연계 시간");
+            var rules = ScriptableObject.CreateInstance<global::UPlayGround.Data.Enemy.MonsterBreakGaugeSO>();
+            try
+            {
+                var gauge = go.AddComponent<MonsterBreakGauge>();
+                rules.useBreakGauge = rules.allowRepeatBreak = true;
+                rules.exposedDuration = 4;
+                gauge.Init(rules);
+                gauge.ForceExpose();
+                ulong seq = gauge.ExposureSequence;
+                Assert.IsTrue(gauge.TryBeginLink(seq, 1.5f));
+                gauge.TickExposure(1);
+                Assert.AreEqual(1f, gauge.ExposureRemaining);
+                Assert.IsFalse(gauge.ExposureLocked);
+                Assert.IsTrue(gauge.TryLockExposure(seq));
+                gauge.UnlockExposure(seq);
+                gauge.TickExposure(1);
+                Assert.AreEqual(.875f, gauge.ExposureRemaining);
+                Assert.IsFalse(gauge.LinkPaused);
+                Assert.IsFalse(gauge.TryBeginLink(seq, 1.5f));
+                gauge.RecoverFromExpose(false);
+                gauge.ForceExpose();
+                Assert.IsTrue(gauge.TryBeginLink(gauge.ExposureSequence, 1.5f));
+                gauge.EndLink(seq);
+                Assert.IsTrue(gauge.LinkPaused);
+                gauge.EndLink(gauge.ExposureSequence);
+                gauge.TickExposure(1);
+                Assert.AreEqual(.75f, gauge.ExposureRemaining);
+                gauge.RecoverFromExpose(false);
+                Assert.IsFalse(gauge.LinkPaused);
+            }
+            finally
+            {
+                Object.DestroyImmediate(go);
+                Object.DestroyImmediate(rules);
+            }
+        }
+
+        [Test]
+        public void 연계는_가드를_통과하고_일반_타격과_마무리_판정을_바꾸지_않는다()
+        {
+            var defense = new MonsterDefenseQuery(true, true, Vector3.forward);
+            var data = new AttackData { damage = 18f, attackDirection = Vector3.back };
+            var ordinary = HitContext.Create(HitRequest.FromAttackData(data), null);
+            var link = HitContext.Create(HitRequest.FromCompanionLink(data), null);
+            Assert.AreEqual(DefenseOutcome.Block, DefenseResolver.ResolveMonsterDefense(defense, ordinary).Outcome);
+            Assert.IsTrue(DefenseResolver.ResolveMonsterDefense(defense, link).ShouldApplyDamage);
+            Assert.IsFalse(link.IsSpecialBreak);
+        }
+
+        [Test]
         public void 동료_응답은_동일_노출에서_한_명만_선점한다()
         {
             var go = new GameObject("브레이크 응답 검사");
@@ -179,15 +273,15 @@ namespace UPlayGround.Combat.Tests
                 rules.useBreakGauge = true;
                 rules.allowRepeatBreak = true;
                 gauge.Init(rules);
-                Assert.That(gauge.TryClaimCompanionResponse(0), Is.False);
+                Assert.That(gauge.TryBeginLink(0, 1.5f), Is.False);
                 gauge.ForceExpose();
                 ulong first = gauge.ExposureSequence;
-                Assert.That(gauge.TryClaimCompanionResponse(first), Is.True);
-                Assert.That(gauge.TryClaimCompanionResponse(first), Is.False);
+                Assert.That(gauge.TryBeginLink(first, 1.5f), Is.True);
+                Assert.That(gauge.TryBeginLink(first, 1.5f), Is.False);
                 gauge.Init(rules);
                 gauge.ForceExpose();
-                Assert.That(gauge.TryClaimCompanionResponse(first), Is.False);
-                Assert.That(gauge.TryClaimCompanionResponse(gauge.ExposureSequence), Is.True);
+                Assert.That(gauge.TryBeginLink(first, 1.5f), Is.False);
+                Assert.That(gauge.TryBeginLink(gauge.ExposureSequence, 1.5f), Is.True);
             }
             finally
             {

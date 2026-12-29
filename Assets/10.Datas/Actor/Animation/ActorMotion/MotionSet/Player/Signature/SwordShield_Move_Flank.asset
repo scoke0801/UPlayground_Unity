@@ -94,6 +94,7 @@ MonoBehaviour:
       - rid: 2100002
       - rid: 1100002
       - rid: 100001
+      - rid: 819030001
       - rid: 100002
     internalBlendDuration: 0.092
     baseLayerIndex: 0
@@ -195,3 +196,18 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.3373118
+        endTime: 0.3473118
+        particlePrefab: {fileID: 2915447507587501436, guid: 883f3c6c3ee18a94095510220beef005, type: 3}
+        replacesWeaponTrail: 1
+        scale: 1.16
+        poolCapacity: 6
+        offset: {x: 0.13, y: 1, z: 0.47}
+        rotationOffset: {x: 0, y: 180, z: 26}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

@@ -136,6 +136,7 @@ namespace UPlayGround
 
         public GameActor GetActor() => this;
 
+        public string InteractionLabel => "대화하기";
         public InteractableActorSO GetData() => _data;
 
         public void Interact(GameActor interactor)

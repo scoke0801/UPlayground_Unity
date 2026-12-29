@@ -17,7 +17,8 @@ namespace UPlayGround.Data.Event
     {
         public enum Kind
         {
-            None, Hawk, Twin, Shadow, Reversal, Disc, Ring, Cover, Roar, Blaze, Rain, Haven, Field, Haul, Unload, Judgment, RainBlades, Ram, Seed, Home, Scoop, Turn, Shoulder, Pin, OpenGuard, Wheel, Land, Flash, Hurl, Fly, Orbit, Gather, Smash, Leap, Landing, Brace
+            None, Hawk, Twin, Shadow, Reversal, Disc, Ring, Cover, Roar, Blaze, Rain, Haven, Field, Haul, Unload, Judgment, RainBlades, Ram, Seed, Home, Scoop, Turn, Shoulder, Pin, OpenGuard, Wheel, Land, Flash, Hurl, Fly, Orbit, Gather, Smash, Leap, Landing, Brace,
+            PrimeRotation = 36, Crescent, CatchBlade, Retreat, Bite, Wrench, Fissure, Hook, Pound, Roll, LoadRotation
         }
 
         public Kind technique;
@@ -32,6 +33,9 @@ namespace UPlayGround.Data.Event
         public int tornGain;
         public float returnSpeed, minTravel, maxTravel, protectedEnd;
         public string markerKey, burstKey;
+        public GameObject fallingVisual;
+        public string showerKey;
+        public float fallHeight, visualScale;
         public bool kindle;
         public float[] damageByPower;
         public bool returnHit;
@@ -39,6 +43,14 @@ namespace UPlayGround.Data.Event
         public int[] passes;
         public float freeTravel, pastTarget;
         [Min(0)] public float aimSeconds, aimSpeed, deadZone, followRate, radiusPerCell, chantScale;
+        [Tooltip("시간 제한 없이 현재 장착 칸을 놓을 때까지 조준한다.")]
+        public bool holdUntilRelease;
+        [Min(0)] public float aimHeight, wallGap, markerLift;
+        public Color showerColor, trackingColor;
+
+        /// <summary>버튼 해제 또는 기술별 조준 제한 시간 도달 여부를 판정한다.</summary>
+        public bool KeepAiming(bool held, float elapsed) => held && (holdUntilRelease || elapsed < aimSeconds);
+
         [Min(0)] public int arrows;
         [Min(0)] public float fallSeconds, spreadAngle;
         [Min(0)] public float pullSpeed, pullStop, wallRadius;
@@ -297,7 +309,7 @@ namespace UPlayGround
         private int _judgment;
         private bool _ram;
         internal bool GuardRaised => _ram && _haul != null && !ShieldAway;
-        internal bool CannotCharge => UsesShield && (_player.GetCombat().DefenseController.ShieldPower <= 0 || ShieldAway) ||
+        internal bool CannotCharge => RotationBlocked || UsesShield && (_player.GetCombat().DefenseController.ShieldPower <= 0 || ShieldAway) ||
             UsesThrust && !CanCoil;
         private AttackData _drop;
         internal bool UsesShield => _rules && _rules.maxPower > 0;
@@ -358,10 +370,33 @@ namespace UPlayGround
             public int Count;
             public bool Triggered;
             public GameObject Marker;
+            public GameObject Falling;
+            public ArrowShowerView Shower;
+            public List<Vector3> Points;
         }
 
         internal int Cells { get; private set; }
         internal bool ShieldAway => _outward != null;
+        // 표식은 대상별 정수 개수만 표시한다. 다른 축적형 자원은 남은 타격량도 보존한다.
+        internal float VisibleCellFraction => _rules && _rules.resource != PlayerGuardRulesSO.Resource.Mark &&
+            _rules.hitsPerCell > 0 ? Mathf.Clamp01(_progress / _rules.hitsPerCell) : 0;
+
+        internal uint CoolingSequence { get; private set; }
+        internal float CoolingRemaining => UsesStep && Cells > 0 && _rules.coolEvery > 0
+            ? Mathf.Max(0, _coolAt - Now) : float.PositiveInfinity;
+
+        // 전투 판정이 관리하는 표식만 순회한다. 다른 캐릭터와 풀의 이전 생명은 포함하지 않는다.
+        internal void CopyMarks(List<PlayerCombat.TargetMark> buffer)
+        {
+            float now = Now;
+            foreach (var pair in _marks)
+            {
+                var mark = pair.Value;
+                if (mark.Count > 0 && mark.Active(pair.Key, now) && pair.Key.IsAlive())
+                    buffer.Add(new PlayerCombat.TargetMark(pair.Key, mark.Count, mark.End - now));
+            }
+        }
+
         internal int VisibleCells
         {
             get
@@ -783,6 +818,7 @@ namespace UPlayGround
             Interrupt();
             StopShadowTravel();
             StopHaul();
+            ReleaseRotationView();
             _timeOffset = Now - Time.time;
             _actor = null;
             _player = null;
@@ -807,6 +843,8 @@ namespace UPlayGround
 
         internal void Clear()
         {
+            ResetRotation();
+            Breath = 1f;
             StopWheel();
             _storedLoad = _loadLeft = 0;
             StopShadowTravel();
@@ -864,6 +902,7 @@ namespace UPlayGround
             if (!_rules || !(_actor is IDamageable life && life.IsAlive())) return;
             float until = Now + e.duration;
             int phase = e.firstPhase;
+            if (UsesRotation && ActivateRotation(e)) return;
             switch (e.technique)
             {
                 case WeaponTechniqueEvent.Kind.OpenGuard:
@@ -1094,7 +1133,7 @@ namespace UPlayGround
         private static GameObject PlaceMarker(WeaponTechniqueEvent source, Vector3 position, float lifetime = 0)
         {
             if (string.IsNullOrEmpty(source.markerKey)) return null;
-            var marker = Manager.ActorSvc.Objects?.ShowFX(source.markerKey, position, duration: lifetime > 0 ? lifetime : source.duration);
+            var marker = Manager.ActorSvc.Objects?.ShowFX(source.markerKey, position, duration: lifetime < 0 ? 0 : lifetime > 0 ? lifetime : source.duration);
             if (marker != null && marker.TryGetComponent<ParticleSystem>(out var particles))
             {
                 var main = particles.main;
@@ -1105,6 +1144,8 @@ namespace UPlayGround
 
         private void RemoveField(int index)
         {
+            if (_fields[index].Points != null) UnityEngine.Pool.ListPool<Vector3>.Release(_fields[index].Points);
+            if (_fields[index].Falling) Object.Destroy(_fields[index].Falling);
             var marker = _fields[index].Marker;
             if (marker != null) Object.Destroy(marker);
             _fields.RemoveAt(index);
@@ -1250,6 +1291,7 @@ namespace UPlayGround
 
         internal bool Intercept(in CombatResult result, bool guarding)
         {
+            if (TryRepel(result.Hit)) return true;
             TryCross(result);
             if (!_rules || result.Hit.DefenseType == AttackDefenseType.Unblockable ||
                 result.DefenseOutcome == DefenseOutcome.Invincible || result.DefenseOutcome == DefenseOutcome.PerfectDodge)
@@ -1312,6 +1354,8 @@ namespace UPlayGround
         {
             if (damage <= 0 || !_rules) return damage;
             if (_haul != null) damage *= 1f - _haul.regen;
+            if (RollingBlade && defense != AttackDefenseType.Unblockable)
+                return damage * (1f - _bladeMove.resistance);
             if (defense != AttackDefenseType.Unblockable) damage *= 1f - StormResistance;
             if (_actor?.ActorController?.CurrentState is PlayerAttackState attack)
                 damage *= 1f - attack.PushResistance;
@@ -1333,6 +1377,7 @@ namespace UPlayGround
 
         internal void Interrupt()
         {
+            ResetRotation();
             StopWheel();
             _storedLoad = _loadLeft = 0;
             ResetShieldChain();
@@ -1344,7 +1389,10 @@ namespace UPlayGround
             RestoreShield();
         }
 
-        private bool Strike(MonsterActor target, AttackData attack)
+        internal bool IsHaftContact(Vector3 point) =>
+            UsesThrust && (point - _actor.transform.position).sqrMagnitude < _rules.tipDistance * _rules.tipDistance;
+
+        private bool Strike(MonsterActor target, AttackData attack, bool secondary = false)
         {
             if (attack == null || target == null || !target.isActiveAndEnabled || !target.CanTakeDamage() ||
                 !CombatRelationUtility.CanTarget(_actor, target)) return false;
@@ -1353,12 +1401,23 @@ namespace UPlayGround
             attack.hitTarget = target.gameObject;
             attack.attackDirection = (target.transform.position - _actor.transform.position).normalized;
             _applying = true;
-            try { return target.ReceiveHit(HitRequest.FromAttackData(attack)).DamageApplied; }
+            try
+            {
+                bool grouped = _actor is PlayerActor && attack.contactFeedback != null;
+                var result = target.ReceiveHit(HitRequest.FromAttackData(attack, grouped));
+                if (grouped && CombatFeedbackDispatcher.IsDamageContact(result))
+                {
+                    CombatFeedbackDispatcher.ShowHitFx(CombatFeedbackContext.FromCombatResult(
+                        result, attack.hitPoint, attack.hitParticleName));
+                    if (!secondary) target.PlayGroupedImpact(result, attack.impactRole, false);
+                }
+                return result.DamageApplied;
+            }
             finally { _applying = false; }
         }
 
         private void Sweep(Vector3 from, Vector3 to, float radius, AttackData attack,
-            HashSet<MonsterActor> hit, MonsterActor except = null, float secondaryScale = 1)
+            HashSet<MonsterActor> hit, MonsterActor except = null, float secondaryScale = 1, bool checkWall = false)
         {
             if (attack == null) return;
             if (hit == _hits) hit.Clear();
@@ -1368,9 +1427,10 @@ namespace UPlayGround
             for (int i = 0; i < count; i++)
             {
                 if (CombatHitDetector.ResolveDamageable(_nearby[i]) is not MonsterActor enemy ||
-                    enemy == except || !hit.Add(enemy)) continue;
+                    enemy == except || (checkWall && Blocked(from + Vector3.up, enemy.transform.position + Vector3.up)) ||
+                    !hit.Add(enemy)) continue;
                 attack.damage = landed ? primary * secondaryScale : primary;
-                landed |= Strike(enemy, attack);
+                landed |= Strike(enemy, attack, landed);
             }
             attack.damage = primary;
         }
@@ -1439,6 +1499,8 @@ namespace UPlayGround
         internal void OnDamageDealt(MonsterActor enemy, in CombatResult result)
         {
             if (_applying || !_rules || result.FinalDamage <= 0 || !result.DamageApplied) return;
+            if (UsesRotation && result.Hit.WeaponHit.pinBlade && _prey.Current == null)
+                _prey = new PendingTarget(enemy);
             if (Now < _roar && _leechLeft > 0)
             {
                 float amount = Mathf.Min(_leechLeft, result.FinalDamage * _leech);
@@ -1486,6 +1548,8 @@ namespace UPlayGround
                         if (mark.Count == 0) _marks.Remove(enemy);
                         else _marks[enemy] = mark;
                         var burst = Echo(result, 0);
+                        burst.contactFeedback = _rules.markBurstContact;
+                        burst.impactRole = PlayerImpactRole.Accent;
                         burst.damage = weaponHit.Burst(consume, _rules.maxResource, result.Hit.PreciseInput);
                         burst.breakDamage = weaponHit.burstBreak * consume;
                         Strike(enemy, burst);
@@ -1561,6 +1625,8 @@ namespace UPlayGround
             Cells = Mathf.Min(_rules.maxResource, Cells + added);
             _progress = Cells == _rules.maxResource ? 0 : Mathf.Max(0f, _progress - added * _rules.hitsPerCell);
             if (UsesThrust && Cells == _rules.maxResource) _lit = true;
+            if (added > 0 && _player != null && !string.IsNullOrEmpty(_rules.cellEarnedSound))
+                Manager.Svc.Sound?.PlaySfx(_rules.cellEarnedSound, _actor.transform.position);
         }
 
         internal void TickHidden(float delta)
@@ -1584,6 +1650,7 @@ namespace UPlayGround
         internal void Tick()
         {
             if (!_rules || _actor == null) return;
+            if (UsesRotation) TickRotation();
             ExpireMarks();
             TickFallingArrows();
             if (_decoy != null || _home != null) TickShadow();
@@ -1608,6 +1675,7 @@ namespace UPlayGround
                 else if (Now >= _coolAt)
                 {
                     _progress = 0;
+                    if (UsesStep && Cells > 0) ++CoolingSequence;
                     Cells = Mathf.Max(0, Cells - 1);
                     _coolAt += _rules.coolEvery;
                 }
@@ -1624,7 +1692,19 @@ namespace UPlayGround
             for (int i = _fields.Count - 1; i >= 0; i--)
             {
                 var f = _fields[i];
-                if (Now < f.Next) continue;
+                if (f.Falling)
+                {
+                    float left = Mathf.Clamp01((f.Next - Now) / f.Source.delay);
+                    f.Falling.transform.position = f.Center + Vector3.up * (f.Source.fallHeight * left * (2 - left));
+                    if (Now >= f.Next)
+                    {
+                        Object.Destroy(f.Falling);
+                        f.Falling = null;
+                        _fields[i] = f;
+                    }
+                }
+                // 첫 낙하를 시작한 뒤에는 다음 적중 전에 후속 화살도 출발한다.
+                if (Now < f.Next && f.Points == null) continue;
                 if (f.Source?.technique == WeaponTechniqueEvent.Kind.Landing && !string.IsNullOrEmpty(f.Source.burstKey))
                     Manager.ActorSvc.Objects?.ShowFX(f.Source.burstKey, f.Center - Vector3.up);
                 if (f.Source?.arrows > 0)

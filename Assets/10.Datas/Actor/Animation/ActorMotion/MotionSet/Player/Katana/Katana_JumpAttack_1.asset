@@ -44,9 +44,9 @@ MonoBehaviour:
       playbackSpeed: 1
       events:
       - rid: 5792125029927616658
+      - rid: 819030001
       - rid: 5792125049417236646
       - rid: 889910008326652104
-      - rid: 4777427827572867226
     internalBlendDuration: 0.1
     baseLayerIndex: 0
     globalEvents: []
@@ -75,37 +75,6 @@ MonoBehaviour:
         audioClip: {fileID: 0}
         volume: 1
         is3D: 1
-    - rid: 4777427827572867226
-      type: {class: SlashVFXEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.49166664
-        endTime: 0.7916666
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        useSpawnerSettings: 1
-        overrideSpawnerTransform: 1
-        vfxPrefab: {fileID: 1840690549904964, guid: a8a6ba91edbeef2439175ecf0e08e6fb, type: 3}
-        spawnerObjectName: Katana
-        weaponRootName: Katana
-        basePointName: Blade_Base
-        tipPointName: Blade_Tip
-        positionSpace: 1
-        positionOffset: {x: -0.036245316, y: 0.47539952, z: 0.14207812}
-        rotationSpace: 1
-        rotationOffset: {x: 63.769947, y: 161.42276, z: 261.67786}
-        scale: 0.45
-        destroyDelay: 2
-        attachToActor: 1
     - rid: 5792125029927616658
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -161,3 +130,18 @@ MonoBehaviour:
         globalStartTimeOffset: 0
         direction: {x: 0, y: 1, z: 0}
         force: 32
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.4525
+        endTime: 0.4625
+        particlePrefab: {fileID: 1143618562776705651, guid: d1a478b839aa60349be1bc7bf82f5fea, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.665
+        poolCapacity: 6
+        offset: {x: 0, y: 1.06, z: 0.13}
+        rotationOffset: {x: -70, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

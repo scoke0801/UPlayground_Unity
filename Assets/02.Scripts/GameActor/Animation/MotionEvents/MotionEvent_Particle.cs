@@ -2,6 +2,8 @@ using System;
 using UnityEngine;
 using UnityEngine.Scripting.APIUpdating;
 using UPlayGround.Manager;
+using UPlayGround.Components;
+using UPlayGround.Data.Combat;
 
 namespace UPlayGround.Data.Event
 {
@@ -14,6 +16,10 @@ namespace UPlayGround.Data.Event
     public class BeginParticleEvent : MotionEventBase
     {
         public GameObject particlePrefab;
+        [Tooltip("무기 주효과에만 현재 부여된 속성 색을 입힌다.")]
+        public bool replacesWeaponTrail;
+        [Min(0f)] public float scale = 1f;
+        [Min(0)] public int poolCapacity;
         [SerializeReference, Tooltip("같은 모션에서 준비한 지면 예고가 있으면 해당 위치에서 본체를 발동한다.")]
         public BodyWindupEvent preparedWindup;
         public string spawnPointName;
@@ -34,6 +40,25 @@ namespace UPlayGround.Data.Event
         public LayerMask groundLayers = ~0;
         
         private GameObject _instance;
+        private static ElementalWeaponTrailLibrarySO _elementLibrary;
+
+        private static Color WeaponTint(GameObject target)
+        {
+            // 교대 뒤 같은 플레이어 루트에는 새 캐릭터의 속성이 적용된다.
+            CombatElement element;
+            if (target.TryGetComponent(out SwapResidualAttackRunner residual))
+                element = residual.WeaponImbue;
+            else
+            {
+                var actor = target.GetComponentInParent<GameActor>();
+                if (!actor || !actor.HasElementOverride) return default;
+                element = actor.CurrentElement;
+            }
+            if (element == CombatElement.None) return default;
+            if (!_elementLibrary)
+                _elementLibrary = Resources.Load<ElementalWeaponTrailLibrarySO>(ElementalWeaponTrailLibrarySO.ResourcesPath);
+            return _elementLibrary ? _elementLibrary.GetTint(element) : default;
+        }
 
         // 월드 포즈를 스냅샷으로 고정하는 모드(비부착 생성, 또는 생성 직후 분리)만 본 평가 후(LateUpdate)에
         // 실행해야 한다. 순수 부착(attachToTarget && !detachAfterSpawn)은 파티클이 부모(본/소켓)를
@@ -63,7 +88,6 @@ namespace UPlayGround.Data.Event
                 particleLifeTime = 0f;
             }
 
-            Debug.Log($"PlayParticleEvent target={target.name}, {DescribeOrigin()}");
             Transform spawnPoint = target.transform;
             if (String.IsNullOrEmpty(spawnPointName) == false)
             {
@@ -119,9 +143,24 @@ namespace UPlayGround.Data.Event
                     finalRot = Quaternion.FromToRotation(Vector3.up, ground.normal) * finalRot;
                 }
 
+                if (!useStagePresentation && !destroyOnFinish && poolCapacity > 0 &&
+                    Services.TryGet<IParticleEffectService>(out var pool))
+                {
+                    var particles = replacesWeaponTrail
+                        ? pool.RentParticles(particlePrefab, poolCapacity, WeaponTint(target))
+                        : pool.RentParticles(particlePrefab, poolCapacity);
+                    if (!particles) return;
+                    particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+                    particles.transform.SetPositionAndRotation(worldPos, finalRot);
+                    particles.transform.localScale = particlePrefab.transform.localScale * (scale > 0 ? scale : 1);
+                    particles.Play(true);
+                    pool.ReturnAfterPlayback(particles);
+                    return;
+                }
                 _instance = GameObject.Instantiate(particlePrefab, worldPos, finalRot);
             }
 
+            if (scale > 0 && scale != 1) _instance.transform.localScale *= scale;
             if (useStagePresentation)
             {
                 UPlayGround.Data.CinematicStageRuntimeUtility.SetLayerRecursively(

@@ -41,7 +41,8 @@ namespace UPlayGround.Combat
             ISet<IDamageable> collectedDamageables,
             List<CombatHit> results,
             bool includeInvincibleTargets = false,
-            float padding = 0f)
+            float padding = 0f,
+            CombatHitboxShape? bridge = null)
         {
             results.Clear();
             if (hitboxes == null || overlapBuffer == null || overlapBuffer.Length == 0)
@@ -61,6 +62,10 @@ namespace UPlayGround.Combat
                 if (hitbox.UseSweep && hitbox.HasPreviousShape)
                 {
                     float distance = Vector3.Distance(hitbox.PreviousShape.Center, current.Center);
+                    // 중심 이동이 작아도 회전하는 칼끝은 멀리 움직인다.
+                    if (bridge.HasValue && current.Type == CombatHitboxShapeType.Box)
+                        distance += Quaternion.Angle(hitbox.PreviousShape.Rotation, current.Rotation)
+                                    * Mathf.Deg2Rad * current.HalfExtents.magnitude;
                     sweepDirection = current.Center - hitbox.PreviousShape.Center;
                     sampleCount = Mathf.Clamp(
                         Mathf.CeilToInt(distance / hitbox.SweepStepDistance),
@@ -96,6 +101,11 @@ namespace UPlayGround.Combat
 
                 hitbox.CommitShape(current);
             }
+
+            // 실제 날에 접점 우선권을 주고 같은 창의 대상별 중복 제한을 공유한다.
+            if (bridge.HasValue && hitboxes.Count != 0)
+                CollectShapeHits(ownerRoot, bridge.Value, targetLayer, overlapBuffer, ignoredDamageables,
+                    collectedDamageables, results, includeInvincibleTargets, ownerRoot.forward, null);
 
             return results.Count;
         }

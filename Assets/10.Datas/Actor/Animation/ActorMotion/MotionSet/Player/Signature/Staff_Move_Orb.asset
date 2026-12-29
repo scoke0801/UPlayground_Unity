@@ -86,7 +86,9 @@ MonoBehaviour:
       - rid: 1100002
       - rid: 100003
       - rid: 100001
+      - rid: 819030001
       - rid: 100004
+      - rid: 819030002
       - rid: 100002
     internalBlendDuration: 0.1
     baseLayerIndex: 0
@@ -130,7 +132,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Bolt
         audioClip: {fileID: 8300000, guid: cc7c14ee2bd322a4d8851f8f07ed10e6, type: 3}
         volume: 0.52
         is3D: 1
@@ -174,8 +176,8 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        projectilePrefab: {fileID: 3907672296152656769, guid: 94e00e98db5943e4c83e23c09447b7b3, type: 3}
-        projectileDefinition: {fileID: 0}
+        projectilePrefab: {fileID: 0}
+        projectileDefinition: {fileID: 11400000, guid: 38edec6f0d1549bfbe9c9c87982418b2, type: 2}
         spawnPattern:
           rid: 5341828300924256447
         spawnPointName:
@@ -185,6 +187,10 @@ MonoBehaviour:
         hitPhaseIndex: 0
         lightRelease: 2
         damage: 10
+        trailMaterial: {fileID: 2100000, guid: 9049536e0d424927aa4b398d995ff03c, type: 2}
+        trailTint: {r: 1, g: 0.35, b: 0.94, a: 1}
+        trailSeconds: 0.24
+        trailWidth: 0.3922
         barrelBlendTime: 0
         targetMode: 0
         targetOffset: {x: 0, y: 0, z: 0}
@@ -219,8 +225,8 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        projectilePrefab: {fileID: 3907672296152656769, guid: 94e00e98db5943e4c83e23c09447b7b3, type: 3}
-        projectileDefinition: {fileID: 0}
+        projectilePrefab: {fileID: 0}
+        projectileDefinition: {fileID: 11400000, guid: 38edec6f0d1549bfbe9c9c87982418b2, type: 2}
         spawnPattern:
           rid: 5341828300924256447
         spawnPointName:
@@ -230,6 +236,10 @@ MonoBehaviour:
         hitPhaseIndex: 1
         lightRelease: 1
         damage: 10
+        trailMaterial: {fileID: 2100000, guid: 9049536e0d424927aa4b398d995ff03c, type: 2}
+        trailTint: {r: 1, g: 0.35, b: 0.94, a: 1}
+        trailSeconds: 0.24
+        trailWidth: 0.3922
         barrelBlendTime: 0
         targetMode: 0
         targetOffset: {x: 0, y: 0, z: 0}
@@ -264,3 +274,33 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.3093022
+        endTime: 0.3193022
+        particlePrefab: {fileID: 8987684201510529336, guid: 5a6b31f3844fa444abd94845f1b1977a, type: 3}
+        replacesWeaponTrail: 1
+        scale: 1.12
+        poolCapacity: 6
+        offset: {x: 0.31, y: 1.32, z: 0.8}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.3093022
+        endTime: 0.3193022
+        particlePrefab: {fileID: 8987684201510529336, guid: 5a6b31f3844fa444abd94845f1b1977a, type: 3}
+        replacesWeaponTrail: 1
+        scale: 1.12
+        poolCapacity: 6
+        offset: {x: -0.31, y: 1.32, z: 0.8}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

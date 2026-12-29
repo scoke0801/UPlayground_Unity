@@ -709,6 +709,32 @@ namespace UPlayGround.Ability.Tests
         private static PartyConfigSO.CompanionSettings Rules => AssetDatabase.LoadAssetAtPath<PartyConfigSO>(
             "Assets/10.Datas/Party/PartyConfig.asset").companions;
 
+        [TestCase("Bow_Move_Light0", true)]
+        [TestCase("Staff_Move_Light0", true)]
+        [TestCase("GreatSword_Move_Light0", false)]
+        public void 연계는_사격_모션에서만_발사_이벤트를_사용한다(string key, bool ranged)
+        {
+            var motion = AssetDatabase.LoadAssetAtPath<MotionSetAsset>(
+                "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/" + key + ".asset");
+            Assert.IsNotNull(motion);
+            float release = CompanionActor.LinkReleaseTime(motion);
+            Assert.AreEqual(ranged, release >= 0f);
+            if (ranged)
+                Assert.Less(release + Rules.linkRange / Rules.linkShotSpeed + Rules.linkRecovery,
+                    Rules.linkPauseSeconds);
+        }
+
+        [Test]
+        public void 근접_연계는_짧아도_대시가_보이고_최대_거리에서도_시간_안에_끝난다()
+        {
+            var rules = Rules;
+            Assert.AreEqual(0f, rules.LinkDashDuration(rules.linkReach));
+            Assert.Greater(rules.linkDashMinSeconds, 0f);
+            Assert.AreEqual(rules.linkDashMinSeconds, rules.LinkDashDuration(rules.linkReach + .1f));
+            Assert.Less(rules.LinkDashDuration(rules.linkRange) + rules.linkStrikeDelay + rules.linkRecovery,
+                rules.linkPauseSeconds);
+        }
+
         [Test]
         public void 공격_후_적이_교차해도_한_보폭_밖으로_벗어나기_전까지_대기한다()
         {
@@ -812,7 +838,7 @@ namespace UPlayGround.Ability.Tests
             float chase = CompanionSteering.PursuitRange(rules, true);
             Assert.That(chase, Is.LessThanOrEqualTo(rules.exchangeRange));
             Assert.That(chase, Is.LessThanOrEqualTo(rules.radius));
-            Assert.That(CompanionSteering.PursuitRange(rules, false), Is.InRange(rules.breakResponseRange, chase - rules.stopDistance));
+            Assert.That(CompanionSteering.PursuitRange(rules, false), Is.InRange(rules.reach, chase - rules.stopDistance));
             var limited = new PartyConfigSO.CompanionSettings { radius = 2, exchangeRange = 0 };
             Assert.AreEqual(2f, CompanionSteering.PursuitRange(limited, true));
         }

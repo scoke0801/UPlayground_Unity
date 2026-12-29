@@ -5,6 +5,7 @@ using UPlayGround.Data.EnumType;
 using UPlayGround.Components;
 using UPlayGround.Manager;
 using UPlayGround.Gameplay.Tag;
+using UPlayGround.State;
 
 namespace UPlayGround.Animation
 {
@@ -23,6 +24,23 @@ namespace UPlayGround.Animation
         internal bool IsPlayingMoveSource(GameplayTag slot) =>
             PlayingSlot == slot && CurrentMotionAsset == ResolveMotionSetAsset(slot);
         internal WeaponType ActiveMovementWeapon => GetActiveWeaponTypeForMotion(MotionTags.Run);
+
+        protected override ActorAnimationMotionSet ResolveActionWalkSource()
+        {
+            if (!_playerActor || !_playerEquipment || !_playerActorAnimationMotionSet ||
+                _playerActor.Animator != this || !_playerActor.PlayerController) return null;
+
+            bool walking = _playerActor.PlayerController.CurrentState switch
+            {
+                PlayerAttackState attack => attack.UsesActionWalk,
+                PlayerChargeState charge => charge.UsesActionWalk,
+                PlayerGroundMoveState => _playerActor.IsAiming,
+                _ => false,
+            };
+            if (!walking) return null;
+            var weapon = _playerActorAnimationMotionSet.GetActorAnimationMotionSet(_playerEquipment.GetMainWeaponType());
+            return weapon ? weapon.GetActionWalkSource() : null;
+        }
 
         protected override ActorAnimationMotionSet ResolveStrideSource(GameplayTag slot)
         {

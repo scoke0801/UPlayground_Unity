@@ -250,6 +250,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "BreakLink",
+                    "type": "Button",
+                    "id": "af13ce91-d13a-42d6-a659-335a56f052dc",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "SuperJump",
                     "type": "Button",
                     "id": "7613f97f-ef75-4923-9a9a-f17dda707c14",
@@ -1019,6 +1028,17 @@
                     "action": "ElementBuff",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "1e068a66-a0ec-40ce-b305-c69086d65b22",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "BreakLink",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 },
                 {
                     "name": "",

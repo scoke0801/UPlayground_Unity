@@ -9,6 +9,7 @@ namespace UPlayGround.Components
     public readonly struct PlayerResidualAttackSnapshot
     {
         public readonly PlayerActor OwnerPlayer;
+        public readonly Data.Combat.CombatElement WeaponImbue;
         public readonly CharacterModelData SourceModel;
         public readonly CharacterActorType CharacterType;
         public readonly AttackData CurrentAttackData;
@@ -55,6 +56,8 @@ namespace UPlayGround.Components
             Vector3 attackIntentDirection = default)
         {
             OwnerPlayer = ownerPlayer;
+            WeaponImbue = ownerPlayer && ownerPlayer.HasElementOverride
+                ? ownerPlayer.CurrentElement : Data.Combat.CombatElement.None;
             SourceModel = sourceModel;
             CharacterType = characterType;
             CurrentAttackData = currentAttackData;

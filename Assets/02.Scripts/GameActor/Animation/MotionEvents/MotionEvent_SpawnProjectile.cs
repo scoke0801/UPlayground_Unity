@@ -80,6 +80,9 @@ namespace UPlayGround.Data.Event
         [Tooltip("레거시 폴백 전용. 신규 투사체는 hitPhaseIndex로 Ability 히트 페이즈를 사용하세요.")]
         public float damage = 10f;
         [Min(0f)] public float barrelBlendTime;
+        public Material trailMaterial;
+        public Color trailTint = Color.white;
+        [Min(0)] public float trailSeconds, trailWidth;
 
         [Header("Targeting Setting")]
         public ProjectileTargetMode targetMode = ProjectileTargetMode.Forward;
@@ -380,6 +383,10 @@ namespace UPlayGround.Data.Event
                 origin = origin,
                 logicalOrigin = actor.transform.position,
                 barrelBlendTime = barrelBlendTime,
+                trailMaterial = trailMaterial,
+                trailTint = trailTint,
+                trailSeconds = trailSeconds,
+                trailWidth = trailWidth,
                 direction = shotDirection,
                 volleyIndex = volleyIndex,
                 hasTargetPosition = hasTargetPosition,

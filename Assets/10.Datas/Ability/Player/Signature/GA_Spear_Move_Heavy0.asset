@@ -19,7 +19,8 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - impactRole: 0
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: 06587b6539a0ad9438c96036a25a8229, type: 2}
         weaponHit:
           fervor: 75
           thrust: 1

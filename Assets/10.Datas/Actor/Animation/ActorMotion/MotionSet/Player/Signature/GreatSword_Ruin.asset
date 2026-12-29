@@ -118,6 +118,9 @@ MonoBehaviour:
       clipEndTime: 1.98
       playbackSpeed: 0.952668
       events:
+      - rid: 805018002
+      - rid: 805018001
+      - rid: 805018000
       - rid: 2100003
       - rid: 1100003
       - rid: 100001
@@ -260,3 +263,49 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.2
+        endTime: 0.21
+        particlePrefab: {fileID: 4290894076187899954, guid: 55f0570b831fcab4cb586af0a9553838, type: 3}
+        scale: 0.55
+        spawnPointName:
+        offset: {x: 0, y: 1, z: 0.35}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.81
+        endTime: 0.82
+        particlePrefab: {fileID: 3783590908752521272, guid: a5e862a822ebc0744a873392fd36220f, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.84
+        poolCapacity: 6
+        offset: {x: 0, y: 1.08, z: 0.21}
+        rotationOffset: {x: 0, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.96
+        endTime: 0.97
+        particlePrefab: {fileID: 5676799374991384234, guid: 562c990ec62b28e4a8df7719731e097d, type: 3}
+        poolCapacity: 8
+        scale: 0.7
+        spawnPointName:
+        offset: {x: 0, y: 0.08, z: 1.3}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5

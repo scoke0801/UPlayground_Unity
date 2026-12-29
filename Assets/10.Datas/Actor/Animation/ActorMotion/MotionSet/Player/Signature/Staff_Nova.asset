@@ -91,6 +91,9 @@ MonoBehaviour:
       clipEndTime: 1.14
       playbackSpeed: 1.07947
       events:
+      - rid: 805018002
+      - rid: 805018001
+      - rid: 805018000
       - rid: 2100002
       - rid: 1100002
       - rid: 100001
@@ -137,7 +140,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Bolt
         audioClip: {fileID: 8300000, guid: f91933e689ccf6048a0d02ba2299d8b9, type: 3}
         volume: 0.52
         is3D: 1
@@ -195,3 +198,50 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.06
+        endTime: 0.07
+        poolCapacity: 8
+        particlePrefab: {fileID: 3961871700066054596, guid: 8d84ad11b61e1fa4cba9e319c72569ac, type: 3}
+        scale: 0.6
+        spawnPointName:
+        offset: {x: 0, y: 1.25, z: 0.5}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.23
+        endTime: 0.24
+        particlePrefab: {fileID: 8779713671050470391, guid: a8a324962741c55438bc0905fedb27ab, type: 3}
+        replacesWeaponTrail: 1
+        scale: 2.45
+        poolCapacity: 6
+        offset: {x: 0, y: 0.08, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.23
+        endTime: 0.24
+        poolCapacity: 8
+        particlePrefab: {fileID: 3961871700066054596, guid: 8d84ad11b61e1fa4cba9e319c72569ac, type: 3}
+        scale: 0.39
+        spawnPointName:
+        offset: {x: 0, y: 1, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5

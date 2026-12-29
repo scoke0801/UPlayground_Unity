@@ -32,6 +32,7 @@ namespace UPlayGround.Components
         public Transform RightFootBone;
 
         public SerializedDictionary<ActorSocketType, Transform> SocketDict => _socketDict;
+        public bool TryGetSocket(ActorSocketType type, out Transform socket) => _socketDict.TryGetValue(type, out socket);
         public PlayerCharacterDefinitionSO Definition => _definition;
         public CharacterActorType characterType =>
             _definition != null

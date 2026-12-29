@@ -19,7 +19,8 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - impactRole: 0
+      - impactRole: 3
+        contactFeedback: {fileID: 11400000, guid: 773715eef5678674d804a1e1573e8138, type: 2}
         weaponHit:
           stars: 1
         environment:
@@ -94,7 +95,8 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - impactRole: 0
+      - impactRole: 1
+        contactFeedback: {fileID: 11400000, guid: 773715eef5678674d804a1e1573e8138, type: 2}
         weaponHit:
           tally: 1
         environment:
@@ -151,7 +153,7 @@ MonoBehaviour:
             trailIntensity: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0

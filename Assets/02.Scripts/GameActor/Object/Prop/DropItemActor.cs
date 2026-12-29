@@ -121,6 +121,7 @@ namespace UPlayGround
             return this;
         }
 
+        public string InteractionLabel => "줍기";
         public InteractableActorSO GetData()
         {
             return _interactionData;

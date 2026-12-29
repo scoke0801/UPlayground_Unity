@@ -43,6 +43,9 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 505140129d10489b9193dfe019aff523, type: 2}
   overrideCharge: 1
   charge:
+    stageSounds:
+    - Contact_Draw
+    - ""
     stance: {fileID: 11400000, guid: 3bc5b7bf5ccf4234bf5abc4949e94c75, type: 2}
     stanceSeconds: 0.18
     readySeconds: 0.45

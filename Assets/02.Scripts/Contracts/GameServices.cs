@@ -26,6 +26,16 @@ using UPlayGround.Data.Reward;
 
 namespace UPlayGround.Manager
 {
+    /// <summary>기존 FX 갱신 수명에서 지속 입자를 대여하고 자연 소멸 뒤 재사용한다.</summary>
+    public interface IParticleEffectService : IGameService
+    {
+        ParticleSystem RentParticles(GameObject prefab, int maximum);
+        ParticleSystem RentParticles(GameObject prefab, int maximum, Color tint) => RentParticles(prefab, maximum);
+        void ReturnParticles(ParticleSystem particles, bool clear);
+        // 지연 방출을 포함한 단발 효과는 방출기를 중지하지 않고 자연 종료를 기다린다.
+        void ReturnAfterPlayback(ParticleSystem particles) => ReturnParticles(particles, false);
+    }
+
     public enum RewardExperienceRecipient
     {
         BattleParty = 0,

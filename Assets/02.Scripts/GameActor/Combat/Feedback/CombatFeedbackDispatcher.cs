@@ -77,6 +77,22 @@ namespace UPlayGround.Combat
 
         public static void ShowHitFx(in CombatFeedbackContext context)
         {
+            var profile = context.Hit.ContactFeedback;
+            if (profile != null && profile.particles != null &&
+                Services.TryGet<IParticleEffectService>(out var pool))
+            {
+                var particles = pool.RentParticles(profile.particles, profile.capacity);
+                // 풀 상한에 걸렸을 때 일반 FX를 추가 생성하지 않는다.
+                if (particles == null) return;
+                var rotation = ResolveHitFxRotation(context.AttackDirection);
+                particles.transform.SetPositionAndRotation(context.HitPoint,
+                    rotation == default ? Quaternion.identity : rotation);
+                // 0초 버스트를 먼저 방출하고, 꼬리 입자만 자연 소멸시킨다.
+                particles.Simulate(0.001f, true, true, false);
+                particles.Play(true); // Simulate가 남긴 일시 정지를 풀어 잔여 입자가 사라지게 한다.
+                pool.ReturnParticles(particles, false);
+                return;
+            }
             ShowHitFx(context.HitFxKey, context.HitPoint, context.AttackDirection);
         }
 
@@ -137,8 +153,14 @@ namespace UPlayGround.Combat
         /// </summary>
         public static void PlayDamageImpact(in CombatResult result)
         {
-            PlayDamageImpact(result.Hit, result.Damage.IsCritical);
+            if (IsDamageContact(result))
+                PlayDamageImpact(result.Hit, result.Damage.IsCritical, result.Hit.ImpactRole,
+                    result.DefenseOutcome == DefenseOutcome.GuardBreak);
         }
+
+        public static bool IsDamageContact(in CombatResult result) =>
+            result.DamageApplied && result.FinalDamage > 0f &&
+            result.DefenseOutcome is DefenseOutcome.None or DefenseOutcome.UnblockableHit or DefenseOutcome.GuardBreak;
 
         public static void PlayDamageImpact(in HitContext hit, bool isCritical,
             PlayerImpactRole role = PlayerImpactRole.Default, bool exposed = false)
@@ -153,9 +175,13 @@ namespace UPlayGround.Combat
                 var tier = policy.ResolveContact(hit.AttackKind, hit.IsCounterAttack || hit.UseCounterHitFeedback, role, exposed);
                 if (tier.maxDuration > 0f)
                 {
-                    string sound = isCritical && !exposed && HasSound(GameSoundKey.CombatHitCritical)
-                        ? GameSoundKey.CombatHitCritical : tier.sound;
-                    Svc.Sound?.PlaySfx(HasSound(sound) ? sound : ResolveImpactSoundKey(hit, isCritical), position);
+                    var profile = hit.ContactFeedback;
+                    bool haft = hit.WeaponHit.thrust && hit.Attacker.Techniques?.IsHaftContact(hit.HitPoint) == true;
+                    string dedicated = profile != null && !exposed ? profile.SoundAt(hit.SpentCells, haft) : null;
+                    string sound = ContactSound(Svc.Sound, dedicated, tier.sound, isCritical && !exposed);
+                    bool useDedicated = sound != null && sound == dedicated;
+                    float volume = useDedicated && (hit.HitPhaseIndex & 1) != 0 ? profile.offbeatVolume : 1f;
+                    Svc.Sound?.PlaySfx(HasSound(sound) ? sound : ResolveImpactSoundKey(hit, isCritical), position, volume);
                     if (tier.hapticDuration > 0f)
                         Svc.Input?.PlayCombatHaptic(tier.lowMotor, tier.highMotor, tier.hapticDuration);
                     return;
@@ -222,6 +248,14 @@ namespace UPlayGround.Combat
             return IsHeavyImpact(hit)
                 ? GameSoundKey.CombatHitHeavy
                 : GameSoundKey.CombatHitLight;
+        }
+
+        /// <summary>전용 클립을 잃어도 같은 접촉의 일반 충돌음은 남긴다.</summary>
+        public static string ContactSound(ISoundService service, string dedicated, string fallback, bool critical)
+        {
+            if (!string.IsNullOrEmpty(dedicated) && service?.HasSound(dedicated) == true) return dedicated;
+            return critical && service?.HasSound(GameSoundKey.CombatHitCritical) == true
+                ? GameSoundKey.CombatHitCritical : fallback;
         }
 
         private static bool HasSound(string key) => Svc.Sound?.HasSound(key) == true;
@@ -319,6 +353,8 @@ namespace UPlayGround.Combat
                 skipCamera |= tier.skipCamera;
                 bool manual = attack.HasExplicitHitStop;
                 duration = tier.StopDuration(manual, attack.HasMotionImpact, reaction?.hitStopDuration ?? 0f);
+                // 연타의 짧은 정지로 붕괴 보상이 사라지지 않게 한다. 명시적인 무정지는 유지한다.
+                if (exposed && duration > 0f) duration = Mathf.Max(duration, tier.duration);
                 scale = (manual || attack.HasMotionImpact) && reaction != null ? reaction.hitStopScale : tier.timeScale;
                 pulse = tier.pulse;
             }

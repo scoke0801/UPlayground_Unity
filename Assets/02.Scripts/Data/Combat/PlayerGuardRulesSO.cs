@@ -14,6 +14,43 @@ namespace UPlayGround.Data.Combat
         [Min(0)] public float perfectDodgeWindow;
         [Range(0, 1)] public float bossBreakFraction;
         [Min(0)] public float bossStaggerSeconds;
+        [System.Serializable]
+        public sealed class RotationRules
+        {
+            public bool enabled;
+            public float[] periods, radii, speeds, steering;
+            public float warmup, spread, drain, recovery, delay, minimum, tired, weak;
+            public float prime, lend, refund, hardCost, repelDistance, repelGauge;
+            public int replyPhase;
+            public float groupRange, hookGap, biteGap, jawSeconds;
+            public string[] wind;
+            public string sparks, pillar;
+            public Color[] colors;
+            [Tooltip("날의 폭과 지나온 각도(도)")]
+            public Vector2[] bladeProfiles;
+            public Material bladeLight;
+
+            // 한 프레임이 여러 바퀴에 걸치면 호출자가 남은 시간을 다음 단에 넘긴다.
+            public bool Advance(int index, ref float remaining, ref float elapsed, float breath, out float after)
+            {
+                float step = Mathf.Min(remaining, periods[index] - elapsed);
+                remaining -= step;
+                elapsed += step;
+                after = Mathf.Max(0f, breath - step / drain);
+                return elapsed + 1e-6f >= periods[index];
+            }
+
+            public int Level(int completeTurns) => completeTurns >= 3 ? 3 : completeTurns >= 1 ? 2 : 1;
+
+            public float Repel(int level, float breath, EnumType.AttackReactionType reaction, bool projectile, bool unblockable)
+            {
+                if (unblockable || level < 2 || reaction >= EnumType.AttackReactionType.Stun) return 0;
+                if (projectile || reaction <= EnumType.AttackReactionType.Hit) return refund;
+                return level == 3 && breath > hardCost ? -hardCost : 0;
+            }
+        }
+
+        public RotationRules rotation;
         public enum Resource { None, Mark, Momentum, Star, Fervor }
         [Header("적중 보상")]
         public Resource resource;
@@ -62,6 +99,8 @@ namespace UPlayGround.Data.Combat
             secondsFromExit >= -snapEarly && secondsFromExit <= snapLate;
 
         [Min(0)] public float markLife;
+        public ContactFeedbackSO markBurstContact;
+        public string cellEarnedSound;
         [Header("회피 중 약공격")]
         [Min(0)] public float dodgeStrikeDistance, dodgeStrikeSeconds, dodgeStrikeSafe;
         [Min(1)] public float dodgeStrikeEase;

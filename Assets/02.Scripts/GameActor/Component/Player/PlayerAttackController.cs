@@ -70,6 +70,7 @@ namespace UPlayGround.Components
             data.reactionData = phase.reactionProfile?.Resolve();
             data.reactionProfile = phase.reactionProfile;
             data.impactRole = phase.impactRole;
+            data.contactFeedback = phase.contactFeedback;
             data.motionImpact = default;
         }
 
@@ -136,6 +137,8 @@ namespace UPlayGround.Components
                 reactionData = source.reactionData,
                 reactionProfile = source.reactionProfile,
                 impactRole = source.impactRole,
+                contactFeedback = source.contactFeedback,
+                spentCells = source.spentCells,
             };
         }
     }

@@ -113,7 +113,9 @@ MonoBehaviour:
       - rid: 2100003
       - rid: 1100003
       - rid: 100001
+      - rid: 819030001
       - rid: 100002
+      - rid: 819030002
       - rid: 100003
     internalBlendDuration: 0.1
     baseLayerIndex: 0
@@ -157,7 +159,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Sweep
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -178,7 +180,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Sweep
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -273,3 +275,33 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.036325
+        endTime: 0.046325
+        particlePrefab: {fileID: 3347121806962099211, guid: acfa21027a819764daf981f366786cd3, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.76
+        poolCapacity: 6
+        offset: {x: 0, y: 1.02, z: 0.13}
+        rotationOffset: {x: 0, y: 0, z: -9}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.4087995
+        endTime: 0.4187995
+        particlePrefab: {fileID: 3347121806962099211, guid: acfa21027a819764daf981f366786cd3, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.76
+        poolCapacity: 6
+        offset: {x: 0, y: 1.02, z: 0.13}
+        rotationOffset: {x: 0, y: 0, z: -15}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

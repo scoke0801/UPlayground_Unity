@@ -1,0 +1,908 @@
+{
+  "Assets/06.Sounds/SFX/Contact/Nick.wav": {
+    "keys": [
+      "Contact_Flurry0",
+      "Contact_Flurry1",
+      "Contact_Flurry2",
+      "Contact_Flurry3",
+      "Contact_Nick"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\daggerhit.wav",
+        0.0,
+        0.1577,
+        1,
+        1.08,
+        0,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.1903,
+        0.27,
+        1.25,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/NickB.wav": {
+    "keys": [
+      "Contact_Flurry0",
+      "Contact_Flurry1",
+      "Contact_Flurry2",
+      "Contact_Flurry3",
+      "Contact_Nick"
+    ],
+    "layers": [
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_07.wav",
+        0.0319,
+        0.2196,
+        0.77,
+        1.26,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\daggerhit.wav",
+        0.0,
+        0.1624,
+        0.42,
+        1.16,
+        9,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Cross.wav": {
+    "keys": [
+      "Contact_Cross"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\daggercross.wav",
+        0.0138,
+        0.4558,
+        0.91,
+        1,
+        0,
+        0
+      ],
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_08.wav",
+        0.0,
+        0.3139,
+        0.76,
+        0.72,
+        6,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.3016,
+        0.92,
+        0.68,
+        10,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactSoft_heavy_003.ogg",
+        0.0,
+        0.3486,
+        0.85,
+        0.83,
+        22,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Edge.wav": {
+    "keys": [
+      "Contact_Edge"
+    ],
+    "layers": [
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_07.wav",
+        0.0319,
+        0.2759,
+        0.84,
+        1,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\pierce.wav",
+        0.0,
+        0.2832,
+        0.29,
+        1.18,
+        4,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactWood_heavy_002.ogg",
+        0.0,
+        0.2538,
+        0.42,
+        1.04,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/EdgeB.wav": {
+    "keys": [
+      "Contact_Edge"
+    ],
+    "layers": [
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_08.wav",
+        0.0,
+        0.2484,
+        0.83,
+        1.08,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\daggerhit.wav",
+        0.0,
+        0.223,
+        0.43,
+        1,
+        7,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Cleave.wav": {
+    "keys": [
+      "Contact_Cleave"
+    ],
+    "layers": [
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_08.wav",
+        0.0,
+        0.3071,
+        0.96,
+        0.83,
+        0,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.2692,
+        0.77,
+        0.72,
+        7,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\daggercross.wav",
+        0.0138,
+        0.3002,
+        0.33,
+        0.8,
+        12,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Quake.wav": {
+    "keys": [
+      "Contact_Quake"
+    ],
+    "layers": [
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_07.wav",
+        0.0319,
+        0.3447,
+        0.76,
+        0.66,
+        0,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.271,
+        0.87,
+        0.56,
+        4,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\axeslam.wav",
+        0.0,
+        0.4213,
+        0.78,
+        0.92,
+        16,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactWood_heavy_002.ogg",
+        0.0,
+        0.2921,
+        0.53,
+        0.67,
+        38,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Ground.wav": {
+    "keys": [
+      "Contact_Ground"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\axeslam.wav",
+        0.0,
+        0.3608,
+        0.86,
+        0.8,
+        0,
+        680
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactWood_heavy_002.ogg",
+        0.0,
+        0.2746,
+        0.4,
+        0.69,
+        53,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactSoft_heavy_003.ogg",
+        0.0,
+        0.2263,
+        0.65,
+        0.62,
+        86,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Spike.wav": {
+    "keys": [
+      "Contact_Spike"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\pierce.wav",
+        0.0,
+        0.2938,
+        0.88,
+        1.18,
+        0,
+        0
+      ],
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_07.wav",
+        0.0319,
+        0.299,
+        0.48,
+        1.09,
+        4,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/SpikeB.wav": {
+    "keys": [
+      "Contact_Spike"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\pierce.wav",
+        0.0,
+        0.2729,
+        0.82,
+        1.07,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\daggerhit.wav",
+        0.0,
+        0.2381,
+        0.47,
+        0.96,
+        7,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Drive.wav": {
+    "keys": [
+      "Contact_Drive"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\piercebig.wav",
+        0.0,
+        0.374,
+        0.85,
+        1,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\hafthit.wav",
+        0.0,
+        0.2,
+        0.61,
+        0.82,
+        12,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.3022,
+        0.44,
+        0.8,
+        6,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Haft.wav": {
+    "keys": [
+      "Contact_Haft"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\hafthit.wav",
+        0.0,
+        0.185,
+        0.83,
+        1,
+        0,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactWood_heavy_002.ogg",
+        0.0,
+        0.2109,
+        0.64,
+        1.14,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Bash.wav": {
+    "keys": [
+      "Contact_Bash"
+    ],
+    "layers": [
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactMetal_heavy_000.ogg",
+        0.0,
+        0.1544,
+        0.48,
+        0.52,
+        0,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.2342,
+        1,
+        0.77,
+        3,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\hafthit.wav",
+        0.0,
+        0.2,
+        0.81,
+        0.79,
+        8,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactWood_heavy_002.ogg",
+        0.0,
+        0.226,
+        0.42,
+        0.81,
+        18,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Riposte.wav": {
+    "keys": [
+      "Contact_Riposte"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\riposte.wav",
+        0.0,
+        0.609,
+        0.78,
+        1,
+        0,
+        0
+      ],
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_07.wav",
+        0.0319,
+        0.5332,
+        0.72,
+        0.83,
+        5,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.5229,
+        0.78,
+        0.86,
+        10,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Chop.wav": {
+    "keys": [
+      "Contact_Chop"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\axehit.wav",
+        0.0,
+        0.195,
+        0.9,
+        1,
+        0,
+        0
+      ],
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_08.wav",
+        0.0,
+        0.2189,
+        0.58,
+        1.14,
+        3,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/ChopB.wav": {
+    "keys": [
+      "Contact_Chop"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\axehit.wav",
+        0.0,
+        0.1697,
+        0.86,
+        0.87,
+        0,
+        0
+      ],
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_07.wav",
+        0.0319,
+        0.2309,
+        0.63,
+        1.07,
+        9,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Split.wav": {
+    "keys": [
+      "Contact_Split"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\axecrack.wav",
+        0.0,
+        0.424,
+        0.74,
+        1,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\axeslam.wav",
+        0.0,
+        0.424,
+        0.82,
+        1,
+        0,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.2598,
+        0.82,
+        0.6,
+        4,
+        0
+      ],
+      [
+        "Assets\\ExternalAssets\\SFX\\Deadly Kombat Free version\\blade_hit_08.wav",
+        0.0,
+        0.2966,
+        0.53,
+        0.72,
+        12,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Arrow.wav": {
+    "keys": [
+      "Contact_Arrow"
+    ],
+    "layers": [
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactWood_heavy_002.ogg",
+        0.0,
+        0.196,
+        0.67,
+        1.12,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\daggerhit.wav",
+        0.0,
+        0.2065,
+        0.61,
+        1.18,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\mark.wav",
+        0.0,
+        0.1875,
+        0.47,
+        1.14,
+        8,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Mark.wav": {
+    "keys": [
+      "Contact_Mark"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\markpop.wav",
+        0.0,
+        0.422,
+        0.97,
+        1,
+        0,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactPunch_heavy_001.ogg",
+        0.0078,
+        0.3464,
+        0.59,
+        0.81,
+        4,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\pierce.wav",
+        0.0,
+        0.3354,
+        0.39,
+        0.82,
+        13,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Spark.wav": {
+    "keys": [
+      "Contact_Spark"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\star.wav",
+        0.0,
+        0.2244,
+        0.37,
+        1.24,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\starbreak.wav",
+        0.0,
+        0.2281,
+        0.5,
+        1.26,
+        0,
+        0
+      ],
+      [
+        "ArtSource\\Audio\\Kenney\\ImpactSounds\\impactSoft_heavy_003.ogg",
+        0.0,
+        0.2353,
+        0.59,
+        1.3,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Burst.wav": {
+    "keys": [
+      "Contact_Burst"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\starbang.wav",
+        0.0,
+        0.537,
+        0.97,
+        1,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\starbreak.wav",
+        0.0,
+        0.416,
+        0.67,
+        0.8,
+        17,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\axeslam.wav",
+        0.0,
+        0.531,
+        0.5,
+        1,
+        6,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Slash.wav": {
+    "keys": [
+      "Contact_Slash"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\daggerswing.wav",
+        0.0011,
+        0.1531,
+        0.86,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Sweep.wav": {
+    "keys": [
+      "Contact_Sweep"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\axeswing.wav",
+        0.0084,
+        0.3687,
+        0.82,
+        1.17,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\daggerswing.wav",
+        0.0011,
+        0.1556,
+        0.21,
+        0.77,
+        38,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Spin.wav": {
+    "keys": [
+      "Contact_Spin"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\axespin.wav",
+        0.0095,
+        0.24,
+        1,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Thrust.wav": {
+    "keys": [
+      "Contact_Thrust"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\thrust.wav",
+        0.0011,
+        0.17,
+        1,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Draw.wav": {
+    "keys": [
+      "Contact_Draw"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\sheathe.wav",
+        0.0,
+        0.302,
+        1,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Flash.wav": {
+    "keys": [
+      "Contact_Flash"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\iaido.wav",
+        0.0006,
+        0.3056,
+        0.82,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Nock.wav": {
+    "keys": [
+      "Contact_Nock"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\nock.wav",
+        0.0,
+        0.11,
+        1,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Loose.wav": {
+    "keys": [
+      "Contact_Loose"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\loose.wav",
+        0.0,
+        0.325,
+        1,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Bolt.wav": {
+    "keys": [
+      "Contact_Bolt"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\bolt.wav",
+        0.0,
+        0.187,
+        1,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Pour.wav": {
+    "keys": [
+      "Contact_Pour"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\starpour.wav",
+        0.0293,
+        0.3323,
+        1,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Load.wav": {
+    "keys": [
+      "Contact_Load1",
+      "Contact_Load2"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\cell.wav",
+        0.0,
+        0.1895,
+        0.64,
+        0.78,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\sheathe.wav",
+        0.0,
+        0.1677,
+        0.45,
+        0.69,
+        0,
+        0
+      ]
+    ]
+  },
+  "Assets/06.Sounds/SFX/Contact/Ready.wav": {
+    "keys": [
+      "Contact_Ready"
+    ],
+    "layers": [
+      [
+        "WebGame\\raw\\media\\cellfull.wav",
+        0.0,
+        0.378,
+        0.75,
+        1,
+        0,
+        0
+      ],
+      [
+        "WebGame\\raw\\media\\daggercross.wav",
+        0.0138,
+        0.2708,
+        0.33,
+        0.68,
+        0,
+        0
+      ]
+    ]
+  }
+}

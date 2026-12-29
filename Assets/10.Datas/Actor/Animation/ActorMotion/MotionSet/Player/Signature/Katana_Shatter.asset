@@ -109,6 +109,9 @@ MonoBehaviour:
       clipEndTime: 1.95
       playbackSpeed: 1.21694
       events:
+      - rid: 805018002
+      - rid: 805018001
+      - rid: 805018000
       - rid: 3100003
       - rid: 2100003
       - rid: 1100003
@@ -273,3 +276,49 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.32
+        endTime: 0.33
+        particlePrefab: {fileID: 5982087254432445362, guid: 06f2c19cbe417674cb1828c0ffd2adf0, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.72
+        poolCapacity: 6
+        offset: {x: 0, y: 1.01, z: 0.39}
+        rotationOffset: {x: 90, y: 0, z: 56}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.81
+        endTime: 0.82
+        particlePrefab: {fileID: 6803318328831406689, guid: 11c30c4c03ae5e44e9802a3bd89ea7f5, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.85
+        poolCapacity: 6
+        offset: {x: 0, y: 1.1, z: 0.43}
+        rotationOffset: {x: 0, y: -69, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.914
+        endTime: 0.924
+        poolCapacity: 8
+        particlePrefab: {fileID: 5676799374991384234, guid: 562c990ec62b28e4a8df7719731e097d, type: 3}
+        scale: 0.47
+        spawnPointName:
+        offset: {x: 0, y: 0.08, z: 1}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5

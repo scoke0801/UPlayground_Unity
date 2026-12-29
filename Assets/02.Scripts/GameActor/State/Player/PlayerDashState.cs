@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using KinematicCharacterController;
 using UnityEngine;
 using UPlayGround.Combat;
+using UPlayGround.Data.Event;
 using UPlayGround.Components;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Combat;
@@ -87,6 +88,7 @@ namespace UPlayGround.State
             gameActor.Tags?.AddTag(GameplayTags.State_Dash);
             playerActor?.ComboInputTracker.Push(ComboInputToken.Dash);
             playerController.StartDashCooldown();
+            Svc.EventPublisher?.Send(GameMilestoneEvent.Dodged);
             if (playerActor.GetCombat()?.DefenseController?.Rules is { } rules)
             {
                 _invincibleUntil = Time.time + rules.dodgeInvulnerability;

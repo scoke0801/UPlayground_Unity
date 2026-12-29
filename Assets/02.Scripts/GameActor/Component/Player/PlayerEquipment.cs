@@ -1,7 +1,6 @@
 using System.Collections;
 using System;
 using System.Collections.Generic;
-using INab.Common;
 using UnityEngine;
 using UnityEngine.Animations;
 using UPlayGround.Animation;
@@ -25,6 +24,9 @@ namespace UPlayGround.Components
         [SerializeField, Min(0f)] private float _weaponDissolveDuration = 0.6f;
         [Tooltip("캐릭터 뼈대에 스킨된 내장 주무기는 납도할 때 칼집 쪽 제약으로 전환한다.")]
         [SerializeField] private bool _sheatheBuiltInMainWeapon;
+        [Tooltip("전투를 끝내고 멈췄을 때 재생할 내장 무기 납도 동작")]
+        [SerializeField] private MotionSetAsset _sheatheMotion;
+        internal MotionSetAsset SheatheMotion => SheathConstraint != null ? _sheatheMotion : null;
         internal ParentConstraint SheathConstraint =>
             _sheatheBuiltInMainWeapon && IsMainWeaponEquipped ? _mainWeaponConstraint : null;
 
@@ -61,6 +63,10 @@ namespace UPlayGround.Components
             }
         }
         private ParentConstraint _mainWeaponConstraint = null;
+        private DissolveController _mainWeaponDissolve;
+        private DissolveController _subWeaponDissolve;
+        internal float MainWeaponDissolveAmount => _mainWeaponDissolve ? _mainWeaponDissolve.DissolveAmount : 0f;
+        internal float SubWeaponDissolveAmount => _subWeaponDissolve ? _subWeaponDissolve.DissolveAmount : 0f;
         private bool? _requestedMainWeaponDrawn = null;
         private bool? _requestedSubWeaponDrawn = null;
         private int _mainWeaponDrawRequestVersion = 0;
@@ -151,27 +157,6 @@ namespace UPlayGround.Components
                 _axeObject.SetActive(false);
         }
 
-        public bool IsWeaponTrailDrawable(WeaponTrailEffect trail)
-        {
-            if (trail == null) return false;
-
-            if (IsMainWeaponEquipped &&
-                IsWeaponSlotVisible(_currentMainWeaponObj, _mainWeaponConstraint) &&
-                IsTrailUnderWeaponSlot(trail, _currentMainWeaponObj, _mainWeaponConstraint))
-            {
-                return true;
-            }
-
-            if (IsSubWeaponEquipped &&
-                IsWeaponSlotVisible(_currentSubWeaponObj, _subWeaponConstraint) &&
-                IsTrailUnderWeaponSlot(trail, _currentSubWeaponObj, _subWeaponConstraint))
-            {
-                return true;
-            }
-
-            return false;
-        }
-        
         // [TODO] 테스트 기능
         public void SetWeaponType(WeaponType type)
         {
@@ -218,11 +203,6 @@ namespace UPlayGround.Components
 
             // 시작 장비는 InventoryManager의 보유/장착 데이터로만 시딩한다.
             // 외형은 캐릭터 모델 기본 무기 타입을 유지하므로 여기서 아이템 장착을 실행하지 않는다.
-        }
-
-        private void OnDestroy()
-        {
-            _bladeSurface?.Dispose();
         }
 
         public int GetActiveEquipmentKey(EquipArmorType type)
@@ -356,7 +336,6 @@ namespace UPlayGround.Components
             if (equipPosition == EquipPosition.RightHand)
                 UnequipIncompatibleSubWeapon(weaponType);
 
-            ActorWeaponTrailController.RefreshAttackTrails(this);
             GetComponentInParent<UPlayGround.Combat.CombatHitboxSet>()?.Refresh();
             RequestCameraDitherRefresh();
             return true;
@@ -411,7 +390,6 @@ namespace UPlayGround.Components
             {
                 DestroyEquippedWeapon(slot);
                 ResetWeaponType(slot);
-                ActorWeaponTrailController.RefreshAttackTrails(this);
                 GetComponentInParent<UPlayGround.Combat.CombatHitboxSet>()?.Refresh();
                 RequestCameraDitherRefresh();
                 return;
@@ -435,7 +413,8 @@ namespace UPlayGround.Components
         public void SetRightWeaponType(WeaponType type)
         {
             RestoreHiddenWeaponSlots();
-            if (_weaponConstraints.Count == 0)
+            // 스킨에 직접 연결한 소켓은 Weapon 루트가 없어도 유효하다.
+            if (_weaponConstraints.Count == 0 && _weaponSocketBindings.Count == 0)
                 RefreshWeaponConstraintsFromModel();
 
             _mainWeaponType = type;
@@ -454,7 +433,7 @@ namespace UPlayGround.Components
         public void SetLeftWeaponType(WeaponType type)
         {
             RestoreHiddenWeaponSlots();
-            if (_weaponConstraints.Count == 0)
+            if (_weaponConstraints.Count == 0 && _weaponSocketBindings.Count == 0)
                 RefreshWeaponConstraintsFromModel();
 
             _subWeaponType = type;
@@ -502,6 +481,19 @@ namespace UPlayGround.Components
                    _mainWeaponConstraint.sourceCount >= 2;
         }
 
+        // 검집에서 끝나는 모션은 대기 자세로 넘어가기 전에 제약도 같은 상태로 고정한다.
+        internal void FinishSheathedMotion(MotionSetAsset asset)
+        {
+            if (!SheathConstraint || asset?.motionSet?.curves == null) return;
+            foreach (var curve in asset.motionSet.curves)
+            {
+                if (curve == null || !curve.enabled || curve.channel != MotionCurveChannel.SheatheWeight) continue;
+                if (Mathf.Approximately(curve.Evaluate(1f, 0f), 1f))
+                    SetMainWeaponDrawn(false);
+                return;
+            }
+        }
+
         public void SetMainWeaponDrawn(bool drawn)
         {
             if (!CanToggleMainWeapon())
@@ -523,8 +515,6 @@ namespace UPlayGround.Components
 
             SetWeaponDrawn(_mainWeaponConstraint, drawn);
             IsMainWeaponEquipped = drawn;
-            if (!drawn)
-                ActorWeaponTrailController.SuppressAttackTrails(this);
 
             if (drawn)
                 PlayWeaponDrawFx(_currentMainWeaponObj, _mainWeaponConstraint);
@@ -547,8 +537,6 @@ namespace UPlayGround.Components
 
             SetWeaponDrawn(_subWeaponConstraint, drawn);
             IsSubWeaponEquipped = drawn;
-            if (!drawn)
-                ActorWeaponTrailController.SuppressAttackTrails(this);
 
             if (drawn)
                 PlayWeaponDrawFx(_currentSubWeaponObj, _subWeaponConstraint);
@@ -570,7 +558,6 @@ namespace UPlayGround.Components
             if (!drawn)
             {
                 DissolveDrawnWeapons();
-                ActorWeaponTrailController.SuppressAttackTrails(this);
                 IsMainWeaponEquipped = false;
                 _requestedMainWeaponDrawn = null;
                 onComplete?.Invoke();
@@ -647,7 +634,6 @@ namespace UPlayGround.Components
             else
             {
                 CompleteHideDrawnWeapons();
-                ActorWeaponTrailController.SuppressAttackTrails(this);
             }
         }
 
@@ -1142,6 +1128,10 @@ namespace UPlayGround.Components
             RestoreBuiltInWeaponSharedMaterials(weaponObj);
 
             var dissolve = weaponObj.AddComponent<DissolveController>();
+            if (_mainWeaponConstraint && weaponObj == _mainWeaponConstraint.gameObject)
+                _mainWeaponDissolve = dissolve;
+            else if (_subWeaponConstraint && weaponObj == _subWeaponConstraint.gameObject)
+                _subWeaponDissolve = dissolve;
             dissolve.StartDissolve(_weaponDissolveDuration, destroyOnComplete: false, onComplete: () =>
             {
                 RestoreBuiltInWeaponSharedMaterials(weaponObj);
@@ -1230,7 +1220,6 @@ namespace UPlayGround.Components
             // 이 경우 액터 전체 렌더러와 머티리얼을 다시 만드는 비용을 피한다.
             if (rendererHierarchyChanged)
             {
-                ActorWeaponTrailController.RefreshAttackTrails(this);
                 RequestCameraDitherRefresh();
             }
         }
@@ -1267,27 +1256,6 @@ namespace UPlayGround.Components
             _cameraDitherRefreshCo = null;
         }
 
-        private static bool IsTrailUnderWeaponSlot(WeaponTrailEffect trail, GameObject weaponObj, ParentConstraint constraint)
-        {
-            if (trail == null) return false;
-
-            if (IsTransformUnderWeaponSlot(trail.transform, weaponObj, constraint))
-                return true;
-
-            if (IsTransformUnderWeaponSlot(trail.lineTipTransform, weaponObj, constraint))
-                return true;
-
-            return IsTransformUnderWeaponSlot(trail.lineBottomTransform, weaponObj, constraint);
-        }
-
-        private static bool IsWeaponSlotVisible(GameObject weaponObj, ParentConstraint constraint)
-        {
-            if (weaponObj != null)
-                return HasVisibleRenderer(weaponObj.transform);
-
-            return constraint != null && HasVisibleRenderer(constraint.transform);
-        }
-
         private static bool HasVisibleRenderer(Transform root)
         {
             if (root == null || !root.gameObject.activeInHierarchy) return false;
@@ -1301,19 +1269,6 @@ namespace UPlayGround.Components
             }
 
             return false;
-        }
-
-        private static bool IsTransformUnderWeaponSlot(
-            Transform target,
-            GameObject weaponObj,
-            ParentConstraint constraint)
-        {
-            if (target == null) return false;
-
-            if (weaponObj != null && target.IsChildOf(weaponObj.transform))
-                return true;
-
-            return constraint != null && target.IsChildOf(constraint.transform);
         }
 
         private void RestoreBuiltInSubWeapons()

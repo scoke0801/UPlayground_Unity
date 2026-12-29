@@ -45,7 +45,6 @@ namespace UPlayGround.State
             _combat          = playerActor.GetCombat();
             _equipment       = playerActor.GetPlayerEquipment();
             _equipment?.SetMainWeaponDrawn(true);
-            ActorWeaponTrailController.StartAttackTrails(_equipment != null ? _equipment : playerActor);
             _attackData      = _combat?.ExecuteJumpDashAttack();
             _aerialMovement  = _attackData?.aerialMovement ?? new AerialMovementProfile();
 
@@ -66,7 +65,6 @@ namespace UPlayGround.State
         {
             gameActor.Animator.OnMotionSetCompleted -= ChangeToNextState;
             _combat?.ClearHitTargets();
-            ActorWeaponTrailController.StopAttackTrails(_equipment != null ? _equipment : playerActor);
             base.OnExit(toState);
         }
 

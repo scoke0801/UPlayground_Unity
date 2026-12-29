@@ -18,23 +18,59 @@ namespace UPlayGround.Manager
 
         private void RefreshCompanionHealth() => OnPartyHealthRefreshed?.Invoke();
 
-        /// <summary>플레이어가 열어 준 기회만 사용한다. 공격 명령은 BT의 구조·회피 판단 뒤에 실행된다.</summary>
-        private void OnPartyBreak(MonsterActor target, GameActor source, ulong sequence)
+        /// <summary>락온을 먼저 보고 같은 조건이면 마무리와 같이 근접, 거리 순으로 고른다.</summary>
+        public bool TryGetBreakLink(out MonsterActor target, out CompanionActor partner)
         {
-            if (_player == null || source != _player || target == null || !target.IsAlive()
-                || target.BreakGauge == null || _companions.Count == 0) return;
+            target = null;
+            partner = null;
+            var exposed = MonsterActor.ExposedMonsters;
+            if (exposed.Count == 0 || !_player || !_player.IsAlive() || _companions.Count == 0
+                || _storyProtagonistPresentationHolds > 0 || Time.timeScale <= 0f) return false;
+            var combat = _player.GetCombat();
+            if (!combat || _player.PlayerController?.CurrentState?.StateId == UPlayGround.State.ActorStateId.SpecialBreakAttack)
+                return false;
+            var locked = CameraManager.Instance.GetLockOnTarget();
+            bool remote = true;
+            float nearest = float.PositiveInfinity;
+            for (int i = 0; i < exposed.Count; ++i)
+            {
+                var enemy = exposed[i];
+                if (!enemy || !enemy.isActiveAndEnabled || !enemy.BreakGauge || !enemy.BreakGauge.CanCallCompanion)
+                    continue;
+                bool focus = locked && (locked == enemy.transform || locked.IsChildOf(enemy.transform));
+                bool far = combat.IsRemote(enemy);
+                float distance = (enemy.transform.position - _player.transform.position).sqrMagnitude;
+                if (!focus && target && (far != remote ? far : distance >= nearest)) continue;
+                var candidate = SelectLinkPartner(enemy);
+                if (!candidate) continue;
+                target = enemy;
+                partner = candidate;
+                if (focus) return true;
+                remote = far;
+                nearest = distance;
+            }
+            return partner != null;
+        }
+
+        private CompanionActor SelectLinkPartner(MonsterActor enemy)
+        {
+            var gauge = enemy.BreakGauge;
+            if (gauge.HasLink && gauge.BreakerType != ActiveCharacterType &&
+                _companions.TryGetValue(gauge.BreakerType, out var breaker) && breaker)
+                return breaker.CanCallLink(enemy) ? breaker : null;
+
             CompanionActor nearest = null;
             float best = float.PositiveInfinity;
             foreach (var ally in _companions.Values)
             {
-                if (ally == null || !ally.CanAnswerBreak(target, out float distance)) continue;
+                if (!ally || ally.CharacterType == ActiveCharacterType) continue;
+                float distance = (ally.transform.position - enemy.transform.position).sqrMagnitude;
                 if (distance > best || (distance == best && nearest != null
-                    && (int)ally.CharacterType >= (int)nearest.CharacterType)) continue;
+                    && (int)ally.CharacterType >= (int)nearest.CharacterType) || !ally.CanCallLink(enemy)) continue;
                 nearest = ally;
                 best = distance;
             }
-            if (nearest != null && target.BreakGauge.TryClaimCompanionResponse(sequence))
-                nearest.AnswerBreak(target, sequence);
+            return nearest;
         }
 
         private readonly Dictionary<CharacterActorType, float> _recovery = new();

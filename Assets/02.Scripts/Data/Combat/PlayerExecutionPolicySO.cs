@@ -12,6 +12,23 @@ namespace UPlayGround.Data.Combat
     {
         [Tooltip("플레이어·동료·교대 잔상의 부착형 공격 판정 여유 거리(m)")]
         [Min(0)] public float weaponHitPadding;
+        [System.Serializable]
+        public struct DualBladeReach
+        {
+            [Min(0)] public float height, reach, radius;
+            [Range(0, 90)] public float halfAngle;
+            [Min(0)] public float followSeconds, turnDegreesPerSecond;
+            public LayerMask obstacles;
+
+            public readonly bool ContainsDirection(Vector3 forward, Vector3 offset)
+            {
+                offset.y = 0f;
+                return Vector3.Dot(forward, offset) >= offset.magnitude * Mathf.Cos(halfAngle * Mathf.Deg2Rad);
+            }
+        }
+
+        [Tooltip("쌍검 연타에서 양손 사이를 메우는 전방 캡슐. 길이와 반경은 미터 단위")]
+        public DualBladeReach dualBlade;
         [Min(0)] public float searchRange;
         [Range(0, 180)] public float searchAngle;
         [Range(0, 1)] public float normalHealthRate;

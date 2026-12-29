@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace UPlayGround.Manager
 {
-    /// <summary>무릎이 올라오는 방향으로 치맛단을 열고, 양옆 물리 본의 잔진동을 나눠 전달한다.</summary>
+    /// <summary>무릎과 뒤꿈치가 올라오는 방향으로 치맛단을 열고 양옆 물리 본의 잔진동을 나눠 전달한다.</summary>
     [DisallowMultipleComponent]
     public sealed class ActorClothHem : MonoBehaviour
     {
@@ -13,6 +13,7 @@ namespace UPlayGround.Manager
         {
             public Transform thigh;
             public Transform knee;
+            public Transform foot;
             public Transform hem;
             public Vector3 restOffset;
 
@@ -24,6 +25,7 @@ namespace UPlayGround.Manager
             public Vector3 direction;
             public Vector3 drift;
             public float radians;
+            public float heelRadians;
         }
 
         [SerializeField] private Transform pelvis;
@@ -36,6 +38,11 @@ namespace UPlayGround.Manager
         [SerializeField, Min(.1f)] private float falloff = 1.22f;
         [SerializeField, Min(0f)] private float idleAngle = .126f;
         [SerializeField, Range(.1f, 1.57f)] private float liftLimit = 1.45f;
+        [SerializeField, Range(0f, 1.57f)] private float heelLiftLimit;
+        [SerializeField] private Vector2 heelDropRange = new Vector2(1.59f, .95f);
+        [SerializeField] private Vector2 heelForwardRange = new Vector2(.15f, -.25f);
+        [SerializeField, Range(0f, 1f)] private float heelSide = .48f;
+        [SerializeField, Range(0f, 1f)] private float heelSpread = .1f;
         [SerializeField, Range(0f, .5f)] private float fold = .29f;
         [SerializeField, Range(0f, 1f)] private float sway = .5f;
         [SerializeField, Min(.001f)] private float segmentLength = .17f;
@@ -67,7 +74,13 @@ namespace UPlayGround.Manager
                 _directions[i] = radial.normalized;
             }
 
-            MagicaManager.OnPostSimulation += ApplyHem;
+            // MeshCloth가 현재 자세의 지지 본을 읽도록 먼저 펼친다.
+            // 별도 천 메시 없이 물리 본의 흔들림을 전달할 때는 계산 결과를 기다린다.
+            if (TryGetComponent<MagicaCloth>(out var cloth) &&
+                cloth.SerializeData.clothType == ClothProcess.ClothType.MeshCloth)
+                MagicaManager.OnPreSimulation += ApplyHem;
+            else
+                MagicaManager.OnPostSimulation += ApplyHem;
             _subscribed = true;
         }
 
@@ -76,6 +89,7 @@ namespace UPlayGround.Manager
             if (!_subscribed)
                 return;
 
+            MagicaManager.OnPreSimulation -= ApplyHem;
             MagicaManager.OnPostSimulation -= ApplyHem;
             _subscribed = false;
 
@@ -97,6 +111,8 @@ namespace UPlayGround.Manager
             Matrix4x4 toLocal = Matrix4x4.Rotate(Quaternion.Inverse(restRotation)) * pelvis.worldToLocalMatrix;
             Lift a = MeasureLift(in left, in toLocal);
             Lift b = MeasureLift(in right, in toLocal);
+            bool liftHeel = a.heelRadians > 0f || b.heelRadians > 0f;
+            float rearWeight = liftHeel ? Mathf.Sqrt(Mathf.Max(0f, 1f - heelSide * heelSide)) : 0f;
             for (int i = 0; i < panels.Length; i++)
             {
                 Transform panel = panels[i];
@@ -107,6 +123,16 @@ namespace UPlayGround.Manager
                 float opening = Mathf.Max(ProjectLift(in a, radial), ProjectLift(in b, radial));
                 Vector3 drift = Vector3.Lerp(a.drift, b.drift, .5f * (radial.x + 1f));
                 float angle = CalculateAngle(opening, Vector3.Dot(drift, radial));
+                if (liftHeel)
+                {
+                    // 뒤꿈치에 가까운 뒷자락만 연다. 앞자락까지 움직이면 구를 때 손목에 걸린다.
+                    float rear = -radial.z * rearWeight + heelSpread;
+                    float side = radial.x * heelSide;
+                    float heel = Mathf.Max(a.heelRadians * Mathf.Clamp01((rear - side) / (1f + heelSpread)),
+                        b.heelRadians * Mathf.Clamp01((rear + side) / (1f + heelSpread)));
+                    if (heel > Mathf.Abs(angle))
+                        angle = heel;
+                }
                 Vector3 axis = Vector3.Cross(radial, Vector3.up);
                 panel.localRotation = restRotation * Quaternion.AngleAxis(angle * Mathf.Rad2Deg, axis);
                 panel.localScale = new Vector3(1f, 1f - fold * (1f - Mathf.Cos(angle)), 1f);
@@ -127,8 +153,25 @@ namespace UPlayGround.Manager
             {
                 direction = radial.normalized,
                 drift = toLocal.MultiplyVector(offset),
+                heelRadians = MeasureHeel(in leg, in toLocal, axis),
                 radians = Mathf.Max(0f, rise - idleAngle)
             };
+        }
+
+        private float MeasureHeel(in Leg leg, in Matrix4x4 toLocal, Vector3 thighAxis)
+        {
+            if (!leg.foot || heelLiftLimit <= 0f)
+                return 0f;
+
+            // 허벅지 길이로 정규화해 체형과 루트 배율이 달라도 같은 높이에서 반응한다.
+            float length = thighAxis.magnitude;
+            if (length < 1e-5f)
+                return 0f;
+
+            Vector3 ankle = toLocal.MultiplyVector(leg.foot.position - leg.thigh.position) / length;
+            float raised = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(heelDropRange.x, heelDropRange.y, -ankle.y));
+            float behind = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(heelForwardRange.x, heelForwardRange.y, ankle.z));
+            return heelLiftLimit * raised * behind;
         }
 
         private float ProjectLift(in Lift leg, Vector3 radial)

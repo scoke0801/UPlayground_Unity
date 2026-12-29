@@ -801,7 +801,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3407677716088049748, guid: 01ba96aa1bbc48a88cbf8f9844d88519, type: 3}
+        particlePrefab: {fileID: 2739199243969283750, guid: 2e8bdd14138213d4ea1119ac8463af23, type: 3}
         spawnPointName:
         offset: {x: 0, y: 0.75, z: 1.61}
         rotationOffset: {x: 0, y: 0, z: 0}
@@ -868,7 +868,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3407677716088049748, guid: 01ba96aa1bbc48a88cbf8f9844d88519, type: 3}
+        particlePrefab: {fileID: 2739199243969283750, guid: 2e8bdd14138213d4ea1119ac8463af23, type: 3}
         spawnPointName:
         offset: {x: 0, y: 0.75, z: 1.61}
         rotationOffset: {x: 0, y: 0, z: 0}
@@ -935,7 +935,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3407677716088049748, guid: 01ba96aa1bbc48a88cbf8f9844d88519, type: 3}
+        particlePrefab: {fileID: 2739199243969283750, guid: 2e8bdd14138213d4ea1119ac8463af23, type: 3}
         spawnPointName:
         offset: {x: 0, y: 0.75, z: 1.61}
         rotationOffset: {x: 0, y: 0, z: 0}
@@ -1023,7 +1023,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3407677716088049748, guid: 01ba96aa1bbc48a88cbf8f9844d88519, type: 3}
+        particlePrefab: {fileID: 2739199243969283750, guid: 2e8bdd14138213d4ea1119ac8463af23, type: 3}
         spawnPointName:
         offset: {x: 0, y: 0.75, z: 1.61}
         rotationOffset: {x: 0, y: 0, z: 0}

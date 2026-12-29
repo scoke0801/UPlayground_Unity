@@ -108,6 +108,7 @@ namespace UPlayGround.Components
         private static readonly HashSet<int> _reportedMissingLilToonDissolveProperty = new HashSet<int>();
         
         private float _dissolveDuration = 2f;
+        internal float DissolveAmount { get; private set; }
         private bool _overrideLilToonDissolveNoise;
         private bool _isDissolvePrepared;
         
@@ -223,6 +224,7 @@ namespace UPlayGround.Components
         {
             StopAllCoroutines();
             StopSurfaceDeathDissolve();
+            DissolveAmount = 0f;
 
             RestoreOriginalSharedMaterials(enableRenderers: true);
 
@@ -710,7 +712,8 @@ namespace UPlayGround.Components
         }
 
         private void SetDissolveAmount(float amount)
-        {   
+        {
+            DissolveAmount = amount;
             if (_surfaceDissolveActive)
                 SetSurfaceDissolveProgress(amount);
 

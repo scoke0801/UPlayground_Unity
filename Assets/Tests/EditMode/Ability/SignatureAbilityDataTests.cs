@@ -27,6 +27,106 @@ namespace UPlayGround.Ability.Tests
     /// <summary>실제 플레이어 정의·모델의 궁극기 연결과 공유 원본 보존을 검사한다.</summary>
     public sealed class SignatureAbilityDataTests
     {
+        [Test]
+        public void 청운은_양손_재설정_뒤에도_내장_검을_잡고_납도할_수_있다()
+        {
+            const string path = "Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab";
+            var model = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var equipment = model.GetComponent<PlayerEquipment>();
+                equipment.SetWeaponType(global::UPlayGround.Data.EnumType.WeaponType.Katana);
+                Assert.IsTrue(equipment.CanToggleMainWeapon());
+                var binding = model.GetComponentInChildren<WeaponSocketBinding>(true);
+                var constraint = binding.Constraint;
+                equipment.SetMainWeaponDrawn(true);
+                Assert.AreEqual(1f, constraint.GetSource(0).weight);
+                equipment.SetMainWeaponDrawn(false);
+                Assert.AreEqual(1f, constraint.GetSource(1).weight);
+                var serialized = new SerializedObject(equipment);
+                var motion = (MotionSetAsset)serialized.FindProperty("_sheatheMotion").objectReferenceValue;
+                Assert.IsNotNull(motion);
+                Assert.IsEmpty(AllEvents(motion.motionSet));
+                var weight = motion.motionSet.curves.Single(t => t.channel == MotionCurveChannel.SheatheWeight);
+                var travel = motion.motionSet.curves.Single(t => t.channel == MotionCurveChannel.SheathTravel);
+                Assert.AreEqual(0f, weight.Evaluate(0, 0));
+                Assert.AreEqual(1f, weight.Evaluate(1, 0));
+                Assert.AreEqual(0f, travel.Evaluate(1, 0));
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(model);
+            }
+        }
+
+        [Test]
+        public void 일반_무기_기술은_청운_오의의_절선과_섬광을_공유하지_않는다()
+        {
+            const string root = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/";
+            var ultimate = Load<MotionSetAsset>(root + "Cheongun/Cheongun_LightDraw.asset");
+            var reserved = AllEvents(ultimate.motionSet).OfType<BeginParticleEvent>()
+                .Select(e => e.particlePrefab).ToArray();
+            Assert.That(reserved.Length, Is.GreaterThanOrEqualTo(4));
+            int count = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:MotionSetAsset", new[] { root + "Signature" }))
+            {
+                var asset = Load<MotionSetAsset>(AssetDatabase.GUIDToAssetPath(guid));
+                if (!asset.name.Contains(".Art.") && !asset.name.StartsWith("DoubleAxe.") &&
+                    asset.name != "Hwarin.Inferno") continue;
+                foreach (var cue in AllEvents(asset.motionSet).OfType<BeginParticleEvent>())
+                {
+                    Assert.IsNotNull(cue.particlePrefab, asset.name);
+                    CollectionAssert.DoesNotContain(reserved, cue.particlePrefab, asset.name);
+                    count++;
+                }
+            }
+            Assert.That(count, Is.GreaterThan(100));
+        }
+
+        [Test]
+        public void 발도_일섬의_주검광은_타격이_시작될_때_이미_재생된다()
+        {
+            var motion = Load<MotionSetAsset>(MotionRoot + "Katana_Iai.asset");
+            var events = AllEvents(motion.motionSet).ToArray();
+            var hit = events.OfType<BeginCollisionEvent>().Single();
+            var cut = events.OfType<BeginParticleEvent>().Single(e => e.replacesWeaponTrail);
+            // 풀에서 꺼낸 검광은 다음 입자 갱신부터 보인다.
+            Assert.Less(cut.startTime, hit.startTime, "발도 후 복귀 동작에 검광이 뒤늦게 생기면 안 된다.");
+        }
+
+        [Test]
+        public void 플레이어_모션에는_무기_추적_띠가_없고_오의의_교차광과_낙하_강조는_남는다()
+        {
+            var roots = new[] { "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player", "Assets/10.Datas/Ability/Player/Raon" };
+            var ids = AssetDatabase.FindAssets("t:MotionSetAsset", roots);
+            Assert.IsNotEmpty(ids);
+            foreach (var guid in ids)
+            {
+                var asset = Load<MotionSetAsset>(AssetDatabase.GUIDToAssetPath(guid));
+                if (asset.motionSet == null) continue;
+                foreach (var e in AllEvents(asset.motionSet))
+                {
+                    Assert.AreNotEqual("BladeSweepEvent", e?.GetType().Name, asset.name);
+                    if (e is not BeginParticleEvent { attachToTarget: true, detachAfterSpawn: false } fx ||
+                        !fx.particlePrefab || string.IsNullOrEmpty(fx.spawnPointName)) continue;
+                    Assert.IsEmpty(fx.particlePrefab.GetComponentsInChildren<TrailRenderer>(true), asset.name);
+                }
+            }
+
+            var draw = Load<MotionSetAsset>(roots[0] + "/Cheongun/Cheongun_LightDraw.asset");
+            CollectionAssert.IsSubsetOf(new[] { "Raon_DrawStar", "Raon_LightWeave", "Raon_Daybreak" },
+                AllEvents(draw.motionSet).OfType<BeginParticleEvent>().Select(e => e.particlePrefab.name));
+            foreach (string name in new[] { "Lili", "Sera" })
+            {
+                var motion = Load<MotionSetAsset>(RedesignedMotionRoot + name + "_Ultimate.asset");
+                var cues = AllEvents(motion.motionSet).OfType<BeginParticleEvent>()
+                    .Where(e => e.replacesWeaponTrail).ToArray();
+                Assert.AreEqual(3, cues.Length);
+                foreach (var hit in AllEvents(motion.motionSet).OfType<BeginCollisionEvent>())
+                    Assert.AreEqual(1, cues.Count(cue => Mathf.Abs(hit.startTime - cue.startTime) < .05f));
+            }
+        }
+
         private const string AbilityRoot = "Assets/10.Datas/Ability/Player/Signature/";
         private const string MotionRoot = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/";
         private const string RedesignedMotionRoot = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/";
@@ -40,8 +140,8 @@ namespace UPlayGround.Ability.Tests
         [TestCase("Cheongun", "Katana", 2, 1565.5f, 400f)]
         [TestCase("Raon", "Katana", 2, 1565.5f, 400f)]
         [TestCase("Arin", "Katana", 2, 1565.5f, 400f)]
-        [TestCase("Eunseol", "Bow", 5, 2919f, 125f)]
-        [TestCase("SeolA", "Bow", 5, 2919f, 125f)]
+        [TestCase("Eunseol", "Bow", 1, 583.8f, 25f)]
+        [TestCase("SeolA", "Bow", 1, 583.8f, 25f)]
         [TestCase("Woryeong", "DualBlade", 12, 420f, 263f)]
         [TestCase("Yura", "DualBlade", 12, 420f, 263f)]
         [TestCase("Geumhwi", "SwordShield", 1, 520f, 95f)]
@@ -78,16 +178,17 @@ namespace UPlayGround.Ability.Tests
             foreach (var shot in events.OfType<SpawnProjectileEvent>())
             {
                 Assert.That(weapon, Is.EqualTo("Bow"));
-                Assert.IsFalse(shot.projectTargetToGround);
+                Assert.IsTrue(shot.projectTargetToGround);
                 Assert.AreSame(shot.projectileDefinition, phases[shot.hitPhaseIndex].projectileDefinition);
-                var beam = (HitscanProjectileMotion)shot.projectileDefinition.motion;
-                Assert.AreEqual(34f, beam.range);
-                Assert.AreEqual(2.2f, shot.projectileDefinition.collisionRadius);
-                Assert.AreEqual(1, beam.PulsesDue(0));
-                Assert.AreEqual(2, beam.PulsesDue(.1f));
-                Assert.AreEqual(4, beam.PulsesDue(.35f));
-                Assert.AreEqual(5, beam.PulsesDue(.37f));
-                counts[shot.hitPhaseIndex] += beam.PulsesDue(beam.visualDuration);
+                Assert.AreSame(Projectile("Projectile_SeolA_Dive"), shot.projectileDefinition);
+                Assert.IsInstanceOf<SingleShotPattern>(shot.spawnPattern);
+                Assert.IsInstanceOf<ArcProjectileMotion>(shot.projectileDefinition.motion);
+                Assert.IsTrue(shot.projectileDefinition.ignoreFlightContacts);
+                var impact = shot.projectileDefinition.GetBehavior<DetonateProjectileBehavior>();
+                Assert.IsTrue(impact.onExpire);
+                Assert.IsFalse(impact.onHit);
+                Assert.AreEqual(4f, impact.radius);
+                counts[shot.hitPhaseIndex]++;
             }
             if (weapon == "Staff")
                 Assert.That(events.OfType<WeaponTechniqueEvent>().Single(e => e.technique == WeaponTechniqueEvent.Kind.Rain).ratio,
@@ -111,6 +212,11 @@ namespace UPlayGround.Ability.Tests
                 var ability = definition.abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate);
                 Assert.That(ability, Is.Not.Null, name);
                 var payload = ability.variants.Single().executionPayload;
+                if (name == "Hwarin")
+                {
+                    AssertSolar(name);
+                    continue;
+                }
                 Assert.That(payload, Is.TypeOf<UPlayGroundMotionAbilityPayloadSO>(), name);
                 var attack = ((UPlayGroundMotionAbilityPayloadSO)payload).attackInfo;
                 MotionSetAsset motion = animator.PlayerMotionSet.GetAbilityMotionAsset(definition.defaultWeaponType, attack.motionKey);
@@ -259,7 +365,7 @@ namespace UPlayGround.Ability.Tests
         [Test]
         public void 이식_범위_밖은_실제타격횟수와_장판틱을합산하면_기준수치를_보존한다()
         {
-            foreach (string character in new[] { "Hwarin", "Lian", "Sera", "YeonHoa" })
+            foreach (string character in new[] { "Lian", "Sera", "YeonHoa" })
             {
                 var definition = Definition(character);
                 string weapon = definition.defaultWeaponType.ToString();
@@ -388,6 +494,11 @@ namespace UPlayGround.Ability.Tests
                 MotionSet source = Motion(character == "Raon" ? "Katana_Raon" : weapon).motionSet;
                 MotionEventBase[] before = AllEvents(source).ToArray();
                 MotionEventBase[] after = AllEvents(LiveMotion(character).motionSet).ToArray();
+                if (character == "Hwarin")
+                {
+                    AssertSolar(character);
+                    continue;
+                }
                 if (character is "SeolA" or "MyoRyeong" or "Yura")
                 {
                     Assert.AreEqual(character == "SeolA" ? 1 : 0, after.OfType<SpawnProjectileEvent>().Count());
@@ -438,6 +549,110 @@ namespace UPlayGround.Ability.Tests
                     float previousEnd = EventStart(set, gravity[i - 1]) + gravity[i - 1].endTime - gravity[i - 1].startTime;
                     Assert.That(EventStart(set, gravity[i]), Is.GreaterThanOrEqualTo(previousEnd - .001f), character + " 중력 구간 중첩");
                 }
+            }
+        }
+
+        [TestCase("Hwarin"), TestCase("Yawol")]
+        public void 낙일은_오의_잠금과_네번의_회전_한번의_충격을_보존한다(string member) => AssertSolar(member);
+
+        private static void AssertSolar(string member)
+        {
+            var def = Definition(member);
+            var ability = def.abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate);
+            Assert.AreEqual("Player.DoubleAxe.Ultimate", ability.abilityId);
+            var payload = (global::UPlayGround.Gameplay.Ability.UPlayGroundUltimateAbilityPayloadSO)
+                ability.variants.Single().executionPayload;
+            Assert.IsTrue(payload.sequence.AllowsCaster(def.characterType));
+            Assert.AreEqual(member == "Hwarin", payload.sequence.UseStage(def.characterType));
+            var model = Load<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + member + ".prefab");
+            Assert.IsTrue(model.GetComponent<CharacterModelData>().TryGetSocket(global::UPlayGround.Data.EnumType.ActorSocketType.Weapon, out var socket));
+            Assert.NotNull(socket.GetComponentInChildren<MeshRenderer>(true));
+            Assert.IsTrue(payload.sequence.lockSettings.ignoreCasterDamage);
+            Assert.IsTrue(payload.sequence.lockSettings.lockPlayerInput);
+            Assert.IsNotNull(def.ultimateFaceSprite);
+            var motion = LiveMotion(member).motionSet;
+            Assert.IsTrue(AllEvents(motion).OfType<CameraSnapshotSequenceEvent>().Any());
+            CollectionAssert.AreEqual(new[] {0, 1, 2, 3, 4}, AllEvents(motion).OfType<BeginCollisionEvent>()
+                .OrderBy(e => EventStart(motion, e)).Select(e => e.hitPhaseIndex));
+            CollectionAssert.AreEqual(new[] {7f, 7f, 8f, 9f, 118f}, payload.attackInfo.baseInfo.hitPhases.Select(p => p.damage));
+        }
+
+        [TestCase("Woryeong")]
+        [TestCase("Seolhwa")]
+        [TestCase("Danhong")]
+        [TestCase("Cheongun")]
+        [TestCase("Geumhwi")]
+        [TestCase("Hwarin")]
+        [TestCase("Eunseol")]
+        [TestCase("Bom")]
+        public void 실제_출전_무기의_타격별_접점과_발사음이_연결된다(string character)
+        {
+            var def = Definition(character);
+            var model = Load<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + character + ".prefab");
+            var animator = model.GetComponentInChildren<PlayerActorAnimator>(true);
+            var sounds = Load<Data.Sound.SoundDatabaseSO>("Assets/10.Datas/Sound/SoundDatabase.asset");
+            var keys = new HashSet<string>(sounds.Entries.Where(e => e && e.clip).Select(e => e.key));
+            int checkedPhases = 0;
+            foreach (var ability in def.abilitySet.EnumerateAll())
+            foreach (var variant in ability.variants)
+            {
+                if (variant.executionPayload is not UPlayGroundMotionAbilityPayloadSO payload) continue;
+                var attack = payload.attackInfo;
+                var phases = attack?.baseInfo?.hitPhases;
+                if (phases == null || phases.Count == 0) continue;
+                if (!phases.Any(p => p.contactFeedback != null)
+                    && !AssetDatabase.GetAssetPath(ability).StartsWith(AbilityRoot)) continue;
+                var motion = animator.PlayerMotionSet.GetAbilityMotionAsset(def.defaultWeaponType, attack.motionKey);
+                Assert.IsNotNull(motion, ability.name);
+                foreach (var e in AllEvents(motion.motionSet))
+                {
+                    Assert.IsNotNull(e, motion.name);
+                    if (e is BeginCollisionEvent collision)
+                        Assert.That(collision.hitPhaseIndex, Is.InRange(0, phases.Count - 1), motion.name);
+                    if (e is PlaySoundEvent audio && audio.soundKey?.StartsWith("Contact_") == true)
+                        Assert.IsTrue(keys.Contains(audio.soundKey), motion.name + " " + audio.soundKey);
+                }
+                foreach (var phase in phases)
+                {
+                    var contact = phase.contactFeedback;
+                    Assert.IsNotNull(contact, ability.name);
+                    Assert.AreNotEqual(PlayerImpactRole.Default, phase.impactRole, ability.name);
+                    Assert.IsTrue(contact.particles && contact.particles.TryGetComponent<ParticleSystem>(out _), ability.name);
+                    Assert.IsTrue(keys.Contains(contact.sound), contact.sound);
+                    if (!string.IsNullOrEmpty(contact.haftSound)) Assert.IsTrue(keys.Contains(contact.haftSound));
+                    if (contact.risingSounds != null)
+                        foreach (var key in contact.risingSounds) Assert.IsTrue(keys.Contains(key), key);
+                    checkedPhases++;
+                }
+            }
+            Assert.Greater(checkedPhases, 0, character);
+            TestContext.WriteLine($"{character} 접촉 효과 {checkedPhases}단계 확인");
+        }
+
+        [TestCase("DualBlade_Move_Flurry0", 0, PlayerImpactRole.Flurry, 0.01f)]
+        [TestCase("DualBlade_Move_Flurry0", 1, PlayerImpactRole.Flurry, 0.01f)]
+        [TestCase("DualBlade_Move_Cross3", 0, PlayerImpactRole.Heavy, 0.09f)]
+        [TestCase("Bow_Move_Light0", 0, PlayerImpactRole.Light, 0f)]
+        [TestCase("GreatSword_Move_Release3", 0, PlayerImpactRole.Heavy, 0.08f)]
+        public void 지연_복사에서도_타격_단계와_정지값을_보존한다(string id, int index, PlayerImpactRole role, float seconds)
+        {
+            var policy = Load<PlayerExecutionPolicySO>("Assets/10.Datas/Combat/Policy/PlayerExecutionPolicy.asset");
+            var ga = Load<GameplayAbilitySO>(AbilityRoot + "GA_" + id + ".asset");
+            var payload = (UPlayGroundMotionAbilityPayloadSO)ga.variants.Single().executionPayload;
+            var attack = new AttackData { spentCells = 2 };
+            PlayerAttackController.ApplyHitPhase(attack, payload.attackInfo.baseInfo.hitPhases[index], index);
+            var copy = PlayerAttackController.Copy(attack);
+            var hit = HitRequest.FromAttackData(copy);
+            Assert.AreEqual(role, hit.ImpactRole);
+            Assert.AreSame(attack.contactFeedback, hit.ContactFeedback);
+            Assert.AreEqual(2, hit.SpentCells);
+            var tier = policy.ResolveContact(copy.attackKind, false, hit.ImpactRole, false);
+            Assert.AreEqual(seconds, tier.StopDuration(copy.HasExplicitHitStop, copy.HasMotionImpact,
+                copy.ResolveReactionData()?.hitStopDuration ?? 0f), 0.0001f);
+            if (role == PlayerImpactRole.Flurry)
+            {
+                Assert.IsTrue(tier.skipCamera);
+                Assert.AreEqual("Contact_Flurry2", hit.ContactFeedback.SoundAt(hit.SpentCells, false));
             }
         }
 

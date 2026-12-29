@@ -147,10 +147,13 @@ namespace UPlayGround.Components
             return runner;
         }
 
+        internal Data.Combat.CombatElement WeaponImbue { get; private set; }
+
         public void Initialize(SwapResidualAttackRequest request)
         {
             var snapshot = request.Snapshot;
             OwnerType = snapshot.CharacterType;
+            WeaponImbue = snapshot.WeaponImbue;
             _maxLifetime = Mathf.Max(0.1f, request.MaxLifetime);
             _minVisibleLifetime = Mathf.Min(_maxLifetime, Mathf.Max(0f, request.MinVisibleLifetime));
             _fadeOutDuration = Mathf.Max(0f, request.FadeOutDuration);
@@ -220,7 +223,6 @@ namespace UPlayGround.Components
             }
             else
             {
-                ActorWeaponTrailController.StartAttackTrails(_modelInstance.transform);
                 Debug.Log($"[ResidualAttack] Playback restored. motion={snapshot.PlaybackSnapshot.DisplayKey}, lifetime={_maxLifetime}, rootMotion={request.UseRootMotion}");
             }
         }
@@ -391,9 +393,6 @@ namespace UPlayGround.Components
 
             if (_combat != null)
                 _combat.SetEnableCollision(false);
-
-            if (_modelInstance != null)
-                ActorWeaponTrailController.StopAttackTrails(_modelInstance.transform);
 
             if (_animator != null)
             {

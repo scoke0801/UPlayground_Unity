@@ -44,10 +44,10 @@ MonoBehaviour:
       playbackSpeed: 1
       events:
       - rid: 7399917007448309864
+      - rid: 819030001
       - rid: 5792125052971909244
       - rid: 5351031959771152507
       - rid: 889910008326651934
-      - rid: 889910008326652150
     internalBlendDuration: 0.1
     baseLayerIndex: 0
     globalEvents: []
@@ -76,37 +76,6 @@ MonoBehaviour:
         audioClip: {fileID: 0}
         volume: 1
         is3D: 1
-    - rid: 889910008326652150
-      type: {class: SlashVFXEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.1908931
-        endTime: 0.5270929
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        useSpawnerSettings: 1
-        overrideSpawnerTransform: 1
-        vfxPrefab: {fileID: 1840690549904964, guid: a8a6ba91edbeef2439175ecf0e08e6fb, type: 3}
-        spawnerObjectName: 
-        weaponRootName: 
-        basePointName: Blade_Base
-        tipPointName: Blade_Tip
-        positionSpace: 1
-        positionOffset: {x: -0.33, y: -0.33, z: -0.99}
-        rotationSpace: 1
-        rotationOffset: {x: -159.48, y: -115.5, z: -4.8}
-        scale: 0.7
-        destroyDelay: 2
-        attachToActor: 1
     - rid: 5351031959771152507
       type: {class: MotionEvent_MotionWarp, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -1718,3 +1687,18 @@ MonoBehaviour:
           boxSize: {x: 10, y: 3, z: 10}
           capsuleHeight: 4
           worldPosition: {x: 0, y: 0, z: 0}
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.1366069
+        endTime: 0.1466069
+        particlePrefab: {fileID: 1143618562776705651, guid: d1a478b839aa60349be1bc7bf82f5fea, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.665
+        poolCapacity: 6
+        offset: {x: 0, y: 1.06, z: 0.13}
+        rotationOffset: {x: 20, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

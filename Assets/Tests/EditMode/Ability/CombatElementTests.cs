@@ -1,4 +1,3 @@
-using System.Reflection;
 using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
@@ -107,36 +106,26 @@ namespace UPlayGround.Ability.Tests
         }
 
         [Test]
-        public void WeaponTrailController는_플레이어_모델_부모의_액터를_소유자로_연결한다()
+        public void 적이_아닌_액터는_속성과_관계없이_무기_궤적을_생성하지_않는다()
         {
-            var actorObject = new GameObject("PlayerActorRoot");
-            var modelObject = new GameObject("ActiveCharacterModel");
+            var go = new GameObject("Actor");
             try
             {
-                TestGameActor actor = actorObject.AddComponent<TestGameActor>();
+                var actor = go.AddComponent<TestGameActor>();
                 actor.InitializeForEditMode();
-                modelObject.transform.SetParent(actorObject.transform);
-                var controller =
-                    modelObject.AddComponent<ActorWeaponTrailController>();
-
-                MethodInfo bindOwner = typeof(ActorWeaponTrailController)
-                    .GetMethod(
-                        "BindOwner",
-                        BindingFlags.Instance | BindingFlags.NonPublic);
-                FieldInfo ownerField = typeof(ActorWeaponTrailController)
-                    .GetField(
-                        "_owner",
-                        BindingFlags.Instance | BindingFlags.NonPublic);
-
-                Assert.That(bindOwner, Is.Not.Null);
-                Assert.That(ownerField, Is.Not.Null);
-                bindOwner.Invoke(controller, null);
-                Assert.That(ownerField.GetValue(controller), Is.SameAs(actor));
+                var effect = AssetDatabase.LoadAssetAtPath<GameplayEffectSO>(
+                    "Assets/10.Datas/Ability/ElementalImbue/GE_ElementalImbue_Fire.asset");
+                var handle = actor.Effects.ApplyEffect(effect, actor);
+                Assert.IsTrue(actor.HasElementOverride);
+                ActorWeaponTrailController.StartAttackTrails(actor);
+                actor.Effects.RemoveEffect(handle);
+                ActorWeaponTrailController.StartAttackTrails(actor);
+                ActorWeaponTrailController.StopAttackTrails(actor);
+                Assert.IsNull(go.GetComponent<ActorWeaponTrailController>());
             }
             finally
             {
-                Object.DestroyImmediate(modelObject);
-                Object.DestroyImmediate(actorObject);
+                Object.DestroyImmediate(go);
             }
         }
 
@@ -157,8 +146,13 @@ namespace UPlayGround.Ability.Tests
                 CombatElement.Light,
                 CombatElement.Dark,
             };
-            for (int i = 0; i < elements.Length; i++)
-                Assert.That(library.GetPrefab(elements[i]), Is.Not.Null, elements[i].ToString());
+            Assert.AreEqual(default(Color), library.GetTint(CombatElement.None));
+            Assert.AreEqual(elements.Length, elements.Select(library.GetTint).Distinct().Count());
+            foreach (var element in elements)
+            {
+                Assert.That(library.GetPrefab(element), Is.Not.Null, element.ToString());
+                Assert.Positive(library.GetTint(element).a, element.ToString());
+            }
 
             string[] names = { "Fire", "Water", "Nature", "Light", "Dark" };
             var config = AssetDatabase.LoadAssetAtPath<PartyConfigSO>(

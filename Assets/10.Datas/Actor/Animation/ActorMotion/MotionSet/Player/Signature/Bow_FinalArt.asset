@@ -116,7 +116,7 @@ MonoBehaviour:
         weaponAimBlendIn: 0.2
         weaponAimBlendOut: 0.12
         projectilePrefab: {fileID: 0}
-        projectileDefinition: {fileID: 11400000, guid: 21a459a3f1544f68bc04574a477d0860, type: 2}
+        projectileDefinition: {fileID: 11400000, guid: ec2aa8ef6cb76f448b768ed26cacd859, type: 2}
         spawnPattern:
           rid: 4777427827572867290
         spawnPointName: AirShotArrow
@@ -127,8 +127,8 @@ MonoBehaviour:
         damage: 10
         barrelBlendTime: 0
         targetMode: 3
-        targetOffset: {x: 0, y: 1, z: 0}
-        projectTargetToGround: 0
+        targetOffset: {x: 0, y: 0, z: 0}
+        projectTargetToGround: 1
         groundLayerMask:
           serializedVersion: 2
           m_Bits: 9

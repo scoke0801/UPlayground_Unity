@@ -121,6 +121,8 @@ namespace UPlayGround.Components
         public MotionKey ChargeMotionKey =>
             _attackData != null ? _attackData.chargeMotionKey : default;
 
+        internal AbilityAttackInfo StanceAttack => _attackData?.stanceAttack;
+
         public MotionSetAsset GetFirstChargeAttackMotion()
         {
             if (_attackData == null
@@ -314,7 +316,110 @@ namespace UPlayGround.Components
 
         // 같은 장비라도 실제 출전 세트에 규칙이 없으면 표시하지 않는다.
         public int ReadWeaponResource(out WeaponType weapon, out int capacity)
+            => ReadWeaponCells(out weapon, out capacity, out _);
+
+        /// <summary>완성된 칸과 다음 칸의 표시 비율을 한 시점에 읽는다. 소모 판정은 정수 칸을 따른다.</summary>
+        public int ReadWeaponResource(out WeaponType weapon, out int capacity, out float fraction)
         {
+            // 회전의 호흡은 연속량이다. 기존 정수 자원 조회와 회전 단계에는 영향을 주지 않는다.
+            if (_playerActor != null && _playerActor.Techniques is { UsesRotation: true } rotation)
+            {
+                weapon = WeaponType.DoubleAxe;
+                capacity = 1;
+                fraction = Mathf.Clamp01(rotation.Breath);
+                if (fraction < 1) return 0;
+                fraction = 0;
+                return 1;
+            }
+            return ReadWeaponCells(out weapon, out capacity, out fraction);
+        }
+
+        /// <summary>현재 활성화된 적 한 명의 표식이다.</summary>
+        public readonly struct TargetMark
+        {
+            public readonly MonsterActor Target;
+            public readonly uint Activation;
+            public readonly int Count;
+            public readonly float Remaining;
+            internal TargetMark(MonsterActor target, int count, float remaining)
+            {
+                Target = target;
+                Activation = target.ActivationId;
+                Count = count;
+                Remaining = remaining;
+            }
+        }
+
+        /// <summary>현재 조작자의 표식으로 호출자가 보유한 버퍼를 갱신한다.</summary>
+        public void CopyTargetMarks(List<TargetMark> buffer)
+        {
+            buffer.Clear();
+            _playerActor?.Techniques?.CopyMarks(buffer);
+        }
+
+        /// <summary>판정과 같은 시점에 읽은 보유량, 준비 단계, 잔여 시간이다.</summary>
+        public struct WeaponDisplay
+        {
+            public WeaponType Weapon;
+            public int Capacity, Value, Stages;
+            public float Fraction, Progress, Meter, Threshold, Cooling;
+            public bool Lit, Flash, ReleaseRequired, Drawing;
+            public uint CoolingSequence;
+        }
+
+        /// <summary>촬영용 자원 조회와 분리하여 조준 대상 탐색 없이 화면에 필요한 값만 읽는다.</summary>
+        public WeaponDisplay ReadWeaponDisplay()
+        {
+            var state = new WeaponDisplay { Meter = -1, Cooling = float.PositiveInfinity };
+            if (!_playerActor) return state;
+            var technique = _playerActor.Techniques;
+            if (technique is { UsesRotation: true })
+            {
+                state.Weapon = WeaponType.DoubleAxe;
+                if (technique.Rotating || technique.Breath < 1 || technique.NeedsHeavyRelease)
+                {
+                    state.Stages = 3;
+                    state.Progress = technique.RotationProgress;
+                    state.Meter = technique.Breath;
+                    state.Threshold = technique.BreathThreshold;
+                    state.ReleaseRequired = technique.NeedsHeavyRelease;
+                }
+                return state;
+            }
+            state.Value = ReadWeaponCells(out state.Weapon, out state.Capacity, out state.Fraction, true);
+            if (technique != null)
+            {
+                state.Lit = technique.CanCoil;
+                state.Cooling = technique.CoolingRemaining;
+                state.CoolingSequence = technique.CoolingSequence;
+            }
+            var draw = DrawSettings;
+            if (draw?.stance == null) return state;
+            var charge = _playerActor.ActorController?.CurrentState as PlayerChargeState;
+            bool active = charge is { ShowingCharge: true };
+            if (draw.consumeCells && active)
+            {
+                state.Stages = Mathf.Max(0, state.Value);
+                state.Progress = Mathf.Min(state.Stages, charge.VisibleChantCells);
+            }
+            else if (state.Weapon == WeaponType.GreatSword || state.Weapon == WeaponType.Bow)
+            {
+                float held = active ? charge.VisibleChargeTime : technique?.PreservedChargeTime ?? 0;
+                if (!active && (state.Weapon == WeaponType.Bow || held <= 0)) return state;
+                draw.SelectStage(held, out bool exact);
+                state.Flash = active && exact;
+                state.Drawing = state.Weapon == WeaponType.Bow;
+                state.Stages = state.Drawing ? 1 : state.Capacity;
+                state.Progress = state.Drawing ? charge.VisibleDrawRatio : state.Value + state.Fraction;
+                if (active && held >= draw.readySeconds && draw.fullHoldSeconds > 0 && (state.Drawing || !exact))
+                    state.Meter = Mathf.Clamp01(1 - (held - draw.readySeconds) / draw.fullHoldSeconds);
+            }
+            return state;
+        }
+
+        private int ReadWeaponCells(out WeaponType weapon, out int capacity, out float fraction, bool separateMarks = false)
+        {
+            fraction = 0;
             weapon = WeaponType.NoWeapon;
             capacity = 0;
             if (_playerActor == null) return -1;
@@ -339,7 +444,14 @@ namespace UPlayGround.Components
                 capacity = draw.stageThresholds.Count;
                 float held = _playerActor.ActorController?.CurrentState is PlayerChargeState charge
                     ? charge.VisibleChargeTime : _playerActor.Techniques?.PreservedChargeTime ?? 0f;
-                return draw.SelectStage(held, out _);
+                int stage = draw.SelectStage(held, out _);
+                if (stage < capacity)
+                {
+                    float from = stage == 0 ? 0 : draw.stageThresholds[stage - 1];
+                    float to = draw.stageThresholds[stage] - (stage == capacity - 1 ? draw.flashEarly : 0);
+                    fraction = Mathf.InverseLerp(from, to, held);
+                }
+                return stage;
             }
             if (rules == null || rules.maxResource <= 0) return -1;
             capacity = rules.maxResource;
@@ -351,6 +463,8 @@ namespace UPlayGround.Components
                 PlayerGuardRulesSO.Resource.Fervor => WeaponType.Spear,
                 _ => WeaponType.NoWeapon
             };
+            fraction = _playerActor.Techniques?.VisibleCellFraction ?? 0;
+            if (separateMarks && rules.resource == PlayerGuardRulesSO.Resource.Mark) return 0;
             return _playerActor.Techniques?.VisibleCells ?? -1;
         }
 

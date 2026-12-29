@@ -36,7 +36,7 @@ namespace UPlayGround.Data.Event
                 ? target.transform.position
                 : null;
 
-            if (!string.IsNullOrWhiteSpace(soundKey))
+            if (!string.IsNullOrWhiteSpace(soundKey) && (audioClip == null || Svc.Sound?.HasSound(soundKey) == true))
             {
                 Svc.Sound?.Play(soundKey, position, volume);
                 return;

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e29274262a4c68a752830fa7a28176, type: 3}
+  m_Name: PlayerGuard_Axe
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.PlayerGuardRulesSO
+  halfAngleRadians: 1.9
+  chip: 0.18
+  perfectWindow: 0.2
+  counterWindow: 1.5
+  dodgeInvulnerability: 0.36
+  perfectDodgeWindow: 0.26
+  bossBreakFraction: 0.12
+  bossStaggerSeconds: 1.55
+  rotation:
+    enabled: 1
+    periods: [0.46, 0.31, 0.23]
+    radii: [2.4, 2.7, 3.1]
+    speeds: [2.5, 3.5, 4.4]
+    steering: [7, 4.2, 2.6]
+    warmup: 0.235294
+    spread: 0.6
+    drain: 3.4
+    recovery: 2.4
+    delay: 0.35
+    minimum: 0.22
+    tired: 0.85
+    weak: 0.5
+    prime: 0.6
+    lend: 0.12
+    refund: 0.12
+    repelDistance: 4
+    repelGauge: 4
+    replyPhase: 3
+    hardCost: 0.4
+    jawSeconds: 0.26
+    groupRange: 6
+    hookGap: 2.5
+    biteGap: 2
+    wind:
+    - Axe_Wind_1
+    - Axe_Wind_2
+    - Axe_Wind_3
+    colors:
+    - {r: 1, g: 0.68, b: 0.16, a: 0.85}
+    - {r: 1, g: 0.36, b: 0.05, a: 0.94}
+    - {r: 1, g: 0.11, b: 0.04, a: 1}
+    sparks: DefaultCombatHit
+    pillar: Staff_Burst

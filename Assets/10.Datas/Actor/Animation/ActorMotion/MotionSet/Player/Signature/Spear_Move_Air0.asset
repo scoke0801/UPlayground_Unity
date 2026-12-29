@@ -94,6 +94,7 @@ MonoBehaviour:
       - rid: 2100002
       - rid: 1100002
       - rid: 100001
+      - rid: 819030001
       - rid: 100002
     internalBlendDuration: 0.1
     baseLayerIndex: 0
@@ -137,7 +138,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Sweep
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -195,3 +196,18 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0189389
+        endTime: 0.0289389
+        particlePrefab: {fileID: 8714841435569336091, guid: 99baf987a0202404fb8a2acc7ea20b48, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.45
+        poolCapacity: 6
+        offset: {x: 0.14, y: 1.09, z: 0.24}
+        rotationOffset: {x: 34, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

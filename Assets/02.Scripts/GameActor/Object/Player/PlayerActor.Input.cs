@@ -49,6 +49,7 @@ namespace UPlayGround
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Move,        OnInputMove,             OnInputMove,                 OnInputMove,             null,             OnMoveCanceled,  layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Jump,        null,                    OnInputPerformedJump,        null,                    null,             null,            layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SuperJump, null, OnInputPerformedSuperJump, null, null, null, layer);
+            I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.BreakLink, null, OnInputPerformedBreakLink, null, null, null, layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Walk,        null,                    OnInputPerformedWalk,        null, CanInputGlidingRestrictedAction, null, layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Crouching,   null,                    OnInputPerformedCrouching,   null, CanInputGlidingRestrictedAction, null, layer);
             I.RegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Dodge,       null,                    OnInputPerformedDodge,       null, CanInputGlidingRestrictedAction, null, layer);
@@ -82,6 +83,7 @@ namespace UPlayGround
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Move,        OnInputMove,             OnInputMove,                 OnInputMove);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Jump,        null,                    OnInputPerformedJump,        null);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.SuperJump, null, OnInputPerformedSuperJump, null);
+            I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.BreakLink, null, OnInputPerformedBreakLink, null);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Walk,        null,                    OnInputPerformedWalk,        null);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Crouching,   null,                    OnInputPerformedCrouching,   null);
             I.UnRegisterInputEvent(InputMapNames.PlayerAction, PlayerAction.Dodge,       null,                    OnInputPerformedDodge,       null);
@@ -147,6 +149,18 @@ namespace UPlayGround
         private bool _shieldHeavy;
         internal float HeavyPressedAt => _heavyPressedAt;
         internal bool HoldingHeavy => _chargeAttackHeld;
+        private UnityEngine.InputSystem.Controls.ButtonControl _rotationButton;
+        private bool _rotationChord;
+
+        // 조합 입력이 원래 액션을 취소해도 실제 누른 버튼을 놓을 때까지 강공격을 유지한다.
+        private void UpdateRotationChord()
+        {
+            if (!_rotationChord) return;
+            if (_chargeAttackHeld && _rotationButton.device.added && _rotationButton.isPressed) return;
+            _rotationChord = false;
+            _rotationButton = null;
+            _chargeAttackHeld = false;
+        }
 
         // 돌파 중에도 강공격을 누른 채라면 자세 진입 시간부터 다시 센다.
         internal void ResumeHeldCharge()
@@ -154,8 +168,13 @@ namespace UPlayGround
             if (_chargeAttackHeld) _chargeHoldTime = ChargeThreshold;
         }
 
-        private void OnHeavyAttackStarted(InputAction.CallbackContext obj)
+        private void OnHeavyAttackStarted(InputAction.CallbackContext obj) =>
+            StartHeldHeavy(obj.control as UnityEngine.InputSystem.Controls.ButtonControl);
+
+        private void StartHeldHeavy(UnityEngine.InputSystem.Controls.ButtonControl button)
         {
+            _rotationChord = false;
+            _rotationButton = Techniques?.UsesRotation == true ? button : null;
             _heavyPressedAt = Time.unscaledTime;
             _chargeHoldTime   = 0f;
             _chargeAttackHeld = true;
@@ -171,8 +190,16 @@ namespace UPlayGround
 
         private void OnHeavyAttackCanceled(InputAction.CallbackContext obj)
         {
+            if (_chargeAttackHeld && Techniques?.Rotating == true && _rotationButton != null &&
+                _rotationButton.device.added && _rotationButton.isPressed)
+            {
+                _rotationChord = true;
+                return;
+            }
+            _rotationChord = false;
+            _rotationButton = null;
             if (_shieldHeavy) Techniques?.ReleaseDrop();
-            if (!_shieldHeavy && _chargeAttackHeld && Techniques?.UsesStep != true && Techniques?.UsesThrust != true && (_chargeHoldTime < ChargeThreshold || Techniques?.CannotCharge == true))
+            if (!_shieldHeavy && _chargeAttackHeld && Techniques?.NeedsHeavyRelease != true && Techniques?.UsesStep != true && Techniques?.UsesThrust != true && (_chargeHoldTime < ChargeThreshold || Techniques?.CannotCharge == true))
             {
                 // 짧은 누름은 이 릴리스에서 처음이자 한 번만 일반 강공격으로 확정한다.
                 InputMgr.InputBuffer.AddInput(
@@ -235,7 +262,7 @@ namespace UPlayGround
         public void FilmUltimatePress() => OnInputPerformedSkill_2(default);
         public void FilmHeavyPress(bool held)
         {
-            if (held) OnHeavyAttackStarted(default);
+            if (held) StartHeldHeavy(null);
             else OnHeavyAttackCanceled(default);
         }
 #endif
@@ -322,6 +349,7 @@ namespace UPlayGround
 
         private void CancelHeldInputState()
         {
+            Techniques?.InterruptAim();
             _combat?.DefenseController?.SetProjectileGuardInput(false);
             _guardInputCondition = InputCondition.None;
             _chargeAttackHeld = false;
@@ -382,6 +410,7 @@ namespace UPlayGround
 
         private void ClearAllInputState()
         {
+            Techniques?.InterruptAim();
             _combat?.DefenseController?.SetProjectileGuardInput(false);
             _currentMoveInput          = Vector2.zero;
             _jumpInputCondition        = InputCondition.None;

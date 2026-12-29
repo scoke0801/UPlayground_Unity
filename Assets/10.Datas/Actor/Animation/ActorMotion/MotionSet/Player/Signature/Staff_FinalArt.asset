@@ -622,7 +622,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey:
+        soundKey: Contact_Bolt
         audioClip: {fileID: 8300000, guid: 7c1d87cd132b85745910f7763178c846, type: 3}
         volume: 0.72
         is3D: 1

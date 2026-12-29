@@ -47,13 +47,13 @@ MonoBehaviour:
     oldNodeId: Honoka.Special.Mastery
     newNodeId:
     remainingRanksNodeId:
-  initiallyUnlockedLightComboCount: 6
-  initiallyUnlockedHeavyComboCount: 2
+  initiallyUnlockedLightComboCount: 3
+  initiallyUnlockedHeavyComboCount: 1
   nodes:
   - nodeId: Honoka.Special.BerserkerRoar
-    displayNameKey: "쌍도끼 휘두르기"
+    displayNameKey: "끌어걸기"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "앞의 적마다 쇠사슬을 걸고 한꺼번에 공중으로 끌어와 땅에 처박는다. 방패를 돌아 걸린다. 큰 적에게는 사슬을 당겨 내가 날아간다. 이어서 두 단부터 돈다."
     icon: {fileID: 21300020, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -66,9 +66,9 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000210
   - nodeId: Honoka.Special.Cataclysm
-    displayNameKey: "천지붕괴"
+    displayNameKey: "낙일"
     categoryName: 기본 기술
-    descriptionKey: "게이지가 가득 차면 사용할 수 있다."
+    descriptionKey: "몸을 돌려 네 번 베고, 불길을 휘감은 도끼를 내리쳐 주위를 불태운다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -81,9 +81,9 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000213
   - nodeId: Honoka.Special.Inferno
-    displayNameKey: "불꽃 회오리"
+    displayNameKey: "수레바퀴"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "도끼를 세로로 굴리며 앞으로 밀고 나간다. 세 바퀴를 구르고 땅에 내리찍는다. 구르는 동안에는 쉽게 밀리지 않는다."
     icon: {fileID: 21300018, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -96,9 +96,9 @@ MonoBehaviour:
     effects:
     - rid: 9100000000000000015
   - nodeId: Honoka.Attack.FourthCrash
-    displayNameKey: "네 번째 격돌"
+    displayNameKey: "두 단 내려찍기"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "한 바퀴를 돈 뒤 강공격을 놓으면 더 넓게 내리찍는다."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -111,9 +111,9 @@ MonoBehaviour:
     effects:
     - rid: 8000000000000000207
   - nodeId: Honoka.Attack.FinalCollapse
-    displayNameKey: "마지막 붕괴"
+    displayNameKey: "세 단 내려찍기"
     categoryName: 기본 기술
-    descriptionKey: "처음부터 사용할 수 있다."
+    descriptionKey: "세 바퀴를 돈 뒤 강공격을 놓으면 방패까지 부순다."
     icon: {fileID: 21300016, guid: 1245593613794ab486488ca5e9d4f69c, type: 3}
     cost: 1
     maxRank: 1
@@ -190,7 +190,7 @@ MonoBehaviour:
   - nodeId: Honoka.Special.CrushArt
     displayNameKey: "갑옷 부수기"
     categoryName: 기술
-    descriptionKey: "한 번의 강타로 적을 빠르게 무력화한다."
+    descriptionKey: "도끼날을 깊이 박고 두 번 비튼 다음, 걷어차 갑옷째 뜯어내고 그 자리를 쪼갠다. 방패를 부수고, 맞은 적은 한동안 더 아프게 맞는다."
     icon: {fileID: 21300000, guid: a5a7de1ef5f74e64e8d7d7a5ad54521b, type: 3}
     cost: 2
     maxRank: 1
@@ -222,7 +222,7 @@ MonoBehaviour:
   - nodeId: Honoka.Special.TwinFangArt
     displayNameKey: "쌍아"
     categoryName: 기술
-    descriptionKey: "두 도끼로 연달아 두 번 찍는다."
+    descriptionKey: "누른 쪽으로 뛰며 땅에서 솟은 이빨로 적을 물어 띄우고, 하늘에서 떨어지는 이빨로 물어 내리꽂는다. 도는 중에 쓰면 단을 지킨 채 곧바로 방향을 튼다."
     icon: {fileID: 21300000, guid: 5f9bbfdc25f6278408a388ef6cbb5094, type: 3}
     cost: 2
     maxRank: 1
@@ -304,7 +304,7 @@ MonoBehaviour:
   - nodeId: Honoka.Special.CleaveArt
     displayNameKey: "반달 가르기"
     categoryName: 기술
-    descriptionKey: "도끼를 휘둘러 적의 자세를 흔든다."
+    descriptionKey: "도끼를 던진다. 도끼가 앞을 크게 반달로 돌며 모두 갈아 내고 손에 돌아온다. 잡는 순간 반달 안이 한 번 더 베인다. 이어서 강공격을 누르고 있으면 두 단부터 돈다."
     icon: {fileID: 21300000, guid: 9093ea11af70bd345936e75812371338, type: 3}
     cost: 3
     maxRank: 1
@@ -320,7 +320,7 @@ MonoBehaviour:
   - nodeId: Honoka.Special.SunderingArt
     displayNameKey: "대지 가르기"
     categoryName: 기술
-    descriptionKey: "두 팔에 힘을 실어 큰 피해를 준다."
+    descriptionKey: "공중제비로 떨어져 땅을 세 갈래로 가른다. 갈라진 틈은 붉게 끓다가 가까운 데부터 차례로 터져 적을 띄운다. 도는 중에 쓰면 단이 높을수록 멀리, 세게 갈라진다."
     icon: {fileID: 21300000, guid: ef24be42ca4261245aae64475a403c16, type: 3}
     cost: 3
     maxRank: 1
@@ -635,31 +635,31 @@ MonoBehaviour:
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DoubleAxe.Ability
-        unlockedLabel: "쌍도끼 휘두르기"
+        unlockedLabel: "끌어걸기"
         grantedByDefault: 1
     - rid: 8000000000000000213
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.DoubleAxe.Ultimate
-        unlockedLabel: "천지붕괴"
+        unlockedLabel: "낙일"
         grantedByDefault: 1
     - rid: 9100000000000000015
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
         abilityId: Player.Hwarin.Inferno
-        unlockedLabel: "불꽃 회오리"
+        unlockedLabel: "수레바퀴"
         grantedByDefault: 1
     - rid: 8000000000000000207
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DoubleAxe.Heavy.03
-        unlockedLabel: "네 번째 격돌"
+        abilityId: Player.DoubleAxe.Release.01
+        unlockedLabel: "두 단 내려찍기"
         grantedByDefault: 1
     - rid: 8000000000000000208
       type: {class: AbilityUnlockEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}
       data:
-        abilityId: Player.DoubleAxe.Heavy.05
-        unlockedLabel: "마지막 붕괴"
+        abilityId: Player.DoubleAxe.Release.02
+        unlockedLabel: "세 단 내려찍기"
         grantedByDefault: 1
     - rid: 8000000000000000205
       type: {class: StatDeltaEffect, ns: UPlayGround.Data.Party, asm: UPlayGround.Data}

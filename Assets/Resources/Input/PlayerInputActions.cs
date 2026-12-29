@@ -363,6 +363,16 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""priority"": 0
                 },
                 {
+                    ""name"": ""BreakLink"",
+                    ""type"": ""Button"",
+                    ""id"": ""af13ce91-d13a-42d6-a659-335a56f052dc"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
                     ""name"": ""SuperJump"",
                     ""type"": ""Button"",
                     ""id"": ""7613f97f-ef75-4923-9a9a-f17dda707c14"",
@@ -1138,6 +1148,17 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                     ""action"": ""ElementBuff"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""1e068a66-a0ec-40ce-b305-c69086d65b22"",
+                    ""path"": ""<Keyboard>/e"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""BreakLink"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
@@ -2752,6 +2773,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         m_PlayerAction_QuickSlot_Right = m_PlayerAction.FindAction("QuickSlot_Right", throwIfNotFound: true);
         m_PlayerAction_QuickSlot_Up = m_PlayerAction.FindAction("QuickSlot_Up", throwIfNotFound: true);
         m_PlayerAction_ElementBuff = m_PlayerAction.FindAction("ElementBuff", throwIfNotFound: true);
+        m_PlayerAction_BreakLink = m_PlayerAction.FindAction("BreakLink", throwIfNotFound: true);
         m_PlayerAction_SuperJump = m_PlayerAction.FindAction("SuperJump", throwIfNotFound: true);
         m_PlayerAction_Guide = m_PlayerAction.FindAction("Guide", throwIfNotFound: true);
         m_PlayerAction_SkillAbility2 = m_PlayerAction.FindAction("SkillAbility2", throwIfNotFound: true);
@@ -2920,6 +2942,7 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     private readonly InputAction m_PlayerAction_QuickSlot_Right;
     private readonly InputAction m_PlayerAction_QuickSlot_Up;
     private readonly InputAction m_PlayerAction_ElementBuff;
+    private readonly InputAction m_PlayerAction_BreakLink;
     private readonly InputAction m_PlayerAction_SuperJump;
     private readonly InputAction m_PlayerAction_Guide;
     private readonly InputAction m_PlayerAction_SkillAbility2;
@@ -3045,6 +3068,10 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "PlayerAction/ElementBuff".
         /// </summary>
         public InputAction @ElementBuff => m_Wrapper.m_PlayerAction_ElementBuff;
+        /// <summary>
+        /// Provides access to the underlying input action "PlayerAction/BreakLink".
+        /// </summary>
+        public InputAction @BreakLink => m_Wrapper.m_PlayerAction_BreakLink;
         /// <summary>
         /// Provides access to the underlying input action "PlayerAction/SuperJump".
         /// </summary>
@@ -3176,6 +3203,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @ElementBuff.started += instance.OnElementBuff;
             @ElementBuff.performed += instance.OnElementBuff;
             @ElementBuff.canceled += instance.OnElementBuff;
+            @BreakLink.started += instance.OnBreakLink;
+            @BreakLink.performed += instance.OnBreakLink;
+            @BreakLink.canceled += instance.OnBreakLink;
             @SuperJump.started += instance.OnSuperJump;
             @SuperJump.performed += instance.OnSuperJump;
             @SuperJump.canceled += instance.OnSuperJump;
@@ -3286,6 +3316,9 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
             @ElementBuff.started -= instance.OnElementBuff;
             @ElementBuff.performed -= instance.OnElementBuff;
             @ElementBuff.canceled -= instance.OnElementBuff;
+            @BreakLink.started -= instance.OnBreakLink;
+            @BreakLink.performed -= instance.OnBreakLink;
+            @BreakLink.canceled -= instance.OnBreakLink;
             @SuperJump.started -= instance.OnSuperJump;
             @SuperJump.performed -= instance.OnSuperJump;
             @SuperJump.canceled -= instance.OnSuperJump;
@@ -4372,6 +4405,13 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnElementBuff(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "BreakLink" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnBreakLink(InputAction.CallbackContext context);
         /// <summary>
         /// Method invoked when associated input action "SuperJump" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>

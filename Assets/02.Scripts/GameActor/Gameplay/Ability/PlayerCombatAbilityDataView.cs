@@ -46,6 +46,7 @@ namespace UPlayGround.Gameplay.Ability
         public AbilityAttackInfo swapEvadeCounterAttack;
         public AbilityAttackInfo swapSpecialAttack;
         public MotionKey chargeMotionKey;
+        public AbilityAttackInfo stanceAttack;
         public PlayerInterruptAction chargeInterruptActions;
         public string fullChargeVfxKey;
         public ActorSocketType fullChargeVfxSocket;
@@ -119,6 +120,7 @@ namespace UPlayGround.Gameplay.Ability
                 if (charge.stance != null)
                 {
                     var pose = Resolve(charge.stance);
+                    view.stanceAttack = pose;
                     if (pose != null) view.chargeMotionKey = pose.motionKey;
                 }
                 view.chargeStageThresholds.AddRange(charge.stageThresholds);

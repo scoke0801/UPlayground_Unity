@@ -43,6 +43,8 @@ namespace UPlayGround.Data.Sound
     {
         public string key;
         public AudioClip clip;
+        [Tooltip("짧은 효과음에만 사용. 재생에 성공할 때마다 두 클립을 번갈아 사용한다.")]
+        public AudioClip alternateClip;
         public SoundBusType bus = SoundBusType.SFX;
         public SoundDistanceMode distanceMode = SoundDistanceMode.Logarithmic3D;
 

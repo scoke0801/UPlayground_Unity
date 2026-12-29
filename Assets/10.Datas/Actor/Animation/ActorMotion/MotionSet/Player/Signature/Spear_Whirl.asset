@@ -127,6 +127,7 @@ MonoBehaviour:
       clipEndTime: 0.5
       playbackSpeed: 1.1432432
       events:
+      - rid: 805018000
       - rid: 503210
       - rid: 503211
       - rid: 503212
@@ -138,6 +139,7 @@ MonoBehaviour:
       clipEndTime: 0.5
       playbackSpeed: 1.2
       events:
+      - rid: 805018001
       - rid: 503213
     - id: 66948201bb074485a0bde6d9128f0daf
       motionName:
@@ -147,6 +149,7 @@ MonoBehaviour:
       clipEndTime: 0.5
       playbackSpeed: 1.2
       events:
+      - rid: 805018002
       - rid: 503214
     - id: 641f94e79f40499ca4d94607f7e4a57b
       motionName:
@@ -156,6 +159,7 @@ MonoBehaviour:
       clipEndTime: 1.12
       playbackSpeed: 0.8255034
       events:
+      - rid: 805018003
       - rid: 503215
       - rid: 503216
       - rid: 503217
@@ -232,7 +236,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Sweep
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.408248
         is3D: 1
@@ -253,7 +257,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Sweep
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.408248
         is3D: 1
@@ -274,7 +278,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Sweep
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.408248
         is3D: 1
@@ -375,7 +379,68 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Sweep
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.408248
         is3D: 1
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.06
+        endTime: 0.07
+        particlePrefab: {fileID: 3347121806962099211, guid: acfa21027a819764daf981f366786cd3, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.77
+        poolCapacity: 6
+        offset: {x: 0, y: 1, z: 0.09}
+        rotationOffset: {x: 0, y: 0, z: -9}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.04
+        endTime: 0.05
+        particlePrefab: {fileID: 5299578611698514834, guid: 5ff7f9e247cdded41b7413dcd59bbfa1, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.71
+        poolCapacity: 6
+        offset: {x: 0, y: 1.08, z: 0.21}
+        rotationOffset: {x: -14, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.04
+        endTime: 0.05
+        particlePrefab: {fileID: 5299578611698514834, guid: 5ff7f9e247cdded41b7413dcd59bbfa1, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.78
+        poolCapacity: 6
+        offset: {x: 0, y: 1.08, z: 0.21}
+        rotationOffset: {x: 15, y: -90, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018003
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.28
+        endTime: 0.29
+        poolCapacity: 8
+        particlePrefab: {fileID: 5676799374991384234, guid: 562c990ec62b28e4a8df7719731e097d, type: 3}
+        scale: 0.75
+        spawnPointName:
+        offset: {x: 0, y: 0.08, z: 1}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2.5

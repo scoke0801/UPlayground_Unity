@@ -19,7 +19,8 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - impactRole: 0
+      - impactRole: 2
+        contactFeedback: {fileID: 11400000, guid: 8d5ecba59ea160b458cc7910959cacd2, type: 2}
         weaponHit:
           wound: 1
           ruptureDelay: 0.46
@@ -97,7 +98,8 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - impactRole: 0
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: 06587b6539a0ad9438c96036a25a8229, type: 2}
         environment:
           kind: 0
           heatImpulse: 0
@@ -152,7 +154,7 @@ MonoBehaviour:
             trailIntensity: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0

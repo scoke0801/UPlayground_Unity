@@ -19,6 +19,7 @@ namespace UPlayGround
             CombatReactionPolicySO.HitRecoilRule rule = CombatPolicyResolver.GetHitRecoil(
                 Definition != null ? Definition.EffectiveCombatReactionPolicy : null, Grade);
             float peak = rule?.peakDegrees.Get(hit.AttackKind) ?? 0f;
+            if (hit.ContactFeedback != null) peak *= hit.ContactFeedback.recoilScale;
             if (peak <= 0f || !IsAlive() || _externalHitReactionSuppressionCount > 0)
                 return;
 

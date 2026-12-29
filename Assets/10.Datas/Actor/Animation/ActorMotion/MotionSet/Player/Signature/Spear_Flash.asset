@@ -280,6 +280,7 @@ MonoBehaviour:
       clipEndTime: 0.48
       playbackSpeed: 1.6988482
       events:
+      - rid: 805018000
       - rid: 503210
       - rid: 503211
       - rid: 503212
@@ -295,6 +296,7 @@ MonoBehaviour:
       - rid: 503214
       - rid: 503215
       - rid: 503216
+      - rid: 819030001
     - id: c455014f9be5433d97ba719eb92c5819
       motionName:
       motionClip: {fileID: 7400000, guid: 961d2a0c811b11747b5062542076bd0f, type: 3}
@@ -303,6 +305,7 @@ MonoBehaviour:
       clipEndTime: 0.48
       playbackSpeed: 2.0908901
       events:
+      - rid: 805018001
       - rid: 503217
       - rid: 503218
       - rid: 503219
@@ -317,6 +320,7 @@ MonoBehaviour:
       - rid: 503220
       - rid: 503221
       - rid: 503222
+      - rid: 819030002
     - id: 1cc5352751e34ef28feb2f97db506f5c
       motionName:
       motionClip: {fileID: 7400000, guid: 961d2a0c811b11747b5062542076bd0f, type: 3}
@@ -325,6 +329,7 @@ MonoBehaviour:
       clipEndTime: 0.48
       playbackSpeed: 2.4829319
       events:
+      - rid: 805018002
       - rid: 503223
       - rid: 503224
       - rid: 503225
@@ -339,6 +344,7 @@ MonoBehaviour:
       - rid: 503226
       - rid: 503227
       - rid: 503228
+      - rid: 819030003
     - id: 909da416bb0242fda23af8f5a751a7c9
       motionName:
       motionClip: {fileID: 7400000, guid: 961d2a0c811b11747b5062542076bd0f, type: 3}
@@ -347,6 +353,7 @@ MonoBehaviour:
       clipEndTime: 0.48
       playbackSpeed: 2.8749738
       events:
+      - rid: 805018003
       - rid: 503229
       - rid: 503230
       - rid: 503231
@@ -358,6 +365,7 @@ MonoBehaviour:
       clipEndTime: 1.56
       playbackSpeed: 1.5566697
       events:
+      - rid: 805018004
       - rid: 503232
       - rid: 503233
       - rid: 503234
@@ -411,7 +419,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -497,7 +505,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -583,7 +591,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -669,7 +677,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -755,7 +763,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -841,7 +849,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -927,7 +935,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -1013,7 +1021,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        soundKey: ""
+        soundKey: Contact_Thrust
         audioClip: {fileID: 8300000, guid: 6e0bdec41ec14d5418e3fe352d1d6e48, type: 3}
         volume: 0.52
         is3D: 1
@@ -1117,3 +1125,123 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 805018000
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.03
+        endTime: 0.04
+        particlePrefab: {fileID: 8291798858926016876, guid: 248657aca0b4de443a499fed54373d93, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.52
+        poolCapacity: 6
+        offset: {x: 0, y: 1.09, z: 0.19}
+        rotationOffset: {x: 3, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.03
+        endTime: 0.04
+        particlePrefab: {fileID: 8714841435569336091, guid: 99baf987a0202404fb8a2acc7ea20b48, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.43
+        poolCapacity: 6
+        offset: {x: 0.08, y: 1.09, z: 0.19}
+        rotationOffset: {x: 3, y: -4, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.03
+        endTime: 0.04
+        particlePrefab: {fileID: 8714841435569336091, guid: 99baf987a0202404fb8a2acc7ea20b48, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.43
+        poolCapacity: 6
+        offset: {x: -0.08, y: 1.09, z: 0.19}
+        rotationOffset: {x: 3, y: 4, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018003
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.03
+        endTime: 0.04
+        particlePrefab: {fileID: 8714841435569336091, guid: 99baf987a0202404fb8a2acc7ea20b48, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.43
+        poolCapacity: 6
+        offset: {x: 0, y: 1.09, z: 0.19}
+        rotationOffset: {x: 3, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 805018004
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.03
+        endTime: 0.04
+        particlePrefab: {fileID: 8291798858926016876, guid: 248657aca0b4de443a499fed54373d93, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.64
+        poolCapacity: 6
+        offset: {x: 0, y: 1.09, z: 0.19}
+        rotationOffset: {x: 3, y: 0, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030001
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0455185
+        endTime: 0.0555185
+        particlePrefab: {fileID: 8714841435569336091, guid: 99baf987a0202404fb8a2acc7ea20b48, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.38
+        poolCapacity: 6
+        offset: {x: 0.12, y: 1.04, z: 0.21}
+        rotationOffset: {x: 4, y: 2, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030002
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0339439
+        endTime: 0.0439439
+        particlePrefab: {fileID: 8714841435569336091, guid: 99baf987a0202404fb8a2acc7ea20b48, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.38
+        poolCapacity: 6
+        offset: {x: 0.12, y: 1.04, z: 0.21}
+        rotationOffset: {x: 4, y: 2, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+    - rid: 819030003
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.025757
+        endTime: 0.035757
+        particlePrefab: {fileID: 8714841435569336091, guid: 99baf987a0202404fb8a2acc7ea20b48, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.38
+        poolCapacity: 6
+        offset: {x: 0.12, y: 1.04, z: 0.21}
+        rotationOffset: {x: 4, y: 2, z: 0}
+        attachToTarget: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2

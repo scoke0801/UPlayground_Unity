@@ -194,7 +194,118 @@ namespace UPlayGround.Ability.Tests
             Assert.AreEqual(burst, phases[1].damage);
         }
 
-        [TestCase("Bow_Meteor", .67f, 2.6f)]
+        [Test]
+        public void 유성시_조준선과_낙하체는_지팡이와_분리하고_월드_좌표를_사용한다()
+        {
+            var database = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Path.FXPrefabDatabase>(
+                "Assets/10.Datas/Path/FXPrefabDatabase.asset");
+            database.Initialize();
+            var sight = database.GetPrefab("Volley_Aim");
+            Assert.IsNotNull(sight);
+            Assert.AreNotSame(database.GetPrefab("Staff_Seed"), sight);
+            var ring = sight.GetComponent<LineRenderer>();
+            Assert.IsTrue(ring && ring.loop && ring.useWorldSpace);
+            var shower = database.GetPrefab("Volley_Rain").GetComponent<global::UPlayGround.ArrowShowerView>();
+            Assert.IsNotNull(shower);
+            foreach (var system in new[] { shower.shaft, shower.glow, shower.splash })
+            {
+                Assert.IsNotNull(system);
+                Assert.AreEqual(ParticleSystemSimulationSpace.World, system.main.simulationSpace);
+                Assert.IsFalse(system.emission.enabled);
+            }
+        }
+
+        [TestCase("Katana_Iai", "Sword Slash ")]
+        [TestCase("Katana_Shatter", "Sword Slash ")]
+        [TestCase("Axe_DoubleAxe.Counter", "Sword Slash ")]
+        [TestCase("Axe_DoubleAxe.ParryCounter", "Slash_A")]
+        [TestCase("Axe_DoubleAxe.Entry", "Slash_A")]
+        [TestCase("Axe_DoubleAxe.Dodge", "Sword Slash ")]
+        [TestCase("Axe_DoubleAxe.Link", "Sword Slash ")]
+        [TestCase("DualBlade_Cross", "Sword Slash ")]
+        [TestCase("DualBlade_Fang", "Prick ")]
+        [TestCase("Spear_Whirl", "Sword Slash ")]
+        [TestCase("Spear_Flash", "Prick ")]
+        [TestCase("DualBlade_Move_Light0", "Sword Slash ")]
+        [TestCase("Spear_Move_Light0", "Prick ")]
+        [TestCase("Spear_Move_Sweep0", "Sword Slash ")]
+        [TestCase("GreatSword_Move_Light0", "Sword Slash ")]
+        [TestCase("Axe_DoubleAxe.Light.00", "Slash_A")]
+        [TestCase("SwordShield_Move_Light0", "Slash_")]
+        [TestCase("Katana_Move_Release1", "Sword Slash ")]
+        [TestCase("Bow_Move_Light0", "Flash ")]
+        [TestCase("Staff_Move_Light0", "Flash ")]
+        public void 무기_주효과는_외부_원본을_상속하고_풀에서_한번만_재생한다(string key, string family)
+        {
+            const string dir = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/";
+            var motion = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(dir + key + ".asset");
+            int count = 0;
+            foreach (var part in motion.motionSet.motions)
+            foreach (var evt in part.events)
+            {
+                if (evt is not BeginParticleEvent { replacesWeaponTrail: true } fx) continue;
+                var prefab = fx.particlePrefab;
+                Assert.IsNotNull(prefab);
+                var source = UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(prefab);
+                StringAssert.StartsWith("Assets/ExternalAssets/FX/", UnityEditor.AssetDatabase.GetAssetPath(source));
+                StringAssert.StartsWith(family, source.name);
+                Assert.IsFalse(fx.attachToTarget || fx.destroyOnFinish);
+                Assert.Positive(fx.poolCapacity);
+                Assert.IsNotNull(prefab.GetComponent<ParticleSystem>());
+                Assert.IsEmpty(prefab.GetComponentsInChildren<AudioSource>(true));
+                Assert.IsEmpty(prefab.GetComponentsInChildren<Light>(true));
+                foreach (var ps in prefab.GetComponentsInChildren<ParticleSystem>())
+                {
+                    Assert.IsFalse(ps.main.loop || ps.collision.enabled);
+                    Assert.AreEqual(ParticleSystemStopAction.None, ps.main.stopAction);
+                }
+                count++;
+            }
+            Assert.Positive(count);
+        }
+
+        [Test]
+        public void 창_차지_해제는_전진_찌르기와_회전_베기_순으로_주효과를_바꾼다()
+        {
+            for (int i = 0; i < 4; i++)
+            {
+                var motion = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(
+                    $"Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Spear_Move_Release{i}.asset");
+                var cues = new List<BeginParticleEvent>();
+                foreach (var part in motion.motionSet.motions)
+                foreach (var e in part.events)
+                    if (e is BeginParticleEvent { replacesWeaponTrail: true } cue) cues.Add(cue);
+                cues.Sort((a, b) => a.startTime.CompareTo(b.startTime));
+                Assert.AreEqual(2, cues.Count, motion.name);
+                StringAssert.StartsWith("Prick ", UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(cues[0].particlePrefab).name);
+                StringAssert.StartsWith("Sword Slash ", UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(cues[1].particlePrefab).name);
+            }
+        }
+
+        [TestCase("DualBlade_Cross", "DualBlade_Fang")]
+        [TestCase("Spear_Whirl", "Spear_Flash")]
+        public void 베기와_찌르기는_준비를_제외한_공격_주효과를_공유하지_않는다(string slash, string stab)
+        {
+            static List<GameObject> Effects(string key)
+            {
+                const string dir = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/";
+                var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(dir + key + ".asset");
+                var result = new List<GameObject>();
+                foreach (var e in asset.motionSet.motions[0].events)
+                {
+                    if (e is not BeginParticleEvent particle) continue;
+                    Assert.IsNotNull(particle.particlePrefab);
+                    if (particle.particlePrefab.name != "MoonVeil") result.Add(particle.particlePrefab);
+                }
+                Assert.IsNotEmpty(result);
+                return result;
+            }
+
+            var cuts = Effects(slash);
+            foreach (var point in Effects(stab)) CollectionAssert.DoesNotContain(cuts, point);
+        }
+
+        [TestCase("Bow_Meteor", .67f, 0f)]
         [TestCase("Staff_Comet", .76f, 3f)]
         public void 낙하_기술은_발사_직전_등록한_버튼의_해제를_기다린다(string key, float pose, float max)
         {
@@ -207,6 +318,10 @@ namespace UPlayGround.Ability.Tests
             Assert.AreEqual(pose, clip.ClipStartTime + hold.startTime * clip.playbackSpeed, .001f);
             Assert.Less(hold.startTime, field.startTime);
             Assert.AreEqual(max, field.aimSeconds);
+            Assert.AreEqual(key == "Bow_Meteor", field.holdUntilRelease);
+            Assert.IsTrue(field.KeepAiming(true, 2.7f));
+            Assert.AreEqual(key == "Bow_Meteor", field.KeepAiming(true, 30));
+            Assert.IsFalse(field.KeepAiming(false, .01f));
             Assert.AreEqual(11f, field.aimSpeed);
             const string dir = "Assets/10.Datas/Ability/Player/Signature/GA_";
             var skill = UnityEditor.AssetDatabase.LoadAssetAtPath<GameplayAbilitySO>(dir + key + ".asset");
@@ -223,6 +338,10 @@ namespace UPlayGround.Ability.Tests
                 }
                 return;
             }
+            Assert.AreEqual("Volley_Aim", field.markerKey);
+            Assert.AreEqual("Volley_Rain", field.showerKey);
+            Assert.AreEqual(4.2f, field.radius);
+            Assert.AreEqual(22f, field.range);
             Assert.AreEqual(26, field.arrows);
             Assert.AreEqual(1.15f, field.fieldRadius);
             Assert.Less(field.fieldRadius, field.radius);
@@ -268,6 +387,30 @@ namespace UPlayGround.Ability.Tests
             Assert.AreEqual(1, phases[1].weaponHit.tally);
         }
 
+        [Test]
+        public void 양날도끼_사슬과_투척의_상한과_단별_균열과_쌍아_이어돌기()
+        {
+            WeaponTechniqueEvent Find(string key, WeaponTechniqueEvent.Kind kind)
+            {
+                const string dir = "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Axe_DoubleAxe.";
+                var set = UnityEditor.AssetDatabase.LoadAssetAtPath<MotionSetAsset>(dir + key + ".asset").motionSet;
+                foreach (var segment in set.motions)
+                    foreach (var evt in segment.events)
+                        if (evt is WeaponTechniqueEvent e && e.technique == kind) return e;
+                Assert.Fail(key);
+                return null;
+            }
+            var hook = Find("Ability", WeaponTechniqueEvent.Kind.Hook);
+            Assert.AreEqual(6, hook.limit);
+            Assert.AreEqual(8, hook.range);
+            Assert.AreEqual(4, Find("Cleave", WeaponTechniqueEvent.Kind.Crescent).limit);
+            var fissure = Find("Sundering", WeaponTechniqueEvent.Kind.Fissure);
+            Assert.AreEqual(.72f, fissure.delay);
+            CollectionAssert.AreEqual(new[] { 7f, 8.5f, 10f, 12f }, fissure.damageByPower);
+            Assert.IsTrue(Find("TwinFang", WeaponTechniqueEvent.Kind.LoadRotation).returnHit);
+            Assert.AreEqual(4.5f, Find("TwinFang", WeaponTechniqueEvent.Kind.Retreat).range);
+        }
+
         [TestCase("Cheongun"), TestCase("Raon"), TestCase("Arin")]
         [TestCase("Eunseol"), TestCase("SeolA")]
         [TestCase("Woryeong"), TestCase("Yura")]
@@ -275,6 +418,7 @@ namespace UPlayGround.Ability.Tests
         [TestCase("Seolhwa"), TestCase("Lili")]
         [TestCase("Danhong"), TestCase("Reine")]
         [TestCase("Bom"), TestCase("Myomyo")]
+        [TestCase("Hwarin"), TestCase("Yawol")]
         public void 출전_프리팹에서_상속한_동작과_기술_여섯_개의_키가_모두_열린다(string member)
         {
             var definition = UnityEditor.AssetDatabase.LoadAssetAtPath<global::UPlayGround.Data.Party.PlayerCharacterDefinitionSO>(
@@ -293,6 +437,8 @@ namespace UPlayGround.Ability.Tests
                 var motion = set.GetAbilityMotionAsset(definition.defaultWeaponType, key);
                 Assert.IsNotNull(motion, $"{member} · {set.name} · {key}");
                 Assert.IsNotEmpty(motion.motionSet.motions, motion.name);
+                foreach (var segment in motion.motionSet.motions)
+                    Assert.IsNotNull(segment.motionClip, motion.name);
             }
 
             if (view.dodgeAttack != null) Check(view.dodgeAttack.motionKey);
@@ -304,10 +450,13 @@ namespace UPlayGround.Ability.Tests
                 view.jumpAttackList, view.dashAttackList, view.empoweredLight, view.flurry, view.crossFinish, view.fangFollowUp, view.reversalFollowUp,
                 view.releaseAttacks })
                 foreach (var attack in sequence) Check(attack.motionKey);
+            var cooldowns = new HashSet<string>();
             for (int i = 0; i < 6; i++)
             {
                 var skill = definition.abilitySet.GetPoolSkill(i);
                 Assert.IsNotNull(skill, member);
+                if (definition.guardRules?.rotation?.enabled == true)
+                    Assert.IsTrue(cooldowns.Add(skill.cooldown.cooldownGroupId), skill.abilityId);
                 foreach (var variant in skill.variants)
                 {
                     var payload = variant.executionPayload as UPlayGroundMotionAbilityPayloadSO;

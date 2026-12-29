@@ -4,7 +4,53 @@
 
 ## 현재 상태
 
-**12 월영 눈매·입술·얼굴 크기 · 사용자 테스트 대기**
+**2026-12-28 · 월영 HD02 헤어 연결 승인 완료**
+
+- [실제 플레이어](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Woryeong.prefab) · [출전 6방향](../../ArtSource/Woryeong/14_hairHD02/Field.png) · [Unity 전후](../../ArtSource/Woryeong/14_hairHD02/Unity.png) · [저장본](../../ArtSource/Woryeong/14_hairHD02/Woryeong.png)
+- [26차 얼굴 피팅 편집본](../../ArtSource/Woryeong/14_hairHD02/Woryeong_Hair_HD02.blend) · [Blender 전후](../../ArtSource/Woryeong/14_hairHD02/Blender.png) · [검사·재생성·이전 버전 복원](../../ArtSource/Woryeong/14_hairHD02/README.md). Unity는 기존 12차 얼굴에 맞춰 귀 뒤를 따로 조정했다. 얼굴·표정·의상·무기와 MagicaCloth 설정은 유지했다.
+- 기존 헤어 4개를 메시 1개로 교체하고 머리와 좌우 옆머리 본에 새 가중치를 적용했다. 헤어 48,394 → 31,778삼각형, 재질 1개, PC 4K BC7이다. 무기 제외 총 190,020삼각형이다. 5동작 45시점과 격리 플레이에서 이동·방향 전환·공격 후 대기 복귀를 확인했다.
+- [4면 원화](../../ArtSource/Woryeong/00_reference/hairHD02/sheet.png) · [Tripo HD 원본](../../ArtSource/Woryeong/01_tripo/hairHD02/Woryeong_HairHD02.glb) · [헤어 단독 편집본](../../ArtSource/Woryeong/01_tripo/hairHD02/Retopo/Woryeong_Hair_Retopo.blend) · [GLB](../../ArtSource/Woryeong/01_tripo/hairHD02/Retopo/Woryeong_Hair_Retopo.glb) · [감량 전후](../../ArtSource/Woryeong/01_tripo/hairHD02/Retopo/Compare.png) · [와이어](../../ArtSource/Woryeong/01_tripo/hairHD02/Retopo/Topology.png) · [검사](../../ArtSource/Woryeong/01_tripo/hairHD02/Retopo/validation.json) · [재생성](../../ArtSource/Woryeong/01_tripo/hairHD02/Retopo/Source/README.md)
+
+**2026-12-28 · 월영 26차 Blender 귓불 접점과 귀 둘레 · 사용자 테스트 대기**
+
+- [귀 360° 비교](../reviews/WoryeongEar360_26.html) · [정면·345°·210°·270° 확대](../../CharacterValidation/Woryeong26/Ears.png) · [26차 편집본](../../CharacterValidation/Woryeong26/Final/scene.blend) · [짝이 맞는 4K 얼굴 텍스처](../../CharacterValidation/Woryeong26/Final/Woryeong_Face.png)
+- 양쪽 귓불 아래가 볼 뒤로 들어가도록 당겼다. 귀 앞의 세로 음영을 줄이고 오른귀 뒤에서 피부와 귓바퀴가 같은 기본 UV를 쓰던 부분을 분리했다. 26차 PNG는 26차의 UV에 맞는다. 25차 메시에는 단독으로 교체하지 않는다.
+- [메시와 UV 검사](../../CharacterValidation/Woryeong26/checks.json)에서 분리한 영역의 UV 겹침은 1,708쌍에서 0쌍이 됐다. 수정 부위 메시의 자체 교차와 새로 뒤집힌 면은 0건이다. [픽셀 검사](../../CharacterValidation/Woryeong26/pixel-check.json)와 [검수 기록](../../CharacterValidation/Woryeong26/review.json)을 남겼다. Unity 프리팹은 변경하지 않았다.
+- 눈매, 측면, 귀 앞뒤의 진단과 수정 순서를 [Tripo 얼굴 검수 지침](../../.claude/skills/uplayground-character-production/references/tripo-face.md)에 반영했다.
+
+**2026-12-28 · 월영 25차 Blender 귀 채색 · 귓불과 귀 앞뒤 수정 요청**
+
+- [귀 채색 360° 비교](../reviews/WoryeongEar360_25.html) · [정면과 양쪽 45° 확대](../../CharacterValidation/Woryeong25/Ears.png) · [25차 편집본](../../CharacterValidation/Woryeong25/Final/scene.blend) · [4K 얼굴 텍스처](../../CharacterValidation/Woryeong25/Final/Woryeong_Face.png)
+- 24차의 양쪽 귀에만 귓바퀴와 안쪽 연골을 따라 색을 입혔다. 가로로 밝게 보이던 선을 줄이고 귓구멍 옆에 번졌던 음영을 안쪽의 짧은 곡선으로 정리했다.
+- [픽셀 검사](../../CharacterValidation/Woryeong25/pixel-check.json)에서 귀 범위 밖과 알파의 변경은 각각 0픽셀이다. [24차 대조](../../CharacterValidation/Woryeong25/texture-check.json)에서 메시, UV, 노멀, 가중치와 형상 키가 일치했다. Unity 프리팹은 변경하지 않았다.
+
+**2026-12-28 · 월영 24차 Blender 귀 윗뿌리와 관자 · 사용자 테스트 대기**
+
+- [정면에서 시작하는 귀 360° 비교](../reviews/WoryeongEar360_24.html) · [정면과 양쪽 45° 클레이 확대](../../CharacterValidation/Woryeong24/Ears.png) · [24차 편집본](../../CharacterValidation/Woryeong24/Final/scene.blend)
+- 23차에서 관자에 붙어 보이던 귓바퀴의 시작점을 안쪽으로 낮추고, 비스듬히 봤을 때 귀 위가 움푹 들어가던 부분을 메웠다. 귓바퀴가 시작되는 좁은 곳에는 그늘이 남는다.
+- [메시 검사](../../CharacterValidation/Woryeong24/checks.json)에서 지정 범위 밖 정점 이동, 새로 뒤집힌 면, 수정 영역 자체 교차는 모두 0건이었다. [얼굴 텍스처](../../CharacterValidation/Woryeong24/texture-check.json)와 눈 감기 변형을 보존했다. Unity 프리팹은 변경하지 않았다.
+
+**2026-12-28 · 월영 23차 Blender 귀 조형 · 정면 접합부와 사선 관자 재수정 요청**
+
+- [120°에서 시작하는 귀 360° 비교](../reviews/WoryeongEar360_23.html) · [120°·정면·45° 클레이 확대](../../CharacterValidation/Woryeong23/Ears.png) · [23차 편집본](../../CharacterValidation/Woryeong23/Final/scene.blend)
+- 22차의 귀 뒤에서 두상 쪽으로 솟은 부분을 낮추고, 정면에서 귓불과 윗바퀴 사이의 사선을 길게 잡았다. Raon과 비교하면 120°에서 귀 뒤가 여전히 넓고 윗부분에 각이 조금 남는다.
+- [메시 검사](../../CharacterValidation/Woryeong23/checks.json)에서 귀 영역 밖 정점 이동, 새로 뒤집힌 면, 수정 영역의 자체 교차가 모두 0건이었다. [얼굴 텍스처](../../CharacterValidation/Woryeong23/texture-check.json)와 눈 감기 변형을 유지했다. 21차 사용자 통과본은 보존했고 Unity 프리팹은 변경하지 않았다.
+
+**2026-12-28 · 월영 22차 Blender 귀 조형 · 정면과 120° 재수정 요청**
+
+- [귀 360° 비교](../reviews/WoryeongEar360_22.html) · [120°와 45° 확대](../../CharacterValidation/Woryeong22/Ears.png) · [22차 편집본](../../CharacterValidation/Woryeong22/Final/scene.blend)
+- 21차 통과본을 복제해 양쪽 귀만 수정했다. 120°에서 귀 뒤와 머리가 만나는 폭을 좁히고, 45°에서 바깥 테두리와 안쪽 연골이 구분되도록 골을 다듬었다. Raon보다 귓불이 둥글고 귓구멍 안쪽의 음영은 옅다.
+- [메시 검사](../../CharacterValidation/Woryeong22/checks.json)에서 귀 범위 밖의 정점 이동, 새로 뒤집힌 면, 수정 부위의 자체 교차는 모두 0건이었다. [기존 4K 채색](../../CharacterValidation/Woryeong22/texture-check.json)과 눈 감기 변형을 유지했다. Unity 프리팹에는 반영하지 않았다.
+
+**2026-12-28 · 월영 21차 Blender 얼굴 조형 사용자 통과**
+
+- 다음 얼굴 편집 기준은 [21차 편집본](../../CharacterValidation/Woryeong21/Final/scene.blend)이다. [사용자 승인 기록](../../CharacterValidation/Woryeong21/study/state.json)의 후보는 `0004`다. 중간 후보와 촬영본을 정리했으므로 다음 검수는 편집본에서 새로 시작한다. [정면](../../CharacterValidation/Woryeong21/Final/clean/hair0.png) · [Raon과 20·21차 클레이 비교](../../CharacterValidation/Woryeong21/ClayCompare.png) · [세 부위 확대](../../CharacterValidation/Woryeong21/Detail.png)
+- 정면의 긴 눈매와 홍채 노출을 유지하면서 사선과 측면에서 안구를 덮는 눈꺼풀, 눈 감기를 따라가는 속눈썹 다발을 기준으로 삼는다. 21차에서는 눈꼬리 바깥의 뒤집힌 면과 좁은 삼각형을 바로잡고 귀 위 관자와 입술부터 턱밑까지의 곡면을 정리했다. 20차 얼굴 채색을 유지했다.
+- [메시 검사](../../CharacterValidation/Woryeong21/checks.json)에서 수정 영역 자체 교차는 0건이었다. 양눈 감기 7단계와 한쪽씩 감기에서 속눈썹 접점 10곳을 유지했다. 이번 통과 범위는 Blender 외형이다. Unity 프리팹에는 21차를 적용하지 않았고 전체 표정과 게임 내 시선 검증은 남아 있다.
+
+2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Woryeong.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 바지와 양쪽 장화에 보정 메시를 연결했다. 전방 회피 0.59444에서 바지 간격의 하위 5%가 1.57 → 2.25mm로 늘었다. 왼쪽 겨드랑이의 각은 원형 몸체에서도 보였으며 해당 피부의 열린 모서리는 발견하지 못했다.
+
+### 12 월영 눈매·입술·얼굴 크기와 Unity 반영 기록
 
 [원화 겹침 HTML](../../ArtSource/Woryeong/12_expression/Review/Woryeong_Expression.html)에서 머리 전체, 눈매, 입, 턱선을 선택해 같은 배율의 11차와 12차를 비교한다. 11차에 맞춘 원화 배율을 12차에도 고정했다. 정면·90°는 첨부 원화이고 나머지는 각도가 근사치인 ImageGen 보완 원화다. [눈매](../../ArtSource/Woryeong/12_expression/Review/Eyes.png) · [얼굴 비교](../../ArtSource/Woryeong/12_expression/Review/Compare.png) · [12방향 회전](../../ArtSource/Woryeong/00_reference/Woryeong360.html)
 

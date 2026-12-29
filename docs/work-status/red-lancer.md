@@ -4,6 +4,16 @@
 
 ## 현재 작업 정본
 
+2026-12-29 **사용자 외형 확정**. [단홍 얼굴 13차](../../ArtSource/RedLancer/Modular/02_blender/Face360/Danhong_Face360.blend)에 귀밑 경계, 피부 채색과 얼굴 SDF를 반영한 [런타임 Variant](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_Danhong.prefab)를 정본으로 한다. [제작 원본과 재생성 절차](../../ArtSource/RedLancer/Modular/02_blender/Face360/README.md) · [얼굴 원화 360°](../../ArtSource/RedLancer/00_reference/Portrait360/B.html) · [헤어 포함 원화 360°](../../ArtSource/RedLancer/00_reference/Portrait360/H.html)
+
+- [귀밑 경계와 얼굴 피부 보정 전후](../../ArtSource/RedLancer/Modular/04_review/DanhongSkin.jpg). 양쪽 귀 아래에서 재질이 바뀌는 곳의 피부색과 목 음영을 맞추고 단홍 전용 가림 맵의 UV 여백을 정리했다. 광대·눈 아래·관자·코끝·귓바퀴를 2K 피부와 눈가 텍스처에 반영했다. [변경 전 원본](../../ArtSource/RedLancer/Modular/04_review/Archive/Face360/BeforeJaw/)을 보관했다.
+- 얼굴과 눈가에 [단홍 전용 16방향 SDF](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Danhong_PortraitSDF.png)를 연결했다. PlayerSkin의 RestXY 모드와 선형 R8을 쓰며 기존 고정 가림은 껐다. 저장한 플레이어 프리팹을 편집 모드에서 15° 간격 24방향, HD 헤어 착용 9방향, 광원 7방향으로 확인했다. 양눈·단독 감기 8단계와 상하좌우 시선, 자동 감기·복원을 재검사했다. 피부 변경 후 게임 내 조명과 대화 장면은 별도로 검증하지 않았다.
+- 눈매와 관자 색 경계를 고치고 양쪽 안구 회전축, 눈꺼풀과 속눈썹을 연결했다. 얼굴·눈썹 14,120삼각형, 각 안구 12,096삼각형이다. 기존 메시 세 개와 눈 재질, 프리팹 GUID를 유지했다. Portrait25의 입꼬리와 아랫입술, HD 헤어, 의상, 무기 연결은 보존했다.
+- Unity에서 저장된 플레이어 프리팹을 다시 열어 좌우 감기와 양눈 감기 각 8단계, 상하좌우 주시, 자동 깜빡임과 복원, 스킨과 표시 범위를 확인했다. 기본·중간·완전 감기와 윙크, 시선 이동을 직접 렌더와 BakeMesh로 확인했다. 완전 측면에서 홍채가 가늘게 보이며 코와 입 안쪽의 기존 자체 교차는 남는다.
+- 피부 보정 전 RiverBasin4km 격리 새 게임에서 청운으로 시작해 개발 치트로 단홍을 해금했다. 동료와 교대 후 리더 양쪽에서 새 얼굴과 안구, HD 헤어가 로드됐다. 대기 403프레임에서 자동 감기 최대 97.69와 열린 상태 복귀를 확인했다. 새 오류 0건, 격리 Play 종료. 자연 영입과 실제 대화 연출은 검증하지 않았다. 단홍 무게 프로필의 표준 배율 대체, 비활성 VideoPlayer와 그래픽 링 버퍼 경고가 있었다.
+
+2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Danhong.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 안감을 포함한 상하의와 장화를 보정했다. 기준 자세에서 의상 교차는 57 → 12쌍, 장화는 2,178 → 1,800쌍이다. 밑창과 손 마감 안쪽 접촉은 남는다.
+
 2026-12-27 [단홍 얼굴 원화](../../ArtSource/RedLancer/00_reference/portrait.png)에 맞춰 HD 헤어의 착용 위치를 조정했다. [원화와 Unity 수정 전후 비교](../../ArtSource/RedLancer/Modular/04_review/HairFit/index.html) · [정면](../../ArtSource/RedLancer/Modular/04_review/HairFit/front.png) · [사선](../../ArtSource/RedLancer/Modular/04_review/HairFit/portrait.png) · [편집본](../../ArtSource/RedLancer/Modular/02_blender/Danhong_HairFit.blend) · [검사 결과](../../ArtSource/RedLancer/Modular/04_review/HairFit/checks.json)
 
 - 정수리 높이를 유지하고 가르마를 낮췄다. 중앙 앞머리 끝은 정면 기준 왼쪽으로 약 13픽셀, 아래로 약 33픽셀 옮겼다. 화면 왼쪽의 큰 다발은 눈썹을 덮고 가는 가닥은 동공 위를 지난다. 땋은 머리는 어깨 바깥쪽으로 기울였다. 픽셀은 720×720 정면 촬영 기준이다.

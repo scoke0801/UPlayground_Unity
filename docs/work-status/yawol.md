@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+2026-12-28 [소매 전후](../../ArtSource/BodyLayers/PlayerSpring/Sleeve.jpg) · [출전 물리와 재조립 순서](../../ArtSource/BodyLayers/PlayerSpring/README.md) · [수정 전 필드 화면](../../ArtSource/BodyLayers/PlayerSpring/Yawol.jpg). 달릴 때 소매가 팔 밖으로 뻗는 현상을 줄이기 위해 상의 사본에 위팔·아래팔 가중치를 나눠 주고 늘어지는 안팎 두 겹과 천 고정 영역을 조정했다. 같은 이동 26개 자세에서 손목과 소매 끝 거리의 중앙값은 기존 스키닝 58.37cm, 보정 후 실제 천 36.07cm였다. 격리 Play에서 이동·공격·대시·모으기·대기 63개 시점에 MeshCloth 2개와 BoneSpring 1개가 모두 유효했다. 사용자 테스트 대기.
+
+2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Yawol.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 상의·치마·안감을 보정했다. [흰 깃](../../ArtSource/BodyLayers/CombatFit/YawolCollar.jpg) 26점의 기준 자세 평균 간격은 1차 5.65 → 현재 6.02mm다. 사선에서 짙은 경계가 일부 남는다.
+
 야월(ID 23)을 [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Yawol.prefab)와 [캐릭터 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Yawol.asset)로 등록했다. 양손도끼는 대검 전투 설정과 모션을 공유한다. 성장과 스킬 노드는 야월 전용이다. [Tripo 원화](../../ArtSource/Danya/00_reference/Yawol/Yawol.png)를 기준으로 [전신](../../Assets/04.Images/UI/Portrait/Player_Yawol_Full.png), [얼굴](../../Assets/04.Images/UI/Portrait/Player_Yawol_SmallIcon.png), [궁극기 컷인](../../Assets/04.Images/SkillCutIn/CutIn_Yawol.png)을 연결했다.
 
 RiverBasin4km 격리 새 게임에서 파티 치트로 야월 해금 후 동료 모델과 도끼 활성화, 스킨 렌더러 13개, 타격 판정 5개를 확인했다. 새 오류 0건으로 종료했다. 시작 선택과 스토리 합류 경로는 유지했다. 전투 조작감과 실제 컷인 연출은 사용자 테스트 대기다.
@@ -10,7 +14,7 @@ RiverBasin4km 격리 새 게임에서 파티 치트로 야월 해금 후 동료 
 
 [PlayerModel_Yawol.prefab](../../Assets/08.Models/Characters/Production/Player/Yawol/PlayerModel_Yawol.prefab)에 원래 몸의 크기와 어깨선을 유지한 채 저고리, 치마와 안감, 양쪽 장화를 맞췄다. 어깨선과 장화의 전후 비교는 [재생성 절차](#다시-생성할-때) 4번에 따라 다시 촬영할 수 있다. [현재 Blender 편집본](../../ArtSource/Danya/Yawol/09_drape/Yawol_Drape.blend)에 수정한 옷과 가중치를 저장했다. [이전 리깅 원본](../../ArtSource/Danya/Yawol/08_rig/Yawol_Rig.blend)과 [이전 착장 촬영본](../../ArtSource/Danya/Yawol/08_rig/review/index.html)도 보존했다. 편집본의 무기와 의상은 플레이용 Variant가 상속한다.
 
-- 기존 휴머노이드와 Animator 하나를 유지했다. [Yawol_Outfit.fbx](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Model/Yawol_Outfit.fbx)의 몸체와 의상은 공용 71본과 소매 4본, 치마 2본을 공유한다. 소매는 상체, 치마는 골반에 회전을 맞춘다. 장화는 종아리·발·발가락을 따른다. 의상과 도끼는 기존 공용 CharacterToon을 사용한다. 별도 천 물리는 설정하지 않았다.
+- 기존 휴머노이드와 Animator 하나를 유지했다. [Yawol_Outfit.fbx](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Model/Yawol_Outfit.fbx)의 몸체와 의상은 공용 71본과 소매 4본, 치마 2본을 공유한다. 소매는 상체, 치마는 골반에 회전을 맞춘다. 장화는 종아리·발·발가락을 따른다. 의상과 도끼는 기존 공용 CharacterToon을 사용한다. 제작용 원본에는 천 물리가 없고, 출전 프리팹에 추가했다.
 - [AsterBody_Fit.asset](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Model/AsterBody_Fit.asset)의 기존 어깨 가중치와 몸의 전체 면을 유지한다. 체형 조절 키 4개는 프리팹에서 모두 0이고 자동 연결을 비웠다. `ActorBodyLayer`는 치마와 안감의 표시만 연동한다. 몸체는 옷을 입고 벗을 때 같은 메시를 계속 표시한다. Blender 편집본에서는 의상용 체형 키를 제거하고 기존 보정 키 12개를 유지했다.
 - `Yawol_Outfit` 아래 5개 렌더러는 [모델 폴더](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Model/)의 `Yawol_*_Drape.asset`을 쓴다. 흰 깃의 겉면과 안쪽을 함께 내려 쇄골과 위팔을 따라가게 했다. 원래 발 모양을 수용하도록 장화 굽을 낮췄다. 기준 자세에서 깃 윗선의 좌우 각 13개 정점과 같은 원형 피부 사이의 평균 거리는 28.4mm에서 5.8mm로 줄었다. 사선에서 보면 흰 깃 양 끝의 짙은 경계가 남아 있다.
 - 오브젝트 표시와 렌더러 사용 여부를 각각 16조합씩 검사하고 전체 탈의와 재착의를 확인했다. 기준 자세에서 원본 FBX의 몸체 정점 47,301개와 비교한 최대 오차는 0.001mm 미만이다.

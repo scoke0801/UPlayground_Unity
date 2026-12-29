@@ -4,6 +4,78 @@
 
 ## 현재 상태
 
+2026-12-29 **청운 얼굴 86차 출전 적용 · 사용자 승인.** [헤어 정면](../../ArtSource/Cheongun/Face360/PortraitFront.png) · [두 눈 확대](../../ArtSource/Cheongun/Face360/PortraitEyes.png) · [측면과 턱끝](../../ArtSource/Cheongun/Face360/ProfileChin.png) · [감기 9개 상태](../../ArtSource/Cheongun/Face360/PortraitBlink.png) · [360° 보고서](../../ArtSource/Cheongun/Face360/Cheongun360.html) · [Blender 편집본](../../ArtSource/Cheongun/Face360/Cheongun_Face360.blend) · [검증과 복구](../../ArtSource/Cheongun/Face360/README.md)
+
+승인 후 재생성 입력 123개를 [Rebuild86](../../ArtSource/Cheongun/Face360/Rebuild86)에 보관하고 임시 촬영본, 중간 편집본, 보고서 생성 파일과 중복 사본 등 3,339개를 정리했다. 보존 입력을 뺀 파일별 디스크 사용량 기준 약 1.47GiB를 확보했다. 81차 독립 렌더 보고서는 [당시 승인본 폴더](../../ArtSource/Cheongun/Face360/Revision81/Edit360.html)로 옮겼다.
+
+헤어가 있는 정면 원화에 맞춰 위 눈꺼풀 곡률과 눈두덩, 눈썹의 굵기와 꼬리를 조정했다. 원본 Tripo 속눈썹은 형태를 보존하고 윗선의 방향과 위치를 바꿨다. 홍채 위쪽과 흰자 그늘, 쌍꺼풀, 눈꼬리, 코끝의 짧은 색면, 입선과 입술 아래를 다듬었다. 광대와 턱끝 좌표를 지키고 아래 볼을 한쪽 약 1mm까지 채웠다. 옆얼굴에서 턱끝 위의 돌출부를 최대 3.77mm 줄였다. 21개 높이에서 정면 원화와의 평균 반폭 차이는 0.28mm에서 0.47mm가 됐다.
+
+기존 GUID로 HD/InkFace.asset·InkFace.mat·face.png·CheongunSDF.png를 갱신했다. PlayerSkinRest.hlsl의 추가 채색 옵션은 청운 얼굴에만 켰다. 출전 프리팹을 다시 불러 양눈과 좌우 감기, 자동 깜빡임, 주시와 복원을 확인했다. 정면과 좌우 45°·75° 완전 감기에서 안구 노출은 0픽셀이었다. 완전 감기 확대에서 화면 왼쪽 눈두덩에 옅은 세로 음영이 남는다. 실플레이 전투·대화는 이번에 다시 실행하지 않았다.
+
+2026-12-29 **청운 얼굴 360° 81차 출전 적용 · 사용자 승인.** [정면 속눈썹](../../ArtSource/Cheongun/Face360/Revision81/LashPair.png) · [Tripo와 정면](../../ArtSource/Cheongun/Face360/Revision81/LashFront.png) · [감기 9개 상태](../../ArtSource/Cheongun/Face360/Revision81/LashBlink.png) · [360° 보고서](../../ArtSource/Cheongun/Face360/Revision81/Cheongun360.html) · [Blender 편집본](../../ArtSource/Cheongun/Face360/Revision81/Cheongun_Face360.blend) · [검증과 복구](../../ArtSource/Cheongun/Face360/Revision81/README.md)
+
+81차 외형을 승인한 뒤 청운 임시 보고서, 시험 렌더, 보존본과 해시가 같은 임시 사본 등 9,316개를 정리했다. 파일별 디스크 할당량 기준 약 5.26GB를 확보했다. 이전 작업 기록이 참조하는 보고서와 복구 자료는 기존 경로로 보존했다.
+
+66차에서 청운의 Tripo 속눈썹 12개 묶음만 회전하고 옮겼다. 헤어 정면 원화에 맞춰 홍채 위의 선을 도톰하게 하고 눈머리 쪽을 가늘게 이었다. 원화에서 두 갈래로 보이는 눈머리는 원본 Tripo 한 줄 구조를 유지했다. HD/InkFace.asset의 1,526개 속눈썹 정점과 감기 변형을 바꾸고 나머지 23,380개 정점, 눈꺼풀·눈썹·홍채·헤어·재질·프리팹을 보존했다. 완전 감기 끝점은 66차와 같다.
+
+렌더 데이터를 갱신한 뒤 저장된 출전 프리팹을 다시 촬영했다. Unity 편집기에서 좌우 단독 감기, 자동 깜빡임, 주시 후 복원과 정면·좌우 45° 및 75° 완전 감기 노출 0픽셀을 확인했다. 이번 수정에서는 실플레이 전투 검사를 다시 실행하지 않았다.
+
+2026-12-29 **청운 얼굴 360° 66차 출전 적용 · 이전 기록.** [요청한 네 곳 전후](../../ArtSource/Cheongun/Face360/Revision66/Contact.png) · [양쪽 귀 10방향](../../ArtSource/Cheongun/Face360/Revision66/ContactSides.jpg) · [원화와 정면](../../ArtSource/Cheongun/Face360/Revision66/HairFront.png) · [360° 보고서](../../ArtSource/Cheongun/Face360/Revision66/Cheongun360.html) · [Blender 편집본](../../ArtSource/Cheongun/Face360/Revision66/Cheongun_Face360.blend) · [검증과 복구](../../ArtSource/Cheongun/Face360/Revision66/README.md)
+
+61차의 왼쪽 관자에서 끊겨 보이는 가닥, 양쪽 귀 위의 교차와 미간 앞머리 끝을 고쳤다. HD 헤어의 접점 정점 위치만 바꿨다. 기준 자세에서 미간 앞머리 455개 정점 중 피부 안에 있는 점은 74개에서 0개가 됐다. 두피 안쪽을 포함한 귀 주변 교차 삼각형은 213개에서 128개로 줄었다. 아래턱 755개 정점을 조정해 헤어 원화 정면 21단면의 반폭 평균 절대 차이가 0.57mm에서 0.28mm로 줄었다. 30°·330° 볼 윤곽의 최대 굴곡은 0.071·0.078mm다. 귀 위 안쪽에 겹침이 남고, 클레이에서 귀 아래와 목이 만나는 단차가 조금 보인다.
+
+출전용 CombatFit_Hair02.asset과 HD의 InkFace.asset, face.png, CheongunSDF.png를 갱신했다. 외형 부모와 출전 프리팹, 모발 텍스처·가중치·물리, Tripo 눈썹과 속눈썹, 안구, 목 아바타와 B05 장비를 유지했다. 전후 24방향씩 2304px로 촬영하고 66차의 표정·조명·착장 등 162장을 추가 촬영했다. 정면과 좌우 45°·75° 완전 감기는 노출 0픽셀이다. 12클립 890프레임에서 옷깃 이음매 최대 간격은 0mm다. [실제 필드](../../ArtSource/Cheongun/Face360/Revision66/FieldAngles.jpg)에서 대기 자세와 대화 대상 3명 주시 후 머리·양눈 복원 오차 0°를 확인했다. [동작별 접점](../../ArtSource/Cheongun/Face360/Revision66/ContactPose.jpg)은 편집기 자료다. 차지 26프레임에서 목 하단과 깃 사이에 단차가 보인다. 실플레이에서는 활성 캐릭터 변경과 외부 개입 표시로 전투 구간을 제외했다. 첫 실행의 InputSystem TEXT 이벤트 오류 4건은 [검사 기록](../../ArtSource/Cheongun/Face360/Revision66/field_checks.json)에 남겼다.
+
+2026-12-29 **청운 얼굴 360° 61차 출전 적용 · 이전 기록.** [75° 클레이 전후](../../ArtSource/Cheongun/Face360/Revision61/Clay75.jpg) · [원화와 옆얼굴](../../ArtSource/Cheongun/Face360/Revision61/ReferenceSide.jpg) · [정면과 턱선](../../ArtSource/Cheongun/Face360/Revision61/HairFront.png) · [360° 보고서](../../ArtSource/Cheongun/Face360/Revision61/Cheongun360.html) · [Blender 편집본](../../ArtSource/Cheongun/Face360/Revision61/Cheongun_Face360.blend) · [검사와 복구](../../ArtSource/Cheongun/Face360/Revision61/README.md)
+
+52차에서 이마, 귀 위와 관자, 볼, 입가, 아래턱의 곡면과 노멀을 정리했다. 코끝부터 턱까지 옆선을 맞추고 눈꼬리 쪽 안와를 조정했다. 헤어 정면 원화의 눈매와 Tripo 눈썹·속눈썹 가닥을 기준으로 했다. 30°·330°의 최대 볼 굴곡은 0.085→0.070mm와 0.064→0.058mm다. 턱끝을 더 둥글게 이으면서 정면 21단면의 원화 반폭 평균 절대 차이는 0.40→0.57mm로 늘었다. 75°·90°에서 눈머리의 여백과 윗속눈썹 굴곡이 원화보다 크다. 클레이를 확대하면 귀밑과 목 접점에 단차가 조금 남는다.
+
+출전 경로에서는 HD/InkFace.asset, face.png와 CheongunSDF.png만 바뀌었다. 목, 안구, 본 가중치, 아바타, 두 프리팹, 헤어, B05와 환도는 보존했다. 출전용 프리팹을 다시 열어 162장을 촬영했다. 완전 감기 정면과 좌우 45°·75°는 노출 0픽셀이다. 좌우 단독 감기와 자동 감기, 주시 복원을 확인했다. 편집기 모션 12클립 890프레임을 확인했다. [61차 강 유역](../../ArtSource/Cheongun/Face360/Revision61/Field61.png)에서 도입 대화 후 주시와 복원을 확인했고, 달리기·대시·연속 공격·차지·가드·대기 복귀까지 [1,026표본](../../ArtSource/Cheongun/Face360/Revision61/Run61.csv) 모두 얼굴이 표시됐다. 자동 감기는 최대 99.99%다. 별도 걷기·수동 납도·실플레이 회피·스킬과 오의 각각의 발동·필드 야간은 미확인이다.
+
+2026-12-29 **청운 얼굴 360° 52차 출전 적용 · 이전 기록.** [헤어 정면](../../ArtSource/Cheongun/Face360/Revision52/HairFront.png) · [눈매 확대](../../ArtSource/Cheongun/Face360/Revision52/LashFront.png) · [볼과 옆선 30°·75°](../../ArtSource/Cheongun/Face360/Revision52/Cheek.jpg) · [반대쪽](../../ArtSource/Cheongun/Face360/Revision52/CheekReverse.jpg) · [360° 보고서](../../ArtSource/Cheongun/Face360/Revision52/Cheongun360.html) · [Blender 편집본](../../ArtSource/Cheongun/Face360/Revision52/Cheongun_Face360.blend) · [필드 사진](../../ArtSource/Cheongun/Face360/Revision52/Field52.png) · [검증과 복구](../../ArtSource/Cheongun/Face360/Revision52/README.md)
+
+정면 눈매 기준은 모든 표시 모드에서 헤어가 있는 source다. 47차의 Tripo 눈썹은 고정하고 윗속눈썹 끝을 약 3.3mm 낮춰 눈꺼풀과 아래 가닥을 연결했다. 흰자 위쪽의 밝기와 홍채의 금빛을 줄였다. 30°에서 볼과 입가에 보이던 최대 굴곡은 0.274→0.085mm, 반대쪽은 0.204→0.064mm다. 정면 턱선 21곳에서 잰 원화와 반폭 차이의 평균은 0.34→0.40mm다. 턱끝 높이를 유지하고 입선을 2.4mm 올려 측면을 다듬었다. 청운 HD의 얼굴, 두 안구의 흰자 색, 재질, 피부와 전용 SDF를 갱신했다. 프리팹 두 개, 목 아바타, 헤어, B05와 환도 연결은 유지했다.
+
+저장 프리팹의 완전 감기 정면과 좌우 45°·75°는 노출 0픽셀이다. 편집기 12클립 890프레임과 강 유역 격리 플레이를 확인했다. [실행 기록](../../ArtSource/Cheongun/Face360/Revision52/play52.json)과 [498표본](../../ArtSource/Cheongun/Face360/Revision52/Run52.csv)에서 달리기, 연속 공격, 차지, 가드, 발도 상태 변화와 얼굴 표시를 확인했다. NPC 3명을 검수용 호출로 지정한 뒤 머리와 양눈 복원 오차는 모두 0°다. 75° 눈머리와 턱 밑 음영은 원화와 차이가 남는다. 걷기 단독, 회피 실플레이, 납도 방식별 동작, 스킬과 오의의 개별 발동은 확정하지 못했다. 직접 회피 버퍼 주입은 자동 승인 검토가 거부해 실행하지 않았다.
+
+2026-12-29 **청운 얼굴 360° 47차 출전 적용 · 이전 기록.** [제공 원화와 헤어 정면](../../ArtSource/Cheongun/Face360/Revision47/HairFront.png) · [턱선 겹침](../../ArtSource/Cheongun/Face360/Revision47/Jaw.png) · [Tripo와 Unity 눈매](../../ArtSource/Cheongun/Face360/Revision47/LashFront.png) · [속눈썹과 감기](../../ArtSource/Cheongun/Face360/Revision47/BlenderEyes.png) · [360° 보고서](../../ArtSource/Cheongun/Face360/Revision47/Cheongun360.html) · [편집본](../../ArtSource/Cheongun/Face360/Revision47/Cheongun_Face360.blend) · [검증과 복구](../../ArtSource/Cheongun/Face360/Revision47/README.md)
+
+헤어 원화 source의 홍채 간격을 기준으로 정면 턱선 21곳을 대조했다. 한쪽 폭의 평균 절대 차이가 4.34→0.34mm로 줄었고, 홍채 중심의 개안 높이는 양쪽 모두 8.88→11.03mm로 커졌다. 각 속눈썹 묶음은 원본 Tripo 형태를 유지한 채 뿌리 위치를 바꾸고, 눈꼬리와 아랫선의 채색 및 감기 키를 다듬었다. 39차와 비교해 출전 자산은 HD/InkFace.asset, face.png, CheongunSDF.png만 바뀌었다. 목, 안구, 헤어, B05 의상, 무기와 두 프리팹 참조는 유지했다.
+
+저장된 실제 출전본에서 완전 감기 정면과 양쪽 45°·75°의 안구 노출은 모두 0픽셀이었다. 자동 감기와 좌우 단독 감기, 주시 복원, 편집기 12클립 710프레임을 확인했다. 첫 강 유역 실행은 ActorDatabase 로드 시간 초과로 종료했다. 재실행해 [필드 얼굴](../../ArtSource/Cheongun/Face360/Revision47/Field47.png)을 촬영하고 NPC 세 명 주시와 복원을 확인했다. 22.82m를 이동했고 공격·차지·가드와 대기 복귀를 포함한 210표본에서 얼굴은 모두 표시됐다. 47차 플레이의 회피·발도·납도·개별 연계·스킬·오의 확인은 남아 있다. 반쯤 감을 때 눈꼬리의 가는 밝은 선과 측면 홍채, 귀 위치, 턱 아래 음영은 원화와 차이가 있다.
+
+2026-12-29 **청운 얼굴 360° 39차 출전 적용 · 이전 기록.** [라온·원화·전후 비교와 단홍 전환](../../ArtSource/Cheongun/Face360/Revision39/Cheongun360.html) · [두상 원화](../../ArtSource/Cheongun/00_reference/Portrait360/B.html) · [헤어 원화](../../ArtSource/Cheongun/00_reference/Portrait360/H.html) · [편집본](../../ArtSource/Cheongun/Face360/Revision39/Cheongun_Face360.blend) · [강 유역 얼굴](../../ArtSource/Cheongun/Face360/Revision39/Field39.png) · [검수 기록과 복구](../../ArtSource/Cheongun/Face360/Revision39/README.md).
+
+[원화·7차·39차 정면과 측면](../../ArtSource/Cheongun/Face360/Revision39/FrontSide.png) · [Tripo 눈썹과 속눈썹](../../ArtSource/Cheongun/Face360/Revision39/LashUnity.png) · [37차와 39차 감기](../../ArtSource/Cheongun/Face360/Revision39/BlinkDetail.jpg) · [HD 헤어](../../ArtSource/Cheongun/Face360/Revision39/Look.jpg)
+
+눈높이에서 정수리까지 94.57→115.37mm로 조정하고 이마, 관자와 후두부를 넓혔다. 콧대·코끝과 입선을 정리하고 아래턱의 폭을 보강했다. 원본 청운 face.glb의 눈썹 4묶음과 속눈썹 12묶음을 맞추고 뿌리와 닿는 피부와 감기 키를 수정했다. 저장한 Unity 메시에서 원본 배율과 위치를 제외한 최대 편차는 0.00011mm 미만이다. 각막, 홍채, 2K 피부와 16방향 R8 거리장을 조정했다. 목 위치와 가중치, 모발, B05, 환도, 부모와 출전 프리팹을 유지했다.
+
+저장한 출전본에서 완전 감기 정면·좌우 45°·75° 안구 노출 0픽셀, 12클립 710프레임의 깃 이음매 최대 차이 0mm를 확인했다. 강 유역에서 26단계 입력 후 24.5m 이동과 대기 복귀를 기록했다. 이동 전후 NPC를 직접 지정해 주시와 머리·양눈 복원을 확인했다. 걷기, 스킬 2종, 자동 납도, 자원 충전·적 소환을 사용한 오의를 추가 확인했다. 39차는 회피 콜백 호출 후 상태 전환과 일반 연계 단계별 재검증이 남아 있다. [필드 시간대별 비교](../../ArtSource/Cheongun/Face360/Revision39/Sky39.jpg).
+
+측면의 귀 위치와 뒤통수 깊이, 홍채 노출은 원화와 차이가 남는다. 수동 납도와 모든 머리카락·옷깃의 동적 간섭은 미확인이다.
+
+2026-12-29 **청운 얼굴 360° 7차 출전 적용 · 이전 기록.** [라온·원화·전후 비교와 단홍 전환](../../ArtSource/Cheongun/Face360/Revision7/Cheongun360.html) · [두상 원화](../../ArtSource/Cheongun/00_reference/Portrait360/B.html) · [헤어 원화](../../ArtSource/Cheongun/00_reference/Portrait360/H.html) · [편집본](../../ArtSource/Cheongun/Face360/Revision7/Cheongun_Face360.blend) · [강 유역 얼굴](../../ArtSource/Cheongun/Face360/Revision7/Field7.png) · [검수 기록과 복구](../../ArtSource/Cheongun/Face360/Revision7/README.md).
+
+원본을 복제해 눈꺼풀과 눈썹, 미간, 코끝, 광대와 턱, 귀 뿌리와 뒤통수를 보정했다. 기존 턱 축소를 반복하지 않았다. 좌우 피벗에 구형 안구를 맞추고 양쪽 감기와 좌우 단독 감기를 연결했다. 자동 감기는 기존 프로필을 대화 표정과 공유해 한 번만 갱신한다. 청운에만 대화 상대의 머리 소켓이 없을 때 휴머노이드 머리 본을 찾는 옵션을 켰다. 2K 피부, 청운 전용 16방향 R8 거리장, 앞머리 가림을 적용했다. 기존 목 5,896정점과 원형 몸체, HD 모발, B05, 아바타와 환도 연결을 보존했다.
+
+출전 프리팹을 다시 불러와 감기 8단계와 주시 복원을 확인했다. 완전 감기에서 정면·좌우 45°·75°의 안구 노출은 모두 0픽셀이었다. 12클립 710프레임의 깃 이음매 최대 간격은 0mm였다. 7차 격리 플레이는 23단계 입력과 13.9m 이동 후 대기 복귀, 입력 중 오류·경고 0건이다. 수동 납도와 모든 자세의 모발 관통 여부는 미확인이다. 완전 측면 홍채 폭과 귀 뒤 클레이 경계는 비교표에서 확인한다. 승인 전에는 중간 자료도 보존한다.
+
+2026-12-29 **청운의 일체형 소매와 목·옷깃 보정본을 사용자가 승인했다.** [어깨 전후](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/JoinedShoulder.png) · [연속 베기 전후](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck/BeforeAfter.png) · [후면 확대](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck/Back.png) · [출전 동작 6종](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck/FieldMotions.png) · [필드 공격](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck/Play.png). 두 전후 사진 모두 아래가 해당 단계의 수정본이다.
+
+어깨 덮개를 없애고 등판과 소매를 이었다. 등 구름은 원본에서 옮기고 은선과 물결 자수는 소맷단에만 두었다. 겉옷의 뒷깃과 안감, 쇄골선, 겨드랑이와 목덜미 잔머리를 조정했다. [출전용 부모 모델](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/PlayerModel_Cheongun.prefab)에 `CheongunNeck.asset`과 `CombatFit_Hair02.asset`을 연결했다. 목과 머리의 좌우 기울기 범위는 각각 ±13도, ±22도다. 고개를 들고 숙이는 범위와 좌우로 돌리는 범위는 그대로 뒀다. 검토용 아바타와 원본 모발, 공용 모션을 보존했다.
+
+Unity에서 같은 연속 베기 클립의 60프레임을 비교했다. 가슴의 위쪽 방향을 기준으로 목이 45.51도에서 16.04도, 머리가 59.71도에서 24.14도로 바뀌었다. 이 수치는 해당 자세의 값이다. 12개 클립 총 710프레임에서 깃 이음매 113쌍 최대 간격은 0mm였다. 오른손 위치 차이는 월드 기준 최대 1.85mm 이내, 골반 기준 0.001mm 미만이었다. 착탈 표시 768건 통과. RiverBasin4km 격리 게임에서 8.5m 이동과 공격 후 대기 복귀를 확인했다. 입력 중 오류·경고 0건, 입력 전 그래픽 링 버퍼 경고 1건. 모든 방향에서 모발과 의상의 관통을 검사한 것은 아니다.
+
+### 승인본 재생성
+
+1. 아래 CombatFit 단계를 마치고 [Drape](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape)의 `drape.py`를 프로젝트 루트에서 Blender 5.2 백그라운드로 실행한다. Unity 편집 모드에서 `apply.cs.txt`를 적용한다. `source.npz`는 어깨와 소매의 보정 전 표본이다.
+2. 같은 방식으로 `join.py`를 실행하고 Unity에서 `weave.cs.txt` → `join.cs.txt` → `verify.cs.txt` 순서로 적용한다. `pattern.npz`는 재단 전 표본이고 `River.blend`는 겉옷과 안소매 편집본이다. `B05/01_Coat_Ink.png` 원본을 유지하고 겉옷 재질에 `CombatFit_CloudWeave.png`를 연결한다.
+3. [Neck](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck)의 `tailor.py`를 실행한 뒤 Unity에서 `fit.cs.txt` → `nape.cs.txt` → `verify.cs.txt` → `wear.cs.txt` 순서로 실행한다. `coat.npz`는 일체형 소매 단계의 겉옷 표본이다. 정점 순서와 본 배열이 달라졌다면 각 단계의 입력 표본을 다시 대조한다.
+
+### 이전 몸체와 의상 작업 기록
+
+2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Cheongun.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 런타임 부모에서 피부 7구역의 의상 종속 전환을 없애고 의상 메시 9개를 교체했다. 원형 피부 표시 시 완전 착의 172,113삼각형이다. 55개 자세의 몸체·의상 교차 합계는 303,034 → 91,534쌍이다. 무릎과 허벅지 노출이 줄었지만 사선에서 작은 노출 가능성이 남는다.
+
 2026-12-28 **청운의 복원용 팔과 몸통을 보정해 정규 모델에 연결했다.** [재생성 도구](../../ArtSource/BodyLayers/ShoulderFit)에 청운과 야월의 어깨 비교 절차가 있다. B05의 기존 피부 원본을 남겨 두고 `Body13_shirt_Fit`과 `Body13_Arms_Fit`을 사용한다. 두 구역을 한 표면으로 편집한 뒤 기존 착탈 구역과 UV를 유지했다. 얼굴·손·의상·뼈대·전투 연결은 유지했다. 검토용 B05 프리팹은 이번 변경 전 상태다.
 
 기준 자세에서 양쪽 팔꿈치의 단면 중심과 회전점 사이 거리가 각각 1mm 미만이다. 기준 자세와 대검 동작 40개 자세 모두 양쪽 회전점이 팔 안에 있고 목·몸통과 팔·몸통 경계의 최대 간격은 0mm였다. 어깨 뒤쪽의 심한 접힘은 같은 측정 기준으로 40자세에서 0자세로 줄었다. 겨드랑이 부근의 짙은 음영은 남아 있다.

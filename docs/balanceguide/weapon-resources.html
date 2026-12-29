@@ -27,19 +27,13 @@ footer{border-top:1px solid #ccd4cd;margin-top:28px;padding:18px 0}a{color:#0669
 .scene .badge{position:absolute;width:13.5%;left:70.2%;top:86%;transform:translateY(-50%)}
 .badge{aspect-ratio:2.7}
 .badge img,.badge .cells{position:absolute;display:block}
-.bg{width:100%;height:167%;left:0;top:-33.5%;opacity:.85}.icon{width:29%;top:6%;left:14.5%}
-.badge .cells{display:flex;position:absolute;width:46.5%;left:41.25%;top:50%;transform:translateY(-50%)}
-.socket{position:relative;flex:1;aspect-ratio:1}
-.socket img{width:100%}
-.socket .fx{width:150%;left:-25%;top:0;opacity:var(--power)}
-.socket .rise{width:135%;left:-17%;top:-105%;opacity:0;animation:lift .65s ease-in-out both;filter:var(--tint)}
-@keyframes lift{0%{opacity:0;transform:translateY(20%) scale(.68)}50%{opacity:.82}100%{opacity:0;transform:translateY(-30%)}}
-@media(prefers-reduced-motion:reduce){.socket .rise{animation:none}}
-.badge .line,.socket .rim{filter:sepia(1) brightness(.8) saturate(1.5)}
-.badge .line{width:135%;height:20%;top:40%;left:-20%}
-.socket .rim,.socket .stroke{width:112%;height:136%;left:-6%;top:-18%;transform:rotate(-24deg)}
-.socket .stroke{filter:brightness(.2);width:88%;height:98%;left:6%;top:1%}.socket .lit{filter:var(--tint)}
-.socket .fx:not(.rise){height:96%;top:2%}.no-bg .bg,.no-icon .icon,.no-fx .fx,.no-cells .cells{visibility:hidden}
+.badge{aspect-ratio:3.125}
+.badge .bg{inset:0;overflow:hidden;position:absolute;opacity:.94}
+.badge .bg img{width:100%;height:357.143%;top:-126.786%;left:0}
+.badge .icon,.badge .cell{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--angle,0deg))}
+.badge .cell i.fx{opacity:.62}
+.badge .cell i{inset:0;position:absolute;mask-image:var(--mask);mask-size:300% 100%;mask-position:var(--x) center;clip-path:inset(var(--cut,0%) 0 0)}
+.no-bg .bg,.no-icon .icon,.no-fx .fx,.no-cells .cell{visibility:hidden}
 .inspector{padding:16px;text-align:center;align-self:center}.inspector .badge{width:min(280px,96%);margin:auto}
 #note{color:#d7e4de;font-size:14px;margin:8px auto}
 button{font:inherit;color:inherit;cursor:pointer;border:1px solid #97aaa3;border-radius:9px;background:transparent;padding:5px 12px}
@@ -83,8 +77,8 @@ details{margin:14px 0}summary{cursor:pointer}details img{display:block;width:min
 <label><input type="checkbox" checked value="cells"> 단계</label>
 </div>
 <div id="gallery" role="group" aria-label="무기 선택"></div>
-<p>ImageGen으로 만든 배치 예시입니다. 보정 과정에서 배경과 기존 안내 문구가 달라졌습니다. 무기별로 아이콘과 빛의 색을 바꾸고, 단계는 왼쪽부터 채웁니다. 세 획을 가는 금선으로 잇고, 빈칸은 먹색으로 표시합니다. 새로 채운 획 위로 0.65초 동안 빛이 올라갑니다.</p>
-<nav id="files"><a href="../../Assets/04.Images/UI/WeaponResource/background.png">배경 PNG</a><a id="iconFile">무기 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/vfx.png">상승 효과 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/glint.png">잔광 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/stroke.png">단계 붓결 PNG</a></nav>
+<p>ImageGen으로 만든 배치 예시입니다. 보정 과정에서 배경과 기존 안내 문구가 달라졌습니다. 무기별로 아이콘과 빛의 색을 바꾸고, 단계는 왼쪽부터 채웁니다. 실제 무기와 문양 마스크를 사용한 정지 미리보기입니다.</p>
+<nav id="files"><a href="../../Assets/04.Images/UI/WeaponResource/SwordWash.png">배경 PNG</a><a id="iconFile">무기 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/vfx.png">상승 효과 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/glint.png">잔광 PNG</a><a href="../../Assets/04.Images/UI/WeaponResource/stroke.png">단계 붓결 PNG</a></nav>
 <details><summary>ImageGen 초기 원화 9종 보기</summary><img loading="lazy" src="weapon-hud/weapons.png" alt="카타나, 쌍검, 대검, 검과 방패, 창, 활, 지팡이, 쌍도끼, 채찍 순으로 배치한 최초 원화"></details>
 </section>
 <section><h2>본편 미적용 · 설계 시안 2종</h2>
@@ -114,43 +108,185 @@ details{margin:14px 0}summary{cursor:pointer}details img{display:block;width:min
 </main>
 <script>
 const weapons=[
- ['katana','카타나','검기',3,'칸',0,'반격과 마무리로 모은 검기를 표시합니다.'],
+ ['katana','환도','검기',3,'칸',0,'반격과 마무리로 모은 검기를 표시합니다.'],
  ['dual','쌍검','기세',3,'칸',108,'연속 적중으로 얻은 기세가 줄면 오른쪽부터 꺼집니다.'],
  ['great','대검','차지',[0.45,0.95,1.5],'단',-145,'돌파참으로 보존한 단계도 그대로 표시합니다.'],
  ['shield','검+방패','방패의 힘',3,'칸',-48,'직전에 막으면 두 칸이 한꺼번에 켜집니다.'],
  ['spear','창','투지',3,'칸',170,'투지를 가득 채우면 연속 꿰뚫기가 열립니다.'],
  ['bow','활','표식',3,'개',-15,'고정한 적의 표식만 셉니다. 고정하지 않으면 마지막으로 표식을 새긴 적을 따릅니다.'],
  ['staff','지팡이','별',3,'개',83,'몸에 지닌 별만 셉니다. 바닥에 놓인 별은 제외합니다.'],
- ['axe','쌍도끼','회전',3,'단',-168,'설계안 · 회전 단계를 표시하고 내려찍으면 비웁니다.'],
- ['whip','채찍','묶임',3,'명',-98,'설계안 · 현재 묶인 적의 수입니다. 한 명씩 풀릴 때마다 한 칸이 꺼집니다.']
+ ['axe','쌍도끼','호흡',100,'%',0,'회전의 호흡을 한 문양 안에서 아래부터 채웁니다.']
 ].map(([id,name,label,limit,unit,hue,note])=>({id,name,label,limit,unit,hue,note,max:Array.isArray(limit)?limit.length:limit}));
 const el=id=>document.getElementById(id);
 let current=weapons[2],value=current.max;
 const art='../../Assets/04.Images/UI/WeaponResource/';
-function badge(w,n,previous=n){
- const ink=['#5cf2ff','#e08cff','#ffad35','#66ffa3','#ff5e54','#35ffdb','#c2a6ff','#ff7640','#bde753'][weapons.indexOf(w)];const color='sepia(.86) saturate(3.1) hue-rotate('+(w.hue+139)+'deg) saturate(1.15)';
- const cells=Array.from({length:w.max},(_,i)=>'<span class="socket"><img alt="" src="'+art+'stroke.png" class="rim"><img alt="" src="'+art+'stroke.png" class="stroke '+(i<n?'lit':'')+'">'+(i<n?'<img class="fx" alt="" src="'+art+'glint.png">':'')+(i>=previous&&i<n?'<img class="fx rise" alt="" src="'+art+'vfx.png">':'')+'</span>').join('');
- return '<span class="badge" aria-hidden="true" style="--ink:'+ink+';--tint:'+color+';--power:'+(.42*n/w.max)+'"><img class="bg" alt="" src="'+art+'background.png"><img class="icon" alt="" src="weapon-hud/'+w.id+'.png"><span class="cells"><img class="line" alt="" src="../../Assets/04.Images/UI/WeaponResource/stroke.png">'+cells+'</span></span>';
+const looks={
+ "katana": {
+  "mask": "CellMoon",
+  "icon": 0.78,
+  "angle": -10,
+  "pos": [
+   9,
+   4
+  ],
+  "size": 1.13,
+  "offset": [
+   -4,
+   0
+  ],
+  "fill": "rgb(122,217,224)",
+  "light": "rgb(255,240,201)",
+  "empty": "rgb(30,36,43)"
+ },
+ "dual": {
+  "mask": "CellCross",
+  "icon": 0.8,
+  "angle": 0,
+  "pos": [
+   10,
+   3
+  ],
+  "size": 1.13,
+  "offset": [
+   -2,
+   0
+  ],
+  "fill": "rgb(209,161,235)",
+  "light": "rgb(255,240,201)",
+  "empty": "rgb(30,36,43)"
+ },
+ "great": {
+  "mask": "CellEdge",
+  "icon": 0.8,
+  "angle": -11,
+  "pos": [
+   12,
+   6
+  ],
+  "size": 1.17,
+  "offset": [
+   -3,
+   0
+  ],
+  "fill": "rgb(250,191,110)",
+  "light": "rgb(255,240,201)",
+  "empty": "rgb(30,36,43)"
+ },
+ "shield": {
+  "mask": "CellGuard",
+  "icon": 0.73,
+  "angle": 0,
+  "pos": [
+   9,
+   -2
+  ],
+  "size": 1.02,
+  "offset": [
+   -2,
+   -1
+  ],
+  "fill": "rgb(122,217,168)",
+  "light": "rgb(255,240,201)",
+  "empty": "rgb(30,36,43)"
+ },
+ "spear": {
+  "mask": "CellEmber",
+  "icon": 0.82,
+  "angle": -10,
+  "pos": [
+   7,
+   2
+  ],
+  "size": 1.12,
+  "offset": [
+   -3,
+   0
+  ],
+  "fill": "rgb(252,130,97)",
+  "light": "rgb(255,240,201)",
+  "empty": "rgb(30,36,43)"
+ },
+ "staff": {
+  "mask": "CellStar",
+  "icon": 0.8,
+  "angle": -10,
+  "pos": [
+   8,
+   -2
+  ],
+  "size": 1.03,
+  "offset": [
+   -2,
+   0
+  ],
+  "fill": "rgb(191,176,245)",
+  "light": "rgb(255,240,201)",
+  "empty": "rgb(30,36,43)"
+ },
+ "bow": {
+  "mask": "CellMark",
+  "icon": 0.82,
+  "angle": -5,
+  "pos": [
+   10,
+   -1
+  ],
+  "size": 1.17,
+  "offset": [
+   -3,
+   0
+  ],
+  "fill": "rgb(112,230,199)",
+  "light": "rgb(255,240,201)",
+  "empty": "rgb(30,36,43)"
+ },
+ "axe": {
+  "mask": "CellCleave",
+  "icon": 0.82,
+  "angle": -35,
+  "pos": [
+   13,
+   -6
+  ],
+  "size": 1.05,
+  "offset": [
+   -8,
+   0
+  ],
+  "fill": "rgb(247,145,102)",
+  "light": "rgb(255,240,201)",
+  "empty": "rgb(30,36,43)"
+ }
+};
+function badge(w,n){
+ const a=looks[w.id], count=w.id==='axe'?1:w.max, step=Math.min(.166,.53/count), d=step*.965*a.size;
+ const cells=Array.from({length:count},(_,i)=>{
+  const x=(i-(count-1)/2)*step, f=Math.max(0,Math.min(1,w.id==='axe'?n/100:n-i));
+  const layer=(pos,color,amount=1,extra='')=>'<i style="--x:'+pos+'%;--cut:'+100*(1-amount)+'%;background:'+color+'" '+extra+'></i>';
+  return '<span class="cell" style="width:'+d*100+'%;left:'+(65+100*x+a.offset[0]/3.5)+'%;top:'+(50-(x*.03+a.offset[1]/350)*312.5)+'%;--mask:url('+art+a.mask+'.png)">'+
+   layer(50,a.empty)+layer(0,f===1?a.light:'rgba(184,161,120,.94)')+layer(50,a.fill,f)+layer(100,a.light,f,'class="fx"')+'</span>';
+ }).join('');
+ return '<span class="badge" aria-hidden="true"><span class="bg"><img alt="" src="'+art+'SwordWash.png"></span><img class="icon" alt="" src="'+art+w.id+'.png" style="width:'+38.4*a.icon+'%;left:'+(24.5+a.pos[0]/3.5)+'%;top:'+(50-(7+a.pos[1])/1.12)+'%;--angle:'+(-a.angle)+'deg">'+cells+'</span>';
 }
 function render(previous=value){
  el('hud').innerHTML=el('zoom').innerHTML=badge(current,value,previous); el('title').textContent=current.name+' · '+current.label+' '+value+current.unit;
- el('note').textContent=(Array.isArray(current.limit)&&value?(value===current.max?'1.42초부터 3단 판정, 1.5초에 완충됩니다. ':current.limit[value-1]+'초부터 '+value+'단입니다. '):'')+current.note;
- el('iconFile').href='weapon-hud/'+current.id+'.png';
+ el('note').textContent=(Array.isArray(current.limit)&&value&&Number.isInteger(value)?(value===current.max?'1.42초부터 3단 판정, 1.5초에 완충됩니다. ':current.limit[Math.ceil(value)-1]+'초부터 '+value+'단입니다. '):'')+current.note;
+ el('iconFile').href=art+current.id+'.png';
  el('iconFile').textContent=current.name+' 아이콘 PNG';
  Array.from(el('gallery').children).forEach((b,i)=>b.setAttribute('aria-pressed',weapons[i]===current));
- Array.from(el('levels').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===value));
+ Array.from(el('levels').children).forEach((b,i)=>b.setAttribute('aria-pressed',Number(b.dataset.amount)===value));
 }
 function select(w){
  current=w;value=w.max;el('levels').replaceChildren();
- for(let i=0;i<=w.max;i++){
-  const b=document.createElement('button');b.textContent=i+w.unit;
+ for(let i=0;i<=w.max;i+=w.id==="axe"?25:w.id==="great" ? .25 : 1){
+  const b=document.createElement('button');b.dataset.amount=i;b.textContent=i+w.unit;
   b.onclick=()=>{const previous=value;value=i;render(previous)};el('levels').append(b);
  }
  render();
 }
 for(const w of weapons){
  const b=document.createElement('button');
- b.innerHTML=badge(w,w.max)+w.name+'<span>'+w.label+' '+w.max+w.unit+(['axe','whip'].includes(w.id)?' · 설계':'')+'</span>';
+ b.innerHTML=badge(w,w.max)+w.name+'<span>'+w.label+' '+w.max+w.unit+'</span>';
  b.onclick=()=>select(w);el('gallery').append(b);
 }
 document.querySelectorAll('.switches input').forEach(box=>{box.onchange=()=>document.body.classList.toggle('no-'+box.value,!box.checked);box.onchange()});

@@ -1,6 +1,8 @@
 # 동료 7명 등록과 출전 검증
 
-기존 저장 ID 1~14를 보존하고 [캐릭터 목록](../../Assets/10.Datas/Party/PlayerCharacterCatalog.asset)에 15~18, 20~22를 등록했다. 여화가 사용하던 19는 비워 두었다. [파티 설정](../../Assets/10.Datas/Party/PartyConfig.asset)에 성장과 스킬 트리를 각각 연결했다. 스킬 노드 ID는 개인별로 분리했다. 기존 같은 무기의 공격·모션과 게이지를 공유한다.
+2026-12-28 [상체 보조 본과 야월의 천 물리](../../ArtSource/BodyLayers/PlayerSpring/README.md). 변경을 반영한 17명의 이동·공격을 격리 Play에서 관찰했다. 사용자 테스트 대기.
+
+기존 저장 ID 1~14를 보존하고 [캐릭터 목록](../../Assets/10.Datas/Party/PlayerCharacterCatalog.asset)에 15~18, 20~22를 등록했다. 이후 [여화](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Yeohwa.asset)를 기존 ID 19로 다시 등록했다. [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Yeohwa.prefab)는 화린의 모델을 상속하며 쌍도끼 전투 설정과 표시 이미지를 공유한다. 여화의 성장 데이터와 스킬 노드 ID는 별도로 관리한다. [파티 설정](../../Assets/10.Datas/Party/PartyConfig.asset)에 성장과 스킬 트리를 각각 연결했다. 스킬 노드 ID는 개인별로 분리했다. 기존 같은 무기의 공격·모션과 게이지를 공유한다.
 
 | ID | 캐릭터와 제작 기록 | 무기 | 전투 기준 | 정의와 플레이용 프리팹 | 원화 기반 투명 스프라이트 |
 |---|---|---|---|---|---|

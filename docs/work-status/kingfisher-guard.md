@@ -2,6 +2,20 @@
 
 ## 현재 상태
 
+2026-12-29 · 68차 금희 얼굴을 Blender 편집본과 Unity 출전본에 반영 · 사용자 테스트 대기
+
+[360° 회전표](../../ArtSource/Geumhwi/04_review/Face360/Geumhwi360.html) · [옆턱](../../ArtSource/Geumhwi/04_review/Face360/Profile68.jpg) · [눈매](../../ArtSource/Geumhwi/04_review/Face360/Corner68.jpg) · [무광 단색](../../ArtSource/Geumhwi/04_review/Face360/Matte68.jpg) · [강 유역](../../ArtSource/Geumhwi/04_review/Face360/Field68.jpg) · [검사와 재생성](../../ArtSource/Geumhwi/10_player/Face360/README.md)
+
+눈꼬리 끝과 홍채 위치를 유지하고 눈썹을 약 13% 얇게 했다. 윗눈선, 속눈썹, 홍채와 피부 채색을 수정하고 볼과 턱의 굴곡을 고쳤다. 옆턱 앞면 15mm 구간이 뒤로 약 4.1mm 기울었다. 금희 전용 재질로 턱 아래에 V자 그늘을 넣었다. 원화보다 귀와 턱 윤곽선이 가늘고 60° 부근에서 먼 눈이 더 보인다.
+
+눈 감기 9자세의 새 피부 교차와 면 반전은 0건이다. 강 유역에서 격리 저장과 테스트 해금으로 교대, 이동, 공격과 대기 복귀를 확인했다. 플레이 중 새 오류는 없었다. 기존 무게 프로필 경고와 종료 후 Locale 선택 오류가 있다. 대화 표정은 미확인이다. [63차 복원 자료](../../ArtSource/Geumhwi/10_player/Face360/Before/63)를 남겼다.
+
+[68차 편집본](../../ArtSource/Geumhwi/10_player/Face360/Geumhwi_Face360.blend)에서 얼굴 작업을 이어간다. [정면](../../ArtSource/Geumhwi/04_review/Face360/Front68.jpg)과 [Unity 착장](../../ArtSource/Geumhwi/04_review/Face360/Unity68.jpg)에서 원화·63차·68차를 비교할 수 있다. 회전표에도 직전 모습과 최초 원본이 들어 있다.
+
+### 출전 의상과 기본 모델
+
+2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Geumhwi.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 복원 체형을 유지한 채 출전본의 저고리와 치마를 보정했다. 검방패 동작을 포함한 46표본에서 교차 합계가 31,646 → 7,483쌍으로 줄었다.
+
 [정규 플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab) · [동료 등록](party-seven.md) · [캐릭터 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Geumhwi.asset) · [편집과 재생성](../../ArtSource/Geumhwi/10_player/README.md)
 
 [원화와 전신 비교](../../ArtSource/Geumhwi/04_review/Tailoring/comparison.png) · [얼굴과 T 자세](../../ArtSource/Geumhwi/04_review/Tailoring/shoulders.png) · [각도별 전후 비교와 필드](../../ArtSource/Geumhwi/04_review/Tailoring/index.html)
@@ -15,7 +29,7 @@
 | 런타임 외형 | [Geumhwi](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Model/PlayerModel_Geumhwi.prefab) | GUID `3775c63528b00c3409ed67f7dded182b` |
 | 출전용 Variant | [PlayerModel_Geumhwi](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab) | GUID `14f502893b565974081b229a61f75680` |
 
-두 프리팹의 기존 GUID와 루트 GameObject·Transform 파일 ID를 유지했다. 런타임은 전용 재질 12개, 이미지 13개, 피부·저고리 셰이더 2개를 사용한다. HD 외형 폴더와 독립적으로 연결된다. 구형 KingfisherGuard 메시·재질, R15·R16, Tripo 비교본, 임시 프리팹과 구형 프리팹 보관본은 제거했다.
+두 프리팹의 기존 GUID와 루트 GameObject·Transform 파일 ID를 유지했다. 초기 변환 시 전용 재질 12개, 이미지 13개, 피부·저고리 셰이더 2개를 사용했다. 현재 얼굴과 몸체는 공용 PlayerSkin의 금희 전용 재질을 사용한다. HD 외형 폴더와 독립적으로 연결된다. 구형 KingfisherGuard 메시·재질, R15·R16, Tripo 비교본, 임시 프리팹과 구형 프리팹 보관본은 제거했다.
 
 ### 금희 기본 체형 복원 · 2026-12-28
 

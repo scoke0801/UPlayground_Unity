@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+- **세 용 대련 · 사용자 테스트 대기** (2026-12-29) · [WebGame 대련](../../WebGame/dist/spider_queen.html)에 화염·침식·번개 브레스와 지속 피해, 용암 질주·흡입 후 물기·지면 전류를 적용했다. [전투 영상](../전달용/WebGame_ThreeDragons.mp4)과 [패턴 및 모델 사진](../../Assets/docs/design/combat/monster/WEBGAME_BOSS_DESIGN.html#fire)을 갱신했다. 대련과 관련 회귀 검사 83개 통과, 콘솔 오류 0건. Unity 본편 이식 전이다.
+
+- **흑기사 바르덴 전투 승인** (2026-12-29) · [수련장 승인본](../../WebGame/dist/knight_reversal.html)에 공중검 조준 고정, 가변 검진과 회수 반격, 이동 중 연속 요격을 반영했다. 체력 60% 이하에서 2회, 25% 이하에서 3회 연속 요격한다. 최종 흑기사 검사 30개 통과, 콘솔 오류 0건. [실행·재촬영 방법](../../WebGame/README.md#흑기사-바르덴-수련장)을 남기고 검수용 분석 문서와 녹화본은 정리했다.
+
 - **판정:** 오픈월드 판 완성 · 배포 파일로 자동 검사 통과(프레임 시간은 시험판 `bde5e3d3`에서 잼) · 조작감·난이도·아트·음향은 `사용자 테스트 대기`
 - **실행:** `WebGame/dist/AzureOath.html`을 크롬이나 엣지에서 연다(79MB, 서버·인터넷 불필요). 만들기·검사·에셋 뽑기 명령은 [WebGame/README.md](../../WebGame/README.md)
 - **일곱 무기 통합 시험판** · [WebGame/dist/dual_test.html](../../WebGame/dist/dual_test.html)에 월영의 쌍검과 금희의 검+방패를 함께 넣었다. Chrome에서 새 방식과 예전 방식 각각 287/287 통과, 콘솔 오류 0건. 여정과 배포판은 그대로다.

@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+2026-12-28 [출전 상체 물리](../../ArtSource/BodyLayers/PlayerSpring/README.md). MC2_Bust가 동작해도 피부와 상의에 가중치가 없던 문제를 수정했다. Body25와 outfit은 출전용 사본을 사용한다. 원래 체형과 치맛단 지지 본은 유지했다.
+
+2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Mukhwa.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 소매와 앞자락을 조정하고 발목이 올라올 때 해당 뒷자락을 펼치도록 연결했다. [달리기·구르기](../../ArtSource/BodyLayers/CombatFit/MukhwaStride.jpg)를 포함한 [124개 자세](../../ArtSource/BodyLayers/CombatFit/stride.csv)에서 두 신발과 치마의 교차는 0쌍이다. 팔을 모을 때 안쪽 접촉은 남는다.
+
 **원형 몸체와 의상 착탈** · [대기 전](evidence/mukhwa-fit-oldIdle0.png) · [대기 후](evidence/mukhwa-fit-newIdle0.png) · [사선](evidence/mukhwa-fit-newangle.png) · [후면](evidence/mukhwa-fit-newback.png) · [전신](evidence/mukhwa-fit-newfull.png) · [격리 Play](evidence/mukhwa-fit-play.png)
 
 [실제 플레이어 변형](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab)에서 Body25의 Mukhwa_AsterBody_Restored를 계속 표시한다. 아래의 착의용 목·손·다리 피부 전환과 어깨 보정 기록은 이전 단계다. 상속 원본과 제작 프리팹은 유지했다. 착의용 목과 손 렌더러를 끄고 BP21_visible에는 스타킹과 속바지만 연결했다. 저고리는 몸체의 자세 보정을 따르고 치맛단은 기존 지지 본을 쓴다. 신발은 앞코와 발등을 넓히고 밑창을 얇게 했다.

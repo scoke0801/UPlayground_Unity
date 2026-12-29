@@ -9,7 +9,7 @@
 | 콘솔 게임식 메뉴 | [상태](../work-status/console-menu.md) · [설계](../../Assets/docs/design/ui-player/CONSOLE_MENU_DESIGN.md) |
 | 훈련장·가이드·부활·상점 | [상태](../work-status/menu-sheets.md) |
 | 타이틀과 주인공 선택 | [상태](../work-status/title-character-menu.md) |
-| 공격·스킬 HUD | [상태](../work-status/combat-input-hud.md) |
+| 공격·스킬 HUD | [상태](../work-status/combat-input-hud.md) · [무기 자원 UI 요청서](../전달용/weapon-resource-ui-request.html) |
 | 적과 보스 표시 | [체력 HUD](../work-status/enemy-hp-hud.md) · [보스 이름 패널](../work-status/boss-intro.md) |
 | 펫·상태 효과 HUD | [배치와 게이지](../work-status/hud-pet-effects-gauge.md) |
 | 아이콘과 드롭 모델 | [상태](../work-status/icon-review.md) · [아이콘 비교](../work-status/icon-review.html) · [드롭 모델 비교](../work-status/field-drops.html) · [드롭 표시](../work-status/drop-item-presentation.md) · [분산과 크기](../work-status/drop-item-scatter-size.md) · [모델 확장](../work-status/drop-item-world-model-expansion.md) |

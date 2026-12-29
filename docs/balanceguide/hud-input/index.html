@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>전투 HUD · 조작 아이콘 도감</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:5vw 4vw 80px;background:#101619;color:#f4eedc;font:16px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}
+small,a,figcaption{color:#dfbf85}small{letter-spacing:.15em}h1,h2{font-family:"Batang",serif;font-weight:500;line-height:1.25}h1{font-size:clamp(32px,5vw,56px);margin:12px 0}h2{margin:44px 0 16px}p,footer{color:#b4c1c4}section{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}figure{margin:0;background:#181f25;text-align:center;border-top:2px solid #c6a56c;padding:14px 0}figcaption{font-weight:600}i{display:block;width:100%;aspect-ratio:12/5;margin:auto;background:url(buttons.png) no-repeat;background-size:400% 1600%}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}button{font:inherit;font-size:14px;color:inherit;cursor:pointer;border:1px solid #455258;background:none;border-radius:20px;padding:6px 16px}button[aria-pressed=true]{background:#e2c389;color:#101619;border-color:transparent}
+table{width:100%;border-spacing:0;text-align:center;background:#181f25;table-layout:fixed}th,td{padding:6px;border-bottom:1px solid #364046}tr>th:first-child{width:18%;text-align:left;padding-left:14px}th{font-size:14px;font-weight:500}thead th{position:sticky;top:0;background:#243037;color:#efd09c;padding-block:12px}td i{max-width:180px}footer{font-size:14px;margin-top:25px}a{display:inline-block;margin-top:12px}
+@media(max-width:740px){section{grid-template-columns:1fr 1fr}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr}tr>th:first-child{grid-column:1/-1;width:auto;padding:10px;background:#243037}td:before{content:attr(data-name);color:#dfbf85;font-size:12px}td:only-of-type{grid-column:1/-1}}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.controls figure{border:0;padding:6px 0 14px}
+.controls i{background-image:url(controls.png);background-size:400% 1000%;max-width:220px}
+.controls figcaption{font-size:14px;color:#f4eedc;font-weight:400}
+@media(max-width:650px){.controls{grid-template-columns:1fr 1fr}}
+</style>
+<header><small>UPLAYGROUND　/　전투 HUD</small>
+<h1>조작 아이콘 도감</h1>
+<p>금테 안에 있는 글자와 기호가 누를 버튼입니다. 두 버튼 사이의 +는 함께 누르라는 뜻입니다.</p></header>
+<h2>오의 사용</h2>
+<section></section>
+<h2>마우스와 스틱</h2>
+<p>휠을 누를 때는 양쪽 표시가 휠을 가리킵니다. 스크롤은 화살표 방향으로 굴리세요. 스틱을 누를 때는 L3·R3, 기울일 때는 L·R과 방향이 표시됩니다.</p>
+<div class="controls" id="motion"></div>
+<h2>방향키와 보조 버튼</h2>
+<div class="controls" id="other"></div>
+<a href="controls.png">마우스와 패드 아이콘 원본 PNG 열기 ↗</a>
+<h2>동작별 기본 입력</h2>
+<nav aria-label="장치 선택"></nav>
+<table aria-label="조작 아이콘 비교"><thead></thead><tbody></tbody></table>
+<footer>Unity에서 기본 입력 설정으로 그린 아이콘입니다. 비교하기 쉽도록 크기를 통일했습니다. 실제 전투 화면에서 기술 전환 버튼이 중앙에 보이면 각 기술에는 나머지 버튼만 표시됩니다.
+<br><a href="buttons.png">전체 아이콘 원본 PNG 열기 ↗</a></footer>
+<script>
+const controls=[
+ '휠 클릭','휠 위로','휠 아래로','휠 위아래',
+ '마우스 이동','마우스 뒤로','마우스 앞으로','포인터 위치',
+ '왼쪽 스틱 누르기','오른쪽 스틱 누르기','왼쪽 스틱 이동','오른쪽 스틱 이동',
+ ...['왼쪽','오른쪽'].flatMap(s=>['위','오른쪽','아래','왼쪽'].map(d=>s+' 스틱 · '+d)),
+ '왼쪽 스틱 좌우','왼쪽 스틱 상하','오른쪽 스틱 좌우','오른쪽 스틱 상하',
+ '키보드 위','키보드 오른쪽','키보드 아래','키보드 왼쪽',
+ '십자키','Xbox 메뉴','Xbox 보기','PS 터치패드 클릭',
+ 'PS 옵션','PS 공유','Switch 플러스','Switch 마이너스',
+ '왼쪽 범퍼','오른쪽 범퍼','왼쪽 트리거','오른쪽 트리거'];
+controls.forEach((name,i)=>{
+ const x=i%4,y=Math.floor(i/4);
+ document.querySelector(i<24?'#motion':'#other').insertAdjacentHTML('beforeend',
+  `<figure><i role="img" aria-label="${name}" style="background-position:${x*100/3}% ${y*100/9}%"></i><figcaption>${name}</figcaption></figure>`);
+});
+const devices=['키보드 · 마우스','Xbox · 일반','PlayStation','Switch'];
+const rows=[
+['오의','Ctrl + R','LT + RT','L2 + R2','ZL + ZR'],
+['공격','마우스 왼쪽','X','□','Y'],['강공격','마우스 오른쪽','Y','△','X'],
+['대시','Shift','B','○','A'],['상호작용','F','RT','R2','ZR'],
+['기술 전환','T','LT','L2','ZL'],['방어','V','LB','L1','L'],['점프','Space','A','×','B'],
+['기술 1','T + 1','LT + X','L2 + □','ZL + Y'],['기술 2','T + 2','LT + Y','L2 + △','ZL + X'],
+['속성 부여','Ctrl + T','LT + RB','L2 + R1','ZL + R'],
+...['↑','→','↓','←'].map((d,i)=>['퀵슬롯 '+d,'F'+(i+1),'LT + '+d,'L2 + '+d,'ZL + '+d]),
+['첫 번째 동료','1','↑','↑','↑']];
+function icon(x,y){
+ const alt=rows[y][1+x];
+ return `<i role="img" aria-label="${alt}" title="${alt}" style="background-position:${x*100/3}% ${y*100/15}%"></i>`;
+}
+document.querySelector('section').innerHTML=devices.map((name,x)=>`<figure><figcaption>${name}</figcaption>${icon(x,0)}${rows[0][x+1]}</figure>`).join('');
+function show(index){
+ const columns=devices.map((_,i)=>i).filter(i=>index<0||index===i);
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===index+1));
+ document.querySelector('thead').innerHTML='<tr><th>동작</th>'+columns.map(x=>`<th>${devices[x]}</th>`).join('')+'</tr>';
+ document.querySelector('tbody').innerHTML=rows.map((r,y)=>`<tr><th scope="row">${r[0]}</th>${columns.map(x=>`<td data-name="${devices[x]}">${icon(x,y)}</td>`).join('')}</tr>`).join('');
+}
+['전체',...devices].forEach((name,i)=>{
+ const b=document.createElement('button');
+ b.textContent=name;
+ b.onclick=()=>show(i-1);
+ document.querySelector('nav').append(b);
+});
+show(-1);
+</script>
+</html>

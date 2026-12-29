@@ -4,6 +4,50 @@
 
 ## 현재 상태
 
+**2026-12-29 봄 한복 치맛단 안감 연결 · 출전 프리팹 반영 · 외형과 움직임 사용자 테스트 대기**
+
+달릴 때 [치맛단 두 곳으로 배경과 밑창이 비쳤다](../../ArtSource/StarMage/02_blender/BomSilkMotion/hem.png). 겉단과 속주름을 안감 342면으로 연결하고 기존 주름의 본과 MagicaCloth2 가중치를 이어받게 했다. 수정 후 달리기 영상 150프레임에서 표시한 두 틈은 다시 보이지 않았다.
+
+봄의 초기 Blender 중간본 4개와 손목 비교 사진 6장(74,796,434바이트)을 정리했다. 보존한 Tripo 원본에서 중간본을 다시 만들어 메시의 좌표·면·UV·노멀과 내장 텍스처를 대조했다. 한복 착의 T포즈, Silk 휴머노이드, 몸체, 채색 전 얼굴과 K13 편집본은 유지했다.
+
+초기 단계가 필요하면 [제작 스크립트](../../ArtSource/StarMage/02_blender/)를 Blender 5.2.2 백그라운드에서 `assemble.py`, `adult.py`, `refine.py`, `tpose.py`, `align_hand.py` 순으로 실행한다. 각 스크립트의 실행 인자는 `-- final fast`다. 이 순서로 r002 조립본, Adult형, 기본 조형, T포즈와 손 정렬본을 복구할 수 있다.
+
+[옷깃 전후](../../ArtSource/StarMage/02_blender/BomSilkMotion/collar.png) · [눈가와 옷깃](../../ArtSource/StarMage/02_blender/BomSilkMotion/fit.png) · [실제 대기](../../ArtSource/StarMage/02_blender/BomSilkMotion/field.jpg) · [대기 영상](../../ArtSource/StarMage/02_blender/BomSilkMotion/Bom_Idle.mp4) · [달리기 영상](../../ArtSource/StarMage/02_blender/BomSilkMotion/Bom_Run.mp4) · [구성과 검사 결과](../../ArtSource/StarMage/02_blender/BomSilkMotion/README.md)
+
+출전 프리팹에 새 본 83개를 연결했다. 앞·옆·뒷머리, 리본, 귀걸이, 노리개와 고름에 14줄의 본을 배치하고 소매와 치마의 천 물리를 조정했다. 치맛단 본 16개는 현재 무릎과 뒤꿈치 위치를 천 계산 전에 반영한다. K13 얼굴과 원형 몸체는 유지했다.
+
+눈꺼풀 텍스처만 밉맵을 꺼서 전신 화면에서 안경테처럼 보이던 검은 경계를 없앴다. 흰 동정은 앞섶으로 이어지는 V자를 좁히고 뒷깃은 목을 감싸도록 낮췄다. 어깨의 겉깃과 옆머리는 팔을 들 때 쇄골을 함께 따라간다. 손 옆 치마의 돌출도 줄였다. 고름과 노리개에 앞자락 본의 가중치를 섞고 무릎 아래 앞자락의 들림을 줄였다.
+
+60개 정적 자세에서 치마와 다리·신발 사이의 교차 삼각형 쌍은 최초 원본 20,610개, 안감 추가 전 3,317개, 추가 후 3,574개였다. 강 유역에서 촬영한 대기 240프레임과 양방향 달리기 316프레임 모두 MagicaCloth2 구성 10개가 활성 상태였다. 큰 보폭에서는 뒤꿈치와 안감이 겹치고 장식 일부가 가려진다. 무게 프로필이 없어 표준 배율을 쓴다는 경고가 있었다.
+
+**2026-12-29 봄 K13 눈썹과 위·아래 속눈썹 · 출전 프리팹 반영 · 외형 사용자 테스트 대기**
+
+[Tripo와 수정 전후 확대](../reviews/BomLashK13.png) · [Blender 편집본](../../ArtSource/StarMage/02_blender/BomLashK13/Bom_LashK13.blend) · [Unity 얼굴 에셋](../../Assets/08.Models/Characters/Runtime/Player/Bom/SkinK10/) · [재생성과 검사](../../ArtSource/StarMage/02_blender/BomLashK13/README.md)
+
+봄의 Tripo 얼굴에서 양쪽 눈썹의 굵기와 농담, 위·아래 속눈썹의 외곽을 가져왔다. 얼굴과 붙은 오른쪽 윗다발은 왼쪽 원본을 반사해 오른쪽 안검에 맞췄다. 아랫속눈썹과 눈썹은 좌우 원본을 각각 사용했다. K12의 얼굴 본체, 독립 안구, 감기 접촉선과 헤어를 유지했다.
+
+[원본 모델](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab)과 출전 프리팹이 공유하는 `Bom_FaceK10.asset`, `Bom_Skin4K.png`, `Bom_Lids2K.png`를 K13으로 갱신했다. 두 프리팹의 상속 관계와 GUID, 재질, 홍채와 그림자 맵, 본 54개는 그대로다. 얼굴은 38,323정점, 62,172삼각형이다.
+
+Blender에서 1% 간격의 감기 101단계와 상하좌우 시선을 검사했다. Unity 저장 후 출전 프리팹을 다시 열어 원래 렌더러와 BakeMesh로 각각 23장을 확인했다. 양눈과 한쪽 눈을 감는 표정 3개 모두 25·50·75·100% 프레임이 있다. 각 단계에서 좌우 변형의 합이 양눈 변형과 같았다. 시선, 앞머리, 양쪽 사선과 눈을 다시 뜬 모습도 확인했다.
+
+채색 전 원본부터 K13까지 따로 재생성해 텍스처 9장과 얼굴 메시, UV, 노멀, 표정 데이터를 대조했다. 이전 편집본과 내보내기 파일, 이전 텍스처와 대용량 HTML 등 10개 파일을 정리했다. 합계 89,927,736바이트이며 시험 렌더와 임시 재생성 파일은 이 수치에서 제외했다.
+
+K13 검수 때는 다른 세션의 플레이를 유지했다. 이후 한복 물리 검수에서 실제 월드의 봄 교대를 확인했다. 자동 표정은 별도로 검증하지 않았다.
+
+**2026-12-29 봄 K12 얼굴 외형 검수 이력**
+
+[채색 전 조형 원본](../../ArtSource/StarMage/02_blender/BomContour/Bom_Contour.blend) · [원화와 360° 각도 정보](../../ArtSource/StarMage/00_reference/Portrait360/)
+
+K10에서 관자와 광대, 눈 밑 윤곽을 다듬고 독립 안구와 눈꺼풀을 적용했다. K11에서 4K 피부의 혈색, 코 주변의 16단계 SDF와 앞머리 가림을 조정했다. K12에서는 [2K 눈꺼풀 텍스처 보정](../../ArtSource/StarMage/02_blender/BomSkinK12/correct.py)으로 눈을 감을 때 눈꼬리에 남던 그늘과 눈머리의 세로 자국을 줄였다. Unity 경로와 GUID는 그대로다.
+
+출전용 프리팹의 Unity URP 미리보기에서 광원 30방향과 3개 고도, 시선 이동, 양눈 감기 7단계와 한쪽 감기를 확인했다. 앞머리 가림은 기준 자세에 고정된다. 실제 월드의 주야 변화와 게임 내 자동 표정은 별도로 검증하지 않았다.
+
+검수 후 중간 편집본, 비교 사진과 HTML 보고서 45개를 정리했다. 조형 원본에서 Blender 5.2로 `BomSkin/bake.py`, `BomSkinK11/bake.py`, `BomSkinK12/correct.py` 순으로 별도 사본을 재생성했다. 피부·홍채·눈꺼풀 텍스처 7개와 얼굴 형상·노멀·UV·표정 데이터가 보관본과 일치했다.
+
+## 몸체와 의상
+
+2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Bom.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 저고리와 치마를 다시 보정했다. 회피 0.15에서 치마 간격의 하위 1%는 −9.39 → −5.73mm다. 방어와 회피에서 접촉이 남는다.
+
 **2026-12-28 원형 몸체 한복 적용 · 사용자 테스트 대기**
 
 [실제 플레이어가 상속하는 모델](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab)에 저고리·치마·양쪽 신발·노리개 메시를 연결했다. 몸통·다리·양발은 원래 탈의 상태의 메시와 재질을 항상 사용한다. 착의용 대체 피부는 껐다. 저고리를 벗으면 노리개가 함께 사라지고 치마·신발·머리 리본은 유지된다. 기존 한복 원본과 치마의 MagicaCloth 연결은 보존했다.
@@ -237,7 +281,7 @@ FBX 재반입에서 정점당 최대 4가중치, 면적 0과 법선 이상 없�
 
 ## 의상 조립에 사용한 기본 조형
 
-손 정렬 전후 · [기본 조형 Blender](../../ArtSource/StarMage/02_blender/StarMage_TPose_Aligned.blend) · 기본 조형 GLB. [Unity T-Stance](https://unity.com/blog/engine-platform/mecanim-humanoids)를 참고해 전완 끝에서 양손의 회전과 손가락 처짐을 조정했다. [단면 측정 및 조정](../../ArtSource/StarMage/02_blender/align_hand.py) · 재반입 검사. 손바닥 가로 단면의 기울기 절댓값은 약 27.5°에서 0.17°, 검지와 중지의 길이 방향 기울기는 각각 12.79°에서 0.65°, 13.56°에서 0.51°로 줄었다. 정지 메시 단면 추정값이며 본 각도는 미측정이다. Blender 재개방과 GLB 재반입 통과. 리깅·Unity 검증 미수행.
+손 정렬 전후 · [손 정렬 단계 재생성](../../ArtSource/StarMage/02_blender/align_hand.py) · 기본 조형 GLB. [Unity T-Stance](https://unity.com/blog/engine-platform/mecanim-humanoids)를 참고해 전완 끝에서 양손의 회전과 손가락 처짐을 조정했다. [단면 측정 및 조정](../../ArtSource/StarMage/02_blender/align_hand.py) · 재반입 검사. 손바닥 가로 단면의 기울기 절댓값은 약 27.5°에서 0.17°, 검지와 중지의 길이 방향 기울기는 각각 12.79°에서 0.65°, 13.56°에서 0.51°로 줄었다. 정지 메시 단면 추정값이며 본 각도는 미측정이다. Blender 재개방과 GLB 재반입 통과. 리깅·Unity 검증 미수행.
 
 ## 손목 봉합과 코 보정 단계
 
@@ -247,17 +291,17 @@ FBX 재반입에서 정점당 최대 4가중치, 면적 0과 법선 이상 없�
 
 ## 이전 기본 조형과 착의 비교본
 
-동양풍 20세 여성 마법사의 의상 없는 기본 조형과 원화 비교를 먼저 검수한다. [기본 조형 Blender](../../ArtSource/StarMage/02_blender/StarMage_Refined_Base.blend) · 전신 GLB · 몸체 단독 GLB. 기본 장면은 머리·얼굴·양손·맨발 몸체를 표시하며 의상과 장비는 숨겼다.
+동양풍 20세 여성 마법사의 의상 없는 기본 조형과 원화 비교를 먼저 검수한다. [기본 조형 재생성](../../ArtSource/StarMage/02_blender/refine.py) · 전신 GLB · 몸체 단독 GLB. 기본 장면은 머리·얼굴·양손·맨발 몸체를 표시하며 의상과 장비는 숨겼다.
 
 BlackPlum의 단순화 방식을 참고해 가슴과 외음부의 외곽 굴곡을 몸체의 국소 분할과 정점색으로 표현했다. 배꼽 위 음영과 손목 단면을 보정했다. 원화의 둥근 갈색 눈과 미소는 얼굴 곡면에 투영한 고정 표정이다. 착의 장면(정리됨)과 착의 GLB(정리됨)는 별도 비교본이다. 머리 장식과 치마 앞주름도 조정했다.
 
 [제작 스크립트](../../ArtSource/StarMage/02_blender/refine.py)는 Blender 5.2 백그라운드에서 `-- final`로 실행한다. 검사 기록에 장면 재개방과 GLB 재반입 결과를 남겼다. 손목 색 경계·헤어 틈·치마 옆주름은 사용자 미술 검수 대기. 리깅·실제 파지·물리·Unity 모션 관통 검사는 미수행.
 
-이전 [Adult형 Blender 조립본](../../ArtSource/StarMage/02_blender/StarMage_Adult.blend), 맨발 기본 피부와 착의 GLB 중 Blender 원본만 남겼다.
+[Adult형 조립 스크립트](../../ArtSource/StarMage/02_blender/adult.py)로 초기 조립본을 다시 만들 수 있다.
 
 ## Adult형 피부와 착의 조정
 
-[피부 분리 기준](../../.claude/skills/uplayground-character-production/references/production.md#성인용-스킨과-의상-분리)과 [대검사](moon-oracle.md)·[창술사](red-lancer.md)의 r02를 대조했다. 새 그림 생성은 안전 필터로 중단됐다. 이후 [창술사 Tripo 몸체](../../ArtSource/RedLancer/Modular/01_tripo/body.glb)와 생성 기록을 확인해 추가 전송·생성 없이 [마법사 전용 사본](../../ArtSource/StarMage/02_blender/adult.py)을 제작했다. 기존 [r002 장면](../../ArtSource/StarMage/02_blender/StarMage_r002.blend)은 유지하고 비교 GLB는 삭제했다.
+[피부 분리 기준](../../.claude/skills/uplayground-character-production/references/production.md#성인용-스킨과-의상-분리)과 [대검사](moon-oracle.md)·[창술사](red-lancer.md)의 r02를 대조했다. 새 그림 생성은 안전 필터로 중단됐다. 이후 [창술사 Tripo 몸체](../../ArtSource/RedLancer/Modular/01_tripo/body.glb)와 생성 기록을 확인해 추가 전송·생성 없이 [마법사 전용 사본](../../ArtSource/StarMage/02_blender/adult.py)을 제작했다. 초기 r002 장면은 [조립 스크립트](../../ArtSource/StarMage/02_blender/assemble.py)로 재생성할 수 있다.
 
 피팅복 몸체를 새 장면에서 제외하고 목·어깨·팔·다리와 피부색을 맞췄다. 저고리·치마·앞머리·꽃신을 조정하고 손목 끝을 좁혔다. Blender의 숨긴 Adult 기본 피부에는 맨발까지 들어 있고 착의 사본에서만 버선에 덮인 발을 제외했다. 머리와 손은 별도 메시다.
 

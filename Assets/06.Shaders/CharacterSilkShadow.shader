@@ -20,6 +20,7 @@ Shader "UPlayground/Character/Silk Shadow"
         _HairShadow("모발 그림자 강도",Range(0,1))=.72
         _Occlusion("다발 사이 가림",Range(0,1))=.44
         _HairFlow("측후면 모발 결",Range(0,1))=.84
+        _HairJoin("모발 접합 높이와 혼합 폭 (mm, 폭 0이면 끔)",Vector)=(0,0,0,0)
         _Gloss("광택",Range(0,2))=1
         _Rim("윤곽광",Range(0,2))=1
         [Toggle(_SILK_INK)] _InkLighting("먹선과 모발 덩어리 채색",Float)=0
@@ -52,7 +53,7 @@ Shader "UPlayground/Character/Silk Shadow"
         TEXTURE2D(_FringeOcclusion); SAMPLER(sampler_FringeOcclusion);
         TEXTURE2D(_DitherTex);
         CBUFFER_START(UnityPerMaterial)
-            float4 _BaseColor, _FaceWindow, _FaceShade, _FringeTint, _HairShade, _IrisFrame;
+            float4 _BaseColor, _FaceWindow, _FaceShade, _FringeTint, _HairShade, _IrisFrame, _HairJoin;
             float4 _HeadForward, _HeadRight, _ActorDissolve, _ActorDissolveEdgeColor, _DitherTex_TexelSize;
             float _FaceStrength, _Penumbra, _FringeStrength, _SkinBounce, _CheekWarmth;
             float _HairShadow, _Occlusion, _HairFlow, _Gloss, _Rim, _ActorCameraVisibility;
@@ -111,6 +112,7 @@ Shader "UPlayground/Character/Silk Shadow"
             #pragma multi_compile _ _ADDITIONAL_LIGHTS
             #pragma multi_compile _ _CLUSTER_LIGHT_LOOP
             #include "Assets/06.Shaders/PlayerLowLight.hlsl"
+            #include "CharacterHairJoin.hlsl"
 
             half Bell(float d) { return exp2(-d*d); }
             #if defined(_SILK_INK)
@@ -291,6 +293,8 @@ Shader "UPlayground/Character/Silk Shadow"
                 half visibility=saturate(dot(key.color,half3(.2126,.7152,.0722))*key.distanceAttenuation);
                 color*=lerp(1,_FringeTint.rgb,contact*visibility*lerp(.28,1,key.shadowAttenuation));
                 color*=1-cavity;
+                UNITY_BRANCH if (_HairJoin.y > 0)
+                    color=PlayerHairJoin(color,_HairJoin.xy,p.z,i.pigment,i.fogAO.y,sh,key,nl,facing,fill);
                 return half4(MixFog(color+dissolve*_ActorDissolveEdgeColor.rgb,i.fogAO.x),1);
             }
             ENDHLSL

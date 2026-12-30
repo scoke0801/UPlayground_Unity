@@ -25,6 +25,11 @@ FACE_MAPS = (
     "Runtime/Player/Bom/Textures/9037a37e2e1a.jpg",
     "Runtime/Player/Eunseol/T1.png",
     "Runtime/Player/Mukhwa/Textures/BlackPlumHead25.png",
+    "Runtime/Player/Mukhwa/Refine/Portrait_Sway_Face_21_0.png",
+    "Runtime/Player/Geumhwi/Refine/Portrait_GH_Face_5_0.png",
+    "Runtime/Player/Danhong/Refine/Portrait_RL_head0_5_0.png",
+    "Runtime/Player/Bom/Refine/Portrait_Bom_Skin4K_4_0.png",
+    "Runtime/Player/Seolhwa/Refine/Portrait_Snow_face_6_1.png",
 )
 
 

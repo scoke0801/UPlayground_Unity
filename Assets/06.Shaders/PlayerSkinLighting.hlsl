@@ -1,4 +1,5 @@
 #include "PlayerLowLight.hlsl"
+#include "CharacterHairJoin.hlsl"
 #include "PlayerSkinPortrait.hlsl"
 #include "PlayerSkinRest.hlsl"
 
@@ -276,6 +277,9 @@ half4 Frag(Varyings i, FRONT_FACE_TYPE front:FRONT_FACE_SEMANTIC):SV_Target
         half ink=1-smoothstep(.015+width,.015+width+pixel,facing);
         color*=lerp(1,_InkTint.rgb,ink*(1-joinWeight)*SAMPLE_TEXTURE2D(_InkMask,sampler_BaseMap,i.uv).r*_InkTint.a);
     }
-    color=SoftPeak(color,.84,.16)*_BaseColor.rgb*_Color.rgb;
+    color=SoftPeak(color,.84,.16);
+    UNITY_BRANCH if (_Layout==4 && _HairJoin.y>0)
+        color=PlayerHairJoin(color,_HairJoin.xy,p.z,i.pigment,i.uv3.x,sh,key,nl,facing,fill);
+    color*=_BaseColor.rgb*_Color.rgb;
     return half4(MixFog(color+edge*_ActorDissolveEdgeColor.rgb,i.fogLights.x),1);
 }

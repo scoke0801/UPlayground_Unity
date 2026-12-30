@@ -19,7 +19,7 @@ h = Path("Assets/08.Models/Characters/Runtime/Player/Mukhwa")
 rear = h / "Meshes/Silk11_Rear.asset"
 shared = models / "Sway25/Silk11.asset"
 base = h / "PlayerModel_Mukhwa.prefab"
-variant = Path("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab")
+player = Path("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab")
 party = Path("Assets/10.Datas/Party")
 definition = party / "PlayerCharacters/PlayerCharacterDefinition_Mukhwa.asset"
 icons = Path("Assets/04.Images/UI/Portrait")
@@ -78,6 +78,7 @@ for path in [tools / "Sway25_Humanoid.blend", tools / "Build.cs.txt", tools / "r
              src / "04_review/lite25/Overview.jpg", src / "04_review/sway25/Humanoid/RearJoin.png"]:
     check(path.is_file(), path)
 guid(models / "Lite25/BlackPlum25_Lite.prefab")
+guid(base)
 model = read(base)
 field(model, "m_Avatar", guid(h / "Sway25_Humanoid.fbx"))
 field(model, "m_Mesh", guid(rear))
@@ -116,12 +117,26 @@ check(re.findall(r"^ +indexCount: (\d+)", mesh, re.M) == ["65751"], "뒷머리 �
 check("m_VertexCount: 17524\n" in mesh, "뒷머리 정점")
 check(hashlib.sha256(mesh.encode()).hexdigest() ==
       "83427e7f7a2ab86a82489a2185a5b39d40d5abad4eeee86b67d7c457e51419b0", "뒷머리 기준 해시")
-v = read(variant)
-check("value: PlayerModel_Mukhwa\n" in v, "묵화 프리팹 이름")
-field(v, "m_SourcePrefab", guid(base))
-check(re.search(r"propertyPath: _definition\n +value: *\n +objectReference: .*guid: "+guid(definition), v),
-      "변형 프리팹의 정의")
-for group, path, address in [("Player Models", variant, "Model"),
+# 공용 골격으로 전환한 출전본은 독립 프리팹이다. 제작본과 출전본의 실제 연결을 따로 확인한다.
+v = read(player)
+live = dict(re.findall(r"^--- !u!\d+ &(-?\d+)\n(.*?)(?=^--- !u!|\Z)", v, re.M | re.S))
+roots = [ref(b, "m_GameObject") for b in live.values()
+         if b.startswith("Transform:") and ref(b, "m_Father") == "0"]
+check(len(roots) == 1 and "\n  m_Name: PlayerModel_Mukhwa\n" in live.get(roots[0], ""), "묵화 프리팹 이름")
+root_components = "\n".join(b for b in live.values() if ref(b, "m_GameObject") in roots)
+field(root_components, "m_Avatar", guid(Path("Assets/08.Models/Characters/Production/Base/AsterMotion/AsterMotion.fbx")))
+field(root_components, "_definition", guid(definition))
+for part, mesh_path, material_path in [
+        ("face_r02", "Refine/Portrait_Mukhwa_Eyelids.asset", "Refine/Portrait_Sway_Face_21_0.mat"),
+        ("Body25", "ChestMotion_Body25.asset", "Materials/Mukhwa_AsterSkin.mat"),
+        ("Silk11", "Meshes/Silk11_Rear.asset", "Materials/Sway_Hair.mat")]:
+    renderers = [b for b in live.values() if b.startswith("SkinnedMeshRenderer:")
+                 and f"\n  m_Name: {part}\n" in live.get(ref(b, "m_GameObject"), "")]
+    check(len(renderers) == 1 and "\n  m_Enabled: 1\n" in renderers[0], f"{part} 출전 렌더러")
+    if len(renderers) == 1:
+        field(renderers[0], "m_Mesh", guid(h / mesh_path))
+        check(f"fileID: 2100000, guid: {guid(h / material_path)}" in renderers[0], f"{part} 재질")
+for group, path, address in [("Player Models", player, "Model"),
                              ("Player Character Definitions", definition, "Definition")]:
     check(f"m_GUID: {guid(path)}\n    m_Address: Player/{address}/Mukhwa\n"
           in read(groups / (group + ".asset")), group)

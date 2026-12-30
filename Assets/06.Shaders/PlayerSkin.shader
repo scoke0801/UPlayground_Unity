@@ -23,6 +23,7 @@ Shader "UPlayground/Character/Player Skin"
         _Rim("역광 테두리",Range(0,.4))=.095
         _FaceStrength("얼굴 명암",Range(0,1))=.76
         _NeckStrength("턱 아래 그늘",Range(0,1))=.7
+        _HairJoin("모발 접합 높이와 혼합 폭 (mm, 폭 0이면 끔)",Vector)=(0,0,0,0)
         [Header(Surface)]
         [MainTexture] [NoScaleOffset] _BaseMap("채색 UV0",2D)="white"{}
         _SourceTone("원본 피부 중간색",Color)=(1,1,1,1)
@@ -109,7 +110,7 @@ Shader "UPlayground/Character/Player Skin"
             float4 _IrisAmber, _LipFrame, _LipInk, _JawBand;
             float _Brightness, _Saturation, _Warmth, _Blood, _Blush, _ShadowStrength, _Softness;
             float _LightFloor, _Ambient, _Direct, _Bounce, _Scatter, _Highlight, _Rim, _FaceStrength, _NeckStrength;
-            float4 _JawLevels;
+            float4 _JawLevels, _HairJoin;
             float _UseZones, _JawMap, _Face, _Masked, _Layout, _DetailUV, _Multiply, _UseOcclusion, _InkWidth, _Lining;
             float _InkLighting, _IrisGlint, _ActorCameraVisibility, _Cull, _Cutoff, _UseActorDissolve;
             float4 _FaceFrame, _Cheek, _Nose, _Chin, _ProfileEye, _Lip, _LineColor;

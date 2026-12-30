@@ -82,7 +82,7 @@ Material:
     - _Lining: 0
     - _Masked: 0
     - _Multiply: 0
-    - _NeckStrength: 0.7
+    - _NeckStrength: 0.23
     - _Part: 0
     - _Rim: 0.095
     - _Saturation: 1
@@ -105,6 +105,7 @@ Material:
     - _FaceFrame: {r: 0, g: 0, b: 0, a: 1}
     - _FaceWindow: {r: 0, g: 1500, b: 210, a: 210}
     - _Features: {r: 40, g: -33, b: -39, a: -66}
+    - _HairJoin: {r: 1385.4, g: 48, b: 0, a: 0}
     - _HeadForward: {r: 0, g: 0, b: 1, a: 0}
     - _HeadRight: {r: 1, g: 0, b: 0, a: 0}
     - _Hem: {r: 1.158, g: 0.773, b: 0.218, a: 0.011}

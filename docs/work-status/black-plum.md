@@ -2,6 +2,14 @@
 
 ## 현재 상태
 
+2026-12-30 [목과 머리카락의 색 경계 수정 전후](../reviews/MukhwaNeck.html) · 사용자 테스트 대기
+
+현재 [출전 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab)은 [공용 골격](../../ArtSource/TripoRefine/CommonRig/README.md)을 쓰는 독립 프리팹이다. 제작용 모델 프리팹을 상속하던 기록은 이전 단계다. 턱 아래 그늘 강도를 0.7에서 0.23으로 내리고, ChestMotion_Body25의 목 주변 1,412개 정점에서 UV3의 피부 혼합과 그늘만 조정했다. 얼굴과 긴 모발이 나뉘는 기준 높이 1,385.4mm에서 정점 채색과 빛의 계산을 맞췄다. 혼합 폭은 양쪽 각각 48mm다.
+
+상체 물리 메시를 다시 만들면 [묵화 목 마스크 도구](../../Tools/CharacterSkinRefinement/mukhwa_neck.py)를 저장소 루트에서 실행한다. 기본은 검사이며 `--apply`로 Mukhwa_AsterBody_Restored에서 목 마스크를 다시 계산하고 Skin_Mukhwa의 모발 접합 설정을 Sway_Hair에 반영한다. 두 로컬 에셋 `ChestMotion_Body25.asset`과 `Materials/Sway_Hair.mat`은 Git 추적 밖이다.
+
+Unity 재임포트 후 정면·양쪽 사선·측면·후면과 카타나 대기·달리기·방어·공격·회피 각 한 장면을 확인했다. 같은 정면 확대 구도에서 목 중앙 경계 위아래의 RGB 차이는 (17, 24, 20)에서 (1, 1, 1)로 줄었다. 강 유역 격리 Play에서 기본 카메라로 후면과 방향 전환 후 정면을 확인했다. 3.8m 이동과 대기 복귀 구간에 오류·경고는 없었다.
+
 2026-12-28 [출전 상체 물리](../../ArtSource/BodyLayers/PlayerSpring/README.md). MC2_Bust가 동작해도 피부와 상의에 가중치가 없던 문제를 수정했다. Body25와 outfit은 출전용 사본을 사용한다. 원래 체형과 치맛단 지지 본은 유지했다.
 
 2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Mukhwa.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 소매와 앞자락을 조정하고 발목이 올라올 때 해당 뒷자락을 펼치도록 연결했다. [달리기·구르기](../../ArtSource/BodyLayers/CombatFit/MukhwaStride.jpg)를 포함한 [124개 자세](../../ArtSource/BodyLayers/CombatFit/stride.csv)에서 두 신발과 치마의 교차는 0쌍이다. 팔을 모을 때 안쪽 접촉은 남는다.

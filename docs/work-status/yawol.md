@@ -2,6 +2,17 @@
 
 ## 현재 상태
 
+2026-12-29 [양쪽 흰 깃 수정과 나머지 8명 검수](../reviews/TripoShoulderFit.html) · [상의 재생성](../../ArtSource/BodyLayers/ShoulderPass/README.md) · **사용자 테스트 대기**
+
+- 출전 상의와 Cloth_Sleeves가 같은 `CollarFit_Yawol_Top.asset`을 쓴다. 기존 상의에서 어깨의 깃과 몸판 간격, 깃의 노멀과 UV만 조정했다. 재질은 최신 출전본의 `Dress_YW_Top_13_0`을 유지했다.
+- 맨손 대기 0.80초에서 어깨의 깃과 몸판·소매 교차가 1,279쌍에서 0쌍으로 줄었다. 46시점의 교차 합계는 64,207쌍에서 1,356쌍으로 줄었다. 강공격에 1,107쌍이 남고, 아주 가까이에서는 접힌 깃의 옅은 색 경계가 보인다.
+- 강 유역 격리 플레이에서 캐릭터 DB의 60초 로드 제한으로 첫 부팅이 중단됐다. 재시도 후 해금·교대·4.7m 이동을 마치고 대기 중 수정 상의와 천 물리 3개를 확인했다. 해당 구간 오류 0건, 오른손 양손도끼의 Weapon 루트 탐색 경고 4건. 아래 기록은 어깨와 재질을 갱신하기 전의 결과다.
+
+2026-12-29 [의상 수정 전후](../reviews/TripoOutfitTexture.html#fit1) · [원단과 재생성 순서](../../ArtSource/BodyLayers/OutfitFinish/README.md) · **사용자 테스트 대기**
+
+- 출전 상의와 소매의 회색 반점을 줄이고 상의·치마에 잎무늬 비단을 입혔다. 치마 뒷단은 겉감 158개 정점을 최대 2.41mm 옮겨 비치던 안감을 가렸다. 렌더러와 Cloth_Hem 모두 `Dusk_Yawol_Skirt.asset`을 쓴다.
+- 강 유역 격리 플레이에서 해금 후 교대·이동하고 대기 중 텍스처 2장과 천 물리 3개가 유효함을 확인했다. 흰 깃 아래의 작은 점, 소맷단과 치마 앞쪽의 가는 선은 일부 남는다. 양손도끼의 무기 루트 탐색 경고 6건은 별도 확인이 필요하다.
+
 2026-12-28 [소매 전후](../../ArtSource/BodyLayers/PlayerSpring/Sleeve.jpg) · [출전 물리와 재조립 순서](../../ArtSource/BodyLayers/PlayerSpring/README.md) · [수정 전 필드 화면](../../ArtSource/BodyLayers/PlayerSpring/Yawol.jpg). 달릴 때 소매가 팔 밖으로 뻗는 현상을 줄이기 위해 상의 사본에 위팔·아래팔 가중치를 나눠 주고 늘어지는 안팎 두 겹과 천 고정 영역을 조정했다. 같은 이동 26개 자세에서 손목과 소매 끝 거리의 중앙값은 기존 스키닝 58.37cm, 보정 후 실제 천 36.07cm였다. 격리 Play에서 이동·공격·대시·모으기·대기 63개 시점에 MeshCloth 2개와 BoneSpring 1개가 모두 유효했다. 사용자 테스트 대기.
 
 2026-12-28 [출전 의상 전후](../../ArtSource/BodyLayers/CombatFit/Yawol.jpg) · [측정과 재생성](../../ArtSource/BodyLayers/CombatFit/README.md) · 사용자 테스트 대기. 상의·치마·안감을 보정했다. [흰 깃](../../ArtSource/BodyLayers/CombatFit/YawolCollar.jpg) 26점의 기준 자세 평균 간격은 1차 5.65 → 현재 6.02mm다. 사선에서 짙은 경계가 일부 남는다.

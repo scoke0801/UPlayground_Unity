@@ -1428,6 +1428,13 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/Effects/Signature/Brush/*.prefab*
 !/Assets/03.Prefabs/Effects/Signature/Brush/*.mat*
 
+# 무기별 모으기·타격·장착 기술 효과
+!/Assets/03.Prefabs/Effects/Signature/WeaponCues.meta
+!/Assets/03.Prefabs/Effects/Signature/WeaponCues/
+!/Assets/03.Prefabs/Effects/Signature/WeaponCues/*.prefab*
+!/Assets/03.Prefabs/Effects/Signature/WeaponCues/*.asset*
+!/Assets/03.Prefabs/Effects/Signature/WeaponCues/*.mat*
+
 # 미궁탑 조작 동작
 !/Assets/07.Animations/Player/
 /Assets/07.Animations/Player/*

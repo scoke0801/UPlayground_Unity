@@ -11,22 +11,21 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
   m_Name: GreatSword.Art.Moon
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   motionSet:
     schemaVersion: 1
-    motionSetName:
+    motionSetName: 
     sections:
     - id: section_546915404d53421dbecb07ec28dfcebb
       displayName: Main
       startTime: 0
-      defaultNextId:
+      defaultNextId: 
       endPolicy: 1
     curves:
     - id: 68d77c587e8143579aeb1c8daf201175
-      steppedRate: 1
-      displayName: 동작 배속
+      displayName: "\uB3D9\uC791 \uBC30\uC18D"
       channel: 0
-      targetId:
+      targetId: 
       enabled: 1
       curve:
         serializedVersion: 2
@@ -87,7 +86,7 @@ MonoBehaviour:
           outWeight: 0.33333334
         - serializedVersion: 3
           time: 0.5762712
-          value: 1.4158277
+          value: 1.4158278
           inSlope: Infinity
           outSlope: Infinity
           tangentMode: 0
@@ -97,8 +96,9 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
+      steppedRate: 1
     sync:
-      groupId:
+      groupId: 
       role: 0
       fallback: 1
       triggerFollowerEvents: 0
@@ -110,8 +110,8 @@ MonoBehaviour:
       minimumRate: 0.1
       maximumRate: 4
     motions:
-    - id:
-      motionName:
+    - id: 
+      motionName: 
       motionClip: {fileID: 7400000, guid: 8c7f9edaa6d57484f95c3fd4fae4a754, type: 3}
       markers: []
       clipStartTime: 0.02
@@ -127,6 +127,7 @@ MonoBehaviour:
       - rid: 100002
       - rid: 100003
       - rid: 100004
+      - rid: 8804564316611150215
     internalBlendDuration: 0.1
     baseLayerIndex: 0
     globalEvents: []
@@ -134,66 +135,8 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 3100004
-      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.8220937
-        endTime: 1.0764401
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId:
-          markerId:
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        maskOverride: 9
-    - rid: 2100004
-      type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.4110469
-        endTime: 0.4384503
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId:
-          markerId:
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        soundKey: GreatSword_Attack_Heavy
-        audioClip: {fileID: 0}
-        volume: 0.57735
-        is3D: 1
-    - rid: 1100004
-      type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.0968246
-        endTime: 0.1187471
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId:
-          markerId:
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        soundKey: GreatSword_Attack_Heavy
-        audioClip: {fileID: 0}
-        volume: 0.57735
-        is3D: 1
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 100001
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -202,8 +145,8 @@ MonoBehaviour:
         timeLink:
           enabled: 0
           mode: 0
-          linkedMotionId:
-          markerId:
+          linkedMotionId: 
+          markerId: 
           startValue: 0
           endValue: 0
         reentryPolicy: 0
@@ -239,8 +182,8 @@ MonoBehaviour:
         timeLink:
           enabled: 0
           mode: 0
-          linkedMotionId:
-          markerId:
+          linkedMotionId: 
+          markerId: 
           startValue: 0
           endValue: 0
         reentryPolicy: 0
@@ -268,9 +211,6 @@ MonoBehaviour:
           boxSize: {x: 10, y: 3, z: 10}
           capsuleHeight: 4
           worldPosition: {x: 0, y: 0, z: 0}
-    - rid: 5341828300924256468
-      type: {class: SingleShotPattern, ns: UPlayGround.Data.Projectile, asm: UPlayGround.Data}
-      data:
     - rid: 100003
       type: {class: SpawnProjectileEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -279,8 +219,8 @@ MonoBehaviour:
         timeLink:
           enabled: 0
           mode: 0
-          linkedMotionId:
-          markerId:
+          linkedMotionId: 
+          markerId: 
           startValue: 0
           endValue: 0
         reentryPolicy: 0
@@ -288,17 +228,29 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+        suppressWeaponAim: 0
+        weaponAimBlendIn: 0.2
+        weaponAimBlendOut: 0.12
+        aimPoseAtResolvedTarget: 0
         projectilePrefab: {fileID: 3907672296152656769, guid: bc1d59efae6882644962b7b108c04261, type: 3}
         projectileDefinition: {fileID: 0}
         spawnPattern:
           rid: 5341828300924256468
-        spawnPointName:
+        spawnPointName: 
         spawnOffset: {x: 0, y: 1, z: 0}
         rotationOffset: {x: 0, y: 0, z: 0}
         useSpawnRotation: 1
         hitPhaseIndex: 2
+        lightRelease: 0
+        requiredBladeEnergy: 0
+        volleyIndex: 0
+        spendStar: 0
         damage: 10
         barrelBlendTime: 0
+        trailMaterial: {fileID: 0}
+        trailTint: {r: 1, g: 1, b: 1, a: 1}
+        trailSeconds: 0
+        trailWidth: 0
         targetMode: 0
         targetOffset: {x: 0, y: 0, z: 0}
         projectTargetToGround: 0
@@ -307,6 +259,7 @@ MonoBehaviour:
           m_Bits: 4294967295
         groundProbeHeight: 10
         groundProbeDistance: 20
+        playerTargetFallbackDistance: 0
         speed: 21
         duration: 0.5
         overrideDefinitionSpeed: 1
@@ -314,17 +267,17 @@ MonoBehaviour:
         targetHitLayer:
           serializedVersion: 2
           m_Bits: 0
-        hitParticleName:
+        hitParticleName: 
     - rid: 100004
       type: {class: ComboWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
         startTime: 0.8220937
-        endTime: 1.0778559
+        endTime: 1.077856
         timeLink:
           enabled: 0
           mode: 0
-          linkedMotionId:
-          markerId:
+          linkedMotionId: 
+          markerId: 
           startValue: 0
           endValue: 0
         reentryPolicy: 0
@@ -332,15 +285,90 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+    - rid: 1100004
+      type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.0968246
+        endTime: 0.1187471
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        soundKey: GreatSword_Attack_Heavy
+        audioClip: {fileID: 0}
+        volume: 0.57735
+        is3D: 1
+    - rid: 2100004
+      type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.4110469
+        endTime: 0.4384503
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        soundKey: GreatSword_Attack_Heavy
+        audioClip: {fileID: 0}
+        volume: 0.57735
+        is3D: 1
+    - rid: 3100004
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.8220937
+        endTime: 1.0764401
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        maskOverride: 9
     - rid: 805018000
       type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
         startTime: 0.12
         endTime: 0.13
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
         particlePrefab: {fileID: 4290894076187899954, guid: 55f0570b831fcab4cb586af0a9553838, type: 3}
-        poolCapacity: 8
+        replacesWeaponTrail: 0
         scale: 0.62
-        spawnPointName:
+        poolCapacity: 8
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
         offset: {x: 0, y: 1, z: 0}
         rotationOffset: {x: 0, y: 0, z: 0}
         attachToTarget: 0
@@ -348,18 +376,89 @@ MonoBehaviour:
         useSpawnRotation: 1
         destroyOnFinish: 0
         particleLifeTime: 2.5
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
     - rid: 805018001
       type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
         startTime: 0.44
         endTime: 0.45
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
         particlePrefab: {fileID: 1941836011283839140, guid: 4c2295c3a0102e641bc9f4a5de3dbd43, type: 3}
         replacesWeaponTrail: 1
         scale: 0.94
         poolCapacity: 6
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
         offset: {x: 0, y: 1.08, z: 0.21}
         rotationOffset: {x: -9, y: -90, z: 0}
         attachToTarget: 0
+        detachAfterSpawn: 0
         useSpawnRotation: 1
         destroyOnFinish: 0
         particleLifeTime: 2
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 5341828300924256468
+      type: {class: SingleShotPattern, ns: UPlayGround.Data.Projectile, asm: UPlayGround.Data}
+      data: 
+    - rid: 8804564316611150215
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.44
+        endTime: 0.45
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 70982336178250181, guid: f082fff5d640cb44a979872f522cd262, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1.35
+        poolCapacity: 8
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
+        offset: {x: 0, y: 1.13, z: 0.98}
+        rotationOffset: {x: 0, y: 0, z: 53}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 4
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9

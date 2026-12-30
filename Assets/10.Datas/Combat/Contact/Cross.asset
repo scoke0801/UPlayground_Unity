@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Cross
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 4050319950747351997, guid: e0a728047a8687541b544f6851e0eacd, type: 3}
+  particles: {fileID: 7424377725766959108, guid: 26a4ebd8aab64c84cbb886922a12f790, type: 3}
   capacity: 12
   recoilScale: 1
   sound: Contact_Cross

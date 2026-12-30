@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
   m_Name: AbilitySet_SwordShieldArts
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   tagTriggerMigrationVersion: 1
-  editorMemo:
+  editorMemo: 
   baseSet: {fileID: 11400000, guid: df85c370ac078ca49aac7b821b0af6e0, type: 2}
   abilityOverrides: []
   playerSlots:
@@ -78,9 +78,32 @@ MonoBehaviour:
   overrideCharge: 1
   charge:
     stance: {fileID: 11400000, guid: 002ace191faf4adfa4412a2a95e9eb90, type: 2}
-    stanceSeconds: 0.2
-    readySeconds: 0.36
+    stageSounds: []
+    lightHoldSeconds: 0
+    lightFullSeconds: 0
+    consumeCells: 0
     consumeShield: 1
+    consumeFervor: 0
+    damagePerBlade: 0
+    beatReward: 0
+    beatEarly: 0
+    beatLate: 0
+    beatDamage: 0
+    beatBreak: 0
+    finishPerStep: 0
+    finishCap: 0
+    cellSeconds: 0
+    swiftCellSeconds: 0
+    fullHoldSeconds: 0
+    flashEarly: 0
+    flashLate: 0
+    flashDamage: 1
+    flashBreak: 1
+    armorAfter: 0
+    resistance: 0
+    riposteWindow: 0
+    riposteSafe: 0
+    riposteRange: 0
     stages:
     - {fileID: 11400000, guid: 7265d73c38684b35bc07080efee0d0ce, type: 2}
     - {fileID: 11400000, guid: fd2497bb13b24b9daaf3269a1bd41043, type: 2}
@@ -89,6 +112,25 @@ MonoBehaviour:
     - {fileID: 11400000, guid: dfee824ef10f4e3ea0d8d88d68e1228f, type: 2}
     - {fileID: 11400000, guid: f11a3e0a989146f1a4ad636e68aeae56, type: 2}
     stageThresholds: []
+    stanceSeconds: 0.2
+    readySeconds: 0.36
+    readyDamageMultiplier: 1
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
     interruptActions: 5
-    fullChargeVfxKey: playerFullChargeFX
-    fullChargeVfxSocket: 3
+    fullChargeVfxKey: 
+    chargeFocus: {fileID: 4780658330792161083, guid: 973a68898e992364bb888a1298e3f2f4, type: 3}
+    initialFocusScale: 0.43
+    fullChargeVfxSocket: 1
+    fullChargeVfxOffset: {x: 0, y: 0, z: 0}
+  overrideComboRoutes: 0
+  appendComboRoutes: 0
+  reserveJumpFinisher: 0
+  counterBladeEnergy: 0
+  bladeGlow: {r: 0, g: 0, b: 0, a: 0}
+  bladeGlowRange: 0
+  bladeGlowIntensity: 0
+  evadeBladeEnergy: 0
+  comboRoutes: []
+  overrideComboLinkWindow: 0
+  comboLinkWindow: 1

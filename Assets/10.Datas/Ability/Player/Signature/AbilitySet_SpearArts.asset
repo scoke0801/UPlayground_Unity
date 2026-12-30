@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
   m_Name: AbilitySet_SpearArts
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   tagTriggerMigrationVersion: 1
-  editorMemo:
+  editorMemo: 
   baseSet: {fileID: 11400000, guid: 66a0b7d2839b1a44ab0337a5cff0360e, type: 2}
   abilityOverrides: []
   playerSlots:
@@ -74,15 +74,57 @@ MonoBehaviour:
   overrideCharge: 1
   charge:
     stance: {fileID: 11400000, guid: acb6096f080b48f8b00782b803010831, type: 2}
-    stanceSeconds: 0.2
-    readySeconds: 0.62
+    stageSounds: []
+    lightHoldSeconds: 0
+    lightFullSeconds: 0
+    consumeCells: 0
+    consumeShield: 0
     consumeFervor: 1
+    damagePerBlade: 0
+    beatReward: 0
+    beatEarly: 0
+    beatLate: 0
+    beatDamage: 0
+    beatBreak: 0
+    finishPerStep: 0
+    finishCap: 0
+    cellSeconds: 0
+    swiftCellSeconds: 0
+    fullHoldSeconds: 0
+    flashEarly: 0
+    flashLate: 0
+    flashDamage: 1
+    flashBreak: 1
+    armorAfter: 0
+    resistance: 0
+    riposteWindow: 0
+    riposteSafe: 0
+    riposteRange: 0
     stages:
     - {fileID: 11400000, guid: d9362ad3e2dc46c19d571798f5074d66, type: 2}
     - {fileID: 11400000, guid: 7e934238b9b04af9a47e1248b45d3f9d, type: 2}
     - {fileID: 11400000, guid: 502826e5452e44d290a308980db6f271, type: 2}
     - {fileID: 11400000, guid: 8fff9f63b85441099d36decf7d23948b, type: 2}
     stageThresholds: []
+    stanceSeconds: 0.2
+    readySeconds: 0.62
+    readyDamageMultiplier: 1
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
     interruptActions: 9
-    fullChargeVfxKey: playerFullChargeFX
-    fullChargeVfxSocket: 3
+    fullChargeVfxKey: 
+    chargeFocus: {fileID: 6325624226975152210, guid: de070d8237cae3a40b52519ea21fedf5, type: 3}
+    initialFocusScale: 0.43
+    fullChargeVfxSocket: 2
+    fullChargeVfxOffset: {x: 0, y: 0, z: 0}
+  overrideComboRoutes: 0
+  appendComboRoutes: 0
+  reserveJumpFinisher: 0
+  counterBladeEnergy: 0
+  bladeGlow: {r: 0, g: 0, b: 0, a: 0}
+  bladeGlowRange: 0
+  bladeGlowIntensity: 0
+  evadeBladeEnergy: 0
+  comboRoutes: []
+  overrideComboLinkWindow: 0
+  comboLinkWindow: 1

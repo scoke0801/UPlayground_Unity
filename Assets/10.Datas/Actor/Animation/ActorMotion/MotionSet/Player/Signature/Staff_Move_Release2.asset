@@ -11,22 +11,21 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
   m_Name: Staff.Move.Release2
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   motionSet:
     schemaVersion: 1
-    motionSetName:
+    motionSetName: 
     sections:
     - id: section_eb3fcf8f3ad84e1982483a3f32371ca6
       displayName: Main
       startTime: 0
-      defaultNextId:
+      defaultNextId: 
       endPolicy: 1
     curves:
     - id: a7d1258615824329a8c49bddb45cb3a4
-      steppedRate: 1
-      displayName: 동작 배속
+      displayName: "\uB3D9\uC791 \uBC30\uC18D"
       channel: 0
-      targetId:
+      targetId: 
       enabled: 1
       curve:
         serializedVersion: 2
@@ -70,8 +69,9 @@ MonoBehaviour:
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
+      steppedRate: 1
     sync:
-      groupId:
+      groupId: 
       role: 0
       fallback: 1
       triggerFollowerEvents: 0
@@ -83,8 +83,8 @@ MonoBehaviour:
       minimumRate: 0.1
       maximumRate: 4
     motions:
-    - id:
-      motionName:
+    - id: 
+      motionName: 
       motionClip: {fileID: 7767864491422079929, guid: 8d13feed46928d84f9f44dfee69f0c52, type: 3}
       markers: []
       clipStartTime: 0.62
@@ -103,16 +103,18 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 2100002
-      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 100001
+      type: {class: WeaponTechniqueEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.465552
-        endTime: 0.8648085
+        startTime: 0.2234652
+        endTime: 0.2644594
         timeLink:
           enabled: 0
           mode: 0
-          linkedMotionId:
-          markerId:
+          linkedMotionId: 
+          markerId: 
           startValue: 0
           endValue: 0
         reentryPolicy: 0
@@ -120,7 +122,93 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        maskOverride: 9
+        technique: 12
+        firstPhase: 0
+        duration: 0
+        delay: 0.21
+        interval: 0
+        radius: 3
+        fieldRadius: 0
+        range: 16
+        near: 7
+        ratio: 0
+        regen: 0
+        resistance: 0
+        cap: 0
+        limit: 0
+        chainMargin: 0
+        chainDelay: 0
+        chainGap: 0
+        burstRadius: 0
+        shadowColor: {r: 0, g: 0, b: 0, a: 0}
+        lure: 0
+        shadowWidth: 0
+        shadowHeight: 0
+        shadowFade: 0
+        shadowSafe: 0
+        tornDelay: 0
+        tornGain: 0
+        returnSpeed: 0
+        minTravel: 0
+        maxTravel: 0
+        protectedEnd: 0
+        markerKey: 
+        burstKey: 
+        fallingVisual: {fileID: 0}
+        landingParticles: {fileID: 6884729111828689904, guid: 57c95b0a29b88024bb92f7ad1e14c8c9, type: 3}
+        showerKey: 
+        fallHeight: 0
+        visualScale: 0
+        kindle: 1
+        damageByPower: []
+        returnHit: 0
+        turnsPerCell: 0
+        passes: 
+        freeTravel: 0
+        pastTarget: 0
+        aimSeconds: 0
+        aimSpeed: 0
+        deadZone: 0
+        followRate: 0
+        radiusPerCell: 0
+        chantScale: 0
+        holdUntilRelease: 0
+        aimHeight: 0
+        wallGap: 0
+        markerLift: 0
+        showerColor: {r: 0, g: 0, b: 0, a: 0}
+        trackingColor: {r: 0, g: 0, b: 0, a: 0}
+        arrows: 0
+        fallSeconds: 0
+        spreadAngle: 0
+        pullSpeed: 0
+        pullStop: 0
+        wallRadius: 0
+        lift: 0
+        spin: 0
+        peakAt: 0
+        descendAt: 0
+        fallPower: 0
+        invulnerable: 0
+        frameLanding: 0
+        aftershocks: []
+    - rid: 100002
+      type: {class: ComboWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.465552
+        endTime: 0.8659258
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
     - rid: 1100002
       type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -129,8 +217,8 @@ MonoBehaviour:
         timeLink:
           enabled: 0
           mode: 0
-          linkedMotionId:
-          markerId:
+          linkedMotionId: 
+          markerId: 
           startValue: 0
           endValue: 0
         reentryPolicy: 0
@@ -142,40 +230,16 @@ MonoBehaviour:
         audioClip: {fileID: 8300000, guid: f91933e689ccf6048a0d02ba2299d8b9, type: 3}
         volume: 0.52
         is3D: 1
-    - rid: 100001
-      type: {class: WeaponTechniqueEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.2234652
-        endTime: 0.2644594
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId:
-          markerId:
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        technique: 12
-        kindle: 1
-        firstPhase: 0
-        radius: 3
-        range: 16
-        near: 7
-        delay: 0.21
-    - rid: 100002
-      type: {class: ComboWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+    - rid: 2100002
+      type: {class: CancelWindowEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
         startTime: 0.465552
-        endTime: 0.8659258
+        endTime: 0.8648085
         timeLink:
           enabled: 0
           mode: 0
-          linkedMotionId:
-          markerId:
+          linkedMotionId: 
+          markerId: 
           startValue: 0
           endValue: 0
         reentryPolicy: 0
@@ -183,18 +247,42 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
+        maskOverride: 9
     - rid: 819030001
       type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
         startTime: 0.2234652
         endTime: 0.2334652
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId: 
+          markerId: 
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
         particlePrefab: {fileID: 8779713671050470391, guid: a8a324962741c55438bc0905fedb27ab, type: 3}
         replacesWeaponTrail: 1
         scale: 1.55
         poolCapacity: 6
+        preparedWindup:
+          rid: -2
+        spawnPointName: 
         offset: {x: 0.11, y: 1.32, z: 0.72}
         rotationOffset: {x: 0, y: 0, z: 0}
         attachToTarget: 0
+        detachAfterSpawn: 0
         useSpawnRotation: 1
         destroyOnFinish: 0
         particleLifeTime: 2
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295

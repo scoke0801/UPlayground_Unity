@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Spike
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 2562031869519990596, guid: c440039fa2d94f74ca4d4027a97d7ace, type: 3}
+  particles: {fileID: 4326571416756256198, guid: 25b4c54581be370409e7a334b2675560, type: 3}
   capacity: 12
   recoilScale: 0.88
   sound: Contact_Spike

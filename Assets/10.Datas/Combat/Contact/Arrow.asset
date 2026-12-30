@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Arrow
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 4031394813359194388, guid: 87aa8279a3637c94fa5295fba3a031b5, type: 3}
+  particles: {fileID: 1173292252600106807, guid: 056348db6eb06b44195a072f433420be, type: 3}
   capacity: 12
   recoilScale: 0.68
   sound: Contact_Arrow

@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
   m_Name: AbilitySet_GreatSwordArts
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   tagTriggerMigrationVersion: 1
-  editorMemo:
+  editorMemo: 
   baseSet: {fileID: 11400000, guid: d8ba648076392a24584efdb54dcd5e3e, type: 2}
   abilityOverrides: []
   playerSlots:
@@ -45,14 +45,27 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 444b314b68bc4ca49aca2e2753b071dd, type: 2}
   overrideCharge: 1
   charge:
+    stance: {fileID: 11400000, guid: 73a97957d9524059ae859ff6c5090681, type: 2}
     stageSounds:
-    - ""
+    - 
     - Contact_Load1
     - Contact_Load2
     - Contact_Ready
-    stance: {fileID: 11400000, guid: 73a97957d9524059ae859ff6c5090681, type: 2}
-    stanceSeconds: 0.18
-    readySeconds: 1.5
+    lightHoldSeconds: 0
+    lightFullSeconds: 0
+    consumeCells: 0
+    consumeShield: 0
+    consumeFervor: 0
+    damagePerBlade: 0
+    beatReward: 0
+    beatEarly: 0
+    beatLate: 0
+    beatDamage: 0
+    beatBreak: 0
+    finishPerStep: 0
+    finishCap: 0
+    cellSeconds: 0
+    swiftCellSeconds: 0
     fullHoldSeconds: 1.7
     flashEarly: 0.08
     flashLate: 0.2
@@ -60,6 +73,9 @@ MonoBehaviour:
     flashBreak: 1.2
     armorAfter: 0.45
     resistance: 0.45
+    riposteWindow: 0
+    riposteSafe: 0
+    riposteRange: 0
     stages:
     - {fileID: 11400000, guid: 2098696962d84e5a8a7c1a80c751a6d4, type: 2}
     - {fileID: 11400000, guid: 359db052f01f4961b1b265013c58b530, type: 2}
@@ -69,6 +85,25 @@ MonoBehaviour:
     - 0.45
     - 0.95
     - 1.5
+    stanceSeconds: 0.18
+    readySeconds: 1.5
+    readyDamageMultiplier: 1
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
     interruptActions: 5
-    fullChargeVfxKey: playerFullChargeFX
-    fullChargeVfxSocket: 3
+    fullChargeVfxKey: 
+    chargeFocus: {fileID: 900493101516521020, guid: 55df8da3e06488440936c88ca25547e5, type: 3}
+    initialFocusScale: 0.43
+    fullChargeVfxSocket: 2
+    fullChargeVfxOffset: {x: 0.24, y: 0.08, z: 0.16}
+  overrideComboRoutes: 0
+  appendComboRoutes: 0
+  reserveJumpFinisher: 0
+  counterBladeEnergy: 0
+  bladeGlow: {r: 0, g: 0, b: 0, a: 0}
+  bladeGlowRange: 0
+  bladeGlowIntensity: 0
+  evadeBladeEnergy: 0
+  comboRoutes: []
+  overrideComboLinkWindow: 0
+  comboLinkWindow: 1

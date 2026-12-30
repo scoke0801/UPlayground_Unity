@@ -156,6 +156,13 @@ namespace UPlayGround.Editor
                         emission.enabled = false;
                     }
                     PrefabUtility.RecordPrefabInstancePropertyModifications(ps);
+                    var renderer = ps.GetComponent<ParticleSystemRenderer>();
+                    if (renderer.renderMode != ParticleSystemRenderMode.Mesh) continue;
+                    if (!renderer.mesh)
+                        renderer.enabled = false;
+                    else if (renderer.sharedMaterials.Length > renderer.mesh.subMeshCount)
+                        renderer.sharedMaterials = renderer.sharedMaterials.Take(renderer.mesh.subMeshCount).ToArray();
+                    PrefabUtility.RecordPrefabInstancePropertyModifications(renderer);
                 }
                 root.name = key;
                 Save(key, root);
@@ -169,31 +176,32 @@ namespace UPlayGround.Editor
             axe.rotation.bladeProfiles = new[] { new Vector2(.145f, 112), new Vector2(.215f, 143), new Vector2(.29f, 181) };
             axe.rotation.bladeLight = _edge;
             Focus("BowArts", ActorSocketType.LeftHand, Jade, .75f);
-            Focus("GreatSwordArts", ActorSocketType.RightHand, Amber, 1.2f);
+            Focus("GreatSwordArts", ActorSocketType.RightHand, Amber, 1.5f, new Vector3(.24f, .08f, .16f));
             Focus("KatanaDraw", ActorSocketType.LeftHand, Ice, .65f);
             Focus("SpearArts", ActorSocketType.RightHand, Vermilion, .85f);
             Focus("SwordShieldArts", ActorSocketType.LeftHand, Gold, .85f);
             Focus("StaffArts", ActorSocketType.RightHand, Violet, 1f);
         }
 
-        private void Focus(string set, ActorSocketType hand, Color color, float size)
+        private void Focus(string set, ActorSocketType hand, Color color, float size, Vector3 offset = default)
         {
             var draw = Edit<AbilitySetSO>(Data + "Ability/Player/Signature/AbilitySet_" + set + ".asset").charge;
             string key = "Focus" + set;
             Make(key, t =>
             {
                 t.localScale = Vector3.one * size;
-                Motes(t, color, .34f, .34f, true);
-                var core = Layer(t, "응축점", _spark, color, .24f, .26f, 1, true);
+                Motes(t, color, .42f, .34f, true);
+                var core = Layer(t, "응축점", _spark, color, .24f, .39f, 1, true);
                 var e = core.emission;
                 e.rateOverTime = 9;
-                Shine(t, color, .75f);
+                Trace(t, "Glint", color, .94f, .22f, 1.25f);
+                Shine(t, color, 1.18f);
             });
             draw.fullChargeVfxKey = string.Empty;
             draw.chargeFocus = _prefabs[key];
             draw.initialFocusScale = .43f;
             draw.fullChargeVfxSocket = hand;
-            draw.fullChargeVfxOffset = Vector3.zero;
+            draw.fullChargeVfxOffset = offset;
         }
 
         private void Contact(string name, Action<Transform> build)

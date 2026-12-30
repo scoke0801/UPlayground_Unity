@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
   m_Name: AbilitySet_KatanaDraw
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   tagTriggerMigrationVersion: 1
-  editorMemo:
+  editorMemo: 
   baseSet: {fileID: 11400000, guid: 1adb2f3750ccdd740b54c1b5a1ffad90, type: 2}
   abilityOverrides: []
   playerSlots:
@@ -43,32 +43,52 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 505140129d10489b9193dfe019aff523, type: 2}
   overrideCharge: 1
   charge:
+    stance: {fileID: 11400000, guid: 3bc5b7bf5ccf4234bf5abc4949e94c75, type: 2}
     stageSounds:
     - Contact_Draw
-    - ""
-    stance: {fileID: 11400000, guid: 3bc5b7bf5ccf4234bf5abc4949e94c75, type: 2}
-    stanceSeconds: 0.18
-    readySeconds: 0.45
-    riposteWindow: 0.2
-    riposteSafe: 0.7
-    riposteRange: 4.5
+    - 
+    lightHoldSeconds: 0
+    lightFullSeconds: 0
+    consumeCells: 0
+    consumeShield: 0
+    consumeFervor: 0
     damagePerBlade: 0.38
+    beatReward: 1
     beatEarly: 0.083333336
     beatLate: 0.15
     beatDamage: 1.2
     beatBreak: 1.25
-    beatReward: 1
     finishPerStep: 0.08
     finishCap: 0.5
+    cellSeconds: 0
+    swiftCellSeconds: 0
+    fullHoldSeconds: 0
+    flashEarly: 0
+    flashLate: 0
+    flashDamage: 1
+    flashBreak: 1
+    armorAfter: 0
+    resistance: 0
+    riposteWindow: 0.2
+    riposteSafe: 0.7
+    riposteRange: 4.5
     stages:
     - {fileID: 11400000, guid: 014fa52f59234aee8a3b621d73d10732, type: 2}
     - {fileID: 11400000, guid: 9786c4037bed4925a90aff9b944080b4, type: 2}
     - {fileID: 11400000, guid: 6f94f4c5401043f6b8608d797a5eee6f, type: 2}
     stageThresholds:
     - 0.45
+    stanceSeconds: 0.18
+    readySeconds: 0.45
+    readyDamageMultiplier: 1
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
     interruptActions: 5
-    fullChargeVfxKey: playerFullChargeFX
-    fullChargeVfxSocket: 3
+    fullChargeVfxKey: 
+    chargeFocus: {fileID: 3173392675780916004, guid: 29fa6bcd92875454d9f81520cff9ebd1, type: 3}
+    initialFocusScale: 0.43
+    fullChargeVfxSocket: 1
+    fullChargeVfxOffset: {x: 0, y: 0, z: 0}
   overrideComboRoutes: 1
   appendComboRoutes: 0
   reserveJumpFinisher: 1
@@ -101,7 +121,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName:
+      _tagName: 
   - routeId: Katana.Rising
     displayName: "\uC62C\uB824\uBCA0\uAE30"
     inputPattern: 01000000
@@ -125,7 +145,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName:
+      _tagName: 
   - routeId: Katana.Sweep
     displayName: "\uD718\uB3CC\uB824\uBCA0\uAE30"
     inputPattern: 01000000
@@ -149,7 +169,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName:
+      _tagName: 
   - routeId: Katana.Armor
     displayName: "\uAC11\uC637 \uAC00\uB974\uAE30"
     inputPattern: 01000000
@@ -173,7 +193,7 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName:
+      _tagName: 
   - routeId: Katana.Cut
     displayName: "\uB04A\uC5B4\uBCA0\uAE30"
     inputPattern: 01000000
@@ -198,9 +218,9 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName:
+      _tagName: 
   - routeId: Katana.Circle
-    displayName: "회전 내려베기"
+    displayName: "\uD68C\uC804 \uB0B4\uB824\uBCA0\uAE30"
     inputPattern: 01000000
     matchMode: 0
     sourceMotionKeys:
@@ -222,5 +242,6 @@ MonoBehaviour:
     enhancedDamageMultiplier: 1.15
     enhancedPoiseMultiplier: 1.15
     enhancedGrantTagId:
-      _tagName:
+      _tagName: 
   overrideComboLinkWindow: 0
+  comboLinkWindow: 1

@@ -43,6 +43,10 @@ namespace UPlayGround.Editor
                 return new Vector3(Mathf.Cos(a) * (.51f - t * .33f), Mathf.Sin(a) * (.51f - t * .33f), t * 1.55f);
             });
             Ribbon("Cross", 2, .082f, (i,t) => new Vector3(t - .5f, (t - .5f) * (i == 0 ? 1.18f : -1.18f), 0));
+            Ribbon("Glint", 4, .068f, (i,t) =>
+                Quaternion.Euler(0, 0, i * 90 + 17) * new Vector3((i % 2 == 0 ? .53f : .31f) * t, 0, 0));
+            Ribbon("TwinPoints", 2, .105f, (i,t) =>
+                new Vector3((i == 0 ? 1 : -1) * (.47f - .31f * t), .18f - .26f * t, t * 1.26f));
             Ribbon("Shear", 1, .06f, (i,t) => new Vector3((t - .5f) * 2.35f, .1f * t, .24f * Mathf.Sin(Mathf.PI * t)));
             Ribbon("Burst", 7, .068f, (i,t) =>
                 Quaternion.Euler(0, 0, i * 360f / 7) * new Vector3(.11f + .53f * t, t * t * .11f, 0));
@@ -186,14 +190,12 @@ namespace UPlayGround.Editor
             {
                 var e = ps.emission;
                 e.rateOverTime = 13;
-                e.SetBursts(Array.Empty<ParticleSystem.Burst>());
-                e.SetBursts(new[] { new ParticleSystem.Burst(0, (short)8, 1, .1f) });
             }
         }
 
         private void Dust(Transform t, Color color, bool fan)
         {
-            var ps = Layer(t, "낮은 먼지", _smoke, new Color(.72f, .58f, .42f, .45f), .38f, .56f, 8);
+            var ps = Layer(t, "낮은 먼지", _smoke, new Color(.85f, .69f, .48f, .68f), .4f, .82f, 11);
             var m = ps.main;
             m.startSpeed = new ParticleSystem.MinMaxCurve(1.3f, 3.5f);
             m.startRotation = new ParticleSystem.MinMaxCurve(-Mathf.PI, Mathf.PI);
@@ -210,8 +212,18 @@ namespace UPlayGround.Editor
             var grow = ps.sizeOverLifetime;
             grow.enabled = true;
             grow.size = new ParticleSystem.MinMaxCurve(1, AnimationCurve.EaseInOut(0, .4f, 1, 1.6f));
-            Spray(t, color, 10, 4f, .25f, 75);
+            Spray(t, color, 13, 5.4f, .29f, 75);
             t.GetChild(t.childCount-1).localRotation = Quaternion.Euler(-52, 0, 0);
+            var grit = Layer(t, "들리는 흙 알갱이", _spark, color, .38f, .1f, 11);
+            var main = grit.main;
+            main.startSpeed = new ParticleSystem.MinMaxCurve(2.2f, 4.6f);
+            main.gravityModifier = 1.55f;
+            var fanShape = grit.shape;
+            fanShape.enabled = true;
+            fanShape.shapeType = ParticleSystemShapeType.Cone;
+            fanShape.angle = 56;
+            fanShape.radius = .27f;
+            fanShape.rotation = new Vector3(-74, 0, 0);
         }
 
         private void CreateAccents()
@@ -221,18 +233,28 @@ namespace UPlayGround.Editor
             Make("Roar", t => Trace(t, "Ripple", Gold, 2.6f, .36f, .17f));
             Make("Rise", t => { Spray(t, Amber, 11, 5, .29f, 26); t.GetChild(0).localRotation = Quaternion.Euler(-66, 0, 0); });
             Make("Wheel", t => { Trace(t, "Wings", Vermilion, 1.15f); Spray(t, Amber, 7, 4f, .22f, 55); });
-            Make("Fork", t => Trace(t, "Cross", Ice, .67f, .145f));
+            Make("Fork", t => { Trace(t, "Cross", Ice, 1.04f, .19f, .78f); Shine(t, Ice, .86f); });
+            Make("Fangs", t => Trace(t, "TwinPoints", Ice, 1f, .165f, .58f));
             Make("Veil", t => { Trace(t, "Wings", Ice, 1.1f, .26f); Motes(t, Violet, .8f, .34f); });
             Make("Draw", t => { Trace(t, "Shear", Ice, 1.2f, .16f); Spray(t, Ice, 6, 4, .16f, 46); });
             Make("Frost", t => { Trace(t, "Ripple", Ice, 1.55f); Spray(t, Ice, 10, 4, .21f); });
-            Make("Thrust", t => Trace(t, "Tunnel", Vermilion, 1.2f, .16f, .72f));
+            Make("Thrust", t => { Trace(t, "Tunnel", Vermilion, 1.44f, .2f, .72f); Spray(t, Amber, 8, 6f, .19f, 27); });
             Make("Lotus", t => Trace(t, "Petals", Vermilion, 1.8f, .34f));
-            Make("Guard", t => { Trace(t, "Bash", Gold, 1f, .17f); Spray(t, Gold, 5, 3.8f, .17f, 40); });
+            Make("Guard", t => { Trace(t, "Bash", Gold, 1.22f, .2f, .63f); Spray(t, Gold, 8, 4.6f, .19f, 47); });
             Make("Ward", t => { Trace(t, "Petals", Gold, 1.25f, .37f); Motes(t, Gold, 1.2f, .28f); });
             Make("Plume", t => Trace(t, "Wings", Jade, .85f, .18f));
             Make("Nock", t => Motes(t, Jade, .48f, .18f));
             Make("Volley", t => Spray(t, Jade, 9, 6, .19f, 23));
             Make("Star", t => { Trace(t, "Ripple", Violet, 1.35f, .22f); Trace(t, "Petals", Ice, .78f, .23f); });
+            Make("StarFall", t =>
+            {
+                Trace(t, "Ripple", Violet, 1, .32f);
+                Trace(t, "Petals", Ice, .54f, .27f);
+                Shine(t, Ice, .92f);
+                Spray(t, Violet, 14, 2.15f, .38f, 54);
+                t.GetChild(3).localRotation = Quaternion.Euler(-90, 0, 0);
+            });
+            Make("Embers", t => { Trace(t, "Ripple", Amber, 1, .31f); Trace(t, "Petals", Vermilion, .65f, .4f); });
             Make("Heal", t => { Trace(t, "Petals", Jade, 1.45f, .42f); Spray(t, Jade, 14, 3.7f, .45f, 50); t.GetChild(1).localRotation = Quaternion.Euler(-90,0,0); });
             Make("Orbit", t => { Motes(t, Violet, 1.05f, .3f); Trace(t, "Burst", Ice, .8f, .24f); });
             Make("Flare", t => { Motes(t, Amber, .73f, .22f); Spray(t, Vermilion, 7, 3.6f, .25f, 39); });

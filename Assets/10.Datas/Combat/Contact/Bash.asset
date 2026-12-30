@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Bash
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 7774612001436645953, guid: 77fe496916a41d349b3d63fa79741b2d, type: 3}
+  particles: {fileID: 4449825847898785805, guid: a73f28ea46e94a049a8ae947dd63c44c, type: 3}
   capacity: 12
   recoilScale: 1
   sound: Contact_Bash

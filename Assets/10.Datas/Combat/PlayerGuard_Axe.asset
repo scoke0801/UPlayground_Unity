@@ -22,10 +22,22 @@ MonoBehaviour:
   bossStaggerSeconds: 1.55
   rotation:
     enabled: 1
-    periods: [0.46, 0.31, 0.23]
-    radii: [2.4, 2.7, 3.1]
-    speeds: [2.5, 3.5, 4.4]
-    steering: [7, 4.2, 2.6]
+    periods:
+    - 0.46
+    - 0.31
+    - 0.23
+    radii:
+    - 2.4
+    - 2.7
+    - 3.1
+    speeds:
+    - 2.5
+    - 3.5
+    - 4.4
+    steering:
+    - 7
+    - 4.2
+    - 2.6
     warmup: 0.235294
     spread: 0.6
     drain: 3.4
@@ -37,21 +49,101 @@ MonoBehaviour:
     prime: 0.6
     lend: 0.12
     refund: 0.12
+    hardCost: 0.4
     repelDistance: 4
     repelGauge: 4
     replyPhase: 3
-    hardCost: 0.4
-    jawSeconds: 0.26
     groupRange: 6
     hookGap: 2.5
     biteGap: 2
+    jawSeconds: 0.26
     wind:
     - Axe_Wind_1
     - Axe_Wind_2
     - Axe_Wind_3
+    sparks: DefaultCombatHit
+    pillar: Staff_Burst
     colors:
     - {r: 1, g: 0.68, b: 0.16, a: 0.85}
     - {r: 1, g: 0.36, b: 0.05, a: 0.94}
     - {r: 1, g: 0.11, b: 0.04, a: 1}
-    sparks: DefaultCombatHit
-    pillar: Staff_Burst
+    bladeProfiles:
+    - {x: 0.145, y: 112}
+    - {x: 0.215, y: 143}
+    - {x: 0.29, y: 181}
+    bladeLight: {fileID: 2100000, guid: 5b77ed0a20a22154985d29c47cbb5002, type: 2}
+  resource: 0
+  maxResource: 0
+  hitsPerCell: 0
+  stepLimit: 0
+  stepReset: 0
+  stepSafe: 0
+  stepSpent: 0
+  directionThreshold: 0
+  stepHold: 0
+  slipRewardSeconds: 0
+  flurryCellSeconds: 0
+  flurryAcceleration: 0
+  flurryGrace: 0
+  flurryReach: 0
+  flurryChase: 0
+  flurryStand: 0
+  flurrySteer: 0
+  quickDrawWindow: 0
+  dodgeGift: 0
+  drawTimes: []
+  coolAfter: 0
+  coolEvery: 0
+  rearAngle: 0
+  echoRange: 0
+  tipDistance: 0
+  rearBonus: 0
+  hawkGain: 0
+  tipGain: 0
+  perfectGain: 0
+  snapEarly: 0
+  snapLate: 0
+  snapScale: 0
+  thrustReach: 0
+  thrustCone: 0
+  repeatSkew: 0
+  flankAngle: 0
+  flankClearance: 0
+  baitDuration: 0
+  crossWindow: 0
+  crossLate: 0
+  crossSafe: 0
+  exitSafe: 0
+  answerScale: 0
+  crossDamage: 0
+  crossBreak: 0
+  markLife: 0
+  markBurstContact: {fileID: 0}
+  cellEarnedSound: 
+  dodgeStrikeDistance: 0
+  dodgeStrikeSeconds: 0
+  dodgeStrikeSafe: 0
+  dodgeStrikeEase: 0
+  dodgeStrikeRetreat: 0
+  aimWalkSpeed: 0
+  aimTurnRate: 0
+  repeatWindow: 0
+  repeatChip: 0
+  staggerSeconds: 0
+  blockLimit: 0
+  lowerReset: 0
+  perfectRearm: 0
+  maxPower: 0
+  blockPower: 0
+  perfectPower: 0
+  replyWindow: 0
+  replyRange: 0
+  pursuitWindow: 0
+  liftWindow: 0
+  finishRange: 0
+  discThrust: 0
+  discGlint: 0
+  discCatch: 0
+  dropEarly: 0
+  dropLate: 0
+  dropBonus: 0

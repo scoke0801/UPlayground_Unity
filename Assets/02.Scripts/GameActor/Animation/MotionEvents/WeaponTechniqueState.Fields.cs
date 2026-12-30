@@ -183,6 +183,18 @@ namespace UPlayGround
             }
         }
 
+        private static void PlayLanding(GameObject prefab, Vector3 center, float radius)
+        {
+            if (!Manager.Services.TryGet<Manager.IParticleEffectService>(out var pool)) return;
+            var fx = pool.RentParticles(prefab, 6);
+            if (!fx) return;
+            fx.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            fx.transform.SetPositionAndRotation(center, Quaternion.identity);
+            fx.transform.localScale = prefab.transform.localScale * radius;
+            fx.Play(true);
+            pool.ReturnAfterPlayback(fx);
+        }
+
         private void CastField(WeaponTechniqueEvent source)
         {
             // 동료에게는 입력 루프가 없다. 플레이어의 중단된 예비 동작만 거절한다.

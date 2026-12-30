@@ -34,6 +34,8 @@ namespace UPlayGround.Data.Event
         public float returnSpeed, minTravel, maxTravel, protectedEnd;
         public string markerKey, burstKey;
         public GameObject fallingVisual;
+        [Tooltip("낙하 첫 판정에서 실제 범위 반경에 맞춰 재생할 효과 (반경 1m 기준)")]
+        public GameObject landingParticles;
         public string showerKey;
         public float fallHeight, visualScale;
         public bool kindle;
@@ -1728,6 +1730,8 @@ namespace UPlayGround
                     }
                     continue;
                 }
+                if (f.First != null && f.Source?.landingParticles)
+                    PlayLanding(f.Source.landingParticles, f.Center, f.Radius);
                 if (f.Source?.kindle == true && f.First != null)
                 {
                     Kindle(f.Center, f.Radius);

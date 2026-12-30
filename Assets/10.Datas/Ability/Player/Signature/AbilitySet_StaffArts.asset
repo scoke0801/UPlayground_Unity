@@ -11,9 +11,9 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
   m_Name: AbilitySet_StaffArts
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   tagTriggerMigrationVersion: 1
-  editorMemo:
+  editorMemo: 
   baseSet: {fileID: 11400000, guid: f868eb7d695a392469d3b72a3d6bf7be, type: 2}
   abilityOverrides: []
   playerSlots:
@@ -57,26 +57,62 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 8a02a198a4b844a5a94785968157631a, type: 2}
   overrideCharge: 1
   charge:
+    stance: {fileID: 11400000, guid: 5d198d66d03841acacc372e8286d5e06, type: 2}
     stageSounds:
-    - ""
+    - 
     - Contact_Pour
     - Contact_Pour
     - Contact_Ready
-    stance: {fileID: 11400000, guid: 5d198d66d03841acacc372e8286d5e06, type: 2}
-    stanceSeconds: 0.16
-    readySeconds: 0.7
-    consumeCells: 1
     lightHoldSeconds: 0.2
     lightFullSeconds: 0.7
+    consumeCells: 1
+    consumeShield: 0
+    consumeFervor: 0
+    damagePerBlade: 0
+    beatReward: 0
+    beatEarly: 0
+    beatLate: 0
+    beatDamage: 0
+    beatBreak: 0
+    finishPerStep: 0
+    finishCap: 0
     cellSeconds: 0.45
     swiftCellSeconds: 0.2
     fullHoldSeconds: 2.4
+    flashEarly: 0
+    flashLate: 0
+    flashDamage: 1
+    flashBreak: 1
+    armorAfter: 0
+    resistance: 0
+    riposteWindow: 0
+    riposteSafe: 0
+    riposteRange: 0
     stages:
     - {fileID: 11400000, guid: 4fd3f6faf11749c098698e5c1de97a37, type: 2}
     - {fileID: 11400000, guid: 6273a54f2fb9437f9786e3c34f00738d, type: 2}
     - {fileID: 11400000, guid: 4c2866f3083c4c7280f659f93f073e74, type: 2}
     - {fileID: 11400000, guid: 0ac44b64dbde4c219c8f926914192d9c, type: 2}
     stageThresholds: []
+    stanceSeconds: 0.16
+    readySeconds: 0.7
+    readyDamageMultiplier: 1
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
     interruptActions: 5
-    fullChargeVfxKey: playerFullChargeFX
-    fullChargeVfxSocket: 3
+    fullChargeVfxKey: 
+    chargeFocus: {fileID: 1918477310515474556, guid: 301e97077e6cc8243a08c94c612931a0, type: 3}
+    initialFocusScale: 0.43
+    fullChargeVfxSocket: 2
+    fullChargeVfxOffset: {x: 0, y: 0, z: 0}
+  overrideComboRoutes: 0
+  appendComboRoutes: 0
+  reserveJumpFinisher: 0
+  counterBladeEnergy: 0
+  bladeGlow: {r: 0, g: 0, b: 0, a: 0}
+  bladeGlowRange: 0
+  bladeGlowIntensity: 0
+  evadeBladeEnergy: 0
+  comboRoutes: []
+  overrideComboLinkWindow: 0
+  comboLinkWindow: 1

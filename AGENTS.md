@@ -66,7 +66,8 @@ Unity 6(6000.3.21f1) URP 싱글플레이 TPS 액션 게임이다. Animancer Pro 
 | 작업 | 문서 | 놓치기 쉬운 점 |
 |---|---|---|
 | 스토리 | [스토리 스킬](.claude/skills/uplayground-story-writing/SKILL.md), [플롯 지침](Assets/docs/guide/STORY_PLOT_AUTHORING_GUIDE.md) | 장면마다 플레이어의 행동과 발견 순서를 정함 |
-| 대사 | [한국어 대사](Assets/docs/guide/game_dialogue_natural_korean_guide.md) | 구어체. 보이는 것을 설명하거나 앵무새처럼 되묻지 않음 |
+| 대사 작성·개선 | [대화 작성 스킬](.claude/skills/uplayground-dialogue-writing/SKILL.md) · [한국어 대사](Assets/docs/guide/game_dialogue_natural_korean_guide.md) | 화면에서 읽는 텍스트로 완성. 상대의 앞말과 관계에 따라 반응을 구분 |
+| 대사 검수 | [대화 검수 스킬](.claude/skills/uplayground-dialogue-review/SKILL.md) | 실제 분기, 공유 대사, 주인공 교체, 재방문을 대조하고 이름을 가려 읽기 |
 | 퀘스트·아이템·제작·FlowGraph | [컨텐츠 저작](Assets/docs/guide/CONTENT_SYSTEM_AUTHORING_GUIDE.md) | ID·GUID 보존. 역순 진행과 저장/로드에서 막히지 않게 함 |
 | 월드 이벤트·대사 Bake | [계약](docs/dialogue-bake/CONTRACT.md), [절차](docs/dialogue-bake/PIPELINE.md) | 잠금과 수동 편집 보존. 배포는 사용자 검수 후 |
 

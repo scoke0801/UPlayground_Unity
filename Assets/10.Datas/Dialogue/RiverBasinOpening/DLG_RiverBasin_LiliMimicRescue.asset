@@ -21,6 +21,16 @@ MonoBehaviour:
   - {fileID: 11400003}
   - {fileID: 11400004}
   - {fileID: 11400005}
+  - {fileID: 94122500}
+  - {fileID: 94122501}
+  - {fileID: 94122502}
+  - {fileID: 94122503}
+  - {fileID: 94122504}
+  - {fileID: 94122505}
+  - {fileID: 94122506}
+  - {fileID: 94122507}
+  - {fileID: 94122508}
+  - {fileID: 94122509}
   silentParticipantSpeakerIds: []
 --- !u!114 &11400001
 MonoBehaviour:
@@ -38,7 +48,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "릴리"
-  dialogueText: "아직도 나무 냄새가 나요. …꺼내 줘서 고마워요."
+  dialogueText: "저 상자요. 이제 안 움직이겠죠?"
   portrait: {fileID: 0}
   typingSpeed: 0.04
   autoAdvanceDuration: 0
@@ -64,7 +74,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "Protagonist"
-  dialogueText: "조금 더 쉬어도 돼요. 걸을 수 있겠어요?"
+  dialogueText: "네, 이제 괜찮아요. 어디 다친 데는 없으세요?"
   portrait: {fileID: 0}
   typingSpeed: 0.04
   autoAdvanceDuration: 0
@@ -90,7 +100,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "릴리"
-  dialogueText: "걸을 만해요. 저, 릴리예요. 오늘은 혼자 가기 좀 겁나는데… 같이 가도 돼요?"
+  dialogueText: "다친 데는 없는데… 다리에 힘이 안 들어가요. 먼저 가지 마세요."
   portrait: {fileID: 0}
   typingSpeed: 0.04
   autoAdvanceDuration: 0
@@ -116,11 +126,11 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "Protagonist"
-  dialogueText: "좋아요, 릴리. 우리 같이 가요."
+  dialogueText: "기다릴 테니까 천천히 일어나세요."
   portrait: {fileID: 0}
   typingSpeed: 0.04
   autoAdvanceDuration: 0
-  nextNodeId: "end"
+  nextNodeId: ask_destination
   choices: []
   eventActions: []
   shotType: 4
@@ -150,7 +160,7 @@ MonoBehaviour:
   choices: []
   eventActions: []
   shotType: 0
-  editorPosition: {x: 1040, y: 0}
+  editorPosition: {x: 3640, y: 0}
 
 --- !u!114 &11400006
 MonoBehaviour:
@@ -171,3 +181,263 @@ MonoBehaviour:
   dropItems: []
   showInfoUI: 0
   showShakeEffect: 0
+--- !u!114 &94122500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: ask_destination
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: ask_destination
+  nodeType: 0
+  channel: 0
+  speakerId: "릴리"
+  dialogueText: "꺼내 주셔서 정말 감사해요. 저기, 혹시 어디까지 가세요?"
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: destination
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 1040, y: 0}
+--- !u!114 &94122501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: destination
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: destination
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "성채 마을이요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: ask_to_join
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 1300, y: 0}
+--- !u!114 &94122502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: ask_to_join
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: ask_to_join
+  nodeType: 0
+  channel: 0
+  speakerId: "릴리"
+  dialogueText: "저도 성채 마을로 가는 길이에요! 혹시 같이 가도 될까요?"
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: walk_together
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 1560, y: 0}
+--- !u!114 &94122503
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: walk_together
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: walk_together
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "같이 가요. 저도 길동무가 생기면 좋죠."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: relief
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 1820, y: 0}
+--- !u!114 &94122504
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: relief
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: relief
+  nodeType: 0
+  channel: 0
+  speakerId: "릴리"
+  dialogueText: "정말요? 감사합니다!"
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: introduce_self
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 2080, y: 0}
+--- !u!114 &94122505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: introduce_self
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: introduce_self
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "아, 저는 {ProtagonistName}(이)라고 해요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: introduce_lili
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 2340, y: 0}
+--- !u!114 &94122506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: introduce_lili
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: introduce_lili
+  nodeType: 0
+  channel: 0
+  speakerId: "릴리"
+  dialogueText: "저는 릴리예요. 잘 부탁드려요!"
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: ask_chest
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 2600, y: 0}
+--- !u!114 &94122507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: ask_chest
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: ask_chest
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "그런데 어쩌다가 저 안에 들어가셨어요?"
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: gold
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 2860, y: 0}
+--- !u!114 &94122508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: gold
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: gold
+  nodeType: 0
+  channel: 0
+  speakerId: "릴리"
+  dialogueText: "…안에 금화가 보였거든요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: gold_afterthought
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 3120, y: 0}
+--- !u!114 &94122509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: gold_afterthought
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: gold_afterthought
+  nodeType: 0
+  channel: 0
+  speakerId: "릴리"
+  dialogueText: "분명히 있었는데…"
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: end
+  choices: []
+  eventActions: []
+  shotType: 4
+  shotLookAtHeightOffset: -0.75
+  editorPosition: {x: 3380, y: 0}

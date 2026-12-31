@@ -361,11 +361,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uB8E8"
-  dialogueText: "\uC9D0 \uD55C \uC0C1\uC790\uAC00 \uB2E4\uB9AC \uC606 \uC5B8\uB355
-    \uC544\uB798\uB85C \uAD74\uB7EC\uAC14\uC5B4\uC694. \uC190\uC218\uB808\uB97C \uB450\uACE0
-    \uAC08 \uC218\uAC00 \uC5C6\uC5B4\uC11C\uC694. \uD589\uAE00\uB77C\uC774\uB354
-    \uC5C6\uC73C\uBA74 \uC81C \uB0A1\uC740 \uAC78 \uAC00\uC838\uAC00\uC694. \uB0B4\uB824\uAC00\uB294
-    \uAC74 \uAE08\uBC29\uC774\uC5D0\uC694. \uC880 \uBD10 \uC904\uB798\uC694?"
+  dialogueText: "상자가 다리 옆으로 굴러떨어졌어요. 수레를 두고 갈 수가 없어서… 좀 찾아 주실래요? 행글라이더가 없으면 제 걸 드릴게요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -446,11 +442,11 @@ MonoBehaviour:
   trueNextNodeId: 
   falseNextNodeId: 
   choices:
-  - choiceText: "\uCC3E\uC544\uBCFC\uAC8C\uC694."
+  - choiceText: "제가 내려가 볼게요."
     nextNodeId: accept
     displayCondition: {fileID: 0}
     isGreyedOut: 0
-  - choiceText: "\uC9C0\uAE08\uC740 \uC9C0\uB098\uAC08\uAC8C\uC694."
+  - choiceText: "미안해요. 갈 길이 바빠서요."
     nextNodeId: exit
     displayCondition: {fileID: 0}
     isGreyedOut: 0
@@ -577,10 +573,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uB8E8"
-  dialogueText: "\uBC27\uC904 \uBB36\uC740 \uB098\uBB34 \uC0C1\uC790\uC608\uC694.
-    \uC5B8\uB355 \uB05D\uC5D0\uC11C \uB0B4\uB824\uB2E4\uBCF4\uBA74 \uB2E8\uAD6C\uAC00
-    \uBCF4\uC77C \uAC70\uC608\uC694. \uB0A0\uAE30 \uC2EB\uC73C\uBA74 \uAC78\uC5B4
-    \uB0B4\uB824\uAC00\uB3C4 \uB3FC\uC694."
+  dialogueText: "밧줄로 묶은 나무 상자예요. 언덕 끝에서 보면 아래에 평평한 데가 있어요. 거기까지 걸어서 내려가셔도 돼요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -647,11 +640,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uB8E8"
-  dialogueText: "\uC544, \uAC70\uAE30 \uC788\uC5C8\uC5B4\uC694? \uB355\uBD84\uC5D0
-    \uC624\uB298 \uC548\uC5D0 \uAC74\uB108\uACA0\uB124\uC694. \uC774 \uC57D\uC740
-    \uCC59\uACA8 \uAC00\uC138\uC694. \uC544, \uBB3C\uAC00\uB85C \uB0B4\uB824\uAC00\uBA74
-    \uC624\uB798\uB41C \uB3CC\uAE30\uB465\uC774 \uD558\uB098 \uC788\uC5B4\uC694.
-    \uC2DC\uAC04 \uC788\uC73C\uBA74 \uB4E4\uB7EC \uBD10\uC694."
+  dialogueText: "거기 있었어요? 이젠 해 지기 전에 건너겠네요. 고마워요. 이 약은 길에서 쓰세요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -787,8 +776,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uB8E8"
-  dialogueText: "\uC544\uAE4C \uACE0\uB9C8\uC6E0\uC5B4\uC694. \uC11D\uAD50\uB97C
-    \uAC74\uB108\uBA74 \uC131\uCC44 \uC9C0\uBD95\uC774 \uBCF4\uC77C \uAC70\uC608\uC694."
+  dialogueText: "성채로 가세요? 석교만 건너면 지붕이 보여요. 물가에 있는 옛 돌기둥도 한번 보고 가세요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0

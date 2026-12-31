@@ -107,7 +107,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: 어부
-  dialogueText: "아까 서쪽 물가에서 그물을 털다가 돌추를 빠뜨렸어. 가까운 부표 너머야. 잠깐 헤엄쳐서 찾아다 줄래?"
+  dialogueText: "서쪽 물가에서 그물을 털다 돌추를 빠뜨렸어. 가까운 부표 바로 너머야. 헤엄 좀 칠 줄 알면 건져다 줄래?"
   typingSpeed: 0.04
   nextNodeId: choice
   choices: []
@@ -130,7 +130,7 @@ MonoBehaviour:
   nodeType: 1
   channel: 0
   choices:
-  - choiceText: "가까운 부표부터 찾아볼게요."
+  - choiceText: "제가 한번 잠수해 볼게요."
     nextNodeId: accept
     displayCondition: {fileID: 0}
     isGreyedOut: 0
@@ -178,7 +178,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: 어부
-  dialogueText: "섬까지 갈 건 없어. 물가에 가까운 부표 지나서 바로 아래를 봐. 숨이 차면 물 밖으로 나와 쉬고."
+  dialogueText: "섬까지 갈 것 없어. 물가에서 첫 번째 부표만 지나서 바닥을 봐. 숨차면 바로 올라오고."
   typingSpeed: 0.04
   nextNodeId: exit
   choices: []
@@ -201,7 +201,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: 어부
-  dialogueText: "그래, 이 돌이야. 덕분에 오늘도 그물을 던지겠네. 고마워."
+  dialogueText: "그래, 이 돌이야. 이게 없으니 그물이 자꾸 떠서 말이야. 고맙다. 오늘도 한 번 더 던져 보겠네."
   typingSpeed: 0.04
   nextNodeId: turn_in
   choices: []
@@ -245,7 +245,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: 어부
-  dialogueText: "그물추는 단단히 묶어 뒀어. 이제 웬만해선 안 빠질 거야."
+  dialogueText: "이젠 그물 털기 전에 꼭 매듭부터 확인해. 또 헤엄치게 할 순 없잖아."
   typingSpeed: 0.04
   nextNodeId: exit
   choices: []

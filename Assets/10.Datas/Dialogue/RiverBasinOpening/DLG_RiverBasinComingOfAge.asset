@@ -123,6 +123,10 @@ MonoBehaviour:
     illustration: {fileID: 21300000, guid: ae48334f90b94c7a9832417168d3ce15, type: 3}
   - protagonist: 13
     illustration: {fileID: 21300000, guid: 2026f328d20141158392931b63bfaeae, type: 3}
+  - protagonist: 14
+    illustration: {fileID: 21300000, guid: 2026f328d20141158392931b63bfaeae, type: 3}
+  - protagonist: 15
+    illustration: {fileID: 21300000, guid: ae48334f90b94c7a9832417168d3ce15, type: 3}
   _showProtagonist: 0
   _illustrations: []
   _fallbackIllustration: {fileID: 0}
@@ -149,7 +153,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId:
-  dialogueText: "\uC131\uC778\uC2DD\uC744 \uB9C8\uCCE4\uB2E4.\n\uC624\uB298\uC740 \uBAA8\uD5D8\uAC00\uAC00 \uB418\uB7EC \uB9C8\uC744\uC744 \uB098\uC11C\uB294 \uB0A0\uC774\uB2E4."
+  dialogueText: "성인식이 끝났다.\n이제 마을을 떠나 모험가가 될 차례다."
   portrait: {fileID: 0}
   typingSpeed: 0.035
   autoAdvanceDuration: 3.4

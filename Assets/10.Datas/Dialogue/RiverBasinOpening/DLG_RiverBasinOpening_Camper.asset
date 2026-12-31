@@ -247,9 +247,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uC190"
-  dialogueText: "\uC57D\uC8FC\uBA38\uB2C8\uAC00 \uD5D0\uB801\uD558\uB124. \uBD88
-    \uD53C\uC6B4 \uAE40\uC5D0 \uAC19\uC774 \uB2EC\uC774\uC790. \uC694 \uC55E \uD480\uC136\uC5D0\uC11C
-    \uC78E \uD558\uB098\uB9CC \uB530 \uC624\uB834."
+  dialogueText: "마침 불도 피웠는데 약 좀 달여 갈 테냐? 저기 풀섶에서 잎 한 장만 따 오렴."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -330,11 +328,11 @@ MonoBehaviour:
   trueNextNodeId: 
   falseNextNodeId: 
   choices:
-  - choiceText: "\uAC19\uC774 \uB2EC\uC77C\uAC8C\uC694."
+  - choiceText: "네, 저도 배워 볼래요."
     nextNodeId: accept
     displayCondition: {fileID: 0}
     isGreyedOut: 0
-  - choiceText: "\uC9C0\uAE08\uC740 \uAC00 \uBCFC\uAC8C\uC694."
+  - choiceText: "다음에 배울게요."
     nextNodeId: exit
     displayCondition: {fileID: 0}
     isGreyedOut: 0
@@ -459,9 +457,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uC190"
-  dialogueText: "\uC78E \uD55C \uC7A5\uC774\uBA74 \uB3FC. \uC624\uBA74\uC11C \uCC59\uAE34
-    \uC815\uC218\uAC00 \uC788\uC9C0? \uBD88 \uACC1\uC5D0\uC11C \uCC9C\uCC9C\uD788
-    \uB2EC\uC5EC \uBCF4\uB834."
+  dialogueText: "잎은 한 장이면 돼. 정수도 챙겼으면 이리 와서 불에 천천히 달여 보렴."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -528,8 +524,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uC190"
-  dialogueText: "\uD5A5\uC774 \uC81C\uB300\uB85C \uB0AC\uAD6C\uB098. \uB2E4\uC74C\uC5D4
-    \uAE38\uC5D0\uC11C \uBAA8\uC740 \uAC78\uB85C \uC9C1\uC811 \uB2EC\uC5EC \uBCF4\uB834."
+  dialogueText: "그래, 이 향이 나면 다 된 거란다. 다음엔 나도 한 병 얻어 쓰자꾸나."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0

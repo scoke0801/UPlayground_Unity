@@ -210,6 +210,25 @@ namespace UPlayGround.Dialogue.Tests
             Assert.AreEqual("화린은 지금 움직이고, 라온은 이 일을 기억한다.", result);
         }
 
+        [TestCase("청운", "청운이라고")]
+        [TestCase("묵화", "묵화라고")]
+        [TestCase("라온", "라온이라고")]
+        [TestCase("아린", "아린이라고")]
+        public void 자기소개는_현재_조작_인물과_별개로_주인공_이름의_받침을_따른다(string name, string expected)
+        {
+            Assert.AreEqual($"아, 저는 {expected} 해요.",
+                DialogueTextResolver.Resolve("아, 저는 {ProtagonistName}(이)라고 해요.", "릴리", name));
+        }
+
+        [Test]
+        public void 이름에_붙은_선택_조사만_바꾼다()
+        {
+            Assert.AreEqual("묵화라고, 청운이라고. 묵화와 청운 (이)",
+                DialogueTextResolver.Resolve(
+                    "{PlayerName}(이)라고, {ProtagonistName}(이)라고. {PlayerName}와 {ProtagonistName} (이)",
+                    "묵화", "청운"));
+        }
+
         [Test]
         public void 치환값이_없으면_예약_토큰을_삭제하지_않는다()
         {

@@ -1660490,11 +1660490,13 @@ MonoBehaviour:
   - actor: {fileID: 8609440305}
     character: 1
     requiredProtagonist: 13
+    additionalProtagonists: 0e000000
     completedFlag: 
     requiredFlag: 
   - actor: {fileID: 8609440308}
     character: 13
     requiredProtagonist: 1
+    additionalProtagonists: 0f000000
     completedFlag: 
     requiredFlag: 
 --- !u!114 &8609440303

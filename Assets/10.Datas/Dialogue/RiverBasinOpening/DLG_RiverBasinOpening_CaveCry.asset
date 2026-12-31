@@ -34,7 +34,7 @@ MonoBehaviour:
   nodeId: cave_cry
   nodeType: 0
   channel: 1
-  dialogueText: "누구 있어요? 저 여기 갇혔어요!"
+  dialogueText: "거기 누구 없어요? 여기 갇혔어요!"
   typingSpeed: 0.04
   autoAdvanceDuration: 3.2
   nextNodeId: end

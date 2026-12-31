@@ -16,7 +16,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uB3CC\uB2F4\uC744 \uC9C0\uB098 \uCCAB \uAD7D\uC774\uC57C. \uC14B\uC774 \uD55C\uAEBC\uBC88\uC5D0 \uBD99\uC73C\uBA74 \uB3CC\uB2F4 \uCABD\uC73C\uB85C \uBB3C\uB7EC\uB098."
+  dialogueText: "돌담을 지나면 첫 굽이가 나와. 셋이 한꺼번에 달려들면 돌담 쪽으로 물러나."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -226,7 +226,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uAE38\uB4DC\uC5D0\uC11C \uC5F0\uB77D \uC654\uC5B4. \uCCAB \uAD7D\uC774\uAC00 \uC870\uC6A9\uD574\uC9C0\uB2C8 \uC218\uB808\uAC00 \uB2E4\uC2DC \uB2E4\uB2CC\uB2E4. \uB355\uBD84\uC774\uC57C."
+  dialogueText: "아까 수레꾼이 나한테 고맙다고 하더라. 그래서 네가 해 준 거라고 얘기했지."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -523,6 +523,10 @@ MonoBehaviour:
   - {fileID: -531402441264630401}
   - {fileID: 84200114}
   - {fileID: 84200115}
+  - {fileID: 94122300}
+  - {fileID: 94122301}
+  - {fileID: 94122302}
+  - {fileID: 94122303}
   silentParticipantSpeakerIds: []
 --- !u!114 &11265194995979317
 MonoBehaviour:
@@ -583,11 +587,11 @@ MonoBehaviour:
   trueNextNodeId: 
   falseNextNodeId: 
   choices:
-  - choiceText: "\uC81C\uAC00 \uCCAB \uAD7D\uC774\uB85C \uAC00 \uBCFC\uAC8C\uC694."
+  - choiceText: "제가 한번 가 볼까요?"
     nextNodeId: accept_briefing
     displayCondition: {fileID: 0}
     isGreyedOut: 0
-  - choiceText: "\uCC44\uBE44\uD55C \uB4A4\uC5D0 \uC62C\uAC8C\uC694."
+  - choiceText: "준비 좀 하고 올게요."
     nextNodeId: decline_briefing
     displayCondition: {fileID: 0}
     isGreyedOut: 0
@@ -803,7 +807,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uC7A0\uAE50, \uAC70\uAE30 \uC11C. \uB3CC\uB2F4 \uB108\uBA38 \uCCAB \uAD7D\uC774\uC5D0 \uAD34\uBB3C \uC14B\uC774 \uBC84\uD2F0\uACE0 \uC788\uC5B4. \uC218\uB808\uB3C4 \uC9C0\uAE08 \uB2E4 \uB3CC\uB824\uBCF4\uB0B4\uB294 \uC911\uC774\uC57C."
+  dialogueText: "잠깐만. 너 혹시 성채 마을로 가니?"
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -813,7 +817,7 @@ MonoBehaviour:
   typingSpeed: 0.04
   autoAdvanceDuration: 0
   textPresentation: 0
-  nextNodeId: request
+  nextNodeId: why
   trueNextNodeId: 
   falseNextNodeId: 
   choices: []
@@ -883,7 +887,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uCCAB \uAD7D\uC774\uC758 \uAD34\uBB3C \uC14B\uC744 \uB124\uAC00 \uC7A1\uC558\uAD6C\uB098. \uCD0C\uC7A5\uB2D8\uC774 \uB9E1\uACA8 \uB454 \uCE7C\uD558\uACE0 \uC57D \uCC59\uACA8 \uAC00. \uC131\uCC44 \uB9C8\uC744 \uAE38\uB4DC\uC5D0\uB3C4 \uAE38\uC774 \uC5F4\uB838\uB2E4\uACE0 \uC804\uD574 \uC918."
+  dialogueText: "첫 굽이에 있던 괴물 셋을 벌써 잡았어? 여기, 촌장님이 맡기신 칼이랑 약이야. 성채 마을 길드에도 소식 좀 전해 줘."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -1015,7 +1019,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uC131\uCC44 \uB9C8\uC744\uC5D0 \uB4E4\uC5B4\uAC00\uBA74 \uAE38\uB4DC\uBD80\uD130 \uB4E4\uB7EC. \uD070\uAE38\uB85C \uB2E4\uC2DC \uC218\uB808\uB97C \uBCF4\uB0B4\uB3C4 \uB41C\uB2E4\uACE0 \uC804\uD574 \uC918."
+  dialogueText: "성채 마을에 가거든 길드에 전해 줘. 이제 첫 굽이로 수레를 보내도 된다고."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -1081,7 +1085,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uC7A0\uAE50. \uC9C0\uAE08 \uB3CC\uB2F4 \uBC16\uC740 \uC704\uD5D8\uD574. \uB9C8\uC744\uC744 \uB098\uAC08 \uAC70\uBA74 \uCD0C\uC7A5\uB2D8\uAED8 \uBA3C\uC800 \uB4E4\uB7EC."
+  dialogueText: "잠깐. 돌담 밖에 괴물이 나왔어. 나가기 전에 촌장님부터 뵙고 와."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -1231,7 +1235,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uCD0C\uC7A5\uB2D8\uC774 \uB9E1\uACA8 \uB454 \uCE7C\uC774\uB791 \uC57D\uC740 \uC5EC\uAE30 \uC788\uC5B4. \uB09C \uC774 \uC790\uB9AC\uB97C \uBE44\uC6B8 \uC218 \uC5C6\uB294\uB370, \uB124\uAC00 \uCCAB \uAD7D\uC774\uC758 \uC138 \uB9C8\uB9AC\uB97C \uB9E1\uC544 \uC904 \uC218 \uC788\uACA0\uC5B4?"
+  dialogueText: "나도 가 봐야 하는데, 여길 비울 수가 있어야지."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -1404,7 +1408,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uC88B\uC544. \uCE7C\uC774\uB791 \uC57D \uCC59\uACA8. \uC704\uD5D8\uD558\uBA74 \uB3CC\uB2F4 \uCABD\uC73C\uB85C \uBE60\uC838.\n\uB2E4 \uCC98\uB9AC\uD558\uBA74 \uC131\uCC44 \uB9C8\uC744 \uAE38\uB4DC\uC5D0 \uAE38\uC774 \uC5F4\uB838\uB2E4\uACE0 \uC54C\uB824 \uC918."
+  dialogueText: "네가? …하긴, 이제 너도 다 컸구나."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -1414,7 +1418,7 @@ MonoBehaviour:
   typingSpeed: 0.04
   autoAdvanceDuration: 0
   textPresentation: 0
-  nextNodeId: accept
+  nextNodeId: give_gear
   trueNextNodeId:
   falseNextNodeId:
   choices: []
@@ -1470,7 +1474,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uB9C8\uC744 \uACBD\uBE44\uBCD1"
-  dialogueText: "\uC54C\uC558\uC5B4. \uCC44\uBE44\uAC00 \uB418\uBA74 \uB2E4\uC2DC \uC640. \uADF8\uB54C\uAE4C\uC9C4 \uB0B4\uAC00 \uC5EC\uAE30\uC11C \uC0AC\uB78C\uB4E4 \uB9C9\uACE0 \uC788\uC744\uAC8C."
+  dialogueText: "그래. 서두를 거 없어. 준비되면 다시 와."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -1520,3 +1524,103 @@ MonoBehaviour:
   focusDelaySeconds: 0
   focusShotType: 0
   editorPosition: {x: 1690, y: 340}
+--- !u!114 &94122300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: why
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: why
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "네. 무슨 일 있어요?"
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: carts
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1100, y: -230}
+--- !u!114 &94122301
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: carts
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: carts
+  nodeType: 0
+  channel: 0
+  speakerId: "마을 경비병"
+  dialogueText: "아까 수레 두 대가 돌아왔어. 돌담 지나 첫 굽이에 괴물이 세 마리나 나왔다더라."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: request
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1375, y: -230}
+--- !u!114 &94122302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: give_gear
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: give_gear
+  nodeType: 0
+  channel: 0
+  speakerId: "마을 경비병"
+  dialogueText: "자, 받아. 촌장님이 너 주라고 맡기신 칼이랑 약이야."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: safety
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1100, y: 700}
+--- !u!114 &94122303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: safety
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: safety
+  nodeType: 0
+  channel: 0
+  speakerId: "마을 경비병"
+  dialogueText: "위험하면 돌담 쪽으로 빠져. 길이 열리면 성채 마을 길드에도 알려 주고."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: accept
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1375, y: 700}

@@ -8,6 +8,7 @@
 |---|---|
 | 콘텐츠 공통 | [콘텐츠 저작](../../Assets/docs/guide/CONTENT_SYSTEM_AUTHORING_GUIDE.md) · [설계 목록](../../Assets/docs/design/content/README.md) |
 | 스토리와 대사 | [스토리 스킬](../../.claude/skills/uplayground-story-writing/SKILL.md) · [플롯 지침](../../Assets/docs/guide/STORY_PLOT_AUTHORING_GUIDE.md) · [한국어 대사](../../Assets/docs/guide/game_dialogue_natural_korean_guide.md) · [세계관](../../Assets/docs/design/content/world-setting/WORLD_BIBLE.md) |
+| 대화와 선택지 | [대화 작성](../../.claude/skills/uplayground-dialogue-writing/SKILL.md) · [대화 검수와 그래프 조회](../../.claude/skills/uplayground-dialogue-review/SKILL.md) |
 
 ## RiverBasin4km (현행 본편)
 

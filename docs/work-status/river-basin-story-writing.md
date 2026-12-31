@@ -170,10 +170,10 @@ Unity `AssetDatabase`에서 새 대화 노드 11개와 퀘스트 목표 2개를 
 
 ## 성인식 오프닝과 우물가 친구
 
-- **구현 반영** 두 NPC 프리팹을 기존 우물가 위치에 배치했다. 저장된 서사 주인공이 라온이면 아린, 아린이면 라온을 표시한다. 상호작용 시 표시 이름과 대화 화자가 실제 친구와 일치한다. 두 대화는 퀘스트 조건과 발급 액션을 공유한다. [설계 정본](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-도입과-첫-의뢰) · [라온 대화](../../Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinOpening_Friend.asset) · [아린 대화](../../Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinOpening_Friend_Arin.asset)
+- **구현 반영** 두 NPC 프리팹을 기존 우물가 위치에 배치했다. 저장된 서사 주인공이 청운·라온이면 아린을, 묵화·아린이면 라온을 표시한다. 상호작용 시 표시 이름과 대화 화자가 실제 친구와 일치한다. 두 대화는 퀘스트 조건과 발급 액션을 공유한다. [설계 정본](../../Assets/docs/design/content/RIVER_BASIN_STORY_OPENING.md#시작의-마을-도입과-첫-의뢰) · [라온 대화](../../Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinOpening_Friend.asset) · [아린 대화](../../Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinOpening_Friend_Arin.asset)
 - **구현 반영** 로딩을 마치면 FlowGraph가 성인식 삽화를 재생한다. 사용자가 대사를 넘기거나 자동 진행으로 정상 종료하면 감상 여부를 저장한다. 연출 중 이탈한 경우 마을 재진입 시 다시 볼 수 있다. 기존 저장의 「떠날 채비」가 수락 전이면 첫 재진입에서 재생할 수 있고, 이미 수락했거나 완료했다면 재생하지 않는다. [FlowGraph](../../Assets/10.Datas/Flow/FLOW_RiverBasinComingOfAge.asset) · [연출 대화](../../Assets/10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinComingOfAge.asset)
 - **현행 성인식 삽화** Astra 아티스트가 Codex 내장 ImageGen으로 [라온](../../Assets/04.Images/UI/ComingOfAge_Raon.png)과 [아린](../../Assets/04.Images/UI/ComingOfAge_Arin.png) 두 버전을 수정했다. 왼쪽 주민 두 명의 자리를 돌담과 흙길로 채웠다. 소꿉친구는 팔짱을 끼고 눈웃음으로 축하하며, 앞쪽에서는 마을 어른이 붉은 매듭을 묶어 준다. 시작 주인공 정보가 없거나 대응 삽화가 없는 경우에는 [기본 그림](../../Assets/04.Images/UI/ComingOfAge.png)을 사용한다.
-- **재생 연결** 기존 대화 액션의 배경 목록이 저장된 서사 주인공을 기준으로 그림을 고른다. 라온으로 시작한 슬롯에서는 아린이, 아린으로 시작한 슬롯에서는 라온이 우물가 친구로 표시된다. 타이틀부터 재생했을 때의 친구 식별과 자막 가독성은 RB-OPEN-04에서 사용자 테스트 대기다.
+- **재생 연결** 성인식 삽화와 우물가 친구는 모두 저장된 서사 주인공을 기준으로 고른다. [도입부 검사](../../Assets/Tests/EditMode/Content/RiverBasinOpeningTests.cs)는 선택 가능한 주인공과 기존 라온·아린 저장의 등장 조건, 삽화, 첫 목표 연결을 확인한다.
 - **표정 수정 검증** 두 PNG를 Unity에 다시 임포트했다. 라온 시작 → 아린, 아린 시작 → 라온 연결과 두 Sprite의 기존 GUID·파일 ID를 확인했다. 두 시작 장면을 재생했을 때 웃는 표정이 자연스럽게 읽히는지는 사용자 테스트 대기다. 앞서 배경 선택을 구현했을 때는 기본 그림과 생명의 호수 오프닝 배경, 대화 삽화 프리팹 EditMode 9/9를 확인했다.
 - **말투 기준** 친구에게는 원래 쓰던 반말을 유지한다. 라온은 오늘 출발하는지 바로 묻고, 아린은 내일쯤 떠날 줄 알았다며 한 마디 더 붙인다. 둘 다 길을 조심하라고 당부하고, 긴 설명이나 격식 있는 작별 인사는 피한다. 외형 근거는 [라온 모델](../../Assets/Screenshots/Player_Raon.png), [아린 모델](weapon-signature/preview/Arin_Katana_DirectClip.png), [아린 삽화](weapon-ultimate-presentation/art-before-fresh-two/CutIn_Arin.png)다.
 - **Unity 확인** 정상 컴파일·도메인 리로드 이후 Console 오류 0건. 저장된 프리뷰 씬에서 두 NPC의 동일 좌표, 시작 캐릭터 교차 조건, 초기 비활성 상태, 모델·콜라이더·대화 화자·발급 액션을 읽어 확인했다. 오프닝 FlowGraph와 대화 그래프 재생 유효성, 컷에 연결된 1672×941 스프라이트도 확인했다. 저장 복원에서 활성 모델이 적용된 뒤 NPC 가시성을 다시 계산하도록 명단 알림 처리를 한 프레임 뒤로 옮겼다. FlowGraph 직렬화·대화 화자 EditMode 12/12, FlowGraph 수직 슬라이스 PlayMode 1/1 통과.
@@ -182,8 +182,8 @@ Unity `AssetDatabase`에서 새 대화 노드 11개와 퀘스트 목표 2개를 
 
 | 확인 | 실행과 기대 결과 |
 |---|---|
-| RB-OPEN-04 | 라온·아린으로 각각 시작한다. 로딩이 끝난 뒤 붉은 매듭과 성인식 자막이 보여야 한다. 왼쪽 우물가에는 라온 시작 시 아린, 아린 시작 시 라온 한 명이 팔짱을 끼고 웃는다. 한 슬롯은 자동으로 끝내고, 다른 슬롯은 다음 입력으로 넘긴다. 마을 복귀 직후 이동과 카메라 조작이 가능해야 한다. |
-| RB-OPEN-05 | 우물가에서 라온의 친구는 아린, 아린의 친구는 라온 한 명이어야 한다. 모델·상호작용 이름·대화 화자가 일치하고, 대화가 끝나면 「떠날 채비」가 생겨야 한다. 다른 슬롯에서는 가게를 먼저 찾아도 여행 물품을 받을 수 있어야 한다. |
+| RB-OPEN-04 | 청운·묵화로 각각 시작한다. 로딩 뒤 붉은 매듭과 성인식 자막이 뜨고 왼쪽에는 청운이면 아린, 묵화면 라온이 보여야 한다. 한 번은 자동 진행으로, 다른 한 번은 다음 입력으로 마친다. 마을에서 이동과 카메라 조작이 가능해야 한다. |
+| RB-OPEN-05 | 성인식 뒤 「떠날 채비」의 우물가에 삽화와 같은 친구 한 명이 나타나야 한다. 모델·상호작용 이름·대화 화자가 일치하고, 대화를 마치면 촌장으로 목표가 바뀌어야 한다. 기존 라온·아린 저장에서도 각각 아린·라온이 기다려야 한다. |
 | RB-OPEN-06 | 삽화를 끝낸 직후, 퀘스트를 받기 전에 저장 후 불러온다. 같은 친구를 만나야 하며 삽화가 반복되거나 입력이 잠기면 실패다. 기존 퀘스트 진행 중인 슬롯은 삽화 없이 저장 상태로 돌아와야 한다. |
 
 실패 시 `항목 ID / 통과·실패·미수행 / 캐릭터·슬롯 상태·입력 장치 / 실제 증상과 Console 또는 화면`을 기록한다.

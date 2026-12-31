@@ -15,8 +15,14 @@ namespace UPlayGround.Gameplay.Interaction
             public GameObject actor;
             public CharacterActorType character;
             public CharacterActorType requiredProtagonist;
+            [Tooltip("지정한 주인공 외에 이 인물을 만날 수 있는 주인공들. 주인공이 None이면 제한하지 않는다.")]
+            public CharacterActorType[] additionalProtagonists = Array.Empty<CharacterActorType>();
             public string completedFlag;
             public string requiredFlag;
+
+            public bool MatchesProtagonist(CharacterActorType protagonist) =>
+                requiredProtagonist == CharacterActorType.None || requiredProtagonist == protagonist
+                || (additionalProtagonists != null && Array.IndexOf(additionalProtagonists, protagonist) >= 0);
         }
 
         [SerializeField] private Participant[] _participants = Array.Empty<Participant>();
@@ -69,8 +75,7 @@ namespace UPlayGround.Gameplay.Interaction
             if (_party == null || _flags == null) return;
             foreach (var item in _participants)
             {
-                bool visible = (item.requiredProtagonist == CharacterActorType.None
-                    || item.requiredProtagonist == _party.StoryProtagonistType)
+                bool visible = item.MatchesProtagonist(_party.StoryProtagonistType)
                     && (string.IsNullOrEmpty(item.requiredFlag) || _flags.GetFlag(item.requiredFlag))
                     && item.character != _party.ActiveCharacterType
                     && (string.IsNullOrEmpty(item.completedFlag) || !_flags.GetFlag(item.completedFlag));

@@ -159,7 +159,16 @@ namespace UPlayGround.Dialogue
                 return source;
 
             if (!string.IsNullOrEmpty(value))
+            {
+                // 이름 바로 뒤에 (이)를 쓴 경우에만 받침에 맞춘다. 일반 문장의 괄호는 보존한다.
+                if (source.Contains("(이)"))
+                {
+                    char last = value[value.Length - 1];
+                    bool hasFinal = last >= '가' && last <= '힣' && (last - '가') % 28 != 0;
+                    source = source.Replace(token + "(이)", hasFinal ? value + "이" : value);
+                }
                 return source.Replace(token, value);
+            }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
             if (!warned)

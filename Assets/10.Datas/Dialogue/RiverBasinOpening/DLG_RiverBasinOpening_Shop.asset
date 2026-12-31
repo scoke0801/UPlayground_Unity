@@ -30,7 +30,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uCD0C\uC7A5"
-  dialogueText: "\uC654\uAD6C\uB098. \uC6B0\uBB3C\uAC00\uC5D0 \uB124 \uCE5C\uAD6C\uAC00 \uAE30\uB2E4\uB9AC\uACE0 \uC788\uB354\uB77C. \uBA3C\uC800 \uC5BC\uAD74 \uBCF4\uACE0 \uC624\uB108\uB77C. \uB098\uB294 \uC5EC\uAE30 \uC788\uC744 \uD14C\uB2C8."
+  dialogueText: "왔구나. 우물가에 네 친구가 기다리더라. 먼저 얼굴 보고 오너라. 난 여기 있으마."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -258,7 +258,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uCD0C\uC7A5"
-  dialogueText: "\uC5B4\uB9B4 \uB550 \uB124\uAC00 \uC800 \uB3CC\uB2F4 \uBC16\uC5D0\uB9CC \uB098\uAC00\uB3C4 \uB0B4\uAC00 \uB370\uB9AC\uB7EC \uAC14\uC9C0. \uC624\uB298\uC740 \uB0B4\uAC00 \uBC30\uC6C5\uC744 \uB2E4 \uD558\uB294\uAD6C\uB098."
+  dialogueText: "오늘은 웬일로 담을 안 넘고 문으로 나가려고 하느냐?"
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -334,6 +334,11 @@ MonoBehaviour:
   - {fileID: 3847587124242306068}
   - {fileID: -5538148866358016484}
   - {fileID: 84200113}
+  - {fileID: 94122200}
+  - {fileID: 94122201}
+  - {fileID: 94122202}
+  - {fileID: 94122203}
+  - {fileID: 94122204}
   silentParticipantSpeakerIds: []
 --- !u!114 &1107136329576251869
 MonoBehaviour:
@@ -351,7 +356,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uCD0C\uC7A5"
-  dialogueText: "\uBD81\uC11C\uCABD \uCD9C\uAD6C\uB2E4. \uACBD\uBE44\uAC00 \uAE38 \uC0AC\uC815\uC744 \uC798 \uC548\uB2E4. \uADF8 \uCE5C\uAD6C\uD55C\uD14C \uBA3C\uC800 \uB4E4\uB7EC\uB77C."
+  dialogueText: "밥은 먹었느냐? 북서쪽 문에 들르거든 경비한테 길 사정도 물어보거라."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -789,7 +794,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uCD0C\uC7A5"
-  dialogueText: "\uADF8\uB798. \uBD81\uC11C\uCABD \uCD9C\uAD6C \uACBD\uBE44\uD55C\uD14C \uCE7C\uD558\uACE0 \uC57D\uC744 \uB9E1\uACA8 \uB480\uB2E4. \uAE38 \uC0AC\uC815\uB3C4 \uADF8 \uCE5C\uAD6C\uD55C\uD14C \uC9C1\uC811 \uB4E3\uACE0 \uAC00\uAC70\uB77C."
+  dialogueText: "북서쪽 문을 지키는 경비한테 칼이랑 약을 맡겨 뒀다. 길 사정도 그 친구한테 물어보거라."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -799,7 +804,7 @@ MonoBehaviour:
   typingSpeed: 0.04
   autoAdvanceDuration: 0
   textPresentation: 0
-  nextNodeId: claim
+  nextNodeId: goodbye
   trueNextNodeId: 
   falseNextNodeId: 
   choices: []
@@ -868,8 +873,8 @@ MonoBehaviour:
   nodeId: departure_reply
   nodeType: 0
   channel: 0
-  speakerId: "\uB2F9\uC2E0"
-  dialogueText: "\uC798 \uB2E4\uB140\uC62C\uAC8C\uC694. \uB3CC\uC544\uC624\uBA74 \uC81C\uC77C \uBA3C\uC800 \uC778\uC0AC\uB4DC\uB9B4\uAC8C\uC694."
+  speakerId: Protagonist
+  dialogueText: "아직도 그걸 기억하세요?"
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -879,7 +884,7 @@ MonoBehaviour:
   typingSpeed: 0.04
   autoAdvanceDuration: 0
   textPresentation: 0
-  nextNodeId: take
+  nextNodeId: childhood
   trueNextNodeId:
   falseNextNodeId:
   choices: []
@@ -919,3 +924,128 @@ MonoBehaviour:
   focusDelaySeconds: 0
   focusShotType: 0
   editorPosition: {x: 1075, y: 185}
+--- !u!114 &94122200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: goodbye
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: goodbye
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "고맙습니다. 잘 다녀올게요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: meals
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1100, y: 420}
+--- !u!114 &94122201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: meals
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: meals
+  nodeType: 0
+  channel: 0
+  speakerId: "촌장"
+  dialogueText: "그래. …끼니 거르지 말고."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: claim
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1375, y: 420}
+--- !u!114 &94122202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: childhood
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: childhood
+  nodeType: 0
+  channel: 0
+  speakerId: "촌장"
+  dialogueText: "그럼. 밤마다 널 잡으러 다니느라 내가 잠을 얼마나 설쳤는데."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: grown_up
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1100, y: -210}
+--- !u!114 &94122203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: grown_up
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: grown_up
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "오늘은 안 붙잡으실 거잖아요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: let_go
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1375, y: -210}
+--- !u!114 &94122204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: let_go
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: let_go
+  nodeType: 0
+  channel: 0
+  speakerId: "촌장"
+  dialogueText: "그래. 오늘은 안 잡으마."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: take
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1650, y: -210}

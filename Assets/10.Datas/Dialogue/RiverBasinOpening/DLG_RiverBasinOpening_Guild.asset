@@ -206,9 +206,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uADF8\uB54C \uD070\uAE38\uC744 \uC5F4\uC5B4 \uC8FC\uC2E0 \uBD84\uC774\uC8E0?
-    \uC218\uB808\uAC00 \uC81C\uC2DC\uAC04\uC5D0 \uB4E4\uC5B4\uC640\uC11C \uD55C\uC228
-    \uB3CC\uB838\uC5B4\uC694."
+  dialogueText: "그때 큰길 열어 주신 분이죠? 수레가 제때 와서 한숨 돌렸어요. 장터랑 아래 들에서도 일손을 찾던데요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -415,9 +413,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uB3CC\uB2F4 \uB108\uBA38 \uCCAB \uAD7D\uC774 \uB9D0\uC500\uC774\uB77C\uBA74,
-    \uCC98\uB9AC\uD558\uACE0 \uB098\uC11C \uB3CC\uC544\uC640 \uC8FC\uC138\uC694.
-    \uADF8\uB54C \uC7A5\uD130\uC5D0 \uC54C\uB9B4\uAC8C\uC694."
+  dialogueText: "돌담 너머 첫 굽이에 아직도 괴물이 있다면서요? 지나갈 수 있게 되면 알려 주세요. 장터에서 수레를 보내려고 기다리고 있거든요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -484,10 +480,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uC624\uB2E4\uAC00 \uB3D9\uAD74 \uCABD\uC5D0\uC11C \uC0B4\uB824
-    \uB2EC\uB77C\uB294 \uC18C\uB9AC \uBABB \uB4E4\uC5C8\uC5B4\uC694? \uC544\uAE4C\uBD80\uD130
-    \uC2E0\uACBD\uC774 \uC4F0\uC5EC\uC11C\uC694. \uADF8\uCABD \uBA3C\uC800 \uBD10
-    \uC8FC\uBA74 \uC88B\uACA0\uC5B4\uC694."
+  dialogueText: "오는 길에 동굴 보셨어요? 안에서 누가 살려 달라고 했대요. 혹시 거기 좀 살펴봐 주실 수 있어요?"
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -620,8 +613,8 @@ MonoBehaviour:
   nodeId: report
   nodeType: 0
   channel: 0
-  speakerId: "\uB2F9\uC2E0"
-  dialogueText: "마을 경비가 전해 달랬어요. 첫 굽이에 있던 놈들은 다 잡았어요. 아, 오는 길에 릴리도 만났어요. 이제 같이 다녀요."
+  speakerId: Protagonist
+  dialogueText: "첫 굽이에 있던 괴물은 다 잡았어요. 경비 아저씨가 길드에 전해 달라고 하셔서요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -631,7 +624,7 @@ MonoBehaviour:
   typingSpeed: 0.04
   autoAdvanceDuration: 0
   textPresentation: 0
-  nextNodeId: received
+  nextNodeId: market
   trueNextNodeId: 
   falseNextNodeId: 
   choices: []
@@ -704,6 +697,11 @@ MonoBehaviour:
   - {fileID: -802108858507591042}
   - {fileID: 5219854115059434814}
   - {fileID: -2755288066097323370}
+  - {fileID: 94122600}
+  - {fileID: 94122601}
+  - {fileID: 94122602}
+  - {fileID: 94122603}
+  - {fileID: 94122604}
   silentParticipantSpeakerIds: []
 --- !u!114 &720903370959544122
 MonoBehaviour:
@@ -788,8 +786,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uB9C8\uC744 \uCABD\uC5D0\uC11C \uC624\uC168\uC5B4\uC694? \uD070\uAE38\uC740
-    \uC774\uC81C \uC9C0\uB098\uAC08 \uC218 \uC788\uB098\uC694?"
+  dialogueText: "혹시 큰길로 오셨어요? 그쪽으로 수레를 보내도 될까요?"
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -856,7 +853,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "그럼 두 분 이름으로 적어 둘게요. 이 신발은 필요한 분이 신어요. 장터에선 수레 지켜 줄 사람을 찾고, 아래 들 물길지기는 수위 잴 일손이 필요하대요."
+  dialogueText: "네, 두 분 다 적었어요. 다른 일도 찾으시면 의뢰판을 한번 보세요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -964,9 +961,7 @@ MonoBehaviour:
   nodeType: 0
   channel: 0
   speakerId: "\uAE38\uB4DC \uC811\uC218\uC6D0"
-  dialogueText: "\uD070\uAE38 \uC0AC\uC815\uC740 \uC2DC\uC791\uC758 \uB9C8\uC744
-    \uBD81\uC11C \uCD9C\uAD6C \uACBD\uBE44\uAC00 \uC81C\uC77C \uC798 \uC54C\uC544\uC694.
-    \uBA3C\uC800 \uADF8\uCABD\uC5D0 \uB4E4\uB7EC \uBCF4\uC138\uC694."
+  dialogueText: "큰길 사정은 시작의 마을 북서쪽 문을 지키는 경비가 잘 알아요. 그분한테 한번 물어보세요."
   portrait: {fileID: 0}
   expressionMode: 0
   expression: 0
@@ -1273,11 +1268,11 @@ MonoBehaviour:
   trueNextNodeId: 
   falseNextNodeId: 
   choices:
-  - choiceText: "\uD070\uAE38\uC740 \uC774\uC81C \uC9C0\uB098\uAC08 \uC218 \uC788\uC5B4\uC694."
+  - choiceText: "네. 이제 지나갈 수 있어요."
     nextNodeId: report
     displayCondition: {fileID: 0}
     isGreyedOut: 0
-  - choiceText: "\uB098\uC911\uC5D0 \uC774\uC57C\uAE30\uD55C\uB2E4"
+  - choiceText: "잠시만요. 다시 올게요."
     nextNodeId: bye
     displayCondition: {fileID: 0}
     isGreyedOut: 0
@@ -1318,3 +1313,128 @@ MonoBehaviour:
   focusDelaySeconds: 0
   focusShotType: 0
   editorPosition: {x: 550, y: 210}
+--- !u!114 &94122600
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: market
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: market
+  nodeType: 0
+  channel: 0
+  speakerId: "길드 접수원"
+  dialogueText: "아휴, 다행이다. 아침부터 장터에 짐이 한가득 쌓여 있었거든요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: register
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1100, y: -225}
+--- !u!114 &94122601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: register
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: register
+  nodeType: 0
+  channel: 0
+  speakerId: "길드 접수원"
+  dialogueText: "성함이 어떻게 되세요? 장부에 적어 두려고요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: both_names
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1375, y: -225}
+--- !u!114 &94122602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: both_names
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: both_names
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "{ProtagonistName}입니다. 제 이름 옆에 릴리도 적어 주세요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: me_too
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1650, y: -225}
+--- !u!114 &94122603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: me_too
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: me_too
+  nodeType: 0
+  channel: 0
+  speakerId: "릴리"
+  dialogueText: "저도요?"
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: both_walked
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 1925, y: -225}
+--- !u!114 &94122604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33dbbdb6f707d9846a5e61bf67613e4e, type: 3}
+  m_Name: both_walked
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Dialogue.DialogueNodeSO
+  nodeId: both_walked
+  nodeType: 0
+  channel: 0
+  speakerId: "Protagonist"
+  dialogueText: "그럼요. 여기까지 같이 왔잖아요."
+  portrait: {fileID: 0}
+  typingSpeed: 0.04
+  autoAdvanceDuration: 0
+  nextNodeId: received
+  choices: []
+  eventActions: []
+  shotType: 0
+  editorPosition: {x: 2200, y: -225}

@@ -26,6 +26,11 @@ for ($i=0; $i -lt $Plan.shots.Count; $i++) {
     if ($s.name -eq '_preroll') { continue }
     $id = $i.ToString('D3')
     $dir = "$Take/parts/$id"
+    if ($s.action -eq 'duel' -and (Test-Path "$dir/frames.txt")) {
+        $actual = [int](Get-Content "$dir/frames.txt" -Raw)
+        if ($actual -lt 1 -or $actual -gt $s.frames) { throw "Invalid fight length $actual" }
+        $s.frames = $actual
+    }
     if (!(Test-Path "$dir/video.mp4") -or !(Test-Path "$dir/mix.f32")) { $missing += $s.name; continue }
     $seconds = $s.frames / $fps
     $samples = [math]::Round($seconds*$rate)

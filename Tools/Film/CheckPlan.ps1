@@ -36,10 +36,50 @@ if ($p.width%2 -or $p.height%2 -or !$p.shots -or $p.shots -isnot [array] -or
 $names = @{}
 foreach ($s in $p.shots) {
     if ($s.name -eq '_preroll' -and ($names.Count -gt 0 -or $p.shots.Count -lt 2)) { throw 'Invalid preroll' }
-    Assert-FilmFields $s @('name','frames','settle','hideUI','teleport','from','to','look','endLook','fov','inputs','action','subject','orbit','choice','prerequisite','startMinute','endMinute','freeCamera','manual','party','section','clearRadius')
+    Assert-FilmFields $s @('name','frames','settle','hideUI','teleport','from','to','look','endLook','fov','inputs','action','subject','orbit','choice','prerequisite','startMinute','endMinute','freeCamera','manual','party','section','clearRadius','lead','skills','distance','flanks','requireSwap','arenaFlag','formation','partyLevel')
+    if ($null -ne $s.partyLevel) {
+        if ($s.action -ne 'duel') { throw 'Unexpected party level' }
+        Assert-FilmInteger $s.partyLevel 1 999 'party level'
+    }
+    if ($s.action -eq 'demo' -or ($s.action -eq 'duel' -and $s.arenaFlag)) {
+        if ($s.action -eq 'duel') {
+            if ($s.formation.Count -ne 1 -or !$s.partyLevel) { throw 'Expected one boss and a party level' }
+            if ($PlayerPath -and !$metadata.Contains("BeginArenaDuel`0")) { throw 'Rebuild Development Player for arena duel' }
+        }
+        if ($PlayerPath -and !$metadata.Contains("FilmArena`0")) { throw 'Rebuild Development Player for arena recording' }
+        if (!$s.arenaFlag -or $s.teleport -or $s.formation -isnot [array] -or $s.formation.Count -notin (1..8)) {
+            throw "Invalid arena setup: $($s.name)"
+        }
+        foreach ($point in $s.formation) {
+            if ($point -isnot [array] -or $point.Count -ne 2) { throw 'Expected lateral and forward distances' }
+            foreach ($v in $point) {
+                if ($v -isnot [ValueType] -or $v -is [bool] -or [math]::Abs([double]$v) -gt 15) { throw 'Invalid formation offset' }
+            }
+            if ($point[1] -lt 1) { throw 'Spawn behind player' }
+        }
+    } elseif ($s.arenaFlag -or $s.formation) { throw 'Arena requires demo or duel' }
+    if ($s.flanks -and ($s.flanks -isnot [bool] -or $s.action -ne 'auto')) { throw 'Invalid extra opponents' }
+    if ($s.requireSwap -and ($s.requireSwap -isnot [bool] -or $s.action -ne 'auto')) { throw 'Swap needs party combat' }
+    $lead = $p.character
+    if ($null -ne $s.lead) {
+        if ($s.lead -cnotmatch '^[A-Za-z][A-Za-z0-9_]*$' -or $p.party) { throw 'Invalid shot lead' }
+        $lead = $s.lead
+    }
+    if ($PlayerPath -and ($s.lead -or $s.action -in 'demo','duel','link') -and
+        !$metadata.Contains("SetFilmSkills`0")) { throw 'Rebuild Development Player for devlog recording' }
+    if ($null -ne $s.skills) {
+        if ($s.action -cne 'demo' -or $s.skills -isnot [array] -or $s.skills.Count -lt 1 -or
+            $s.skills.Count -gt 4 -or @($s.skills | Sort-Object -Unique).Count -ne $s.skills.Count) { throw 'Invalid film skills' }
+        foreach ($id in $s.skills) {
+            if ($id -cnotmatch '^Player\.[A-Za-z0-9_.]+$') { throw 'Invalid ability ID' }
+        }
+    }
+    if ($null -ne $s.distance -and ($s.action -notin 'link','duel' -or $s.distance -lt 1 -or $s.distance -gt 20)) { throw 'Invalid target distance' }
+    if ($s.action -eq 'link' -and !$s.party -and !$p.party) { throw 'Missing link partner' }
+    if ($s.action -eq 'duel' -and ($s.clearRadius -or !($s.teleport -or $s.arenaFlag) -or $s.party.Count -ne 4)) { throw 'Invalid duel area or party' }
     if ($s.section -and $s.section -notmatch '^[a-z0-9_-]{1,64}$') { throw 'Invalid section' }
     if ($null -ne $s.party -and ($s.party -isnot [array] -or $s.party.Count -lt 2 -or $s.party.Count -gt 4 -or
-        $s.party[0] -cne $p.character -or
+        $s.party[0] -cne $lead -or
         @($s.party | Sort-Object -Unique).Count -ne $s.party.Count)) { throw 'Invalid shot party' }
     foreach ($key in 'freeCamera','manual') {
         if ($null -ne $s.$key -and $s.$key -isnot [bool]) { throw "Invalid $key" }
@@ -49,7 +89,8 @@ foreach ($s in $p.shots) {
     if ($s.manual -and (!$s.freeCamera -or $s.action -or $s.to -or $s.endLook -or $s.orbit)) { throw 'Invalid manual camera' }
     if ($null -ne $s.orbit -and (!$s.from -or $s.to -or $s.endLook -or [math]::Abs($s.orbit) -ne 360)) { throw 'Invalid orbit' }
     if ($null -ne $s.action) {
-        if ($s.action -cnotin 'guild','roam','intro','menu','hud','auto','ultimate','ragdoll','motion','sky') { throw 'Unknown action' }
+        if ($s.action -cnotin 'guild','roam','intro','menu','hud','auto','ultimate','ragdoll','motion','sky','demo','link','duel','portrait') { throw 'Unknown action' }
+        if ($s.action -eq 'portrait' -and (!$s.lead -or !$s.from -or !$s.look)) { throw 'Missing portrait setup' }
         if ($s.action -eq 'sky') {
             if ($PlayerPath -and !$metadata.Contains("FilmSky`0")) { throw 'Sky support missing. Rebuild in Build Manager.' }
             if ($s.subject -cnotin 'day','snow','storm' -or !$s.from -or !$s.hideUI -or $s.frames -lt $p.fps*4) { throw 'Invalid sky scene' }
@@ -57,7 +98,7 @@ foreach ($s in $p.shots) {
             Assert-FilmInteger $s.endMinute $s.startMinute ($s.startMinute+1440) 'endMinute'
             if ($s.subject -eq 'day' -and $s.startMinute -eq $s.endMinute) { throw 'Static day cycle' }
         }
-        if ($s.action -ne 'hud' -and !$s.subject) { throw 'Missing subject' }
+        if ($s.action -notin 'hud','portrait' -and !$s.subject) { throw 'Missing subject' }
         if ($s.action -eq 'guild' -and (!$s.choice -or !$s.prerequisite)) { throw 'Missing quest setup' }
         if ($s.action -eq 'roam' -and !$s.from) { throw 'Missing tracking offset' }
         if ($s.action -in 'auto','ultimate' -and !$p.party -and !$s.party) { throw 'Missing battle party' }

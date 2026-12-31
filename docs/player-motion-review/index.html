@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>단홍의 창 · 동작 비교</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1216;color:#f3f7fc;font:15px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(1536px,95%);margin:36px auto 24px}
+header,.bar,.controls,nav,footer,.group{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.bar,.controls,footer{justify-content:space-between}
+header{margin:0 0 23px}
+h1,h2,p,figure{margin:0}
+h1{font-size:clamp(22px,2.5vw,32px);letter-spacing:-1.3px}
+h2{font-size:20px}
+small{color:#8fefca;letter-spacing:2px;font-size:11px;font-weight:bold}
+a{color:#bccee0;text-decoration:none;font-size:13px}
+a:hover{color:white;text-decoration:underline}
+button,nav a{cursor:pointer;color:#dde6ed;background:#22292f;border:1px solid #333e46;font:inherit;font-weight:600;font-size:14px;border-radius:7px;padding:8px 14px}
+button:hover,nav a:hover{background:#303a44;text-decoration:none}
+button[aria-pressed=true],nav a[aria-current=page]{background:#203f38;color:#93f6cf;border-color:#437562}
+:focus-visible{outline:2px solid #ffc785;outline-offset:3px}
+nav{gap:7px;margin-bottom:18px}
+nav .group + .group{margin-left:10px}
+nav .group strong{margin-right:5px;font-size:14px;color:#bccee0}
+nav span{font-size:12px;opacity:.75;margin-right:9px}
+section{background:#181e23;border:1px solid #30373d;border-radius:14px;overflow:hidden}
+.bar{padding:17px 20px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#07090a}
+figure{position:relative}
+video{aspect-ratio:16/9;display:block;width:100%;cursor:pointer}
+figcaption{position:absolute;top:10px;left:12px;padding:4px 10px;border-radius:5px;background:#0b1116d9;font-size:13px;font-weight:bold;pointer-events:none}
+figure+figure figcaption{background:#94f3cf;color:#143229}
+.panel{padding:15px 20px 20px}
+.timeline{position:relative;margin:14px 8px 7px}
+.timeline i{position:absolute;top:-6px;width:7px;height:7px;background:#ffbe78;transform:translateX(-50%) rotate(45deg);pointer-events:none}
+input{display:block;position:relative;left:-8px;margin:0;width:calc(100% + 16px);height:28px;accent-color:#91efca;cursor:pointer}
+output{font:14px ui-monospace,monospace;color:#deebe8;white-space:nowrap}
+#play{background:#95f4d1;color:#12302c;border-color:transparent;min-width:86px}
+#play:hover{background:#c1ffe8}
+.group{gap:6px}
+.guide{color:#dbe4eb;padding:18px 20px;border-top:1px solid #30373d;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.guide button{font-size:13px;color:#ffcc94}
+footer{font-size:12px;color:#9dafbf;margin-top:15px}
+#error{background:#542e26;padding:15px;color:#ffe0bd}
+@media(max-width:850px){main{margin-top:16px}.pair{grid-template-columns:1fr}.controls{gap:12px}.panel,.guide,.bar{padding:12px}button,nav a{padding:7px 9px}.bar a{font-size:12px}header{margin-bottom:14px}}
+</style>
+<main>
+  <header>
+    <div><small>UPLAYGROUND　/　MOTION REVIEW</small><h1>단홍의 창 · 동작 비교</h1></div>
+    <a id="original">기존 검토실에서 보기 ↗</a>
+  </header>
+  <nav aria-label="기술 선택"></nav>
+  <section>
+    <div class="bar">
+      <h2></h2>
+      <div class="group">
+        <a id="download" download>수정본 MP4 저장 ↓</a>
+        <a id="sideDownload" download hidden>칼집 쪽 MP4 저장 ↓</a>
+      </div>
+    </div>
+    <div class="pair">
+      <figure><video playsinline muted preload="auto" aria-label="수정 전"></video><figcaption id="firstCaption">수정 전</figcaption></figure>
+      <figure><video playsinline muted preload="auto" aria-label="수정 후"></video><figcaption id="caption">수정 후</figcaption></figure>
+    </div>
+    <p id="error" hidden>영상을 열지 못했습니다. 아래의 MP4 파일과 기존 검토실의 영상 경로를 확인하세요.</p>
+    <div class="panel">
+      <div class="bar" style="padding:0"><output id="frame"></output><span id="legend" style="color:#ffcc94;font-size:12px"></span></div>
+      <div class="timeline"><div id="marks"></div><input id="seek" type="range" min="0" value="0" aria-label="프레임 선택"></div>
+      <div class="controls">
+        <div class="group">
+          <button id="play">재생</button><button id="reset">처음</button>
+          <button id="back" aria-label="이전 프레임">−1 F</button><button id="next" aria-label="다음 프레임">+1 F</button>
+        </div>
+        <div class="group">
+          <button data-speed="0.25">0.25×</button><button data-speed="0.5">0.5×</button><button data-speed="1">1×</button>
+          <button id="loop" aria-pressed="true">반복</button>
+        </div>
+      </div>
+    </div>
+    <div class="guide">
+      <button id="focus"></button>
+      <button id="recover" hidden>39 F 회수</button>
+      <button id="sheathe" hidden>47 F 납도</button>
+      <button id="drawSword" hidden>50 F 발도</button>
+      <button id="stance" hidden>59 F 창끝 보기</button>
+      <button id="angle" hidden aria-pressed="false">양손이 보이는 각도</button>
+      <p id="tip"></p>
+    </div>
+  </section>
+  <footer><span>Unity 격리 플레이 · 훈련용 허수아비 · 30 fps · 무음 · 두 영상 모두 12F에 동작 시작</span><span>Space　재생 / 정지　　 ← →　한 프레임씩</span></footer>
+</main>
+<script>
+const danhong = [
+  [5,'낙성창',84,42,[41,48,52,56],'착지 직후 두 발이 지면을 딛는 모습과 59 F에 창끝이 향하는 곳을 비교하세요.'],
+  [7,'파천',223,33,[38,141,148,155,166],'첫 찌르기 직전 양손과 창자루가 만나는 위치를 보세요. 다른 각도는 같은 동작을 다시 촬영했습니다.']
+]
+const cheongun = [
+  [5,'음양참',93,35,[21,28,33,52],'39 F에서 검광이 사라지는 시점과 47 F에서 무릎과 발끝이 향하는 방향을 확인하세요.']
+]
+const groups = [
+  ['Danhong','단홍','창',danhong],
+  ['Cheongun','청운','카타나',cheongun]
+]
+const $ = id => document.getElementById(id)
+const [before,after] = document.querySelectorAll('video')
+const videos = [before,after], nav = document.querySelector('nav')
+const source = '../전달용/player-motion-review/'
+let current,rate=0.5,playing=false,loop=true,version=0
+const frame = () => Math.min(current[2]-1,Math.floor(after.currentTime*30))
+function draw(f){
+  $('seek').value=f
+  $('frame').textContent=f+' / '+(current[2]-1)+' F　'+(f/30).toFixed(2)+' s'
+}
+function pause(){
+  playing=false
+  videos.forEach(v=>v.pause())
+  $('play').textContent='재생'
+}
+function jump(f){
+  pause()
+  f=Math.max(0,Math.min(current[2]-1,f))
+  videos.forEach(v=>v.currentTime=(f+.1)/30)
+  draw(f)
+}
+function play(){
+  if(playing) return pause()
+  if(frame()>=current[2]-1) jump(0)
+  const token=version
+  before.currentTime=after.currentTime
+  playing=true
+  $('play').textContent='정지'
+  Promise.all(videos.map(v=>v.play())).catch(e=>{
+    if(token!==version||e.name==='AbortError')return
+    pause()
+    $('error').hidden=false
+  })
+}
+function update(){
+  if(playing){
+    if(Math.abs(before.currentTime-after.currentTime)>.04 && !before.seeking) before.currentTime=after.currentTime
+    draw(frame())
+  }
+  requestAnimationFrame(update)
+}
+after.onended=()=>{if(playing){pause();if(loop){jump(0);play()}}}
+function speed(r){
+  rate=r
+  videos.forEach(v=>v.defaultPlaybackRate=v.playbackRate=r)
+  document.querySelectorAll('[data-speed]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.speed===r))
+}
+function choose(){
+  pause()
+  version++
+  const [actor,name,weapon,moves]=groups.find(([key,,,list])=>list.some(m=>location.hash==='#'+key+'-'+m[0]))||groups[0]
+  current=moves.find(m=>location.hash==='#'+actor+'-'+m[0])||moves[0]
+  const [n,title,count,focus,hits,tip]=current
+  const id=actor+'-'+n
+  const twoAngles=id==='Cheongun-5'
+  for(const a of nav.querySelectorAll('a')) a.setAttribute('aria-current',a.hash==='#'+id?'page':'false')
+  document.title=document.querySelector('h1').textContent=name+'의 '+weapon+' · 동작 비교'
+  document.querySelector('h2').textContent=name+' · '+title
+  $('stance').hidden=id!=='Danhong-5'
+  $('recover').hidden=$('sheathe').hidden=$('drawSword').hidden=!twoAngles
+  $('angle').hidden=id!=='Danhong-7'
+  $('angle').setAttribute('aria-pressed','false')
+  $('firstCaption').textContent=before.ariaLabel=twoAngles?'기본 시점':'수정 전'
+  $('caption').textContent=after.ariaLabel=twoAngles?'칼집 쪽 시점':'수정 후'
+  $('legend').textContent=id==='Danhong-5'?'◆　허수아비 체력 감소 · 수정 후':'◆　공격 판정 시작 · 수정 후'
+  $('original').hidden=twoAngles
+  if(twoAngles) $('original').removeAttribute('href')
+  else $('original').href=source+'index.html#'+id
+  $('download').textContent=twoAngles?'기본 MP4 저장 ↓':'수정본 MP4 저장 ↓'
+  $('download').href='media/'+id+'.mp4'
+  $('download').download=name+'_'+title+'.mp4'
+  $('sideDownload').hidden=!twoAngles
+  $('error').hidden=true
+  if(twoAngles){
+    $('legend').textContent='◆　공격 판정 시작'
+    $('sideDownload').href='media/'+id+'-side.mp4'
+    $('sideDownload').download=name+'_'+title+'_칼집쪽.mp4'
+    before.src=$('download').href
+    after.src=$('sideDownload').href
+  }else{
+    $('sideDownload').removeAttribute('href')
+    before.src=source+'media/'+id+'.mp4'
+    after.src=$('download').href
+  }
+  $('tip').textContent=tip
+  $('focus').textContent=focus+(twoAngles?' F 검광':' F에서 보기')
+  $('seek').max=count-1
+  $('marks').replaceChildren()
+  for(const hit of hits){
+    const mark=document.createElement('i')
+    mark.style.left=(100*hit/(count-1))+'%'
+    $('marks').append(mark)
+  }
+  speed(rate)
+  jump(focus)
+}
+for(const [actor,name,,moves] of groups){
+  const group=document.createElement('div')
+  group.className='group'
+  group.innerHTML='<strong>'+name+'</strong>'
+  for(const [n,title] of moves){
+    const a=document.createElement('a')
+    a.href='#'+actor+'-'+n
+    a.innerHTML='<span>'+(actor==='Danhong'&&n===7?'궁극기':'0'+n)+'</span>'+title
+    group.append(a)
+  }
+  nav.append(group)
+}
+$('stance').onclick=()=>jump(59)
+$('recover').onclick=()=>jump(39)
+$('sheathe').onclick=()=>jump(47)
+$('drawSword').onclick=()=>jump(50)
+$('angle').onclick=()=>{
+  const side=$('angle').getAttribute('aria-pressed')!=='true'
+  const f=frame()
+  pause()
+  version++
+  $('angle').setAttribute('aria-pressed',side)
+  $('caption').textContent=side?'수정 후 · 다른 각도':'수정 후'
+  $('download').href='media/Danhong-7'+(side?'-side':'')+'.mp4'
+  $('download').download=side?'단홍_파천_다른각도.mp4':'단홍_파천.mp4'
+  $('error').hidden=true
+  after.src=$('download').href
+  speed(rate)
+  jump(f)
+}
+for(const v of videos){v.onclick=play;v.onerror=()=>{pause();$('error').hidden=false}}
+$('seek').oninput=e=>jump(+e.target.value)
+$('back').onclick=()=>jump(frame()-1)
+$('next').onclick=()=>jump(frame()+1)
+$('reset').onclick=()=>jump(0)
+$('focus').onclick=()=>jump(current[3])
+$('play').onclick=play
+$('loop').onclick=()=>{$('loop').setAttribute('aria-pressed',loop=!loop)}
+document.querySelectorAll('[data-speed]').forEach(b=>b.onclick=()=>speed(+b.dataset.speed))
+window.onkeydown=e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(frame()+(e.key==='ArrowLeft'?-1:1))}
+  if(e.code==='Space' && e.target.tagName!=='BUTTON'){e.preventDefault();play()}
+}
+window.onhashchange=choose
+choose()
+update()
+</script>
+</html>

@@ -4,6 +4,30 @@ Unity 6 기반 싱글플레이 TPS 액션 게임 개인 개발 프로젝트입�
 
 > 개발 중인 프로젝트이며, 기능과 콘텐츠는 계속 바뀝니다.
 
+![동료와 함께 골렘을 상대하는 파티 전투](docs/images/readme/party-battle.jpg)
+
+<br>
+
+## 📷 인게임 화면
+
+### 무기별 전투
+
+| 카타나 | 대검 |
+|:---:|:---:|
+| ![카타나 전투](docs/images/readme/weapon-katana.jpg) | ![대검 전투](docs/images/readme/weapon-greatsword.jpg) |
+| **검과 방패** | **쌍검** |
+| ![검과 방패 전투](docs/images/readme/weapon-sword-shield.jpg) | ![쌍검 전투](docs/images/readme/weapon-dual-blades.jpg) |
+| **양날도끼** | **창** |
+| ![양날도끼 전투](docs/images/readme/weapon-double-axe.jpg) | ![창 전투](docs/images/readme/weapon-spear.jpg) |
+| **활** | **지팡이** |
+| ![활 전투](docs/images/readme/weapon-bow.jpg) | ![지팡이 전투](docs/images/readme/weapon-staff.jpg) |
+
+### 마을
+
+| 전경 | 기와집 |
+|:---:|:---:|
+| ![시작 마을 전경](docs/images/readme/village.jpg) | ![마을의 기와집](docs/images/readme/village-hanok.jpg) |
+
 <br>
 
 ## 📌 프로젝트 개요

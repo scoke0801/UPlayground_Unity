@@ -1329,6 +1329,7 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff.meta
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/
 /Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/Bom_Art_*.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign.meta
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/
 /Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/*
@@ -1435,12 +1436,34 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/Effects/Signature/WeaponCues/*.asset*
 !/Assets/03.Prefabs/Effects/Signature/WeaponCues/*.mat*
 
+# 지팡이 꽃술·낙하·장판과 파동탄에 쓰는 효과
+!/Assets/03.Prefabs/Effects/Signature/StaffBloom.meta
+!/Assets/03.Prefabs/Effects/Signature/StaffBloom/
+!/Assets/03.Prefabs/Effects/Signature/StaffBloom/*.prefab*
+!/Assets/03.Prefabs/Effects/Signature/StaffBloom/*.mat*
+!/Assets/03.Prefabs/Effects/Signature/StaffBloom/*.png*
+!/Assets/03.Prefabs/Effects/Signature/StaffBloom/*.asset*
+
 # 미궁탑 조작 동작
 !/Assets/07.Animations/Player/
 /Assets/07.Animations/Player/*
+!/Assets/07.Animations/Player/UltimateRedesign.meta
+!/Assets/07.Animations/Player/UltimateRedesign/
+/Assets/07.Animations/Player/UltimateRedesign/*
+!/Assets/07.Animations/Player/UltimateRedesign/Bom_CircleImpulse.anim*
+!/Assets/07.Animations/Player/UltimateRedesign/Danhong_Star.anim*
 !/Assets/07.Animations/Player/Cloudspire.meta
 !/Assets/07.Animations/Player/Cloudspire/
 !/Assets/07.Animations/Player/Cloudspire/**
+
+# 카타나 기술의 접지와 이동을 조정한 파생 클립
+!/Assets/07.Animations/Player/Signature.meta
+!/Assets/07.Animations/Player/Signature/
+/Assets/07.Animations/Player/Signature/*
+!/Assets/07.Animations/Player/Signature/Katana.meta
+!/Assets/07.Animations/Player/Signature/Katana/
+/Assets/07.Animations/Player/Signature/Katana/*
+!/Assets/07.Animations/Player/Signature/Katana/Katana_*_Footwork.anim*
 
 # P09 기본 톤 프로파일과 실제 참조하는 얼굴·피부·홍채·헤어 재질 및 텍스처
 !/Assets/10.Datas/Actor/P09Silk.meta
@@ -1682,6 +1705,9 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/Bom_Relaxed_Idle.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_Idle.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_PlayerMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_WeaponMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Danhong_Ultimate.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Danhong_Star.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_Unarmed.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Eunseol_Idle.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Eunseol_PlayerMotions.asset*
@@ -1711,12 +1737,91 @@ Assets/03.Prefabs/UI/Scene/Codex/*
 /Assets/08.Models/Characters/Runtime/*
 !/Assets/08.Models/Characters/Runtime/Player/
 /Assets/08.Models/Characters/Runtime/Player/*
+# 출전 얼굴 18차 재질과 메타만 포함한다.
+!/Assets/08.Models/Characters/Runtime/Player/*/
+/Assets/08.Models/Characters/Runtime/Player/*/*
+!/Assets/08.Models/Characters/Runtime/Player/*/Refine/
+/Assets/08.Models/Characters/Runtime/Player/*/Refine/*
+!/Assets/08.Models/Characters/Runtime/Player/*/Refine/*_Face18.mat*
 !/Assets/08.Models/Characters/Runtime/Player/Woryeong/
 /Assets/08.Models/Characters/Runtime/Player/Woryeong/*
 !/Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong_WornHands.asset*
 !/Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong_UpperHands.asset*
 !/Assets/08.Models/Characters/Runtime/Player/Woryeong/Woryeong_Pants.asset*
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/
+/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/*
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Light16.meta
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Light16/
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Light16/**
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Jaw17.meta
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Jaw17/
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Jaw17/**
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Skin18.meta
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Skin18/
+!/Assets/08.Models/Characters/Runtime/Player/Woryeong/Refine/Skin18/**
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Woryeong_Unarmed.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_Idle.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_PlayerMotions.asset*
 !/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_Unarmed.asset*
+
+# 라온 비전투 대기와 이동
+!/Assets/07.Animations/Player/Raon/
+/Assets/07.Animations/Player/Raon/*
+!/Assets/07.Animations/Player/Raon/Raon_Idle.anim*
+!/Assets/07.Animations/Player/Raon/Raon_Walk.anim*
+!/Assets/07.Animations/Player/Raon/Raon_Run.anim*
+!/Assets/07.Animations/Player/Raon/Raon_Sprint.anim*
+
+# Tripo 플레이어의 체형별 대기와 이동
+!/Assets/07.Animations/Player/Tripo.meta
+!/Assets/07.Animations/Player/Tripo/
+/Assets/07.Animations/Player/Tripo/*
+!/Assets/07.Animations/Player/Tripo/*_Idle.anim*
+!/Assets/07.Animations/Player/Tripo/Tripo_Walk*.anim*
+# 손가락 부착 위치가 다른 이동 클립과 모션 세트
+!/Assets/07.Animations/Player/Tripo/*_Walk.anim*
+!/Assets/07.Animations/Player/Tripo/*_Run.anim*
+!/Assets/07.Animations/Player/Tripo/*_Sprint.anim*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Cheongun_Walk.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Cheongun_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Cheongun_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Mukhwa_Walk.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Mukhwa_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Mukhwa_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Bom_Walk.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Bom_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Bom_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_Walk.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Danhong_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Eunseol_Walk.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Eunseol_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Eunseol_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Woryeong_Walk.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Woryeong_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Woryeong_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Yawol_Step_?.asset*
+!/Assets/07.Animations/Player/Tripo/Yawol_Step_?.anim*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Tripo_Walk*.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Tripo_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Tripo_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Mukhwa_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Cheongun/Cheongun_Traversal.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Staff/Bom_CommonMotions.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_Idle.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_Walk.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_Run.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_Sprint.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_Unarmed.asset*
+!/Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/UltimateRedesign/Bindings/Raon_PlayerMotions.asset*
+
+# 대련 전용 보스
+!/Assets/10.Datas/Actor/Boss/Trial.meta
+!/Assets/10.Datas/Actor/Boss/Trial/
+!/Assets/10.Datas/Actor/Boss/Trial/**
+!/Assets/03.Prefabs/Actor/Monster/Trials.meta
+!/Assets/03.Prefabs/Actor/Monster/Trials/
+!/Assets/03.Prefabs/Actor/Monster/Trials/**
+!/Tools/BossPort/Impact.blend

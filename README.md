@@ -1,6 +1,8 @@
 # ⚔️ UPlayground
 
-Unity 6 기반 싱글플레이 TPS 액션 게임 개인 개발 프로젝트
+Unity 6 기반 싱글플레이 TPS 액션 게임 개인 개발 프로젝트입니다. 4인 파티를 교대하며 싸우는 전투와 오픈월드 탐험을 만들고 있습니다.
+
+> 개발 중인 프로젝트이며, 기능과 콘텐츠는 계속 바뀝니다.
 
 <br>
 
@@ -9,220 +11,173 @@ Unity 6 기반 싱글플레이 TPS 액션 게임 개인 개발 프로젝트
 | 항목 | 내용 |
 |------|------|
 | **엔진** | Unity 6 (6000.3.21f1) |
-| **렌더 파이프라인** | URP (Universal Render Pipeline) |
+| **렌더 파이프라인** | URP 17.3 |
 | **장르** | 싱글플레이 3인칭 액션 |
+| **본편 월드** | RiverBasin4km (강 유역을 배경으로 한 4km 오픈월드) |
 
 <br>
 
-## 🛠️ 사용 기술 및 에셋
+## 🎮 주요 기능
 
-### 핵심 플러그인
-- **Animancer Pro V8** — 코드 기반 애니메이션 제어. MotionSet 타임라인 시스템으로 복합 모션 순차 재생 및 이벤트 처리
-- **Kinematic Character Controller** — 물리 기반이 아닌 Kinematic 방식의 캐릭터 이동. State 패턴과 결합하여 정밀한 움직임 제어
-- **MagicaCloth2** — 캐릭터 의상, 머리카락 등 Cloth 시뮬레이션
-- **Addressables** — 런타임 에셋 로딩 및 메모리 관리
+### 전투
+- **무기 9종**: 검과 방패, 대검, 카타나, 쌍검, 양날도끼, 창, 채찍, 활, 지팡이
+- 무기별 기본·강공격 콤보, 모으기 공격, 점프·대시 공격, 고유 기술과 자원
+- 스킬 4슬롯과 궁극기(오의), 전용 카메라·컷인 연출
+- 회피, 대시, 가드·패리, 록온, 브레이크와 마무리 연계
+- 히트스톱, 카메라 셰이크, 피격 반응, 무기 궤적과 타격 VFX·사운드
+- 범위 공격 바닥 예고, 투사체 시스템
 
-### 기타
-- **lilToon** — 캐릭터 툰 셰이더
+### 파티
+- 청운·묵화 중 주인공을 골라 시작
+- 조작 캐릭터 1명과 동료 3명이 함께 싸우며, 전투 중 교대
+- 동료는 상황에 따라 장판 회피, 구조, 시전 저지, 치유·보호를 판단
+- 브레이크 상태에서 동료를 불러 협공
+
+### 적과 보스
+- Behavior Tree 기반 AI (지상·비행)
+- 감지, 조사, 순찰, 추격, 견제, 반격, 복귀 행동
+- 흑기사, 그리핀, 드래곤, 드라이어드, 샌드웜, 미믹 등 전용 보스 패턴
+
+### 월드와 탐험
+- 마을, 성채, 항구, 숲, 호수, 늪, 설산, 사막 지역
+- 달리기, 점프, 활공, 수영, 낙하 피해
+- 낮밤과 날씨, 지도 탐험 안개, 퀘스트 길안내
+- 퍼즐, 미궁, 채집, 휴식 지점, 몬스터 재출현
+
+### 성장과 콘텐츠
+- 캐릭터 성장과 스킬 트리
+- 퀘스트, 분기 대화, 스토리 진행
+- 인벤토리, 장비, 제작, 상점, 드롭 아이템
+- 펫, 몬스터 도감, NPC 생활 행동
+- 저장과 불러오기, 키보드·마우스 및 게임패드 지원
+
+<br>
+
+## 🛠️ 사용 기술
+
+| 플러그인 | 용도 |
+|----------|------|
+| **Animancer Pro V8** | 코드 기반 애니메이션 제어, MotionSet 타임라인 |
+| **Kinematic Character Controller** | Kinematic 방식 캐릭터 이동 |
+| **MagicaCloth2** | 의상·머리카락 시뮬레이션 |
+| **Addressables** | 런타임 에셋 로딩 |
+| **lilToon** | 캐릭터 툰 셰이더 |
+| **Input System** | 입력 처리 |
+| **UniTask** | 비동기 처리 |
 
 <br>
 
 ## 🏗️ 아키텍처
 
+### 모듈 구성
+
+asmdef로 모듈 경계를 나눕니다. `Core`·`Data`·`Contracts` 위에 `Ability`, `MotionSet`, `Camera`, `Actor`, `UI`, `FlowGraph`, `WorldBuilder`가 올라갑니다.
+
+- `Data`는 매니저·액터·카메라·UI 구현을 참조하지 않습니다.
+- 하위 모듈은 매니저 싱글톤 대신 서비스 계약(`Svc`, `ActorSvc`, `UISvc`)을 사용합니다.
+- 카메라 모듈은 `ICameraRuntimeAdapter`를 통해서만 게임과 연결됩니다.
+
 ### 매니저 시스템
 
-`GameManager`를 최상위로 두고, 모든 서브 매니저를 순차적으로 초기화하는 중앙 집중형 구조입니다.
+`GameManager`가 서브 매니저를 정해진 순서로 등록하고 초기화합니다. 각 매니저는 `IManager` 생명주기를 따릅니다.
+
+| 분류 | 예 |
+|------|----|
+| 기반 | Save, Input, Asset, Settings, Sound, Scene, Event |
+| 화면과 연출 | UI, Camera, CinematicStage |
+| 액터와 전투 | GameObject, ActorSpawn, ActorSimulation, AgentTick, Projectile, GameCombat, Party, Pet |
+| 콘텐츠 | Item, Inventory, Merchant, Reward, Recipe, Quest, Dialogue, Story, FlowGraph |
+| 월드 | GameTime, WorldState, WorldLighting, MapExploration, MonsterRespawn |
+
+### 액터 계층
 
 ```
-GameManager (최상위)
-├── InputManager          // Input System 기반 입력 처리, InputLayer 레벨 제어
-├── AssetManager          // Addressables 에셋 로딩
-├── UIManager             // UI 생성 및 레이어 관리
-├── CameraManager         // 카메라 제어 및 카메라 쉐이크
-├── GameObjectManager     // 오브젝트 생성, FX, 무기 관리, 인터랙션 핸들링
-├── ItemManager           // 아이템 데이터 관리
-├── InventoryManager      // 인벤토리 시스템
-├── EventManager          // 이벤트 기반 통신
-├── GameHitStopManager    // 히트스톱 연출
-└── SceneManager          // 씬 전환
+GameActor
+├── PlayerActor          // 조작 캐릭터 (partial 클래스로 역할 분리)
+├── CompanionActor       // 동료
+├── MonsterActor         // 적
+├── NpcActor             // NPC
+├── PetActor             // 펫
+└── GatheringActor · ItemActor · DropItemActor · RestPointActor 등
 ```
 
-각 매니저는 `IManager` 인터페이스를 구현하여 `Init → AfterInit → OnUpdate → Dispose` 생명주기를 따릅니다.
+### 상태 머신
 
-### GameActor 계층 구조
-
-모든 게임 오브젝트의 베이스 클래스인 `GameActor`를 중심으로 설계되었습니다.
+KCC의 `ICharacterController`와 결합한 상태 머신입니다. 각 상태가 `UpdateVelocity`, `UpdateRotation` 콜백을 구현해 이동과 회전을 직접 제어합니다.
 
 ```
-GameActor (추상 클래스)
-├── PlayerActor       // 플레이어 캐릭터 (partial class로 역할 분리)
-├── MonsterActor      // 적 몬스터
-├── GatheringActor    // 채집 오브젝트
-├── ItemActor         // 필드 아이템
-└── (NPC — 확장 예정)
+GameActorState
+├── PlayerActorState     // 이동, 공격, 회피, 가드, 피격, 활공, 수영, 대화 등
+├── EnemyActorState      // 순찰, 추격, 공격, 회피, 비행, 경직, 넘어짐 등
+└── NpcActorState
 ```
 
-`GameActor`는 소켓 시스템(`ActorSocketType`)을 통해 무기 장착점, 이펙트 위치 등을 관리합니다.
+### 전투 데이터
 
-### 상태 머신 (State Machine)
+전투는 세 가지 역할로 나눕니다.
 
-`KinematicCharacterController`의 `ICharacterController`와 결합된 상태 머신으로, 각 상태가 캐릭터의 이동/회전/물리를 직접 제어합니다.
+| 역할 | 담당 |
+|------|------|
+| **판단** | Behavior Tree |
+| **수치** | Gameplay Ability System (`AbilitySetSO`, `GameplayAbilitySO`, `GameplayEffectSO`) |
+| **타이밍** | MotionSet 타임라인과 MotionEvent (타격 판정, VFX, 사운드, 카메라) |
 
-```
-GameActorState (추상 베이스)
-├── PlayerActorState (플레이어 베이스)
-│   ├── PlayerIdleState
-│   ├── PlayerGroundMoveState
-│   ├── PlayerAirbornState
-│   ├── PlayerAttackState
-│   ├── PlayerDashState
-│   ├── PlayerDodgeState
-│   ├── PlayerGuardState
-│   ├── PlayerHitState
-│   ├── PlayerDeathState
-│   ├── PlayerCrouchingState
-│   └── PlayerInteractionState
-│
-└── Enemy States
-    ├── EnemyIdleState
-    ├── EnemyPatrolState
-    ├── EnemyChaseState
-    ├── EnemyAttackState
-    ├── EnemyHitState / EnemyAirborneState
-    ├── EnemyGuardState
-    ├── EnemyRetreatState
-    ├── EnemyCircleState
-    └── EnemyDeathState
-```
-
-각 상태는 `UpdateVelocity`, `UpdateRotation` 등 KCC 콜백을 오버라이드하여 상태별 물리 동작을 정의합니다.
-
-### 컴포넌트 기반 설계
-
-`GameActor`에 기능별 컴포넌트를 조합하는 방식입니다.
-
-| 컴포넌트 | 역할 |
-|-----------|------|
-| `ActorAnimator` | Animancer 기반 애니메이션 제어, MotionSet 타임라인 |
-| `ActorMovementController` | KCC 연동 이동 제어 + 상태 머신 관리 |
-| `PlayerCombat` / `EnemyCombat` | 전투 로직 (공격, 데미지, 스킬) |
-| `PlayerEquipment` | 무기 장착/해제 |
-| `EnemyBrain` | 적 AI 의사결정 (감지, 추적, 전투 스타일) |
-| `EnemyDetection` | 플레이어 감지 (거리, 시야) |
-| `ActorColorChanger` | 피격 시 머티리얼 색상 변경 |
-| `DissolveController` | 사망 시 디졸브 이펙트 |
-
-### 적 AI 시스템
-
-`EnemyBrain`이 주기적으로 의사결정을 수행하며, 전투 스타일에 따라 행동 패턴이 달라집니다.
-
-```
-EnemyCombatStyle
-├── Melee      — 거리 유지 없이 근접 돌진
-├── Ranged     — 원거리 유지하며 견제
-├── Balanced   — 적절한 거리에서 공수 전환
-└── Support    — 힐/버프 스킬 우선 사용
-```
-
-공격 후에는 확률 기반으로 **연속 공격 / 가드 전환 / 후퇴 배회** 중 하나를 선택하여 단조롭지 않은 전투를 구현합니다.
-
-### 애니메이션 시스템
-
-Animancer를 활용한 **MotionSet 타임라인** 구조로, 하나의 액션에 여러 애니메이션 클립을 순차적으로 배치할 수 있습니다.
-
-- `clipStartTime` / `clipEndTime` 으로 클립의 특정 구간만 사용
-- `playbackSpeed` 로 클립별 재생 속도 조절
-- `MotionEventExecutor`로 타임라인 기반 이벤트 (히트 판정, 이펙트, 사운드 등) 처리
-- 상체/하체 레이어 분리 (`AvatarMask`)로 이동 중 상체 액션 재생
-
-### 입력 시스템
-
-Unity Input System 기반으로, `InputLayer` 레벨을 통해 UI와 게임플레이 입력을 분리합니다.
-
-- `InputLayer`를 통한 입력 우선순위 관리 (UI가 열려있을 때 게임 입력 차단)
-- 이벤트 기반 등록/해제 (`RegisterInputEvent` / `UnRegisterInputEvent`)
-- `InputBuffer`로 입력 선행 입력 지원
+밸런스와 연출 수치는 `Assets/10.Datas/`의 ScriptableObject에서 관리합니다.
 
 <br>
 
-## 📁 프로젝트 폴더 구조
+## 🧰 자체 제작 도구
+
+- MotionSet 타임라인 에디터 (히트박스 표시, 프레임 데이터)
+- Behavior Tree 에디터와 런타임 디버그 표시
+- 밸런스 도구 (일괄 검증, 시뮬레이션, CSV 왕복)
+- FlowGraph 노드 에디터
+- WorldBuilder (지형, 수계, 식생, 자동 배치, 스트리밍)
+- 빌드 매니저, Play 중 코드 재적용(Hot Reload)
+
+<br>
+
+## 📁 폴더 구조
 
 ```
 Assets/
-├── 01.Scenes/              # 씬 파일
+├── 01.Scenes/              # 씬
 ├── 02.Scripts/             # 소스 코드
-│   ├── Camera/             # 카메라 쉐이크
-│   ├── Data/               # SO, Enum, Config, Event 데이터
-│   ├── GameActor/          # 핵심 게임 액터 시스템
-│   │   ├── Animation/      # Animancer 기반 애니메이터
-│   │   ├── Base/           # GameActor 베이스 클래스
-│   │   ├── Component/      # 기능별 컴포넌트 (전투, 장비, AI)
-│   │   ├── Interface/      # IDamageable, IInteractable
-│   │   ├── MovementController/  # KCC 연동 이동 제어
-│   │   ├── Object/         # Player, Monster, Projectile 등
-│   │   └── State/          # 상태 머신 (Player/Enemy)
-│   ├── Input/              # 입력 정의 및 유틸리티
-│   ├── Manager/            # 매니저 시스템
-│   ├── UI/                 # UI 스크립트
-│   └── Util/               # 확장 메서드, 유틸리티
+│   ├── Ability/            # Gameplay Ability System
+│   ├── Camera/             # 카메라 모듈
+│   ├── Contracts/          # 모듈 간 서비스 계약
+│   ├── Core/               # 공통 기반
+│   ├── Data/               # ScriptableObject 정의, Enum
+│   ├── FlowGraph/          # 게임 흐름 노드 그래프
+│   ├── GameActor/          # 액터, 상태, 전투, AI
+│   ├── Gameplay/           # 조우, 상호작용, 트리거, 월드
+│   ├── Manager/            # 매니저
+│   ├── MotionSet/          # 모션 타임라인
+│   ├── Story/              # 대화
+│   ├── UI/                 # UI
+│   └── WorldBuilder/       # 월드 제작 도구
 ├── 03.Prefabs/             # 프리팹
-├── 05.Models/              # 3D 모델
-├── 07.Animations/          # 애니메이션 클립
-├── 09.InputActions/        # Input Action Asset
 ├── 10.Datas/               # ScriptableObject 데이터
-└── ExternalAssets/         # 외부 에셋 (캐릭터, 환경, FX 등)
+├── Tests/                  # EditMode · PlayMode 테스트
+├── WorldBuilder/           # 월드 데이터와 본편 씬
+└── ExternalAssets/         # 외부 에셋
+docs/                       # 작업 현황과 설계 문서
+Tools/                      # 제작·검증 도구
 ```
 
-<br>
-
-## 🎮 구현된 주요 기능
-
-### 플레이어
-- 이동 (걷기 / 달리기 / 전력질주)
-- 점프 (코요테 타임, 선입력 허용)
-- 웅크리기
-- 회피 (무적 프레임)
-- 대시 (주변 적 탐색 후 돌진)
-- 일반 공격 / 강공격 콤보
-- 스킬 (4슬롯)
-- 가드 / 패링
-- 무기 장착 / 해제
-- 오브젝트 인터랙션 (채집, 아이템 획득)
-- 피격 / 사망 처리 (카메라 쉐이크, 히트스톱, 피격 색상 변경)
-
-### 적 AI
-- 플레이어 감지 및 추적
-- 거리 기반 전투 의사결정
-- 스킬 / 일반 공격 선택
-- 가드 / 후퇴 / 원형 배회
-- 패트롤 행동
-- 전투 스타일별 행동 패턴 (Melee, Ranged, Balanced, Support)
-
-### 전투 시스템
-- `IDamageable` 인터페이스 기반 데미지 처리
-- 크리티컬 히트, 넉백
-- 투사체 시스템 (Linear, AOE)
-- 히트스톱 연출 (강도별)
-- 카메라 쉐이크
-
-### UI
-- HUD (체력바, 전투 정보)
-- 인벤토리 / 장비 시스템
-- 아이템 획득 알림
-- 월드 스페이스 HP 바
-- 인터랙션 키 표시
-- 일시정지 메뉴
+문서는 [작업 위키](docs/wiki/README.md)에서 주제별로 찾을 수 있습니다.
 
 <br>
 
 ## ⚙️ 실행 환경
 
-- Unity 6 (6000.3.21f1) 이상
-- Universal Render Pipeline (URP)
+- Unity 6000.3.21f1
+- 시작 씬: `Assets/01.Scenes/GameLogic/Boot.unity`
+
+외부 에셋과 일부 아트 파일은 Git에 포함되지 않으므로, 이 저장소만 받아서는 게임이 온전히 실행되지 않습니다.
 
 <br>
 
 ## 📜 라이선스
-사용된 외부 에셋은 각 에셋의 라이선스를 따릅니다.
 
-에셋은 별도 private 저장소에 관리합니다.
+사용된 외부 에셋은 각 에셋의 라이선스를 따릅니다. 에셋은 별도 private 저장소에서 관리합니다.

@@ -1,14 +1,26 @@
-# 대검 궁극기 VFX 개선 (리리·세라)
+# 대검 궁극기 VFX 개선
+
+## 현재 상태
+
+2026-12-30 설화 「천붕 대참」의 도약과 내려찍기, 금빛 문양과 불꽃 연출을 Unity에 반영했고 사용자가 승인했다. 검토 영상과 중간 산출물은 정리했다.
+
+- 원본 모션의 골반 정점을 2.13m에서 3.25m로 올렸다. 공격 시점은 61·99·165프레임으로 유지했다. 설화 플레이에서 세 타격과 검광 회수를 확인했다.
+- 대검 모션과 카메라는 리리·세라 등과 공유한다. 불꽃 연출은 설화와 리리의 `Lili_Ultimate`에 연결했다. 편집 원본과 재생성 스크립트는 `ArtSource/Animation/GreatSwordCross`에 있다.
+- 발동 후 표적이 멀어지면 기존 판정이 표적을 따라가 효과와 피격 위치가 벌어질 수 있다. EditMode 검사 19건 중 기존 `Sera_Ultimate`의 얼굴 연출 이벤트 누락 1건이 실패했다.
+
+Git에서 복구할 수 없는 [작업 전 원본](../evidence/greatsword-cross/Seolhwa-Vault-originals.zip)에 기존 Blender 파일, 저작 스크립트, 칼날 좌표, FBX와 변경 대상 프리팹 3종 및 Unity 메타 파일을 보존했다.
+
+## 2026-12-19 리리·세라
 
 2026-12-19. **수정 적용·화면 확인 완료, 미술 품질은 사용자 테스트 대기.**
 
-## 요청
+### 요청
 
 내려찍기 효과가 캐릭터·적을 가리고 무게감이 없으며, 휘두르는 궤적도 어색하다.
 
-## 변경
+### 변경
 
-대상 MotionSet과 프리팹은 Git 제외 경로라 diff에 나오지 않는다. 수정 전 원본은 [VFX-before-source.zip](../evidence/greatsword-cross/VFX-before-source.zip)이다.
+당시 수정 전 원본은 [VFX-before-source.zip](../evidence/greatsword-cross/VFX-before-source.zip)이다.
 
 | 문제 | 변경 |
 |---|---|
@@ -20,7 +32,7 @@
 
 검광 변경은 `Lili_Ultimate`·`Sera_Ultimate`·`GreatSword_Signature`, 프리팹 변경은 두 속성 모두에 적용했다. 피해·판정·취소 창·카메라·모션은 바꾸지 않았다.
 
-## 확인 상태
+### 확인 상태
 
 - 수정 전 영상(3인 편성): [리리](../evidence/greatsword-cross/VFX-before-Lili.mp4) · [세라](../evidence/greatsword-cross/VFX-before-Sera.mp4)
 - 수정 후 영상: [리리](../evidence/greatsword-cross/VFX-after-Lili.mp4) · [세라](../evidence/greatsword-cross/VFX-after-Sera.mp4). 전후 비교(왼쪽이 수정 전): [리리](../evidence/greatsword-cross/VFX-compare-Lili.mp4) · [세라](../evidence/greatsword-cross/VFX-compare-Sera.mp4)

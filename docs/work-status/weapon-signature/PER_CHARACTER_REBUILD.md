@@ -2,6 +2,12 @@
 
 2026-11-25 사용자 승인으로 시작. [설계 정본](../../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) · [이전 제작 이력](MOTION_PRODUCTION.md) · [전투 위키](../../wiki/combat.md).
 
+## 봄 지팡이 · 만화 해방
+
+### 현재 상태
+
+2026-12-30 사용자 승인. [Staff_FinalArt](../../../Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Signature/Staff_FinalArt.asset)의 3.50~4.82초 구간은 0.61배속이다. 첫 타격에서 마지막 타격까지 2.13초가 걸렸고 기존 8타와 반경 8m의 공격 범위를 유지했다. [전용 카메라](../../../Assets/10.Datas/Combat/WeaponPresentation/CameraSnapshots/CameraSnapshot_Bom_Beam.asset)와 빔 효과는 [편집기 저작 코드](../../../Assets/02.Scripts/Editor/CombatVfx/CombatVfxAuthoring.Beam.cs)를 통해 `CombatVfxAuthoring.ApplyStaffBeam()`으로 다시 생성할 수 있다.
+
 ## 화린 양날도끼
 
 [천지붕괴 실전](../evidence/hwarin-solar/Hwarin-VFX-Gameplay.mp4) · [이전·현재 비교](../evidence/hwarin-solar/Hwarin-VFX-Compare.mp4) · [이전 투척 0.5배속](../evidence/hwarin-solar/Hwarin-Dual-Slow.mp4) · [HP와 날 위치](../evidence/hwarin-solar/Hwarin-VFX-Gameplay.txt) · [효과를 끈 측면](../evidence/hwarin-solar/Hwarin-Dual-Side.mp4) · [현재 에셋·효과 저작·계측](../evidence/hwarin-solar/Solar-VFX.zip) · [이전 모션 저작](../evidence/hwarin-solar/Solar-Dual.zip)

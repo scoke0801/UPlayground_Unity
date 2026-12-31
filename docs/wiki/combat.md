@@ -51,6 +51,7 @@
 | 주제 | 문서 |
 |---|---|
 | 모션 | [캐릭터별 재제작](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md) · [스킬](../../.claude/skills/uplayground-ultimate-animation/SKILL.md) · [설계](../../Assets/docs/design/combat/player/ULTIMATE_MOTION_REDESIGN.md) |
+| 봄 만화 해방 | [승인된 8타 연출과 재생성 방법](../work-status/weapon-signature/PER_CHARACTER_REBUILD.md#봄-지팡이--만화-해방) |
 | 시그니처 9종 | [상태](../work-status/weapon-signature/STATUS.md) · [사용자 테스트](../work-status/weapon-signature/USER_TESTS.md) |
 | 얼굴 패널·컷인·카메라 | [상태](../work-status/weapon-ultimate-presentation/STATUS.md) · [사용자 테스트](../work-status/weapon-ultimate-presentation/USER_TESTS.md) · [카메라 복귀](../work-status/weapon-ultimate-presentation/CAMERA_RETURN_ANALYSIS.md) · [설계](../../Assets/docs/design/combat/player/WEAPON_ULTIMATE_PRESENTATION_DESIGN.md) |
 | FX | [라온 납도](../work-status/raon-light-draw.md) · [라온 돌진](../work-status/raon-katana-ultimate-charge.md) · [설아 화살비](../work-status/seola-arrow-rain-fx.md) · [화린 회전](../work-status/doubleaxe-whirlwind-fx.md) · [대검](../work-status/weapon-signature/GREATSWORD_VFX_REVISION.md) |

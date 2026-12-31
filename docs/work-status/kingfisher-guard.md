@@ -2,15 +2,25 @@
 
 ## 현재 상태
 
-2026-12-29 · 68차 금희 얼굴을 Blender 편집본과 Unity 출전본에 반영 · 사용자 테스트 대기
+2026-12-30 · 73차 얼굴 조형 승인 · 74차 피부톤과 75차 얼굴 음영 Unity 반영 · 사용자 테스트 대기
 
-[360° 회전표](../../ArtSource/Geumhwi/04_review/Face360/Geumhwi360.html) · [옆턱](../../ArtSource/Geumhwi/04_review/Face360/Profile68.jpg) · [눈매](../../ArtSource/Geumhwi/04_review/Face360/Corner68.jpg) · [무광 단색](../../ArtSource/Geumhwi/04_review/Face360/Matte68.jpg) · [강 유역](../../ArtSource/Geumhwi/04_review/Face360/Field68.jpg) · [검사와 재생성](../../ArtSource/Geumhwi/10_player/Face360/README.md)
+[동일 조명 전후](../../ArtSource/Geumhwi/04_review/Face360/Surface75.png) · [강 유역 사선](../../ArtSource/Geumhwi/04_review/Face360/FieldAngle75.png) · [강 유역 정면](../../ArtSource/Geumhwi/04_review/Face360/Field75.png) · [라온·원화·전후 24방향](../../ArtSource/Geumhwi/04_review/Face360/Geumhwi75_hair.html) · [편집본](../../ArtSource/Geumhwi/10_player/Face360/Surface75/Geumhwi_Face75.blend)
 
-눈꼬리 끝과 홍채 위치를 유지하고 눈썹을 약 13% 얇게 했다. 윗눈선, 속눈썹, 홍채와 피부 채색을 수정하고 볼과 턱의 굴곡을 고쳤다. 옆턱 앞면 15mm 구간이 뒤로 약 4.1mm 기울었다. 금희 전용 재질로 턱 아래에 V자 그늘을 넣었다. 원화보다 귀와 턱 윤곽선이 가늘고 60° 부근에서 먼 눈이 더 보인다.
+금희 얼굴 메시의 조명 기준 좌표를 현재 조형에 맞춰 눈 밑과 입 옆에 각지게 나타나던 그늘을 줄였다. 콧등의 법선과 접선을 조정해 외곽선이 점처럼 찍히는 현상을 줄이고 입술 안쪽의 틈을 좁혔다. 눈매, 볼·턱 윤곽, 피부 재질과 공용 셰이더는 유지했다. 입 주변에 추가된 면 교차나 뒤집힘은 없다. 강 유역 격리 플레이에서 금희로 교대해 정면과 좌우 29°·35°를 확인했다. 플레이 시작 응답은 시간 초과됐으나 같은 세션에 재연결했고 새 오류 없이 종료했다. 고배율에서 입꼬리에 작은 밝은 점이 남을 수 있다.
 
-눈 감기 9자세의 새 피부 교차와 면 반전은 0건이다. 강 유역에서 격리 저장과 테스트 해금으로 교대, 이동, 공격과 대기 복귀를 확인했다. 플레이 중 새 오류는 없었다. 기존 무게 프로필 경고와 종료 후 Locale 선택 오류가 있다. 대화 표정은 미확인이다. [63차 복원 자료](../../ArtSource/Geumhwi/10_player/Face360/Before/63)를 남겼다.
+### 74차 피부톤
 
-[68차 편집본](../../ArtSource/Geumhwi/10_player/Face360/Geumhwi_Face360.blend)에서 얼굴 작업을 이어간다. [정면](../../ArtSource/Geumhwi/04_review/Face360/Front68.jpg)과 [Unity 착장](../../ArtSource/Geumhwi/04_review/Face360/Unity68.jpg)에서 원화·63차·68차를 비교할 수 있다. 회전표에도 직전 모습과 최초 원본이 들어 있다.
+[피부색 비교](../../ArtSource/Geumhwi/04_review/Face360/Tone74.png) · [정면](../../ArtSource/Geumhwi/04_review/Face360/Front74.png) · [강 유역 정면](../../ArtSource/Geumhwi/04_review/Face360/Field74.png) · [강 유역 사선](../../ArtSource/Geumhwi/04_review/Face360/FieldAngle74.png)
+
+얼굴과 목이 이어지도록 [금희 피부 재질](../../Assets/10.Datas/Player/Skin/Skin_Geumhwi.mat)의 기본색만 `#FAE1E2`에서 `#FBD4D1`로 조정했다. 이 재질을 공유하는 몸과 손에도 적용된다. 조형과 텍스처, 공용 셰이더, 밝기와 암부 보정은 유지했다. 같은 정면 조명에서 양볼 평균 sRGB가 239·217·218에서 239·204·201이 됐다. 원화의 대응 부위는 238·203·200이다. 강 유역에서 처음에는 ActorDatabase 로딩 시간이 초과됐고 재시도 후 금희로 교대해 정면과 좌우 35°를 확인했다. 재시도 중 새 오류는 없었다.
+
+### 승인한 얼굴 조형
+
+[승인 편집본](../../ArtSource/Geumhwi/10_player/Face360/Correction73/Geumhwi_Face73.blend) · [원화와 전후 비교](../../ArtSource/Geumhwi/04_review/Face360/Compare73.jpg) · [정면](../../ArtSource/Geumhwi/04_review/Face360/Front73.png) · [강 유역](../../ArtSource/Geumhwi/04_review/Face360/Field73.png) · [편집과 재생성](../../ArtSource/Geumhwi/10_player/Face360/README.md)
+
+볼·턱선을 다듬고 Tripo 윗속눈썹을 적용했다. 안구와 눈꺼풀을 약 2.44mm 뒤로 옮긴 뒤 윗눈선 중앙과 윗속눈썹을 최대 1.42mm 올렸다. 눈 감기 195개 자세에서 면 반전과 추가 퇴화가 없었다. 강 유역에서 교대 후 정면과 좌우 35°를 확인했다.
+
+승인 후 중간 편집본과 검수 보고서를 정리했다. 보관한 소스로 69~73차 얼굴과 안구의 정점, 면, UV, 표정과 내장 이미지가 재현되는지 확인했다.
 
 ### 출전 의상과 기본 모델
 

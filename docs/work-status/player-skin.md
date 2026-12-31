@@ -32,7 +32,7 @@ lilToon 비교는 새 채색을 조명 적용 전에 카메라에서 받아 고�
 | [청운](../../ArtSource/Cheongun/00_reference/source.png) | 243 210 205 → 255 231 224 | 4 | Silk Shadow의 얼굴과 양쪽 안구 공유, 먹선과 홍채, 목의 정점색을 유지했다. |
 | [단홍](../../ArtSource/RedLancer/00_reference/approved.png) | 236 176 140 → 249 192 155 | 8 | lilToon Outline과 몸의 서로 다른 채색을 따뜻한 살구색으로 맞췄다. 전용 외곽 패스는 안쪽 유색 윤곽으로 바뀌었다. |
 | [은설](../../ArtSource/ArcherConcepts/00_reference/r001/colors/silver.png) | 239 204 205 → 255 228 234 | 4 | Porcelain의 귀 텍스처와 정점 채색, 눈썹과 입선을 복원한다. |
-| [금휘](../../ArtSource/Geumhwi/00_reference/portrait.png) | 240 205 201 → 250 225 226 | 2 | 전용 피부의 방향 거리장과 홍조, 안감 경계를 살렸다. 눈 두 개는 기존 셰이더를 사용한다. |
+| [금희](../../ArtSource/Geumhwi/00_reference/portrait.png) | 240 205 201 → 251 212 209 | 2 | 2026-12-30 [피부톤 교정](../../ArtSource/Geumhwi/04_review/Face360/Tone74.png)에서 얼굴과 몸이 공유하는 기본색을 조정했다. 방향 거리장과 홍조, 안감 경계와 안구 셰이더는 유지했다. |
 | [묵화](../../.claude/skills/uplayground-character-production/assets/illustration.png) | 225 199 193 → 245 224 220 | 3 | Silk Shadow와 Silk의 색 차이를 보정했다. 머리 방향 및 눈동자 반사 입력을 유지했다. |
 | [설화](../../ArtSource/Seolhwa/00_reference/source_face.png) | 224 216 231 → 235 229 251 | 2 | lilToon 얼굴 덧칠 UV0와 목의 UV1 곱셈, 차가운 연보라 중간색을 사용한다. WornSkin은 안감이므로 제외했다. |
 | [월령](../../ArtSource/Woryeong/00_reference/portrait.png) | 225 198 197 → 245 218 220 | 2 | CharacterToon의 얼굴 곱색 1.128/1.076/1.048에 의한 백색 포화를 줄이고 FaceInk를 유지했다. |

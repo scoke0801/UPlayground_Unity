@@ -1,6 +1,23 @@
 # 플레이어 저조도 조명 조사 부록 — 재질 경로와 연산량
 
-## 실제 연결
+## Tripo 출전 9인의 안구
+
+2026-12-31 승인된 [출전 프리팹](../../Assets/03.Prefabs/Actor/Player/Models) 기준이다. 안구를 재생성할 때 아래 설정과 실제 출전 슬롯을 확인한다.
+
+| 캐릭터 | 눈을 그리는 경로 |
+|---|---|
+| 월영·야월 | [CharacterToon](../../Assets/06.Shaders/CharacterToon.shader)의 `_PlayerResponse = 3`은 안구 채색을 그대로 출력한다. 천과 모발에만 저조도 보정을 적용한다. |
+| 봄 | [Bom_Iris2K](../../Assets/08.Models/Characters/Runtime/Player/Bom/SkinK10/Bom_Iris2K.mat)에만 `_Part = 1`을 지정한다. 피부와 눈꺼풀은 별도 슬롯이다. |
+| 청운 | [PlayerSkinRest](../../Assets/06.Shaders/PlayerSkinRest.hlsl)가 UV3.y로 홍채를 읽고 UV0 중심과 정점 알파로 흰자를 구분한다. |
+| 단홍·설화 | lilToon 눈 재질의 `_AsUnlit = 1`, `_UseShadow = 0`, `_UseRim = 0`을 유지한다. 단홍은 출전본과 제작본에 각각 적용했다. |
+| 은설·묵화 | [Porcelain Eye](../../Assets/06.Shaders/CharacterPorcelain.hlsl)와 [MukhwaEye](../../Assets/06.Shaders/MukhwaEye.shader)의 각막 반사점은 광원 방향과 색을 사용하지 않는다. |
+| 금희 | [Geumhwi Skin](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Shaders/GeumhwiSkin.shader)이 좌우 안구의 전용 UV 채색과 기본색을 사용한다. |
+
+봄·단홍·설화의 해당 재질과 금희의 전용 셰이더는 Git 추적 밖에 있다. 작업 환경을 옮길 때 모델과 함께 보존한다.
+
+## 2026-12-27 당시의 연결
+
+아래 조명 설정과 연산량은 안구 조명을 분리하기 전의 기록이다.
 
 최종 대조에서 [Player Models 주소 그룹](../../Assets/AddressableAssetsData/AssetGroups/Player%20Models.asset)의 `Player/Model/{영문명}` 주소 8건과 [스폰 모델](../../Assets/03.Prefabs/Actor/Player/Models)의 메타파일이 일치했다. [ActorLineup](../../Assets/01.Scenes/Tests/Equipment/ActorLineup.unity)은 봄·청운·단홍·은설·금휘·묵화의 스폰 프리팹을 직접 참조한다. 나머지 두 명은 다음과 같다.
 

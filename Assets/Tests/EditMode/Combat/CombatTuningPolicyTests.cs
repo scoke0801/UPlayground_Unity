@@ -137,6 +137,13 @@ namespace UPlayGround.Combat.Tests
             Assert.That(tier.StopDuration(false, true, 0f), Is.EqualTo(0.025f));
             Assert.That(tier.StopDuration(false, true, 0.2f), Is.EqualTo(0.04f));
             Assert.That(tier.StopDuration(false, false, 0.2f), Is.EqualTo(0.035f));
+            Assert.That(tier.VictimDuration(0.04f), Is.EqualTo(0.04f));
+            tier.manualLimit = 0.12f;
+            tier.victimDurationScale = 1.5f;
+            Assert.That(tier.StopDuration(true, false, 0.2f), Is.EqualTo(0.12f));
+            Assert.That(tier.StopDuration(false, true, 0.2f), Is.EqualTo(0.04f));
+            Assert.That(tier.VictimDuration(0f), Is.Zero);
+            Assert.That(tier.VictimDuration(0.04f), Is.EqualTo(0.06f).Within(0.00001f));
         }
 
         [Test]

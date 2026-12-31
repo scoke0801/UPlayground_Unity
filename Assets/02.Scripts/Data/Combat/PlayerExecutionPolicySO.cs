@@ -110,6 +110,9 @@ namespace UPlayGround.Data.Combat
             [Min(0)] public float duration;
             [Min(0)] public float minDuration;
             [Min(0)] public float maxDuration;
+            [Tooltip("수동 저작한 정지만 별도로 허용하는 상한. 0이면 자동 상한을 공유한다.")]
+            [Min(0)] public float manualLimit;
+            [Min(0)] public float victimDurationScale;
             public bool skipCamera;
             [Range(0, 1)] public float lowMotor;
             [Range(0, 1)] public float highMotor;
@@ -125,11 +128,32 @@ namespace UPlayGround.Data.Combat
             public readonly float StopDuration(bool manual, bool measured, float seconds)
             {
                 float limit = maxDuration > 0f ? maxDuration : float.MaxValue;
-                if (manual) return Mathf.Clamp(seconds, 0f, limit);
+                if (manual) return Mathf.Clamp(seconds, 0f, manualLimit > 0f ? manualLimit : limit);
                 return measured ? Mathf.Clamp(seconds, Mathf.Min(minDuration, limit), limit)
                     : Mathf.Clamp(duration, 0f, limit);
             }
+
+            public readonly float VictimDuration(float seconds)
+                => seconds * (victimDurationScale > 0f ? victimDurationScale : 1f);
         }
+
+        [Header("명중 강도와 결정타")]
+        [Tooltip("가로축은 정지 시간(초). 세로축은 카메라·파편·상체 반동의 배율")]
+        public AnimationCurve contactGain;
+        [Min(0)] public float decisiveThreshold;
+        [Min(0)] public float decisiveSlowDuration;
+        [Range(0, 1)] public float decisiveSlowScale;
+
+        public float ContactGain(float seconds) => seconds > 0f && contactGain is { length: > 0 }
+            ? Mathf.Max(0f, contactGain.Evaluate(seconds)) : 1f;
+
+        [Header("단발 기본 공격")]
+        [Tooltip("첫 접촉까지 남은 시간(초)에 따른 재생 배율")]
+        public AnimationCurve approachSpeed;
+        [Min(0)] public float lingerDuration;
+        [Min(0)] public float settleDuration;
+        [Range(0.1f, 1f)] public float lingerRate;
+        [Min(1)] public float catchUpRate;
 
         public Impact light;
         public Impact heavy;

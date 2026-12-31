@@ -58,10 +58,112 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 84eb09c76b267464fb64321dcac8b91a, type: 2}
     - {fileID: 11400000, guid: bb32e082b115b2b45aa9db4590c474e7, type: 2}
     - {fileID: 11400000, guid: 13fb9c698b3f50a4d82b987375d97df7, type: 2}
+  contactGain:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.67
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.012
+      value: 0.72
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.035
+      value: 0.95
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.05
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.09
+      value: 1.1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 1.31
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  decisiveThreshold: 0.14
+  decisiveSlowDuration: 0.19
+  decisiveSlowScale: 0.28
+  approachSpeed:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1.08
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.031
+      value: 1.14
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.088
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  lingerDuration: 0.036
+  settleDuration: 0.14
+  lingerRate: 0.66
+  catchUpRate: 1.26
   light:
     duration: 0.055
     minDuration: 0
     maxDuration: 0
+    manualLimit: 0
+    victimDurationScale: 0
     skipCamera: 0
     lowMotor: 0
     highMotor: 0
@@ -76,6 +178,8 @@ MonoBehaviour:
     duration: 0.1
     minDuration: 0
     maxDuration: 0
+    manualLimit: 0
+    victimDurationScale: 0
     skipCamera: 0
     lowMotor: 0
     highMotor: 0
@@ -90,6 +194,8 @@ MonoBehaviour:
     duration: 0.15
     minDuration: 0
     maxDuration: 0
+    manualLimit: 0
+    victimDurationScale: 0
     skipCamera: 0
     lowMotor: 0
     highMotor: 0
@@ -104,6 +210,8 @@ MonoBehaviour:
     duration: 0.035
     minDuration: 0.025
     maxDuration: 0.04
+    manualLimit: 0.065
+    victimDurationScale: 1.55
     skipCamera: 0
     lowMotor: 0.13
     highMotor: 0.31
@@ -118,6 +226,8 @@ MonoBehaviour:
     duration: 0.012
     minDuration: 0
     maxDuration: 0.016
+    manualLimit: 0.018
+    victimDurationScale: 1.45
     skipCamera: 1
     lowMotor: 0.03
     highMotor: 0.19
@@ -132,6 +242,8 @@ MonoBehaviour:
     duration: 0.05
     minDuration: 0.04
     maxDuration: 0.055
+    manualLimit: 0.1
+    victimDurationScale: 1.42
     skipCamera: 0
     lowMotor: 0.28
     highMotor: 0.48
@@ -146,6 +258,8 @@ MonoBehaviour:
     duration: 0.08
     minDuration: 0.065
     maxDuration: 0.09
+    manualLimit: 0.16
+    victimDurationScale: 1.25
     skipCamera: 0
     lowMotor: 0.44
     highMotor: 0.7
@@ -160,6 +274,8 @@ MonoBehaviour:
     duration: 0.105
     minDuration: 0.09
     maxDuration: 0.12
+    manualLimit: 0.16
+    victimDurationScale: 1.3
     skipCamera: 0
     lowMotor: 0.67
     highMotor: 0.93

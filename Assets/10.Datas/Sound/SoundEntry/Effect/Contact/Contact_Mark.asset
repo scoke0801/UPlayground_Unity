@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Contact_Mark
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Sound.SoundEntrySO
   key: Contact_Mark
-  clip: {fileID: 8300000, guid: d7e67ee59fc02804dbe0d1954af77ce6, type: 3}
+  clip: {fileID: 8300000, guid: 818a77eef48747f4986ee8664e996991, type: 3}
   alternateClip: {fileID: 0}
   bus: 2
   distanceMode: 1
-  volume: 0.99
-  pitchMin: 0.986
-  pitchMax: 1.014
-  minDistance: 4.5
+  volume: 0.93
+  pitchMin: 0.979
+  pitchMax: 1.021
+  minDistance: 8
   maxDistance: 40
   customRolloff:
     serializedVersion: 2

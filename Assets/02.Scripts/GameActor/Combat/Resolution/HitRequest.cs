@@ -25,6 +25,7 @@ namespace UPlayGround.Combat
         public readonly GameActor Attacker;
         public readonly MotionSetAsset MotionAsset;
         public readonly string AbilityId;
+        public readonly int CastFrame;
         public readonly bool RouteFinish, PreciseInput, SwapAttack, JumpFinish;
         public readonly string AbilityVariantId;
         public readonly string MotionKey;
@@ -117,9 +118,10 @@ namespace UPlayGround.Combat
             bool groupImpact = false, float? motionPower = null, float airborneSlamSpeed = 0f,
             bool routeFinish = false, bool preciseInput = false, bool swapAttack = false, bool jumpFinish = false,
             WeaponImpact weaponHit = default, ContactFeedbackSO contactFeedback = null,
-            PlayerImpactRole impactRole = PlayerImpactRole.Default, int spentCells = 0)
+            PlayerImpactRole impactRole = PlayerImpactRole.Default, int spentCells = 0, int castFrame = 0)
         {
             GroupImpact = groupImpact;
+            CastFrame = castFrame;
             MotionPower = motionPower;
             Attacker = attacker;
             MotionAsset = motionAsset;
@@ -232,7 +234,7 @@ namespace UPlayGround.Combat
                 airborneSlamSpeed: data.airborneSlamSpeed,
                 routeFinish: data.routeFinish, preciseInput: data.preciseInput,
                 swapAttack: data.swapAttack, jumpFinish: data.jumpFinish, weaponHit: data.weaponHit,
-                contactFeedback: data.contactFeedback, impactRole: data.impactRole, spentCells: data.spentCells);
+                contactFeedback: data.contactFeedback, impactRole: data.impactRole, spentCells: data.spentCells, castFrame: data.castFrame);
         }
 
         private static float ResolveCriticalMultiplier(AttackData data)
@@ -364,7 +366,7 @@ namespace UPlayGround.Combat
             {
                 attacker = Attacker,
                 motionAsset = MotionAsset,
-                abilityId = AbilityId,
+                abilityId = AbilityId, castFrame = CastFrame,
                 abilityVariantId = AbilityVariantId,
                 motionKey = MotionKey,
                 hitPhaseIndex = HitPhaseIndex,

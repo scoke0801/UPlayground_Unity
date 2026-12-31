@@ -691,7 +691,7 @@ MonoBehaviour:
             trailIntensity: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0

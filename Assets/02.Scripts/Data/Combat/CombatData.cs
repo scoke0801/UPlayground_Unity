@@ -175,6 +175,8 @@ namespace UPlayGround.Data
     public class HitPhaseData
     {
         public WeaponImpact weaponHit;
+        [Tooltip("직전 판정의 범위 확장. 이미 맞은 대상과 대표 타격 연출을 공유한다.")]
+        public bool continuesPreviousContact;
         public PlayerImpactRole impactRole;
         public ContactFeedbackSO contactFeedback;
         public UPlayGround.Data.ReactiveEnvironment.EnvironmentHitPayload environment;
@@ -368,6 +370,7 @@ namespace UPlayGround.Data
     [Serializable]
     public class AbilityAttackInfo
     {
+        public BossPatternSO pattern;
         [Header("Motion")]
         [Tooltip("Ability/Variant를 액터 소유 모션에 연결하는 실행 키입니다.\n"
                  + "공격 수치(baseInfo)와 형제 관계이며, 모션 교체와 밸런스 조정을 서로 독립적으로 편집합니다.")]

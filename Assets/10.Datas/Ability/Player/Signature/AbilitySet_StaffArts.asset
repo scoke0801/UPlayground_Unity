@@ -61,8 +61,8 @@ MonoBehaviour:
     stageSounds:
     - 
     - Contact_Pour
-    - Contact_Pour
-    - Contact_Ready
+    - Contact_Pour2
+    - Contact_StarFull
     lightHoldSeconds: 0.2
     lightFullSeconds: 0.7
     consumeCells: 1

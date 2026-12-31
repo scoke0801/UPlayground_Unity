@@ -54,6 +54,7 @@ namespace UPlayGround.Manager.Combat
         {
             public Coroutine Coroutine;
             public float OriginalLocalTimeScale = 1f;
+            public double EndsAt;
         }
 
         // GameActor 단위 LocalTimeScale 조작
@@ -207,10 +208,15 @@ namespace UPlayGround.Manager.Combat
             
             if (duration <= 0f) return;
 
+            // 같은 대상에 늦게 닿은 짧은 연타가 남은 강타 정지를 잘라내지 않는다.
+            double end = Time.unscaledTimeAsDouble + duration;
+            if (_actorCoroutines.TryGetValue(actor, out var active) && active.EndsAt >= end
+                && actor.LocalTimeScale <= Mathf.Clamp(animSpeed, MinImpactTimeScale, 1f)) return;
             StopActor(actor);
 
             var request = new ActorTimeScaleRequest
             {
+                EndsAt = end,
                 OriginalLocalTimeScale = ResolveOriginalForCapture(actor),
             };
             request.Coroutine = GameCombatManager.Instance.StartCoroutine(ActorOnlyCoroutine(actor, request, duration, animSpeed));
@@ -338,25 +344,18 @@ namespace UPlayGround.Manager.Combat
 
         private IEnumerator HitStopCoroutine(int id, float duration, float timeScale)
         {
-            float holdDuration = GetImpactHoldDuration(duration);
-            float recoverDuration = Mathf.Max(0f, duration - holdDuration);
-
-            GameTimeManager.Instance?.UpdateRequestScale(id, Mathf.Clamp(timeScale, MinImpactTimeScale, 1f));
-
-            if (holdDuration > 0f)
-                yield return new WaitForSecondsRealtime(holdDuration);
-
-            if (recoverDuration > 0f)
+            double end = Time.unscaledTimeAsDouble + duration;
+            float recovery = duration - GetImpactHoldDuration(duration);
+            timeScale = Mathf.Clamp(timeScale, MinImpactTimeScale, 1f);
+            GameTimeManager.Instance?.UpdateRequestScale(id, timeScale);
+            yield return null;
+            while (Time.unscaledTimeAsDouble < end)
             {
-                float elapsed = 0f;
-                while (elapsed < recoverDuration)
-                {
-                    elapsed += Time.unscaledDeltaTime;
-                    float t = Mathf.Clamp01(elapsed / recoverDuration);
-                    float eased = EaseImpactRecovery(t);
-                    GameTimeManager.Instance?.UpdateRequestScale(id, Mathf.Lerp(timeScale, 1f, eased));
-                    yield return null;
-                }
+                float remaining = (float)(end - Time.unscaledTimeAsDouble);
+                if (remaining < recovery)
+                    GameTimeManager.Instance?.UpdateRequestScale(id,
+                        Mathf.Lerp(timeScale, 1f, EaseImpactRecovery(1f - remaining / recovery)));
+                yield return null;
             }
 
             _globalCoroutines.Remove(id);
@@ -374,31 +373,18 @@ namespace UPlayGround.Manager.Combat
             if (actor == null) yield break;
 
             float targetScale = Mathf.Clamp(animSpeed, MinImpactTimeScale, 1f);
-            float holdDuration = GetImpactHoldDuration(duration);
-            float recoverDuration = Mathf.Max(0f, duration - holdDuration);
-
+            float recovery = duration - GetImpactHoldDuration(duration);
             actor.LocalTimeScale = targetScale;
 
-            // 짧은 난무도 적용한 프레임의 델타를 미리 차감하지 않는다.
-            if (holdDuration <= 0f)
-                yield return null;
-            if (holdDuration > 0f)
-                yield return new WaitForSecondsRealtime(holdDuration);
-
-            if (recoverDuration > 0f)
+            // 첫 프레임은 반드시 보여 준다. 긴 프레임이 정지와 복귀를 모두 지나면 즉시 원래 속도를 복원한다.
+            yield return null;
+            while (actor != null && Time.unscaledTimeAsDouble < request.EndsAt)
             {
-                float elapsed = 0f;
-                while (elapsed < recoverDuration)
-                {
-                    if (actor == null)
-                        yield break;
-
-                    elapsed += Time.unscaledDeltaTime;
-                    float t = Mathf.Clamp01(elapsed / recoverDuration);
-                    float eased = EaseImpactRecovery(t);
-                    actor.LocalTimeScale = Mathf.Lerp(targetScale, request.OriginalLocalTimeScale, eased);
-                    if (elapsed < recoverDuration) yield return null;
-                }
+                float remaining = (float)(request.EndsAt - Time.unscaledTimeAsDouble);
+                if (remaining < recovery)
+                    actor.LocalTimeScale = Mathf.Lerp(targetScale, request.OriginalLocalTimeScale,
+                        EaseImpactRecovery(1f - remaining / recovery));
+                yield return null;
             }
 
             if (actor != null) actor.LocalTimeScale = request.OriginalLocalTimeScale;

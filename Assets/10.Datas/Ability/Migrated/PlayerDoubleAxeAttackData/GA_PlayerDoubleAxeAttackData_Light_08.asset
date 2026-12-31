@@ -90,7 +90,9 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - receivesImbuedHeat: 1
+      - impactRole: 1
+        contactFeedback: {fileID: 11400000, guid: 50ca0cfa0f5475c42a59f1a236a99235, type: 2}
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 1
         damage: 95
         poiseDamage: 15
@@ -138,13 +140,13 @@ MonoBehaviour:
             trailIntensity: 0.69200003
             fakeImpactSlowScale: 0.88350004
             fakeImpactDuration: 0.03595
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.043
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0

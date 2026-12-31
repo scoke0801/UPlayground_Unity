@@ -18,7 +18,9 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - receivesImbuedHeat: 1
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: ffbae3bc5cdbaf64e908421d7064af17, type: 2}
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 1
         damage: 123
         poiseDamage: 30

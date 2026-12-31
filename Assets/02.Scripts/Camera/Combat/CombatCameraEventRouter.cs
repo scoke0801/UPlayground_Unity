@@ -59,7 +59,9 @@ namespace UPlayGround.CameraSystem
             _perfectGuardFovData = data;
         }
 
-        public void Play(in CombatCameraIntent intent)
+        public void Play(in CombatCameraIntent intent) => Play(intent, 1f, 0f);
+
+        private void Play(in CombatCameraIntent intent, float gain, float downward)
         {
             if (_cameraManager == null)
                 return;
@@ -73,11 +75,11 @@ namespace UPlayGround.CameraSystem
                 if (!RollTriggerChance(profile))
                     return;
 
-                PlayProfile(intent, profile);
+                PlayProfile(intent, profile, gain, downward);
                 return;
             }
 
-            PlayFallback(intent);
+            PlayFallback(intent, gain, downward);
         }
 
         public bool TryPlayKill(Transform victim)
@@ -189,10 +191,10 @@ namespace UPlayGround.CameraSystem
 
         public void PlayPlayerAttackHit(
             in CombatCameraAttackContext attackData,
-            in PlayerAttackHitFeedbackProfile profile)
+            in PlayerAttackHitFeedbackProfile profile, float gain = 1f, float downward = 0f)
         {
             CombatCameraIntent intent = CreatePlayerAttackHitIntent(attackData, profile);
-            Play(intent);
+            Play(intent, gain, downward);
         }
 
         public static CombatCameraIntent CreatePlayerAttackHitIntent(
@@ -295,15 +297,18 @@ namespace UPlayGround.CameraSystem
                 target, focus ?? target.position, strength, maxAngle, duration, manualInputSuppressDuration));
         }
 
-        private void PlayFallback(in CombatCameraIntent intent)
+        private static Vector3 PunchDirection(Vector3 direction, float downward)
+            => downward > 0f ? Vector3.Lerp(direction.normalized, Vector3.down, downward).normalized : direction;
+
+        private void PlayFallback(in CombatCameraIntent intent, float gain, float downward)
         {
             if (intent.Type == CombatCameraIntentType.PerfectGuard && _perfectGuardFovData != null)
                 _cameraManager.PlayEffect(_perfectGuardFovData);
 
-            float shakeScale = GetShakeScale();
+            float shakeScale = GetShakeScale() * gain;
             if (intent.PunchStrength > 0f && intent.HitDirection.sqrMagnitude > 0.0001f)
                 _cameraManager.Punch(
-                    intent.HitDirection,
+                    PunchDirection(intent.HitDirection, downward),
                     intent.PunchStrength * shakeScale,
                     intent.PunchDuration);
 
@@ -315,7 +320,8 @@ namespace UPlayGround.CameraSystem
                     intent.HitPoint);
         }
 
-        private void PlayProfile(in CombatCameraIntent intent, CombatCameraProfileSO profile)
+        private void PlayProfile(in CombatCameraIntent intent, CombatCameraProfileSO profile,
+            float gain = 1f, float downward = 0f)
         {
             float sequenceScale = GetSequenceIntensity();
 
@@ -328,10 +334,10 @@ namespace UPlayGround.CameraSystem
                 }
             }
 
-            float shakeScale = GetShakeScale();
+            float shakeScale = GetShakeScale() * gain;
             if (profile.usePunch && shakeScale > 0f && intent.HitDirection.sqrMagnitude > 0.0001f)
                 _cameraManager.Punch(
-                    intent.HitDirection,
+                    PunchDirection(intent.HitDirection, downward),
                     profile.punchStrength * shakeScale,
                     profile.punchDuration);
 

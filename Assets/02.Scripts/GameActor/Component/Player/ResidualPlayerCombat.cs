@@ -22,6 +22,7 @@ namespace UPlayGround.Components
         ISpecialBreakAttackMotionEventTarget
     {
         private readonly HashSet<IDamageable> _hitTargets = new();
+        private readonly PlayerContactHistory _contactHistory = new();
         private readonly List<CombatHit> _detectedHits = new(32);
         private static readonly Func<Transform, bool> WarpDamageableFilter = static t =>
         {
@@ -32,6 +33,7 @@ namespace UPlayGround.Components
         private CompanionActor _companion;
         public bool IsCompanion => _companion != null;
         internal bool CompanionHit { get; private set; }
+        internal bool CompanionCollisionOpen => _isCollisionEnabled;
         internal bool StartedContact { get; private set; }
         private bool _breakSoundPlayed;
         private PlayerActor _ownerPlayer;
@@ -55,6 +57,7 @@ namespace UPlayGround.Components
             _hitTargets.Clear();
             _attackInfoBase = info?.baseInfo;
             _attackData = data;
+            _contactHistory.Restore(null, null);
         }
         internal Data.Projectile.ProjectileDefinitionSO GetShotDefinition(int index) =>
             _attackInfoBase?.GetHitPhase(index)?.projectileDefinition;
@@ -111,7 +114,8 @@ namespace UPlayGround.Components
             _ownerPlayer = snapshot.OwnerPlayer;
             _motionAnimator = GetComponentInChildren<UPlayGround.Animation.ActorAnimator>(true);
             _ownerType = snapshot.CharacterType;
-            _attackData = CopyAttackData(snapshot.CurrentAttackData);
+            _attackData = PlayerAttackController.Copy(snapshot.CurrentAttackData);
+            _contactHistory.Restore(_attackData, snapshot.DirectTargets);
             _attackInfoBase = snapshot.CurrentAttackInfoBase;
             _hitPhases = snapshot.HitPhases;
             _targetLayerMask = snapshot.TargetLayerMask;
@@ -162,8 +166,9 @@ namespace UPlayGround.Components
         public void BeginCollision(in CollisionRequest request)
         {
             StartedContact = true;
-            ClearHitTargets();
-            SetHitPhaseIndex(request.HitPhaseIndex);
+            int index = request.HitPhaseIndex;
+            _contactHistory.Begin(_attackData, index, Phase(index), Phase(index + 1), _hitTargets);
+            SetHitPhaseIndex(index);
 
             if (request.IsExplicit)
             {
@@ -279,9 +284,7 @@ namespace UPlayGround.Components
                 return;
             }
 
-            var phase = _attackInfoBase != null
-                ? _attackInfoBase.GetHitPhase(hitPhaseIndex)
-                : GetHitPhase(_hitPhases, hitPhaseIndex);
+            var phase = Phase(hitPhaseIndex);
             if (phase == null)
             {
                 Debug.LogWarning($"[ResidualAttack] Hit phase skipped: phase missing. phase={hitPhaseIndex}, hasInfoBase={_attackInfoBase != null}, hitPhaseCount={_hitPhases?.Count ?? 0}");
@@ -377,6 +380,7 @@ namespace UPlayGround.Components
                 _attackData.attackDirection = hit.AttackDirection;
 
                 _hitTargets.Add(hit.Damageable);
+                _contactHistory.Record(hit.Damageable);
                 var gauge = (hit.Damageable as MonsterActor)?.BreakGauge;
                 ulong before = gauge != null ? gauge.ExposureSequence : 0;
                 CombatResult result = hit.Damageable.ReceiveHit(HitRequest.FromAttackData(_attackData));
@@ -398,8 +402,10 @@ namespace UPlayGround.Components
                     }
                     continue;
                 }
+                if (!CombatFeedbackDispatcher.IsDamageContact(result)) continue;
                 ShowDamageFloater(result);
-                ActorSvc.Objects?.ShowFX(GetHitFxKey(_attackData), hit.HitPoint);
+                CombatFeedbackDispatcher.ShowHitFx(CombatFeedbackContext.FromCombatResult(
+                    result, hit.HitPoint, GetHitFxKey(_attackData)));
                 OnAttackHit?.Invoke(_attackData);
                 _ownerPlayer?.GetCombat()?.NotifyAttackHit(_attackData);
                 Debug.Log($"[ResidualAttack] Hit applied. target={hit.HitObject?.name}, damage={_attackData.damage}, phase={_attackData.hitPhaseIndex}, point={hit.HitPoint}");
@@ -422,53 +428,7 @@ namespace UPlayGround.Components
             }
         }
 
-        private static AttackData CopyAttackData(AttackData source)
-        {
-            if (source == null) return null;
-
-            return new AttackData
-            {
-                motionAsset = source.motionAsset,
-                motionKey = source.motionKey,
-                abilityId = source.abilityId,
-                abilityVariantId = source.abilityVariantId,
-                reactionProfile = source.reactionProfile,
-                damage = source.damage,
-                environment = source.environment,
-                imbuedEnvironmentHeat = source.imbuedEnvironmentHeat,
-                imbuedHeatSourceId = source.imbuedHeatSourceId,
-                poiseDamage = source.poiseDamage,
-                breakDamage = source.breakDamage,
-                damageMultiplier = source.damageMultiplier,
-                poiseMultiplier = source.poiseMultiplier,
-                breakDamageMultiplier = source.breakDamageMultiplier,
-                reactionDuration = source.reactionDuration,
-                forceReaction = source.forceReaction,
-                forceBreakExpose = source.forceBreakExpose,
-                interruptActions = source.interruptActions,
-                attackKind = source.attackKind,
-                reactionType = source.reactionType,
-                attacker = source.attacker,
-                hitPoint = source.hitPoint,
-                hitTarget = source.hitTarget,
-                criticalMultiplier = source.criticalMultiplier,
-                isCounterAttack = source.isCounterAttack,
-                useCounterHitFeedback = source.useCounterHitFeedback,
-                attackDirection = source.attackDirection,
-                hitParticleName = source.hitParticleName,
-                defenseType = source.defenseType,
-                pullForce = source.pullForce,
-                airborneForce = source.airborneForce,
-                knockbackForce = source.knockbackForce,
-                knockbackDrag = source.knockbackDrag,
-                airborneSlamSpeed = source.airborneSlamSpeed,
-                grabDuration = source.grabDuration,
-                victimForcedMotionSlot = source.victimForcedMotionSlot,
-                guaranteedReaction = source.guaranteedReaction,
-                hitPhaseIndex = source.hitPhaseIndex,
-                reactionData = source.reactionData,
-            };
-        }
+        private HitPhaseData Phase(int index) => GetHitPhase(_attackInfoBase?.hitPhases ?? _hitPhases, index);
 
         private static HitPhaseData GetHitPhase(IReadOnlyList<HitPhaseData> phases, int index)
         {
@@ -529,7 +489,7 @@ namespace UPlayGround.Components
             _lastFeedbackTime = Time.unscaledTime;
             float duration = _hitStopDuration;
             float scale = _hitStopTimeScale;
-            if (_attackData.HasMotionImpact)
+            if (_attackData.HasExplicitHitStop || _attackData.HasMotionImpact)
             {
                 var reaction = _attackData.ResolveReactionData();
                 if (reaction != null)

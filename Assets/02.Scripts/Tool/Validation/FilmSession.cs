@@ -5,15 +5,18 @@ using Cysharp.Threading.Tasks;
 using Newtonsoft.Json;
 using Unity.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UPlayGround.Data.EnumType;
+using UPlayGround.Data.Combat;
 using UPlayGround.Data.UI;
 using UPlayGround.Data.Path;
 using UPlayGround.Data.Save;
 using UPlayGround.Components;
 using UPlayGround.Combat;
 using UPlayGround.Dialogue;
+using UPlayGround.Gameplay.Encounter;
 using UPlayGround.Gameplay.World.LivingWorld;
 using UPlayGround.Manager;
 using UPlayGround.Manager.World;
@@ -39,6 +42,13 @@ namespace UPlayGround.Tool
         private sealed class Shot
         {
             public string name;
+            public string lead;
+            public string[] skills;
+            public string arenaFlag;
+            public float[][] formation;
+            public float distance;
+            public int partyLevel;
+            public bool flanks, requireSwap;
             public string[] party;
             public string section;
             public int frames, settle;
@@ -74,6 +84,53 @@ namespace UPlayGround.Tool
         private FileStream _sound;
         private bool _recording;
         private int _channels;
+        private string _filmEncoder;
+
+#if UNITY_EDITOR
+        // 격리 플레이에서 호출한다. 에디터의 게임 뷰 크기를 그대로 사용하고 종료 요청은 보내지 않는다.
+        public static void RecordEditor(string path, string encoder)
+        {
+            if (!Application.isPlaying || FindFirstObjectByType<FilmSession>()) throw new InvalidOperationException("플레이 및 녹화 상태 확인 필요");
+            new GameObject(nameof(FilmSession)).AddComponent<FilmSession>().RunEditor(path, encoder).Forget();
+        }
+
+        private async UniTask RunEditor(string path, string encoder)
+        {
+            _folder = Path.GetDirectoryName(Path.GetFullPath(path));
+            var previous = Time.captureDeltaTime;
+            var invincible = PlayerActor.IsTrainingInvincible;
+            var mixers = Resources.FindObjectsOfTypeAll<UnityEngine.Audio.AudioMixer>();
+            var levels = new System.Collections.Generic.Dictionary<UnityEngine.Audio.AudioMixer, float>();
+            try
+            {
+                foreach (var mixer in mixers)
+                    if (mixer.GetFloat("BGMVolume", out float level) && mixer.SetFloat("BGMVolume", -80f)) levels[mixer] = level;
+                _filmEncoder = encoder;
+                _plan = JsonConvert.DeserializeObject<Plan>(File.ReadAllText(path));
+                _plan.width = Screen.width & ~1;
+                _plan.height = Screen.height & ~1;
+                foreach (var shot in _plan.shots)
+                    if (shot.inputs != null)
+                        foreach (var cue in shot.inputs)
+                            if (!string.IsNullOrEmpty(cue.button)) cue.parsed = Enum.Parse<GamepadButton>(cue.button);
+                _pad = InputSystem.AddDevice<Gamepad>();
+                PlayerActor.IsTrainingInvincible = true;
+                File.WriteAllText(Path.Combine(_folder,"screen.txt"), $"{_plan.width} {_plan.height} {levels.Count}");
+                bool ok = await CaptureFilmSequence();
+                File.WriteAllText(Path.Combine(_folder,"result.txt"), ok ? "OK" : "PARTIAL");
+            }
+            catch (Exception e) { File.WriteAllText(Path.Combine(_folder,"result.txt"), e.ToString()); }
+            finally
+            {
+                Time.captureDeltaTime = previous;
+                PlayerActor.IsTrainingInvincible = invincible;
+                foreach (var pair in levels) if (pair.Key) pair.Key.SetFloat("BGMVolume", pair.Value);
+                if (_pad != null) InputSystem.RemoveDevice(_pad);
+                if (_texture) Destroy(_texture);
+                Destroy(gameObject);
+            }
+        }
+#endif
 
 #if !UNITY_EDITOR
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -164,10 +221,15 @@ namespace UPlayGround.Tool
             }
         }
 
-        private bool HasFilmDisplay() => Application.isFocused &&
+        private bool HasFilmDisplay() =>
+#if UNITY_EDITOR
+            (Screen.width & ~1) == _plan.width && (Screen.height & ~1) == _plan.height;
+#else
+            Application.isFocused &&
             Screen.fullScreenMode == FullScreenMode.ExclusiveFullScreen &&
             Screen.width == _plan.width && Screen.height == _plan.height &&
             Screen.currentResolution.width == _plan.width && Screen.currentResolution.height == _plan.height;
+#endif
 
         private async UniTask CheckFilmDisplay()
         {
@@ -239,13 +301,33 @@ namespace UPlayGround.Tool
         private async UniTask PrepareFilmParty(Shot shot)
         {
             var party = PartyManager.Instance;
-            var order = Array.ConvertAll(shot.party ?? _plan.party ?? new[] { _plan.character }, Enum.Parse<CharacterActorType>);
+            var order = Array.ConvertAll(shot.party ?? _plan.party ?? new[] { shot.lead ?? _plan.character }, Enum.Parse<CharacterActorType>);
+            // 기존 조작 캐릭터가 새 편성에 남으면 편성 순서만 바뀐다. 촬영 주역부터 확정한다.
+            if (shot.lead != null && party.ActiveCharacterType != order[0])
+            {
+                party.EnsureCharacterUnlocked(order[0]);
+                if (!await party.SetBattleOrderAsync(new[] { order[0] }) || party.ActiveCharacterType != order[0])
+                    throw new InvalidOperationException("촬영 주역 전환 실패 " + shot.lead);
+                await UniTask.DelayFrame(_plan.fps);
+            }
             bool same = party.BattleOrder.Count == order.Length;
             for (int i = 0; same && i < order.Length; i++) same = party.BattleOrder[i] == order[i];
-            if (same) return;
-            foreach (var member in order) party.EnsureCharacterUnlocked(member);
-            if (!await party.SetBattleOrderAsync(order)) throw new InvalidOperationException("촬영 편성 실패");
-            await UniTask.DelayFrame(_plan.fps);
+            if (!same)
+            {
+                foreach (var member in order) party.EnsureCharacterUnlocked(member);
+                if (!await party.SetBattleOrderAsync(order)) throw new InvalidOperationException("촬영 편성 실패");
+                await UniTask.DelayFrame(_plan.fps);
+            }
+            if (shot.action == "duel" && shot.partyLevel > 0)
+            {
+                foreach (var member in order)
+                {
+                    party.SetLevelForDebug(member, shot.partyLevel);
+                    if (party.GetLevel(member) != shot.partyLevel) throw new InvalidOperationException("전투 레벨 준비 실패");
+                }
+                await UniTask.DelayFrame(2);
+                party.HealAllParty(true);
+            }
         }
 
         private async UniTask RecordShot(Shot shot, string work, int attempt)
@@ -271,7 +353,7 @@ namespace UPlayGround.Tool
                 }
                 _encoder = Process.Start(new System.Diagnostics.ProcessStartInfo
                 {
-                    FileName = Environment.GetEnvironmentVariable("UPLAY_FILM_FFMPEG") ?? "ffmpeg.exe",
+                    FileName = _filmEncoder ?? Environment.GetEnvironmentVariable("UPLAY_FILM_FFMPEG") ?? "ffmpeg.exe",
                     WorkingDirectory = work, UseShellExecute = false, CreateNoWindow = true,
                     RedirectStandardInput = true,
                     Arguments = $"-nostdin -loglevel error -n -f rawvideo -pixel_format rgb24 -video_size {w}x{h} -framerate {_plan.fps} -i pipe:0 -vf vflip -c:v libx264 -preset veryfast -crf 15 -pix_fmt yuv420p video.mp4"
@@ -282,7 +364,7 @@ namespace UPlayGround.Tool
                 if (attempt > 1 && shot.action == "roam") _frame -= 3 * _plan.fps;
                 for (; _frame < shot.frames; _frame++)
                 {
-                    QueueInput();
+                    if (shot.action != "duel") QueueInput();
                     scene.Tick(_frame);
                     await UniTask.WaitForEndOfFrame(this);
                     WriteAudio(_frame >= 0);
@@ -292,6 +374,11 @@ namespace UPlayGround.Tool
                     _texture.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
                     _texture.GetRawTextureData<byte>().CopyTo(_pixels);
                     _encoder.StandardInput.BaseStream.Write(_pixels, 0, _pixels.Length);
+                    if (scene.DuelEnded)
+                    {
+                        File.WriteAllText(Path.Combine(work, "frames.txt"), (_frame + 1).ToString());
+                        break;
+                    }
                 }
                 // 정면 컷은 보스의 첫 공격 전에 닫고, 녹화 밖에서 연출의 정상 종료까지 검사한다.
                 for (int i = 0; scene.WaitingForIntro && i < 2 * _plan.fps; i++)
@@ -341,6 +428,13 @@ namespace UPlayGround.Tool
             private readonly PlayerActor _player;
             private readonly FilmSession _owner;
             private MonsterActor _target;
+            private MonsterActor[] _flanks;
+            private DungeonBossEncounter _arena;
+            private Pose _returnPose;
+            private bool _resumeEncounter;
+            private MonsterActor[] _wave;
+            private float[] _health;
+            private int _nextWave = -1, _peakHits;
             private ActorRagdoll _body;
             private MonsterIntroPlayer _intro;
             private UI_Scene_GuildQuestBoard _board;
@@ -348,6 +442,11 @@ namespace UPlayGround.Tool
             private Vector3 _start, _direction;
             private int _choice = -1, _opened = -1, _lastPress = -100, _joins;
             private bool _seen, _done, _engaged;
+            private int _ending = -1;
+            public bool DuelEnded => _ending >= 0 && _owner._frame >= _ending;
+            private bool _priorUnlock;
+            private int _usedSkills;
+            private int _callFrame = -1;
             private IDisposable _targetLease;
             private System.Collections.Generic.List<GameObject> _hiddenMonsters;
             private EnvironmentController _sky;
@@ -369,6 +468,19 @@ namespace UPlayGround.Tool
             public void Begin()
             {
                 var shot = _s;
+                if (shot.action == "demo")
+                {
+                    var party = PartyManager.Instance;
+                    _priorUnlock = party.IsPracticeUnlockAll;
+                    party.SetFilmSkills(_initial, shot.skills);
+                    party.SetPracticeUnlockAll(true);
+                    BeginArena();
+                }
+                if (shot.action == "duel")
+                {
+                    PlayerActor.IsTrainingInvincible = false;
+                    if (!string.IsNullOrEmpty(shot.arenaFlag)) BeginArenaDuel();
+                }
                 if (shot.action == "intro")
                 {
                     // 재시도 대기 중에는 보스가 연출을 먼저 소비하지 않도록 촬영 직전에 재무장한다.
@@ -431,13 +543,14 @@ namespace UPlayGround.Tool
 
             public void Tick(int frame)
             {
-                if (frame == -Math.Min(30, _s.settle) && _s.action == "auto" && _s.clearRadius > 0f)
+                if (frame == -Math.Min(30, _s.settle) && (_s.action == "duel" ||
+                    ((_s.action is "auto" or "link") && _s.clearRadius > 0f)))
                 {
                     // 직전 조우 지역에 남은 동료만 준비 구간에 합류시킨 뒤 평소 대형으로 이동시킨다.
                     var leader = _player.transform;
                     int slot = 0;
                     foreach (var ally in FindObjectsByType<CompanionActor>(FindObjectsSortMode.None))
-                        if ((ally.transform.position - leader.position).sqrMagnitude > _s.clearRadius * _s.clearRadius)
+                        if ((ally.transform.position - leader.position).sqrMagnitude > Mathf.Max(16f, _s.clearRadius * _s.clearRadius))
                         {
                             var offset = Quaternion.AngleAxis(120f * slot++, Vector3.up) * leader.forward * 2f;
                             ally.TakePlace(new Pose(leader.position + offset, leader.rotation));
@@ -448,6 +561,10 @@ namespace UPlayGround.Tool
                     CheckSurroundings(true);
                 switch (_s.action)
                 {
+                    case "portrait":
+                        _owner._subject = _player.transform;
+                        _done = _player.CharacterType == _initial;
+                        break;
                     case null: _done = true; break;
                     case "hud":
                         if (frame >= 0 && (!UIManager.Instance.IsUIActive(UIKeyType.HudPlayerInfo.ToKey()) ||
@@ -503,6 +620,28 @@ namespace UPlayGround.Tool
                             _done = true;
                         }
                         break;
+                    case "duel":
+                        if (_ending >= 0) break;
+                        if (!_target && frame % 5 == 0) _target = Nearby<MonsterActor>();
+                        if (_target && !_engaged && _target.Detection != null)
+                        {
+                            if (PartyManager.Instance.BattleOrder.Count != _s.party.Length ||
+                                FindObjectsByType<CompanionActor>(FindObjectsSortMode.None).Length < _s.party.Length - 1)
+                                Fail("보스전 편성 누락");
+                            _target.OnDied += EndDuel;
+                            _target.Detection.AcquireEncounterTarget(_player.transform);
+                            _engaged = true;
+                        }
+                        if (frame > 5 * _owner._plan.fps && !_engaged) Fail("보스가 전장에 없음");
+                        if (frame >= 0 && _target && !_target.IsAlive()) EndDuel(_target);
+                        if (frame >= 0 && !_player.IsAlive()) EndDuel(null);
+                        if (frame >= 0 && _target && _ending < 0 && Time.timeScale > 0f)
+                            Fight(frame);
+                        break;
+                    case "demo":
+                        if (frame >= -Math.Min(8, _s.settle)) FilmArena(frame);
+                        break;
+                    case "link":
                     case "auto": case "ultimate": case "ragdoll": case "motion":
                         if (frame >= -Math.Min(8, _s.settle)) Combat(frame);
                         break;
@@ -581,6 +720,168 @@ namespace UPlayGround.Tool
                 return MonsterFatalDamageResolution.Prevented;
             }
 
+            private void Fight(int frame)
+            {
+                var state = new GamepadState();
+                var delta = _target.transform.position - _player.transform.position;
+                delta.y = 0f;
+                var direction = Vector3.ProjectOnPlane(_owner._camera.transform.forward, Vector3.up).normalized;
+                float angle = Vector3.SignedAngle(direction, delta, Vector3.up) * Mathf.Deg2Rad;
+                bool locked = CameraManager.Instance.GetLockOnTarget() != null;
+                int beat = frame % 149;
+                if (!locked && frame % 20 == 3) state = state.WithButton(GamepadButton.RightStick);
+                if (!locked) state.rightStick.x = Mathf.Clamp(angle, -.65f, .65f);
+                if (_target.BreakGauge && _target.BreakGauge.IsExposed)
+                {
+                    if (_target.BreakGauge.CanCallCompanion && frame % 8 == 2)
+                        state = state.WithButton(GamepadButton.RightShoulder);
+                    else if (!_target.BreakGauge.CanCallCompanion && frame % 12 == 1) state.rightTrigger = 1;
+                }
+                else if (_s.distance > 0)
+                {
+                    // 원거리 전투에서는 동료가 전열을 잡을 공간을 남기고, 접근하면 옆으로 빠진다.
+                    float gap = delta.magnitude;
+                    float side = (frame / 145) % 2 == 0 ? 1 : -1;
+                    if (gap < 4.2f)
+                    {
+                        state.leftStick = new Vector2(.75f * side, -.65f);
+                        if (frame % 28 < 4) state = state.WithButton(GamepadButton.East);
+                    }
+                    else if (gap > _s.distance + 2f)
+                        state.leftStick = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+                    else if (beat >= 124)
+                        state.leftStick = new Vector2(side * .65f, gap < _s.distance ? -.42f : .2f);
+                    else if (beat < 16 && frame > 149)
+                    {
+                        state.leftTrigger = 1;
+                        if (beat >= 4 && beat < 10)
+                            state = state.WithButton((frame / 149) % 2 == 0 ? GamepadButton.West : GamepadButton.North);
+                    }
+                    else if (beat % 22 < 7) state = state.WithButton(GamepadButton.West);
+                }
+                else if (delta.magnitude > 2.35f)
+                    state.leftStick = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+                else if (beat >= 108 && beat < 125)
+                {
+                    state.leftStick = new Vector2((frame / 149) % 2 == 0 ? .9f : -.9f, -.3f);
+                    if (beat < 112) state = state.WithButton(GamepadButton.East);
+                }
+                else if (beat < 108 && beat % 19 < 5)
+                    state = state.WithButton(beat >= 76 ? GamepadButton.North : GamepadButton.West);
+                InputSystem.QueueStateEvent(_owner._pad, state);
+            }
+
+            private void EndDuel(MonsterActor defeated)
+            {
+                if (_ending >= 0) return;
+                _ending = Math.Max(0, _owner._frame) + 3 * _owner._plan.fps;
+                InputSystem.QueueStateEvent(_owner._pad, new GamepadState());
+                _done = true;
+                Debug.Log($"[Film] 전투 종료 보스 처치={defeated != null} 프레임={_owner._frame}");
+            }
+
+            private void BeginArenaDuel()
+            {
+                if (_s.formation?.Length != 1 || _s.partyLevel <= 0) Fail("보스 한 명과 전투 레벨 필요");
+                BeginArena();
+                SpawnWave();
+                _target = _wave[0];
+                _target.ApplyRuntimeLevel(_s.partyLevel);
+                _target.SetHealth(_target.MaxHealth);
+            }
+
+            private void BeginArena()
+            {
+                foreach (var encounter in FindObjectsByType<DungeonBossEncounter>(FindObjectsSortMode.None))
+                {
+                    if (encounter.DefeatedFlag != _s.arenaFlag) continue;
+                    if (_arena) Fail("촬영 전장 중복");
+                    _arena = encounter;
+                }
+                if (!_arena || _s.formation == null || _s.formation.Length == 0) Fail("촬영 전장 또는 대형 없음");
+                if (_arena.CurrentActor) Fail("진행 중인 보스 조우");
+                var center = ArenaGround(_arena.transform.position);
+                _returnPose = new Pose(_player.transform.position, _player.transform.rotation);
+                _resumeEncounter = _arena.enabled;
+                _arena.enabled = false;
+                _player.PlaceAtPose(center, _returnPose.rotation);
+                _wave = new MonsterActor[_s.formation.Length];
+                _health = new float[_wave.Length];
+            }
+
+            private Vector3 ArenaGround(Vector3 point)
+            {
+                if (!NavMesh.SamplePosition(point, out var hit, 2f, NavMesh.AllAreas))
+                    Fail("전장 바닥을 찾지 못함 " + point);
+                return hit.position + Vector3.up * .08f;
+            }
+
+            private void SpawnWave()
+            {
+                var origin = _player.transform.position;
+                var forward = Vector3.ProjectOnPlane(_owner._camera.transform.forward, Vector3.up).normalized;
+                var right = Vector3.Cross(Vector3.up, forward);
+                _player.PlaceAtPose(origin, Quaternion.LookRotation(forward));
+                for (int i = 0; i < _wave.Length; i++)
+                {
+                    var offset = _s.formation[i];
+                    var point = ArenaGround(origin + right * offset[0] + forward * offset[1]);
+                    var facing = Quaternion.LookRotation(Vector3.ProjectOnPlane(origin - point, Vector3.up));
+                    var foe = ActorSpawnManager.Instance.SpawnActor(_s.subject, point, facing, null, null) as MonsterActor;
+                    if (!foe) Fail("몬스터 생성 실패 " + _s.subject);
+                    _wave[i] = foe;
+                    // 처치 보상과 월드 기록만 막고 전투 판단, 피격, 사망은 필드 규칙을 따른다.
+                    foe.IsTrainingOpponent = true;
+                    // 보스는 레벨과 편성을 확인한 뒤 교전을 시작한다.
+                    if (_s.action != "duel") foe.Detection?.AcquireEncounterTarget(_player.transform);
+                    _health[i] = foe.CurrentHealth;
+                }
+            }
+
+            private void FilmArena(int frame)
+            {
+                if (frame == -Math.Min(8, _s.settle)) SpawnWave();
+                if (frame < 0) return;
+                if (Mathf.Abs(_player.transform.position.y - _arena.transform.position.y) > 8f)
+                    Fail("촬영 전장 이탈");
+                int alive = 0, hits = 0;
+                for (int i = 0; i < _wave.Length; i++)
+                {
+                    var foe = _wave[i];
+                    if (!foe) continue;
+                    if (foe.IsAlive()) alive++;
+                    if (foe.CurrentHealth < _health[i]) hits++;
+                    _health[i] = foe.CurrentHealth;
+                }
+                _peakHits = Math.Max(_peakHits, hits);
+                if (alive == 0 && frame + 2 * _owner._plan.fps < _s.frames)
+                {
+                    if (_nextWave < 0) _nextWave = frame + _owner._plan.fps;
+                    if (frame == _nextWave)
+                    {
+                        ClearWave();
+                        SpawnWave();
+                        _nextWave = -1;
+                    }
+                }
+                int count = _s.skills?.Length ?? 0;
+                for (int i = 0; i < count; i++)
+                    if (_player.Abilities.GetPlayerCooldownRemaining(PlayerSkillLayout.At(i)) > 0)
+                        _usedSkills |= 1 << i;
+                _done = count == 0 ? _peakHits > 0 : _usedSkills == (1 << count) - 1;
+            }
+
+            private void ClearWave()
+            {
+                if (_wave == null) return;
+                foreach (var foe in _wave)
+                    if (foe)
+                    {
+                        foe.gameObject.SetActive(false);
+                        Destroy(foe.gameObject);
+                    }
+            }
+
             private void Combat(int f)
             {
                 var party = PartyManager.Instance;
@@ -590,10 +891,26 @@ namespace UPlayGround.Tool
                     _start = _player.transform.position;
                     _direction = Vector3.ProjectOnPlane(_owner._camera.transform.forward, Vector3.up).normalized;
                     _player.PlaceAtPose(_start, Quaternion.LookRotation(_direction));
+                    float distance = _s.distance > 0 ? _s.distance : close ? 1.6f : 4f;
                     _target = ActorSpawnManager.Instance.SpawnActor(_s.subject,
-                        _start + _direction * (close ? 1.6f : 4f), Quaternion.LookRotation(-_direction), null, null) as MonsterActor;
+                        _start + _direction * distance, Quaternion.LookRotation(-_direction), null, null) as MonsterActor;
                     if (!_target) Fail("전투 상대 생성 실패");
                     _target.IsTrainingOpponent = true;
+                    if (_s.flanks)
+                    {
+                        _flanks = new MonsterActor[2];
+                        var right = Vector3.Cross(Vector3.up, _direction);
+                        for (int i = 0; i < _flanks.Length; i++)
+                        {
+                            var pos = _start + _direction * distance + right * (i == 0 ? -3.5f : 3.5f);
+                            var foe = ActorSpawnManager.Instance.SpawnActor(_s.subject, pos,
+                                Quaternion.LookRotation(_start - pos), null, null) as MonsterActor;
+                            if (!foe) Fail("좌우 전투 상대 생성 실패");
+                            _flanks[i] = foe;
+                            foe.IsTrainingOpponent = true;
+                            if (_s.action == "auto") foe.Detection?.AcquireEncounterTarget(_player.transform);
+                        }
+                    }
                     if (!close) _targetLease = _target.OverrideFatalDamagePolicy(this);
                     _body = _target.GetComponentInChildren<ActorRagdoll>();
                     if (_s.action == "ragdoll") _target.SetHealth(1);
@@ -611,13 +928,31 @@ namespace UPlayGround.Tool
                     return;
                 }
                 // 동료가 교전 대상으로 선택할 수 있도록 준비 구간에 골렘의 위협 대상을 지정한다.
-                if (_s.action == "auto" && f == -1 && _target && _target.Detection != null)
+                if ((_s.action is "auto" or "link") && f == -1 && _target && _target.Detection != null)
                     _target.Detection.AcquireEncounterTarget(_player.transform);
+                if (_s.action == "link" && _target && _target.BreakGauge)
+                {
+                    var gauge = _target.BreakGauge;
+                    if (f == -2 && !gauge.TryPrepareInterruptWindow(.05f)) Fail("협공 준비 실패");
+                    if (f >= 0 && _callFrame < 0 && gauge.HasLink &&
+                        party.TryGetBreakLink(out var enemy, out _) && enemy == _target)
+                        _callFrame = f + 3;
+                    if (_callFrame >= 0)
+                    {
+                        int elapsed = f - _callFrame;
+                        if (elapsed == 0) _owner.PressFilmButton(GamepadButton.RightShoulder);
+                        if (elapsed == 18 || elapsed == 27) _owner.PressFilmButton(GamepadButton.RightTrigger);
+                        _seen |= elapsed > 0 && gauge.LinkPaused;
+                        _done |= _seen && _player.PlayerController?.CurrentState?.StateId == UPlayGround.State.ActorStateId.SpecialBreakAttack;
+                    }
+                }
                 if (_target && _target.CurrentHealth > 0 && _target.CurrentHealth < _target.MaxHealth)
                 {
                     _target.SetHealth(_target.MaxHealth);
-                    if (f >= 0 && _s.action == "auto") _done = party.BattleOrder.Count > 1;
+                    if (f >= 0 && _s.action == "auto") _seen = true;
                 }
+                if (_s.action == "auto" && _seen && party.BattleOrder.Count > 1)
+                    _done |= !_s.requireSwap || party.ActiveCharacterType != _initial;
                 if (_s.action != "ultimate") return;
                 if (!_target || !_target.IsAlive()) Fail("궁극기 연계 대상 소실");
                 if (f == 20 && !_player.RequestPartyUltimate()) Fail("궁극기 시작 거절");
@@ -635,6 +970,35 @@ namespace UPlayGround.Tool
 
             public void Cleanup()
             {
+                if (_flanks != null)
+                    foreach (var foe in _flanks)
+                        if (foe)
+                        {
+                            foe.gameObject.SetActive(false);
+                            Destroy(foe.gameObject);
+                        }
+                if (_s.action == "duel")
+                {
+                    if (_target) _target.OnDied -= EndDuel;
+                    PlayerActor.IsTrainingInvincible = true;
+                }
+                if (_s.action == "demo" || _arena)
+                {
+                    try
+                    {
+                        ClearWave();
+                        if (_wave != null && _player) _player.PlaceAtPose(_returnPose.position, _returnPose.rotation);
+                    }
+                    finally
+                    {
+                        if (_arena && _resumeEncounter) _arena.enabled = true;
+                        if (_s.action == "demo")
+                        {
+                            PartyManager.Instance.SetFilmSkills(_initial, null);
+                            PartyManager.Instance.SetPracticeUnlockAll(_priorUnlock);
+                        }
+                    }
+                }
                 _targetLease?.Dispose();
                 _targetLease = null;
                 if (_hiddenMonsters != null)
@@ -663,7 +1027,7 @@ namespace UPlayGround.Tool
                     _target.Detection?.ForceResetTarget();
                 }
                 if (_s.action == "ultimate") PartyManager.Instance.EndFilmChain();
-                if (_target && _s.action is "auto" or "ultimate" or "motion" or "ragdoll")
+                if (_target && _s.action is "auto" or "ultimate" or "motion" or "ragdoll" or "link")
                 {
                     _target.gameObject.SetActive(false);
                     Destroy(_target.gameObject);
@@ -676,7 +1040,9 @@ namespace UPlayGround.Tool
                 var center = _s.teleport != null ? Point(_s.teleport) : _player.transform.position;
                 foreach (var monster in FindObjectsByType<MonsterActor>(FindObjectsSortMode.None))
                 {
-                    if (!monster || monster == _target || !monster.gameObject.activeInHierarchy || !monster.IsAlive()
+                    if (!monster || monster == _target || (_flanks != null && Array.IndexOf(_flanks, monster) >= 0)
+                        || (_wave != null && Array.IndexOf(_wave, monster) >= 0)
+                        || !monster.gameObject.activeInHierarchy || !monster.IsAlive()
                         || (monster.transform.position - center).sqrMagnitude > _s.clearRadius * _s.clearRadius) continue;
                     if (!prepare) Fail($"주변 몬스터 진입 {monster.name}");
                     // 생존 상태를 유지해 재스폰이나 처치 보상이 발생하지 않게 한다.
@@ -689,6 +1055,7 @@ namespace UPlayGround.Tool
             public void Finish()
             {
                 CheckSurroundings();
+                if (_wave != null) Debug.Log($"[Film] {_s.name} 한 프레임 최대 피격 {_peakHits}/{_wave.Length}");
                 if (!_done) Fail("필수 동작 미관측 또는 촬영 시간 부족");
                 Debug.Log($"[Film] 완료 {_s.name} 대상={_s.subject} 연계입력={_joins}");
             }
@@ -756,6 +1123,17 @@ namespace UPlayGround.Tool
             _sound.Write(_audioBytes, 0, bytes.Length);
         }
 
+        private void PressFilmButton(GamepadButton button) =>
+            InputSystem.QueueStateEvent(_pad, FilmButton(new GamepadState(), button));
+
+        private static GamepadState FilmButton(GamepadState state, GamepadButton button)
+        {
+            if (button == GamepadButton.LeftTrigger) state.leftTrigger = 1;
+            else if (button == GamepadButton.RightTrigger) state.rightTrigger = 1;
+            else state = state.WithButton(button);
+            return state;
+        }
+
         private void QueueInput()
         {
             var state = new GamepadState();
@@ -765,7 +1143,7 @@ namespace UPlayGround.Tool
                     if (_frame < cue.start || _frame >= cue.start + cue.frames) continue;
                     state.leftStick += new Vector2(cue.x, cue.y);
                     state.rightStick += new Vector2(cue.pan, cue.tilt);
-                    if (!string.IsNullOrEmpty(cue.button)) state = state.WithButton(cue.parsed);
+                    if (!string.IsNullOrEmpty(cue.button)) state = FilmButton(state, cue.parsed);
                 }
             InputSystem.QueueStateEvent(_pad, state);
         }
@@ -791,6 +1169,11 @@ namespace UPlayGround.Tool
                 _camera.transform.SetPositionAndRotation(transform.position, transform.rotation);
                 _camera.fieldOfView = _shot.fov;
                 return;
+            }
+            if (_shot.action == "portrait" && _subject)
+            {
+                target = _subject.position + Point(_shot.look);
+                p = target + _subject.rotation * (p - Point(_shot.look));
             }
             if (_shot.action == "roam" && (_subject || _shot.freeCamera))
             {

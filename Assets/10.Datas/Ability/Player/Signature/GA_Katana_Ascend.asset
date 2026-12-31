@@ -198,7 +198,7 @@ MonoBehaviour:
     diveDescentSpeed: 15
     aerialSkillWeight: 1
     selfLaunch:
-      upwardSpeed: 7.2
+      upwardSpeed: 8.6
       gravityScale: 1
     aerialMovement:
       minimumEntryUpwardSpeed: 0
@@ -541,7 +541,7 @@ MonoBehaviour:
     diveDescentSpeed: 15
     aerialSkillWeight: 1
     selfLaunch:
-      upwardSpeed: 7.2
+      upwardSpeed: 8.6
       gravityScale: 1
     aerialMovement:
       minimumEntryUpwardSpeed: 0

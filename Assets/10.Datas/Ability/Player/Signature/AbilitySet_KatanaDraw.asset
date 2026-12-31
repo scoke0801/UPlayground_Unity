@@ -46,7 +46,7 @@ MonoBehaviour:
     stance: {fileID: 11400000, guid: 3bc5b7bf5ccf4234bf5abc4949e94c75, type: 2}
     stageSounds:
     - Contact_Draw
-    - 
+    - Contact_DrawReady
     lightHoldSeconds: 0
     lightFullSeconds: 0
     consumeCells: 0

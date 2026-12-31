@@ -75,7 +75,7 @@ MonoBehaviour:
             trailIntensity: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
@@ -93,7 +93,8 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - impactRole: 3
+      - continuesPreviousContact: 1
+        impactRole: 3
         contactFeedback: {fileID: 11400000, guid: 9bc906346642e23449b83dce0766d1fd, type: 2}
         environment:
           kind: 0
@@ -149,7 +150,7 @@ MonoBehaviour:
             trailIntensity: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0

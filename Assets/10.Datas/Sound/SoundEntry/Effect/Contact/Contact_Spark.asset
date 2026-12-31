@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Contact_Spark
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Sound.SoundEntrySO
   key: Contact_Spark
-  clip: {fileID: 8300000, guid: 2d5ad8a8ed86ae941bfc116a4c0de4d0, type: 3}
-  alternateClip: {fileID: 0}
+  clip: {fileID: 8300000, guid: 2d59df159a042f84dbc3c844feaa8e4a, type: 3}
+  alternateClip: {fileID: 8300000, guid: 3a123348a3927d249bf3563a6415618a, type: 3}
   bus: 2
   distanceMode: 1
-  volume: 0.78
-  pitchMin: 0.965
-  pitchMax: 1.035
-  minDistance: 4.5
+  volume: 0.8
+  pitchMin: 0.975
+  pitchMax: 1.025
+  minDistance: 8
   maxDistance: 30
   customRolloff:
     serializedVersion: 2

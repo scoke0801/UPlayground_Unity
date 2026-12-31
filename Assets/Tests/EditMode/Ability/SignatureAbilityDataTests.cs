@@ -585,6 +585,8 @@ namespace UPlayGround.Ability.Tests
         [TestCase("Hwarin")]
         [TestCase("Eunseol")]
         [TestCase("Bom")]
+        [TestCase("Yawol")]
+        [TestCase("Mukhwa")]
         public void 실제_출전_무기의_타격별_접점과_발사음이_연결된다(string character)
         {
             var def = Definition(character);
@@ -619,6 +621,12 @@ namespace UPlayGround.Ability.Tests
                     Assert.AreNotEqual(PlayerImpactRole.Default, phase.impactRole, ability.name);
                     Assert.IsTrue(contact.particles && contact.particles.TryGetComponent<ParticleSystem>(out _), ability.name);
                     Assert.IsTrue(keys.Contains(contact.sound), contact.sound);
+                    Assert.Greater(contact.particleScale, 0f);
+                    if (contact.accentVolume > 0f)
+                    {
+                        Assert.IsTrue(keys.Contains(contact.accentSound), contact.accentSound);
+                        Assert.AreNotEqual(contact.sound, contact.accentSound);
+                    }
                     if (!string.IsNullOrEmpty(contact.haftSound)) Assert.IsTrue(keys.Contains(contact.haftSound));
                     if (contact.risingSounds != null)
                         foreach (var key in contact.risingSounds) Assert.IsTrue(keys.Contains(key), key);
@@ -633,7 +641,13 @@ namespace UPlayGround.Ability.Tests
         [TestCase("DualBlade_Move_Flurry0", 1, PlayerImpactRole.Flurry, 0.01f)]
         [TestCase("DualBlade_Move_Cross3", 0, PlayerImpactRole.Heavy, 0.09f)]
         [TestCase("Bow_Move_Light0", 0, PlayerImpactRole.Light, 0f)]
-        [TestCase("GreatSword_Move_Release3", 0, PlayerImpactRole.Heavy, 0.08f)]
+        [TestCase("GreatSword_Move_Release1", 0, PlayerImpactRole.Heavy, 0.09f)]
+        [TestCase("GreatSword_Move_Release2", 0, PlayerImpactRole.Heavy, 0.12f)]
+        [TestCase("GreatSword_Move_Release3", 0, PlayerImpactRole.Heavy, 0.15f)]
+        [TestCase("Katana_Move_Release2", 0, PlayerImpactRole.Heavy, 0.13f)]
+        [TestCase("SwordShield_Move_Release2", 0, PlayerImpactRole.Heavy, 0.099f)]
+        [TestCase("Spear_Move_Heavy0", 0, PlayerImpactRole.Heavy, 0.10f)]
+        [TestCase("Axe_DoubleAxe.Release.02", 0, PlayerImpactRole.Heavy, 0.11f)]
         public void 지연_복사에서도_타격_단계와_정지값을_보존한다(string id, int index, PlayerImpactRole role, float seconds)
         {
             var policy = Load<PlayerExecutionPolicySO>("Assets/10.Datas/Combat/Policy/PlayerExecutionPolicy.asset");
@@ -654,6 +668,54 @@ namespace UPlayGround.Ability.Tests
                 Assert.IsTrue(tier.skipCamera);
                 Assert.AreEqual("Contact_Flurry2", hit.ContactFeedback.SoundAt(hit.SpentCells, false));
             }
+        }
+
+        [TestCase("GreatSword_Move_Release1")]
+        [TestCase("GreatSword_Move_Release2")]
+        [TestCase("GreatSword_Move_Release3")]
+        [TestCase("GreatSword_Fracture")]
+        [TestCase("GreatSword_Ruin")]
+        [TestCase("Spear_Move_Sweep3")]
+        public void 직격과_이어지는_범위만_대상_목록을_공유한다(string id)
+        {
+            var ga = Load<GameplayAbilitySO>(AbilityRoot + "GA_" + id + ".asset");
+            var attack = ((UPlayGroundMotionAbilityPayloadSO)ga.variants.Single().executionPayload).attackInfo;
+            var phases = attack.baseInfo.hitPhases;
+            Assert.That(phases.Count, Is.EqualTo(2));
+            Assert.IsFalse(phases[0].continuesPreviousContact);
+            Assert.IsTrue(phases[1].continuesPreviousContact);
+
+            var flurry = Load<GameplayAbilitySO>(AbilityRoot + "GA_DualBlade_Move_Flurry0.asset");
+            var combo = ((UPlayGroundMotionAbilityPayloadSO)flurry.variants.Single().executionPayload).attackInfo;
+            Assert.IsFalse(combo.baseInfo.hitPhases.Any(p => p.continuesPreviousContact));
+        }
+
+        [Test]
+        public void 채찍의_각_접촉_단계가_무기_모션에_연결된다()
+        {
+            var set = Load<AbilitySetSO>("Assets/10.Datas/Ability/Migrated/PlayerWhipAttackData/AbilitySet_PlayerWhipAttackData.asset");
+            var motions = Load<ActorAnimationMotionSet>(
+                "Assets/10.Datas/Actor/Animation/ActorMotion/MotionSet/Player/Humanoid_Player_WhipAnimationSet.asset");
+            int count = 0;
+            foreach (var ability in set.EnumerateAll())
+            foreach (var variant in ability.variants)
+            {
+                if (variant.executionPayload is not UPlayGroundMotionAbilityPayloadSO payload) continue;
+                var attack = payload.attackInfo;
+                if (attack.baseInfo?.HasHitPhases != true) continue;
+                var motion = motions.GetAbilityMotionAsset(attack.motionKey);
+                Assert.IsNotNull(motion, ability.name);
+                var phases = attack.baseInfo.hitPhases;
+                foreach (var evt in AllEvents(motion.motionSet).OfType<BeginCollisionEvent>())
+                    Assert.That(evt.hitPhaseIndex, Is.InRange(0, phases.Count - 1), ability.name);
+                foreach (var phase in phases)
+                {
+                    Assert.AreNotEqual(PlayerImpactRole.Default, phase.impactRole);
+                    Assert.IsTrue(phase.contactFeedback && phase.contactFeedback.particles, ability.name);
+                    count++;
+                }
+            }
+            Assert.Greater(count, 0);
         }
 
         private static MotionSetAsset LiveMotion(string character)

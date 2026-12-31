@@ -131,7 +131,7 @@ MonoBehaviour:
       attackType: 0
       hitPhases:
       - impactRole: 4
-        contactFeedback: {fileID: 11400000, guid: ffbae3bc5cdbaf64e908421d7064af17, type: 2}
+        contactFeedback: {fileID: 11400000, guid: 26d9da8285364c74fa7b24b71ceed35a, type: 2}
         weaponHit:
           pierce: 1
         environment:

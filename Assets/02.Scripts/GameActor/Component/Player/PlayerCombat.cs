@@ -522,7 +522,8 @@ namespace UPlayGround.Components
                 AttackAssistSearchRange,
                 _motionWarp != null ? _motionWarp.ActiveTarget.anchor : null,
                 _motionWarp != null && _motionWarp.HasCommittedAttackTracking,
-                _motionWarp != null ? _motionWarp.AttackIntentDirection : Vector3.zero);
+                _motionWarp != null ? _motionWarp.AttackIntentDirection : Vector3.zero,
+                canUseCombatData ? _contactHistory.Capture(_currentAttackData) : null);
 
             Debug.Log($"[ResidualAttack] Snapshot created. character={sourceModel.characterType}, state={stateId}, playback={playbackSnapshot.DisplayKey}, attack={_currentAttackData?.MotionId}, kind={_currentAttackData?.attackKind}, visualOnly={!canUseCombatData}, homingReach={_homingReachRange}/{_homingReachAngle}, hitPhase={_currentAttackData?.hitPhaseIndex}, hasInfoBase={_currentAttackInfoBase != null}, hitPhaseCount={_currentResidualHitPhases?.Count ?? 0}, finishTarget={_currentFinishTarget != null}, specialBreakTarget={_currentSpecialBreakTarget != null}");
             return true;
@@ -942,9 +943,12 @@ namespace UPlayGround.Components
         {
             _playerActor.PlayerController?.CompleteActionAlignmentBeforeHit();
             // 원자적 요청의 권위 진입점. Runner를 거치지 않는 Ultimate 경로도 같은 초기화를 보장한다.
-            ClearHitTargets();
-            _impactWindow = default;
-            SetHitPhaseIndex(request.HitPhaseIndex);
+            int index = request.HitPhaseIndex;
+            var phases = _currentAttackInfoBase?.hitPhases ?? _currentResidualHitPhases;
+            if (!_contactHistory.Begin(_currentAttackData, index, GetHitPhase(phases, index),
+                    GetHitPhase(phases, index + 1), _hitTargets))
+                _impactWindow = default;
+            SetHitPhaseIndex(index);
             SetTargetLayerMask(request.TargetLayerMask);
 
             bool collisionStarted = true;
@@ -1121,6 +1125,7 @@ namespace UPlayGround.Components
         private void ClearResidualAttackContext()
         {
             _motionUltimate = null;
+            _contactHistory.Restore(null, null);
             EndMotionUltimate();
             _currentResidualHitPhases = null;
             _currentFinishTarget = null;

@@ -42,7 +42,7 @@ namespace UPlayGround.Combat
 
         // 플레이어 공격 적중 시 피격자(적)는 항상 풀프리즈하고 공격자(플레이어)만 reactionData의 약한 스케일로 멈춘다.
         // 사람 눈은 0%↔10% 차이는 잘 못 느끼지만, 공격자 쪽 루트모션/카메라가 미세하게 진행되어 조작감이 끊기지 않는다.
-        private const float VictimFreezeScale = 0f; // ExecuteLocalImpact에서 MinImpactTimeScale로 클램프 → 풀프리즈
+        private const float VictimFreezeScale = 0f; // 액터 정지 처리기가 허용하는 최저 속도로 정지
 
         public static void ShowDamageFloater(in CombatFeedbackContext context)
         {
@@ -75,6 +75,16 @@ namespace UPlayGround.Combat
             };
         }
 
+        public static float ContactGain(in HitContext hit)
+        {
+            if (hit.Attacker is not PlayerActor || Svc.Party?.ExecutionPolicy is not { } policy) return 1f;
+            var tier = policy.ResolveContact(hit.AttackKind, hit.IsCounterAttack || hit.UseCounterHitFeedback,
+                hit.ImpactRole, false);
+            var reaction = hit.ReactionData;
+            return policy.ContactGain(tier.StopDuration(reaction?.hasExplicitHitStop == true, false,
+                reaction?.hitStopDuration ?? 0f));
+        }
+
         public static void ShowHitFx(in CombatFeedbackContext context)
         {
             var profile = context.Hit.ContactFeedback;
@@ -84,6 +94,8 @@ namespace UPlayGround.Combat
                 var particles = pool.RentParticles(profile.particles, profile.capacity);
                 // 풀 상한에 걸렸을 때 일반 FX를 추가 생성하지 않는다.
                 if (particles == null) return;
+                particles.transform.localScale = profile.particles.transform.localScale
+                    * (profile.particleScale * ContactGain(context.Hit));
                 var rotation = ResolveHitFxRotation(context.AttackDirection);
                 particles.transform.SetPositionAndRotation(context.HitPoint,
                     rotation == default ? Quaternion.identity : rotation);
@@ -182,6 +194,11 @@ namespace UPlayGround.Combat
                     bool useDedicated = sound != null && sound == dedicated;
                     float volume = useDedicated && (hit.HitPhaseIndex & 1) != 0 ? profile.offbeatVolume : 1f;
                     Svc.Sound?.PlaySfx(HasSound(sound) ? sound : ResolveImpactSoundKey(hit, isCritical), position, volume);
+                    if (!haft && profile != null && profile.accentVolume > 0f
+                        && (role == PlayerImpactRole.Heavy || exposed || (isCritical && role != PlayerImpactRole.Flurry))
+                        && !string.IsNullOrEmpty(profile.accentSound) && sound != profile.accentSound
+                        && HasSound(profile.accentSound))
+                        Svc.Sound?.PlaySfx(profile.accentSound, position, volume * profile.accentVolume);
                     if (tier.hapticDuration > 0f)
                         Svc.Input?.PlayCombatHaptic(tier.lowMotor, tier.highMotor, tier.hapticDuration);
                     return;
@@ -344,7 +361,9 @@ namespace UPlayGround.Combat
             var camera = profile;
             bool skipCamera = killed || external || victimOnly;
             var reaction = attack.ResolveReactionData();
-            float duration, scale, pulse;
+            float duration, scale, pulse, victimDuration;
+            float gain = 1f, slowDuration = 0f, slowScale = 1f;
+            float downward = attack.contactFeedback != null ? attack.contactFeedback.downwardKick : 0f;
             if (policy != null)
             {
                 var tier = policy.ResolveContact(attack.attackKind, counter, contactRole ?? attack.impactRole, exposed);
@@ -357,6 +376,14 @@ namespace UPlayGround.Combat
                 if (exposed && duration > 0f) duration = Mathf.Max(duration, tier.duration);
                 scale = (manual || attack.HasMotionImpact) && reaction != null ? reaction.hitStopScale : tier.timeScale;
                 pulse = tier.pulse;
+                victimDuration = tier.VictimDuration(duration);
+                gain = policy.ContactGain(duration);
+                if (!skipCamera && (contactRole ?? attack.impactRole) == PlayerImpactRole.Heavy
+                    && policy.decisiveThreshold > 0f && duration >= policy.decisiveThreshold)
+                {
+                    slowDuration = policy.decisiveSlowDuration;
+                    slowScale = policy.decisiveSlowScale;
+                }
             }
             else
             {
@@ -369,6 +396,7 @@ namespace UPlayGround.Combat
                 };
                 if (TryGetReactionHitStop(reaction, out float seconds, out float speed))
                     (duration, scale) = (seconds, speed);
+                victimDuration = duration;
             }
 
             if (State.ComboRouteRunner.DebugLog && !victimOnly)
@@ -376,10 +404,11 @@ namespace UPlayGround.Combat
                     $"[대표 타격] 모션={attack.motionKey} 단계={attack.hitPhaseIndex} 역할={contactRole ?? attack.impactRole} " +
                     $"노출={exposed} 운동표본={attack.HasMotionImpact} 정지요청={duration:F4} 시각={Time.unscaledTime:F4}",
                     attack.attacker);
-            if (!skipCamera) CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attack), camera);
+            if (!skipCamera) CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attack), camera, gain, downward);
             if (killed && !external && attack.hitTarget != null)
                 CameraMgr?.CombatCamera?.TryPlayKill(attack.hitTarget.transform);
-            ApplyPlayerAttackLocalHitStop(attack, victim, duration, scale, pulse, external || victimOnly);
+            ApplyPlayerAttackLocalHitStop(attack, victim, duration, victimDuration, scale, pulse,
+                external || victimOnly, slowDuration, slowScale);
         }
 
         public static void PlayExecutionImpact(GameActor attacker, GameActor victim)
@@ -459,7 +488,8 @@ namespace UPlayGround.Combat
         }
 
         private static void ApplyPlayerAttackLocalHitStop(AttackData attackData, GameActor victim,
-            float duration, float timeScale, float globalPulseDuration, bool external)
+            float duration, float victimDuration, float timeScale, float globalPulseDuration,
+            bool external, float slowDuration, float slowScale)
         {
             if (GameCombatMgr == null || duration <= 0f) return;
             if (!external && (attackData.isCounterAttack || attackData.useCounterHitFeedback))
@@ -468,11 +498,17 @@ namespace UPlayGround.Combat
             // 뒤늦은 착탄이 교대 후의 조작자나 새 행동을 멈추지 않게 한다.
             bool includeAttacker = !external && attackData.attacker != null
                 && !GameCombatMgr.IsActorHitStopping(attackData.attacker);
-            if (!includeAttacker && (victim == null || victim == attackData.attacker)) return;
-            if (includeAttacker) GameCombatMgr.ResetActorHitStop();
-            GameCombatMgr.ExecuteLocalImpact(attackData.attacker, victim, duration,
-                Mathf.Clamp(timeScale, 0.001f, 1f), includeAttacker: includeAttacker, victimTimeScale: VictimFreezeScale);
-            if (!includeAttacker || globalPulseDuration <= 0f) return;
+            if (victim != null && victim != attackData.attacker)
+                GameCombatMgr.ExecuteActorHitStop(victim, victimDuration, VictimFreezeScale);
+            if (!includeAttacker) return;
+            GameCombatMgr.ResetActorHitStop();
+            GameCombatMgr.ExecuteActorHitStop(attackData.attacker, duration, Mathf.Clamp(timeScale, 0.001f, 1f));
+            if (slowDuration > 0f)
+            {
+                GameCombatMgr.ExecuteHitStop(slowDuration, slowScale);
+                return;
+            }
+            if (globalPulseDuration <= 0f) return;
             ResolvePlayerAttackGlobalPulse(
                 attackData,
                 duration,

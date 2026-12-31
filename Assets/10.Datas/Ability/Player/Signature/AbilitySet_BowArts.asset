@@ -51,7 +51,7 @@ MonoBehaviour:
     stance: {fileID: 11400000, guid: 95a81da227434218855c70fc9efd4d05, type: 2}
     stageSounds:
     - Contact_Nock
-    - Contact_Load2
+    - Contact_BowReady
     lightHoldSeconds: 0
     lightFullSeconds: 0
     consumeCells: 0

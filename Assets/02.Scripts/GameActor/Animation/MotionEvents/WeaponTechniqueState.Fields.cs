@@ -183,16 +183,17 @@ namespace UPlayGround
             }
         }
 
-        private static void PlayLanding(GameObject prefab, Vector3 center, float radius)
+        private static ParticleSystem PlayLanding(GameObject prefab, Vector3 center, float radius, bool persistent = false)
         {
-            if (!Manager.Services.TryGet<Manager.IParticleEffectService>(out var pool)) return;
+            if (!Manager.Services.TryGet<Manager.IParticleEffectService>(out var pool)) return null;
             var fx = pool.RentParticles(prefab, 6);
-            if (!fx) return;
+            if (!fx) return null;
             fx.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             fx.transform.SetPositionAndRotation(center, Quaternion.identity);
             fx.transform.localScale = prefab.transform.localScale * radius;
             fx.Play(true);
-            pool.ReturnAfterPlayback(fx);
+            if (!persistent) pool.ReturnAfterPlayback(fx);
+            return fx;
         }
 
         private void CastField(WeaponTechniqueEvent source)

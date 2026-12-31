@@ -83,6 +83,7 @@ namespace UPlayGround.Components
             {
                 motionAsset = source.motionAsset,
                 abilityId = source.abilityId,
+                castFrame = source.castFrame,
                 abilityVariantId = source.abilityVariantId,
                 motionKey = source.motionKey,
                 damage = source.damage,

@@ -26,9 +26,9 @@ namespace UPlayGround
                     || !AbilitySystem.TryGetAttribute(attributeId, false, out float baseValue)
                     || baseValue <= 0f
                     || !AbilitySystem.TryGetAttribute(attributeId, true, out float currentValue))
-                    return 1f;
+                    return 1f-_ailment.slow;
 
-                return Mathf.Max(MinimumMoveSpeedScale, currentValue / baseValue);
+                return Mathf.Max(MinimumMoveSpeedScale, currentValue / baseValue * (1f-_ailment.slow));
             }
         }
 

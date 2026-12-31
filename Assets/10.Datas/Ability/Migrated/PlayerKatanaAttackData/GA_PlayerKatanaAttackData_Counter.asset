@@ -90,7 +90,9 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - receivesImbuedHeat: 1
+      - impactRole: 3
+        contactFeedback: {fileID: 11400000, guid: 3b0d3fd1c021b75499369967eab53ec2, type: 2}
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 1
         damage: 71
         poiseDamage: 38
@@ -110,7 +112,7 @@ MonoBehaviour:
         knockBackDrag: 20
         grabDuration: 1.5
         victimForcedMotionSlot:
-          _tagName: 
+          _tagName:
         guaranteedReaction: 0
         reactionProfile:
           useAutoReaction: 1
@@ -138,13 +140,81 @@ MonoBehaviour:
             trailIntensity: 0.9564
             fakeImpactSlowScale: 0.85045
             fakeImpactDuration: 0.045865
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.06
+            hitStopScale: 0.035
+            overrideCamera: 0
+            cameraShakeAmplitude: 0
+            cameraShakeDuration: 0
+            overrideFov: 0
+            fovKickAmount: 0
+            fovKickDuration: 0
+            overrideTrail: 0
+            trailIntensity: 0
+            overrideFakeImpact: 0
+            fakeImpactSlowScale: 0.9
+            fakeImpactDuration: 0
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: 6813dede4640f8e4b9ae7cd3f4b5a17f, type: 2}
+        receivesImbuedHeat: 1
+        imbuedHeatWeight: 1
+        damage: 71
+        poiseDamage: 38
+        breakDamage: 25
+        projectileDefinition: {fileID: 0}
+        reactionType: 2
+        reactionDuration: 0
+        forceReaction: 0
+        forceBreakExpose: 0
+        hitboxGroupId: MainWeapon
+        impactOffset: {x: 0, y: 1, z: 1.5}
+        targetingRange: 1.5
+        hitParticleName: LiteHit
+        pullForce: 10
+        airborneForce: 8
+        knockBackForce: 10
+        knockBackDrag: 20
+        grabDuration: 1.5
+        victimForcedMotionSlot:
+          _tagName:
+        guaranteedReaction: 0
+        reactionProfile:
+          useAutoReaction: 1
+          hasAutoReactionGenerated: 1
+          analysis:
+            isEstimated: 1
+            weaponSpeedScore: 0.82
+            rootMotionScore: 0.45
+            bodyRotationScore: 0.68
+            attackWeightScore: 0.78
+            impactScore: 0.69549996
+            activeStart: 0.275
+            activeEnd: 0.38922822
+            activeDuration: 0.11422822
+            startupDuration: 0.275
+            recoveryDuration: 1.7107719
+          autoData:
+            impactTime: 0.275
+            hitStopDuration: 0.105
+            hitStopScale: 0.03
+            cameraShakeAmplitude: 0.75259376
+            cameraShakeDuration: 0.12955
+            fovKickAmount: 3.233125
+            fovKickDuration: 0.14955
+            trailIntensity: 0.9564
+            fakeImpactSlowScale: 0.85045
+            fakeImpactDuration: 0.045865
+          useManualOverride: 1
+          manualOverride:
+            overrideImpactTime: 0
+            impactTime: 0
+            overrideHitStop: 1
+            hitStopDuration: 0.105
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0

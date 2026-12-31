@@ -50,7 +50,7 @@ MonoBehaviour:
     - 
     - Contact_Load1
     - Contact_Load2
-    - Contact_Ready
+    - Contact_GreatSwordFull
     lightHoldSeconds: 0
     lightFullSeconds: 0
     consumeCells: 0

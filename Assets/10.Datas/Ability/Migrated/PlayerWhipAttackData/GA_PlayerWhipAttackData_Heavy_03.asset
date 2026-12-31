@@ -18,7 +18,9 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - receivesImbuedHeat: 1
+      - impactRole: 2
+        contactFeedback: {fileID: 11400000, guid: 70b9736c4aebd05469a56128f92e1d2e, type: 2}
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 0.25
         damage: 33
         poiseDamage: 24
@@ -66,13 +68,13 @@ MonoBehaviour:
             trailIntensity: 0.8168371
             fakeImpactSlowScale: 0.86789536
             fakeImpactDuration: 0.040631387
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.011
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
@@ -84,7 +86,9 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - receivesImbuedHeat: 1
+      - impactRole: 2
+        contactFeedback: {fileID: 11400000, guid: 70b9736c4aebd05469a56128f92e1d2e, type: 2}
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 0.25
         damage: 36
         poiseDamage: 26
@@ -132,13 +136,13 @@ MonoBehaviour:
             trailIntensity: 0.81708205
             fakeImpactSlowScale: 0.8678647
             fakeImpactDuration: 0.040640578
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.011
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
@@ -150,7 +154,9 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - receivesImbuedHeat: 1
+      - impactRole: 2
+        contactFeedback: {fileID: 11400000, guid: 70b9736c4aebd05469a56128f92e1d2e, type: 2}
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 0.25
         damage: 39
         poiseDamage: 28
@@ -198,13 +204,13 @@ MonoBehaviour:
             trailIntensity: 0.57287323
             fakeImpactSlowScale: 0.8983908
             fakeImpactDuration: 0.031482745
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.011
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
@@ -216,7 +222,9 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - receivesImbuedHeat: 1
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: 6813dede4640f8e4b9ae7cd3f4b5a17f, type: 2}
+        receivesImbuedHeat: 1
         imbuedHeatWeight: 0.25
         damage: 41
         poiseDamage: 30
@@ -264,13 +272,13 @@ MonoBehaviour:
             trailIntensity: 1.1019101
             fakeImpactSlowScale: 0.83226126
             fakeImpactDuration: 0.051321626
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.073
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0

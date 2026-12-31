@@ -13,6 +13,8 @@ import numpy as np
 from scipy.io import wavfile
 from scipy.signal import butter, sosfilt
 
+import charge_hits
+
 
 def run(*args):
     return subprocess.run(
@@ -149,16 +151,7 @@ mix(
     (P, 0.82, 0.6, 4),
     ("blade_hit_08", 0.53, 0.72, 12),
 )
-mix("Arrow", 175, (W, 0.67, 1.12), ("daggerhit", 0.61, 1.18), ("mark", 0.47, 1.14, 8))
-mix("Mark", 422, ("markpop", 0.97), (P, 0.59, 0.81, 4), ("pierce", 0.39, 0.82, 13))
-mix("Spark", 181, ("star", 0.37, 1.24), ("starbreak", 0.5, 1.26), (B, 0.59, 1.3))
-mix(
-    "Burst",
-    537,
-    ("starbang", 0.97),
-    ("starbreak", 0.67, 0.8, 17),
-    ("axeslam", 0.5, 1, 6),
-)
+charge_hits.build(dest, manifest)
 mix("Slash", 152, ("daggerswing", 0.86))
 mix("Sweep", 308, ("axeswing", 0.82, 1.17), ("daggerswing", 0.21, 0.77, 38))
 mix("Spin", 235, ("axespin", 1))
@@ -167,14 +160,10 @@ mix("Draw", 302, ("sheathe", 1))
 mix("Flash", 305, ("iaido", 0.82))
 mix("Nock", 134, ("nock", 1))
 mix("Loose", 325, ("loose", 1))
-mix("Bolt", 187, ("bolt", 1))
-mix("Pour", 303, ("starpour", 1))
-mix("Load", 243, ("cell", 0.64, 0.78), ("sheathe", 0.45, 0.69))
-mix("Ready", 378, ("cellfull", 0.75), ("daggercross", 0.33, 0.68))
 
 
 def write_manifest():
-    """추출 구간은 피치 변경 전 원본 시간(초), 지연은 밀리초, 저역 통과 차단 주파수는 Hz다."""
+    """원본 구간(초), 세기, 배속, 지연(ms), 저역 통과와 선택적 고역 통과 차단 주파수(Hz)를 기록한다."""
     entries = Path("Assets/10.Datas/Sound/SoundEntry/Effect/Contact")
     keys = {}
     for entry in sorted(entries.glob("*.asset")):

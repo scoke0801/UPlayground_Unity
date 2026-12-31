@@ -31,6 +31,7 @@ namespace UPlayGround.Components
         public readonly Transform AttackTarget;
         public readonly bool HasCommittedAttackTracking;
         public readonly Vector3 AttackIntentDirection;
+        public readonly IDamageable[] DirectTargets;
 
         public PlayerResidualAttackSnapshot(
             PlayerActor ownerPlayer,
@@ -53,7 +54,8 @@ namespace UPlayGround.Components
             float warpSearchRange,
             Transform attackTarget = null,
             bool hasCommittedAttackTracking = false,
-            Vector3 attackIntentDirection = default)
+            Vector3 attackIntentDirection = default,
+            IDamageable[] directTargets = null)
         {
             OwnerPlayer = ownerPlayer;
             WeaponImbue = ownerPlayer && ownerPlayer.HasElementOverride
@@ -78,6 +80,7 @@ namespace UPlayGround.Components
             AttackTarget = attackTarget;
             HasCommittedAttackTracking = hasCommittedAttackTracking;
             AttackIntentDirection = attackIntentDirection;
+            DirectTargets = directTargets;
         }
     }
 

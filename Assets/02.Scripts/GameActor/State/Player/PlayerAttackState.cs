@@ -129,6 +129,9 @@ namespace UPlayGround.State
             }
         }
 
+        internal bool IsGroundedPassThrough => _enemyBodyPassThroughSource is BeginCollisionEvent
+            && motor.GroundingStatus.IsStableOnGround && !motor.MustUnground();
+
         internal bool IgnoresEnemyBody(Collider collider)
             => _enemyBodyPassThroughSource != null && collider.gameObject.layer == _enemyBodyLayer
                && (playerActor.Techniques?.DartActive != true ||
@@ -354,6 +357,41 @@ namespace UPlayGround.State
 
 
         private AttackPoseLinger _poseLinger;
+        private float _contactTime, _settleLimit;
+        private PlayerExecutionPolicySO _swing;
+
+        // 단발 기본기만 보정한다. 다단·유지기·별도 여운이 있는 모션은 원래의 시간표를 유지한다.
+        private void PrepareSwing(MotionSetAsset asset)
+        {
+            _swing = null;
+            if (_currentAttack?.attackKind != AttackKind.NormalAttack || _currentAttack.heldLight ||
+                asset == null || asset.motionSet is not { } set || set.motions is not { Count: 1 }
+                || set.HasPlaybackLayers || set.globalEvents is { Count: > 0 }
+                || set.motions[0].events is not { } events) return;
+
+            MotionEventBase contact = null;
+            _settleLimit = set.TotalDuration;
+            foreach (var evt in events)
+            {
+                if (evt is AttackPoseLingerEvent) return;
+                if (evt is ComboWindowEvent && set.TryGetEventGlobalStart(evt, out float combo))
+                    _settleLimit = Mathf.Min(_settleLimit, combo);
+                if (evt is not (BeginCollisionEvent or SpawnProjectileEvent)) continue;
+                if (contact != null) return;
+                contact = evt;
+            }
+            if (contact != null && set.TryGetEventGlobalStart(contact, out _contactTime))
+                _swing = Svc.Party?.ExecutionPolicy;
+        }
+
+        private void SettleSwing()
+        {
+            if (_swing == null || !_combat.RouteContext.HasHit) return;
+            float time = gameActor.Animator.CurrentMotionSetTime;
+            float end = time + _swing.lingerDuration;
+            BeginPoseLinger(end, Mathf.Min(_settleLimit, end + _swing.settleDuration),
+                _swing.lingerRate, _swing.catchUpRate);
+        }
 
         /// <summary>벤 자세의 여운을 시작한다. 전투 정책에서 켠 경우에만 재생 속도를 바꾼다.</summary>
         public void BeginPoseLinger(float end, float settle, float lingerRate, float catchUpRate)
@@ -869,6 +907,7 @@ namespace UPlayGround.State
             _combat.EndMotionUltimate();
             gameActor.Animator.OnMotionSetCompleted -= ChangeToNextState;
             _playerActorAnimator.IsOpenedComboWindow = false;
+            _swing = null;
             gameActor.Animator.MotionTimelineSpeed = 1f;
             gameActor.Animator.Speed = gameActor.LocalTimeScale;
             // 공격 진입 시 끄지 않으므로 여기서 다시 켤 필요도 없음 (IK는 계속 활성 유지).
@@ -1009,7 +1048,10 @@ namespace UPlayGround.State
             bool crossedWindow = !_hasActiveHitFired && _combat.HasOpenedHitWindow;
             if (activeHit || crossedWindow) _hasActiveHitFired = true;
             if ((_wasActiveHit || crossedWindow) && !activeHit)
+            {
                 _lastActiveHitEndTime = _attackTimer;
+                SettleSwing();
+            }
             _wasActiveHit = activeHit;
 
             // 선입력은 전역 큐의 수명을 연장하지 않고 현재 공격의 단일 대기 슬롯으로 즉시 이관한다.
@@ -1562,6 +1604,7 @@ namespace UPlayGround.State
             if (_currentAttack?.canHoldLight == true)
                 _lightPressedAt = playerActor.LightPressedAt;
             _poseLinger.Reset();
+            PrepareSwing(motionAsset);
             _pushOwnsTravel = false;
             ApplyAttackSpeed();
             // 0초 이벤트보다 먼저 빈 선택까지 확정한다. 콤보도 같은 진입점을 사용한다.
@@ -1790,7 +1833,13 @@ namespace UPlayGround.State
         private void ApplyAttackSpeed()
         {
             float attackSpeed = GetAttackSpeed();
-            gameActor.Animator.MotionTimelineSpeed = _poseLinger.IsActive ? attackSpeed * _poseLinger.Rate : attackSpeed;
+            float rate = _poseLinger.IsActive ? _poseLinger.Rate : 1f;
+            if (!_hasActiveHitFired && _swing != null && _swing.approachSpeed is { length: > 0 })
+            {
+                float lead = _contactTime - gameActor.Animator.CurrentMotionSetTime;
+                if (lead > 0f) rate = _swing.approachSpeed.Evaluate(lead);
+            }
+            gameActor.Animator.MotionTimelineSpeed = attackSpeed * rate;
             gameActor.Animator.Speed = attackSpeed * gameActor.LocalTimeScale;
         }
 

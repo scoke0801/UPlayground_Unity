@@ -130,7 +130,8 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - impactRole: 0
+      - impactRole: 1
+        contactFeedback: {fileID: 11400000, guid: 50ca0cfa0f5475c42a59f1a236a99235, type: 2}
         environment:
           kind: 0
           heatImpulse: 0
@@ -185,13 +186,13 @@ MonoBehaviour:
             trailIntensity: 0.96880007
             fakeImpactSlowScale: 0.8489
             fakeImpactDuration: 0.04633
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.043
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
@@ -203,7 +204,8 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - impactRole: 0
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: 3397402a37eafca459fa48c69770a22e, type: 2}
         environment:
           kind: 0
           heatImpulse: 0
@@ -258,13 +260,13 @@ MonoBehaviour:
             trailIntensity: 0.96880007
             fakeImpactSlowScale: 0.8489
             fakeImpactDuration: 0.04633
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.093
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0

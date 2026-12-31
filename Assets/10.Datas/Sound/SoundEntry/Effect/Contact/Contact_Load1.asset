@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Contact_Load1
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Sound.SoundEntrySO
   key: Contact_Load1
-  clip: {fileID: 8300000, guid: fe631daf78df5d5449e6c63a4fdddd6c, type: 3}
+  clip: {fileID: 8300000, guid: 8f9d41bb50ca68a4fb75b2cf598d4dcc, type: 3}
   alternateClip: {fileID: 0}
   bus: 2
   distanceMode: 1
-  volume: 0.69
-  pitchMin: 0.856
-  pitchMax: 0.884
+  volume: 0.59
+  pitchMin: 1
+  pitchMax: 1
   minDistance: 4.5
   maxDistance: 30
   customRolloff:

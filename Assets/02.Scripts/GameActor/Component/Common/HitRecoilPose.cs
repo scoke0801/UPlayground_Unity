@@ -20,6 +20,8 @@ namespace UPlayGround.Components
         private GameActor _actor;
         private SpinePoseRig _rig;
         private HitRecoilSpring _spring;
+        private Vector2 _tremor;
+        private float _tremorStart, _tremorDuration;
         private CombatReactionPolicySO.HitRecoilRule _rule;
         private Quaternion[] _sourceRotations;
         private Quaternion[] _writtenRotations;
@@ -48,11 +50,16 @@ namespace UPlayGround.Components
         }
 
         /// <summary>월드 방향 direction으로 상체를 튕긴다.</summary>
-        public void Play(CombatReactionPolicySO.HitRecoilRule rule, Vector3 direction, float peakDegrees)
+        public void Play(CombatReactionPolicySO.HitRecoilRule rule, Vector3 direction, float peakDegrees,
+            float tremorSeconds = 0f, float tremorRatio = 0f)
         {
             if (_rig == null || rule == null || peakDegrees <= 0f) return;
             _rule = rule;
-            _spring.Kick(new Vector2(direction.x, direction.z), peakDegrees, rule.maximumDegrees, rule.stiffness, rule.damping);
+            Vector2 push = new Vector2(direction.x, direction.z);
+            _tremor = new Vector2(-push.y, push.x).normalized * (peakDegrees * tremorRatio);
+            _tremorStart = Time.unscaledTime;
+            _tremorDuration = tremorSeconds;
+            _spring.Kick(push, peakDegrees, rule.maximumDegrees, rule.stiffness, rule.damping);
             enabled = true;
         }
 
@@ -71,14 +78,18 @@ namespace UPlayGround.Components
             float rate = _actor == null ? 1f : Mathf.Lerp(_rule.hitStopRate, 1f, _actor.LocalTimeScale);
             _spring.Step(Time.deltaTime * rate, _rule.maximumDegrees, _rule.stiffness, _rule.damping);
             RestoreUnwrittenBones();
-            if (_spring.IsSettled)
+            // 충격 직후 한 주기만 타격 축과 직각으로 떤다. 루트와 충돌체는 건드리지 않는다.
+            float t = _tremorDuration > 0f ? Mathf.Clamp01((Time.unscaledTime - _tremorStart) / _tremorDuration) : 1f;
+            if (_spring.IsSettled && t >= 1f)
             {
                 Stop();
                 return;
             }
 
             Transform[] spine = _rig.Spine;
-            Vector2 share = _spring.Angle / spine.Length;
+            Vector2 angle = _spring.Angle;
+            if (t < 1f) angle += _tremor * (Mathf.Cos(t * 2f * Mathf.PI) * (1f - t));
+            Vector2 share = Vector2.ClampMagnitude(angle, _rule.maximumDegrees) / spine.Length;
             for (int i = 0; i < spine.Length; i++)
                 Rotate(spine[i], share, i);
             if (_rig.Head != null)

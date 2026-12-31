@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Contact_Arrow
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Sound.SoundEntrySO
   key: Contact_Arrow
-  clip: {fileID: 8300000, guid: 17c71971a3870d344bb4aead6dc098cf, type: 3}
-  alternateClip: {fileID: 0}
+  clip: {fileID: 8300000, guid: 688c42c7f5564cf49b9bfa8c5d735eb0, type: 3}
+  alternateClip: {fileID: 8300000, guid: 5f85d2a41b624c34eaaa419acf7e6d2a, type: 3}
   bus: 2
   distanceMode: 1
-  volume: 0.85
-  pitchMin: 0.965
-  pitchMax: 1.035
-  minDistance: 4.5
+  volume: 0.9
+  pitchMin: 0.968
+  pitchMax: 1.032
+  minDistance: 8
   maxDistance: 30
   customRolloff:
     serializedVersion: 2

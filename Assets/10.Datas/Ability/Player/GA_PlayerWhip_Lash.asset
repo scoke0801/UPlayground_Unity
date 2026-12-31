@@ -19,7 +19,8 @@ MonoBehaviour:
     baseInfo:
       attackType: 0
       hitPhases:
-      - impactRole: 0
+      - impactRole: 2
+        contactFeedback: {fileID: 11400000, guid: 70b9736c4aebd05469a56128f92e1d2e, type: 2}
         environment:
           kind: 0
           heatImpulse: 0
@@ -74,13 +75,13 @@ MonoBehaviour:
             trailIntensity: 1.0582951
             fakeImpactSlowScale: 0.8377131
             fakeImpactDuration: 0.049686067
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.011
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
@@ -92,7 +93,8 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - impactRole: 0
+      - impactRole: 2
+        contactFeedback: {fileID: 11400000, guid: 70b9736c4aebd05469a56128f92e1d2e, type: 2}
         environment:
           kind: 0
           heatImpulse: 0
@@ -147,13 +149,13 @@ MonoBehaviour:
             trailIntensity: 0.942532
             fakeImpactSlowScale: 0.8521835
             fakeImpactDuration: 0.04534495
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.011
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0
@@ -165,7 +167,8 @@ MonoBehaviour:
             overrideFakeImpact: 0
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
-      - impactRole: 0
+      - impactRole: 4
+        contactFeedback: {fileID: 11400000, guid: 6813dede4640f8e4b9ae7cd3f4b5a17f, type: 2}
         environment:
           kind: 0
           heatImpulse: 0
@@ -220,13 +223,13 @@ MonoBehaviour:
             trailIntensity: 1.2
             fakeImpactSlowScale: 0.82
             fakeImpactDuration: 0.055
-          useManualOverride: 0
+          useManualOverride: 1
           manualOverride:
             overrideImpactTime: 0
             impactTime: 0
-            overrideHitStop: 0
-            hitStopDuration: 0
-            hitStopScale: 0.1
+            overrideHitStop: 1
+            hitStopDuration: 0.073
+            hitStopScale: 0.035
             overrideCamera: 0
             cameraShakeAmplitude: 0
             cameraShakeDuration: 0

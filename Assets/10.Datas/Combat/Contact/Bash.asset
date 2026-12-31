@@ -14,7 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
   particles: {fileID: 4449825847898785805, guid: a73f28ea46e94a049a8ae947dd63c44c, type: 3}
   capacity: 12
-  recoilScale: 1
+  recoilScale: 1.26
+  reactionBlend: 0.48
+  tremorSeconds: 0.098
+  tremorRatio: 0.23
+  downwardKick: 0.32
+  particleScale: 1.12
+  accentSound: Contact_Haft
+  accentVolume: 0.34
   sound: Contact_Bash
   haftSound: 
   risingSounds: []

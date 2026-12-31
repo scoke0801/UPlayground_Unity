@@ -61,6 +61,7 @@ namespace UPlayGround
 
         private void OnDisable()
         {
+            ClearContactAilment();
             foreach (var state in _techniqueStates.Values) state.Clear();
             _dialogueFace?.Clear();
             UnsubscribeReactionAbilityTriggers();
@@ -92,6 +93,7 @@ namespace UPlayGround
             UpdateStamina();
             UpdateFalling();
             UpdateWaterSurfaceEffect();
+            TickContactAilment();
 
             // OnEnable 시점에 InputManager 초기화가 끝나지 않았던 경우 등록을 복구한다.
             if (!_isInputRegistered)

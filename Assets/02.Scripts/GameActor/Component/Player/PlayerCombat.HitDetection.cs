@@ -56,6 +56,55 @@ namespace UPlayGround.Components
         }
     }
 
+    /// <summary>모션 이벤트 종료 시 임시 검출 목록이 비워져도 직격 대상은 후속 범위 판정까지 보존한다.</summary>
+    internal sealed class PlayerContactHistory
+    {
+        private readonly HashSet<IDamageable> _direct = new();
+        private AttackData _attack;
+        private int _phase;
+        private bool _record;
+
+        public bool Begin(AttackData attack, int index, HitPhaseData current, HitPhaseData next,
+            HashSet<IDamageable> targets)
+        {
+            targets.Clear();
+            bool extend = attack != null && _attack == attack && index == _phase + 1
+                && current?.continuesPreviousContact == true;
+            if (extend)
+            {
+                foreach (var target in _direct) targets.Add(target);
+            }
+            else _direct.Clear();
+            _attack = attack;
+            _phase = index;
+            _record = next != current && next?.continuesPreviousContact == true;
+            return extend;
+        }
+
+        public void Record(IDamageable target)
+        {
+            if (_record) _direct.Add(target);
+        }
+
+        public IDamageable[] Capture(AttackData attack)
+        {
+            if (!_record || attack != _attack || _direct.Count == 0) return null;
+            var result = new IDamageable[_direct.Count];
+            _direct.CopyTo(result);
+            return result;
+        }
+
+        public void Restore(AttackData attack, IDamageable[] targets)
+        {
+            _direct.Clear();
+            _attack = attack;
+            _phase = attack?.hitPhaseIndex ?? -1;
+            _record = targets != null;
+            if (_record)
+                foreach (var target in targets) _direct.Add(target);
+        }
+    }
+
     public partial class PlayerCombat : PlayerActorComponent,
         UPlayGround.Combat.ICombatCollisionExecutor,
         UPlayGround.Combat.ICollisionAnchorProvider,
@@ -64,6 +113,7 @@ namespace UPlayGround.Components
         #region Hit Detection
 
         private PlayerImpactWindow _impactWindow;
+        private readonly PlayerContactHistory _contactHistory = new();
         private bool _dualBladeWindow;
         private MonsterActor _bladeContact;
         private float _bladeFollowUntil;
@@ -250,6 +300,7 @@ namespace UPlayGround.Components
                 _currentAttackData.attackDirection = hit.AttackDirection;
 
                 _hitTargets.Add(hit.Damageable);
+                _contactHistory.Record(hit.Damageable);
                 var gauge = (hit.Damageable as MonsterActor)?.BreakGauge;
                 ulong before = gauge != null ? gauge.ExposureSequence : 0;
                 bool ultimate = _ultimateSequencePlayer?.RuntimeContext != null || _currentAttackData == _motionUltimate;

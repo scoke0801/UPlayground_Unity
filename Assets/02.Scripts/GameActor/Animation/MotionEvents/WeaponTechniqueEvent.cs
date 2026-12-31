@@ -36,6 +36,8 @@ namespace UPlayGround.Data.Event
         public GameObject fallingVisual;
         [Tooltip("낙하 첫 판정에서 실제 범위 반경에 맞춰 재생할 효과 (반경 1m 기준)")]
         public GameObject landingParticles;
+        [Tooltip("첫 판정부터 장판 소멸까지 유지하는 반복 효과 (반경 1m 기준)")]
+        public GameObject fieldParticles;
         public string showerKey;
         public float fallHeight, visualScale;
         public bool kindle;
@@ -373,6 +375,7 @@ namespace UPlayGround
             public bool Triggered;
             public GameObject Marker;
             public GameObject Falling;
+            public ParticleSystem Persistent;
             public ArrowShowerView Shower;
             public List<Vector3> Points;
         }
@@ -1148,6 +1151,9 @@ namespace UPlayGround
         {
             if (_fields[index].Points != null) UnityEngine.Pool.ListPool<Vector3>.Release(_fields[index].Points);
             if (_fields[index].Falling) Object.Destroy(_fields[index].Falling);
+            var active = _fields[index].Persistent;
+            if (active && Manager.Services.TryGet<Manager.IParticleEffectService>(out var pool))
+                pool.ReturnParticles(active, true);
             var marker = _fields[index].Marker;
             if (marker != null) Object.Destroy(marker);
             _fields.RemoveAt(index);
@@ -1347,6 +1353,7 @@ namespace UPlayGround
         }
 
         internal float WardCapacity => Now < _ward ? _wardHp : 0f;
+        internal bool Regenerating => Now < _regen;
         internal void ConsumeWard(float amount)
         {
             if (amount > 0) _wardHp = Mathf.Max(0f, _wardHp - amount);
@@ -1732,6 +1739,11 @@ namespace UPlayGround
                 }
                 if (f.First != null && f.Source?.landingParticles)
                     PlayLanding(f.Source.landingParticles, f.Center, f.Radius);
+                if (f.First != null && f.Source?.fieldParticles && f.Interval > 0 && f.Until > Now)
+                {
+                    f.Persistent = PlayLanding(f.Source.fieldParticles, f.Center, f.FieldRadius, true);
+                    _fields[i] = f;
+                }
                 if (f.Source?.kindle == true && f.First != null)
                 {
                     Kindle(f.Center, f.Radius);

@@ -52,6 +52,7 @@ namespace UPlayGround.Manager
             {
                 particles.gameObject.SetActive(false);
                 draining = false;
+                if (prefab != null) particles.transform.localScale = prefab.transform.localScale;
                 if (!_tinted) return;
                 for (int i = 0; i < _layers.Length; i++)
                 {

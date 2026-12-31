@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: Contact_Burst
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Sound.SoundEntrySO
   key: Contact_Burst
-  clip: {fileID: 8300000, guid: e6cfbf88b3d2dec4a9ac6ae2f8100900, type: 3}
+  clip: {fileID: 8300000, guid: abb83325e0477364f89b8cf0326f0eb8, type: 3}
   alternateClip: {fileID: 0}
   bus: 2
   distanceMode: 1
-  volume: 0.99
+  volume: 0.86
   pitchMin: 0.986
   pitchMax: 1.014
-  minDistance: 4.5
+  minDistance: 8
   maxDistance: 40
   customRolloff:
     serializedVersion: 2

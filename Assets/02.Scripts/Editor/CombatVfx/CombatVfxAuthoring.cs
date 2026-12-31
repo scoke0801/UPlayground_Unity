@@ -54,7 +54,13 @@ namespace UPlayGround.Editor
 
         public static string Apply() => new CombatVfxAuthoring().Build();
 
-        private string Build()
+        /// <summary>지팡이 시전·착탄·파동탄과 파지 데이터만 갱신한다.</summary>
+        public static string ApplyStaffBloom() => new CombatVfxAuthoring().Build(true);
+
+        /// <summary>승인된 일반 기술을 다시 굽지 않고 지팡이 궁극기만 갱신한다.</summary>
+        public static string ApplyStaffBeam() => new CombatVfxAuthoring().Build(beamOnly: true);
+
+        private string Build(bool staffOnly = false, bool beamOnly = false)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorUtility.scriptCompilationFailed)
                 throw new InvalidOperationException("컴파일이 끝난 편집 모드에서만 실행합니다.");
@@ -65,11 +71,16 @@ namespace UPlayGround.Editor
             Undo.SetCurrentGroupName(Label);
             try
             {
-                CreatePalette();
-                AuthorFocus();
-                AuthorContacts();
-                AuthorBasics();
-                AuthorSkills();
+                if (!staffOnly && !beamOnly)
+                {
+                    CreatePalette();
+                    AuthorFocus();
+                    AuthorContacts();
+                    AuthorBasics();
+                    AuthorSkills();
+                }
+                if (!beamOnly) AuthorStaffBloom();
+                if (!staffOnly) AuthorStaffBeam();
                 foreach (var asset in _edited)
                 {
                     EditorUtility.SetDirty(asset);

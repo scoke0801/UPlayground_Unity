@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Actor
+  m_EditorClassIdentifier: 
+  actorId: Trial_SoulEater
+  displayName: "\uC2DD\uD63C\uB8E1 \uC18C\uC6B8\uC774\uD130"
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 1844697684467198324, guid: 20dbe17d42063ed48935c1835d76ed6d, type: 3}
+  attributeProfile: {fileID: 11400000, guid: f7bac39e203033c46ab0f8c1d3ea54bc, type: 2}
+  poiseData: {fileID: 11400000, guid: 8df57abcdbf9cab40bfe629c33c8424b, type: 2}
+  monsterProfile: {fileID: 11400000, guid: a1c7047b282c4be4ea4c827a9209c706, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 21e2ade50c41deb42a30b6c58bf2b41e, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  grade: 2
+  level: 1
+  combatElement: 5
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 5d389453726cddd42b8a9918549ee662, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: a74b07d4e3ac9454b92c3a3c6f099a4b, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 950
+  goldReward: 0

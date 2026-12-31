@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3edc413ab2f5a964d96fe9defe196164, type: 3}
+  m_Name: Motion_silkVolley
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Combat.BossPatternMotion
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Trial.SpiderQueen.SilkVolley
+    sections:
+    - id: section_7598f64930164568a08ef932564c254a
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: attack
+      motionName: "\uAC08\uB77C\uC9C4 \uADF8\uBB3C"
+      motionClip: {fileID: 7400000, guid: 2d1c39930766a404f8b039080f030ca8, type: 2}
+      markers: []
+      clipStartTime: -1
+      clipEndTime: -1
+      playbackSpeed: 1.0909095
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents: []
+    layers: []
+  cues:
+  - start: 0
+    warn: 1.1
+  - start: 0
+    warn: 1.1
+  - start: 0
+    warn: 1.1
+  fatigue: {fileID: 11400000, guid: e2c2efd662d999f4cb303aea6dc40280, type: 2}
+  call: {fileID: 8300000, guid: 7405294b42bae7b4b9ba129d8795f273, type: 3}
+  impact: {fileID: 8300000, guid: aa26184f236358f469c7ea28b6636394, type: 3}
+  flinch: {fileID: 8300000, guid: 085eea7ca8cf744429d0fb5f8fe0e6f8, type: 3}
+  effects: {fileID: 11400000, guid: cf8e466c9d97fc64aa21639c61fed514, type: 2}
+  stoneImpact: 0
+  hand: 
+  release: 0
+  flight: 0
+  jetSound: {fileID: 0}
+  jetForm: 0
+  jetWindow: {x: 0, y: 0}
+  jetMuzzle: {x: 0, y: 0}
+  jetVolume: 0
+  jetWidth: 0
+  fieldMaterial: {fileID: 2100000, guid: 1d97e9b4080f2b3448b03fcb66b2ccc3, type: 2}
+  stoneMaterial: {fileID: 2100000, guid: e3afc0c2ff87d4b408909bf3c985bf35, type: 2}
+  stone: {fileID: 4300000, guid: dec449388d986cb4585de658cf8fc561, type: 2}
+  accent: {r: 1.1858824, g: 0.7341177, b: 1.4870589, a: 1.6}
+  voiceVolume: 0.52
+  impactVolume: 0.4
+  effect: 
+  references:
+    version: 2
+    RefIds: []

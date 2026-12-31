@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Motions
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 1
+  groundRetreat: 0
+  walkStride:
+    speed: 1.52
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 3.2
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 5143f9c34e7858fa8c5dd3f65eb16fac, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 887912cc8fa4562c94fb7e977598823f, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: ac0c2e0925275a44a7daf46f17dc0a6b, type: 2}
+    stride:
+      speed: 5.48
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.48
+  sprintThresholds: {x: 3.36, y: 3.68}
+  maxStrideRate: 1.2
+  gaitThresholds: {x: 1.52, y: 1.748}
+  strideAcceleration: 9
+  strideBraking: 12
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Trial.Griffin.Claw
+      Value: {fileID: 11400000, guid: a5bb6d47690c9ca458eaa2f85e1d271f, type: 2}
+    - Key:
+        value: Trial.Griffin.Peck
+      Value: {fileID: 11400000, guid: edb4ae25823c141449d3ba45fb2185ac, type: 2}
+    - Key:
+        value: Trial.Griffin.Feathers
+      Value: {fileID: 11400000, guid: 4089a7275f7151b4a8c334bc739cb4b4, type: 2}
+    - Key:
+        value: Trial.Griffin.Wing
+      Value: {fileID: 11400000, guid: f5173a267076eaf4887ae2174bf4894c, type: 2}
+    - Key:
+        value: Trial.Griffin.Dive
+      Value: {fileID: 11400000, guid: a52aa04f59df1c1499d9c87742d3462e, type: 2}
+    - Key:
+        value: Trial.Griffin.Squall
+      Value: {fileID: 11400000, guid: b5be1ed482575c143bf3970293dc2207, type: 2}
+    - Key:
+        value: Trial.Griffin.Vortex
+      Value: {fileID: 11400000, guid: ba78ee819bf141e4b8a503cc9e0263e8, type: 2}
+    - Key:
+        value: Trial.Griffin.GaleRush
+      Value: {fileID: 11400000, guid: 6db24cf710e67d841bd96b2278e45037, type: 2}
+    - Key:
+        value: Trial.Griffin.Windbreak
+      Value: {fileID: 11400000, guid: 23662ec3720034f42825d732600e5423, type: 2}
+    - Key:
+        value: Trial.Griffin.FalconEye
+      Value: {fileID: 11400000, guid: e87ebff56f84cd04bb5517dc0d81ce20, type: 2}
+    - Key:
+        value: Trial.Griffin.ScissorGust
+      Value: {fileID: 11400000, guid: 11f488a89d3ac9e45afcc3d7d7a2f54a, type: 2}
+    - Key:
+        value: Trial.Griffin.Downdraft
+      Value: {fileID: 11400000, guid: 1f85d1b94e6978d44ba27a64aa94f73d, type: 2}
+    - Key:
+        value: Trial.Griffin.QuillReturn
+      Value: {fileID: 11400000, guid: d413f78b1c2d8854d9269b5496582490, type: 2}
+    - Key:
+        value: Trial.Griffin.SandRake
+      Value: {fileID: 11400000, guid: 7d3604933ee0227478e775186afed42d, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: b2e462b6f67349744a3936b8b3e12bcb, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 4e009e5661d359f297f5f05d0fe374e2, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: e6c11aff74bd5f87830087a43f0bf047, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 17ed5bfd82685b53927c62b360543c8b, type: 2}
+    - Key:
+        _tagName: Motion.Air.Jump
+      Value: {fileID: 11400000, guid: c29339d2f7019954992a9fa3ea71417c, type: 2}
+    - Key:
+        _tagName: Motion.Air.Fall
+      Value: {fileID: 11400000, guid: 4a1f9267c6630b44b85e033e94d980bf, type: 2}
+    - Key:
+        _tagName: Motion.Air.Land
+      Value: {fileID: 11400000, guid: f58e67104d1612a4eaf8039c7564972e, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: c10329bde4040f943b528c8b32401fc1, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 15c4c68a28c77b74e9954cf609d380bd, type: 2}
+    - Key:
+        _tagName: Motion.Fly.Idle
+      Value: {fileID: 11400000, guid: 4a1f9267c6630b44b85e033e94d980bf, type: 2}
+    - Key:
+        _tagName: Motion.Fly.Start
+      Value: {fileID: 11400000, guid: c29339d2f7019954992a9fa3ea71417c, type: 2}
+    - Key:
+        _tagName: Motion.Fly.Move
+      Value: {fileID: 11400000, guid: 060a342ffec86fd4ba99226d0591e310, type: 2}
+    - Key:
+        _tagName: Motion.Fly.Landing
+      Value: {fileID: 11400000, guid: f58e67104d1612a4eaf8039c7564972e, type: 2}
+    - Key:
+        _tagName: Motion.Fly.Attack
+      Value: {fileID: 11400000, guid: 581a04dccfcb5474181860bc4c439d7a, type: 2}

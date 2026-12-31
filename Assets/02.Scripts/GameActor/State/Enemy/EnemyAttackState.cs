@@ -28,6 +28,7 @@ namespace UPlayGround.State
         public override GravityOwnership GravityOwner => GravityOwnership.State;
 
         private EnemyCombat    _combat;
+        private BossPatternRun _pattern;
         private EnemyAIContext _context;
         private EnemyDetection _detection;
 
@@ -82,7 +83,7 @@ namespace UPlayGround.State
         public override bool CanPlayHitReaction(in HitContext hit)
         {
             // 저지 가능한 시전은 브레이크로만 끊는다. 일반 피격 경직이 끊으면 파훼 조건이 무의미해진다.
-            return _channelGauge == null
+            return _pattern == null && _channelGauge == null
                    && base.CanPlayHitReaction(hit)
                    && _combat != null
                    && (!_combat.IsPossibleCollide ||
@@ -127,6 +128,12 @@ namespace UPlayGround.State
                 var animState = motionAsset != null
                     ? gameActor.Animator.PlayAbilityMotion(_currentSkill.motionKey, 0.1f)
                     : null;
+                if (animState != null && motionAsset is BossPatternMotion timeline && _currentSkill.pattern)
+                {
+                    _pattern = _combat.StartPattern(timeline, _currentSkill.pattern);
+                    _pattern.AttachPose(animState);
+                    return;
+                }
                 if (animState != null)
                     BeginDefiantWindup();
                 if (!_currentSkill.useMotionEventTelegraph)
@@ -214,6 +221,8 @@ namespace UPlayGround.State
         public override void OnExit(GameActorState toState)
         {
             base.OnExit(toState);
+            if (_pattern != null) _combat.EndPattern();
+            _pattern = null;
 
             EndDefiantWindup();
             (gameActor as MonsterActor)?.ActiveDefiance?.End();
@@ -239,6 +248,19 @@ namespace UPlayGround.State
                 return;
 
             if (!_isAttackActive || _currentSkill == null) return;
+            if (_pattern != null)
+            {
+                var run = _pattern;
+                if (!run.Tick(deltaTime) || run != _pattern) return;
+                if (run.StunTime > 0f && gameActor is MonsterActor monster && monster.IsAlive())
+                {
+                    var timeline = _combat.CurrentMotionAsset as BossPatternMotion;
+                    monster.BreakGauge?.ExposeForStun(run.StunTime, _currentSkill.pattern.exposure);
+                    controller.TransitionToState(new EnemyStunState(controller,run.StunTime,timeline));
+                }
+                else OnAttackAnimationEnd();
+                return;
+            }
 
             // 브레이크 이벤트 안에서 바로 전이하면 같은 타격의 후속 처리와 겹치므로 상태 갱신에서 확인한다.
             if (_channelGauge != null && _channelGauge.IsExposed)
@@ -323,7 +345,7 @@ namespace UPlayGround.State
 
         private bool TryTransitionToAirborne(float deltaTime)
         {
-            if (!ShouldTransitionToAirborne(deltaTime))
+            if (_pattern?.IsHop==true || !ShouldTransitionToAirborne(deltaTime))
                 return false;
 
             controller.TransitionToState(
@@ -334,7 +356,7 @@ namespace UPlayGround.State
 
         private void TransitionToNextState()
         {
-            bool didHit = _combat.LastHitCount > 0;
+            bool didHit = _pattern?.DidHit ?? _combat.LastHitCount > 0;
             _context.DecidePostAttack(didHit);
         }
 
@@ -344,7 +366,9 @@ namespace UPlayGround.State
 
             float lastVerticalVelocity = currentVelocity.y;
 
-            if (_combat.TryGetLinearRushVelocity(motor.TransientPosition, deltaTime, out Vector3 rushVelocity))
+            if (_pattern != null)
+                currentVelocity = _pattern.Velocity;
+            else if (_combat.TryGetLinearRushVelocity(motor.TransientPosition, deltaTime, out Vector3 rushVelocity))
             {
                 // 돌진 구간은 예고한 경로를 그대로 지나야 하므로 루트모션과 워프 대신 경로 속도를 쓴다.
                 currentVelocity = rushVelocity;
@@ -381,6 +405,12 @@ namespace UPlayGround.State
             }
 
             bool overrideVertical = _motionWarp.ShouldOverrideVerticalVelocity;
+            if (_pattern?.IsHop==true)
+            {
+                if(motor.GroundingStatus.IsStableOnGround) motor.ForceUnground();
+                currentVelocity.y=_pattern.Lift;
+                return;
+            }
             if (!overrideVertical)
                 currentVelocity.y = lastVerticalVelocity;
 
@@ -399,6 +429,11 @@ namespace UPlayGround.State
 
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
+            if (_pattern != null)
+            {
+                currentRotation = _pattern.Facing;
+                return;
+            }
             currentRotation *= gameActor.Animator.RootMotionStepDeltaRotation;
             if (_combat.TryEvaluateLinearRushRotation(
                     currentRotation, motor.TransientPosition, deltaTime, out Quaternion rushRotation))

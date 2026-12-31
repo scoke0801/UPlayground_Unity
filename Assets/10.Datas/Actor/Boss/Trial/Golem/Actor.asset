@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Actor
+  m_EditorClassIdentifier: 
+  actorId: Trial_Golem
+  displayName: "\uBC14\uC704\uC190"
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 3261419579455261936, guid: 3f6d99cd199c24c479280d689a2bf6f5, type: 3}
+  attributeProfile: {fileID: 11400000, guid: 1fa3db99f52045b4cbe7b5975ed6df2b, type: 2}
+  poiseData: {fileID: 11400000, guid: 879a16f84e08a8b4b904e5cdfe1d424e, type: 2}
+  monsterProfile: {fileID: 11400000, guid: 3220bd8341151c2468766fb2076c77d5, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 7c510ff5812a2cb4fb5244d62b517dab, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  grade: 2
+  level: 1
+  combatElement: 0
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: e4c5f3df56c298743b9042b1e08b717c, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: be9891787abd71b4aa545642b3efea41, type: 2}
+  behaviorData: {fileID: 11400000, guid: d0671ecb9d8043943a41c0cc62169bff, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 11400000, guid: 90998d242edd44743b493a32c1d393e0, type: 2}
+  recruitableAs: 0
+  expReward: 18
+  goldReward: 0

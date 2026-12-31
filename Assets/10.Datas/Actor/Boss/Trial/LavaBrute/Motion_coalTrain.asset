@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3edc413ab2f5a964d96fe9defe196164, type: 3}
+  m_Name: Motion_coalTrain
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Combat.BossPatternMotion
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Trial.LavaBrute.CoalTrain
+    sections:
+    - id: section_82b6891b57b34c54908ba1a502d0f3ec
+      displayName: Main
+      startTime: 0
+      defaultNextId: 
+      endPolicy: 1
+    curves: []
+    sync:
+      groupId: 
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id: attack
+      motionName: "\uC22F\uAE38"
+      motionClip: {fileID: 7400000, guid: d4898ca4d6d79c14ca344f0ae4019528, type: 2}
+      markers: []
+      clipStartTime: -1
+      clipEndTime: -1
+      playbackSpeed: 0.3267724
+      events: []
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents: []
+    layers: []
+  cues:
+  - start: 0
+    warn: 1.27
+  - start: 1.27
+    warn: 1.58
+  - start: 1.27
+    warn: 1.58
+  fatigue: {fileID: 11400000, guid: 449f609ce316ed54794ba550741d589e, type: 2}
+  call: {fileID: 8300000, guid: 1d01b4f33db47434da49d2426c2ef9d2, type: 3}
+  impact: {fileID: 8300000, guid: aa26184f236358f469c7ea28b6636394, type: 3}
+  flinch: {fileID: 8300000, guid: 085eea7ca8cf744429d0fb5f8fe0e6f8, type: 3}
+  effects: {fileID: 11400000, guid: cf8e466c9d97fc64aa21639c61fed514, type: 2}
+  stoneImpact: 1
+  hand: 
+  release: 0
+  flight: 0
+  jetSound: {fileID: 0}
+  jetForm: 0
+  jetWindow: {x: 0, y: 0}
+  jetMuzzle: {x: 0, y: 0}
+  jetVolume: 0
+  jetWidth: 0
+  fieldMaterial: {fileID: 2100000, guid: 1d97e9b4080f2b3448b03fcb66b2ccc3, type: 2}
+  stoneMaterial: {fileID: 2100000, guid: e3afc0c2ff87d4b408909bf3c985bf35, type: 2}
+  stone: {fileID: 4300000, guid: dec449388d986cb4585de658cf8fc561, type: 2}
+  accent: {r: 1.6, g: 0.65882355, b: 0.37019607, a: 1.6}
+  voiceVolume: 0.85
+  impactVolume: 0.68
+  effect: 
+  references:
+    version: 2
+    RefIds: []

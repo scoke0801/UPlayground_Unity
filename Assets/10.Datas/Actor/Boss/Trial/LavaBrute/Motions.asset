@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Motions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 1
+  groundRetreat: 0
+  walkStride:
+    speed: 1.51
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 2.49
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: dd925ff6b201524991ca29b291226ed9, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 68de14c473df5de4948b3b7b54215794, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 68de14c473df5de4948b3b7b54215794, type: 2}
+    stride:
+      speed: 2.49
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 2.49
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.32
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 11400000, guid: 072f11963f9cfab4ab2300c497881c3e, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Trial.LavaBrute.Swipe
+      Value: {fileID: 11400000, guid: 268854474a18fc540ba33b6bdca78bc4, type: 2}
+    - Key:
+        value: Trial.LavaBrute.Horns
+      Value: {fileID: 11400000, guid: b8253ee42e053f94cb86a94e5e3c19f1, type: 2}
+    - Key:
+        value: Trial.LavaBrute.Vent
+      Value: {fileID: 11400000, guid: c91c9ae3b4e40104da9563cba406d5fa, type: 2}
+    - Key:
+        value: Trial.LavaBrute.Bellows
+      Value: {fileID: 11400000, guid: 059d9fb61246e0a429116552cfbf49a7, type: 2}
+    - Key:
+        value: Trial.LavaBrute.Backdraft
+      Value: {fileID: 11400000, guid: 0c94bb75aeb986d42a329f6cba7ad0e5, type: 2}
+    - Key:
+        value: Trial.LavaBrute.CastingMold
+      Value: {fileID: 11400000, guid: eff0887846f630a40b526c9f935ef3ba, type: 2}
+    - Key:
+        value: Trial.LavaBrute.CoalTrain
+      Value: {fileID: 11400000, guid: 8deb1f8bdaf96a44c9148e9aa47f7de8, type: 2}
+    - Key:
+        value: Trial.LavaBrute.Spur
+      Value: {fileID: 11400000, guid: 7298b1b10a72f8d4fa2c097cd65e72c4, type: 2}
+    - Key:
+        value: Trial.LavaBrute.Slag
+      Value: {fileID: 11400000, guid: 2f5015f18f900d343a0cdb14837c145b, type: 2}
+    - Key:
+        value: Trial.LavaBrute.Smokestack
+      Value: {fileID: 11400000, guid: 400bd0e4ec7db124687a9171c6975972, type: 2}
+    - Key:
+        value: Trial.LavaBrute.CinderSkip
+      Value: {fileID: 11400000, guid: 610f7936e3fad3f4ab8f1363cfb303f4, type: 2}
+    - Key:
+        value: Trial.LavaBrute.ForgeClamp
+      Value: {fileID: 11400000, guid: 25381fed24c926c419dedf746e3a55d9, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 1b171c54cf96841448a02218c0ba3c9c, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 1b6e514bbe0f5ae1856c898b8af26697, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: aa3e3bb203a15f4f9de53bcbc4225261, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: aa3e3bb203a15f4f9de53bcbc4225261, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 55fe7ac15af8a23428c203f67bc9c8cd, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.B
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.L
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.R
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Knockback
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Stun
+      Value: {fileID: 11400000, guid: c8b12f0b6e2d8ba4396f6ab615b95906, type: 2}

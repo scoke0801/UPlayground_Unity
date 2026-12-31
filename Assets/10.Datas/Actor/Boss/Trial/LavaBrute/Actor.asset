@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Actor
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.ActorDefinitionSO
+  actorId: Trial_LavaBrute
+  displayName: "\uC6A9\uC554 \uBFD4\uB9C8\uC218"
+  description: "\uAD73\uC740 \uC0B4\uAC17 \uD2C8\uC73C\uB85C \uC6A9\uC554 \uBE5B\uC774
+    \uC0C8\uB294 \uAC70\uB300\uD55C \uBFD4 \uC9D0\uC2B9."
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
+  prefab: {fileID: 7836312936065119673, guid: f6b03faa5b108d94d9382adf709d8f5a, type: 3}
+  attributeProfile: {fileID: 11400000, guid: 803ccbbb2754e764db01417cc39d9fd7, type: 2}
+  poiseData: {fileID: 0}
+  monsterProfile: {fileID: 11400000, guid: 9074c9a88989e744db0790e21022e81a, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: bac8beff9876e644ab2496add8a3153f, type: 2}
+  monsterScaling: {fileID: 0}
+  grade: 2
+  level: 1
+  combatElement: 0
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 8c520bf308bd5a4468d6e3aefba61289, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 0}
+  behaviorData: {fileID: 11400000, guid: 9bd9006754884144fb5f236f343e9e42, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 240
+  goldReward: 0

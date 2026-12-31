@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "id": "Boss_Trial_Golem",
+  "displayName": "바위손 대련",
+  "actorKind": "Ground",
+  "sourceBehaviorSo": "Assets/10.Datas/Actor/Boss/Trial/Golem/Behavior.asset",
+  "blackboard": {
+    "tickInterval": 0.1,
+    "enablePatrol": false,
+    "optimalCombatDistance": 4.2,
+    "minCombatDistance": 1.4,
+    "personalSpaceDistance": 0.9,
+    "preferredRange": 2.3,
+    "aggression": 0.65,
+    "reactionChance": 0,
+    "counterChance": 0,
+    "guardChance": 0,
+    "dodgeChance": 0,
+    "retreatChance": 0,
+    "maxComboPressureCount": 2
+  },
+  "groups": [
+    {
+      "name": "00 Survival",
+      "priority": 1000,
+      "rules": [
+        {
+          "name": "BlockedStateKeep",
+          "priority": 1000,
+          "when": [
+            {
+              "condition": "IsBlockedEnemyState"
+            }
+          ],
+          "do": [
+            {
+              "action": "KeepCurrentState"
+            }
+          ]
+        },
+        {
+          "name": "NoTargetIdle",
+          "priority": 990,
+          "when": [
+            {
+              "condition": "HasTarget",
+              "invert": true
+            }
+          ],
+          "do": [
+            {
+              "action": "PatrolOrIdle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "대련",
+      "priority": 900,
+      "rules": [
+        {
+          "name": "전용 발동",
+          "priority": 900,
+          "when": [
+            {
+              "condition": "HasTarget"
+            },
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill",
+              "abilityRole": "Counter"
+            }
+          ],
+          "do": [
+            {
+              "action": "ExecuteAttack",
+              "attackCategory": "Skill",
+              "abilityRole": "Counter"
+            }
+          ]
+        },
+        {
+          "name": "전장",
+          "priority": 870,
+          "when": [
+            {
+              "condition": "HasTarget"
+            },
+            {
+              "condition": "ActionDelayElapsed"
+            },
+            {
+              "condition": "CanActivateAbility",
+              "attackCategory": "Skill"
+            }
+          ],
+          "do": [
+            {
+              "action": "ExecuteAttack",
+              "attackCategory": "Skill"
+            }
+          ]
+        },
+        {
+          "name": "접근",
+          "priority": 820,
+          "when": [
+            {
+              "condition": "DistanceGreater",
+              "value": "optimalCombatDistance"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Chase"
+            }
+          ]
+        },
+        {
+          "name": "거리 확보",
+          "priority": 815,
+          "when": [
+            {
+              "condition": "DistanceLessOrEqual",
+              "value": "minCombatDistance"
+            }
+          ],
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "Retreat"
+            }
+          ]
+        },
+        {
+          "name": "횡이동",
+          "priority": 800,
+          "do": [
+            {
+              "action": "RequestAction",
+              "intent": "KeepDistance"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

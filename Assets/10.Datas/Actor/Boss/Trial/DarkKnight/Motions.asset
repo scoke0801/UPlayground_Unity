@@ -1,0 +1,153 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Motions
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 1.94
+    stance: {x: 0.71875, y: 0.44791666}
+    leftStance: {x: 0.21875, y: 0.44791666}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 3.86
+    stance: {x: 0.8125, y: 0.3125}
+    leftStance: {x: 0.32291666, y: 0.30208334}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 6875dbcbd41d534db2f70766cdb412a7, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: c576de9386a550398caed3a6541369a1, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: d7af3deef7da5bf388d2ff7be7cbb857, type: 2}
+    stride:
+      speed: 5.72
+      stance: {x: 0.8333333, y: 0.27083334}
+      leftStance: {x: 0.33333334, y: 0.27083334}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.72
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.49
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Trial.DarkKnight.Skewer
+      Value: {fileID: 11400000, guid: 6bf647459aa9257449412ccf1015b29b, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Rift
+      Value: {fileID: 11400000, guid: 9904f7460648d9847a354b81047fe36d, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Plunge
+      Value: {fileID: 11400000, guid: 1b9abe0998263154b97ec1798fcade22, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Crown
+      Value: {fileID: 11400000, guid: 3af1dfdefb7f8144f9f51688f3b715fb, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Eclipse
+      Value: {fileID: 11400000, guid: 3cb6bb9ec65d90643a7e90b4e825d352, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Volley
+      Value: {fileID: 11400000, guid: f0897cd4109d8004d8f2b6800e9253aa, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Sweep
+      Value: {fileID: 11400000, guid: f689712efb631894c834ab8e18a3f766, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Upper
+      Value: {fileID: 11400000, guid: 445e11b250a530e4a9ff8fc72611b6af, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Judge
+      Value: {fileID: 11400000, guid: 0b41de2bca8c31347ba9ea088b6a7aed, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Palm
+      Value: {fileID: 11400000, guid: 1c63212cf9357ee4bbbfc0c1713eccca, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Dash
+      Value: {fileID: 11400000, guid: 11b6368bd48eb7b479be18b26472c772, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Blast
+      Value: {fileID: 11400000, guid: b5eb42f64ebf1434c89544420736de12, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Fury
+      Value: {fileID: 11400000, guid: e4ba1bf13342491438308803a9b403d3, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Intercept2
+      Value: {fileID: 11400000, guid: 25ecfb1b9fbe6a546a5f5a08ba746071, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Intercept3
+      Value: {fileID: 11400000, guid: d955dd6d33d7b92408aaa74df8e9ddbf, type: 2}
+    - Key:
+        value: Trial.DarkKnight.SwordField
+      Value: {fileID: 11400000, guid: c0a61fd53b0cecd488d479f42469ac1c, type: 2}
+    - Key:
+        value: Trial.DarkKnight.Muster
+      Value: {fileID: 11400000, guid: b93343b1044187a46b944875c20901db, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 4bc234cb4556452ab865609f277841e4, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 8868ac55ee6c58229a09329d04f0cb59, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 47d985ae7aac542384666b2e9231f1ca, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B
+      Value: {fileID: 11400000, guid: d09fa2dd67c0462ca4957ab3eedc6220, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.F.L90
+      Value: {fileID: 11400000, guid: 4d557873b1cf40369dc8573678d6ba4f, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.F.R90
+      Value: {fileID: 11400000, guid: 3f7f9f4857684d11b6a7505fed4e14e7, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 15c4e0a9d41a5fc0a094d188f2d6b9d6, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 35b8f6964c5d43768cb15af88e984b17, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.B
+      Value: {fileID: 11400000, guid: 1820924862f041a48b7c4ea16d845a0d, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.L
+      Value: {fileID: 11400000, guid: 2f5c2eb6ea384efbb93244a48d60899d, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.R
+      Value: {fileID: 11400000, guid: fc5b9c737b644178ae37c471f0401f8c, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 2fdc00e535774d09a376e376a3ec5a50, type: 2}

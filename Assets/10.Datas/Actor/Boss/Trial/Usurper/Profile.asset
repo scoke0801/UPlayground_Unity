@@ -1,0 +1,132 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48c829f4b3864e97a9c25bf96c3a1a3c, type: 3}
+  m_Name: Profile
+  m_EditorClassIdentifier: 
+  grade: 2
+  level: 1
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 5465e3eb6a694e945be2a2e03bebbb2e, type: 2}
+  abilitySet: {fileID: 11400000, guid: 6f8e44566cb8d25418882fc3034df3d8, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: 103197b384fc1f347b98a8bd0f191fb2, type: 2}
+  intro:
+    clip: {fileID: 7400000, guid: 16d67d90d0f2e3f4995c3c82004acb92, type: 3}
+    duration: 5.1
+    holdSeconds: 2
+    returnSeconds: 0.36
+    presentation: {fileID: 4425624460580179489, guid: 1d6e94dc9735c5f43865e934010f4f13, type: 3}
+    titleSeconds: 2.72
+    cue: 2
+    cueWindow: {x: 0.81, y: 1}
+    cueBone: 
+    cueOrigin: {x: 0, y: 0.15, z: 2.3}
+    cueSize: 7
+    clipRange: {x: 0, y: 0}
+    clipCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    stance: {fileID: 7400000, guid: f862cf09513abb14cbba0e94da9a410f, type: 3}
+    idleBlendSeconds: 0.65
+    motionBone: 
+    plantedChains: []
+    steadyChain: 
+    steadyWeight: 0
+    steadyReference: 0
+    gripPosition: {x: 0, y: 0, z: 0}
+    fingerCurl: {x: 0, y: 0, z: 0}
+    propPath: 
+    contactPath: 
+    contactOffset: {x: 0, y: 0, z: 0}
+    contactWindow: {x: 0, y: 0, z: 0, w: 0}
+    finale: {fileID: 0}
+    finaleStart: 0
+    finaleRange: {x: 0, y: 0}
+    finaleOffset: {x: 0, y: 0, z: 0}
+    finaleCurve:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    finaleGrounded: 0
+    strikeDepth: 0
+    strikeWindow: {x: 0, y: 0, z: 0, w: 0}
+    impactWindow: {x: 0, y: 0}
+    hideImpactCue: 0
+    frames:
+    - time: 0
+      cut: 0
+      position: {x: -19, y: 4, z: 11}
+      focus: {x: 0, y: 8, z: 0}
+      fov: 45
+    - time: 0.36
+      cut: 0
+      position: {x: -13, y: 3.4, z: 15}
+      focus: {x: 0, y: 6.25, z: 0}
+      fov: 48
+    - time: 0.62
+      cut: 0
+      position: {x: -7, y: 5, z: 16}
+      focus: {x: 0, y: 4.15, z: 0}
+      fov: 50
+    - time: 0.76
+      cut: 0
+      position: {x: -3.5, y: 2.7, z: 15.5}
+      focus: {x: 0, y: 3, z: 0}
+      fov: 48
+    - time: 0.85
+      cut: 0
+      position: {x: -2, y: 0.8, z: 14}
+      focus: {x: 0, y: 2.18, z: 1}
+      fov: 46
+    - time: 1
+      cut: 0
+      position: {x: -1, y: 0.68, z: 12}
+      focus: {x: 0, y: 2.2, z: 2.2}
+      fov: 45
+    leap:
+      clip: {fileID: 0}
+      seconds: 0
+      clipCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      airWindow: {x: 0, y: 0}
+      distance: 0
+      height: 0
+      heightCurve:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      bodyHeight: 0
+      kneeRadius: 0
+      propGroundWindow: {x: 0, y: 0, z: 0, w: 0}
+      propGroundDepth: 0
+      headPitchLimit: 0
+      headLiftLimit: 0
+      openSeconds: 0
+      focusTracking: 0
+      frames: []
+    effects: []
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 360
+  goldReward: 0

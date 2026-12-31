@@ -285,6 +285,11 @@ namespace UPlayGround
                 return combatResult;
             }
 
+            if (combatResult.DamageApplied)
+            {
+                _combat?.ActivePattern?.OnHit(request,combatResult.FinalDamage);
+                _combat?.TryReturnBlade(request.Attacker,request.CastFrame);
+            }
             if (request.WeaponHit.openGuardSeconds > 0 && combatResult.DamageApplied)
                 _guardOpenedUntil = ActorTime + request.WeaponHit.openGuardSeconds;
             bool isGuardBroken = combatResult.DefenseOutcome == DefenseOutcome.GuardBreak;
@@ -781,8 +786,9 @@ namespace UPlayGround
 
             if (!reactionDecision.ShouldEnterState && !appliedReactionForce && CanPlayHitReaction(hit))
                 ApplyLightHitResponse(hit);
-            if (!reactionDecision.ShouldEnterState)
-                ApplyHitRecoil(hit);
+            if (!reactionDecision.ShouldEnterState ||
+                (reactionDecision.TargetState == CombatReactionState.Hit && hit.ContactFeedback != null))
+                ApplyHitRecoil(hit, reactionDecision.ShouldEnterState);
 
             CombatFeedbackDispatcher.ApplyColorHit(_colorChanger);
             appliedResources = new ResourceChangeSet(0f, -poiseDamageApplied, -breakDamageApplied);

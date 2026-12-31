@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Motions
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 0
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 11400000, guid: eacef120faf45174ca45ce9090e35196, type: 2}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Trial.SakuraDragon.Bite
+      Value: {fileID: 11400000, guid: 0ff7ea1701ab4204ab11928d04a287b0, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.Claw
+      Value: {fileID: 11400000, guid: e688cad2fb5085242b815a6caf90bf34, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.Tail
+      Value: {fileID: 11400000, guid: f3d78076444d3ed4a9a5de7e766e464b, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.Breath
+      Value: {fileID: 11400000, guid: 9ba4b92b32ce56f499a9ff469aea2508, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.Petals
+      Value: {fileID: 11400000, guid: 9d5a48cc5abb375428a479ed6fa87819, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.Sky
+      Value: {fileID: 11400000, guid: 98356376459e1a642a4c556c677a2990, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.TwinBloom
+      Value: {fileID: 11400000, guid: a5f8cb6c987622246a9cc0a4a31e16cd, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.SilkRoad
+      Value: {fileID: 11400000, guid: 5d2fdb500ff6e6249942741018ffe629, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.MoonWheel
+      Value: {fileID: 11400000, guid: b8bfd73e50b26fb499e4c59168e35e84, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.FanFold
+      Value: {fileID: 11400000, guid: a999ee4734df0c540848cf815534f28f, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.PetalSpine
+      Value: {fileID: 11400000, guid: c3a4d2114ea34c84394863d9106a1d3e, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.Dew
+      Value: {fileID: 11400000, guid: 820ed7caf763f3e489a2d611c443a336, type: 2}
+    - Key:
+        value: Trial.SakuraDragon.BudBite
+      Value: {fileID: 11400000, guid: b0a13f7a0fa3c534da3530752e37a460, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 26d33b4370fd2ae4cbe092c14c36afc3, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 19c6384dda9b41b449ecc3890e207d7b, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: cc95db1ca448a9242ad786f6b5e2bbb9, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: cc95db1ca448a9242ad786f6b5e2bbb9, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: fb0b9588c3d14e44da12649d35d917ec, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.B
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.L
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.R
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Knockback
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Stun
+      Value: {fileID: 11400000, guid: a53e011e277c3304aadd97ed266fd9da, type: 2}

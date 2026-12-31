@@ -12,6 +12,11 @@ namespace UPlayGround.Components
     {
         public event System.Action<string, string, string> LayaAbilityStarted;
         public event System.Action<bool> LayaAbilityEnded;
+        public string PatternPhase => ActivePattern?.Phase;
+        public UnityEngine.Vector3 PatternGoal => ActivePattern?.Goal ?? transform.position;
+        public float PatternCharge => ActivePattern?.Charge ?? 0f;
+        public int TrialSwordCount => _swordCount;
+        public int PatternHits => ActivePattern?.Hits ?? 0;
         /// <summary>실제 선택 버퍼·난수·활성화 실패 계측에 영향을 주지 않는 전송용 공격 자격.</summary>
         public JArray CaptureAttackEligibility(float distance)
         {

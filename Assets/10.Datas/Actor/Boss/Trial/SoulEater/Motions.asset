@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Motions
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 1
+  groundRetreat: 0
+  walkStride:
+    speed: 1.4
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 3.06
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 2
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 52e4d4da0a4a5a1daa1db7378fac8ea7, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: 8221cb35d58b5ddaacf959b0e9076a69, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 2ba641ba283f5f11a1075aecd1d6d476, type: 2}
+    stride:
+      speed: 4.78
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 2
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 4.78
+  sprintThresholds: {x: 3.213, y: 3.519}
+  maxStrideRate: 1.2
+  gaitThresholds: {x: 1.4, y: 1.61}
+  strideAcceleration: 9
+  strideBraking: 12
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Trial.SoulEater.Breath
+      Value: {fileID: 11400000, guid: 8b4639a079a161446bbdb9b7a21e1f14, type: 2}
+    - Key:
+        value: Trial.SoulEater.Feast
+      Value: {fileID: 11400000, guid: e52fb8ebda0dd5444a5eabede74053fe, type: 2}
+    - Key:
+        value: Trial.SoulEater.Plunge
+      Value: {fileID: 11400000, guid: 233cf95736ea097478ab0820295b2628, type: 2}
+    - Key:
+        value: Trial.SoulEater.Devour
+      Value: {fileID: 11400000, guid: 973d6cb1cc266204ea750159b2ab6c40, type: 2}
+    - Key:
+        value: Trial.SoulEater.LookingGlass
+      Value: {fileID: 11400000, guid: 9e486755269d584499f8830d6a7ce2f9, type: 2}
+    - Key:
+        value: Trial.SoulEater.Toll
+      Value: {fileID: 11400000, guid: 8a6dcd3b0dce9a049941e8660c6b56fa, type: 2}
+    - Key:
+        value: Trial.SoulEater.EchoFang
+      Value: {fileID: 11400000, guid: 7d3e48f345590b644a8b1be98660fd37, type: 2}
+    - Key:
+        value: Trial.SoulEater.Mourner
+      Value: {fileID: 11400000, guid: ca8ab853763a775409212d4a01e4e1c5, type: 2}
+    - Key:
+        value: Trial.SoulEater.Specter
+      Value: {fileID: 11400000, guid: 3bdc3fa3358f3c444ae9844c141c954d, type: 2}
+    - Key:
+        value: Trial.SoulEater.Oblivion
+      Value: {fileID: 11400000, guid: 1d212c44a04e4544f82ff567c595765f, type: 2}
+    - Key:
+        value: Trial.SoulEater.Wake
+      Value: {fileID: 11400000, guid: 2fe3f64c1ef443444b12b0cde1d3d6a8, type: 2}
+    - Key:
+        value: Trial.SoulEater.ShadowGrasp
+      Value: {fileID: 11400000, guid: e801e95b265e7a44e9ef95ad26486f4f, type: 2}
+    - Key:
+        value: Trial.SoulEater.SoulPrice
+      Value: {fileID: 11400000, guid: 62ae332af0101a0488876ac41dbc2317, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 44bdae7abeef598396768f053452166d, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: c45807efa0565f81a3010a90d886d64b, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 97245e08240154e3b1b980a167f99009, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: b8a723dd31b15bcfab4b5001d5a93cd1, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: f814abccbebf5d5f9bf92f74adf836a0, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 76889c478774583681864cfd0a0f246e, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B
+      Value: {fileID: 11400000, guid: c45807efa0565f81a3010a90d886d64b, type: 2}

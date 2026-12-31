@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Actor
+  m_EditorClassIdentifier: 
+  actorId: Trial_SpiderQueen
+  displayName: "\uAC70\uBBF8\uC5EC\uC655"
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 5002020164236365063, guid: 2d96151ed9a45fc49974c6aaba72663b, type: 3}
+  attributeProfile: {fileID: 11400000, guid: 26c1fc277821a874e87f9321cfb848f8, type: 2}
+  poiseData: {fileID: 11400000, guid: 25d7c32e3639c1d4bb0a2ec5dda453d8, type: 2}
+  monsterProfile: {fileID: 11400000, guid: 7908359b89a0beb44bf58361210958ea, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 9dcbc5478f6ad91448a807667fa3f180, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  grade: 2
+  level: 1
+  combatElement: 5
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: c415fe5903b3826418f1f46d5e4e4d00, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: a2dd28f89f46be84cbf06fc4ea197b9e, type: 2}
+  behaviorData: {fileID: 11400000, guid: fe21fe62764b713419aadcf5352b9d5a, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 11400000, guid: c5c7f23648d4b1b4d9a03f2e065a070f, type: 2}
+  recruitableAs: 0
+  expReward: 180
+  goldReward: 0

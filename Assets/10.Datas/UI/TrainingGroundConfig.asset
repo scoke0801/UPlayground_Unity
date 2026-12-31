@@ -17,6 +17,17 @@ MonoBehaviour:
   fallbackReturnScene: RiverBasin4km
   bosses:
   - {fileID: 11400000, guid: 2fae0a9da26c22448afe3984a6de2d32, type: 2}
+  - {fileID: 11400000, guid: 5acb06f99f403474a949af4a83489d1b, type: 2}
+  - {fileID: 11400000, guid: 0515f45c21dfd1d418f00405f53634cf, type: 2}
+  - {fileID: 11400000, guid: f9a16f74b6e7a15459d6a875e7131b3c, type: 2}
+  - {fileID: 11400000, guid: 82da14de2e7e99b459c6e50b2160b908, type: 2}
+  - {fileID: 11400000, guid: 195837a7b6b07de42ad7e5a511dbca1b, type: 2}
+  - {fileID: 11400000, guid: 0868c52fff7a2724ba9addeaf1f61dfb, type: 2}
+  - {fileID: 11400000, guid: 709cfda32205a574f863d0dc39ce40cd, type: 2}
+  - {fileID: 11400000, guid: 6e5907ff1517cc34caa8399efda8cfc7, type: 2}
+  - {fileID: 11400000, guid: c51f705a31cb1da45b89e0eaa2932375, type: 2}
+  - {fileID: 11400000, guid: 51cef7339df9ffd49914b4fc0e4096c7, type: 2}
+  - {fileID: 11400000, guid: b6b4cc09673985f4590a6c4ff0eeed3f, type: 2}
   weaponLabels:
   - 검과 방패
   - 대검

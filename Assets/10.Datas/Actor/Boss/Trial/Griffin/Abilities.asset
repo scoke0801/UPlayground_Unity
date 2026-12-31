@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e34eaee2f251eff459b3d7ef262d496e, type: 3}
+  m_Name: Abilities
+  m_EditorClassIdentifier: 
+  tagTriggerMigrationVersion: 1
+  editorMemo: 
+  baseSet: {fileID: 0}
+  abilityOverrides: []
+  playerSlots: []
+  skillPool: []
+  additionalAbilities:
+  - {fileID: 11400000, guid: 495f0cb06effe724097710c6821ba8be, type: 2}
+  - {fileID: 11400000, guid: 1dac5bdd5a08ec547bb1e7df6401138e, type: 2}
+  - {fileID: 11400000, guid: ea7da847b91f2d24d81664e58dc37486, type: 2}
+  - {fileID: 11400000, guid: c9f2abf5b9ce19647addb9342126f548, type: 2}
+  - {fileID: 11400000, guid: d8b2ff968a154974c9cfa30ab0cfdb6b, type: 2}
+  - {fileID: 11400000, guid: 88185e9eb0fc1be49a907012c6e75a00, type: 2}
+  - {fileID: 11400000, guid: 980501bb3a79ec34b812ed66f3d54da9, type: 2}
+  - {fileID: 11400000, guid: dfddaf9d64456ca40af76b44aa97d4c5, type: 2}
+  - {fileID: 11400000, guid: 337e7543a93aaff44a9084eef5cdc414, type: 2}
+  - {fileID: 11400000, guid: 3c225dd21ef684242a219c63a8115c96, type: 2}
+  - {fileID: 11400000, guid: 058c3f845affa164cb537b2518decbca, type: 2}
+  - {fileID: 11400000, guid: d1c61d5538f36594c917ee3b81cbd140, type: 2}
+  - {fileID: 11400000, guid: dac92f833a4d5b743af805538936fa84, type: 2}
+  - {fileID: 11400000, guid: 409d130424700994fa0f848a7a2b2ce0, type: 2}
+  - {fileID: 11400000, guid: 538ff6e90cf491c4d96f9d688b4c27b0, type: 2}
+  - {fileID: 11400000, guid: 41f20f5148dc6384aa87ad6925f819a1, type: 2}
+  - {fileID: 11400000, guid: 532e3fb5e4c45014e95c21fa04a8bef5, type: 2}
+  - {fileID: 11400000, guid: b48171e84f2b2bc48b677f4ae74ede85, type: 2}
+  - {fileID: 11400000, guid: d27fe87aecbf0e641a6c121934395338, type: 2}
+  - {fileID: 11400000, guid: 662ac7e6acc68cf4096a13de850ee904, type: 2}
+  - {fileID: 11400000, guid: 10edd050ce8c02545aaf9fec7ae650c5, type: 2}
+  - {fileID: 11400000, guid: 6c34f7e5659fdcc47a1e73292ba23af7, type: 2}
+  - {fileID: 11400000, guid: 027c7c27279a9a745a1804b8fdc0d957, type: 2}
+  - {fileID: 11400000, guid: ee3b77ff7131d164d8312ce0173a2f3d, type: 2}
+  - {fileID: 11400000, guid: 26578120bb7e2314e91f62dfc7a9d594, type: 2}
+  - {fileID: 11400000, guid: 853acfc47969e7e4b9d0978ebc919ea7, type: 2}
+  combatBindings: []
+  overrideCharge: 0
+  charge:
+    stance: {fileID: 0}
+    stageSounds: []
+    lightHoldSeconds: 0
+    lightFullSeconds: 0
+    consumeCells: 0
+    consumeShield: 0
+    consumeFervor: 0
+    damagePerBlade: 0
+    beatReward: 0
+    beatEarly: 0
+    beatLate: 0
+    beatDamage: 0
+    beatBreak: 0
+    finishPerStep: 0
+    finishCap: 0
+    cellSeconds: 0
+    swiftCellSeconds: 0
+    fullHoldSeconds: 0
+    flashEarly: 0
+    flashLate: 0
+    flashDamage: 1
+    flashBreak: 1
+    armorAfter: 0
+    resistance: 0
+    riposteWindow: 0
+    riposteSafe: 0
+    riposteRange: 0
+    stages: []
+    stageThresholds: []
+    stanceSeconds: 0
+    readySeconds: 0
+    readyDamageMultiplier: 1
+    drawWalkSpeed: 0
+    minimumDrawDamage: 0
+    interruptActions: 1
+    fullChargeVfxKey: 
+    chargeFocus: {fileID: 0}
+    initialFocusScale: 0.45
+    fullChargeVfxSocket: 3
+    fullChargeVfxOffset: {x: 0, y: 0, z: 0}
+  overrideComboRoutes: 0
+  appendComboRoutes: 0
+  reserveJumpFinisher: 0
+  counterBladeEnergy: 0
+  bladeGlow: {r: 0, g: 0, b: 0, a: 0}
+  bladeGlowRange: 0
+  bladeGlowIntensity: 0
+  evadeBladeEnergy: 0
+  comboRoutes: []
+  overrideComboLinkWindow: 0
+  comboLinkWindow: 1

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Actor
+  m_EditorClassIdentifier: 
+  actorId: Trial_Dryad
+  displayName: "\uB9CC\uAC1C\uD55C \uB4DC\uB77C\uC774\uC5B4\uB4DC"
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 1844697684467198324, guid: 345a48b536d2aab46be8ddd7882d29a6, type: 3}
+  attributeProfile: {fileID: 11400000, guid: f713ab8819c2aca499110bc297217b7f, type: 2}
+  poiseData: {fileID: 11400000, guid: 8df57abcdbf9cab40bfe629c33c8424b, type: 2}
+  monsterProfile: {fileID: 11400000, guid: afbf119ea2fb4794dac2b9d73a248af0, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 4794d427e2eda7041839f19ad00356b0, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  grade: 2
+  level: 1
+  combatElement: 3
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 258d1d650c84a90408e4d29771e07827, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: 1657533f0bee09943bcd0322ed221591, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 0}
+  recruitableAs: 0
+  expReward: 600
+  goldReward: 0

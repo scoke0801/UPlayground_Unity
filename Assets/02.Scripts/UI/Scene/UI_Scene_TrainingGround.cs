@@ -36,6 +36,7 @@ namespace UPlayGround.UI
         private TrainingEncounter _mode;
         private int _tier, _weapon, _boss, _target, _attack;
         private float _distance;
+        private bool PickingFirst => _mode == TrainingEncounter.Boss && _session?.HasEncounter == false;
         private Vector2[] _formation;
         protected override bool BlocksLowerInput => true;
 
@@ -47,10 +48,10 @@ namespace UPlayGround.UI
             _formation = (Vector2[])_config.formation.Clone();
             _modeButton.onClick.AddListener(() => { if (_selectingMap) { _cameraTestMap = !_cameraTestMap; Refresh(); return; }
                 _mode = (TrainingEncounter)(((int)_mode + 1) % 3);
-                _distance = _mode == TrainingEncounter.Boss ? _config.bossDistance : _config.singleDistance; Refresh(); });
+                _distance = _mode == TrainingEncounter.Boss ? _config.bossDistance : _config.singleDistance; _attack = 0; RefreshAttacks(); Refresh(); });
             _tierButton.onClick.AddListener(() => { _tier = (_tier + 1) % _config.tiers.Length; Refresh(); });
             _weaponButton.onClick.AddListener(() => { _weapon = (_weapon + 1) % _config.weaponLabels.Length; Refresh(); });
-            _bossButton.onClick.AddListener(() => { _boss = (_boss + 1) % _config.bosses.Length; Refresh(); });
+            _bossButton.onClick.AddListener(() => { _boss = (_boss + 1) % _config.bosses.Length; _attack = 0; RefreshAttacks(); Refresh(); });
             _distanceDownButton.onClick.AddListener(() => ChangeDistance(-1));
             _distanceUpButton.onClick.AddListener(() => ChangeDistance(1));
             _invincibleButton.onClick.AddListener(() => { _session?.SetInvincible(!_session.IsInvincible); Refresh(); });
@@ -131,7 +132,14 @@ namespace UPlayGround.UI
         private static float NextPosition(float value, Vector2 range) => value >= range.y ? range.x : value + 1;
         private void ChangeDistance(float delta)
         {
-            _distance = Mathf.Clamp(_distance + delta, _config.distanceRange.x, _config.distanceRange.y);
+            float min=_config.distanceRange.x, max=_config.distanceRange.y;
+            if (PickingFirst && _attack > 0)
+            {
+                var range=_attacks[_attack-1].activation;
+                min=Mathf.Max(min,range.minDistance);
+                if(range.maxDistance>0) max=Mathf.Min(max,range.maxDistance);
+            }
+            _distance = Mathf.Clamp(_distance + delta, min, max);
             Refresh();
         }
 
@@ -154,7 +162,15 @@ namespace UPlayGround.UI
                 _statusText.text = "훈련장을 준비하고 있습니다. 잠시 후 다시 열어 주세요.";
                 return;
             }
-            if (_session.TryStart(_mode, _tier, _weapon, _boss, _distance, _formation, out string message)) Hide();
+            var first = PickingFirst && _attack > 0 ? _attacks[_attack - 1] : null;
+            if (_session.TryStart(_mode, _tier, _weapon, _boss, _distance, _formation, out string message))
+            {
+                if (first && _session.Opponents.Count > 0)
+                    _session.Opponents[_session.Opponents.Count - 1].Combat.FirstAttack = first;
+                _attack = 0;
+                RefreshAttacks();
+                Hide();
+            }
             _statusText.text = message;
             Refresh();
         }
@@ -176,15 +192,18 @@ namespace UPlayGround.UI
         {
             _attacks.Clear();
             var combat = CurrentTarget != null ? CurrentTarget.GetComponent<EnemyCombat>() : null;
-            if (combat?.AbilitySet == null) { _attack = 0; return; }
-            foreach (var ability in combat.AbilitySet.GetRuntimeAbilities())
-                if (ability != null && !_attacks.Contains(ability)) _attacks.Add(ability);
+            var set = PickingFirst ? _config.bosses[_boss]?.EffectiveAbilitySet : combat?.AbilitySet;
+            if (set == null) { _attack = 0; return; }
+            foreach (var ability in set.GetRuntimeAbilities())
+                if (ability != null && (ability.triggers == null || ability.triggers.Count == 0)
+                    && !_attacks.Contains(ability)) _attacks.Add(ability);
             _attack = Mathf.Clamp(_attack, 0, _attacks.Count);
         }
 
         private void SelectNextAttack()
         {
             _attack = (_attack + 1) % (_attacks.Count + 1);
+            if (PickingFirst) { ChangeDistance(0); return; }
             _session?.SetPracticeAttack(CurrentTarget, _attack == 0 ? null : _attacks[_attack - 1]);
             Refresh();
         }
@@ -257,7 +276,8 @@ namespace UPlayGround.UI
             string attackName = _attack == 0 ? "모든 공격" : $"공격 {_attack}";
             if (_attack > 0 && !string.IsNullOrWhiteSpace(_attacks[_attack - 1].presentation?.displayName)
                 && _attacks[_attack - 1].presentation.displayName != "새 Ability") attackName = _attacks[_attack - 1].presentation.displayName;
-            SetLabel(_attackButton, "반복할 공격     " + attackName + "  >");
+            if (PickingFirst && _attack == 0) attackName = "자유 대련";
+            SetLabel(_attackButton, (PickingFirst ? "첫 수     " : "반복할 공격     ") + attackName + "  >");
             _modeButton.interactable = canPrepare;
             _tierButton.interactable = canPrepare && _mode != TrainingEncounter.Boss;
             _weaponButton.interactable = canPrepare && _mode == TrainingEncounter.Single;
@@ -267,7 +287,7 @@ namespace UPlayGround.UI
             _invincibleButton.interactable = _stopButton.interactable = _allSkillsButton.interactable = ready;
             _restartButton.interactable = ready && _session.HasEncounter;
             _targetButton.interactable = ready && _session.Opponents.Count > 1;
-            _attackButton.interactable = CurrentTarget != null && CurrentTarget.IsAlive() && _attacks.Count > 0;
+            _attackButton.interactable = (PickingFirst || CurrentTarget != null && CurrentTarget.IsAlive()) && _attacks.Count > 0;
             _formationPanel.SetActive(_mode == TrainingEncounter.Mixed);
 
             for (int i = 0; i < _lateralButtons.Length; i++)
@@ -302,7 +322,7 @@ namespace UPlayGround.UI
             Row(_stopButton, true, 340, 95);
             Row(_allSkillsButton, true, 340, 26);
             Row(_targetButton, running, 340, -53);
-            Row(_attackButton, running, 340, -122);
+            Row(_attackButton, running || PickingFirst, 340, -122);
             Row(_restartButton, running, -170, -326);
             ((RectTransform)_formationPanel.transform).anchoredPosition = new Vector2(-296, -57);
 
@@ -317,7 +337,7 @@ namespace UPlayGround.UI
                 "상대의 수준과 무기를 바꿔 다양한 공격에 대비하세요.";
             if (_practiceHint)
             {
-                _practiceHint.SetActive(!running);
+                _practiceHint.SetActive(!running && !PickingFirst);
                 var practice = _practiceHint.GetComponent<TMP_Text>();
                 practice.rectTransform.anchoredPosition = new Vector2(340, -93);
                 practice.text = "대련을 시작하면 상대를 고르고 원하는 공격을 반복해 연습할 수 있습니다.";

@@ -22,6 +22,14 @@ namespace UPlayGround.State
         private readonly float _durationOverride;
 
         private readonly bool _preferGuardBreakMotion;
+        private readonly BossPatternMotion _reaction;
+        private OpeningPose _pose;
+
+        internal EnemyStunState(ActorMovementController controller, float duration, BossPatternMotion reaction)
+            : this(controller, duration) => _reaction = reaction;
+
+        public override bool CanPlayHitReaction(in HitContext hit) =>
+            _pose == null && base.CanPlayHitReaction(hit);
 
         /// <summary>피격 정보 없이 지정한 시간만큼 기절시킨다(시전 저지, 가드 브레이크 등).</summary>
         public EnemyStunState(ActorMovementController controller, float durationSeconds,
@@ -42,12 +50,22 @@ namespace UPlayGround.State
             controller.MotionWarp?.ClearTarget();
             _remainingDuration = _durationOverride > 0f ? _durationOverride
                 : _hit.ReactionDuration > 0f ? _hit.ReactionDuration : 2.5f;
-            gameActor.Animator.PlayMotion(GetStunAnimKey(), 0.15f);
+            if (_reaction && gameActor is MonsterActor monster)
+                _pose = new OpeningPose(monster,_reaction,_remainingDuration);
+            else gameActor.Animator.PlayMotion(GetStunAnimKey(), 0.15f);
+        }
+
+        public override void OnExit(GameActorState toState)
+        {
+            if (_reaction && gameActor is MonsterActor monster) monster.BreakGauge?.EndStun();
+            _pose=null;
+            base.OnExit(toState);
         }
 
         public override void UpdateState(float deltaTime)
         {
             _remainingDuration -= deltaTime;
+            _pose?.Tick(_durationOverride-_remainingDuration);
             if (_remainingDuration <= 0f)
                 controller.TransitionToState(ActorStateId.Idle);
         }
@@ -60,6 +78,7 @@ namespace UPlayGround.State
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
             if (!motor.GroundingStatus.IsStableOnGround) return;
+            if (_pose != null) { currentVelocity = Vector3.zero; return; }
             currentVelocity = Vector3.Lerp(
                 currentVelocity,
                 Vector3.zero,

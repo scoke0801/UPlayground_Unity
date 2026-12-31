@@ -1,0 +1,126 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Motions
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 1
+  groundRetreat: 0
+  walkStride:
+    speed: 1.94
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runStride:
+    speed: 4.62
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 1
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 0d4cdd799b1f5258bc5689116664cabc, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: aaa8d994f4fc5e4fbf733302b8d3b965, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 927e967ed05c5703a53c581efb4ab3d7, type: 2}
+    stride:
+      speed: 5.28
+      stance: {x: 0, y: 0}
+      leftStance: {x: 0, y: 0}
+      cycles: 1
+      extra: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 5.28
+  sprintThresholds: {x: 4.851, y: 5.313}
+  maxStrideRate: 1.2
+  gaitThresholds: {x: 1.94, y: 2.231}
+  strideAcceleration: 9
+  strideBraking: 12
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Trial.Usurper.Breath
+      Value: {fileID: 11400000, guid: 5fff20ed4249c0c498d52a4a215f6b9a, type: 2}
+    - Key:
+        value: Trial.Usurper.Gore
+      Value: {fileID: 11400000, guid: dd6b551ae2869c745841b64be77bc2ba, type: 2}
+    - Key:
+        value: Trial.Usurper.Plunge
+      Value: {fileID: 11400000, guid: c7e2f51c44d5d794382f53d4bf3d1a70, type: 2}
+    - Key:
+        value: Trial.Usurper.Furnace
+      Value: {fileID: 11400000, guid: c00dc2743bf88254aba05a6faf8aa6d7, type: 2}
+    - Key:
+        value: Trial.Usurper.Fuse
+      Value: {fileID: 11400000, guid: c1266056c15429649accc5e564b97549, type: 2}
+    - Key:
+        value: Trial.Usurper.FireBrand
+      Value: {fileID: 11400000, guid: 156db1cdd38de604b88c70cdec2ff853, type: 2}
+    - Key:
+        value: Trial.Usurper.JawEmbers
+      Value: {fileID: 11400000, guid: 9f73b95f5accb924daf3f2d3eafaf4c9, type: 2}
+    - Key:
+        value: Trial.Usurper.Char
+      Value: {fileID: 11400000, guid: 7a0ef6d8c4ca8ad42966326e3e4079ae, type: 2}
+    - Key:
+        value: Trial.Usurper.Wildfire
+      Value: {fileID: 11400000, guid: 6564277ae3523f740936c36062de412b, type: 2}
+    - Key:
+        value: Trial.Usurper.FireRain
+      Value: {fileID: 11400000, guid: a502424e64ebad940b316804f093355e, type: 2}
+    - Key:
+        value: Trial.Usurper.Bell
+      Value: {fileID: 11400000, guid: e8cc35b5bca05ac4387149c88d9bda1d, type: 2}
+    - Key:
+        value: Trial.Usurper.LavaFork
+      Value: {fileID: 11400000, guid: 0a17b3e0397b9f54786677ce91963e32, type: 2}
+    - Key:
+        value: Trial.Usurper.KilnDoor
+      Value: {fileID: 11400000, guid: 15cc7fd537bbb7b47939a2ab1a2e28dd, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 307b7802e52b59fcbdd82e118cd21a3d, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 666ee42d1a935681a0eaec4e7685f873, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 123de7ff09a959c2939cdf91a7f9b365, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 90e57266ca805873b0411d5da5c36b3d, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: f64bfef0b97953c4b4ab7ed8ab4e2c70, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 6217747d43035beeb46530e940068b49, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B
+      Value: {fileID: 11400000, guid: 666ee42d1a935681a0eaec4e7685f873, type: 2}

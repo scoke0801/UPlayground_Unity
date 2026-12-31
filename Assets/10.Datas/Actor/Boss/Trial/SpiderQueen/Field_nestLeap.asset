@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 394965567bdaed040a2668432388f110, type: 3}
+  m_Name: Field_nestLeap
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.BossPatternSO
+  rule: 0
+  jet:
+    upper: 
+    lower: 
+    skull: 
+    start: 0
+    bias: 0
+    track: 0
+    cooldown: 0
+    sweep: 0
+    retreatAt: 0
+    retreatTo: 0
+    hopStart: 0
+    hopTime: 0
+    hopHeight: 0
+    angles: []
+    element:
+      damage: 0
+      interval: 0
+      slow: 0
+      ticks: 0
+      drain: 0
+      rollOff: 0
+  coreStart: {x: 0, y: 0}
+  coreEnd: {x: 0, y: 0}
+  fields:
+  - shape: 0
+    anchor: 1
+    radius: 4.7
+    inner: 0
+    length: 0
+    angle: 0
+    yaw: 0
+    side: 0
+    forward: 0
+    height: 3
+    phase: 0
+  - shape: 0
+    anchor: 0
+    radius: 3
+    inner: 0
+    length: 0
+    angle: 0
+    yaw: 0
+    side: 0
+    forward: 0
+    height: 3
+    phase: 1
+  radius: 1.8
+  height: 0
+  required: 1
+  decay: 0
+  offset: 3.5
+  limit: 2.88
+  returnTime: 0
+  launchHeight: 0
+  arcRise: 0
+  arcFall: 0
+  recovery: 0.84
+  opening: 2.1
+  flinch: 0
+  exposure: 1.15
+  heal: 0
+  wallStun: 0
+  speed: 0
+  reach: 0
+  acceleration: 0
+  arenaRadius: 16
+  count: 1
+  realStun: 0
+  major: 1
+  pullSpeed: 0
+  minHp: 0
+  maxHp: 1
+  once: 0
+  code: nestLeap
+  after: 
+  helper: {fileID: 11400000, guid: 14ce5d9d1c5ada44f96c1ef7ecce916f, type: 2}
+  spread: 4.3
+  priority: 75
+  brood: -1
+  hatch: 2
+  capacity: 0
+  misses: 0
+  need: 0
+  heatRequired: 0
+  first: 0
+  beyond: 0
+  within: 0
+  rearSpace: 0
+  late: 0.5

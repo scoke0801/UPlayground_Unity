@@ -126,6 +126,20 @@ namespace UPlayGround.Training
             return TrySpawnDefinitions(definitions, offsets, out message);
         }
 
+        static bool TryFindBrood(ActorDefinitionSO definition,out Data.Combat.BossPatternSO nest)
+        {
+            foreach(var ability in definition.EffectiveAbilitySet.GetRuntimeAbilities())
+            {
+                if(!ability || ability.variants==null) continue;
+                foreach(var variant in ability.variants)
+                    if(variant.executionPayload is global::UPlayGround.Ability.UPlayGround.UPlayGroundMotionAbilityPayloadSO payload &&
+                       payload.attackInfo?.pattern is { } field && field.helper && field.spread>0)
+                    { nest=field; return true; }
+            }
+            nest=null;
+            return false;
+        }
+
         private bool TrySpawnDefinitions(ActorDefinitionSO[] definitions, Vector2[] offsets, out string message)
         {
             message = "훈련을 준비할 수 없습니다.";
@@ -164,7 +178,19 @@ namespace UPlayGround.Training
                         Quaternion.LookRotation(-forward), group, groupRoot.transform) as MonsterActor;
                     if (actor == null) throw new InvalidOperationException("훈련 상대 생성 실패");
                     actor.IsTrainingOpponent = true;
+                    if (actor.Combat) actor.Combat.TrialCenter = (player.transform.position + points[i]) * .5f;
                     _opponents.Add(actor);
+                    if(actor.Combat && TryFindBrood(definitions[i],out var nest))
+                    {
+                        actor.Combat.ConfigureBrood(nest.helper,nest.spread,(definition,point)=>{
+                            if(!Physics.Raycast(point+Vector3.up*3,Vector3.down,out var floor,12,
+                                LayerMask.GetMask("Ground"),QueryTriggerInteraction.Ignore)) return null;
+                            var helper=ActorSpawnManager.Instance.SpawnActor(definition,floor.point,
+                                Quaternion.LookRotation(-forward),group,groupRoot.transform) as MonsterActor;
+                            if(helper) helper.IsTrainingOpponent=true;
+                            return helper;
+                        });
+                    }
                 }
                 HasEncounter = true;
                 SetEnemyStopped(IsEnemyStopped);

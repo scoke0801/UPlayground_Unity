@@ -20,6 +20,10 @@ namespace UPlayGround.Components
         private IActorHpBarView _actorUIBar;
         private float _currentGauge;
         private float _exposedTimer;
+        private float _exposureDuration;
+        private float _exposureMultiplier;
+        private float _stunTimer, _stunMultiplier;
+
         private float _repeatCooldownTimer;
         private bool _isExposed;
         private bool _hasBrokenOnce;
@@ -65,7 +69,7 @@ namespace UPlayGround.Components
         private void OnDisable() => _linkPause = 0f;
 
         public float ExposureRemaining => _isExposed && _data != null
-            ? Mathf.Clamp01(_exposedTimer / Mathf.Max(.1f, _data.exposedDuration)) : 0f;
+            ? Mathf.Clamp01(_exposedTimer / Mathf.Max(.1f, _exposureDuration)) : 0f;
         public bool ExposureLocked { get; private set; }
 
         public bool TryLockExposure(ulong sequence)
@@ -80,6 +84,9 @@ namespace UPlayGround.Components
         }
 
         public bool IsExposed => _isExposed;
+        internal float ExposureSeconds => _isExposed ? _exposedTimer : 0f;
+        internal bool CanInterruptWith(float damage) => CanAccumulate() &&
+            damage * (1f - Mathf.Clamp01(_data.breakResist)) >= _currentGauge;
         public ulong ExposureSequence => _exposureSequence;
         public bool IsRepeatCooldown => _repeatCooldownTimer > 0f;
         public bool UseBreakGauge => _data != null && _data.useBreakGauge;
@@ -88,8 +95,8 @@ namespace UPlayGround.Components
             ? Mathf.Clamp01(_repeatCooldownTimer / RepeatCooldownDuration)
             : 0f;
         public float DamageTakenMultiplier => _isExposed && _data != null
-            ? Mathf.Max(0f, _data.damageTakenMultiplierWhileExposed)
-            : 1f;
+            ? Mathf.Max(0f, _exposureMultiplier)
+            : _stunTimer>0 ? _stunMultiplier : 1f;
 
         private float MaxGauge
         {
@@ -152,6 +159,7 @@ namespace UPlayGround.Components
         /// <summary>정지 한도를 넘긴 프레임에서는 초과분만 차감한다.</summary>
         public void TickExposure(float deltaTime)
         {
+            if (_stunTimer>0) _stunTimer=Mathf.Max(0,_stunTimer-deltaTime);
             if (!_isExposed) return;
             float paused = Mathf.Min(deltaTime, _linkPause);
             _linkPause -= paused;
@@ -245,14 +253,26 @@ namespace UPlayGround.Components
 
         public void ForceExpose() => ForceExpose(null);
 
+        // 일반 기절은 격파 이력, 게이지, 결정타 신호에 관여하지 않는다.
+        public void ExposeForStun(float seconds, float multiplier)
+        {
+            if (_isExposed || seconds<=0) return;
+            _stunTimer=seconds;
+            _stunMultiplier=multiplier;
+        }
+
+        public void EndStun() => _stunTimer=0;
+
         private void ForceExpose(GameActor source)
         {
             if (!CanExpose()) return;
-
+            EndStun();
             _isExposed = true;
             _hasBrokenOnce = true;
             _currentGauge = 0f;
-            _exposedTimer = Mathf.Max(0.1f, _data.exposedDuration);
+            _exposureDuration = _data.exposedDuration;
+            _exposureMultiplier = _data.damageTakenMultiplierWhileExposed;
+            _exposedTimer = Mathf.Max(0.1f, _exposureDuration);
             LinkPartner = source as CompanionActor;
             HasLink = LinkBonusAvailable = LinkPartner != null;
             BreakerType = HasLink ? LinkPartner.CharacterType : CharacterActorType.None;
@@ -302,6 +322,7 @@ namespace UPlayGround.Components
             _isExposed = false;
             ClearLink();
             _exposedTimer = 0f;
+            EndStun();
             _repeatCooldownTimer = 0f;
             RefreshUi();
         }
@@ -318,7 +339,7 @@ namespace UPlayGround.Components
 
         private void UpdateUiAsTimer()
         {
-            float max = Mathf.Max(0.1f, _data != null ? _data.exposedDuration : 1f);
+            float max = Mathf.Max(0.1f, _data != null ? _exposureDuration : 1f);
             float current = Mathf.Clamp(_exposedTimer, 0f, max);
             OnGaugeChanged?.Invoke(current, max);
             if (_actorUIBar != null)

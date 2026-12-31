@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Motions
+  m_EditorClassIdentifier: 
+  fallbackMotionSet: {fileID: 0}
+  actionWalk:
+    mask: {fileID: 0}
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runStride:
+    speed: 0
+    stance: {x: 0, y: 0}
+    leftStance: {x: 0, y: 0}
+    cycles: 0
+    extra: []
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 0}
+  measuredRunClip: {fileID: 0}
+  slotStrides: []
+  rigStrides: []
+  referenceLegLength: 0
+  sprintSpeed: 0
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 0
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList:
+    - Key:
+        value: Trial.Dryad.SweepL
+      Value: {fileID: 11400000, guid: e355582ce0bd55a4ca83a4eb7009c57c, type: 2}
+    - Key:
+        value: Trial.Dryad.Beam
+      Value: {fileID: 11400000, guid: 95c3c19d0e26e0b4aba01358c42c62f3, type: 2}
+    - Key:
+        value: Trial.Dryad.Flower
+      Value: {fileID: 11400000, guid: 684921ce9efb11c49ad9541539ffa168, type: 2}
+    - Key:
+        value: Trial.Dryad.ThornFan
+      Value: {fileID: 11400000, guid: 5207dea2ea4e2494e9895f3289724c86, type: 2}
+    - Key:
+        value: Trial.Dryad.Retreat
+      Value: {fileID: 11400000, guid: 922961b4012ac4048a5e2006918e9b23, type: 2}
+    - Key:
+        value: Trial.Dryad.FloralChain
+      Value: {fileID: 11400000, guid: f8d49e4a369dc5f429711d0a0e8c0003, type: 2}
+    - Key:
+        value: Trial.Dryad.FlowerClock
+      Value: {fileID: 11400000, guid: 99ef7902e924b1848b44fd8e9a83eeef, type: 2}
+    - Key:
+        value: Trial.Dryad.FullBloom
+      Value: {fileID: 11400000, guid: 69987c0b410308e4292c62161b247661, type: 2}
+    - Key:
+        value: Trial.Dryad.Calyx
+      Value: {fileID: 11400000, guid: 0e2f41d802cc4d946a6ad170d0b01f4d, type: 2}
+    - Key:
+        value: Trial.Dryad.Dandelion
+      Value: {fileID: 11400000, guid: 25197ae3108c22b41b88a972ab4d028e, type: 2}
+    - Key:
+        value: Trial.Dryad.Shear
+      Value: {fileID: 11400000, guid: fec9a7a35aaeaed478b7a47a57c6fff7, type: 2}
+    - Key:
+        value: Trial.Dryad.RoseThorns
+      Value: {fileID: 11400000, guid: f1d202ccaf9ae6a479bb64033ce32449, type: 2}
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: b1d39ab0014d0bc43890d656956810aa, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 1c7ae5f7aa39d5040b7b0253880979b3, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 1c7ae5f7aa39d5040b7b0253880979b3, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 1c7ae5f7aa39d5040b7b0253880979b3, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Hit.F
+      Value: {fileID: 11400000, guid: 83be77405f3477c4290193ee1a7f1d1d, type: 2}
+    - Key:
+        _tagName: Motion.Reaction.Death
+      Value: {fileID: 11400000, guid: 4d4c3962bfbd086409deb6acb34e82d3, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk.B
+      Value: {fileID: 11400000, guid: 05528a3873b7fd74d9d67bfb65df20ce, type: 2}

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 938c75d2325d197469d3e708cad85fec, type: 3}
+  m_Name: Actor
+  m_EditorClassIdentifier: 
+  actorId: Trial_ForestWarden
+  displayName: "\uC232\uC758 \uC218\uD638\uC790"
+  description: 
+  actorType: 2
+  characterType: 0
+  combatFaction: {fileID: 0}
+  targetLayerMask:
+    serializedVersion: 2
+    m_Bits: 0
+  prefab: {fileID: 4924445308760729015, guid: 979092683a38d25478c50ff55d3253da, type: 3}
+  attributeProfile: {fileID: 11400000, guid: ba23c2b71877694438fe4f1102aa0f11, type: 2}
+  poiseData: {fileID: 11400000, guid: 52f00dac5a6f33247bb901e1116965bc, type: 2}
+  monsterProfile: {fileID: 11400000, guid: 7952c4aee0f444b498fba682166dfd66, type: 2}
+  breakGaugeData: {fileID: 11400000, guid: 14a2ecd903cde674e8bd9ff8d87b5031, type: 2}
+  monsterScaling: {fileID: 11400000, guid: 2e3a54ffe24bd56488a54fdb9153e160, type: 2}
+  grade: 2
+  level: 1
+  combatElement: 3
+  elementAssignmentMode: 0
+  elementalAdvantageMultiplier: 1.25
+  abilitySet: {fileID: 11400000, guid: 0157e77d21bcb1d438b5e71a652cabed, type: 2}
+  combatDefensePolicy: {fileID: 0}
+  combatReactionPolicy: {fileID: 11400000, guid: edf64fc11281e84489cf8a7c029d1121, type: 2}
+  behaviorData: {fileID: 11400000, guid: 32d290ad833597e41a326d56e6ce9e43, type: 2}
+  npcData: {fileID: 0}
+  dropTable: {fileID: 11400000, guid: 3fb83bea7e5379645acd84b081d11b0e, type: 2}
+  recruitableAs: 0
+  expReward: 18
+  goldReward: 0

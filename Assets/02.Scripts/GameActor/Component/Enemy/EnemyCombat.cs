@@ -274,6 +274,32 @@ namespace UPlayGround.Components
 
         /// <summary>훈련장에서 반복할 공격. null이면 모든 공격을 허용한다.</summary>
         public GameplayAbilitySO TrainingAbility { get; set; }
+        public GameplayAbilitySO FirstAttack { get; set; }
+        public Vector3? TrialCenter { get; set; }
+        internal BossPatternRun ActivePattern { get; private set; }
+        private BossFieldView _fieldView;
+        private readonly HashSet<BossPatternSO> _spentPatterns = new();
+
+        internal BossPatternRun StartPattern(BossPatternMotion motion, BossPatternSO pattern)
+        {
+            if(pattern.rule==CounterRule.Breath) _jetMotion=motion;
+            _fieldView ??= new BossFieldView(transform);
+            ActivePattern = new BossPatternRun(_ownerActor, motion, pattern, _fieldView);
+            return ActivePattern;
+        }
+
+        internal void EndPattern()
+        {
+            ActivePattern?.Stop();
+            ActivePattern = null;
+        }
+
+        private void OnDestroy()
+        {
+            _fieldView?.Dispose();
+            _returnBlade?.Dispose();
+            _trail?.Dispose();
+        }
 
         private MonsterActor _ownerActor;
         private BurrowExposure _burrowExposure;
@@ -351,6 +377,15 @@ namespace UPlayGround.Components
                 && threat.TimeToHit > 0f;
         }
         private int _lastTelegraphHitPhaseIndex;
+
+        /// <summary>파티가 같은 프레임에 공유할 실제 원형 예고의 중심과 판정 시각.</summary>
+        internal bool TryReadAreaWarning(out EnemyAttackThreat threat, out float started)
+        {
+            started = _lastTelegraphStartTime;
+            threat = default;
+            return UsesCircularWarning && _telegraphHitPositions.TryGetValue(_lastTelegraphHitPhaseIndex, out var center)
+                && TryReadAreaWarning(center, 0f, out threat, out started);
+        }
         private float _lastCollisionStartTime = -999f;
 
         // Danger Ring UI — 공격당 1개. 바닥 텔레그래프와 독립.
@@ -627,8 +662,41 @@ namespace UPlayGround.Components
                 SetTargetLayer(definition.targetLayerMask);
         }
 
+        BossFieldView _trail;
+        BossPatternMotion _jetMotion;
+        bool _transferring,_drain;
+        Vector3 _trailOrigin;
+        float _trailStart;
+        internal void ShowTransfer(Vector3 point,bool drain)
+        {
+            if(!_jetMotion || !isActiveAndEnabled) return;
+            _trail??=new BossFieldView(transform);
+            _trail.Begin(_jetMotion,false);
+            _trailStart=_ownerActor.ActorTime;
+            _trailOrigin=point;
+            _drain=drain;
+            _transferring=true;
+        }
+
         private void LateUpdate()
         {
+            UpdateBlade();
+            if(_swordCount>0 && ActivePattern==null && _fieldView!=null)
+            {
+                if(_ownerActor.IsAlive())_fieldView.Follow(transform,_swordCount,_ownerActor.ActorTime);
+                else _fieldView.Clear();
+            }
+            if(_transferring)
+            {
+                float age=(_ownerActor.ActorTime-_trailStart)*1.6f;
+                if(age>=1 || !_ownerActor.IsAlive()) { _trail.Clear(); _transferring=false; }
+                else
+                {
+                    _trail.Frame(age);
+                    _trail.Transfer(_trailOrigin,_drain?transform.position+Vector3.up*2:_trailOrigin+Vector3.down,age,_drain);
+                    _trail.Finish();
+                }
+            }
             // 히트 검출은 LateUpdate에서 수행한다(갓 적용된 애니메이션 포즈를 읽기 위함). 단, 공격 상태가
             // 이번 프레임에 검출을 요청했을 때만 수행해 "상태 틱 게이트"를 보존한다. 이렇게 해야 공격이
             // 중단되어 충돌 윈도우(IsPossibleCollide)가 닫히지 않은 채 누수돼도(예: 카운터 피격 중단)
@@ -804,11 +872,12 @@ namespace UPlayGround.Components
                 return _abilityCandidates;
 
             SkillConditionContext context = CreateContext(distanceToTarget);
+            int bestPriority=-1;
             foreach (GameplayAbilitySO ability in _abilitySet.GetRuntimeAbilities())
             {
                 if (ability == null || !_visitedAbilities.Add(ability))
                     continue;
-                if (TrainingAbility != null && ability != TrainingAbility)
+                if (FirstAttack != null ? ability != FirstAttack : TrainingAbility != null && ability != TrainingAbility)
                     continue;
 #if UNITY_EDITOR
                 if (CombatTestAbility != null && ability != CombatTestAbility)
@@ -827,6 +896,13 @@ namespace UPlayGround.Components
                     continue;
                 }
 
+                if (attackInfo?.pattern is { } pattern && !FirstAttack && !TrainingAbility)
+                {
+                    float hp = _ownerActor.GetHealthPercent();
+                    if (_spentPatterns.Contains(pattern) || !CanCastTrial(pattern,hp,distanceToTarget)) continue;
+                    if(pattern.rule==CounterRule.Intercept && _ownerActor.ActorTime<_interceptionReady) continue;
+                    if(pattern.rule==CounterRule.Recall && _swordCount<pattern.fields.Length) continue;
+                }
                 EnemyAbilityRejectReason rejectReason =
                     EnemyAbilitySelectionPolicy.Evaluate(
                         attackInfo,
@@ -876,6 +952,14 @@ namespace UPlayGround.Components
                     continue;
                 }
 
+                if (attackInfo.pattern && !FirstAttack && !TrainingAbility)
+                {
+                    int rank=RankTrial(attackInfo.pattern,distanceToTarget);
+                    if(rank<bestPriority || (rank==0 && selectionScore<=0)) continue;
+                    if(rank>bestPriority) _abilityCandidates.Clear();
+                    bestPriority=rank;
+                    if(rank>0) selectionScore=Mathf.Max(1,selectionScore);
+                }
                 _abilityCandidates.Add(new AbilityCandidate(
                     ability,
                     attackInfo,
@@ -912,7 +996,7 @@ namespace UPlayGround.Components
             if (CombatTestAbility == ability)
                 return EnemyAbilityRejectReason.None;
 #endif
-            if (TrainingAbility == ability)
+            if (TrainingAbility == ability || FirstAttack == ability)
                 return EnemyAbilityRejectReason.None;
             if (ability != _lastSelectedAbility)
                 return EnemyAbilityRejectReason.None;
@@ -1415,6 +1499,11 @@ namespace UPlayGround.Components
                     triggerEvent))
                 return false;
 
+            if (ability == FirstAttack) FirstAttack = null;
+            if (attackInfo.pattern && attackInfo.pattern.once) _spentPatterns.Add(attackInfo.pattern);
+            if (attackInfo.pattern && attackInfo.pattern.rule==CounterRule.Intercept)
+                _interceptionReady=_ownerActor.ActorTime+ability.cooldown.durationSeconds;
+            if (attackInfo.pattern) _previousTrial=attackInfo.pattern;
             _currentAbility       = ability;
             _currentSkill         = attackInfo;
             _currentHitPhaseIndex = 0;
@@ -1675,6 +1764,20 @@ namespace UPlayGround.Components
 
         private void OnDisable()
         {
+            EndPattern();
+            TrialCenter = null;
+            FirstAttack = null;
+            _spentPatterns.Clear();
+            ClearBlade();
+            _fieldView?.Clear();
+            _swordCount=_missed=_heat=0;
+            _previousTrial=null;
+            _charged=false;
+            _interceptionReady=0;
+            ClearBrood();
+            _transferring=false;
+            _trail?.Clear();
+            _jetMotion=null;
             ClearTelegraphs();
             ClearTelegraphHitPositions();
             _hitboxSet?.EndGroup();

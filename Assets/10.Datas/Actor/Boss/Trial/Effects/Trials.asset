@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22cb1413d216a82468f9413b2cdf338e, type: 3}
+  m_Name: Trials
+  m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Combat.BossTrialEffects
+  sword: {fileID: 4300000, guid: a7e762e5a3e3bd04e97448a7f3e74cc9, type: 2}
+  projector: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  steel: {fileID: 2100000, guid: b171aea997acc8645b90668b16b1567b, type: 2}
+  dust: {fileID: 2100000, guid: 21916d9debab2094fbc65c4a37e1f5d0, type: 2}
+  decal: {fileID: 2100000, guid: 28ad90ee480d0fb479c685c7d9b3c15e, type: 2}
+  cyclone: {fileID: 2505726381452644774, guid: 9adf8920c0d384848816d63a20defe4e, type: 3}
+  bladeLength: 1.82
+  cycloneScale: 1
+  webScale: 1.09
+  motes: 2560
+  streamCount: 250
+  surfaceCount: 74
+  fireSize: 1.18
+  soulSize: 1.04
+  sparkSize: 0.15
+  turnRate: 8.8
+  launchSize: 0.19
+  finalSize: 0.89
+  lift: 2.8
+  palm: {x: 0, y: 0.23, z: 0.53}
+  counterSize: 0.54
+  counterOffset: 1.08
+  flightHeight: 2.12
+  silhouetteRadius: 0.86

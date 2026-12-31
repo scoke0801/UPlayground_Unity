@@ -7,6 +7,23 @@ using UPlayGround.Data.Combat;
 
 namespace UPlayGround.Data.Party
 {
+    /// <summary>동료가 장착 기술을 언제 쓸지 판별하는 용도. 효과와 비용은 원본 기술에서 읽는다.</summary>
+    [System.Flags]
+    public enum CompanionSkillUse
+    {
+        Normal = 0, Heal = 1, Ward = 2, OpenGuard = 4, Displace = 8, Gather = 16,
+        Area = 32, Punish = 64, Counter = 128, Provoke = 256, Retreat = 512,
+        Sustain = 1024, SpendCells = 2048
+    }
+
+    /// <summary>장착 기술이 파티에서 할 수 있는 일.</summary>
+    [System.Serializable]
+    public struct CompanionSkillRule
+    {
+        public GameplayAbilitySO ability;
+        public CompanionSkillUse use;
+    }
+
     [System.Serializable]
     public struct ElementalImbueAbilityEntry
     {
@@ -32,6 +49,25 @@ namespace UPlayGround.Data.Party
         [System.Serializable]
         public sealed class CompanionSettings
         {
+            [Header("동료의 협공과 구조")]
+            public CompanionSkillRule[] skillRules = System.Array.Empty<CompanionSkillRule>();
+            [Range(0f, 1f)] public float healBelow;
+            [Range(0f, 1f)] public float rescueUrgency;
+            [Min(0)] public float rescueMinGain;
+            [Min(0)] public float conserveCooldown;
+            [Min(0)] public float supportRadius;
+            [Min(0)] public float effectSpacing;
+            [Min(0)] public float interventionWindow;
+
+            /// <summary>실제로 장착한 기술에 해당하는 전술만 허용한다.</summary>
+            public CompanionSkillUse SkillUse(GameplayAbilitySO ability)
+            {
+                if (ability != null && skillRules != null)
+                    foreach (var rule in skillRules)
+                        if (rule.ability == ability) return rule.use;
+                return CompanionSkillUse.Normal;
+            }
+
             [Header("브레이크 연계")]
             public AbilitySetSO breakLinkSet;
             [Min(0)] public float linkRange;

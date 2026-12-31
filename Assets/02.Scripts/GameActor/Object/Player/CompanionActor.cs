@@ -53,6 +53,11 @@ namespace UPlayGround
             if (!isActiveAndEnabled || !_placed || !IsAlive()) return false;
             Vector3 from = _leader.transform.position;
             Vector3 to = transform.position;
+            if (requireApproach && _field != null)
+            {
+                _field.Observe(this, _leader, _settings);
+                if (_field.InArea(to, _settings.bodyRadius)) return false;
+            }
             return (!requireApproach || ((from - to).sqrMagnitude <= _settings.exchangeRange * _settings.exchangeRange
                 && !Physics.Linecast(from + Vector3.up, to + Vector3.up, _settings.ground,
                     QueryTriggerInteraction.Ignore)))
@@ -304,6 +309,9 @@ namespace UPlayGround
                 return false;
             if (approaching && !CompanionSteering.CanFinishStride(origin, landing - origin,
                     _target.transform.position, _settings.bodyRadius * 2)) return false;
+            if ((approaching || RescueTarget) && _field != null &&
+                !_field.InArea(origin, _settings.bodyRadius) && _field.InArea(landing, _settings.bodyRadius))
+                return false;
             if (approaching && _footwork.FlankChosen && !_chaseOffset.HasValue &&
                 !CompanionSteering.ClosesGap(origin, landing, _destination)) return false;
             straight = !_steering.Sliding && path == step;

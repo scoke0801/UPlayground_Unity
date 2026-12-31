@@ -40,12 +40,12 @@ namespace UPlayGround
 
     public sealed partial class CompanionActor : ICombatResolvable
     {
-        private readonly Collider[] _nearby = new Collider[48];
         private Dictionary<CharacterActorType, CompanionActor> _party;
+        private CompanionBattlefield _field;
+        private int _partySlot;
 
         private MonsterActor _target;
-        private readonly List<MonsterActor> _candidates = new(16);
-        private int _candidateFrame = -1;
+        private List<MonsterActor> _candidates => _field.Enemies;
         private readonly List<(MonsterActor enemy, float until)> _attackers = new(8);
         private MonsterActor _guardTarget;
         private ResidualPlayerCombat _combat;
@@ -62,6 +62,8 @@ namespace UPlayGround
 
         private bool BeginDraw()
         {
+            if (_field.InArea(transform.position, _settings.bodyRadius) || IncomingDeadline() < float.PositiveInfinity)
+                return false;
             var charge = _view.drawSettings;
             if (charge?.stance == null || _view.releaseAttacks.Count == 0 ||
                 charge.consumeShield || charge.consumeFervor || (charge.consumeCells && !(Techniques?.Cells > 0))) return false;
@@ -122,7 +124,7 @@ namespace UPlayGround
         private bool _attacking, _hasOrder, _drawn;
         private Vector3 _order;
         private Vector3? _chaseOffset;
-        private int _step, _slot, _enemyMask;
+        private int _step, _slot;
         private CompanionAttackRhythm _rhythm;
         private MonsterActor _comboTarget;
         private CompanionFootwork _footwork;
@@ -200,7 +202,8 @@ namespace UPlayGround
         public bool CanCallLink(MonsterActor enemy)
         {
             if (Linking || !_placed || _down || !CanTakeDamage() || !_leader.IsAlive() || IsHoldingForLeader
-                || _leader.CharacterType == CharacterType || RescueTarget != null || !enemy ||
+                || _leader.CharacterType == CharacterType || RescueTarget != null || _rescueOrder ||
+                Time.time < _evadingUntil || !enemy ||
                 !enemy.BreakGauge || !enemy.BreakGauge.CanCallCompanion || !enemy.CanTakeDamage()
                 || !CombatRelationUtility.CanTarget(this, enemy)) return false;
             Vector3 point = enemy.transform.position;
@@ -375,33 +378,6 @@ namespace UPlayGround
         private bool _down;
         public event System.Action HealthChanged;
 
-        private bool Rescue()
-        {
-            RescueTarget = null;
-            if (!_leader.IsAlive()) RescueTarget = _leader.transform;
-            else
-            {
-                float best = _settings.radius * _settings.radius;
-                foreach (var ally in _party.Values)
-                {
-                    if (ally == this || ally.IsAlive() || !ally.isActiveAndEnabled) continue;
-                    float distance = (ally.transform.position - transform.position).sqrMagnitude;
-                    if (distance >= best) continue;
-                    best = distance;
-                    RescueTarget = ally.transform;
-                }
-            }
-            if (RescueTarget == null) return false;
-            _chaseOffset = null;
-            _guardTarget = null;
-            _returning = false;
-            _hasOrder = true;
-            _order = RescueTarget.position;
-            if ((_order - transform.position).sqrMagnitude <= _settings.rescueRange * _settings.rescueRange)
-                _order = transform.position;
-            return true;
-        }
-
         private void ShowDown(bool down)
         {
             if (down == _down) return;
@@ -547,7 +523,6 @@ namespace UPlayGround
 
         private void PrepareCombat(GameObject view)
         {
-            _enemyMask = LayerMask.GetMask("Enemy");
             _combat = gameObject.AddComponent<ResidualPlayerCombat>();
             _attackWarp = gameObject.AddComponent<CompanionMotionWarp>();
             _attackWarp.Initialize();
@@ -569,19 +544,29 @@ namespace UPlayGround
         }
 
         /// <summary>동료들이 현재 맡은 상대를 확인할 수 있도록 파티를 연결한다.</summary>
-        public void SetParty(Dictionary<CharacterActorType, CompanionActor> party) => _party = party;
+        public void SetParty(Dictionary<CharacterActorType, CompanionActor> party, CompanionBattlefield field, int slot)
+        {
+            _party = party;
+            _field = field;
+            _partySlot = slot;
+        }
 
         internal bool Decide(CompanionAction action)
         {
             if (_evadingUntil > 0f)
                 CompanionFootwork.FinishDodge(Time.time, transform.position, ref _evadingUntil, ref _order);
             // 처형·궁극기는 플레이어의 것이다. BT가 따로 돌아도 새 공격·이동을 시작하지 않는다.
-            if (Linking || IsHoldingForLeader) return action == CompanionAction.Hold;
+            if (_field == null || _leader.CharacterType == CharacterType || Linking || IsHoldingForLeader)
+                return action == CompanionAction.Hold;
             switch (action)
             {
                 case CompanionAction.Hold:
-                    return !IsAlive() || Time.time < _riseUntil || _attacking || Time.time < _evadingUntil
-                        || (_settings.prioritizeAreaEvade && TryEvadeArea());
+                    if (!IsAlive() || Time.time < _riseUntil) return true;
+                    _field.Observe(this, _leader, _settings);
+                    if ((_settings.prioritizeAreaEvade || _attacking) && TryEvadeArea()) return true;
+                    if (Time.time < _evadingUntil) return true;
+                    if (_attacking && CanLeaveAttack()) TryDefend();
+                    return _attacking || Time.time < _evadingUntil;
                 case CompanionAction.Rescue:
                     return Rescue();
                 case CompanionAction.Return:
@@ -592,19 +577,7 @@ namespace UPlayGround
                         < _settings.radius * _settings.radius) return false;
                     return FollowLeader();
                 case CompanionAction.Dodge:
-                    if (!_settings.prioritizeAreaEvade && TryEvadeArea()) return true;
-                    _chaseOffset = null;
-                    if (Time.time < _nextDodge || !TryFindIncomingAttack(out var source)) return false;
-                    _nextDodge = Time.time + _settings.rest;
-                    if (Random.value >= _settings.dodgeChance) return false;
-                    _passageSide = 0;
-                    _footwork = default;
-                    if (TryReadyReversal(source)) return true;
-                    _order = transform.position + (transform.position - source.transform.position).normalized
-                        * _settings.dodgeDistance;
-                    _evadingUntil = Time.time + _settings.dodgeDistance / Mathf.Max(0.01f, _settings.runSpeed);
-                    _hasOrder = true;
-                    return true;
+                    return (!_settings.prioritizeAreaEvade && TryEvadeArea()) || TryDefend();
                 case CompanionAction.Attack:
                     _target = SelectEnemy();
                     if (_target != null) _guardTarget = _target;
@@ -616,62 +589,6 @@ namespace UPlayGround
                 default:
                     return false;
             }
-        }
-
-        private EnemyCombat _areaSource;
-        private float _areaStarted;
-        private bool _escapingArea;
-
-        private bool TryEvadeArea()
-        {
-            _escapingArea = false;
-            var origin = transform.position;
-            if (!Services.TryGet<IActorQueryService>(out var query) ||
-                query.AllActors is not IReadOnlyList<IWorldActor> actors) return false;
-            EnemyAttackThreat nearest = default;
-            float started = 0;
-            for (int i = 0; i < actors.Count; i++)
-            {
-                if (actors[i] is not MonsterActor enemy || enemy == null || !enemy.isActiveAndEnabled ||
-                    enemy.Combat == null || !enemy.Combat.TryReadAreaWarning(origin, _settings.bodyRadius,
-                        out var threat, out float start) || !CombatRelationUtility.CanTarget(this, enemy) ||
-                    !CompanionSteering.CanReactToArea(Time.time - start, threat.TimeToHit, _settings) ||
-                    (nearest.Source != null && threat.TimeToHit >= nearest.TimeToHit)) continue;
-                nearest = threat;
-                started = start;
-            }
-            if (nearest.Source == null || (_areaSource == nearest.Combat && _areaStarted == started)) return false;
-            _areaSource = nearest.Combat;
-            _areaStarted = started;
-            if (Random.value >= _settings.areaEvadeChance) return false;
-
-            Vector3 radial = Vector3.ProjectOnPlane(origin - nearest.Position, Vector3.up);
-            Vector3 outward = radial.sqrMagnitude > 0f ? radial.normalized : -transform.forward;
-            float distance = nearest.Radius + _settings.stopDistance + _settings.restartMargin;
-            Vector3 center = origin - radial;
-            float available = nearest.TimeToHit * _settings.runSpeed;
-            bool shortDodge = distance - radial.magnitude - _settings.stopDistance > available;
-            for (int i = shortDodge ? 5 : 0; i < 10; i++)
-            {
-                // 탈출 경로가 막히거나 시간이 짧으면 기존 후방 회피 거리 안에서 최대한 벗어난다.
-                int side = i % 5;
-                float turn = ((side + 1) / 2) * (side % 2 == 0 ? -1 : 1) * _settings.approachAngle;
-                Vector3 direction = Quaternion.AngleAxis(turn, Vector3.up) * outward;
-                Vector3 goal = i < 5 ? center + direction * distance
-                    : origin + direction * (Mathf.Min(available, _settings.dodgeDistance) + _settings.stopDistance);
-                if (Vector3.Dot(goal - origin, outward) <= 0f) continue;
-                if (!TryGround(goal, out var landing) || !CompanionTrail.ClearPath(origin, landing, _settings)
-                    || !HasRoom(origin, landing - origin, _settings.shoulderRoom)) continue;
-                ResetAttackChain();
-                RescueTarget = null;
-                _returning = false;
-                _order = landing;
-                _hasOrder = true;
-                _escapingArea = i < 5;
-                _evadingUntil = Time.time + nearest.TimeToHit;
-                return true;
-            }
-            return false;
         }
 
         private bool FollowLeader()
@@ -705,54 +622,21 @@ namespace UPlayGround
                 (leader - target).sqrMagnitude, (ally - target).sqrMagnitude, Time.time < _reengageUntil);
         }
 
-        private void GatherEnemies()
-        {
-            if (_candidateFrame == Time.frameCount) return;
-            _candidateFrame = Time.frameCount;
-            _candidates.Clear();
-            var center = _leader.transform.position;
-            int count = Physics.OverlapSphereNonAlloc(center, _settings.radius, _nearby, _enemyMask,
-                QueryTriggerInteraction.Collide);
-            for (int i = 0; i < count; i++)
-            {
-                if (CombatHitDetector.ResolveDamageable(_nearby[i]) is not MonsterActor enemy ||
-                    enemy == null || !enemy.CanTakeDamage() || enemy.Detection == null ||
-                    !CombatRelationUtility.CanTarget(this, enemy) ||
-                    (enemy.transform.position - center).sqrMagnitude > _settings.radius * _settings.radius) continue;
-                if (!_candidates.Contains(enemy)) _candidates.Add(enemy);
-            }
-        }
-
-        private bool TryFindIncomingAttack(out MonsterActor source)
-        {
-            GatherEnemies();
-            source = null;
-            float earliest = float.PositiveInfinity;
-            foreach (var enemy in _candidates)
-            {
-                if (enemy.Combat == null || enemy.Combat.UsesCircularWarning ||
-                    !enemy.Combat.TryGetSwapEvadeThreat(transform.position, _settings.warning, 0,
-                        _settings.stopDistance, out var threat) || threat.TimeToHit >= earliest) continue;
-                earliest = threat.TimeToHit;
-                source = enemy;
-            }
-            return source != null;
-        }
-
         private MonsterActor SelectEnemy()
         {
-            GatherEnemies();
+            var support = SelectIntervention();
+            if (support) return support;
             var center = _leader.transform.position;
             MonsterActor best = null;
             float highest = float.NegativeInfinity;
             int fighting = 0;
             foreach (var enemy in _candidates)
-                if (enemy.Detection.HasTarget) fighting++;
+                if (Engaged(enemy)) fighting++;
 
             foreach (var enemy in _candidates)
             {
 
-                if (!enemy.Detection.HasTarget) continue;
+                if (!Engaged(enemy)) continue;
                 // 자율 교전 중에는 리더 이동으로 콤보를 바꾸지 않는다.
                 if (CanContinueExchange(enemy)) return enemy;
                 float distanceSq = (enemy.transform.position - transform.position).sqrMagnitude;
@@ -788,13 +672,21 @@ namespace UPlayGround
         private bool IsCrowded(Vector3 point)
         {
             float gap = _settings.meleeSpacing * _settings.meleeSpacing;
+            // 동료가 다른 적을 맡은 경우에도 조작 인물의 실제 조준선은 비운다.
+            if (_leader.IsAiming || _leader.Techniques?.ChoosingSpot == true || LeaderState == ActorStateId.Charge)
+            {
+                var from = _leader.transform.position;
+                var aim = _leader.AimLockTarget;
+                var to = aim ? aim.position : from + _leader.transform.forward * _settings.radius;
+                if (CompanionSteering.InApproach(from, to, point, _settings.meleeSpacing)) return true;
+            }
             if (CompanionSteering.InApproach(_leader.transform.position, _target.transform.position, point,
                     _settings.meleeSpacing)) return true;
             foreach (var ally in _party.Values)
             {
                 if (ally == this || !ally.isActiveAndEnabled || !ally.IsAlive()) continue;
                 // 먼저 공격한 동료가 자리를 지킨다. 동시 접근 시 한 사람만 양보한다.
-                if (!ally._attacking && (int)ally.CharacterType > (int)CharacterType) continue;
+                if (!ally._attacking && ally._partySlot > _partySlot) continue;
                 if ((ally.transform.position - point).sqrMagnitude < gap) return true;
             }
             return false;
@@ -862,7 +754,8 @@ namespace UPlayGround
             // 판정과 모션은 유지한다. 후퇴하다 절벽이나 동료를 밀지 않는다.
             if (!_steering.TryStep(origin, shift, delta * _settings.walkSpeed, index, false, _settings, out var next))
                 return;
-            if (!HasRoom(origin, next - origin, _settings.shoulderRoom)) return;
+            if (!HasRoom(origin, next - origin, _settings.shoulderRoom) ||
+                _field.InArea(next, _settings.bodyRadius)) return;
             if (!yielding)
             {
                 if (IsCrowded(next)) return;
@@ -905,6 +798,12 @@ namespace UPlayGround
             // 회복 중에는 빗나간 공격의 짧아진 재진입 거리나 측면 자리로 곧장 달리지 않는다.
             _chaseOffset = null;
             bool recovering = Time.time < _nextAttack;
+            if (!recovering && !_field.InArea(transform.position, _settings.bodyRadius) &&
+                EnsureAttackView() && TryEquippedSkill(urgentOnly: true))
+            {
+                _order = transform.position;
+                return;
+            }
             if (_footwork.Hold(direction.sqrMagnitude, recovering, _settings))
             {
                 _order = transform.position;
@@ -927,7 +826,7 @@ namespace UPlayGround
             {
                 if (ally == this || ally._target != _target || !ally.isActiveAndEnabled || !ally.IsAlive()) continue;
                 count++;
-                if ((int)ally.CharacterType < (int)CharacterType) rank++;
+                if (ally._partySlot < _partySlot) rank++;
             }
             var towardLeader = Vector3.ProjectOnPlane(_leader.transform.position - _target.transform.position, Vector3.up);
             if (count == 1 || towardLeader.sqrMagnitude < 0.001f) towardLeader = -direction;
@@ -948,7 +847,8 @@ namespace UPlayGround
                 _order = transform.position;
                 return;
             }
-            if (!_usesShots && !_footwork.FlankChosen && IsCrowded(transform.position))
+            bool obstructed = _usesShots && !CompanionTrail.ClearPath(transform.position, _target.transform.position, _settings);
+            if (obstructed || (!_footwork.FlankChosen && IsCrowded(transform.position)))
             {
                 // 목표 슬롯까지 막혔으면 적을 가로지르지 않고 가까운 빈 측면부터 찾는다.
                 var radial = direction.sqrMagnitude > 0.001f ? -direction.normalized : transform.forward;
@@ -957,7 +857,9 @@ namespace UPlayGround
                     float turn = ((i + 1) / 2) * (i % 2 == 0 ? -1 : 1) * _settings.approachAngle;
                     var slot = _target.transform.position + Quaternion.AngleAxis(turn, Vector3.up) *
                         radial * (reach - _settings.stopDistance);
-                    if (IsCrowded(slot) || !CompanionTrail.ClearPath(transform.position, slot, _settings)) continue;
+                    if (IsCrowded(slot) || _field.InArea(slot, _settings.bodyRadius) ||
+                        !CompanionTrail.ClearPath(transform.position, slot, _settings) ||
+                        (_usesShots && !CompanionTrail.ClearPath(slot, _target.transform.position, _settings))) continue;
                     if (Vector3.ProjectOnPlane(slot - transform.position, Vector3.up).sqrMagnitude
                         <= _settings.stopDistance * _settings.stopDistance) continue;
                     _footwork.ChooseFlank(slot);
@@ -967,11 +869,21 @@ namespace UPlayGround
                 // 빈 측면이 없으면 제자리에서 공격한다. 양보 이동은 타격 중에도 동작한다.
             }
             _order = transform.position;
-            if (Time.time < _nextAttack) return;
+            if (Time.time < _nextAttack || _field.InArea(transform.position, _settings.bodyRadius)) return;
+            if (obstructed)
+            {
+                _order = _target.transform.position;
+                return;
+            }
             if (!CompanionSteering.CanFaceThisFrame(transform.forward, direction, CombatTurn.ForwardCone))
                 return;
             // 마지막 각도 보정도 AdjustAttackPosition에서만 한다. 판단과 이동의 회전량을 더하지 않는다.
             int comboLength = Mathf.Min(_settings.comboLength, _view.liteComboAbilities.Count);
+            if (Channeling(_target) || (_target.Combat && _target.Combat.IsGuarding) ||
+                (_target.BreakGauge && _target.BreakGauge.IsExposed))
+            {
+                if (TryEquippedSkill()) return;
+            }
             if (Techniques != null && _step >= comboLength && comboLength > 0 && (_usesShots || _view.drawSettings?.stance != null))
             {
                 if (TryEquippedSkill() || BeginDraw()) return;
@@ -1037,44 +949,6 @@ namespace UPlayGround
             _target = source;
             if (TryEquippedSkill(true)) return true;
             _target = previous;
-            return false;
-        }
-
-        private bool TryEquippedSkill(bool responding = false)
-        {
-            if (Svc.Party == null) return false;
-            if (Techniques?.UsesRotation == true)
-            {
-                int tried = 0;
-                for (int attempt = 0; attempt < PlayerSkillLayout.EquippedCount; attempt++)
-                {
-                    GameplayAbilitySO best = null;
-                    int chosen = -1;
-                    for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
-                    {
-                        if ((tried & (1 << i)) != 0) continue;
-                        var candidate = Svc.Party.ResolveSkill(CharacterType, Abilities.AbilitySet, PlayerSkillLayout.At(i));
-                        if (!candidate || best && best.cooldown.durationSeconds >= candidate.cooldown.durationSeconds) continue;
-                        best = candidate;
-                        chosen = i;
-                    }
-                    if (!best) break;
-                    tried |= 1 << chosen;
-                    if (!TryAttack(best, AttackKind.SkillAttack, responding: responding)) continue;
-                    _step = 0;
-                    return true;
-                }
-                return false;
-            }
-            for (int i = 0; i < PlayerSkillLayout.EquippedCount; i++)
-            {
-                var slot = PlayerSkillLayout.At(_slot);
-                _slot = (_slot + 1) % PlayerSkillLayout.EquippedCount;
-                if (!TryAttack(Svc.Party.ResolveSkill(CharacterType, Abilities.AbilitySet, slot),
-                        AttackKind.SkillAttack, responding: responding)) continue;
-                _step = 0;
-                return true;
-            }
             return false;
         }
 
@@ -1151,6 +1025,7 @@ namespace UPlayGround
             }
             if (!ActorAbilityMotionResolver.TryResolve(this, info, out var motion) ||
                 !CanUseMotion(motion, responding) ||
+                (!responding && !CanCommitAttack(motion, info.interruptActions)) ||
                 Abilities.Commit(_handle) != AbilityActivationResult.Success)
             {
                 Abilities.EndAbility(_handle, false);
@@ -1220,6 +1095,8 @@ namespace UPlayGround
                 return;
             }
             if (!_attacking) return;
+            if (float.IsPositiveInfinity(_effectUntil))
+                _effectUntil = completed ? Time.time + _settings.effectSpacing : 0f;
             Animator.OnMotionSetCompleted -= CompleteAttack;
             _attackWarp.EndAttack();
             if (completed)

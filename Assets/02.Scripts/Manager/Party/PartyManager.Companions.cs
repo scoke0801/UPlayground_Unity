@@ -13,6 +13,8 @@ namespace UPlayGround.Manager
         private static readonly ProfilerMarker CompanionFollow = new("Party.CompanionFollow");
         private static readonly ProfilerMarker CompanionRecovery = new("Party.CompanionRecovery");
         private readonly Dictionary<CharacterActorType, CompanionActor> _companions = new();
+        private readonly CompanionBattlefield _battlefield = new();
+        private readonly List<CharacterActorType> _casualties = new(4);
         private readonly List<CharacterActorType> _departed = new();
         private readonly Dictionary<CharacterActorType, Pose> _handoffs = new();
 
@@ -113,6 +115,70 @@ namespace UPlayGround.Manager
                 && !Physics.Linecast(from + Vector3.up, to + Vector3.up, rules.ground, QueryTriggerInteraction.Ignore);
         }
 
+        // 직접 돕는 자리까지 포함해 한 사람당 두 자리만 쓴다. 여러 명이 쓰러지면 먼저 한 명씩 보낸다.
+        private void PlanRescues(Transform player, bool alive, bool manual, bool held)
+        {
+            _casualties.Clear();
+            Transform assisting = null;
+            foreach (var member in _battleOrder)
+            {
+                if (_player.GetHealthForCharacter(member) > 0) continue;
+                if (member != ActiveCharacterType)
+                {
+                    if (!_companions.TryGetValue(member, out var ally) || !ally) continue;
+                    if (alive && manual && !assisting && WithinReach(player.position, ally.transform.position))
+                        assisting = ally.transform;
+                }
+                _recovery.TryGetValue(member, out float progress);
+                int at = _casualties.Count;
+                while (at > 0 && (!_recovery.TryGetValue(_casualties[at - 1], out float previous)
+                    ? progress > 0 : progress > previous)) at--;
+                _casualties.Insert(at, member);
+            }
+
+            foreach (var ally in _companions.Values) ally.BeginRescuePlan();
+            var rules = _config.companions;
+            foreach (var member in _casualties)
+            {
+                bool self = member == ActiveCharacterType;
+                var victim = self ? player : _companions[member].transform;
+                bool helping = victim == assisting;
+                _recovery.TryGetValue(member, out float progress);
+                float firstTime = helping ? 0 : float.PositiveInfinity, secondTime = float.PositiveInfinity;
+                CompanionActor first = null, second = null;
+                Vector3 firstPoint = default, secondPoint = default;
+                foreach (var type in _battleOrder)
+                {
+                    if (!_companions.TryGetValue(type, out var ally) || !ally ||
+                        !ally.TryRescueArrival(victim, out float time, out var point)) continue;
+                    if (time < firstTime || (!helping && time == firstTime && ally.RescueTarget == victim
+                        && first.RescueTarget != victim))
+                    {
+                        second = first;
+                        secondTime = firstTime;
+                        secondPoint = firstPoint;
+                        first = ally;
+                        firstTime = time;
+                        firstPoint = point;
+                    }
+                    else if (time < secondTime)
+                    {
+                        second = ally;
+                        secondTime = time;
+                        secondPoint = point;
+                    }
+                }
+                if (firstTime * rules.RecoveryRate(0, self && held) >= 1f - progress) continue;
+                if (first) first.AssignRescue(victim, firstPoint);
+                if (!second || _casualties.Count > 1) continue;
+                float gain = CompanionActor.RescueTimeSaved(rules, 1f - progress, firstTime, secondTime, self && held);
+                if (gain > 0 && (_player.CrisisRemaining <= rules.rescueUrgency ||
+                    (gain >= rules.rescueMinGain && !second.NeedsCover(victim))))
+                    second.AssignRescue(victim, secondPoint);
+            }
+            foreach (var ally in _companions.Values) ally.EndRescuePlan();
+        }
+
         private void UpdateRecovery()
         {
             using var sample = CompanionRecovery.Auto();
@@ -146,6 +212,7 @@ namespace UPlayGround.Manager
             _player.RescueAvailable = false;
             RecoveryBoostTarget = CharacterActorType.None;
             bool rescueSelected = _player.ContextAction == UPlayGround.Core.Input.ContextActionKind.Revive;
+            PlanRescues(player, alive, held && rescueSelected, held);
             foreach (var member in _battleOrder)
             {
                 if (_player.GetHealthForCharacter(member) > 0)
@@ -231,7 +298,7 @@ namespace UPlayGround.Manager
                     actor = PrepareCompanion(type, resident);
                 }
                 using var follow = CompanionFollow.Auto();
-                actor.SetParty(_companions);
+                actor.SetParty(_companions, _battlefield, i);
                 // 조작권을 받을 동료가 같은 프레임에 AI 이동까지 한 번 더 하지 않도록 한다.
                 if (!transferring || type != _ultimateOrder[0])
                     actor.Follow(index, Time.deltaTime, confined, _trail);
@@ -265,6 +332,7 @@ namespace UPlayGround.Manager
 
         private void ClearCompanions()
         {
+            _battlefield.Clear();
             _departed.Clear();
             _trail.Clear();
             _handoffs.Clear();

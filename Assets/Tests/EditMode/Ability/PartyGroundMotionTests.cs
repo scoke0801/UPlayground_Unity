@@ -77,6 +77,22 @@ namespace UPlayGround.Ability.Tests
             Assert.That((float)result, Is.EqualTo(2f + expected).Within(.0001f));
         }
 
+        [TestCase(30)]
+        [TestCase(60)]
+        [TestCase(120)]
+        public void 급강하_착지에서_공중_높이를_버리고_내려가는_계단은_보간한다(int fps)
+        {
+            var method = typeof(FootIKController).GetMethod("TrackFootHeight", BindingFlags.Static | BindingFlags.NonPublic);
+            float blend = 1f - Mathf.Exp(-12f / fps);
+            float Track(float previous, float target, bool hit) =>
+                (float)method.Invoke(null, new object[] { previous, target, blend, hit, 36.58f });
+
+            float airborne = Track(49.08f, 39.08f, false);
+            Assert.That(airborne, Is.GreaterThan(39.08f));
+            Assert.AreEqual(36.08f, Track(airborne, 36.08f, true));
+            Assert.AreEqual(Mathf.Lerp(36.28f, 36.08f, blend), Track(36.28f, 36.08f, true));
+        }
+
         [TestCase(.04f, .26f, .08f, .26f, 1f)]
         [TestCase(.34f, .26f, .08f, .26f, .3f)]
         [TestCase(.34f, .08f, .26f, .26f, .3f)]

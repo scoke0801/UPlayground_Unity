@@ -19,6 +19,102 @@ MonoBehaviour:
     crisisReviveThreshold: 0.35
     fallbackDelay: 0.15
   companions:
+    healBelow: 0.6
+    rescueUrgency: 0.3
+    rescueMinGain: 0.45
+    conserveCooldown: 12
+    supportRadius: 3.5
+    effectSpacing: 1.4
+    interventionWindow: 1.1
+    skillRules:
+    - ability: {fileID: 11400000, guid: ccf2690672eb50b4b99def268b34e372, type: 2}
+      use: 24
+    - ability: {fileID: 11400000, guid: 06016b34ef035444db62d74662458827, type: 2}
+      use: 64
+    - ability: {fileID: 11400000, guid: c9bed3b7547f2a943bf41a8309a67dd3, type: 2}
+      use: 4
+    - ability: {fileID: 11400000, guid: 166298beb1788b8d71ce4257ba2a7015, type: 2}
+      use: 4
+    - ability: {fileID: 11400000, guid: 38ff8b97c9873527ffa56b24f0f5faa8, type: 2}
+      use: 32
+    - ability: {fileID: 11400000, guid: b257d52e6b9c51252f82d60b5bb53bde, type: 2}
+      use: 104
+    - ability: {fileID: 11400000, guid: f1436170ad626fbf39803296bf86046c, type: 2}
+      use: 8
+    - ability: {fileID: 11400000, guid: 5c0a499562d405731b8d42259a3b69cb, type: 2}
+      use: 104
+    - ability: {fileID: 11400000, guid: ae3546fb677144b485d493a561db7dee, type: 2}
+      use: 512
+    - ability: {fileID: 11400000, guid: 5e9f932c1516433b8ee3a453d19ba076, type: 2}
+      use: 96
+    - ability: {fileID: 11400000, guid: aae8549e9ee944a59457431c1df2ba87, type: 2}
+      use: 520
+    - ability: {fileID: 11400000, guid: 9d48c45504b54cf5a55049455a1f58bf, type: 2}
+      use: 64
+    - ability: {fileID: 11400000, guid: d2efef89f80a4cd08e5b8a56abef61ab, type: 2}
+      use: 32
+    - ability: {fileID: 11400000, guid: 1b906ae490e2463b9f8c0d0536c276a7, type: 2}
+      use: 4
+    - ability: {fileID: 11400000, guid: dce783113d8e4efbae5a6ef0df240660, type: 2}
+      use: 96
+    - ability: {fileID: 11400000, guid: ae2ffcb85d6d4b43946e921ccc2a3be5, type: 2}
+      use: 768
+    - ability: {fileID: 11400000, guid: da4d71f0e6fd4a13994975bf6af15a07, type: 2}
+      use: 64
+    - ability: {fileID: 11400000, guid: 6ee4a649f9f2433cbc1cd0368ffc295a, type: 2}
+      use: 8
+    - ability: {fileID: 11400000, guid: 472b73ccad1c489caa079b52c52fd059, type: 2}
+      use: 64
+    - ability: {fileID: 11400000, guid: b75543165bc849ccad3295e25db037de, type: 2}
+      use: 40
+    - ability: {fileID: 11400000, guid: c381e51442444b0587e6c38d5b1b3a34, type: 2}
+      use: 56
+    - ability: {fileID: 11400000, guid: 551dee97ee924fda84a0886947ccd9d2, type: 2}
+      use: 256
+    - ability: {fileID: 11400000, guid: 4bfd17387e8c4ecd9a890adb4c0a97e1, type: 2}
+      use: 96
+    - ability: {fileID: 11400000, guid: 1d602e4971324957bed52ff6522752ec, type: 2}
+      use: 8
+    - ability: {fileID: 11400000, guid: dc13f9430fee4ec0a562c2350b7efbe2, type: 2}
+      use: 64
+    - ability: {fileID: 11400000, guid: 1035c677497c47a5a217e0d4ec04cd17, type: 2}
+      use: 4
+    - ability: {fileID: 11400000, guid: 9157b385de46409f9cd2f09feb8fa8c4, type: 2}
+      use: 96
+    - ability: {fileID: 11400000, guid: b21d6aac9bc44f518ba47e2d22afd247, type: 2}
+      use: 40
+    - ability: {fileID: 11400000, guid: d94234b2c81f419a98cabf363f7e3815, type: 2}
+      use: 96
+    - ability: {fileID: 11400000, guid: 94845dd1c0aa4077911479ee5a5f7997, type: 2}
+      use: 24
+    - ability: {fileID: 11400000, guid: 4466159ba1ca409ab43180707411adb0, type: 2}
+      use: 96
+    - ability: {fileID: 11400000, guid: 191f6a71cf9c43dc85faaa06414cf2cb, type: 2}
+      use: 96
+    - ability: {fileID: 11400000, guid: 2069c17884104da380be86abfb47ccaa, type: 2}
+      use: 56
+    - ability: {fileID: 11400000, guid: 8783d86b6efc4f5495c7a643b659691e, type: 2}
+      use: 2144
+    - ability: {fileID: 11400000, guid: 0f3343a82ada42f6b9b1745863e10fe4, type: 2}
+      use: 1024
+    - ability: {fileID: 11400000, guid: ffd8df04d4c34596869e6be66e88d340, type: 2}
+      use: 552
+    - ability: {fileID: 11400000, guid: 6bf2f356d80d4d2c8726a498f1dadc6d, type: 2}
+      use: 8
+    - ability: {fileID: 11400000, guid: f7099d0dd49f49f0a2db09917168a8e2, type: 2}
+      use: 1
+    - ability: {fileID: 11400000, guid: 058ec234e0dd4696885a25b8da68bc8b, type: 2}
+      use: 32
+    - ability: {fileID: 11400000, guid: 2e3318ed38f74126a3e54cd06c984fbb, type: 2}
+      use: 12
+    - ability: {fileID: 11400000, guid: 60af7abed3414a63a66d56c7d143c297, type: 2}
+      use: 2050
+    - ability: {fileID: 11400000, guid: 5940ccc0614c42269dd43d2069fb4344, type: 2}
+      use: 256
+    - ability: {fileID: 11400000, guid: f1e9fab674bf40f5b28a66244627c323, type: 2}
+      use: 96
+    - ability: {fileID: 11400000, guid: 27175e971d0a4e6992b4ede4d62b72b5, type: 2}
+      use: 128
     breakLinkSet: {fileID: 11400000, guid: bd6d9ac82911e6343a6fa33bf1e928fe, type: 2}
     linkRange: 12
     linkPauseSeconds: 1.5

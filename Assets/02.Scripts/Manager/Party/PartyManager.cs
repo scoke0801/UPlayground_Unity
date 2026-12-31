@@ -1611,6 +1611,9 @@ namespace UPlayGround.Manager
 
         private void NotifyActivePlayerChanged()
         {
+            _battlefield.Clear();
+            foreach (var companion in _companions.Values)
+                if (companion) companion.OnControlChanged();
             GameObjectManager.Instance?.SetActivePartyPlayer(_player);
             CameraManager.Instance?.SetTarget(_player?.transform);
         }
@@ -1952,7 +1955,7 @@ namespace UPlayGround.Manager
                 && resident.ModelData != null && resident.AssetLease?.Asset != null)
             {
                 var lastCaster = PrepareCompanion(previous, resident);
-                lastCaster.SetParty(_companions);
+                lastCaster.SetParty(_companions, _battlefield, _battleOrder.IndexOf(previous));
                 lastCaster.ShowHandoffPose();
             }
             NotifyActivePlayerChanged();

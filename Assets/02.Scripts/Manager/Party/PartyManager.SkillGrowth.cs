@@ -198,8 +198,40 @@ namespace UPlayGround.Manager
             return poolIndex >= 0 && _skillProgression.PlaceSkill(type, set, index, poolIndex);
         }
 
-        public GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot) =>
-            _skillProgression.ResolveSkill(type, set, slot);
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        // 촬영 중에만 슬롯을 빌린다. 성장 데이터와 저장된 장착 목록은 그대로 둔다.
+        private CharacterActorType _filmCharacter;
+        private GameplayAbilitySO[] _filmSkills;
+
+        public void SetFilmSkills(CharacterActorType type, string[] ids)
+        {
+            _filmSkills = null;
+            if (ids == null) return;
+            if (ids.Length > PlayerSkillLayout.EquippedCount) throw new System.ArgumentException("촬영 기술 수 초과");
+            var set = GetCharacterDefinition(type)?.abilitySet;
+            var skills = new GameplayAbilitySO[ids.Length];
+            for (int i = 0; i < ids.Length; i++)
+            {
+                int index = FindPoolIndex(set, ids[i]);
+                if (index < 0) throw new System.ArgumentException($"촬영 기술 없음 {type} {ids[i]}");
+                skills[i] = set.GetPoolSkill(index);
+            }
+            _filmCharacter = type;
+            _filmSkills = skills;
+        }
+#endif
+
+        public GameplayAbilitySO ResolveSkill(CharacterActorType type, AbilitySetSO set, PlayerSkillSlot slot)
+        {
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+            if (_filmSkills != null && type == _filmCharacter)
+            {
+                int index = PlayerSkillLayout.EquippedIndex(slot);
+                if ((uint)index < (uint)_filmSkills.Length) return _filmSkills[index];
+            }
+#endif
+            return _skillProgression.ResolveSkill(type, set, slot);
+        }
 
         public string GetEquippedSkillName(CharacterActorType type, int index)
         {

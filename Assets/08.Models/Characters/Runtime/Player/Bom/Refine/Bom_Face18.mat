@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Bom_Face18
+  m_Shader: {fileID: 4800000, guid: 350806728cb571a4aab980e164f501c8, type: 3}
+  m_Parent: {fileID: 2100000, guid: 402f61b4bfc4331469244dd412d8aa8c, type: 2}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _SKIN_CENTROID
+  m_InvalidKeywords:
+  - _USEACTORDISSOLVE_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: d533c99b84894d74a4cd15218c78e1fe, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceSDF:
+        m_Texture: {fileID: 2800000, guid: c8eb40fb22f632a45ac147182d48a736, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FringeOcclusion:
+        m_Texture: {fileID: 2800000, guid: 7000898e8d33c644ea12c356bf6daf71, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Blood: 0.034
+    - _Blush: 0.017
+    - _Cull: 0
+    - _Face: 1
+    - _FaceStrength: 0.96
+    - _Highlight: 0.011
+    - _Layout: 4
+    - _LightFloor: 0.67
+    - _NeckStrength: 0.53
+    - _Rim: 0.022
+    - _ShadowStrength: 0.585
+    - _SkinCentroid: 1
+    - _Softness: 0.49
+    - _Warmth: 0
+    m_Colors:
+    - _BloodColor: {r: 1, g: 0.56999993, b: 0.54999995, a: 1}
+    - _FaceWindow: {r: 0, g: 1475.5, b: 212, a: 284}
+    - _Features: {r: 53, g: -5, b: -13, a: -43}
+    - _ShadowColor: {r: 0.883, g: 0.751, b: 0.784, a: 1}
+    - _SkinTone: {r: 0.94899994, g: 0.813, b: 0.78, a: 1}
+    - _SourceTone: {r: 0.951, g: 0.836, b: 0.8, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

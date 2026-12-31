@@ -28,6 +28,7 @@ Shader "UPlayground/Character/Player Skin"
         [MainTexture] [NoScaleOffset] _BaseMap("채색 UV0",2D)="white"{}
         _SourceTone("원본 피부 중간색",Color)=(1,1,1,1)
         [ToggleUI] _Face("얼굴",Float)=0
+        [Toggle(_SKIN_CENTROID)] _SkinCentroid("MSAA 경계 안쪽에서 채색 보간",Float)=0
         [Enum(UnityEngine.Rendering.CullMode)] _Cull("컬링",Float)=2
         [ToggleUI] _Masked("영역 마스크 사용",Float)=0
         [NoScaleOffset] _SkinMask("피부 / 혈색 / 턱 / 가림",2D)="white"{}
@@ -62,7 +63,7 @@ Shader "UPlayground/Character/Player Skin"
         [HideInInspector] _IrisGlint("홍채 반사",Float)=1
         [HideInInspector] _LipFrame("입술 기준",Vector)=(0,0,0,0)
         [HideInInspector] _LipInk("입선 색",Color)=(.22,.12,.12,1)
-        [HideInInspector] _Part ("정점 채색 부위", Float) = 0
+        [HideInInspector] _Part ("채색 부위 (1 안구, 3 목)", Float) = 0
         [HideInInspector] _FaceFrame ("눈 중심 XYZ (mm), 비례", Vector) = (0,0,0,1)
         [HideInInspector] _Cheek ("볼 중심 X·Y, 반폭·반높이 (mm)", Vector) = (0,0,1,1)
         [HideInInspector] _Nose ("코 중심 X·Y, 반폭·반높이 (mm)", Vector) = (0,0,1,1)
@@ -135,7 +136,12 @@ Shader "UPlayground/Character/Player Skin"
             float4 positionCS : SV_POSITION;
             float3 world : TEXCOORD0;
             half3 normal : TEXCOORD1;
+            // 픽셀 중심이 삼각형 밖이면 UV 섬 바깥의 배경색이 얼굴에 점으로 찍힌다.
+            #if defined(_SKIN_CENTROID)
+            centroid float2 uv : TEXCOORD2;
+            #else
             float2 uv : TEXCOORD2;
+            #endif
             float4 uv1 : TEXCOORD3;
             float4 uv2 : TEXCOORD4;
             float4 uv3 : TEXCOORD5;
@@ -175,6 +181,7 @@ Shader "UPlayground/Character/Player Skin"
             #pragma target 3.5
             #pragma vertex Vert
             #pragma fragment Frag
+            #pragma shader_feature_local _SKIN_CENTROID
             #pragma multi_compile_fog
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT

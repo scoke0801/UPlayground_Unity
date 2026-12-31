@@ -18,7 +18,7 @@ Shader "UPlayground/Character/CharacterToon"
   _InkTint("선 채색",Color)=(0.55,0.39,0.51,1)
   _InkWidth("안쪽 선 폭",Range(0,2))=1
   _HairWeight("모발 방향광 강도",Range(0,1))=0
-  [Enum(Off,0,Fabric,1,Hair,2,Eye,3)] _PlayerResponse("플레이어 저조도 반응",Float)=0
+  [Enum(Off,0,Fabric,1,Hair,2,Eye,3)] _PlayerResponse("플레이어 조명 반응 (Eye는 무조명)",Float)=0
   _Gloss("광택 강도",Range(0,1))=0.05
   _GelFlow("젤 표면 물결 강도",Range(0,1))=0
   _GelFinish("젤 반사 강도",Range(0,1))=1
@@ -144,30 +144,7 @@ Shader "UPlayground/Character/CharacterToon"
    clip(c.a-_Cutoff);
    return c;
   }
-  float DissolveHash(float3 cell)
-  {
-   cell=frac(cell*0.3183099+0.17);
-   cell*=19;
-   return frac(cell.x*cell.y*cell.z*(cell.x+cell.y+cell.z));
-  }
-  half ClipDeathDissolve(float3 positionWS)
-  {
-   UNITY_BRANCH if (_ActorDissolve.x <= 0) return 0;
-   float3 grid=positionWS*12;
-   float3 cell=floor(grid);
-   float3 t=frac(grid);
-   t=t*t*(3-2*t);
-   float2 row0=lerp(float2(DissolveHash(cell),DissolveHash(cell+float3(0,1,0))),
-                    float2(DissolveHash(cell+float3(1,0,0)),DissolveHash(cell+float3(1,1,0))),t.x);
-   float2 row1=lerp(float2(DissolveHash(cell+float3(0,0,1)),DissolveHash(cell+float3(0,1,1))),
-                    float2(DissolveHash(cell+float3(1,0,1)),DissolveHash(cell+float3(1,1,1))),t.x);
-   float noise=lerp(lerp(row0.x,row0.y,t.y),lerp(row1.x,row1.y,t.y),t.z);
-   float height=saturate((positionWS.y-_ActorDissolve.y)*_ActorDissolve.z);
-   float distanceToEdge=height+noise*0.22-lerp(-0.06,1.24,_ActorDissolve.x);
-   clip(distanceToEdge);
-   return 1-smoothstep(0,0.06,distanceToEdge);
-  }
-  #include "CharacterCameraFade.hlsl"
+  #include "CharacterSilkFade.hlsl"
   ENDHLSL
   Pass
   {
@@ -197,6 +174,9 @@ Shader "UPlayground/Character/CharacterToon"
     ClipCameraFade(i.positionCS.xy);
     half dissolveEdge=ClipDeathDissolve(i.positionWS);
     half4 c=Surface(i);
+    // 눈에 그려진 윗그늘과 반사점을 유지하고 거리 안개와 디졸브만 합성한다.
+    UNITY_BRANCH if (_PlayerResponse==3)
+     return half4(MixFog(c.rgb+dissolveEdge*_ActorDissolveEdgeColor.rgb,i.fog),c.a);
     half3 n=NormalizeNormalPerPixel(i.normalWS);
     InputData inputData=(InputData)0;
     inputData.positionWS=i.positionWS;
@@ -370,8 +350,7 @@ Shader "UPlayground/Character/CharacterToon"
     UNITY_BRANCH if (_PlayerResponse>0)
     {
      half dim=PlayerDim(key.color*key.distanceAttenuation,indirect);
-     color=_PlayerResponse==3 ? PlayerEye(color,c.rgb,dim)
-         : PlayerFabric(color,c.rgb,dim,dot(n,PlayerKeyDirection(l)),abs(dot(n,view)),_PlayerResponse==2?1:0);
+     color=PlayerFabric(color,c.rgb,dim,dot(n,PlayerKeyDirection(l)),abs(dot(n,view)),_PlayerResponse==2?1:0);
     }
     color+=dissolveEdge*_ActorDissolveEdgeColor.rgb;
     return half4(MixFog(color,i.fog),c.a);

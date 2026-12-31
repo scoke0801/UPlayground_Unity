@@ -90,6 +90,13 @@ half4 Frag(Varyings i, FRONT_FACE_TYPE front:FRONT_FACE_SEMANTIC):SV_Target
 {
     ClipCameraFade(i.positionCS.xy);
     half edge=ClipDeathDissolve(i.world);
+    // 안구 전용 텍스처와 얼굴에 함께 담긴 정점 채색 모두 피부 조명 전에 분리한다.
+    UNITY_BRANCH if(_Part==1 || (_Layout==4 && _InkLighting>.5 && _IrisFrame.w>0 && IsInkEye(i)))
+    {
+        half3 eye=_Part==1 ? SAMPLE_TEXTURE2D(_BaseMap,sampler_BaseMap,i.uv).rgb : InkEye(i);
+        eye*=_BaseColor.rgb*_Color.rgb;
+        return half4(MixFog(eye+edge*_ActorDissolveEdgeColor.rgb,i.fogLights.x),1);
+    }
     half3 n=SafeNormalize(i.normal)*IS_FRONT_VFACE(front,1,-1);
     half3 view=GetWorldSpaceNormalizeViewDir(i.world);
     #if defined(_MAIN_LIGHT_SHADOWS_SCREEN)
@@ -250,8 +257,7 @@ half4 Frag(Varyings i, FRONT_FACE_TYPE front:FRONT_FACE_SEMANTIC):SV_Target
     {
         if(_InkLighting>.5)
         {
-            if(i.uv3.y>.01) color=InkIris(p,paint,light);
-            else color=LipStroke(p,view,color,light,facing,skin,i.pigment.a);
+            color=LipStroke(p,view,color,light,facing,skin,i.pigment.a);
         }
         else
         {

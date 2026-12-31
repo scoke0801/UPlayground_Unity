@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Skin18
+  m_Shader: {fileID: 4800000, guid: 350806728cb571a4aab980e164f501c8, type: 3}
+  m_Parent: {fileID: 2100000, guid: 2130d18f5dcbcc0419e7c81501c74b24, type: 2}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _USEACTORDISSOLVE_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 296776955e234d5eb2661fc8ee22b055, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMap:
+        m_Texture: {fileID: 2800000, guid: 28c9428356898284fab64a75b80b5cfa, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _InkMask:
+        m_Texture: {fileID: 2800000, guid: f113c56387e65024a89269b153a68626, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 2800000, guid: 4c2163d87a9d4d0419ab28afbe8ee3fe, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SkinMask:
+        m_Texture: {fileID: 2800000, guid: f501226767835634c98f0738cc814a69, type: 2}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ZoneMap:
+        m_Texture: {fileID: 2800000, guid: d3c83d5680df4601b791d62be451aa23, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Blood: 0.022
+    - _Blush: 0.2296
+    - _Brightness: 0.90844
+    - _Cull: 0
+    - _DetailUV: 2
+    - _Face: 1
+    - _FaceStrength: 0.44
+    - _Highlight: 0.09296
+    - _InkWidth: 2
+    - _Layout: 0
+    - _LightFloor: 0.68
+    - _Masked: 1
+    - _NeckStrength: 1
+    - _Rim: 0.086
+    - _Saturation: 0.986
+    - _ShadowStrength: 0.7544
+    - _Softness: 0.38
+    - _UseOcclusion: 1
+    - _UseZones: 2
+    - _Warmth: 0.185
+    m_Colors:
+    - _InkTint: {r: 0.128, g: 0.07, b: 0.095, a: 1}
+    - _ShadowColor: {r: 0.767, g: 0.707, b: 0.731, a: 1}
+    - _SourceTone: {r: 0.878431, g: 0.764706, b: 0.764706, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

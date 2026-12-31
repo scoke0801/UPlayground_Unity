@@ -295,7 +295,9 @@ namespace UPlayGround.MovementController
         public override void UpdateVelocity(ref Vector3 currentVelocity, float deltaTime)
         {
             base.UpdateVelocity(ref currentVelocity, deltaTime);
-            _horizontalTravel = Actor?.Techniques?.HorizontalTravel == true;
+            // 적을 통과하는 지상 공격도 경사면에서 생긴 상승 속도를 다음 물리 틱에 넘기지 않는다.
+            _horizontalTravel = Actor?.Techniques?.HorizontalTravel == true
+                || CurrentState is PlayerAttackState { IsGroundedPassThrough: true };
             if (_horizontalTravel) _requestedUp = Vector3.Dot(currentVelocity, Motor.CharacterUp);
         }
 

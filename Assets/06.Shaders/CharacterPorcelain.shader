@@ -120,6 +120,9 @@ Shader "UPlayground/Character/Porcelain"
                 half edge = ClipDeathDissolve(i.world);
                 #if defined(_PART_INK)
                     return half4(MixFog(_InkColor.rgb+edge*_ActorDissolveEdgeColor.rgb,i.fog),1);
+                #elif defined(_PART_EYE)
+                    half3 eye = GlassEye(i.uv,GetWorldSpaceNormalizeViewDir(i.world))*_BaseColor.rgb;
+                    return half4(MixFog(eye+edge*_ActorDissolveEdgeColor.rgb,i.fog),1);
                 #endif
                 half3 normal = SafeNormalize(i.normal)*IS_FRONT_VFACE(front,1,-1);
                 half3 view = GetWorldSpaceNormalizeViewDir(i.world);
@@ -129,7 +132,7 @@ Shader "UPlayground/Character/Porcelain"
                     float4 sc = TransformWorldToShadowCoord(i.world);
                 #endif
                 Light key = GetMainLight(sc);
-                #if defined(_PART_EYE) || defined(_PART_HAIR)
+                #if defined(_PART_HAIR)
                     key.direction = PlayerKeyDirection(key.direction);
                 #endif
                 half nl = dot(normal,key.direction);
@@ -158,10 +161,7 @@ Shader "UPlayground/Character/Porcelain"
                 half3 light = lerp(clamp(signal,.17,1.15),1,_Bounce);
                 half band = smoothstep(-.44,.19,nl);
                 half transparency = 1;
-                #if defined(_PART_EYE)
-                    half3 pigment = GlassEye(i.uv,view,key.direction);
-                    half3 color = PlayerEye(pigment*light,pigment,PlayerDim(key.color*key.distanceAttenuation,sh));
-                #elif defined(_PART_HAIR)
+                #if defined(_PART_HAIR)
                     half3 pigment = SilkHair(i,normal,nv,nl,view,key.direction,transparency);
                     half3 color = PlayerFabric(pigment*light,pigment,PlayerDim(key.color*key.distanceAttenuation,sh),nl,nv,1);
                 #elif defined(_PART_NECK)

@@ -3660,7 +3660,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: 1249d3fb7ddf7144b9bb35807a9a4875, type: 2}
+  m_Mesh: {fileID: 4300000, guid: e1252b3063c7a1b4ca8c5605bc9bf783, type: 2}
   m_Bones:
   - {fileID: 5072956737750687441}
   - {fileID: 8907249191823546889}
@@ -6769,7 +6769,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: ba2ad68f2eb176c458b1b13e9480ec2b, type: 2}
+  m_Mesh: {fileID: 4300000, guid: bfe07515afd75624ea27ec16b92a7543, type: 2}
   m_Bones:
   - {fileID: 5072956737750687441}
   - {fileID: 8907249191823546889}
@@ -7512,7 +7512,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: f1db165016d9ccb4f89497ec5901e1ba, type: 2}
+  m_Mesh: {fileID: 4300000, guid: b0f647f4b21fa894699129e836acdf81, type: 2}
   m_Bones:
   - {fileID: 5072956737750687441}
   - {fileID: 8907249191823546889}
@@ -8490,7 +8490,7 @@ SkinnedMeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 356f08e1961b1014781e5e43e38d35a2, type: 2}
-  - {fileID: 2100000, guid: 68352c6932401d14dac2a8d24215e3b6, type: 2}
+  - {fileID: 2100000, guid: 6165f0e8bc7ce2746ae244f65fab34e5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -10986,7 +10986,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: 6215e2564c1149b4e915e0f511e8e7a5, type: 2}
+  m_Mesh: {fileID: 4300000, guid: c3e1b08e03be743419c12d103bde5fd9, type: 2}
   m_Bones:
   - {fileID: 5072956737750687441}
   - {fileID: 8907249191823546889}
@@ -17619,7 +17619,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: aa914ae6e2812f841ad804a57a37c0e1, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 9d73246f8758b794b96fa0fa0dce7525, type: 2}
   m_Bones:
   - {fileID: 5072956737750687441}
   - {fileID: 8907249191823546889}

@@ -70,6 +70,174 @@ MonoBehaviour:
         m_PostInfinity: 2
         m_RotationOrder: 4
       steppedRate: 1
+    - id: b478f0c3394f4d58aa0e4ac65299cbc7
+      displayName: "\uB9C8\uC9C0\uB9C9 \uBCA0\uAE30 \uC804 \uB0A9\uB3C4\uC640 \uBC1C\uB3C4"
+      channel: 8
+      targetId:
+      enabled: 1
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.33064514
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.43307352
+          value: 0.5
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.526791
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.60521775
+          value: 1
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.6343195
+          value: 0.5
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.66129017
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      steppedRate: 0
+    - id: 8395ec7009d7411e809aa13559310944
+      displayName: "\uAC80\uC9D1\uC744 \uB530\uB77C \uB123\uACE0 \uBE7C\uB294 \uAC70\uB9AC"
+      channel: 9
+      targetId:
+      enabled: 1
+      curve:
+        serializedVersion: 2
+        m_Curve:
+        - serializedVersion: 3
+          time: 0
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.33064514
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.43307352
+          value: 0.7
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.526791
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.60521775
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.6343195
+          value: 0.54
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.66129017
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 1
+          value: 0
+          inSlope: 0
+          outSlope: 0
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      steppedRate: 0
     sync:
       groupId: 
       role: 0
@@ -85,7 +253,7 @@ MonoBehaviour:
     motions:
     - id: 
       motionName: 
-      motionClip: {fileID: 7400000, guid: eb68fa5197dcf4646ab82dde8c909224, type: 2}
+      motionClip: {fileID: 7400000, guid: e78168b86ec9f0048bc249e2956591d2, type: 2}
       markers: []
       clipStartTime: 1.064
       clipEndTime: 2.8
@@ -108,6 +276,7 @@ MonoBehaviour:
       - rid: 100004
       - rid: 100005
       - rid: 8804564316611150222
+      - rid: 8804564342027321574
     internalBlendDuration: 0.1
     baseLayerIndex: 0
     globalEvents: []
@@ -650,3 +819,41 @@ MonoBehaviour:
         groundLayers:
           serializedVersion: 2
           m_Bits: 9
+    - rid: 8804564342027321574
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.59389156
+        endTime: 0.60389155
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 4343346191103032183, guid: 01c9af793d1797f44adb0919aef0152e, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1.06
+        poolCapacity: 8
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0.24, y: 1.17, z: 0.88}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1.5
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295

@@ -255,8 +255,9 @@ namespace UPlayGround.Components
                     targetSmoothT = 1f - Mathf.Exp(-blendSpeed * dt);
                 }
 
-                _leftFootY = Mathf.Lerp(_leftFootY, leftTargetY, targetSmoothT);
-                _rightFootY = Mathf.Lerp(_rightFootY, rightTargetY, targetSmoothT);
+                float highestSupport = rootY + _rayOriginHeight + _footBottomHeight;
+                _leftFootY = TrackFootHeight(_leftFootY, leftTargetY, targetSmoothT, leftHit, highestSupport);
+                _rightFootY = TrackFootHeight(_rightFootY, rightTargetY, targetSmoothT, rightHit, highestSupport);
                 _leftNormal = Vector3.Slerp(_leftNormal,
                     leftHit && leftNorm.y >= _minNormalY ? leftNorm : Vector3.up, smoothT);
                 _rightNormal = Vector3.Slerp(_rightNormal,
@@ -366,6 +367,10 @@ namespace UPlayGround.Components
             if (rightRotation > 0.001f)
                 ApplyFootPosition(AvatarIKGoal.RightFoot, rightAnimPos, _rightFootY, _rightNormal, space);
         }
+
+        // 급강하 후 지면을 찾으면 탐색 범위 위에 남은 공중 높이를 버린다. 단차 안에서는 보간을 유지한다.
+        private static float TrackFootHeight(float previous, float target, float blend, bool hit, float highestSupport)
+            => hit && previous > highestSupport ? target : Mathf.Lerp(previous, target, blend);
 
         private bool FootRay(Vector3 footPos, float rootY, out float groundY, out Vector3 normal)
         {

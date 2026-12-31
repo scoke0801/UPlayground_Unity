@@ -76,7 +76,7 @@ MonoBehaviour:
     motions:
     - id: 
       motionName: 
-      motionClip: {fileID: 7400000, guid: 4c34632e04906e14e8e4cf2b71237374, type: 2}
+      motionClip: {fileID: 7400000, guid: f587a5801d9682f42b3d692a11837dbb, type: 2}
       markers: []
       clipStartTime: 1.06
       clipEndTime: 2.08
@@ -103,7 +103,7 @@ MonoBehaviour:
       type: {class: BeginCollisionEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
         startTime: 0.162172
-        endTime: 0.2702866
+        endTime: 0.34236
         timeLink:
           enabled: 0
           mode: 0
@@ -119,7 +119,7 @@ MonoBehaviour:
         suppressWeaponAim: 0
         weaponAimBlendIn: 0.15
         weaponAimBlendOut: 0.12
-        passThroughEnemyBodies: 0
+        passThroughEnemyBodies: 1
         hitPhaseIndex: 0
         collisionSource: 0
         hitboxGroupId: MainWeapon

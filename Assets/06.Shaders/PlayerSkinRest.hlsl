@@ -1,6 +1,6 @@
 // UV1·2에 기록된 기준 자세가 있을 때만 방향 거리장을 사용한다.
 half Bell(float d) { return exp2(-d*d); }
-half3 InkIris(float3 p, half3 paint, half3 light)
+half3 InkIris(float3 p, half3 paint)
 {
     float2 uv = (p.xz - float2(p.x < 0 ? _IrisFrame.x : _IrisFrame.y, _IrisFrame.z)) / max(_IrisFrame.w, .1);
     float radius = length(uv);
@@ -27,10 +27,24 @@ half3 InkIris(float3 p, half3 paint, half3 light)
     float pinDistance = length(uv-(layered ? float2(.043,.258) : float2(.022,.208)));
     float pinRadius = layered ? .087 : .103;
     half pin = (1-smoothstep(pinRadius-.52*pixel,pinRadius+.52*pixel,pinDistance)) * saturate(.21/pixel);
-    half3 result = dye * clamp(light,.68,1.17);
-    return lerp(result,half3(1,.959,.934)*clamp(light,.87,1.04),pin*_IrisGlint);
+    return lerp(dye,half3(1,.959,.934),pin*_IrisGlint);
 }
 
+// 안구와 얼굴이 재질을 공유하는 정점 채색에서는 UV0 중심과 알파 0이 흰자, UV3.y 양수가 홍채다.
+bool IsInkEye(Varyings i)
+{
+    float2 delta=abs(i.uv-.5);
+    return i.uv3.y>.01 || (_InkLighting>1.5 && i.pigment.a<.01 && max(delta.x,delta.y)<.001);
+}
+
+half3 InkEye(Varyings i)
+{
+    float3 p=float3(i.uv1.xy,i.uv2.x)*1000;
+    half3 paint=i.pigment.rgb*i.pigment.rgb;
+    half lid=(.10+.90*smoothstep(-3.6,5.3,p.z-_IrisFrame.z))*smoothstep(24.,36.,-p.y);
+    half3 sclera=paint*(1-lid*half3(.22,.29,.34));
+    return i.uv3.y>.01 ? InkIris(p,paint) : sclera;
+}
 
 half3 LipStroke(float3 p, half3 view, half3 color, half3 light, half facing, half complexion, half pigmentAlpha)
 {
@@ -159,16 +173,9 @@ void DecodeRest(Varyings i,half3 l,inout half3 paint,inout half skin,out half bl
         half tip=PortraitSpot((nose+3*local.xy)/float2(3.4,3.8))*face;
         UNITY_BRANCH if(xz && _InkLighting>1.5)
         {
-            // 안구의 흰자에만 따뜻한 윗그늘을 놓는다. 홍채는 InkIris에서 따로 처리한다.
-            half sclera=(1-step(.01,i.pigment.a))*(1-step(.01,i.uv3.y));
-            float2 eyeOffset=float2(p.x-(p.x<0 ? _IrisFrame.x : _IrisFrame.y),p.z-_IrisFrame.z);
-            sclera*=smoothstep(24.,36.,-p.y)*(1-smoothstep(.001,.002,max(abs(i.uv.x-.5),abs(i.uv.y-.5))));
-            half lid=(.10+.90*smoothstep(-3.6,5.3,eyeOffset.y))*sclera;
-            paint*=1-lid*half3(.22,.29,.34);
-
             // 눈을 감을 때 넓게 펴지는 윗주름은 기준 좌표에서 같은 농도로 제한한다.
             float lidX=abs(p.x)-_Features.x;
-            float lidY=eyeOffset.y-10.+.007*(lidX+5.)*(lidX+5.);
+            float lidY=p.z-_IrisFrame.z-10.+.007*(lidX+5.)*(lidX+5.);
             half foldArea=(1-smoothstep(1.,4.4,abs(lidY)))*(1-smoothstep(16.,25.,abs(lidX+5.)));
             foldArea*=smoothstep(36.,47.,-p.y)*step(.98,i.pigment.a);
             paint=lerp(paint,max(paint,half3(.74,.413,.385)),(.40+.24*Bell(lidX/7.))*foldArea);

@@ -1,0 +1,244 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 330e2db566b6498db629773c1db530db, type: 3}
+  m_Name: Tripo_Walk
+  m_EditorClassIdentifier:
+  motionSet:
+    schemaVersion: 1
+    motionSetName: Walk
+    sections:
+    - id: section_89c4f2c8bb5b448f80a2ae0f37a6d7a9
+      displayName: Loop
+      startTime: 0
+      defaultNextId:
+      endPolicy: 3
+    curves: []
+    sync:
+      groupId:
+      role: 0
+      fallback: 1
+      triggerFollowerEvents: 0
+    timeStretch:
+      enabled: 0
+      protectImpact: 1
+      protectionBefore: 0.03
+      protectionAfter: 0.05
+      minimumRate: 0.1
+      maximumRate: 4
+    motions:
+    - id:
+      motionName:
+      motionClip: {fileID: 7400000, guid: 7fa51496ed064f94e865cb65eb62c242, type: 2}
+      markers: []
+      clipStartTime: -1
+      clipEndTime: -1
+      playbackSpeed: 1
+      events:
+      - rid: 4777427602309644825
+      - rid: 4777428001378009249
+      - rid: 4777428001378009248
+      - rid: 4777427602309644824
+      - rid: 4777427602309644827
+      - rid: 4777428001378009251
+      - rid: 4777428001378009250
+      - rid: 4777427602309644826
+    internalBlendDuration: 0.1
+    baseLayerIndex: 0
+    globalEvents: []
+    layers: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 4777427602309644825
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.05
+        endTime: 0.05
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 0
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 0
+        soundKey: footstep_default
+        volume: 1
+    - rid: 4777428001378009249
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.05
+        endTime: 0.05
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 1
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 1
+        soundKey: footstep_default
+        volume: 1
+    - rid: 4777428001378009248
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.48333333
+        endTime: 0.48333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 0
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 1
+        soundKey: footstep_default
+        volume: 1
+    - rid: 4777427602309644824
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.48333333
+        endTime: 0.48333333
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 1
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 0
+        soundKey: footstep_default
+        volume: 1
+    - rid: 4777427602309644827
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.91666667
+        endTime: 0.91666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 0
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 0
+        soundKey: footstep_default
+        volume: 1
+    - rid: 4777428001378009251
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.91666667
+        endTime: 0.91666667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 1
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 1
+        soundKey: footstep_default
+        volume: 1
+    - rid: 4777428001378009250
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.35
+        endTime: 1.35
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 0
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 1
+        soundKey: footstep_default
+        volume: 1
+    - rid: 4777427602309644826
+      type: {class: FootstepEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.35
+        endTime: 1.35
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 2
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 1
+        globalStartTimeOffset: 0
+        foot: 1
+        kind: 0
+        requireSurfaceProfile: 1
+        releaseOnly: 0
+        soundKey: footstep_default
+        volume: 1

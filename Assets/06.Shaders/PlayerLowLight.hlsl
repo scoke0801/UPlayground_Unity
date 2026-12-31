@@ -36,13 +36,4 @@ half3 PlayerFabric(half3 litColor,half3 pigment,half dim,half nl,half nv,half ha
     return lerp(litColor,fabric,dim);
 }
 
-half3 PlayerEye(half3 litColor,half3 pigment,half dim)
-{
-    half y=Luminance(pigment);
-    half3 dye=pigment*(Luminance(litColor)/max(.008,y));
-    half3 eye=lerp(litColor,dye,.6*_PlayerDimRange.w);
-    // 반사점과 홍채의 내적 대비는 원본에 있다. 흰자까지 들어 올리지 않는다.
-    eye+=pigment*(_PlayerDimDetail.z*(1-smoothstep(.15,.55,y)));
-    return lerp(litColor,eye,dim);
-}
 #endif

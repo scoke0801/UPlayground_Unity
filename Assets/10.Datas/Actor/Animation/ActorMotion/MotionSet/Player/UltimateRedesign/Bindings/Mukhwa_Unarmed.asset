@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Mukhwa_Unarmed
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 11400000, guid: 6e875a99fd713c34f9c4bbf6ed22ce01, type: 2}
+  faceTravel: 0
+  walkStride:
+    speed: 1.5071335
+    stance: {x: 0.61538462, y: 0.32692308}
+    leftStance: {x: 0.11538462, y: 0.32692308}
+    cycles: 2
+    extra:
+    - left: {x: 0.11538462, y: 0.32692308}
+      right: {x: 0.61538462, y: 0.32692308}
+  runStride:
+    speed: 4.0587
+    stance: {x: 0.575, y: 0.15}
+    leftStance: {x: 0.075, y: 0.15}
+    cycles: 2
+    extra:
+    - left: {x: 0.075, y: 0.15}
+      right: {x: 0.575, y: 0.15}
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: 9a0e5ec8c41474842ac0dcf6dadee7c7, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: a5ea6b869d34ed64db21c8c14e154a21, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: 57a0fd56666e40c44b07f469f7d7964c, type: 2}
+    stride:
+      speed: 6.8860365
+      stance: {x: 0.5625, y: 0.125}
+      leftStance: {x: 0.0625, y: 0.125}
+      cycles: 2
+      extra:
+      - left: {x: 0.0625, y: 0.125}
+        right: {x: 0.5625, y: 0.125}
+  referenceLegLength: 0.6987822
+  sprintSpeed: 6.8860365
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.577
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.0978295
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList: []
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: caca32e7ebb349dd861c6bb78593d86c, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: e86e9578e34e40f1b230fedb138edfbb, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: 14d9c430f25e4710b24e673356dfd0a1, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 529e9cfd69364a6c83d20aa6750adc26, type: 2}

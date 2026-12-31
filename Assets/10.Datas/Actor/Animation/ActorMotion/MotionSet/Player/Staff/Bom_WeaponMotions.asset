@@ -51,6 +51,21 @@ MonoBehaviour:
     - Key:
         value: Staff.Ultimate
       Value: {fileID: 11400000, guid: 3725cca6c125b514eafca4bc113d2a05, type: 2}
+    - Key:
+        value: Staff.Art.Spark
+      Value: {fileID: 11400000, guid: dda5508c08e85c945a8ceaf0dda8e65c, type: 2}
+    - Key:
+        value: Staff.Art.Pulse
+      Value: {fileID: 11400000, guid: 1e95bc5fd22bf1d469df36de66782012, type: 2}
+    - Key:
+        value: Staff.Art.Comet
+      Value: {fileID: 11400000, guid: e72d66b3d9abf124ea6e652b1cd9c9d8, type: 2}
+    - Key:
+        value: Staff.Art.Nova
+      Value: {fileID: 11400000, guid: 6e1338da4df9eef46915d955aa12d699, type: 2}
+    - Key:
+        value: Staff.Art.Rain
+      Value: {fileID: 11400000, guid: 2350c543074185a46976fe49dc276835, type: 2}
   motionImpactCatalog: {fileID: 0}
   motionSlots:
     _serializedList:

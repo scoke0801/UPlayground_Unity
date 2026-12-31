@@ -161,6 +161,30 @@ namespace UPlayGround.Combat.Tests
             }
         }
 
+        [Test]
+        public void 맨손_이동은_클립의_손가락을_유지하고_같은_슬롯의_다른_모션은_기본_포즈를_쓴다()
+        {
+            _blade.enabled = false;
+            var animator = _root.GetComponent<PlayerActorAnimator>();
+            var bank = animator.PlayerMotionSet.GetDefaultMotionSet();
+            var source = typeof(ActorAnimator).GetField("_currentMotionAsset", Instance);
+            foreach (var slot in new[] { MotionTags.Idle, MotionTags.Walk, MotionTags.Run, MotionTags.Sprint })
+            {
+                SetMotion(slot);
+                var motion = bank.GetMotionSetAsset(slot);
+                source.SetValue(animator, motion);
+                var clip = motion.motionSet.motions[0].motionClip;
+                clip.SampleAnimation(_root, clip.length * .25f);
+                var expected = System.Array.ConvertAll(_bones, bone => bone.localRotation);
+                Evaluate();
+                Check(expected);
+                source.SetValue(animator, animator.PlayerMotionSet.GetMotionSetAsset(
+                    UPlayGround.Data.EnumType.WeaponType.GreatSword, MotionTags.Idle));
+                Evaluate();
+                Check(_relaxed);
+            }
+        }
+
         private void SetMotion(GameplayTag slot)
         {
             var animator = _root.GetComponent<ActorAnimator>();

@@ -38,8 +38,26 @@ MonoBehaviour:
           outSlope: Infinity
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.33333334
-          outWeight: 0.33333334
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.6034483
+          value: 0.61
+          inSlope: Infinity
+          outSlope: Infinity
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
+        - serializedVersion: 3
+          time: 0.8310345
+          value: 1.25
+          inSlope: Infinity
+          outSlope: Infinity
+          tangentMode: 0
+          weightedMode: 0
+          inWeight: 0
+          outWeight: 0
         m_PreInfinity: 2
         m_PostInfinity: 2
         m_RotationOrder: 4
@@ -58,7 +76,7 @@ MonoBehaviour:
     motions:
     - id: ee3083a355544fdebf5116eca40dd075
       motionName: YeonHoa_CircleImpulse
-      motionClip: {fileID: 7400000, guid: 6c33795408bb8364b86ccabdb57dd772, type: 2}
+      motionClip: {fileID: 7400000, guid: 6b307728248b11e42afc187296df0746, type: 2}
       markers: []
       clipStartTime: 0
       clipEndTime: 5.8
@@ -77,17 +95,23 @@ MonoBehaviour:
     - rid: 4777427827572867331
     - rid: 4777427827572867332
     - rid: 4777427827572867333
-    - rid: 4777427827572867334
     - rid: 881496510042301
     - rid: 4777427827572867363
     - rid: 4777427827572867365
     - rid: 4777427827572867367
     - rid: 4777427842930573476
     - rid: 881496510042302
-    - rid: 881496510042303
-    - rid: 881496510042304
-    - rid: 881496510042305
     - rid: 820000
+    - rid: 8804564342027321564
+    - rid: 8804564342027321565
+    - rid: 8804564342027321566
+    - rid: 8804564342027321567
+    - rid: 8804564342027321568
+    - rid: 8804564342027321569
+    - rid: 8804564342027321570
+    - rid: 8804564342027321571
+    - rid: 8804564342027321572
+    - rid: 8804564342027321573
     layers:
     - layerName: "\uC2A4\uD0DC\uD504 \uC624\uB978\uC190 \uC950\uAE30"
       channelId: weapon.staff.rightHandGrip
@@ -465,37 +489,6 @@ MonoBehaviour:
           boxSize: {x: 10, y: 3, z: 10}
           capsuleHeight: 4
           worldPosition: {x: 0, y: 0, z: 0}
-    - rid: 4777427827572867334
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 3.4333333
-        endTime: 4.8
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId:
-          markerId:
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        particlePrefab: {fileID: 7961915039641327585, guid: 5d505462725c4a22879b30f7992b8054, type: 3}
-        spawnPointName:
-        offset: {x: 0.1, y: 0, z: 0.82}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 1
-        detachAfterSpawn: 0
-        useSpawnRotation: 1
-        destroyOnFinish: 1
-        particleLifeTime: 0
-        projectToGround: 0
-        groundProbeDistance: 2
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 4294967295
     - rid: 881496510042301
       type: {class: CameraSnapshotSequenceEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -514,7 +507,7 @@ MonoBehaviour:
         evaluationPhase: 0
         globalStartTimeOffset: 0
         enemyExecutionPolicy: 1
-        profile: {fileID: 11400000, guid: 9b0c11d734b4b4e43b03f47b4e2c3990, type: 2}
+        profile: {fileID: 11400000, guid: 5ebd2c49fdabae24592ed29760f43ef6, type: 2}
         overrideActorAnchor: 0
         overrideLookAtTarget: 0
         restorePreviousOnComplete: 1
@@ -604,7 +597,374 @@ MonoBehaviour:
         evaluationPhase: 0
         globalStartTimeOffset: 0
         slot: 0
-        translationOffset: {x: 0.47939897, y: 0.14576212, z: -0.0069421246}
+        translationOffset: {x: 0.00865, y: 0.07353, z: 0.01696}
+        overrideRotation: 1
+        rotationOffset: {x: 6.353351, y: 202.342, z: 271.2559}
+        gripPoses:
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.013433249, y: 0.07577605, z: 0.014381206}
+          rotation: {x: 0.69661194, y: -0.6885246, z: -0.097981535, w: 0.17625348}
+        - position: {x: 0.026416354, y: 0.08187246, z: 0.007381619}
+          rotation: {x: 0.70716894, y: -0.67708534, z: -0.10222627, w: 0.17611746}
+        - position: {x: 0.04554935, y: 0.09085665, z: -0.0029335627}
+          rotation: {x: 0.7224396, y: -0.65984994, z: -0.10845321, w: 0.17583236}
+        - position: {x: 0.06878227, y: 0.10176602, z: -0.015459136}
+          rotation: {x: 0.74048436, y: -0.6383493, z: -0.115954414, w: 0.1753499}
+        - position: {x: 0.09406516, y: 0.113637984, z: -0.029089909}
+          rotation: {x: 0.7594452, y: -0.6142942, z: -0.12402102, w: 0.1746552}
+        - position: {x: 0.11934806, y: 0.12550995, z: -0.04272069}
+          rotation: {x: 0.77764374, y: -0.58962244, z: -0.13196315, w: 0.1737852}
+        - position: {x: 0.14258096, y: 0.13641931, z: -0.055246256}
+          rotation: {x: 0.7936497, y: -0.56647265, z: -0.1391314, w: 0.17283385}
+        - position: {x: 0.16171397, y: 0.1454035, z: -0.06556144}
+          rotation: {x: 0.80628943, y: -0.5471091, z: -0.1449287, w: 0.1719437}
+        - position: {x: 0.17469707, y: 0.15149991, z: -0.072561026}
+          rotation: {x: 0.81457865, y: -0.53383553, z: -0.14880309, w: 0.17128612}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17948031, y: 0.15374596, z: -0.07513982}
+          rotation: {x: 0.8175728, y: -0.5289207, z: -0.15021774, w: 0.17103317}
+        - position: {x: 0.17958961, y: 0.15331167, z: -0.07602031}
+          rotation: {x: 0.81665504, y: -0.5296308, z: -0.15121374, w: 0.17233762}
+        - position: {x: 0.17989564, y: 0.15209566, z: -0.07848567}
+          rotation: {x: 0.8140666, y: -0.53160846, z: -0.15400065, w: 0.17598815}
+        - position: {x: 0.18036559, y: 0.15022822, z: -0.082271755}
+          rotation: {x: 0.81003773, y: -0.53461546, z: -0.15827473, w: 0.1815883}
+        - position: {x: 0.18096672, y: 0.14783964, z: -0.08711442}
+          rotation: {x: 0.8047907, y: -0.538407, z: -0.16372983, w: 0.1887387}
+        - position: {x: 0.1816662, y: 0.14506018, z: -0.09274953}
+          rotation: {x: 0.79855454, y: -0.54274005, z: -0.17005846, w: 0.19703814}
+        - position: {x: 0.18243127, y: 0.14202017, z: -0.098912925}
+          rotation: {x: 0.79157597, y: -0.5473793, z: -0.17695324, w: 0.20608495}
+        - position: {x: 0.18322912, y: 0.13884985, z: -0.105340466}
+          rotation: {x: 0.7841268, y: -0.55210286, z: -0.18410884, w: 0.21547957}
+        - position: {x: 0.18402696, y: 0.13567954, z: -0.11176801}
+          rotation: {x: 0.77650744, y: -0.5567065, z: -0.19122447, w: 0.2248274}
+        - position: {x: 0.18479203, y: 0.13263953, z: -0.1179314}
+          rotation: {x: 0.7690458, y: -0.5610056, z: -0.19800581, w: 0.23374145}
+        - position: {x: 0.1854915, y: 0.12986007, z: -0.123566516}
+          rotation: {x: 0.76209474, y: -0.5648353, z: -0.2041666, w: 0.24184445}
+        - position: {x: 0.18609263, y: 0.12747149, z: -0.12840918}
+          rotation: {x: 0.75602573, y: -0.56804806, z: -0.2094287, w: 0.24876896}
+        - position: {x: 0.18656258, y: 0.12560405, z: -0.13219526}
+          rotation: {x: 0.7512212, y: -0.5705089, z: -0.21352065, w: 0.25415596}
+        - position: {x: 0.18686861, y: 0.12438803, z: -0.13466063}
+          rotation: {x: 0.7480652, y: -0.572087, z: -0.2161743, w: 0.25765052}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18697791, y: 0.123953745, z: -0.13554111}
+          rotation: {x: 0.74693274, y: -0.5726459, z: -0.2171199, w: 0.25889596}
+        - position: {x: 0.18427804, y: 0.12099166, z: -0.1300234}
+          rotation: {x: 0.744683, y: -0.5798834, z: -0.21064723, w: 0.2545784}
+        - position: {x: 0.17731525, y: 0.11335261, z: -0.11579352}
+          rotation: {x: 0.73845553, y: -0.5982889, z: -0.19378762, w: 0.2432699}
+        - position: {x: 0.16779469, y: 0.102907375, z: -0.09633633}
+          rotation: {x: 0.72896004, y: -0.62277794, z: -0.1704017, w: 0.22743826}
+        - position: {x: 0.15742154, y: 0.09152674, z: -0.075136706}
+          rotation: {x: 0.71736085, y: -0.64844453, z: -0.1445926, w: 0.20977594}
+        - position: {x: 0.147901, y: 0.0810815, z: -0.055679515}
+          rotation: {x: 0.70561594, y: -0.67095643, z: -0.12071678, w: 0.19326429}
+        - position: {x: 0.1409382, y: 0.07344245, z: -0.041449632}
+          rotation: {x: 0.69639647, y: -0.6867322, z: -0.10320555, w: 0.18105131}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13823834, y: 0.07048037, z: -0.035931922}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.137678, y: 0.07049356, z: -0.035703212}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13605593, y: 0.070531726, z: -0.03504116}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.13346061, y: 0.070592806, z: -0.03398188}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.12998055, y: 0.0706747, z: -0.032561477}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.1257042, y: 0.07077534, z: -0.030816067}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.12072003, y: 0.07089263, z: -0.028781762}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.11511652, y: 0.0710245, z: -0.026494673}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.10898216, y: 0.07116886, z: -0.023990914}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.10240542, y: 0.07132363, z: -0.021306595}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.09547478, y: 0.071486734, z: -0.01847783}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.0882787, y: 0.07165608, z: -0.015540725}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.080905676, y: 0.071829595, z: -0.012531399}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.07344417, y: 0.07200518, z: -0.009485961}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.06598266, y: 0.07218078, z: -0.00644052}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.058609635, y: 0.072354294, z: -0.0034311952}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.051413555, y: 0.07252364, z: -0.0004940904}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.04448292, y: 0.07268674, z: 0.002334672}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.03790617, y: 0.07284151, z: 0.0050189947}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.031771816, y: 0.07298587, z: 0.007522752}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.026168315, y: 0.07311774, z: 0.0098098405}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.021184152, y: 0.073235035, z: 0.011844143}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.016907793, y: 0.07333567, z: 0.0135895545}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.013427722, y: 0.07341757, z: 0.015009957}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.01083242, y: 0.07347865, z: 0.016069239}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00921035, y: 0.073516816, z: 0.016731292}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        - position: {x: 0.00865, y: 0.07353, z: 0.01696}
+          rotation: {x: 0.6926852, y: -0.69268507, z: -0.09641457, w: 0.17629196}
+        flightStartFrame: 0
+        flightPoses: []
+        flightWeight:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        lengthScale:
+          serializedVersion: 2
+          m_Curve: []
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
     - rid: 881496510042302
       type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -626,99 +986,6 @@ MonoBehaviour:
         audioClip: {fileID: 8300000, guid: 7c1d87cd132b85745910f7763178c846, type: 3}
         volume: 0.72
         is3D: 1
-    - rid: 881496510042303
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 2.0666667
-        endTime: 3.4666667
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId:
-          markerId:
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        particlePrefab: {fileID: 5545727465423975640, guid: 5d505462725c4a22879b30f7992b8050, type: 3}
-        spawnPointName: Staff
-        offset: {x: 0, y: -0.5772, z: 0}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 1
-        detachAfterSpawn: 0
-        useSpawnRotation: 1
-        destroyOnFinish: 1
-        particleLifeTime: 0
-        projectToGround: 0
-        groundProbeDistance: 2
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 4294967295
-    - rid: 881496510042304
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 2.0666667
-        endTime: 3.4666667
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId:
-          markerId:
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        particlePrefab: {fileID: 5545727465423975640, guid: 5d505462725c4a22879b30f7992b8051, type: 3}
-        spawnPointName: Staff
-        offset: {x: 0, y: -0.5772, z: 0}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 1
-        detachAfterSpawn: 0
-        useSpawnRotation: 1
-        destroyOnFinish: 1
-        particleLifeTime: 0
-        projectToGround: 0
-        groundProbeDistance: 2
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 4294967295
-    - rid: 881496510042305
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.3666667
-        endTime: 1.4666667
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId:
-          markerId:
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        particlePrefab: {fileID: 1658448689254514, guid: c60159d605a6459d949ff5d349da5ba0, type: 3}
-        spawnPointName:
-        offset: {x: 0, y: 0.05, z: 0}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 1
-        detachAfterSpawn: 0
-        useSpawnRotation: 0
-        destroyOnFinish: 1
-        particleLifeTime: 0
-        projectToGround: 0
-        groundProbeDistance: 2
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 4294967295
     - rid: 820000
       type: {class: WeaponTechniqueEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -738,3 +1005,385 @@ MonoBehaviour:
         globalStartTimeOffset: 0
         technique: 10
         ratio: 0.3
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8804564342027321564
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.29
+        endTime: 3.4333334
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 8939684029017975928, guid: d9a8f3e8b61282e4294b5b9eafa2a28e, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 0
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 0.042, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 8804564342027321565
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 1.31
+        endTime: 3.4733334
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 7602899915613703942, guid: 59a2fd4bbace65b44941f15bc848ff1f, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 0
+        preparedWindup:
+          rid: -2
+        spawnPointName: Staff
+        offset: {x: 0, y: 0.73, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 8804564342027321566
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4333334
+        endTime: 4.8
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 1476120648830081136, guid: 90350f43dd57c3b4bb1ca11e8d431dce, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 0
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0.074, y: 1.034, z: 0.727}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295
+    - rid: 8804564342027321567
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4333334
+        endTime: 3.4433334
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 6392754076857253816, guid: 6c3a01a01fc701b4f9b541eaa62776ec, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 4
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 0, z: 1.12}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1.65
+        projectToGround: 1
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 3
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564342027321568
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.5603335
+        endTime: 3.5703335
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 6392754076857253816, guid: 6c3a01a01fc701b4f9b541eaa62776ec, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 4
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 0, z: 3.31}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1.65
+        projectToGround: 1
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 3
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564342027321569
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.5956664
+        endTime: 4.6056666
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 6392754076857253816, guid: 6c3a01a01fc701b4f9b541eaa62776ec, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 4
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 0, z: 1.74}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1.65
+        projectToGround: 1
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 3
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564342027321570
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.4553335
+        endTime: 3.4653335
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 3591296075232269550, guid: 008352f8064a6e546a109b1415da492c, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 4
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 0, z: 10.83}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1.65
+        projectToGround: 0
+        useCurrentHitTarget: 1
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 3
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564342027321571
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 3.9553335
+        endTime: 3.9653335
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 3591296075232269550, guid: 008352f8064a6e546a109b1415da492c, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 4
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 0, z: 10.83}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1.65
+        projectToGround: 0
+        useCurrentHitTarget: 1
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 3
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564342027321572
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.2886667
+        endTime: 4.298667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 3591296075232269550, guid: 008352f8064a6e546a109b1415da492c, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 4
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 0, z: 10.83}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1.65
+        projectToGround: 0
+        useCurrentHitTarget: 1
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 3
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9
+    - rid: 8804564342027321573
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.6906667
+        endTime: 4.700667
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 6252840952574419596, guid: 4cb7967503592ee488711bd84809d31b, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 4
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 0, z: 10.83}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 1.65
+        projectToGround: 0
+        useCurrentHitTarget: 1
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 3
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 9

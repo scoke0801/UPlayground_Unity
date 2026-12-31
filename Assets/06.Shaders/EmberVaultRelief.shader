@@ -18,6 +18,7 @@ Shader "UPlayGround/FX/EmberVaultRelief"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma target 3.5
+            #pragma editor_sync_compilation
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             CBUFFER_START(UnityPerMaterial)
                 float _Surface, _Eclipse, _Power;
@@ -43,8 +44,9 @@ Shader "UPlayGround/FX/EmberVaultRelief"
                 }
                 else if (_Surface>1.5 && _Surface<2.5)
                 {
-                    pos.y+=h*(.065*sin(9*h-14*t+id)+.3*t);
-                    pos.xz+=h*h*.13*float2(sin(id+11*h-8*t),cos(id+6*h-9*t));
+                    // 바닥은 고정하고 불길의 끝을 먼저 쏘아 올린다.
+                    pos.y+=h*(.29*t-.35*(1-smoothstep(0,.19,t))+.045*sin(7*h-11*t+id));
+                    pos.xz+=h*h*.084*float2(sin(id+6*h-7*t),cos(id+5*h-8*t));
                 }
                 o.pos=TransformWorldToHClip(pos);
                 o.fx=float4(u,h,id,t);
@@ -99,15 +101,21 @@ Shader "UPlayGround/FX/EmberVaultRelief"
                 }
                 else if (_Surface<2.5)
                 {
-                    float turbulence=sin(13*h-15*t+id*6)+.38*sin(h*28+6*x-25*t+id);
-                    float d=x+.19*turbulence;
-                    float shell=abs(d)+h*.27+sin(x*9-h*24+t*31)*.083;
-                    float strip=1-smoothstep(.44,.72,shell);
-                    float burn=smoothstep(.54,1,t);
-                    float erode=1-smoothstep(.65,1,h+.14*turbulence+burn*.75);
-                    rgb=deep*strip+mid*(.042+strip*.26)+rim*(decay(d+.14,12)*.44+decay(shell-.49,32)*.39+strip*(1-h)*.09);
-                    alpha=strip*.83;
-                    glow=erode*(1-a*a)*smoothstep(0,.13,t)*(1-burn);
+                    // 각 갈래의 안쪽은 백열, 가장자리는 다홍색으로 나누고 중간부터 뜯겨 나가게 한다.
+                    float flow=8*h-12*t+seed*16;
+                    float d=x+.19*sin(flow)+.068*sin(2.4*flow+x*5);
+                    float fork=.11*sin(flow*1.7-x*6)+.05*sin(h*19+x*15-19*t);
+                    float shell=abs(d)+h*.54+fork;
+                    float burn=smoothstep(.23,.97,t);
+                    float shape=shell+.43*burn+.22*burn*sin(flow*2+x*6);
+                    float body=1-smoothstep(.54,.68,shape);
+                    float core=1-smoothstep(.29,.36,shape);
+                    float edge=decay(shape-.56,34);
+                    float heat=saturate(1.17-h-.79*t+.16*sin(flow));
+                    rgb=half3(.91,.033,.004)*body+half3(.92,.28,.009)*core+
+                        rim*(core*heat*.61+edge*.34+decay(shape-.31,29)*.22);
+                    alpha=body*.92;
+                    glow=(1-a*a)*smoothstep(0,.09,t)*(1-smoothstep(.44,.96,t))*(1-smoothstep(.67,1,h));
                 }
                 else
                 {

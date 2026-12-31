@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cheongun_Face18
+  m_Shader: {fileID: 4800000, guid: 350806728cb571a4aab980e164f501c8, type: 3}
+  m_Parent: {fileID: 2100000, guid: fc79b9a98f9086f42b7a2de1b63d2859, type: 2}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _SKIN_CENTROID
+  m_InvalidKeywords:
+  - _USEACTORDISSOLVE_ON
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: 2bec5325d155962459d7b3ac54756625, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FaceSDF:
+        m_Texture: {fileID: 2800000, guid: d7a5e310669476043bdfc4dd2af9bb56, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FringeOcclusion:
+        m_Texture: {fileID: 2800000, guid: f4114f2c096245e4c9d49b76da7b54e2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Cull: 0
+    - _Face: 1
+    - _FaceStrength: 0.86
+    - _InkLighting: 2
+    - _IrisGlint: 0.943
+    - _Layout: 4
+    - _NeckStrength: 0.54
+    - _ShadowStrength: 0.655
+    - _SkinCentroid: 1
+    - _Softness: 0.405
+    m_Colors:
+    - _FaceWindow: {r: 0, g: 1478, b: 208, a: 208}
+    - _Features: {r: 42, g: -16, b: -27, a: -52.1}
+    - _IrisAmber: {r: 0.813, g: 0.498, b: 0.252, a: 1}
+    - _IrisFrame: {r: -34, g: 34, b: 1485.48, a: 9.75}
+    - _JawBand: {r: 1380.8, g: 0.56, b: 3.2, a: 2}
+    - _LipFrame: {r: 0, g: 1424.98, b: 14.2, a: 0.359}
+    - _LipInk: {r: 0.177, g: 0.095, b: 0.11, a: 1}
+    - _SourceTone: {r: 1, g: 0.807843, b: 0.788235, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

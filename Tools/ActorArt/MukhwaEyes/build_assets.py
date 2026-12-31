@@ -147,7 +147,9 @@ for sign,name,id in [(-1,'Eye_L',7896452310020101000),(1,'Eye_R',789645231002010
  a,b1,c=xyz[tris].transpose(1,0,2)
  for j in range(3):np.add.at(normals,tris[:,j],np.cross(b1-a,c-a))
  normals/=np.linalg.norm(normals,axis=1)[:,None]
- tex=(pts[:,[0,2]]+[sign*1.4,0])/[11.2,12.4]
+ # 좌우 눈매에 맞춘 동공 중심의 안구 로컬 X 좌표(mm).
+ pupil_x=-0.47 if name=='Eye_L' else 3.36
+ tex=(pts[:,[0,2]]-[pupil_x,0])/[11.2,12.4]
  stream=np.c_[xyz,normals,tex].astype('<f').tobytes()
  channels=''.join('    - stream: 0\n      offset: %d\n      format: 0\n      dimension: %d\n'%pair for pair in [(0,3),(12,3),(0,0),(0,0),(24,2)]+[(0,0)]*9)
  mesh=s.split('  m_Shapes:')[0].replace('face_r02',name).replace('91074','4560').replace('29357','762')+'''  m_Shapes:

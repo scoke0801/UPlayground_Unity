@@ -10,11 +10,10 @@ float InkStroke(float d, float width)
     return saturate((width+pixel-abs(d))/(2*pixel))-saturate((pixel-width-abs(d))/(2*pixel));
 }
 
-half3 GlassEye(float2 uv, half3 view, half3 light)
+half3 GlassEye(float2 uv, half3 view)
 {
-    // 공막, 홍채, 동공은 눈 회전을 따르고 각막의 점광만 시선과 빛을 따른다.
+    // 공막과 홍채는 눈 회전을 따르고 각막의 반사점은 시점에 따라 움직인다.
     float2 look = TransformWorldToObjectDir(view).xy;
-    float2 sun = TransformWorldToObjectDir(light).xy;
     float2 p = uv-.08*look;
     float radius = length(p);
     float pixel = clamp(.57*fwidth(radius),.014,.46);
@@ -51,7 +50,7 @@ half3 GlassEye(float2 uv, half3 view, half3 light)
     white *= lerp(1,half3(.94,.8,.86),tear);
     white *= 1-.412*smoothstep(1.2,1.99,abs(uv.x));
     half3 iris = lerp(ruby,white,smoothstep(.99-pixel,.99+pixel,radius));
-    float2 spot = p-float2(.053,.144)-.14*look-.03*sun;
+    float2 spot = p-float2(.053,.144)-.14*look;
     float pin = 1-smoothstep(.071-pixel,.071+pixel,length(spot*float2(1.104,.859)));
     float fleck = SoftSpot(float2((abs(p.x)-.79)/.126,(p.y-.073*p.x+.012)/.032));
     fleck += 1.4*SoftSpot((p-float2(.682,-.384))/float2(.087,.025));

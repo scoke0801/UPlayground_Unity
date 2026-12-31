@@ -122,7 +122,7 @@ Material:
     - _Nose: {r: 0, g: 0, b: 1, a: 1}
     - _ProfileEye: {r: 0, g: 0, b: 1, a: 1}
     - _ShadowColor: {r: 0.85, g: 0.74, b: 0.8, a: 1}
-    - _SkinTone: {r: 0.98039216, g: 0.88235294, b: 0.88627451, a: 1}
+    - _SkinTone: {r: 0.98431373, g: 0.83137255, b: 0.81960784, a: 1}
     - _SourceTone: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -580,7 +580,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: c892b0eaab2d4474fb7ee6773840994b, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 69c92637212b5d44c87d81da8d0499b1, type: 2}
   m_Bones:
   - {fileID: 5332129745000463185}
   - {fileID: 6921764150300505077}
@@ -101140,7 +101140,7 @@ Transform:
   m_GameObject: {fileID: 2087401334606456257}
   serializedVersion: 2
   m_LocalRotation: {x: -0.1076686, y: 0.000000036252413, z: -0.064601034, w: 0.9920858}
-  m_LocalPosition: {x: 0.011197805, y: 0.068211265, z: -0.012795827}
+  m_LocalPosition: {x: 0.00339856, y: 0.079272926, z: -0.028830515}
   m_LocalScale: {x: 1, y: 0.99999994, z: 1.0000001}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -212361,7 +212361,7 @@ SkinnedMeshRenderer:
   m_Materials:
   - {fileID: 2100000, guid: 51b1f4bf0d5b0334b982942c969a2884, type: 2}
   - {fileID: 2100000, guid: 71ca889fde950fe46b4fe1944fedc1b9, type: 2}
-  - {fileID: 2100000, guid: fbc99210913dab74b805cc0a9833d6ff, type: 2}
+  - {fileID: 2100000, guid: a4ca2ccaedb26a5469cbe727b8a73446, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -212963,6 +212963,11 @@ MonoBehaviour:
   _rotation: {x: 0, y: 0, z: 0, w: 0}
   _holdDistance: 0
   _releaseDistance: 0
+  _fingerAnimationMotions:
+  - {fileID: 11400000, guid: 0c8ae11466ddaf04990aab871108bd82, type: 2}
+  - {fileID: 11400000, guid: 89c4f2c8bb5b448f80a2ae0f37a6d7a9, type: 2}
+  - {fileID: 11400000, guid: ee2e336969d444c5931d559c857040ba, type: 2}
+  - {fileID: 11400000, guid: 49666cc349eb4befbafd46a86faaac97, type: 2}
   _fingerRoots:
   - bone: {fileID: 7247511348859599678}
     position: {x: -0.018315498, y: 0.044443317, z: 0.018973477}
@@ -213324,7 +213329,7 @@ Transform:
   m_GameObject: {fileID: 4761758632890062350}
   serializedVersion: 2
   m_LocalRotation: {x: 0.10766851, y: 0.0000000418942, z: 0.064601205, w: 0.99208575}
-  m_LocalPosition: {x: -0.009395296, y: 0.06821136, z: 0.021526221}
+  m_LocalPosition: {x: -0.02721394, y: 0.079272926, z: 0.02219032}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -214867,7 +214872,7 @@ SkinnedMeshRenderer:
   m_Quality: 0
   m_UpdateWhenOffscreen: 0
   m_SkinnedMotionVectors: 1
-  m_Mesh: {fileID: 4300000, guid: 64233fa764880644bb4c836ac81fc6f7, type: 2}
+  m_Mesh: {fileID: 4300000, guid: 79279775b07ed1d44887bb70d6199e4d, type: 2}
   m_Bones:
   - {fileID: 5332129745000463185}
   - {fileID: 6921764150300505077}
@@ -215792,7 +215797,7 @@ SkinnedMeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 77c26b6468d70394f9087e55fc47c916, type: 2}
-  - {fileID: 2100000, guid: 94f61e3ab7388144188089f90dfbc1d4, type: 2}
+  - {fileID: 2100000, guid: 77c26b6468d70394f9087e55fc47c916, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

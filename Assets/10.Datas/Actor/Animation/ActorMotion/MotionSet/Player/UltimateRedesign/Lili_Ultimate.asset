@@ -87,6 +87,7 @@ MonoBehaviour:
     - rid: 8804564076151701692
     - rid: 8804564076151701693
     - rid: 8804564076151701695
+    - rid: 8804564342027321562
     layers: []
   references:
     version: 2
@@ -551,7 +552,7 @@ MonoBehaviour:
         preparedWindup:
           rid: -2
         spawnPointName: 
-        offset: {x: 0, y: 0, z: 2.3}
+        offset: {x: -0.225, y: 0, z: 2.105}
         rotationOffset: {x: 0, y: 0, z: 0}
         attachToTarget: 0
         detachAfterSpawn: 0
@@ -621,15 +622,53 @@ MonoBehaviour:
     - rid: 851777003
       type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 5.46
-        endTime: 5.47
-        particlePrefab: {fileID: 3783590908752521272, guid: a5e862a822ebc0744a873392fd36220f, type: 3}
+        startTime: 5.452
+        endTime: 5.462
+        particlePrefab: {fileID: 6785220346180189470, guid: d35262d95ec61944fbc722ee48100e1b, type: 3}
         replacesWeaponTrail: 1
-        scale: 1.1
+        scale: 0.923
         poolCapacity: 6
-        offset: {x: 0, y: 1.22, z: 0.58}
-        rotationOffset: {x: -86, y: -90, z: 0}
+        offset: {x: -0.048, y: 0.048, z: -0.022}
+        rotationOffset: {x: 0, y: 0, z: 0}
         attachToTarget: 0
         useSpawnRotation: 1
         destroyOnFinish: 0
         particleLifeTime: 2
+    - rid: 8804564342027321562
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 4.7
+        endTime: 5.5
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 7993103344529111353, guid: 0b5cfaf64aa978740b2ce1ffa54c681e, type: 3}
+        replacesWeaponTrail: 0
+        scale: 1
+        poolCapacity: 0
+        preparedWindup:
+          rid: -2
+        spawnPointName: GreatSword
+        offset: {x: 0, y: 0, z: 0}
+        rotationOffset: {x: 0, y: 0, z: 0}
+        attachToTarget: 1
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 1
+        particleLifeTime: 0
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295

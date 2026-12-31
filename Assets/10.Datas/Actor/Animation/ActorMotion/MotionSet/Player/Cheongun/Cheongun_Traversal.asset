@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4c61bf11921341aca44d36d106ffae16, type: 3}
+  m_Name: Cheongun_Traversal
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
+  fallbackMotionSet: {fileID: 11400000, guid: 41e05f04fe4e3b6469d502a16fb8ae0a, type: 2}
+  faceTravel: 0
+  groundRetreat: 0
+  walkStride:
+    speed: 1.5795415
+    stance: {x: 0.61538462, y: 0.32692308}
+    leftStance: {x: 0.11538462, y: 0.32692308}
+    cycles: 2
+    extra:
+    - left: {x: 0.11538462, y: 0.32692308}
+      right: {x: 0.61538462, y: 0.32692308}
+  runStride:
+    speed: 4.253692
+    stance: {x: 0.575, y: 0.15}
+    leftStance: {x: 0.075, y: 0.15}
+    cycles: 2
+    extra:
+    - left: {x: 0.075, y: 0.15}
+      right: {x: 0.575, y: 0.15}
+  runOverride: {fileID: 0}
+  sprintOverride: {fileID: 0}
+  measuredWalkClip: {fileID: 7400000, guid: d6e1901f20a418847aaff0f517948e4d, type: 2}
+  measuredRunClip: {fileID: 7400000, guid: b89d4447591dd3e48841301828c7b2b7, type: 2}
+  slotStrides:
+  - slot:
+      _tagName: Motion.Locomotion.Sprint
+    clip: {fileID: 7400000, guid: b616ba129c07aff41ba703e627d72180, type: 2}
+    stride:
+      speed: 7.2168645
+      stance: {x: 0.5625, y: 0.125}
+      leftStance: {x: 0.0625, y: 0.125}
+      cycles: 2
+      extra:
+      - left: {x: 0.0625, y: 0.125}
+        right: {x: 0.5625, y: 0.125}
+  referenceLegLength: 0.7323539
+  sprintSpeed: 7.2168645
+  sprintThresholds: {x: 0, y: 0}
+  maxStrideRate: 1.577
+  gaitThresholds: {x: 0, y: 0}
+  strideAcceleration: 0
+  strideBraking: 0
+  leftToePath: 
+  rightToePath: 
+  maxPlantCorrection: 0.1025295
+  attackWeaponType: 0
+  attackAbilitySet: {fileID: 0}
+  abilityMotions:
+    _serializedList: []
+  motionImpactCatalog: {fileID: 0}
+  motionSlots:
+    _serializedList:
+    - Key:
+        _tagName: Motion.Air.SuperJump
+      Value: {fileID: 11400000, guid: 146eb49833b50ba47b0be59fe5e97600, type: 2}
+    - Key:
+        _tagName: Motion.Air.Glider.Catch
+      Value: {fileID: 11400000, guid: 4b11da4e73f5288419d2a469e636a589, type: 2}
+    - Key:
+        _tagName: Motion.Air.Glider.Hang
+      Value: {fileID: 11400000, guid: 2b473bc1a52020144885f5ea50e2b762, type: 2}
+    - Key:
+        _tagName: Motion.Air.Glider.TurnLeft
+      Value: {fileID: 11400000, guid: 885d8d648370a2f4aa575d1eb958fe11, type: 2}
+    - Key:
+        _tagName: Motion.Air.Glider.TurnRight
+      Value: {fileID: 11400000, guid: 86860ec835f12a54a867c8f16bf45e62, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Idle
+      Value: {fileID: 11400000, guid: 149ce7aa8c42647429e2ee82a405770f, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Walk
+      Value: {fileID: 11400000, guid: 95b7a606297043269eedaff59d36fb8d, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Run
+      Value: {fileID: 11400000, guid: c9ea6d564277425ea5e34abe15270a91, type: 2}
+    - Key:
+        _tagName: Motion.Locomotion.Sprint
+      Value: {fileID: 11400000, guid: 04b2238c4c2848f6b3e372b5cc9805fb, type: 2}

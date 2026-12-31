@@ -37,7 +37,7 @@ MonoBehaviour:
     motions:
     - id: 
       motionName: 
-      motionClip: {fileID: 7400000, guid: 20babfbc92304a0f94742ddc1f9eabc0, type: 2}
+      motionClip: {fileID: 7400000, guid: 741f97fba5f914b4790fd6e3b96ea669, type: 2}
       markers: []
       clipStartTime: -1
       clipEndTime: -1

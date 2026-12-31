@@ -40,6 +40,8 @@ namespace UPlayGround.Components
         [SerializeField] private Vector3 _wrist;
         [SerializeField] private Quaternion _rotation;
         [SerializeField] private float _holdDistance, _releaseDistance;
+        [Tooltip("맨손일 때 고정 손 자세 대신 클립에서 손가락을 움직이는 모션 세트입니다.")]
+        [SerializeField] private MotionSetAsset[] _fingerAnimationMotions = System.Array.Empty<MotionSetAsset>();
         [SerializeField] private FingerRoot[] _fingerRoots = System.Array.Empty<FingerRoot>();
         [SerializeField] private Finger[] _mainFingers, _supportFingers;
         [Tooltip("양손으로 계속 잡는 무기의 손목 기준점. 두 기준점을 모두 지정하면 양팔의 도달 범위를 함께 맞춘다.")]
@@ -143,6 +145,9 @@ namespace UPlayGround.Components
         {
             if (!_animator) return true;
             if (_animator.IsExternalPreviewActive) return false;
+            // 같은 이동 슬롯이라도 장착 상태에 따라 실제 모션과 손가락 보정이 달라진다.
+            var motion = _animator.CurrentMotionAsset;
+            if (motion && System.Array.IndexOf(_fingerAnimationMotions, motion) >= 0) return false;
             var slot = _animator.PlayingSlot;
             return slot != MotionTags.Walk_Carry &&
                    slot.TagName?.StartsWith(LocomotionPrefix, System.StringComparison.Ordinal) == true;

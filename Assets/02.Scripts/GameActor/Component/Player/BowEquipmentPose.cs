@@ -16,7 +16,11 @@ namespace UPlayGround.Components
         public struct GripJoint
         {
             public Transform joint;
+            [Tooltip("스킨 본이 관절마다 분리된 경우 손바닥 또는 앞 마디를 기준으로 삼는다.")]
+            public Transform reference;
+            public Vector3 position;
             public Quaternion rotation;
+            [NonSerialized] public Vector3 previousPosition;
             [NonSerialized] public Quaternion previous;
             [NonSerialized] public bool applied;
         }
@@ -39,6 +43,7 @@ namespace UPlayGround.Components
         private Vector3 _restString;
         private Vector3 _slotPosition;
         private Quaternion _slotRotation;
+        private Vector3 _slotScale;
         private bool _hasBind;
         private bool _equipped = true;
         private bool _drawing;
@@ -61,6 +66,7 @@ namespace UPlayGround.Components
             _restString = _stringCenter.localPosition;
             _slotPosition = _arrow.localPosition;
             _slotRotation = _arrow.localRotation;
+            _slotScale = _arrow.localScale;
             _hasBind = true;
             return true;
         }
@@ -124,16 +130,19 @@ namespace UPlayGround.Components
             Vector3 rest = _stringCenter.parent.TransformPoint(_restString);
             Vector3 pin = _pinch.position;
             _stringCenter.position = Vector3.Lerp(rest, pin, weight);
-            Vector3 axis = _arrowRest.position - pin;
+            // 화살통의 비균일 배율까지 역변환해야 메시의 뒤끝이 시위에서 떨어지지 않는다.
+            // 슬롯 원점은 촉이고, 로컬 +Y 방향으로 화살 길이만큼 떨어진 곳이 뒤끝이다.
+            Vector3 axis = _arrowRest.position - _stringCenter.position;
             if (axis.sqrMagnitude < 0.000001f) return;
-
-            // 화살 슬롯의 로컬 +Y는 촉에서 깃 쪽을 향한다.
-            Vector3 tail = -axis.normalized;
-            Quaternion slot = _arrow.parent.rotation * _slotRotation;
-            Quaternion drawn = Quaternion.FromToRotation(slot * Vector3.up, tail) * slot;
-            Vector3 stored = _arrow.parent.TransformPoint(_slotPosition);
-            _arrow.SetPositionAndRotation(Vector3.Lerp(stored, pin - tail * _shaftLength, weight),
-                Quaternion.Slerp(slot, drawn, weight));
+            Transform socket = _arrow.parent;
+            Vector3 forward = socket.InverseTransformVector(axis.normalized);
+            Quaternion drawn = Quaternion.FromToRotation(_slotRotation * Vector3.up, -forward) * _slotRotation;
+            Vector3 scale = _slotScale;
+            scale.y = Mathf.Lerp(scale.y, forward.magnitude, weight);
+            _arrow.localScale = scale;
+            Vector3 tip = socket.InverseTransformPoint(_stringCenter.position) + forward * _shaftLength;
+            _arrow.SetLocalPositionAndRotation(Vector3.Lerp(_slotPosition, tip, weight),
+                Quaternion.Slerp(_slotRotation, drawn, weight));
         }
 
         private void AlignForwardShot(float weight)
@@ -204,6 +213,19 @@ namespace UPlayGround.Components
             {
                 ref GripJoint grip = ref joints[i];
                 if (!grip.joint) continue;
+                // 분리된 스킨 본은 서로 부모가 아니므로 손바닥부터 끝마디까지 파지 자세를 다시 연결한다.
+                if (grip.reference)
+                {
+                    if (!grip.applied)
+                    {
+                        grip.previousPosition = grip.joint.localPosition;
+                        grip.previous = grip.joint.localRotation;
+                    }
+                    grip.joint.SetPositionAndRotation(grip.reference.TransformPoint(grip.position),
+                        grip.reference.rotation * grip.rotation);
+                    grip.applied = true;
+                    continue;
+                }
                 if (!grip.applied || grip.joint.localRotation != grip.rotation)
                     grip.previous = grip.joint.localRotation;
                 grip.joint.localRotation = grip.rotation;
@@ -216,7 +238,10 @@ namespace UPlayGround.Components
             for (int i = 0; i < joints.Length; ++i)
             {
                 ref GripJoint grip = ref joints[i];
-                if (grip.applied && grip.joint && grip.joint.localRotation == grip.rotation)
+                if (!grip.applied || !grip.joint) continue;
+                if (grip.reference)
+                    grip.joint.SetLocalPositionAndRotation(grip.previousPosition, grip.previous);
+                else if (grip.joint.localRotation == grip.rotation)
                     grip.joint.localRotation = grip.previous;
                 grip.applied = false;
             }
@@ -236,6 +261,7 @@ namespace UPlayGround.Components
             {
                 _stringCenter.localPosition = _restString;
                 _arrow.SetLocalPositionAndRotation(_slotPosition, _slotRotation);
+                _arrow.localScale = _slotScale;
                 _drawing = false;
             }
             _arrowRenderer.enabled = true;

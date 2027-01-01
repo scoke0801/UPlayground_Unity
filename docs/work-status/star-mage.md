@@ -1,8 +1,16 @@
 # 봄(Bom) · 지팡이 마법사
 
-[동료 등록과 출전 검증](party-seven.md) · ID 20 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab)
+[동료 등록과 출전 검증](party-seven.md) · ID 20 · [출전 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab)
 
 ## 현재 상태
+
+**2026-12-31 봄 상체와 저고리 수정 승인 완료**
+
+출전 프리팹은 [몸통](../../Assets/08.Models/Characters/Runtime/Player/Bom/Refine/Bom_Contour_SkinTorso.asset), [저고리](../../Assets/08.Models/Characters/Runtime/Player/Bom/Refine/Bom_DetailFit_jeogori_fit.asset), [자수](../../Assets/08.Models/Characters/Runtime/Player/Bom/Refine/Bom_DetailFit_Dongjeong.asset), [목 재질](../../Assets/08.Models/Characters/Runtime/Player/Bom/Materials/Bom_NeckShade.mat)을 사용한다. 일부 공격·회피 자세에서 옷과 몸이 겹칠 수 있다.
+
+[최종 Blender 편집본](../../ArtSource/StarMage/02_blender/BomCollar/Torso/Bom_Torso.blend)에 몸통과 저고리, 원단과 자수가 들어 있다. [목깃 3면도](../../ArtSource/StarMage/00_reference/Bom_Collar_Turnaround.png)와 [사선 원화](../../ArtSource/StarMage/00_reference/Bom_Collar_Angles.png)를 보존했다. [최초 수정 전 원본 4개](../../ArtSource/StarMage/02_blender/BomCollar/BomCollar_Originals.zip)와 [제작 스크립트](../../ArtSource/StarMage/02_blender/BomCollar/)는 Git 추적 밖에 있다. 중간본과 검수 자료는 삭제했다. 이전 단계를 복구할 때는 프로젝트 사본에서 최초 원본으로 시작해 목깃 밀착, Silk, Jade, Back, Torso 순으로 처리한다.
+
+## 이전 작업
 
 **2026-12-29 봄 한복 치맛단 안감 연결 · 출전 프리팹 반영 · 외형과 움직임 사용자 테스트 대기**
 
@@ -26,7 +34,7 @@
 
 봄의 Tripo 얼굴에서 양쪽 눈썹의 굵기와 농담, 위·아래 속눈썹의 외곽을 가져왔다. 얼굴과 붙은 오른쪽 윗다발은 왼쪽 원본을 반사해 오른쪽 안검에 맞췄다. 아랫속눈썹과 눈썹은 좌우 원본을 각각 사용했다. K12의 얼굴 본체, 독립 안구, 감기 접촉선과 헤어를 유지했다.
 
-[원본 모델](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab)과 출전 프리팹이 공유하는 `Bom_FaceK10.asset`, `Bom_Skin4K.png`, `Bom_Lids2K.png`를 K13으로 갱신했다. 두 프리팹의 상속 관계와 GUID, 재질, 홍채와 그림자 맵, 본 54개는 그대로다. 얼굴은 38,323정점, 62,172삼각형이다.
+[원본 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab)에서 사용하는 `Bom_FaceK10.asset`, `Bom_Skin4K.png`, `Bom_Lids2K.png`를 K13으로 갱신했다. 당시 두 프리팹의 상속 관계와 GUID, 재질, 홍채와 그림자 맵, 본 54개는 그대로다. 얼굴은 38,323정점, 62,172삼각형이다.
 
 Blender에서 1% 간격의 감기 101단계와 상하좌우 시선을 검사했다. Unity 저장 후 출전 프리팹을 다시 열어 원래 렌더러와 BakeMesh로 각각 23장을 확인했다. 양눈과 한쪽 눈을 감는 표정 3개 모두 25·50·75·100% 프레임이 있다. 각 단계에서 좌우 변형의 합이 양눈 변형과 같았다. 시선, 앞머리, 양쪽 사선과 눈을 다시 뜬 모습도 확인했다.
 
@@ -50,7 +58,7 @@ K10에서 관자와 광대, 눈 밑 윤곽을 다듬고 독립 안구와 눈꺼�
 
 **2026-12-28 원형 몸체 한복 적용 · 사용자 테스트 대기**
 
-[실제 플레이어가 상속하는 모델](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab)에 저고리·치마·양쪽 신발·노리개 메시를 연결했다. 몸통·다리·양발은 원래 탈의 상태의 메시와 재질을 항상 사용한다. 착의용 대체 피부는 껐다. 저고리를 벗으면 노리개가 함께 사라지고 치마·신발·머리 리본은 유지된다. 기존 한복 원본과 치마의 MagicaCloth 연결은 보존했다.
+[출전 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab)에 저고리·치마·양쪽 신발·노리개 메시를 연결했다. 몸통·다리·양발은 원래 탈의 상태의 메시와 재질을 항상 사용한다. 착의용 대체 피부는 껐다. 저고리를 벗으면 노리개가 함께 사라지고 치마·신발·머리 리본은 유지된다. 기존 한복 원본과 치마의 MagicaCloth 연결은 보존했다.
 
 [수정 전과 시험본 비교](../../ArtSource/StarMage/02_blender/BodyLayer/OriginalFit/comparison.png) 첫 두 칸은 같은 구도다. [발목 추가 수정 후 저장본](../../ArtSource/StarMage/02_blender/BodyLayer/OriginalFit/saved.png)은 지팡이 대기 첫 자세다. 플레이어 사본의 오브젝트·렌더러 착탈 204회에서 몸체와 남은 의상 정점이 같았다. Unity에서 구운 메시를 Blender에서 비교한 결과 기준 자세와 대기 9개 표본은 피부 교차가 없었다. 달리기·방어·공격·회피에서는 교차가 남았다. 특히 회피 중 치마와 방어 중 저고리를 확인해야 한다. 기본 클립을 단독 샘플링했으며 마스크 합성 및 실시간 천 물리는 미확인이다.
 
@@ -124,7 +132,7 @@ Shoulder 이후의 저고리 정점에서 시작해 깃과 어깨 안쪽 위치�
 
 **목과 어깨 수정** · 수정 전 · 수정 후 · 고개 회전. 머리 위치를 기본 자세에서 2cm 낮추고 봄 전용 Humanoid 아바타를 연결했다. 얼굴과 몸체의 겹친 목을 잘라내고 접합부 70점의 위치·법선·본 가중치를 공유한다. 재생성 직후 verify.cs.txt로 두 착의 상태에서 기본·회전·숙임·들기와 지팡이 대기 24표본을 대조했다. 최대 간격 0.00036mm. 실제 전투 중 검수는 사용자 테스트 대기.
 
-2026-12-26 [PlayerModel_Bom.prefab](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab)에 AsterMotion 공용 몸체를 봄의 52본에 맞춘 메시 5개와 전용 재질 Bom_Aster로 연결했다. 기존 얼굴·한복·지팡이를 유지했다. 얼굴과 목 · 지팡이 대기 자세
+2026-12-26 [PlayerModel_Bom.prefab](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab)에 AsterMotion 공용 몸체를 봄의 52본에 맞춘 메시 5개와 전용 재질 Bom_Aster로 연결했다. 기존 얼굴·한복·지팡이를 유지했다. 얼굴과 목 · 지팡이 대기 자세
 
 재생성은 [AsterFit](../../ArtSource/StarMage/02_blender/BodyLayer/AsterFit)의 measure.cs.txt를 Unity 편집 모드에서 실행하고 저장소 루트에서 NumPy와 SciPy로 fit.py를 실행한 다음 apply.cs.txt를 Unity에서 실행한다. 마지막 단계는 봄의 메시·재질·프리팹을 덮어쓴다. 재임포트 후 플레이용 프리팹의 의상 전환, 팔꿈치 보정과 얼굴 밉맵 1단계를 확인했다. 실제 전투 중 파지와 치마 물리는 사용자 테스트 대기.
 
@@ -132,10 +140,10 @@ Shoulder 이후의 저고리 정점에서 시작해 깃과 어깨 안쪽 위치�
 
 [Adult 몸체와 어깨, 팔 피부색 보정](adult-body-layers.md) · [봄의 착의와 의상 숨김 사진](evidence/adult-body-layers.html#Bom)
 
-**2026-12-21 사용자 지정으로 [PlayerModel_Bom.prefab](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab)을 StarMage 제작 정본으로 확정했다.** 이후 작업은 Bom 프리팹과 수정할 의존 에셋을 복사해 시작한다. 기존 캐릭터와 별도로 등록했다.
+**2026-12-21 사용자 지정으로 [PlayerModel_Bom.prefab](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab)을 StarMage 제작 정본으로 확정했다.** 이후 작업은 Bom 프리팹과 수정할 의존 에셋을 복사해 시작한다. 기존 캐릭터와 별도로 등록했다.
 
 - 현재 외형 · Unity 대기·공격 전후 비교 · [Finish SHA-256 목록](star-mage-finish.sha256)
-- 프리팹 GUID `1299062d26e97ef49aa912e0ba4d1413`, SHA-256 `9DA08BB6B7FBEBD10D9E103A503E7CBAA5DBE2C8FEAB18A81F0A1D58F41FE418`.
+- 이전 제작본 GUID `1299062d26e97ef49aa912e0ba4d1413`, SHA-256 `9DA08BB6B7FBEBD10D9E103A503E7CBAA5DBE2C8FEAB18A81F0A1D58F41FE418`.
 - 해시 목록은 저장소 기준 상대 경로로 프리팹을 포함한 StarMage 에셋 41개, 각 메타 파일 41개, Blender 원본 2개를 기록한다. 아트 파일은 Git 제외 대상이다. Blender 원본은 몸체·리깅 기준이며 최종 착용 메시, 재질, Magica Cloth와 지팡이 연결은 Unity 프리팹을 기준으로 삼는다.
 - **사용자 테스트 대기**. 최종 다리 면 제거 후에는 Unity 정지 자세만 재확인했다. 연속 공격, 치맛단이 높이 들리는 낮은 시점에서의 빈틈, 실제 TPS 조명과 방어 시 손가락 밀착은 추가 확인이 필요하다.
 
@@ -148,12 +156,12 @@ Shoulder 이후의 저고리 정점에서 시작해 깃과 어깨 안쪽 위치�
 
 ## 이전 제작 정본 Shoulder
 
-2026-12-21에 먼저 확정한 [StarMage_Shoulder.prefab](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab)은 이전 버전 대조용으로 보존했다. Shoulder 외형 · [Shoulder SHA-256 목록](star-mage-shoulder.sha256)
+2026-12-21에 먼저 확정한 `StarMage_Shoulder.prefab`은 이전 버전 대조용으로 보존했다. Shoulder 외형 · [Shoulder SHA-256 목록](star-mage-shoulder.sha256)
 
 - 프리팹 GUID `19f525c3c00042e096cb1430151a3e91`, SHA-256 `E17DBC68AE7BF2E5D5DF4CA4EDC6185E2F55957BDA3A332DC4FA0F8B7ACEE4D8`.
 - Shoulder 저고리, Modern 치마·노리개·손목, Tailored 의상 재질, Hanbok 직조 맵, Toon 재질, Silk 모델·연꽃 지팡이, Fine 텍스처를 함께 보존한다. 해시 목록은 저장소 기준 상대 경로로 StarMage 폴더의 참조 에셋 39개와 각각의 메타 파일, Blender 원본 2개를 기록한다. 아트 파일은 Git 제외 대상이다.
 
-**[어깨·소매 보정 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Bom/PlayerModel_Bom.prefab) · Blender 상체 비교**. 개량 한복 사본의 어깨 봉제선 옆을 완만하게 연결하고 어깨 끝을 낮췄다. 양쪽 소매의 팔꿈치 아래 부피를 줄였다. 기본 자세에서 저고리 정점 최대 이동 15.9mm, 삼각형 반전 0. 인덱스와 본 가중치가 일치하고 프리팹은 이름과 저고리 메시 참조만 달라졌다. 치마·손목 재질·실제 플레이어는 유지했다.
+**[어깨·소매 보정 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab) · Blender 상체 비교**. 개량 한복 사본의 어깨 봉제선 옆을 완만하게 연결하고 어깨 끝을 낮췄다. 양쪽 소매의 팔꿈치 아래 부피를 줄였다. 기본 자세에서 저고리 정점 최대 이동 15.9mm, 삼각형 반전 0. 인덱스와 본 가중치가 일치하고 프리팹은 이름과 저고리 메시 참조만 달라졌다. 치마·손목 재질·실제 플레이어는 유지했다.
 
 ## 이전 개량 한복
 

@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+2026-12-31 목과 어깨 피부색 · [수정 전](evidence/yawol/skin-before.png) · [수정 후](evidence/yawol/skin-after.png) · **사용자 테스트 대기**
+
+- 출전용과 편집용이 공유하는 [YW_Body.mat](../../Assets/08.Models/Characters/Runtime/Player/Yawol/Materials/YW_Body.mat)의 `_SourceTone`을 목 연결부의 정점색에서 쇄골과 어깨 텍스처의 중간색으로 바꿨다. [재조립 스크립트](../../ArtSource/Danya/Yawol/06_unity/assemble.csx)에도 같은 sRGB 값 `Color32(248, 229, 212, 255)`를 적용했다. 두 파일 모두 Git 추적 밖에 있다. 얼굴 재질과 공용 셰이더, 메시, 텍스처는 유지했다.
+- 강 유역 격리 플레이에서 야월을 해금해 교대하고 5.5m 이동한 뒤 대기 한 프레임에서 몸 재질의 기준색만 바꿔 촬영했다. 화면 왼쪽 어깨의 RGB 중앙값은 (213, 192, 192)에서 (219, 180, 175)로 바뀌었다. 목은 (234, 195, 189)로 같았다. 두 표본은 864×576 화면의 좌상단 기준 (185, 346), (382, 273) 주변 11×11픽셀이다.
+- 얼굴과 거리장 밉맵은 각각 1단계였다. 근접 카메라 EditMode 검사는 10개 중 9개 통과했고 은설의 `arrowhead`에서 1개 실패했다. 야월만 같은 방식으로 검사해 렌더러 14개 모두 숨김과 복원을 확인했다. 플레이 오류 0건, 양손도끼의 Weapon 루트 경고 4건과 그래픽 링 버퍼 경고 1건이 있었다.
+
 2026-12-29 [양쪽 흰 깃 수정과 나머지 8명 검수](../reviews/TripoShoulderFit.html) · [상의 재생성](../../ArtSource/BodyLayers/ShoulderPass/README.md) · **사용자 테스트 대기**
 
 - 출전 상의와 Cloth_Sleeves가 같은 `CollarFit_Yawol_Top.asset`을 쓴다. 기존 상의에서 어깨의 깃과 몸판 간격, 깃의 노멀과 UV만 조정했다. 재질은 최신 출전본의 `Dress_YW_Top_13_0`을 유지했다.

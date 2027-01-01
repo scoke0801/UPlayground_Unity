@@ -200,7 +200,7 @@ Unity에서 [P09 원본](../../Assets/ExternalAssets/Character/P09_Modular_Human
 
 ## 2차 눈·코·입 및 인게임 비교
 
-[RiverBasin4km 인게임 18장](evidence/p09-silk/game/index.html) · [2차 프로파일](../../Assets/10.Datas/Actor/P09Silk/P09_Silk_Face_ToonLook.asset) · [코끝 수정 포함 전달 ZIP](../../ArtSource/P09Silk-Face-Final.zip)
+[RiverBasin4km 인게임 18장](evidence/p09-silk/game/index.html) · [2차 프로파일](../../Assets/10.Datas/Actor/P09Silk/P09_Silk_Face_ToonLook.asset) · [코끝 수정 포함 전달 ZIP](../../ArtSource/P09Silk/Archive/P09Silk-Face-Final.zip)
 
 1차 헤어 18종을 공유하고 피부 6종과 홍채 5색을 교체한다. 원본 프리팹 및 1차 프로파일은 유지했다. [ImageGen 입력](../../ArtSource/P09Silk/Face/prompt.txt) · [합성 및 영역 검사](../../ArtSource/P09Silk/Face/face.ps1) · [추가 재질과 메타](../../Assets/04.Images/Character/P09Silk/Face/) · [촬영 코드](../../ArtSource/P09Silk/Face/game.csx)
 
@@ -220,7 +220,7 @@ Unity ValidateBindings 및 주 텍스처 연결 29개 통과. 합성 중 발견�
 
 - 남녀 기본·밝은색·어두운색의 얼굴과 바디 6장. 4096px 원본과 최대 2048px 임포트 설정 유지. 눈 주위와 볼·입술의 색 차이를 키우고 몸에는 기존 명암에 복숭앗빛 색감을 섞었다. 바디 전체 재생성은 ImageGen에서 차단되어 얼굴 부분과 별도 피부 샘플로 나누었다.
 - 공용과 10번 헤어 각 9색, 1024px. 갈색 기준으로 그린 결·광택의 차이를 원본 색에 이식했다. 메시·눈·수염·의상·노멀·셰이더는 기존 자산을 사용한다.
-- [텍스처·재질과 메타](../../Assets/04.Images/Character/P09Silk/) · [ImageGen 원본과 프롬프트](../../ArtSource/P09Silk/prompt.txt) · [색상 변환](../../ArtSource/P09Silk/bake.ps1) · [로컬 전달본](../../ArtSource/P09Silk.zip). 아트와 데이터는 Git 제외 경로에 있어 별도 보관한다. ZIP은 구매본이 있는 같은 프로젝트용이다.
+- [텍스처·재질과 메타](../../Assets/04.Images/Character/P09Silk/) · [ImageGen 원본과 프롬프트](../../ArtSource/P09Silk/prompt.txt) · [색상 변환](../../ArtSource/P09Silk/bake.ps1) · [로컬 전달본](../../ArtSource/P09Silk/Archive/P09Silk.zip). 아트와 데이터는 Git 제외 경로에 있어 별도 보관한다. ZIP은 구매본이 있는 같은 프로젝트용이다.
 
 ## 검사
 

@@ -64,7 +64,7 @@
 
 2026-12-26 사용자 지정으로 [Seolhwa_Greatsword.prefab](../../Assets/08.Models/Characters/Production/Player/Seolhwa/Greatsword/Seolhwa_Greatsword.prefab)을 설화의 정본으로 확정했다. 이후 작업은 이 프리팹을 기준으로 한다. 허리띠 보정, Humanoid 리깅, 대검 양손 파지와 손가락 자세, 도포 밑단·허리끈 끝·땋은 머리와 리본의 Magica Cloth 2 설정을 포함한다.
 
-- [PlayerModel_Seolhwa.prefab](../../Assets/08.Models/Characters/Runtime/Player/Seolhwa/PlayerModel_Seolhwa.prefab)은 외형 승인본이자 장착본의 부모다.
+- [PlayerModel_Seolhwa.prefab](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Seolhwa.prefab)은 출전 정본이다. 대검 검수본은 독립 프리팹이며 스윙 검수본이 이를 상속한다.
 - [Seolhwa_SwingPreview.prefab](../../Assets/08.Models/Characters/Production/Player/Seolhwa/Greatsword/Seolhwa_SwingPreview.prefab)은 정본을 상속해 일반 공격 1·3과 강공격 1·2를 반복하는 확인용이다.
 - 격리 Play에서 위 동작을 확인했다. 127개 표본에서 세 물리 설정이 모두 실행됐다. 이 127개 표본은 격리 프리팹 측정값이다.
 - 2026-12-27 [웹 무기 전투 이식](weapon-web-port.md)에서 [본편 출전 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Seolhwa.prefab)을 위 정본의 변형으로 등록했다. 모델 주소는 Player/Model/Seolhwa이고 캐릭터 ID는 22다. 릴리의 성장 설정을 기반으로 독립 데이터를 만들었다.

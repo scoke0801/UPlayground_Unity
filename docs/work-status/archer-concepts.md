@@ -1,12 +1,21 @@
 # 은설(Eunseol) · 은백발·적안 궁수
 
-[동료 등록과 출전 검증](party-seven.md) · ID 21 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab)
+[동료 등록과 출전 검증](party-seven.md) · ID 21 · [출전 정본](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab)
 
 ## 현재 상태
 
+**2026-12-31 은설 출전 의상 자수·앞섶 사용자 승인**　[승인본 소매와 옷깃](../../ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/AfterDetail.png)
+
+출전 주소 `Player/Model/Eunseol`은 [플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab)을 가리킨다. 현재 이 프리팹은 [OutfitFit 의상](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Refine/Eunseol_OutfitFit_outfit.asset)과 [NeckFit 얼굴](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Refine/Eunseol_NeckFit_face.asset)을 직접 참조한다. 아래의 Drape·Orbit08 기록은 당시 제작 단계다. 이번에는 소매 둘레 UV와 접선만 다시 만들고 소매·치마·깃·상의의 lilToon 재질 4개에 색상 맵 4장, 노멀 맵 4장, 광택 맵 3장을 연결했다. 이전 재질과 메시 사본은 [Source](../../ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/Source/)에 있다. 프리팹, 신체, 장비, 본과 가중치는 그대로다.
+
+- [의상 원화](../../ArtSource/ArcherConcepts/Modular/00_reference/outfit.png)에서 학 두 자세와 물결을 투명한 [자수 도안](../../ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/Embroidery.png)으로 분리해 새로 그렸다. 재생성은 저장소 루트에서 `dotnet run --project ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/Silk.csproj --configuration Release --artifacts-path output/EunseolSilk/dotnet`을 실행한 뒤 Unity 편집 모드에서 [임포트](../../ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/Import.csx) → [적용](../../ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/Apply.csx) → [검사](../../ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/Verify.csx) → [촬영](../../ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/Capture.csx) 순으로 진행한다. OutfitRepair 재조립 뒤에도 적용과 검사를 다시 한다. 모델과 제작 자료는 로컬 Git 제외 경로다.
+- 앞섶의 둥근 흰 부분과 깃 안의 짙은 사선을 없앴다. 흰색은 겹깃에만 남기고 몸판과 깃에는 기존 구름무늬의 간격을 복원했다. 필드 사선 근접에서는 허리띠 바로 위에 깃 끝이 일부 가려진다. 승인 후 비교 페이지와 촬영본 10장을 정리하고 복구용 사본 5개는 기존 경로에서 NTFS로 압축했다.
+- 저장본에서 `node ArtSource/ArcherConcepts/Modular/02_blender/Embroidery/Compare.cjs --renderers`로 메시 필터와 렌더러 34개를 대조하고 14,680정점 중 소매 4,508정점의 UV와 접선 외에 변경이 없음을 확인했다. 전체 프리팹 비교는 별도 활 장비 작업의 NockPin과 BowEquipmentPose 변경으로 불일치한다. 예전 OutfitRepair 검사도 Face18 재질 교체를 허용하지 않는다. 편집기에서 대기·달리기·활 공격·회피·방어 각 세 시점의 착탈 전후 피부 정점이 일치했다.
+- 강 유역 격리 Play에서 해금 후 교대하고 이동·활 입력 후 대기 복귀를 확인했다. 카메라 가림 EditMode 9/10 통과. 의상은 숨김·복원이 됐지만 별도 화살촉 `arrowhead`는 숨김에 실패했다. 무게 프로필 누락으로 표준 배율을 썼다는 경고가 한 번 있었다. 기본 거리에서는 작은 자수의 세부가 흐려진다.
+
 **2026-12-29 은설 얼굴·눈·입술 Orbit08 사용자 승인 · 출전 프리팹 반영 완료**　[입술 전후](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit08/Lips.png) · [Unity 촬영](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit08/Unity.png) · [얼굴 편집 정본](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit08/Eunseol_Lip.blend) · [검수와 재생성](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit08/review.json)
 
-후속 얼굴·눈 작업은 `Orbit08/Eunseol_Lip.blend`의 사본에서 시작한다. 은설의 출전 주소 `Player/Model/Eunseol`은 [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab)를 가리킨다. [모델 원본](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab)과 Variant 모두 같은 [Orbit08 얼굴 메시](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/Eunseol_Portrait_face.asset)를 사용한다.
+후속 얼굴·눈 작업은 `Orbit08/Eunseol_Lip.blend`의 사본에서 시작한다. 은설의 출전 주소 `Player/Model/Eunseol`은 [출전 정본](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab)를 가리킨다. 정본은 [Orbit08 얼굴 메시](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/Eunseol_Portrait_face.asset)를 사용한다.
 
 Orbit07 승인본을 복제해 입꼬리와 아랫입술 밑에 생기던 회색 얼룩을 줄였다. 좌우 조명에서 얼룩이 사라졌으며 입술 무조명·와이어 촬영본은 전후 픽셀이 일치했다. 입 주변 노멀과 이에 맞물린 접선·UV2의 z값만 갱신했다. 재임포트 후 실제 Variant의 좌우 조명과 머리 회전, 대기·활 자세를 편집기에서 확인했다. 아래에서 확대하면 기존 입꼬리 틈이 보인다. 발음과 필드 플레이는 검증하지 않았다. 승인 후 360° 비교 HTML을 정리했다. 이전 승인본 Orbit07은 입술 보정 재생성에 필요하다.
 
@@ -28,7 +37,7 @@ Unity는 [얼굴 메시](../../Assets/08.Models/Characters/Runtime/Player/Eunseo
 
 RiverBasin4km 격리 세션에서 은설을 해금하고 교대해 이동·활 공격 입력 후 대기 복귀와 헤어 물리 활성 상태를 확인했다. 물리 없는 13개 자세에서 몸통과 매듭 교차는 없었다. 일부 동작의 소매 쪽 겹침과 실제 흔들림은 사용자 확인이 남았다.
 
-**2026-12-28 은설 얼굴·홍채 승인 이력**　[이전 편집본](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit06/Eunseol_Ruby.blend) · [Unity 모델 원본](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab) · [원화와 Unity 적용 전후](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit06/Iris.webp) · [정본 해시와 검수 기록](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit06/review.json)
+**2026-12-28 은설 얼굴·홍채 승인 이력**　[이전 편집본](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit06/Eunseol_Ruby.blend) · [Unity 모델 원본](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab) · [원화와 Unity 적용 전후](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit06/Iris.webp) · [정본 해시와 검수 기록](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit06/review.json)
 
 Orbit06에서 홍채까지 승인받았다. [은설 원화](../../ArtSource/ArcherConcepts/00_reference/EunseolTurnaround/Source.png)에 맞춘 눈 크기와 측면 깊이, 귀 앞과 볼, 하관 조형을 포함한다. [홍채 맵](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/Eunseol_Ruby.png)은 두 눈이 공유한다. [눈 재질](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/Eunseol_Portrait_Eye.mat)에서 `_IRIS_MAP`을 켜고 각막 반사는 [셰이더](../../Assets/06.Shaders/CharacterPorcelain.hlsl)에서 처리한다. Blender에 내장한 [얼굴과 목 텍스처](../../ArtSource/ArcherConcepts/Modular/02_blender/Orbit04/Textures/)의 원본 경로는 유지한다. Unity의 피부·의상·헤어 재질과 별도 승인된 몸체·리그 정본은 그대로다.
 
@@ -62,7 +71,7 @@ Unity에서는 `Head/EyeSpace` 아래 두 안구가 회전한다. 안쪽 눈꺼�
 
 [원화와 수정 전후 비교](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/index.html) · [정면](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Front.png) · [사선](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Angle.png) · [필드 근접](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/FieldAngle.png) · [게임 시점](../../ArtSource/ArcherConcepts/Modular/04_review/Portrait/Game.png)
 
-[은백발·적안 원화](../../ArtSource/ArcherConcepts/00_reference/r001/colors/silver.png)에 맞춰 눈꺼풀과 눈꼬리, 안구, 볼에서 턱까지의 곡선, 콧날, 목선과 앞머리를 다듬었다. [플레이용 모델](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab)에 `Eunseol_Portrait_*` 메시 6개와 재질 6개를 연결했다. [셰이더](../../Assets/06.Shaders/CharacterPorcelain.shader)는 [부위별 채색](../../Assets/06.Shaders/CharacterPorcelain.hlsl)에서 홍채와 입술의 반사광, 코와 턱의 그림자, 은발의 결을 처리한다. 원래 FBX와 플레이용 Variant, 본 133개와 프리팹 내부 식별자 413개를 유지했다. 착의 상태에서 그리는 삼각형은 145,424개에서 154,922개로 늘었다. 이 중 턱 윤곽 2,336개는 피부 정점을 함께 쓴다. [프리팹 변경분](../../ArtSource/ArcherConcepts/Modular/02_blender/Portrait/Eunseol_Portrait.patch)은 Git 추적 밖인 모델에서 이번에 바뀐 참조와 위치, 경계만 담는다. 수정 전 프리팹과 같은 바이트로 복원되는지 메모리에서 검산했다.
+[은백발·적안 원화](../../ArtSource/ArcherConcepts/00_reference/r001/colors/silver.png)에 맞춰 눈꺼풀과 눈꼬리, 안구, 볼에서 턱까지의 곡선, 콧날, 목선과 앞머리를 다듬었다. [플레이용 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab)에 `Eunseol_Portrait_*` 메시 6개와 재질 6개를 연결했다. [셰이더](../../Assets/06.Shaders/CharacterPorcelain.shader)는 [부위별 채색](../../Assets/06.Shaders/CharacterPorcelain.hlsl)에서 홍채와 입술의 반사광, 코와 턱의 그림자, 은발의 결을 처리한다. 원래 FBX와 플레이용 Variant, 본 133개와 프리팹 내부 식별자 413개를 유지했다. 착의 상태에서 그리는 삼각형은 145,424개에서 154,922개로 늘었다. 이 중 턱 윤곽 2,336개는 피부 정점을 함께 쓴다. [프리팹 변경분](../../ArtSource/ArcherConcepts/Modular/02_blender/Portrait/Eunseol_Portrait.patch)은 Git 추적 밖인 모델에서 이번에 바뀐 참조와 위치, 경계만 담는다. 수정 전 프리팹과 같은 바이트로 복원되는지 메모리에서 검산했다.
 
 [Blender 편집본](../../ArtSource/ArcherConcepts/Modular/02_blender/Portrait/Eunseol_Portrait.blend)을 다시 열어 머리 회전과 형상을 검사했다. Unity 재임포트 후 제작 좌표와의 최대 차이는 0.00037mm였다. 스킨 가중치, 양쪽 눈 연결과 얼굴 텍스처 `T1`의 밉 레벨 1개를 확인했고 셰이더 메시지는 0건이었다.
 
@@ -118,7 +127,7 @@ Unity에서는 `Head/EyeSpace` 아래 두 안구가 회전한다. 안쪽 눈꺼�
 
 **6단계 활 모션 정본은 사용자가 지정한 Humanoid r02다.** Blender 리그와 Unity `Revision02` 프리팹을 함께 기준으로 삼는다. 기존 캐릭터와 별도로 등록했다.
 
-[관절·파지·발사축·실제 TPS 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html) · [전달 ZIP](../../ArtSource/ArcherConcepts/Modular/SilverArcher_Humanoid_r02.zip) · [작업 리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend) · [FBX·Avatar](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/SilverArcher.fbx) · [독립 검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/PlayerModel_Eunseol.prefab)
+[관절·파지·발사축·실제 TPS 검수](../../ArtSource/ArcherConcepts/Modular/04_review/humanoid02/index.html) · [전달 ZIP](../../ArtSource/ArcherConcepts/Modular/SilverArcher_Humanoid_r02.zip) · [작업 리그](../../ArtSource/ArcherConcepts/Modular/02_blender/SilverArcher_Humanoid_r02.blend) · [FBX·Avatar](../../Assets/08.Models/Characters/Runtime/Player/Eunseol/Model/SilverArcher.fbx) · [독립 검수 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab)
 
 후속 리깅·물리·활 작업은 아래 SHA-256과 대조한 뒤 Humanoid r02의 사본에서 시작한다. Blender 정지 외형 비교에는 별도 정본인 `SilverArcher_Retopo_r02.blend`를 사용한다. 기존 생성기는 정본 경로에 저장하므로 재실행 전에 출력 경로를 분리한다.
 

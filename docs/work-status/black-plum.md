@@ -2,6 +2,30 @@
 
 ## 현재 상태
 
+2026-12-31 · [묵화 얼굴·신체 통합본](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab) · [정면·사선·전신](evidence/mukhwa-merged-31.png) · [강 유역 이동 후](evidence/mukhwa-merged-play-31.png) · 사용자 테스트 대기
+
+묵화는 `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab` 하나에서 편집한다. 기존 GUID `dd73ccb6e339466588a4e2f3ea2fdc7f`와 주소 `Player/Model/Mukhwa`를 유지했다. 얼굴은 모델 폴더의 [face_r02](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/Meshes/face_r02.asset)와 [Sway_Face](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/Materials/Sway_Face.mat)를 쓴다. 눈이 포함돼 있어 별도 안구 두 개는 제거했다. 몸체는 [Mukhwa_Contour_Body25](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/Refine/Mukhwa_Contour_Body25.asset)와 기존 공용 골격, 옷, 물리, 카타나 구성을 유지한다.
+
+얼굴을 합친 출전 프리팹과 메타는 공통 정본 폴더에 두고 `Runtime/Player/Mukhwa/`에는 부품만 둔다. 이전 체형을 쓰는 [Under25 의상 검수본](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Under25/Mukhwa_Under25.prefab)은 부모 연결을 풀고 겉옷 표시 전환을 확인했다. [통합 전 원본과 메타](../../ArtSource/BlackPlum/Mukhwa_PreMerge_20261231.zip)는 Unity 밖에 보관한다. Sway25 재조립과 분리 안구 생성 도구는 출전 프리팹에 쓰지 않는다.
+
+경로 이동 후 파일 해시와 GUID가 일치했다. Unity에서 출전 모델 23개를 모두 열었고 묵화 프리팹은 1개, 누락 스크립트는 0개였다. 묵화 손발·카타나 판정, 타격 접점·발사음, 방어 이동, 공용 무기 궤적 검사 4건이 통과했다. 전체 이동 워프 검사에서는 금휘의 프로필 오류가 보고됐다.
+
+이동 전 통합본에서 얼굴 본 67개와 표정 키 28개의 중간·최대 변형 및 복귀를 확인했다. 카메라 근접 시 묵화의 렌더러 44개가 모두 숨고 복원됐다. 당시 EditMode 검사 17건 중 은설 화살촉과 청운 주무기에서 2건이 실패했다. 격리 Play에서 실제 메시와 재질을 확인하고 4.4m 이동 후 대기로 복귀했다. 오류는 없었고 그래픽 링 버퍼 경고가 한 번 발생했다.
+
+## 통합 전 얼굴과 신체 작업 기록
+
+2026-12-31 · [귀 밑과 턱 옆 피부톤 재수정 전후](evidence/mukhwa-jaw-31.jpg) · 사용자 테스트 대기
+
+묵화 얼굴에서 귀 밑에 칠해진 어두운 색이 피부와 목의 그림자 계산에 다시 섞이지 않도록 보정하고 턱 아래에는 부드러운 그늘을 남겼다. 눈매와 안구는 변경하지 않았다. Unity 출전 프리팹의 좌우 사선·측면에서 확인했다. 아래 강 유역 사진은 이번 피부톤 재수정 전 촬영본이다.
+
+2026-12-31 · [기본 대기 자세 전후](evidence/idle-neck-31.jpg) · [얼굴 음영 전후](evidence/mukhwa-face-31.jpg) · 사용자 테스트 대기
+
+출전 프리팹의 맨손 대기 [Mukhwa_Idle](../../Assets/07.Animations/Player/Tripo/Mukhwa_Idle.anim)에서 목을 세우고 머리 회전 세 축을 보정했다. 6.4초 동안 60Hz로 비교한 385개 표본에서 양쪽 위팔 관절 중점보다 머리 본이 앞에 있는 거리는 평균 30.4mm에서 13.5mm로 줄었다. 머리 방향 차이는 최대 0.010° 이내였다. 공용 골격과 전투 대기는 유지했다.
+
+[출전 얼굴 재질](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/Refine/Mukhwa_Face18.mat)에서 눈 아래 앞머리 그림자를 감쇠하고 귀 밑과 턱 옆에 칠해진 그늘을 완화했다. 기존 얼굴 채색과 모발이 한 메시를 쓰며 안구는 별도 오브젝트다. 강 유역 격리 Play에서 이동 4.1m 후 기본 대기 복귀와 정면·양쪽 사선·측면을 확인했다.
+
+### 이전 목 접합 보정
+
 2026-12-30 [목과 머리카락의 색 경계 수정 전후](../reviews/MukhwaNeck.html) · 사용자 테스트 대기
 
 현재 [출전 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab)은 [공용 골격](../../ArtSource/TripoRefine/CommonRig/README.md)을 쓰는 독립 프리팹이다. 제작용 모델 프리팹을 상속하던 기록은 이전 단계다. 턱 아래 그늘 강도를 0.7에서 0.23으로 내리고, ChestMotion_Body25의 목 주변 1,412개 정점에서 UV3의 피부 혼합과 그늘만 조정했다. 얼굴과 긴 모발이 나뉘는 기준 높이 1,385.4mm에서 정점 채색과 빛의 계산을 맞췄다. 혼합 폭은 양쪽 각각 48mm다.
@@ -22,7 +46,7 @@ Unity 재임포트 후 정면·양쪽 사선·측면·후면과 카타나 대기
 
 재생성은 [묵화 의상 작업 폴더](../../ArtSource/BlackPlum/AsterFit/Outfit/)에서 보존한 원본 기준 자세 5개를 사용한다. 저장소 루트에서 NumPy와 SciPy로 fit.py를 실행한 뒤 Unity 편집 모드에서 install.csx, preview.csx 순으로 실행하고 Blender 백그라운드에서 contact.py로 확인한다. install.csx는 플레이어 변형과 전용 메시 5개를 갱신한다. 몸체나 골격이 변경되면 기준 자세부터 다시 추출한다. 이전 착의 손 생성기를 최종 단계로 실행하지 않는다.
 
-**저고리 어깨선** · [공용 대기와 전용 대기 전후](evidence/mukhwa-shoulders.html) · [격리 플레이 정면](evidence/mukhwa-shoulders-play.png). [런타임 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/PlayerModel_Mukhwa.prefab)의 저고리에서 양쪽 위팔 슬롯만 소매 전용 본으로 연결했다. [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Humanoid/Build.cs.txt)는 어깨 아래에 원래 스킨의 회전 중심을 보존하고, [JointPoseCorrective](../../Assets/02.Scripts/GameActor/Animation/JointPoseCorrective.cs)는 무기 파지가 끝난 뒤 그리기 직전에 소매를 그 위치에서 팔꿈치 쪽으로 돌린다. 편집 모드에서 클립을 직접 샘플링할 때는 저고리의 `RefreshPose()`를 호출한 다음 메시를 베이크한다. 머리, 의상 메시와 가중치, 구동 골격과 손·무기 소켓은 유지했다. 이 보정은 저고리에만 적용된다.
+**저고리 어깨선** · [공용 대기와 전용 대기 전후](evidence/mukhwa-shoulders.html) · [격리 플레이 정면](evidence/mukhwa-shoulders-play.png). 통합 전 Sway25 모델의 저고리에서 양쪽 위팔 슬롯만 소매 전용 본으로 연결했다. [조립 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Humanoid/Build.cs.txt)는 어깨 아래에 원래 스킨의 회전 중심을 보존하고, [JointPoseCorrective](../../Assets/02.Scripts/GameActor/Animation/JointPoseCorrective.cs)는 무기 파지가 끝난 뒤 그리기 직전에 소매를 그 위치에서 팔꿈치 쪽으로 돌린다. 편집 모드에서 클립을 직접 샘플링할 때는 저고리의 `RefreshPose()`를 호출한 다음 메시를 베이크한다. 머리, 의상 메시와 가중치, 구동 골격과 손·무기 소켓은 유지했다. 이 보정은 저고리에만 적용된다.
 
 실제 플레이어 프리팹의 정면 평행 투영에서 공용 대기 0.5초의 머리 폭은 23.4cm, 양쪽 위팔 관절 평균 높이의 저고리 폭은 22.3→29.7cm였다. 묵화 전용 대기에서는 22.7→29.0cm였다. 조명과 클립 시각을 맞추고 물리를 끈 프리뷰다. RiverBasin4km 격리 Play에서는 물리 6종이 활성화된 상태로 대화 21, 대기 738, 이동 39, 공격 51, 가드 16프레임을 기록했다. 양쪽 어깨 기준점과 보조 본의 위치 차이는 기록 정밀도에서 0mm였다. 전체 동작의 의상 관통과 최종 외형은 사용자 테스트 대기다.
 
@@ -78,19 +102,19 @@ Unity 편집 모드에서 실제 변형 프리팹의 19클립 × 48자세를 Bak
 
 **제작 스킬 반영** · [맨몸 → 속옷 → 의상 순서와 부위별 겹 구성](../../.claude/skills/uplayground-character-production/references/production.md#의상-구조와-겹-순서)을 저장소와 Codex 설치본에 반영했다. 묵화 검수본의 의상은 한 겹이다. 중간 겹 교체와 여러 옷이 겹치는 부위의 가림 검사는 다층 착장 제작 시 적용한다.
 
-**속옷 시범 적용 · 사용자 테스트 대기** · [Unity 착용 비교와 시안](evidence/mukhwa-under25.html) · [검수용 변형 프리팹](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Under25/Mukhwa_Under25.prefab) · [Blender 사본](../../ArtSource/BlackPlum/Under25/Mukhwa_Under25.blend). Sway25 정본과 실제 플레이어는 유지했다. 검수본에서 `outfit` 렌더러를 끄면 속옷이 보인다. `InnerTop`과 `InnerShorts`도 끄면 기존 Body25가 남는다. 겉옷을 켜면 속옷을 그리지 않는다. Blender에서는 겉옷을 숨긴 상태로 열리며 속옷은 개별 눈 아이콘으로 전환한다.
+**속옷 시범 적용 · 사용자 테스트 대기** · [Unity 착용 비교와 시안](evidence/mukhwa-under25.html) · [의상 검수 프리팹](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Under25/Mukhwa_Under25.prefab) · [Blender 사본](../../ArtSource/BlackPlum/Under25/Mukhwa_Under25.blend). Sway25 정본과 실제 플레이어는 유지했다. 검수본에서 `outfit` 렌더러를 끄면 속옷이 보인다. `InnerTop`과 `InnerShorts`도 끄면 기존 Body25가 남는다. 겉옷을 켜면 속옷을 그리지 않는다. Blender에서는 겉옷을 숨긴 상태로 열리며 속옷은 개별 눈 아이콘으로 전환한다.
 
 [제작 자료](../../ArtSource/BlackPlum/Under25/)의 concept.png와 prompt.txt는 ImageGen 시안과 지시문이다. Tripo HD v3.5 표준 2K 단일 정면 입력, 모델 `01a29e41-5383-7b1d-b2be-be6c6c1ce6af`, 원본 source.glb. Sway25_Layers.blend에서 fit.py 실행 후 Cloth.png를 [Unity 폴더](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Under25/)에 복사한다. Apply.cs.txt와 Capture.cs.txt는 Unity MCP 편집 모드용이다. 상의 15,704삼각형과 하의 7,996삼각형을 기존 67본 배열에 연결했다. 프리팹·메시·재질·텍스처와 각 meta는 로컬 보관이다.
 
 정본 변경 전후 정적 검사, Blender 재열기와 표시 상태, Unity 렌더러 전환 검사 통과. Unity 정면·사선·후면과 팔 들기·왼쪽 무릎 굽힘 정지 자세를 확인했다. 머리카락이 겹깃과 상의 매화 일부를 가린다. Blender 렌더, 공용 모션 연속 재생, 깊은 앉기와 TPS 전투 중 관통 및 미술 인수는 미검증이다.
 
-**의상 레이어** · [플레이어 정본](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/PlayerModel_Mukhwa.prefab)의 공용 [ActorBodyLayer](../../Assets/02.Scripts/GameActor/Component/Common/ActorBodyLayer.cs)가 `outfit`을 숨길 때 기존 피부와 착의용 목(NeckMesh25), 겹깃, 매화 장식 6개를 끄고 [Body25](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Sway25/Humanoid/Body25.fbx)에서 만든 [보정 메시](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/Meshes/PlayerModel_BlackPlum25_Body25.asset)를 표시한다. [7종 비교](adult-body-layers.md)에서 피부 보정을 확인할 수 있다. BlackPlum_rig25의 Contour 25=1과 BP21_Ankle을 사용했다. 발목 아래는 구두를 유지한다. [Blender 레이어 사본](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Sway25_Layers.blend)은 outfit의 모니터·카메라 스위치로 전환한다. 반영이 늦으면 프레임을 이동한다.
+**의상 레이어** · 당시 Sway25 모델의 공용 [ActorBodyLayer](../../Assets/02.Scripts/GameActor/Component/Common/ActorBodyLayer.cs)가 `outfit`을 숨길 때 기존 피부와 착의용 목(NeckMesh25), 겹깃, 매화 장식 6개를 끄고 [Body25](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Sway25/Humanoid/Body25.fbx)에서 만든 [보정 메시](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/Meshes/PlayerModel_BlackPlum25_Body25.asset)를 표시한다. [7종 비교](adult-body-layers.md)에서 피부 보정을 확인할 수 있다. BlackPlum_rig25의 Contour 25=1과 BP21_Ankle을 사용했다. 발목 아래는 구두를 유지한다. [Blender 레이어 사본](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Sway25_Layers.blend)은 outfit의 모니터·카메라 스위치로 전환한다. 반영이 늦으면 프레임을 이동한다.
 
 활성화한 플레이어 변형 사본에서 Renderer, GameObject, Scene 눈 아이콘의 숨김·복귀와 본 67개 연결, 정적 검사 통과. Unity 프리뷰에서 착의·숨김 정면과 후면 사선, 왼팔을 든 BakeMesh를 확인했다. 이후 겉옷 오브젝트 삭제 시에도 몸체가 표시되도록 수정했다. 원본 BlackPlum_anatomy25와 리그 편집본의 Contour 25 정점 16,766개와 NeckTint 색 값 차이 0, 내장 피부와 Body25.png 해시 일치. 기존 팔다리용 음영이 정점색을 무시해 Body25.mat에 목과 같은 CharacterSilk 피부 음영을 적용했다. 생성 프로젝트에서 누락된 MonsterIntro 소스 두 개를 임시 포함해 Actor 컴파일 통과. Unity MCP 응답 지연으로 삭제와 피부색 경계 재검증은 대기 중이다. 깊은 앉기와 TPS 전투 연속 동작은 사용자 테스트 대기. 상위 프리팹을 Build.cs.txt로 재생성하면 레이어 연결을 다시 확인한다.
 
-**현재 작업 정본 · [Sway25 Humanoid (Arin 체격)](#여성형-humanoid-기준)** · [월드와 아트 위키](../wiki/world-art.md)
+**통합 전 제작 기록 · [Sway25 Humanoid (Arin 체격)](#여성형-humanoid-기준)** · [월드와 아트 위키](../wiki/world-art.md)
 
-2026-12-20 사용자 지정으로 Arin 체격과 모션 보정에 뒷머리 하단과 바로 위 연결부 수정까지 반영한 버전을 작업 정본으로 확정했다. 후속 작업은 아래 정본에서 이어간다. 남은 이슈와 최종 미술 검수 대기 상태를 유지한다.
+2026-12-20 사용자 지정으로 Arin 체격과 모션 보정에 뒷머리 하단과 바로 위 연결부 수정까지 반영한 버전을 작업 정본으로 확정했다. 이후 공용 골격으로 이식했다. 후속 작업은 [현재 상태](#현재-상태)의 통합본에서 이어간다.
 
 [캐릭터 제작·검수 스킬](../../.claude/skills/uplayground-character-production/SKILL.md)에서 대상별 시작점과 재현 절차를 확인한다. [단계별 아트 자료](../../.claude/skills/uplayground-character-production/references/resources.md)는 원화 분리, Tripo 원본, Blender 조립과 부위별 세분화, 게임 검수를 구분한다. [Lite25](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Lite25/BlackPlum25_Lite.prefab)는 조형 비교용이다.
 
@@ -114,7 +138,7 @@ Codex가 `check.py --sources`로 초도 7종과 얼굴 r02의 입력 이미지 2
 
 Unity 편집 모드에서 이전 저장 이름 BlackPlum, Mukhwa, 숫자 14가 모두 묵화로 복원되고 이름·이명·두 초상화·의상 레이어가 연결된 것을 확인했다. 스킬 트리 검증 오류 0건. 저장 호환을 위해 기존 BlackPlum. 노드 ID 28개와 제작 원본 경로는 유지한다. 실제 저장 파일을 통한 교대·로드는 사용자 테스트 대기다.
 
-묵화(墨花)는 플레이어 `Mukhwa`(14)이며 이명은 검은 매화다. [모델 변형 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab)은 Sway25 Humanoid 정본을 상속하고 [전용 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Mukhwa.asset)를 연결한다. 주소는 `Player/Definition/Mukhwa`와 `Player/Model/Mukhwa`다. 아린의 카타나 기술과 성장 기준을 공유하며 성장 기록과 스킬 노드 ID는 분리했다. 사용자 제공 정면 원화를 ImageGen으로 편집한 [투명 초상화](../../Assets/04.Images/UI/Portrait/Player_Mukhwa_SmallIcon.png)를 파티 얼굴과 궁극기 얼굴에 연결했다. 사용자 제공 전신 원화의 정면을 ImageGen으로 편집한 [전신 스프라이트](../../Assets/04.Images/UI/Portrait/Player_Mukhwa_Full.png)(887×1774, 투명 PNG)를 파티에 연결했다. Unity에서 아린과 묵화의 전신·얼굴 참조가 각각 분리된 것을 확인했다. 게이지는 아린 자료를 임시 사용한다. 실제 UI 크기에서 얼굴 잘림과 가장자리는 사용자 검수 대기다. 기존 스폰과 새 게임 선택지는 그대로다.
+묵화(墨花)는 플레이어 `Mukhwa`(14)이며 이명은 검은 매화다. [출전 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab)은 공용 Humanoid 골격을 사용하며 [전용 정의](../../Assets/10.Datas/Party/PlayerCharacters/PlayerCharacterDefinition_Mukhwa.asset)를 연결한다. 주소는 `Player/Definition/Mukhwa`와 `Player/Model/Mukhwa`다. 아린의 카타나 기술과 성장 기준을 공유하며 성장 기록과 스킬 노드 ID는 분리했다. 사용자 제공 정면 원화를 ImageGen으로 편집한 [투명 초상화](../../Assets/04.Images/UI/Portrait/Player_Mukhwa_SmallIcon.png)를 파티 얼굴과 궁극기 얼굴에 연결했다. 사용자 제공 전신 원화의 정면을 ImageGen으로 편집한 [전신 스프라이트](../../Assets/04.Images/UI/Portrait/Player_Mukhwa_Full.png)(887×1774, 투명 PNG)를 파티에 연결했다. Unity에서 아린과 묵화의 전신·얼굴 참조가 각각 분리된 것을 확인했다. 게이지는 아린 자료를 임시 사용한다. 실제 UI 크기에서 얼굴 잘림과 가장자리는 사용자 검수 대기다. 기존 스폰과 새 게임 선택지는 그대로다.
 
 Unity 정상 컴파일 후 카탈로그와 두 주소 연결, 유효한 Humanoid, MagicaCloth 5개, 스크립트 누락 0개, 스킬 트리 검증 오류 0건을 확인했다. 격리 프리뷰 인스턴스에서 ID 14, 정본 뒷머리 17,524정점, 성장·스킬 트리 각 1개 연결을 확인했다.
 
@@ -135,7 +159,7 @@ Unity 정상 컴파일 후 카탈로그와 두 주소 연결, 유효한 Humanoid
 
 공유 Silk11에서 [정본 전용 메시](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/Meshes/Silk11_Rear.asset)와 [메타](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/Meshes/Silk11_Rear.asset.meta)를 분리했다. [재생성 스크립트](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Humanoid/rear_tips.py)가 후면 하단의 두꺼운 면을 안쪽으로 줄이고 248개 모발 다발을 추가한다. 기존 5열 40본으로 후면 하단과 새 모발의 웨이트를 보간했다. Unity에서 17,524정점(+4,960), 21,917삼각형(+4,464), 본 119개, 블렌드셰이프 6개, 서브메시 1개 확인. 정지 기준 기존 면 반전과 퇴화면 0개. 재생성 해시 일치. 앞머리, Tall과 이전 버전, 스폰 유지. 사선에서 가는 결의 계단 현상이 남아 있다. 실제 TPS에서 달리기와 급회전 후 물리 변형, 치마 관통, 깜빡임과 성능을 확인한다.
 
-[현재 정본 프리팹 · Arin 체격](../../Assets/08.Models/Characters/Runtime/Player/Mukhwa/PlayerModel_Mukhwa.prefab) · [기존 체격 사본](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Sway25/Humanoid/PlayerModel_BlackPlum25_Tall.prefab) · [Blender와 재현 절차](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Humanoid/README.md)
+[통합 전 Sway25 모델 보관본](../../ArtSource/BlackPlum/Mukhwa_PreMerge_20261231.zip) · [기존 체격 사본](../../Assets/08.Models/Characters/Production/Player/Mukhwa/Sway25/Humanoid/PlayerModel_BlackPlum25_Tall.prefab) · [Blender와 재현 절차](../../ArtSource/BlackPlum/Modular/02_blender/sway25/Humanoid/README.md)
 
 [인게임 비교 영상](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/Game.mp4) · [연속 촬영](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/Continuous.mp4) · [체격 변경 전후](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/BeforeAfter.mp4) · [비교 이미지](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/Game.jpg) · [310프레임 측정표](../../ArtSource/BlackPlum/Modular/04_review/sway25/Humanoid/InGamePairs.csv)
 

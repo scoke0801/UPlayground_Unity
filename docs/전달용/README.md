@@ -1,4 +1,18 @@
-# 전달 설계 3종과 프로젝트 연결
+# 전달 자료
+
+같은 작업의 문서와 이미지, 영상은 주제 폴더 하나에 모은다. 아래 목록에는 작업을 다시 열 때 먼저 볼 파일을 연결한다.
+
+| 주제 | 시작 파일 |
+|---|---|
+| 캐릭터 성장 | [성장 설계](character-growth/Character_Growth_Design.html) · [분기와 합류 비교](../work-status/evidence/character-growth/index.html) |
+| 무기 자원 | [화면 시안과 활 영상](weapon-resource-ui/weapon-resource-ui-preview.html) · [요청서](weapon-resource-ui/weapon-resource-ui-request.html) |
+| 전투 효과 | [적용 결과](combat-vfx-review/applied.html) · [장면별 검수](combat-vfx-review/index.html) |
+| 보스 전투 | [Unity 검수](Unity_BossTrials.md) · [웹 게임과 Unity 연결](webgame-boss-unity-guide.md) |
+| 이동 모션 | [동작 비교](player-motion-review/index.html) |
+| 캐릭터 제작 | [메시 가이드](Character_Mesh_Codex_Guide.html) · [Tripo 제작 규격](Tripo_Blender_MCP_Character_Production_Spec.html) |
+| 월드 | [도로](world_road/world_road_generation_guidelines.html) · [강 유역 마을](river-basin-settlements/) |
+
+## 환경 설계 3종과 프로젝트 연결
 
 2026-11-12 문서 분석 및 관련 소스 정적 대조 기준이다. 아래 원문은 설계 입력이며 구현 완료 증거가 아니다. 패키지 내부 도식·템플릿·통합본의 상대 경로를 보존하기 위해 원문 위치를 유지한다. 기존 시스템 설계를 자동 대체하지 않는다.
 

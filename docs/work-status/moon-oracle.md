@@ -17,7 +17,7 @@
 
 ## r50 Humanoid · 턱선, 파지, 옷자락과 접지
 
-[Blender](../../ArtSource/MoonOracle/Modular/02_blender/MoonOracle_Humanoid_r50.blend) · [Unity 모델](../../Assets/08.Models/Characters/Runtime/Player/Yeohwa/Model/Yeohwa.prefab) · [동일 프레임 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/index.html) · [턱선 확대](../../ArtSource/MoonOracle/Modular/04_review/r50/jaw.jpg) · [실제 입력 영상](../../ArtSource/MoonOracle/Modular/04_review/r50/live.mp4) · [세라와 제작 대검 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/preview.mp4)
+[Blender](../../ArtSource/MoonOracle/Modular/02_blender/MoonOracle_Humanoid_r50.blend) · [Unity 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Yeohwa.prefab) · [동일 프레임 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/index.html) · [턱선 확대](../../ArtSource/MoonOracle/Modular/04_review/r50/jaw.jpg) · [실제 입력 영상](../../ArtSource/MoonOracle/Modular/04_review/r50/live.mp4) · [세라와 제작 대검 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/preview.mp4)
 
 - 현재 6단계 후보는 r50이다. [r43 대조](../../ArtSource/MoonOracle/Modular/04_review/r50/audit.json)에서 정점·UV·커스텀 법선·텍스처 해시 일치, 70,473삼각형, 미할당 0, 최대 4본. [Unity 얼굴](../../ArtSource/MoonOracle/Modular/04_review/r50/face.json) 61,782 모서리의 UV 차이 0, 위치 최대 0.000383mm 미만, 법선 최대 0.033° 이내. Humanoid 52본, humanScale 1.015843.
 - r49의 턱 아래 가중치가 앞뒤 경계에서 끊겼다. 턱 전체에 머리 가중치를 유지하고 목 앞쪽으로 매끄럽게 이행시켰다. 가슴·목·머리의 Humanoid 회전 범위도 조정했다. [0.5초 비교](../../ArtSource/MoonOracle/Modular/04_review/r50/neckclips.csv)에서 기본 목 기울기 12.7→8.9°, 대검 대기 38.4→32.3°, 방어 35.5→28.3°. 머리카락과 옷을 숨긴 상태로 턱선, 실제 착의로 목과 옷깃을 각각 확인했다.

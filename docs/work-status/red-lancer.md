@@ -1,10 +1,10 @@
 # 단홍(Danhong) · 적발 창술사
 
-[동료 등록과 출전 검증](party-seven.md) · ID 18 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab)
+[동료 등록과 출전 검증](party-seven.md) · ID 18 · [출전 정본](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab)
 
 ## 현재 작업 정본
 
-2026-12-29 **사용자 외형 확정**. [단홍 얼굴 13차](../../ArtSource/RedLancer/Modular/02_blender/Face360/Danhong_Face360.blend)에 귀밑 경계, 피부 채색과 얼굴 SDF를 반영한 [런타임 Variant](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_Danhong.prefab)를 정본으로 한다. [제작 원본과 재생성 절차](../../ArtSource/RedLancer/Modular/02_blender/Face360/README.md) · [얼굴 원화 360°](../../ArtSource/RedLancer/00_reference/Portrait360/B.html) · [헤어 포함 원화 360°](../../ArtSource/RedLancer/00_reference/Portrait360/H.html)
+2026-12-29 **사용자 외형 확정**. [단홍 얼굴 13차](../../ArtSource/RedLancer/Modular/02_blender/Face360/Danhong_Face360.blend)에 귀밑 경계, 피부 채색과 얼굴 SDF를 반영한 [런타임 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab)를 정본으로 한다. [제작 원본과 재생성 절차](../../ArtSource/RedLancer/Modular/02_blender/Face360/README.md) · [얼굴 원화 360°](../../ArtSource/RedLancer/00_reference/Portrait360/B.html) · [헤어 포함 원화 360°](../../ArtSource/RedLancer/00_reference/Portrait360/H.html)
 
 - [귀밑 경계와 얼굴 피부 보정 전후](../../ArtSource/RedLancer/Modular/04_review/DanhongSkin.jpg). 양쪽 귀 아래에서 재질이 바뀌는 곳의 피부색과 목 음영을 맞추고 단홍 전용 가림 맵의 UV 여백을 정리했다. 광대·눈 아래·관자·코끝·귓바퀴를 2K 피부와 눈가 텍스처에 반영했다. [변경 전 원본](../../ArtSource/RedLancer/Modular/04_review/Archive/Face360/BeforeJaw/)을 보관했다.
 - 얼굴과 눈가에 [단홍 전용 16방향 SDF](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Danhong_PortraitSDF.png)를 연결했다. PlayerSkin의 RestXY 모드와 선형 R8을 쓰며 기존 고정 가림은 껐다. 저장한 플레이어 프리팹을 편집 모드에서 15° 간격 24방향, HD 헤어 착용 9방향, 광원 7방향으로 확인했다. 양눈·단독 감기 8단계와 상하좌우 시선, 자동 감기·복원을 재검사했다. 피부 변경 후 게임 내 조명과 대화 장면은 별도로 검증하지 않았다.
@@ -22,7 +22,7 @@
 
 ### 이전 HD 헤어 최초 연결
 
-2026-12-27 단홍의 [런타임 Variant](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_Danhong.prefab)에 HD 헤어를 연결했다. [Unity 교체 전후와 플레이 화면](../../ArtSource/RedLancer/Modular/04_review/HairHD/index.html) · [검사 결과](../../ArtSource/RedLancer/Modular/04_review/HairHD/checks.json). 외형과 전투 중 흔들림의 최종 판정은 사용자 테스트 대기.
+2026-12-27 단홍의 [런타임 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab)에 HD 헤어를 연결했다. [Unity 교체 전후와 플레이 화면](../../ArtSource/RedLancer/Modular/04_review/HairHD/index.html) · [검사 결과](../../ArtSource/RedLancer/Modular/04_review/HairHD/checks.json). 외형과 전투 중 흔들림의 최종 판정은 사용자 테스트 대기.
 
 - [헤어 4면도](../../ArtSource/RedLancer/Modular/00_reference/hair_hd/sheet.png)와 [생성 기록](../../ArtSource/RedLancer/Modular/01_tripo/hair_hd.json)을 기준으로 [Tripo HD 3.5 원본](../../ArtSource/RedLancer/Modular/01_tripo/hair_hd.glb)을 보관했다. [편집본](../../ArtSource/RedLancer/Modular/02_blender/Danhong_HairHD.blend)은 Palm23 사본에서 헤어를 맞춘 파일이다. 현재 얼굴과 의상은 Unity Variant를 기준으로 한다.
 - 원본 4,943,722삼각형에서 UV와 접힌 모양을 유지하며 감량하고, 겹친 면과 비다양체 모서리를 정리했다. 37,732삼각형 후보는 앞머리에서 최대 10.20mm 차이가 났다. 51,712삼각형을 선택했다. 원본을 두상에 맞춘 뒤 196,362점을 뽑아 최종 표면까지 측정한 거리는 95백분위 0.30mm, 최대 3.51mm다. 기본 자세에서 두상과 맞물리는 부분은 남아 있고, 헤어 자체·옷·몸체·귀걸이 교차는 없었다.
@@ -52,10 +52,10 @@
 
 | 용도 | 기준 파일과 적용 범위 |
 |---|---|
-| Unity 플레이어 | [PlayerModel_Danhong.prefab](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_Danhong.prefab) · [Sash22 의상](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Sash22.asset)과 [Palm23 반장갑](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Palm23.asset)을 재정의한 Variant. 공용 창 모션, 전용 창의 손·등 소켓과 조준 보정, [툰 재질 13개](../../ArtSource/RedLancer/Modular/04_review/spear23/Toon.txt)를 유지한다. |
+| Unity 플레이어 | [PlayerModel_Danhong.prefab](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab) · [Sash22 의상](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Sash22.asset)과 [Palm23 반장갑](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Palm23.asset)을 재정의한 Variant. 공용 창 모션, 전용 창의 손·등 소켓과 조준 보정, [툰 재질 13개](../../ArtSource/RedLancer/Modular/04_review/spear23/Toon.txt)를 유지한다. |
 | Blender 구동 | [RedLancer_Palm23.blend](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Palm23.blend) · [Sash22](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Sash22.blend)의 허리 천과 Palm23 장갑을 모두 포함한다. |
 | Blender 외형 | [착의 r18](../../ArtSource/RedLancer/Modular/02_blender/Adult_TPose_r18.blend)과 [기본 몸체 r08](../../ArtSource/RedLancer/Modular/02_blender/Adult_Base_TPose_r08.blend)을 각각 보존한다. |
-| Unity 부모 | [PlayerModel_RedLancer.prefab](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_RedLancer.prefab)과 [RedLancer.fbx](../../Assets/08.Models/Characters/Runtime/Player/Danhong/RedLancer.fbx)는 Sash21이다. 플레이어 검수 시 위 Variant를 사용한다. |
+| 이전 Unity 부모 | [PlayerModel_RedLancer.prefab](../../ArtSource/PlayerModels_PreConsolidation_20261231.zip)과 [RedLancer.fbx](../../Assets/08.Models/Characters/Runtime/Player/Danhong/RedLancer.fbx)는 Sash21이다. 플레이어 검수 시 위 Variant를 사용한다. |
 
 [SHA-256 목록](red-lancer-spear23.sha256)에 저장소 루트 기준 70개 파일을 기록했다. Unity 모델 폴더와 메타, Blender 5종, 적용 스크립트 3개, 검수 HTML·확인 기록 2개·영상 4개를 포함한다. `04_review/spear23/PlayerModel_RedLancer.prefab`은 현재본과 GUID가 같은 **수정 전 보관본**이다. 재생성 순서는 Player22 → Apply23 → Adopt23다.
 
@@ -75,7 +75,7 @@
 
 4. 전용 창 전장 1.960 m. [플레이어 창 11종 231표본](../../ArtSource/RedLancer/Modular/04_review/spear22/Grip.csv) 중 대기·공격에서 왼손이 창 앞쪽 축 75 mm 이내인 26표본을 [분석](../../ArtSource/RedLancer/Modular/02_blender/measure22.py)했다. 파지점 8 mm 이동 시 [관절 중심과 축 거리](../../ArtSource/RedLancer/Modular/04_review/spear22/Contact.csv) 중앙값 오른손 19.9→14.0 mm, 왼손 37.9→38.4 mm. 왼손은 악화되어 채택 보류. 손가락 표면·판정 접촉을 뜻하지 않는다.
 
-5. [미등록 플레이어 검수 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_Danhong.prefab)은 Sash21 부모의 Variant다. 생성기는 기존 상시 파지 렌더러를 숨겨 회전 원본으로 사용하고, Weapon/Spear에서 오른손·등 소스 두 개와 WeaponSocketBinding, 창 앞쪽 1.064 m 길이의 MainWeapon 상자를 연결한다. 8 mm 파지 후보는 이 사본에만 적용했다. CharacterModelData, Animancer, PlayerEquipment 등은 [저장 결과](../../ArtSource/RedLancer/Modular/04_review/spear22/Player.txt) 참조. 캐릭터 정의·ID·선택 등록 없음. KCC·IK·장비 교체·공격 판정은 실제 스폰에서 재검증한다.
+5. 당시 검수 프리팹은 Sash21의 Variant였다. 현재 출전 정본은 독립 프리팹이다. 생성기는 기존 상시 파지 렌더러를 숨겨 회전 원본으로 사용하고, Weapon/Spear에서 오른손·등 소스 두 개와 WeaponSocketBinding, 창 앞쪽 1.064 m 길이의 MainWeapon 상자를 연결한다. 8 mm 파지 후보는 이 사본에만 적용했다. CharacterModelData, Animancer, PlayerEquipment 등은 [저장 결과](../../ArtSource/RedLancer/Modular/04_review/spear22/Player.txt) 참조. 캐릭터 정의·ID·선택 등록 없음. KCC·IK·장비 교체·공격 판정은 실제 스폰에서 재검증한다.
 
 6. [편집 모드 재검사](../../ArtSource/RedLancer/Modular/04_review/spear22/Socket.txt)에서 손·등 소스 2개와 공용 Resolver, 실제 골반 본·Avatar·Animancer 연결 확인. [공격 자세](../../ArtSource/RedLancer/Modular/04_review/spear22/PlayerAttack.png)는 제약 소스 위치를 수동 적용했다. T포즈 의상 뒷면을 측정해 등 소켓을 몸쪽으로 72 mm 옮겼다. 기존 툰 13종 보존. 다른 작업의 격리 Arin 세션은 사용하지 않았다. 실제 TPS 및 실내외 광원 재검수 대기.
 
@@ -83,7 +83,7 @@
 
 8. [반장갑 구동 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Palm23.blend)은 Sash22에서 [장갑 외피](../../ArtSource/RedLancer/Modular/02_blender/palm23.py)만 손목부터 최대 2 mm 확장했다. Blender T포즈의 피부·장갑 교차 삼각형 쌍은 2,953→563. [기존 플레이어 사본](../../ArtSource/RedLancer/Modular/04_review/spear23/PlayerModel_RedLancer.prefab)과 메타 보관. Unity 동작 검수와 분리한다.
 
-9. [실시간 물리·TPS 검수와 30fps 영상 4개](../../ArtSource/RedLancer/Modular/04_review/spear23/index.html) · 공용 창 조준과 반장갑 적용 · 천 채택. **플레이어 검수 정본은 [Danhong](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_Danhong.prefab)**. 부모 PlayerModel_RedLancer.prefab과 FBX는 Sash21 유지. Variant만 [Sash22](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Sash22.asset)·[Palm23](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Palm23.asset) 메시로 재정의했다. [재로드](../../ArtSource/RedLancer/Modular/04_review/spear23/Saved.txt)에서 Avatar 유효, 스킨 11개와 누락 본 0개 확인. 1~8번은 적용 전 과정을 기록한 것이다.
+9. [실시간 물리·TPS 검수와 30fps 영상 4개](../../ArtSource/RedLancer/Modular/04_review/spear23/index.html) · 공용 창 조준과 반장갑 적용 · 천 채택. **플레이어 검수 정본은 [Danhong](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Danhong.prefab)**. 부모 PlayerModel_RedLancer.prefab과 FBX는 Sash21 유지. Variant만 [Sash22](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Sash22.asset)·[Palm23](../../Assets/08.Models/Characters/Runtime/Player/Danhong/Palm23.asset) 메시로 재정의했다. [재로드](../../ArtSource/RedLancer/Modular/04_review/spear23/Saved.txt)에서 Avatar 유효, 스킨 11개와 누락 본 0개 확인. 1~8번은 적용 전 과정을 기록한 것이다.
 
 - [셰이더](../../ArtSource/RedLancer/Modular/04_review/spear23/Toon.txt) 13개 지원, lilToon 8개·외곽선 5개 기존값 유지. [손](../../ArtSource/RedLancer/Modular/04_review/spear23/Hands.csv) 210시점 총 교차 637,970→178,142쌍. 중지 노출이 일부 남고 피부를 줄이는 시안은 총 교차가 늘어 기각했다. Arin 전용 맵을 공용 Humanoid_Player_AnimationSet으로 교체했다. 창 조준 +Z·손 소켓 회전 약 0.6도·보조 손 인식 거리 16cm를 적용했다. 기존 Arin 맵도 창 슬롯 자체는 같은 공용 세트를 참조했다.
 - 동시 실행과 [집계](../../ArtSource/RedLancer/Modular/04_review/spear23/Summary.csv)에서 원본 켬·Sash22 켬·Sash22 끔 의상 교차 9,064·4,543·4,237쌍, 장화 모두 0. 고정 위치 134시점, Sash22 켬 최악은 공격 2의 37.3%에서 453쌍. 영상 비교는 별도 재생으로 마찬가지로 기본 모델에 천만 바꾼다. 검수용 데이터는 손·천·본·판정 형상이고 실제 적 피해·관통 깊이는 미검증이다.
@@ -92,7 +92,7 @@
 
 ## Blender 작업 정본
 
-착의 제작 정본은 오른쪽 귀 위 옆머리까지 수정한 r18이다. 6단계 구동 사본(정리됨)과 [Unity 모델 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_RedLancer.prefab)을 분리했다. 기본 몸체는 r08을 유지한다. r17은 이전 착의 정본, r16은 경량 비교본, r15는 셰이프 키가 있는 조형본으로 보존한다.
+착의 제작 정본은 오른쪽 귀 위 옆머리까지 수정한 r18이다. 6단계 구동 사본(정리됨)과 [Unity 모델 프리팹](../../ArtSource/PlayerModels_PreConsolidation_20261231.zip)을 분리했다. 기본 몸체는 r08을 유지한다. r17은 이전 착의 정본, r16은 경량 비교본, r15는 셰이프 키가 있는 조형본으로 보존한다.
 
 | 용도 | 채택 시 SHA-256 |
 |---|---|
@@ -112,7 +112,7 @@ RedLancer_Sash21.blend의 장비 착용 모델과 전용 창으로 정면·사�
 
 ## 허리 천 충돌
 
-- [Sash21 구동 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Sash21.blend)과 [부모 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Danhong/PlayerModel_RedLancer.prefab)을 기준으로 작업했다. 이전 구동 사본과 [수정 전 Unity 파일](../../ArtSource/RedLancer/Modular/04_review/sash21/base/)은 보존했다. 아래 6단계 설정은 이전 버전이다.
+- [Sash21 구동 사본](../../ArtSource/RedLancer/Modular/02_blender/RedLancer_Sash21.blend)과 [부모 프리팹](../../ArtSource/PlayerModels_PreConsolidation_20261231.zip)을 기준으로 작업했다. 이전 구동 사본과 [수정 전 Unity 파일](../../ArtSource/RedLancer/Modular/04_review/sash21/base/)은 보존했다. 아래 6단계 설정은 이전 버전이다.
 - 골반에 매달린 6본 한 줄을 왼쪽 대퇴골 기준 앞·중앙·뒤 9본씩 총 27본으로 바꿨다. 허리 매듭은 골반과 대퇴골 사이에서 가중치를 보간한다. Magica Cloth의 연속된 세 줄을 면으로 연결하고 가장자리 충돌을 사용한다. 골반·양쪽 허벅지·양쪽 종아리 캡슐 5개를 연결했다. 땋은 머리 설정은 유지했다.
 - 재생성은 [Blender 스크립트](../../ArtSource/RedLancer/Modular/02_blender/sash21.py)를 이전 RedLancer_Humanoid.blend에서 실행하고 -- 뒤에 내보낼 폴더를 준다. 기존 FBX의 메타와 재질을 보존해 임포트와 빌드를 적용한다. Unity 편집 모드에서 유효한 Avatar 51본, 누락 스킨 본 0개, 천 루트 3개와 충돌체 5개를 확인했다.
 - [수정 전 공격](../../ArtSource/RedLancer/Modular/04_review/sash21/BeforeDetail.png) · [1차 수정 공격](../../ArtSource/RedLancer/Modular/04_review/sash21/AfterDetail.png) · [1차 바깥쪽](../../ArtSource/RedLancer/Modular/04_review/sash21/AfterOuter.png). 정적 촬영에서 대기·걷기·달리기·공격 1·공격 2 순으로 각 21시점을 기록하고 [교차 검사](../../ArtSource/RedLancer/Modular/02_blender/check21.py)로 천 가중치가 세 꼭짓점 모두 0.2를 초과하는 삼각형과 나머지 의상 중 천 가중치가 없는 삼각형, 장화를 비교한다. 가중치에 따라 검사 면 수가 달라지며 삼각형 쌍 수는 관통 깊이나 화면상 면적이 아니다.

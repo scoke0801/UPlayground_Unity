@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+2026-12-31 · [기본 대기 자세 전후](evidence/idle-neck-31.jpg) · 사용자 테스트 대기
+
+출전 프리팹의 맨손 대기 [Geumhwi_Idle](../../Assets/07.Animations/Player/Tripo/Geumhwi_Idle.anim)에서 목을 세우고 머리 회전 세 축을 보정했다. 6.4초 동안 60Hz로 비교한 385개 표본에서 양쪽 위팔 관절 중점보다 머리 본이 앞에 있는 거리는 평균 40.5mm에서 18.2mm로 줄었다. 머리 방향 차이는 최대 0.013° 이내였다. 공용 골격과 전투 대기는 유지했다. 강 유역 격리 Play에서 금희를 해금하고 교대해 4.4m 이동 후 기본 대기 복귀를 확인했다. 새 오류는 없었으며 무게 프로필이 없어 표준 배율을 적용한다는 경고가 한 번 나왔다.
+
+### 얼굴 조형과 피부
+
 2026-12-30 · 73차 얼굴 조형 승인 · 74차 피부톤과 75차 얼굴 음영 Unity 반영 · 사용자 테스트 대기
 
 [동일 조명 전후](../../ArtSource/Geumhwi/04_review/Face360/Surface75.png) · [강 유역 사선](../../ArtSource/Geumhwi/04_review/Face360/FieldAngle75.png) · [강 유역 정면](../../ArtSource/Geumhwi/04_review/Face360/Field75.png) · [라온·원화·전후 24방향](../../ArtSource/Geumhwi/04_review/Face360/Geumhwi75_hair.html) · [편집본](../../ArtSource/Geumhwi/10_player/Face360/Surface75/Geumhwi_Face75.blend)
@@ -36,8 +42,7 @@
 |---|---|---|
 | HD 외형 | [착장 편집 원본](../../ArtSource/Geumhwi/09_wardrobe/Geumhwi_HairHD.blend) · [정지 프리팹](../../Assets/08.Models/Characters/Production/Player/Geumhwi/Toon/Geumhwi_HairHD.prefab) | 헤어·원단·자수와 원화 인상 비교 |
 | 플레이용 스킨 | [Blender](../../ArtSource/Geumhwi/10_player/Geumhwi.blend) · [FBX](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Model/Geumhwi.fbx) | 공용 Astera 몸체와 모션 리그, Humanoid 52개 매핑 |
-| 런타임 외형 | [Geumhwi](../../Assets/08.Models/Characters/Runtime/Player/Geumhwi/Model/PlayerModel_Geumhwi.prefab) | GUID `3775c63528b00c3409ed67f7dded182b` |
-| 출전용 Variant | [PlayerModel_Geumhwi](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab) | GUID `14f502893b565974081b229a61f75680` |
+| 출전 정본 | [PlayerModel_Geumhwi](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Geumhwi.prefab) | GUID `14f502893b565974081b229a61f75680` |
 
 두 프리팹의 기존 GUID와 루트 GameObject·Transform 파일 ID를 유지했다. 초기 변환 시 전용 재질 12개, 이미지 13개, 피부·저고리 셰이더 2개를 사용했다. 현재 얼굴과 몸체는 공용 PlayerSkin의 금희 전용 재질을 사용한다. HD 외형 폴더와 독립적으로 연결된다. 구형 KingfisherGuard 메시·재질, R15·R16, Tripo 비교본, 임시 프리팹과 구형 프리팹 보관본은 제거했다.
 

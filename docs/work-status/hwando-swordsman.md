@@ -1,8 +1,18 @@
 ﻿# 청운(Cheongun) · 환도 검사
 
-[동료 등록과 출전 검증](party-seven.md) · ID 15 · [플레이용 Variant](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)
+[동료 등록과 출전 검증](party-seven.md) · ID 15 · [출전 정본](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)
 
 ## 현재 상태
+
+2026-12-31 **청운 대기 자세의 목과 옷깃을 보정했다. 사용자 테스트 대기.** [강 유역 대기](evidence/cheongun-neck/Idle.png) · [측면](evidence/cheongun-neck/Side.png) · [이동 중](evidence/cheongun-neck/Moving.png) · 편집기 사선 [수정 전](evidence/cheongun-neck/Before.png)과 [수정 후](evidence/cheongun-neck/After.png)
+
+현재 [출전용 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)은 공용 AsterMotion 골격과 체형 조정본을 쓴다. 목 아랫부분은 가슴에 고정된 채 턱 바로 아래에서만 머리 회전을 따라가며 접혔다. 목 전체에 회전을 나누고, 안쪽 목 피부와 안감이 흰 깃 앞으로 나오지 않도록 조정했다. 원본을 유지하고 출전용 얼굴·목·겉옷 메시 참조 세 개만 교체했다. 표정, 얼굴 윤곽, 머리카락, 골격과 모션은 유지했다.
+
+[재생성 스크립트](../../Tools/CharacterSkinRefinement/CheongunNeck.csx)는 Unity 편집 모드의 `execute_code`에서 실행한다. [원본과 보정본 목록](../../ArtSource/TripoRefine/NeckFit/Sources/Cheongun/links.json)과 수정 전 프리팹을 함께 보관했다. 출전 프리팹, `Refine/Cheongun_NeckFit_*.asset` 세 개와 메타 파일은 Git 추적 밖이므로 프로젝트를 옮길 때 포함한다.
+
+저장본에서 속옷 접점 88개와 옷깃 이음매 113쌍의 위치·가중치가 일치했다. 편집기에서 12클립 795개 자세의 목 변형을 계산하고 [달리기](evidence/cheongun-neck/Run.png)와 [베기](evidence/cheongun-neck/Slash.png) 등을 촬영했다. 몸을 크게 트는 베기에서는 뒷깃 위로 목 피부가 조금 보인다. 강 유역 격리 플레이에서 대화와 대기, 16.7m 이동 뒤 대기 복귀를 확인했다. 입력 중 오류·경고는 없었다. 촬영을 포함한 구간에는 그래픽 링 버퍼 경고 1건이 있었다. 공용 골격과 청운 얼굴 밉맵 검사는 통과했다. 전체 체형 검사는 수정 전후 모두 봄의 기존 참조 불일치에서 중단됐고 전체 얼굴 밉맵 검사에는 여화의 이미지 누락이 있다.
+
+### 이전 적용 기록
 
 2026-12-29 **청운 얼굴 86차 출전 적용 · 사용자 승인.** [헤어 정면](../../ArtSource/Cheongun/Face360/PortraitFront.png) · [두 눈 확대](../../ArtSource/Cheongun/Face360/PortraitEyes.png) · [측면과 턱끝](../../ArtSource/Cheongun/Face360/ProfileChin.png) · [감기 9개 상태](../../ArtSource/Cheongun/Face360/PortraitBlink.png) · [360° 보고서](../../ArtSource/Cheongun/Face360/Cheongun360.html) · [Blender 편집본](../../ArtSource/Cheongun/Face360/Cheongun_Face360.blend) · [검증과 복구](../../ArtSource/Cheongun/Face360/README.md)
 
@@ -62,7 +72,7 @@
 
 2026-12-29 **청운의 일체형 소매와 목·옷깃 보정본을 사용자가 승인했다.** [어깨 전후](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/JoinedShoulder.png) · [연속 베기 전후](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck/BeforeAfter.png) · [후면 확대](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck/Back.png) · [출전 동작 6종](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck/FieldMotions.png) · [필드 공격](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Drape/Neck/Play.png). 두 전후 사진 모두 아래가 해당 단계의 수정본이다.
 
-어깨 덮개를 없애고 등판과 소매를 이었다. 등 구름은 원본에서 옮기고 은선과 물결 자수는 소맷단에만 두었다. 겉옷의 뒷깃과 안감, 쇄골선, 겨드랑이와 목덜미 잔머리를 조정했다. [출전용 부모 모델](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/PlayerModel_Cheongun.prefab)에 `CheongunNeck.asset`과 `CombatFit_Hair02.asset`을 연결했다. 목과 머리의 좌우 기울기 범위는 각각 ±13도, ±22도다. 고개를 들고 숙이는 범위와 좌우로 돌리는 범위는 그대로 뒀다. 검토용 아바타와 원본 모발, 공용 모션을 보존했다.
+어깨 덮개를 없애고 등판과 소매를 이었다. 등 구름은 원본에서 옮기고 은선과 물결 자수는 소맷단에만 두었다. 겉옷의 뒷깃과 안감, 쇄골선, 겨드랑이와 목덜미 잔머리를 조정했다. [출전 모델](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)에 `CheongunNeck.asset`과 `CombatFit_Hair02.asset`을 연결했다. 목과 머리의 좌우 기울기 범위는 각각 ±13도, ±22도다. 고개를 들고 숙이는 범위와 좌우로 돌리는 범위는 그대로 뒀다. 검토용 아바타와 원본 모발, 공용 모션을 보존했다.
 
 Unity에서 같은 연속 베기 클립의 60프레임을 비교했다. 가슴의 위쪽 방향을 기준으로 목이 45.51도에서 16.04도, 머리가 59.71도에서 24.14도로 바뀌었다. 이 수치는 해당 자세의 값이다. 12개 클립 총 710프레임에서 깃 이음매 113쌍 최대 간격은 0mm였다. 오른손 위치 차이는 월드 기준 최대 1.85mm 이내, 골반 기준 0.001mm 미만이었다. 착탈 표시 768건 통과. RiverBasin4km 격리 게임에서 8.5m 이동과 공격 후 대기 복귀를 확인했다. 입력 중 오류·경고 0건, 입력 전 그래픽 링 버퍼 경고 1건. 모든 방향에서 모발과 의상의 관통을 검사한 것은 아니다.
 
@@ -86,7 +96,7 @@ Unity에서 같은 연속 베기 클립의 60프레임을 비교했다. 가슴�
 
 ### 이전 의상 보정
 
-2026-12-27 **남색 B05의 어깨 경계를 보정하고 정규 모델에 적용했다. 외형은 사용자 테스트 대기.** [플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)은 [정규 모델](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/PlayerModel_Cheongun.prefab)을 그대로 상속한다. 실제 착장 에셋은 [B05](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/B05)에 있으며 정규 모델은 검토 폴더를 참조하지 않는다. [검토본](../../Assets/08.Models/Characters/Review/CheongunB05/Cheongun_B05.prefab)에도 같은 어깨 보정을 연결했다.
+2026-12-27 **남색 B05의 어깨 경계를 보정하고 정규 모델에 적용했다. 외형은 사용자 테스트 대기.** [플레이어 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)에서 현재 착장을 확인한다. 실제 착장 에셋은 [B05](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/B05)에 있으며 정규 모델은 검토 폴더를 참조하지 않는다. [검토본](../../Assets/08.Models/Characters/Review/CheongunB05/Cheongun_B05.prefab)에도 같은 어깨 보정을 연결했다.
 
 [어깨 전후 비교](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Shoulder/Shoulder.png)에서 위는 보정 전, 아래는 플레이어 프리팹이다. [사선과 팔 내린 자세](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Shoulder/Side.png) · [전신](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Shoulder/Player.png) · [연속 베기](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Shoulder/Action.png) · [필드 화면](../../ArtSource/Cheongun/Equipment/Cloud_B_05/Shoulder/Field.png)
 
@@ -172,6 +182,6 @@ capture.cs.txt와 pose.cs.txt로 Unity 편집 모드에서 촬영했다. 실제 
 
 [정면 착장](../../ArtSource/Cheongun/Closed1.png) · [사선 착장](../../ArtSource/Cheongun/Closed4.png) · [눈 감기](../../ArtSource/Cheongun/Blink_sheet.png) · [헤드 편집본](../../ArtSource/Cheongun/Cheongun.blend) · [원화](../../ArtSource/Cheongun/00_reference/source.png)
 
-- [기본 프리팹](../../Assets/08.Models/Characters/Runtime/Player/Cheongun/PlayerModel_Cheongun.prefab)과 플레이어가 같은 HD/InkFace.asset 및 InkFace.mat을 사용한다. 눈을 뜬 얼굴은 유지하고 Eye_Blink에서 속눈썹의 굴곡과 위쪽 주름을 완화했다. 목이 가장 가늘던 부위를 좌우로 각각 최대 3.67mm 넓히고 턱 그림자를 짧고 부드럽게 조정했다. 기존 모발과 가중치는 유지했다.
+- [기본 프리팹](../../Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Cheongun.prefab)은 HD/InkFace.asset 및 InkFace.mat을 사용한다. 눈을 뜬 얼굴은 유지하고 Eye_Blink에서 속눈썹의 굴곡과 위쪽 주름을 완화했다. 목이 가장 가늘던 부위를 좌우로 각각 최대 3.67mm 넓히고 턱 그림자를 짧고 부드럽게 조정했다. 기존 모발과 가중치는 유지했다.
 - Unity 재임포트 후 UV 4세트, 인덱스, 본 가중치와 바인드 포즈, 감기 키를 대조했다. 정규 착장 147,985삼각형, 9자세에서 635,778개 표본이 표시 영역 안에 있었다. 자동 눈 감기 7회, 정면과 사선에서 완전히 감았을 때 안구 노출 0픽셀. Blender 5.2 저장본을 다시 열어 기본형과 눈 감기 각각 24,473개 정점을 대조했다.
 - 이번 검증은 Unity 편집 모드에서 진행했다. 전투 중 옷깃과 넓어진 목의 간섭, 목덜미 안쪽 모발의 기존 자체 교차는 필드 확인이 필요하다.

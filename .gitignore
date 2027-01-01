@@ -956,6 +956,7 @@ Assets/04.Images/Environment/*
 !/Assets/04.Images/UI.meta
 !/Assets/04.Images/UI/
 /Assets/04.Images/UI/*
+!/Assets/04.Images/UI/CombatTelegraph/
 !/Assets/04.Images/UI/WeaponResource.meta
 !/Assets/04.Images/UI/WeaponResource/
 !/Assets/04.Images/UI/WeaponResource/*.png*
@@ -1143,6 +1144,12 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/04.Images/UI/ComingOfAge_Raon.png.meta
 !/Assets/04.Images/UI/ComingOfAge_Arin.png
 !/Assets/04.Images/UI/ComingOfAge_Arin.png.meta
+!/Assets/04.Images/UI/ComingOfAge_Cheongun.png*
+!/Assets/04.Images/UI/ComingOfAge_Mukhwa.png*
+!/Assets/03.Prefabs/Actor/NPC/
+/Assets/03.Prefabs/Actor/NPC/*
+!/Assets/03.Prefabs/Actor/NPC/NPC_Opening_Cheongun.prefab*
+!/Assets/03.Prefabs/Actor/NPC/NPC_Opening_Mukhwa.prefab*
 
 # 미믹의 게임용 모델·재질·텍스처와 GUID를 함께 보존한다.
 !/Assets/08.Models/Characters/
@@ -1395,6 +1402,12 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/Effects.meta
 !/Assets/03.Prefabs/Effects/
 /Assets/03.Prefabs/Effects/*
+# 명중 파티클과 전용 메시·재질
+!/Assets/03.Prefabs/Effects/ImpactLab.meta
+!/Assets/03.Prefabs/Effects/ImpactLab/
+!/Assets/03.Prefabs/Effects/ImpactLab/*.prefab*
+!/Assets/03.Prefabs/Effects/ImpactLab/*.asset*
+!/Assets/03.Prefabs/Effects/ImpactLab/*.mat*
 !/Assets/03.Prefabs/Effects/Griffin.meta
 !/Assets/03.Prefabs/Effects/Griffin/
 /Assets/03.Prefabs/Effects/Griffin/*
@@ -1417,6 +1430,14 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/Effects/Signature.meta
 !/Assets/03.Prefabs/Effects/Signature/
 /Assets/03.Prefabs/Effects/Signature/*
+!/Assets/03.Prefabs/Effects/Signature/MoonSeal.prefab*
+!/Assets/03.Prefabs/Effects/Signature/MoonSeal.mat*
+!/Assets/03.Prefabs/Effects/Signature/EmberVault.meta
+!/Assets/03.Prefabs/Effects/Signature/EmberVault/
+/Assets/03.Prefabs/Effects/Signature/EmberVault/*
+!/Assets/03.Prefabs/Effects/Signature/EmberVault/Eclipse_Star.mat*
+!/Assets/03.Prefabs/Effects/Signature/EmberVault/Eclipse_Shard.mat*
+!/Assets/03.Prefabs/Effects/Signature/EmberVault/Firebird_Star.mat*
 !/Assets/03.Prefabs/Effects/Signature/PartyFinale.meta
 !/Assets/03.Prefabs/Effects/Signature/PartyFinale/
 !/Assets/03.Prefabs/Effects/Signature/PartyFinale/*.prefab*
@@ -1435,6 +1456,10 @@ Assets/01.Scenes/Scenario/LakeOfLifeScenario.unity
 !/Assets/03.Prefabs/Effects/Signature/WeaponCues/*.prefab*
 !/Assets/03.Prefabs/Effects/Signature/WeaponCues/*.asset*
 !/Assets/03.Prefabs/Effects/Signature/WeaponCues/*.mat*
+!/Assets/03.Prefabs/Effects/Signature/TwinFang.meta
+!/Assets/03.Prefabs/Effects/Signature/TwinFang/
+!/Assets/03.Prefabs/Effects/Signature/TwinFang/*.prefab*
+!/Assets/03.Prefabs/Effects/Signature/TwinFang/*.asset*
 
 # 지팡이 꽃술·낙하·장판과 파동탄에 쓰는 효과
 !/Assets/03.Prefabs/Effects/Signature/StaffBloom.meta
@@ -1576,7 +1601,7 @@ Assets/03.Prefabs/UI/Scene/Inventory/*
 !/Assets/04.Images/UI/GameActions.png*
 !/Assets/04.Images/UI/GameVista.png*
 !/Assets/04.Images/UI/PauseCrossroads.png*
-!/Assets/04.Images/UI/PauseHeroes[1-4].png*
+!/Assets/04.Images/UI/PauseHeroes[1-7].png*
 !/Assets/03.Prefabs/UI/Scene/UI_Scene_PauseMenu.prefab*
 !/Assets/03.Prefabs/UI/Scene/Map.meta
 !/Assets/03.Prefabs/UI/Scene/Map/

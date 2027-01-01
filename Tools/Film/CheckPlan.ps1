@@ -36,7 +36,7 @@ if ($p.width%2 -or $p.height%2 -or !$p.shots -or $p.shots -isnot [array] -or
 $names = @{}
 foreach ($s in $p.shots) {
     if ($s.name -eq '_preroll' -and ($names.Count -gt 0 -or $p.shots.Count -lt 2)) { throw 'Invalid preroll' }
-    Assert-FilmFields $s @('name','frames','settle','hideUI','teleport','from','to','look','endLook','fov','inputs','action','subject','orbit','choice','prerequisite','startMinute','endMinute','freeCamera','manual','party','section','clearRadius','lead','skills','distance','flanks','requireSwap','arenaFlag','formation','partyLevel')
+    Assert-FilmFields $s @('name','frames','settle','hideUI','teleport','from','to','look','endLook','fov','inputs','action','subject','orbit','choice','prerequisite','startMinute','endMinute','freeCamera','manual','party','section','clearRadius','lead','skills','distance','flanks','flankSubjects','chain','companionSkills','useBaseLevel','requireSwap','arenaFlag','formation','partyLevel','showcase','patrolOnly','daylight')
     if ($null -ne $s.partyLevel) {
         if ($s.action -ne 'duel') { throw 'Unexpected party level' }
         Assert-FilmInteger $s.partyLevel 1 999 'party level'
@@ -59,6 +59,15 @@ foreach ($s in $p.shots) {
         }
     } elseif ($s.arenaFlag -or $s.formation) { throw 'Arena requires demo or duel' }
     if ($s.flanks -and ($s.flanks -isnot [bool] -or $s.action -ne 'auto')) { throw 'Invalid extra opponents' }
+    if ($s.flankSubjects -and (!$s.flanks -or $s.flankSubjects.Count -ne 2 -or ($s.flankSubjects -notmatch '^[A-Za-z0-9_]+$'))) { throw 'Invalid flank actors' }
+    if ($s.companionSkills) {
+        if ($s.action -ne 'duel' -or $s.skills.Count -ne 4 -or $s.companionSkills.Count -ne 3) { throw 'Invalid party skills' }
+        foreach ($row in $s.companionSkills) {
+            if ($row.Count -ne 4 -or ($row -cnotmatch '^Player\.[A-Za-z0-9_.]+$') -or @($row | Sort-Object -Unique).Count -ne 4) { throw 'Invalid companion skills' }
+        }
+    }
+    if ($s.useBaseLevel -and ($s.action -ne 'duel' -or $s.useBaseLevel -isnot [bool])) { throw 'Invalid boss level' }
+    if ($s.chain -and ($s.action -ne 'duel' -or $s.chain -isnot [bool])) { throw 'Invalid chain' }
     if ($s.requireSwap -and ($s.requireSwap -isnot [bool] -or $s.action -ne 'auto')) { throw 'Swap needs party combat' }
     $lead = $p.character
     if ($null -ne $s.lead) {
@@ -67,9 +76,14 @@ foreach ($s in $p.shots) {
     }
     if ($PlayerPath -and ($s.lead -or $s.action -in 'demo','duel','link') -and
         !$metadata.Contains("SetFilmSkills`0")) { throw 'Rebuild Development Player for devlog recording' }
+    foreach ($key in 'daylight','patrolOnly','showcase') {
+        if ($null -ne $s.$key -and $s.$key -isnot [bool]) { throw "Invalid $key" }
+    }
+    if (($s.showcase -or $s.patrolOnly) -and $s.action -ne 'demo') { throw 'Expected weapon demo' }
+    if ($s.showcase -and ($s.skills.Count -ne 6 -or $s.inputs)) { throw 'Expected six ordered skills without manual input' }
     if ($null -ne $s.skills) {
-        if ($s.action -cne 'demo' -or $s.skills -isnot [array] -or $s.skills.Count -lt 1 -or
-            $s.skills.Count -gt 4 -or @($s.skills | Sort-Object -Unique).Count -ne $s.skills.Count) { throw 'Invalid film skills' }
+        if ($s.action -cnotin 'demo','duel' -or $s.skills -isnot [array] -or $s.skills.Count -lt 1 -or
+            (!$s.showcase -and $s.skills.Count -gt 4) -or @($s.skills | Sort-Object -Unique).Count -ne $s.skills.Count) { throw 'Invalid film skills' }
         foreach ($id in $s.skills) {
             if ($id -cnotmatch '^Player\.[A-Za-z0-9_.]+$') { throw 'Invalid ability ID' }
         }

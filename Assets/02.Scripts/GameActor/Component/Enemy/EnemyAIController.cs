@@ -69,10 +69,15 @@ namespace UPlayGround.Components
         public override EnemyBehaviorSO BehaviorData => _behaviorData;
         public override BehaviorPhase CurrentPhase => _currentPhase;
         public override float HealthPercent => _monster != null ? _monster.GetHealthPercent() : 1f;
-        public override float PatrolRadius    => data?.patrolRadius    ?? 5f;
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        private bool FilmPatrol => _detection && _detection.FilmPatrolOnly;
+#else
+        private const bool FilmPatrol = false;
+#endif
+        public override float PatrolRadius    => FilmPatrol ? 1.2f : data?.patrolRadius ?? 5f;
         public override float PatrolWaitTime  => data?.patrolWaitTime  ?? 2f;
         public override Vector3 SpawnPosition => _detection != null ? _detection.AggroAnchorPosition : _spawnPosition;
-        public override bool EnablePatrol     => data?.enablePatrol    ?? true;
+        public override bool EnablePatrol     => FilmPatrol || (data?.enablePatrol ?? true);
         public override bool IsInvestigating => _detection != null && _detection.IsInvestigating && !(data && data.stationary);
         public override bool FaceTargetWhileIdle       => data?.faceTargetWhileIdle       ?? false;
         public override float IdleFaceTargetSharpness  => data?.idleFaceTargetSharpness   ?? 6f;

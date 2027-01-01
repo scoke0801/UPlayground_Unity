@@ -261,6 +261,16 @@ namespace UPlayGround
             return false;
         }
 
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        // 촬영 때도 사거리와 실제 시전 조건을 지키면서 네 칸을 한 번씩 먼저 시도한다.
+        private int _filmSkillMask;
+        private bool _filmRotation;
+        public void SetFilmRotation(bool active)
+        {
+            _filmRotation = active;
+            _filmSkillMask = 0;
+        }
+#endif
         private bool TryEquippedSkill(bool responding = false, bool urgentOnly = false)
         {
             if (Svc.Party == null || !_target || _target.Detection == null) return false;
@@ -287,6 +297,15 @@ namespace UPlayGround
                 if ((use & CompanionSkillUse.Ward) != 0 && !NeedsSupport(radius, false)) continue;
                 bool costly = (ability.cooldown?.durationSeconds ?? 0f) >= _settings.conserveCooldown;
                 var priority = situation.Rank(use, costly, delay < deadline);
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+                if (_filmRotation && !urgentOnly && !responding && _filmSkillMask != 15)
+                {
+                    if ((_filmSkillMask & (1 << index)) != 0) continue;
+                    if (priority == Priority.Skip) priority = Priority.Routine;
+                }
+                if (_filmRotation && priority == best && best != Priority.Skip && (_filmSkillMask & (1 << chosenSlot)) != 0
+                    && (_filmSkillMask & (1 << index)) == 0) best = Priority.Skip;
+#endif
                 if (priority == Priority.Skip || priority < best) continue;
                 float contribution = situation.channel ? damage * Svc.Party.GetAbilityScalar(CharacterType,
                     ability.abilityId, AbilityScalarKind.BreakDamage) : 0f;
@@ -297,6 +316,13 @@ namespace UPlayGround
                 best = priority;
             }
             if (!chosen || !TryAttack(chosen, AttackKind.SkillAttack, responding: responding)) return false;
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+            if (_filmRotation)
+            {
+                _filmSkillMask |= 1 << chosenSlot;
+                Debug.Log($"[Film] 동료 {CharacterType} {chosen.abilityId} 누적={_filmSkillMask}");
+            }
+#endif
             _committedUse = _settings.SkillUse(chosen);
             _committedTarget = _target;
             _effectUntil = float.PositiveInfinity;

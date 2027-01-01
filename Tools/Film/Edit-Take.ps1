@@ -26,7 +26,7 @@ for ($i=0; $i -lt $Plan.shots.Count; $i++) {
     if ($s.name -eq '_preroll') { continue }
     $id = $i.ToString('D3')
     $dir = "$Take/parts/$id"
-    if ($s.action -eq 'duel' -and (Test-Path "$dir/frames.txt")) {
+    if (($s.action -eq 'duel' -or $s.showcase) -and (Test-Path "$dir/frames.txt")) {
         $actual = [int](Get-Content "$dir/frames.txt" -Raw)
         if ($actual -lt 1 -or $actual -gt $s.frames) { throw "Invalid fight length $actual" }
         $s.frames = $actual
@@ -68,7 +68,11 @@ for ($j=0; $j -lt $titles.Count; $j++) {
 [IO.File]::WriteAllLines("$Take/chapters.txt",[string[]]$meta,$utf8)
 [IO.File]::WriteAllLines("$Take/titles.srt",[string[]]$subs,$utf8)
 $out = if ($missing.Count) { "$Take/partial.mp4" } else { "$Take/master.mp4" }
-& $FFmpeg -v error -nostdin -y -f concat -safe 0 -i "$Take/video.txt" -f concat -safe 0 -i "$Take/audio-list.txt" -i "$Take/chapters.txt" -i "$Take/titles.srt" -map 0:v -map 1:a -map 3:s -map_chapters 2 -map_metadata 2 -c:v copy -c:a aac -b:a 224k -c:s mov_text -metadata:s:s:0 language=kor -disposition:s:0 default -movflags +faststart $out
+if ($Plan.shots.section -like 'devlog-*') {
+    & $FFmpeg -v error -nostdin -y -f concat -safe 0 -i "$Take/video.txt" -f concat -safe 0 -i "$Take/audio-list.txt" -i "$Take/chapters.txt" -map 0:v -map 1:a -map_chapters 2 -map_metadata 2 -c:v copy -c:a aac -b:a 224k -movflags +faststart $out
+} else {
+    & $FFmpeg -v error -nostdin -y -f concat -safe 0 -i "$Take/video.txt" -f concat -safe 0 -i "$Take/audio-list.txt" -i "$Take/chapters.txt" -i "$Take/titles.srt" -map 0:v -map 1:a -map 3:s -map_chapters 2 -map_metadata 2 -c:v copy -c:a aac -b:a 224k -c:s mov_text -metadata:s:s:0 language=kor -disposition:s:0 default -movflags +faststart $out
+}
 if ($LASTEXITCODE) { throw 'Master mux failed' }
 Test-FilmOutput $out $frames
 if ($missing.Count) { throw "Partial take, missing: $($missing -join ', ')" }

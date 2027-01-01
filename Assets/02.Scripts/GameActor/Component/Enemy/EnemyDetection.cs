@@ -156,6 +156,14 @@ namespace UPlayGround.Components
         public Transform CurrentTarget => _currentTarget != null && _lure != null && _lure.IsAlive()
             ? _lure.transform : _currentTarget;
         public bool HasTarget => _currentTarget != null;
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        public bool FilmPatrolOnly { get; private set; }
+        public void BeginFilmPatrol()
+        {
+            ForceResetTarget();
+            FilmPatrolOnly = true;
+        }
+#endif
         public float DistanceToTarget => HasTarget ? Vector3.Distance(transform.position, CurrentTarget.position) : float.MaxValue;
         public float DetectionRadius => _detectionRadius;
         public float MaxChaseDistanceFromAnchor => _maxChaseDistanceFromAnchor;
@@ -224,6 +232,9 @@ namespace UPlayGround.Components
         /// </summary>
         public void ManagedTick(float deltaTime)
         {
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+            if (FilmPatrolOnly) return;
+#endif
             _detectionTimer += deltaTime;
 
             if (_detectionTimer >= _detectionInterval)
@@ -259,6 +270,9 @@ namespace UPlayGround.Components
         private void RegisterThreat(Transform target, float threat, bool acquiredExternally,
             bool requireInitialDetection = true)
         {
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+            if (FilmPatrolOnly) return;
+#endif
             if (!TryResolveHostileTarget(target, out GameActor targetActor))
                 return;
 

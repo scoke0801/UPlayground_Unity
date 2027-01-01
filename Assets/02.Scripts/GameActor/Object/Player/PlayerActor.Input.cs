@@ -260,6 +260,22 @@ namespace UPlayGround
 #if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
         // 빌드 촬영도 실제 입력과 같은 연계 허용 시간과 강공격 버퍼를 거친다.
         public void FilmUltimatePress() => OnInputPerformedSkill_2(default);
+        /// <summary>촬영 기록에서 방벽의 실제 생성과 해제 시점을 구분한다.</summary>
+        public float FilmWard => Techniques?.WardCapacity ?? 0f;
+
+        /// <summary>회복 효과가 지속 중인지 촬영 기록에 제공한다.</summary>
+        public bool FilmRegenerating => Techniques?.Regenerating == true;
+
+        /// <summary>강화 기술이 유지되는 동안의 경직 저항과 공격 배율을 읽는다.</summary>
+        public (bool braced, float scale) FilmEffects => (Techniques?.Braced == true, Techniques?.DamageScale ?? 1f);
+
+        /// <summary>회복 시연 직전과 복원 시점에만 현재 체력과 HUD를 함께 맞춘다.</summary>
+        public void SetFilmHealth(float health)
+        {
+            _currentHealth = Mathf.Clamp(health, 1f, _maxHealth);
+            OnHpChanged?.Invoke(_currentHealth, _maxHealth);
+        }
+
         public void FilmHeavyPress(bool held)
         {
             if (held) StartHeldHeavy(null);

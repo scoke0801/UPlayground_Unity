@@ -23,6 +23,14 @@ namespace UPlayGround.Components
         private bool _rearmed;
         public PlayerGuardRulesSO Rules { get; private set; }
         public int ShieldPower { get; private set; }
+#if (UNITY_EDITOR || DEVELOPMENT_BUILD) && UNITY_STANDALONE_WIN
+        // 순찰만 하는 상대에게서는 방어로 힘을 모을 수 없다. 시연에서만 다음 기술을 준비한다.
+        public void PrepareFilmGuard()
+        {
+            if (Rules != null && Rules.maxPower > 0 && ShieldPower == 0)
+                ShieldPower = Rules.maxPower;
+        }
+#endif
         internal bool SpendBlock()
         {
             if (ShieldPower <= 0) return false;

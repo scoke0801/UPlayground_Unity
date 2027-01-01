@@ -41,6 +41,8 @@ Material:
     m_Floats:
     - _Cull: 0
     - _Face: 1
+    - _FringeBelowEyes: 0
+    - _JawPaintLift: 1
     - _Layout: 4
     - _SkinCentroid: 1
     m_Colors:

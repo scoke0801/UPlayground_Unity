@@ -167,6 +167,26 @@ void DecodeRest(Varyings i,half3 l,inout half3 paint,inout half skin,out half bl
     {
         FaceShadow(pos.xy,local,faceLight,contact);
         contact*=face;
+        UNITY_BRANCH if(xz && _IrisFrame.w>0 && (_FringeBelowEyes<1 || _JawPaintLift>0))
+        {
+            // 눈높이에서 앞머리의 투영을 감쇠해 긴 가닥이 볼까지 찍히지 않게 한다.
+            float eyeHeight=(pos.y-_IrisFrame.z)/_IrisFrame.w;
+            contact*=lerp(_FringeBelowEyes,1,smoothstep(-1.,.5,eyeHeight));
+
+            // 턱 옆과 귀 밑에서는 구운 명암이 피부 판정과 목 가림에 다시 섞이지 않게 한다.
+            // 안구·입술이 있는 앞면과 귀 바깥 테, 차가운 모발과 진한 장신구는 보존한다.
+            float2 section=float2(abs(pos.x),pos.z)/max(_FaceWindow.z,1.);
+            half side=(1-smoothstep(.33,.42,section.y))*(1-smoothstep(.33,.40,section.x));
+            half lower=1-smoothstep(-2.,1.3,eyeHeight);
+            half flesh=smoothstep(.025,.07,paint.g)*smoothstep(.005,.027,paint.r-paint.g);
+            half lift=_JawPaintLift*side*lower*flesh;
+            paint=lerp(paint,_SourceTone.rgb,lift);
+            skin=lerp(skin,1,lift);
+            // 턱끝에서 귀 방향으로 물러나는 턱선 아래에만 연속된 접촉 그림자를 남긴다.
+            float jawDepth=section.y+min(.12,.45*section.x);
+            half underJaw=(1-smoothstep(.36,.41,jawDepth))*smoothstep(.05,.21,section.y);
+            contact+=underJaw*lift;
+        }
         faceLight=lerp(.6,faceLight,face);
         faceLight=lerp(faceLight,1,.8*face*smoothstep(.55,.88,local.z));
         float2 nose=float2(q.x,q.y-_Features.z);

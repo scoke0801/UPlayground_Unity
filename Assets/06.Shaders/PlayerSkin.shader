@@ -51,6 +51,8 @@ Shader "UPlayground/Character/Player Skin"
         [ToggleUI] _RestRelative("RestXY 원거리 조명 보정",Float)=0
         [NoScaleOffset] _FaceSDF("방향 거리장 4×4",2D)="gray"{}
         [NoScaleOffset] _FringeOcclusion("앞머리 5방향 3높이",2D)="black"{}
+        _FringeBelowEyes("눈 아래 앞머리 그림자",Range(0,1))=1
+        _JawPaintLift("턱에 구운 그늘 완화",Range(0,1))=0
         _FaceWindow("얼굴 중심과 크기 mm",Vector)=(0,1500,210,210)
         _Features("볼 가로 위치와 높이, 코와 입 높이 mm",Vector)=(40,-33,-39,-66)
         _JawBand("턱 높이, 기울기, 경계 폭, 좌우 이동 mm",Vector)=(1456,.65,3,3)
@@ -112,6 +114,7 @@ Shader "UPlayground/Character/Player Skin"
             float _Brightness, _Saturation, _Warmth, _Blood, _Blush, _ShadowStrength, _Softness;
             float _LightFloor, _Ambient, _Direct, _Bounce, _Scatter, _Highlight, _Rim, _FaceStrength, _NeckStrength;
             float4 _JawLevels, _HairJoin;
+            float _FringeBelowEyes, _JawPaintLift;
             float _UseZones, _JawMap, _Face, _Masked, _Layout, _DetailUV, _Multiply, _UseOcclusion, _InkWidth, _Lining;
             float _InkLighting, _IrisGlint, _ActorCameraVisibility, _Cull, _Cutoff, _UseActorDissolve;
             float4 _FaceFrame, _Cheek, _Nose, _Chin, _ProfileEye, _Lip, _LineColor;

@@ -124,9 +124,9 @@ MonoBehaviour:
   - protagonist: 13
     illustration: {fileID: 21300000, guid: 2026f328d20141158392931b63bfaeae, type: 3}
   - protagonist: 14
-    illustration: {fileID: 21300000, guid: 2026f328d20141158392931b63bfaeae, type: 3}
+    illustration: {fileID: 21300000, guid: 9170939ad2934be2b7eac39737b3f5ee, type: 3}
   - protagonist: 15
-    illustration: {fileID: 21300000, guid: ae48334f90b94c7a9832417168d3ce15, type: 3}
+    illustration: {fileID: 21300000, guid: 0f4d2aa40d0448108f7c99efc101099c, type: 3}
   _showProtagonist: 0
   _illustrations: []
   _fallbackIllustration: {fileID: 0}

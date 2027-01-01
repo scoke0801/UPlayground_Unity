@@ -1,0 +1,225 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &585320268534183126
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_Name
+      value: NPC_Opening_Mukhwa
+      objectReference: {fileID: 0}
+    - target: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_Layer
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1504899178239448833, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2679148749644640238, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3970185748712406838, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5198768708791234968, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6119421184364209276, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6402339275650229086, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8400602061029809782, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 5296157122707287801, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+    - {fileID: 4288259094590503110, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+    - {fileID: 422302131577061245, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+    - {fileID: 3728442535911759890, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5908232178236489084}
+    - targetCorrespondingSourceObject: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5947391379645929082}
+    - targetCorrespondingSourceObject: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2817860697741883392}
+    - targetCorrespondingSourceObject: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2163579988261186513}
+    - targetCorrespondingSourceObject: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4394711785823140082}
+    - targetCorrespondingSourceObject: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7979707980151950596}
+  m_SourcePrefab: {fileID: 100100000, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+--- !u!1 &4143208706878122274 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3558085533187333620, guid: dd73ccb6e339466588a4e2f3ea2fdc7f, type: 3}
+  m_PrefabInstance: {fileID: 585320268534183126}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &5908232178236489084
+CapsuleCollider:
+  m_ObjectHideFlags: 8
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4143208706878122274}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 2
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &5947391379645929082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4143208706878122274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d1bc5515e3ab954e80599c538834774, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  Capsule: {fileID: 5908232178236489084}
+  CapsuleRadius: 0.5
+  CapsuleHeight: 2
+  CapsuleYOffset: 1
+  CapsulePhysicsMaterial: {fileID: 0}
+  GroundDetectionExtraDistance: 0
+  MaxStableSlopeAngle: 60
+  StableGroundLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  DiscreteCollisionEvents: 0
+  StepHandling: 1
+  MaxStepHeight: 0.5
+  AllowSteppingWithoutStableGrounding: 0
+  MinRequiredStepDepth: 0.1
+  LedgeAndDenivelationHandling: 1
+  MaxStableDistanceFromLedge: 0.5
+  MaxVelocityForLedgeSnap: 0
+  MaxStableDenivelationAngle: 180
+  InteractiveRigidbodyHandling: 1
+  RigidbodyInteractionType: 0
+  SimulatedCharacterMass: 1
+  PreserveAttachedRigidbodyMomentum: 1
+  HasPlanarConstraint: 0
+  PlanarConstraintAxis: {x: 0, y: 0, z: 1}
+  MaxMovementIterations: 5
+  MaxDecollisionIterations: 1
+  CheckMovementInitialOverlaps: 1
+  KillVelocityWhenExceedMaxMovementIterations: 1
+  KillRemainingMovementWhenExceedMaxMovementIterations: 1
+--- !u!114 &2817860697741883392
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4143208706878122274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fff0499fb1114e58ae7fb6c244281bdc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _motionSet: {fileID: 11400000, guid: 5992e0ba94493a14fbb3ea2be315f1df, type: 2}
+  _upperBodyMask: {fileID: 0}
+  _upperBodyLayerIndex: 1
+  _subAnimator: {fileID: 0}
+  _eventExecutor: {fileID: 0}
+--- !u!114 &2163579988261186513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4143208706878122274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cbbac8dce68f55142b0abce8fe4462f3, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  MaxWalkMoveSpeed: 3
+  MaxRunMoveSpeed: 6.5
+  MaxSprintMoveSpeed: 10
+  StableMovementSharpness: 15
+  OrientationSharpness: 10
+  MaxAirMoveSpeed: 3
+  AirAccelerationSpeed: 5
+  Drag: 0.1
+  JumpSpeed: 10
+  JumpPreGroundingGraceTime: 0.1
+  JumpPostGroundingGraceTime: 0.15
+  LandDrag: 1.5
+  FallGravityMultiplier: 2.5
+  RiseGravityMultiplier: 1.5
+  MotionEventUpwardSpeedLimit: 12
+  DashSpeed: 18
+  Gravity: {x: 0, y: -30, z: 0}
+--- !u!114 &4394711785823140082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4143208706878122274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c39f850a8424007439e30f3a93d68184, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _actorType: 40
+  _characterActorType: 14
+  _definition: {fileID: 0}
+  _actorId: RB_Opening_Friend_Mukhwa
+  _socketDict:
+    _serializedList: []
+  _data: {fileID: 0}
+--- !u!114 &7979707980151950596
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4143208706878122274}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4305c4fbf908284cb45595198c6937f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  _patrolRadius: 5
+  _patrolWaitTime: 3
+  _enableWander: 0
+  _workMotion: {fileID: 0}
+  _workFacingTolerance: 3

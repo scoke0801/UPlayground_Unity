@@ -107,9 +107,9 @@
 
 입력 잠금이 풀리고 로딩 화면이 사라진 뒤 삽화를 재생한다. 첫 자막의 등장 연출이 끝나면 다음 입력을 받는다. 자동 진행이나 다음 입력으로 장면을 끝내면 출발 준비가 시작되고, 같은 저장에서 삽화는 되풀이되지 않는다. 재생 중 씬을 이탈하면 다음 진입에서 다시 볼 수 있다. 기존 저장에서 「떠날 채비」를 이미 수락했거나 완료했다면 바로 마을에서 시작한다. [시작 필드](../world-art/open-world/RIVER_BASIN_STARTER_FIELD_DESIGN.md) · [구현과 검증](../../../../docs/work-status/river-basin-story-writing.md#성인식-오프닝과-우물가-친구)
 
-성인식이 정상 종료되면 메인 퀘스트 **「떠날 채비」**를 자동 수락한다. 퀘스트 수락과 목표 달성 때 HUD가 다음 할 일을 잠시 보여 주고 지도 표식도 함께 바뀐다. 라온은 아침마다 창문을 긁던 원숭이도 떠난다는 말에 잠시 말이 없어진다. 아린은 내일 새벽에 나와서 배웅할 생각이었다며 아쉬워한다. 두 사람 모두 가기 전에 촌장에게 들르라고 한다.
+성인식이 정상 종료되면 메인 퀘스트 **「떠날 채비」**를 자동 수락한다. 퀘스트 수락과 목표 달성 때 HUD가 다음 할 일을 잠시 보여 주고 지도 표식도 함께 바뀐다. 청운은 아침마다 창문을 긁던 원숭이도 떠난다는 말에 잠시 말이 없어진다. 묵화는 내일 새벽에 나와서 배웅할 생각이었다며 아쉬워한다. 두 사람 모두 가기 전에 촌장에게 들르라고 한다.
 
-[새 게임 선택 목록](../../../10.Datas/Party/CharacterSelectDatabase.asset)에서 청운을 고르면 아린이, 묵화를 고르면 라온이 배웅한다. [성인식 삽화](../../../10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinComingOfAge.asset)와 [우물가](../../../WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)에는 같은 친구가 등장한다. 기존 저장에서는 라온이 주인공이면 아린이, 아린이 주인공이면 라온이 나타난다.
+[새 게임 선택 목록](../../../10.Datas/Party/CharacterSelectDatabase.asset)에서 청운을 고르면 묵화가, 묵화를 고르면 청운이 배웅한다. [성인식 삽화](../../../10.Datas/Dialogue/RiverBasinOpening/DLG_RiverBasinComingOfAge.asset)와 [우물가](../../../WorldBuilder/Worlds/6effd90b68ea4b3d8f8caa5197fcfe34/Preview/RiverBasin4km.unity)에는 같은 친구가 등장한다. 기존 저장에서는 라온이 주인공이면 아린이, 아린이 주인공이면 라온이 나타난다.
 
 | 순서 | HUD 안내 | 다음 목표가 열리는 순간 |
 |---|---|---|
@@ -126,9 +126,9 @@
 
 | 인물과 관계 | 먼저 하는 말 | 마음이 드러나는 순간 | 부탁과 작별 |
 |---|---|---|---|
-| 라온 · 소꿉친구에게 반말 | “짐은 다 챙겼어?” | 아침이 조용해지겠다는 말에 “너까지 가면 너무 조용하잖아.” | “성채 마을에 도착하면 소식 좀 줘.” 원숭이 안부까지 궁금해한다. |
-| 아린 · 소꿉친구에게 반말 | “어? 너 오늘 떠나는 거야?” | 새벽에 일어날 수 있냐고 놀리자 “야, 너 가는데 하루쯤은 일어나지.” | “나 기다린다?” 소식을 보내 달라고 다짐을 받는다. |
-| 주인공 · 선택한 인물 공통 | 아린에게 “네가 새벽에 일어날 수는 있고?” | 촌장에게 “오늘은 안 붙잡으실 거잖아요.” | 릴리에게 “기다릴 테니까 천천히 일어나세요.” 초면에는 해요체를 쓴다. |
+| 청운 · 소꿉친구에게 반말 | “짐은 다 챙겼어?” | 아침이 조용해지겠다는 말에 “너까지 가면 너무 조용하잖아.” | “성채 마을에 도착하면 소식 좀 줘.” 원숭이 안부까지 궁금해한다. |
+| 묵화 · 소꿉친구에게 반말 | “어? 너 오늘 떠나는 거야?” | 새벽에 일어날 수 있냐고 놀리자 “야, 너 가는데 하루쯤은 일어나지.” | “나 기다린다?” 소식을 보내 달라고 다짐을 받는다. |
+| 주인공 · 선택한 인물 공통 | 묵화에게 “네가 새벽에 일어날 수는 있고?” | 촌장에게 “오늘은 안 붙잡으실 거잖아요.” | 릴리에게 “기다릴 테니까 천천히 일어나세요.” 초면에는 해요체를 쓴다. |
 | 촌장 · 어릴 때부터 본 마을 어른 | 담을 넘던 일을 들춰낸다. | “그래. 오늘은 안 잡으마.” | “그래. …끼니 거르지 말고.” 성인식 때 한 당부를 되풀이한다. |
 | 경비병 · 출구를 지키는 친숙한 사람 | “잠깐만. 너 혹시 성채 마을로 가니?” | 주인공이 나서자 “네가? …하긴, 이제 너도 다 컸구나.” | “그래서 네가 해 준 거라고 얘기했지.” 고맙다는 수레꾼에게 누구 덕에 길이 열렸는지 알려 준다. |
 | 릴리 · 첫 만남, 해요체 | “저 상자요. 이제 안 움직이겠죠?” | “먼저 가지 마세요.” 다리에 힘이 풀려 붙잡는다. | “저도 성채 마을로 가는 길이에요! 혹시 같이 가도 될까요?” |
@@ -137,7 +137,7 @@
 | 마루 · 수레 곁에서 만난 짐 주인 | “상자가 다리 옆으로 굴러떨어졌어요.” 잃은 물건부터 말한다. | “수레를 두고 갈 수가 없어서…” 사정을 털어놓고 도구를 내준다. | “이 약은 길에서 쓰세요.” 당장 쓸 것을 챙겨 준다. |
 | 어부 · 처음 만난 여행자에게 편한 반말 | “서쪽 물가에서” 그물 털던 일을 꺼낸다. | “숨차면 바로 올라오고.” 위험을 짧게 짚는다. | “또 헤엄치게 할 순 없잖아.” 뒤에 만났을 때 달라진 버릇을 들려준다. |
 
-**외형 근거.** [라온](../../../04.Images/UI/Portrait/Player_Raon_Full.png)과 [아린](../../../04.Images/UI/Portrait/Player_Arin_Portrait.png)은 [라온 모델](../../../../docs/work-status/river-basin-labyrinth-tower-evidence/gesture-CspBRaonLift.jpg)과 [아린 모델](../../../../docs/work-status/river-basin-labyrinth-tower-evidence/gesture-CspAArinLift.jpg), [릴리](../../../04.Images/UI/Portrait/Player_Lili_Full.png)는 [구조 장면](../../../../docs/work-status/evidence/mimic/Mimic_Lili_Rescue_Unity.png)을 확인했다. 촌장과 마루는 같은 [연목 초상](../../../04.Images/UI/Portrait/Npc/Npc_Yeonmok_Dialogue_Portrait.png)과 `Npc_Yeonmok` 프리팹을 쓰지만 주인공과의 관계가 다르다. 길손은 [소담 초상](../../../04.Images/UI/Portrait/Npc/Npc_Sodam_Dialogue_Portrait.png)과 `Npc_Sodam`을 참고했다. [캐릭터 프리팹](../../../03.Prefabs/Characters/)의 에디터 미리보기에서 경비병(`GeneratedNpcAppearances/Npc/NPC_Gen_S05_M_01`), 어부(`GeneratedNpcAppearances/Npc/NPC_Gen_S01_M_03`), 접수원(`WorldCities/StonegateCitadel/NPC_Citadel_VegetableSeller.prefab`)을 확인했다. 이 세 사람은 전용 일러스트가 확인되지 않아 말투가 잠정안이다. 촌장과 길손의 프리팹은 `ScenarioResidents/Npc/`에 있다.
+**외형 근거.** 우물가의 [청운](../../../03.Prefabs/Actor/NPC/NPC_Opening_Cheongun.prefab)과 [묵화](../../../03.Prefabs/Actor/NPC/NPC_Opening_Mukhwa.prefab)는 각각 같은 이름의 플레이어 모델을 사용한다. 기존 저장의 [라온](../../../04.Images/UI/Portrait/Player_Raon_Full.png)과 [아린](../../../04.Images/UI/Portrait/Player_Arin_Portrait.png)은 [라온 모델](../../../../docs/work-status/river-basin-labyrinth-tower-evidence/gesture-CspBRaonLift.jpg)과 [아린 모델](../../../../docs/work-status/river-basin-labyrinth-tower-evidence/gesture-CspAArinLift.jpg), [릴리](../../../04.Images/UI/Portrait/Player_Lili_Full.png)는 [구조 장면](../../../../docs/work-status/evidence/mimic/Mimic_Lili_Rescue_Unity.png)을 확인했다. 촌장과 마루는 같은 [연목 초상](../../../04.Images/UI/Portrait/Npc/Npc_Yeonmok_Dialogue_Portrait.png)과 `Npc_Yeonmok` 프리팹을 쓰지만 주인공과의 관계가 다르다. 길손은 [소담 초상](../../../04.Images/UI/Portrait/Npc/Npc_Sodam_Dialogue_Portrait.png)과 `Npc_Sodam`을 참고했다. [캐릭터 프리팹](../../../03.Prefabs/Characters/)의 에디터 미리보기에서 경비병(`GeneratedNpcAppearances/Npc/NPC_Gen_S05_M_01`), 어부(`GeneratedNpcAppearances/Npc/NPC_Gen_S01_M_03`), 접수원(`WorldCities/StonegateCitadel/NPC_Citadel_VegetableSeller.prefab`)을 확인했다. 이 세 사람은 전용 일러스트가 확인되지 않아 말투가 잠정안이다. 촌장과 길손의 프리팹은 `ScenarioResidents/Npc/`에 있다.
 
 #### 순서와 지급 조건
 

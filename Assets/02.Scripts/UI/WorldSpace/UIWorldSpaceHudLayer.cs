@@ -348,7 +348,8 @@ namespace UPlayGround.UI
         public void ShowFloaterHeal(Vector3 worldPos, float amount, FloatStyle style = FloatStyle.Heal)
         {
             if (!_isPoolReady) return;
-            GetFloaterFromPool().Play(worldPos, $"+{Mathf.RoundToInt(amount)}", style);
+            int healed = Mathf.RoundToInt(amount);
+            if (healed > 0) GetFloaterFromPool().Play(worldPos, $"+{healed}", style);
         }
 
         public void ReturnFloaterToPool(UIDamageFloater floater)

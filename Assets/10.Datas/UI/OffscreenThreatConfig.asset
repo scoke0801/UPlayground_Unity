@@ -15,12 +15,15 @@ MonoBehaviour:
   maxDistance: 20
   ringRadius: 550
   markerForwardAngleOffset: 0
-  attackImminentColor: {r: 1, g: 0.9, b: 0.1, a: 1}
+  attackImminentSprite: {fileID: 21300000, guid: 579c1166ad494fd496aa8a0f6f5ef127, type: 3}
+  attackImminentColor: {r: 1, g: 1, b: 1, a: 1}
   attackImminentScale: 1.2
-  strongAttackColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  strongAttackSprite: {fileID: 21300000, guid: 1ca7f38da9e9442aaa143b2bf6de5a2d, type: 3}
+  strongAttackColor: {r: 1, g: 1, b: 1, a: 1}
   strongAttackScale: 1.35
   pulseSpeed: 3
   pulseAmount: 0.2
   showDetectedOnly: 1
+  detectedSprite: {fileID: 21300000, guid: 561eb835d81a4bd78d5b8a299b9ae83a, type: 3}
   detectedColor: {r: 1, g: 1, b: 1, a: 0.7}
   detectedScale: 0.85

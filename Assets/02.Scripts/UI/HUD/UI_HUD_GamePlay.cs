@@ -3,7 +3,6 @@ using UnityEngine;
 using TMPro;
 using UPlayGround.Combat;
 using UPlayGround.Data.EnumType;
-using UPlayGround.Data.Sound;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using UPlayGround;
@@ -122,11 +121,8 @@ namespace UPlayGround.UI
 
         private void Award(float points)
         {
-            int previous = Rank;
             _score = Mathf.Min(_feedback.rankStep * 4 - 1, _score + points);
             _idle = 0;
-            if (Rank <= previous) return;
-            if (!Hidden) Svc.Sound?.PlayUi(GameSoundKey.LevelUp);
         }
 
         private void Observe(CombatResult result)

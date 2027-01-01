@@ -7,20 +7,7 @@ using UPlayGround.Manager;
 
 namespace UPlayGround.UI
 {
-    /// <summary>
-    /// 오프스크린 적 공격 인디케이터 (명조/원신 식 방향 화살표).
-    /// 플레이어를 인식한 적이 카메라 화면 밖에 있으면서 공격하려 할 때, 화면 가장자리에 방향 화살표를 띄운다.
-    ///
-    /// 설계 문서: Assets/docs/TODO/OFFSCREEN_THREAT_INDICATOR_DESIGN.md (1차 MVP 범위)
-    ///
-    /// 트리거(2단계 면):
-    ///   1면 인식   : monster.Detection.HasTarget && CurrentTarget == 현재 플레이어
-    ///   2면 오프스크린: WorldToViewportPoint z가 0 이하(카메라 뒤) 또는 x/y가 0~1 밖
-    ///   등급 분기  : 인식만(흰색), 일반 공격(노랑), 강한 공격(빨강)
-    ///
-    /// 표시: 화면 중앙 기준 가상 원형 테두리(Config.ringRadius) 위에 적 방향을 가리키는 화살표를 배치한다.
-    /// 1차 범위: 프러스텀 밖 판정만. 시야 내 가려짐(occlusion)·클러스터링·SFX는 future work.
-    /// </summary>
+    /// <summary>플레이어를 노리는 화면 밖 적의 방향과 공격 등급을 화면 중앙 기준 원 위에 표시한다.</summary>
     public class UI_HUD_OffscreenThreatIndicator : UI_Base
     {
         // EnemyAttackState.StateNameValue 와 동일. 공격 임박 판정 기준.
@@ -153,7 +140,7 @@ namespace UPlayGround.UI
                 return;
             }
 
-            // 핫패스: 설정/플레이어/화면 값은 루프 밖에서 1회만 읽는다.
+            // 모든 적에 공통인 거리와 화면 값은 루프 밖에서 한 번만 읽는다.
             Transform playerTr = _player.transform;
             Vector3 playerPos  = playerTr.position;
             float maxDistSqr   = _config.maxDistance > 0f ? _config.maxDistance * _config.maxDistance : float.MaxValue;
@@ -162,14 +149,6 @@ namespace UPlayGround.UI
             float screenW      = Screen.width;
             float screenH      = Screen.height;
             bool  showDetected = _config.showDetectedOnly;
-            Color attackColor   = _config.attackImminentColor;
-            Color strongColor   = _config.strongAttackColor;
-            Color detectedColor = _config.detectedColor;
-            float attackScale   = _config.attackImminentScale;
-            float strongScale   = _config.strongAttackScale;
-            float detectedScale = _config.detectedScale;
-            float pulseSpeed    = _config.pulseSpeed;
-            float pulseAmount   = _config.pulseAmount;
             Camera cam = _camera;
             int used = 0;
 
@@ -209,9 +188,8 @@ namespace UPlayGround.UI
                 if (!attackImminent && !showDetected)
                     continue;
 
-                bool strongAttack = attackImminent && IsStrongAttack(monster);
-                Color markerColor = strongAttack ? strongColor : attackImminent ? attackColor : detectedColor;
-                float markerScale = strongAttack ? strongScale : attackImminent ? attackScale : detectedScale;
+                var level = !attackImminent ? OffscreenThreatLevel.Detected
+                    : IsStrongAttack(monster) ? OffscreenThreatLevel.StrongAttack : OffscreenThreatLevel.Attack;
 
                 // 가상 원형 테두리 위 배치 — 뷰포트 델타를 화면 비율로 환산해 방향각만 구한다.
                 // (두 번째 투영/RectTransform 변환 없이 뷰포트 결과를 재사용)
@@ -228,11 +206,8 @@ namespace UPlayGround.UI
                 float angleDeg = angle * Mathf.Rad2Deg + forwardOffset;
 
                 UIOffscreenThreatMarker marker = GetMarker(used++);
+                marker.Apply(anchored, angleDeg, level, _config);
                 marker.SetActiveMarker(true);
-                marker.Apply(anchored, angleDeg,
-                    markerColor,
-                    markerScale,
-                    attackImminent, pulseSpeed, pulseAmount);
             }
 
             // 사용하지 않은 풀 마커는 비활성화

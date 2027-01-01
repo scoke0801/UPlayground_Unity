@@ -7,6 +7,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UPlayGround.Data.EnumType;
+using UPlayGround.Data.Party;
 using UPlayGround.Data.Path;
 using UPlayGround.Data.Quest;
 using UPlayGround.InputDefine;
@@ -80,6 +81,39 @@ namespace UPlayGround.UI.Tests
                 data.SetValue(null, previous);
                 Object.DestroyImmediate(root);
             }
+        }
+
+        [Test]
+        public void 일시정지에서_모든_동료의_원화를_표시하고_선택을_해제하면_숨긴다()
+        {
+            var party = AssetDatabase.LoadAssetAtPath<PartyMemberDataSO>("Assets/10.Datas/Party/PartyMemberData.asset");
+            var db = AssetDatabase.LoadAssetAtPath<UIPrefabDatabase>(DatabasePath);
+            db.Initialize();
+            var root = Object.Instantiate(db.GetPrefabEntry(UIKeyType.PauseMenu.ToKey()).prefab);
+            try
+            {
+                var menu = root.GetComponent<UI_Scene_PauseMenu>();
+                var refresh = typeof(UI_Scene_PauseMenu).GetMethod("RefreshHero", Instance);
+                var foreground = root.transform.Find("Dim/Foreground").gameObject;
+                var hero = foreground.transform.Find("Hero").GetComponent<RawImage>();
+                var portraits = new Dictionary<(Texture, Rect), Sprite>();
+                Assert.That(party.sprites, Is.Not.Empty);
+                foreach (var member in party.sprites)
+                {
+                    refresh.Invoke(menu, new object[] { member.type });
+                    Assert.That(foreground.activeSelf, Is.True, member.name);
+                    Assert.That(hero.texture, Is.Not.Null, member.name);
+                    Assert.That(hero.uvRect.width, Is.Positive, member.name);
+                    Assert.That(hero.uvRect.height, Is.Positive, member.name);
+                    var key = (hero.texture, hero.uvRect);
+                    if (portraits.TryGetValue(key, out var shared))
+                        Assert.That(member.fullBodySprite, Is.SameAs(shared), member.name);
+                    portraits[key] = member.fullBodySprite;
+                }
+                refresh.Invoke(menu, new object[] { CharacterActorType.None });
+                Assert.That(foreground.activeSelf, Is.False);
+            }
+            finally { Object.DestroyImmediate(root); }
         }
 
         private static IEnumerable<TestCaseData> PageCases()

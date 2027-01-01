@@ -20,6 +20,12 @@
 
 ### 게임 탭 원화
 
+파티 화면에 등록된 22명 모두 일시정지할 때 뒷모습이 나온다. [Tripo 캐릭터 9명의 프리팹 미리보기](evidence/console-menu/pause-tripo.png)와 [시트 5~7 제작 기록](evidence/console-menu/pause-art.md#tripo-동료-9명)을 남겼다. 여화는 현재 화린과 모델과 전신 그림을 공유하므로 같은 뒷모습을 쓴다.
+
+콘솔 메뉴 EditMode 테스트 38건이 통과했다. 강 유역 격리 플레이에서 [청운의 게임 탭](evidence/console-menu/pause-cheongun.png)을 열고 동료 해금 치트를 사용해 봄 → 야월 → 묵화 → 청운으로 교대했다. 가상 패드로 메뉴를 다시 열 때마다 해당 원화와 재개 버튼의 포커스를 확인했다. 검증 구간 오류 0건, 클릭음 키·무기 연결·무게 프로필·그래픽 관련 경고 12건. 키보드와 실물 패드 조작, 미술 품질은 사용자 테스트 대기다.
+
+#### 초기 12명 적용 기록
+
 카툰풍 갈림길의 구도와 명암 단계를 유지하면서 하늘·흙길의 밝기와 풀밭의 채도를 낮췄다. 8픽셀 간격으로 표본을 뽑아 계산한 평균 밝기(0~255, sRGB 가중합)는 157에서 102로 줄었다. 1536×1024 크기와 프리팹의 배경 GUID를 확인하고 기존 12명과의 합성을 검토했다. 이번 교체 후 Unity 화면은 사용자 테스트 대기다.
 
 열려 있던 RiverBasin4km 플레이에서 [마을 갈림길](evidence/console-menu/pause-reference.png)을 확인했다. [고정 배경](../../Assets/04.Images/UI/PauseCrossroads.png) 위에 [게임 탭](../../Assets/02.Scripts/UI/Scene/UI_Scene_PauseMenu.cs)을 열 때마다 현재 조작 캐릭터의 기본 복장 뒷모습을 표시한다. 맵이나 스킨에 따른 교체는 없다. [생성기](../../Assets/02.Scripts/UI/Editor/UIPauseMenuPrefabBuilder.cs)에 [시트 1](../../Assets/04.Images/UI/PauseHeroes1.png)·[2](../../Assets/04.Images/UI/PauseHeroes2.png)·[3](../../Assets/04.Images/UI/PauseHeroes3.png)·[4](../../Assets/04.Images/UI/PauseHeroes4.png)와 발밑 그림자를 연결했다. [행동 그림](../../Assets/04.Images/UI/GameActions.png)과 버튼은 유지했다. [ImageGen 제작 기록](evidence/console-menu/pause-art.md)과 [12명 합성 미리보기](evidence/console-menu/pause-layers.jpg)는 실제 메뉴 캡처와 구분한다.

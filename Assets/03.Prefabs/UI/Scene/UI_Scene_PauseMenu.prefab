@@ -2491,6 +2491,86 @@ MonoBehaviour:
       y: 0
       width: 0.32291666
       height: 1
+  - character: 14
+    sheet: {fileID: 2800000, guid: fb5a57044d204ec4b38cd6de2d5dd760, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 15
+    sheet: {fileID: 2800000, guid: fb5a57044d204ec4b38cd6de2d5dd760, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0.32291666
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 16
+    sheet: {fileID: 2800000, guid: fb5a57044d204ec4b38cd6de2d5dd760, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0.6666667
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 17
+    sheet: {fileID: 2800000, guid: e30df8f92cc34cc488a31bcbce76fac2, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 18
+    sheet: {fileID: 2800000, guid: e30df8f92cc34cc488a31bcbce76fac2, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0.32291666
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 20
+    sheet: {fileID: 2800000, guid: e30df8f92cc34cc488a31bcbce76fac2, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0.6666667
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 21
+    sheet: {fileID: 2800000, guid: 21e96d17103341299fa5bfb9ab8307ca, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 22
+    sheet: {fileID: 2800000, guid: 21e96d17103341299fa5bfb9ab8307ca, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0.32291666
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 23
+    sheet: {fileID: 2800000, guid: 21e96d17103341299fa5bfb9ab8307ca, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0.6666667
+      y: 0
+      width: 0.32291666
+      height: 1
+  - character: 19
+    sheet: {fileID: 2800000, guid: 4f3b653714ef4a528ac693a65003fb1a, type: 3}
+    uv:
+      serializedVersion: 2
+      x: 0.32291666
+      y: 0
+      width: 0.32291666
+      height: 1
 --- !u!223 &6200058999193417763
 Canvas:
   m_ObjectHideFlags: 0

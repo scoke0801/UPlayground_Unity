@@ -113,6 +113,7 @@ namespace UPlayGround.UI.PauseMenu.EditorTools
                 int[] starts = { 0, 496, 1024 };
                 for (int i = 0; i < characters.Length; i++)
                 {
+                    if (characters[i] == CharacterActorType.None) continue;
                     int index = entries.arraySize;
                     entries.arraySize = index + 1;
                     var entry = entries.GetArrayElementAtIndex(index);
@@ -129,6 +130,11 @@ namespace UPlayGround.UI.PauseMenu.EditorTools
             Sheet("PauseHeroes2.png", CharacterActorType.Lian, CharacterActorType.SeolA, CharacterActorType.Sera);
             Sheet("PauseHeroes3.png", CharacterActorType.YeonHoa, CharacterActorType.Yura, CharacterActorType.MyoRyeong);
             Sheet("PauseHeroes4.png", CharacterActorType.Myomyo, CharacterActorType.Lili, CharacterActorType.Arin);
+            Sheet("PauseHeroes5.png", CharacterActorType.Mukhwa, CharacterActorType.Cheongun, CharacterActorType.Geumhwi);
+            Sheet("PauseHeroes6.png", CharacterActorType.Woryeong, CharacterActorType.Danhong, CharacterActorType.Bom);
+            Sheet("PauseHeroes7.png", CharacterActorType.Eunseol, CharacterActorType.Seolhwa, CharacterActorType.Yawol);
+            // 여화는 화린의 모델과 파티 전신 원화를 공유한다.
+            Sheet("PauseHeroes1.png", CharacterActorType.None, CharacterActorType.Yeohwa);
         }
 
         private static RectTransform Node(Transform parent, string name, float x, float y, float right, float top)

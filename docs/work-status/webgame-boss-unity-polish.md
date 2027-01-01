@@ -4,6 +4,14 @@
 
 ## 현재 상태
 
+### 흑기사 바르덴의 공중검
+
+**공중검 외형 승인 완료.** [Trials.asset](../../Assets/10.Datas/Actor/Boss/Trial/Effects/Trials.asset)은 `EclipseEdge.asset`과 `EclipseSteel.mat`을 사용한다. 가드 폭은 66.6cm이고 검끝은 가드 중심에서 +Z로 1.82m다. 한 자루는 2,760삼각형이며 재질 슬롯은 하나다.
+
+재생성은 Blender 5.2에서 [EclipseEdge.py](../../Tools/BossPort/EclipseEdge.py)를 실행해 [JSON](../../Tools/BossPort/EclipseEdge.json)을 갱신한 뒤 `node Tools/BossPort/Port.mjs`와 Unity 편집 모드의 `BossTrialAuthoring.Polish(0,0)`을 차례로 실행한다.
+
+### 공중검 교체 전 11종 대련 기록
+
 새 영상은 청운으로 11종을 대련한 [기본 TPS 재촬영본](../전달용/Unity_BossEffects_TPS.mp4)이다. 아래의 직전 영상과 기존 검증 기록을 비교용으로 남겼다. **미술 품질과 조작감은 사용자 테스트 대기**다.
 
 영상은 2분 31.7초, 1280×720, 30fps로 직전 영상의 비교 구간 3개와 이번에 촬영한 19개 장면을 이어 붙였다. FFmpeg로 H.264 4,551프레임과 48kHz 스테레오 AAC를 끝까지 디코딩했다. 평균 음량은 −20.3dB, 피크는 −0.7dB였다. 본편 주 카메라를 사용하고 HUD는 제외했다. 장면 사이에 시작 위치와 체력을 복원했고 패드 입력을 자동화했다. 보스 효과음 재생 시각을 기록해 편집할 때 다시 섞었다. 전체 게임 소리와 플레이어 음성은 포함하지 않았다.

@@ -10,11 +10,23 @@ const meta=path=>fs.readFileSync(looks+path+'.meta','utf8');
 const guidOf=path=>meta(path).match(/^guid: (\w+)/m)?.[1];
 const fx=fs.readFileSync(looks+'Trials.asset','utf8');
 const decal=fs.readFileSync(looks+'GroundImprint.mat','utf8');
-const source=JSON.parse(fs.readFileSync('Tools/BossPort/AstralEdge.json','utf8'));
-const blade=fs.readFileSync(looks+'AstralEdge.asset','utf8');
-if(![0,1,2,3].every(region=>source.faces.some(f=>f.region===region))||
-   Number(blade.match(/indexCount: (\d+)/)?.[1])!==source.faces.length*3)problems.push(['공중검 면과 재질']);
-for(const path of ['AstralEdge.asset','AstralSteel.mat','GroundImprint.mat','Motes.mat'])
+const {points,normals,uv,indices}=JSON.parse(fs.readFileSync('Tools/BossPort/EclipseEdge.json','utf8'));
+const blade=fs.readFileSync(looks+'EclipseEdge.asset','utf8');
+const regions=uv.map(v=>Math.floor(v.x*8));
+if(!points.length||!indices.length||indices.length%3||normals.length!==points.length||uv.length!==points.length||
+   !normals.every(n=>Math.abs(Math.hypot(n.x,n.y,n.z)-1)<.001)||
+   !uv.every(v=>v.x>=0&&v.x<1&&v.y>=0&&v.y<=1)||
+   indices.some((i,k)=>!points[i]||regions[i]!==regions[indices[k-k%3]])||
+   ![0,1,2,3,4,5,6,7].every(region=>regions.includes(region))||
+   Number(blade.match(/vertexCount: (\d+)/)?.[1])!==points.length||
+   Number(blade.match(/indexCount: (\d+)/)?.[1])!==indices.length)problems.push(['공중검 면과 재질']);
+const tip=points.reduce((a,b)=>a.z>b.z?a:b,{z:-Infinity});
+const bladeLength=Number(fx.match(/bladeLength: ([\d.]+)/)?.[1]);
+if(tip.x!==0||tip.y!==0||!Number.isFinite(bladeLength)||Math.abs(tip.z-bladeLength)>.00001)
+ problems.push(['공중검 끝과 타격 위치']);
+if(!fs.readFileSync(looks+'EclipseSteel.mat','utf8').includes('guid: '+guidOf('EclipseSteel.shader')))
+ problems.push(['공중검 셰이더']);
+for(const path of ['EclipseEdge.asset','EclipseSteel.mat','GroundImprint.mat','Motes.mat'])
  if(!fx.includes('guid: '+guidOf(path)))problems.push(['효과 연결',path]);
 if(!decal.includes('guid: '+guidOf('Snare.png'))||!decal.includes('guid: '+guidOf('SnareNormal.png'))||
    !/textureType: 1\b/.test(meta('SnareNormal.png'))||!/sRGBTexture: 0/.test(meta('SnareNormal.png')))

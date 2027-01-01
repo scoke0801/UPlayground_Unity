@@ -12,8 +12,12 @@ namespace UPlayGround.Tool.Editor.Combat
         const string Looks=Root+"Effects/";
         static BossTrialEffects _effects;
 #pragma warning disable CS0649
-        [Serializable] class EdgeSource { public Vector3[] points; public Facet[] faces; }
-        [Serializable] class Facet { public int a,b,c,region; }
+        [Serializable] class EdgeSource
+        {
+            public Vector3[] points,normals;
+            public Vector2[] uv;
+            public int[] indices;
+        }
 #pragma warning restore CS0649
 
         static Texture2D Strand(string file,bool normal)
@@ -47,7 +51,7 @@ namespace UPlayGround.Tool.Editor.Combat
                 if(ShaderUtil.ShaderHasError(shader))throw new InvalidOperationException(shader.name);
                 return Produce(Looks+id+".mat",()=>new Material(shader));
             }
-            fx.steel=SurfaceOf("AstralSteel");
+            fx.steel=SurfaceOf("EclipseSteel");
             fx.decal=SurfaceOf("GroundImprint");
             fx.dust=SurfaceOf("Motes");
             fx.decal.SetTexture("_Silk",color);
@@ -55,29 +59,20 @@ namespace UPlayGround.Tool.Editor.Combat
             fx.cyclone=Load<GameObject>("Assets/03.Prefabs/Effects/Griffin/Griffin_SmallTornado.prefab");
             fx.projector=Resources.GetBuiltinResource<Mesh>("Cube.fbx");
             if(!fx.projector)throw new InvalidOperationException("데칼 투영 상자 누락");
-            fx.sword=Produce(Looks+"AstralEdge.asset",()=>new Mesh());
-            var model=Read<EdgeSource>("Tools/BossPort/AstralEdge.json");
-            var vertices=new Vector3[model.faces.Length*3];
-            var uv=new Vector2[vertices.Length];
-            var indices=new int[vertices.Length];
-            int i=0;
-            foreach(var face in model.faces)
-            {
-                void Corner(int id)
-                {
-                    vertices[i]=model.points[id];
-                    uv[i]=new Vector2(face.region,vertices[i].z);
-                    indices[i]=i;
-                    i++;
-                }
-                Corner(face.a); Corner(face.b); Corner(face.c);
-            }
+            var model=Read<EdgeSource>("Tools/BossPort/EclipseEdge.json");
+            int count=model.points.Length;
+            if(count==0 || model.normals.Length!=count || model.uv.Length!=count ||
+                model.indices.Length==0 || model.indices.Length%3!=0 ||
+                model.indices.Any(i=>i<0 || i>=count) ||
+                !Mathf.Approximately(model.points.Max(p=>p.z),fx.bladeLength))
+                throw new InvalidOperationException("공중검의 정점, 면 또는 검끝 위치를 확인하세요.");
+            fx.sword=Produce(Looks+"EclipseEdge.asset",()=>new Mesh());
             fx.sword.Clear();
-            fx.sword.vertices=vertices;
-            fx.sword.uv=uv;
-            fx.sword.triangles=indices;
-            fx.sword.RecalculateNormals();
-            fx.sword.RecalculateBounds();
+            fx.sword.vertices=model.points;
+            // 자루의 매끈한 면과 날의 각진 모서리를 Blender에서 정한 대로 유지한다.
+            fx.sword.normals=model.normals;
+            fx.sword.uv=model.uv;
+            fx.sword.triangles=model.indices;
             return fx;
         }
 

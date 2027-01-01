@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22cb1413d216a82468f9413b2cdf338e, type: 3}
   m_Name: Trials
   m_EditorClassIdentifier: UPlayGround.Actor::UPlayGround.Combat.BossTrialEffects
-  sword: {fileID: 4300000, guid: a7e762e5a3e3bd04e97448a7f3e74cc9, type: 2}
+  sword: {fileID: 4300000, guid: 40782a7a98e0b5e44b69e53e34c12d75, type: 2}
   projector: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
-  steel: {fileID: 2100000, guid: b171aea997acc8645b90668b16b1567b, type: 2}
+  steel: {fileID: 2100000, guid: e0a2eebcacd52e347a2efaa837d6b748, type: 2}
   dust: {fileID: 2100000, guid: 21916d9debab2094fbc65c4a37e1f5d0, type: 2}
   decal: {fileID: 2100000, guid: 28ad90ee480d0fb479c685c7d9b3c15e, type: 2}
   cyclone: {fileID: 2505726381452644774, guid: 9adf8920c0d384848816d63a20defe4e, type: 3}

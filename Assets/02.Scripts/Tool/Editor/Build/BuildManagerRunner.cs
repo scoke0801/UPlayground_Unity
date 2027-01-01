@@ -10,6 +10,7 @@ using UnityEditor.AddressableAssets.Build;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.Build.Reporting;
 using UnityEditor.Compilation;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.SceneManagement;
@@ -294,6 +295,7 @@ namespace UPlayGround.Tool.Editor.Build
                 sceneArray[i] = scenes[i];
 
             BuildOptions options = profile.GetBuildOptions();
+            EnsureActiveSceneHasPath(sceneArray);
 
             return BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
@@ -302,6 +304,17 @@ namespace UPlayGround.Tool.Editor.Build
                 target = profile.buildTarget,
                 options = options,
             });
+        }
+
+        /// <summary>lilToon 전처리는 빌드 씬을 훑은 뒤 원래 씬을 경로로 다시 열기 때문에 이름 없는 씬에서는 실패한다.</summary>
+        private static void EnsureActiveSceneHasPath(string[] scenes)
+        {
+            Scene active = SceneManager.GetActiveScene();
+            if (!string.IsNullOrEmpty(active.path) || scenes.Length == 0)
+                return;
+            if (active.isDirty)
+                throw new InvalidOperationException("저장하지 않은 새 씬이 열려 있습니다. 저장하거나 다른 씬을 연 뒤 빌드하세요.");
+            EditorSceneManager.OpenScene(scenes[0]);
         }
 
         private static void WritePlayerManifest(BuildManagerProfileSO profile, BuildPreflightInput input, string outputDirectory)

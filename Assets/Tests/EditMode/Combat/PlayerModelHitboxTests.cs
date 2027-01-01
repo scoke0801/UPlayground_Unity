@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UPlayGround.Data.Editor.Party;
 
 namespace UPlayGround.Combat.Tests
 {
@@ -17,8 +18,7 @@ namespace UPlayGround.Combat.Tests
         [TestCase("Woryeong", "Weapon/Sword_R", "Weapon/Sword_L")]
         public void 출전_모델의_손발과_장착_무기_판정을_각각_열고_닫는다(string model, string main, string sub)
         {
-            var root = PrefabUtility.LoadPrefabContents(
-                $"Assets/03.Prefabs/Actor/Player/Models/PlayerModel_{model}.prefab");
+            var root = PrefabUtility.LoadPrefabContents(PlayerModelAssets.PathFor(model));
             try
             {
                 // 대기 상태로 저장되는 모델도 출전 시에는 루트가 활성화된다.

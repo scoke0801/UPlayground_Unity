@@ -4,6 +4,7 @@
   "references": [
     "UPlayGround.Ability.Core",
     "UPlayGround.Data",
+    "UPlayGround.Data.Editor",
     "UPlayGround.Actor",
     "UPlayGround.Contracts",
     "UPlayGround.MotionSet.Core",

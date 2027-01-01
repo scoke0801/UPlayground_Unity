@@ -1,7 +1,7 @@
 // 착의용 목의 윗단을 얼굴의 경계에 맞춘 파생본만 만든다. 원본 그대로 재생성한다.
 if(Application.isPlaying)return "편집 전용";
 var folder="Assets/08.Models/Characters/Runtime/Player/Mukhwa/";
-var g=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab");
+var g=AssetDatabase.LoadAssetAtPath<GameObject>(UPlayGround.Data.Editor.Party.PlayerModelAssets.PathFor("Mukhwa"));
 var skins=g.GetComponentsInChildren<SkinnedMeshRenderer>(true);
 var f=skins.First(r=>r.name=="face_r02");
 var b=skins.First(r=>r.name=="NeckMesh25");

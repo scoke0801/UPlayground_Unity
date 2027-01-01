@@ -123,25 +123,16 @@ save(mat,(d/'Materials/Sway_Face.mat').read_text().split('  m_ValidKeywords:')[0
     m_Floats: []
     m_Colors: []
 ''')
-mg=meta(mat,2100000)
-fg=meta(d/'Meshes/Mukhwa_Eyelids.asset',4300000)
-pref=Path('Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab')
-src=pref.read_text()
-source='13f99c70e63cd784f8bc120e8b00803e'
-if 'm_Name: Eye_L' not in src:
- src=src.replace('    m_RemovedComponents:',f'''    - target: {{fileID: 1268382250540372308, guid: {source}, type: 3}}
-      propertyPath: m_Mesh
-      value: 
-      objectReference: {{fileID: 4300000, guid: {fg}, type: 2}}
-    m_RemovedComponents:''')
-for sign,name,id in [(-1,'Eye_L',7896452310020101000),(1,'Eye_R',7896452310020102000)]:
+# 분리 안구는 비교용 에셋으로만 만든다. 출전 얼굴에는 눈이 포함돼 있다.
+meta(mat,2100000)
+meta(d/'Meshes/Mukhwa_Eyelids.asset',4300000)
+for sign,name in [(-1,'Eye_L'),(1,'Eye_R')]:
  raw=(o/(name+'.bin')).read_bytes()
  center=np.frombuffer(raw,'f',3,8)
  pts=np.frombuffer(raw,'f',762*3,20).reshape(-1,3)
  tris=np.frombuffer(raw,'i',1520*3,20+762*12).reshape(-1,3)
  assert center[0]==39*sign and len(raw)==27404
  rot=np.array([[1,0,0],[0,-.0054944,.9999848],[0,-.9999848,-.0054944]])
- pos=rot@center*.001+[0,-1.457972,.0090109]
  xyz=pts@rot.T*.001
  normals=np.zeros_like(xyz)
  a,b1,c=xyz[tris].transpose(1,0,2)
@@ -178,60 +169,4 @@ for sign,name,id in [(-1,'Eye_L',7896452310020101000),(1,'Eye_R',789645231002010
  mesh=re.sub('m_Extent: .*','m_Extent: {x: 0.031, y: 0.024, z: 0.020}',mesh)
  asset=d/('Meshes/'+name+'.asset')
  save(asset,mesh)
- guid=meta(asset,4300000)
- if 'm_Name: '+name+'\n' in src:
-  src=re.sub('(&'+str(id+1)+'\\nTransform:[^&]*?m_LocalPosition: ).*',lambda m:m[1]+f'{{x: {pos[0]}, y: {pos[1]}, z: {pos[2]}}}',src)
-  continue
- src=src.replace('    m_AddedGameObjects:\n',f'''    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {{fileID: 5951727771879911625, guid: {source}, type: 3}}
-      insertIndex: -1
-      addedObject: {{fileID: {id+1}}}
-''')
- common='''  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}'''
- src+=f'''--- !u!1 &{id}
-GameObject:
-{common}
-  serializedVersion: 6
-  m_Component:
-  - component: {{fileID: {id+1}}}
-  - component: {{fileID: {id+2}}}
-  - component: {{fileID: {id+3}}}
-  m_Layer: 6
-  m_Name: {name}
-  m_TagString: Untagged
-  m_IsActive: 1
---- !u!4 &{id+1}
-Transform:
-{common}
-  m_GameObject: {{fileID: {id}}}
-  serializedVersion: 2
-  m_LocalRotation: {{x: 0, y: 0, z: 0, w: 1}}
-  m_LocalPosition: {{x: {pos[0]}, y: {pos[1]}, z: {pos[2]}}}
-  m_LocalScale: {{x: 1, y: 1, z: 1}}
-  m_Children: []
-  m_Father: {{fileID: 9117987287072951629}}
-  m_LocalEulerAnglesHint: {{x: 0, y: 0, z: 0}}
---- !u!33 &{id+2}
-MeshFilter:
-{common}
-  m_GameObject: {{fileID: {id}}}
-  m_Mesh: {{fileID: 4300000, guid: {guid}, type: 2}}
---- !u!23 &{id+3}
-MeshRenderer:
-{common}
-  m_GameObject: {{fileID: {id}}}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_LightProbeUsage: 1
-  m_RenderingLayerMask: 1
-  m_Materials:
-  - {{fileID: 2100000, guid: {mg}, type: 2}}
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
-'''
-assert src.count('propertyPath: m_Mesh\n')>=1 and '&9117987287072951629 stripped' in src
-save(pref,src)
+ meta(asset,4300000)

@@ -73,6 +73,8 @@ Unity 6(6000.3.21f1) URP 싱글플레이 TPS 액션 게임이다. Animancer Pro 
 
 ### 캐릭터·모션
 
+플레이어 모델 프리팹은 `Assets/03.Prefabs/Actor/Player/Models/PlayerModel_{이름}.prefab`만 생성·수정한다. Addressables의 `Player Models`에서 GUID를 대조한다. `Assets/08.Models/Characters/Runtime/Player/` 아래에는 메시·재질 등 부품만 두며 프리팹과 사본을 만들지 않는다.
+
 Tripo 기반 플레이어블 캐릭터는 원본 메시 품질을 유지한다. 거리별 LOD 메시를 만들거나 연결하지 않고 Unity Generate Mesh LODs와 LODGroup도 사용하지 않는다.
 
 | 작업 | 문서 | 놓치기 쉬운 점 |
@@ -90,7 +92,7 @@ Tripo 기반 플레이어블 캐릭터는 원본 메시 품질을 유지한다. 
 | 렉돌 | [렉돌 스킬](.claude/skills/uplayground-ragdoll/SKILL.md) | 스폰 프리팹 GUID와 기존 본별 조정 확인 |
 | 무기 모션 이식 | [리타게팅](Assets/docs/guide/WEAPON_MOTION_RETARGETING_GUIDE.md) | Constraint 오차만으로 정렬 완료를 판정하지 않음 |
 | NPC 일상 모션 | [NPC 모션](Assets/docs/guide/NPC_DAILY_ANIMATION_AUTHORING_GUIDE.md) | 기존 클립 재사용 우선 |
-| FX | [VFX 스킬](.claude/skills/uplayground-vfx/SKILL.md) | 기존 MotionEvent와 풀에 연결 |
+| FX | [VFX 스킬](.claude/skills/uplayground-vfx/SKILL.md) · [타격 VFX 스킬](.agents/skills/uplayground-impact-vfx/SKILL.md) | 휘두름과 기술은 MotionEvent, 명중은 ContactFeedbackSO로 구분하고 기존 입자 풀 사용 |
 
 ### 월드·환경
 

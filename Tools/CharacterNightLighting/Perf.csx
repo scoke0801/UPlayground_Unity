@@ -13,7 +13,7 @@ System.IO.Directory.CreateDirectory("output/CharacterNightLighting");
 var main = Camera.main;
 var ids = new[] { "Bom", "Danhong", "Eunseol", "Cheongun", "Geumhwi", "Mukhwa", "Woryeong", "Seolhwa" };
 var prefabs = ids.Select(id => AssetDatabase.LoadAssetAtPath<GameObject>(
-    "Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + id + ".prefab")).ToArray();
+    UPlayGround.Data.Editor.Party.PlayerModelAssets.PathFor(id))).ToArray();
 if (prefabs.Any(p => p == null)) throw new InvalidOperationException("모델 프리팹을 찾지 못했습니다.");
 const int warmup = 16, frames = 30;
 var samples = new long[frames, 14];

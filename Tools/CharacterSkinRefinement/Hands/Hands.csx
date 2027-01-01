@@ -6,7 +6,7 @@ foreach(var id in "TARGETS".Split(' ')){
 var pv=new PreviewRenderUtility();
 var temp=new System.Collections.Generic.List<UnityEngine.Object>();
 try{
-var g=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_"+id+".prefab");
+var g=AssetDatabase.LoadAssetAtPath<GameObject>(UPlayGround.Data.Editor.Party.PlayerModelAssets.PathFor(id));
 var rs=g.GetComponentsInChildren<SkinnedMeshRenderer>(true);
 var clay=new Material(Shader.Find("Universal Render Pipeline/Lit"));temp.Add(clay);clay.SetColor("_BaseColor",new Color(.78f,.8f,.83f,1));clay.SetFloat("_Smoothness",.19f);
 var shell=new Material(clay);temp.Add(shell);shell.SetColor("_BaseColor",new Color(.72f,.46f,.27f,1));

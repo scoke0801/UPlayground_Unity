@@ -9,6 +9,7 @@ using UPlayGround.Data.Actor;
 using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Data.Ability;
 using UPlayGround.Data.Combat;
+using UPlayGround.Data.Editor.Party;
 using UPlayGround.Gameplay.Ability;
 using UPlayGround.Data.EnumType;
 using UPlayGround.Data.Event;
@@ -249,12 +250,8 @@ namespace UPlayGround.Tool.Editor.Combat
 
         private static void ValidatePlayerMotionSetMatching(List<CombatValidationIssue> issues)
         {
-            const string playerModelFolder =
-                "Assets/03.Prefabs/Actor/Player/Models";
-            foreach (string guid in AssetDatabase.FindAssets(
-                         "t:Prefab", new[] { playerModelFolder }))
+            foreach (string path in PlayerModelAssets.Paths)
             {
-                string path = AssetDatabase.GUIDToAssetPath(guid);
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 if (prefab == null)
                     continue;

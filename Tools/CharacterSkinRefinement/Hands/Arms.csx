@@ -6,7 +6,7 @@ foreach(var id in "TARGETS".Split(' ')){
  var pv=new PreviewRenderUtility();
  var temp=new System.Collections.Generic.List<UnityEngine.Object>();
  try{
- var g=pv.InstantiatePrefabInScene(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_"+id+".prefab"));
+ var g=pv.InstantiatePrefabInScene(AssetDatabase.LoadAssetAtPath<GameObject>(UPlayGround.Data.Editor.Party.PlayerModelAssets.PathFor(id)));
  g.SetActive(true);g.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
  var an=g.GetComponentInChildren<Animator>(true);
  if(id=="Seolhwa"){

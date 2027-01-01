@@ -70,7 +70,7 @@ tick=()=>{
         {
             if(actor)UnityEngine.Object.DestroyImmediate(actor);
             id=shot[0];
-            actor=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_"+id+".prefab"));
+            actor=UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>(UPlayGround.Data.Editor.Party.PlayerModelAssets.PathFor(id)));
             actor.SetActive(true);
             var anim=actor.GetComponentInChildren<Animator>();
             foreach(var b in actor.GetComponentsInChildren<Behaviour>())

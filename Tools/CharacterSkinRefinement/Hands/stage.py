@@ -9,6 +9,7 @@ from PIL import Image
 from records import ROOT, load, MODELS
 from fit import ramp
 
+models=Path('Assets/03.Prefabs/Actor/Player/Models')
 runtime=Path('Assets/08.Models/Characters/Runtime/Player')
 production=Path('Assets/08.Models/Characters/Production/Player')
 zone_mats=['Mukhwa_AsterSkin','Snow_Skin','Danhong_SkinDetail','IB_Skin','Eunseol_Aster']
@@ -122,7 +123,7 @@ def material_files():
 
 def prefab(actor):
     folder=runtime/actor
-    path=next(folder.rglob('PlayerModel_'+actor+'.prefab'))
+    path=models/('PlayerModel_'+actor+'.prefab')
     raw=path.read_bytes()
     key=(folder/(actor+'_BodyFit.asset.meta')).read_bytes().splitlines()[1].split()[-1]
     ref=b'{fileID: 4300000, guid: '+key+b', type: 2}'
@@ -130,13 +131,6 @@ def prefab(actor):
         src=b'{fileID: -8541366017045045840, guid: 7d16a3c092d74fa3af61b96abbe2dab9, type: 3}'
         assert raw.count(b'm_Mesh: '+src)==1
         raw=raw.replace(b'm_Mesh: '+src,b'm_Mesh: '+ref)
-        # 대검 프리팹의 예전 몸체 오버라이드를 없애 공통 몸체를 상속한다.
-        variant=production/'Seolhwa/Greatsword/Seolhwa_Greatsword.prefab'
-        data=variant.read_bytes()
-        override=(b'    - target: {fileID: 7186116666337378870, guid: 73fb495b19462574fa8482c58c0b253c, type: 3}\n'
-                  b'      propertyPath: m_Mesh\n      value: \n      objectReference: '+src+b'\n')
-        assert data.count(override)==1
-        put(variant,data.replace(override,b''))
     else:
         marker=b'    - target: {fileID: -3187648741791818697, guid: 16ee8022aeb4050418c3320ae1c9a940, type: 3}'
         assert marker in raw and marker+b'\n      propertyPath: m_Mesh' not in raw
@@ -201,7 +195,9 @@ def preserve_originals(save, files):
 
 def install():
     files=[Path(p) for p in manifest.read_text(encoding='utf8').splitlines()]
-    assert files and all('..' not in p.parts and (p.is_relative_to(runtime) or p.is_relative_to(production)) for p in files)
+    allowed={models/('PlayerModel_'+actor+'.prefab') for actor in MODELS}
+    assert files and all('..' not in p.parts and (p in allowed if p.suffix=='.prefab' else
+                         p.is_relative_to(runtime) or p.is_relative_to(production)) for p in files)
     for path in files:
         assert path.read_bytes()==(original/path).read_bytes(),path
     preserve_originals(Path('ArtSource/BodyLayers/HandFit/Before.tar.xz'),files)

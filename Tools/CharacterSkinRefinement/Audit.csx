@@ -2,7 +2,7 @@ var b=new System.Text.StringBuilder();
 var scene="Assets/01.Scenes/Tests/Equipment/ActorLineup.unity";
 var deps=new HashSet<string>(AssetDatabase.GetDependencies(scene));
 foreach(var id in "Bom Mukhwa Cheongun Danhong Seolhwa Eunseol Geumhwi Woryeong".Split(' ')){
- var path="Assets/03.Prefabs/Actor/Player/Models/PlayerModel_"+id+".prefab";
+ var path=UPlayGround.Data.Editor.Party.PlayerModelAssets.PathFor(id);
  var g=AssetDatabase.LoadAssetAtPath<GameObject>(path);
  b.AppendLine(id+" "+deps.Contains(path));
  foreach(var r in g.GetComponentsInChildren<SkinnedMeshRenderer>(true)){

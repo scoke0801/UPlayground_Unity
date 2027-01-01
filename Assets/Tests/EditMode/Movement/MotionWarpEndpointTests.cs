@@ -7,6 +7,7 @@ using UPlayGround.Ability.UPlayGround;
 using UPlayGround.Animation;
 using UPlayGround.Data.Ability;
 using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Data.Editor.Party;
 using UPlayGround.Data.Event;
 using UPlayGround.MovementController;
 
@@ -240,9 +241,9 @@ namespace UPlayGround.Movement.Tests
         {
             var failures = new List<string>();
             int windowCount = 0;
-            foreach (string guid in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/03.Prefabs/Actor/Player/Models" }))
+            foreach (string path in PlayerModelAssets.Paths)
             {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(AssetDatabase.GUIDToAssetPath(guid));
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
                 var playerAnimator = prefab.GetComponentInChildren<PlayerActorAnimator>(true);
                 if (playerAnimator?.PlayerMotionSet == null)
                     continue;

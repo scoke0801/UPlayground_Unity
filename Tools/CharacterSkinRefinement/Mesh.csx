@@ -26,7 +26,7 @@ try
     foreach(var id in "Bom Danhong Eunseol Cheongun Geumhwi Mukhwa Woryeong Seolhwa".Split(' '))
     {
         var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(
-            "Assets/03.Prefabs/Actor/Player/Models/PlayerModel_"+id+".prefab");
+            UPlayGround.Data.Editor.Party.PlayerModelAssets.PathFor(id));
         var actor = UnityEngine.Object.Instantiate(prefab,stage.transform,false);
         try
         {

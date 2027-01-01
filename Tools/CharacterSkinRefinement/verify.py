@@ -45,7 +45,8 @@ for mask in Path("Assets/10.Datas/Player/Skin").glob('Zone_*.png'):
     meta = Path(str(mask)+'.meta').read_text(encoding="utf-8")
     assert 'sRGBTexture: 0' in meta and 'enableMipMap: 1' in meta
 base = Path('Assets/08.Models/Characters/Runtime/Player')
-for mesh in ('Worn','Torso'):
-    check_ref(base/f'Bom/Meshes/Bom_JawWeights{mesh}.asset',base/'Bom/PlayerModel_Bom.prefab')
-check_ref(base/'Mukhwa/Meshes/NeckMesh25_Joined.asset',Path('Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab'))
+models = Path('Assets/03.Prefabs/Actor/Player/Models')
+for mesh in ('Proportion/Bom_11_StarMage_Adult_Worn.asset', 'Refine/Bom_Contour_SkinTorso.asset'):
+    check_ref(base/'Bom'/mesh, models/'PlayerModel_Bom.prefab')
+check_ref(base/'Mukhwa/Meshes/NeckMesh25_Joined.asset', models/'PlayerModel_Mukhwa.prefab')
 print("부모 재질과 하위 재질, 마스크, 메시 참조 확인",len(paths))

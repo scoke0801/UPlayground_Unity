@@ -3,7 +3,8 @@
   "rootNamespace": "UPlayGround.Content.Tests",
   "references": [
     "UPlayGround.Ability.Core",
-    "UPlayGround.Data"
+    "UPlayGround.Data",
+    "UPlayGround.Data.Editor"
   ],
   "includePlatforms": [
     "Editor"

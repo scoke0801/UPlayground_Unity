@@ -18,8 +18,8 @@ models = Path("Assets/08.Models/Characters/Production/Player/Mukhwa")
 h = Path("Assets/08.Models/Characters/Runtime/Player/Mukhwa")
 rear = h / "Meshes/Silk11_Rear.asset"
 shared = models / "Sway25/Silk11.asset"
-base = h / "PlayerModel_Mukhwa.prefab"
-player = Path("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Mukhwa.prefab")
+prefabs = Path("Assets/03.Prefabs/Actor/Player/Models")
+player = prefabs / "PlayerModel_Mukhwa.prefab"
 party = Path("Assets/10.Datas/Party")
 definition = party / "PlayerCharacters/PlayerCharacterDefinition_Mukhwa.asset"
 icons = Path("Assets/04.Images/UI/Portrait")
@@ -78,17 +78,26 @@ for path in [tools / "Sway25_Humanoid.blend", tools / "Build.cs.txt", tools / "r
              src / "04_review/lite25/Overview.jpg", src / "04_review/sway25/Humanoid/RearJoin.png"]:
     check(path.is_file(), path)
 guid(models / "Lite25/BlackPlum25_Lite.prefab")
-guid(base)
-model = read(base)
-field(model, "m_Avatar", guid(h / "Sway25_Humanoid.fbx"))
-field(model, "m_Mesh", guid(rear))
+for path in h.parent.rglob("*"):
+    check(not path.name.lower().endswith((".prefab", ".prefab.meta")), f"부품 폴더에 프리팹이 남음 {path}")
+entries = re.findall(r"m_GUID: (\w+)\n    m_Address: Player/Model/(\S+)",
+                     read(groups / "Player Models.asset"))
+check(entries and len({name for _, name in entries}) == len(entries), "플레이어 모델 주소 누락 또는 중복")
+for key, name in entries:
+    check(guid(prefabs / f"PlayerModel_{name}.prefab") == key, f"{name} 정본 경로와 등록 GUID 불일치")
+model = read(player)
+# 의상 검수본에는 기존 체형과 Sway25 골격을 보존한다.
+under = read(models / "Under25/Mukhwa_Under25.prefab")
+field(under, "m_Avatar", guid(h / "Sway25_Humanoid.fbx"))
+check("m_SourcePrefab:" not in under and all(f"  m_Name: {part}\n" in under for part in ("InnerTop", "InnerShorts")),
+      "묵화 Under25 검수본과 의상")
 field(read(models / "Sway25/Humanoid/PlayerModel_BlackPlum25_Tall.prefab"), "m_Mesh", guid(shared))
 # 물리 구성과 저고리 보정의 실제 참조를 검사한다. 본 이름만 남은 경우도 검출한다.
-blocks = dict(re.findall(r"^--- !u!\d+ &(\d+)\n(.*?)(?=^--- !u!|\Z)", model, re.M | re.S))
+blocks = dict(re.findall(r"^--- !u!\d+ &(-?\d+)\n(.*?)(?=^--- !u!|\Z)", model, re.M | re.S))
 
 
 def ref(block, key):
-    match = re.search(rf"\b{key}: \{{fileID: (\d+)\}}", block)
+    match = re.search(rf"\b{key}: \{{fileID: (-?\d+)\}}", block)
     return match[1] if match else ""
 
 
@@ -102,40 +111,42 @@ check(sorted(cloth) == ["MC2_Bust", "MC2_Hair", "MC2_Locks", "MC2_Pendant", "MC2
       "묵화 물리 6종")
 coat_id = next((i for i, b in blocks.items() if b.startswith("SkinnedMeshRenderer:") and object_name(b) == "outfit"), "")
 coat = blocks.get(coat_id, "")
-fit = next((b for b in blocks.values() if "::UPlayGround.Animation.JointPoseCorrective\n" in b
-            and ref(b, "_body") == coat_id), "")
-entries = re.findall(r"^  - helper: .+\n    anchor: .+\n    end: .+$", fit, re.M)
+entries = [entry for b in blocks.values() if "::UPlayGround.Animation.JointPoseCorrective\n" in b
+           and ref(b, "_body") == coat_id
+           for entry in re.findall(r"^  - helper: .+\n    anchor: .+\n    end: .+$", b, re.M)]
 check(coat_id and len(entries) == 2, "저고리 어깨 보정 2개")
 for side in ("Left", "Right"):
     entry = next((e for e in entries if object_name(blocks.get(ref(e, "helper"), "")) == "Sleeve_" + side), "")
     helper = ref(entry, "helper")
     check(helper and f"  - {{fileID: {helper}}}\n" in coat
           and object_name(blocks.get(ref(entry, "anchor"), "")) == "SleevePivot_" + side
-          and object_name(blocks.get(ref(entry, "end"), "")) == side + "LowerArm", side + " 소매 연결")
+          and object_name(blocks.get(ref(entry, "end"), "")) == "Bind_" + side + "LowerArm", side + " 소매 연결")
 mesh = read(rear)
 check(re.findall(r"^ +indexCount: (\d+)", mesh, re.M) == ["65751"], "뒷머리 인덱스")
 check("m_VertexCount: 17524\n" in mesh, "뒷머리 정점")
 check(hashlib.sha256(mesh.encode()).hexdigest() ==
       "83427e7f7a2ab86a82489a2185a5b39d40d5abad4eeee86b67d7c457e51419b0", "뒷머리 기준 해시")
-# 공용 골격으로 전환한 출전본은 독립 프리팹이다. 제작본과 출전본의 실제 연결을 따로 확인한다.
-v = read(player)
-live = dict(re.findall(r"^--- !u!\d+ &(-?\d+)\n(.*?)(?=^--- !u!|\Z)", v, re.M | re.S))
-roots = [ref(b, "m_GameObject") for b in live.values()
+# 얼굴과 신체, 대화 표정 구동이 모두 같은 출전 프리팹에 있어야 한다.
+roots = [ref(b, "m_GameObject") for b in blocks.values()
          if b.startswith("Transform:") and ref(b, "m_Father") == "0"]
-check(len(roots) == 1 and "\n  m_Name: PlayerModel_Mukhwa\n" in live.get(roots[0], ""), "묵화 프리팹 이름")
-root_components = "\n".join(b for b in live.values() if ref(b, "m_GameObject") in roots)
+check(len(roots) == 1 and "\n  m_Name: PlayerModel_Mukhwa\n" in blocks.get(roots[0], ""), "묵화 프리팹 이름")
+root_components = "\n".join(b for b in blocks.values() if ref(b, "m_GameObject") in roots)
 field(root_components, "m_Avatar", guid(Path("Assets/08.Models/Characters/Production/Base/AsterMotion/AsterMotion.fbx")))
 field(root_components, "_definition", guid(definition))
+check(not re.search(r"^  m_Name: Eye_[LR]$", model, re.M), "얼굴에 포함된 안구와 분리 안구 중복")
 for part, mesh_path, material_path in [
-        ("face_r02", "Refine/Portrait_Mukhwa_Eyelids.asset", "Refine/Portrait_Sway_Face_21_0.mat"),
-        ("Body25", "ChestMotion_Body25.asset", "Materials/Mukhwa_AsterSkin.mat"),
+        ("face_r02", "Meshes/face_r02.asset", "Materials/Sway_Face.mat"),
+        ("Body25", "Refine/Mukhwa_Contour_Body25.asset", "Materials/Mukhwa_AsterSkin.mat"),
         ("Silk11", "Meshes/Silk11_Rear.asset", "Materials/Sway_Hair.mat")]:
-    renderers = [b for b in live.values() if b.startswith("SkinnedMeshRenderer:")
-                 and f"\n  m_Name: {part}\n" in live.get(ref(b, "m_GameObject"), "")]
-    check(len(renderers) == 1 and "\n  m_Enabled: 1\n" in renderers[0], f"{part} 출전 렌더러")
+    renderers = [i for i, b in blocks.items() if b.startswith("SkinnedMeshRenderer:") and object_name(b) == part]
+    check(len(renderers) == 1 and "\n  m_Enabled: 1\n" in blocks[renderers[0]], f"{part} 출전 렌더러")
     if len(renderers) == 1:
-        field(renderers[0], "m_Mesh", guid(h / mesh_path))
-        check(f"fileID: 2100000, guid: {guid(h / material_path)}" in renderers[0], f"{part} 재질")
+        renderer = blocks[renderers[0]]
+        check(f"m_Mesh: {{fileID: 4300000, guid: {guid(h / mesh_path)}," in renderer, f"{part} 메시")
+        check(f"fileID: 2100000, guid: {guid(h / material_path)}" in renderer, f"{part} 재질")
+        if part == "face_r02":
+            check(ref(root_components, "eyelids") == ref(root_components, "face") == renderers[0],
+                  "표정과 머리 방향의 얼굴 참조")
 for group, path, address in [("Player Models", player, "Model"),
                              ("Player Character Definitions", definition, "Definition")]:
     check(f"m_GUID: {guid(path)}\n    m_Address: Player/{address}/Mukhwa\n"

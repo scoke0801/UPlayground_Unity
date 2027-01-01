@@ -73,8 +73,14 @@ def bake(id, slots):
 def vertex_zones(id,slots):
     # 기존 런타임 메시의 UV3만 바꾼 파생본이다. 두 번째 스트림 외에는 바이트 단위로 복제한다.
     folder=paths["Bom_NeckShade"].parents[1]
-    model=folder/"PlayerModel_Bom.prefab"
+    model=Path("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Bom.prefab")
     prefab=model.read_bytes()
+    # 이전 메시용 베이크로 이후에 교체한 체형을 덮어쓰지 않는다.
+    for suffix in ("Worn","Torso"):
+        keys=[re.search(rb'guid: (\w+)',p.read_bytes())[1] for p in
+              (folder/"Meshes"/f"Bom_{part}{suffix}.asset.meta" for part in ("NeckShade","JawWeights")) if p.exists()]
+        if sum(prefab.count(key) for key in keys)!=1:
+            raise ValueError(f"봄 정본의 {suffix} 메시가 달라 이전 턱 가중치 적용을 중단합니다.")
     for slot,suffix in zip(slots,["Worn","Torso"],strict=True):
         src=folder/"Meshes"/f"Bom_NeckShade{suffix}.asset"
         dst=folder/"Meshes"/f"Bom_JawWeights{suffix}.asset"

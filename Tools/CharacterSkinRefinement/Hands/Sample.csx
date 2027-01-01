@@ -4,12 +4,11 @@ var dir="output/skin-hands/STAGE/";
 System.IO.Directory.CreateDirectory(dir);
 var log=new System.Text.StringBuilder();
 var targets="TARGETS".Split(' ');
-var folder="Assets/03.Prefabs/Actor/Player/Models/";
 foreach(var row in System.IO.File.ReadAllLines("ArtSource/BodyLayers/CombatFit/models.txt")){
  var fields=row.Split('|');var id=fields[0];if(System.Array.IndexOf(targets,id)<0)continue;
  var pv=new PreviewRenderUtility();var mesh=new Mesh();var graph=UnityEngine.Playables.PlayableGraph.Create();
  try{
- var g=pv.InstantiatePrefabInScene(AssetDatabase.LoadAssetAtPath<GameObject>(folder+"PlayerModel_"+id+".prefab"));g.SetActive(true);g.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
+ var g=pv.InstantiatePrefabInScene(AssetDatabase.LoadAssetAtPath<GameObject>(UPlayGround.Data.Editor.Party.PlayerModelAssets.PathFor(id)));g.SetActive(true);g.transform.SetPositionAndRotation(Vector3.zero,Quaternion.identity);
  var an=g.GetComponentInChildren<Animator>(true);an.enabled=true;an.applyRootMotion=false;an.cullingMode=AnimatorCullingMode.AlwaysAnimate;
  if(id=="Seolhwa"){
  var source=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/08.Models/Characters/Production/Player/Seolhwa/Seolhwa_Fit.fbx");

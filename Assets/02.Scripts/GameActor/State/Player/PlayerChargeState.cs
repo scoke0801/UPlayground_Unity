@@ -124,6 +124,7 @@ namespace UPlayGround.State
         internal float VisibleChargeTime => _isFired ? 0f : playerController.GetChargeHoldTime() + _savedTime;
         internal float VisibleDrawRatio => _isFired ? 0 : _chargeRatio;
         internal bool ShowingCharge => !_isFired;
+        internal bool HoldsFacing => !_isFired && _combat?.DrawSettings?.holdFacing == true;
         internal bool UsesActionWalk => !_isFired && _combat?.DrawSettings is { drawWalkSpeed: > 0 };
         internal float VisibleChantCells
         {
@@ -650,7 +651,7 @@ namespace UPlayGround.State
         public override void UpdateRotation(ref Quaternion currentRotation, float deltaTime)
         {
             if (_isFired && (_ram || _combat.DrawSettings?.consumeFervor == true)) return;
-            if (_rotating && !_isFired) return;
+            if ((_rotating && !_isFired) || HoldsFacing) return;
             // 시위를 놓은 뒤 화살이 떠나기 전에 이동 방향으로 몸을 돌리지 않는다.
             if (_combat.DrawSettings is { drawWalkSpeed: > 0 } && TryFaceAim(ref currentRotation, deltaTime)) return;
             Transform rotTarget = CameraManager.Instance.GetLockOnTarget() ?? _softRotationTarget;

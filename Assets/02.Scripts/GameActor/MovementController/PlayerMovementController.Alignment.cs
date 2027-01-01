@@ -34,6 +34,7 @@ namespace UPlayGround.MovementController
         /// <summary>선딜이 정렬 창보다 짧은 모션도 첫 판정 전에 방향을 확정한다.</summary>
         public void CompleteActionAlignmentBeforeHit()
         {
+            if (CurrentState is PlayerChargeState { HoldsFacing: true }) return;
             if (_actionAlignmentRemaining <= 0f || Motor == null
                 || !Services.TryGet<ILockOnTargetService>(out var targets)) return;
             Transform target = targets.GetLockOnTarget();
@@ -47,6 +48,8 @@ namespace UPlayGround.MovementController
         {
             Quaternion before = currentRotation;
             base.UpdateRotation(ref currentRotation, deltaTime);
+            // 모으는 동안에는 시작 정렬 시간도 소모하지 않고, 놓은 뒤에만 락온 정렬을 적용한다.
+            if (CurrentState is PlayerChargeState { HoldsFacing: true }) return;
             if (_alignmentProfile == null || !IsAlignedAction(CurrentState?.StateId ?? ActorStateId.None))
             { _actionAlignmentRemaining = 0f; return; }
             // 가드도 시작 정렬이 끝나면 방향을 유지해야 옆으로 이동한 적을 자동 방어하지 않는다.

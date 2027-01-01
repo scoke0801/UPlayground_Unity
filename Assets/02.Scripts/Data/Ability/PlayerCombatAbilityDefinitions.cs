@@ -107,6 +107,8 @@ namespace UPlayGround.Data.Ability
         [Min(0)] public float readySeconds;
         [Min(0)] public float readyDamageMultiplier = 1f;
 
+        [Tooltip("모으는 동안 락온과 이동 입력으로 몸을 돌리지 않는다. 놓은 뒤에는 공격 방향을 보정한다.")]
+        public bool holdFacing;
         [Min(0)] public float drawWalkSpeed;
         [Range(0, 1)] public float minimumDrawDamage;
 

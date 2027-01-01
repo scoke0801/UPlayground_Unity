@@ -88,16 +88,26 @@ namespace UPlayGround.Combat
         public static void ShowHitFx(in CombatFeedbackContext context)
         {
             var profile = context.Hit.ContactFeedback;
-            if (profile != null && profile.particles != null &&
-                Services.TryGet<IParticleEffectService>(out var pool))
+            var prefab = profile != null ? profile.ParticlesAt(context.Hit.IsHaftContact) : null;
+            if (prefab != null && Services.TryGet<IParticleEffectService>(out var pool))
             {
-                var particles = pool.RentParticles(profile.particles, profile.capacity);
+                var particles = pool.RentParticles(prefab, profile.capacity);
                 // 풀 상한에 걸렸을 때 일반 FX를 추가 생성하지 않는다.
                 if (particles == null) return;
-                particles.transform.localScale = profile.particles.transform.localScale
+                particles.transform.localScale = prefab.transform.localScale
                     * (profile.particleScale * ContactGain(context.Hit));
-                var rotation = ResolveHitFxRotation(context.AttackDirection);
-                particles.transform.SetPositionAndRotation(context.HitPoint,
+                var point = context.HitPoint;
+                var direction = context.AttackDirection;
+                if (profile.faceCamera && CameraMgr?.GetMainCamera() is { } camera)
+                    direction = camera.transform.forward;
+                if (profile.groundImpact)
+                {
+                    direction.y = 0f;
+                    if (!context.Hit.WasAirborne && context.Hit.Victim != null)
+                        point.y = context.Hit.Victim.transform.position.y;
+                }
+                var rotation = ResolveHitFxRotation(direction);
+                particles.transform.SetPositionAndRotation(point,
                     rotation == default ? Quaternion.identity : rotation);
                 // 0초 버스트를 먼저 방출하고, 꼬리 입자만 자연 소멸시킨다.
                 particles.Simulate(0.001f, true, true, false);
@@ -188,7 +198,7 @@ namespace UPlayGround.Combat
                 if (tier.maxDuration > 0f)
                 {
                     var profile = hit.ContactFeedback;
-                    bool haft = hit.WeaponHit.thrust && hit.Attacker.Techniques?.IsHaftContact(hit.HitPoint) == true;
+                    bool haft = hit.IsHaftContact;
                     string dedicated = profile != null && !exposed ? profile.SoundAt(hit.SpentCells, haft) : null;
                     string sound = ContactSound(Svc.Sound, dedicated, tier.sound, isCritical && !exposed);
                     bool useDedicated = sound != null && sound == dedicated;
@@ -363,6 +373,7 @@ namespace UPlayGround.Combat
             var reaction = attack.ResolveReactionData();
             float duration, scale, pulse, victimDuration;
             float gain = 1f, slowDuration = 0f, slowScale = 1f;
+            float? focusDegrees = null;
             float downward = attack.contactFeedback != null ? attack.contactFeedback.downwardKick : 0f;
             if (policy != null)
             {
@@ -378,6 +389,8 @@ namespace UPlayGround.Combat
                 pulse = tier.pulse;
                 victimDuration = tier.VictimDuration(duration);
                 gain = policy.ContactGain(duration);
+                if (tier.maxDuration > 0f)
+                    focusDegrees = duration > 0f ? tier.focusDegrees : 0f;
                 if (!skipCamera && (contactRole ?? attack.impactRole) == PlayerImpactRole.Heavy
                     && policy.decisiveThreshold > 0f && duration >= policy.decisiveThreshold)
                 {
@@ -404,7 +417,8 @@ namespace UPlayGround.Combat
                     $"[대표 타격] 모션={attack.motionKey} 단계={attack.hitPhaseIndex} 역할={contactRole ?? attack.impactRole} " +
                     $"노출={exposed} 운동표본={attack.HasMotionImpact} 정지요청={duration:F4} 시각={Time.unscaledTime:F4}",
                     attack.attacker);
-            if (!skipCamera) CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attack), camera, gain, downward);
+            if (!skipCamera)
+                CameraMgr?.CombatCamera?.PlayPlayerAttackHit(ToCameraContext(attack), camera, gain, downward, focusDegrees);
             if (killed && !external && attack.hitTarget != null)
                 CameraMgr?.CombatCamera?.TryPlayKill(attack.hitTarget.transform);
             ApplyPlayerAttackLocalHitStop(attack, victim, duration, victimDuration, scale, pulse,

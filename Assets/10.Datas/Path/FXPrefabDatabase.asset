@@ -68,8 +68,8 @@ MonoBehaviour:
     prefab: {fileID: 4231482995727018640, guid: cd799f62aab418c4d8efed7992b9f568, type: 3}
     description: "\uC804\uB9AC\uD488 \uBB36\uC74C \uB3C4\uCC29 \uAC15\uC870"
   - key: SeolA_DiveImpact
-    prefab: {fileID: 5708397207336495785, guid: 2e09796647eaefd49b2f97f93db849e4, type: 3}
-    description: 설아 궁극기 단발 착탄
+    prefab: {fileID: 5140331265638661286, guid: be4ac7546c8875249abf3fa1a0f73df8, type: 3}
+    description: 은설 오의 옥빛 깃 착탄
   - key: Volley_Aim
     prefab: {fileID: 5901817924176636293, guid: 920bca6da0cef054d80b38a74e42418d, type: 3}
     description: 유성시 낙하지 조준

@@ -230,6 +230,40 @@ namespace UPlayGround.EditorTools.Tests
         }
 
         [Test]
+        public void 무기_검광의_재생_시간은_다른_무기가_같은_효과를_빌릴_때_복원된다()
+        {
+            var root = new GameObject("검광 풀 검사");
+            root.SetActive(false);
+            var prefab = new GameObject("공유 검광");
+            prefab.SetActive(false);
+            try
+            {
+                var main = prefab.AddComponent<ParticleSystem>().main;
+                main.simulationSpeed = 1.5f;
+                var child = new GameObject("잔광");
+                child.transform.SetParent(prefab.transform, false);
+                var glow = child.AddComponent<ParticleSystem>().main;
+                glow.simulationSpeed = 3f;
+                IParticleEffectService pool = root.AddComponent<GameObjectManager>();
+                var first = pool.RentParticles(prefab, 1, default, 1.5f);
+                Assert.AreEqual(1f, first.main.simulationSpeed);
+                Assert.AreEqual(2f, first.transform.GetChild(0).GetComponent<ParticleSystem>().main.simulationSpeed);
+                Assert.AreEqual(1.5f, main.simulationSpeed);
+                pool.ReturnParticles(first, true);
+                var second = pool.RentParticles(prefab, 1);
+                Assert.AreSame(first, second);
+                Assert.AreEqual(1.5f, second.main.simulationSpeed);
+                Assert.AreEqual(3f, second.transform.GetChild(0).GetComponent<ParticleSystem>().main.simulationSpeed);
+                pool.ReturnParticles(second, true);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(root);
+                UnityEngine.Object.DestroyImmediate(prefab);
+            }
+        }
+
+        [Test]
         public void AuthoredEmittersKeepCompatibleVelocityCurvesAcrossWindChanges()
         {
             var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();

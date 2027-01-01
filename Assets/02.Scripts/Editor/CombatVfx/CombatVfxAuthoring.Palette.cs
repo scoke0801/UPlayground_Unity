@@ -54,14 +54,13 @@ namespace UPlayGround.Editor
                 Quaternion.Euler(0, i * 120 + 103 * t, 0) * new Vector3(0, .065f, 1));
             Ribbon("Petals", 6, .078f, (i,t) =>
                 Quaternion.Euler(0, i * 60f, 0) * new Vector3(.18f * Mathf.Sin(2 * t * Mathf.PI), .1f + .47f * t, Mathf.Sin(t * Mathf.PI)));
-            Ribbon("Wings", 2, .09f, (i,t) =>
-                new Vector3((i == 0 ? -1 : 1) * (.12f + .93f * t), t * t * .5f, -.44f * Mathf.Sin(Mathf.PI * t)));
             FastVariant("AzureCut", 2.35f, .52f);
             FastVariant("FrostEdge", 2.35f, .52f);
             FastVariant("SilkCut", 1.75f, .6f);
             FastVariant("LanceThrust", 1.48f, .7f);
             FastVariant("LeafLoose", 1.55f, .7f);
             FastVariant("SunLoose", 1.64f, .78f);
+            FastVariant("ScarletWheel", 3.9f, .84f);
             CreateAccents();
         }
 
@@ -151,6 +150,61 @@ namespace UPlayGround.Editor
                 new Keyframe(.61f, .97f), new Keyframe(1, 1)));
         }
 
+        // 개별 입자가 발동점을 벗어나면서 감속한다. 한 덩어리로 늘어나는 리본과 달리
+        // 파편마다 도달 거리와 사라지는 시간이 다르다.
+        private static void PrismBurst(Transform root, string name, Material material, Color color, short count,
+            float lifetime, float size, float speed, float angle, float elevation)
+        {
+            var ps = Layer(root, name, material, color, lifetime, size, count);
+            var main = ps.main;
+            main.startLifetime = new ParticleSystem.MinMaxCurve(.58f * lifetime, lifetime);
+            main.startSpeed = new ParticleSystem.MinMaxCurve(.45f * speed, speed);
+            main.startRotation = new ParticleSystem.MinMaxCurve(-.85f, .85f);
+            main.startSize = new ParticleSystem.MinMaxCurve(.45f * size, size);
+            var shape = ps.shape;
+            shape.enabled = true;
+            shape.shapeType = ParticleSystemShapeType.Cone;
+            shape.rotation = new Vector3(-elevation, 0, 0);
+            shape.radius = .18f;
+            shape.angle = angle;
+            var velocity = ps.velocityOverLifetime;
+            velocity.enabled = true;
+            velocity.speedModifier = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0, 1, 1, .18f));
+            var spin = ps.rotationOverLifetime;
+            spin.enabled = true;
+            spin.z = new ParticleSystem.MinMaxCurve(-3.1f, 3.1f);
+            var sizeOverLife = ps.sizeOverLifetime;
+            sizeOverLife.enabled = true;
+            sizeOverLife.size = new ParticleSystem.MinMaxCurve(1f,
+                new AnimationCurve(new Keyframe(0, .32f), new Keyframe(.17f, 1), new Keyframe(1, 0)));
+            var renderer = ps.GetComponent<ParticleSystemRenderer>();
+            renderer.SetActiveVertexStreams(new List<ParticleSystemVertexStream>
+            {
+                ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color,
+                ParticleSystemVertexStream.UV, ParticleSystemVertexStream.AgePercent
+            });
+        }
+
+        private void CreatePrismAccents()
+        {
+            var shard = Read<Material>(Effects + "Brush/PrismShard.mat");
+            var star = Read<Material>(Effects + "Brush/RayStar.mat");
+            var mist = Read<Material>(Effects + "Brush/TwilightMist.mat");
+            Make("Veil", t =>
+            {
+                PrismBurst(t, "그림자 안개", mist, new Color(.32f, .14f, .77f, .77f), 5, .48f, 1.03f, 2.2f, 64, 90);
+                PrismBurst(t, "자수정 꽃잎", shard, Violet, 12, .52f, .28f, 5.9f, 48, 90);
+                PrismBurst(t, "달빛 파편", shard, Ice, 8, .38f, .16f, 6.5f, 70, 90);
+                PrismBurst(t, "금빛 잔광", star, Gold, 17, .63f, .17f, 5.1f, 65, 90);
+            });
+            Make("Wheel", t =>
+            {
+                PrismBurst(t, "불꽃 파편", shard, Vermilion, 9, .29f, .24f, 6.3f, 65, 16);
+                Spray(t, Amber, 7, 4f, .22f, 55);
+            });
+            Make("Plume", t => PrismBurst(t, "비취 깃털", shard, Jade, 8, .32f, .19f, 5.4f, 25, 5));
+        }
+
         private void Shine(Transform t, Color color, float size)
         {
             var ps = Layer(t, "반사광", _glow, Color.Lerp(color, Color.white, .32f), .135f, size, 1);
@@ -232,17 +286,15 @@ namespace UPlayGround.Editor
             Make("Quake", t => { Dust(t, Amber, false); Trace(t, "Ripple", Amber, 1.45f, .27f); });
             Make("Roar", t => Trace(t, "Ripple", Gold, 2.6f, .36f, .17f));
             Make("Rise", t => { Spray(t, Amber, 11, 5, .29f, 26); t.GetChild(0).localRotation = Quaternion.Euler(-66, 0, 0); });
-            Make("Wheel", t => { Trace(t, "Wings", Vermilion, 1.15f); Spray(t, Amber, 7, 4f, .22f, 55); });
+            CreatePrismAccents();
             Make("Fork", t => { Trace(t, "Cross", Ice, 1.04f, .19f, .78f); Shine(t, Ice, .86f); });
             Make("Fangs", t => Trace(t, "TwinPoints", Ice, 1f, .165f, .58f));
-            Make("Veil", t => { Trace(t, "Wings", Ice, 1.1f, .26f); Motes(t, Violet, .8f, .34f); });
             Make("Draw", t => { Trace(t, "Shear", Ice, 1.2f, .16f); Spray(t, Ice, 6, 4, .16f, 46); });
             Make("Frost", t => { Trace(t, "Ripple", Ice, 1.55f); Spray(t, Ice, 10, 4, .21f); });
             Make("Thrust", t => { Trace(t, "Tunnel", Vermilion, 1.44f, .2f, .72f); Spray(t, Amber, 8, 6f, .19f, 27); });
             Make("Lotus", t => Trace(t, "Petals", Vermilion, 1.8f, .34f));
             Make("Guard", t => { Trace(t, "Bash", Gold, 1.22f, .2f, .63f); Spray(t, Gold, 8, 4.6f, .19f, 47); });
             Make("Ward", t => { Trace(t, "Petals", Gold, 1.25f, .37f); Motes(t, Gold, 1.2f, .28f); });
-            Make("Plume", t => Trace(t, "Wings", Jade, .85f, .18f));
             Make("Nock", t => Motes(t, Jade, .48f, .18f));
             Make("Volley", t => Spray(t, Jade, 9, 6, .19f, 23));
             Make("Star", t => { Trace(t, "Ripple", Violet, 1.35f, .22f); Trace(t, "Petals", Ice, .78f, .23f); });

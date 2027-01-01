@@ -88,6 +88,7 @@ MonoBehaviour:
     stanceSeconds: 0.18
     readySeconds: 1.5
     readyDamageMultiplier: 1
+    holdFacing: 1
     drawWalkSpeed: 0
     minimumDrawDamage: 0
     interruptActions: 5

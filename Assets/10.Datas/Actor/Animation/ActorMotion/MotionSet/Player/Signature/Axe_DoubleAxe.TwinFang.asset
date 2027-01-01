@@ -109,9 +109,6 @@ MonoBehaviour:
       clipEndTime: 1.7
       playbackSpeed: 1
       events:
-      - rid: 805018002
-      - rid: 805018001
-      - rid: 805018000
       - rid: 100001
       - rid: 100002
       - rid: 100003
@@ -119,7 +116,6 @@ MonoBehaviour:
       - rid: 100005
       - rid: 100006
       - rid: 100007
-      - rid: 8804564316611150199
     internalBlendDuration: 0.1
     baseLayerIndex: 0
     globalEvents: []
@@ -127,8 +123,6 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: -2
-      type: {class: , ns: , asm: }
     - rid: 100001
       type: {class: WeaponTechniqueEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -235,7 +229,7 @@ MonoBehaviour:
         globalStartTimeOffset: 0
         technique: 39
         firstPhase: 0
-        duration: 0.72
+        duration: 0.54
         delay: 0
         interval: 0
         radius: 0
@@ -279,7 +273,7 @@ MonoBehaviour:
         pastTarget: 0
         aimSeconds: 0
         aimSpeed: 0
-        deadZone: 0
+        deadZone: 0.18
         followRate: 0
         radiusPerCell: 0
         chantScale: 0
@@ -353,7 +347,7 @@ MonoBehaviour:
         markerKey: 
         burstKey: 
         fallingVisual: {fileID: 0}
-        landingParticles: {fileID: 0}
+        landingParticles: {fileID: 8503585341284643283, guid: 71537b68e66da114c909a689c4c39baa, type: 3}
         showerKey: 
         fallHeight: 0
         visualScale: 0
@@ -440,7 +434,7 @@ MonoBehaviour:
         markerKey: 
         burstKey: 
         fallingVisual: {fileID: 0}
-        landingParticles: {fileID: 0}
+        landingParticles: {fileID: 640866478467929806, guid: c910c8ecc84fe68449d62095277b783d, type: 3}
         showerKey: 
         fallHeight: 0
         visualScale: 0
@@ -533,155 +527,3 @@ MonoBehaviour:
         audioClip: {fileID: 0}
         volume: 0.85
         is3D: 1
-    - rid: 805018000
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.17
-        endTime: 0.18
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        particlePrefab: {fileID: 1221697479468009603, guid: c7035ac26e9a516428785e75226a1a2d, type: 3}
-        replacesWeaponTrail: 1
-        scale: 1.56
-        poolCapacity: 6
-        preparedWindup:
-          rid: -2
-        spawnPointName: 
-        offset: {x: 0, y: 1, z: 0.64}
-        rotationOffset: {x: 0, y: 180, z: 76}
-        attachToTarget: 0
-        detachAfterSpawn: 0
-        useSpawnRotation: 1
-        destroyOnFinish: 0
-        particleLifeTime: 2
-        projectToGround: 0
-        useCurrentHitTarget: 0
-        playerGroundRadius: {x: 0, y: 0}
-        groundProbeDistance: 2
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 4294967295
-    - rid: 805018001
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.79
-        endTime: 0.8
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3783590908752521272, guid: a5e862a822ebc0744a873392fd36220f, type: 3}
-        replacesWeaponTrail: 1
-        scale: 0.84
-        poolCapacity: 6
-        preparedWindup:
-          rid: -2
-        spawnPointName: 
-        offset: {x: 0, y: 1.08, z: 0.21}
-        rotationOffset: {x: 0, y: -90, z: 0}
-        attachToTarget: 0
-        detachAfterSpawn: 0
-        useSpawnRotation: 1
-        destroyOnFinish: 0
-        particleLifeTime: 2
-        projectToGround: 0
-        useCurrentHitTarget: 0
-        playerGroundRadius: {x: 0, y: 0}
-        groundProbeDistance: 2
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 4294967295
-    - rid: 805018002
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.79
-        endTime: 0.8
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3429377076586349404, guid: afcefceb18c2db547bfcec7ebf3a40d9, type: 3}
-        replacesWeaponTrail: 0
-        scale: 0.5
-        poolCapacity: 8
-        preparedWindup:
-          rid: -2
-        spawnPointName: 
-        offset: {x: 0, y: 1, z: 0.65}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 0
-        detachAfterSpawn: 0
-        useSpawnRotation: 1
-        destroyOnFinish: 0
-        particleLifeTime: 2.5
-        projectToGround: 0
-        useCurrentHitTarget: 0
-        playerGroundRadius: {x: 0, y: 0}
-        groundProbeDistance: 2
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 4294967295
-    - rid: 8804564316611150199
-      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
-      data:
-        startTime: 0.79
-        endTime: 0.8
-        timeLink:
-          enabled: 0
-          mode: 0
-          linkedMotionId: 
-          markerId: 
-          startValue: 0
-          endValue: 0
-        reentryPolicy: 0
-        executionOrder: 0
-        dispatchMode: 0
-        evaluationPhase: 0
-        globalStartTimeOffset: 0
-        particlePrefab: {fileID: 6626083485747410472, guid: 8cda28241a02ab147ac00dd9f014e8d7, type: 3}
-        replacesWeaponTrail: 0
-        scale: 1.21
-        poolCapacity: 8
-        preparedWindup:
-          rid: -2
-        spawnPointName: 
-        offset: {x: 0, y: 0.95, z: 1.48}
-        rotationOffset: {x: 0, y: 0, z: 0}
-        attachToTarget: 0
-        detachAfterSpawn: 0
-        useSpawnRotation: 1
-        destroyOnFinish: 0
-        particleLifeTime: 1
-        projectToGround: 1
-        useCurrentHitTarget: 0
-        playerGroundRadius: {x: 0, y: 0}
-        groundProbeDistance: 4
-        groundLayers:
-          serializedVersion: 2
-          m_Bits: 9

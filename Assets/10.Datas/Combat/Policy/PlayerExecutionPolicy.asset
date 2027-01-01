@@ -172,6 +172,7 @@ MonoBehaviour:
     pulse: 0.02
     punch: 0.08
     punchDuration: 0.12
+    focusDegrees: 0
     shake: 5
     sound: Combat_Hit_Light
   heavy:
@@ -188,6 +189,7 @@ MonoBehaviour:
     pulse: 0.035
     punch: 0.18
     punchDuration: 0.18
+    focusDegrees: 0
     shake: 3
     sound: Combat_Hit_Heavy
   decisive:
@@ -204,6 +206,7 @@ MonoBehaviour:
     pulse: 0.05
     punch: 0.26
     punchDuration: 0.2
+    focusDegrees: 0
     shake: 1
     sound: Combat_Hit_Critical
   contact:
@@ -220,6 +223,7 @@ MonoBehaviour:
     pulse: 0
     punch: 0.08
     punchDuration: 0.12
+    focusDegrees: 0
     shake: 5
     sound: Combat_Hit_Light
   flurry:
@@ -236,6 +240,7 @@ MonoBehaviour:
     pulse: 0
     punch: 0.08
     punchDuration: 0.12
+    focusDegrees: 0
     shake: 5
     sound: Combat_Hit_Light
   accent:
@@ -252,6 +257,7 @@ MonoBehaviour:
     pulse: 0
     punch: 0.18
     punchDuration: 0.18
+    focusDegrees: 1.05
     shake: 3
     sound: Combat_Hit_Heavy
   finisher:
@@ -268,6 +274,7 @@ MonoBehaviour:
     pulse: 0
     punch: 0.225
     punchDuration: 0.15
+    focusDegrees: 2.85
     shake: 3
     sound: Combat_Hit_Heavy
   exposure:
@@ -284,6 +291,7 @@ MonoBehaviour:
     pulse: 0
     punch: 0.26
     punchDuration: 0.2
+    focusDegrees: 3.35
     shake: 1
     sound: Combat_Hit_Break
   perfectSound: Combat_PerfectGuard

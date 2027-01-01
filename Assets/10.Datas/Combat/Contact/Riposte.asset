@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Riposte
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 78104342143663265, guid: 5b194590cb8e9b64f9cc9771d0f62c4e, type: 3}
+  particles: {fileID: 3161466379062651034, guid: ec95807f42e04984c99b1926ccbf79bb, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 0
+  faceCamera: 1
   capacity: 12
-  recoilScale: 1.2
-  reactionBlend: 0.48
+  recoilScale: 1.27
+  reactionBlend: 0.63
   tremorSeconds: 0.085
-  tremorRatio: 0.22
+  tremorRatio: 0.25
   downwardKick: 0.14
-  particleScale: 1.15
+  particleScale: 0.6
   accentSound: Contact_Edge
   accentVolume: 0.32
   sound: Contact_Riposte

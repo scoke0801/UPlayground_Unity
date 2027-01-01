@@ -42,15 +42,19 @@ namespace UPlayGround.Data.Event
         private GameObject _instance;
         private static ElementalWeaponTrailLibrarySO _elementLibrary;
 
-        private static Color WeaponTint(GameObject target)
+        private static Color WeaponTint(GameObject target, out float durationScale)
         {
-            // 교대 뒤 같은 플레이어 루트에는 새 캐릭터의 속성이 적용된다.
+            // 교대 후에도 남은 공격은 퇴장한 캐릭터의 부여색과 지속 시간을 쓴다.
             CombatElement element;
             if (target.TryGetComponent(out SwapResidualAttackRunner residual))
+            {
+                durationScale = residual.WeaponTrailDurationScale;
                 element = residual.WeaponImbue;
+            }
             else
             {
                 var actor = target.GetComponentInParent<GameActor>();
+                durationScale = actor?.Abilities?.AbilitySet?.weaponTrailDurationScale ?? 1f;
                 if (!actor || !actor.HasElementOverride) return default;
                 element = actor.CurrentElement;
             }
@@ -146,9 +150,13 @@ namespace UPlayGround.Data.Event
                 if (!useStagePresentation && !destroyOnFinish && poolCapacity > 0 &&
                     Services.TryGet<IParticleEffectService>(out var pool))
                 {
-                    var particles = replacesWeaponTrail
-                        ? pool.RentParticles(particlePrefab, poolCapacity, WeaponTint(target))
-                        : pool.RentParticles(particlePrefab, poolCapacity);
+                    ParticleSystem particles;
+                    if (replacesWeaponTrail)
+                    {
+                        var tint = WeaponTint(target, out float durationScale);
+                        particles = pool.RentParticles(particlePrefab, poolCapacity, tint, durationScale);
+                    }
+                    else particles = pool.RentParticles(particlePrefab, poolCapacity);
                     if (!particles) return;
                     particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
                     particles.transform.SetPositionAndRotation(worldPos, finalRot);

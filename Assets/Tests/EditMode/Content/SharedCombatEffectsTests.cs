@@ -1,6 +1,8 @@
+using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UPlayGround.Data.Editor.Party;
 
 namespace UPlayGround.Content.Tests
 {
@@ -10,23 +12,20 @@ namespace UPlayGround.Content.Tests
         [Test]
         public void 플레이어와_교체_무기는_비활성_자식에도_기존_궤적을_포함하지_않는다()
         {
-            var roots = new[] { "Assets/03.Prefabs/Actor/Player/Models", "Assets/03.Prefabs/Weapon" };
-            foreach (var root in roots)
+            var players = PlayerModelAssets.Paths.ToArray();
+            var weapons = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/03.Prefabs/Weapon" });
+            Assert.IsNotEmpty(players);
+            Assert.IsNotEmpty(weapons);
+            foreach (var path in players.Concat(weapons.Select(AssetDatabase.GUIDToAssetPath)))
             {
-                var ids = AssetDatabase.FindAssets("t:Prefab", new[] { root });
-                Assert.IsNotEmpty(ids, root);
-                foreach (var id in ids)
+                var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                Assert.IsNotNull(model, path);
+                foreach (var component in model.GetComponentsInChildren<MonoBehaviour>(true))
                 {
-                    var path = AssetDatabase.GUIDToAssetPath(id);
-                    var model = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                    Assert.IsNotNull(model, path);
-                    foreach (var component in model.GetComponentsInChildren<MonoBehaviour>(true))
-                    {
-                        if (!component) continue;
-                        string type = component.GetType().FullName;
-                        Assert.AreNotEqual("INab.Common.WeaponTrailEffect", type, path);
-                        Assert.AreNotEqual("UPlayGround.Components.ActorWeaponTrailController", type, path);
-                    }
+                    if (!component) continue;
+                    string type = component.GetType().FullName;
+                    Assert.AreNotEqual("INab.Common.WeaponTrailEffect", type, path);
+                    Assert.AreNotEqual("UPlayGround.Components.ActorWeaponTrailController", type, path);
                 }
             }
         }

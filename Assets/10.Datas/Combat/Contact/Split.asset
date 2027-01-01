@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Split
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 4654330726681186225, guid: ff34eb4854165ee4d96a74081861379f, type: 3}
+  particles: {fileID: 5027262884991664905, guid: 8c3e158dc88037143b1f9f0d373d8c28, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 1
+  faceCamera: 1
   capacity: 12
-  recoilScale: 1.29
-  reactionBlend: 0.48
+  recoilScale: 1.49
+  reactionBlend: 0.72
   tremorSeconds: 0.094
-  tremorRatio: 0.25
+  tremorRatio: 0.3
   downwardKick: 0.37
-  particleScale: 1.18
+  particleScale: 0.87
   accentSound: Contact_Chop
   accentVolume: 0.32
   sound: Contact_Split

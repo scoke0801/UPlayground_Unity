@@ -82,6 +82,8 @@ namespace UPlayGround.Data.Ability
         public Color bladeGlow;
         [Min(0)] public float bladeGlowRange;
         [Min(0)] public float bladeGlowIntensity;
+        [Tooltip("무기 주효과의 재생 시간 배율. 1이면 원본 길이를 사용합니다.")]
+        [Min(0.01f)] public float weaponTrailDurationScale = 1f;
         [Min(0)] public int evadeBladeEnergy;
         public List<AbilityComboRouteDefinition> comboRoutes = new();
         [Tooltip("켜면 Base Set의 콤보 연결 시간을 로컬 값으로 대체합니다.")]

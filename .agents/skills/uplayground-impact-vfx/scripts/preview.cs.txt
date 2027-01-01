@@ -1,0 +1,103 @@
+// Unity MCP execute_code(codedom) 본문. 저장한 단발 프리팹 하나를 격리된 미리보기 씬에서 촬영한다.
+string prefabPath = "Assets/03.Prefabs/Effects/ImpactLab/AxeSunder.prefab";
+var center = new Vector3(0f, .63f, 0f);
+var view = new Vector3(1.25f, 4.4f, -9f);
+float halfHeight = 1.65f;
+uint seed = 432;
+const int frames = 44, fps = 60, w = 1280, h = 720;
+
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode ||
+    UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating)
+    throw new System.InvalidOperationException("유휴 편집 모드에서만 촬영한다.");
+var src = UnityEditor.AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+if (!src || !src.GetComponent<ParticleSystem>()) throw new System.Exception("루트 파티클 확인 " + prefabPath);
+
+string dir = "output/impact-preview/" + System.Guid.NewGuid().ToString("N") + "/";
+var old = RenderTexture.active;
+var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+RenderTexture rt = null;
+Texture2D image = null;
+try
+{
+    var go = (GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(src, scene);
+    var root = go.GetComponent<ParticleSystem>();
+    root.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    var systems = go.GetComponentsInChildren<ParticleSystem>(true);
+    foreach (var t in go.GetComponentsInChildren<Transform>(true))
+        if (UnityEditor.GameObjectUtility.GetMonoBehavioursWithMissingScriptCount(t.gameObject) != 0)
+            throw new System.Exception("스크립트 누락 " + t.name);
+
+    var streams = new System.Collections.Generic.List<ParticleSystemVertexStream>();
+    foreach (var ps in systems)
+    {
+        if (ps.main.loop || ps.main.playOnAwake) throw new System.Exception("단발 재생 설정 확인 " + ps.name);
+        ps.useAutoRandomSeed = false;
+        ps.randomSeed = ++seed;
+        var r = ps.GetComponent<ParticleSystemRenderer>();
+        if (r == null || !r.enabled) continue;
+        var mat = r.sharedMaterial;
+        if (!mat || !mat.shader || !mat.shader.isSupported || UnityEditor.ShaderUtil.ShaderHasError(mat.shader))
+            throw new System.Exception("재질 또는 셰이더 확인 " + ps.name);
+        if (r.renderMode == ParticleSystemRenderMode.Mesh && (!r.mesh || r.sharedMaterials.Length > r.mesh.subMeshCount))
+            throw new System.Exception("메시와 재질 슬롯 확인 " + ps.name);
+        if (mat.shader.name != "UPlayGround/Effects/ImpactWash") continue;
+        streams.Clear();
+        r.GetActiveVertexStreams(streams);
+        if (streams.Count != 4 || streams[0] != ParticleSystemVertexStream.Position ||
+            streams[1] != ParticleSystemVertexStream.Color || streams[2] != ParticleSystemVertexStream.UV ||
+            streams[3] != ParticleSystemVertexStream.AgePercent)
+            throw new System.Exception("ImpactWash 입력 순서 확인 " + ps.name);
+        foreach (string key in new[] { "_Grain", "_Eddy", "_Mask" })
+            if (!mat.GetTexture(key)) throw new System.Exception("질감 누락 " + mat.name + " " + key);
+    }
+
+    var cg = UnityEditor.EditorUtility.CreateGameObjectWithHideFlags(
+        "ImpactPreview", HideFlags.HideAndDontSave, typeof(UnityEngine.Camera));
+    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cg, scene);
+    var cam = cg.GetComponent<UnityEngine.Camera>();
+    cam.enabled = false;
+    cam.scene = scene;
+    cam.orthographic = true;
+    cam.orthographicSize = halfHeight;
+    cam.clearFlags = CameraClearFlags.SolidColor;
+    cam.backgroundColor = new Color(.064f, .084f, .126f, 1f);
+    cam.transform.position = center + view;
+    cam.transform.LookAt(center);
+    rt = RenderTexture.GetTemporary(w, h, 24);
+    cam.targetTexture = rt;
+    image = new Texture2D(w, h, TextureFormat.RGB24, false);
+    System.IO.Directory.CreateDirectory(dir);
+    System.Func<int> count = () => {
+        int n = 0;
+        foreach (var ps in systems) n += ps.particleCount;
+        return n;
+    };
+    int peak = 0;
+    for (int i = 0; i < frames; ++i)
+    {
+        root.Simulate(i == 0 ? .001f : 1f / fps, true, i == 0, false);
+        peak = Mathf.Max(peak, count());
+        cam.Render();
+        RenderTexture.active = rt;
+        image.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
+        System.IO.File.WriteAllBytes(dir + i.ToString("D3") + ".jpg", UnityEngine.ImageConversion.EncodeToJPG(image, 97));
+        RenderTexture.active = old;
+    }
+    root.Simulate(Mathf.Max(0f, .999f - (frames - 1f) / fps), true, false, false);
+    int tail = count();
+    root.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    go.transform.position += Vector3.right * 2f;
+    root.Simulate(.078f, true, true, false);
+    int restart = count();
+    root.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+    cam.targetTexture = null;
+    return prefabPath + " " + dir + " frames=" + frames + " fps=" + fps + " peak=" + peak
+        + " tail=" + tail + " restart=" + restart + " clear=" + !root.IsAlive(true);
+}
+finally
+{
+    RenderTexture.active = old;
+    UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+    if (rt != null) RenderTexture.ReleaseTemporary(rt);
+    if (image != null) UnityEngine.Object.DestroyImmediate(image);
+}

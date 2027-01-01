@@ -183,14 +183,17 @@ namespace UPlayGround
             }
         }
 
-        private static ParticleSystem PlayLanding(GameObject prefab, Vector3 center, float radius, bool persistent = false)
+        private static ParticleSystem PlayLanding(GameObject prefab, Vector3 center, float radius,
+            bool persistent = false, int capacity = 6, Quaternion? rotation = null)
         {
             if (!Manager.Services.TryGet<Manager.IParticleEffectService>(out var pool)) return null;
-            var fx = pool.RentParticles(prefab, 6);
+            var fx = pool.RentParticles(prefab, capacity);
             if (!fx) return null;
             fx.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-            fx.transform.SetPositionAndRotation(center, Quaternion.identity);
+            fx.transform.SetPositionAndRotation(center, rotation ?? Quaternion.identity);
             fx.transform.localScale = prefab.transform.localScale * radius;
+            // 공격 방향을 전달하는 타격 효과는 판정 프레임에 첫 버스트를 표시한다.
+            if (rotation.HasValue) fx.Simulate(.001f, true, true, false);
             fx.Play(true);
             if (!persistent) pool.ReturnAfterPlayback(fx);
             return fx;

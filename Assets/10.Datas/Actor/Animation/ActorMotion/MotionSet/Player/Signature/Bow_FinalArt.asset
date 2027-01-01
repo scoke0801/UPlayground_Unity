@@ -113,14 +113,14 @@ MonoBehaviour:
         evaluationPhase: 0
         globalStartTimeOffset: 0
         suppressWeaponAim: 1
-        weaponAimBlendIn: 0.2
+        weaponAimBlendIn: 1.18
         weaponAimBlendOut: 0.12
         projectilePrefab: {fileID: 0}
         projectileDefinition: {fileID: 11400000, guid: ec2aa8ef6cb76f448b768ed26cacd859, type: 2}
         spawnPattern:
           rid: 4777427827572867290
-        spawnPointName: AirShotArrow
-        spawnOffset: {x: 0, y: 0, z: 0}
+        spawnPointName: ArrowRest
+        spawnOffset: {x: 0, y: 0.24, z: 0.1}
         rotationOffset: {x: 0, y: 0, z: 0}
         useSpawnRotation: 1
         hitPhaseIndex: 0
@@ -251,12 +251,12 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 4433299840300547698, guid: cc9866572e2323141bce7b4445e439e8, type: 3}
-        spawnPointName: Bow
+        particlePrefab: {fileID: 8098541662920457171, guid: fc0adb9265a77264090821e114380f8a, type: 3}
+        spawnPointName: ArrowRest
         offset: {x: 0, y: 0, z: 0}
-        rotationOffset: {x: 0, y: 0, z: 0}
+        rotationOffset: {x: -67, y: 0, z: 0}
         attachToTarget: 1
-        detachAfterSpawn: 0
+        detachAfterSpawn: 1
         useSpawnRotation: 1
         destroyOnFinish: 1
         particleLifeTime: 0
@@ -282,8 +282,8 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 1002111512252791875, guid: 124e5625dff1dea4eb14d15d736213f3, type: 3}
-        spawnPointName: AirShotArrow
+        particlePrefab: {fileID: 8716253342417690848, guid: 4880bede0f3de5547ac519007b24b3a6, type: 3}
+        spawnPointName: Slot00
         offset: {x: 0, y: 0, z: 0}
         rotationOffset: {x: 0, y: 0, z: 0}
         attachToTarget: 1

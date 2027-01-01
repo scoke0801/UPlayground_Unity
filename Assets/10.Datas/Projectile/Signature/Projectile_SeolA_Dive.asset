@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2f72c3f48c494179b74f82af3f0c1a63, type: 3}
   m_Name: Projectile_SeolA_Dive
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Projectile.ProjectileDefinitionSO
-  visualPrefab: {fileID: 7430137595845660899, guid: b0174e2b3e99af645b99bb88b6ad9ac8, type: 3}
+  visualPrefab: {fileID: 3385428442369377816, guid: cee886b817d26eb4f9b793ab2b707633, type: 3}
   hitEffectKey: 
   detonationEffectKey: SeolA_DiveImpact
   detachTrailOnReturn: 1

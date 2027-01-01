@@ -95,6 +95,7 @@ MonoBehaviour:
     - 1.08
     interruptActions: 73
   overrideComboRoutes: 1
+  weaponTrailDurationScale: 1.22
   comboRoutes: []
   overrideComboLinkWindow: 1
   comboLinkWindow: 1

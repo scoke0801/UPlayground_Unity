@@ -45,12 +45,15 @@ MonoBehaviour:
       events:
       - rid: 7432452549191925889
       - rid: 889910219224383557
+      - rid: 8804564363635851423
     baseLayerIndex: 0
     globalEvents: []
     layers: []
   references:
     version: 2
     RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
     - rid: 889910219224383557
       type: {class: PlaySoundEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
@@ -92,3 +95,41 @@ MonoBehaviour:
         hitPhaseIndex: 0
         hitboxGroupId: MainWeapon
         additionalHitboxGroupIds: []
+    - rid: 8804564363635851423
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.588
+        endTime: 0.598
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 2910251733385984368, guid: 4127f29b0d512c1459accf49fc5be96c, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.56
+        poolCapacity: 6
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0.08, y: 1.01, z: 0.33}
+        rotationOffset: {x: 0, y: 0, z: 56}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295

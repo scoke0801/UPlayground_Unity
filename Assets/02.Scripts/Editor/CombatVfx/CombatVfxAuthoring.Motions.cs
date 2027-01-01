@@ -165,11 +165,10 @@ namespace UPlayGround.Editor
             // 끌기와 내려찍기, 투척, 지면을 가르는 타격의 높이를 구별한다.
             Accent(Motion("Axe_DoubleAxe.Ability"), "Fault", "Slam", .91f, 1.2f);
             var wheel = Motion("Axe_Hwarin.Inferno");
-            var turns = Primary(wheel);
-            for (int i = 0; i < turns.Length; i++) turns[i].scale = .57f + i * .1f;
+            // 회전별 높이와 크기는 모션에 맞춘 값을 유지한다. 마지막 내려찍기에는 원래 검광을 쓴다.
+            Quick(wheel);
             Accent(wheel, "Hit", "Quake", 1.04f, 1, index: -1);
             Accent(Motion("Axe_DoubleAxe.Cleave"), "CinderArc", "Wheel", 1.14f, .85f, 1.08f, tilt: -24);
-            Accent(Motion("Axe_DoubleAxe.TwinFang"), "FallingAmber", "Slam", 1.21f, 1.48f);
             Accent(Motion("Axe_DoubleAxe.Crush"), "Chips", "Rise", .82f, 1.09f, .72f);
             var split = Motion("Axe_DoubleAxe.Sundering");
             Ground(split, "Fault", 1f);
@@ -192,7 +191,7 @@ namespace UPlayGround.Editor
 
             var swift = Motion("DualBlade_Swift");
             Quick(swift, 1);
-            Accent(Motion("DualBlade_Husk"), "MoonWave", "Veil", 1, 0, .91f);
+            Accent(Motion("DualBlade_Husk"), "MoonWave", "Veil", 1, 0, .14f);
             Accent(Motion("DualBlade_Cross"), "Hit", "Fork", 1.48f, 1.23f, 1.04f, -1);
             Accent(Motion("DualBlade_Fang"), "MoonThrust", "Fangs", .92f, .48f, 1.06f, tilt: 12);
             Accent(Motion("DualBlade_Dance"), "MoonCross", "Frost", .79f, .55f);

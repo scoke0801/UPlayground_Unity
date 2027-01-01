@@ -12,21 +12,30 @@ namespace UPlayGround.Manager
             public bool leased, draining;
             private ParticleSystem[] _layers;
             private ParticleSystem.MinMaxGradient[] _originals;
+            private float[] _originalSpeeds;
             private bool _tinted;
+            private bool _retimed;
 
-            public ParticleSystem Rent(Color tint)
+            public ParticleSystem Rent(Color tint, float durationScale)
             {
                 leased = true;
-                if (tint.a > 0f)
+                _tinted = tint.a > 0f;
+                _retimed = durationScale > 0f && durationScale != 1f;
+                if (_tinted || _retimed)
                 {
-                    if (_layers == null)
-                    {
-                        _layers = particles.GetComponentsInChildren<ParticleSystem>(true);
-                        _originals = new ParticleSystem.MinMaxGradient[_layers.Length];
-                    }
+                    _layers ??= particles.GetComponentsInChildren<ParticleSystem>(true);
+                    if (_tinted) _originals ??= new ParticleSystem.MinMaxGradient[_layers.Length];
+                    if (_retimed) _originalSpeeds ??= new float[_layers.Length];
                     for (int i = 0; i < _layers.Length; i++)
                     {
                         var main = _layers[i].main;
+                        if (_retimed)
+                        {
+                            // 주효과와 보조 입자가 서로 다른 원본 속도를 유지하도록 같은 비율로 늦춘다.
+                            _originalSpeeds[i] = main.simulationSpeed;
+                            main.simulationSpeed = _originalSpeeds[i] / durationScale;
+                        }
+                        if (!_tinted) continue;
                         var color = _originals[i] = main.startColor;
                         // 색상 곡선과 투명도, 재질을 쓰는 보조층은 그대로 둔다.
                         if (color.mode == ParticleSystemGradientMode.Color)
@@ -35,7 +44,6 @@ namespace UPlayGround.Manager
                             main.startColor = new ParticleSystem.MinMaxGradient(
                                 Recolor(color.colorMin, tint), Recolor(color.colorMax, tint));
                     }
-                    _tinted = true;
                 }
                 particles.gameObject.SetActive(true);
                 return particles;
@@ -53,14 +61,15 @@ namespace UPlayGround.Manager
                 particles.gameObject.SetActive(false);
                 draining = false;
                 if (prefab != null) particles.transform.localScale = prefab.transform.localScale;
-                if (!_tinted) return;
+                if (!_tinted && !_retimed) return;
                 for (int i = 0; i < _layers.Length; i++)
                 {
                     if (!_layers[i]) continue;
                     var main = _layers[i].main;
-                    main.startColor = _originals[i];
+                    if (_tinted) main.startColor = _originals[i];
+                    if (_retimed) main.simulationSpeed = _originalSpeeds[i];
                 }
-                _tinted = false;
+                _tinted = _retimed = false;
             }
         }
         private readonly List<ParticleSlot> _particleSlots = new();
@@ -69,8 +78,8 @@ namespace UPlayGround.Manager
         public ParticleSystem RentParticles(GameObject prefab, int maximum) =>
             RentParticles(prefab, maximum, default);
 
-        /// <summary>부여색은 대여 인스턴스에만 적용하고 즉시 반환과 자연 종료 양쪽에서 복구한다.</summary>
-        public ParticleSystem RentParticles(GameObject prefab, int maximum, Color tint)
+        /// <summary>부여색과 재생 시간은 대여 인스턴스에만 적용하고 즉시 반환과 자연 종료 양쪽에서 복구한다.</summary>
+        public ParticleSystem RentParticles(GameObject prefab, int maximum, Color tint, float durationScale = 1f)
         {
             if (prefab == null || maximum <= 0) return null;
             int count = 0;
@@ -79,7 +88,7 @@ namespace UPlayGround.Manager
                 if (slot.prefab != prefab || slot.particles == null) continue;
                 count++;
                 if (slot.leased || slot.draining) continue;
-                return slot.Rent(tint);
+                return slot.Rent(tint, durationScale);
             }
             if (count >= maximum) return null;
             var instance = Instantiate(prefab, transform);
@@ -88,7 +97,7 @@ namespace UPlayGround.Manager
             particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             var created = new ParticleSlot { prefab = prefab, particles = particles };
             _particleSlots.Add(created);
-            return created.Rent(tint);
+            return created.Rent(tint, durationScale);
         }
 
         /// <summary>언로드는 즉시 비우고 소화는 기존 입자를 자연 종료한다.</summary>

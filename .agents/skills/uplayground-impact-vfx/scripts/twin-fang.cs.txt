@@ -1,0 +1,232 @@
+// Unity MCP codedom 본문. 쌍아의 상승과 하강을 새 폴더에 생성한다. 기존 에셋과 모션 연결은 건드리지 않는다.
+if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isUpdating || EditorApplication.isCompiling)
+    throw new System.InvalidOperationException("편집 상태 확인");
+var parent = "Assets/03.Prefabs/Effects/Signature";
+string study = "TwinFangStudy";
+var folder = parent + "/" + study;
+if (AssetDatabase.IsValidFolder(folder) || System.IO.Directory.Exists(folder) || System.IO.File.Exists(folder + ".meta"))
+    throw new System.Exception("새 시안 폴더 이름을 정한다. " + folder);
+var mats = new System.Collections.Generic.Dictionary<string, Material>();
+foreach (string key in new[] { "Wash", "Flame", "Flash", "Haze", "Mote", "Chip", "Smoke" })
+{
+    var mat = AssetDatabase.LoadAssetAtPath<Material>("Assets/03.Prefabs/Effects/ImpactLab/" + key + ".mat");
+    if (!mat || mat.shader.name != "UPlayGround/Effects/ImpactWash" || UnityEditor.ShaderUtil.ShaderHasError(mat.shader))
+        throw new System.Exception(key);
+    mats.Add(key, mat);
+}
+
+if (AssetDatabase.GUIDToAssetPath(AssetDatabase.CreateFolder(parent, study)) != folder)
+    throw new System.Exception("폴더 생성 확인");
+var report = new System.Text.StringBuilder();
+var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+try
+{
+    for (int phase = 0; phase < 2; phase++)
+    {
+        bool fall = phase == 1;
+        string id = fall ? "TwinFangFall" : "TwinFangRise";
+        string dst = folder + "/" + id;
+        var g = UnityEditor.EditorUtility.CreateGameObjectWithHideFlags(id, HideFlags.None, typeof(ParticleSystem));
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(g, scene);
+        var root = g.GetComponent<ParticleSystem>();
+        root.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = root.main;
+        main.playOnAwake = false;
+        main.loop = false;
+        main.duration = .72f;
+        main.startLifetime = .01f;
+        main.startSpeed = 0;
+        main.scalingMode = ParticleSystemScalingMode.Hierarchy;
+        var emission = root.emission;
+        emission.enabled = false;
+        var shape = root.shape;
+        shape.enabled = false;
+        var rr = g.GetComponent<ParticleSystemRenderer>();
+        rr.sharedMaterial = mats["Haze"];
+        rr.enabled = false;
+
+        // 새 레이어는 단발 버스트로 만들고 메시와 빌보드의 수명 입력을 통일한다.
+        System.Func<string, string, Color, float, float, float, int, ParticleSystem> layer = (tag, key, tint, delay, life, size, amount) =>
+        {
+            var obj = new GameObject(tag);
+            obj.transform.SetParent(g.transform, false);
+            var ps = obj.AddComponent<ParticleSystem>();
+            ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var m = ps.main;
+            m.playOnAwake = false;
+            m.loop = false;
+            m.duration = .055f;
+            m.startDelay = delay;
+            m.startLifetime = life;
+            m.startSpeed = 0;
+            m.startSize = size;
+            m.startColor = tint;
+            m.maxParticles = amount + 1;
+            m.scalingMode = ParticleSystemScalingMode.Hierarchy;
+            m.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
+            var e = ps.emission;
+            e.rateOverTime = 0;
+            e.SetBursts(new ParticleSystem.Burst[] { new ParticleSystem.Burst(0, (short)amount) });
+            var sh = ps.shape;
+            sh.enabled = false;
+            var r = ps.GetComponent<ParticleSystemRenderer>();
+            r.sharedMaterial = mats[key];
+            r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            r.receiveShadows = false;
+            r.SetActiveVertexStreams(new System.Collections.Generic.List<ParticleSystemVertexStream> { ParticleSystemVertexStream.Position, ParticleSystemVertexStream.Color, ParticleSystemVertexStream.UV, ParticleSystemVertexStream.AgePercent });
+            var grad = new Gradient();
+            grad.SetKeys(new GradientColorKey[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) }, new GradientAlphaKey[] { new GradientAlphaKey(.92f, 0), new GradientAlphaKey(1, .12f), new GradientAlphaKey(.62f, .46f), new GradientAlphaKey(0, 1) });
+            var fade = ps.colorOverLifetime;
+            fade.enabled = true;
+            fade.color = grad;
+            return ps;
+        };
+        System.Action<ParticleSystem, float, float, float> grow = (ps, a, b, c) =>
+        {
+            var m = ps.sizeOverLifetime;
+            m.enabled = true;
+            m.size = new ParticleSystem.MinMaxCurve(1, new AnimationCurve(new Keyframe(0, a, 0, (b - a) * 6), new Keyframe(.24f, b), new Keyframe(1, c)));
+        };
+
+        // 획마다 UV 시작점을 2씩 띄워 한 메시에서도 서로 다른 결이 흐르게 한다.
+        var verts = new System.Collections.Generic.List<Vector3>();
+        var uv = new System.Collections.Generic.List<Vector2>();
+        var tri = new System.Collections.Generic.List<int>();
+        int index = 0;
+        float pi = Mathf.PI;
+        System.Action<Vector3, Vector3, Vector3, float> sweep = (a, b, bend, width) =>
+        {
+            int start = verts.Count;
+            var axis = Vector3.forward;
+            for (int n = 0; n <= 28; n++)
+            {
+                float t = n / 28f;
+                Vector3 center = Vector3.Lerp(a, b, t) + bend * (4 * t * (1 - t));
+                var tangent = b - a + bend * (4 - 8 * t);
+                var lateral = Vector3.Cross(axis, tangent).normalized;
+                float w = width * (.49f + .66f * Mathf.Sin(t * pi)) * (1.08f - .42f * t);
+                verts.Add(center - lateral * w);
+                verts.Add(center + lateral * w);
+                uv.Add(new Vector2(index * 2 + t, 0));
+                uv.Add(new Vector2(index * 2 + t, 1));
+                if (n > 0)
+                {
+                    int u = start + n * 2;
+                    tri.AddRange(new int[] { u - 2, u - 1, u, u, u - 1, u + 1 });
+                }
+            }
+
+            index++;
+        };
+        System.Func<Color, float, Color> opacity = (col, alpha) => new Color(col.r, col.g, col.b, alpha);
+        Color fire = new Color(1, .16f, .037f), gold = new Color(1, .55f, .105f), ivory = new Color(1, .89f, .55f);
+        // 내려찍기는 머리 위의 피벗에서 아래로 성장한다. 중앙의 빈 공간 너머로 적이 보이게 한다.
+        for (int j = 0; j < 2; j++)
+        {
+            float d = j == 0 ? -1 : 1;
+            float v = fall ? -1 : 1;
+            float reach = fall ? 2.91f - j * .13f : 2.55f - j * .23f;
+            sweep(new Vector3(d * (fall ? .97f : .24f), -.18f * v, j * .2f), new Vector3(d * (fall ? -.22f : .08f), v * reach, -.09f), new Vector3(d * (fall ? .47f : .93f), v * .14f, -.16f), .43f);
+            sweep(new Vector3(d * (fall ? .54f : .42f), .02f * v, .1f), new Vector3(d * (fall ? .17f : .61f), v * (reach - .4f), .21f), new Vector3(d * (fall ? .49f : .96f), v * .11f, .16f), .22f);
+            sweep(new Vector3(d * (fall ? 1.17f : .21f), v * (fall ? .7f : -.04f), .28f), new Vector3(d * (fall ? .29f : 1.61f), v * (fall ? 2.08f : 1.19f), .12f), new Vector3(d * (fall ? .34f : .32f), (fall ? .06f : -.29f * v), .03f), fall ? .15f : .205f);
+        }
+
+        var mesh = new Mesh();
+        mesh.name = id;
+        AssetDatabase.CreateAsset(mesh, dst + ".asset");
+        mesh.Clear();
+        mesh.SetVertices(verts);
+        mesh.SetUVs(0, uv);
+        mesh.SetTriangles(tri, 0);
+        mesh.RecalculateBounds();
+        EditorUtility.SetDirty(mesh);
+        AssetDatabase.SaveAssetIfDirty(mesh);
+        for (int k = 0; k < 2; k++)
+        {
+            var ps = layer(k == 0 ? "맞물리는 이빨" : "부서지는 불길", k == 0 ? "Wash" : "Flame", k == 0 ? opacity(gold, .96f) : opacity(fire, .77f), k * .021f, fall ? .239f + k * .065f : .268f + k * .065f, 1, 1);
+            var r = ps.GetComponent<ParticleSystemRenderer>();
+            r.renderMode = ParticleSystemRenderMode.Mesh;
+            r.alignment = ParticleSystemRenderSpace.Local;
+            r.mesh = mesh;
+            ps.transform.localPosition = Vector3.up * (fall ? 2.53f : .018f);
+            ps.transform.localRotation = Quaternion.Euler(0, k == 0 ? 0 : 21, k == 0 ? 0 : fall ? -6 : 8);
+            var sz = ps.sizeOverLifetime;
+            sz.enabled = true;
+            sz.separateAxes = true;
+            sz.x = new ParticleSystem.MinMaxCurve(1, new AnimationCurve(new Keyframe(0, fall ? 1.07f : .62f), new Keyframe(.22f, k == 0 ? 1 : 1.16f), new Keyframe(1, fall ? .55f : 1.32f)));
+            sz.y = new ParticleSystem.MinMaxCurve(1, new AnimationCurve(new Keyframe(0, fall ? .42f : .22f, 0, 3.3f), new Keyframe(.21f, 1), new Keyframe(1, fall ? 1.27f : 1.31f)));
+            sz.z = 1;
+        }
+
+        System.Action<ParticleSystem, float, float> spin = (ps, x, y) =>
+        {
+            var m = ps.main;
+            m.startRotation = new ParticleSystem.MinMaxCurve(-pi, pi);
+            var s = ps.rotationOverLifetime;
+            s.enabled = true;
+            s.z = new ParticleSystem.MinMaxCurve(x, y);
+        };
+
+        // 낙하하는 날이 바닥에 도달할 때 먼지와 불티를 터뜨린다.
+        float kick = fall ? .042f : 0;
+        var glow = layer("반사광", "Haze", opacity(fire, .63f), 0, .275f, 3.6f, 1);
+        glow.transform.localPosition = Vector3.up * (fall ? .61f : .28f);
+        grow(glow, .5f, 1, .53f);
+        var burst = layer("깨무는 순간", "Flash", opacity(ivory, .74f), kick, .147f, 1.45f, 1);
+        burst.transform.localPosition = Vector3.up * (fall ? .16f : .33f);
+        spin(burst, -.52f, .52f);
+        grow(burst, .6f, 1, 1.08f);
+        var ground = layer("발밑으로 번지는 균열", "Flash", opacity(gold, fall ? .94f : .64f), kick, .366f, fall ? 3.18f : 2.54f, 1);
+        ground.GetComponent<ParticleSystemRenderer>().renderMode = ParticleSystemRenderMode.HorizontalBillboard;
+        ground.transform.localPosition = Vector3.up * .034f;
+        grow(ground, .32f, .92f, 1.12f);
+        for (int k = 0; k < 3; k++)
+        {
+            var ps = layer(k == 0 ? "불티" : k == 1 ? "파편" : "잔불", k == 1 ? "Chip" : "Mote", k == 1 ? fire : k == 0 ? ivory : gold, kick + k * .014f, .55f, .1f, k == 0 ? 32 : k == 1 ? 12 : 29);
+            var m = ps.main;
+            m.startSize = new ParticleSystem.MinMaxCurve(.023f, k == 1 ? .178f : k == 0 ? .105f : .079f);
+            m.startLifetime = new ParticleSystem.MinMaxCurve(.156f, k == 0 ? .32f : k == 1 ? .44f : .56f);
+            m.startSpeed = new ParticleSystem.MinMaxCurve(k == 0 ? 6 : 2, k == 0 ? 14 : k == 1 ? 7 : 8);
+            m.gravityModifier = k == 1 ? 2.1f : .48f;
+            var s = ps.shape;
+            s.enabled = true;
+            s.shapeType = ParticleSystemShapeType.Cone;
+            s.radius = k == 1 ? .35f : .24f;
+            s.angle = fall ? 76 : 46;
+            s.rotation = new Vector3(-90, 0, 0);
+            var vel = ps.velocityOverLifetime;
+            vel.enabled = true;
+            vel.speedModifier = new ParticleSystem.MinMaxCurve(1, new AnimationCurve(new Keyframe(0, 1, 0, -3), new Keyframe(.42f, .39f), new Keyframe(1, .18f)));
+            spin(ps, -6, 6);
+            grow(ps, .45f, 1, .18f);
+        }
+
+        var dust = layer("밀려난 먼지", "Smoke", opacity(fire, fall ? .75f : .49f), kick + .014f, .553f, 1, fall ? 11 : 6);
+        var dm = dust.main;
+        dm.startSize = new ParticleSystem.MinMaxCurve(.6f, 1.32f);
+        dm.startLifetime = new ParticleSystem.MinMaxCurve(.31f, .54f);
+        dm.startSpeed = new ParticleSystem.MinMaxCurve(1.24f, fall ? 4.13f : 3.01f);
+        var ds = dust.shape;
+        ds.enabled = true;
+        ds.shapeType = ParticleSystemShapeType.Circle;
+        ds.radius = .32f;
+        ds.rotation = new Vector3(90, 0, 0);
+        var dv = dust.velocityOverLifetime;
+        dv.enabled = true;
+        dv.space = ParticleSystemSimulationSpace.Local;
+        dv.y = .58f;
+        spin(dust, -1.43f, 1.32f);
+        grow(dust, .21f, .76f, 1.18f);
+        var prefab = PrefabUtility.SaveAsPrefabAsset(g, dst + ".prefab");
+        if (!prefab)
+            throw new System.Exception(dst);
+        report.AppendLine(id + " " + prefab.GetComponentsInChildren<ParticleSystem>().Length);
+        UnityEngine.Object.DestroyImmediate(g);
+    }
+
+    return report.ToString();
+}
+finally
+{
+    UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+}

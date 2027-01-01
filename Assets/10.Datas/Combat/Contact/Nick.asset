@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Nick
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 1364795819672249769, guid: c9862475dbcdeb94eada219caa0660ca, type: 3}
+  particles: {fileID: 2705623708669908862, guid: a071cbc3e383f164e89b841d07265da1, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 0
+  faceCamera: 1
   capacity: 12
-  recoilScale: 0.8
-  reactionBlend: 0.48
+  recoilScale: 0.96
+  reactionBlend: 0.6
   tremorSeconds: 0.061
-  tremorRatio: 0.19
+  tremorRatio: 0.21
   downwardKick: 0.035
-  particleScale: 0.93
+  particleScale: 0.96
   accentSound: Contact_Edge
   accentVolume: 0.2
   sound: Contact_Nick

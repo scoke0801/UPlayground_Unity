@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Cross
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 7424377725766959108, guid: 26a4ebd8aab64c84cbb886922a12f790, type: 3}
+  particles: {fileID: 6404189759054259325, guid: ef27345c10c8d9243a6dce81650b653a, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 0
+  faceCamera: 1
   capacity: 12
-  recoilScale: 1.14
-  reactionBlend: 0.48
+  recoilScale: 1.29
+  reactionBlend: 0.66
   tremorSeconds: 0.082
-  tremorRatio: 0.24
+  tremorRatio: 0.28
   downwardKick: 0.1
-  particleScale: 1.08
+  particleScale: 0.79
   accentSound: Contact_Nick
   accentVolume: 0.34
   sound: Contact_Cross

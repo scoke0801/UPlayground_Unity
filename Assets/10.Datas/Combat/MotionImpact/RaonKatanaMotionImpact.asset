@@ -18,9 +18,9 @@ MonoBehaviour:
     hitPhaseIndex: 0
     start: 0.32667384
     end: 0.42170623
-    meanSpeed: 30.703306
+    meanSpeed: 30.644987
     peakSpeed: 42.467686
-    sourceFingerprint: 7207fef22993e8c2d91003ff75fb919c
+    sourceFingerprint: 3228db92dc1c96f550fc27b79decb76f
     samples:
     - time: 0.32667384
       localVelocity: {x: 12.612072, y: -6.6902165, z: 29.033865}
@@ -28,10 +28,8 @@ MonoBehaviour:
       localVelocity: {x: 6.6522527, y: -6.9878454, z: 32.673626}
     - time: 0.34166667
       localVelocity: {x: -7.666778, y: -7.278106, z: 36.823105}
-    - time: 0.34765702
-      localVelocity: {x: -23.793455, y: -7.685129, z: 33.261066}
     - time: 0.35
-      localVelocity: {x: -31.084248, y: -6.960123, z: 26.610758}
+      localVelocity: {x: -25.84331, y: -7.481289, z: 31.391289}
     - time: 0.35833332
       localVelocity: {x: -38.61613, y: -4.381425, z: 17.12022}
     - time: 0.36666667
@@ -55,32 +53,30 @@ MonoBehaviour:
     hitPhaseIndex: 0
     start: 0.21588165
     end: 0.28894928
-    meanSpeed: 18.73088
+    meanSpeed: 18.824713
     peakSpeed: 35.56039
-    sourceFingerprint: 6524316ff28722085724343cc433947b
+    sourceFingerprint: 43cd929429e6515aa83e7bedd925424b
     samples:
     - time: 0.21588165
       localVelocity: {x: 24.795145, y: 24.816883, z: -5.8193264}
     - time: 0.21666667
       localVelocity: {x: 24.352226, y: 23.350367, z: -9.214627}
-    - time: 0.22223374
-      localVelocity: {x: 20.82005, y: 23.701328, z: -12.527581}
     - time: 0.225
-      localVelocity: {x: 14.610929, y: 23.230812, z: -15.596256}
+      localVelocity: {x: 18.758928, y: 23.54514, z: -13.54623}
     - time: 0.23333333
       localVelocity: {x: 8.423918, y: 19.544561, z: -16.660181}
     - time: 0.24166666
-      localVelocity: {x: 3.7459626, y: 15.973106, z: -19.413557}
+      localVelocity: {x: 3.7459626, y: 15.973106, z: -19.413551}
     - time: 0.25
       localVelocity: {x: -6.6015716, y: 12.585258, z: -16.165466}
     - time: 0.25833333
-      localVelocity: {x: -7.0928593, y: 6.2002, z: -10.934715}
+      localVelocity: {x: -7.0928593, y: 6.2002, z: -10.934718}
     - time: 0.26666668
       localVelocity: {x: -6.9088044, y: 3.2014477, z: -7.616862}
     - time: 0.275
-      localVelocity: {x: -5.7162104, y: 1.0666906, z: -3.1975288}
+      localVelocity: {x: -5.7162104, y: 1.0666906, z: -3.1975324}
     - time: 0.28333333
-      localVelocity: {x: -4.066391, y: 0.20854016, z: -2.1199734}
+      localVelocity: {x: -4.066391, y: 0.20854016, z: -2.1199718}
     - time: 0.28894928
       localVelocity: {x: -4.6263757, y: -0.15119933, z: -0.8332015}
   - motionKey:
@@ -88,30 +84,28 @@ MonoBehaviour:
     hitPhaseIndex: 0
     start: 0.17160685
     end: 0.24310972
-    meanSpeed: 44.45189
-    peakSpeed: 51.808365
-    sourceFingerprint: f93d83f9fd3cde8585221c107dba026e
+    meanSpeed: 44.313137
+    peakSpeed: 51.075623
+    sourceFingerprint: 8fe26f5a39b7f791e0d1e4d28340dcd7
     samples:
     - time: 0.17160685
-      localVelocity: {x: -9.777694, y: -12.998062, z: 41.084793}
+      localVelocity: {x: -9.777694, y: -12.998062, z: 41.084778}
     - time: 0.175
-      localVelocity: {x: -17.585098, y: -14.089219, z: 40.112274}
+      localVelocity: {x: -17.585098, y: -14.089219, z: 40.112255}
     - time: 0.18333334
-      localVelocity: {x: -28.65199, y: -15.876304, z: 33.594986}
-    - time: 0.1908931
-      localVelocity: {x: -42.1042, y: -17.598717, z: 19.638329}
+      localVelocity: {x: -28.65199, y: -15.876304, z: 33.594997}
     - time: 0.19166666
-      localVelocity: {x: -47.536335, y: -17.927532, z: 10.14925}
+      localVelocity: {x: -42.608448, y: -17.62924, z: 18.757504}
     - time: 0.2
-      localVelocity: {x: -47.919956, y: -17.433443, z: -1.9043883}
+      localVelocity: {x: -47.919956, y: -17.433443, z: -1.9044169}
     - time: 0.20833333
-      localVelocity: {x: -42.347466, y: -15.601688, z: -23.916487}
+      localVelocity: {x: -42.347473, y: -15.601688, z: -23.916483}
     - time: 0.21666667
-      localVelocity: {x: -27.281023, y: -10.482944, z: -38.90297}
+      localVelocity: {x: -27.281017, y: -10.482944, z: -38.90297}
     - time: 0.225
-      localVelocity: {x: -7.9361095, y: -5.035416, z: -41.266804}
+      localVelocity: {x: -7.9361167, y: -5.035416, z: -41.266804}
     - time: 0.23333333
-      localVelocity: {x: 5.522917, y: -0.56229424, z: -34.01834}
+      localVelocity: {x: 5.522924, y: -0.56229424, z: -34.01834}
     - time: 0.24166666
       localVelocity: {x: 8.978423, y: 1.5214756, z: -20.449707}
     - time: 0.24310972
@@ -121,12 +115,12 @@ MonoBehaviour:
     hitPhaseIndex: 0
     start: 0.38877475
     end: 0.8506944
-    meanSpeed: 2.9028368
+    meanSpeed: 2.890114
     peakSpeed: 28.236925
-    sourceFingerprint: b156fee78cf32d1a52806898e241675e
+    sourceFingerprint: 80e523e2c0bbab170d7bb009c34cd30c
     samples:
     - time: 0.38877475
-      localVelocity: {x: -12.093799, y: -6.585334, z: 24.474401}
+      localVelocity: {x: -11.261475, y: -7.4463487, z: 23.091074}
     - time: 0.39166668
       localVelocity: {x: -13.904309, y: -4.8223677, z: 24.098524}
     - time: 0.4
@@ -223,10 +217,8 @@ MonoBehaviour:
       localVelocity: {x: 2.9491284, y: -1.6716827, z: -1.5018275}
     - time: 0.78333336
       localVelocity: {x: 4.022457, y: -1.8825412, z: -2.6920414}
-    - time: 0.78636557
-      localVelocity: {x: 4.7940073, y: -1.6291866, z: -3.6009004}
     - time: 0.7916667
-      localVelocity: {x: 5.2098866, y: -1.5182258, z: -4.438131}
+      localVelocity: {x: 5.0585623, y: -1.5586007, z: -4.133492}
     - time: 0.8
       localVelocity: {x: 5.6856313, y: -0.97462237, z: -5.3855305}
     - time: 0.80833334

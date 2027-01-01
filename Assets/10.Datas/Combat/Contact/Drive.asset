@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Drive
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 2317771411208464095, guid: 56acf38740b220d4ebf8540659ba6d4d, type: 3}
+  particles: {fileID: 6658923837963803882, guid: d59484996b1000443b89b058e2e92dce, type: 3}
+  haftParticles: {fileID: 2112509222832138366, guid: fccf28f0f097a0e43aa31265194c744c, type: 3}
+  groundImpact: 0
+  faceCamera: 0
   capacity: 12
-  recoilScale: 1.22
-  reactionBlend: 0.48
+  recoilScale: 1.4
+  reactionBlend: 0.68
   tremorSeconds: 0.085
-  tremorRatio: 0.13
+  tremorRatio: 0.21
   downwardKick: 0.06
-  particleScale: 1.13
+  particleScale: 0.86
   accentSound: Contact_Haft
   accentVolume: 0.35
   sound: Contact_Drive

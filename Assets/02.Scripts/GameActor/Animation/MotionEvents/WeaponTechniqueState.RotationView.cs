@@ -5,10 +5,6 @@ namespace UPlayGround
 {
     internal sealed partial class WeaponTechniqueState
     {
-        private Vector3 _jawPoint;
-        private float _jawAt, _jawRadius;
-        private bool _jawFalls;
-
         private void ReleaseRotationView()
         {
             if (_artRoot) Object.Destroy(_artRoot.gameObject);
@@ -54,7 +50,8 @@ namespace UPlayGround
 
         private void DrawRotation()
         {
-            if (!Rotating && Breath >= 1 && _bladeMove == null && _crack == null)
+            // 수레바퀴의 공중 궤적은 모션이 그린다. 지상 회전의 날빛을 발밑에 겹치지 않는다.
+            if (!Rotating && Breath >= 1 && (_bladeMove == null || _bladeMove.technique == Kind.Roll) && _crack == null)
             {
                 HideRotation();
                 return;
@@ -62,14 +59,14 @@ namespace UPlayGround
             if (!_artRoot || !_artRoot.gameObject.activeSelf || _artRoot.parent != _actor.transform) EnsureRotationView();
             int used = 0;
             Vector3 center = _actor.transform.position + Vector3.up;
-            if (RotationLevel > 0 || RollingBlade)
+            if (RotationLevel > 0)
             {
-                int k = Mathf.Max(0, RotationLevel - 1);
-                float angle = RollingBlade ? (Now - _moveStart) * 24 : _turnTime * Mathf.PI * 2 / Rotation.periods[k];
+                int k = RotationLevel - 1;
+                float angle = _turnTime * Mathf.PI * 2 / Rotation.periods[k];
                 Vector2 profile = Rotation.bladeProfiles != null && k < Rotation.bladeProfiles.Length
                     ? Rotation.bladeProfiles[k] : new Vector2(.16f, 150f);
-                float radius = RollingBlade ? 1.1f : Rotation.radii[k];
-                Vector3 axis = RollingBlade ? Vector3.up : _actor.transform.right;
+                float radius = Rotation.radii[k];
+                Vector3 axis = _actor.transform.right;
                 var tint = Rotation.colors[k];
                 var hot = Color.Lerp(tint, Color.white, .72f);
                 // 1회전 판정마다 한 번만 선두가 지나간다. 잔광은 같은 선두를 뒤따른다.
@@ -122,38 +119,31 @@ namespace UPlayGround
                     line.SetPosition(i, OrbitPoint(t));
                 }
             }
-            if (_jawRadius > 0 && Now < _jawAt + Rotation.jawSeconds)
-            {
-                float progress = (Now - _jawAt) / Rotation.jawSeconds;
-                Vector3 axis = _jawFalls ? Vector3.down : Vector3.up;
-                var root = _jawPoint + Vector3.up * (_jawFalls ? 2.6f - progress : 0f);
-                for (int j = -2; j <= 2 && used < _edges.Length; j++)
-                {
-                    var side = _actor.transform.right * _jawRadius;
-                    Vector3 foot = root + side * (j * 0.42f);
-                    var line = Edge(used++, 5, .26f, Color.Lerp(Rotation.colors[1], Rotation.colors[0], progress));
-                    var height = Mathf.Sin(progress * Mathf.PI) * _jawRadius * 2;
-                    for (int i = 0; i < 5; i++)
-                    {
-                        float t = i * .25f;
-                        line.SetPosition(i, foot + axis * (height * t) - side * (j * .12f * t * t));
-                    }
-                }
-            }
             if (_crack != null)
             {
+                var profile = Rotation.fissureProfile;
+                float heat = Mathf.InverseLerp(_crackStart, _crackStart + _crack.delay, Now);
+                var color = Color.Lerp(Rotation.colors[2], Rotation.colors[0], heat);
                 for (int branch = -1; branch <= 1 && used < _edges.Length; branch++)
                 {
                     var dir = Quaternion.AngleAxis(_crack.spreadAngle * branch, Vector3.up) * _crackForward;
+                    var side = Vector3.Cross(Vector3.up, dir);
                     int count = Mathf.CeilToInt(_length);
-                    var line = Edge(used++, count + 1, 0.11f, Rotation.colors[2]);
+                    var line = Edge(used++, count * 2 + 1, profile.x, color);
+                    line.endColor = Rotation.colors[2];
                     int visible = 0;
+                    Vector3 previous = default;
                     for (int j = _row - 1; j <= count; j++)
                     {
-                        Vector3 at = _crackOrigin + dir * Mathf.Min(_length, j)
-                            + Vector3.Cross(Vector3.up, dir) * (.16f * Mathf.Sin(j * 5.3f + branch * 2f));
+                        Vector3 at = _crackOrigin + dir * Mathf.Min(_length, j);
                         if (!Floor(at, out var ground) || Blocked(_crackOrigin + Vector3.up, ground + Vector3.up)) break;
-                        line.SetPosition(visible++, ground + Vector3.up * 0.07f);
+                        ground += Vector3.up * profile.z;
+                        // 중간점만 옆으로 꺾어 각 파열 위치와 균열이 만난다. 열이 지나가도 남은 굴곡은 고정된다.
+                        if (visible > 0)
+                            line.SetPosition(visible++, (previous + ground) * .5f +
+                                side * (profile.y * Mathf.Sin(j * 2.4f + branch * 2f)));
+                        line.SetPosition(visible++, ground);
+                        previous = ground;
                     }
                     line.positionCount = visible;
                 }

@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 using UPlayGround.Components;
 using UPlayGround.Data.Combat;
@@ -10,6 +11,37 @@ namespace UPlayGround.Combat.Tests
     {
         private const float Stiffness = 21f;
         private const float Damping = 0.42f;
+
+        [TestCase("Spike", "LanceTip", false)]
+        [TestCase("Drive", "LanceTip", false)]
+        [TestCase("Quake", "EarthBreak", true)]
+        [TestCase("Split", "AxeSunder", true)]
+        [TestCase("Cross", "MoonCross", false)]
+        [TestCase("Flurry", "BladeNick", false)]
+        [TestCase("Bash", "ShieldBash", false)]
+        [TestCase("Flash", "DrawCut", false)]
+        [TestCase("Arrow", "ArrowBloom", false)]
+        [TestCase("Burst", "AstralHit", false)]
+        public void 명중_효과는_접촉점과_창대_판정을_따른다(string key, string expected, bool ground)
+        {
+            var contact = AssetDatabase.LoadAssetAtPath<ContactFeedbackSO>(
+                "Assets/10.Datas/Combat/Contact/" + key + ".asset");
+            Assert.AreEqual(expected, contact.ParticlesAt(false).name);
+            Assert.AreEqual(ground, contact.groundImpact);
+            var haft = contact.ParticlesAt(true);
+            Assert.AreEqual(key is "Spike" or "Drive" ? "LanceHaft" : expected, haft.name);
+            foreach (var prefab in new[] { contact.particles, haft })
+            {
+                Assert.IsTrue(prefab.TryGetComponent<ParticleSystem>(out _));
+                foreach (var ps in prefab.GetComponentsInChildren<ParticleSystem>(true))
+                {
+                    Assert.IsFalse(ps.main.loop || ps.main.playOnAwake, ps.name);
+                    var renderer = ps.GetComponent<ParticleSystemRenderer>();
+                    Assert.IsTrue(renderer.sharedMaterial && renderer.sharedMaterial.shader, ps.name);
+                    if (renderer.renderMode == ParticleSystemRenderMode.Mesh) Assert.IsTrue(renderer.mesh, ps.name);
+                }
+            }
+        }
 
         [TestCase(30)]
         [TestCase(60)]

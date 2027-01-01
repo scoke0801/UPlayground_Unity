@@ -158,8 +158,8 @@ namespace UPlayGround
                     _prey = new PendingTarget(ClosestBladeTarget(e.range));
                     _bitePoint = _prey.Current ? _prey.Current.transform.position : pos + facing * e.range;
                     StartBlade(e);
-                    var dir = _player != null ? _player.PlayerController.MoveInputVector : -facing;
-                    _motion = (dir.sqrMagnitude > 0.01f ? dir.normalized : -facing) * (e.freeTravel / e.duration);
+                    // 발동 순간의 방향만 쓴다. 중립이면 제자리에서 두 번 물고, 동료는 거리를 벌린다.
+                    _motion = _player != null ? _player.PlayerController.MoveInputVector : -facing;
                     break;
                 case Kind.Bite:
                     if (_prey.Current)
@@ -170,11 +170,9 @@ namespace UPlayGround
                     }
                     if (!Blocked(_origin, _bitePoint + Vector3.up) && Floor(_bitePoint, out var point))
                     {
-                        _jawPoint = point;
-                        _jawAt = Now;
-                        _jawRadius = e.radius;
-                        _jawFalls = e.firstPhase > 0;
-                        Manager.ActorSvc.Objects?.ShowFX(Rotation.sparks, point);
+                        // 한 번의 물기는 맞은 적 수와 무관하게 판정 중심에서 한 번만 재생한다.
+                        if (e.landingParticles)
+                            PlayLanding(e.landingParticles, point, e.radius, rotation: _actor.transform.rotation);
                         Sweep(point, point + Vector3.up * e.radius * 3, e.radius, Snapshot(e.firstPhase), _hits, checkWall: true);
                     }
                     break;
@@ -252,7 +250,6 @@ namespace UPlayGround
 
         internal void FinishBlade()
         {
-            _jawRadius = 0;
             if (_held != null)
             {
                 if (_grip)
@@ -277,11 +274,15 @@ namespace UPlayGround
         {
             velocity = Vector3.zero;
             if (_bladeMove == null || RollingBlade || _bladeMove.technique == Kind.Roll) return false;
-            if (Now < _moveStart + _bladeMove.duration)
+            float elapsed = Now - _moveStart;
+            if (elapsed < _bladeMove.duration)
             {
+                var travel = _bladeMove.technique == Kind.Retreat
+                    ? _bladeMove.RetreatVelocity(_motion, elapsed) : _motion;
+                if (travel == Vector3.zero) return true;
                 var p = _actor.transform.position;
-                if (Floor(p + _motion * _actor.DeltaTime, out var ground) && Mathf.Abs(ground.y - p.y) < 0.75f)
-                    velocity = _motion;
+                if (Floor(p + travel * _actor.DeltaTime, out var ground) && Mathf.Abs(ground.y - p.y) < 0.75f)
+                    velocity = travel;
             }
             return true;
         }
@@ -346,7 +347,9 @@ namespace UPlayGround
                 var dir = Quaternion.AngleAxis(_crack.spreadAngle * branch, Vector3.up) * _crackForward;
                 if (!Floor(_crackOrigin + dir * Mathf.Min(_length, row), out var p) ||
                     Blocked(_crackOrigin + Vector3.up, p + Vector3.up)) continue;
-                Manager.ActorSvc.Objects?.ShowFX(burst ? Rotation.pillar : Rotation.sparks, p, duration: _crack.delay);
+                // 처음에는 균열만 보인다. 각 열이 실제로 터질 때 그 지면에서만 파편을 올린다.
+                if (burst && _crack.landingParticles)
+                    PlayLanding(_crack.landingParticles, p, _crack.radius, capacity: 3 * Mathf.CeilToInt(_length));
                 Sweep(p, p + Vector3.up, _crack.radius, attack, burst ? _erupted : _split, checkWall: true);
             }
         }

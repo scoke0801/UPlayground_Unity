@@ -114,6 +114,7 @@ MonoBehaviour:
       - rid: 100008
       - rid: 100009
       - rid: 8804564316611150197
+      - rid: 8804564363635851430
     internalBlendDuration: 0.1
     baseLayerIndex: 0
     globalEvents: []
@@ -504,8 +505,8 @@ MonoBehaviour:
     - rid: 805018000
       type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.28
-        endTime: 0.29
+        startTime: 0.22
+        endTime: 0.23
         timeLink:
           enabled: 0
           mode: 0
@@ -518,15 +519,15 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3347121806962099211, guid: acfa21027a819764daf981f366786cd3, type: 3}
+        particlePrefab: {fileID: 3347121806962099211, guid: fe8a53fbe001a994589d2504c00e7221, type: 3}
         replacesWeaponTrail: 1
-        scale: 0.77
+        scale: 0.52
         poolCapacity: 6
         preparedWindup:
           rid: -2
         spawnPointName: 
-        offset: {x: 0, y: 1.1, z: 0.12}
-        rotationOffset: {x: 0, y: 0, z: 77}
+        offset: {x: 0, y: 2.4, z: 0.12}
+        rotationOffset: {x: 0, y: 0, z: -80}
         attachToTarget: 0
         detachAfterSpawn: 0
         useSpawnRotation: 1
@@ -542,8 +543,8 @@ MonoBehaviour:
     - rid: 805018001
       type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.47
-        endTime: 0.48
+        startTime: 0.435
+        endTime: 0.445
         timeLink:
           enabled: 0
           mode: 0
@@ -556,15 +557,15 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3347121806962099211, guid: acfa21027a819764daf981f366786cd3, type: 3}
+        particlePrefab: {fileID: 3347121806962099211, guid: fe8a53fbe001a994589d2504c00e7221, type: 3}
         replacesWeaponTrail: 1
-        scale: 0.67
+        scale: 0.49
         poolCapacity: 6
         preparedWindup:
           rid: -2
         spawnPointName: 
-        offset: {x: 0, y: 1.1, z: 0.12}
-        rotationOffset: {x: 0, y: 0, z: 37}
+        offset: {x: 0, y: 2.23, z: 0.12}
+        rotationOffset: {x: 0, y: 0, z: -96}
         attachToTarget: 0
         detachAfterSpawn: 0
         useSpawnRotation: 1
@@ -580,8 +581,8 @@ MonoBehaviour:
     - rid: 805018002
       type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
       data:
-        startTime: 0.61
-        endTime: 0.62
+        startTime: 0.575
+        endTime: 0.585
         timeLink:
           enabled: 0
           mode: 0
@@ -594,15 +595,15 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 3347121806962099211, guid: acfa21027a819764daf981f366786cd3, type: 3}
+        particlePrefab: {fileID: 3347121806962099211, guid: fe8a53fbe001a994589d2504c00e7221, type: 3}
         replacesWeaponTrail: 1
-        scale: 0.57
+        scale: 0.47
         poolCapacity: 6
         preparedWindup:
           rid: -2
         spawnPointName: 
-        offset: {x: 0, y: 1.1, z: 0.12}
-        rotationOffset: {x: 0, y: 0, z: 9}
+        offset: {x: 0, y: 1.78, z: 0.12}
+        rotationOffset: {x: 0, y: 0, z: -86}
         attachToTarget: 0
         detachAfterSpawn: 0
         useSpawnRotation: 1
@@ -691,3 +692,41 @@ MonoBehaviour:
         groundLayers:
           serializedVersion: 2
           m_Bits: 9
+    - rid: 8804564363635851430
+      type: {class: BeginParticleEvent, ns: UPlayGround.Data.Event, asm: UPlayGround.Actor}
+      data:
+        startTime: 0.735
+        endTime: 0.745
+        timeLink:
+          enabled: 0
+          mode: 0
+          linkedMotionId:
+          markerId:
+          startValue: 0
+          endValue: 0
+        reentryPolicy: 0
+        executionOrder: 0
+        dispatchMode: 0
+        evaluationPhase: 0
+        globalStartTimeOffset: 0
+        particlePrefab: {fileID: 3783590908752521272, guid: a5e862a822ebc0744a873392fd36220f, type: 3}
+        replacesWeaponTrail: 1
+        scale: 0.68
+        poolCapacity: 6
+        preparedWindup:
+          rid: -2
+        spawnPointName:
+        offset: {x: 0, y: 1.08, z: 0.28}
+        rotationOffset: {x: 0, y: -90, z: 0}
+        attachToTarget: 0
+        detachAfterSpawn: 0
+        useSpawnRotation: 1
+        destroyOnFinish: 0
+        particleLifeTime: 2
+        projectToGround: 0
+        useCurrentHitTarget: 0
+        playerGroundRadius: {x: 0, y: 0}
+        groundProbeDistance: 2
+        groundLayers:
+          serializedVersion: 2
+          m_Bits: 4294967295

@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Bash
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 4449825847898785805, guid: a73f28ea46e94a049a8ae947dd63c44c, type: 3}
+  particles: {fileID: 7702327795628940096, guid: 05891c05196c90f4c82a9b9a88018488, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 0
+  faceCamera: 1
   capacity: 12
-  recoilScale: 1.26
-  reactionBlend: 0.48
+  recoilScale: 1.38
+  reactionBlend: 0.68
   tremorSeconds: 0.098
-  tremorRatio: 0.23
+  tremorRatio: 0.28
   downwardKick: 0.32
-  particleScale: 1.12
+  particleScale: 0.72
   accentSound: Contact_Haft
   accentVolume: 0.34
   sound: Contact_Bash

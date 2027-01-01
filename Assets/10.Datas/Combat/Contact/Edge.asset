@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Edge
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 1364795819672249769, guid: c9862475dbcdeb94eada219caa0660ca, type: 3}
+  particles: {fileID: 2705623708669908862, guid: a071cbc3e383f164e89b841d07265da1, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 0
+  faceCamera: 1
   capacity: 12
-  recoilScale: 1.03
-  reactionBlend: 0.48
+  recoilScale: 1.1
+  reactionBlend: 0.62
   tremorSeconds: 0.071
-  tremorRatio: 0.22
+  tremorRatio: 0.24
   downwardKick: 0.08
-  particleScale: 1.01
+  particleScale: 1.05
   accentSound: Contact_Nick
   accentVolume: 0.27
   sound: Contact_Edge

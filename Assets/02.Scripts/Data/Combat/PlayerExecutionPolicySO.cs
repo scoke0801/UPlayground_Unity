@@ -121,6 +121,8 @@ namespace UPlayGround.Data.Combat
             [Min(0)] public float pulse;
             [Min(0)] public float punch;
             [Min(0)] public float punchDuration;
+            [Tooltip("명중 직후 줄일 시야각(도). 펀치 시간 동안 복귀하며 연속 적중에는 가장 큰 값만 사용한다.")]
+            [Min(0)] public float focusDegrees;
             public CameraShakeIdType shake;
             public string sound;
 

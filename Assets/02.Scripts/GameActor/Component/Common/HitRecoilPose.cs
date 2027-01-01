@@ -74,9 +74,11 @@ namespace UPlayGround.Components
 
         private void LateUpdate()
         {
-            // 히트스톱으로 몸이 멈춘 동안에도 흔들림은 조금 진행해야 맞은 방향이 읽힌다.
-            float rate = _actor == null ? 1f : Mathf.Lerp(_rule.hitStopRate, 1f, _actor.LocalTimeScale);
-            _spring.Step(Time.deltaTime * rate, _rule.maximumDegrees, _rule.stiffness, _rule.damping);
+            // 대표 강타의 전역 감속과 피격자의 정지가 겹쳐도 상체는 충돌 순간부터 움직인다.
+            float dt = Time.deltaTime;
+            if (_actor != null && dt > 0f)
+                dt = Mathf.Lerp(Time.unscaledDeltaTime * _rule.hitStopRate, dt, _actor.LocalTimeScale);
+            _spring.Step(dt, _rule.maximumDegrees, _rule.stiffness, _rule.damping);
             RestoreUnwrittenBones();
             // 충격 직후 한 주기만 타격 축과 직각으로 떤다. 루트와 충돌체는 건드리지 않는다.
             float t = _tremorDuration > 0f ? Mathf.Clamp01((Time.unscaledTime - _tremorStart) / _tremorDuration) : 1f;

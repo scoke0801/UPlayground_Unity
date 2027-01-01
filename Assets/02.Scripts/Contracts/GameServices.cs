@@ -30,7 +30,8 @@ namespace UPlayGround.Manager
     public interface IParticleEffectService : IGameService
     {
         ParticleSystem RentParticles(GameObject prefab, int maximum);
-        ParticleSystem RentParticles(GameObject prefab, int maximum, Color tint) => RentParticles(prefab, maximum);
+        ParticleSystem RentParticles(GameObject prefab, int maximum, Color tint, float durationScale = 1f) =>
+            RentParticles(prefab, maximum);
         void ReturnParticles(ParticleSystem particles, bool clear);
         // 지연 방출을 포함한 단발 효과는 방출기를 중지하지 않고 자연 종료를 기다린다.
         void ReturnAfterPlayback(ParticleSystem particles) => ReturnParticles(particles, false);

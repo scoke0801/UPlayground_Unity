@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Spark
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 8655535144577655770, guid: 11c447c45b7f3424a9f19a7542445d9b, type: 3}
+  particles: {fileID: 3489214191891407172, guid: b5ae2a2c302dced4db6a7ecee243740f, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 0
+  faceCamera: 1
   capacity: 12
-  recoilScale: 0.8
-  reactionBlend: 0.48
+  recoilScale: 0.89
+  reactionBlend: 0.53
   tremorSeconds: 0.065
-  tremorRatio: 0.18
+  tremorRatio: 0.19
   downwardKick: 0.045
-  particleScale: 0.96
+  particleScale: 0.42
   accentSound: Contact_Mark
   accentVolume: 0.23
   sound: Contact_Spark

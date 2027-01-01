@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UPlayGround.Animation;
 using UPlayGround.Data.Actor.Animation;
+using UPlayGround.Data.Editor.Party;
 using UPlayGround.Gameplay.Tag;
 
 namespace UPlayGround.Combat.Tests
@@ -18,16 +18,15 @@ namespace UPlayGround.Combat.Tests
             MotionTags.Guard_Walk_F_R90, MotionTags.Guard_Walk_B, MotionTags.Guard_Walk_B_L45, MotionTags.Guard_Walk_B_R45,
         };
 
-        /// <summary>플레이어 모델 프리팹이 실제로 쓰는 세트만 모은다. 연결이 끊긴 예전 세트는 검사하지 않는다.</summary>
-        private static IEnumerable<string> PlayerModels()
-            => AssetDatabase.FindAssets("PlayerModel_ t:Prefab", new[] { "Assets/03.Prefabs/Actor/Player/Models" })
-                .Select(AssetDatabase.GUIDToAssetPath);
-
-        [TestCaseSource(nameof(PlayerModels))]
-        public void 방어_모션이_있는_무기는_방어한_채_걷는다(string path)
+        [TestCaseSource(typeof(PlayerModelAssets), nameof(PlayerModelAssets.Characters))]
+        public void 방어_모션이_있는_무기는_방어한_채_걷는다(string character)
         {
+            // 테스트 목록이 만들어진 뒤에도 모델을 옮길 수 있어 실행 시점에 경로를 찾는다.
+            string path = PlayerModelAssets.PathFor(character);
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            Assert.IsNotNull(prefab, path);
             PlayerActorAnimationMotionSet player = null;
-            foreach (MonoBehaviour component in AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentsInChildren<MonoBehaviour>(true))
+            foreach (MonoBehaviour component in prefab.GetComponentsInChildren<MonoBehaviour>(true))
             {
                 if (component == null) continue;
                 using var data = new SerializedObject(component);

@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: BowBurst
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 8655535144577655770, guid: 11c447c45b7f3424a9f19a7542445d9b, type: 3}
+  particles: {fileID: 4786416976656743559, guid: 9e69998a55be0e74b87e611bda91789f, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 0
+  faceCamera: 1
   capacity: 12
-  recoilScale: 1.08
-  reactionBlend: 0.48
+  recoilScale: 1.13
+  reactionBlend: 0.61
   tremorSeconds: 0.092
-  tremorRatio: 0.22
+  tremorRatio: 0.25
   downwardKick: 0.13
-  particleScale: 1.15
+  particleScale: 0.99
   accentSound: Contact_Mark
   accentVolume: 0.28
   sound: Contact_Burst

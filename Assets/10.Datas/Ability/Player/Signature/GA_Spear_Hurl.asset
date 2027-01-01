@@ -20,7 +20,7 @@ MonoBehaviour:
       attackType: 0
       hitPhases:
       - impactRole: 1
-        contactFeedback: {fileID: 11400000, guid: 8d5ecba59ea160b458cc7910959cacd2, type: 2}
+        contactFeedback: {fileID: 11400000, guid: 92257897d9daf9947a92dad2711b9ce2, type: 2}
         environment:
           kind: 0
           heatImpulse: 0
@@ -94,7 +94,7 @@ MonoBehaviour:
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
       - impactRole: 2
-        contactFeedback: {fileID: 11400000, guid: 8d5ecba59ea160b458cc7910959cacd2, type: 2}
+        contactFeedback: {fileID: 11400000, guid: 92257897d9daf9947a92dad2711b9ce2, type: 2}
         environment:
           kind: 0
           heatImpulse: 0
@@ -168,7 +168,7 @@ MonoBehaviour:
             fakeImpactSlowScale: 0.9
             fakeImpactDuration: 0
       - impactRole: 3
-        contactFeedback: {fileID: 11400000, guid: 8d5ecba59ea160b458cc7910959cacd2, type: 2}
+        contactFeedback: {fileID: 11400000, guid: 92257897d9daf9947a92dad2711b9ce2, type: 2}
         environment:
           kind: 0
           heatImpulse: 0

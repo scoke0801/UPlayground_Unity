@@ -13,6 +13,11 @@ MonoBehaviour:
   m_Name: Raon_WeaponMotions
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Actor.Animation.ActorAnimationMotionSet
   fallbackMotionSet: {fileID: 11400000, guid: efc23ce2af8920e4c970872675279830, type: 2}
+  actionWalk:
+    mask: {fileID: 0}
+    fadeSeconds: 0
+    minSpeed: 0
+    steps: []
   faceTravel: 0
   groundRetreat: 0
   walkStride:

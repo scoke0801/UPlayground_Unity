@@ -110,7 +110,7 @@ MonoBehaviour:
         firstPhase: 0
         duration: 10
         delay: 0
-        interval: 0
+        interval: 1
         radius: 0
         fieldRadius: 0
         range: 0

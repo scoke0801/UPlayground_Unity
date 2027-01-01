@@ -420,6 +420,7 @@ namespace UPlayGround.Manager
             SyncFieldsFromRigState();
             SyncFieldsFromCameraContext();
             _cameraResolver.Apply(pose, _mainCamera, _cameraPivot);
+            _lastPoseFrame = Time.frameCount;
             UpdateGlidingFeedback(!suspendTracking && _target != null);
             SyncRigStateFromFields();
 
@@ -1448,6 +1449,16 @@ namespace UPlayGround.Manager
         }
 
         // ── Effect ─────────────────────────────────────────────────────
+        private int _lastPoseFrame = -1;
+
+        internal void PlayHitFocus(float degrees, float duration)
+        {
+            if (_effectManager == null || _mainCamera == null || CurrentCameraMode != CameraModeType.InGame) return;
+            float change = _effectManager.PlayHitFocus(degrees, duration);
+            // 본 평가 후의 무기 충돌은 카메라 포즈보다 늦게 올 수 있다. 이미 그린 배율과의 차이만 보정한다.
+            if (_lastPoseFrame == Time.frameCount && change > 0f)
+                _mainCamera.fieldOfView = Mathf.Max(1f, _mainCamera.fieldOfView - change);
+        }
         public ICameraEffect PlayEffect(CameraEffectData data)                    => _effectManager.PlayEffect(data);
         public void StopEffect(ICameraEffect effect, bool immediate = false)      => _effectManager?.StopEffect(effect, immediate);
         public void StopEffect(string effectId, bool immediate = false)           => _effectManager?.StopEffectById(effectId, immediate);

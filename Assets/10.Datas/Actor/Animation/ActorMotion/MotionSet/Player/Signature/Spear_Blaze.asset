@@ -348,7 +348,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 8714841435569336091, guid: f78e5513bcb6a2e47a0154b7909f3ef2, type: 3}
+        particlePrefab: {fileID: 4457646076643525367, guid: 5a92cf16b4274b747a3d758e3e74e051, type: 3}
         replacesWeaponTrail: 1
         scale: 0.5
         poolCapacity: 6
@@ -386,7 +386,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 8714841435569336091, guid: f78e5513bcb6a2e47a0154b7909f3ef2, type: 3}
+        particlePrefab: {fileID: 4457646076643525367, guid: 5a92cf16b4274b747a3d758e3e74e051, type: 3}
         replacesWeaponTrail: 1
         scale: 0.5
         poolCapacity: 6
@@ -424,7 +424,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 8714841435569336091, guid: f78e5513bcb6a2e47a0154b7909f3ef2, type: 3}
+        particlePrefab: {fileID: 4457646076643525367, guid: 5a92cf16b4274b747a3d758e3e74e051, type: 3}
         replacesWeaponTrail: 1
         scale: 0.5
         poolCapacity: 6
@@ -462,7 +462,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 8714841435569336091, guid: f78e5513bcb6a2e47a0154b7909f3ef2, type: 3}
+        particlePrefab: {fileID: 4457646076643525367, guid: 5a92cf16b4274b747a3d758e3e74e051, type: 3}
         replacesWeaponTrail: 1
         scale: 0.5
         poolCapacity: 6
@@ -500,7 +500,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 8714841435569336091, guid: f78e5513bcb6a2e47a0154b7909f3ef2, type: 3}
+        particlePrefab: {fileID: 4457646076643525367, guid: 5a92cf16b4274b747a3d758e3e74e051, type: 3}
         replacesWeaponTrail: 1
         scale: 0.5
         poolCapacity: 6
@@ -538,7 +538,7 @@ MonoBehaviour:
         dispatchMode: 0
         evaluationPhase: 0
         globalStartTimeOffset: 0
-        particlePrefab: {fileID: 8714841435569336091, guid: f78e5513bcb6a2e47a0154b7909f3ef2, type: 3}
+        particlePrefab: {fileID: 4457646076643525367, guid: 5a92cf16b4274b747a3d758e3e74e051, type: 3}
         replacesWeaponTrail: 1
         scale: 0.5
         poolCapacity: 6

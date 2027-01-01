@@ -201,7 +201,7 @@ MonoBehaviour:
       data:
         startTime: 0.0451365
         endTime: 0.0551365
-        particlePrefab: {fileID: 8714841435569336091, guid: 99baf987a0202404fb8a2acc7ea20b48, type: 3}
+        particlePrefab: {fileID: 4457646076643525367, guid: 5a92cf16b4274b747a3d758e3e74e051, type: 3}
         replacesWeaponTrail: 1
         scale: 0.45
         poolCapacity: 6

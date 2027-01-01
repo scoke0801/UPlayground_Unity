@@ -61,7 +61,7 @@ namespace UPlayGround.CameraSystem
 
         public void Play(in CombatCameraIntent intent) => Play(intent, 1f, 0f);
 
-        private void Play(in CombatCameraIntent intent, float gain, float downward)
+        private void Play(in CombatCameraIntent intent, float gain, float downward, float? focusDegrees = null)
         {
             if (_cameraManager == null)
                 return;
@@ -75,11 +75,14 @@ namespace UPlayGround.CameraSystem
                 if (!RollTriggerChance(profile))
                     return;
 
-                PlayProfile(intent, profile, gain, downward);
-                return;
+                PlayProfile(intent, profile, gain, downward, focusDegrees.HasValue);
             }
+            else
+                PlayFallback(intent, gain, downward);
 
-            PlayFallback(intent, gain, downward);
+            if (focusDegrees > 0f)
+                _cameraManager.PlayHitFocus(focusDegrees.Value * GetSequenceIntensity()
+                    * Mathf.Clamp01(GetShakeScale()) * gain, intent.PunchDuration);
         }
 
         public bool TryPlayKill(Transform victim)
@@ -191,10 +194,10 @@ namespace UPlayGround.CameraSystem
 
         public void PlayPlayerAttackHit(
             in CombatCameraAttackContext attackData,
-            in PlayerAttackHitFeedbackProfile profile, float gain = 1f, float downward = 0f)
+            in PlayerAttackHitFeedbackProfile profile, float gain = 1f, float downward = 0f, float? focusDegrees = null)
         {
             CombatCameraIntent intent = CreatePlayerAttackHitIntent(attackData, profile);
-            Play(intent, gain, downward);
+            Play(intent, gain, downward, focusDegrees);
         }
 
         public static CombatCameraIntent CreatePlayerAttackHitIntent(
@@ -321,7 +324,7 @@ namespace UPlayGround.CameraSystem
         }
 
         private void PlayProfile(in CombatCameraIntent intent, CombatCameraProfileSO profile,
-            float gain = 1f, float downward = 0f)
+            float gain = 1f, float downward = 0f, bool useContactFocus = false)
         {
             float sequenceScale = GetSequenceIntensity();
 
@@ -329,6 +332,8 @@ namespace UPlayGround.CameraSystem
             {
                 foreach (CameraEffectData effect in profile.effects)
                 {
+                    // 명중 등급이 정한 확대와 공격 종류별 거리·시야각 보간이 서로 밀어내지 않게 한다.
+                    if (useContactFocus && effect is (FOVCameraEffectData or ZoomCameraEffectData)) continue;
                     if (effect != null)
                         _cameraManager.PlayEffect(effect);
                 }

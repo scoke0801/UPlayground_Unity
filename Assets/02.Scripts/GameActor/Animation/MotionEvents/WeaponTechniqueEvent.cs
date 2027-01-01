@@ -25,6 +25,15 @@ namespace UPlayGround.Data.Event
         public int firstPhase;
         public float duration, delay, interval, radius, fieldRadius, range, near;
         public float ratio, regen, resistance, cap;
+
+        /// <summary>완료된 회복 주기의 누적 시간. 종료 시 마지막 주기의 남은 분량까지 포함한다.</summary>
+        public float RegenerationSeconds(float elapsed)
+        {
+            if (elapsed <= 0f || duration <= 0f) return 0f;
+            if (elapsed >= duration) return duration;
+            return interval > 0f ? Mathf.Floor(elapsed / interval) * interval : elapsed;
+        }
+
         public int limit;
         public float chainMargin, chainDelay, chainGap;
         public float burstRadius;
@@ -36,7 +45,7 @@ namespace UPlayGround.Data.Event
         public GameObject fallingVisual;
         [Tooltip("낙하 첫 판정에서 실제 범위 반경에 맞춰 재생할 효과 (반경 1m 기준)")]
         public GameObject landingParticles;
-        [Tooltip("첫 판정부터 장판 소멸까지 유지하는 반복 효과 (반경 1m 기준)")]
+        [Tooltip("장판 또는 잔상이 사라질 때까지 유지하는 반복 효과 (반경 1m 기준)")]
         public GameObject fieldParticles;
         public string showerKey;
         public float fallHeight, visualScale;
@@ -47,6 +56,17 @@ namespace UPlayGround.Data.Event
         public int[] passes;
         public float freeTravel, pastTarget;
         [Min(0)] public float aimSeconds, aimSpeed, deadZone, followRate, radiusPerCell, chantScale;
+
+        public Vector3 RetreatVelocity(Vector3 input, float elapsed)
+        {
+            if (elapsed <= 0f || elapsed >= duration || input.sqrMagnitude <= deadZone * deadZone)
+                return Vector3.zero;
+
+            // 디딜 때 속도가 0이 되도록 SmoothStep의 기울기를 쓴다. 전체 이동량은 freeTravel이다.
+            float t = elapsed / duration;
+            return input.normalized * (6f * t * (1f - t) * freeTravel / duration);
+        }
+
         [Tooltip("시간 제한 없이 현재 장착 칸을 놓을 때까지 조준한다.")]
         public bool holdUntilRelease;
         [Min(0)] public float aimHeight, wallGap, markerLift;
@@ -134,8 +154,10 @@ namespace UPlayGround
         }
 
         private PlayerGuardRulesSO _rules;
-        private float _hawk, _twin, _roar, _ring, _regen, _ward, _blaze, _aura;
-        private float _regenRate, _leech, _resist, _leechLeft, _wardHp, _power;
+        private float _hawk, _twin, _roar, _ring, _ward, _blaze, _aura;
+        private float _leech, _resist, _leechLeft, _wardHp, _power;
+        private WeaponTechniqueEvent _regen;
+        private float _regenStart, _regenPaid, _regenRate;
         private bool _spare, _ownWard, _applying;
         private AttackData _ringNormal, _ringPerfect, _release;
         private float _counterUntil, _cleanUntil, _releaseRange;
@@ -226,6 +248,7 @@ namespace UPlayGround
         private Vector3 _shadow;
         private AttackData _shadowCut, _tornCut, _homeCut;
         private WeaponShadowActor _decoy;
+        private ParticleSystem _shadowSeal;
         private WeaponTechniqueEvent _husk, _home;
         private float _safeThrough, _tornAt, _homeUntil;
         private Vector3 _homeLast;
@@ -244,6 +267,9 @@ namespace UPlayGround
 
         private void RemoveShadow()
         {
+            if (_shadowSeal && Manager.Services.TryGet<Manager.IParticleEffectService>(out var pool))
+                pool.ReturnParticles(_shadowSeal, true);
+            _shadowSeal = null;
             if (_decoy != null) _decoy.Dissolve();
             _decoy = null;
             _husk = null;
@@ -864,7 +890,8 @@ namespace UPlayGround
             _falling.Clear();
             EndAim();
             _hits.Clear();
-            _hawk = _twin = _roar = _regen = _ring = _ward = _blaze = _aura = 0;
+            _regen = null;
+            _hawk = _twin = _roar = _ring = _ward = _blaze = _aura = 0;
             EndReversal();
             _shadowUntil = _cleanUntil = 0;
             _shadowId = _wardId = null;
@@ -987,6 +1014,8 @@ namespace UPlayGround
                     _shadowCut = Snapshot(phase);
                     _shadowId = _shadowCut?.abilityId;
                     _shadowRadius = e.radius;
+                    if (e.fieldParticles)
+                        _shadowSeal = PlayLanding(e.fieldParticles, _shadow, _shadowRadius, persistent: true);
                     break;
                 case WeaponTechniqueEvent.Kind.Home:
                     if (_decoy == null) break;
@@ -1239,8 +1268,10 @@ namespace UPlayGround
             {
                 who.Heal(who.Maximum * e.ratio);
                 if (e.duration <= 0 || e.regen <= 0) return;
+                who._regen = e;
+                who._regenStart = who.Now;
+                who._regenPaid = 0f;
                 who._regenRate = who.Maximum * e.regen;
-                who._regen = who.Now + e.duration;
             }
         }
 
@@ -1353,7 +1384,19 @@ namespace UPlayGround
         }
 
         internal float WardCapacity => Now < _ward ? _wardHp : 0f;
-        internal bool Regenerating => Now < _regen;
+        internal bool Regenerating => _regen != null && Now - _regenStart < _regen.duration;
+
+        private void TickRegeneration()
+        {
+            if (_regen == null) return;
+            // 교대와 저프레임으로 건너뛴 주기는 한 번에 지급한다. 같은 시각을 다시 평가해도 중복되지 않는다.
+            float total = _regen.RegenerationSeconds(Now - _regenStart);
+            if (total >= _regen.duration) _regen = null;
+            if (total <= _regenPaid) return;
+            float amount = (total - _regenPaid) * _regenRate;
+            _regenPaid = total;
+            Heal(amount);
+        }
         internal void ConsumeWard(float amount)
         {
             if (amount > 0) _wardHp = Mathf.Max(0f, _wardHp - amount);
@@ -1675,7 +1718,7 @@ namespace UPlayGround
             if (_links > 0 && !_flying && _haul == null && _actor.ActorController?.CurrentState is not PlayerChargeState &&
                 Now >= _linkUntil) Detonate();
             if (ShieldAway) FlyShield();
-            if (Now < _regen) Heal(_actor.DeltaTime * _regenRate);
+            TickRegeneration();
             if (_rules.coolEvery > 0 && (Cells > 0 || _progress > 0))
             {
                 bool defending = _actor.ActorController?.CurrentState is PlayerGuardState;

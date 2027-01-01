@@ -22,9 +22,11 @@ namespace UPlayGround.Data.Combat
             public float warmup, spread, drain, recovery, delay, minimum, tired, weak;
             public float prime, lend, refund, hardCost, repelDistance, repelGauge;
             public int replyPhase;
-            public float groupRange, hookGap, biteGap, jawSeconds;
+            public float groupRange, hookGap, biteGap;
             public string[] wind;
             public string sparks, pillar;
+            [Tooltip("균열의 폭, 좌우 굴곡, 지면에서 띄울 높이(m)")]
+            public Vector3 fissureProfile;
             public Color[] colors;
             [Tooltip("날의 폭과 지나온 각도(도)")]
             public Vector2[] bladeProfiles;

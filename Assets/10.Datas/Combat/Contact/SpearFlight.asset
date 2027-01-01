@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
+  m_Name: SpearFlight
+  m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
+  particles: {fileID: 6658923837963803882, guid: d59484996b1000443b89b058e2e92dce, type: 3}
+  haftParticles: {fileID: 0}
+  groundImpact: 0
+  faceCamera: 0
+  capacity: 12
+  recoilScale: 1.05
+  reactionBlend: 0.56
+  tremorSeconds: 0.073
+  tremorRatio: 0.18
+  downwardKick: 0.035
+  particleScale: 0.76
+  accentSound: Contact_Haft
+  accentVolume: 0.22
+  sound: Contact_Bash
+  haftSound: 
+  risingSounds: []
+  offbeatVolume: 0.72

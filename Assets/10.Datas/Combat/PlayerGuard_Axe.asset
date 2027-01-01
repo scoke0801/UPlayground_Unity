@@ -56,13 +56,13 @@ MonoBehaviour:
     groupRange: 6
     hookGap: 2.5
     biteGap: 2
-    jawSeconds: 0.26
     wind:
     - Axe_Wind_1
     - Axe_Wind_2
     - Axe_Wind_3
     sparks: DefaultCombatHit
     pillar: Staff_Burst
+    fissureProfile: {x: 0.095, y: 0.19, z: 0.035}
     colors:
     - {r: 1, g: 0.68, b: 0.16, a: 0.85}
     - {r: 1, g: 0.36, b: 0.05, a: 0.94}

@@ -7,6 +7,12 @@ namespace UPlayGround.Data.Combat
     public sealed class ContactFeedbackSO : ScriptableObject
     {
         public GameObject particles;
+        [Tooltip("창대 판정에서만 창끝 효과를 교체한다.")]
+        public GameObject haftParticles;
+        [Tooltip("지상 피격 시 대상의 발 높이에서 위로 터뜨린다.")]
+        public bool groundImpact;
+        [Tooltip("얇은 절단면이 측면에서 사라지지 않게 카메라 쪽으로 돌린다.")]
+        public bool faceCamera;
         [Min(1)] public int capacity;
         [Range(0f, 2f)] public float recoilScale = 1f;
         [Range(0, 1)] public float reactionBlend;
@@ -21,6 +27,9 @@ namespace UPlayGround.Data.Combat
         public string haftSound;
         public string[] risingSounds;
         [Range(0f, 1f)] public float offbeatVolume = 1f;
+
+        /// <summary>창대 전용 효과가 없는 경우 기본 명중 효과를 유지한다.</summary>
+        public GameObject ParticlesAt(bool haft) => haft && haftParticles != null ? haftParticles : particles;
 
         public string SoundAt(int spent, bool haft)
         {

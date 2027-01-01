@@ -13,6 +13,7 @@ description: "UPlayground의 전투·환경 FX 프리팹을 제작·튜닝하고
 
 다음은 해당 작업에서만 연다.
 
+- 타격 효과 제작, ImpactLab 단독 촬영, 무기 기술과 명중 효과의 중복 제거에는 [타격 VFX 스킬](../../../.agents/skills/uplayground-impact-vfx/SKILL.md)을 사용한다.
 - 전투 연결: `Assets/docs/guide/COMBAT_SYSTEM_AUTHORING_GUIDE.md`, `.claude/rules/gameplay-ability.md`. 모션 타임라인/GAS 변경까지 필요하면 설치된 `uplayground-motion-skill` 또는 `uplayground-gas-data`를 사용한다.
 - C#·셰이더 보조 코드: `Assets/docs/guide/CODE_AUTHORING_GUIDE.md`, `.claude/rules/architecture.md`, `.claude/rules/code-conventions.md`. C# 적용은 Hot Reload 운영 지침과 MCP 연동·복구 설계를 따른다.
 - SO/프리팹 저장 도구: `.claude/rules/editor-data-tools.md`.
@@ -38,7 +39,7 @@ VFX Graph 패키지 설치와 MCP 편집 지원은 별개다. 현재 `manage_vfx
 1. 주된 형태와 보조 요소의 역할을 나누고 필요한 레이어만 만든다. 예고는 위험 범위, 본체는 이동/타격 방향, 잔광은 종료를 읽게 한다. 기본 공격이 궁극기와 같은 밝기·화면 점유율을 차지하지 않게 한다.
 2. 재질의 URP 호환·알파/가산 블렌드·정렬·깊이 교차를 확인한다. Custom Data를 쓰면 셰이더 입력과 vertex stream 순서를 대조한다. 플립북 애니메이션과 무작위 단일 프레임 변형을 구분한다. 단순한 링·마스크는 기존 리소스나 절차 형상을 활용하고, 신규 회화 텍스처는 사용 가능한 imagegen/sprite-gen 지침을 따른다.
 3. 수명·크기·속도·색 곡선과 방출량을 조절한다. 불꽃/연기처럼 서로 다른 움직임을 같은 곡선으로 통일하지 않는다. 가까운 카메라에서 화면을 덮는 입자와 원거리 깜박임을 함께 본다. 텍스처 해상도·sRGB 여부는 화면 크기와 채널 용도에 맞춘다.
-4. 프리팹만 요청받았으면 독립 저작으로 마친다. 게임 연결 요청이 있으면 기존 MotionEvent/서비스를 사용한다. FX를 맞추려고 피해·판정·캔슬 구간을 바꾸지 않는다. 연출 수치는 기존 SO를 원본으로 유지하며 새 액터 이름 분기를 만들지 않는다.
+4. 프리팹만 요청받았으면 독립 저작으로 마친다. 게임 연결 요청이 있으면 동작과 기술은 MotionEvent, 실제 명중은 ContactFeedbackSO와 기존 서비스로 연결한다. FX를 맞추려고 피해·판정·캔슬 구간을 바꾸지 않는다. 연출 수치는 기존 SO를 원본으로 유지하며 새 액터 이름 분기를 만들지 않는다.
 5. 임시 제작 객체와 미리보기 자원을 정리한다. 다른 작업의 씬·데이터·에셋을 저장하거나 원복하지 않는다. Unity 에셋 신규 생성·복제는 확인된 Editor API/도구를 사용한다.
 
 ## 검증과 인계

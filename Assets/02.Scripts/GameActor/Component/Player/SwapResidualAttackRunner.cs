@@ -148,12 +148,14 @@ namespace UPlayGround.Components
         }
 
         internal Data.Combat.CombatElement WeaponImbue { get; private set; }
+        internal float WeaponTrailDurationScale { get; private set; }
 
         public void Initialize(SwapResidualAttackRequest request)
         {
             var snapshot = request.Snapshot;
             OwnerType = snapshot.CharacterType;
             WeaponImbue = snapshot.WeaponImbue;
+            WeaponTrailDurationScale = snapshot.SourceModel.abilitySet?.weaponTrailDurationScale ?? 1f;
             _maxLifetime = Mathf.Max(0.1f, request.MaxLifetime);
             _minVisibleLifetime = Mathf.Min(_maxLifetime, Mathf.Max(0f, request.MinVisibleLifetime));
             _fadeOutDuration = Mathf.Max(0f, request.FadeOutDuration);

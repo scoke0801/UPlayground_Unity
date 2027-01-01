@@ -15,6 +15,7 @@ using UPlayGround.Data;
 using UPlayGround.Data.Ability;
 using UPlayGround.Data.Actor.Animation;
 using UPlayGround.Data.Combat;
+using UPlayGround.Data.Editor.Party;
 using UPlayGround.Data.Event;
 using UPlayGround.Data.Party;
 using UPlayGround.Data.Projectile;
@@ -27,6 +28,88 @@ namespace UPlayGround.Ability.Tests
     /// <summary>실제 플레이어 정의·모델의 궁극기 연결과 공유 원본 보존을 검사한다.</summary>
     public sealed class SignatureAbilityDataTests
     {
+        [Test]
+        public void 은설_오의는_당김_중_시위와_손을_맞추고_발사와_중단_시_복구한다()
+        {
+            var model = Load<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_Eunseol.prefab");
+            var root = UnityEngine.Object.Instantiate(model);
+            try
+            {
+                var pose = root.GetComponentInChildren<BowEquipmentPose>(true);
+                var set = Load<MotionSetAsset>(MotionRoot + "Bow_FinalArt.asset").motionSet;
+                float release = EventStart(set, AllEvents(set).OfType<SpawnProjectileEvent>().Single());
+                var bones = root.GetComponentsInChildren<Transform>(true);
+                var center = bones.Single(b => b.name == "StringCenter");
+                var pin = bones.Single(b => b.name == "NockPin");
+                var index = bones.Single(b => b.name == "Bind_RightIndexIntermediate");
+                var middle = bones.Single(b => b.name == "Bind_RightMiddleIntermediate");
+                var arrow = bones.Single(b => b.name == "Slot00");
+                var arrowRest = bones.Single(b => b.name == "ArrowRest");
+                var scale = arrow.localScale;
+                var skin = bones.Single(b => b.name == "arrow.00").GetComponent<SkinnedMeshRenderer>();
+                var mesh = skin.sharedMesh;
+                var bind = mesh.bindposes[System.Array.IndexOf(skin.bones, arrow)];
+                // 실제 스킨 메시의 뒤끝을 구해, 시위만 손에 맞고 화살이 남는 경우도 검출한다.
+                var nock = Vector3.up * mesh.vertices.Max(v => bind.MultiplyPoint3x4(v).y);
+                var rest = center.localPosition;
+                var original = index.localPosition;
+                pose.SetEquipped(true);
+                pose.EvaluatePose(set, 40f / 30f);
+                Assert.Less(Vector3.Distance(center.position, pin.position), .0001f);
+                Assert.Less(Vector3.Distance((index.position + middle.position) * .5f, pin.position), .005f);
+                Assert.Less(Vector3.Distance(arrow.TransformPoint(nock), center.position), .001f);
+                var start = arrow.position;
+                var pull = (center.position - arrowRest.position).normalized * .2f;
+                pin.parent.position += pull;
+                pose.EvaluatePose(set, release - .1f);
+                Assert.Less(Vector3.Distance(center.position, pin.position), .0001f);
+                Assert.Less(Vector3.Distance(arrow.TransformPoint(nock), center.position), .001f);
+                Assert.Less(Vector3.Distance(arrow.position, start + pull), .001f);
+                pose.EvaluatePose(set, release);
+                Assert.AreEqual(scale, arrow.localScale);
+                Assert.AreEqual(rest, center.localPosition);
+                Assert.AreEqual(original, index.localPosition);
+                pose.EvaluatePose(set, release - .1f);
+                pose.SetEquipped(false);
+                Assert.AreEqual(scale, arrow.localScale);
+                Assert.AreEqual(rest, center.localPosition);
+                Assert.AreEqual(original, index.localPosition);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(root); }
+        }
+
+        [Test]
+        public void 은설_오의는_화살촉에_모인_빛을_발사와_동시에_투사체로_이어준다()
+        {
+            var set = Load<MotionSetAsset>(MotionRoot + "Bow_FinalArt.asset").motionSet;
+            var shot = AllEvents(set).OfType<SpawnProjectileEvent>().Single();
+            var lights = AllEvents(set).OfType<BeginParticleEvent>().Where(e => e.attachToTarget);
+            var charge = lights.Single(e => e.spawnPointName == "Slot00");
+            var release = lights.Single(e => e.spawnPointName == shot.spawnPointName);
+            Assert.AreEqual("ArrowRest", shot.spawnPointName);
+            Assert.That(charge.endTime, Is.EqualTo(shot.startTime).Within(.0001f));
+            Assert.That(release.startTime, Is.EqualTo(shot.startTime).Within(.0001f));
+            Assert.IsTrue(charge.destroyOnFinish && !charge.detachAfterSpawn && release.detachAfterSpawn);
+            foreach (var fx in new[] { charge.particlePrefab, release.particlePrefab, shot.projectileDefinition.visualPrefab })
+            {
+                Assert.IsNotNull(fx);
+                Assert.IsTrue(fx.GetComponent<ParticleSystem>());
+                Assert.IsFalse(fx.GetComponentsInChildren<ParticleSystem>(true).Any(p => p.main.loop));
+            }
+        }
+
+        [TestCase("Spear_Hurl", 0, "Contact_Bash")]
+        [TestCase("Spear_Hurl", 1, "Contact_Bash")]
+        [TestCase("Spear_Hurl", 2, "Contact_Bash")]
+        [TestCase("Spear_Moons", 5, "Contact_Chop")]
+        public void 창_투척과_검기는_각자_전용_충격음을_쓴다(string skill, int index, string sound)
+        {
+            var payload = AssetDatabase.LoadAllAssetsAtPath(AbilityRoot + "GA_" + skill + ".asset")
+                .OfType<UPlayGroundMotionAbilityPayloadSO>().Single();
+            var contact = payload.attackInfo.baseInfo.hitPhases[index].contactFeedback;
+            Assert.AreEqual(sound, contact.SoundAt(0, false));
+        }
+
         [Test]
         public void 청운은_양손_재설정_뒤에도_내장_검을_잡고_납도할_수_있다()
         {
@@ -205,7 +288,7 @@ namespace UPlayGround.Ability.Tests
             foreach (string name in Characters)
             {
                 PlayerCharacterDefinitionSO definition = Definition(name);
-                var model = Load<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + name + ".prefab");
+                var model = Load<GameObject>(PlayerModelAssets.PathFor(name));
                 Assert.That(model.GetComponent<CharacterModelData>()?.Definition, Is.SameAs(definition), name);
                 var animator = model.GetComponentInChildren<PlayerActorAnimator>(true);
                 Assert.That(animator, Is.Not.Null, name);
@@ -564,7 +647,7 @@ namespace UPlayGround.Ability.Tests
                 ability.variants.Single().executionPayload;
             Assert.IsTrue(payload.sequence.AllowsCaster(def.characterType));
             Assert.AreEqual(member == "Hwarin", payload.sequence.UseStage(def.characterType));
-            var model = Load<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + member + ".prefab");
+            var model = Load<GameObject>(PlayerModelAssets.PathFor(member));
             Assert.IsTrue(model.GetComponent<CharacterModelData>().TryGetSocket(global::UPlayGround.Data.EnumType.ActorSocketType.Weapon, out var socket));
             Assert.NotNull(socket.GetComponentInChildren<MeshRenderer>(true));
             Assert.IsTrue(payload.sequence.lockSettings.ignoreCasterDamage);
@@ -590,7 +673,7 @@ namespace UPlayGround.Ability.Tests
         public void 실제_출전_무기의_타격별_접점과_발사음이_연결된다(string character)
         {
             var def = Definition(character);
-            var model = Load<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + character + ".prefab");
+            var model = Load<GameObject>(PlayerModelAssets.PathFor(character));
             var animator = model.GetComponentInChildren<PlayerActorAnimator>(true);
             var sounds = Load<Data.Sound.SoundDatabaseSO>("Assets/10.Datas/Sound/SoundDatabase.asset");
             var keys = new HashSet<string>(sounds.Entries.Where(e => e && e.clip).Select(e => e.key));
@@ -721,7 +804,7 @@ namespace UPlayGround.Ability.Tests
         private static MotionSetAsset LiveMotion(string character)
         {
             var definition = Definition(character);
-            var model = Load<GameObject>("Assets/03.Prefabs/Actor/Player/Models/PlayerModel_" + character + ".prefab");
+            var model = Load<GameObject>(PlayerModelAssets.PathFor(character));
             var animator = model.GetComponentInChildren<PlayerActorAnimator>(true);
             Assert.That(animator, Is.Not.Null, character);
             var payload = (UPlayGroundMotionAbilityPayloadSO)definition.abilitySet.GetPlayerAbility(PlayerSkillSlot.Ultimate).variants.Single().executionPayload;

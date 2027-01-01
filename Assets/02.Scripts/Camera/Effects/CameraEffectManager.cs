@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 using UPlayGround.Data;
 
 namespace UPlayGround
@@ -13,6 +14,29 @@ namespace UPlayGround
         private readonly List<ICameraEffect> _activeEffects = new List<ICameraEffect>(8);
         private readonly List<ICameraEffect> _pendingRemoval = new List<ICameraEffect>(4);
         private readonly ICameraStateAccessor _cameraState;
+        private float _focusDegrees, _focusStart, _focusDuration;
+
+        // 타격 정지에도 실제 시간으로 복귀한다. 첫 프레임은 최대치이며 복귀 끝에서 속도가 0이 된다.
+        private float HitFocus
+        {
+            get
+            {
+                if (_focusDegrees <= 0f) return 0f;
+                float remaining = Mathf.Clamp01(1f - (Time.unscaledTime - _focusStart) / _focusDuration);
+                return _focusDegrees * remaining * remaining;
+            }
+        }
+
+        /// <summary>동시 명중은 가장 큰 확대만 남기고 이번 명중으로 추가된 각도만 돌려준다.</summary>
+        public float PlayHitFocus(float degrees, float duration)
+        {
+            float previous = HitFocus;
+            if (duration <= 0f || degrees <= previous) return 0f;
+            _focusDegrees = degrees;
+            _focusDuration = duration;
+            _focusStart = Time.unscaledTime;
+            return degrees - previous;
+        }
 
         public CameraEffectManager(ICameraStateAccessor cameraState)
         {
@@ -67,6 +91,7 @@ namespace UPlayGround
         /// </summary>
         public void StopAll(bool immediate = false)
         {
+            if (immediate) _focusDegrees = 0f;
             for (int i = 0; i < _activeEffects.Count; i++)
                 _activeEffects[i].Stop(immediate);
         }
@@ -88,6 +113,8 @@ namespace UPlayGround
 
             // 3. 델타 누적
             CameraEffectState state = default;
+            state.fovDelta = -HitFocus;
+            if (state.fovDelta == 0f) _focusDegrees = 0f;
 
             for (int i = 0; i < _activeEffects.Count; i++)
             {
@@ -120,12 +147,13 @@ namespace UPlayGround
         /// </summary>
         public void DisposeAll()
         {
+            _focusDegrees = 0f;
             for (int i = 0; i < _activeEffects.Count; i++)
                 _activeEffects[i].ForceDispose();
             _activeEffects.Clear();
         }
 
-        public bool HasActiveEffects => _activeEffects.Count > 0;
+        public bool HasActiveEffects => _activeEffects.Count > 0 || HitFocus > 0f;
 
         /// <summary>
         /// 특정 effectId의 이펙트가 활성 상태인지 확인한다.

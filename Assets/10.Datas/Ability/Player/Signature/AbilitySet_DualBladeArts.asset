@@ -88,3 +88,4 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 05d69d71f3e14a9aa5538fb6e2bc3871, type: 2}
     - {fileID: 11400000, guid: d03a22d8c9f94bebabd99015312b5782, type: 2}
     - {fileID: 11400000, guid: d75fe7f428bc4a9bb84125c26d648e7c, type: 2}
+  weaponTrailDurationScale: 1.32

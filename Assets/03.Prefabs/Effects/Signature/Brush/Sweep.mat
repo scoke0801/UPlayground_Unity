@@ -8,7 +8,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Sweep
-  m_Shader: {fileID: 4800000, guid: 7bbe661bd1b0eab4391c822cf4a2404e, type: 3}
+  m_Shader: {fileID: 4800000, guid: 18b33017b926a094993d49d5321e2baa, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
@@ -25,10 +25,8 @@ Material:
     m_TexEnvs: []
     m_Ints: []
     m_Floats:
-    - _Bend: 0.92
     - _Form: 1
-    - _Light: 1.48
-    - _Width: 0.061
+    - _Light: 1.34
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

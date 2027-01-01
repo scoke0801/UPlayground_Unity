@@ -12,14 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dbd7bd198f05c5d47a41b3d134fa9ebf, type: 3}
   m_Name: Spike
   m_EditorClassIdentifier: UPlayGround.Data::UPlayGround.Data.Combat.ContactFeedbackSO
-  particles: {fileID: 4326571416756256198, guid: 25b4c54581be370409e7a334b2675560, type: 3}
+  particles: {fileID: 6658923837963803882, guid: d59484996b1000443b89b058e2e92dce, type: 3}
+  haftParticles: {fileID: 2112509222832138366, guid: fccf28f0f097a0e43aa31265194c744c, type: 3}
+  groundImpact: 0
+  faceCamera: 0
   capacity: 12
-  recoilScale: 0.98
-  reactionBlend: 0.48
+  recoilScale: 1.12
+  reactionBlend: 0.6
   tremorSeconds: 0.073
-  tremorRatio: 0.15
+  tremorRatio: 0.22
   downwardKick: 0.035
-  particleScale: 1
+  particleScale: 0.68
   accentSound: Contact_Haft
   accentVolume: 0.25
   sound: Contact_Spike

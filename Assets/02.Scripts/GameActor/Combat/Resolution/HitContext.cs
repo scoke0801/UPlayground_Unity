@@ -24,6 +24,7 @@ namespace UPlayGround.Combat
         public readonly int HitPhaseIndex;
         public readonly AttackKind AttackKind;
         public readonly WeaponImpact WeaponHit;
+        public readonly bool IsHaftContact;
         public readonly ContactFeedbackSO ContactFeedback;
         public readonly PlayerImpactRole ImpactRole;
         public readonly int SpentCells;
@@ -78,6 +79,9 @@ namespace UPlayGround.Combat
             HitPhaseIndex = request.HitPhaseIndex;
             AttackKind = request.AttackKind;
             WeaponHit = request.WeaponHit;
+            // 피격 직후의 밀림이나 기술 종료로 소리와 입자의 거리 판정이 갈리지 않도록 한 번만 읽는다.
+            IsHaftContact = request.WeaponHit.thrust && request.Attacker != null
+                && request.Attacker.Techniques?.IsHaftContact(request.HitPoint) == true;
             ContactFeedback = request.ContactFeedback;
             ImpactRole = request.ImpactRole;
             SpentCells = request.SpentCells;

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UPlayground 타격 VFX"
+  short_description: "명중 파티클의 질감·반동을 설계하고 단독 촬영과 인게임 연결을 검증"
+  default_prompt: "$uplayground-impact-vfx로 요청한 무기의 명중 효과를 제작하고 요청 범위에 맞춰 녹화와 연결을 검증해줘."

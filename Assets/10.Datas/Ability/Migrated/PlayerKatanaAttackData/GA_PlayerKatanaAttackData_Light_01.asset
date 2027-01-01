@@ -17,6 +17,7 @@ MonoBehaviour:
   editorMemo: 
   presentation:
     displayName: PlayerKatanaAttackData Light_01
+    battleLine: 
     description: 
     nameLocalizationKey: 
     descriptionLocalizationKey: 
@@ -124,13 +125,41 @@ MonoBehaviour:
   m_Name: GA_PlayerKatanaAttackData_Light_01_Default_Payload
   m_EditorClassIdentifier: 
   attackInfo:
+    pattern: {fileID: 0}
     motionKey:
       value: Katana.Light.01
     isMotionContentPending: 0
     baseInfo:
       attackType: 0
       hitPhases:
-      - impactRole: 1
+      - weaponHit:
+          marks: 0
+          stars: 0
+          tally: 0
+          burstLimit: 0
+          fervor: 0
+          momentum: 0
+          thrust: 0
+          wound: 0
+          shieldShove: 0
+          shieldLift: 0
+          pinBlade: 0
+          launch: 0
+          counterLift: 0
+          openGuardSeconds: 0
+          ruptureDelay: 0
+          extraWoundDamage: 0
+          snapDamage: 0
+          damagePerBloom: 0
+          burstDamage: 0
+          burstBreak: 0
+          lastBonus: 0
+          preciseBonus: 0
+          pierce: 0
+          falloff: 0
+          minimum: 0
+        continuesPreviousContact: 0
+        impactRole: 1
         contactFeedback: {fileID: 11400000, guid: 3b0d3fd1c021b75499369967eab53ec2, type: 2}
         environment:
           kind: 0
@@ -154,6 +183,7 @@ MonoBehaviour:
         airborneForce: 8
         knockBackForce: 10
         knockBackDrag: 20
+        airborneSlamSpeed: 0
         grabDuration: 1.5
         victimForcedMotionSlot:
           _tagName: 
@@ -228,9 +258,11 @@ MonoBehaviour:
     dangerRingDuration: 0
     dangerRingPrefabKey: 
     defenseType: 0
+    parryableAtAnyGrade: 0
     isAerialSkill: 0
     isDiveAttack: 0
     diveDescentSpeed: 15
+    diveDelay: 0
     aerialSkillWeight: 1
     aerialMovement:
       minimumEntryUpwardSpeed: 0
@@ -242,6 +274,9 @@ MonoBehaviour:
       recoveryGravityScale: 1
       terminalFallSpeed: 0
       horizontalRootMotionInfluence: 0
+    selfLaunch:
+      upwardSpeed: 0
+      gravityScale: 1
     conditionGroup:
       conditionOperator: 0
       conditions: []
